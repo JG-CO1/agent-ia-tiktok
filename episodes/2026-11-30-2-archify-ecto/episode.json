@@ -231,7 +231,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "redige",
+  "statut": "voix",
   "diffusion": {},
   "journal": [
     {
@@ -283,6 +283,11 @@
       "date": "2026-11-28T13:52:34.644Z",
       "etape": "verificateur",
       "message": "a7 OK : README ligne 173 : Architecture Diagnosis reads a repository and shows how it actually hangs together"
+    },
+    {
+      "date": "2026-11-28T13:53:19.660Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 37.0 s"
     }
   ]
 }

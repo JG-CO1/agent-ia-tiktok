@@ -84,11 +84,11 @@
     },
     {
       "id": "a9",
-      "texte": "On installe avec uv puis on lance graphify install une fois",
+      "texte": "Après l'installation, on lance graphify install une seule fois",
       "source": "s1",
       "citation": "Then run `graphify install` once.",
-      "statut": "rejetee",
-      "note": "Texte a9 cite toujours 'avec uv' alors que sa citation ne prouve que 'graphify install une fois' (uv est dans a11). Reformuler a9 : 'Après l'installation, on lance graphify install une seule fois' puis a9 sera ok"
+      "statut": "verifiee",
+      "note": "Texte reformule, limite a 'graphify install' une seule fois : prouve par 'Then run graphify install once.' ; uv couvert par a11"
     },
     {
       "id": "a10",
@@ -350,6 +350,16 @@
       "date": "2026-11-28T13:53:08.977Z",
       "etape": "verificateur",
       "message": "a9 KO : Texte a9 cite toujours 'avec uv' alors que sa citation ne prouve que 'graphify install une fois' (uv est dans a11). Reformuler a9 : 'Après l'installation, on lance graphify install une seule fois' puis a9 sera ok"
+    },
+    {
+      "date": "2026-11-28T13:53:31.139Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:53:34.172Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Texte reformule, limite a 'graphify install' une seule fois : prouve par 'Then run graphify install once.' ; uv couvert par a11"
     }
   ]
 }

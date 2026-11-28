@@ -412,3 +412,40 @@
 {"date":"2026-11-28T13:53:07.496Z","niveau":"ok","etape":"verificateur","message":"2026-11-29-1-graphify-ecto a7 -> ok"}
 {"date":"2026-11-28T13:53:08.149Z","niveau":"ok","etape":"verificateur","message":"2026-11-29-1-graphify-ecto a11 -> ok"}
 {"date":"2026-11-28T13:53:08.978Z","niveau":"ok","etape":"verificateur","message":"2026-11-29-1-graphify-ecto a9 -> ko"}
+{"date":"2026-11-28T13:53:10.181Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « enerve » : scènes 5–5, 119 caractères"}
+{"date":"2026-11-28T13:53:11.913Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a6 -> ok"}
+{"date":"2026-11-28T13:53:12.742Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a1 -> ok"}
+{"date":"2026-11-28T13:53:12.755Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 6–6, 97 caractères"}
+{"date":"2026-11-28T13:53:13.592Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a2 -> ok"}
+{"date":"2026-11-28T13:53:14.300Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a3 -> ok"}
+{"date":"2026-11-28T13:53:14.955Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a4 -> ok"}
+{"date":"2026-11-28T13:53:15.047Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 7–7, 129 caractères"}
+{"date":"2026-11-28T13:53:15.589Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a5 -> ok"}
+{"date":"2026-11-28T13:53:16.231Z","niveau":"ok","etape":"verificateur","message":"2026-11-30-3-claude-ship-ecto a7 -> ok"}
+{"date":"2026-11-28T13:53:19.660Z","niveau":"ok","etape":"voix","message":"121 mots, 37.0 s (elevenlabs)"}
+{"date":"2026-11-28T13:53:20.020Z","niveau":"ok","etape":"validation","message":"2026-11-29-1-graphify-ecto valide (136 mots de narration)"}
+{"date":"2026-11-28T13:53:23.560Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 1–1, 155 caractères"}
+{"date":"2026-11-28T13:53:24.214Z","niveau":"erreur","etape":"erreur","message":"a9 : la citation doit d'abord être retrouvée par `fm verifier`"}
+{"date":"2026-11-28T13:53:26.436Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 2–2, 128 caractères"}
+{"date":"2026-11-28T13:53:28.354Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/Graphify-Labs/graphify"}
+{"date":"2026-11-28T13:53:29.348Z","niveau":"ok","etape":"verifier","message":"a1 API GitHub etoiles=154449 >= 150000"}
+{"date":"2026-11-28T13:53:29.445Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 3–4, 203 caractères"}
+{"date":"2026-11-28T13:53:30.214Z","niveau":"ok","etape":"verifier","message":"a2 API GitHub licence=Apache-2.0 = Apache-2.0"}
+{"date":"2026-11-28T13:53:30.214Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Graphify transforme un code source en graphe de connaissance »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « On ouvre son assistant et on tape /graphify suivi d'un point »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Il produit une page graph.html à ouvrir dans un navigateur »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Il produit aussi un rapport GRAPH_REPORT.md avec les concept »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Le code est analysé en local par AST, sans modèle, rien ne q »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Un corpus de code seul ne demande aucune clé API »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « Après l'installation, on lance graphify install une seule fo »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a10 citation trouvee — « C'est un skill /graphify pour Claude Code, Cursor, Codex et  »"}
+{"date":"2026-11-28T13:53:30.215Z","niveau":"ok","etape":"verifier","message":"a11 citation trouvee — « On installe la commande avec uv : uv tool install graphifyy »"}
+{"date":"2026-11-28T13:53:31.137Z","niveau":"ok","etape":"verifier","message":"repo Graphify-Labs/graphify : conforme à l'API"}
+{"date":"2026-11-28T13:53:31.140Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-28T13:53:33.905Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « enerve » : scènes 5–5, 107 caractères"}
+{"date":"2026-11-28T13:53:34.173Z","niveau":"ok","etape":"verificateur","message":"2026-11-29-1-graphify-ecto a9 -> ok"}
+{"date":"2026-11-28T13:53:35.933Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 6–6, 76 caractères"}
+{"date":"2026-11-28T13:53:37.708Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 7–8, 276 caractères"}
+{"date":"2026-11-28T13:53:40.705Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 1–1, 154 caractères"}
+{"date":"2026-11-28T13:53:44.035Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 2–2, 123 caractères"}
+{"date":"2026-11-28T13:53:44.935Z","niveau":"ok","etape":"voix","message":"133 mots, 41.5 s (elevenlabs)"}

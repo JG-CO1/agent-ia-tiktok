@@ -24,7 +24,7 @@
       "source": "s1",
       "citation": "That's why we built Claude Ship, available today in beta.",
       "statut": "verifiee",
-      "note": "Citation 'available today in beta' + date de page 23 novembre 2026 (7 jours avant publication, < 21 j). Annonce et bêta prouvées."
+      "note": "Citation + date de page 23/11/2026 (< 21 j). Annonce et bêta prouvées."
     },
     {
       "id": "a2",
@@ -32,7 +32,7 @@
       "source": "s1",
       "citation": "Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.",
       "statut": "verifiee",
-      "note": "Citation identique au sens : review, fix, approve ceux que la politique d'une équipe autorise."
+      "note": "Citation identique au sens."
     },
     {
       "id": "a3",
@@ -40,7 +40,7 @@
       "source": "s1",
       "citation": "Code Review is generally available, and PR Steward and Claude Approvals are in beta.",
       "statut": "verifiee",
-      "note": "Code Review generally available, PR Steward et Claude Approvals en beta : exact."
+      "note": "Exact."
     },
     {
       "id": "a4",
@@ -48,7 +48,7 @@
       "source": "s1",
       "citation": "PR Steward works to keep a PR green, but is designed not to approve or merge pull requests.",
       "statut": "verifiee",
-      "note": "Voix exacte ('pas conçu pour'). Suggestion : a l'écran, 'N'approuve pas' / 'Ne fusionne pas' sont plus absolus que 'designed not to' ; préférer 'Conçu pour ne pas approuver / fusionner'."
+      "note": "Voix et écran 'Conçu pour ne pas approuver/fusionner' conformes à 'designed not to'."
     },
     {
       "id": "a5",
@@ -56,15 +56,15 @@
       "source": "s1",
       "citation": "Claude can approve routine changes on its own if the policy allows it",
       "statut": "verifiee",
-      "note": "Citation exacte. Scene politique 'SI TA POLITIQUE LE PERMET, PAS AVANT' = conditionnel de la source, sans règle inventée."
+      "note": "Citation exacte ; scène politique cohérente (conditionnel de la source)."
     },
     {
       "id": "a6",
       "texte": "Claude Ship est disponible sur les plans Team et Enterprise, pour des dépôts GitHub",
       "source": "s1",
       "citation": "Claude Ship is available on Claude Team and Enterprise plans for repositories on GitHub.",
-      "statut": "citation_ok",
-      "note": "La source dit 'available on Team and Enterprise plans' ; la voix (scène limites) et description_youtube disent 'réservé aux plans' = exclusivité non prouvée. Corriger : 'c'est disponible sur les plans Team et Enterprise, pour des dépôts GitHub' et 'Disponible sur les plans Team et Enterprise' en description YouTube."
+      "statut": "verifiee",
+      "note": "Corrigé : voix scène limites et description YouTube disent 'disponible sur les plans Team et Enterprise', conforme à la source ; plus d'exclusivité affirmée."
     },
     {
       "id": "a7",
@@ -72,7 +72,7 @@
       "source": "s1",
       "citation": "Claude Ship is not available to organizations with Zero Data Retention",
       "statut": "verifiee",
-      "note": "Citation exacte (la phrase continue : HIPAA, clés gérées par le client, non mentionnés, pas de contradiction). Texte écran 'Pas de rétention de données zéro' ambigu : préférer 'Pas pour la rétention de données zéro'."
+      "note": "Citation exacte ; écran 'Hors rétention de données zéro' clair."
     }
   ],
   "scenes": [
@@ -247,7 +247,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "redige",
+  "statut": "voix",
   "diffusion": {},
   "journal": [
     {
@@ -304,6 +304,46 @@
       "date": "2026-11-28T13:53:06.000Z",
       "etape": "verifier",
       "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:53:11.910Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Corrigé : voix scène limites et description YouTube disent 'disponible sur les plans Team et Enterprise', conforme à la source ; plus d'exclusivité affirmée."
+    },
+    {
+      "date": "2026-11-28T13:53:12.740Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation + date de page 23/11/2026 (< 21 j). Annonce et bêta prouvées."
+    },
+    {
+      "date": "2026-11-28T13:53:13.590Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation identique au sens."
+    },
+    {
+      "date": "2026-11-28T13:53:14.299Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Exact."
+    },
+    {
+      "date": "2026-11-28T13:53:14.953Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Voix et écran 'Conçu pour ne pas approuver/fusionner' conformes à 'designed not to'."
+    },
+    {
+      "date": "2026-11-28T13:53:15.588Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte ; scène politique cohérente (conditionnel de la source)."
+    },
+    {
+      "date": "2026-11-28T13:53:16.230Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Citation exacte ; écran 'Hors rétention de données zéro' clair."
+    },
+    {
+      "date": "2026-11-28T13:53:44.936Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 41.5 s"
     }
   ]
 }

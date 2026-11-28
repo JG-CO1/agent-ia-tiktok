@@ -1,5 +1,5 @@
 # https://github.com/Graphify-Labs/graphify
-# consulté le 2026-11-28T13:52:34.396Z via raw:README (v8)
+# consulté le 2026-11-28T13:53:26.891Z via raw:README (v8)
 
 Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.
 <p align="center">
