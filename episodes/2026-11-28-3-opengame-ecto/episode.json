@@ -243,7 +243,11 @@
     "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
   },
   "statut": "qc_ok",
-  "diffusion": {},
+  "diffusion": {
+    "revue": {
+      "release": "videos-2026-11"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-28T13:49:07.995Z",
