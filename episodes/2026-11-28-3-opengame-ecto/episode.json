@@ -242,7 +242,7 @@
     ],
     "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
   },
-  "statut": "voix",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -309,6 +309,16 @@
       "date": "2026-11-28T13:52:19.334Z",
       "etape": "voix",
       "message": "elevenlabs eleven_v4 — 35.4 s"
+    },
+    {
+      "date": "2026-11-28T14:00:04.981Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (36.3 s) en 434 s"
+    },
+    {
+      "date": "2026-11-28T14:00:48.494Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }
