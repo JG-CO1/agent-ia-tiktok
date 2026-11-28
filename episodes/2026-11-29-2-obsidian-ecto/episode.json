@@ -238,7 +238,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "voix",
+  "statut": "rendu",
   "diffusion": {},
   "journal": [
     {
@@ -295,6 +295,11 @@
       "date": "2026-11-28T13:52:26.205Z",
       "etape": "voix",
       "message": "elevenlabs eleven_v4 — 33.7 s"
+    },
+    {
+      "date": "2026-11-28T14:06:56.313Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (34.6 s) en 404 s"
     }
   ]
 }
