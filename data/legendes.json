@@ -20,6 +20,15 @@
       "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
     },
     {
+      "id": "2026-11-28-3-opengame-ecto",
+      "titre": "OpenGame : remixer un jeu avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-28T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "OpenGame : un dépôt open source (Apache-2.0) avec 25 jeux à remixer, branchable à Claude Code. La publication guidée sur les plateformes n'est pas encore là. Quel jeu tu remixerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #opengame #apprendresurtiktok",
+      "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
+    },
+    {
       "id": "2026-11-29-1-graphify-graphe-code",
       "titre": "Claude Code : transforme ton code en graphe interrogeable",
       "format": "decouverte",

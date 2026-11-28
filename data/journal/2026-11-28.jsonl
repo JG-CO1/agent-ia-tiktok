@@ -1002,40 +1002,8 @@
 {"date":"2026-11-28T17:20:05.314Z","niveau":"ok","etape":"publication","message":"2026-11-28-3-opengame-studio-jeux-agents : TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgSxo6Eh2nV/"}
 {"date":"2026-11-28T17:20:05.326Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-11-28T17:20:05.658Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 2 brouillon(s) à publier"}
-{"date":"2026-11-28T14:04:56.859Z","niveau":"info","etape":"rendu","message":"70 %"}
-{"date":"2026-11-28T14:06:09.277Z","niveau":"info","etape":"rendu","message":"80 %"}
-{"date":"2026-11-28T14:06:37.201Z","niveau":"info","etape":"rendu","message":"90 %"}
-{"date":"2026-11-28T14:06:47.078Z","niveau":"info","etape":"rendu","message":"100 %"}
-{"date":"2026-11-28T14:06:56.311Z","niveau":"ok","etape":"rendu","message":"episodes/2026-11-29-2-obsidian-ecto/video.mp4 (34.6 s de vidéo, rendu en 404 s)"}
-{"date":"2026-11-28T14:06:57.374Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
-{"date":"2026-11-28T14:07:04.386Z","niveau":"info","etape":"rendu","message":"0 %"}
-{"date":"2026-11-28T14:07:06.717Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"faits_verifies — 7/7 affirmations vérifiées (2026-11-28T13:50:30.869Z)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 100/100 mots minutés"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"warn","etape":"qc","message":"reperes_mots — introuvables : limites: « relecture » (relecture)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"duree — 34.7 s (cible 30–60 s)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"poids — 22.6 Mo"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"crete — crête -1.0 dBFS"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"warn","etape":"qc","message":"orthographe — 1 mot(s) inconnu(s) à relire : (hunspell indisponible : apt-get install hunspell hunspell-fr)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
-{"date":"2026-11-28T14:07:06.718Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
-{"date":"2026-11-28T14:08:32.367Z","niveau":"info","etape":"rendu","message":"10 %"}
-{"date":"2026-11-28T14:09:11.265Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-11-28T17:29:31.797Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : shbwgdWGZ8o [uploaded]"}
+{"date":"2026-11-28T17:29:34.894Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/49"}
+{"date":"2026-11-28T17:29:37.010Z","niveau":"info","etape":"youtube","message":"shbwgdWGZ8o : toujours private, nouvel essai dans 30 s"}
+{"date":"2026-11-28T17:30:10.528Z","niveau":"ok","etape":"revue","message":"2026-11-28-3-opengame-ecto approuvé"}
+{"date":"2026-11-28T17:30:10.965Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier"}
