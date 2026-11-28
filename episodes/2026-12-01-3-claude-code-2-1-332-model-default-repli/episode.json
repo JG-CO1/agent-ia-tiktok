@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "id": "2026-12-01-3-claude-code-2-1-332-model-default-repli",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-01T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.332 : --model default et le choix Default passent à un modèle plus ancien quand le modèle n'est pas disponible, au lieu de s'arrêter sur une erreur",
+  "angle": "Entrée du changelog de Claude Code 2.1.332 (25/11/2026), distincte de celle déjà traitée (skills MCP). Limite : en mode auto, seulement vers un modèle que le mode auto accepte. Aucun mot qui suppose le jour de production.",
+  "accroche": "ARRÊTE DE SCROLLER !!! T'as failli louper un changement de Claude Code ! REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "titre": "Claude Code — changelog officiel",
+      "type": "officielle",
+      "date_publication": "2026-11-25",
+      "consultee_le": "2026-11-28T14:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le changelog date la version 2.1.332 de Claude Code du 25 novembre 2026",
+      "source": "s1",
+      "citation": "November 25, 2026",
+      "statut": "verifiee",
+      "note": "Changelog s1 : '2.1.332 November 25, 2026' sur la ligne de version. Date < 21 jours (6 j à la publication). Npm non utilisé."
+    },
+    {
+      "id": "a2",
+      "texte": "Dans la 2.1.332, --model default et le choix Default passent à un modèle plus ancien quand ce modèle n'est pas disponible, au lieu de s'arrêter sur une erreur",
+      "source": "s1",
+      "citation": "to move to an older model when that model isn't available, instead of stopping with an error",
+      "statut": "verifiee",
+      "note": "Ligne 2.1.332 : 'Changed --model default and a Default pick to move to an older model when that model isn't available, instead of stopping with an error'. Traduction fidèle."
+    },
+    {
+      "id": "a3",
+      "texte": "En mode auto, le repli se fait seulement vers un modèle que le mode auto accepte",
+      "source": "s1",
+      "citation": "in auto mode, only to a model auto mode accepts",
+      "statut": "verifiee",
+      "note": "Même ligne : 'in auto mode, only to a model auto mode accepts'. Fidèle."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! T'as failli louper un changement de Claude Code ! REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Actu Claude Code"
+    },
+    {
+      "id": "version",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code *2.1.332*, datée du 25 novembre dans le changelog : un changement sur le modèle par défaut.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "the"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Claude Code 2.1.332",
+      "sur_titre": "25 novembre 2026"
+    },
+    {
+      "id": "repli",
+      "voix": "Avec *model default*, si le modèle n'est pas disponible, Claude Code passe à un modèle plus *ancien*. Au lieu de s'arrêter sur une erreur.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "titre": "Modèle indisponible",
+      "gauche": {
+        "nom": "Avant",
+        "points": [
+          "Arrêt sur une erreur"
+        ]
+      },
+      "droite": {
+        "nom": "2.1.332",
+        "points": [
+          "Repli sur un modèle plus ancien"
+        ]
+      }
+    },
+    {
+      "id": "auto",
+      "voix": "Attention : en mode *auto*, seulement vers un modèle que le mode auto accepte. Faut pas rêver, mon reuf !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Mode auto : repli limité",
+          "icone": "ShieldCheck",
+          "etat": "non",
+          "sur_mot": "auto"
+        },
+        {
+          "texte": "Seulement un modèle accepté en auto",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "accepte"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Voilà, respire. Dis-moi en commentaire : tu préfères un repli automatique, ou une erreur ? Abonne-toi, et à demain !",
+      "fantome": {
+        "colere": "calme"
+      },
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code 2.1.332 : repli sur un modèle plus ancien",
+    "description_youtube": "D'après le changelog officiel de Claude Code, la version 2.1.332 (25 novembre 2026) change --model default et le choix Default : quand le modèle n'est pas disponible, Claude Code passe à un modèle plus ancien au lieu de s'arrêter sur une erreur. En mode auto, le repli se fait seulement vers un modèle que le mode auto accepte. Source : le changelog officiel de Claude Code.",
+    "description_tiktok": "Claude Code 2.1.332 : si ton modèle par défaut n'est pas disponible, il passe à un modèle plus ancien au lieu de s'arrêter sur une erreur. En mode auto, seulement vers un modèle accepté en auto. Tu préfères le repli ou l'erreur ?",
+    "hashtags": [
+      "#claudecode",
+      "#changelog",
+      "#anthropic"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "changelog",
+      "2.1.332",
+      "modèle par défaut",
+      "anthropic"
+    ],
+    "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-28T13:47:08.826Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-11-28T13:47:10.833Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-11-28T13:47:23.204Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:47:34.902Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Changelog s1 : '2.1.332 November 25, 2026' sur la ligne de version. Date < 21 jours (6 j à la publication). Npm non utilisé."
+    },
+    {
+      "date": "2026-11-28T13:47:35.571Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Ligne 2.1.332 : 'Changed --model default and a Default pick to move to an older model when that model isn't available, instead of stopping with an error'. Traduction fidèle."
+    },
+    {
+      "date": "2026-11-28T13:47:36.028Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Même ligne : 'in auto mode, only to a model auto mode accepts'. Fidèle."
+    },
+    {
+      "date": "2026-11-28T13:48:00.462Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 30.8 s"
+    },
+    {
+      "date": "2026-11-28T13:52:24.194Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (31.7 s) en 258 s"
+    },
+    {
+      "date": "2026-11-28T13:52:35.223Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

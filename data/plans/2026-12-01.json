@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "planning-with-files : l'agent reprend son plan après /clear",
+      "angle": "Skill MIT (28 269 étoiles au 28/11) qui force l'agent à stocker plan, trouvailles et progression dans des fichiers Markdown ; reprise après /clear. Ne pas dire « nouveau » (créé en janvier). Sponsors dans le README : ne rien en dire.",
+      "sources": ["https://github.com/OthmanAdi/planning-with-files"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 3, "utilite": 4.5, "viralite": 3.5, "explicable_60s": 4.5, "fiabilite": 4.5 },
+      "pourquoi": "Absent de l'historique ; démonstration simple (avant/après /clear) ; actif (poussé le 25/11)."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : audit de design d'un site avec impeccable (critique / audit)",
+      "angle": "Idée à tester, sans revenu promis ; relecture humaine. Se démarquer de unslop (27/11) : ici le vocabulaire de commandes critique/audit/polish. À abandonner si trop proche de unslop à l'écriture.",
+      "sources": ["https://github.com/pbakaus/impeccable"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 2.5, "utilite": 4, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "118 317 étoiles, Apache-2.0, poussé le 28/11 ; README avec comparaison avant/après."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.332 : --model default se replie sur un modèle plus ancien au lieu d'échouer",
+      "angle": "Entrée distincte de celle déjà traitée le 26/11 (skills MCP). Changelog du 25/11, 6 jours à la sortie. Sans « aujourd'hui/hier ».",
+      "sources": ["https://code.claude.com/docs/en/changelog"],
+      "scores": { "interet_fr": 3, "nouveaute": 4, "utilite": 3.5, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude + changement concret ; source primaire datée."
+    }
+  ],
+  "reserve": [
+    { "format": "decouverte", "titre_de_travail": "rtk-ai/rtk : proxy CLI pour réduire les tokens", "sources": ["https://github.com/rtk-ai/rtk"], "pourquoi": "Double licence à expliquer ; proche de caveman." },
+    { "format": "actu", "titre_de_travail": "Claude Code 2.1.330 : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7", "sources": ["https://code.claude.com/docs/en/changelog"], "pourquoi": "Changelog du 20/11 (11 jours à la sortie)." }
+  ]
+}

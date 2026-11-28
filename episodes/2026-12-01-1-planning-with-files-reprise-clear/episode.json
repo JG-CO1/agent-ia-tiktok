@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "id": "2026-12-01-1-planning-with-files-reprise-clear",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-01T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "planning-with-files : une skill qui garde le plan de l'agent dans des fichiers Markdown pour reprendre après /clear",
+  "angle": "Skill MIT très suivie : le plan, les trouvailles et la progression sont écrits dans trois fichiers Markdown ; après /clear l'agent peut reprendre à partir d'eux. Limite honnête : la reprise automatique ne lit que les fichiers du projet. Pas présentée comme une nouveauté.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que ton agent reprenne son travail sans tout oublier, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/OthmanAdi/planning-with-files",
+      "titre": "GitHub — OthmanAdi/planning-with-files",
+      "type": "github",
+      "consultee_le": "2026-11-28T13:40:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/README.md",
+      "titre": "README de planning-with-files",
+      "type": "github",
+      "consultee_le": "2026-11-28T13:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:OthmanAdi/planning-with-files:licence=MIT",
+      "statut": "verifiee",
+      "note": "MIT confirmé par l'API GitHub"
+    },
+    {
+      "id": "a2",
+      "texte": "Le dépôt compte plus de 28 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:OthmanAdi/planning-with-files:etoiles>=28000",
+      "statut": "verifiee",
+      "note": "28269 étoiles, plus de 28 000 exact"
+    },
+    {
+      "id": "a3",
+      "texte": "Les trois fichiers du projet sont task_plan.md, findings.md et progress.md",
+      "source": "s2",
+      "citation": "The three project files are",
+      "statut": "verifiee",
+      "note": "README: trois fichiers, noms exacts"
+    },
+    {
+      "id": "a4",
+      "texte": "Après /clear, l'agent peut reprendre à partir de ces fichiers",
+      "source": "s2",
+      "citation": "your agent can pick up from those files.",
+      "statut": "verifiee",
+      "note": "README: After /clear, your agent can pick up from those files. Attention: la phrase 'Ça évite le trou de mémoire' n'est pas couverte"
+    },
+    {
+      "id": "a5",
+      "texte": "La reprise automatique ne lit que les fichiers du projet",
+      "source": "s2",
+      "citation": "Automatic recovery reads project files only.",
+      "statut": "verifiee",
+      "note": "README: Automatic recovery reads project files only"
+    },
+    {
+      "id": "a6",
+      "texte": "Dans Claude Code, on ajoute la place de marché avec /plugin marketplace add OthmanAdi/planning-with-files",
+      "source": "s2",
+      "citation": "/plugin marketplace add OthmanAdi/planning-with-files",
+      "statut": "verifiee",
+      "note": "Commande exacte du README"
+    },
+    {
+      "id": "a7",
+      "texte": "Puis on installe le plugin avec /plugin install planning-with-files@planning-with-files",
+      "source": "s2",
+      "citation": "/plugin install planning-with-files@planning-with-files",
+      "statut": "verifiee",
+      "note": "Commande exacte, ordre respecté"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que ton agent reprenne son travail sans tout oublier, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s2"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Skill Claude Code"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *planning-with-files* : une skill sous licence *MIT*, plus de 28 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "OthmanAdi/planning-with-files",
+      "description": "Persistent file-based planning for AI coding agents and long-running tasks.",
+      "etoiles": 28269,
+      "licence": "MIT",
+      "points": [
+        "Skill pour agents IA",
+        "Plan dans des fichiers Markdown"
+      ]
+    },
+    {
+      "id": "fichiers",
+      "voix": "Le principe : le plan vit dans trois fichiers *Markdown*. Le plan de tâche, les trouvailles, et la progression.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Trois fichiers",
+      "items": [
+        {
+          "texte": "task_plan.md",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "plan"
+        },
+        {
+          "texte": "findings.md",
+          "icone": "Search",
+          "etat": "ok",
+          "sur_mot": "trouvailles"
+        },
+        {
+          "texte": "progress.md",
+          "icone": "TrendingUp",
+          "etat": "ok",
+          "sur_mot": "progression"
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "voix": "Et après un *clear*, l'agent peut reprendre à partir de ces fichiers.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Après /clear",
+      "etapes": [
+        {
+          "titre": "Tu fais /clear",
+          "detail": "Le contexte est vidé",
+          "icone": "Terminal",
+          "sur_mot": "clear"
+        },
+        {
+          "titre": "L'agent reprend",
+          "detail": "À partir des fichiers",
+          "icone": "FolderGit2",
+          "sur_mot": "reprendre"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention : la reprise automatique ne lit que les fichiers du *projet*. Pas ta tête, mon reuf !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Lit seulement les fichiers du projet",
+          "icone": "Search",
+          "etat": "non",
+          "sur_mot": "projet"
+        },
+        {
+          "texte": "Pas de devinette : seulement les fichiers",
+          "icone": "Brain",
+          "etat": "non",
+          "sur_mot": "tête"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Dans Claude Code, deux *commandes*, l'une après l'autre.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Installation",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin marketplace add OthmanAdi/planning-with-files",
+          "sur_mot": "commandes"
+        },
+        {
+          "type": "cmd",
+          "texte": "/plugin install planning-with-files@planning-with-files"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : quelle tâche longue tu lui confierais en premier ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "planning-with-files : ton agent reprend après /clear",
+    "description_youtube": "planning-with-files est une skill sous licence MIT pour agents de code comme Claude Code. D'après son README, le plan vit dans trois fichiers Markdown (task_plan.md, findings.md et progress.md) et, après /clear, l'agent peut reprendre à partir de ces fichiers. Limite indiquée par le README : la reprise automatique ne lit que les fichiers du projet. Installation dans Claude Code : /plugin marketplace add OthmanAdi/planning-with-files puis /plugin install planning-with-files@planning-with-files. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "planning-with-files garde le plan de ton agent dans trois fichiers Markdown : après /clear, il peut reprendre à partir d'eux. Tu la testerais sur quelle tâche longue ?",
+    "hashtags": [
+      "#planningwithfiles",
+      "#claudecode",
+      "#skills"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "planning-with-files",
+      "agent ia",
+      "mémoire"
+    ],
+    "commentaire_epingle": "Quelle tâche longue tu confierais à un agent qui reprend après /clear ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-28T13:21:26.170Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-11-28T13:22:20.199Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-11-28T13:22:22.297Z",
+      "etape": "verifier",
+      "message": "2 problème(s)"
+    },
+    {
+      "date": "2026-11-28T13:22:29.128Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:22:46.193Z",
+      "etape": "verificateur",
+      "message": "a1 OK : MIT confirmé par l'API GitHub"
+    },
+    {
+      "date": "2026-11-28T13:22:47.693Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 28269 étoiles, plus de 28 000 exact"
+    },
+    {
+      "date": "2026-11-28T13:22:48.100Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README: trois fichiers, noms exacts"
+    },
+    {
+      "date": "2026-11-28T13:22:48.533Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README: After /clear, your agent can pick up from those files"
+    },
+    {
+      "date": "2026-11-28T13:22:48.943Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README: Automatic recovery reads project files only"
+    },
+    {
+      "date": "2026-11-28T13:22:49.370Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Commande exacte, bloc Claude Code plugin route"
+    },
+    {
+      "date": "2026-11-28T13:22:49.771Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Commande exacte, même bloc, ordre respecté"
+    },
+    {
+      "date": "2026-11-28T13:23:10.561Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:23:39.441Z",
+      "etape": "verificateur",
+      "message": "a1 OK : MIT confirmé par l'API GitHub"
+    },
+    {
+      "date": "2026-11-28T13:23:39.876Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 28269 étoiles, plus de 28 000 exact"
+    },
+    {
+      "date": "2026-11-28T13:23:40.310Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README: trois fichiers, noms exacts"
+    },
+    {
+      "date": "2026-11-28T13:23:40.975Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README: After /clear, your agent can pick up from those files. Attention: la phrase 'Ça évite le trou de mémoire' n'est pas couverte"
+    },
+    {
+      "date": "2026-11-28T13:23:41.390Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README: Automatic recovery reads project files only"
+    },
+    {
+      "date": "2026-11-28T13:23:41.812Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Commande exacte du README"
+    },
+    {
+      "date": "2026-11-28T13:23:42.178Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Commande exacte, ordre respecté"
+    },
+    {
+      "date": "2026-11-28T13:23:59.217Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:24:21.537Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 34.5 s"
+    },
+    {
+      "date": "2026-11-28T13:29:25.504Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (35.4 s) en 288 s"
+    },
+    {
+      "date": "2026-11-28T13:29:59.877Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
