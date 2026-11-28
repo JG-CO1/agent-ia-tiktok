@@ -242,7 +242,7 @@
     ],
     "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 49,
@@ -341,6 +341,11 @@
       "date": "2026-11-28T17:30:07.788Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-28T19:00:00+01:00"
+    },
+    {
+      "date": "2026-11-28T17:31:46.000Z",
+      "etape": "publication",
+      "message": "YouTube public (heure programmée dépassée à l'envoi). TikTok et Instagram NON envoyés volontairement : l'ancienne version d'OpenGame y est déjà publiée (doublon à éviter)."
     }
   ]
 }
