@@ -218,10 +218,10 @@
     "youtube": {
       "id": "ynhVEgJ17Sk",
       "url": "https://youtube.com/shorts/ynhVEgJ17Sk",
-      "statut": "public",
+      "statut": "supprime",
       "programme_pour": "2026-11-28T17:15:00Z",
-      "verifie_le": "2026-11-28T17:18:36.316Z",
-      "retrait_demande": true
+      "retrait_demande": true,
+      "verifie_le": "2026-11-28T17:18:36.316Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7713272649098905603",
@@ -337,6 +337,11 @@
       "date": "2026-11-28T17:32:40.000Z",
       "etape": "rejet",
       "message": "Retrait de la copie YouTube publique demandé par le propriétaire : remplacée par la version au style Ecto 2026-11-28-3-opengame-ecto (TikTok et Instagram gardent cette version)."
+    },
+    {
+      "date": "2026-11-28T17:33:43.207Z",
+      "etape": "rejet",
+      "message": "Copie YouTube supprimée (épisode rejeté)"
     }
   ]
 }
