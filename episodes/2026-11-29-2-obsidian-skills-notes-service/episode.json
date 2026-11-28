@@ -206,7 +206,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "programme",
+  "statut": "rejete",
   "diffusion": {
     "revue": {
       "issue": 40,
@@ -306,6 +306,11 @@
       "date": "2026-11-26T20:38:42.792Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-29T13:00:00+01:00"
+    },
+    {
+      "date": "2026-11-28T22:50:59.000Z",
+      "etape": "rejet",
+      "message": "Remplacée par la version au style Ecto 2026-11-29-2-obsidian-ecto (programmée sur YouTube, confirmée)."
     }
   ]
 }
