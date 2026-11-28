@@ -988,3 +988,9 @@
 {"date":"2026-11-28T14:00:48.494Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
 {"date":"2026-11-28T14:02:37.323Z","niveau":"erreur","etape":"youtube","message":"YouTube : limite d'envois de la chaîne atteinte sur 24 h (uploadLimitExceeded). La vidéo est sauvegardée dans la Release : relancer l'envoi en revue (Production avec la date de l'épisode) quand les envois de la veille ont plus de 24 h. Pour l'éviter : étaler les envois (refus constaté au 11e envoi en 24 h)."}
 {"date":"2026-11-28T14:02:37.714Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 5 brouillon(s) à publier (inchangé)"}
+{"date":"2026-11-28T14:01:38.212Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-11-28T14:02:22.231Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-11-28T14:02:47.270Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-11-28T14:03:10.266Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-11-28T14:03:34.185Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-11-28T14:03:59.513Z","niveau":"info","etape":"rendu","message":"60 %"}
