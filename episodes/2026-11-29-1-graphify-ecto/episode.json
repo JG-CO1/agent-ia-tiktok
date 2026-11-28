@@ -263,7 +263,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "redige",
+  "statut": "voix",
   "diffusion": {},
   "journal": [
     {
@@ -360,6 +360,11 @@
       "date": "2026-11-28T13:53:34.172Z",
       "etape": "verificateur",
       "message": "a9 OK : Texte reformule, limite a 'graphify install' une seule fois : prouve par 'Then run graphify install once.' ; uv couvert par a11"
+    },
+    {
+      "date": "2026-11-28T13:54:02.136Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 40.6 s"
     }
   ]
 }
