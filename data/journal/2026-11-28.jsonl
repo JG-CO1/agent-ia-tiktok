@@ -135,3 +135,8 @@
 {"date":"2026-11-28T07:23:17.131Z","niveau":"ok","etape":"publication","message":"2026-11-28-1-kurocat-ecto : TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DgRtUmLBJDo/"}
 {"date":"2026-11-28T07:23:17.146Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-11-28T07:23:17.699Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-11-28T13:19:33.120Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-11-28T13:19:39.484Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7713211021531449366)"}
+{"date":"2026-11-28T13:23:30.612Z","niveau":"ok","etape":"publication","message":"2026-11-28-2-ocr-relecture-code-service : TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DgSWhqehSRn/"}
+{"date":"2026-11-28T13:23:30.622Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-11-28T13:23:31.022Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 5 brouillon(s) à publier"}

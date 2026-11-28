@@ -833,6 +833,33 @@
         "permalien": "https://www.instagram.com/reel/DgRtUmLBJDo/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-11-28-2-ocr-relecture-code-service",
+      "date": "2026-11-28T13:00:00+01:00",
+      "titre": "Idée à tester : pré-relecture de code avec un agent",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : pré-relecture de code automatisée avec open-code-review",
+      "sources": [
+        "https://github.com/alibaba/open-code-review",
+        "https://raw.githubusercontent.com/alibaba/open-code-review/HEAD/README.md"
+      ],
+      "youtube": {
+        "id": "PIjVEw3MFZY",
+        "url": "https://youtube.com/shorts/PIjVEw3MFZY",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713211021531449366",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18115774184229149",
+        "permalien": "https://www.instagram.com/reel/DgSWhqehSRn/",
+        "statut": "publie"
+      }
     }
   ]
 }

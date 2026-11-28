@@ -211,7 +211,7 @@
     ],
     "commentaire_epingle": "Tu ferais relire ton code par un agent avant de livrer ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 37,
@@ -221,9 +221,22 @@
     "youtube": {
       "id": "PIjVEw3MFZY",
       "url": "https://youtube.com/shorts/PIjVEw3MFZY",
-      "statut": "programme",
-      "verifie_le": "2026-11-26T20:14:11.699Z",
-      "programme_pour": "2026-11-28T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-11-28T13:15:00Z",
+      "verifie_le": "2026-11-28T13:19:34.153Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7713211021531449366",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-11-28T13:22:19.432Z"
+    },
+    "instagram": {
+      "conteneur": "18176420041415126",
+      "media_id": "18115774184229149",
+      "permalien": "https://www.instagram.com/reel/DgSWhqehSRn/",
+      "statut": "publie",
+      "verifie_le": "2026-11-28T13:23:28.191Z"
     }
   },
   "journal": [
@@ -301,6 +314,11 @@
       "date": "2026-11-26T20:14:11.699Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-28T13:00:00+01:00"
+    },
+    {
+      "date": "2026-11-28T13:23:28.191Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DgSWhqehSRn/"
     }
   ]
 }
