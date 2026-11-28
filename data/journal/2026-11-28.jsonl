@@ -1047,4 +1047,9 @@
 {"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
-{"date":"2026-11-28T22:47:46.533Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-11-28T22:49:26.678Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : utW0zYzexTw [uploaded]"}
+{"date":"2026-11-28T22:49:29.029Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/51"}
+{"date":"2026-11-28T22:49:30.479Z","niveau":"info","etape":"youtube","message":"utW0zYzexTw : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-11-28T22:50:02.001Z","niveau":"ok","etape":"youtube","message":"utW0zYzexTw programmée pour 2026-11-29T13:15:00Z"}
+{"date":"2026-11-28T22:50:04.118Z","niveau":"ok","etape":"revue","message":"2026-11-29-2-obsidian-ecto approuvé"}
+{"date":"2026-11-28T22:50:04.840Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 1 brouillon(s) à publier"}
