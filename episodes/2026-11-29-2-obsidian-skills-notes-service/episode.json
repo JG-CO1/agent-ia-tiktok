@@ -216,9 +216,9 @@
     "youtube": {
       "id": "4MkNIo2oyxM",
       "url": "https://youtube.com/shorts/4MkNIo2oyxM",
-      "statut": "programme",
-      "verifie_le": "2026-11-26T20:38:42.792Z",
-      "programme_pour": "2026-11-29T13:15:00Z"
+      "statut": "supprime",
+      "programme_pour": "2026-11-29T13:15:00Z",
+      "verifie_le": "2026-11-26T20:38:42.792Z"
     }
   },
   "journal": [
@@ -311,6 +311,11 @@
       "date": "2026-11-28T22:50:59.000Z",
       "etape": "rejet",
       "message": "Remplacée par la version au style Ecto 2026-11-29-2-obsidian-ecto (programmée sur YouTube, confirmée)."
+    },
+    {
+      "date": "2026-11-28T22:52:03.177Z",
+      "etape": "rejet",
+      "message": "Copie YouTube supprimée (épisode rejeté)"
     }
   ]
 }
