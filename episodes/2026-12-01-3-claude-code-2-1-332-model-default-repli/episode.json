@@ -158,7 +158,11 @@
     "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
   },
   "statut": "qc_ok",
-  "diffusion": {},
+  "diffusion": {
+    "revue": {
+      "release": "videos-2026-12"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-28T13:47:08.826Z",

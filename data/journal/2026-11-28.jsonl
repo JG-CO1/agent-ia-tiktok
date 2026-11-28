@@ -586,3 +586,15 @@
 {"date":"2026-11-28T13:52:35.223Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-11-28T13:52:35.223Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-11-28T13:52:35.223Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-11-28T13:54:03.634Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : qStkgMmOY4k [uploaded]"}
+{"date":"2026-11-28T13:54:06.800Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/47"}
+{"date":"2026-11-28T13:54:07.760Z","niveau":"info","etape":"youtube","message":"qStkgMmOY4k : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-11-28T13:54:38.229Z","niveau":"ok","etape":"youtube","message":"qStkgMmOY4k programmée pour 2026-12-01T07:15:00Z"}
+{"date":"2026-11-28T13:54:40.497Z","niveau":"ok","etape":"revue","message":"2026-12-01-1-planning-with-files-reprise-clear approuvé"}
+{"date":"2026-11-28T13:54:47.647Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : loCPXZZOxKs [uploaded]"}
+{"date":"2026-11-28T13:54:50.630Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/48"}
+{"date":"2026-11-28T13:54:52.059Z","niveau":"info","etape":"youtube","message":"loCPXZZOxKs : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-11-28T13:55:22.872Z","niveau":"ok","etape":"youtube","message":"loCPXZZOxKs programmée pour 2026-12-01T13:15:00Z"}
+{"date":"2026-11-28T13:55:25.112Z","niveau":"ok","etape":"revue","message":"2026-12-01-2-impeccable-audit-design-service approuvé"}
+{"date":"2026-11-28T13:55:29.810Z","niveau":"erreur","etape":"youtube","message":"YouTube : limite d'envois de la chaîne atteinte sur 24 h (uploadLimitExceeded). La vidéo est sauvegardée dans la Release : relancer l'envoi en revue (Production avec la date de l'épisode) quand les envois de la veille ont plus de 24 h. Pour l'éviter : étaler les envois (refus constaté au 11e envoi en 24 h)."}
+{"date":"2026-11-28T13:55:30.175Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 5 brouillon(s) à publier (inchangé)"}
