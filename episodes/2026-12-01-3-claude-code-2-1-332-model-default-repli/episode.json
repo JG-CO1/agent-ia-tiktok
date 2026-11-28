@@ -157,10 +157,19 @@
     ],
     "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
   },
-  "statut": "qc_ok",
+  "statut": "programme",
   "diffusion": {
     "revue": {
+      "issue": 50,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/50",
       "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "VJ_mOLECTxc",
+      "url": "https://youtube.com/shorts/VJ_mOLECTxc",
+      "statut": "programme",
+      "verifie_le": "2026-11-28T21:42:58.789Z",
+      "programme_pour": "2026-12-01T17:15:00Z"
     }
   },
   "journal": [
@@ -208,6 +217,16 @@
       "date": "2026-11-28T13:52:35.223Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-28T21:42:26.709Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/50"
+    },
+    {
+      "date": "2026-11-28T21:42:58.790Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-01T19:00:00+01:00"
     }
   ]
 }

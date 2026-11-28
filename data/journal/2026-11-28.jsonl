@@ -1011,3 +1011,10 @@
 {"date":"2026-11-28T17:33:43.211Z","niveau":"ok","etape":"revue","message":"1 copie(s) YouTube supprimée(s)"}
 {"date":"2026-11-28T17:33:43.601Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
 {"date":"2026-11-28T17:33:43.931Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 1 brouillon(s) à publier"}
+{"date":"2026-11-28T21:42:21.417Z","niveau":"info","etape":"revue","message":"2026-12-01-3-claude-code-2-1-332-model-default-repli : vidéo reprise de la Release videos-2026-12"}
+{"date":"2026-11-28T21:42:23.894Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : VJ_mOLECTxc [uploaded]"}
+{"date":"2026-11-28T21:42:26.709Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/50"}
+{"date":"2026-11-28T21:42:27.892Z","niveau":"info","etape":"youtube","message":"VJ_mOLECTxc : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-11-28T21:42:58.789Z","niveau":"ok","etape":"youtube","message":"VJ_mOLECTxc programmée pour 2026-12-01T17:15:00Z"}
+{"date":"2026-11-28T21:43:01.466Z","niveau":"ok","etape":"revue","message":"2026-12-01-3-claude-code-2-1-332-model-default-repli approuvé"}
+{"date":"2026-11-28T21:43:01.827Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 1 brouillon(s) à publier (inchangé)"}
