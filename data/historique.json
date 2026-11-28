@@ -860,6 +860,33 @@
         "permalien": "https://www.instagram.com/reel/DgSWhqehSRn/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-11-28-3-opengame-studio-jeux-agents",
+      "date": "2026-11-28T19:00:00+01:00",
+      "titre": "OpenGame : remixer un jeu avec Claude Code",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "OpenGame : un studio de jeux open source piloté par des agents dont Claude Code",
+      "sources": [
+        "https://github.com/nexu-io/opengame",
+        "https://raw.githubusercontent.com/nexu-io/opengame/HEAD/README.md"
+      ],
+      "youtube": {
+        "id": "ynhVEgJ17Sk",
+        "url": "https://youtube.com/shorts/ynhVEgJ17Sk",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713272649098905603",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18070568159716561",
+        "permalien": "https://www.instagram.com/reel/DgSxo6Eh2nV/",
+        "statut": "publie"
+      }
     }
   ]
 }
