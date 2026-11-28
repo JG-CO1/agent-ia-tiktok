@@ -994,3 +994,6 @@
 {"date":"2026-11-28T14:03:10.266Z","niveau":"info","etape":"rendu","message":"40 %"}
 {"date":"2026-11-28T14:03:34.185Z","niveau":"info","etape":"rendu","message":"50 %"}
 {"date":"2026-11-28T14:03:59.513Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-11-28T15:33:08.317Z","niveau":"ok","etape":"stats","message":"32 épisode(s) suivis"}
+{"date":"2026-11-28T15:33:08.757Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-11-28.md (32 vidéo(s))"}
+{"date":"2026-11-28T15:33:09.175Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 1 brouillon(s) à publier"}
