@@ -1,8 +1,8 @@
 {
   "episode": "2026-11-29-2-obsidian-ecto",
-  "date": "2026-11-28T14:07:06.717Z",
+  "date": "2026-11-28T22:47:38.104Z",
   "ok": true,
-  "publiable": false,
+  "publiable": true,
   "fantome_version": "d2d6870cfa8b",
   "checks": [
     {
@@ -172,6 +172,8 @@
     "(hunspell indisponible : apt-get install hunspell hunspell-fr)"
   ],
   "revue_visuelle": {
-    "statut": "a_faire"
+    "statut": "ok",
+    "note": "Planche relue : hook en furie, calme avec fleur, fiche dépôt lisible, terminal et idée à tester lisibles, limites honnêtes affichées (aucun revenu garanti), colère avec pétales et fissures légères, retour au calme avec couverture, CTA lisible. Sous-titres non masqués.",
+    "date": "2026-11-28T22:47:38.103Z"
   }
 }

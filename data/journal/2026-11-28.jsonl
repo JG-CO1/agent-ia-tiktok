@@ -1018,3 +1018,32 @@
 {"date":"2026-11-28T21:42:58.789Z","niveau":"ok","etape":"youtube","message":"VJ_mOLECTxc programmée pour 2026-12-01T17:15:00Z"}
 {"date":"2026-11-28T21:43:01.466Z","niveau":"ok","etape":"revue","message":"2026-12-01-3-claude-code-2-1-332-model-default-repli approuvé"}
 {"date":"2026-11-28T21:43:01.827Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 1 brouillon(s) à publier (inchangé)"}
+{"date":"2026-11-28T22:47:21.878Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-11-28T22:47:38.104Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"faits_verifies — 7/7 affirmations vérifiées (2026-11-28T13:50:30.869Z)"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 100/100 mots minutés"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"warn","etape":"qc","message":"reperes_mots — introuvables : limites: « relecture » (relecture)"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"duree — 34.7 s (cible 30–60 s)"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"poids — 22.6 Mo"}
+{"date":"2026-11-28T22:47:38.105Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"crete — crête -1.0 dBFS"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"warn","etape":"qc","message":"orthographe — 1 mot(s) inconnu(s) à relire : (hunspell indisponible : apt-get install hunspell hunspell-fr)"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-28T22:47:38.106Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-28T22:47:38.107Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}

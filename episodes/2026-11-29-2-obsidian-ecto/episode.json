@@ -238,7 +238,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "rendu",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -300,6 +300,11 @@
       "date": "2026-11-28T14:06:56.313Z",
       "etape": "rendu",
       "message": "Vidéo rendue (34.6 s) en 404 s"
+    },
+    {
+      "date": "2026-11-28T22:47:38.107Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }
