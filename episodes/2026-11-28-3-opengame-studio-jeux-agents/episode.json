@@ -208,7 +208,7 @@
     ],
     "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
   },
-  "statut": "publie",
+  "statut": "rejete",
   "diffusion": {
     "revue": {
       "issue": 38,
@@ -220,7 +220,8 @@
       "url": "https://youtube.com/shorts/ynhVEgJ17Sk",
       "statut": "public",
       "programme_pour": "2026-11-28T17:15:00Z",
-      "verifie_le": "2026-11-28T17:18:36.316Z"
+      "verifie_le": "2026-11-28T17:18:36.316Z",
+      "retrait_demande": true
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7713272649098905603",
@@ -331,6 +332,11 @@
       "date": "2026-11-28T17:20:02.580Z",
       "etape": "publication",
       "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgSxo6Eh2nV/"
+    },
+    {
+      "date": "2026-11-28T17:32:40.000Z",
+      "etape": "rejet",
+      "message": "Retrait de la copie YouTube publique demandé par le propriétaire : remplacée par la version au style Ecto 2026-11-28-3-opengame-ecto (TikTok et Instagram gardent cette version)."
     }
   ]
 }

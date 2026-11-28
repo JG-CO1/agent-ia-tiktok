@@ -249,7 +249,9 @@ export async function purgerRejets(): Promise<number> {
   for (const id of listEpisodes()) {
     const ep = loadEpisode(id);
     const v = ep.diffusion.youtube;
-    if (ep.statut !== "rejete" || !v || v.statut === "supprime" || v.statut === "public" || v.statut === "erreur") continue;
+    if (ep.statut !== "rejete" || !v || v.statut === "supprime" || v.statut === "erreur") continue;
+    // une vidéo déjà publique n'est supprimée que sur demande explicite du propriétaire (marqueur retrait_demande)
+    if (v.statut === "public" && !v.retrait_demande) continue;
     try {
       await yt.remove(v.id);
       ep.diffusion.youtube = { ...v, statut: "supprime" };

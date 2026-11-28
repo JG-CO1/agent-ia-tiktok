@@ -280,6 +280,8 @@ export const EpisodeSchema = z
             url: z.string(),
             statut: z.enum(["prive_revue", "programme", "public", "supprime", "erreur"]),
             programme_pour: z.string().optional(),
+            /** Retrait d'une vidéo DÉJÀ publique, demandé explicitement par le propriétaire : sans ce marqueur, jamais de suppression d'une vidéo publique. */
+            retrait_demande: z.boolean().optional(),
             verifie_le: z.string().optional(),
             erreur: z.string().optional(),
           })
