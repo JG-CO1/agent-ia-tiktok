@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-28T13:52:34.396Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "http": 200,
+      "url_finale": "https://github.com/Graphify-Labs/graphify",
+      "via": "raw:README (v8)",
+      "octets": 43932,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 154449,
+      "statut": "verifiee"
+    },
+    {
+      "id": "a2",
+      "citation": "api_ok",
+      "valeur_api": "Apache-2.0",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a8",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a9",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a10",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a11",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "Graphify-Labs/graphify",
+      "faits": {
+        "etoiles": 154449,
+        "licence": "Apache-2.0",
+        "pousse_le": "2026-11-28T04:04:49Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

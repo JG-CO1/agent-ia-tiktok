@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "id": "2026-11-29-1-graphify-ecto",
+  "creneau": "matin",
+  "publication_prevue": "2026-11-29T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Graphify : un skill /graphify pour Claude Code qui transforme un dossier de code en graphe de connaissances interrogeable, analysé en local",
+  "angle": "Au lieu de relire tout le code, tu lances /graphify dans Claude Code : il construit un graphe (page HTML, rapport, JSON). Pour du code seul, l'analyse est locale, sans modèle ni clé API. Dépôt Apache-2.0 déjà très suivi (pas une nouveauté).",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux comprendre ton code en un clin d'œil, mais tu scrolles bêtement ?",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "titre": "Graphify-Labs/graphify — Turn your codebase into a queryable knowledge graph (GitHub)",
+      "type": "github",
+      "date_publication": "2026-11-26",
+      "consultee_le": "2026-11-26T20:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt dépasse les 150 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:Graphify-Labs/graphify:etoiles>=150000",
+      "statut": "verifiee",
+      "note": "API 154448 >= 150000 ; voix 'plus de 150 000' exacte. Attention : la scene repo affiche etoiles=153797, valeur differente de l'API actuelle (154448) mais coherente avec >150000"
+    },
+    {
+      "id": "a2",
+      "texte": "Le dépôt est sous licence Apache-2.0",
+      "source": "s1",
+      "citation": "api:github:Graphify-Labs/graphify:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "Licence Apache-2.0 confirmee par l'API GitHub (et badge README)"
+    },
+    {
+      "id": "a3",
+      "texte": "Graphify transforme un code source en graphe de connaissances interrogeable",
+      "source": "s1",
+      "citation": "Turn your codebase into a queryable knowledge graph.",
+      "statut": "verifiee",
+      "note": "Citation README ligne 40 identique ; 'code source' = codebase"
+    },
+    {
+      "id": "a4",
+      "texte": "On ouvre son assistant et on tape /graphify suivi d'un point",
+      "source": "s1",
+      "citation": "Open your AI assistant and type /graphify .",
+      "statut": "verifiee",
+      "note": "README : Open your AI assistant and type /graphify . ; voix 'slash devant puis un point' exacte. Mineur : 'Il construit le graphe du dossier' (scene commande) s'appuie sur la ligne README '/graphify .  # build graph for current folder', non citee"
+    },
+    {
+      "id": "a5",
+      "texte": "Il produit une page graph.html à ouvrir dans un navigateur",
+      "source": "s1",
+      "citation": "open in any browser: click nodes, filter, search",
+      "statut": "verifiee",
+      "note": "Arborescence README : graph.html ouvert dans n'importe quel navigateur (nom de fichier sur la meme ligne que la citation)"
+    },
+    {
+      "id": "a6",
+      "texte": "Il produit aussi un rapport GRAPH_REPORT.md avec les concepts clés",
+      "source": "s1",
+      "citation": "the highlights: key concepts, surprising connections, suggested questions",
+      "statut": "verifiee",
+      "note": "Arborescence README : GRAPH_REPORT.md = key concepts (nom de fichier sur la meme ligne que la citation)"
+    },
+    {
+      "id": "a7",
+      "texte": "Le code est analysé en local par AST, sans modèle, rien ne quitte la machine",
+      "source": "s1",
+      "citation": "Code is parsed with tree-sitter AST: deterministic, no LLM, nothing leaves your machine.",
+      "statut": "verifiee",
+      "note": "Scene rien corrigee (voix et titre 'TON CODE NE QUITTE PAS TA MACHINE') : limite au code, conforme a la citation et a la scene local"
+    },
+    {
+      "id": "a8",
+      "texte": "Un corpus de code seul ne demande aucune clé API",
+      "source": "s1",
+      "citation": "A code-only corpus requires no API key",
+      "statut": "verifiee",
+      "note": "README : A code-only corpus requires no API key ; voix/ecran 'code seul ... sans cle API' correct"
+    },
+    {
+      "id": "a9",
+      "texte": "On installe avec uv puis on lance graphify install une fois",
+      "source": "s1",
+      "citation": "Then run `graphify install` once.",
+      "statut": "rejetee",
+      "note": "Texte a9 cite toujours 'avec uv' alors que sa citation ne prouve que 'graphify install une fois' (uv est dans a11). Reformuler a9 : 'Après l'installation, on lance graphify install une seule fois' puis a9 sera ok"
+    },
+    {
+      "id": "a10",
+      "texte": "C'est un skill /graphify pour Claude Code, Cursor, Codex et Gemini CLI",
+      "source": "s1",
+      "citation": "A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI",
+      "statut": "verifiee",
+      "note": "README ligne 4 identique. Nuance : Codex s'invoque avec $graphify (non cite en video)"
+    },
+    {
+      "id": "a11",
+      "texte": "On installe la commande avec uv : uv tool install graphifyy",
+      "source": "s1",
+      "citation": "uv tool install graphifyy",
+      "statut": "verifiee",
+      "note": "README ligne 66/233 : uv tool install graphifyy ; commande a l'ecran et voix 'avec uv' couvertes"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux comprendre ton code en un clin d'œil, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "Arrête de scroller",
+      "surligne": [
+        "scroller"
+      ],
+      "sur_titre": "Skill Claude Code"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *Graphify* : licence Apache-2.0, plus de 150 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "Graphify-Labs/graphify",
+      "description": "Ton code devient un graphe de connaissances interrogeable.",
+      "etoiles": 154448,
+      "langage": "Python",
+      "licence": "Apache-2.0",
+      "mis_a_jour": "2026-11-28",
+      "points": [
+        "Skill pour Claude Code",
+        "Licence Apache-2.0"
+      ]
+    },
+    {
+      "id": "commande",
+      "voix": "Dans Claude Code, tu tapes *graphify* avec un slash devant, puis un point. Il construit le graphe de ton code.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "titre": "Dans Claude Code",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/graphify .",
+          "sur_mot": "point"
+        }
+      ]
+    },
+    {
+      "id": "sorties",
+      "voix": "Tu obtiens une page *graph.html* à explorer dans ton navigateur, et un rapport avec les concepts clés.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ce qu'il produit",
+      "items": [
+        {
+          "texte": "graph.html : le graphe à explorer",
+          "sur_mot": "graph.html"
+        },
+        {
+          "texte": "GRAPH_REPORT.md : les concepts clés",
+          "sur_mot": "rapport"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "voix": "Et tu hésites encore ? Pour du code seul, l'analyse est *locale*, sans modèle et sans clé API.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Code seul : analyse locale, sans clé API",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "rien",
+      "voix": "TON CODE NE QUITTE PAS TA MACHINE, MAIS T'*ATTENDS* QUOI, PUTAIN ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "ATTENDS"
+        }
+      ],
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "TON CODE NE QUITTE PAS TA MACHINE",
+      "sur_titre": "LOCAL"
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Tu installes avec *uv*, puis tu lances graphify install, une seule fois.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "coussin"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "titre": "Installation",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "uv tool install graphifyy",
+          "sur_mot": "uv"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : sur quel projet tu l'essaierais ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code : transforme ton code en graphe interrogeable",
+    "description_youtube": "Graphify est un skill pour Claude Code (et d'autres assistants) : /graphify construit un graphe de connaissances de ton dossier, avec une page graph.html et un rapport. Pour du code seul, l'analyse est locale, sans clé API. Dépôt Apache-2.0.",
+    "description_tiktok": "Graphify transforme ton code en graphe que tu interroges depuis Claude Code. Sur quel projet tu l'essaierais ?",
+    "hashtags": [
+      "#graphify",
+      "#skills",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "graphify",
+      "skill",
+      "graphe de connaissances",
+      "agent",
+      "intelligence artificielle"
+    ]
+  },
+  "statut": "redige",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-28T13:50:07.058Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-11-28T13:50:13.042Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:50:30.287Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:51:53.421Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API 154448 >= 150000 ; voix 'plus de 150 000' exacte. Attention : la scene repo affiche etoiles=153797, valeur differente de l'API actuelle (154448) mais coherente avec >150000"
+    },
+    {
+      "date": "2026-11-28T13:51:54.156Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Licence Apache-2.0 confirmee par l'API GitHub (et badge README)"
+    },
+    {
+      "date": "2026-11-28T13:51:54.844Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation README ligne 40 identique ; 'code source' = codebase"
+    },
+    {
+      "date": "2026-11-28T13:51:55.464Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README : Open your AI assistant and type /graphify . ; voix 'slash devant puis un point' exacte. Mineur : 'Il construit le graphe du dossier' (scene commande) s'appuie sur la ligne README '/graphify .  # build graph for current folder', non citee"
+    },
+    {
+      "date": "2026-11-28T13:51:56.130Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Arborescence README : graph.html ouvert dans n'importe quel navigateur (nom de fichier sur la meme ligne que la citation)"
+    },
+    {
+      "date": "2026-11-28T13:51:56.685Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Arborescence README : GRAPH_REPORT.md = key concepts (nom de fichier sur la meme ligne que la citation)"
+    },
+    {
+      "date": "2026-11-28T13:51:57.325Z",
+      "etape": "verificateur",
+      "message": "a7 KO : Le texte de a7 est exact (code seul, tree-sitter, no LLM) MAIS la scene 'rien' (ecran 'RIEN NE QUITTE TA MACHINE' + sur_titre LOCAL, voix 'RIEN NE QUITTE TA MACHINE') n'a aucune limite 'code seul' : generalisation fausse, le README precise que docs/PDF/images/video passent par le modele de l'assistant ou une cle API (semantic pass). Corriger : titre 'TON CODE NE QUITTE PAS TA MACHINE' et voix 'TON CODE NE QUITTE PAS TA MACHINE, MAIS T'*ATTENDS* QUOI, PUTAIN ?!'"
+    },
+    {
+      "date": "2026-11-28T13:51:57.951Z",
+      "etape": "verificateur",
+      "message": "a8 OK : README : A code-only corpus requires no API key ; voix/ecran 'code seul ... sans cle API' correct"
+    },
+    {
+      "date": "2026-11-28T13:51:58.671Z",
+      "etape": "verificateur",
+      "message": "a9 KO : La citation ne prouve que 'graphify install une fois' ; la partie 'avec uv' (et la commande 'uv tool install graphifyy' a l'ecran) n'est pas dans la citation (ligne README 66/233). Corriger : ajouter une affirmation a11 'Installation avec uv' citation 'uv tool install graphifyy' (ligne 66) ou la rattacher ; garder a9 pour graphify install"
+    },
+    {
+      "date": "2026-11-28T13:51:59.327Z",
+      "etape": "verificateur",
+      "message": "a10 OK : README ligne 4 identique. Nuance : Codex s'invoque avec $graphify (non cite en video)"
+    },
+    {
+      "date": "2026-11-28T13:52:43.996Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:53:07.495Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Scene rien corrigee (voix et titre 'TON CODE NE QUITTE PAS TA MACHINE') : limite au code, conforme a la citation et a la scene local"
+    },
+    {
+      "date": "2026-11-28T13:53:08.148Z",
+      "etape": "verificateur",
+      "message": "a11 OK : README ligne 66/233 : uv tool install graphifyy ; commande a l'ecran et voix 'avec uv' couvertes"
+    },
+    {
+      "date": "2026-11-28T13:53:08.977Z",
+      "etape": "verificateur",
+      "message": "a9 KO : Texte a9 cite toujours 'avec uv' alors que sa citation ne prouve que 'graphify install une fois' (uv est dans a11). Reformuler a9 : 'Après l'installation, on lance graphify install une seule fois' puis a9 sera ok"
+    }
+  ]
+}

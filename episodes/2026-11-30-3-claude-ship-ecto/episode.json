@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "id": "2026-11-30-3-claude-ship-ecto",
+  "creneau": "soir",
+  "publication_prevue": "2026-11-30T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Ship (bêta, annoncé le 23/11/2026) : Claude relit les pull requests, les corrige et peut approuver celles que la politique de l'équipe autorise",
+  "angle": "Anthropic présente Claude Ship : Code Review (disponible) plus deux agents en bêta, PR Steward et Claude Approvals. Limites honnêtes : plans Team et Enterprise, dépôts GitHub, pas de rétention de données zéro.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux gagner du temps sur tes pull requests, mais tu scrolles bêtement ?",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/resources/articles/introducing-claude-ship",
+      "titre": "Introducing Claude Ship (Claude)",
+      "type": "officielle",
+      "date_publication": "2026-11-23",
+      "consultee_le": "2026-11-27T14:10:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Anthropic a annoncé Claude Ship le 23 novembre 2026, en bêta",
+      "source": "s1",
+      "citation": "That's why we built Claude Ship, available today in beta.",
+      "statut": "verifiee",
+      "note": "Citation 'available today in beta' + date de page 23 novembre 2026 (7 jours avant publication, < 21 j). Annonce et bêta prouvées."
+    },
+    {
+      "id": "a2",
+      "texte": "Claude peut relire des pull requests, les corriger et approuver celles que la politique d'une équipe autorise",
+      "source": "s1",
+      "citation": "Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.",
+      "statut": "verifiee",
+      "note": "Citation identique au sens : review, fix, approve ceux que la politique d'une équipe autorise."
+    },
+    {
+      "id": "a3",
+      "texte": "Code Review est disponible ; PR Steward et Claude Approvals sont en bêta",
+      "source": "s1",
+      "citation": "Code Review is generally available, and PR Steward and Claude Approvals are in beta.",
+      "statut": "verifiee",
+      "note": "Code Review generally available, PR Steward et Claude Approvals en beta : exact."
+    },
+    {
+      "id": "a4",
+      "texte": "PR Steward garde une pull request au vert, mais n'est pas conçu pour l'approuver ni la fusionner",
+      "source": "s1",
+      "citation": "PR Steward works to keep a PR green, but is designed not to approve or merge pull requests.",
+      "statut": "verifiee",
+      "note": "Voix exacte ('pas conçu pour'). Suggestion : a l'écran, 'N'approuve pas' / 'Ne fusionne pas' sont plus absolus que 'designed not to' ; préférer 'Conçu pour ne pas approuver / fusionner'."
+    },
+    {
+      "id": "a5",
+      "texte": "Claude peut approuver seul les changements de routine si la politique le permet",
+      "source": "s1",
+      "citation": "Claude can approve routine changes on its own if the policy allows it",
+      "statut": "verifiee",
+      "note": "Citation exacte. Scene politique 'SI TA POLITIQUE LE PERMET, PAS AVANT' = conditionnel de la source, sans règle inventée."
+    },
+    {
+      "id": "a6",
+      "texte": "Claude Ship est disponible sur les plans Team et Enterprise, pour des dépôts GitHub",
+      "source": "s1",
+      "citation": "Claude Ship is available on Claude Team and Enterprise plans for repositories on GitHub.",
+      "statut": "citation_ok",
+      "note": "La source dit 'available on Team and Enterprise plans' ; la voix (scène limites) et description_youtube disent 'réservé aux plans' = exclusivité non prouvée. Corriger : 'c'est disponible sur les plans Team et Enterprise, pour des dépôts GitHub' et 'Disponible sur les plans Team et Enterprise' en description YouTube."
+    },
+    {
+      "id": "a7",
+      "texte": "Claude Ship n'est pas disponible pour les organisations en rétention de données zéro",
+      "source": "s1",
+      "citation": "Claude Ship is not available to organizations with Zero Data Retention",
+      "statut": "verifiee",
+      "note": "Citation exacte (la phrase continue : HIPAA, clés gérées par le client, non mentionnés, pas de contradiction). Texte écran 'Pas de rétention de données zéro' ambigu : préférer 'Pas pour la rétention de données zéro'."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux gagner du temps sur tes pull requests, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "Arrête de scroller",
+      "surligne": [
+        "scroller"
+      ],
+      "sur_titre": "Actu Claude"
+    },
+    {
+      "id": "annonce",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *Claude Ship*. Anthropic l'a annoncé le 23 novembre, en bêta.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Claude Ship, en bêta",
+      "icone": "Rocket"
+    },
+    {
+      "id": "briques",
+      "voix": "Trois briques : *Code Review*, déjà disponible, puis deux agents en bêta, *PR Steward* et *Claude Approvals*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Les trois briques",
+      "etapes": [
+        {
+          "titre": "Code Review",
+          "detail": "Disponible",
+          "icone": "Search",
+          "sur_mot": "Review"
+        },
+        {
+          "titre": "PR Steward",
+          "detail": "Bêta",
+          "icone": "Wrench",
+          "sur_mot": "Steward"
+        },
+        {
+          "titre": "Claude Approvals",
+          "detail": "Bêta",
+          "icone": "ShieldCheck",
+          "sur_mot": "Approvals"
+        }
+      ]
+    },
+    {
+      "id": "garde-fous",
+      "voix": "*PR Steward* garde la pull request au vert, mais il n'est pas conçu pour l'approuver ni la fusionner.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ce que fait PR Steward",
+      "items": [
+        {
+          "texte": "Garde la PR au vert",
+          "sur_mot": "vert"
+        },
+        {
+          "texte": "Conçu pour ne pas approuver",
+          "sur_mot": "approuver"
+        },
+        {
+          "texte": "Conçu pour ne pas fusionner",
+          "sur_mot": "fusionner"
+        }
+      ]
+    },
+    {
+      "id": "approbation",
+      "voix": "*Claude Approvals* peut valider seul les changements de routine, si ta *politique* le permet.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Approuver, si la politique le permet",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "politique",
+      "voix": "SI TA *POLITIQUE* LE PERMET, PUTAIN, PAS AVANT !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "PUTAIN"
+        }
+      ],
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "SI TA POLITIQUE LE PERMET",
+      "sur_titre": "PAS AVANT"
+    },
+    {
+      "id": "limites",
+      "voix": "Voilà, respire. Les limites : c'est disponible sur les plans *Team* et *Enterprise*, pour des dépôts GitHub, et pas aux organisations en rétention de données zéro.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Les limites",
+      "items": [
+        {
+          "texte": "Plans Team et Enterprise",
+          "sur_mot": "Team"
+        },
+        {
+          "texte": "Dépôts GitHub",
+          "sur_mot": "GitHub"
+        },
+        {
+          "texte": "Hors rétention de données zéro",
+          "sur_mot": "zéro"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu laisserais une IA approuver tes pull requests ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une actu Claude décryptée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Ship : Claude relit, corrige, peut approuver des PR",
+    "description_youtube": "Anthropic a présenté Claude Ship le 23 novembre 2026 : Code Review (disponible), plus PR Steward et Claude Approvals en bêta. Claude peut relire et corriger des pull requests, et approuver celles que la politique de l'équipe autorise. Disponible sur les plans Team et Enterprise, pour des dépôts GitHub, hors rétention de données zéro.",
+    "description_tiktok": "Claude Ship : Claude relit, corrige et peut approuver des pull requests si la politique de ton équipe l'autorise (bêta, plans Team et Enterprise). Tu laisserais une IA approuver tes PR ?",
+    "hashtags": [
+      "#claudeship",
+      "#claude",
+      "#github"
+    ],
+    "tags_youtube": [
+      "claude ship",
+      "claude code",
+      "pull request",
+      "code review",
+      "anthropic",
+      "intelligence artificielle"
+    ]
+  },
+  "statut": "redige",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-28T13:51:34.070Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-11-28T13:51:36.060Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:51:42.013Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-28T13:52:29.466Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation 'available today in beta' + date de page 23 novembre 2026 (7 jours avant publication, < 21 j). Annonce et bêta prouvées."
+    },
+    {
+      "date": "2026-11-28T13:52:30.394Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation identique au sens : review, fix, approve ceux que la politique d'une équipe autorise."
+    },
+    {
+      "date": "2026-11-28T13:52:31.203Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Code Review generally available, PR Steward et Claude Approvals en beta : exact."
+    },
+    {
+      "date": "2026-11-28T13:52:31.865Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Voix exacte ('pas conçu pour'). Suggestion : a l'écran, 'N'approuve pas' / 'Ne fusionne pas' sont plus absolus que 'designed not to' ; préférer 'Conçu pour ne pas approuver / fusionner'."
+    },
+    {
+      "date": "2026-11-28T13:52:32.627Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte. Scene politique 'SI TA POLITIQUE LE PERMET, PAS AVANT' = conditionnel de la source, sans règle inventée."
+    },
+    {
+      "date": "2026-11-28T13:52:33.541Z",
+      "etape": "verificateur",
+      "message": "a6 KO : La source dit 'available on Team and Enterprise plans' ; la voix (scène limites) et description_youtube disent 'réservé aux plans' = exclusivité non prouvée. Corriger : 'c'est disponible sur les plans Team et Enterprise, pour des dépôts GitHub' et 'Disponible sur les plans Team et Enterprise' en description YouTube."
+    },
+    {
+      "date": "2026-11-28T13:52:34.466Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Citation exacte (la phrase continue : HIPAA, clés gérées par le client, non mentionnés, pas de contradiction). Texte écran 'Pas de rétention de données zéro' ambigu : préférer 'Pas pour la rétention de données zéro'."
+    },
+    {
+      "date": "2026-11-28T13:53:06.000Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    }
+  ]
+}
