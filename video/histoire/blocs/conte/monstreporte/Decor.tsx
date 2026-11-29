@@ -127,7 +127,7 @@ function retouche(id: string, a: Acteur, T: number, ev: Record<string, number>):
       return { pose: poseVoutee(T, 0.5, 0.2) };
     }
     case "femme": {
-      const modWalk = (k: number): Pose => ({ ...a.pose, torse: mel(0.18, 0.62, k), tete: [0, mel(0.5, 0.75, k)] as [number, number], brasG: { x: a.pose.brasG.x * 0.4, z: 0.1, pli: -0.2 }, brasD: { x: a.pose.brasD.x * 0.4, z: 0.1, pli: -0.2 } });
+      const modWalk = (k: number): Pose => ({ ...a.pose, torse: mel(0.18, 0.4, k), tete: [0, mel(0.5, 0.6, k)] as [number, number], brasG: { x: a.pose.brasG.x * 0.4, z: 0.1, pli: -0.2 }, brasD: { x: a.pose.brasD.x * 0.4, z: 0.1, pli: -0.2 } });
       if (T < ev.entre0) return { pose: poseVoutee(T, 0.55, 0.2) };
       if (T >= ev.assoit0 + 0.7) {
         // assise : mains sur la table, puis le bras gauche écarté vers le mur d'à côté (le papier peint) à travers l'épaule du père

@@ -152,7 +152,7 @@ export const PLANS: PlanGen[] = [
   P("s05p4", t("grand-rue vue de haut, cercle de passants", "Noé minuscule au centre, quinze masques tournés vers lui", "tous le fixent, immobiles : « tout le monde savait déjà qui j'étais »", "plongée haute, descente et rotation lente", "soleil bas, longues ombres violettes", "vignette", "nappe de cordes tendue, murmures"), 4, 15, (c) => {
     const k = lisse(c.p);
     const C = CENTRE_ANNEAU;
-    return S(orb([C[0], 1.6, C[2]], [7.4, 6.4], [2.6, 3.9], [8.6, 6.8], k, 52, 0.46), FOG.rue, 0.5);
+    return S(orb([C[0], 1.6, C[2]], [8.2, 7.4], [2.6, 3.9], [10.2, 8.6], k, 52, 0.46), FOG.rue, 0.5);
   }),
   P("s05p5", t("grand-rue, Noé encerclé", "Noé, masque bleu pâle au sourire peint intact, yeux tristes derrière les trous", "son sourire peint ne bouge pas mais ses yeux se remplissent de tristesse", "gros plan, poussée très lente", "lumière froide qui monte, vignette", "vignette", "silence qui se creuse, nappe grave"), 4, 23, (c) => {
     const k = lisse(c.p);

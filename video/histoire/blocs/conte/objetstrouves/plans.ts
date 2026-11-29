@@ -221,11 +221,11 @@ export const PLANS: PlanGen[] = [
   P("s06p2", t("ruelle sépia", "Sacha, la montre ouverte tenue contre sa joue, et la photo du bébé juste à côté de son visage : même mèche relevée, mêmes yeux", "« Ce bébé, c'était moi » : il se reconnaît", "plan rapproché de face, poussée lente entre la photo et le visage", "sépia, seul l'or de la montre garde sa couleur", "flash blanc à la révélation, vignette", "choc grave, cœur qui s'accélère"), 5, 2, (c) => {
     const k = lisse(c.p);
     const ev = D(c).ev;
-    return ruelle(viser(rel(c, "sacha", [mel(-0.35, -0.55, k) , 2.3, mel(5.2, 4.4, k)]), rel(c, "sacha", [-0.55, 2.05, 0]), mel(50, 44, k), 0.5, 0.4), 1, 0.55, { fx: { vignette: 0.55, flash: ["#FFFFFF", flash(c.T, ev.moi, 0.4, 0.05, 0.45)] } });
+    return ruelle(viser(rel(c, "sacha", [mel(0.9, 0.7, k), 2.4, mel(3.8, 3.2, k)]), rel(c, "sacha", [-0.5, 2.05, 0]), mel(46, 42, k), 0.5, 0.4), 1, 0.55, { fx: { vignette: 0.55, flash: ["#FFFFFF", flash(c.T, ev.moi, 0.4, 0.05, 0.45)] } });
   }),
   P("s06p3", t("ruelle sépia", "les yeux du vieil homme en très gros plan : mêmes yeux que Sacha, brillants de larmes", "« il voulait son fils » : une larme coule", "plan serré sur les yeux, zoom lent", "sépia, éclat des larmes", "larmes, vignette forte", "souffle tremblant, cœur"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return ruelle(faceA(c, "vieux", [mel(3.0, 2.7, k), 2.7], 2.3, 0.7, mel(20, 15, k), 2.15, 0.4), 1, 0.6, { fx: { vignette: 0.6, teinte: ["#8A6A3A", 0.2] } });
+    return ruelle(faceA(c, "vieux", [mel(3.0, 2.7, k), 2.7], 2.3, 0.25, mel(20, 15, k), 2.2, 0.4), 1, 0.6, { fx: { vignette: 0.6, teinte: ["#8A6A3A", 0.2] } });
   }),
   P("s06p4", t("ruelle sépia", "Sacha, visage de face, mèche relevée bien visible, yeux qui s'embuent", "« Et moi » : il comprend, la photo près de lui", "gros plan de visage, poussée lente", "sépia", "vignette forte", "cœur, drone grave"), 5, 14, (c) => {
     const k = lisse(c.p);
@@ -238,7 +238,7 @@ export const PLANS: PlanGen[] = [
   }, { continu: true }),
   P("s06p6", t("ruelle sépia, passants figés au fond", "Sacha et le vieil homme face à face, la montre ouverte entre eux", "ils se regardent, immobiles", "plan large de profil depuis la ruelle, léger travelling avant", "sépia, seul l'or de la montre brille", "sépia, vignette", "silence, nappe triste"), 5, 20, (c) => {
     const k = lisse(c.p);
-    return ruelle(viser(rl(mel(-0.9, -0.2, k), 4.0, mel(14.6, 13.0, k)), rl(2.2, 1.9, 7.4), mel(50, 46, k), 0.5, 0.42), 1, 0.55, { fx: { vignette: 0.55, teinte: ["#8A6A3A", 0.2] } });
+    return ruelle(viser(rl(mel(-3.5, -2.7, k), mel(3.4, 3.0, k), 7.4), rl(2.2, 1.9, 7.4), 68, 0.5, 0.42), 1, 0.55, { fx: { vignette: 0.55, teinte: ["#8A6A3A", 0.2] } });
   }),
   P("s06p7", t("table de bois sombre : la montre ouverte sur la paume de Sacha", "la photo du bébé, le cadran, la trotteuse rouge", "la montre repart : la trotteuse se remet à tourner, l'or s'illumine", "poussée lente vers le cadran, léger arc", "lueur dorée qui monte, étincelles", "halo doré, fondu au noir sur la dernière parole", "tic-tac qui repart, nappe qui s'ouvre, silence final"), 5, 24, (c) => {
     const d = D(c);

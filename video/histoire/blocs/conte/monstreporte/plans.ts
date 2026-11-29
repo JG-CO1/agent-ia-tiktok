@@ -170,7 +170,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p3", t("salon, seuil de la porte ouverte", "la visiteuse (long manteau, chapeau noir), Inès derrière la porte", "elle franchit le seuil, courbée sous le linteau, et entre dans la pièce", "plan large depuis l'intérieur, léger travelling", "bleu glacial dans son dos, ambre de la lampe devant", "vignette", "pas lourds, plancher qui craque"), 4, 6, (c) => {
     const k = lisse(c.p);
-    return I(c, viser(mel3(S(-6.6, 3.6, -3.6), S(-6.0, 3.6, -2.6), k), S(-1.8, 2.5, 4.3), mel(54, 52, k), 0.5, 0.42), 0.4);
+    return I(c, viser(mel3(S(5.4, 4.8, -2.8), S(4.4, 4.6, -1.8), k), S(-1.8, 2.2, 4.2), mel(58, 56, k), 0.5, 0.42), 0.4);
   }),
   P("s05p4", t("salon vu depuis les yeux de la visiteuse : papier peint à fleurs fané, horloge arrêtée, table, lampe à pétrole", "—", "le regard balaie lentement la pièce : l'horloge, la table, la lampe, les murs fanés", "plan subjectif, panoramique lent de la droite vers la table", "ambre de la lampe, murs ternes", "vignette", "tic-tac absent, plancher qui craque, souffle"), 4, 9, (c) => {
     const k = lisse(c.p);
@@ -185,7 +185,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p7", t("salon, au pied du mur ouest", "le père (cardigan brun, barbe), debout contre le mur, impuissant ; la visiteuse assise à sa place", "il la regarde s'asseoir sur sa chaise, bouche entrouverte, sans oser bouger", "plan moyen par-dessus l'épaule de la visiteuse", "lampe chaude, ombre du mur", "vignette", "chaise qui grince, silence tendu"), 4, 23, (c) => {
     const k = lisse(c.p);
-    return I(c, viser(mel3(S(-3.6, 3.7, 4.6), S(-4.2, 3.4, 4.1), k), tete(c, "pere", 2.3), mel(44, 38, k), 0.5, 0.4), 0.5);
+    return I(c, viser(mel3(S(-5.0, 3.6, -1.4), S(-5.3, 3.4, -0.6), k), S(-6.6, 2.7, 2.3), mel(48, 44, k), 0.5, 0.4), 0.5);
   }),
   P("s05p8", t("salon, table de bois", "la visiteuse assise, gros plan", "elle dit « Voilà quarante ans que je rentre chez moi » : voix brisée, larmes, regard perdu vers les murs", "gros plan de face, poussée très lente", "ambre chaud sur son visage", "vignette douce", "nappe tendre qui monte, pleurs étouffés"), 4, 29, (c) => {
     return I(c, faceA(c, "femme", [3.2, 2.7], 2.3, 0, 40, 2.3, 0.4), 0.5);

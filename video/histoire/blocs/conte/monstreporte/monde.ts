@@ -202,7 +202,7 @@ export function construireRue(vue = false): ZonesRue {
 export const SW = 8; // demi-largeur (x)
 export const SD = 5.5; // demi-profondeur (z)
 export const SH = 6.4; // plafond
-export const PORTE_S = { x0: -2.3, x1: 0.3, h: 4.0, z: SD }; // la porte, au mur sud ; gonds à droite (x = 0,3), serrure à gauche
+export const PORTE_S = { x0: -2.3, x1: 0.3, h: 4.7, z: SD }; // la porte, au mur sud ; gonds à droite (x = 0,3), serrure à gauche
 export const SERRURE: V3 = [-2.0, 2.5, SD];
 export const ARMOIRE = { demi: 1.5, prof: 1.6, haut: 5.4, xLoin: 2.5, xBloque: -0.4, z: SD - 0.95 };
 export const TABLE = { x0: -7.2, x1: -2.4, z0: -1.2, z1: 1.2, h: 1.5 };
@@ -351,12 +351,12 @@ export function construirePorte(): THREE.BufferGeometry {
   const w = PORTE_S.x1 - PORTE_S.x0;
   const h = PORTE_S.h;
   ext(b, -w, 0, 0, h, -0.14, 0.14, "#4B382A");
-  for (const [y0, y1] of [[0.25, 1.9], [2.1, h - 0.25]] as Array<[number, number]>) ext(b, -w + 0.2, -0.2, y0, y1, -0.2, -0.14, "#5C4535");
+  for (const [y0, y1] of [[0.25, 2.0], [2.2, h - 0.25]] as Array<[number, number]>) ext(b, -w + 0.2, -0.2, y0, y1, -0.2, -0.14, "#5C4535");
   ext(b, -w + 0.12, -w + 0.34, 2.05, 2.35, -0.3, -0.12, "#B08A3A"); // poignée intérieure
   ext(b, -w + 0.1, -w + 0.4, 2.35, 2.65, -0.17, -0.12, "#B08A3A"); // plaque de serrure
   ext(b, -w + 0.2, -w + 0.3, 2.4, 2.6, -0.2, -0.17, "#050505"); // trou de serrure
   // verrou
-  ext(b, -w + 0.1, -w + 0.7, 3.0, 3.12, -0.24, -0.14, "#2A2A2E");
+  ext(b, -w + 0.1, -w + 0.7, 3.4, 3.52, -0.24, -0.14, "#2A2A2E");
   return b.construire();
 }
 
