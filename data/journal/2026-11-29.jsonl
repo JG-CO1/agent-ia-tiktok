@@ -320,3 +320,9 @@
 {"date":"2026-11-29T11:18:34.461Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-11-29T11:18:34.461Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-11-29T11:18:34.461Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-11-29T11:20:33.509Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : fYWYCyPs0n0 [uploaded]"}
+{"date":"2026-11-29T11:20:35.832Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/54"}
+{"date":"2026-11-29T11:20:36.701Z","niveau":"info","etape":"youtube","message":"fYWYCyPs0n0 : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-11-29T11:21:07.093Z","niveau":"ok","etape":"youtube","message":"fYWYCyPs0n0 programmée pour 2026-11-30T13:15:00Z"}
+{"date":"2026-11-29T11:21:09.938Z","niveau":"ok","etape":"revue","message":"2026-11-30-2-archify-ecto approuvé"}
+{"date":"2026-11-29T11:21:10.460Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier"}

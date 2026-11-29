@@ -231,8 +231,21 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 54,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/54",
+      "release": "videos-2026-11"
+    },
+    "youtube": {
+      "id": "fYWYCyPs0n0",
+      "url": "https://youtube.com/shorts/fYWYCyPs0n0",
+      "statut": "programme",
+      "verifie_le": "2026-11-29T11:21:07.093Z",
+      "programme_pour": "2026-11-30T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-28T13:51:27.607Z",
@@ -298,6 +311,16 @@
       "date": "2026-11-29T11:18:34.461Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-29T11:20:35.831Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/54"
+    },
+    {
+      "date": "2026-11-29T11:21:07.094Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-11-30T13:00:00+01:00"
     }
   ]
 }
