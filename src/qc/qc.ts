@@ -164,7 +164,10 @@ export async function runQc(ep: Episode, opts: { visuel?: "ok" | "ko"; note?: st
 
   // 8. Doublons (historique de publication)
   // Une page « journal » (changelog, notes de version, registre npm) n'est un doublon que si la même entrée est citée.
-  const hist = readJson<{ publications: EntreeHistorique[] }>(path.join(DATA_DIR, "historique.json"))?.publications ?? [];
+  // Un épisode rejeté (remplacé par une nouvelle version du même sujet) n'est plus une publication à ne pas répéter.
+  const hist = (readJson<{ publications: EntreeHistorique[] }>(path.join(DATA_DIR, "historique.json"))?.publications ?? []).filter(
+    (h) => readJson<{ statut?: string }>(episodeFile(h.id, "episode.json"))?.statut !== "rejete",
+  );
   const dup = trouverDoublon(ep, hist, (id) => readJson<Pick<Episode, "affirmations">>(episodeFile(id, "episode.json")));
   add("pas_de_doublon", !dup, true, dup ? dup.detail : "sujet inédit sur 60 jours");
 

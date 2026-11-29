@@ -263,7 +263,10 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "voix",
+  "exclure_plateformes": [
+    "instagram"
+  ],
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -365,6 +368,21 @@
       "date": "2026-11-28T13:54:02.136Z",
       "etape": "voix",
       "message": "elevenlabs eleven_v4 — 40.6 s"
+    },
+    {
+      "date": "2026-11-29T10:47:44.025Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (41.5 s) en 475 s"
+    },
+    {
+      "date": "2026-11-29T10:48:41.000Z",
+      "etape": "publication",
+      "message": "Instagram exclu : l'ancienne version y est déjà publiée (un Reel ne peut pas être supprimé par l'API)."
+    },
+    {
+      "date": "2026-11-29T10:49:43.103Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

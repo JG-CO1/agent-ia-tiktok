@@ -221,7 +221,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "publie",
+  "statut": "rejete",
   "diffusion": {
     "revue": {
       "issue": 39,
@@ -233,7 +233,8 @@
       "url": "https://youtube.com/shorts/0PHMMxQ70DI",
       "statut": "public",
       "programme_pour": "2026-11-29T07:15:00Z",
-      "verifie_le": "2026-11-29T07:19:10.913Z"
+      "verifie_le": "2026-11-29T07:19:10.913Z",
+      "retrait_demande": true
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7713489071632648214",
@@ -364,6 +365,11 @@
       "date": "2026-11-29T07:23:20.633Z",
       "etape": "publication",
       "message": "TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DgUSJQ8AkKZ/"
+    },
+    {
+      "date": "2026-11-29T10:48:41.000Z",
+      "etape": "rejet",
+      "message": "Remplacée par la version au style Ecto 2026-11-29-1-graphify-ecto, à la demande du propriétaire (retrait de la copie YouTube publique confirmé). Le brouillon TikTok et le Reel Instagram de l'ancienne version ne peuvent pas être retirés par l'API."
     }
   ]
 }
