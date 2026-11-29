@@ -238,7 +238,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 51,
@@ -248,9 +248,22 @@
     "youtube": {
       "id": "utW0zYzexTw",
       "url": "https://youtube.com/shorts/utW0zYzexTw",
-      "statut": "programme",
-      "verifie_le": "2026-11-28T22:50:02.001Z",
-      "programme_pour": "2026-11-29T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-11-29T13:15:00Z",
+      "verifie_le": "2026-11-29T13:19:28.103Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7713582241745504278",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-11-29T13:20:05.550Z"
+    },
+    "instagram": {
+      "conteneur": "18176678899415126",
+      "media_id": "18136224616756529",
+      "permalien": "https://www.instagram.com/reel/DgU7FjTJpZw/",
+      "statut": "publie",
+      "verifie_le": "2026-11-29T13:21:04.723Z"
     }
   },
   "journal": [
@@ -328,6 +341,11 @@
       "date": "2026-11-28T22:50:02.001Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-29T13:00:00+01:00"
+    },
+    {
+      "date": "2026-11-29T13:21:04.723Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgU7FjTJpZw/"
     }
   ]
 }

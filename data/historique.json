@@ -956,6 +956,32 @@
         "mode": "brouillon",
         "statut": "PROCESSING_UPLOAD"
       }
+    },
+    {
+      "id": "2026-11-29-2-obsidian-ecto",
+      "date": "2026-11-29T13:00:00+01:00",
+      "titre": "Idée de service : mettre en ordre des notes Obsidian avec Claude",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : mettre en ordre les notes Obsidian d'un indépendant avec les skills du dépôt obsidianmd/obsidian-skills dans Claude Code",
+      "sources": [
+        "https://github.com/obsidianmd/obsidian-skills"
+      ],
+      "youtube": {
+        "id": "utW0zYzexTw",
+        "url": "https://youtube.com/shorts/utW0zYzexTw",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713582241745504278",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18136224616756529",
+        "permalien": "https://www.instagram.com/reel/DgU7FjTJpZw/",
+        "statut": "publie"
+      }
     }
   ]
 }
