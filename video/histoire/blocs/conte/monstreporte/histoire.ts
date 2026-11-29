@@ -172,7 +172,7 @@ export function habitants(mot: Mot): Habitant[] {
       st(ev.tw0 + 1.2, S(-4.7, 0, -1.9), "debout", SUD, "effraye"),
       st(ev.monstre, S(-4.7, 0, -1.9), "debout", SUD, "effraye"),
       st(ev.derriere0 - 0.1, S(-4.7, 0, -1.9), "debout", SUD, "larmes"),
-      st(ev.derriere0 + 2.0, S(-4.5, 0, 4.1), "debout", NORD, "triste"), // fantôme : elle traverse la table et vient derrière la visiteuse
+      st(ev.derriere0 + 2.0, S(-4.2, 0, 4.0), "debout", NORD, "triste"), // fantôme : elle traverse la table et vient derrière la visiteuse
     ],
   };
 
@@ -195,7 +195,7 @@ export function habitants(mot: Mot): Habitant[] {
       st(ev.ghostP0, [PERE_AU_MUR[0], 0, PERE_AU_MUR[2]], "debout", EST, "surpris"),
       st(ev.monstre, [PERE_AU_MUR[0], 0, PERE_AU_MUR[2]], "debout", EST, "triste"),
       st(ev.derriere0, [PERE_AU_MUR[0], 0, PERE_AU_MUR[2]], "debout", EST, "triste"),
-      st(ev.derriere0 + 2.0, S(-7.3, 0, 3.9), "debout", NORD, "triste"),
+      st(ev.derriere0 + 2.0, S(-7.5, 0, 3.8), "debout", NORD, "triste"),
     ],
   };
   return [monstre, femme, ines, pere];

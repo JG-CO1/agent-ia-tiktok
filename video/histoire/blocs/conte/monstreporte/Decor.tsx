@@ -495,7 +495,6 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
   const ouverte = lisse(entre(T, ev.porte0, ev.porte1));
   const xA = xArmoire(T, ev);
   const liste = visibles(data, T, cam, 80).filter((v) => lieuDe(v.a.p) === "salon" && (v.id !== "femme" || T >= ev.porte0 + 0.05));
-  if (frame === 1479) console.log("DBG-SALON", JSON.stringify(liste.map((v) => [v.id, v.a.p.map((x) => +x.toFixed(1)), v.d.toFixed(1)])));
   const h = horloge(T, ev);
   const flamme = 0.92 + Math.sin(T * 13.1) * 0.05 + Math.sin(T * 5.3 + 1) * 0.04;
   const feu = av * (0.85 + Math.sin(T * 11.3) * 0.12);

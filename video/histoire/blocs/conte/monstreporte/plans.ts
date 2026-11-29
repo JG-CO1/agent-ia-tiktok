@@ -219,7 +219,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p7", t("salon d'avant, table au premier plan, porte ouverte sur la nuit au fond", "la visiteuse seule à la table, de face ; derrière elle, debout, le père et Inès translucides", "elle reste là, apaisée, chez elle ; la famille fantôme se tient derrière elle, immobile", "plan large de face qui recule lentement", "or chaud devant, bleu spectral derrière", "halo bleuté, vignette", "nappe tendre, silence habité"), 5, 27, (c) => {
     const k = lisse(c.p);
-    return I(c, viser(S(-1.0, 4.5, 4.6), S(-6.0, 2.0, 2.5), 70, 0.5, 0.44), 0.0);
+    return I(c, viser(mel3(S(-5.0, 4.6, -5.0), S(-5.6, 4.9, -5.2), k), S(-5.8, 2.5, 3.0), mel(60, 64, k), 0.5, 0.46), 0.4);
   }),
   P("s06p8", t("salon d'avant, la table, la chaise du père", "la visiteuse, seule à la table, et la famille translucide derrière elle", "dernière image : elle est chez elle, nous ne sommes plus que des ombres bleutées", "poussée lente puis fondu au noir", "or chaud, halos bleus", "fondu au noir sur la dernière parole", "nappe tendre, silence final"), 5, 33, (c) => {
     const d = D(c);
