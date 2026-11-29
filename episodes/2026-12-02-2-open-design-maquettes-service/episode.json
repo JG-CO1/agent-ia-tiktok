@@ -272,8 +272,21 @@
     ],
     "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 57,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/57",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "20I6p6d13t0",
+      "url": "https://youtube.com/shorts/20I6p6d13t0",
+      "statut": "programme",
+      "verifie_le": "2026-11-29T13:48:57.409Z",
+      "programme_pour": "2026-12-02T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-29T13:21:16.540Z",
@@ -354,6 +367,16 @@
       "date": "2026-11-29T13:46:22.414Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-29T13:48:25.203Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/57"
+    },
+    {
+      "date": "2026-11-29T13:48:57.409Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-02T13:00:00+01:00"
     }
   ]
 }

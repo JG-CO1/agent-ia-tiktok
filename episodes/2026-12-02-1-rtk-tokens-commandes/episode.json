@@ -235,8 +235,21 @@
     ],
     "commentaire_epingle": "Quelle commande te coûte le plus de tokens ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 56,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/56",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "n6L769cQxKA",
+      "url": "https://youtube.com/shorts/n6L769cQxKA",
+      "statut": "programme",
+      "verifie_le": "2026-11-29T13:48:15.588Z",
+      "programme_pour": "2026-12-02T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-29T13:21:16.540Z",
@@ -307,6 +320,16 @@
       "date": "2026-11-29T13:31:04.294Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-29T13:47:43.432Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/56"
+    },
+    {
+      "date": "2026-11-29T13:48:15.588Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-02T09:00:00+01:00"
     }
   ]
 }
