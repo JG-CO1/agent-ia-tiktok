@@ -56,3 +56,14 @@ npx tsx scripts/assembler-videos.ts <id>              # videos/video-NN-<id>/ (l
 npx tsx scripts/sortie-lot5.ts <id>                   # videos/lot5/VIDEO_0N_…/
 ```
 Prévoir ≥ 5 Go libres : chaque rendu laisse un bundle de ~240 Mo dans `/tmp` (le supprimer ensuite).
+
+## Miniatures YouTube Shorts (1080×1920 JPG, ≤ 2 Mo, `miniature.jpg` dans chaque dossier)
+
+| Dossier | Texte | Poids | Composition |
+|---|---|---|---|
+| `VIDEO_01_MONSTRE/` | IL EST DEVANT NOUS | 0,90 Mo | Inès terrifiée en très gros plan, créature immense en contre-jour dans la porte (yeux jaunes), lueur rouge/orange incandescente contre extérieur froid |
+| `VIDEO_02_OBJETS/` | CE N'ÉTAIT PAS À MOI | 0,75 Mo | Sacha stupéfait, montre dorée ouverte sur la photo du bébé éclairée par un faisceau, ruelle bleu nuit/cyan floutée |
+| `VIDEO_03_MASQUES/` | ILS SOURIAIENT TOUS | 0,78 Mo | Masque nacré au sourire étiré et fissuré avec une larme, masques furieux/en larmes tournés vers la caméra, violet/magenta |
+
+Fabrication 100 % locale : images 3D propres rendues par le moteur de la vidéo (`npx tsx scripts/histoire.ts miniature <id> <config.json>`, sans sous-titres, caméra libre) puis composition Pillow (`scripts/miniature_lib.py` : étalonnage, halos, profondeur de champ, particules, texte massif) ; scripts régénérables dans `scripts/miniatures/lot5_*.py` (+ JSON de caméra). Contrôle : dimensions 1080×1920, JPG valide, < 2 Mo, texte lisible en 270×480, marges latérales ≥ 8 %, rien d'essentiel dans les 15 % du bas (texte vérifié par `verifier_zone`), relecture visuelle des trois fichiers.
+Réserves : le visage d'Inès est coupé par le bord gauche (yeux et bouche dans les marges) ; la créature reste une masse sombre ; la montre couvre en partie la bouche de Sacha (yeux entièrement visibles) ; le miroir au masque qui pleure n'est pas dans la miniature « masques » (remplacé par la larme et la déformation).

@@ -45,11 +45,11 @@ def screen_couleur(base_arr, couleur, a):
 
 # ---------------------------------------------------------------- fond : ouverture de porte béante, lueur rouge/orange incandescente
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-r = np.hypot((xx - 540) / 620, (yy - 980) / 1050)
-glow = np.clip(1 - r, 0, 1) ** 1.4
+r = np.hypot((xx - 540) / 760, (yy - 900) / 1150)
+glow = np.clip(1 - r, 0, 1) ** 0.9
 fond = np.zeros((H, W, 3), np.float32)
-fond += glow[..., None] * np.array([255, 120, 25])
-fond += (np.clip(1 - r * 0.75, 0, 1) ** 2)[..., None] * np.array([160, 12, 8])
+fond += glow[..., None] * np.array([255, 135, 30]) * 1.25
+fond += (np.clip(1 - r * 0.8, 0, 1) ** 1.3)[..., None] * np.array([190, 14, 8])
 fond = np.clip(fond, 0, 255)
 # la lueur est plus forte en bas (lumière du porche / de la maison) et rouge sang vers le haut
 haut = np.clip(1 - yy / 1100, 0, 1)[..., None]
@@ -76,12 +76,14 @@ cle = ((R - B) > 5) | (mr.min(axis=2) > 95)
 cle[:, 1028:] = False
 cle[1705:, :] = False
 cle[:130, :] = False
+cle[600:965, 370:840] = True        # tête (visage sombre sous le chapeau, cheveux gris, cou)
+cle[955:1010, 330:860] |= True
 mk = Image.fromarray((cle * 255).astype(np.uint8))
 mk = mk.filter(ImageFilter.MaxFilter(45)).filter(ImageFilter.MinFilter(45))     # fermeture : remplit le visage sombre
 mk = mk.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
 mk = flou(mk, 2.5)
 # transformation : un peu plus petite, remontée pour que les yeux restent au-dessus de la tête d'Inès
-sc, dx, dy = 0.95, 0, -175
+sc, dx, dy = 1.0, 0, -205
 def transf(im, fill):
     t = im.resize((int(W * sc), int(H * sc)), Image.LANCZOS)
     c = Image.new(im.mode, (W, H), fill)
@@ -100,7 +102,7 @@ bord = ImageChops.subtract(mk_t.filter(ImageFilter.MaxFilter(15)), mk_t.filter(I
 bord = flou(bord, 7)
 base = Image.composite(sil, base, mk_t)
 arr = np.asarray(base).astype(np.float32)
-arr = screen_couleur(arr, (255, 110, 20), np.asarray(bord).astype(np.float32) / 255 * 0.55)
+arr = screen_couleur(arr, (255, 110, 20), np.asarray(bord).astype(np.float32) / 255 * 0.42)
 base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 # brume rouge devant les jambes, lueur sous les pieds
 arr = np.asarray(base).astype(np.float32)
@@ -119,18 +121,20 @@ for (ex, ey) in yeux:
     dr.ellipse((ex - 8, ey - 15, ex + 8, ey + 15), fill=(70, 8, 0))
 
 # ---------------------------------------------------------------- Inès : détourée par la couleur, très grand plan, contre-jour froid
-S = 1.05
+S = 1.25
 im = ines.resize((int(W * S), int(H * S)), Image.LANCZOS)
 hsv = np.asarray(im.convert("HSV")).astype(np.float32)
 h_, s_, v_ = hsv[..., 0] / 255 * 360, hsv[..., 1] / 255, hsv[..., 2] / 255
 cle = (v_ < 0.16) | ((h_ >= 8) & (h_ <= 36) & (s_ > 0.28) & (v_ > 0.5))
 y0 = int(800 * S)
 cle[:y0, :] = False
-cle[int(780 * S):int(890 * S), int(645 * S):int(705 * S)] = False        # reste de la serrure au-dessus des cheveux
+cle[int(780 * S):int(890 * S), int(645 * S):int(705 * S)] = False
+cle[int(1805 * S):, int(880 * S):] = False
+cle[int(1740 * S):, int(945 * S):] = False                                 # bout de mur sous le menton        # reste de la serrure au-dessus des cheveux
 mki = Image.fromarray((cle * 255).astype(np.uint8))
 mki = mki.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
 mki = flou(mki, 1.2)
-ox, oy = -85, -265
+ox, oy = -600, -618
 im = L.etalonner(im, contraste=1.4, saturation=1.3, luminosite=0.8, gamma=1.15, teinte=(255, 70, 30), force_teinte=0.22)
 calque = Image.new("RGB", (W, H), (0, 0, 0))
 calque.paste(im, (ox, oy))
@@ -140,8 +144,8 @@ masque.paste(mki, (ox, oy))
 ext1 = ImageChops.subtract(masque.filter(ImageFilter.MaxFilter(21)), masque)
 ext2 = ImageChops.subtract(masque.filter(ImageFilter.MaxFilter(61)), masque)
 arr = np.asarray(base).astype(np.float32)
-arr = screen_couleur(arr, (70, 150, 255), np.asarray(flou(ext2, 26)).astype(np.float32) / 255 * 0.55)
-arr = screen_couleur(arr, (120, 190, 255), np.asarray(flou(ext1, 4)).astype(np.float32) / 255 * 0.9)
+arr = screen_couleur(arr, (70, 150, 255), np.asarray(flou(ext2, 26)).astype(np.float32) / 255 * 0.4)
+arr = screen_couleur(arr, (120, 190, 255), np.asarray(flou(ext1, 5)).astype(np.float32) / 255 * 0.6)
 base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 base = Image.composite(calque, base, masque)
 # liseré froid intérieur, léger, sur le contour des cheveux et de la joue
@@ -150,15 +154,15 @@ arr = np.asarray(base).astype(np.float32)
 arr = screen_couleur(arr, (90, 170, 255), np.asarray(flou(int_, 2)).astype(np.float32) / 255 * 0.55)
 base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 # lumière chaude de la maison sur le visage (de face, côté caméra) et rouge sur la joue gauche
-base = L.halo(base, 760, 1350, 330, (255, 120, 30), 0.16)
-base = L.halo(base, 330, 1400, 300, (255, 25, 10), 0.28)
+base = L.halo(base, 480, 1350, 330, (255, 120, 30), 0.16)
+base = L.halo(base, 110, 1450, 300, (255, 25, 10), 0.28)
 
 # ---------------------------------------------------------------- finitions : fumée, braises, vignette, grain
 arr = np.asarray(base).astype(np.float32)
 arr = screen_couleur(arr, (200, 50, 25), brume(None or (1, 1, 1), 0.35, 23, 4, 45) * np.clip((yy - 1100) / 500, 0, 1) * 0.8)
 base = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 base = L.particules(base, n=170, couleur=(255, 140, 50), graine=7, zone=(0, 250, W, 1550), taille=(1.5, 5), alpha=(90, 230))
-base = L.vignette(base, 0.62, 0.64, 0.5)
+base = L.vignette(base, 0.45, 0.7, 0.5)
 base = L.etalonner(base, contraste=1.12, saturation=1.12)
 base, bb, taille = L.texte_adapte(base, ["IL EST", "DEVANT NOUS"], 215, 210, remplissage=(255, 255, 255), degrade=((255, 238, 70), (255, 40, 10)), halo_couleur=(255, 20, 10), contour=(0, 0, 0), epaisseur_contour=0.1, angle=-3, interligne=0.95)
 L.verifier_zone(bb, "texte")
