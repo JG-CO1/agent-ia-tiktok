@@ -87,3 +87,8 @@ export function poseProtege(T: number): Pose {
 export function poseRegardeMains(T: number): Pose {
   return { y: -0.02, torse: 0.18, tete: [0, 0.5], jambeG: mb(-0.05, 0.07), jambeD: mb(0.05, 0.07), brasG: mb(-1.05 + Math.sin(T * 1.3) * 0.03, 0.25, -1.1), brasD: mb(-1.05, -0.25, -1.1) };
 }
+
+/** Tire une porte à deux mains (Inès) : bras tendus vers la poignée, corps en arrière. */
+export function poseTire(T: number): Pose {
+  return { y: -0.04, torse: -0.12, tete: [0, 0.02], jambeG: mb(0.35, 0.05, 0.1), jambeD: mb(-0.25, 0.05, 0.25), brasG: mb(-1.25 + Math.sin(T * 14) * 0.02, 0.05, -0.15), brasD: mb(-1.25, -0.05, -0.15) };
+}

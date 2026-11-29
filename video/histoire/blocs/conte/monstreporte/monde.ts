@@ -367,8 +367,8 @@ export function construireAvant(): THREE.BufferGeometry {
   ext(b, -6.0, 1.4, 0.05, 0.07, -3.4, 3.2, "#C9A24A");
   ext(b, -5.6, 1.0, 0.07, 0.09, -3.0, 2.8, "#9C3E2F");
   ext(b, TABLE.x0 - 0.1, TABLE.x1 + 0.1, TABLE.h, TABLE.h + 0.05, TABLE.z0 - 0.1, TABLE.z1 + 0.1, "#F0E2C4"); // nappe
-  ext(b, -4.8, -4.0, TABLE.h + 0.05, TABLE.h + 0.6, 0.0, 0.5, "#4B7FA8"); // vase
-  for (const [dx, dz, c] of [[0, 0, "#D9423C"], [0.25, 0.15, "#F2C230"], [-0.2, 0.2, "#F0F0F0"], [0.1, -0.2, "#E0749E"]] as Array<[number, number, string]>) ext(b, -4.4 + dx - 0.16, -4.4 + dx + 0.16, TABLE.h + 0.6, TABLE.h + 1.0, 0.25 + dz - 0.16, 0.25 + dz + 0.16, c, 1.15);
+  ext(b, -7.0, -6.3, TABLE.h + 0.05, TABLE.h + 0.6, -0.6, -0.1, "#4B7FA8"); // vase
+  for (const [dx, dz, c] of [[0, 0, "#D9423C"], [0.25, 0.15, "#F2C230"], [-0.2, 0.2, "#F0F0F0"], [0.1, -0.2, "#E0749E"]] as Array<[number, number, string]>) ext(b, -6.65 + dx - 0.16, -6.65 + dx + 0.16, TABLE.h + 0.6, TABLE.h + 1.0, -0.35 + dz - 0.16, -0.35 + dz + 0.16, c, 1.15);
   // canapé et deux fauteuils côté est
   ext(b, 4.8, 6.4, 0.0, 0.6, -3.2, -0.2, "#3E6B5C");
   ext(b, 6.0, 6.4, 0.6, 1.9, -3.2, -0.2, "#3E6B5C");

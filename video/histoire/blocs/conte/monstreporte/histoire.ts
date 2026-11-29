@@ -69,11 +69,11 @@ export function evenements(mot: Mot): Record<string, number> {
     revient0: mot(3, 12) - 0.2, // « elle a murmuré » : elle se retourne vers la maison, au bord de la chaussée
     revient1: mot(3, 14) + 0.5, // « murmuré » : elle est revenue sur le perron
     murmure: mot(3, 17), // « S'il vous plaît »
-    desarm0: mot(4, 1) + 0.05, // « poussé l'armoire »
-    desarm1: mot(4, 1) + 0.9,
-    porte0: mot(4, 4) + 0.1, // « j'ai ouvert »
-    porte1: mot(4, 4) + 1.0,
-    entre0: mot(4, 6) - 0.05, // « Elle est entrée »
+    desarm0: mot(4, 1) + 0.0, // « poussé l'armoire »
+    desarm1: mot(4, 1) + 0.7,
+    porte0: mot(4, 4) + 0.25, // « j'ai ouvert » : elle court à la poignée et tire
+    porte1: mot(4, 4) + 1.1,
+    entre0: mot(4, 6) + 0.0, // « Elle est entrée »
     regarde0: mot(4, 9), // « a regardé le salon »
     regarde1: mot(4, 13) + 0.5,
     visage0: mot(4, 6) + 0.5, // le visage sort de l'ombre du chapeau
@@ -92,7 +92,7 @@ export function evenements(mot: Mot): Record<string, number> {
     avant1: mot(5, 13) + 0.2,
     monstre: mot(5, 13), // « Le monstre, ce n'était pas elle »
     fantomes: mot(5, 20), // « c'était nous, les fantômes »
-    derriere0: mot(5, 22) - 0.3, // ils se placent derrière elle
+    derriere0: mot(5, 20), // « c'était nous » : ils dérivent derrière elle
     toi: mot(5, 27), // « Et toi, tu es sûr… »
     nous: mot(0, 16), // « Cette année, c'est la nôtre » : le 7 orange de notre porte pulse
   };
@@ -139,10 +139,10 @@ export function habitants(mot: Mot): Habitant[] {
     etapes: [
       st(0, S(-1.0, 0, 7.2), "debout", NORD, "neutre"),
       st(ev.entre0, S(-1.0, 0, 7.2), "debout", NORD, "neutre"),
-      st(ev.entre0 + 0.8, S(-1.15, 0, 4.4), "marche", undefined, "triste"),
-      st(ev.regarde0 + 0.6, S(-3.3, 0, 3.6), "debout", NORD + 0.3, "triste"),
-      st(ev.larmes - 0.1, S(-3.3, 0, 3.6), "debout", NORD + 0.3, "larmes"),
-      st(ev.assoit0 - 0.14, S(-3.3, 0, 3.6), "debout", NORD + 0.3, "larmes"),
+      st(ev.entre0 + 0.8, S(-1.1, 0, 4.2), "marche", undefined, "triste"),
+      st(ev.regarde0 + 0.6, S(-2.6, 0, 3.0), "debout", NORD + 0.3, "triste"),
+      st(ev.larmes - 0.1, S(-2.6, 0, 3.0), "debout", NORD + 0.3, "larmes"),
+      st(ev.assoit0 - 0.14, S(-2.6, 0, 3.0), "debout", NORD + 0.3, "larmes"),
       st(ev.assoit0 + 0.75, FEMME_ASSISE, "assis", NORD, "larmes", { h: H_ASSIS_FEMME }),
       st(ev.parle1, FEMME_ASSISE, "assis", NORD, "triste", { h: H_ASSIS_FEMME }),
       st(ev.avant0, FEMME_ASSISE, "assis", NORD, "apaise", { h: H_ASSIS_FEMME }),
@@ -159,19 +159,20 @@ export function habitants(mot: Mot): Habitant[] {
       st(0, S(-3.0, 0, 3.4), "debout", EST, "inquiet"),
       st(ev.judas0 - 0.45, S(-3.0, 0, 3.4), "debout", EST, "inquiet"),
       st(ev.judas0 + 0.35, S(-2.55, 0, 4.7), "debout", SUD, "inquiet"),
-      st(ev.desarm0 - 0.35, S(-2.55, 0, 4.7), "debout", SUD, "inquiet"),
-      st(ev.desarm0, S(-2.6, 0, 4.6), "pousse", EST, "resolu"),
-      st(ev.desarm1, S(0.45, 0, 4.6), "pousse", EST, "resolu"),
-      st(ev.porte0 - 0.05, S(-1.9, 0, 4.5), "debout", SUD, "effraye"),
-      st(ev.porte0 + 0.9, S(1.6, 0, 2.9), "debout", SUD, "effraye"),
-      st(ev.regarde0 + 0.5, S(1.6, 0, 2.9), "debout", OUEST, "effraye"),
-      st(ev.assoit0 + 0.3, S(1.6, 0, 2.9), "debout", OUEST, "triste"),
-      st(ev.parle0 - 0.3, S(-4.3, 0, 3.4), "debout", OUEST, "curieux"),
-      st(ev.tw0 - 0.1, S(-4.3, 0, 3.4), "debout", OUEST, "curieux"),
-      st(ev.tw0 + 1.2, S(-4.3, 0, 3.4), "debout", OUEST, "effraye"),
-      st(ev.monstre, S(-4.3, 0, 3.4), "debout", OUEST, "effraye"),
-      st(ev.derriere0, S(-4.3, 0, 3.4), "debout", OUEST, "larmes"),
-      st(ev.derriere0 + 1.4, S(-5.1, 0, 4.1), "debout", NORD, "triste"),
+      st(ev.desarm0 - 0.3, S(-2.55, 0, 4.7), "debout", SUD, "inquiet"),
+      st(ev.desarm0, S(-2.4, 0, 4.55), "pousse", EST, "resolu"), // elle pousse l'armoire, de la gauche vers la droite
+      st(ev.desarm1, S(0.5, 0, 4.55), "pousse", EST, "resolu"),
+      st(ev.porte0, S(-2.25, 0, 4.4), "debout", SUD, "effraye"), // elle court à la poignée
+      st(ev.porte1 + 0.1, S(-2.25, 0, 4.4), "debout", SUD, "effraye"),
+      st(ev.entre0 + 0.9, S(-3.9, 0, 4.3), "debout", EST, "effraye"), // elle recule pour laisser passer la visiteuse
+      st(ev.assoit0 + 0.3, S(-3.9, 0, 4.3), "debout", NORD, "triste"),
+      st(ev.assoit0 + 1.5, S(-2.0, 0, 3.0), "debout", NORD, "curieux"), // elle contourne la table par l'est
+      st(ev.assoit0 + 2.9, S(-2.0, 0, -1.9), "debout", OUEST, "curieux"),
+      st(ev.assoit0 + 4.1, S(-4.7, 0, -1.9), "debout", SUD, "curieux"), // face à la visiteuse, de l'autre côté de la table
+      st(ev.tw0 + 1.2, S(-4.7, 0, -1.9), "debout", SUD, "effraye"),
+      st(ev.monstre, S(-4.7, 0, -1.9), "debout", SUD, "effraye"),
+      st(ev.derriere0 - 0.1, S(-4.7, 0, -1.9), "debout", SUD, "larmes"),
+      st(ev.derriere0 + 2.0, S(-4.5, 0, 4.1), "debout", NORD, "triste"), // fantôme : elle traverse la table et vient derrière la visiteuse
     ],
   };
 
@@ -194,7 +195,7 @@ export function habitants(mot: Mot): Habitant[] {
       st(ev.ghostP0, [PERE_AU_MUR[0], 0, PERE_AU_MUR[2]], "debout", EST, "surpris"),
       st(ev.monstre, [PERE_AU_MUR[0], 0, PERE_AU_MUR[2]], "debout", EST, "triste"),
       st(ev.derriere0, [PERE_AU_MUR[0], 0, PERE_AU_MUR[2]], "debout", EST, "triste"),
-      st(ev.derriere0 + 1.4, S(-6.9, 0, 3.9), "debout", NORD, "triste"),
+      st(ev.derriere0 + 2.0, S(-7.3, 0, 3.9), "debout", NORD, "triste"),
     ],
   };
   return [monstre, femme, ines, pere];

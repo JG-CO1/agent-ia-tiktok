@@ -19,7 +19,8 @@ import { entre, lisse, mel } from "../../maths";
 import type { Acteur } from "../../ville/foule";
 import { ARMOIRE, COUL, COULS, FAC, FEN_FOND, FENETRES, FOYER, HORLOGE, I_DEBUT, I_FIN, LAMPE, MAI, NOTRE_I, PORTE_S, PONT_Y, SD, SERRURE, SH, SW, TABLE, VOLETS_MOBILES, ZM, S, construireRue, construireSalon, repereMaison } from "./monde";
 import { E_FEMME, E_INES, E_PERE, H_ASSIS_FEMME, xArmoire } from "./histoire";
-import { poseAbattu, poseAgite, poseAssiseDame, poseCaresse, poseEffroi, poseFrappe, poseJudas, poseMainBois, poseMarcheVoutee, poseRegarde, poseRegardeMains, poseVoutee } from "./poses";
+import { posePousse } from "../poses";
+import { poseAbattu, poseAgite, poseAssiseDame, poseCaresse, poseEffroi, poseFrappe, poseJudas, poseMainBois, poseMarcheVoutee, poseRegarde, poseRegardeMains, poseTire, poseVoutee } from "./poses";
 import { texCadran, texDehors, texNumero, texOmbre, texPapier, texPhotoFamille, texSerrure, texVoile, texVoisin } from "./toile";
 
 export const cielMonstreporte = (e?: EtatConte) => e?.ciel ?? "#08161C";
@@ -150,7 +151,11 @@ function retouche(id: string, a: Acteur, T: number, ev: Record<string, number>):
       }
       if (T >= ev.tw0 - 0.1 && T < ev.ghostI0 + 0.6) return { pose: poseAgite(T, lisse(entre(T, ev.tw0 - 0.1, ev.tw0 + 0.2))) };
       if (T >= ev.ghostI0 + 0.6 && T < ev.derriere0 + 1.4) return { pose: poseRegardeMains(T) };
-      if (T >= ev.porte0 && T < ev.tw0 - 0.1) return { pose: poseEffroi(T) };
+      if (T >= ev.desarm0 && T < ev.desarm1) return { pose: posePousse(), emotion: "resolu" };
+      if (T >= ev.desarm1 + 0.05 && T < ev.porte0 + 0.1) return {};
+      if (T >= ev.porte0 + 0.1 && T < ev.porte1 + 0.1) return { pose: poseTire(T), emotion: "effraye" };
+      if (T >= ev.porte1 + 0.1 && T < ev.assoit0 + 0.3) return { pose: poseEffroi(T) };
+      if (T >= ev.assoit0 + 0.3 && T < ev.tw0 - 0.1) return {};
       if (T >= ev.derriere0 + 1.4) return { pose: poseAbattu(T) };
       return {};
     }
@@ -490,6 +495,7 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
   const ouverte = lisse(entre(T, ev.porte0, ev.porte1));
   const xA = xArmoire(T, ev);
   const liste = visibles(data, T, cam, 80).filter((v) => lieuDe(v.a.p) === "salon" && (v.id !== "femme" || T >= ev.porte0 + 0.05));
+  if (frame === 1479) console.log("DBG-SALON", JSON.stringify(liste.map((v) => [v.id, v.a.p.map((x) => +x.toFixed(1)), v.d.toFixed(1)])));
   const h = horloge(T, ev);
   const flamme = 0.92 + Math.sin(T * 13.1) * 0.05 + Math.sin(T * 5.3 + 1) * 0.04;
   const feu = av * (0.85 + Math.sin(T * 11.3) * 0.12);
@@ -548,12 +554,12 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
         <planeGeometry args={[f.x1 - f.x0, f.y1 - f.y0]} />
         <meshBasicMaterial color={vitre} fog={false} />
       </mesh>
-      <Faisceau p={Z((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2 + 0.3, -SD + 0.2)} dir={[0.22, -0.34, 1]} long={13} rayon={3.0} c={av > 0.5 ? "#FFD79A" : "#8CC0D8"} o={mel(0.025, 0.05, av)} />
-      <Lueur p={Z((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, -SD + 0.5)} s={7} c={av > 0.5 ? "#FFE0A8" : "#9FD0E6"} o={mel(0.42, 0.5, av)} />
-      <Tache p={Z(-2.2, 0.06, -3.4)} s={[6.5, 7]} c={av > 0.5 ? "#FFD79A" : "#7FB4CC"} o={mel(0.22, 0.28, av)} />
+      <Faisceau p={Z((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2 + 0.3, -SD + 0.2)} dir={[0.22, -0.34, 1]} long={13} rayon={3.0} c={av > 0.5 ? "#FFD79A" : "#8CC0D8"} o={mel(0.025, 0.028, av)} />
+      <Lueur p={Z((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, -SD + 0.5)} s={7} c={av > 0.5 ? "#FFE0A8" : "#9FD0E6"} o={mel(0.42, 0.22, av)} />
+      <Tache p={Z(-2.2, 0.06, -3.4)} s={[6.5, 7]} c={av > 0.5 ? "#FFD79A" : "#7FB4CC"} o={mel(0.22, 0.18, av)} />
 
       {/* lampe à pétrole : la seule chaleur du salon (aujourd'hui), flamme qui vacille */}
-      <Lueur p={Z(LAMPE[0], LAMPE[1] + 0.72, LAMPE[2])} s={4.6 * flamme} c="#FFB040" o={0.95 * flamme} />
+      <Lueur p={Z(LAMPE[0], LAMPE[1] + 0.72, LAMPE[2])} s={4.6 * flamme} c="#FFB040" o={mel(0.95, 0.45, av) * flamme} />
       <Tache p={Z(LAMPE[0], TABLE.h + 0.02, LAMPE[2])} s={[7.5, 6]} c="#FFAA44" o={0.55 * flamme} />
       <Tache p={Z(LAMPE[0], 0.07, LAMPE[2])} s={[14, 11]} c="#FF9A38" o={0.4 * flamme} />
       <Faisceau p={Z(LAMPE[0], LAMPE[1] + 0.9, LAMPE[2])} dir={[0, -1, 0]} long={4.2} rayon={2.4} c="#FFB050" o={0.035 * flamme} />
@@ -573,12 +579,7 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
           </mesh>
         </>
       )}
-      {av > 0.02 && (
-        <>
-          <Lueur p={Z(-3.0, 4.5, 1.0)} s={13} c="#FFD79A" o={0.34 * av} />
-          <Tache p={Z(-2.0, 0.09, 1.0)} s={[16, 12]} c="#FFD79A" o={0.34 * av} />
-        </>
-      )}
+      {av > 0.02 && <Tache p={Z(-2.0, 0.09, 1.0)} s={[16, 12]} c="#FFD79A" o={0.3 * av} />}
 
       {/* horloge arrêtée à minuit : cadran, aiguilles, pendule */}
       <group position={Z(HORLOGE[0], HORLOGE[1], HORLOGE[2] + 0.43)}>

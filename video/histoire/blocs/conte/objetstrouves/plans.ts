@@ -106,7 +106,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s02p7", t("chambre de Sacha : lit à rayures, fenêtre dorée, étagères pleines, vélos adossés, plafond encombré", "Sacha au milieu, souriant", "sa chambre déborde de trésors", "travelling large depuis la porte, grand angle", "lumière dorée de la fenêtre, faisceau et poussière", "poussières dorées", "nappe douce, cliquetis de trésors"), 1, 20, (c) => {
     const k = lisse(c.p);
-    return S(viser(mel3(ch(7.4, 3.6, 6.9), ch(4.6, 3.3, 5.8), k), ch(-3.4, 3.2, -3.5), 64, 0.5, 0.42), FOG.chambre, CIEL.chambre, 0.3);
+    return S(viser(mel3(ch(6.0, 3.5, 5.7), ch(3.8, 3.3, 5.0), k), ch(-3.4, 3.2, -3.5), 64, 0.5, 0.42), FOG.chambre, CIEL.chambre, 0.3);
   }),
   P("s02p8", t("plafond de la chambre : vélos, parapluies ouverts, horloges, lampes suspendus", "—", "tout déborde jusqu'au plafond", "plongée inversée : la caméra se lève vers le plafond", "lumière dorée qui accroche les suspensions", "vignette", "cliquetis de trésors"), 1, 23, (c) => {
     const k = lisse(c.p);
@@ -170,13 +170,13 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return ruelle(faceA(c, "sacha", [mel(4.0, 3.5, k), 3.5], 2.3, -0.2, 36, 2.15, 0.34), 1, 0.5, { fx: { vignette: 0.5, teinte: ["#8A6A3A", 0.2] } });
   }),
-  P("s04p4", t("ruelle sépia", "les deux mains tendues du vieil homme, paumes ouvertes, et son visage suppliant", "« Rends-la-moi » : il implore, les mains ouvertes", "plan subjectif depuis Sacha, poussée lente vers les mains", "sépia, lumière douce", "sépia, vignette forte", "souffle, nappe triste"), 3, 16, (c) => {
+  P("s04p4", t("ruelle sépia", "le vieil homme en larmes, les deux mains tendues paumes ouvertes", "« Rends-la-moi » : il implore, les mains ouvertes", "plan par-dessus l'épaule de Sacha, poussée lente vers le vieil homme", "sépia, lumière douce", "sépia, vignette forte", "souffle, nappe triste"), 3, 16, (c) => {
     const k = lisse(c.p);
     return ruelle(viser(rel(c, "sacha", [mel(-1.5, -1.2, k), 2.9, mel(-1.2, -0.8, k)]), rel(c, "vieux", [0, mel(2.2, 2.0, k), 0.4]), mel(46, 40, k), 0.5, 0.4), 1, 0.55, { fx: { vignette: 0.55, teinte: ["#8A6A3A", 0.2] } });
   }),
   P("s04p5", t("ruelle sépia", "Sacha, visage de face, mâchoire serrée, la montre contre la poitrine (halo doré)", "« Mais la règle est la règle » : il refuse, résolu", "plan rapproché en légère contre-plongée, poussée lente", "sépia, éclat doré de la montre", "sépia, vignette", "cœur, drone grave"), 3, 18, (c) => {
     const k = lisse(c.p);
-    return ruelle(faceA(c, "sacha", [mel(3.8, 3.3, k), 3.3], 2.1, -0.9, 36, 2.1, 0.36), 1, 0.55, { fx: { vignette: 0.55, teinte: ["#8A6A3A", 0.2] } });
+    return ruelle(faceA(c, "sacha", [mel(3.9, 3.4, k), 3.4], 2.5, 0.25, 36, 2.1, 0.36), 1, 0.55, { fx: { vignette: 0.55, teinte: ["#8A6A3A", 0.2] } });
   }),
   P("s04p6", t("ruelle sépia, muret et étals", "Sacha qui tourne le dos au vieil homme, qui baisse les bras", "« j'ai refusé » : Sacha se détourne, le vieil homme s'affaisse", "plan large de profil depuis le milieu de la ruelle", "sépia, lumière pâle", "sépia, vignette", "silence, nappe triste"), 3, 25, (c) => {
     const k = lisse(c.p);
@@ -206,7 +206,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p6", t("souvenir : le fond de la ruelle, le landau", "un inconnu en manteau bleu nuit qui se penche sur le landau", "« Quelqu'un l'a ramassé » : il soulève le paquet et le berce", "plan moyen de côté, léger arc", "sépia de souvenir", "teinte sépia, vignette forte", "pas, froissement de couverture"), 4, 26, (c) => {
     const k = lisse(c.p);
-    return ruelle(viser(rl(mel(-2.8, -2.4, k), 2.0, -21.6), rl(-0.3, 1.5, -24.4), mel(46, 42, k), 0.5, 0.45), 1, 0.65, { fx: { vignette: 0.65, teinte: ["#8A6A3A", 0.5] } });
+    return ruelle(viser(rl(mel(-3.0, -2.6, k), 2.6, mel(-16.8, -17.6, k)), rl(-0.2, 1.5, -24.4), mel(46, 42, k), 0.5, 0.45), 1, 0.65, { fx: { vignette: 0.65, teinte: ["#8A6A3A", 0.5] } });
   }),
   P("s05p7", t("ruelle sépia (retour au présent)", "le vieil homme, de trois quarts, larmes aux yeux", "« La règle est la règle. » Il la répète, résigné", "plan rapproché, poussée lente", "sépia, lumière douce", "sépia, vignette", "nappe triste, cœur"), 4, 29, (c) => {
     const k = lisse(c.p);
@@ -218,10 +218,10 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return S(viser(camPhoto(mel(6.4, 5.2, k)), plus(LID(), [0, 0, 0]), 34, 0.5, 0.33), FOG.table, CIEL.table, 0.45);
   }),
-  P("s06p2", t("ruelle sépia", "Sacha, la montre ouverte tenue contre sa joue, et la photo du bébé juste à côté de son visage : même mèche relevée, mêmes yeux", "« Ce bébé, c'était moi » : il se reconnaît", "plan rapproché de face, poussée lente entre la photo et le visage", "sépia, seul l'or de la montre garde sa couleur", "flash blanc à la révélation, vignette", "choc grave, cœur qui s'accélère"), 5, 2, (c) => {
+  P("s06p2", t("ruelle sépia", "Sacha, qui tient à côté de son visage la vieille photo du bébé (cadre doré) : même mèche relevée, mêmes yeux ; le vieil homme hors cadre", "« Ce bébé, c'était moi » : il se reconnaît", "plan large de face sur Sacha et la photo, poussée lente", "sépia, seul l'or de la montre garde sa couleur", "flash blanc à la révélation, vignette", "choc grave, cœur qui s'accélère"), 5, 2, (c) => {
     const k = lisse(c.p);
     const ev = D(c).ev;
-    return ruelle(viser(rel(c, "sacha", [mel(0.9, 0.7, k), 2.4, mel(3.8, 3.2, k)]), rel(c, "sacha", [-0.5, 2.05, 0]), mel(46, 42, k), 0.5, 0.4), 1, 0.55, { fx: { vignette: 0.55, flash: ["#FFFFFF", flash(c.T, ev.moi, 0.4, 0.05, 0.45)] } });
+    return ruelle(viser(rel(c, "sacha", [mel(0.9, 0.7, k), 2.5, mel(5.0, 4.4, k)]), rel(c, "sacha", [-0.7, 2.0, 0]), mel(60, 54, k), 0.5, 0.4), 1, 0.55, { fx: { vignette: 0.55, flash: ["#FFFFFF", flash(c.T, ev.moi, 0.4, 0.05, 0.45)] } });
   }),
   P("s06p3", t("ruelle sépia", "les yeux du vieil homme en très gros plan : mêmes yeux que Sacha, brillants de larmes", "« il voulait son fils » : une larme coule", "plan serré sur les yeux, zoom lent", "sépia, éclat des larmes", "larmes, vignette forte", "souffle tremblant, cœur"), 5, 10, (c) => {
     const k = lisse(c.p);

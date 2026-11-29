@@ -554,7 +554,7 @@ export const MondeObjetstrouves: React.FC<{ e: EtatConte; frame: number; data: D
             <Montre ouv={0} T={T} repart={null} chaine lueur={0.5} />
           </group>
           <Lueur p={addV(mp, [0, 0.5, 0])} s={3.4} c="#FFD27A" o={0.5 + 0.2 * Math.sin(T * 4)} />
-          <Etincelle p={addV(mp, [0.1, 0.8, 0.1])} s={1.9} T={T} ph={0.3} />
+          <Etincelle p={addV(mp, [0.1, 0.8, 0.1])} s={1.2} T={T} ph={0.3} />
         </group>
       )}
       {/* flashback : le landau vide au fond de la ruelle (et le bébé jusqu'à ce que quelqu'un le ramasse) */}
