@@ -22,7 +22,7 @@ import { plansDe } from "../video/histoire/blocs/plans-registre";
 type Scene = { texte: string; rythme?: number; titre?: string; decor?: string; personnages?: string; balle?: string; son?: string };
 type Spec = { id: string; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
 const [cmd, id, arg, arg2] = process.argv.slice(2);
-if (!cmd || !id) throw new Error("Usage : tsx scripts/histoire.ts <voix|rendu|image|plans|planche|sous-titres|storyboard> <id> [sec|quoi] [nom]");
+if (!cmd || !id) throw new Error("Usage : tsx scripts/histoire.ts <voix|rendu|image|miniature|plans|planche|sous-titres|storyboard> <id> [sec|quoi] [nom]");
 const spec: Spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
 const outDir = path.resolve("histoires/sorties", id);
 fs.mkdirSync(outDir, { recursive: true });
@@ -320,6 +320,14 @@ async function rendu() {
       console.log("planche ->", out, "|", instants.slice(pg * parPage, pg * parPage + nb).map((i) => `${i.nom}@${i.t.toFixed(2)}`).join(" "));
     }
     fs.rmSync(tmp, { recursive: true, force: true });
+    return;
+  }
+  if (cmd === "miniature") {
+    // tsx scripts/histoire.ts miniature <id> <fichier.json> : {"nom": "...", "t": 12.3, "cam": {"pos": [x,y,z], "look": [x,y,z], "fov": 40}, "brouillard": [couleur, près, loin]?, "vignette": 0.3?}
+    const cfg = JSON.parse(fs.readFileSync(path.resolve(arg), "utf8")) as { nom: string; t: number; cam: unknown; brouillard?: unknown; vignette?: number };
+    const out = path.join(outDir, `miniature-brut-${cfg.nom}.png`);
+    await renderStill({ composition, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: { ...props, miniature: { t: cfg.t, cam: cfg.cam, brouillard: cfg.brouillard, vignette: cfg.vignette } }, browserExecutable, chromiumOptions });
+    console.log("miniature brute ->", out);
     return;
   }
   if (cmd === "image") {

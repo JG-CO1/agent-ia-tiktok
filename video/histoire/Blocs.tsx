@@ -18,7 +18,9 @@ ensureFonts();
  * La mise en scène de chaque histoire vit dans son dossier (video/histoire/blocs/minuit/).
  */
 export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string> };
-export type BlocsProps = { spec: BlocsSpec; minutage: Minutage };
+/** Mode miniature : image fixe propre (sans sous-titres, sans son) à l'instant `t`, avec une caméra recomposée à la main. */
+export type MiniatureSpec = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number };
+export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec };
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
 
@@ -83,10 +85,10 @@ const Mot: React.FC<{ texte: string; age: number }> = ({ texte, age }) => {
   );
 };
 
-export const Blocs: React.FC<BlocsProps> = ({ spec, minutage }) => {
+export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const t = frame / fps;
+  const t = miniature ? miniature.t : frame / fps;
   const duree = dureeBlocs(minutage);
 
   const mes = sceneDe(spec.mise_en_scene);
@@ -107,6 +109,11 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage }) => {
     mot: (k) => tempsMot(spec, minutage, plan.def.scene, k) - plan.debut,
     data,
   });
+  if (miniature) {
+    etat.cam = miniature.cam;
+    if (miniature.brouillard) etat.brouillard = miniature.brouillard;
+    etat.fx = { vignette: miniature.vignette ?? 0 };
+  }
   const ciel = mes.ciel(etat);
 
   // mot courant : affiché jusqu'au mot suivant (ou 0,4 s après sa fin)
@@ -133,10 +140,10 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage }) => {
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
-      {motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} />}
+      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} />}
 
       {/* Question finale : reste à l'écran après le dernier mot (même style que les sous-titres, sans bandeau) */}
-      {cloture > 0 && (
+      {!miniature && cloture > 0 && (
         <div style={{ position: "absolute", left: 70, right: 70, top: 1018, height: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: cloture }}>
           <div
             style={{
@@ -157,8 +164,8 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage }) => {
         </div>
       )}
 
-      {minutage.voix && <Audio src={staticFile(minutage.voix)} />}
-      {sons.map((s, i) => (
+      {!miniature && minutage.voix && <Audio src={staticFile(minutage.voix)} />}
+      {!miniature && sons.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.t * fps))} durationInFrames={Math.max(1, Math.min(totalFrames, Math.round((s.duree ?? 4) * fps)))} layout="none">
           <Audio src={staticFile(s.src)} loop={s.boucle} volume={s.enveloppe ? (f) => s.volume * interpolate(f, s.enveloppe!.map((x) => x[0] * fps), s.enveloppe!.map((x) => x[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : s.volume} />
         </Sequence>
