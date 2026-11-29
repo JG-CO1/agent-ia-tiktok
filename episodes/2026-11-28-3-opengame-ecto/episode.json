@@ -242,7 +242,10 @@
     ],
     "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
   },
-  "statut": "programme",
+  "exclure_plateformes": [
+    "instagram"
+  ],
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 49,
@@ -254,6 +257,12 @@
       "url": "https://youtube.com/shorts/shbwgdWGZ8o",
       "statut": "public",
       "verifie_le": "2026-11-28T17:30:07.788Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7713540289243367446",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-11-29T10:38:12.087Z"
     }
   },
   "journal": [
@@ -351,9 +360,11 @@
       "date": "2026-11-29T10:34:18.000Z",
       "etape": "publication",
       "message": "Envoi TikTok (brouillon) de la version au style Ecto à la demande du propriétaire ; Instagram exclu (l'ancienne version y est déjà publiée, un Reel ne peut pas être supprimé par l'API)."
+    },
+    {
+      "date": "2026-11-29T10:38:12.087Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier"
     }
-  ],
-  "exclure_plateformes": [
-    "instagram"
   ]
 }

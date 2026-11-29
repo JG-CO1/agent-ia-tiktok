@@ -889,6 +889,28 @@
       }
     },
     {
+      "id": "2026-11-28-3-opengame-ecto",
+      "date": "2026-11-28T19:00:00+01:00",
+      "titre": "OpenGame : remixer un jeu avec Claude Code",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "OpenGame : un studio de jeux open source piloté par des agents dont Claude Code",
+      "sources": [
+        "https://github.com/nexu-io/opengame",
+        "https://raw.githubusercontent.com/nexu-io/opengame/HEAD/README.md"
+      ],
+      "youtube": {
+        "id": "shbwgdWGZ8o",
+        "url": "https://youtube.com/shorts/shbwgdWGZ8o",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713540289243367446",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      }
+    },
+    {
       "id": "2026-11-29-1-graphify-graphe-code",
       "date": "2026-11-29T09:00:00+01:00",
       "titre": "Claude Code : transforme ton code en graphe interrogeable",
