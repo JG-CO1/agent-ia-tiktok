@@ -1,0 +1,61 @@
+{
+  "mise_en_scene": "masques",
+  "episode": "masques",
+  "titre": "DANS CETTE VILLE, TOUT LE MONDE PORTE UN MASQUE… ET ILS CHANGENT QUAND ILS ME REGARDENT",
+  "publication": {
+    "titre": "Dans cette ville, tout le monde porte un masque… et ils changent quand ils me regardent",
+    "description": "Des masques au sourire peint qui se tordent, pleurent, se fâchent, mais seulement quand on me regarde. Jusqu'au miroir de la place.",
+    "hashtags": [
+      "#InThisTown",
+      "#Masques",
+      "#TwistFinal",
+      "#Psychologie",
+      "#Storytime"
+    ]
+  },
+  "twist": "Les masques montrent ce que chacun pense vraiment de celui qu'il regarde. Au miroir, le narrateur découvre son propre masque en larmes : ce qu'il pense de lui-même.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, chaque habitant doit porter un masque dès qu'il sort de chez lui. Un masque lisse, avec un sourire peint, pour que personne ne se dispute jamais."
+    },
+    {
+      "titre": "L'anomalie",
+      "texte": "Ce matin, devant la boulangerie, j'ai vu le sourire de la boulangère se plisser, se tordre, et devenir une grimace de dégoût."
+    },
+    {
+      "titre": "Toute la rue",
+      "texte": "Je me suis retourné : tous les masques de la rue changeaient. Colère, mépris, tristesse. Mais seulement quand ils me regardaient. Dès que je détournais les yeux, tous souriaient.",
+      "rythme": 0.98
+    },
+    {
+      "titre": "Léa",
+      "texte": "Ma meilleure amie, Léa, m'a salué avec un masque radieux. Puis, dans la vitrine, j'ai vu son reflet derrière moi : son masque pleurait.",
+      "rythme": 0.97
+    },
+    {
+      "titre": "La vérité",
+      "texte": "Alors j'ai compris. Les masques ne cachent rien : ils montrent ce que les gens pensent vraiment de moi. Tout le monde savait déjà qui j'étais.",
+      "rythme": 0.95
+    },
+    {
+      "titre": "Le twist",
+      "texte": "J'ai couru jusqu'au miroir de la place. Mon propre masque me fixait, les yeux pleins de larmes. Je n'avais jamais su ce que je pensais de moi. Et toi, tu voudrais voir ton masque ?",
+      "rythme": 0.95
+    }
+  ],
+  "cloture": "Et toi, tu voudrais voir ton masque ?",
+  "id": "masques",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.6,
+  "acceleration": 1.08,
+  "voix": {
+    "stabilite": 0.36,
+    "similarite": 0.8,
+    "style": 0.45,
+    "vitesse": 1.2
+  }
+}

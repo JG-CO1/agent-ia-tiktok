@@ -1,0 +1,61 @@
+{
+  "mise_en_scene": "monstreporte",
+  "episode": "monstre-porte",
+  "titre": "DANS CETTE VILLE, UNE CRÉATURE FRAPPE CHAQUE ANNÉE À LA PORTE D'UNE SEULE MAISON…",
+  "publication": {
+    "titre": "Dans cette ville, une créature frappe chaque année à la porte d'une seule maison… cette année, c'est la nôtre",
+    "description": "Trois coups lents, une silhouette immense, une main tremblante sur le bois. Quand j'ai ouvert, j'ai compris qui était vraiment le monstre.",
+    "hashtags": [
+      "#InThisTown",
+      "#Horreur",
+      "#TwistFinal",
+      "#Fantome",
+      "#Storytime"
+    ]
+  },
+  "twist": "Le « monstre » est l'ancien propriétaire, vivant, qui revient chaque année voir sa maison ; il ne voit pas la famille du narrateur, car ce sont eux, les fantômes de la maison.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, une créature frappe chaque année à minuit à la porte d'une seule maison. Cette année, c'est la nôtre."
+    },
+    {
+      "titre": "Se cacher",
+      "texte": "Toutes les maisons de notre rue sont identiques. Les lumières s'éteignent, chacun se cache. Mon père bloque la porte avec une armoire. Moi, je regarde par le trou de la serrure."
+    },
+    {
+      "titre": "Les trois coups",
+      "texte": "Trois coups lents. Puis une silhouette immense, dans un long manteau, la tête baissée. Pas de griffes, pas de crocs. Juste une main tremblante posée sur le bois.",
+      "rythme": 0.98
+    },
+    {
+      "titre": "S'il vous plaît",
+      "texte": "Chaque année, elle frappe, attend dix minutes, puis repart. Mais cette fois, elle a murmuré : « S'il vous plaît… »",
+      "rythme": 0.97
+    },
+    {
+      "titre": "Elle entre",
+      "texte": "J'ai poussé l'armoire et j'ai ouvert. Elle est entrée, a regardé le salon, les larmes aux yeux, puis s'est assise à la table, à la place de mon père. « Voilà quarante ans que je rentre chez moi. »",
+      "rythme": 0.95
+    },
+    {
+      "titre": "Le twist",
+      "texte": "Elle ne nous voyait pas. Elle traversait mon père, caressait le papier peint. Le monstre, ce n'était pas elle : c'était nous, les fantômes de sa maison. Et toi, tu es sûr que ta maison est vraiment à toi ?",
+      "rythme": 0.95
+    }
+  ],
+  "cloture": "Et toi, tu es sûr que ta maison est vraiment à toi ?",
+  "id": "monstre-porte",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.6,
+  "acceleration": 1.08,
+  "voix": {
+    "stabilite": 0.36,
+    "similarite": 0.8,
+    "style": 0.45,
+    "vitesse": 1.2
+  }
+}

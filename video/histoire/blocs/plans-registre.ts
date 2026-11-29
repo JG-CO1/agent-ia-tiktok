@@ -13,6 +13,9 @@ import { PLANS as PLANS_HAMBURGERINTERDIT } from "./conte/hamburgerinterdit/plan
 import { PLANS as PLANS_VILLEINTERDITE } from "./conte/villeinterdite/plans";
 import { PLANS as PLANS_MURSILENCE } from "./conte/mursilence/plans";
 import { PLANS as PLANS_PRENOMARGENT } from "./conte/prenomargent/plans";
+import { PLANS as PLANS_MONSTREPORTE } from "./conte/monstreporte/plans";
+import { PLANS as PLANS_OBJETSTROUVES } from "./conte/objetstrouves/plans";
+import { PLANS as PLANS_MASQUES } from "./conte/masques/plans";
 import { PLANS as PLANS_BROUILLARD } from "./conte/brouillard/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
@@ -23,6 +26,9 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "somnambules") return PLANS_SOMNAMBULES;
   if (nom === "ange") return PLANS_ANGE;
   if (nom === "brouillard") return PLANS_BROUILLARD;
+  if (nom === "monstreporte") return PLANS_MONSTREPORTE;
+  if (nom === "objetstrouves") return PLANS_OBJETSTROUVES;
+  if (nom === "masques") return PLANS_MASQUES;
   if (nom === "villeinterdite") return PLANS_VILLEINTERDITE;
   if (nom === "mursilence") return PLANS_MURSILENCE;
   if (nom === "prenomargent") return PLANS_PRENOMARGENT;
@@ -32,5 +38,5 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "motsecret") return PLANS_MOTSECRET;
   if (nom === "telephone") return PLANS_TELEPHONE;
   if (nom === "messages") return PLANS_MESSAGES;
-  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent)`);
+  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques)`);
 }

@@ -1,7 +1,7 @@
 /**
  * Assemble les livrables d'une vidéo du lot 2 dans videos/video-0N-<slug>/ :
  *   final.mp4 · script.md · storyboard.md · assets/ (sous-titres, minutage, récit) · audio/ (voix, sons utilisés)
- * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent>
+ * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques>
  * Prérequis : voix + rendu faits (histoires/sorties/<id>/<id>.mp4) ; le storyboard est (re)généré ici.
  */
 import fs from "node:fs";
@@ -18,10 +18,13 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "ville-interdite": { n: "07", slug: "ville-interdite", dossier: "villeinterdite" },
   "mur-silence": { n: "08", slug: "mur-silence", dossier: "mursilence" },
   "prenom-argent": { n: "09", slug: "prenom-argent", dossier: "prenomargent" },
+  "monstre-porte": { n: "10", slug: "monstre-porte", dossier: "monstreporte" },
+  "objets-trouves": { n: "11", slug: "objets-trouves", dossier: "objetstrouves" },
+  masques: { n: "12", slug: "masques", dossier: "masques" },
 };
 const id = process.argv[2];
 const cible = CIBLES[id];
-if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent>");
+if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques>");
 const src = path.resolve("histoires/sorties", id);
 const mp4 = path.join(src, `${id}.mp4`);
 if (!fs.existsSync(mp4)) throw new Error(`MP4 introuvable (rendre d'abord) : ${mp4}`);

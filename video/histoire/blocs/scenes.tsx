@@ -48,6 +48,15 @@ import { preparer as preparerMursilence } from "./conte/mursilence/mise";
 import { MondePrenomargent, cielPrenomargent } from "./conte/prenomargent/Decor";
 import { sonsPrenomargent } from "./conte/prenomargent/sons";
 import { preparer as preparerPrenomargent } from "./conte/prenomargent/mise";
+import { MondeMonstreporte, cielMonstreporte } from "./conte/monstreporte/Decor";
+import { sonsMonstreporte } from "./conte/monstreporte/sons";
+import { preparer as preparerMonstreporte } from "./conte/monstreporte/mise";
+import { MondeObjetstrouves, cielObjetstrouves } from "./conte/objetstrouves/Decor";
+import { sonsObjetstrouves } from "./conte/objetstrouves/sons";
+import { preparer as preparerObjetstrouves } from "./conte/objetstrouves/mise";
+import { MondeMasques, cielMasques } from "./conte/masques/Decor";
+import { sonsMasques } from "./conte/masques/sons";
+import { preparer as preparerMasques } from "./conte/masques/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -71,6 +80,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   villeinterdite: { Monde: MondeVilleinterdite, ciel: cielVilleinterdite, sons: sonsVilleinterdite, preparer: preparerVilleinterdite },
   mursilence: { Monde: MondeMursilence, ciel: cielMursilence, sons: sonsMursilence, preparer: preparerMursilence },
   prenomargent: { Monde: MondePrenomargent, ciel: cielPrenomargent, sons: sonsPrenomargent, preparer: preparerPrenomargent },
+  monstreporte: { Monde: MondeMonstreporte, ciel: cielMonstreporte, sons: sonsMonstreporte, preparer: preparerMonstreporte },
+  objetstrouves: { Monde: MondeObjetstrouves, ciel: cielObjetstrouves, sons: sonsObjetstrouves, preparer: preparerObjetstrouves },
+  masques: { Monde: MondeMasques, ciel: cielMasques, sons: sonsMasques, preparer: preparerMasques },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

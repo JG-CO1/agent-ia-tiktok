@@ -1,0 +1,61 @@
+{
+  "mise_en_scene": "objetstrouves",
+  "episode": "objets-trouves",
+  "titre": "DANS CETTE VILLE, TOUT CE QU'ON TROUVE DANS LA RUE DEVIENT À SOI…",
+  "publication": {
+    "titre": "Dans cette ville, tout ce qu'on trouve dans la rue devient à soi… et j'ai ramassé la mauvaise chose",
+    "description": "Une pièce, un vélo, un parapluie… puis une montre arrêtée dans une ruelle. Ce que j'ai découvert ensuite a tout changé.",
+    "hashtags": [
+      "#InThisTown",
+      "#Mystere",
+      "#TwistFinal",
+      "#HistoireTriste",
+      "#Storytime"
+    ]
+  },
+  "twist": "La photo cachée dans la montre montre un bébé : le narrateur. Le vieil homme l'a perdu dans cette ruelle il y a douze ans, et la règle a donné l'enfant à celui qui l'a ramassé.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, tout ce qu'on trouve dans la rue appartient à celui qui le ramasse. Moi, je m'appelle Sacha, et depuis toujours, je ramasse tout."
+    },
+    {
+      "titre": "Les trésors",
+      "texte": "Une pièce, un vélo, un parapluie. Les voisins grognent, mais la règle est la règle. Je ne rends jamais rien, et ma chambre déborde de trésors."
+    },
+    {
+      "titre": "La montre",
+      "texte": "Un matin, ruelle des Brocanteurs, j'ai trouvé une montre à gousset, arrêtée. En la ramassant, j'ai vu la rue se décolorer, comme un vieux souvenir.",
+      "rythme": 0.98
+    },
+    {
+      "titre": "Le vieil homme",
+      "texte": "Un vieux monsieur s'est approché, les larmes aux yeux : « Cette montre est à moi. Rends-la-moi. » Mais la règle est la règle : j'ai refusé.",
+      "rythme": 0.97
+    },
+    {
+      "titre": "La photo",
+      "texte": "Il a souri tristement et l'a ouverte : à l'intérieur, la photo d'un bébé. « Je l'ai perdu dans cette ruelle il y a douze ans. Quelqu'un l'a ramassé. La règle est la règle. »",
+      "rythme": 0.95
+    },
+    {
+      "titre": "Le twist",
+      "texte": "Ce bébé, c'était moi. Il ne voulait pas sa montre, il voulait son fils. Et moi, j'étais un objet trouvé. Si tu trouvais un enfant perdu, tu le rendrais ?",
+      "rythme": 0.95
+    }
+  ],
+  "cloture": "Si tu trouvais un enfant perdu, tu le rendrais ?",
+  "id": "objets-trouves",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.6,
+  "acceleration": 1.08,
+  "voix": {
+    "stabilite": 0.36,
+    "similarite": 0.8,
+    "style": 0.45,
+    "vitesse": 1.2
+  }
+}
