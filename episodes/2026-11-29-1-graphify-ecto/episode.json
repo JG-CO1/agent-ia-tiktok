@@ -266,8 +266,20 @@
   "exclure_plateformes": [
     "instagram"
   ],
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 52,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/52",
+      "release": "videos-2026-11"
+    },
+    "youtube": {
+      "id": "ONWw1fUKYHk",
+      "url": "https://youtube.com/shorts/ONWw1fUKYHk",
+      "statut": "public",
+      "verifie_le": "2026-11-29T10:52:17.969Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-28T13:50:07.058Z",
@@ -383,6 +395,16 @@
       "date": "2026-11-29T10:49:43.103Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-29T10:51:44.832Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/52"
+    },
+    {
+      "date": "2026-11-29T10:52:17.969Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-11-29T09:00:00+01:00"
     }
   ]
 }

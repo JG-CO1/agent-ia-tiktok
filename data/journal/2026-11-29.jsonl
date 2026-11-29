@@ -161,3 +161,8 @@
 {"date":"2026-11-29T10:49:43.103Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-11-29T10:49:43.103Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-11-29T10:49:43.103Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-11-29T10:51:41.990Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : ONWw1fUKYHk [uploaded]"}
+{"date":"2026-11-29T10:51:44.832Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/52"}
+{"date":"2026-11-29T10:51:47.240Z","niveau":"info","etape":"youtube","message":"ONWw1fUKYHk : toujours private, nouvel essai dans 30 s"}
+{"date":"2026-11-29T10:52:20.483Z","niveau":"ok","etape":"revue","message":"2026-11-29-1-graphify-ecto approuvé"}
+{"date":"2026-11-29T10:52:21.244Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 2 brouillon(s) à publier"}
