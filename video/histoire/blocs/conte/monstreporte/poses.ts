@@ -85,7 +85,7 @@ export function poseProtege(T: number): Pose {
 }
 /** Regarde vers le bas, perdue (Inès, mains écartées devant elle, qui regarde ses mains). */
 export function poseRegardeMains(T: number): Pose {
-  return { y: -0.02, torse: 0.18, tete: [0, 0.5], jambeG: mb(-0.05, 0.07), jambeD: mb(0.05, 0.07), brasG: mb(-1.05 + Math.sin(T * 1.3) * 0.03, 0.25, -1.1), brasD: mb(-1.05, -0.25, -1.1) };
+  return { y: -0.02, torse: 0.1, tete: [0, 0.16], jambeG: mb(-0.05, 0.07), jambeD: mb(0.05, 0.07), brasG: mb(-1.05 + Math.sin(T * 1.3) * 0.03, 0.25, -1.1), brasD: mb(-1.05, -0.25, -1.1) };
 }
 
 /** Tire une porte à deux mains (Inès) : bras tendus vers la poignée, corps en arrière. */

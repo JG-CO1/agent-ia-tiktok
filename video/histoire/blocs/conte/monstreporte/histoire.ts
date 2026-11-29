@@ -15,7 +15,7 @@ type Mot = (s: number, k: number) => number;
 // ------------------------------------------------------------------ Tenues
 export const T_INES: Tenue = { genre: "figurant", peau: "#E6B98F", haut: "#E8741E", bas: "#2F3B52", chaussures: "#EDEDED", cheveux: "#16120F" };
 export const T_PERE: Tenue = { genre: "figurant", peau: "#DDB08A", haut: "#5B4636", bas: "#2B2E36", chaussures: "#1A1A1F", cheveux: "#2B2118" };
-export const T_FEMME: Tenue = { genre: "dame", peau: "#CDB8A2", haut: "#4A3426", bas: "#2E2018", chaussures: "#1A1612", cheveux: "#9A9A9A", manteau: "#4A3426", feutre: "#15130F" };
+export const T_FEMME: Tenue = { genre: "dame", peau: "#CDB8A2", haut: "#4A3426", bas: "#2E2018", chaussures: "#1A1612", cheveux: "#9A9A9A", manteau: "#4A3426", feutre: "#2B2620" };
 export const E_INES = 0.9;
 export const E_PERE = 1.04;
 export const E_FEMME = 1.45;
@@ -123,9 +123,7 @@ export function habitants(mot: Mot): Habitant[] {
       st(ev.repart0 + 0.75, [-9.4, 0, zN], "marche", undefined, "neutre"),
       st(ev.repart0 + 1.35, [PIED_ALLEE, 0, zN + 0.2], "debout", EST, "neutre"),
       st(ev.revient0, [PIED_ALLEE, 0, zN + 0.2], "debout", OUEST, "neutre"),
-      st(ev.murmure + 0.9, [PIED_ALLEE, 0, zN + 0.2], "debout", OUEST, "neutre"), // « S'il vous plaît » murmuré au bord de la chaussée, puis elle remonte
-      st(ev.murmure + 1.5, [-10.1, 0.6, zN + 0.9], "marche", undefined, "neutre"),
-      st(ev.murmure + 2.0, [PERRON[0], PERRON[1], PERRON[2]], "debout", OUEST, "neutre"),
+      // elle reste au bord de la chaussée, face à la maison : plus aucun plan n'est tourné dehors après « S'il vous plaît »
     ],
   };
 

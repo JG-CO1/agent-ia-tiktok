@@ -121,7 +121,7 @@ function retouche(id: string, a: Acteur, T: number, ev: Record<string, number>):
         if (T >= ev.main0 - 0.2 && T < ev.coupB1 - 0.35) return { pose: poseMainBois(T, 0.5 + 0.12 * lisse(entre(T, ev.main0 - 0.2, ev.main0 + 0.3))) };
         return { pose: poseFrappe(T, k, 0.46) };
       }
-      if (!surPerron && T >= ev.revient0 && T < ev.murmure + 0.85) return { pose: poseVoutee(T, mel(0.5, 0.95, murm), mel(0.2, 0.34, murm)) };
+      if (!surPerron && T >= ev.revient0) return { pose: poseVoutee(T, mel(0.5, 0.6, murm), mel(0.2, 0.26, murm)) };
       if (surPerron && T >= ev.murmure + 1.8) return { pose: poseVoutee(T, 0.95, 0.34) };
       const marche = a.pose.jambeG.x !== 0 || a.pose.jambeD.x !== 0;
       if (marche) return { pose: { ...a.pose, torse: 0.2, tete: [0, 0.5], brasG: { x: a.pose.brasG.x * 0.4, z: 0.1, pli: -0.2 }, brasD: { x: a.pose.brasD.x * 0.4, z: 0.1, pli: -0.2 } } };
@@ -215,9 +215,9 @@ const Perso: React.FC<{ l: Lite; frame: number; t: Teinte; T: number; lieu: "rue
           )}
           {femme && (
             <>
-              <group position={[0, 0.9, 0.12]} rotation={[-tang * 0.75, 0, 0]}>
-                <Bloc s={[1.75, 0.07, 1.75]} c="#15130F" t={t} />
-                <Bloc p={[0, -0.08, 0.45]} s={[1.3, 0.05, 0.4]} c="#0C0B09" t={t} />
+              <group position={[0, 0.9, 0.12]} rotation={[-tang * 0.95, 0, 0]}>
+                <Bloc s={[1.75, 0.07, 1.75]} c="#2B2620" t={t} />
+                <Bloc p={[0, -0.08, 0.45]} s={[1.3, 0.05, 0.4]} c="#1C1814" t={t} />
               </group>
               {vo > 0.01 && (
                 <mesh position={[0, 0.4, 0.44]} renderOrder={4}>
@@ -401,7 +401,7 @@ const teinteRue = (p: V3, T: number, ev: Record<string, number>): Teinte => {
   const dn = Math.hypot(p[0] - -11.2, p[2] - ZM(NOTRE_I));
   const chaud = Math.max(0, 1 - dn / 9.5);
   const vague = allume(T, ev.lum0 + 0.8 + (ZM(Math.round((2 - p[2]) / 16)) < -50 ? 0 : 0));
-  const base: Teinte = [0.5 + 0.18 * vague, 0.66 + 0.04 * vague, 0.72];
+  const base: Teinte = [0.7 + 0.15 * vague, 0.86 + 0.04 * vague, 0.95];
   return [base[0] + 0.85 * chaud, base[1] + 0.4 * chaud, base[2] - 0.05 * chaud];
 };
 

@@ -156,7 +156,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p6", t("bord de la chaussée, la rue éteinte derrière elle, vue depuis le perron", "la visiteuse, chapeau et visage dans l'ombre, de face", "retournée vers la maison, elle murmure « S'il vous plaît » : le chapeau se baisse encore, la vapeur du souffle monte", "plan moyen de face depuis le perron, poussée lente", "lune pâle, ombre sous le bord du chapeau, lanterne orange dans le dos de la caméra", "vapeur, vignette", "murmure à peine audible, souffle tremblant"), 3, 17, (c) => {
     const k = lisse(c.p);
-    return R(c, viser(mel3([-11.9, 3.3, zN + 0.7], [-11.5, 3.4, zN + 0.4], k), plus(pos(c, "monstre"), [0, 3.5, 0]), mel(52, 46, k), 0.5, 0.42), 0.55);
+    return R(c, viser(mel3([-11.9, 3.3, zN + 0.7], [-11.5, 3.4, zN + 0.4], k), plus(pos(c, "monstre"), [0, 3.3, 0]), mel(66, 58, k), 0.5, 0.42), 0.5);
   }),
 
   // ======================= SCÈNE 5 — « J'ai poussé l'armoire et j'ai ouvert. Elle est entrée, a regardé le salon, les larmes aux yeux, puis s'est assise à la table, à la place de mon père. « Voilà quarante ans que je rentre chez moi. » »
@@ -207,7 +207,7 @@ export const PLANS: PlanGen[] = [
     return I(c, viser(mel3(S(-6.0, 4.5, -3.4), S(-6.2, 3.9, -2.2), k), S(-7.4, 2.5, 2.25), mel(38, 32, k), 0.5, 0.42), 0.4, { fx: { vignette: 0.4, flash: ["#FFE2A0", flash(c.T, ev.avant0 + 0.15, 0.5, 0.05, 0.6)] } });
   }),
   P("s06p4", t("salon d'avant, chaud et meublé", "Inès (sweat orange), devenue translucide, visage de face", "elle comprend : ses yeux s'écarquillent, ses traits tremblent ; sa silhouette est un halo bleuté", "plan moyen de face, léger recul", "halo bleu spectral sur fond doré", "halo bleuté, vignette", "nappe tendre, souffle spectral"), 5, 13, (c) => {
-    return I(c, faceA(c, "ines", [4.2, 5.2], 2.4, 0.3, 30, 2.3, 0.4), 0.45);
+    return I(c, faceA(c, "ines", [4.0, 4.8], 2.5, 0.3, 46, 2.3, 0.42), 0.45);
   }),
   P("s06p6", t("salon d'avant, la pièce entière en or ; photos de famille, tapis, rideaux, feu dans la cheminée", "le père et Inès translucides, la visiteuse à la table", "les fantômes de sa maison : père et fille, bleutés, dérivent derrière la visiteuse, sous les photos de sa vraie famille", "plan large en plongée depuis le coin nord-est, léger travelling", "or chaud, rais de la fenêtre, feu", "surimpression, particules bleues, vignette", "nappe tendre, souffle spectral"), 5, 20, (c) => {
     const k = lisse(c.p);

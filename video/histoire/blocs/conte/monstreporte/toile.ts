@@ -300,8 +300,8 @@ export function texOmbre(): THREE.CanvasTexture {
 export function texVoile(): THREE.CanvasTexture {
   return texture("voile-chapeau", 16, 64, (c) => {
     const g = c.createLinearGradient(0, 0, 0, 64);
-    g.addColorStop(0, "rgba(2,3,8,1)");
-    g.addColorStop(0.58, "rgba(2,3,8,0.97)");
+    g.addColorStop(0, "rgba(6,8,14,0.96)");
+    g.addColorStop(0.58, "rgba(6,8,14,0.92)");
     g.addColorStop(0.74, "rgba(2,3,8,0.55)");
     g.addColorStop(1, "rgba(2,3,8,0.18)");
     c.fillStyle = g;
