@@ -9,7 +9,8 @@
     {
       "decor": "ville",
       "perso_emotion": "neutre",
-      "texte": "Dans cette ville, il est interdit d'ouvrir une porte qui porte ton propre prénom. Tout le monde connaît la règle. Personne n'a jamais su l'expliquer."
+      "texte": "Dans cette ville, il est interdit d'ouvrir une porte qui porte ton propre prénom. Tout le monde connaît la règle. Personne n'a jamais su l'expliquer.",
+      "lieu": "LA VILLE"
     },
     {
       "decor": "porte",
@@ -32,7 +33,8 @@
       "decor": "telephone",
       "perso_emotion": "inquiet",
       "texte": "J'ai fini par appeler la police. L'agent m'a répondu d'une voix très grave : ne touche surtout pas à la poignée. Mais en raccrochant, j'ai vu que la porte était déjà entrouverte.",
-      "contact": "POLICE"
+      "contact": "POLICE",
+      "lieu": "LA POLICE"
     },
     {
       "decor": "maison",
@@ -43,12 +45,14 @@
     {
       "decor": "salon",
       "perso_emotion": "triste",
-      "texte": "Il s'est réveillé, il m'a regardé sans aucune peur, et il a murmuré : tu as mis tellement de temps à revenir. Maman t'attend depuis vingt ans."
+      "texte": "Il s'est réveillé, il m'a regardé sans aucune peur, et il a murmuré : tu as mis tellement de temps à revenir. Maman t'attend depuis vingt ans.",
+      "lieu": "LA CHAMBRE"
     },
     {
       "decor": "fin",
       "perso_emotion": "choc",
-      "texte": "Je me suis retourné pour fuir. Mais la porte avait disparu. Alors dis-moi : lequel de nous deux était vraiment enfermé ?"
+      "texte": "Je me suis retourné pour fuir. Mais la porte avait disparu. Alors dis-moi : lequel de nous deux était vraiment enfermé ?",
+      "lieu": "LA PORTE DISPARUE"
     }
   ],
   "cloture": "À suivre"
