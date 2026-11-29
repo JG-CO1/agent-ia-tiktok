@@ -1,0 +1,31 @@
+SCRIPT — Dans cette ville, une créature frappe chaque année à la porte d'une seule maison… cette année, c'est la nôtre
+
+NARRATION INTÉGRALE
+
+Dans cette ville, une créature frappe chaque année à minuit à la porte d'une seule maison. Cette année, c'est la nôtre. Toutes les maisons de notre rue sont identiques. Les lumières s'éteignent, chacun se cache. Mon père bloque la porte avec une armoire. Moi, je regarde par le trou de la serrure. Trois coups lents. Puis une silhouette immense, dans un long manteau, la tête baissée. Pas de griffes, pas de crocs. Juste une main tremblante posée sur le bois. Chaque année, elle frappe, attend dix minutes, puis repart. Mais cette fois, elle a murmuré : « S'il vous plaît… » J'ai poussé l'armoire et j'ai ouvert. Elle est entrée, a regardé le salon, les larmes aux yeux, puis s'est assise à la table, à la place de mon père. « Voilà quarante ans que je rentre chez moi. » Elle ne nous voyait pas. Elle traversait mon père, caressait le papier peint. Le monstre, ce n'était pas elle : c'était nous, les fantômes de sa maison. Et toi, tu es sûr que ta maison est vraiment à toi ?
+
+DÉCOUPAGE SCÈNE PAR SCÈNE
+
+Scène 1 — La règle (0:00.0 → 0:06.4, 6.4 s)
+Dans cette ville, une créature frappe chaque année à minuit à la porte d'une seule maison. Cette année, c'est la nôtre.
+
+Scène 2 — Se cacher (0:06.4 → 0:15.2, 8.7 s)
+Toutes les maisons de notre rue sont identiques. Les lumières s'éteignent, chacun se cache. Mon père bloque la porte avec une armoire. Moi, je regarde par le trou de la serrure.
+
+Scène 3 — Les trois coups (0:15.2 → 0:24.4, 9.2 s)
+Trois coups lents. Puis une silhouette immense, dans un long manteau, la tête baissée. Pas de griffes, pas de crocs. Juste une main tremblante posée sur le bois.
+
+Scène 4 — S'il vous plaît (0:24.4 → 0:31.1, 6.7 s)
+Chaque année, elle frappe, attend dix minutes, puis repart. Mais cette fois, elle a murmuré : « S'il vous plaît… »
+
+Scène 5 — Elle entre (0:31.1 → 0:40.9, 9.8 s)
+J'ai poussé l'armoire et j'ai ouvert. Elle est entrée, a regardé le salon, les larmes aux yeux, puis s'est assise à la table, à la place de mon père. « Voilà quarante ans que je rentre chez moi. »
+
+Scène 6 — Le twist (0:40.9 → 0:51.7, 10.7 s)
+Elle ne nous voyait pas. Elle traversait mon père, caressait le papier peint. Le monstre, ce n'était pas elle : c'était nous, les fantômes de sa maison. Et toi, tu es sûr que ta maison est vraiment à toi ?
+
+TWIST
+Le « monstre » est l'ancien propriétaire, vivant, qui revient chaque année voir sa maison ; il ne voit pas la famille du narrateur, car ce sont eux, les fantômes de la maison.
+
+QUESTION FINALE
+Et toi, tu es sûr que ta maison est vraiment à toi ?

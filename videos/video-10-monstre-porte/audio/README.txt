@@ -1,0 +1,3 @@
+Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/souffle, blocs/vent, conte/carillon, conte/choc, conte/coeur, conte/grillons, conte/halo, conte/murmure, conte/pas-lourd, monstreporte/armoire, monstreporte/clic, monstreporte/coup-a, monstreporte/coup-b, monstreporte/coup-c, monstreporte/fantome, monstreporte/minuit, monstreporte/murmure, monstreporte/plancher, monstreporte/pleurs, monstreporte/porte, monstreporte/souffle, monstreporte/tendre, monstreporte/tension, monstreporte/tictac, monstreporte/vent, monstreporte/volet
