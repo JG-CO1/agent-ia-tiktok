@@ -1,8 +1,8 @@
 # Vidéos prêtes pour YouTube (29/11/2026)
 
 Les deux vidéos sont rendues, vérifiées (1080×1920, ≥ 61 s, bandeaux de lieu contrôlés sur planche) et déposées dans la Release « histoires » du dépôt
-(fichiers `histoire-018.mp4` et `histoire-019.mp4`). Elles n'ont PAS pu être envoyées/programmées dans YouTube Studio le 29/11 :
-l'ordinateur où tourne Chrome n'était pas joignable (veille ou éteint). À programmer au prochain passage, ou à la main.
+(fichiers `histoire-018.mp4` et `histoire-019.mp4`). **Publiées sur YouTube le 29/11/2026 sur demande de Gabriel (« post les vidéos avec les bio maintenant »)** avec les titres et descriptions ci-dessous :
+histoire-018 https://youtube.com/shorts/dGtSUGXs8jM · histoire-019 https://youtube.com/shorts/mDUJRUdaTW4 (public, non conçue pour les enfants, sans promotion, IA réaliste : non).
 
 | Vidéo | Durée | Créneau proposé | Titre | Description |
 |---|---|---|---|---|

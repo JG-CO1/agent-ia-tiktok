@@ -129,5 +129,5 @@ Commentaires : 0 sur toutes les vidéos YouTube.
 
 ## Programmation au 29/11/2026 (12 h UTC)
 - Produits et vérifiés : histoire-018 « porte au prénom » (70,6 s) et histoire-019 « lumière allumée » (66,7 s), voir histoires/PRET-A-PUBLIER.md (titres, descriptions, créneaux 30/11 10 h et 15 h).
-- **Non programmés dans YouTube Studio** : Chrome (ordinateur de Gabriel) injoignable pendant toute la fin de la session. Aucune vidéo n'est programmée pour le 30/11 et le 01/12 (rien de « Programmée » dans Studio au relevé de 10 h UTC).
+- Chrome injoignable en fin de session, puis publiées à la main de l'agent à la demande de Gabriel le 29/11 (publication immédiate, pas de programmation). À relever à 24 h et 48 h.
 - Pas d'histoire en blocs Higgsfield (crédits insuffisants avant le 01/12).
