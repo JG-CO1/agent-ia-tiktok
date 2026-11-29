@@ -9,7 +9,8 @@
     {
       "decor": "ville",
       "perso_emotion": "neutre",
-      "texte": "Dans cette ville, chaque maison doit laisser une lumière allumée dans une pièce vide, toute la nuit. C'est la loi. Personne ne la discute, et personne ne sait pourquoi."
+      "texte": "Dans cette ville, chaque maison doit laisser une lumière allumée dans une pièce vide, toute la nuit. C'est la loi. Personne ne la discute, et personne ne sait pourquoi.",
+      "lieu": "LA VILLE"
     },
     {
       "decor": "maison",
@@ -31,7 +32,8 @@
       "compteur": [
         0,
         9
-      ]
+      ],
+      "lieu": "LES NUITS SUIVANTES"
     },
     {
       "decor": "porte",
@@ -42,12 +44,14 @@
     {
       "decor": "salon",
       "perso_emotion": "triste",
-      "texte": "Il m'a tendu une vieille photo de ma maison. J'y étais enfant, et derrière moi se tenait un homme que je ne connaissais pas. Mon père, mort avant ma naissance."
+      "texte": "Il m'a tendu une vieille photo de ma maison. J'y étais enfant, et derrière moi se tenait un homme que je ne connaissais pas. Mon père, mort avant ma naissance.",
+      "lieu": "LA PHOTO"
     },
     {
       "decor": "fin",
       "perso_emotion": "choc",
-      "texte": "Mon voisin a chuchoté : il attend que tu éteignes encore une fois. Alors dis-moi : tu aurais rallumé toutes les lumières ?"
+      "texte": "Mon voisin a chuchoté : il attend que tu éteignes encore une fois. Alors dis-moi : tu aurais rallumé toutes les lumières ?",
+      "lieu": "CE SOIR"
     }
   ],
   "cloture": "À suivre"
