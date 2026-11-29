@@ -95,3 +95,34 @@ Commentaires : 0 sur toutes les vidéos YouTube.
 - TikTok (étiquette IA activée) : 25/11 = histoire-012 (10 h), histoire-013 (15 h) ; 26/11 = histoire-014 (10 h), histoire-015 « marches » (15 h) ; les récits stick restent à 20 h.
 - Reste à envoyer sur YouTube au prochain passage (25/11) : histoire-015 (déjà rendue), puis histoire-009 et 010 (rendues) ou de nouveaux récits ; idée « Les trois coups » dans histoires/idees-chatgpt/2026-11-23.md.
 - Pas d'histoire en blocs Higgsfield produite (crédits ~29 avant le 01/12).
+
+---
+
+## Relevé YouTube du 29/11/2026 (10 h UTC) — chaîne « try-thecrack » / histoire-roblox, 39 Shorts
+> Source : YouTube Studio > Contenu > Shorts (vues et commentaires ; les « J'aime » ne s'affichent pas dans cette liste, non relevés).
+> Vues cumulées. Seules les vidéos de 24 h ou plus entrent dans une moyenne (publiées le 27/11 ou avant) ; celles du 28/11 sont notées à part.
+> TikTok : projet arrêté, plus rien relevé ici.
+
+| Style | Vidéos (vues) | Moyenne | Médiane | n |
+|---|---|---|---|---|
+| (a1) « Dans cette ville… » à compteur de vie, moteur du dépôt (histoire-002 à 008) | 1 185, 936, 1 306, 1 051, 623, 1 313, 386 | **971** | 1 051 | 7 |
+| (a2) « Dans cette ville… » autre thème, moteur du dépôt (histoire-011 à 016) | 1 059, 87, 1 023, 276, 226, 757 | **571** | 516 | 6 |
+| (b) Blocs 3D (Higgsfield / rendus locaux du 21–23/11) | 1 221, 70, 15, 9, 3, 2, 2, 6 | 166 | 7,5 | 8 |
+| (c) Bonhomme 2D (« valises », « fenêtre version bonhomme », « ville qui parlait ») | 1, 65, 126 | 64 | 65 | 3 |
+| (c) Cadre « Simone / voisin » | 2, 24, 2, 1 | 7 | 2 | 4 |
+| (c) Duel « Cinq bougies » | 11, 0, 0 | 4 | 0 | 3 |
+
+- Moins de 24 h (28/11, pas de moyenne) : « lettre sans destinataire » (histoire-017, moteur du dépôt) 930 ; blocs « fausse capture » du moteur local, postés à la main : « un mur grandit… » 2 012, « les géants » 1 429, « prénom = un euro » 7, et 3 vidéos à 0 vue (« prenom unique », « interdit sortir », « hamburger-interdit »).
+- Commentaires : 2 sur 39 vidéos (« vieillir » 1, « je t'aime » 1), tous deux sur le style (a).
+
+## Constats (29/11)
+- **Le style (a) « Dans cette ville… » du moteur du dépôt reste le plus régulier** : 13 vidéos de 24 h ou plus, 9 sur 13 au-dessus de 600 vues ; moyenne 971 avec compteur de vie (n = 7) et 571 avec un autre thème (n = 6). L'écart (971 contre 571) est à prendre avec prudence : les vidéos à compteur sont plus anciennes (20–24/11) donc ont eu plus de jours pour cumuler. À ancienneté égale (24/11) : compteur 505 (n = 2) contre 1 059 (n = 1, « personne ne rentre après 18 h ») : trop petit, **pas de conclusion** sur « compteur de vie contre autre thème ».
+- **Très irrégulier dans (a2)** : « merci » 87, « marches » 226, « reflet » 276, mais « 18 h » 1 059 et « vieillir » 1 023. Les thèmes « mystère / règle étrange qui inquiète » (18 h) et « on ne vieillit que si personne ne pense à nous » font mieux que « merci » ou « marches » (signal, n = 6).
+- **Les blocs 3D (b) ne marchent pas** : 7 vidéos sur 8 sous 70 vues, une seule (métro, 1 221) a décollé. Confirmé avec n = 8 (médiane 7,5).
+- **Cadre, duel et bonhomme 2D ne décollent pas** (moyennes 7, 4 et 64 ; n = 4, 3, 3) : on n'en produit plus.
+- **Signal à confirmer (n = 2 sur 6 vidéos du 28/11)** : les blocs « fausse capture » du moteur local, avec règle forte (« un mur grandit quand on cesse de se parler », « personne n'a le droit de sortir depuis l'arrivée des géants ») font 2 012 et 1 429 vues en moins de 36 h, plus que toute autre vidéo de la chaîne à cet âge. Mais 4 autres vidéos du même jour sont à 0–7 vues : refaire le relevé à 48 h avant de conclure.
+- **Titres** : les 3 vidéos « prenom unique », « interdit sortir », « hamburger-interdit » ont été mises en ligne avec le nom du fichier comme titre et « Titre : … Description : … » collé dans la description ; la 4e (« prenom argent ») est restée en brouillon. À corriger par Gabriel (titres prêts dans videos/video-0N/script.md de la branche du studio local).
+
+## Décision de production (29/11)
+- Continuer le style (a) du moteur du dépôt (récits ≥ 61 s, sujets tous différents), en privilégiant les règles « mystère inquiétant » ou « on ne vieillit que si… » plutôt que « merci / marches ».
+- Pas de blocs Higgsfield tant que l'abonnement n'est pas repris (1er décembre) ; les blocs du moteur local sont postés à la main par Gabriel : ne pas les programmer pour éviter les doublons.
