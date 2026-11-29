@@ -266,7 +266,7 @@
   "exclure_plateformes": [
     "instagram"
   ],
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 52,
@@ -278,6 +278,12 @@
       "url": "https://youtube.com/shorts/ONWw1fUKYHk",
       "statut": "public",
       "verifie_le": "2026-11-29T10:52:17.969Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7713544825697994774",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-11-29T10:57:43.052Z"
     }
   },
   "journal": [
@@ -405,6 +411,11 @@
       "date": "2026-11-29T10:52:17.969Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-29T09:00:00+01:00"
+    },
+    {
+      "date": "2026-11-29T10:57:43.053Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats)"
     }
   ]
 }

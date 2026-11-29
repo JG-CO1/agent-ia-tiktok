@@ -231,10 +231,10 @@
     "youtube": {
       "id": "0PHMMxQ70DI",
       "url": "https://youtube.com/shorts/0PHMMxQ70DI",
-      "statut": "public",
+      "statut": "supprime",
       "programme_pour": "2026-11-29T07:15:00Z",
-      "verifie_le": "2026-11-29T07:19:10.913Z",
-      "retrait_demande": true
+      "retrait_demande": true,
+      "verifie_le": "2026-11-29T07:19:10.913Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7713489071632648214",
@@ -370,6 +370,11 @@
       "date": "2026-11-29T10:48:41.000Z",
       "etape": "rejet",
       "message": "Remplacée par la version au style Ecto 2026-11-29-1-graphify-ecto, à la demande du propriétaire (retrait de la copie YouTube publique confirmé). Le brouillon TikTok et le Reel Instagram de l'ancienne version ne peuvent pas être retirés par l'API."
+    },
+    {
+      "date": "2026-11-29T10:55:02.583Z",
+      "etape": "rejet",
+      "message": "Copie YouTube supprimée (épisode rejeté)"
     }
   ]
 }
