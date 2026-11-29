@@ -106,8 +106,8 @@ export function voile(T: number, ev: Record<string, number>, lieu: "rue" | "salo
 }
 /** Opacité d'un membre de la famille : 1 puis translucide au fil de la révélation. */
 export function opaciteFamille(id: string, T: number, ev: Record<string, number>): number {
-  if (id === "pere") return 1 - 0.58 * lisse(entre(T, ev.ghostP0, ev.ghostP0 + 0.9));
-  if (id === "ines") return 1 - 0.58 * lisse(entre(T, ev.ghostI0, ev.ghostI0 + 0.9));
+  if (id === "pere") return 1 - 0.4 * lisse(entre(T, ev.ghostP0, ev.ghostP0 + 0.9));
+  if (id === "ines") return 1 - 0.4 * lisse(entre(T, ev.ghostI0, ev.ghostI0 + 0.9));
   return 1;
 }
 function retouche(id: string, a: Acteur, T: number, ev: Record<string, number>): Retouche {
@@ -451,15 +451,15 @@ const Rue: React.FC<{ zones: ReturnType<typeof construireRue>; e: EtatConte; fra
 type Tints = { zone: Teinte; mur: Teinte; acteur: Teinte; avant: number };
 function tintes(T: number, ev: Record<string, number>): Tints {
   const avant = lisse(entre(T, ev.avant0, ev.avant1));
-  const zone = mix3([0.98, 0.96, 1.0], [1.2, 1.02, 0.84], avant);
-  return { zone, mur: mix3([0.9, 0.9, 0.92], [1.2, 1.04, 0.86], avant), acteur: mix3([0.9, 0.9, 1.0], [1.12, 1.0, 0.88], avant), avant };
+  const zone = mix3([0.98, 0.96, 1.0], [1.02, 0.9, 0.78], avant);
+  return { zone, mur: mix3([0.9, 0.9, 0.92], [1.05, 0.92, 0.78], avant), acteur: mix3([0.9, 0.9, 1.0], [1.0, 0.92, 0.82], avant), avant };
 }
 function teinteActeurSalon(p: V3, tn: Tints, ghost: number): Teinte {
   const lx = p[0] - SALON_X();
   const dl = Math.hypot(lx - LAMPE[0], p[2] - LAMPE[2]);
   const chaud = Math.max(0, 1 - dl / 7) * (1 - tn.avant);
   const base: Teinte = [tn.acteur[0] + 0.28 * chaud, tn.acteur[1] + 0.1 * chaud, tn.acteur[2] - 0.12 * chaud];
-  return mix3(base, [0.75, 1.05, 1.4], ghost * 0.85);
+  return mix3(base, [0.8, 1.45, 2.1], ghost * 0.95);
 }
 const SALON_X = () => 600;
 
@@ -469,7 +469,7 @@ const Papier: React.FC<{ x0: number; x1: number; y0: number; y1: number; c: V3; 
   const h = Math.abs(y1 - y0);
   const tex = texPapier(neuf, Math.max(0.2, w / 3.2), Math.max(0.2, h / 3.2));
   return (
-    <mesh position={[c[0], (y0 + y1) / 2, c[2]]} rotation={[0, rot, 0]} renderOrder={neuf ? 2 : 1}>
+    <mesh position={[c[0], (y0 + y1) / 2, c[2]]} rotation={[0, rot, 0]} renderOrder={neuf ? -1 : -2}>
       <planeGeometry args={[w, h]} />
       <meshBasicMaterial map={tex} color={new THREE.Color().setRGB(Math.min(1.25, tint[0]), Math.min(1.25, tint[1]), Math.min(1.25, tint[2]))} transparent opacity={o} depthWrite={false} polygonOffset polygonOffsetFactor={neuf ? -3 : -2} polygonOffsetUnits={-2} toneMapped={false} />
     </mesh>
@@ -509,12 +509,12 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
     <>
       <Zone g={zones.salon} t={tn.zone} />
       {/* éléments d'aujourd'hui (drap, toiles d'araignée, poussière) qui s'effacent */}
-      <mesh geometry={zones.poussiere} position={[SALON_X(), 0, 0]} renderOrder={2}>
+      <mesh geometry={zones.poussiere} position={[SALON_X(), 0, 0]} renderOrder={-1}>
         <meshBasicMaterial vertexColors color={new THREE.Color().setRGB(tn.zone[0], tn.zone[1], tn.zone[2])} transparent opacity={1 - av} depthWrite={av < 0.5} />
       </mesh>
       {/* éléments d'avant (tapis, canapé, rideaux, vase) qui apparaissent */}
       {av > 0.003 && (
-        <mesh geometry={zones.avant} position={[SALON_X(), 0, 0]} renderOrder={2}>
+        <mesh geometry={zones.avant} position={[SALON_X(), 0, 0]} renderOrder={-1}>
           <meshBasicMaterial vertexColors color={new THREE.Color().setRGB(tn.zone[0], tn.zone[1], tn.zone[2])} transparent opacity={av} depthWrite={av > 0.95} />
         </mesh>
       )}
@@ -558,7 +558,7 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
       <Tache p={Z(-2.2, 0.06, -3.4)} s={[6.5, 7]} c={av > 0.5 ? "#FFD79A" : "#7FB4CC"} o={mel(0.22, 0.18, av)} />
 
       {/* lampe à pétrole : la seule chaleur du salon (aujourd'hui), flamme qui vacille */}
-      <Lueur p={Z(LAMPE[0], LAMPE[1] + 0.72, LAMPE[2])} s={4.6 * flamme} c="#FFB040" o={mel(0.95, 0.45, av) * flamme} />
+      <Lueur p={Z(LAMPE[0], LAMPE[1] + 0.72, LAMPE[2])} s={mel(4.6, 2.4, av) * flamme} c="#FFB040" o={mel(0.95, 0.15, av) * flamme} />
       <Tache p={Z(LAMPE[0], TABLE.h + 0.02, LAMPE[2])} s={[7.5, 6]} c="#FFAA44" o={0.55 * flamme} />
       <Tache p={Z(LAMPE[0], 0.07, LAMPE[2])} s={[14, 11]} c="#FF9A38" o={0.4 * flamme} />
       <Faisceau p={Z(LAMPE[0], LAMPE[1] + 0.9, LAMPE[2])} dir={[0, -1, 0]} long={4.2} rayon={2.4} c="#FFB050" o={0.035 * flamme} />
@@ -606,16 +606,16 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
             [-SW + 0.06, 3.7, 2.4, 1],
             [-SW + 0.06, 4.1, -1.4, 2],
           ].map(([x, y, z, v], k) => (
-            <mesh key={k} position={Z(x, y, z)} rotation={[0, Math.PI / 2, 0]} renderOrder={3}>
+            <mesh key={k} position={Z(x, y, z)} rotation={[0, Math.PI / 2, 0]} renderOrder={-1}>
               <planeGeometry args={[1.5, 1.9]} />
               <meshBasicMaterial map={texPhotoFamille(v)} transparent opacity={av} toneMapped={false} depthWrite={false} />
             </mesh>
           ))}
-          <mesh position={Z(-4.4, 4.5, -SD + 0.1)} renderOrder={3}>
+          <mesh position={Z(-4.4, 4.5, -SD + 0.1)} renderOrder={-1}>
             <planeGeometry args={[1.5, 1.9]} />
             <meshBasicMaterial map={texPhotoFamille(2)} transparent opacity={av} toneMapped={false} depthWrite={false} />
           </mesh>
-          <mesh position={Z(SW - 0.1, 4.0, -3.0)} rotation={[0, -Math.PI / 2, 0]} renderOrder={3}>
+          <mesh position={Z(SW - 0.1, 4.0, -3.0)} rotation={[0, -Math.PI / 2, 0]} renderOrder={-1}>
             <planeGeometry args={[1.5, 1.9]} />
             <meshBasicMaterial map={texPhotoFamille(0)} transparent opacity={av} toneMapped={false} depthWrite={false} />
           </mesh>
@@ -677,7 +677,7 @@ const Salon: React.FC<{ zones: ReturnType<typeof construireSalon>; e: EtatConte;
         const aa: Acteur = { ...a, ry: r.ry ?? a.ry, pose: r.pose ?? a.pose, emotion: r.emotion ?? a.emotion };
         const op = opaciteFamille(id, T, ev);
         const ghost = id === "pere" || id === "ines" ? 1 - op : 0;
-        const gk = ghost / 0.58;
+        const gk = ghost / 0.4;
         return (
           <group key={id}>
             <Perso l={{ id, a: aa }} frame={frame} T={T} t={teinteActeurSalon(a.p, tn, gk)} lieu="salon" ev={ev} />
