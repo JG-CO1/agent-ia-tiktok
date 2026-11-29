@@ -131,3 +131,5 @@ Commentaires : 0 sur toutes les vidéos YouTube.
 - Produits et vérifiés : histoire-018 « porte au prénom » (70,6 s) et histoire-019 « lumière allumée » (66,7 s), voir histoires/PRET-A-PUBLIER.md (titres, descriptions, créneaux 30/11 10 h et 15 h).
 - Chrome injoignable en fin de session, puis publiées à la main de l'agent à la demande de Gabriel le 29/11 (publication immédiate, pas de programmation). À relever à 24 h et 48 h.
 - Pas d'histoire en blocs Higgsfield (crédits insuffisants avant le 01/12).
+
+- 29/11/2026 : à la demande de Gabriel, histoire-018 et 019 supprimées de YouTube et tâche programmée tous les 2 jours désactivée. Rien à relever pour ces deux vidéos.
