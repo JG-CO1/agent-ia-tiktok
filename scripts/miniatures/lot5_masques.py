@@ -84,7 +84,7 @@ froid = etalonner(fg, contraste=1.25, saturation=0.5, luminosite=1.08, teinte=(2
 fg = Image.composite(froid, sombre, blanc)
 S = 0.8
 CX, CY = 570, 865  # centre du masque dans le brut
-TX, TY = 535, 1090
+TX, TY = 535, 1135
 nw = int(W * S)
 fg_s = fg.resize((nw, int(H * S)), Image.LANCZOS)
 al_s = al.resize((nw, int(H * S)), Image.LANCZOS)
@@ -112,6 +112,14 @@ def pos(x, y):
     """Coordonnées du brut -> coordonnées de la miniature."""
     return (ox + x * S, oy + y * S)
 
+# efface l'ancien sourire : la porcelaine lisse située juste en dessous est recopiée par-dessus
+efface = [pos(*q) for q in [(372, 1002), (470, 1002), (600, 962), (720, 902), (818, 846)]]
+pm = Image.new("L", (W, H), 0)
+ImageDraw.Draw(pm).line(efface, fill=255, width=40, joint="curve")
+pm = pm.filter(ImageFilter.GaussianBlur(7))
+decale = Image.new("RGB", (W, H))
+decale.paste(im.crop((0, 70, W, H)), (0, 0))
+im = Image.composite(decale, im, pm)
 rnd = random.Random(11)
 glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 dg = ImageDraw.Draw(glow)

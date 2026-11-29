@@ -39,8 +39,9 @@ fg = face.resize((fw, fh), Image.LANCZOS)
 im = bg.copy()
 im.paste(fg, (ox, oy))
 # ombres dures : côté gauche du visage et passant du fond dans le noir, lumière froide sur le haut
-im = m.halo(im, 80, 760, 420, (0, 0, 0), 0.75, mode="multiply")
-im = m.halo(im, 1000, 700, 330, (0, 0, 0), 0.8, mode="multiply")
+noir = Image.new("RGB", (W, H), (2, 8, 28))
+for cx, cy, rx, ry, a in [(940, 640, 230, 260, 0.88), (60, 1230, 330, 280, 0.85), (60, 700, 260, 380, 0.6)]:
+    im = Image.composite(noir, im, m.masque_ellipse(cx, cy, rx, ry, 90).point(lambda v, a=a: int(v * a)))
 im = m.halo(im, 620, 330, 380, (0, 200, 255), 0.25)
 
 # ---------- la montre (diorama table), détourée au masque, étalonnée or / cyan
