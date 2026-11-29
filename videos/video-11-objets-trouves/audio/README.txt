@@ -1,0 +1,3 @@
+Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/pas, conte/carillon, conte/choc, conte/coeur, conte/drone-b, conte/drone-c, conte/halo, conte/murmure, objetstrouves/brocante, objetstrouves/claque, objetstrouves/clic, objetstrouves/cliquetis, objetstrouves/ding, objetstrouves/froissement, objetstrouves/gorge, objetstrouves/nappe-doree, objetstrouves/nappe-triste, objetstrouves/piece-roule, objetstrouves/repart, objetstrouves/scintille, objetstrouves/sonnette, objetstrouves/tictac, objetstrouves/tictac-stop, objetstrouves/vent-automne

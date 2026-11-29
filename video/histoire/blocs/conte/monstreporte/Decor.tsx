@@ -480,8 +480,8 @@ const Papier: React.FC<{ x0: number; x1: number; y0: number; y1: number; c: V3; 
 function horloge(T: number, ev: Record<string, number>) {
   const reprise = Math.max(0, T - ev.avant0 - 0.4);
   const avant = lisse(entre(T, ev.avant0, ev.avant1));
-  const minute = T < ev.minuit ? -(ev.minuit - T) * 0.28 + 0 : avant > 0 ? -reprise * 2.0 : 0;
-  const heure = T < ev.minuit ? -0.02 - (ev.minuit - T) * 0.02 : avant > 0 ? -reprise * 0.15 : 0;
+  const minute = T < ev.minuit ? (ev.minuit - T) * 0.28 : avant > 0 ? -reprise * 2.0 : 0;
+  const heure = T < ev.minuit ? 0.02 + (ev.minuit - T) * 0.02 : avant > 0 ? -reprise * 0.15 : 0;
   const bat = T < ev.minuit || avant > 0 ? Math.sin(Math.max(0, avant > 0 ? reprise : T) * Math.PI) * 0.26 : 0;
   return { minute, heure, bat };
 }

@@ -85,11 +85,11 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return R(c, viser(mel3([-4.0, 5.0, 15.5], [-5.0, 5.4, 13.0], k), [-12.5, 5.9, mel(11.4, 10.6, k)], mel(52, 48, k), 0.5, 0.42), 0.5);
   }),
-  P("s02p5", t("salon : porte d'entrée, grande armoire de chêne, table et chaises, horloge arrêtée sur le mur du fond", "le père (barbe courte, cardigan brun, chemise grise)", "il pousse l'armoire de toutes ses forces jusqu'à barrer la porte", "plan large depuis le fond de la pièce, léger travelling", "lampe à pétrole chaude à gauche, bleu glacial près de la porte", "poussière, vignette", "grincement d'armoire sur le parquet, souffle"), 1, 14, (c) => {
+  P("s02p5", t("salon : porte d'entrée, grande armoire de chêne, table et chaises, horloge arrêtée sur le mur du fond", "le père (barbe courte, cardigan brun, chemise grise)", "il pousse l'armoire de toutes ses forces jusqu'à barrer la porte", "plan large en plongée depuis le coin nord-ouest, léger travelling", "lampe à pétrole chaude à gauche, bleu glacial près de la porte", "poussière, vignette", "grincement d'armoire sur le parquet, souffle"), 1, 14, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-1.6, 4.1, -4.6), S(-0.8, 3.7, -3.3), k), S(1.6, 2.0, 4.8), mel(58, 56, k), 0.5, 0.42), 0.45);
   }),
-  P("s02p6", t("devant la porte du salon barrée par l'armoire, côté serrure", "Inès (13 ans, sweat orange, cheveux noirs courts)", "elle se penche, colle son œil au trou de la serrure, retient son souffle", "plan moyen de profil, léger rapprochement", "faisceau glacé qui filtre par la serrure, ambre sur sa joue", "poussière, vignette", "souffle, tic-tac"), 1, 22, (c) => {
+  P("s02p6", t("devant la porte du salon barrée par l'armoire, côté serrure", "Inès (13 ans, sweat orange, cheveux noirs courts)", "elle se penche, colle son œil au trou de la serrure, retient son souffle", "plan moyen de profil depuis l'ouest, léger rapprochement", "faisceau glacé qui filtre par la serrure, ambre sur sa joue", "poussière, vignette", "souffle, tic-tac"), 1, 22, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-7.3, 3.3, 3.2), S(-6.5, 3.1, 3.6), k), S(-2.5, 2.0, 5.0), mel(46, 42, k), 0.5, 0.42), 0.5);
   }),
@@ -123,7 +123,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return R(c, viser(mel3([-9.2, 2.3, zN + 7.4], [-9.8, 2.1, zN + 6.6], k), [-11.2, 1.9, zN + 2.0], mel(38, 34, k), 0.5, 0.42), 0.55);
   }),
-  P("s03p6", t("salon, devant la porte, côté serrure", "Inès, visage en gros plan, l'œil à la serrure", "elle regarde sans voir de monstre : les yeux grands ouverts, la bouche entrouverte", "gros plan de profil, poussée lente", "faisceau glacé de la serrure sur sa joue", "vignette", "souffle, murmure de vent"), 2, 17, (c) => {
+  P("s03p6", t("salon, devant la porte, côté serrure", "Inès, visage en gros plan, l'œil à la serrure", "elle se détourne du trou et regarde la pièce, les yeux grands ouverts, la bouche entrouverte : pas de monstre", "gros plan de face depuis l'ouest, poussée lente", "faisceau glacé de la serrure sur sa joue", "vignette", "souffle, murmure de vent"), 2, 17, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-5.9, 2.9, 4.5), S(-5.2, 2.8, 4.7), k), S(-2.3, 2.3, 5.0), mel(42, 38, k), 0.5, 0.4), 0.55);
   }),
@@ -150,11 +150,11 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return R(c, viser(mel3([-4.0, 2.2, zN - 9.5], [-4.6, 2.4, zN - 8.8], k), plus(pos(c, "monstre"), [0, 2.7, 0]), mel(48, 44, k), 0.5, 0.45), 0.5);
   }),
-  P("s04p5", t("salon, devant la porte, côté serrure", "Inès, visage de profil", "elle entend quelque chose à travers le bois : ses yeux s'écarquillent", "gros plan de profil, poussée lente", "faisceau glacé sur la joue", "vignette", "murmure à peine audible, souffle retenu"), 3, 13, (c) => {
+  P("s04p5", t("salon, devant la porte, côté serrure", "Inès, visage de profil", "elle entend quelque chose à travers le bois, se retourne vers la pièce : ses yeux s'écarquillent", "gros plan de face depuis l'ouest, poussée lente", "faisceau glacé sur la joue", "vignette", "murmure à peine audible, souffle retenu"), 3, 13, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-5.8, 2.85, 4.5), S(-5.2, 2.8, 4.7), k), S(-2.3, 2.3, 5.0), mel(40, 36, k), 0.5, 0.4), 0.55);
   }),
-  P("s04p6", t("perron, tout contre la porte", "la visiteuse, chapeau en gros plan", "elle murmure « S'il vous plaît » : le chapeau se baisse encore, la main tremblante sur le bois", "plan serré légèrement en contre-plongée, poussée lente", "ombre sous le bord, liseré orange, vapeur du souffle", "vapeur, vignette", "murmure à peine audible, souffle tremblant"), 3, 17, (c) => {
+  P("s04p6", t("bord de la chaussée, la rue éteinte derrière elle, vue depuis le perron", "la visiteuse, chapeau et visage dans l'ombre, de face", "retournée vers la maison, elle murmure « S'il vous plaît » : le chapeau se baisse encore, la vapeur du souffle monte", "plan moyen de face depuis le perron, poussée lente", "lune pâle, ombre sous le bord du chapeau, lanterne orange dans le dos de la caméra", "vapeur, vignette", "murmure à peine audible, souffle tremblant"), 3, 17, (c) => {
     const k = lisse(c.p);
     return R(c, viser(mel3([-11.9, 3.3, zN + 0.7], [-11.5, 3.4, zN + 0.4], k), plus(pos(c, "monstre"), [0, 3.5, 0]), mel(52, 46, k), 0.5, 0.42), 0.55);
   }),
@@ -183,7 +183,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-4.4, 3.3, -3.6), S(-5.2, 3.1, -3.2), k), S(-4.4, 1.9, 2.8), mel(54, 50, k), 0.5, 0.42), 0.45);
   }),
-  P("s05p7", t("salon, au pied du mur ouest", "le père (cardigan brun, barbe), debout contre le mur, impuissant ; la visiteuse assise à sa place", "il la regarde s'asseoir sur sa chaise, bouche entrouverte, sans oser bouger", "plan moyen par-dessus l'épaule de la visiteuse", "lampe chaude, ombre du mur", "vignette", "chaise qui grince, silence tendu"), 4, 23, (c) => {
+  P("s05p7", t("salon, au pied du mur ouest", "le père (cardigan brun, barbe), debout contre le mur, impuissant ; la visiteuse assise à sa place", "il la regarde s'asseoir sur sa chaise, bouche entrouverte, sans oser bouger", "plan moyen depuis l'autre côté de la table, léger rapprochement", "lampe chaude, ombre du mur", "vignette", "chaise qui grince, silence tendu"), 4, 23, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-3.8, 3.9, -2.8), S(-4.4, 3.6, -1.8), k), S(-6.6, 2.7, 2.3), mel(50, 46, k), 0.5, 0.4), 0.5);
   }),
@@ -192,11 +192,11 @@ export const PLANS: PlanGen[] = [
   }),
 
   // ======================= SCÈNE 6 — « Elle ne nous voyait pas. Elle traversait mon père, caressait le papier peint. Le monstre, ce n'était pas elle : c'était nous, les fantômes de sa maison. Et toi, tu es sûr que ta maison est vraiment à toi ? »
-  P("s06p1", t("salon, devant la table", "Inès (sweat orange) et la visiteuse assise, qui la regarde sans la voir", "Inès agite la main devant ses yeux : la femme ne cille même pas", "plan moyen en légère plongée, poussée lente", "lampe chaude, bleu du dehors", "vignette", "silence net, souffle d'Inès"), 5, 0, (c) => {
+  P("s06p1", t("salon, devant la table", "Inès (sweat orange) et la visiteuse assise, qui la regarde sans la voir", "Inès agite la main devant ses yeux : la femme ne cille même pas", "plan moyen par-dessus la tête d'Inès, poussée lente", "lampe chaude, bleu du dehors", "vignette", "silence net, souffle d'Inès"), 5, 0, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-3.6, 3.8, -4.2), S(-4.0, 3.6, -3.7), k), S(-5.7, 2.7, 1.2), mel(48, 44, k), 0.5, 0.42), 0.5);
   }),
-  P("s06p2", t("salon, mur ouest couvert de papier peint fané", "la visiteuse assise, le père debout contre le mur, devenu translucide", "son bras gauche se tend vers le mur et traverse l'épaule du père comme de l'air ; il devient fantôme, halo bleuté, sans ombre", "plan serré latéral qui se rapproche de l'épaule", "bleu spectral sur le père, ambre sur la femme", "flash doux, halo bleuté, vignette", "silence net, puis souffle spectral qui monte"), 5, 5, (c) => {
+  P("s06p2", t("salon, mur ouest couvert de papier peint fané", "la visiteuse assise, le père debout contre le mur, devenu translucide", "son bras gauche se tend vers le mur et traverse l'épaule du père comme de l'air ; il devient fantôme, halo bleuté, sans ombre", "plan moyen depuis le coin nord de la pièce qui se rapproche de l'épaule", "bleu spectral sur le père, ambre sur la femme", "flash doux, halo bleuté, vignette", "silence net, puis souffle spectral qui monte"), 5, 5, (c) => {
     const ev = evOf(c);
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-4.0, 4.8, -5.0), S(-5.2, 4.4, -4.6), k), S(mel(-6.4, -7.0, k), 2.7, 2.25), mel(48, 40, k), 0.5, 0.42), 0.45, { fx: { vignette: 0.45, flash: ["#CFEFFF", flash(c.T, ev.ghostP0 + 0.1, 0.4, 0.05, 0.5)] } });
@@ -206,14 +206,10 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return I(c, viser(mel3(S(-6.0, 4.5, -3.4), S(-6.2, 3.9, -2.2), k), S(-7.4, 2.5, 2.25), mel(38, 32, k), 0.5, 0.42), 0.4, { fx: { vignette: 0.4, flash: ["#FFE2A0", flash(c.T, ev.avant0 + 0.15, 0.5, 0.05, 0.6)] } });
   }),
-  P("s06p4", t("salon d'avant, chaud et meublé", "Inès (sweat orange), devenue translucide, visage de face", "elle comprend : ses yeux s'écarquillent, ses traits tremblent ; sa silhouette est un halo bleuté", "gros plan de face, poussée lente", "halo bleu spectral sur fond doré", "halo bleuté, vignette", "nappe tendre, souffle spectral"), 5, 13, (c) => {
-    return I(c, faceA(c, "ines", [3.6, 3.2], 2.5, 0.2, 36, 2.3, 0.4), 0.45);
+  P("s06p4", t("salon d'avant, chaud et meublé", "Inès (sweat orange), devenue translucide, visage de face", "elle comprend : ses yeux s'écarquillent, ses traits tremblent ; sa silhouette est un halo bleuté", "plan moyen de face, léger recul", "halo bleu spectral sur fond doré", "halo bleuté, vignette", "nappe tendre, souffle spectral"), 5, 13, (c) => {
+    return I(c, faceA(c, "ines", [4.2, 5.2], 2.4, 0.3, 30, 2.3, 0.4), 0.45);
   }),
-  P("s06p5", t("salon d'avant, au pied de la table", "les mains d'Inès, translucides, devant elle", "elle regarde ses mains traversées par la lumière : c'étaient eux, les fantômes", "gros plan sur les mains, léger recul", "bleu spectral, fond doré", "halo bleuté", "nappe tendre"), 5, 20, (c) => {
-    const k = lisse(c.p);
-    return I(c, viser(mel3(S(-1.6, 3.6, 0.8), S(-2.0, 3.4, 1.2), k), S(-4.7, 1.9, -1.9), mel(46, 42, k), 0.5, 0.42), 0.45);
-  }),
-  P("s06p6", t("salon d'avant, la pièce entière en or ; photos de famille, tapis, rideaux, feu dans la cheminée", "le père et Inès translucides, la visiteuse à la table", "les fantômes de sa maison : père et fille, bleutés, au milieu de la vraie famille de la visiteuse en photos", "plan large qui glisse du père à Inès", "or chaud, rais de la fenêtre, feu", "surimpression, particules bleues, vignette", "nappe tendre, souffle spectral"), 5, 22, (c) => {
+  P("s06p6", t("salon d'avant, la pièce entière en or ; photos de famille, tapis, rideaux, feu dans la cheminée", "le père et Inès translucides, la visiteuse à la table", "les fantômes de sa maison : père et fille, bleutés, dérivent derrière la visiteuse, sous les photos de sa vraie famille", "plan large en plongée depuis le coin nord-est, léger travelling", "or chaud, rais de la fenêtre, feu", "surimpression, particules bleues, vignette", "nappe tendre, souffle spectral"), 5, 20, (c) => {
     const k = lisse(c.p);
     return I(c, viser(mel3(S(2.4, 4.8, -4.0), S(0.6, 4.6, -3.4), k), mel3(S(-6.4, 2.2, 2.6), S(-5.6, 2.3, 3.0), k), mel(64, 60, k), 0.5, 0.42), 0.35);
   }),
