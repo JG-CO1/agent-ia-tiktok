@@ -216,6 +216,10 @@
       "intelligence artificielle"
     ]
   },
+  "exclure_plateformes": [
+    "tiktok",
+    "instagram"
+  ],
   "statut": "rejete",
   "diffusion": {
     "revue": {
@@ -226,9 +230,9 @@
     "youtube": {
       "id": "QNs3MykUF0g",
       "url": "https://youtube.com/shorts/QNs3MykUF0g",
-      "statut": "programme",
-      "verifie_le": "2026-11-26T22:46:30.167Z",
-      "programme_pour": "2026-11-29T17:15:00Z"
+      "statut": "supprime",
+      "programme_pour": "2026-11-29T17:15:00Z",
+      "verifie_le": "2026-11-26T22:46:30.167Z"
     }
   },
   "journal": [
@@ -386,10 +390,11 @@
       "date": "2026-11-29T11:08:13.000Z",
       "etape": "rejet",
       "message": "Remplacée par la version au style Ecto 2026-11-29-3-caveman-ecto (programmée sur YouTube, confirmée)."
+    },
+    {
+      "date": "2026-11-29T11:09:30.924Z",
+      "etape": "rejet",
+      "message": "Copie YouTube supprimée (épisode rejeté)"
     }
-  ],
-  "exclure_plateformes": [
-    "tiktok",
-    "instagram"
   ]
 }
