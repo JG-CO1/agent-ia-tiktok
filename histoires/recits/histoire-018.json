@@ -1,0 +1,55 @@
+{
+  "id": "histoire-018",
+  "serie": "Dans cette ville",
+  "episode": 1,
+  "titre": "Dans cette ville, il est interdit d'ouvrir la porte qui porte ton prénom",
+  "legende_tiktok": "À ton avis, lequel des deux était vraiment enfermé ? 🚪 #histoire #storytime #horreur #animationfr #pourtoi",
+  "contenu_ia": true,
+  "scenes": [
+    {
+      "decor": "ville",
+      "perso_emotion": "neutre",
+      "texte": "Dans cette ville, il est interdit d'ouvrir une porte qui porte ton propre prénom. Tout le monde connaît la règle. Personne n'a jamais su l'expliquer."
+    },
+    {
+      "decor": "porte",
+      "perso_emotion": "neutre",
+      "texte": "Moi, c'est Théo. Je croyais à une vieille superstition, jusqu'au jour où j'ai découvert, tout au fond de ma cave, une petite porte noire avec mon prénom gravé dessus.",
+      "lieu": "LA CAVE"
+    },
+    {
+      "decor": "compteur",
+      "perso_emotion": "inquiet",
+      "texte": "Chaque nuit, à trois heures, quelqu'un frappait de l'autre côté. Un, deux, trois coups, toujours les mêmes. Puis une petite voix murmurait : laisse-moi sortir.",
+      "etiquette": "COUPS À LA PORTE",
+      "compteur": [
+        0,
+        3
+      ],
+      "lieu": "TROIS HEURES"
+    },
+    {
+      "decor": "telephone",
+      "perso_emotion": "inquiet",
+      "texte": "J'ai fini par appeler la police. L'agent m'a répondu d'une voix très grave : ne touche surtout pas à la poignée. Mais en raccrochant, j'ai vu que la porte était déjà entrouverte.",
+      "contact": "POLICE"
+    },
+    {
+      "decor": "maison",
+      "perso_emotion": "choc",
+      "texte": "Derrière, il y avait ma chambre. Exactement la même, jusqu'au poster, jusqu'à la tache sur le mur. Et dans le lit, un garçon qui me ressemblait dormait paisiblement.",
+      "lieu": "DE L'AUTRE CÔTÉ"
+    },
+    {
+      "decor": "salon",
+      "perso_emotion": "triste",
+      "texte": "Il s'est réveillé, il m'a regardé sans aucune peur, et il a murmuré : tu as mis tellement de temps à revenir. Maman t'attend depuis vingt ans."
+    },
+    {
+      "decor": "fin",
+      "perso_emotion": "choc",
+      "texte": "Je me suis retourné pour fuir. Mais la porte avait disparu. Alors dis-moi : lequel de nous deux était vraiment enfermé ?"
+    }
+  ],
+  "cloture": "À suivre"
+}

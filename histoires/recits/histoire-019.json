@@ -1,0 +1,54 @@
+{
+  "id": "histoire-019",
+  "serie": "Dans cette ville",
+  "episode": 1,
+  "titre": "Dans cette ville, chaque maison doit laisser une lumière allumée dans une pièce vide",
+  "legende_tiktok": "Tu aurais rallumé toutes les lumières ? 💡 #histoire #storytime #horreur #animationfr #pourtoi",
+  "contenu_ia": true,
+  "scenes": [
+    {
+      "decor": "ville",
+      "perso_emotion": "neutre",
+      "texte": "Dans cette ville, chaque maison doit laisser une lumière allumée dans une pièce vide, toute la nuit. C'est la loi. Personne ne la discute, et personne ne sait pourquoi."
+    },
+    {
+      "decor": "maison",
+      "perso_emotion": "neutre",
+      "texte": "Je m'appelle Inès. Je trouvais cette règle ridicule, jusqu'au soir où mon voisin a éteint toutes ses lumières. Le lendemain matin, il avait disparu.",
+      "lieu": "CHEZ MOI"
+    },
+    {
+      "decor": "ville",
+      "perso_emotion": "inquiet",
+      "texte": "Ses fenêtres étaient murées, comme si elles l'avaient toujours été. Et tous les habitants m'ont répondu qu'ils n'avaient jamais connu cet homme. Pas un seul.",
+      "lieu": "LE LENDEMAIN"
+    },
+    {
+      "decor": "compteur",
+      "perso_emotion": "inquiet",
+      "texte": "Alors j'ai respecté la règle. Chaque nuit, je laissais la lumière du couloir allumée. Et chaque nuit, j'entendais des pas monter lentement l'escalier.",
+      "etiquette": "NUITS AVEC LA LUMIÈRE",
+      "compteur": [
+        0,
+        9
+      ]
+    },
+    {
+      "decor": "porte",
+      "perso_emotion": "choc",
+      "texte": "Un soir, j'ai oublié. À minuit, quelqu'un a frappé à ma porte. C'était mon voisin, exactement comme avant de disparaître, avec un sourire tranquille.",
+      "lieu": "MINUIT"
+    },
+    {
+      "decor": "salon",
+      "perso_emotion": "triste",
+      "texte": "Il m'a tendu une vieille photo de ma maison. J'y étais enfant, et derrière moi se tenait un homme que je ne connaissais pas. Mon père, mort avant ma naissance."
+    },
+    {
+      "decor": "fin",
+      "perso_emotion": "choc",
+      "texte": "Mon voisin a chuchoté : il attend que tu éteignes encore une fois. Alors dis-moi : tu aurais rallumé toutes les lumières ?"
+    }
+  ],
+  "cloture": "À suivre"
+}
