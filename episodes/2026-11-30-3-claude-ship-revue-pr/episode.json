@@ -213,6 +213,10 @@
       "intelligence artificielle"
     ]
   },
+  "exclure_plateformes": [
+    "tiktok",
+    "instagram"
+  ],
   "statut": "rejete",
   "diffusion": {
     "revue": {
@@ -223,9 +227,9 @@
     "youtube": {
       "id": "wrO0FfIbOXY",
       "url": "https://youtube.com/shorts/wrO0FfIbOXY",
-      "statut": "programme",
-      "verifie_le": "2026-11-27T22:42:17.126Z",
-      "programme_pour": "2026-11-30T17:15:00Z"
+      "statut": "supprime",
+      "programme_pour": "2026-11-30T17:15:00Z",
+      "verifie_le": "2026-11-27T22:42:17.126Z"
     }
   },
   "journal": [
@@ -313,10 +317,11 @@
       "date": "2026-11-29T11:34:46.000Z",
       "etape": "rejet",
       "message": "Remplacée par la version au style Ecto 2026-11-30-3-claude-ship-ecto (programmée sur YouTube, confirmée)."
+    },
+    {
+      "date": "2026-11-29T11:36:06.870Z",
+      "etape": "rejet",
+      "message": "Copie YouTube supprimée (épisode rejeté)"
     }
-  ],
-  "exclure_plateformes": [
-    "tiktok",
-    "instagram"
   ]
 }

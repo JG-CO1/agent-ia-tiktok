@@ -197,6 +197,10 @@
       "intelligence artificielle"
     ]
   },
+  "exclure_plateformes": [
+    "tiktok",
+    "instagram"
+  ],
   "statut": "rejete",
   "diffusion": {
     "revue": {
@@ -207,9 +211,9 @@
     "youtube": {
       "id": "p6bom1wxYg4",
       "url": "https://youtube.com/shorts/p6bom1wxYg4",
-      "statut": "programme",
-      "verifie_le": "2026-11-27T22:41:36.892Z",
-      "programme_pour": "2026-11-30T13:15:00Z"
+      "statut": "supprime",
+      "programme_pour": "2026-11-30T13:15:00Z",
+      "verifie_le": "2026-11-27T22:41:36.892Z"
     }
   },
   "journal": [
@@ -297,10 +301,11 @@
       "date": "2026-11-29T11:21:27.000Z",
       "etape": "rejet",
       "message": "Remplacée par la version au style Ecto 2026-11-30-2-archify-ecto (programmée sur YouTube, confirmée)."
+    },
+    {
+      "date": "2026-11-29T11:36:05.923Z",
+      "etape": "rejet",
+      "message": "Copie YouTube supprimée (épisode rejeté)"
     }
-  ],
-  "exclure_plateformes": [
-    "tiktok",
-    "instagram"
   ]
 }
