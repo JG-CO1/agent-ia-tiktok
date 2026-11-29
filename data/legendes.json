@@ -14,7 +14,8 @@
       "titre": "Claude Code : un skill pour que l'agent parle moins",
       "format": "decouverte",
       "heure_tiktok": "2026-11-29T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": true,
       "legende": "caveman : un skill pour que ton agent Claude Code dise moins. Le dépôt propose aussi un proxy local, à part. Tu préfères des réponses courtes ou détaillées ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #caveman #apprendresurtiktok"
     },
     {
@@ -50,6 +51,15 @@
       "etat": "a_venir",
       "legende": "Idée à tester : relire le site d'un petit client avec impeccable (revue UX notée + rapport technique), en gardant la main sur chaque résultat. Aucun revenu garanti. À quel commerce tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #impeccable #apprendresurtiktok",
       "commentaire_epingle": "À quel petit commerce tu proposerais un audit de design ?"
+    },
+    {
+      "id": "2026-12-01-3-claude-code-2-1-332-model-default-repli",
+      "titre": "Claude Code 2.1.332 : repli sur un modèle plus ancien",
+      "format": "actu",
+      "heure_tiktok": "2026-12-01T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Code 2.1.332 : si ton modèle par défaut n'est pas disponible, il passe à un modèle plus ancien au lieu de s'arrêter sur une erreur. En mode auto, seulement vers un modèle accepté en auto. Tu préfères le repli ou l'erreur ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
     },
     {
       "id": "2026-11-29-2-obsidian-ecto",
@@ -93,22 +103,6 @@
       "etat": "publiee",
       "legende": "KuroCat : un chat de bureau open source (MIT) qui réagit en direct à Claude Code. Attention, un faux site imite le projet : passe par GitHub. Tu le mettrais sur ton bureau ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #kurocat #apprendresurtiktok",
       "commentaire_epingle": "Tu le mettrais sur ton bureau, ce petit chat ?"
-    },
-    {
-      "id": "2026-11-26-3-claude-code-2-1-332-skills-mcp",
-      "titre": "Claude Code 2.1.332 : des skills fournis par des serveurs MCP",
-      "format": "actu",
-      "heure_tiktok": "2026-11-27T19:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Claude Code 2.1.332 peut charger des skills fournis par des serveurs MCP (bêta). Quel skill tu voudrais recevoir depuis un serveur MCP ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-27-3-enterprise-frontier-safeguards",
-      "titre": "Claude Platform : Enterprise Frontier Safeguards en bêta",
-      "format": "actu",
-      "heure_tiktok": "2026-11-27T17:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Claude Platform lance Enterprise Frontier Safeguards en bêta : rétention zéro des données pour les organisations éligibles, avec des copies chiffrées dans ton propre bucket cloud. Ton entreprise utilise Claude ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeplatform #apprendresurtiktok"
     }
   ]
 }

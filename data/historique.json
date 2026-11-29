@@ -982,6 +982,32 @@
         "permalien": "https://www.instagram.com/reel/DgU7FjTJpZw/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-11-29-3-caveman-ecto",
+      "date": "2026-11-29T19:00:00+01:00",
+      "titre": "Claude Code : un skill pour que l'agent parle moins",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "caveman : un skill pour Claude Code qui fait parler l'agent moins, et un proxy local (installé à part) qui réduit ce qu'il lit",
+      "sources": [
+        "https://github.com/JuliusBrussee/caveman"
+      ],
+      "youtube": {
+        "id": "jGDStFafT40",
+        "url": "https://youtube.com/shorts/jGDStFafT40",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713676147904923670",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18130163017920560",
+        "permalien": "https://www.instagram.com/reel/DgVkzXDyfQ8/",
+        "statut": "publie"
+      }
     }
   ]
 }
