@@ -221,7 +221,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 39,
@@ -231,9 +231,22 @@
     "youtube": {
       "id": "0PHMMxQ70DI",
       "url": "https://youtube.com/shorts/0PHMMxQ70DI",
-      "statut": "programme",
-      "verifie_le": "2026-11-26T20:37:58.312Z",
-      "programme_pour": "2026-11-29T07:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-11-29T07:15:00Z",
+      "verifie_le": "2026-11-29T07:19:10.913Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7713489071632648214",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-11-29T07:21:53.044Z"
+    },
+    "instagram": {
+      "conteneur": "18176607130415126",
+      "media_id": "18135229150870017",
+      "permalien": "https://www.instagram.com/reel/DgUSJQ8AkKZ/",
+      "statut": "publie",
+      "verifie_le": "2026-11-29T07:23:20.633Z"
     }
   },
   "journal": [
@@ -346,6 +359,11 @@
       "date": "2026-11-26T20:37:58.312Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-29T09:00:00+01:00"
+    },
+    {
+      "date": "2026-11-29T07:23:20.633Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DgUSJQ8AkKZ/"
     }
   ]
 }

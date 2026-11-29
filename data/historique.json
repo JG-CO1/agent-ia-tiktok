@@ -887,6 +887,32 @@
         "permalien": "https://www.instagram.com/reel/DgSxo6Eh2nV/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-11-29-1-graphify-graphe-code",
+      "date": "2026-11-29T09:00:00+01:00",
+      "titre": "Claude Code : transforme ton code en graphe interrogeable",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Graphify : un skill /graphify pour Claude Code qui transforme un dossier de code en graphe de connaissances interrogeable, analysé en local",
+      "sources": [
+        "https://github.com/Graphify-Labs/graphify"
+      ],
+      "youtube": {
+        "id": "0PHMMxQ70DI",
+        "url": "https://youtube.com/shorts/0PHMMxQ70DI",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713489071632648214",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18135229150870017",
+        "permalien": "https://www.instagram.com/reel/DgUSJQ8AkKZ/",
+        "statut": "publie"
+      }
     }
   ]
 }
