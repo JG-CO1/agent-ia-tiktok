@@ -287,6 +287,15 @@
       "date": "2026-11-27T22:41:36.892Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-11-30T13:00:00+01:00"
+    },
+    {
+      "date": "2026-11-29T10:34:18.000Z",
+      "etape": "publication",
+      "message": "Ancien style de montage : exclu de TikTok et d'Instagram (remplacé par la version au style Ecto)."
     }
+  ],
+  "exclure_plateformes": [
+    "tiktok",
+    "instagram"
   ]
 }

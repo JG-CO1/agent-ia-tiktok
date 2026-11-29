@@ -269,6 +269,11 @@ export const EpisodeSchema = z
        */
       commentaire_epingle: z.string().max(300).optional(),
     }),
+    /**
+     * Plateformes à NE PAS alimenter pour cet épisode (ex. « instagram » quand l'ancienne version du même sujet y est déjà publiée :
+     * Instagram ne permet pas de supprimer un Reel, un doublon y serait définitif).
+     */
+    exclure_plateformes: z.array(z.enum(["youtube", "tiktok", "instagram"])).optional(),
     statut: z.enum(STATUTS).default("brouillon"),
     /** État de diffusion, rempli uniquement à partir des réponses des API (jamais supposé). */
     diffusion: z

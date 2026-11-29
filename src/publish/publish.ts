@@ -117,7 +117,7 @@ async function publierInstagram(ep: Episode, notes: string[]): Promise<boolean> 
  */
 export const STATUTS_TIKTOK_RATTRAPAGE = ["PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"];
 export function eligibleRattrapage(ep: Episode): boolean {
-  return ep.statut === "publie" && STATUTS_TIKTOK_RATTRAPAGE.includes(ep.diffusion.tiktok?.statut ?? "") && ep.diffusion.instagram?.statut !== "publie";
+  return ep.statut === "publie" && !ep.exclure_plateformes?.includes("instagram") && STATUTS_TIKTOK_RATTRAPAGE.includes(ep.diffusion.tiktok?.statut ?? "") && ep.diffusion.instagram?.statut !== "publie";
 }
 
 /**
@@ -162,12 +162,13 @@ async function rattraperInstagram() {
 async function publishOne(ep: Episode, maintenant = false) {
   const c = chaine();
   const due = (p: "youtube" | "tiktok" | "instagram") => maintenant || estDue(heurePlateforme(ep, p, c));
+  const exclue = (p: "youtube" | "tiktok" | "instagram") => Boolean(ep.exclure_plateformes?.includes(p));
   const notes: string[] = [];
   let complete = true;
   let brouillonTikTok = false; // un brouillon TikTok vient de partir : le commentaire donne la description à coller
 
   // YouTube : la mise en ligne est faite par YouTube (publishAt) ; on vérifie et on corrige si besoin
-  if (c.publication.youtube.actif && ep.diffusion.youtube && ep.diffusion.youtube.statut !== "public") {
+  if (c.publication.youtube.actif && !exclue("youtube") && ep.diffusion.youtube && ep.diffusion.youtube.statut !== "public") {
     try {
       const v = await yt.getVideo(ep.diffusion.youtube.id);
       if (!v) throw new Error("vidéo introuvable sur YouTube");
@@ -189,10 +190,10 @@ async function publishOne(ep: Episode, maintenant = false) {
   }
 
   // TikTok : un seul envoi par épisode (anti-doublon)
-  if (c.publication.tiktok.actif && !ep.diffusion.tiktok?.publish_id && !due("tiktok")) {
+  if (c.publication.tiktok.actif && !exclue("tiktok") && !ep.diffusion.tiktok?.publish_id && !due("tiktok")) {
     complete = false;
     notes.push(`TikTok : prévu le ${new Date(heurePlateforme(ep, "tiktok", c)).toLocaleString("fr-FR", { timeZone: c.fuseau })}`);
-  } else if (c.publication.tiktok.actif && !ep.diffusion.tiktok?.publish_id) {
+  } else if (c.publication.tiktok.actif && !exclue("tiktok") && !ep.diffusion.tiktok?.publish_id) {
     try {
       const file = await ensureVideo(ep);
       const mode = c.publication.tiktok.mode;
@@ -228,10 +229,10 @@ async function publishOne(ep: Episode, maintenant = false) {
 
   // Instagram Reels : une seule publication par épisode. Le conteneur est mémorisé avant de publier ; une reprise
   // après interruption repart de lui (déjà publié = on ne republie pas).
-  if (c.publication.instagram.actif && ep.diffusion.instagram?.statut !== "publie" && !due("instagram")) {
+  if (c.publication.instagram.actif && !exclue("instagram") && ep.diffusion.instagram?.statut !== "publie" && !due("instagram")) {
     complete = false;
     notes.push(`Instagram : prévu le ${new Date(heurePlateforme(ep, "instagram", c)).toLocaleString("fr-FR", { timeZone: c.fuseau })}`);
-  } else if (c.publication.instagram.actif && ep.diffusion.instagram?.statut !== "publie") {
+  } else if (c.publication.instagram.actif && !exclue("instagram") && ep.diffusion.instagram?.statut !== "publie") {
     if (!(await publierInstagram(ep, notes))) complete = false;
   }
 
