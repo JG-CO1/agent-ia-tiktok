@@ -126,3 +126,8 @@ Commentaires : 0 sur toutes les vidéos YouTube.
 ## Décision de production (29/11)
 - Continuer le style (a) du moteur du dépôt (récits ≥ 61 s, sujets tous différents), en privilégiant les règles « mystère inquiétant » ou « on ne vieillit que si… » plutôt que « merci / marches ».
 - Pas de blocs Higgsfield tant que l'abonnement n'est pas repris (1er décembre) ; les blocs du moteur local sont postés à la main par Gabriel : ne pas les programmer pour éviter les doublons.
+
+## Programmation au 29/11/2026 (12 h UTC)
+- Produits et vérifiés : histoire-018 « porte au prénom » (70,6 s) et histoire-019 « lumière allumée » (66,7 s), voir histoires/PRET-A-PUBLIER.md (titres, descriptions, créneaux 30/11 10 h et 15 h).
+- **Non programmés dans YouTube Studio** : Chrome (ordinateur de Gabriel) injoignable pendant toute la fin de la session. Aucune vidéo n'est programmée pour le 30/11 et le 01/12 (rien de « Programmée » dans Studio au relevé de 10 h UTC).
+- Pas d'histoire en blocs Higgsfield (crédits insuffisants avant le 01/12).
