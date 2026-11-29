@@ -1,0 +1,194 @@
+# https://code.claude.com/docs/en/changelog
+# consulté le 2026-11-29T13:32:30.397Z via http
+
+[source volumineuse (1418501 caractères) : extraits autour des citations]
+
+….0.0 
+ 1.0.126 
+ 1.0.124 
+ 1.0.123 
+ 1.0.120 
+ 1.0.119 
+ 1.0.117 
+ 1.0.115 
+ 1.0.113 
+ 1.0.112 
+ 1.0.111 
+ 1.0.110 
+ 1.0.109 
+ 1.0.106 
+ 1.0.97 
+ 1.0.94 
+ 1.0.93 
+ 1.0.90 
+ 1.0.88 
+ 1.0.86 
+ 1.0.85 
+ 1.0.84 
+ 1.0.83 
+ 1.0.82 
+ 1.0.81 
+ 1.0.80 
+ 1.0.77 
+ 1.0.73 
+ 1.0.72 
+ 1.0.71 
+ 1.0.70 
+ 1.0.69 
+ 1.0.68 
+ 1.0.65 
+ 1.0.64 
+ 1.0.63 
+ 1.0.62 
+ 1.0.61 
+ 1.0.60 
+ 1.0.59 
+ 1.0.58 
+ 1.0.57 
+ 1.0.56 
+ 1.0.55 
+ 1.0.54 
+ 1.0.53 
+ 1.0.52 
+ 1.0.51 
+ 1.0.48 
+ 1.0.45 
+ 1.0.44 
+ 1.0.43 
+ 1.0.42 
+ 1.0.41 
+ 1.0.40 
+ 1.0.39 
+ 1.0.38 
+ 1.0.37 
+ 1.0.36 
+ 1.0.35 
+ 1.0.34 
+ 1.0.33 
+ 1.0.32 
+ 1.0.31 
+ 1.0.30 
+ 1.0.29 
+ 1.0.28 
+ 1.0.27 
+ 1.0.25 
+ 1.0.24 
+ 1.0.23 
+ 1.0.22 
+ 1.0.21 
+ 1.0.18 
+ 1.0.17 
+ 1.0.11 
+ 1.0.10 
+ 1.0.8 
+ 1.0.7 
+ 1.0.6 
+ 1.0.4 
+ 1.0.1 
+ 1.0.0 
+ 0.2.125 
+ 0.2.117 
+ 0.2.108 
+ 0.2.107 
+ 0.2.106 
+ 0.2.105 
+ 0.2.102 
+ 0.2.100 
+ 0.2.98 
+ 0.2.96 
+ 0.2.93 
+ 0.2.82 
+ 0.2.75 
+ 0.2.74 
+ 0.2.72 
+ 0.2.70 
+ 0.2.69 
+ 0.2.67 
+ 0.2.66 
+ 0.2.63 
+ 0.2.61 
+ 0.2.59 
+ 0.2.54 
+ 0.2.53 
+ 0.2.50 
+ 0.2.49 
+ 0.2.47 
+ 0.2.44 
+ 0.2.41 
+ 0.2.37 
+ 0.2.36 
+ 0.2.34 
+ 0.2.32 
+ 0.2.31 
+ 0.2.30 
+ 0.2.26 
+ 0.2.21 
+ Getting started
+ Claude Code changelog
+ Copy page Copy page 
+ Release notes for Claude Code, including new features, improvements, and bug fixes by version.
+ Copy page Copy page 
+ This page is generated from the CHANGELOG.md on GitHub . Longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed. 
+ Run claude --version to check your installed version. 
+ 2.1.332 November 25, 2026
+ Added 
+ Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names
+ Added a PreSkillShellCommand hook event that can refuse a skill or command’s inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start
+ Added “Always deliver” to the prompt for held messages from other sessions
+ Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model 
+ Added an OpenTelemetry assistant_response event for text Claude sends through SendUserMessage or Cowork’s message tool, when response logging is on
+ Added a warning in VS Code and Desktop’s Code tab when part of a session couldn’t be saved, saying how to save it with /compact 
+ Added a notice in VS Code and Desktop’s Code tab when a resumed session’s earlier messages weren’t loaded, as the terminal already shows
+ Added your Cyber Verification Program access tier to the startup header, beside the model name when your tier applies to that model and you’re signed in with a claude.ai account
+ [VSCode] Added a notification in more cases when closing a proposed diff leaves the edit unapplied, and stopped the diff notifications on a split copy of an answered diff
+ [VSCode] Added a warning when restoring a conversation with /rewind in the side bar stops a self-paced /loop 
+ [VSCode] Added the installed version to the rows of Manage plugins
+ Changed 
+ Updated computer use on macOS to ne…
+
+…ry service.name of desktop Code tab sessions to claude-code-desktop ; update filters keyed on claude-code , or set OTEL_SERVICE_NAME to keep the old name
+ Changed OpenTelemetry tool_input to show only the length of text sent through SendUserMessage or Cowork’s message tool, unless response logging is on ( OTEL_LOG_ASSISTANT_RESPONSES=1 )
+ Self-hosted runner: Changed CLAUDE_CODE_OAUTH_TOKEN : its prefix can now end in oat02- as well as oat01- . Update proxy rules and log scrubbers that match oat01- , and mask the whole value
+ Changed claude self-hosted-runner setup with no arguments on macOS and Linux to ask for the environment key in the terminal before Claude starts, and to hide it as you paste
+ Changed Claude Desktop’s Code tab on Anthropic’s API to ignore default, side-request, alias and subagent model ids not starting with claude in your own settings beside a gateway address
+ Changed Claude Desktop’s Code tab on Anthropic’s API to ignore a CLAUDE_CODE_AUTO_COMPACT_WINDOW under 200K in your own settings beside a gateway address; use /autocompact instead
+ Changed plan mode in the desktop app’s Code tab and VS Code to ask for approval instead of refusing when no auto mode safety check can judge a command, for plans entered from Manual or Accept edits
+ Changed PgUp and Home to go to No on destructive questions, such as /clear from an agent’s view
+ Changed /feedback drafts in the terminal to open on Not now, above separate rows to send the report alone or with the transcript
+ Changed tap-mode voice dictation to keep the microphone on until 60 seconds without new words or 10 minutes, up from 15 seconds and 2 minutes, then keep the text unsent; the next tap adds to it
+ Changed tap-mode voice dictation to stop when you send the prompt, and to stop and say why when you edit it, a panel covers it, or the connection or a separate recorder program is lost
+ Changed /schedule , permission prompts and /loop ’s cloud offer to say “cloud scheduled task” instead of “routine” or “cloud schedule”; /routines still works
+ Changed model switches from the Claude mobile app or claude.ai to keep the effort level you saved for the previous model when none is saved for the new one
+ Changed the hint a mod’s PromptHint hook receives to leave out the hint for selected text when the fullscreen footer has a label on its right
+ Changed awsCredentialExport to time out after 10 minutes instead of waiting forever
+ [VSCode] Changed voice dictation to stop by itself after 60 seconds without recognized speech or 10 minutes, up from 15 seconds and 2 minutes, so the microphone can stay on longer
+ [VSCode] Changed voice dictation to stop, and say why, when the microphone stops sending audio or the panel stays hidden
+ Show 19 improvements
+ Improved claude plugin marketplace add on Windows to wait and try again in some cases when another program, such as a virus scanner, briefly holds the downloaded files
+ Windows: Improved stability on some company PCs, where Claude Code could exit with no output shortly after start
+ Improved computer use setup: the Screen Recording permission prompt can now restart Claude Code and resume the chat
+ Improved computer use to take less context …
+
+… only the length of text sent through SendUserMessage or Cowork’s message tool, unless response logging is on ( OTEL_LOG_ASSISTANT_RESPONSES=1 )
+ Self-hosted runner: Changed CLAUDE_CODE_OAUTH_TOKEN : its prefix can now end in oat02- as well as oat01- . Update proxy rules and log scrubbers that match oat01- , and mask the whole value
+ Changed claude self-hosted-runner setup with no arguments on macOS and Linux to ask for the environment key in the terminal before Claude starts, and to hide it as you paste
+ Changed Claude Desktop’s Code tab on Anthropic’s API to ignore default, side-request, alias and subagent model ids not starting with claude in your own settings beside a gateway address
+ Changed Claude Desktop’s Code tab on Anthropic’s API to ignore a CLAUDE_CODE_AUTO_COMPACT_WINDOW under 200K in your own settings beside a gateway address; use /autocompact instead
+ Changed plan mode in the desktop app’s Code tab and VS Code to ask for approval instead of refusing when no auto mode safety check can judge a command, for plans entered from Manual or Accept edits
+ Changed PgUp and Home to go to No on destructive questions, such as /clear from an agent’s view
+ Changed /feedback drafts in the terminal to open on Not now, above separate rows to send the report alone or with the transcript
+ Changed tap-mode voice dictation to keep the microphone on until 60 seconds without new words or 10 minutes, up from 15 seconds and 2 minutes, then keep the text unsent; the next tap adds to it
+ Changed tap-mode voice dictation to stop when you send the prompt, and to stop and say why when you edit it, a panel covers it, or the connection or a separate recorder program is lost
+ Changed /schedule , permission prompts and /loop ’s cloud offer to say “cloud scheduled task” instead of “routine” or “cloud schedule”; /routines still works
+ Changed model switches from the Claude mobile app or claude.ai to keep the effort level you saved for the previous model when none is saved for the new one
+ Changed the hint a mod’s PromptHint hook receives to leave out the hint for selected text when the fullscreen footer has a label on its right
+ Changed awsCredentialExport to time out after 10 minutes instead of waiting forever
+ [VSCode] Changed voice dictation to stop by itself after 60 seconds without recognized speech or 10 minutes, up from 15 seconds and 2 minutes, so the microphone can stay on longer
+ [VSCode] Changed voice dictation to stop, and say why, when the microphone stops sending audio or the panel stays hidden
+ Show 19 improvements
+ Improved claude plugin marketplace add on Windows to wait and try again in some cases when another program, such as a virus scanner, briefly holds the downloaded files
+ Windows: Improved stability on some company PCs, where Claude Code could exit with no output shortly after start
+ Improved computer use setup: the Screen Recording permission prompt can now restart Claude Code and resume the chat
+ Improved computer use to take less context until Claude uses it
+ Improved the error when a proxy or gateway cuts or damages a compressed response: a turn now ends in plain words instead of raw “ZlibError fetching” text
+ Improved …

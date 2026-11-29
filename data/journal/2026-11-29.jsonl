@@ -406,8 +406,334 @@
 {"date":"2026-11-29T11:36:06.871Z","niveau":"ok","etape":"revue","message":"2 copie(s) YouTube supprimée(s)"}
 {"date":"2026-11-29T11:36:07.346Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
 {"date":"2026-11-29T11:36:07.814Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 3 brouillon(s) à publier"}
-{"date":"2026-11-29T13:19:27.108Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
-{"date":"2026-11-29T13:19:31.407Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7713582241745504278)"}
-{"date":"2026-11-29T13:21:07.190Z","niveau":"ok","etape":"publication","message":"2026-11-29-2-obsidian-ecto : TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgU7FjTJpZw/"}
-{"date":"2026-11-29T13:21:07.207Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
-{"date":"2026-11-29T13:21:07.785Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-11-29T13:19:42.513Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
+{"date":"2026-11-29T13:19:54.779Z","niveau":"ok","etape":"veille","message":"release notes plateforme : 4 sujet(s)"}
+{"date":"2026-11-29T13:19:54.889Z","niveau":"ok","etape":"veille","message":"actualités Anthropic : 2 sujet(s)"}
+{"date":"2026-11-29T13:19:54.973Z","niveau":"ok","etape":"veille","message":"blog engineering Anthropic : 0 sujet(s)"}
+{"date":"2026-11-29T13:19:55.278Z","niveau":"ok","etape":"veille","message":"changelog Claude Code : 3 sujet(s)"}
+{"date":"2026-11-29T13:20:13.968Z","niveau":"ok","etape":"veille","message":"GitHub : 93 sujet(s)"}
+{"date":"2026-11-29T13:20:14.306Z","niveau":"ok","etape":"veille","message":"Hacker News : 6 sujet(s)"}
+{"date":"2026-11-29T13:20:14.311Z","niveau":"ok","etape":"veille","message":"108 candidat(s), 6 nouveau(x) dans le backlog (208 à traiter)"}
+{"date":"2026-11-29T13:21:01.865Z","niveau":"info","etape":"accessoires","message":"plaid       0 emploi(s), dernier : jamais     — plaid (ne se lance pas)"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"doudou      1 emploi(s), dernier : 2026-11-28 — doudou"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"couverture  1 emploi(s), dernier : 2026-11-29 — couverture (ne se lance pas)"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"livre       1 emploi(s), dernier : 2026-11-29 — petit livre"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"fleur       1 emploi(s), dernier : 2026-11-29 — fleur"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"chocolat    2 emploi(s), dernier : 2026-11-30 — tasse de chocolat chaud"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"lunettes    2 emploi(s), dernier : 2026-11-30 — lunettes de lecture (ne se lance pas)"}
+{"date":"2026-11-29T13:21:01.866Z","niveau":"info","etape":"accessoires","message":"peluche     2 emploi(s), dernier : 2026-12-01 — petite peluche"}
+{"date":"2026-11-29T13:21:01.867Z","niveau":"info","etape":"accessoires","message":"the         3 emploi(s), dernier : 2026-12-01 — tasse de thé"}
+{"date":"2026-11-29T13:21:01.867Z","niveau":"info","etape":"accessoires","message":"coussin     4 emploi(s), dernier : 2026-12-01 — petit coussin"}
+{"date":"2026-11-29T13:21:01.867Z","niveau":"ok","etape":"accessoires","message":"À privilégier (les moins employés) : plaid, doudou, couverture"}
+{"date":"2026-11-29T13:21:16.540Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-02-1-rtk-tokens-commandes/episode.json (decouverte, publication 2026-12-02T09:00:00+01:00)"}
+{"date":"2026-11-29T13:22:07.976Z","niveau":"erreur","etape":"validation","message":"episode.json invalide (2026-12-02-1-rtk-tokens-commandes) :\n  - scenes.2.gauche.nom : Invalid input: expected string, received undefined\n  - scenes.2.gauche.points : Invalid input: expected array, received undefined\n  - scenes.2.droite.nom : Invalid input: expected string, received undefined\n  - scenes.2.droite.points : Invalid input: expected array, received undefined"}
+{"date":"2026-11-29T13:22:10.972Z","niveau":"erreur","etape":"validation","message":"Le script présente une nouveauté mais aucune source n'est datée de moins de 21 jours"}
+{"date":"2026-11-29T13:22:10.973Z","niveau":"erreur","etape":"validation","message":"Validation éditoriale : corrections nécessaires."}
+{"date":"2026-11-29T13:22:11.944Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/rtk-ai/rtk"}
+{"date":"2026-11-29T13:22:11.954Z","niveau":"ok","etape":"verifier","message":"s2 200 https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/README.md"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a1 API GitHub etoiles=88176 >= 88000"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « rtk est un proxy en ligne de commande »"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Quand l'agent lance git status, rtk lance rtk git status »"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le dépôt annonce 60 à 90 % de tokens en moins sur les comman »"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le README précise que moins de sortie de commande ne veut pa »"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « On installe rtk avec brew install rtk »"}
+{"date":"2026-11-29T13:22:12.458Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « On l'initialise pour Claude Code avec rtk init -g »"}
+{"date":"2026-11-29T13:22:13.116Z","niveau":"ok","etape":"verifier","message":"repo rtk-ai/rtk : conforme à l'API"}
+{"date":"2026-11-29T13:22:13.117Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-29T13:22:24.253Z","niveau":"ok","etape":"validation","message":"2026-12-02-1-rtk-tokens-commandes valide (124 mots de narration)"}
+{"date":"2026-11-29T13:22:28.942Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-02-2-open-design-maquettes-service/episode.json (business, publication 2026-12-02T13:00:00+01:00)"}
+{"date":"2026-11-29T13:22:42.612Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a1 -> ok"}
+{"date":"2026-11-29T13:22:43.246Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a2 -> ok"}
+{"date":"2026-11-29T13:22:43.875Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a3 -> ok"}
+{"date":"2026-11-29T13:22:44.911Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a4 -> ok"}
+{"date":"2026-11-29T13:22:45.512Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a5 -> ok"}
+{"date":"2026-11-29T13:22:46.141Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a6 -> ok"}
+{"date":"2026-11-29T13:22:46.716Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-1-rtk-tokens-commandes a7 -> ok"}
+{"date":"2026-11-29T13:23:15.207Z","niveau":"ok","etape":"validation","message":"2026-12-02-1-rtk-tokens-commandes valide (124 mots de narration)"}
+{"date":"2026-11-29T13:23:16.121Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/rtk-ai/rtk"}
+{"date":"2026-11-29T13:23:16.131Z","niveau":"ok","etape":"verifier","message":"s2 200 https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/README.md"}
+{"date":"2026-11-29T13:23:16.544Z","niveau":"ok","etape":"verifier","message":"a1 API GitHub etoiles=88176 >= 88000"}
+{"date":"2026-11-29T13:23:16.545Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « rtk est un proxy en ligne de commande »"}
+{"date":"2026-11-29T13:23:16.545Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Quand l'agent lance git status, rtk lance rtk git status »"}
+{"date":"2026-11-29T13:23:16.545Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le dépôt indique 60 à 90 % de tokens en moins sur les comman »"}
+{"date":"2026-11-29T13:23:16.545Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le README précise que moins de sortie de commande ne veut pa »"}
+{"date":"2026-11-29T13:23:16.545Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « On installe rtk avec brew install rtk »"}
+{"date":"2026-11-29T13:23:16.545Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « On l'initialise pour Claude Code avec rtk init -g »"}
+{"date":"2026-11-29T13:23:17.120Z","niveau":"ok","etape":"verifier","message":"repo rtk-ai/rtk : conforme à l'API"}
+{"date":"2026-11-29T13:23:17.121Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-29T13:23:19.018Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 1–1, 156 caractères"}
+{"date":"2026-11-29T13:23:22.299Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 2–2, 130 caractères"}
+{"date":"2026-11-29T13:23:26.186Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 3–4, 161 caractères"}
+{"date":"2026-11-29T13:23:30.138Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « enerve » : scènes 5–5, 144 caractères"}
+{"date":"2026-11-29T13:23:32.857Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–7, 186 caractères"}
+{"date":"2026-11-29T13:23:37.714Z","niveau":"ok","etape":"voix","message":"112 mots, 35.9 s (elevenlabs)"}
+{"date":"2026-11-29T13:23:39.634Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-11-29T13:23:56.915Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-11-29T13:25:16.287Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-11-29T13:26:01.486Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-11-29T13:26:36.701Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-11-29T13:27:09.743Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-11-29T13:27:45.887Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-11-29T13:28:25.568Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-11-29T13:29:15.534Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-11-29T13:29:50.015Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-11-29T13:30:28.667Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-11-29T13:30:43.352Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-11-29T13:30:50.670Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-02-1-rtk-tokens-commandes/video.mp4 (36.8 s de vidéo, rendu en 414 s)"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"faits_verifies — 7/7 affirmations vérifiées (2026-11-29T13:23:15.549Z)"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 112/112 mots minutés"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-29T13:30:57.246Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"duree — 36.8 s (cible 30–60 s)"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"poids — 19.4 Mo"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"crete — crête -1.0 dBFS"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"warn","etape":"qc","message":"orthographe — 7 mot(s) inconnu(s) à relire : git, status, that, reduces, consumption, common, commands"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-29T13:30:57.247Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"faits_verifies — 7/7 affirmations vérifiées (2026-11-29T13:23:15.549Z)"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 112/112 mots minutés"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-29T13:31:04.293Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"duree — 36.8 s (cible 30–60 s)"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"poids — 19.4 Mo"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"crete — crête -1.0 dBFS"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"warn","etape":"qc","message":"orthographe — 7 mot(s) inconnu(s) à relire : git, status, that, reduces, consumption, common, commands"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-29T13:31:04.294Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-11-29T13:31:22.973Z","niveau":"ok","etape":"validation","message":"2026-12-02-2-open-design-maquettes-service valide (119 mots de narration)"}
+{"date":"2026-11-29T13:31:24.170Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/nexu-io/open-design"}
+{"date":"2026-11-29T13:31:24.225Z","niveau":"ok","etape":"verifier","message":"s2 200 https://raw.githubusercontent.com/nexu-io/open-design/refs/heads/main/README.md"}
+{"date":"2026-11-29T13:31:24.965Z","niveau":"ok","etape":"verifier","message":"a1 API GitHub etoiles=110131 >= 110000"}
+{"date":"2026-11-29T13:31:25.716Z","niveau":"ok","etape":"verifier","message":"a2 API GitHub licence=Apache-2.0 = Apache-2.0"}
+{"date":"2026-11-29T13:31:25.716Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Open Design se présente comme un espace de travail de design »"}
+{"date":"2026-11-29T13:31:25.716Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Il permet de créer des prototypes web, bureau et mobile »"}
+{"date":"2026-11-29T13:31:25.716Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Il permet aussi de créer des présentations »"}
+{"date":"2026-11-29T13:31:25.717Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Claude Code est pris en charge, avec la commande od mcp inst »"}
+{"date":"2026-11-29T13:31:25.717Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Il est local d'abord, avec ta propre clé (BYOK) »"}
+{"date":"2026-11-29T13:31:25.717Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « L'installation depuis le dépôt passe par git clone, corepack »"}
+{"date":"2026-11-29T13:31:26.401Z","niveau":"ok","etape":"verifier","message":"repo nexu-io/open-design : conforme à l'API"}
+{"date":"2026-11-29T13:31:26.402Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-29T13:31:30.809Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-02-3-claude-code-2-1-332-dictee-vocale/episode.json (actu, publication 2026-12-02T19:00:00+01:00)"}
+{"date":"2026-11-29T13:31:44.062Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a1 -> ok"}
+{"date":"2026-11-29T13:31:44.504Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a2 -> ok"}
+{"date":"2026-11-29T13:31:45.003Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a3 -> ok"}
+{"date":"2026-11-29T13:31:45.434Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a4 -> ok"}
+{"date":"2026-11-29T13:31:45.906Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a5 -> ok"}
+{"date":"2026-11-29T13:31:46.375Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a6 -> ok"}
+{"date":"2026-11-29T13:31:46.970Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a7 -> ok"}
+{"date":"2026-11-29T13:31:48.173Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a8 -> ko"}
+{"date":"2026-11-29T13:31:57.608Z","niveau":"ok","etape":"validation","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale valide (104 mots de narration)"}
+{"date":"2026-11-29T13:31:58.761Z","niveau":"ok","etape":"verifier","message":"s1 200 https://code.claude.com/docs/en/changelog"}
+{"date":"2026-11-29T13:31:58.762Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le changelog date la version 2.1.332 de Claude Code du 25 no »"}
+{"date":"2026-11-29T13:31:58.762Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Dans la 2.1.332, la dictée vocale en mode tap garde le micro »"}
+{"date":"2026-11-29T13:31:58.762Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « La dictée en mode tap s'arrête quand on envoie le prompt, et »"}
+{"date":"2026-11-29T13:31:58.763Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-29T13:32:12.650Z","niveau":"ok","etape":"validation","message":"2026-12-02-2-open-design-maquettes-service valide (123 mots de narration)"}
+{"date":"2026-11-29T13:32:13.916Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/nexu-io/open-design"}
+{"date":"2026-11-29T13:32:13.927Z","niveau":"ok","etape":"verifier","message":"s2 200 https://raw.githubusercontent.com/nexu-io/open-design/refs/heads/main/README.md"}
+{"date":"2026-11-29T13:32:14.686Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale a1 -> ok"}
+{"date":"2026-11-29T13:32:14.749Z","niveau":"ok","etape":"verifier","message":"a1 API GitHub etoiles=110131 >= 110000"}
+{"date":"2026-11-29T13:32:15.531Z","niveau":"ok","etape":"verifier","message":"a2 API GitHub licence=Apache-2.0 = Apache-2.0"}
+{"date":"2026-11-29T13:32:15.532Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Open Design se présente comme un espace de travail de design »"}
+{"date":"2026-11-29T13:32:15.532Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Il permet de créer des prototypes web, bureau et mobile »"}
+{"date":"2026-11-29T13:32:15.532Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Il permet aussi de créer des présentations »"}
+{"date":"2026-11-29T13:32:15.532Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Claude Code est pris en charge, avec la commande od mcp inst »"}
+{"date":"2026-11-29T13:32:15.532Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Il est local d'abord, avec ta propre clé (BYOK) »"}
+{"date":"2026-11-29T13:32:15.532Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « L'installation depuis le dépôt passe par git clone, cd open- »"}
+{"date":"2026-11-29T13:32:16.040Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale a2 -> ok"}
+{"date":"2026-11-29T13:32:16.275Z","niveau":"ok","etape":"verifier","message":"repo nexu-io/open-design : conforme à l'API"}
+{"date":"2026-11-29T13:32:16.276Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-29T13:32:16.986Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale a3 -> ok"}
+{"date":"2026-11-29T13:32:24.024Z","niveau":"ok","etape":"verificateur","message":"2026-12-02-2-open-design-maquettes-service a8 -> ok"}
+{"date":"2026-11-29T13:32:30.052Z","niveau":"ok","etape":"validation","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale valide (105 mots de narration)"}
+{"date":"2026-11-29T13:32:31.188Z","niveau":"ok","etape":"verifier","message":"s1 200 https://code.claude.com/docs/en/changelog"}
+{"date":"2026-11-29T13:32:31.189Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le changelog date la version 2.1.332 de Claude Code du 25 no »"}
+{"date":"2026-11-29T13:32:31.189Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Dans la 2.1.332, la dictée vocale en mode tap garde le micro »"}
+{"date":"2026-11-29T13:32:31.189Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « La dictée en mode tap s'arrête quand on envoie le prompt, et »"}
+{"date":"2026-11-29T13:32:31.190Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-11-29T13:32:31.529Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 1–1, 139 caractères"}
+{"date":"2026-11-29T13:32:34.523Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 2–2, 116 caractères"}
+{"date":"2026-11-29T13:32:38.356Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 3–4, 151 caractères"}
+{"date":"2026-11-29T13:32:41.757Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « enerve » : scènes 5–5, 160 caractères"}
+{"date":"2026-11-29T13:32:44.801Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 103 caractères"}
+{"date":"2026-11-29T13:32:48.586Z","niveau":"ok","etape":"voix","message":"96 mots, 29.9 s (elevenlabs)"}
+{"date":"2026-11-29T13:32:50.776Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 1–1, 169 caractères"}
+{"date":"2026-11-29T13:32:54.304Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 2–2, 126 caractères"}
+{"date":"2026-11-29T13:32:58.431Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 3–4, 156 caractères"}
+{"date":"2026-11-29T13:33:01.914Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « enerve » : scènes 5–5, 160 caractères"}
+{"date":"2026-11-29T13:33:05.132Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–7, 202 caractères"}
+{"date":"2026-11-29T13:33:09.782Z","niveau":"ok","etape":"voix","message":"112 mots, 35.0 s (elevenlabs)"}
+{"date":"2026-11-29T13:33:10.437Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-11-29T13:33:15.740Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-11-29T13:34:33.958Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-11-29T13:35:22.176Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-11-29T13:35:54.695Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-11-29T13:36:25.711Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-11-29T13:37:00.237Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-11-29T13:37:42.274Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-11-29T13:38:29.541Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-11-29T13:39:02.524Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-11-29T13:39:36.581Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-11-29T13:39:49.525Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-11-29T13:39:56.151Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-02-2-open-design-maquettes-service/video.mp4 (35.9 s de vidéo, rendu en 401 s)"}
+{"date":"2026-11-29T13:39:58.598Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-11-29T13:40:03.942Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-11-29T13:41:11.896Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-11-29T13:41:59.632Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-11-29T13:42:28.932Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-11-29T13:42:57.451Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-11-29T13:43:23.967Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-11-29T13:43:50.410Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-11-29T13:44:30.795Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-11-29T13:45:15.308Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-11-29T13:45:46.056Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-11-29T13:45:56.959Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-11-29T13:46:02.687Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-02-3-claude-code-2-1-332-dictee-vocale/video.mp4 (30.8 s de vidéo, rendu en 359 s)"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"faits_verifies — 8/8 affirmations vérifiées (2026-11-29T13:32:12.992Z)"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 112/112 mots minutés"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"duree — 35.9 s (cible 30–60 s)"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"poids — 19.0 Mo"}
+{"date":"2026-11-29T13:46:07.919Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"crete — crête -1.0 dBFS"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"warn","etape":"qc","message":"orthographe — 2 mot(s) inconnu(s) à relire : The, Workspace"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-29T13:46:07.920Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"faits_verifies — 3/3 affirmations vérifiées (2026-11-29T13:32:30.397Z)"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 96/96 mots minutés"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-29T13:46:12.456Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"duree — 30.8 s (cible 30–60 s)"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"poids — 16.1 Mo"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"crete — crête -0.9 dBFS"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"warn","etape":"qc","message":"orthographe — 3 mot(s) inconnu(s) à relire : changelog, tap, Tap"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-29T13:46:12.457Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
+{"date":"2026-11-29T13:46:22.412Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"faits_verifies — 8/8 affirmations vérifiées (2026-11-29T13:32:12.992Z)"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 112/112 mots minutés"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"duree — 35.9 s (cible 30–60 s)"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"poids — 19.0 Mo"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"crete — crête -1.0 dBFS"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-29T13:46:22.413Z","niveau":"warn","etape":"qc","message":"orthographe — 2 mot(s) inconnu(s) à relire : The, Workspace"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-29T13:46:22.414Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-11-29T13:46:26.954Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-11-29T13:46:26.954Z","niveau":"ok","etape":"qc","message":"faits_verifies — 3/3 affirmations vérifiées (2026-11-29T13:32:30.397Z)"}
+{"date":"2026-11-29T13:46:26.954Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 96/96 mots minutés"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.03 s"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"duree — 30.8 s (cible 30–60 s)"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"poids — 16.1 Mo"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"crete — crête -0.9 dBFS"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-11-29T13:46:26.955Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"warn","etape":"qc","message":"orthographe — 3 mot(s) inconnu(s) à relire : changelog, tap, Tap"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-11-29T13:46:26.956Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}

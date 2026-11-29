@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "rtk : un proxy CLI qui réduit les tokens des commandes courantes",
+      "angle": "Binaire Rust (Apache-2.0 + BUSL-1.1 selon l'édition : ne rien dire de la licence au-delà de la source), réduit la consommation de tokens des commandes de dev. Ne pas dire « nouveau » (créé en janvier). Chiffre 60-90 % cité comme annonce du dépôt, pas comme mesure.",
+      "sources": ["https://github.com/rtk-ai/rtk"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4.5, "viralite": 3.5, "explicable_60s": 4.5, "fiabilite": 4.5 },
+      "pourquoi": "88 176 étoiles au 29/11, actif (poussé le 29/11), gain concret ; angle différent de caveman (réponses) : ici les sorties de commandes."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : prototypes de maquettes pour petits commerces avec open-design",
+      "angle": "Idée à tester, sans revenu promis ; relecture humaine ; coûts et limites dits. À abandonner si trop proche de ui-ux-pro-max (22/11) ou unslop (27/11).",
+      "sources": ["https://github.com/nexu-io/open-design"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 3, "utilite": 4, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "110 129 étoiles, Apache-2.0, poussé le 29/11."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.332 : la dictée vocale reste active jusqu'à 10 minutes",
+      "angle": "Entrée du changelog du 25/11 (7 jours à la sortie), distincte de skills MCP (26/11) et du repli --model default (01/12). Sans « aujourd'hui/hier ».",
+      "sources": ["https://code.claude.com/docs/en/changelog"],
+      "scores": { "interet_fr": 3, "nouveaute": 4, "utilite": 3.5, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude Code + changement concret chiffré ; source primaire datée."
+    }
+  ],
+  "reserve": [
+    { "format": "decouverte", "titre_de_travail": "claude-mem : mémoire persistante entre sessions", "sources": ["https://github.com/thedotmack/claude-mem"], "pourquoi": "Proche de planning-with-files (01/12) : à espacer." },
+    { "format": "actu", "titre_de_travail": "Claude Code 2.1.330 : tâches récurrentes et /loop jusqu'à 30 jours", "sources": ["https://code.claude.com/docs/en/changelog"], "pourquoi": "Changelog du 20/11 (12 jours à la sortie)." }
+  ]
+}

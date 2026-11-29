@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "id": "2026-12-02-2-open-design-maquettes-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-02T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : proposer des maquettes à de petits commerces avec Open Design branché à Claude Code",
+  "angle": "Idée à tester, sans revenu promis : Open Design produit des prototypes et des présentations, se branche à Claude Code ; l'humain relit tout et choisit. Pas présenté comme une nouveauté.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer un petit service de maquettes pour commerces, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nexu-io/open-design",
+      "titre": "GitHub — nexu-io/open-design",
+      "type": "github",
+      "consultee_le": "2026-11-29T13:40:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/nexu-io/open-design/refs/heads/main/README.md",
+      "titre": "README d'Open Design",
+      "type": "github",
+      "consultee_le": "2026-11-29T13:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 110 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:nexu-io/open-design:etoiles>=110000",
+      "statut": "verifiee",
+      "note": "API 110131 >= 110000, 'plus de 110 000' exact"
+    },
+    {
+      "id": "a2",
+      "texte": "Le dépôt est sous licence Apache-2.0",
+      "source": "s1",
+      "citation": "api:github:nexu-io/open-design:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "Licence Apache-2.0 confirmee par API"
+    },
+    {
+      "id": "a3",
+      "texte": "Open Design se présente comme un espace de travail de design avec agents IA, collaboratif",
+      "source": "s2",
+      "citation": "OpenDesign: The 1st Collaborative AI Design Agent Workspace",
+      "statut": "verifiee",
+      "note": "Titre du README, formule 'se presente comme' correcte"
+    },
+    {
+      "id": "a4",
+      "texte": "Il permet de créer des prototypes web, bureau et mobile",
+      "source": "s2",
+      "citation": "Prototypes — web · desktop · mobile",
+      "statut": "verifiee",
+      "note": "README: Prototypes web, desktop, mobile"
+    },
+    {
+      "id": "a5",
+      "texte": "Il permet aussi de créer des présentations",
+      "source": "s2",
+      "citation": "Decks — magazine decks, weekly updates, pitches",
+      "statut": "verifiee",
+      "note": "README: Decks (magazine decks, pitches) = presentations"
+    },
+    {
+      "id": "a6",
+      "texte": "Claude Code est pris en charge, avec la commande od mcp install claude",
+      "source": "s2",
+      "citation": "| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | ✅ Supported | `od mcp install claude` |",
+      "statut": "verifiee",
+      "note": "Tableau: Claude Code Supported, od mcp install claude"
+    },
+    {
+      "id": "a7",
+      "texte": "Il est local d'abord, avec ta propre clé (BYOK)",
+      "source": "s2",
+      "citation": "Local-first, BYOK at every layer.",
+      "statut": "verifiee",
+      "note": "Phrase presente ligne 254 du README; BYOK = ta propre cle"
+    },
+    {
+      "id": "a8",
+      "texte": "L'installation depuis le dépôt passe par git clone, cd open-design, corepack enable && pnpm install, puis pnpm tools-dev run web",
+      "source": "s2",
+      "citation": "corepack enable && pnpm install",
+      "statut": "verifiee",
+      "note": "README 'Run from source' l.336-339 : git clone, cd open-design, corepack enable && pnpm install, pnpm tools-dev run web. Ordre et commandes identiques a la scene. Voix 'commandes indiquees dans le README' correcte. Prerequis (Node ~24, pnpm 10.33.x) non mentionnes mais plus de promesse de suffisance."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer un petit service de maquettes pour commerces, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s2"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée à tester"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *Open Design* : plus de 110 000 étoiles, licence Apache-2.0.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "nexu-io/open-design",
+      "description": "The 1st Collaborative AI Design Agent Workspace",
+      "etoiles": 110131,
+      "licence": "Apache-2.0",
+      "points": [
+        "Espace de travail de design",
+        "Agents IA"
+      ]
+    },
+    {
+      "id": "creations",
+      "voix": "Il crée des *prototypes* web, bureau ou mobile, et aussi des présentations.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Ce qu'il crée",
+      "items": [
+        {
+          "texte": "Prototypes web, bureau, mobile",
+          "icone": "Puzzle",
+          "etat": "ok",
+          "sur_mot": "prototypes"
+        },
+        {
+          "texte": "Présentations",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "présentations"
+        }
+      ]
+    },
+    {
+      "id": "branche",
+      "voix": "Il se branche à *Claude Code*, et il est pensé en local d'abord, avec ta propre clé.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Comment ça se branche",
+      "etapes": [
+        {
+          "titre": "Claude Code",
+          "detail": "Pris en charge",
+          "icone": "Terminal",
+          "sur_mot": "Claude"
+        },
+        {
+          "titre": "Local d'abord",
+          "detail": "Ta propre clé",
+          "icone": "ShieldCheck",
+          "sur_mot": "local"
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée à tester : proposer une première maquette à un petit commerce. Mais *relis* tout, imbécile ! Aucun revenu n'est promis.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Idée à tester",
+      "items": [
+        {
+          "texte": "Première maquette : l'outil",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "maquette"
+        },
+        {
+          "texte": "Relecture et choix : toi",
+          "icone": "Search",
+          "etat": "ok",
+          "sur_mot": "relis"
+        },
+        {
+          "texte": "Aucun revenu garanti",
+          "icone": "Euro",
+          "etat": "non",
+          "sur_mot": "revenu"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Depuis le dépôt, voilà les *commandes* indiquées dans le README.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Installation",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "git clone https://github.com/nexu-io/open-design.git"
+        },
+        {
+          "type": "cmd",
+          "texte": "cd open-design"
+        },
+        {
+          "type": "cmd",
+          "texte": "corepack enable && pnpm install",
+          "sur_mot": "commandes"
+        },
+        {
+          "type": "cmd",
+          "texte": "pnpm tools-dev run web"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : quel commerce de ta ville aurait besoin d'une maquette ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une idée Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée à tester : des maquettes avec Open Design",
+    "description_youtube": "Open Design est, d'après son README, un espace de travail de design collaboratif avec agents IA, sous licence Apache-2.0. Il permet de créer des prototypes web, bureau et mobile ainsi que des présentations, il prend en charge Claude Code et se présente comme local d'abord avec ta propre clé. Idée à tester, sans aucun revenu promis : proposer une première maquette à un petit commerce, puis tout relire toi-même. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "Open Design crée des prototypes et des présentations et se branche à Claude Code. Idée à tester (aucun revenu promis) : une première maquette pour un petit commerce. Quel commerce de ta ville en aurait besoin ?",
+    "hashtags": [
+      "#opendesign",
+      "#claudecode",
+      "#maquette"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "open design",
+      "maquette",
+      "idée business",
+      "agent ia"
+    ],
+    "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-29T13:21:16.540Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-11-29T13:31:22.972Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-11-29T13:31:26.402Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-29T13:31:44.061Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API 110131 >= 110000, 'plus de 110 000' exact"
+    },
+    {
+      "date": "2026-11-29T13:31:44.504Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Licence Apache-2.0 confirmee par API"
+    },
+    {
+      "date": "2026-11-29T13:31:45.002Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Titre du README, formule 'se presente comme' correcte"
+    },
+    {
+      "date": "2026-11-29T13:31:45.433Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README: Prototypes web, desktop, mobile"
+    },
+    {
+      "date": "2026-11-29T13:31:45.905Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README: Decks (magazine decks, pitches) = presentations"
+    },
+    {
+      "date": "2026-11-29T13:31:46.375Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Tableau: Claude Code Supported, od mcp install claude"
+    },
+    {
+      "date": "2026-11-29T13:31:46.969Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Phrase presente ligne 254 du README; BYOK = ta propre cle"
+    },
+    {
+      "date": "2026-11-29T13:31:48.172Z",
+      "etape": "verificateur",
+      "message": "a8 KO : Le README place 'cd open-design' entre git clone et corepack enable. La scene terminal l'omet, donc la sequence n'est pas executable telle quelle. Ajouter la ligne 'cd open-design' (citation README l.337) et dire 'quelques commandes' sans promettre que ca suffit (prerequis non cites)."
+    },
+    {
+      "date": "2026-11-29T13:32:16.276Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-29T13:32:24.023Z",
+      "etape": "verificateur",
+      "message": "a8 OK : README 'Run from source' l.336-339 : git clone, cd open-design, corepack enable && pnpm install, pnpm tools-dev run web. Ordre et commandes identiques a la scene. Voix 'commandes indiquees dans le README' correcte. Prerequis (Node ~24, pnpm 10.33.x) non mentionnes mais plus de promesse de suffisance."
+    },
+    {
+      "date": "2026-11-29T13:33:09.782Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 35.0 s"
+    },
+    {
+      "date": "2026-11-29T13:39:56.152Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (35.9 s) en 401 s"
+    },
+    {
+      "date": "2026-11-29T13:46:22.414Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

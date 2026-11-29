@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-29T13:32:12.992Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nexu-io/open-design",
+      "http": 200,
+      "url_finale": "https://github.com/nexu-io/open-design",
+      "via": "raw:README (main)",
+      "octets": 54827,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/nexu-io/open-design/refs/heads/main/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/nexu-io/open-design/refs/heads/main/README.md",
+      "via": "http",
+      "octets": 54560,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 110131,
+      "statut": "verifiee"
+    },
+    {
+      "id": "a2",
+      "citation": "api_ok",
+      "valeur_api": "Apache-2.0",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a8",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "nexu-io/open-design",
+      "faits": {
+        "etoiles": 110131,
+        "licence": "Apache-2.0",
+        "pousse_le": "2026-11-29T10:04:18Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

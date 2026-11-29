@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "id": "2026-12-02-1-rtk-tokens-commandes",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-02T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "rtk : un proxy en ligne de commande qui résume la sortie des commandes lues par l'agent pour consommer moins de tokens",
+  "angle": "Outil open source très suivi : quand l'agent lance git status, rtk lance rtk git status et l'agent lit un résumé. Limite honnête du README : moins de sortie ne veut pas dire moins de coût d'autant. Pas présenté comme une nouveauté.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que ton agent gaspille moins de tokens, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/rtk-ai/rtk",
+      "titre": "GitHub — rtk-ai/rtk",
+      "type": "github",
+      "consultee_le": "2026-11-29T13:25:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/README.md",
+      "titre": "README de rtk",
+      "type": "github",
+      "consultee_le": "2026-11-29T13:25:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 88 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:rtk-ai/rtk:etoiles>=88000",
+      "statut": "verifiee",
+      "note": "API 88176 >= 88000, 'plus de 88 000' exact"
+    },
+    {
+      "id": "a2",
+      "texte": "rtk est un proxy en ligne de commande",
+      "source": "s1",
+      "citation": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands.",
+      "statut": "verifiee",
+      "note": "'CLI proxy' dans s1, traduction fidele"
+    },
+    {
+      "id": "a3",
+      "texte": "Quand l'agent lance git status, rtk lance rtk git status",
+      "source": "s2",
+      "citation": "when it runs `git status`, RTK runs `rtk git status`",
+      "statut": "verifiee",
+      "note": "s2 ligne 98 : when it runs git status, RTK runs rtk git status"
+    },
+    {
+      "id": "a4",
+      "texte": "Le dépôt indique 60 à 90 % de tokens en moins sur les commandes courantes",
+      "source": "s1",
+      "citation": "reduces LLM token consumption by 60-90% on common dev commands",
+      "statut": "verifiee",
+      "note": "Description du depot : 60-90% token consumption on common dev commands. Le 'max 90' de la scene chiffre est coherent (README : up to 90%) ; formuler 'selon le depot'"
+    },
+    {
+      "id": "a5",
+      "texte": "Le README précise que moins de sortie de commande ne veut pas dire un coût réduit d'autant",
+      "source": "s2",
+      "citation": "a 90% cut in command output is not a 90% cut in cost.",
+      "statut": "verifiee",
+      "note": "README : a 90% cut in command output is not a 90% cut in cost"
+    },
+    {
+      "id": "a6",
+      "texte": "On installe rtk avec brew install rtk",
+      "source": "s2",
+      "citation": "brew install rtk",
+      "statut": "verifiee",
+      "note": "brew install rtk present (macOS et Linux avec Homebrew)"
+    },
+    {
+      "id": "a7",
+      "texte": "On l'initialise pour Claude Code avec rtk init -g",
+      "source": "s2",
+      "citation": "rtk init -g                      # Claude Code; every other agent: see \"Works in your agent\"",
+      "statut": "verifiee",
+      "note": "rtk init -g indique pour Claude Code (hook)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que ton agent gaspille moins de tokens, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Outil pour agents IA"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *rtk* : un proxy en ligne de commande, plus de 88 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "rtk-ai/rtk",
+      "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands.",
+      "etoiles": 88176,
+      "points": [
+        "Proxy en ligne de commande",
+        "Pour les commandes de dev courantes"
+      ]
+    },
+    {
+      "id": "principe",
+      "voix": "Le principe : quand l'agent lance git status, rtk lance *rtk git status* à la place.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Sans rtk",
+        "points": [
+          "git status"
+        ]
+      },
+      "droite": {
+        "nom": "Avec rtk",
+        "points": [
+          "rtk git status"
+        ]
+      }
+    },
+    {
+      "id": "chiffre",
+      "voix": "Le dépôt indique *60 à 90 %* de tokens en moins sur les commandes courantes.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 90,
+      "decimales": 0,
+      "suffixe": " %",
+      "legende": "de tokens en moins au mieux (60 à 90 %), selon le dépôt"
+    },
+    {
+      "id": "limite",
+      "voix": "Mais attention, mon reuf : moins de sortie, ce n'est pas moins de *coût* d'autant. C'est écrit dans le README !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Moins de sortie de commande",
+          "icone": "Terminal",
+          "etat": "ok",
+          "sur_mot": "sortie"
+        },
+        {
+          "texte": "Pas forcément moins de coût d'autant",
+          "icone": "Euro",
+          "etat": "non",
+          "sur_mot": "coût"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Une *installation*, puis une initialisation pour Claude Code.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Installation",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "brew install rtk",
+          "sur_mot": "installation"
+        },
+        {
+          "type": "cmd",
+          "texte": "rtk init -g",
+          "sur_mot": "initialisation"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : quelle commande te coûte le plus de tokens ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "rtk : ton agent lit moins de sortie de commande",
+    "description_youtube": "rtk est un proxy en ligne de commande. D'après son README, quand l'agent lance git status, rtk lance rtk git status. Le dépôt indique 60 à 90 % de tokens en moins sur les commandes courantes ; le README précise qu'une baisse de 90 % de la sortie n'est pas une baisse de 90 % du coût. Installation : brew install rtk, puis rtk init -g pour Claude Code. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "rtk réduit les tokens des commandes que lance ton agent : le dépôt indique 60 à 90 % de tokens en moins. Quelle commande te coûte le plus de tokens ?",
+    "hashtags": [
+      "#rtk",
+      "#claudecode",
+      "#tokens"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "rtk",
+      "tokens",
+      "agent ia",
+      "ligne de commande"
+    ],
+    "commentaire_epingle": "Quelle commande te coûte le plus de tokens ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-29T13:21:16.540Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-11-29T13:22:13.117Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-29T13:22:24.253Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-11-29T13:22:42.611Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API 88176 >= 88000, 'plus de 88 000' exact"
+    },
+    {
+      "date": "2026-11-29T13:22:43.245Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 'CLI proxy' dans s1, traduction fidele"
+    },
+    {
+      "date": "2026-11-29T13:22:43.874Z",
+      "etape": "verificateur",
+      "message": "a3 OK : s2 ligne 98 : when it runs git status, RTK runs rtk git status"
+    },
+    {
+      "date": "2026-11-29T13:22:44.910Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Description du depot : 60-90% token consumption on common dev commands. Le 'max 90' de la scene chiffre est coherent (README : up to 90%) ; formuler 'selon le depot'"
+    },
+    {
+      "date": "2026-11-29T13:22:45.512Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README : a 90% cut in command output is not a 90% cut in cost"
+    },
+    {
+      "date": "2026-11-29T13:22:46.140Z",
+      "etape": "verificateur",
+      "message": "a6 OK : brew install rtk present (macOS et Linux avec Homebrew)"
+    },
+    {
+      "date": "2026-11-29T13:22:46.715Z",
+      "etape": "verificateur",
+      "message": "a7 OK : rtk init -g indique pour Claude Code (hook)"
+    },
+    {
+      "date": "2026-11-29T13:23:17.120Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-29T13:23:37.715Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 35.9 s"
+    },
+    {
+      "date": "2026-11-29T13:30:50.672Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (36.8 s) en 414 s"
+    },
+    {
+      "date": "2026-11-29T13:31:04.294Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

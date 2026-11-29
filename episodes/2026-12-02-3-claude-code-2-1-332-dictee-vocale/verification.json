@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-29T13:32:30.397Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "http": 200,
+      "url_finale": "https://code.claude.com/docs/en/changelog",
+      "via": "http",
+      "octets": 1418501,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

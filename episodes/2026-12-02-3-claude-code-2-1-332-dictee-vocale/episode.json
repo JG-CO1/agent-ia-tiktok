@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-02T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.332 : la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes au lieu de 2",
+  "angle": "Entrées du changelog de Claude Code 2.1.332 (25/11/2026), distinctes de celles déjà traitées (skills MCP, repli du modèle par défaut). Limite : la dictée s'arrête quand on envoie ou modifie le prompt, et dit pourquoi. Aucun mot qui suppose le jour de production.",
+  "accroche": "ARRÊTE DE SCROLLER !!! T'as failli louper un changement de la dictée vocale de Claude Code ! REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "titre": "Claude Code — changelog officiel",
+      "type": "officielle",
+      "date_publication": "2026-11-25",
+      "consultee_le": "2026-11-29T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le changelog date la version 2.1.332 de Claude Code du 25 novembre 2026",
+      "source": "s1",
+      "citation": "November 25, 2026",
+      "statut": "verifiee",
+      "note": "Ligne source: '2.1.332 November 25, 2026'. Date < 21 jours."
+    },
+    {
+      "id": "a2",
+      "texte": "Dans la 2.1.332, la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes, contre 2 avant, puis laisse le texte non envoyé ; le tap suivant le complète",
+      "source": "s1",
+      "citation": "Changed tap-mode voice dictation to keep the microphone on until 60 seconds without new words or 10 minutes, up from 15 seconds and 2 minutes, then keep the text unsent; the next tap adds to it",
+      "statut": "verifiee",
+      "note": "Source: 'until 60 seconds without new words or 10 minutes, up from 15 seconds and 2 minutes, then keep the text unsent; the next tap adds to it'. 10 min contre 2 = plafond (jusqu'à), texte non envoyé, tap suivant complète: OK. Réserve: le micro s'éteint aussi après 60 s sans nouveau mot (15 s avant); ne jamais dire 'toujours allumé 10 minutes'."
+    },
+    {
+      "id": "a3",
+      "texte": "La dictée en mode tap s'arrête quand on envoie le prompt, et s'arrête en disant pourquoi quand on le modifie",
+      "source": "s1",
+      "citation": "Changed tap-mode voice dictation to stop when you send the prompt, and to stop and say why when you edit it, a panel covers it, or the connection or a separate recorder program is lost",
+      "statut": "verifiee",
+      "note": "Affirmation exacte: arrêt à l'envoi; arrêt avec raison à la modification. Mais la narration de la scène 'limite' doit être corrigée (voir rapport): 'Et elle te dit pourquoi' semble aussi valoir pour l'envoi."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! T'as failli louper un changement de la dictée vocale de Claude Code ! REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Actu Claude Code"
+    },
+    {
+      "id": "version",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code *2.1.332*, datée du 25 novembre dans le changelog.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Claude Code 2.1.332",
+      "icone": "Mic"
+    },
+    {
+      "id": "duree",
+      "voix": "En mode tap, la dictée garde le micro allumé jusqu'à *dix minutes*, contre deux avant.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Avant",
+        "points": [
+          "2 minutes"
+        ]
+      },
+      "droite": {
+        "nom": "Maintenant",
+        "points": [
+          "10 minutes"
+        ]
+      }
+    },
+    {
+      "id": "suite",
+      "voix": "Ensuite, le texte reste *non envoyé*, et le tap suivant le complète.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Après la dictée",
+      "etapes": [
+        {
+          "titre": "Texte non envoyé",
+          "detail": "Il reste en attente",
+          "icone": "FileText",
+          "sur_mot": "envoyé"
+        },
+        {
+          "titre": "Tap suivant",
+          "detail": "Il complète le texte",
+          "icone": "Mic",
+          "sur_mot": "complète"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention : la dictée s'arrête quand tu envoies ton prompt. Et si tu le *modifies*, elle s'arrête et te dit pourquoi, imbécile !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Arrêt quand tu envoies le prompt",
+          "icone": "Terminal",
+          "etat": "ok",
+          "sur_mot": "envoies"
+        },
+        {
+          "texte": "Arrêt, avec la raison, si tu le modifies",
+          "icone": "Wrench",
+          "etat": "ok",
+          "sur_mot": "modifies"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu dictes tes prompts à Claude Code ? Abonne-toi, et à demain !",
+      "fantome": {
+        "colere": "calme"
+      },
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une actu Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code : dictée vocale jusqu'à 10 minutes",
+    "description_youtube": "Dans Claude Code 2.1.332, datée du 25 novembre 2026 dans le changelog officiel, la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes, contre 2 minutes avant, puis laisse le texte non envoyé ; le tap suivant le complète. Elle s'arrête quand tu envoies le prompt, et s'arrête en disant pourquoi quand tu le modifies. Source : le changelog officiel de Claude Code.",
+    "description_tiktok": "Claude Code 2.1.332 : la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes, contre 2 avant. Tu dictes tes prompts à Claude Code ?",
+    "hashtags": [
+      "#claudecode",
+      "#dictee",
+      "#changelog"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "dictée vocale",
+      "changelog",
+      "2.1.332",
+      "agent ia"
+    ],
+    "commentaire_epingle": "Tu dictes tes prompts à Claude Code ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-29T13:21:16.540Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-11-29T13:31:57.607Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-11-29T13:31:58.762Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-29T13:32:14.685Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Ligne source: '2.1.332 November 25, 2026'. Date < 21 jours."
+    },
+    {
+      "date": "2026-11-29T13:32:16.039Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Source: 'until 60 seconds without new words or 10 minutes, up from 15 seconds and 2 minutes, then keep the text unsent; the next tap adds to it'. 10 min contre 2 = plafond (jusqu'à), texte non envoyé, tap suivant complète: OK. Réserve: le micro s'éteint aussi après 60 s sans nouveau mot (15 s avant); ne jamais dire 'toujours allumé 10 minutes'."
+    },
+    {
+      "date": "2026-11-29T13:32:16.986Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Affirmation exacte: arrêt à l'envoi; arrêt avec raison à la modification. Mais la narration de la scène 'limite' doit être corrigée (voir rapport): 'Et elle te dit pourquoi' semble aussi valoir pour l'envoi."
+    },
+    {
+      "date": "2026-11-29T13:32:31.190Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-29T13:32:48.586Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 29.9 s"
+    },
+    {
+      "date": "2026-11-29T13:46:02.689Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (30.8 s) en 359 s"
+    },
+    {
+      "date": "2026-11-29T13:46:26.956Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
