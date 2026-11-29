@@ -250,7 +250,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "voix",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -317,6 +317,16 @@
       "date": "2026-11-28T13:52:27.260Z",
       "etape": "voix",
       "message": "elevenlabs eleven_v4 — 37.3 s"
+    },
+    {
+      "date": "2026-11-29T11:05:06.651Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (38.2 s) en 414 s"
+    },
+    {
+      "date": "2026-11-29T11:05:31.078Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }
