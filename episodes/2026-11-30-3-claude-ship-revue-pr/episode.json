@@ -213,7 +213,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "programme",
+  "statut": "rejete",
   "diffusion": {
     "revue": {
       "issue": 45,
@@ -308,6 +308,11 @@
       "date": "2026-11-29T10:34:18.000Z",
       "etape": "publication",
       "message": "Ancien style de montage : exclu de TikTok et d'Instagram (remplacé par la version au style Ecto)."
+    },
+    {
+      "date": "2026-11-29T11:34:46.000Z",
+      "etape": "rejet",
+      "message": "Remplacée par la version au style Ecto 2026-11-30-3-claude-ship-ecto (programmée sur YouTube, confirmée)."
     }
   ],
   "exclure_plateformes": [
