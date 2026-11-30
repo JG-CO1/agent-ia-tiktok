@@ -10,33 +10,6 @@
       "legende": "lot-map : une carte vivante pour voir ce que fait Claude Code en direct, en local. Tu l'essaies ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
     },
     {
-      "id": "2026-11-29-3-caveman-ecto",
-      "titre": "Claude Code : un skill pour que l'agent parle moins",
-      "format": "decouverte",
-      "heure_tiktok": "2026-11-29T17:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "caveman : un skill pour que ton agent Claude Code dise moins. Le dépôt propose aussi un proxy local, à part. Tu préfères des réponses courtes ou détaillées ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #caveman #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-30-1-loop-30-jours",
-      "titre": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours",
-      "format": "actu",
-      "heure_tiktok": "2026-11-30T07:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7 (tant que la session tourne). Tu automatiserais quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-30-2-archify-ecto",
-      "titre": "Mettre un projet en schéma interactif : une idée à tester",
-      "format": "business",
-      "heure_tiktok": "2026-11-30T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Archify transforme une idée ou un plan en schéma interactif, avec ton agent (dont Claude Code). Idée à tester pour un petit client, sans rien promettre. Quel process tu mettrais en schéma ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #archify #apprendresurtiktok"
-    },
-    {
       "id": "2026-11-30-3-claude-ship-ecto",
       "titre": "Claude Ship : Claude relit, corrige, peut approuver des PR",
       "format": "actu",
@@ -90,6 +63,39 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
+      "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
+      "titre": "Claude Code : dictée vocale jusqu'à 10 minutes",
+      "format": "actu",
+      "heure_tiktok": "2026-12-02T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Code 2.1.332 : la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes, contre 2 avant. Tu dictes tes prompts à Claude Code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Tu dictes tes prompts à Claude Code ?"
+    },
+    {
+      "id": "2026-11-30-2-archify-ecto",
+      "titre": "Mettre un projet en schéma interactif : une idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-11-30T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Archify transforme une idée ou un plan en schéma interactif, avec ton agent (dont Claude Code). Idée à tester pour un petit client, sans rien promettre. Quel process tu mettrais en schéma ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #archify #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-30-1-loop-30-jours",
+      "titre": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours",
+      "format": "actu",
+      "heure_tiktok": "2026-11-30T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7 (tant que la session tourne). Tu automatiserais quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-29-3-caveman-ecto",
+      "titre": "Claude Code : un skill pour que l'agent parle moins",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-29T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "caveman : un skill pour que ton agent Claude Code dise moins. Le dépôt propose aussi un proxy local, à part. Tu préfères des réponses courtes ou détaillées ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #caveman #apprendresurtiktok"
+    },
+    {
       "id": "2026-11-29-2-obsidian-ecto",
       "titre": "Idée de service : mettre en ordre des notes Obsidian avec Claude",
       "format": "business",
@@ -104,15 +110,6 @@
       "heure_tiktok": "2026-11-29T07:15:00.000Z",
       "etat": "publiee",
       "legende": "Graphify transforme ton code en graphe que tu interroges depuis Claude Code. Sur quel projet tu l'essaierais ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #graphify #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-28-3-opengame-ecto",
-      "titre": "OpenGame : remixer un jeu avec Claude Code",
-      "format": "decouverte",
-      "heure_tiktok": "2026-11-28T17:15:00.000Z",
-      "etat": "publiee",
-      "legende": "OpenGame : un dépôt open source (Apache-2.0) avec 25 jeux à remixer, branchable à Claude Code. La publication guidée sur les plateformes n'est pas encore là. Quel jeu tu remixerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #opengame #apprendresurtiktok",
-      "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
     }
   ]
 }
