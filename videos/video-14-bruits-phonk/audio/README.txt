@@ -1,0 +1,3 @@
+Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/pas, bruitsphonk/808-teaser, bruitsphonk/bip-cowbell, bruitsphonk/bip-fusion, bruitsphonk/bip-moniteur, bruitsphonk/chute, bruitsphonk/claque-kick, bruitsphonk/coeur-monte, bruitsphonk/cowbell-teaser, bruitsphonk/drift, bruitsphonk/explosion, bruitsphonk/groove-140, bruitsphonk/groove-70-b, bruitsphonk/groove-70-sourd, bruitsphonk/kick-massif, bruitsphonk/klaxon-cow, bruitsphonk/montee, bruitsphonk/pas-808, bruitsphonk/porte-ouvre, bruitsphonk/rampe, bruitsphonk/rue-nuit, bruitsphonk/salle, bruitsphonk/toux, conte/goutte
