@@ -131,18 +131,18 @@ export const PLANS: PlanGen[] = [
   }),
 
   // ======================= SCÈNE 3 — « Un matin, j'ai entendu un cowbell qui revenait toujours au même rythme : bip, bip, bip. Il n'y avait personne. C'était le battement de la ville. »
-  P("s03p1", t("rue néon au petit matin, silencieuse, façades éteintes", "Kaï qui marche seul, les voisins qui s'éloignent en silence", "il marche, intrigué, la tête qui se tourne", "travelling arrière-épaule qui l'accompagne", "violet très sombre, quelques néons", "brume, vignette", "musique coupée, silence de rue"), 2, 0, (c) => {
+  P("s03p1", t("rue néon au petit matin, silencieuse, façades éteintes", "Kaï qui marche seul, les voisins qui s'éloignent en silence", "il marche, intrigué, la tête qui se tourne", "plan moyen depuis le trottoir, léger travelling qui l'accompagne", "violet très sombre, quelques néons", "brume, vignette", "musique coupée, silence de rue"), 2, 0, (c) => {
     const k = lisse(c.p);
     return S(c, viser(mel3([7.4, 3.4, -0.8], [6.6, 3.6, -3.4], k), plus(pos(c, "kai"), [0, 2.1, 0]), mel(56, 52, k), 0.5, 0.45), 0.6);
   }),
   P("s03p2", t("rue néon quasi vide", "Kaï, de profil, qui s'est arrêté et incline la tête", "il tend l'oreille vers un cowbell lointain : bip... bip...", "plan moyen en orbite lente autour de son visage", "violet, flash de néon à chaque bip", "pulsations lumineuses, brume", "cowbell isolé qui revient toutes les 0,6 s"), 2, 4, (c) => {
     return S(c, orb(tete(c, "kai", 2.4), [3.6, 3.1], [2.6, 3.7], [2.6, 2.6], c.p, 40, 0.4), 0.6);
   }),
-  P("s03p3", t("rue néon éteinte, vue vers le fond : un petit rectangle blanc brille au bout de la rue", "Kaï, de dos, au premier plan à gauche", "à chaque bip la porte blanche du fond pulse et un anneau blanc file vers lui", "plan par-dessus l'épaule, très légère poussée", "blanc froid au fond, façades sombres", "anneaux blancs au sol, façades qui pulsent au bip", "bip, bip, bip du cowbell"), 2, 13, (c) => {
+  P("s03p3", t("rue néon éteinte, vue vers le fond : un petit rectangle blanc brille au bout de la rue", "Kaï, de dos et de trois quarts, au premier plan à droite", "à chaque bip la porte blanche du fond pulse et un anneau blanc file vers lui", "plan par-dessus l'épaule, très légère poussée", "blanc froid au fond, façades sombres", "anneaux blancs au sol, façades qui pulsent au bip", "bip, bip, bip du cowbell"), 2, 13, (c) => {
     const k = lisse(c.p);
     return S(c, viser(rel(c, "kai", [mel(1.3, 1.0, k), mel(3.3, 3.1, k), mel(-4.2, -3.6, k)]), [0, 3.4, Z_FOND], mel(54, 48, k), 0.5, 0.46), 0.55);
   }),
-  P("s03p4", t("rue néon, très gros plan sur l'oreille de Kaï", "Kaï, de profil, la main contre l'oreille, écouteurs éteints autour du cou", "il écoute le bip : personne autour de lui", "gros plan de profil, poussée lente", "cyan résiduel sur la joue, rue vide derrière", "vignette, flou de décor", "bip du cowbell"), 2, 15, (c) => {
+  P("s03p4", t("rue néon, très gros plan sur l'oreille de Kaï", "Kaï, de profil, la main contre l'oreille, écouteurs éteints autour du cou", "il écoute le bip : personne autour de lui", "gros plan de trois quarts de face, poussée lente", "cyan résiduel sur la joue, rue vide derrière", "vignette, flou de décor", "bip du cowbell"), 2, 15, (c) => {
     const k = lisse(c.p);
     return S(c, viser(rel(c, "kai", [mel(-1.9, -1.5, k), 2.7, mel(3.2, 2.7, k)]), rel(c, "kai", [-0.1, 2.5, 0.05]), mel(40, 34, k), 0.5, 0.4), 0.6);
   }),
@@ -160,11 +160,11 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return S(c, viser(rel(c, "kai", [mel(-1.5, -0.8, k), mel(3.4, 3.1, k), -6.4]), rel(c, "kai", [0, 2.2, 5.0]), 56, 0.5, 0.45), 0.55);
   }),
-  P("s04p2", t("rue néon, mur du fond percé d'une porte blanche lumineuse", "Kaï, de dos, qui marche vers la porte", "la porte blanche brille au bout de la rue comme un écran allumé", "plan large en plongée légère par-dessus Kaï", "blanc éblouissant au fond, rues sombres", "halo blanc, brume", "bips, pas"), 3, 6, (c) => {
+  P("s04p2", t("rue néon, mur du fond percé d'une porte blanche lumineuse", "Kaï, de dos, qui marche vers la porte", "la porte blanche brille au bout de la rue comme un écran allumé", "plan large en plongée au-dessus de Kaï, la caméra descend lentement", "blanc éblouissant au fond, rues sombres", "halo blanc, brume", "bips, pas"), 3, 6, (c) => {
     const k = lisse(c.p);
     return S(c, viser(plus(pos(c, "kai"), [mel(4.2, 2.6, k), mel(8.0, 6.0, k), mel(6.4, 5.2, k)]), [0, 3.4, Z_FOND], mel(58, 52, k), 0.5, 0.44), 0.55);
   }),
-  P("s04p3", t("trottoir de la rue néon, pavés de néon qui s'éteignent", "les baskets de Kaï, à ras du sol", "à chaque pas les lumières derrière lui s'éteignent d'un cran", "plan très bas qui suit ses pas", "lumières qui meurent derrière, blanc devant", "extinction progressive des égaliseurs", "pas, volume de la musique qui baisse"), 3, 8, (c) => {
+  P("s04p3", t("trottoir de la rue néon, pavés de néon qui s'éteignent", "les baskets de Kaï, à ras du sol", "à chaque pas les lumières derrière lui s'éteignent d'un cran", "plan bas de profil qui suit ses pas, grand angle", "lumières qui meurent derrière, blanc devant", "extinction progressive des égaliseurs", "pas, volume de la musique qui baisse"), 3, 8, (c) => {
     return S(c, viser(rel(c, "kai", [-4.2, 1.1, 0.4]), rel(c, "kai", [0, 1.4, 0.7]), 62, 0.5, 0.46), 0.6);
   }),
   P("s04p4", t("rue néon qui s'éteint derrière lui", "Kaï, de face, le regard inquiet", "il se retourne : les façades s'éteignent par blocs, de plus en plus près", "plan moyen de face, il avance vers nous", "violet, façades qui s'éteignent", "extinction des colonnes, vignette", "volume qui baisse, pas"), 3, 12, (c) => {
@@ -181,7 +181,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return S(c, viser(mel3([2.2, 2.2, -21.5], [1.4, 2.4, -23.0], k), [0, 3.1, Z_FOND - 0.5], mel(56, 50, k), 0.5, 0.44), 0.3);
   }),
-  P("s05p2", t("chambre d'hôpital blanche, lit au fond, moniteur, porte ouverte", "Kaï qui entre par la porte, le patient dans le lit", "il pénètre dans la chambre, silence blanc", "plan large au-dessus du lit, travelling avant lent", "lumière blanche froide des plafonniers", "brume claire, vignette légère", "silence net, goutte-à-goutte, bip du moniteur"), 4, 3, (c) => {
+  P("s05p2", t("chambre d'hôpital blanche, lit au fond, moniteur, porte ouverte", "Kaï qui entre par la porte, le patient dans le lit", "il pénètre dans la chambre, silence blanc", "depuis la tête du lit : le matelas au premier plan, Kaï qui entre au fond, travelling avant lent", "lumière blanche froide des plafonniers", "brume claire, vignette légère", "silence net, goutte-à-goutte, bip du moniteur"), 4, 3, (c) => {
     const k = lisse(c.p);
     return CH(c, viser(mel3(cr(0.35, 3.7, -6.35), cr(0.45, 3.5, -5.2), k), mel3(cr(1.6, 1.7, 5.9), cr(1.9, 1.7, 4.2), k), mel(60, 56, k), 0.5, 0.46), 0.25);
   }),
@@ -235,6 +235,6 @@ export const PLANS: PlanGen[] = [
   P("s06p8", t("lit d'hôpital, le moniteur vert à l'arrière-plan", "le patient (visage de Kaï), sa main sur le drap", "dernière image : la main du patient bouge, la ligne verte bat fort", "plan bas par-dessus la main, légère poussée puis fondu au noir", "blanc froid, vert du moniteur", "fondu au noir sur la dernière parole", "bips réguliers, silence final"), 5, 29, (c) => {
     const d = D(c);
     const k = lisse(c.p);
-    return CH(c, viser(mel3(cr(-0.4, 3.7, -1.7), cr(-0.2, 3.4, -2.4), k), mel3(cr(0.5, 2.2, -4.7), cr(0.4, 2.3, -5.0), k), mel(46, 40, k), 0.5, 0.42), 0.4, { extra: { fx: { vignette: 0.4, noir: NOIR(c, d), flash: ["#FFFFFF", 0] as [string, number] } } });
+    return CH(c, viser(mel3(cr(-0.4, 3.7, -1.7), cr(-0.2, 3.4, -2.4), k), mel3(cr(0.5, 2.2, -4.7), cr(0.4, 2.3, -5.0), k), mel(50, 44, k), 0.5, 0.42), 0.4, { extra: { fx: { vignette: 0.4, noir: NOIR(c, d), flash: ["#FFFFFF", 0] as [string, number] } } });
   }),
 ];

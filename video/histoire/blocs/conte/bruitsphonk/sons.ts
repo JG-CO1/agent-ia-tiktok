@@ -25,18 +25,18 @@ export function sonsBruitsphonk(_r: RecitBlocs, m: Minutage, _p: PlanMinute<Plan
   const s: Son[] = [];
 
   // --- ambiances : grondement de la ville (coupé net à la porte blanche), ton de la chambre ensuite
-  s.push({ src: M("rue-nuit"), t: 0, volume: 0.3, duree: ev.porteOuvre, boucle: true, enveloppe: [[0, 1], [ev.vague0 - 0.4, 1], [ev.vague1, 0.35], [ev.porteOuvre - 0.15, 0.3], [ev.porteOuvre, 0]] });
-  s.push({ src: M("salle"), t: ev.porteOuvre + 0.12, volume: 0.32, duree: fin + 1.9 - ev.porteOuvre, boucle: true, enveloppe: [[0, 0], [0.5, 1], [fin + 1.0 - ev.porteOuvre, 1], [fin + 1.8 - ev.porteOuvre, 0]] });
+  s.push({ src: M("rue-nuit"), t: 0, volume: 0.22, duree: ev.porteOuvre, boucle: true, enveloppe: [[0, 1], [ev.vague0 - 0.4, 1], [ev.vague1, 0.35], [ev.porteOuvre - 0.15, 0.3], [ev.porteOuvre, 0]] });
+  s.push({ src: M("salle"), t: ev.porteOuvre + 0.12, volume: 0.25, duree: fin + 1.9 - ev.porteOuvre, boucle: true, enveloppe: [[0, 0], [0.5, 1], [fin + 1.0 - ev.porteOuvre, 1], [fin + 1.8 - ev.porteOuvre, 0]] });
   s.push(hit(M("porte-ouvre"), ev.porteOuvre - 0.05, 0.55, 1.9));
 
   // --- scène 1 : le claquement devient un kick (1re image), teaser, pas → 808, voiture, klaxon → cowbell, montée, chute du groove
-  s.push(hit(M("claque-kick"), ev.hook, 0.8, 1.1));
+  s.push(hit(M("claque-kick"), ev.hook, 0.7, 1.1));
   s.push(hit(M("808-teaser"), ev.teaser1, 0.5, 0.9));
   s.push(hit(M("cowbell-teaser"), ev.teaser2, 0.4, 0.9));
   s.push(...repete(B("pas"), ev.pas - 1.15, ev.pas + 0.1, 0.4, 0.2, 0.4));
   s.push(hit(M("pas-808"), ev.pas - 0.01, 0.6, 1.2));
   s.push(hit(M("drift"), 4.05, 0.4, 3.4));
-  s.push(hit(M("claque-kick"), ev.claque, 0.8, 1.1));
+  s.push(hit(M("claque-kick"), ev.claque, 0.7, 1.1));
   s.push(hit(M("klaxon-cow"), ev.klaxon, 0.7, 0.95));
   s.push(hit(M("montee"), ev.tg - 1.0, 0.5, 1.0));
   s.push(hit(M("chute"), ev.tg, 0.55, 2.0));
@@ -44,11 +44,11 @@ export function sonsBruitsphonk(_r: RecitBlocs, m: Minutage, _p: PlanMinute<Plan
   // --- scènes 1-2 : le groove à 140 BPM, la rampe de ralentissement, la mesure grave à 70 BPM
   const tR0 = tBeat(B_RAMP0, R.g1);
   const tR1 = tBeat(B_RAMP1, R.g1);
-  s.push({ src: M("groove-140"), t: ev.tg, volume: 0.3, duree: tR0 - ev.tg, boucle: true });
-  s.push(hit(M("rampe"), tR0, 0.3, 3.2));
-  s.push({ src: M("groove-70-b"), t: tR1, volume: 0.3, duree: ev.fin1 + 0.3 - tR1, enveloppe: [[0, 1], [ev.fin1 - tR1 - 0.05, 1], [ev.fin1 + 0.3 - tR1, 0]] });
+  s.push({ src: M("groove-140"), t: ev.tg, volume: 0.24, duree: tR0 - ev.tg, boucle: true });
+  s.push(hit(M("rampe"), tR0, 0.24, 3.2));
+  s.push({ src: M("groove-70-b"), t: tR1, volume: 0.24, duree: ev.fin1 + 0.3 - tR1, enveloppe: [[0, 1], [ev.fin1 - tR1 - 0.05, 1], [ev.fin1 + 0.3 - tR1, 0]] });
   s.push(hit(M("toux"), ev.toux - 0.1, 0.4, 1.1));
-  s.push(hit(M("kick-massif"), ev.kick - 0.02, 0.85, 2.6));
+  s.push(hit(M("kick-massif"), ev.kick - 0.02, 0.7, 2.6));
 
   // --- scène 3 : le cowbell isolé qui revient toujours au même rythme (le cœur de la ville) ; les pas de Kaï
   s.push(...repete(B("pas"), ev.part, ev.arriveEcoute, 0.4, 0.12, 0.4));
@@ -67,7 +67,7 @@ export function sonsBruitsphonk(_r: RecitBlocs, m: Minutage, _p: PlanMinute<Plan
       env.push([t + 0.05, Math.pow(1 - i / n, 1.4)], [t + 0.35, Math.pow(1 - (i + 1) / n, 1.4)]);
     }
     env.push([dur, 0]);
-    s.push({ src: M("groove-70-sourd"), t: R.tMuffled, volume: 0.34, duree: dur, boucle: true, enveloppe: env });
+    s.push({ src: M("groove-70-sourd"), t: R.tMuffled, volume: 0.28, duree: dur, boucle: true, enveloppe: env });
   }
 
   // --- scènes 5-6 : la chambre. Pas, goutte-à-goutte, bips du moniteur (le cowbell devenu bip), cœur qui repart, explosion
@@ -89,10 +89,10 @@ export function sonsBruitsphonk(_r: RecitBlocs, m: Minutage, _p: PlanMinute<Plan
     }
   }
   s.push(hit(M("coeur-monte"), ev.explose - 1.43, 0.42, 1.45));
-  s.push(hit(M("explosion"), ev.explose - 0.02, 0.85, 3.2));
+  s.push(hit(M("explosion"), ev.explose - 0.02, 0.7, 3.2));
   {
     const dur = fin + 0.7 - ev.explose;
-    s.push({ src: M("groove-140"), t: ev.explose, volume: 0.3, duree: dur, boucle: true, enveloppe: [[0, 1], [1.5, 1], [2.1, 0.5], [Math.max(2.5, dur - 1.6), 0.4], [dur, 0]] });
+    s.push({ src: M("groove-140"), t: ev.explose, volume: 0.24, duree: dur, boucle: true, enveloppe: [[0, 1], [1.5, 1], [2.1, 0.5], [Math.max(2.5, dur - 1.6), 0.4], [dur, 0]] });
   }
   return valides(s);
 }
