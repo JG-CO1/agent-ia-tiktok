@@ -62,6 +62,15 @@
       "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
     },
     {
+      "id": "2026-12-02-1-rtk-tokens-commandes",
+      "titre": "rtk : ton agent lit moins de sortie de commande",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-02T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "rtk réduit les tokens des commandes que lance ton agent : le dépôt indique 60 à 90 % de tokens en moins. Quelle commande te coûte le plus de tokens ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #rtk #apprendresurtiktok",
+      "commentaire_epingle": "Quelle commande te coûte le plus de tokens ?"
+    },
+    {
       "id": "2026-11-29-2-obsidian-ecto",
       "titre": "Idée de service : mettre en ordre des notes Obsidian avec Claude",
       "format": "business",
@@ -94,15 +103,6 @@
       "etat": "publiee",
       "legende": "Idée à tester : proposer une pré-relecture de code avec open-code-review (Apache-2.0). L'outil signale, l'humain relit. Aucun revenu garanti. Tu ferais relire ton code par un agent ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #codereview #apprendresurtiktok",
       "commentaire_epingle": "Tu ferais relire ton code par un agent avant de livrer ?"
-    },
-    {
-      "id": "2026-11-28-1-kurocat-ecto",
-      "titre": "KuroCat : un chat de bureau qui réagit à Claude Code",
-      "format": "decouverte",
-      "heure_tiktok": "2026-11-28T07:15:00.000Z",
-      "etat": "publiee",
-      "legende": "KuroCat : un chat de bureau open source (MIT) qui réagit en direct à Claude Code. Attention, un faux site imite le projet : passe par GitHub. Tu le mettrais sur ton bureau ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #kurocat #apprendresurtiktok",
-      "commentaire_epingle": "Tu le mettrais sur ton bureau, ce petit chat ?"
     }
   ]
 }
