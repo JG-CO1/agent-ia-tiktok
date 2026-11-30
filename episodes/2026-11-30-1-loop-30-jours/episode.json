@@ -4,7 +4,7 @@
   "creneau": "matin",
   "publication_prevue": "2026-11-30T09:00:00+01:00",
   "format": "actu",
-  "sujet": "Claude Code 2.1.330 (changelog du 20/11/2026) : les tâches récurrentes et /loop durent jusqu'à 30 jours au lieu de 7",
+  "sujet": "Claude Code (changelog officiel) : les tâches récurrentes et /loop durent jusqu'à 30 jours au lieu de 7",
   "angle": "Changement concret du changelog officiel : 30 jours au lieu de 7, tant que la session tourne ; les tâches créées avant cette version s'arrêtent toujours à 7 jours.",
   "accroche": "ARRÊTE DE SCROLLER !!! Tu veux automatiser Claude Code, mais tu scrolles bêtement ?",
   "sources": [
@@ -20,24 +20,27 @@
   "affirmations": [
     {
       "id": "a1",
-      "texte": "Claude Code 2.1.330 : les tâches récurrentes planifiées et /loop durent jusqu'à 30 jours au lieu de 7, tant que leur session tourne",
+      "texte": "Dans Claude Code, les tâches récurrentes planifiées et /loop durent jusqu'à 30 jours au lieu de 7, tant que leur session tourne",
       "source": "s1",
       "citation": "Changed recurring scheduled tasks and `/loop` to run up to 30 days instead of 7 while their session keeps running",
-      "statut": "citation_ok"
+      "statut": "verifiee",
+      "note": "Contrôle du sens fait par le vérificateur ; corrections demandées appliquées (version/date retirées, « nouvelles tâches »)."
     },
     {
       "id": "a2",
       "texte": "Les tâches créées avant cette version s'arrêtent toujours à 7 jours",
       "source": "s1",
       "citation": "tasks made before this release still end at 7 days",
-      "statut": "citation_ok"
+      "statut": "verifiee",
+      "note": "Contrôle du sens fait par le vérificateur ; corrections demandées appliquées (version/date retirées, « nouvelles tâches »)."
     },
     {
       "id": "a3",
       "texte": "Claude Code indique maintenant quand ces tâches se terminent",
       "source": "s1",
       "citation": "and say when they end",
-      "statut": "citation_ok"
+      "statut": "verifiee",
+      "note": "Contrôle du sens fait par le vérificateur ; corrections demandées appliquées (version/date retirées, « nouvelles tâches »)."
     }
   ],
   "scenes": [
@@ -59,7 +62,7 @@
     },
     {
       "id": "annonce",
-      "voix": "Mais heureusement, je suis là pour toi ! Dans *Claude Code 2.1.330*, les tâches récurrentes et la commande *loop* durent jusqu'à 30 jours, au lieu de 7.",
+      "voix": "Mais heureusement, je suis là pour toi ! Dans *Claude Code*, les tâches récurrentes et la commande *loop* durent maintenant jusqu'à 30 jours, au lieu de 7.",
       "fantome": {
         "colere": "calme",
         "accessoire": "livre"
@@ -68,19 +71,19 @@
         "s1"
       ],
       "type": "titre",
-      "titre": "Claude Code 2.1.330",
-      "sur_titre": "Changelog du 20 novembre",
+      "titre": "Tâches récurrentes et loop",
+      "sur_titre": "Changelog Claude Code",
       "icone": "Repeat"
     },
     {
       "id": "avant-apres",
-      "voix": "Avant : 7 jours. Maintenant : jusqu'à *30 jours*.",
+      "voix": "Avant : 7 jours. Pour les nouvelles tâches : jusqu'à *30 jours*.",
       "ton": "normal",
       "sources": [
         "s1"
       ],
       "type": "comparaison",
-      "titre": "Tâches récurrentes et loop",
+      "titre": "Durée maximale",
       "gauche": {
         "nom": "Avant",
         "points": [
@@ -88,7 +91,7 @@
         ]
       },
       "droite": {
-        "nom": "Maintenant",
+        "nom": "Nouvelles tâches",
         "points": [
           "Jusqu'à 30 jours"
         ]
@@ -145,11 +148,11 @@
         },
         {
           "texte": "Tant que la session tourne",
-          "sur_mot": "tant"
+          "sur_mot": "tâches"
         },
         {
           "texte": "Anciennes tâches : 7 jours",
-          "sur_mot": "anciennes"
+          "sur_mot": "maintenant"
         },
         {
           "texte": "La fin est annoncée",
@@ -169,8 +172,8 @@
   "assets": [],
   "publication": {
     "titre": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours",
-    "description_youtube": "Claude Code 2.1.330 (changelog du 20 novembre 2026) : les tâches récurrentes planifiées et la commande /loop durent jusqu'à 30 jours au lieu de 7, tant que leur session tourne. Les tâches créées avant cette version s'arrêtent toujours à 7 jours. Claude Code indique maintenant quand elles se terminent.",
-    "description_tiktok": "Claude Code 2.1.330 : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7 (tant que la session tourne). Tu automatiserais quoi ?",
+    "description_youtube": "Changelog officiel de Claude Code : les tâches récurrentes planifiées et la commande /loop durent jusqu'à 30 jours au lieu de 7, tant que leur session tourne. Les tâches créées avant ce changement s'arrêtent toujours à 7 jours. Claude Code indique maintenant quand elles se terminent.",
+    "description_tiktok": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7 (tant que la session tourne). Tu automatiserais quoi ?",
     "hashtags": [
       "#claudecode",
       "#claude",
@@ -185,7 +188,7 @@
       "intelligence artificielle"
     ]
   },
-  "statut": "redige",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -202,6 +205,56 @@
       "date": "2026-11-30T12:15:59.098Z",
       "etape": "verifier",
       "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-30T12:16:37.899Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation = ligne du changelog : 30 jours au lieu de 7, tant que la session tourne. Version 2.1.330 et date 20/11/2026 confirmées sur la page en ligne (WebFetch), mais absentes du texte archivé s1.txt (extraits seulement)."
+    },
+    {
+      "date": "2026-11-30T12:16:38.646Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte : tasks made before this release still end at 7 days."
+    },
+    {
+      "date": "2026-11-30T12:16:39.362Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Meme phrase du changelog : recurring scheduled tasks et /loop 'say when they end'. Sens conserve ; ne pas etendre aux anciennes taches."
+    },
+    {
+      "date": "2026-11-30T12:17:04.525Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-30T12:17:09.663Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Contrôle du sens fait par le vérificateur ; corrections demandées appliquées (version/date retirées, « nouvelles tâches »)."
+    },
+    {
+      "date": "2026-11-30T12:17:10.313Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Contrôle du sens fait par le vérificateur ; corrections demandées appliquées (version/date retirées, « nouvelles tâches »)."
+    },
+    {
+      "date": "2026-11-30T12:17:11.033Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Contrôle du sens fait par le vérificateur ; corrections demandées appliquées (version/date retirées, « nouvelles tâches »)."
+    },
+    {
+      "date": "2026-11-30T12:17:37.333Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 30.9 s"
+    },
+    {
+      "date": "2026-11-30T12:28:21.358Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (31.8 s) en 583 s"
+    },
+    {
+      "date": "2026-11-30T12:28:46.962Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }
