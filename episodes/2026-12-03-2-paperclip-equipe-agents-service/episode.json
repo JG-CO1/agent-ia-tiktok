@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "id": "2026-12-03-2-paperclip-equipe-agents-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-03T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : installer et cadrer Paperclip, une équipe d'agents IA avec budgets et validations, pour une petite structure",
+  "angle": "Idée à tester, sans revenu promis. Paperclip orchestre une équipe d'agents avec budgets et étapes de validation. Ce qui reste humain : vérifier le résultat. Prérequis dit (Node.js 24.11+). Pas présenté comme une nouveauté.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer des *business* avec des agents IA, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/paperclipai/paperclip",
+      "titre": "GitHub — paperclipai/paperclip",
+      "type": "github",
+      "consultee_le": "2026-11-30T13:30:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/paperclipai/paperclip/master/README.md",
+      "titre": "README de Paperclip",
+      "type": "github",
+      "consultee_le": "2026-11-30T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 118 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:paperclipai/paperclip:etoiles>=118000",
+      "statut": "verifiee",
+      "note": "API 118363 >= 118000"
+    },
+    {
+      "id": "a2",
+      "texte": "Paperclip est un serveur Node.js et une interface React qui orchestre une équipe d'agents IA",
+      "source": "s2",
+      "citation": "Paperclip is a Node.js server and React UI that orchestrates a team of AI agents to run a business.",
+      "statut": "verifiee",
+      "note": "README l.46 exacte"
+    },
+    {
+      "id": "a3",
+      "texte": "Il suit les dépenses déclarées, alerte à des seuils et met le travail en pause aux limites configurées",
+      "source": "s2",
+      "citation": "Track reported spend, get threshold alerts, and pause work at configured limits.",
+      "statut": "verifiee",
+      "note": "README l.138 ; dépenses déclarées (reported spend)"
+    },
+    {
+      "id": "a4",
+      "texte": "On peut approuver des embauches d'agents, et mettre le travail en pause, le réassigner ou l'arrêter",
+      "source": "s2",
+      "citation": "approve hires, and pause, reassign, or stop work when needed.",
+      "statut": "verifiee",
+      "note": "README l.152 exacte"
+    },
+    {
+      "id": "a9",
+      "texte": "Le principe : tu déclares l'intention, les agents travaillent, tu vérifies le résultat",
+      "source": "s2",
+      "citation": "Declare intent. Agents work. You verify the output.",
+      "statut": "verifiee",
+      "note": "README l.111 : Declare intent. Agents work. You verify the output."
+    },
+    {
+      "id": "a8",
+      "texte": "Des politiques d'exécution avec des étapes de relecture et de validation",
+      "source": "s2",
+      "citation": "execution policies with review/approval stages",
+      "statut": "verifiee",
+      "note": "README l.292"
+    },
+    {
+      "id": "a5",
+      "texte": "Open source, auto-hébergé, aucun compte Paperclip requis",
+      "source": "s2",
+      "citation": "Open source. Self-hosted. No Paperclip account required.",
+      "statut": "verifiee",
+      "note": "README l.351"
+    },
+    {
+      "id": "a6",
+      "texte": "On démarre avec npx paperclipai@latest onboard --yes",
+      "source": "s2",
+      "citation": "npx paperclipai@latest onboard --yes",
+      "statut": "verifiee",
+      "note": "README l.362"
+    },
+    {
+      "id": "a7",
+      "texte": "Il faut Node.js 24.11 ou plus récent",
+      "source": "s2",
+      "citation": "With Node.js 24.11 or newer installed:",
+      "statut": "verifiee",
+      "note": "README l.359"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer des *business* avec des agents IA, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée business"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! *Paperclip* orchestre une équipe d'agents IA. Plus de 118 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "paperclipai/paperclip",
+      "description": "Node.js server and React UI that orchestrates a team of AI agents",
+      "etoiles": 118363,
+      "licence": "MIT",
+      "points": [
+        "Serveur Node.js et interface React",
+        "Open source, auto-hébergé"
+      ]
+    },
+    {
+      "id": "controle",
+      "voix": "Il suit les *dépenses déclarées*, alerte à des seuils, et on peut ajouter des étapes de validation.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Garde-fous",
+      "items": [
+        {
+          "texte": "Dépenses déclarées et alertes",
+          "icone": "Euro",
+          "etat": "ok",
+          "sur_mot": "dépenses"
+        },
+        {
+          "texte": "Pause aux limites configurées",
+          "icone": "Clock",
+          "etat": "ok",
+          "sur_mot": "seuils"
+        },
+        {
+          "texte": "Étapes de validation",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "validation"
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée à *tester* : aider une petite structure à l'installer et à cadrer ses agents. Aucun revenu promis.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Idée à tester",
+      "etapes": [
+        {
+          "titre": "Installer",
+          "detail": "Auto-hébergé, sans compte",
+          "icone": "Terminal",
+          "sur_mot": "installer"
+        },
+        {
+          "titre": "Cadrer",
+          "detail": "Budgets et validations",
+          "icone": "ShieldCheck",
+          "sur_mot": "cadrer"
+        },
+        {
+          "titre": "Relire",
+          "detail": "Tu vérifies le résultat",
+          "icone": "FileText",
+          "sur_mot": "tester"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Mais attention : tu déclares l'intention, les agents travaillent, et c'est toi qui *vérifies*. Et il faut Node.js 24.11 ou plus, TDC !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Tu vérifies le résultat",
+          "icone": "Brain",
+          "etat": "ok",
+          "sur_mot": "vérifies"
+        },
+        {
+          "texte": "Node.js 24.11 ou plus récent",
+          "icone": "Terminal",
+          "etat": "ok",
+          "sur_mot": "Node.js"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Pour *démarrer*, une seule commande.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Démarrer",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "npx paperclipai@latest onboard --yes",
+          "sur_mot": "démarrer"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu confierais quelle tâche à une équipe d'agents ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une idée Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée à tester : cadrer une équipe d'agents avec Paperclip",
+    "description_youtube": "Idée de service à tester, sans revenu promis : aider une petite structure à installer et cadrer Paperclip. D'après son README, c'est un serveur Node.js et une interface React qui orchestre une équipe d'agents IA, avec suivi des dépenses déclarées, alertes de seuil et étapes de validation. Open source et auto-hébergé, Node.js 24.11 ou plus requis. Principe du README : tu déclares l'intention, les agents travaillent, tu vérifies le résultat. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "Idée à tester, sans revenu promis : cadrer une équipe d'agents IA avec Paperclip (budgets, alertes, validations). Quelle tâche tu confierais à une équipe d'agents ?",
+    "hashtags": [
+      "#paperclip",
+      "#claudecode",
+      "#agentsia"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "agents ia",
+      "paperclip",
+      "idée de service",
+      "automatisation"
+    ],
+    "commentaire_epingle": "Quelle tâche tu confierais à une équipe d'agents ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-30T13:28:03.522Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-11-30T13:28:17.464Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-30T13:29:33.845Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-30T13:29:37.998Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API 118363 >= 118000"
+    },
+    {
+      "date": "2026-11-30T13:29:38.296Z",
+      "etape": "verificateur",
+      "message": "a2 OK : README l.46 exacte"
+    },
+    {
+      "date": "2026-11-30T13:29:38.589Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README l.138 ; dépenses déclarées (reported spend)"
+    },
+    {
+      "date": "2026-11-30T13:29:38.882Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README l.152 exacte"
+    },
+    {
+      "date": "2026-11-30T13:29:39.211Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README l.351"
+    },
+    {
+      "date": "2026-11-30T13:29:39.502Z",
+      "etape": "verificateur",
+      "message": "a6 OK : README l.362"
+    },
+    {
+      "date": "2026-11-30T13:29:39.894Z",
+      "etape": "verificateur",
+      "message": "a7 OK : README l.359"
+    },
+    {
+      "date": "2026-11-30T13:29:40.271Z",
+      "etape": "verificateur",
+      "message": "a8 OK : README l.292"
+    },
+    {
+      "date": "2026-11-30T13:29:40.665Z",
+      "etape": "verificateur",
+      "message": "a9 OK : README l.111 : Declare intent. Agents work. You verify the output."
+    },
+    {
+      "date": "2026-11-30T13:30:14.063Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 37.0 s"
+    },
+    {
+      "date": "2026-11-30T13:41:16.060Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (37.9 s) en 330 s"
+    },
+    {
+      "date": "2026-11-30T13:45:51.648Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

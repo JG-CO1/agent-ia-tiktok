@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "safe-anything : un scan de sécurité en une commande, avec plugin Claude Code",
+      "angle": "npx safe-anything . ; 110 règles ; limite honnête du README (un scan propre ne prouve pas que le code est sûr). Ne pas dire « nouveau ».",
+      "sources": ["https://github.com/erkamyaman/safe-anything"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4.5, "viralite": 3.5, "explicable_60s": 4.5, "fiabilite": 4.5 },
+      "pourquoi": "Dépôt MIT actif (poussé le 30/11), plus de 900 étoiles, angle sécurité absent de l'historique."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : cadrer une équipe d'agents avec Paperclip",
+      "angle": "Idée à tester, sans revenu promis ; humain pour objectifs et validation ; prérequis Node.js 24.11+ ; coût des modèles à la charge de l'utilisateur.",
+      "sources": ["https://github.com/paperclipai/paperclip"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 3, "utilite": 3.5, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "Plus de 118 000 étoiles, MIT, poussé le 30/11 ; jamais traité dans l'historique."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.332 : deux corrections de la compaction",
+      "angle": "Entrées de bugs du changelog du 25/11 (8 jours à la sortie), distinctes de skills MCP, repli du modèle et dictée.",
+      "sources": ["https://code.claude.com/docs/en/changelog"],
+      "scores": { "interet_fr": 3, "nouveaute": 4, "utilite": 3.5, "viralite": 2.5, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude Code + changement concret ; source primaire datée. Aucune nouvelle version publiée après 2.1.332 au 30/11."
+    }
+  ],
+  "reserve": [
+    { "format": "decouverte", "titre_de_travail": "claude-mem : mémoire persistante entre sessions", "sources": ["https://github.com/thedotmack/claude-mem"], "pourquoi": "Proche de planning-with-files (01/12) : à espacer." },
+    { "format": "actu", "titre_de_travail": "Claude Code 2.1.332 : accès Cyber Verification Program dans l'en-tête", "sources": ["https://code.claude.com/docs/en/changelog"], "pourquoi": "Entrée du changelog du 25/11." }
+  ]
+}

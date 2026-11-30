@@ -15,6 +15,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 2. Reviewer de code `alibaba/open-code-review` (D, 78). 3. Audits de page de conversion avec le skill `cro` (B, 76,5).
 4. `caveman` — réduire les réponses et sorties d'outils (E, 75). 5. `graphify` — dépôt en graphe interrogeable (E, 74). 6. `archify` — schéma interactif (E, 74).
 
+- 2026-11-30 — `erkamyaman/safe-anything` (relecteur de sécurité en Rust, MIT, plus de 900 étoiles, créé le 22/11) et `paperclipai/paperclip` (orchestration d'équipes d'agents, plus de 118 000 étoiles) : traités le 03/12. Source : `fm repo` du 30/11.
+
 ## Hooks et ouvertures
 - Ouverture de la chaîne depuis le 23/11 (choix du propriétaire) : « Arrête de scroller, car maintenant, avec Claude (Code), … », sans effet sonore, avec plongée d'Ecto vers la caméra sur « scroller ». Remplace « Hop hop hop, arrête de scroller ! … ».
 - Les accroches « nom Claude + changement concret » font les meilleures actus (Fable 5.2 : 586 vues TikTok ; managed agents : 679). Signal, n = 3 (22/11).
@@ -34,6 +36,9 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 - Plusieurs boucles de rendu en même temps : elles se marchent dessus ; une seule file.
 - L'agent de production est refusé quand le crédit Claude est épuisé (25 et 26/11) : un épisode terminé doit pouvoir partir sans lui.
 - TikTok brouillon : l'API n'accepte aucune légende ; la description est à coller (page des légendes).
+
+- Business (03/12) : le contrôle du sens refuse « le coût reste à ta charge » et « un humain valide » quand le README ne les dit pas ; reprendre une phrase exacte du README (ex. « Declare intent. Agents work. You verify the output. »). Une citation coupée par un lien Markdown/HTML n'est pas « trouvée » : citer l'extrait après le lien.
+- Boucles shell (`for …`) refusées en mode automatique : lancer chaque `npm run fm -- …` séparément. Le sous-agent `verificateur` n'a pas Bash dans ce mode : l'agent de production enregistre les verdicts (`fm verdict`).
 
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).

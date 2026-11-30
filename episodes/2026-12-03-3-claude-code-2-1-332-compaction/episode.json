@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "id": "2026-12-03-3-claude-code-2-1-332-compaction",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-03T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.332 : deux corrections de la compaction (« Prompt is too long » et résumé coupé)",
+  "angle": "Entrées de bugs du changelog de Claude Code 2.1.332 (25/11/2026), distinctes des entrées déjà traitées (skills MCP, repli du modèle, dictée). Aucun mot qui suppose le jour de production.",
+  "accroche": "ARRÊTE DE SCROLLER !!! T'as failli louper deux corrections de la compaction dans Claude Code ! REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "titre": "Claude Code — changelog officiel",
+      "type": "officielle",
+      "date_publication": "2026-11-25",
+      "consultee_le": "2026-11-30T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le changelog date la version 2.1.332 de Claude Code du 25 novembre 2026",
+      "source": "s1",
+      "citation": "November 25, 2026",
+      "statut": "verifiee",
+      "note": "Ligne source: '2.1.332 November 25, 2026'. 8 jours avant le 03/12 (<21)."
+    },
+    {
+      "id": "a2",
+      "texte": "La 2.1.332 corrige des tours qui finissaient en « Prompt is too long » après des échecs répétés de compaction automatique, quand une compaction de plus aurait pu les garder en vie",
+      "source": "s1",
+      "citation": "Fixed turns ending in \"Prompt is too long\" after repeated auto-compaction failures when one more compaction at the context limit could have kept them going",
+      "statut": "verifiee",
+      "note": "Citation identique (guillemets typographiques dans la source), sous l'entrée 2.1.332, section Fixed. Sens fidèle."
+    },
+    {
+      "id": "a3",
+      "texte": "La 2.1.332 corrige une compaction qui échouait quand le résumé dépassait la limite de sortie : après trois réponses coupées, la dernière tentative demande un résumé plus court",
+      "source": "s1",
+      "citation": "Fixed compaction failing when a summary kept running past the output limit: after three cut-off replies, the last try now asks for a shorter summary",
+      "statut": "verifiee",
+      "note": "Citation identique, sous 2.1.332. Trois réponses coupées puis dernière tentative plus courte: fidèle."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! T'as failli louper deux corrections de la compaction dans Claude Code ! REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Actu Claude Code"
+    },
+    {
+      "id": "version",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code *2.1.332*, datée du 25 novembre dans le changelog.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Claude Code 2.1.332",
+      "icone": "Wrench"
+    },
+    {
+      "id": "premiere",
+      "voix": "Première correction : des tours finissaient en *Prompt is too long* après des échecs répétés de compaction automatique.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Avant",
+        "points": [
+          "Échecs répétés de compaction",
+          "« Prompt is too long »"
+        ]
+      },
+      "droite": {
+        "nom": "Corrigé en 2.1.332",
+        "points": [
+          "Une compaction de plus si besoin"
+        ]
+      }
+    },
+    {
+      "id": "seconde",
+      "voix": "Seconde correction : si un résumé dépasse la limite de sortie, après trois réponses coupées, la dernière tentative demande un résumé *plus court*.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Résumé trop long",
+      "etapes": [
+        {
+          "titre": "3 réponses coupées",
+          "detail": "Le résumé dépasse la limite",
+          "icone": "FileText",
+          "sur_mot": "trois"
+        },
+        {
+          "titre": "Dernier essai",
+          "detail": "Il demande un résumé plus court",
+          "icone": "Sparkles",
+          "sur_mot": "court"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : ça t'est déjà arrivé en pleine session ? Abonne-toi, et à demain !",
+      "fantome": {
+        "colere": "calme"
+      },
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une actu Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code 2.1.332 : la compaction corrigée",
+    "description_youtube": "Dans Claude Code 2.1.332, datée du 25 novembre 2026 dans le changelog officiel, deux corrections de la compaction : des tours qui finissaient en « Prompt is too long » après des échecs répétés de compaction automatique, et une compaction qui échouait quand le résumé dépassait la limite de sortie (après trois réponses coupées, la dernière tentative demande un résumé plus court). Source : le changelog officiel de Claude Code.",
+    "description_tiktok": "Claude Code 2.1.332 corrige deux problèmes de compaction : « Prompt is too long » après des échecs répétés, et un résumé qui dépassait la limite. Ça t'est déjà arrivé en pleine session ?",
+    "hashtags": [
+      "#claudecode",
+      "#compaction",
+      "#changelog"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "compaction",
+      "changelog",
+      "2.1.332",
+      "agent ia"
+    ],
+    "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-11-30T13:28:06.393Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-11-30T13:28:33.571Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Ligne source: '2.1.332 November 25, 2026'. 8 jours avant le 03/12 (<21)."
+    },
+    {
+      "date": "2026-11-30T13:28:34.375Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation identique (guillemets typographiques dans la source), sous l'entrée 2.1.332, section Fixed. Sens fidèle."
+    },
+    {
+      "date": "2026-11-30T13:28:34.907Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation identique, sous 2.1.332. Trois réponses coupées puis dernière tentative plus courte: fidèle."
+    },
+    {
+      "date": "2026-11-30T13:28:56.251Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 29.1 s"
+    },
+    {
+      "date": "2026-11-30T13:45:22.703Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (30.0 s) en 240 s"
+    },
+    {
+      "date": "2026-11-30T13:45:55.186Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

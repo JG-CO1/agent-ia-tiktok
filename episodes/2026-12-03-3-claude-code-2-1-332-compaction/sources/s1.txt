@@ -1,0 +1,176 @@
+# https://code.claude.com/docs/en/changelog
+# consulté le 2026-11-30T13:28:05.633Z via http
+
+[source volumineuse (1418501 caractères) : extraits autour des citations]
+
+….0.0 
+ 1.0.126 
+ 1.0.124 
+ 1.0.123 
+ 1.0.120 
+ 1.0.119 
+ 1.0.117 
+ 1.0.115 
+ 1.0.113 
+ 1.0.112 
+ 1.0.111 
+ 1.0.110 
+ 1.0.109 
+ 1.0.106 
+ 1.0.97 
+ 1.0.94 
+ 1.0.93 
+ 1.0.90 
+ 1.0.88 
+ 1.0.86 
+ 1.0.85 
+ 1.0.84 
+ 1.0.83 
+ 1.0.82 
+ 1.0.81 
+ 1.0.80 
+ 1.0.77 
+ 1.0.73 
+ 1.0.72 
+ 1.0.71 
+ 1.0.70 
+ 1.0.69 
+ 1.0.68 
+ 1.0.65 
+ 1.0.64 
+ 1.0.63 
+ 1.0.62 
+ 1.0.61 
+ 1.0.60 
+ 1.0.59 
+ 1.0.58 
+ 1.0.57 
+ 1.0.56 
+ 1.0.55 
+ 1.0.54 
+ 1.0.53 
+ 1.0.52 
+ 1.0.51 
+ 1.0.48 
+ 1.0.45 
+ 1.0.44 
+ 1.0.43 
+ 1.0.42 
+ 1.0.41 
+ 1.0.40 
+ 1.0.39 
+ 1.0.38 
+ 1.0.37 
+ 1.0.36 
+ 1.0.35 
+ 1.0.34 
+ 1.0.33 
+ 1.0.32 
+ 1.0.31 
+ 1.0.30 
+ 1.0.29 
+ 1.0.28 
+ 1.0.27 
+ 1.0.25 
+ 1.0.24 
+ 1.0.23 
+ 1.0.22 
+ 1.0.21 
+ 1.0.18 
+ 1.0.17 
+ 1.0.11 
+ 1.0.10 
+ 1.0.8 
+ 1.0.7 
+ 1.0.6 
+ 1.0.4 
+ 1.0.1 
+ 1.0.0 
+ 0.2.125 
+ 0.2.117 
+ 0.2.108 
+ 0.2.107 
+ 0.2.106 
+ 0.2.105 
+ 0.2.102 
+ 0.2.100 
+ 0.2.98 
+ 0.2.96 
+ 0.2.93 
+ 0.2.82 
+ 0.2.75 
+ 0.2.74 
+ 0.2.72 
+ 0.2.70 
+ 0.2.69 
+ 0.2.67 
+ 0.2.66 
+ 0.2.63 
+ 0.2.61 
+ 0.2.59 
+ 0.2.54 
+ 0.2.53 
+ 0.2.50 
+ 0.2.49 
+ 0.2.47 
+ 0.2.44 
+ 0.2.41 
+ 0.2.37 
+ 0.2.36 
+ 0.2.34 
+ 0.2.32 
+ 0.2.31 
+ 0.2.30 
+ 0.2.26 
+ 0.2.21 
+ Getting started
+ Claude Code changelog
+ Copy page Copy page 
+ Release notes for Claude Code, including new features, improvements, and bug fixes by version.
+ Copy page Copy page 
+ This page is generated from the CHANGELOG.md on GitHub . Longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed. 
+ Run claude --version to check your installed version. 
+ 2.1.332 November 25, 2026
+ Added 
+ Added skills from MCP servers (beta). They show as server:skill in the / menu; other skills keep their names
+ Added a PreSkillShellCommand hook event that can refuse a skill or command’s inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start
+ Added “Always deliver” to the prompt for held messages from other sessions
+ Added a footer line that stays while a flagged message has your session on a different model, until you pick one with /model 
+ Added an OpenTelemetry assistant_response event for text Claude sends through SendUserMessage or Cowork’s message tool, when response logging is on
+ Added a warning in VS Code and Desktop’s Code tab when part of a session couldn’t be saved, saying how to save it with /compact 
+ Added a notice in VS Code and Desktop’s Code tab when a resumed session’s earlier messages weren’t loaded, as the terminal already shows
+ Added your Cyber Verification Program access tier to the startup header, beside the model name when your tier applies to that model and you’re signed in with a claude.ai account
+ [VSCode] Added a notification in more cases when closing a proposed diff leaves the edit unapplied, and stopped the diff notifications on a split copy of an answered diff
+ [VSCode] Added a warning when restoring a conversation with /rewind in the side bar stops a self-paced /loop 
+ [VSCode] Added the installed version to the rows of Manage plugins
+ Changed 
+ Updated computer use on macOS to ne…
+
+… existing artifact instead of creating a second one improved code mode's tool search to show long mcp tool descriptions whole where they fit, as a cut description could lead to wrong calls linux: improved the ctrl+v message to name the package to install ( wl-clipboard or xclip ) when images can't be read from the clipboard improved recovery for long conversations behind a proxy or gateway with a request size limit, where every message and /compact failed with a 413 improved glob speed in large local folders on windows machines with 6 or more cpus: folders are walked in parallel, and a search stopped at its time limit now lists what it found improved memory use when resuming a long conversation improved memory use at startup with mcp servers that list many tools improved memory use of claude -p and sdk-hosted sessions at the start of a conversation [vscode] improved the time it takes to open the claude panel and long sessions, performance while long replies stream, and the speed of reading diagnostics in very large workspaces [vscode] improved commands and one-line output opened in a plain text tab: they now wrap show 93 bug fixes fixed claude auth login reporting login successful. when a claude.ai login could not be saved: it now exits 1 and says what to check, such as a leftover lock file or a full disk fixed read, @-mentions and compaction hanging on a named pipe that nothing writes to, such as a.env mounted by a locked secrets manager; the read now fails after 20 seconds fixed turns ending in "prompt is too long" after repeated auto-compaction failures when one more compaction at the context limit could have kept them going fixed compaction failing when a summary kept running past the output limit: after three cut-off replies, the last try now asks for a shorter summary fixed a freeze when a permission rule or hook condition with several wildcards was checked against a long command fixed freezes and runaway memory use in most cases while a hook prints output without end fixed a freeze and context overflow when a hook blocks or fails during a turn, or after /compact, with a very large log; text over about 50,000 characters is now shortened fixed the terminal freezing, and ignoring ctrl+c, while a local mcp server floods its standard output fixed a freeze when a prompt or piped input holds an @ followed by a very long unbroken string, such as minified css with an embedded font fixed a long freeze when opening a rewind point after a large tracked file was rewritten fixed sse mcp servers hanging or refusing every tool call after their event stream was cut and came back on a new endpoint or not at all, until reconnected by hand fixed remote control showing a session in the desktop app, vs code or the agent sdk as running while it waited there on a dialog or an mcp server's question fixed a usage limit being reported as reached to remote control, ide and sdk clients after it had already reset fixed claude.md and rules files being sent to the model a second time, in most cases, after a session moves into a worktree under.claude/worktrees with enterworktree or is resumed there fixed tool calls that nev…
+
+…ead to wrong calls
+ Linux: Improved the Ctrl+V message to name the package to install ( wl-clipboard or xclip ) when images can’t be read from the clipboard
+ Improved recovery for long conversations behind a proxy or gateway with a request size limit, where every message and /compact failed with a 413
+ Improved Glob speed in large local folders on Windows machines with 6 or more CPUs: folders are walked in parallel, and a search stopped at its time limit now lists what it found
+ Improved memory use when resuming a long conversation
+ Improved memory use at startup with MCP servers that list many tools
+ Improved memory use of claude -p and SDK-hosted sessions at the start of a conversation
+ [VSCode] Improved the time it takes to open the Claude panel and long sessions, performance while long replies stream, and the speed of reading diagnostics in very large workspaces
+ [VSCode] Improved commands and one-line output opened in a plain text tab: they now wrap
+ Show 93 bug fixes
+ Fixed claude auth login reporting Login successful. when a claude.ai login could not be saved: it now exits 1 and says what to check, such as a leftover lock file or a full disk
+ Fixed Read, @-mentions and compaction hanging on a named pipe that nothing writes to, such as a .env mounted by a locked secrets manager; the read now fails after 20 seconds
+ Fixed turns ending in “Prompt is too long” after repeated auto-compaction failures when one more compaction at the context limit could have kept them going
+ Fixed compaction failing when a summary kept running past the output limit: after three cut-off replies, the last try now asks for a shorter summary
+ Fixed a freeze when a permission rule or hook condition with several wildcards was checked against a long command
+ Fixed freezes and runaway memory use in most cases while a hook prints output without end
+ Fixed a freeze and context overflow when a hook blocks or fails during a turn, or after /compact , with a very large log; text over about 50,000 characters is now shortened
+ Fixed the terminal freezing, and ignoring Ctrl+C, while a local MCP server floods its standard output
+ Fixed a freeze when a prompt or piped input holds an @ followed by a very long unbroken string, such as minified CSS with an embedded font
+ Fixed a long freeze when opening a rewind point after a large tracked file was rewritten
+ Fixed SSE MCP servers hanging or refusing every tool call after their event stream was cut and came back on a new endpoint or not at all, until reconnected by hand
+ Fixed Remote Control showing a session in the desktop app, VS Code or the Agent SDK as running while it waited there on a dialog or an MCP server’s question
+ Fixed a usage limit being reported as reached to Remote Control, IDE and SDK clients after it had already reset
+ Fixed CLAUDE.md and rules files being sent to the model a second time, in most cases, after a session moves into a worktree under .claude/worktrees with EnterWorktree or is resumed there
+ Fixed tool calls that never ran being counted as done in a claude.ai chat’s summary line after you declined a permission prompt in a session that had restarted
+ …
