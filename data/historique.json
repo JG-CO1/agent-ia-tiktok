@@ -1008,6 +1008,58 @@
         "permalien": "https://www.instagram.com/reel/DgVkzXDyfQ8/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-11-30-1-loop-30-jours",
+      "date": "2026-11-30T09:00:00+01:00",
+      "titre": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours",
+      "format": "actu",
+      "creneau": "matin",
+      "sujet": "Claude Code (changelog officiel) : les tâches récurrentes et /loop durent jusqu'à 30 jours au lieu de 7",
+      "sources": [
+        "https://code.claude.com/docs/en/changelog"
+      ],
+      "youtube": {
+        "id": "_m6m8hV4MSo",
+        "url": "https://youtube.com/shorts/_m6m8hV4MSo",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713954117571692566",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "17910345903340824",
+        "permalien": "https://www.instagram.com/reel/DgXgQHqSCem/",
+        "statut": "publie"
+      }
+    },
+    {
+      "id": "2026-11-30-2-archify-ecto",
+      "date": "2026-11-30T13:00:00+01:00",
+      "titre": "Mettre un projet en schéma interactif : une idée à tester",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : transformer le plan ou le projet d'un petit client en schéma interactif avec le skill Archify",
+      "sources": [
+        "https://github.com/tt-a1i/archify"
+      ],
+      "youtube": {
+        "id": "fYWYCyPs0n0",
+        "url": "https://youtube.com/shorts/fYWYCyPs0n0",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7713954268168357910",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18125010526746695",
+        "permalien": "https://www.instagram.com/reel/DgXgbzjASzf/",
+        "statut": "publie"
+      }
     }
   ]
 }
