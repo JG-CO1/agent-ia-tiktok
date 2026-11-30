@@ -2,10 +2,11 @@
 Miniature lot 6 — VIDEO_02_PHONK « Dans cette ville, chaque bruit devient du phonk… jusqu'à la porte blanche » (récit bruits-phonk).
 100 % local : rendus 3D bruts du moteur + Pillow/numpy. Régénération (toujours sous flock, un seul rendu à la fois) :
   flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature bruits-phonk scripts/miniatures/lot6_phonk_kai.json
-  flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature bruits-phonk scripts/miniatures/lot6_phonk_lit.json
+  (idem pour patient et moni)
   python3 scripts/miniatures/lot6_phonk.py
-Bruts : kai = Kaï en très gros plan, bouche ouverte et yeux écarquillés (chambre, t = 44,9 s, fond vert incrustable) ;
-        lit  = la chambre vue de la porte (t = 37 s) : le double couché dans le lit, le moniteur cardiaque.
+Bruts (cams : scripts/miniatures/lot6_phonk_<nom>.json, à rendre avec la commande ci-dessus en remplaçant <nom>) :
+        kai     = Kaï en très gros plan, bouche ouverte et yeux écarquillés (chambre, t = 44,9 s, fond vert incrustable) ;
+        patient = le double couché dans le lit, vu du pied (t = 37 s) ; moni = le moniteur cardiaque complet (t = 37 s).
 Sortie : videos/lot6/VIDEO_02_PHONK/miniature.jpg (1080×1920).
 """
 import math
@@ -173,8 +174,8 @@ patch = nuit_de(patch_src, g=1.45, tint=(0.52, 0.80, 1.0), expo=0.95).resize((ww
 # lumière : le visage est le point le plus clair, le reste plonge dans l'ombre
 px, py = np.meshgrid(np.arange(ww, dtype=np.float32), np.arange(wh - 275, dtype=np.float32))
 fcx, fcy = (541 - PX0) * SP, (700 - PY0) * SP
-dist = np.hypot((px - fcx) / 300, (py - fcy) / 330)
-lum = 0.38 + 0.9 * np.exp(-dist ** 2 * 1.6)
+dist = np.hypot((px - fcx) / 280, (py - fcy) / 300)
+lum = 0.2 + 1.1 * np.exp(-dist ** 2 * 2.3)
 patch = Image.fromarray(np.clip(np.asarray(patch).astype(np.float32) * lum[..., None] + np.exp(-dist ** 2 * 2.0)[..., None] * np.array([6, 22, 40]), 0, 255).astype(np.uint8))
 fond = np.clip((np.arange(wh - 275, dtype=np.float32) - 8) / 100, 0, 1)[:, None] * np.ones((1, ww), np.float32)
 win.paste(patch, (0, 275), Image.fromarray((fond * 255).astype(np.uint8)))
@@ -287,7 +288,7 @@ def cowbell(im, cx, cy, ech=1.0, ang=-12):
     d.polygon(P([(-26, -50), (26, -50), (46, -58), (-6, -58)]), fill=(225, 246, 255, 255))  # dessus
     for i, col in enumerate([(205, 238, 255), (130, 205, 255), (60, 150, 245), (32, 108, 225)]):  # face avant : dégradé métallique
         x0 = -26 + i * 13
-        d.polygon(P([(x0, -50), (x0 + 13.5, -50), (x0 * 1.77 + 24, 46) if False else (-46 + (i + 1) * 23.1, 46), (-46 + i * 23, 46)]), fill=(*col, 255))
+        d.polygon(P([(x0, -50), (x0 + 13.5, -50), (-46 + (i + 1) * 23.1, 46), (-46 + i * 23, 46)]), fill=(*col, 255))
     d.line(P([(-14, -44), (-30, 40)]), fill=(255, 255, 255, 200), width=max(2, int(4 * ech)))  # reflet
     d.line(P([(-46, 46), (46, 46)]), fill=(220, 245, 255, 255), width=max(2, int(4 * ech)))  # lèvre
     out = Image.alpha_composite(im.convert("RGBA"), c.filter(ImageFilter.GaussianBlur(0.6)))
