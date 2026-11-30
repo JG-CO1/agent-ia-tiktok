@@ -457,3 +457,8 @@
 {"date":"2026-11-30T19:14:39.477Z","niveau":"ok","etape":"stats","message":"40 épisode(s) suivis"}
 {"date":"2026-11-30T19:14:39.948Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-11-30.md (40 vidéo(s))"}
 {"date":"2026-11-30T19:14:40.415Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 1 brouillon(s) à publier"}
+{"date":"2026-11-30T20:28:24.714Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-11-30T20:28:30.676Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7714063719583877142)"}
+{"date":"2026-11-30T20:30:17.063Z","niveau":"ok","etape":"publication","message":"2026-11-30-3-claude-ship-ecto : TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgYQ_nOoI5N/"}
+{"date":"2026-11-30T20:30:17.077Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-11-30T20:30:17.527Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 2 brouillon(s) à publier"}
