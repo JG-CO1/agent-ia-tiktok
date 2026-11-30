@@ -1,3 +1,10 @@
 {"date":"2026-11-30T07:19:40.454Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
 {"date":"2026-11-30T07:19:41.333Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
 {"date":"2026-11-30T07:19:41.943Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 2 brouillon(s) à publier"}
+{"date":"2026-11-30T12:15:04.388Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-11-30-1-loop-30-jours/episode.json (decouverte, publication 2026-11-30T09:00:00+01:00)"}
+{"date":"2026-11-30T12:15:53.874Z","niveau":"ok","etape":"validation","message":"2026-11-30-1-loop-30-jours valide (109 mots de narration)"}
+{"date":"2026-11-30T12:15:59.097Z","niveau":"ok","etape":"verifier","message":"s1 200 https://code.claude.com/docs/en/changelog"}
+{"date":"2026-11-30T12:15:59.097Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude Code 2.1.330 : les tâches récurrentes planifiées et / »"}
+{"date":"2026-11-30T12:15:59.097Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Les tâches créées avant cette version s'arrêtent toujours à  »"}
+{"date":"2026-11-30T12:15:59.098Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Claude Code indique maintenant quand ces tâches se terminent »"}
+{"date":"2026-11-30T12:15:59.098Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}

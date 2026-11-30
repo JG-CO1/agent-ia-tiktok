@@ -1,0 +1,53 @@
+# https://code.claude.com/docs/en/changelog
+# consulté le 2026-11-30T12:15:57.762Z via http
+
+[source volumineuse (1418501 caractères) : extraits autour des citations]
+
+… notice when anthropic-managed git refuses a plugin's own repository, naming the plugin and what to do added commandprinted to claude plugin install --json results, true when the plugin's install command wrote to stderr, and commandfailed when it exited with an error, was killed or timed out added claudecodeselfhostedrunnerordertoregisteredseconds to the self-hosted runner's /metrics: seconds from work order issued to registration accepted, on orchestrator-spawned runners added claudecodeselfhostedrunnerordertofirstsessionseconds to the self-hosted runner's /metrics: seconds from work order to first session handed over, on runners started for a session [vscode] added /fork to fork a conversation after its last reply (anthropics/claude-code 69272) [vscode] added /workflows, which opens the agent map with running workflows [vscode] added the claudecode.escapestopsclaude setting; turn it off so escape does not stop claude (anthropics/claude-code 91536) [vscode] added the claudecode.pinprompt setting to let your message scroll away instead of staying pinned [vscode] added the claudecode.contextusagethreshold setting for when the context indicator shows (anthropics/claude-code 93036) [vscode] added a prompt argument to the "open in side bar" command for keybindings and extensions [vscode] added move up and move down to a session group's menu (anthropics/claude-code 98654) changed reverted 2.1.329's removal of the automatic retry when maxtokens exceeds a model's or gateway's limit changed recurring scheduled tasks and /loop to run up to 30 days instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days changed more rm commands aimed at the root, home, a top-level folder or the working folder to ask for approval; where nobody can answer, they're refused changed deniedmcpservers name entries to hide only the named claude.ai connector, not others at its url; to block them all, deny its exact url changed claude --teleport in some setups to print the git commands for switching branch instead of running them; with -p it exits 1 until you switch changed unrecognized model names containing "sonnet" or "haiku" to use the shorter system prompt, like other unrecognized names; claudecodesimplesystemprompt=0 gives every model the full one changed skills that claude runs with a model setting, other than context: fork skills, to leave subagents, forks, compaction and /recap on the session's model changed a subagent's model fallback to carry over: agents with no model and forks it then starts run on the fallback, and the agents they start use its bedrock region self-hosted runner: changed spawn-runner hooks to start while earlier ones still run, up to --hook-concurrency per orchestrator (4 by default); set it to 1 if yours can't run beside another self-hosted runner: changed bash commands to skip the file diff when nothing needs it, so transcripts can lack it; set basheditdiffenabled to true in managed settings to get every diff changed self-hosted runners to stop a session's start at once, without trying other runne…
+
+…when the plugin’s install command wrote to stderr, and commandFailed when it exited with an error, was killed or timed out
+ Added claude_code_self_hosted_runner_order_to_registered_seconds to the self-hosted runner’s /metrics : seconds from work order issued to registration accepted, on orchestrator-spawned runners
+ Added claude_code_self_hosted_runner_order_to_first_session_seconds to the self-hosted runner’s /metrics : seconds from work order to first session handed over, on runners started for a session
+ [VSCode] Added /fork to fork a conversation after its last reply (anthropics/claude-code#69272)
+ [VSCode] Added /workflows , which opens the agent map with running workflows
+ [VSCode] Added the claudeCode.escapeStopsClaude setting; turn it off so Escape does not stop Claude (anthropics/claude-code#91536)
+ [VSCode] Added the claudeCode.pinPrompt setting to let your message scroll away instead of staying pinned
+ [VSCode] Added the claudeCode.contextUsageThreshold setting for when the context indicator shows (anthropics/claude-code#93036)
+ [VSCode] Added a prompt argument to the “Open in Side Bar” command for keybindings and extensions
+ [VSCode] Added Move up and Move down to a session group’s menu (anthropics/claude-code#98654)
+ Changed 
+ Reverted 2.1.329’s removal of the automatic retry when max_tokens exceeds a model’s or gateway’s limit
+ Changed recurring scheduled tasks and /loop to run up to 30 days instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days
+ Changed more rm commands aimed at the root, home, a top-level folder or the working folder to ask for approval; where nobody can answer, they’re refused
+ Changed deniedMcpServers name entries to hide only the named claude.ai connector, not others at its URL; to block them all, deny its exact URL
+ Changed claude --teleport in some setups to print the git commands for switching branch instead of running them; with -p it exits 1 until you switch
+ Changed unrecognized model names containing “sonnet” or “haiku” to use the shorter system prompt, like other unrecognized names; CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=0 gives every model the full one
+ Changed skills that Claude runs with a model setting, other than context: fork skills, to leave subagents, forks, compaction and /recap on the session’s model
+ Changed a subagent’s model fallback to carry over: agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region
+ Self-hosted runner: Changed spawn-runner hooks to start while earlier ones still run, up to --hook-concurrency per orchestrator (4 by default); set it to 1 if yours can’t run beside another
+ Self-hosted runner: Changed Bash commands to skip the file diff when nothing needs it, so transcripts can lack it; set bashEditDiffEnabled to true in managed settings to get every diff
+ Changed self-hosted runners to stop a session’s start at once, without trying other runners, when a checkout hook exits with status 108
+ Changed prom…
+
+…l --json results, true when the plugin’s install command wrote to stderr, and commandFailed when it exited with an error, was killed or timed out
+ Added claude_code_self_hosted_runner_order_to_registered_seconds to the self-hosted runner’s /metrics : seconds from work order issued to registration accepted, on orchestrator-spawned runners
+ Added claude_code_self_hosted_runner_order_to_first_session_seconds to the self-hosted runner’s /metrics : seconds from work order to first session handed over, on runners started for a session
+ [VSCode] Added /fork to fork a conversation after its last reply (anthropics/claude-code#69272)
+ [VSCode] Added /workflows , which opens the agent map with running workflows
+ [VSCode] Added the claudeCode.escapeStopsClaude setting; turn it off so Escape does not stop Claude (anthropics/claude-code#91536)
+ [VSCode] Added the claudeCode.pinPrompt setting to let your message scroll away instead of staying pinned
+ [VSCode] Added the claudeCode.contextUsageThreshold setting for when the context indicator shows (anthropics/claude-code#93036)
+ [VSCode] Added a prompt argument to the “Open in Side Bar” command for keybindings and extensions
+ [VSCode] Added Move up and Move down to a session group’s menu (anthropics/claude-code#98654)
+ Changed 
+ Reverted 2.1.329’s removal of the automatic retry when max_tokens exceeds a model’s or gateway’s limit
+ Changed recurring scheduled tasks and /loop to run up to 30 days instead of 7 while their session keeps running, and say when they end; tasks made before this release still end at 7 days
+ Changed more rm commands aimed at the root, home, a top-level folder or the working folder to ask for approval; where nobody can answer, they’re refused
+ Changed deniedMcpServers name entries to hide only the named claude.ai connector, not others at its URL; to block them all, deny its exact URL
+ Changed claude --teleport in some setups to print the git commands for switching branch instead of running them; with -p it exits 1 until you switch
+ Changed unrecognized model names containing “sonnet” or “haiku” to use the shorter system prompt, like other unrecognized names; CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=0 gives every model the full one
+ Changed skills that Claude runs with a model setting, other than context: fork skills, to leave subagents, forks, compaction and /recap on the session’s model
+ Changed a subagent’s model fallback to carry over: agents with no model and forks it then starts run on the fallback, and the agents they start use its Bedrock region
+ Self-hosted runner: Changed spawn-runner hooks to start while earlier ones still run, up to --hook-concurrency per orchestrator (4 by default); set it to 1 if yours can’t run beside another
+ Self-hosted runner: Changed Bash commands to skip the file diff when nothing needs it, so transcripts can lack it; set bashEditDiffEnabled to true in managed settings to get every diff
+ Changed self-hosted runners to stop a session’s start at once, without trying other runners, when…
