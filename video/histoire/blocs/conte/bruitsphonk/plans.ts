@@ -200,7 +200,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p6", t("chambre d'hôpital, chevet du lit", "Kaï, de profil, face au patient endormi qui a exactement son visage", "il regarde son propre visage, les yeux fermés dans le lit", "plan moyen en plongée, léger recul", "blanc froid, ombre douce", "vignette légère", "bip, silence autour"), 4, 24, (c) => {
     const k = lisse(c.p);
-    return CH(c, viser(mel3(cr(-1.4, 5.0, -1.6), cr(-1.8, 5.1, -0.8), k), cr(1.0, 2.3, -5.3), mel(48, 52, k), 0.5, 0.42), 0.3);
+    return CH(c, viser(mel3(cr(-1.4, 4.6, -1.6), cr(-1.8, 4.7, -0.8), k), cr(1.0, 2.3, -5.3), mel(48, 52, k), 0.5, 0.42), 0.3);
   }),
 
   // ======================= SCÈNE 6 — « Une voix a dit : « Son cœur repart. » La ville a explosé en musique. Je dormais dans un lit d'hôpital depuis des mois. Et toi, tu voudrais te réveiller ? »

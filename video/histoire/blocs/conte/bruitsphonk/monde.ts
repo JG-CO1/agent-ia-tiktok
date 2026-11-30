@@ -337,9 +337,9 @@ function chambre(b: Batisseur) {
   b.boite([-2.1, 0.85, -5.0], [0.9, 1.7, 1.0], "#CFDBDD");
   b.boite([-2.1, 1.74, -5.0], [1.0, 0.1, 1.1], "#F8FBFB");
   // chaise de visite
-  b.boite([2.6, 0.9, -1.2], [1.0, 0.16, 1.0], "#7FB6B0");
-  b.boite([2.6, 1.7, -1.64], [1.0, 1.3, 0.14], "#7FB6B0");
-  for (const sx of [-0.4, 0.4]) for (const sz of [-0.4, 0.4]) b.boite([2.6 + sx, 0.4, -1.2 + sz], [0.1, 0.8, 0.1], "#8FA2A6");
+  b.boite([3.9, 0.9, -0.7], [1.0, 0.16, 1.0], "#7FB6B0");
+  b.boite([3.9, 1.7, -1.14], [1.0, 1.3, 0.14], "#7FB6B0");
+  for (const sx of [-0.4, 0.4]) for (const sz of [-0.4, 0.4]) b.boite([3.9 + sx, 0.4, -0.7 + sz], [0.1, 0.8, 0.1], "#8FA2A6");
   // perfusion : pied, potence et poche
   const pf = PERFUSION;
   b.boite([pf[0], 0.08, pf[2]], [1.0, 0.1, 1.0], "#7C8D91");

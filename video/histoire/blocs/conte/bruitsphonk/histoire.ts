@@ -105,7 +105,7 @@ export function evenements(mot: Mot): Record<string, number> {
   };
   // voisins : instants où chacun rentre chez lui (échelonnés pendant « il n'y avait personne »)
   for (let i = 0; i < 8; i++) ev[`sortie${i}`] = mot(2, 3) + i * 0.16 + (i % 3) * 0.06;
-  ev.retour = mot(5, 13) - 0.03; // les voisins reviennent sur l'éclat de l'explosion
+  ev.retour = mot(5, 13); // les voisins reviennent sur l'éclat de l'explosion
   return ev;
 }
 

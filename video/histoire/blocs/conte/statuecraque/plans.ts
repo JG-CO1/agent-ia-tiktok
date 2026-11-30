@@ -228,7 +228,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p2", t("chambre de Théo, nuit", "Théo assis dans son lit, main droite levée devant lui", "il plie son poignet : craquement, fissure lumineuse, secousse", "plan rapproché de face, léger recul au craquement", "ambre sur le visage et la main", "fissure blanche sur l'écran, flash sec, secousse de caméra", "craquement sec d'articulation"), 3, 3, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(ch(mel(-5.6, -5.9, k), 2.95, mel(3.7, 3.4, k)), ch(-7.0, 2.65, 0.55), mel(36, 34, k), 0.5, 0.42), 0.4);
+    return etat(c, "chambre", viser(ch(mel(-4.4, -4.8, k), 3.05, mel(3.4, 3.1, k)), ch(-6.6, 2.65, 0.6), mel(38, 34, k), 0.5, 0.42), 0.4);
   }),
   P("s04p3", t("la place à l'aube : ciel pâle, lueur rosée, la statue immobile, brume", "la statue de pierre, bras le long du corps", "calme avant le choc, premières lueurs", "plan large de face, très léger travelling avant", "aube bleu pâle, lampadaires encore ambre", "brume, vignette", "cloche lointaine, vent"), 3, 8, (c) => {
     const k = lisse(c.p);
@@ -288,7 +288,7 @@ export const PLANS: PlanGen[] = [
   // ======================= SCÈNE 6 — « Je me suis retourné. La statue était dans ma chambre. Elle a plié ses doigts un par un, en me regardant. Et toi, tu craques tes doigts, en ce moment ? »
   P("s06p1", t("chambre de nuit : lit, porte fermée au fond, lumière pâle sous la porte", "Théo qui se redresse et tourne la tête vers la porte", "il se retourne lentement ; la porte s'entrouvre", "plan par-dessus l'épaule de Théo vers la porte, travelling avant lent", "bleu lunaire, trait de lumière pâle sous la porte", "vignette forte", "grincement de porte, nappe"), 5, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(-8.0, 3.7, -1.4), ch(-6.4, 3.3, -0.9), k), ch(9.5, 3.4, 0), mel(56, 50, k), 0.5, 0.42), 0.55);
+    return etat(c, "chambre", viser(mel3(ch(-8.5, 3.3, -1.0), ch(-7.6, 3.2, -0.8), k), mel3(ch(3.0, 3.1, 0.2), ch(5.5, 3.3, 0.1), k), mel(78, 66, k), 0.5, 0.42), 0.55);
   }),
   P("s06p2", t("encadrement de la porte, couloir pâle derrière", "la statue de pierre en silhouette (manteau, épaules larges), yeux gris-bleu pâle luminescents", "la porte s'ouvre sur la statue immobile dans l'encadrement", "plan fixe de face, légère poussée", "contre-jour blanc-bleu, yeux lumineux", "vignette, brume du couloir", "grincement, nappe grave"), 5, 4, (c) => {
     const k = lisse(c.p);
