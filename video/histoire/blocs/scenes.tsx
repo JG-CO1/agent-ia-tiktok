@@ -57,6 +57,15 @@ import { preparer as preparerObjetstrouves } from "./conte/objetstrouves/mise";
 import { MondeMasques, cielMasques } from "./conte/masques/Decor";
 import { sonsMasques } from "./conte/masques/sons";
 import { preparer as preparerMasques } from "./conte/masques/mise";
+import { MondePrenomvivant, cielPrenomvivant } from "./conte/prenomvivant/Decor";
+import { sonsPrenomvivant } from "./conte/prenomvivant/sons";
+import { preparer as preparerPrenomvivant } from "./conte/prenomvivant/mise";
+import { MondeBruitsphonk, cielBruitsphonk } from "./conte/bruitsphonk/Decor";
+import { sonsBruitsphonk } from "./conte/bruitsphonk/sons";
+import { preparer as preparerBruitsphonk } from "./conte/bruitsphonk/mise";
+import { MondeStatuecraque, cielStatuecraque } from "./conte/statuecraque/Decor";
+import { sonsStatuecraque } from "./conte/statuecraque/sons";
+import { preparer as preparerStatuecraque } from "./conte/statuecraque/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -83,6 +92,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   monstreporte: { Monde: MondeMonstreporte, ciel: cielMonstreporte, sons: sonsMonstreporte, preparer: preparerMonstreporte },
   objetstrouves: { Monde: MondeObjetstrouves, ciel: cielObjetstrouves, sons: sonsObjetstrouves, preparer: preparerObjetstrouves },
   masques: { Monde: MondeMasques, ciel: cielMasques, sons: sonsMasques, preparer: preparerMasques },
+  prenomvivant: { Monde: MondePrenomvivant, ciel: cielPrenomvivant, sons: sonsPrenomvivant, preparer: preparerPrenomvivant },
+  bruitsphonk: { Monde: MondeBruitsphonk, ciel: cielBruitsphonk, sons: sonsBruitsphonk, preparer: preparerBruitsphonk },
+  statuecraque: { Monde: MondeStatuecraque, ciel: cielStatuecraque, sons: sonsStatuecraque, preparer: preparerStatuecraque },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

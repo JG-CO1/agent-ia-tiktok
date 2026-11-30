@@ -1,7 +1,7 @@
 /**
  * Assemble les livrables d'une vidéo du lot 2 dans videos/video-0N-<slug>/ :
  *   final.mp4 · script.md · storyboard.md · assets/ (sous-titres, minutage, récit) · audio/ (voix, sons utilisés)
- * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques>
+ * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque>
  * Prérequis : voix + rendu faits (histoires/sorties/<id>/<id>.mp4) ; le storyboard est (re)généré ici.
  */
 import fs from "node:fs";
@@ -21,17 +21,20 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "monstre-porte": { n: "10", slug: "monstre-porte", dossier: "monstreporte" },
   "objets-trouves": { n: "11", slug: "objets-trouves", dossier: "objetstrouves" },
   masques: { n: "12", slug: "masques", dossier: "masques" },
+  "prenom-vivant": { n: "13", slug: "prenom-vivant", dossier: "prenomvivant" },
+  "bruits-phonk": { n: "14", slug: "bruits-phonk", dossier: "bruitsphonk" },
+  "statue-craque": { n: "15", slug: "statue-craque", dossier: "statuecraque" },
 };
 const id = process.argv[2];
 const cible = CIBLES[id];
-if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques>");
+if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque>");
 const src = path.resolve("histoires/sorties", id);
 const mp4 = path.join(src, `${id}.mp4`);
 if (!fs.existsSync(mp4)) throw new Error(`MP4 introuvable (rendre d'abord) : ${mp4}`);
 
 execFileSync("npx", ["tsx", "scripts/histoire.ts", "storyboard2", id], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
 
-type Recit = { titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; description: string; hashtags: string[] } };
+type Recit = { titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; description?: string; bio?: string[]; question?: string; hashtags: string[] } };
 const recit = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")) as Recit;
 const min = JSON.parse(fs.readFileSync(path.join(src, "minutage.json"), "utf8")) as { duree: number; mots: Array<{ texte: string; debut: number; fin: number }> };
 if (recit.publication.hashtags.length !== 5) throw new Error("Il faut exactement 5 hashtags");
@@ -78,7 +81,7 @@ fs.writeFileSync(
     "## Éléments de publication",
     "",
     `- **Titre** : ${recit.publication.titre}`,
-    `- **Description** : ${recit.publication.description}`,
+    `- **Description** : ${recit.publication.description ?? [...(recit.publication.bio ?? []), recit.publication.question ?? ""].join(" ")}`,
     `- **Hashtags** : ${recit.publication.hashtags.join(" ")}`,
     "",
   ].join("\n"),
