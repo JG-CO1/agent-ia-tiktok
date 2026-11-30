@@ -251,8 +251,8 @@ def construire():
     ha = ha * (0.8 + 0.4 * np.maximum(let, peau)[..., None])
     ha = ha * np.array([1.0, 0.94, 0.78], np.float32)
     h_col = L.etalonner(img(ha), contraste=1.3, saturation=1.25, luminosite=1.0)
-    S_H = 1.1
-    hc, hm = poser(im, h_col, h_mask, S_H, (745, 585), (540, 350))
+    S_H = 1.03
+    hc, hm = poser(im, h_col, h_mask, S_H, (752, 590), (540, 350))
     hm = ImageChops.multiply(hm, Image.fromarray((np.clip((1700 - np.arange(H)[:, None] * np.ones((1, W))) / 260, 0, 1) * 255).astype(np.uint8)))
     # lueur de l'homme derrière lui (surnaturelle, pas écrasante)
     hm_f = hm.filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(45))
@@ -277,9 +277,9 @@ def construire():
     # ---------- Léo (devant), terrifié
     l_col, l_mask = decouper_leo()
     l_col = L.etalonner(l_col, contraste=1.22, saturation=1.05, luminosite=0.9)
-    S_L = 0.8
-    lc, lm = poser(im, l_col, l_mask, S_L, (330, 1230), (562, 916))
-    lm = ImageChops.multiply(lm, Image.fromarray((np.clip((1780 - np.arange(H)[:, None] * np.ones((1, W))) / 220, 0, 1) * 255).astype(np.uint8)))
+    S_L = 0.78
+    lc, lm = poser(im, l_col, l_mask, S_L, (318, 1235), (562, 916))
+    lm = ImageChops.multiply(lm, Image.fromarray((np.clip((1700 - np.arange(H)[:, None] * np.ones((1, W))) / 200, 0, 1) * 255).astype(np.uint8)))
     # éclairage : sombre à gauche, contre-jour or à droite, tête qui se perd dans le noir en haut
     xx = np.linspace(0, 1, W, dtype=np.float32)[None, :]
     yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
@@ -321,9 +321,9 @@ def finitions(im):
         (88, 10, (985, 1500), 5, 0),
     ]:
         im = coller(im, piece(taille, rot), x, y, flou_px=fl, lueur=((255, 190, 40), 10, 0.5))
-    for larg, rot, (x, y), fl in [(170, -18, (880, 1500), 0), (130, 24, (985, 800), 2.5)]:
+    for larg, rot, (x, y), fl in [(170, -18, (740, 1565), 0), (130, 24, (975, 800), 2.5)]:
         im = coller(im, billet(larg, rot), x, y, flou_px=fl)
-    for h_, rot, (x, y) in [(70, 12, (610, 1000)), (46, -8, (632, 1085)), (52, 10, (88, 1130))]:
+    for h_, rot, (x, y) in [(70, 12, (592, 1000)), (46, -8, (612, 1085)), (52, 10, (100, 1140))]:
         im = coller(im, goutte(h_, rot), x, y, lueur=((150, 214, 255), 6, 0.35))
     im = L.particules(im, n=90, couleur=(255, 225, 110), graine=11, zone=(430, 560, W, 1500), taille=(2, 7), alpha=(120, 255))
     im = L.particules(im, n=140, couleur=(255, 215, 90), graine=5, zone=(0, 0, W, int(H * 0.84)), taille=(1.5, 5.5), alpha=(90, 230))

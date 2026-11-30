@@ -71,8 +71,8 @@ bleu_sol = np.clip((a[..., 2] - a[..., 0] - 0.35) * 4, 0, 1)  # couverture bleue
 lum = lum * (1 - 0.35 * bleu_sol)
 # pierre : gris chaud + dégradé braise selon la luminance
 ramp = rampe(np.clip(lum, 0, 1) ** 1.25, [(0.0, (3, 1, 2)), (0.22, (44, 12, 11)), (0.42, (112, 44, 32)), (0.60, (176, 98, 70)), (0.80, (226, 160, 118)), (1.0, (255, 226, 190))])
-gris = np.stack([lum * 255 * 1.0, lum * 255 * 0.92, lum * 255 * 0.88], axis=-1) ** 1.0
-fond = 0.38 * ramp + 0.62 * gris * 1.12
+gris = np.stack([lum * 255 * 1.0, lum * 255 * 0.95, lum * 255 * 0.94], axis=-1)
+fond = 0.2 * ramp + 0.8 * gris * 1.05
 # vide noir de la pièce (mur sud absent) : quasi noir rouge
 vide = np.clip(1 - lum / 0.2, 0, 1) * (a[..., 2] < 0.2).astype(np.float32)
 fond = fond * (1 - 0.8 * vide[..., None])
