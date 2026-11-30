@@ -465,9 +465,9 @@ const PorteBlanche: React.FC<{ T: number; ev: Record<string, number>; S: Sig }> 
       <Tache p={[0, 0.16, Z_FOND + 4.5]} s={[10, 10]} c="#FFFFFF" o={Math.min(0.6, 0.2 + 0.2 * lum)} />
       {ouv > 0.02 && (
         <>
-          <Faisceau p={[0, 3.2, Z_FOND + 0.4]} dir={[0, -0.12, 1]} long={26} rayon={5.2} c="#FFFFFF" o={0.06 * ouv} />
-          <Faisceau p={[-0.8, 3.0, Z_FOND + 0.4]} dir={[-0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.04 * ouv} />
-          <Faisceau p={[0.8, 3.0, Z_FOND + 0.4]} dir={[0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.04 * ouv} />
+          <Faisceau p={[0, 3.2, Z_FOND + 0.4]} dir={[0, -0.12, 1]} long={26} rayon={5.2} c="#FFFFFF" o={0.035 * ouv} />
+          <Faisceau p={[-0.8, 3.0, Z_FOND + 0.4]} dir={[-0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.02 * ouv} />
+          <Faisceau p={[0.8, 3.0, Z_FOND + 0.4]} dir={[0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.02 * ouv} />
           <Tache p={[0, 0.17, Z_FOND + 9]} s={[16, 20]} c="#FFFFFF" o={0.3 * ouv} />
         </>
       )}

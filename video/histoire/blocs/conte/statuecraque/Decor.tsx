@@ -466,7 +466,7 @@ const Place: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatCon
   const fen = useMemo(() => zones.donneesPlace.fenetres, [zones]);
   const proches = fen.filter((w) => Math.hypot(w[0] - cam[0], w[2] - cam[2]) < 85).slice(0, 70);
   const handPos: V3 = [1.75 * E_STATUE_PLACE, SOCLE + 1.6, 0.2];
-  const kS = mel(1.0, 0.78, amb.jour);
+  const kS = mel(1.0, 0.66, amb.jour);
   const tintS: Teinte = [Math.min(1.1, amb.tint[0] * kS), Math.min(1.1, amb.tint[1] * kS), Math.min(1.1, amb.tint[2] * kS)];
   return (
     <>
