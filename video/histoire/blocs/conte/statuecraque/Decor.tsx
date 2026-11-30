@@ -638,7 +638,6 @@ const Rue: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatConte
   const lampes = zones.donneesRue.lampes;
   const fen = zones.donneesRue.fenetres;
   const voisins = useMemo(() => fen.filter((w) => Math.abs(w[0] - RUE[0]) < 44), [zones]);
-  const lect = lectureCraquometre(T, ev);
   return (
     <>
       <Zone g={zones.rue} t={tint} />
@@ -687,18 +686,9 @@ const Rue: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatConte
           {d < 60 && <Ombre x={a.p[0]} z={a.p[2]} y={0.12} r={0.8 * a.echelle} o={0.4} etire={1.3} />}
         </group>
       ))}
-      <Eclair p={[RUE[0] - 1.9, 5.4, -1.5]} s={0.001} o={0} />
-      <mesh visible={false}>
-        <sphereGeometry args={[lect * 0.001 + 0.001]} />
-      </mesh>
     </>
   );
 };
-void CHAMBRE;
-void CH_W;
-void PORTE_CH;
-void COUL;
-void Eclair;
 
 // ------------------------------------------------------------------ Le monde
 export const MondeStatuecraque: React.FC<{ e: EtatConte; frame: number; data: DonneesConte }> = ({ e, frame, data }) => {
@@ -706,9 +696,7 @@ export const MondeStatuecraque: React.FC<{ e: EtatConte; frame: number; data: Do
   const T = frame / 30;
   const lieu = lieuDe(e.cam.pos);
   const ev = data.ev;
-  // éclairs plein écran à chaque craquement visible à l'image (doigt, poignet, cou) : bref et sec
-  const nuit = e.fx?.flash ? 0 : 0;
-  void nuit;
+  // éclairs plein écran à chaque craquement visible à l'image (doigt, poignet, cou, index) : bref et sec
   const ecr = Math.max(
     eclat(T, ev.craqueDoigt, 0.3) * (lieu === "tente" ? 1 : 0),
     eclat(T, ev.craquePoignet, 0.3) * (lieu === "chambre" ? 1 : 0),
@@ -725,9 +713,3 @@ export const MondeStatuecraque: React.FC<{ e: EtatConte; frame: number; data: Do
     </>
   );
 };
-void SOCLE;
-void H_COUCHE;
-void THEO_COUCHE;
-void THEO_ASSIS;
-void EST;
-void E_STATUE_CH;

@@ -114,7 +114,7 @@ const STATUE_CH = (c: Parameters<typeof rel>[0], v: V3): V3 => rel(c, "statue", 
 
 export const PLANS: PlanGen[] = [
   // ======================= SCÈNE 1 — « Dans cette ville, il est interdit de faire craquer ses articulations. Pas ses doigts, pas son cou, pas ses genoux. La police a même un détecteur de craquements. »
-  P("s01p1", t("rue du bourg de nuit, façade de pierre avec le panneau rouge et blanc « INTERDIT DE FAIRE CRAQUER », lampadaires ambre, brume", "Théo (pyjama bleu rayé, cheveux bruns ébouriffés), un policier au képi bleu qui surgit derrière lui", "Théo serre l'index entre son pouce et ses doigts, prêt à le faire craquer ; le policier apparaît dans son dos", "gros plan de la main au premier plan, travelling arrière lent qui dévoile Théo, le panneau et le policier", "ambre des lampadaires contre bleu-vert glacé", "vignette, brume basse", "vent nocturne, nappe grave, cloche lointaine"), 0, 0, (c) => {
+  P("s01p1", t("rue du bourg de nuit, façade de pierre avec le panneau rouge et blanc « INTERDIT DE FAIRE CRAQUER », lampadaires ambre, brume", "Théo (pyjama bleu rayé, cheveux bruns ébouriffés), un policier au képi bleu qui surgit derrière lui", "Théo lève la main à côté de son visage, doigts repliés, prêt à les faire craquer ; le policier apparaît dans son dos", "gros plan de la main au premier plan, travelling arrière lent qui dévoile Théo, le panneau et le policier", "ambre des lampadaires contre bleu-vert glacé", "vignette, brume basse", "vent nocturne, nappe grave, cloche lointaine"), 0, 0, (c) => {
     const k = lisse(c.p);
     return etat(c, "rue", viser(rel(c, "theoRue", [mel(-2.0, -2.0, k), mel(2.7, 2.7, k), mel(4.6, 7.4, k)]), rel(c, "theoRue", [mel(-1.1, -0.4, k), mel(2.5, 2.2, k), 0.5]), mel(36, 50, k), 0.5, 0.45), 0.5);
   }),
@@ -226,7 +226,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "chambre", viser(mel3(ch(-0.5, 4.8, 5.4), ch(-2.6, 4.0, 3.8), k), ch(-7.3, 2.3, 0.3), mel(50, 42, k), 0.5, 0.42), 0.45);
   }),
-  P("s04p2", t("chambre de Théo, nuit", "Théo assis dans son lit, main droite levée devant lui", "il plie son poignet : craquement, fissure lumineuse, secousse", "plan rapproché de face, léger recul au craquement", "ambre sur le visage et la main", "fissure blanche sur l'écran, flash sec, secousse de caméra", "craquement sec d'articulation"), 3, 3, (c) => {
+  P("s04p2", t("chambre de Théo, nuit", "Théo assis dans son lit, main droite levée devant lui", "il plie son poignet : craquement, fissure lumineuse, secousse", "plan rapproché de côté, léger recul au craquement", "ambre sur le visage et la main", "fissure blanche sur l'écran, flash sec, secousse de caméra", "craquement sec d'articulation"), 3, 3, (c) => {
     const k = lisse(c.p);
     return etat(c, "chambre", viser(ch(mel(-4.4, -4.8, k), 3.05, mel(3.4, 3.1, k)), ch(-6.6, 2.65, 0.6), mel(38, 34, k), 0.5, 0.42), 0.4);
   }),
@@ -238,7 +238,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "place", viser(mel3([1.0, 1.7, 18], [0.5, 1.6, 15.5], k), [mel(0.8, 1.2, k), mel(8.3, 10.8, lisse(entre(c.p, 0.15, 0.9))), 0], mel(66, 70, k), 0.5, 0.42), 0.45);
   }),
-  P("s04p5", t("place à l'aube, voisins en robe de chambre au pied du socle", "trois voisins (robe rose, bonnet crème ; robe ocre, bonnet bleu ; robe lilas)", "ils pleurent, les mains sur le visage, en regardant le bras levé", "plan moyen de face, poussée lente", "aube bleu pâle", "vignette", "sanglots étouffés"), 3, 16, (c) => {
+  P("s04p5", t("place à l'aube, voisins en robe de chambre au pied du socle", "une voisine en robe de chambre rose et bonnet crème, rue du bourg derrière elle", "elle pleure, les mains près du visage, les yeux sur le bras levé", "plan moyen de face, poussée lente", "aube bleu pâle", "vignette", "sanglots étouffés"), 3, 16, (c) => {
     const k = lisse(c.p);
     return etat(c, "place", viser(mel3([1.6, 3.0, 6.4], [1.8, 2.8, 7.6], k), [1.4, 2.5, 11.4], mel(52, 44, k), 0.5, 0.42), 0.4);
   }),
@@ -286,7 +286,7 @@ export const PLANS: PlanGen[] = [
   }),
 
   // ======================= SCÈNE 6 — « Je me suis retourné. La statue était dans ma chambre. Elle a plié ses doigts un par un, en me regardant. Et toi, tu craques tes doigts, en ce moment ? »
-  P("s06p1", t("chambre de nuit : lit, porte fermée au fond, lumière pâle sous la porte", "Théo qui se redresse et tourne la tête vers la porte", "il se retourne lentement ; la porte s'entrouvre", "plan par-dessus l'épaule de Théo vers la porte, travelling avant lent", "bleu lunaire, trait de lumière pâle sous la porte", "vignette forte", "grincement de porte, nappe"), 5, 0, (c) => {
+  P("s06p1", t("chambre de nuit : lit, porte fermée au fond, lumière pâle sous la porte", "Théo qui se redresse et tourne la tête vers la porte", "il se retourne lentement ; la porte s'entrouvre", "plan large sur la porte vue du lit, Théo qui se redresse à droite en amorce, travelling avant lent", "bleu lunaire, trait de lumière pâle sous la porte", "vignette forte", "grincement de porte, nappe"), 5, 0, (c) => {
     const k = lisse(c.p);
     return etat(c, "chambre", viser(mel3(ch(-8.5, 3.3, -1.0), ch(-7.6, 3.2, -0.8), k), mel3(ch(3.0, 3.1, 0.2), ch(5.5, 3.3, 0.1), k), mel(78, 66, k), 0.5, 0.42), 0.55);
   }),

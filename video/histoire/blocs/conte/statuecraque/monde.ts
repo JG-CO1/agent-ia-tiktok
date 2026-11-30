@@ -302,6 +302,7 @@ function chambre(C: Batisseur, L: Batisseur, D: Batisseur) {
     // plafond : face tournée vers le bas (invisible vu d'en haut)
     C.quad([-CH_W, CH_H, -CH_D], [-CH_W, CH_H, CH_D], [CH_W, CH_H, CH_D], [CH_W, CH_H, -CH_D], "#8E9B98");
     C.quad([-CH_W, CH_H, -CH_D], [CH_W, CH_H, -CH_D], [CH_W, CH_H, CH_D], [-CH_W, CH_H, CH_D], "#8E9B98");
+    for (const z of [-5.2, -2.6, 0, 2.6, 5.2]) ext(C, -CH_W, CH_W, CH_H - 0.2, CH_H, z - 0.12, z + 0.12, "#5F6F6C");
     // murs : ouest (plein), nord (fenêtre), est (porte). Le mur sud est absent (décor ouvert).
     ext(C, -CH_W - 0.6, -CH_W, 0, CH_H, -CH_D - 0.6, CH_D, "#7C8F8A");
     // nord : autour de la fenêtre
