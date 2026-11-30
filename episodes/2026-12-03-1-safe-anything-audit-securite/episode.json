@@ -246,8 +246,21 @@
     ],
     "commentaire_epingle": "Tu scannes ton code avant de publier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 60,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/60",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "gFdpDc2_WMk",
+      "url": "https://youtube.com/shorts/gFdpDc2_WMk",
+      "statut": "programme",
+      "verifie_le": "2026-11-30T13:47:59.287Z",
+      "programme_pour": "2026-12-03T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-30T13:27:59.961Z",
@@ -308,6 +321,16 @@
       "date": "2026-11-30T13:45:47.197Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-30T13:47:27.105Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/60"
+    },
+    {
+      "date": "2026-11-30T13:47:59.288Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-03T09:00:00+01:00"
     }
   ]
 }

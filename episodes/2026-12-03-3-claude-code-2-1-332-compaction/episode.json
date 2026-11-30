@@ -155,8 +155,21 @@
     ],
     "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 62,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/62",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "zOBaIrdi98M",
+      "url": "https://youtube.com/shorts/zOBaIrdi98M",
+      "statut": "programme",
+      "verifie_le": "2026-11-30T13:49:29.133Z",
+      "programme_pour": "2026-12-03T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-11-30T13:28:06.393Z",
@@ -192,6 +205,16 @@
       "date": "2026-11-30T13:45:55.186Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-11-30T13:48:56.955Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/62"
+    },
+    {
+      "date": "2026-11-30T13:49:29.133Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-03T19:00:00+01:00"
     }
   ]
 }
