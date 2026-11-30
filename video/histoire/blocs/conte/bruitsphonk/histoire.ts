@@ -38,9 +38,9 @@ export const OUEST = -PI / 2;
 export const EST = PI / 2;
 /** poste de danse de chaque voisin : [x, z, lacet] */
 export const POSTES: Array<[number, number, number]> = [
-  [-8.2, 14, EST],
+  [-8.2, 10.5, EST],
   [-8.3, 3, EST],
-  [-8.2, -13, EST],
+  [-8.2, -17.5, EST],
   [8.3, 17, OUEST],
   [8.3, 5, OUEST],
   [8.4, -7, OUEST],
@@ -101,7 +101,7 @@ export function evenements(mot: Mot): Record<string, number> {
     mois: mot(5, 24),
     toi: mot(5, 26),
     reveiller: mot(5, 30),
-    main: mot(5, 30) - 0.35, // la main bouge
+    main: mot(5, 26) + 0.5, // la main bouge
   };
   // voisins : instants où chacun rentre chez lui (échelonnés pendant « il n'y avait personne »)
   for (let i = 0; i < 8; i++) ev[`sortie${i}`] = mot(2, 3) + i * 0.16 + (i % 3) * 0.06;

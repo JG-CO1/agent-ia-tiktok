@@ -184,6 +184,20 @@ const Jambe: React.FC<{ cote: 1 | -1; m: { x: number; z?: number; pli?: number }
   </group>
 );
 
+/** Poignée de pièces d'or et de billets qui s'amoncelle dans les mains de l'homme (repère du bassin, devant lui). */
+const Poignee: React.FC<{ T: number; t0: number }> = ({ T, t0 }) => {
+  const k = lis(entre(T, t0, t0 + 2.2));
+  const nodes: React.ReactNode[] = [];
+  for (let i = 0; i < 16; i++) {
+    const a = i * 2.399;
+    const r = 0.1 + 0.34 * Math.sqrt(((i * 0.618) % 1));
+    const h = (1 - r / 0.5) * 0.5 * k + (i % 3) * 0.02;
+    nodes.push(<Bloc key={i} p={[Math.sin(a) * r, 0.2 + h * (i % 5) * 0.28 + 0.02 * i * k, Math.cos(a) * r]} s={[0.3, 0.12, 0.3]} c={i % 2 ? "#FFD23A" : "#FFC21A"} t={[1.3, 1.2, 0.95]} r={[Math.sin(i) * 0.3, a, Math.cos(i) * 0.3]} brut={i % 3 === 0} />);
+  }
+  for (let i = 0; i < 5; i++) nodes.push(<Bloc key={`b${i}`} p={[(i - 2) * 0.16, 0.5 * k + 0.12, 0.08 * Math.sin(i * 3)]} s={[0.46, 0.03, 0.24]} c="#5CBA63" t={[1.2, 1.15, 1.05]} r={[0.2 * Math.sin(i * 2), 0.5 * (i - 2) * 0.4, 0.25 * (i - 2)]} />);
+  return <group position={[0, 0.66, 1.12]} scale={0.45 + 0.65 * k}>{nodes}</group>;
+};
+
 export const HommeOr: React.FC<{ T: number; ev: Record<string, number>; p: V3; ry: number; pose: Pose; frame: number; cam: V3; sourire?: number }> = ({ T, ev, p, ry, pose, frame, cam, sourire = 1 }) => {
   if (T < ev.corps) return null;
   const kTorse = pop(entre(T, ev.corps, ev.corps + 0.55));
@@ -221,6 +235,9 @@ export const HommeOr: React.FC<{ T: number; ev: Record<string, number>; p: V3; r
                 <LettreBloc ch={r.c} w={0.4} h={0.6} ep={0.14} d={0.16} c={OR_CL} />
               </group>
             ))}
+            {T >= ev.foule1 && T < ev.retourne + 0.2 && (
+              <Poignee T={T} t0={ev.foule1} />
+            )}
             <Bras cote={1} m={pose.brasG} k={kBras} />
             <Bras cote={-1} m={pose.brasD} k={kBras} />
             {/* la tête : le O doré, avec le sourire de Léo en son centre */}
@@ -230,8 +247,12 @@ export const HommeOr: React.FC<{ T: number; ev: Record<string, number>; p: V3; r
               </group>
               <group position={[0, 0.6, 0]}>
                 <LettreBloc ch="O" w={TETE_O.w} h={TETE_O.h} ep={TETE_O.ep} d={TETE_O.d} c={OR_CL} />
-                <Bloc p={[0, 0, -0.1]} s={[TETE_O.w - 2 * TETE_O.ep + 0.04, TETE_O.h - 2 * TETE_O.ep + 0.04, 0.06]} c="#EBBE92" t={[1.1, 1.05, 1.0]} brut />
-                <mesh position={[0, 0, -0.063]} scale={[1, 1, 1]}>
+                <Bloc p={[0, 0, -0.14]} s={[TETE_O.w - 2 * TETE_O.ep + 0.04, TETE_O.h - 2 * TETE_O.ep + 0.04, 0.04]} c={OR_F} t={TG} />
+                <mesh position={[0, 0, -0.105]}>
+                  <planeGeometry args={[TETE_O.w - 2 * TETE_O.ep + 0.02, TETE_O.h - 2 * TETE_O.ep + 0.02]} />
+                  <meshBasicMaterial color="#F2C9A0" />
+                </mesh>
+                <mesh position={[0, 0, -0.075]} scale={[1, 1, 1]}>
                   <planeGeometry args={[0.7, 0.7]} />
                   <meshBasicMaterial map={tex} transparent depthWrite={false} opacity={sourire} />
                 </mesh>

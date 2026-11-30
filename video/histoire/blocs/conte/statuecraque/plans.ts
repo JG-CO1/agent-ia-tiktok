@@ -107,8 +107,8 @@ export function mainFin(p: V3, ry: number, e: number, pose: Pose, cote: 1 | -1 =
 const sA = (a: V3, b: V3, k: number): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
 // ------------------------------------------------------------------ Repères pratiques
-const TETE_ASSIS = ch(-7.0, 2.6, 0); // Théo assis dans le lit : centre de la tête
-const TETE_COUCHE = ch(-6.75, 1.98, 0); // Théo couché sur le dos : centre de la tête (visage vers le plafond)
+const TETE_ASSIS = ch(-7.5, 2.6, 0); // Théo assis dans le lit : centre de la tête
+const TETE_COUCHE = ch(-7.25, 1.98, 0); // Théo couché sur le dos : centre de la tête (visage vers le plafond)
 const MAIN_STATUE: V3 = [1.8, 4.5, 0.12]; // main de la statue sur la place, bras le long du corps
 const STATUE_CH = (c: Parameters<typeof rel>[0], v: V3): V3 => rel(c, "statue", v); // repère de la statue de la chambre (unités de la statue)
 
@@ -154,7 +154,7 @@ export const PLANS: PlanGen[] = [
   // ======================= SCÈNE 2 — « Moi, je trouvais ça ridicule. Cette nuit-là, sous ma couverture, j'ai fait craquer un doigt. Un seul. Et j'ai entendu un autre craquement, très loin, comme une réponse. »
   P("s02p1", t("le bourg endormi : place de pierre sous la lune, la statue du fondateur au centre, toits d'ardoise, fenêtres ambre, brume basse", "—", "tout est calme, rien ne bouge", "plan large en grue, descente lente vers la statue", "clair de lune bleu-vert, lampadaires ambre", "brume, rais de lune", "vent nocturne, cloche lointaine"), 1, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(mel3([-26, 46, 72], [-14, 30, 54], k), [0, mel(9, 7, k), 0], mel(60, 52, k), 0.5, 0.45), 0.4);
+    return etat(c, "place", viser(mel3([-20, 40, 62], [-9, 25, 44], k), [0, mel(9, 7, k), 0], mel(58, 50, k), 0.5, 0.45), 0.4);
   }),
   P("s02p2", t("chambre de Théo, lit contre le mur, lampe de chevet ambre", "Théo (pyjama bleu rayé) assis dans son lit", "il hausse un sourcil, sceptique : « ridicule »", "gros plan du visage, poussée lente", "ambre de la lampe sur le visage, bleu de la lune", "vignette", "silence habité, nappe"), 1, 4, (c) => {
     const k = lisse(c.p);
@@ -177,7 +177,7 @@ export const PLANS: PlanGen[] = [
   P("s02p6", t("sous la couverture", "Théo, visage immobile, les yeux grands ouverts", "silence : « un seul »", "gros plan du visage vu d'en haut", "ambre faible", "vignette", "silence net"), 1, 15, (c) => {
     const k = lisse(c.p);
     const T0 = TENTE[0] + CHAMBRE[0];
-    return etat(c, "tente", viser([T0 + mel(1.9, 1.5, k), 1.7, mel(0.3, 0.2, k)], [T0 - 0.8, 0.5, 0.0], mel(36, 32, k), 0.5, 0.42), 0.5);
+    return etat(c, "tente", viser([T0 + mel(2.0, 1.7, k), 1.9, mel(1.1, 0.95, k)], [T0 - 0.8, 0.5, 0.0], mel(38, 33, k), 0.5, 0.42), 0.5);
   }),
   P("s02p7", t("chambre, oreiller, lampe de chevet", "Théo, tête sur l'oreiller, yeux grands ouverts", "il écoute le silence de la nuit", "plongée sur le visage, poussée lente", "ambre sur la joue, bleu de la lune", "vignette", "silence, cœur"), 1, 17, (c) => {
     const k = lisse(c.p);
@@ -199,37 +199,36 @@ export const PLANS: PlanGen[] = [
   }),
   P("s03p2", t("place de pierre, jour gris", "deux voisins (robe de chambre bordeaux, bonnet jaune ; robe verte, bonnet rouge)", "ils se chuchotent à l'oreille, la main devant la bouche", "plan moyen de face, poussée", "jour gris, ombres douces", "vignette", "chuchotements"), 2, 5, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(plus([-5.6, 2.6, 8.4], [mel(0.4, -0.2, k), 0, mel(0.5, -0.1, k)]), [-5.6, 2.45, 11.3], mel(48, 40, k), 0.5, 0.42), 0.35);
+    return etat(c, "place", viser(mel3([-4.6, 2.9, 4.2], [-5.3, 2.8, 5.0], k), [-6.65, 2.4, 8.7], mel(44, 36, k), 0.5, 0.42), 0.35);
   }),
   P("s03p3", t("la statue de pierre : socle, long manteau, bras, visage sévère", "la statue (pierre grise, manteau, regard sévère)", "la caméra remonte le long de la statue, immense", "panoramique vertical de bas en haut depuis le pied du socle", "jour gris, rais froids", "vignette", "grondement sourd, vent"), 2, 8, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser([4.5, 1.8, 14], [0, mel(4.0, 10.5, k), 0], mel(54, 64, k), 0.5, 0.42), 0.4);
+    return etat(c, "place", viser([0.5, 1.8, 17], [0, mel(4.0, 10.5, k), 0], mel(54, 64, k), 0.5, 0.42), 0.4);
   }),
   P("s03p4", t("place, la statue au centre, voisins massés autour", "voisins qui pointent du doigt et lèvent les yeux, statue de pierre", "tout le monde regarde la statue : elle a changé de position", "orbite lente autour de la statue", "jour gris", "brume pâle", "chuchotements"), 2, 12, (c) => {
-    return etat(c, "place", orb([0, 6.5, 0], [26, 20], [0.55, -0.15], [5.5, 8], c.p, 56, 0.45), 0.3);
+    return etat(c, "place", orb([0, 6.5, 0], [27, 22], [0.45, -0.2], [5.5, 8], c.p, 56, 0.45), 0.3);
   }),
-  P("s03p5", "debug", 2, 16, (c) => {
-    const v = c.p < 0.34 ? 0 : c.p < 0.67 ? 1 : 2;
-    const cams: Cam[] = [viser([0, 8, 22], [0, 7, 0], 40, 0.5, 0.45), viser([7, 5.2, 7], [1.8, 4.6, 0.1], 30, 0.5, 0.45), viser([1.8, 4.8, 6.5], [1.8, 4.6, 0.1], 26, 0.5, 0.45)];
-    return etat(c, "place", cams[v], 0.1);
+  P("s03p5", t("main droite de la statue, doigts de pierre le long du manteau (la pose de départ)", "la statue : index tendu, doigts relâchés", "rien ne bouge encore : l'index est tendu", "gros plan de la main en trois quarts, poussée très lente", "jour gris, ombre sur la paume", "teinte froide (souvenir)", "silence, vent"), 2, 16, (c) => {
+    const k = lisse(c.p);
+    return etat(c, "place", viser([mel(4.0, 3.6, k), 4.8, mel(5.2, 4.8, k)], [1.9, 4.5, 0.1], mel(24, 22, k), 0.5, 0.45), 0.4, { fx: { vignette: 0.4, teinte: ["#7FB2E0", 0.35] } });
   }),
   P("s03p6", t("main droite de la statue, mêmes angle et lumière que le plan précédent", "la statue : l'index se plie, plus qu'avant", "l'index craque et se plie : fissure lumineuse, poussière de pierre, comparaison nette avec la pose de départ", "gros plan de la main, même cadrage que le plan précédent, secousse", "jour gris", "fissure blanche, flash sec, poussière", "craquement sourd de pierre"), 2, 19, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(plus(MAIN_STATUE, [mel(3.5, 3.2, k), 0.35, mel(3.0, 2.8, k)]), plus(MAIN_STATUE, [0, 0, 0]), 32, 0.5, 0.42), 0.4);
+    return etat(c, "place", viser([mel(3.7, 3.5, k), 4.8, mel(4.9, 4.6, k)], [1.9, 4.5, 0.1], mel(22, 21, k), 0.5, 0.45), 0.4);
   }),
   P("s03p7", t("place de pierre, jour gris, la statue au-dessus de la foule", "Théo (pyjama bleu rayé) parmi les voisins", "il serre les bras contre lui, le regard effrayé levé vers la statue : « comme si elle imitait quelqu'un »", "gros plan du visage de face, poussée lente", "jour gris", "vignette", "murmures, nappe grave"), 2, 23, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(rel(c, "theoPlace", [mel(0.6, 0.2, k), 2.5, mel(3.3, 2.7, k)]), rel(c, "theoPlace", [0, 2.35, 0]), mel(38, 33, k), 0.5, 0.4), 0.5);
+    return etat(c, "place", viser(rel(c, "theoPlace", [mel(0.5, 0.2, k), 2.5, mel(4.4, 3.8, k)]), rel(c, "theoPlace", [0, 2.35, 0]), mel(34, 31, k), 0.5, 0.4), 0.5);
   }),
 
   // ======================= SCÈNE 4 — « La nuit suivante, j'ai fait craquer mon poignet. À l'aube, la statue avait levé le bras. Les voisins pleuraient : « Ne faites plus rien craquer. Elle apprend. » »
   P("s04p1", t("chambre de Théo, nuit, lampe ambre", "Théo assis dans son lit", "il redresse le buste, décidé à recommencer", "plan moyen depuis le pied du lit, poussée", "ambre de la lampe, bleu de la lune", "vignette", "silence, nappe"), 3, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(-1.0, 3.5, 5.6), ch(-2.4, 3.2, 4.2), k), TETE_ASSIS, mel(52, 44, k), 0.5, 0.42), 0.45);
+    return etat(c, "chambre", viser(mel3(ch(-0.5, 4.8, 5.4), ch(-2.6, 4.0, 3.8), k), ch(-7.3, 2.3, 0.3), mel(50, 42, k), 0.5, 0.42), 0.45);
   }),
-  P("s04p2", t("chambre de Théo, nuit", "main et poignet de Théo (pyjama), son autre main qui le tient", "il plie son poignet : craquement, fissure lumineuse, secousse", "gros plan du poignet, léger recul au craquement", "ambre sur la main", "fissure blanche sur l'écran, flash sec, secousse de caméra", "craquement sec d'articulation"), 3, 3, (c) => {
+  P("s04p2", t("chambre de Théo, nuit", "Théo assis dans son lit, main droite levée devant lui", "il plie son poignet : craquement, fissure lumineuse, secousse", "plan rapproché de face, léger recul au craquement", "ambre sur le visage et la main", "fissure blanche sur l'écran, flash sec, secousse de caméra", "craquement sec d'articulation"), 3, 3, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(ch(-3.6 - 0.3 * k, 3.0, 2.9), ch(-6.0, 2.55, 0.62), mel(34, 32, k), 0.5, 0.42), 0.4);
+    return etat(c, "chambre", viser(ch(mel(-5.6, -5.9, k), 2.95, mel(3.7, 3.4, k)), ch(-7.0, 2.65, 0.55), mel(36, 34, k), 0.5, 0.42), 0.4);
   }),
   P("s04p3", t("la place à l'aube : ciel pâle, lueur rosée, la statue immobile, brume", "la statue de pierre, bras le long du corps", "calme avant le choc, premières lueurs", "plan large de face, très léger travelling avant", "aube bleu pâle, lampadaires encore ambre", "brume, vignette", "cloche lointaine, vent"), 3, 8, (c) => {
     const k = lisse(c.p);
@@ -237,11 +236,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p4", t("la place à l'aube, la statue de pierre immense en contre-plongée", "la statue : le bras se lève par à-coups", "épaule, coude, poignet craquent l'un après l'autre : le bras de pierre se lève vers le ciel", "contre-plongée depuis le pied du socle, remontée lente et secousses", "aube pâle, lumière froide par en dessous", "fissures blanches aux articulations, poussière de pierre, flashs secs, secousses", "grondements de pierre, craquements lourds"), 3, 12, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(mel3([6.5, 1.7, 15], [4.5, 1.6, 13.5], k), [mel(0.8, 1.2, k), mel(8.3, 10.8, lisse(entre(c.p, 0.15, 0.9))), 0], mel(66, 70, k), 0.5, 0.42), 0.45);
+    return etat(c, "place", viser(mel3([1.0, 1.7, 18], [0.5, 1.6, 15.5], k), [mel(0.8, 1.2, k), mel(8.3, 10.8, lisse(entre(c.p, 0.15, 0.9))), 0], mel(66, 70, k), 0.5, 0.42), 0.45);
   }),
   P("s04p5", t("place à l'aube, voisins en robe de chambre au pied du socle", "trois voisins (robe rose, bonnet crème ; robe ocre, bonnet bleu ; robe lilas)", "ils pleurent, les mains sur le visage, en regardant le bras levé", "plan moyen de face, poussée lente", "aube bleu pâle", "vignette", "sanglots étouffés"), 3, 16, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(mel3([2.8, 3.0, 6.0], [2.8, 2.8, 7.2], k), [2.2, 2.5, 11.4], mel(52, 44, k), 0.5, 0.42), 0.4);
+    return etat(c, "place", viser(mel3([1.6, 3.0, 6.4], [1.8, 2.8, 7.6], k), [1.4, 2.5, 11.4], mel(52, 44, k), 0.5, 0.42), 0.4);
   }),
   P("s04p6", t("place à l'aube", "voisine en larmes (robe rose, bonnet crème)", "elle supplie : « Ne faites plus rien craquer »", "gros plan du visage, poussée", "aube pâle", "vignette", "voix tremblante, sanglots"), 3, 21, (c) => {
     const k = lisse(c.p);
@@ -249,7 +248,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p7", t("la statue de pierre, bras levé, à l'aube sur son socle", "la statue, bras dressé vers le ciel", "« Elle apprend. » : la silhouette levée domine la place", "contre-plongée spectaculaire, remontée lente", "aube pâle, contre-jour", "flash léger, vignette", "grondement, coup de cloche"), 3, 26, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(mel3([-7.5, 1.4, 14], [-4.5, 1.8, 12], k), [1.0, mel(10.0, 11.4, k), 0], mel(68, 62, k), 0.5, 0.42), 0.45);
+    return etat(c, "place", viser(mel3([5.5, 1.4, 18], [3.2, 1.8, 15.5], k), [1.0, mel(10.0, 11.4, k), 0], mel(68, 62, k), 0.5, 0.42), 0.45);
   }),
 
   // ======================= SCÈNE 5 — « Alors je suis resté immobile, sans un bruit. Mais ce soir-là, dans le silence, j'ai entendu un craquement sec, un cou qu'on tord. Il ne venait pas de moi. »
@@ -263,7 +262,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p3", t("la lampe de chevet qui s'éteint, la fenêtre et la lune", "—", "la lumière baisse : la chambre bascule dans le bleu", "plan large sur la lampe et la fenêtre, panoramique lent", "ambre qui meurt, lune qui monte", "vignette", "nappe de tension qui s'ouvre"), 4, 8, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(-2.8, 3.4, 5.4), ch(-4.5, 3.2, 5.6), k), mel3(ch(-6.5, 2.6, 3.4), ch(-8.0, 2.8, 3.2), k), 54, 0.5, 0.42), 0.5);
+    return etat(c, "chambre", viser(mel3(ch(-2.6, 3.8, 3.0), ch(-4.4, 3.6, 2.4), k), mel3(ch(-6.4, 2.8, -3.2), ch(-8.0, 2.8, -3.3), k), 54, 0.5, 0.42), 0.5);
   }),
   P("s05p4", t("chambre presque noire, clair de lune", "Théo, yeux grands ouverts", "il écoute : « dans le silence »", "gros plan de l'oreille et du visage, poussée très lente", "bleu glacé, lueur ambre mourante", "vignette forte", "silence net, battement lent"), 4, 13, (c) => {
     const k = lisse(c.p);
@@ -293,28 +292,28 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p2", t("encadrement de la porte, couloir pâle derrière", "la statue de pierre en silhouette (manteau, épaules larges), yeux gris-bleu pâle luminescents", "la porte s'ouvre sur la statue immobile dans l'encadrement", "plan fixe de face, légère poussée", "contre-jour blanc-bleu, yeux lumineux", "vignette, brume du couloir", "grincement, nappe grave"), 5, 4, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(1.5, 2.8, 0.8), ch(3.2, 3.0, 0.4), k), ch(9.8, 3.3, 0), mel(52, 46, k), 0.5, 0.42), 0.55);
+    return etat(c, "chambre", viser(mel3(ch(-0.6, 2.7, 0.6), ch(1.6, 2.9, 0.4), k), ch(9.8, 3.1, 0), mel(56, 48, k), 0.5, 0.42), 0.55);
   }),
-  P("s06p3", t("chambre de Théo vue du côté ouvert, lit à gauche, porte à droite", "la statue de pierre qui avance, Théo petit dans son lit", "elle entre dans la chambre à pas lourds, la poussière tremble : « dans ma chambre »", "plan large, travelling latéral lent", "contre-jour pâle, ombres longues", "vignette, poussière", "pas lourds de pierre, grondement"), 5, 7, (c) => {
+  P("s06p3", t("chambre de Théo vue du côté ouvert, lit à gauche, porte à droite", "la statue de pierre qui avance, Théo petit dans son lit", "elle entre dans la chambre à pas lourds, la poussière tremble : « dans ma chambre »", "plan large, léger travelling", "contre-jour pâle, ombres longues", "vignette, poussière", "pas lourds de pierre, grondement"), 5, 7, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(6.5, 3.8, 11.5), ch(0.5, 3.6, 10.5), k), ch(mel(5.5, 1.0, k), 3.0, 0), mel(56, 54, k), 0.5, 0.42), 0.5);
+    return etat(c, "chambre", viser(mel3(ch(2.5, 3.8, 9.8), ch(0.5, 3.6, 9.0), k), plus(pos(c, "statue"), [0, 2.9, 0]), mel(62, 58, k), 0.5, 0.42), 0.5);
   }),
-  P("s06p4", t("la main de pierre de la statue, devant sa poitrine", "main de la statue", "les doigts se plient un par un : cinq craquements, cinq fissures lumineuses", "gros plan de la main, léger travelling", "contre-jour, reflet bleu sur la pierre", "fissures blanches, flashs secs, secousses", "craquements de pierre en série"), 5, 13, (c) => {
+  P("s06p4", t("la main de pierre de la statue, devant sa poitrine, vue de profil", "main de la statue", "les doigts se plient un par un : cinq craquements, cinq fissures lumineuses", "gros plan de la main de profil, léger travelling", "contre-jour, reflet bleu sur la pierre", "fissures blanches, flashs secs, secousses", "craquements de pierre en série"), 5, 13, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(STATUE_CH(c, [mel(3.6, 3.0, k), 4.6, mel(6.0, 5.4, k)]), STATUE_CH(c, [2.0, 4.7, 2.4]), mel(34, 30, k), 0.5, 0.42), 0.45);
+    return etat(c, "chambre", viser(STATUE_CH(c, [mel(6.6, 6.0, k), 5.5, mel(3.6, 3.2, k)]), STATUE_CH(c, [2.3, 4.9, 3.4]), mel(34, 31, k), 0.5, 0.42), 0.45);
   }),
   P("s06p5", t("chambre, face à la statue", "visage de pierre sévère, yeux gris-bleu pâle luminescents", "elle regarde Théo en pliant ses doigts : « en me regardant »", "gros plan du visage, légère contre-plongée, poussée lente", "yeux lumineux, bleu glacé", "vignette", "grondement, respiration"), 5, 18, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(STATUE_CH(c, [mel(0.9, 0.3, k), 6.9, mel(5.6, 4.5, k)]), STATUE_CH(c, [0, 7.85, 0]), mel(36, 32, k), 0.5, 0.4), 0.55);
+    return etat(c, "chambre", viser(STATUE_CH(c, [mel(1.0, 0.5, k), 7.3, mel(7.2, 7.6, k)]), STATUE_CH(c, [0, 7.85, 0]), mel(38, 36, k), 0.5, 0.4), 0.55);
   }),
-  P("s06p6", t("chambre, au pied du lit", "la statue penchée sur le lit, Théo assis qui n'ose plus bouger", "elle fond sur lui : « Et toi, tu craques… »", "plan large de côté, poussée lente", "bleu glacé, yeux lumineux", "vignette forte", "pas lourds, craquement de cou"), 5, 21, (c) => {
+  P("s06p6", t("chambre, au pied du lit, fenêtre au fond", "la statue penchée sur le lit, Théo assis qui n'ose plus bouger", "elle fond sur lui : « Et toi, tu craques… »", "plan large depuis le côté nord du lit, poussée lente", "bleu glacé, yeux lumineux", "vignette forte", "pas lourds, craquement de cou"), 5, 21, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(-0.5, 4.2, -2.4), ch(-1.6, 4.0, -1.6), k), ch(-5.6, 3.3, 1.8), mel(52, 44, k), 0.5, 0.4), 0.55);
+    return etat(c, "chambre", viser(mel3(ch(-3.0, 4.4, -4.9), ch(-4.4, 4.2, -4.4), k), ch(-6.8, 3.4, 1.0), mel(54, 47, k), 0.5, 0.42), 0.55);
   }),
-  P("s06p7", t("lit de Théo, la main de pierre à quelques centimètres de son visage", "la statue penchée, sa main de pierre tendue ; Théo yeux grands ouverts", "ses doigts se plient lentement au-dessus de Théo ; dernière image", "gros plan, poussée très lente jusqu'au noir", "yeux lumineux gris-bleu, bleu glacé", "fondu au noir final", "nappe grave, silence"), 5, 25, (c) => {
+  P("s06p7", t("lit de Théo, la main de pierre à quelques centimètres de son visage", "la statue penchée (visage de pierre, yeux lumineux), sa main tendue ; Théo yeux grands ouverts", "ses doigts se plient lentement au-dessus de Théo ; dernière image", "plan rapproché depuis le nord du lit, poussée très lente jusqu'au noir", "yeux lumineux gris-bleu, bleu glacé", "fondu au noir final", "nappe grave, silence"), 5, 25, (c) => {
     const d = D(c);
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(ch(-3.0, 3.6, -0.9), ch(-4.6, 3.3, -0.2), k), ch(mel(-6.0, -6.4, k), 2.7, 0.9), mel(46, 36, k), 0.5, 0.42), 0.6, { fx: { vignette: 0.6, noir: NOIR(c, d) } });
+    return etat(c, "chambre", viser(mel3(ch(-2.4, 5.0, -4.2), ch(-3.8, 4.5, -3.4), k), ch(-7.0, mel(3.6, 3.3, k), 0.8), mel(52, 44, k), 0.5, 0.42), 0.6, { fx: { vignette: 0.6, noir: NOIR(c, d) } });
   }),
 ];
 void pos;

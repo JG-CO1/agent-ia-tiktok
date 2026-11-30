@@ -20,8 +20,8 @@ export const Eclair: React.FC<{ p?: V3; s: number; o: number; k?: number; rot?: 
       <sprite position={p} scale={[s * 0.8, s, 1]} renderOrder={9}>
         <spriteMaterial map={texFissure(k % 4)} rotation={rot} transparent opacity={Math.min(1, o)} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
       </sprite>
-      <sprite position={p} scale={[s * 1.1, s * 1.1, 1]} renderOrder={8}>
-        <spriteMaterial map={halo()} color="#CFE8FF" transparent opacity={0.55 * Math.min(1, o)} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} fog={false} />
+      <sprite position={p} scale={[s * 0.9, s * 0.9, 1]} renderOrder={8}>
+        <spriteMaterial map={halo()} color="#CFE8FF" transparent opacity={0.32 * Math.min(1, o)} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} fog={false} />
       </sprite>
     </>
   );

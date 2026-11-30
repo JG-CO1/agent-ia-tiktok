@@ -56,7 +56,7 @@ export function poseFier(T: number): Pose {
 /** Il ramasse les dollars : bras grands ouverts devant lui, mains en coupe, torse bombé. */
 export function poseAttrape(T: number): Pose {
   const s = Math.sin(T * 5);
-  return { y: 0, torse: -0.1, tete: [0.1 * s, -0.12], jambeG: mb(-0.04, 0.16), jambeD: mb(0.04, 0.16), brasG: mb(-1.0 + 0.1 * s, 0.2, -0.6), brasD: mb(-1.0 - 0.1 * s, -0.2, -0.6) };
+  return { y: 0, torse: -0.1, tete: [0.1 * s, -0.12], jambeG: mb(-0.04, 0.16), jambeD: mb(0.04, 0.16), brasG: mb(-1.0 + 0.1 * s, -0.3, -0.6), brasD: mb(-1.0 - 0.1 * s, -0.3, -0.6) };
 }
 /** Il se tient droit, mains ouvertes (« Merci d'avoir fait de moi quelqu'un ») : bras légèrement écartés, paumes offertes. */
 export function poseMerci(T: number): Pose {

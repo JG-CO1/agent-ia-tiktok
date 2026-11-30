@@ -20,7 +20,7 @@ import {
   BONNETS, E_STATUE_CH, E_STATUE_PLACE, EST, H_COUCHE, H_LIT, THEO_ASSIS, THEO_COUCHE, doigtsTheo, eclat, etatStatueChambre, etatStatuePlace, type EtatStatue,
 } from "./histoire";
 import { Craquometre, Eclair, Main, type Doigts } from "./objets";
-import { poseAvertit, poseChuchote, poseCou, poseCoupable, poseDetecte, poseGenoux, poseGarde, poseLitAssis, poseLitPoignet, poseMainDevant, posePleure, poseRaide, poseRegardeHaut, poseSursaut, poseTenteMain } from "./poses";
+import { poseAvertit, poseChuchote, poseCou, poseCoupable, poseDetecte, poseGenoux, poseGarde, poseLitAssis, poseLitPoignet, poseMainDevant, posePleure, poseRegardeHaut, poseSursaut, poseTenteMain } from "./poses";
 import { texCouverture, texPanneau, texPolice, texVisageStatue, texVoisin } from "./toile";
 
 export const cielStatuecraque = (e?: EtatConte) => e?.ciel ?? "#06101C";
@@ -165,7 +165,8 @@ const EclairEcran: React.FC<{ e: EtatConte; o: number; k?: number }> = ({ e, o, 
 };
 
 // ------------------------------------------------------------------ La statue
-const PIERRE = COUL.statue;
+const PIERRE = "#AEB7BA"; // mains, bras, visage
+const MANTEAU = "#7B858A"; // manteau et jupe (plus sombres : les mains ressortent)
 const VEINE = COUL.veine;
 const Statue: React.FC<{ p: V3; ry: number; s: number; st: EtatStatue; t: Teinte; pas?: number; T: number }> = ({ p, ry, s, st, t, pas, T }) => {
   const tex = useMemo(() => texVisageStatue(), []);
@@ -196,7 +197,7 @@ const Statue: React.FC<{ p: V3; ry: number; s: number; st: EtatStatue; t: Teinte
                 <Eclair p={[0, 0.1, 0.2]} s={1.9} o={E.poignet} k={1} />
                 <Eclair p={[cote * -0.1, -0.74, 0.26]} s={1.3} o={E.index} k={2} />
                 {E.doigts.map((o, i) => (
-                  <Eclair key={i} p={[cote * -0.2, -0.95, [0.43, 0.26, 0.09, -0.09, -0.26][i]]} s={1.15} o={o} k={i + 3} />
+                  <Eclair key={i} p={[cote * -0.2, -0.95, [0.43, 0.26, 0.09, -0.09, -0.26][i]]} s={0.75} o={o * 0.9} k={i + 3} />
                 ))}
               </>
             )}
@@ -218,9 +219,9 @@ const Statue: React.FC<{ p: V3; ry: number; s: number; st: EtatStatue; t: Teinte
           </group>
         );
       })}
-      <Bloc p={[0, 1.55, 0]} s={[3.1, 1.9, 2.5]} c={PIERRE} t={t} />
-      <Bloc p={[0, 3.0, 0]} s={[2.9, 1.1, 2.3]} c={PIERRE} t={t} />
-      <Bloc p={[0, 3.75, 0]} s={[2.7, 0.55, 2.1]} c={PIERRE} t={t} />
+      <Bloc p={[0, 1.55, 0]} s={[3.1, 1.9, 2.5]} c={MANTEAU} t={t} />
+      <Bloc p={[0, 3.0, 0]} s={[2.9, 1.1, 2.3]} c={MANTEAU} t={t} />
+      <Bloc p={[0, 3.75, 0]} s={[2.7, 0.55, 2.1]} c={MANTEAU} t={t} />
       <Bloc p={[0, 0.9, 1.26]} s={[3.1, 0.14, 0.04]} c={VEINE} t={t} />
       {veines.map((v, i) => (
         <Bloc key={i} p={[v.x, v.y, 1.28 - (v.y > 2.4 ? 0.1 : 0) + (v.y > 3.5 ? -0.1 : 0)]} s={[v.w, v.h, 0.03]} c={VEINE} t={t} />
@@ -228,13 +229,13 @@ const Statue: React.FC<{ p: V3; ry: number; s: number; st: EtatStatue; t: Teinte
       {/* haut du corps : pivote autour de la hanche */}
       <group position={[0, 4.2, 0]} rotation={[st.torse, 0, 0]}>
         <Bloc p={[0, 0.17, 0]} s={[2.8, 0.35, 2.0]} c="#7A8589" t={t} />
-        <Bloc p={[0, 1.3, 0]} s={[2.9, 2.2, 1.9]} c={PIERRE} t={t} />
+        <Bloc p={[0, 1.3, 0]} s={[2.9, 2.2, 1.9]} c={MANTEAU} t={t} />
         <Bloc p={[-0.62, 1.45, 0.98]} s={[0.55, 1.9, 0.1]} c="#7A8589" t={t} r={[0, 0, 0.16]} />
         <Bloc p={[0.62, 1.45, 0.98]} s={[0.55, 1.9, 0.1]} c="#7A8589" t={t} r={[0, 0, -0.16]} />
         {[0.5, 1.0, 1.5].map((y) => (
           <Bloc key={y} p={[0, y, 0.99]} s={[0.16, 0.16, 0.06]} c="#6C777C" t={t} />
         ))}
-        <Bloc p={[0, -0.55, -1.15]} s={[3.5, 5.3, 0.5]} c="#8E999D" t={t} />
+        <Bloc p={[0, -0.55, -1.15]} s={[3.5, 5.3, 0.5]} c="#6E787D" t={t} />
         <Bloc p={[0, 1.6, -1.0]} s={[3.2, 1.3, 0.3]} c="#7A8589" t={t} />
         {[-1, 1].map((c) => (
           <Bloc key={c} p={[c * 1.95, 2.32, 0]} s={[1.15, 0.5, 1.25]} c="#7A8589" t={t} />
@@ -283,13 +284,20 @@ export function lectureCraquometre(T: number, ev: Record<string, number>): numbe
   }
   return Math.min(1, v);
 }
+/** Flexion du poignet de Théo (rad) : l'autre main pousse, puis le poignet claque et revient. */
+export function poignetTheo(T: number, ev: Record<string, number>): number {
+  const u = T - ev.craquePoignet;
+  if (T < ev.craquePoignet - 1.0 || u > 0.9) return 0;
+  if (u < 0) return 0.95 * lisse(entre(T, ev.craquePoignet - 1.0, ev.craquePoignet - 0.04));
+  return -0.4 * (1 - lisse(u / 0.7)) * Math.exp(-u * 1.5);
+}
 /** Position de Théo à l'instant T : assis ou couché, avec la bascule du lit. */
 function theoLit(T: number, ev: Record<string, number>): Retouche {
   const k = lisse(entre(T, ev.couche, ev.couche + 0.55)) * (1 - lisse(entre(T, ev.nuit1 - 0.6, ev.nuit1 - 0.1)));
   const k2 = lisse(entre(T, ev.nuit2 - 0.2, ev.nuit2 + 0.3)) * (1 - lisse(entre(T, ev.retourne, ev.retourne + 0.5)));
   const couche = Math.max(k, k2);
   const sit = poseLitAssis(T, H_LIT);
-  const lie = T >= ev.nuit2 - 0.2 && T < ev.retourne ? poseRaide(T) : poseAllonge();
+  const lie = poseAllonge();
   let pose = couche > 0.5 ? lie : sit;
   if (couche > 0.001 && couche < 0.999) pose = pmel(sit, lie, couche);
   // poignet qui craque (assis, scène 4) ; se retourne (scène 6)
@@ -305,7 +313,7 @@ function theoLit(T: number, ev: Record<string, number>): Retouche {
 function retouche(id: string, a: Acteur, T: number, ev: Record<string, number>): Retouche {
   switch (id) {
     case "theoRue": {
-      if (T >= 4.7 && T < 5.55) return { pose: poseCou(T, lisse(entre(T, 4.7, 4.95))) };
+      if (T >= 4.76 && T < 5.55) return { pose: poseCou(T, lisse(entre(T, 4.76, 5.0))) };
       if (T >= 5.55 && T < 6.6) return { pose: poseGenoux(T, lisse(entre(T, 5.55, 5.85))) };
       if (T >= 2.1 && T < 3.75) return { pose: poseSursaut(T) };
       return { pose: poseMainDevant(T, 1) };
@@ -415,7 +423,10 @@ const Perso: React.FC<{ l: Lite; frame: number; t: Teinte; T: number; ev: Record
     l.objet === "craquometre" ? (
       <Craquometre lecture={lectureCraquometre(T, ev)} T={T} incl={-(a.pose.brasD.x + (a.pose.brasD.pli ?? 0))} />
     ) : id === "theoRue" || id === "theoTente" || id === "theo" ? (
-      <Main peau={a.tenue.peau} doigts={doigtsTheo(T, ev)} t={t} s={1.05} cote={-1} roulis={Math.PI / 2} />
+      <group rotation={[id === "theo" ? poignetTheo(T, ev) : 0, 0, 0]}>
+        <Main peau={a.tenue.peau} doigts={doigtsTheo(T, ev)} t={t} s={1.05} cote={-1} roulis={Math.PI / 2} />
+        {id === "theo" && <Eclair p={[0, -0.3, 0.2]} s={1.5} o={eclat(T, ev.craquePoignet, 0.4)} k={3} />}
+      </group>
     ) : undefined;
   return (
     <Avatar p={a.p} ry={a.ry} pose={a.pose} tenue={a.tenue} emotion={a.emotion} frame={frame} graine={a.graine} teinte={t} echelle={a.echelle} sansClin={a.sansClin} clinRapide={a.clinRapide} rx={rx ?? a.rx} mainD={mainD}>
@@ -455,7 +466,8 @@ const Place: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatCon
   const fen = useMemo(() => zones.donneesPlace.fenetres, [zones]);
   const proches = fen.filter((w) => Math.hypot(w[0] - cam[0], w[2] - cam[2]) < 85).slice(0, 70);
   const handPos: V3 = [1.75 * E_STATUE_PLACE, SOCLE + 1.6, 0.2];
-  const tintS: Teinte = [Math.min(1.25, amb.tint[0] * 1.12), Math.min(1.25, amb.tint[1] * 1.12), Math.min(1.25, amb.tint[2] * 1.12)];
+  const kS = mel(1.0, 0.78, amb.jour);
+  const tintS: Teinte = [Math.min(1.1, amb.tint[0] * kS), Math.min(1.1, amb.tint[1] * kS), Math.min(1.1, amb.tint[2] * kS)];
   return (
     <>
       <Zone g={zones.place} t={amb.tint} />
@@ -467,10 +479,10 @@ const Place: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatCon
       )}
       <Statue p={[0, SOCLE, 0]} ry={0} s={E_STATUE_PLACE} st={st} t={tintS} T={T} />
       {/* lumière inquiétante venant d'en dessous : cônes froids depuis le socle, halo au pied */}
-      {[[-3.2, -3.2], [3.2, -3.2], [-3.2, 3.2], [3.2, 3.2]].map(([x, z], i) => (
-        <Faisceau key={i} p={[x, 0.7, z]} dir={[-x * 0.05, 1, -z * 0.05]} long={13} rayon={2.3} c="#7FE0E8" o={0.075 * (0.4 + 0.6 * nuitLum)} />
+      {[[-3.0, 3.0], [3.0, 3.0]].map(([x, z], i) => (
+        <Faisceau key={i} p={[x, 0.7, z]} dir={[-x * 0.07, 1, -z * 0.12]} long={42} rayon={6} c="#7FE0E8" o={0.05 * (0.15 + 0.85 * nuitLum) * (1 - 0.8 * amb.jour)} />
       ))}
-      <Lueur p={[0, 1.2, 4.2]} s={12} c="#7FE0E8" o={0.32 * nuitLum} />
+      <Lueur p={[0, 1.2, 4.2]} s={12} c="#7FE0E8" o={0.32 * nuitLum * (1 - 0.8 * amb.jour)} />
       <Tache p={[0, 0.12, 0]} s={[22, 22]} c="#7FE0E8" o={0.26 * nuitLum} />
       {/* rais de lune */}
       {[[-18, 38, -26], [-8, 40, -30], [4, 42, -34]].map((p, i) => (
@@ -538,11 +550,10 @@ const Chambre: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatC
       <Statue p={CH([-12.5, 4.0, -46])} ry={0} s={E_STATUE_PLACE * 1.2} st={sPlace} t={[0.7, 0.85, 1.05]} T={T} />
       <Eclair p={CH([-12.5 + 2.1, 4.0 + 2.9, -44.2])} s={4.2} o={eclat(T, ev.repond) * 0.95} k={1} />
       {/* lampe de chevet */}
-      <Lueur p={CH(LAMPE_CH)} s={10} c="#FFC766" o={0.85 * lp} />
-      <Lueur p={CH([-7.2, 2.6, 2.2])} s={5} c="#FFE0A8" o={0.45 * lp} />
-      <Tache p={CH([-6.5, 1.25, 1.8])} s={[11, 8]} c="#FFB454" o={0.5 * lp} />
-      <Tache p={CH([-5.5, 0.06, 3.5])} s={[14, 10]} c="#FFB454" o={0.38 * lp} />
-      <Faisceau p={CH(LAMPE_CH)} dir={[0.8, -0.35, -0.5]} long={12} rayon={4.2} c="#FFC766" o={0.035 * lp} />
+      <Lueur p={CH(LAMPE_CH)} s={6.5} c="#FFC766" o={0.6 * lp} />
+      <Tache p={CH([-6.5, 2.2, -1.8])} s={[9, 6]} c="#FFB454" o={0.35 * lp} />
+      <Tache p={CH([-5.5, 0.06, -3.5])} s={[14, 10]} c="#FFB454" o={0.38 * lp} />
+      <Faisceau p={CH(LAMPE_CH)} dir={[0.8, -0.35, 0.5]} long={12} rayon={4.2} c="#FFC766" o={0.03 * lp} />
       {/* clair de lune par la fenêtre */}
       <Faisceau p={CH([(FENETRE_CH.x0 + FENETRE_CH.x1) / 2 - 1, FENETRE_CH.y1 - 0.4, -CH_D + 0.2])} dir={[0.28, -0.6, 1]} long={16} rayon={2.9} c="#9CC8FF" o={0.045 + 0.04 * nuitCh} />
       <Tache p={CH([-0.6, 0.07, 4.2])} s={[8, 11]} c="#BFD8FF" o={0.2 + 0.2 * nuitCh} />
@@ -567,7 +578,7 @@ const Chambre: React.FC<{ zones: ZonesStatue; T: number; frame: number; e: EtatC
       {/* la statue dans la chambre */}
       {sAct && a && (
         <group>
-          <Statue p={[a.p[0], 0, a.p[2]]} ry={a.ry} s={E_STATUE_CH} st={st} t={mix3([0.45, 0.58, 0.82], [0.7, 0.8, 0.95], 0.4)} pas={pas} T={T} />
+          <Statue p={[a.p[0], 0, a.p[2]]} ry={a.ry} s={E_STATUE_CH} st={st} t={mix3([0.3, 0.4, 0.6], [0.52, 0.62, 0.82], lisse(entre(T, ev.porte1 + 1.0, ev.porte1 + 3.5)))} pas={pas} T={T} />
           <Ombre x={a.p[0]} z={a.p[2]} y={0.06} r={1.6} o={0.5} etire={1.2} angle={a.ry} />
         </group>
       )}

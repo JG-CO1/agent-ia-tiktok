@@ -287,7 +287,7 @@ export const CH_W = 9; // demi-largeur (x)
 export const CH_D = 7; // demi-profondeur (z)
 export const CH_H = 7;
 export const LIT = { x0: -8.8, x1: -1.4, z0: -2.0, z1: 2.0, matelas: 1.15 };
-export const LAMPE_CH: V3 = [-8.0, 2.65, 3.3]; // lampe de chevet (local)
+export const LAMPE_CH: V3 = [-8.0, 2.65, -3.3]; // lampe de chevet (local)
 export const FENETRE_CH = { x0: -4.2, x1: 0.2, y0: 2.8, y1: 5.9 };
 export const PORTE_CH = { z0: -2.3, z1: 2.3, h: 6.5 };
 export const TENTE: V3 = [40, 0, 0]; // sous la couverture (local à la chambre)
@@ -347,13 +347,13 @@ function chambre(C: Batisseur, L: Batisseur, D: Batisseur) {
     ext(C, -6.0, -2.0, l.matelas + 0.78, l.matelas + 0.92, l.z0 + 0.4, l.z1 - 0.4, "#3C6E8E");
     for (let x = -5.8; x < -1.6; x += 0.9) ext(C, x, x + 0.06, l.matelas + 0.06, l.matelas + 0.78, l.z1 + 0.14, l.z1 + 0.16, "#2D5873");
     // table de chevet et lampe
-    ext(C, -8.8, -7.0, 0, 1.7, 2.4, 4.1, "#7A5A3E");
-    ext(C, -8.75, -7.05, 1.7, 1.78, 2.35, 4.15, "#8A6A48");
-    ext(C, -8.75, -7.05, 0.7, 0.76, 2.4, 4.1, "#5B4636");
-    ext(C, -8.4, -7.6, 1.78, 2.0, 2.8, 3.8, "#2B2118");
-    C.cylindre([-8.0, 2.0, 3.3], 0.1, 0.55, "#2B2118", 6);
-    ext(L, -8.55, -7.45, 2.4, 3.35, 2.75, 3.85, COUL.ambreClair, 1.0);
-    ext(C, -8.3, -7.7, 3.35, 3.45, 2.95, 3.65, "#2B2118");
+    ext(C, -8.8, -7.0, 0, 1.7, -4.1, -2.4, "#7A5A3E");
+    ext(C, -8.75, -7.05, 1.7, 1.78, -4.15, -2.35, "#8A6A48");
+    ext(C, -8.75, -7.05, 0.7, 0.76, -4.1, -2.4, "#5B4636");
+    ext(C, -8.4, -7.6, 1.78, 2.0, -3.8, -2.8, "#2B2118");
+    C.cylindre([-8.0, 2.0, -3.3], 0.1, 0.55, "#2B2118", 6);
+    ext(L, -8.55, -7.45, 2.4, 3.35, -3.85, -2.75, COUL.ambreClair, 1.0);
+    ext(C, -8.3, -7.7, 3.35, 3.45, -3.65, -2.95, "#2B2118");
     // armoire, bibliothèque, bureau et chaise, coffre à jouets
     ext(C, -8.9, -5.2, 0, 5.8, -CH_D, -CH_D + 1.3, "#6E5238");
     ext(C, -8.9, -7.05, 0.2, 5.6, -CH_D + 1.3, -CH_D + 1.36, "#7C5E42");

@@ -70,7 +70,7 @@ export function poseChuchote(T: number, g = 0): Pose {
 /** Voisin en larmes : les deux mains sur le visage, les épaules qui tressautent. */
 export function posePleure(T: number, g = 0): Pose {
   const s = Math.sin(T * 8 + g) * 0.03;
-  return { y: s * 0.5, torse: 0.14 + s, tete: [0, 0.22], jambeG: mb(-0.03, 0.06), jambeD: mb(0.03, 0.06), brasG: mb(-1.15, 0.12, -2.0), brasD: mb(-1.15, -0.12, -2.0) };
+  return { y: s * 0.5, torse: 0.14 + s, tete: [0, 0.22], jambeG: mb(-0.03, 0.06), jambeD: mb(0.03, 0.06), brasG: mb(-1.2, -0.6, -2.5), brasD: mb(-1.2, 0.6, -2.5) };
 }
 /** Voisin qui parle en gesticulant (plan sur la voisine qui prononce l'avertissement). */
 export function poseAvertit(T: number, k = 1): Pose {

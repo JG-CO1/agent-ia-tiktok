@@ -18,6 +18,7 @@ export const KICK_A = [0, 1.5, 2.5];
 export const KICK_B = [0, 1.5, 2.5, 3.5];
 export const CLAP = [1, 3];
 export const COW_FORT = [0, 1.5, 2.5, 3.5];
+export const COW_FAIBLE = [0.5, 1, 2, 3];
 export const PERIODE_BIP = 0.6;
 
 export type Grille = { tg: number; rampe: boolean };
@@ -57,11 +58,11 @@ export function bpmAt(T: number, g: Grille): number {
 export type Frappe = { t: number; v: number; k: "kick" | "bass" | "cow" | "clap" | "hat" | "bip" };
 
 /** frappes du groove entre les temps `b0` (inclus) et `b1` (exclu) de la grille. */
-export function groove(g: Grille, b0: number, b1: number, v = 1): Frappe[] {
+export function groove(g: Grille, b0: number, b1: number, v = 1, soloA = false): Frappe[] {
   const out: Frappe[] = [];
   const nMes = Math.ceil(b1 / 4);
   for (let m = Math.floor(b0 / 4); m < nMes; m++) {
-    const noyau = m % 2 === 0 ? KICK_A : KICK_B;
+    const noyau = soloA || m % 2 === 0 ? KICK_A : KICK_B;
     const ajoute = (offs: number[], k: Frappe["k"], vol: number) => {
       for (const o of offs) {
         const b = m * 4 + o;
@@ -72,7 +73,7 @@ export function groove(g: Grille, b0: number, b1: number, v = 1): Frappe[] {
     ajoute(noyau, "bass", 1);
     ajoute(CLAP, "clap", 0.8);
     ajoute(COW_FORT, "cow", 0.9);
-    ajoute([0.5, 1, 2, 3, 3], "cow", 0.4);
+    ajoute(COW_FAIBLE, "cow", 0.4);
   }
   return out.sort((a, b) => a.t - b.t);
 }
@@ -116,3 +117,37 @@ export function bips(t0: number, tAccelere: number, tFin: number): number[] {
   }
   return out;
 }
+
+// ------------------------------------------------------------------ Frappes de toute la vidéo (images et sons)
+export type Rythme = { g1: Grille; g2: Grille; kicks: Frappe[]; bass: Frappe[]; cows: Frappe[]; bipsF: Frappe[]; bips: number[]; tMuffled: number; bMuffled: number };
+const cacheR = new WeakMap<object, Rythme>();
+export function rythmeDe(ev: Record<string, number>): Rythme {
+  const hit = cacheR.get(ev);
+  if (hit) return hit;
+  const g1: Grille = { tg: ev.tg, rampe: true };
+  const g2: Grille = { tg: ev.explose, rampe: false };
+  const b1 = beatAt(ev.fin1, g1);
+  const pts: Frappe[] = [
+    { t: ev.hook, v: 1.4, k: "kick" },
+    { t: ev.teaser1, v: 0.8, k: "bass" },
+    { t: ev.teaser2, v: 0.8, k: "cow" },
+    { t: ev.teaser2 + 0.3, v: 0.6, k: "cow" },
+    { t: ev.pas, v: 1, k: "bass" },
+    { t: ev.claque, v: 1.3, k: "kick" },
+    { t: ev.klaxon, v: 1.1, k: "cow" },
+  ];
+  pts.push(...groove(g1, 0, b1));
+  pts.push({ t: ev.kick, v: 2, k: "kick" }, { t: ev.kick, v: 1.5, k: "bass" });
+  const bMuffled = Math.floor(beatAt(ev.suit - 0.1, g1) / 4) * 4;
+  const bEnd = beatAt(ev.vague1 + 0.4, g1);
+  pts.push(...groove(g1, bMuffled, bEnd, 0.55, true));
+  pts.push({ t: ev.explose, v: 2.2, k: "kick" }, { t: ev.explose, v: 2, k: "bass" });
+  pts.push(...groove(g2, 0, beatAt(ev.reveiller + 0.6, g2)));
+  const b = bips(ev.bip0, ev.repart, ev.reveiller + 3);
+  const bipsF: Frappe[] = b.map((t) => ({ t, v: 1, k: "bip" as const }));
+  const tri = (k: Frappe["k"]) => pts.filter((p) => p.k === k).sort((u, v) => u.t - v.t);
+  const R: Rythme = { g1, g2, kicks: tri("kick"), bass: tri("bass"), cows: tri("cow"), bipsF, bips: b, tMuffled: tBeat(bMuffled, g1), bMuffled };
+  cacheR.set(ev, R);
+  return R;
+}
+

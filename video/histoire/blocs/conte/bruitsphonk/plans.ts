@@ -140,7 +140,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s03p3", t("rue néon éteinte, vue vers le fond : un petit rectangle blanc brille au bout de la rue", "Kaï, de dos, au premier plan à gauche", "à chaque bip la porte blanche du fond pulse et un anneau blanc file vers lui", "plan par-dessus l'épaule, très légère poussée", "blanc froid au fond, façades sombres", "anneaux blancs au sol, façades qui pulsent au bip", "bip, bip, bip du cowbell"), 2, 13, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(rel(c, "kai", [mel(-1.2, -0.9, k), mel(3.4, 3.2, k), mel(-3.6, -3.0, k)]), [0, 3.4, Z_FOND], mel(54, 48, k), 0.5, 0.46), 0.55);
+    return S(c, viser(rel(c, "kai", [mel(1.3, 1.0, k), mel(3.3, 3.1, k), mel(-4.2, -3.6, k)]), [0, 3.4, Z_FOND], mel(54, 48, k), 0.5, 0.46), 0.55);
   }),
   P("s03p4", t("rue néon, très gros plan sur l'oreille de Kaï", "Kaï, de profil, la main contre l'oreille, écouteurs éteints autour du cou", "il écoute le bip : personne autour de lui", "gros plan de profil, poussée lente", "cyan résiduel sur la joue, rue vide derrière", "vignette, flou de décor", "bip du cowbell"), 2, 15, (c) => {
     const k = lisse(c.p);
@@ -183,7 +183,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p2", t("chambre d'hôpital blanche, lit au fond, moniteur, porte ouverte", "Kaï qui entre par la porte, le patient dans le lit", "il pénètre dans la chambre, silence blanc", "plan large au-dessus du lit, travelling avant lent", "lumière blanche froide des plafonniers", "brume claire, vignette légère", "silence net, goutte-à-goutte, bip du moniteur"), 4, 3, (c) => {
     const k = lisse(c.p);
-    return CH(c, viser(mel3(cr(5.9, 4.4, -5.9), cr(5.5, 4.2, -5.2), k), mel3(cr(0.3, 1.9, 4.2), cr(0.6, 1.9, 3.6), k), mel(62, 58, k), 0.5, 0.45), 0.25);
+    return CH(c, viser(mel3(cr(0.35, 3.7, -6.35), cr(0.45, 3.5, -5.2), k), mel3(cr(1.6, 1.7, 5.9), cr(1.9, 1.7, 4.2), k), mel(60, 56, k), 0.5, 0.46), 0.25);
   }),
   P("s05p3", t("moniteur cardiaque, écran vert sur fond noir", "—", "la ligne verte trace un pic à chaque bip, exactement au rythme du cowbell de la ville", "plan frontal sur l'écran, poussée lente", "lueur verte de l'écran sur le mur blanc", "pics de la ligne, lueur verte pulsée", "bip du moniteur, goutte-à-goutte"), 4, 6, (c) => {
     const k = lisse(c.p);
@@ -206,11 +206,11 @@ export const PLANS: PlanGen[] = [
   // ======================= SCÈNE 6 — « Une voix a dit : « Son cœur repart. » La ville a explosé en musique. Je dormais dans un lit d'hôpital depuis des mois. Et toi, tu voudrais te réveiller ? »
   P("s06p1", t("chambre d'hôpital, côté gauche du lit", "le médecin (blouse blanche, stéthoscope, lunettes) et l'infirmière", "une voix annonce : le médecin lève les yeux vers le moniteur, surpris", "plan moyen de face, légère poussée", "blanc froid des plafonniers", "vignette", "silence, bip, voix"), 5, 0, (c) => {
     const k = lisse(c.p);
-    return CH(c, viser(mel3(cr(1.4, 3.7, -0.6), cr(0.7, 3.5, -1.2), k), plus(tete(c, "medecin", 2.5), [0, -0.2, 0]), mel(54, 48, k), 0.5, 0.42), 0.3);
+    return CH(c, viser(mel3(cr(3.6, 3.0, -1.9), cr(3.0, 2.9, -2.4), k), plus(tete(c, "medecin", 2.4), [0, 0.1, -0.5]), mel(48, 42, k), 0.5, 0.42), 0.3);
   }),
   P("s06p2", t("moniteur cardiaque, écran vert", "—", "« Son cœur repart » : la ligne s'emballe, les pics se rapprochent et la fréquence grimpe à 122", "plan frontal serré, poussée rapide", "vert vif, clignotement blanc", "flash blanc à chaque pic, tremblement", "bips qui s'accélèrent, nappe qui monte"), 5, 7, (c) => {
     const k = lisse(c.p);
-    return CH(c, viser(mel3(cr(0.0, 3.9, -1.4), cr(0.4, 3.7, -2.4), k), cr(2.0, 3.25, -6.45), mel(62, 54, k), 0.5, 0.45), 0.3);
+    return CH(c, viser(mel3(cr(-0.7, 3.9, -0.6), cr(-0.3, 3.7, -1.6), k), cr(2.0, 3.2, -6.45), mel(68, 60, k), 0.5, 0.45), 0.3);
   }),
   P("s06p3", t("rue néon dans le noir, la porte blanche ouverte derrière nous", "—", "la ville entière explose en musique : toutes les façades s'embrasent, onde de choc, les voisins reviennent en dansant", "plan large depuis le fond de la rue qui recule d'un coup", "noir puis explosion de rose, cyan et rouge", "flash blanc, ondes de choc, tremblement violent", "explosion du groove phonk, kick massif"), 5, 10, (c) => {
     const ev = D(c).ev;
@@ -222,7 +222,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p5", t("chambre d'hôpital, chevet", "Kaï, de face, bouleversé", "il comprend : c'est lui dans le lit, depuis des mois", "gros plan de face, poussée lente", "blanc froid et pulsations de rose et de cyan venues de la porte", "pulsations de couleur, vignette", "bips rapides, groove lointain"), 5, 16, (c) => {
     const k = lisse(c.p);
-    return CH(c, viser(rel(c, "kaiCh", [mel(0.4, 0.1, k), mel(2.6, 2.5, k), mel(3.5, 2.9, k)]), tete(c, "kaiCh", 2.4), mel(38, 34, k), 0.5, 0.38), 0.35, { tremble: 0.1 });
+    return CH(c, viser(rel(c, "kaiCh", [mel(0.5, 0.15, k), mel(2.7, 2.55, k), mel(4.0, 3.3, k)]), tete(c, "kaiCh", 2.4), mel(44, 38, k), 0.5, 0.4), 0.35, { tremble: 0.1 });
   }),
   P("s06p6", t("chambre d'hôpital, vue d'ensemble du lit", "le patient endormi, Kaï à son chevet, le médecin et l'infirmière", "depuis des mois : la chambre entière, le moniteur qui bat vite", "plan large en plongée, la caméra recule lentement", "blanc froid, lueurs rose et cyan par la porte", "pulsations de couleur", "bips rapides, groove étouffé"), 5, 22, (c) => {
     const k = lisse(c.p);

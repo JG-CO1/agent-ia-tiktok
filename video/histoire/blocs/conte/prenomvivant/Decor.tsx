@@ -129,7 +129,13 @@ const Gens: React.FC<{ liste: Lite[]; cam: V3; frame: number; T: number; t: Tein
     <>
       {tri.map(({ l, d }, i) => (
         <group key={l.id}>
-          {i < nbDetail ? <Perso l={l} frame={frame} t={t} /> : <Sil l={l} t={t} />}
+          {i < nbDetail || l.leo ? <Perso l={l} frame={frame} t={t} /> : <Sil l={l} t={t} />}
+          {(l.opacite ?? 1) < 0.7 && (
+            <>
+              <Lueur p={[l.p[0], l.p[1] + 1.8 * l.echelle, l.p[2]]} s={8} c="#CFE0FF" o={0.7 * (1 - (l.opacite ?? 1))} />
+              <Lueur p={[l.p[0], l.p[1] + 2.0 * l.echelle, l.p[2]]} s={3} c="#FFFFFF" o={0.6 * (1 - (l.opacite ?? 1))} />
+            </>
+          )}
           {d < 90 && (l.rx ?? 0) === 0 && l.ombre !== false && (l.opacite ?? 1) > 0.6 && (
             <Ombre x={l.p[0] - 0.7 * l.echelle} z={l.p[2] + 1.7 * l.echelle} y={l.p[1] + 0.13} r={0.78 * l.echelle} o={0.5} etire={3.0} angle={-0.37} />
           )}
@@ -661,7 +667,7 @@ function pnj(id: string, a: Acteur, T: number, ev: Record<string, any>, data: Do
       pose = poseMainsVides(T);
     }
     const ghost = lisse(entre(T, ev.invisible - 0.3, ev.invisible + 4.2));
-    const opacite = 1 - 0.7 * ghost;
+    const opacite = 1 - 0.58 * ghost;
     const badge = T < ev.perdPrenom ? 1 : 1 - lisse(entre(T, ev.perdPrenom, ev.perdPrenom + 0.3));
     return { ...base, pose, emotion, bouche, bulle, billet, leo: true, badge, opacite, sansClin: false, graine: g, ombre: opacite > 0.75 };
   }

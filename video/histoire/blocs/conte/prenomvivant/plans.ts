@@ -46,7 +46,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s01p2", t("rue ensoleillée, crieurs au fond", "Léo de dos (veste corail, cheveux châtains en pointe) au premier plan, deux crieurs en face", "les crieurs hurlent « LÉO ! » ; les pièces filent vers Léo ; « + 1 $ » au-dessus de sa tête", "plan par-dessus l'épaule, caméra qui avance un peu", "soleil bas, ombres longues", "pièces d'or en arc, bulles « LÉO ! », « + 1 $ »", "cris, tintements, dings"), 0, 3, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(rel(c, "leo", [mel(1.3, 1.0, k), mel(3.6, 3.3, k), mel(-4.6, -3.6, k)]), pos(c, "c3").map((v, i) => (i === 1 ? 2.4 : v)) as V3, 54, 0.5, 0.45));
+    return S(c, viser(rel(c, "leo", [mel(2.0, 1.6, k), mel(3.8, 3.5, k), mel(-6.4, -5.2, k)]), pos(c, "c3").map((v, i) => (i === 1 ? 2.4 : v)) as V3, 54, 0.5, 0.45));
   }),
   P("s01p3", t("rue ensoleillée : maisons menthe, fanions", "trois crieurs et Léo", "les crieurs lancent leurs « LÉO ! » ; des pièces d'or traversent la rue", "plan large depuis le trottoir, léger travelling", "soleil bas, longues ombres obliques sur la chaussée", "pièces d'or, bulles", "cris, tintements"), 0, 7, (c) => {
     const k = lisse(c.p);
@@ -59,7 +59,7 @@ export const PLANS: PlanGen[] = [
   P("s01p5", t("rue ensoleillée, maisons menthe", "Léo en plan taille, badge « LÉO » épinglé sur sa veste corail", "il se présente fièrement : « Moi, je m'appelle Léo » (main sur la poitrine)", "orbite lente autour de lui, plan moyen", "soleil bas, contre-jour doré sur les cheveux", "pièces qui tombent, compteur", "ambiance de rue, tintements"), 0, 14, (c) => {
     const k = lisse(c.p);
     const p = pos(c, "leo");
-    return S(c, orb([p[0], 2.0, p[2]], [5.8, 5.0], [Math.PI - 0.7, Math.PI + 0.35], [2.8, 2.6], k, 46, 0.4));
+    return S(c, orb([p[0], 2.0, p[2]], [4.4, 4.0], [Math.PI - 0.35, Math.PI + 0.4], [2.8, 2.6], k, 46, 0.4));
   }),
   P("s01p6", t("rue ensoleillée, ciel doré", "Léo vu de très bas, bras en V", "il rayonne : son prénom est devenu une machine à billets", "contre-plongée, poussée vers lui", "soleil de face, éclat doré", "pièces d'or qui pleuvent, flare", "tintements en cascade"), 0, 18, (c) => {
     const k = lisse(c.p);
@@ -73,13 +73,13 @@ export const PLANS: PlanGen[] = [
   // ======================= SCÈNE 2 — « J'ai payé des gens pour crier « Léo ! » du matin au soir. Mille dollars, dix mille, un million. Les billets sortaient de mes poches comme des confettis. »
   P("s02p1", t("rue ensoleillée", "Léo (veste corail) et un crieur (veste violette, lunettes) face à lui", "Léo tend un billet vert au crieur, qui sourit", "plan moyen de côté, léger travelling", "soleil bas", "billet vert lisible", "froissement de billet, ding"), 1, 0, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3([-4.6, 3.3, 36.6], [-3.6, 3.1, 35.0], k), [-0.2, 2.4, 28.6], mel(46, 42, k), 0.5, 0.42));
+    return S(c, viser(mel3([-9.6, 3.2, 34.8], [-9.0, 3.0, 33.4], k), [-0.1, 2.4, 29.8], mel(46, 42, k), 0.5, 0.4));
   }),
   P("s02p2", t("rue ensoleillée, façades menthe", "huit crieurs payés aux bouches grandes ouvertes", "ils crient « LÉO ! » à tour de rôle ; des pièces d'or filent vers Léo", "travelling latéral rapide le long de la rangée", "soleil bas", "bulles « LÉO ! », pluie de pièces d'or", "cris en rafale, tintements"), 1, 5, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3([10.4, 4.4, 33.0], [10.4, 4.0, 12.0], k), mel3([-0.5, 2.6, 27.0], [-0.5, 2.6, 12.0], k), 54, 0.5, 0.44));
+    return S(c, viser(mel3([-10.0, 5.7, 33.5], [-10.0, 5.5, 17.5], k), mel3([0.5, 2.6, 27.0], [0.5, 2.6, 12.0], k), 54, 0.5, 0.44));
   }),
-  P("s02p3", t("rue qui vire à l'orangé : le jour file", "les crieurs et Léo au centre", "du matin au soir : le ciel passe du jaune à l'orange, les cris ne s'arrêtent pas", "orbite rapide autour du groupe", "lumière orangée qui s'intensifie", "teinte orange, pièces d'or, compteur qui grimpe", "cris, tintements"), 1, 10, (c) => {
+  P("s02p3", t("rue qui vire à l'orangé : le jour file", "les crieurs et Léo au centre", "du matin au soir : le ciel passe du jaune à l'orange, les cris ne s'arrêtent pas", "orbite plongeante rapide au-dessus du groupe", "lumière orangée qui s'intensifie", "teinte orange, pièces d'or, compteur qui grimpe", "cris, tintements"), 1, 10, (c) => {
     const k = lisse(c.p);
     return S(c, orb([0.2, 2.0, 24], [9.0, 9.0], [Math.PI * 0.3, Math.PI * 0.95], [8.4, 9.6], k, 62, 0.44), { fx: { vignette: 0.35, teinte: ["#FF8A30", 0.3 * lisse(k)] } });
   }),
@@ -111,11 +111,11 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return S(c, viser(mel3([6.0, 2.6, 33.0], [4.4, 2.8, 29.0], k), mel3([-11.4, 4.2, 20.5], [-11.4, 4.0, 18.6], k), 56, 0.5, 0.42), { near: 25, far: 150, vignette: 0.45, hud: 0 });
   }),
-  P("s03p2", t("perron de la maison de Léo : porte menthe, plaque en bois sombre aux lettres dorées « L É O »", "Léo de dos (veste corail) sur le palier", "il s'approche de sa plaque et la regarde", "plan par-dessus l'épaule, poussée lente vers la plaque", "lumière pâle, lettres dorées éclatantes", "brume, vignette", "pas, souffle, drone grave"), 2, 3, (c) => {
+  P("s03p2", t("rue devant la maison de Léo : porte menthe, plaque en bois sombre aux lettres dorées « L É O »", "Léo de dos au premier plan (veste corail), face à sa porte", "il s'est arrêté devant sa plaque et la regarde", "plan par-dessus l'épaule, travelling lent vers la plaque", "lumière pâle, lettres dorées éclatantes", "brume, vignette", "pas, souffle, drone grave"), 2, 3, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3(locLeo([-1.6, 4.0, 9.0]), locLeo([-0.9, 4.1, 7.2]), k), plaque(0, -0.2, 0.3), mel(48, 46, k), 0.5, 0.3), { near: 25, far: 150, vignette: 0.4, hud: 0 });
+    return S(c, viser(mel3([-1.6, 3.7, 26.0], [-3.0, 3.6, 24.6], k), mel3([-9.6, 3.7, 19.6], [-10.6, 3.7, 18.6], k), 50, 0.5, 0.36), { near: 25, far: 150, vignette: 0.4, hud: 0 });
   }),
-  P("s03p3", t("perron de la maison de Léo, rue en brume derrière lui", "Léo en gros plan (veste corail, badge « LÉO »)", "il lève les yeux : il a vu quelque chose (curieux puis inquiet)", "gros plan de visage de face, léger recul", "lumière pâle et froide", "vignette, brume", "souffle, battement de cœur"), 2, 9, (c) => {
+  P("s03p3", t("rue en brume, maisons menthe derrière lui", "Léo en gros plan (veste corail, badge « LÉO »)", "il lève les yeux : il a vu quelque chose (curieux puis inquiet)", "gros plan de visage de face, léger recul", "lumière pâle et froide", "vignette, brume", "souffle, battement de cœur"), 2, 9, (c) => {
     const k = lisse(c.p);
     return S(c, viser(rel(c, "leo", [mel(0.3, 0.5, k), mel(2.8, 2.7, k), mel(3.4, 3.9, k)]), rel(c, "leo", [0, 2.4, 0]), 36, 0.5, 0.38), { near: 25, far: 150, vignette: 0.5, hud: 0 });
   }),
@@ -129,17 +129,17 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return S(c, viser([locLeo([0, 0, mel(4.6, 3.6, k)])[0], PLAQUE.y + 0.15, z], [-11.3, PLAQUE.y, z], 36, 0.5, 0.34), { near: 25, far: 150, vignette: 0.5, hud: 0 });
   }),
-  P("s03p6", t("perron de la maison de Léo, plaque aux trois lettres incandescentes", "les lettres dorées, Léo petit au premier plan", "elles brillent de plus en plus fort, des rayons dorés jaillissent", "plan large, recul lent", "rayons dorés volumétriques, brume dorée", "rayons de lumière, halo, vignette", "bourdonnement qui enfle"), 2, 18, (c) => {
+  P("s03p6", t("perron de la maison de Léo, plaque aux trois lettres incandescentes", "les lettres dorées (Léo hors champ)", "elles brillent de plus en plus fort, des rayons dorés jaillissent", "plan large, recul lent", "rayons dorés volumétriques, brume dorée", "rayons de lumière, halo, vignette", "bourdonnement qui enfle"), 2, 18, (c) => {
     const k = lisse(c.p);
     return S(c, viser(locLeo([mel(0.6, -0.4, k), PLAQUE.y - 0.2, mel(7.2, 9.4, k)]), plaque(0, 0, 0.5), mel(46, 52, k), 0.5, 0.34), { near: 22, far: 140, vignette: 0.5, hud: 0 });
   }),
-  P("s03p7", t("perron de la maison de Léo vu du bas des marches", "Léo effaré (de dos) et les lettres affamées", "les lettres pulsent comme si elles avaient faim ; Léo recule d'un pas", "contre-plongée depuis le trottoir, poussée vers les lettres", "lettres incandescentes, ombre noire autour", "halo qui pulse, vignette forte", "battements, drone menaçant"), 2, 20, (c) => {
+  P("s03p7", t("perron de la maison de Léo vu du bas des marches", "les lettres affamées (Léo hors champ)", "les lettres pulsent comme si elles avaient faim", "contre-plongée depuis le trottoir, poussée vers les lettres", "lettres incandescentes, ombre noire autour", "halo qui pulse, vignette forte", "battements, drone menaçant"), 2, 20, (c) => {
     const k = lisse(c.p);
     return S(c, viser(mel3(locLeo([1.4, 1.5, 6.4]), locLeo([1.2, 1.7, 5.0]), k), plaque(0, 0.2, 0.4), mel(58, 50, k), 0.5, 0.36), { near: 22, far: 140, vignette: 0.6, hud: 0 });
   }),
 
   // ======================= SCÈNE 4 — « Le lendemain, elles se sont décollées. Mon prénom a pris forme humaine et s'est mis à marcher dans la rue : un grand type en lettres dorées, avec mon sourire. »
-  P("s04p1", t("rue au matin clair, perron et plaque « LÉO »", "Léo (veste corail) qui regarde la porte de la rue", "le lendemain : la plaque est intacte, mais les lettres vibrent encore", "plan moyen large depuis la rue", "matin clair, soleil rasant doré", "brume légère", "oiseaux, drone sourd"), 3, 0, (c) => {
+  P("s04p1", t("rue au matin clair, perron et plaque « LÉO »", "Léo (veste corail) de profil, qui regarde sa porte", "le lendemain : la plaque est intacte, mais les lettres vibrent encore", "plan moyen large depuis la rue", "matin clair, soleil rasant doré", "brume légère", "oiseaux, drone sourd"), 3, 0, (c) => {
     const k = lisse(c.p);
     return S(c, viser(mel3([-1.6, 2.6, 28.0], [-2.8, 2.8, 26.4], k), mel3([-9.6, 3.0, 20.6], [-10.2, 3.6, 19.0], k), 56, 0.5, 0.4), { near: 40, far: 200, hud: 0 });
   }),
@@ -176,21 +176,21 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return S(c, viser(relH(c, [mel(1.5, 1.9, k), mel(2.9, 2.5, k), mel(-5.4, -4.8, k)]), relH(c, [0, 2.4, 6.5]), 62, 0.5, 0.42));
   }),
-  P("s05p2", t("place principale : estrade dorée au centre, fontaines, mairie au fond", "la foule (cent quarante personnes) et l'homme-lettres qui s'avance", "tous les regards se tournent vers lui ; il vient vers le centre de la place", "plan large depuis le fond de la place", "soleil orangé bas, ombres longues", "scintillement, vignette", "rumeur de foule qui monte"), 4, 5, (c) => {
+  P("s05p2", t("place principale : estrade dorée au centre, fontaines, mairie au fond", "la foule (cent quarante personnes) et l'homme-lettres qui s'avance", "tous les regards se tournent vers lui ; il vient vers le centre de la place", "plan large depuis l'estrade, face à l'entrée de la place", "soleil orangé bas, ombres longues", "scintillement, vignette", "rumeur de foule qui monte"), 4, 5, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3([4.0, 9.5, -26.5], [1.5, 10.0, -24.5], k), mel3([0, 2.6, -3.0], [0, 2.8, -6.5], k), 58, 0.5, 0.42), { far: 340 });
+    return S(c, viser(mel3([3.8, 3.4, -20.6], [2.6, 3.1, -19.6], k), mel3([0, 3.4, -4.0], [0, 3.4, -7.6], k), 50, 0.5, 0.4), { far: 340 });
   }),
-  P("s05p3", t("place principale pleine de monde", "la foule entière aux bouches ouvertes, l'homme-lettres au centre", "tout le monde crie « LÉO ! » d'une seule voix ; des pièces d'or fusent des bouches vers lui", "grue qui descend vers l'homme-lettres", "soleil orangé, étincelles dorées", "bulles « LÉO ! », fleuves de pièces d'or", "foule qui scande « Léooo ! », tintements en rafale"), 4, 6, (c) => {
+  P("s05p3", t("place principale pleine de monde", "la foule entière aux bouches ouvertes, l'homme-lettres au centre", "tout le monde crie « LÉO ! » d'une seule voix ; des pièces d'or fusent des bouches vers lui", "plan large en plongée au-dessus du couloir d'entrée, léger recul vers l'estrade", "soleil orangé, étincelles dorées", "bulles « LÉO ! », fleuves de pièces d'or", "foule qui scande « Léooo ! », tintements en rafale"), 4, 6, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3([9.0, 8.6, 1.0], [5.6, 5.4, -4.0], k), mel3([0, 3.4, -7.0], [0, 3.6, -9.0], k), 62, 0.5, 0.42));
+    return S(c, viser(mel3([0.6, 9.0, 10.5], [0.6, 7.0, 5.0], k), mel3([0, 3.6, -8.0], [0, 3.8, -10.0], k), 60, 0.5, 0.42));
   }),
-  P("s05p4", t("estrade dorée de la place", "l'homme-lettres en plan moyen, bras ouverts", "il ramasse les dollars : les pièces d'or filent des bouches de la foule vers ses mains", "plan moyen de face, poussée lente", "soleil orangé, éclats d'or", "pièces d'or, billets, halo", "tintements en cascade, foule"), 4, 17, (c) => {
+  P("s05p4", t("estrade dorée de la place", "l'homme-lettres en pied, bras devant lui", "il ramasse les dollars : les pièces d'or filent des bouches de la foule vers ses mains", "plan large en contre-plongée, caméra qui monte lentement", "soleil orangé, éclats d'or", "pièces d'or, billets, halo", "tintements en cascade, foule"), 4, 17, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(relH(c, [mel(-0.6, 0.4, k), mel(2.8, 2.6, k), mel(5.0, 4.4, k)]), relH(c, [0, 2.3, 0.4]), 54, 0.5, 0.4));
+    return S(c, viser(relH(c, [mel(-1.4, -0.6, k), mel(0.45, 0.8, k), mel(4.2, 3.8, k)]), relH(c, [0, 2.6, 0.0]), 58, 0.5, 0.34));
   }),
-  P("s05p5", t("estrade dorée, foule floue derrière", "les mains dorées de l'homme-lettres", "ses mains en coupe débordent de pièces d'or et de billets : « à pleines mains »", "gros plan sur les mains, léger mouvement", "or éclatant", "pièces d'or, billets verts, halo", "tintements, froissements de billets"), 4, 20, (c) => {
+  P("s05p5", t("estrade dorée, foule floue derrière", "l'homme-lettres vu de trois quarts, bras devant lui", "une poignée de pièces d'or et de billets s'amoncelle dans ses mains : « à pleines mains »", "vue de trois quarts à hauteur de poitrine, léger rapprochement", "or éclatant", "pièces d'or, billets verts, halo", "tintements, froissements de billets"), 4, 20, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(relH(c, [mel(0.6, 0.2, k), mel(3.0, 2.7, k), mel(3.4, 2.9, k)]), relH(c, [0, 1.45, 1.1]), mel(46, 42, k), 0.5, 0.38));
+    return S(c, viser(relH(c, [mel(-5.6, -4.6, k), 1.9, mel(1.4, 2.4, k)]), relH(c, [0, 1.95, 0.5]), 54, 0.5, 0.45));
   }),
   P("s05p6", t("entrée de la place, rue derrière lui", "Léo en gros plan (veste corail, badge « LÉO »), bouche ouverte", "il saute, agite les bras et crie « LÉO ! » : c'est lui, mais personne ne tourne la tête", "gros plan de face, caméra qui tremble un peu", "soleil orangé, ombre longue", "bulle « LÉO ! », début de transparence", "cris étouffés, battements"), 4, 23, (c) => {
     const k = lisse(c.p);
@@ -198,7 +198,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p7", t("entrée de la place", "Léo de plus en plus translucide ; des passants le traversent sans le voir", "personne ne le voit : un passant marche à travers lui, un autre le frôle", "plan bas de côté, travelling lent", "soleil orangé, lueur froide autour de Léo", "transparence progressive de Léo, vignette", "souffle étouffé, murmure, drone qui s'installe"), 4, 27, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3(add(L_PLACE, [-2.0, 2.4, -4.0]), add(L_PLACE, [-1.2, 2.2, -3.2]), k), add(L_PLACE, [0, 2.2, 0]), mel(46, 42, k), 0.5, 0.4), { vignette: 0.5 });
+    return S(c, viser(mel3(add(L_PLACE, [-2.2, 2.4, -5.2]), add(L_PLACE, [-1.4, 2.2, -4.2]), k), add(L_PLACE, [0, 2.2, 0]), mel(48, 44, k), 0.5, 0.4), { vignette: 0.5 });
   }),
 
   // ======================= SCÈNE 6 — « Il s'est retourné : « Merci d'avoir fait de moi quelqu'un. » Je n'avais plus de prénom, plus un dollar. Et toi, que ferais-tu si ton prénom prenait ta place ? »
@@ -217,16 +217,16 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p4", t("entrée de la place, soir bleuté", "les mains vides de Léo, translucides", "plus un dollar : le compteur tombe à zéro (rouge)", "plan rapproché des mains, légère plongée", "crépuscule bleuté", "compteur rouge « 0 $ », transparence, vignette", "silence, goutte"), 5, 17, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(rel(c, "leo", [mel(0.7, 0.3, k), mel(2.3, 2.1, k), mel(2.9, 2.5, k)]), rel(c, "leo", [0, 1.35, 1.0]), mel(44, 40, k), 0.5, 0.34), { vignette: 0.6 });
+    return S(c, viser(rel(c, "leo", [mel(0.9, 0.5, k), mel(2.9, 2.6, k), mel(4.2, 3.6, k)]), rel(c, "leo", [0, 1.7, 0.4]), mel(46, 42, k), 0.5, 0.4), { vignette: 0.6 });
   }),
   P("s06p5", t("place principale au crépuscule, lanternes qui s'allument", "l'homme-lettres au centre de l'estrade, la foule immobile ; Léo minuscule au fond", "pluie d'or sur l'homme-lettres ; au loin, Léo presque invisible", "travelling latéral lent à hauteur d'homme", "crépuscule doré-bleu, lanternes dorées", "pluie de pièces et de billets, halo", "pluie d'or, nappe finale"), 5, 20, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3(add(H_ESTRADE, [7.2, 1.0, -3.2]), add(H_ESTRADE, [6.4, 1.6, -0.4]), k), mel3(add(H_ESTRADE, [-0.6, 3.6, 4.0]), add(H_ESTRADE, [-0.4, 3.4, 7.0]), k), 52, 0.5, 0.42), { vignette: 0.5, far: 340 });
+    return S(c, viser(mel3(add(H_ESTRADE, [6.2, 2.0, 5.6]), add(H_ESTRADE, [6.8, 3.2, 1.6]), k), add(H_ESTRADE, [0, 3.3, 0]), 54, 0.5, 0.42), { vignette: 0.5, far: 340 });
   }),
-  P("s06p6", t("place principale au crépuscule, estrade dorée", "l'homme-lettres vu de dos au premier plan sous une pluie d'or, Léo minuscule et translucide au fond de la rue", "il est le seul à compter désormais ; Léo n'est plus qu'une ombre pâle ; fondu au noir", "grand recul aérien à partir du dos de l'homme-lettres", "crépuscule doré-bleu, lanternes dorées", "pluie d'or, vignette, fondu au noir sur la dernière parole", "nappe finale, silence, noir"), 5, 25, (c) => {
+  P("s06p6", t("place principale au crépuscule, estrade dorée", "l'homme-lettres vu de dos au premier plan sous une pluie d'or, Léo minuscule et translucide au fond de la rue", "il est le seul à compter désormais ; Léo n'est plus qu'une ombre pâle ; fondu au noir", "recul en grue derrière l'homme-lettres, vers Léo au fond de la rue", "crépuscule doré-bleu, lanternes dorées", "pluie d'or, vignette, fondu au noir sur la dernière parole", "nappe finale, silence, noir"), 5, 25, (c) => {
     const d = D(c);
     const k = lisse(c.p);
-    return S(c, viser(mel3(add(H_ESTRADE, [0.8, 3.4, -5.4]), add(H_ESTRADE, [1.6, 8.4, -11.6]), k), mel3(add(H_ESTRADE, [0, 3.2, 12]), add(H_ESTRADE, [0, 2.0, 18]), k), mel(52, 58, k), 0.5, 0.4), { far: 360, fx: { vignette: 0.6, noir: NOIR(c, d) } });
+    return S(c, viser(mel3(add(H_ESTRADE, [3.0, 8.0, -10.0]), add(H_ESTRADE, [3.6, 12.5, -16.0]), k), mel3(add(H_ESTRADE, [0.3, 2.4, 14]), add(H_ESTRADE, [0.3, 2.0, 19.6]), k), mel(58, 60, k), 0.3, 0.4), { far: 360, fx: { vignette: 0.6, noir: NOIR(c, d) } });
   }),
 ];
 

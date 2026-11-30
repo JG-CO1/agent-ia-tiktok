@@ -44,7 +44,7 @@ export const echelleCitoyen = (i: number) => 0.92 + (i % 4) * 0.035;
 // ------------------------------------------------------------------ Lieux des personnages
 /** Léo dans la rue (scènes 1 et 2) et ses crieurs, tous tournés vers lui. */
 export const L_RUE: V3 = [0.4, 0, 32];
-export const POS_CRIEURS: V3[] = [[-3.4, 0, 27.4], [3.8, 0, 28.2], [-1.6, 0, 23.2], [2.6, 0, 22.0], [-4.8, 0, 19.2], [4.8, 0, 17.4], [0.6, 0, 14.6], [-3.4, 0, 11.4]];
+export const POS_CRIEURS: V3[] = [[-3.4, 0, 27.4], [3.8, 0, 28.2], [-0.6, 0, 27.0], [2.6, 0, 22.0], [-4.8, 0, 19.2], [4.8, 0, 17.4], [0.6, 0, 14.6], [-3.4, 0, 11.4]];
 export const L_CHAMBRE: V3 = IN([3.6, 0, -0.6]);
 /** Léo devant sa porte : sur le palier. */
 export const L_PALIER: V3 = locLeo([0.5, PALIER_H, 1.55]);
@@ -173,7 +173,8 @@ function trajetHomme(tMarche: number): { etapes: Etape[]; arrive: number } {
     [[0, ESTRADE_H, -8.2], 3.6],
     [H_ESTRADE, 4.4],
   ];
-  const etapes: Etape[] = [etape(-5, H_NAIT, "debout", { ry: Math.PI / 2 }), etape(tMarche, H_NAIT, "debout", { ry: Math.PI / 2 })];
+  // il n'existe qu'à partir du moment où les lettres se décollent (aucun plan ne le cadre avant)
+  const etapes: Etape[] = [etape(tMarche - 3.2, H_NAIT, "debout", { ry: Math.PI / 2 }), etape(tMarche, H_NAIT, "debout", { ry: Math.PI / 2 })];
   let tt = tMarche;
   let prev: V3 = H_NAIT;
   for (const [p, v] of wp) {

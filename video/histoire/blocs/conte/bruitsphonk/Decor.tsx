@@ -18,11 +18,12 @@ import {
   CHAMBRE, COL_D, COL_F, COL_G, COLONNES, ENC_CONE, ENCEINTES, EQ_Y0, FACADE, FENETRE, GAUCHE, DROITE, LAMPES, LIT, LUMINAIRES, MONITEUR, NEONS, NS, PALETTES, PERFUSION, PORTE_CH, PORTE_H, PORTE_W, PORTES_IMM, ROUTE, SEG_H, SEG_P, Z_FOND, Z_LOIN, CH_D, CH_H, CH_W,
   construireChambre, construireRue, type Colonne,
 } from "./monde";
-import { BPM0, PERIODE_BIP, beatAt, bips, bpmAt, enveloppe, groove, type Frappe, type Grille } from "./rythme";
+import { BPM0, PERIODE_BIP, beatAt, bpmAt, enveloppe, rythmeDe, type Frappe, type Rythme } from "./rythme";
 import { poseBruit, poseDansePhonk, posePatient, posePenche, poseToux, poseEcoute } from "./poses";
 import { texAnneau, texChiffres, texEcran, texNeon } from "./toile";
 import { POSTES } from "./histoire";
 
+export { rythmeDe };
 export const cielBruitsphonk = (e?: EtatConte) => e?.ciel ?? "#0B0620";
 
 export const lieuDe = (p: V3): "rue" | "chambre" => (p[0] < -300 ? "chambre" : "rue");
@@ -33,38 +34,6 @@ const alea = (i: number) => {
 const borne = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 // ------------------------------------------------------------------ Rythme : frappes, enveloppes, signal
-export type Rythme = { g1: Grille; g2: Grille; kicks: Frappe[]; bass: Frappe[]; cows: Frappe[]; bipsF: Frappe[]; bips: number[]; tMuffled: number; bMuffled: number };
-const cacheR = new WeakMap<object, Rythme>();
-export function rythmeDe(ev: Record<string, number>): Rythme {
-  const hit = cacheR.get(ev);
-  if (hit) return hit;
-  const g1: Grille = { tg: ev.tg, rampe: true };
-  const g2: Grille = { tg: ev.explose, rampe: false };
-  const b1 = beatAt(ev.fin1, g1);
-  const pts: Frappe[] = [
-    { t: ev.hook, v: 1.4, k: "kick" },
-    { t: ev.teaser1, v: 0.8, k: "bass" },
-    { t: ev.teaser2, v: 0.8, k: "cow" },
-    { t: ev.teaser2 + 0.3, v: 0.6, k: "cow" },
-    { t: ev.pas, v: 1, k: "bass" },
-    { t: ev.claque, v: 1.3, k: "kick" },
-    { t: ev.klaxon, v: 1.1, k: "cow" },
-  ];
-  pts.push(...groove(g1, 0, b1));
-  pts.push({ t: ev.kick, v: 2, k: "kick" }, { t: ev.kick, v: 1.5, k: "bass" });
-  const bMuffled = Math.ceil(beatAt(ev.suit - 0.1, g1) / 4) * 4;
-  const bEnd = beatAt(ev.vague1 + 0.4, g1);
-  pts.push(...groove(g1, bMuffled, bEnd, 0.55));
-  pts.push({ t: ev.explose, v: 2.2, k: "kick" }, { t: ev.explose, v: 2, k: "bass" });
-  pts.push(...groove(g2, 0, beatAt(ev.reveiller + 0.6, g2)));
-  const b = bips(ev.bip0, ev.repart, ev.reveiller + 3);
-  const bipsF: Frappe[] = b.map((t) => ({ t, v: 1, k: "bip" as const }));
-  const tri = (k: Frappe["k"]) => pts.filter((p) => p.k === k).sort((u, v) => u.t - v.t);
-  const R: Rythme = { g1, g2, kicks: tri("kick"), bass: tri("bass"), cows: tri("cow"), bipsF, bips: b, tMuffled: groove(g1, bMuffled, bMuffled + 1)[0]?.t ?? 0, bMuffled };
-  cacheR.set(ev, R);
-  return R;
-}
-
 export type Sig = { K: number; B: number; W: number; Pb: number; vol: number; volK: number; pbGain: number; vitesse: number; sombre: number };
 export function signal(T: number, R: Rythme, ev: Record<string, number>): Sig {
   const K = enveloppe(R.kicks, T, 0.13);
@@ -479,12 +448,12 @@ const PorteBlanche: React.FC<{ T: number; ev: Record<string, number>; S: Sig }> 
       {/* fond lumineux de l'embrasure */}
       <mesh position={[0, PORTE_H / 2, Z_FOND - 0.3]}>
         <planeGeometry args={[PORTE_W, PORTE_H]} />
-        <meshBasicMaterial color={new THREE.Color().setScalar(0.35 + 0.65 * Math.min(1, lum))} toneMapped={false} fog={false} />
+        <meshBasicMaterial color={new THREE.Color().setScalar(0.12 + 0.88 * Math.min(1, lum))} toneMapped={false} fog={false} />
       </mesh>
       <group position={[-w, 0, Z_FOND + 0.12]} rotation={[0, ang, 0]}>
         <mesh position={[w, PORTE_H / 2, 0]}>
           <boxGeometry args={[PORTE_W - 0.1, PORTE_H - 0.05, 0.14]} />
-          <meshBasicMaterial color={new THREE.Color().setScalar(0.62 + 0.38 * Math.min(1, lum))} toneMapped={false} />
+          <meshBasicMaterial color={new THREE.Color().setScalar(0.3 + 0.7 * Math.min(1, lum))} toneMapped={false} />
         </mesh>
         <mesh position={[w + 1.5, PORTE_H / 2 - 0.2, 0.09]}>
           <boxGeometry args={[0.28, 0.14, 0.12]} />
@@ -493,13 +462,13 @@ const PorteBlanche: React.FC<{ T: number; ev: Record<string, number>; S: Sig }> 
       </group>
       <Lueur p={[0, PORTE_H / 2, Z_FOND + 0.8]} s={12 + 10 * Math.min(1.6, lum)} c="#FFFFFF" o={Math.min(1, 0.25 + 0.5 * lum)} />
       <Lueur p={[0, 1.2, Z_FOND + 2.4]} s={9} c="#F4F6FF" o={Math.min(0.8, 0.2 * lum)} />
-      <Tache p={[0, 0.16, Z_FOND + 4.5]} s={[10, 10]} c="#FFFFFF" o={Math.min(0.9, 0.25 + 0.3 * lum)} />
+      <Tache p={[0, 0.16, Z_FOND + 4.5]} s={[10, 10]} c="#FFFFFF" o={Math.min(0.6, 0.2 + 0.2 * lum)} />
       {ouv > 0.02 && (
         <>
-          <Faisceau p={[0, 3.2, Z_FOND + 0.4]} dir={[0, -0.12, 1]} long={26} rayon={5.2} c="#FFFFFF" o={0.14 * ouv} />
-          <Faisceau p={[-0.8, 3.0, Z_FOND + 0.4]} dir={[-0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.1 * ouv} />
-          <Faisceau p={[0.8, 3.0, Z_FOND + 0.4]} dir={[0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.1 * ouv} />
-          <Tache p={[0, 0.17, Z_FOND + 9]} s={[16, 20]} c="#FFFFFF" o={0.5 * ouv} />
+          <Faisceau p={[0, 3.2, Z_FOND + 0.4]} dir={[0, -0.12, 1]} long={26} rayon={5.2} c="#FFFFFF" o={0.06 * ouv} />
+          <Faisceau p={[-0.8, 3.0, Z_FOND + 0.4]} dir={[-0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.04 * ouv} />
+          <Faisceau p={[0.8, 3.0, Z_FOND + 0.4]} dir={[0.32, -0.1, 1]} long={22} rayon={3.6} c="#F4F6FF" o={0.04 * ouv} />
+          <Tache p={[0, 0.17, Z_FOND + 9]} s={[16, 20]} c="#FFFFFF" o={0.3 * ouv} />
         </>
       )}
     </>
@@ -644,7 +613,7 @@ const LigneECG: React.FC<{ T: number; beats: number[]; ev: Record<string, number
         const x = (((u % W_BAL) + W_BAL) % W_BAL) / W_BAL;
         let y = valeurECG(u, beats, amp);
         let X = (x - 0.5) * w * 0.74 - w * 0.08;
-        let Y = y * h * 0.3 - h * 0.1;
+        let Y = y * h * 0.4 - h * 0.12;
         if (px >= 0 && x < px) {
           // retour de balayage : le ruban se coupe
           att.setXYZ(i * 2, X, Y + ep, 0);
@@ -666,8 +635,12 @@ const LigneECG: React.FC<{ T: number; beats: number[]; ev: Record<string, number
     rempli(geo, 0.011 * h);
     rempli(geoG, 0.032 * h);
   });
+  const amp = ev ? (T < ev.repart ? 0.7 : 1.0) : 1;
+  const xc = (((T % W_BAL) + W_BAL) % W_BAL) / W_BAL;
+  const yc = valeurECG(T, beats, () => amp);
   return (
     <>
+      <Lueur p={[(xc - 0.5) * w * 0.74 - w * 0.08, yc * h * 0.4 - h * 0.12, 0.03]} s={0.42} c="#D8FFE6" o={0.95} />
       <mesh geometry={geoG} frustumCulled={false} renderOrder={6}>
         <meshBasicMaterial color="#3DFF8A" transparent opacity={0.28} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} fog={false} />
       </mesh>

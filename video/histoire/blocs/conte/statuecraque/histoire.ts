@@ -41,22 +41,24 @@ export const OUEST = -Math.PI / 2;
 export const versCentre = (x: number, z: number) => Math.atan2(-x, -z);
 export const H_LIT = 1.47; // pelvis d'un avatar assis sur le matelas (échelle 0,9)
 export const H_COUCHE = 1.72; // plan médian d'un avatar couché sur le dos
-export const THEO_ASSIS: V3 = CH([-7.0, 0, 0]);
-export const THEO_COUCHE: V3 = CH([-4.7, 0, 0]);
+export const THEO_ASSIS: V3 = CH([-7.5, 0, 0]);
+export const THEO_COUCHE: V3 = CH([-5.2, 0, 0]);
 export const THEO_RUE: V3 = RU([-6.0, 0, -2.4]);
 export const POL1_RUE: V3 = RU([-3.9, 0, -4.9]);
 export const POL2_RUE: V3 = RU([1.4, 0, -5.4]);
 export const FOULE: Record<string, V3> = {
-  v1: [-6.8, 0, 10.4],
-  v2: [-4.4, 0, 12.2],
-  v3: [-1.0, 0, 9.4],
-  v4: [4.9, 0, 11.2],
-  v5: [1.6, 0, 12.8],
-  v6: [7.4, 0, 9.2],
+  v1: [-7.4, 0, 8.3],
+  v2: [-5.9, 0, 9.1],
+  v3: [-2.6, 0, 11.4],
+  v4: [5.4, 0, 10.2],
+  v5: [1.6, 0, 11.8],
+  v6: [8.6, 0, 7.4],
 };
-export const THEO_PLACE: V3 = [-3.0, 0, 8.6];
-export const STATUE_FINAL: V3 = CH([-4.4, 0, 3.15]);
+export const THEO_PLACE: V3 = [0.2, 0, 8.0];
+export const STATUE_FINAL: V3 = CH([-6.0, 0, 2.75]);
 export const STATUE_PORTE: V3 = CH([9.9, 0, 0]);
+export const STATUE_CHEMIN: V3 = CH([2.5, 0, 3.4]);
+export const VITESSE_STATUE = 3.3;
 
 // ------------------------------------------------------------------ Événements
 export function evenements(mot: Mot): Record<string, number> {
@@ -101,6 +103,8 @@ export function evenements(mot: Mot): Record<string, number> {
     porte1: mot(5, 3) + 0.95,
     apparait: mot(5, 3) + 0.55,
     entre0: mot(5, 7),
+    statueA: mot(5, 7) + duree(STATUE_PORTE, STATUE_CHEMIN, VITESSE_STATUE),
+    statueB: mot(5, 7) + duree(STATUE_PORTE, STATUE_CHEMIN, VITESSE_STATUE) + duree(STATUE_CHEMIN, STATUE_FINAL, VITESSE_STATUE),
     fing,
     avance: mot(5, 18) + 0.2,
     penche: mot(5, 21),
@@ -178,19 +182,19 @@ export function etatStatuePlace(T: number, ev: Record<string, number>): EtatStat
 
 /** Statue dans la chambre : bras le long du corps, yeux lumineux, doigts qui se replient un à un, buste qui se penche sur le lit. */
 export function etatStatueChambre(T: number, ev: Record<string, number>): EtatStatue {
-  const leve = lis((T - (ev.fing - 0.6)) / 0.7); // l'avant-bras remonte devant la poitrine
+  const leve = lis((T - (ev.fing - 1.0)) / 0.7); // l'avant-bras remonte devant la poitrine
   const pli = (i: number) => lis((T - (ev.fing + 0.25 * i)) / 0.2);
   const doigts: EtatStatue["doigts"] = [0.12 + 0.78 * pli(0), 0.82 + 0.1 * pli(1), 0.2 + 0.7 * pli(2), 0.26 + 0.64 * pli(3), 0.32 + 0.6 * pli(4)];
   const pench = lis((T - ev.avance) / 1.3);
   return {
-    levee: -0.35 * leve - 0.85 * pench,
+    levee: -0.35 * leve * (1 - pench) - 1.9 * pench,
     ecart: 0.12,
-    coude: -1.45 * leve + 0.65 * pench,
+    coude: -1.45 * leve * (1 - pench) - 0.15 * pench,
     poignet: [0.1, 0],
-    roulis: -1.35 * leve * (1 - pench) + 0.0,
+    roulis: -1.35 * leve,
     doigts,
-    tete: [0.05 * Math.sin(T * 0.8), 0.1 + 0.35 * pench],
-    torse: 0.95 * pench,
+    tete: [0.05 * Math.sin(T * 0.8) + 0.65 * pench, 0.1 - 0.35 * pench],
+    torse: 0.6 * pench,
     yeux: lis((T - ev.apparait) / 0.35),
     eclairs: { epaule: 0, coude: 0, poignet: 0, doigts: [0, 1, 2, 3, 4].map((i) => eclat(T, ev.fing + 0.25 * i)), cou: 0, index: 0 },
   };
@@ -268,16 +272,15 @@ export function habitants(mot: Mot): Habitant[] {
     ]),
   );
   // la statue : seule la position et le cap servent (le corps est dessiné par Decor)
-  const cheminA: V3 = CH([2.5, 0, 3.4]);
-  const vit = 3.4;
-  const tA = ev.entre0 + marche(STATUE_PORTE, cheminA, vit);
-  const tB = tA + marche(cheminA, STATUE_FINAL, vit);
+  const cheminA = STATUE_CHEMIN;
+  const tA = ev.statueA;
+  const tB = ev.statueB;
   out.push(
     dep("statue", T_POL1, 0.1, E_STATUE_CH, [
       pt(-1, STATUE_PORTE, "debout", OUEST, "sinistre"),
       pt(ev.entre0, STATUE_PORTE, "marche", undefined, "sinistre"),
       pt(tA, cheminA, "marche", undefined, "sinistre"),
-      pt(tB, STATUE_FINAL, "debout", versChambre(STATUE_FINAL, THEO_ASSIS), "sinistre"),
+      pt(tB, STATUE_FINAL, "debout", NORD, "sinistre"),
     ]),
   );
 
