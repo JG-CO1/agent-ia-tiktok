@@ -1,0 +1,3 @@
+Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/vent, conte/choc, conte/coeur, conte/drone-a, conte/drone-b, conte/drone-c, conte/grincement, conte/halo, conte/murmure, statuecraque/aiguille, statuecraque/aiguille-bond, statuecraque/bip, statuecraque/cloche, statuecraque/crack-cou, statuecraque/crack-doigt, statuecraque/crack-doigt-b, statuecraque/crack-loin, statuecraque/crack-pierre, statuecraque/crack-pierre-b, statuecraque/frottement, statuecraque/impact-pierre, statuecraque/lampe-bzz, statuecraque/pas-pierre, statuecraque/respiration, statuecraque/sanglots, statuecraque/tension, statuecraque/vent
