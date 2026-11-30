@@ -208,9 +208,10 @@ export const PLANS: PlanGen[] = [
   P("s03p4", t("place, la statue au centre, voisins massés autour", "voisins qui pointent du doigt et lèvent les yeux, statue de pierre", "tout le monde regarde la statue : elle a changé de position", "orbite lente autour de la statue", "jour gris", "brume pâle", "chuchotements"), 2, 12, (c) => {
     return etat(c, "place", orb([0, 6.5, 0], [26, 20], [0.55, -0.15], [5.5, 8], c.p, 56, 0.45), 0.3);
   }),
-  P("s03p5", t("main droite de la statue, doigts de pierre le long du manteau (la pose de départ)", "la statue : index tendu, doigts relâchés", "rien ne bouge encore : l'index est tendu", "gros plan de la main en trois quarts, poussée très lente", "jour gris, ombre sur la paume", "teinte froide (souvenir)", "silence, vent"), 2, 16, (c) => {
-    const k = lisse(c.p);
-    return etat(c, "place", viser(plus(MAIN_STATUE, [mel(3.9, 3.5, k), 0.35, mel(3.4, 3.0, k)]), plus(MAIN_STATUE, [0, 0, 0]), 32, 0.5, 0.42), 0.4, { fx: { vignette: 0.4, teinte: ["#7FB2E0", 0.35] } });
+  P("s03p5", "debug", 2, 16, (c) => {
+    const v = c.p < 0.34 ? 0 : c.p < 0.67 ? 1 : 2;
+    const cams: Cam[] = [viser([0, 8, 22], [0, 7, 0], 40, 0.5, 0.45), viser([7, 5.2, 7], [1.8, 4.6, 0.1], 30, 0.5, 0.45), viser([1.8, 4.8, 6.5], [1.8, 4.6, 0.1], 26, 0.5, 0.45)];
+    return etat(c, "place", cams[v], 0.1);
   }),
   P("s03p6", t("main droite de la statue, mêmes angle et lumière que le plan précédent", "la statue : l'index se plie, plus qu'avant", "l'index craque et se plie : fissure lumineuse, poussière de pierre, comparaison nette avec la pose de départ", "gros plan de la main, même cadrage que le plan précédent, secousse", "jour gris", "fissure blanche, flash sec, poussière", "craquement sourd de pierre"), 2, 19, (c) => {
     const k = lisse(c.p);
