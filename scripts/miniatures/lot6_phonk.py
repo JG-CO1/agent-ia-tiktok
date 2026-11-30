@@ -120,80 +120,73 @@ arr[..., 0] = decale(arr[..., 0], 7)
 arr[..., 2] = decale(arr[..., 2], -7)
 bg = Image.fromarray(arr)
 
-# ------------------------------------------------------------------ 2. la porte : chambre sombre vue à travers l'ouverture
-lit = L.charger(BRUT / "miniature-brut-lit.png")
-SX0, SY0, S = 30, 195, 0.75
-sw, sh = int((WX1 - WX0) / S), int((WY1 - WY0) / S)
-cr = lit.crop((SX0, SY0, SX0 + sw, SY0 + sh)).resize((WX1 - WX0, WY1 - WY0), Image.LANCZOS)
+# ------------------------------------------------------------------ 2. la porte : chambre sombre, le double couché en grand, le moniteur complet au-dessus
+ww, wh = WX1 - WX0, WY1 - WY0
+
+
 def nuit_de(img, g=2.5, tint=(0.14, 0.42, 1.0), expo=0.78):
     a = np.asarray(img).astype(np.float32) / 255
     return Image.fromarray(np.clip((a ** g) * np.array(tint, np.float32) * expo * 255, 0, 255).astype(np.uint8))
 
 
-cr = nuit_de(cr)
-ww, wh = cr.size
-gx = np.linspace(-1, 1, ww)[None, :]
-gy = np.linspace(-1, 1, wh)[:, None]
-sombre = np.clip(1.0 - 0.5 * (gx ** 2) - 0.3 * np.clip(gy, 0, 1) ** 2 - 0.7 * np.clip(-gy, 0, 1), 0.06, 1)
-cr = Image.fromarray((np.asarray(cr).astype(np.float32) * sombre[..., None]).astype(np.uint8))
+# (a) moniteur cardiaque complet (rendu « moni », t = 37 s), en haut de l'ouverture
+moni = L.charger(BRUT / "miniature-brut-moni.png")
+SM = 0.42
+MY = -221  # y de collage du rendu réduit dans la fenêtre : le cadre du moniteur commence à y = 22
+moni_s = nuit_de(moni.resize((int(W * SM), int(H * SM)), Image.LANCZOS), g=2.2, tint=(0.16, 0.45, 1.0), expo=0.85)
+win = Image.new("RGB", (ww, wh), tuple(int(c) for c in np.asarray(moni_s)[40, 30]))
+win.paste(moni_s, (0, MY))
+wdraw = ImageDraw.Draw(win)
+# écran repeint : fond noir quadrillé + ligne ECG (le cœur repart : pics de plus en plus rapprochés et hauts)
+sx0, sy0, sx1, sy1 = int(142 * SM), int(652 * SM) + MY, int(1000 * SM), int(1200 * SM) + MY
+wdraw.polygon([(sx0, sy0), (sx1, sy0 - 5), (sx1, sy1 - 4), (int(310 * SM), sy1 - 4), (int(310 * SM), int(1100 * SM) + MY), (sx0, int(1100 * SM) + MY)], fill=(0, 12, 24))
+for gx_ in range(sx0 + 6, sx1, 20):
+    wdraw.line((gx_, sy0 - 4, gx_, sy1 - 4), fill=(5, 44, 62), width=1)
+for gy_ in range(sy0 + 6, sy1, 20):
+    wdraw.line((sx0, gy_, sx1, gy_), fill=(5, 44, 62), width=1)
+yb = sy0 + int((sy1 - sy0) * 0.66)
+ecg_w = [(sx0 + 4, yb)]
+x = sx0 + 4
+for i, (gap, amp) in enumerate([(52, 22), (44, 48), (38, 78), (32, 112), (28, 140), (26, 150)]):
+    x += gap
+    ecg_w += [(x - 8, yb), (x - 3, yb - amp * 0.12), (x + 2, yb + amp * 0.18), (x + 7, yb - amp), (x + 13, yb + amp * 0.42), (x + 18, yb)]
+    x += 22
+ecg_w += [(sx1 - 2, yb)]
+pic = ecg_w[-9]
+ecg = Image.new("L", (ww, wh), 0)
+ImageDraw.Draw(ecg).line(ecg_w, fill=255, width=7, joint="curve")
+ecg_full = calque_masque()
+ecg_full.paste(ecg, (WX0, WY0))
+pic_full = (WX0 + pic[0], WY0 + pic[1])
 
-
-def wpos(sx, sy):
-    """Coordonnées du brut « lit » -> miniature."""
-    return (WX0 + (sx - SX0) * S, WY0 + (sy - SY0) * S)
-
-
-# moniteur : l'écran est repeint — fond noir quadrillé, ligne ECG lumineuse : plate, puis le cœur repart (pics qui s'emballent)
-mon = Image.new("RGB", (W, H), (0, 0, 0))
-wm = Image.new("L", (W, H), 0)
-ecg = calque_masque()
-mx0, mx1 = wpos(392, 0)[0], WX1
-my0, my1 = wpos(0, 440)[1], wpos(0, 878)[1]
-dm = ImageDraw.Draw(mon)
-dm.rectangle((mx0, my0, mx1, my1), fill=(0, 14, 24))
-for gxx in range(int(mx0) + 8, int(mx1), 28):
-    dm.line((gxx, my0, gxx, my1), fill=(6, 48, 66), width=2)
-for gyy in range(int(my0) + 8, int(my1), 28):
-    dm.line((mx0, gyy, mx1, gyy), fill=(6, 48, 66), width=2)
-ImageDraw.Draw(wm).rectangle((mx0, my0, mx1, my1), fill=255)
-yb = (my0 + my1) / 2 + 40
-pts = [(mx0, yb), (mx0 + 14, yb), (mx0 + 24, yb - 14), (mx0 + 34, yb), (mx0 + 44, yb), (mx0 + 50, yb + 14), (mx0 + 58, yb - 120),
-       (mx0 + 66, yb + 50), (mx0 + 74, yb), (mx0 + 86, yb), (mx0 + 96, yb - 22), (mx0 + 102, yb + 16), (mx0 + 112, yb - 190), (mx0 + 124, yb + 92), (mx0 + 134, yb), (mx1, yb)]
-pic = pts[12]
-de2 = ImageDraw.Draw(ecg)
-de2.line(pts, fill=255, width=9, joint="curve")
+# (b) le double, couché dans le lit, vu du pied : rendu « patient » (t = 37 s), visage de Kaï, éclairé par la lueur froide du moniteur
+pat = Image.open(BRUT / "miniature-brut-patient.png").convert("RGB")
+dp = ImageDraw.Draw(pat)
+for (p0, p1) in [((420, 668), (522, 652)), ((600, 656), (702, 670))]:  # sourcils de Kaï (détendus), même teinte que les siens
+    dp.line([p0, p1], fill=(26, 24, 26), width=22)
+    for q in (p0, p1):
+        dp.ellipse((q[0] - 11, q[1] - 11, q[0] + 11, q[1] + 11), fill=(26, 24, 26))
+SP = 0.72
+PX0, PY0 = 242, 351  # fenêtre source (632 x 1243) du brut « patient »
+patch_src = pat.crop((PX0, PY0, PX0 + int(ww / SP) + 1, PY0 + int((wh - 275) / SP) + 1))
+patch = nuit_de(patch_src, g=1.45, tint=(0.52, 0.80, 1.0), expo=0.95).resize((ww, wh - 275), Image.LANCZOS)
+# lumière : le visage est le point le plus clair, le reste plonge dans l'ombre
+px, py = np.meshgrid(np.arange(ww, dtype=np.float32), np.arange(wh - 275, dtype=np.float32))
+fcx, fcy = (541 - PX0) * SP, (700 - PY0) * SP
+dist = np.hypot((px - fcx) / 300, (py - fcy) / 330)
+lum = 0.38 + 0.9 * np.exp(-dist ** 2 * 1.6)
+patch = Image.fromarray(np.clip(np.asarray(patch).astype(np.float32) * lum[..., None] + np.exp(-dist ** 2 * 2.0)[..., None] * np.array([6, 22, 40]), 0, 255).astype(np.uint8))
+fond = np.clip((np.arange(wh - 275, dtype=np.float32) - 8) / 100, 0, 1)[:, None] * np.ones((1, ww), np.float32)
+win.paste(patch, (0, 275), Image.fromarray((fond * 255).astype(np.uint8)))
 cr_full = Image.new("RGB", (W, H), (0, 0, 0))
-cr_full.paste(cr, (WX0, WY0))
-# le double, agrandi et éclairé par la lueur du moniteur (même caméra, patch détouré en ellipse floue)
-PS = S * 1.55
-fx, fy = wpos(205, 1062)
-patch_src = lit.crop((0, 930, 480, 1340))
-patch = nuit_de(patch_src, g=1.35, tint=(0.62, 0.86, 1.0), expo=1.0).resize((int(480 * PS), int(410 * PS)), Image.LANCZOS)
-px0, py0 = int(fx - 205 * PS), int(fy - (1062 - 930) * PS)
-pm = calque_masque()
-ImageDraw.Draw(pm).ellipse((fx - 250, fy - 170, fx + 290, fy + 210), fill=255)
-pm = pm.filter(ImageFilter.GaussianBlur(45))
-pcal = Image.new("RGB", (W, H), (0, 0, 0))
-pcal.paste(patch, (px0, py0))
-pcov = calque_masque()
-pcov.paste(Image.new("L", patch.size, 255), (px0, py0))
-cr_full = Image.composite(pcal, cr_full, ImageChops.multiply(pm, pcov))
-cr_full = Image.composite(mon, cr_full, wm)
-# lueur de l'ECG (cyan puis cœur blanc)
-cr_full = lueur(cr_full, ecg, (0, 190, 255), 22, 1.6)
-cr_full = lueur(cr_full, ecg, (60, 235, 255), 6, 1.0)
-cr_full = lueur(cr_full, ecg.filter(ImageFilter.MinFilter(5)), (255, 255, 255), 1.2, 1.0)
-cr_full = L.halo(cr_full, pic[0], pic[1], 260, (60, 210, 255), 0.9)
-# le double dans le lit : sa lumière vient du moniteur (face pâle bleutée, bien lisible)
-cr_full = L.halo(cr_full, fx + 20, fy - 10, 420, (60, 150, 255), 0.5)
-# ondulations du battement autour du double (le cœur qui repart), coupées par l'ouverture
-bat = calque_masque()
-db = ImageDraw.Draw(bat)
-for i, rad in enumerate((150, 225, 300)):
-    db.ellipse((fx + 20 - rad, fy + 40 - rad * 0.8, fx + 20 + rad, fy + 40 + rad * 0.8), outline=int(230 - i * 70), width=5)
-cr_full = lueur(cr_full, bat, (40, 190, 255), 5, 1.0)
-cr_full = lueur(cr_full, bat, (210, 245, 255), 0, 0.3)
-cr_full = L.halo(cr_full, mx0 + 90, yb - 40, 520, (20, 150, 255), 0.5)
+cr_full.paste(win, (WX0, WY0))
+# lueurs : ECG, puis lumière cyan du moniteur sur le double
+cr_full = lueur(cr_full, ecg_full, (0, 190, 255), 20, 1.7)
+cr_full = lueur(cr_full, ecg_full, (60, 235, 255), 5, 1.0)
+cr_full = lueur(cr_full, ecg_full.filter(ImageFilter.MinFilter(3)), (255, 255, 255), 1.0, 1.0)
+cr_full = L.halo(cr_full, pic_full[0], pic_full[1], 260, (60, 210, 255), 0.9)
+fx, fy = WX0 + fcx, WY0 + 275 + fcy
+cr_full = L.halo(cr_full, fx, fy - 40, 520, (70, 170, 255), 0.45)
 
 # fenêtre : on découpe l'ouverture
 masque_fen = calque_masque()
@@ -278,38 +271,39 @@ dg.ellipse((gx0 - 8, gy0 - 2, gx0 - 2, gy0 + 10), fill=(255, 255, 255, 255))
 im = Image.alpha_composite(im.convert("RGBA"), goutte.filter(ImageFilter.GaussianBlur(0.7))).convert("RGB")
 
 # ------------------------------------------------------------------ 5. éléments phonk secondaires : petit cowbell stylisé qui vibre
-def cowbell(im, cx, cy, ech=1.0, ang=-14):
-    c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(c)
+def cowbell(im, cx, cy, ech=1.0, ang=-12):
+    """Vrai cowbell : cloche évasée (tronc de pyramide) vue d'un peu dessous, ouverture sombre, anse à barre, reflet métallique."""
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
 
     def P(pts):
-        out = []
-        for (x, y) in pts:
-            x, y = x * ech, y * ech
-            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-            out.append((cx + x * ca - y * sa, cy + x * sa + y * ca))
-        return out
-    d.arc(P([(-18, -86)])[0] + P([(18, -50)])[0], 180, 360, fill=(190, 225, 255, 255), width=int(9 * ech))  # anse
-    d.polygon(P([(-40, -46), (40, -46), (62, 40), (-62, 40)]), fill=(25, 105, 225, 255))  # corps
-    d.polygon(P([(-40, -46), (-14, -46), (-34, 40), (-62, 40)]), fill=(110, 200, 255, 255))  # reflet
-    d.polygon(P([(-40, -46), (40, -46), (36, -30), (-36, -30)]), fill=(215, 242, 255, 255))  # épaule
-    d.polygon(P([(-62, 40), (62, 40), (62, 54), (-62, 54)]), fill=(6, 22, 70, 255))  # ouverture
-    d.polygon(P([(-20, -16), (20, -16), (26, 24), (-26, 24)]), fill=(8, 40, 130, 255))  # fente
+        return [(cx + (x * ca - y * sa) * ech, cy + (x * sa + y * ca) * ech) for (x, y) in pts]
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(c)
+    d.polygon(P([(-18, -62), (-12, -62), (-12, -50), (-18, -50)]), fill=(150, 195, 240, 255))  # anse : montants + barre
+    d.polygon(P([(12, -62), (18, -62), (18, -50), (12, -50)]), fill=(150, 195, 240, 255))
+    d.polygon(P([(-22, -72), (22, -72), (22, -62), (-22, -62)]), fill=(200, 235, 255, 255))
+    d.polygon(P([(-46, 46), (46, 46), (64, 58), (-28, 58)]), fill=(3, 14, 52, 255))  # ouverture vue d'un peu dessous
+    d.polygon(P([(26, -50), (46, -58), (66, 50), (46, 46)]), fill=(14, 62, 170, 255))  # flanc droit dans l'ombre
+    d.polygon(P([(-26, -50), (26, -50), (46, -58), (-6, -58)]), fill=(225, 246, 255, 255))  # dessus
+    for i, col in enumerate([(205, 238, 255), (130, 205, 255), (60, 150, 245), (32, 108, 225)]):  # face avant : dégradé métallique
+        x0 = -26 + i * 13
+        d.polygon(P([(x0, -50), (x0 + 13.5, -50), (x0 * 1.77 + 24, 46) if False else (-46 + (i + 1) * 23.1, 46), (-46 + i * 23, 46)]), fill=(*col, 255))
+    d.line(P([(-14, -44), (-30, 40)]), fill=(255, 255, 255, 200), width=max(2, int(4 * ech)))  # reflet
+    d.line(P([(-46, 46), (46, 46)]), fill=(220, 245, 255, 255), width=max(2, int(4 * ech)))  # lèvre
     out = Image.alpha_composite(im.convert("RGBA"), c.filter(ImageFilter.GaussianBlur(0.6)))
     m = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(m).polygon(P([(-40, -46), (40, -46), (62, 40), (-62, 40)]), fill=255)
-    out = lueur(out.convert("RGB"), m, (40, 170, 255), 22, 0.9)
-    # arcs de vibration de part et d'autre
+    ImageDraw.Draw(m).polygon(P([(-26, -50), (26, -50), (66, 50), (-46, 46)]), fill=255)
+    out = lueur(out.convert("RGB"), m, (40, 170, 255), 24, 0.9)
     v = Image.new("L", (W, H), 0)
     dv = ImageDraw.Draw(v)
-    for s in (-1, 1):
-        for i, rad in enumerate((84, 112, 140)):
-            dv.arc((cx - rad, cy - rad, cx + rad, cy + rad), (0 if s > 0 else 180) - 26 + ang, (0 if s > 0 else 180) + 26 + ang, fill=int(235 - i * 60), width=6)
+    for sgn in (-1, 1):
+        for i, rad in enumerate((96, 126, 156)):
+            dv.arc((cx - rad, cy - rad, cx + rad, cy + rad), (0 if sgn > 0 else 180) - 24 + ang, (0 if sgn > 0 else 180) + 24 + ang, fill=int(235 - i * 60), width=6)
     out = lueur(out, v, (30, 170, 255), 4, 1.0)
     return lueur(out, v, (200, 245, 255), 0, 0.4)
 
 
-im = cowbell(im, 215, 585, 1.0, -10)
+im = cowbell(im, 215, 590, 1.25, -10)
 
 # ------------------------------------------------------------------ 6. lumière, particules, vignette, grain
 im = L.particules(im, n=140, couleur=(150, 225, 255), graine=9, zone=(0, 460, W, 1560), taille=(1.5, 5.0), alpha=(70, 210))

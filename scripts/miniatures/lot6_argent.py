@@ -278,7 +278,7 @@ def construire():
     l_col, l_mask = decouper_leo()
     l_col = L.etalonner(l_col, contraste=1.22, saturation=1.05, luminosite=0.9)
     S_L = 0.78
-    lc, lm = poser(im, l_col, l_mask, S_L, (318, 1235), (562, 916))
+    lc, lm = poser(im, l_col, l_mask, S_L, (330, 1235), (562, 916))
     lm = ImageChops.multiply(lm, Image.fromarray((np.clip((1700 - np.arange(H)[:, None] * np.ones((1, W))) / 200, 0, 1) * 255).astype(np.uint8)))
     # éclairage : sombre à gauche, contre-jour or à droite, tête qui se perd dans le noir en haut
     xx = np.linspace(0, 1, W, dtype=np.float32)[None, :]
@@ -304,6 +304,8 @@ def construire():
     ombre = lm.filter(ImageFilter.GaussianBlur(35))
     im = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), im, ombre.point(lambda v: int(v * 0.5)))
     im = Image.composite(lc, im, lm)
+    # la lumière dorée du double frappe le côté droit du visage de Léo
+    im = Image.composite(L.halo(im, 600, 1330, 420, (255, 170, 50), 0.4), im, lm)
     # liseré de bord intérieur doré, léger
     inter = ImageChops.subtract(lm, lm.filter(ImageFilter.MinFilter(9)))
     a = arr(im)
@@ -316,8 +318,8 @@ def finitions(im):
     # billets et pièces flottants (peu nombreux)
     rnd = random.Random(4)
     for taille, rot, (x, y), fl, w_ in [
-        (62, 25, (150, 400), 0, 0),
-        (46, -30, (975, 450), 1.5, 0),
+        (56, 25, (105, 175), 0, 0),
+        (44, -30, (975, 175), 1.5, 0),
         (88, 10, (985, 1500), 5, 0),
     ]:
         im = coller(im, piece(taille, rot), x, y, flou_px=fl, lueur=((255, 190, 40), 10, 0.5))
