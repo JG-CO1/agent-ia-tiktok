@@ -73,6 +73,33 @@
       "commentaire_epingle": "Tu dictes tes prompts à Claude Code ?"
     },
     {
+      "id": "2026-12-03-1-safe-anything-audit-securite",
+      "titre": "safe-anything : un scan de sécurité en une commande",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-03T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "safe-anything scanne ton code en une commande : failles XSS, injections SQL, secrets qui ont fuité. Un scan propre ne prouve pas que le code est sûr. Tu scannes ton code avant de publier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #safeanything #apprendresurtiktok",
+      "commentaire_epingle": "Tu scannes ton code avant de publier ?"
+    },
+    {
+      "id": "2026-12-03-2-paperclip-equipe-agents-service",
+      "titre": "Idée à tester : cadrer une équipe d'agents avec Paperclip",
+      "format": "business",
+      "heure_tiktok": "2026-12-03T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester, sans revenu promis : cadrer une équipe d'agents IA avec Paperclip (budgets, alertes, validations). Quelle tâche tu confierais à une équipe d'agents ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #paperclip #apprendresurtiktok",
+      "commentaire_epingle": "Quelle tâche tu confierais à une équipe d'agents ?"
+    },
+    {
+      "id": "2026-12-03-3-claude-code-2-1-332-compaction",
+      "titre": "Claude Code 2.1.332 : la compaction corrigée",
+      "format": "actu",
+      "heure_tiktok": "2026-12-03T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Code 2.1.332 corrige deux problèmes de compaction : « Prompt is too long » après des échecs répétés, et un résumé qui dépassait la limite. Ça t'est déjà arrivé en pleine session ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
+    },
+    {
       "id": "2026-11-30-2-archify-ecto",
       "titre": "Mettre un projet en schéma interactif : une idée à tester",
       "format": "business",
@@ -87,30 +114,6 @@
       "heure_tiktok": "2026-11-30T07:15:00.000Z",
       "etat": "publiee",
       "legende": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7 (tant que la session tourne). Tu automatiserais quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-29-3-caveman-ecto",
-      "titre": "Claude Code : un skill pour que l'agent parle moins",
-      "format": "decouverte",
-      "heure_tiktok": "2026-11-29T17:15:00.000Z",
-      "etat": "publiee",
-      "legende": "caveman : un skill pour que ton agent Claude Code dise moins. Le dépôt propose aussi un proxy local, à part. Tu préfères des réponses courtes ou détaillées ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #caveman #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-29-2-obsidian-ecto",
-      "titre": "Idée de service : mettre en ordre des notes Obsidian avec Claude",
-      "format": "business",
-      "heure_tiktok": "2026-11-29T13:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Le dépôt obsidian-skills fonctionne avec Claude Code. Idée à tester : remettre en ordre les notes d'un indépendant. Tu proposerais ça à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #obsidian #apprendresurtiktok"
-    },
-    {
-      "id": "2026-11-29-1-graphify-ecto",
-      "titre": "Claude Code : transforme ton code en graphe interrogeable",
-      "format": "decouverte",
-      "heure_tiktok": "2026-11-29T07:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Graphify transforme ton code en graphe que tu interroges depuis Claude Code. Sur quel projet tu l'essaierais ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #graphify #apprendresurtiktok"
     }
   ]
 }
