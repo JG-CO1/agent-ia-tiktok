@@ -157,7 +157,7 @@
     ],
     "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 50,
@@ -167,9 +167,22 @@
     "youtube": {
       "id": "VJ_mOLECTxc",
       "url": "https://youtube.com/shorts/VJ_mOLECTxc",
-      "statut": "programme",
-      "verifie_le": "2026-11-28T21:42:58.789Z",
-      "programme_pour": "2026-12-01T17:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-01T17:15:00Z",
+      "verifie_le": "2026-12-01T21:28:15.174Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7714450477160613910",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-01T21:28:53.896Z"
+    },
+    "instagram": {
+      "conteneur": "18177288550415126",
+      "media_id": "18184223920433396",
+      "permalien": "https://www.instagram.com/reel/Dga8pfwt9yj/",
+      "statut": "publie",
+      "verifie_le": "2026-12-01T21:30:25.372Z"
     }
   },
   "journal": [
@@ -227,6 +240,11 @@
       "date": "2026-11-28T21:42:58.790Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-01T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-01T21:30:25.372Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/Dga8pfwt9yj/"
     }
   ]
 }

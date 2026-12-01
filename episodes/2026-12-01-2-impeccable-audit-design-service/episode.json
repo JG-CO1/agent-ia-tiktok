@@ -247,7 +247,7 @@
     ],
     "commentaire_epingle": "À quel petit commerce tu proposerais un audit de design ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 48,
@@ -257,9 +257,22 @@
     "youtube": {
       "id": "loCPXZZOxKs",
       "url": "https://youtube.com/shorts/loCPXZZOxKs",
-      "statut": "programme",
-      "verifie_le": "2026-11-28T13:55:22.872Z",
-      "programme_pour": "2026-12-01T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-01T13:15:00Z",
+      "verifie_le": "2026-12-01T21:26:40.004Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7714447389813671958",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-01T21:27:19.772Z"
+    },
+    "instagram": {
+      "conteneur": "18177288445415126",
+      "media_id": "17923310556245921",
+      "permalien": "https://www.instagram.com/reel/Dga8aphhc1q/",
+      "statut": "publie",
+      "verifie_le": "2026-12-01T21:28:10.353Z"
     }
   },
   "journal": [
@@ -352,6 +365,11 @@
       "date": "2026-11-28T13:55:22.872Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-01T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-01T21:28:10.354Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/Dga8aphhc1q/"
     }
   ]
 }
