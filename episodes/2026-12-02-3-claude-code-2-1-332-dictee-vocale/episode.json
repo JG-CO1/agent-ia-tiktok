@@ -191,9 +191,16 @@
     "youtube": {
       "id": "FDGVAPUKudE",
       "url": "https://youtube.com/shorts/FDGVAPUKudE",
-      "statut": "programme",
-      "verifie_le": "2026-11-29T13:49:40.004Z",
-      "programme_pour": "2026-12-02T17:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-02T17:15:00Z",
+      "verifie_le": "2026-12-02T17:36:45.300Z"
+    },
+    "instagram": {
+      "conteneur": "18177501157415126",
+      "media_id": "18379954126211139",
+      "permalien": "https://www.instagram.com/reel/DgdG0q2t02e/",
+      "statut": "publie",
+      "verifie_le": "2026-12-02T17:37:34.134Z"
     }
   },
   "journal": [
@@ -256,6 +263,11 @@
       "date": "2026-11-29T13:49:40.004Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-02T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-02T17:37:34.134Z",
+      "etape": "publication",
+      "message": "TikTok : ERREUR TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 20261202173646334BC0160D30D9BAFB73) | Instagram : Reel publié https://www.instagram.com/reel/DgdG0q2t02e/"
     }
   ]
 }

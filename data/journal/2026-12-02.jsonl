@@ -5,3 +5,12 @@
 {"date":"2026-12-02T12:27:03.737Z","niveau":"ok","etape":"legendes","message":"12 légende(s) TikTok, dont 4 brouillon(s) à publier"}
 {"date":"2026-12-02T14:37:35.848Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
 {"date":"2026-12-02T14:37:44.697Z","niveau":"ok","etape":"legendes","message":"11 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-02T17:33:11.471Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-12-02T17:33:16.325Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7714761055276943382)"}
+{"date":"2026-12-02T17:34:38.982Z","niveau":"ok","etape":"publication","message":"2026-12-02-1-rtk-tokens-commandes : TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgdGfR-h6bs/"}
+{"date":"2026-12-02T17:34:42.503Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7714761333983741954)"}
+{"date":"2026-12-02T17:36:45.193Z","niveau":"ok","etape":"publication","message":"2026-12-02-2-open-design-maquettes-service : TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgdGvxmhvNp/"}
+{"date":"2026-12-02T17:36:47.021Z","niveau":"erreur","etape":"tiktok","message":"TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 20261202173646334BC0160D30D9BAFB73)"}
+{"date":"2026-12-02T17:37:35.073Z","niveau":"warn","etape":"publication","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale : TikTok : ERREUR TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 20261202173646334BC0160D30D9BAFB73) | Instagram : Reel publié https://www.instagram.com/reel/DgdG0q2t02e/"}
+{"date":"2026-12-02T17:37:35.079Z","niveau":"info","etape":"publication","message":"3 épisode(s) traité(s)"}
+{"date":"2026-12-02T17:37:35.714Z","niveau":"ok","etape":"legendes","message":"10 légende(s) TikTok, dont 6 brouillon(s) à publier"}

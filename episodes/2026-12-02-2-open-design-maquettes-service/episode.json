@@ -272,7 +272,7 @@
     ],
     "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 57,
@@ -282,9 +282,22 @@
     "youtube": {
       "id": "20I6p6d13t0",
       "url": "https://youtube.com/shorts/20I6p6d13t0",
-      "statut": "programme",
-      "verifie_le": "2026-11-29T13:48:57.409Z",
-      "programme_pour": "2026-12-02T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-02T13:15:00Z",
+      "verifie_le": "2026-12-02T17:34:39.077Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7714761333983741954",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-02T17:35:17.355Z"
+    },
+    "instagram": {
+      "conteneur": "18177500839415126",
+      "media_id": "18067874798524714",
+      "permalien": "https://www.instagram.com/reel/DgdGvxmhvNp/",
+      "statut": "publie",
+      "verifie_le": "2026-12-02T17:36:42.793Z"
     }
   },
   "journal": [
@@ -377,6 +390,11 @@
       "date": "2026-11-29T13:48:57.409Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-02T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-02T17:36:42.793Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgdGvxmhvNp/"
     }
   ]
 }

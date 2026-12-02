@@ -44,7 +44,8 @@
       "titre": "rtk : ton agent lit moins de sortie de commande",
       "format": "decouverte",
       "heure_tiktok": "2026-12-02T07:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": true,
       "legende": "rtk réduit les tokens des commandes que lance ton agent : le dépôt indique 60 à 90 % de tokens en moins. Quelle commande te coûte le plus de tokens ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #rtk #apprendresurtiktok",
       "commentaire_epingle": "Quelle commande te coûte le plus de tokens ?"
     },
@@ -53,7 +54,8 @@
       "titre": "Idée à tester : des maquettes avec Open Design",
       "format": "business",
       "heure_tiktok": "2026-12-02T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": true,
       "legende": "Open Design crée des prototypes et des présentations et se branche à Claude Code. Idée à tester (aucun revenu promis) : une première maquette pour un petit commerce. Quel commerce de ta ville en aurait besoin ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #opendesign #apprendresurtiktok",
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
@@ -92,14 +94,6 @@
       "etat": "a_venir",
       "legende": "Claude Code 2.1.332 corrige deux problèmes de compaction : « Prompt is too long » après des échecs répétés, et un résumé qui dépassait la limite. Ça t'est déjà arrivé en pleine session ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
-    },
-    {
-      "id": "2026-11-30-3-claude-ship-ecto",
-      "titre": "Claude Ship : Claude relit, corrige, peut approuver des PR",
-      "format": "actu",
-      "heure_tiktok": "2026-11-30T17:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Claude Ship : Claude relit, corrige et peut approuver des pull requests si la politique de ton équipe l'autorise (bêta, plans Team et Enterprise). Tu laisserais une IA approuver tes PR ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeship #apprendresurtiktok"
     }
   ]
 }

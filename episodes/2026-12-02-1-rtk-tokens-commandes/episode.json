@@ -235,7 +235,7 @@
     ],
     "commentaire_epingle": "Quelle commande te coûte le plus de tokens ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 56,
@@ -245,9 +245,22 @@
     "youtube": {
       "id": "n6L769cQxKA",
       "url": "https://youtube.com/shorts/n6L769cQxKA",
-      "statut": "programme",
-      "verifie_le": "2026-11-29T13:48:15.588Z",
-      "programme_pour": "2026-12-02T07:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-02T07:15:00Z",
+      "verifie_le": "2026-12-02T17:33:12.449Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7714761055276943382",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-02T17:33:50.891Z"
+    },
+    "instagram": {
+      "conteneur": "18177500722415126",
+      "media_id": "17996198219851751",
+      "permalien": "https://www.instagram.com/reel/DgdGfR-h6bs/",
+      "statut": "publie",
+      "verifie_le": "2026-12-02T17:34:36.107Z"
     }
   },
   "journal": [
@@ -330,6 +343,11 @@
       "date": "2026-11-29T13:48:15.588Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-02T09:00:00+01:00"
+    },
+    {
+      "date": "2026-12-02T17:34:36.107Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgdGfR-h6bs/"
     }
   ]
 }

@@ -1166,6 +1166,81 @@
         "permalien": "https://www.instagram.com/reel/Dga8pfwt9yj/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-02-1-rtk-tokens-commandes",
+      "date": "2026-12-02T09:00:00+01:00",
+      "titre": "rtk : ton agent lit moins de sortie de commande",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "rtk : un proxy en ligne de commande qui résume la sortie des commandes lues par l'agent pour consommer moins de tokens",
+      "sources": [
+        "https://github.com/rtk-ai/rtk",
+        "https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/README.md"
+      ],
+      "youtube": {
+        "id": "n6L769cQxKA",
+        "url": "https://youtube.com/shorts/n6L769cQxKA",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7714761055276943382",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "17996198219851751",
+        "permalien": "https://www.instagram.com/reel/DgdGfR-h6bs/",
+        "statut": "publie"
+      }
+    },
+    {
+      "id": "2026-12-02-2-open-design-maquettes-service",
+      "date": "2026-12-02T13:00:00+01:00",
+      "titre": "Idée à tester : des maquettes avec Open Design",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : proposer des maquettes à de petits commerces avec Open Design branché à Claude Code",
+      "sources": [
+        "https://github.com/nexu-io/open-design",
+        "https://raw.githubusercontent.com/nexu-io/open-design/refs/heads/main/README.md"
+      ],
+      "youtube": {
+        "id": "20I6p6d13t0",
+        "url": "https://youtube.com/shorts/20I6p6d13t0",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7714761333983741954",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18067874798524714",
+        "permalien": "https://www.instagram.com/reel/DgdGvxmhvNp/",
+        "statut": "publie"
+      }
+    },
+    {
+      "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
+      "date": "2026-12-02T19:00:00+01:00",
+      "titre": "Claude Code : dictée vocale jusqu'à 10 minutes",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Code 2.1.332 : la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes au lieu de 2",
+      "sources": [
+        "https://code.claude.com/docs/en/changelog"
+      ],
+      "youtube": {
+        "id": "FDGVAPUKudE",
+        "url": "https://youtube.com/shorts/FDGVAPUKudE",
+        "statut": "public"
+      },
+      "instagram": {
+        "media_id": "18379954126211139",
+        "permalien": "https://www.instagram.com/reel/DgdG0q2t02e/",
+        "statut": "publie"
+      }
     }
   ]
 }
