@@ -14,3 +14,4 @@
 {"date":"2026-12-02T17:37:35.073Z","niveau":"warn","etape":"publication","message":"2026-12-02-3-claude-code-2-1-332-dictee-vocale : TikTok : ERREUR TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 20261202173646334BC0160D30D9BAFB73) | Instagram : Reel publié https://www.instagram.com/reel/DgdG0q2t02e/"}
 {"date":"2026-12-02T17:37:35.079Z","niveau":"info","etape":"publication","message":"3 épisode(s) traité(s)"}
 {"date":"2026-12-02T17:37:35.714Z","niveau":"ok","etape":"legendes","message":"10 légende(s) TikTok, dont 6 brouillon(s) à publier"}
+{"date":"2026-12-02T22:44:56.620Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
