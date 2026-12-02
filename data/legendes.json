@@ -10,15 +10,6 @@
       "legende": "lot-map : une carte vivante pour voir ce que fait Claude Code en direct, en local. Tu l'essaies ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
     },
     {
-      "id": "2026-11-30-3-claude-ship-ecto",
-      "titre": "Claude Ship : Claude relit, corrige, peut approuver des PR",
-      "format": "actu",
-      "heure_tiktok": "2026-11-30T17:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Claude Ship : Claude relit, corrige et peut approuver des pull requests si la politique de ton équipe l'autorise (bêta, plans Team et Enterprise). Tu laisserais une IA approuver tes PR ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeship #apprendresurtiktok"
-    },
-    {
       "id": "2026-12-01-1-planning-with-files-reprise-clear",
       "titre": "planning-with-files : ton agent reprend après /clear",
       "format": "decouverte",
@@ -101,6 +92,14 @@
       "etat": "a_venir",
       "legende": "Claude Code 2.1.332 corrige deux problèmes de compaction : « Prompt is too long » après des échecs répétés, et un résumé qui dépassait la limite. Ça t'est déjà arrivé en pleine session ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
+    },
+    {
+      "id": "2026-11-30-3-claude-ship-ecto",
+      "titre": "Claude Ship : Claude relit, corrige, peut approuver des PR",
+      "format": "actu",
+      "heure_tiktok": "2026-11-30T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Ship : Claude relit, corrige et peut approuver des pull requests si la politique de ton équipe l'autorise (bêta, plans Team et Enterprise). Tu laisserais une IA approuver tes PR ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeship #apprendresurtiktok"
     },
     {
       "id": "2026-11-30-2-archify-ecto",
