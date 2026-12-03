@@ -167,7 +167,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {!miniature && minutage.voix && <Audio src={staticFile(minutage.voix)} />}
       {!miniature && sons.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.t * fps))} durationInFrames={Math.max(1, Math.min(totalFrames, Math.round((s.duree ?? 4) * fps)))} layout="none">
-          <Audio src={staticFile(s.src)} loop={s.boucle} volume={s.enveloppe ? (f) => s.volume * interpolate(f, s.enveloppe!.map((x) => x[0] * fps), s.enveloppe!.map((x) => x[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : s.volume} />
+          <Audio src={staticFile(s.src)} loop={s.boucle} loopVolumeCurveBehavior="extend" volume={s.enveloppe ? (f) => s.volume * interpolate(f, s.enveloppe!.map((x) => x[0] * fps), s.enveloppe!.map((x) => x[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : s.volume} />
         </Sequence>
       ))}
     </AbsoluteFill>
