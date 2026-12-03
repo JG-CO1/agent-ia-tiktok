@@ -1,0 +1,71 @@
+{
+  "mise_en_scene": "bebeshorloge",
+  "episode": "bebes-horloge",
+  "titre": "TOUS LES BÉBÉS NAISSENT LE MÊME JOUR… ET LES VIEUX ONT DISPARU",
+  "publication": {
+    "titre": "Dans cette ville, tous les bébés naissent le même jour… et tous les vieux ont disparu",
+    "bio": [
+      "Cette nuit, quarante-sept bébés sont nés à la même minute, et aucun ne pleurait.",
+      "Au même moment, tous les anciens de la ville se sont volatilisés, et l'horloge de la mairie tourne à l'envers."
+    ],
+    "question": "Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Bebes",
+      "#Mystere",
+      "#TwistFinal",
+      "#Storytime"
+    ]
+  },
+  "twist": "Les bébés ne sont pas nouveaux : ce sont les anciens de la ville que l'horloge rembobine tous ensemble jusqu'à zéro. Le bébé qui porte les lunettes de sa grand-mère murmure sa phrase fétiche ; à l'aube elle ne se souvient plus de rien.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, tous les bébés naissent le même jour. Cette nuit, à trois heures trente-trois, quarante-sept bébés sont nés en même temps."
+    },
+    {
+      "titre": "Le silence",
+      "texte": "Moi, c'est Tom, et ma mère est infirmière. À la maternité, aucun bébé ne pleurait. Tous fixaient le plafond, une marque rouge au poignet, en forme d'aiguille."
+    },
+    {
+      "titre": "Les disparus",
+      "texte": "Le plus étrange : tous les vieux de la ville avaient disparu. Leurs maisons étaient vides. Leurs lunettes, leurs pipes et leurs bijoux, posés dans les berceaux.",
+      "rythme": 0.98
+    },
+    {
+      "titre": "L'horloge",
+      "texte": "Sur la place, l'horloge de la mairie tournait à l'envers. À chaque minute, elle reculait d'une année. Les gens regardaient ça, sans comprendre.",
+      "rythme": 0.97
+    },
+    {
+      "titre": "Le berceau",
+      "texte": "J'ai suivi ma mère jusqu'au berceau treize. Un bébé m'a attrapé le doigt. Il portait les lunettes cassées de ma grand-mère Odette, et son regard sévère.",
+      "rythme": 0.96
+    },
+    {
+      "titre": "Le twist",
+      "texte": "Il a murmuré : « Mange ta soupe, Tom. » Ils ne sont pas nés. Ce sont nos anciens, que la ville rembobine tous ensemble, jusqu'à zéro.",
+      "rythme": 0.95
+    },
+    {
+      "titre": "La fin",
+      "texte": "À l'aube, l'horloge s'est arrêtée sur zéro. Mamie m'a souri sans savoir qui j'étais. Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?",
+      "rythme": 0.95
+    }
+  ],
+  "cloture": "Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?",
+  "id": "bebes-horloge",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "tts": "piper",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "piper": {
+    "length_scale": 0.9,
+    "pause_phrase": 0.26,
+    "pause_virgule": 0.09,
+    "pause_scene": 0.16
+  }
+}
