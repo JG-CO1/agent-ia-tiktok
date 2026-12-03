@@ -197,8 +197,21 @@
     ],
     "commentaire_epingle": "Quel écran tu designerais en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 67,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/67",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "ba9UVpslVZY",
+      "url": "https://youtube.com/shorts/ba9UVpslVZY",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T17:39:29.139Z",
+      "programme_pour": "2026-12-04T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T17:17:18.206Z",
@@ -249,6 +262,16 @@
       "date": "2026-12-03T17:37:03.774Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T17:38:57.310Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/67"
+    },
+    {
+      "date": "2026-12-03T17:39:29.139Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-04T09:00:00+01:00"
     }
   ]
 }

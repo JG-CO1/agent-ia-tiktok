@@ -180,8 +180,21 @@
     ],
     "commentaire_epingle": "Quelle règle tu mettrais en premier dans REVIEW.md ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 68,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/68",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "J9EVKmsQVdg",
+      "url": "https://youtube.com/shorts/J9EVKmsQVdg",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T17:40:15.368Z",
+      "programme_pour": "2026-12-04T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T17:17:18.508Z",
@@ -222,6 +235,16 @@
       "date": "2026-12-03T17:37:08.226Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T17:39:43.337Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/68"
+    },
+    {
+      "date": "2026-12-03T17:40:15.368Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-04T13:00:00+01:00"
     }
   ]
 }

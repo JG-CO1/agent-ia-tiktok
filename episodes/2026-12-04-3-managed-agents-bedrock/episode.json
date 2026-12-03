@@ -191,8 +191,21 @@
     ],
     "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 69,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/69",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "C6lf-0svb-A",
+      "url": "https://youtube.com/shorts/C6lf-0svb-A",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T17:41:04.430Z",
+      "programme_pour": "2026-12-04T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T17:17:18.805Z",
@@ -238,6 +251,16 @@
       "date": "2026-12-03T17:37:12.383Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T17:40:32.099Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/69"
+    },
+    {
+      "date": "2026-12-03T17:41:04.430Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-04T19:00:00+01:00"
     }
   ]
 }

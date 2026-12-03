@@ -599,3 +599,19 @@
 {"date":"2026-12-03T17:37:12.383Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-03T17:37:12.383Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-03T17:37:12.383Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-03T17:38:53.389Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : ba9UVpslVZY [uploaded]"}
+{"date":"2026-12-03T17:38:57.310Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/67"}
+{"date":"2026-12-03T17:38:58.475Z","niveau":"info","etape":"youtube","message":"ba9UVpslVZY : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-03T17:39:29.139Z","niveau":"ok","etape":"youtube","message":"ba9UVpslVZY programmée pour 2026-12-04T07:15:00Z"}
+{"date":"2026-12-03T17:39:31.782Z","niveau":"ok","etape":"revue","message":"2026-12-04-1-screenbench-design-multi-ecrans approuvé"}
+{"date":"2026-12-03T17:39:39.116Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : J9EVKmsQVdg [uploaded]"}
+{"date":"2026-12-03T17:39:43.337Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/68"}
+{"date":"2026-12-03T17:39:44.771Z","niveau":"info","etape":"youtube","message":"J9EVKmsQVdg : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-03T17:40:15.368Z","niveau":"ok","etape":"youtube","message":"J9EVKmsQVdg programmée pour 2026-12-04T13:15:00Z"}
+{"date":"2026-12-03T17:40:20.244Z","niveau":"ok","etape":"revue","message":"2026-12-04-2-review-md-relecture-service approuvé"}
+{"date":"2026-12-03T17:40:28.454Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : C6lf-0svb-A [uploaded]"}
+{"date":"2026-12-03T17:40:32.099Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/69"}
+{"date":"2026-12-03T17:40:33.682Z","niveau":"info","etape":"youtube","message":"C6lf-0svb-A : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-03T17:41:04.430Z","niveau":"ok","etape":"youtube","message":"C6lf-0svb-A programmée pour 2026-12-04T17:15:00Z"}
+{"date":"2026-12-03T17:41:06.961Z","niveau":"ok","etape":"revue","message":"2026-12-04-3-managed-agents-bedrock approuvé"}
+{"date":"2026-12-03T17:41:07.380Z","niveau":"ok","etape":"legendes","message":"13 légende(s) TikTok, dont 10 brouillon(s) à publier"}
