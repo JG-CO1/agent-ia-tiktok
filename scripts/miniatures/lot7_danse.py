@@ -1,0 +1,319 @@
+"""
+Miniature lot 7 · VIDEO_01_DANSE (récit `danse-miroir`) — « ELLE NOUS IMITE ».
+100 % local : rendus 3D bruts du moteur Remotion/Three.js (monde conte/dansemiroir) + Pillow/numpy. Régénération (toujours sous flock) :
+  flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature danse-miroir scripts/miniatures/lot7_danse_<nom>.json
+  pour <nom> dans : lina_a   (Lina de face, terrifiée, bras droit levé, t = 20,25 s, fond vert incrustable),
+                    reflet_b (le Reflet géant vu en contre-plongée depuis le pied de l'estrade, bras gauche levé, t = 20,25 s),
+                    maya_a   (Maya en larmes assise dans la salle de danse, t = 45,5 s, fond vert incrustable).
+  python3 scripts/miniatures/lot7_danse.py
+Sortie : output/video_01_danse/miniature.jpg (1080×1920).
+Composition : ciel violet électrique / bleu nuit, le Reflet noir cerné de blanc dresse le bras gauche, Lina (premier plan, détourée)
+lève le bras droit : les deux poses sont symétriques comme dans un miroir ; un grand miroir fissuré suspendu dans le ciel montre Maya en larmes
+(le twist) ; halos magenta, faisceaux, confettis, étincelles, texte intégré en haut.
+"""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+sys.path.insert(0, "scripts")
+import miniature_lib as L
+
+BRUT = Path("histoires/sorties/danse-miroir")
+SORTIE = Path("output/video_01_danse/miniature.jpg")
+W, H = L.W, L.H
+TEXTE = ["ELLE NOUS", "IMITE"]  # " ".join(TEXTE) == "ELLE NOUS IMITE"
+assert " ".join(TEXTE) == "ELLE NOUS IMITE"
+
+VIOLET = (120, 40, 255)
+MAGENTA = (255, 30, 190)
+NUIT = (8, 12, 60)
+rng = np.random.default_rng(71)
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+
+
+def flou(m, r):
+    return m.filter(ImageFilter.GaussianBlur(r))
+
+
+def arr(im):
+    return np.asarray(im).astype(np.float32)
+
+
+def img(a):
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def m01(m):
+    return np.asarray(m).astype(np.float32) / 255.0
+
+
+def screen(base, couleur, a):
+    """Éclaircit `base` (float HxWx3) avec `couleur` pondérée par le masque `a` (HxW, 0..1)."""
+    c = np.array(couleur, np.float32)
+    return 255 - (255 - base) * (1 - np.clip(a, 0, 1)[..., None] * c / 255)
+
+
+def rampe(l, stops):
+    xs = [s[0] for s in stops]
+    out = np.zeros(l.shape + (3,), np.float32)
+    for k in range(3):
+        out[..., k] = np.interp(l, xs, [s[1][k] for s in stops])
+    return out
+
+
+def affine(im, S, ox, oy, mode=Image.BICUBIC, fill=(0, 0, 0)):
+    """Échelle S puis translation (ox, oy) : (x, y) du brut -> (S x + ox, S y + oy)."""
+    return im.transform((W, H), Image.AFFINE, (1 / S, 0, -ox / S, 0, 1 / S, -oy / S), resample=mode, fillcolor=fill)
+
+
+def cle_vert(im):
+    """Retourne (rgb dévert, alpha 0..1) d'un brut sur fond vert pur."""
+    a = arr(im)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    vert = np.clip((g - np.maximum(r, b) - 25) / 70, 0, 1)
+    a[..., 1] = np.where(vert > 0, np.minimum(g, np.maximum(r, b) + 6), g)
+    return a, 1 - vert
+
+
+def composante(alpha, seed, seuil=0.5):
+    """Ne garde que la composante connexe (alpha > seuil) contenant `seed` (x, y)."""
+    m = Image.fromarray(((alpha > seuil) * 255).astype(np.uint8))
+    ImageDraw.floodfill(m, seed, 128)
+    return (np.asarray(m) == 128).astype(np.float32)
+
+
+# =============================================================== 1. fond : ciel violet électrique, le Reflet géant
+S_R, DX_R, DY_R, AY_R = 1.12, 14, -34, 900
+reflet = L.charger(BRUT / "miniature-brut-reflet_b.png")
+reflet_t = affine(reflet, S_R, 540 - 540 * S_R + DX_R, AY_R - AY_R * S_R + DY_R, fill=(150, 90, 190))
+a = arr(reflet_t) / 255.0
+lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+lg = np.clip(lum, 0, 1) ** 1.85
+ramp = rampe(lg, [(0.0, (2, 1, 14)), (0.05, (10, 6, 48)), (0.18, (36, 14, 124)), (0.36, (104, 26, 214)), (0.56, (214, 32, 188)), (0.78, (255, 108, 218)), (1.0, (255, 236, 255))])
+fond = 0.86 * ramp + 0.14 * a * 255 * np.array([0.8, 0.5, 1.0], np.float32)
+# le noir du Reflet reste noir profond
+noir = np.clip((0.07 - lum) / 0.05, 0, 1)
+fond = fond * (1 - noir[..., None]) + noir[..., None] * np.array([3, 2, 12], np.float32)
+
+# ciel : plus sombre et bleu nuit en haut et sur les côtés (le texte et les personnages ressortent), lumière magenta derrière la tête du Reflet
+hx, hy = 540 + (500 - 540) * S_R + DX_R, AY_R + (745 - AY_R) * S_R + DY_R  # centre de la tête du Reflet
+haut = np.clip((620 - yy) / 620, 0, 1) ** 1.2
+fond = fond * (1 - 0.70 * haut[..., None]) + haut[..., None] * np.array(NUIT, np.float32) * 0.55
+bords = np.clip((np.abs(xx - 540) - 330) / 330, 0, 1) ** 1.4
+fond = fond * (1 - 0.45 * bords[..., None]) + bords[..., None] * np.array([6, 10, 70], np.float32) * 0.5
+glow_t = np.clip(1 - np.hypot((xx - hx) / 520, (yy - hy) / 600), 0, 1) ** 1.7
+fond = screen(fond, (255, 40, 200), glow_t * 0.75)
+fond = screen(fond, (160, 90, 255), np.clip(1 - np.hypot((xx - hx) / 900, (yy - 400) / 520), 0, 1) ** 2.2 * 0.35)
+base = img(fond)
+
+# faisceaux de projecteurs qui descendent des coins vers le Reflet
+base = L.faisceau(base, 40, -30, hx - 40, hy + 120, largeur0=26, largeur1=190, couleur=(255, 60, 210), alpha=0.5)
+base = L.faisceau(base, 1060, -30, hx + 60, hy + 80, largeur0=26, largeur1=170, couleur=(90, 80, 255), alpha=0.5)
+base = L.faisceau(base, 540, -60, hx, hy - 40, largeur0=16, largeur1=120, couleur=(200, 150, 255), alpha=0.3)
+
+# le liseré blanc du Reflet « brille » : bloom violet/magenta sur les pixels très clairs de l'original qui touchent le noir
+lis = np.clip((lum - 0.9) / 0.08, 0, 1)
+near_noir = flou(img(noir * 255), 9)
+lis = lis * np.clip(m01(near_noir) * 5, 0, 1)
+lis_m = img(lis * 255)
+b = arr(base)
+b = screen(b, (255, 60, 215), m01(flou(lis_m, 26)) * 2.2)
+b = screen(b, (170, 120, 255), m01(flou(lis_m, 9)) * 1.4)
+b = screen(b, (255, 235, 255), m01(flou(lis_m, 2.2)) * 0.9)
+base = img(b)
+
+# =============================================================== 2. le grand miroir fissuré, suspendu dans le ciel : Maya en larmes (le twist)
+maya = Image.open(BRUT / "miniature-brut-maya_a.png").convert("RGB")
+ma_rgb, ma_al = cle_vert(maya)
+MCX0, MCY0, MCX1, MCY1 = 70, 250, 1010, 1180  # recadrage tête + bras de Maya dans le brut
+ma_al = ma_al * (yy < 1270)
+MW, MH = 360, 520  # taille du miroir (avant rotation)
+EPAIS = 20
+glace = np.zeros((MH, MW, 3), np.float32)
+gy, gx = np.mgrid[0:MH, 0:MW].astype(np.float32)
+t_ = gy / MH
+glace[...] = np.array([38, 14, 120], np.float32) * (1 - t_[..., None]) + np.array([150, 30, 190], np.float32) * t_[..., None]
+glace += np.clip(1 - np.hypot((gx - MW * 0.5) / (MW * 0.6), (gy - MH * 0.62) / (MH * 0.5)), 0, 1)[..., None] ** 1.6 * np.array([150, 60, 140], np.float32)
+# Maya : duotone violet / magenta, lumineuse
+mm = ma_rgb[MCY0:MCY1, MCX0:MCX1]
+mal = ma_al[MCY0:MCY1, MCX0:MCX1]
+sc_m = (MW - 2 * EPAIS) / (MCX1 - MCX0) * 1.02
+mm_i = Image.fromarray(np.clip(mm, 0, 255).astype(np.uint8)).resize((int(mm.shape[1] * sc_m), int(mm.shape[0] * sc_m)), Image.LANCZOS)
+mal_i = Image.fromarray((mal * 255).astype(np.uint8)).resize(mm_i.size, Image.LANCZOS)
+ma_a = arr(mm_i) / 255.0
+ml = 0.3 * ma_a[..., 0] + 0.59 * ma_a[..., 1] + 0.11 * ma_a[..., 2]
+duo = rampe(np.clip(ml, 0, 1) ** 0.9, [(0.0, (10, 4, 50)), (0.25, (70, 24, 170)), (0.55, (200, 60, 210)), (0.8, (255, 170, 235)), (1.0, (255, 245, 255))])
+ma_c = 0.62 * duo + 0.38 * ma_a * 255 * np.array([1.0, 0.8, 1.1], np.float32)
+px_m, py_m = (MW - mm_i.size[0]) // 2 + 6, MH - mm_i.size[1] + 18 - 20
+g_img = img(glace)
+g_img.paste(img(ma_c), (px_m, py_m), mal_i)
+glace = arr(g_img)
+# reflets de verre : deux bandes diagonales claires
+for x0, wd, al in ((-60, 60, 0.13), (70, 22, 0.1), (150, 120, 0.07)):
+    bande = np.clip(1 - np.abs((gx + gy * 0.55) - (x0 + MW * 0.5)) / wd, 0, 1)
+    glace = screen(glace, (255, 235, 255), bande * al)
+# fissures dans le verre (marche aléatoire depuis l'impact en haut à droite)
+fis = Image.new("L", (MW, MH), 0)
+df = ImageDraw.Draw(fis)
+
+
+def fissure(x, y, ang, n, pas, jit, larg, prof=0):
+    pts = [(x, y)]
+    for _ in range(n):
+        ang += rng.normal(0, jit)
+        x += math.cos(ang) * pas * rng.uniform(0.6, 1.3)
+        y += math.sin(ang) * pas * rng.uniform(0.6, 1.3)
+        pts.append((x, y))
+        if prof < 2 and rng.random() < 0.3:
+            fissure(x, y, ang + rng.choice([-1, 1]) * rng.uniform(0.5, 1.1), max(2, n // 2), pas * 0.8, jit * 1.2, max(1, larg - 1), prof + 1)
+    df.line(pts, fill=255, width=larg, joint="curve")
+
+
+for ang0 in (2.2, 1.6, 2.9, 0.9, 3.5, 1.1):
+    fissure(MW * 0.72, MH * 0.2, ang0, 9, 26, 0.35, 3)
+fis_a = m01(fis)
+glace = screen(glace, (255, 80, 220), m01(flou(fis, 5)) * 1.6)
+glace = screen(glace, (255, 240, 255), fis_a * 0.95)
+g_img = img(glace)
+# calque du miroir : glace + cadre arrondi en haut (arche), liseré blanc + biseau
+CW, CH = MW + 80, MH + 80
+cal = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
+ox, oy = 40, 40
+arche = Image.new("L", (CW, CH), 0)
+da = ImageDraw.Draw(arche)
+da.rounded_rectangle((ox, oy, ox + MW, oy + MH), radius=54, fill=255)
+da.rectangle((ox, oy + 120, ox + MW, oy + MH), fill=255)
+inter = Image.new("L", (CW, CH), 0)
+di = ImageDraw.Draw(inter)
+di.rounded_rectangle((ox + EPAIS, oy + EPAIS, ox + MW - EPAIS, oy + MH - EPAIS), radius=36, fill=255)
+di.rectangle((ox + EPAIS, oy + 120, ox + MW - EPAIS, oy + MH - EPAIS), fill=255)
+cadre_m = ImageChops.subtract(arche, inter)
+# cadre : dégradé blanc rosé -> violet clair, arêtes plus claires
+cg = np.zeros((CH, CW, 3), np.float32)
+cy_, cx_ = np.mgrid[0:CH, 0:CW].astype(np.float32)
+tc = np.clip((cy_ - oy) / MH, 0, 1)
+cg[...] = (np.array([255, 245, 255], np.float32) * (1 - tc[..., None]) + np.array([190, 120, 255], np.float32) * tc[..., None])
+cadre_i = img(cg)
+glace_big = Image.new("RGB", (CW, CH), (0, 0, 0))
+glace_big.paste(g_img, (ox, oy))
+cal_rgb = Image.composite(cadre_i, glace_big, cadre_m)
+cal_a = ImageChops.lighter(inter, cadre_m)
+# biseau intérieur sombre (profondeur du cadre)
+bis = ImageChops.subtract(inter, inter.filter(ImageFilter.MinFilter(9)))
+cal_rgb = img(arr(cal_rgb) * (1 - 0.45 * m01(flou(bis, 3))[..., None]))
+cal = cal_rgb.convert("RGBA")
+cal.putalpha(cal_a)
+ROT = -7
+cal_r = cal.rotate(ROT, resample=Image.BICUBIC, expand=True)
+MX, MY = 70, 420  # position (coin haut-gauche du calque tourné)
+base_a = base.convert("RGBA")
+# halo magenta + violet autour du miroir
+halo_m = Image.new("L", (W, H), 0)
+halo_m.paste(cal_r.getchannel("A"), (MX, MY))
+b = arr(base)
+b = screen(b, (255, 40, 200), m01(flou(halo_m.filter(ImageFilter.MaxFilter(15)), 40)) * 1.15)
+b = screen(b, (150, 90, 255), m01(flou(halo_m.filter(ImageFilter.MaxFilter(5)), 12)) * 0.9)
+base = img(b)
+base_a = base.convert("RGBA")
+base_a.alpha_composite(cal_r, (MX, MY))
+base = base_a.convert("RGB")
+# liseré lumineux autour du cadre
+ligne = ImageChops.subtract(halo_m.filter(ImageFilter.MaxFilter(5)), halo_m.filter(ImageFilter.MinFilter(3)))
+b = arr(base)
+b = screen(b, (255, 255, 255), m01(flou(ligne, 1.2)) * 0.9)
+base = img(b)
+
+# =============================================================== 3. Lina : détourée, grande, premier plan, bras droit levé, terrifiée
+lina = Image.open(BRUT / "miniature-brut-lina_a.png").convert("RGB")
+li_rgb, li_al = cle_vert(lina)
+li_al = composante(li_al, (560, 1500)) * (li_al > 0.5)
+# visage plus expressif : bouche grande ouverte (cri), sourcils très relevés, gouttes de sueur
+li_img = img(li_rgb)
+dl = ImageDraw.Draw(li_img)
+BOUCHE = (30, 32, 38)
+dl.rounded_rectangle((472, 1148, 548, 1252), radius=30, fill=BOUCHE)  # bouche ouverte
+dl.rounded_rectangle((486, 1170, 534, 1200), radius=14, fill=(70, 72, 82))  # reflet haut (dents / intérieur)
+for p0, p1 in (((432, 1002), (492, 986)), ((540, 986), (598, 1002))):  # sourcils : relevés vers l'intérieur (inquiets)
+    dl.line([p0, p1], fill=(26, 24, 30), width=22)
+    for q in (p0, p1):
+        dl.ellipse((q[0] - 11, q[1] - 11, q[0] + 11, q[1] + 11), fill=(26, 24, 30))
+for gx0, gy0, ech in ((652, 1060, 1.0), (366, 1150, 0.75)):  # sueur froide
+    dl.polygon([(gx0, gy0 - 40 * ech), (gx0 - 17 * ech, gy0 + 4 * ech), (gx0 + 17 * ech, gy0 + 4 * ech)], fill=(150, 225, 255))
+    dl.ellipse((gx0 - 18 * ech, gy0 - 10 * ech, gx0 + 18 * ech, gy0 + 28 * ech), fill=(150, 225, 255))
+    dl.ellipse((gx0 - 9 * ech, gy0 - 4 * ech, gx0 - 2 * ech, gy0 + 12 * ech), fill=(255, 255, 255))
+S_L, OX_L, OY_L = 1.06, 8, 30
+li_rgb_t = affine(li_img, S_L, OX_L, OY_L)
+li_al_t = affine(img(li_al * 255).convert("RGB"), S_L, OX_L, OY_L).convert("L")
+# fondu dans l'ombre vers le bas (zone interdite) ; le corps se perd dans la brume violette
+fade = np.clip(1 - (yy - 1500) / 150, 0, 1)
+mk = img(arr(li_al_t) * fade)
+mk = flou(mk, 0.9)
+mkf = m01(mk)
+# éclairage : bleu nuit froid côté gauche, magenta chaud côté droit (projecteurs), face lumineuse
+lia = arr(li_rgb_t)
+cote = np.clip((xx - 300) / 520, 0, 1)
+lia = lia * (0.78 + 0.34 * cote[..., None]) * (np.array([0.88, 0.86, 1.12], np.float32) * (1 - cote[..., None]) + np.array([1.14, 0.96, 1.02], np.float32) * cote[..., None])
+lia = lia + cote[..., None] * np.array([30, 0, 34], np.float32) * (mkf[..., None] > 0)
+li_g = L.etalonner(img(lia), contraste=1.16, saturation=1.12, luminosite=1.0)
+# ombre portée + lueur derrière Lina pour la détacher du fond (halo magenta/violet)
+b = arr(base)
+sombre = m01(flou(mk.filter(ImageFilter.MaxFilter(21)), 34))
+b = b * (1 - 0.55 * sombre[..., None])
+b = screen(b, (255, 50, 205), m01(flou(mk.filter(ImageFilter.MaxFilter(27)), 30)) * 0.95)
+b = screen(b, (130, 90, 255), m01(flou(mk.filter(ImageFilter.MaxFilter(9)), 9)) * 0.9)
+base = img(b)
+base = Image.composite(li_g, base, mk)
+# liseré de lumière : arête magenta à droite, bleu électrique à gauche
+inte = ImageChops.subtract(mk, mk.filter(ImageFilter.MinFilter(11)))
+b = arr(base)
+b = screen(b, (255, 90, 220), m01(flou(inte, 3)) * np.clip((xx - 350) / 400, 0, 1) * 0.85)
+b = screen(b, (90, 130, 255), m01(flou(inte, 3)) * np.clip((560 - xx) / 300, 0, 1) * 0.75)
+base = img(b)
+
+# =============================================================== 4. ambiance : brume au sol, confettis, étincelles, vignette
+b = arr(base)
+bas = np.clip((yy - 1440) / 380, 0, 1) ** 1.2
+b = b * (1 - 0.85 * bas[..., None]) + bas[..., None] * np.array([18, 6, 60], np.float32) * 0.8
+base = img(b)
+
+
+def confettis(im, n, zone, taille, graine, cols, flou_r=0.0, alpha=(150, 240)):
+    rnd = np.random.default_rng(graine)
+    cal = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cal)
+    for _ in range(n):
+        x, y = rnd.uniform(zone[0], zone[2]), rnd.uniform(zone[1], zone[3])
+        s = rnd.uniform(*taille)
+        ang = rnd.uniform(0, math.pi)
+        c = cols[int(rnd.integers(0, len(cols)))]
+        w2, h2 = s, s * rnd.uniform(0.45, 1.0)
+        pts = [(-w2, -h2), (w2, -h2), (w2, h2), (-w2, h2)]
+        pts = [(x + px * math.cos(ang) - py * math.sin(ang), y + px * math.sin(ang) + py * math.cos(ang)) for px, py in pts]
+        d.polygon(pts, fill=(*c, int(rnd.uniform(*alpha))))
+    if flou_r:
+        cal = cal.filter(ImageFilter.GaussianBlur(flou_r))
+    return Image.alpha_composite(im.convert("RGBA"), cal).convert("RGB")
+
+
+COLS = [(255, 60, 200), (150, 110, 255), (255, 255, 255), (255, 120, 225), (90, 150, 255)]
+base = confettis(base, 38, (60, 520, 1020, 1560), (6, 11), 5, COLS, flou_r=0.8)
+base = confettis(base, 10, (0, 700, W, 1560), (14, 24), 6, COLS, flou_r=5.0, alpha=(60, 130))  # bokeh d'avant-plan flou
+base = L.particules(base, n=120, couleur=(255, 190, 255), graine=9, zone=(0, 460, W, 1560), taille=(1.2, 4.0), alpha=(70, 220))
+base = L.vignette(base, force=0.55, rayon=0.6, cy=0.5)
+base = L.etalonner(base, contraste=1.08, saturation=1.08)
+
+# =============================================================== 5. texte intégré (en haut, sans masquer le Reflet ni Lina)
+kw = dict(contour=(12, 2, 46), epaisseur_contour=0.12, ombre=(6, 0, 30), halo_couleur=(255, 30, 200), angle=-2.5)
+base, bb1, t1 = L.texte_adapte(base, [TEXTE[0]], 175, 190, marge_texte=6, remplissage=(255, 255, 255), degrade=((255, 255, 255), (255, 205, 245)), **kw)
+base, bb2, t2 = L.texte_adapte(base, [TEXTE[1]], 372, 330, marge_texte=6, remplissage=(255, 255, 255), degrade=((255, 255, 255), (255, 110, 225)), **kw)
+for nom, bb in ((TEXTE[0], bb1), (TEXTE[1], bb2)):
+    L.verifier_zone(bb, nom)
+    print(nom, bb)
+base = L.bruit_film(base, 4.0)
+
+SORTIE.parent.mkdir(parents=True, exist_ok=True)
+poids = L.exporter(base, SORTIE)
+print("miniature ->", SORTIE, f"{poids:.2f} Mo", base.size, "| tailles texte", t1, t2)
