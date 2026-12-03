@@ -174,6 +174,13 @@ def nettoyer_nina(col, masque):
     blob_i = Image.fromarray((blob * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))
     masque = ImageChops.subtract(masque, blob_i)
     col = retoucher_cheveux(col)
+    # morceau rouge parasite sur le bord droit (autre main/pomme hors cadre) : repeint en cheveux
+    a = arr(col)
+    X = np.arange(W)[None, :] * np.ones((H, 1))
+    rp = (a[..., 0] > 120) & (a[..., 1] < 90) & (a[..., 2] < 90) & (X > 930)
+    rp = arr(Image.fromarray((rp * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) / 255
+    a = a * (1 - rp[..., None]) + np.array([87, 56, 36], np.float32) * rp[..., None]
+    col = img(a)
     return col, masque
 
 
@@ -340,10 +347,10 @@ def visage_qui_fond(im, col, masque, bb, cx, cy, larg, graine=5):
     nbx, nby = fw // B + 1, fh // B + 1
     # u : 0 en bas à gauche (intact) -> 1 en haut à droite (dissous)
     bx, by = np.meshgrid(np.arange(nbx) / max(1, nbx - 1), np.arange(nby) / max(1, nby - 1))
-    u = np.clip((bx * 0.78 + (1 - by) * 0.42 - 0.2) / 0.85, 0, 1)
+    u = np.clip((bx * 0.8 + (1 - by) * 0.4 - 0.28) / 0.85, 0, 1)
     seuil = rnd.random((nby, nbx))
-    reste = (u + (seuil - 0.5) * 0.34) < 0.5          # blocs qui restent dans le visage
-    alpha_b = np.clip(1.0 - (u - 0.08) / 0.55, 0.2, 1.0)  # transparence croissante
+    reste = (u + (seuil - 0.5) * 0.3) < 0.6          # blocs qui restent dans le visage
+    alpha_b = np.clip(1.0 - (u - 0.12) / 0.6, 0.22, 1.0)  # transparence croissante
     alpha = np.repeat(np.repeat(np.where(reste, alpha_b, 0.0), B, 0), B, 1)[:fh, :fw]
     # la transparence est lissée par un léger flou pour un fondu doux
     alpha_img = flou(Image.fromarray((alpha * 255).astype(np.uint8)), 3)
@@ -489,7 +496,7 @@ def construire():
     v_col, v_mask, v_bb = decouper_visage()
     v_col, v_mask = corriger_visage(v_col, v_mask, v_bb)
     im = bulle_verre(im, cx, cy, r)
-    im = visage_qui_fond(im, v_col, v_mask, v_bb, cx - 4, cy - 2, 285)
+    im = visage_qui_fond(im, v_col, v_mask, v_bb, cx - 4, cy - 2, 300)
     # lumière dorée sur Brisk et le décor
     a = screen_arr(arr(im), (255, 190, 60), np.clip(1 - np.hypot(np.mgrid[0:H, 0:W][1] - cx, np.mgrid[0:H, 0:W][0] - cy) / 780, 0, 1) ** 3 * 0.2)
     im = img(a)
@@ -516,7 +523,7 @@ def construire():
     # la pomme « claque » : rouge vif, non assombrie par l'éclairage
     pk = arr(pomme_m.filter(ImageFilter.GaussianBlur(1.5)))[..., None] / 255
     pa2 = arr(nc)
-    vif = np.clip(pa2 * np.array([1.9, 1.0, 1.0], np.float32) + np.array([20, 0, 0], np.float32), 0, 255)
+    vif = np.clip(pa2 * np.array([1.5, 0.95, 0.95], np.float32) + np.array([10, 0, 0], np.float32), 0, 255)
     nc = img(pa2 * (1 - pk) + vif * pk)
     nc = pomme_croquee(nc, pomme_m, pcx, pcy, pr)
     # ombre portée de Nina sur le fond, lueur rouge de la pomme, contre-jour
@@ -540,7 +547,7 @@ def construire():
 def finitions(im, pomme):
     pcx, pcy, pr = pomme
     # morceaux de pomme / miettes dorées qui jaillissent de la morsure, particules de mémoire
-    im = etincelles(im, pcx + 80, pcy - 50, 26, 3, 60, 260, couleur=(255, 70, 60), cone=(-170, -10), taille=(2, 5))
+    im = etincelles(im, pcx + 40, pcy - 60, 18, 3, 60, 200, couleur=(255, 70, 60), cone=(-165, -95), taille=(2, 5))
     im = etincelles(im, BULLE[0] + 60, BULLE[1] - 80, 70, 5, 120, 420, couleur=(255, 220, 110), cone=(-170, 10), taille=(1.5, 5.5))
     im = L.particules(im, n=90, couleur=(120, 245, 240), graine=2, zone=(0, 0, W, int(H * 0.85)), taille=(1.5, 4.0), alpha=(60, 170))
     im = L.vignette(im, 0.5, 0.6, 0.48)

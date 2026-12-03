@@ -133,18 +133,20 @@ fond = fond * (1 - corps_noir[..., None]) + corps_noir[..., None] * sombre
 hx, hy = 540 + (500 - 540) * S_R + DX_R, AY_R + (745 - AY_R) * S_R + DY_R  # centre de la tête du Reflet
 haut = np.clip((620 - yy) / 620, 0, 1) ** 1.2
 fond = fond * (1 - 0.70 * haut[..., None]) + haut[..., None] * np.array(NUIT, np.float32) * 0.55
-bords = np.clip((np.abs(xx - 540) - 330) / 330, 0, 1) ** 1.4
-fond = fond * (1 - 0.45 * bords[..., None]) + bords[..., None] * np.array([6, 10, 70], np.float32) * 0.5
+bords = np.clip((np.abs(xx - 540) - 300) / 300, 0, 1) ** 1.2
+fond = fond * (1 - 0.72 * bords[..., None]) + bords[..., None] * np.array([6, 10, 80], np.float32) * 0.55
 corps = 1 - m01(flou(img(corps_noir * 255), 3))  # 0 dans l'intérieur du Reflet : la lumière ne le « délave » pas
 glow_t = np.clip(1 - np.hypot((xx - hx) / 520, (yy - hy) / 600), 0, 1) ** 1.7
 fond = screen(fond, (175, 55, 255), glow_t * 0.62 * corps)
 fond = screen(fond, (140, 90, 255), np.clip(1 - np.hypot((xx - hx) / 900, (yy - 400) / 520), 0, 1) ** 2.2 * 0.35 * corps)
 base = img(fond)
 
-# faisceaux de projecteurs qui descendent des coins vers le Reflet
-base = L.faisceau(base, 40, -30, hx - 40, hy + 120, largeur0=26, largeur1=190, couleur=(255, 60, 210), alpha=0.5)
-base = L.faisceau(base, 1060, -30, hx + 60, hy + 80, largeur0=26, largeur1=170, couleur=(90, 80, 255), alpha=0.5)
-base = L.faisceau(base, 540, -60, hx, hy - 40, largeur0=16, largeur1=120, couleur=(200, 150, 255), alpha=0.3)
+# faisceaux de projecteurs qui descendent des coins vers le Reflet (le noir du Reflet reste noir)
+avant = base
+base = L.faisceau(base, 20, -30, hx - 120, hy + 160, largeur0=26, largeur1=190, couleur=(255, 60, 210), alpha=0.7)
+base = L.faisceau(base, 1070, -30, hx + 120, hy + 120, largeur0=26, largeur1=170, couleur=(80, 90, 255), alpha=0.75)
+base = L.faisceau(base, 560, -60, hx, hy - 40, largeur0=16, largeur1=120, couleur=(200, 150, 255), alpha=0.35)
+base = Image.composite(avant, base, img(corps_noir * 255).filter(ImageFilter.GaussianBlur(1.5)))
 
 # le liseré blanc du Reflet « brille » : bloom violet/magenta sur les pixels très clairs de l'original qui touchent le noir
 lis = np.clip((lum - 0.9) / 0.08, 0, 1)
@@ -196,7 +198,8 @@ fis = Image.new("L", (MW, MH), 0)
 df = ImageDraw.Draw(fis)
 
 
-def fissure(x, y, ang, n, pas, jit, larg, prof=0):
+def fissure(x, y, ang, n, pas, jit, larg, prof=0, d=None):
+    d = d or df
     pts = [(x, y)]
     for _ in range(n):
         ang += rng.normal(0, jit)
@@ -204,12 +207,11 @@ def fissure(x, y, ang, n, pas, jit, larg, prof=0):
         y += math.sin(ang) * pas * rng.uniform(0.6, 1.3)
         pts.append((x, y))
         if prof < 2 and rng.random() < 0.3:
-            fissure(x, y, ang + rng.choice([-1, 1]) * rng.uniform(0.5, 1.1), max(2, n // 2), pas * 0.8, jit * 1.2, max(1, larg - 1), prof + 1)
-    df.line(pts, fill=255, width=larg, joint="curve")
+            fissure(x, y, ang + rng.choice([-1, 1]) * rng.uniform(0.5, 1.1), max(2, n // 2), pas * 0.8, jit * 1.2, max(1, larg - 1), prof + 1, d)
+    d.line(pts, fill=255, width=larg, joint="curve")
 
 
-for ang0, n0 in ((2.25, 6), (1.7, 5), (2.8, 5), (1.15, 4), (3.2, 3), (0.7, 3)):
-    fissure(MW * 0.5, MH * 0.07, ang0, n0, 26, 0.16, 2)
+pass
 fis_a = m01(fis)
 glace = screen(glace, (255, 80, 220), m01(flou(fis, 4)) * 1.1)
 glace = screen(glace, (255, 240, 255), fis_a * 0.8)
@@ -260,6 +262,15 @@ base = base_a.convert("RGB")
 ligne = ImageChops.subtract(halo_m.filter(ImageFilter.MaxFilter(5)), halo_m.filter(ImageFilter.MinFilter(3)))
 b = arr(base)
 b = screen(b, (255, 255, 255), m01(flou(ligne, 1.2)) * 0.9)
+base = img(b)
+# fissures lumineuses dans le ciel : elles partent des coins du miroir (le ciel se fissure)
+ciel_f = Image.new("L", (W, H), 0)
+dcf = ImageDraw.Draw(ciel_f)
+for (x0_, y0_, a0_, n0_) in ((100, 540, -2.55, 9), (104, 560, -3.35, 7), (110, 536, -1.95, 8), (96, 930, 3.0, 8), (150, 700, -3.1, 6), (430, 520, -1.25, 7), (452, 548, -0.5, 6)):
+    fissure(x0_, y0_, a0_, n0_, 40, 0.2, 3, 0, dcf)
+b = arr(base)
+b = screen(b, (255, 40, 215), m01(flou(ciel_f, 9)) * 2.0)
+b = screen(b, (255, 255, 255), m01(flou(ciel_f, 1.0)) * 0.95)
 base = img(b)
 # le Reflet (et son bloom) repasse devant le miroir
 base = Image.composite(base_reflet, base, masque_reflet)
@@ -359,6 +370,21 @@ def confettis(im, n, zone, taille, graine, cols, flou_r=0.0, alpha=(150, 240)):
 COLS = [(255, 60, 200), (150, 110, 255), (255, 255, 255), (255, 120, 225), (90, 150, 255)]
 base = confettis(base, 38, (60, 520, 1020, 1560), (6, 11), 5, COLS, flou_r=0.8)
 base = confettis(base, 10, (0, 700, W, 1560), (14, 24), 6, COLS, flou_r=5.0, alpha=(60, 130))  # bokeh d'avant-plan flou
+def etoile(im, x, y, r, couleur=(255, 220, 255)):
+    """Éclat à quatre branches (reflet de projecteur sur une arête brillante)."""
+    c = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(c)
+    d.polygon([(x - r, y), (x, y - r * 0.09), (x + r, y), (x, y + r * 0.09)], fill=255)
+    d.polygon([(x, y - r * 0.8), (x + r * 0.07, y), (x, y + r * 0.8), (x - r * 0.07, y)], fill=255)
+    b = arr(im)
+    b = screen(b, couleur, m01(flou(c, 5)) * 1.3)
+    b = screen(b, (255, 255, 255), m01(flou(c, 0.8)) * 0.9)
+    b = L.halo(img(b), x, y, r * 1.3, couleur, 0.5)
+    return b
+
+
+for (ex_, ey_, er_) in ((116, 528, 70), (876, 668, 62), (318, 1034, 46), (706, 728, 50)):
+    base = etoile(base, ex_, ey_, er_)
 base = L.particules(base, n=120, couleur=(255, 190, 255), graine=9, zone=(0, 460, W, 1560), taille=(1.2, 4.0), alpha=(70, 220))
 base = L.vignette(base, force=0.55, rayon=0.6, cy=0.5)
 base = L.etalonner(base, contraste=1.08, saturation=1.08)
