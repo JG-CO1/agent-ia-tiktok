@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "agent-skills (Addy Osmani) : /spec, /build, /test pour Claude Code",
+      "angle": "Skills d'ingénierie qui suivent le cycle d'un projet ; installation en deux commandes /plugin. Pas présenté comme une nouveauté.",
+      "sources": ["https://github.com/addyosmani/agent-skills"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "Plus de 120 000 étoiles, MIT, poussé le 03/12 ; absent de l'historique."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée à tester : migrer une petite structure de Sonnet 4.5 vers Sonnet 5.5",
+      "angle": "Retrait officiel de Sonnet 4.5 de l'API (notes de version du 30/11) ; idée de service prudente, sans revenu promis.",
+      "sources": ["https://platform.claude.com/docs/en/release-notes/overview"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 4.5, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Source primaire datée du 30/11 ; besoin réel pour qui appelle encore l'ancien modèle."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.334 : recherche dans /model",
+      "angle": "Boîte de recherche dans /model au-delà de 25 modèles. Source : changelog officiel, version npm du 01/12.",
+      "sources": ["https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+      "scores": { "interet_fr": 3, "nouveaute": 5, "utilite": 3.5, "viralite": 2.5, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude Code + changement concret ; version du 01/12 (4 jours à la sortie)."
+    }
+  ],
+  "reserve": [
+    { "format": "decouverte", "titre_de_travail": "PiBot : équipe d'agents locale (bêta v0.1.0, binaires non signés)", "sources": ["https://github.com/w01fb0ss/PiBot"], "pourquoi": "Jeune (créé le 21/11), proche de Paperclip déjà traité." },
+    { "format": "decouverte", "titre_de_travail": "gstack (garrytan) : équipe d'ingénierie dans Claude Code", "sources": ["https://github.com/garrytan/gstack"], "pourquoi": "Installation par script ./setup : à relire avant de recommander." }
+  ]
+}

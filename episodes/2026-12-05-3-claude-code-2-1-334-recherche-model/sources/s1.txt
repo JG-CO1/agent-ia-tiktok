@@ -1,0 +1,30 @@
+# https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+# consulté le 2026-12-03T17:55:26.380Z via raw:main/CHANGELOG.md
+
+[source volumineuse (1515938 caractères) : extraits autour des citations]
+
+…ion history and Account and usage are easier to read
+- [VSCode] Changed the "Remote Control is active" message to stop showing each time a session connects at startup, and the "Browser connected" banner in every session with Claude in Chrome on by default
+- [VSCode] Changed sessions you put in plan mode to reopen in plan mode after a reload, a restart or from session history
+- [VSCode] Changed edits to `.env` and similar files in the new look to show only the text Claude wrote, as in the old look
+- [VSCode] Changed permission prompts that wait for an unfinished Japanese or Chinese word to take keys again once the wait of up to 20 seconds is over
+- [VSCode] Changed the `claudeCode.newLook` setting to a checkbox
+- [VSCode] Changed the mode menu: "Edit automatically" is now "Accept edits", as in Desktop and the terminal; the new look lists only modes, with Effort and Ultracode in the model and `/` menus
+- [VSCode] Changed the prompt cache clock in the new look to show only once the cache has likely expired or after a compaction, without a countdown
+- [VSCode] Changed sign-out: with no Claude view open, a failed sign-out now shows an error and you may stay signed in; behind a process wrapper, the notice says where the sign-out ran
+- [VSCode] Changed the Windows shortcuts to Alt+Y (focus Claude) and Shift+Alt+Y (new tab), since Windows takes Ctrl+Esc and Ctrl+Shift+Esc
+- [VSCode] Changed the working indicator and the in-progress to-do mark from a star to three dots
+
+## 2.1.334
+
+- Added a search box to `/model` when the list has more than 25 models, matching names and model IDs; press ↓ for `s` and number keys (anthropics/claude-code#99239) (anthropics/claude-code#107237)
+- Windows: Added `/desktop` and `claude --desktop` on Arm computers
+- Added an Auto-compact window row to `/config` to see and change the size that `/autocompact` sets
+- Self-hosted runner: Added `--health-host 127.0.0.1` to the orchestrator, for its health and metrics pages
+- Added `placement: "full"` and `Client` `autoFocus` so a mod's pane can fill the terminal in fullscreen mode until you press Esc, with its `Client` taking keys from the start
+- Added `cacheWrite5m`, `cacheWrite1h` and, for Haiku 5.5, `longPrompt` to `modelPricing`, and `cache_write_5m`, `cache_write_1h`, `long_prompt` to gateway `pricing.overrides`; old keys still work
+- Added folder-level REVIEW.md support to `/code-review`: local reviews also follow REVIEW.md files in folders above a committed change
+- Gateway: Added `claude gateway --config <file> --check config` to check a config file without starting, and a start now reports a bad managed policy before it connects to Postgres
+- Fixed requests failing with thinking turned off on models that don't accept turning it off: Claude Code now resends without that setting, so the model may think on those requests
+- Fixed sessions with an mTLS client certificate switching to expired or unusable certificate files on disk after a single temporary HTTP 400 certificate error
+- Fixed worktrees starting from the wrong branch or local HEAD after Claude moved into another …

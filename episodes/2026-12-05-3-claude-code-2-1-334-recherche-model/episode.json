@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "id": "2026-12-05-3-claude-code-2-1-334-recherche-model",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-05T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.334 : une boîte de recherche dans /model quand la liste dépasse 25 modèles",
+  "angle": "Changement concret du changelog officiel : dans /model, une boîte de recherche apparaît quand la liste a plus de 25 modèles et filtre par noms et identifiants de modèle.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux gagner du temps dans Claude Code, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "titre": "Changelog officiel de Claude Code",
+      "type": "officielle",
+      "date_publication": "2026-12-01",
+      "consultee_le": "2026-12-03T18:15:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "titre": "Registre npm de Claude Code",
+      "type": "officielle",
+      "date_publication": "2026-12-01",
+      "consultee_le": "2026-12-03T18:15:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Claude Code 2.1.334 ajoute une boîte de recherche à /model quand la liste dépasse 25 modèles",
+      "source": "s1",
+      "citation": "Added a search box to `/model` when the list has more than 25 models, matching names and model IDs",
+      "statut": "verifiee",
+      "note": "Ligne du changelog 2.1.334, citation exacte"
+    },
+    {
+      "id": "a2",
+      "texte": "La version 2.1.334 est publiée le 1er décembre",
+      "source": "s2",
+      "citation": "api:npm:@anthropic-ai/claude-code@2.1.334:publie=2026-12-01",
+      "statut": "verifiee",
+      "note": "npm : publié le 2026-12-01"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux gagner du temps dans Claude Code, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Claude Code 2.1.334"
+    },
+    {
+      "id": "fait",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code 2.1.334 ajoute une boîte de *recherche* dans la commande slash model.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "citation",
+      "texte": "Added a search box to /model when the list has more than 25 models. (Une boîte de recherche s'ajoute à /model quand la liste dépasse 25 modèles.)",
+      "auteur": "Changelog officiel de Claude Code, version 2.1.334"
+    },
+    {
+      "id": "detail",
+      "voix": "Elle apparaît quand la liste dépasse *vingt-cinq* modèles. Tu tapes, et elle filtre par nom ou par identifiant de modèle.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Comment ça marche",
+      "etapes": [
+        {
+          "titre": "/model",
+          "detail": "Ouvre la liste des modèles",
+          "icone": "Terminal",
+          "sur_mot": "vingt-cinq"
+        },
+        {
+          "titre": "Taper",
+          "detail": "Filtre par nom ou identifiant",
+          "icone": "Search",
+          "sur_mot": "filtre"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Si ta liste est courte, tu ne verras rien, *frérot*. C'est normal : la recherche n'arrive qu'au-delà de vingt-cinq modèles.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Seulement au-delà de 25 modèles",
+          "icone": "Search",
+          "etat": "ok",
+          "sur_mot": "vingt-cinq"
+        },
+        {
+          "texte": "Liste courte : pas de boîte",
+          "icone": "Clock",
+          "etat": "non",
+          "sur_mot": "rien"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Voilà, respire. Dis-moi en commentaire : combien de modèles dans ta liste ? Abonne-toi, et à demain !",
+      "fantome": {
+        "colere": "calme"
+      },
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "L'actu Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code 2.1.334 : une recherche dans /model",
+    "description_youtube": "D'après le changelog officiel de Claude Code, la version 2.1.334 ajoute une boîte de recherche à /model quand la liste compte plus de 25 modèles : elle filtre par noms et identifiants de modèle. Version publiée le 1er décembre sur npm. Sources : le changelog officiel et le registre npm.",
+    "description_tiktok": "Claude Code 2.1.334 ajoute une boîte de recherche dans /model quand la liste dépasse 25 modèles. Combien de modèles dans ta liste ?",
+    "hashtags": [
+      "#claudecode",
+      "#anthropic",
+      "#changelog"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "2.1.334",
+      "changelog",
+      "model",
+      "anthropic"
+    ],
+    "commentaire_epingle": "Combien de modèles affiche ta commande /model ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-03T17:44:05.975Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-03T17:55:25.909Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-03T17:55:26.870Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-03T17:55:50.204Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Ligne du changelog 2.1.334, citation exacte"
+    },
+    {
+      "date": "2026-12-03T17:55:50.687Z",
+      "etape": "verificateur",
+      "message": "a2 OK : npm : publié le 2026-12-01"
+    },
+    {
+      "date": "2026-12-03T17:56:22.101Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 29.3 s"
+    },
+    {
+      "date": "2026-12-03T18:12:00.129Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (30.2 s) en 428 s"
+    },
+    {
+      "date": "2026-12-03T18:12:27.691Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "id": "2026-12-05-1-agent-skills-addy",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-05T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "agent-skills d'Addy Osmani : des skills d'ingénierie qui suivent le cycle d'un projet, avec des commandes /spec, /build, /test",
+  "angle": "Un plugin de skills qui pousse l'agent à écrire une spec avant le code, avancer tranche par tranche et prouver avec des tests. Installation en deux commandes /plugin. Pas présenté comme une nouveauté (dépôt de février 2026).",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que Claude Code arrête de coder n'importe comment, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "titre": "GitHub — addyosmani/agent-skills",
+      "type": "github",
+      "consultee_le": "2026-12-03T17:50:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/README.md",
+      "titre": "README de agent-skills",
+      "type": "github",
+      "consultee_le": "2026-12-03T17:50:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 120 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:addyosmani/agent-skills:etoiles>=120000",
+      "statut": "verifiee",
+      "note": "API étoiles et licence conformes"
+    },
+    {
+      "id": "a2",
+      "texte": "Le projet se présente comme des skills d'ingénierie de niveau production pour agents de code",
+      "source": "s2",
+      "citation": "Production-grade engineering skills for AI coding agents.",
+      "statut": "verifiee",
+      "note": "Citation README exacte"
+    },
+    {
+      "id": "a3",
+      "texte": "Les skills encodent les workflows et les garde-fous qualité que les ingénieurs seniors utilisent",
+      "source": "s2",
+      "citation": "Skills encode the workflows, quality gates, and best practices that senior engineers use when building software.",
+      "statut": "verifiee",
+      "note": "Citation README exacte"
+    },
+    {
+      "id": "a4",
+      "texte": "Dix commandes slash couvrent le cycle de développement",
+      "source": "s2",
+      "citation": "10 slash commands that map to the development lifecycle.",
+      "statut": "verifiee",
+      "note": "Citation README exacte"
+    },
+    {
+      "id": "a5",
+      "texte": "La commande /spec correspond au principe « la spec avant le code »",
+      "source": "s2",
+      "citation": "Spec before code",
+      "statut": "verifiee",
+      "note": "Tableau des commandes, /spec = Spec before code"
+    },
+    {
+      "id": "a6",
+      "texte": "La commande /build avance une tranche à la fois",
+      "source": "s2",
+      "citation": "One slice at a time",
+      "statut": "verifiee",
+      "note": "Tableau des commandes, /build = One slice at a time"
+    },
+    {
+      "id": "a7",
+      "texte": "La commande /test considère les tests comme la preuve",
+      "source": "s2",
+      "citation": "Tests are proof",
+      "statut": "verifiee",
+      "note": "Tableau des commandes, /test = Tests are proof"
+    },
+    {
+      "id": "a8",
+      "texte": "Le plugin s'ajoute avec /plugin marketplace add addyosmani/agent-skills",
+      "source": "s2",
+      "citation": "/plugin marketplace add addyosmani/agent-skills",
+      "statut": "verifiee",
+      "note": "Commande exacte du README"
+    },
+    {
+      "id": "a9",
+      "texte": "Puis il s'installe avec /plugin install agent-skills@addy-agent-skills",
+      "source": "s2",
+      "citation": "/plugin install agent-skills@addy-agent-skills",
+      "statut": "verifiee",
+      "note": "Commande exacte du README"
+    },
+    {
+      "id": "a10",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:addyosmani/agent-skills:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT via API"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que Claude Code arrête de coder n'importe comment, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Skills d'ingénierie"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *agent-skills* : plus de 120 000 étoiles sur GitHub.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "addyosmani/agent-skills",
+      "description": "Production-grade engineering skills for AI coding agents.",
+      "etoiles": 122378,
+      "langage": "JavaScript",
+      "licence": "MIT",
+      "points": [
+        "Skills d'ingénierie",
+        "Plugin Claude Code"
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée : des skills qui encodent les garde-fous *qualité* des ingénieurs seniors. Dix commandes suivent le cycle d'un projet.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Le cycle d'un projet",
+      "etapes": [
+        {
+          "titre": "/spec",
+          "detail": "La spec avant le code",
+          "icone": "FileText",
+          "sur_mot": "qualité"
+        },
+        {
+          "titre": "/build",
+          "detail": "Une tranche à la fois",
+          "icone": "Wrench",
+          "sur_mot": "commandes"
+        },
+        {
+          "titre": "/test",
+          "detail": "Les tests sont la preuve",
+          "icone": "ShieldCheck",
+          "sur_mot": "projet"
+        }
+      ]
+    },
+    {
+      "id": "reflexes",
+      "voix": "Et si tu codes sans spec, t'es *débile* ! Écris la spec d'abord, avance tranche par tranche, et prouve avec des tests.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Les trois réflexes",
+      "items": [
+        {
+          "texte": "Spec avant le code",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "spec"
+        },
+        {
+          "texte": "Une tranche à la fois",
+          "icone": "Wrench",
+          "etat": "ok",
+          "sur_mot": "tranche"
+        },
+        {
+          "texte": "Les tests sont la preuve",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "tests"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Deux commandes dans Claude Code, et le plugin est *branché*. Licence MIT.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2",
+        "s1"
+      ],
+      "type": "terminal",
+      "titre": "Installer le plugin",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin marketplace add addyosmani/agent-skills",
+          "sur_mot": "Deux"
+        },
+        {
+          "type": "cmd",
+          "texte": "/plugin install agent-skills@addy-agent-skills",
+          "sur_mot": "branché"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu commences par la spec ou par le code ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "agent-skills : des skills pour que Claude Code code proprement",
+    "description_youtube": "agent-skills d'Addy Osmani est un plugin open source (MIT) qui, d'après son README, regroupe des skills d'ingénierie et dix commandes slash qui suivent le cycle d'un projet : /spec, /build, /test… Installation dans Claude Code : /plugin marketplace add addyosmani/agent-skills puis /plugin install agent-skills@addy-agent-skills. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "agent-skills ajoute à Claude Code des commandes /spec, /build, /test : la spec d'abord, les tests comme preuve. Deux commandes pour l'installer. Tu commences par la spec ou par le code ?",
+    "hashtags": [
+      "#agentskills",
+      "#claudecode",
+      "#skills"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "agent-skills",
+      "skills",
+      "plugin",
+      "agent ia"
+    ],
+    "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-03T17:44:05.975Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-03T17:44:57.955Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-03T17:45:01.133Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-03T17:45:05.621Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API étoiles et licence conformes"
+    },
+    {
+      "date": "2026-12-03T17:45:06.106Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation README exacte"
+    },
+    {
+      "date": "2026-12-03T17:45:06.613Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation README exacte"
+    },
+    {
+      "date": "2026-12-03T17:45:07.124Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Citation README exacte"
+    },
+    {
+      "date": "2026-12-03T17:45:07.627Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Tableau des commandes, /spec = Spec before code"
+    },
+    {
+      "date": "2026-12-03T17:45:08.125Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Tableau des commandes, /build = One slice at a time"
+    },
+    {
+      "date": "2026-12-03T17:45:08.624Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Tableau des commandes, /test = Tests are proof"
+    },
+    {
+      "date": "2026-12-03T17:45:09.119Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Commande exacte du README"
+    },
+    {
+      "date": "2026-12-03T17:45:09.617Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Commande exacte du README"
+    },
+    {
+      "date": "2026-12-03T17:45:10.115Z",
+      "etape": "verificateur",
+      "message": "a10 OK : Licence MIT via API"
+    },
+    {
+      "date": "2026-12-03T17:45:27.185Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 33.3 s"
+    },
+    {
+      "date": "2026-12-03T17:53:56.216Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (34.2 s) en 485 s"
+    },
+    {
+      "date": "2026-12-03T17:54:11.992Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

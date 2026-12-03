@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "2026-12-05-2-migration-sonnet-4-5-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-05T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : aider une petite structure dont l'application appelle encore Claude Sonnet 4.5 à passer à Sonnet 5.5, maintenant que Sonnet 4.5 est retiré de l'API",
+  "angle": "Fait daté et officiel : Sonnet 4.5 est retiré de l'API Claude, les requêtes renvoient une erreur, Anthropic recommande Sonnet 5.5. Idée à tester : repérer les appels au vieux nom de modèle chez un petit client et les migrer avec Claude Code. Aucun revenu promis, un humain teste avant de livrer.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer des projets avec Claude, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "titre": "Claude Platform — release notes",
+      "type": "officielle",
+      "date_publication": "2026-11-30",
+      "consultee_le": "2026-12-03T18:10:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Anthropic a retiré le modèle Claude Sonnet 4.5 sur l'API Claude",
+      "source": "s1",
+      "citation": "retired the Claude Sonnet 4.5 model",
+      "statut": "verifiee",
+      "note": "Release note du 30/11 : retrait de Sonnet 4.5"
+    },
+    {
+      "id": "a2",
+      "texte": "Toutes les requêtes vers ce modèle renvoient maintenant une erreur",
+      "source": "s1",
+      "citation": "All requests to this model on the Claude API will now return an error.",
+      "statut": "verifiee",
+      "note": "Citation exacte"
+    },
+    {
+      "id": "a3",
+      "texte": "Anthropic recommande de passer à Claude Sonnet 5.5",
+      "source": "s1",
+      "citation": "We recommend upgrading to Claude Sonnet 5.5.",
+      "statut": "verifiee",
+      "note": "Citation exacte"
+    },
+    {
+      "id": "a4",
+      "texte": "Les dates qui s'appliquent aux autres plateformes sont à vérifier sur la page des dépréciations de modèles",
+      "source": "s1",
+      "citation": "which dates apply on other platforms, see Model deprecations",
+      "statut": "verifiee",
+      "note": "Renvoi vers la page Model deprecations, sens identique"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer des projets avec Claude, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée à tester"
+    },
+    {
+      "id": "fait",
+      "voix": "Mais heureusement, je suis là pour toi ! Anthropic a *retiré* Claude Sonnet 4.5 de l'API. Les requêtes renvoient maintenant une erreur.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "citation",
+      "texte": "All requests to this model on the Claude API will now return an error. (Toutes les requêtes vers ce modèle renvoient maintenant une erreur.)",
+      "auteur": "Anthropic, notes de version de l'API, 30 novembre"
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée à *tester* : une petite structure a peut-être une appli qui appelle encore le vieux nom de modèle. Tu l'aides à migrer.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Service à tester",
+      "etapes": [
+        {
+          "titre": "Repérer",
+          "detail": "Chercher claude-sonnet-4-5 dans le code",
+          "icone": "Search",
+          "sur_mot": "vieux"
+        },
+        {
+          "titre": "Migrer",
+          "detail": "Passer à Sonnet 5.5, recommandé par Anthropic",
+          "icone": "Wrench",
+          "sur_mot": "migrer"
+        },
+        {
+          "titre": "Tester",
+          "detail": "Vérifier à la main avant de livrer",
+          "icone": "ShieldCheck",
+          "sur_mot": "tester"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Et teste *toujours* avant de livrer, imbécile ! Rien ne dit que ça plaira à un client, et aucun revenu n'est garanti.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Les limites honnêtes",
+      "items": [
+        {
+          "texte": "Anthropic recommande Sonnet 5.5",
+          "icone": "Brain",
+          "etat": "ok",
+          "sur_mot": "toujours"
+        },
+        {
+          "texte": "Un humain teste avant de livrer",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "teste"
+        },
+        {
+          "texte": "Aucun revenu garanti",
+          "icone": "Euro",
+          "etat": "non",
+          "sur_mot": "garanti"
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "voix": "Voilà, respire. Vérifie d'abord la page *deprecations* d'Anthropic : les dates changent selon la plateforme.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Avant de proposer",
+      "items": [
+        {
+          "texte": "Lire la page des dépréciations",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "deprecations"
+        },
+        {
+          "texte": "Dates différentes selon la plateforme",
+          "icone": "Clock",
+          "etat": "ok",
+          "sur_mot": "plateforme"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu connais une appli qui utilise encore un vieux modèle ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une idée Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Sonnet 4.5 est retiré : une idée de service à tester",
+    "description_youtube": "D'après les notes de version de la plateforme Claude (30 novembre), Anthropic a retiré Claude Sonnet 4.5 de l'API : les requêtes renvoient maintenant une erreur et Sonnet 5.5 est recommandé. Idée à tester, sans revenu promis : aider une petite structure à repérer les appels à l'ancien nom de modèle et à migrer, avec des tests avant livraison. Source : les notes de version officielles.",
+    "description_tiktok": "Sonnet 4.5 est retiré de l'API Claude : les requêtes renvoient une erreur. Idée à tester : aider une petite structure à migrer vers Sonnet 5.5. Aucun revenu garanti. Tu connais une appli qui utilise encore un vieux modèle ?",
+    "hashtags": [
+      "#sonnet",
+      "#claudeapi",
+      "#migration"
+    ],
+    "tags_youtube": [
+      "claude",
+      "sonnet 4.5",
+      "sonnet 5.5",
+      "api claude",
+      "idée business"
+    ],
+    "commentaire_epingle": "Tu connais une appli ou un outil qui appelle encore un ancien modèle Claude ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-03T17:44:05.975Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-03T17:55:24.603Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-03T17:55:25.423Z",
+      "etape": "verifier",
+      "message": "2 problème(s)"
+    },
+    {
+      "date": "2026-12-03T17:55:45.468Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-03T17:55:48.242Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Release note du 30/11 : retrait de Sonnet 4.5"
+    },
+    {
+      "date": "2026-12-03T17:55:48.722Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte"
+    },
+    {
+      "date": "2026-12-03T17:55:49.214Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte"
+    },
+    {
+      "date": "2026-12-03T17:55:49.708Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Renvoi vers la page Model deprecations, sens identique"
+    },
+    {
+      "date": "2026-12-03T17:56:08.713Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 33.6 s"
+    },
+    {
+      "date": "2026-12-03T18:04:44.601Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (34.5 s) en 494 s"
+    },
+    {
+      "date": "2026-12-03T18:12:22.001Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
