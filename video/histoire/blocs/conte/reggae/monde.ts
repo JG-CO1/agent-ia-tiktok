@@ -201,6 +201,9 @@ export const PANNEAU_Z = 26;
 export const PANNEAU_Y = 12.4;
 /** Piles d'enceintes géantes de la place (x, z, orientation vers le centre). */
 export const PILES_PLACE: Array<{ x: number; z: number }> = [{ x: 17, z: -26 }, { x: -17, z: -26 }, { x: 17, z: -58 }, { x: -17, z: -58 }];
+/** Bancs de la rue : x = ±BANC_X, z = BANC_Z (gauche) et BANC_Z + 22 (droite) ; siège à 0,7 au-dessus du trottoir (haut = 0,9). */
+export const BANC_X = 11.6;
+export const BANC_Z = 34;
 export const PILES_RUE: Array<{ x: number; z: number; ry: number }> = [{ x: -9.2, z: 50, ry: Math.PI / 2 }, { x: 9.2, z: 50, ry: -Math.PI / 2 }, { x: -9.2, z: 14, ry: Math.PI / 2 }, { x: 9.2, z: 14, ry: -Math.PI / 2 }];
 export const AFFICHES_RUE: Array<{ p: V3; ry: number; v: number }> = [];
 export type DonneesRue = { woofers: Woofer[]; lampes: V3[] };
@@ -293,14 +296,14 @@ function rue(b: Batisseur, L: Batisseur): DonneesRue {
     ext(b, -12.8, 12.8, PANNEAU_Y + 3.8, PANNEAU_Y + 4.3, PANNEAU_Z - 0.7, PANNEAU_Z, "#7A4E26");
 
     // guirlandes de fanions en travers de la rue et rayonnant du mât
-    for (const z of [78, 64, 40, 14, 2]) guirlande(b, [-13.2, 11.5 + (z % 3), z], [13.2, 11.5 + (z % 3) * 0.6, z], 1.4);
+    for (const z of [82, 54, 14, 2]) guirlande(b, [-13.2, 11.5 + (z % 3), z], [13.2, 11.5 + (z % 3) * 0.6, z], 1.4);
     for (let k = 0; k < 10; k++) {
       const a = (k / 10) * Math.PI * 2 + 0.3;
       guirlande(b, [PLACE_C[0], 18.2, PLACE_C[2]], [PLACE_C[0] + Math.sin(a) * 26, 12.5, PLACE_C[2] + Math.cos(a) * 26], 1.6, 1.05, 0.9);
     }
 
     // lampadaires (poteau de bois, bras, lanterne) et enceintes de rue
-    for (const [x, z] of [[-10, 70], [10, 56], [-10, 34], [10, 10], [-10, -2]] as Array<[number, number]>) {
+    for (const [x, z] of [[-10, 70], [10, 56], [-10, 46], [10, 10], [-10, -2]] as Array<[number, number]>) {
       ext(b, x - 0.2, x + 0.2, 0.2, 7.2, z - 0.2, z + 0.2, "#6A4724");
       ext(b, x - 0.2, x + (x > 0 ? -1.4 : 1.4), 7.0, 7.3, z - 0.15, z + 0.15, "#6A4724");
       ext(L, x + (x > 0 ? -1.9 : 1.0), x + (x > 0 ? -1.0 : 1.9), 6.5, 7.0, z - 0.45, z + 0.45, "#FFE9A8", 1.2);
@@ -308,9 +311,14 @@ function rue(b: Batisseur, L: Batisseur): DonneesRue {
     }
     for (const p of PILES_RUE) woofers.push(...pile(b, [p.x, 0.18, p.z], p.ry, 4.2, 3.2, 3.4, 2));
     for (const p of PILES_PLACE) woofers.push(...pile(b, [p.x, 0, p.z], Math.atan2(PLACE_C[0] - p.x, PLACE_C[2] - p.z), 7, 4.6, 5, 3));
-    // banc, poubelles colorées, caisses
-    for (const [x, z] of [[-12, 60], [12, 28]] as Array<[number, number]>) {
-      ext(b, x - 0.9, x + 0.9, 0.5, 0.7, z - 0.4, z + 0.4, "#9A6A36");
+    // bancs de bois (siège à 0,7 au-dessus du trottoir, dossier côté mur), tournés vers la chaussée
+    for (const s of [-1, 1]) {
+      const x = s * BANC_X;
+      const z = s < 0 ? BANC_Z : BANC_Z + 22;
+      ext(b, x - 0.55, x + 0.55, 0.8, 0.9, z - 1.15, z + 1.15, "#B07A3A");
+      ext(b, s < 0 ? x - 0.62 : x + 0.45, s < 0 ? x - 0.45 : x + 0.62, 0.9, 2.0, z - 1.15, z + 1.15, "#9A6A32");
+      for (const dz of [-0.95, 0.95]) ext(b, x - 0.5, x + 0.5, 0.2, 0.8, z + dz - 0.1, z + dz + 0.1, "#5E3A1C");
+      for (let k = 0; k < 3; k++) ext(b, s < 0 ? x - 0.45 : x + 0.4, s < 0 ? x - 0.4 : x + 0.45, 1.1 + k * 0.28, 1.28 + k * 0.28, z - 1.15, z + 1.15, RASTA[k]);
     }
   });
   return { woofers, lampes: lampes.map(ru) };
@@ -418,7 +426,9 @@ function pluie(b: Batisseur, L: Batisseur): DonneesPluie {
         const w = 11 + alea(i * 3 + (s > 0 ? 9 : 0)) * 5;
         const h = 12 + alea(i * 5 + (s > 0 ? 4 : 0)) * 10;
         if (s > 0 && z - w < RUELLE_Z1 && z > RUELLE_Z0 - 1) {
-          z = RUELLE_Z0 - 0.5;
+          const w2 = z - RUELLE_Z1 - 0.2;
+          if (w2 > 3) b.dans([s * 9.2, 0, z - w2 / 2], -Math.PI / 2, () => immeuble(b, L, w2, h, 14, GRIS_BLEU[(i + 2) % GRIS_BLEU.length], i + 11, true));
+          z = RUELLE_Z0 - 1.5;
           continue;
         }
         const c = GRIS_BLEU[(i + (s > 0 ? 2 : 0)) % GRIS_BLEU.length];
@@ -457,7 +467,9 @@ function pluie(b: Batisseur, L: Batisseur): DonneesPluie {
 // ------------------------------------------------------------------ ESCALIER ET PORTE DE LA STATION
 export const ESC = { n: 22, rise: 0.5, run: 0.9, z0: 4, x: 4.5, plafond: 5.8 };
 export const PORTE_Z = -1;
-export const PORTE_H = 6.4;
+export const PORTE_H = 5.2;
+/** Hauteur sous plafond du palier de la porte (plus haut que l'escalier : porte, plaque et lampe verte y tiennent). */
+export const PAL_H = 9.4;
 export const PORTE_W = 5.0;
 export const hMarche = (i: number) => (i + 1) * ESC.rise;
 export const zMarche = (i: number) => ESC.z0 + i * ESC.run;
@@ -467,7 +479,7 @@ export function solEscalier(z: number): number {
   const i = Math.min(ESC.n - 1, Math.floor((z - ESC.z0) / ESC.run));
   return hMarche(i);
 }
-export const AMPOULES_ESC: V3[] = [[0, 5.0, 1.5], [0, 8.0, 9.5], [0, 12.0, 15.8], [0, 14.8, 21]];
+export const AMPOULES_ESC: V3[] = [[0, 8.4, 1.5], [0, 8.0, 9.5], [0, 12.0, 15.8], [0, 14.8, 21]];
 export type DonneesEscalier = { ampoules: V3[] };
 function escalier(b: Batisseur, L: Batisseur): DonneesEscalier {
   b.dans(ESCALIER, 0, () => {
@@ -493,27 +505,27 @@ function escalier(b: Batisseur, L: Batisseur): DonneesEscalier {
     }
     // palier : murs, plafond, mur du fond (porte) et marquage au sol
     for (const s of [-1, 1]) {
-      ext(b, s * X - (s > 0 ? 0 : 1.2), s * X + (s > 0 ? 1.2 : 0), 0, ESC.plafond, PORTE_Z - 1, ESC.z0, "#59616E");
+      ext(b, s * X - (s > 0 ? 0 : 1.2), s * X + (s > 0 ? 1.2 : 0), 0, PAL_H, PORTE_Z - 1, ESC.z0, "#59616E");
       ext(b, s * (X - 0.3) - 0.22, s * (X - 0.3) + 0.22, 4.3, 4.75, PORTE_Z, ESC.z0, "#8A8F98");
     }
-    ext(b, -X, X, ESC.plafond, ESC.plafond + 1, PORTE_Z - 1, ESC.z0, "#464D59");
-    ext(b, -X - 1.2, X + 1.2, 0, ESC.plafond + 1, PORTE_Z - 1.4, PORTE_Z, "#4F5663");
+    ext(b, -X, X, PAL_H, PAL_H + 1, PORTE_Z - 1, ESC.z0, "#464D59");
+    ext(b, -X - 1.2, X + 1.2, 0, PAL_H + 1, PORTE_Z - 1.4, PORTE_Z, "#4F5663");
     // encadrement et porte métallique (peinture écaillée, rivets, barre), seuil lumineux vert
     ext(b, -PORTE_W / 2 - 0.5, PORTE_W / 2 + 0.5, 0, PORTE_H + 0.5, PORTE_Z, PORTE_Z + 0.35, "#2E3640");
     ext(b, -PORTE_W / 2, PORTE_W / 2, 0, PORTE_H, PORTE_Z + 0.35, PORTE_Z + 0.55, "#445A4C");
     ext(b, -0.04, 0.04, 0.2, PORTE_H - 0.2, PORTE_Z + 0.55, PORTE_Z + 0.62, "#2C3A32");
     for (let y = 0.5; y < PORTE_H; y += 0.8) for (const x of [-PORTE_W / 2 + 0.3, PORTE_W / 2 - 0.3, -0.4, 0.4]) ext(b, x - 0.07, x + 0.07, y, y + 0.14, PORTE_Z + 0.55, PORTE_Z + 0.66, "#6C8576");
-    ext(b, 0.7, 2.1, 3.0, 3.2, PORTE_Z + 0.55, PORTE_Z + 0.9, "#9AA2AE");
-    for (let k = 0; k < 7; k++) ext(b, -2.3 + alea(k) * 4.4, -2.3 + alea(k) * 4.4 + 0.5 + alea(k + 3) * 0.8, 0.4 + alea(k + 2) * 5.5, 0.55 + alea(k + 2) * 5.5, PORTE_Z + 0.55, PORTE_Z + 0.58, "#6F5A3A");
+    ext(b, 0.7, 2.1, 2.5, 2.7, PORTE_Z + 0.55, PORTE_Z + 0.9, "#9AA2AE");
+    for (let k = 0; k < 7; k++) ext(b, -2.3 + alea(k) * 4.4, -2.3 + alea(k) * 4.4 + 0.5 + alea(k + 3) * 0.8, 0.4 + alea(k + 2) * 4.3, 0.55 + alea(k + 2) * 4.3, PORTE_Z + 0.55, PORTE_Z + 0.58, "#6F5A3A");
     // lumière verte qui filtre : seuil, rainure verticale, fenêtre à grille
     ext(L, -PORTE_W / 2, PORTE_W / 2, 0, 0.08, PORTE_Z + 0.35, PORTE_Z + 1.2, "#7CFF9A", 0.9);
     ext(L, -0.03, 0.03, 0.3, PORTE_H - 0.3, PORTE_Z + 0.62, PORTE_Z + 0.68, "#8CFFAA", 1.0);
-    ext(L, -1.0, 1.0, 3.9, 5.3, PORTE_Z + 0.56, PORTE_Z + 0.64, "#6CF28A", 0.9);
-    for (let k = -3; k <= 3; k++) ext(b, k * 0.3 - 0.03, k * 0.3 + 0.03, 3.9, 5.3, PORTE_Z + 0.64, PORTE_Z + 0.72, "#243A2C");
-    ext(b, -1.0, 1.0, 4.55, 4.62, PORTE_Z + 0.64, PORTE_Z + 0.72, "#243A2C");
+    ext(L, -1.0, 1.0, 3.2, 4.4, PORTE_Z + 0.56, PORTE_Z + 0.64, "#6CF28A", 0.9);
+    for (let k = -3; k <= 3; k++) ext(b, k * 0.3 - 0.03, k * 0.3 + 0.03, 3.2, 4.4, PORTE_Z + 0.64, PORTE_Z + 0.72, "#243A2C");
+    ext(b, -1.0, 1.0, 3.75, 3.82, PORTE_Z + 0.64, PORTE_Z + 0.72, "#243A2C");
     // plaque (dessinée par Decor) : cadre et lampe verte au-dessus
-    ext(b, -2.5, 2.5, 7.0, 9.6, PORTE_Z + 0.35, PORTE_Z + 0.6, "#232B30");
-    ext(L, -0.35, 0.35, 9.9, 10.3, PORTE_Z + 0.4, PORTE_Z + 0.9, "#7CFF9A", 1.1);
+    ext(b, -2.5, 2.5, 5.9, 8.4, PORTE_Z + 0.35, PORTE_Z + 0.6, "#232B30");
+    ext(L, -0.35, 0.35, 8.6, 9.0, PORTE_Z + 0.4, PORTE_Z + 0.9, "#7CFF9A", 1.1);
     // caisses, seau
     ext(b, 2.2, 3.9, 0, 1.3, 0.8, 2.6, "#3C4540");
     ext(b, -3.9, -2.8, 0, 0.9, 1.2, 2.3, "#6B5A3A");
@@ -546,7 +558,16 @@ function salle(b: Batisseur, L: Batisseur): DonneesSalle {
     ext(b, -H.x - 1, -H.x, 0, H.h, H.z0, H.z1, "#2B2438");
     ext(b, H.x, H.x + 1, 0, H.h, H.z0, H.z1, "#2B2438");
     ext(b, -H.x, H.x, 0, H.h, H.z0 - 1, H.z0, "#241F30");
-    ext(b, -H.x, H.x, 0, H.h, H.z1, H.z1 + 1, "#2B2438");
+    // mur d'entrée percé d'une porte (3,6 de large, 7,2 de haut au-dessus du palier) ; vestibule éclairé derrière
+    ext(b, -H.x, -3.6, 0, H.h, H.z1, H.z1 + 1, "#2B2438");
+    ext(b, 3.6, H.x, 0, H.h, H.z1, H.z1 + 1, "#2B2438");
+    ext(b, -3.6, 3.6, PALIER.y + 7.2, H.h, H.z1, H.z1 + 1, "#2B2438");
+    ext(b, -3.6, 3.6, 0, PALIER.y, H.z1, H.z1 + 8, "#3A3248");
+    ext(b, -4.0, -3.6, PALIER.y, PALIER.y + 7.4, H.z1, H.z1 + 8, "#1E1A28");
+    ext(b, 3.6, 4.0, PALIER.y, PALIER.y + 7.4, H.z1, H.z1 + 8, "#1E1A28");
+    ext(b, -4.0, 4.0, PALIER.y + 7.2, PALIER.y + 7.6, H.z1, H.z1 + 8.4, "#1E1A28");
+    ext(b, -4.0, 4.0, 0, PALIER.y + 7.6, H.z1 + 8, H.z1 + 8.4, "#1E1A28");
+    ext(L, -2.6, 2.6, PALIER.y + 0.4, PALIER.y + 6.8, H.z1 + 7.9, H.z1 + 8, "#FFF2C8", 1.3);
     ext(b, -H.x, H.x, H.h, H.h + 1, H.z0, H.z1, "#16121E");
     for (const x of [-40, 40]) for (const z of [-24, -4, 16, 36]) ext(b, x - 1.6, x + 1.6, 0, H.h, z - 1.6, z + 1.6, "#3A3248");
     for (const s of [-1, 1]) for (let k = 0; k < 6; k++) {
@@ -591,7 +612,8 @@ function salle(b: Batisseur, L: Batisseur): DonneesSalle {
       ext(b, s * 6 - 0.08, s * 6 + 0.08, 1.2 + 0.0, 3.6, PALIER.z0 - 8, PALIER.z0, "#8A8F98");
     }
     // encadrement de la porte d'entrée
-    ext(b, -3.6, 3.6, PALIER.y, PALIER.y + 7.2, H.z1 - 0.4, H.z1, "#1E1A28");
+    for (const s of [-1, 1]) ext(b, s * 3.6 - (s > 0 ? 0 : 0.5), s * 3.6 + (s > 0 ? 0.5 : 0), PALIER.y, PALIER.y + 7.4, H.z1 - 0.4, H.z1, "#1E1A28");
+    ext(b, -4.1, 4.1, PALIER.y + 7.2, PALIER.y + 7.8, H.z1 - 0.4, H.z1, "#1E1A28");
     // zone des silhouettes figées : dalle plus claire
     ext(b, FIGEES_C[0] - 7.5, FIGEES_C[0] + 7.5, 0, 0.05, FIGEES_C[2] - 7.5, FIGEES_C[2] + 7.5, "#3B3A5A");
     // tuyaux au plafond, câbles
