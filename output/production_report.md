@@ -16,6 +16,11 @@ Trois vidéos verticales 1080×1920 : images 3D fabriquées en local (Remotion +
 - `output/video_02_naissances/script.md` (3 Ko)
 - `output/video_02_naissances/storyboard.md` (32 Ko)
 - `output/video_02_naissances/video.mp4` (38987 Ko)
+- `output/video_04_reggae/metadata.md` (1 Ko)
+- `output/video_04_reggae/publication.txt` (0 Ko)
+- `output/video_04_reggae/script.md` (3 Ko)
+- `output/video_04_reggae/storyboard.md` (36 Ko)
+- `output/video_04_reggae/video.mp4` (43279 Ko)
 - `output/video_03_nourriture/metadata.md` (1 Ko)
 - `output/video_03_nourriture/miniature.jpg` (811 Ko)
 - `output/video_03_nourriture/publication.txt` (0 Ko)
@@ -30,6 +35,7 @@ Trois vidéos verticales 1080×1920 : images 3D fabriquées en local (Remotion +
 |---|---|---|---|---|
 | `video_01_danse` — La ville où personne ne peut arrêter de danser | 54.4 s | 179 | 1080×1920, 30 i/s, h264 + aac | 68.3 Mo |
 | `video_02_naissances` — La ville où tous les bébés naissent le même jour | 54.9 s | 180 | 1080×1920, 30 i/s, h264 + aac | 39.9 Mo |
+| `video_04_reggae` — La ville où quand on est triste, on écoute du reggae | 56.8 s | 184 | 1080×1920, 30 i/s, h264 + aac | 44.3 Mo |
 | `video_03_nourriture` — La ville où manger est interdit | 52.9 s | 182 | 1080×1920, 30 i/s, h264 + aac | 26.2 Mo |
 
 ## Titres, descriptions, hashtags
@@ -47,6 +53,13 @@ Trois vidéos verticales 1080×1920 : images 3D fabriquées en local (Remotion +
 - **Description (BIO)** : Cette nuit, quarante-sept bébés sont nés à la même minute, et aucun ne pleurait. Au même moment, tous les anciens de la ville se sont volatilisés, et l'horloge de la mairie tourne à l'envers. Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?
 - **Hashtags (5)** : #InThisTown #Bebes #Mystere #TwistFinal #Storytime  (la BIO commence ses hashtags par #Shorts)
 - **Twist** : Les bébés ne sont pas nouveaux : ce sont les anciens de la ville que l'horloge rembobine tous ensemble jusqu'à zéro. Le bébé qui porte les lunettes de sa grand-mère murmure sa phrase fétiche ; à l'aube elle ne se souvient plus de rien.
+
+### video_04_reggae — La ville où quand on est triste, on écoute du reggae
+
+- **Titre** (67/100 car.) : Dans cette ville, le reggae est le seul remède contre la tristesse…
+- **Description (BIO)** : Dans cette ville, le reggae soigne toutes les tristesses… mais personne ne connaît le véritable secret de cette musique. Et toi, quelle musique pourrait te remonter le moral instantanément ?
+- **Hashtags (5)** : #InThisTown #Reggae #Storytime #StorytimeFR #TwistFinal  (la BIO commence ses hashtags par #Shorts)
+- **Twist** : Sous la vieille station de radio, les centaines de silhouettes sans visage qui dansent dans le noir sont les tristesses de tous les habitants, transformées en danse par le DJ ; le chien perdu du narrateur n'avait jamais disparu : il est devenu la mascotte du reggae souterrain.
 
 ### video_03_nourriture — La ville où manger est interdit
 

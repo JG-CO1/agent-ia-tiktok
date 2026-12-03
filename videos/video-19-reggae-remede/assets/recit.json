@@ -1,0 +1,68 @@
+{
+  "mise_en_scene": "reggae",
+  "episode": "reggae-remede",
+  "titre": "QUAND ON EST TRISTE, ON ÉCOUTE DU REGGAE… ET LE SECRET EST SOUS LA RADIO",
+  "publication": {
+    "titre": "Dans cette ville, le reggae est le seul remède contre la tristesse…",
+    "bio": [
+      "Dans cette ville, le reggae soigne toutes les tristesses…",
+      "mais personne ne connaît le véritable secret de cette musique."
+    ],
+    "question": "Et toi, quelle musique pourrait te remonter le moral instantanément ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Reggae",
+      "#Storytime",
+      "#StorytimeFR",
+      "#TwistFinal"
+    ]
+  },
+  "twist": "Sous la vieille station de radio, les centaines de silhouettes sans visage qui dansent dans le noir sont les tristesses de tous les habitants, transformées en danse par le DJ ; le chien perdu du narrateur n'avait jamais disparu : il est devenu la mascotte du reggae souterrain.",
+  "scenes": [
+    {
+      "titre": "La loi du reggae",
+      "texte": "Dans cette ville, quand tu es triste, tu dois écouter du reggae. C'est la loi."
+    },
+    {
+      "titre": "Le sceptique",
+      "texte": "Pas de médicaments, pas de psychologue : une basse, une guitare et ça repart. Au début, je trouvais ça ridicule."
+    },
+    {
+      "titre": "Le voisin en larmes",
+      "texte": "Jusqu'au jour où j'ai vu mon voisin pleurer devant sa maison. Une enceinte s'est allumée toute seule et du reggae a commencé."
+    },
+    {
+      "titre": "L'aspirateur",
+      "texte": "En dix secondes, il dansait avec son aspirateur."
+    },
+    {
+      "titre": "Le chien perdu",
+      "texte": "Mais un soir, j'ai perdu mon chien. J'étais dévasté. J'ai lancé ma playlist, mais aucune musique ne démarrait."
+    },
+    {
+      "titre": "La station de radio",
+      "texte": "Alors je suis allé chercher la source du son, sous la vieille station de radio."
+    },
+    {
+      "titre": "Les silhouettes",
+      "texte": "Et là, j'ai découvert des centaines de silhouettes qui dansaient dans le noir. Elles n'avaient pas de visage."
+    },
+    {
+      "titre": "Le DJ",
+      "texte": "Le DJ m'a expliqué qu'elles étaient les tristesses de tous les habitants, transformées en danse. Mais il y avait un problème : certaines ne dansaient plus."
+    },
+    {
+      "titre": "Le chien du reggae",
+      "texte": "Soudain, une petite silhouette s'est approchée. C'était mon chien. Il remuait la queue au rythme de la basse. J'ai compris qu'il n'avait jamais disparu. Il était devenu la mascotte du reggae souterrain. Et vous, vous écouteriez quoi pour soigner votre tristesse ?"
+    }
+  ],
+  "cloture": "Et vous, vous écouteriez quoi pour soigner votre tristesse ?",
+  "id": "reggae-remede",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13
+}
