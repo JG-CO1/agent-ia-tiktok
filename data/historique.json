@@ -1236,9 +1236,41 @@
         "url": "https://youtube.com/shorts/FDGVAPUKudE",
         "statut": "public"
       },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715004510321805334",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
       "instagram": {
         "media_id": "18379954126211139",
         "permalien": "https://www.instagram.com/reel/DgdG0q2t02e/",
+        "statut": "publie"
+      }
+    },
+    {
+      "id": "2026-12-03-1-safe-anything-audit-securite",
+      "date": "2026-12-03T09:00:00+01:00",
+      "titre": "safe-anything : un scan de sécurité en une commande",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "safe-anything : un outil en une commande qui cherche failles, secrets et dépendances vulnérables, avec un plugin Claude Code",
+      "sources": [
+        "https://github.com/erkamyaman/safe-anything",
+        "https://raw.githubusercontent.com/erkamyaman/safe-anything/main/README.md"
+      ],
+      "youtube": {
+        "id": "gFdpDc2_WMk",
+        "url": "https://youtube.com/shorts/gFdpDc2_WMk",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715005618087856150",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18034759196921683",
+        "permalien": "https://www.instagram.com/reel/DgezIq5hGXg/",
         "statut": "publie"
       }
     }

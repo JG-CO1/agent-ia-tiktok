@@ -64,7 +64,8 @@
       "titre": "Claude Code : dictée vocale jusqu'à 10 minutes",
       "format": "actu",
       "heure_tiktok": "2026-12-02T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Claude Code 2.1.332 : la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes, contre 2 avant. Tu dictes tes prompts à Claude Code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Tu dictes tes prompts à Claude Code ?"
     },
@@ -73,7 +74,8 @@
       "titre": "safe-anything : un scan de sécurité en une commande",
       "format": "decouverte",
       "heure_tiktok": "2026-12-03T07:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": true,
       "legende": "safe-anything scanne ton code en une commande : failles XSS, injections SQL, secrets qui ont fuité. Un scan propre ne prouve pas que le code est sûr. Tu scannes ton code avant de publier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #safeanything #apprendresurtiktok",
       "commentaire_epingle": "Tu scannes ton code avant de publier ?"
     },

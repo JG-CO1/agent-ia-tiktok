@@ -181,7 +181,7 @@
     ],
     "commentaire_epingle": "Tu dictes tes prompts à Claude Code ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 58,
@@ -201,6 +201,12 @@
       "permalien": "https://www.instagram.com/reel/DgdG0q2t02e/",
       "statut": "publie",
       "verifie_le": "2026-12-02T17:37:34.134Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7715004510321805334",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-03T09:22:18.744Z"
     }
   },
   "journal": [
@@ -268,6 +274,11 @@
       "date": "2026-12-02T17:37:34.134Z",
       "etape": "publication",
       "message": "TikTok : ERREUR TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 20261202173646334BC0160D30D9BAFB73) | Instagram : Reel publié https://www.instagram.com/reel/DgdG0q2t02e/"
+    },
+    {
+      "date": "2026-12-03T09:22:18.744Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats)"
     }
   ]
 }

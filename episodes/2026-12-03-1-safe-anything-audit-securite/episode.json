@@ -246,7 +246,7 @@
     ],
     "commentaire_epingle": "Tu scannes ton code avant de publier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 60,
@@ -256,9 +256,22 @@
     "youtube": {
       "id": "gFdpDc2_WMk",
       "url": "https://youtube.com/shorts/gFdpDc2_WMk",
-      "statut": "programme",
-      "verifie_le": "2026-11-30T13:47:59.287Z",
-      "programme_pour": "2026-12-03T07:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-03T07:15:00Z",
+      "verifie_le": "2026-12-03T09:22:22.610Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7715005618087856150",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-03T09:23:00.115Z"
+    },
+    "instagram": {
+      "conteneur": "18177644869415126",
+      "media_id": "18034759196921683",
+      "permalien": "https://www.instagram.com/reel/DgezIq5hGXg/",
+      "statut": "publie",
+      "verifie_le": "2026-12-03T09:23:59.453Z"
     }
   },
   "journal": [
@@ -331,6 +344,11 @@
       "date": "2026-11-30T13:47:59.288Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-03T09:00:00+01:00"
+    },
+    {
+      "date": "2026-12-03T09:23:59.453Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgezIq5hGXg/"
     }
   ]
 }
