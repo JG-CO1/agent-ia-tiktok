@@ -232,10 +232,10 @@ const ObjetBebe: React.FC<{ kind: string; t: Teinte; T: number }> = ({ kind, t }
       );
     case "canne":
       return (
-        <group position={[0.98, 0, -0.2]} rotation={[0, 0, -0.18]}>
-          <B p={[0, 0.95, 0]} s={[0.07, 1.9, 0.07]} c={OBJ_C.bois} t={t} />
-          <B p={[-0.1, 1.92, 0]} s={[0.3, 0.07, 0.07]} c={OBJ_C.bois} t={t} />
-          <B p={[-0.24, 1.84, 0]} s={[0.07, 0.2, 0.07]} c={OBJ_C.bois} t={t} />
+        <group position={[0.5, 0.1, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
+          <B p={[0, 0, 0]} s={[0.07, 1.9, 0.07]} c={OBJ_C.bois} t={t} />
+          <B p={[-0.1, 0.97, 0]} s={[0.3, 0.07, 0.07]} c={OBJ_C.bois} t={t} />
+          <B p={[-0.24, 0.97, -0.1]} s={[0.07, 0.07, 0.2]} c={OBJ_C.bois} t={t} />
         </group>
       );
     default:

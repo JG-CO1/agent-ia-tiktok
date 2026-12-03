@@ -241,16 +241,16 @@ export const PLANS: PlanGen[] = [
     const m = mel3(FACE(13), b, 0.3);
     return etat(c, "mat", viser(add(FACE(13), mel(2.5, 2.2, k), mel(2.9, 2.6, k), mel(1.7, 1.4, k)), add(m, 0, 0.05, 0), mel(42, 36, k), 0.5, 0.4), 0.5);
   }),
-  P("s05p4", t("berceau 13, au-dessus du matelas", "le poing minuscule du bébé refermé sur l'index de Tom", "il serre le doigt de Tom de toutes ses forces", "gros plan en plongée sur le poing et le doigt", "lueur froide, reflet rosé sur la peau", "vignette, poussière", "souffle, tic-tac"), 4, 11, (c) => {
+  P("s05p4", t("berceau 13, au-dessus du matelas", "le poing minuscule du bébé refermé sur l'index de Tom", "il serre le doigt de Tom de toutes ses forces", "plongée oblique en gros plan sur le poing et le doigt, depuis l'espace entre deux berceaux", "lueur froide, reflet rosé sur la peau", "vignette, poussière", "souffle, tic-tac"), 4, 11, (c) => {
     const k = lisse(c.p);
     const b = boutDoigt(c);
-    return etat(c, "mat", viser(add(b, mel(1.0, 0.85, k), mel(1.75, 1.55, k), mel(0.2, 0.0, k)), add(b, mel(-0.05, -0.03, k), -0.02, 0), mel(38, 30, k), 0.5, 0.4), 0.5);
+    return etat(c, "mat", viser(add(b, mel(1.4, 1.1, k), mel(1.9, 1.6, k), mel(0.9, 0.6, k)), add(b, mel(-0.15, -0.1, k), 0, 0), mel(34, 28, k), 0.5, 0.4), 0.5);
   }),
   P("s05p5", t("berceau 13 vu de dessus", "bébé 13 : lunettes rondes dorées d'Odette (verre gauche fêlé, branche réparée au ruban), sourcils froncés", "les lunettes de sa grand-mère posées sur son petit visage", "gros plan du visage en plongée, poussée vers le verre fêlé", "spot froid sur le visage, reflets dorés sur les verres", "faisceau, halo, vignette", "tintement de verre, souffle"), 4, 13, (c) => {
     const k = lisse(c.p);
     return etat(c, "mat", viser(add(FACE(13), mel(-0.2, -0.12, k), mel(1.35, 1.05, k), mel(1.0, 0.7, k)), add(FACE(13), mel(0, -0.08, k), 0, 0), mel(30, 22, k), 0.5, 0.42), 0.55);
   }),
-  P("s05p6", t("séjour d'Odette en souvenir sépia, cuisine éclairée par la lampe", "Odette (chignon gris, lunettes rondes dorées, gilet lilas) debout près de la table", "elle sourit à demi, le regard sévère et tendre derrière ses lunettes", "gros plan de face en légère plongée, poussée lente", "lampe chaude, teinte sépia du souvenir", "teinte sépia, vapeur, vignette", "souffle de vapeur, tintement de cuillère"), 4, 20, (c) => {
+  P("s05p6", t("séjour d'Odette en souvenir sépia, cuisine éclairée par la lampe", "Odette (chignon gris, lunettes rondes dorées, gilet lilas) debout près de la table", "elle sourit à demi, le regard sévère et tendre derrière ses lunettes", "gros plan de face à hauteur du visage, poussée lente", "lampe chaude, teinte sépia du souvenir", "teinte sépia, vapeur, vignette", "souffle de vapeur, tintement de cuillère"), 4, 20, (c) => {
     const k = lisse(c.p);
     return etat(c, "maison", viser(mel3(MS(3.0, 2.5, -1.7), MS(3.3, 2.45, -2.0), k), MS(3.1, 1.75, -4.9), mel(34, 30, k), 0.5, 0.38), 0.55, {}, { sepia: 0.4 });
   }),
@@ -268,9 +268,9 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "mat", viser(add(FACE(13), mel(-0.14, -0.04, k), mel(1.6, 1.25, k), mel(1.2, 0.9, k)), add(FACE(13), 0, mel(0, -0.04, k), 0), mel(34, 27, k), 0.5, 0.34), 0.6);
   }),
-  P("s06p3", t("cuisine d'Odette en souvenir sépia, table dressée, bol fumant, marmite sur la cuisinière", "Odette qui sert la soupe, le petit Tom (8 ans, pull jaune) assis à table", "elle verse la soupe avec un sourire sévère et tendre ; l'enfant attend", "plan moyen de trois quarts en plongée légère, léger travelling", "lueur ambre chaude, teinte sépia", "teinte sépia, vapeur de la soupe, flash chaud au début", "tintement de louche, vapeur, murmure"), 5, 10, (c) => {
+  P("s06p3", t("cuisine d'Odette en souvenir sépia, table dressée, bol fumant, marmite sur la cuisinière", "Odette qui sert la soupe, le petit Tom (8 ans, pull jaune) assis à table", "elle verse la soupe avec un sourire sévère et tendre ; l'enfant attend", "plan moyen de face depuis le pied de la table, plongée, léger travelling", "lueur ambre chaude, teinte sépia", "teinte sépia, vapeur de la soupe, flash chaud au début", "tintement de louche, vapeur, murmure"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, "maison", viser(mel3(MS(3.8, 3.4, 0.6), MS(4.2, 3.2, 0.2), k), mel3(MS(3.8, 1.4, -4.7), MS(3.9, 1.4, -4.7), k), mel(50, 45, k), 0.5, 0.4), 0.55, {}, { sepia: 0.45 });
+    return etat(c, "maison", viser(mel3(MS(3.8, 3.4, 0.6), MS(4.2, 3.2, 0.2), k), mel3(MS(3.5, 1.4, -4.7), MS(3.65, 1.4, -4.7), k), mel(50, 45, k), 0.5, 0.4), 0.55, {}, { sepia: 0.45 });
   }),
   P("s06p4", t("salle des berceaux, derrière les berceaux 11 à 17", "silhouettes translucides des anciens (Odette en gilet lilas, hommes à chapeau, dames en robe) debout derrière chaque berceau", "les anciens apparaissent, fantômes bleutés alignés devant le mur du fond", "plan large depuis le bout de l'allée, plongée légère, poussée lente", "bleu glacé des silhouettes, spot froid sur le berceau 13", "silhouettes translucides, halos, vignette", "nappe grave, tic-tac à l'envers"), 5, 15, (c) => {
     const k = lisse(c.p);
@@ -306,10 +306,10 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "mat", viser(mel3(MA(-34, 5.2, 4.8), MA(-27, 4.8, 3.2), k), MA(-4, 1.8, -3.8), 58, 0.5, 0.45), 0.4);
   }),
-  P("s07p6", t("berceau 13 à l'aube", "le petit poing du bébé refermé sur le doigt de Tom", "il ne lâche pas le doigt", "gros plan sur le poing et le doigt, poussée lente", "lumière pêche, reflet doré", "halo doux, vignette", "souffle, boîte à musique"), 6, 19, (c) => {
+  P("s07p6", t("berceau 13 à l'aube", "le petit poing du bébé refermé sur le doigt de Tom", "il ne lâche pas le doigt", "plongée oblique depuis l'espace entre deux berceaux, le visage du bébé et son bras tendu vers le doigt, poussée lente", "lumière pêche, reflet doré", "halo doux, vignette", "souffle, boîte à musique"), 6, 19, (c) => {
     const k = lisse(c.p);
     const b = boutDoigt(c);
-    return etat(c, "mat", viser(add(b, mel(-1.9, -1.5, k), mel(2.0, 1.7, k), mel(-1.3, -0.9, k)), add(b, mel(-0.6, -0.4, k), -0.15, mel(-0.5, -0.3, k)), mel(36, 30, k), 0.5, 0.4), 0.4);
+    return etat(c, "mat", viser(add(FACE(13), mel(2.5, 2.2, k), mel(2.9, 2.6, k), mel(1.7, 1.4, k)), add(mel3(FACE(13), b, 0.3), 0, 0.05, 0), mel(42, 36, k), 0.5, 0.4), 0.4);
   }),
   P("s07p7", t("rangée de berceaux à l'aube vue du pied des berceaux", "bébés qui tournent la tête un à un vers la caméra, yeux vides grands ouverts", "tous les bébés regardent vers nous au même instant", "plan moyen bas, poussée très lente vers la rangée", "lumière pêche rasante, ombres longues", "vignette, poussière dorée", "souffles, silence, boîte à musique qui se défait"), 6, 22, (c) => {
     const k = lisse(c.p);
@@ -318,7 +318,7 @@ export const PLANS: PlanGen[] = [
   P("s07p8", t("berceau 13 à l'aube, lange lilas", "la main de Tom, le poing du bébé autour de son doigt, la marque rouge en aiguille qui apparaît sur sa main", "la marque rouge de Tom s'allume : lui aussi est marqué", "gros plan sur la main et le poing, poussée très lente, fondu au noir", "lueur rouge sur la peau, pêche de l'aube", "marque rouge qui s'allume, halo, fondu au noir final", "nappe grave, silence"), 6, 24, (c) => {
     const k = lisse(c.p);
     const b = boutDoigt(c);
-    return etat(c, "mat", viser(add(b, mel(-1.6, -1.2, k), mel(1.5, 1.1, k), mel(-0.9, -0.6, k)), add(b, -0.1, 0.0, 0.05), mel(32, 25, k), 0.5, 0.36), 0.6, {}, { noir: true });
+    return etat(c, "mat", viser(add(b, mel(1.1, 0.9, k), mel(1.3, 1.1, k), mel(0.7, 0.4, k)), add(b, -0.1, 0.0, 0.05), mel(32, 25, k), 0.5, 0.36), 0.6, {}, { noir: true });
   }),
 ];
 void SOUPE_ODETTE;
