@@ -125,6 +125,33 @@
       "etat": "a_venir",
       "legende": "Claude Managed Agents est en bêta sur Amazon Bedrock : AWS l'opère et facture, IAM contrôle l'accès. Tu ferais tourner quel agent chez AWS ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #managedagents #apprendresurtiktok",
       "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
+    },
+    {
+      "id": "2026-12-05-1-agent-skills-addy",
+      "titre": "agent-skills : des skills pour que Claude Code code proprement",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-05T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "agent-skills ajoute à Claude Code des commandes /spec, /build, /test : la spec d'abord, les tests comme preuve. Deux commandes pour l'installer. Tu commences par la spec ou par le code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #agentskills #apprendresurtiktok",
+      "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
+    },
+    {
+      "id": "2026-12-05-2-migration-sonnet-4-5-service",
+      "titre": "Sonnet 4.5 est retiré : une idée de service à tester",
+      "format": "business",
+      "heure_tiktok": "2026-12-05T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Sonnet 4.5 est retiré de l'API Claude : les requêtes renvoient une erreur. Idée à tester : aider une petite structure à migrer vers Sonnet 5.5. Aucun revenu garanti. Tu connais une appli qui utilise encore un vieux modèle ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #sonnet #apprendresurtiktok",
+      "commentaire_epingle": "Tu connais une appli ou un outil qui appelle encore un ancien modèle Claude ?"
+    },
+    {
+      "id": "2026-12-05-3-claude-code-2-1-334-recherche-model",
+      "titre": "Claude Code 2.1.334 : une recherche dans /model",
+      "format": "actu",
+      "heure_tiktok": "2026-12-05T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Code 2.1.334 ajoute une boîte de recherche dans /model quand la liste dépasse 25 modèles. Combien de modèles dans ta liste ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Combien de modèles affiche ta commande /model ?"
     }
   ]
 }

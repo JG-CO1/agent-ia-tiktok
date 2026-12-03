@@ -264,8 +264,21 @@
     ],
     "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 70,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/70",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "LlU7hNXeBX0",
+      "url": "https://youtube.com/shorts/LlU7hNXeBX0",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T18:15:07.129Z",
+      "programme_pour": "2026-12-05T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T17:44:05.975Z",
@@ -346,6 +359,16 @@
       "date": "2026-12-03T17:54:11.992Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T18:14:35.410Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/70"
+    },
+    {
+      "date": "2026-12-03T18:15:07.129Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-05T09:00:00+01:00"
     }
   ]
 }

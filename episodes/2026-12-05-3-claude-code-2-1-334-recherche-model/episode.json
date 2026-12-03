@@ -160,8 +160,21 @@
     ],
     "commentaire_epingle": "Combien de modèles affiche ta commande /model ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 72,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/72",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "XEGe5_s8KrU",
+      "url": "https://youtube.com/shorts/XEGe5_s8KrU",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T18:16:08.486Z",
+      "programme_pour": "2026-12-05T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T17:44:05.975Z",
@@ -202,6 +215,16 @@
       "date": "2026-12-03T18:12:27.691Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T18:16:05.974Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/72"
+    },
+    {
+      "date": "2026-12-03T18:16:08.486Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-05T19:00:00+01:00"
     }
   ]
 }
