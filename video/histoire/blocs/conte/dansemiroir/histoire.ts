@@ -218,8 +218,8 @@ export function habitants(mot: Mot): Habitant[] {
   );
   // ---- la dernière image : Lina et Maya de part et d'autre de la vitre
   out.push(
-    dep("linaV", T_LINA, 0.7, E_LINA, [pt(-1, VI([0.0, 0, -1.05]), "debout", SUD + 0.5, "curieux"), pt(ev.cloture - 0.2, VI([0, 0, -1.05]), "debout", SUD + 0.5, "apaise")]),
-    dep("mayaV", T_MAYA, 0.2, E_MAYA, [pt(-1, VI([0.0, 0, 1.1]), "debout", NORD - 0.5, "sourire")]),
+    dep("linaV", T_LINA, 0.7, E_LINA, [pt(-1, VI([0.0, 0, -0.92]), "debout", SUD, "curieux"), pt(ev.cloture - 0.2, VI([0, 0, -0.92]), "debout", SUD, "apaise")]),
+    dep("mayaV", T_MAYA, 0.2, E_MAYA, [pt(-1, VI([0.0, 0, 0.97]), "debout", NORD, "sourire")]),
   );
   return out;
 }

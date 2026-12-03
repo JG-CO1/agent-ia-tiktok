@@ -252,11 +252,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p4", t("dernière image : grande vitre fissurée qui sépare la rue disco (damier) et la salle de danse (parquet)", "Lina d'un côté de la vitre, Maya de l'autre, face à face", "chacune lève une main contre la vitre, paume contre paume ; leurs sourires se répondent", "plan moyen d'angle, petit travelling avant", "magenta et turquoise côté ville, ambre côté salle, éclat blanc aux mains", "confettis, fissure lumineuse, vignette", "musique de danse douce qui s'éloigne, tintement cristallin"), 6, 16, (c) => {
     const k = lisse(c.p);
-    return etat(c, "vitre", viser(mel3(vi(-9.5, 3.7, 0.6), vi(-7.5, 3.6, 0.5), k), vi(0.8, mel(3.4, 3.3, k), 0), mel(38, 33, k), 0.5, 0.3), 0.45);
+    return etat(c, "vitre", viser(mel3(vi(-10.5, 2.4, 0.6), vi(-8.2, 2.3, 0.5), k), vi(0.77, mel(1.9, 1.85, k), 0), mel(34, 30, k), 0.5, 0.36), 0.45);
   }),
   P("s07p5", t("dernière image : la vitre fissurée entre la ville et la salle", "Lina et Maya, mains collées de chaque côté de la vitre", "les deux paumes se touchent sur la glace ; Lina lève la gauche, Maya la droite : miroir", "orbite lente serrée autour des mains, puis fondu au noir", "éclat blanc au point de contact, ambre et rose de chaque côté", "lueur pulsante, fondu au noir final", "tintement cristallin, musique qui s'éteint doucement"), 6, 23, (c) => {
     const k = lisse(c.p);
     const d = D(c);
-    return etat(c, "vitre", orb(vi(0.8, 3.4, 0), [6.2, 4.8], [-1.6, -1.15], [3.7, 3.6], k, mel(38, 33, k), 0.3), 0.5, { noir: NOIR(c, d) });
+    return etat(c, "vitre", orb(vi(0.77, 1.8, 0), [8.6, 6.4], [-1.6, -1.2], [2.4, 2.3], k, mel(34, 30, k), 0.36), 0.5, { noir: NOIR(c, d) });
   }),
 ];

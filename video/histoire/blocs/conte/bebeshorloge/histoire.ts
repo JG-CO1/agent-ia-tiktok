@@ -59,7 +59,7 @@ export const GENS: Record<string, V3> = {
 export const ODETTE_CHAISE: V3 = MS(BERCEUSE_POS[0], 0, BERCEUSE_POS[2] - 0.15);
 export const SOUPE_ODETTE: V3 = MS(2.9, 0, -4.9);
 export const SOUPE_TOM: V3 = MS(TABLE_POS[0], 0, TABLE_POS[2] - 2.5);
-export const BOL_SOUPE: V3 = MS(TABLE_POS[0], 2.35, TABLE_POS[2] - 1.15);
+export const BOL_SOUPE: V3 = MS(TABLE_POS[0], 1.3, TABLE_POS[2] - 1.15);
 void CUISINIERE_POS;
 
 // ------------------------------------------------------------------ Événements

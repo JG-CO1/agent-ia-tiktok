@@ -613,14 +613,14 @@ function salon(C: Batisseur, L: Batisseur, D: Batisseur): DonneesMaison {
     C.boite([-8.2, 1.8, -0.9], [0.05, 1.5, 0.05], COUL.boisC, [0.3, 0, -0.2]);
     // table à manger, deux chaises, bols
     const [tx, , tz] = TABLE_POS;
-    ext(C, tx - 2.7, tx + 2.7, 2.1, 2.3, tz - 1.7, tz + 1.7, COUL.ivoire);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) ext(C, tx + sx * 2.4 - 0.15, tx + sx * 2.4 + 0.15, 0, 2.1, tz + sz * 1.45 - 0.15, tz + sz * 1.45 + 0.15, COUL.boisC);
-    ext(C, tx - 2.6, tx + 2.6, 2.3, 2.32, tz - 0.3, tz + 0.3, COUL.pecheC);
+    ext(C, tx - 2.7, tx + 2.7, 1.05, 1.25, tz - 1.7, tz + 1.7, COUL.ivoire);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) ext(C, tx + sx * 2.4 - 0.15, tx + sx * 2.4 + 0.15, 0, 1.05, tz + sz * 1.45 - 0.15, tz + sz * 1.45 + 0.15, COUL.boisC);
+    ext(C, tx - 2.6, tx + 2.6, 1.25, 1.27, tz - 0.3, tz + 0.3, COUL.pecheC);
     for (const sz of [-1, 1]) {
       const cz = tz + sz * 2.5;
-      ext(C, tx - 0.6, tx + 0.6, 1.25, 1.4, cz - 0.6, cz + 0.6, COUL.boisC);
-      for (const [a, b2] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) ext(C, tx + a * 0.5 - 0.06, tx + a * 0.5 + 0.06, 0, 1.25, cz + b2 * 0.5 - 0.06, cz + b2 * 0.5 + 0.06, COUL.boisC);
-      ext(C, tx - 0.6, tx + 0.6, 1.4, 2.8, cz + sz * 0.55 - 0.06, cz + sz * 0.55 + 0.06, COUL.boisC);
+      ext(C, tx - 0.6, tx + 0.6, 0.62, 0.74, cz - 0.6, cz + 0.6, COUL.boisC);
+      for (const [a, b2] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) ext(C, tx + a * 0.5 - 0.06, tx + a * 0.5 + 0.06, 0, 0.62, cz + b2 * 0.5 - 0.06, cz + b2 * 0.5 + 0.06, COUL.boisC);
+      ext(C, tx - 0.6, tx + 0.6, 0.74, 2.1, cz + sz * 0.55 - 0.06, cz + sz * 0.55 + 0.06, COUL.boisC);
     }
     // cuisinière et marmite
     const [cx, , cz] = CUISINIERE_POS;

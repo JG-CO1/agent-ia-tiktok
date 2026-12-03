@@ -1,0 +1,71 @@
+{
+  "mise_en_scene": "faimmemoire",
+  "episode": "faim-memoire",
+  "titre": "MANGER EST INTERDIT… CHAQUE BOUCHÉE AVALE UN SOUVENIR",
+  "publication": {
+    "titre": "Dans cette ville, manger est interdit… parce que chaque bouchée avale un souvenir",
+    "bio": [
+      "Ici, la police contrôle nos assiettes et nous ne vivons que de gélules grises.",
+      "J'ai croqué une pomme volée, et le visage de mon père a quitté ma tête, comme une bulle d'or."
+    ],
+    "question": "Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Interdit",
+      "#TwistFinal",
+      "#Emotion",
+      "#Storytime"
+    ]
+  },
+  "twist": "Chaque bouchée de vraie nourriture avale un souvenir. La femme de ménage au sourire vide du commissariat est la mère de la narratrice : elle a mangé le dernier pain pour la sauver et l'a oubliée.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, manger est interdit. La police contrôle nos assiettes chaque matin, et nous ne vivons que de gélules grises, sans aucun goût."
+    },
+    {
+      "titre": "La pomme",
+      "texte": "Moi, c'est Nina, onze ans. Ce matin, dans le vieux verger, j'ai trouvé une pomme rouge, intacte, qui brillait comme un bijou."
+    },
+    {
+      "titre": "La poursuite",
+      "texte": "Le capitaine Brisk m'a vue. Il m'a poursuivie jusqu'au toit de l'école. Coincée, j'ai croqué la pomme pour la lui cacher.",
+      "rythme": 0.98
+    },
+    {
+      "titre": "La bulle",
+      "texte": "Au premier morceau, une bulle dorée est sortie de ma tête. C'était le visage de mon père. Elle a fondu sur ma langue, et j'ai oublié son prénom.",
+      "rythme": 0.97
+    },
+    {
+      "titre": "La raison",
+      "texte": "Le capitaine a baissé son képi : « Voilà pourquoi manger est interdit. Ici, chaque bouchée avale un souvenir. »",
+      "rythme": 0.96
+    },
+    {
+      "titre": "La barrette",
+      "texte": "Il m'a ramenée au commissariat. La femme de ménage, au sourire vide, m'a servi de l'eau. Elle portait une barrette en étoile, celle que j'avais faite pour ma mère.",
+      "rythme": 0.95
+    },
+    {
+      "titre": "Le twist",
+      "texte": "« Maman ? » « Merci, mademoiselle », a-t-elle répondu poliment. Elle avait mangé le dernier pain pour me sauver, et m'avait oubliée. Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même ?",
+      "rythme": 0.95
+    }
+  ],
+  "cloture": "Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même ?",
+  "id": "faim-memoire",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "tts": "piper",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "piper": {
+    "length_scale": 0.92,
+    "pause_phrase": 0.26,
+    "pause_virgule": 0.09,
+    "pause_scene": 0.16
+  }
+}

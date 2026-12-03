@@ -773,9 +773,9 @@ const Maison: React.FC<{ zones: ZonesBebes; T: number; frame: number; e: EtatCon
       <Vapeur T={T} p={[TASSE_POS[0] + MAISON[0], TASSE_POS[1] + 0.4, TASSE_POS[2] + MAISON[2]]} haut={2.2} o={0.55} />
       {/* marmite de soupe (souvenir) et bol sur la table */}
       <Vapeur T={T + 3} p={MS(8.0, 3.45, -7.4)} haut={2.6} o={0.5} n={26} />
-      <Bloc p={MS(TABLE_POS[0], 2.4, TABLE_POS[2] - 1.15)} s={[0.8, 0.28, 0.8]} c="#F8F4EA" t={tG} />
-      <Bloc p={MS(TABLE_POS[0], 2.52, TABLE_POS[2] - 1.15)} s={[0.62, 0.04, 0.62]} c="#E88F6A" t={tG} />
-      <Vapeur T={T + 1.5} p={MS(TABLE_POS[0], 2.62, TABLE_POS[2] - 1.15)} haut={1.6} o={0.5} n={18} />
+      <Bloc p={MS(TABLE_POS[0], 1.35, TABLE_POS[2] - 1.15)} s={[0.8, 0.28, 0.8]} c="#F8F4EA" t={tG} />
+      <Bloc p={MS(TABLE_POS[0], 1.47, TABLE_POS[2] - 1.15)} s={[0.62, 0.04, 0.62]} c="#E88F6A" t={tG} />
+      <Vapeur T={T + 1.5} p={MS(TABLE_POS[0], 1.57, TABLE_POS[2] - 1.15)} haut={1.6} o={0.5} n={18} />
       {/* étincelles dorées quand Odette s'efface */}
       {T > ev.efface0 - 0.1 && T < ev.efface1 + 1.4 && (
         <Nuage

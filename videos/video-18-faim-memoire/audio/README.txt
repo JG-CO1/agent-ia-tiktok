@@ -1,0 +1,3 @@
+Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/pas, blocs/souffle, blocs/tic, blocs/toc, blocs/vent, conte/choc, conte/coeur, conte/drone-a, conte/drone-b, conte/drone-c, conte/murmure, faimmemoire/assiette, faimmemoire/bip-detecteur, faimmemoire/bulle-fond, faimmemoire/bulle-monte, faimmemoire/cloche-argent, faimmemoire/cristal, faimmemoire/croc, faimmemoire/gelule, faimmemoire/nappe-triste, faimmemoire/oiseaux, faimmemoire/pain, faimmemoire/serpilliere, faimmemoire/sifflet, faimmemoire/ventre, faimmemoire/verre

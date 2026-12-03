@@ -629,11 +629,11 @@ const Vitre: React.FC<{ zones: ZonesDansemiroir; T: number; frame: number; e: Et
           <planeGeometry args={[V.x1 - V.x0, V.y1 - V.y0]} />
           <meshBasicMaterial color="#CFE8FF" transparent opacity={0.12} depthWrite={false} side={THREE.DoubleSide} />
         </mesh>
-        <mesh position={[0.9, 3.5, 0.01]} renderOrder={4}>
-          <planeGeometry args={[8, 8]} />
+        <mesh position={[0.77, 2.6, 0.01]} renderOrder={4}>
+          <planeGeometry args={[6, 6]} />
           <meshBasicMaterial map={texFelure()} transparent opacity={0.8} depthWrite={false} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} />
         </mesh>
-        <Lueur p={[0.9, 3.6, 0]} s={6.5 + 2 * bat} c="#FFFFFF" o={0.55 * approche + 0.15} />
+        <Lueur p={[0.77, 1.75, 0]} s={3.4 + 1.2 * bat} c="#FFFFFF" o={0.6 * approche + 0.15} />
         {/* côté ville : lueurs magenta et turquoise ; côté salle : lueur ambre */}
         <Lueur p={[-6, 6, -9]} s={30} c="#FF5CB8" o={0.3} />
         <Lueur p={[6, 8, -12]} s={30} c="#6CF2E6" o={0.28} />
