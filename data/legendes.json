@@ -84,7 +84,8 @@
       "titre": "Idée à tester : cadrer une équipe d'agents avec Paperclip",
       "format": "business",
       "heure_tiktok": "2026-12-03T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Idée à tester, sans revenu promis : cadrer une équipe d'agents IA avec Paperclip (budgets, alertes, validations). Quelle tâche tu confierais à une équipe d'agents ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #paperclip #apprendresurtiktok",
       "commentaire_epingle": "Quelle tâche tu confierais à une équipe d'agents ?"
     },
@@ -93,7 +94,8 @@
       "titre": "Claude Code 2.1.332 : la compaction corrigée",
       "format": "actu",
       "heure_tiktok": "2026-12-03T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Claude Code 2.1.332 corrige deux problèmes de compaction : « Prompt is too long » après des échecs répétés, et un résumé qui dépassait la limite. Ça t'est déjà arrivé en pleine session ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
     }

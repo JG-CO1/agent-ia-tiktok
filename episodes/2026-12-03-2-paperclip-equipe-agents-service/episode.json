@@ -274,7 +274,7 @@
     ],
     "commentaire_epingle": "Quelle tâche tu confierais à une équipe d'agents ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 61,
@@ -284,9 +284,22 @@
     "youtube": {
       "id": "jXg9JE5f9WI",
       "url": "https://youtube.com/shorts/jXg9JE5f9WI",
-      "statut": "programme",
-      "verifie_le": "2026-11-30T13:48:44.432Z",
-      "programme_pour": "2026-12-03T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-03T13:15:00Z",
+      "verifie_le": "2026-12-03T17:13:24.461Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7715126694063310870",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-03T17:16:07.663Z"
+    },
+    "instagram": {
+      "conteneur": "18177744373415126",
+      "media_id": "18121492355621671",
+      "permalien": "https://www.instagram.com/reel/DgfpQjjBaSS/",
+      "statut": "publie",
+      "verifie_le": "2026-12-03T17:17:15.183Z"
     }
   },
   "journal": [
@@ -374,6 +387,11 @@
       "date": "2026-11-30T13:48:44.432Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-03T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-03T17:17:15.183Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DgfpQjjBaSS/"
     }
   ]
 }
