@@ -38,7 +38,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
+      # Paquets facultatifs : sans FFmpeg, seul l'envoi Instagram échoue (retenté au passage suivant) ; le brouillon
+      # TikTok et la vérification YouTube partent quand même à l'heure.
       - uses: ./.github/actions/setup
+        with:
+          paquets_facultatifs: "true"
       - name: Supprimer les copies YouTube des épisodes rejetés
         env:
           YOUTUBE_CLIENT_ID: ${{ vars.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
