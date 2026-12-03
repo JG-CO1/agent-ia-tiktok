@@ -267,8 +267,21 @@
     ],
     "commentaire_epingle": "Qu'est-ce que ton agent oublie le plus souvent d'une session à l'autre ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 64,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/64",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "YH74H0dk8VY",
+      "url": "https://youtube.com/shorts/YH74H0dk8VY",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T17:08:06.429Z",
+      "programme_pour": "2026-12-06T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T16:34:53.365Z",
@@ -334,6 +347,16 @@
       "date": "2026-12-03T16:44:56.373Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T17:07:34.531Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/64"
+    },
+    {
+      "date": "2026-12-03T17:08:06.429Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-06T09:00:00+01:00"
     }
   ]
 }

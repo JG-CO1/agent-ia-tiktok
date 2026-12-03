@@ -239,8 +239,21 @@
     ],
     "commentaire_epingle": "Tu relis les règles de ton agent de temps en temps ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 65,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/65",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "NWimh8uq-k8",
+      "url": "https://youtube.com/shorts/NWimh8uq-k8",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T17:08:52.085Z",
+      "programme_pour": "2026-12-06T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T16:35:45.669Z",
@@ -291,6 +304,16 @@
       "date": "2026-12-03T16:53:32.478Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T17:08:19.958Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/65"
+    },
+    {
+      "date": "2026-12-03T17:08:52.086Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-06T13:00:00+01:00"
     }
   ]
 }

@@ -202,8 +202,21 @@
     ],
     "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 66,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/66",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "T59y4_wl2l4",
+      "url": "https://youtube.com/shorts/T59y4_wl2l4",
+      "statut": "programme",
+      "verifie_le": "2026-12-03T17:09:36.893Z",
+      "programme_pour": "2026-12-06T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-03T16:36:40.254Z",
@@ -239,6 +252,16 @@
       "date": "2026-12-03T17:01:24.267Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-03T17:09:05.075Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/66"
+    },
+    {
+      "date": "2026-12-03T17:09:36.893Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-06T19:00:00+01:00"
     }
   ]
 }
