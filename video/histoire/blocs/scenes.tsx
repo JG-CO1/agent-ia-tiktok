@@ -67,6 +67,9 @@ import { MondeStatuecraque, cielStatuecraque } from "./conte/statuecraque/Decor"
 import { sonsStatuecraque } from "./conte/statuecraque/sons";
 import { preparer as preparerStatuecraque } from "./conte/statuecraque/mise";
 
+import { MondeReggae, cielReggae } from "./conte/reggae/Decor";
+import { sonsReggae } from "./conte/reggae/sons";
+import { preparer as preparerReggae } from "./conte/reggae/mise";
 import { MondeDansemiroir, cielDansemiroir } from "./conte/dansemiroir/Decor";
 import { sonsDansemiroir } from "./conte/dansemiroir/sons";
 import { preparer as preparerDansemiroir } from "./conte/dansemiroir/mise";
@@ -105,6 +108,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   prenomvivant: { Monde: MondePrenomvivant, ciel: cielPrenomvivant, sons: sonsPrenomvivant, preparer: preparerPrenomvivant },
   bruitsphonk: { Monde: MondeBruitsphonk, ciel: cielBruitsphonk, sons: sonsBruitsphonk, preparer: preparerBruitsphonk },
   statuecraque: { Monde: MondeStatuecraque, ciel: cielStatuecraque, sons: sonsStatuecraque, preparer: preparerStatuecraque },
+  reggae: { Monde: MondeReggae, ciel: cielReggae, sons: sonsReggae, preparer: preparerReggae },
   dansemiroir: { Monde: MondeDansemiroir, ciel: cielDansemiroir, sons: sonsDansemiroir, preparer: preparerDansemiroir },
   bebeshorloge: { Monde: MondeBebeshorloge, ciel: cielBebeshorloge, sons: sonsBebeshorloge, preparer: preparerBebeshorloge },
   faimmemoire: { Monde: MondeFaimmemoire, ciel: cielFaimmemoire, sons: sonsFaimmemoire, preparer: preparerFaimmemoire },

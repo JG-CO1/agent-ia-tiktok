@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 const CIBLES: Record<string, { dossier: string; source: string; nom: string }> = {
   "danse-miroir": { dossier: "video_01_danse", source: "video-16-danse-miroir", nom: "La ville où personne ne peut arrêter de danser" },
   "bebes-horloge": { dossier: "video_02_naissances", source: "video-17-bebes-horloge", nom: "La ville où tous les bébés naissent le même jour" },
+  "reggae-remede": { dossier: "video_04_reggae", source: "video-19-reggae-remede", nom: "La ville où quand on est triste, on écoute du reggae" },
   "faim-memoire": { dossier: "video_03_nourriture", source: "video-18-faim-memoire", nom: "La ville où manger est interdit" },
 };
 type Recit = { titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; bio: string[]; question: string; hashtags: string[] } };
