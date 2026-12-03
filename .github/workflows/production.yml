@@ -51,10 +51,10 @@ jobs:
           # Sans date : on produit « avance_production_jours » jours à l'avance (config/chaine.json ; 3 = la vidéo de J+3).
           # Après midi à Paris : aujourd'hui + avance ; avant midi : aujourd'hui + avance - 1. Un déclenchement parti avec des
           # heures de retard (après minuit) vise donc la même journée que le passage de l'après-midi, jamais un jour de plus.
+          # Rattrapage : une journée plus proche restée vide (aucun épisode, pas de bilan : limite d'usage Claude, panne)
+          # passe d'abord, la plus proche en premier. Règle et tests : scripts/horloge.mjs.
           if [ -z "$INPUT_DATE" ]; then
-            AVANCE=$(node -e "console.log(require('./config/chaine.json').avance_production_jours ?? 1)")
-            if [ "$(TZ=Europe/Paris date +%-H)" -ge 12 ]; then N=$AVANCE; else N=$((AVANCE - 1)); fi
-            D=$(TZ=Europe/Paris date -d "+$N days" +%F)
+            D=$(node scripts/horloge.mjs date-production)
           else
             D="$INPUT_DATE"
           fi
