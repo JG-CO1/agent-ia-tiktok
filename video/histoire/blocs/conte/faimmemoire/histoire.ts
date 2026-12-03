@@ -147,10 +147,18 @@ class Parcours {
   }
   /** Apparaît ailleurs (changement de lieu : la caméra coupe au même instant). */
   saute(t: number, p: V3, ry: number | undefined, emotion: Emotion, extra: Ex = {}) {
-    const l = this.dernier;
+    let l = this.dernier;
     if (l) {
-      if (t - 0.0004 <= l.t) throw new Error(`saut non croissant : ${t} <= ${l.t}`);
-      this.e.push({ ...l, t: t - 0.0004, mode: "debout", ry: l.ry ?? 0 });
+      if (t - 0.0004 <= l.t) {
+        // la marche n'a pas fini quand la caméra coupe (voix plus rapide) : on coupe la marche à cet instant, position interpolée
+        const prev = this.e[this.e.length - 2];
+        if (!prev || prev.t >= t - 0.0004) throw new Error(`saut non croissant : ${t} <= ${l.t}`);
+        const f = (t - 0.0004 - prev.t) / (l.t - prev.t);
+        this.e.pop();
+        this.e.push({ ...l, t: t - 0.0004, p: [0, 1, 2].map((k) => prev.p[k] + (l!.p[k] - prev.p[k]) * f) as unknown as V3 });
+      } else {
+        this.e.push({ ...l, t: t - 0.0004, mode: "debout", ry: l.ry ?? 0 });
+      }
     }
     return this.at(t, p, ry, emotion, extra);
   }

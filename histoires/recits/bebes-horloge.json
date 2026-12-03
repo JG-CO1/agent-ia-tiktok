@@ -29,28 +29,23 @@
     },
     {
       "titre": "Les disparus",
-      "texte": "Le plus étrange : tous les vieux de la ville avaient disparu. Leurs maisons étaient vides. Leurs lunettes, leurs pipes et leurs bijoux, posés dans les berceaux.",
-      "rythme": 0.98
+      "texte": "Le plus étrange : tous les vieux de la ville avaient disparu. Leurs maisons étaient vides. Leurs lunettes, leurs pipes et leurs bijoux, posés dans les berceaux."
     },
     {
       "titre": "L'horloge",
-      "texte": "Sur la place, l'horloge de la mairie tournait à l'envers. À chaque minute, elle reculait d'une année. Les gens regardaient ça, sans comprendre.",
-      "rythme": 0.97
+      "texte": "Sur la place, l'horloge de la mairie tournait à l'envers. À chaque minute, elle reculait d'une année. Les gens regardaient ça, sans comprendre."
     },
     {
       "titre": "Le berceau",
-      "texte": "J'ai suivi ma mère jusqu'au berceau treize. Un bébé m'a attrapé le doigt. Il portait les lunettes cassées de ma grand-mère Odette, et son regard sévère.",
-      "rythme": 0.96
+      "texte": "J'ai suivi ma mère jusqu'au berceau treize. Un bébé m'a attrapé le doigt. Il portait les lunettes cassées de ma grand-mère Odette, et son regard sévère."
     },
     {
       "titre": "Le twist",
-      "texte": "Il a murmuré : « Mange ta soupe, Tom. » Ils ne sont pas nés. Ce sont nos anciens, que la ville rembobine tous ensemble, jusqu'à zéro.",
-      "rythme": 0.95
+      "texte": "Il a murmuré : « Mange ta soupe, Tom. » Ils ne sont pas nés. Ce sont nos anciens, que la ville rembobine tous ensemble, jusqu'à zéro."
     },
     {
       "titre": "La fin",
-      "texte": "À l'aube, l'horloge s'est arrêtée sur zéro. Mamie m'a souri sans savoir qui j'étais. Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?",
-      "rythme": 0.95
+      "texte": "À l'aube, l'horloge s'est arrêtée sur zéro. Mamie m'a souri sans savoir qui j'étais. Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?"
     }
   ],
   "cloture": "Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?",
@@ -58,14 +53,7 @@
   "format": "blocs",
   "contenu_ia": true,
   "fabrication": "locale",
-  "tts": "piper",
   "duree_min": 0,
   "queue": 1.5,
-  "acceleration": 1.08,
-  "piper": {
-    "length_scale": 0.9,
-    "pause_phrase": 0.26,
-    "pause_virgule": 0.09,
-    "pause_scene": 0.16
-  }
+  "acceleration": 1.08
 }

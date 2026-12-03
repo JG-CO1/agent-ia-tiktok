@@ -29,28 +29,23 @@
     },
     {
       "titre": "Le retard",
-      "texte": "Chaque nuit, son retard diminue. Une seconde. Une demi-seconde. Ce soir, elle bouge exactement comme moi, et les voisins pleurent en dansant.",
-      "rythme": 0.98
+      "texte": "Chaque nuit, son retard diminue. Une seconde. Une demi-seconde. Ce soir, elle bouge exactement comme moi, et les voisins pleurent en dansant."
     },
     {
       "titre": "Le piège",
-      "texte": "J'ai voulu la piéger : lever la main gauche, puis m'arrêter net. Impossible. Mon corps refusait, comme tiré par des fils invisibles.",
-      "rythme": 0.97
+      "texte": "J'ai voulu la piéger : lever la main gauche, puis m'arrêter net. Impossible. Mon corps refusait, comme tiré par des fils invisibles."
     },
     {
       "titre": "Le miroir",
-      "texte": "Soudain, j'ai compris. Quand sa main droite se lève, ma main gauche monte. Ce n'est pas elle qui nous copie : c'est nous, comme dans un miroir.",
-      "rythme": 0.96
+      "texte": "Soudain, j'ai compris. Quand sa main droite se lève, ma main gauche monte. Ce n'est pas elle qui nous copie : c'est nous, comme dans un miroir."
     },
     {
       "titre": "Le ciel",
-      "texte": "Le ciel s'est fissuré. Derrière la vitre géante, une fille, assise par terre dans une salle de danse, en larmes, le pied blessé. Quand elle s'est arrêtée, nous nous sommes arrêtés.",
-      "rythme": 0.95
+      "texte": "Le ciel s'est fissuré. Derrière la vitre géante, une fille, assise par terre dans une salle de danse, en larmes, le pied blessé. Quand elle s'est arrêtée, nous nous sommes arrêtés."
     },
     {
       "titre": "Le twist",
-      "texte": "Elle s'est relevée en souriant. La musique a repris, et la ville a rouvert les bras. Et toi, quand tu danses devant ton miroir, qui imite qui ?",
-      "rythme": 0.95
+      "texte": "Elle s'est relevée en souriant. La musique a repris, et la ville a rouvert les bras. Et toi, quand tu danses devant ton miroir, qui imite qui ?"
     }
   ],
   "cloture": "Et toi, quand tu danses devant ton miroir, qui imite qui ?",
@@ -58,14 +53,7 @@
   "format": "blocs",
   "contenu_ia": true,
   "fabrication": "locale",
-  "tts": "piper",
   "duree_min": 0,
   "queue": 1.5,
-  "acceleration": 1.08,
-  "piper": {
-    "length_scale": 0.9,
-    "pause_phrase": 0.26,
-    "pause_virgule": 0.09,
-    "pause_scene": 0.16
-  }
+  "acceleration": 1.08
 }

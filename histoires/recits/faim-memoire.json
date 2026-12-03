@@ -29,28 +29,23 @@
     },
     {
       "titre": "La poursuite",
-      "texte": "Le capitaine Brisk m'a vue. Il m'a poursuivie jusqu'au toit de l'école. Coincée, j'ai croqué la pomme pour la lui cacher.",
-      "rythme": 0.98
+      "texte": "Le capitaine Brisk m'a vue. Il m'a poursuivie jusqu'au toit de l'école. Coincée, j'ai croqué la pomme pour la lui cacher."
     },
     {
       "titre": "La bulle",
-      "texte": "Au premier morceau, une bulle dorée est sortie de ma tête. C'était le visage de mon père. Elle a fondu sur ma langue, et j'ai oublié son prénom.",
-      "rythme": 0.97
+      "texte": "Au premier morceau, une bulle dorée est sortie de ma tête. C'était le visage de mon père. Elle a fondu sur ma langue, et j'ai oublié son prénom."
     },
     {
       "titre": "La raison",
-      "texte": "Le capitaine a baissé son képi : « Voilà pourquoi manger est interdit. Ici, chaque bouchée avale un souvenir. »",
-      "rythme": 0.96
+      "texte": "Le capitaine a baissé son képi : « Voilà pourquoi manger est interdit. Ici, chaque bouchée avale un souvenir. »"
     },
     {
       "titre": "La barrette",
-      "texte": "Il m'a ramenée au commissariat. La femme de ménage, au sourire vide, m'a servi de l'eau. Elle portait une barrette en étoile, celle que j'avais faite pour ma mère.",
-      "rythme": 0.95
+      "texte": "Il m'a ramenée au commissariat. La femme de ménage, au sourire vide, m'a servi de l'eau. Elle portait une barrette en étoile, celle que j'avais faite pour ma mère."
     },
     {
       "titre": "Le twist",
-      "texte": "« Maman ? » « Merci, mademoiselle », a-t-elle répondu poliment. Elle avait mangé le dernier pain pour me sauver, et m'avait oubliée. Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même ?",
-      "rythme": 0.95
+      "texte": "« Maman ? » « Merci, mademoiselle », a-t-elle répondu poliment. Elle avait mangé le dernier pain pour me sauver, et m'avait oubliée. Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même ?"
     }
   ],
   "cloture": "Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même ?",
@@ -58,14 +53,7 @@
   "format": "blocs",
   "contenu_ia": true,
   "fabrication": "locale",
-  "tts": "piper",
   "duree_min": 0,
   "queue": 1.5,
-  "acceleration": 1.08,
-  "piper": {
-    "length_scale": 0.92,
-    "pause_phrase": 0.26,
-    "pause_virgule": 0.09,
-    "pause_scene": 0.16
-  }
+  "acceleration": 1.08
 }
