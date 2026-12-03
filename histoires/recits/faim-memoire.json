@@ -55,5 +55,6 @@
   "fabrication": "locale",
   "duree_min": 0,
   "queue": 1.5,
-  "acceleration": 1.08
+  "acceleration": 1.08,
+  "decalage_mots": -0.13
 }

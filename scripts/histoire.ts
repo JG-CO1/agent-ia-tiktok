@@ -20,7 +20,7 @@ import { decouper, dureeBlocs, motsAffiches, type RecitBlocs } from "../video/hi
 import { plansDe } from "../video/histoire/blocs/plans-registre";
 
 type Scene = { texte: string; rythme?: number; titre?: string; decor?: string; personnages?: string; balle?: string; son?: string };
-type Spec = { id: string; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
+type Spec = { id: string; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; decalage_mots?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
 const [cmd, id, arg, arg2] = process.argv.slice(2);
 if (!cmd || !id) throw new Error("Usage : tsx scripts/histoire.ts <voix|rendu|image|miniature|plans|planche|sous-titres|storyboard> <id> [sec|quoi] [nom]");
 const spec: Spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
@@ -162,6 +162,10 @@ async function voix() {
   if (cur) mots.push({ texte: cur, debut: st, fin: al.character_end_times_seconds[chars.length - 1], scene: sc });
   // retour au texte affiché : mêmes mots, même ordre (« Heuss » → « HUSS »)
   if (accel !== 1) for (const w of mots) { w.debut /= accel; w.fin /= accel; }
+  // l'alignement ElevenLabs retarde les mots d'environ 0,1 à 0,2 s par rapport à l'audio (mesuré par scripts/verifier-synchro.py) :
+  // decalage_mots (s, négatif = plus tôt) recale tout le minutage (sous-titres, plans et sons ancrés sur les mots)
+  const dec = spec.decalage_mots ?? 0;
+  if (dec) for (const w of mots) { w.debut = Math.max(0.02, w.debut + dec); w.fin = Math.max(w.debut + 0.05, w.fin + dec); }
   const originaux = spec.scenes.flatMap((sc) => sc.texte.split(/\s+/).filter(Boolean));
   if (originaux.length !== mots.length) throw new Error(`Minutage : ${mots.length} mots reçus pour ${originaux.length} mots écrits`);
   mots.forEach((w, i) => (w.texte = originaux[i]));

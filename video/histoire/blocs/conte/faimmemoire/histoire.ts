@@ -138,27 +138,30 @@ class Parcours {
   private get dernier(): Etape {
     return this.e[this.e.length - 1];
   }
+  /** La marche en cours n'a pas fini quand l'étape suivante arrive (voix plus rapide) : on la coupe à `t` (position interpolée). */
+  private rogne(t: number) {
+    const l = this.dernier;
+    const prev = this.e[this.e.length - 2];
+    if (!prev || prev.t >= t - 0.0004 || l.t <= prev.t) return;
+    const f = (t - 0.0004 - prev.t) / (l.t - prev.t);
+    this.e.pop();
+    this.e.push({ ...l, t: t - 0.0004, p: [0, 1, 2].map((k) => prev.p[k] + (l.p[k] - prev.p[k]) * f) as unknown as V3 });
+  }
   /** Se tient en `p` à partir de `t`. */
   at(t: number, p: V3, ry: number | undefined, emotion: Emotion, extra: Ex = {}) {
     const { mode = "debout", ...r } = extra;
+    if (this.e.length && t <= this.dernier.t) this.rogne(t);
     if (this.e.length && t <= this.dernier.t) throw new Error(`étape non croissante : ${t} <= ${this.dernier.t}`);
     this.e.push(pt(t, p, mode, ry, emotion, r));
     return this;
   }
   /** Apparaît ailleurs (changement de lieu : la caméra coupe au même instant). */
   saute(t: number, p: V3, ry: number | undefined, emotion: Emotion, extra: Ex = {}) {
-    let l = this.dernier;
+    if (this.e.length && t - 0.0004 <= this.dernier.t) this.rogne(t - 0.0004 + 0.0002);
+    const l = this.dernier;
     if (l) {
-      if (t - 0.0004 <= l.t) {
-        // la marche n'a pas fini quand la caméra coupe (voix plus rapide) : on coupe la marche à cet instant, position interpolée
-        const prev = this.e[this.e.length - 2];
-        if (!prev || prev.t >= t - 0.0004) throw new Error(`saut non croissant : ${t} <= ${l.t}`);
-        const f = (t - 0.0004 - prev.t) / (l.t - prev.t);
-        this.e.pop();
-        this.e.push({ ...l, t: t - 0.0004, p: [0, 1, 2].map((k) => prev.p[k] + (l!.p[k] - prev.p[k]) * f) as unknown as V3 });
-      } else {
-        this.e.push({ ...l, t: t - 0.0004, mode: "debout", ry: l.ry ?? 0 });
-      }
+      if (t - 0.0004 <= l.t) throw new Error(`saut non croissant : ${t} <= ${l.t}`);
+      this.e.push({ ...l, t: t - 0.0004, mode: "debout", ry: l.ry ?? 0 });
     }
     return this.at(t, p, ry, emotion, extra);
   }
