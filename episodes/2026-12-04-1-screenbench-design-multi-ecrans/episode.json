@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "id": "2026-12-04-1-screenbench-design-multi-ecrans",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-04T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "screenbench : des écrans cohérents pour Claude Code grâce à un serveur MCP local et des systèmes de design",
+  "angle": "ScreenBench donne à Claude Code des systèmes de design multi-écrans via 18 outils MCP ; 24 systèmes gratuits, des styles Pro payants. Dépôt jeune, non présenté comme établi.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que ton appli ait des écrans cohérents, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/xintu1314/screenbench",
+      "titre": "Dépôt GitHub xintu1314/screenbench",
+      "type": "github",
+      "consultee_le": "2026-12-03T17:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "ScreenBench transforme des systèmes de design et un canevas iPhone multi-écrans en 18 outils MCP natifs",
+      "source": "s1",
+      "citation": "18 native MCP tools",
+      "statut": "verifiee",
+      "note": "Citation README : 18 outils MCP natifs ; sens conforme"
+    },
+    {
+      "id": "a2",
+      "texte": "24 systèmes de design multi-écrans sont gratuits",
+      "source": "s1",
+      "citation": "24 Free Multi-Screen Design Systems",
+      "statut": "verifiee",
+      "note": "24 systèmes gratuits, README"
+    },
+    {
+      "id": "a3",
+      "texte": "Des systèmes de design commerciaux Pro existent en plus des gratuits",
+      "source": "s1",
+      "citation": "17 Commercial Pro Systems",
+      "statut": "verifiee",
+      "note": "17 systèmes Pro commerciaux, README"
+    },
+    {
+      "id": "a4",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:xintu1314/screenbench:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que ton appli ait des écrans cohérents, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "screenbench"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Voici *ScreenBench*, un dépôt sous licence MIT, jeune mais actif.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "xintu1314/screenbench",
+      "description": "Systèmes de design multi-écrans et banc visuel MCP local pour Claude Code",
+      "etoiles": 200,
+      "langage": "HTML",
+      "licence": "MIT",
+      "points": [
+        "Serveur MCP local",
+        "Design multi-écrans"
+      ]
+    },
+    {
+      "id": "outils",
+      "voix": "Il expose *18* outils MCP à ton agent, pour qu'il suive de vrais systèmes de design au lieu d'improviser.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Comment ça marche",
+      "etapes": [
+        {
+          "titre": "Un serveur MCP local",
+          "detail": "Branché à Claude Code",
+          "icone": "Plug",
+          "sur_mot": "outils"
+        },
+        {
+          "titre": "Des systèmes de design",
+          "detail": "Plusieurs écrans cohérents",
+          "icone": "Sparkles",
+          "sur_mot": "design"
+        }
+      ]
+    },
+    {
+      "id": "gratuit",
+      "voix": "*24* systèmes de design sont gratuits. Les styles *Pro*, eux, sont payants : c'est la limite honnête.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Gratuit ou Pro",
+      "items": [
+        {
+          "texte": "24 systèmes gratuits",
+          "icone": "Euro",
+          "etat": "ok",
+          "sur_mot": "gratuits"
+        },
+        {
+          "texte": "Styles Pro payants",
+          "icone": "Euro",
+          "etat": "non",
+          "sur_mot": "payants"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Respire. Le dépôt est tout jeune : teste-le sur un petit projet avant de lui confier ton appli.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Avant de te lancer",
+      "items": [
+        {
+          "texte": "Dépôt récent",
+          "icone": "Clock",
+          "etat": "non",
+          "sur_mot": "jeune"
+        },
+        {
+          "texte": "Test sur un petit projet",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "petit"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu designerais quel écran en premier ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "screenbench : des écrans cohérents avec Claude Code",
+    "description_youtube": "D'après son README, ScreenBench donne à ton agent 18 outils MCP et des systèmes de design multi-écrans, dont 24 gratuits ; des styles Pro existent aussi. Le dépôt est sous licence MIT mais très jeune : teste-le sur un petit projet. Source : le dépôt GitHub.",
+    "description_tiktok": "ScreenBench branche des systèmes de design multi-écrans à Claude Code via MCP : 24 gratuits, des styles Pro payants. Tu designerais quel écran en premier ?",
+    "hashtags": [
+      "#screenbench",
+      "#mcp",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "screenbench",
+      "claude code",
+      "MCP",
+      "design",
+      "UI"
+    ],
+    "commentaire_epingle": "Quel écran tu designerais en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-03T17:17:18.206Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-03T17:18:18.229Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-03T17:18:22.627Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-03T17:18:44.208Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation README : 18 outils MCP natifs ; sens conforme"
+    },
+    {
+      "date": "2026-12-03T17:18:44.670Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 24 systèmes gratuits, README"
+    },
+    {
+      "date": "2026-12-03T17:18:45.111Z",
+      "etape": "verificateur",
+      "message": "a3 OK : 17 systèmes Pro commerciaux, README"
+    },
+    {
+      "date": "2026-12-03T17:18:45.582Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Licence MIT confirmée par l'API GitHub"
+    },
+    {
+      "date": "2026-12-03T17:19:04.917Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 31.1 s"
+    },
+    {
+      "date": "2026-12-03T17:25:22.075Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (32.0 s) en 326 s"
+    },
+    {
+      "date": "2026-12-03T17:37:03.774Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

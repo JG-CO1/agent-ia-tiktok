@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "screenbench : des écrans cohérents pour Claude Code via un serveur MCP local",
+      "angle": "npm i -g screenbench puis screenbench setup claude ; 18 outils MCP, 24 systèmes de design gratuits ; limite honnête : 17 styles Pro verrouillés. Dépôt jeune (créé le 30/11), ne pas le présenter comme établi.",
+      "sources": ["https://github.com/xintu1314/screenbench"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 4.5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "MIT, poussé le jour même, 200 étoiles ; angle design cohérent multi-écrans, distinct d'impeccable (01/12) et open-design (02/12)."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : relectures de code qui suivent les règles du client avec REVIEW.md",
+      "angle": "Claude Code 2.1.333 : /code-review suit le REVIEW.md à la racine de la branche par défaut. Idée à tester, sans revenu promis.",
+      "sources": ["https://code.claude.com/docs/en/changelog"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 4, "utilite": 3.5, "viralite": 3, "explicable_60s": 4.5, "fiabilite": 5 },
+      "pourquoi": "Source primaire datée du 30/11 (4 jours) ; angle REVIEW.md distinct de la vidéo ocr-relecture du 28/11."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Managed Agents arrive en bêta sur Amazon Bedrock",
+      "angle": "Release note du 01/12 : AWS opère et facture, IAM contrôle l'accès ; outils intégrés dans ton propre compte AWS. Pas de texte lié au jour de production.",
+      "sources": ["https://platform.claude.com/docs/en/release-notes/overview", "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 4.5, "utilite": 3.5, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude + changement concret, source primaire officielle datée du 01/12."
+    }
+  ],
+  "reserve": [
+    { "format": "actu", "titre_de_travail": "Claude Code 2.1.334 : boîte de recherche dans /model", "sources": ["https://code.claude.com/docs/en/changelog"], "pourquoi": "Entrée du 01/12." },
+    { "format": "decouverte", "titre_de_travail": "PiBot : équipe d'agents locale qui demande avant tout risque", "sources": ["https://github.com/w01fb0ss/PiBot"], "pourquoi": "Apache-2.0, 825 étoiles, proche de Paperclip (03/12)." }
+  ]
+}

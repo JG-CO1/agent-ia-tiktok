@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-03T17:18:32.529Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "http": 200,
+      "url_finale": "https://code.claude.com/docs/en/changelog",
+      "via": "http",
+      "octets": 1511162,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "http": 200,
+      "url_finale": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "via": "npm (dates et canaux)",
+      "octets": 23526,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "api_ok",
+      "valeur_api": "2026-11-30T19:04:51.467Z",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}
