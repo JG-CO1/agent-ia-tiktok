@@ -13,11 +13,11 @@
 ## Chiffres
 
 - Nombre de mots : **180**
-- Durée de la narration (voix réelle) : **55.9 s** · durée de la vidéo : **57.5 s** (débit 3.22 mots/s)
+- Durée de la narration (voix réelle) : **53.4 s** · durée de la vidéo : **54.9 s** (débit 3.37 mots/s)
 
 ## Accroche (3 premières secondes)
 
-« Dans cette ville, tous les bébés naissent le même jour. Cette »
+« Dans cette ville, tous les bébés naissent le même jour. Cette nuit, »
 
 ## Twist final
 

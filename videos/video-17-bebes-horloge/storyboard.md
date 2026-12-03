@@ -1,12 +1,12 @@
 # Storyboard — TOUS LES BÉBÉS NAISSENT LE MÊME JOUR… ET LES VIEUX ONT DISPARU
 
-Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
+Durée totale : 54.9 s · 45 plans · voix locale (Piper), minutage mot à mot.
 
-## Scène 1 — La règle  (00:00.00 → 00:07.21)
+## Scène 1 — La règle  (00:00.00 → 00:06.87)
 
 > Dans cette ville, tous les bébés naissent le même jour. Cette nuit, à trois heures trente-trois, quarante-sept bébés sont nés en même temps.
 
-### s01p1 · 00:00.00 → 00:01.54 (1.5 s)
+### s01p1 · 00:00.00 → 00:01.37 (1.4 s)
 
 - **Texte prononcé** : Dans cette ville, tous les bébés
 - **Décor** : salle des berceaux de la maternité, murs menthe, rangée de berceaux numérotés alignés à perte de vue, veilleuses ambre
@@ -18,7 +18,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : DANS · CETTE · VILLE · TOUS · LES · BÉBÉS
 - **Effets sonores et musique** : boîte à musique un peu fausse, souffles de nouveau-nés
 
-### s01p2 · 00:01.54 → 00:02.88 (1.3 s)
+### s01p2 · 00:01.37 → 00:02.74 (1.4 s)
 
 - **Texte prononcé** : naissent le même jour.
 - **Décor** : salle des berceaux vue d'au-dessus, plafond ivoire, mobiles en étoiles
@@ -30,7 +30,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : NAISSENT · LE · MÊME · JOUR
 - **Effets sonores et musique** : boîte à musique lente, souffles
 
-### s01p3 · 00:02.88 → 00:03.70 (0.8 s)
+### s01p3 · 00:02.74 → 00:03.44 (0.7 s)
 
 - **Texte prononcé** : Cette nuit, à
 - **Décor** : mur du fond de la salle, panneau lumineux rouge « 03:33 — SALLE DES BERCEAUX 1 – 47 »
@@ -42,7 +42,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : CETTE · NUIT · À
 - **Effets sonores et musique** : tic-tac qui se désynchronise, cloche grave
 
-### s01p4 · 00:03.70 → 00:04.79 (1.1 s)
+### s01p4 · 00:03.44 → 00:04.51 (1.1 s)
 
 - **Texte prononcé** : trois heures trente-trois,
 - **Décor** : salle des berceaux vue depuis le bout de la rangée, affiche des naissances au mur, numéros 1 à 47 sur les plaques
@@ -54,7 +54,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : TROIS · HEURES · TRENTE-TROIS
 - **Effets sonores et musique** : souffles, boîte à musique
 
-### s01p5 · 00:04.79 → 00:05.77 (1.0 s)
+### s01p5 · 00:04.51 → 00:05.59 (1.1 s)
 
 - **Texte prononcé** : quarante-sept bébés sont
 - **Décor** : rangée de berceaux vue d'au-dessus, plaques numérotées visibles
@@ -66,7 +66,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : QUARANTE-SEPT · BÉBÉS · SONT
 - **Effets sonores et musique** : souffles, boîte à musique fausse
 
-### s01p6 · 00:05.77 → 00:07.15 (1.4 s)
+### s01p6 · 00:05.59 → 00:06.81 (1.2 s)
 
 - **Texte prononcé** : nés en même temps.
 - **Décor** : berceau 20, le bébé vu de dessus
@@ -78,11 +78,11 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : NÉS · EN · MÊME · TEMPS
 - **Effets sonores et musique** : souffle coupé, silence, cloche
 
-## Scène 2 — Le silence  (00:07.21 → 00:16.68)
+## Scène 2 — Le silence  (00:06.87 → 00:15.46)
 
 > Moi, c'est Tom, et ma mère est infirmière. À la maternité, aucun bébé ne pleurait. Tous fixaient le plafond, une marque rouge au poignet, en forme d'aiguille.
 
-### s02p1 · 00:07.15 → 00:08.74 (1.6 s)
+### s02p1 · 00:06.81 → 00:08.29 (1.5 s)
 
 - **Texte prononcé** : Moi, c'est Tom, et ma mère est
 - **Décor** : couloir de la maternité derrière la cloison vitrée, carrelage menthe, lumière froide
@@ -94,7 +94,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MOI · C'EST · TOM · ET · MA · MÈRE · EST
 - **Effets sonores et musique** : pas de couloir, souffles lointains
 
-### s02p2 · 00:08.74 → 00:09.86 (1.1 s)
+### s02p2 · 00:08.29 → 00:09.29 (1.0 s)
 
 - **Texte prononcé** : infirmière.
 - **Décor** : couloir de la maternité
@@ -106,7 +106,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : INFIRMIÈRE
 - **Effets sonores et musique** : pas, bip de moniteur lointain
 
-### s02p3 · 00:09.86 → 00:10.99 (1.1 s)
+### s02p3 · 00:09.29 → 00:10.37 (1.1 s)
 
 - **Texte prononcé** : À la maternité,
 - **Décor** : salle des berceaux vue depuis la porte de la cloison, plaques numérotées
@@ -118,7 +118,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : À · LA · MATERNITÉ
 - **Effets sonores et musique** : silence, boîte à musique fausse, pas
 
-### s02p4 · 00:10.99 → 00:12.46 (1.5 s)
+### s02p4 · 00:10.37 → 00:11.62 (1.3 s)
 
 - **Texte prononcé** : aucun bébé ne pleurait.
 - **Décor** : berceau 20, vu de dessus
@@ -130,7 +130,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : AUCUN · BÉBÉ · NE · PLEURAIT
 - **Effets sonores et musique** : souffle régulier, silence
 
-### s02p5 · 00:12.46 → 00:13.67 (1.2 s)
+### s02p5 · 00:11.62 → 00:13.00 (1.4 s)
 
 - **Texte prononcé** : Tous fixaient le plafond,
 - **Décor** : rangée de berceaux, bébés tous tournés vers le plafond
@@ -142,7 +142,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : TOUS · FIXAIENT · LE · PLAFOND
 - **Effets sonores et musique** : souffles lents, tic-tac étouffé
 
-### s02p6 · 00:13.67 → 00:15.08 (1.4 s)
+### s02p6 · 00:13.00 → 00:14.25 (1.3 s)
 
 - **Texte prononcé** : une marque rouge au poignet,
 - **Décor** : berceau 31, bras du bébé sorti du lange
@@ -154,7 +154,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : UNE · MARQUE · ROUGE · AU · POIGNET
 - **Effets sonores et musique** : tic-tac lointain, souffle
 
-### s02p7 · 00:15.08 → 00:16.62 (1.5 s)
+### s02p7 · 00:14.25 → 00:15.40 (1.1 s)
 
 - **Texte prononcé** : en forme d'aiguille.
 - **Décor** : berceau 13, le poignet du bébé
@@ -166,11 +166,11 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : EN · FORME · D'AIGUILLE
 - **Effets sonores et musique** : tic-tac qui se désynchronise
 
-## Scène 3 — Les disparus  (00:16.68 → 00:24.92)
+## Scène 3 — Les disparus  (00:15.46 → 00:23.35)
 
 > Le plus étrange : tous les vieux de la ville avaient disparu. Leurs maisons étaient vides. Leurs lunettes, leurs pipes et leurs bijoux, posés dans les berceaux.
 
-### s03p1 · 00:16.62 → 00:17.72 (1.1 s)
+### s03p1 · 00:15.40 → 00:16.48 (1.1 s)
 
 - **Texte prononcé** : Le plus étrange :
 - **Décor** : allée de la salle des berceaux, berceaux numérotés de chaque côté
@@ -182,7 +182,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LE · PLUS · ÉTRANGE
 - **Effets sonores et musique** : pas, silence des bébés
 
-### s03p2 · 00:17.72 → 00:19.53 (1.8 s)
+### s03p2 · 00:16.48 → 00:18.59 (2.1 s)
 
 - **Texte prononcé** : tous les vieux de la ville avaient disparu.
 - **Décor** : séjour d'Odette de nuit : fauteuil à bascule, tricot inachevé, tasse fumante, lampe de chevet, fenêtre bleue
@@ -194,7 +194,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : TOUS · LES · VIEUX · DE · LA · VILLE · AVAIENT · DISPARU
 - **Effets sonores et musique** : craquement de fauteuil à bascule, tintement doux
 
-### s03p3 · 00:19.53 → 00:21.14 (1.6 s)
+### s03p3 · 00:18.59 → 00:19.92 (1.3 s)
 
 - **Texte prononcé** : Leurs maisons étaient vides.
 - **Décor** : rue des anciens de nuit : façades pastel, portes ouvertes, fenêtres allumées, porches avec fauteuils à bascule
@@ -206,7 +206,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LEURS · MAISONS · ÉTAIENT · VIDES
 - **Effets sonores et musique** : craquement de bascules, vent léger
 
-### s03p4 · 00:21.14 → 00:22.22 (1.1 s)
+### s03p4 · 00:19.92 → 00:21.00 (1.1 s)
 
 - **Texte prononcé** : Leurs lunettes, leurs
 - **Décor** : berceau 11 : le matelas, une couverture pâle
@@ -218,7 +218,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LEURS · LUNETTES · LEURS
 - **Effets sonores et musique** : tintement léger, souffle
 
-### s03p5 · 00:22.22 → 00:23.42 (1.2 s)
+### s03p5 · 00:21.00 → 00:22.07 (1.1 s)
 
 - **Texte prononcé** : pipes et leurs bijoux,
 - **Décor** : berceaux 12 à 14, couvertures pastel
@@ -230,7 +230,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : PIPES · ET · LEURS · BIJOUX
 - **Effets sonores et musique** : tintement, souffles
 
-### s03p6 · 00:23.42 → 00:24.86 (1.4 s)
+### s03p6 · 00:22.07 → 00:23.29 (1.2 s)
 
 - **Texte prononcé** : posés dans les berceaux.
 - **Décor** : salle des berceaux, du bout de la rangée
@@ -242,11 +242,11 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : POSÉS · DANS · LES · BERCEAUX
 - **Effets sonores et musique** : souffles, boîte à musique fausse
 
-## Scène 4 — L'horloge  (00:24.92 → 00:32.79)
+## Scène 4 — L'horloge  (00:23.35 → 00:30.43)
 
 > Sur la place, l'horloge de la mairie tournait à l'envers. À chaque minute, elle reculait d'une année. Les gens regardaient ça, sans comprendre.
 
-### s04p1 · 00:24.86 → 00:26.27 (1.4 s)
+### s04p1 · 00:23.29 → 00:24.66 (1.4 s)
 
 - **Texte prononcé** : Sur la place, l'horloge de la
 - **Décor** : place pavée de nuit, tour de la mairie éclairée au fond, lampadaires ambre, fontaine
@@ -258,7 +258,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : SUR · LA · PLACE · L'HORLOGE · DE · LA
 - **Effets sonores et musique** : vent, cloche grave lointaine
 
-### s04p2 · 00:26.27 → 00:27.85 (1.6 s)
+### s04p2 · 00:24.66 → 00:26.03 (1.4 s)
 
 - **Texte prononcé** : mairie tournait à l'envers.
 - **Décor** : tour de la mairie, grand cadran doré à chiffres romains sur 3 h 33
@@ -270,7 +270,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MAIRIE · TOURNAIT · À · L'ENVERS
 - **Effets sonores et musique** : tic-tac qui se désynchronise, aiguilles à l'envers
 
-### s04p3 · 00:27.85 → 00:29.00 (1.2 s)
+### s04p3 · 00:26.03 → 00:27.07 (1.0 s)
 
 - **Texte prononcé** : À chaque minute, elle
 - **Décor** : façade de la tour, compteur d'années en diodes ambre sous le cadran
@@ -282,7 +282,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : À · CHAQUE · MINUTE · ELLE
 - **Effets sonores et musique** : tic-tac à l'envers, carillon qui se défait
 
-### s04p4 · 00:29.00 → 00:30.19 (1.2 s)
+### s04p4 · 00:27.07 → 00:28.18 (1.1 s)
 
 - **Texte prononcé** : reculait d'une année.
 - **Décor** : place devant la tour, cadran et compteur dans le même cadre
@@ -294,7 +294,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : RECULAIT · D'UNE · ANNÉE
 - **Effets sonores et musique** : tic-tac à l'envers, cloche grave
 
-### s04p5 · 00:30.19 → 00:31.30 (1.1 s)
+### s04p5 · 00:28.18 → 00:29.37 (1.2 s)
 
 - **Texte prononcé** : Les gens regardaient ça,
 - **Décor** : place de nuit, anneau de maisons endormies, tour éclairée
@@ -306,7 +306,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LES · GENS · REGARDAIENT · ÇA
 - **Effets sonores et musique** : vent, tic-tac à l'envers lointain
 
-### s04p6 · 00:31.30 → 00:32.73 (1.4 s)
+### s04p6 · 00:29.37 → 00:30.37 (1.0 s)
 
 - **Texte prononcé** : sans comprendre.
 - **Décor** : place éclairée par le cadran de la mairie
@@ -318,11 +318,11 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : SANS · COMPRENDRE
 - **Effets sonores et musique** : tic-tac à l'envers, souffle
 
-## Scène 5 — Le berceau  (00:32.79 → 00:40.60)
+## Scène 5 — Le berceau  (00:30.43 → 00:37.39)
 
 > J'ai suivi ma mère jusqu'au berceau treize. Un bébé m'a attrapé le doigt. Il portait les lunettes cassées de ma grand-mère Odette, et son regard sévère.
 
-### s05p1 · 00:32.73 → 00:33.81 (1.1 s)
+### s05p1 · 00:30.37 → 00:31.37 (1.0 s)
 
 - **Texte prononcé** : J'ai suivi ma mère jusqu'au
 - **Décor** : allée de la salle des berceaux, plaques numérotées au ras du sol
@@ -334,7 +334,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : J'AI · SUIVI · MA · MÈRE · JUSQU'AU
 - **Effets sonores et musique** : pas, boîte à musique fausse
 
-### s05p2 · 00:33.81 → 00:34.99 (1.2 s)
+### s05p2 · 00:31.37 → 00:32.40 (1.0 s)
 
 - **Texte prononcé** : berceau treize.
 - **Décor** : pied de la rangée de berceaux, plaques numérotées 11, 12, 13
@@ -346,7 +346,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : BERCEAU · TREIZE
 - **Effets sonores et musique** : pas, tic-tac étouffé
 
-### s05p3 · 00:34.99 → 00:35.83 (0.8 s)
+### s05p3 · 00:32.40 → 00:33.18 (0.8 s)
 
 - **Texte prononcé** : Un bébé m'a attrapé
 - **Décor** : berceau 13 vu de profil par-dessus la rambarde, lange lilas, Tom penché au pied du berceau
@@ -358,31 +358,19 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : UN · BÉBÉ · M'A · ATTRAPÉ
 - **Effets sonores et musique** : souffle, boîte à musique
 
-### s05p4 · 00:35.83 → 00:36.70 (0.9 s)
+### s05p4 · 00:33.18 → 00:35.14 (2.0 s)
 
-- **Texte prononcé** : le doigt.
+- **Texte prononcé** : le doigt. Il portait les lunettes cassées de ma
 - **Décor** : berceau 13, au-dessus du matelas
 - **Personnages** : le poing minuscule du bébé refermé sur l'index de Tom
 - **Actions et expressions** : il serre le doigt de Tom de toutes ses forces
 - **Mouvement de caméra** : plongée oblique en gros plan sur le poing et le doigt, depuis l'espace entre deux berceaux
 - **Éclairage** : lueur froide, reflet rosé sur la peau
 - **Effets visuels** : vignette, poussière
-- **Sous-titres affichés** : LE · DOIGT
+- **Sous-titres affichés** : LE · DOIGT · IL · PORTAIT · LES · LUNETTES · CASSÉES · DE · MA
 - **Effets sonores et musique** : souffle, tic-tac
 
-### s05p5 · 00:36.70 → 00:38.00 (1.3 s)
-
-- **Texte prononcé** : Il portait les lunettes cassées de ma
-- **Décor** : berceau 13 vu de dessus
-- **Personnages** : bébé 13 : lunettes rondes dorées d'Odette (verre gauche fêlé, branche réparée au ruban), sourcils froncés
-- **Actions et expressions** : les lunettes de sa grand-mère posées sur son petit visage
-- **Mouvement de caméra** : gros plan du visage en plongée, poussée vers le verre fêlé
-- **Éclairage** : spot froid sur le visage, reflets dorés sur les verres
-- **Effets visuels** : faisceau, halo, vignette
-- **Sous-titres affichés** : IL · PORTAIT · LES · LUNETTES · CASSÉES · DE · MA
-- **Effets sonores et musique** : tintement de verre, souffle
-
-### s05p6 · 00:38.00 → 00:39.21 (1.2 s)
+### s05p6 · 00:35.14 → 00:36.25 (1.1 s)
 
 - **Texte prononcé** : grand-mère Odette, et son
 - **Décor** : séjour d'Odette en souvenir sépia, cuisine éclairée par la lampe
@@ -394,7 +382,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : GRAND-MÈRE · ODETTE · ET · SON
 - **Effets sonores et musique** : souffle de vapeur, tintement de cuillère
 
-### s05p7 · 00:39.21 → 00:40.54 (1.3 s)
+### s05p7 · 00:36.25 → 00:37.33 (1.1 s)
 
 - **Texte prononcé** : regard sévère.
 - **Décor** : berceau 13 vu de dessus
@@ -406,13 +394,13 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : REGARD · SÉVÈRE
 - **Effets sonores et musique** : silence, boîte à musique qui s'étire
 
-## Scène 6 — Le twist  (00:40.60 → 00:47.72)
+## Scène 6 — Le twist  (00:37.39 → 00:45.09)
 
 > Il a murmuré : « Mange ta soupe, Tom. » Ils ne sont pas nés. Ce sont nos anciens, que la ville rembobine tous ensemble, jusqu'à zéro.
 
-### s06p1 · 00:40.54 → 00:41.34 (0.8 s)
+### s06p1 · 00:37.33 → 00:38.33 (1.0 s)
 
-- **Texte prononcé** : Il a murmuré
+- **Texte prononcé** : Il a murmuré :
 - **Décor** : derrière le berceau 13, fond de la salle des berceaux
 - **Personnages** : Tom, visage blême, yeux écarquillés, penché sur le berceau
 - **Actions et expressions** : il retient son souffle, le doigt toujours serré dans le petit poing
@@ -422,9 +410,9 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : IL · A · MURMURÉ
 - **Effets sonores et musique** : souffle coupé, silence
 
-### s06p2 · 00:41.34 → 00:42.65 (1.3 s)
+### s06p2 · 00:38.33 → 00:40.16 (1.8 s)
 
-- **Texte prononcé** : : « Mange ta soupe, Tom. »
+- **Texte prononcé** : « Mange ta soupe, Tom.
 - **Décor** : berceau 13, plongée sur le visage du bébé
 - **Personnages** : bébé 13 : lunettes cassées d'Odette sur le nez, regard sévère de vieille dame, bouche qui murmure
 - **Actions et expressions** : il murmure « Mange ta soupe, Tom » avec la voix d'Odette
@@ -434,9 +422,9 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MANGE · TA · SOUPE · TOM
 - **Effets sonores et musique** : murmure, tintement de verre, boîte à musique fausse
 
-### s06p3 · 00:42.65 → 00:43.76 (1.1 s)
+### s06p3 · 00:40.16 → 00:41.18 (1.0 s)
 
-- **Texte prononcé** : Ils ne sont pas nés.
+- **Texte prononcé** : » Ils ne sont pas nés.
 - **Décor** : cuisine d'Odette en souvenir sépia, table dressée, bol fumant, marmite sur la cuisinière
 - **Personnages** : Odette qui sert la soupe, le petit Tom (8 ans, pull jaune) assis à table
 - **Actions et expressions** : elle verse la soupe avec un sourire sévère et tendre ; l'enfant attend
@@ -446,7 +434,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ILS · NE · SONT · PAS · NÉS
 - **Effets sonores et musique** : tintement de louche, vapeur, murmure
 
-### s06p4 · 00:43.76 → 00:45.07 (1.3 s)
+### s06p4 · 00:41.18 → 00:42.62 (1.4 s)
 
 - **Texte prononcé** : Ce sont nos anciens, que la ville
 - **Décor** : salle des berceaux, derrière les berceaux 11 à 17
@@ -458,7 +446,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : CE · SONT · NOS · ANCIENS · QUE · LA · VILLE
 - **Effets sonores et musique** : nappe grave, tic-tac à l'envers
 
-### s06p5 · 00:45.07 → 00:46.50 (1.4 s)
+### s06p5 · 00:42.62 → 00:43.96 (1.3 s)
 
 - **Texte prononcé** : rembobine tous ensemble,
 - **Décor** : salle des berceaux, du pied des berceaux 11 à 17
@@ -470,7 +458,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : REMBOBINE · TOUS · ENSEMBLE
 - **Effets sonores et musique** : tic-tac à l'envers accéléré, carillon qui se défait
 
-### s06p6 · 00:46.50 → 00:47.66 (1.2 s)
+### s06p6 · 00:43.96 → 00:45.03 (1.1 s)
 
 - **Texte prononcé** : jusqu'à zéro.
 - **Décor** : cadran de la mairie, compteur d'années au-dessous, nuit
@@ -482,11 +470,11 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : JUSQU'À · ZÉRO
 - **Effets sonores et musique** : tic-tac à l'envers très rapide, carillon qui se défait
 
-## Scène 7 — La fin  (00:47.72 → 00:56.41)
+## Scène 7 — La fin  (00:45.09 → 00:53.93)
 
 > À l'aube, l'horloge s'est arrêtée sur zéro. Mamie m'a souri sans savoir qui j'étais. Et toi, si tu pouvais tout recommencer sans aucun souvenir, tu accepterais ?
 
-### s07p1 · 00:47.66 → 00:48.64 (1.0 s)
+### s07p1 · 00:45.03 → 00:46.08 (1.0 s)
 
 - **Texte prononcé** : À l'aube, l'horloge
 - **Décor** : place de la ville à l'aube, ciel pêche, tour de la mairie, pavés rosés
@@ -498,7 +486,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : À · L'AUBE · L'HORLOGE
 - **Effets sonores et musique** : oiseaux, cloche grave
 
-### s07p2 · 00:48.64 → 00:49.92 (1.3 s)
+### s07p2 · 00:46.08 → 00:47.33 (1.2 s)
 
 - **Texte prononcé** : s'est arrêtée sur zéro.
 - **Décor** : cadran de la mairie à l'aube, compteur d'années qui atteint 0
@@ -510,7 +498,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : S'EST · ARRÊTÉE · SUR · ZÉRO
 - **Effets sonores et musique** : tic-tac à l'envers qui s'arrête, silence net, cloche grave
 
-### s07p3 · 00:49.92 → 00:51.24 (1.3 s)
+### s07p3 · 00:47.33 → 00:48.66 (1.3 s)
 
 - **Texte prononcé** : Mamie m'a souri sans savoir
 - **Décor** : berceau 13 à l'aube, lumière rose par les fenêtres
@@ -522,7 +510,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MAMIE · M'A · SOURI · SANS · SAVOIR
 - **Effets sonores et musique** : boîte à musique juste, souffle apaisé
 
-### s07p4 · 00:51.24 → 00:52.12 (0.9 s)
+### s07p4 · 00:48.66 → 00:49.48 (0.8 s)
 
 - **Texte prononcé** : qui j'étais.
 - **Décor** : côté du berceau 13, lumière rose de l'aube
@@ -534,7 +522,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : QUI · J'ÉTAIS
 - **Effets sonores et musique** : souffle, silence
 
-### s07p5 · 00:52.12 → 00:53.35 (1.2 s)
+### s07p5 · 00:49.48 → 00:50.66 (1.2 s)
 
 - **Texte prononcé** : Et toi, si tu pouvais
 - **Décor** : salle des berceaux à l'aube, rayons de soleil rose par les fenêtres
@@ -546,7 +534,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ET · TOI · SI · TU · POUVAIS
 - **Effets sonores et musique** : oiseaux, boîte à musique juste
 
-### s07p6 · 00:53.35 → 00:54.29 (0.9 s)
+### s07p6 · 00:50.66 → 00:51.66 (1.0 s)
 
 - **Texte prononcé** : tout recommencer sans
 - **Décor** : berceau 13 à l'aube
@@ -558,7 +546,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : TOUT · RECOMMENCER · SANS
 - **Effets sonores et musique** : souffle, boîte à musique
 
-### s07p7 · 00:54.29 → 00:55.21 (0.9 s)
+### s07p7 · 00:51.66 → 00:52.59 (0.9 s)
 
 - **Texte prononcé** : aucun souvenir,
 - **Décor** : rangée de berceaux à l'aube vue du pied des berceaux
@@ -570,7 +558,7 @@ Durée totale : 57.4 s · 46 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : AUCUN · SOUVENIR
 - **Effets sonores et musique** : souffles, silence, boîte à musique qui se défait
 
-### s07p8 · 00:55.21 → 00:57.41 (2.2 s)
+### s07p8 · 00:52.59 → 00:54.93 (2.3 s)
 
 - **Texte prononcé** : tu accepterais ?
 - **Décor** : berceau 13 à l'aube, lange lilas
