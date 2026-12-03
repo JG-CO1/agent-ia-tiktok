@@ -252,7 +252,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p6", t("séjour d'Odette en souvenir sépia, cuisine éclairée par la lampe", "Odette (chignon gris, lunettes rondes dorées, gilet lilas) debout près de la table", "elle sourit à demi, le regard sévère et tendre derrière ses lunettes", "gros plan de face en légère plongée, poussée lente", "lampe chaude, teinte sépia du souvenir", "teinte sépia, vapeur, vignette", "souffle de vapeur, tintement de cuillère"), 4, 20, (c) => {
     const k = lisse(c.p);
-    return etat(c, "maison", viser(mel3(MS(3.0, 2.5, -1.7), MS(3.3, 2.45, -2.0), k), MS(2.9, 1.75, -4.9), mel(28, 24, k), 0.5, 0.38), 0.55, {}, { sepia: 0.4 });
+    return etat(c, "maison", viser(mel3(MS(3.0, 2.5, -1.7), MS(3.3, 2.45, -2.0), k), MS(3.1, 1.75, -4.9), mel(34, 30, k), 0.5, 0.38), 0.55, {}, { sepia: 0.4 });
   }),
   P("s05p7", t("berceau 13 vu de dessus", "bébé 13 aux lunettes cassées d'Odette, regard sévère de vieille dame sur visage de nouveau-né", "il fixe Tom d'un air sévère, la bouche pincée", "gros plan frontal en plongée, poussée très lente", "spot froid, reflets d'or sur les verres", "faisceau, vignette forte", "silence, boîte à musique qui s'étire"), 4, 24, (c) => {
     const k = lisse(c.p);
@@ -270,7 +270,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p3", t("cuisine d'Odette en souvenir sépia, table dressée, bol fumant, marmite sur la cuisinière", "Odette qui sert la soupe, le petit Tom (8 ans, pull jaune) assis à table", "elle verse la soupe avec un sourire sévère et tendre ; l'enfant attend", "plan moyen de trois quarts en plongée légère, léger travelling", "lueur ambre chaude, teinte sépia", "teinte sépia, vapeur de la soupe, flash chaud au début", "tintement de louche, vapeur, murmure"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, "maison", viser(mel3(MS(3.6, 3.2, -1.0), MS(4.3, 3.0, -1.3), k), mel3(MS(3.7, 1.5, -4.7), MS(3.9, 1.5, -4.7), k), mel(40, 36, k), 0.5, 0.4), 0.55, {}, { sepia: 0.45 });
+    return etat(c, "maison", viser(mel3(MS(3.8, 3.4, 0.6), MS(4.2, 3.2, 0.2), k), mel3(MS(3.8, 1.4, -4.7), MS(3.9, 1.4, -4.7), k), mel(50, 45, k), 0.5, 0.4), 0.55, {}, { sepia: 0.45 });
   }),
   P("s06p4", t("salle des berceaux, derrière les berceaux 11 à 17", "silhouettes translucides des anciens (Odette en gilet lilas, hommes à chapeau, dames en robe) debout derrière chaque berceau", "les anciens apparaissent, fantômes bleutés alignés devant le mur du fond", "plan large depuis le bout de l'allée, plongée légère, poussée lente", "bleu glacé des silhouettes, spot froid sur le berceau 13", "silhouettes translucides, halos, vignette", "nappe grave, tic-tac à l'envers"), 5, 15, (c) => {
     const k = lisse(c.p);
