@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write # relancer le relais des créneaux (dernière étape)
 
 concurrency:
   group: publication
@@ -72,3 +73,13 @@ jobs:
             echo "Rien de neuf à enregistrer"; exit 0
           fi
           ./scripts/commit-etat.sh "Publication $(TZ=Europe/Paris date '+%F %H:%M')"
+      # Le relais (relais.yml) lance ce workflow à l'heure de chaque créneau. S'il s'est arrêté tout seul (panne GitHub),
+      # on le relance ici ; sans effet si « Relais des créneaux » a été désactivé à la main (GitHub refuse le lancement).
+      - name: Relancer le relais des créneaux s'il est arrêté
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          en_route=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/relais.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$en_route" = "0" ]; then ./scripts/lancer-workflow.sh relais.yml; else echo "Relais en route"; fi

@@ -21,8 +21,10 @@ Deux couches seulement :
              └────────────────────────────────────────────────────────────┘
  toi         │ approbation.yml : /approuver · /rejeter … · /corriger …     │
              │   approuver → YouTube programmé (publishAt = créneau)       │
- 08:55 12:55 │ publication.yml : fm publier → TikTok (brouillon ou direct),│
- 18:55       │   vérification YouTube, historique, commentaire dans l'issue│
+ 08:15 14:15 │ publication.yml : fm publier → TikTok (brouillon ou direct),│
+ 18:15       │   Instagram, vérification YouTube, historique, issue        │
+ en continu  │ relais.yml : attend chaque créneau, lance publication.yml et│
+             │   production.yml, puis se relance (scripts/horloge.mjs)     │
  07:20       │ analytics.yml : fm stats + fm rapport ; lundi : bilan Claude │
              └────────────────────────────────────────────────────────────┘
 ```

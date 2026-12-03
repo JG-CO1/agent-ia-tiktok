@@ -1,0 +1,67 @@
+name: Relais des créneaux
+
+# Horloge du studio. Elle ne dépend ni du planificateur de GitHub (qui saute presque tous les passages planifiés de
+# « Publication » : 1 à 2 par jour au lieu de 30, constaté du 30/11 au 3/12/2026), ni de Claude (du 30/11 au 3/12 la
+# limite d'usage a arrêté les réveils qui lançaient les envois : Instagram et TikTok sont partis avec 2 à 14 h de retard).
+#
+# Un run attend le prochain passage (config/chaine.json > horaires : 1 min avant chaque créneau, puis un suivi 45 min
+# après), lance « Publication » — et « Production quotidienne » à chaque créneau : elle s'arrête seule s'il n'y a rien à
+# produire —, puis relance ce workflow pour le passage suivant. Un job GitHub dure 6 h au plus : si le prochain passage
+# est à plus de 5 h, le run se relance simplement au bout de 5 h. Calcul et tests : scripts/horloge.mjs.
+#
+# Arrêter la chaîne : Actions → Relais des créneaux → « … » → Disable workflow (un run annulé ne se relance pas non plus).
+# La redémarrer : Enable workflow puis Run workflow. Chaque passage de « Publication » la relance si elle s'est arrêtée
+# toute seule (panne GitHub), et le premier run rattrape le passage manqué.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: relais
+  cancel-in-progress: false
+
+jobs:
+  relais:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            config
+            scripts
+
+      - name: Prochain passage
+        id: plan
+        run: |
+          dernier=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publication.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""' || true)
+          node scripts/horloge.mjs relais "$dernier" | tee -a "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Rattraper un passage manqué
+        if: steps.plan.outputs.rattrapage == 'oui'
+        continue-on-error: true
+        run: ./scripts/lancer-workflow.sh publication.yml
+
+      # Jamais moins d'une minute (scripts/horloge.mjs) : même en cas de panne répétée, la chaîne ne tourne pas en boucle rapide.
+      - name: Attendre
+        id: attendre
+        run: sleep "${{ steps.plan.outputs.attente }}"
+
+      - name: Lancer la publication
+        if: steps.plan.outputs.publier == 'oui'
+        run: ./scripts/lancer-workflow.sh publication.yml
+
+      - name: Lancer la production
+        if: ${{ !cancelled() && steps.attendre.outcome == 'success' && steps.plan.outputs.produire == 'oui' }}
+        run: ./scripts/lancer-workflow.sh production.yml
+
+      # Même si un lancement ci-dessus a échoué ; pas si le run a été annulé ou s'est arrêté avant la fin de l'attente.
+      - name: Se relancer pour le passage suivant
+        if: ${{ !cancelled() && steps.attendre.outcome == 'success' }}
+        run: ./scripts/lancer-workflow.sh relais.yml

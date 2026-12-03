@@ -32,7 +32,8 @@ npm run fm -- qc <id>                     # contrôle qualité ; puis revue visu
 npm run fm -- qc <id> --visuel ok --note "…"   # (ou --visuel ko et corriger)
 ```
 `revue`, `approuver`, `publier`, `stats` sont lancés par les workflows GitHub (identifiants de publication
-non accessibles à l'agent de production).
+non accessibles à l'agent de production). L'heure est donnée par le workflow « Relais des créneaux » (`relais.yml`,
+calculs dans `scripts/horloge.mjs`) : il lance Publication et Production à chaque créneau, sans dépendre de Claude.
 
 ## Mode automatique (GitHub Actions)
 Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du workflow), en mode « don't ask » :
