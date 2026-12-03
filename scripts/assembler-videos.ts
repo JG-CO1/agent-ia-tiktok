@@ -1,7 +1,7 @@
 /**
  * Assemble les livrables d'une vidéo du lot 2 dans videos/video-0N-<slug>/ :
  *   final.mp4 · script.md · storyboard.md · assets/ (sous-titres, minutage, récit) · audio/ (voix, sons utilisés)
- * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque>
+ * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque|danse-miroir|bebes-horloge|faim-memoire>
  * Prérequis : voix + rendu faits (histoires/sorties/<id>/<id>.mp4) ; le storyboard est (re)généré ici.
  */
 import fs from "node:fs";
@@ -24,10 +24,13 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "prenom-vivant": { n: "13", slug: "prenom-vivant", dossier: "prenomvivant" },
   "bruits-phonk": { n: "14", slug: "bruits-phonk", dossier: "bruitsphonk" },
   "statue-craque": { n: "15", slug: "statue-craque", dossier: "statuecraque" },
+  "danse-miroir": { n: "16", slug: "danse-miroir", dossier: "dansemiroir" },
+  "bebes-horloge": { n: "17", slug: "bebes-horloge", dossier: "bebeshorloge" },
+  "faim-memoire": { n: "18", slug: "faim-memoire", dossier: "faimmemoire" },
 };
 const id = process.argv[2];
 const cible = CIBLES[id];
-if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque>");
+if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque|danse-miroir|bebes-horloge|faim-memoire>");
 const src = path.resolve("histoires/sorties", id);
 const mp4 = path.join(src, `${id}.mp4`);
 if (!fs.existsSync(mp4)) throw new Error(`MP4 introuvable (rendre d'abord) : ${mp4}`);

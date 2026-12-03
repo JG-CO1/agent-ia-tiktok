@@ -19,6 +19,9 @@ import { PLANS as PLANS_MASQUES } from "./conte/masques/plans";
 import { PLANS as PLANS_PRENOMVIVANT } from "./conte/prenomvivant/plans";
 import { PLANS as PLANS_BRUITSPHONK } from "./conte/bruitsphonk/plans";
 import { PLANS as PLANS_STATUECRAQUE } from "./conte/statuecraque/plans";
+import { PLANS as PLANS_DANSEMIROIR } from "./conte/dansemiroir/plans";
+import { PLANS as PLANS_BEBESHORLOGE } from "./conte/bebeshorloge/plans";
+import { PLANS as PLANS_FAIMMEMOIRE } from "./conte/faimmemoire/plans";
 import { PLANS as PLANS_BROUILLARD } from "./conte/brouillard/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
@@ -29,6 +32,9 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "somnambules") return PLANS_SOMNAMBULES;
   if (nom === "ange") return PLANS_ANGE;
   if (nom === "brouillard") return PLANS_BROUILLARD;
+  if (nom === "dansemiroir") return PLANS_DANSEMIROIR;
+  if (nom === "bebeshorloge") return PLANS_BEBESHORLOGE;
+  if (nom === "faimmemoire") return PLANS_FAIMMEMOIRE;
   if (nom === "prenomvivant") return PLANS_PRENOMVIVANT;
   if (nom === "bruitsphonk") return PLANS_BRUITSPHONK;
   if (nom === "statuecraque") return PLANS_STATUECRAQUE;
@@ -44,5 +50,5 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "motsecret") return PLANS_MOTSECRET;
   if (nom === "telephone") return PLANS_TELEPHONE;
   if (nom === "messages") return PLANS_MESSAGES;
-  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque)`);
+  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire)`);
 }
