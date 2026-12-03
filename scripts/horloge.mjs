@@ -79,7 +79,7 @@ export function journeeVide(date, racine = ".") {
 
 /** On lance 1 min avant l'heure, le temps que le run démarre (`estDue` accepte 5 min d'avance). */
 export const AVANCE_S = 60;
-/** Second passage après chaque créneau : confirme l'arrivée des brouillons TikTok, retente un envoi raté. */
+/** Second passage après chaque créneau : termine ce qui ne l'était pas (YouTube pas encore public à l'heure pile, envoi TikTok ou Instagram en échec). */
 export const SUIVI_MIN = 45;
 /** Un job GitHub dure 6 h au plus : au-delà de 5 h d'attente, le relais se relance sans rien publier. */
 export const PLAFOND_S = 5 * 3600;
