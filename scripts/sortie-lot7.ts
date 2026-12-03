@@ -64,8 +64,9 @@ if (pub.titre.length > 100) throw new Error(`Titre trop long (${pub.titre.length
 if (pub.hashtags.length !== 5) throw new Error("Il faut exactement 5 hashtags");
 
 const out = path.join(out0, c.dossier);
-fs.rmSync(out, { recursive: true, force: true });
+// on conserve miniature.jpg (fabriquée à part par scripts/miniatures/lot7_*.py) : seuls les fichiers régénérés sont réécrits
 fs.mkdirSync(out, { recursive: true });
+for (const n of ["video.mp4", "script.md", "storyboard.md", "metadata.md", "publication.txt"]) fs.rmSync(path.join(out, n), { force: true });
 fs.copyFileSync(path.join(src, "final.mp4"), path.join(out, "video.mp4"));
 const s = sonde(path.join(out, "video.mp4"));
 const narration = recit.scenes.map((x) => x.texte).join(" ");

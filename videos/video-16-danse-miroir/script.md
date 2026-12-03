@@ -13,11 +13,11 @@
 ## Chiffres
 
 - Nombre de mots : **179**
-- Durée de la narration (voix réelle) : **56.5 s** · durée de la vidéo : **58.0 s** (débit 3.17 mots/s)
+- Durée de la narration (voix réelle) : **52.9 s** · durée de la vidéo : **54.4 s** (débit 3.38 mots/s)
 
 ## Accroche (3 premières secondes)
 
-« Dans cette ville, personne n'a le droit de s'arrêter de danser. »
+« Dans cette ville, personne n'a le droit de s'arrêter de danser. Jamais. »
 
 ## Twist final
 

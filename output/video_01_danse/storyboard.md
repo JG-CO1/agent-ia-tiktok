@@ -1,12 +1,12 @@
 # Storyboard — PERSONNE NE PEUT ARRÊTER DE DANSER… ET QUELQUE CHOSE NOUS COPIE
 
-Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
+Durée totale : 54.4 s · 43 plans · voix locale (Piper), minutage mot à mot.
 
-## Scène 1 — La règle  (00:00.00 → 00:07.72)
+## Scène 1 — La règle  (00:00.00 → 00:06.80)
 
 > Dans cette ville, personne n'a le droit de s'arrêter de danser. Jamais. Même en dormant, nos jambes bougent, et la musique ne s'éteint pas.
 
-### s01p1 · 00:00.00 → 00:01.62 (1.6 s)
+### s01p1 · 00:00.00 → 00:01.37 (1.4 s)
 
 - **Texte prononcé** : Dans cette ville, personne n'a le
 - **Décor** : place disco-pastel, damier magenta et turquoise qui bat, guirlandes d'ampoules, enceintes géantes, confettis
@@ -18,7 +18,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : DANS · CETTE · VILLE · PERSONNE · N'A · LE
 - **Effets sonores et musique** : musique de danse claire 120 BPM (basse, clap, hi-hat), piétinement de la foule sur le damier
 
-### s01p2 · 00:01.62 → 00:03.29 (1.7 s)
+### s01p2 · 00:01.37 → 00:02.77 (1.4 s)
 
 - **Texte prononcé** : droit de s'arrêter de danser.
 - **Décor** : grande place disco, panneau lumineux « INTERDIT DE S'ARRÊTER » sur deux poteaux
@@ -30,31 +30,19 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : DROIT · DE · S'ARRÊTER · DE · DANSER
 - **Effets sonores et musique** : musique de danse, piétinement du damier, grésillement du néon quand le panneau s'allume
 
-### s01p3 · 00:03.29 → 00:04.04 (0.8 s)
+### s01p3 · 00:02.77 → 00:04.25 (1.5 s)
 
-- **Texte prononcé** : Jamais.
+- **Texte prononcé** : Jamais. Même en dormant,
 - **Décor** : place disco, damier lumineux, enceinte géante au fond
 - **Personnages** : une voisine aux cheveux gris (blouse violette), essoufflée, qui continue de danser
 - **Actions et expressions** : elle danse malgré la fatigue, regard inquiet, jambes lourdes
 - **Mouvement de caméra** : plan moyen de face, léger zoom avant
 - **Éclairage** : lumière magenta et turquoise alternée sur son visage
 - **Effets visuels** : vignette serrée, clignotement du damier
-- **Sous-titres affichés** : JAMAIS
+- **Sous-titres affichés** : JAMAIS · MÊME · EN · DORMANT
 - **Effets sonores et musique** : musique de danse, piétinement du damier
 
-### s01p4 · 00:04.04 → 00:04.94 (0.9 s)
-
-- **Texte prononcé** : Même en dormant,
-- **Décor** : chambre d'une famille, murs bleu pervenche étoilés, deux lits, rideaux roses, fenêtre sur la ville en fête
-- **Personnages** : papa couché sur le dos, maman debout les yeux fermés, le petit en pyjama
-- **Actions et expressions** : papa dort mais ses jambes pédalent dans le vide ; maman et le petit dansent debout, endormis
-- **Mouvement de caméra** : plan large d'angle depuis le pied de la pièce, léger mouvement latéral
-- **Éclairage** : lueurs rose et turquoise des projecteurs par la fenêtre, veilleuse jaune
-- **Effets visuels** : poussière lumineuse, vignette douce
-- **Sous-titres affichés** : MÊME · EN · DORMANT
-- **Effets sonores et musique** : musique de danse venue de la rue, piétinement
-
-### s01p5 · 00:04.94 → 00:05.88 (0.9 s)
+### s01p5 · 00:04.25 → 00:05.18 (0.9 s)
 
 - **Texte prononcé** : nos jambes bougent,
 - **Décor** : chambre de la famille, lit de papa au drap bleu repoussé, table de nuit blanche
@@ -66,7 +54,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : NOS · JAMBES · BOUGENT
 - **Effets sonores et musique** : musique de danse venue de la rue, piétinement
 
-### s01p6 · 00:05.88 → 00:07.66 (1.8 s)
+### s01p6 · 00:05.18 → 00:06.74 (1.6 s)
 
 - **Texte prononcé** : et la musique ne s'éteint pas.
 - **Décor** : rue de la fête de nuit, enceinte géante en blocs, guirlandes, damier magenta et turquoise
@@ -78,11 +66,11 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ET · LA · MUSIQUE · NE · S'ÉTEINT · PAS
 - **Effets sonores et musique** : musique de danse (grosse caisse qui frappe), piétinement ; la boucle ne s'arrête pas
 
-## Scène 2 — La silhouette  (00:07.72 → 00:14.87)
+## Scène 2 — La silhouette  (00:06.80 → 00:14.09)
 
 > Au bout de la rue, une immense silhouette noire copie chacun de nos gestes, un instant après nous. Moi, c'est Lina, et elle me terrifie.
 
-### s02p1 · 00:07.66 → 00:08.46 (0.8 s)
+### s02p1 · 00:06.74 → 00:07.62 (0.9 s)
 
 - **Texte prononcé** : Au bout de la rue,
 - **Décor** : longue rue disco vue depuis la place, damier lumineux, guirlandes, portique de scène au fond
@@ -94,7 +82,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : AU · BOUT · DE · LA · RUE
 - **Effets sonores et musique** : musique de danse claire, piétinement du damier
 
-### s02p2 · 00:08.46 → 00:09.67 (1.2 s)
+### s02p2 · 00:07.62 → 00:08.92 (1.3 s)
 
 - **Texte prononcé** : une immense silhouette noire
 - **Décor** : rue disco et estrade du Reflet
@@ -106,7 +94,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : UNE · IMMENSE · SILHOUETTE · NOIRE
 - **Effets sonores et musique** : musique de danse claire, piétinement
 
-### s02p3 · 00:09.67 → 00:10.98 (1.3 s)
+### s02p3 · 00:08.92 → 00:10.40 (1.5 s)
 
 - **Texte prononcé** : copie chacun de nos gestes,
 - **Décor** : pied de l'estrade, portique de scène, grand anneau néon
@@ -118,7 +106,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : COPIE · CHACUN · DE · NOS · GESTES
 - **Effets sonores et musique** : musique de danse claire, piétinement
 
-### s02p4 · 00:10.98 → 00:12.24 (1.3 s)
+### s02p4 · 00:10.40 → 00:11.55 (1.1 s)
 
 - **Texte prononcé** : un instant après nous.
 - **Décor** : place disco, rangées de danseurs, le Reflet au bout de la rue
@@ -130,7 +118,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : UN · INSTANT · APRÈS · NOUS
 - **Effets sonores et musique** : musique de danse claire, piétinement
 
-### s02p5 · 00:12.24 → 00:13.39 (1.2 s)
+### s02p5 · 00:11.55 → 00:12.70 (1.1 s)
 
 - **Texte prononcé** : Moi, c'est Lina,
 - **Décor** : place disco, foule floue derrière
@@ -142,7 +130,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MOI · C'EST · LINA
 - **Effets sonores et musique** : musique de danse claire, piétinement
 
-### s02p6 · 00:13.39 → 00:14.81 (1.4 s)
+### s02p6 · 00:12.70 → 00:14.03 (1.3 s)
 
 - **Texte prononcé** : et elle me terrifie.
 - **Décor** : place disco, rue qui file vers l'estrade
@@ -154,11 +142,11 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ET · ELLE · ME · TERRIFIE
 - **Effets sonores et musique** : musique de danse claire, piétinement
 
-## Scène 3 — Le retard  (00:14.87 → 00:23.65)
+## Scène 3 — Le retard  (00:14.09 → 00:22.50)
 
 > Chaque nuit, son retard diminue. Une seconde. Une demi-seconde. Ce soir, elle bouge exactement comme moi, et les voisins pleurent en dansant.
 
-### s03p1 · 00:14.81 → 00:16.09 (1.3 s)
+### s03p1 · 00:14.03 → 00:15.29 (1.3 s)
 
 - **Texte prononcé** : Chaque nuit, son retard
 - **Décor** : rue disco, guirlandes, damier qui bat
@@ -170,7 +158,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : CHAQUE · NUIT · SON · RETARD
 - **Effets sonores et musique** : musique de danse claire, piétinement
 
-### s03p2 · 00:16.09 → 00:18.06 (2.0 s)
+### s03p2 · 00:15.29 → 00:16.96 (1.7 s)
 
 - **Texte prononcé** : diminue. Une seconde.
 - **Décor** : place disco, panneau « RETARD » sur deux poteaux, fond de ville violette
@@ -182,7 +170,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : DIMINUE · UNE · SECONDE
 - **Effets sonores et musique** : musique de danse qui commence à se tendre, bip grave du panneau (1,0 s)
 
-### s03p3 · 00:18.06 → 00:19.35 (1.3 s)
+### s03p3 · 00:16.96 → 00:18.22 (1.3 s)
 
 - **Texte prononcé** : Une demi-seconde.
 - **Décor** : place disco, panneau « RETARD »
@@ -194,7 +182,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : UNE · DEMI-SECONDE
 - **Effets sonores et musique** : musique de danse tendue (accords mineurs, désaccord), bip plus aigu au changement de chiffre (0,5 s)
 
-### s03p4 · 00:19.35 → 00:20.09 (0.7 s)
+### s03p4 · 00:18.22 → 00:18.92 (0.7 s)
 
 - **Texte prononcé** : Ce soir,
 - **Décor** : place disco vue de haut, rangées de danseurs, Reflet au fond
@@ -206,7 +194,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : CE · SOIR
 - **Effets sonores et musique** : musique de danse tendue, piétinement
 
-### s03p5 · 00:20.09 → 00:21.66 (1.6 s)
+### s03p5 · 00:18.92 → 00:20.66 (1.7 s)
 
 - **Texte prononcé** : elle bouge exactement comme moi,
 - **Décor** : place disco, rue, estrade
@@ -218,7 +206,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ELLE · BOUGE · EXACTEMENT · COMME · MOI
 - **Effets sonores et musique** : musique de danse tendue, bip très aigu quand le panneau passe à 0,0 s
 
-### s03p6 · 00:21.66 → 00:22.47 (0.8 s)
+### s03p6 · 00:20.66 → 00:21.62 (1.0 s)
 
 - **Texte prononcé** : et les voisins pleurent
 - **Décor** : place disco, damier
@@ -230,7 +218,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ET · LES · VOISINS · PLEURENT
 - **Effets sonores et musique** : musique de danse tendue, piétinement
 
-### s03p7 · 00:22.47 → 00:23.59 (1.1 s)
+### s03p7 · 00:21.62 → 00:22.44 (0.8 s)
 
 - **Texte prononcé** : en dansant.
 - **Décor** : place disco, fond de damier flou
@@ -242,13 +230,13 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : EN · DANSANT
 - **Effets sonores et musique** : musique de danse tendue, piétinement
 
-## Scène 4 — Le piège  (00:23.65 → 00:31.09)
+## Scène 4 — Le piège  (00:22.50 → 00:29.61)
 
 > J'ai voulu la piéger : lever la main gauche, puis m'arrêter net. Impossible. Mon corps refusait, comme tiré par des fils invisibles.
 
-### s04p1 · 00:23.59 → 00:24.71 (1.1 s)
+### s04p1 · 00:22.44 → 00:23.51 (1.1 s)
 
-- **Texte prononcé** : J'ai voulu la piéger
+- **Texte prononcé** : J'ai voulu la piéger :
 - **Décor** : place disco, foule floue
 - **Personnages** : Lina (blouson jaune, baskets roses, carré noir, serre-tête turquoise)
 - **Actions et expressions** : Lina serre les dents, résolue : elle a un plan
@@ -258,9 +246,9 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : J'AI · VOULU · LA · PIÉGER
 - **Effets sonores et musique** : musique de danse tendue (accords mineurs, désaccord)
 
-### s04p2 · 00:24.71 → 00:25.91 (1.2 s)
+### s04p2 · 00:23.51 → 00:24.59 (1.1 s)
 
-- **Texte prononcé** : : lever la main gauche, puis
+- **Texte prononcé** : lever la main gauche, puis
 - **Décor** : place disco, le Reflet au fond
 - **Personnages** : Lina lève la main gauche, le Reflet lève sa main droite au même instant
 - **Actions et expressions** : main gauche levée à la verticale, un halo turquoise sur la paume ; le Reflet répond
@@ -270,7 +258,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LEVER · LA · MAIN · GAUCHE · PUIS
 - **Effets sonores et musique** : musique de danse tendue
 
-### s04p3 · 00:25.91 → 00:26.97 (1.1 s)
+### s04p3 · 00:24.59 → 00:25.59 (1.0 s)
 
 - **Texte prononcé** : m'arrêter net.
 - **Décor** : place disco, brume
@@ -282,7 +270,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : M'ARRÊTER · NET
 - **Effets sonores et musique** : arrêt net : accord dissonant et coup sourd, la musique tendue continue
 
-### s04p4 · 00:26.97 → 00:27.98 (1.0 s)
+### s04p4 · 00:25.59 → 00:26.55 (1.0 s)
 
 - **Texte prononcé** : Impossible.
 - **Décor** : damier lumineux de la place
@@ -294,7 +282,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : IMPOSSIBLE
 - **Effets sonores et musique** : musique de danse tendue, souffle essoufflé
 
-### s04p5 · 00:27.98 → 00:29.00 (1.0 s)
+### s04p5 · 00:26.55 → 00:27.62 (1.1 s)
 
 - **Texte prononcé** : Mon corps refusait,
 - **Décor** : place disco, voisins qui dansent autour
@@ -306,7 +294,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MON · CORPS · REFUSAIT
 - **Effets sonores et musique** : musique de danse tendue, souffle court
 
-### s04p6 · 00:29.00 → 00:29.96 (1.0 s)
+### s04p6 · 00:27.62 → 00:28.70 (1.1 s)
 
 - **Texte prononcé** : comme tiré par des fils
 - **Décor** : place disco, ciel violet foncé
@@ -318,7 +306,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : COMME · TIRÉ · PAR · DES · FILS
 - **Effets sonores et musique** : montée de tension puis « twang » d'un fil qui se tend
 
-### s04p7 · 00:29.96 → 00:31.03 (1.1 s)
+### s04p7 · 00:28.70 → 00:29.55 (0.9 s)
 
 - **Texte prononcé** : invisibles.
 - **Décor** : place disco vue de haut, damier, ciel noir
@@ -330,11 +318,11 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : INVISIBLES
 - **Effets sonores et musique** : musique de danse tendue, résonance du fil
 
-## Scène 5 — Le miroir  (00:31.09 → 00:39.42)
+## Scène 5 — Le miroir  (00:29.61 → 00:36.87)
 
 > Soudain, j'ai compris. Quand sa main droite se lève, ma main gauche monte. Ce n'est pas elle qui nous copie : c'est nous, comme dans un miroir.
 
-### s05p1 · 00:31.03 → 00:32.83 (1.8 s)
+### s05p1 · 00:29.55 → 00:30.97 (1.4 s)
 
 - **Texte prononcé** : Soudain, j'ai compris.
 - **Décor** : place disco, brume
@@ -346,7 +334,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : SOUDAIN · J'AI · COMPRIS
 - **Effets sonores et musique** : musique de danse tendue
 
-### s05p2 · 00:32.83 → 00:34.21 (1.4 s)
+### s05p2 · 00:30.97 → 00:32.33 (1.4 s)
 
 - **Texte prononcé** : Quand sa main droite se lève,
 - **Décor** : place disco vue de haut dans l'axe de la rue, estrade au fond
@@ -358,7 +346,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : QUAND · SA · MAIN · DROITE · SE · LÈVE
 - **Effets sonores et musique** : musique de danse tendue, tintement de cristal quand la main se lève
 
-### s05p3 · 00:34.21 → 00:35.76 (1.5 s)
+### s05p3 · 00:32.33 → 00:33.62 (1.3 s)
 
 - **Texte prononcé** : ma main gauche monte.
 - **Décor** : place disco, Reflet au fond
@@ -370,9 +358,9 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : MA · MAIN · GAUCHE · MONTE
 - **Effets sonores et musique** : musique de danse tendue, tintement de cristal quand Lina lève la gauche
 
-### s05p4 · 00:35.76 → 00:37.17 (1.4 s)
+### s05p4 · 00:33.62 → 00:34.97 (1.3 s)
 
-- **Texte prononcé** : Ce n'est pas elle qui nous copie :
+- **Texte prononcé** : Ce n'est pas elle qui nous copie
 - **Décor** : place disco vue du pied de l'estrade, damier lumineux, guirlandes
 - **Personnages** : toute la foule de face : trente danseurs aux sourires forcés
 - **Actions et expressions** : toutes les mains gauches restent levées, les visages tournés vers la silhouette
@@ -382,35 +370,23 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : CE · N'EST · PAS · ELLE · QUI · NOUS · COPIE
 - **Effets sonores et musique** : musique de danse tendue, piétinement
 
-### s05p5 · 00:37.17 → 00:37.91 (0.7 s)
+### s05p5 · 00:34.97 → 00:36.81 (1.8 s)
 
-- **Texte prononcé** : c'est nous,
+- **Texte prononcé** : : c'est nous, comme dans un miroir.
 - **Décor** : place disco, ciel violet
 - **Personnages** : rangée de danseurs au premier plan, le Reflet au fond
 - **Actions et expressions** : toutes les mains gauches des danseurs sont levées, face à la main droite du Reflet
 - **Mouvement de caméra** : contre-plongée au ras du sol derrière la foule
 - **Éclairage** : mains turquoise lumineuses, liseré blanc du Reflet
 - **Effets visuels** : vignette, particules
-- **Sous-titres affichés** : C'EST · NOUS
+- **Sous-titres affichés** : C'EST · NOUS · COMME · DANS · UN · MIROIR
 - **Effets sonores et musique** : musique de danse tendue
 
-### s05p6 · 00:37.91 → 00:39.36 (1.5 s)
-
-- **Texte prononcé** : comme dans un miroir.
-- **Décor** : place disco, un grand miroir de lumière apparaît entre la foule et le Reflet
-- **Personnages** : foule d'un côté, Reflet de l'autre, les deux faces à face
-- **Actions et expressions** : le plan du miroir s'allume : mains levées d'un côté et de l'autre se répondent en symétrie
-- **Mouvement de caméra** : plan large d'angle en légère plongée, travelling d'ouverture
-- **Éclairage** : grand cadre de lumière blanche et turquoise, voile de reflet
-- **Effets visuels** : plan de symétrie lumineux, vignette, brume
-- **Sous-titres affichés** : COMME · DANS · UN · MIROIR
-- **Effets sonores et musique** : musique de danse tendue, tintement cristallin au moment où le miroir apparaît
-
-## Scène 6 — Le ciel  (00:39.42 → 00:49.31)
+## Scène 6 — Le ciel  (00:36.87 → 00:45.98)
 
 > Le ciel s'est fissuré. Derrière la vitre géante, une fille, assise par terre dans une salle de danse, en larmes, le pied blessé. Quand elle s'est arrêtée, nous nous sommes arrêtés.
 
-### s06p1 · 00:39.36 → 00:41.00 (1.6 s)
+### s06p1 · 00:36.81 → 00:38.25 (1.4 s)
 
 - **Texte prononcé** : Le ciel s'est fissuré.
 - **Décor** : ciel violet de la ville vu d'en bas, le Reflet au pied du ciel
@@ -422,7 +398,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LE · CIEL · S'EST · FISSURÉ
 - **Effets sonores et musique** : grondement grave puis craquement de verre, la musique commence à se déformer
 
-### s06p2 · 00:41.00 → 00:42.42 (1.4 s)
+### s06p2 · 00:38.25 → 00:39.55 (1.3 s)
 
 - **Texte prononcé** : Derrière la vitre géante,
 - **Décor** : bout de la rue, grande vitre fissurée dans le ciel : une salle de danse géante apparaît derrière
@@ -434,7 +410,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : DERRIÈRE · LA · VITRE · GÉANTE
 - **Effets sonores et musique** : musique de danse déformée comme à travers une vitre, éclats de verre
 
-### s06p3 · 00:42.42 → 00:43.80 (1.4 s)
+### s06p3 · 00:39.55 → 00:40.92 (1.4 s)
 
 - **Texte prononcé** : une fille, assise par terre
 - **Décor** : fond de la rue au-delà de l'estrade, vitre géante du ciel, craquelures lumineuses, salle de danse géante derrière (parquet, murs clairs)
@@ -446,7 +422,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : UNE · FILLE · ASSISE · PAR · TERRE
 - **Effets sonores et musique** : musique de danse déformée, premiers sanglots lointains
 
-### s06p4 · 00:43.80 → 00:44.90 (1.1 s)
+### s06p4 · 00:40.92 → 00:42.11 (1.2 s)
 
 - **Texte prononcé** : dans une salle de danse,
 - **Décor** : salle de danse de Maya : parquet clair, murs lavande, fenêtres sur la nuit, spot tiède, chaîne hi-fi
@@ -458,7 +434,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : DANS · UNE · SALLE · DE · DANSE
 - **Effets sonores et musique** : musique de danse déformée, sanglots lointains
 
-### s06p5 · 00:44.90 → 00:45.97 (1.1 s)
+### s06p5 · 00:42.11 → 00:43.07 (1.0 s)
 
 - **Texte prononcé** : en larmes, le pied
 - **Décor** : salle de danse, murs clairs flous derrière
@@ -470,7 +446,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : EN · LARMES · LE · PIED
 - **Effets sonores et musique** : musique de danse déformée, sanglots lointains
 
-### s06p6 · 00:45.97 → 00:46.71 (0.7 s)
+### s06p6 · 00:43.07 → 00:43.77 (0.7 s)
 
 - **Texte prononcé** : blessé.
 - **Décor** : parquet de la salle de danse
@@ -482,7 +458,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : BLESSÉ
 - **Effets sonores et musique** : musique de danse déformée, sanglots lointains
 
-### s06p7 · 00:46.71 → 00:47.81 (1.1 s)
+### s06p7 · 00:43.77 → 00:44.81 (1.0 s)
 
 - **Texte prononcé** : Quand elle s'est arrêtée,
 - **Décor** : salle de danse, chaîne hi-fi turquoise à gauche du cadre
@@ -494,7 +470,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : QUAND · ELLE · S'EST · ARRÊTÉE
 - **Effets sonores et musique** : la musique est coupée net : coup sourd, puis silence de la salle
 
-### s06p8 · 00:47.81 → 00:49.25 (1.4 s)
+### s06p8 · 00:44.81 → 00:45.92 (1.1 s)
 
 - **Texte prononcé** : nous nous sommes arrêtés.
 - **Décor** : place disco, tout le monde figé en pleine danse : confettis suspendus en l'air, projecteurs arrêtés
@@ -506,11 +482,11 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : NOUS · NOUS · SOMMES · ARRÊTÉS
 - **Effets sonores et musique** : silence de la salle, grincement de parquet, gel de la ville (souffle cristallin), souffle de Maya
 
-## Scène 7 — Le twist  (00:49.31 → 00:57.03)
+## Scène 7 — Le twist  (00:45.98 → 00:53.41)
 
 > Elle s'est relevée en souriant. La musique a repris, et la ville a rouvert les bras. Et toi, quand tu danses devant ton miroir, qui imite qui ?
 
-### s07p1 · 00:49.25 → 00:50.79 (1.5 s)
+### s07p1 · 00:45.92 → 00:47.25 (1.3 s)
 
 - **Texte prononcé** : Elle s'est relevée en souriant.
 - **Décor** : salle de danse de Maya, grand miroir derrière
@@ -522,7 +498,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ELLE · S'EST · RELEVÉE · EN · SOURIANT
 - **Effets sonores et musique** : silence, souffle d'effort, grincement du parquet, montée de la reprise
 
-### s07p2 · 00:50.79 → 00:51.90 (1.1 s)
+### s07p2 · 00:47.25 → 00:48.22 (1.0 s)
 
 - **Texte prononcé** : La musique a repris,
 - **Décor** : place disco, projecteurs et guirlandes qui se rallument
@@ -534,7 +510,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : LA · MUSIQUE · A · REPRIS
 - **Effets sonores et musique** : reprise joyeuse de la musique (basse, clap, hi-hat) sur un coup de grosse caisse
 
-### s07p3 · 00:51.90 → 00:53.58 (1.7 s)
+### s07p3 · 00:48.22 → 00:49.92 (1.7 s)
 
 - **Texte prononcé** : et la ville a rouvert les bras.
 - **Décor** : place disco, guirlandes allumées, ciel violet
@@ -546,7 +522,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ET · LA · VILLE · A · ROUVERT · LES · BRAS
 - **Effets sonores et musique** : musique de danse joyeuse, applaudissements
 
-### s07p4 · 00:53.58 → 00:55.03 (1.5 s)
+### s07p4 · 00:49.92 → 00:51.29 (1.4 s)
 
 - **Texte prononcé** : Et toi, quand tu danses devant ton
 - **Décor** : dernière image : grande vitre fissurée qui sépare la rue disco (damier) et la salle de danse (parquet)
@@ -558,7 +534,7 @@ Durée totale : 58.0 s · 45 plans · voix locale (Piper), minutage mot à mot.
 - **Sous-titres affichés** : ET · TOI · QUAND · TU · DANSES · DEVANT · TON
 - **Effets sonores et musique** : musique qui s'adoucit, carillon de cristal quand les mains se touchent
 
-### s07p5 · 00:55.03 → 00:58.03 (3.0 s)
+### s07p5 · 00:51.29 → 00:54.41 (3.1 s)
 
 - **Texte prononcé** : miroir, qui imite qui ?
 - **Décor** : dernière image : la vitre fissurée entre la ville et la salle
