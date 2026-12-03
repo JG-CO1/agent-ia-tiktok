@@ -1,6 +1,6 @@
 # Storyboard — TOUS LES BÉBÉS NAISSENT LE MÊME JOUR… ET LES VIEUX ONT DISPARU
 
-Durée totale : 54.9 s · 45 plans · voix locale (Piper), minutage mot à mot.
+Durée totale : 54.9 s · 45 plans · voix ElevenLabs, minutage mot à mot.
 
 ## Scène 1 — La règle  (00:00.00 → 00:06.87)
 

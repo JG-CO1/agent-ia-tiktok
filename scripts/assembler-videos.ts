@@ -37,7 +37,7 @@ if (!fs.existsSync(mp4)) throw new Error(`MP4 introuvable (rendre d'abord) : ${m
 
 execFileSync("npx", ["tsx", "scripts/histoire.ts", "storyboard2", id], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
 
-type Recit = { titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; description?: string; bio?: string[]; question?: string; hashtags: string[] } };
+type Recit = { tts?: string; titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; description?: string; bio?: string[]; question?: string; hashtags: string[] } };
 const recit = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")) as Recit;
 const min = JSON.parse(fs.readFileSync(path.join(src, "minutage.json"), "utf8")) as { duree: number; mots: Array<{ texte: string; debut: number; fin: number }> };
 if (recit.publication.hashtags.length !== 5) throw new Error("Il faut exactement 5 hashtags");
@@ -105,5 +105,5 @@ for (const u of utilises) {
   fs.mkdirSync(path.join(dir, "audio", "sfx", d), { recursive: true });
   fs.copyFileSync(path.resolve("video/public/sfx", d, `${n}.wav`), path.join(dir, "audio", "sfx", d, `${n}.wav`));
 }
-fs.writeFileSync(path.join(dir, "audio", "README.txt"), `Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).\nSons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.\nUtilisés : ${[...utilises].sort().join(", ")}\n`);
+fs.writeFileSync(path.join(dir, "audio", "README.txt"), `Voix : ${recit.tts === "piper" ? "Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0)" : "ElevenLabs (voix d'homme de config/chaine.json)"}.\nSons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.\nUtilisés : ${[...utilises].sort().join(", ")}\n`);
 console.log(`livrables -> ${dir} (${dureeFinale.toFixed(1)} s, ${nb} mots, ${utilises.size} sons)`);

@@ -238,7 +238,7 @@ function storyboardDetaille() {
   const mots = motsAffiches(minutage.mots);
   const tc = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(2).padStart(5, "0")}`;
   const fin = dureeBlocs(minutage);
-  const L: string[] = [`# Storyboard — ${spec.titre ?? id}`, "", `Durée totale : ${fin.toFixed(1)} s · ${plans.length} plans · voix locale (Piper), minutage mot à mot.`, ""];
+  const L: string[] = [`# Storyboard — ${spec.titre ?? id}`, "", `Durée totale : ${fin.toFixed(1)} s · ${plans.length} plans · ${spec.tts === "piper" ? "voix locale (Piper)" : "voix ElevenLabs"}, minutage mot à mot.`, ""];
   spec.scenes.forEach((sc, i) => {
     const b = minutage.scenes[i];
     L.push(`## Scène ${i + 1} — ${sc.titre ?? ""}  (${tc(b.debut)} → ${tc(b.fin)})`, "", `> ${sc.texte}`, "");

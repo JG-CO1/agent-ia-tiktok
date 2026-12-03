@@ -13,11 +13,11 @@
 ## Chiffres
 
 - Nombre de mots : **182**
-- Durée de la narration (voix réelle) : **54.5 s** · durée de la vidéo : **56.0 s** (débit 3.34 mots/s)
+- Durée de la narration (voix réelle) : **51.4 s** · durée de la vidéo : **52.9 s** (débit 3.54 mots/s)
 
 ## Accroche (3 premières secondes)
 
-« Dans cette ville, manger est interdit. La police contrôle »
+« Dans cette ville, manger est interdit. La police contrôle nos »
 
 ## Twist final
 

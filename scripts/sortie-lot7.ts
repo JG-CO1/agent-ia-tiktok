@@ -30,7 +30,7 @@ const arg = process.argv[2];
 const out0 = path.resolve("output");
 
 if (arg === "rapport") {
-  const L: string[] = ["# Rapport de production — lot 7 « Dans cette ville… »", "", "Trois vidéos verticales 1080×1920, fabriquées 100 % en local (Remotion + Three.js, voix Piper hors ligne, sons synthétisés), sans générateur externe.", "", "## Fichiers réellement générés", ""];
+  const L: string[] = ["# Rapport de production — lot 7 « Dans cette ville… »", "", "Trois vidéos verticales 1080×1920 : images 3D fabriquées en local (Remotion + Three.js), sons synthétisés localement, voix d'homme ElevenLabs « Hugo » (celle des lots 4 et 5) ; aucun générateur d'image ni de vidéo externe.", "", "## Fichiers réellement générés", ""];
   const resume: string[] = ["| Vidéo | Durée | Mots | Format | Poids |", "|---|---|---|---|---|"];
   const blocs: string[] = [];
   for (const [id, c] of Object.entries(CIBLES)) {
@@ -94,7 +94,7 @@ fs.writeFileSync(
     "",
     `- **Hashtags (exactement 5)** : ${pub.hashtags.join(" ")}`,
     `- **Format** : ${s.larg}×${s.haut} (9:16), ${s.fps} i/s, ${s.vcodec} + ${s.acodec} ${s.sr} Hz ${s.canaux === 2 ? "stéréo" : s.canaux + " canal"}, durée ${s.duree.toFixed(2)} s, ${(s.taille / 1e6).toFixed(1)} Mo`,
-    "- **Fabrication** : 100 % locale (Remotion + Three.js, voix Piper hors ligne, musique et bruitages synthétisés). Contenu généré par IA (voix de synthèse, images 3D).",
+    "- **Fabrication** : images 3D, musique et bruitages fabriqués en local (Remotion + Three.js, sons synthétisés) ; voix d'homme de synthèse ElevenLabs (« Hugo », voice_id de config/chaine.json). Contenu généré par IA (voix de synthèse, images 3D).",
     "",
   ].join("\n"),
 );

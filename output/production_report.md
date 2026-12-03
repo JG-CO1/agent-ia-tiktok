@@ -1,33 +1,36 @@
 # Rapport de production — lot 7 « Dans cette ville… »
 
-Trois vidéos verticales 1080×1920, fabriquées 100 % en local (Remotion + Three.js, voix Piper hors ligne, sons synthétisés), sans générateur externe.
+Trois vidéos verticales 1080×1920 : images 3D fabriquées en local (Remotion + Three.js), sons synthétisés localement, voix d'homme ElevenLabs « Hugo » (celle des lots 4 et 5) ; aucun générateur d'image ni de vidéo externe.
 
 ## Fichiers réellement générés
 
 - `output/video_01_danse/metadata.md` (1 Ko)
+- `output/video_01_danse/miniature.jpg` (885 Ko)
 - `output/video_01_danse/publication.txt` (0 Ko)
 - `output/video_01_danse/script.md` (3 Ko)
-- `output/video_01_danse/storyboard.md` (34 Ko)
-- `output/video_01_danse/video.mp4` (71805 Ko)
+- `output/video_01_danse/storyboard.md` (32 Ko)
+- `output/video_01_danse/video.mp4` (66693 Ko)
 - `output/video_02_naissances/metadata.md` (1 Ko)
+- `output/video_02_naissances/miniature.jpg` (909 Ko)
 - `output/video_02_naissances/publication.txt` (0 Ko)
 - `output/video_02_naissances/script.md` (3 Ko)
-- `output/video_02_naissances/storyboard.md` (33 Ko)
-- `output/video_02_naissances/video.mp4` (40346 Ko)
+- `output/video_02_naissances/storyboard.md` (32 Ko)
+- `output/video_02_naissances/video.mp4` (38987 Ko)
 - `output/video_03_nourriture/metadata.md` (1 Ko)
+- `output/video_03_nourriture/miniature.jpg` (811 Ko)
 - `output/video_03_nourriture/publication.txt` (0 Ko)
 - `output/video_03_nourriture/script.md` (3 Ko)
-- `output/video_03_nourriture/storyboard.md` (32 Ko)
-- `output/video_03_nourriture/video.mp4` (27715 Ko)
+- `output/video_03_nourriture/storyboard.md` (30 Ko)
+- `output/video_03_nourriture/video.mp4` (25558 Ko)
 - `output/production_report.md` (ce fichier)
 
 ## Durées, mots, format
 
 | Vidéo | Durée | Mots | Format | Poids |
 |---|---|---|---|---|
-| `video_01_danse` — La ville où personne ne peut arrêter de danser | 58.0 s | 179 | 1080×1920, 30 i/s, h264 + aac | 73.5 Mo |
-| `video_02_naissances` — La ville où tous les bébés naissent le même jour | 57.5 s | 180 | 1080×1920, 30 i/s, h264 + aac | 41.3 Mo |
-| `video_03_nourriture` — La ville où manger est interdit | 56.0 s | 182 | 1080×1920, 30 i/s, h264 + aac | 28.4 Mo |
+| `video_01_danse` — La ville où personne ne peut arrêter de danser | 54.4 s | 179 | 1080×1920, 30 i/s, h264 + aac | 68.3 Mo |
+| `video_02_naissances` — La ville où tous les bébés naissent le même jour | 54.9 s | 180 | 1080×1920, 30 i/s, h264 + aac | 39.9 Mo |
+| `video_03_nourriture` — La ville où manger est interdit | 52.9 s | 182 | 1080×1920, 30 i/s, h264 + aac | 26.2 Mo |
 
 ## Titres, descriptions, hashtags
 
@@ -54,9 +57,13 @@ Trois vidéos verticales 1080×1920, fabriquées 100 % en local (Remotion + Thre
 
 ## Problèmes rencontrés et corrections
 
-- **Durée des voix** : les premiers essais Piper dépassaient 60 s (64,7 / 65,3 / 63,2 s). Corrigé en réglant le débit de la voix locale (`length_scale` 0,9, pauses plus courtes), en accélérant légèrement la piste (atempo 1,08) et en resserrant les textes : 58,0 / 57,4 / 56,0 s, toutes sous 60 s.
-- **Rendu** : un rendu à la fois (concurrence 1, verrou `flock`), car deux rendus Remotion en parallèle corrompent des images. Aucune image noire ni figée, aucune image corrompue dans les trois exports finaux (les 3 images « suspectes » du détecteur ont été vérifiées visuellement : fausses alertes).
-- **Fichier lourd** : `video_01_danse/video.mp4` pèse 70 Mo (décor disco très détaillé). Il reste dans les limites de TikTok et YouTube Shorts, mais GitHub avertit au-delà de 50 Mo.
-- **Défauts visuels mineurs connus** (non bloquants, listés par les agents de production) : mains en cubes (pomme, gélule), ville « figée » de la danse peu différente d'une ville qui danse (le gel passe par la teinte, les confettis suspendus et le silence), gros plans de visages de bébés peu expressifs, cheville bandée très abstraite.
-- **Sons** : tous synthétisés localement (aucune banque externe) ; niveaux contrôlés à la mesure (pic ≤ −1,9 dBFS, ≈ −16 LUFS) mais non écoutés par une oreille humaine : à valider à l'écoute avant publication.
+- **Voix** : les premières versions utilisaient la voix locale Piper « siwis » (voix de femme). Sur demande de Gabriel, les trois vidéos ont été refaites avec la voix d'homme ElevenLabs des lots 4 et 5 (voice_id de `config/chaine.json`, listée « Ecto - Hugo »), sans jamais basculer sur une voix féminine ; la clé et les crédits ont suffi. Le minutage, les rendus, les sous-titres et les contrôles ont été refaits.
+- **Synchronisation** : l'alignement ElevenLabs retardait les mots de 0,12 à 0,2 s par rapport à l'audio (mesuré sur le signal). Ajout d'un recalage `decalage_mots` = −0,13 s dans les récits : les sous-titres, les plans et les sons ancrés sur les mots suivent la voix de plus près (médiane résiduelle −0,12 à −0,16 s, comparable aux lots 4 et 5).
+- **Durées** : avec la voix ElevenLabs (débit 1,06 × accélération 1,08), les vidéos durent 54,4 / 54,9 / 52,9 s, sous les 60 s.
+- **Faim-mémoire** : le nouveau minutage plus rapide faisait arriver des étapes de personnages avant la fin de leur marche (erreur « étape non croissante ») ; le moteur de parcours coupe désormais la marche à l'instant de l'étape suivante, position interpolée.
+- **Rendu** : un rendu à la fois (concurrence 1, verrou `flock`), car deux rendus Remotion en parallèle corrompent des images. Aucune image noire (hors fondu final), figée ou corrompue dans les trois exports finaux.
+- **Fichier lourd** : `video_01_danse/video.mp4` pèse environ 69 Mo (décor disco très détaillé). Il reste dans les limites de TikTok et YouTube Shorts, mais GitHub avertit au-delà de 50 Mo.
+- **Défauts visuels mineurs connus** (non bloquants) : mains en cubes (pomme, gélule), ville « figée » de la danse peu différente d'une ville qui danse (le gel passe par la teinte, les confettis suspendus et le silence), gros plans de visages de bébés peu expressifs, cheville bandée très abstraite.
+- **Sons** : tous synthétisés localement ; niveaux contrôlés à la mesure (pic ≤ −1,1 dBFS, ≈ −16,5 LUFS) mais non écoutés par une oreille humaine : à valider à l'écoute avant publication.
+- **Miniatures** : inchangées (fabriquées à part) ; le script de sortie conserve désormais `miniature.jpg`.
 - **Publication** : rien n'a été publié. Le jeton YouTube enregistré correspond à une autre chaîne et TikTok refuse le jeton actuel (scope non autorisé) ; il faut reconnecter les comptes avant toute publication.

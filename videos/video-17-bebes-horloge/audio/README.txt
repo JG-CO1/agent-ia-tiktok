@@ -1,3 +1,3 @@
-Voix : Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0).
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
 Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
 Utilisés : bebeshorloge/arret-horloge, bebeshorloge/bascule, bebeshorloge/boite-musique, bebeshorloge/boite-musique-juste, bebeshorloge/carillon-defait, bebeshorloge/chuchotement, bebeshorloge/cloche, bebeshorloge/etincelles, bebeshorloge/oiseaux, bebeshorloge/pas-carrelage, bebeshorloge/rembobine, bebeshorloge/souffle-bebe, bebeshorloge/tic, bebeshorloge/tictac-desync, bebeshorloge/tictac-envers, bebeshorloge/tintement-verre, bebeshorloge/vagissement, bebeshorloge/vapeur, bebeshorloge/veilleuse, blocs/tic, conte/drone-a, conte/drone-b, conte/drone-c, conte/halo

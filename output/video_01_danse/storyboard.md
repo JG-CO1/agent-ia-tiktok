@@ -1,6 +1,6 @@
 # Storyboard — PERSONNE NE PEUT ARRÊTER DE DANSER… ET QUELQUE CHOSE NOUS COPIE
 
-Durée totale : 54.4 s · 43 plans · voix locale (Piper), minutage mot à mot.
+Durée totale : 54.4 s · 43 plans · voix ElevenLabs, minutage mot à mot.
 
 ## Scène 1 — La règle  (00:00.00 → 00:06.80)
 

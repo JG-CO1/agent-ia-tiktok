@@ -10,5 +10,5 @@ Et toi, si manger te faisait oublier ceux que tu aimes, mangerais-tu quand même
 ```
 
 - **Hashtags (exactement 5)** : #InThisTown #Interdit #TwistFinal #Emotion #Storytime
-- **Format** : 1080×1920 (9:16), 30 i/s, h264 + aac 48000 Hz stéréo, durée 56.00 s, 28.4 Mo
-- **Fabrication** : 100 % locale (Remotion + Three.js, voix Piper hors ligne, musique et bruitages synthétisés). Contenu généré par IA (voix de synthèse, images 3D).
+- **Format** : 1080×1920 (9:16), 30 i/s, h264 + aac 48000 Hz stéréo, durée 52.88 s, 26.2 Mo
+- **Fabrication** : images 3D, musique et bruitages fabriqués en local (Remotion + Three.js, sons synthétisés) ; voix d'homme de synthèse ElevenLabs (« Hugo », voice_id de config/chaine.json). Contenu généré par IA (voix de synthèse, images 3D).
