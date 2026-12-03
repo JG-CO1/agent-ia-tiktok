@@ -177,7 +177,7 @@ def nettoyer_nina(col, masque):
     # morceau rouge parasite sur le bord droit (autre main/pomme hors cadre) : repeint en cheveux
     a = arr(col)
     X = np.arange(W)[None, :] * np.ones((H, 1))
-    rp = (a[..., 0] > 120) & (a[..., 1] < 90) & (a[..., 2] < 90) & (X > 930)
+    rp = (a[..., 0] > 150) & (a[..., 1] < 60) & (a[..., 2] < 60) & (X > 960)
     rp = arr(Image.fromarray((rp * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) / 255
     a = a * (1 - rp[..., None]) + np.array([87, 56, 36], np.float32) * rp[..., None]
     col = img(a)
@@ -453,8 +453,8 @@ def pomme_croquee(im, pomme_masque_canvas, cx, cy, rayon):
 
 # ====================================================================== assemblage
 # Nina (rendu brut) : le centre de la tête est en (≈ 695, 800) du rendu, la pomme en (286, 880)
-S_N = 1.07
-NINA_CIBLE = (712, 1180)   # centre de la tête dans la miniature
+S_N = 1.05
+NINA_CIBLE = (702, 1180)   # centre de la tête dans la miniature
 NINA_ANCRE = (695, 800)
 POMME_RENDU = (286, 880, 168)  # centre x, y et rayon (px du rendu)
 BULLE = (744, 612, 250)        # cx, cy, r
@@ -520,6 +520,7 @@ def construire():
     pcx = POMME_RENDU[0] * S_N + (NINA_CIBLE[0] - NINA_ANCRE[0] * S_N)
     pcy = POMME_RENDU[1] * S_N + (NINA_CIBLE[1] - NINA_ANCRE[1] * S_N)
     pr = POMME_RENDU[2] * S_N
+    pomme_m = ImageChops.multiply(pomme_m, disque(pcx, pcy, pr * 1.5))  # uniquement autour de la pomme
     # la pomme « claque » : rouge vif, non assombrie par l'éclairage
     pk = arr(pomme_m.filter(ImageFilter.GaussianBlur(1.5)))[..., None] / 255
     pa2 = arr(nc)
@@ -550,6 +551,8 @@ def finitions(im, pomme):
     im = etincelles(im, pcx + 40, pcy - 60, 18, 3, 60, 200, couleur=(255, 70, 60), cone=(-165, -95), taille=(2, 5))
     im = etincelles(im, BULLE[0] + 60, BULLE[1] - 80, 70, 5, 120, 420, couleur=(255, 220, 110), cone=(-170, 10), taille=(1.5, 5.5))
     im = L.particules(im, n=90, couleur=(120, 245, 240), graine=2, zone=(0, 0, W, int(H * 0.85)), taille=(1.5, 4.0), alpha=(60, 170))
+    bas = np.clip(1 - 0.42 * np.clip((np.arange(H, dtype=np.float32) - 1480) / 440, 0, 1), 0, 1)[:, None, None]
+    im = img(arr(im) * bas)
     im = L.vignette(im, 0.5, 0.6, 0.48)
     im = L.etalonner(im, contraste=1.08, saturation=1.12)
     im = L.bruit_film(im, 4.0)
