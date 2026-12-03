@@ -39,6 +39,7 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 
 - Business (03/12) : le contrôle du sens refuse « le coût reste à ta charge » et « un humain valide » quand le README ne les dit pas ; reprendre une phrase exacte du README (ex. « Declare intent. Agents work. You verify the output. »). Une citation coupée par un lien Markdown/HTML n'est pas « trouvée » : citer l'extrait après le lien.
 - Boucles shell (`for …`) refusées en mode automatique : lancer chaque `npm run fm -- …` séparément. Le sous-agent `verificateur` n'a pas Bash dans ce mode : l'agent de production enregistre les verdicts (`fm verdict`).
+- Production du 06/12 : la date du changelog (3 déc.) peut différer de la date npm (2 déc., UTC) ; citer la date du changelog, vérifier la version avec `api:npm`. `comparaison` attend des objets `{nom, points[]}` et l'`accroche` est limitée à 140 caractères. Un seul rendu à la fois : lancer les rendus en série.
 
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).

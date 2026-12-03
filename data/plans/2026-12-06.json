@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "claude-mem : une mémoire qui traverse les sessions de Claude Code",
+      "angle": "Le plugin capture ce que fait l'agent, le compresse et réinjecte le contexte utile à la session suivante. Ne pas dire « nouveau » (dépôt de 2025). Limite honnête à tirer du README.",
+      "sources": ["https://github.com/thedotmack/claude-mem"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "Plus de 121 000 étoiles, Apache-2.0, poussé le 02/12 ; absent de l'historique. À espacer de planning-with-files (01/12)."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : relire les fichiers CLAUDE.md et SKILL.md d'une petite équipe avec ratchet",
+      "angle": "ratchet lint détecte frontmatter cassé, chemins périmés, liens morts ; idée à tester, sans revenu promis ; un humain décide des règles.",
+      "sources": ["https://github.com/itsthecsguy/ratchet"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 4.5, "utilite": 3.5, "viralite": 3, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "MIT, créé le 28/11, poussé le 02/12 ; jamais traité. Angle service prudent."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.335 : claude mcp add --web",
+      "angle": "Ajouter un serveur MCP distant comme connecteur claude.ai depuis le terminal, sur les offres payantes. Source : changelog officiel, version du 02/12.",
+      "sources": ["https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 5, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude Code + changement concret ; version 2.1.335 du 02/12 (4 jours à la sortie)."
+    }
+  ],
+  "reserve": [
+    { "format": "decouverte", "titre_de_travail": "screenbench : design systems multi-écrans en MCP", "sources": ["https://github.com/xintu1314/screenbench"], "pourquoi": "Thème design déjà très présent (unslop, impeccable, open-design)." },
+    { "format": "actu", "titre_de_travail": "Claude Managed Agents en bêta sur Amazon Bedrock", "sources": ["https://platform.claude.com/docs/en/release-notes/overview"], "pourquoi": "Release note du 01/12." }
+  ]
+}

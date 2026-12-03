@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-03T16:35:43.808Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/itsthecsguy/ratchet",
+      "http": 200,
+      "url_finale": "https://github.com/itsthecsguy/ratchet",
+      "via": "raw:README (main)",
+      "octets": 14473,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/itsthecsguy/ratchet/main/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/itsthecsguy/ratchet/main/README.md",
+      "via": "http",
+      "octets": 14343,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 377,
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "itsthecsguy/ratchet",
+      "faits": {
+        "etoiles": 377,
+        "licence": "MIT",
+        "pousse_le": "2026-12-02T23:56:32Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

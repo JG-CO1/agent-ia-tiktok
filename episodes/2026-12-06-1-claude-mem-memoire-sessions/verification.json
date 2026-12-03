@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-03T16:34:51.022Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "http": 200,
+      "url_finale": "https://github.com/thedotmack/claude-mem",
+      "via": "raw:README (main)",
+      "octets": 26099,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/thedotmack/claude-mem/main/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/thedotmack/claude-mem/main/README.md",
+      "via": "http",
+      "octets": 25831,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 121534,
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a8",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a9",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "thedotmack/claude-mem",
+      "faits": {
+        "etoiles": 121534,
+        "licence": "Apache-2.0",
+        "pousse_le": "2026-12-02T18:02:11Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

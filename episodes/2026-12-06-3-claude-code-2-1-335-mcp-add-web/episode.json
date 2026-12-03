@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "id": "2026-12-06-3-claude-code-2-1-335-mcp-add-web",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-06T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.335 : claude mcp add --web ajoute un serveur MCP distant comme connecteur claude.ai depuis le terminal",
+  "angle": "Entrée du changelog officiel de la version 2.1.335 : la commande claude mcp add --web, sur les offres payantes, et la complétion par Tab des arguments de /model. Aucun texte lié au jour de production.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux brancher un serveur MCP à Claude sans galérer, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "titre": "Changelog officiel de Claude Code",
+      "type": "officielle",
+      "date_publication": "2026-12-03",
+      "consultee_le": "2026-12-03T16:45:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "titre": "Paquet npm @anthropic-ai/claude-code",
+      "type": "documentation",
+      "consultee_le": "2026-12-03T16:45:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "La version 2.1.335 de Claude Code ajoute claude mcp add --web, pour ajouter un serveur MCP distant comme connecteur claude.ai depuis le terminal, sur les offres payantes",
+      "source": "s1",
+      "citation": "Added `claude mcp add --web` to add a remote MCP server as a claude.ai connector from your terminal, on paid plans",
+      "statut": "verifiee",
+      "note": "Entrée 2.1.335 exacte du changelog officiel"
+    },
+    {
+      "id": "a2",
+      "texte": "La version 2.1.335 ajoute la complétion par Tab pour les arguments de /model, /effort et /mcp",
+      "source": "s1",
+      "citation": "Added Tab completion for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color` arguments",
+      "statut": "verifiee",
+      "note": "Entrée exacte ; la vidéo cite 3 des 6 commandes"
+    },
+    {
+      "id": "a3",
+      "texte": "La version 2.1.335 est publiée sur npm début décembre 2026",
+      "source": "s2",
+      "citation": "api:npm:@anthropic-ai/claude-code@2.1.335:publie=2026-12-02",
+      "statut": "verifiee",
+      "note": "npm : publié 2026-12-02T21:54Z"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux brancher un serveur MCP à Claude sans galérer, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Claude Code 2.1.335"
+    },
+    {
+      "id": "nouveaute",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code *2.1.335* ajoute une commande : claude mcp add --web.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "titre": "Nouvelle option",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "claude mcp add --web",
+          "sur_mot": "commande"
+        }
+      ]
+    },
+    {
+      "id": "effet",
+      "voix": "Elle ajoute un serveur MCP distant comme *connecteur* claude.ai, directement depuis ton terminal.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Ce que ça fait",
+      "etapes": [
+        {
+          "titre": "Un serveur MCP distant",
+          "detail": "Tu l'ajoutes depuis le terminal",
+          "icone": "Plug",
+          "sur_mot": "distant"
+        },
+        {
+          "titre": "Un connecteur claude.ai",
+          "detail": "Il apparaît côté claude.ai",
+          "icone": "Sparkles",
+          "sur_mot": "connecteur"
+        }
+      ]
+    },
+    {
+      "id": "offre",
+      "voix": "Mais attention : c'est réservé aux offres *payantes*. Pas d'abonnement payant, pas de magie, frérot !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "À savoir",
+      "items": [
+        {
+          "texte": "Option --web : offres payantes",
+          "icone": "Euro",
+          "etat": "non",
+          "sur_mot": "payantes"
+        },
+        {
+          "texte": "Ajout depuis le terminal",
+          "icone": "Terminal",
+          "etat": "ok",
+          "sur_mot": "magie"
+        }
+      ]
+    },
+    {
+      "id": "tab",
+      "voix": "Voilà, respire. Autre ajout : la touche *Tab* complète les arguments de slash model, slash effort et slash mcp.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Complétion par Tab",
+      "items": [
+        {
+          "texte": "/model",
+          "icone": "Brain",
+          "etat": "ok",
+          "sur_mot": "model"
+        },
+        {
+          "texte": "/effort",
+          "icone": "Zap",
+          "etat": "ok",
+          "sur_mot": "effort"
+        },
+        {
+          "texte": "/mcp",
+          "icone": "Plug",
+          "etat": "ok",
+          "sur_mot": "mcp"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu branches quel serveur MCP en premier ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code 2.1.335 : claude mcp add --web",
+    "description_youtube": "D'après le changelog officiel de Claude Code, la version 2.1.335 ajoute claude mcp add --web pour ajouter un serveur MCP distant comme connecteur claude.ai depuis le terminal, sur les offres payantes. Elle ajoute aussi la complétion par Tab des arguments de /model, /effort et /mcp. Source : le changelog officiel de Claude Code.",
+    "description_tiktok": "Claude Code 2.1.335 ajoute claude mcp add --web : un serveur MCP distant devient un connecteur claude.ai depuis ton terminal, sur les offres payantes. Tu branches quel serveur MCP en premier ?",
+    "hashtags": [
+      "#claudecode",
+      "#mcp",
+      "#anthropic"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "MCP",
+      "claude mcp add",
+      "connecteur claude.ai",
+      "changelog"
+    ],
+    "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-03T16:36:40.254Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-03T16:36:43.092Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Entrée 2.1.335 exacte du changelog officiel"
+    },
+    {
+      "date": "2026-12-03T16:36:43.827Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Entrée exacte ; la vidéo cite 3 des 6 commandes"
+    },
+    {
+      "date": "2026-12-03T16:36:44.693Z",
+      "etape": "verificateur",
+      "message": "a3 OK : npm : publié 2026-12-02T21:54Z"
+    },
+    {
+      "date": "2026-12-03T16:37:04.233Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 34.1 s"
+    },
+    {
+      "date": "2026-12-03T17:01:08.177Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (35.0 s) en 469 s"
+    },
+    {
+      "date": "2026-12-03T17:01:24.267Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

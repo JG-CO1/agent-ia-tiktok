@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "id": "2026-12-06-1-claude-mem-memoire-sessions",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-06T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "claude-mem : un plugin Claude Code qui garde en mémoire ce que fait l'agent et le réinjecte à la session suivante",
+  "angle": "Le plugin note ce que fait l'agent, écrit un résumé en fin de session et démarre la suivante avec un court index. Installation en deux commandes /plugin. Mémoire locale, balises private pour exclure un contenu. Pas présenté comme une nouveauté.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que Claude Code se souvienne de ta dernière session, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "mysterieuse",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "titre": "GitHub — thedotmack/claude-mem",
+      "type": "github",
+      "consultee_le": "2026-12-03T16:40:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/thedotmack/claude-mem/main/README.md",
+      "titre": "README de claude-mem",
+      "type": "github",
+      "consultee_le": "2026-12-03T16:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 120 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:thedotmack/claude-mem:etoiles>=120000",
+      "statut": "verifiee",
+      "note": "API 121534 étoiles, >120000"
+    },
+    {
+      "id": "a2",
+      "texte": "Des hooks de l'agent donnent chaque appel d'outil à un petit worker local",
+      "source": "s2",
+      "citation": "Hooks in your agent hand each tool call (what it reads, edits and runs) to a small local worker.",
+      "statut": "verifiee",
+      "note": "Citation README How It Works exacte"
+    },
+    {
+      "id": "a3",
+      "texte": "Un second agent transforme cette activité en courtes observations et écrit un résumé à la fin de la session",
+      "source": "s2",
+      "citation": "A second agent turns that activity into short observations, and writes a summary when the session ends.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens identique"
+    },
+    {
+      "id": "a4",
+      "texte": "La session suivante démarre avec un court index de ce qui compte et ne va chercher les détails que si besoin",
+      "source": "s2",
+      "citation": "The next session starts with a short index of what matters, and pulls in the details only when it needs them.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens identique"
+    },
+    {
+      "id": "a5",
+      "texte": "Ce qui est entouré de balises private n'est jamais stocké",
+      "source": "s2",
+      "citation": "Wrap anything in `<private>` tags and it never gets stored.",
+      "statut": "verifiee",
+      "note": "Citation exacte (What You Get)"
+    },
+    {
+      "id": "a6",
+      "texte": "La mémoire vit sur ta machine, dans ~/.claude-mem",
+      "source": "s2",
+      "citation": "Your memory lives in `~/.claude-mem` on your machine.",
+      "statut": "verifiee",
+      "note": "Citation exacte"
+    },
+    {
+      "id": "a7",
+      "texte": "Le plugin s'ajoute avec /plugin marketplace add thedotmack/claude-mem",
+      "source": "s2",
+      "citation": "/plugin marketplace add thedotmack/claude-mem",
+      "statut": "verifiee",
+      "note": "Commande exacte du Quick Start"
+    },
+    {
+      "id": "a8",
+      "texte": "Puis il s'installe avec /plugin install claude-mem",
+      "source": "s2",
+      "citation": "/plugin install claude-mem",
+      "statut": "verifiee",
+      "note": "Commande exacte du Quick Start"
+    },
+    {
+      "id": "a9",
+      "texte": "Installer le paquet npm global seul n'enregistre pas les hooks du plugin",
+      "source": "s2",
+      "citation": "it does not register the plugin hooks or set up the worker service.",
+      "statut": "verifiee",
+      "note": "npm install -g = SDK seul ; ne branche pas les hooks (README)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que Claude Code se souvienne de ta dernière session, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Mémoire pour Claude Code"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ça s'appelle *claude-mem* : plus de 120 000 étoiles sur GitHub.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "thedotmack/claude-mem",
+      "description": "Persistent Context Across Sessions for Every Agent",
+      "etoiles": 121534,
+      "langage": "TypeScript",
+      "licence": "Apache-2.0",
+      "points": [
+        "Mémoire entre sessions",
+        "Plugin Claude Code"
+      ]
+    },
+    {
+      "id": "comment",
+      "voix": "En gros, des *hooks* donnent chaque action de l'agent à un petit worker local. Un second agent en fait des notes.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Comment ça marche",
+      "etapes": [
+        {
+          "titre": "Des hooks",
+          "detail": "Chaque appel d'outil part vers un worker local",
+          "icone": "Plug",
+          "sur_mot": "hooks"
+        },
+        {
+          "titre": "Un second agent",
+          "detail": "Il écrit des observations et un résumé",
+          "icone": "Bot",
+          "sur_mot": "notes"
+        }
+      ]
+    },
+    {
+      "id": "suite",
+      "voix": "À la session suivante, tu démarres avec un court *index* de ce qui compte. Les détails arrivent seulement si l'agent en a besoin.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "comparaison",
+      "titre": "D'une session à l'autre",
+      "gauche": {
+        "nom": "Session 1",
+        "points": [
+          "Observations",
+          "Résumé final"
+        ]
+      },
+      "droite": {
+        "nom": "Session 2",
+        "points": [
+          "Court index",
+          "Détails à la demande"
+        ]
+      }
+    },
+    {
+      "id": "prive",
+      "voix": "Et ne me balance pas tes mots de passe, imbécile ! Entoure-les de balises *private* : ils ne sont jamais stockés.",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Mémoire locale",
+      "items": [
+        {
+          "texte": "Balises private : jamais stocké",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "private"
+        },
+        {
+          "texte": "Mémoire dans ~/.claude-mem, sur ta machine",
+          "icone": "FolderGit2",
+          "etat": "ok",
+          "sur_mot": "stockés"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Deux commandes dans Claude Code, et c'est *branché*. Un simple npm global ne suffit pas.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Installer le plugin",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin marketplace add thedotmack/claude-mem",
+          "sur_mot": "Deux"
+        },
+        {
+          "type": "cmd",
+          "texte": "/plugin install claude-mem",
+          "sur_mot": "branché"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : qu'est-ce que ton agent oublie le plus souvent ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "claude-mem : une mémoire entre tes sessions Claude Code",
+    "description_youtube": "claude-mem est un plugin open source (Apache-2.0) qui, d'après son README, note ce que fait l'agent, écrit un résumé en fin de session et démarre la suivante avec un court index. Installation dans Claude Code : /plugin marketplace add thedotmack/claude-mem puis /plugin install claude-mem. Le README précise que la mémoire vit dans ~/.claude-mem sur ta machine et que ce qui est entouré de balises private n'est jamais stocké. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "claude-mem garde en mémoire ce que fait Claude Code et démarre ta prochaine session avec un court index. Deux commandes /plugin pour l'installer. Qu'est-ce que ton agent oublie le plus souvent ?",
+    "hashtags": [
+      "#claudemem",
+      "#claudecode",
+      "#memoire"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "claude-mem",
+      "mémoire agent",
+      "plugin",
+      "agent ia"
+    ],
+    "commentaire_epingle": "Qu'est-ce que ton agent oublie le plus souvent d'une session à l'autre ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-03T16:34:53.365Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-03T16:34:57.081Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API 121534 étoiles, >120000"
+    },
+    {
+      "date": "2026-12-03T16:34:57.553Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation README How It Works exacte"
+    },
+    {
+      "date": "2026-12-03T16:34:58.048Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte, sens identique"
+    },
+    {
+      "date": "2026-12-03T16:34:58.481Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Citation exacte, sens identique"
+    },
+    {
+      "date": "2026-12-03T16:34:58.918Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte (What You Get)"
+    },
+    {
+      "date": "2026-12-03T16:34:59.346Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Citation exacte"
+    },
+    {
+      "date": "2026-12-03T16:34:59.784Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Commande exacte du Quick Start"
+    },
+    {
+      "date": "2026-12-03T16:35:00.242Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Commande exacte du Quick Start"
+    },
+    {
+      "date": "2026-12-03T16:35:00.684Z",
+      "etape": "verificateur",
+      "message": "a9 OK : npm install -g = SDK seul ; ne branche pas les hooks (README)"
+    },
+    {
+      "date": "2026-12-03T16:35:21.902Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 38.0 s"
+    },
+    {
+      "date": "2026-12-03T16:44:26.244Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (38.9 s) en 522 s"
+    },
+    {
+      "date": "2026-12-03T16:44:56.373Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
