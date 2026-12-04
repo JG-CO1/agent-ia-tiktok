@@ -302,3 +302,6 @@
 {"date":"2026-12-04T14:02:06.033Z","niveau":"erreur","etape":"youtube","message":"YouTube : limite d'envois de la chaîne atteinte sur 24 h (uploadLimitExceeded). La vidéo est sauvegardée dans la Release : relancer l'envoi en revue (Production avec la date de l'épisode) quand les envois de la veille ont plus de 24 h. Pour l'éviter : étaler les envois (refus constaté au 11e envoi en 24 h)."}
 {"date":"2026-12-04T14:02:11.207Z","niveau":"erreur","etape":"youtube","message":"YouTube : limite d'envois de la chaîne atteinte sur 24 h (uploadLimitExceeded). La vidéo est sauvegardée dans la Release : relancer l'envoi en revue (Production avec la date de l'épisode) quand les envois de la veille ont plus de 24 h. Pour l'éviter : étaler les envois (refus constaté au 11e envoi en 24 h)."}
 {"date":"2026-12-04T14:02:11.786Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-04T14:52:33.697Z","niveau":"ok","etape":"stats","message":"52 épisode(s) suivis"}
+{"date":"2026-12-04T14:52:34.046Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-04.md (44 vidéo(s))"}
+{"date":"2026-12-04T14:52:34.365Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}

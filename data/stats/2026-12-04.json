@@ -1,7 +1,7 @@
 {
   "2026-11-18-1-poki-agent-iphone": {
     "id": "2026-11-18-1-poki-agent-iphone",
-    "maj": "2026-12-04T13:27:58.040Z",
+    "maj": "2026-12-04T14:51:41.918Z",
     "youtube": {
       "id": "u52oosig444",
       "vues": 269,
@@ -38,7 +38,7 @@
   },
   "2026-11-18-2-audits-seo-skill-marketing": {
     "id": "2026-11-18-2-audits-seo-skill-marketing",
-    "maj": "2026-12-04T13:27:59.936Z",
+    "maj": "2026-12-04T14:51:44.432Z",
     "youtube": {
       "id": "l89l5gMotsM",
       "vues": 155,
@@ -75,7 +75,7 @@
   },
   "2026-11-18-3-filigrane-texte-claude": {
     "id": "2026-11-18-3-filigrane-texte-claude",
-    "maj": "2026-12-04T13:28:00.989Z",
+    "maj": "2026-12-04T14:51:45.447Z",
     "youtube": {
       "id": "JUS5C5PbgAM",
       "vues": 250,
@@ -112,7 +112,7 @@
   },
   "2026-11-19-1-claude-code-mcp-add-json-status": {
     "id": "2026-11-19-1-claude-code-mcp-add-json-status",
-    "maj": "2026-12-04T13:28:02.001Z",
+    "maj": "2026-12-04T14:51:46.463Z",
     "youtube": {
       "id": "cwDF0mJRWEg",
       "vues": 166,
@@ -149,7 +149,7 @@
   },
   "2026-11-19-2-linked-billing-api": {
     "id": "2026-11-19-2-linked-billing-api",
-    "maj": "2026-12-04T13:28:02.847Z",
+    "maj": "2026-12-04T14:51:47.387Z",
     "youtube": {
       "id": "WzaVRBeJiLs",
       "vues": 126,
@@ -186,24 +186,23 @@
   },
   "2026-11-19-3-claude-fable-5-2": {
     "id": "2026-11-19-3-claude-fable-5-2",
-    "maj": "2026-12-04T13:28:03.893Z",
+    "maj": "2026-12-04T14:51:48.385Z",
     "youtube": {
       "id": "wDqLZHOy-dA",
-      "vues": null,
+      "vues": 176,
       "vues_engagees": 63,
-      "minutes_vues": null,
-      "duree_moyenne_s": null,
-      "pourcentage_moyen": null,
-      "likes": null,
-      "commentaires": null,
-      "partages": null,
-      "abonnes_gagnes": null,
+      "minutes_vues": 28,
+      "duree_moyenne_s": 24,
+      "pourcentage_moyen": 66.79,
+      "likes": 2,
+      "commentaires": 0,
+      "partages": 0,
+      "abonnes_gagnes": 2,
       "retention": {
         "a3s": 1.222,
         "a50": 0.619,
         "a90": 0.429
-      },
-      "note": "YouTube Analytics 500 {\n  \"error\": {\n    \"code\": 500,\n    \"message\": \"Internal error encountered.\",\n    \"errors\": [\n      {\n        \"message\": \"Internal error encountered.\",\n        \"domain\": \"global\",\n        \"reason\": \"b"
+      }
     },
     "tiktok": {
       "id": "7710399978409037089",
@@ -224,7 +223,7 @@
   },
   "2026-11-20-1-lot-map-carte-claude-code": {
     "id": "2026-11-20-1-lot-map-carte-claude-code",
-    "maj": "2026-12-04T13:28:04.693Z",
+    "maj": "2026-12-04T14:51:49.428Z",
     "youtube": {
       "id": "mqW82VTRqzA",
       "vues": 80,
@@ -255,7 +254,7 @@
   },
   "2026-11-20-2-line-art-animation-service": {
     "id": "2026-11-20-2-line-art-animation-service",
-    "maj": "2026-12-04T13:28:05.588Z",
+    "maj": "2026-12-04T14:51:50.603Z",
     "youtube": {
       "id": "rSR7J-a4Q6o",
       "vues": 140,
@@ -292,7 +291,7 @@
   },
   "2026-11-20-3-managed-agents-auto-heberges": {
     "id": "2026-11-20-3-managed-agents-auto-heberges",
-    "maj": "2026-12-04T13:28:06.467Z",
+    "maj": "2026-12-04T14:51:51.733Z",
     "youtube": {
       "id": "Z-M9CJxChgM",
       "vues": 49,
@@ -329,7 +328,7 @@
   },
   "2026-11-21-1-cinematic-skill-film-code": {
     "id": "2026-11-21-1-cinematic-skill-film-code",
-    "maj": "2026-12-04T13:28:07.349Z",
+    "maj": "2026-12-04T14:51:52.748Z",
     "youtube": {
       "id": "xuECWIkAJ8g",
       "vues": 51,
@@ -366,7 +365,7 @@
   },
   "2026-11-21-2-career-ops-candidatures": {
     "id": "2026-11-21-2-career-ops-candidatures",
-    "maj": "2026-12-04T13:28:08.372Z",
+    "maj": "2026-12-04T14:51:53.787Z",
     "youtube": {
       "id": "Tl4n60y3PBw",
       "vues": 91,
@@ -403,7 +402,7 @@
   },
   "2026-11-21-3-claude-physique-trous-noirs": {
     "id": "2026-11-21-3-claude-physique-trous-noirs",
-    "maj": "2026-12-04T13:28:09.559Z",
+    "maj": "2026-12-04T14:51:54.850Z",
     "youtube": {
       "id": "lBugTN36K3w",
       "vues": 553,
@@ -440,7 +439,7 @@
   },
   "2026-11-22-1-agentes-chat-slack-open-source-agents": {
     "id": "2026-11-22-1-agentes-chat-slack-open-source-agents",
-    "maj": "2026-12-04T13:28:10.996Z",
+    "maj": "2026-12-04T14:51:55.727Z",
     "youtube": {
       "id": "NWvGOBJbOnE",
       "vues": 139,
@@ -477,7 +476,7 @@
   },
   "2026-11-22-2-maquettes-commerces-ui-ux-pro-max": {
     "id": "2026-11-22-2-maquettes-commerces-ui-ux-pro-max",
-    "maj": "2026-12-04T13:28:11.952Z",
+    "maj": "2026-12-04T14:51:56.657Z",
     "youtube": {
       "id": "81tqKqEYEyc",
       "vues": 84,
@@ -514,7 +513,7 @@
   },
   "2026-11-22-3-hyperframes-html-vers-video": {
     "id": "2026-11-22-3-hyperframes-html-vers-video",
-    "maj": "2026-12-04T13:28:12.926Z",
+    "maj": "2026-12-04T14:51:57.633Z",
     "youtube": {
       "id": "GmH6Btt99xU",
       "vues": 384,
@@ -551,7 +550,7 @@
   },
   "2026-11-23-1-last30days-recherche-30-jours": {
     "id": "2026-11-23-1-last30days-recherche-30-jours",
-    "maj": "2026-12-04T13:28:14.024Z",
+    "maj": "2026-12-04T14:51:58.657Z",
     "youtube": {
       "id": "xbTqUAhwTSg",
       "vues": 2,
@@ -584,7 +583,7 @@
   },
   "2026-11-23-2-diagram-design-schemas-marque": {
     "id": "2026-11-23-2-diagram-design-schemas-marque",
-    "maj": "2026-12-04T13:28:15.848Z",
+    "maj": "2026-12-04T14:52:01.044Z",
     "youtube": {
       "id": "Ue3Emas2AT4",
       "vues": 7,
@@ -617,7 +616,7 @@
   },
   "2026-11-23-1-traxagent-budget-ia": {
     "id": "2026-11-23-1-traxagent-budget-ia",
-    "maj": "2026-12-04T13:28:14.979Z",
+    "maj": "2026-12-04T14:51:59.746Z",
     "youtube": {
       "id": "C1IQTU5J_IA",
       "vues": 1,
@@ -650,7 +649,7 @@
   },
   "2026-11-23-3-anthropic-cloture-introduction-bourse": {
     "id": "2026-11-23-3-anthropic-cloture-introduction-bourse",
-    "maj": "2026-12-04T13:28:16.747Z",
+    "maj": "2026-12-04T14:52:02.254Z",
     "youtube": {
       "id": "xbEMjtwYAOU",
       "vues": 73,
@@ -687,7 +686,7 @@
   },
   "2026-11-24-1-sprite-stacking-pixel-art-3d": {
     "id": "2026-11-24-1-sprite-stacking-pixel-art-3d",
-    "maj": "2026-12-04T13:28:17.647Z",
+    "maj": "2026-12-04T14:52:03.360Z",
     "youtube": {
       "id": "AAo1C57stB4",
       "vues": 180,
@@ -724,7 +723,7 @@
   },
   "2026-11-24-2-mobile-agent-testers-qa": {
     "id": "2026-11-24-2-mobile-agent-testers-qa",
-    "maj": "2026-12-04T13:28:18.619Z",
+    "maj": "2026-12-04T14:52:05.225Z",
     "youtube": {
       "id": "ZGSCxE9Ju84",
       "vues": 139,
@@ -761,7 +760,7 @@
   },
   "2026-11-24-3-opus-4-5-retrait-api": {
     "id": "2026-11-24-3-opus-4-5-retrait-api",
-    "maj": "2026-12-04T13:28:19.585Z",
+    "maj": "2026-12-04T14:52:06.466Z",
     "youtube": {
       "id": "UI0DmuiO0gc",
       "vues": 108,
@@ -798,7 +797,7 @@
   },
   "2026-11-25-1-skill-distill-session-vers-skill": {
     "id": "2026-11-25-1-skill-distill-session-vers-skill",
-    "maj": "2026-12-04T13:28:20.621Z",
+    "maj": "2026-12-04T14:52:07.391Z",
     "youtube": {
       "id": "fe_kR5r271c",
       "vues": 239,
@@ -836,7 +835,7 @@
   },
   "2026-11-25-2-animated-shorts-service-commerces": {
     "id": "2026-11-25-2-animated-shorts-service-commerces",
-    "maj": "2026-12-04T13:28:21.569Z",
+    "maj": "2026-12-04T14:52:08.330Z",
     "youtube": {
       "id": "W9cURPRgbqY",
       "vues": 39,
@@ -873,7 +872,7 @@
   },
   "2026-11-26-1-elephant-goldfish-model-google": {
     "id": "2026-11-26-1-elephant-goldfish-model-google",
-    "maj": "2026-12-04T13:28:22.444Z",
+    "maj": "2026-12-04T14:52:09.488Z",
     "youtube": {
       "id": "T8Qm5T4WuAs",
       "vues": 1,
@@ -906,7 +905,7 @@
   },
   "2026-11-26-2-teardown-simulateurs-3d": {
     "id": "2026-11-26-2-teardown-simulateurs-3d",
-    "maj": "2026-12-04T13:28:23.350Z",
+    "maj": "2026-12-04T14:52:10.502Z",
     "youtube": {
       "id": "Hj41B1D5kzg",
       "vues": 132,
@@ -943,7 +942,7 @@
   },
   "2026-11-27-1-ponytail-agent-flemmard": {
     "id": "2026-11-27-1-ponytail-agent-flemmard",
-    "maj": "2026-12-04T13:28:24.286Z",
+    "maj": "2026-12-04T14:52:11.528Z",
     "youtube": {
       "id": "vCBb8eaW6IU",
       "vues": 48,
@@ -980,7 +979,7 @@
   },
   "2026-11-27-2-unslop-interfaces-vibecodees": {
     "id": "2026-11-27-2-unslop-interfaces-vibecodees",
-    "maj": "2026-12-04T13:28:26.779Z",
+    "maj": "2026-12-04T14:52:12.439Z",
     "youtube": {
       "id": "yZo_ycWE3YM",
       "vues": 61,
@@ -1017,7 +1016,7 @@
   },
   "2026-11-27-3-enterprise-frontier-safeguards": {
     "id": "2026-11-27-3-enterprise-frontier-safeguards",
-    "maj": "2026-12-04T13:28:27.720Z",
+    "maj": "2026-12-04T14:52:13.469Z",
     "youtube": {
       "id": "H9Y8rUiwep4",
       "vues": 13,
@@ -1050,7 +1049,7 @@
   },
   "2026-11-26-3-claude-code-2-1-332-skills-mcp": {
     "id": "2026-11-26-3-claude-code-2-1-332-skills-mcp",
-    "maj": "2026-12-04T13:28:28.605Z",
+    "maj": "2026-12-04T14:52:14.446Z",
     "youtube": {
       "id": "agGGdYnMfXs",
       "vues": 86,
@@ -1087,7 +1086,7 @@
   },
   "2026-11-28-1-kurocat-ecto": {
     "id": "2026-11-28-1-kurocat-ecto",
-    "maj": "2026-12-04T13:28:29.443Z",
+    "maj": "2026-12-04T14:52:15.591Z",
     "youtube": {
       "id": "bBVrOjWytFc",
       "vues": 59,
@@ -1124,7 +1123,7 @@
   },
   "2026-11-28-2-ocr-relecture-code-service": {
     "id": "2026-11-28-2-ocr-relecture-code-service",
-    "maj": "2026-12-04T13:28:30.268Z",
+    "maj": "2026-12-04T14:52:16.521Z",
     "youtube": {
       "id": "PIjVEw3MFZY",
       "vues": 0,
@@ -1158,7 +1157,7 @@
   },
   "2026-11-28-3-opengame-studio-jeux-agents": {
     "id": "2026-11-28-3-opengame-studio-jeux-agents",
-    "maj": "2026-12-04T13:28:31.246Z",
+    "maj": "2026-12-04T14:52:17.518Z",
     "youtube": null,
     "tiktok": {
       "id": "7713273707971611937",
@@ -1179,7 +1178,7 @@
   },
   "2026-11-28-3-opengame-ecto": {
     "id": "2026-11-28-3-opengame-ecto",
-    "maj": "2026-12-04T13:28:31.940Z",
+    "maj": "2026-12-04T14:52:18.056Z",
     "youtube": {
       "id": "shbwgdWGZ8o",
       "vues": 555,
@@ -1208,7 +1207,7 @@
   },
   "2026-11-29-1-graphify-graphe-code": {
     "id": "2026-11-29-1-graphify-graphe-code",
-    "maj": "2026-12-04T13:28:32.471Z",
+    "maj": "2026-12-04T14:52:18.514Z",
     "youtube": null,
     "tiktok": null,
     "instagram": {
@@ -1223,7 +1222,7 @@
   },
   "2026-11-29-1-graphify-ecto": {
     "id": "2026-11-29-1-graphify-ecto",
-    "maj": "2026-12-04T13:28:32.916Z",
+    "maj": "2026-12-04T14:52:19.096Z",
     "youtube": {
       "id": "ONWw1fUKYHk",
       "vues": 104,
@@ -1252,7 +1251,7 @@
   },
   "2026-11-29-2-obsidian-ecto": {
     "id": "2026-11-29-2-obsidian-ecto",
-    "maj": "2026-12-04T13:28:33.306Z",
+    "maj": "2026-12-04T14:52:19.497Z",
     "youtube": {
       "id": "utW0zYzexTw",
       "vues": 101,
@@ -1289,7 +1288,7 @@
   },
   "2026-11-29-3-caveman-ecto": {
     "id": "2026-11-29-3-caveman-ecto",
-    "maj": "2026-12-04T13:28:34.191Z",
+    "maj": "2026-12-04T14:52:20.418Z",
     "youtube": {
       "id": "jGDStFafT40",
       "vues": 131,
@@ -1326,7 +1325,7 @@
   },
   "2026-11-30-1-loop-30-jours": {
     "id": "2026-11-30-1-loop-30-jours",
-    "maj": "2026-12-04T13:28:36.003Z",
+    "maj": "2026-12-04T14:52:21.297Z",
     "youtube": {
       "id": "_m6m8hV4MSo",
       "vues": 110,
@@ -1363,7 +1362,7 @@
   },
   "2026-11-30-2-archify-ecto": {
     "id": "2026-11-30-2-archify-ecto",
-    "maj": "2026-12-04T13:28:36.765Z",
+    "maj": "2026-12-04T14:52:22.665Z",
     "youtube": {
       "id": "fYWYCyPs0n0",
       "vues": 1,
@@ -1396,7 +1395,7 @@
   },
   "2026-11-30-3-claude-ship-ecto": {
     "id": "2026-11-30-3-claude-ship-ecto",
-    "maj": "2026-12-04T13:28:37.492Z",
+    "maj": "2026-12-04T14:52:23.648Z",
     "youtube": {
       "id": "Bzu1jxreauQ",
       "vues": 26,
@@ -1429,7 +1428,7 @@
   },
   "2026-12-01-1-planning-with-files-reprise-clear": {
     "id": "2026-12-01-1-planning-with-files-reprise-clear",
-    "maj": "2026-12-04T13:28:38.313Z",
+    "maj": "2026-12-04T14:52:24.523Z",
     "youtube": {
       "id": "qStkgMmOY4k",
       "vues": 0,
@@ -1463,7 +1462,7 @@
   },
   "2026-12-01-2-impeccable-audit-design-service": {
     "id": "2026-12-01-2-impeccable-audit-design-service",
-    "maj": "2026-12-04T13:28:39.233Z",
+    "maj": "2026-12-04T14:52:25.504Z",
     "youtube": {
       "id": "loCPXZZOxKs",
       "vues": 17,
@@ -1479,7 +1478,7 @@
     },
     "tiktok": {
       "id": "7715129028968992039",
-      "vues": 648,
+      "vues": 649,
       "likes": 12,
       "commentaires": 0,
       "partages": 0
@@ -1496,7 +1495,7 @@
   },
   "2026-12-01-3-claude-code-2-1-332-model-default-repli": {
     "id": "2026-12-01-3-claude-code-2-1-332-model-default-repli",
-    "maj": "2026-12-04T13:28:40.098Z",
+    "maj": "2026-12-04T14:52:26.450Z",
     "youtube": {
       "id": "VJ_mOLECTxc",
       "vues": 26,
@@ -1529,7 +1528,7 @@
   },
   "2026-12-02-1-rtk-tokens-commandes": {
     "id": "2026-12-02-1-rtk-tokens-commandes",
-    "maj": "2026-12-04T13:28:40.998Z",
+    "maj": "2026-12-04T14:52:27.571Z",
     "youtube": {
       "id": "n6L769cQxKA",
       "vues": 41,
@@ -1563,7 +1562,7 @@
   },
   "2026-12-02-2-open-design-maquettes-service": {
     "id": "2026-12-02-2-open-design-maquettes-service",
-    "maj": "2026-12-04T13:28:41.690Z",
+    "maj": "2026-12-04T14:52:28.286Z",
     "youtube": {
       "id": "20I6p6d13t0",
       "vues": 17,
@@ -1591,7 +1590,7 @@
   },
   "2026-12-02-3-claude-code-2-1-332-dictee-vocale": {
     "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
-    "maj": "2026-12-04T13:28:42.247Z",
+    "maj": "2026-12-04T14:52:28.911Z",
     "youtube": {
       "id": "FDGVAPUKudE",
       "vues": 29,
@@ -1608,7 +1607,7 @@
     },
     "tiktok": {
       "id": "7715139193936334119",
-      "vues": 655,
+      "vues": 656,
       "likes": 9,
       "commentaires": 0,
       "partages": 0
@@ -1625,7 +1624,7 @@
   },
   "2026-12-03-1-safe-anything-audit-securite": {
     "id": "2026-12-03-1-safe-anything-audit-securite",
-    "maj": "2026-12-04T13:28:42.888Z",
+    "maj": "2026-12-04T14:52:29.634Z",
     "youtube": {
       "id": "gFdpDc2_WMk",
       "vues": 6,
@@ -1659,7 +1658,7 @@
   },
   "2026-12-03-2-paperclip-equipe-agents-service": {
     "id": "2026-12-03-2-paperclip-equipe-agents-service",
-    "maj": "2026-12-04T13:28:43.396Z",
+    "maj": "2026-12-04T14:52:30.359Z",
     "youtube": {
       "id": "jXg9JE5f9WI",
       "vues": 4,
@@ -1683,8 +1682,8 @@
     },
     "instagram": {
       "id": "18121492355621671",
-      "vues": 155,
-      "couverture": 128,
+      "vues": 158,
+      "couverture": 130,
       "likes": 2,
       "commentaires": 0,
       "partages": 0,
@@ -1693,10 +1692,10 @@
   },
   "2026-12-03-3-claude-code-2-1-332-compaction": {
     "id": "2026-12-03-3-claude-code-2-1-332-compaction",
-    "maj": "2026-12-04T13:28:43.844Z",
+    "maj": "2026-12-04T14:52:31.313Z",
     "youtube": {
       "id": "zOBaIrdi98M",
-      "vues": 16,
+      "vues": 18,
       "vues_engagees": null,
       "minutes_vues": null,
       "duree_moyenne_s": null,
@@ -1727,7 +1726,7 @@
   },
   "2026-12-04-1-screenbench-design-multi-ecrans": {
     "id": "2026-12-04-1-screenbench-design-multi-ecrans",
-    "maj": "2026-12-04T13:28:44.395Z",
+    "maj": "2026-12-04T14:52:32.375Z",
     "youtube": {
       "id": "ba9UVpslVZY",
       "vues": 0,
@@ -1744,8 +1743,8 @@
     },
     "tiktok": {
       "id": "7715390484021054759",
-      "vues": 595,
-      "likes": 8,
+      "vues": 668,
+      "likes": 11,
       "commentaires": 0,
       "partages": 0
     },
@@ -1761,7 +1760,7 @@
   },
   "2026-12-04-2-review-md-relecture-service": {
     "id": "2026-12-04-2-review-md-relecture-service",
-    "maj": "2026-12-04T13:28:44.955Z",
+    "maj": "2026-12-04T14:52:32.996Z",
     "youtube": {
       "id": "J9EVKmsQVdg",
       "vues": 0,
@@ -1779,8 +1778,8 @@
     "tiktok": null,
     "instagram": {
       "id": "17923870848463604",
-      "vues": 0,
-      "couverture": 0,
+      "vues": 20,
+      "couverture": 16,
       "likes": 0,
       "commentaires": 0,
       "partages": 0,
