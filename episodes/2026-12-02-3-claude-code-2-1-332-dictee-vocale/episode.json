@@ -195,18 +195,19 @@
       "programme_pour": "2026-12-02T17:15:00Z",
       "verifie_le": "2026-12-02T17:36:45.300Z"
     },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7715004510321805334",
+      "mode": "brouillon",
+      "statut": "PUBLISH_COMPLETE",
+      "verifie_le": "2026-12-04T13:27:56.356Z",
+      "post_id": "7715139193936334119"
+    },
     "instagram": {
       "conteneur": "18177501157415126",
       "media_id": "18379954126211139",
       "permalien": "https://www.instagram.com/reel/DgdG0q2t02e/",
       "statut": "publie",
       "verifie_le": "2026-12-02T17:37:34.134Z"
-    },
-    "tiktok": {
-      "publish_id": "v_inbox_file~v2.7715004510321805334",
-      "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-03T09:22:18.744Z"
     }
   },
   "journal": [
