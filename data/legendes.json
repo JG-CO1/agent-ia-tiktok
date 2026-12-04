@@ -104,7 +104,8 @@
       "titre": "screenbench : des écrans cohérents avec Claude Code",
       "format": "decouverte",
       "heure_tiktok": "2026-12-04T07:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "ScreenBench branche des systèmes de design multi-écrans à Claude Code via MCP : 24 gratuits, des styles Pro payants. Tu designerais quel écran en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #screenbench #apprendresurtiktok",
       "commentaire_epingle": "Quel écran tu designerais en premier ?"
     },
@@ -152,6 +153,15 @@
       "etat": "a_venir",
       "legende": "Claude Code 2.1.334 ajoute une boîte de recherche dans /model quand la liste dépasse 25 modèles. Combien de modèles dans ta liste ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Combien de modèles affiche ta commande /model ?"
+    },
+    {
+      "id": "2026-12-06-1-claude-mem-memoire-sessions",
+      "titre": "claude-mem : une mémoire entre tes sessions Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-06T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "claude-mem garde en mémoire ce que fait Claude Code et démarre ta prochaine session avec un court index. Deux commandes /plugin pour l'installer. Qu'est-ce que ton agent oublie le plus souvent ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudemem #apprendresurtiktok",
+      "commentaire_epingle": "Qu'est-ce que ton agent oublie le plus souvent d'une session à l'autre ?"
     }
   ]
 }

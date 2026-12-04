@@ -1326,6 +1326,32 @@
         "permalien": "https://www.instagram.com/reel/Dgfps9Xh0XN/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-04-1-screenbench-design-multi-ecrans",
+      "date": "2026-12-04T09:00:00+01:00",
+      "titre": "screenbench : des écrans cohérents avec Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "screenbench : des écrans cohérents pour Claude Code grâce à un serveur MCP local et des systèmes de design",
+      "sources": [
+        "https://github.com/xintu1314/screenbench"
+      ],
+      "youtube": {
+        "id": "ba9UVpslVZY",
+        "url": "https://youtube.com/shorts/ba9UVpslVZY",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715343085102155798",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17911884726598163",
+        "permalien": "https://www.instagram.com/reel/DghJUqXy6hb/",
+        "statut": "publie"
+      }
     }
   ]
 }

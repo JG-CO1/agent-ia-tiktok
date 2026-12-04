@@ -1,0 +1,5 @@
+{"date":"2026-12-04T07:12:50.367Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-12-04T07:12:55.964Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7715343085102155798)"}
+{"date":"2026-12-04T07:16:17.445Z","niveau":"warn","etape":"publication","message":"2026-12-04-1-screenbench-design-multi-ecrans : YouTube : encore private (programmée 2026-12-04T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DghJUqXy6hb/"}
+{"date":"2026-12-04T07:16:17.462Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-04T07:16:18.079Z","niveau":"ok","etape":"legendes","message":"17 légende(s) TikTok, dont 11 brouillon(s) à publier"}
