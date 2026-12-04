@@ -305,9 +305,15 @@
 {"date":"2026-12-04T14:52:33.697Z","niveau":"ok","etape":"stats","message":"52 épisode(s) suivis"}
 {"date":"2026-12-04T14:52:34.046Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-04.md (44 vidéo(s))"}
 {"date":"2026-12-04T14:52:34.365Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}
-{"date":"2026-12-04T17:14:46.537Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
-{"date":"2026-12-04T17:14:51.715Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7715498418043553814)"}
-{"date":"2026-12-04T17:18:16.251Z","niveau":"warn","etape":"publication","message":"2026-12-04-3-managed-agents-bedrock : YouTube : encore private (programmée 2026-12-04T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgiONXaS2IG/"}
-{"date":"2026-12-04T17:18:16.267Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
-{"date":"2026-12-04T17:18:17.969Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-04-2-review-md-relecture-service)"}
-{"date":"2026-12-04T17:18:18.542Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-04T17:27:42.809Z","niveau":"info","etape":"revue","message":"2026-12-07-2-gstack-office-hours-service : vidéo reprise de la Release videos-2026-12"}
+{"date":"2026-12-04T17:27:47.203Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : dQEJJWRRzbw [uploaded]"}
+{"date":"2026-12-04T17:27:50.633Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/75"}
+{"date":"2026-12-04T17:27:52.387Z","niveau":"ok","etape":"youtube","message":"dQEJJWRRzbw programmée pour 2026-12-07T13:15:00Z"}
+{"date":"2026-12-04T17:27:55.078Z","niveau":"ok","etape":"revue","message":"2026-12-07-2-gstack-office-hours-service approuvé"}
+{"date":"2026-12-04T17:27:56.551Z","niveau":"info","etape":"revue","message":"2026-12-07-3-terraform-claude-platform-beta : vidéo reprise de la Release videos-2026-12"}
+{"date":"2026-12-04T17:28:00.254Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : WGSKt1Pvaqs [uploaded]"}
+{"date":"2026-12-04T17:28:04.373Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/76"}
+{"date":"2026-12-04T17:28:05.636Z","niveau":"info","etape":"youtube","message":"WGSKt1Pvaqs : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-04T17:28:36.877Z","niveau":"ok","etape":"youtube","message":"WGSKt1Pvaqs programmée pour 2026-12-07T17:15:00Z"}
+{"date":"2026-12-04T17:28:39.348Z","niveau":"ok","etape":"revue","message":"2026-12-07-3-terraform-claude-platform-beta approuvé"}
+{"date":"2026-12-04T17:28:39.830Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier"}

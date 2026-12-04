@@ -84,15 +84,6 @@
       "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
     },
     {
-      "id": "2026-12-04-2-review-md-relecture-service",
-      "titre": "REVIEW.md : une idée de service de relecture à tester",
-      "format": "business",
-      "heure_tiktok": "2026-12-04T13:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Claude Code 2.1.333 : /code-review suit maintenant ton REVIEW.md. Une idée de service à tester, sans revenu promis. Tu mettrais quelle règle en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok",
-      "commentaire_epingle": "Quelle règle tu mettrais en premier dans REVIEW.md ?"
-    },
-    {
       "id": "2026-12-04-1-screenbench-design-multi-ecrans",
       "titre": "screenbench : des écrans cohérents avec Claude Code",
       "format": "decouverte",
