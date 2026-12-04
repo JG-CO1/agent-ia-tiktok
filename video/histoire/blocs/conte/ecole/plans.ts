@@ -240,7 +240,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p5", t(SOUS, "la plaque de métal « SONNERIE » clouée sur la porte", "« Sonnerie » : le mot gravé", "gros plan fixe sur la plaque", "lanterne chaude", "vignette", "tintement métallique lointain, silence"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, "nuit", viser(mel3(S(84.0, 2.7, 0.1), S(84.9, 2.7, 0.0), k), S(89.85, 2.65, 0), mel(58, 54, k), 0.5, 0.45), 0.65);
+    return etat(c, "nuit", viser(mel3(S(84.4, 2.7, 0.1), S(83.3, 2.7, 0.0), k), S(89.85, 2.65, 0), mel(56, 58, k), 0.5, 0.45), 0.65);
   }),
   P("s06p6", t(SOUS, "le narrateur qui arrache les planches ; la porte cède", "« Derrière » : il tire de toutes ses forces, les planches tombent", "plan moyen, secousse à la chute des planches", "lanterne, poussière qui jaillit", "poussière, secousse", "arrachement de bois, clous qui tombent, souffle"), 5, 13, (c) => {
     const k = lisse(c.p);
@@ -277,7 +277,8 @@ export const PLANS: PlanGen[] = [
     return etat(c, "cour", viser(mel3(A(c, "fal", [-3.8, 1.9, 1.0]), A(c, "fal", [-3.0, 2.0, 1.7]), k), A(c, "fal", [-0.3, 2.1, 1.5]), mel(44, 38, k), 0.5, 0.45), 0.5);
   }),
   P("s07p8", t(APPEL, "le visage du narrateur, tendu, les yeux fixes", "« Encore zéro » : la menace", "gros plan de face, poussée lente", "froid, léger contre-jour", "vignette forte", "silence, battement de cœur"), 6, 16, (c) => {
-    return etat(c, "cour", visage(c, "nar", -0.3, 2.65, [3.6, 3.0], [38, 34], 2.35, 0.42), 0.6);
+    const k = lisse(c.p);
+    return etat(c, "cour", viser(mel3([1.9, 2.9, -1.1], [1.4, 2.8, -0.3], k), A(c, "nar", [0, 2.35, 0]), mel(40, 34, k), 0.5, 0.42), 0.6);
   }),
   P("s07p9", t(APPEL, "le cercle des élèves, certains ricanent ; Falsetto et le narrateur au centre", "« tu pars » : tout le monde attend la chute", "plan large bas depuis l'intérieur du cercle", "froid", "vignette", "silence, ricanements étouffés"), 6, 19, (c) => {
     const k = lisse(c.p);
@@ -286,7 +287,8 @@ export const PLANS: PlanGen[] = [
 
   // ======================= SCÈNE 8 — « Alors j'ai chanté la note de mon père. Le Diapason s'est affolé. Les vitres ont vibré. Et là-haut, la cloche s'est mise à sonner toute seule. »
   P("s08p1", t(APPEL, "le narrateur, micro devant la bouche, qui inspire", "« Alors » : il se décide", "gros plan de trois quarts, poussée lente", "froid, léger or sur les joues", "vignette", "souffle long, micro qui craque"), 7, 0, (c) => {
-    return etat(c, "cour", visage(c, "nar", -0.7, 2.55, [3.0, 3.8], [30, 34], 2.3, 0.42), 0.5);
+    const k = lisse(c.p);
+    return etat(c, "cour", viser(mel3([1.5, 2.9, -0.8], [1.3, 2.8, -0.2], k), A(c, "nar", [0, 2.3, 0]), mel(40, 36, k), 0.5, 0.42), 0.5);
   }),
   P("s08p3", t(APPEL, "le visage du narrateur, larmes aux yeux, bouche ouverte sur la note", "« de mon père » : il chante pour lui", "gros plan de trois quarts bas", "or chaud sur le visage", "anneaux d'ondes dorées, lueur", "la note, vibrato léger"), 7, 6, (c) => {
     return etat(c, "cour", visage(c, "nar", -0.5, 2.05, [2.4, 2.0], [30, 26], 2.35, 0.4), 0.5);
