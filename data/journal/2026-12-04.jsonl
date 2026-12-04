@@ -12,3 +12,7 @@
 {"date":"2026-12-04T13:18:29.588Z","niveau":"warn","etape":"publication","message":"2026-12-04-2-review-md-relecture-service : YouTube : encore private (programmée 2026-12-04T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DghyxCIhC-h/"}
 {"date":"2026-12-04T13:18:29.599Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-04T13:18:30.075Z","niveau":"ok","etape":"legendes","message":"18 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-04T13:24:45.531Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-12-04T13:24:48.713Z","niveau":"ok","etape":"publication","message":"2026-12-04-2-review-md-relecture-service : "}
+{"date":"2026-12-04T13:24:48.724Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-04T13:24:49.179Z","niveau":"ok","etape":"legendes","message":"18 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

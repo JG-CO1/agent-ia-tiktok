@@ -180,7 +180,7 @@
     ],
     "commentaire_epingle": "Quelle règle tu mettrais en premier dans REVIEW.md ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 68,
@@ -190,9 +190,9 @@
     "youtube": {
       "id": "J9EVKmsQVdg",
       "url": "https://youtube.com/shorts/J9EVKmsQVdg",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-04T13:15:00Z",
-      "verifie_le": "2026-12-03T17:40:15.368Z"
+      "verifie_le": "2026-12-04T13:24:46.322Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715435037948217366",
@@ -263,6 +263,11 @@
       "date": "2026-12-04T13:18:28.622Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-04T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DghyxCIhC-h/"
+    },
+    {
+      "date": "2026-12-04T13:24:46.322Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
