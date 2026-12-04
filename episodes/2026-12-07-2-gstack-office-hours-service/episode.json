@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "id": "2026-12-07-2-gstack-office-hours-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-07T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : aider un porteur de projet à challenger son idée avant de coder, avec office-hours de gstack",
+  "angle": "Idée à tester, sans revenu promis : utiliser /office-hours de gstack (MIT) pour contredire une idée avant d'écrire du code, puis relire le résultat avec la personne. Aucun revenu promis ; chaque remarque est à vérifier. Pas présenté comme une nouveauté.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer un petit service autour de Claude, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/garrytan/gstack",
+      "titre": "GitHub — garrytan/gstack",
+      "type": "github",
+      "consultee_le": "2026-12-04T13:30:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/main/README.md",
+      "titre": "README de gstack",
+      "type": "github",
+      "consultee_le": "2026-12-04T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 140 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:garrytan/gstack:etoiles>=140000",
+      "statut": "verifiee",
+      "note": "API : plus de 140 000 étoiles"
+    },
+    {
+      "id": "a2",
+      "texte": "office-hours est un partenaire qui contredit ton idée avant que tu écrives une ligne de code",
+      "source": "s2",
+      "citation": "a partner (`/office-hours`) who pushes back on your idea before you write a line",
+      "statut": "verifiee",
+      "note": "README exact : partner (/office-hours) who pushes back on your idea before you write a line"
+    },
+    {
+      "id": "a3",
+      "texte": "gstack est gratuit et sous licence MIT",
+      "source": "s2",
+      "citation": "it is free and MIT-licensed",
+      "statut": "verifiee",
+      "note": "README exact : free and MIT-licensed"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer un petit service autour de Claude, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée de service à tester"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Voici une idée à tester avec *gstack*, un projet MIT à plus de 140 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "garrytan/gstack",
+      "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence.",
+      "etoiles": 142476,
+      "langage": "TypeScript",
+      "licence": "MIT",
+      "points": [
+        "Une petite équipe dans Claude Code",
+        "Gratuit, licence MIT"
+      ]
+    },
+    {
+      "id": "office",
+      "voix": "Dedans, il y a *office-hours* : un partenaire qui contredit ton idée avant que tu écrives une ligne de code.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Le skill à lancer",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/office-hours",
+          "sur_mot": "office-hours"
+        },
+        {
+          "type": "commentaire",
+          "texte": "Il contredit ton idée avant le code",
+          "sur_mot": "contredit"
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée : un porteur de projet te décrit son idée, tu lances office-hours, et vous relisez *ensemble* ce qui ressort.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "L'idée, à tester",
+      "etapes": [
+        {
+          "titre": "Il décrit son idée",
+          "detail": "Avant d'écrire du code",
+          "icone": "FileText",
+          "sur_mot": "décrit"
+        },
+        {
+          "titre": "Tu lances office-hours",
+          "detail": "Il la contredit",
+          "icone": "Terminal",
+          "sur_mot": "lances"
+        },
+        {
+          "titre": "Vous relisez ensemble",
+          "detail": "Et vous vérifiez",
+          "icone": "Search",
+          "sur_mot": "ensemble"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Mais attention : aucun revenu n'est garanti, et tu *vérifies* chaque remarque, imbécile !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Sans promesse",
+      "items": [
+        {
+          "texte": "Aucun revenu garanti",
+          "icone": "Euro",
+          "etat": "non",
+          "sur_mot": "revenu"
+        },
+        {
+          "texte": "Chaque remarque à vérifier",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "vérifies"
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "voix": "Voilà, respire. C'est une idée à tester, rien de plus. Et l'outil est *gratuit*, d'après le README.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "À retenir",
+      "items": [
+        {
+          "texte": "Une idée à tester",
+          "icone": "Sparkles",
+          "etat": "ok",
+          "sur_mot": "tester"
+        },
+        {
+          "texte": "Outil gratuit, licence MIT",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "gratuit"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu ferais challenger ton idée avant de coder ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée de service : challenger une idée avec gstack",
+    "description_youtube": "Idée à tester, sans aucun revenu promis : utiliser /office-hours de gstack, un projet gratuit sous licence MIT, pour contredire l'idée d'un porteur de projet avant d'écrire du code, puis relire le résultat avec lui. D'après le README de gstack. Chaque remarque est à vérifier. Sources : le dépôt GitHub et son README.",
+    "description_tiktok": "Idée à tester : lancer /office-hours de gstack pour contredire une idée avant de coder, puis relire le résultat avec son auteur. Aucun revenu promis. Tu ferais challenger ton idée avant de coder ?",
+    "hashtags": [
+      "#gstack",
+      "#claudecode",
+      "#business"
+    ],
+    "tags_youtube": [
+      "gstack",
+      "office-hours",
+      "claude code",
+      "idée de service",
+      "open source"
+    ],
+    "commentaire_epingle": "Tu ferais challenger ton idée avant de coder ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-04T13:16:24.039Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-04T13:18:11.465Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-04T13:18:15.909Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-04T13:18:18.410Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API : plus de 140 000 étoiles"
+    },
+    {
+      "date": "2026-12-04T13:18:19.310Z",
+      "etape": "verificateur",
+      "message": "a2 OK : README exact : partner (/office-hours) who pushes back on your idea before you write a line"
+    },
+    {
+      "date": "2026-12-04T13:18:20.221Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README exact : free and MIT-licensed"
+    },
+    {
+      "date": "2026-12-04T13:18:40.036Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 36.7 s"
+    },
+    {
+      "date": "2026-12-04T13:37:51.818Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (37.6 s) en 485 s"
+    },
+    {
+      "date": "2026-12-04T13:40:00.459Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

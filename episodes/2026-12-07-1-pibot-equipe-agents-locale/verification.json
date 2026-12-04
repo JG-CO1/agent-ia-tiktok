@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-04T13:17:11.057Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/w01fb0ss/PiBot",
+      "http": 200,
+      "url_finale": "https://github.com/w01fb0ss/PiBot",
+      "via": "raw:README (main)",
+      "octets": 13107,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/w01fb0ss/PiBot/main/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/w01fb0ss/PiBot/main/README.md",
+      "via": "http",
+      "octets": 12854,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 843,
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "w01fb0ss/PiBot",
+      "faits": {
+        "etoiles": 843,
+        "licence": "Apache-2.0",
+        "pousse_le": "2026-12-03T16:37:05Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

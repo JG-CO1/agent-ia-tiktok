@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04T13:18:13.350Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/garrytan/gstack",
+      "http": 200,
+      "url_finale": "https://github.com/garrytan/gstack",
+      "via": "raw:README (main)",
+      "octets": 17392,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/garrytan/gstack/main/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/garrytan/gstack/main/README.md",
+      "via": "http",
+      "octets": 17233,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 142477,
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "garrytan/gstack",
+      "faits": {
+        "etoiles": 142477,
+        "licence": "MIT",
+        "pousse_le": "2026-12-04T12:57:16Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

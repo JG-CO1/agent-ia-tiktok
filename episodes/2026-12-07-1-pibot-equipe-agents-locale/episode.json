@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "id": "2026-12-07-1-pibot-equipe-agents-locale",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-07T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "PiBot : une équipe d'agents locale, avec bac à sable et validation depuis le téléphone",
+  "angle": "Projet open source (Apache-2.0) qui fait travailler des agents sur ton ordinateur : commandes dans un bac à sable, validation d'une étape depuis le téléphone, Claude Code et Codex comme bots. Pas présenté comme une nouveauté du jour.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux des agents qui bossent sur ton ordi sans faire n'importe quoi, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "mysterieuse",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/w01fb0ss/PiBot",
+      "titre": "GitHub — w01fb0ss/PiBot",
+      "type": "github",
+      "consultee_le": "2026-12-04T13:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/w01fb0ss/PiBot/main/README.md",
+      "titre": "README de PiBot",
+      "type": "github",
+      "consultee_le": "2026-12-04T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 800 étoiles",
+      "source": "s1",
+      "citation": "api:github:w01fb0ss/PiBot:etoiles>=800",
+      "statut": "verifiee",
+      "note": "API : 843 étoiles, supérieur à 800"
+    },
+    {
+      "id": "a2",
+      "texte": "Les commandes tournent dans un bac à sable et chaque appel d'outil passe par un seul moteur de règles",
+      "source": "s2",
+      "citation": "Commands run in a sandbox, every tool call goes through one policy engine",
+      "statut": "verifiee",
+      "note": "README exact : sandbox et un seul moteur de règles"
+    },
+    {
+      "id": "a3",
+      "texte": "On peut valider une étape depuis son téléphone et les bots finissent puis renvoient le résultat",
+      "source": "s2",
+      "citation": "Approve a step from your phone and the Bots finish and send the result back.",
+      "statut": "verifiee",
+      "note": "README exact : validation depuis le téléphone"
+    },
+    {
+      "id": "a4",
+      "texte": "Claude Code, Codex, Cursor, OpenCode et Antigravity rejoignent l'équipe comme bots",
+      "source": "s2",
+      "citation": "Claude Code, Codex, Cursor, OpenCode and Antigravity join as Bots",
+      "statut": "verifiee",
+      "note": "README exact ; la vidéo cite Claude Code et Codex parmi la liste"
+    },
+    {
+      "id": "a5",
+      "texte": "Le projet est sous licence Apache-2.0, sans télémétrie",
+      "source": "s2",
+      "citation": "Apache-2.0, no telemetry, local models through Ollama or your own API keys.",
+      "statut": "verifiee",
+      "note": "README exact : Apache-2.0, no telemetry"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux des agents qui bossent sur ton ordi sans faire n'importe quoi, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "PiBot"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Voici *PiBot*, un projet open source avec plus de 800 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "w01fb0ss/PiBot",
+      "description": "A local-first AI agent team works on your own computer and asks before anything risky.",
+      "etoiles": 843,
+      "langage": "TypeScript",
+      "licence": "Apache-2.0",
+      "points": [
+        "Équipe d'agents en local",
+        "Open source"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "voix": "Les commandes tournent dans un *bac à sable*, et chaque appel d'outil passe par un seul moteur de règles.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Sécurité par défaut",
+      "items": [
+        {
+          "texte": "Commandes dans un bac à sable",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "sable"
+        },
+        {
+          "texte": "Un seul moteur de règles",
+          "icone": "Wrench",
+          "etat": "ok",
+          "sur_mot": "moteur"
+        }
+      ]
+    },
+    {
+      "id": "telephone",
+      "voix": "Et tu valides une étape depuis ton *téléphone*. Les bots finissent, puis te renvoient le résultat.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Valider à distance",
+      "etapes": [
+        {
+          "titre": "Tu valides l'étape",
+          "detail": "Depuis ton téléphone",
+          "icone": "Zap",
+          "sur_mot": "téléphone"
+        },
+        {
+          "titre": "Les bots finissent",
+          "detail": "Puis renvoient le résultat",
+          "icone": "Bot",
+          "sur_mot": "résultat"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "voix": "Claude Code et Codex peuvent même rejoindre l'équipe comme *bots*. Le tout en Apache 2.0, sans télémétrie.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Tes agents dans l'équipe",
+      "items": [
+        {
+          "texte": "Claude Code et Codex",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "bots"
+        },
+        {
+          "texte": "Apache-2.0, sans télémétrie",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "télémétrie"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Un bac à sable ne remplace pas ton *cerveau*, imbécile !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Lis avant de valider",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu laisserais un agent bosser sur ton ordi ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "PiBot : une équipe d'agents locale avec bac à sable",
+    "description_youtube": "D'après son README, PiBot (Apache-2.0) fait travailler une équipe d'agents sur ton ordinateur : les commandes tournent dans un bac à sable, tu peux valider une étape depuis ton téléphone, et Claude Code ou Codex peuvent rejoindre l'équipe comme bots. Source : le dépôt GitHub et son README.",
+    "description_tiktok": "PiBot, projet open source : des agents qui travaillent sur ton ordi, avec bac à sable et validation depuis le téléphone. Tu laisserais un agent bosser sur ton ordi ?",
+    "hashtags": [
+      "#pibot",
+      "#agentsia",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "PiBot",
+      "agents IA",
+      "claude code",
+      "open source",
+      "bac à sable"
+    ],
+    "commentaire_epingle": "Tu laisserais un agent bosser sur ton ordi ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-04T13:16:23.582Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-04T13:17:05.455Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-04T13:17:13.796Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-04T13:17:16.149Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API : 843 étoiles, supérieur à 800"
+    },
+    {
+      "date": "2026-12-04T13:17:16.691Z",
+      "etape": "verificateur",
+      "message": "a2 OK : README exact : sandbox et un seul moteur de règles"
+    },
+    {
+      "date": "2026-12-04T13:17:17.154Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README exact : validation depuis le téléphone"
+    },
+    {
+      "date": "2026-12-04T13:17:17.721Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README exact ; la vidéo cite Claude Code et Codex parmi la liste"
+    },
+    {
+      "date": "2026-12-04T13:17:18.163Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README exact : Apache-2.0, no telemetry"
+    },
+    {
+      "date": "2026-12-04T13:17:35.720Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 34.0 s"
+    },
+    {
+      "date": "2026-12-04T13:26:44.143Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (34.9 s) en 522 s"
+    },
+    {
+      "date": "2026-12-04T13:29:52.964Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

@@ -41,6 +41,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 - Boucles shell (`for …`) refusées en mode automatique : lancer chaque `npm run fm -- …` séparément. Le sous-agent `verificateur` n'a pas Bash dans ce mode : l'agent de production enregistre les verdicts (`fm verdict`).
 - Production du 06/12 : la date du changelog (3 déc.) peut différer de la date npm (2 déc., UTC) ; citer la date du changelog, vérifier la version avec `api:npm`. `comparaison` attend des objets `{nom, points[]}` et l'`accroche` est limitée à 140 caractères. Un seul rendu à la fois : lancer les rendus en série.
 
+- Production du 07/12 : la release note Claude Platform du 03/12 (provider Terraform, bêta) se cite mot pour mot depuis la page des release notes (apostrophe typographique « We’ve »). Colère > 45 % : raccourcir la scène « limite » plutôt que changer le ton. Lundi sans Trend Radar ni `fm idees` : à lancer d'abord si le temps le permet. Sujets neufs utilisés : PiBot (w01fb0ss/PiBot), gstack (garrytan/gstack, office-hours), provider Terraform.
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).

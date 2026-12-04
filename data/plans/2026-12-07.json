@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "PiBot : une équipe d'agents locale, bac à sable et validation depuis le téléphone",
+      "angle": "Projet open source Apache-2.0 ; Claude Code et Codex peuvent rejoindre l'équipe comme bots. Pas présenté comme une nouveauté.",
+      "sources": ["https://github.com/w01fb0ss/PiBot"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 3.5, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "843 étoiles (fm repo du 04/12), poussé la veille, jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : challenger une idée avant de coder avec office-hours de gstack",
+      "angle": "Idée à tester, sans revenu promis ; chaque remarque à vérifier.",
+      "sources": ["https://github.com/garrytan/gstack"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 3, "utilite": 3.5, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "Plus de 140 000 étoiles, MIT, jamais traité ; change des thèmes relecture et design déjà très présents."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Platform : provider Terraform en bêta",
+      "angle": "Release note officielle du 03/12 : ressources d'organisation et Managed Agents gérées comme du code ; limite : bêta.",
+      "sources": ["https://platform.claude.com/docs/en/release-notes/overview"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 5, "utilite": 3.5, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude + changement concret ; source datée du 03/12 (4 jours à la sortie)."
+    }
+  ],
+  "reserve": [
+    { "format": "actu", "titre_de_travail": "Claude Code 2.1.336 : hooks et status line dans les réglages gérés par l'organisation", "sources": ["https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"], "pourquoi": "Changelog du 03/12, très orienté entreprise." },
+    { "format": "decouverte", "titre_de_travail": "taste-skill : donner du goût aux interfaces générées", "sources": ["https://github.com/Leonxlnx/taste-skill"], "pourquoi": "Thème design déjà très présent." }
+  ]
+}

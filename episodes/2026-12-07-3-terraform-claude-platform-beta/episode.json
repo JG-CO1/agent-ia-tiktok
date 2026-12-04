@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "id": "2026-12-07-3-terraform-claude-platform-beta",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-07T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Platform : un provider Terraform en bêta pour gérer ses ressources comme du code",
+  "angle": "Release note officielle du 3 décembre 2026 : le provider Terraform (bêta) gère les ressources d'organisation et celles de Claude Managed Agents, installable depuis le Terraform Registry. Limite honnête : c'est une bêta. Aucun texte lié au jour de production.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux gérer ta config Claude Platform comme du code, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "titre": "Release notes de Claude Platform",
+      "type": "officielle",
+      "date_publication": "2026-12-03",
+      "consultee_le": "2026-12-04T13:35:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Anthropic a lancé le provider Terraform en bêta pour gérer les ressources de Claude Platform comme du code",
+      "source": "s1",
+      "citation": "We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.",
+      "statut": "verifiee",
+      "note": "Release note du 3 décembre exacte : provider Terraform en bêta"
+    },
+    {
+      "id": "a2",
+      "texte": "Il gère des ressources d'organisation : workspaces, comptes de service, émetteurs de fédération d'identité et règles de fédération",
+      "source": "s1",
+      "citation": "It manages organization resources, such as workspaces, service accounts, Workload Identity Federation issuers, and federation rules.",
+      "statut": "verifiee",
+      "note": "Exact ; la vidéo cite 3 des 4 types de ressources"
+    },
+    {
+      "id": "a3",
+      "texte": "Il gère aussi des ressources de Claude Managed Agents : agents, environnements, vaults et skills",
+      "source": "s1",
+      "citation": "It also manages Claude Managed Agents resources, such as agents, environments, vaults, and skills.",
+      "statut": "verifiee",
+      "note": "Exact : agents, environments, vaults, skills"
+    },
+    {
+      "id": "a4",
+      "texte": "Il s'installe depuis le Terraform Registry avec l'adresse anthropics/anthropic",
+      "source": "s1",
+      "citation": "Install it from the Terraform Registry with the source address `anthropics/anthropic`.",
+      "statut": "verifiee",
+      "note": "Exact : Terraform Registry, anthropics/anthropic"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux gérer ta config Claude Platform comme du code, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Claude Platform × Terraform"
+    },
+    {
+      "id": "annonce",
+      "voix": "Mais heureusement, je suis là pour toi ! Anthropic lance un *provider Terraform*, en bêta.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Provider Terraform (bêta)",
+      "icone": "Workflow"
+    },
+    {
+      "id": "organisation",
+      "voix": "Il gère des ressources d'organisation : *workspaces*, comptes de service, et règles de fédération.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ressources d'organisation",
+      "items": [
+        {
+          "texte": "Workspaces",
+          "icone": "FolderGit2",
+          "etat": "ok",
+          "sur_mot": "workspaces"
+        },
+        {
+          "texte": "Comptes de service",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "service"
+        },
+        {
+          "texte": "Règles de fédération",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "fédération"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "voix": "Il gère aussi les ressources de *Managed Agents* : agents, environnements, vaults et skills.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Claude Managed Agents",
+      "items": [
+        {
+          "texte": "Agents",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "agents"
+        },
+        {
+          "texte": "Environnements",
+          "icone": "Puzzle",
+          "etat": "ok",
+          "sur_mot": "environnements"
+        },
+        {
+          "texte": "Vaults et skills",
+          "icone": "Sparkles",
+          "etat": "ok",
+          "sur_mot": "skills"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Mais c'est une *bêta*. Ne le branche pas aveuglément sur ta prod, imbécile !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "C'est une bêta",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "install",
+      "voix": "Voilà, respire. Tu l'installes depuis le *Terraform Registry*, avec l'adresse anthropics slash anthropic.",
+      "fantome": {
+        "colere": "calme"
+      },
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "titre": "Installation",
+      "lignes": [
+        {
+          "type": "commentaire",
+          "texte": "Terraform Registry",
+          "sur_mot": "Registry"
+        },
+        {
+          "type": "commentaire",
+          "texte": "Adresse : anthropics/anthropic",
+          "sur_mot": "anthropic"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu gères ta config en code ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Platform : un provider Terraform en bêta",
+    "description_youtube": "D'après les release notes officielles de Claude Platform (3 décembre 2026), le provider Terraform est lancé en bêta : il gère des ressources d'organisation (workspaces, comptes de service, règles de fédération) et des ressources de Claude Managed Agents (agents, environnements, vaults, skills). Il s'installe depuis le Terraform Registry. Source : les release notes de Claude Platform.",
+    "description_tiktok": "Le provider Terraform de Claude Platform est en bêta : workspaces, comptes de service, agents, environnements… gérés comme du code. Tu gères ta config en code ?",
+    "hashtags": [
+      "#terraform",
+      "#claudeplatform",
+      "#anthropic"
+    ],
+    "tags_youtube": [
+      "Terraform",
+      "Claude Platform",
+      "Managed Agents",
+      "infrastructure as code",
+      "release notes"
+    ],
+    "commentaire_epingle": "Tu gères ta config en code ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-04T13:16:24.492Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-04T13:19:00.995Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-04T13:19:03.938Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-04T13:19:06.205Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Release note du 3 décembre exacte : provider Terraform en bêta"
+    },
+    {
+      "date": "2026-12-04T13:19:06.955Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Exact ; la vidéo cite 3 des 4 types de ressources"
+    },
+    {
+      "date": "2026-12-04T13:19:07.828Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Exact : agents, environments, vaults, skills"
+    },
+    {
+      "date": "2026-12-04T13:19:08.660Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Exact : Terraform Registry, anthropics/anthropic"
+    },
+    {
+      "date": "2026-12-04T13:19:26.377Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 33.3 s"
+    },
+    {
+      "date": "2026-12-04T13:47:34.473Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (34.2 s) en 467 s"
+    },
+    {
+      "date": "2026-12-04T13:49:58.386Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
