@@ -214,7 +214,11 @@
     "commentaire_epingle": "Tu gères ta config en code ?"
   },
   "statut": "qc_ok",
-  "diffusion": {},
+  "diffusion": {
+    "revue": {
+      "release": "videos-2026-12"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-04T13:16:24.492Z",

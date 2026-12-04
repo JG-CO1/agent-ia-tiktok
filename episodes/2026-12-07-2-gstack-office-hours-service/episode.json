@@ -227,7 +227,11 @@
     "commentaire_epingle": "Tu ferais challenger ton idée avant de coder ?"
   },
   "statut": "qc_ok",
-  "diffusion": {},
+  "diffusion": {
+    "revue": {
+      "release": "videos-2026-12"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-04T13:16:24.039Z",
