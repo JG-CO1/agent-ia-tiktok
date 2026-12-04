@@ -19,7 +19,7 @@ ensureFonts();
  */
 export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string> };
 /** Mode miniature : image fixe propre (sans sous-titres, sans son) à l'instant `t`, avec une caméra recomposée à la main. */
-export type MiniatureSpec = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number };
+export type MiniatureSpec = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec };
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
@@ -114,7 +114,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
     if (miniature.brouillard) etat.brouillard = miniature.brouillard;
     etat.fx = { vignette: miniature.vignette ?? 0 };
   }
-  const ciel = mes.ciel(etat);
+  const ciel = miniature?.ciel ?? mes.ciel(etat);
 
   // mot courant : affiché jusqu'au mot suivant (ou 0,4 s après sa fin)
   let iMot = -1;

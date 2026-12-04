@@ -328,9 +328,9 @@ async function rendu() {
   }
   if (cmd === "miniature") {
     // tsx scripts/histoire.ts miniature <id> <fichier.json> : {"nom": "...", "t": 12.3, "cam": {"pos": [x,y,z], "look": [x,y,z], "fov": 40}, "brouillard": [couleur, près, loin]?, "vignette": 0.3?}
-    const cfg = JSON.parse(fs.readFileSync(path.resolve(arg), "utf8")) as { nom: string; t: number; cam: unknown; brouillard?: unknown; vignette?: number };
+    const cfg = JSON.parse(fs.readFileSync(path.resolve(arg), "utf8")) as { nom: string; t: number; cam: unknown; brouillard?: unknown; vignette?: number; ciel?: string };
     const out = path.join(outDir, `miniature-brut-${cfg.nom}.png`);
-    const propsMini = { ...props, miniature: { t: cfg.t, cam: cfg.cam, brouillard: cfg.brouillard, vignette: cfg.vignette } };
+    const propsMini = { ...props, miniature: { t: cfg.t, cam: cfg.cam, brouillard: cfg.brouillard, vignette: cfg.vignette, ciel: cfg.ciel } };
     await renderStill({ composition: { ...composition, props: propsMini }, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: propsMini, browserExecutable, chromiumOptions });
     console.log("miniature brute ->", out);
     return;
