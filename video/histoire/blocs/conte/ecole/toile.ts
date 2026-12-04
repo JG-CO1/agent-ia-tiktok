@@ -207,7 +207,7 @@ export function texGrondements(): THREE.CanvasTexture {
       c.fillRect(alea(i + 3) * 1024, alea(i + 5) * 256, 20 + alea(i + 7) * 90, 4 + alea(i + 9) * 18);
     }
     c.fillStyle = "#1D1F1A";
-    centre(c, 112);
+    centre(c, 84);
     c.fillText("LES GRONDEMENTS", 512, 128);
     c.fillStyle = "#2A2C26";
     for (const [x, y] of [[26, 26], [998, 26], [26, 230], [998, 230]] as Array<[number, number]>) {

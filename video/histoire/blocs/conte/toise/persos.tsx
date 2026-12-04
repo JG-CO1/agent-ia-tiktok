@@ -80,8 +80,8 @@ function retoucheFils(a: Acteur, T: number, ev: Record<string, number>, mv: bool
     [ev.trait257 - 0.4, (t) => poseSidere(t, -0.7)],
     [ev.geante, (t) => poseLampe(t, -0.35, 0.5)],
     [ev.surpris - 0.05, (t) => poseSurpris(t)],
-    [ev.surpris + 1.0, (t) => ({ ...poseVoute(t, 0.8), brasD: poseLampe(t).brasD })],
-    [ev.talonsRetires + 1.3, (t) => ({ ...poseVoute(t, 0.7), tete: [0, 0.18], brasD: poseSidere(t).brasD })],
+    [ev.surpris + 1.0, (t) => ({ ...poseGarcon(t), brasD: poseLampe(t).brasD })],
+    [ev.talonsRetires + 1.3, (t) => ({ ...poseGarcon(t), tete: [0, 0.18], brasD: poseSidere(t).brasD })],
     [ev.plusGrand + 0.1, (t) => ({ ...poseSidere(t, 0.1), tete: [0, 0.2] })],
     [ev.plusGrand + 0.8, (t) => poseSidere(t, 0.05)],
     [ev.s9 - 0.14, (t) => poseGarcon(t)],
@@ -186,7 +186,7 @@ export function acteurAff(data: DonneesConte, id: string, T: number): Acteur | n
   const rx = r.rx ?? a.rx;
   const dy = rx === 0 && !(id === "fils" && T >= data.ev.boule - 0.1 && T < data.ev.s4) ? semelle(id, T, data.ev) : 0;
   const nue = id === "mere" && T >= data.ev.talonsRetires + 0.45;
-  return { ...a, ry: r.ry ?? a.ry, pose: r.pose ?? a.pose, rx, p: [a.p[0], a.p[1] + dy, a.p[2]], emotion: r.emotion ?? a.emotion, tenue: nue ? T_MERE_NUE : a.tenue, objet: r.objet !== undefined ? r.objet : a.objet };
+  return { ...a, ry: r.ry ?? a.ry, pose: r.pose ?? a.pose, rx, p: [a.p[0], a.p[1] + dy, a.p[2]], emotion: r.emotion ?? a.emotion, tenue: nue ? T_MERE_NUE : id === "fils" && T >= data.ev.s9 - 0.2 ? { ...a.tenue, chaussures: a.tenue.peau } : a.tenue, objet: r.objet !== undefined ? r.objet : a.objet };
 }
 
 // ------------------------------------------------------------------ Accessoires

@@ -71,7 +71,7 @@ export const K_VIS_FILS: V3 = cu(-1.7, 0, -5.8);
 export const K_VIS_MERE: V3 = cu(1.0, 0, -5.8);
 // chambres
 export const LIT_BOULE: V3 = fi(-6.5, 2.0, -5.3);
-export const LIT_MERE_P: V3 = me(0, 1.86, 0.1);
+export const LIT_MERE_P: V3 = me(0, 2.2, 0.1);
 
 // ------------------------------------------------------------------ Événements
 export function evenements(mot: Mot): Record<string, number> {
@@ -215,7 +215,10 @@ export function habitants(mot: Mot): Habitant[] {
     .va(mot(4, 0), K_FILS_CADRE, 2.6, NORD, "curieux", { objet: "lanterne" })
     .at(ev.papierPeint + 0.3, K_FILS_CADRE, NORD, "curieux", { objet: "lanterne" })
     .at(ev.cadre + 0.8, K_FILS_CADRE, NORD, "surpris", { objet: "lanterne" })
-    .at(ev.timelapseFin, K_FILS_CADRE, NORD, "surpris", { objet: "lanterne" })
+    .at(ev.timelapseDebut - 0.25, K_FILS_CADRE, NORD, "surpris", { objet: "lanterne" })
+    // time-lapse : le vrai garçon s'efface (ce sont ses versions successives qui défilent devant le cadre)
+    .saute(ev.timelapseDebut - 0.15, pl(0, 0, -250), NORD, "surpris", { objet: "lanterne" })
+    .saute(ev.timelapseFin - 0.08, K_FILS_CADRE, NORD, "surpris", { objet: "lanterne" })
     // scène 7 : surpris par sa mère
     .at(ev.surpris + 0.05, K_VIS_FILS, NORD, "effraye", { objet: "lanterne" })
     .at(ev.surpris + 0.9, K_VIS_FILS, EST, "inquiet", { objet: "lanterne" })

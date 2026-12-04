@@ -133,7 +133,7 @@ export function poseFalsettoBureau(T: number): Pose {
 // ------------------------------------------------------------------ Souvenir du père
 /** Le père, assis au bord du lit, penché sur son fils : une main sur la couverture, la tête basse, il chante. */
 export function poseBerce(T: number, k = 1): Pose {
-  const p = poseAssise(T, 1.5);
+  const p = poseAssise(T, 0.56);
   const r = Math.sin(T * 2.2) * 0.02;
   return { ...p, torse: mel(0.08, 0.5, k), tete: [0, mel(0.0, 0.28, k) + r], brasG: mb(mel(-0.4, -1.15, k), 0.25, mel(-0.3, -0.55, k)), brasD: mb(mel(-0.4, -0.95, k), -0.15, mel(-0.3, -0.7, k)) };
 }

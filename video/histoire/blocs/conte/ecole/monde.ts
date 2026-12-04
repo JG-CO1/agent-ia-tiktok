@@ -377,14 +377,16 @@ function hall(b: Batisseur, L: Batisseur): DonneesHall {
     for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
       const x = -13 + c * 8.6;
       const z = -3 + r * 4.6;
-      ext(b, x - 1.3, x + 1.3, 1.9, 2.04, z - 0.7, z + 0.7, "#C99A5A");
-      for (const dx of [-1.1, 1.1]) for (const dz of [-0.5, 0.5]) ext(b, x + dx - 0.06, x + dx + 0.06, 0, 1.9, z + dz - 0.06, z + dz + 0.06, "#6B5A48");
-      ext(b, x - 0.55, x + 0.55, 1.2, 1.3, z + 1.3, z + 2.0, "#9C7A4E");
-      ext(b, x - 0.55, x + 0.55, 1.3, 2.4, z + 1.9, z + 2.0, "#9C7A4E");
+      ext(b, x - 1.3, x + 1.3, 0.96, 1.08, z - 0.7, z + 0.7, "#C99A5A");
+      for (const dx of [-1.1, 1.1]) for (const dz of [-0.5, 0.5]) ext(b, x + dx - 0.06, x + dx + 0.06, 0, 0.96, z + dz - 0.06, z + dz + 0.06, "#6B5A48");
+      ext(b, x - 0.55, x + 0.55, 0.34, 0.42, z + 1.2, z + 2.0, "#9C7A4E");
+      for (const dx of [-0.45, 0.45]) ext(b, x + dx - 0.05, x + dx + 0.05, 0, 0.34, z + 1.3, z + 1.4, "#6B5A48");
+      for (const dx of [-0.45, 0.45]) ext(b, x + dx - 0.05, x + dx + 0.05, 0, 0.34, z + 1.9, z + 2.0, "#6B5A48");
+      ext(b, x - 0.55, x + 0.55, 0.42, 1.2, z + 1.9, z + 2.0, "#9C7A4E");
     }
     // bureau du professeur et plantes
-    ext(b, 8.5, 13.5, 2.2, 2.4, 6, 9, "#8A5E34");
-    for (const dx of [-2.3, 2.3]) ext(b, 11 + dx - 0.15, 11 + dx + 0.15, 0, 2.2, 6.2, 8.8, "#6B4726");
+    ext(b, 8.5, 13.5, 1.5, 1.7, 6, 9, "#8A5E34");
+    for (const dx of [-2.3, 2.3]) ext(b, 11 + dx - 0.15, 11 + dx + 0.15, 0, 1.5, 6.2, 8.8, "#6B4726");
     for (const [x, z] of [[-17.5, 9], [17.5, 9], [-17.5, -9.5]] as Array<[number, number]>) {
       b.cylindre([x, 0, z], 0.7, 1.2, "#B5623A", 8);
       for (let k = 0; k < 6; k++) b.boule([x + Math.sin(k * 1.9) * 0.6, 1.9 + (k % 3) * 0.5, z + Math.cos(k * 1.9) * 0.6], [0.7, 0.9, 0.7], "#4E9B54", 0, k);
@@ -625,7 +627,7 @@ function bureau(b: Batisseur, L: Batisseur) {
 
 // ================================================================== CHAMBRE D'ENFANT (souvenir)
 export const CHB = { x0: -9, x1: 9, z0: -8, z1: 7, h: 6.2 };
-export const LIT = { x0: -7.4, x1: 1.4, z0: -8, z1: -4.2, h: 1.5 };
+export const LIT = { x0: -7.4, x1: 1.4, z0: -8, z1: -4.2, h: 0.8 };
 function chambre(b: Batisseur, L: Batisseur) {
   b.dans(CHAMBRE, 0, () => {
     const R = CHB;
@@ -658,22 +660,25 @@ function chambre(b: Batisseur, L: Batisseur) {
     ext(b, R.x0 + 0.1, R.x0 + 0.5, 5.4, 5.7, -4.2, 2.2, COUL.laiton);
     // lit : cadre, tête, matelas, couverture bleue à étoiles, oreiller
     const Lt = LIT;
-    ext(b, Lt.x0, Lt.x1, 0.5, 1.0, Lt.z0, Lt.z1, "#7A4F2D");
-    ext(b, Lt.x0 - 0.3, Lt.x0 + 0.1, 0.4, 3.2, Lt.z0, Lt.z1, "#6A4326");
-    ext(b, Lt.x1 - 0.1, Lt.x1 + 0.1, 0.4, 2.0, Lt.z0, Lt.z1, "#6A4326");
-    ext(b, Lt.x0 + 0.1, Lt.x1 - 0.1, 1.0, 1.4, Lt.z0 + 0.05, Lt.z1 - 0.05, "#F2EAD6");
-    ext(b, Lt.x0 + 2.2, Lt.x1 - 0.05, 1.4, 1.62, Lt.z0 + 0.05, Lt.z1 - 0.02, "#3F6EA8");
-    ext(b, Lt.x0 + 2.2, Lt.x1 - 0.05, 1.55, 1.64, Lt.z1 - 0.5, Lt.z1 - 0.02, "#6C93C8");
-    for (let k = 0; k < 7; k++) ext(b, Lt.x0 + 2.8 + k * 0.62, Lt.x0 + 3.0 + k * 0.62, 1.63, 1.66, Lt.z0 + 0.4 + (k % 3) * 1.0, Lt.z0 + 0.6 + (k % 3) * 1.0, "#F4DA8C");
-    ext(b, Lt.x0 + 0.2, Lt.x0 + 1.9, 1.4, 1.95, Lt.z0 + 0.7, Lt.z1 - 0.7, "#FBF5E6");
-    for (const [x, z] of [[Lt.x0 + 0.2, Lt.z1 - 0.1], [Lt.x1 - 0.2, Lt.z1 - 0.1]] as Array<[number, number]>) ext(b, x - 0.15, x + 0.15, 0, 0.5, z - 0.15, z + 0.15, "#6A4326");
+    ext(b, Lt.x0, Lt.x1, 0.25, 0.5, Lt.z0, Lt.z1, "#7A4F2D");
+    ext(b, Lt.x0 - 0.3, Lt.x0 + 0.1, 0.0, 2.4, Lt.z0, Lt.z1, "#6A4326");
+    ext(b, Lt.x1 - 0.1, Lt.x1 + 0.1, 0.0, 1.2, Lt.z0, Lt.z1, "#6A4326");
+    ext(b, Lt.x0 + 0.1, Lt.x1 - 0.1, 0.5, 0.7, Lt.z0 + 0.05, Lt.z1 - 0.05, "#F2EAD6");
+    ext(b, Lt.x0 + 2.2, Lt.x1 - 0.05, 0.7, 0.8, Lt.z0 + 0.05, Lt.z1 - 0.02, "#3F6EA8");
+    ext(b, Lt.x0 + 2.2, Lt.x1 - 0.05, 0.75, 0.82, Lt.z1 - 0.5, Lt.z1 - 0.02, "#6C93C8");
+    for (let k = 0; k < 7; k++) ext(b, Lt.x0 + 2.8 + k * 0.62, Lt.x0 + 3.0 + k * 0.62, 0.81, 0.84, Lt.z0 + 0.4 + (k % 3) * 1.0, Lt.z0 + 0.6 + (k % 3) * 1.0, "#F4DA8C");
+    ext(b, Lt.x0 + 0.2, Lt.x0 + 1.9, 0.7, 1.0, Lt.z0 + 0.7, Lt.z1 - 0.7, "#FBF5E6");
+    // chaise du père, tirée contre le lit
+    ext(b, -5.6, -4.2, 0.5, 0.6, -3.8, -2.5, "#8A5B34");
+    for (const [x, z] of [[-5.55, -3.75], [-4.25, -3.75], [-5.55, -2.55], [-4.25, -2.55]] as Array<[number, number]>) ext(b, x - 0.05, x + 0.05, 0, 0.5, z - 0.05, z + 0.05, "#6A4326");
+    ext(b, -5.6, -4.2, 0.6, 1.7, -2.6, -2.5, "#8A5B34");
     // table de nuit, lampe ambre, photo du père
-    ext(b, 1.9, 3.7, 0, 1.9, -7.6, -5.8, "#7A4F2D");
-    ext(b, 1.8, 3.8, 1.9, 2.05, -7.7, -5.7, "#8A5B34");
-    ext(b, 2.1, 3.1, 2.05, 2.15, -7.2, -6.2, "#3A2A1C");
-    ext(b, 2.55, 2.65, 2.15, 3.0, -6.75, -6.65, COUL.laiton);
-    ext(L, 2.0, 3.2, 3.0, 3.9, -7.3, -6.1, "#FFC060", 1.6);
-    ext(b, 3.05, 3.7, 2.05, 2.7, -6.8, -6.5, "#5A3E26");
+    ext(b, 1.9, 3.7, 0, 0.95, -7.6, -5.8, "#7A4F2D");
+    ext(b, 1.8, 3.8, 0.95, 1.05, -7.7, -5.7, "#8A5B34");
+    ext(b, 2.1, 3.1, 1.05, 1.15, -7.2, -6.2, "#3A2A1C");
+    ext(b, 2.55, 2.65, 1.15, 1.95, -6.75, -6.65, COUL.laiton);
+    ext(L, 2.0, 3.2, 1.95, 2.75, -7.3, -6.1, "#FFC060", 1.6);
+    ext(b, 3.05, 3.7, 1.05, 1.75, -6.8, -6.5, "#5A3E26");
     // étagère aux jouets (dont la petite cloche) sur le mur du fond à droite
     ext(b, 4.2, 8.8, 3.4, 3.55, R.z0 + 0.1, R.z0 + 1.0, "#7A4F2D");
     ext(b, 4.2, 8.8, 4.9, 5.05, R.z0 + 0.1, R.z0 + 1.0, "#7A4F2D");
@@ -689,8 +694,8 @@ function chambre(b: Batisseur, L: Batisseur) {
     b.disque([-2.2, 0.05, -0.5], 1.4, "#B3472E", 28);
     ext(b, 3.8, 6.8, 0, 4.4, R.z1 - 0.2, R.z1, "#6A4326");
     ext(L, 4.0, 6.6, 0.05, 4.3, R.z1 - 0.28, R.z1 - 0.2, "#FFD79A", 1.0);
-    ext(b, 6.2, 8.6, 0, 1.2, 3.4, 5.2, "#8A5B34");
-    ext(b, 6.1, 8.7, 1.2, 1.35, 3.3, 5.3, "#6A4326");
+    ext(b, 6.2, 8.6, 0, 0.8, 3.4, 5.2, "#8A5B34");
+    ext(b, 6.1, 8.7, 0.8, 0.92, 3.3, 5.3, "#6A4326");
     // plafond : poutre et pose du ciel étoilé (décalque dans Decor)
     ext(b, R.x0, R.x1, R.h - 0.08, R.h, R.z0, R.z1, "#D9BC90");
   });

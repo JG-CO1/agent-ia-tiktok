@@ -60,10 +60,10 @@ export const POS_BU_FAL: V3 = bu([0, 0, -3.0]);
 export const POS_BU_NAR: V3 = bu([0.4, 0, 1.4]);
 export const POS_CL_NAR: V3 = ss([-16.2, 0, -8.5]); // le narrateur frotte un tableau (mur nord de la classe)
 export const POS_LIT_PETIT: V3 = ch([-3.9, 0, -6.1]);
-export const H_LIT_PETIT = 1.58;
+export const H_LIT_PETIT = 0.9;
 export const POS_PERE: V3 = ch([-4.9, 0, -3.15]);
 export const POS_PUITS_NAR: V3 = ss([105.2, 0, 1.4]);
-export const POS_PORTE_NAR: V3 = ss([87.2, 0, 0]);
+export const POS_PORTE_NAR: V3 = ss([86.4, 0, -1.9]);
 export const POS_AFFICHE: V3 = [0, 0, -6.5];
 /** Position d'un élève de l'anneau de l'Appel (angle a ; nord = π, là où se dresse le Diapason). */
 export const anneau = (r: number, a: number): V3 => [CERCLE[0] + r * Math.sin(a), 0, CERCLE[2] + r * Math.cos(a)];
@@ -116,6 +116,7 @@ export function evenements(mot: Mot): Record<string, number> {
     present1: mot(4, 11) - 0.5,
     present2: mot(4, 14) - 0.5,
     present3: mot(4, 17) - 0.5,
+    present4: mot(4, 28) - 0.3,
     verres: mot(4, 11),
     poussiere: mot(4, 14),
     pigeons: mot(4, 17),
@@ -169,6 +170,7 @@ export const passages = (ev: Record<string, number>): Passage[] => [
   { id: "n2", t: ev.present1, v: 0, niveau: 0 },
   { id: "n3", t: ev.present2, v: 0, niveau: 0 },
   { id: "n4", t: ev.present3, v: 0, niveau: 0 },
+  { id: "n5", t: ev.present4, v: 0, niveau: 0 },
 ];
 
 // ------------------------------------------------------------------ Aides de construction
@@ -287,15 +289,16 @@ export function habitants(mot: Mot): Habitant[] {
     const e = new Parcours()
       .at(ev.hall0 - 0.3, hl([x, 0, 1.2 + (i % 2) * 1.3]), NORD, "sourire")
       .va(ev.hall0 - 0.28, hl([x * 0.6, hEscalier(-2) , -2.1]), 4.4, NORD, "sourire")
-      .va(ev.hall0 + 0.5 + i * 0.07, hl([x * 0.6, H_PALIER, -14.4]), 5.2, NORD, "sourire", COURSE)
-      .saute(ev.haut0 - 0.1, ht([-13 + (i % 4) * 8.6, 0, -3 + Math.floor(i / 4) * 4.6 + 1.45]), NORD, "sourire", { mode: "assis", h: 1.3 });
+      ;
+    e.va(Math.max(ev.hall0 + 0.5 + i * 0.07, e.e[e.e.length - 1].t), hl([x * 0.6, H_PALIER, -14.4]), 3.6, NORD, "sourire", COURSE)
+      .saute(ev.haut0 - 0.02, ht([-13 + (i % 4) * 8.6, 0, -3 + Math.floor(i / 4) * 4.6 + 1.45]), NORD, "sourire", { mode: "assis", h: 0.56 });
     out.push(dep(`u${i + 1}`, tenueEleve(0, i + 1), 0.4 + i * 0.3, 0.8 + (i % 3) * 0.03, e.fin()));
   });
   // élèves déjà assis dans la classe haute (rangées du fond)
   for (let i = 0; i < 6; i++) {
     const c = i % 4;
     const r = 1 + Math.floor(i / 4);
-    const e = new Parcours().at(ev.haut0 - 1.0, ht([-13 + c * 8.6 + (i === 5 ? 1.4 : 0), 0, -3 + r * 4.6 + 1.45]), NORD, i % 2 ? "apaise" : "sourire", { mode: "assis", h: 1.3 });
+    const e = new Parcours().at(ev.haut0 - 1.0, ht([-13 + c * 8.6 + (i === 5 ? 1.4 : 0), 0, -3 + r * 4.6 + 1.45]), NORD, i % 2 ? "apaise" : "sourire", { mode: "assis", h: 0.56 });
     out.push(dep(`w${i + 1}`, tenueEleve(0, i + 9), 0.2 + i * 0.5, 0.82 + (i % 3) * 0.03, e.fin()));
   }
   // voix graves : trois élèves gris glissent vers l'arche du sous-sol
@@ -317,10 +320,7 @@ export function habitants(mot: Mot): Habitant[] {
     });
     e.saute(ev.bas0 + 0.2, hl([-18.5, 0, PORTE_SS[2] + 4.2]), OUEST, "triste")
       .va(ev.bas0 + 0.25, hl([-21.2, 0, PORTE_SS[2] + 0.5]), 2.4, OUEST, "triste")
-      .at(ev.moi0 + 1.0, hl([-21.2, 0, PORTE_SS[2] + 0.5]), OUEST, "triste")
-      .va(ev.moi0 + 1.1, hl([-25.5, 0, PORTE_SS[2]]), 2.8, OUEST, "triste")
-      .saute(ev.descend0 + 0.05, ss([-44.5, 7, 0]), EST, "triste")
-      .va(ev.descend0 + 0.07, ss([-37, 3.6, 0]), 3.4, EST, "triste")
+      .at(ev.classe0 - 0.12, hl([-21.2, 0, PORTE_SS[2] + 0.5]), OUEST, "triste")
       // la classe des Grondements : il frotte un tableau pendant que d'autres déjeunent par terre
       .saute(ev.classe0, POS_CL_NAR, NORD, "triste")
       .at(ev.bureau0 - 0.3, POS_CL_NAR, NORD, "triste")
@@ -336,7 +336,7 @@ export function habitants(mot: Mot): Habitant[] {
       // le soir : le couloir, la lanterne
       .saute(ev.corridor0, ss([16, 0, 0]), EST, "inquiet", { objet: "lanterne" })
       .va(ev.corridor0 + 0.02, ss([38, 0, 0]), 3.2, EST, "inquiet", { objet: "lanterne" })
-      .saute(ev.porte0 - 0.05, ss([77, 0, 0]), EST, "curieux", { objet: "lanterne" })
+      .saute(ev.porte0 - 0.05, ss([82, 0, -1.9]), EST, "curieux", { objet: "lanterne" })
       .va(ev.porte0 - 0.04, POS_PORTE_NAR, 2.4, EST, "curieux", { objet: "lanterne" })
       .at(ev.planches - 0.1, POS_PORTE_NAR, EST, "inquiet", { objet: "lanterne" })
       .at(ev.porteOuvre + 0.4, POS_PORTE_NAR, EST, "surpris", { objet: "lanterne" })
@@ -370,9 +370,9 @@ export function habitants(mot: Mot): Habitant[] {
     .saute(ev.note0 - 0.2, CACHE, 0, "neutre");
   out.push(dep("petit", T_PETIT, 0.7, E_PETIT, eP.fin(), { sansClin: true }));
   const ePe = new Parcours()
-    .at(ev.souvenir0, POS_PERE, NORD, "apaise")
-    .at(ev.chantePere0, POS_PERE, NORD, "sourire")
-    .at(ev.mort, POS_PERE, NORD, "triste");
+    .at(ev.souvenir0, POS_PERE, NORD + 0.55, "apaise")
+    .at(ev.chantePere0, POS_PERE, NORD + 0.55, "sourire")
+    .at(ev.mort, POS_PERE, NORD + 0.55, "triste");
   out.push(dep("pere", T_PERE, 0.4, E_PERE, ePe.fin(), { sansClin: true }));
 
   // ---------------- LES INDICES (scène 5) : la foule du matin qui fixe le zéro

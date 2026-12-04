@@ -743,7 +743,7 @@ function chambreMere(b: Batisseur, L: Batisseur) {
     const l = LIT_MERE;
     ext(b, l.x0 - 0.2, l.x1 + 0.2, 0, 5.2, l.z0 - 0.3, l.z0 - 0.05, C.boisM);
     ext(b, l.x0 - 0.4, l.x1 + 0.4, 5.2, 5.5, l.z0 - 0.35, l.z0, C.bois);
-    ext(b, l.x0 - 0.2, l.x1 + 0.2, 0, 2.6, l.z1 + 0.05, l.z1 + 0.3, C.boisM);
+    ext(b, l.x0 - 0.2, l.x1 + 0.2, 0, 1.95, l.z1 + 0.05, l.z1 + 0.3, C.boisM);
     ext(b, l.x0, l.x1, 0.55, l.h - 0.3, l.z0, l.z1, C.boisM);
     ext(b, l.x0 + 0.05, l.x1 - 0.05, l.h - 0.3, l.h + 0.1, l.z0 + 0.05, l.z1 - 0.05, "#EDD8A4");
     ext(b, l.x0 + 0.5, l.x1 - 0.5, l.h + 0.1, l.h + 0.45, l.z0 + 0.15, l.z0 + 1.45, "#F2E3BA"); // oreiller

@@ -147,7 +147,7 @@ export function cloche(T: number, ev: Record<string, number>): { angle: number; 
 // ------------------------------------------------------------------ Personnages : poses retouchées, bouche ouverte, accessoires
 type Retouche = { ry?: number; pose?: Pose; emotion?: Emotion; objet?: string; bouche?: number; opa?: number; teinte?: Teinte; cache?: boolean };
 const famille = (id: string) => (id === "nar" ? "nar" : id === "fal" ? "fal" : id === "pere" || id === "pereOr" ? "pere" : id === "petit" ? "petit" : "eleve");
-const hSeat = (e: number, siege = 1.3) => siege / e + 0.23;
+const hSeat = (e: number, siege = 0.42) => (siege + 0.04) / e;
 const vol = (T: number, a: number, b: number, f = 9) => (T >= a && T < b ? 0.55 + 0.4 * Math.sin(T * f) : 0);
 
 function retoucheBase(id: string, a: Acteur, T: number, ev: Record<string, number>, bouge: boolean): Retouche {
@@ -528,15 +528,15 @@ const Cour: React.FC<{ zones: ZonesEcole; T: number; frame: number; e: EtatConte
       {appel && <Img p={[0, 22.0, FZ + 1.3]} s={[26, 4.2]} map={texBanniere()} />}
       {/* la table aux verres (sous la marquise) : verres qui tremblent à chaque « Présent » */}
       <group position={TABLE_VERRES}>
-        <Bloc p={[0, 1.4, 0]} s={[4.6, 0.16, 1.7]} c="#8A6B45" t={tb} />
+        <Bloc p={[0, 0.92, 0]} s={[4.6, 0.16, 1.7]} c="#8A6B45" t={tb} />
         {[-2, 2].map((x) => (
-          <Bloc key={x} p={[x, 0.7, 0]} s={[0.16, 1.4, 1.3]} c="#4A3A28" t={tb} />
+          <Bloc key={x} p={[x, 0.46, 0]} s={[0.16, 0.92, 1.3]} c="#4A3A28" t={tb} />
         ))}
-        <Bloc p={[0, 1.52, 0]} s={[4.7, 0.04, 1.8]} c="#EAF0F2" t={tb} />
+        <Bloc p={[0, 1.02, 0]} s={[4.7, 0.04, 1.8]} c="#EAF0F2" t={tb} />
         {vx.map((x, i) => (
-          <Verre key={i} p={[x, 1.48, -0.25 + (i % 2) * 0.55]} T={T} amp={verresT} seed={i * 1.7} haut={0.55} />
+          <Verre key={i} p={[x, 0.98, -0.25 + (i % 2) * 0.55]} T={T} amp={verresT} seed={i * 1.7} haut={0.55} />
         ))}
-        <Bloc p={[-2.05, 1.8, 0.1]} s={[0.4, 0.62, 0.4]} c="#BFE6F6" opacite={0.55} />
+        <Bloc p={[-2.05, 1.3, 0.1]} s={[0.4, 0.62, 0.4]} c="#BFE6F6" opacite={0.55} />
       </group>
       <Tache p={[TABLE_VERRES[0], 0.09, TABLE_VERRES[2] + 0.2]} s={[9, 5]} c="#DFF2FF" o={0.25} />
       {/* LE DIAPASON */}
@@ -844,7 +844,7 @@ const Chambre: React.FC<{ zones: ZonesEcole; T: number; frame: number; e: EtatCo
   const liste = acteursDe(data, T, cam, "chambre", 60);
   const veille = 1 - 0.55 * k01(T, ev.mort, ev.mort + 1.2);
   const fa = data.acteur("pere", T);
-  const bouchePere: V3 = fa ? [fa.p[0] + 0.35, fa.p[1] + 2.9 * fa.echelle * 0.8, fa.p[2] + 0.5] : ch([-4.4, 3, -3]);
+  const bouchePere: V3 = fa ? locA(data, "pere", T, [0, 1.75, 0.62]) : ch([-4.6, 2.2, -3.6]);
   const chante = T >= ev.chantePere0 && T < ev.mort + 0.2;
   return (
     <>
@@ -852,10 +852,10 @@ const Chambre: React.FC<{ zones: ZonesEcole; T: number; frame: number; e: EtatCo
       <Zone g={zones.chambreLum} t={tl} />
       <Img p={ch([-8.68, 3.45, -1.0])} s={[5.2, 3.9]} map={texCielEtoile()} r={[0, Math.PI / 2, 0]} c="#FFFFFF" />
       <Img p={ch([0, 6.05, -0.5])} s={[17, 14]} map={texCielEtoile()} r={[Math.PI / 2, 0, 0]} o={0.35} />
-      <Img p={ch([3.04, 2.4, -6.65])} s={[0.62, 0.66]} map={texPhotoPere()} r={[0, -Math.PI / 2, 0]} />
-      <Lueur p={ch([2.6, 3.4, -6.7])} s={16} c="#FFB040" o={0.85 * veille} />
-      <Lueur p={ch([2.6, 3.4, -6.7])} s={34} c="#FF9A30" o={0.28 * veille} />
-      <Tache p={ch([-2.5, 1.7, -6.0])} s={[10, 5]} c="#FFB040" o={0.3 * veille} />
+      <Img p={ch([3.04, 1.4, -6.65])} s={[0.62, 0.66]} map={texPhotoPere()} r={[0, -Math.PI / 2, 0]} />
+      <Lueur p={ch([2.6, 2.3, -6.7])} s={16} c="#FFB040" o={0.85 * veille} />
+      <Lueur p={ch([2.6, 2.3, -6.7])} s={34} c="#FF9A30" o={0.28 * veille} />
+      <Tache p={ch([-2.5, 0.95, -6.0])} s={[10, 5]} c="#FFB040" o={0.3 * veille} />
       <Tache p={ch([0, 0.06, 0])} s={[18, 14]} c="#FFB040" o={0.22 * veille} />
       <Lueur p={ch([-8.4, 3.4, -1.0])} s={10} c="#9FB8FF" o={0.4} />
       <Poussiere T={T} centre={ch([0, 3, -2])} demi={[8, 3, 6]} n={90} opacite={0.5} couleur="#FFD9A0" taille={0.08} chute={0.03} />
