@@ -191,7 +191,7 @@
     ],
     "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 69,
@@ -201,15 +201,15 @@
     "youtube": {
       "id": "C6lf-0svb-A",
       "url": "https://youtube.com/shorts/C6lf-0svb-A",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-04T17:15:00Z",
-      "verifie_le": "2026-12-03T17:41:04.430Z"
+      "verifie_le": "2026-12-04T18:00:43.765Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715498418043553814",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-04T17:17:30.889Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-04T18:00:48.180Z"
     },
     "instagram": {
       "conteneur": "18178000837415126",
@@ -279,6 +279,11 @@
       "date": "2026-12-04T17:18:15.361Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-04T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgiONXaS2IG/"
+    },
+    {
+      "date": "2026-12-04T18:00:43.765Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
