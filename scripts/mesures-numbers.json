@@ -1,0 +1,14 @@
+{
+  "ecole": {
+    "silence apres le second zero (41.4-41.9)": [41.4, 41.9],
+    "coupure sur tu pars (56.7-57.7)": [56.7, 57.7],
+    "arpege fige / ouverture (0.0-1.2)": [0.0, 1.2],
+    "fin apres la voix (78.2-79.6)": [78.2, 79.6]
+  },
+  "toise": {
+    "arpege fige sur jamais (3.1-5.5)": [3.1, 5.5],
+    "silence avant Jamais revues (12.9-13.1)": [12.9, 13.09],
+    "accord majeur sur sourit (65.2-67.3)": [65.2, 67.3],
+    "dernier tick et fin (72.1-73.6)": [72.1, 73.59]
+  }
+}
