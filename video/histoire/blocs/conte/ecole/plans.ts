@@ -240,7 +240,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p5", t(SOUS, "la plaque de métal « SONNERIE » clouée sur la porte", "« Sonnerie » : le mot gravé", "gros plan fixe sur la plaque", "lanterne chaude", "vignette", "tintement métallique lointain, silence"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, "nuit", viser(mel3(S(85.3, 2.7, 0.1), S(86.4, 2.7, 0.0), k), S(89.85, 2.65, 0), mel(58, 50, k), 0.5, 0.45), 0.65);
+    return etat(c, "nuit", viser(mel3(S(84.0, 2.7, 0.1), S(84.9, 2.7, 0.0), k), S(89.85, 2.65, 0), mel(58, 54, k), 0.5, 0.45), 0.65);
   }),
   P("s06p6", t(SOUS, "le narrateur qui arrache les planches ; la porte cède", "« Derrière » : il tire de toutes ses forces, les planches tombent", "plan moyen, secousse à la chute des planches", "lanterne, poussière qui jaillit", "poussière, secousse", "arrachement de bois, clous qui tombent, souffle"), 5, 13, (c) => {
     const k = lisse(c.p);
@@ -286,14 +286,14 @@ export const PLANS: PlanGen[] = [
 
   // ======================= SCÈNE 8 — « Alors j'ai chanté la note de mon père. Le Diapason s'est affolé. Les vitres ont vibré. Et là-haut, la cloche s'est mise à sonner toute seule. »
   P("s08p1", t(APPEL, "le narrateur, micro devant la bouche, qui inspire", "« Alors » : il se décide", "gros plan de trois quarts, poussée lente", "froid, léger or sur les joues", "vignette", "souffle long, micro qui craque"), 7, 0, (c) => {
-    return etat(c, "cour", visage(c, "nar", 0.7, 2.55, [2.0, 4.2], [30, 42], 2.3, 0.42), 0.5);
+    return etat(c, "cour", visage(c, "nar", -0.7, 2.55, [3.0, 3.8], [30, 34], 2.3, 0.42), 0.5);
   }),
   P("s08p3", t(APPEL, "le visage du narrateur, larmes aux yeux, bouche ouverte sur la note", "« de mon père » : il chante pour lui", "gros plan de trois quarts bas", "or chaud sur le visage", "anneaux d'ondes dorées, lueur", "la note, vibrato léger"), 7, 6, (c) => {
     return etat(c, "cour", visage(c, "nar", -0.5, 2.05, [2.4, 2.0], [30, 26], 2.35, 0.4), 0.5);
   }),
   P("s08p4", t(APPEL, "le Diapason qui s'affole : fourche qui vibre, pavillon incandescent, chiffres qui défilent, étincelles", "« Le Diapason s'est affolé » : la machine déraille", "contre-plongée tremblante sur la machine", "rouge et or, étincelles", "secousses, étincelles, flash", "grincements, surcharge électrique, la note qui la traverse"), 7, 8, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([-6.2, 1.8, -1.6], [-5.0, 2.0, -2.8], k), [0, 6.0, -9], mel(58, 52, k), 0.5, 0.45), 0.45);
+    return etat(c, "cour", viser(mel3([-9, 5.6, -3.5], [-7.6, 6.4, -5], k), [0, 5.2, -9], mel(50, 44, k), 0.5, 0.45), 0.45);
   }),
   P("s08p6", t(APPEL, "la façade de verre : toutes les vitres scintillent et tremblent, bandeaux d'étage en folie", "« Les vitres ont vibré » : la façade entière vibre, Falsetto lâche son micro", "plan moyen sur Falsetto, la façade de verre qui tremble derrière lui", "éclats bleutés qui parcourent les vitres", "scintillement des vitres, secousses", "tintement de verres qui vibrent, bourdon"), 7, 12, (c) => {
     const k = lisse(c.p);
