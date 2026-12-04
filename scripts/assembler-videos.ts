@@ -55,7 +55,7 @@ const dureeFinale = Number(execFileSync("ffprobe", ["-v", "error", "-show_entrie
 
 // script.md
 const texte = recit.scenes.map((s) => s.texte).join(" ");
-const nb = texte.split(/\s+/).filter(Boolean).length;
+const nb = texte.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length; // les signes isolés (« » : ; ?) ne sont pas des mots
 const narration = Math.max(...min.mots.map((m) => m.fin));
 const accroche = min.mots.filter((m) => m.debut < 3).map((m) => m.texte).join(" ");
 fs.writeFileSync(
