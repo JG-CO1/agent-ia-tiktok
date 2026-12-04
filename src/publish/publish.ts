@@ -218,7 +218,7 @@ async function publishOne(ep: Episode, maintenant = false) {
       } else if (st.status === "PUBLISH_COMPLETE") {
         notes.push("TikTok : publié");
       } else {
-        notes.push(`TikTok : statut ${st.status} (vérifié à nouveau lors des stats)`);
+        notes.push(`TikTok : statut ${st.status} (relu au prochain passage)`);
       }
     } catch (e) {
       complete = false;
@@ -248,6 +248,45 @@ async function publishOne(ep: Episode, maintenant = false) {
   log(complete ? "ok" : "warn", "publication", `${ep.id} : ${notes.join(" | ")}`);
 }
 
+/** Accès aux épisodes dont la relecture des brouillons a besoin (remplacé par un dépôt en mémoire dans les tests). */
+export interface DepotEpisodes {
+  lister: () => string[];
+  charger: (id: string) => Episode;
+  enregistrer: (ep: Episode) => void;
+}
+
+/**
+ * Relit auprès de TikTok le statut des brouillons en attente : arrivée dans la boîte de réception, publication depuis
+ * l'appli, refus. Lancé à chaque passage de publication et aux statistiques.
+ * Constaté le 4/12/2026 : ces statuts n'étaient relus qu'aux statistiques (une fois par jour, et GitHub les a lancées
+ * avec 30 h de retard) ; la page des légendes affichait encore « à publier » 9 brouillons déjà publiés depuis l'appli.
+ * Un épisode n'est réécrit que si son statut a changé (un passage sans nouveauté ne crée pas de commit), et une
+ * erreur sur un épisode n'arrête pas les autres. Renvoie les identifiants des épisodes modifiés.
+ */
+export async function majBrouillonsTikTok(
+  lireStatut: (publish_id: string) => Promise<tt.PublishStatus> = tt.publishStatus,
+  depot: DepotEpisodes = { lister: listEpisodes, charger: loadEpisode, enregistrer: saveEpisode },
+): Promise<string[]> {
+  const modifies: string[] = [];
+  for (const id of depot.lister()) {
+    try {
+      const ep = depot.charger(id);
+      const t = ep.diffusion.tiktok;
+      if (!t || t.post_id || t.statut === "FAILED") continue; // jamais envoyé, déjà publié (vidéo connue) ou refusé
+      const st = await lireStatut(t.publish_id);
+      if (!st?.status) continue; // réponse sans statut : ne rien écrire (un episode.json sans statut TikTok serait invalide)
+      const post_id = st.publicaly_available_post_id?.[0]?.toString();
+      if (st.status === t.statut && !post_id) continue;
+      ep.diffusion.tiktok = { ...t, statut: st.status, post_id, verifie_le: new Date().toISOString(), ...(st.fail_reason ? { erreur: st.fail_reason } : {}) };
+      depot.enregistrer(ep);
+      modifies.push(id);
+    } catch {
+      /* statut indisponible : on réessaiera au passage suivant */
+    }
+  }
+  return modifies;
+}
+
 export async function publishDue(opts: { now?: boolean; only?: string } = {}) {
   const ids = opts.only ? [opts.only] : listEpisodes();
   let n = 0;
@@ -267,5 +306,12 @@ export async function publishDue(opts: { now?: boolean; only?: string } = {}) {
     await publishOne(ep, Boolean(opts.now));
   }
   log("info", "publication", n ? `${n} épisode(s) traité(s)` : "Aucun épisode à publier maintenant");
-  if (!opts.only) await rattraperInstagram();
+  if (!opts.only) {
+    await rattraperInstagram();
+    // En dernier : rien ne doit retarder un envoi. La page des légendes est refaite juste après, avec ces statuts.
+    if (chaine().publication.tiktok.actif) {
+      const maj = await majBrouillonsTikTok();
+      if (maj.length) log("ok", "tiktok", `Brouillons : statut mis à jour (${maj.join(", ")})`);
+    }
+  }
 }

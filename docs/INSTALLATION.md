@@ -220,6 +220,8 @@ production. La voix locale utilisée dans les vidéos de démonstration est volo
      chaque vidéo, la même que sur Instagram (texte, mention d'indépendance, hashtags), est donc à coller au
      moment de publier : page `https://jg-co1.github.io/agent-ia-tiktok/legendes.html` (bouton « Copier la
      description », mise à jour par les workflows), et commentaire de publication de l'issue de revue.
+     Le statut de chaque brouillon (arrivé dans la boîte, publié depuis l'app, refusé) est relu à chaque passage de
+     publication et aux statistiques : la page ne garde « à publier » que les brouillons qui restent à publier.
    - `direct` : publication sans passer par l'app, avec la description. **Sans l'audit TikTok « Direct Post », seule
      la visibilité privée est autorisée**, et seulement vers un compte lui-même privé (sinon erreur
      `unaudited_client_can_only_post_to_private_accounts`) : n'activer ce mode qu'après l'audit. Les *Content Sharing

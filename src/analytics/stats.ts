@@ -7,13 +7,13 @@
  */
 import path from "node:path";
 import { chaine } from "../lib/config";
-import { listEpisodes, loadEpisode, readJson, saveEpisode, writeJson } from "../lib/episodes";
+import { loadEpisode, readJson, saveEpisode, writeJson } from "../lib/episodes";
 import { log } from "../lib/log";
 import { DATA_DIR } from "../lib/paths";
 import * as ig from "../publish/instagram";
 import * as tt from "../publish/tiktok";
 import * as yt from "../publish/youtube";
-import { readHistory } from "../publish/publish";
+import { majBrouillonsTikTok, readHistory } from "../publish/publish";
 
 export interface EpisodeStats {
   id: string;
@@ -134,20 +134,8 @@ export async function collectStats() {
       log("warn", "stats", `TikTok indisponible : ${(e as Error).message}`);
     }
   }
-  // Met à jour les statuts TikTok en attente (brouillons publiés depuis l'app)
-  for (const id of listEpisodes()) {
-    try {
-      const ep = loadEpisode(id);
-      const t = ep.diffusion.tiktok;
-      if (t && !t.post_id && t.statut !== "FAILED") {
-        const st = await tt.publishStatus(t.publish_id);
-        ep.diffusion.tiktok = { ...t, statut: st.status, post_id: st.publicaly_available_post_id?.[0]?.toString(), verifie_le: new Date().toISOString() };
-        saveEpisode(ep);
-      }
-    } catch {
-      /* statut indisponible : on réessaiera */
-    }
-  }
+  // Met à jour les statuts TikTok en attente (brouillons publiés depuis l'app) ; aussi fait à chaque passage de publication
+  if (c.publication.tiktok.actif) await majBrouillonsTikTok();
   for (const h of hist) {
     if (Date.now() - new Date(h.date).getTime() > 45 * 86400e3) continue; // au-delà, les chiffres bougent peu
     let ep;
