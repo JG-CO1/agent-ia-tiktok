@@ -197,7 +197,7 @@
     ],
     "commentaire_epingle": "Quel écran tu designerais en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 67,
@@ -207,9 +207,9 @@
     "youtube": {
       "id": "ba9UVpslVZY",
       "url": "https://youtube.com/shorts/ba9UVpslVZY",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-04T07:15:00Z",
-      "verifie_le": "2026-12-03T17:39:29.139Z"
+      "verifie_le": "2026-12-04T07:17:40.780Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715343085102155798",
@@ -290,6 +290,11 @@
       "date": "2026-12-04T07:16:16.615Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-04T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (vérifié à nouveau lors des stats) | Instagram : Reel publié https://www.instagram.com/reel/DghJUqXy6hb/"
+    },
+    {
+      "date": "2026-12-04T07:17:40.780Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
