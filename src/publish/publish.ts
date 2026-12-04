@@ -312,6 +312,7 @@ export async function publishDue(opts: { now?: boolean; only?: string } = {}) {
     if (chaine().publication.tiktok.actif) {
       const maj = await majBrouillonsTikTok();
       if (maj.length) log("ok", "tiktok", `Brouillons : statut mis à jour (${maj.join(", ")})`);
+      else log("info", "tiktok", "Brouillons en attente : aucun changement de statut");
     }
   }
 }
