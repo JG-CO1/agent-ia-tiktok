@@ -67,6 +67,12 @@ import { MondeStatuecraque, cielStatuecraque } from "./conte/statuecraque/Decor"
 import { sonsStatuecraque } from "./conte/statuecraque/sons";
 import { preparer as preparerStatuecraque } from "./conte/statuecraque/mise";
 
+import { MondeEcole, cielEcole } from "./conte/ecole/Decor";
+import { sonsEcole } from "./conte/ecole/sons";
+import { preparer as preparerEcole } from "./conte/ecole/mise";
+import { MondeToise, cielToise } from "./conte/toise/Decor";
+import { sonsToise } from "./conte/toise/sons";
+import { preparer as preparerToise } from "./conte/toise/mise";
 import { MondeReggae, cielReggae } from "./conte/reggae/Decor";
 import { sonsReggae } from "./conte/reggae/sons";
 import { preparer as preparerReggae } from "./conte/reggae/mise";
@@ -108,6 +114,8 @@ export const SCENES: Record<string, MiseEnScene> = {
   prenomvivant: { Monde: MondePrenomvivant, ciel: cielPrenomvivant, sons: sonsPrenomvivant, preparer: preparerPrenomvivant },
   bruitsphonk: { Monde: MondeBruitsphonk, ciel: cielBruitsphonk, sons: sonsBruitsphonk, preparer: preparerBruitsphonk },
   statuecraque: { Monde: MondeStatuecraque, ciel: cielStatuecraque, sons: sonsStatuecraque, preparer: preparerStatuecraque },
+  ecole: { Monde: MondeEcole, ciel: cielEcole, sons: sonsEcole, preparer: preparerEcole },
+  toise: { Monde: MondeToise, ciel: cielToise, sons: sonsToise, preparer: preparerToise },
   reggae: { Monde: MondeReggae, ciel: cielReggae, sons: sonsReggae, preparer: preparerReggae },
   dansemiroir: { Monde: MondeDansemiroir, ciel: cielDansemiroir, sons: sonsDansemiroir, preparer: preparerDansemiroir },
   bebeshorloge: { Monde: MondeBebeshorloge, ciel: cielBebeshorloge, sons: sonsBebeshorloge, preparer: preparerBebeshorloge },
