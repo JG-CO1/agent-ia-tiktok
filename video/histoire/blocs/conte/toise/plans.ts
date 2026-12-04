@@ -197,7 +197,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p5", t(`${CUISINE} ; les deux jambages du cadre, couverts de traits au crayon, âges et mois annotés`, "le garçon au premier plan", "il découvre les traits de crayon : « couvert de traits au crayon »", "travelling latéral le long du cadre", "halo de lanterne qui glisse sur les marques", "poussière", "crayon qui gratte, pad sombre"), 4, 15, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cuisine", viser(mel3(K(-3.8, 2.8, -5.4), K(3.8, 2.8, -5.4), k), mel3(K(-1.9, 2.5, -8.7), K(1.9, 2.5, -8.7), k), 40, 0.5, 0.45), 0.5);
+    return etat(c, "cuisine", viser(mel3(K(-3.8, 3.8, -5.6), K(3.8, 3.8, -5.6), k), mel3(K(-1.9, 2.5, -8.7), K(1.9, 2.5, -8.7), k), 40, 0.5, 0.45), 0.5);
   }),
   P("s05p6", t(`${CUISINE} ; colonne de gauche du cadre : traits du garçon, de 0 à 12 ans`, "le garçon, lanterne levée", "ses traits montent année après année : « Les miens montaient »", "inclinaison vers le haut le long de la colonne", "halo de crayon qui monte", "poussière", "l'arpège de Numbers MONTE"), 4, 20, (c) => {
     const k = lisse(c.p);
