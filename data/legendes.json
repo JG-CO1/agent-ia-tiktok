@@ -20,16 +20,6 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-04-3-managed-agents-bedrock",
-      "titre": "Claude Managed Agents arrive en bêta sur Amazon Bedrock",
-      "format": "actu",
-      "heure_tiktok": "2026-12-04T17:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Claude Managed Agents est en bêta sur Amazon Bedrock : AWS l'opère et facture, IAM contrôle l'accès. Tu ferais tourner quel agent chez AWS ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #managedagents #apprendresurtiktok",
-      "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
-    },
-    {
       "id": "2026-12-05-1-agent-skills-addy",
       "titre": "agent-skills : des skills pour que Claude Code code proprement",
       "format": "decouverte",
@@ -82,6 +72,15 @@
       "etat": "a_venir",
       "legende": "Claude Code 2.1.335 ajoute claude mcp add --web : un serveur MCP distant devient un connecteur claude.ai depuis ton terminal, sur les offres payantes. Tu branches quel serveur MCP en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
+    },
+    {
+      "id": "2026-12-04-3-managed-agents-bedrock",
+      "titre": "Claude Managed Agents arrive en bêta sur Amazon Bedrock",
+      "format": "actu",
+      "heure_tiktok": "2026-12-04T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Managed Agents est en bêta sur Amazon Bedrock : AWS l'opère et facture, IAM contrôle l'accès. Tu ferais tourner quel agent chez AWS ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #managedagents #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
     },
     {
       "id": "2026-12-04-2-review-md-relecture-service",
