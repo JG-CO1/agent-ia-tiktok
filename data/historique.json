@@ -1352,6 +1352,33 @@
         "permalien": "https://www.instagram.com/reel/DghJUqXy6hb/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-04-2-review-md-relecture-service",
+      "date": "2026-12-04T13:00:00+01:00",
+      "titre": "REVIEW.md : une idée de service de relecture à tester",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : des relectures de code qui suivent les règles du client grâce à REVIEW.md dans Claude Code 2.1.333",
+      "sources": [
+        "https://code.claude.com/docs/en/changelog",
+        "https://registry.npmjs.org/@anthropic-ai/claude-code"
+      ],
+      "youtube": {
+        "id": "J9EVKmsQVdg",
+        "url": "https://youtube.com/shorts/J9EVKmsQVdg",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715435037948217366",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17923870848463604",
+        "permalien": "https://www.instagram.com/reel/DghyxCIhC-h/",
+        "statut": "publie"
+      }
     }
   ]
 }
