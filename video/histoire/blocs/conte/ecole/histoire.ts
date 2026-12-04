@@ -389,7 +389,7 @@ export function habitants(mot: Mot): Habitant[] {
   });
 
   // ---------------- LE PÈRE EN SURIMPRESSION DORÉE (très bref, dans le beffroi, à côté de la cloche)
-  out.push(dep("pereOr", T_PERE, 0.5, E_PERE, new Parcours().at(ev.pereOr0, [-14.2, 42.1, -31], OUEST, "apaise").fin(), { fantome: true, sansClin: true }));
+  out.push(dep("pereOr", T_PERE, 0.5, E_PERE, new Parcours().at(ev.pereOr0, [-16.6, 42.1, -31], OUEST, "apaise").fin(), { fantome: true, sansClin: true }));
 
   // ---------------- la lueur du père dans la cloche n'est qu'un décor (voir Decor) ; la porte condamnée aussi
   void [CERCLE, CLASSE, PODIUM, ss, ht, hl, bu];

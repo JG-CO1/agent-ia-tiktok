@@ -177,7 +177,7 @@ export const PLANS: PlanGen[] = [
   // ======================= SCÈNE 4 — « Mon père avait la voix la plus grave de la ville. Chaque soir, il me chantait la même note pour m'endormir. Il est mort il y a cinq ans. Cette note, c'est tout ce qui me reste de lui. »
   P("s04p1", t("chambre d'enfant chaude : lit, veilleuse ambre, fenêtre étoilée, tapis rond", "un homme large penché sur le lit d'un petit garçon (le père)", "« Mon père » : le souvenir du soir", "plan large par-dessus le lit où dort l'enfant, glissé vers le visage du père", "lumière ambre de la veilleuse, ciel étoilé à la fenêtre", "teinte chaude, poussière dorée, vignette douce", "nappe chaude de cordes graves"), 3, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(K(2.8, 3.0, -7.2), K(-2.0, 2.5, -7.3), k), mel3(K(-4.2, 1.2, -5.0), A(c, "pere", [0, 2.0, 0.3]), lisse(entre(c.p, 0.3, 1))), mel(56, 44, k), 0.5, 0.45), 0.4);
+    return etat(c, "chambre", viser(mel3(K(-1.6, 3.5, -7.7), K(-3.0, 3.1, -7.6), k), mel3(K(-3.9, 1.0, -5.6), A(c, "pere", [0, 1.75, 0.5]), lisse(entre(c.p, 0.3, 1))), mel(60, 52, k), 0.5, 0.45), 0.4);
   }),
   P("s04p4", t("chambre d'enfant, la fenêtre étoilée avec la vieille tour au loin", "(aucun)", "« Chaque soir » : la fenêtre sur la nuit, la vieille tour qui veille", "plan fixe sur la fenêtre, léger rapprochement", "bleu nuit de la fenêtre contre l'ambre", "étoiles, vignette", "grillons, basse chaude"), 3, 11, (c) => {
     const k = lisse(c.p);
@@ -185,11 +185,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p5", t("chambre d'enfant", "le père qui chante, la bouche entrouverte ; des anneaux d'or sortent de sa bouche", "« chantait la même note » : la berceuse en ondes dorées", "plan rapproché de trois quarts, anneaux dans le cadre", "ambre et or", "anneaux d'ondes dorées, notes", "la note grave de la berceuse"), 3, 15, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(K(-1.0, 2.6, -6.1), K(-2.3, 2.4, -5.5), k), A(c, "pere", [0, 2.0, 0.5]), mel(36, 32, k), 0.5, 0.42), 0.4);
+    return etat(c, "chambre", viser(mel3(K(-6.4, 3.2, -7.7), K(-5.4, 2.9, -7.5), k), A(c, "pere", [0, 1.75, 0.55]), mel(54, 46, k), 0.5, 0.42), 0.4);
   }),
   P("s04p7", t("chambre d'enfant", "le père qui s'efface peu à peu, la veilleuse qui faiblit", "« Il est mort » : le père devient transparent", "plan moyen de profil, léger recul", "ambre qui s'éteint", "fondu de la silhouette, vignette qui se resserre", "la note qui s'étire et s'éteint"), 3, 21, (c) => {
     const k = lisse(c.p);
-    return etat(c, "chambre", viser(mel3(K(0.4, 2.8, -6.4), K(-1.6, 2.5, -6.0), k), A(c, "pere", [0, 1.6, 0.2]), mel(46, 40, k), 0.5, 0.45), 0.5 + 0.2 * k);
+    return etat(c, "chambre", viser(mel3(K(-0.6, 2.8, -2.6), K(0.4, 2.9, -2.8), k), A(c, "pere", [0, 1.3, 0.2]), mel(56, 50, k), 0.5, 0.45), 0.5 + 0.2 * k);
   }),
   P("s04p8", t("chambre d'enfant, le lit désormais vide", "le narrateur aujourd'hui, debout devant le lit, la main sur le cœur", "« Cette note » : tout ce qui lui reste", "plan rapproché de face, immobile", "ambre pâle, étoiles à la fenêtre", "vignette", "la note seule, très douce"), 3, 29, (c) => {
     return etat(c, "chambre", visage(c, "nar", -0.5, 2.70, [4.2, 3.6], [38, 34], 2.35, 0.42), 0.55);
@@ -210,7 +210,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p4", t(COUR, "premier plan : des verres d'eau sur une table ; au fond le narrateur qui dit « Présent »", "« Les verres tremblent » : l'eau frémit, les verres tintent", "plan bas, les verres en avant-plan, le narrateur flou au fond", "lumière froide sous la marquise", "verres qui tremblent, rides dans l'eau", "tintements de verres, « Présent » grave au loin"), 4, 11, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([5.6, 1.35, -12.2], [8.8, 1.35, -12.4], k), mel3([6.0, 1.15, -14.2], [8.8, 1.15, -14.2], k), mel(34, 30, k), 0.5, 0.5), 0.5);
+    return etat(c, "cour", viser(mel3([5.4, 1.6, -9.8], [9.0, 1.6, -10.0], k), mel3([6.0, 1.2, -14.2], [8.6, 1.2, -14.2], k), mel(36, 30, k), 0.5, 0.5), 0.5);
   }),
   P("s05p5", t(COUR, "la marquise vue de dessous, poussière et plâtre qui tombent dans la lumière", "« La poussière tombe » : des éclats de plâtre et un nuage fin", "plan en contre-plongée sous la marquise", "rai de lumière sur la poussière", "poussière qui tombe, éclats", "craquement léger, ruissellement de poussière"), 4, 14, (c) => {
     const k = lisse(c.p);
@@ -222,7 +222,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p7", t(COUR, "le groupe d'élèves tournés vers l'écran, le regard vide, personne ne lève la tête", "« Personne ne regarde » : ils fixent le chiffre", "plan de face sur la foule, léger glissement", "froid, pâle", "vignette", "murmures étouffés, bourdon"), 4, 22, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([2.2, 3.0, -6.2], [1.0, 2.8, -5.6], k), mel3([-1.0, 2.0, 0.0], [0.5, 2.0, -1.5], k), mel(50, 44, k), 0.5, 0.42), 0.5);
+    return etat(c, "cour", viser(mel3([10.6, 2.3, -3.4], [9.8, 2.3, -5.6], k), mel3([-1.5, 2.0, -5.5], [-1.0, 2.1, -6.5], k), mel(46, 40, k), 0.5, 0.42), 0.5);
   }),
   P("s05p9", t(COUR, "gros plan sur l'écran : le « 0 » rouge", "« mon zéro » : le chiffre qui l'enferme", "plan serré fixe sur le zéro, poussée lente", "rouge sur noir", "flash rouge, vignette", "ding grave, écho"), 4, 28, (c) => {
     const k = lisse(c.p);
@@ -240,7 +240,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p5", t(SOUS, "la plaque de métal « SONNERIE » clouée sur la porte", "« Sonnerie » : le mot gravé", "gros plan fixe sur la plaque", "lanterne chaude", "vignette", "tintement métallique lointain, silence"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, "nuit", viser(mel3(S(86.0, 2.8, 2.6), S(86.9, 2.7, 1.6), k), S(89.85, 2.65, 0), mel(28, 22, k), 0.5, 0.45), 0.65);
+    return etat(c, "nuit", viser(mel3(S(85.3, 2.7, 0.1), S(86.4, 2.7, 0.0), k), S(89.85, 2.65, 0), mel(58, 50, k), 0.5, 0.45), 0.65);
   }),
   P("s06p6", t(SOUS, "le narrateur qui arrache les planches ; la porte cède", "« Derrière » : il tire de toutes ses forces, les planches tombent", "plan moyen, secousse à la chute des planches", "lanterne, poussière qui jaillit", "poussière, secousse", "arrachement de bois, clous qui tombent, souffle"), 5, 13, (c) => {
     const k = lisse(c.p);
@@ -256,7 +256,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p11", t(PUITS, "le narrateur de face, les yeux brillants de larmes, devant les initiales de son père", "« celles de mon père » : il comprend", "gros plan de face, immobile", "doré chaud sur le visage", "lueur dorée, vignette", "la note grave de la berceuse, très lointaine"), 5, 26, (c) => {
     const k = lisse(c.p);
-    return etat(c, "sous", viser(mel3(S(106.4, 2.3, 3.6), S(106.1, 2.2, 3.0), k), A(c, "nar", [0, 2.1, 0]), mel(32, 26, k), 0.5, 0.42), 0.55);
+    return etat(c, "sous", viser(mel3(S(106.5, 2.2, 3.6), S(106.3, 2.1, 2.9), k), A(c, "nar", [0, 2.3, 0.3]), mel(52, 44, k), 0.5, 0.42), 0.55);
   }),
 
   // ======================= SCÈNE 7 — « Vendredi, Appel solennel. Devant toute l'école, monsieur Falsetto me tend le micro : « Dis Présent. Encore zéro, et tu pars. » »
@@ -272,13 +272,12 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "cour", viser(mel3(A(c, "fal", [3.0, 1.2, 5.2]), A(c, "fal", [2.4, 1.6, 4.4]), k), A(c, "fal", [0, 3.3, 0]), mel(42, 36, k), 0.5, 0.42), 0.5);
   }),
-  P("s07p6", t(APPEL, "le micro au bout du bras de Falsetto, face à la bouche du narrateur", "« le micro » : l'objet qui juge", "gros plan sur le micro puis relevé sur le visage de Falsetto", "froid, reflet métallique", "vignette", "larsen, souffle dans le micro"), 6, 11, (c) => {
+  P("s07p6", t(APPEL, "le micro au bout du bras de Falsetto, face à la bouche du narrateur", "« le micro » : l'objet qui juge", "plan de profil entre Falsetto et le narrateur : le micro tendu au bout du bras", "froid, reflet métallique", "vignette", "larsen, souffle dans le micro"), 6, 11, (c) => {
     const k = lisse(c.p);
-    const hand = A(c, "fal", [-0.68, 1.75, 0.95]);
-    return etat(c, "cour", viser(mel3(A(c, "fal", [-1.6, 2.2, 2.6]), A(c, "fal", [-1.0, 2.3, 3.4]), k), mel3(hand, A(c, "fal", [0, 2.35, 0]), lisse(entre(c.p, 0.45, 0.85))), mel(26, 34, k), 0.5, 0.45), 0.5);
+    return etat(c, "cour", viser(mel3(A(c, "fal", [-3.8, 1.9, 1.0]), A(c, "fal", [-3.0, 2.0, 1.7]), k), A(c, "fal", [-0.3, 2.1, 1.5]), mel(44, 38, k), 0.5, 0.45), 0.5);
   }),
   P("s07p8", t(APPEL, "le visage du narrateur, tendu, les yeux fixes", "« Encore zéro » : la menace", "gros plan de face, poussée lente", "froid, léger contre-jour", "vignette forte", "silence, battement de cœur"), 6, 16, (c) => {
-    return etat(c, "cour", visage(c, "nar", -0.3, 2.65, [3.0, 2.3], [34, 28], 2.35, 0.42), 0.6);
+    return etat(c, "cour", visage(c, "nar", -0.3, 2.65, [3.6, 3.0], [38, 34], 2.35, 0.42), 0.6);
   }),
   P("s07p9", t(APPEL, "le cercle des élèves, certains ricanent ; Falsetto et le narrateur au centre", "« tu pars » : tout le monde attend la chute", "plan large bas depuis l'intérieur du cercle", "froid", "vignette", "silence, ricanements étouffés"), 6, 19, (c) => {
     const k = lisse(c.p);
@@ -307,11 +306,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s08p9", t(APPEL, "la cloche de bronze dans l'arcade du beffroi : elle commence à se balancer, les pigeons fuient", "« la cloche » : elle bouge toute seule", "plan fixe frontal sur l'arcade du beffroi", "ciel pâle, bronze sombre qui s'éclaire", "pigeons en vol, flash doré", "premier battement de cloche, souffle d'ailes"), 7, 19, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([-20, 45.5, -13], [-20, 45.2, -16], k), [-20, 44.3, -31], mel(38, 34, k), 0.5, 0.45), 0.4);
+    return etat(c, "cour", viser(mel3([-20, 46.4, -4], [-19, 46.2, -6], k), [-20, 47.0, -31], mel(27, 24, k), 0.5, 0.45), 0.4);
   }),
   P("s08p10", t(APPEL, "la cloche qui se balance de plus en plus, personne à portée de corde", "« toute seule » : aucune corde, aucune main", "plan rapproché oblique sur la cloche", "bronze qui se réchauffe", "oscillation, lueur dorée naissante", "grand coup de cloche, résonance"), 7, 24, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([-12.4, 44.0, -20], [-13.4, 44.4, -22], k), [-20, 44.6, -31], mel(40, 34, k), 0.5, 0.45), 0.4);
+    return etat(c, "cour", viser(mel3([-11, 46.0, -5], [-12.5, 46.2, -8], k), [-20, 46.8, -31], mel(28, 24, k), 0.5, 0.45), 0.4);
   }),
 
   // ======================= SCÈNE 9 — « Elle n'a pas sonné : elle a chanté. La berceuse de mon père, note pour note. Il était le sonneur de l'école ; sa voix était restée dans la cloche. Seule la mienne savait la réveiller. Et vous, quelle voix de votre famille reconnaîtriez-vous entre mille ? »
@@ -332,15 +331,15 @@ export const PLANS: PlanGen[] = [
   }),
   P("s09p5", t(APPEL, "la cloche vue de l'intérieur du beffroi, poutre de bois, bronze qui oscille", "« Il était » : la cloche d'où tout vient", "plan oblique depuis la corniche du beffroi", "bronze et or", "anneaux d'ondes, poussière dorée", "la berceuse, plus proche"), 8, 16, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([-12.8, 43.8, -22.5], [-13.6, 44.4, -23.5], k), [-20, 44.6, -31], mel(44, 40, k), 0.5, 0.45), 0.4);
+    return etat(c, "cour", viser(mel3([-17.6, 45.4, -5], [-17.4, 45.0, -8], k), [-17.8, 45.2, -31], mel(30, 27, k), 0.5, 0.45), 0.4);
   }),
   P("s09p7", t(APPEL, "la cloche rayonnante d'or, balancement ample", "« sa voix était restée » : la voix du père dans le bronze", "plan en contre-plongée, balancement", "or dense", "anneaux d'ondes, halo", "la berceuse, bronze vibrant"), 8, 23, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([-26, 38, -13], [-24, 40, -16], k), [-20, 44.2, -31], mel(46, 40, k), 0.5, 0.45), 0.4);
+    return etat(c, "cour", viser(mel3([-28, 46.2, -6], [-26, 46.4, -9], k), [-20, 46.9, -31], mel(28, 24, k), 0.5, 0.45), 0.4);
   }),
   P("s09p8", t(APPEL, "la cloche vue de près, le bronze qui vibre", "« dans la cloche » : la voix du père, enfermée", "poussée lente vers le bronze", "or incandescent", "anneaux d'ondes, halo", "résonance grave"), 8, 27, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cour", viser(mel3([-20, 44.6, -15.5], [-20, 44.6, -21.5], k), [-20, 45.0, -31], mel(38, 32, k), 0.5, 0.45), 0.4);
+    return etat(c, "cour", viser(mel3([-20, 47.0, -12], [-20, 47.0, -16], k), [-20, 46.9, -31], mel(22, 18, k), 0.5, 0.45), 0.4);
   }),
   P("s09p9", t(APPEL, "le narrateur, tête levée, les yeux vers la cloche", "« Seule la mienne » : son regard monte", "plan rapproché de trois quarts bas", "or sur le visage", "lueur dorée", "la berceuse, une dernière fois"), 8, 30, (c) => {
     return etat(c, "cour", visage(c, "nar", -0.9, 2.00, [2.5, 2.0], [32, 28], 2.35, 0.42), 0.5);

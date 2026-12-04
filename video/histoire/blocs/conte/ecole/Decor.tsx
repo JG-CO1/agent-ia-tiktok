@@ -609,8 +609,7 @@ const Cour: React.FC<{ zones: ZonesEcole; T: number; frame: number; e: EtatConte
       {/* le père, en surimpression dorée, très bref : lueur et silhouette dans le beffroi */}
       {pereOr && (
         <>
-          <Lueur p={[CLOCHE[0] + 5.8, 44.8, CLOCHE[2] + 1.5]} s={26} c="#FFC84A" o={0.7 * Math.sin(Math.PI * entre(T, ev.pereOr0, ev.pereOr1))} />
-          <Img p={[CLOCHE[0] + 5.8, 45.5, CLOCHE[2] + 3.2]} s={[10, 12]} map={texPhotoPere()} add o={0.55 * Math.sin(Math.PI * entre(T, ev.pereOr0, ev.pereOr1))} c="#FFD27A" ordre={8} />
+          <Lueur p={[CLOCHE[0] + 3.8, 45.0, CLOCHE[2] - 3.4]} s={16} c="#FFC84A" o={0.5 * Math.sin(Math.PI * entre(T, ev.pereOr0, ev.pereOr1))} />
         </>
       )}
       {lampes.map((l, i) => (

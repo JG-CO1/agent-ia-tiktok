@@ -175,7 +175,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p8", t("chambre de la mère : grand lit, édredon rouille, armoire de robes trop longues, bougies, fenêtre à la lune", "la mère couchée sur le dos, endormie, les talons-plateformes qui dépassent de l'édredon", "même endormie elle porte ses talons : « même pour dormir »", "travelling du pied du lit vers son visage, montée lente", "clair de lune bleu, bougies ambrées", "poussière froide", "tick-tock qui ralentit, respiration"), 3, 30, (c) => {
     const k = lisse(c.p);
-    return etat(c, "mere", viser(mel3(M(4.2, 3.9, 4.6), M(1.7, 3.8, 0.0), k), mel3(M(0, 2.3, 0.4), M(0, 2.6, -2.3), k), mel(56, 44, k), 0.5, 0.46), 0.5);
+    return etat(c, "mere", viser(mel3(M(4.2, 3.9, 4.6), M(1.7, 3.8, 0.0), k), mel3(M(0, 2.3, 0.4), M(0, 2.6, -2.3), k), mel(56, 44, k), 0.5, 0.34), 0.5);
   }),
 
   // ======================= SCÈNE 5 — « Un soir, derrière le papier peint de la cuisine, j'ai trouvé l'ancien cadre de porte, couvert de traits au crayon. Les miens montaient. Ceux de ma mère descendaient. »
@@ -233,7 +233,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "cuisine", viser(mel3(K(4.4, 3.4, -1.4), K(3.4, 3.2, -2.2), k), K(-0.8, 2.7, -6.0), mel(56, 50, k), 0.5, 0.45), 0.55);
   }),
-  P("s07p2", t(CUISINE, `${FILS} (à gauche) et ${MERE} (à droite) face à face devant le cadre`, "elle ne dit rien, il la regarde : « Sans un mot »", "plan d'ensemble de profil, immobile", "lanterne, halo ambré sur les deux visages", "vignette", "tic-tac seul, silence"), 6, 3, (c) => etat(c, "cuisine", viser(K(-0.35, 3.3, -0.2), K(-0.35, 2.7, -5.8), 46, 0.5, 0.45), 0.5)),
+  P("s07p2", t(CUISINE, `${FILS} (à gauche) et ${MERE} (à droite) face à face devant le cadre`, "elle ne dit rien, il la regarde : « Sans un mot »", "plan d'ensemble de profil, immobile", "lanterne, halo ambré sur les deux visages", "vignette", "tic-tac seul, silence"), 6, 3, (c) => etat(c, "cuisine", viser(K(-0.35, 4.2, 2.4), K(-0.35, 2.7, -5.8), 52, 0.5, 0.45), 0.5)),
   P("s07p3", t(CUISINE, MERE, "elle se penche et retire un talon puis l'autre, à genoux presque : « retiré ses talons »", "plan moyen qui descend avec elle jusqu'aux pieds", "lanterne, ombre qui s'allonge", "vignette, léger éclat doré", "deux « toc » de talons posés, tic-tac"), 6, 8, (c) => {
     const k = lisse(entre(c.T, evD(c).talonsRetires, evD(c).talonsRetires + 1.1));
     return etat(c, "cuisine", viser(K(0.4, mel(3.2, 1.2, k), -1.0), mel3(relA(c, "mere", [0, 2.1, 0]), relA(c, "mere", [0, 0.7, 0]), k), 50, 0.5, 0.45), 0.5);
@@ -244,7 +244,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p5", t(CUISINE, `${MERE} (1,48 m) et ${FILS} (1,59 m) face à face, les deux paires de souliers par terre`, "on voit enfin leur vraie différence : « un mètre quarante-huit »", "plan d'ensemble à hauteur d'yeux, léger recul", "lanterne ambrée, ombres douces", "étiquette « 1,48 m »", "piano sur « quarante-huit », cordes qui gonflent"), 6, 17, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cuisine", viser(mel3(K(-0.35, 3.7, 0.5), K(-0.35, 3.6, 1.6), k), K(-0.35, 2.4, -5.8), mel(52, 54, k), 0.5, 0.46), 0.5);
+    return etat(c, "cuisine", viser(mel3(K(-0.35, 4.3, 2.4), K(-0.35, 4.0, 3.6), k), K(-0.35, 2.4, -5.8), mel(54, 56, k), 0.5, 0.46), 0.5);
   }),
   P("s07p6", t(CUISINE, FILS, "il réalise : il est plus grand qu'elle depuis des mois : « Depuis des mois »", "plan rapproché en contre-plongée, poussée lente", "lanterne, éclat dans les yeux", "vignette", "tic-tac, cordes"), 6, 20, (c) => etat(c, "cuisine", faceA(c, "fils", [4.8, 3.9], 3.0, 0.9, 38, 2.45, 0.42), 0.5)),
   P("s07p7", t(CUISINE, `vue subjective du garçon sur sa mère, minuscule sous lui`, "il la regarde de haut, elle lève les yeux : « j'étais le plus grand »", "plongée subjective sur le sommet de sa tête, poussée lente", "lanterne, halo chaud", "vignette", "cordes qui gonflent"), 6, 23, (c) => {
@@ -265,7 +265,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s08p4", t(CUISINE, `${MERE} et ${FILS} de profil`, "sa main monte caresser sa joue : « forcer à nous arrêter »", "plan d'ensemble de profil, poussée lente", "lanterne, halo doux", "vignette douce", "piano seul"), 7, 12, (c) => {
     const k = lisse(c.p);
-    return etat(c, "cuisine", viser(mel3(K(-0.35, 3.5, -0.2), K(-0.35, 3.2, -1.8), k), K(-0.35, 2.4, -5.8), mel(46, 36, k), 0.5, 0.46), 0.45);
+    return etat(c, "cuisine", viser(mel3(K(-0.35, 4.4, 3.6), K(-0.35, 4.0, 2.4), k), K(-0.35, 2.5, -5.8), mel(50, 46, k), 0.5, 0.46), 0.45);
   }),
   P("s08p5", t(CUISINE, `${MERE}, le regard mouillé`, "elle sourit à travers ses larmes : « Moi »", "gros plan, poussée lente", "lanterne chaude", "vignette", "une note de piano qui tremble"), 7, 16, (c) => etat(c, "cuisine", faceA(c, "mere", [2.8, 1.9], 2.4, 0.3, 30, 2.3), 0.5)),
   P("s08p6", t(CUISINE, `${MERE} et ${FILS} côte à côte`, "elle ne baisse pas les yeux : « je n'ai pas voulu »", "orbite lente autour des deux, légère montée", "lanterne chaude, ombre douce", "vignette", "dernière note de piano qui tremble sur « voulu »"), 7, 19, (c) => {
@@ -278,12 +278,12 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, "place", viser(mel3(L(-9.5, 1.8, 11.5), L(-6.0, 2.2, 6.0), k), mel3(L(-1.5, 3.2, -1.0), L(0, 3.6, -4.5), k), mel(60, 54, k), 0.5, 0.46), 0.5);
   }),
-  P("s09p2", t(`${PLACE}, au crépuscule`, "les pieds nus de la mère qui montent vers l'estrade, ceux du garçon près d'elle", "ses petits pieds nus claquent doucement sur les pavés puis sur le bois : « exige les pieds nus »", "travelling très bas devant ses pieds", "lanterne chaude, pavés bleutés", "vignette", "pas nus sur les pavés puis sur le bois, tension sourde"), 8, 4, (c) => etat(c, "place", viser(relA(c, "mere", [-1.5, 0.7, 3.8]), relA(c, "mere", [0, 0.3, 0.2]), 48, 0.5, 0.5), 0.5)),
+  P("s09p2", t(`${PLACE}, au crépuscule`, "les pieds nus de la mère qui montent vers l'estrade, ceux du garçon près d'elle", "ses petits pieds nus claquent doucement sur les pavés puis sur le bois : « exige les pieds nus »", "travelling très bas devant ses pieds", "lanterne chaude, pavés bleutés", "vignette", "pas nus sur les pavés puis sur le bois, tension sourde"), 8, 4, (c) => etat(c, "place", viser(relA(c, "mere", [-3.6, 1.1, 5.4]), relA(c, "mere", [0, 0.7, 0.2]), 54, 0.5, 0.5), 0.5)),
   P("s09p3", t("estrade de la Toise au crépuscule, stalle de droite", `${MERE.replace("talons-plateformes", "pieds nus")}`, "elle sourit : « Ma mère sourit »", "plan moyen de face, poussée lente", "lanterne chaude sur son visage", "vignette douce", "accord de Numbers en MAJEUR sur « sourit »"), 8, 8, (c) => etat(c, "place", faceA(c, "mere", [5.6, 4.2], 2.3, 0.9, 36, 2.2), 0.45)),
   P("s09p4", t("estrade de la Toise au crépuscule", `${MERE.replace("talons-plateformes", "pieds nus")}, souriante`, "son sourire reste parfait, comme si de rien n'était : « comme si de rien n'était »", "gros plan, poussée lente", "lanterne chaude", "vignette douce", "accord majeur tenu"), 8, 12, (c) => etat(c, "place", faceA(c, "mere", [3.8, 2.8], 2.4, 0.5, 30, 2.3), 0.45)),
   P("s09p5", t("estrade de la Toise au crépuscule, deux stalles", "la mère à droite, le garçon à gauche, pieds nus, les curseurs au-dessus", "elle lui sourit, il garde les yeux baissés : « Elle ne m'a pas dit »", "plan large frontal, poussée lente", "lanternes allumées, ciel bleu", "vignette", "l'arpège compte un dernier cran"), 8, 16, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(mel3(L(0, 3.9, 7.0), L(0, 3.8, 5.0), k), L(0, 3.2, -5.0), mel(66, 62, k), 0.5, 0.45), 0.5);
+    return etat(c, "place", viser(mel3(L(0, 4.4, 16), L(0, 4.0, 12.5), k), L(0, 3.2, -5.0), mel(74, 68, k), 0.5, 0.45), 0.5);
   }),
   P("s09p6", t("colonne graduée de la Toise, plaques « 1,59 » et « 1,48 »", "le portique seul : les deux curseurs très éloignés", "l'écart : onze centimètres : « combien de centimètres »", "plan frontal qui avance vers l'écart", "laiton éclairé, lanternes", "vignette", "tick d'horloge, note grave"), 8, 22, (c) => {
     const k = lisse(c.p);
@@ -291,7 +291,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s09p7", t("estrade au crépuscule : le garçon et sa mère, vus de très bas", "leurs quatre pieds nus, l'un grand, l'autre petit", "ils attendent côte à côte : « il lui reste »", "plan très bas frontal, glissement latéral", "lanternes chaudes, pavés bleutés", "vignette", "silence, une note tenue"), 8, 26, (c) => {
     const k = lisse(c.p);
-    return etat(c, "place", viser(mel3(L(-2.0, 0.9, 3.0), L(2.0, 1.0, 2.6), k), mel3(L(-4.6, 1.2, -5.0), L(4.6, 1.1, -5.0), k), 58, 0.5, 0.5), 0.5);
+    return etat(c, "place", viser(mel3(L(-2.4, 0.9, 0.6), L(2.4, 1.0, 0.4), k), mel3(L(-4.6, 1.2, -5.0), L(4.6, 1.1, -5.0), k), 58, 0.5, 0.5), 0.5);
   }),
   P("s09p8", t(`${PLACE}, au crépuscule`, "la mère et le garçon, minuscules devant la grande Toise", "la question tombe : « Et vous »", "grue qui recule et monte, plan très large", "lanternes allumées, ciel violet", "vignette", "une note de piano + tick d'horloge sur « Et vous »"), 8, 28, (c) => {
     const k = lisse(c.p);
