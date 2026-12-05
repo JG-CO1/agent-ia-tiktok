@@ -320,3 +320,6 @@
 {"date":"2026-12-05T14:00:38.666Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-05T14:00:41.641Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-05-1-agent-skills-addy, 2026-12-05-2-migration-sonnet-4-5-service)"}
 {"date":"2026-12-05T14:00:41.972Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier"}
+{"date":"2026-12-05T15:39:24.026Z","niveau":"ok","etape":"stats","message":"55 épisode(s) suivis"}
+{"date":"2026-12-05T15:39:24.613Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-05.md (44 vidéo(s))"}
+{"date":"2026-12-05T15:39:25.183Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier (inchangé)"}
