@@ -85,6 +85,12 @@ import { preparer as preparerBebeshorloge } from "./conte/bebeshorloge/mise";
 import { MondeFaimmemoire, cielFaimmemoire } from "./conte/faimmemoire/Decor";
 import { sonsFaimmemoire } from "./conte/faimmemoire/sons";
 import { preparer as preparerFaimmemoire } from "./conte/faimmemoire/mise";
+import { MondeHotel, cielHotel } from "./conte/hotel/Decor";
+import { sonsHotel } from "./conte/hotel/sons";
+import { preparer as preparerHotel } from "./conte/hotel/mise";
+import { MondePhoto, cielPhoto } from "./conte/photo/Decor";
+import { sonsPhoto } from "./conte/photo/sons";
+import { preparer as preparerPhoto } from "./conte/photo/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -120,6 +126,8 @@ export const SCENES: Record<string, MiseEnScene> = {
   dansemiroir: { Monde: MondeDansemiroir, ciel: cielDansemiroir, sons: sonsDansemiroir, preparer: preparerDansemiroir },
   bebeshorloge: { Monde: MondeBebeshorloge, ciel: cielBebeshorloge, sons: sonsBebeshorloge, preparer: preparerBebeshorloge },
   faimmemoire: { Monde: MondeFaimmemoire, ciel: cielFaimmemoire, sons: sonsFaimmemoire, preparer: preparerFaimmemoire },
+  hotel: { Monde: MondeHotel, ciel: cielHotel, sons: sonsHotel, preparer: preparerHotel },
+  photo: { Monde: MondePhoto, ciel: cielPhoto, sons: sonsPhoto, preparer: preparerPhoto },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

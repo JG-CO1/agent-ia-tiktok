@@ -1,7 +1,7 @@
 /**
  * Assemble les livrables d'une vidéo du lot 2 dans videos/video-0N-<slug>/ :
  *   final.mp4 · script.md · storyboard.md · assets/ (sous-titres, minutage, récit) · audio/ (voix, sons utilisés)
- * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque|reggae-remede|ecole-diapason|regle-toise|danse-miroir|bebes-horloge|faim-memoire>
+ * Usage : npx tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque|reggae-remede|ecole-diapason|regle-toise|hotel-chambre31|regle-photo|danse-miroir|bebes-horloge|faim-memoire>
  * Prérequis : voix + rendu faits (histoires/sorties/<id>/<id>.mp4) ; le storyboard est (re)généré ici.
  */
 import fs from "node:fs";
@@ -27,13 +27,15 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "reggae-remede": { n: "19", slug: "reggae-remede", dossier: "reggae" },
   "ecole-diapason": { n: "20", slug: "ecole-diapason", dossier: "ecole" },
   "regle-toise": { n: "21", slug: "regle-toise", dossier: "toise" },
+  "hotel-chambre31": { n: "22", slug: "hotel-chambre31", dossier: "hotel" },
+  "regle-photo": { n: "23", slug: "regle-photo", dossier: "photo" },
   "danse-miroir": { n: "16", slug: "danse-miroir", dossier: "dansemiroir" },
   "bebes-horloge": { n: "17", slug: "bebes-horloge", dossier: "bebeshorloge" },
   "faim-memoire": { n: "18", slug: "faim-memoire", dossier: "faimmemoire" },
 };
 const id = process.argv[2];
 const cible = CIBLES[id];
-if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque|reggae-remede|ecole-diapason|regle-toise|danse-miroir|bebes-horloge|faim-memoire>");
+if (!cible) throw new Error("Usage : tsx scripts/assembler-videos.ts <mot-secret|telephone|messages|prenom-unique|interdit-sortir|hamburger-interdit|ville-interdite|mur-silence|prenom-argent|monstre-porte|objets-trouves|masques|prenom-vivant|bruits-phonk|statue-craque|reggae-remede|ecole-diapason|regle-toise|hotel-chambre31|regle-photo|danse-miroir|bebes-horloge|faim-memoire>");
 const src = path.resolve("histoires/sorties", id);
 const mp4 = path.join(src, `${id}.mp4`);
 if (!fs.existsSync(mp4)) throw new Error(`MP4 introuvable (rendre d'abord) : ${mp4}`);
