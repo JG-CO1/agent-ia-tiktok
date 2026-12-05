@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — poses propres au récit (conventions de conte/poses.ts : bras x < 0 = vers l'avant, x ≈ -π = levés ;
+ * « Règle n°2 : une seule photo par maison » — poses propres au récit (conventions de conte/poses.ts : bras x < 0 = vers l'avant, x ≈ -π = levés ;
  * z > 0 = vers l'extérieur ; pli < 0 = coude plié vers l'avant ; torse > 0 = penché en avant ; jambe x < 0 = cuisse vers l'avant ; tête [lacet, tangage],
  * tangage > 0 = regard baissé). Aucune pose n'est figée : respiration, léger balancement.
  */

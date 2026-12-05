@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — personnages (habitants) et événements calés sur les mots (scène 1 = indice 0 ; `npx tsx scripts/mots.ts regle-photo`).
+ * « Règle n°2 : une seule photo par maison » — personnages (habitants) et événements calés sur les mots (scène 1 = indice 0 ; `npx tsx scripts/mots.ts regle-photo`).
  * Apparences FIXES : le narrateur (garçon de 12 ans, sweat rouge corail, jean pastel, cheveux châtains, échelle 0,9), sa mère (trentaine, robe jaune, chignon,
  * échelle 1,0), monsieur Étienne = le père (≈ 40 ans, cardigan vert, ceinture d'outils, barbe courte, échelle 1,08), la famille de la voisine (mère en rose,
  * père en bleu — celui que la maison efface —, petite fille lavande) et quelques passants pastel.
@@ -224,7 +224,9 @@ export function habitants(mot: Mot): Habitant[] {
     .at(ev.s6 - 0.2, N(cN.lx, 0, cN.lz), nR(cN.dir), "triste", { mode: "assis", h: H_ASSIS / E_GAR })
     // scène 6 : devant le mur, il décroche la photo
     .saute(ev.s6 - 0.05, nP(0, -9.4), nR(PI), "neutre")
-    .at(ev.rue7 - 1.6, nP(0, -9.4), nR(PI), "larmes")
+    .at(ev.decroche + 0.4, nP(0, -9.4), nR(PI), "neutre")
+    .va(ev.decroche + 0.4, nP(0, -8.3), 1.1, nR(PI), "neutre")
+    .at(ev.rue7 - 1.6, nP(0, -8.3), nR(PI), "larmes")
     .va(ev.rue7 - 1.6, nP(3.9, -2.3), 3.7, nR(0), "larmes")
     .at(ev.s8 - 0.35, nP(3.9, -2.3), nR(0), "triste")
     // scène 8 : la nuit, dehors
@@ -308,13 +310,13 @@ export function habitants(mot: Mot): Habitant[] {
 
   // ---------------- FLASH-BACK (suggéré) : le père photographie la mère et le bébé, puis la maison l'oublie
   const tf0 = ev.avait - 0.2;
-  const ppF: V3 = [-9.2, 0.2, 0.6];
-  const pmF: V3 = [-14.8, 0.04, -0.2];
+  const ppF: V3 = [-10.6, 0.2, 0.6];
+  const pmF: V3 = [-13.6, 0.04, -0.2];
   out.push(dep("peF", T_PERE, 0.7, E_PERE, new Parcours()
     .at(-1, LOIN, 0, "neutre")
     .saute(tf0, ppF, Math.atan2(pmF[0] - ppF[0], pmF[2] - ppF[2]), "sourire", { objet: "ph_appareil" })
     .at(ev.oubliePere - 0.1, ppF, Math.atan2(pmF[0] - ppF[0], pmF[2] - ppF[2]), "neutre")
-    .va(ev.oubliePere + 0.1, [-6.2, 0.2, 2.6], 1.8, EST, "neutre", { objet: "" })
+    .va(ev.oubliePere + 0.1, [-6.2, 0.2, 2.6], 2.8, EST, "neutre", { objet: "" })
     .saute(ev.rue7 - 0.4, LOIN, 0, "neutre")
     .fin(), { fantome: true }));
   out.push(dep("meF", T_MERE, 0.9, E_MERE, new Parcours()

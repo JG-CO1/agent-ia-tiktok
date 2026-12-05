@@ -16,6 +16,8 @@ import {
   construireHotel, crochetCle, ha, lieuDe, re, co, ca, cv, type Lieu, type ZonesHotel,
 } from "./monde";
 import { Foule, acteursDe } from "./persos";
+import { eclat, zChariot } from "./temps";
+export { eclairs, eclat, zChariot } from "./temps";
 import { Chariot, ChaiseHaute, Cle31, Etincelles, Grille, Lettre3D, Mobile, Nuage, Notes, Plan, Poussiere, Porte31, Tablier } from "./objets";
 import {
   FICHE, FICHE_LIGNES, LETTRE, REGISTRE_LIGNE31, angleAiguille, repete, texBoutons, texCadran, texCalendrier, texDamier, texEnseigne, texFenetre, texFichePapier, texFicheLigne,
@@ -32,17 +34,6 @@ const tc = (t: Teinte, k = 1) => new THREE.Color(Math.min(1.2, t[0] * k), Math.m
 type Props = { zones: ZonesHotel; T: number; frame: number; e: EtatConte; data: DonneesConte };
 const plus = (p: V3, d: V3): V3 => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
 const vacille = (T: number, s: number, a = 0.12) => 1 + a * (Math.sin(T * 9.1 + s * 3.7) * 0.5 + Math.sin(T * 23.3 + s * 1.9) * 0.3 + Math.sin(T * 5.3 + s) * 0.2);
-
-/** Instants des éclairs du souvenir (tempête) — partagés avec les plans. */
-export const eclairs = (ev: Record<string, number>): number[] => [ev.tempete - 0.55, ev.tempete + 0.45, ev.partie + 0.05];
-export const eclat = (T: number, ev: Record<string, number>): number => {
-  let m = 0;
-  for (const t of eclairs(ev)) {
-    const d = T - t;
-    if (d >= 0 && d < 0.9) m = Math.max(m, Math.exp(-d * 7) * (0.6 + 0.4 * Math.abs(Math.sin(d * 36))));
-  }
-  return m;
-};
 
 // ------------------------------------------------------------------ Cartes de lecture devant la caméra
 /** Pose les enfants dans un plan perpendiculaire à l'axe de la caméra (profondeur d), taille d'écran = fractions de la hauteur. */
@@ -106,6 +97,37 @@ const HudFiche: React.FC<{ e: EtatConte; T: number; data: DonneesConte }> = ({ e
           </>
         );
       }}
+    </Hud>
+  );
+};
+
+let _ligne: THREE.Texture | null = null;
+const texLigne = () => {
+  if (!_ligne) {
+    _ligne = texRegistre().clone();
+    _ligne.repeat.set(0.88, 0.17);
+    _ligne.offset.set(0.06, 1 - 0.585 - 0.085);
+    _ligne.needsUpdate = true;
+  }
+  return _ligne;
+};
+/** La ligne 31 du registre, agrandie en bandeau (lisible sur téléphone). */
+const HudLigne: React.FC<{ e: EtatConte; T: number; data: DonneesConte }> = ({ e, T, data }) => {
+  const ev = data.ev;
+  const o = k01(T, ev.ligneNom - 0.15, ev.ligneNom + 0.2) * (1 - k01(T, ev.cleBrille - 0.6, ev.cleBrille - 0.3));
+  if (o <= 0.003) return null;
+  const ar = (1536 * 0.88) / (1080 * 0.17);
+  return (
+    <Hud e={e} d={1.5}>
+      {(W, H) => (
+        <>
+          <mesh position={[0, (0.5 - 0.3) * H, -0.001]} renderOrder={99}>
+            <planeGeometry args={[W * 0.99, ((0.94 * W) / ar) * 1.45]} />
+            <meshBasicMaterial color="#1A0A0C" transparent opacity={0.8 * o} depthTest={false} depthWrite={false} fog={false} />
+          </mesh>
+          <HudPlan W={W} H={H} sx={0.5} sy={0.3} hf={(0.94 * W) / ar / H} ar={ar} tex={texLigne()} o={o} ordre={100} />
+        </>
+      )}
     </Hud>
   );
 };
@@ -208,7 +230,7 @@ const Facade: React.FC<Props> = ({ zones, T, e, data }) => {
 const Hall: React.FC<Props> = ({ zones, T, frame, e, data }) => {
   const ev = data.ev;
   const cam = e.cam.pos;
-  const nuit3 = k01(T, ev.trois - 0.4, ev.trois + 0.3);
+  const nuit3 = k01(T, ev.trois - 0.4, ev.trois + 0.3) * (1 - k01(T, ev.s7 + 0.5, ev.s7 + 1.0));
   const tn = mix3([1.06, 0.93, 0.8], [0.5, 0.48, 0.64], nuit3);
   const tl = mix3([1.28, 1.12, 0.92], [0.72, 0.64, 0.66], nuit3);
   const d = zones.dHall;
@@ -375,7 +397,7 @@ const Restaurant: React.FC<{ zones: ZonesHotel; T: number; frame: number; e: Eta
       </mesh>
       <Aiguilles p={re(HORLOGE_R.x, HORLOGE_R.y, HORLOGE_R.z + 0.05)} r={HORLOGE_R.r} h={hm.h} m={hm.m} />
       <Lueur p={re(HORLOGE_R.x, HORLOGE_R.y, HORLOGE_R.z + 1.6)} s={8 + 7 * sonne} c="#FFD79A" o={0.22 + 0.6 * sonne} />
-      <mesh position={re(CALENDRIER.x, CALENDRIER.y, CALENDRIER.z + 0.02)}>
+      <mesh position={re(CALENDRIER.x, CALENDRIER.y, CALENDRIER.z + 0.14)}>
         <planeGeometry args={[CALENDRIER.w, CALENDRIER.h]} />
         <meshBasicMaterial map={texCalendrier()} color={tc(tn, 1.1)} toneMapped={false} />
       </mesh>
@@ -435,11 +457,11 @@ const Couloir: React.FC<Props> = ({ zones, T, frame, e, data }) => {
   // chariot de la femme de chambre (souvenir) : roule jusqu'à la porte 31
   const tC = ev.s7 + 0.2;
   const chariot = T >= tC && T < ev.s8 - 0.2;
-  const zc = mel(6, -25.4, 1 - Math.pow(1 - entre(T, tC, ev.nom + 3.2), 2.2));
+  const zc = zChariot(T, ev);
   const tablierBanc = T >= ev.s8 - 2;
   const lettreOreiller = T >= ev.s8 - 2 && T < ev.l1 - 0.3;
   const sousPorte = (1 - ouvert) * (0.5 + 0.2 * Math.sin(T * 1.7));
-  const ombreMere = k01(T, ev.tempete + 1.0, ev.tempete + 1.4) * (1 - k01(T, ev.partie + 1.4, ev.partie + 1.8));
+  const ombreMere = k01(T, ev.tempete + 0.9, ev.tempete + 1.2) * (1 - k01(T, ev.partie + 0.9, ev.partie + 1.3));
   const dawnFx = aube;
   const bx = (BERCEAU.x0 + BERCEAU.x1) / 2;
   const bz = (BERCEAU.z0 + BERCEAU.z1) / 2;
@@ -593,7 +615,7 @@ const Cabine: React.FC<Props> = ({ zones, T, frame, e, data }) => {
   const tn: Teinte = [1.02, 0.9, 0.76];
   const tl: Teinte = [1.3, 1.12, 0.88];
   const liste = acteursDe(data, T, cam, (p) => lieuDe(p) === "cabine", 60);
-  const ouv = 1 - k01(T, ev.ascFerme + 0.55, ev.ascFerme + 1.25);
+  const ouv = 1 - k01(T, ev.ascFerme + 0.1, ev.ascFerme + 0.9);
   // descente : repères de la gaine qui défilent vers le haut
   const t0 = ev.etage + 0.9;
   const t1 = ev.cave + 0.35;
@@ -609,7 +631,7 @@ const Cabine: React.FC<Props> = ({ zones, T, frame, e, data }) => {
       <Zone g={zones.cabine} t={tn} />
       <Zone g={zones.cabineLum} t={tl} />
       {/* panneau de commandes : boutons S, 0, 1, 2, 3 (le « 3 » n'est jamais pressé) */}
-      <mesh position={ca(3.69, 1.95, 2.3)} rotation={[0, -PI / 2, 0]}>
+      <mesh position={ca(3.57, 1.95, 2.3)} rotation={[0, -PI / 2, 0]}>
         <planeGeometry args={[0.8, 2.0]} />
         <meshBasicMaterial map={texBoutons(allume)} color={tc(tn, 1.1)} toneMapped={false} />
       </mesh>
@@ -707,6 +729,7 @@ export const MondeHotel: React.FC<{ e: EtatConte; frame: number; data: DonneesCo
       {lieu === "cabine" && <Cabine zones={zones} T={T} frame={frame} e={e} data={data} />}
       {lieu === "cave" && <Cave zones={zones} T={T} frame={frame} e={e} data={data} />}
       <HudTitre e={e} T={T} />
+      <HudLigne e={e} T={T} data={data} />
       <HudFiche e={e} T={T} data={data} />
       <HudLettre e={e} T={T} data={data} />
     </>

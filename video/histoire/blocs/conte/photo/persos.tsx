@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — personnages dessinés : poses retouchées instant par instant (narrateur, mère, monsieur Étienne, famille de la
+ * « Règle n°2 : une seule photo par maison » — personnages dessinés : poses retouchées instant par instant (narrateur, mère, monsieur Étienne, famille de la
  * voisine, silhouettes du flash-back), accessoires aplats (chignon, barbe, ceinture d'outils, cardigan, jupes, couettes), visage EFFACÉ (bloc blanc) et
  * opacité fantôme. `acteurAff` donne l'acteur tel qu'il est dessiné : les caméras doivent viser celui-là.
  */
@@ -223,7 +223,7 @@ export function photoMain(data: DonneesConte, T: number): PhotoMain | null {
   // face (photo) vers lui avant le retournement, dos écrit vers lui après (la caméra derrière son épaule voit le côté qui lui fait face)
   const ryFace = a.ry + Math.PI * (1 - flip);
   const lift = k01(T, ev.decroche + 0.15, ev.decroche + 0.85);
-  const h = 2.35 + 0.1 * Math.sin(T * 1.7) * 0 + (1 - lift) * 0.9;
+  const h = 3.0 + (1 - lift) * 0.5;
   const d = 1.2 + (1 - lift) * 0.6;
   const p: V3 = [a.p[0] + Math.sin(a.ry) * d * e, a.p[1] + h * e, a.p[2] + Math.cos(a.ry) * d * e];
   return { p, ry: ryFace, echelle: 0.82 };
@@ -314,11 +314,11 @@ const Accessoires: React.FC<{ id: string; t: Teinte; zone: "corps" | "tete"; eff
 };
 
 /** Visage effacé : un bloc blanc, lisse, à la place du visage. */
-const VisageBlanc: React.FC<{ k: number; t: Teinte }> = ({ k, t }) => {
-  if (k < 0.01) return null;
+const VisageBlanc: React.FC<{ k: number; t: Teinte; o: number }> = ({ k, t, o }) => {
+  if (k < 0.01 || o < 0.02) return null;
   return (
     <>
-      <Bloc p={[0, 0.5, 0.415]} s={[0.84, 0.84, 0.04 + 0.03 * k]} c="#F8F6F0" t={[1.1 * t[0], 1.1 * t[1], 1.1 * t[2]]} opacite={Math.min(1, k)} brut />
+      <Bloc p={[0, 0.5, 0.415]} s={[0.84, 0.84, 0.04 + 0.03 * k]} c="#F8F6F0" t={[1.1 * t[0], 1.1 * t[1], 1.1 * t[2]]} opacite={Math.min(1, k) * o} brut />
     </>
   );
 };
@@ -364,7 +364,7 @@ export const Perso: React.FC<{ l: Lite; frame: number; t: Teinte; T: number; ev:
         <Accessoires id={id} t={t} zone="corps" efface={a.efface} />
         <group position={[0, 1.0, 0]} rotation={[tang, lacet, 0, "YXZ"]}>
           <Accessoires id={id} t={t} zone="tete" efface={a.efface} />
-          <VisageBlanc k={a.efface} t={t} />
+          <VisageBlanc k={a.efface} t={t} o={a.opacite} />
         </group>
       </group>
     </Avatar>

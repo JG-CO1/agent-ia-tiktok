@@ -183,12 +183,12 @@ function retouchePaul(a: Acteur, T: number, ev: Record<string, number>, mv: bool
     }
     r.pose = seq(T, [
       [-1, (t) => posePaul(t, g, [0, 0.1])],
-      [mot(5, 3) + 0.15, (t) => posePaulFouille(t, k01(t, mot(5, 3) + 0.15, mot(5, 3) + 0.55))],
+      [ev.arrCave + 0.1, (t) => posePaulFouille(t, k01(t, ev.arrCave + 0.1, ev.arrCave + 0.45))],
       [ev.fiche - 0.7, (t) => posePaulTend(t, k01(t, ev.fiche - 0.7, ev.fiche - 0.1))],
       [ev.fiche + 0.45, (t) => posePaulEmu(t, g)],
       [ev.nom, (t) => posePaul(t, g, [0.1, 0.18])],
     ], 0.3);
-    r.objet = T >= mot(5, 3) + 0.5 && T < ev.fiche + 0.35 ? "fiche" : "";
+    r.objet = T >= ev.arrCave + 0.5 && T < ev.fiche + 0.35 ? "fiche" : "";
     return r;
   }
   // couloir : il donne la clé, puis s'éloigne
@@ -303,7 +303,7 @@ function mains(id: string, a: Acteur, T: number, ev: Record<string, number>, t: 
     }
     if (o === "lettre") {
       const serre = T >= ev.l3 + 0.3;
-      mainD = <Comp m={pose.brasD}><group position={[0.38, 0.45, 0.14]}><Lettre3D s={serre ? 0.38 : 0.36} rev={[0, 0, 0]} /></group></Comp>;
+      mainD = <Comp m={pose.brasD}><group position={serre ? [0.3, -0.12, 0.22] : [0.38, 0.45, 0.14]}><Lettre3D s={serre ? 0.3 : 0.36} rev={[0, 0, 0]} /></group></Comp>;
     }
   } else if (id === "serveur") {
     mainD = <Comp m={pose.brasD}><group position={[0.5, 0.15, 0.25]}><Plateau t={t} /></group></Comp>;

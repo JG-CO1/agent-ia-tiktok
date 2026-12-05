@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — objets du récit : cadre photo (face et dos manuscrit), échelle, appareil à minuteur (LED rouge, chiffres),
+ * « Règle n°2 : une seule photo par maison » — objets du récit : cadre photo (face et dos manuscrit), échelle, appareil à minuteur (LED rouge, chiffres),
  * boîte à gâteau, assiette fumante, bébé emmailloté, cœurs flottants. Particules partagées (copies légères des briques de faimmemoire).
  */
 import React from "react";

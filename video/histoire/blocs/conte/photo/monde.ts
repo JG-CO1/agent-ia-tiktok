@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — décor fixe en blocs pastel (ombrage cuit par face), UN seul lieu continu :
+ * « Règle n°2 : une seule photo par maison » — décor fixe en blocs pastel (ombrage cuit par face), UN seul lieu continu :
  *   LA RUE (axe z) : chaussée lavande, trottoirs crème, pelouses vert printemps, maisons mignonnes alignées de part et d'autre (façades à x = ±19), lampadaires,
  *                    cerisiers en fleurs, haies et barrières blanches, collines pastel au loin. Chaque maison a un cadre posé dans une fenêtre.
  *   CHEZ NOUS  (ouest, z = 0)  : maison du narrateur, CREUSE (salon-salle à manger meublé : canapé, buffet, table ronde à trois chaises, fenêtres, porte),
@@ -310,9 +310,9 @@ function meubles(bi: Batisseur, Li: Batisseur, v: 0 | 1, lampes: V3[], f: (lx: n
       // guirlande de petits fanions au-dessus de la fenêtre du fond
       for (let k = 0; k < 9; k++) bx(bi, -7 + k * 1.5, -6.6 + k * 1.5, 6.1 - Math.sin((k / 8) * PI) * -0.0 - Math.sin((k / 8) * PI) * 0.4, 6.5 - Math.sin((k / 8) * PI) * 0.4, INT.zb + 0.1, INT.zb + 0.14, C.fleur[k % 5], 0.95);
       // portemanteau près de la porte
-      bx(bi, 3.4, 4.8, 3.6, 3.75, INT.zf - 0.25, INT.zf, C.bois);
-      for (let k = 0; k < 3; k++) bx(bi, 3.6 + k * 0.5, 3.74 + k * 0.5, 3.3, 3.6, INT.zf - 0.3, INT.zf - 0.2, "#F2C56B");
-      bx(bi, 3.7, 4.3, 1.9, 3.3, INT.zf - 0.28, INT.zf - 0.2, "#9CC0EE", 1.0);
+      bx(bi, 1.75, 2.85, 3.6, 3.75, INT.zf - 0.25, INT.zf, C.bois);
+      for (let k = 0; k < 3; k++) bx(bi, 1.95 + k * 0.35, 2.09 + k * 0.35, 3.3, 3.6, INT.zf - 0.3, INT.zf - 0.2, "#F2C56B");
+      bx(bi, 2.0, 2.6, 1.9, 3.3, INT.zf - 0.28, INT.zf - 0.2, "#9CC0EE", 1.0);
     });
   });
 }

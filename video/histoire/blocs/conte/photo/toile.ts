@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — textures dessinées au canevas (aucune image externe, aucune IA) : photo de famille (mère et bébé devant la mer),
+ * « Règle n°2 : une seule photo par maison » — textures dessinées au canevas (aucune image externe, aucune IA) : photo de famille (mère et bébé devant la mer),
  * nouvelle photo (la mère, le garçon et le père), dos de la photo (écriture manuscrite tremblante, une texture par ligne), photos des fenêtres du quartier,
  * bannière de la règle, chiffres du minuteur, étiquettes de tasses, ciels (heure dorée, matin, crépuscule, nuit), notes de musique, pétales.
  * Personnages dessinés en blocs (comme les avatars du moteur). Tout est lisible sur un téléphone : grande taille, fort contraste.

@@ -83,8 +83,8 @@ export function poseSerrure(T: number, t0: number): Pose {
 export function poseLettreAssis(T: number, h: number, g = 0, serre = 0): Pose {
   const base = poseAssise(T, h);
   const r = Math.sin(T * 1.3 + g) * 0.02;
-  const lit = { brasG: mb(-1.0 + r, 0.2, -1.7), brasD: mb(-1.0 - r, -0.2, -1.7) };
-  const cur = { brasG: mb(-0.55, 0.28, -2.15), brasD: mb(-0.55, -0.28, -2.15) };
+  const lit = { brasG: mb(-0.78 + r, 0.2, -1.35), brasD: mb(-0.78 - r, -0.2, -1.35) };
+  const cur = { brasG: mb(-0.32, 0.28, -0.85), brasD: mb(-0.32, -0.28, -0.85) };
   return { ...base, torse: 0.12 - 0.12 * serre, tete: [0, mel(0.34, -0.08, serre)], brasG: mel2(lit.brasG, cur.brasG, serre), brasD: mel2(lit.brasD, cur.brasD, serre) };
 }
 const mel2 = (a: Membre, b: Membre, k: number): Membre => ({ x: mel(a.x, b.x, k), z: mel(a.z ?? 0, b.z ?? 0, k), pli: mel(a.pli ?? 0, b.pli ?? 0, k) });

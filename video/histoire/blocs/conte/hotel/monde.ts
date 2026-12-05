@@ -352,7 +352,7 @@ function exterieur(b: Batisseur, L: Batisseur): DonneesExt {
 export const SALLE_H = { x0: -30, x1: 30, z0: -22, z1: 22, h: 15 };
 export const COMPTOIR = { x0: -12, x1: 12, z0: -13.6, z1: -10.8, h: 1.85 };
 export const RACK = { x: 1.0, y: 4.55, z: -21.4, w: 12.6, h: 6.0, cols: 10, rows: 4 };
-export const HORLOGE_H = { x: 1.0, y: 13.0, z: -21.3, r: 1.55 };
+export const HORLOGE_H = { x: 1.0, y: 10.2, z: -21.3, r: 1.55 };
 export const ASC_H = { x: -30, z0: -6.6, z1: -1.4, zc: -4, haut: 8.2 };
 export const LIVRE = { x: -3.6, y: 1.85, z: -12.1 };
 export const COLONNES_H: Array<[number, number]> = [[-15, -4], [15, -4], [-15, 10], [15, 10]];
@@ -403,7 +403,7 @@ function hall(b: Batisseur, L: Batisseur): DonneesHall {
     ext(b, -15.3, 17.3, 12.2, 12.6, K.z0, K.z0 + 0.8, C.or);
     ext(b, -15.3, -14.8, 0, 12.6, K.z0, K.z0 + 0.8, C.or);
     ext(b, 16.8, 17.3, 0, 12.6, K.z0, K.z0 + 0.8, C.or);
-    eventail(b, 1.0, 12.8, K.z0 + 0.7, 7.0, 13, 1.25, C.or, 0.55);
+    eventail(b, 1.0, 13.4, K.z0 + 0.7, 6.0, 13, 1.25, C.or, 0.55);
     // comptoir de réception
     const D = COMPTOIR;
     ext(b, D.x0 - 0.2, D.x1 + 0.2, 0, 0.3, D.z0 - 0.4, D.z1 + 0.2, C.marbreN);
@@ -507,8 +507,8 @@ function hall(b: Batisseur, L: Batisseur): DonneesHall {
 export const SALLE_R = { x0: -27, x1: 27, z0: -24, z1: 20, h: 15 };
 export const TABLE_FOND: V3 = [0, 0, -18];
 export const CHAISE_HAUTE: V3 = [0, 0, -21.5];
-export const HORLOGE_R = { x: 11, y: 10.4, z: -23.4, r: 1.7 };
-export const CALENDRIER = { x: 16.5, y: 9.4, z: -23.5, w: 3.4, h: 4.2 };
+export const HORLOGE_R = { x: 8, y: 10.4, z: -23.4, r: 1.7 };
+export const CALENDRIER = { x: -8.5, y: 9.4, z: -23.5, w: 3.4, h: 4.2 };
 export const PORTE_R = { x: 27, z: 6 };
 const TABLES_R: Array<[number, number]> = [[-18, -14], [-9, -9], [9, -9], [18, -14], [-18, -4], [-9, 1], [9, 1], [18, -4], [-18, 7], [18, 7], [-9, 11], [9, 11], [0, 5]];
 export type DonneesResto = { lustres: V3[]; bougies: V3[]; appliques: V3[] };

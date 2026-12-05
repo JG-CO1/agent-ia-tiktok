@@ -1,5 +1,5 @@
 /**
- * « Règle n°1 : une seule photo par maison » — décor dynamique : la rue pastel (ciel dégradé, soleil bas, lune et étoiles, lampadaires qui s'allument, fenêtres
+ * « Règle n°2 : une seule photo par maison » — décor dynamique : la rue pastel (ciel dégradé, soleil bas, lune et étoiles, lampadaires qui s'allument, fenêtres
  * chaudes, pétales de cerisiers, lucioles), les deux maisons creuses (chez nous, chez la voisine), les photos (mur, mains, buffet, fenêtres du quartier, dos
  * manuscrit), les plats, l'échelle, le gâteau, l'appareil à minuteur et son compte à rebours, les cœurs, et tous les personnages.
  * L'ambiance est une chaîne « a », ou « a>b@k » (mélange) : or, matin, dore, crep, nuit, souvenir.

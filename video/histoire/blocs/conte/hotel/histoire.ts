@@ -82,6 +82,7 @@ export function evenements(mot: Mot): Record<string, number> {
     etage: mot(4, 19),
     cave: mot(4, 25),
     // scène 6 : la fiche
+    arrCave: mot(5, 4) - 0.052,
     fiche: mot(5, 7),
     vie: mot(5, 35),
     // scène 7 : souvenir (tempête)
@@ -178,30 +179,30 @@ export function habitants(mot: Mot): Habitant[] {
     .va(mot(0, 14) - 0.3, co(1.0, 0, -23.6), 1.4, NORD, "inquiet")
     .at(ev.s2 - 0.12, co(1.0, 0, -23.6), NORD, "inquiet")
     // scène 2 : derrière le comptoir
-    .saute(ev.s2 - 0.1, G_COMPT, SUD, "neutre")
+    .saute(ev.s2 - 0.052, G_COMPT, SUD, "neutre")
     .at(ev.s3 - 0.2, G_COMPT, SUD, "neutre")
     // scène 3 : au restaurant, face à monsieur Paul
-    .saute(ev.s3 - 0.15, re(-1.0, 0, -1.0), NORD, "neutre")
-    .va(ev.s3 - 0.05, G_RESTO, 2.2, OUEST, "neutre")
+    .saute(ev.s3 - 0.052, re(-1.0, 0, -1.0), NORD, "neutre")
+    .va(ev.s3 - 0.04, G_RESTO, 2.2, OUEST, "neutre")
     .at(ev.paul + 0.2, G_RESTO, OUEST, "neutre")
     .at(ev.renvoie + 0.3, G_RESTO, OUEST, "triste")
-    .saute(ev.minuit + 0.9, re(23.4, 0, 4.2), EST, "triste")
-    .va(ev.minuit + 0.9, G_PORTE, 2.2, EST, "triste")
+    .saute(ev.minuit + 0.25, re(23.4, 0, 4.2), EST, "triste")
+    .va(ev.minuit + 0.25, G_PORTE, 2.2, EST, "triste")
     .at(ev.s4 + 1.1, G_PORTE, SUD, "inquiet")
     // scène 4 : il est resté, caché derrière une colonne du hall
-    .saute(ev.reste - 0.12, G_CACHE, NORD, "inquiet", { mode: "cache" })
+    .saute(ev.reste - 0.052, G_CACHE, NORD, "inquiet", { mode: "cache" })
     .at(ev.pleure + 0.55, G_CACHE, NORD, "inquiet", { mode: "cache" })
     // scène 5 : avec Paul dans l'ascenseur, puis dans la cabine
-    .saute(ev.pleure + 0.7, ha(-33.4, 0, -2.9), EST, "inquiet")
-    .at(ev.ascFerme + 0.2, ha(-33.4, 0, -2.9), EST, "inquiet")
-    .saute(ev.ascFerme + 0.6, G_CAB, SUD, "curieux")
+    .saute(ev.s5 - 0.052, ha(-33.4, 0, -2.9), EST, "inquiet")
+    .at(ev.ascFerme + 0.05, ha(-33.4, 0, -2.9), EST, "inquiet")
+    .saute(ev.fredonne - 0.052, G_CAB, SUD, "curieux")
     .at(ev.connaissais - 0.6, G_CAB, SUD, "curieux")
     .at(ev.connaissais + 0.3, G_CAB, SUD, "surpris")
     .at(ev.cave - 0.12, G_CAB, SUD, "inquiet")
     // scène 6 : la cave
-    .saute(ev.cave - 0.1, cv(22.2, 0, -4.4), OUEST, "inquiet")
-    .va(ev.cave, cv(13.0, 0, -6.0), 3.0, OUEST, "inquiet")
-    .saute(mot(5, 3) + 0.1, G_CAVE, OUEST, "inquiet")
+    .saute(ev.s6 - 0.052, cv(22.2, 0, -4.4), OUEST, "inquiet")
+    .va(ev.s6 - 0.04, cv(13.0, 0, -6.0), 3.0, OUEST, "inquiet")
+    .saute(ev.arrCave, G_CAVE, OUEST, "inquiet")
     .at(ev.fiche + 0.8, G_CAVE, OUEST, "curieux")
     .at(mot(5, 24), G_CAVE, OUEST, "surpris")
     .at(mot(5, 30), G_CAVE, OUEST, "effraye")
@@ -211,7 +212,7 @@ export function habitants(mot: Mot): Habitant[] {
     .at(ev.nom + 0.6, G_CAVE, OUEST, "larmes")
     .at(ev.s8 - 0.12, G_CAVE, OUEST, "larmes")
     // scène 8 : couloir, la clé, la porte, la chambre
-    .saute(ev.s8 - 0.1, G_COR, EST, "larmes")
+    .saute(ev.s8 - 0.052, G_COR, EST, "larmes")
     .at(ev.donne + 0.1, G_COR, EST, "apaise", { objet: "cle" })
     .va(ev.donne + 0.3, G_LOCK, 2.6, NORD, "resolu", { objet: "cle" })
     .at(ev.porte + 0.5, G_LOCK, NORD, "resolu", { objet: "" })
@@ -230,7 +231,7 @@ export function habitants(mot: Mot): Habitant[] {
     .at(-1, ha(10.4, 0, -18.4), OUEST, "neutre")
     .va(0.4, P_RACK, 1.4, NORD, "neutre")
     .at(ev.s2 - 0.2, P_RACK, NORD, "neutre")
-    .saute(ev.s2 - 0.1, LOIN, SUD, "neutre")
+    .saute(ev.s2 - 0.052, LOIN, SUD, "neutre")
     // scène 3 : restaurant
     .saute(ev.paul - 1.7, re(-6.4, 0, -3.0), EST, "neutre")
     .va(ev.paul - 1.6, P_RESTO, 2.6, EST, "neutre")
@@ -241,21 +242,22 @@ export function habitants(mot: Mot): Habitant[] {
     .saute(ev.trois - 0.05, ha(P_RACK[0] - 600 + 6.0, 0, -20.45), OUEST, "neutre")
     .va(ev.trois, P_RACK, 3.3, NORD, "triste")
     .at(ev.cleOff + 0.1, P_RACK, NORD, "triste", { objet: "cle" })
-    .at(ev.pleure, P_RACK, NORD, "larmes", { objet: "cle" })
+    .at(ev.cleOff + 1.0, P_RACK, SUD, "triste", { objet: "cle" })
+    .at(ev.pleure, P_RACK, SUD, "larmes", { objet: "cle" })
     // scène 5 : ascenseur (hall), puis cabine
-    .saute(ev.pleure + 0.7, ha(-34.6, 0, -5.0), EST, "triste", { objet: "cle" })
-    .at(ev.ascFerme + 0.2, ha(-34.6, 0, -5.0), EST, "triste", { objet: "cle" })
-    .saute(ev.ascFerme + 0.6, P_CAB, EST, "triste", { objet: "cle" })
+    .saute(ev.s5 - 0.052, ha(-34.6, 0, -5.0), EST, "triste", { objet: "cle" })
+    .at(ev.ascFerme + 0.05, ha(-34.6, 0, -5.0), EST, "triste", { objet: "cle" })
+    .saute(ev.fredonne - 0.052, P_CAB, EST, "triste", { objet: "cle" })
     .at(ev.bouton - 0.2, P_CAB, EST, "triste", { objet: "cle" })
     .at(ev.cave - 0.12, P_CAB, EST, "apaise", { objet: "cle" })
     // scène 6 : cave
-    .saute(ev.cave - 0.1, cv(23.2, 0, -2.6), OUEST, "apaise", { objet: "" })
-    .va(ev.cave, cv(14.0, 0, -5.0), 3.0, OUEST, "apaise")
-    .saute(mot(5, 3) + 0.2, P_CAVE, EST, "apaise")
+    .saute(ev.s6 - 0.052, cv(23.2, 0, -2.6), OUEST, "apaise", { objet: "" })
+    .va(ev.s6 - 0.04, cv(14.0, 0, -5.0), 3.0, OUEST, "apaise")
+    .saute(ev.arrCave, P_CAVE, EST, "apaise")
     .at(mot(5, 6), P_CAVE, EST, "apaise")
     .at(ev.s8 - 0.12, P_CAVE, EST, "apaise")
     // scène 8 : couloir
-    .saute(ev.s8 - 0.1, P_COR, OUEST, "apaise", { objet: "cle" })
+    .saute(ev.s8 - 0.052, P_COR, OUEST, "apaise", { objet: "cle" })
     .at(ev.donne + 0.05, P_COR, OUEST, "apaise", { objet: "" })
     .va(ev.donne + 0.4, co(2.0, 0, -29.4), 2.4, NORD, "sourire")
     .at(ev.aube + 1.2, co(2.0, 0, -29.4), NORD, "sourire")
