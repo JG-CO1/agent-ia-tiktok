@@ -1,0 +1,72 @@
+{
+  "mise_en_scene": "photo",
+  "episode": "regle-photo",
+  "id": "regle-photo",
+  "titre": "RÈGLE N°2 : UNE SEULE PHOTO PAR MAISON… ET LA MAISON OUBLIE CEUX QUI N'Y SONT PAS",
+  "publication": {
+    "titre": "Règle n°2 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas",
+    "bio": [
+      "Dans ma ville, chaque maison n'a droit qu'à une seule photo de famille, et elle oublie ceux qui n'y sont pas.",
+      "Le voisin d'en face sait tout de moi, et ma mère ne sait pas pourquoi elle dresse trois assiettes."
+    ],
+    "question": "Et chez toi, qui prend la photo sans jamais être dessus ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Regle2",
+      "#Storytime",
+      "#TwistFinal",
+      "#Emotion"
+    ]
+  },
+  "twist": "Le voisin étrange, monsieur Étienne, est le père du narrateur : c'est lui qui a pris l'unique photo de famille, donc il n'y figure pas, et la maison l'a oublié depuis douze ans. Le narrateur refait la photo au minuteur pour que le photographe y soit enfin.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle numéro deux de la ville : chaque maison n'a droit qu'à une seule photo de famille. Et la maison oublie tous ceux qui ne sont pas dessus."
+    },
+    {
+      "titre": "L'oubli",
+      "texte": "La nuit où on l'accroche, les absents s'effacent. Au matin, leur nom, leur visage, leur voix, tout a disparu. Alors chaque famille choisit sa photo en tremblant."
+    },
+    {
+      "titre": "Notre photo",
+      "texte": "Chez moi, c'est ma mère et moi, bébé, devant la mer, un jour d'été. Mais il y a monsieur Étienne, le voisin d'en face."
+    },
+    {
+      "titre": "Monsieur Étienne",
+      "texte": "Il répare notre toit sans qu'on le lui demande, laisse des gâteaux sur le seuil, et sait tout de moi : ma chanson préférée, ma peur du noir. Ma mère le trouve étrange. Moi, il me serre le cœur."
+    },
+    {
+      "titre": "Les assiettes",
+      "texte": "Autre mystère : chaque soir, ma mère dresse trois assiettes, sans jamais savoir pourquoi. La troisième reste intacte, devant une chaise vide."
+    },
+    {
+      "titre": "Au dos",
+      "texte": "Hier, j'ai décroché la photo. Au dos, une écriture tremblante : « Prise par Étienne. Celui qui prend la photo n'est jamais dessus. Je t'aime, mon grand. Papa. »"
+    },
+    {
+      "titre": "Mon père",
+      "texte": "Monsieur Étienne, c'était mon père. Il avait pris la photo, donc il n'y était pas : la maison l'avait oublié. Depuis douze ans, il nous aimait de l'autre côté de la rue."
+    },
+    {
+      "titre": "Le minuteur",
+      "texte": "Cette nuit, j'ai posé l'appareil sur le muret, réglé le minuteur et couru dans le cadre : ma mère, moi, et lui, traîné par la manche. J'ai accroché la nouvelle photo."
+    },
+    {
+      "titre": "Le matin",
+      "texte": "Au matin, ma mère l'a regardée. Elle a murmuré : « Étienne ? » Et mon père, sur le seuil, a ouvert les bras."
+    },
+    {
+      "titre": "Le photographe",
+      "texte": "Le plus dur, ce n'est pas d'être oublié : c'est d'être celui qui prend la photo. Et chez toi, qui la prend, sans jamais être dessus ?"
+    }
+  ],
+  "cloture": "Et chez toi, qui la prend, sans jamais être dessus ?",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13
+}
