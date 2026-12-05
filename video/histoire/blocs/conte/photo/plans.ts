@@ -338,7 +338,7 @@ export const PLANS: PlanGen[] = [
   P("s09p3", t(NMAI + ", au matin", "la mère", "elle murmure : « Étienne ? »", "gros plan de profil, poussée lente sur ses lèvres"), 8, 8, (c) => {
     const k = lisse(c.p);
     const m = hautA(c, "mere", 2.3);
-    return etat(c, viser([mel(-29.2, -28.9, k), mel(3.6, 3.4, k), mel(-5.1, -4.7, k)], [m[0] - 0.1, m[1] - 0.2, m[2]], mel(44, 40, k), 0.5, 0.40), 0.36);
+    return etat(c, viser([mel(-29.2, -28.9, k), mel(3.6, 3.4, k), mel(-5.1, -4.7, k)], [m[0] - 0.1, m[1] - 0.2, m[2]], mel(50, 46, k), 0.5, 0.42), 0.36);
   }),
   P("s09p4", t(NMAI + ", au matin", "monsieur Étienne dans l'encadrement de la porte", "« et mon père, sur le seuil » : sa silhouette dans la lumière", "plan oblique depuis l'intérieur vers la porte, contre-jour"), 8, 14, (c) => {
     const k = lisse(c.p);
