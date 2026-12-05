@@ -1,0 +1,68 @@
+{
+  "mise_en_scene": "hotel",
+  "episode": "hotel-chambre31",
+  "id": "hotel-chambre31",
+  "titre": "DANS CET HÔTEL, LA CHAMBRE 31 EST RÉSERVÉE DEPUIS 30 ANS… MAIS PERSONNE N'Y ENTRE",
+  "publication": {
+    "titre": "Dans cet hôtel, la chambre 31 est réservée depuis 30 ans… mais personne n'y entre",
+    "bio": [
+      "Depuis trente ans, la chambre 31 de mon hôtel est réservée, et personne n'a le droit d'y entrer.",
+      "Cette nuit, j'ai désobéi, et j'ai découvert pourquoi sa clé n'avait jamais quitté son crochet."
+    ],
+    "question": "Et toi, quelle porte n'as-tu jamais osé ouvrir ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Hotel",
+      "#Storytime",
+      "#TwistFinal",
+      "#Emotion"
+    ]
+  },
+  "twist": "La chambre 31 n'est pas interdite : elle est réservée pour le narrateur lui-même. Sa mère, femme de chambre, l'a mis au monde dans cette chambre et a tout payé d'avance pour qu'il ait toujours un endroit où rentrer ; le directeur a gardé la clé trente ans, jusqu'à son anniversaire.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans mon hôtel, la chambre trente et un est réservée depuis trente ans, et personne n'a le droit d'y entrer. Ni les clients, ni la direction."
+    },
+    {
+      "titre": "La réception",
+      "texte": "Je suis réceptionniste de nuit. Sur le registre, une ligne n'a jamais changé : chambre trente et un, payée d'avance, ne pas ouvrir. Sa clé pend derrière moi, intacte."
+    },
+    {
+      "titre": "Le restaurant",
+      "texte": "Au restaurant, une chaise haute reste dressée au fond de la salle, pour une chambre sans enfant. Et chaque année, le soir de mon anniversaire, monsieur Paul, le directeur, me renvoie chez moi dès minuit."
+    },
+    {
+      "titre": "Désobéir",
+      "texte": "Cette année, j'ai désobéi. Je suis resté. À trois heures du matin, monsieur Paul a décroché la clé de la trente et un. Il pleurait."
+    },
+    {
+      "titre": "L'ascenseur",
+      "texte": "Dans l'ascenseur, il a fredonné une berceuse. Je la connaissais, sans savoir d'où. Mais il n'est pas allé à l'étage. Il m'a emmené à la cave."
+    },
+    {
+      "titre": "La fiche",
+      "texte": "Là, dans un vieux classeur, il m'a tendu une fiche jaunie : « Réservation du quatorze mars, il y a trente ans. Client : Gabriel Morel, trois kilos deux cents. Durée du séjour : à vie. »"
+    },
+    {
+      "titre": "Mon nom",
+      "texte": "C'était mon nom. Ma mère, femme de chambre ici, m'avait mis au monde dans cette chambre, une nuit de tempête. Elle n'a pas pu rester. Avant, elle avait tout payé : une chambre où personne d'autre n'entrerait jamais."
+    },
+    {
+      "titre": "La chambre",
+      "texte": "Monsieur Paul m'a donné la clé. Dedans, rien n'avait bougé : un berceau, un tablier de ménage, et sur l'oreiller, une lettre : « Entre, mon grand. Tu n'as jamais été seul ici. Tu es chez toi. »"
+    },
+    {
+      "titre": "La règle, autrement",
+      "texte": "Pendant trente ans, la règle ne protégeait pas une chambre : elle m'attendait. Et toi, quelle porte n'as-tu jamais osé ouvrir ?"
+    }
+  ],
+  "cloture": "Et toi, quelle porte n'as-tu jamais osé ouvrir ?",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13
+}
