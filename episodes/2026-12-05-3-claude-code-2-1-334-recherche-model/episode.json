@@ -160,7 +160,7 @@
     ],
     "commentaire_epingle": "Combien de modèles affiche ta commande /model ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 72,
@@ -170,15 +170,15 @@
     "youtube": {
       "id": "XEGe5_s8KrU",
       "url": "https://youtube.com/shorts/XEGe5_s8KrU",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-05T17:15:00Z",
-      "verifie_le": "2026-12-03T18:16:08.486Z"
+      "verifie_le": "2026-12-05T18:00:47.744Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715869428591691798",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-05T17:17:38.251Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-05T18:00:51.588Z"
     },
     "instagram": {
       "conteneur": "18178284916415126",
@@ -243,6 +243,11 @@
       "date": "2026-12-05T17:18:43.382Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-05T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgkzEKWA32o/"
+    },
+    {
+      "date": "2026-12-05T18:00:47.744Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
