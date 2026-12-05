@@ -1,0 +1,65 @@
+# https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+# consulté le 2026-12-05T13:18:03.999Z via raw:main/CHANGELOG.md
+
+[source volumineuse (1558449 caractères) : extraits autour des citations]
+
+…# Changelog
+
+## 2.1.337
+
+- Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
+- Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
+- Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
+- Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer
+- Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation
+- Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it
+- Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow
+- Fixed multi-line commands copied from Claude's replies with their left margin not running correctly when pasted in shell mode
+- Fixed a long pasted `!` command running twice after pasting it again to expand it
+- Fixed a freeze when a long diff with tabs or thousands of small hunks was shown with syntax highlighting off
+- Fixed background sessions being restarted with "Session not responding" when they were only slow to start
+- Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`
+- Fixed `/loop` and other session-only scheduled tasks running twice after forking a session that is still open
+- Self-hosted runner: Fixed a resumed session getting no branch when git refuses its pushed branch under `-…
+
+…# Changelog
+
+## 2.1.337
+
+- Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
+- Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
+- Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
+- Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer
+- Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation
+- Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it
+- Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow
+- Fixed multi-line commands copied from Claude's replies with their left margin not running correctly when pasted in shell mode
+- Fixed a long pasted `!` command running twice after pasting it again to expand it
+- Fixed a freeze when a long diff with tabs or thousands of small hunks was shown with syntax highlighting off
+- Fixed background sessions being restarted with "Session not responding" when they were only slow to start
+- Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`
+- Fixed `/loop` and other session-only scheduled tasks running twice after forking a session that is still open
+- Self-hosted runner: Fixed a resumed session getting no branch when git refuses its pushed branch under `--push-outcome-on-release`, unless the loca…
+
+…# Changelog
+
+## 2.1.337
+
+- Added `overflowY="scroll"` for a mod's pane, unbound chords in `ui.key`, a spinner for a running `Progress`, and clickable file paths in a mod's Markdown
+- Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away
+- Added picture cards for mods: in the terminal, a `Button` can hold `Box` and `Image` elements as one control
+- Added `built_in` to the MCP server details that hooks receive: Claude Desktop sets it on its own servers, some of which run commands or control the computer
+- Added "Run in background" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers; `background: false` in its frontmatter keeps it in the conversation
+- Fixed more cases of Claude and artifact publish prompts calling an artifact private when other people can open it
+- Fixed Claude losing the git branch and status after a compaction in folders where `git status` is slow
+- Fixed multi-line commands copied from Claude's replies with their left margin not running correctly when pasted in shell mode
+- Fixed a long pasted `!` command running twice after pasting it again to expand it
+- Fixed a freeze when a long diff with tabs or thousands of small hunks was shown with syntax highlighting off
+- Fixed background sessions being restarted with "Session not responding" when they were only slow to start
+- Fixed worktree sessions and subagents refusing commands that name a path or branch such as `tests/eval` or `x/source`
+- Fixed `/loop` and other session-only scheduled tasks running twice after forking a session that is still open
+- Self-hosted runner: Fixed a resumed session getting no branch when git refuses its pushed branch under `--push-outcome-on-release`, unless the local branch has unpushed commits
+- Fixed empty Remote Control sessions staying in the session list after Claude Code was killed before the first prompt
+- Fixed session names splitting Persian, Urdu or Hindi words and joined emoji at a zero-width joiner or non-joiner
+- Fixed cloud and self-hosted sessions telling Claude a workflow was lost after a restart, when it could be resumed without rerunning its finished agents
+- Fixed an in-process teammate's spinner showing…

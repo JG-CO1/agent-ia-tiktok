@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-05T13:18:01.803Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/farion1231/cc-switch",
+      "http": 200,
+      "url_finale": "https://github.com/farion1231/cc-switch",
+      "via": "raw:README (main)",
+      "octets": 72750,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/farion1231/cc-switch/main/README.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/farion1231/cc-switch/main/README.md",
+      "via": "http",
+      "octets": 72609,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "api_ok",
+      "valeur_api": 159282,
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "farion1231/cc-switch",
+      "faits": {
+        "etoiles": 159282,
+        "licence": "MIT",
+        "pousse_le": "2026-12-05T10:25:27Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-08",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "CC Switch : changer de fournisseur Claude Code en un clic",
+      "angle": "Appli de bureau open source (MIT) : fournisseur en un clic, MCP/skills/prompts au même endroit. Limite : conditions d'utilisation des abonnements.",
+      "sources": ["https://github.com/farion1231/cc-switch"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "Plus de 159 000 étoiles (fm repo du 05/12), actif le jour même, jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service à tester : un assistant NanoClaw dans le Slack d'une petite équipe",
+      "angle": "Idée à tester, sans revenu promis ; agents en conteneurs, une app Slack par agent ; limite : Docker et environ 4 Go de RAM.",
+      "sources": ["https://github.com/nanocoai/nanoclaw"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 3, "utilite": 3.5, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4.5 },
+      "pourquoi": "Plus de 31 000 étoiles, MIT, actif le jour même, jamais traité ; thème nouveau (assistant en équipe)."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.337 : /plugin install avec une adresse git",
+      "angle": "Changelog officiel, version publiée le 04/12 (4 jours à la sortie) ; /plugin install et « Run in background » ; limite : un plugin est du code.",
+      "sources": ["https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+      "scores": { "interet_fr": 4, "nouveaute": 5, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Nom Claude + changement concret ; source datée de moins de 7 jours."
+    }
+  ],
+  "reserve": [
+    { "format": "actu", "titre_de_travail": "Claude Enterprise : contrôles de fichiers pour les hooks d'inférence (bêta)", "sources": ["https://platform.claude.com/docs/en/release-notes/overview"], "pourquoi": "Release note du 04/12, orientée entreprise." },
+    { "format": "decouverte", "titre_de_travail": "alirezarezvani/claude-skills : plus de 400 skills par métier", "sources": ["https://github.com/alirezarezvani/claude-skills"], "pourquoi": "Plus de 30 000 étoiles, MIT, jamais traité." }
+  ],
+  "ecartes": [
+    "okimesem1983/blender-ai-mcp-addon : dépôt de 1 jour au nom quasi identique à des dépôts déjà écartés (22/11 et 23/11) pour fiabilité insuffisante."
+  ]
+}

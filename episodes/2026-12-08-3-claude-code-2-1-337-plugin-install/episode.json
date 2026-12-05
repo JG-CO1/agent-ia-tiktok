@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "id": "2026-12-08-3-claude-code-2-1-337-plugin-install",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-08T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.337 : /plugin install accepte une adresse git",
+  "angle": "Changelog officiel : la version 2.1.337 ajoute /plugin install avec une adresse git, et « Run in background » pour un skill. Limite : un plugin est du code, à relire.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux installer des plugins Claude Code plus vite, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "titre": "Changelog de Claude Code",
+      "type": "officielle",
+      "date_publication": "2026-12-04",
+      "consultee_le": "2026-12-05T13:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "titre": "Registre npm — @anthropic-ai/claude-code",
+      "type": "officielle",
+      "date_publication": "2026-12-04",
+      "consultee_le": "2026-12-05T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "La version 2.1.337 de Claude Code a été publiée le 4 décembre",
+      "source": "s2",
+      "citation": "api:npm:@anthropic-ai/claude-code@2.1.337:publie=2026-12-04",
+      "statut": "verifiee",
+      "note": "npm : publié le 2026-12-04"
+    },
+    {
+      "id": "a2",
+      "texte": "/plugin install accepte une adresse git@, https:// ou owner/repo",
+      "source": "s1",
+      "citation": "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address",
+      "statut": "verifiee",
+      "note": "Changelog exact : adresse git@, https ou owner/repo"
+    },
+    {
+      "id": "a3",
+      "texte": "Le plugin s'installe et s'utilise tout de suite",
+      "source": "s1",
+      "citation": "to install a plugin and use it right away",
+      "statut": "verifiee",
+      "note": "Changelog exact : installer et utiliser tout de suite"
+    },
+    {
+      "id": "a4",
+      "texte": "« Run in background » existe pour un skill en cours, sauf chez les fournisseurs tiers",
+      "source": "s1",
+      "citation": "except on third-party providers; `background: false` in its frontmatter keeps it in the conversation",
+      "statut": "verifiee",
+      "note": "Changelog exact : Run in background, sauf fournisseurs tiers"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux installer des plugins Claude Code plus vite, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Claude Code 2.1.337"
+    },
+    {
+      "id": "version",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code *2.1.337*, publié le 4 décembre, ajoute /plugin install avec une adresse git.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Claude Code 2.1.337",
+      "icone": "Rocket"
+    },
+    {
+      "id": "adresse",
+      "voix": "Tu tapes ou tu colles une adresse *git*, ou juste owner slash repo, et c'est parti.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Trois formes d'adresse",
+      "items": [
+        {
+          "texte": "git@…",
+          "icone": "Terminal",
+          "etat": "ok",
+          "sur_mot": "git"
+        },
+        {
+          "texte": "https://…",
+          "icone": "Plug",
+          "etat": "ok",
+          "sur_mot": "colles"
+        },
+        {
+          "texte": "owner/repo",
+          "icone": "FolderGit2",
+          "etat": "ok",
+          "sur_mot": "repo"
+        }
+      ]
+    },
+    {
+      "id": "tout-de-suite",
+      "voix": "Le plugin s'installe, et tu l'utilises *tout de suite*.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Installer et utiliser",
+      "etapes": [
+        {
+          "titre": "Tu donnes l'adresse",
+          "detail": "/plugin install",
+          "icone": "Terminal",
+          "sur_mot": "s'installe"
+        },
+        {
+          "titre": "Tu l'utilises",
+          "detail": "Tout de suite",
+          "icone": "Zap",
+          "sur_mot": "suite"
+        }
+      ]
+    },
+    {
+      "id": "fond",
+      "voix": "Autre ajout : *Run in background* pour un skill en cours, sauf chez les fournisseurs tiers.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Skill en arrière-plan",
+      "items": [
+        {
+          "texte": "Run in background",
+          "icone": "Clock",
+          "etat": "ok",
+          "sur_mot": "background"
+        },
+        {
+          "texte": "Pas chez les fournisseurs tiers",
+          "icone": "ShieldCheck",
+          "etat": "neutre",
+          "sur_mot": "tiers"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Un plugin, c'est du *code* : relis le dépôt avant d'installer, imbécile !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "flash",
+      "type": "titre",
+      "titre": "Relis avant d'installer",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : quel plugin tu installerais en premier ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une actu Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code 2.1.337 : /plugin install avec une adresse git",
+    "description_youtube": "D'après le changelog officiel, Claude Code 2.1.337 (publié le 4 décembre 2026) ajoute /plugin install avec une adresse git@, https:// ou owner/repo, et « Run in background » pour un skill (sauf chez les fournisseurs tiers). Un plugin est du code : relis-le avant de l'installer. Source : le changelog de Claude Code.",
+    "description_tiktok": "Claude Code 2.1.337 : /plugin install accepte une adresse git, et le plugin s'utilise tout de suite. Quel plugin tu installerais en premier ?",
+    "hashtags": [
+      "#claudecode",
+      "#plugin",
+      "#anthropic"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "plugin",
+      "2.1.337",
+      "changelog",
+      "anthropic"
+    ],
+    "commentaire_epingle": "Quel plugin tu installerais en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-05T13:16:28.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-05T13:17:48.972Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-05T13:18:04.458Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-05T13:18:09.539Z",
+      "etape": "verificateur",
+      "message": "a1 OK : npm : publié le 2026-12-04"
+    },
+    {
+      "date": "2026-12-05T13:18:12.203Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Changelog exact : adresse git@, https ou owner/repo"
+    },
+    {
+      "date": "2026-12-05T13:18:14.871Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Changelog exact : installer et utiliser tout de suite"
+    },
+    {
+      "date": "2026-12-05T13:18:17.592Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Changelog exact : Run in background, sauf fournisseurs tiers"
+    },
+    {
+      "date": "2026-12-05T13:18:59.729Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 31.8 s"
+    },
+    {
+      "date": "2026-12-05T13:37:12.752Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (32.7 s) en 360 s"
+    },
+    {
+      "date": "2026-12-05T13:37:46.848Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

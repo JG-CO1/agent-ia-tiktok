@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "id": "2026-12-08-2-nanoclaw-assistant-equipe-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-08T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : installer un assistant NanoClaw dans le Slack d'une petite équipe",
+  "angle": "Idée à tester, sans revenu promis : NanoClaw (MIT) fait tourner chaque agent dans son propre conteneur, joignable depuis Slack ou Telegram. Limite : Docker et environ 4 Go de RAM.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer un petit *business* avec Claude, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nanocoai/nanoclaw",
+      "titre": "GitHub — nanocoai/nanoclaw",
+      "type": "github",
+      "consultee_le": "2026-12-05T13:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/nanocoai/nanoclaw/main/README.md",
+      "titre": "README de NanoClaw",
+      "type": "github",
+      "consultee_le": "2026-12-05T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 30 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:nanocoai/nanoclaw:etoiles>=30000",
+      "statut": "verifiee",
+      "note": "API : 31213 étoiles, supérieur à 30000"
+    },
+    {
+      "id": "a2",
+      "texte": "Les agents tournent dans des conteneurs Linux et ne voient que ce qui est monté explicitement",
+      "source": "s2",
+      "citation": "Agents run in Linux containers and they can only see what's explicitly mounted.",
+      "statut": "verifiee",
+      "note": "README exact : conteneurs Linux, seulement ce qui est monté"
+    },
+    {
+      "id": "a3",
+      "texte": "Chaque agent peut avoir sa propre application Slack",
+      "source": "s2",
+      "citation": "setup provisions each agent its own Slack app",
+      "statut": "verifiee",
+      "note": "README exact : une app Slack par agent (avec un compte NanoClaw gratuit)"
+    },
+    {
+      "id": "a4",
+      "texte": "Il faut environ 4 Go de RAM",
+      "source": "s2",
+      "citation": "About 4 GB of RAM (setup warns below that)",
+      "statut": "verifiee",
+      "note": "README exact : environ 4 Go de RAM"
+    },
+    {
+      "id": "a5",
+      "texte": "Le projet est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:nanocoai/nanoclaw:licence=MIT",
+      "statut": "verifiee",
+      "note": "API : licence MIT"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer un petit *business* avec Claude, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée à tester"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Voici *NanoClaw*, un assistant open source avec plus de 30 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "nanocoai/nanoclaw",
+      "description": "Your own always-on AI assistant: self-hosted, open source, lightweight.",
+      "etoiles": 31213,
+      "langage": "TypeScript",
+      "licence": "MIT",
+      "points": [
+        "Assistant auto-hébergé",
+        "Open source"
+      ]
+    },
+    {
+      "id": "conteneur",
+      "voix": "Les agents tournent dans des *conteneurs* Linux, et ne voient que ce qui est monté explicitement.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Isolés par conteneur",
+      "items": [
+        {
+          "texte": "Un conteneur par agent",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "conteneurs"
+        },
+        {
+          "texte": "Seulement ce qui est monté",
+          "icone": "FolderGit2",
+          "etat": "ok",
+          "sur_mot": "monté"
+        }
+      ]
+    },
+    {
+      "id": "slack",
+      "voix": "Et chaque agent peut avoir sa propre application *Slack*. Tu parles à ton assistant depuis le chat de l'équipe.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Dans le chat de l'équipe",
+      "etapes": [
+        {
+          "titre": "Un agent, une app Slack",
+          "detail": "Créée à l'installation",
+          "icone": "Bot",
+          "sur_mot": "Slack"
+        },
+        {
+          "titre": "Tu lui parles",
+          "detail": "Depuis le chat",
+          "icone": "Sparkles",
+          "sur_mot": "parles"
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée à tester : l'installer pour une petite équipe. Aucun revenu n'est promis, à toi de voir si quelqu'un en veut.",
+      "ton": "normal",
+      "transition": "glisse",
+      "type": "titre",
+      "titre": "Idée à tester",
+      "icone": "TrendingUp"
+    },
+    {
+      "id": "limite",
+      "voix": "Il faut environ *4 Go* de RAM, imbécile, vérifie avant de promettre quoi que ce soit !",
+      "fantome": {
+        "colere": "enerve"
+      },
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Vérifie avant de promettre",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu l'installerais pour qui ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée à tester : un assistant NanoClaw pour une petite équipe",
+    "description_youtube": "Idée de service à tester, sans aucun revenu promis : d'après son README, NanoClaw (MIT) fait tourner chaque agent dans son propre conteneur Linux et peut lui donner sa propre application Slack. Il faut environ 4 Go de RAM. Source : le dépôt GitHub et son README.",
+    "description_tiktok": "Idée à tester : installer NanoClaw, un assistant open source, dans le Slack d'une petite équipe. Chaque agent tourne dans son conteneur. Tu l'installerais pour qui ?",
+    "hashtags": [
+      "#nanoclaw",
+      "#claudecode",
+      "#slack"
+    ],
+    "tags_youtube": [
+      "NanoClaw",
+      "claude code",
+      "Slack",
+      "agents IA",
+      "open source"
+    ],
+    "commentaire_epingle": "Tu l'installerais pour quelle équipe ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-05T13:16:27.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-05T13:17:40.034Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-05T13:17:51.366Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-05T13:18:09.117Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API : 31213 étoiles, supérieur à 30000"
+    },
+    {
+      "date": "2026-12-05T13:18:11.773Z",
+      "etape": "verificateur",
+      "message": "a2 OK : README exact : conteneurs Linux, seulement ce qui est monté"
+    },
+    {
+      "date": "2026-12-05T13:18:14.467Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README exact : une app Slack par agent (avec un compte NanoClaw gratuit)"
+    },
+    {
+      "date": "2026-12-05T13:18:17.167Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README exact : environ 4 Go de RAM"
+    },
+    {
+      "date": "2026-12-05T13:18:19.549Z",
+      "etape": "verificateur",
+      "message": "a5 OK : API : licence MIT"
+    },
+    {
+      "date": "2026-12-05T13:18:47.176Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 32.8 s"
+    },
+    {
+      "date": "2026-12-05T13:31:06.505Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (33.7 s) en 367 s"
+    },
+    {
+      "date": "2026-12-05T13:37:42.418Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

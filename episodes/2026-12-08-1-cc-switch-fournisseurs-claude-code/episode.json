@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "id": "2026-12-08-1-cc-switch-fournisseurs-claude-code",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-08T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "CC Switch : changer de fournisseur dans Claude Code en un clic, sans éditer de fichiers",
+  "angle": "Appli de bureau open source (MIT) qui change de fournisseur d'API en un clic et gère MCP, skills et prompts au même endroit. Pas présentée comme une nouveauté ; limite : conditions d'utilisation des abonnements.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux changer de fournisseur Claude Code sans éditer de fichiers, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/farion1231/cc-switch",
+      "titre": "GitHub — farion1231/cc-switch",
+      "type": "github",
+      "consultee_le": "2026-12-05T13:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/farion1231/cc-switch/main/README.md",
+      "titre": "README de CC Switch",
+      "type": "github",
+      "consultee_le": "2026-12-05T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt compte plus de 150 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:farion1231/cc-switch:etoiles>=150000",
+      "statut": "verifiee",
+      "note": "API : 159282 étoiles, supérieur à 150000"
+    },
+    {
+      "id": "a2",
+      "texte": "On change de fournisseur d'API en un clic et on gère MCP, skills et prompts au même endroit",
+      "source": "s2",
+      "citation": "Switch API providers in one click and manage MCP, Skills, and Prompts in one place",
+      "statut": "verifiee",
+      "note": "README exact : un clic, MCP, skills, prompts"
+    },
+    {
+      "id": "a3",
+      "texte": "On ajoute les serveurs MCP et les skills une fois, puis on choisit les outils où les synchroniser",
+      "source": "s2",
+      "citation": "Add MCP servers and Skills once, then choose which tools to sync them to",
+      "statut": "verifiee",
+      "note": "README exact : ajouter une fois puis choisir les outils"
+    },
+    {
+      "id": "a4",
+      "texte": "Utiliser un abonnement hors du client officiel peut violer les conditions du fournisseur",
+      "source": "s2",
+      "citation": "Using a subscription outside the official client may violate the vendor's terms of service",
+      "statut": "verifiee",
+      "note": "README exact : conditions du fournisseur"
+    },
+    {
+      "id": "a5",
+      "texte": "Le projet est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:farion1231/cc-switch:licence=MIT",
+      "statut": "verifiee",
+      "note": "API : licence MIT"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux changer de fournisseur Claude Code sans éditer de fichiers, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "CC Switch"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Voici *CC Switch*, une appli open source avec plus de 150 000 étoiles.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "repo",
+      "nom": "farion1231/cc-switch",
+      "description": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode, DeepSeek Harness and more.",
+      "etoiles": 159282,
+      "langage": "Rust",
+      "licence": "MIT",
+      "points": [
+        "Appli de bureau",
+        "Open source"
+      ]
+    },
+    {
+      "id": "clic",
+      "voix": "Tu changes de fournisseur d'API en *un clic*, et tu gères MCP, skills et prompts au même endroit.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Tout au même endroit",
+      "items": [
+        {
+          "texte": "Fournisseur en un clic",
+          "icone": "Zap",
+          "etat": "ok",
+          "sur_mot": "clic"
+        },
+        {
+          "texte": "MCP, skills et prompts",
+          "icone": "Puzzle",
+          "etat": "ok",
+          "sur_mot": "prompts"
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "voix": "Tu ajoutes tes serveurs *MCP* et tes skills une seule fois, puis tu choisis les outils où les synchroniser.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Une seule fois",
+      "etapes": [
+        {
+          "titre": "Tu ajoutes MCP et skills",
+          "detail": "Une seule fois",
+          "icone": "Plug",
+          "sur_mot": "MCP"
+        },
+        {
+          "titre": "Tu choisis les outils",
+          "detail": "Où les synchroniser",
+          "icone": "Workflow",
+          "sur_mot": "synchroniser"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention : utiliser un abonnement hors du client officiel peut violer les *conditions* du fournisseur. Lis-les avant.",
+      "ton": "normal",
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Lis les conditions",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu changes souvent de fournisseur ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une astuce Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "CC Switch : change de fournisseur Claude Code en un clic",
+    "description_youtube": "D'après son README, CC Switch (MIT) est une appli de bureau qui change de fournisseur d'API en un clic et gère MCP, skills et prompts au même endroit. Limite signalée par le README : utiliser un abonnement hors du client officiel peut violer les conditions du fournisseur. Source : le dépôt GitHub et son README.",
+    "description_tiktok": "CC Switch, appli open source : changer de fournisseur dans Claude Code en un clic, et gérer MCP, skills et prompts au même endroit. Tu changes souvent de fournisseur ?",
+    "hashtags": [
+      "#ccswitch",
+      "#claudecode",
+      "#mcp"
+    ],
+    "tags_youtube": [
+      "CC Switch",
+      "claude code",
+      "MCP",
+      "skills",
+      "open source"
+    ],
+    "commentaire_epingle": "Tu changes souvent de fournisseur dans Claude Code ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-05T13:16:26.546Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-05T13:17:48.626Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-05T13:18:03.683Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-05T13:18:08.651Z",
+      "etape": "verificateur",
+      "message": "a1 OK : API : 159282 étoiles, supérieur à 150000"
+    },
+    {
+      "date": "2026-12-05T13:18:11.282Z",
+      "etape": "verificateur",
+      "message": "a2 OK : README exact : un clic, MCP, skills, prompts"
+    },
+    {
+      "date": "2026-12-05T13:18:13.967Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README exact : ajouter une fois puis choisir les outils"
+    },
+    {
+      "date": "2026-12-05T13:18:16.734Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README exact : conditions du fournisseur"
+    },
+    {
+      "date": "2026-12-05T13:18:19.218Z",
+      "etape": "verificateur",
+      "message": "a5 OK : API : licence MIT"
+    },
+    {
+      "date": "2026-12-05T13:18:33.612Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 32.1 s"
+    },
+    {
+      "date": "2026-12-05T13:24:53.422Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (33.0 s) en 333 s"
+    },
+    {
+      "date": "2026-12-05T13:37:37.899Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
