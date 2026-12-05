@@ -1406,6 +1406,33 @@
         "permalien": "https://www.instagram.com/reel/DgiONXaS2IG/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-05-1-agent-skills-addy",
+      "date": "2026-12-05T09:00:00+01:00",
+      "titre": "agent-skills : des skills pour que Claude Code code proprement",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "agent-skills d'Addy Osmani : des skills d'ingénierie qui suivent le cycle d'un projet, avec des commandes /spec, /build, /test",
+      "sources": [
+        "https://github.com/addyosmani/agent-skills",
+        "https://raw.githubusercontent.com/addyosmani/agent-skills/main/README.md"
+      ],
+      "youtube": {
+        "id": "LlU7hNXeBX0",
+        "url": "https://youtube.com/shorts/LlU7hNXeBX0",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715714496085772291",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18085591283342989",
+        "permalien": "https://www.instagram.com/reel/DgjuWdrC7yQ/",
+        "statut": "publie"
+      }
     }
   ]
 }
