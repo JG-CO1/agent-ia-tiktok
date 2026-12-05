@@ -264,7 +264,7 @@
     ],
     "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 70,
@@ -274,15 +274,15 @@
     "youtube": {
       "id": "LlU7hNXeBX0",
       "url": "https://youtube.com/shorts/LlU7hNXeBX0",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-05T07:15:00Z",
-      "verifie_le": "2026-12-03T18:15:07.129Z"
+      "verifie_le": "2026-12-05T08:00:38.058Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715714496085772291",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-05T07:17:33.397Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-05T08:00:42.040Z"
     },
     "instagram": {
       "conteneur": "18178144279415126",
@@ -387,6 +387,11 @@
       "date": "2026-12-05T07:18:18.310Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-05T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgjuWdrC7yQ/"
+    },
+    {
+      "date": "2026-12-05T08:00:38.058Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

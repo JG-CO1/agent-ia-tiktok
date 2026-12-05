@@ -25,7 +25,7 @@
       "format": "decouverte",
       "heure_tiktok": "2026-12-05T07:15:00.000Z",
       "etat": "a_publier",
-      "arrivee_confirmee": false,
+      "arrivee_confirmee": true,
       "legende": "agent-skills ajoute à Claude Code des commandes /spec, /build, /test : la spec d'abord, les tests comme preuve. Deux commandes pour l'installer. Tu commences par la spec ou par le code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #agentskills #apprendresurtiktok",
       "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
     },
