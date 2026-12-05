@@ -286,9 +286,10 @@ export const PLANS: PlanGen[] = [
     const g = hautA(c, "gar", 1.6);
     return etat(c, viser(mel3([-24.8, 5.4, 4.2], [-24.0, 5.1, 3.0], k), g, mel(56, 50, k), 0.5, 0.46), 0.46);
   }),
-  P("s07p7", t(NMAI + " au crépuscule", "le narrateur à la fenêtre, monsieur Étienne sur son banc au loin", "« de l'autre côté de la rue »", "par-dessus l'épaule, vers le banc, dézoom lent"), 6, 27, (c) => {
+  P("s07p7", t(NMAI + " au crépuscule", "le narrateur à la fenêtre, le regard vers la rue", "« de l'autre côté de la rue »", "plan de face à travers la fenêtre, regard vers la rue, poussée lente"), 6, 27, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3(n(3.2, 4.0, -6.0), n(3.3, 3.9, -5.2), k), [BANC[0], 2.3, BANC[2]], mel(30, 38, k), 0.5, 0.5), 0.5);
+    const g = hautA(c, "gar", 2.1);
+    return etat(c, viser([mel(-12.2, -13.6, k), mel(5.0, 4.6, k), mel(-7.4, -6.2, k)], [g[0] - 0.1, g[1] - 0.05, g[2]], mel(24, 21, k), 0.5, 0.45), 0.5);
   }),
 
   // ============ SCÈNE 8 — la nuit : l'appareil, le minuteur, le flash
@@ -337,7 +338,7 @@ export const PLANS: PlanGen[] = [
   P("s09p3", t(NMAI + ", au matin", "la mère", "elle murmure : « Étienne ? »", "gros plan de profil, poussée lente sur ses lèvres"), 8, 8, (c) => {
     const k = lisse(c.p);
     const m = hautA(c, "mere", 2.3);
-    return etat(c, viser([mel(-29.6, -29.4, k), mel(3.2, 3.0, k), mel(0.4, -0.2, k)], [m[0] - 0.2, m[1] - 0.05, m[2]], mel(44, 38, k), 0.5, 0.42), 0.36);
+    return etat(c, viser([mel(-24.6, -25.4, k), mel(m[1] + 0.35, m[1] + 0.25, k), mel(0.5, -0.1, k)], [m[0], m[1] - 0.05, m[2]], mel(38, 33, k), 0.5, 0.42), 0.36);
   }),
   P("s09p4", t(NMAI + ", au matin", "monsieur Étienne dans l'encadrement de la porte", "« et mon père, sur le seuil » : sa silhouette dans la lumière", "plan oblique depuis l'intérieur vers la porte, contre-jour"), 8, 14, (c) => {
     const k = lisse(c.p);
