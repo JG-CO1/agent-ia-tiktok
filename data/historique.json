@@ -1433,6 +1433,32 @@
         "permalien": "https://www.instagram.com/reel/DgjuWdrC7yQ/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-05-2-migration-sonnet-4-5-service",
+      "date": "2026-12-05T13:00:00+01:00",
+      "titre": "Sonnet 4.5 est retiré : une idée de service à tester",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : aider une petite structure dont l'application appelle encore Claude Sonnet 4.5 à passer à Sonnet 5.5, maintenant que Sonnet 4.5 est retiré de l'API",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ],
+      "youtube": {
+        "id": "4GPn74pJKYg",
+        "url": "https://youtube.com/shorts/4GPn74pJKYg",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715807475118786582",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18073373735517839",
+        "permalien": "https://www.instagram.com/reel/DgkXhtat5s2/",
+        "statut": "publie"
+      }
     }
   ]
 }

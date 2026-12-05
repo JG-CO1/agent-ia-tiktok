@@ -214,8 +214,21 @@
       "id": "4GPn74pJKYg",
       "url": "https://youtube.com/shorts/4GPn74pJKYg",
       "statut": "programme",
-      "verifie_le": "2026-12-03T18:15:53.074Z",
-      "programme_pour": "2026-12-05T13:15:00Z"
+      "programme_pour": "2026-12-05T13:15:00Z",
+      "verifie_le": "2026-12-03T18:15:53.074Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7715807475118786582",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-05T13:17:25.124Z"
+    },
+    "instagram": {
+      "conteneur": "18178223674415126",
+      "media_id": "18073373735517839",
+      "permalien": "https://www.instagram.com/reel/DgkXhtat5s2/",
+      "statut": "publie",
+      "verifie_le": "2026-12-05T13:18:23.521Z"
     }
   },
   "journal": [
@@ -283,6 +296,11 @@
       "date": "2026-12-03T18:15:53.075Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-05T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-05T13:18:23.521Z",
+      "etape": "publication",
+      "message": "YouTube : encore private (programmée 2026-12-05T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgkXhtat5s2/"
     }
   ]
 }
