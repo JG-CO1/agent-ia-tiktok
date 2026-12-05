@@ -299,3 +299,19 @@
 {"date":"2026-12-05T13:37:46.848Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-05T13:37:46.848Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-05T13:37:46.848Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-05T13:39:50.936Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : o4xTSoe99dI [uploaded]"}
+{"date":"2026-12-05T13:39:53.289Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/77"}
+{"date":"2026-12-05T13:39:54.461Z","niveau":"info","etape":"youtube","message":"o4xTSoe99dI : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-05T13:40:24.967Z","niveau":"ok","etape":"youtube","message":"o4xTSoe99dI programmée pour 2026-12-08T07:15:00Z"}
+{"date":"2026-12-05T13:40:26.914Z","niveau":"ok","etape":"revue","message":"2026-12-08-1-cc-switch-fournisseurs-claude-code approuvé"}
+{"date":"2026-12-05T13:40:32.553Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : nMBYTt_Pmzs [uploaded]"}
+{"date":"2026-12-05T13:40:35.289Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/78"}
+{"date":"2026-12-05T13:40:36.794Z","niveau":"info","etape":"youtube","message":"nMBYTt_Pmzs : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-05T13:41:07.866Z","niveau":"ok","etape":"youtube","message":"nMBYTt_Pmzs programmée pour 2026-12-08T13:15:00Z"}
+{"date":"2026-12-05T13:41:09.880Z","niveau":"ok","etape":"revue","message":"2026-12-08-2-nanoclaw-assistant-equipe-service approuvé"}
+{"date":"2026-12-05T13:41:15.195Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : GWDnicDjq5k [uploaded]"}
+{"date":"2026-12-05T13:41:17.306Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/79"}
+{"date":"2026-12-05T13:41:18.261Z","niveau":"info","etape":"youtube","message":"GWDnicDjq5k : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-05T13:41:49.452Z","niveau":"ok","etape":"youtube","message":"GWDnicDjq5k programmée pour 2026-12-08T17:15:00Z"}
+{"date":"2026-12-05T13:41:51.285Z","niveau":"ok","etape":"revue","message":"2026-12-08-3-claude-code-2-1-337-plugin-install approuvé"}
+{"date":"2026-12-05T13:41:51.725Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 4 brouillon(s) à publier (inchangé)"}

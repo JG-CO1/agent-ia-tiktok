@@ -213,8 +213,21 @@
     ],
     "commentaire_epingle": "Quel plugin tu installerais en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 79,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/79",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "GWDnicDjq5k",
+      "url": "https://youtube.com/shorts/GWDnicDjq5k",
+      "statut": "programme",
+      "verifie_le": "2026-12-05T13:41:49.452Z",
+      "programme_pour": "2026-12-08T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-05T13:16:28.000Z",
@@ -265,6 +278,16 @@
       "date": "2026-12-05T13:37:46.848Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-05T13:41:17.306Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/79"
+    },
+    {
+      "date": "2026-12-05T13:41:49.453Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-08T19:00:00+01:00"
     }
   ]
 }

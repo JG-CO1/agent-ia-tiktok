@@ -207,8 +207,21 @@
     ],
     "commentaire_epingle": "Tu l'installerais pour quelle équipe ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 78,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/78",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "nMBYTt_Pmzs",
+      "url": "https://youtube.com/shorts/nMBYTt_Pmzs",
+      "statut": "programme",
+      "verifie_le": "2026-12-05T13:41:07.866Z",
+      "programme_pour": "2026-12-08T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-05T13:16:27.000Z",
@@ -264,6 +277,16 @@
       "date": "2026-12-05T13:37:42.418Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-05T13:40:35.288Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/78"
+    },
+    {
+      "date": "2026-12-05T13:41:07.866Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-08T13:00:00+01:00"
     }
   ]
 }
