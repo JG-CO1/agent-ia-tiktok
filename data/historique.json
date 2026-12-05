@@ -1459,6 +1459,33 @@
         "permalien": "https://www.instagram.com/reel/DgkXhtat5s2/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-05-3-claude-code-2-1-334-recherche-model",
+      "date": "2026-12-05T19:00:00+01:00",
+      "titre": "Claude Code 2.1.334 : une recherche dans /model",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Code 2.1.334 : une boîte de recherche dans /model quand la liste dépasse 25 modèles",
+      "sources": [
+        "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+        "https://registry.npmjs.org/@anthropic-ai/claude-code"
+      ],
+      "youtube": {
+        "id": "XEGe5_s8KrU",
+        "url": "https://youtube.com/shorts/XEGe5_s8KrU",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7715869428591691798",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18120156044024704",
+        "permalien": "https://www.instagram.com/reel/DgkzEKWA32o/",
+        "statut": "publie"
+      }
     }
   ]
 }
