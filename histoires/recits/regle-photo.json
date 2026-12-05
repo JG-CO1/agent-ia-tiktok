@@ -2,9 +2,9 @@
   "mise_en_scene": "photo",
   "episode": "regle-photo",
   "id": "regle-photo",
-  "titre": "RÈGLE N°1 : UNE SEULE PHOTO PAR MAISON… ET LA MAISON OUBLIE CEUX QUI N'Y SONT PAS",
+  "titre": "RÈGLE N°2 : UNE SEULE PHOTO PAR MAISON… ET LA MAISON OUBLIE CEUX QUI N'Y SONT PAS",
   "publication": {
-    "titre": "Règle n°1 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas",
+    "titre": "Règle n°2 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas",
     "bio": [
       "Dans ma ville, chaque maison n'a droit qu'à une seule photo de famille, et elle oublie ceux qui n'y sont pas.",
       "Le voisin d'en face sait tout de moi, et ma mère ne sait pas pourquoi elle dresse trois assiettes."
@@ -12,7 +12,7 @@
     "question": "Et chez toi, qui prend la photo sans jamais être dessus ?",
     "hashtags": [
       "#InThisTown",
-      "#Regle1",
+      "#Regle2",
       "#Storytime",
       "#TwistFinal",
       "#Emotion"
@@ -22,7 +22,7 @@
   "scenes": [
     {
       "titre": "La règle",
-      "texte": "Règle numéro un de la ville : chaque maison n'a droit qu'à une seule photo de famille. Et la maison oublie tous ceux qui ne sont pas dessus."
+      "texte": "Règle numéro deux de la ville : chaque maison n'a droit qu'à une seule photo de famille. Et la maison oublie tous ceux qui ne sont pas dessus."
     },
     {
       "titre": "L'oubli",

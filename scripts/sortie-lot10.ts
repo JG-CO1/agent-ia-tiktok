@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 
 const CIBLES: Record<string, { dossier: string; source: string; lettre: string }> = {
   "hotel-chambre31": { dossier: "VIDEO_A_HOTEL", source: "video-22-hotel-chambre31", lettre: "A" },
-  "regle-photo": { dossier: "VIDEO_B_REGLE1", source: "video-23-regle-photo", lettre: "B" },
+  "regle-photo": { dossier: "VIDEO_B_REGLE2", source: "video-23-regle-photo", lettre: "B" },
 };
 type Recit = { titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; bio: string[]; question: string; hashtags: string[] } };
 const lire = (id: string) => JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")) as Recit;
@@ -37,7 +37,7 @@ function sortie(id: string) {
   fs.writeFileSync(path.join(out, "storyboard.txt"), sansMd(fs.readFileSync(path.join(src, "storyboard.md"), "utf8")));
   const pub = recit.publication;
   if (pub.titre.length > 100) throw new Error(`Titre trop long (${pub.titre.length} > 100)`);
-  if (!(pub.titre.startsWith("Dans ") || pub.titre.startsWith("Règle n°1 de la ville : "))) throw new Error("Le titre doit commencer par « Dans… » ou « Règle n°1 de la ville : »");
+  if (!(pub.titre.startsWith("Dans ") || /^Règle n°\d+ de la ville : /.test(pub.titre))) throw new Error("Le titre doit commencer par « Dans… » ou « Règle n°N de la ville : »");
   if (pub.hashtags.length !== 5) throw new Error("Il faut exactement 5 hashtags");
   const bio = [pub.bio.join(" "), pub.question, ["#Shorts", ...pub.hashtags].join(" ")].join("\n");
   fs.writeFileSync(path.join(out, "publication.txt"), [`TITRE (${pub.titre.length}/100 caractères) : ${pub.titre}`, "", "BIO (à placer sous la vidéo) :", bio, ""].join("\n"));
@@ -51,9 +51,9 @@ function readme() {
     const r = lire(id);
     lignes.push(`| \`${c.dossier}\` | ${r.publication.titre} | ${duree(id).toFixed(1)} s | ${mots(r)} | ${r.publication.titre.length} |`);
   }
-  lignes.push("", "Chaque dossier : `video_finale.mp4` (1080×1920, 30 i/s, H.264 + AAC), `script.txt`, `storyboard.txt`, `publication.txt` (titre + BIO : 2 phrases d'accroche, une question, `#Shorts` puis 5 hashtags).", "Musique de fond « Numbers » : composition originale par programmation (`src/audio/synth-numbers.ts`), aucun morceau existant ni téléchargement.", "`histoires/compteur-regles.txt` = 1 : la vidéo B est la Règle n°1 de la ville.", "");
+  lignes.push("", "Chaque dossier : `video_finale.mp4` (1080×1920, 30 i/s, H.264 + AAC), `script.txt`, `storyboard.txt`, `publication.txt` (titre + BIO : 2 phrases d'accroche, une question, `#Shorts` puis 5 hashtags).", "Musique de fond « Numbers » : composition originale par programmation (`src/audio/synth-numbers.ts`), aucun morceau existant ni téléchargement.", "`histoires/compteur-regles.txt` = 2 : la vidéo B est la Règle n°2 de la ville (la Règle n°1 était la Toise, lot 9).", "");
   fs.writeFileSync(path.resolve("videos/lot10/README.md"), lignes.join("\n"));
-  fs.writeFileSync(path.resolve("histoires/compteur-regles.txt"), "1\n");
+  fs.writeFileSync(path.resolve("histoires/compteur-regles.txt"), "2\n");
   console.log("README + compteur-regles.txt écrits");
 }
 
