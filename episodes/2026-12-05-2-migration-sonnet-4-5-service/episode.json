@@ -203,7 +203,7 @@
     ],
     "commentaire_epingle": "Tu connais une appli ou un outil qui appelle encore un ancien modèle Claude ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 71,
@@ -213,15 +213,16 @@
     "youtube": {
       "id": "4GPn74pJKYg",
       "url": "https://youtube.com/shorts/4GPn74pJKYg",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-05T13:15:00Z",
-      "verifie_le": "2026-12-03T18:15:53.074Z"
+      "verifie_le": "2026-12-05T14:00:36.217Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715807475118786582",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-05T13:17:25.124Z"
+      "statut": "PUBLISH_COMPLETE",
+      "verifie_le": "2026-12-05T14:00:41.640Z",
+      "post_id": "7715816529752902945"
     },
     "instagram": {
       "conteneur": "18178223674415126",
@@ -301,6 +302,11 @@
       "date": "2026-12-05T13:18:23.521Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-05T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgkXhtat5s2/"
+    },
+    {
+      "date": "2026-12-05T14:00:36.217Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
