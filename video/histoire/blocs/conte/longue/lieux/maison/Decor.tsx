@@ -339,11 +339,11 @@ export const MondeMaison: React.FC<{ e: EtatConte; T: number; frame: number; dat
       <Porte ang={ang} t={tPorte} />
 
       {/* ---------------------------------------------------- Intérieur de la cuisine */}
-      <Lueur p={[LAMPE[0], LAMPE[1] - 0.25, LAMPE[2]]} s={mel(13, 19, chaud) * lampe} c="#FFD590" o={0.7 * lumInt + 0.1} />
-      <Lueur p={[LAMPE[0], LAMPE[1] - 0.25, LAMPE[2]]} s={mel(30, 38, chaud)} c="#FFB65A" o={0.2 * lumInt} />
-      <Faisceau p={[LAMPE[0], LAMPE[1] - 0.1, LAMPE[2]]} dir={[0, -1, 0]} long={LAMPE[1] + 0.2} rayon={2.7} c="#FFD28A" o={0.075 * lumInt} />
-      <Tache p={[TABLE.x, TABLE.haut + 0.07, TABLE.z]} s={[10.5, 12]} c="#FFE0A0" o={0.45 * lumInt} />
-      <Tache p={[TABLE.x, 0.12, TABLE.z]} s={[26, 26]} c="#FFB15A" o={0.28 * lumInt} />
+      <Lueur p={[LAMPE[0], LAMPE[1] - 0.25, LAMPE[2]]} s={mel(13, 19, chaud) * lampe} c="#FFD590" o={0.32 * lumInt + 0.05} />
+      <Lueur p={[LAMPE[0], LAMPE[1] - 0.25, LAMPE[2]]} s={mel(30, 38, chaud)} c="#FFB65A" o={0.07 * lumInt} />
+      <Faisceau p={[LAMPE[0], LAMPE[1] - 0.1, LAMPE[2]]} dir={[0, -1, 0]} long={LAMPE[1] + 0.2} rayon={2.7} c="#FFD28A" o={0.035 * lumInt} />
+      <Tache p={[TABLE.x, TABLE.haut + 0.07, TABLE.z]} s={[10.5, 12]} c="#FFE0A0" o={0.3 * lumInt} />
+      <Tache p={[TABLE.x, 0.12, TABLE.z]} s={[26, 26]} c="#FFB15A" o={0.18 * lumInt} />
       <Tache p={[-16.5, 0.12, 5.0]} s={[8, 7]} c="#FFB660" o={0.25 * lumInt} />
       {/* contre-jour du fond de la cuisine (assombrit les coins) */}
       <Lueur p={[-28.8, 3.0, 5.5]} s={10} c="#2A1608" o={0.4} />

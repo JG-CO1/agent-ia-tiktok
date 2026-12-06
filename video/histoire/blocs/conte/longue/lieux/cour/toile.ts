@@ -284,16 +284,16 @@ export function texDosPhoto(): THREE.CanvasTexture {
     c.restore();
     // la date manuscrite, stylo bleu, en travers
     c.save();
-    c.translate(70, 250);
+    c.translate(52, 250);
     c.rotate(-0.07);
-    ecrireMain(c, DATE_PHOTO, 6, 6, 112, 76, "rgba(20,40,120,0.35)", 7);
-    ecrireMain(c, DATE_PHOTO, 0, 0, 112, 76, "#1B2F8A", 7);
+    ecrireMain(c, DATE_PHOTO, 6, 6, 92, 58, "rgba(20,40,120,0.35)", 7);
+    ecrireMain(c, DATE_PHOTO, 0, 0, 92, 58, "#1B2F8A", 7);
     c.strokeStyle = "#1B2F8A";
     c.lineWidth = 6;
     c.lineCap = "round";
     c.beginPath();
-    c.moveTo(4, 150);
-    c.quadraticCurveTo(210, 168, 372, 144);
+    c.moveTo(4, 126);
+    c.quadraticCurveTo(190, 142, 350, 120);
     c.stroke();
     c.restore();
   });
