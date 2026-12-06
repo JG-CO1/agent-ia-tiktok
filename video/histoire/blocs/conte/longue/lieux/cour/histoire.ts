@@ -32,7 +32,7 @@ export const POS_NAR_FIN: V3 = [0.2, 0, 0.8];
 export const POS_NAR_PHOTO: V3 = [0.95, 0, 0.8];
 /** la photographie tenue par l'enfant, puis par le narrateur qui la retourne (plan vertical, face à l'ouest) */
 export const PHOTO_ENFANT: V3 = [2.3, 1.5, 0.3];
-export const PHOTO_NAR: V3 = [1.55, 1.8, 0.8];
+export const PHOTO_NAR: V3 = [1.65, 2.3, 0.8];
 export const PHOTO_L = 1.0;
 export const PHOTO_H = 1.25;
 

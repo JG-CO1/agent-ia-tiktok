@@ -177,7 +177,7 @@ export const PLANS: PlanLongue[] = [
       const dm = Math.min(c.d, 3.1);
       const k = lisse(Math.min(1, c.t / dm));
       const noir = Math.max(0, 1 - (dm - c.t) / 0.8);
-      const e = etat(c, viser(mel3([1.1, 2.2, 4.8], [1.7, 1.95, 3.6], k), mel3([PHOTO_NAR[0], PHOTO_NAR[1] + 0.05, PHOTO_NAR[2]], [PHOTO_NAR[0], PHOTO_NAR[1], PHOTO_NAR[2]], k), mel(28, 20, k), 0.5, 0.46), { vignette: 0.5 + 0.15 * k });
+      const e = etat(c, viser(mel3([1.1, 2.7, 5.2], [1.8, 2.45, 4.2], k), mel3([PHOTO_NAR[0], PHOTO_NAR[1] + 0.05, PHOTO_NAR[2]], [PHOTO_NAR[0], PHOTO_NAR[1], PHOTO_NAR[2]], k), mel(30, 24, k), 0.5, 0.46), { vignette: 0.5 + 0.15 * k });
       e.fx = { ...e.fx, noir: Math.max(noir, 0) };
       return e;
     },
