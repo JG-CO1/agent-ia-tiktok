@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/vent, conte/coeur, conte/goutte, conte/murmure, village/accord-bras, village/chaud, village/cloche-a, village/cloche-b, village/cloche-tue, village/coeur, village/cuillere, village/degel, village/eau-gelee, village/etreinte-tissu, village/feuilles, village/fontaine, village/gel-boucle, village/gel-onde, village/goutte, village/larme, village/note-finale, village/note-seule, village/oiseaux-matin, village/pluie, village/porte-vite, village/sanglot-loin, village/sanglots-fort, village/souffle-grand, village/yeux-rouvrent

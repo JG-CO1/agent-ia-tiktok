@@ -1,0 +1,72 @@
+{
+  "mise_en_scene": "village",
+  "episode": "village-pleurs",
+  "id": "village-pleurs",
+  "titre": "DANS CE VILLAGE, QUAND QUELQU'UN PLEURE, TOUT LE MONDE S'ARRÊTE… SAUF MOI, CHAQUE SOIR",
+  "publication": {
+    "titre": "Dans ce village, quand quelqu'un pleure, tout le monde s'arrête… sauf moi, chaque soir",
+    "bio": [
+      "Dans mon village, quand quelqu'un pleure, tout le monde s'arrête et ferme les yeux jusqu'à ce qu'il ait fini.",
+      "Depuis trois ans, chaque soir à la même heure, tout se fige, et je suis le seul à bouger."
+    ],
+    "question": "Et toi, quand as-tu pleuré pour la dernière fois sans que personne ne le sache ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Village",
+      "#Storytime",
+      "#TwistFinal",
+      "#Emotion"
+    ]
+  },
+  "twist": "Depuis la mort de son père, le narrateur pleure chaque soir sans le savoir : le village se fige pour lui laisser cette intimité, et lui seul continue à bouger. En touchant sa joue mouillée il comprend que celui qui pleurait, c'était lui, que tout le village l'attendait depuis trois ans, et sa mère le serre enfin dans ses bras.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans ce village, quand quelqu'un pleure, tout le monde s'arrête et ferme les yeux, jusqu'à ce qu'il ait fini."
+    },
+    {
+      "titre": "La politesse",
+      "texte": "Un bébé hurle ? La rue se fige : le boulanger, les chats, même le vent. Celui qui pleure a le droit d'être seul."
+    },
+    {
+      "titre": "Chaque soir",
+      "texte": "Mais depuis trois ans, chaque soir à vingt et une heures trente-sept, la cloche sonne et tout se fige. Et moi, je suis le seul à bouger."
+    },
+    {
+      "titre": "Une photo",
+      "texte": "Je marche dans une photo : le boulanger, sa carafe de lait suspendue en l'air ; ma voisine, la main levée. Quelqu'un sanglote, quelque part."
+    },
+    {
+      "titre": "Papa",
+      "texte": "Tout a commencé à la mort de papa. Aux obsèques, on m'a félicité : « Quel courage, pas une larme ! » Depuis, maman évite mon regard, et chaque matin mon oreiller est trempé. Il doit pleuvoir."
+    },
+    {
+      "titre": "L'enquête",
+      "texte": "Cette nuit, j'ai cherché qui pleurait. Le maire, figé devant sa soupe. La vieille Odile, la main sur le cœur. Tous les yeux fermés. Personne ne pleurait."
+    },
+    {
+      "titre": "La joue",
+      "texte": "À la fontaine, maman, figée à sa fenêtre, les yeux fermés, tournée vers moi. Et quelque chose de chaud sur ma joue. J'ai touché : elle était trempée."
+    },
+    {
+      "titre": "Moi",
+      "texte": "Des larmes coulaient depuis le début. Celui qui pleurait, c'était moi. Trois ans que je pleurais sans le savoir, et que tout un village retenait son souffle pour moi."
+    },
+    {
+      "titre": "Pour de vrai",
+      "texte": "Alors je suis tombé à genoux et j'ai pleuré pour de vrai, jusqu'au bout. Quand j'ai fini, la cloche s'est tue. Tout le village a rouvert les yeux."
+    },
+    {
+      "titre": "Les bras",
+      "texte": "Maman a couru. Dans ses bras, elle a murmuré : « On t'attendait. » Et toi, quand as-tu pleuré pour la dernière fois, sans que personne ne le sache ?"
+    }
+  ],
+  "cloture": "Et toi, quand as-tu pleuré pour la dernière fois, sans que personne ne le sache ?",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13
+}

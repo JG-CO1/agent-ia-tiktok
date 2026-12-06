@@ -1,0 +1,5 @@
+# Lot 12 — limites connues (honnêtes)
+
+**A (village)** : 55 plans (bas de la fourchette) ; l'étreinte finale est une pose générique (bras fermés, têtes côte à côte) ; pendant les sanglots le buste du narrateur cache son visage de profil ; le cadran 21:37 est une pastille superposée à l'horloge ; un plan (s02p6) traverse brièvement un villageois d'arrière-plan ; quelques plans n'ont été validés que par le détecteur de collisions de caméra.
+**B (statue)** : durée 74,6 s (voix seule, dans la fourchette 60–90 s) ; la statue, très inclinée quand elle s'agenouille ou étreint, laisse peu voir son visage dans les plans larges des scènes 9–10 ; seule la statue reçoit de vraies lumières, la place est éclairée par teintes précalculées ; la mère du souvenir est un fantôme doré semi-transparent, un peu flou en gros plan ; le garçon est parfois légèrement masqué par le dossier du banc.
+**Les deux** : voix ElevenLabs « Hugo » (une seule voix pour le narrateur, la mère et la statue) ; contrôle audio par mesure (−16,8 / −17,2 LUFS, pics −3,5 dBFS), pas à l'écoute ; rien n'est publié (jeton YouTube d'une autre chaîne, TikTok non autorisé).
