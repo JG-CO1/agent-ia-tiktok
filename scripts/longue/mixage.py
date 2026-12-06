@@ -1,0 +1,85 @@
+"""
+Mixage final de la vidéo longue (lot 13) : voix (déjà normalisée) + musique « Numbers » (musique.wav) + bruitages des lieux (sons.json), 100 % local.
+  python3 scripts/longue/mixage.py [id]  → histoires/sorties/<id>/mixage.wav (stéréo 44,1 kHz) + mixage.m4a (AAC 192 kb/s)
+- sons.json : liste de {src,t,volume,duree?,boucle?,enveloppe?} en secondes globales (écrite par scripts/longue/sons.ts).
+- la musique est baissée de 2,5 dB quand la voix parle (lissage 0,35 s) ; les bruitages de 3 dB ; la voix n'est jamais touchée.
+- normalisation finale (loudnorm, −16 LUFS, crête −1,5 dBTP) appliquée à l'ensemble : l'équilibre voix/musique/bruitages est conservé.
+"""
+import json, subprocess, sys
+from pathlib import Path
+import numpy as np
+
+SR = 44100
+id_ = sys.argv[1] if len(sys.argv) > 1 else "longue-dimanche"
+D = Path("histoires/sorties") / id_
+M = json.load(open(D / "minutage.json"))
+FIN = M["duree"]
+N = int((FIN + 0.5) * SR)
+
+def lire(chemin, mono=True):
+    brut = subprocess.run(["ffmpeg", "-v", "error", "-i", str(chemin), "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(brut, np.float32).copy()
+
+def cale(x, n=N):
+    out = np.zeros(n, np.float32)
+    out[: min(n, len(x))] = x[:n]
+    return out
+
+voix = cale(lire(D / "voix.mp3"))
+musique = cale(lire(D / "musique.wav"))
+
+# activité de la voix (enveloppe lissée) → ducking
+bloc = int(0.02 * SR)
+e = np.sqrt(np.convolve(voix ** 2, np.ones(bloc) / bloc, "same"))
+act = np.clip((e - 0.01) / 0.03, 0, 1)
+k = int(0.35 * SR)
+act = np.convolve(act, np.hanning(k) / np.hanning(k).sum(), "same")
+duck_m = 10 ** (-2.5 * act / 20)
+duck_s = 10 ** (-3.0 * act / 20)
+
+# bruitages
+bus = np.zeros(N, np.float32)
+sons = json.load(open(D / "sons.json")) if (D / "sons.json").exists() else []
+manquants = []
+cache = {}
+for s in sons:
+    p = Path("video/public") / s["src"]
+    if not p.exists():
+        manquants.append(s["src"]); continue
+    if s["src"] not in cache:
+        cache[s["src"]] = lire(p)
+    a = cache[s["src"]]
+    t0 = int(max(0, s["t"]) * SR)
+    if t0 >= N or len(a) == 0:
+        continue
+    dur = s.get("duree")
+    n = int(dur * SR) if dur else len(a)
+    n = min(n, N - t0)
+    if s.get("boucle") and n > len(a):
+        a = np.tile(a, int(np.ceil(n / len(a))))
+    seg = a[:n].copy()
+    env = s.get("enveloppe")
+    if env:
+        xs = [p_[0] * SR for p_ in env]; ys = [p_[1] for p_ in env]
+        seg *= np.interp(np.arange(len(seg)), xs, ys).astype(np.float32)
+    else:  # fondu de 15 ms pour éviter les clics
+        f = min(len(seg) // 2, int(0.015 * SR))
+        if f > 0:
+            seg[:f] *= np.linspace(0, 1, f, dtype=np.float32); seg[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+    bus[t0:t0 + len(seg)] += seg * float(s.get("volume", 1.0))
+if manquants:
+    print("sons introuvables :", sorted(set(manquants)))
+
+mix = voix + musique * duck_m + bus * duck_s
+np.save(D / "mixage-brut.npy", mix[:0])  # (réservé)
+pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")
+brut_wav = D / "mixage-brut.wav"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(brut_wav)], input=pcm.tobytes(), check=True)
+(D / "mixage-brut.npy").unlink()
+# normalisation et sortie stéréo
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(brut_wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,aformat=channel_layouts=stereo", "-ar", str(SR), str(D / "mixage.wav")], check=True)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(D / "mixage.wav"), "-c:a", "aac", "-b:a", "192k", str(D / "mixage.m4a")], check=True)
+brut_wav.unlink()
+r = subprocess.run(["ffmpeg", "-i", str(D / "mixage.wav"), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+print(r[r.rfind("Summary"):][:400])
+print(f"{len(sons)} sons, {len(cache)} fichiers, durée {N/SR:.1f} s")

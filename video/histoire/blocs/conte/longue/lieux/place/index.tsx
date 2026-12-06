@@ -1,20 +1,19 @@
-/** Lieu « place » — SQUELETTE DE TEST du socle (à remplacer par le vrai décor). */
+/** Lieu « place » : grande place ronde d'une ville cubique, dix panneaux de règles, horloge, « notre maison » (scènes 1, 3 et fin de la scène 12). */
 import React from "react";
 import type { Lieu } from "../../contrat";
 import { PLANS } from "./plans";
-import { Avatar, poseDebout } from "../../../../avatar";
-import { T_NAR } from "../../cast";
+import { MondePlace, fondPlace } from "./Decor";
+import { habitants } from "./persos";
+import { evenements, ambDe, type Amb } from "./repere";
+import { sons } from "./sons";
 
 export const lieu: Lieu = {
   id: "place",
-  Monde: ({ frame, T }) => (
-    <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[200, 200]} /><meshBasicMaterial color="#2A3358" /></mesh>
-      <Avatar p={[0, 0, 0]} ry={0} pose={poseDebout(T)} tenue={T_NAR} frame={frame} />
-    </>
-  ),
-  ciel: () => "#0B1030",
-  habitants: () => [],
+  Monde: ({ e, T, frame, data }) => <MondePlace e={e} T={T} frame={frame} data={data} />,
+  ciel: (e) => fondPlace(((e.ambiance as Amb | undefined) ?? "nuit") as Amb),
+  habitants,
+  evenements,
   plans: PLANS,
-  sons: () => [],
+  sons,
 };
+void ambDe;
