@@ -177,8 +177,9 @@
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7715869428591691798",
       "mode": "brouillon",
-      "statut": "SEND_TO_USER_INBOX",
-      "verifie_le": "2026-12-05T18:00:51.588Z"
+      "statut": "PUBLISH_COMPLETE",
+      "verifie_le": "2026-12-06T02:25:37.760Z",
+      "post_id": "7715966017456901415"
     },
     "instagram": {
       "conteneur": "18178284916415126",
