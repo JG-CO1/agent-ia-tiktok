@@ -1,0 +1,91 @@
+{
+  "titre_video": "10 règles de la ville qui ont mal tourné",
+  "intro": {
+    "texte": "Dans cette ville, je connais une chambre d'hôtel où personne n'a le droit d'entrer. Tu sauras pourquoi à la fin. Voici dix règles qui ont mal tourné, de la moins terrible à la pire."
+  },
+  "regles": [
+    {
+      "n": 10,
+      "src": "video-09-prenom-argent",
+      "titre": "Ton prénom vaut un euro",
+      "regle": "Chaque fois que quelqu'un prononce ton prénom, tu gagnes un euro.",
+      "lien": "Dix. Ton prénom vaut de l'argent.",
+      "fin_phrase_avant_question": 44.67
+    },
+    {
+      "n": 9,
+      "src": "video-18-faim-memoire",
+      "titre": "Manger est interdit",
+      "regle": "Manger est interdit. La police contrôle nos assiettes chaque matin.",
+      "lien": "Neuf. Manger est interdit.",
+      "fin_phrase_avant_question": 47.6478
+    },
+    {
+      "n": 8,
+      "src": "video-10-monstre-porte",
+      "titre": "Une seule porte, chaque année",
+      "regle": "Une créature frappe chaque année à minuit à la porte d'une seule maison.",
+      "lien": "Huit. Une porte, une seule.",
+      "fin_phrase_avant_question": 48.67
+    },
+    {
+      "n": 7,
+      "src": "video-17-bebes-horloge",
+      "titre": "Tous les bébés naissent le même jour",
+      "regle": "Tous les bébés naissent le même jour.",
+      "lien": "Sept. Tous nés le même jour.",
+      "fin_phrase_avant_question": 49.5
+    },
+    {
+      "n": 6,
+      "src": "video-12-masques",
+      "titre": "Masque obligatoire",
+      "regle": "Chaque habitant doit porter un masque dès qu'il sort de chez lui.",
+      "lien": "Six. Le masque obligatoire.",
+      "fin_phrase_avant_question": 45.19
+    },
+    {
+      "n": 5,
+      "src": "video-11-objets-trouves",
+      "titre": "Trouvé = à toi",
+      "regle": "Tout ce qu'on trouve dans la rue appartient à celui qui le ramasse.",
+      "lien": "Cinq. Trouvé, donc à toi.",
+      "fin_phrase_avant_question": 44.81
+    },
+    {
+      "n": 4,
+      "src": "video-15-statue-craque",
+      "titre": "Interdit de faire craquer ses doigts",
+      "regle": "Il est interdit de faire craquer ses articulations.",
+      "lien": "Quatre. Rien ne doit craquer.",
+      "fin_phrase_avant_question": 54.01
+    },
+    {
+      "n": 3,
+      "src": "video-08-mur-silence",
+      "titre": "Le mur du silence",
+      "regle": "Un mur grandit chaque fois que deux personnes cessent de se parler.",
+      "lien": "Trois. Le mur du silence.",
+      "fin_phrase_avant_question": 48.44
+    },
+    {
+      "n": 2,
+      "src": "video-23-regle-photo",
+      "titre": "Une seule photo par maison",
+      "regle": "Chaque maison n'a droit qu'à une seule photo de famille.",
+      "lien": "Deux. Une photo par maison.",
+      "fin_phrase_avant_question": 77.5
+    },
+    {
+      "n": 1,
+      "src": "video-22-hotel-chambre31",
+      "titre": "La chambre 31",
+      "regle": "La chambre 31 est réservée depuis trente ans, et personne n'a le droit d'y entrer.",
+      "lien": "Et la numéro un. La chambre trente et un.",
+      "fin_phrase_avant_question": 76.17
+    }
+  ],
+  "outro": {
+    "texte": "Voilà mes dix règles. Dis-moi en commentaire : laquelle aurais-tu été incapable de respecter ? Abonne-toi pour la suite."
+  }
+}
