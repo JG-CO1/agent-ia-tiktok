@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-06T13:27:25.934Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "http": 200,
+      "url_finale": "https://github.com/Leonxlnx/taste-skill",
+      "via": "raw:README (main)",
+      "octets": 20727,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md",
+      "http": 200,
+      "url_finale": "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md",
+      "via": "http",
+      "octets": 30968,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "idee",
+      "nom": "Leonxlnx/taste-skill",
+      "faits": {
+        "etoiles": 126236,
+        "licence": "MIT",
+        "pousse_le": "2026-12-04T13:41:16Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

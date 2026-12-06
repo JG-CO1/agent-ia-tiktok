@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "id": "2026-12-09-1-clipy-enregistreur-ecran-agents",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-09T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Clipy : un enregistreur d'écran que Claude Code peut regarder",
+  "angle": "Clipy, enregistreur d'écran open source : tu montres ton écran en parlant, Claude Code reçoit transcription, clics, moments clés et captures grâce au plugin watch.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que Claude Code comprenne ton bug sans tout lui écrire, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/clipy-recorder/clipy",
+      "titre": "clipy-recorder/clipy (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-11-22",
+      "consultee_le": "2026-12-06T13:15:57Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Clipy est un enregistreur d'écran open source qui laisse les agents IA regarder une vidéo et voir ton écran",
+      "source": "s1",
+      "citation": "The open-source, AI-native screen recorder. Let your AI agents watch any video and see your screen.",
+      "statut": "verifiee",
+      "note": "Citation exacte du README, sens conforme"
+    },
+    {
+      "id": "a2",
+      "texte": "Le dépôt est sous licence Apache-2.0",
+      "source": "s1",
+      "citation": "api:github:clipy-recorder/clipy:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "Licence confirmée par l'API GitHub"
+    },
+    {
+      "id": "a3",
+      "texte": "L'agent reçoit la transcription, les clics, les moments clés et les captures",
+      "source": "s1",
+      "citation": "with the transcript, clicks, key moments and screenshots.",
+      "statut": "verifiee",
+      "note": "Citation exacte du README, sens conforme"
+    },
+    {
+      "id": "a4",
+      "texte": "Tu installes le plugin watch dans Claude Code avec /plugin install watch@clipy",
+      "source": "s1",
+      "citation": "/plugin install watch@clipy",
+      "statut": "verifiee",
+      "note": "Commande exacte du README"
+    },
+    {
+      "id": "a5",
+      "texte": "Avec un modèle sur ton ordinateur, rien ne le quitte",
+      "source": "s1",
+      "citation": "Pick a model running on your own computer and nothing leaves it.",
+      "statut": "verifiee",
+      "note": "Citation exacte du README, avec un modèle local"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que Claude Code comprenne ton bug sans tout lui écrire, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Clipy"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! *Clipy* est un enregistreur d'écran open source, et tes agents peuvent regarder ce que tu enregistres.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "clipy-recorder/clipy",
+      "description": "Enregistreur d'écran open source pour agents IA",
+      "langage": "Rust",
+      "licence": "Apache-2.0",
+      "points": [
+        "Open source",
+        "Pensé pour les agents"
+      ]
+    },
+    {
+      "id": "recu",
+      "voix": "Tu montres ton écran en parlant, et l'agent reçoit la *transcription*, les clics, les moments clés et les captures.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ce que l'agent reçoit",
+      "items": [
+        {
+          "texte": "Transcription",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "transcription"
+        },
+        {
+          "texte": "Clics",
+          "icone": "Zap",
+          "etat": "ok",
+          "sur_mot": "clics"
+        },
+        {
+          "texte": "Moments clés",
+          "icone": "Clock",
+          "etat": "ok",
+          "sur_mot": "clés"
+        },
+        {
+          "texte": "Captures",
+          "icone": "Search",
+          "etat": "ok",
+          "sur_mot": "captures"
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "voix": "Dans Claude Code, tu installes le plugin *watch* avec une seule commande.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin marketplace add clipy-recorder/clipy"
+        },
+        {
+          "type": "cmd",
+          "texte": "/plugin install watch@clipy"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "voix": "Avec un modèle sur ton ordinateur, *rien* ne le quitte. Mais relis ce que tu installes, c'est du code !",
+      "ton": "normal",
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Local si tu le choisis",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : quel bug tu montrerais en premier à ton agent ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Clipy : montre ton écran à Claude Code",
+    "description_youtube": "Clipy est un enregistreur d'écran open source (Apache-2.0) : l'agent reçoit la transcription, les clics, les moments clés et les captures de ton enregistrement. Un plugin watch s'installe dans Claude Code. Avec un modèle sur ton ordinateur, rien ne le quitte, selon le README. Source : le dépôt GitHub.",
+    "description_tiktok": "Clipy, enregistreur d'écran open source : Claude Code voit ton écran, tes clics et ta voix. Quel bug tu lui montrerais en premier ?",
+    "hashtags": [
+      "#clipy",
+      "#claudecode",
+      "#opensource"
+    ],
+    "tags_youtube": [
+      "clipy",
+      "claude code",
+      "enregistreur d'écran",
+      "plugin",
+      "open source"
+    ],
+    "commentaire_epingle": "Quel bug tu montrerais en premier à ton agent ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-06T13:16:35.607Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-06T13:17:14.845Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-06T13:17:24.160Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-06T13:17:28.085Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte du README, sens conforme"
+    },
+    {
+      "date": "2026-12-06T13:17:28.513Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Licence confirmée par l'API GitHub"
+    },
+    {
+      "date": "2026-12-06T13:17:28.962Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte du README, sens conforme"
+    },
+    {
+      "date": "2026-12-06T13:17:29.414Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Commande exacte du README"
+    },
+    {
+      "date": "2026-12-06T13:17:29.839Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte du README, avec un modèle local"
+    },
+    {
+      "date": "2026-12-06T13:17:44.348Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 31.0 s"
+    },
+    {
+      "date": "2026-12-06T13:26:24.415Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (31.9 s) en 498 s"
+    },
+    {
+      "date": "2026-12-06T13:26:39.844Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

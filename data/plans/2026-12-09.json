@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "clipy : enregistreur d'écran lisible par Claude Code",
+      "angle": "Tu enregistres ton écran en parlant ; Claude Code reçoit transcription, moments clés et captures (plugin watch/record).",
+      "sources": ["https://github.com/clipy-recorder/clipy"],
+      "scores": {"interet_fr": 4, "nouveaute": 5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "Dépôt créé le 22/11, Apache-2.0, actif aujourd'hui, 2 SKILL.md."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "taste-skill : refonte de pages sans look générique (idée de service)",
+      "angle": "Idée à tester : proposer à un petit commerce une page moins générique avec un skill de direction artistique.",
+      "sources": ["https://github.com/Leonxlnx/taste-skill"],
+      "scores": {"interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, activité il y a 2 jours, SKILL.md présent ; angle différent d'impeccable (01/12)."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.336 : recherche dans /help",
+      "angle": "Changelog : recherche dans les listes de /help ; réponse à une demande de permission d'un agent depuis Remote Control.",
+      "sources": ["https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"],
+      "scores": {"interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 3, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Version 2.1.336 jamais traitée ; source du 03/12."
+    }
+  ],
+  "reserve": [
+    {"format": "actu", "titre_de_travail": "Terraform/Platform: file checks for Inference hooks (beta Enterprise, 04/12)", "sources": ["https://platform.claude.com/docs/en/release-notes/overview"]},
+    {"format": "decouverte", "titre_de_travail": "t3code", "sources": ["https://github.com/pingdotgg/t3code"]}
+  ]
+}
