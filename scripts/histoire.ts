@@ -3,6 +3,7 @@
  *   tsx scripts/histoire.ts voix  <id>          (nécessite ELEVENLABS_API_KEY)
  *   tsx scripts/histoire.ts rendu <id>          (voix si histoires/sorties/<id>/minutage.json existe, sinon aperçu muet)
  *   tsx scripts/histoire.ts image <id> <sec>    (une image de contrôle)
+ *   … rendu|image|planche <id> … --bouton-like  (format blocs : affiche le bouton like animé, option désactivée par défaut ; ou "bouton_like": true dans le récit)
  * Format « blocs » uniquement (contrôle des cadrages avant le rendu complet) :
  *   tsx scripts/histoire.ts plans   <id>                      (liste des plans : début, durée, mot-repère)
  *   tsx scripts/histoire.ts planche <id> <quoi> [nom]         (planche contact ; <quoi> = "plans" (3 images par plan),
@@ -21,7 +22,8 @@ import { plansDe } from "../video/histoire/blocs/plans-registre";
 
 type Scene = { texte: string; rythme?: number; titre?: string; decor?: string; personnages?: string; balle?: string; son?: string };
 type Spec = { id: string; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; decalage_mots?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
-const [cmd, id, arg, arg2] = process.argv.slice(2);
+const BOUTON_LIKE = process.argv.includes("--bouton-like"); // test : active le bouton like au rendu sans modifier le récit JSON
+const [cmd, id, arg, arg2] = process.argv.slice(2).filter((a) => a !== "--bouton-like");
 if (!cmd || !id) throw new Error("Usage : tsx scripts/histoire.ts <voix|rendu|image|miniature|plans|planche|sous-titres|storyboard> <id> [sec|quoi] [nom]");
 const spec: Spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
 const outDir = path.resolve("histoires/sorties", id);
@@ -284,7 +286,7 @@ function listerPlans() {
 
 async function rendu() {
   const minutage = lireMinutage();
-  const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")) }, minutage };
+  const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")), ...(BOUTON_LIKE ? { bouton_like: true } : {}) }, minutage };
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (process.env.CI ? null : "/usr/bin/google-chrome");
   const chromiumOptions = { gl: "swangle" as const };
   const serveUrl = await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public") });

@@ -8,6 +8,7 @@ import type { Cam } from "./blocs/maths";
 import { decouper, dureeBlocs, motsAffiches, planCourant, tempsMot, type Minutage, type RecitBlocs } from "./blocs/decoupage";
 import { plansDe } from "./blocs/plans-registre";
 import { sceneDe } from "./blocs/scenes";
+import { BoutonLike, fenetreBoutonLike } from "./BoutonLike";
 
 ensureFonts();
 
@@ -124,6 +125,8 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
   const finNarration = mots.length ? mots[mots.length - 1].fin : duree;
   const cloture = interpolate(t, [finNarration + 0.45, finNarration + 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const totalFrames = Math.ceil(duree * fps);
+  // bouton like animé : option du récit (désactivée par défaut), jamais en mode miniature ; ne touche ni à la voix ni au minutage
+  const like = !miniature ? fenetreBoutonLike(spec.bouton_like, minutage) : null;
 
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
@@ -163,6 +166,8 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
           </div>
         </div>
       )}
+
+      {like && <BoutonLike debut={like.debut} duree={like.duree} />}
 
       {!miniature && minutage.voix && <Audio src={staticFile(minutage.voix)} />}
       {!miniature && sons.map((s, i) => (
