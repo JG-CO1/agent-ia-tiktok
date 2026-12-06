@@ -1486,6 +1486,33 @@
         "permalien": "https://www.instagram.com/reel/DgkzEKWA32o/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-06-1-claude-mem-memoire-sessions",
+      "date": "2026-12-06T09:00:00+01:00",
+      "titre": "claude-mem : une mémoire entre tes sessions Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "claude-mem : un plugin Claude Code qui garde en mémoire ce que fait l'agent et le réinjecte à la session suivante",
+      "sources": [
+        "https://github.com/thedotmack/claude-mem",
+        "https://raw.githubusercontent.com/thedotmack/claude-mem/main/README.md"
+      ],
+      "youtube": {
+        "id": "YH74H0dk8VY",
+        "url": "https://youtube.com/shorts/YH74H0dk8VY",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716085683886049302",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18117406972862391",
+        "permalien": "https://www.instagram.com/reel/DgmTOvcohrw/",
+        "statut": "publie"
+      }
     }
   ]
 }
