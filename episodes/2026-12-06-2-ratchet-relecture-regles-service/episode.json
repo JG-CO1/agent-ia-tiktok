@@ -239,7 +239,7 @@
     ],
     "commentaire_epingle": "Tu relis les règles de ton agent de temps en temps ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 65,
@@ -249,9 +249,9 @@
     "youtube": {
       "id": "NWimh8uq-k8",
       "url": "https://youtube.com/shorts/NWimh8uq-k8",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-06T13:15:00Z",
-      "verifie_le": "2026-12-03T17:08:52.085Z"
+      "verifie_le": "2026-12-06T14:00:58.950Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7716178397965305878",
@@ -332,6 +332,11 @@
       "date": "2026-12-06T13:19:08.007Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-06T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dgm8Z6SB7tm/"
+    },
+    {
+      "date": "2026-12-06T14:00:58.950Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

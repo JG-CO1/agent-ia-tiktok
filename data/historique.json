@@ -1528,12 +1528,12 @@
       "youtube": {
         "id": "NWimh8uq-k8",
         "url": "https://youtube.com/shorts/NWimh8uq-k8",
-        "statut": "programme"
+        "statut": "public"
       },
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7716178397965305878",
         "mode": "brouillon",
-        "statut": "PROCESSING_UPLOAD"
+        "statut": "SEND_TO_USER_INBOX"
       },
       "instagram": {
         "media_id": "17997635223100367",
