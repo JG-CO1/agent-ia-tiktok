@@ -7,6 +7,7 @@ import { Episode } from "./Episode";
 import { Sketch, type SketchData } from "./sketch/Sketch";
 import { Histoire, type HistoireProps } from "./histoire/Histoire";
 import { Blocs, type BlocsProps } from "./histoire/Blocs";
+import { Longue, type LongueProps } from "./histoire/Longue";
 import { Stick, type StickProps } from "./histoire/Stick";
 import { dureeBlocs } from "./histoire/blocs/decoupage";
 import { Cadre, type CadreProps } from "./histoire/Cadre";
@@ -71,6 +72,16 @@ export const Root: React.FC = () => {
         durationInFrames={30 * 70}
         defaultProps={{ spec: { id: "demo", titre: "Demo", cloture: "Et toi ?", scenes: [{ texte: "demo" }] } as BlocsProps["spec"], minutage: { duree: 70, mots: [], scenes: [{ debut: 0, fin: 70 }], voix: null } }}
         calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(dureeBlocs(props.minutage) * 30) })}
+      />
+      <Composition
+        id="Longue"
+        component={Longue}
+        fps={30}
+        width={1920}
+        height={1080}
+        durationInFrames={30 * 540}
+        defaultProps={{ spec: { id: "demo", titre: "Demo", cloture: "", scenes: [{ texte: "demo" }] } as LongueProps["spec"], minutage: { duree: 540, mots: [], scenes: [{ debut: 0, fin: 540 }], voix: null } }}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(dureeBlocs({ ...props.minutage, dureeMin: 0 }) * 30) })}
       />
       <Composition
         id="Stick"

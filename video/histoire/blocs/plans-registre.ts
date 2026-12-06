@@ -30,6 +30,7 @@ import { PLANS as PLANS_DANSEMIROIR } from "./conte/dansemiroir/plans";
 import { PLANS as PLANS_BEBESHORLOGE } from "./conte/bebeshorloge/plans";
 import { PLANS as PLANS_FAIMMEMOIRE } from "./conte/faimmemoire/plans";
 import { PLANS as PLANS_BROUILLARD } from "./conte/brouillard/plans";
+import { PLANS as PLANS_LONGUE } from "./conte/longue/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
 export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
@@ -46,6 +47,7 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "photo") return PLANS_PHOTO;
   if (nom === "statue") return PLANS_STATUE;
   if (nom === "village") return PLANS_VILLAGE;
+  if (nom === "longue") return PLANS_LONGUE;
   if (nom === "reggae") return PLANS_REGGAE;
   if (nom === "bebeshorloge") return PLANS_BEBESHORLOGE;
   if (nom === "faimmemoire") return PLANS_FAIMMEMOIRE;

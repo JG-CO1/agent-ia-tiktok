@@ -1,0 +1,63 @@
+{
+  "mise_en_scene": "longue",
+  "episode": "longue-dimanche",
+  "id": "longue-dimanche",
+  "format": "longue",
+  "titre": "10 règles de notre ville qui ont détruit des familles",
+  "cloture": "",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 4,
+  "voix": { "vitesse": 1.0, "stabilite": 0.4, "style": 0.35 },
+  "scenes": [
+    {
+      "titre": "Introduction",
+      "texte": "Quand je suis revenu dans ma ville natale, j'ai découvert qu'elle avait changé. Pas les maisons. Pas les rues. Les règles. Il y en avait dix. Dix règles que personne n'avait le droit de désobéir. Les habitants disaient qu'elles avaient été créées pour protéger tout le monde. Pourtant, chaque fois que quelqu'un en enfreignait une, quelque chose de terrible arrivait. J'ai commencé à les noter dans un vieux carnet. Je pensais découvrir les secrets de cette ville. Je ne savais pas que j'allais surtout découvrir pourquoi ma mère avait passé toute sa vie à me mentir."
+    },
+    {
+      "titre": "Règle n°1 : ne jamais fermer une porte à clé",
+      "texte": "La première règle était inscrite sur toutes les portes : ne jamais fermer sa maison à clé. Les habitants laissaient même leurs fenêtres ouvertes pendant la nuit. Mon voisin m'a expliqué qu'autrefois, une famille avait verrouillé sa porte pendant une tempête. Le lendemain matin, toute la maison avait disparu. Pas détruite. Disparue, comme si elle n'avait jamais existé. Un soir, j'ai vu une petite fille essayer de rentrer chez elle. Sa porte était verrouillée. Sa mère avait oublié la règle. Soudain, toutes les fenêtres de la maison se sont éteintes en même temps. Quand la porte s'est finalement ouverte, la petite fille était seule. Sur le mur, une phrase était apparue : « Quelqu'un doit toujours pouvoir rentrer. » J'ai photographié l'inscription. Au dos de mon téléphone, j'ai retrouvé une vieille photo de moi devant cette même maison."
+    },
+    {
+      "titre": "Règle n°2 : ne jamais répondre à son propre nom après 21 heures",
+      "texte": "La deuxième règle interdisait de répondre à son propre nom après vingt et une heures. J'ai d'abord trouvé ça ridicule. Mais à neuf heures précises, les habitants fermaient leurs volets et ne prononçaient plus un mot. Un commerçant m'a raconté l'histoire de son frère. Une nuit, il avait entendu quelqu'un l'appeler depuis la rue. C'était exactement sa voix. Il avait répondu. Le lendemain, sa famille se souvenait parfaitement de son existence, mais personne ne pouvait plus prononcer son prénom. Cette nuit-là, j'ai entendu quelqu'un murmurer mon nom derrière moi. Je me suis retourné. Il n'y avait personne. Puis une voix a répété mon prénom, cette fois avec la voix de ma mère. Je n'avais pas entendu cette voix depuis des années. Et je me suis rendu compte d'une chose : elle ne m'appelait jamais par mon prénom. Elle disait toujours « mon petit »."
+    },
+    {
+      "titre": "Règle n°3 : ne jamais jeter un verre cassé",
+      "texte": "La troisième règle disait qu'il était interdit de jeter un verre cassé. Chaque morceau devait être conservé, même le plus petit. Dans un atelier, une vieille femme réparait des centaines de verres fissurés. Elle m'a expliqué qu'un garçon avait un jour jeté le verre préféré de son père. Le lendemain, son père ne reconnaissait plus son visage. Puis il avait oublié sa voix, ses habitudes et finalement son existence. La vieille femme disait que les objets brisés retenaient les souvenirs que les gens ne pouvaient plus porter. Je l'ai prise pour une folle. Jusqu'à ce qu'elle me tende un petit morceau de verre. À l'intérieur, je distinguais une cuisine, une table et une femme qui me tenait dans ses bras. C'était ma mère. Je reconnaissais même le pull qu'elle portait sur la photo de mon enfance."
+    },
+    {
+      "titre": "Règle n°4 : ne jamais s'asseoir à une table avec une place vide",
+      "texte": "La quatrième règle concernait les repas. Dans cette ville, personne n'avait le droit de s'asseoir à une table si une chaise restait vide. Les habitants disaient qu'une place vide attirait quelqu'un qui n'était pas invité. Dans la cantine, j'ai vu une famille de trois personnes installer quatre assiettes. Leur quatrième chaise était destinée à un enfant disparu depuis dix ans. Un jour, le père avait décidé de retirer son assiette. Pendant le dîner, quelqu'un s'était assis sur la chaise. Personne ne voyait son visage, mais l'assiette se remplissait toute seule. La famille n'avait plus jamais parlé de cette soirée. En quittant la cantine, j'ai remarqué que la serveuse avait préparé quatre assiettes pour moi. Elle m'a simplement dit : « Ta mère venait toujours ici avec une place supplémentaire. »"
+    },
+    {
+      "titre": "Règle n°5 : ne jamais prendre le dernier train",
+      "texte": "La cinquième règle était affichée dans toutes les gares : ne jamais monter dans le dernier train de la journée. Le contrôleur m'a expliqué que ce train ne figurait sur aucun horaire officiel. Pourtant, chaque soir, il arrivait à vingt-trois heures cinquante-neuf. Un voyageur avait décidé de le prendre pour rejoindre sa femme hospitalisée. Le train était parti. Il n'était jamais arrivé à destination. Des années plus tard, sa femme avait reçu une carte postale avec une seule phrase : « Je suis encore en route. » J'ai trouvé un vieux billet sous un banc. Il portait mon nom. La date remontait à quinze ans. Au dos, quelqu'un avait écrit : « Ne laisse pas maman partir seule. » J'ai senti mon cœur s'arrêter. À cette époque, ma mère m'avait dit qu'elle était partie en voyage pendant quelques jours."
+    },
+    {
+      "titre": "Règle n°6 : ne jamais chanter une chanson inachevée",
+      "texte": "La sixième règle interdisait de terminer une chanson commencée par quelqu'un d'autre. Dans le théâtre municipal, une ancienne chanteuse m'a raconté qu'un musicien avait autrefois abandonné une mélodie au milieu d'un concert. Un spectateur avait voulu terminer la chanson. Depuis ce jour, chaque personne qui connaissait la suite entendait la voix du musicien dans ses rêves. La chanteuse m'a demandé si je connaissais une berceuse particulière. Elle en a fredonné trois notes. Je me suis mis à pleurer sans comprendre pourquoi. C'était la chanson que ma mère me chantait quand j'étais enfant. Mais je ne me souvenais plus de la fin. La chanteuse a souri tristement : « C'est normal. Elle avait promis de ne jamais te la laisser entendre en entier. »"
+    },
+    {
+      "titre": "Règle n°7 : ne jamais peindre un mur en blanc",
+      "texte": "La septième règle était étrange : personne n'avait le droit de repeindre un mur en blanc. Chaque mur devait conserver sa couleur, même dans les maisons abandonnées. Un peintre m'a raconté qu'une femme avait voulu effacer les dessins laissés par son fils. Le lendemain, elle avait oublié tous les moments qu'ils avaient partagés. Plus aucun souvenir de ses premiers pas, de ses anniversaires ou de leurs vacances. Elle se souvenait seulement qu'elle avait eu un enfant. J'ai découvert un appartement dont tous les murs avaient été repeints en blanc. Au milieu du salon, un petit dessin représentait une femme, un enfant et une maison. Sous le dessin, il y avait une phrase écrite de la main de ma mère : « Si mon fils revient, ne lui montrez pas le mur de sa chambre. » J'ai immédiatement compris que je devais y retourner."
+    },
+    {
+      "titre": "Règle n°8 : ne jamais donner son ombre à quelqu'un",
+      "texte": "La huitième règle interdisait de laisser quelqu'un marcher exactement dans son ombre. Les habitants disaient que les ombres conservaient une partie de notre identité. Un homme avait autrefois laissé son fils jouer dans la sienne. Le garçon avait grandi, mais son père avait progressivement perdu ses gestes, sa mémoire et sa personnalité. Quand je suis arrivé dans la cour, un enfant se tenait immobile sous un lampadaire. Il n'avait aucune ombre. Il m'a demandé si je connaissais sa mère. Puis il m'a montré une photographie. C'était une femme que je reconnaissais immédiatement. Ma mère. Sur la photo, elle tenait un petit garçon dans ses bras. Moi. Mais derrière elle se tenait un deuxième enfant. Je n'avais jamais vu cette photographie. Je n'avais jamais su que j'avais eu un frère."
+    },
+    {
+      "titre": "Règle n°9 : ne jamais laisser une lumière allumée dans une maison vide",
+      "texte": "La neuvième règle disait qu'une maison vide devait toujours être plongée dans le noir. Si une lumière restait allumée, quelque chose pouvait croire que ses habitants étaient encore là. J'ai demandé au gardien pourquoi. Il m'a raconté qu'une famille avait quitté sa maison en oubliant une lampe dans la cuisine. Chaque soir, les voisins voyaient des silhouettes dîner derrière les rideaux. Pourtant, la maison était vide depuis des années. Cette nuit-là, j'ai aperçu une lumière dans l'ancienne maison de ma mère. J'y suis entré. La cuisine était exactement comme dans mes souvenirs. Une tasse, deux assiettes, un vieux calendrier. Et sur la table, une lettre portant mon prénom. Je l'ai ouverte. Elle commençait par ces mots : « Mon fils, si tu es revenu, c'est que tu as enfin grandi assez pour connaître la vérité. »"
+    },
+    {
+      "titre": "Règle n°10 : ne jamais oublier le jour de son anniversaire",
+      "texte": "La dixième règle était la plus simple : ne jamais oublier son anniversaire. Dans cette ville, oublier la date de naissance de quelqu'un signifiait commencer à l'effacer de sa propre mémoire. J'ai ouvert la boîte. À l'intérieur, il y avait des dizaines de lettres, toutes écrites par ma mère. Elles racontaient une histoire que personne ne m'avait jamais racontée. J'avais eu un petit frère. Il était mort quand nous étions enfants, dans un accident dont je ne me souvenais pas. Ma mère avait passé des années à essayer de préserver ses souvenirs. Mais elle avait découvert quelque chose de terrible : chaque fois qu'elle se souvenait de lui, elle oubliait progressivement une partie de moi. Les règles de la ville n'étaient pas destinées à protéger ses habitants d'un monstre. Elles avaient été créées pour empêcher les souvenirs de disparaître. Et ma mère avait participé à leur création. Mais il restait une dernière lettre. Elle était datée du jour de mon anniversaire."
+    },
+    {
+      "titre": "Le retournement final",
+      "texte": "J'ai ouvert la dernière lettre. Ma mère m'expliquait qu'après la mort de mon frère, j'avais commencé à oublier son existence pour ne plus souffrir. Elle avait alors créé ces dix règles avec les habitants de la ville. Chaque règle protégeait un souvenir. Chaque catastrophe était une conséquence du fait de vouloir oublier quelqu'un trop longtemps. Mais la dernière phrase m'a complètement brisé. Elle disait : « Mon fils, ton frère n'est pas le seul que tu as oublié. Le jour où je suis partie, tu m'as demandé de te laisser tranquille. Tu ne voulais plus souffrir. Alors j'ai accepté de devenir un souvenir plutôt qu'une présence. » J'ai compris que ma mère n'avait pas disparu à cause des règles. Elle avait simplement attendu que je sois prêt à me souvenir d'elle. Le lendemain, j'ai laissé une lumière allumée dans notre maison. Pour la première fois, je n'avais plus peur qu'elle soit vide. Et maintenant, j'aimerais vous poser une question : si vous pouviez retrouver une seule personne que vous avez perdue, mais que vous deviez abandonner un souvenir précieux pour cela, est-ce que vous accepteriez ? Dites-moi votre réponse en commentaire."
+    }
+  ]
+}

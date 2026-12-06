@@ -1,0 +1,135 @@
+import React, { useLayoutEffect, useMemo } from "react";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { ensureFonts } from "../fonts";
+import type { Cam } from "./blocs/maths";
+import { decouper, planCourant, tempsMot, type Minutage, type RecitBlocs } from "./blocs/decoupage";
+import { PLANS } from "./blocs/conte/longue/plans";
+import { lieuDe } from "./blocs/conte/longue/lieux";
+import { preparer } from "./blocs/conte/longue/mise";
+import { construirePhrases, joindre, type Phrase } from "./soustitres-longue";
+
+ensureFonts();
+
+/**
+ * Format « longue » : vidéo YouTube 16:9 (1920×1080) — un film d'animation 3D en blocs, narration continue, sous-titres de 1 à 2 lignes calés sur les mots.
+ * La mise en scène vit dans video/histoire/blocs/conte/longue/ (un dossier par lieu ; contrat dans contrat.ts).
+ */
+export type LongueSpec = RecitBlocs & { prononciation?: Record<string, string> };
+export type MiniatureLongue = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
+export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue };
+
+const DISPLAY = "Inter Display, Inter, sans-serif";
+const JAUNE = "#FFD83A";
+
+const ReglageCamera: React.FC<{ cam: Cam }> = ({ cam }) => {
+  const camera = useThree((st) => st.camera) as THREE.PerspectiveCamera;
+  useLayoutEffect(() => {
+    camera.position.set(...cam.pos);
+    camera.up.set(0, 1, 0);
+    camera.fov = cam.fov;
+    camera.near = 0.1;
+    camera.far = 950;
+    camera.lookAt(...cam.look);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+  });
+  return null;
+};
+
+/** Phrase de sous-titre : apparition douce, mots déjà prononcés en blanc (jaune pour les mots clés), mots à venir atténués. */
+const SousTitre: React.FC<{ p: Phrase; t: number; frame: number; fps: number }> = ({ p, t, frame, fps }) => {
+  const age = frame - Math.round(p.debut * fps);
+  const k = Math.min(1, Math.max(0, (age + 1) / 6));
+  const sortie = Math.min(1, Math.max(0, (p.fin - t) / 0.12));
+  const o = Math.min(k, sortie);
+  return (
+    <div style={{ position: "absolute", left: 160, right: 160, bottom: 74, display: "flex", justifyContent: "center", opacity: o, transform: `translateY(${(1 - k) * 14}px)` }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 62, lineHeight: 1.18, textAlign: "center", WebkitTextStroke: "9px #000", paintOrder: "stroke fill", letterSpacing: 0.3 }}>
+        {p.lignes.map((l, i) => (
+          <div key={i} style={{ whiteSpace: "nowrap" }}>
+            {l.map((m, j) => {
+              const dit = t >= m.debut - 0.02;
+              const sep = j === 0 ? "" : /^[?!:;»]$/.test(m.texte) || /^«$/.test(l[j - 1].texte) ? " " : " ";
+              const coul = m.cle ? (dit ? JAUNE : "#8C7A22") : dit ? "#FFFFFF" : "#9A9A9A";
+              return (
+                <React.Fragment key={j}>
+                  {sep}
+                  <span style={{ color: coul }}>{m.texte}</span>
+                </React.Fragment>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/** Plaque de chapitre « RÈGLE N° X » (en haut à gauche, quelques secondes au début de chaque règle). */
+const Plaque: React.FC<{ titre: string; age: number }> = ({ titre, age }) => {
+  const m = /^Règle n°(\d+)\s*:\s*(.+)$/i.exec(titre);
+  if (!m) return null;
+  const o = interpolate(age, [0, 8, 100, 118], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (o <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: 96, top: 72, maxWidth: 980, padding: "14px 26px 16px", background: "rgba(8,10,22,0.62)", borderLeft: `8px solid ${JAUNE}`, opacity: o, transform: `translateX(${(1 - o) * -24}px)`, fontFamily: DISPLAY }}>
+      <div style={{ fontWeight: 900, fontSize: 34, color: JAUNE, letterSpacing: 3 }}>RÈGLE N° {m[1]}</div>
+      <div style={{ fontWeight: 800, fontSize: 30, color: "#fff", lineHeight: 1.2, textTransform: "uppercase" }}>{m[2]}</div>
+    </div>
+  );
+};
+
+export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const t = miniature ? miniature.t : frame / fps;
+
+  const plans = useMemo(() => decouper(spec, minutage, PLANS), [spec, minutage]);
+  const data = useMemo(() => preparer(spec, minutage), [spec, minutage]);
+  const phrases = useMemo(() => construirePhrases(minutage.mots), [minutage]);
+
+  const plan = planCourant(plans, t);
+  const d = Math.max(0.2, plan.fin - plan.debut);
+  const loc = t - plan.debut;
+  const etat = plan.def.etat({
+    p: Math.min(1, Math.max(0, loc / d)),
+    t: loc,
+    d,
+    T: t,
+    frame,
+    mot: (k) => tempsMot(spec, minutage, plan.def.scene, k) - plan.debut,
+    data,
+  });
+  if (miniature) {
+    etat.cam = miniature.cam;
+    if (miniature.brouillard) etat.brouillard = miniature.brouillard;
+    etat.fx = { vignette: miniature.vignette ?? 0 };
+  }
+  const lieu = lieuDe(plan.def.lieu);
+  const ciel = miniature?.ciel ?? lieu.ciel(etat);
+  const phrase = phrases.find((p) => t >= p.debut && t < p.fin);
+  const sc = minutage.scenes[plan.def.scene];
+  const ageScene = sc ? Math.round((t - sc.debut) * fps) : 99999;
+
+  return (
+    <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
+      <ThreeCanvas flat width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.1, far: 950 }} gl={{ antialias: true }} style={{ background: ciel }}>
+        <color attach="background" args={[ciel]} />
+        {etat.brouillard && <fog attach="fog" args={[etat.brouillard[0], etat.brouillard[1], etat.brouillard[2]]} />}
+        <ReglageCamera cam={etat.cam} />
+        <lieu.Monde e={etat} T={t} frame={frame} data={data} />
+      </ThreeCanvas>
+
+      {etat.fx?.vignette ? <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,${etat.fx.vignette}) 100%)` }} /> : null}
+      {etat.fx?.teinte ? <div style={{ position: "absolute", inset: 0, background: etat.fx.teinte[0], opacity: etat.fx.teinte[1], mixBlendMode: "soft-light" }} /> : null}
+      {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
+      {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
+
+      {!miniature && plan.def.scene > 0 && sc && <Plaque titre={spec.scenes[plan.def.scene].titre ?? ""} age={ageScene} />}
+      {!miniature && phrase && !(etat.fx?.noir && etat.fx.noir > 0.85) && <SousTitre p={phrase} t={t} frame={frame} fps={fps} />}
+    </AbsoluteFill>
+  );
+};
