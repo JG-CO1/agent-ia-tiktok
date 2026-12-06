@@ -32,12 +32,13 @@ export function parseAmb(s?: string): Amb {
   return { a, b: (AMBS.includes(m[2] as Ambiance) ? m[2] : a) as Ambiance, k: Math.min(1, Math.max(0, Number(m[3]))) };
 }
 export const FOND: Record<Ambiance, [string, string]> = {
-  crep: ["#7A5496", "#D88A74"],
-  nuit: ["#242C78", "#34388A"],
-  gris: ["#9A9DA5", "#A6A9B0"],
-  matin: ["#BFE0F4", "#C8E6F8"],
-  cuisine: ["#2A1F18", "#3A2A20"],
-  chambre: ["#BFE0F4", "#C8E6F8"],
+  // [brume d'horizon, fond au zénith (au-dessus du cylindre de ciel)]
+  crep: ["#7A5496", "#262A7A"],
+  nuit: ["#242C78", "#0C1346"],
+  gris: ["#9A9DA5", "#8A8E98"],
+  matin: ["#BFE0F4", "#7FBBEF"],
+  cuisine: ["#2A1F18", "#2A1F18"],
+  chambre: ["#BFE0F4", "#7FBBEF"],
 };
 const mixT = (a: Teinte, b: Teinte, k: number): Teinte => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 export function hexMix(a: string, b: string, k: number): string {
@@ -415,7 +416,6 @@ const Scene: React.FC<Props> = ({ zones, T, frame, e, data }) => {
       {lieu === "chambre" && (
         <>
           <Tache p={ch(0, 0.14, -4)} s={[24, 18]} c="#FFFFFF" o={0.22} />
-          <Faisceau p={ch(0, 8.0, -9.4)} dir={[0, -0.7, 0.7]} long={16} rayon={5} c="#FFFFFF" o={0.05} />
           <PointsFn n={40} T={T} taille={0.12} couleur="#FFFFFF" opacite={0.5} fn={(i, t, o) => {
             const q = ch(-3 + alea(i) * 6, 1.5 + ((alea(i * 3) * 5 + t * 0.05) % 5), -8 + alea(i * 5) * 6);
             o[0] = q[0];
@@ -457,3 +457,5 @@ const Scene: React.FC<Props> = ({ zones, T, frame, e, data }) => {
 };
 
 void [CIELS, O_CHA, O_CIM, O_CUI, O_MAI, SRC_BAMBIN, FEN_M, RY_M];
+
+export const cielVillage = (e?: EtatConte) => e?.ciel ?? "#34388A";

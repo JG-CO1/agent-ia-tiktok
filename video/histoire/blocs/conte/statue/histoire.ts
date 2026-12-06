@@ -46,11 +46,13 @@ export const ETREINTE_GAR: V3 = [0, 0.3, 3.95];
 export const MARCHE_GAR: V3 = [0.15, 0, 2.72];
 export const H_MARCHE = 0.62; // bassin assis sur la marche (dessus à 0,5)
 /** Le souvenir : la mère devant la statue. */
-export const MERE_STATUE: V3 = [1.7, 0.12, 5.4];
+export const MERE_STATUE: V3 = [3.6, 0.12, 5.0];
 export const LOIN: V3 = [0, 0, -400];
-export const ENTREE_GAR: V3 = [2.4, 0.12, 15.8];
+export const ENTREE_GAR: V3 = [3.0, 0.12, 12.0];
+/** Le garçon debout près du banc (côté ouest) pendant les scènes 6 et 7. */
+export const DEBOUT_GAR: V3 = [-3.4, 0.12, 4.9];
 /** Salle du conseil : la mère devant le bureau, les conseillers sur leurs chaises (dos à la caméra). */
-export const MERE_MAIRIE: V3 = ma(-0.4, 0, -3.6);
+export const MERE_MAIRIE: V3 = ma(-0.4, 0, -4.0);
 export const BUREAU_MAIRIE: V3 = ma(0, 3.2, -6.2);
 export const CHAISES_CONSEIL: V3[] = [-6, -2, 2, 6].flatMap((x) => [-2.6, 0.4].map((z) => ma(x, 0, z + 0.1) as V3));
 /** Hauteur du bassin d'un conseiller assis (assise à 1,32). */
@@ -65,7 +67,7 @@ export function evenements(mot: Mot): Record<string, number> {
     // scène 2 : les bras ouverts, tout ce qu'on lui dit, le silence
     bras: mot(1, 4), retient: mot(1, 12), passe: mot(1, 15), silence: mot(1, 20),
     // scène 3 : le banc, les soirs
-    desobei: mot(2, 1), maman3: mot(2, 5), chaque: mot(2, 8), assois: mot(2, 11), raconte: mot(2, 17), maison: mot(2, 26),
+    desobei: mot(2, 1), maman3: mot(2, 5), chaque: mot(2, 8), assois: mot(2, 11), raconte: mot(2, 17), maison: mot(2, 26), soirB: mot(2, 12), soirC: mot(2, 17), soirD: mot(2, 23),
     // scène 4 : le doigt, la tête
     rien: mot(3, 2), soir4: mot(3, 5), doigtA: mot(3, 8) + 0.15, doigtB: mot(3, 11) + 0.25, teteA: mot(3, 13) - 0.05, teteB: mot(3, 18) + 0.55,
     // scène 5 : les voisins, les lèvres, les phrases répétées
@@ -132,8 +134,9 @@ export function habitants(mot: Mot): Habitant[] {
   const eG = new Parcours()
     .at(-1, LOIN, 0, "neutre")
     // scène 3 : il traverse la place interdite et s'assoit sur le banc
-    .saute(ev.s3 - 0.1, ENTREE_GAR, cap(ENTREE_GAR, SIEGE_GAR), "resolu")
-    .va(ev.s3 - 0.1, [SIEGE_GAR[0], 0.12, SIEGE_GAR[2] + 0.9], 3.0, NORD, "resolu")
+    .saute(ev.s3 - 0.1, ENTREE_GAR, SUD + PI, "resolu")
+    .va(ev.s3 - 0.1, [3.0, 0.12, 5.4], 3.4, NORD, "resolu")
+    .va(ev.s3 - 0.1 + duree(ENTREE_GAR, [3.0, 0.12, 5.4], 3.4), [0.45, 0.12, 5.4], 3.0, OUEST, "triste")
     .at(tArrivee + 0.45, SIEGE_GAR, NORD, "triste", siege(E_GAR))
     .at(ev.s4 - 0.2, SIEGE_GAR, NORD, "triste", siege(E_GAR))
     // scène 4 : le doigt se referme, la tête se penche : il lève les yeux
@@ -142,9 +145,9 @@ export function habitants(mot: Mot): Habitant[] {
     .at(ev.s5 - 0.2, SIEGE_GAR, NORD, "curieux", siege(E_GAR))
     .at(ev.mamanM + 0.2, SIEGE_GAR, NORD, "triste", siege(E_GAR))
     // scène 6 : il se lève, saisi
-    .at(ev.elleDit - 0.12, SIEGE_GAR, NORD, "surpris", siege(E_GAR))
-    .saute(ev.elleDit - 0.1, [0, 0.12, 5.3], NORD, "surpris")
-    .at(ev.s7 - 0.2, [0, 0.12, 5.3], NORD, "larmes")
+    .at(ev.elleDit - 0.1, SIEGE_GAR, NORD, "surpris", siege(E_GAR))
+    .saute(ev.elleDit - 0.07, DEBOUT_GAR, NORD, "surpris")
+    .at(ev.s7 - 0.2, DEBOUT_GAR, NORD, "larmes")
     // scène 8 : sous la statue agenouillée
     .saute(ev.s8 - 0.1, PRES_STATUE, NORD, "triste")
     .at(ev.s9 - 0.3, PRES_STATUE, NORD, "larmes")
@@ -163,17 +166,17 @@ export function habitants(mot: Mot): Habitant[] {
   out.push(dep("mere", T_MERE, 0.8, E_MERE, new Parcours()
     .at(-1, LOIN, 0, "neutre")
     // devant la statue : elle arrive, s'arrête, s'accroupit « pour son lacet »
-    .saute(tm, posCaree(4.8, 9.9), cap(posCaree(4.8, 9.9), MERE_STATUE), "sourire")
-    .va(tm, MERE_STATUE, 3.0, NORD, "apaise")
+    .saute(tm, posCaree(8.6, 9.9), cap(posCaree(8.6, 9.9), MERE_STATUE), "sourire")
+    .va(tm, MERE_STATUE, 3.6, NORD, "apaise")
     .at(ev.lacet - 0.6, MERE_STATUE, NORD, "apaise")
     .at(ev.regle7 - 0.1, MERE_STATUE, NORD, "apaise")
     .saute(ev.regle7 - 0.04, MERE_MAIRIE, SUD, "resolu")
     .at(ev.annee - 0.35, MERE_MAIRIE, SUD, "apaise")
     // la même, pâle, au pied de la statue : elle tousse puis s'éloigne
-    .saute(ev.annee - 0.05, posCaree(3.2, 5.2), NORD, "triste")
-    .at(ev.malade - 0.2, posCaree(3.2, 5.2), NORD, "triste")
-    .va(ev.malade + 0.1, posCaree(5.8, 10.5), 1.3, SUD, "triste")
-    .saute(ev.s8 - 0.5, LOIN, 0, "neutre")
+    .saute(ev.annee - 0.05, posCaree(3.8, 4.8), NORD, "triste")
+    .at(ev.malade - 0.15, posCaree(3.8, 4.8), NORD, "triste")
+    .va(ev.malade - 0.15, posCaree(4.2, 6.3), 2.0, SUD, "triste")
+    .saute(ev.s8 - 0.02, LOIN, 0, "neutre")
     .fin(), { fantome: true }));
 
   // ---------------- LES CONSEILLERS (souvenir : dos à la caméra, bras levés au vote)
@@ -189,44 +192,46 @@ export function habitants(mot: Mot): Habitant[] {
 
   // ---------------- LE VIEUX À LA CANNE, LA DAME AU PANIER, L'HOMME PRESSÉ : ils passent la tête basse, la main sur la bouche
   const Z_RUE = 8.7;
-  const traverse = (id: string, tenue: Tenue, g: number, ech: number, x0: number, x1: number, z: number, t0: number, v: number, extra: Partial<Habitant> = {}) => {
+  const traverse = (id: string, tenue: Tenue, g: number, ech: number, x0: number, x1: number, z: number, t0: number, v: number, tFin: number, extra: Partial<Habitant> = {}) => {
     const ry = x1 > x0 ? EST : OUEST;
+    const run = Math.min(Math.abs(x1 - x0), v * Math.max(0.1, tFin - t0 - 0.02));
+    const xe = x0 + Math.sign(x1 - x0) * run;
     out.push(dep(id, tenue, g, ech, new Parcours()
       .at(t0 - 0.02, [x0, 0.12, z], ry, "neutre")
-      .va(t0, [x1, 0.12, z], v, ry, "inquiet")
-      .at(FIN, [x1, 0.12, z], ry, "neutre")
+      .va(t0, [xe, 0.12, z], v, ry, "inquiet")
+      .saute(Math.max(tFin, t0 + duree([x0, 0.12, z], [xe, 0.12, z], v) + 0.01), LOIN, 0, "neutre")
       .fin(), extra));
   };
   // scène 1 : passent devant la règle (de gauche à droite et de droite à gauche), scène 2 : encore, en silence
-  traverse("vieux", T_VIEUX, 0.3, 1.0, -22, 24, Z_RUE + 1.0, 0.2, 1.7);
-  traverse("dame", T_DAME, 0.6, 0.97, 24, -22, Z_RUE - 0.6, 1.4, 1.6);
-  traverse("presse", T_PRESSE, 0.1, 1.04, -20, 24, Z_RUE + 0.4, 5.2, 2.4);
+  traverse("vieux", T_VIEUX, 0.3, 1.0, -7.2, 24, Z_RUE + 2.6, 0.2, 1.7, ev.s3 - 0.07);
+  traverse("dame", T_DAME, 0.6, 0.97, 9, -22, Z_RUE + 2.0, 1.4, 1.6, ev.s3 - 0.07);
+  traverse("presse", T_PRESSE, 0.1, 1.04, -14, 24, Z_RUE + 3.2, 5.2, 2.4, ev.s3 - 0.07);
   // scène 2 : trois passants de plus, la tête basse
-  traverse("p1", tenuePas(1), 0.3, 1.0, 24, -22, Z_RUE + 1.3, ev.s2 + 0.4, 1.9);
-  traverse("p2", tenuePas(2), 0.7, 0.8, -22, 24, Z_RUE - 0.9, ev.s2 + 1.7, 1.6);
-  traverse("p3", tenuePas(3), 0.2, 1.02, 24, -22, Z_RUE + 0.1, ev.retient - 0.4, 2.1);
-  traverse("p4", tenuePas(4), 0.9, 0.95, -22, 24, Z_RUE - 0.2, ev.passe - 0.2, 1.8);
+  traverse("p1", tenuePas(1), 0.3, 1.0, 14, -22, Z_RUE + 2.2, ev.s2 + 0.4, 1.9, ev.s3 - 0.07);
+  traverse("p2", tenuePas(2), 0.7, 0.8, -12, 24, Z_RUE + 2.9, ev.s2 + 1.7, 1.6, ev.s3 - 0.07);
+  traverse("p3", tenuePas(3), 0.2, 1.02, 10, -22, Z_RUE + 2.0, ev.retient - 0.4, 2.1, ev.s3 - 0.07);
+  traverse("p4", tenuePas(4), 0.9, 0.95, -9, 24, Z_RUE + 2.7, ev.passe - 0.2, 1.8, ev.s3 - 0.07);
   // scène 5 : les voisins arrêtés près du banc : « Tu l'entraînes, tais-toi ! »
   const pV: V3 = [-3.3, 0.12, 8.2];
   const pD: V3 = [3.6, 0.12, 8.5];
   out.push(dep("voisV", T_VIEUX, 0.31, 1.0, new Parcours()
     .at(-1, LOIN, 0, "neutre")
-    .saute(ev.s5 - 0.05, [-14, 0.12, 9.2], EST, "neutre")
+    .saute(ev.s5 - 0.05, [-6.4, 0.12, 9.4], EST, "neutre")
     .va(ev.s5 - 0.05, pV, 2.6, cap(pV, SIEGE_GAR), "inquiet")
-    .at(ev.mamanM - 0.1, pV, cap(pV, SIEGE_GAR), "inquiet")
-    .va(ev.mamanM - 0.1, [-12, 0.12, 9.4], 2.2, OUEST, "inquiet")
+    .at(ev.mamanM - 0.6, pV, cap(pV, SIEGE_GAR), "inquiet")
+    .va(ev.mamanM - 0.6, [-7.2, 0.12, 9.4], 2.4, OUEST, "inquiet")
     .saute(ev.s6 - 0.05, LOIN, 0, "neutre")
     .fin()));
   out.push(dep("voisD", T_DAME, 0.61, 0.97, new Parcours()
     .at(-1, LOIN, 0, "neutre")
-    .saute(ev.s5 - 0.05, [14, 0.12, 9.4], OUEST, "neutre")
-    .va(ev.s5 + 0.1, pD, 2.6, cap(pD, SIEGE_GAR), "inquiet")
-    .at(ev.mamanM - 0.1, pD, cap(pD, SIEGE_GAR), "inquiet")
-    .va(ev.mamanM - 0.1, [13, 0.12, 9.8], 2.2, EST, "inquiet")
+    .saute(ev.s5 - 0.05, [7.0, 0.12, 9.6], OUEST, "neutre")
+    .va(ev.s5 - 0.05, pD, 2.6, cap(pD, SIEGE_GAR), "inquiet")
+    .at(ev.mamanM - 0.6, pD, cap(pD, SIEGE_GAR), "inquiet")
+    .va(ev.mamanM - 0.6, [7.4, 0.12, 9.8], 2.4, EST, "inquiet")
     .saute(ev.s6 - 0.05, LOIN, 0, "neutre")
     .fin()));
   // scène 3-4 : un ou deux passants au loin sur la place pendant que le garçon parle
-  traverse("p5", tenuePas(5), 0.4, 1.0, 22, -22, 13.5, ev.s3 + 0.3, 2.0);
-  traverse("p6", tenuePas(6), 0.8, 0.9, -22, 22, 12.4, ev.s4 + 0.6, 2.0);
+  traverse("p5", tenuePas(5), 0.4, 1.0, 12, -22, 13.5, ev.s3 + 0.3, 2.0, ev.chaque - 0.07);
+  traverse("p6", tenuePas(6), 0.8, 0.9, -12, 22, 12.4, ev.s4 + 0.6, 2.0, ev.s5 - 0.07);
   return out;
 }

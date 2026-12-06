@@ -318,9 +318,9 @@ const Accessoires: React.FC<{ id: string; t: Teinte; zone: "corps" | "tete" | "h
   );
   if (fam === "bou") return (
     <>
-      <Bloc p={[0, 0.95, 0]} s={[0.9, 0.2, 0.9]} c="#FFFFFF" t={t} />
-      <Bloc p={[0, 1.28, 0]} s={[0.98, 0.5, 0.98]} c="#FFFFFF" t={t} />
-      <Bloc p={[0.3, 1.45, 0.1]} s={[0.5, 0.3, 0.5]} c="#F4F1EA" t={t} />
+      <Bloc p={[0, 0.9, 0]} s={[0.84, 0.16, 0.84]} c="#F5F1E6" t={t} />
+      <Bloc p={[0, 1.12, 0]} s={[0.88, 0.34, 0.88]} c="#F5F1E6" t={t} />
+      <Bloc p={[0.1, 1.34, 0.05]} s={[0.6, 0.18, 0.6]} c="#FFFFFF" t={t} />
       <Bloc p={[0, 0.22, 0.42]} s={[0.6, 0.1, 0.06]} c="#4A3A2E" t={t} />
       <Bloc p={[-0.28, 0.48, 0.42]} s={[0.16, 0.05, 0.04]} c="#FFFFFF" t={t} brut />
     </>
@@ -386,7 +386,7 @@ export function acteursDe(data: DonneesConte, T: number, cam: V3, portee: number
   const out: Array<{ id: string; a: ActeurAff; d: number }> = [];
   for (const h of data.habitants) {
     const a = acteurAff(data, h.id, T);
-    if (!a || a.p[2] <= -415) continue;
+    if (!a || (Math.abs(a.p[2] + 420) < 0.5 && Math.abs(a.p[0]) < 0.5)) continue; // LOIN = rangé hors champ
     const d = Math.hypot(a.p[0] - cam[0], a.p[1] - cam[1], a.p[2] - cam[2]);
     if (d < portee) out.push({ id: h.id, a, d });
   }

@@ -181,15 +181,10 @@ const TeteStatue: React.FC<{ rig: RigStatue; m: THREE.Material; mVoile: THREE.Ma
       {/* crâne et mâchoire */}
       <mesh position={[0, 0.64, 0]} scale={[0.5, 0.62, 0.56]} geometry={sphere("crane", 22, 16)} material={m} />
       <mesh position={[0, 0.22, 0.12]} scale={[0.37, 0.34, 0.4]} geometry={sphere("machoire", 16, 12)} material={m} />
-      {/* nez */}
-      <mesh position={[0, 0.52, 0.58]} rotation={[0.28, 0, 0]} scale={[0.1, 0.27, 0.13]} geometry={boite()} material={m} />
-      <mesh position={[0, 0.4, 0.62]} scale={[0.13, 0.08, 0.1]} geometry={sphere("narines", 8, 6)} material={m} />
-      {/* arcades, pommettes (volumes) */}
+      {/* nez : un petit coin de pierre, arcades discrètes */}
+      <mesh position={[0, 0.54, 0.585]} rotation={[0.3, 0, 0]} scale={[0.075, 0.21, 0.09]} geometry={boite()} material={m} />
       {[-1, 1].map((s) => (
-        <group key={s}>
-          <mesh position={[s * 0.22, 0.86, 0.46]} rotation={[0.2, 0, -s * 0.15]} scale={[0.26, 0.07, 0.12]} geometry={boite()} material={m} />
-          <mesh position={[s * 0.32, 0.5, 0.42]} scale={[0.17, 0.12, 0.13]} geometry={sphere("pommette", 8, 6)} material={m} />
-        </group>
+        <mesh key={s} position={[s * 0.21, 0.885, 0.455]} rotation={[0.35, 0, -s * 0.12]} scale={[0.2, 0.035, 0.08]} geometry={boite()} material={m} />
       ))}
       {/* voile / cheveux : coiffe sur le dessus et l'arrière, bandeaux le long du front, chignon */}
       <mesh position={[0, 0.66, -0.04]} scale={[0.545, 0.665, 0.605]} geometry={coiffe()} material={mVoile} />
@@ -232,6 +227,7 @@ export const Statue: React.FC<StatueProps> = ({ rig, T, teinte, cle }) => {
         <mesh geometry={geoBuste()} material={m} />
         <mesh geometry={geoChale()} material={mVoile} />
         <mesh position={[0, 0.92, 0]} scale={[1.0, 0.1, 0.74]} geometry={sphere("ceinture", 18, 6)} material={mVoile} />
+        <mesh position={[0, 0.0, 0]} scale={[1.14, 0.2, 0.88]} geometry={sphere("hanche", 18, 8)} material={mVoile} />
         <mesh position={[0, 1.55, 0.7]} scale={[0.38, 0.38, 0.12]} geometry={sphere("cœur", 12, 9)} material={m} />
         {/* lueur dorée dans la poitrine */}
         {glow > 0.01 && (

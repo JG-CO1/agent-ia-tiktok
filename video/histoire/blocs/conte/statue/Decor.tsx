@@ -68,9 +68,9 @@ export function ambianceDe(T: number, ev: Record<string, number>): string {
     [ev.s3 - 0.05, "crep", 0.5],
     // montage de soirs : chaque coupe est un autre soir
     [ev.chaque - 0.06, "crep", 0.12],
-    [ev.assois - 0.06, "nuit", 0.12],
-    [ev.raconte - 0.06, "creplate", 0.12],
-    [ev.maison - 0.06, "profonde", 0.12],
+    [ev.soirB - 0.06, "nuit", 0.12],
+    [ev.soirC - 0.06, "creplate", 0.12],
+    [ev.soirD - 0.06, "profonde", 0.12],
     [ev.s4 - 0.05, "nuit", 0.3],
     [ev.s6 - 0.05, "profonde", 0.6],
     // le souvenir : or très doux

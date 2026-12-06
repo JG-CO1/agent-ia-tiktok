@@ -23,6 +23,8 @@ import { PLANS as PLANS_ECOLE } from "./conte/ecole/plans";
 import { PLANS as PLANS_TOISE } from "./conte/toise/plans";
 import { PLANS as PLANS_HOTEL } from "./conte/hotel/plans";
 import { PLANS as PLANS_PHOTO } from "./conte/photo/plans";
+import { PLANS as PLANS_STATUE } from "./conte/statue/plans";
+import { PLANS as PLANS_VILLAGE } from "./conte/village/plans";
 import { PLANS as PLANS_REGGAE } from "./conte/reggae/plans";
 import { PLANS as PLANS_DANSEMIROIR } from "./conte/dansemiroir/plans";
 import { PLANS as PLANS_BEBESHORLOGE } from "./conte/bebeshorloge/plans";
@@ -42,6 +44,8 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "toise") return PLANS_TOISE;
   if (nom === "hotel") return PLANS_HOTEL;
   if (nom === "photo") return PLANS_PHOTO;
+  if (nom === "statue") return PLANS_STATUE;
+  if (nom === "village") return PLANS_VILLAGE;
   if (nom === "reggae") return PLANS_REGGAE;
   if (nom === "bebeshorloge") return PLANS_BEBESHORLOGE;
   if (nom === "faimmemoire") return PLANS_FAIMMEMOIRE;
@@ -60,5 +64,5 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "motsecret") return PLANS_MOTSECRET;
   if (nom === "telephone") return PLANS_TELEPHONE;
   if (nom === "messages") return PLANS_MESSAGES;
-  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : ecole, toise, hotel, photo, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire)`);
+  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire)`);
 }

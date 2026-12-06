@@ -46,6 +46,8 @@ function retoucheGar(a: Acteur, T: number, ev: Record<string, number>, mv: boole
   // émotions : rire puis larmes dans les bras
   if (T >= ev.ouvreA && T < ev.embA + 0.5) r.emotion = "sourire";
   else if (T >= ev.embA + 0.5 && T < ev.s10) r.emotion = "larmes";
+  else if (dans(T, ev.toutDit, ev.mots9 + 1.4)) r.emotion = "sourire";
+  else if (dans(T, ev.mots9 + 1.4, ev.ouvreA)) r.emotion = "larmes";
   else if (dans(T, ev.g2A, ev.g2B + 1)) r.emotion = "larmes";
   else if (dans(T, ev.g1A - 0.2, ev.s7)) r.emotion = "surpris";
   else if (dans(T, ev.s7, ev.s7 + 1.4)) r.emotion = "larmes";

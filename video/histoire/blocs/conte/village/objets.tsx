@@ -18,19 +18,32 @@ export const alea = (i: number) => {
 const PI = Math.PI;
 
 // ------------------------------------------------------------------ Cloche (pivot en haut ; hauteur ≈ 4,6)
-export const Cloche: React.FC<{ angle: number; t?: Teinte }> = ({ angle, t }) => (
-  <group rotation={[angle, 0, 0]}>
-    <Bloc p={[0, -0.25, 0]} s={[0.5, 0.5, 4.4]} c="#4E3326" t={t} />
-    <Bloc p={[0, -0.7, 0]} s={[0.9, 0.5, 0.9]} c="#2A2A30" t={t} />
-    <Bloc p={[0, -1.3, 0]} s={[2.1, 0.8, 2.1]} c="#C9A24A" t={t} />
-    <Bloc p={[0, -2.0, 0]} s={[2.7, 0.8, 2.7]} c="#D6AE52" t={t} />
-    <Bloc p={[0, -2.8, 0]} s={[3.3, 0.9, 3.3]} c="#C9A24A" t={t} />
-    <Bloc p={[0, -3.6, 0]} s={[3.8, 0.7, 3.8]} c="#B8903E" t={t} />
-    <Bloc p={[0, -4.05, 0]} s={[4.1, 0.25, 4.1]} c="#8A6A2E" t={t} />
-    <Bloc p={[0, -3.6, 0.0]} s={[0.4, 1.2, 0.4]} c="#2A2A30" t={t} />
-    <Bloc p={[0, -3.5, 0.0]} s={[1.4, 0.2, 0.2]} c="#E8C46A" t={t} brut />
-  </group>
-);
+export const Cloche: React.FC<{ angle: number; t?: Teinte }> = ({ angle, t }) => {
+  // profil de la cloche : octogones superposés (deux carrés décalés de 45°), plus larges vers la lèvre
+  const prof: Array<[number, number, number, string]> = [
+    [-1.2, 1.3, 0.7, "#C9A24A"],
+    [-1.8, 1.8, 0.6, "#D6AE52"],
+    [-2.4, 2.3, 0.6, "#E0B85A"],
+    [-3.0, 2.8, 0.6, "#D6AE52"],
+    [-3.55, 3.3, 0.55, "#C9A24A"],
+    [-4.05, 3.9, 0.5, "#B8903E"],
+    [-4.4, 4.2, 0.22, "#7A5A28"],
+  ];
+  return (
+    <group rotation={[angle, 0, 0]}>
+      <Bloc p={[0, -0.25, 0]} s={[0.5, 0.5, 4.4]} c="#4E3326" t={t} />
+      <Bloc p={[0, -0.7, 0]} s={[0.9, 0.5, 0.9]} c="#2A2A30" t={t} />
+      {prof.map(([y, w, h, c], i) => (
+        <group key={i}>
+          <Bloc p={[0, y, 0]} s={[w, h, w]} c={c} t={t} />
+          <Bloc p={[0, y, 0]} s={[w, h, w]} c={c} t={t} r={[0, PI / 4, 0]} />
+        </group>
+      ))}
+      <Bloc p={[0, -3.9, 0.0]} s={[0.4, 1.2, 0.4]} c="#2A2A30" t={t} />
+      <Bloc p={[0, -3.4, 0.0]} s={[1.0, 0.18, 0.18]} c="#E8C46A" t={t} brut />
+    </group>
+  );
+};
 
 // ------------------------------------------------------------------ Drapeau (tricolore à bandes qui ondulent, tv = horloge vivante)
 export const Drapeau: React.FC<{ tv: number; t?: Teinte }> = ({ tv, t }) => (
@@ -94,7 +107,7 @@ export const Oiseau: React.FC<{ centre: V3; r: number; tv: number; k?: number; t
 
 // ------------------------------------------------------------------ Objets tenus (origine = bout de la main, y vers le bas)
 export const Carafe: React.FC<{ t?: Teinte; incline?: number }> = ({ t, incline = 0.9 }) => (
-  <group rotation={[incline, 0, 0]} position={[0, -0.05, 0.2]}>
+  <group rotation={[incline, 0, 0]} position={[0, -0.05, 0.2]} scale={0.55}>
     <Bloc p={[0, -0.34, 0]} s={[0.46, 0.72, 0.46]} c="#E8F2F8" t={t} opacite={0.9} />
     <Bloc p={[0, -0.42, 0]} s={[0.4, 0.5, 0.4]} c="#FFFFFF" t={t} brut />
     <Bloc p={[0, -0.78, 0]} s={[0.26, 0.2, 0.26]} c="#E8F2F8" t={t} />

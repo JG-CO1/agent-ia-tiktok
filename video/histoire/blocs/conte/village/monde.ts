@@ -301,11 +301,11 @@ function tour(b: Batisseur, L: Batisseur, d2: DonneesVillage) {
       for (let y = 3; y < 12; y += 3) bx(b, -6.7, 6.7, y, y + 0.18, -13.2, 0.9, C.pierreC);
       // fût
       bx(b, -5.5, 5.5, 12, 31, -12.2, -1.0, "#A89F90");
-      for (const y of [16, 20, 28]) {
+      for (const y of [14, 18]) {
         bx(b, -0.5, 0.5, y, y + 3, -1.0, -0.8, "#1A1E34");
         bx(b, -0.7, 0.7, y - 0.15, y, -1.05, -0.6, C.pierreF);
       }
-      for (let y = 14; y < 31; y += 4) bx(b, -5.8, 5.8, y, y + 0.22, -12.5, -0.7, C.pierreC);
+      for (let y = 14; y < 31; y += 4) if (y + 0.22 < CLOCHER.cadranY - CLOCHER.cadranR - 0.9 || y > CLOCHER.cadranY + CLOCHER.cadranR + 0.8) bx(b, -5.8, 5.8, y, y + 0.22, -12.5, -0.7, C.pierreC);
       for (const s of [-1, 1]) bx(b, s * 5.4 - 0.4, s * 5.4 + 0.4, 12, 31, -12.4, -0.6, C.pierreF);
       // cadran : encadrement (le disque lui-même est une texture)
       const cy = CLOCHER.cadranY;
@@ -433,9 +433,9 @@ function boulangerie(b: Batisseur, L: Batisseur, d2: DonneesVillage) {
     // toit + cheminée à fumée
     toit(b, w, d, h, "#F0DDB4", C.toit[0], true, true, d2, f);
     // extérieur : étal (table à tréteaux, pains, paniers), tonneau, banc
-    bx(b, -6.6, -1.2, 0.0, 2.4, 3.4, 4.1, C.bois);
-    bx(b, -6.9, -0.9, 2.4, 2.65, 3.2, 4.3, C.boisC);
-    for (let k = 0; k < 7; k++) b.boule([-6.2 + k * 0.75, 2.95, 3.75], [0.36, 0.2, 0.26], k % 2 ? "#C98A3E" : "#B5732F", 0);
+    bx(b, -6.6, -1.2, 0.0, 1.7, 3.4, 4.1, C.bois);
+    bx(b, -6.9, -0.9, 1.7, 1.95, 3.2, 4.3, C.boisC);
+    for (let k = 0; k < 7; k++) b.boule([-6.2 + k * 0.75, 2.25, 3.75], [0.36, 0.2, 0.26], k % 2 ? "#C98A3E" : "#B5732F", 0);
     for (const s of [-1, 1]) {
       bx(b, s * 5.0 - 0.6 + 4.5, s * 5.0 + 0.6 + 4.5, 0, 1.2, 4.2, 5.4, C.bois);
       b.cylindre([s * 3.2 + 4.0, 0, 5.8], 0.9, 1.7, "#6E4A2A", 10);
@@ -580,7 +580,7 @@ export function construireVillage(): ZonesVillage {
   fontaine(b, L);
   const lan: Array<[number, number]> = [[18, 29.5], [48, 29.5], [76, 29], [104, 29], [132, 29.5], [155, 29.5], [205, 29.5], [228, 29.5], [255, 29], [280, 29.5], [304, 29.5], [328, 29.5], [8, 29.5], [358, 29.5]];
   lan.forEach(([a, r]) => lanterne(b, L, polaire(a, r), d));
-  [[40, 25], [127, 26], [232, 26], [296, 25], [180, 22], [82, 24]].forEach(([a, r], k) => arbre(b, polaire(a, r), 4.8 + alea(k) * 1.5, k * 7 + 3, d, true));
+  [[40, 25], [296, 25]].forEach(([a, r], k) => arbre(b, polaire(a, r), 4.8 + alea(k) * 1.5, k * 7 + 3, d, true));
 
   // ---------------- bâtiments
   tour(b, L, d);

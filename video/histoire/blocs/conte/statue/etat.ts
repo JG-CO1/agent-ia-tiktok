@@ -39,13 +39,14 @@ export function ciblesDe(a: Acteur): Cibles {
   const f: V3 = [Math.sin(a.ry), 0, Math.cos(a.ry)]; // devant lui
   const g: V3 = [Math.cos(a.ry), 0, -Math.sin(a.ry)]; // sa gauche (monde)
   const haut = y0 + e * (1.0 + 0.8 + 0.3); // dessus du bonnet
+  const sg: V3 = g[0] >= 0 ? g : [-g[0], 0, -g[2]]; // côté +x (main gauche de la statue)
   return {
     // poignet : au-dessus du bonnet, côté statue (devant lui), la paume couvre la tête
-    tete: [a.p[0] + f[0] * 0.7 * e, haut + 0.25 * e, a.p[2] + f[2] * 0.7 * e],
+    tete: [a.p[0] + f[0] * 0.55 * e, haut + 0.12 * e, a.p[2] + f[2] * 0.55 * e],
     regard: [a.p[0] + f[0] * 0.15 * e, y0 + e * (1.0 + 0.4), a.p[2] + f[2] * 0.15 * e],
-    dosG: [a.p[0] + g[0] * 0.85 * e - f[0] * 0.35 * e, y0 + e * 0.7, a.p[2] + g[2] * 0.85 * e - f[2] * 0.35 * e],
-    dosD: [a.p[0] - g[0] * 0.85 * e - f[0] * 0.35 * e, y0 + e * 0.7, a.p[2] - g[2] * 0.85 * e - f[2] * 0.35 * e],
-    epaule: [a.p[0] - f[0] * 0.2 * e + g[0] * 0.35 * e, y0 + e * 1.1, a.p[2] - f[2] * 0.2 * e + g[2] * 0.35 * e],
+    dosG: [a.p[0] + sg[0] * 0.85 * e - f[0] * 0.35 * e, y0 + e * 0.7, a.p[2] + sg[2] * 0.85 * e - f[2] * 0.35 * e],
+    dosD: [a.p[0] - sg[0] * 0.85 * e - f[0] * 0.35 * e, y0 + e * 0.7, a.p[2] - sg[2] * 0.85 * e - f[2] * 0.35 * e],
+    epaule: [a.p[0] - f[0] * 0.2 * e + sg[0] * 0.35 * e, y0 + e * 1.1, a.p[2] - f[2] * 0.2 * e + sg[2] * 0.35 * e],
     dirMain: [-f[0], -0.15, -f[2]],
   };
 }
@@ -117,11 +118,11 @@ export function etatStatue(T: number, ev: Ev, paroles: Parole[], c: Cibles): Eta
   const kneelInst = genou > 0.01 ? 1 : 0;
 
   // ---------------- progression de vie : discrète au début, nette ensuite
-  const vie = k01(T, ev.doigtA - 3, ev.voixA);
+  const vie = k01(T, ev.doigtA - 3, ev.g1A);
   const resp = Math.sin(T * 0.9);
 
   // ---------------- mains : repères locaux (buste)
-  const posOuv = (cote: 1 | -1, ouvre: number): BrasEtat => bras([cote * mel(2.7, 3.15, ouvre), mel(1.5, 1.9, ouvre) + resp * 0.03 * vie, mel(2.0, 1.45, ouvre)], cote > 0 ? POLE_G : POLE_D, mel(0, 0.25, ouvre));
+  const posOuv = (cote: 1 | -1, ouvre: number): BrasEtat => bras([cote * mel(3.7, 4.1, ouvre), mel(1.7, 2.1, ouvre) + resp * 0.03 * vie, mel(1.3, 1.5, ouvre)], cote > 0 ? POLE_G : POLE_D, mel(0, 0.25, ouvre));
   // doigt qui se referme : index de la main gauche (x > 0), puis il reste refermé
   const kd = k01(T, ev.doigtA, ev.doigtB);
   const fingers = (cote: 1 | -1): BrasEtat["doigts"] => {

@@ -29,7 +29,7 @@ export const T_BOU: Tenue = { genre: "figurant", peau: "#EBB690", haut: "#F2EFE6
 export const T_ODI: Tenue = { genre: "dame", peau: "#E0B898", haut: "#6E5A82", bas: "#4B4352", chaussures: "#33302F", cheveux: "#B8B8B8", bas2: "#B3A398", lunettes: "#33333C" };
 export const T_MAI: Tenue = { genre: "figurant", peau: "#E8B08C", haut: "#2F3B5E", bas: "#2A2F42", chaussures: "#1E1E24", cheveux: "#4A3A2E" };
 export const T_VOI: Tenue = { genre: "figurant", peau: "#F0C4A0", haut: "#B8483A", bas: "#5E3A2E", bas2: "#F0C4A0", chaussures: "#3A2A24", cheveux: "#2E2A28", robe: "#B8683A", longs: "#2E2A28" };
-export const T_BAM: Tenue = { genre: "figurant", peau: "#F6D0AE", haut: "#F2C94C", bas: "#F2C94C", chaussures: "#F5F1E6", cheveux: "#B07A3E" };
+export const T_BAM: Tenue = { genre: "figurant", peau: "#F6D0AE", haut: "#E5736B", bas: "#E5736B", chaussures: "#F5F1E6", cheveux: "#B07A3E" };
 export const T_ENF: Tenue = { genre: "figurant", peau: "#E8B48C", haut: "#D86A5A", bas: "#4F6E8E", chaussures: "#4A3A33", cheveux: "#2A1D14" };
 const NOIR = "#1C1C22";
 export const T_DEUIL = (i: number): Tenue => ({ genre: "figurant", peau: ["#F0C4A0", "#E0A97E", "#C9966C", "#F6D0AE"][i % 4], haut: NOIR, bas: "#15151A", chaussures: "#0E0E12", cheveux: ["#2A1D14", "#8A8A8A", "#4B3426", "#1E1612"][i % 4], manteau: i % 2 ? "#1A1A20" : undefined, robe: i % 3 === 0 ? "#1A1A20" : undefined, bas2: i % 3 === 0 ? ["#F0C4A0", "#E0A97E", "#C9966C", "#F6D0AE"][i % 4] : undefined });
@@ -52,7 +52,7 @@ export const RY_M = BM.ry;
 export const PORTE_M: V3 = BM.L(MN.porteX, 0, 1.4);
 /** Le boulanger derrière son étal (rehaussé d'un cran caché), le bol sur l'étal. */
 export const STALL: V3 = BB.L(-3.9, 0.45, 2.7);
-export const BOL: V3 = BB.L(-3.9, 2.68, 3.85);
+export const BOL: V3 = BB.L(-3.9, 2.0, 3.85);
 /** Odile sur le banc de pierre devant sa maison. */
 export const BANC_O: V3 = BO.L(-2.8, 0, 3.8);
 export const POS_BAKER_FRONT: V3 = BB.L(-3.9, 0, 6.4);
@@ -243,7 +243,7 @@ export function habitants(mot: Mot): Habitant[] {
   const eG = new Parcours()
     .at(12.3, [-11, 0, 15.5], 2.23, "neutre")
     .va(12.3, [-2, 0, 8.5], 2.3, undefined, "neutre")
-    .va(ev.fige3 + 0.4, [5.5, 0, 6.6], 2.9, undefined, "curieux")
+    .va(ev.fige3 + 0.4, [3.5, 0, 7.2], 3.0, undefined, "curieux")
     // scène 4 : le boulanger, la voisine
     .saute(ev.s4 - 0.05, [19.5, 0, -4.9], ryVers([19.5, 0, -4.9], POS_BAKER_FRONT), "curieux")
     .va(ev.s4, POS_BAKER_FRONT, 2.3, undefined, "curieux")
@@ -258,8 +258,8 @@ export function habitants(mot: Mot): Habitant[] {
     .saute(ev.matin - 0.05, LOIN, 0, "neutre")
     .at(ev.s6 - 0.2, LOIN, 0, "neutre")
     // scène 6 : l'enquête de nuit
-    .saute(ev.s6 - 0.1, [-13, 0, -13], 1.1, "curieux")
-    .va(ev.s6, [-3, 0, -9.5], 2.5, undefined, "curieux")
+    .saute(ev.s6 - 0.1, [-6.5, 0, -10.5], 1.1, "curieux")
+    .va(ev.s6, [-3, 0, -9.5], 2.4, undefined, "curieux")
     .at(ev.maire - 0.12, [-3, 0, -9.5], 1.5, "curieux")
     .saute(ev.maire - 0.1, ma(-3.9, 0, -2.9), ryVers(ma(-3.9, 0, -2.9), ma(0, 0, -4.6)), "curieux")
     .at(ev.odile - 0.2, ma(-3.9, 0, -2.9), ryVers(ma(-3.9, 0, -2.9), ma(0, 0, -4.6)), "curieux")
