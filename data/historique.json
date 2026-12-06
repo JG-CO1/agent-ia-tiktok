@@ -1540,6 +1540,33 @@
         "permalien": "https://www.instagram.com/reel/Dgm8Z6SB7tm/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-06-3-claude-code-2-1-335-mcp-add-web",
+      "date": "2026-12-06T19:00:00+01:00",
+      "titre": "Claude Code 2.1.335 : claude mcp add --web",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Code 2.1.335 : claude mcp add --web ajoute un serveur MCP distant comme connecteur claude.ai depuis le terminal",
+      "sources": [
+        "https://code.claude.com/docs/en/changelog",
+        "https://registry.npmjs.org/@anthropic-ai/claude-code"
+      ],
+      "youtube": {
+        "id": "T59y4_wl2l4",
+        "url": "https://youtube.com/shorts/T59y4_wl2l4",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716240482480834582",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18667560460062448",
+        "permalien": "https://www.instagram.com/reel/DgnX0ZYi6vy/",
+        "statut": "publie"
+      }
     }
   ]
 }

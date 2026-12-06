@@ -24,7 +24,8 @@
       "titre": "Claude Code 2.1.335 : claude mcp add --web",
       "format": "actu",
       "heure_tiktok": "2026-12-06T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Claude Code 2.1.335 ajoute claude mcp add --web : un serveur MCP distant devient un connecteur claude.ai depuis ton terminal, sur les offres payantes. Tu branches quel serveur MCP en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
     },
@@ -74,6 +75,15 @@
       "commentaire_epingle": "Tu l'installerais pour quelle équipe ?"
     },
     {
+      "id": "2026-12-08-3-claude-code-2-1-337-plugin-install",
+      "titre": "Claude Code 2.1.337 : /plugin install avec une adresse git",
+      "format": "actu",
+      "heure_tiktok": "2026-12-08T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Code 2.1.337 : /plugin install accepte une adresse git, et le plugin s'utilise tout de suite. Quel plugin tu installerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quel plugin tu installerais en premier ?"
+    },
+    {
       "id": "2026-12-06-2-ratchet-relecture-regles-service",
       "titre": "Idée de service : relire les CLAUDE.md d'une équipe avec ratchet",
       "format": "business",
@@ -117,15 +127,6 @@
       "etat": "publiee",
       "legende": "agent-skills ajoute à Claude Code des commandes /spec, /build, /test : la spec d'abord, les tests comme preuve. Deux commandes pour l'installer. Tu commences par la spec ou par le code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #agentskills #apprendresurtiktok",
       "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
-    },
-    {
-      "id": "2026-12-04-3-managed-agents-bedrock",
-      "titre": "Claude Managed Agents arrive en bêta sur Amazon Bedrock",
-      "format": "actu",
-      "heure_tiktok": "2026-12-04T17:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Claude Managed Agents est en bêta sur Amazon Bedrock : AWS l'opère et facture, IAM contrôle l'accès. Tu ferais tourner quel agent chez AWS ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #managedagents #apprendresurtiktok",
-      "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
     }
   ]
 }

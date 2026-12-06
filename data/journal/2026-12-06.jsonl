@@ -405,3 +405,9 @@
 {"date":"2026-12-06T15:41:13.673Z","niveau":"ok","etape":"stats","message":"58 épisode(s) suivis"}
 {"date":"2026-12-06T15:41:14.279Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-06.md (44 vidéo(s))"}
 {"date":"2026-12-06T15:41:14.622Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier"}
+{"date":"2026-12-06T17:14:48.678Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-12-06T17:14:54.648Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7716240482480834582)"}
+{"date":"2026-12-06T17:18:35.581Z","niveau":"warn","etape":"publication","message":"2026-12-06-3-claude-code-2-1-335-mcp-add-web : YouTube : encore private (programmée 2026-12-06T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgnX0ZYi6vy/"}
+{"date":"2026-12-06T17:18:35.597Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-06T17:18:37.016Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-06T17:18:37.554Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier"}
