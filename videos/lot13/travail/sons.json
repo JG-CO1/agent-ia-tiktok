@@ -1,0 +1,3138 @@
+[
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 0.5,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 1.02,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 1.54,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 2.06,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 2.58,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 3.1,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 3.62,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 4.140000000000001,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 4.66,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 5.18,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 5.699999999999999,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 6.219999999999999,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 6.739999999999998,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 12.6,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 13.12,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 13.639999999999999,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 14.159999999999998,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 14.679999999999998,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 15.199999999999998,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 15.719999999999997,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 16.24,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 16.759999999999998,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 17.279999999999998,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 17.799999999999997,
+  "volume": 0.2,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/gresil.wav",
+  "t": 15.9,
+  "volume": 0.22,
+  "duree": 2.7
+ },
+ {
+  "src": "sfx/longue/place/coeur.wav",
+  "t": 26.3,
+  "volume": 0.3,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/place/coeur.wav",
+  "t": 27.4,
+  "volume": 0.3,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/place/coeur.wav",
+  "t": 28.5,
+  "volume": 0.3,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 76.85,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 77.30999999999999,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 77.76999999999998,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 78.22999999999998,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 78.68999999999997,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 79.14999999999996,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 79.60999999999996,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 80.06999999999995,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 80.52999999999994,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 80.98999999999994,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 81.44999999999993,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 81.90999999999993,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-a.wav",
+  "t": 82.36999999999992,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/pas-b.wav",
+  "t": 82.82999999999991,
+  "volume": 0.18,
+  "duree": 0.28
+ },
+ {
+  "src": "sfx/longue/place/plume.wav",
+  "t": 89.53,
+  "volume": 0.07,
+  "duree": 2.2
+ },
+ {
+  "src": "sfx/longue/atelier/place.wav",
+  "t": 122.77,
+  "volume": 0.3,
+  "duree": 8.66000000000001,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    7.660000000000011,
+    1
+   ],
+   [
+    8.66000000000001,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/atelier/verre-casse.wav",
+  "t": 126.22,
+  "volume": 0.75,
+  "duree": 3.2
+ },
+ {
+  "src": "sfx/longue/atelier/eclats.wav",
+  "t": 127.67,
+  "volume": 0.35,
+  "duree": 2.6
+ },
+ {
+  "src": "sfx/longue/atelier/tintement.wav",
+  "t": 128.32999999999998,
+  "volume": 0.3,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/atelier/clochette.wav",
+  "t": 130.28,
+  "volume": 0.55,
+  "duree": 2.6
+ },
+ {
+  "src": "sfx/longue/atelier/pas-bois.wav",
+  "t": 130.93,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/atelier/pas-bois.wav",
+  "t": 131.55,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/atelier/poele.wav",
+  "t": 131.03,
+  "volume": 0.28,
+  "duree": 34.72,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.4,
+    1
+   ],
+   [
+    33.32,
+    1
+   ],
+   [
+    34.72,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/atelier/chalumeau.wav",
+  "t": 146.27,
+  "volume": 0.17,
+  "duree": 4.719999999999999,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    0.8,
+    1
+   ],
+   [
+    3.919999999999999,
+    1
+   ],
+   [
+    4.719999999999999,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/atelier/tintement.wav",
+  "t": 149.59,
+  "volume": 0.22,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/atelier/cristal.wav",
+  "t": 153.35,
+  "volume": 0.45,
+  "duree": 2.85
+ },
+ {
+  "src": "sfx/longue/atelier/cristal.wav",
+  "t": 154.89,
+  "volume": 0.4,
+  "duree": 2.85
+ },
+ {
+  "src": "sfx/longue/atelier/berceuse.wav",
+  "t": 156.63,
+  "volume": 0.4,
+  "duree": 5.3
+ },
+ {
+  "src": "sfx/longue/atelier/berceuse.wav",
+  "t": 163.32999999999998,
+  "volume": 0.28,
+  "duree": 5.3
+ },
+ {
+  "src": "sfx/longue/atelier/tenue.wav",
+  "t": 162.23,
+  "volume": 0.35,
+  "duree": 5.5
+ },
+ {
+  "src": "sfx/longue/cantine/salle.wav",
+  "t": 165.70999999999998,
+  "volume": 0.32,
+  "duree": 42.22,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.4,
+    1
+   ],
+   [
+    40.82,
+    1
+   ],
+   [
+    42.22,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cantine/vaisselle.wav",
+  "t": 166.73,
+  "volume": 0.22,
+  "duree": 5
+ },
+ {
+  "src": "sfx/longue/cantine/vaisselle.wav",
+  "t": 185.89075,
+  "volume": 0.2,
+  "duree": 5
+ },
+ {
+  "src": "sfx/longue/cantine/pas-1.wav",
+  "t": 173.29,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-1.wav",
+  "t": 175.48999999999998,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-2.wav",
+  "t": 173.84,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-2.wav",
+  "t": 174.94,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-2.wav",
+  "t": 176.04,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-2.wav",
+  "t": 177.14,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-1.wav",
+  "t": 198.77075,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-2.wav",
+  "t": 199.32075,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/pas-2.wav",
+  "t": 200.42075,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/cantine/chaise.wav",
+  "t": 178.25,
+  "volume": 0.3,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/cantine/chaise.wav",
+  "t": 179.05,
+  "volume": 0.26,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/cantine/chaise.wav",
+  "t": 179.85,
+  "volume": 0.22,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/cantine/assiette.wav",
+  "t": 180.011,
+  "volume": 0.5,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/cantine/assiette.wav",
+  "t": 180.2216875,
+  "volume": 0.5,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/cantine/assiette.wav",
+  "t": 180.6470625,
+  "volume": 0.5,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/cantine/assiette.wav",
+  "t": 181.5861875,
+  "volume": 0.55,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/cantine/chaise.wav",
+  "t": 187.41075000000004,
+  "volume": 0.3,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/cantine/assiette.wav",
+  "t": 188.51075000000003,
+  "volume": 0.4,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/cantine/souffle.wav",
+  "t": 189.69075,
+  "volume": 0.3,
+  "duree": 3.4
+ },
+ {
+  "src": "sfx/longue/cantine/nappe.wav",
+  "t": 189.29075,
+  "volume": 0.28,
+  "duree": 4.7
+ },
+ {
+  "src": "sfx/longue/cantine/remplit.wav",
+  "t": 193.50375000000003,
+  "volume": 0.42,
+  "duree": 4.2
+ },
+ {
+  "src": "sfx/longue/cantine/vapeur.wav",
+  "t": 195.03075,
+  "volume": 0.1,
+  "duree": 4.6200000000000045,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    3.6200000000000045,
+    1
+   ],
+   [
+    4.6200000000000045,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cantine/quatre-assiettes.wav",
+  "t": 197.49075000000002,
+  "volume": 0.45,
+  "duree": 2.4
+ },
+ {
+  "src": "sfx/longue/cantine/vapeur.wav",
+  "t": 199.19075,
+  "volume": 0.12,
+  "duree": 8.539249999999981,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.2,
+    1
+   ],
+   [
+    7.339249999999981,
+    1
+   ],
+   [
+    8.539249999999981,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cantine/nappe.wav",
+  "t": 203.39699999999996,
+  "volume": 0.3,
+  "duree": 4.7
+ },
+ {
+  "src": "sfx/longue/gare/vent.wav",
+  "t": 207.60999999999996,
+  "volume": 0.3,
+  "duree": 42.78,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.4,
+    1
+   ],
+   [
+    41.38,
+    1
+   ],
+   [
+    42.78,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/gare/lampe.wav",
+  "t": 207.60999999999996,
+  "volume": 0.1,
+  "duree": 42.78,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.4,
+    1
+   ],
+   [
+    41.38,
+    1
+   ],
+   [
+    42.78,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/gare/tic.wav",
+  "t": 208.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/toc.wav",
+  "t": 209.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/tic.wav",
+  "t": 210.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/toc.wav",
+  "t": 211.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/tic.wav",
+  "t": 212.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/toc.wav",
+  "t": 213.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/tic.wav",
+  "t": 214.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/toc.wav",
+  "t": 215.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/tic.wav",
+  "t": 216.30999999999997,
+  "volume": 0.35,
+  "duree": 0.06
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 210.3516875,
+  "volume": 0.22,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 210.9716875,
+  "volume": 0.22,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 211.5916875,
+  "volume": 0.22,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 212.2116875,
+  "volume": 0.22,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 212.83168750000002,
+  "volume": 0.22,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/train-arrive.wav",
+  "t": 213.97325,
+  "volume": 0.7,
+  "duree": 11
+ },
+ {
+  "src": "sfx/longue/gare/vapeur.wav",
+  "t": 222.29325000000003,
+  "volume": 0.4,
+  "duree": 3.2
+ },
+ {
+  "src": "sfx/longue/gare/portiere.wav",
+  "t": 222.29325000000003,
+  "volume": 0.5,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 221.39325000000002,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 221.73325000000003,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 222.07325000000003,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 222.41325000000003,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 222.75325000000004,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 223.09325000000004,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/pas-quai.wav",
+  "t": 223.43325000000004,
+  "volume": 0.26,
+  "duree": 0.34
+ },
+ {
+  "src": "sfx/longue/gare/portiere.wav",
+  "t": 223.87411147783163,
+  "volume": 0.5,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/gare/sifflet.wav",
+  "t": 223.506875,
+  "volume": 0.5,
+  "duree": 4.8
+ },
+ {
+  "src": "sfx/longue/gare/train-depart.wav",
+  "t": 224.506875,
+  "volume": 0.75,
+  "duree": 12
+ },
+ {
+  "src": "sfx/longue/gare/roulement.wav",
+  "t": 225.906875,
+  "volume": 0.12,
+  "duree": 4.1161249999999825,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    2.6161249999999825,
+    1
+   ],
+   [
+    4.1161249999999825,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/gare/papier.wav",
+  "t": 235.86999999999995,
+  "volume": 0.4,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/gare/papier.wav",
+  "t": 239.92999999999995,
+  "volume": 0.35,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/gare/coeur.wav",
+  "t": 243.95,
+  "volume": 0.5,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/gare/papier.wav",
+  "t": 245.67,
+  "volume": 0.4,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/gare/tenue.wav",
+  "t": 246.06999999999996,
+  "volume": 0.35,
+  "duree": 4.5
+ },
+ {
+  "src": "sfx/longue/theatre/salle.wav",
+  "t": 250.76999999999995,
+  "volume": 0.12,
+  "duree": 282.84000000000003,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    281.34000000000003,
+    1
+   ],
+   [
+    282.84000000000003,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/theatre/ampoule-ronron.wav",
+  "t": 250.76999999999995,
+  "volume": 0.07,
+  "duree": 36.44000000000008,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    35.84000000000008,
+    1
+   ],
+   [
+    36.44000000000008,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/theatre/ampoule-baisse.wav",
+  "t": 286.61,
+  "volume": 0.12,
+  "duree": 11
+ },
+ {
+  "src": "sfx/longue/theatre/vacille.wav",
+  "t": 259.89187499999997,
+  "volume": 0.3,
+  "duree": 1.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 250.87160818713446,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 251.07482456140346,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 251.27804093567246,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 251.48125730994147,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 251.68447368421047,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 251.88769005847948,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 252.09090643274848,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 252.2941228070175,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 252.4973391812865,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 252.7005555555555,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 252.9037719298245,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 253.1069883040935,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 253.3102046783625,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 253.51342105263151,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 253.71663742690052,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 253.91985380116952,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 254.12307017543853,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 254.32628654970756,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 254.52950292397657,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 254.73271929824557,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 254.93593567251457,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 255.13915204678358,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 255.34236842105258,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 255.5455847953216,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 255.7488011695906,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 255.9520175438596,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 256.1552339181286,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 256.3584502923976,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 256.5616666666666,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 256.7648830409356,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 256.9680994152046,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 257.1713157894736,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 257.37453216374263,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 257.57774853801163,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 257.78096491228064,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 257.98418128654964,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 258.1911439662233,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 258.40185295130163,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 258.61256193637996,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 258.8232709214583,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 259.0339799065366,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 259.2446888916149,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 259.4553978766932,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 259.66610686177154,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 259.87681584684987,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 260.0875248319282,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 260.2982338170065,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 260.50894280208485,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 260.7196517871632,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 260.93036077224144,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 261.14106975731977,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 261.3517787423981,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 261.5624877274764,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 261.77319671255475,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 262.0035512050939,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 262.2535512050939,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 262.60355120509394,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 263.05355120509387,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 263.5035512050939,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 263.84195550205226,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 264.06876409596896,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 264.29557268988566,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 264.52238128380236,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 264.74918987771906,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 264.97599847163576,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 265.20280706555246,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 265.42961565946916,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 265.65642425338586,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 265.88323284730257,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 266.11004144121927,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 266.33685003513597,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 266.56365862905267,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 266.79046722296937,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 267.01727581688607,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 267.24408441080277,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 267.47089300471947,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 267.6977015986362,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 267.9245101925529,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-a.wav",
+  "t": 268.1513187864696,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/pas-bois-b.wav",
+  "t": 268.3781273803863,
+  "volume": 0.18,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/theatre/craquement-a.wav",
+  "t": 255.26999999999995,
+  "volume": 0.2,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/theatre/craquement-b.wav",
+  "t": 256.15999999999997,
+  "volume": 0.16,
+  "duree": 1
+ },
+ {
+  "src": "sfx/longue/theatre/violoncelle.wav",
+  "t": 258.031875,
+  "volume": 0.22,
+  "duree": 2.0599999999999907,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    1
+   ],
+   [
+    1.759999999999991,
+    1
+   ],
+   [
+    2.0599999999999907,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/theatre/craquement-b.wav",
+  "t": 260.191875,
+  "volume": 0.2,
+  "duree": 1
+ },
+ {
+  "src": "sfx/longue/theatre/siege.wav",
+  "t": 262.35999999999996,
+  "volume": 0.4,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/theatre/violoncelle.wav",
+  "t": 268.028,
+  "volume": 0.1,
+  "duree": 5
+ },
+ {
+  "src": "sfx/longue/theatre/rideau.wav",
+  "t": 266.396875,
+  "volume": 0.1,
+  "duree": 3
+ },
+ {
+  "src": "sfx/longue/theatre/note-a.wav",
+  "t": 275.16999999999996,
+  "volume": 0.34,
+  "duree": 3
+ },
+ {
+  "src": "sfx/longue/theatre/note-b.wav",
+  "t": 275.65,
+  "volume": 0.34,
+  "duree": 3
+ },
+ {
+  "src": "sfx/longue/theatre/note-c.wav",
+  "t": 275.96999999999997,
+  "volume": 0.34,
+  "duree": 3
+ },
+ {
+  "src": "sfx/longue/theatre/suite-inachevee.wav",
+  "t": 275.29,
+  "volume": 0.26,
+  "duree": 8
+ },
+ {
+  "src": "sfx/longue/theatre/souffle-pleur.wav",
+  "t": 276.69,
+  "volume": 0.14,
+  "duree": 3.4
+ },
+ {
+  "src": "sfx/longue/theatre/rideau.wav",
+  "t": 279.57,
+  "volume": 0.09,
+  "duree": 3
+ },
+ {
+  "src": "sfx/longue/theatre/craquement-a.wav",
+  "t": 281.19,
+  "volume": 0.15,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/theatre/note-c.wav",
+  "t": 288.40999999999997,
+  "volume": 0.14,
+  "duree": 3
+ },
+ {
+  "src": "sfx/longue/immeuble/couloir.wav",
+  "t": 290.83,
+  "volume": 0.1,
+  "duree": 26.120000000000005,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    24.620000000000005,
+    1
+   ],
+   [
+    26.120000000000005,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/immeuble/appart.wav",
+  "t": 315.15,
+  "volume": 0.12,
+  "duree": 218.46000000000004,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    216.46000000000004,
+    1
+   ],
+   [
+    218.46000000000004,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 291.1929605264168,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 291.9188815792504,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 292.64480263208407,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 293.37072368491766,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 294.09664473775126,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 294.6366447377513,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 294.99072368491767,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 295.344802632084,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 295.6988815792504,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 296.05296052641677,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 305.9415861855928,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 306.1246286896346,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 306.30767119367647,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 306.49071369771826,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 306.67375620176006,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 306.8567987058019,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 307.0398412098437,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 307.2248998768306,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 307.4119747067626,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 307.59904953669457,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 307.78612436662655,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 307.9731991965585,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 308.16027402649047,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 308.34734885642246,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 308.53442368635444,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 308.7214985162864,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 308.90857334621836,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 309.09564817615035,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 309.28272300608234,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 309.46979783601427,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 309.65687266594625,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 309.84394749587824,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 310.0310223258102,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 310.21809715574216,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 310.40517198567414,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 310.59224681560613,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 310.77932164553806,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 310.96639647547005,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 311.15347130540204,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 311.340546135334,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 311.52762096526595,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 311.71469579519794,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 311.9017706251299,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 312.0888454550619,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 312.27592028499384,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 312.46299511492583,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 312.6500699448578,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 312.8371447747898,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 313.02421960472174,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 313.2112944346537,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 313.3983692645857,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 313.5854440945177,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 313.7674168836333,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 313.94428763193264,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 314.121158380232,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 314.2980291285313,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 314.4748998768306,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 314.6517706251299,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 314.82864137342926,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 315.01119215413155,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 315.1994229672368,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-b.wav",
+  "t": 315.3876537803421,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-carrelage-a.wav",
+  "t": 315.5758845934473,
+  "volume": 0.16,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 315.81352710315923,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 316.1005813094777,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 316.38763551579626,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 316.67468972211475,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 316.9617439284333,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 317.2487981347518,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 317.53585234107027,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 317.8229065473888,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 318.1099607537073,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 318.39701496002584,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 318.68406916634433,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 318.9726484968651,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 319.262752951588,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 319.552857406311,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 319.842961861034,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 320.13306631575693,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 320.4231707704799,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 320.71327522520284,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 321.0033796799258,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 321.2934841346488,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-b.wav",
+  "t": 321.58358858937174,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/pas-vide-a.wav",
+  "t": 321.8736930440947,
+  "volume": 0.2,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/porte.wav",
+  "t": 315.57,
+  "volume": 0.3,
+  "duree": 2
+ },
+ {
+  "src": "sfx/longue/immeuble/pinceau-trempe.wav",
+  "t": 301.9699999999999,
+  "volume": 0.34,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-a.wav",
+  "t": 303.43199999999996,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-b.wav",
+  "t": 303.65279999999996,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-a.wav",
+  "t": 303.8736,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pinceau-mur.wav",
+  "t": 303.542,
+  "volume": 0.1,
+  "duree": 2.4
+ },
+ {
+  "src": "sfx/longue/immeuble/pinceau-trempe.wav",
+  "t": 306.56999999999994,
+  "volume": 0.34,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-a.wav",
+  "t": 308.032,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-b.wav",
+  "t": 308.2528,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-a.wav",
+  "t": 308.4736,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pinceau-mur.wav",
+  "t": 308.14199999999994,
+  "volume": 0.1,
+  "duree": 2.4
+ },
+ {
+  "src": "sfx/longue/immeuble/pinceau-trempe.wav",
+  "t": 311.16999999999996,
+  "volume": 0.34,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-a.wav",
+  "t": 312.632,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-b.wav",
+  "t": 312.8528,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-a.wav",
+  "t": 313.0736,
+  "volume": 0.18,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/immeuble/pinceau-mur.wav",
+  "t": 312.74199999999996,
+  "volume": 0.1,
+  "duree": 2.4
+ },
+ {
+  "src": "sfx/longue/immeuble/rouleau.wav",
+  "t": 302.22999999999996,
+  "volume": 0.1,
+  "duree": 5.520000000000039,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    1
+   ],
+   [
+    4.920000000000039,
+    1
+   ],
+   [
+    5.520000000000039,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/immeuble/rouleau.wav",
+  "t": 308.22999999999996,
+  "volume": 0.1,
+  "duree": 4.71999999999997,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    1
+   ],
+   [
+    3.9199999999999706,
+    1
+   ],
+   [
+    4.71999999999997,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/immeuble/crayon.wav",
+  "t": 320.66999999999996,
+  "volume": 0.18,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/crayon.wav",
+  "t": 325.93,
+  "volume": 0.16,
+  "duree": 1.6
+ },
+ {
+  "src": "sfx/longue/immeuble/nappe-froide.wav",
+  "t": 325.01,
+  "volume": 0.2,
+  "duree": 8
+ },
+ {
+  "src": "sfx/longue/immeuble/goutte-b.wav",
+  "t": 330.09,
+  "volume": 0.12,
+  "duree": 0.5
+ },
+ {
+  "src": "sfx/longue/cour/vent-cour.wav",
+  "t": 334.57,
+  "volume": 0.1,
+  "duree": 199.04000000000002,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    197.54000000000002,
+    1
+   ],
+   [
+    199.04000000000002,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cour/crepuscule.wav",
+  "t": 334.57,
+  "volume": 0.07,
+  "duree": 199.04000000000002,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    197.54000000000002,
+    1
+   ],
+   [
+    199.04000000000002,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cour/lampadaire.wav",
+  "t": 335.07,
+  "volume": 0.05,
+  "duree": 198.54000000000002,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    197.04000000000002,
+    1
+   ],
+   [
+    198.54000000000002,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cour/bourdon-ombre.wav",
+  "t": 334.57,
+  "volume": 0.06,
+  "duree": 12.023750000000007,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    10.023750000000007,
+    1
+   ],
+   [
+    12.023750000000007,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cour/bourdon-ombre.wav",
+  "t": 352.87,
+  "volume": 0.06,
+  "duree": 180.74,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    179.24,
+    1
+   ],
+   [
+    180.74,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/cour/geste.wav",
+  "t": 344.95375,
+  "volume": 0.2,
+  "duree": 0.9
+ },
+ {
+  "src": "sfx/longue/cour/geste.wav",
+  "t": 346.05375000000004,
+  "volume": 0.17500000000000002,
+  "duree": 0.9
+ },
+ {
+  "src": "sfx/longue/cour/geste.wav",
+  "t": 347.40375000000006,
+  "volume": 0.15000000000000002,
+  "duree": 0.9
+ },
+ {
+  "src": "sfx/longue/cour/geste.wav",
+  "t": 349.0037500000001,
+  "volume": 0.125,
+  "duree": 0.9
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 349.02472502805836,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 349.2626599326599,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 349.5005948372615,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 349.73852974186303,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 349.9764646464646,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 350.2143995510662,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 350.45233445566777,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 350.6902693602693,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 350.9282042648709,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 351.1661391694725,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 351.40407407407406,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 351.6420089786756,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 351.8799438832772,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 352.1178787878788,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 352.35581369248035,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 352.5937485970819,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 352.8316835016835,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 353.06961840628503,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 353.30755331088665,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 353.5454882154882,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 353.78342312008976,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 354.0213580246913,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 354.2592929292929,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 354.4972278338945,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 354.73516273849606,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 354.9730976430976,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-a.wav",
+  "t": 355.2110325476992,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/pas-pave-b.wav",
+  "t": 371.95,
+  "volume": 0.2,
+  "duree": 0.4
+ },
+ {
+  "src": "sfx/longue/cour/papier.wav",
+  "t": 360.31,
+  "volume": 0.2,
+  "duree": 1
+ },
+ {
+  "src": "sfx/longue/cour/coeur.wav",
+  "t": 359.21,
+  "volume": 0.2,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/cour/coeur.wav",
+  "t": 365.01,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/cour/note-grave.wav",
+  "t": 369.43,
+  "volume": 0.2,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/cour/coeur.wav",
+  "t": 371.65,
+  "volume": 0.2,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/cour/coeur.wav",
+  "t": 372.75,
+  "volume": 0.24400000000000002,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/cour/coeur.wav",
+  "t": 373.84999999999997,
+  "volume": 0.28800000000000003,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/cour/papier.wav",
+  "t": 372.96999999999997,
+  "volume": 0.16,
+  "duree": 1
+ },
+ {
+  "src": "sfx/longue/cour/photo-retournee.wav",
+  "t": 373.87,
+  "volume": 0.34,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/cour/note-grave.wav",
+  "t": 374.13,
+  "volume": 0.2,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/maison/vent-nuit.wav",
+  "t": 376.31000000000006,
+  "volume": 0.5,
+  "duree": 27.43999999999994,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    25.93999999999994,
+    1
+   ],
+   [
+    27.43999999999994,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/maison/vent-grave.wav",
+  "t": 376.31000000000006,
+  "volume": 0.32,
+  "duree": 27.43999999999994,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    25.93999999999994,
+    1
+   ],
+   [
+    27.43999999999994,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/maison/vent-nuit.wav",
+  "t": 403.55,
+  "volume": 0.1,
+  "duree": 18.02000000000004,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    16.52000000000004,
+    1
+   ],
+   [
+    18.02000000000004,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/maison/lanterne-grince.wav",
+  "t": 385.61,
+  "volume": 0.3,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/maison/cles.wav",
+  "t": 387.83000000000004,
+  "volume": 0.45,
+  "duree": 2.3
+ },
+ {
+  "src": "sfx/longue/maison/cles.wav",
+  "t": 391.55,
+  "volume": 0.4,
+  "duree": 2.3
+ },
+ {
+  "src": "sfx/longue/maison/cles.wav",
+  "t": 396.05000000000007,
+  "volume": 0.5,
+  "duree": 2.3
+ },
+ {
+  "src": "sfx/longue/maison/lanterne-grince.wav",
+  "t": 397.95000000000005,
+  "volume": 0.28,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 397.75000000000006,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 398.8500000000001,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 399.9500000000001,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 401.0500000000001,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 402.15000000000015,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 403.25000000000017,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 404.3500000000002,
+  "volume": 0.22,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 401.47700000000003,
+  "volume": 0.45,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-gravier.wav",
+  "t": 401.91,
+  "volume": 0.4,
+  "duree": 1.1
+ },
+ {
+  "src": "sfx/longue/maison/pas-seuil.wav",
+  "t": 402.41,
+  "volume": 0.35,
+  "duree": 1.2
+ },
+ {
+  "src": "sfx/longue/maison/bourdon-lampe.wav",
+  "t": 404.35,
+  "volume": 0.2,
+  "duree": 17.220000000000027,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    15.220000000000027,
+    1
+   ],
+   [
+    17.220000000000027,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/maison/tictac.wav",
+  "t": 403.59000000000003,
+  "volume": 0.28,
+  "duree": 4.3
+ },
+ {
+  "src": "sfx/longue/maison/tictac.wav",
+  "t": 407.89000000000004,
+  "volume": 0.28,
+  "duree": 4.3
+ },
+ {
+  "src": "sfx/longue/maison/tictac.wav",
+  "t": 412.19000000000005,
+  "volume": 0.28,
+  "duree": 4.3
+ },
+ {
+  "src": "sfx/longue/maison/tictac.wav",
+  "t": 416.49000000000007,
+  "volume": 0.28,
+  "duree": 4.3
+ },
+ {
+  "src": "sfx/longue/maison/tictac.wav",
+  "t": 420.7900000000001,
+  "volume": 0.28,
+  "duree": 4.3
+ },
+ {
+  "src": "sfx/longue/maison/chaleur.wav",
+  "t": 414.2684375,
+  "volume": 0.3,
+  "duree": 8
+ },
+ {
+  "src": "sfx/longue/chambre/vent-fenetre.wav",
+  "t": 420.8500000000001,
+  "volume": 0.3,
+  "duree": 49.14699999999999,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.2,
+    1
+   ],
+   [
+    47.94699999999999,
+    1
+   ],
+   [
+    49.14699999999999,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/chambre/air-poussiere.wav",
+  "t": 420.8500000000001,
+  "volume": 0.2,
+  "duree": 49.14699999999999,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.2,
+    1
+   ],
+   [
+    47.94699999999999,
+    1
+   ],
+   [
+    49.14699999999999,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/chambre/vent-fenetre.wav",
+  "t": 473.9100000000001,
+  "volume": 0.3,
+  "duree": 38.39999999999998,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    36.89999999999998,
+    1
+   ],
+   [
+    38.39999999999998,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/chambre/air-poussiere.wav",
+  "t": 473.9100000000001,
+  "volume": 0.2,
+  "duree": 38.39999999999998,
+  "boucle": true,
+  "enveloppe": [
+   [
+    0,
+    0
+   ],
+   [
+    1.5,
+    1
+   ],
+   [
+    36.89999999999998,
+    1
+   ],
+   [
+    38.39999999999998,
+    0
+   ]
+  ]
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 421.45000000000005,
+  "volume": 0.32,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 422.85,
+  "volume": 0.32,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 424.25,
+  "volume": 0.32,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 426.16450000000003,
+  "volume": 0.3,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 427.5645,
+  "volume": 0.3,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 428.9645,
+  "volume": 0.3,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/pas-lents.wav",
+  "t": 430.5115,
+  "volume": 0.3,
+  "duree": 1.3
+ },
+ {
+  "src": "sfx/longue/chambre/parquet.wav",
+  "t": 430.59150000000005,
+  "volume": 0.25,
+  "duree": 1.2
+ },
+ {
+  "src": "sfx/longue/chambre/souvenir-lumiere.wav",
+  "t": 436.43700000000007,
+  "volume": 0.3,
+  "duree": 6.2
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 437.03700000000003,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 440.937,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 446.07000000000005,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 449.97,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 463.94562500000006,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 480.7900000000001,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 484.69000000000005,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/plume.wav",
+  "t": 488.59000000000003,
+  "volume": 0.3,
+  "duree": 4
+ },
+ {
+  "src": "sfx/longue/chambre/carillon-enfance.wav",
+  "t": 440.69000000000005,
+  "volume": 0.42,
+  "duree": 6.2
+ },
+ {
+  "src": "sfx/longue/chambre/cubes.wav",
+  "t": 441.59000000000003,
+  "volume": 0.5,
+  "duree": 2.4
+ },
+ {
+  "src": "sfx/longue/chambre/coeur.wav",
+  "t": 450.4988125,
+  "volume": 0.3,
+  "duree": 1.2
+ },
+ {
+  "src": "sfx/longue/chambre/coeur.wav",
+  "t": 451.5988125,
+  "volume": 0.3,
+  "duree": 1.2
+ },
+ {
+  "src": "sfx/longue/chambre/souvenir-lumiere.wav",
+  "t": 451.48,
+  "volume": 0.3,
+  "duree": 6.2
+ },
+ {
+  "src": "sfx/longue/chambre/carillon-enfance.wav",
+  "t": 451.58000000000004,
+  "volume": 0.35,
+  "duree": 6.2
+ },
+ {
+  "src": "sfx/longue/chambre/lettres-froissement.wav",
+  "t": 467.69000000000005,
+  "volume": 0.45,
+  "duree": 2.2
+ },
+ {
+  "src": "sfx/longue/chambre/carillon-enfance.wav",
+  "t": 475.702875,
+  "volume": 0.32,
+  "duree": 6.2
+ },
+ {
+  "src": "sfx/longue/chambre/cubes.wav",
+  "t": 476.702875,
+  "volume": 0.4,
+  "duree": 2.4
+ }
+]
