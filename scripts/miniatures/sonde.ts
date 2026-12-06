@@ -6,6 +6,8 @@ import { plansDe } from "../../video/histoire/blocs/plans-registre";
 import { SCENES } from "../../video/histoire/blocs/scenes";
 import { acteurAff as acteurHotel } from "../../video/histoire/blocs/conte/hotel/persos";
 import { acteurAff as acteurPhoto } from "../../video/histoire/blocs/conte/photo/persos";
+import { acteurAff as acteurVillage } from "../../video/histoire/blocs/conte/village/persos";
+import { acteurAff as acteurStatue } from "../../video/histoire/blocs/conte/statue/persos";
 import type { DonneesConte } from "../../video/histoire/blocs/conte/lib";
 
 const [id, ...ts] = process.argv.slice(2);
@@ -14,7 +16,7 @@ const minutage = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id
 const mes = SCENES[recit.mise_en_scene ?? ""];
 const data = mes.preparer!(recit, minutage) as DonneesConte;
 const plans = decouper(recit, minutage, plansDe(recit.mise_en_scene, recit.id));
-const acteurAff = recit.mise_en_scene === "hotel" ? acteurHotel : acteurPhoto;
+const acteurAff = ({ hotel: acteurHotel, village: acteurVillage, statue: acteurStatue } as Record<string, typeof acteurHotel>)[recit.mise_en_scene ?? ""] ?? acteurPhoto;
 const r = (v: number[]) => v.map((x) => +x.toFixed(2));
 for (const s of ts) {
   const T = Number(s);
