@@ -1,0 +1,2409 @@
+SCRIPT DÉFINITIF — LOT 13 — VIDÉO LONGUE DU DIMANCHE
+
+TITRE DÉFINITIF : 10 règles de notre ville qui ont détruit des familles
+(titre de publication : voir publication.txt)
+
+FICHE TECHNIQUE
+  Format            : 16:9, 1920×1080, 30 images/s constantes, H.264 + AAC
+  Durée             : 533.6 s (8 min 54 s), dont 529,6 s de narration
+  Mots              : 1666 mots de narration (voix masculine, première personne, ElevenLabs « Hugo », vitesse naturelle, aucune coupe de texte)
+  Univers           : monde 3D cubique original (Remotion + Three.js + FFmpeg), 100 % local, aucun asset ni logo Roblox, aucune IA vidéo externe
+  Musique           : « Numbers » (composition locale originale), plan de mixage par scène, ducking sous la voix
+  Effets sonores    : synthétisés localement (431 déclenchements, 101 sons distincts)
+  Sous-titres       : intégrés, 2 lignes maximum, blanc avec mots clés en jaune, bas centré, synchronisés mot à mot
+  Plans             : 176 plans caméra, un « lieu » 3D par chapitre (place, quartier, atelier, cantine, gare, théâtre, immeuble, cour, maison, chambre)
+
+LISTE DES SCÈNES
+   1. Introduction
+   2. Règle n°1 : ne jamais fermer une porte à clé
+   3. Règle n°2 : ne jamais répondre à son propre nom après 21 heures
+   4. Règle n°3 : ne jamais jeter un verre cassé
+   5. Règle n°4 : ne jamais s'asseoir à une table avec une place vide
+   6. Règle n°5 : ne jamais prendre le dernier train
+   7. Règle n°6 : ne jamais chanter une chanson inachevée
+   8. Règle n°7 : ne jamais peindre un mur en blanc
+   9. Règle n°8 : ne jamais donner son ombre à quelqu'un
+  10. Règle n°9 : ne jamais laisser une lumière allumée dans une maison vide
+  11. Règle n°10 : ne jamais oublier le jour de son anniversaire
+  12. Le retournement final
+
+ACCESSOIRES ET DÉTAILS INVENTÉS (fiction, rien de réel)
+  - Photo de l'enfance : date « 17 MARS » écrite au dos ; billet de train : « 14 NOV. 2011 » ; noms sur le billet et l'enveloppe volontairement illisibles.
+  - Dix panneaux « RÈGLE N°x » sur la place : texte court de chaque règle repris de la narration.
+
+SCÈNES DÉTAILLÉES : narration, minutage, décors, personnages, caméra, lumière, effets, sous-titres, sons
+(les temps sont ceux de la vidéo finale, en mm:ss.cc)
+
+Durée totale : 533.6 s · 176 plans · voix ElevenLabs, minutage mot à mot.
+
+
+==============================================================================
+SCÈNE 1 — INTRODUCTION  (00:00.00 → 00:31.27)
+==============================================================================
+
+NARRATION DE LA SCÈNE : Quand je suis revenu dans ma ville natale, j'ai découvert qu'elle avait changé. Pas les maisons. Pas les rues. Les règles. Il y en avait dix. Dix règles que personne n'avait le droit de désobéir. Les habitants disaient qu'elles avaient été créées pour protéger tout le monde. Pourtant, chaque fois que quelqu'un en enfreignait une, quelque chose de terrible arrivait. J'ai commencé à les noter dans un vieux carnet. Je pensais découvrir les secrets de cette ville. Je ne savais pas que j'allais surtout découvrir pourquoi ma mère avait passé toute sa vie à me mentir.
+
+
+--- PLAN s01p1 · 00:00.00 → 00:06.99 (7.0 s) ---
+
+  Texte prononcé : Quand je suis revenu dans ma ville natale, j'ai découvert qu'elle avait changé. Pas les maisons. Pas les rues.
+  Décor : la ville cubique de nuit vue d'en haut, quadrillage de fenêtres dorées, l'avenue qui file, la grande place ronde et ses lampadaires
+  Personnages : le narrateur, minuscule, qui traverse la place
+  Actions et expressions : —
+  Mouvement de caméra : grue descendante, travelling avant aérien vers la place
+  Éclairage : nuit bleue, halos dorés des fenêtres, lune
+  Effets visuels : fondu d'entrée, vignette
+  Sous-titres affichés : QUAND · JE · SUIS · REVENU · DANS · MA · VILLE · NATALE · J'AI · DÉCOUVERT · QU'ELLE · AVAIT · CHANGÉ · PAS · LES · MAISONS · PAS · LES · RUES
+  Effets sonores et musique : vent de nuit, ville lointaine
+
+
+--- PLAN s01p2 · 00:06.99 → 00:09.29 (2.3 s) ---
+
+  Texte prononcé : Les règles. Il y en avait dix.
+  Décor : la grande place pavée, au fond l'arc des dix panneaux sombres qui s'allument un à un, chacun avec son numéro
+  Personnages : le narrateur, de dos, qui s'arrête au milieu de la place
+  Actions et expressions : il lève la tête
+  Mouvement de caméra : travelling avant bas derrière lui
+  Éclairage : bleu nuit, chaque panneau jette un flash chaud en apparaissant
+  Effets visuels : brume, vignette
+  Sous-titres affichés : LES · RÈGLES · IL · Y · EN · AVAIT · DIX
+  Effets sonores et musique : chaque panneau, un claquement et un bourdonnement
+
+
+--- PLAN s01p3 · 00:09.29 → 00:12.50 (3.2 s) ---
+
+  Texte prononcé : Dix règles que personne n'avait le droit de désobéir.
+  Décor : l'arc des panneaux vu de près, chacun numéroté, la règle en capitales courtes
+  Personnages : aucun
+  Actions et expressions : —
+  Mouvement de caméra : travelling latéral de gauche à droite, face aux panneaux
+  Éclairage : panneaux jaunes dans la nuit bleue, flash au surgissement du dernier
+  Effets visuels : brume
+  Sous-titres affichés : DIX · RÈGLES · QUE · PERSONNE · N'AVAIT · LE · DROIT · DE · DÉSOBÉIR
+  Effets sonores et musique : claquements en cascade
+
+
+--- PLAN s01p4 · 00:12.50 → 00:15.83 (3.3 s) ---
+
+  Texte prononcé : Les habitants disaient qu'elles avaient été créées pour protéger tout le monde.
+  Décor : les dix panneaux alignés au fond de la place, lampadaires de chaque côté, la ville tout autour
+  Personnages : le narrateur, de dos, qui marche vers les panneaux
+  Actions et expressions : marche lente, tête levée
+  Mouvement de caméra : plan large, léger travelling avant en montant
+  Éclairage : nuit bleue, panneaux chauds
+  Effets visuels : brume basse
+  Sous-titres affichés : LES · HABITANTS · DISAIENT · QU'ELLES · AVAIENT · ÉTÉ · CRÉÉES · POUR · PROTÉGER · TOUT · LE · MONDE
+  Effets sonores et musique : pas sur les pavés, vent
+
+
+--- PLAN s01p5 · 00:15.83 → 00:18.58 (2.7 s) ---
+
+  Texte prononcé : Pourtant, chaque fois que quelqu'un en enfreignait une,
+  Décor : un lampadaire de la place qui vacille, la tour de l'horloge éclairée au fond
+  Personnages : aucun
+  Actions et expressions : la lumière faiblit par à-coups
+  Mouvement de caméra : contre-plongée lente, travelling latéral
+  Éclairage : halo qui clignote, mât noir sur la nuit bleue
+  Effets visuels : poussière dans le faisceau
+  Sous-titres affichés : POURTANT · CHAQUE · FOIS · QUE · QUELQU'UN · EN · ENFREIGNAIT · UNE
+  Effets sonores et musique : grésillement électrique
+
+
+--- PLAN s01p6 · 00:18.58 → 00:20.54 (2.0 s) ---
+
+  Texte prononcé : quelque chose de terrible arrivait.
+  Décor : la place entière et les rues, tous les lampadaires s'éteignent en vague, il ne reste que les fenêtres et les panneaux
+  Personnages : le narrateur, minuscule, devant les panneaux
+  Actions et expressions : il se fige
+  Mouvement de caméra : grue descendante vers la place, plan large
+  Éclairage : chute de la lumière, bleu profond
+  Effets visuels : vignette forte, flash faible
+  Sous-titres affichés : QUELQUE · CHOSE · DE · TERRIBLE · ARRIVAIT
+  Effets sonores et musique : ronflement de panne, silence qui tombe
+
+
+--- PLAN s01p7 · 00:20.54 → 00:22.70 (2.2 s) ---
+
+  Texte prononcé : J'ai commencé à les noter dans un vieux carnet.
+  Décor : devant les panneaux, la place qui se rallume, les panneaux rougeoyants derrière
+  Personnages : le narrateur, carnet rouge dans la main gauche, qui écrit
+  Actions et expressions : plume rapide, regard résolu
+  Mouvement de caméra : trois-quarts côté, orbite lente, léger travelling avant
+  Éclairage : bleu nuit, lampadaires qui renaissent en vague, reflets rouges des panneaux
+  Effets visuels : poussière
+  Sous-titres affichés : J'AI · COMMENCÉ · À · LES · NOTER · DANS · UN · VIEUX · CARNET
+  Effets sonores et musique : grattement de la plume, lumières qui se rallument
+
+
+--- PLAN s01p8 · 00:22.70 → 00:25.10 (2.4 s) ---
+
+  Texte prononcé : Je pensais découvrir les secrets de cette ville.
+  Décor : les panneaux flous et rougeoyants derrière lui, la nuit bleue
+  Personnages : le narrateur qui se retourne lentement vers nous, carnet contre la poitrine
+  Actions et expressions : curiosité, premier doute
+  Mouvement de caméra : le narrateur nous tourne le dos, il pivote vers l'objectif, la caméra avance sur son visage
+  Éclairage : bleu nuit, halo des lampadaires dans son dos
+  Effets visuels : léger flou de profondeur
+  Sous-titres affichés : JE · PENSAIS · DÉCOUVRIR · LES · SECRETS · DE · CETTE · VILLE
+  Effets sonores et musique : souffle, vent
+
+
+--- PLAN s01p9 · 00:25.10 → 00:27.34 (2.2 s) ---
+
+  Texte prononcé : Je ne savais pas que j'allais surtout découvrir
+  Décor : fond de nuit bleue, halos des lampadaires en bokeh, les dix panneaux flous
+  Personnages : le narrateur de face, regard qui s'inquiète
+  Actions et expressions : curiosité qui tourne à l'inquiétude
+  Mouvement de caméra : gros plan visage, travelling avant très lent
+  Éclairage : lumière froide sur le visage, contre-jour chaud
+  Effets visuels : vignette
+  Sous-titres affichés : JE · NE · SAVAIS · PAS · QUE · J'ALLAIS · SURTOUT · DÉCOUVRIR
+  Effets sonores et musique : respiration, nappe grave
+
+
+--- PLAN s01p10 · 00:27.34 → 00:29.26 (1.9 s) ---
+
+  Texte prononcé : pourquoi ma mère avait passé toute sa vie
+  Décor : fond noir bleuté, un halo lointain
+  Personnages : le narrateur, très gros plan sur les yeux et le haut du visage
+  Actions et expressions : tristesse contenue
+  Mouvement de caméra : très gros plan, avance imperceptible
+  Éclairage : froide, contre-jour
+  Effets visuels : vignette serrée
+  Sous-titres affichés : POURQUOI · MA · MÈRE · AVAIT · PASSÉ · TOUTE · SA · VIE
+  Effets sonores et musique : souffle, battement sourd
+
+
+--- PLAN s01p11 · 00:29.26 → 00:31.21 (2.0 s) ---
+
+  Texte prononcé : à me mentir.
+  Décor : une table sombre, le carnet rouge ouvert, deux pages qui se remplissent de lignes manuscrites, une plume qui trace, bokeh doré
+  Personnages : aucun (une plume)
+  Actions et expressions : l'écriture avance, ligne après ligne
+  Mouvement de caméra : plongée sur le carnet, avance lente
+  Éclairage : lampe chaude au-dessus, bords sombres
+  Effets visuels : coupe brutale, vignette
+  Sous-titres affichés : À · ME · MENTIR
+  Effets sonores et musique : grattement frénétique de la plume
+
+
+==============================================================================
+SCÈNE 2 — RÈGLE N°1 : NE JAMAIS FERMER UNE PORTE À CLÉ  (00:31.27 → 01:17.25)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La première règle était inscrite sur toutes les portes : ne jamais fermer sa maison à clé. Les habitants laissaient même leurs fenêtres ouvertes pendant la nuit. Mon voisin m'a expliqué qu'autrefois, une famille avait verrouillé sa porte pendant une tempête. Le lendemain matin, toute la maison avait disparu. Pas détruite. Disparue, comme si elle n'avait jamais existé. Un soir, j'ai vu une petite fille essayer de rentrer chez elle. Sa porte était verrouillée. Sa mère avait oublié la règle. Soudain, toutes les fenêtres de la maison se sont éteintes en même temps. Quand la porte s'est finalement ouverte, la petite fille était seule. Sur le mur, une phrase était apparue : « Quelqu'un doit toujours pouvoir rentrer. » J'ai photographié l'inscription. Au dos de mon téléphone, j'ai retrouvé une vieille photo de moi devant cette même maison.
+
+
+--- PLAN s02p1 · 00:31.21 → 00:33.72 (2.5 s) ---
+
+  Texte prononcé : La première règle était inscrite sur toutes les portes :
+  Décor : une rue de petites maisons cubiques de toutes les couleurs, fenêtres dorées, lampadaires, un terrain vide entre deux maisons
+  Personnages : le narrateur qui marche le long des maisons
+  Actions et expressions : marche tranquille, regard curieux
+  Mouvement de caméra : travelling latéral qui accompagne le narrateur, léger mouvement montant
+  Éclairage : bleu du soir, halos dorés des lampadaires, ciel orangé à l'horizon
+  Effets visuels : poussière lumineuse, vignette
+  Sous-titres affichés : LA · PREMIÈRE · RÈGLE · ÉTAIT · INSCRITE · SUR · TOUTES · LES · PORTES
+  Effets sonores et musique : vent doux, grillons, pas
+
+
+--- PLAN s02p2 · 00:33.72 → 00:36.50 (2.8 s) ---
+
+  Texte prononcé : ne jamais fermer sa maison à clé.
+  Décor : la porte rouge de la maison, une plaque « ne jamais fermer sa maison à clé » (clé barrée de rouge), la serrure en laiton
+  Personnages : aucun
+  Actions et expressions : —
+  Mouvement de caméra : travelling avant de la plaque vers la serrure
+  Éclairage : lampe de porche chaude, bleu du soir
+  Effets visuels : vignette
+  Sous-titres affichés : NE · JAMAIS · FERMER · SA · MAISON · À · CLÉ
+  Effets sonores et musique : pas au loin, vent
+
+
+--- PLAN s02p3 · 00:36.50 → 00:39.74 (3.2 s) ---
+
+  Texte prononcé : Les habitants laissaient même leurs fenêtres ouvertes pendant la nuit.
+  Décor : la rue de nuit, maisons colorées aux fenêtres éclairées et aux volets ouverts, rideaux, lampadaires
+  Personnages : le narrateur qui traverse le plan en marchant
+  Actions et expressions : il regarde les fenêtres ouvertes
+  Mouvement de caméra : grue lente qui monte et avance le long de la rue
+  Éclairage : dorée aux fenêtres, bleu profond dans la rue
+  Effets visuels : brume basse
+  Sous-titres affichés : LES · HABITANTS · LAISSAIENT · MÊME · LEURS · FENÊTRES · OUVERTES · PENDANT · LA · NUIT
+  Effets sonores et musique : grillons, léger vent
+
+
+--- PLAN s02p4 · 00:39.74 → 00:40.74 (1.0 s) ---
+
+  Texte prononcé : Mon voisin m'a expliqué
+  Décor : le porche du voisin, banc, fauteuil, lampe de porche, la rue derrière
+  Personnages : le vieux voisin (cardigan, feutre, canne) face au narrateur de dos, carnet à la main
+  Actions et expressions : le voisin raconte, grave
+  Mouvement de caméra : par-dessus l'épaule du narrateur, avance lente
+  Éclairage : lampe de porche chaude
+  Effets visuels : brume
+  Sous-titres affichés : MON · VOISIN · M'A · EXPLIQUÉ
+  Effets sonores et musique : voix étouffée, vent
+
+
+--- PLAN s02p5 · 00:40.74 → 00:43.34 (2.6 s) ---
+
+  Texte prononcé : qu'autrefois, une famille avait verrouillé sa porte
+  Décor : une maison bleue sur le terrain vide, fenêtres sombres, porte fermée, pluie, ciel d'orage
+  Personnages : aucun
+  Actions et expressions : la maison est fermée à clé
+  Mouvement de caméra : travelling avant vers la porte, légère contre-plongée
+  Éclairage : gris-bleu de tempête, une seule fenêtre dorée
+  Effets visuels : pluie, vignette
+  Sous-titres affichés : QU'AUTREFOIS · UNE · FAMILLE · AVAIT · VERROUILLÉ · SA · PORTE
+  Effets sonores et musique : pluie, vent, grondement
+
+
+--- PLAN s02p6 · 00:43.34 → 00:44.50 (1.2 s) ---
+
+  Texte prononcé : pendant une tempête.
+  Décor : la façade de la maison pendant l'orage, pluie en rideau, lampadaire qui vacille
+  Personnages : aucun
+  Actions et expressions : l'éclair illumine la maison
+  Mouvement de caméra : contre-plongée basse, léger tremblement
+  Éclairage : éclairs blancs, ombres dures
+  Effets visuels : pluie, flash
+  Sous-titres affichés : PENDANT · UNE · TEMPÊTE
+  Effets sonores et musique : tonnerre
+
+
+--- PLAN s02p7 · 00:44.50 → 00:47.30 (2.8 s) ---
+
+  Texte prononcé : Le lendemain matin, toute la maison avait disparu.
+  Décor : le terrain vide entre deux maisons, lumière grise et dorée du matin, la maison bleue qui se dissout en poussière d'or
+  Personnages : aucun
+  Actions et expressions : la maison s'efface
+  Mouvement de caméra : plan large, recul lent
+  Éclairage : matin gris-or, brume
+  Effets visuels : poussière dorée qui monte
+  Sous-titres affichés : LE · LENDEMAIN · MATIN · TOUTE · LA · MAISON · AVAIT · DISPARU
+  Effets sonores et musique : vent, silence
+
+
+--- PLAN s02p8 · 00:47.30 → 00:51.37 (4.1 s) ---
+
+  Texte prononcé : Pas détruite. Disparue, comme si elle n'avait jamais existé.
+  Décor : l'herbe haute du terrain vide, les flancs nus des deux maisons voisines, le trottoir qui continue
+  Personnages : aucun
+  Actions et expressions : vide
+  Mouvement de caméra : grue qui s'élève au-dessus du terrain
+  Éclairage : matin gris-or
+  Effets visuels : poussière dorée, brume
+  Sous-titres affichés : PAS · DÉTRUITE · DISPARUE · COMME · SI · ELLE · N'AVAIT · JAMAIS · EXISTÉ
+  Effets sonores et musique : vent dans l'herbe
+
+
+--- PLAN s02p9 · 00:51.37 → 00:54.77 (3.4 s) ---
+
+  Texte prononcé : Un soir, j'ai vu une petite fille essayer de rentrer chez elle.
+  Décor : la maison à la porte rouge de nuit, fenêtres dorées, lampadaires
+  Personnages : une petite fille en ciré jaune qui court vers la porte et tire sur la poignée
+  Actions et expressions : elle secoue la poignée, inquiète
+  Mouvement de caméra : depuis le trottoir d'en face, avance lente
+  Éclairage : bleu du soir, fenêtres chaudes
+  Effets visuels : brume
+  Sous-titres affichés : UN · SOIR · J'AI · VU · UNE · PETITE · FILLE · ESSAYER · DE · RENTRER · CHEZ · ELLE
+  Effets sonores et musique : course, poignée qui cliquette
+
+
+--- PLAN s02p10 · 00:54.77 → 00:56.17 (1.4 s) ---
+
+  Texte prononcé : Sa porte était verrouillée.
+  Décor : la porte rouge de près, serrure en laiton, poignée qui bouge
+  Personnages : la petite fille, la main sur la poignée, le visage levé
+  Actions et expressions : elle tire, la poignée résiste
+  Mouvement de caméra : gros plan de biais sur la serrure
+  Éclairage : lampe de porche, ombres chaudes
+  Effets visuels : vignette
+  Sous-titres affichés : SA · PORTE · ÉTAIT · VERROUILLÉE
+  Effets sonores et musique : poignée, clic de serrure
+
+
+--- PLAN s02p11 · 00:56.17 → 00:58.37 (2.2 s) ---
+
+  Texte prononcé : Sa mère avait oublié la règle.
+  Décor : le salon de la maison, lampe allumée, canapé, escalier, la porte vue de l'intérieur avec la clé tournée dans la serrure
+  Personnages : la mère de la petite fille, la main près de la clé, le visage inquiet
+  Actions et expressions : elle a verrouillé, elle hésite
+  Mouvement de caméra : plan d'intérieur, travelling avant lent
+  Éclairage : lampes chaudes, la rue bleue visible par les fenêtres
+  Effets visuels : brume légère
+  Sous-titres affichés : SA · MÈRE · AVAIT · OUBLIÉ · LA · RÈGLE
+  Effets sonores et musique : poignée de l'autre côté, silence
+
+
+--- PLAN s02p12 · 00:58.37 → 01:02.05 (3.7 s) ---
+
+  Texte prononcé : Soudain, toutes les fenêtres de la maison se sont éteintes en même temps.
+  Décor : la façade de la maison rouge dont toutes les fenêtres s'éteignent d'un coup, les autres maisons restent allumées
+  Personnages : le narrateur au loin
+  Actions et expressions : sursaut
+  Mouvement de caméra : travelling avant sur la façade
+  Éclairage : fenêtres dorées puis noires
+  Effets visuels : vignette qui se resserre
+  Sous-titres affichés : SOUDAIN · TOUTES · LES · FENÊTRES · DE · LA · MAISON · SE · SONT · ÉTEINTES · EN · MÊME · TEMPS
+  Effets sonores et musique : claquement sourd, chute de ronflement
+
+
+--- PLAN s02p13 · 01:02.05 → 01:05.53 (3.5 s) ---
+
+  Texte prononcé : Quand la porte s'est finalement ouverte, la petite fille était seule.
+  Décor : la porte rouge qui s'ouvre sur le salon éteint, silhouette de la petite fille au fond
+  Personnages : la petite fille, seule, immobile dans le noir
+  Actions et expressions : la clé a tourné, personne derrière
+  Mouvement de caméra : travelling avant lent vers l'ouverture de la porte
+  Éclairage : façade éteinte, lueur lointaine
+  Effets visuels : vignette
+  Sous-titres affichés : QUAND · LA · PORTE · S'EST · FINALEMENT · OUVERTE · LA · PETITE · FILLE · ÉTAIT · SEULE
+  Effets sonores et musique : clé, grincement de porte
+
+
+--- PLAN s02p14 · 01:05.53 → 01:09.77 (4.2 s) ---
+
+  Texte prononcé : Sur le mur, une phrase était apparue : « Quelqu'un doit toujours pouvoir rentrer.
+  Décor : le salon éteint, le grand mur du fond sur lequel apparaissent, mot à mot, des lettres dorées lumineuses « QUELQU'UN DOIT TOUJOURS POUVOIR RENTRER. »
+  Personnages : la petite fille, de dos, au premier plan
+  Actions et expressions : elle lit
+  Mouvement de caméra : travelling avant très lent dans le salon
+  Éclairage : seules les lettres éclairent la pièce, halo doré
+  Effets visuels : lueur dorée, vignette
+  Sous-titres affichés : SUR · LE · MUR · UNE · PHRASE · ÉTAIT · APPARUE · QUELQU'UN · DOIT · TOUJOURS · POUVOIR · RENTRER
+  Effets sonores et musique : nappe grave, scintillement
+
+
+--- PLAN s02p15 · 01:09.77 → 01:11.36 (1.6 s) ---
+
+  Texte prononcé : » J'ai photographié l'inscription.
+  Décor : l'entrée de la maison, l'inscription dorée qui brille au fond
+  Personnages : le narrateur au seuil, de dos, le téléphone levé, la petite fille dans l'ombre
+  Actions et expressions : il photographie
+  Mouvement de caméra : par-dessus l'épaule, avance lente
+  Éclairage : lueur dorée du fond, rue bleue
+  Effets visuels : flash du téléphone
+  Sous-titres affichés : J'AI · PHOTOGRAPHIÉ · L'INSCRIPTION
+  Effets sonores et musique : déclencheur
+
+
+--- PLAN s02p16 · 01:11.36 → 01:12.94 (1.6 s) ---
+
+  Texte prononcé : Au dos de mon téléphone,
+  Décor : l'écran d'un téléphone tenu par une main, fond sombre à bokeh doré
+  Personnages : une main
+  Actions et expressions : le pouce fait défiler les photos
+  Mouvement de caméra : plan fixe en légère avance sur l'écran
+  Éclairage : écran blanc, bokeh chaud
+  Effets visuels : vignette
+  Sous-titres affichés : AU · DOS · DE · MON · TÉLÉPHONE
+  Effets sonores et musique : défilement discret
+
+
+--- PLAN s02p17 · 01:12.94 → 01:17.19 (4.3 s) ---
+
+  Texte prononcé : j'ai retrouvé une vieille photo de moi devant cette même maison.
+  Décor : l'écran du téléphone sur lequel une vieille photo jaunie s'agrandit : un petit garçon (le narrateur enfant) devant la maison à la porte rouge
+  Personnages : l'enfant de la photo
+  Actions et expressions : la photo se déploie
+  Mouvement de caméra : travelling avant jusqu'à la photo plein cadre
+  Éclairage : écran chaud, bokeh
+  Effets visuels : vignette
+  Sous-titres affichés : J'AI · RETROUVÉ · UNE · VIEILLE · PHOTO · DE · MOI · DEVANT · CETTE · MÊME · MAISON
+  Effets sonores et musique : cloche au loin
+
+
+==============================================================================
+SCÈNE 3 — RÈGLE N°2 : NE JAMAIS RÉPONDRE À SON PROPRE NOM APRÈS 21 HEURES  (01:17.25 → 02:03.07)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La deuxième règle interdisait de répondre à son propre nom après vingt et une heures. J'ai d'abord trouvé ça ridicule. Mais à neuf heures précises, les habitants fermaient leurs volets et ne prononçaient plus un mot. Un commerçant m'a raconté l'histoire de son frère. Une nuit, il avait entendu quelqu'un l'appeler depuis la rue. C'était exactement sa voix. Il avait répondu. Le lendemain, sa famille se souvenait parfaitement de son existence, mais personne ne pouvait plus prononcer son prénom. Cette nuit-là, j'ai entendu quelqu'un murmurer mon nom derrière moi. Je me suis retourné. Il n'y avait personne. Puis une voix a répété mon prénom, cette fois avec la voix de ma mère. Je n'avais pas entendu cette voix depuis des années. Et je me suis rendu compte d'une chose : elle ne m'appelait jamais par mon prénom. Elle disait toujours « mon petit ».
+
+
+--- PLAN s03p1 · 01:17.19 → 01:21.63 (4.4 s) ---
+
+  Texte prononcé : La deuxième règle interdisait de répondre à son propre nom après vingt et une heures.
+  Décor : le panneau n°2 « NE JAMAIS RÉPONDRE À SON NOM APRÈS 21 H », la place baignée de brume chaude, lampadaires orangés
+  Personnages : le narrateur, petit, qui traverse la place au fond
+  Actions et expressions : il marche vers la boutique
+  Mouvement de caméra : travelling avant sur le panneau puis léger recul
+  Éclairage : brume chaude, halos orange, ciel violet
+  Effets visuels : brume, vignette
+  Sous-titres affichés : LA · DEUXIÈME · RÈGLE · INTERDISAIT · DE · RÉPONDRE · À · SON · PROPRE · NOM · APRÈS · VINGT · ET · UNE · HEURES
+  Effets sonores et musique : ambiance de soirée, lointain carillon
+
+
+--- PLAN s03p2 · 01:21.63 → 01:23.71 (2.1 s) ---
+
+  Texte prononcé : J'ai d'abord trouvé ça ridicule.
+  Décor : la place à 21 h, brume chaude, lampadaires orange, la tour de l'horloge et la boutique au fond
+  Personnages : le narrateur qui marche
+  Actions et expressions : sourire sceptique
+  Mouvement de caméra : travelling d'accompagnement trois-quarts arrière
+  Éclairage : orange chaud, contre-jour
+  Effets visuels : brume
+  Sous-titres affichés : J'AI · D'ABORD · TROUVÉ · ÇA · RIDICULE
+  Effets sonores et musique : pas, ville du soir
+
+
+--- PLAN s03p3 · 01:23.71 → 01:25.19 (1.5 s) ---
+
+  Texte prononcé : Mais à neuf heures précises,
+  Décor : la haute tour de l'horloge, son grand cadran lumineux qui marque 21 h, les premiers coups
+  Personnages : aucun
+  Actions et expressions : l'aiguille atteint le 12
+  Mouvement de caméra : travelling avant en montant vers le cadran
+  Éclairage : cadran doré dans le ciel violet, ondes de lumière
+  Effets visuels : onde de choc à chaque coup
+  Sous-titres affichés : MAIS · À · NEUF · HEURES · PRÉCISES
+  Effets sonores et musique : coups de l'horloge
+
+
+--- PLAN s03p4 · 01:25.19 → 01:28.47 (3.3 s) ---
+
+  Texte prononcé : les habitants fermaient leurs volets et ne prononçaient plus un mot.
+  Décor : les façades cubiques de la place, des fenêtres dorées qui se ferment une à une derrière leurs volets, une ruelle sombre qui s'ouvre entre deux immeubles
+  Personnages : aucun
+  Actions et expressions : les volets claquent
+  Mouvement de caméra : travelling latéral de gauche à droite, le long de la place
+  Éclairage : brume chaude, fenêtres qui s'éteignent par vagues
+  Effets visuels : brume
+  Sous-titres affichés : LES · HABITANTS · FERMAIENT · LEURS · VOLETS · ET · NE · PRONONÇAIENT · PLUS · UN · MOT
+  Effets sonores et musique : volets qui claquent en cascade
+
+
+--- PLAN s03p5 · 01:28.47 → 01:30.99 (2.5 s) ---
+
+  Texte prononcé : Un commerçant m'a raconté l'histoire de son frère.
+  Décor : devant la boutique au rideau de fer à demi baissé, l'auvent rayé, l'enseigne éclairée
+  Personnages : le commerçant (tablier, mains qui parlent) face au narrateur de dos, carnet à la main
+  Actions et expressions : le commerçant raconte, grave
+  Mouvement de caméra : par-dessus l'épaule, avance lente
+  Éclairage : lanterne de la boutique, brume orange
+  Effets visuels : brume
+  Sous-titres affichés : UN · COMMERÇANT · M'A · RACONTÉ · L'HISTOIRE · DE · SON · FRÈRE
+  Effets sonores et musique : voix étouffée, grincement de rideau
+
+
+--- PLAN s03p6 · 01:30.99 → 01:34.03 (3.0 s) ---
+
+  Texte prononcé : Une nuit, il avait entendu quelqu'un l'appeler depuis la rue.
+  Décor : une ruelle étroite entre deux immeubles, brume orange, lampadaires lointains, un seul halo
+  Personnages : une silhouette noire aux yeux blancs, immobile au fond de la ruelle
+  Actions et expressions : elle apparaît dans la brume
+  Mouvement de caméra : travelling avant très lent dans l'axe de la ruelle
+  Éclairage : contre-jour orange, silhouette sombre
+  Effets visuels : brume épaisse, vignette
+  Sous-titres affichés : UNE · NUIT · IL · AVAIT · ENTENDU · QUELQU'UN · L'APPELER · DEPUIS · LA · RUE
+  Effets sonores et musique : voix lointaine, souffle
+
+
+--- PLAN s03p7 · 01:34.03 → 01:37.11 (3.1 s) ---
+
+  Texte prononcé : C'était exactement sa voix. Il avait répondu.
+  Décor : la boutique floue derrière, lueur orange
+  Personnages : le commerçant en gros plan, regard qui s'effraie
+  Actions et expressions : tristesse puis effroi
+  Mouvement de caméra : travelling avant lent sur son visage
+  Éclairage : lanterne chaude, brume
+  Effets visuels : vignette
+  Sous-titres affichés : C'ÉTAIT · EXACTEMENT · SA · VOIX · IL · AVAIT · RÉPONDU
+  Effets sonores et musique : silence pesant, voix lointaine
+
+
+--- PLAN s03p8 · 01:37.11 → 01:43.63 (6.5 s) ---
+
+  Texte prononcé : Le lendemain, sa famille se souvenait parfaitement de son existence, mais personne ne pouvait plus prononcer son prénom.
+  Décor : la boutique et l'auvent rayé qui tournent doucement derrière lui, brume orange
+  Personnages : le narrateur qui écoute en prenant des notes, le commerçant au bord du cadre
+  Actions et expressions : attention, surprise
+  Mouvement de caméra : rotation lente autour du narrateur, de plus en plus près
+  Éclairage : lanterne, brume
+  Effets visuels : brume
+  Sous-titres affichés : LE · LENDEMAIN · SA · FAMILLE · SE · SOUVENAIT · PARFAITEMENT · DE · SON · EXISTENCE · MAIS · PERSONNE · NE · POUVAIT · PLUS · PRONONCER · SON · PRÉNOM
+  Effets sonores et musique : voix du commerçant, grattement de plume
+
+
+--- PLAN s03p9 · 01:43.63 → 01:47.15 (3.5 s) ---
+
+  Texte prononcé : Cette nuit-là, j'ai entendu quelqu'un murmurer mon nom derrière moi.
+  Décor : la place de nuit, les rideaux de fer baissés, la ruelle sombre derrière lui, brume chaude
+  Personnages : le narrateur de face, la silhouette noire immobile derrière lui
+  Actions et expressions : il frissonne, il ne sait pas encore
+  Mouvement de caméra : travelling avant lent en léger arc
+  Éclairage : lampadaires orange, ruelle noire
+  Effets visuels : brume, vignette
+  Sous-titres affichés : CETTE · NUIT-LÀ · J'AI · ENTENDU · QUELQU'UN · MURMURER · MON · NOM · DERRIÈRE · MOI
+  Effets sonores et musique : murmure de son prénom, vent
+
+
+--- PLAN s03p10 · 01:47.15 → 01:49.51 (2.4 s) ---
+
+  Texte prononcé : Je me suis retourné. Il n'y avait personne.
+  Décor : la ruelle noire face à lui, brume, un halo au loin
+  Personnages : le narrateur qui se retourne ; la silhouette disparaît
+  Actions et expressions : sursaut, puis vide
+  Mouvement de caméra : derrière son épaule, avance lente dans l'axe de la ruelle
+  Éclairage : orange sourd, noir profond
+  Effets visuels : brume épaisse
+  Sous-titres affichés : JE · ME · SUIS · RETOURNÉ · IL · N'Y · AVAIT · PERSONNE
+  Effets sonores et musique : souffle coupé, silence
+
+
+--- PLAN s03p11 · 01:49.51 → 01:53.87 (4.4 s) ---
+
+  Texte prononcé : Puis une voix a répété mon prénom, cette fois avec la voix de ma mère.
+  Décor : fond de brume orange, lampadaires lointains en bokeh
+  Personnages : le narrateur de face, bouleversé
+  Actions et expressions : l'attente, puis les larmes
+  Mouvement de caméra : gros plan, avance lente
+  Éclairage : orange chaud dans le dos
+  Effets visuels : vignette
+  Sous-titres affichés : PUIS · UNE · VOIX · A · RÉPÉTÉ · MON · PRÉNOM · CETTE · FOIS · AVEC · LA · VOIX · DE · MA · MÈRE
+  Effets sonores et musique : la voix de sa mère, lointaine
+
+
+--- PLAN s03p12 · 01:53.87 → 01:56.27 (2.4 s) ---
+
+  Texte prononcé : Je n'avais pas entendu cette voix depuis des années.
+  Décor : la grande place vide à 21 h, façades closes, brume chaude, la tour de l'horloge
+  Personnages : le narrateur, seul au bord de la ruelle
+  Actions et expressions : immobile, les bras serrés
+  Mouvement de caméra : grue qui s'élève lentement en tournant
+  Éclairage : brume orange, ciel violet
+  Effets visuels : brume
+  Sous-titres affichés : JE · N'AVAIS · PAS · ENTENDU · CETTE · VOIX · DEPUIS · DES · ANNÉES
+  Effets sonores et musique : coups de l'horloge, vent
+
+
+--- PLAN s03p13 · 01:56.27 → 01:59.89 (3.6 s) ---
+
+  Texte prononcé : Et je me suis rendu compte d'une chose : elle ne m'appelait jamais par mon prénom.
+  Décor : fond de brume orange
+  Personnages : le narrateur en très gros plan, la bouche qui tremble, les yeux humides
+  Actions et expressions : il comprend
+  Mouvement de caméra : gros plan sur la bouche, recul lent qui découvre le visage
+  Éclairage : chaude, contre-jour
+  Effets visuels : vignette serrée
+  Sous-titres affichés : ET · JE · ME · SUIS · RENDU · COMPTE · D'UNE · CHOSE · ELLE · NE · M'APPELAIT · JAMAIS · PAR · MON · PRÉNOM
+  Effets sonores et musique : souffle
+
+
+--- PLAN s03p14 · 01:59.89 → 02:03.01 (3.1 s) ---
+
+  Texte prononcé : Elle disait toujours « mon petit ».
+  Décor : la place de nuit, l'horloge qui continue de sonner, ondes de lumière sur les pavés
+  Personnages : le narrateur qui s'enfuit vers le centre de la place
+  Actions et expressions : course, peur
+  Mouvement de caméra : derrière lui, travelling d'accompagnement qui s'élève et révèle la tour
+  Éclairage : brume orange, cadran doré
+  Effets visuels : onde de choc à chaque coup
+  Sous-titres affichés : ELLE · DISAIT · TOUJOURS · MON · PETIT
+  Effets sonores et musique : coups de l'horloge, pas précipités
+
+
+==============================================================================
+SCÈNE 4 — RÈGLE N°3 : NE JAMAIS JETER UN VERRE CASSÉ  (02:03.07 → 02:46.01)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La troisième règle disait qu'il était interdit de jeter un verre cassé. Chaque morceau devait être conservé, même le plus petit. Dans un atelier, une vieille femme réparait des centaines de verres fissurés. Elle m'a expliqué qu'un garçon avait un jour jeté le verre préféré de son père. Le lendemain, son père ne reconnaissait plus son visage. Puis il avait oublié sa voix, ses habitudes et finalement son existence. La vieille femme disait que les objets brisés retenaient les souvenirs que les gens ne pouvaient plus porter. Je l'ai prise pour une folle. Jusqu'à ce qu'elle me tende un petit morceau de verre. À l'intérieur, je distinguais une cuisine, une table et une femme qui me tenait dans ses bras. C'était ma mère. Je reconnaissais même le pull qu'elle portait sur la photo de mon enfance.
+
+
+--- PLAN s04p1 · 02:03.01 → 02:05.49 (2.5 s) ---
+
+  Texte prononcé : La troisième règle disait qu'il était interdit de
+  Décor : petite place commerçante au crépuscule, façade teal de l'atelier de verre (vitrines ambrées), fontaine, étal à auvent turquoise, lampadaires, guirlande de fanions
+  Personnages : narrateur devant l'atelier, passants et marchand d'agrumes
+  Actions et expressions : le narrateur lit un panneau de règle, carnet rouge à la main
+  Mouvement de caméra : grue descendante, large puis plus serrée
+  Éclairage : ambre des lampadaires contre turquoise du soir
+  Effets visuels : fondu d'entrée
+  Sous-titres affichés : LA · TROISIÈME · RÈGLE · DISAIT · QU'IL · ÉTAIT · INTERDIT · DE
+  Effets sonores et musique : ambiance de place, fontaine, murmures
+
+
+--- PLAN s04p2 · 02:05.49 → 02:08.17 (2.7 s) ---
+
+  Texte prononcé : jeter un verre cassé. Chaque morceau devait être
+  Décor : pavés bleus devant l'atelier, petite table de café
+  Personnages : aucun (le verre est le sujet)
+  Actions et expressions : un verre glisse de la table et éclate au ralenti, éclats cubiques qui retombent lentement
+  Mouvement de caméra : macro au ras du sol, orbite lente autour de l'impact
+  Éclairage : halo ambre d'un lampadaire, éclats turquoise scintillants
+  Effets visuels : éclair d'impact, poussière de verre
+  Sous-titres affichés : JETER · UN · VERRE · CASSÉ · CHAQUE · MORCEAU · DEVAIT · ÊTRE
+  Effets sonores et musique : verre qui se brise puis tintements
+
+
+--- PLAN s04p3 · 02:08.17 → 02:10.37 (2.2 s) ---
+
+  Texte prononcé : conservé, même le plus petit.
+  Décor : vitrine et gradins de verres fissurés, auvent turquoise rayé, enseigne VERRES · RÉPARATIONS
+  Personnages : narrateur qui longe la vitrine
+  Actions et expressions : chaque morceau est gardé, chaque verre étiqueté
+  Mouvement de caméra : travelling latéral le long de la vitrine
+  Éclairage : lueur ambre de l'intérieur sur les pavés
+  Effets visuels : reflets en biais dans les vitres
+  Sous-titres affichés : CONSERVÉ · MÊME · LE · PLUS · PETIT
+  Effets sonores et musique : cloche de porte lointaine
+
+
+--- PLAN s04p4 · 02:10.37 → 02:14.33 (4.0 s) ---
+
+  Texte prononcé : Dans un atelier, une vieille femme réparait des centaines de verres fissurés.
+  Décor : seuil, porte ouverte, grande salle de bois chaud aux étagères de verres du sol au plafond, lustre de tessons, établis, poêle
+  Personnages : narrateur qui entre, vieille réparatrice à l'établi
+  Actions et expressions : le narrateur franchit la porte, la réparatrice travaille au chalumeau
+  Mouvement de caméra : travelling avant continu du dehors vers le fond
+  Éclairage : passage du turquoise du soir à l'ambre de l'atelier
+  Effets visuels : poussière d'or, flamme du chalumeau
+  Sous-titres affichés : DANS · UN · ATELIER · UNE · VIEILLE · FEMME · RÉPARAIT · DES · CENTAINES · DE · VERRES · FISSURÉS
+  Effets sonores et musique : porte, grésillement du chalumeau, ambiance chaude
+
+
+--- PLAN s04p5 · 02:14.33 → 02:18.41 (4.1 s) ---
+
+  Texte prononcé : Elle m'a expliqué qu'un garçon avait un jour jeté le verre préféré de son père.
+  Décor : établi chargé de tessons, étagères turquoise, comptoir
+  Personnages : narrateur de dos, réparatrice qui raconte, le garçon du récit (souvenir translucide)
+  Actions et expressions : le garçon lève son verre préféré puis le jette ; il éclate au sol et il se prend la tête dans les mains
+  Mouvement de caméra : plan à l'épaule puis panoramique vers le garçon, descente sur les éclats
+  Éclairage : ambre, souvenir bleuté
+  Effets visuels : fantôme turquoise, éclats cubiques
+  Sous-titres affichés : ELLE · M'A · EXPLIQUÉ · QU'UN · GARÇON · AVAIT · UN · JOUR · JETÉ · LE · VERRE · PRÉFÉRÉ · DE · SON · PÈRE
+  Effets sonores et musique : verre qui se brise, silence
+
+
+--- PLAN s04p6 · 02:18.41 → 02:21.52 (3.1 s) ---
+
+  Texte prononcé : Le lendemain, son père ne reconnaissait plus son visage.
+  Décor : mur du fond, portrait de famille (le père et son fils) sur la console aux bougies, étagères de verres de part et d'autre
+  Personnages : réparatrice à gauche en amorce
+  Actions et expressions : le visage du père, net au début, s'efface
+  Mouvement de caméra : travelling avant lent vers le portrait
+  Éclairage : bougies ambre, halo chaud
+  Effets visuels : le visage se vide
+  Sous-titres affichés : LE · LENDEMAIN · SON · PÈRE · NE · RECONNAISSAIT · PLUS · SON · VISAGE
+  Effets sonores et musique : souffle, bourdon grave
+
+
+--- PLAN s04p7 · 02:21.52 → 02:26.41 (4.9 s) ---
+
+  Texte prononcé : Puis il avait oublié sa voix, ses habitudes et finalement son existence.
+  Décor : portrait au fond de l'atelier, console aux bougies
+  Personnages : réparatrice
+  Actions et expressions : la voix, les habitudes, l'existence du père s'effacent jusqu'au cadre presque vide
+  Mouvement de caméra : gros plan sur le portrait puis recul lent
+  Éclairage : bougies qui vacillent, teinte de plus en plus froide
+  Effets visuels : fondu du portrait en quatre temps
+  Sous-titres affichés : PUIS · IL · AVAIT · OUBLIÉ · SA · VOIX · SES · HABITUDES · ET · FINALEMENT · SON · EXISTENCE
+  Effets sonores et musique : tenue grave qui s'éteint
+
+
+--- PLAN s04p8 · 02:26.41 → 02:31.13 (4.7 s) ---
+
+  Texte prononcé : La vieille femme disait que les objets brisés retenaient les souvenirs que les gens ne pouvaient plus porter.
+  Décor : établi, loupe, chalumeau, étagères de verres fêlés
+  Personnages : réparatrice qui lève un verre à la lumière, narrateur
+  Actions et expressions : elle explique que les objets brisés retiennent les souvenirs ; des points turquoise montent des verres
+  Mouvement de caméra : orbite lente autour de la réparatrice
+  Éclairage : ambre sur son visage, turquoise des étagères
+  Effets visuels : souvenirs qui montent comme des lucioles
+  Sous-titres affichés : LA · VIEILLE · FEMME · DISAIT · QUE · LES · OBJETS · BRISÉS · RETENAIENT · LES · SOUVENIRS · QUE · LES · GENS · NE · POUVAIENT · PLUS · PORTER
+  Effets sonores et musique : tintements cristallins, nappe douce
+
+
+--- PLAN s04p9 · 02:31.13 → 02:33.49 (2.4 s) ---
+
+  Texte prononcé : Je l'ai prise pour une folle. Jusqu'à ce qu'elle me
+  Décor : établi vu de l'autre côté, étagères en fond flou
+  Personnages : narrateur
+  Actions et expressions : le narrateur doute, carnet à la main
+  Mouvement de caméra : plan moyen, poussée lente
+  Éclairage : ambre doux
+  Effets visuels : —
+  Sous-titres affichés : JE · L'AI · PRISE · POUR · UNE · FOLLE · JUSQU'À · CE · QU'ELLE · ME
+  Effets sonores et musique : respiration, crépitement du poêle
+
+
+--- PLAN s04p10 · 02:33.49 → 02:35.33 (1.8 s) ---
+
+  Texte prononcé : tende un petit morceau de verre. À
+  Décor : établi, lampe d'établi
+  Personnages : réparatrice (bras tendu), narrateur en amorce
+  Actions et expressions : elle lui tend un petit morceau de verre qui capte la lumière
+  Mouvement de caméra : plan subjectif à l'épaule du narrateur, poussée vers la main
+  Éclairage : éclat turquoise du morceau
+  Effets visuels : scintillement
+  Sous-titres affichés : TENDE · UN · PETIT · MORCEAU · DE · VERRE · À
+  Effets sonores et musique : tintement cristallin
+
+
+--- PLAN s04p11 · 02:35.33 → 02:40.49 (5.2 s) ---
+
+  Texte prononcé : l'intérieur, je distinguais une cuisine, une table et une femme qui me tenait dans ses bras.
+  Décor : le morceau de verre puis, à l'intérieur, une cuisine dorée (table à carreaux, fenêtre, rideaux verts, buffet, poêle)
+  Personnages : mère (cardigan vert) qui tient le narrateur bébé
+  Actions et expressions : le regard plonge dans l'éclat ; la cuisine apparaît, la table, puis la femme et l'enfant
+  Mouvement de caméra : macro sur l'éclat, flash turquoise, puis travelling dans la cuisine vers la mère
+  Éclairage : or chaud de la fenêtre, voile turquoise du verre
+  Effets visuels : fissures et arêtes de verre à l'écran
+  Sous-titres affichés : L'INTÉRIEUR · JE · DISTINGUAIS · UNE · CUISINE · UNE · TABLE · ET · UNE · FEMME · QUI · ME · TENAIT · DANS · SES · BRAS
+  Effets sonores et musique : onde cristalline, ambiance de cuisine lointaine
+
+
+--- PLAN s04p12 · 02:40.49 → 02:43.69 (3.2 s) ---
+
+  Texte prononcé : C'était ma mère. Je reconnaissais même le pull qu'elle portait sur
+  Décor : cuisine dorée, fenêtre en contre-jour
+  Personnages : la mère (cardigan vert forêt, tablier, tresse brune) qui serre le narrateur bébé
+  Actions et expressions : elle sourit à l'enfant ; le regard descend sur le cardigan
+  Mouvement de caméra : gros plan sur le visage puis glissé vers le pull vert
+  Éclairage : contre-jour doré, halo
+  Effets visuels : fissures de verre, voile turquoise
+  Sous-titres affichés : C'ÉTAIT · MA · MÈRE · JE · RECONNAISSAIS · MÊME · LE · PULL · QU'ELLE · PORTAIT · SUR
+  Effets sonores et musique : berceuse lointaine
+
+
+--- PLAN s04p13 · 02:43.69 → 02:45.95 (2.3 s) ---
+
+  Texte prononcé : la photo de mon enfance.
+  Décor : l'établi, le morceau de verre dans la main de la réparatrice
+  Personnages : réparatrice (bras tendu)
+  Actions et expressions : la cuisine se reflète dans l'éclat, qui s'éloigne ; l'image se dissout
+  Mouvement de caméra : recul lent depuis la main
+  Éclairage : turquoise du verre, reflet doré
+  Effets visuels : reflet de la cuisine dans l'éclat, fondu au noir vers l'ancienne école
+  Sous-titres affichés : LA · PHOTO · DE · MON · ENFANCE
+  Effets sonores et musique : cristal qui s'éteint
+
+
+==============================================================================
+SCÈNE 5 — RÈGLE N°4 : NE JAMAIS S'ASSEOIR À UNE TABLE AVEC UNE PLACE VIDE  (02:46.01 → 03:27.91)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La quatrième règle concernait les repas. Dans cette ville, personne n'avait le droit de s'asseoir à une table si une chaise restait vide. Les habitants disaient qu'une place vide attirait quelqu'un qui n'était pas invité. Dans la cantine, j'ai vu une famille de trois personnes installer quatre assiettes. Leur quatrième chaise était destinée à un enfant disparu depuis dix ans. Un jour, le père avait décidé de retirer son assiette. Pendant le dîner, quelqu'un s'était assis sur la chaise. Personne ne voyait son visage, mais l'assiette se remplissait toute seule. La famille n'avait plus jamais parlé de cette soirée. En quittant la cantine, j'ai remarqué que la serveuse avait préparé quatre assiettes pour moi. Elle m'a simplement dit : « Ta mère venait toujours ici avec une place supplémentaire. »
+
+
+--- PLAN s05p1 · 02:45.95 → 02:48.43 (2.5 s) ---
+
+  Texte prononcé : La quatrième règle concernait les repas.
+  Décor : cantine municipale vue depuis la grande porte, plan SYMÉTRIQUE : allée centrale carrelée, rangées de longues tables de bois et de chaises, pendeloques chaudes, hautes fenêtres sur la nuit, passe-plat éclairé et panneau de la règle au fond
+  Personnages : un cuisinier en blanc derrière le passe-plat, deux couples attablés au fond
+  Actions et expressions : la règle est énoncée, la salle attend
+  Mouvement de caméra : poussée lente dans l'axe
+  Éclairage : vert-bleu froid du carrelage et des fenêtres contre l'ambre des lampes
+  Effets visuels : poussière dans l'air, fondu d'entrée
+  Sous-titres affichés : LA · QUATRIÈME · RÈGLE · CONCERNAIT · LES · REPAS
+  Effets sonores et musique : brouhaha lointain étouffé, tintement de vaisselle
+
+
+--- PLAN s05p2 · 02:48.43 → 02:51.07 (2.6 s) ---
+
+  Texte prononcé : Dans cette ville, personne n'avait le droit de s'asseoir à une
+  Décor : allée centrale entre les longues tables, chaises alignées, pendeloques qui défilent
+  Personnages : aucun au premier plan, convives du fond
+  Actions et expressions : la règle : personne ne peut s'asseoir à une table si une chaise reste vide
+  Mouvement de caméra : travelling avant rapide à hauteur de chaise, entre les rangées
+  Éclairage : flaques ambrées sur le bois, carrelage froid
+  Effets visuels : défilement des lampes
+  Sous-titres affichés : DANS · CETTE · VILLE · PERSONNE · N'AVAIT · LE · DROIT · DE · S'ASSEOIR · À · UNE
+  Effets sonores et musique : pas étouffés, vaisselle
+
+
+--- PLAN s05p3 · 02:51.07 → 02:53.23 (2.2 s) ---
+
+  Texte prononcé : table si une chaise restait vide.
+  Décor : la table de gauche, une seule chaise tournée vers l'allée, plateau nu
+  Personnages : aucun
+  Actions et expressions : le regard se resserre sur la chaise vide
+  Mouvement de caméra : poussée / zoom vers le dossier de la chaise
+  Éclairage : lampe chaude au-dessus, ombre froide sous le siège
+  Effets visuels : —
+  Sous-titres affichés : TABLE · SI · UNE · CHAISE · RESTAIT · VIDE
+  Effets sonores et musique : silence qui s'installe
+
+
+--- PLAN s05p4 · 02:53.23 → 02:57.39 (4.2 s) ---
+
+  Texte prononcé : Les habitants disaient qu'une place vide attirait quelqu'un qui n'était pas invité.
+  Décor : la chaise vide dans la lumière d'une pendeloque, longues tables et fenêtres bleutées derrière
+  Personnages : le narrateur entre par la grande porte, au loin
+  Actions et expressions : les habitants disaient qu'une place vide attirait quelqu'un qui n'était pas invité ; la lumière vacille à peine
+  Mouvement de caméra : orbite basse et lente autour de la chaise
+  Éclairage : cône ambre sur la chaise, bleu-vert froid tout autour
+  Effets visuels : halo froid discret
+  Sous-titres affichés : LES · HABITANTS · DISAIENT · QU'UNE · PLACE · VIDE · ATTIRAIT · QUELQU'UN · QUI · N'ÉTAIT · PAS · INVITÉ
+  Effets sonores et musique : souffle grave, vaisselle lointaine
+
+
+--- PLAN s05p5 · 02:57.39 → 02:59.95 (2.6 s) ---
+
+  Texte prononcé : Dans la cantine, j'ai vu une famille de trois personnes
+  Décor : la salle vue par-dessus l'épaule du narrateur, la table de la famille au fond à gauche
+  Personnages : narrateur de dos au premier plan, famille de trois personnes (père, mère, enfant) qui entre par la porte de côté et s'assoit
+  Actions et expressions : une famille de trois personnes s'installe
+  Mouvement de caméra : à l'épaule du narrateur, poussée lente vers la table
+  Éclairage : ambre sur la table, froid autour
+  Effets visuels : —
+  Sous-titres affichés : DANS · LA · CANTINE · J'AI · VU · UNE · FAMILLE · DE · TROIS · PERSONNES
+  Effets sonores et musique : chaises qui raclent, murmures
+
+
+--- PLAN s05p6 · 02:59.95 → 03:02.67 (2.7 s) ---
+
+  Texte prononcé : installer quatre assiettes. Leur quatrième chaise
+  Décor : la table de la famille vue de haut, quatre places mises : trois en face de convives, la quatrième devant la chaise vide
+  Personnages : père et mère assis, enfant de dos
+  Actions et expressions : ils installent quatre assiettes, couverts et verre
+  Mouvement de caméra : plongée douce, glissé le long de la table
+  Éclairage : ambre de la pendeloque, assiettes crème
+  Effets visuels : les assiettes se posent une à une
+  Sous-titres affichés : INSTALLER · QUATRE · ASSIETTES · LEUR · QUATRIÈME · CHAISE
+  Effets sonores et musique : assiettes posées, couverts
+
+
+--- PLAN s05p7 · 03:02.67 → 03:05.83 (3.2 s) ---
+
+  Texte prononcé : était destinée à un enfant disparu depuis dix ans.
+  Décor : le côté de la table : père, chaise vide, mère, chacun devant son assiette
+  Personnages : la famille, immobile
+  Actions et expressions : la quatrième chaise était destinée à un enfant disparu depuis dix ans
+  Mouvement de caméra : glissé latéral lent depuis le bout de la table
+  Éclairage : ambre chaud sur les visages, froid derrière
+  Effets visuels : —
+  Sous-titres affichés : ÉTAIT · DESTINÉE · À · UN · ENFANT · DISPARU · DEPUIS · DIX · ANS
+  Effets sonores et musique : nappe grave
+
+
+--- PLAN s05p8 · 03:05.83 → 03:09.07 (3.2 s) ---
+
+  Texte prononcé : Un jour, le père avait décidé de retirer son assiette.
+  Décor : le père et l'assiette de la place vide
+  Personnages : père (assis, geste net), mère
+  Actions et expressions : un jour, le père a décidé de retirer son assiette : il l'attire à lui et l'emporte
+  Mouvement de caméra : plan serré sur le père, poussée lente par-dessus la table
+  Éclairage : ambre contrasté
+  Effets visuels : l'assiette glisse puis disparaît
+  Sous-titres affichés : UN · JOUR · LE · PÈRE · AVAIT · DÉCIDÉ · DE · RETIRER · SON · ASSIETTE
+  Effets sonores et musique : porcelaine sur bois
+
+
+--- PLAN s05p9 · 03:09.07 → 03:12.07 (3.0 s) ---
+
+  Texte prononcé : Pendant le dîner, quelqu'un s'était assis sur la chaise.
+  Décor : la chaise vide, la table, la famille figée
+  Personnages : père, mère et enfant qui regardent la chaise
+  Actions et expressions : pendant le dîner, quelqu'un s'est assis : la chaise recule d'elle-même puis se rapproche de la table
+  Mouvement de caméra : glissé bas, légère rotation vers la chaise
+  Éclairage : la lampe vacille, halo froid sur la chaise
+  Effets visuels : halo discret, aucun visage visible
+  Sous-titres affichés : PENDANT · LE · DÎNER · QUELQU'UN · S'ÉTAIT · ASSIS · SUR · LA · CHAISE
+  Effets sonores et musique : bois qui racle, silence
+
+
+--- PLAN s05p10 · 03:12.07 → 03:15.75 (3.7 s) ---
+
+  Texte prononcé : Personne ne voyait son visage, mais l'assiette se remplissait toute seule.
+  Décor : l'assiette de la place vide et la chaise, les trois autres convives hors champ
+  Personnages : personne ne voit le visage de l'invité
+  Actions et expressions : l'assiette se remplit toute seule : la nourriture monte, la vapeur s'élève
+  Mouvement de caméra : plongée lente sur l'assiette puis recul
+  Éclairage : halo chaud sur l'assiette, halo froid derrière la chaise
+  Effets visuels : vapeur, particules de chaleur
+  Sous-titres affichés : PERSONNE · NE · VOYAIT · SON · VISAGE · MAIS · L'ASSIETTE · SE · REMPLISSAIT · TOUTE · SEULE
+  Effets sonores et musique : tintement de couvert, souffle
+
+
+--- PLAN s05p11 · 03:15.75 → 03:18.59 (2.8 s) ---
+
+  Texte prononcé : La famille n'avait plus jamais parlé de cette soirée.
+  Décor : la salle large, la famille attablée dans son cercle de lumière
+  Personnages : père, mère, enfant, silencieux ; narrateur au premier plan
+  Actions et expressions : la famille n'a plus jamais parlé de cette soirée
+  Mouvement de caméra : recul en grue, la salle s'ouvre
+  Éclairage : cercle ambre isolé dans la salle froide
+  Effets visuels : poussière
+  Sous-titres affichés : LA · FAMILLE · N'AVAIT · PLUS · JAMAIS · PARLÉ · DE · CETTE · SOIRÉE
+  Effets sonores et musique : nappe qui s'éteint
+
+
+--- PLAN s05p12 · 03:18.59 → 03:22.87 (4.3 s) ---
+
+  Texte prononcé : En quittant la cantine, j'ai remarqué que la serveuse avait préparé quatre assiettes pour moi.
+  Décor : la grande salle près de l'entrée, la table de droite mise pour quatre
+  Personnages : narrateur qui s'éloigne de la famille et traverse la salle ; serveuse près de la table
+  Actions et expressions : en quittant la cantine, il remarque que la serveuse a préparé quatre assiettes pour lui ; la caméra quitte son visage pour les assiettes
+  Mouvement de caméra : travelling d'accompagnement puis panoramique vers les assiettes
+  Éclairage : lampes ambre, vapeur des assiettes
+  Effets visuels : vapeur
+  Sous-titres affichés : EN · QUITTANT · LA · CANTINE · J'AI · REMARQUÉ · QUE · LA · SERVEUSE · AVAIT · PRÉPARÉ · QUATRE · ASSIETTES · POUR · MOI
+  Effets sonores et musique : pas, vaisselle, vapeur
+
+
+--- PLAN s05p13 · 03:22.87 → 03:24.80 (1.9 s) ---
+
+  Texte prononcé : Elle m'a simplement dit : « Ta mère venait
+  Décor : l'entrée de la salle, la table des quatre assiettes en arrière-plan
+  Personnages : serveuse (tablier rouge, chemisier crème), narrateur de dos
+  Actions et expressions : elle lui dit simplement : « Ta mère venait toujours ici… »
+  Mouvement de caméra : à l'épaule du narrateur, poussée vers le visage de la serveuse
+  Éclairage : ambre doux, vapeur derrière elle
+  Effets visuels : —
+  Sous-titres affichés : ELLE · M'A · SIMPLEMENT · DIT · TA · MÈRE · VENAIT
+  Effets sonores et musique : voix étouffée, salle qui se tait
+
+
+--- PLAN s05p14 · 03:24.80 → 03:27.85 (3.0 s) ---
+
+  Texte prononcé : toujours ici avec une place supplémentaire. »
+  Décor : la table du narrateur, quatre assiettes alignées devant quatre chaises, vapeur dans la lumière ambre
+  Personnages : aucun (la salle derrière)
+  Actions et expressions : « …avec une place supplémentaire. » La caméra reste sur les quatre assiettes
+  Mouvement de caméra : glissé le long de la rangée d'assiettes, descente lente
+  Éclairage : ambre chaud sur les assiettes, fond froid
+  Effets visuels : vapeur, fondu au noir vers la gare
+  Sous-titres affichés : TOUJOURS · ICI · AVEC · UNE · PLACE · SUPPLÉMENTAIRE
+  Effets sonores et musique : couverts qui s'éteignent, nappe grave
+
+
+==============================================================================
+SCÈNE 6 — RÈGLE N°5 : NE JAMAIS PRENDRE LE DERNIER TRAIN  (03:27.91 → 04:10.77)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La cinquième règle était affichée dans toutes les gares : ne jamais monter dans le dernier train de la journée. Le contrôleur m'a expliqué que ce train ne figurait sur aucun horaire officiel. Pourtant, chaque soir, il arrivait à vingt-trois heures cinquante-neuf. Un voyageur avait décidé de le prendre pour rejoindre sa femme hospitalisée. Le train était parti. Il n'était jamais arrivé à destination. Des années plus tard, sa femme avait reçu une carte postale avec une seule phrase : « Je suis encore en route. » J'ai trouvé un vieux billet sous un banc. Il portait mon nom. La date remontait à quinze ans. Au dos, quelqu'un avait écrit : « Ne laisse pas maman partir seule. » J'ai senti mon cœur s'arrêter. À cette époque, ma mère m'avait dit qu'elle était partie en voyage pendant quelques jours.
+
+
+--- PLAN s06p1 · 03:27.85 → 03:30.29 (2.4 s) ---
+
+  Texte prononcé : La cinquième règle était affichée dans toutes les gares
+  Décor : gare cubique de nuit, quai vide aux dalles bleu acier, auvent de métal, lampadaires froids, tour de l'horloge qui marque minuit moins une, voies qui filent dans le noir
+  Personnages : aucun
+  Actions et expressions : la règle est affichée dans toutes les gares
+  Mouvement de caméra : grue descendante vers le quai, le long des voies
+  Éclairage : bleu acier de la nuit, halos froids des lampadaires
+  Effets visuels : poussière froide, fondu d'entrée
+  Sous-titres affichés : LA · CINQUIÈME · RÈGLE · ÉTAIT · AFFICHÉE · DANS · TOUTES · LES · GARES
+  Effets sonores et musique : vent sur les rails, grésillement de lampe
+
+
+--- PLAN s06p2 · 03:30.29 → 03:33.63 (3.3 s) ---
+
+  Texte prononcé : : ne jamais monter dans le dernier train de la journée.
+  Décor : mur de la gare, affiche de la règle n°5 en grand, lampadaire froid
+  Personnages : narrateur de dos, carnet rouge à la main
+  Actions et expressions : NE JAMAIS MONTER DANS LE DERNIER TRAIN DE LA JOURNÉE
+  Mouvement de caméra : poussée lente par-dessus l'épaule du narrateur vers l'affiche
+  Éclairage : halo froid sur l'affiche, ombre du narrateur
+  Effets visuels : —
+  Sous-titres affichés : NE · JAMAIS · MONTER · DANS · LE · DERNIER · TRAIN · DE · LA · JOURNÉE
+  Effets sonores et musique : lampe qui grésille
+
+
+--- PLAN s06p3 · 03:33.63 → 03:37.79 (4.2 s) ---
+
+  Texte prononcé : Le contrôleur m'a expliqué que ce train ne figurait sur aucun horaire officiel.
+  Décor : mur de gare, tableau des horaires (dernier départ 23:12), affiche de la règle
+  Personnages : contrôleur (képi, écharpe rouge, lanterne) qui explique, narrateur qui l'écoute
+  Actions et expressions : ce train ne figure sur aucun horaire officiel
+  Mouvement de caméra : orbite lente autour des deux hommes
+  Éclairage : lanterne ambre contre bleu acier
+  Effets visuels : —
+  Sous-titres affichés : LE · CONTRÔLEUR · M'A · EXPLIQUÉ · QUE · CE · TRAIN · NE · FIGURAIT · SUR · AUCUN · HORAIRE · OFFICIEL
+  Effets sonores et musique : voix étouffée, vent
+
+
+--- PLAN s06p4 · 03:37.79 → 03:41.43 (3.6 s) ---
+
+  Texte prononcé : Pourtant, chaque soir, il arrivait à vingt-trois heures cinquante-neuf.
+  Décor : quai et voie vue depuis le bord du quai, rails qui fuient vers le nord
+  Personnages : aucun
+  Actions et expressions : chaque soir, à 23:59, le train arrive : un phare jaune sort de la nuit, la locomotive à vapeur passe en soufflant
+  Mouvement de caméra : fixe basse sur le bord du quai, très léger glissement
+  Éclairage : phare jaune, vapeur, bleu acier
+  Effets visuels : fumée, vapeur, halo du phare
+  Sous-titres affichés : POURTANT · CHAQUE · SOIR · IL · ARRIVAIT · À · VINGT-TROIS · HEURES · CINQUANTE-NEUF
+  Effets sonores et musique : train qui arrive, sifflet, freins
+
+
+--- PLAN s06p5 · 03:41.43 → 03:44.85 (3.4 s) ---
+
+  Texte prononcé : Un voyageur avait décidé de le prendre pour rejoindre sa femme hospitalisée.
+  Décor : le train ancien à quai, fenêtres jaunes, silhouettes figées sur les banquettes, vapeur
+  Personnages : voyageur solitaire (manteau gris, chapeau, valise)
+  Actions et expressions : il avait décidé de le prendre pour rejoindre sa femme hospitalisée : il traverse le quai et monte
+  Mouvement de caméra : travelling d'accompagnement depuis le quai, vers la porte de la voiture
+  Éclairage : lumière jaune des fenêtres sur les dalles
+  Effets visuels : vapeur
+  Sous-titres affichés : UN · VOYAGEUR · AVAIT · DÉCIDÉ · DE · LE · PRENDRE · POUR · REJOINDRE · SA · FEMME · HOSPITALISÉE
+  Effets sonores et musique : pas, valise, porte de wagon
+
+
+--- PLAN s06p6 · 03:44.85 → 03:46.04 (1.2 s) ---
+
+  Texte prononcé : Le train était parti.
+  Décor : le train qui s'ébranle le long du quai, fenêtres jaunes qui défilent
+  Personnages : aucun
+  Actions et expressions : le train était parti
+  Mouvement de caméra : fixe basse, le train glisse devant l'objectif
+  Éclairage : défilé de fenêtres jaunes
+  Effets visuels : fumée, vapeur
+  Sous-titres affichés : LE · TRAIN · ÉTAIT · PARTI
+  Effets sonores et musique : roues, vapeur, sifflet
+
+
+--- PLAN s06p7 · 03:46.04 → 03:48.88 (2.8 s) ---
+
+  Texte prononcé : Il n'était jamais arrivé à destination.
+  Décor : intérieur d'une voiture ancienne vue de la fenêtre : banquettes vertes, silhouettes figées, quai et lampadaires qui défilent, puis la campagne noire
+  Personnages : silhouettes assises immobiles
+  Actions et expressions : il n'est jamais arrivé à destination
+  Mouvement de caméra : subjective à la fenêtre, le monde défile
+  Éclairage : jaune de l'intérieur, bleu acier dehors
+  Effets visuels : défilement des lampadaires
+  Sous-titres affichés : IL · N'ÉTAIT · JAMAIS · ARRIVÉ · À · DESTINATION
+  Effets sonores et musique : roulement, soufflet de la vapeur
+
+
+--- PLAN s06p8 · 03:48.88 → 03:50.80 (1.9 s) ---
+
+  Texte prononcé : Des années plus tard, sa femme avait reçu
+  Décor : les rails vides qui fuient vers le sud dans la nuit, un petit train de lumière au loin
+  Personnages : aucun
+  Actions et expressions : des années plus tard, sa femme avait reçu...
+  Mouvement de caméra : travelling arrière lent au ras des rails
+  Éclairage : bleu acier, points jaunes lointains
+  Effets visuels : brume
+  Sous-titres affichés : DES · ANNÉES · PLUS · TARD · SA · FEMME · AVAIT · REÇU
+  Effets sonores et musique : vent, rail qui vibre
+
+
+--- PLAN s06p9 · 03:50.80 → 03:55.29 (4.5 s) ---
+
+  Texte prononcé : une carte postale avec une seule phrase : « Je suis encore en route. »
+  Décor : la voie et le ciel étoilé, une carte postale manuscrite au premier plan
+  Personnages : aucun
+  Actions et expressions : une carte postale avec une seule phrase : « Je suis encore en route. »
+  Mouvement de caméra : dérive lente au-dessus des rails ; la carte glisse dans le cadre
+  Éclairage : bleu nuit, papier crème
+  Effets visuels : incrustation de la carte
+  Sous-titres affichés : UNE · CARTE · POSTALE · AVEC · UNE · SEULE · PHRASE · JE · SUIS · ENCORE · EN · ROUTE
+  Effets sonores et musique : papier, vent
+
+
+--- PLAN s06p10 · 03:55.29 → 03:57.33 (2.0 s) ---
+
+  Texte prononcé : J'ai trouvé un vieux billet sous un banc.
+  Décor : banc de quai en bois, le vieux billet à terre dans une petite lueur
+  Personnages : narrateur accroupi
+  Actions et expressions : j'ai trouvé un vieux billet sous un banc
+  Mouvement de caméra : plan bas, poussée vers le billet
+  Éclairage : halo ambre du billet, bleu acier autour
+  Effets visuels : scintillement
+  Sous-titres affichés : J'AI · TROUVÉ · UN · VIEUX · BILLET · SOUS · UN · BANC
+  Effets sonores et musique : papier, pas
+
+
+--- PLAN s06p11 · 03:57.33 → 04:00.17 (2.8 s) ---
+
+  Texte prononcé : Il portait mon nom. La date remontait à quinze ans.
+  Décor : gros plan du vieux billet (carton crème, en-tête rouge, nom gribouillé, date, 23:59)
+  Personnages : narrateur flou derrière
+  Actions et expressions : il portait mon nom ; la date remontait à quinze ans
+  Mouvement de caméra : gros plan sur le billet, léger roulis
+  Éclairage : lumière chaude sur le carton, fond sombre
+  Effets visuels : incrustation du billet
+  Sous-titres affichés : IL · PORTAIT · MON · NOM · LA · DATE · REMONTAIT · À · QUINZE · ANS
+  Effets sonores et musique : souffle
+
+
+--- PLAN s06p12 · 04:00.17 → 04:04.09 (3.9 s) ---
+
+  Texte prononcé : Au dos, quelqu'un avait écrit : « Ne laisse pas maman partir seule. »
+  Décor : le billet retourné : écriture manuscrite au dos
+  Personnages : narrateur flou derrière
+  Actions et expressions : au dos, quelqu'un avait écrit : « Ne laisse pas maman partir seule. »
+  Mouvement de caméra : gros plan, le billet se retourne puis se fixe
+  Éclairage : carton chaud, ombre
+  Effets visuels : retournement du billet
+  Sous-titres affichés : AU · DOS · QUELQU'UN · AVAIT · ÉCRIT · NE · LAISSE · PAS · MAMAN · PARTIR · SEULE
+  Effets sonores et musique : papier, silence
+
+
+--- PLAN s06p13 · 04:04.09 → 04:05.81 (1.7 s) ---
+
+  Texte prononcé : J'ai senti mon cœur s'arrêter.
+  Décor : le quai de nuit derrière le narrateur, lampadaire en halo
+  Personnages : narrateur, main sur le cœur
+  Actions et expressions : j'ai senti mon cœur s'arrêter
+  Mouvement de caméra : gros plan sur le visage, poussée lente
+  Éclairage : halo froid, joues bleutées
+  Effets visuels : vignette serrée
+  Sous-titres affichés : J'AI · SENTI · MON · CŒUR · S'ARRÊTER
+  Effets sonores et musique : battement de cœur qui s'arrête
+
+
+--- PLAN s06p14 · 04:05.81 → 04:10.71 (4.9 s) ---
+
+  Texte prononcé : À cette époque, ma mère m'avait dit qu'elle était partie en voyage pendant quelques jours.
+  Décor : le billet qui jaunit jusqu'au papier vieux, puis la façade d'un vieux théâtre de pierre éclairé de lumières chaudes, de l'autre côté des voies
+  Personnages : narrateur (début)
+  Actions et expressions : à cette époque, ma mère m'avait dit qu'elle était partie en voyage pendant quelques jours
+  Mouvement de caméra : gros plan du billet puis poussée lente vers le théâtre
+  Éclairage : papier ambre, façade de pierre bleutée aux portes dorées
+  Effets visuels : le papier plein cadre masque la coupe, fondu au noir final
+  Sous-titres affichés : À · CETTE · ÉPOQUE · MA · MÈRE · M'AVAIT · DIT · QU'ELLE · ÉTAIT · PARTIE · EN · VOYAGE · PENDANT · QUELQUES · JOURS
+  Effets sonores et musique : tenue grave
+
+
+==============================================================================
+SCÈNE 7 — RÈGLE N°6 : NE JAMAIS CHANTER UNE CHANSON INACHEVÉE  (04:10.77 → 04:50.83)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La sixième règle interdisait de terminer une chanson commencée par quelqu'un d'autre. Dans le théâtre municipal, une ancienne chanteuse m'a raconté qu'un musicien avait autrefois abandonné une mélodie au milieu d'un concert. Un spectateur avait voulu terminer la chanson. Depuis ce jour, chaque personne qui connaissait la suite entendait la voix du musicien dans ses rêves. La chanteuse m'a demandé si je connaissais une berceuse particulière. Elle en a fredonné trois notes. Je me suis mis à pleurer sans comprendre pourquoi. C'était la chanson que ma mère me chantait quand j'étais enfant. Mais je ne me souvenais plus de la fin. La chanteuse a souri tristement : « C'est normal. Elle avait promis de ne jamais te la laisser entendre en entier. »
+
+
+--- PLAN s07p1 · 04:10.71 → 04:14.90 (4.2 s) ---
+
+  Texte prononcé : La sixième règle interdisait de terminer une chanson commencée par quelqu'un d'autre.
+  Décor : grande salle de théâtre abandonnée, rangées de fauteuils rouges, balcons, rideaux, UNE ampoule nue au-dessus de la scène
+  Personnages : narrateur de dos dans l'allée, silhouettes immobiles dans les sièges
+  Actions et expressions : le narrateur avance vers la lumière, carnet à la main
+  Mouvement de caméra : travelling avant haut dans l'axe de l'allée, qui descend lentement
+  Éclairage : ampoule d'ambre au loin, salle lie-de-vin presque noire
+  Effets visuels : poussière dans le faisceau, vignette
+  Sous-titres affichés : LA · SIXIÈME · RÈGLE · INTERDISAIT · DE · TERMINER · UNE · CHANSON · COMMENCÉE · PAR · QUELQU'UN · D'AUTRE
+  Effets sonores et musique : grincement de la salle, bourdonnement de l'ampoule, réverbération
+
+
+--- PLAN s07p2 · 04:14.90 → 04:17.61 (2.7 s) ---
+
+  Texte prononcé : Dans le théâtre municipal, une ancienne chanteuse
+  Décor : rangées de fauteuils vues du parterre, silhouettes de spectateurs, scène éclairée au fond
+  Personnages : silhouettes immobiles, ancienne chanteuse sous l'ampoule (au loin)
+  Actions et expressions : elle apparaît au bout de la travée, immobile dans le faisceau
+  Mouvement de caméra : travelling latéral en glissant dans l'allée, légère avance
+  Éclairage : ambre au loin, contre-jour sur les dossiers
+  Effets visuels : poussière, brume
+  Sous-titres affichés : DANS · LE · THÉÂTRE · MUNICIPAL · UNE · ANCIENNE · CHANTEUSE
+  Effets sonores et musique : grincement de bois, réverbération de salle
+
+
+--- PLAN s07p3 · 04:17.61 → 04:22.30 (4.7 s) ---
+
+  Texte prononcé : m'a raconté qu'un musicien avait autrefois abandonné une mélodie au milieu d'un concert.
+  Décor : fosse d'orchestre sombre, pupitres, rampe dorée du devant de scène
+  Personnages : musicien évoqué (silhouette pâle, violoncelle), il cesse de jouer
+  Actions et expressions : il joue, puis baisse l'archet : la mélodie reste en suspens
+  Mouvement de caméra : grue qui descend de la salle vers le fond de la fosse, fov qui se resserre
+  Éclairage : lueur bleutée du fantôme dans l'ombre, ambre qui déborde de la scène
+  Effets visuels : halo bleu, poussière
+  Sous-titres affichés : M'A · RACONTÉ · QU'UN · MUSICIEN · AVAIT · AUTREFOIS · ABANDONNÉ · UNE · MÉLODIE · AU · MILIEU · D'UN · CONCERT
+  Effets sonores et musique : violoncelle lointain qui s'arrête, réverbération
+
+
+--- PLAN s07p4 · 04:22.30 → 04:25.34 (3.0 s) ---
+
+  Texte prononcé : Un spectateur avait voulu terminer la chanson.
+  Décor : rangée du parterre vue de l'allée, dossiers rouges, scène au loin
+  Personnages : silhouette noire d'un spectateur aux yeux blancs
+  Actions et expressions : il se lève brusquement et lève le bras pour finir la chanson
+  Mouvement de caméra : plan large à hauteur de dossiers, légère montée en suivant le mouvement
+  Éclairage : contre-jour d'ambre, visage dans l'ombre
+  Effets visuels : vignette forte
+  Sous-titres affichés : UN · SPECTATEUR · AVAIT · VOULU · TERMINER · LA · CHANSON
+  Effets sonores et musique : craquement de siège, silence
+
+
+--- PLAN s07p5 · 04:25.34 → 04:31.35 (6.0 s) ---
+
+  Texte prononcé : Depuis ce jour, chaque personne qui connaissait la suite entendait la voix du musicien dans ses rêves.
+  Décor : salle entière vue du balcon, faisceau de l'ampoule, fosse et scène
+  Personnages : narrateur qui monte l'escalier jusqu'à la scène, chanteuse immobile, musicien en rêve
+  Actions et expressions : le narrateur gravit les marches et traverse les planches vers la lumière
+  Mouvement de caméra : grande plongée du balcon qui glisse vers l'avant et descend un peu
+  Éclairage : faisceau d'ambre en cône, reste de la salle presque noir, voile bleuté de rêve
+  Effets visuels : poussière dense, teinte bleu nuit, vignette
+  Sous-titres affichés : DEPUIS · CE · JOUR · CHAQUE · PERSONNE · QUI · CONNAISSAIT · LA · SUITE · ENTENDAIT · LA · VOIX · DU · MUSICIEN · DANS · SES · RÊVES
+  Effets sonores et musique : voix lointaine de violoncelle (rêve), pas sur les planches
+
+
+--- PLAN s07p6 · 04:31.35 → 04:33.79 (2.4 s) ---
+
+  Texte prononcé : La chanteuse m'a demandé si je connaissais une berceuse
+  Décor : scène en planches, ampoule suspendue, rideaux rouges déchirés au fond
+  Personnages : ancienne chanteuse (robe lie-de-vin, cheveux gris) face au narrateur
+  Actions et expressions : elle lui pose la question, mains jointes ; il l'écoute
+  Mouvement de caméra : rotation lente autour du couple, un peu en contre-plongée
+  Éclairage : ambre sur les visages, rideaux rouges en arrière-plan
+  Effets visuels : poussière, halo de l'ampoule dans le cadre
+  Sous-titres affichés : LA · CHANTEUSE · M'A · DEMANDÉ · SI · JE · CONNAISSAIS · UNE · BERCEUSE
+  Effets sonores et musique : salle vide, bourdonnement de l'ampoule
+
+
+--- PLAN s07p7 · 04:33.79 → 04:36.39 (2.6 s) ---
+
+  Texte prononcé : particulière. Elle en a fredonné trois notes.
+  Décor : visage de l'ancienne chanteuse, ampoule floue en haut du cadre
+  Personnages : chanteuse (cheveux gris, rides, châle doré)
+  Actions et expressions : ses lèvres s'ouvrent trois fois : trois notes de berceuse, trois croches qui s'élèvent
+  Mouvement de caméra : poussée lente jusqu'aux lèvres, très serré
+  Éclairage : ambre chaud sur le visage, fond lie-de-vin flou
+  Effets visuels : notes de musique dorées qui montent, poussière
+  Sous-titres affichés : PARTICULIÈRE · ELLE · EN · A · FREDONNÉ · TROIS · NOTES
+  Effets sonores et musique : trois notes de berceuse (célesta), souffle
+
+
+--- PLAN s07p8 · 04:36.39 → 04:38.99 (2.6 s) ---
+
+  Texte prononcé : Je me suis mis à pleurer sans comprendre pourquoi.
+  Décor : scène dans l'ombre, chanteuse floue derrière lui
+  Personnages : narrateur (veste bleu nuit, écharpe grise)
+  Actions et expressions : il pleure, une main contre le visage, sans comprendre
+  Mouvement de caméra : plan rapproché sur le visage, très léger tremblé
+  Éclairage : ambre sur la joue, larmes qui brillent
+  Effets visuels : profondeur de champ : fond lie-de-vin, vignette
+  Sous-titres affichés : JE · ME · SUIS · MIS · À · PLEURER · SANS · COMPRENDRE · POURQUOI
+  Effets sonores et musique : respiration, silence de salle
+
+
+--- PLAN s07p9 · 04:38.99 → 04:41.79 (2.8 s) ---
+
+  Texte prononcé : C'était la chanson que ma mère me chantait quand j'étais enfant.
+  Décor : scène, ampoule, rideaux rouges, recoin sombre derrière le narrateur
+  Personnages : narrateur ému, mère (cardigan vert forêt) évoquée en transparence derrière lui
+  Actions et expressions : la silhouette de sa mère se dessine un instant puis se dissipe
+  Mouvement de caméra : travelling latéral doux qui découvre la silhouette dans l'ombre
+  Éclairage : ambre plus doux, voile vert-or de souvenir sur la mère
+  Effets visuels : apparition translucide, halo, teinte chaude
+  Sous-titres affichés : C'ÉTAIT · LA · CHANSON · QUE · MA · MÈRE · ME · CHANTAIT · QUAND · J'ÉTAIS · ENFANT
+  Effets sonores et musique : berceuse très lointaine (célesta)
+
+
+--- PLAN s07p10 · 04:41.79 → 04:43.81 (2.0 s) ---
+
+  Texte prononcé : Mais je ne me souvenais plus de la fin.
+  Décor : scène puis toute la salle qui s'ouvre derrière la caméra
+  Personnages : narrateur seul dans la lumière, chanteuse à côté
+  Actions et expressions : il cherche la fin de la berceuse, sans la retrouver
+  Mouvement de caméra : recul de gros plan vers un plan large surélevé (changement d'échelle)
+  Éclairage : l'ampoule rétrécit dans le fond de la salle
+  Effets visuels : poussière, salle vide aux silhouettes immobiles
+  Sous-titres affichés : MAIS · JE · NE · ME · SOUVENAIS · PLUS · DE · LA · FIN
+  Effets sonores et musique : réverbération, bourdonnement
+
+
+--- PLAN s07p11 · 04:43.81 → 04:46.83 (3.0 s) ---
+
+  Texte prononcé : La chanteuse a souri tristement : « C'est normal.
+  Décor : scène, rideaux rouges flous
+  Personnages : ancienne chanteuse
+  Actions et expressions : elle sourit tristement et dit « C'est normal. »
+  Mouvement de caméra : rotation lente autour d'elle, plan américain puis rapproché
+  Éclairage : ambre chaud sur le visage ridé, contre-jour doré dans les cheveux gris
+  Effets visuels : poussière
+  Sous-titres affichés : LA · CHANTEUSE · A · SOURI · TRISTEMENT · C'EST · NORMAL
+  Effets sonores et musique : silence, bourdonnement de l'ampoule
+
+
+--- PLAN s07p12 · 04:46.83 → 04:50.77 (3.9 s) ---
+
+  Texte prononcé : Elle avait promis de ne jamais te la laisser entendre en entier. »
+  Décor : scène et salle qui s'enfoncent dans l'obscurité
+  Personnages : narrateur et chanteuse face à face, silhouettes dans les sièges
+  Actions et expressions : ils restent immobiles ; la mélodie continue doucement
+  Mouvement de caméra : grande grue arrière qui s'élève et s'éloigne vers le fond de la salle
+  Éclairage : l'ampoule baisse jusqu'à presque rien : ambre → lie-de-vin → noir
+  Effets visuels : poussière qui scintille puis disparaît, fondu au noir
+  Sous-titres affichés : ELLE · AVAIT · PROMIS · DE · NE · JAMAIS · TE · LA · LAISSER · ENTENDRE · EN · ENTIER
+  Effets sonores et musique : la mélodie (célesta) continue doucement, ampoule qui s'éteint, silence
+
+
+==============================================================================
+SCÈNE 8 — RÈGLE N°7 : NE JAMAIS PEINDRE UN MUR EN BLANC  (04:50.83 → 05:34.57)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La septième règle était étrange : personne n'avait le droit de repeindre un mur en blanc. Chaque mur devait conserver sa couleur, même dans les maisons abandonnées. Un peintre m'a raconté qu'une femme avait voulu effacer les dessins laissés par son fils. Le lendemain, elle avait oublié tous les moments qu'ils avaient partagés. Plus aucun souvenir de ses premiers pas, de ses anniversaires ou de leurs vacances. Elle se souvenait seulement qu'elle avait eu un enfant. J'ai découvert un appartement dont tous les murs avaient été repeints en blanc. Au milieu du salon, un petit dessin représentait une femme, un enfant et une maison. Sous le dessin, il y avait une phrase écrite de la main de ma mère : « Si mon fils revient, ne lui montrez pas le mur de sa chambre. » J'ai immédiatement compris que je devais y retourner.
+
+
+--- PLAN s08p1 · 04:50.77 → 04:55.81 (5.0 s) ---
+
+  Texte prononcé : La septième règle était étrange : personne n'avait le droit de repeindre un mur en blanc.
+  Décor : long couloir d'immeuble aux murs couverts de fresques colorées (soleils, animaux, ciels étoilés, mains), damier au sol, ampoules colorées
+  Personnages : narrateur qui avance près du mur, peintre et enfant au loin
+  Actions et expressions : il découvre les fresques en marchant ; au fond, une porte ouverte sur une lumière blanche
+  Mouvement de caméra : grand travelling avant dans l'axe du couloir, légère montée
+  Éclairage : ampoules d'ambre et guirlande colorée, rectangle blanc froid au bout
+  Effets visuels : poussière dorée, halos colorés, vignette
+  Sous-titres affichés : LA · SEPTIÈME · RÈGLE · ÉTAIT · ÉTRANGE · PERSONNE · N'AVAIT · LE · DROIT · DE · REPEINDRE · UN · MUR · EN · BLANC
+  Effets sonores et musique : pas, ambiance d'immeuble, ampoules qui grésillent
+
+
+--- PLAN s08p2 · 04:55.81 → 04:59.97 (4.2 s) ---
+
+  Texte prononcé : Chaque mur devait conserver sa couleur, même dans les maisons abandonnées.
+  Décor : mur de gauche du couloir : arc-en-ciel et ballons, mains de toutes les couleurs, la mer
+  Personnages : personne (les murs seuls)
+  Actions et expressions : les couleurs défilent, éclatantes
+  Mouvement de caméra : travelling latéral au ras du mur, un peu en contre-plongée
+  Éclairage : lampes chaudes qui font vibrer les couleurs
+  Effets visuels : vignette, poussière dorée
+  Sous-titres affichés : CHAQUE · MUR · DEVAIT · CONSERVER · SA · COULEUR · MÊME · DANS · LES · MAISONS · ABANDONNÉES
+  Effets sonores et musique : bourdonnement d'ampoules, pas lointains
+
+
+--- PLAN s08p3 · 04:59.97 → 05:02.17 (2.2 s) ---
+
+  Texte prononcé : Un peintre m'a raconté qu'une femme avait voulu
+  Décor : couloir, grande fresque en cours, pots de peinture et bâche tachée au sol, gribouillis d'enfant sur le lambris
+  Personnages : peintre (casquette rouge, tablier taché), enfant (pull jaune) accroupi, narrateur qui écoute
+  Actions et expressions : le peintre peint, l'enfant dessine au crayon de cire contre le mur
+  Mouvement de caméra : orbite lente autour du groupe, à hauteur d'yeux
+  Éclairage : lumière d'ambre, couleurs vives
+  Effets visuels : gouttes de peinture, halo de lampe
+  Sous-titres affichés : UN · PEINTRE · M'A · RACONTÉ · QU'UNE · FEMME · AVAIT · VOULU
+  Effets sonores et musique : coups de pinceau, grattement de crayon
+
+
+--- PLAN s08p4 · 05:02.17 → 05:04.41 (2.2 s) ---
+
+  Texte prononcé : effacer les dessins laissés par son fils.
+  Décor : pot de peinture sur la bâche, pinceau, mur de fresque flou derrière
+  Personnages : main du peintre (bras seul dans le cadre)
+  Actions et expressions : le pinceau plonge dans le pot, remonte chargé et laisse tomber de grosses gouttes de couleur sur le sol
+  Mouvement de caméra : plan très serré à ras du sol, qui suit la pointe du pinceau
+  Éclairage : ambre chaud, couleur éclatante de la peinture
+  Effets visuels : gouttes qui tombent, éclaboussures
+  Sous-titres affichés : EFFACER · LES · DESSINS · LAISSÉS · PAR · SON · FILS
+  Effets sonores et musique : frottement de poils dans la peinture, gouttes qui claquent sur le sol
+
+
+--- PLAN s08p5 · 05:04.41 → 05:07.97 (3.6 s) ---
+
+  Texte prononcé : Le lendemain, elle avait oublié tous les moments qu'ils avaient partagés.
+  Décor : mur de gauche du couloir : une fresque avalée par une bande de peinture blanche fraîche
+  Personnages : femme évoquée en transparence (cardigan vert, tresse brune), rouleau à la main
+  Actions et expressions : elle repasse le rouleau sur les couleurs, régulièrement, sans un regard
+  Mouvement de caméra : léger travelling en avant dans le couloir, en biais vers le mur
+  Éclairage : ambre qui se fige, blanc froid sur le mur
+  Effets visuels : apparition translucide, halo vert pâle
+  Sous-titres affichés : LE · LENDEMAIN · ELLE · AVAIT · OUBLIÉ · TOUS · LES · MOMENTS · QU'ILS · AVAIENT · PARTAGÉS
+  Effets sonores et musique : ruban de rouleau, silence qui s'installe
+
+
+--- PLAN s08p6 · 05:07.97 → 05:12.25 (4.3 s) ---
+
+  Texte prononcé : Plus aucun souvenir de ses premiers pas, de ses anniversaires ou de leurs vacances.
+  Décor : fresque de la mer et ballons contre le mur : la bande blanche gagne de gauche à droite
+  Personnages : femme évoquée, de profil au bord de la bande blanche
+  Actions et expressions : le rouleau avance : chaque coup efface un souvenir (premiers pas, anniversaires, vacances)
+  Mouvement de caméra : glissé au ras du mur, comme le regard de la fresque
+  Éclairage : couleurs vives qui s'éteignent dans le blanc
+  Effets visuels : ruban blanc, coulures, vignette
+  Sous-titres affichés : PLUS · AUCUN · SOUVENIR · DE · SES · PREMIERS · PAS · DE · SES · ANNIVERSAIRES · OU · DE · LEURS · VACANCES
+  Effets sonores et musique : rouleau, souffle
+
+
+--- PLAN s08p7 · 05:12.25 → 05:15.25 (3.0 s) ---
+
+  Texte prononcé : Elle se souvenait seulement qu'elle avait eu un enfant.
+  Décor : mur blanc, fresque disparue, quelques traces de couleur qui transparaissent
+  Personnages : femme évoquée de dos, le rouleau qui pend à son bras
+  Actions et expressions : elle reste immobile devant le blanc, la tête qui s'incline
+  Mouvement de caméra : poussée lente derrière elle, en contre-champ du mur
+  Éclairage : lumière chaude qui se retire, blanc froid
+  Effets visuels : traces de couleur très pâles sous la peinture
+  Sous-titres affichés : ELLE · SE · SOUVENAIT · SEULEMENT · QU'ELLE · AVAIT · EU · UN · ENFANT
+  Effets sonores et musique : silence, respiration
+
+
+--- PLAN s08p8 · 05:15.25 → 05:19.05 (3.8 s) ---
+
+  Texte prononcé : J'ai découvert un appartement dont tous les murs avaient été repeints en blanc.
+  Décor : fond du couloir : la porte ouverte découvre un appartement tout blanc, lumière froide
+  Personnages : narrateur qui franchit le seuil, de dos
+  Actions et expressions : il passe de la couleur au blanc
+  Mouvement de caméra : travelling avant vers la porte, puis dans l'ouverture
+  Éclairage : ambre derrière, blanc bleuté devant : contraste maximal
+  Effets visuels : faisceaux de fenêtres, poussière froide
+  Sous-titres affichés : J'AI · DÉCOUVERT · UN · APPARTEMENT · DONT · TOUS · LES · MURS · AVAIENT · ÉTÉ · REPEINTS · EN · BLANC
+  Effets sonores et musique : pas qui résonnent, l'écho d'une pièce vide
+
+
+--- PLAN s08p9 · 05:19.05 → 05:20.97 (1.9 s) ---
+
+  Texte prononcé : Au milieu du salon, un petit dessin
+  Décor : grand salon blanc, meubles sous des housses, escabeau, pots de peinture blanche, trois fenêtres froides
+  Personnages : narrateur qui traverse la pièce
+  Actions et expressions : il avance lentement, regarde les murs vides
+  Mouvement de caméra : travelling latéral large, légère montée
+  Éclairage : faisceaux froids des fenêtres, flaques de lumière au sol
+  Effets visuels : poussière froide, faisceaux
+  Sous-titres affichés : AU · MILIEU · DU · SALON · UN · PETIT · DESSIN
+  Effets sonores et musique : écho, pas sur le parquet
+
+
+--- PLAN s08p10 · 05:20.97 → 05:23.93 (3.0 s) ---
+
+  Texte prononcé : représentait une femme, un enfant et une maison.
+  Décor : mur du fond blanc, au centre un petit dessin au crayon de cire (femme à la tresse, enfant, maison)
+  Personnages : narrateur hors cadre
+  Actions et expressions : le dessin fait la seule tache de couleur de la pièce
+  Mouvement de caméra : poussée lente vers le dessin, fov qui se resserre
+  Éclairage : blanc froid, quelques couleurs franches sur la feuille
+  Effets visuels : poussière en suspension, vignette douce
+  Sous-titres affichés : REPRÉSENTAIT · UNE · FEMME · UN · ENFANT · ET · UNE · MAISON
+  Effets sonores et musique : écho, silence de pièce vide
+
+
+--- PLAN s08p11 · 05:23.93 → 05:27.00 (3.1 s) ---
+
+  Texte prononcé : Sous le dessin, il y avait une phrase écrite de la main de ma mère
+  Décor : mur du fond blanc : le dessin, puis dessous une écriture au marqueur noir
+  Personnages : narrateur hors cadre
+  Actions et expressions : le regard descend du dessin vers les lignes de la phrase qui se dessinent
+  Mouvement de caméra : panoramique vertical vers le bas avec léger recul
+  Éclairage : blanc froid, encre noire bleutée
+  Effets visuels : apparition de l'écriture
+  Sous-titres affichés : SOUS · LE · DESSIN · IL · Y · AVAIT · UNE · PHRASE · ÉCRITE · DE · LA · MAIN · DE · MA · MÈRE
+  Effets sonores et musique : silence, souffle
+
+
+--- PLAN s08p12 · 05:27.00 → 05:30.81 (3.8 s) ---
+
+  Texte prononcé : : « Si mon fils revient, ne lui montrez pas le mur de sa chambre.
+  Décor : mur blanc : trois lignes de capitales manuscrites au marqueur
+  Personnages : narrateur hors cadre
+  Actions et expressions : la phrase se lit ligne après ligne, comme un message laissé à quelqu'un qui n'est pas encore là
+  Mouvement de caméra : lent glissé latéral devant les lignes
+  Éclairage : blanc froid uniforme, encre noire
+  Effets visuels : grain du plâtre, fines traces de marqueur
+  Sous-titres affichés : SI · MON · FILS · REVIENT · NE · LUI · MONTREZ · PAS · LE · MUR · DE · SA · CHAMBRE
+  Effets sonores et musique : silence, léger bourdon de pièce vide
+
+
+--- PLAN s08p13 · 05:30.81 → 05:32.23 (1.4 s) ---
+
+  Texte prononcé : » J'ai immédiatement compris que
+  Décor : salon blanc, mur du fond
+  Personnages : narrateur (veste bleu nuit, écharpe grise), main contre le visage
+  Actions et expressions : il comprend : il doit y retourner
+  Mouvement de caméra : plan rapproché de face, très léger tremblé
+  Éclairage : blanc froid sur son visage ému
+  Effets visuels : profondeur de champ, vignette
+  Sous-titres affichés : J'AI · IMMÉDIATEMENT · COMPRIS · QUE
+  Effets sonores et musique : respiration, silence
+
+
+--- PLAN s08p14 · 05:32.23 → 05:34.51 (2.3 s) ---
+
+  Texte prononcé : je devais y retourner.
+  Décor : mur blanc : « MUR DE SA CHAMBRE. »
+  Personnages : narrateur hors cadre
+  Actions et expressions : la dernière ligne de la phrase, puis le noir
+  Mouvement de caméra : poussée lente sur la dernière ligne, fondu au noir
+  Éclairage : blanc froid qui se couvre de noir
+  Effets visuels : fondu au noir
+  Sous-titres affichés : JE · DEVAIS · Y · RETOURNER
+  Effets sonores et musique : silence ; l'ambiance de la cour monte
+
+
+==============================================================================
+SCÈNE 9 — RÈGLE N°8 : NE JAMAIS DONNER SON OMBRE À QUELQU'UN  (05:34.57 → 06:16.71)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La huitième règle interdisait de laisser quelqu'un marcher exactement dans son ombre. Les habitants disaient que les ombres conservaient une partie de notre identité. Un homme avait autrefois laissé son fils jouer dans la sienne. Le garçon avait grandi, mais son père avait progressivement perdu ses gestes, sa mémoire et sa personnalité. Quand je suis arrivé dans la cour, un enfant se tenait immobile sous un lampadaire. Il n'avait aucune ombre. Il m'a demandé si je connaissais sa mère. Puis il m'a montré une photographie. C'était une femme que je reconnaissais immédiatement. Ma mère. Sur la photo, elle tenait un petit garçon dans ses bras. Moi. Mais derrière elle se tenait un deuxième enfant. Je n'avais jamais vu cette photographie. Je n'avais jamais su que j'avais eu un frère.
+
+
+--- PLAN s09p1 · 05:34.51 → 05:39.03 (4.5 s) ---
+
+  Texte prononcé : La huitième règle interdisait de laisser quelqu'un marcher exactement dans son ombre.
+  Décor : cour pavée au soleil couchant, mur bas et porte voûtée à l'ouest, soleil énorme derrière, longues ombres cubiques violettes, lampadaire
+  Personnages : homme long silhouette noire de dos au premier plan, à l'est (ombre démesurée sur la façade)
+  Actions et expressions : l'homme ne bouge pas, les ombres s'étirent vers lui
+  Mouvement de caméra : grande grue qui descend et avance vers le soleil
+  Éclairage : orange et violet : contre-jour du couchant
+  Effets visuels : poussière dorée, faisceaux de la porte, nuages
+  Sous-titres affichés : LA · HUITIÈME · RÈGLE · INTERDISAIT · DE · LAISSER · QUELQU'UN · MARCHER · EXACTEMENT · DANS · SON · OMBRE
+  Effets sonores et musique : vent léger, murmure de cour, cloche lointaine
+
+
+--- PLAN s09p2 · 05:39.03 → 05:42.89 (3.9 s) ---
+
+  Texte prononcé : Les habitants disaient que les ombres conservaient une partie de notre identité.
+  Décor : pavés, ombres allongées de cubes et de jardinières qui s'étirent vers la façade orange
+  Personnages : personne
+  Actions et expressions : les ombres paraissent presque vivantes
+  Mouvement de caméra : travelling au ras des pavés qui suit les ombres vers l'est
+  Éclairage : pavés orange, ombres violettes profondes, façade incendiée au fond
+  Effets visuels : poussière rasante, vignette
+  Sous-titres affichés : LES · HABITANTS · DISAIENT · QUE · LES · OMBRES · CONSERVAIENT · UNE · PARTIE · DE · NOTRE · IDENTITÉ
+  Effets sonores et musique : pas lointains, vent, craquement de pierre
+
+
+--- PLAN s09p3 · 05:42.89 → 05:46.05 (3.2 s) ---
+
+  Texte prononcé : Un homme avait autrefois laissé son fils jouer dans la sienne.
+  Décor : cour, sol pavé, ombre démesurée du père qui s'étire vers l'est
+  Personnages : père évoqué (manteau, chapeau) et son petit garçon (pull ocre) en transparence dorée
+  Actions et expressions : l'enfant court et saute dans l'ombre de son père, qui gesticule en riant
+  Mouvement de caméra : orbite lente à hauteur d'adulte, côté sud
+  Éclairage : contre-jour doré sur les silhouettes, ombre violette
+  Effets visuels : apparition translucide, halos chauds
+  Sous-titres affichés : UN · HOMME · AVAIT · AUTREFOIS · LAISSÉ · SON · FILS · JOUER · DANS · LA · SIENNE
+  Effets sonores et musique : rires d'enfant lointains, pas qui sautent
+
+
+--- PLAN s09p4 · 05:46.05 → 05:48.99 (2.9 s) ---
+
+  Texte prononcé : Le garçon avait grandi, mais son père avait progressivement
+  Décor : même cour, ombres longues
+  Personnages : fils devenu grand à côté du père évoqué
+  Actions et expressions : le fils se tient debout, grand, près du père dont les bras bougent de moins en moins
+  Mouvement de caméra : léger travelling d'approche en biais
+  Éclairage : contre-jour orange, silhouettes dorées
+  Effets visuels : halos fantômes
+  Sous-titres affichés : LE · GARÇON · AVAIT · GRANDI · MAIS · SON · PÈRE · AVAIT · PROGRESSIVEMENT
+  Effets sonores et musique : silence qui s'installe, vent
+
+
+--- PLAN s09p5 · 05:48.99 → 05:52.31 (3.3 s) ---
+
+  Texte prononcé : perdu ses gestes, sa mémoire et sa personnalité.
+  Décor : même cour, le soleil bas derrière lui
+  Personnages : père évoqué en gros plan
+  Actions et expressions : ses mains retombent, son regard devient vide, sa silhouette pâlit
+  Mouvement de caméra : plan rapproché, très lente poussée
+  Éclairage : contre-jour doré, visage dans l'ombre violette
+  Effets visuels : transparence qui grandit, poussière dorée
+  Sous-titres affichés : PERDU · SES · GESTES · SA · MÉMOIRE · ET · SA · PERSONNALITÉ
+  Effets sonores et musique : dernier souffle de vent, silence
+
+
+--- PLAN s09p6 · 05:52.31 → 05:53.87 (1.6 s) ---
+
+  Texte prononcé : Quand je suis arrivé dans la cour,
+  Décor : pavés de la cour, ombre de l'ouest
+  Personnages : narrateur (chaussures sombres) qui marche
+  Actions et expressions : il traverse la cour, son ombre s'allonge vers nous
+  Mouvement de caméra : caméra au ras du sol qui recule devant lui
+  Éclairage : orange rasant sur les pavés, ombre violette
+  Effets visuels : poussière, vignette
+  Sous-titres affichés : QUAND · JE · SUIS · ARRIVÉ · DANS · LA · COUR
+  Effets sonores et musique : pas sur les pavés, vent
+
+
+--- PLAN s09p7 · 05:53.87 → 05:57.91 (4.0 s) ---
+
+  Texte prononcé : un enfant se tenait immobile sous un lampadaire. Il n'avait aucune ombre.
+  Décor : lampadaire allumé au centre de la cour, flaque de lumière sur les pavés
+  Personnages : enfant pâle (vêtements clairs) immobile, narrateur qui s'approche, homme sombre au loin
+  Actions et expressions : l'enfant ne bouge pas ; le sol à ses pieds reste nu alors que le lampadaire et le narrateur projettent des ombres
+  Mouvement de caméra : grand plan qui descend vers le sol à côté de l'enfant
+  Éclairage : lanterne chaude, flaque dorée, soleil rasant
+  Effets visuels : halos, poussière
+  Sous-titres affichés : UN · ENFANT · SE · TENAIT · IMMOBILE · SOUS · UN · LAMPADAIRE · IL · N'AVAIT · AUCUNE · OMBRE
+  Effets sonores et musique : bourdonnement de la lanterne, vent
+
+
+--- PLAN s09p8 · 05:57.91 → 05:59.83 (1.9 s) ---
+
+  Texte prononcé : Il m'a demandé si je connaissais sa mère.
+  Décor : cour, lampadaire, façade nord violette
+  Personnages : narrateur et enfant face à face
+  Actions et expressions : l'enfant lève les yeux vers lui et demande
+  Mouvement de caméra : plan moyen de profil, léger rapprochement
+  Éclairage : soleil rasant dans le dos du narrateur, visage de l'enfant doré
+  Effets visuels : poussière, vignette douce
+  Sous-titres affichés : IL · M'A · DEMANDÉ · SI · JE · CONNAISSAIS · SA · MÈRE
+  Effets sonores et musique : voix d'enfant dans le silence de la cour
+
+
+--- PLAN s09p9 · 05:59.83 → 06:01.87 (2.0 s) ---
+
+  Texte prononcé : Puis il m'a montré une photographie.
+  Décor : cour, lampadaire
+  Personnages : enfant dont le bras se tend, narrateur de dos au premier plan
+  Actions et expressions : l'enfant montre la photographie
+  Mouvement de caméra : par-dessus l'épaule du narrateur, travelling lent vers la photo
+  Éclairage : lumière dorée sur le papier
+  Effets visuels : poussière dorée
+  Sous-titres affichés : PUIS · IL · M'A · MONTRÉ · UNE · PHOTOGRAPHIE
+  Effets sonores et musique : froissement de papier
+
+
+--- PLAN s09p10 · 06:01.87 → 06:04.35 (2.5 s) ---
+
+  Texte prononcé : C'était une femme que je reconnaissais immédiatement.
+  Décor : photographie ancienne jaunie, mère en cardigan vert
+  Personnages : main de l'enfant qui tient la photo
+  Actions et expressions : on reconnaît la mère
+  Mouvement de caméra : gros plan sur la photo, poussée lente
+  Éclairage : lumière dorée du couchant sur le papier
+  Effets visuels : grain du papier, vignette
+  Sous-titres affichés : C'ÉTAIT · UNE · FEMME · QUE · JE · RECONNAISSAIS · IMMÉDIATEMENT
+  Effets sonores et musique : silence, souffle
+
+
+--- PLAN s09p11 · 06:04.35 → 06:08.75 (4.4 s) ---
+
+  Texte prononcé : Ma mère. Sur la photo, elle tenait un petit garçon dans ses bras. Moi.
+  Décor : photographie : une jeune femme tient un bébé emmitouflé
+  Personnages : photo seule
+  Actions et expressions : le bébé, c'est le narrateur
+  Mouvement de caméra : poussée vers le bébé dans ses bras
+  Éclairage : lumière dorée, grain
+  Effets visuels : grain, vignette
+  Sous-titres affichés : MA · MÈRE · SUR · LA · PHOTO · ELLE · TENAIT · UN · PETIT · GARÇON · DANS · SES · BRAS · MOI
+  Effets sonores et musique : silence, battement de cœur lointain
+
+
+--- PLAN s09p12 · 06:08.75 → 06:11.59 (2.8 s) ---
+
+  Texte prononcé : Mais derrière elle se tenait un deuxième enfant.
+  Décor : photographie : derrière la mère, un petit garçon en pull corail à moitié caché
+  Personnages : petit frère (photo)
+  Actions et expressions : il dépasse de l'épaule de la mère, souriant, inconnu
+  Mouvement de caméra : glissé de la mère vers le visage de l'enfant caché, fov qui se resserre
+  Éclairage : lumière dorée, grain
+  Effets visuels : grain, léger tremblé
+  Sous-titres affichés : MAIS · DERRIÈRE · ELLE · SE · TENAIT · UN · DEUXIÈME · ENFANT
+  Effets sonores et musique : note grave qui monte
+
+
+--- PLAN s09p13 · 06:11.59 → 06:13.51 (1.9 s) ---
+
+  Texte prononcé : Je n'avais jamais vu cette photographie.
+  Décor : cour, soleil bas dans son dos, lampadaire flou
+  Personnages : narrateur (veste bleu nuit, écharpe grise)
+  Actions et expressions : il fixe la photo sans comprendre
+  Mouvement de caméra : plan rapproché de face, léger tremblé
+  Éclairage : visage dans l'ombre violette, halo orange autour de la tête
+  Effets visuels : profondeur de champ
+  Sous-titres affichés : JE · N'AVAIS · JAMAIS · VU · CETTE · PHOTOGRAPHIE
+  Effets sonores et musique : souffle, silence
+
+
+--- PLAN s09p14 · 06:13.51 → 06:16.65 (3.1 s) ---
+
+  Texte prononcé : Je n'avais jamais su que j'avais eu un frère.
+  Décor : photographie entre les mains du narrateur, enfant sans ombre derrière
+  Personnages : narrateur de dos, enfant
+  Actions et expressions : il retourne la photo : au dos, une date écrite à la main
+  Mouvement de caméra : par-dessus l'épaule, poussée lente pendant que la photo pivote
+  Éclairage : or du couchant sur le papier, ciel violet
+  Effets visuels : pivot de la photo, fondu au noir
+  Sous-titres affichés : JE · N'AVAIS · JAMAIS · SU · QUE · J'AVAIS · EU · UN · FRÈRE
+  Effets sonores et musique : papier qui se retourne, silence, puis fondu
+
+
+==============================================================================
+SCÈNE 10 — RÈGLE N°9 : NE JAMAIS LAISSER UNE LUMIÈRE ALLUMÉE DANS UNE MAISON VIDE  (06:16.71 → 07:01.25)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La neuvième règle disait qu'une maison vide devait toujours être plongée dans le noir. Si une lumière restait allumée, quelque chose pouvait croire que ses habitants étaient encore là. J'ai demandé au gardien pourquoi. Il m'a raconté qu'une famille avait quitté sa maison en oubliant une lampe dans la cuisine. Chaque soir, les voisins voyaient des silhouettes dîner derrière les rideaux. Pourtant, la maison était vide depuis des années. Cette nuit-là, j'ai aperçu une lumière dans l'ancienne maison de ma mère. J'y suis entré. La cuisine était exactement comme dans mes souvenirs. Une tasse, deux assiettes, un vieux calendrier. Et sur la table, une lettre portant mon prénom. Je l'ai ouverte. Elle commençait par ces mots : « Mon fils, si tu es revenu, c'est que tu as enfin grandi assez pour connaître la vérité. »
+
+
+--- PLAN s10p1 · 06:16.65 → 06:21.29 (4.6 s) ---
+
+  Texte prononcé : La neuvième règle disait qu'une maison vide devait toujours être plongée dans le noir.
+  Décor : rue abandonnée de nuit, volets clos, herbes dans les fissures, lampadaires éteints, maisons noires, une seule maison aux fenêtres dorées au loin
+  Personnages : le narrateur et le gardien, minuscules, au milieu de la chaussée
+  Actions et expressions : immobiles
+  Mouvement de caméra : grue descendante, très large, qui glisse vers la rue
+  Éclairage : bleu nuit, brume au ras du sol, lune voilée
+  Effets visuels : fondu d'entrée, vignette
+  Sous-titres affichés : LA · NEUVIÈME · RÈGLE · DISAIT · QU'UNE · MAISON · VIDE · DEVAIT · TOUJOURS · ÊTRE · PLONGÉE · DANS · LE · NOIR
+  Effets sonores et musique : vent de nuit, silence de la ville
+
+
+--- PLAN s10p2 · 06:21.29 → 06:25.85 (4.6 s) ---
+
+  Texte prononcé : Si une lumière restait allumée, quelque chose pouvait croire que ses habitants étaient encore là.
+  Décor : lampadaire éteint au premier plan, la rue file vers la maison familiale dont les deux fenêtres brillent
+  Personnages : aucun
+  Actions et expressions : —
+  Mouvement de caméra : travelling avant bas, le lampadaire passe en avant-plan sombre
+  Éclairage : halos dorés des fenêtres, faisceau qui traverse la brume, flaque chaude sur le trottoir
+  Effets visuels : brume, poussière
+  Sous-titres affichés : SI · UNE · LUMIÈRE · RESTAIT · ALLUMÉE · QUELQUE · CHOSE · POUVAIT · CROIRE · QUE · SES · HABITANTS · ÉTAIENT · ENCORE · LÀ
+  Effets sonores et musique : vent, léger bourdonnement
+
+
+--- PLAN s10p3 · 06:25.85 → 06:27.57 (1.7 s) ---
+
+  Texte prononcé : J'ai demandé au gardien pourquoi.
+  Décor : la rue, au loin la maison éclairée
+  Personnages : le gardien (veste, casquette, trousseau de clés, lanterne) face au narrateur, vu de dos
+  Actions et expressions : le narrateur interroge, le gardien le regarde en silence
+  Mouvement de caméra : par-dessus l'épaule, orbite lente
+  Éclairage : lanterne du gardien, halo dans la brume
+  Effets visuels : brume
+  Sous-titres affichés : J'AI · DEMANDÉ · AU · GARDIEN · POURQUOI
+  Effets sonores et musique : trousseau de clés, vent
+
+
+--- PLAN s10p4 · 06:27.57 → 06:30.01 (2.4 s) ---
+
+  Texte prononcé : Il m'a raconté qu'une famille avait quitté sa maison
+  Décor : la rue de nuit, flaque dorée de la lanterne
+  Personnages : le gardien en gros plan, la lanterne éclaire son visage
+  Actions et expressions : il raconte à voix basse, regard dur
+  Mouvement de caméra : plan rapproché, avance lentement
+  Éclairage : lanterne chaude contre bleu nuit
+  Effets visuels : faisceau de lanterne
+  Sous-titres affichés : IL · M'A · RACONTÉ · QU'UNE · FAMILLE · AVAIT · QUITTÉ · SA · MAISON
+  Effets sonores et musique : trousseau qui tinte, vent
+
+
+--- PLAN s10p5 · 06:30.01 → 06:32.09 (2.1 s) ---
+
+  Texte prononcé : en oubliant une lampe dans la cuisine.
+  Décor : façade de la maison, fenêtre de la cuisine, la lampe suspendue brille derrière les rideaux
+  Personnages : aucun
+  Actions et expressions : —
+  Mouvement de caméra : travelling latéral en biais, on regarde la lampe par la fenêtre
+  Éclairage : lueur miel de la cuisine, faisceau qui sort par la fenêtre
+  Effets visuels : brume dorée, poussière
+  Sous-titres affichés : EN · OUBLIANT · UNE · LAMPE · DANS · LA · CUISINE
+  Effets sonores et musique : bourdonnement, tic-tac lointain
+
+
+--- PLAN s10p6 · 06:32.09 → 06:35.89 (3.8 s) ---
+
+  Texte prononcé : Chaque soir, les voisins voyaient des silhouettes dîner derrière les rideaux.
+  Décor : la fenêtre de la cuisine vue de l'autre côté de la rue, rideaux de voile
+  Personnages : quatre silhouettes noires dînent derrière le rideau (fourchettes qui bougent), un lampadaire éteint passe en avant-plan
+  Actions et expressions : le dîner de la famille disparue
+  Mouvement de caméra : travelling latéral lent, avant-plan sombre
+  Éclairage : fenêtre dorée dans la nuit bleue
+  Effets visuels : voile de rideau, brume
+  Sous-titres affichés : CHAQUE · SOIR · LES · VOISINS · VOYAIENT · DES · SILHOUETTES · DÎNER · DERRIÈRE · LES · RIDEAUX
+  Effets sonores et musique : cliquetis d'assiettes très lointain
+
+
+--- PLAN s10p7 · 06:35.89 → 06:39.01 (3.1 s) ---
+
+  Texte prononcé : Pourtant, la maison était vide depuis des années.
+  Décor : de la fenêtre dorée à toute la rue vide et noire
+  Personnages : le gardien et le narrateur, petits, au loin
+  Actions et expressions : les silhouettes s'effacent, la maison reste seule
+  Mouvement de caméra : travelling arrière rapide dans l'axe de la rue
+  Éclairage : la fenêtre rétrécit dans la nuit
+  Effets visuels : brume qui se referme
+  Sous-titres affichés : POURTANT · LA · MAISON · ÉTAIT · VIDE · DEPUIS · DES · ANNÉES
+  Effets sonores et musique : vent qui se lève, silence de la maison
+
+
+--- PLAN s10p8 · 06:39.01 → 06:40.92 (1.9 s) ---
+
+  Texte prononcé : Cette nuit-là, j'ai aperçu une lumière
+  Décor : la rue, la maison dorée floue derrière lui
+  Personnages : le narrateur (veste bleu nuit, écharpe grise), visage de trois quarts
+  Actions et expressions : il tourne la tête vers la fenêtre, surpris, puis ému
+  Mouvement de caméra : plan rapproché, lent glissement vers son visage
+  Éclairage : reflet doré sur son visage, bleu nuit autour
+  Effets visuels : profondeur de champ simulée (brume)
+  Sous-titres affichés : CETTE · NUIT-LÀ · J'AI · APERÇU · UNE · LUMIÈRE
+  Effets sonores et musique : souffle, vent
+
+
+--- PLAN s10p9 · 06:40.92 → 06:42.49 (1.6 s) ---
+
+  Texte prononcé : dans l'ancienne maison de ma mère.
+  Décor : la façade et la fenêtre de l'étage éclairée, une silhouette derrière le rideau
+  Personnages : une silhouette sombre à la fenêtre
+  Actions et expressions : la silhouette apparaît, puis s'efface
+  Mouvement de caméra : subjectif du narrateur, il avance vers la maison, léger tremblé
+  Éclairage : fenêtre dorée au centre, halo qui grandit
+  Effets visuels : tremblé de marche, vignette
+  Sous-titres affichés : DANS · L'ANCIENNE · MAISON · DE · MA · MÈRE
+  Effets sonores et musique : pas sur le gravier, vent, silence
+
+
+--- PLAN s10p10 · 06:42.49 → 06:46.41 (3.9 s) ---
+
+  Texte prononcé : J'y suis entré. La cuisine était exactement comme dans mes souvenirs.
+  Décor : le porche, la porte qui s'ouvre, puis la cuisine éclairée par la lampe
+  Personnages : le narrateur de dos franchit le seuil
+  Actions et expressions : il pousse la porte, entre, regarde autour de lui
+  Mouvement de caméra : travelling avant lent derrière lui, de la rue à l'intérieur
+  Éclairage : la nuit bleue devient miel, halo de la lampe
+  Effets visuels : poussière dorée, brume qui change de couleur
+  Sous-titres affichés : J'Y · SUIS · ENTRÉ · LA · CUISINE · ÉTAIT · EXACTEMENT · COMME · DANS · MES · SOUVENIRS
+  Effets sonores et musique : porte qui grince, pas sur le seuil, tic-tac de l'horloge
+
+
+--- PLAN s10p11 · 06:46.41 → 06:49.49 (3.1 s) ---
+
+  Texte prononcé : Une tasse, deux assiettes, un vieux calendrier.
+  Décor : la table de la cuisine sous la lampe : une tasse qui fume, DEUX assiettes, au mur un vieux calendrier et une horloge
+  Personnages : aucun (le narrateur hors champ)
+  Actions et expressions : la vapeur monte de la tasse
+  Mouvement de caméra : panoramique lent d'objet en objet : tasse, assiettes, calendrier
+  Éclairage : lampe suspendue, chaude, coins sombres
+  Effets visuels : poussière dorée, vapeur
+  Sous-titres affichés : UNE · TASSE · DEUX · ASSIETTES · UN · VIEUX · CALENDRIER
+  Effets sonores et musique : tic-tac, carillon d'enfance très doux
+
+
+--- PLAN s10p12 · 06:49.49 → 06:52.29 (2.8 s) ---
+
+  Texte prononcé : Et sur la table, une lettre portant mon prénom.
+  Décor : l'enveloppe posée sur la table, nom manuscrit, timbre, tampon
+  Personnages : aucun
+  Actions et expressions : —
+  Mouvement de caméra : travelling avant vers l'enveloppe, de plus en plus près
+  Éclairage : cône de la lampe sur la lettre
+  Effets visuels : vapeur de la tasse au fond, poussière
+  Sous-titres affichés : ET · SUR · LA · TABLE · UNE · LETTRE · PORTANT · MON · PRÉNOM
+  Effets sonores et musique : papier, silence
+
+
+--- PLAN s10p13 · 06:52.29 → 06:54.89 (2.6 s) ---
+
+  Texte prononcé : Je l'ai ouverte. Elle commençait par ces mots :
+  Décor : la cuisine, la lampe au-dessus de la table
+  Personnages : le narrateur de face, penché sur la lettre qu'il déplie
+  Actions et expressions : il ouvre l'enveloppe, regard grave, retient sa respiration
+  Mouvement de caméra : plan rapproché de face, pousse très lentement
+  Éclairage : reflet doré sous le visage, lampe en haut du cadre
+  Effets visuels : léger voile chaud
+  Sous-titres affichés : JE · L'AI · OUVERTE · ELLE · COMMENÇAIT · PAR · CES · MOTS
+  Effets sonores et musique : papier qui se déplie, silence
+
+
+--- PLAN s10p14 · 06:54.89 → 07:01.19 (6.3 s) ---
+
+  Texte prononcé : « Mon fils, si tu es revenu, c'est que tu as enfin grandi assez pour connaître la vérité. »
+  Décor : la lettre dépliée sur la table : « Mon fils, si tu es revenu, c'est que tu as enfin grandi assez pour connaître la vérité. »
+  Personnages : le narrateur, penché, de dos en haut du cadre
+  Actions et expressions : ses mains tiennent le papier, il lit
+  Mouvement de caméra : par-dessus son épaule, descente lente et inclinée vers la lettre jusqu'à l'écriture
+  Éclairage : de plus en plus chaude, dorée et mélancolique, halo autour du papier
+  Effets visuels : voile doré croissant, fondu de sortie
+  Sous-titres affichés : MON · FILS · SI · TU · ES · REVENU · C'EST · QUE · TU · AS · ENFIN · GRANDI · ASSEZ · POUR · CONNAÎTRE · LA · VÉRITÉ
+  Effets sonores et musique : musique presque inaudible, tic-tac, papier
+
+
+==============================================================================
+SCÈNE 11 — RÈGLE N°10 : NE JAMAIS OUBLIER LE JOUR DE SON ANNIVERSAIRE  (07:01.25 → 07:53.31)
+==============================================================================
+
+NARRATION DE LA SCÈNE : La dixième règle était la plus simple : ne jamais oublier son anniversaire. Dans cette ville, oublier la date de naissance de quelqu'un signifiait commencer à l'effacer de sa propre mémoire. J'ai ouvert la boîte. À l'intérieur, il y avait des dizaines de lettres, toutes écrites par ma mère. Elles racontaient une histoire que personne ne m'avait jamais racontée. J'avais eu un petit frère. Il était mort quand nous étions enfants, dans un accident dont je ne me souvenais pas. Ma mère avait passé des années à essayer de préserver ses souvenirs. Mais elle avait découvert quelque chose de terrible : chaque fois qu'elle se souvenait de lui, elle oubliait progressivement une partie de moi. Les règles de la ville n'étaient pas destinées à protéger ses habitants d'un monstre. Elles avaient été créées pour empêcher les souvenirs de disparaître. Et ma mère avait participé à leur création. Mais il restait une dernière lettre. Elle était datée du jour de mon anniversaire.
+
+
+--- PLAN s11p1 · 07:01.19 → 07:05.97 (4.8 s) ---
+
+  Texte prononcé : La dixième règle était la plus simple : ne jamais oublier son anniversaire.
+  Décor : chambre d'enfant abandonnée vue depuis le couloir sombre, parquet poussiéreux, jouets cubiques, dessins aux murs, fenêtre qui laisse entrer un couchant doré
+  Personnages : le narrateur sur le seuil, de dos
+  Actions et expressions : il hésite avant d'entrer
+  Mouvement de caméra : travelling avant lent depuis le couloir, très large
+  Éclairage : faisceaux dorés dans la poussière, couloir noir
+  Effets visuels : fondu d'entrée, vignette
+  Sous-titres affichés : LA · DIXIÈME · RÈGLE · ÉTAIT · LA · PLUS · SIMPLE · NE · JAMAIS · OUBLIER · SON · ANNIVERSAIRE
+  Effets sonores et musique : silence, vent léger, une lame qui craque
+
+
+--- PLAN s11p2 · 07:05.97 → 07:09.33 (3.4 s) ---
+
+  Texte prononcé : Dans cette ville, oublier la date de naissance de quelqu'un signifiait
+  Décor : le grand mur de dessins d'enfant (la maison, la famille, le petit frère, un soleil), lit à droite
+  Personnages : le narrateur qui avance vers le mur
+  Actions et expressions : il regarde les dessins, le visage grave
+  Mouvement de caméra : travelling latéral lent le long du mur
+  Éclairage : couchant doré rasant, poussière
+  Effets visuels : poussière en suspension
+  Sous-titres affichés : DANS · CETTE · VILLE · OUBLIER · LA · DATE · DE · NAISSANCE · DE · QUELQU'UN · SIGNIFIAIT
+  Effets sonores et musique : craquement du parquet, pas lents
+
+
+--- PLAN s11p3 · 07:09.33 → 07:12.23 (2.9 s) ---
+
+  Texte prononcé : commencer à l'effacer de sa propre mémoire.
+  Décor : mur de dessins, un autoportrait bleu du narrateur enfant au centre
+  Personnages : le narrateur de dos devant le mur
+  Actions et expressions : il tend presque la main vers son propre dessin
+  Mouvement de caméra : par-dessus l'épaule, avance lentement
+  Éclairage : poussière dorée
+  Effets visuels : vignette
+  Sous-titres affichés : COMMENCER · À · L'EFFACER · DE · SA · PROPRE · MÉMOIRE
+  Effets sonores et musique : silence pesant
+
+
+--- PLAN s11p4 · 07:12.23 → 07:13.55 (1.3 s) ---
+
+  Texte prononcé : J'ai ouvert la boîte.
+  Décor : la vieille boîte métallique, rouillée, posée sur le tapis rond
+  Personnages : le narrateur assis devant
+  Actions et expressions : il soulève le couvercle, une lueur monte
+  Mouvement de caméra : plan rapproché bas, léger mouvement vers la boîte
+  Éclairage : lueur dorée qui jaillit de l'intérieur
+  Effets visuels : poussière, halo
+  Sous-titres affichés : J'AI · OUVERT · LA · BOÎTE
+  Effets sonores et musique : grincement du couvercle en métal
+
+
+--- PLAN s11p5 · 07:13.55 → 07:17.78 (4.2 s) ---
+
+  Texte prononcé : À l'intérieur, il y avait des dizaines de lettres, toutes écrites par ma mère.
+  Décor : l'intérieur de la boîte, des dizaines de lettres crème, un ruban rouge
+  Personnages : le narrateur (mains qui fouillent)
+  Actions et expressions : il passe les doigts sur les enveloppes
+  Mouvement de caméra : plongée lente qui descend vers les lettres
+  Éclairage : lueur chaude de la boîte sur les enveloppes
+  Effets visuels : halo doré, poussière
+  Sous-titres affichés : À · L'INTÉRIEUR · IL · Y · AVAIT · DES · DIZAINES · DE · LETTRES · TOUTES · ÉCRITES · PAR · MA · MÈRE
+  Effets sonores et musique : froissement de papier
+
+
+--- PLAN s11p6 · 07:17.78 → 07:21.13 (3.4 s) ---
+
+  Texte prononcé : Elles racontaient une histoire que personne ne m'avait jamais racontée.
+  Décor : le bureau d'enfant, une lampe verte allumée, une pile de lettres, le mur de dessins derrière
+  Personnages : la mère (cardigan vert, tresse) assise, qui écrit
+  Actions et expressions : sa main court sur le papier, un petit sourire triste
+  Mouvement de caméra : travelling latéral lent, flou lumineux de souvenir
+  Éclairage : halo blanc-doré, voile flou, lampe chaude
+  Effets visuels : voile de souvenir, poussière dorée
+  Sous-titres affichés : ELLES · RACONTAIENT · UNE · HISTOIRE · QUE · PERSONNE · NE · M'AVAIT · JAMAIS · RACONTÉE
+  Effets sonores et musique : plume sur le papier, nappe douce
+
+
+--- PLAN s11p7 · 07:21.13 → 07:22.65 (1.5 s) ---
+
+  Texte prononcé : J'avais eu un petit frère.
+  Décor : le tapis rond, des cubes en désordre, la lumière de la fenêtre
+  Personnages : le petit frère (pull corail) qui empile des cubes, translucide
+  Actions et expressions : il rit, concentré sur sa tour de cubes
+  Mouvement de caméra : plan bas, orbite douce autour de l'enfant
+  Éclairage : halo blanc-doré, voile de souvenir
+  Effets visuels : voile flou, poussière dorée
+  Sous-titres affichés : J'AVAIS · EU · UN · PETIT · FRÈRE
+  Effets sonores et musique : carillon d'enfance, petit rire lointain
+
+
+--- PLAN s11p8 · 07:22.65 → 07:25.29 (2.6 s) ---
+
+  Texte prononcé : Il était mort quand nous étions enfants, dans un accident dont
+  Décor : la porte ouverte sur le couloir, un tricycle d'enfant au sol, une balle rouge, une lampe au fond
+  Personnages : le petit frère qui court vers la porte puis disparaît dans le noir
+  Actions et expressions : l'enfant s'éloigne en courant, la lampe vacille et s'éteint ; on ne voit rien de l'accident
+  Mouvement de caméra : travelling latéral lent vers la porte
+  Éclairage : lampe du couloir qui vacille puis s'éteint, le couloir devient noir
+  Effets visuels : halo qui se rétracte, voile
+  Sous-titres affichés : IL · ÉTAIT · MORT · QUAND · NOUS · ÉTIONS · ENFANTS · DANS · UN · ACCIDENT · DONT
+  Effets sonores et musique : pas d'enfant qui courent, un souffle coupé, silence
+
+
+--- PLAN s11p9 · 07:25.29 → 07:26.41 (1.1 s) ---
+
+  Texte prononcé : je ne me souvenais pas.
+  Décor : la chambre en arrière-plan, flou doré
+  Personnages : le narrateur, gros plan sur son visage
+  Actions et expressions : regard vide, il cherche un souvenir qui ne vient pas
+  Mouvement de caméra : gros plan, très léger rapprochement
+  Éclairage : lumière dorée sur la joue
+  Effets visuels : vignette
+  Sous-titres affichés : JE · NE · ME · SOUVENAIS · PAS
+  Effets sonores et musique : respiration lente
+
+
+--- PLAN s11p10 · 07:26.41 → 07:30.04 (3.6 s) ---
+
+  Texte prononcé : Ma mère avait passé des années à essayer de préserver ses souvenirs.
+  Décor : le bureau et sa lampe verte, les lettres empilées, le mur de dessins juste derrière
+  Personnages : la mère qui écrit de longues lettres
+  Actions et expressions : elle relit, ajoute une ligne, les années passent sur son visage
+  Mouvement de caméra : travelling lent derrière le bureau, vers son visage
+  Éclairage : lampe chaude, halo blanc-doré de souvenir
+  Effets visuels : voile de souvenir, poussière
+  Sous-titres affichés : MA · MÈRE · AVAIT · PASSÉ · DES · ANNÉES · À · ESSAYER · DE · PRÉSERVER · SES · SOUVENIRS
+  Effets sonores et musique : plume, tic-tac de pendule lointaine
+
+
+--- PLAN s11p11 · 07:30.04 → 07:32.02 (2.0 s) ---
+
+  Texte prononcé : Mais elle avait découvert quelque chose de terrible :
+  Décor : la lampe du bureau en flou chaud derrière
+  Personnages : la mère, gros plan sur son visage
+  Actions et expressions : elle lève les yeux, l'inquiétude se lit sur son visage
+  Mouvement de caméra : gros plan, très lent rapprochement
+  Éclairage : lampe chaude, halo de souvenir
+  Effets visuels : voile flou
+  Sous-titres affichés : MAIS · ELLE · AVAIT · DÉCOUVERT · QUELQUE · CHOSE · DE · TERRIBLE
+  Effets sonores et musique : silence, battement d'un cœur lointain
+
+
+--- PLAN s11p12 · 07:32.02 → 07:34.13 (2.1 s) ---
+
+  Texte prononcé : chaque fois qu'elle se souvenait de lui,
+  Décor : le tapis, des feuilles de dessin, des crayons
+  Personnages : le petit frère et le narrateur enfant qui dessinent côte à côte, translucides
+  Actions et expressions : ils colorient, la lumière les enveloppe
+  Mouvement de caméra : orbite basse lente autour d'eux
+  Éclairage : halo blanc-doré fort, voile flou
+  Effets visuels : voile de souvenir, poussière dorée
+  Sous-titres affichés : CHAQUE · FOIS · QU'ELLE · SE · SOUVENAIT · DE · LUI
+  Effets sonores et musique : crayons sur le papier, nappe douce
+
+
+--- PLAN s11p13 · 07:34.13 → 07:36.58 (2.4 s) ---
+
+  Texte prononcé : elle oubliait progressivement une partie de moi.
+  Décor : le mur de dessins, ceux du narrateur qui s'effacent peu à peu, ceux du petit frère qui restent vifs
+  Personnages : aucun (le narrateur enfant s'efface en arrière-plan)
+  Actions et expressions : les couleurs bleues pâlissent et disparaissent
+  Mouvement de caméra : avance lentement vers le mur
+  Éclairage : halo doré sur le mur, lumière qui baisse
+  Effets visuels : voile de souvenir
+  Sous-titres affichés : ELLE · OUBLIAIT · PROGRESSIVEMENT · UNE · PARTIE · DE · MOI
+  Effets sonores et musique : nappe qui s'éteint, un soupir
+
+
+--- PLAN s11p14 · 07:36.58 → 07:40.34 (3.8 s) ---
+
+  Texte prononcé : Les règles de la ville n'étaient pas destinées à protéger ses habitants d'un monstre.
+  Décor : la boîte ouverte, les lettres sur ses genoux, la fenêtre dorée derrière
+  Personnages : le narrateur assis, une lettre à la main
+  Actions et expressions : il relève la tête, l'idée se dessine, le visage s'attriste
+  Mouvement de caméra : plan rapproché, orbite lente
+  Éclairage : contre-jour doré de la fenêtre, lueur de la boîte
+  Effets visuels : poussière dorée
+  Sous-titres affichés : LES · RÈGLES · DE · LA · VILLE · N'ÉTAIENT · PAS · DESTINÉES · À · PROTÉGER · SES · HABITANTS · D'UN · MONSTRE
+  Effets sonores et musique : nappe tenue, respiration
+
+
+--- PLAN s11p15 · 07:40.34 → 07:44.29 (3.9 s) ---
+
+  Texte prononcé : Elles avaient été créées pour empêcher les souvenirs de disparaître.
+  Décor : toute la chambre vue de haut, la boîte ouverte, des lueurs dorées qui montent comme des souvenirs
+  Personnages : le narrateur minuscule au centre
+  Actions et expressions : immobile, entouré de lumière
+  Mouvement de caméra : grue qui recule et monte vers le coin de la pièce
+  Éclairage : lueurs dorées, rais de lumière de la fenêtre
+  Effets visuels : particules qui montent
+  Sous-titres affichés : ELLES · AVAIENT · ÉTÉ · CRÉÉES · POUR · EMPÊCHER · LES · SOUVENIRS · DE · DISPARAÎTRE
+  Effets sonores et musique : nappe lumineuse, léger carillon
+
+
+--- PLAN s11p16 · 07:44.29 → 07:47.23 (2.9 s) ---
+
+  Texte prononcé : Et ma mère avait participé à leur création.
+  Décor : le bureau, la lampe verte, des feuilles couvertes d'écriture
+  Personnages : la mère qui écrit, vue de trois quarts arrière
+  Actions et expressions : elle écrit avec détermination
+  Mouvement de caméra : par-dessus l'épaule, rapprochement lent
+  Éclairage : lampe chaude, halo de souvenir
+  Effets visuels : voile flou
+  Sous-titres affichés : ET · MA · MÈRE · AVAIT · PARTICIPÉ · À · LEUR · CRÉATION
+  Effets sonores et musique : plume qui court
+
+
+--- PLAN s11p17 · 07:47.23 → 07:49.14 (1.9 s) ---
+
+  Texte prononcé : Mais il restait une dernière lettre.
+  Décor : le bord de la boîte, une enveloppe au cachet de cire rouge qui dépasse des autres
+  Personnages : le narrateur (sa main)
+  Actions et expressions : sa main la saisit
+  Mouvement de caméra : plan serré, mouvement doux vers l'enveloppe
+  Éclairage : lueur chaude de la boîte
+  Effets visuels : poussière dorée
+  Sous-titres affichés : MAIS · IL · RESTAIT · UNE · DERNIÈRE · LETTRE
+  Effets sonores et musique : froissement de papier, cachet de cire qui craque
+
+
+--- PLAN s11p18 · 07:49.14 → 07:53.25 (4.1 s) ---
+
+  Texte prononcé : Elle était datée du jour de mon anniversaire.
+  Décor : l'enveloppe ancienne, cachet de cire rouge, date manuscrite, fond doré flou
+  Personnages : le narrateur en amorce
+  Actions et expressions : l'enveloppe tremble à peine entre ses doigts
+  Mouvement de caméra : gros plan quasi fixe, imperceptible avancée
+  Éclairage : lueur dorée sur le papier
+  Effets visuels : vignette
+  Sous-titres affichés : ELLE · ÉTAIT · DATÉE · DU · JOUR · DE · MON · ANNIVERSAIRE
+  Effets sonores et musique : silence de deux secondes
+
+
+==============================================================================
+SCÈNE 12 — LE RETOURNEMENT FINAL  (07:53.31 → 08:50.06)
+==============================================================================
+
+NARRATION DE LA SCÈNE : J'ai ouvert la dernière lettre. Ma mère m'expliquait qu'après la mort de mon frère, j'avais commencé à oublier son existence pour ne plus souffrir. Elle avait alors créé ces dix règles avec les habitants de la ville. Chaque règle protégeait un souvenir. Chaque catastrophe était une conséquence du fait de vouloir oublier quelqu'un trop longtemps. Mais la dernière phrase m'a complètement brisé. Elle disait : « Mon fils, ton frère n'est pas le seul que tu as oublié. Le jour où je suis partie, tu m'as demandé de te laisser tranquille. Tu ne voulais plus souffrir. Alors j'ai accepté de devenir un souvenir plutôt qu'une présence. » J'ai compris que ma mère n'avait pas disparu à cause des règles. Elle avait simplement attendu que je sois prêt à me souvenir d'elle. Le lendemain, j'ai laissé une lumière allumée dans notre maison. Pour la première fois, je n'avais plus peur qu'elle soit vide. Et maintenant, j'aimerais vous poser une question : si vous pouviez retrouver une seule personne que vous avez perdue, mais que vous deviez abandonner un souvenir précieux pour cela, est-ce que vous accepteriez ? Dites-moi votre réponse en commentaire.
+
+
+--- PLAN s12pa1 · 07:53.25 → 07:55.84 (2.6 s) ---
+
+  Texte prononcé : J'ai ouvert la dernière lettre. Ma mère m'expliquait
+  Décor : l'enveloppe qui s'ouvre et la lettre qui se déplie, fond doré
+  Personnages : le narrateur, mains tremblantes
+  Actions et expressions : il brise le cachet, déplie la feuille
+  Mouvement de caméra : par-dessus l'épaule, lent glissement
+  Éclairage : lueur dorée sur le papier
+  Effets visuels : poussière
+  Sous-titres affichés : J'AI · OUVERT · LA · DERNIÈRE · LETTRE · MA · MÈRE · M'EXPLIQUAIT
+  Effets sonores et musique : cachet qui craque, papier qui se déplie
+
+
+--- PLAN s12pa2 · 07:55.84 → 08:00.73 (4.9 s) ---
+
+  Texte prononcé : qu'après la mort de mon frère, j'avais commencé à oublier son existence pour ne plus souffrir.
+  Décor : le coin des jouets, cubes en désordre, le petit frère assis, la porte au fond
+  Personnages : le narrateur enfant qui tourne le dos aux jouets et s'éloigne, le petit frère qui le regarde partir
+  Actions et expressions : l'enfant s'en va sans se retourner, le frère reste seul
+  Mouvement de caméra : panoramique lent des jouets vers la porte
+  Éclairage : halo blanc-doré, voile de souvenir
+  Effets visuels : voile flou, poussière dorée
+  Sous-titres affichés : QU'APRÈS · LA · MORT · DE · MON · FRÈRE · J'AVAIS · COMMENCÉ · À · OUBLIER · SON · EXISTENCE · POUR · NE · PLUS · SOUFFRIR
+  Effets sonores et musique : cubes qui s'écroulent, pas qui s'éloignent
+
+
+--- PLAN s12pa3 · 08:00.73 → 08:03.93 (3.2 s) ---
+
+  Texte prononcé : Elle avait alors créé ces dix règles avec les habitants de la ville.
+  Décor : le bureau, le mur au-dessus couvert de dix cartons qui apparaissent un à un
+  Personnages : la mère qui écrit
+  Actions et expressions : chaque carton s'illumine à mesure qu'elle écrit
+  Mouvement de caméra : grue lente qui monte vers les cartons
+  Éclairage : lampe chaude, chaque carton jette un halo doré
+  Effets visuels : particules lumineuses
+  Sous-titres affichés : ELLE · AVAIT · ALORS · CRÉÉ · CES · DIX · RÈGLES · AVEC · LES · HABITANTS · DE · LA · VILLE
+  Effets sonores et musique : plume, petits tintements à chaque carton
+
+
+--- PLAN s12pa4 · 08:03.93 → 08:06.01 (2.1 s) ---
+
+  Texte prononcé : Chaque règle protégeait un souvenir.
+  Décor : les cartons des règles contre le mur, éclairés d'or
+  Personnages : aucun (la silhouette de la mère en flou)
+  Actions et expressions : de petites lueurs s'élèvent des cartons
+  Mouvement de caméra : gros plan sur les cartons, glissement lent
+  Éclairage : halos dorés
+  Effets visuels : lueurs qui montent
+  Sous-titres affichés : CHAQUE · RÈGLE · PROTÉGEAIT · UN · SOUVENIR
+  Effets sonores et musique : carillon doux
+
+
+--- PLAN s12pa5 · 08:06.01 → 08:10.53 (4.5 s) ---
+
+  Texte prononcé : Chaque catastrophe était une conséquence du fait de vouloir oublier quelqu'un trop longtemps.
+  Décor : la boîte ouverte floue derrière, la fenêtre dorée
+  Personnages : le narrateur, gros plan sur son visage penché sur la lettre
+  Actions et expressions : il lit, le visage se ferme, la gorge se serre
+  Mouvement de caméra : plan rapproché, avance lente
+  Éclairage : lueur chaude du papier sur son visage
+  Effets visuels : poussière dorée
+  Sous-titres affichés : CHAQUE · CATASTROPHE · ÉTAIT · UNE · CONSÉQUENCE · DU · FAIT · DE · VOULOIR · OUBLIER · QUELQU'UN · TROP · LONGTEMPS
+  Effets sonores et musique : respiration, nappe tenue
+
+
+--- PLAN s12pa6 · 08:10.53 → 08:13.05 (2.5 s) ---
+
+  Texte prononcé : Mais la dernière phrase m'a complètement brisé.
+  Décor : arrière-plan doré et flou
+  Personnages : le narrateur, très gros plan sur le visage
+  Actions et expressions : les larmes montent et coulent, le menton tremble
+  Mouvement de caméra : gros plan, lent rapprochement
+  Éclairage : lumière chaude sur les joues mouillées
+  Effets visuels : vignette, fondu doux des bords
+  Sous-titres affichés : MAIS · LA · DERNIÈRE · PHRASE · M'A · COMPLÈTEMENT · BRISÉ
+  Effets sonores et musique : un sanglot étouffé
+
+
+--- PLAN s12pa7 · 08:13.05 → 08:17.37 (4.3 s) ---
+
+  Texte prononcé : Elle disait : « Mon fils, ton frère n'est pas le seul que tu as oublié.
+  Décor : la lettre dépliée, l'écriture de la mère, fond doré
+  Personnages : les mains du narrateur
+  Actions et expressions : la feuille tremble légèrement
+  Mouvement de caméra : par-dessus l'épaule, plan serré, glisse vers le bas de la page
+  Éclairage : lueur dorée sur le papier
+  Effets visuels : poussière
+  Sous-titres affichés : ELLE · DISAIT · MON · FILS · TON · FRÈRE · N'EST · PAS · LE · SEUL · QUE · TU · AS · OUBLIÉ
+  Effets sonores et musique : papier qui tremble
+
+
+--- PLAN s12pa8 · 08:17.37 → 08:20.57 (3.2 s) ---
+
+  Texte prononcé : Le jour où je suis partie, tu m'as demandé de te laisser tranquille.
+  Décor : la porte ouverte sur le couloir sombre, la chambre en flou
+  Personnages : la mère sur le seuil, le narrateur enfant de dos qui ne se retourne pas
+  Actions et expressions : la mère tend la main, l'enfant reste immobile
+  Mouvement de caméra : travelling lent depuis la chambre vers la porte
+  Éclairage : halo blanc-doré autour de la mère, couloir noir
+  Effets visuels : voile de souvenir, poussière dorée
+  Sous-titres affichés : LE · JOUR · OÙ · JE · SUIS · PARTIE · TU · M'AS · DEMANDÉ · DE · TE · LAISSER · TRANQUILLE
+  Effets sonores et musique : porte qui grince, silence
+
+
+--- PLAN s12pa9 · 08:20.57 → 08:22.05 (1.5 s) ---
+
+  Texte prononcé : Tu ne voulais plus souffrir.
+  Décor : fond doré flou
+  Personnages : le narrateur, gros plan
+  Actions et expressions : il ferme les yeux, une larme glisse
+  Mouvement de caméra : gros plan, presque fixe
+  Éclairage : lumière chaude sur le visage
+  Effets visuels : vignette
+  Sous-titres affichés : TU · NE · VOULAIS · PLUS · SOUFFRIR
+  Effets sonores et musique : respiration tremblante
+
+
+--- PLAN s12pa10 · 08:22.05 → 08:23.41 (1.4 s) ---
+
+  Texte prononcé : Alors j'ai accepté de devenir
+  Décor : la fin de la lettre, la phrase de la mère, fond doré
+  Personnages : les mains du narrateur
+  Actions et expressions : le pouce effleure les mots
+  Mouvement de caméra : par-dessus l'épaule, plan serré
+  Éclairage : lueur dorée sur la page
+  Effets visuels : poussière
+  Sous-titres affichés : ALORS · J'AI · ACCEPTÉ · DE · DEVENIR
+  Effets sonores et musique : silence, nappe qui monte
+
+
+--- PLAN s12pa11 · 08:23.41 → 08:25.97 (2.6 s) ---
+
+  Texte prononcé : un souvenir plutôt qu'une présence. »
+  Décor : le seuil de la porte, le couloir noir
+  Personnages : la mère qui recule dans le couloir et se dissout en lumière dorée
+  Actions et expressions : elle sourit doucement, sa silhouette se défait en particules
+  Mouvement de caméra : travelling lent et plongeant vers le seuil
+  Éclairage : halo blanc-doré qui s'éteint en particules
+  Effets visuels : particules dorées, voile de souvenir
+  Sous-titres affichés : UN · SOUVENIR · PLUTÔT · QU'UNE · PRÉSENCE
+  Effets sonores et musique : nappe lumineuse qui s'éloigne
+
+
+--- PLAN s12pa12 · 08:25.97 → 08:28.89 (2.9 s) ---
+
+  Texte prononcé : J'ai compris que ma mère n'avait pas disparu à cause des règles.
+  Décor : la chambre dorée en arrière-plan
+  Personnages : le narrateur, plan émotionnel sur son visage en larmes
+  Actions et expressions : il relève la tête, un sourire fragile à travers les larmes
+  Mouvement de caméra : orbite lente autour du visage
+  Éclairage : de plus en plus chaude, contre-jour doré
+  Effets visuels : poussière dorée, halo
+  Sous-titres affichés : J'AI · COMPRIS · QUE · MA · MÈRE · N'AVAIT · PAS · DISPARU · À · CAUSE · DES · RÈGLES
+  Effets sonores et musique : accord doux qui monte
+
+
+--- PLAN s12pa13 · 08:28.89 → 08:32.13 (3.2 s) ---
+
+  Texte prononcé : Elle avait simplement attendu que je sois prêt à me souvenir d'elle.
+  Décor : le tapis, la boîte ouverte, la fenêtre aux faisceaux dorés
+  Personnages : le narrateur assis, la mère et le petit frère en apparition lumineuse tout autour de lui
+  Actions et expressions : la mère sourit, le petit frère lui sourit, le narrateur sourit en pleurant
+  Mouvement de caméra : grue lente qui recule et s'élève, orbite douce
+  Éclairage : halo doré énorme, tout se fond dans la lumière ; fondu blanc-doré à la fin
+  Effets visuels : particules, voile de souvenir, flash blanc-doré en sortie
+  Sous-titres affichés : ELLE · AVAIT · SIMPLEMENT · ATTENDU · QUE · JE · SOIS · PRÊT · À · ME · SOUVENIR · D'ELLE
+  Effets sonores et musique : nappe lumineuse qui s'ouvre, carillon d'enfance
+
+
+--- PLAN s12p21 · 08:32.13 → 08:35.13 (3.0 s) ---
+
+  Texte prononcé : Le lendemain, j'ai laissé une lumière allumée dans notre maison.
+  Décor : la grande place au lever du soleil, pavés dorés, longues ombres, les dix panneaux visibles au fond, « notre maison » à gauche avec sa fenêtre allumée
+  Personnages : le narrateur qui marche vers la maison
+  Actions et expressions : sérénité
+  Mouvement de caméra : plan large, léger travelling avant
+  Éclairage : soleil doux et bas, brume dorée, oiseaux
+  Effets visuels : poussière lumineuse
+  Sous-titres affichés : LE · LENDEMAIN · J'AI · LAISSÉ · UNE · LUMIÈRE · ALLUMÉE · DANS · NOTRE · MAISON
+  Effets sonores et musique : oiseaux, vent doux
+
+
+--- PLAN s12p22 · 08:35.13 → 08:38.33 (3.2 s) ---
+
+  Texte prononcé : Pour la première fois, je n'avais plus peur qu'elle soit vide.
+  Décor : la façade de la maison éclairée par le soleil, fenêtre allumée, rideau, fleurs
+  Personnages : le narrateur de face, le soleil dans son dos
+  Actions et expressions : apaisement, sourire à peine esquissé
+  Mouvement de caméra : gros plan visage, travelling avant doux
+  Éclairage : contre-jour doré, halo
+  Effets visuels : poussière dorée
+  Sous-titres affichés : POUR · LA · PREMIÈRE · FOIS · JE · N'AVAIS · PLUS · PEUR · QU'ELLE · SOIT · VIDE
+  Effets sonores et musique : oiseaux
+
+
+--- PLAN s12p23 · 08:38.33 → 08:40.50 (2.2 s) ---
+
+  Texte prononcé : Et maintenant, j'aimerais vous poser une question :
+  Décor : la façade de « notre maison », la fenêtre éclairée et son rideau, le soleil sur les briques
+  Personnages : le narrateur de dos au premier plan
+  Actions et expressions : il regarde la fenêtre
+  Mouvement de caméra : par-dessus l'épaule, avance lente
+  Éclairage : or du matin, ombres longues
+  Effets visuels : poussière
+  Sous-titres affichés : ET · MAINTENANT · J'AIMERAIS · VOUS · POSER · UNE · QUESTION
+  Effets sonores et musique : oiseaux
+
+
+--- PLAN s12p24 · 08:40.50 → 08:42.83 (2.3 s) ---
+
+  Texte prononcé : si vous pouviez retrouver une seule personne que vous
+  Décor : la place à l'aube, la maison dorée dans le fond, longues ombres
+  Personnages : le narrateur de profil, qui regarde la fenêtre
+  Actions et expressions : le regard qui espère
+  Mouvement de caméra : latérale, orbite lente
+  Éclairage : or doux, brume
+  Effets visuels : poussière
+  Sous-titres affichés : SI · VOUS · POUVIEZ · RETROUVER · UNE · SEULE · PERSONNE · QUE · VOUS
+  Effets sonores et musique : vent léger
+
+
+--- PLAN s12p25 · 08:42.83 → 08:44.98 (2.1 s) ---
+
+  Texte prononcé : avez perdue, mais que vous deviez abandonner un
+  Décor : la fenêtre éclairée, le rideau, les fleurs sur le rebord
+  Personnages : la silhouette translucide de la mère derrière le rideau (cardigan vert, tresse)
+  Actions et expressions : elle apparaît, immobile, douce
+  Mouvement de caméra : travelling avant lent sur la fenêtre
+  Éclairage : lumière chaude dans la fenêtre, soleil sur la façade
+  Effets visuels : halo, poussière dorée
+  Sous-titres affichés : AVEZ · PERDUE · MAIS · QUE · VOUS · DEVIEZ · ABANDONNER · UN
+  Effets sonores et musique : nappe douce, oiseaux
+
+
+--- PLAN s12p26 · 08:44.98 → 08:46.55 (1.6 s) ---
+
+  Texte prononcé : souvenir précieux pour cela,
+  Décor : la fenêtre en gros plan, le rideau qui se soulève
+  Personnages : la mère, qui s'efface doucement
+  Actions et expressions : elle disparaît derrière le rideau
+  Mouvement de caméra : cadrage fixe très lent, légère dérive
+  Éclairage : halo doré
+  Effets visuels : poussière lumineuse
+  Sous-titres affichés : SOUVENIR · PRÉCIEUX · POUR · CELA
+  Effets sonores et musique : souffle, nappe douce
+
+
+--- PLAN s12p27 · 08:46.55 → 08:47.65 (1.1 s) ---
+
+  Texte prononcé : est-ce que vous accepteriez
+  Décor : fond de façade dorée floue, halo du soleil
+  Personnages : le narrateur, sourire apaisé, yeux brillants
+  Actions et expressions : il pose la question au spectateur
+  Mouvement de caméra : gros plan, avance imperceptible
+  Éclairage : contre-jour doré
+  Effets visuels : poussière
+  Sous-titres affichés : EST-CE · QUE · VOUS · ACCEPTERIEZ ?
+  Effets sonores et musique : oiseaux lointains
+
+
+--- PLAN s12p28 · 08:47.65 → 08:53.61 (6.0 s) ---
+
+  Texte prononcé : ? Dites-moi votre réponse en commentaire.
+  Décor : la maison, la place, les dix panneaux, puis toute la ville cubique au soleil levant
+  Personnages : le narrateur, de plus en plus petit devant sa maison
+  Actions et expressions : immobile
+  Mouvement de caméra : travelling arrière qui s'élève et révèle toute la ville
+  Éclairage : soleil doré, brume
+  Effets visuels : fondu au noir jusqu'à la fin de la vidéo
+  Sous-titres affichés : DITES-MOI · VOTRE · RÉPONSE · EN · COMMENTAIRE
+  Effets sonores et musique : oiseaux, vent, silence final
