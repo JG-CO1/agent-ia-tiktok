@@ -40,7 +40,7 @@ export const NAR_2: V3 = [2.6, 0, 19.6];
 export const SERV_0: V3 = [15.6, 0, 27.0];
 export const SERV_2: V3 = [3.7, 0, 24.5];
 export const CUISINIER_P: V3 = [-2.0, 0, -29.5];
-export const Y_ASSIETTE = TABLE_H + 0.1;
+export const Y_ASSIETTE = TABLE_H + 0.06;
 
 /** Assiettes de la famille : [x, z] sur la table (côté fond z - 0,55 ; côté entrée z + 0,55). */
 export const ASSIETTES_FAM: Array<{ id: "pere" | "vide" | "mere" | "enfant"; p: V3 }> = [
