@@ -322,7 +322,7 @@ export const PLANS: PlanGen[] = [
   P("s08p5", t(SOCLE, "la statue, lèvres qui bougent, lueur dorée sur le visage", "« Si tu m'entends, mon grand… » : le visage parle, grains d'or", "gros plan de face sur le visage qui parle, poussée très lente"), 7, 22, (c) => {
     const k = lisse(c.p);
     const s = sta(c);
-    return etat(c, viser([s.visage[0] + mel(1.8, 1.2, k), s.visage[1] - mel(1.5, 1.2, k), s.visage[2] + mel(3.5, 3.0, k)], s.visage, mel(32, 27, k), 0.5, 0.47), 0.4);
+    return etat(c, viser([s.visage[0] + mel(3.6, 2.8, k), s.visage[1] - mel(2.4, 2.2, k), s.visage[2] + mel(2.8, 2.4, k)], s.visage, mel(36, 31, k), 0.5, 0.5), 0.4);
   }),
   P("s08p6", t(SOCLE, "le garçon, la main de pierre sur son bonnet, il pleure à demi", "« c'est que tu as désobéi » : son visage, la peur, puis le soulagement", "gros plan de profil sur le garçon, la main au-dessus"), 7, 27, (c) => {
     const k = lisse(c.p);
@@ -341,7 +341,8 @@ export const PLANS: PlanGen[] = [
   }),
   P("s09p2", t(SOCLE, "la statue penchée, la main sur la tête du garçon", "« les mots pour mes dix ans, pour mes chagrins » : les deux, de profil", "plan latéral moyen, très lente dérive"), 8, 5, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([9.2, 4.2, 4.6], [7.8, 4.3, 4.2], k), [0, 4.6, 2.9], mel(48, 44, k), 0.5, 0.47), 0.42);
+    const s = sta(c);
+    return etat(c, viser(mel3([s.visage[0] - 3.8, s.visage[1] - 1.5, s.visage[2] + 3.4], [s.visage[0] - 3.0, s.visage[1] - 1.3, s.visage[2] + 3.0], k), mel3([s.visage[0], s.visage[1] + 0.7, s.visage[2]], teteDe(c, "gar"), 0.35), mel(50, 46, k), 0.5, 0.47), 0.42);
   }),
   P("s09p3", t(SOCLE, "la statue, visage doux qui parle, lueur dorée", "« Maman lui avait appris » : le visage tendre de la statue", "gros plan sur le visage, glissé latéral lent"), 8, 14, (c) => {
     const k = lisse(c.p);
