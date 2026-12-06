@@ -244,7 +244,7 @@ export function construireTheatre(): ZonesTheatre {
   // balcon : sol, rampe de sièges, garde-corps rouge et or, colonnes
   bx(b, -22.5, 22.5, 10.2, 11, 36, 47, "#3A1A1E", { cell: 4 });
   bx(b, -22.5, 22.5, 11, 11.4, 36, 47, "#58181E", { cell: 4 });
-  bx(b, -22.5, 22.5, 8.0, 10.3, 36, 47, "#241214", { cell: 5 });
+  bx(b, -22.5, 22.5, 9.6, 10.3, 36, 47, "#241214", { cell: 5 });
   bx(b, -22.5, 22.5, 11.4, 13.3, 36, 36.6, ROUGE[1], { cell: 4 });
   bx(b, -22.5, 22.5, 13.3, 13.7, 35.9, 36.9, OR, { cell: 4 });
   for (const x of [-15, -5, 5, 15]) bx(b, x - 0.8, x + 0.8, 5, 10.3, 36.1, 37.5, "#6A4A2C", { cell: 4 });
