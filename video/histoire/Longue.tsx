@@ -17,7 +17,7 @@ ensureFonts();
  * Format « longue » : vidéo YouTube 16:9 (1920×1080) — un film d'animation 3D en blocs, narration continue, sous-titres de 1 à 2 lignes calés sur les mots.
  * La mise en scène vit dans video/histoire/blocs/conte/longue/ (un dossier par lieu ; contrat dans contrat.ts).
  */
-export type LongueSpec = RecitBlocs & { prononciation?: Record<string, string> };
+export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string> };
 export type MiniatureLongue = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue };
 
