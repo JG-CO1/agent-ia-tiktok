@@ -202,7 +202,7 @@
     ],
     "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 66,
@@ -212,15 +212,15 @@
     "youtube": {
       "id": "T59y4_wl2l4",
       "url": "https://youtube.com/shorts/T59y4_wl2l4",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-06T17:15:00Z",
-      "verifie_le": "2026-12-03T17:09:36.893Z"
+      "verifie_le": "2026-12-06T18:01:31.095Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7716240482480834582",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-06T17:17:35.947Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-06T18:01:38.280Z"
     },
     "instagram": {
       "conteneur": "18178554364415126",
@@ -280,6 +280,11 @@
       "date": "2026-12-06T17:18:34.602Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-06T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgnX0ZYi6vy/"
+    },
+    {
+      "date": "2026-12-06T18:01:31.095Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

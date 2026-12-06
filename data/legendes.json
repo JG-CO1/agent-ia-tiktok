@@ -25,7 +25,7 @@
       "format": "actu",
       "heure_tiktok": "2026-12-06T17:15:00.000Z",
       "etat": "a_publier",
-      "arrivee_confirmee": false,
+      "arrivee_confirmee": true,
       "legende": "Claude Code 2.1.335 ajoute claude mcp add --web : un serveur MCP distant devient un connecteur claude.ai depuis ton terminal, sur les offres payantes. Tu branches quel serveur MCP en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Quel serveur MCP tu branches en premier ?"
     },
