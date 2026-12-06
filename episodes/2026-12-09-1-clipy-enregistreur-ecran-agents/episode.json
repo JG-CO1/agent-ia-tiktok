@@ -195,8 +195,21 @@
     ],
     "commentaire_epingle": "Quel bug tu montrerais en premier à ton agent ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 80,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/80",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "pRpbUWg_zOk",
+      "url": "https://youtube.com/shorts/pRpbUWg_zOk",
+      "statut": "programme",
+      "verifie_le": "2026-12-06T13:55:22.665Z",
+      "programme_pour": "2026-12-09T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-06T13:16:35.607Z",
@@ -252,6 +265,16 @@
       "date": "2026-12-06T13:26:39.844Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-06T13:54:50.437Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/80"
+    },
+    {
+      "date": "2026-12-06T13:55:22.665Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-09T09:00:00+01:00"
     }
   ]
 }

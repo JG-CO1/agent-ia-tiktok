@@ -172,8 +172,21 @@
     ],
     "commentaire_epingle": "Quelle commande tu cherches toujours dans /help ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 82,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/82",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "HM1r7ovMoPQ",
+      "url": "https://youtube.com/shorts/HM1r7ovMoPQ",
+      "statut": "programme",
+      "verifie_le": "2026-12-06T13:56:55.619Z",
+      "programme_pour": "2026-12-09T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-06T13:16:37.000Z",
@@ -229,6 +242,16 @@
       "date": "2026-12-06T13:52:41.120Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-06T13:56:23.447Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/82"
+    },
+    {
+      "date": "2026-12-06T13:56:55.619Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-09T19:00:00+01:00"
     }
   ]
 }
