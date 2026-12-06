@@ -402,3 +402,6 @@
 {"date":"2026-12-06T14:01:02.909Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-06T14:01:04.401Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-06T14:01:04.848Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-06T15:41:13.673Z","niveau":"ok","etape":"stats","message":"58 épisode(s) suivis"}
+{"date":"2026-12-06T15:41:14.279Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-06.md (44 vidéo(s))"}
+{"date":"2026-12-06T15:41:14.622Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier"}
