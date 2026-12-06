@@ -131,13 +131,13 @@ export const PLANS = [
   // 5 — « Un commerçant m'a raconté l'histoire de son frère » : par-dessus l'épaule du narrateur, le commerçant devant sa boutique
   PL("place", "s03p5", "Décor : devant la boutique au rideau de fer à demi baissé, l'auvent rayé, l'enseigne éclairée | Personnages : le commerçant (tablier, mains qui parlent) face au narrateur de dos, carnet à la main | Action/expressions : le commerçant raconte, grave | Caméra : par-dessus l'épaule, avance lente | Lumière : lanterne de la boutique, brume orange | Effets : brume | Son : voix étouffée, grincement de rideau", S2, 36, (c) => {
     const k = lisse(c.p);
-    return E("heure", V(mel3([36.4, 3.5, -5.0], [38.8, 3.2, -6.6], k), [48.6, 2.7, -8.5], mel(42, 36, k), 0.43));
+    return E("heure", V(mel3([30.5, 4.0, -3.4], [33.5, 3.6, -5.2], k), [47.2, 2.6, -8.5], mel(44, 38, k), 0.43));
   }),
   // 6 — « il avait entendu quelqu'un l'appeler depuis la rue » : la ruelle, une silhouette noire au loin
   PL("place", "s03p6", "Décor : une ruelle étroite entre deux immeubles, brume orange, lampadaires lointains, un seul halo | Personnages : une silhouette noire aux yeux blancs, immobile au fond de la ruelle | Action/expressions : elle apparaît dans la brume | Caméra : travelling avant très lent dans l'axe de la ruelle | Lumière : contre-jour orange, silhouette sombre | Effets : brume épaisse, vignette | Son : voix lointaine, souffle", S2, 44, (c) => {
     const k = lisse(c.p);
-    const a = polaire(144, mel(34, 40, k));
-    const l = polaire(144, 62);
+    const a = polaire(139, mel(34, 40, k));
+    const l = polaire(144, 64);
     return E("heure", V([a[0], mel(3.0, 3.4, k), a[2]], [l[0], 3.2, l[2]], 42, 0.42), { fx: { vignette: 0.5 }, br: ["#4A2840", 26, 150] });
   }),
   // 7 — « C'était exactement sa voix. Il avait répondu. » : le commerçant, visage qui se décompose
@@ -176,7 +176,7 @@ export const PLANS = [
   // 13 — « Et je me suis rendu compte d'une chose : elle ne m'appelait jamais par mon prénom » : gros plan sur la bouche puis le visage
   PL("place", "s03p13", "Décor : fond de brume orange | Personnages : le narrateur en très gros plan, la bouche qui tremble, les yeux humides | Action/expressions : il comprend | Caméra : gros plan sur la bouche, recul lent qui découvre le visage | Lumière : chaude, contre-jour | Effets : vignette serrée | Son : souffle", S2, 121, (c) => {
     const k = lisse(c.p);
-    return E("heure", V(devant(c, mel(1.9, 3.6, k), mel(2.25, 2.5, k), 0.1), tete(c, mel(2.2, 2.35, k)), mel(26, 32, k), 0.42), { fx: { vignette: 0.58 } });
+    return E("heure", V(devant(c, mel(1.9, 3.6, k), mel(2.25, 2.5, k), 0.1), tete(c, mel(2.2, 2.35, k)), mel(26, 32, k), mel(0.36, 0.42, k)), { fx: { vignette: 0.58 } });
   }),
   // 14 — « Elle disait toujours : mon petit » : il s'enfuit, l'horloge sonne toujours, grue sur la tour
   PL("place", "s03p14", "Décor : la place de nuit, l'horloge qui continue de sonner, ondes de lumière sur les pavés | Personnages : le narrateur qui s'enfuit vers le centre de la place | Action/expressions : course, peur | Caméra : derrière lui, travelling d'accompagnement qui s'élève et révèle la tour | Lumière : brume orange, cadran doré | Effets : onde de choc à chaque coup | Son : coups de l'horloge, pas précipités", S2, 137, (c) => {
@@ -184,7 +184,7 @@ export const PLANS = [
     const p = narP(c);
     const u: V3 = [Math.sin((144 * PI) / 180), 0, -Math.cos((144 * PI) / 180)];
     const d = mel(8, 14, k);
-    return E("heure", V([p[0] + u[0] * d, mel(3.4, 12, k), p[2] + u[2] * d], mel3([p[0], 2.2, p[2]], [TOUR.p[0] * 0.7, 15, TOUR.p[2] * 0.7], k * 0.6), mel(52, 58, k), 0.45), { fx: { vignette: 0.5 } });
+    return E("heure", V([p[0] + u[0] * d, mel(3.4, 8.5, k), p[2] + u[2] * d], mel3([p[0], 2.2, p[2]], [TOUR.p[0] * 0.7, 12, TOUR.p[2] * 0.7], k * 0.35), mel(52, 58, k), 0.45), { fx: { vignette: 0.5 } });
   }),
 
   // ================================================================== SCÈNE 11 — l'aube devant « notre maison » (à partir de « Le lendemain »)

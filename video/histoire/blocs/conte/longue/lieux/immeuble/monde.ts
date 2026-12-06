@@ -218,8 +218,6 @@ export function construireImmeuble(): ZonesImmeuble {
   // banc, plantes et seaux le long du couloir
   bx(b, 3.2, 4.2, 0, 0.6, -33.6, -30.4, "#6B4A2C", { cell: 3.8 });
   bx(b, 3.2, 4.2, 0.6, 0.72, -33.6, -30.4, "#8A6038", { cell: 3.8 });
-  b.cylindre([3.7, 0, -35.8], 0.45, 0.8, "#B8452F", 10);
-  b.boule([3.7, 1.35, -35.8], [0.9, 0.8, 0.9], "#3E9B4B", 1);
 
   // =============================================================== APPARTEMENT BLANC
   const zF = APP_FOND;

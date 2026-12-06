@@ -374,6 +374,17 @@ function genererQuartier() {
     const b = vent(8, 55, 70, 260, 2);
     out("souffle-vide", b, 0.4);
   }
+  // tonnerre : craquement sec puis grondement qui roule
+  {
+    const b = buf(4.2);
+    ajouter(b, bande(0.12, 95, () => 2400, 1.0, (t) => expo(t, 0.03)), 0, 0.8);
+    ajouter(b, bruit(4.2, 96, () => 180, () => 0.5).map((v, i) => v * expo(i / SR, 1.1) * att(i / SR, 0.05)) as Float32Array, 0.05, 1.0);
+    for (let i = 0; i < b.length; i++) {
+      const t = i / SR;
+      b[i] += sin(48 - 8 * t, t) * expo(t, 0.9) * att(t, 0.08) * 0.8 + sin(31, t, 3) * expo(t, 1.3) * att(t, 0.15) * 0.5;
+    }
+    out("tonnerre", fondu(b, 0.002, 0.8), 0.85);
+  }
 }
 
 // ============================================================================ aides propres au script

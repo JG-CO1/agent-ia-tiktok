@@ -18,10 +18,19 @@ import { BALLE, BOITE, CHAISE, CHARNIERE, COULOIR, FEN, LAMPE_B, LAMPE_COULOIR, 
 import { texCarte, texDerniereEnveloppe, texDerniereLettre, texDessin, texFenetreSol } from "./toile";
 import { opacites } from "./persos";
 
+void [COULOIR, PORTE];
 const PI = Math.PI;
 const mb = (x = 0, z = 0, pli = 0) => ({ x, z, pli });
 const k01 = (T: number, a: number, b: number) => lisse(entre(T, a, b));
 const dans = (T: number, a: number, b: number) => T >= a && T < b;
+/** Courbe par morceaux entre des clés [t, valeur], adoucie (lisse). */
+function courbe(cles: Array<[number, number]>, T: number): number {
+  if (T <= cles[0][0]) return cles[0][1];
+  for (let i = 1; i < cles.length; i++) {
+    if (T <= cles[i][0]) return mel(cles[i - 1][1], cles[i][1], lisse(entre(T, cles[i - 1][0], cles[i][0])));
+  }
+  return cles[cles.length - 1][1];
+}
 const fenT = (T: number, a0: number, a1: number, b0: number, b1: number) => k01(T, a0, a1) * (1 - k01(T, b0, b1));
 
 // ------------------------------------------------------------------ Poses
@@ -31,9 +40,9 @@ function poseSol(T: number, tete: [number, number] = [0, 0.1], torse = 0.12): Po
   return { y: -0.45, torse, tete, jambeG: mb(-1.35, 0.55, 1.9), jambeD: mb(-1.35, -0.55, 1.9), brasG: mb(-0.5 + r, 0.12, -0.6), brasD: mb(-0.5 - r, 0.12, -0.6) };
 }
 /** Assise sur la chaise du bureau, penchée sur sa lettre (la main droite écrit). */
-function poseEcrit(T: number): Pose {
+function poseEcrit(T: number, leve = 0): Pose {
   const w = Math.sin(T * 5.2) * 0.05 + Math.sin(T * 2.3) * 0.04;
-  return { y: 0.27, torse: 0.5, tete: [Math.sin(T * 0.6) * 0.05, 0.55], jambeG: mb(-1.45, 0.05, 1.3), jambeD: mb(-1.45, -0.05, 1.3), brasG: mb(-1.15, 0.12, -0.5), brasD: mb(-1.2 + w, -0.1, -0.55 + w) };
+  return { y: 0.27, torse: mel(0.42, 0.2, leve), tete: [Math.sin(T * 0.6) * 0.05, mel(0.3, -0.05, leve)], jambeG: mb(-1.45, 0.05, 1.3), jambeD: mb(-1.45, -0.05, 1.3), brasG: mb(-1.15, 0.12, -0.5), brasD: mb(-1.2 + w, -0.1, -0.55 + w) };
 }
 /** Debout, les mains jointes sur le cœur / ouvertes. */
 function poseAccueil(T: number): Pose {
@@ -141,13 +150,20 @@ const Souvenir: React.FC<{ p: V3; o: number; cam: V3; T: number; rayon?: number;
   const vy = haut + (((cam[1] - haut) / d) * dv);
   const vz = p[2] + ((dz / d) * dv);
   const pulse = 1 + Math.sin(T * 1.7) * 0.04;
+  // la caméra proche : on réduit les halos pour ne pas tout blanchir
+  const loin = Math.min(1, Math.max(0.25, (d - 2.0) / 5));
   return (
     <>
-      <Lueur p={[p[0], haut, p[2]]} s={rayon * 1.8 * pulse} c="#FFE2A2" o={0.55 * o} />
-      <Lueur p={[p[0], haut, p[2]]} s={rayon * 0.9} c="#FFFFFF" o={0.3 * o} />
-      <Tache p={[p[0], 0.07, p[2]]} s={[rayon * 1.4, rayon * 1.4]} c="#FFE8B8" o={0.4 * o} />
-      <sprite position={[vx, vy, vz]} scale={[rayon * 1.2, rayon * 1.2, 1]} renderOrder={9}>
-        <spriteMaterial map={halo()} color="#FFF4DC" transparent opacity={0.2 * o} depthWrite={false} depthTest={false} />
+      {/* halos derrière les personnages (dessinés avant eux : ils n'effacent pas leurs couleurs) */}
+      <sprite position={[p[0], haut, p[2]]} scale={[rayon * 1.3 * pulse, rayon * 1.3 * pulse, 1]} renderOrder={-4}>
+        <spriteMaterial map={halo()} color="#FFE2A2" transparent opacity={0.55 * o * loin} depthWrite={false} />
+      </sprite>
+      <sprite position={[p[0], haut, p[2]]} scale={[rayon * 0.6, rayon * 0.6, 1]} renderOrder={-3}>
+        <spriteMaterial map={halo()} color="#FFFFFF" transparent opacity={0.22 * o * loin} depthWrite={false} />
+      </sprite>
+      <Tache p={[p[0], 0.07, p[2]]} s={[rayon * 1.2, rayon * 1.2]} c="#FFE8B8" o={0.3 * o} />
+      <sprite position={[vx, vy, vz]} scale={[rayon * 0.9, rayon * 0.9, 1]} renderOrder={9}>
+        <spriteMaterial map={halo()} color="#FFF4DC" transparent opacity={0.07 * o * loin} depthWrite={false} depthTest={false} />
       </sprite>
       <Nuage
         n={26}
@@ -167,6 +183,17 @@ const Souvenir: React.FC<{ p: V3; o: number; cam: V3; T: number; rayon?: number;
   );
 };
 
+/** Halo dessiné AVANT les personnages translucides (ils gardent leurs couleurs) ; s'atténue quand la caméra est tout près. */
+const Halo: React.FC<{ p: V3; s: number; c: string; o: number; cam: V3; ordre?: number }> = ({ p, s, c, o, cam, ordre = -2 }) => {
+  const d = Math.hypot(cam[0] - p[0], cam[1] - p[1], cam[2] - p[2]);
+  const k = Math.min(1, Math.max(0.2, (d - 1.5) / 5));
+  return (
+    <sprite position={p} scale={[s, s, 1]} renderOrder={ordre}>
+      <spriteMaterial map={halo()} color={c} transparent opacity={o * k} depthWrite={false} />
+    </sprite>
+  );
+};
+
 // ------------------------------------------------------------------ Le monde
 type Zones = ReturnType<typeof construireChambre>;
 
@@ -181,7 +208,7 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
   const tInt: Teinte = [mel(1.12, 1.4, chaud), mel(0.96, 1.1, chaud), mel(0.8, 0.78, chaud)];
   const tIntL: Teinte = [1.9, 1.6, 1.1];
   const tAv: Teinte = [mel(1.18, 1.35, chaud), mel(1.02, 1.1, chaud), mel(0.84, 0.84, chaud)];
-  const tGhost: Teinte = [1.6, 1.42, 1.12];
+  const tGhost: Teinte = [1.3, 1.2, 1.0];
 
   // lampe de bureau : allumée seulement quand la mère écrit
   const lampe = Math.min(1, op.mere * 1.2) * (1 + Math.sin(T * 8.1) * 0.015);
@@ -224,26 +251,52 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
     if (T < ev["chambre.derniere0"]) {
       // les mains dans la boîte, puis une poignée de lettres
       const lire = T > ev["chambre.lettres"] + 1.5;
-      cible = { ...poseSol(T, [0, lire ? 0.5 : 0.35], lire ? 0.25 : 0.32), brasD: mb(-1.25 + Math.sin(T * 1.1) * 0.05, -0.05, -0.35), brasG: mb(lire ? -1.0 : -1.2, 0.05, lire ? -1.0 : -0.4) };
+      cible = { ...poseSol(T, [0, tilt], lire ? 0.2 : 0.32), brasD: mb(-1.25 + Math.sin(T * 1.1) * 0.05, -0.05, -0.35), brasG: mb(lire ? -1.0 : -1.2, 0.05, lire ? -1.0 : -0.4) };
     } else if (T < ev["chambre.ouvre"] - 0.8) {
       // il tend la main vers la dernière lettre, puis la lève devant lui
       const k = k01(T, ev["chambre.derniere0"] + 0.4, ev["chambre.derniere0"] + 2.4);
-      cible = melPose({ ...poseSol(T, [0, 0.4], 0.3), brasD: mb(-1.35, -0.05, -0.3) }, { ...poseSol(T, [0, 0.38], 0.1), brasG: mb(-1.15, 0.1, -1.05), brasD: mb(-1.15, -0.1, -1.05) }, k);
+      cible = melPose({ ...poseSol(T, [0, tilt], 0.3), brasD: mb(-1.35, -0.05, -0.3) }, { ...poseSol(T, [0, tilt], 0.1), brasG: mb(-1.15, 0.1, -1.05), brasD: mb(-1.15, -0.1, -1.05) }, k);
     } else {
       // la lettre dépliée entre les mains ; la tête relevée vers elle puis, à la phrase brisée, le visage qui tremble
       const trem = k01(T, ev["chambre.brise"], ev["chambre.brise"] + 1) * Math.sin(T * 11) * 0.012;
-      cible = { ...poseSol(T, [Math.sin(T * 0.5) * 0.04, 0.32 + trem * 4], 0.1 + trem), brasG: mb(-1.2 + trem, 0.1, -1.0), brasD: mb(-1.2 - trem, -0.1, -1.0) };
+      const kh = Math.min(1, Math.max(0, (hy - 0.95) / 0.95));
+      cible = { ...poseSol(T, [Math.sin(T * 0.5) * 0.04, tilt + trem * 4], 0.08 + trem), brasG: mb(mel(-0.9, -1.2, kh) + trem, 0.1, mel(-0.45, -1.0, kh)), brasD: mb(mel(-0.9, -1.2, kh) - trem, -0.1, mel(-0.45, -1.0, kh)) };
     }
     return melPose(nar.pose, cible, sit);
   };
 
+  // hauteur de la lettre tenue : levée pour la lire, abaissée sur les genoux quand on filme le visage
+  const hy = courbe(
+    [
+      [0, 1.9],
+      [ev["chambre.lire"] - 0.9, 1.9], [ev["chambre.lire"] - 0.1, 0.95],
+      [ev["chambre.phrase"] - 0.9, 0.95], [ev["chambre.phrase"] - 0.1, 1.9],
+      [ev["chambre.tranquille"] - 0.9, 1.9], [ev["chambre.tranquille"] - 0.1, 0.95],
+      [ev["chambre.souvenir"] - 0.9, 0.95], [ev["chambre.souvenir"] - 0.1, 1.9],
+      [ev["chambre.comprendre"] - 0.9, 1.9], [ev["chambre.comprendre"] - 0.1, 0.95],
+    ],
+    T,
+  );
+  // inclinaison de la tête du narrateur : baissée pour lire, relevée quand on filme son visage
+  const tilt = courbe(
+    [
+      [0, 0.3],
+      [ev["chambre.boite"], 0.3], [ev["chambre.lettres"] + 1.5, 0.45], [ev["chambre.frere0"] - 0.3, 0.45], [ev["chambre.frere0"] + 0.6, 0.1],
+      [ev["chambre.vide"] - 0.3, 0.1], [ev["chambre.preserver"], 0.1], [ev["chambre.preserver"] + 1.0, 0.4], [ev["chambre.oublie1"], 0.4],
+      [ev["chambre.regles"] + 0.5, 0.15], [ev["chambre.creation"], 0.3], [ev["chambre.derniere0"], 0.4], [ev["chambre.ouvre"] - 1, 0.35],
+      [ev["chambre.lire"] - 0.5, 0.3], [ev["chambre.lire"] + 0.5, 0.15], [ev["chambre.brise"], 0.1], [ev["chambre.phrase"] - 0.5, 0.3],
+      [ev["chambre.tranquille"] - 0.5, 0.3], [ev["chambre.tranquille"], 0.08], [ev["chambre.souvenir"] - 0.5, 0.1], [ev["chambre.souvenir"], 0.3],
+      [ev["chambre.comprendre"] - 0.6, 0.3], [ev["chambre.comprendre"], -0.02], [ev["chambre.attendu"], 0.0],
+    ],
+    T,
+  );
   // tapis de lumière de la fenêtre
   const lumFen = 1 + Math.sin(T * 0.4) * 0.03;
   const lettreTenue = T >= ev["chambre.derniere0"] + 0.5;
   const ouverte = T >= ev["chambre.ouvre"];
   const hold = k01(T, ev["chambre.derniere0"] + 0.8, ev["chambre.derniere0"] + 3.4);
   const depl = k01(T, ev["chambre.ouvre"], ev["chambre.ouvre"] + 1.6);
-  const posEnv: V3 = [mel(BOITE.x + 0.9, NAR_SOL[0], hold), mel(BOITE.h + 0.55, 2.05, hold) + (ouverte ? 0 : Math.sin(T * 1.3) * 0.015), mel(BOITE.z + 0.5, NAR_SOL[2] - 0.78, hold)];
+  const posEnv: V3 = [mel(BOITE.x + 0.9, 0.45, hold), mel(BOITE.h + 0.55, hy, hold) + Math.sin(T * 1.3) * 0.012, mel(BOITE.z + 0.5, 2.95, hold)];
 
   return (
     <>
@@ -337,8 +390,8 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
       </mesh>
       {lampe > 0.02 && (
         <>
-          <Lueur p={[LAMPE_B[0] + 0.75, 2.6, LAMPE_B[2] + 0.2]} s={9 * lampe} c="#FFD590" o={0.7 * lampe} />
-          <Lueur p={[LAMPE_B[0] + 0.75, 2.6, LAMPE_B[2] + 0.2]} s={20 * lampe} c="#FFB65A" o={0.2 * lampe} />
+          <Halo p={[LAMPE_B[0] + 0.75, 2.6, LAMPE_B[2] + 0.2]} s={8 * lampe} c="#FFD590" o={0.55 * lampe} cam={cam} />
+          <Halo p={[LAMPE_B[0] + 0.75, 2.6, LAMPE_B[2] + 0.2]} s={18 * lampe} c="#FFB65A" o={0.18 * lampe} cam={cam} />
           <Tache p={[-5.6, 1.82, -5.9]} s={[6, 4]} c="#FFE0A0" o={0.5 * lampe} />
           <Tache p={[-5.4, 0.1, -4.5]} s={[11, 11]} c="#FFB660" o={0.24 * lampe} />
         </>
@@ -378,9 +431,9 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
 
       {/* ---------------------------------------------------- La boîte, la lettre */}
       <Boite ang={ang} t={tInt} derniere={derniere} lueur={lueurBoite} />
-      {lettreTenue && !ouverte && <Lettre p={posEnv} rx={-0.3 * hold - 0.9 * (1 - hold)} rz={mel(0.2, 0, hold)} s={mel(0.55, 1.05, hold)} tex={texDerniereEnveloppe()} t={tInt} w={2.6} h={1.73} />}
+      {lettreTenue && !ouverte && <Lettre p={posEnv} rx={-0.3 * hold - 0.9 * (1 - hold)} ry={0.5 * hold} rz={mel(0.2, 0, hold)} s={mel(0.45, 0.62, hold)} tex={texDerniereEnveloppe()} t={tInt} w={2.6} h={1.73} />}
       {ouverte && (
-        <Lettre p={[posEnv[0], posEnv[1] + 0.05 + depl * 0.1, posEnv[2] + 0.02]} rx={-0.3} s={mel(0.55, 1.12, depl)} tex={texDerniereLettre()} t={tInt} w={2.25} h={3.0} />
+        <Lettre p={[posEnv[0], posEnv[1] + 0.05 + depl * 0.1, posEnv[2] + 0.02]} rx={-0.3} ry={0.5} s={mel(0.4, 0.67, depl)} tex={texDerniereLettre()} t={tInt} w={2.25} h={3.0} />
       )}
       {lettreTenue && hold > 0.5 && <Lueur p={[posEnv[0], posEnv[1], posEnv[2] - 0.2]} s={mel(3.4, 6.5, chaud) + (ouverte ? 1.5 * (1 - depl) : 0)} c="#FFE8B0" o={0.3 + 0.25 * chaud + (ouverte ? 0.3 * (1 - depl) : 0)} />}
 
@@ -412,14 +465,14 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
         <Avatar
           p={mere.p}
           ry={mere.ry}
-          pose={T < ev["chambre.porte0"] - 0.6 || (T > ev["chambre.brise"] + 0.4 && T < ev["chambre.porte0"]) ? poseEcrit(T) : T < ev["chambre.comprendre"] + 1 ? { ...poseDebout(T, 4), tete: [0, 0.05], brasG: mb(-0.15, 0.1, -0.2), brasD: mb(-0.15, 0.1, -0.2) } : poseAccueil(T)}
+          pose={T < ev["chambre.porte0"] - 0.6 || (T > ev["chambre.brise"] + 0.4 && T < ev["chambre.porte0"]) ? poseEcrit(T, k01(T, ev["chambre.terrible"] - 0.3, ev["chambre.terrible"] + 0.4) * (1 - k01(T, ev["chambre.oublie0"] + 3, ev["chambre.oublie0"] + 4))) : T < ev["chambre.comprendre"] + 1 ? { ...poseDebout(T, 4), tete: [0, 0.05], brasG: mb(-0.15, 0.1, -0.2), brasD: mb(-0.15, 0.1, -0.2) } : poseAccueil(T)}
           tenue={mere.tenue}
-          emotion={T < ev["chambre.oublie0"] + 6 ? "apaise" : (mere.emotion as Emotion)}
+          emotion={dans(T, ev["chambre.terrible"], ev["chambre.oublie0"] + 3) ? "inquiet" : T < ev["chambre.oublie1"] ? "apaise" : (mere.emotion as Emotion)}
           frame={frame}
           graine={5}
           echelle={mere.echelle}
           teinte={tGhost}
-          opacite={0.78 * op.mere}
+          opacite={0.93 * op.mere}
         />
       )}
       {frere && op.frere > 0.02 && (
@@ -433,7 +486,7 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
           graine={11}
           echelle={frere.echelle}
           teinte={tGhost}
-          opacite={0.85 * op.frere}
+          opacite={0.95 * op.frere}
         />
       )}
       {enfant && op.enfant > 0.02 && (
@@ -447,7 +500,7 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
           graine={3}
           echelle={enfant.echelle}
           teinte={tGhost}
-          opacite={0.8 * op.enfant}
+          opacite={0.92 * op.enfant}
         />
       )}
       {/* feuilles de dessin du souvenir sur le tapis */}
@@ -458,7 +511,6 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
         </>
       )}
       <Lueur p={[NAR_SOL[0], 2.4, NAR_SOL[2] - 0.4]} s={7 + 7 * chaud} c="#FFE0A0" o={0.1 + 0.4 * chaud * (T > ev["chambre.comprendre"] ? 1 : 0.3)} />
-      {void [COULOIR, PORTE]}
     </>
   );
 };

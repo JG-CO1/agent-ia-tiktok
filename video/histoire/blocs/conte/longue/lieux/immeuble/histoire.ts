@@ -181,8 +181,8 @@ export function habitants(mot: Mot): Habitant[] {
   const t0 = ev.immeuble_s0;
   // ------------------------------------------------------------- le narrateur
   const nar: Etape[] = [];
-  const A: V3 = [-2.4, 0, 6.0];
-  const B: V3 = [-2.4, 0, -2.5];
+  const A: V3 = [-2.9, 0, 1.5];
+  const B: V3 = [-2.9, 0, -2.5];
   const tArr = t0 + 5.4; // arrivée près du peintre
   nar.push(ec(t0, A, PI));
   nar.push(ec(tArr - duree(B, POS_ECOUTE, 2.2), B, PI));

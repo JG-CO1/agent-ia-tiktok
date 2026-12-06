@@ -670,14 +670,14 @@ export function texTraces(): THREE.CanvasTexture {
 /** Corps de la bande blanche : blanc de peinture fraîche, légères stries verticales de rouleau (texture étirée sur la longueur de la bande). */
 export function texBlanc(): THREE.CanvasTexture {
   return texture("blanc", 256, 256, (c) => {
-    c.fillStyle = "#F4F5F8";
+    c.fillStyle = "#E9ECF2";
     c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 90; i++) {
-      c.fillStyle = `rgba(${200 + Math.round(alea(i) * 40)},${205 + Math.round(alea(i + 3) * 40)},${215 + Math.round(alea(i + 5) * 35)},${0.07 + alea(i + 9) * 0.08})`;
-      c.fillRect(alea(i + 20) * 256, 0, 2 + alea(i + 30) * 7, 256);
+      c.fillStyle = `rgba(${200 + Math.round(alea(i) * 40)},${205 + Math.round(alea(i + 3) * 40)},${215 + Math.round(alea(i + 5) * 35)},${0.03 + alea(i + 9) * 0.04})`;
+      c.fillRect(alea(i + 20) * 256, 0, 2 + alea(i + 30) * 4, 256);
     }
     for (let i = 0; i < 40; i++) {
-      c.fillStyle = `rgba(255,255,255,${0.2 + alea(i + 40) * 0.3})`;
+      c.fillStyle = `rgba(255,255,255,${0.05 + alea(i + 40) * 0.1})`;
       c.fillRect(0, alea(i + 50) * 256, 256, 1 + alea(i + 60) * 3);
     }
   });
@@ -686,7 +686,7 @@ export function texBlanc(): THREE.CanvasTexture {
 export function texBord(): THREE.CanvasTexture {
   return texture("bord", 128, 512, (c) => {
     c.clearRect(0, 0, 128, 512);
-    c.fillStyle = "#F4F5F8";
+    c.fillStyle = "#E9ECF2";
     c.beginPath();
     c.moveTo(0, 0);
     for (let y = 0; y <= 512; y += 8) c.lineTo(46 + Math.sin(y / 23) * 12 + Math.sin(y / 7.3 + 1) * 6 + alea(y) * 8, y);
@@ -698,7 +698,7 @@ export function texBord(): THREE.CanvasTexture {
       const y0 = 40 + alea(i + 70) * 330;
       const x = 52 + alea(i + 80) * 24;
       const l = 26 + alea(i + 90) * 70;
-      c.fillStyle = "#F4F5F8";
+      c.fillStyle = "#E9ECF2";
       c.beginPath();
       c.roundRect(x - 3, y0, 6, l, 3);
       c.fill();

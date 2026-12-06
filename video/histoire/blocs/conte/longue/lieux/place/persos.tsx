@@ -59,7 +59,7 @@ export function habitants(mot: (s: number, k: number) => number): Habitant[] {
     id: "place.sil",
     tenue: T_SILHOUETTE,
     graine: 11,
-    etapes: [{ t: 100, p: SIL_PROCHE, mode: "debout", ry: Math.atan2(-SIL_PROCHE[0], -SIL_PROCHE[2]) }],
+    etapes: [{ t: 80, p: SIL_PROCHE, mode: "debout", ry: Math.atan2(-SIL_PROCHE[0], -SIL_PROCHE[2]) }],
   };
   const mere: Habitant = {
     id: "place.mere",

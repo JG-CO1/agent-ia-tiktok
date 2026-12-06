@@ -71,7 +71,7 @@ export function retoucheCantine(data: DonneesConte, id: string, a: Acteur, T: nu
   const ev = data.ev as Ev;
   const g = a.graine * 10;
   const r: Retouche = {};
-  const assis = a.pose.y < -0.25;
+  const assis = (a.pose.y ?? 0) < -0.25;
   const [vx, , vz] = SIEGE_VIDE;
   switch (id) {
     case "cantine.nar": {

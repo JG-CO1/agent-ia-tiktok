@@ -1,0 +1,40 @@
+/**
+ * Collecte la liste des bruitages (SFX, ambiances) de tous les lieux de la vidéo longue → histoires/sorties/<id>/sons.json.
+ *   npx tsx scripts/longue/sons.ts longue-dimanche
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { decouper, tempsMot } from "../../video/histoire/blocs/decoupage";
+import { PLANS } from "../../video/histoire/blocs/conte/longue/plans";
+
+const id = process.argv[2] ?? "longue-dimanche";
+const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
+const m = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8"));
+const minutage = { ...m, voix: null };
+const plans = decouper(spec, minutage, PLANS);
+// on importe uniquement les sons.ts de chaque lieu (les Decor.tsx créent des textures canvas : impossible hors navigateur)
+const LIEUX_IDS = ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
+const fns: Record<string, (r: any, m: any, p: any, d: any) => any[]> = {};
+for (const l of LIEUX_IDS) {
+  const mod = await import(`../../video/histoire/blocs/conte/longue/lieux/${l}/sons.ts`);
+  const f = Object.values(mod).find((v) => typeof v === "function") as any;
+  if (!f) throw new Error(`sons.ts de ${l} : aucune fonction exportée`);
+  fns[l] = f;
+}
+const mot = (sc: number, k: number) => tempsMot(spec, minutage, sc, k);
+const ev: Record<string, number> = {};
+for (const l of LIEUX_IDS) {
+  try {
+    const h = await import(`../../video/histoire/blocs/conte/longue/lieux/${l}/histoire.ts`);
+    if (typeof h.evenements === "function") Object.assign(ev, h.evenements(mot));
+  } catch (e: any) { if (!String(e.message).includes("Cannot find")) console.warn(`histoire.ts de ${l} :`, e.message); }
+}
+const data = { mot, ev, fin: minutage.duree } as any;
+
+const sons = LIEUX_IDS.flatMap((l) => fns[l](spec, minutage, (plans as any[]).filter((p) => p.def.lieu === l), data)).filter((s) => s.t >= 0 && (s.duree ?? 1) > 0.05);
+fs.writeFileSync(path.resolve("histoires/sorties", id, "sons.json"), JSON.stringify(sons, null, 1));
+const par = new Map<string, number>();
+for (const s of sons) par.set(s.src, (par.get(s.src) ?? 0) + 1);
+console.log(`${sons.length} sons, ${par.size} fichiers distincts`);
+const manq = [...par.keys()].filter((s) => !fs.existsSync(path.resolve("video/public", s)));
+console.log(manq.length ? "FICHIERS MANQUANTS :\n" + manq.join("\n") : "tous les fichiers existent");
