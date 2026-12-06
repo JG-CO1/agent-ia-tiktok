@@ -145,7 +145,7 @@ export function etatStatue(T: number, ev: Ev, paroles: Parole[], c: Cibles): Eta
   let lean = mel(0.0, 0.28, genou);
   const leanTete = leanPour(genou, c.tete, 1, 0.5);
   const leanEmb = Math.max(leanPour(genou, c.dosG, 1, 0.9), leanPour(genou, c.dosD, -1, 0.9));
-  const leanEpaule = leanPour(genou, c.epaule, 1, 0.5);
+  const leanEpaule = leanPour(genou, c.epaule, 1, 0.3);
   lean = mel(lean, Math.max(lean, leanTete), kTete);
   lean = mel(lean, Math.max(lean, leanEmb), kEmb);
   if (apres) lean = Math.max(0.28, leanEpaule);

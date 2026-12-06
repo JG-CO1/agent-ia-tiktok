@@ -207,6 +207,8 @@ const Scene: React.FC<Props> = ({ zones, T, frame, e, data }) => {
   const tInt = glace(tmix(INT, m), gel, village ? 0.0 : 1);
   const tChar: Teinte = glace(mixT(tmix(EXT, m), [1, 1, 1], lieu === "village" ? 0.22 : 0.1), gel, 0.9);
   const liste = acteursDe(data, T, cam, 170);
+  // pendant le gel, celui qui bouge garde ses vraies couleurs (chaudes) : il est la seule chose vivante
+  const tVif: Teinte = mixT(tmix(EXT, m), [1.18, 1.04, 0.88], 0.8);
   const d = zones.v.donnees;
   const lampes = village ? d.lampes.filter((l) => Math.hypot(l[0] - cam[0], l[2] - cam[2]) < 130) : [];
   const fenetres = village ? d.fenetres.filter((w) => Math.hypot(w[0] - cam[0], w[2] - cam[2]) < 110) : [];
@@ -294,7 +296,7 @@ const Scene: React.FC<Props> = ({ zones, T, frame, e, data }) => {
       {village && T < 1000 && (
         <>
           {/* fenêtre de la cuisine du narrateur : la mère */}
-          <Lueur p={BAT.mn.L(MN.fenX, 4.1, 0.6)} s={12} c="#FFC070" o={0.75} />
+          <Lueur p={BAT.mn.L(MN.fenX, 4.6, -4.2)} s={11} c="#FFC070" o={0.6} />
           <Tache p={BAT.mn.L(MN.fenX, 0.2, 5.0)} s={[18, 12]} c="#FFB866" o={0.3} />
           <Tache p={BAT.mn.L(MN.porteX, 0.2, 2.6)} s={[12, 12]} c="#FFB866" o={0.3} />
         </>
@@ -443,7 +445,7 @@ const Scene: React.FC<Props> = ({ zones, T, frame, e, data }) => {
       )}
 
       {/* ---------- tout le monde */}
-      <Foule liste={liste} frame={frame} T={T} teinte={() => tChar} />
+      <Foule liste={liste} frame={frame} T={T} teinte={(_p, a) => (gel > 0.3 && !a.gel.gele ? tVif : tChar)} />
       {/* larmes : le narrateur (du « trempée » à la fin), le bambin, la mère dans les bras */}
       {gar && larmesGar > 0 && <Larmes T={T} p={gar.p} ry={gar.ry} echelle={gar.echelle} haut={2.39 + (gar.pose.y ?? 0) + (gar.pose.tete ? 0 : 0)} debit={debitGar} />}
       {gar && T >= ev.touche && T < ev.s8 && <Lueur p={[gar.p[0], gar.p[1] + 2.3 * gar.echelle, gar.p[2]]} s={2.2 * gar.echelle} c="#FFD9A0" o={0.35} />}

@@ -60,6 +60,8 @@ export const FONT_G: V3 = [7.1, 0, 2.8];
 export const LOIN: V3 = [0, 0, -420];
 /** Point de rencontre de la mère et du narrateur (scène 10). */
 export const RENCONTRE: V3 = [21.2, 0, 9.3];
+/** Où la mère s'arrête pour étreindre le garçon (face à lui, bras contre bras). */
+export const RENC_M: V3 = [22.1, 0, 9.87];
 export const ryVers = (a: V3, b: V3) => Math.atan2(b[0] - a[0], b[2] - a[2]);
 export const SRC_BEB2: V3 = [-4, 0, 11];
 /** Cercle des villageois autour du narrateur */
@@ -276,16 +278,16 @@ export function habitants(mot: Mot): Habitant[] {
     .at(ev.fini9, CENTRE, ryVers(CENTRE, FEN_M), "larmes")
     .at(ev.tout9 + 0.6, CENTRE, ryVers(CENTRE, FEN_M), "apaise")
     .va(ev.rouvert + 0.5, RENCONTRE, 3.0, undefined, "apaise")
-    .at(FIN, RENCONTRE, ryVers(RENCONTRE, PORTE_M), "larmes");
+    .at(FIN, RENCONTRE, ryVers(RENCONTRE, RENC_M), "larmes");
   out.push(dep("gar", T_GAR, 0.5, E_GAR, eG.fin()));
 
   // ================= LA MÈRE : à sa fenêtre de cuisine, puis elle court
   const eM = new Parcours()
     .at(T0, FEN_M, RY_M, "neutre")
     .at(ev.s10 - 0.1, FEN_M, RY_M, "neutre")
-    .saute(ev.s10 - 0.05, PORTE_M, ryVers(PORTE_M, RENCONTRE), "surpris")
-    .va(ev.couru - 0.05, RENCONTRE, 8.6, undefined, "larmes", { mode: "course" })
-    .at(FIN, RENCONTRE, ryVers(RENCONTRE, [15.5, 0, 6.2]), "larmes");
+    .saute(ev.s10 - 0.05, PORTE_M, ryVers(PORTE_M, RENC_M), "surpris")
+    .va(ev.couru - 0.05, RENC_M, 8.6, undefined, "larmes", { mode: "course" })
+    .at(FIN, RENC_M, ryVers(RENC_M, RENCONTRE), "larmes");
   out.push(dep("mere", T_MERE, 0.8, E_MERE, eM.fin()));
 
   // ================= LE BOULANGER : verse du lait à son étal

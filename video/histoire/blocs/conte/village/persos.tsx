@@ -392,11 +392,11 @@ export function acteursDe(data: DonneesConte, T: number, cam: V3, portee: number
   }
   return out.sort((u, v) => u.d - v.d);
 }
-export const Foule: React.FC<{ liste: ReturnType<typeof acteursDe>; frame: number; T: number; teinte: (p: V3) => Teinte; yOmbre?: number; ombres?: boolean }> = ({ liste, frame, T, teinte, yOmbre = 0.1, ombres = true }) => (
+export const Foule: React.FC<{ liste: ReturnType<typeof acteursDe>; frame: number; T: number; teinte: (p: V3, a: ActeurAff) => Teinte; yOmbre?: number; ombres?: boolean }> = ({ liste, frame, T, teinte, yOmbre = 0.1, ombres = true }) => (
   <>
     {liste.map(({ id, a, d }) => (
       <group key={id}>
-        <Perso l={{ id, a }} frame={frame} t={teinte(a.p)} T={T} />
+        <Perso l={{ id, a }} frame={frame} t={teinte(a.p, a)} T={T} />
         {ombres && d < 90 && a.rx === 0 && a.p[1] < 0.6 && <Ombre x={a.p[0]} z={a.p[2]} y={a.p[1] + yOmbre} r={0.85 * a.echelle} o={0.4} etire={1.3} />}
       </group>
     ))}

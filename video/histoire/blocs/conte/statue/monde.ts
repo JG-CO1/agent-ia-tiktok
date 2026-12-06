@@ -388,11 +388,11 @@ export function construireStatue(): ZonesStatue {
   // ---------------- banc face à la statue (dos tourné vers +z : le dossier est côté caméra par défaut)
   banc(b, BANC, PI);
   // petite corbeille à côté
-  b.cylindre([3.6, 0, 7.4], 0.55, 1.5, COUL.fer, 8, 0.65);
+  b.cylindre([-7.4, 0, 8.0], 0.55, 1.5, COUL.fer, 8, 0.65);
 
   // ---------------- réverbères
   const lamps: Array<[number, number, number]> = [
-    [PANNEAU[0] - 3.2, PANNEAU[2], 0], [6.4, 7.6, 0], [-12, -1, 0], [12, -1, 0], [-16, 14, 0], [16, 14, 0], [0, -15, 0], [-8, -17, 0], [10, -17, 0],
+    [PANNEAU[0] - 3.2, PANNEAU[2], 0], [7.4, -4.0, 0], [-12, -1, 0], [12, -1, 0], [-16, 14, 0], [16, 14, 0], [0, -15, 0], [-8, -17, 0], [10, -17, 0],
   ];
   lamps.forEach(([x, z, ry]) => lampadaire(b, L, [x, 0, z], ry, d));
 

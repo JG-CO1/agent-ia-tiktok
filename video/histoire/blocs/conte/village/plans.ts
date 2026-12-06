@@ -235,7 +235,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p4", t("cimetière gris", "le garçon raide, yeux secs, pluie sur le visage", "gros plan de face, poussée lente : « pas une larme »"), 4, 14, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(devant(c, "gar", mel(9.0, 7.0, k), 2.0), visage(c, "gar", -0.4), mel(34, 28, k), 0.5, 0.42), 0.55);
+    return etat(c, viser(devant(c, "gar", mel(7.4, 5.8, k), 2.4, mel(-4.6, -3.4, k)), visage(c, "gar", -0.2), mel(34, 28, k), 0.5, 0.42), 0.55);
   }),
   P("s05p5", t("cuisine du soir, évier, table", "la mère de dos à l'évier, le garçon assis à table, regard baissé", "plan large depuis l'entrée de la pièce, dérive lente"), 4, 22, (c) => {
     const k = lisse(c.p);
@@ -253,11 +253,11 @@ export const PLANS: PlanGen[] = [
   // ============ SCÈNE 6 — l'enquête : le maire et sa soupe, Odile, tous les yeux fermés
   P("s06p1", t(VIL, "le narrateur qui cherche, villageois figés", "cette nuit, j'ai cherché qui pleurait : il scrute les visages, un par un", "travelling bas devant lui, tête qui balaie"), 5, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(fA(c, "gar", [mel(2.2, 0.8, k), 2.6, 7.2]), visage(c, "gar", -0.1), mel(44, 38, k), 0.5, 0.44), 0.44);
+    return etat(c, viser(fA(c, "gar", [mel(-2.8, -1.6, k), 2.6, 7.6]), visage(c, "gar", -0.1), mel(44, 38, k), 0.5, 0.44), 0.44);
   }),
   P("s06p2", t("salle à manger du maire, nappe à carreaux, soupe", "le maire, cuillère à mi-chemin, yeux fermés", "le maire figé devant sa soupe : plan moyen frontal, léger recul"), 5, 6, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(ma(mel(-1.2, 0.8, k), 3.8, mel(2.4, 4.4, k)), ma(0, 3.4, -4.4), mel(46, 50, k), 0.5, 0.44), 0.4);
+    return etat(c, viser(ma(mel(3.0, 1.4, k), mel(5.6, 5.0, k), mel(3.2, 1.6, k)), ma(0, 3.5, -4.6), mel(38, 33, k), 0.5, 0.44), 0.4);
   }),
   P("s06p3", t(VIL, "Odile sur son banc, main sur le cœur, yeux fermés", "la vieille Odile, la main sur le cœur", "plan rapproché, poussée lente, le narrateur de dos"), 5, 12, (c) => {
     const k = lisse(c.p);
@@ -265,7 +265,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p4", t(VIL, "visages aux yeux clos", "tous les yeux fermés : gros plan des paupières, glissé sur plusieurs visages", "macro, travelling latéral très lent"), 5, 20, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(devant(c, "odi", mel(3.6, 3.0, k), 2.5, mel(-0.6, 0.6, k)), visage(c, "odi", -0.05), 24, 0.5, 0.42), 0.5);
+    return etat(c, viser(devant(c, "odi", mel(5.8, 4.8, k), 2.6, mel(-0.8, 0.8, k)), visage(c, "odi", -0.1), 28, 0.5, 0.42), 0.5);
   }),
   P("s06p5", t(VIL, "le narrateur désemparé, la place figée", "personne ne pleurait : il reste là, les bras ballants", "plan large qui recule et monte"), 5, 24, (c) => {
     const k = lisse(c.p);
@@ -291,17 +291,17 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p4", t(VIL, "le narrateur, visage de face, reflet chaud", "et quelque chose de chaud sur ma joue : sa joue luit", "gros plan frontal, légère poussée"), 6, 14, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(devant(c, "gar", mel(5.6, 3.6, k), 2.3, 0.5), visage(c, "gar", -0.1), mel(34, 28, k), 0.5, 0.42), 0.5);
+    return etat(c, viser(devant(c, "gar", mel(8.0, 6.0, k), 2.4, 0.5), visage(c, "gar", -0.1), mel(34, 30, k), 0.5, 0.42), 0.5);
   }),
   P("s07p5", t(VIL, "la main du narrateur sur sa joue mouillée", "j'ai touché : elle était trempée — la main, la joue, les larmes", "macro sur la main et la joue, légère rotation"), 6, 22, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(fA(c, "gar", [mel(-1.9, -1.2, k), 2.5, mel(3.0, 2.2, k)]), fA(c, "gar", [-0.3, 2.3, 0.5]), mel(30, 22, k), 0.5, 0.44), 0.52);
+    return etat(c, viser(fA(c, "gar", [mel(-3.6, -2.8, k), 2.5, mel(4.6, 3.8, k)]), fA(c, "gar", [-0.5, 2.3, 0.5]), mel(36, 30, k), 0.5, 0.44), 0.52);
   }),
 
   // ============ SCÈNE 8 — moi : les larmes, le cercle du village, grue
   P("s08p1", t(VIL, "le narrateur, larmes qui coulent", "des larmes coulaient depuis le début : ruisseaux sur les joues", "gros plan de face, poussée très lente"), 7, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(devant(c, "gar", mel(4.8, 3.2, k), 2.3, 0.0), visage(c, "gar", -0.1), mel(32, 26, k), 0.5, 0.42), 0.52);
+    return etat(c, viser(devant(c, "gar", mel(7.2, 5.4, k), 2.4, 0.0), visage(c, "gar", -0.1), mel(34, 28, k), 0.5, 0.42), 0.52);
   }),
   P("s08p2", t(VIL, "le narrateur et quelques villageois figés", "celui qui pleurait : on recule, il est le seul qui bouge", "recul sur plan moyen, orbite lente"), 7, 6, (c) => {
     const k = lisse(c.p);
@@ -310,12 +310,12 @@ export const PLANS: PlanGen[] = [
   }),
   P("s08p3", t(VIL, "le narrateur", "c'était moi : yeux ronds, bouche tremblante", "gros plan serré"), 7, 9, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(devant(c, "gar", mel(3.6, 3.0, k), 2.3, -0.3), visage(c, "gar", -0.1), 26, 0.5, 0.42), 0.55);
+    return etat(c, viser(devant(c, "gar", mel(5.8, 4.6, k), 2.4, -0.3), visage(c, "gar", -0.1), 30, 0.5, 0.42), 0.55);
   }),
   P("s08p4", t(VIL, "le narrateur, fontaine et façades derrière", "trois ans que je pleurais sans le savoir : nuit, lanternes en bokeh", "orbite lente autour de lui, plan moyen"), 7, 11, (c) => {
     const k = lisse(c.p);
     const g = posA(c, "gar");
-    return etat(c, orb([g[0], 2.1, g[2]], [6.4, 7.2], [1.6, 3.1], [2.5, 3.2], k, 44, 0.46), 0.46);
+    return etat(c, orb([g[0], 2.1, g[2]], [8.4, 9.0], [1.0, 2.1], [2.8, 3.4], k, 40, 0.46), 0.46);
   }),
   P("s08p5", t(VIL, "le cercle de villageois figés autour du garçon", "tout un village retenait son souffle pour moi : ils sont en cercle, yeux clos", "grue ascendante au-dessus du cercle, de près à très haut"), 7, 19, (c) => {
     const k = lisse(c.p);
@@ -329,7 +329,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s09p2", t(VIL, "le narrateur à genoux, mains sur le visage", "j'ai pleuré pour de vrai : sanglots, épaules secouées", "gros plan serré, poussée lente, tremblement léger"), 8, 8, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(fA(c, "gar", [mel(-1.0, -0.4, k), 1.9, mel(4.8, 3.2, k)]), fA(c, "gar", [0, 1.55, 0.3]), mel(32, 26, k), 0.5, 0.44), 0.55);
+    return etat(c, viser(fA(c, "gar", [mel(-4.4, -3.6, k), 1.8, mel(1.7, 1.3, k)]), fA(c, "gar", [0, 1.3, 0.2]), mel(46, 40, k), 0.5, 0.44), 0.55);
   }),
   P("s09p3", t(VIL, "le garçon seul à genoux au centre, villageois en cercle", "jusqu'au bout : il pleure, le cercle immobile l'entoure", "recul large, légèrement plongeant"), 8, 13, (c) => {
     const k = lisse(c.p);
@@ -352,28 +352,23 @@ export const PLANS: PlanGen[] = [
   P("s10p1", t(VIL, "la mère qui court depuis sa porte", "maman a couru : elle sort en trombe, tablier au vent", "travelling bas devant elle, de face"), 9, 0, (c) => {
     const k = lisse(c.p);
     const m0 = posA(c, "mere");
-    return etat(c, viser([mel(m0[0] - 9, m0[0] - 6.2, k), 2.2, mel(m0[2] - 3.4, m0[2] - 2.4, k)], [m0[0], 2.5, m0[2]], mel(52, 46, k), 0.5, 0.46), 0.42);
+    return etat(c, viser([mel(m0[0] - 9, m0[0] - 6.2, k), mel(5.4, 4.6, k), mel(m0[2] - 3.4, m0[2] - 2.4, k)], [m0[0], 1.9, m0[2]], mel(52, 46, k), 0.5, 0.46), 0.42);
   }),
-  P("s10p2", t(VIL, "la mère et le garçon qui s'étreignent", "dans ses bras : la mère l'enlace, il s'effondre contre elle", "plan moyen de profil, orbite lente"), 9, 3, (c) => {
+  P("s10p2", t(VIL, "la mère et le garçon qui s'étreignent", "dans ses bras : la mère l'enlace, il s'effondre contre elle", "plan moyen de profil, rapprochement lent"), 9, 3, (c) => {
     const k = lisse(c.p);
-    const g = posA(c, "gar");
-    const m0 = posA(c, "mere");
-    const mid: V3 = [(g[0] + m0[0]) / 2, 2.4, (g[2] + m0[2]) / 2];
-    return etat(c, orb(mid, [8.2, 6.4], [-2.2, -1.5], [2.8, 3.2], k, 46, 0.46), 0.4);
+    const [pos, mid] = lateral(c, "gar", "mere", mel(8.6, 6.4, k), mel(3.0, 2.7, k), 2.5);
+    return etat(c, viser(pos, mid, mel(46, 40, k), 0.5, 0.46), 0.4);
   }),
   P("s10p3", t(VIL, "mère et fils enlacés, mains sur le cœur", "on t'attendait : joue contre joue, mains sur le cœur", "gros plan sur les deux visages, très lente poussée"), 9, 9, (c) => {
     const k = lisse(c.p);
-    const g = posA(c, "gar");
-    const m0 = posA(c, "mere");
-    const mid: V3 = [(g[0] + m0[0]) / 2, 2.7, (g[2] + m0[2]) / 2];
-    return etat(c, viser([mid[0] - mel(5.4, 4.2, k), mel(2.9, 2.6, k), mid[2] + mel(1.8, 1.4, k)], mid, mel(34, 28, k), 0.5, 0.44), 0.44);
+    const [pos, mid] = lateral(c, "gar", "mere", mel(6.2, 5.0, k), 2.6, 2.35);
+    return etat(c, viser(pos, mid, mel(34, 29, k), 0.5, 0.44), 0.44);
   }),
   P("s10p4", t(VIL, "les deux enlacés, la place derrière qui s'éveille", "et toi, quand as-tu pleuré… : on s'éloigne doucement du couple", "recul et montée lents, le couple s'éloigne"), 9, 14, (c) => {
     const k = lisse(c.p);
-    const g = posA(c, "gar");
-    const m0 = posA(c, "mere");
-    const mid: V3 = [(g[0] + m0[0]) / 2, 2.6, (g[2] + m0[2]) / 2];
-    return etat(c, viser([mid[0] - mel(4.4, 11, k), mel(2.8, 6.8, k), mid[2] + mel(2.0, 8.0, k)], mel3(mid, [mid[0], 2.2, mid[2]], k), mel(38, 50, k), 0.5, 0.46), 0.42);
+    const [p0, m0] = lateral(c, "gar", "mere", 5.4, 2.9, 2.5);
+    const [p1, m1] = lateral(c, "gar", "mere", 12.5, 6.4, 2.2);
+    return etat(c, viser(mel3(p0, p1, k), mel3(m0, m1, k), mel(38, 48, k), 0.5, 0.46), 0.42);
   }),
   P("s10p5", t(VIL, "la place calme : villageois qui reprennent leur vie, lanternes, lune", "…sans que personne ne le sache ? : plan large tenu pour la question finale", "plan large tenu, dérive à peine perceptible"), 9, 22, (c) => {
     const k = c.p;

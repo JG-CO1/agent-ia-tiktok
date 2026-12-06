@@ -45,6 +45,17 @@ function devant(c: C, id: string, x: number, y: number, z: number): V3 {
   const e = a.echelle;
   return [a.p[0] + (x * Math.cos(a.ry) + z * Math.sin(a.ry)) * e, y, a.p[2] + (-x * Math.sin(a.ry) + z * Math.cos(a.ry)) * e];
 }
+/** Caméra du côté du garçon : `d` devant l'acteur `id` (vers le garçon), décalée de `lat` sur le côté et de `dy` en hauteur. */
+function versGarcon(c: C, id: string, d: number, lat: number, dy = 0.1): V3 {
+  const h = teteDe(c, id);
+  const g = teteDe(c, "gar");
+  let ux = g[0] - h[0];
+  let uz = g[2] - h[2];
+  const n = Math.hypot(ux, uz) || 1;
+  ux /= n;
+  uz /= n;
+  return [h[0] + ux * d - uz * lat, h[1] + dy, h[2] + uz * d + ux * lat];
+}
 /** Direction horizontale de regard de la statue (de la tête vers le visage). */
 function dirVisage(c: C): V3 {
   const s = sta(c);
@@ -110,7 +121,7 @@ export const PLANS: PlanGen[] = [
   // ============ SCÈNE 1 — la règle : le panneau, la statue, les passants la main sur la bouche, la poussière à l'œil
   P("s01p1", t(PLACE, "un vieux à la canne passe la tête basse, la main sur la bouche", "le panneau « RÈGLE N°3 — NE PAS PARLER À LA STATUE » sur un réverbère, la statue derrière", "plan bas, lent glissé vers le panneau, la statue qui dépasse derrière"), 0, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-5.6, 3.2, 16.4], [-4.4, 3.5, 15.0], k), SIGN, mel(62, 56, k), 0.42, 0.58), 0.42);
+    return etat(c, viser(mel3([-4.4, 4.0, 19.6], [-4.0, 4.1, 18.2], k), SIGN, mel(66, 60, k), 0.5, 0.5), 0.42);
   }),
   P("s01p2", t(PLACE, "une dame au panier passe la main sur la bouche", `${SOCLE}, la règle « on ne parle jamais à la statue »`, "plan large, la statue entière, passants au premier plan"), 0, 10, (c) => {
     const k = lisse(c.p);
@@ -123,7 +134,7 @@ export const PLANS: PlanGen[] = [
   P("s01p4", t(SOCLE, "aucun", "« parce que la statue apprend » : une poussière de pierre glisse d'une paupière", "poussée vers le visage, cadrage serré"), 0, 20, (c) => {
     const k = lisse(c.p);
     const s = sta(c);
-    return etat(c, viser(mel3([2.4, 8.4, 11.0], [0.7, s.tete[1] + 0.15, 4.3], k), s.visage, mel(50, 30, k), 0.5, 0.46), 0.46);
+    return etat(c, viser(mel3([6.0, 8.4, 11.0], [2.2, s.tete[1] + 0.1, 4.6], k), s.visage, mel(50, 30, k), 0.5, 0.46), 0.46);
   }),
 
   // ============ SCÈNE 2 — la femme de pierre, les bras ouverts ; tout ce qu'on lui dit, elle le retient ; on passe en silence
@@ -142,21 +153,21 @@ export const PLANS: PlanGen[] = [
   }),
   P("s02p4", t(PLACE, "des passants de dos, la tête basse, qui défilent devant la statue", "« alors on passe devant elle en silence » : silhouettes qui défilent", "plan bas à hauteur de passant, la statue qui domine"), 1, 15, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-7.0, 3.0, 16.4], [-5.4, 3.2, 15.4], k), [0, 5.2, 0], mel(66, 62, k), 0.5, 0.46), 0.44);
+    return etat(c, viser(mel3([8.4, 2.6, 16.2], [6.8, 2.8, 15.2], k), [0, 5.2, 0], mel(66, 62, k), 0.5, 0.46), 0.44);
   }),
   P("s02p5", t(PLACE, "aucun", "« en silence » : la statue immobile, la place vide sous la lune", "plan large calme, très lent recul"), 1, 21, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([8.0, 3.4, 16.0], [9.6, 3.8, 16.4], k), [0, 6.0, 0], mel(58, 60, k), 0.5, 0.46), 0.46);
+    return etat(c, viser(mel3([9.0, 3.6, 11.4], [10.6, 3.8, 12.6], k), [0, 6.0, 0], mel(58, 60, k), 0.5, 0.46), 0.46);
   }),
 
   // ============ SCÈNE 3 — le garçon désobéit : chaque soir, le banc ; la maison vide derrière lui (montage de soirs)
   P("s03p1", t(PLACE, "le garçon (écharpe lavande trop grande) traverse la place vers le banc", "« moi, j'ai désobéi » : il marche vers la statue interdite", "plan large suiveur, le garçon petit devant la statue immense"), 2, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([4.8, 3.2, 16.2], [4.2, 3.2, 15.2], k), mel3(teteDe(c, "gar"), [0, 4.6, 0], 0.18), mel(54, 50, k), 0.55, 0.66), 0.42);
+    return etat(c, viser(mel3([0.4, 3.4, 16.6], [0.8, 3.4, 15.6], k), mel3(teteDe(c, "gar"), [0, 4.6, 0], 0.08), mel(54, 50, k), 0.5, 0.64), 0.42);
   }),
   P("s03p2", t(PLACE, "le garçon, de profil, longe le banc", "« depuis que maman est partie » : il avance, la tête basse", "plan moyen de profil, suivi"), 2, 3, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([9.2, 2.8, 10.6], [8.4, 2.8, 9.4], k), teteDe(c, "gar", 0.05), mel(44, 40, k), 0.5, 0.46), 0.42);
+    return etat(c, viser(mel3([9.2, 2.8, 4.2], [8.4, 2.8, 4.6], k), teteDe(c, "gar", 0.05), mel(44, 40, k), 0.5, 0.46), 0.42);
   }),
   P("s03p3", t(PLACE, "le garçon s'assoit sur le banc (premier soir, crépuscule)", "« chaque soir » : le banc, les feuilles dorées, la statue face à lui", "plan de face rapproché depuis la statue, léger recul"), 2, 8, (c) => {
     const k = lisse(c.p);
@@ -168,7 +179,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s03p5", t(PLACE, "le garçon de profil qui parle à voix basse (troisième soir, crépuscule violet)", "« et je lui raconte » : il parle, ses lèvres bougent, des feuilles s'accumulent", "plan de profil serré depuis l'est"), 2, 17, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([8.6, 3.4, 5.4], [7.4, 3.3, 5.6], k), teteDe(c, "gar"), mel(46, 42, k), 0.36, 0.46), 0.44);
+    return etat(c, viser(mel3([8.6, 3.4, 4.0], [7.4, 3.3, 4.4], k), teteDe(c, "gar"), mel(46, 42, k), 0.36, 0.46), 0.44);
   }),
   P("s03p6", t(PLACE, "le garçon seul sur le banc ; derrière lui, la maison vide (fenêtres noires), nuit profonde", "« plus à dire à la maison » : sa maison sombre dans son dos", "plan face à lui, la maison noire au fond, poussée lente"), 2, 23, (c) => {
     const k = lisse(c.p);
@@ -178,7 +189,7 @@ export const PLANS: PlanGen[] = [
   // ============ SCÈNE 4 — rien… puis un doigt se referme, puis la tête se penche
   P("s04p1", t(PLACE, "le garçon sur le banc, petit ; la statue qui ne bouge pas", "« au début, rien » : place calme, feuilles qui tombent", "plan large en surplomb, la statue entière et le garçon"), 3, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([11.0, 5.8, 14.0], [9.6, 5.6, 12.4], k), [0, 5.4, 3.4], mel(66, 62, k), 0.5, 0.5), 0.42);
+    return etat(c, viser(mel3([8.2, 7.2, 17.0], [7.0, 7.0, 15.8], k), [0, 5.4, 3.4], mel(66, 62, k), 0.5, 0.5), 0.42);
   }),
   P("s04p2", t(SOCLE, "aucun", "« puis un soir » : la statue vue d'en bas par le garçon", "contre-plongée du banc, la statue immense, très lent mouvement vers le haut"), 3, 3, (c) => {
     const k = lisse(c.p);
@@ -191,7 +202,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p4", t(SOCLE, "aucun", "« puis sa tête… » : le visage de pierre, calme, de trois quarts", "plan serré de trois quarts, légère dérive"), 3, 12, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(faceStatue(c, mel(6.4, 5.4, k), 3.4, 0.2, 0), sta(c).tete, mel(34, 32, k), 0.5, 0.46), 0.46);
+    return etat(c, viser(faceStatue(c, mel(6.4, 5.4, k), 3.0, -1.4, 0), sta(c).tete, mel(34, 32, k), 0.5, 0.46), 0.46);
   }),
   P("s04p5", t(SOCLE, "le garçon (dos), la tête de pierre qui se penche vers lui", "« penchée vers moi » : le visage s'incline vers le garçon", "plan depuis le banc, le visage au-dessus de nous qui descend"), 3, 16, (c) => {
     const k = lisse(c.p);
@@ -202,26 +213,26 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     const s = sta(c);
     const g = teteDe(c, "gar");
-    return etat(c, viser(mel3([-7.4, 5.4, 6.4], [-6.4, 5.6, 5.8], k), mel3(g, s.tete, 0.5), mel(54, 50, k), 0.5, 0.5), 0.46);
+    return etat(c, viser(mel3([9.6, 6.4, 12.0], [8.6, 6.6, 11.0], k), mel3(g, s.tete, 0.5), mel(56, 52, k), 0.5, 0.5), 0.46);
   }),
 
   // ============ SCÈNE 5 — les voisins : « tais-toi ! » ; les lèvres bougent ; elle répète « Maman me manque »
   P("s05p1", t(PLACE, "deux voisins (vieux monsieur, dame) s'approchent du banc ; le garçon assis", "« les voisins ont vu » : ils arrivent par les côtés de la place", "plan large depuis le sud, la statue au fond"), 4, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([6.0, 4.6, 15.8], [4.6, 4.5, 14.6], k), [0, 5.2, 3.6], mel(68, 64, k), 0.5, 0.48), 0.42);
+    return etat(c, viser(mel3([6.6, 7.0, 16.6], [5.2, 6.8, 15.4], k), [0, 4.8, 3.6], mel(66, 62, k), 0.5, 0.5), 0.42);
   }),
   P("s05p2", t(PLACE, "le voisin, de trois quarts, qui se penche : « tu l'entraînes »", "« Tu l'entraînes… » : il montre du doigt, inquiet", "plan moyen sur le voisin, léger rapprochement"), 4, 6, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-3.4, 3.4, 5.0], [-3.2, 3.4, 5.6], k), teteDe(c, "voisV"), mel(38, 33, k), 0.5, 0.45), 0.44);
+    return etat(c, viser(mel3(versGarcon(c, "voisV", 4.4, 1.6), versGarcon(c, "voisV", 3.6, 1.2), k), teteDe(c, "voisV"), mel(46, 40, k), 0.5, 0.46), 0.44);
   }),
   P("s05p3", t(PLACE, "la voisine, de trois quarts, la main devant la bouche : « tais-toi ! »", "« tais-toi ! » : elle le dit à demi, le doigt tendu", "gros plan sur la voisine, poussée sèche"), 4, 8, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([3.0, 3.4, 5.2], [3.1, 3.4, 5.8], k), teteDe(c, "voisD"), mel(36, 29, k), 0.5, 0.45), 0.46);
+    return etat(c, viser(mel3(versGarcon(c, "voisD", 4.2, -1.6), versGarcon(c, "voisD", 3.4, -1.2), k), teteDe(c, "voisD"), mel(42, 35, k), 0.5, 0.46), 0.46);
   }),
   P("s05p4", t(SOCLE, "aucun", "« ses lèvres de pierre ont bougé » : la bouche de la statue, poussière qui tombe", "gros plan sur la bouche, poussée très lente"), 4, 11, (c) => {
     const k = lisse(c.p);
     const s = sta(c);
-    return etat(c, viser(faceStatue(c, mel(4.6, 3.6, k), 0.7, 0.0, 0), [s.tete[0], mel(s.tete[1], s.bouche[1], 0.5), s.tete[2]], mel(32, 26, k), 0.5, 0.5), 0.46);
+    return etat(c, viser(faceStatue(c, mel(4.8, 3.8, k), 0.7, -1.3, 0), [s.tete[0], mel(s.tete[1], s.bouche[1], 0.5), s.tete[2]], mel(32, 26, k), 0.5, 0.5), 0.46);
   }),
   P("s05p5", t(SOCLE, "le garçon de dos, la statue qui parle devant lui", "« elle répétait mes phrases » : ses lèvres suivent les siennes", "plan par-dessus l'épaule du garçon sur le visage de la statue"), 4, 18, (c) => {
     const k = lisse(c.p);
@@ -230,13 +241,13 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p6", t(SOCLE, "aucun", "« Maman me manque » : le visage de pierre, doux, qui murmure", "gros plan de face, poussée lente"), 4, 24, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(faceStatue(c, mel(4.6, 3.5, k), 0.5, 0.1, 0), sta(c).tete, mel(32, 28, k), 0.5, 0.47), 0.48);
+    return etat(c, viser(faceStatue(c, mel(4.8, 3.7, k), 0.5, -1.3, 0), sta(c).tete, mel(32, 28, k), 0.5, 0.47), 0.48);
   }),
 
   // ============ SCÈNE 6 — une autre voix : elle dit des phrases jamais dites, lueur dorée dans la poitrine
   P("s06p1", t(PLACE, "le garçon seul sur le banc, nuit profonde", "« puis, un soir » : la place est sombre, les lampes dorées", "plan large latéral, la statue qui domine au fond"), 5, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([11.4, 4.6, 14.0], [9.8, 4.4, 12.6], k), [0, 5.0, 3.4], mel(66, 62, k), 0.5, 0.5), 0.46);
+    return etat(c, viser(mel3([8.4, 7.4, 17.0], [7.2, 7.2, 16.0], k), [0, 4.6, 3.4], mel(62, 58, k), 0.5, 0.5), 0.46);
   }),
   P("s06p2", t(PLACE, "le garçon se lève, saisi", "« elle a dit… » : il se lève, les yeux écarquillés", "gros plan sur le visage, de face, depuis la statue"), 5, 3, (c) => {
     const k = lisse(c.p);
@@ -248,7 +259,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p4", t(SOCLE, "aucun", "« Mange ta soupe, mon grand » : la bouche de pierre parle, lueur dorée sur le visage", "gros plan sur le visage qui parle, poussée lente"), 5, 15, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(faceStatue(c, mel(4.6, 3.6, k), -0.7, 0.1, 0), sta(c).tete, mel(34, 30, k), 0.5, 0.46), 0.44);
+    return etat(c, viser(faceStatue(c, mel(4.8, 3.8, k), -0.7, -1.3, 0), sta(c).tete, mel(34, 30, k), 0.5, 0.46), 0.44);
   }),
   P("s06p5", t(PLACE, "le garçon debout, bouche entrouverte, yeux humides", "il reste figé : il reconnaît la voix", "gros plan sur le visage, poussée très lente"), 5, 19, (c) => {
     const k = lisse(c.p);
@@ -266,15 +277,15 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p2", t(PLACE, "SOUVENIR : maman (long manteau prune, écharpe lavande, chignon) arrive devant la statue", "« maman s'arrêtait chaque soir » : la place dorée, la mère qui avance", "plan large doré, travelling lent, la statue derrière"), 6, 2, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([9.2, 3.8, 13.2], [7.8, 3.8, 11.8], k), mel3([4.0, 4.0, 4.6], [3.4, 4.6, 3.6], k), mel(60, 56, k), 0.5, 0.5), 0.44);
+    return etat(c, viser(mel3([12.0, 3.6, 15.0], [11.0, 3.6, 14.0], k), mel3(teteDe(c, "mere"), [1.6, 5.0, 2.0], 0.35), mel(56, 52, k), 0.5, 0.5), 0.44);
   }),
   P("s07p3", t(PLACE, "SOUVENIR : maman de dos, face à la statue immense", "« devant la statue » : elle lève les yeux, la lune se déplace", "plan par-dessus l'épaule, contre-plongée"), 6, 6, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([7.6, 4.0, 10.2], [6.8, 4.2, 9.4], k), mel3([1.2, 6.0, 1.4], [1.2, 6.8, 1.2], k), mel(58, 54, k), 0.5, 0.46), 0.44);
+    return etat(c, viser(mel3([-1.0, 3.6, 17.0], [0.4, 3.8, 16.2], k), mel3(teteDe(c, "mere"), [1.0, 5.5, 1.2], 0.35), mel(60, 56, k), 0.5, 0.5), 0.44);
   }),
   P("s07p4", t(PLACE, "SOUVENIR : maman, un peu pâle, accroupie au pied du socle, elle chuchote", "« soi-disant pour son lacet » : elle murmure vraiment à la statue, petite toux", "plan moyen serré de trois quarts, poussée lente"), 6, 11, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([6.6, 1.9, 2.9], [6.0, 1.8, 3.1], k), teteDe(c, "mere", -0.05), mel(42, 36, k), 0.5, 0.46), 0.44);
+    return etat(c, viser(mel3([8.6, 1.8, 2.2], [7.6, 1.8, 2.6], k), teteDe(c, "mere", -0.05), mel(54, 48, k), 0.5, 0.46), 0.44);
   }),
   P("s07p5", t(MAIRIE, "SOUVENIR : maman tient le parchemin « RÈGLE N°3 » avec son sceau de cire", "« et la règle numéro trois » : le texte du parchemin, le sceau qui se pose", "plan serré de face sur le parchemin, poussée"), 6, 15, (c) => {
     const k = lisse(c.p);
@@ -282,21 +293,21 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p6", t(MAIRIE, "SOUVENIR : les conseillers de dos, les mains qui se lèvent ; maman au fond avec le registre", "« c'est elle qui l'a fait voter » : le vote, les mains levées", "plan large depuis le fond de la salle, derrière les conseillers"), 6, 20, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3(ma(1.4, 5.2, 9.4), ma(0.6, 5.0, 8.2), k), ma(-0.4, 3.0, -3.8), mel(56, 52, k), 0.5, 0.5), 0.4, { brume: [40, 160] });
+    return etat(c, viser(mel3(ma(0.8, 4.4, 5.4), ma(0.4, 4.2, 4.2), k), ma(-0.4, 3.0, -3.8), mel(48, 42, k), 0.5, 0.5), 0.4, { brume: [40, 160] });
   }),
   P("s07p7", t(PLACE, "SOUVENIR : maman pâle au pied de la statue, elle tousse puis s'éloigne", "« l'année où elle est tombée malade » : la toux, la main sur la poitrine", "plan moyen de trois quarts, légère poussée"), 6, 26, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([8.2, 2.9, 3.6], [7.4, 2.9, 4.2], k), teteDe(c, "mere"), mel(40, 44, k), 0.5, 0.46), 0.46);
+    return etat(c, viser(mel3([12.4, 3.6, 1.4], [11.6, 3.6, 1.8], k), teteDe(c, "mere", -0.3), mel(58, 52, k), 0.5, 0.48), 0.46);
   }),
 
   // ============ SCÈNE 8 — la statue s'agenouille, la main sur la tête, la voix de maman
   P("s08p1", t(SOCLE, "le garçon près du socle, tout petit", "« hier, la statue… » : la place, la nuit, la statue qui s'apprête", "plan large bas, de côté"), 7, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([11.0, 5.0, 4.6], [9.6, 4.8, 4.0], k), [0, 4.8, 2.4], mel(62, 58, k), 0.5, 0.48), 0.44);
+    return etat(c, viser(mel3([12.5, 6.0, 5.6], [11.2, 5.8, 5.0], k), [-0.5, 6.4, 1.6], mel(66, 62, k), 0.5, 0.5), 0.44);
   }),
   P("s08p2", t(SOCLE, "la statue s'agenouille avec effort (jupe qui se plisse, poussière)", "« s'est agenouillée » : la statue plie les genoux, poussière de pierre", "plan latéral large, travelling lent, légères secousses"), 7, 3, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([11.4, 5.4, 4.2], [10.0, 5.2, 3.4], k), [0, 5.6, 1.4], mel(60, 56, k), 0.5, 0.48), 0.44);
+    return etat(c, viser(mel3([12.0, 5.0, 5.0], [10.6, 4.8, 4.4], k), [0.5, 5.2, 2.0], mel(66, 60, k), 0.5, 0.5), 0.44);
   }),
   P("s08p3", t(SOCLE, "la main de pierre descend et se pose sur la tête du garçon", "« m'a posé la main sur la tête » : la main se pose, doucement", "plan serré sur la tête du garçon et la main, trois quarts"), 7, 5, (c) => {
     const k = lisse(c.p);
@@ -355,7 +366,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s09p8", t(SOCLE, "le garçon blotti contre la pierre, écharpe lavande, halo violet", "« et ça sentait sa lavande » : l'écharpe, la lueur lavande autour d'eux", "plan serré par-derrière le garçon, poussée très lente"), 8, 35, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([0.8, 4.0, 8.4], [0.5, 4.1, 7.2], k), [0, 3.8, 3.7], mel(40, 32, k), 0.5, 0.46), 0.4);
+    return etat(c, viser(mel3([1.6, 3.6, 11.6], [1.2, 3.6, 10.4], k), [0, 4.4, 3.2], mel(50, 44, k), 0.5, 0.46), 0.4);
   }),
 
   // ============ SCÈNE 10 — le calme : il parle à voix haute, elle répond ; la question aux spectateurs
@@ -365,12 +376,12 @@ export const PLANS: PlanGen[] = [
   }),
   P("s10p2", t(SOCLE, "le garçon de profil, qui parle", "« je parle à voix haute » : ses lèvres bougent", "plan serré de profil, la statue derrière lui"), 9, 3, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([5.2, 2.6, 3.8], [4.5, 2.6, 3.6], k), teteDe(c, "gar", 0.02), mel(36, 32, k), 0.45, 0.46), 0.44);
+    return etat(c, viser(mel3([-5.6, 2.4, 5.6], [-4.8, 2.4, 5.1], k), teteDe(c, "gar", 0.02), mel(38, 33, k), 0.5, 0.46), 0.44);
   }),
   P("s10p3", t(SOCLE, "la statue, visage doux qui répond, lueur dorée tendre", "« et elle me répond » : les lèvres de pierre bougent doucement", "gros plan sur le visage, poussée lente"), 9, 9, (c) => {
     const k = lisse(c.p);
     const s = sta(c);
-    return etat(c, viser([s.visage[0] - 1.6 + mel(0, 0.5, k), s.visage[1] - 1.5, s.visage[2] + mel(3.8, 3.2, k)], s.visage, mel(34, 29, k), 0.5, 0.47), 0.42);
+    return etat(c, viser([mel(3.8, 3.4, k), 2.0, mel(7.0, 6.4, k)], s.visage, mel(38, 32, k), 0.5, 0.46), 0.42);
   }),
   P("s10p4", t(SOCLE, "le garçon et la statue, côte à côte, étoiles", "« et toi, quelle phrase de ta mère… » : le groupe immobile", "plan moyen frontal en hauteur, poussée très lente"), 9, 12, (c) => {
     const k = lisse(c.p);

@@ -195,14 +195,15 @@ function fenetre(b: Batisseur, L: Batisseur, x: number, y0: number, y1: number, 
 }
 
 /** Colombages d'un pan de façade : poteaux, sablières, croix de Saint-André dans quelques travées. */
-function colombage(b: Batisseur, w: number, y0: number, y1: number, seed: number, z = 0.0) {
+function colombage(b: Batisseur, w: number, y0: number, y1: number, seed: number, z = 0.0, vide: Array<[number, number]> = []) {
+  const libre = (x: number) => !vide.some(([a, c]) => x > a - 0.35 && x < c + 0.35);
   const n = Math.max(2, Math.round(w / 3.1));
   const pas = w / n;
   bx(b, -w / 2 - 0.12, w / 2 + 0.12, y0, y0 + 0.4, z - 0.05, z + 0.28, C.poutre);
   bx(b, -w / 2 - 0.12, w / 2 + 0.12, y1 - 0.4, y1, z - 0.05, z + 0.28, C.poutre);
-  for (let k = 0; k <= n; k++) bx(b, -w / 2 + k * pas - 0.17, -w / 2 + k * pas + 0.17, y0, y1, z - 0.05, z + 0.26, C.poutre);
+  for (let k = 0; k <= n; k++) if (libre(-w / 2 + k * pas)) bx(b, -w / 2 + k * pas - 0.17, -w / 2 + k * pas + 0.17, y0, y1, z - 0.05, z + 0.26, C.poutre);
   for (let k = 0; k < n; k++) {
-    if (alea(seed * 7 + k) > 0.55) {
+    if (alea(seed * 7 + k) > 0.55 && libre(-w / 2 + (k + 0.5) * pas)) {
       const cx = -w / 2 + (k + 0.5) * pas;
       const ang = Math.atan2(y1 - y0 - 0.8, pas);
       b.boite([cx, (y0 + y1) / 2, z + 0.12], [Math.hypot(pas, y1 - y0 - 0.8) * 0.98, 0.2, 0.14], C.poutre, [0, 0, ang * (k % 2 ? 1 : -1)]);
@@ -242,7 +243,7 @@ function maison(b: Batisseur, L: Batisseur, bi: Batisseur | null, Li: Batisseur 
     bx(b, -w / 2 - 0.25, w / 2 + 0.25, 1.0, 1.15, -d - 0.25, 0.28, C.pierreC);
     // colombages (plan de façade), flanc visible
     if (o.poutres) {
-      colombage(b, w, 1.15, o.etages === 2 ? h1 : h, o.seed);
+      colombage(b, w, 1.15, o.etages === 2 ? h1 : h, o.seed, 0.0, o.creuse ? [[MN.fenX - MN.fenHW, MN.fenX + MN.fenHW], [MN.porteX - MN.porteHW, MN.porteX + MN.porteHW]] : []);
       if (o.etages === 2) colombage(b, w, h1, h, o.seed + 3);
       for (const s of [-1, 1]) b.dans([s * (w / 2 + 0.02), 0, 0], s * PI / 2, () => colombage(b, d, 1.15, h, o.seed + 9 * s, -0.0));
     }
@@ -578,7 +579,7 @@ export function construireVillage(): ZonesVillage {
 
   // ---------------- fontaine, lanternes, arbres
   fontaine(b, L);
-  const lan: Array<[number, number]> = [[18, 29.5], [48, 29.5], [76, 29], [104, 29], [132, 29.5], [155, 29.5], [205, 29.5], [228, 29.5], [255, 29], [280, 29.5], [304, 29.5], [328, 29.5], [8, 29.5], [358, 29.5]];
+  const lan: Array<[number, number]> = [[18, 29.5], [48, 29.5], [62, 29.5], [104, 29], [132, 29.5], [155, 29.5], [205, 29.5], [228, 29.5], [255, 29], [280, 29.5], [304, 29.5], [328, 29.5], [8, 29.5], [358, 29.5]];
   lan.forEach(([a, r]) => lanterne(b, L, polaire(a, r), d));
   [[40, 25], [296, 25]].forEach(([a, r], k) => arbre(b, polaire(a, r), 4.8 + alea(k) * 1.5, k * 7 + 3, d, true));
 
