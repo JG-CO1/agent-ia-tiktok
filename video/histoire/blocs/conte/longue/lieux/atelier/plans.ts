@@ -70,8 +70,8 @@ export const PLANS: PlanLongue[] = [
   PL("atelier", "s04p5", "Décor : établi chargé de tessons, étagères turquoise, comptoir | Personnages : narrateur de dos, réparatrice qui raconte, le garçon du récit (souvenir translucide) | Action : le garçon lève son verre préféré puis le jette ; il éclate au sol et il se prend la tête dans les mains | Caméra : plan à l'épaule puis panoramique vers le garçon, descente sur les éclats | Lumière : ambre, souvenir bleuté | Effets : fantôme turquoise, éclats cubiques | Son : verre qui se brise, silence", S, 33, (c) => {
     const k1 = lisse(entre(c.t, 0.7, 1.9));
     const k2 = lisse(entre(c.t, 2.1, 3.6));
-    const pos = mel3(mel3([-0.7, 3.5, -7.0], [1.9, 3.3, -2.6], k1), [3.6, 2.9, -2.0], k2);
-    const look = mel3(mel3([-2.2, 2.6, -15.7], [6.3, 2.5, -7.4], k1), [5.2, 0.9, -5.0], k2);
+    const pos = mel3(mel3([-0.7, 3.5, -7.0], [1.9, 3.3, -2.6], k1), [2.3, 3.4, -3.0], k2);
+    const look = mel3(mel3([-2.2, 2.6, -15.7], [6.3, 2.5, -7.4], k1), [5.2, 1.5, -5.0], k2);
     return E(c, viser(pos, look, mel(44, 38, k2), 0.5, 0.45), "atelier", { vignette: 0.42 });
   }),
   // ============ 6. le portrait du père

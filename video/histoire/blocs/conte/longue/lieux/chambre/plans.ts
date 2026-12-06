@@ -19,7 +19,7 @@ const ev = (c: CtxGen) => D(c).ev;
 /** Brouillard doré-brun de la chambre (la poussière dans l'air). */
 const brume = (pres = 26, loin = 80): [string, number, number] => [BRUME, pres, loin];
 /** Tête du narrateur assis par terre (on y vise son visage). */
-const TETE_NAR: V3 = [NAR_SOL[0], 2.15, NAR_SOL[2] - 0.05];
+const TETE_NAR: V3 = [NAR_SOL[0], 1.95, NAR_SOL[2] - 0.1];
 /** Où la lettre est tenue (centre). */
 const LET: V3 = [0.45, 1.9, 2.95];
 void [ev, mel3, pos, BALLE, mixHex];
@@ -30,7 +30,7 @@ export const PLANS = [
   PL("chambre", "s11p1", "Décor : chambre d'enfant abandonnée vue depuis le couloir sombre, parquet poussiéreux, jouets cubiques, dessins aux murs, fenêtre qui laisse entrer un couchant doré | Personnages : le narrateur sur le seuil, de dos | Action/expressions : il hésite avant d'entrer | Caméra : travelling avant lent depuis le couloir, très large | Lumière : faisceaux dorés dans la poussière, couloir noir | Effets : fondu d'entrée, vignette | Son : silence, vent léger, une lame qui craque", S10, 0, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([4.2, 3.1, 13.2], [3.6, 3.0, 9.0], k), mel3([-3.0, 3.0, -2.0], [-2.0, 2.9, -2.0], k), mel(56, 52, k), 0.5, 0.42),
+      cam: vis(mel3([4.9, 3.1, 13.2], [4.5, 3.0, 9.0], k), mel3([-2.0, 3.0, -2.0], [-1.6, 2.9, -2.0], k), mel(56, 52, k), 0.5, 0.42),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.42, noir: fondu(c, 0.9, 0) },
@@ -110,7 +110,7 @@ export const PLANS = [
   PL("chambre", "s11p9", "Décor : la chambre en arrière-plan, flou doré | Personnages : le narrateur, gros plan sur son visage | Action/expressions : regard vide, il cherche un souvenir qui ne vient pas | Caméra : gros plan, très léger rapprochement | Lumière : lumière dorée sur la joue | Effets : vignette | Son : respiration lente", S10, 75, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([1.0, 2.5, 1.6], [0.7, 2.4, 2.0], k), mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] - 0.05, TETE_NAR[2]], k), mel(30, 26, k), 0.5, 0.4),
+      cam: vis(mel3([1.2, 2.15, 1.3], [0.9, 2.1, 1.7], k), mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] - 0.05, TETE_NAR[2]], k), mel(34, 28, k), 0.5, 0.4),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.5 },
@@ -130,7 +130,7 @@ export const PLANS = [
   PL("chambre", "s11p11", "Décor : la lampe du bureau en flou chaud derrière | Personnages : la mère, gros plan sur son visage | Action/expressions : elle lève les yeux, l'inquiétude se lit sur son visage | Caméra : gros plan, très lent rapprochement | Lumière : lampe chaude, halo de souvenir | Effets : voile flou | Son : silence, battement d'un cœur lointain", S10, 92, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([-4.4, 3.1, -6.4], [-4.7, 3.0, -6.0], k), mel3([-5.8, 2.45, -4.7], [-5.8, 2.45, -4.7], k), mel(34, 30, k), 0.5, 0.42),
+      cam: vis(mel3([-4.4, 3.1, -6.4], [-4.7, 3.0, -6.0], k), mel3([-5.8, 2.3, -4.7], [-5.8, 2.3, -4.7], k), mel(34, 30, k), 0.5, 0.42),
       brouillard: brume(30, 90),
       ciel: "#1A0F08",
       fx: { vignette: 0.5, teinte: ["#FFE9B8", 0.12] },
@@ -180,7 +180,7 @@ export const PLANS = [
   PL("chambre", "s11p16", "Décor : le bureau, la lampe verte, des feuilles couvertes d'écriture | Personnages : la mère qui écrit, vue de trois quarts arrière | Action/expressions : elle écrit avec détermination | Caméra : par-dessus l'épaule, rapprochement lent | Lumière : lampe chaude, halo de souvenir | Effets : voile flou | Son : plume qui court", S10, 139, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([-3.6, 3.6, -2.6], [-4.4, 3.3, -3.3], k), mel3([-6.2, 2.4, -5.5], [-6.2, 2.4, -5.5], k), mel(40, 34, k), 0.5, 0.42),
+      cam: vis(mel3([-2.0, 2.7, -5.7], [-3.4, 2.6, -5.5], k), mel3([-5.9, 2.4, -5.0], [-5.9, 2.4, -5.0], k), mel(40, 33, k), 0.5, 0.42),
       brouillard: brume(30, 90),
       ciel: "#1A0F08",
       fx: { vignette: 0.42, teinte: ["#FFE9B8", 0.14] },
@@ -200,7 +200,7 @@ export const PLANS = [
   PL("chambre", "s11p18", "Décor : l'enveloppe ancienne, cachet de cire rouge, date manuscrite, fond doré flou | Personnages : le narrateur en amorce | Action/expressions : l'enveloppe tremble à peine entre ses doigts | Caméra : gros plan quasi fixe, imperceptible avancée | Lumière : lueur dorée sur le papier | Effets : vignette | Son : silence de deux secondes", S10, 153, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([2.1, 3.0, 4.6], [1.9, 2.9, 4.4], k), mel3([0.45, 1.9, 2.95], [0.45, 1.9, 2.95], k), mel(28, 25, k), 0.5, 0.42),
+      cam: vis(mel3([2.9, 3.0, 5.8], [2.6, 2.95, 5.4], k), mel3([0.45, 1.9, 2.95], [0.45, 1.9, 2.95], k), mel(30, 26, k), 0.5, 0.42),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.48 },
@@ -212,7 +212,7 @@ export const PLANS = [
   PL("chambre", "s12pa1", "Décor : l'enveloppe qui s'ouvre et la lettre qui se déplie, fond doré | Personnages : le narrateur, mains tremblantes | Action/expressions : il brise le cachet, déplie la feuille | Caméra : par-dessus l'épaule, lent glissement | Lumière : lueur dorée sur le papier | Effets : poussière | Son : cachet qui craque, papier qui se déplie", S11, 0, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([2.4, 3.1, 4.6], [2.1, 3.0, 4.2], k), mel3(LET, [0.45, 1.95, 2.95], k), mel(30, 26, k), 0.5, 0.42),
+      cam: vis(mel3([2.9, 3.0, 5.8], [2.6, 2.95, 5.4], k), mel3(LET, [0.45, 1.95, 2.95], k), mel(36, 31, k), 0.5, 0.42),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.45 },
@@ -242,7 +242,7 @@ export const PLANS = [
   PL("chambre", "s12pa4", "Décor : les cartons des règles contre le mur, éclairés d'or | Personnages : aucun (la silhouette de la mère en flou) | Action/expressions : de petites lueurs s'élèvent des cartons | Caméra : gros plan sur les cartons, glissement lent | Lumière : halos dorés | Effets : lueurs qui montent | Son : carillon doux", S11, 37, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([-4.6, 4.2, -3.6], [-5.2, 4.3, -4.4], k), mel3([-5.2, 4.3, -6.9], [-5.4, 4.3, -6.9], k), mel(32, 28, k), 0.5, 0.45),
+      cam: vis(mel3([-4.4, 4.3, -2.2], [-5.0, 4.3, -3.0], k), mel3([-5.2, 4.3, -6.9], [-5.4, 4.3, -6.9], k), mel(44, 38, k), 0.5, 0.45),
       brouillard: brume(30, 90),
       ciel: "#1A0F08",
       fx: { vignette: 0.42, teinte: ["#FFE9B8", 0.14] },
@@ -252,7 +252,7 @@ export const PLANS = [
   PL("chambre", "s12pa5", "Décor : la boîte ouverte floue derrière, la fenêtre dorée | Personnages : le narrateur, gros plan sur son visage penché sur la lettre | Action/expressions : il lit, le visage se ferme, la gorge se serre | Caméra : plan rapproché, avance lente | Lumière : lueur chaude du papier sur son visage | Effets : poussière dorée | Son : respiration, nappe tenue", S11, 42, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([1.4, 2.5, 1.6], [0.9, 2.45, 2.0], k), mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] - 0.05, TETE_NAR[2]], k), mel(30, 26, k), 0.5, 0.4),
+      cam: vis(mel3([1.5, 2.15, 1.3], [1.0, 2.1, 1.7], k), mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] - 0.05, TETE_NAR[2]], k), mel(34, 28, k), 0.5, 0.4),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.45 },
@@ -262,7 +262,7 @@ export const PLANS = [
   PL("chambre", "s12pa6", "Décor : arrière-plan doré et flou | Personnages : le narrateur, très gros plan sur le visage | Action/expressions : les larmes montent et coulent, le menton tremble | Caméra : gros plan, lent rapprochement | Lumière : lumière chaude sur les joues mouillées | Effets : vignette, fondu doux des bords | Son : un sanglot étouffé", S11, 55, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([0.65, 2.4, 2.2], [0.45, 2.3, 2.7], k), mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] - 0.05, TETE_NAR[2]], k), mel(24, 19, k), 0.5, 0.4),
+      cam: vis(mel3([0.7, 2.1, 1.9], [0.5, 2.05, 2.4], k), mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] - 0.05, TETE_NAR[2]], k), mel(28, 22, k), 0.5, 0.4),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.55 },
@@ -272,7 +272,7 @@ export const PLANS = [
   PL("chambre", "s12pa7", "Décor : la lettre dépliée, l'écriture de la mère, fond doré | Personnages : les mains du narrateur | Action/expressions : la feuille tremble légèrement | Caméra : par-dessus l'épaule, plan serré, glisse vers le bas de la page | Lumière : lueur dorée sur le papier | Effets : poussière | Son : papier qui tremble", S11, 62, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([2.3, 3.0, 4.4], [2.0, 2.8, 4.1], k), mel3([0.45, 2.35, 2.95], [0.45, 1.5, 2.95], k), mel(36, 30, k), 0.5, 0.42),
+      cam: vis(mel3([2.9, 3.1, 5.8], [2.6, 2.9, 5.4], k), mel3([0.45, 2.4, 2.95], [0.45, 1.5, 2.95], k), mel(40, 34, k), 0.5, 0.42),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.45 },
@@ -292,7 +292,7 @@ export const PLANS = [
   PL("chambre", "s12pa9", "Décor : fond doré flou | Personnages : le narrateur, gros plan | Action/expressions : il ferme les yeux, une larme glisse | Caméra : gros plan, presque fixe | Lumière : lumière chaude sur le visage | Effets : vignette | Son : respiration tremblante", S11, 91, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([0.9, 2.4, 2.0], [0.7, 2.35, 2.3], k), mel3(TETE_NAR, TETE_NAR, k), mel(24, 21, k), 0.5, 0.4),
+      cam: vis(mel3([0.9, 2.1, 1.8], [0.7, 2.05, 2.1], k), mel3(TETE_NAR, TETE_NAR, k), mel(28, 24, k), 0.5, 0.4),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.55 },
@@ -302,7 +302,7 @@ export const PLANS = [
   PL("chambre", "s12pa10", "Décor : la fin de la lettre, la phrase de la mère, fond doré | Personnages : les mains du narrateur | Action/expressions : le pouce effleure les mots | Caméra : par-dessus l'épaule, plan serré | Lumière : lueur dorée sur la page | Effets : poussière | Son : silence, nappe qui monte", S11, 96, (c) => {
     const k = lisse(c.p);
     return {
-      cam: vis(mel3([2.3, 2.9, 4.3], [2.1, 2.8, 4.1], k), mel3([0.45, 1.5, 2.95], [0.45, 1.4, 2.95], k), mel(32, 28, k), 0.5, 0.42),
+      cam: vis(mel3([2.8, 3.0, 5.6], [2.6, 2.9, 5.3], k), mel3([0.45, 1.5, 2.95], [0.45, 1.4, 2.95], k), mel(36, 31, k), 0.5, 0.42),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.45 },
@@ -323,7 +323,7 @@ export const PLANS = [
     const k = lisse(c.p);
     const a = mel(-0.5, 0.35, k);
     return {
-      cam: vis([NAR_SOL[0] + Math.sin(a) * 2.6, 2.45, NAR_SOL[2] - 3.2 + (1 - Math.cos(a)) * 1.0 - 0.0], mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] + 0.05, TETE_NAR[2]], k), mel(30, 28, k), 0.5, 0.4),
+      cam: vis([NAR_SOL[0] + Math.sin(a) * 2.4, 2.1, NAR_SOL[2] - 2.6 + (1 - Math.cos(a)) * 0.8], mel3(TETE_NAR, [TETE_NAR[0], TETE_NAR[1] + 0.05, TETE_NAR[2]], k), mel(30, 28, k), 0.5, 0.4),
       brouillard: brume(),
       ciel: "#1A0F08",
       fx: { vignette: 0.5, teinte: ["#FFE0A0", 0.14] },
@@ -334,7 +334,7 @@ export const PLANS = [
     const k = lisse(c.p);
     const flash = lisse(entre(c.t, c.d - 1.15, c.d - 0.05));
     return {
-      cam: vis(mel3([-3.0, 3.6, 7.0], [-1.4, 4.4, 7.4], k), mel3([0.3, 2.0, 2.6], [0.3, 2.3, 2.6], k), mel(50, 56, k), 0.5, 0.44),
+      cam: vis(mel3([0.6, 3.0, 6.2], [0.4, 3.8, 6.8], k), mel3([0.3, 1.8, 2.6], [0.3, 2.2, 2.6], k), mel(52, 58, k), 0.5, 0.44),
       brouillard: brume(34, 100),
       ciel: "#1A0F08",
       fx: { vignette: 0.35, teinte: ["#FFE0A0", 0.2], flash: ["#FFF4D6", flash] },

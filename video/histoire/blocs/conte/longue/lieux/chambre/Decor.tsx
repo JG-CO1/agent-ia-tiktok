@@ -259,7 +259,7 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
     } else {
       // la lettre dépliée entre les mains ; la tête relevée vers elle puis, à la phrase brisée, le visage qui tremble
       const trem = k01(T, ev["chambre.brise"], ev["chambre.brise"] + 1) * Math.sin(T * 11) * 0.012;
-      const kh = Math.min(1, Math.max(0, (hy - 0.95) / 0.95));
+      const kh = Math.min(1, Math.max(0, (hy - 0.5) / 1.4));
       cible = { ...poseSol(T, [Math.sin(T * 0.5) * 0.04, tilt + trem * 4], 0.08 + trem), brasG: mb(mel(-0.9, -1.2, kh) + trem, 0.1, mel(-0.45, -1.0, kh)), brasD: mb(mel(-0.9, -1.2, kh) - trem, -0.1, mel(-0.45, -1.0, kh)) };
     }
     return melPose(nar.pose, cible, sit);
@@ -269,11 +269,11 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
   const hy = courbe(
     [
       [0, 1.9],
-      [ev["chambre.lire"] - 0.9, 1.9], [ev["chambre.lire"] - 0.1, 0.95],
-      [ev["chambre.phrase"] - 0.9, 0.95], [ev["chambre.phrase"] - 0.1, 1.9],
-      [ev["chambre.tranquille"] - 0.9, 1.9], [ev["chambre.tranquille"] - 0.1, 0.95],
-      [ev["chambre.souvenir"] - 0.9, 0.95], [ev["chambre.souvenir"] - 0.1, 1.9],
-      [ev["chambre.comprendre"] - 0.9, 1.9], [ev["chambre.comprendre"] - 0.1, 0.95],
+      [ev["chambre.lire"] - 0.9, 1.9], [ev["chambre.lire"] - 0.1, 0.5],
+      [ev["chambre.phrase"] - 0.3, 0.5], [ev["chambre.phrase"] + 0.2, 1.9],
+      [ev["chambre.porte0"] - 0.3, 1.9], [ev["chambre.porte0"] + 0.2, 0.5],
+      [ev["chambre.souvenir"] - 0.3, 0.5], [ev["chambre.souvenir"] + 0.2, 1.9],
+      [ev["chambre.souvenir"] + 1.4, 1.9], [ev["chambre.souvenir"] + 1.9, 0.5],
     ],
     T,
   );
@@ -374,7 +374,7 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
         const y = 4.9 - row * 1.25;
         return (
           <group key={i} position={[x, y, -6.9]} rotation={[0, 0, (alea(i) - 0.5) * 0.12]} scale={mel(0.2, 1, o)}>
-            <Lueur p={[0, 0, 0.05]} s={2.4 + glowCartes * 2.4} c="#FFE0A0" o={(0.25 + 0.6 * glowCartes) * o} />
+            <Lueur p={[0, 0, 0.05]} s={1.5 + glowCartes * 1.2} c="#FFE0A0" o={(0.15 + 0.3 * glowCartes) * o} />
             <mesh>
               <planeGeometry args={[0.7, 0.93]} />
               <meshBasicMaterial map={texCarte(i)} color={new THREE.Color(tInt[0], tInt[1], tInt[2])} transparent opacity={o} />
@@ -431,9 +431,9 @@ export const MondeChambre: React.FC<{ e: EtatConte; T: number; frame: number; da
 
       {/* ---------------------------------------------------- La boîte, la lettre */}
       <Boite ang={ang} t={tInt} derniere={derniere} lueur={lueurBoite} />
-      {lettreTenue && !ouverte && <Lettre p={posEnv} rx={-0.3 * hold - 0.9 * (1 - hold)} ry={0.5 * hold} rz={mel(0.2, 0, hold)} s={mel(0.45, 0.62, hold)} tex={texDerniereEnveloppe()} t={tInt} w={2.6} h={1.73} />}
+      {lettreTenue && !ouverte && <Lettre p={posEnv} rx={-0.3 * hold - 0.9 * (1 - hold)} ry={0.7 * hold} rz={mel(0.2, 0, hold)} s={mel(0.45, 0.62, hold)} tex={texDerniereEnveloppe()} t={tInt} w={2.6} h={1.73} />}
       {ouverte && (
-        <Lettre p={[posEnv[0], posEnv[1] + 0.05 + depl * 0.1, posEnv[2] + 0.02]} rx={-0.3} ry={0.5} s={mel(0.4, 0.67, depl)} tex={texDerniereLettre()} t={tInt} w={2.25} h={3.0} />
+        <Lettre p={[posEnv[0], posEnv[1] + 0.05 + depl * 0.1, posEnv[2] + 0.02]} rx={-0.3} ry={0.7} s={mel(0.4, 0.67, depl)} tex={texDerniereLettre()} t={tInt} w={2.25} h={3.0} />
       )}
       {lettreTenue && hold > 0.5 && <Lueur p={[posEnv[0], posEnv[1], posEnv[2] - 0.2]} s={mel(3.4, 6.5, chaud) + (ouverte ? 1.5 * (1 - depl) : 0)} c="#FFE8B0" o={0.3 + 0.25 * chaud + (ouverte ? 0.3 * (1 - depl) : 0)} />}
 

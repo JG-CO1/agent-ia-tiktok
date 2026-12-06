@@ -104,7 +104,7 @@ const OmbreHomme: React.FC<{ o: number }> = ({ o }) => {
   const zc = POS_HOMME[2] + (SH[1] / SH[0]) * (DEMI - POS_HOMME[0]);
   return (
     <mesh geometry={g} position={[DEMI - 0.5, 0.0, zc]} rotation={[0, -PI / 2, 0]} renderOrder={3}>
-      <meshBasicMaterial color="#1E0E30" transparent opacity={o} depthWrite={false} polygonOffset polygonOffsetFactor={-3} polygonOffsetUnits={-3} side={THREE.DoubleSide} />
+      <meshBasicMaterial color="#150820" transparent opacity={o} depthWrite={false} polygonOffset polygonOffsetFactor={-3} polygonOffsetUnits={-3} side={THREE.DoubleSide} />
     </mesh>
   );
 };
@@ -262,10 +262,9 @@ export const MondeCour: React.FC<{ e: EtatConte; T: number; frame: number; data:
       <mesh geometry={gG} renderOrder={2}>
         <MatOmbre o={0.34} />
       </mesh>
-      {ombreHomme && <OmbreHomme o={0.6} />}
+      {ombreHomme && <OmbreHomme o={0.78} />}
       {/* le soleil à travers la porte : faisceaux et tapis de lumière sur les pavés */}
-      <Faisceau p={[-DEMI - 0.5, 2.4, 0.3]} dir={[1, -0.07, 0.05]} long={34} rayon={4.2} c="#FFC070" o={0.1} />
-      <Faisceau p={[-DEMI - 0.5, 2.0, -0.3]} dir={[1, -0.05, 0.03]} long={26} rayon={2.4} c="#FFE0A0" o={0.09} />
+      <Faisceau p={[-DEMI - 0.5, 2.4, 0.3]} dir={[1, -0.07, 0.05]} long={34} rayon={4.2} c="#FFC070" o={0.05} />
       <Tache p={[-4, 0.05, 0.2]} s={[30, 7]} c="#FFB066" o={0.28} />
       <Lueur p={[-DEMI + 0.5, 1.8, 0]} s={12} c="#FFD8A0" o={0.55} />
       {/* le lampadaire : lanterne chaude et flaque de lumière autour de l'enfant (qui n'a pas d'ombre) */}
@@ -279,7 +278,7 @@ export const MondeCour: React.FC<{ e: EtatConte; T: number; frame: number; data:
         return (
           <group key={id}>
             <Avatar p={f.p} ry={f.ry} pose={f.pose} tenue={f.a.tenue} emotion={f.emotion} frame={frame} graine={f.a.graine} teinte={t} echelle={f.echelle} opacite={f.opacite} mainD={f.mainD} sansClin={id === "cour.enfant" || id === "cour.homme"} />
-            {f.ghost && <Lueur p={[f.p[0], f.p[1] + 2.4 * f.echelle, f.p[2]]} s={6} c="#FFD79A" o={0.35 * (f.opacite / 0.62)} />}
+            {f.ghost && <Lueur p={[f.p[0], f.p[1] + 2.4 * f.echelle, f.p[2]]} s={6} c="#FFD79A" o={0.2 * (f.opacite / 0.62)} />}
           </group>
         );
       })}

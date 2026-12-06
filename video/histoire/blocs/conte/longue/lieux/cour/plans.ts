@@ -65,7 +65,7 @@ export const PLANS: PlanLongue[] = [
     T("même cour, ombres longues", "fils devenu grand à côté du père évoqué", "le fils se tient debout, grand, près du père dont les bras bougent de moins en moins", "léger travelling d'approche en biais", "contre-jour orange, silhouettes dorées", "halos fantômes", "silence qui s'installe, vent"),
     8,
     35,
-    (c) => etat(c, trav(c, [-12.6, 2.8, 2.2], [-10.6, 2.6, 0.8], [-8.0, 2.3, -3.2], [-8.0, 2.3, -3.2], [42, 34], undefined, 0.45)),
+    (c) => etat(c, trav(c, [-15.0, 2.8, 3.8], [-14.0, 2.8, 3.4], [-8.0, 2.3, -3.2], [-8.0, 2.3, -3.2], [42, 38], undefined, 0.45)),
   ),
   // 5 — « …sa mémoire et sa personnalité. » : le père, de plus en plus immobile, jusqu'à s'effacer
   PL(
@@ -76,7 +76,7 @@ export const PLANS: PlanLongue[] = [
     44,
     (c) => {
       const k = lisse(c.p);
-      return etat(c, viser([mel(-6.3, -6.9, k), mel(3.0, 2.85, k), mel(0.6, -0.5, k)], [POS_PERE[0], mel(2.7, 2.5, k), POS_PERE[2]], mel(36, 30, k), 0.5, 0.45), { vignette: 0.55 });
+      return etat(c, viser([mel(-4.4, -4.8, k), mel(3.0, 2.85, k), mel(1.4, 0.6, k)], [POS_PERE[0], mel(2.7, 2.5, k), POS_PERE[2]], mel(40, 34, k), 0.5, 0.45), { vignette: 0.55 });
     },
   ),
   // 6 — « Quand je suis arrivé dans la cour, » : gros plan sur les pieds du narrateur qui avance sur les pavés, son ombre jusqu'à la caméra
@@ -110,7 +110,7 @@ export const PLANS: PlanLongue[] = [
     T("cour, lampadaire, façade nord violette", "narrateur et enfant face à face", "l'enfant lève les yeux vers lui et demande", "plan moyen de profil, léger rapprochement", "soleil rasant dans le dos du narrateur, visage de l'enfant doré", "poussière, vignette douce", "voix d'enfant dans le silence de la cour"),
     8,
     71,
-    (c) => etat(c, trav(c, [1.7, 2.4, 5.4], [1.9, 2.3, 4.5], [1.7, 2.1, 0.8], [1.7, 2.1, 0.8], [40, 34], undefined, 0.45)),
+    (c) => etat(c, trav(c, [1.7, 2.6, 7.4], [1.9, 2.4, 6.6], [1.7, 2.1, 0.8], [1.7, 2.1, 0.8], [40, 36], undefined, 0.45)),
   ),
   // 9 — « Puis il m'a montré une photographie. » : la main de l'enfant qui tend la photo
   PL(
@@ -119,7 +119,7 @@ export const PLANS: PlanLongue[] = [
     T("cour, lampadaire", "enfant dont le bras se tend, narrateur de dos au premier plan", "l'enfant montre la photographie", "par-dessus l'épaule du narrateur, travelling lent vers la photo", "lumière dorée sur le papier", "poussière dorée", "froissement de papier"),
     8,
     79,
-    (c) => etat(c, trav(c, [-1.3, 2.7, 2.7], [-0.2, 2.3, 2.4], PHOTO_C, PHOTO_C, [34, 28], undefined, 0.45)),
+    (c) => etat(c, trav(c, [-0.9, 3.1, 3.1], [0.3, 2.7, 2.7], PHOTO_C, PHOTO_C, [34, 28], undefined, 0.45)),
   ),
   // 10 — « C'était une femme que je reconnaissais immédiatement. » : la photo en gros plan
   PL(
@@ -128,7 +128,7 @@ export const PLANS: PlanLongue[] = [
     T("photographie ancienne jaunie, mère en cardigan vert", "main de l'enfant qui tient la photo", "on reconnaît la mère", "gros plan sur la photo, poussée lente", "lumière dorée du couchant sur le papier", "grain du papier, vignette", "silence, souffle"),
     8,
     85,
-    (c) => etat(c, trav(c, [-0.4, 2.0, 1.6], [0.2, 1.9, 1.45], PHOTO_C, PHOTO_C, [28, 22], undefined, 0.46), { vignette: 0.5 }),
+    (c) => etat(c, trav(c, [0.2, 2.2, 2.4], [1.0, 1.9, 2.0], PHOTO_C, PHOTO_C, [28, 22], undefined, 0.46), { vignette: 0.5 }),
   ),
   // 11 — « Ma mère. Sur la photo, elle tenait un petit garçon dans ses bras. Moi. » : la mère et le bébé
   PL(
@@ -163,7 +163,7 @@ export const PLANS: PlanLongue[] = [
     114,
     (c) => {
       const k = lisse(c.p);
-      return etat(c, viser([1.6, 2.8, mel(2.1, 1.8, k)], NAR_TETE, mel(32, 27, k), 0.5, 0.42), { vignette: 0.5, sec: 0.01, brume: [30, 130] });
+      return etat(c, viser([mel(2.4, 2.0, k), 3.0, mel(4.3, 3.8, k)], [0.7, 2.4, 0.8], mel(30, 25, k), 0.5, 0.42), { vignette: 0.5, sec: 0.01, brume: [30, 130] });
     },
   ),
   // 14 — « Je n'avais jamais su que j'avais eu un frère. » : le narrateur retourne la photo et découvre une date manuscrite, fondu au noir
@@ -177,7 +177,7 @@ export const PLANS: PlanLongue[] = [
       const dm = Math.min(c.d, 3.1);
       const k = lisse(Math.min(1, c.t / dm));
       const noir = Math.max(0, 1 - (dm - c.t) / 0.8);
-      const e = etat(c, viser(mel3([-0.2, 2.6, 3.0], [0.55, 2.25, 2.25], k), mel3([PHOTO_NAR[0], PHOTO_NAR[1], PHOTO_NAR[2]], [PHOTO_NAR[0], PHOTO_NAR[1] - 0.05, PHOTO_NAR[2]], k), mel(30, 21, k), 0.5, 0.46), { vignette: 0.5 + 0.15 * k });
+      const e = etat(c, viser(mel3([1.1, 2.2, 4.8], [1.7, 1.95, 3.6], k), mel3([PHOTO_NAR[0], PHOTO_NAR[1] + 0.05, PHOTO_NAR[2]], [PHOTO_NAR[0], PHOTO_NAR[1], PHOTO_NAR[2]], k), mel(28, 20, k), 0.5, 0.46), { vignette: 0.5 + 0.15 * k });
       e.fx = { ...e.fx, noir: Math.max(noir, 0) };
       return e;
     },

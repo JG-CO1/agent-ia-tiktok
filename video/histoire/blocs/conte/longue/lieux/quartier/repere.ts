@@ -77,7 +77,7 @@ export const VOISIN_P: V3 = [16.4, 0, -7.0];
 export const NAR_SOIR: V3 = [-4.2, 0, 7.2];
 export const NAR_SEUIL: V3 = [1.3, 0, -8.0];
 export const FILLE_PORTE: V3 = [0.9, 0, -8.3];
-export const FILLE_SALON: V3 = [0.4, 0, -11.8];
+export const FILLE_SALON: V3 = [0.5, 0, -14.6];
 export const MERE_P: V3 = [0.3, 0, -10.8];
 
 // ------------------------------------------------------------------ Événements (instants globaux, calés sur les mots de la scène 1)

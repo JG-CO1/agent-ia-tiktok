@@ -37,7 +37,7 @@ export const PLANS = [
   // 3 — « Les habitants laissaient même leurs fenêtres ouvertes pendant la nuit » : plan large de la rue, grue montante, le narrateur passe devant les maisons
   PL("quartier", "s02p3", "Décor : la rue de nuit, maisons colorées aux fenêtres éclairées et aux volets ouverts, rideaux, lampadaires | Personnages : le narrateur qui traverse le plan en marchant | Action/expressions : il regarde les fenêtres ouvertes | Caméra : grue lente qui monte et avance le long de la rue | Lumière : dorée aux fenêtres, bleu profond dans la rue | Effets : brume basse | Son : grillons, léger vent", S, 17, (c) => {
     const k = lisse(c.p);
-    return E("soir", V(mel3([-15.5, 3.2, 7.6], [-4, 6.0, 6.2], k), mel3([-4, 4.6, -9], [8, 4.6, -9], k), mel(54, 52, k), 0.43));
+    return E("soir", V(mel3([-9.5, 3.2, 3.6], [-1, 6.0, 5.4], k), mel3([-4, 4.6, -9], [8, 4.6, -9], k), mel(54, 52, k), 0.43));
   }),
   // 4 — « Mon voisin m'a expliqué » : par-dessus l'épaule du narrateur, le vieux voisin sous son porche
   PL("quartier", "s02p4", "Décor : le porche du voisin, banc, fauteuil, lampe de porche, la rue derrière | Personnages : le vieux voisin (cardigan, feutre, canne) face au narrateur de dos, carnet à la main | Action/expressions : le voisin raconte, grave | Caméra : par-dessus l'épaule du narrateur, avance lente | Lumière : lampe de porche chaude | Effets : brume | Son : voix étouffée, vent", S, 27, (c) => {
@@ -73,7 +73,7 @@ export const PLANS = [
   // 10 — « Sa porte était verrouillée » : gros plan sur la serrure et la main de la fillette
   PL("quartier", "s02p10", "Décor : la porte rouge de près, serrure en laiton, poignée qui bouge | Personnages : la petite fille, la main sur la poignée, le visage levé | Action/expressions : elle tire, la poignée résiste | Caméra : gros plan de biais sur la serrure | Lumière : lampe de porche, ombres chaudes | Effets : vignette | Son : poignée, clic de serrure", S, 70, (c) => {
     const k = lisse(c.p);
-    return E("soir", V(mel3([3.3, 3.5, -5.4], [2.6, 3.3, -6.0], k), [LOCK[0] - 0.3, 2.45, PORTE.z], mel(34, 28, k), 0.4), { fx: { vignette: 0.5 } });
+    return E("soir", V(mel3([-1.4, 2.0, -4.6], [-0.4, 2.0, -5.6], k), [PORTE.x0 + PORTE.poigneeX - 0.5, mel(1.9, 2.3, k), PORTE.z], 44, 0.42), { fx: { vignette: 0.5 } });
   }),
   // 11 — « Sa mère avait oublié la règle » : l'intérieur, la mère debout devant la porte, la clé tournée dans la serrure
   PL("quartier", "s02p11", "Décor : le salon de la maison, lampe allumée, canapé, escalier, la porte vue de l'intérieur avec la clé tournée dans la serrure | Personnages : la mère de la petite fille, la main près de la clé, le visage inquiet | Action/expressions : elle a verrouillé, elle hésite | Caméra : plan d'intérieur, travelling avant lent | Lumière : lampes chaudes, la rue bleue visible par les fenêtres | Effets : brume légère | Son : poignée de l'autre côté, silence", S, 74, (c) => {
@@ -88,17 +88,17 @@ export const PLANS = [
   // 13 — « Quand la porte s'est finalement ouverte, la petite fille était seule » : la porte s'ouvre sur le salon noir, la fillette seule au fond
   PL("quartier", "s02p13", "Décor : la porte rouge qui s'ouvre sur le salon éteint, silhouette de la petite fille au fond | Personnages : la petite fille, seule, immobile dans le noir | Action/expressions : la clé a tourné, personne derrière | Caméra : travelling avant lent vers l'ouverture de la porte | Lumière : façade éteinte, lueur lointaine | Effets : vignette | Son : clé, grincement de porte", S, 93, (c) => {
     const k = lisse(c.p);
-    return E("soir", V(mel3([3.8, 2.8, -2.4], [1.9, 2.5, -5.6], k), mel3([-0.2, 2.6, -9.3], [-0.2, 2.2, -12.5], k), mel(38, 30, k), 0.43), { fx: { vignette: 0.55 } });
+    return E("soir", V(mel3([3.8, 2.8, -2.4], [1.9, 2.5, -5.6], k), mel3([-0.2, 2.6, -9.3], [0.3, 2.2, -14.0], k), mel(38, 30, k), 0.43), { fx: { vignette: 0.55 } });
   }),
   // 14 — « Sur le mur, une phrase était apparue : Quelqu'un doit toujours pouvoir rentrer » : l'inscription lumineuse sur le mur du salon, la fillette de dos
   PL("quartier", "s02p14", "Décor : le salon éteint, le grand mur du fond sur lequel apparaissent, mot à mot, des lettres dorées lumineuses « QUELQU'UN DOIT TOUJOURS POUVOIR RENTRER. » | Personnages : la petite fille, de dos, au premier plan | Action/expressions : elle lit | Caméra : travelling avant très lent dans le salon | Lumière : seules les lettres éclairent la pièce, halo doré | Effets : lueur dorée, vignette | Son : nappe grave, scintillement", S, 104, (c) => {
     const k = lisse(c.p);
-    return E("soir", V(mel3([-3.2, 2.8, -9.5], [-2.2, 2.8, -12.4], k), [0.5, 3.1, -19.7], mel(52, 48, k), 0.45), { br: ["#14122E", 60, 240], fx: { vignette: 0.5 } });
+    return E("soir", V(mel3([2.4, 3.4, -10.0], [1.4, 3.3, -11.5], k), [0.3, 2.1, -19.7], mel(52, 48, k), 0.42), { br: ["#14122E", 60, 240], fx: { vignette: 0.5 } });
   }),
   // 15 — « J'ai photographié l'inscription » : par-dessus l'épaule du narrateur qui lève son téléphone
   PL("quartier", "s02p15", "Décor : l'entrée de la maison, l'inscription dorée qui brille au fond | Personnages : le narrateur au seuil, de dos, le téléphone levé, la petite fille dans l'ombre | Action/expressions : il photographie | Caméra : par-dessus l'épaule, avance lente | Lumière : lueur dorée du fond, rue bleue | Effets : flash du téléphone | Son : déclencheur", S, 119, (c) => {
     const k = lisse(c.p);
-    return E("soir", V(mel3([-1.8, 3.0, -4.6], [-0.9, 3.0, -5.4], k), mel3([0.6, 3.0, -17], [0.5, 3.1, -18], k), mel(48, 42, k), 0.46), { fx: { vignette: 0.45, flash: ["#FFFFFF", Math.max(0, 1 - Math.abs(c.T - ev(c)["quartier.photo"]) / 0.12) * 0.5] } });
+    return E("soir", V(mel3([0.2, 3.3, -2.6], [0.2, 3.2, -3.6], k), mel3([0.2, 2.4, -17], [0.2, 2.4, -18], k), mel(56, 50, k), 0.46), { fx: { vignette: 0.45, flash: ["#FFFFFF", Math.max(0, 1 - Math.abs(c.T - ev(c)["quartier.photo"]) / 0.12) * 0.5] } });
   }),
   // 16 — « Au dos de mon téléphone » : l'écran du téléphone, la galerie défile
   PL("quartier", "s02p16", "Décor : l'écran d'un téléphone tenu par une main, fond sombre à bokeh doré | Personnages : une main | Action/expressions : le pouce fait défiler les photos | Caméra : plan fixe en légère avance sur l'écran | Lumière : écran blanc, bokeh chaud | Effets : vignette | Son : défilement discret", S, 122, (c) => {

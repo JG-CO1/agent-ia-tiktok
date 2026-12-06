@@ -119,7 +119,7 @@ export function texInscription(a: number[]): THREE.CanvasTexture {
   c.font = `900 124px ${POLICE}`;
   // trois lignes mesurées : les mots sont espacés selon leur largeur réelle, chaque ligne est centrée (et réduite si elle dépasse)
   const lignes: Array<Array<[string, number]>> = [[["QUELQU'UN", 0], ["DOIT", 1]], [["TOUJOURS", 2], ["POUVOIR", 3]], [["RENTRER.", 4]]];
-  const ys = [140, 300, 440];
+  const ys = [112, 232, 352];
   lignes.forEach((ligne, li) => {
     const esp = 46;
     const ws = ligne.map(([m]) => c.measureText(m).width);

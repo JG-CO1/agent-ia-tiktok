@@ -172,7 +172,7 @@ export function photo(T: number, ev: Record<string, number>): EtatPhoto {
   const base: V3 = [mel(PHOTO_ENFANT[0] + 0.45, PHOTO_ENFANT[0], sort), mel(PHOTO_ENFANT[1] - 0.5, PHOTO_ENFANT[1], sort), PHOTO_ENFANT[2]];
   const p: V3 = [mel(base[0], PHOTO_NAR[0], prend), mel(base[1], PHOTO_NAR[1], prend) + 0.07 * Math.sin(retourne * PI), mel(base[2], PHOTO_NAR[2], prend)];
   // le retournement : rotation autour de l'axe vertical (la photo se soulève un peu)
-  const ry = -PI / 2 + PI * retourne + 0.03 * Math.sin(T * 1.7);
+  const ry = -PI / 2 + (PI + 1.4) * retourne + 0.03 * Math.sin(T * 1.7);
   return { visible: true, p, ry, flip: retourne, k: sort };
 }
 

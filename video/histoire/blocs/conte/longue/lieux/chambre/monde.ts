@@ -162,10 +162,10 @@ function piece(b: Batisseur, bl: Batisseur) {
   bx(b, px0 - 0.2, px0, 0, PORTE.h + 0.2, z1 - 0.3, z1 + 0.2, C.cadre);
   bx(b, px1, px1 + 0.2, 0, PORTE.h + 0.2, z1 - 0.3, z1 + 0.2, C.cadre);
   bx(b, px0 - 0.2, px1 + 0.2, PORTE.h, PORTE.h + 0.22, z1 - 0.3, z1 + 0.2, C.cadre);
-  // battant ouvert, rabattu dans le couloir contre son mur (charnière en px0)
-  b.boite([px0 + 0.12, PORTE.h / 2, z1 + 0.6 + PORTE.demi], [0.2, PORTE.h - 0.05, PORTE.demi * 2], "#8E6B4A");
-  b.boite([px0 + 0.24, PORTE.h * 0.7, z1 + 0.6 + PORTE.demi], [0.06, PORTE.h * 0.32, PORTE.demi * 1.3], "#7E5D3E");
-  b.boite([px0 + 0.24, PORTE.h * 0.3, z1 + 0.6 + PORTE.demi], [0.06, PORTE.h * 0.32, PORTE.demi * 1.3], "#7E5D3E");
+  // battant ouvert, rabattu côté chambre contre le mur sud (charnière en px0)
+  b.boite([px0 - PORTE.demi - 0.05, PORTE.h / 2, z1 - 0.3], [PORTE.demi * 2, PORTE.h - 0.05, 0.2], "#8E6B4A");
+  b.boite([px0 - PORTE.demi - 0.05, PORTE.h * 0.7, z1 - 0.42], [PORTE.demi * 1.3, PORTE.h * 0.32, 0.06], "#7E5D3E");
+  b.boite([px0 - PORTE.demi - 0.05, PORTE.h * 0.3, z1 - 0.42], [PORTE.demi * 1.3, PORTE.h * 0.32, 0.06], "#7E5D3E");
   // repères de taille : traits sur le montant (narrateur bleu, petit frère corail, qui s'arrêtent)
   for (let i = 0; i < 9; i++) {
     bx(b, px1 + 0.2, px1 + 0.24, 0.5 + i * 0.28, 0.54 + i * 0.28, z1 - 0.3, z1 - 0.3 + 0.34 + (i % 2) * 0.12, "#2B5BA8");

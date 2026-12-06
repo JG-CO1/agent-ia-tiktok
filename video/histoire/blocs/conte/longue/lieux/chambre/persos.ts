@@ -160,13 +160,13 @@ export function opacites(T: number, ev: Record<string, number>): { mere: number;
   mere = Math.max(mere, fen(T, e["chambre.creation"] - 0.5, e["chambre.creation"] + 0.5, e["chambre.derniere0"] - 0.5, e["chambre.derniere0"] + 0.2)); // participé à leur création
   mere = Math.max(mere, fen(T, e["chambre.cartes0"] - 0.6, e["chambre.cartes0"] + 0.6, e["chambre.brise"] - 0.4, e["chambre.brise"] + 0.4)); // les dix règles
   mere = Math.max(mere, fen(T, e["chambre.porte0"] - 0.7, e["chambre.porte0"] + 0.6, e["chambre.souvenir"] + 2.6, e["chambre.souvenir"] + 4.6)); // à la porte, puis elle s'efface
-  mere = Math.max(mere, 0.9 * fen(T, e["chambre.comprendre"] + 1.5, e["chambre.attendu"] + 0.6, 1e9, 1e9 + 1)); // apparition mémorielle
+  mere = Math.max(mere, 0.95 * fen(T, e["chambre.comprendre"] + 1.0, e["chambre.attendu"] - 0.3, 1e9, 1e9 + 1)); // apparition mémorielle
   // petit frère
   let frere = 0;
   frere = Math.max(frere, fen(T, e["chambre.frere0"] - 0.2, e["chambre.frere0"] + 0.7, e["chambre.accident0"] + 1.7, e["chambre.accident0"] + 2.6)); // joue, puis court vers la porte
   frere = Math.max(frere, fen(T, e["chambre.oublie0"] - 0.4, e["chambre.oublie0"] + 0.5, e["chambre.oublie1"] - 0.3, e["chambre.oublie1"] + 0.6));
   frere = Math.max(frere, fen(T, e["chambre.enfant0"] - 0.5, e["chambre.enfant0"] + 0.5, e["chambre.cartes0"] - 1.2, e["chambre.cartes0"] - 0.2));
-  frere = Math.max(frere, 0.9 * fen(T, e["chambre.comprendre"] + 2.4, e["chambre.attendu"] + 1.0, 1e9, 1e9 + 1));
+  frere = Math.max(frere, 0.95 * fen(T, e["chambre.comprendre"] + 1.4, e["chambre.attendu"] + 0.2, 1e9, 1e9 + 1));
   // narrateur enfant : sa présence s'efface quand sa mère se souvient du petit frère
   let enfant = 0;
   const oubli = 1 - 0.85 * lisse(clamp01((T - e["chambre.oublie0"] - 0.6) / (e["chambre.oublie1"] - e["chambre.oublie0"] - 1.2)));
