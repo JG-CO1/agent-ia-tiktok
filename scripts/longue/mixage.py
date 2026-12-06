@@ -9,6 +9,15 @@ import json, subprocess, sys
 from pathlib import Path
 import numpy as np
 
+
+def fftconvolve(a, b, mode="same"):
+    """Convolution par FFT (numpy seul) ; mode « same » comme np.convolve."""
+    n = len(a) + len(b) - 1
+    m = 1 << (n - 1).bit_length()
+    r = np.fft.irfft(np.fft.rfft(a, m) * np.fft.rfft(b, m), m)[:n]
+    d = (len(b) - 1) // 2
+    return r[d:d + len(a)].astype(np.float32)
+
 SR = 44100
 id_ = sys.argv[1] if len(sys.argv) > 1 else "longue-dimanche"
 D = Path("histoires/sorties") / id_
@@ -30,10 +39,10 @@ musique = cale(lire(D / "musique.wav"))
 
 # activité de la voix (enveloppe lissée) → ducking
 bloc = int(0.02 * SR)
-e = np.sqrt(np.convolve(voix ** 2, np.ones(bloc) / bloc, "same"))
+e = np.sqrt(np.maximum(fftconvolve(voix ** 2, np.ones(bloc) / bloc), 0))
 act = np.clip((e - 0.01) / 0.03, 0, 1)
 k = int(0.35 * SR)
-act = np.convolve(act, np.hanning(k) / np.hanning(k).sum(), "same")
+act = fftconvolve(act, np.hanning(k) / np.hanning(k).sum())
 duck_m = 10 ** (-2.5 * act / 20)
 duck_s = 10 ** (-3.0 * act / 20)
 
@@ -71,6 +80,9 @@ if manquants:
     print("sons introuvables :", sorted(set(manquants)))
 
 mix = voix + musique * duck_m + bus * duck_s
+_v = act > 0.5
+_db = lambda x: 20 * np.log10(np.sqrt(np.mean(x[_v] ** 2)) + 1e-9)
+print(f"niveaux RMS pendant la voix : voix {_db(voix):.1f} dBFS, musique {_db(musique * duck_m):.1f}, bruitages {_db(bus * duck_s):.1f}")
 np.save(D / "mixage-brut.npy", mix[:0])  # (réservé)
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")
 brut_wav = D / "mixage-brut.wav"
