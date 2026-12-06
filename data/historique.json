@@ -1513,6 +1513,33 @@
         "permalien": "https://www.instagram.com/reel/DgmTOvcohrw/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-06-2-ratchet-relecture-regles-service",
+      "date": "2026-12-06T13:00:00+01:00",
+      "titre": "Idée de service : relire les CLAUDE.md d'une équipe avec ratchet",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : relire les fichiers CLAUDE.md et SKILL.md d'une petite équipe avec l'outil open source ratchet",
+      "sources": [
+        "https://github.com/itsthecsguy/ratchet",
+        "https://raw.githubusercontent.com/itsthecsguy/ratchet/main/README.md"
+      ],
+      "youtube": {
+        "id": "NWimh8uq-k8",
+        "url": "https://youtube.com/shorts/NWimh8uq-k8",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716178397965305878",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17997635223100367",
+        "permalien": "https://www.instagram.com/reel/Dgm8Z6SB7tm/",
+        "statut": "publie"
+      }
     }
   ]
 }

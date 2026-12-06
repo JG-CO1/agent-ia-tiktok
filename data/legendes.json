@@ -24,7 +24,8 @@
       "titre": "Idée de service : relire les CLAUDE.md d'une équipe avec ratchet",
       "format": "business",
       "heure_tiktok": "2026-12-06T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": true,
       "legende": "Idée à tester : relire les fichiers CLAUDE.md et SKILL.md d'une petite équipe avec ratchet lint (frontmatter cassé, chemins périmés, liens cassés). Aucun revenu promis. Tu relis les règles de ton agent ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #ratchet #apprendresurtiktok",
       "commentaire_epingle": "Tu relis les règles de ton agent de temps en temps ?"
     },
@@ -74,6 +75,15 @@
       "commentaire_epingle": "Tu changes souvent de fournisseur dans Claude Code ?"
     },
     {
+      "id": "2026-12-08-2-nanoclaw-assistant-equipe-service",
+      "titre": "Idée à tester : un assistant NanoClaw pour une petite équipe",
+      "format": "business",
+      "heure_tiktok": "2026-12-08T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : installer NanoClaw, un assistant open source, dans le Slack d'une petite équipe. Chaque agent tourne dans son conteneur. Tu l'installerais pour qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #nanoclaw #apprendresurtiktok",
+      "commentaire_epingle": "Tu l'installerais pour quelle équipe ?"
+    },
+    {
       "id": "2026-12-06-1-claude-mem-memoire-sessions",
       "titre": "claude-mem : une mémoire entre tes sessions Claude Code",
       "format": "decouverte",
@@ -117,15 +127,6 @@
       "etat": "publiee",
       "legende": "Claude Managed Agents est en bêta sur Amazon Bedrock : AWS l'opère et facture, IAM contrôle l'accès. Tu ferais tourner quel agent chez AWS ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #managedagents #apprendresurtiktok",
       "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
-    },
-    {
-      "id": "2026-12-04-2-review-md-relecture-service",
-      "titre": "REVIEW.md : une idée de service de relecture à tester",
-      "format": "business",
-      "heure_tiktok": "2026-12-04T13:15:00.000Z",
-      "etat": "publiee",
-      "legende": "Claude Code 2.1.333 : /code-review suit maintenant ton REVIEW.md. Une idée de service à tester, sans revenu promis. Tu mettrais quelle règle en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok",
-      "commentaire_epingle": "Quelle règle tu mettrais en premier dans REVIEW.md ?"
     }
   ]
 }
