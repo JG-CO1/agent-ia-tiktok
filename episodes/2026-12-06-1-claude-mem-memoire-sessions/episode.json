@@ -267,7 +267,7 @@
     ],
     "commentaire_epingle": "Qu'est-ce que ton agent oublie le plus souvent d'une session à l'autre ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 64,
@@ -277,9 +277,9 @@
     "youtube": {
       "id": "YH74H0dk8VY",
       "url": "https://youtube.com/shorts/YH74H0dk8VY",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-06T07:15:00Z",
-      "verifie_le": "2026-12-03T17:08:06.429Z"
+      "verifie_le": "2026-12-06T08:00:42.862Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7716085683886049302",
@@ -375,6 +375,11 @@
       "date": "2026-12-06T07:19:09.588Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-06T07:15:00Z) | TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgmTOvcohrw/"
+    },
+    {
+      "date": "2026-12-06T08:00:42.862Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
