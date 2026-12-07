@@ -133,7 +133,7 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
   const gelDoor = Math.max(battant(T, ev.s1 - 0.25), battant(T, ev.portes - 0.15));
   const calPage = T < ev.depuis + 0.25 ? 0 : T < ev.depuis + 0.7 ? 1 : T < ev.mois - 0.1 ? 2 : 3;
   const chute = (t0: number) => (T - t0) / 0.8;
-  const glissade = sm((T - (ev.trouve - 0.15)) / 1.0);
+  const glissade = sm((T - (ev.trouve - 0.5)) / 0.9);
   const piste = zones.so;
   void piste;
 
@@ -223,7 +223,7 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
             </group>
           )}
           {/* le dessin glisse sous la porte */}
-          {T >= ev.trouve - 0.2 && T < ev.chaque - 0.04 && (
+          {T >= ev.trouve - 0.55 && T < ev.chaque - 0.04 && (
             <group position={cb(0.2 + glissade * 0.4, 0.08, 8.7 - glissade * 2.6)} rotation={[-PI / 2, 0, 0.35 - glissade * 0.2]}>
               <Dessin kind={3} w={1.5} t={tSol} />
             </group>

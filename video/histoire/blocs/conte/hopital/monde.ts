@@ -499,7 +499,12 @@ export function construireArchives(): { zone: Zone; rampeSol: THREE.BufferGeomet
       bx(t, -L, 0.2, 1.1, 1.4, -larg / 2 + 0.02, -larg / 2 + 0.12, "#E8C23A");
       bx(t, -L, 0.2, 1.1, 1.4, larg / 2 - 0.12, larg / 2 - 0.02, "#E8C23A");
       bx(t, -L, 0.2, 0.03, 0.06, -0.15, 0.15, "#E8C23A");
-      for (let x = -L + 2; x < 0; x += 4) bx(t, x - 0.1, x + 0.1, 0, h, -larg / 2, larg / 2, "#B2C0BE");
+      // nervures : poutre au plafond + pilastres le long des murs (le passage reste libre : avant, une cloison pleine bouchait la rampe)
+      for (let x = -L + 2; x < 0; x += 4) {
+        bx(t, x - 0.1, x + 0.1, h - 0.4, h, -larg / 2, larg / 2, "#B2C0BE");
+        bx(t, x - 0.1, x + 0.1, 0, h, -larg / 2, -larg / 2 + 0.3, "#B2C0BE");
+        bx(t, x - 0.1, x + 0.1, 0, h, larg / 2 - 0.3, larg / 2, "#B2C0BE");
+      }
       bx(t, -L - 0.5, -L, 0, h + 0.6, -larg / 2 - 1, larg / 2 + 1, "#B9CCC8");
     } else {
       for (let x = -L + 4; x < 0; x += 8) {

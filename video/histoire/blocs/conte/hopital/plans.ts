@@ -159,7 +159,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s03p7", "Le plateau reste seul", 2, 24, (c) => {
     const k = lisse(c.p);
-    return etat(viser(ca(mel(-14.0, -14.6, k), mel(2.9, 2.5, k), mel(5.2, 4.4, k)), ca(-15.5, mel(1.6, 1.5, k), -2.0), 42, 0.5, 0.36), "jour", { vignette: 0.45 });
+    return etat(viser(ca(mel(-14.0, -14.6, k), mel(2.9, 2.5, k), mel(5.2, 4.4, k)), ca(-15.5, mel(1.6, 1.5, k), -2.0), 42, 0.5, 0.33), "jour", { vignette: 0.45 });
   }),
 
   // ================================================================= 4. Maman ne vient plus (24,8 – 32,8 s)
@@ -173,7 +173,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p3", "Sous la porte", 3, 7, (c) => {
     const k = lisse(c.p);
-    const g = lisse((c.T - (ev(c).trouve - 0.15)) / 1.0);
+    const g = lisse((c.T - (ev(c).trouve - 0.5)) / 0.9);
     return etat(viser(cb(0.2, mel(1.3, 1.0, k), mel(1.8, 3.2, k)), cb(0.3 + g * 0.4, 0.15, 8.4 - g * 2.4), 46, 0.5, 0.36), "jour", { vignette: 0.45 });
   }),
   P("s04p4", "Le dessin", 3, 11, (c) => {
@@ -208,13 +208,13 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(viser(ar(mel(9.6, 11.4, k), 1.3, -4.9), ar(13.2, 1.1, -1.6), 52, 0.5, 0.42), "archives", { vignette: 0.52 });
   }),
-  P("s05p5", "La note écrite à la main", 4, 17, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.38), "archives", { vignette: 0.45 })),
-  P("s05p6", "Donneuse : la mère", 4, 23, (c) => etat(surNote(c, [2.0, 1.9], 46, 0.34, { dx: [0.05, -0.05] }), "archives", { vignette: 0.47 })),
+  P("s05p5", "La note écrite à la main", 4, 17, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.46), "archives", { vignette: 0.45 })),
+  P("s05p6", "Donneuse : la mère", 4, 23, (c) => etat(surNote(c, [2.0, 1.9], 46, 0.44, { dx: [0.05, -0.05] }), "archives", { vignette: 0.47 })),
   P("s05p7", "Écrire PERSONNE", 4, 26, (c) => etat(surNote(c, [1.95, 1.75], 46, 0.34), "archives", { vignette: 0.48 })),
 
   // ================================================================= 6. La phrase de maman (40,9 – 49,1 s)
-  P("s06p1", "Au dos de la note", 5, 0, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.36), "archives", { vignette: 0.45 })),
-  P("s06p2", "Il ne me doit rien", 5, 7, (c) => etat(surNote(c, [2.0, 1.85], 46, 0.35), "archives", { vignette: 0.47 })),
+  P("s06p1", "Au dos de la note", 5, 0, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.46), "archives", { vignette: 0.45 })),
+  P("s06p2", "Il ne me doit rien", 5, 7, (c) => etat(surNote(c, [2.0, 1.85], 46, 0.45), "archives", { vignette: 0.47 })),
   P("s06p3", "Je comprends", 5, 13, (c) => etat(faceDe(c, "nar", [0.95, 0, 0.3], [2.2, 1.8], 0.3, 34, 0.36, 0.45), "archives", { vignette: 0.5 })),
   P("s06p4", "Le souvenir", 5, 24, (c) => {
     const k = lisse(c.p);

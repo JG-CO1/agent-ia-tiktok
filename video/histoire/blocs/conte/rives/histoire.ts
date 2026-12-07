@@ -158,7 +158,7 @@ export function habitants(mot: Mot): Habitant[] {
     const d = suite(ev.sort + 0.5, [pos(0.8, -8.0), pos(-1.2, -9.6), pos(-3.35, -12.6)], 3.2, "marche", "debout", { ry: -PI / 2 });
     e.push(...d.e);
     // la course finale vers le pont, à « Je retourne sur le pont »
-    const f = suite(ev.s9 - 0.3, [pos(-3.35, -12.6), pos(0, -9.9), pos(0, -3.0), pos(-0.75, 0.2)], 5.4, "course", "debout", { ry: 0 });
+    const f = suite(ev.s9 - 0.05, [pos(-3.35, -12.6), pos(0, -9.9), pos(0, -3.0), pos(-0.75, 0.2)], 5.4, "course", "debout", { ry: 0 });
     e.push(W(f.e[0].t - 0.05, pos(-3.35, -12.6), "debout", { ry: -PI / 2 }), ...f.e);
     ajoute({ id: "gar", tenue: T_GAR, etapes: e, graine: 1, echelle: E_GAR });
   }

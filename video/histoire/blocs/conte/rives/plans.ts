@@ -327,14 +327,8 @@ export const PLANS: PlanGen[] = [
   }),
   P("s08p8", t(NUIT, "les mains du narrateur", "« le milieu. » : ses deux mains ouvertes devant lui, tremblantes", "plan rapproché sur ses mains et son visage, très légère poussée"), 7, 34, (c) => {
     const k = lisse(c.p);
-    const h = fA(c, "gar", [0, 1.75, 0.7]);
-    // dès qu'il s'élance vers le pont, la caméra s'élève et le suit depuis le large (évite la façade de la maison)
-    const j = lisse(Math.min(1, Math.max(0, (c.t - 0.45) / 0.35)));
-    const g = posA(c, "gar");
-    const cp = devant(c, "gar", mel(3.6, 3.0, k), 2.3, -1.6);
-    const ch: V3 = [g[0] - 4.2, g[1] + 6.0, g[2] - 3.0];
-    const th: V3 = [g[0], g[1] + 1.2, g[2] + 1.0];
-    return etat(c, viser(mel3(cp, ch, j), mel3(h, th, j), mel(mel(34, 30, k), 44, j), 0.5, mel(0.4, 0.42, j)), 0.52);
+    const h = fA(c, "gar", [0, 2.0, 0.7]);
+    return etat(c, viser(devant(c, "gar", mel(3.6, 3.0, k), 2.3, -1.6), h, mel(34, 30, k), 0.5, 0.4), 0.52);
   }),
 
   // ============ SCÈNE 9 — il choisit de ne pas choisir : la main de maman, la traversée, l'or
