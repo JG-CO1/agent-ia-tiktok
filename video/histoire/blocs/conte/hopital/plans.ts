@@ -247,7 +247,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(viser([f[0] + mel(2.6, 2.0, k), f[1] + 1.6, f[2] + mel(2.6, 2.0, k)], f, 32, 0.5, 0.34), "chevet", { vignette: 0.5 });
   }),
-  P("s07p5", "Mes souvenirs", 6, 16, (c) => etat(faceDe(c, "nar", [-0.5, 0, 1], [3.0, 2.5], 0.4, 34, 0.35), "chevet", { vignette: 0.5 })),
+  P("s07p5", "Mes souvenirs", 6, 16, (c) => etat(faceDe(c, "nar", [-1, 0, 0.35], [3.6, 3.2], 0.4, 44, 0.38), "chevet", { vignette: 0.5 })),
   P("s07p6", "Elle n'était pas occupée", 6, 17, (c) => {
     const k = lisse(c.p);
     return etat(viser(ma(mel(-1.4, -1.0, k), 3.4, -7.2), ma(0.0, 2.3, 10.6), 36, 0.5, 0.4), "chevet", { vignette: 0.52 });
@@ -281,18 +281,18 @@ export const PLANS: PlanGen[] = [
   }),
 
   // ================================================================= 9. Le stylo (64,7 – 73,3 s)
-  P("s09p1", "PERSONNE barré", 8, 0, (c) => etat(surBracelet(c, "nar", [2.7, 2.4], 26, [-0.5, 1, 0.4], { sy: 0.32, sx: 0.45 }), "chevet", { vignette: 0.46 })),
-  P("s09p2", "MAMAN", 8, 5, (c) => etat(surBracelet(c, "nar", [2.6, 2.3], 26, [-0.5, 1, 0.4], { sy: 0.32, sx: 0.45 }), "chevet", { vignette: 0.44 })),
+  P("s09p1", "PERSONNE barré", 8, 0, (c) => etat(surBracelet(c, "nar", [3.1, 2.8], 30, [0, 1, 0.6], { sy: 0.32, sx: 0.5 }), "chevet", { vignette: 0.46 })),
+  P("s09p2", "MAMAN", 8, 5, (c) => etat(surBracelet(c, "nar", [3.0, 2.7], 30, [0, 1, 0.6], { sy: 0.32, sx: 0.5 }), "chevet", { vignette: 0.44 })),
   P("s09p3", "Aussi fort que le sien", 8, 8, (c) => {
     const a = poignetG(A(c, "nar")).p;
     const b = poignetG(A(c, "maman")).p;
     const m = mel3(a, b, 0.5);
     const k = lisse(c.p);
-    return etat(viser(ma(mel(-4.4, -3.6, k), mel(3.4, 3.6, k), mel(-3.0, -3.8, k)), m, 42, 0.5, 0.36), "chevet", { vignette: 0.42 });
+    return etat(viser(ma(mel(2.4, 1.6, k), mel(3.8, 3.6, k), mel(-0.4, -1.4, k)), m, 44, 0.5, 0.4), "chevet", { vignette: 0.42 });
   }),
   P("s09p4", "L'étreinte", 8, 12, (c) => {
     const k = lisse(c.p);
-    return etat(viser(ma(mel(-4.2, -3.4, k), mel(3.8, 4.2, k), mel(-1.8, -2.4, k)), ma(1.0, 2.2, -5.9), 44, 0.5, 0.38), "chevet", { vignette: 0.42 });
+    return etat(viser(ma(mel(2.0, 1.2, k), mel(3.8, 4.0, k), mel(-0.6, -1.4, k)), ma(1.0, 2.2, -5.9), 44, 0.5, 0.4), "chevet", { vignette: 0.42 });
   }),
   P("s09p5", "Ils me regardent autrement", 8, 17, (c) => {
     const k = lisse(c.p);
