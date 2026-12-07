@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/papier, blocs/vent, conte/coeur, conte/grillons, rives/accord-final, rives/barque-bois, rives/barriere-baisse, rives/barriere-leve, rives/caisse-ouvre, rives/clapotis-barque, rives/coeur, rives/eau-canal, rives/ecluse-gronde, rives/enveloppes, rives/foule-choisis, rives/foule-joie, rives/grillons, rives/lanterne-eau, rives/lettre-boite, rives/main-mur, rives/note-finale, rives/note-seule, rives/papier, rives/pas-bois-a, rives/pas-bois-b, rives/porte-grince, rives/rame, rives/retour, rives/revele, rives/sac-toile, rives/souvenir, rives/tampon-ocre, rives/tampon-turquoise
