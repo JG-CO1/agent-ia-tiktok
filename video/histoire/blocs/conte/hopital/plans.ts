@@ -208,23 +208,23 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(viser(ar(mel(9.6, 11.4, k), 1.3, -4.9), ar(13.2, 1.1, -1.6), 52, 0.5, 0.42), "archives", { vignette: 0.52 });
   }),
-  P("s05p5", "La note écrite à la main", 4, 17, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.46), "archives", { vignette: 0.45 })),
-  P("s05p6", "Donneuse : la mère", 4, 23, (c) => etat(surNote(c, [2.0, 1.9], 46, 0.44, { dx: [0.05, -0.05] }), "archives", { vignette: 0.47 })),
-  P("s05p7", "Écrire PERSONNE", 4, 26, (c) => etat(surNote(c, [1.95, 1.75], 46, 0.34), "archives", { vignette: 0.48 })),
+  P("s05p5", "La note écrite à la main", 4, 17, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.46, { cy: -0.6 }), "archives", { vignette: 0.45 })),
+  P("s05p6", "Donneuse : la mère", 4, 23, (c) => etat(surNote(c, [2.0, 1.9], 46, 0.44, { dx: [0.05, -0.05], cy: -0.6 }), "archives", { vignette: 0.47 })),
+  P("s05p7", "Écrire PERSONNE", 4, 26, (c) => etat(surNote(c, [1.95, 1.75], 46, 0.34, { cy: -0.6 }), "archives", { vignette: 0.48 })),
 
   // ================================================================= 6. La phrase de maman (40,9 – 49,1 s)
-  P("s06p1", "Au dos de la note", 5, 0, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.46), "archives", { vignette: 0.45 })),
-  P("s06p2", "Il ne me doit rien", 5, 7, (c) => etat(surNote(c, [2.0, 1.85], 46, 0.45), "archives", { vignette: 0.47 })),
-  P("s06p3", "Je comprends", 5, 13, (c) => etat(faceDe(c, "nar", [0.95, 0, 0.3], [2.2, 1.8], 0.3, 34, 0.36, 0.45), "archives", { vignette: 0.5 })),
+  P("s06p1", "Au dos de la note", 5, 0, (c) => etat(surNote(c, [2.25, 2.0], 46, 0.46, { cy: -0.6 }), "archives", { vignette: 0.45 })),
+  P("s06p2", "Il ne me doit rien", 5, 7, (c) => etat(surNote(c, [2.0, 1.85], 46, 0.45, { cy: -0.6 }), "archives", { vignette: 0.47 })),
+  P("s06p3", "Je comprends", 5, 13, (c) => etat(faceDe(c, "nar", [0.7, 0, 0.7], [2.7, 2.3], 0.3, 36, 0.36, 0.5), "archives", { vignette: 0.5 })),
   P("s06p4", "Le souvenir", 5, 24, (c) => {
     const k = lisse(c.p);
-    return etat(viser(so(mel(-8.0, -7.0, k), mel(3.6, 3.2, k), mel(5.0, 4.0, k)), so(mel(-0.4, 0.2, k), 1.9, -1.9), 46, 0.5, 0.4), "souvenir", { vignette: 0.35, teinte: ["#FFC27A", 0.2], flash: ["#FFE9CC", 0.03] });
+    return etat(viser(so(mel(-8.0, -7.0, k), mel(3.6, 3.2, k), mel(5.0, 4.0, k)), so(mel(-0.4, 0.2, k), 1.9, -1.9), 46, 0.5, 0.4), "souvenir", { vignette: 0.35, teinte: ["#FFC27A", 0.1], flash: ["#FFE9CC", 0.0] });
   }),
   P("s06p5", "La moitié de son foie", 5, 31, (c) => {
     const k = lisse(c.p);
-    return etat(viser(so(mel(8.0, 7.0, k), mel(3.4, 3.0, k), mel(3.8, 3.0, k)), so(mel(0.6, -0.2, k), 1.9, -1.6), 40, 0.5, 0.4), "souvenir", { vignette: 0.38, teinte: ["#FFC27A", 0.2], flash: ["#FFE9CC", 0.03] });
+    return etat(viser(so(mel(8.0, 7.0, k), mel(3.4, 3.0, k), mel(3.8, 3.0, k)), so(mel(0.6, -0.2, k), 1.9, -1.6), 40, 0.5, 0.4), "souvenir", { vignette: 0.38, teinte: ["#FFC27A", 0.1], flash: ["#FFE9CC", 0.0] });
   }),
-  P("s06p6", "Elle a demandé qu'on me le cache", 5, 35, (c) => etat(faceDe(c, "nar", [-0.95, 0, 0.3], [2.1, 1.6], 0.3, 30, 0.36, 0.55), "archives", { vignette: 0.55 })),
+  P("s06p6", "Elle a demandé qu'on me le cache", 5, 35, (c) => etat(faceDe(c, "nar", [-0.7, 0, 0.7], [2.6, 2.2], 0.3, 36, 0.36, 0.5), "archives", { vignette: 0.55 })),
 
   // ================================================================= 7. L'aile B (49,1 – 57,4 s)
   P("s07p1", "La course dans le couloir qui s'allonge", 6, 0, (c) => {
@@ -236,7 +236,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p2", "La dernière porte", 6, 5, (c) => {
     const n = A(c, "nar");
-    return etat(viser(ai(n.p[0] - 5.5, 2.0, -3.0), ai(n.p[0] + 3.5, 2.0, 0.4), 48, 0.5, 0.4), "aile", { vignette: 0.52 });
+    return etat(viser([n.p[0] - 5.5, 2.0, n.p[2] - 3.0], [n.p[0] + 3.5, 2.0, n.p[2] + 0.4], 48, 0.5, 0.4), "aile", { vignette: 0.52 });
   }),
   P("s07p3", "Maman dort, branchée", 6, 7, (c) => {
     const k = lisse(c.p);
