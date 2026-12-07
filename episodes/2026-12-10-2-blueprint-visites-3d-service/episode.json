@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "id": "2026-12-10-2-blueprint-visites-3d-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-10T13:00:00+01:00",
+  "format": "business",
+  "sujet": "blueprint : une maison en 3D à partir d'un plan (idée de service à tester)",
+  "angle": "Idée à tester : avec le skill Claude Code blueprint, proposer à une petite agence immobilière une maison en 3D construite depuis un plan de brochure. Limites humaines : vérifier les cotes, présenter au client.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux proposer un service à des clients, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Nyxera0x/blueprint",
+      "titre": "Nyxera0x/blueprint (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-11-24",
+      "consultee_le": "2026-12-07T13:25:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "blueprint est un skill Claude Code",
+      "source": "s1",
+      "citation": "A Claude Code skill.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens conforme"
+    },
+    {
+      "id": "a2",
+      "texte": "Tu lui donnes un croquis au stylo, un plan ou trois images de référence, et une maison en 3D se construit",
+      "source": "s1",
+      "citation": "A pen sketch, a floor plan or 3 reference images in. A 3D house that builds itself out.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens conforme"
+    },
+    {
+      "id": "a3",
+      "texte": "Claude lit le plan en chiffres (murs, pièces, ouvertures, échelle) et écrit toute la maison en un script Blender",
+      "source": "s1",
+      "citation": "Claude reads it into numbers (walls, rooms, openings, the scale), writes the whole house as one Blender script",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens conforme"
+    },
+    {
+      "id": "a4",
+      "texte": "Il fait des images à côté de tes références et corrige ce qui diffère",
+      "source": "s1",
+      "citation": "renders stills next to your references and fixes what differs.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens conforme"
+    },
+    {
+      "id": "a5",
+      "texte": "Le plan de départ peut venir d'une brochure commerciale",
+      "source": "s1",
+      "citation": "a plan from a sales brochure,",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens conforme"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:Nyxera0x/blueprint:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence confirmée par l'API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux proposer un service à des clients, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée à tester"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! *blueprint* est un skill Claude Code : tu lui donnes un croquis, un plan, ou trois images.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "Nyxera0x/blueprint",
+      "description": "Skill Claude Code : une maison en 3D depuis un plan",
+      "langage": "Python",
+      "licence": "MIT",
+      "points": [
+        "Croquis, plan ou 3 images",
+        "Rendu dans Blender"
+      ]
+    },
+    {
+      "id": "methode",
+      "voix": "Claude lit le plan en *chiffres*, écrit la maison en script Blender, puis compare ses images à tes références.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Lire le plan",
+          "detail": "Murs, pièces, échelle",
+          "icone": "FileText",
+          "sur_mot": "chiffres"
+        },
+        {
+          "titre": "Script Blender",
+          "detail": "Toute la maison en code",
+          "icone": "Terminal",
+          "sur_mot": "script"
+        },
+        {
+          "titre": "Comparer",
+          "detail": "Images contre références",
+          "icone": "Search",
+          "sur_mot": "compare"
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée à tester : proposer à une petite agence une maison en *3D*, à partir d'un plan de brochure.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Plan de brochure → maison 3D",
+      "icone": "Rocket"
+    },
+    {
+      "id": "limite",
+      "voix": "Mais c'est à toi de *vérifier* chaque mesure et de présenter le résultat au client. Aucune promesse de revenus.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ce qui reste humain",
+      "items": [
+        {
+          "texte": "Vérifier les mesures",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "vérifier"
+        },
+        {
+          "texte": "Présenter au client",
+          "icone": "Euro",
+          "etat": "ok",
+          "sur_mot": "présenter"
+        },
+        {
+          "texte": "Aucun revenu promis",
+          "icone": "TrendingUp",
+          "etat": "non",
+          "sur_mot": "promesse"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : à quel métier tu proposerais ça ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Une maison en 3D depuis un plan, avec Claude",
+    "description_youtube": "blueprint est un skill Claude Code (MIT) : à partir d'un croquis, d'un plan ou de trois images, Claude écrit la maison en script Blender et compare ses images à tes références. Idée de service à tester pour une petite agence : à toi de vérifier les mesures et de présenter le résultat. Aucun revenu promis. Source : le dépôt GitHub.",
+    "description_tiktok": "blueprint, skill Claude Code : un plan devient une maison en 3D dans Blender. Idée à tester, sans promesse de revenus. À quel métier tu proposerais ça ?",
+    "hashtags": [
+      "#blueprint",
+      "#claudecode",
+      "#blender"
+    ],
+    "tags_youtube": [
+      "blueprint",
+      "claude code",
+      "blender",
+      "3D",
+      "idée de service"
+    ],
+    "commentaire_epingle": "À quel métier tu proposerais ça ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-07T13:20:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-07T13:26:28.990Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-07T13:26:31.707Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-07T13:26:33.336Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:26:33.811Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:26:34.303Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:26:34.778Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Citation exacte, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:26:35.262Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:26:35.729Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Licence confirmée par l'API GitHub"
+    },
+    {
+      "date": "2026-12-07T13:26:49.551Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 31.3 s"
+    },
+    {
+      "date": "2026-12-07T13:33:59.051Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (32.2 s) en 421 s"
+    },
+    {
+      "date": "2026-12-07T13:34:12.511Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

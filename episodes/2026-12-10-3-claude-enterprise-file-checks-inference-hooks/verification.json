@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07T13:35:24.001Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "http": 200,
+      "url_finale": "https://platform.claude.com/docs/en/release-notes/overview",
+      "via": "http",
+      "octets": 115727,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks",
+      "http": 200,
+      "url_finale": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks",
+      "via": "http",
+      "octets": 7023,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

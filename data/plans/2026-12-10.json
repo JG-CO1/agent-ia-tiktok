@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "walle : nettoyer ce que Claude Code laisse sur ton disque",
+      "angle": "Utilitaire open source (MIT, macOS 13+) qui nettoie derrière Claude Code et Codex avec ton propre agent ; vérifie avant de supprimer.",
+      "sources": ["https://github.com/sidharthrajaram/walle"],
+      "scores": {"interet_fr": 4, "nouveaute": 5, "utilite": 4, "viralite": 3, "explicable_60s": 5, "fiabilite": 4},
+      "pourquoi": "Dépôt créé le 01/12 (449 étoiles au 07/12, fm repo), MIT, actif le 04/12, SKILL.md présent ; limite macOS dite à l'écran."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "blueprint : maison 3D depuis un plan (idée de service à tester)",
+      "angle": "Idée à tester : proposer à une petite agence une maison en 3D construite par Claude Code depuis un plan de brochure ; vérification humaine des mesures.",
+      "sources": ["https://github.com/Nyxera0x/blueprint"],
+      "scores": {"interet_fr": 3, "nouveaute": 4, "utilite": 3, "viralite": 4, "explicable_60s": 4, "fiabilite": 4},
+      "pourquoi": "MIT, 435 étoiles (fm repo 07/12), SKILL.md présent, démonstration visuelle forte ; aucun revenu promis."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Enterprise : vérification des fichiers (Inference hooks, bêta)",
+      "angle": "Note de version Claude Platform du 04/12 : un serveur de sécurité peut autoriser ou refuser des fichiers envoyés sur claude.ai avant stockage ; pas une barrière totale.",
+      "sources": ["https://platform.claude.com/docs/en/release-notes/overview", "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks"],
+      "scores": {"interet_fr": 3, "nouveaute": 4, "utilite": 3, "viralite": 3, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "Source officielle datée du 04/12 (6 jours à la sortie) ; Claude Code 2.1.337 écarté car déjà traité le 08/12."
+    }
+  ],
+  "reserve": [
+    {"format": "decouverte", "titre_de_travail": "blender-ai-mcp-addon (MIT, créé le 04/12, 1 581 étoiles ; Windows x64)", "sources": ["https://github.com/okimesem1983/blender-ai-mcp-addon"]},
+    {"format": "actu", "titre_de_travail": "Claude Platform : Managed Agents sur Amazon Bedrock (déjà traité le 04/12) — à écarter", "sources": ["https://platform.claude.com/docs/en/release-notes/overview"]}
+  ]
+}

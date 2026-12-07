@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "2026-12-10-3-claude-enterprise-file-checks-inference-hooks",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-10T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Enterprise : vérification des fichiers envoyés sur claude.ai (bêta)",
+  "angle": "Note de version Claude Platform du 4 décembre : les organisations Claude Enterprise peuvent faire autoriser ou refuser des fichiers par leur serveur de sécurité IA avant stockage. Limite : ce n'est pas une barrière totale (Claude Code n'est pas toujours vérifié).",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux savoir ce que Claude Enterprise peut bloquer, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "titre": "Notes de version Claude Platform",
+      "type": "officielle",
+      "date_publication": "2026-12-04",
+      "consultee_le": "2026-12-07T13:40:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks",
+      "titre": "Documentation Claude : File checks (beta)",
+      "type": "documentation",
+      "date_publication": "2026-12-04",
+      "consultee_le": "2026-12-07T13:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Les vérifications de fichiers pour les Inference hooks sont en bêta pour les organisations Claude Enterprise (note du 4 décembre)",
+      "source": "s1",
+      "citation": "File checks for Inference hooks are in beta for Claude Enterprise organizations.",
+      "statut": "verifiee",
+      "note": "Citation exacte de la note du 04/12, sens conforme"
+    },
+    {
+      "id": "a2",
+      "texte": "Le serveur de sécurité IA peut autoriser ou refuser des fichiers envoyés sur claude.ai avant leur stockage",
+      "source": "s1",
+      "citation": "Your AI security server can allow or deny some files that members upload on claude.ai before they’re stored.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens conforme"
+    },
+    {
+      "id": "a3",
+      "texte": "Si le fichier est refusé, il n'est pas stocké et n'est pas transmis à Claude",
+      "source": "s2",
+      "citation": "On `deny`, that upload is refused: Anthropic doesn’t store the file or pass that upload to Claude.",
+      "statut": "verifiee",
+      "note": "Citation exacte de la doc, sens conforme"
+    },
+    {
+      "id": "a4",
+      "texte": "Ce n'est pas une barrière totale",
+      "source": "s2",
+      "citation": "A file check covers some uploads on claude.ai, and it’s not a hard boundary.",
+      "statut": "verifiee",
+      "note": "Citation exacte de la doc, sens conforme"
+    },
+    {
+      "id": "a5",
+      "texte": "Claude Code fait partie des produits qui ne sont pas toujours vérifiés",
+      "source": "s2",
+      "citation": "These aren’t checked, or aren’t always checked:",
+      "statut": "verifiee",
+      "note": "Phrase d'introduction de la liste des produits non couverts, sens conforme"
+    },
+    {
+      "id": "a6",
+      "texte": "Claude Code figure dans la liste des produits non couverts",
+      "source": "s2",
+      "citation": "Claude Code, Cowork, cloud sessions",
+      "statut": "verifiee",
+      "note": "Claude Code figure dans cette liste de la doc"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux savoir ce que Claude Enterprise peut bloquer, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Claude Enterprise"
+    },
+    {
+      "id": "annonce",
+      "voix": "Mais heureusement, je suis là pour toi ! Le 4 décembre, Claude Enterprise a reçu des *vérifications de fichiers*, en bêta.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Vérification des fichiers (bêta)",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "principe",
+      "voix": "Le serveur de sécurité IA de l'entreprise peut *autoriser* ou refuser les fichiers envoyés sur claude.ai, avant leur stockage.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Avant le stockage",
+      "etapes": [
+        {
+          "titre": "Un membre envoie un fichier",
+          "detail": "Sur claude.ai",
+          "icone": "FileText",
+          "sur_mot": "envoyés"
+        },
+        {
+          "titre": "Le serveur de sécurité répond",
+          "detail": "Autoriser ou refuser",
+          "icone": "ShieldCheck",
+          "sur_mot": "autoriser"
+        },
+        {
+          "titre": "Stockage",
+          "detail": "Seulement si autorisé",
+          "icone": "FolderGit2",
+          "sur_mot": "stockage"
+        }
+      ]
+    },
+    {
+      "id": "refus",
+      "voix": "Si c'est refusé, le fichier n'est ni *stocké*, ni transmis à Claude.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "titre": "Si le fichier est refusé",
+      "items": [
+        {
+          "texte": "Pas stocké",
+          "icone": "FolderGit2",
+          "etat": "non",
+          "sur_mot": "stocké"
+        },
+        {
+          "texte": "Pas transmis à Claude",
+          "icone": "Bot",
+          "etat": "non",
+          "sur_mot": "transmis"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, ce n'est pas une *barrière* totale. Claude Code, par exemple, n'est pas toujours vérifié.",
+      "ton": "normal",
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Pas une barrière totale",
+      "icone": "Wrench"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : quel type de fichier tu bloquerais en premier ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Enterprise peut refuser des fichiers",
+    "description_youtube": "Note de version Claude Platform du 4 décembre : les vérifications de fichiers pour les Inference hooks sont en bêta pour les organisations Claude Enterprise. Le serveur de sécurité IA peut autoriser ou refuser des fichiers envoyés sur claude.ai avant leur stockage. Ce n'est pas une barrière totale : Claude Code, par exemple, n'est pas toujours vérifié. Sources : notes de version et documentation Claude.",
+    "description_tiktok": "Claude Enterprise : le serveur de sécurité peut refuser un fichier avant son stockage (bêta). Ce n'est pas une barrière totale. Quel type de fichier tu bloquerais en premier ?",
+    "hashtags": [
+      "#claudeenterprise",
+      "#anthropic",
+      "#securite"
+    ],
+    "tags_youtube": [
+      "claude enterprise",
+      "inference hooks",
+      "sécurité",
+      "claude.ai",
+      "bêta"
+    ],
+    "commentaire_epingle": "Quel type de fichier tu bloquerais en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-07T13:38:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-07T13:35:22.832Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-07T13:35:24.414Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-07T13:35:26.145Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte de la note du 04/12, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:35:26.609Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:35:27.131Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte de la doc, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:35:27.599Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Citation exacte de la doc, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:35:28.146Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Phrase d'introduction de la liste des produits non couverts, sens conforme"
+    },
+    {
+      "date": "2026-12-07T13:35:28.616Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Claude Code figure dans cette liste de la doc"
+    },
+    {
+      "date": "2026-12-07T13:35:41.857Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 30.9 s"
+    },
+    {
+      "date": "2026-12-07T13:42:57.799Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (31.8 s) en 428 s"
+    },
+    {
+      "date": "2026-12-07T13:43:12.041Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
