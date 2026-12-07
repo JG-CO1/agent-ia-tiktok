@@ -218,11 +218,11 @@ export const PLANS: PlanGen[] = [
   P("s06p3", "Je comprends", 5, 13, (c) => etat(faceDe(c, "nar", [0.7, 0, 0.7], [2.7, 2.3], 0.3, 36, 0.36, 0.5), "archives", { vignette: 0.5 })),
   P("s06p4", "Le souvenir", 5, 24, (c) => {
     const k = lisse(c.p);
-    return etat(viser(so(mel(-8.0, -7.0, k), mel(3.6, 3.2, k), mel(5.0, 4.0, k)), so(mel(-0.4, 0.2, k), 1.9, -1.9), 46, 0.5, 0.4), "souvenir", { vignette: 0.35, teinte: ["#FFC27A", 0.1], flash: ["#FFE9CC", 0.0] });
+    return etat(viser(so(mel(-7.6, -6.4, k), mel(4.0, 3.6, k), mel(3.8, 3.2, k)), so(-3.0, 2.3, -0.8), 42, 0.5, 0.42), "souvenir", { vignette: 0.35, teinte: ["#FFC27A", 0.1], brume: [26, 90] });
   }),
   P("s06p5", "La moitié de son foie", 5, 31, (c) => {
     const k = lisse(c.p);
-    return etat(viser(so(mel(8.0, 7.0, k), mel(3.4, 3.0, k), mel(3.8, 3.0, k)), so(mel(0.6, -0.2, k), 1.9, -1.6), 40, 0.5, 0.4), "souvenir", { vignette: 0.38, teinte: ["#FFC27A", 0.1], flash: ["#FFE9CC", 0.0] });
+    return etat(viser(so(mel(7.4, 6.4, k), mel(3.6, 3.2, k), mel(3.4, 2.8, k)), so(3.2, 1.9, -0.4), 40, 0.5, 0.42), "souvenir", { vignette: 0.38, teinte: ["#FFC27A", 0.1], brume: [26, 90] });
   }),
   P("s06p6", "Elle a demandé qu'on me le cache", 5, 35, (c) => etat(faceDe(c, "nar", [-0.7, 0, 0.7], [2.6, 2.2], 0.3, 36, 0.36, 0.5), "archives", { vignette: 0.55 })),
 

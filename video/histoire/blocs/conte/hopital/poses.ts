@@ -179,7 +179,7 @@ export function tiroir(T: number, g = 0, k = 1): Pose {
 /** Lit une feuille tenue à deux mains devant la poitrine, tête baissée (émotion qui monte : le bras tremble). */
 export function litNote(T: number, g = 0, k = 1): Pose {
   const tr = Math.sin(T * 11) * 0.008 * k;
-  return pose({ torse: 0.1, tete: [0, mel(0.1, 0.45, k) + resp(T, g, 0.02)], brasG: mb(-1.05 + tr, 0.16, -1.35), brasD: mb(-1.05 - tr, -0.16, -1.35) });
+  return pose({ torse: 0.1, tete: [0, mel(0.1, 0.2, k) + resp(T, g, 0.02)], brasG: mb(-1.05 + tr, 0.16, -1.35), brasD: mb(-1.05 - tr, -0.16, -1.35) });
 }
 /** Lampe torche en main droite, bras en avant et un peu baissé ; la tête guette. */
 export function lampe(T: number, g = 0, yaw = 0): Pose {
