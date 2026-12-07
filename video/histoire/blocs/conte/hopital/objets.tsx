@@ -219,7 +219,7 @@ export const Perfusion: React.FC<{ T: number; t?: Teinte }> = ({ T, t }) => {
 export const Calendrier: React.FC<{ page: number; w?: number }> = ({ page, w = 2.6 }) => (
   <mesh>
     <planeGeometry args={[w, w * 1.3]} />
-    <meshBasicMaterial map={texCalendrier(page)} toneMapped={false} />
+    <meshBasicMaterial map={texCalendrier(page)} toneMapped={false} side={THREE.DoubleSide} />
   </mesh>
 );
 /** Feuille de calendrier arrachée qui tombe (rotation, glissade). */
