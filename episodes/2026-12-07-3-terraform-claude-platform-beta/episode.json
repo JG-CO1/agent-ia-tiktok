@@ -213,7 +213,7 @@
     ],
     "commentaire_epingle": "Tu gères ta config en code ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 76,
@@ -230,12 +230,16 @@
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7716613452344608771",
       "mode": "brouillon",
-      "statut": "SEND_TO_USER_INBOX",
-      "verifie_le": "2026-12-07T17:23:34.776Z"
+      "statut": "PUBLISH_COMPLETE",
+      "verifie_le": "2026-12-07T18:01:41.043Z",
+      "post_id": "7716620706976517415"
     },
     "instagram": {
-      "statut": "erreur",
-      "erreur": "spawn ffmpeg ENOENT"
+      "conteneur": "18178826941415126",
+      "media_id": "17913148839328027",
+      "permalien": "https://www.instagram.com/reel/DgqBjMWhlHb/",
+      "statut": "publie",
+      "verifie_le": "2026-12-07T18:01:36.991Z"
     }
   },
   "journal": [
@@ -303,6 +307,11 @@
       "date": "2026-12-07T17:23:34.781Z",
       "etape": "publication",
       "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : ERREUR spawn ffmpeg ENOENT"
+    },
+    {
+      "date": "2026-12-07T18:01:36.991Z",
+      "etape": "publication",
+      "message": "Instagram : Reel publié https://www.instagram.com/reel/DgqBjMWhlHb/"
     }
   ]
 }

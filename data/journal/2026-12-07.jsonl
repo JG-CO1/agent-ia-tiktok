@@ -341,3 +341,8 @@
 {"date":"2026-12-07T17:23:35.841Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-07T17:23:37.577Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-07T17:23:37.977Z","niveau":"ok","etape":"legendes","message":"69 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-07T18:00:46.453Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-07T18:01:39.405Z","niveau":"ok","etape":"publication","message":"2026-12-07-3-terraform-claude-platform-beta : Instagram : Reel publié https://www.instagram.com/reel/DgqBjMWhlHb/"}
+{"date":"2026-12-07T18:01:39.416Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-07T18:01:41.045Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-07-3-terraform-claude-platform-beta)"}
+{"date":"2026-12-07T18:01:41.379Z","niveau":"ok","etape":"legendes","message":"69 légende(s) TikTok, dont 2 brouillon(s) à publier"}
