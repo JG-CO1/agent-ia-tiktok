@@ -74,6 +74,42 @@
       "commentaire_epingle": "Quel commerce de ton quartier aurait besoin d'une page plus soignée ?"
     },
     {
+      "id": "2026-12-09-3-claude-code-2-1-336-recherche-help",
+      "titre": "Claude Code 2.1.336 : recherche dans /help",
+      "format": "actu",
+      "heure_tiktok": "2026-12-09T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Code 2.1.336 : tu peux chercher dans /help. Quelle commande tu cherches toujours ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quelle commande tu cherches toujours dans /help ?"
+    },
+    {
+      "id": "2026-12-10-1-walle-nettoyage-agents",
+      "titre": "walle : nettoie ce que Claude Code laisse",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-10T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "walle nettoie derrière Claude Code : sauvegardes, paquets git inachevés, clones dans /tmp. Combien de Go ton agent a laissés sur ton disque ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #walle #apprendresurtiktok",
+      "commentaire_epingle": "Combien de Go ton agent a laissés sur ton disque ?"
+    },
+    {
+      "id": "2026-12-10-2-blueprint-visites-3d-service",
+      "titre": "Une maison en 3D depuis un plan, avec Claude",
+      "format": "business",
+      "heure_tiktok": "2026-12-10T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "blueprint, skill Claude Code : un plan devient une maison en 3D dans Blender. Idée à tester, sans promesse de revenus. À quel métier tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #blueprint #apprendresurtiktok",
+      "commentaire_epingle": "À quel métier tu proposerais ça ?"
+    },
+    {
+      "id": "2026-12-10-3-claude-enterprise-file-checks-inference-hooks",
+      "titre": "Claude Enterprise peut refuser des fichiers",
+      "format": "actu",
+      "heure_tiktok": "2026-12-10T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Claude Enterprise : le serveur de sécurité peut refuser un fichier avant son stockage (bêta). Ce n'est pas une barrière totale. Quel type de fichier tu bloquerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeenterprise #apprendresurtiktok",
+      "commentaire_epingle": "Quel type de fichier tu bloquerais en premier ?"
+    },
+    {
       "id": "2026-12-07-2-gstack-office-hours-service",
       "titre": "Idée de service : challenger une idée avec gstack",
       "format": "business",
@@ -126,6 +162,431 @@
       "etat": "publiee",
       "legende": "Claude Code 2.1.334 ajoute une boîte de recherche dans /model quand la liste dépasse 25 modèles. Combien de modèles dans ta liste ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Combien de modèles affiche ta commande /model ?"
+    },
+    {
+      "id": "2026-12-05-2-migration-sonnet-4-5-service",
+      "titre": "Sonnet 4.5 est retiré : une idée de service à tester",
+      "format": "business",
+      "heure_tiktok": "2026-12-05T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Sonnet 4.5 est retiré de l'API Claude : les requêtes renvoient une erreur. Idée à tester : aider une petite structure à migrer vers Sonnet 5.5. Aucun revenu garanti. Tu connais une appli qui utilise encore un vieux modèle ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #sonnet #apprendresurtiktok",
+      "commentaire_epingle": "Tu connais une appli ou un outil qui appelle encore un ancien modèle Claude ?"
+    },
+    {
+      "id": "2026-12-05-1-agent-skills-addy",
+      "titre": "agent-skills : des skills pour que Claude Code code proprement",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-05T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "agent-skills ajoute à Claude Code des commandes /spec, /build, /test : la spec d'abord, les tests comme preuve. Deux commandes pour l'installer. Tu commences par la spec ou par le code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #agentskills #apprendresurtiktok",
+      "commentaire_epingle": "Tu commences un projet par la spec ou directement par le code ?"
+    },
+    {
+      "id": "2026-12-04-3-managed-agents-bedrock",
+      "titre": "Claude Managed Agents arrive en bêta sur Amazon Bedrock",
+      "format": "actu",
+      "heure_tiktok": "2026-12-04T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Managed Agents est en bêta sur Amazon Bedrock : AWS l'opère et facture, IAM contrôle l'accès. Tu ferais tourner quel agent chez AWS ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #managedagents #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais tourner quel agent chez AWS ?"
+    },
+    {
+      "id": "2026-12-04-2-review-md-relecture-service",
+      "titre": "REVIEW.md : une idée de service de relecture à tester",
+      "format": "business",
+      "heure_tiktok": "2026-12-04T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.333 : /code-review suit maintenant ton REVIEW.md. Une idée de service à tester, sans revenu promis. Tu mettrais quelle règle en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quelle règle tu mettrais en premier dans REVIEW.md ?"
+    },
+    {
+      "id": "2026-12-04-1-screenbench-design-multi-ecrans",
+      "titre": "screenbench : des écrans cohérents avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-04T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "ScreenBench branche des systèmes de design multi-écrans à Claude Code via MCP : 24 gratuits, des styles Pro payants. Tu designerais quel écran en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #screenbench #apprendresurtiktok",
+      "commentaire_epingle": "Quel écran tu designerais en premier ?"
+    },
+    {
+      "id": "2026-12-03-3-claude-code-2-1-332-compaction",
+      "titre": "Claude Code 2.1.332 : la compaction corrigée",
+      "format": "actu",
+      "heure_tiktok": "2026-12-03T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.332 corrige deux problèmes de compaction : « Prompt is too long » après des échecs répétés, et un résumé qui dépassait la limite. Ça t'est déjà arrivé en pleine session ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Ça t'est déjà arrivé en pleine session ?"
+    },
+    {
+      "id": "2026-12-03-2-paperclip-equipe-agents-service",
+      "titre": "Idée à tester : cadrer une équipe d'agents avec Paperclip",
+      "format": "business",
+      "heure_tiktok": "2026-12-03T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester, sans revenu promis : cadrer une équipe d'agents IA avec Paperclip (budgets, alertes, validations). Quelle tâche tu confierais à une équipe d'agents ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #paperclip #apprendresurtiktok",
+      "commentaire_epingle": "Quelle tâche tu confierais à une équipe d'agents ?"
+    },
+    {
+      "id": "2026-12-03-1-safe-anything-audit-securite",
+      "titre": "safe-anything : un scan de sécurité en une commande",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-03T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "safe-anything scanne ton code en une commande : failles XSS, injections SQL, secrets qui ont fuité. Un scan propre ne prouve pas que le code est sûr. Tu scannes ton code avant de publier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #safeanything #apprendresurtiktok",
+      "commentaire_epingle": "Tu scannes ton code avant de publier ?"
+    },
+    {
+      "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
+      "titre": "Claude Code : dictée vocale jusqu'à 10 minutes",
+      "format": "actu",
+      "heure_tiktok": "2026-12-02T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.332 : la dictée vocale en mode tap garde le micro allumé jusqu'à 10 minutes, contre 2 avant. Tu dictes tes prompts à Claude Code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Tu dictes tes prompts à Claude Code ?"
+    },
+    {
+      "id": "2026-12-02-1-rtk-tokens-commandes",
+      "titre": "rtk : ton agent lit moins de sortie de commande",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-02T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "rtk réduit les tokens des commandes que lance ton agent : le dépôt indique 60 à 90 % de tokens en moins. Quelle commande te coûte le plus de tokens ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #rtk #apprendresurtiktok",
+      "commentaire_epingle": "Quelle commande te coûte le plus de tokens ?"
+    },
+    {
+      "id": "2026-12-01-3-claude-code-2-1-332-model-default-repli",
+      "titre": "Claude Code 2.1.332 : repli sur un modèle plus ancien",
+      "format": "actu",
+      "heure_tiktok": "2026-12-01T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.332 : si ton modèle par défaut n'est pas disponible, il passe à un modèle plus ancien au lieu de s'arrêter sur une erreur. En mode auto, seulement vers un modèle accepté en auto. Tu préfères le repli ou l'erreur ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Tu préfères un repli automatique sur un modèle plus ancien, ou une erreur ?"
+    },
+    {
+      "id": "2026-12-01-2-impeccable-audit-design-service",
+      "titre": "Idée de service : auditer le design d'un site avec Claude Code",
+      "format": "business",
+      "heure_tiktok": "2026-12-01T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : relire le site d'un petit client avec impeccable (revue UX notée + rapport technique), en gardant la main sur chaque résultat. Aucun revenu garanti. À quel commerce tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #impeccable #apprendresurtiktok",
+      "commentaire_epingle": "À quel petit commerce tu proposerais un audit de design ?"
+    },
+    {
+      "id": "2026-12-01-1-planning-with-files-reprise-clear",
+      "titre": "planning-with-files : ton agent reprend après /clear",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-01T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "planning-with-files garde le plan de ton agent dans trois fichiers Markdown : après /clear, il peut reprendre à partir d'eux. Tu la testerais sur quelle tâche longue ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #planningwithfiles #apprendresurtiktok",
+      "commentaire_epingle": "Quelle tâche longue tu confierais à un agent qui reprend après /clear ?"
+    },
+    {
+      "id": "2026-11-30-3-claude-ship-ecto",
+      "titre": "Claude Ship : Claude relit, corrige, peut approuver des PR",
+      "format": "actu",
+      "heure_tiktok": "2026-11-30T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Ship : Claude relit, corrige et peut approuver des pull requests si la politique de ton équipe l'autorise (bêta, plans Team et Enterprise). Tu laisserais une IA approuver tes PR ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeship #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-30-2-archify-ecto",
+      "titre": "Mettre un projet en schéma interactif : une idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-11-30T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Archify transforme une idée ou un plan en schéma interactif, avec ton agent (dont Claude Code). Idée à tester pour un petit client, sans rien promettre. Quel process tu mettrais en schéma ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #archify #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-30-1-loop-30-jours",
+      "titre": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours",
+      "format": "actu",
+      "heure_tiktok": "2026-11-30T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code : tâches récurrentes et /loop jusqu'à 30 jours au lieu de 7 (tant que la session tourne). Tu automatiserais quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-29-3-caveman-ecto",
+      "titre": "Claude Code : un skill pour que l'agent parle moins",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-29T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "caveman : un skill pour que ton agent Claude Code dise moins. Le dépôt propose aussi un proxy local, à part. Tu préfères des réponses courtes ou détaillées ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #caveman #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-29-2-obsidian-ecto",
+      "titre": "Idée de service : mettre en ordre des notes Obsidian avec Claude",
+      "format": "business",
+      "heure_tiktok": "2026-11-29T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Le dépôt obsidian-skills fonctionne avec Claude Code. Idée à tester : remettre en ordre les notes d'un indépendant. Tu proposerais ça à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #obsidian #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-29-1-graphify-ecto",
+      "titre": "Claude Code : transforme ton code en graphe interrogeable",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-29T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Graphify transforme ton code en graphe que tu interroges depuis Claude Code. Sur quel projet tu l'essaierais ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #graphify #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-28-3-opengame-ecto",
+      "titre": "OpenGame : remixer un jeu avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-28T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "OpenGame : un dépôt open source (Apache-2.0) avec 25 jeux à remixer, branchable à Claude Code. La publication guidée sur les plateformes n'est pas encore là. Quel jeu tu remixerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #opengame #apprendresurtiktok",
+      "commentaire_epingle": "Quel jeu tu remixerais en premier ?"
+    },
+    {
+      "id": "2026-11-28-2-ocr-relecture-code-service",
+      "titre": "Idée à tester : pré-relecture de code avec un agent",
+      "format": "business",
+      "heure_tiktok": "2026-11-28T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : proposer une pré-relecture de code avec open-code-review (Apache-2.0). L'outil signale, l'humain relit. Aucun revenu garanti. Tu ferais relire ton code par un agent ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #codereview #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais relire ton code par un agent avant de livrer ?"
+    },
+    {
+      "id": "2026-11-28-1-kurocat-ecto",
+      "titre": "KuroCat : un chat de bureau qui réagit à Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-28T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "KuroCat : un chat de bureau open source (MIT) qui réagit en direct à Claude Code. Attention, un faux site imite le projet : passe par GitHub. Tu le mettrais sur ton bureau ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #kurocat #apprendresurtiktok",
+      "commentaire_epingle": "Tu le mettrais sur ton bureau, ce petit chat ?"
+    },
+    {
+      "id": "2026-11-26-3-claude-code-2-1-332-skills-mcp",
+      "titre": "Claude Code 2.1.332 : des skills fournis par des serveurs MCP",
+      "format": "actu",
+      "heure_tiktok": "2026-11-27T19:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.332 peut charger des skills fournis par des serveurs MCP (bêta). Quel skill tu voudrais recevoir depuis un serveur MCP ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-27-3-enterprise-frontier-safeguards",
+      "titre": "Claude Platform : Enterprise Frontier Safeguards en bêta",
+      "format": "actu",
+      "heure_tiktok": "2026-11-27T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Platform lance Enterprise Frontier Safeguards en bêta : rétention zéro des données pour les organisations éligibles, avec des copies chiffrées dans ton propre bucket cloud. Ton entreprise utilise Claude ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeplatform #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-27-2-unslop-interfaces-vibecodees",
+      "titre": "Reprendre une interface faite à l'IA : une idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-11-27T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Le skill unslop repère ce qui sent l'IA dans une interface (dégradés violets, textes criards…) et la corrige passe par passe, même avec un simple lien. Idée à tester pour reprendre un site. Quel site tu reprendrais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #unslop #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-27-1-ponytail-agent-flemmard",
+      "titre": "Ponytail : la skill qui apprend à l'agent à écrire le minimum",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-27T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "ponytail apprend à Claude Code à écrire le minimum de code : selon le benchmark de son auteur (39 tâches), 53 % de code en moins. Chiffres de l'auteur, à tester toi-même. Tu l'essaierais sur quelle tâche ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #ponytail #apprendresurtiktok",
+      "commentaire_epingle": "Quelle tâche tu confierais à un agent « flemmard » en premier ?"
+    },
+    {
+      "id": "2026-11-26-2-teardown-simulateurs-3d",
+      "titre": "Des simulateurs 3D démontables avec Claude Code : une idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-11-26T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Le skill teardown fait construire à Claude Code un simulateur 3D qu'on peut démonter, dans une page web. Idée à tester pour expliquer une machine. Quelle machine tu voudrais démonter ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #teardown #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-26-1-elephant-goldfish-model-google",
+      "titre": "Faire relire ta spécification par un regard neuf avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-26T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un plugin open source pour Claude Code fait relire ta spécification par des relecteurs qui n'ont pas vu ta conversation. Quelle spécification tu leur ferais relire ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #elephantgoldfish #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-25-2-animated-shorts-service-commerces",
+      "titre": "Idée de service : un récit animé pour un commerce local",
+      "format": "business",
+      "heure_tiktok": "2026-11-25T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un skill Claude gratuit fabrique des récits animés sur ton PC. Idée à tester pour un commerce local, sans promesse de revenus. Quel commerce tu démarcherais ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #animation #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-25-1-skill-distill-session-vers-skill",
+      "titre": "Une session Claude Code devient un skill pour un autre modèle",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-25T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un skill pour Claude Code transforme une bonne session en skill qu'un autre modèle peut suivre. Quelle tâche tu lui ferais apprendre ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #skilldistill #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-24-3-opus-4-5-retrait-api",
+      "titre": "Claude Opus 4.5 : retrait de l'API prévu le 22 janvier 2027",
+      "format": "actu",
+      "heure_tiktok": "2026-11-24T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Opus 4.5 sera retiré de l'API Claude le 22 janvier 2027 ; Anthropic recommande Opus 5.5. Tu l'utilises encore dans ton code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeopus #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-24-2-mobile-agent-testers-qa",
+      "titre": "Des agents Claude Code testent ton appli mobile : idée de service",
+      "format": "business",
+      "heure_tiktok": "2026-11-24T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Des agents Claude Code testent une appli sur des téléphones simulés, sans script de test. Idée de service à valider, aucun revenu garanti. Tu testerais quelle appli ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #testmobile #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-24-1-sprite-stacking-pixel-art-3d",
+      "titre": "Pixel art : 4 vues deviennent un sprite pseudo-3D",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-24T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un skill pour Claude Code transforme quatre vues pixel art en sprite pseudo-3D rotatif. Quel objet tu ferais tourner ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #spritestacking #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-23-3-anthropic-cloture-introduction-bourse",
+      "titre": "Anthropic est cotée en bourse : les faits de l'annonce du 20 novembre",
+      "format": "actu",
+      "heure_tiktok": "2026-11-23T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Anthropic, l'entreprise derrière Claude, est cotée au Nasdaq depuis le 19 novembre (symbole ANT). Pas un conseil financier. Ça change quoi pour toi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-23-2-diagram-design-schemas-marque",
+      "titre": "Des schémas aux couleurs de ta marque, avec un skill Claude",
+      "format": "business",
+      "heure_tiktok": "2026-11-23T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un skill Claude qui dessine des schémas à tes couleurs en un seul fichier. À quel commerce tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #diagramdesign #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-23-1-last30days-recherche-30-jours",
+      "titre": "last30days : un skill qui résume Reddit et YouTube pour toi",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-23T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un skill Claude Code qui fouille Reddit, YouTube et Hacker News puis te fait une synthèse. Quel sujet tu lui donnerais ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #last30days #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-23-1-traxagent-budget-ia",
+      "titre": "Qui a dépensé quoi en IA ? Demande à Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-23T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "TraxAgent : un plugin Claude Code (MIT, outils en lecture seule) pour demander où part ton budget IA. Le serveur MCP est dans les offres payantes. Tu suis tes dépenses IA comment ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-22-3-hyperframes-html-vers-video",
+      "titre": "HyperFrames : du HTML en vidéo, avec un plugin Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-22T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Écrire du HTML pour obtenir une vidéo, avec un plugin pour Claude Code. Tu ferais quelle vidéo en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-22-2-maquettes-commerces-ui-ux-pro-max",
+      "titre": "Idée de service : des maquettes pour petits commerces avec Claude",
+      "format": "business",
+      "heure_tiktok": "2026-11-22T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Freelance ? Prépare des maquettes pour des petits commerces avec le skill ui-ux-pro-max dans Claude Code. À quel commerce de ton quartier tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-22-1-agentes-chat-slack-open-source-agents",
+      "titre": "agentes.chat : des agents IA dans les canaux de ton équipe",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-22T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un Slack open source où des agents IA rejoignent tes canaux, avec un rôle, un propriétaire et un budget. Tu leur confierais quelle tâche en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #github #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-21-3-claude-physique-trous-noirs",
+      "titre": "Claude et deux problèmes ouverts de physique",
+      "format": "actu",
+      "heure_tiktok": "2026-11-21T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Selon Anthropic, Claude a résolu deux problèmes ouverts de physique, sans application pratique. Qu'en penses-tu ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-21-2-career-ops-candidatures",
+      "titre": "career-ops : il prépare tes candidatures, tu envoies",
+      "format": "business",
+      "heure_tiktok": "2026-11-21T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "career-ops : un outil qui prépare tes candidatures, et c'est toi qui envoies. Tu l'utiliserais pour qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-21-1-cinematic-skill-film-code",
+      "titre": "cinematic-skill : ton agent dessine un film en code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-21T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "cinematic-skill : un skill qui fait dessiner un film par ton agent, image par image. Tu le testes ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-20-3-managed-agents-auto-heberges",
+      "titre": "Managed Agents auto-hébergé : sur ton infrastructure",
+      "format": "actu",
+      "heure_tiktok": "2026-11-20T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Managed Agents peut maintenant être auto-hébergé : service et sandboxes sur ton infrastructure, accès sur demande. Tu en as l'usage dans ton équipe ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #agents #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-20-2-line-art-animation-service",
+      "titre": "Idée de service : des illustrations animées avec Claude Code",
+      "format": "business",
+      "heure_tiktok": "2026-11-20T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Une skill Claude pour créer des illustrations animées en trait (SVG) : une idée de service à tester pour un petit commerce. Tu essaierais ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-19-3-claude-fable-5-2",
+      "titre": "Claude Fable 5.2 : moins cher que Fable 5.1, mode rapide",
+      "format": "actu",
+      "heure_tiktok": "2026-11-19T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Fable 5.2 coûte 8 $ / 40 $ par million de tokens, contre 10 $ / 50 $ pour Fable 5.1. Tu vas migrer ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-19-2-linked-billing-api",
+      "titre": "API Claude : tes clients peuvent payer leur usage (Linked billing)",
+      "format": "business",
+      "heure_tiktok": "2026-11-19T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Linked billing, en bêta sur l'API Claude : tes clients peuvent payer leur usage via leur propre organisation. Tu construis une app sur Claude ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #anthropic #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-19-1-claude-code-mcp-add-json-status",
+      "titre": "Claude Code : garde tes jetons hors de la ligne de commande",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-19T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.327 : tes jetons peuvent rester hors de la ligne de commande, et /status liste les fichiers cassés. Tu utilises déjà des serveurs MCP ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-18-1-poki-agent-iphone",
+      "titre": "Poki : un agent open source qui utilise ton iPhone",
+      "format": "decouverte",
+      "heure_tiktok": "2026-11-17T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Poki, un agent open source qui utilise ton iPhone comme toi, et se branche à Claude Code. Tu lui confierais quelle tâche ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-18-2-audits-seo-skill-marketing",
+      "titre": "Une idée de service : audits SEO avec Claude Code",
+      "format": "business",
+      "heure_tiktok": "2026-11-17T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Une idée de service pour freelance : des audits SEO préparés avec la skill seo-audit dans Claude Code, toujours relus par toi. Tu la proposerais à quel type de commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudecode #apprendresurtiktok"
+    },
+    {
+      "id": "2026-11-18-3-filigrane-texte-claude",
+      "titre": "Un filigrane sur le texte de Claude : ce qu'il faut savoir",
+      "format": "actu",
+      "heure_tiktok": "2026-11-17T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Le texte de plusieurs modèles Claude porte un filigrane. Et un réglage d'API peut empêcher sa présence. Tu utilises temperature ou top_p dans tes requêtes ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok"
     }
   ]
 }

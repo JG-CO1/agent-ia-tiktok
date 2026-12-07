@@ -58,7 +58,7 @@ export function etatTikTok(ep: Pick<Episode, "diffusion">): Legende["etat"] {
   return "a_venir";
 }
 
-/** Brouillons à publier (tous), prochains envois (2 jours) et dernières publications (2 jours). */
+/** Toutes les vidéos envoyées sur TikTok (brouillons à publier et vidéos publiées) + les prochains envois. */
 export function legendesTikTok(maintenant = Date.now()): Legende[] {
   const c = chaine();
   const out: Legende[] = [];
@@ -73,7 +73,8 @@ export function legendesTikTok(maintenant = Date.now()): Legende[] {
     const heure = heurePlateforme(ep, "tiktok", c);
     const ecart = new Date(heure).getTime() - maintenant;
     const etat = etatTikTok(ep);
-    const garder = etat === "a_publier" || (etat === "a_venir" && ecart < 2 * JOUR && ecart > -2 * JOUR) || (etat === "publiee" && ecart > -2 * JOUR);
+    // Une vidéo déjà envoyée garde sa bio pour toujours ; une vidéo pas encore envoyée apparaît dès qu'elle est prête.
+    const garder = etat !== "a_venir" || ecart > -2 * JOUR;
     if (!garder) continue;
     out.push({
       id,
