@@ -1567,6 +1567,33 @@
         "permalien": "https://www.instagram.com/reel/DgnX0ZYi6vy/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-07-1-pibot-equipe-agents-locale",
+      "date": "2026-12-07T09:00:00+01:00",
+      "titre": "PiBot : une équipe d'agents locale avec bac à sable",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "PiBot : une équipe d'agents locale, avec bac à sable et validation depuis le téléphone",
+      "sources": [
+        "https://github.com/w01fb0ss/PiBot",
+        "https://raw.githubusercontent.com/w01fb0ss/PiBot/main/README.md"
+      ],
+      "youtube": {
+        "id": "DunJOpkUm-o",
+        "url": "https://youtube.com/shorts/DunJOpkUm-o",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716456709241309186",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18048190070840029",
+        "permalien": "https://www.instagram.com/reel/Dgo37NThobl/",
+        "statut": "publie"
+      }
     }
   ]
 }

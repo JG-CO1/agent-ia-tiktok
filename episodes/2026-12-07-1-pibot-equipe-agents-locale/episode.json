@@ -234,8 +234,21 @@
       "id": "DunJOpkUm-o",
       "url": "https://youtube.com/shorts/DunJOpkUm-o",
       "statut": "programme",
-      "verifie_le": "2026-12-04T14:01:58.208Z",
-      "programme_pour": "2026-12-07T07:15:00Z"
+      "programme_pour": "2026-12-07T07:15:00Z",
+      "verifie_le": "2026-12-04T14:01:58.208Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7716456709241309186",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-07T07:17:28.134Z"
+    },
+    "instagram": {
+      "conteneur": "18178682494415126",
+      "media_id": "18048190070840029",
+      "permalien": "https://www.instagram.com/reel/Dgo37NThobl/",
+      "statut": "publie",
+      "verifie_le": "2026-12-07T07:18:15.253Z"
     }
   },
   "journal": [
@@ -303,6 +316,11 @@
       "date": "2026-12-04T14:01:58.208Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-07T09:00:00+01:00"
+    },
+    {
+      "date": "2026-12-07T07:18:15.253Z",
+      "etape": "publication",
+      "message": "YouTube : encore private (programmée 2026-12-07T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dgo37NThobl/"
     }
   ]
 }

@@ -1,0 +1,6 @@
+{"date":"2026-12-07T07:14:44.727Z","niveau":"ok","etape":"revue","message":"0 copie(s) YouTube supprimée(s)"}
+{"date":"2026-12-07T07:14:49.001Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7716456709241309186)"}
+{"date":"2026-12-07T07:18:16.017Z","niveau":"warn","etape":"publication","message":"2026-12-07-1-pibot-equipe-agents-locale : YouTube : encore private (programmée 2026-12-07T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dgo37NThobl/"}
+{"date":"2026-12-07T07:18:16.034Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-07T07:18:17.587Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-07T07:18:18.139Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier"}
