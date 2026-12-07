@@ -296,7 +296,7 @@ export function habitants(mot: Mot): Habitant[] {
     const t1 = e[e.length - 1].t;
     const a = suite(Math.max(ev.photo - 0.05, t1 + 0.03), [p(0.9, 2.0), p(-3.5, 1.6)], 4.0, "marche", "debout", { ry: -PI / 2 });
     e.push(...a.e);
-    e.push(W(a.t + 0.4, p(-3.5, 1.6), "debout", { ry: PI / 2 }));
+    e.push(W(a.t + 0.25, p(-3.5, 1.6), "debout", { ry: PI / 2 }));
     e.push(W(ev.photo + 8, p(-3.5, 1.6), "debout", { ry: PI / 2 }));
     ajoute({ id: "garG", tenue: T_GAR, etapes: e, graine: 1, echelle: E_GAR });
   }

@@ -236,7 +236,7 @@ export function construire(mot: (s: number, k: number) => number): { habitants: 
     // la chambre : le dessin sous la porte
     { t: ev.maman - 0.02, p: cb(-6.55, 0, -4.7), ry: PI / 2, act: (T, g) => assiseLit(T, g, HL, -1.05 + Math.sin(T * 0.7) * 0.05), saut: true, emo: "triste" },
     { t: ev.trouve + 0.1, p: cb(-6.55, 0, -4.7), ry: PI / 2, act: (T, g) => assiseLit(T, g, HL, -1.0), emo: "curieux" },
-    { t: ev.dessin + 0.7, p: cb(7.9, 0, -3.1), ry: PI / 2, act: (T, g, tl) => epingle(T, g, sm(tl / 0.5)), saut: true, objet: "dessin", emo: "triste" },
+    { t: ev.chaque - 0.04, p: cb(7.9, 0, -3.1), ry: PI / 2, act: (T, g, tl) => epingle(T, g, sm(tl / 0.5)), saut: true, objet: "dessin", emo: "triste" },
     { t: ev.chaque + 0.5, p: cb(7.9, 0, -3.1), ry: PI / 2, act: (T, g) => fige(T, g, 0.2, 0.4), objet: "", emo: "triste" },
     // le couloir : les infirmières baissent les yeux
     { t: ev.lesInf - 0.08, p: co(3.2, 0, 0.1), ry: -PI / 2, act: (T, g) => fige(T, g, 0.3 * Math.sin(T * 0.8), 0.15), saut: true, emo: "inquiet" },
@@ -246,7 +246,7 @@ export function construire(mot: (s: number, k: number) => number): { habitants: 
     { t: ev.cle + 0.6, p: co(23.35, 0, 4.0), ry: 0, act: (T, g, tl) => attrape(T, g, 1 - sm(tl / 0.3)), objet: "cle", emo: "resolu" },
     { t: ev.archive + 0.6, p: co(23.35, 0, 4.0), ry: ryVers(co(23.35, 0, 4.0), co(26.5, 0, 1.0)), act: (T, g) => repos(T, g, 0.3), objet: "cle" },
     // la rampe de service, puis les archives
-    { t: ev.dossier - 0.07, p: ar(-26, hRampe(-26), 0), ry: PI / 2, act: R, saut: true, objet: "lampe", mv: "affole", emo: "effraye" },
+    { t: mot(4, 8) - 0.05, p: ar(-26, hRampe(-26), 0), ry: PI / 2, act: R, saut: true, objet: "lampe", mv: "affole", emo: "effraye" },
     { t: ev.dossier + 0.6, p: ar(-14.5, hRampe(-14.5), 0), ry: PI / 2, mv: "affole", objet: "lampe" },
     { t: ev.note - 0.1, p: ar(TIROIR.x, 0, -2.3), ry: 0, act: (T, g, tl) => tiroir(T, g, sm(tl / 0.25)), saut: true, emo: "resolu", objet: "" },
     { t: ev.note + 0.25, p: ar(TIROIR.x, 0, -2.3), ry: 0, act: (T, g, tl) => tiroir(T, g, 1 - 0.4 * sm(tl / 0.5)), objet: "dossier", emo: "resolu" },

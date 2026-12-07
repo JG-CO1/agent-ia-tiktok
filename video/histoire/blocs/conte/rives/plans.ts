@@ -85,7 +85,7 @@ const SEUIL: V3 = [0, 1.9, PORTE_Z];
 const PH = (c: C) => {
   const e = photoPos(c.T, evD(c), D(c as never));
   // cap stable : l'orientation du narrateur une fois la photo levée (évite une caméra dans le toit pendant sa marche)
-  const st = D(c as never).acteur("garG", evD(c).photo + 1);
+  const st = D(c as never).acteur("garG", evD(c).photo + 3);
   return { ...e, ry: st ? st.ry : e.ry };
 };
 
@@ -216,7 +216,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p4", t("porte de la maison", "—", "du côté ocre au côté turquoise le long de la porte", "travelling latéral rapproché le long du seuil"), 4, 18, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser([mel(-2.0, 2.0, k), 1.9, -9.1], [mel(-0.9, 0.9, k), 1.9, -11.2], 34, 0.5, 0.42), 0.46, { brume: [160, 600] });
+    return etat(c, viser([mel(-3.4, 3.4, k), mel(2.6, 2.2, k), -7.2], [mel(-1.2, 1.2, k), 1.9, -11.2], 40, 0.5, 0.42), 0.46, { brume: [160, 600] });
   }),
   P("s05p5", t("la pièce de maman : table, bocaux, poêle, fenêtre", "maman qui range, la nuit tombe à la fenêtre", "« Chaque nuit » : elle range ses affaires, le ciel de la fenêtre vire au bleu", "plan large dans la pièce, dérive lente"), 4, 21, (c) => {
     const k = lisse(c.p);
@@ -245,7 +245,7 @@ export const PLANS: PlanGen[] = [
   P("s06p4", t(NUIT, "maman, boîte aux lettres turquoise", "« pour les familles séparées » : dernière lettre dans la boîte turquoise, lanterne sur l'eau", "plan rapproché au ras de l'eau depuis le sud"), 5, 17, (c) => {
     const k = lisse(c.p);
     const b = posA(c, "barque");
-    return etat(c, viser([b[0] - mel(3.0, 2.2, k), EAU_Y + 1.3, b[2] - mel(7.4, 6.4, k)], [b[0] + 0.9, EAU_Y + 1.6, b[2] + 0.2], mel(36, 30, k), 0.5, 0.42), 0.5);
+    return etat(c, viser([b[0] - mel(2.6, 2.0, k), EAU_Y + mel(2.4, 1.5, k), b[2] - mel(4.6, 4.2, k)], [b[0] + 0.7, EAU_Y + 1.6, b[2] + 0.2], mel(42, 34, k), 0.5, 0.42), 0.5);
   }),
 
   // ============ SCÈNE 7 — le grenier, la photo, le dos manuscrit
@@ -328,7 +328,13 @@ export const PLANS: PlanGen[] = [
   P("s08p8", t(NUIT, "les mains du narrateur", "« le milieu. » : ses deux mains ouvertes devant lui, tremblantes", "plan rapproché sur ses mains et son visage, très légère poussée"), 7, 34, (c) => {
     const k = lisse(c.p);
     const h = fA(c, "gar", [0, 1.75, 0.7]);
-    return etat(c, viser(devant(c, "gar", mel(3.4, 2.8, k), 2.3, 0.2), h, mel(34, 30, k), 0.5, 0.4), 0.52);
+    // dès qu'il s'élance vers le pont, la caméra s'élève et le suit depuis le large (évite la façade de la maison)
+    const j = lisse(Math.min(1, Math.max(0, (c.t - 0.45) / 0.35)));
+    const g = posA(c, "gar");
+    const cp = devant(c, "gar", mel(3.6, 3.0, k), 2.3, -1.6);
+    const ch: V3 = [g[0] - 4.2, g[1] + 6.0, g[2] - 3.0];
+    const th: V3 = [g[0], g[1] + 1.2, g[2] + 1.0];
+    return etat(c, viser(mel3(cp, ch, j), mel3(h, th, j), mel(mel(34, 30, k), 44, j), 0.5, mel(0.4, 0.42, j)), 0.52);
   }),
 
   // ============ SCÈNE 9 — il choisit de ne pas choisir : la main de maman, la traversée, l'or

@@ -213,17 +213,17 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
           ))}
           {/* mur de dessins (liège) */}
           {[[-5.6, 2.5, 0], [-3.2, 2.7, 1], [-0.6, 2.4, 2], [1.6, 2.8, 3], [-5.2, 4.2, 4], [-2.4, 4.4, 5], [0.2, 4.0, 0], [2.0, 4.5, 1], [-4.2, 5.8, 2], [-1.2, 5.7, 3], [1.4, 5.9, 4]].map(([z, y, k], i) => (
-            <group key={i} position={cb(CB.X1 - 0.2, y as number, z as number)} rotation={[0, -PI / 2, Math.sin(i * 2.1) * 0.1]}>
+            <group key={i} position={cb(CB.X1 - 0.34, y as number, z as number)} rotation={[0, -PI / 2, Math.sin(i * 2.1) * 0.1]}>
               <Dessin kind={k as number} w={1.5} t={tSol} />
             </group>
           ))}
           {T >= ev.chaque + 0.35 && (
-            <group position={cb(CB.X1 - 0.22, 3.4, -2.5)} rotation={[0, -PI / 2, 0.06]}>
+            <group position={cb(CB.X1 - 0.36, 3.4, -2.5)} rotation={[0, -PI / 2, 0.06]}>
               <Dessin kind={3} w={1.5} t={tSol} />
             </group>
           )}
           {/* le dessin glisse sous la porte */}
-          {T >= ev.trouve - 0.2 && T < ev.dessin + 0.62 && (
+          {T >= ev.trouve - 0.2 && T < ev.chaque - 0.04 && (
             <group position={cb(0.2 + glissade * 0.4, 0.08, 8.7 - glissade * 2.6)} rotation={[-PI / 2, 0, 0.35 - glissade * 0.2]}>
               <Dessin kind={3} w={1.5} t={tSol} />
             </group>
