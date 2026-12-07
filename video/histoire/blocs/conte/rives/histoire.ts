@@ -28,9 +28,9 @@ export const E_GAR = 0.82;
 export const E_ENF = 0.82;
 export const E_FILLE = 0.62;
 export const T_GAR: Tenue = { genre: "figurant", peau: "#F0C4A0", haut: "#E4E2DC", bas: "#8C8E98", chaussures: "#5A5A62", cheveux: "#4A3426" };
-export const T_MERE: Tenue = { genre: "figurant", peau: "#EBC09C", haut: "#868994", bas: "#4F525C", chaussures: "#2E2E34", cheveux: "#4A2E20", manteau: "#868994" };
+export const T_MERE: Tenue = { genre: "figurant", peau: "#EBC09C", haut: "#B4AECB", bas: "#4F525C", chaussures: "#2E2E34", cheveux: "#4A2E20", manteau: "#B4AECB" };
 export const T_LEO = (turq: boolean): Tenue => ({ genre: "figurant", peau: "#C99A70", haut: turq ? TURQ : OCRE, bas: "#3C4A66", chaussures: "#3A2A24", cheveux: "#241810" });
-export const T_FILLE: Tenue = { genre: "figurant", peau: "#F0C4A0", haut: "#9C9EA8", bas: "#9C9EA8", chaussures: "#4A4A52", cheveux: "#4A2E20", robe: "#9C9EA8", longs: "#4A2E20" };
+export const T_FILLE: Tenue = { genre: "figurant", peau: "#F0C4A0", haut: "#F3EBD8", bas: "#F3EBD8", chaussures: "#4A4A52", cheveux: "#4A2E20", robe: "#F3EBD8", longs: "#4A2E20" };
 export const T_PERE: Tenue = { genre: "figurant", peau: "#E8B88F", haut: OCRE, bas: "#3A3A46", chaussures: "#2A2A30", cheveux: "#3B2A1E" };
 export const T_MEREF: Tenue = { genre: "figurant", peau: "#E8B88F", haut: TURQ, bas: "#3A3A46", chaussures: "#2A2A30", cheveux: "#5A3A24", longs: "#5A3A24" };
 export const T_ENFANT = (i: number, turq: boolean): Tenue => ({
@@ -114,13 +114,17 @@ for (let k = 0; k < 4; k++) FOULE_G.push([-13.2 + alea(k * 3.1), 6.8 + k * 1.7])
 
 /** Trajet de la barque (instant, x, z, cap) : amarrée au ponton, dépôt à gauche, traversée rapide, dépôt à droite, elle repart vers la vanne. */
 export function routeBarque(ev: Record<string, number>): Array<[number, number, number, number]> {
+  // la barque contourne l'îlot par le sud (z ≈ -19,8) : quitte le ponton gauche à « barque », longe la rive, traverse, et accoste à droite à « familles »
+  const t0 = ev.barque + 0.1;
   return [
     [ev.s6 + 0.9, -BATEAU_X, -14.0, PI],
-    [ev.barque + 0.75, -BATEAU_X, -14.0, PI],
-    [ev.barque + 1.0, -BATEAU_X, -13.4, PI],
-    [ev.glisse + 0.4, -BATEAU_X, -13.4, PI],
-    [ev.familles + 0.3, BATEAU_X, -17.0, PI],
-    [ev.separees + 0.5, BATEAU_X, -17.0, PI],
+    [t0, -BATEAU_X, -14.0, PI],
+    [t0 + 0.9, -5.1, -19.6, 2.95],
+    [t0 + 1.15, -3.9, -19.9, PI / 2],
+    [t0 + 2.45, 3.9, -19.9, PI / 2],
+    [t0 + 2.7, 5.2, -19.5, 0.4],
+    [ev.familles + 0.3, BATEAU_X, -17.0, 0.1],
+    [ev.separees + 0.5, BATEAU_X, -17.0, 0.1],
     [ev.s7 - 0.05, BATEAU_X, -20.5, PI],
   ];
 }
@@ -281,14 +285,19 @@ export function habitants(mot: Mot): Habitant[] {
     ];
     ajoute({ id: "mereS", tenue: T_MERE, etapes: e, graine: 4 }, ev.sort + 0.7);
   }
-  // ---- Le narrateur au grenier (diorama)
+  // ---- Le narrateur au grenier (diorama) : il ouvre la caisse, prend la photo, s'écarte vers l'ouest et se tourne vers la lumière de la lucarne (face à la caméra)
   {
     const p = (x: number, z: number): V3 => [GRENIER[0] + x, 0, GRENIER[2] + z];
     const e: Etape[] = [
       W(ev.s7 - 3, p(1.3, 4.6), "debout", { ry: PI }),
-      ...suite(ev.s7 - 0.1, [p(1.3, 4.6), p(0.9, 2.1)], 2.6, "marche", "debout", { ry: PI }).e,
-      W(ev.photo + 4, p(0.9, 2.1), "debout", { ry: PI }),
+      ...suite(ev.s7 - 0.1, [p(1.3, 4.6), p(0.9, 2.0)], 2.6, "marche", "debout", { ry: PI }).e,
+      W(ev.photo - 0.2, p(0.9, 2.0), "debout", { ry: PI }),
     ];
+    const t1 = e[e.length - 1].t;
+    const a = suite(Math.max(ev.photo - 0.05, t1 + 0.03), [p(0.9, 2.0), p(-3.5, 1.6)], 4.0, "marche", "debout", { ry: -PI / 2 });
+    e.push(...a.e);
+    e.push(W(a.t + 0.4, p(-3.5, 1.6), "debout", { ry: PI / 2 }));
+    e.push(W(ev.photo + 8, p(-3.5, 1.6), "debout", { ry: PI / 2 }));
     ajoute({ id: "garG", tenue: T_GAR, etapes: e, graine: 1, echelle: E_GAR });
   }
   // ---- La barque (pas un personnage : un objet qui suit le même trajet que maman)

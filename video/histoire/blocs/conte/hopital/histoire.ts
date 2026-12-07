@@ -181,7 +181,7 @@ export function evenements(mot: (s: number, k: number) => number): Ev {
     // S4 : maman
     maman: mot(3, 0), depuis: mot(3, 4), mois: mot(3, 6), trouve: mot(3, 8), dessin: mot(3, 11), chaque: mot(3, 15), infirmieres: mot(3, 18), baissent: mot(3, 19), occupee: mot(3, 27),
     // S5 : l'archive
-    nuit: mot(4, 1), vole: mot(4, 3), cle: mot(4, 5), archive: mot(4, 7), dossier: mot(4, 9), note: mot(4, 12), donneuse: mot(4, 19), mere: mot(4, 22), surBr: mot(4, 23), ecrire: mot(4, 26), personne5: mot(4, 27),
+    nuit: mot(4, 1), vole: mot(4, 3), cle: mot(4, 5), archive: mot(4, 7), dossier: mot(4, 9), note: mot(4, 12), lit: mot(4, 17), donneuse: mot(4, 19), mere: mot(4, 22), surBr: mot(4, 23), ecrire: mot(4, 26), personne5: mot(4, 27),
     // S6 : la phrase
     verso: mot(5, 0), phrase: mot(5, 3), doit: mot(5, 11), porte: mot(5, 18), mamanMot: mot(5, 24), moitie: mot(5, 28), foie: mot(5, 31), demande: mot(5, 35), cache: mot(5, 39),
     // S7 : l'aile B
@@ -251,7 +251,9 @@ export function construire(mot: (s: number, k: number) => number): { habitants: 
     { t: ev.note - 0.1, p: ar(TIROIR.x, 0, -2.3), ry: 0, act: (T, g, tl) => tiroir(T, g, sm(tl / 0.25)), saut: true, emo: "resolu", objet: "" },
     { t: ev.note + 0.25, p: ar(TIROIR.x, 0, -2.3), ry: 0, act: (T, g, tl) => tiroir(T, g, 1 - 0.4 * sm(tl / 0.5)), objet: "dossier", emo: "resolu" },
     { t: ev.note + 0.75, p: ar(TIROIR.x, 0, -2.3), ry: 0, act: (T, g) => litNote(T, g, 1), objet: "feuille", emo: "inquiet" },
-    { t: ev.verso + 0.1, p: ar(TIROIR.x, 0, -2.3), ry: 0, act: (T, g, tl) => litNote(T, g, 1 + sm(tl / 2.5) * 0), objet: "feuille2", emo: "larmes" },
+    // il recule d'un pas de la rangée pour lire : la caméra peut se placer entre lui et les classeurs, face à la feuille
+    { t: ev.lit - 0.08, p: ar(TIROIR.x, 0, -3.6), ry: 0, act: (T, g) => litNote(T, g, 1), saut: true, objet: "feuille", emo: "inquiet" },
+    { t: ev.verso + 0.1, p: ar(TIROIR.x, 0, -3.6), ry: 0, act: (T, g, tl) => litNote(T, g, 1 + sm(tl / 2.5) * 0), objet: "feuille2", emo: "larmes" },
     // l'aile B
     { t: ev.s6, p: ai(60, 0, 0), ry: PI / 2, act: R, saut: true, mv: "affole", objet: "", emo: "effraye" },
     { t: ev.mamanDort - 0.1, p: ai(68, 0, 0), ry: PI / 2, mv: "affole" },
@@ -286,7 +288,7 @@ export function construire(mot: (s: number, k: number) => number): { habitants: 
       const a = assis(T, g, HB, 0.1 * Math.sin(T * 0.5 + g));
       const m = montreBracelet(T, g, 1, 0);
       // assis avec le poignet levé : on garde les jambes et le bassin de la pose assise
-      const lev: Pose = { ...a, brasG: m.brasG, torse: 0.02, tete: [0.0 + 0.1 * Math.sin(T * 0.6 + g), 0.12] };
+      const lev: Pose = { ...a, brasG: { ...m.brasG, x: -1.0, z: 0.35, pli: -1.9 }, torse: 0.02, tete: [0.0 + 0.1 * Math.sin(T * 0.6 + g), 0.12] };
       void mont;
       return T < ev.regardent + retard - 0.05 ? melPose(a, lev, k) : melPose(lev, base, sm((T - ev.regardent - retard) / 0.4));
     };

@@ -382,22 +382,26 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
     const bx = barque.p;
     const boitesG = zones.r.boites.filter((b) => !b.turquoise);
     const boitesD = zones.r.boites.filter((b) => b.turquoise);
+    // les lettres partent de la barque là où elle se trouve à cet instant
+    const bAt = (t: number): V3 => {
+      const a = data.acteur("barque", t);
+      return a ? [a.p[0], EAU_Y + 1.8, a.p[2]] : [bx[0], EAU_Y + 1.8, bx[2]];
+    };
     ARCS_G.forEach((i) => {
-      const t0 = ev.barque + 0.85 + i * 0.13;
-      const r = trajEnveloppe(T, t0, [-BATEAU_X + 0.1, EAU_Y + 1.9, -13.4], [boitesG[1].p[0] + 0.2, boitesG[1].p[1] + 0.15, boitesG[1].p[2]], 1.1, 0.55);
+      const t0 = ev.barque + 0.3 + i * 0.16;
+      const r = trajEnveloppe(T, t0, bAt(t0), [boitesG[1 + (i % 2)].p[0] + 0.2, boitesG[1 + (i % 2)].p[1] + 0.15, boitesG[1 + (i % 2)].p[2]], 1.1, 0.7);
       if (r) lettres.push({ p: r.p, ry: PI / 2, rot: T * 9 + i, turq: false, u: r.u });
     });
     for (let i = 0; i < 12; i++) {
       const t0 = ev.glisse + 0.5 + i * 0.16;
       const droite = i % 2 === 1;
       const cible = (droite ? boitesD : boitesG)[(i >> 1) % 4];
-      const de: V3 = [mel(-BATEAU_X, BATEAU_X, Math.min(1, (t0 - (ev.glisse + 0.4)) / 2.0)), EAU_Y + 1.8, mel(-13.4, -17.0, Math.min(1, (t0 - (ev.glisse + 0.4)) / 2.0))];
-      const r = trajEnveloppe(T, t0, de, [cible.p[0] + (droite ? -0.1 : 0.1), cible.p[1] + 0.15, cible.p[2]], 2.2 + (i % 3) * 0.5, 1.0);
+      const r = trajEnveloppe(T, t0, bAt(t0), [cible.p[0] + (droite ? -0.1 : 0.1), cible.p[1] + 0.15, cible.p[2]], 2.2 + (i % 3) * 0.5, 1.0);
       if (r) lettres.push({ p: r.p, ry: droite ? -PI / 2 : PI / 2, rot: T * 7 + i * 1.7, turq: droite, u: r.u });
     }
     ARCS_G.forEach((i) => {
       const t0 = ev.familles + 0.4 + i * 0.13;
-      const r = trajEnveloppe(T, t0, [BATEAU_X - 0.1, EAU_Y + 1.9, -17.0], [boitesD[2].p[0] - 0.2, boitesD[2].p[1] + 0.15, boitesD[2].p[2]], 1.1, 0.55);
+      const r = trajEnveloppe(T, t0, bAt(t0), [boitesD[2].p[0] - 0.2, boitesD[2].p[1] + 0.15, boitesD[2].p[2]], 1.1, 0.55);
       if (r) lettres.push({ p: r.p, ry: -PI / 2, rot: T * 9 + i, turq: true, u: r.u });
     });
     void bx;
@@ -445,7 +449,7 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
         const lum = 0.55 + 0.45 * Math.max(nuit, 0.35);
         return (
           <group key={i}>
-            <Lueur p={[l.p[0], l.p[1] + 0.2, l.p[2]]} s={10} c={warm} o={0.75 * f * lum} />
+            <Lueur p={[l.p[0], l.p[1] + 0.2, l.p[2]]} s={7} c={warm} o={0.5 * f * lum} />
             <Lueur p={[l.p[0], l.p[1] + 0.2, l.p[2]]} s={3.6} c="#FFF2C8" o={0.9 * lum} />
             <Faisceau p={[l.p[0], l.p[1], l.p[2]]} dir={[0, -1, 0]} long={5.2} rayon={3.1} c={warm} o={0.05 * f} />
             <Tache p={[l.p[0], 0.16, l.p[2]]} s={[17, 17]} c={warm} o={0.3 * f * lum} />
@@ -458,8 +462,8 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
       {rives && [-8.8, -4.4, 4.4, 8.8].map((x, i) => [-2.55, 2.55].map((z) => <Lueur key={`${i}${z}`} p={[x, 2.9, z]} s={4.2} c="#FFD890" o={0.7} />))}
       {rives && (
         <>
-          <Lueur p={[0, 4.5, PORTE_Z + 1.0]} s={8} c="#FFD890" o={0.6} />
-          <Lueur p={[0, 6.1, PORTE_Z + 0.6]} s={4} c="#FFE2A0" o={0.7} />
+          <Lueur p={[0, 4.5, PORTE_Z + 1.0]} s={5} c="#FFD890" o={0.3} />
+          <Lueur p={[0, 6.1, PORTE_Z + 0.6]} s={2.6} c="#FFE2A0" o={0.5} />
           <Tache p={[0, PONT_Y + 0.05, -8.2]} s={[10, 16]} c="#FFD890" o={0.22} />
           <Tache p={[0, PONT_Y + 0.05, 0]} s={[22, 12]} c={nuit > 0.5 ? "#FFD890" : "#FFC080"} o={0.2} />
         </>
@@ -499,7 +503,7 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
         </group>
       ))}
       {/* éclat dans la boîte quand la lettre tombe */}
-      {rives && barque && T >= ev.barque + 1.35 && T < ev.barque + 1.9 && <Lueur p={[-7.4, EAU_Y + 0.45, -13.2]} s={2.2} c="#FFD08A" o={0.8 * (1 - (T - ev.barque - 1.35) / 0.55)} />}
+      {rives && barque && T >= ev.barque + 1.0 && T < ev.barque + 1.5 && <Lueur p={[-7.4, EAU_Y + 0.45, -16.0]} s={2.2} c="#FFD08A" o={0.8 * (1 - (T - ev.barque - 1.0) / 0.5)} />}
 
       {/* ---------- pièce de maman */}
       {lieu === "salle" && (

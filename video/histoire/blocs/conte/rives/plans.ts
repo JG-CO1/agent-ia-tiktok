@@ -107,17 +107,17 @@ export const PLANS: PlanGen[] = [
     const f = visage(c, "gar", 0);
     return etat(c, viser(mel3([-9.5, 9.5, 11], [-7.6, 2.9, 5.0], k), [f[0], mel(5.5, f[1], k), f[2]], mel(52, 34, k), 0.5, 0.4), 0.46);
   }),
-  P("s01p6", t(CAN, "maman, le garçon", "maman accourt sur le pont, le rejoint", "plan moyen en travelling latéral devant eux"), 0, 28, (c) => {
+  P("s01p6", t(CAN, "maman, le garçon", "maman accourt sur le pont, le rejoint", "plan moyen dans l'axe du pont, travelling vers eux"), 0, 28, (c) => {
     const k = lisse(c.p);
     const g = posA(c, "gar");
-    return etat(c, viser([mel(-1.2, -2.2, k), 2.3, 7.2], [g[0] + 0.7, 1.9, g[2] - 0.2], mel(48, 40, k), 0.5, 0.42), 0.42);
+    return etat(c, viser([mel(3.4, -0.4, k), 1.8, mel(1.5, 1.2, k)], [g[0] + mel(1.1, 0.9, k), 1.9, g[2] - 0.1], mel(42, 36, k), 0.5, 0.42), 0.42);
   }),
-  P("s01p7", t(CAN, "maman, le garçon", "maman serre son bras et le supplie : gros plan des visages et de la main sur la manche", "plan rapproché, légère poussée"), 0, 31, (c) => {
+  P("s01p7", t(CAN, "maman, le garçon", "maman serre son bras et le supplie : plan rapproché des visages", "plan rapproché par-dessus la rambarde, légère poussée"), 0, 31, (c) => {
     const k = lisse(c.p);
     const a = fA(c, "mere", [0, 2.3, 0.5]);
     const b = visage(c, "gar", -0.1);
     const m: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.1, (a[2] + b[2]) / 2];
-    return etat(c, viser([m[0] + mel(2.7, 2.1, k), m[1] + 0.5, m[2] + mel(2.9, 2.3, k)], m, mel(34, 28, k), 0.5, 0.4), 0.48);
+    return etat(c, viser([m[0] + mel(-2.9, -2.5, k), m[1] + mel(1.7, 1.5, k), m[2] + mel(3.9, 3.5, k)], m, mel(34, 28, k), 0.5, 0.4), 0.48);
   }),
 
   // ============ SCÈNE 2 — le jour du choix : la main sur le mur, le tampon, la file, la barrière
@@ -125,24 +125,24 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(mel3([-11.4, 5.8, 20], [-12.6, 5.2, 19], k), mel3([-19.5, 2.2, 8.6], [-20.5, 2.2, 8.4], k), mel(56, 50, k), 0.5, 0.44), 0.4);
   }),
-  P("s02p2", t(MUR, "un enfant ocre", "il pose la main sur le mur de sa couleur", "plan moyen bas de profil, poussée vers la main"), 1, 4, (c) => {
+  P("s02p2", t(MUR, "un enfant ocre", "il pose la main sur le mur de sa couleur", "plan moyen de profil, du côté de sa main, poussée"), 1, 4, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-18.8, 1.5, 12.4], [-20.4, 1.7, 10.6], k), mel3([-22.4, 1.8, 8.6], [-23.2, 1.7, 8.1], k), mel(46, 36, k), 0.5, 0.4), 0.42);
+    return etat(c, viser([mel(-20.2, -21.2, k), 1.9, mel(3.2, 4.4, k)], [-22.9, 1.8, 8.0], mel(44, 34, k), 0.5, 0.4), 0.42);
   }),
-  P("s02p3", t(MUR, "la main de l'enfant sur le disque ocre", "la ville tamponne sa paume : éclat orange, onde de choc sur le mur", "très gros plan sur la main et le mur, secousse à l'impact"), 1, 14, (c) => {
+  P("s02p3", t(MUR, "la main de l'enfant sur le disque ocre", "la ville tamponne sa paume : éclat orange, onde de choc sur le mur", "gros plan de profil sur la main et le mur, secousse à l'impact"), 1, 14, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-21.1, 1.9, 10.4], [-21.7, 1.75, 9.7], k), [-23.2, 1.6, 8.0], mel(30, 24, k), 0.5, 0.42), 0.5);
+    return etat(c, viser([mel(-20.4, -21.2, k), 1.8, mel(5.6, 5.0, k)], [-23.0, 1.7, 8.0], mel(32, 26, k), 0.5, 0.42), 0.5);
   }),
-  P("s02p4", t(MUR, "l'enfant et sa paume tamponnée (rond ocre)", "il montre sa paume, le tampon ne part pas : il la frotte", "gros plan sur la paume et le visage, de face"), 1, 19, (c) => {
+  P("s02p4", t(MUR, "l'enfant et sa paume tamponnée (rond ocre)", "il montre sa paume, le tampon ne part pas : il la frotte", "gros plan sur la paume et le visage, de trois quarts"), 1, 19, (c) => {
     const k = lisse(c.p);
     const paume = fA(c, "e1", [-0.55, 2.0, 0.4]);
     const f = visage(c, "e1", 0);
-    const m: V3 = [mel(paume[0], f[0], 0.35), mel(paume[1], f[1], 0.3), mel(paume[2], f[2], 0.35)];
-    return etat(c, viser(devant(c, "e1", mel(3.1, 2.3, k), 2.3, -0.1), m, mel(26, 21, k), 0.5, 0.4), 0.5);
+    const m: V3 = [mel(paume[0], f[0], 0.4), mel(paume[1], f[1], 0.3), mel(paume[2], f[2], 0.4)];
+    return etat(c, viser([mel(-19.9, -20.6, k), 2.0, mel(11.6, 10.6, k)], m, mel(28, 22, k), 0.5, 0.4), 0.5);
   }),
-  P("s02p5", t("grand pont de bois, barrière du pont", "un garçon qui court vers la barrière", "« Après, on ne traverse plus » : il arrive, la barrière rayée s'abaisse devant lui", "plan large depuis l'ouest le long du tablier, puis plus bas"), 1, 24, (c) => {
+  P("s02p5", t("grand pont de bois, barrière du pont", "le narrateur, au bout du pont", "« Après, on ne traverse plus » : la barrière rayée s'abaisse en travers du tablier", "plan large dans l'axe du pont, poussée lente vers la barrière"), 1, 24, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-13.5, 3.6, 3.6], [-8.2, 1.9, 2.3], k), mel3([-2.6, 1.6, 0.0], [-1.8, 1.6, 0.0], k), mel(48, 36, k), 0.5, 0.42), 0.42);
+    return etat(c, viser([mel(-9.0, -7.0, k), mel(2.3, 2.0, k), mel(-0.8, -0.4, k)], mel3([-1.4, 1.9, 0.0], [0.5, 1.8, 0.0], k), mel(46, 38, k), 0.5, 0.42), 0.42);
   }),
 
   // ============ SCÈNE 3 — Léo choisit turquoise, la paume bleue à travers l'eau
@@ -165,11 +165,12 @@ export const PLANS: PlanGen[] = [
     const l = A(c, "leo");
     const lp = l ? l.p : ([10.4, 0, 5.5] as V3);
     const paume: V3 = l ? fA(c, "leo", [-0.55, 2.0, 0.4]) : [10.4, 2, 5.5];
-    return etat(c, viser([-9.6, 2.1, 7.2 + (lp[2] - 5.5) * 0.2], mel3([lp[0], lp[1] + 2.0, lp[2]], paume, k), mel(24, 15, k), 0.5, 0.4), 0.46);
+    return etat(c, viser([-9.6, 2.1, 7.2 + (lp[2] - 5.5) * 0.2], mel3([lp[0], lp[1] + 2.0, lp[2]], paume, k), mel(20, 11, k), 0.5, 0.4), 0.46);
   }),
-  P("s03p5", t(NUIT.replace("de nuit bleue", "au crépuscule"), "le narrateur à gauche, Léo à droite, le canal entre eux", "« On ne se parle plus » : deux amis sur deux quais face à face", "travelling latéral au ras de l'eau"), 2, 18, (c) => {
+  P("s03p5", t(NUIT.replace("de nuit bleue", "au crépuscule"), "le narrateur à gauche, Léo à droite, le canal entre eux", "« On ne se parle plus » : deux amis sur deux quais face à face", "par-dessus l'épaule du narrateur, vers Léo au loin"), 2, 18, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([-3.0, -0.4, 22], [-2.0, 0.4, 3.0], k), [mel(0, 0, k), 2.2, mel(5.5, 5.5, k)], mel(46, 52, k), 0.5, 0.42), 0.44);
+    const g = posA(c, "gar");
+    return etat(c, viser([g[0] + mel(-2.6, -2.0, k), 2.4, g[2] + mel(-2.3, -1.9, k)], [mel(-3.0, 8.0, k), 2.0, 5.6], mel(40, 30, k), 0.5, 0.4), 0.44);
   }),
 
   // ============ SCÈNE 4 — sur le pont, les deux rives crient « Choisis ! », maman secoue la tête
@@ -178,9 +179,12 @@ export const PLANS: PlanGen[] = [
     const g = posA(c, "gar");
     return etat(c, viser(mel3([-6.5, 13, 15], [-4.4, 4.2, 8.4], k), [mel(g[0], 0, 0.4), mel(1.0, 1.9, k), mel(g[2], 0.2, 0.4)], mel(56, 44, k), 0.5, 0.42), 0.42);
   }),
-  P("s04p2", t(CAN, "le narrateur au centre, foules ocre et turquoise sur les quais", "« Les deux rives crient : Choisis ! » : bouches ouvertes, bras écartés", "orbite de 360° autour de lui, de plus en plus serrée"), 3, 5, (c) => {
+  P("s04p2", t(CAN, "le narrateur au centre, foules ocre et turquoise sur les quais", "« Les deux rives crient : Choisis ! » : bouches ouvertes, bras écartés", "orbite serrée autour de lui, entre les deux rives"), 3, 5, (c) => {
     const g = posA(c, "gar");
-    return etat(c, orb([g[0], 1.9, g[2]], [mel(5.6, 3.4, lisse(c.p)), 0], [PI * 0.1, PI * 2.0], [2.2, 2.0], c.p, mel(60, 46, lisse(c.p)), 0.44), 0.5);
+    const k = lisse(c.p);
+    const a = mel(-PI * 0.5, PI * 0.5, k);
+    const r = mel(2.3, 2.0, k);
+    return etat(c, viser([g[0] + Math.sin(a) * r, mel(2.0, 2.2, k), g[2] + Math.cos(a) * r], [g[0], 1.95, g[2]], mel(54, 46, k), 0.5, 0.44), 0.5);
   }),
   P("s04p3", t(CAN, "maman, sur le seuil de l'écluse, minuscule au bout de la passerelle", "maman immobile devant la porte bicolore", "poussée le long de la passerelle, par-dessus l'épaule du narrateur"), 3, 14, (c) => {
     const k = lisse(c.p);
@@ -212,95 +216,91 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(mel3(salle(3.8, 3.4, 4.9), salle(2.6, 3.0, 4.6), k), mel3(salle(-2.2, 2.0, 1.2), salle(-2.6, 2.2, 1.4), k), mel(58, 52, k), 0.5, 0.44), 0.44);
   }),
-  P("s05p6", t(NUIT, "maman, sac de toile sur l'épaule", "« elle sort avec un sac » : la porte s'ouvre, elle sort dans la nuit", "plan bas devant la porte, léger recul"), 4, 24, (c) => {
+  P("s05p6", t(NUIT, "maman, sac de toile sur l'épaule", "« elle sort avec un sac » : la porte s'ouvre, elle sort dans la nuit", "plan large depuis l'eau à l'ouest de la passerelle, léger recul"), 4, 24, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([1.6, 1.3, -6.6], [2.4, 1.6, -5.2], k), [mel(0, -0.8, k), 2.2, mel(-11.2, -10.6, k)], mel(46, 42, k), 0.5, 0.42), 0.46);
+    return etat(c, viser([mel(-4.4, -5.4, k), 3.0, mel(-6.0, -5.0, k)], [mel(0, -1.6, k), 2.0, mel(-11.0, -10.6, k)], mel(40, 44, k), 0.5, 0.42), 0.46);
   }),
 
   // ============ SCÈNE 6 — la nuit, la barque, les lettres dans les boîtes des deux rives
-  P("s06p1", t(NUIT, "maman, le narrateur qui la suit", "« Cette nuit, je la suis » : maman marche vers la barque, le garçon la suit à distance", "travelling derrière maman, au ras du sol"), 5, 0, (c) => {
+  P("s06p1", t(NUIT, "maman, le narrateur qui la suit", "« Cette nuit, je la suis » : maman marche vers la barque, le garçon la suit à distance", "plan large depuis la rive ouest, vers le ponton"), 5, 0, (c) => {
     const k = lisse(c.p);
-    const m = posA(c, "mere");
-    return etat(c, viser(mel3([-0.3, 2.2, -8.2], [-2.6, 2.0, -9.8], k), [m[0], m[1] + 2.0, m[2]], mel(48, 42, k), 0.5, 0.42), 0.46);
+    return etat(c, viser([-9.6, mel(2.6, 2.2, k), mel(-17.0, -16.0, k)], [mel(-3.4, -5.0, k), 1.9, mel(-12.5, -13.6, k)], mel(40, 36, k), 0.5, 0.42), 0.46);
   }),
-  P("s06p2", t(NUIT, "maman dans la barque à la lanterne", "« En barque, elle glisse » : la barque quitte le ponton, sillage argenté", "plan bas au ras de l'eau, depuis la rive turquoise"), 5, 5, (c) => {
+  P("s06p2", t(NUIT, "maman dans la barque à la lanterne", "« En barque, elle glisse » : la barque quitte le ponton, sillage argenté", "plan bas au ras de l'eau, depuis le nord-ouest, il suit la barque"), 5, 5, (c) => {
     const k = lisse(c.p);
     const b = posA(c, "barque");
-    return etat(c, viser([mel(5.2, 2.6, k), EAU_Y + 1.1, -9.4], [b[0], EAU_Y + 1.5, b[2]], mel(40, 34, k), 0.5, 0.42), 0.48);
+    return etat(c, viser([mel(-8.0, -7.6, k), EAU_Y + 1.3, mel(-8.0, -11.0, k)], [b[0], EAU_Y + 1.5, b[2]], mel(40, 36, k), 0.5, 0.42), 0.48);
   }),
   P("s06p3", t(NUIT, "la barque qui traverse, enveloppes en vol", "elle glisse des lettres vers les boîtes des deux rives : enveloppes qui volent des deux côtés", "grue vue de dessus qui suit la traversée"), 5, 10, (c) => {
     const k = lisse(c.p);
     const b = posA(c, "barque");
-    return etat(c, viser([mel(b[0] * 0.5, b[0] * 0.5 + 0.2, k), mel(11.5, 8.5, k), b[2] + mel(6.5, 4.0, k)], [b[0], EAU_Y + 1.4, b[2] - 0.4], mel(58, 46, k), 0.5, 0.42), 0.46);
+    return etat(c, viser([b[0] * 0.55, mel(18, 15, k), b[2] + mel(5.5, 4.0, k)], [b[0] * 0.85, EAU_Y + 1.0, b[2] - 0.5], mel(62, 52, k), 0.5, 0.4), 0.46);
   }),
-  P("s06p4", t(NUIT, "maman, boîte aux lettres turquoise", "« pour les familles séparées » : dernière lettre dans la boîte turquoise, lanterne sur l'eau", "plan rapproché de profil au ras de l'eau"), 5, 17, (c) => {
+  P("s06p4", t(NUIT, "maman, boîte aux lettres turquoise", "« pour les familles séparées » : dernière lettre dans la boîte turquoise, lanterne sur l'eau", "plan rapproché au ras de l'eau depuis le sud"), 5, 17, (c) => {
     const k = lisse(c.p);
     const b = posA(c, "barque");
-    return etat(c, viser([b[0] - mel(4.4, 3.2, k), EAU_Y + 1.3, b[2] + 1.6], [b[0] + 0.7, EAU_Y + 1.7, b[2] - 0.1], mel(38, 30, k), 0.5, 0.42), 0.5);
+    return etat(c, viser([b[0] - mel(3.0, 2.2, k), EAU_Y + 1.3, b[2] - mel(7.4, 6.4, k)], [b[0] + 0.9, EAU_Y + 1.6, b[2] + 0.2], mel(36, 30, k), 0.5, 0.42), 0.5);
   }),
 
   // ============ SCÈNE 7 — le grenier, la photo, le dos manuscrit
-  P("s07p1", t(NUIT, "—", "« Dans son grenier » : la lucarne ronde dorée de la maison de l'écluse", "contre-plongée depuis le ponton, tilt vers la lucarne"), 6, 0, (c) => {
+  P("s07p1", t(NUIT, "—", "« Dans son grenier » : la lucarne ronde dorée de la maison de l'écluse", "contre-plongée depuis l'eau, tilt vers la lucarne"), 6, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser([mel(3.4, 2.4, k), mel(0.8, 1.6, k), -7.2], [0, mel(4.6, 6.1, k), PORTE_Z + 0.4], mel(54, 44, k), 0.5, 0.42), 0.5);
+    return etat(c, viser([mel(4.8, 3.6, k), mel(1.0, 1.4, k), mel(-3.6, -4.6, k)], [0, mel(4.0, 6.0, k), PORTE_Z + 0.4], mel(52, 44, k), 0.5, 0.42), 0.5);
   }),
   P("s07p2", t("grenier : poutres, caisse de lettres, rayon doré et poussière", "le narrateur", "il ouvre la caisse : des centaines de lettres, poussière d'or dans le rayon de la lucarne", "plan large dans le grenier, poussée lente"), 6, 3, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3(gren(5.4, 3.2, 5.2), gren(4.2, 2.8, 4.4), k), mel3(gren(-0.4, 1.9, -0.4), gren(0.2, 2.0, 0.2), k), mel(56, 48, k), 0.5, 0.44), 0.46, { brume: [60, 220] });
+    return etat(c, viser(mel3(gren(4.6, 2.3, 4.9), gren(3.2, 2.2, 4.3), k), mel3(gren(-0.2, 1.5, 0.2), gren(0.5, 1.7, 0.8), k), mel(56, 48, k), 0.5, 0.44), 0.46, { brume: [60, 220] });
   }),
-  P("s07p3", t("grenier", "le narrateur, la photo entre ses mains", "« une photo : une petite fille seule sur le pont » : la photo vue par-dessus son épaule", "plan serré par-dessus l'épaule, poussée sur la photo"), 6, 8, (c) => {
+  P("s07p3", t("grenier", "le narrateur, la photo entre ses mains", "« une photo : une petite fille seule sur le pont » : il tient la photo face à nous", "plan moyen de face, poussée sur la photo"), 6, 8, (c) => {
     const k = lisse(c.p);
     const ph = PH(c);
     const r = ph.ry;
-    const dx = Math.cos(r) * 1.25 + Math.sin(r) * -1.0;
-    const dz = -Math.sin(r) * 1.25 + Math.cos(r) * -1.0;
-    return etat(c, viser([ph.p[0] + dx * mel(1.15, 0.8, k), ph.p[1] + mel(0.75, 0.45, k), ph.p[2] + dz * mel(1.15, 0.8, k)], ph.p, mel(32, 24, k), 0.5, 0.4), 0.48, { brume: [60, 220] });
+    const d = mel(5.4, 4.4, k);
+    const lx = mel(0.3, 0.1, k);
+    return etat(c, viser([ph.p[0] + Math.cos(r) * lx + Math.sin(r) * d, ph.p[1] + 0.35, ph.p[2] - Math.sin(r) * lx + Math.cos(r) * d], [ph.p[0], ph.p[1] + 0.12, ph.p[2]], 30, 0.5, 0.3), 0.48, { brume: [60, 220] });
   }),
   P("s07p4", t("grenier", "la photo : fillette grise sur le pont, homme ocre, femme turquoise", "« entre un homme ocre et une femme turquoise » : cadrage serré sur toute la photo", "poussée lente, sur la photo entière"), 6, 13, (c) => {
     const k = lisse(c.p);
     const ph = PH(c);
     const r = ph.ry;
-    const o = mel(0.95, 0.7, k);
-    return etat(c, viser([ph.p[0] + (Math.cos(r) * 0.7 - Math.sin(r) * 0.9) * o, ph.p[1] + 0.35, ph.p[2] + (-Math.sin(r) * 0.7 - Math.cos(r) * 0.9) * o], [ph.p[0], ph.p[1] + 0.02, ph.p[2]], mel(24, 20, k), 0.5, 0.4), 0.48, { brume: [60, 220] });
+    const d = mel(4.4, 3.5, k);
+    return etat(c, viser([ph.p[0] + Math.sin(r) * d, ph.p[1] + 0.1, ph.p[2] + Math.cos(r) * d], ph.p, 28, 0.5, 0.33), 0.48, { brume: [60, 220] });
   }),
-  P("s07p5", t("grenier", "les mains de la fillette tirées de chaque côté", "« qui lui tirent chacune une main » : détail des deux mains sur la photo", "très gros plan sur le bas de la photo"), 6, 21, (c) => {
+  P("s07p5", t("grenier", "les mains de la fillette tirées de chaque côté", "« qui lui tirent chacune une main » : détail des deux mains sur la photo", "gros plan sur le bas de la photo"), 6, 21, (c) => {
     const k = lisse(c.p);
     const ph = PH(c);
     const r = ph.ry;
-    const o = 0.55;
-    return etat(c, viser([ph.p[0] + (Math.cos(r) * 0.5 - Math.sin(r) * 0.75) * o * 1.0, ph.p[1] - mel(0.0, 0.12, k), ph.p[2] + (-Math.sin(r) * 0.5 - Math.cos(r) * 0.75) * o], [ph.p[0], ph.p[1] - mel(0.05, 0.15, k), ph.p[2]], mel(20, 15, k), 0.5, 0.4), 0.5, { brume: [60, 220] });
+    const d = mel(2.9, 2.4, k);
+    return etat(c, viser([ph.p[0] + Math.sin(r) * d, ph.p[1] - 0.15, ph.p[2] + Math.cos(r) * d], [ph.p[0], ph.p[1] - mel(0.2, 0.3, k), ph.p[2]], 28, 0.5, 0.33), 0.5, { brume: [60, 220] });
   }),
-  P("s07p6", t("grenier", "la photo qu'on retourne", "« Au dos : » la photo se retourne dans ses mains, le papier au dos apparaît", "plan serré, même angle, légère poussée"), 6, 27, (c) => {
+  P("s07p6", t("grenier", "la photo qu'on retourne", "« Au dos : » la photo se retourne dans ses mains, le papier au dos apparaît", "plan serré de face, même angle, légère poussée"), 6, 27, (c) => {
     const k = lisse(c.p);
     const ph = PH(c);
     const r = ph.ry;
-    const f = ph.flip;
-    // la caméra suit le tour de la photo (elle voit le verso côté opposé après le demi-tour)
-    const s = f < 0.5 ? 1 : -1;
-    const o = mel(0.9, 0.7, k);
-    return etat(c, viser([ph.p[0] + (Math.cos(r) * 1.1 * s - Math.sin(r) * 0.9 * s) * o, ph.p[1] + 0.4, ph.p[2] + (-Math.sin(r) * 1.1 * s - Math.cos(r) * 0.9 * s) * o], ph.p, mel(28, 22, k), 0.5, 0.4), 0.48, { brume: [60, 220] });
+    const d = mel(4.2, 3.6, k);
+    return etat(c, viser([ph.p[0] + Math.sin(r) * d, ph.p[1] + 0.1, ph.p[2] + Math.cos(r) * d], ph.p, 28, 0.5, 0.33), 0.48, { brume: [60, 220] });
   }),
   P("s07p7", t("grenier", "le dos de la photo : « Elle a refusé de choisir. »", "écriture manuscrite lisible, en macro", "gros plan stable sur l'écriture"), 6, 35, (c) => {
     const k = lisse(c.p);
     const ph = PH(c);
     const r = ph.ry;
-    const o = mel(0.7, 0.55, k);
-    return etat(c, viser([ph.p[0] + (-Math.cos(r) * 0.55 + Math.sin(r) * 0.9) * o, ph.p[1] + 0.12, ph.p[2] + (Math.sin(r) * 0.55 + Math.cos(r) * 0.9) * o], [ph.p[0], ph.p[1] + 0.02, ph.p[2]], mel(22, 18, k), 0.5, 0.4), 0.48, { brume: [60, 220] });
+    const d = mel(3.4, 3.0, k);
+    return etat(c, viser([ph.p[0] + Math.sin(r) * d, ph.p[1] - 0.02, ph.p[2] + Math.cos(r) * d], [ph.p[0], ph.p[1] - 0.08, ph.p[2]], 24, 0.5, 0.325), 0.48, { brume: [60, 220] });
   }),
 
   // ============ SCÈNE 8 — le souvenir sépia : la fillette entre ses parents, la règle, « le milieu »
-  P("s08p1", t("grand pont de bois, sépia chaude", "la petite fille (robe grise) seule sur le pont : maman enfant", "« La petite fille, c'est maman. » : elle attend, seule, sur le pont du souvenir", "plan large qui pousse sur son visage"), 7, 0, (c) => {
+  P("s08p1", t("grand pont de bois, sépia chaude", "la petite fille (robe claire) seule sur le pont : maman enfant", "« La petite fille, c'est maman. » : elle attend, seule, sur le pont du souvenir", "plan large qui pousse sur son visage, vu d'en haut"), 7, 0, (c) => {
     const k = lisse(c.p);
     const pf = posA(c, "pf");
-    return etat(c, viser(mel3([1.2, 1.8, 9.4], [0.3, 1.9, 4.6], k), [pf[0], mel(1.4, 1.65, k), pf[2]], mel(46, 30, k), 0.5, 0.42), 0.55);
+    return etat(c, viser([mel(0.5, 0.2, k), mel(5.0, 3.8, k), mel(9.0, 5.8, k)], [pf[0], mel(1.2, 1.5, k), pf[2]], mel(48, 32, k), 0.5, 0.4), 0.55);
   }),
-  P("s08p2", t("grand pont de bois, sépia chaude", "la fillette, son père ocre à gauche, sa mère turquoise à droite", "« Ses parents se séparaient. » : chacun lui tient une main et tire de son côté", "plan large de face, poussée"), 7, 5, (c) => {
+  P("s08p2", t("grand pont de bois, sépia chaude", "la fillette, son père ocre à gauche, sa mère turquoise à droite", "« Ses parents se séparaient. » : chacun lui tient une main et tire de son côté", "plan large de face, vu d'en haut, poussée"), 7, 5, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([0, 1.5, 9.0], [0, 1.9, 6.5], k), [0, 1.65, 0.2], mel(46, 38, k), 0.5, 0.42), 0.55);
+    return etat(c, viser([0, mel(4.7, 4.3, k), mel(8.2, 6.8, k)], [0, mel(1.5, 1.6, k), 0.3], mel(54, 46, k), 0.5, 0.4), 0.55);
   }),
-  P("s08p3", t("grand pont de bois, sépia chaude", "les parents qui la lâchent et s'éloignent chacun vers sa rive", "« Alors la ville a inventé » : ils lâchent, s'éloignent, la fillette reste au milieu", "plan de profil depuis la rambarde nord"), 7, 9, (c) => {
+  P("s08p3", t("grand pont de bois, sépia chaude", "les parents qui la lâchent et s'éloignent chacun vers sa rive", "« Alors la ville a inventé » : ils lâchent, s'éloignent, la fillette reste au milieu", "plan large de face, vu d'en haut"), 7, 9, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser([mel(-1.4, 1.2, k), 2.3, -6.4], [0, 1.6, 0.3], mel(54, 48, k), 0.5, 0.42), 0.55);
+    return etat(c, viser([0, 5.2, mel(9.2, 8.4, k)], [0, mel(1.5, 1.3, k), 0.4], 62, 0.5, 0.4), 0.55);
   }),
   P("s08p4", t("portique du pont, sépia", "—", "« la règle numéro quatre » : le panneau se hisse sous le portique", "contre-plongée vers le panneau qui monte"), 7, 15, (c) => {
     const k = lisse(c.p);
@@ -310,42 +310,45 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(mel3([1.5, 3.8, 11.2], [0.3, 15.5, 2.6], k), mel3([0, 1.6, 0.4], [0, 0.4, 0.2], k), mel(50, 52, k), 0.5, 0.44), 0.55);
   }),
-  P("s08p6", t(NUIT, "maman immobile au milieu du pont, les deux rives qui la regardent", "« Depuis trente ans, » : retour au présent, elle est le milieu, tout le monde la regarde", "plan large depuis l'est le long du pont, poussée lente"), 7, 28, (c) => {
+  P("s08p6", t(NUIT, "maman immobile au milieu du pont, les deux rives qui la regardent", "« Depuis trente ans, » : retour au présent, elle est le milieu, tout le monde la regarde", "plan moyen vu d'en haut, entre les deux barrières, poussée lente"), 7, 28, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(mel3([9.6, 2.6, 1.8], [5.6, 2.3, 1.3], k), [mel(-3.6, 0.55, k), 1.9, mel(0.2, 0.45, k)], mel(50, 38, k), 0.5, 0.42), 0.44);
+    const m = posA(c, "mere");
+    return etat(c, viser([mel(0.5, 0.45, k), mel(4.6, 4.2, k), mel(8.2, 6.8, k)], [m[0], mel(2.3, 2.7, k), m[2]], mel(46, 34, k), 0.5, 0.42), 0.44);
   }),
   P("s08p7", t(NUIT, "le narrateur qui comprend", "« c'est elle, » : son visage change, il comprend", "gros plan sur son visage, poussée lente"), 7, 31, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(devant(c, "gar", mel(3.6, 2.5, k), 2.4, 0.5), visage(c, "gar", 0), mel(30, 24, k), 0.5, 0.4), 0.52);
+    return etat(c, viser(devant(c, "gar", mel(4.0, 3.2, k), 2.4, 0.5), visage(c, "gar", 0), mel(32, 27, k), 0.5, 0.4), 0.52);
   }),
-  P("s08p8", t(NUIT, "les mains du narrateur", "« le milieu. » : ses deux mains ouvertes devant lui, tremblantes", "gros plan sur ses mains, très légère poussée"), 7, 34, (c) => {
+  P("s08p8", t(NUIT, "les mains du narrateur", "« le milieu. » : ses deux mains ouvertes devant lui, tremblantes", "plan rapproché sur ses mains et son visage, très légère poussée"), 7, 34, (c) => {
     const k = lisse(c.p);
-    const h = fA(c, "gar", [0, 1.6, 0.8]);
-    return etat(c, viser(devant(c, "gar", mel(3.2, 2.5, k), 2.9, 0.15), h, mel(32, 26, k), 0.5, 0.4), 0.52);
+    const h = fA(c, "gar", [0, 1.75, 0.7]);
+    return etat(c, viser(devant(c, "gar", mel(3.4, 2.8, k), 2.3, 0.2), h, mel(34, 30, k), 0.5, 0.4), 0.52);
   }),
 
   // ============ SCÈNE 9 — il choisit de ne pas choisir : la main de maman, la traversée, l'or
   P("s09p1", t(NUIT, "le narrateur qui court vers le pont", "« Je retourne sur le pont. » : il court sur la passerelle de l'écluse", "plan bas face à lui, travelling arrière"), 8, 0, (c) => {
     const k = lisse(c.p);
     const g = posA(c, "gar");
-    return etat(c, viser([mel(2.3, 1.2, k), 1.5, g[2] + mel(5.2, 4.6, k)], [g[0], g[1] + 1.9, g[2]], mel(46, 44, k), 0.5, 0.42), 0.46);
+    return etat(c, viser([mel(0.6, 0.1, k), 1.8, g[2] + mel(5.0, 4.5, k)], [g[0], g[1] + 1.8, g[2]], mel(46, 44, k), 0.5, 0.42), 0.46);
   }),
-  P("s09p2", t(NUIT, "le narrateur entre les deux murs invisibles", "« Je ne pose la main sur aucun mur. » : il regarde à gauche, à droite, ses paumes nues", "orbite lente autour de lui"), 8, 5, (c) => {
+  P("s09p2", t(NUIT, "le narrateur entre les deux barrières", "« Je ne pose la main sur aucun mur. » : il regarde à gauche, à droite, ses paumes nues", "plan large vu d'en haut, entre les deux barrières rayées, léger rapprochement"), 8, 5, (c) => {
+    const k = lisse(c.p);
     const g = posA(c, "gar");
-    return etat(c, orb([g[0], 1.8, g[2]], [mel(4.4, 3.2, lisse(c.p)), 0], [-PI * 0.18, PI * 0.5], [2.3, 2.0], c.p, mel(46, 36, lisse(c.p)), 0.42), 0.46);
+    return etat(c, viser([0, mel(5.0, 4.5, k), mel(8.0, 6.6, k)], [g[0] * 0.6, mel(1.8, 1.9, k), g[2] - 0.1], mel(52, 44, k), 0.5, 0.42), 0.46);
   }),
-  P("s09p3", t(NUIT, "le narrateur et maman, mains qui se joignent", "« Je prends celle de maman. » : sa main prend la sienne", "gros plan bas sur les mains jointes, remontée vers leurs visages"), 8, 13, (c) => {
+  P("s09p3", t(NUIT, "le narrateur et maman, mains qui se joignent", "« Je prends celle de maman. » : sa main prend la sienne", "plan rapproché vu d'en haut sur les mains jointes, remontée vers leurs visages"), 8, 13, (c) => {
     const k = lisse(c.p);
     const g = A(c, "gar");
     const m = A(c, "mere");
-    const gp = g ? g.p : ([0, 0, 0] as V3);
+    const gp = g ? g.p : ([-0.75, 0.5, 0.2] as V3);
     const mp = m ? m.p : ([0.55, PONT_Y, 0.45] as V3);
-    const mid: V3 = [(gp[0] + mp[0]) / 2, mel(1.4, 2.2, k), (gp[2] + mp[2]) / 2];
-    return etat(c, viser([mid[0] - 0.4, mel(1.0, 1.9, k), mid[2] + mel(3.1, 3.6, k)], mid, mel(36, 40, k), 0.5, 0.4), 0.46);
+    const mid: V3 = [(gp[0] + mp[0]) / 2, mel(1.6, 2.2, k), (gp[2] + mp[2]) / 2];
+    return etat(c, viser([mid[0], mel(3.9, 4.0, k), mid[2] + mel(4.7, 5.3, k)], mid, mel(36, 40, k), 0.5, 0.4), 0.46);
   }),
-  P("s09p4", t(NUIT.replace("de nuit bleue", "doré"), "Léo qui court", "« Léo traverse en courant. » : Léo court sur le pont, la barrière relevée, vers eux", "plan bas qui recule le long du pont depuis l'ouest"), 8, 18, (c) => {
+  P("s09p4", t(NUIT.replace("de nuit bleue", "doré"), "Léo qui court", "« Léo traverse en courant. » : Léo court sur le pont, la barrière relevée, vers eux", "plan large vu d'en haut, panoramique avec Léo"), 8, 18, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser([mel(-8.4, -5.8, k), 1.6, 1.4], [mel(8.0, 2.4, lisse(c.p)), 1.7, 0.3], mel(44, 38, k), 0.5, 0.42), 0.42);
+    const l = posA(c, "leo");
+    return etat(c, viser([3.5, 4.8, 7.0], [mel(l[0], 1.0, 0.35), 1.4, 0.5], mel(48, 44, k), 0.5, 0.42), 0.42);
   }),
   P("s09p5", t("pont et deux rives", "tous les enfants, puis la foule des deux rives", "« Puis toute la rive. » : les deux rives se jettent sur le pont, les couleurs se mélangent", "grue qui descend, vue large depuis le sud"), 8, 22, (c) => {
     const k = lisse(c.p);

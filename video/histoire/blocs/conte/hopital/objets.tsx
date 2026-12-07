@@ -84,9 +84,9 @@ export const Bracelet: React.FC<{ texte: string; or: number; T: number; t?: Tein
       {plans}
       {or > 0.01 && (
         <>
-          <Eclat p={[0, 0.3, 0.6]} s={(2.0 + or * 1.6) * pulse * echelle} c="#FFC24A" o={0.75 * or} />
-          <Eclat p={[0, 0.3, -0.6]} s={(2.0 + or * 1.6) * pulse * echelle} c="#FFC24A" o={0.75 * or} />
-          <Eclat p={[0, 0.3, 0]} s={(0.9 + or * 0.7) * pulse * echelle} c="#FFF2C0" o={0.8 * or} />
+          <Eclat p={[0, 0.3, 0.6]} s={(1.3 + or * 0.8) * pulse * echelle} c="#FFC24A" o={0.5 * or} />
+          <Eclat p={[0, 0.3, -0.6]} s={(1.3 + or * 0.8) * pulse * echelle} c="#FFC24A" o={0.5 * or} />
+          <Eclat p={[0, 0.3, 0]} s={(0.7 + or * 0.4) * pulse * echelle} c="#FFF2C0" o={0.5 * or} />
         </>
       )}
     </group>
