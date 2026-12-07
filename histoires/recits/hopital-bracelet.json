@@ -1,0 +1,68 @@
+{
+  "mise_en_scene": "hopital",
+  "episode": "hopital-bracelet",
+  "id": "hopital-bracelet",
+  "titre": "DANS CET HÔPITAL, NOTRE BRACELET PORTE LE NOM DE QUI NOUS A SAUVÉS… LE MIEN DIT : PERSONNE",
+  "publication": {
+    "titre": "Dans cet hôpital, notre bracelet porte le nom de qui nous a sauvés… le mien dit : PERSONNE",
+    "bio": [
+      "Dans cet hôpital, le bracelet de chaque enfant porte le nom de la personne à qui il doit la vie, sauf le mien : il dit PERSONNE.",
+      "Tout l'étage m'évite, jusqu'à la nuit où j'ouvre mon dossier et où je comprends pourquoi maman ne vient plus."
+    ],
+    "question": "Et toi, à qui dois-tu la vie sans jamais l'avoir remercié ?",
+    "hashtags": [
+      "#InThisTown",
+      "#Hopital",
+      "#Storytime",
+      "#TwistFinal",
+      "#Emotion"
+    ]
+  },
+  "twist": "Maman m'a donné la moitié de son foie et a exigé qu'on écrive PERSONNE sur mon bracelet, pour que son fils ne porte jamais le poids d'une dette. Elle n'était pas absente : elle se remettait de l'opération deux couloirs plus loin, et son propre bracelet porte le nom de son fils.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cet hôpital, chaque patient porte au poignet le nom de la personne à qui il doit la vie. Docteur Morel. Papa. Mamie Jo. Sur mon bracelet, il y a écrit : PERSONNE."
+    },
+    {
+      "titre": "Les bracelets",
+      "texte": "Dans le couloir des enfants, les bracelets s'allument quand leur sauveur passe. Celui de Lila brille pour son père. Le mien reste noir."
+    },
+    {
+      "titre": "Le rejet",
+      "texte": "Alors les autres me regardent de travers. « Personne ne t'a sauvé. Tu as pris la place de quelqu'un. » À la cantine, mon plateau reste seul."
+    },
+    {
+      "titre": "Maman",
+      "texte": "Maman ne vient plus. Depuis trois mois, je trouve juste un dessin sous ma porte, chaque matin. Les infirmières baissent les yeux : « Elle est très occupée. »"
+    },
+    {
+      "titre": "L'archive",
+      "texte": "Cette nuit, je vole la clé de l'archive. Mon dossier porte une note écrite à la main : « Donneuse : la mère. Sur le bracelet, écrire PERSONNE. »"
+    },
+    {
+      "titre": "La phrase de maman",
+      "texte": "Au dos, la phrase de maman : « Il ne me doit rien. Je ne veux pas qu'il porte ça toute sa vie. » Maman m'a donné la moitié de son foie, et elle a demandé qu'on me le cache."
+    },
+    {
+      "titre": "L'aile B",
+      "texte": "Je cours jusqu'à l'aile B. Maman dort, branchée à des machines, plus maigre que dans mes souvenirs. Elle n'était pas occupée. Elle se remettait, à deux couloirs de moi."
+    },
+    {
+      "titre": "Son bracelet",
+      "texte": "Son bracelet brille d'une lumière dorée. Il y a écrit : MON FILS. Elle ouvre les yeux. « Tu ne me dois rien », murmure-t-elle."
+    },
+    {
+      "titre": "Le stylo",
+      "texte": "J'ai barré PERSONNE et j'ai écrit : MAMAN. Mon bracelet s'est allumé, aussi fort que le sien. Et toi, à qui dois-tu la vie sans jamais l'avoir remercié ?"
+    }
+  ],
+  "cloture": "Et toi, à qui dois-tu la vie sans jamais l'avoir remercié ?",
+  "format": "blocs",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13
+}
