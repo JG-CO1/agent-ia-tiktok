@@ -204,8 +204,21 @@
     ],
     "commentaire_epingle": "Quel type de fichier tu bloquerais en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 85,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/85",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "oACZNGdsD1M",
+      "url": "https://youtube.com/shorts/oACZNGdsD1M",
+      "statut": "programme",
+      "verifie_le": "2026-12-07T13:48:09.796Z",
+      "programme_pour": "2026-12-10T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-07T13:38:00.000Z",
@@ -266,6 +279,16 @@
       "date": "2026-12-07T13:43:12.041Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-07T13:47:38.243Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/85"
+    },
+    {
+      "date": "2026-12-07T13:48:09.797Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-10T19:00:00+01:00"
     }
   ]
 }

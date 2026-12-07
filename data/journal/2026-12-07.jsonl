@@ -315,3 +315,18 @@
 {"date":"2026-12-07T13:43:12.041Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-07T13:43:12.041Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-07T13:43:12.041Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-07T13:45:38.289Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : peUWqoZQCFY [uploaded]"}
+{"date":"2026-12-07T13:45:41.007Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/83"}
+{"date":"2026-12-07T13:45:42.243Z","niveau":"info","etape":"youtube","message":"peUWqoZQCFY : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-07T13:46:42.383Z","niveau":"erreur","etape":"youtube","message":"YouTube PUT https://www.googleapis.com/youtube/v3/videos -> 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"The service is currently unavailable.\",\n    \"errors\": [\n      {\n        \"message\": \"The service is currently unavailable.\",\n        \"domain\": \"global\",\n        \"reason\": \"backendError\"\n      }\n    ],\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"}
+{"date":"2026-12-07T13:46:49.283Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : FBS0D6dWnmQ [uploaded]"}
+{"date":"2026-12-07T13:46:52.161Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/84"}
+{"date":"2026-12-07T13:46:53.835Z","niveau":"info","etape":"youtube","message":"FBS0D6dWnmQ : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-07T13:47:24.906Z","niveau":"ok","etape":"youtube","message":"FBS0D6dWnmQ programmée pour 2026-12-10T13:15:00Z"}
+{"date":"2026-12-07T13:47:27.245Z","niveau":"ok","etape":"revue","message":"2026-12-10-2-blueprint-visites-3d-service approuvé"}
+{"date":"2026-12-07T13:47:35.395Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : oACZNGdsD1M [uploaded]"}
+{"date":"2026-12-07T13:47:38.243Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/85"}
+{"date":"2026-12-07T13:47:39.354Z","niveau":"info","etape":"youtube","message":"oACZNGdsD1M : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-07T13:48:09.796Z","niveau":"ok","etape":"youtube","message":"oACZNGdsD1M programmée pour 2026-12-10T17:15:00Z"}
+{"date":"2026-12-07T13:48:12.143Z","niveau":"ok","etape":"revue","message":"2026-12-10-3-claude-enterprise-file-checks-inference-hooks approuvé"}
+{"date":"2026-12-07T13:48:12.756Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}

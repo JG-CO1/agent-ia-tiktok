@@ -207,8 +207,21 @@
     ],
     "commentaire_epingle": "À quel métier tu proposerais ça ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 84,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/84",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "FBS0D6dWnmQ",
+      "url": "https://youtube.com/shorts/FBS0D6dWnmQ",
+      "statut": "programme",
+      "verifie_le": "2026-12-07T13:47:24.907Z",
+      "programme_pour": "2026-12-10T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-07T13:20:00.000Z",
@@ -269,6 +282,16 @@
       "date": "2026-12-07T13:34:12.511Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-07T13:46:52.160Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/84"
+    },
+    {
+      "date": "2026-12-07T13:47:24.907Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-10T13:00:00+01:00"
     }
   ]
 }
