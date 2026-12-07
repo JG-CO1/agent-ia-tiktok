@@ -223,9 +223,19 @@
     "youtube": {
       "id": "WGSKt1Pvaqs",
       "url": "https://youtube.com/shorts/WGSKt1Pvaqs",
-      "statut": "programme",
-      "verifie_le": "2026-12-04T17:28:36.878Z",
-      "programme_pour": "2026-12-07T17:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-07T17:15:00Z",
+      "verifie_le": "2026-12-07T17:21:21.931Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7716613452344608771",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-07T17:23:34.776Z"
+    },
+    "instagram": {
+      "statut": "erreur",
+      "erreur": "spawn ffmpeg ENOENT"
     }
   },
   "journal": [
@@ -288,6 +298,11 @@
       "date": "2026-12-04T17:28:36.878Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-07T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-07T17:23:34.781Z",
+      "etape": "publication",
+      "message": "TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : ERREUR spawn ffmpeg ENOENT"
     }
   ]
 }

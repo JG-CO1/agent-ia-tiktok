@@ -334,3 +334,10 @@
 {"date":"2026-12-07T14:00:44.941Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
 {"date":"2026-12-07T14:00:47.053Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-07-2-gstack-office-hours-service)"}
 {"date":"2026-12-07T14:00:47.429Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier"}
+{"date":"2026-12-07T17:21:20.901Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-07T17:21:28.240Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7716613452344608771)"}
+{"date":"2026-12-07T17:23:34.780Z","niveau":"erreur","etape":"instagram","message":"spawn ffmpeg ENOENT"}
+{"date":"2026-12-07T17:23:35.830Z","niveau":"warn","etape":"publication","message":"2026-12-07-3-terraform-claude-platform-beta : TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : ERREUR spawn ffmpeg ENOENT"}
+{"date":"2026-12-07T17:23:35.841Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-07T17:23:37.577Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-07T17:23:37.977Z","niveau":"ok","etape":"legendes","message":"69 légende(s) TikTok, dont 3 brouillon(s) à publier"}

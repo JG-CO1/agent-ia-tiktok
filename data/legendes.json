@@ -24,7 +24,8 @@
       "titre": "Claude Platform : un provider Terraform en bêta",
       "format": "actu",
       "heure_tiktok": "2026-12-07T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": true,
       "legende": "Le provider Terraform de Claude Platform est en bêta : workspaces, comptes de service, agents, environnements… gérés comme du code. Tu gères ta config en code ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #terraform #apprendresurtiktok",
       "commentaire_epingle": "Tu gères ta config en code ?"
     },

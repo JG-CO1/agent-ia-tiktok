@@ -1621,6 +1621,30 @@
         "permalien": "https://www.instagram.com/reel/Dgpg6KCgq9h/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-07-3-terraform-claude-platform-beta",
+      "date": "2026-12-07T19:00:00+01:00",
+      "titre": "Claude Platform : un provider Terraform en bêta",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Platform : un provider Terraform en bêta pour gérer ses ressources comme du code",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ],
+      "youtube": {
+        "id": "WGSKt1Pvaqs",
+        "url": "https://youtube.com/shorts/WGSKt1Pvaqs",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716613452344608771",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "statut": "erreur"
+      }
     }
   ]
 }
