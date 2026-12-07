@@ -1594,6 +1594,33 @@
         "permalien": "https://www.instagram.com/reel/Dgo37NThobl/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-07-2-gstack-office-hours-service",
+      "date": "2026-12-07T13:00:00+01:00",
+      "titre": "Idée de service : challenger une idée avec gstack",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : aider un porteur de projet à challenger son idée avant de coder, avec office-hours de gstack",
+      "sources": [
+        "https://github.com/garrytan/gstack",
+        "https://raw.githubusercontent.com/garrytan/gstack/main/README.md"
+      ],
+      "youtube": {
+        "id": "dQEJJWRRzbw",
+        "url": "https://youtube.com/shorts/dQEJJWRRzbw",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716549755023706134",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18379065127242232",
+        "permalien": "https://www.instagram.com/reel/Dgpg6KCgq9h/",
+        "statut": "publie"
+      }
     }
   ]
 }
