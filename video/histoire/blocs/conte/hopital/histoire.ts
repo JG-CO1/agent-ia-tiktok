@@ -179,7 +179,7 @@ export function evenements(mot: (s: number, k: number) => number): Ev {
     // S3 : le rejet
     regardent: mot(2, 3), personneDit: mot(2, 8), pris: mot(2, 14), cantine: mot(2, 20), plateau: mot(2, 24), seul: mot(2, 26),
     // S4 : maman
-    maman: mot(3, 0), depuis: mot(3, 4), mois: mot(3, 6), trouve: mot(3, 8), dessin: mot(3, 11), chaque: mot(3, 15), infirmieres: mot(3, 18), baissent: mot(3, 19), occupee: mot(3, 27),
+    maman: mot(3, 0), depuis: mot(3, 4), mois: mot(3, 6), trouve: mot(3, 8), dessin: mot(3, 11), chaque: mot(3, 15), infirmieres: mot(3, 18), lesInf: mot(3, 17), baissent: mot(3, 19), occupee: mot(3, 27),
     // S5 : l'archive
     nuit: mot(4, 1), vole: mot(4, 3), cle: mot(4, 5), archive: mot(4, 7), dossier: mot(4, 9), note: mot(4, 12), lit: mot(4, 17), donneuse: mot(4, 19), mere: mot(4, 22), surBr: mot(4, 23), ecrire: mot(4, 26), personne5: mot(4, 27),
     // S6 : la phrase
@@ -239,7 +239,7 @@ export function construire(mot: (s: number, k: number) => number): { habitants: 
     { t: ev.dessin + 0.7, p: cb(7.9, 0, -3.1), ry: PI / 2, act: (T, g, tl) => epingle(T, g, sm(tl / 0.5)), saut: true, objet: "dessin", emo: "triste" },
     { t: ev.chaque + 0.5, p: cb(7.9, 0, -3.1), ry: PI / 2, act: (T, g) => fige(T, g, 0.2, 0.4), objet: "", emo: "triste" },
     // le couloir : les infirmières baissent les yeux
-    { t: ev.infirmieres - 0.3, p: co(3.2, 0, 0.1), ry: -PI / 2, act: (T, g) => fige(T, g, 0.3 * Math.sin(T * 0.8), 0.15), saut: true, emo: "inquiet" },
+    { t: ev.lesInf - 0.08, p: co(3.2, 0, 0.1), ry: -PI / 2, act: (T, g) => fige(T, g, 0.3 * Math.sin(T * 0.8), 0.15), saut: true, emo: "inquiet" },
     // la nuit : le poste des infirmières
     { t: ev.s4, p: co(26.7, 0, 3.2), ry: -1.2, act: (T, g) => marcheFurtive(T * 2.2), saut: true, mv: "furtif", emo: "inquiet", fond: 0.01 },
     { t: ev.cle - 0.17, p: co(23.35, 0, 4.0), ry: 0, act: (T, g, tl) => attrape(T, g, sm(tl / 0.25)), emo: "resolu", mv: "furtif" },
@@ -504,7 +504,7 @@ const rxM = (v: V3, a: number): V3 => [v[0], v[1] * Math.cos(a) - v[2] * Math.si
 const rzM = (v: V3, a: number): V3 => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a), v[2]];
 const ryM = (v: V3, a: number): V3 => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
 /** Centre de l'étiquette du bracelet (monde) et normale (+z de l'avant-bras, monde) : les deux faces sont lisibles. */
-export function poignetG(a: ActeurH): { p: V3; n: V3; hy: number } {
+export function poignetG(a: ActeurH): { p: V3; n: V3; hy: number; tx: V3 } {
   const m = a.pose.brasG;
   const R = (v: V3) => rxM(rzM(rxM(v, m.pli ?? 0), m.z ?? 0), m.x);
   const R1 = (v: V3) => rxM(rzM(v, m.z ?? 0), m.x);
@@ -520,7 +520,24 @@ export function poignetG(a: ActeurH): { p: V3; n: V3; hy: number } {
   const nw = W(nn);
   // hy : composante verticale (monde) de la direction poignet -> coude ; < 0 = main levée (le haut du texte pointerait vers le sol : on retourne l'étiquette)
   const hy = W(rxM(R([0, 1, 0]), t))[1];
-  return { p: [a.p[0] + pw[0] * a.echelle, a.p[1] + pw[1] * a.echelle, a.p[2] + pw[2] * a.echelle], n: nw, hy };
+  const tx = W(rxM(R([1, 0, 0]), t));
+  return { p: [a.p[0] + pw[0] * a.echelle, a.p[1] + pw[1] * a.echelle, a.p[2] + pw[2] * a.echelle], n: nw, hy, tx };
+}
+/**
+ * Roulis des deux faces de l'étiquette pour que le texte reste horizontal et à l'endroit à l'écran, quelle que soit la direction de l'avant-bras
+ * (poignet couché ou tenu de côté : l'étiquette tournerait sinon de 90°). Chaque face est vue du côté de sa normale, donc tourne de -(angle de son texte à l'écran).
+ */
+export function rouleEtiquette(a: ActeurH, pos: V3, look: V3): [number, number] {
+  const w = poignetG(a);
+  const f0: V3 = [look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]];
+  const lf = Math.hypot(...f0) || 1;
+  const f: V3 = [f0[0] / lf, f0[1] / lf, f0[2] / lf];
+  let r: V3 = [f[1] * 0 - f[2] * 1, f[2] * 0 - f[0] * 0, f[0] * 1 - f[1] * 0];
+  const lr = Math.hypot(...r) || 1;
+  r = [r[0] / lr, r[1] / lr, r[2] / lr];
+  const u: V3 = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const ang = (v: V3) => Math.atan2(v[0] * u[0] + v[1] * u[1] + v[2] * u[2], v[0] * r[0] + v[1] * r[1] + v[2] * r[2]);
+  return [-ang(w.tx), -ang([-w.tx[0], -w.tx[1], -w.tx[2]])];
 }
 /** Centre du visage (monde) d'un acteur : tient compte du tangage du torse et de l'allongement. */
 export function visageDe(a: ActeurH, haut = 0.4, avant = 0.4): V3 {

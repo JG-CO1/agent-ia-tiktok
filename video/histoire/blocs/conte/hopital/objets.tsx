@@ -55,7 +55,7 @@ export const Points: React.FC<{ n: number; T: number; taille: number; couleur: s
  * Bracelet au poignet gauche (objet en main) : bandeau + étiquette lisible sur les deux faces. `or` (0..1) : allumé (étiquette dorée qui pulse + halo additif).
  * `ecrit` : bracelet du narrateur (PERSONNE barré à la main, MAMAN écrit) ; `noir` : texte noir bien marqué (jamais allumé).
  */
-export const Bracelet: React.FC<{ texte: string; or: number; T: number; t?: Teinte; ecrit?: { pb: number; pm: number }; echelle?: number; retourne?: boolean }> = ({ texte, or, T, t, ecrit, echelle = 1, retourne = false }) => {
+export const Bracelet: React.FC<{ texte: string; or: number; T: number; t?: Teinte; ecrit?: { pb: number; pm: number }; echelle?: number; retourne?: boolean; roulis?: [number, number] }> = ({ texte, or, T, t, ecrit, echelle = 1, retourne = false, roulis }) => {
   const pulse = or > 0.01 ? 1 + 0.18 * Math.sin(T * 7.5) : 1;
   const base = ecrit ? texEtiquetteEcrite(Math.round(ecrit.pb * 10), Math.round(ecrit.pm * 10), 0) : texEtiquette(texte, 0, texte === "PERSONNE");
   const dore = ecrit ? texEtiquetteEcrite(Math.round(ecrit.pb * 10), Math.round(ecrit.pm * 10), 4) : texEtiquette(texte, 1);
@@ -64,7 +64,7 @@ export const Bracelet: React.FC<{ texte: string; or: number; T: number; t?: Tein
   const bande = mixHex("#F4F6F2", "#FFC83A", or);
   const plans = [0.265, -0.265].map((z, i) => (
     <group key={i} position={[0, 0.3, z]} rotation={[0, i === 0 ? 0 : PI, 0]}>
-      <group rotation={[0, 0, retourne ? PI : 0]}>
+      <group rotation={[0, 0, roulis ? roulis[i] : retourne ? PI : 0]}>
       <mesh>
         <planeGeometry args={[w, h]} />
         <meshBasicMaterial map={base} color={t ? new THREE.Color().setRGB(Math.min(1.1, t[0]), Math.min(1.1, t[1]), Math.min(1.1, t[2])) : "#FFFFFF"} toneMapped={false} />
@@ -225,7 +225,7 @@ export const Calendrier: React.FC<{ page: number; w?: number }> = ({ page, w = 2
 /** Feuille de calendrier arrachée qui tombe (rotation, glissade). */
 export const PageTombe: React.FC<{ p: V3; k: number; page: number; w?: number }> = ({ p, k, page, w = 2.6 }) =>
   k <= 0 || k >= 1 ? null : (
-    <group position={[p[0] - 0.1 - k * 0.7, p[1] - k * k * 4.0, p[2] + Math.sin(k * 5) * 0.4 - k * 0.6]} rotation={[k * 1.2, PI / 2 + Math.sin(k * 6) * 0.5, k * 2.4]} scale={1 - k * 0.15}>
+    <group position={[p[0] - 0.1 - k * 0.7, p[1] - k * k * 4.0, p[2] + Math.sin(k * 5) * 0.4 - k * 0.6]} rotation={[k * 1.2, -PI / 2 + Math.sin(k * 6) * 0.5, k * 2.4]} scale={1 - k * 0.15}>
       <mesh>
         <planeGeometry args={[w, w * 1.3]} />
         <meshBasicMaterial map={texCalendrier(page)} side={THREE.DoubleSide} toneMapped={false} transparent opacity={1 - Math.max(0, k - 0.8) * 5} />

@@ -205,11 +205,11 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
           <Tache p={cb(-1.5, 0.08, -3.5)} s={[12, 14]} c="#FFFFFF" o={0.22} />
           <Lueur p={cb(0.4, 4.6, CB.Z0 + 0.5)} s={15} c="#FFFFFF" o={0.3} />
           {/* calendrier de l'est : trois mois qui s'effeuillent */}
-          <group position={cb(CB.X1 - 0.16, 4.0, 5.4)} rotation={[0, -PI / 2, 0]}>
+          <group position={cb(CB.X1 - 0.34, 4.0, 5.4)} rotation={[0, -PI / 2, 0]}>
             <Calendrier page={calPage} w={2.6} />
           </group>
           {[0, 1, 2].map((i) => (
-            <PageTombe key={i} p={cb(CB.X1 - 0.3, 4.0, 5.4)} k={chute([ev.depuis + 0.2, ev.depuis + 0.65, ev.mois - 0.12][i])} page={i} />
+            <PageTombe key={i} p={cb(CB.X1 - 0.5, 4.0, 5.4)} k={chute([ev.depuis + 0.2, ev.depuis + 0.65, ev.mois - 0.12][i])} page={i} />
           ))}
           {/* mur de dessins (liège) */}
           {[[-5.6, 2.5, 0], [-3.2, 2.7, 1], [-0.6, 2.4, 2], [1.6, 2.8, 3], [-5.2, 4.2, 4], [-2.4, 4.4, 5], [0.2, 4.0, 0], [2.0, 4.5, 1], [-4.2, 5.8, 2], [-1.2, 5.7, 3], [1.4, 5.9, 4]].map(([z, y, k], i) => (
@@ -336,7 +336,7 @@ const Scene: React.FC<{ zones: Zones; T: number; frame: number; e: EtatConte; da
       {/* ---------- personnages */}
       {acteurs.map(({ id, a }) => (
         <group key={id}>
-          <Perso l={{ id, a }} frame={frame} t={tPersoPour(tPerso, id, a, T, data)} T={T} data={data} />
+          <Perso l={{ id, a }} frame={frame} t={tPersoPour(tPerso, id, a, T, data)} T={T} data={data} cam={e.cam} />
           {Math.abs(a.rx) < 0.5 && a.p[1] < 1.2 && <Ombre x={a.p[0]} z={a.p[2]} y={a.p[1] + 0.07} r={0.8 * a.echelle} o={nuit ? 0.55 : 0.4} etire={1.25} />}
           {(a.emotion === "larmes") && <LarmesH T={T} a={a} />}
         </group>

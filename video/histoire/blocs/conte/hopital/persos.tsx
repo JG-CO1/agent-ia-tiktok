@@ -7,7 +7,7 @@ import React from "react";
 import * as THREE from "three";
 import { Avatar, Bloc, type Teinte } from "../../avatar";
 import { Bracelet, Cle, Dessin, Dossier, Eclat, Fauteuil, Feuille, Lampe, Plateau, Stylo } from "./objets";
-import { BR, MOT_BR_NAR, lueur, poignetG, type ActeurH, type DonneesHopital } from "./histoire";
+import { BR, MOT_BR_NAR, lueur, poignetG, rouleEtiquette, type ActeurH, type DonneesHopital } from "./histoire";
 
 const PI = Math.PI;
 const S: Record<string, true> = { nar: true, bb: true };
@@ -64,7 +64,7 @@ const Habits: React.FC<{ id: string; t: Teinte; zone: "corps" | "tete" }> = ({ i
 };
 
 export type LiteH = { id: string; a: ActeurH };
-export const Perso: React.FC<{ l: LiteH; frame: number; t: Teinte; T: number; data: DonneesHopital }> = ({ l, frame, t, T, data }) => {
+export const Perso: React.FC<{ l: LiteH; frame: number; t: Teinte; T: number; data: DonneesHopital; cam?: { pos: [number, number, number]; look: [number, number, number] } }> = ({ l, frame, t, T, data, cam }) => {
   const { a, id } = l;
   const info = BR[id];
   const objet = a.objet ?? "";
@@ -73,8 +73,10 @@ export const Perso: React.FC<{ l: LiteH; frame: number; t: Teinte; T: number; da
   const nar = id === "nar";
   const br = id === "mamanS" || id === "bb" ? null : info;
   const retourne = poignetG(a).hy < -0.05;
+  // S9 : le poignet est couché pendant qu'il écrit ; l'étiquette est tournée vers la caméra pour rester lisible
+  const roulis = nar && cam && T >= ev.s8 - 0.1 && T < ev.et - 0.1 ? rouleEtiquette(a, cam.pos, cam.look) : undefined;
   const mainG = br
-    ? (nar ? <Bracelet texte="PERSONNE" or={or} T={T} t={t} ecrit={MOT_BR_NAR(ev, T)} retourne={retourne} /> : <Bracelet texte={br.texte} or={or} T={T} t={t} retourne={retourne} />)
+    ? (nar ? <Bracelet texte="PERSONNE" or={or} T={T} t={t} ecrit={MOT_BR_NAR(ev, T)} retourne={retourne} roulis={roulis} /> : <Bracelet texte={br.texte} or={or} T={T} t={t} retourne={retourne} />)
     : undefined;
   const mainD =
     objet === "stylo" ? <Stylo t={t} /> :

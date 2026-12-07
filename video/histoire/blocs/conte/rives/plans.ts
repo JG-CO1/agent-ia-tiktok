@@ -82,7 +82,12 @@ const CAN = "canal à deux rives (ocre à gauche, turquoise à droite), grand po
 const NUIT = "canal de nuit bleue, lanternes allumées, lumière chaude à gauche et froide verdâtre à droite";
 const MUR = "mur du choix peint, disques des stations, place pavée";
 const SEUIL: V3 = [0, 1.9, PORTE_Z];
-const PH = (c: C) => photoPos(c.T, evD(c), D(c as never));
+const PH = (c: C) => {
+  const e = photoPos(c.T, evD(c), D(c as never));
+  // cap stable : l'orientation du narrateur une fois la photo levée (évite une caméra dans le toit pendant sa marche)
+  const st = D(c as never).acteur("garG", evD(c).photo + 1);
+  return { ...e, ry: st ? st.ry : e.ry };
+};
 
 export const PLANS: PlanGen[] = [
   // ============ SCÈNE 1 — la règle, les deux rives, « Aujourd'hui c'est mon tour », maman supplie
@@ -144,7 +149,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s02p5", t("grand pont de bois, barrière du pont", "le pont désert", "« Après, on ne traverse plus » : les deux barrières rayées s'abaissent en travers du tablier", "vue plongeante dans l'axe du pont, léger recul"), 1, 24, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser([mel(7.6, 8.8, k), mel(6.4, 7.4, k), mel(0.5, 0.2, k)], [0, 1.6, 0.1], mel(52, 56, k), 0.5, 0.42), 0.42);
+    return etat(c, viser([mel(7.6, 8.8, k), mel(5.3, 5.9, k), mel(0.5, 0.2, k)], [0, 1.6, 0.1], mel(54, 58, k), 0.5, 0.42), 0.42);
   }),
 
   // ============ SCÈNE 3 — Léo choisit turquoise, la paume bleue à travers l'eau
@@ -227,15 +232,15 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser([-9.6, mel(2.6, 2.2, k), mel(-17.0, -16.0, k)], [mel(-3.4, -5.0, k), 1.9, mel(-12.5, -13.6, k)], mel(40, 36, k), 0.5, 0.42), 0.46);
   }),
-  P("s06p2", t(NUIT, "maman dans la barque à la lanterne", "« En barque, elle glisse » : la barque quitte le ponton, sillage argenté", "plan bas au ras de l'eau, depuis le nord-ouest, il suit la barque"), 5, 5, (c) => {
+  P("s06p2", t(NUIT, "maman dans la barque à la lanterne", "« En barque, elle glisse » : la barque quitte le ponton, sillage argenté", "plan bas au ras de l'eau, depuis le nord, il suit la barque qui s'éloigne"), 5, 5, (c) => {
     const k = lisse(c.p);
     const b = posA(c, "barque");
-    return etat(c, viser([mel(-8.0, -7.6, k), EAU_Y + 1.3, mel(-8.0, -11.0, k)], [b[0], EAU_Y + 1.5, b[2]], mel(40, 36, k), 0.5, 0.42), 0.48);
+    return etat(c, viser([-5.4, mel(-0.2, 0.5, k), mel(-7.0, -8.6, k)], [b[0], EAU_Y + 1.5, b[2]], mel(40, 36, k), 0.5, 0.42), 0.48);
   }),
-  P("s06p3", t(NUIT, "la barque qui traverse, enveloppes en vol", "elle glisse des lettres vers les boîtes des deux rives : enveloppes qui volent des deux côtés", "grue vue de dessus qui suit la traversée"), 5, 10, (c) => {
+  P("s06p3", t(NUIT, "la barque qui traverse, enveloppes en vol", "elle glisse des lettres vers les boîtes des deux rives : enveloppes qui volent des deux côtés", "vue plongeante depuis le sud qui suit la traversée"), 5, 10, (c) => {
     const k = lisse(c.p);
     const b = posA(c, "barque");
-    return etat(c, viser([b[0] * 0.55, mel(18, 15, k), b[2] + mel(5.5, 4.0, k)], [b[0] * 0.85, EAU_Y + 1.0, b[2] - 0.5], mel(62, 52, k), 0.5, 0.4), 0.46);
+    return etat(c, viser([b[0] * 0.6, mel(9, 7, k), b[2] - mel(6.5, 5.0, k)], [b[0] * 0.85, EAU_Y + 1.0, b[2] + 0.6], mel(62, 54, k), 0.5, 0.4), 0.46);
   }),
   P("s06p4", t(NUIT, "maman, boîte aux lettres turquoise", "« pour les familles séparées » : dernière lettre dans la boîte turquoise, lanterne sur l'eau", "plan rapproché au ras de l'eau depuis le sud"), 5, 17, (c) => {
     const k = lisse(c.p);
