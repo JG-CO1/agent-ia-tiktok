@@ -223,7 +223,7 @@
     ],
     "commentaire_epingle": "Tu laisserais un agent bosser sur ton ordi ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 73,
@@ -233,15 +233,15 @@
     "youtube": {
       "id": "DunJOpkUm-o",
       "url": "https://youtube.com/shorts/DunJOpkUm-o",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-07T07:15:00Z",
-      "verifie_le": "2026-12-04T14:01:58.208Z"
+      "verifie_le": "2026-12-07T08:00:47.102Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7716456709241309186",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-07T07:17:28.134Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-07T08:00:51.485Z"
     },
     "instagram": {
       "conteneur": "18178682494415126",
@@ -321,6 +321,11 @@
       "date": "2026-12-07T07:18:15.253Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-07T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dgo37NThobl/"
+    },
+    {
+      "date": "2026-12-07T08:00:47.103Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
