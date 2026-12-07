@@ -330,3 +330,7 @@
 {"date":"2026-12-07T13:48:09.796Z","niveau":"ok","etape":"youtube","message":"oACZNGdsD1M programmée pour 2026-12-10T17:15:00Z"}
 {"date":"2026-12-07T13:48:12.143Z","niveau":"ok","etape":"revue","message":"2026-12-10-3-claude-enterprise-file-checks-inference-hooks approuvé"}
 {"date":"2026-12-07T13:48:12.756Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-07T14:00:44.484Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-07T14:00:44.941Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-07T14:00:47.053Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-07-2-gstack-office-hours-service)"}
+{"date":"2026-12-07T14:00:47.429Z","niveau":"ok","etape":"legendes","message":"14 légende(s) TikTok, dont 2 brouillon(s) à publier"}

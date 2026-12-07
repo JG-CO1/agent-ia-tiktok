@@ -20,16 +20,6 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-07-2-gstack-office-hours-service",
-      "titre": "Idée de service : challenger une idée avec gstack",
-      "format": "business",
-      "heure_tiktok": "2026-12-07T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Idée à tester : lancer /office-hours de gstack pour contredire une idée avant de coder, puis relire le résultat avec son auteur. Aucun revenu promis. Tu ferais challenger ton idée avant de coder ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #gstack #apprendresurtiktok",
-      "commentaire_epingle": "Tu ferais challenger ton idée avant de coder ?"
-    },
-    {
       "id": "2026-12-07-3-terraform-claude-platform-beta",
       "titre": "Claude Platform : un provider Terraform en bêta",
       "format": "actu",
@@ -82,6 +72,15 @@
       "etat": "a_venir",
       "legende": "Idée à tester : des pages de commerce plus soignées avec Claude Code et taste-skill. Quel commerce de ton quartier en aurait besoin ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #tasteskill #apprendresurtiktok",
       "commentaire_epingle": "Quel commerce de ton quartier aurait besoin d'une page plus soignée ?"
+    },
+    {
+      "id": "2026-12-07-2-gstack-office-hours-service",
+      "titre": "Idée de service : challenger une idée avec gstack",
+      "format": "business",
+      "heure_tiktok": "2026-12-07T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : lancer /office-hours de gstack pour contredire une idée avant de coder, puis relire le résultat avec son auteur. Aucun revenu promis. Tu ferais challenger ton idée avant de coder ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #gstack #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais challenger ton idée avant de coder ?"
     },
     {
       "id": "2026-12-07-1-pibot-equipe-agents-locale",
