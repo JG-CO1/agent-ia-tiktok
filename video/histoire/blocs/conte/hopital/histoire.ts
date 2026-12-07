@@ -502,7 +502,7 @@ const rxM = (v: V3, a: number): V3 => [v[0], v[1] * Math.cos(a) - v[2] * Math.si
 const rzM = (v: V3, a: number): V3 => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a), v[2]];
 const ryM = (v: V3, a: number): V3 => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
 /** Centre de l'étiquette du bracelet (monde) et normale (+z de l'avant-bras, monde) : les deux faces sont lisibles. */
-export function poignetG(a: ActeurH): { p: V3; n: V3 } {
+export function poignetG(a: ActeurH): { p: V3; n: V3; hy: number } {
   const m = a.pose.brasG;
   const R = (v: V3) => rxM(rzM(rxM(v, m.pli ?? 0), m.z ?? 0), m.x);
   const R1 = (v: V3) => rxM(rzM(v, m.z ?? 0), m.x);
@@ -516,7 +516,9 @@ export function poignetG(a: ActeurH): { p: V3; n: V3 } {
   const W = (v: V3) => ryM(rxM(v, a.rx), a.ry);
   const pw = W(av);
   const nw = W(nn);
-  return { p: [a.p[0] + pw[0] * a.echelle, a.p[1] + pw[1] * a.echelle, a.p[2] + pw[2] * a.echelle], n: nw };
+  // hy : composante verticale (monde) de la direction poignet -> coude ; < 0 = main levée (le haut du texte pointerait vers le sol : on retourne l'étiquette)
+  const hy = W(rxM(R([0, 1, 0]), t))[1];
+  return { p: [a.p[0] + pw[0] * a.echelle, a.p[1] + pw[1] * a.echelle, a.p[2] + pw[2] * a.echelle], n: nw, hy };
 }
 /** Centre du visage (monde) d'un acteur : tient compte du tangage du torse et de l'allongement. */
 export function visageDe(a: ActeurH, haut = 0.4, avant = 0.4): V3 {

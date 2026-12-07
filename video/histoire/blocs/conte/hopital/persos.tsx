@@ -7,7 +7,7 @@ import React from "react";
 import * as THREE from "three";
 import { Avatar, Bloc, type Teinte } from "../../avatar";
 import { Bracelet, Cle, Dessin, Dossier, Eclat, Fauteuil, Feuille, Lampe, Plateau, Stylo } from "./objets";
-import { BR, MOT_BR_NAR, lueur, type ActeurH, type DonneesHopital } from "./histoire";
+import { BR, MOT_BR_NAR, lueur, poignetG, type ActeurH, type DonneesHopital } from "./histoire";
 
 const PI = Math.PI;
 const S: Record<string, true> = { nar: true, bb: true };
@@ -72,8 +72,9 @@ export const Perso: React.FC<{ l: LiteH; frame: number; t: Teinte; T: number; da
   const ev = data.ev;
   const nar = id === "nar";
   const br = id === "mamanS" || id === "bb" ? null : info;
+  const retourne = poignetG(a).hy < -0.05;
   const mainG = br
-    ? (nar ? <Bracelet texte="PERSONNE" or={or} T={T} t={t} ecrit={MOT_BR_NAR(ev, T)} /> : <Bracelet texte={br.texte} or={or} T={T} t={t} />)
+    ? (nar ? <Bracelet texte="PERSONNE" or={or} T={T} t={t} ecrit={MOT_BR_NAR(ev, T)} retourne={retourne} /> : <Bracelet texte={br.texte} or={or} T={T} t={t} retourne={retourne} />)
     : undefined;
   const mainD =
     objet === "stylo" ? <Stylo t={t} /> :

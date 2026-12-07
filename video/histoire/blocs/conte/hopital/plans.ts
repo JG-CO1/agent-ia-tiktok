@@ -65,20 +65,20 @@ export const PLANS: PlanGen[] = [
   }),
   P("s01p2", "Le couloir des enfants", 0, 3, (c) => {
     const k = lisse(c.p);
-    return etat(viser(co(mel(-3, -11, k), mel(1.5, 1.3, k), 2.4), co(-28, 2.0, -1.8), 62, 0.5, 0.42), "jour");
+    return etat(viser(co(mel(-2, -8.5, k), mel(2.2, 1.9, k), -1.0), co(-28, 1.9, -2.2), 60, 0.5, 0.42), "jour");
   }),
   P("s01p3", "Les poignets le long du banc", 0, 7, (c) => {
     const k = lisse(c.p);
-    return etat(viser(co(mel(-28.4, -22.6, k), 1.65, -1.2), co(mel(-27.0, -23.2, k), 1.75, -3.9), 38, 0.5, 0.31), "jour");
+    return etat(viser(co(mel(-29.4, -23.0, k), 1.9, 0.0), co(mel(-27.0, -23.2, k), 1.6, -3.9), 42, 0.5, 0.31), "jour");
   }),
-  P("s01p4", "Moi, de face", 0, 12, (c) => etat(faceDe(c, "nar", [0.15, 0, 1], [3.6, 3.0], 0.15, 40, 0.34), "jour")),
+  P("s01p4", "Moi, de face", 0, 12, (c) => etat(faceDe(c, "nar", [0.15, 0, 1], [4.8, 4.0], -0.35, 44, 0.3, 0.36), "jour")),
   P("s01p5", "Tom roule", 0, 17, (c) => {
     const t = A(c, "tom");
-    return etat(viser([t.p[0] + 0.6, 1.5, t.p[2] + 2.7], [t.p[0] - 0.2, 1.7, t.p[2]], 44, 0.5, 0.33), "jour");
+    return etat(viser([t.p[0] - 3.4, 1.5, t.p[2] + 1.9], [t.p[0], 1.7, t.p[2]], 42, 0.5, 0.34), "jour");
   }),
-  P("s01p6", "DOCTEUR MOREL", 0, 19, (c) => etat(surBracelet(c, "kA", [2.6, 2.1], 26, [0, 0.2, 1], { sy: 0.3 }), "jour")),
-  P("s01p7", "PAPA", 0, 21, (c) => etat(surBracelet(c, "kB", [2.5, 2.1], 26, [0.2, 0.1, 1], { sy: 0.3, dec: [0.2, 0, 0] }), "jour")),
-  P("s01p8", "MAMIE JO", 0, 22, (c) => etat(surBracelet(c, "kC", [2.6, 2.1], 26, [-0.2, 0.2, 1], { sy: 0.3 }), "jour")),
+  P("s01p6", "DOCTEUR MOREL", 0, 19, (c) => etat(surBracelet(c, "kA", [3.4, 2.8], 28, [0, 0.2, 1], { sy: 0.3 }), "jour")),
+  P("s01p7", "PAPA", 0, 21, (c) => etat(surBracelet(c, "kB", [3.4, 2.8], 28, [0.2, 0.1, 1], { sy: 0.3, dec: [0.2, 0, 0] }), "jour")),
+  P("s01p8", "MAMIE JO", 0, 22, (c) => etat(surBracelet(c, "kC", [3.4, 2.8], 28, [-0.2, 0.2, 1], { sy: 0.3 }), "jour")),
   P("s01p9", "Sur mon bracelet", 0, 24, (c) => etat(faceDe(c, "nar", [-0.4, 0, 1], [3.3, 2.6], -0.3, 38, 0.33), "jour")),
   P("s01p10", "J'approche du bracelet", 0, 27, (c) => etat(surBracelet(c, "nar", [3.6, 2.4], 28, [0, 0.1, 1], { sy: 0.3 }), "jour")),
   P("s01p11", "PERSONNE en noir", 0, 31, (c) => {
