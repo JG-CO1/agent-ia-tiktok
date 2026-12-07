@@ -281,8 +281,8 @@ export const PLANS: PlanGen[] = [
   }),
 
   // ================================================================= 9. Le stylo (64,7 – 73,3 s)
-  P("s09p1", "PERSONNE barré", 8, 0, (c) => etat(surBracelet(c, "nar", [3.1, 2.8], 30, [0, 1, 0.6], { sy: 0.32, sx: 0.5 }), "chevet", { vignette: 0.46 })),
-  P("s09p2", "MAMAN", 8, 5, (c) => etat(surBracelet(c, "nar", [3.0, 2.7], 30, [0, 1, 0.6], { sy: 0.32, sx: 0.5 }), "chevet", { vignette: 0.44 })),
+  P("s09p1", "PERSONNE barré", 8, 0, (c) => etat(surBracelet(c, "nar", [3.1, 2.8], 30, [0.7, 1, 0.4], { sy: 0.32, sx: 0.5 }), "chevet", { vignette: 0.46 })),
+  P("s09p2", "MAMAN", 8, 5, (c) => etat(surBracelet(c, "nar", [3.0, 2.7], 30, [0.7, 1, 0.4], { sy: 0.32, sx: 0.5 }), "chevet", { vignette: 0.44 })),
   P("s09p3", "Aussi fort que le sien", 8, 8, (c) => {
     const a = poignetG(A(c, "nar")).p;
     const b = poignetG(A(c, "maman")).p;

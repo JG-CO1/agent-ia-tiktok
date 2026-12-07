@@ -20,7 +20,7 @@ ensureFonts();
  */
 export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string> };
 /** Mode miniature : image fixe propre (sans sous-titres, sans son) à l'instant `t`, avec une caméra recomposée à la main. */
-export type MiniatureSpec = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
+export type MiniatureSpec = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec };
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
@@ -111,7 +111,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
     data,
   });
   if (miniature) {
-    etat.cam = miniature.cam;
+    if (miniature.cam) etat.cam = miniature.cam; // sans `cam` : on garde la caméra du plan à l'instant t
     if (miniature.brouillard) etat.brouillard = miniature.brouillard;
     etat.fx = { vignette: miniature.vignette ?? 0 };
   }
