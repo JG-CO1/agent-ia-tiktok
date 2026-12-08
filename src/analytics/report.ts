@@ -21,11 +21,65 @@ function hookType(h: string): string {
   return "affirmation";
 }
 
+const nombres = (xs: Array<number | null | undefined>) => xs.filter((x): x is number => typeof x === "number" && Number.isFinite(x));
 const mean = (xs: Array<number | null | undefined>) => {
-  const v = xs.filter((x): x is number => typeof x === "number" && Number.isFinite(x));
+  const v = nombres(xs);
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 };
 const fmt = (v: number | null, d = 1, suffix = "") => (v === null ? "n/d" : `${v.toLocaleString("fr-FR", { maximumFractionDigits: d })}${suffix}`);
+
+/** Ce qu'il faut d'une vidéo pour résumer son groupe. */
+export interface MesuresVideo {
+  vues_total: number | null;
+  yt_pct: number | null;
+  yt_r3: number | null;
+  yt_abos: number | null;
+}
+
+/** Valeur du milieu : contrairement à la moyenne, elle ne bouge pas avec un cas isolé (une vidéo à 12 000 vues, un % vu à 258 %). */
+export const mediane = (xs: Array<number | null | undefined>): number | null => {
+  const v = nombres(xs).sort((a, b) => a - b);
+  if (!v.length) return null;
+  return v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+};
+
+/** Résumé d'un groupe de vidéos : effectifs, puis moyenne et médiane de chaque mesure (rétention à 3 s en %). */
+export function resumerGroupe(rs: MesuresVideo[]) {
+  const avecChiffres = rs.filter((r) => r.vues_total !== null).length;
+  const vues = rs.map((r) => r.vues_total);
+  const pct = rs.map((r) => r.yt_pct);
+  const r3 = rs.map((r) => (r.yt_r3 === null ? null : Math.round(r.yt_r3 * 1000) / 10)); // part de l'audience (3 décimales) -> %
+  return {
+    videos: rs.length,
+    avecChiffres,
+    // Seules les vidéos qui ont des chiffres comptent : sinon « 4 vidéos » cache une moyenne sur une seule.
+    assez: avecChiffres >= 3,
+    vues: { moyenne: mean(vues), mediane: mediane(vues) },
+    pct: { moyenne: mean(pct), mediane: mediane(pct), n: nombres(pct).length },
+    r3: { moyenne: mean(r3), mediane: mediane(r3), n: nombres(r3).length },
+    abos: mean(rs.map((r) => r.yt_abos)),
+  };
+}
+
+export const ENTETE_GROUPES =
+  "| Groupe | Vidéos avec chiffres | Vues moy. (YT+TT+IG) | Vues médianes | % vu moyen (YT) | % vu médian (YT) | Rét. 3 s moyenne (YT) | Rét. 3 s médiane (YT) | Abonnés gagnés moy. (YT) |\n|---|---|---|---|---|---|---|---|---|";
+
+/** Ligne du tableau d'un groupe (colonnes de ENTETE_GROUPES). */
+export function ligneGroupe(groupe: string, rs: MesuresVideo[]): string {
+  const g = resumerGroupe(rs);
+  const cellules = g.assez
+    ? [
+        fmt(g.vues.moyenne, 0),
+        fmt(g.vues.mediane, 0),
+        fmt(g.pct.moyenne, 0, " %"),
+        `${fmt(g.pct.mediane, 0, " %")} (n ${g.pct.n})`,
+        fmt(g.r3.moyenne, 0, " %"),
+        `${fmt(g.r3.mediane, 0, " %")} (n ${g.r3.n})`,
+        fmt(g.abos, 1),
+      ]
+    : ["échantillon < 3", "—", "—", "—", "—", "—", "—"];
+  return `| ${groupe} | ${g.avecChiffres} sur ${g.videos} | ${cellules.join(" | ")} |`;
+}
 
 export async function writeReport(opts: { days: number }) {
   const stats = readJson<{ episodes: Record<string, EpisodeStats> }>(path.join(DATA_DIR, "stats", "derniers.json"))?.episodes ?? {};
@@ -69,19 +123,16 @@ export async function writeReport(opts: { days: number }) {
   const groups = (key: keyof (typeof rows)[number]) => {
     const m = new Map<string, typeof rows>();
     for (const r of rows) m.set(String(r[key]), [...(m.get(String(r[key])) ?? []), r]);
-    return [...m.entries()].map(([k, rs]) => {
-      // Seules les vidéos qui ont des chiffres comptent : sinon « 4 vidéos » cache une moyenne sur une seule.
-      const n = rs.filter((r) => r.vues_total !== null).length;
-      const ok = n >= 3;
-      return `| ${k} | ${n} sur ${rs.length} | ${ok ? fmt(mean(rs.map((r) => r.vues_total)), 0) : "échantillon < 3"} | ${ok ? fmt(mean(rs.map((r) => r.yt_pct)), 0, " %") : "—"} | ${ok ? fmt(mean(rs.map((r) => (r.yt_r3 === null ? null : r.yt_r3 * 100))), 0, " %") : "—"} | ${ok ? fmt(mean(rs.map((r) => r.yt_abos)), 1) : "—"} |`;
-    });
+    return [...m.entries()].map(([k, rs]) => ligneGroupe(k, rs));
   };
-  const head = "| Groupe | Vidéos avec chiffres | Vues moy. (YT+TT+IG) | % moyen vu (YT) | Rétention à 3 s (YT) | Abonnés gagnés moy. (YT) |\n|---|---|---|---|---|---|";
+  const head = ENTETE_GROUPES;
   const today = new Date().toISOString().slice(0, 10);
   const md = `# Rapport de performance — ${today} (${opts.days} derniers jours)
 
 > Chiffres issus de YouTube Analytics et de l'API TikTok. « n/d » = donnée absente (jamais estimée).
 > Aucune tendance n'est tirée d'un groupe de moins de 3 vidéos.
+> Pour comparer des groupes, lire la médiane : elle ne bouge pas avec un cas isolé (une vidéo à 12 000 vues, un % vu à 258 %),
+> alors que la moyenne oui. « n » = nombre de vidéos qui ont la mesure (YouTube Analytics arrive sous 24 à 72 h).
 
 ## Par vidéo
 | Épisode | Format | Créneau | Durée | Accroche | Vues YT | % vu YT | Rét. 3 s | Abonnés YT | Vues TT | Likes % | Partages % |
