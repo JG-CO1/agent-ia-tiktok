@@ -207,7 +207,7 @@
     ],
     "commentaire_epingle": "Tu l'installerais pour quelle équipe ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 78,
@@ -217,15 +217,15 @@
     "youtube": {
       "id": "nMBYTt_Pmzs",
       "url": "https://youtube.com/shorts/nMBYTt_Pmzs",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-08T13:15:00Z",
-      "verifie_le": "2026-12-05T13:41:07.866Z"
+      "verifie_le": "2026-12-08T14:03:15.102Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7716920880017786883",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-08T13:17:33.316Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-08T14:03:19.755Z"
     },
     "instagram": {
       "conteneur": "18179038588415126",
@@ -305,6 +305,11 @@
       "date": "2026-12-08T13:18:21.250Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-08T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgsF7fKRX9d/"
+    },
+    {
+      "date": "2026-12-08T14:03:15.102Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
