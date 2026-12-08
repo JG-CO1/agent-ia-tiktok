@@ -39,7 +39,7 @@ export function evenements(mot: Mot): Ev {
     // 2 : l'indice
     ans: mot(1, 3), parents: mot(1, 9), moufle: mot(1, 11), ticket: mot(1, 15), gare: mot(1, 21), trainM: mot(1, 24), compNeuf: mot(1, 27), neuf: mot(1, 28),
     // 3 : le couloir
-    couloir: mot(2, 3), lanternes: mot(2, 5), vitres: mot(2, 9), arret: mot(2, 12), personne: mot(2, 13), monte: mot(2, 15), descend: mot(2, 18), repart: mot(2, 22), meme: mot(2, 24),
+    couloir: mot(2, 3), lanternes: mot(2, 4), vitres: mot(2, 4), arret: mot(2, 6), personne: mot(2, 7), monte: mot(2, 9), descend: mot(2, 12), repart: mot(2, 16), meme: mot(2, 18),
     // 4 : le contrôleur
     devant: mot(3, 0), neuf3: mot(3, 2), ctrl3: mot(3, 4), barre: mot(3, 6), sifflet: mot(3, 13), pas: mot(3, 15), monsieur: mot(3, 17), cetteNuit: mot(3, 19), guil: mot(3, 21), doigts: mot(3, 23), tremblent: mot(3, 24),
     // 5 : le compartiment neuf
@@ -47,11 +47,11 @@ export function evenements(mot: Mot): Ev {
     // 6 : les moufles
     couv6: mot(5, 2), moufle6: mot(5, 4), rouge: mot(5, 5), sors: mot(5, 7), mienne: mot(5, 9), cote: mot(5, 10), elles: mot(5, 13), paire: mot(5, 16),
     // 7 : la vérité
-    ctrl7: mot(6, 1), murmure: mot(6, 2), ilYa: mot(6, 5), vingtcinq: mot(6, 8), jeune: mot(6, 11), laisse: mot(6, 14), bebe: mot(6, 16), gare7: mot(6, 19), moufle7: mot(6, 22), rien: mot(6, 26), depuis: mot(6, 27), reprend: mot(6, 29), chaqueNuit: mot(6, 32), cas: mot(6, 35), fils: mot(6, 38), monterait: mot(6, 40),
+    ctrl7: mot(6, 1), murmure: mot(6, 2), ilYa: mot(6, 5), vingtcinq: mot(6, 8), jeune: mot(6, 11), laisse: mot(6, 14), bebe: mot(6, 16), gare7: mot(6, 19), moufle7: mot(6, 22), rien: mot(6, 23), depuis: mot(6, 23), reprend: mot(6, 25), chaqueNuit: mot(6, 28), cas: mot(6, 31), fils: mot(6, 34), monterait: mot(6, 36),
     // 8 : la raison de la règle
     savait: mot(7, 2), compart8: mot(7, 6), reviendrais: mot(7, 8), alors: mot(7, 9), compagnie: mot(7, 11), garde8: mot(7, 13), vide8: mot(7, 15), chaque: mot(7, 17), wagon: mot(7, 18), regle: mot(7, 20), pourMoi: mot(7, 23),
     // 9 : les retrouvailles
-    assieds: mot(8, 1), couch9: mot(8, 4), homme9: mot(8, 5), ouvre: mot(8, 6), yeux: mot(8, 8), regarde: mot(8, 9), moufles9: mot(8, 11), puisMoi: mot(8, 12), tu: mot(8, 15), temps: mot(8, 19), noe9: mot(8, 20), il9: mot(8, 22), laisse9: mot(8, 24), jamais: mot(8, 26), pendant: mot(8, 29), place: mot(8, 36), etToi: mot(8, 37), garde9: mot(8, 41), saches: mot(8, 48),
+    assieds: mot(8, 1), couch9: mot(8, 4), homme9: mot(8, 5), ouvre: mot(8, 6), yeux: mot(8, 8), regarde: mot(8, 9), moufles9: mot(8, 11), puisMoi: mot(8, 12), tu: mot(8, 15), temps: mot(8, 19), noe9: mot(8, 20), il9: mot(8, 22), laisse9: mot(8, 24), jamais: mot(8, 26), pendant: mot(8, 29), place: mot(8, 36), etToi: mot(8, 46), garde9: mot(8, 50), saches: mot(8, 57),
   };
   e.hug = e.il9;
   return e;

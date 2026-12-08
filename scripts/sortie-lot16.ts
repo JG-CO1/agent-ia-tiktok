@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 
 type Recit = { titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; bio: string[]; question: string; rappel: string; hashtags: string[] } };
 const CONF: Record<string, { n: string; dossier: string; debutTitre: string; rappel: string; regle?: boolean }> = {
-  "train-couchette": { n: "29", dossier: "VIDEO_A_TRAIN", debutTitre: "Dans ", rappel: "Règle n°6 de la ville demain sur la chaîne." },
+  "train-couchette": { n: "29", dossier: "VIDEO_A_TRAIN", debutTitre: "Dans ", rappel: "Règle n°6 de la ville demain sur la chaîne.", regle: true },
   "regle-enchante": { n: "30", dossier: "VIDEO_B_REGLE5", debutTitre: "Règle n°5 de la ville : ", rappel: "Règle n°6 demain : abonne-toi pour devenir habitant de la ville.", regle: true },
 };
 const id = process.argv[2];

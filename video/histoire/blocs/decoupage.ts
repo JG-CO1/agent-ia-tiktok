@@ -5,7 +5,7 @@
  */
 export type Mot = { texte: string; debut: number; fin: number; scene: number };
 export type Minutage = { duree: number; mots: Mot[]; scenes: Array<{ debut: number; fin: number }>; voix: string | null; musique?: string | null; /** durée minimale de la vidéo (61,5 s par défaut ; 0 pour un format court) */ dureeMin?: number };
-export type RecitBlocs = { id: string; titre: string; scenes: Array<{ texte: string }>; cloture: string; format?: string; mise_en_scene?: string; episode?: string; /** Bouton like animé (désactivé par défaut) : true, ou { t?, duree? } — voir video/histoire/BoutonLike.tsx */ bouton_like?: boolean | { t?: number; duree?: number } };
+export type RecitBlocs = { id: string; titre: string; scenes: Array<{ texte: string }>; cloture: string; format?: string; mise_en_scene?: string; episode?: string; /** Bouton like animé (désactivé par défaut) : true, ou { t?, duree? } — voir video/histoire/BoutonLike.tsx */ bouton_like?: boolean | { t?: number; duree?: number }; /** Ordonnée (px, canevas 1080×1920) du centre des sous-titres ; défaut 1018 (≈ 53 %). */ sous_titres_y?: number; /** Animation S'ABONNER / cloche / J'AIME calée sur la phrase parlée « Abonne-toi… demain » (voir AppelAbonne.tsx). */ appel_abonne?: boolean };
 
 /** Un plan : scène (indice), mot-repère (indice du mot dans la scène), et `continu` s'il prolonge le plan précédent sans coupe. */
 export type Repere = { id: string; scene: number; mot: number; continu?: boolean };

@@ -142,25 +142,25 @@ export const PLANS: PlanGen[] = [
     const a = A(c, "noe");
     return etat(c, viser(m3(pw(a, [-0.5, 2.6, 6.2]), pw(a, [-0.5, 2.6, 5.0]), k), pw(a, [0, 2.2, 0]), mel(42, 36, k), 0.5, 0.4));
   }),
-  P("s03p3", "Sur les vitres : le train vu du dehors, fenêtres allumées", 2, 7, (c) => {
+  P("s03p3", "Sur les vitres : le train vu du dehors, fenêtres allumées", 2, 4, (c) => {
     const x = NOE_X(c);
     return etat(c, viser([x + 9.0, 3.6, 3.0], [x - 2.0, 3.3, 1.7], 46, 0.5, 0.42));
   }),
-  P("s03p4", "À chaque arrêt : le quai désert par la vitre", 2, 11, (c) => {
+  P("s03p4", "À chaque arrêt : le quai désert par la vitre", 2, 5, (c) => {
     const k = lisse(c.p);
     const gx = dd(c).gareX - dd(c).s(c.T);
     return etat(c, viser(m3([cc(6) - 0.5, 3.2, 2.2], [cc(6) + 0.3, 3.2, 2.2], k), [gx + 38, 2.4, 9.0], 50, 0.5, 0.42));
   }),
-  P("s03p5", "Personne ne monte : l'horloge de la gare, un banc vide", 2, 13, (c) => {
+  P("s03p5", "Personne ne monte : l'horloge de la gare, un banc vide", 2, 7, (c) => {
     const k = lisse(c.p);
     const gx = dd(c).gareX - dd(c).s(c.T);
     return etat(c, viser(m3([cc(3) + 0.6, 2.6, 2.4], [cc(3) + 1.4, 2.8, 2.4], k), [gx + 32, 4.7, 6.4], mel(64, 56, k), 0.5, 0.4));
   }),
-  P("s03p6", "Personne ne descend : le couloir à l'arrêt, vide", 2, 16, (c) => {
+  P("s03p6", "Personne ne descend : le couloir à l'arrêt, vide", 2, 10, (c) => {
     const k = lisse(c.p);
     return etat(c, viser(m3([2.0, 2.9, 0.2], [3.2, 2.9, 0.2], k), [36, 2.6, 0.1], 56, 0.5, 0.42));
   }),
-  P("s03p7", "Et le train repart quand même", 2, 21, (c) => {
+  P("s03p7", "Et le train repart quand même", 2, 15, (c) => {
     const k = lisse(c.p);
     return etat(c, viser(m3([cc(5), 3.4, 2.7], [cc(5) + 1.5, 3.4, 2.9], k), m3([cc(5) + 7, 2.6, 8.0], [cc(5) + 12, 2.8, 8.0], k), 50, 0.5, 0.42));
   }),
@@ -302,17 +302,17 @@ export const PLANS: PlanGen[] = [
     const a = A(c, "jeune");
     return etat(c, viser(m3(pw(a, [0.5, 2.6, -3.9]), pw(a, [0.3, 2.5, -4.4]), k), pw(a, [0, 2.0, 0]), mel(48, 44, k), 0.5, 0.42), { vignette: 0.5 });
   }),
-  P("s07p8", "Depuis, il reprend ce train…", 6, 27, (c) => {
+  P("s07p8", "Depuis, il reprend ce train…", 6, 23, (c) => {
     const k = lisse(c.p);
     const t = A(c, "ctrl");
     return etat(c, viser(m3(pw(t, [-0.8, 2.8, 3.8]), pw(t, [-0.6, 2.8, 3.3]), k), vis(c, "ctrl"), mel(34, 29, k), 0.5, 0.4), { vignette: 0.46 });
   }),
-  P("s07p9", "…chaque nuit : l'homme endormi", 6, 30, (c) => {
+  P("s07p9", "…chaque nuit : l'homme endormi", 6, 26, (c) => {
     const k = lisse(c.p);
     const f = vis(c, "pere");
     return etat(c, viser(m3(ajoute(f, [-2.6, 2.0, 1.4]), ajoute(f, [-2.2, 1.7, 1.0]), k), f, mel(40, 34, k), 0.5, 0.4), { vignette: 0.44 });
   }),
-  P("s07p10", "Au cas où son fils y monterait (Noé)", 6, 35, (c) => {
+  P("s07p10", "Au cas où son fils y monterait (Noé)", 6, 31, (c) => {
     const k = lisse(c.p);
     const a = A(c, "noe");
     return etat(c, viser(m3(pw(a, [0.4, 2.9, 4.2]), pw(a, [0.3, 2.85, 3.6]), k), vis(c, "noe"), mel(36, 30, k), 0.5, 0.4), { vignette: 0.5 });
@@ -388,7 +388,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(m3([cc(9) + 0.6, 3.5, -4.2], [cc(9) + 1.2, 3.8, -4.8], k), [cc(9) + 2.0, 4.0, ZB], mel(50, 44, k), 0.5, 0.42), { vignette: 0.32 });
   }),
-  P("s09p10", "Et toi, qui te garde une place ? (grue finale sur le train lumineux à l'aube)", 8, 37, (c) => {
+  P("s09p10", "Et toi, qui te garde une place ? (grue finale sur le train lumineux à l'aube)", 8, 46, (c) => {
     const k = lisse(c.p);
     return etat(c, viser(m3([118, 14, 30], [150, 24, 46], k), m3([66, 3.8, 0], [52, 6.0, 0], k), mel(50, 56, k), 0.5, 0.42), { vignette: 0.3, secousse: 0 });
   }),

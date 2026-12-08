@@ -9,6 +9,7 @@ import { decouper, dureeBlocs, motsAffiches, planCourant, tempsMot, type Minutag
 import { plansDe } from "./blocs/plans-registre";
 import { sceneDe } from "./blocs/scenes";
 import { BoutonLike, fenetreBoutonLike } from "./BoutonLike";
+import { AppelAbonne, fenetreAppel } from "./AppelAbonne";
 
 ensureFonts();
 
@@ -50,7 +51,7 @@ function largeurEm(texte: string) {
 }
 
 /** Un seul mot à l'écran : très gros, blanc, contour noir épais, centré à ~53 % de la hauteur, sans bandeau. */
-const Mot: React.FC<{ texte: string; age: number }> = ({ texte, age }) => {
+const Mot: React.FC<{ texte: string; age: number; y?: number }> = ({ texte, age, y = 1018 }) => {
   const taille = Math.min(150, Math.floor(930 / Math.max(1, largeurEm(texte))));
   const pop = age < 3 ? 0.86 + 0.14 * Math.min(1, (age + 1) / 3) + (age === 2 ? 0.03 : 0) : 1;
   return (
@@ -59,7 +60,7 @@ const Mot: React.FC<{ texte: string; age: number }> = ({ texte, age }) => {
         position: "absolute",
         left: 0,
         right: 0,
-        top: 1018,
+        top: y,
         height: 0,
         display: "flex",
         alignItems: "center",
@@ -127,6 +128,11 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
   const totalFrames = Math.ceil(duree * fps);
   // bouton like animé : option du récit (désactivée par défaut), jamais en mode miniature ; ne touche ni à la voix ni au minutage
   const like = !miniature ? fenetreBoutonLike(spec.bouton_like, minutage) : null;
+  // sous-titres : ordonnée du centre (défaut ≈ 53 % ; les récits « sous-titres bas » la fixent vers 73 %) ; question finale tenue sur 2 lignes au plus
+  const yST = spec.sous_titres_y ?? 1018;
+  const tailleCloture = spec.sous_titres_y ? Math.min(84, Math.max(40, Math.floor((900 * 2) / (largeurEm(spec.cloture.toUpperCase()) * 1.04)))) : 84;
+  // animation S'ABONNER / cloche / J'AIME : calée sur la phrase parlée « Abonne-toi… demain » (jamais en mode miniature)
+  const appel = !miniature && spec.appel_abonne ? fenetreAppel(mots, duree) : null;
 
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
@@ -143,21 +149,21 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
-      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} />}
+      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} />}
 
       {/* Question finale : reste à l'écran après le dernier mot (même style que les sous-titres, sans bandeau) */}
       {!miniature && cloture > 0 && (
-        <div style={{ position: "absolute", left: 70, right: 70, top: 1018, height: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: cloture }}>
+        <div style={{ position: "absolute", left: 70, right: 70, top: yST, height: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: cloture }}>
           <div
             style={{
               fontFamily: DISPLAY,
               fontWeight: 900,
-              fontSize: 84,
+              fontSize: tailleCloture,
               lineHeight: 1.12,
               textAlign: "center",
               textTransform: "uppercase",
               color: "#FFFFFF",
-              WebkitTextStroke: "14px #000000",
+              WebkitTextStroke: `${Math.round(tailleCloture * 0.167)}px #000000`,
               paintOrder: "stroke fill",
               transform: `scale(${0.94 + 0.06 * cloture})`,
             }}
@@ -168,6 +174,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       )}
 
       {like && <BoutonLike debut={like.debut} duree={like.duree} />}
+      {appel && <AppelAbonne debut={appel.debut} duree={appel.duree} top={Math.max(0, yST - 360)} />}
 
       {!miniature && minutage.voix && <Audio src={staticFile(minutage.voix)} />}
       {!miniature && sons.map((s, i) => (
