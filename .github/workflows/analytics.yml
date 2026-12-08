@@ -52,12 +52,19 @@ jobs:
           CONSIGNE_OUTILS: "Mode automatique (GitHub Actions) : pour lire un fichier utilise Read, Glob ou Grep ; pour écrire, Write ou Edit ; en shell, seulement « npm run fm -- … ». cat, node, curl et les scripts shell sont refusés par conception : ne t'arrête pas sur un refus, utilise l'outil prévu."
         run: |
           if [ "$FORCER" = "true" ] || [ "$(TZ=Europe/Paris date +%u)" = "1" ]; then
+            touch "$RUNNER_TEMP/debut-bilan"
             npx -y @anthropic-ai/claude-code@latest -p "Utilise le skill bilan-performances. $CONSIGNE_OUTILS" \
               --permission-mode dontAsk --permission-prompts none \
               --allowedTools "Bash(npm run fm:*)" "Bash(npm run --silent fm:*)" Read Write Edit Glob Grep \
               --output-format text > bilan.txt || true
-            B=$(ls -t data/rapports/*-bilan.md 2>/dev/null | head -1)
-            [ -n "$B" ] && gh issue create --title "📊 Bilan de la semaine ($(TZ=Europe/Paris date +%F))" --body-file "$B" || true
+            # Seul un bilan écrit pendant ce passage est publié : jamais celui d'une semaine passée sous la date du jour.
+            B=$(find data/rapports -name '*-bilan.md' -newer "$RUNNER_TEMP/debut-bilan" | sort | tail -1)
+            if [ -z "$B" ]; then
+              echo "::error::Bilan de la semaine non produit : Claude Code n'a écrit aucun data/rapports/<date>-bilan.md"
+              tail -n 15 bilan.txt || true
+              exit 1
+            fi
+            gh issue create --title "📊 Bilan de la semaine ($(TZ=Europe/Paris date +%F))" --body-file "$B" || true
           fi
       - name: Enregistrer
         if: always()
