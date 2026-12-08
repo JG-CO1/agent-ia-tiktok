@@ -1674,6 +1674,33 @@
         "permalien": "https://www.instagram.com/reel/DgrctkFha-V/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-08-2-nanoclaw-assistant-equipe-service",
+      "date": "2026-12-08T13:00:00+01:00",
+      "titre": "Idée à tester : un assistant NanoClaw pour une petite équipe",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : installer un assistant NanoClaw dans le Slack d'une petite équipe",
+      "sources": [
+        "https://github.com/nanocoai/nanoclaw",
+        "https://raw.githubusercontent.com/nanocoai/nanoclaw/main/README.md"
+      ],
+      "youtube": {
+        "id": "nMBYTt_Pmzs",
+        "url": "https://youtube.com/shorts/nMBYTt_Pmzs",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7716920880017786883",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18070123067518207",
+        "permalien": "https://www.instagram.com/reel/DgsF7fKRX9d/",
+        "statut": "publie"
+      }
     }
   ]
 }
