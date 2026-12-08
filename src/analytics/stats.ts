@@ -154,17 +154,25 @@ export function enregistrerReleve(releves: EpisodeStats[], depot = depotFichiers
   return Object.keys(episodes).length;
 }
 
+/** Bloc TikTok d'un épisode : les compteurs de la vidéo trouvée dans la liste du compte, sinon la raison de leur absence. */
+export function blocTikTok(postId: string, v: tt.TtVideo | undefined, lues: number, panne: string | null): NonNullable<EpisodeStats["tiktok"]> {
+  if (v) return { id: v.id, vues: v.view_count ?? null, likes: v.like_count ?? null, commentaires: v.comment_count ?? null, partages: v.share_count ?? null };
+  return { id: postId, vues: null, likes: null, commentaires: null, partages: null, note: panne ? `TikTok indisponible : ${panne}` : `vidéo absente des ${lues} dernières du compte` };
+}
+
 export async function collectStats() {
   const c = chaine();
   const hist = readHistory().publications;
   const releves: EpisodeStats[] = [];
   // TikTok : liste des vidéos récentes du compte (pour rapprocher par post_id)
   let ttVideos: tt.TtVideo[] = [];
+  let ttPanne: string | null = null; // liste du compte illisible : la cause va dans la note de chaque vidéo
   if (c.publication.tiktok.actif) {
     try {
       ttVideos = await tt.listVideos(100); // 3 vidéos par jour : 20 ne couvrent qu'une semaine
     } catch (e) {
-      log("warn", "stats", `TikTok indisponible : ${(e as Error).message}`);
+      ttPanne = (e as Error).message;
+      log("warn", "stats", `TikTok indisponible : ${ttPanne}`);
     }
   }
   // Met à jour les statuts TikTok en attente (brouillons publiés depuis l'app) ; aussi fait à chaque passage de publication
@@ -188,9 +196,7 @@ export async function collectStats() {
         ep.diffusion.tiktok = { ...ep.diffusion.tiktok, post_id: v.id };
         saveEpisode(ep);
       }
-      s.tiktok = v
-        ? { id: v.id, vues: v.view_count ?? null, likes: v.like_count ?? null, commentaires: v.comment_count ?? null, partages: v.share_count ?? null }
-        : { id: postId, vues: null, likes: null, commentaires: null, partages: null, note: `vidéo absente des ${ttVideos.length} dernières du compte` };
+      s.tiktok = blocTikTok(postId, v, ttVideos.length, ttPanne);
     }
     const igId = ep.diffusion.instagram?.media_id;
     if (igId) s.instagram = await ig.statsReel(igId);

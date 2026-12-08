@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 process.env.FM_NO_JOURNAL = "1";
-import { enregistrerReleve, type EpisodeStats } from "./stats";
+import { blocTikTok, enregistrerReleve, type EpisodeStats } from "./stats";
 
 type Releve = Record<string, EpisodeStats>;
 
@@ -135,4 +135,25 @@ test("quand il n'y avait rien à mesurer, le relevé est écrit sans erreur", ()
 
   assert.equal(suivis, 2);
   assert.equal(d.ecrits.length, 1);
+});
+
+const SANS_JETON_TIKTOK = "Variable d'environnement manquante : TIKTOK_REFRESH_TOKEN (voir docs/INSTALLATION.md)";
+
+test("TikTok injoignable : le bloc donne la panne, et non une vidéo absente", () => {
+  const bloc = blocTikTok("7716512131369274663", undefined, 0, SANS_JETON_TIKTOK);
+
+  assert.deepEqual(bloc, { id: "7716512131369274663", vues: null, likes: null, commentaires: null, partages: null, note: `TikTok indisponible : ${SANS_JETON_TIKTOK}` });
+});
+
+test("vidéo absente d'une liste bien lue : le bloc dit combien de vidéos ont été regardées", () => {
+  const bloc = blocTikTok("7716512131369274663", undefined, 100, null);
+
+  assert.equal(bloc.vues, null);
+  assert.equal(bloc.note, "vidéo absente des 100 dernières du compte");
+});
+
+test("vidéo trouvée : ses compteurs sont repris, sans note", () => {
+  const bloc = blocTikTok("7716512131369274000", { id: "7716512131369274663", view_count: 512, like_count: 20, comment_count: 1, share_count: 3 }, 100, null);
+
+  assert.deepEqual(bloc, { id: "7716512131369274663", vues: 512, likes: 20, commentaires: 1, partages: 3 });
 });
