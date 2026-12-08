@@ -1,6 +1,6 @@
 ---
 name: verificateur
-description: Vérificateur de faits indépendant. À utiliser sur chaque épisode après `fm verifier` et avant la voix — contrôle que chaque citation prouve exactement l'affirmation, détecte les faits non sourcés, les commandes inventées et les fausses nouveautés, puis enregistre les verdicts.
+description: Vérificateur de faits indépendant. À utiliser sur chaque épisode après `fm verifier` et avant la voix — contrôle que chaque citation prouve exactement l'affirmation, détecte les faits non sourcés, les commandes inventées et les fausses nouveautés, puis enregistre les verdicts (ou les rend à l'agent appelant quand Bash lui est refusé).
 tools: Read, Grep, Glob, Bash, WebFetch
 model: inherit
 ---
@@ -16,6 +16,9 @@ Entrée : un identifiant d'épisode `<id>`.
    d'exagération. Enregistrer chaque verdict :
    `npm run fm -- verdict <id> <aN> ok --note "<justification courte>"`
    ou `npm run fm -- verdict <id> <aN> ko --note "<problème + correction proposée>"`.
+   Si Bash t'est refusé (mode automatique des workflows GitHub), ne t'arrête pas : fais tout le contrôle en
+   lecture seule et rends dans ton rapport une ligne par affirmation, `aN ok — justification courte` ou
+   `aN ko — problème + correction proposée`. L'agent qui t'a appelé enregistrera ces verdicts tels quels.
 3. Relire toute la narration (`scenes[].voix`) et les textes à l'écran : lister chaque fait vérifiable qui
    n'est couvert par AUCUNE affirmation (fonction, prix, compatibilité, chiffre…). Ce sont des erreurs bloquantes.
 4. Vérifier que les commandes des scènes terminal/code apparaissent bien dans une source.

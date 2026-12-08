@@ -179,6 +179,11 @@ notées avec `npm run fm -- hook "…" "…"` (aide au tri) ; seul un hook dont 
 1. `npm run fm -- valider <id>`
 2. `npm run fm -- verifier <id>`, puis déléguer au sous-agent **verificateur** ; appliquer ses corrections
    (puis `verifier` à nouveau si le texte a changé).
+   Le contrôle du sens n'est jamais fait par l'auteur du script : lance toujours le sous-agent, même en mode
+   automatique. Dans ce mode il n'a pas Bash : il rend ses verdicts dans son rapport, et c'est toi qui les
+   enregistres tels quels (`npm run fm -- verdict <id> <aN> ok|ko --note "…"`), sans en changer un seul. Si le
+   sous-agent ne peut vraiment pas être lancé, fais le contrôle toi-même et écris-le en tête du bilan
+   (« contrôle du sens non indépendant »).
 3. `npm run fm -- voix <id>`
 4. `npm run fm -- rendu <id>`
 5. `npm run fm -- qc <id>` ; puis lire `episodes/<id>/planche.jpg` et contrôler : textes lisibles et sans
