@@ -207,8 +207,21 @@
       "id": "o4xTSoe99dI",
       "url": "https://youtube.com/shorts/o4xTSoe99dI",
       "statut": "programme",
-      "verifie_le": "2026-12-05T13:40:24.967Z",
-      "programme_pour": "2026-12-08T07:15:00Z"
+      "programme_pour": "2026-12-08T07:15:00Z",
+      "verifie_le": "2026-12-05T13:40:24.967Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7716827891773966358",
+      "mode": "brouillon",
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-08T07:17:23.363Z"
+    },
+    "instagram": {
+      "conteneur": "18178966318415126",
+      "media_id": "18134314435877115",
+      "permalien": "https://www.instagram.com/reel/DgrctkFha-V/",
+      "statut": "publie",
+      "verifie_le": "2026-12-08T07:18:13.771Z"
     }
   },
   "journal": [
@@ -276,6 +289,11 @@
       "date": "2026-12-05T13:40:24.967Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-08T09:00:00+01:00"
+    },
+    {
+      "date": "2026-12-08T07:18:13.771Z",
+      "etape": "publication",
+      "message": "YouTube : encore private (programmée 2026-12-08T07:15:00Z) | TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgrctkFha-V/"
     }
   ]
 }

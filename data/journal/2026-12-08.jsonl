@@ -1,0 +1,6 @@
+{"date":"2026-12-08T07:14:49.814Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-08T07:14:55.693Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7716827891773966358)"}
+{"date":"2026-12-08T07:18:14.935Z","niveau":"warn","etape":"publication","message":"2026-12-08-1-cc-switch-fournisseurs-claude-code : YouTube : encore private (programmée 2026-12-08T07:15:00Z) | TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DgrctkFha-V/"}
+{"date":"2026-12-08T07:18:14.949Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-08T07:18:17.117Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-08T07:18:17.685Z","niveau":"ok","etape":"legendes","message":"69 légende(s) TikTok, dont 3 brouillon(s) à publier"}
