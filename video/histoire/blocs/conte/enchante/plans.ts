@@ -84,7 +84,7 @@ export const PLANS: PlanGen[] = [
   // ============ SCÈNE 1 — la règle : le panneau, puis la place où tout le monde se serre la main
   P("s01p1", t(PLACE, FOULE + " au fond", "le panneau « RÈGLE N°5 » devant la mairie, puis la place qui se révèle", "recul et montée depuis le panneau", "Lumière : matin doré"), 0, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-12.5, 5.0, 6.5), pt(-4, 7.5, 16.5), k), m3(PANNEAU.centre, pt(-1, 1.8, 0), k), mel(50, 54, k), 0.5, mel(0.3, 0.42, k)), 0.3);
+    return etat(c, viser(m3(pt(-10.2, 3.6, 2.0), pt(-6.5, 6.2, 12.5), k), m3(PANNEAU.centre, pt(-1, 1.8, 0), k), mel(50, 54, k), 0.5, mel(0.3, 0.42, k)), 0.3);
   }),
   P("s01p2", t(PLACE, FOULE, "grue d'ouverture par la rue du sud : toute la place, les couples qui se saluent", "grue descendante dans l'axe de la rue", "Lumière : matin doré"), 0, 6, (c) => {
     const k = lisse(c.p);
