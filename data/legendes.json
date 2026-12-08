@@ -24,7 +24,8 @@
       "titre": "Claude Code 2.1.337 : /plugin install avec une adresse git",
       "format": "actu",
       "heure_tiktok": "2026-12-08T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Claude Code 2.1.337 : /plugin install accepte une adresse git, et le plugin s'utilise tout de suite. Quel plugin tu installerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Quel plugin tu installerais en premier ?"
     },
