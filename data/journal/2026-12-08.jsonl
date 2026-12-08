@@ -660,3 +660,8 @@
 {"date":"2026-12-08T17:18:39.202Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-08T17:18:42.099Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-08T17:18:42.592Z","niveau":"ok","etape":"legendes","message":"72 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-08T18:00:48.048Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-08T18:00:51.617Z","niveau":"ok","etape":"publication","message":"2026-12-08-3-claude-code-2-1-337-plugin-install : "}
+{"date":"2026-12-08T18:00:51.635Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-08T18:00:53.284Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-08-3-claude-code-2-1-337-plugin-install)"}
+{"date":"2026-12-08T18:00:53.986Z","niveau":"ok","etape":"legendes","message":"72 légende(s) TikTok, dont 2 brouillon(s) à publier"}
