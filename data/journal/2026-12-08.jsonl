@@ -205,3 +205,6 @@
 {"date":"2026-12-08T08:22:06.868Z","niveau":"warn","etape":"youtube","message":"Jetons youtube chiffrés avec YOUTUBE_CLIENT_SECRET, absent ici : non utilisés"}
 {"date":"2026-12-08T08:22:06.869Z","niveau":"ok","etape":"stats","message":"63 épisode(s) suivis"}
 {"date":"2026-12-08T08:22:07.248Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-08.md (43 vidéo(s))"}
+{"date":"2026-12-08T08:38:39.123Z","niveau":"ok","etape":"stats","message":"63 épisode(s) suivis"}
+{"date":"2026-12-08T08:38:39.683Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-08.md (43 vidéo(s))"}
+{"date":"2026-12-08T08:38:40.250Z","niveau":"ok","etape":"legendes","message":"69 légende(s) TikTok, dont 2 brouillon(s) à publier (inchangé)"}
