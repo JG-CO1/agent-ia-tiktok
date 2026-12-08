@@ -43,6 +43,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 
 - Production du 07/12 : la release note Claude Platform du 03/12 (provider Terraform, bêta) se cite mot pour mot depuis la page des release notes (apostrophe typographique « We’ve »). Colère > 45 % : raccourcir la scène « limite » plutôt que changer le ton. Lundi sans Trend Radar ni `fm idees` : à lancer d'abord si le temps le permet. Sujets neufs utilisés : PiBot (w01fb0ss/PiBot), gstack (garrytan/gstack, office-hours), provider Terraform.
 
+- Relecture indépendante du 08/12 (vidéos du 8 au 10/12, aucun fait inventé) : la voix ne dit pas « une seule commande » quand le terminal en montre deux (Clipy : `/plugin marketplace add` puis `/plugin install`) ; pour un ajout du changelog, dire où il s'applique quand la source le précise (« Run in background » : sessions Desktop, cloud et Remote Control).
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).
