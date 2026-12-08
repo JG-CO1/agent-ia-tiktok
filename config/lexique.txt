@@ -99,3 +99,7 @@ reuf
 frérot
 frérots
 TDC
+Edit
+Bedrock
+Foundry
+changelog

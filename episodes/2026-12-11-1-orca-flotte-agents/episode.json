@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "id": "2026-12-11-1-orca-flotte-agents",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-11T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Orca : lancer une flotte d'agents Claude Code avec ton propre abonnement",
+  "angle": "Orca, application open source (MIT) qui lance plusieurs agents (Claude Code, Codex…) avec ton propre abonnement, sur ta machine ou à distance, et te laisse demander depuis Slack ou ton téléphone.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer plusieurs agents en même temps, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/stablyai/orca",
+      "titre": "stablyai/orca (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-08",
+      "consultee_le": "2026-12-08T11:55:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Orca permet de lancer une flotte de bots avec ton propre abonnement, par exemple Claude Code",
+      "source": "s1",
+      "citation": "Orca lets you run a fleet of bots with your own subscription",
+      "statut": "verifiee",
+      "note": "Citation exacte du README"
+    },
+    {
+      "id": "a2",
+      "texte": "Tu apportes ton propre Claude Code ou Codex, tes machines locales ou distantes, tes outils",
+      "source": "s1",
+      "citation": "Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools.",
+      "statut": "verifiee",
+      "note": "Citation exacte"
+    },
+    {
+      "id": "a3",
+      "texte": "Tu peux demander depuis Slack ou ton téléphone",
+      "source": "s1",
+      "citation": "Ask from Slack or your phone.",
+      "statut": "verifiee",
+      "note": "Citation exacte"
+    },
+    {
+      "id": "a4",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:stablyai/orca:licence=MIT",
+      "statut": "verifiee",
+      "note": "API GitHub MIT"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt compte plus de 165 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:stablyai/orca:etoiles>=165000",
+      "statut": "verifiee",
+      "note": "API >= 165000"
+    },
+    {
+      "id": "a6",
+      "texte": "Orca est open source",
+      "source": "s1",
+      "citation": "Open source. Bring your own everything",
+      "statut": "verifiee",
+      "note": "README : Open source (ajoutée après relecture du vérificateur ; langage retiré)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer plusieurs agents en même temps, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Orca"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! *Orca* te laisse lancer une flotte de bots avec ton propre abonnement.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "stablyai/orca",
+      "description": "Une flotte de bots avec ton abonnement",
+      "etoiles": 165289,
+      "licence": "MIT",
+      "points": [
+        "Open source",
+        "Claude Code, Codex…"
+      ]
+    },
+    {
+      "id": "apporte",
+      "voix": "Tu apportes *tout* : ton Claude Code, tes machines locales ou distantes, tes outils.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Tu apportes tout",
+      "etapes": [
+        {
+          "titre": "Ton agent",
+          "detail": "Claude Code ou Codex",
+          "icone": "Bot",
+          "sur_mot": "Claude"
+        },
+        {
+          "titre": "Tes machines",
+          "detail": "Locales ou distantes",
+          "icone": "Terminal",
+          "sur_mot": "machines"
+        },
+        {
+          "titre": "Tes outils",
+          "detail": "Les tiens",
+          "icone": "Wrench",
+          "sur_mot": "outils"
+        }
+      ]
+    },
+    {
+      "id": "slack",
+      "voix": "Et tu peux demander depuis *Slack* ou depuis ton téléphone. Pratique, non ? Tu gardes la main, même loin de ton bureau.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Où demander",
+      "items": [
+        {
+          "texte": "Depuis Slack",
+          "icone": "Plug",
+          "etat": "ok",
+          "sur_mot": "Slack"
+        },
+        {
+          "texte": "Depuis ton téléphone",
+          "icone": "Zap",
+          "etat": "ok",
+          "sur_mot": "téléphone"
+        }
+      ]
+    },
+    {
+      "id": "chiffre",
+      "voix": "Le dépôt est en *MIT* et dépasse les 165 000 étoiles. Va voir le README avant d'installer, et lis bien tout ce qu'il te demande d'autoriser.",
+      "ton": "normal",
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 165000,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "étoiles GitHub, licence MIT"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : combien d'agents tu lancerais en même temps ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Orca : une flotte d'agents avec ton abonnement",
+    "description_youtube": "Orca est une application open source (MIT) qui permet de lancer une flotte de bots avec ton propre abonnement : ton Claude Code ou Codex, tes machines locales ou distantes, tes outils. Tu peux demander depuis Slack ou ton téléphone, selon le README. Source : le dépôt GitHub.",
+    "description_tiktok": "Orca lance une flotte d'agents avec ton propre abonnement : Claude Code, Codex, machines locales ou distantes, Slack ou téléphone. Combien d'agents tu lancerais en même temps ?",
+    "hashtags": [
+      "#orca",
+      "#claudecode",
+      "#opensource"
+    ],
+    "tags_youtube": [
+      "orca",
+      "claude code",
+      "agents",
+      "open source",
+      "codex"
+    ],
+    "commentaire_epingle": "Combien d'agents tu lancerais en même temps ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-08T11:54:11.174Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-08T11:54:31.159Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-08T11:54:38.647Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T11:55:47.296Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte; e.g. Claude Code présent dans la source"
+    },
+    {
+      "date": "2026-12-08T11:55:47.595Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation du README, sens identique"
+    },
+    {
+      "date": "2026-12-08T11:55:47.893Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation du README, sens identique"
+    },
+    {
+      "date": "2026-12-08T11:55:48.190Z",
+      "etape": "verificateur",
+      "message": "a4 OK : API licence=MIT, badge MIT dans le README"
+    },
+    {
+      "date": "2026-12-08T11:55:48.490Z",
+      "etape": "verificateur",
+      "message": "a5 OK : API 165293 >= 165000, formulation plus de 165 000 exacte"
+    },
+    {
+      "date": "2026-12-08T11:56:33.283Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T11:56:40.094Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte du README"
+    },
+    {
+      "date": "2026-12-08T11:56:40.396Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte"
+    },
+    {
+      "date": "2026-12-08T11:56:40.688Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte"
+    },
+    {
+      "date": "2026-12-08T11:56:40.985Z",
+      "etape": "verificateur",
+      "message": "a4 OK : API GitHub MIT"
+    },
+    {
+      "date": "2026-12-08T11:56:41.294Z",
+      "etape": "verificateur",
+      "message": "a5 OK : API >= 165000"
+    },
+    {
+      "date": "2026-12-08T11:56:41.594Z",
+      "etape": "verificateur",
+      "message": "a6 OK : README : Open source (ajoutée après relecture du vérificateur ; langage retiré)"
+    },
+    {
+      "date": "2026-12-08T11:56:59.695Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 27.2 s"
+    },
+    {
+      "date": "2026-12-08T12:02:20.202Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (28.1 s) en 274 s"
+    },
+    {
+      "date": "2026-12-08T12:13:58.890Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 29.3 s"
+    },
+    {
+      "date": "2026-12-08T12:14:25.409Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T12:14:37.997Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 31.5 s"
+    },
+    {
+      "date": "2026-12-08T12:19:53.786Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (32.4 s) en 309 s"
+    },
+    {
+      "date": "2026-12-08T12:20:08.322Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

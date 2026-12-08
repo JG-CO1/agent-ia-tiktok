@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "id": "2026-12-11-2-dark-social-attribution-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-11T13:00:00+01:00",
+  "format": "business",
+  "sujet": "dark-social-attribution : une idée de service d'analyse de trafic avec un skill Claude Code",
+  "angle": "Idée à tester : proposer à une petite marque d'estimer le trafic « invisible » (liens retirés, ouverts dans des applis) avec le skill dark-social-attribution, à partir de ses exports CSV, sans promettre de causalité. Aucun revenu promis.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux lancer un petit service pour des marques, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/sarwarner/dark-social-attribution",
+      "titre": "sarwarner/dark-social-attribution (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-05",
+      "consultee_le": "2026-12-08T11:55:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "dark-social-attribution est un skill Claude Code qui reconstitue le trafic non attribué à partir de signaux indirects quand les UTM sous-estiment",
+      "source": "s1",
+      "citation": "A Claude Code Skill that reconstructs unattributed (\"dark social\") traffic, branded-search lift, and conversion spikes from indirect time-series signals when UTM tracking under-reports.",
+      "statut": "verifiee",
+      "note": "Citation exacte du README"
+    },
+    {
+      "id": "a2",
+      "texte": "L'attribution UTM standard sous-estime systématiquement la diffusion sociale à forte intention",
+      "source": "s1",
+      "citation": "Standard UTM attribution systematically undercounts high-intent social distribution",
+      "statut": "verifiee",
+      "note": "systematically = systématiquement"
+    },
+    {
+      "id": "a3",
+      "texte": "Le skill estime sans surestimer la causalité",
+      "source": "s1",
+      "citation": "without overclaiming causality",
+      "statut": "verifiee",
+      "note": "Traduction fidèle"
+    },
+    {
+      "id": "a4",
+      "texte": "Il lit des exports CSV ou JSON locaux",
+      "source": "s1",
+      "citation": "it reads local CSV/JSON exports",
+      "statut": "verifiee",
+      "note": "Exports locaux CSV/JSON"
+    },
+    {
+      "id": "a5",
+      "texte": "Les scripts utilisent Python",
+      "source": "s1",
+      "citation": "Scripts use the Python standard library only (no pandas); run them with `python3`.",
+      "statut": "verifiee",
+      "note": "Python : citation README (ajoutée après relecture ; licence retirée car README et API se contredisent)"
+    },
+    {
+      "id": "a6",
+      "texte": "Les liens sont retirés ou ouverts dans des navigateurs intégrés aux applis",
+      "source": "s1",
+      "citation": "links are stripped, opened in in-app browsers",
+      "statut": "verifiee",
+      "note": "Citation README (ajoutée après relecture)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux lancer un petit service pour des marques, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Idée à tester"
+    },
+    {
+      "id": "repo",
+      "voix": "Mais heureusement, je suis là pour toi ! Ce *skill* Claude Code reconstitue le trafic que tes liens ne voient pas.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "sarwarner/dark-social-attribution",
+      "description": "Skill Claude Code : trafic non attribué",
+      "langage": "Python",
+      "points": [
+        "Skill Claude Code",
+        "Signaux indirects"
+      ]
+    },
+    {
+      "id": "probleme",
+      "voix": "Le souci : l'attribution *UTM* standard sous-estime systématiquement la diffusion sociale à forte intention.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "titre": "Le trafic invisible",
+      "gauche": {
+        "nom": "UTM",
+        "points": [
+          "Liens balisés"
+        ]
+      },
+      "droite": {
+        "nom": "Dark social",
+        "points": [
+          "Liens retirés",
+          "Applis intégrées"
+        ]
+      }
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée à tester : proposer à une petite marque d'analyser ses *exports* CSV avec ce skill.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Une idée de service",
+      "etapes": [
+        {
+          "titre": "Ses exports",
+          "detail": "Fichiers CSV ou JSON locaux",
+          "icone": "FileText",
+          "sur_mot": "exports"
+        },
+        {
+          "titre": "Le skill",
+          "detail": "Dans Claude Code",
+          "icone": "Bot",
+          "sur_mot": "skill"
+        },
+        {
+          "titre": "Un rapport",
+          "detail": "À relire par toi",
+          "icone": "Search",
+          "sur_mot": "relire"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Et sois honnête avec ton client : le skill estime *sans* surestimer la causalité. Pas de promesse magique !",
+      "ton": "normal",
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Estimer, pas prouver",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : à quelle marque tu proposerais ça en premier ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une idée Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Un skill Claude Code pour le trafic invisible",
+    "description_youtube": "dark-social-attribution est un skill Claude Code qui reconstitue le trafic non attribué (« dark social ») à partir de signaux indirects quand le suivi UTM sous-estime. Idée à tester : l'utiliser sur les exports d'une petite marque, en restant honnête : le skill estime sans surestimer la causalité. Aucun revenu n'est promis. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée à tester : un skill Claude Code qui reconstitue le trafic que les UTM ne voient pas, à partir d'exports CSV. À quelle marque tu proposerais ça en premier ?",
+    "hashtags": [
+      "#darksocial",
+      "#claudecode",
+      "#analytics"
+    ],
+    "tags_youtube": [
+      "dark social",
+      "claude code",
+      "skill",
+      "UTM",
+      "analytics"
+    ],
+    "commentaire_epingle": "À quelle marque tu proposerais ça en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-08T11:54:11.174Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-08T11:55:19.225Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-08T11:55:29.279Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T11:56:35.055Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T11:56:41.970Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte du README"
+    },
+    {
+      "date": "2026-12-08T11:56:42.270Z",
+      "etape": "verificateur",
+      "message": "a2 OK : systematically = systématiquement"
+    },
+    {
+      "date": "2026-12-08T11:56:42.568Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Traduction fidèle"
+    },
+    {
+      "date": "2026-12-08T11:56:42.879Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Exports locaux CSV/JSON"
+    },
+    {
+      "date": "2026-12-08T11:56:43.173Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Python : citation README (ajoutée après relecture ; licence retirée car README et API se contredisent)"
+    },
+    {
+      "date": "2026-12-08T11:56:43.473Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Citation README (ajoutée après relecture)"
+    },
+    {
+      "date": "2026-12-08T11:57:13.072Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 31.6 s"
+    },
+    {
+      "date": "2026-12-08T12:07:49.803Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (32.5 s) en 323 s"
+    },
+    {
+      "date": "2026-12-08T12:20:12.599Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

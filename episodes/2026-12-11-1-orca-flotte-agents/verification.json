@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-08T12:14:19.559Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/stablyai/orca",
+      "http": 200,
+      "url_finale": "https://github.com/stablyai/orca",
+      "via": "raw:README (main)",
+      "octets": 21907,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a4",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "verifiee"
+    },
+    {
+      "id": "a5",
+      "citation": "api_ok",
+      "valeur_api": 165326,
+      "statut": "verifiee"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "verifiee"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "repo",
+      "nom": "stablyai/orca",
+      "faits": {
+        "etoiles": 165326,
+        "licence": "MIT",
+        "pousse_le": "2026-12-08T12:13:40Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

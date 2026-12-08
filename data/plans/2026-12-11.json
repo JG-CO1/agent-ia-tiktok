@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Orca : une flotte d'agents avec ton propre abonnement",
+      "angle": "Application open source (MIT) pour lancer plusieurs agents (Claude Code, Codex…) avec ton abonnement, sur machines locales ou distantes, depuis Slack ou le téléphone.",
+      "sources": ["https://github.com/stablyai/orca"],
+      "scores": {"interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 4},
+      "pourquoi": "MIT, plus de 165 000 étoiles (fm repo 08/12), actif le jour même, SKILL.md présents ; présenté comme découverte, pas comme nouveauté."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "dark-social-attribution : idée de service d'analyse de trafic (à tester)",
+      "angle": "Idée à tester : estimer le trafic non attribué d'une petite marque à partir de ses exports CSV avec un skill Claude Code, sans surestimer la causalité.",
+      "sources": ["https://github.com/sarwarner/dark-social-attribution"],
+      "scores": {"interet_fr": 3, "nouveaute": 4, "utilite": 3, "viralite": 3, "explicable_60s": 4, "fiabilite": 4},
+      "pourquoi": "Dépôt créé le 05/12 (251 étoiles), SKILL.md présent ; licence non affichée (README et API se contredisent) ; aucun revenu promis."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Code 2.1.339 : Edit corrigé sur les fins de ligne CRLF/LF, Haiku 5.5 dans /model",
+      "angle": "Entrées du changelog officiel de la 2.1.339 (npm : 07/12), 4 jours à la sortie.",
+      "sources": ["https://code.claude.com/docs/en/changelog", "https://registry.npmjs.org/@anthropic-ai/claude-code"],
+      "scores": {"interet_fr": 4, "nouveaute": 5, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "Version la plus récente, source officielle datée ; 2.1.337 et 2.1.336 déjà traitées."
+    }
+  ],
+  "reserve": [
+    {"format": "decouverte", "titre_de_travail": "blender-ai-mcp-addon (MIT, Windows x64)", "sources": ["https://github.com/okimesem1983/blender-ai-mcp-addon"]},
+    {"format": "actu", "titre_de_travail": "Claude Code 2.1.339 : avertissement sur la fin de la vérification de sécurité du mode auto", "sources": ["https://code.claude.com/docs/en/changelog"]}
+  ]
+}

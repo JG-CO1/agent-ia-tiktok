@@ -1,0 +1,34 @@
+# https://code.claude.com/docs/en/changelog
+# consulté le 2026-12-08T11:56:35.673Z via http
+
+[source volumineuse (1569915 caractères) : extraits autour des citations]
+
+…session’s without being asked
+ Improved memory use, especially in folders with very many files, such as a home folder
+ Improved Claude’s multiple-choice questions: type on any option to answer in your own words, and Esc moves what you typed to the prompt
+ Improved switching to auto mode during a reply when connected to Anthropic directly: fewer of its remaining edits and commands ask for approval
+ Improved recovery on Vertex and Foundry when a server error cuts off a response: claude -p and subagents now wait between retries and retry up to the retry limit
+ [VSCode] Improved the @ file list in the new look: it now lists files outside the workspace for paths such as @~/ and @../ , and finds names with spaces
+ [VSCode] Improved the session list in the new look: search also finds text in messages, and the menus have Delete for sessions and Archive Sessions for groups
+ [VSCode] Improved startup: the message box of a new or reopened session appears sooner while other extensions are starting
+ [VSCode] Improved speed when Claude edits a file and then runs a command: the command often no longer waits for the editor to look for problems
+ [Claude Code on the web] Improved the error when a cloud session can’t clone a GitHub repository: it can now name single sign-on, an IP allow list or a missing GitHub connection as the cause
+ Show 69 bug fixes
+ Fixed worktrees being removed although work had just been saved in them, a workflow was running in them, or the session was launched in them
+ Fixed Edit rewriting every line ending in files that mix CRLF and LF
+ Fixed a partly shown reply disappearing when the connection drops and Claude can’t finish it
+ Fixed the first message after a pause, or after resuming a session, occasionally being sent twice and counted twice toward usage
+ Fixed /btw after a break making your next message pay for the whole conversation again; it now follows promptCacheTtl , not subagentPromptCacheTtl 
+ Fixed recurring scheduled tasks skipping a run after a resume or restart, and firing extra times on */11 and */55 minute schedules
+ Fixed conversations not being saved on encrypted Linux home folders when the project path is long
+ Fixed text that you paste, dictate or type in Japanese, Chinese or Korean at a permission prompt being lost: it now goes to your message
+ Fixed Ctrl+C and Ctrl+D doing nothing at permission prompts, in MCP server forms and in claude setup-token : pressed twice, they now cancel or exit
+ Fixed more menus, lists and forms ignoring keys and clicks just after they open, and background sessions on Windows doing the same
+ Fixed a multi-line paste being sent line by line when a slow connection interrupts it
+ Fixed Page Up skipping messages in a fullscreen session reopened after a compaction
+ Fixed the mouse wheel scrolling lists and panels that the pointer isn’t over in fullscreen
+ Fixed a middle click pasting twice in fullscreen in the VS Code and JetBrains terminals on Linux
+ Fixed Ctrl+B not moving a command to the background when pressed in the command’s first seconds
+ Fixed usage limi…
+
+… 2.0.47 2.0.46 2.0.45 2.0.43 2.0.42 2.0.41 2.0.37 2.0.36 2.0.35 2.0.34 2.0.33 2.0.32 2.0.31 2.0.30 2.0.28 2.0.27 2.0.25 2.0.24 2.0.22 2.0.21 2.0.20 2.0.19 2.0.17 2.0.15 2.0.14 2.0.13 2.0.12 2.0.11 2.0.10 2.0.9 2.0.8 2.0.5 2.0.1 2.0.0 1.0.126 1.0.124 1.0.123 1.0.120 1.0.119 1.0.117 1.0.115 1.0.113 1.0.112 1.0.111 1.0.110 1.0.109 1.0.106 1.0.97 1.0.94 1.0.93 1.0.90 1.0.88 1.0.86 1.0.85 1.0.84 1.0.83 1.0.82 1.0.81 1.0.80 1.0.77 1.0.73 1.0.72 1.0.71 1.0.70 1.0.69 1.0.68 1.0.65 1.0.64 1.0.63 1.0.62 1.0.61 1.0.60 1.0.59 1.0.58 1.0.57 1.0.56 1.0.55 1.0.54 1.0.53 1.0.52 1.0.51 1.0.48 1.0.45 1.0.44 1.0.43 1.0.42 1.0.41 1.0.40 1.0.39 1.0.38 1.0.37 1.0.36 1.0.35 1.0.34 1.0.33 1.0.32 1.0.31 1.0.30 1.0.29 1.0.28 1.0.27 1.0.25 1.0.24 1.0.23 1.0.22 1.0.21 1.0.18 1.0.17 1.0.11 1.0.10 1.0.8 1.0.7 1.0.6 1.0.4 1.0.1 1.0.0 0.2.125 0.2.117 0.2.108 0.2.107 0.2.106 0.2.105 0.2.102 0.2.100 0.2.98 0.2.96 0.2.93 0.2.82 0.2.75 0.2.74 0.2.72 0.2.70 0.2.69 0.2.67 0.2.66 0.2.63 0.2.61 0.2.59 0.2.54 0.2.53 0.2.50 0.2.49 0.2.47 0.2.44 0.2.41 0.2.37 0.2.36 0.2.34 0.2.32 0.2.31 0.2.30 0.2.26 0.2.21 getting started claude code changelog copy page copy page release notes for claude code, including new features, improvements, and bug fixes by version. copy page copy page this page is generated from the changelog.md on github. longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed. run claude --version to check your installed version. 2.1.339 december 7, 2026 added added haiku 5.5 to /model on bedrock, vertex and foundry added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy added a "don't ask again" choice to the "this session belongs to another account" dialog, and claudecodedisableaccountdialog=1 to turn the dialog off (anthropics/claude-code 113656) added remote control, /background and /fork to code mode added view live output to running commands in remote control sessions added a warning that auto mode's built-in safety check is ending, in sessions that connect to anthropic directly or through a gateway and don't get the server-side check that replaces it added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to anthropic directly or through a gateway mods: added messages, tools and a from option to $.model.complete and $.model.stream; from continues a conversation from its cached prefix self-hosted runner: added a startup warning when the host config can't be copied; fix the cause before you next update [vscode] added suggested tasks in the new look: claude can suggest a follow-up, and one click starts it in a new session [vscode] added find to the chat in the new look, with ctrl+f (cmd+f on macos) [vscode] added a way for claude to rename its session in the new look, when you ask or when the topic has clearly changed [vscode] added forms to the new look for answering mcp servers…

@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "id": "2026-12-11-3-claude-code-2-1-339-edit-crlf",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-11T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Code 2.1.339 : Edit ne réécrit plus toutes les fins de ligne",
+  "angle": "Entrées du changelog officiel de la version 2.1.339 : correctif de l'outil Edit sur les fichiers qui mélangent CRLF et LF, et Haiku 5.5 dans /model sur Bedrock, Vertex et Foundry. Aucun texte lié au jour de production.",
+  "accroche": "ARRÊTE DE SCROLLER !!! Tu veux que Claude Code arrête de tout réécrire dans tes fichiers, mais tu scrolles bêtement ? REGARDE ÇA !",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "titre": "Changelog officiel de Claude Code",
+      "type": "officielle",
+      "date_publication": "2026-12-07",
+      "consultee_le": "2026-12-08T11:56:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "titre": "Paquet npm @anthropic-ai/claude-code",
+      "type": "documentation",
+      "consultee_le": "2026-12-08T11:56:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "La version 2.1.339 corrige Edit qui réécrivait chaque fin de ligne dans les fichiers mélangeant CRLF et LF",
+      "source": "s1",
+      "citation": "Fixed Edit rewriting every line ending in files that mix CRLF and LF",
+      "statut": "verifiee",
+      "note": "Entrée 2.1.339 du changelog"
+    },
+    {
+      "id": "a2",
+      "texte": "La version 2.1.339 ajoute Haiku 5.5 à /model sur Bedrock, Vertex et Foundry",
+      "source": "s1",
+      "citation": "Added Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry",
+      "statut": "verifiee",
+      "note": "Entrée 2.1.339 du changelog"
+    },
+    {
+      "id": "a3",
+      "texte": "La version 2.1.339 est publiée sur npm début décembre 2026",
+      "source": "s2",
+      "citation": "api:npm:@anthropic-ai/claude-code@2.1.339:publie=2026-12-07",
+      "statut": "verifiee",
+      "note": "npm publié 2026-12-07"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "accroche",
+      "voix": "ARRÊTE DE *SCROLLER* !!! Tu veux que Claude Code arrête de tout réécrire dans tes fichiers, mais tu scrolles bêtement ? REGARDE ÇA !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "sources": [
+        "s1"
+      ],
+      "type": "accroche",
+      "titre": "ARRÊTE DE SCROLLER",
+      "surligne": [
+        "SCROLLER"
+      ],
+      "sur_titre": "Claude Code 2.1.339"
+    },
+    {
+      "id": "nouveaute",
+      "voix": "Mais heureusement, je suis là pour toi ! Claude Code *2.1.339* corrige un vrai défaut de l'outil Edit.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Correctif de l'outil Edit",
+      "icone": "Wrench"
+    },
+    {
+      "id": "bug",
+      "voix": "Avant, Edit réécrivait *chaque* fin de ligne dans les fichiers qui mélangent CRLF et LF.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "titre": "Fichiers CRLF et LF mélangés",
+      "gauche": {
+        "nom": "Avant",
+        "points": [
+          "Tout réécrit"
+        ]
+      },
+      "droite": {
+        "nom": "2.1.339",
+        "points": [
+          "Corrigé"
+        ]
+      }
+    },
+    {
+      "id": "haiku",
+      "voix": "Autre ajout : *Haiku 5.5* arrive dans slash model, sur Bedrock, Vertex et Foundry.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Haiku 5.5 dans /model",
+      "items": [
+        {
+          "texte": "Bedrock",
+          "icone": "Brain",
+          "etat": "ok",
+          "sur_mot": "Bedrock"
+        },
+        {
+          "texte": "Vertex",
+          "icone": "Brain",
+          "etat": "ok",
+          "sur_mot": "Vertex"
+        },
+        {
+          "texte": "Foundry",
+          "icone": "Brain",
+          "etat": "ok",
+          "sur_mot": "Foundry"
+        }
+      ]
+    },
+    {
+      "id": "conseil",
+      "voix": "Si tes fichiers mélangent *CRLF* et LF, mets à jour vers la 2.1.339 !",
+      "ton": "normal",
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Mets à jour",
+      "icone": "Zap"
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-moi en commentaire : tu travailles sous Windows ou sous Mac ? Abonne-toi, et à demain !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une actu Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude Code 2.1.339 : Edit corrigé sur CRLF/LF",
+    "description_youtube": "D'après le changelog officiel de Claude Code, la version 2.1.339 corrige l'outil Edit qui réécrivait chaque fin de ligne dans les fichiers mélangeant CRLF et LF. Elle ajoute aussi Haiku 5.5 à /model sur Bedrock, Vertex et Foundry. Source : le changelog officiel de Claude Code.",
+    "description_tiktok": "Claude Code 2.1.339 : Edit ne réécrit plus toutes les fins de ligne des fichiers CRLF/LF mélangés, et Haiku 5.5 arrive dans /model sur Bedrock, Vertex et Foundry. Tu travailles sous Windows ou sous Mac ?",
+    "hashtags": [
+      "#claudecode",
+      "#haiku",
+      "#anthropic"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "2.1.339",
+      "Edit",
+      "CRLF",
+      "haiku 5.5",
+      "changelog"
+    ],
+    "commentaire_epingle": "Tu travailles sous Windows ou sous Mac ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-08T11:54:11.174Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-08T11:55:19.568Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-08T11:55:30.506Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T11:55:54.905Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte dans le changelog 2.1.339 (7 déc 2026). 'Avant... réécrivait chaque fin de ligne' fidèle."
+    },
+    {
+      "date": "2026-12-08T11:55:55.474Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Section 2.1.339 : 'added haiku 5.5 to /model on bedrock, vertex and foundry'. Fidèle."
+    },
+    {
+      "date": "2026-12-08T11:55:56.094Z",
+      "etape": "verificateur",
+      "message": "a3 OK : npm time 2.1.339 = 2026-12-07T19:41Z, donc début décembre 2026 et < 21 jours."
+    },
+    {
+      "date": "2026-12-08T11:56:36.635Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-08T11:56:43.806Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Entrée 2.1.339 du changelog"
+    },
+    {
+      "date": "2026-12-08T11:56:44.108Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Entrée 2.1.339 du changelog"
+    },
+    {
+      "date": "2026-12-08T11:56:44.410Z",
+      "etape": "verificateur",
+      "message": "a3 OK : npm publié 2026-12-07"
+    },
+    {
+      "date": "2026-12-08T11:57:26.356Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 32.7 s"
+    },
+    {
+      "date": "2026-12-08T12:13:41.059Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (33.6 s) en 337 s"
+    },
+    {
+      "date": "2026-12-08T12:20:17.063Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
