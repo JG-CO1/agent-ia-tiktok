@@ -33,6 +33,7 @@ import { PLANS as PLANS_BROUILLARD } from "./conte/brouillard/plans";
 import { PLANS as PLANS_LONGUE } from "./conte/longue/plans";
 import { PLANS as PLANS_HOPITAL } from "./conte/hopital/plans";
 import { PLANS as PLANS_RIVES } from "./conte/rives/plans";
+import { PLANS as PLANS_DOUDOU } from "./conte/doudou/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
 export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
@@ -70,5 +71,6 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "messages") return PLANS_MESSAGES;
   if (nom === "hopital") return PLANS_HOPITAL;
   if (nom === "rives") return PLANS_RIVES;
-  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : hopital, ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire)`);
+  if (nom === "doudou") return PLANS_DOUDOU;
+  throw new Error(`Mise en scène inconnue : « ${nom} » (connues : doudou, hopital, ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire)`);
 }

@@ -61,6 +61,9 @@ export type Pose = {
   torse?: number;
   /** tête : lacet (vers sa gauche +), tangage (vers le bas +) */
   tete?: [number, number];
+  /** facultatif (danse « allo doudou ») : bascule latérale du buste autour du bassin, et inclinaison latérale de la tête (rad) */
+  roulis?: number;
+  roulisTete?: number;
   brasG: Membre;
   brasD: Membre;
   jambeG: Membre;
@@ -225,7 +228,7 @@ export const Avatar: React.FC<AvatarProps> = ({ p, ry = 0, pose, tenue, emotion 
         {tenue.robe && <Bloc p={[0, -0.08, 0]} s={[1.0, 0.66, 0.56]} c={tenue.robe} t={t} />}
         <Jambe cote={1} m={pose.jambeG} bas={tenue.bas} bas2={tenue.bas2 ?? tenue.bas} chaussures={tenue.chaussures} t={t} />
         <Jambe cote={-1} m={pose.jambeD} bas={tenue.bas} bas2={tenue.bas2 ?? tenue.bas} chaussures={tenue.chaussures} t={t} />
-        <group rotation={[pose.torse ?? 0, 0, 0]}>
+        <group rotation={[pose.torse ?? 0, 0, pose.roulis ?? 0]}>
           <Bloc p={[0, 0.5, 0]} s={[0.92, 1.0, 0.46]} c={tenue.haut} t={t} />
           {tenue.genre === "joueur" && (
             <>
@@ -264,7 +267,7 @@ export const Avatar: React.FC<AvatarProps> = ({ p, ry = 0, pose, tenue, emotion 
           <Bras cote={1} m={pose.brasG} haut={tenue.haut} peau={tenue.peau} t={t} objet={mainG} manche={manche} />
           <Bras cote={-1} m={pose.brasD} haut={tenue.haut} peau={tenue.peau} t={t} objet={mainD} manche={manche} />
           {/* tête */}
-          <group position={[0, 1.0, 0]} rotation={[tangage, lacet, 0, "YXZ"]}>
+          <group position={[0, 1.0, 0]} rotation={[tangage, lacet, pose.roulisTete ?? 0, "YXZ"]}>
             <Bloc p={[0, 0.4, 0]} s={[0.8, 0.8, 0.8]} c={tenue.peau} t={t} />
             <mesh position={[0, 0.4, 0.402]}>
               <planeGeometry args={[0.8, 0.8]} />
