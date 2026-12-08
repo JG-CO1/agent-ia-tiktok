@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * Calculs d'horloge des workflows GitHub. Sans dépendance : tourne avant `npm ci`.
+ * Calculs des workflows GitHub (horloge, état d'une journée). Sans dépendance : tourne avant `npm ci`.
  *
  *   node scripts/horloge.mjs date-production
  *       -> la date (AAAA-MM-JJ) à produire quand « Production quotidienne » est lancée sans date.
  *   node scripts/horloge.mjs relais [date ISO du dernier passage de « Publication »]
  *       -> lignes `cle=valeur` pour $GITHUB_OUTPUT (workflow « Relais des créneaux »).
+ *   node scripts/horloge.mjs revue AAAA-MM-JJ
+ *       -> une ligne « action identifiant » par vidéo de cette journée à envoyer en revue (`envoyer`) ou, en mode
+ *          autonome, restée en revue après une approbation automatique en échec (`approuver`).
  *
  * Pour les tests, la variable MAINTENANT (date ISO) remplace l'heure réelle.
  */
@@ -73,6 +76,40 @@ export function journeeVide(date, racine = ".") {
   if (existsSync(`${racine}/data/plans/${date}-bilan.md`)) return false;
   if (!existsSync(`${racine}/episodes`)) return true;
   return !readdirSync(`${racine}/episodes`).some((d) => d.startsWith(`${date}-`) && existsSync(`${racine}/episodes/${d}/episode.json`));
+}
+
+// ───────────────────────────── Envoi en revue (Production) ─────────────────────────────
+
+/**
+ * Ce qu'il reste à faire pour un épisode à l'étape « Envoi en revue » de la Production :
+ *   "envoyer"   : prêt (statut qc_ok, contrôle qualité publiable) et jamais envoyé -> YouTube privé + issue de revue,
+ *                 puis approbation si le mode est autonome ;
+ *   "approuver" : déjà envoyé mais resté « en_revue » alors que le mode est autonome (l'approbation automatique a
+ *                 échoué : erreur passagère de YouTube) -> approbation seule, la vidéo n'est pas renvoyée ;
+ *   null        : rien (déjà programmé ou publié, rejeté, pas fini, pas publiable, ou — en mode « approbation » —
+ *                 en attente de la décision du propriétaire).
+ * Constaté le 7/12/2026 : YouTube répond 503 pendant l'approbation de la vidéo du 10/12 à 8 h 15 ; elle restait
+ * « en_revue » (YouTube privé, sans date) et plus aucun passage ne la programmait.
+ */
+export function actionRevue({ statut, publiable, mode }) {
+  if (statut === "qc_ok") return publiable ? "envoyer" : null;
+  if (statut === "en_revue" && mode === "autonome") return "approuver";
+  return null;
+}
+
+const lireJson = (fichier) => (existsSync(fichier) ? JSON.parse(readFileSync(fichier, "utf8")) : null);
+
+/** Épisodes de la journée `date` qui demandent une action à l'étape « Envoi en revue », dans l'ordre des créneaux. */
+export function revueAFaire(date, mode, racine = ".") {
+  if (!existsSync(`${racine}/episodes`)) return [];
+  const aFaire = [];
+  for (const id of readdirSync(`${racine}/episodes`).filter((d) => d.startsWith(`${date}-`))) {
+    const episode = lireJson(`${racine}/episodes/${id}/episode.json`);
+    if (!episode) continue;
+    const action = actionRevue({ statut: episode.statut, publiable: lireJson(`${racine}/episodes/${id}/qc.json`)?.publiable === true, mode });
+    if (action) aFaire.push({ id, action });
+  }
+  return aFaire;
 }
 
 // ───────────────────────────── Relais des créneaux ─────────────────────────────
@@ -154,8 +191,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`publier=${oui(plan.publier)}`);
     console.log(`produire=${oui(plan.produire)}`);
     console.log(`prochain=${plan.prochain}`);
+  } else if (commande === "revue" && /^\d{4}-\d{2}-\d{2}$/.test(argument ?? "")) {
+    for (const { id, action } of revueAFaire(argument, config.publication?.mode)) console.log(`${action} ${id}`);
   } else {
-    console.error("Usage : node scripts/horloge.mjs date-production | relais [date ISO du dernier passage]");
+    console.error("Usage : node scripts/horloge.mjs date-production | relais [date ISO du dernier passage] | revue AAAA-MM-JJ");
     process.exit(2);
   }
 }

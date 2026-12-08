@@ -278,6 +278,9 @@ durée du compte dans `INSTAGRAM_ACCESS_TOKEN` (60 jours, renouvelé au-delà de
 nom), promesse, créneaux (9 h / 13 h / 19 h, Europe/Paris), `horaires` (heure propre à chaque plateforme pour chaque
 créneau ; TikTok et Instagram partent aux passages de *Publication* qui suivent l'heure : hh:17, puis hh:29, hh:41, hh:53 aux heures des créneaux), formats par créneau,
 durées, voix, musique, mode de publication (`approbation` puis `autonome` quand tout est fiable).
+En mode `autonome`, une vidéo dont l'approbation automatique échoue (erreur passagère de YouTube) reste « en revue » :
+les passages suivants de *Production quotidienne* qui visent la même journée la programment à nouveau, sans la renvoyer.
+Pour la reprendre tout de suite : lancer *Production quotidienne* avec sa date.
 
 ## 8. Premier essai complet
 

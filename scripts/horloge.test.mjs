@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { dateAProduire, heuresDesCreneaux, instant, jourEtHeure, passages, planRelais, plusJours } from "./horloge.mjs";
+import { actionRevue, dateAProduire, heuresDesCreneaux, instant, jourEtHeure, passages, planRelais, plusJours, revueAFaire } from "./horloge.mjs";
 
 const tz = "Europe/Paris";
 const config = {
@@ -87,4 +92,117 @@ test("relais : au démarrage, un passage manqué depuis le dernier run est rattr
   // rien de prévu depuis plus de 12 h (ex. horaires regroupés le matin) : pas de rattrapage tardif
   const matin = { fuseau: tz, horaires: { tiktok: { matin: "08:15" } } };
   assert.equal(planRelais(matin, paris("2026-12-04T22:00:00+01:00"), null).rattrapage, false);
+});
+
+// ───────────────────────────── Envoi en revue (Production) ─────────────────────────────
+
+test("revue : en mode autonome, une vidéo restée « en_revue » est à approuver de nouveau, sans la renvoyer", () => {
+  // constaté le 7/12/2026 : YouTube répond 503 pendant l'approbation automatique, la vidéo du 10/12 à 8 h 15 reste « en_revue »
+  assert.equal(actionRevue({ statut: "en_revue", publiable: true, mode: "autonome" }), "approuver");
+});
+
+test("revue : en mode « approbation », une vidéo « en_revue » attend la décision du propriétaire", () => {
+  assert.equal(actionRevue({ statut: "en_revue", publiable: true, mode: "approbation" }), null);
+});
+
+test("revue : une vidéo prête et jamais envoyée est à envoyer, si son contrôle qualité est publiable", () => {
+  assert.equal(actionRevue({ statut: "qc_ok", publiable: true, mode: "autonome" }), "envoyer");
+  assert.equal(actionRevue({ statut: "qc_ok", publiable: true, mode: "approbation" }), "envoyer");
+  assert.equal(actionRevue({ statut: "qc_ok", publiable: false, mode: "autonome" }), null);
+});
+
+test("revue : une vidéo déjà programmée, publiée, rejetée ou pas finie n'est ni renvoyée ni approuvée", () => {
+  for (const statut of ["approuve", "programme", "publie", "rejete", "rendu", "voix", "brouillon"]) {
+    assert.equal(actionRevue({ statut, publiable: true, mode: "autonome" }), null, statut);
+  }
+});
+
+/** Dépôt temporaire : un dossier par épisode, avec son statut et, s'il est donné, le verdict du contrôle qualité. */
+function depotTemporaire(episodes) {
+  const racine = mkdtempSync(join(tmpdir(), "fm-revue-"));
+  for (const [id, { statut, publiable }] of Object.entries(episodes)) {
+    mkdirSync(join(racine, "episodes", id), { recursive: true });
+    if (statut) writeFileSync(join(racine, "episodes", id, "episode.json"), JSON.stringify({ id, statut }));
+    if (publiable !== undefined) writeFileSync(join(racine, "episodes", id, "qc.json"), JSON.stringify({ publiable }));
+  }
+  return racine;
+}
+
+test("revue : la liste d'une journée ne garde que les vidéos à envoyer ou à approuver, dans l'ordre des créneaux", () => {
+  // la journée du 10/12/2026 telle qu'elle est restée après l'erreur 503, plus une vidéo prête jamais envoyée
+  const racine = depotTemporaire({
+    "2026-12-10-3-claude-enterprise-file-checks": { statut: "qc_ok", publiable: true },
+    "2026-12-10-1-walle-nettoyage-agents": { statut: "en_revue", publiable: true },
+    "2026-12-10-2-blueprint-visites-3d-service": { statut: "programme", publiable: true },
+    "2026-12-10-3-claude-code-2-1-337-skill-arriere-plan": { statut: "rejete" },
+    "2026-12-10-2-dossier-sans-episode": {},
+    "2026-12-11-1-autre-journee": { statut: "qc_ok", publiable: true },
+  });
+  try {
+    assert.deepEqual(revueAFaire("2026-12-10", "autonome", racine), [
+      { id: "2026-12-10-1-walle-nettoyage-agents", action: "approuver" },
+      { id: "2026-12-10-3-claude-enterprise-file-checks", action: "envoyer" },
+    ]);
+    assert.deepEqual(revueAFaire("2026-12-10", "approbation", racine), [{ id: "2026-12-10-3-claude-enterprise-file-checks", action: "envoyer" }]);
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+  }
+});
+
+test("revue : une vidéo prête dont le contrôle qualité manque ou n'est pas publiable n'est pas envoyée", () => {
+  const racine = depotTemporaire({
+    "2026-12-10-1-sans-controle": { statut: "qc_ok" },
+    "2026-12-10-2-controle-refuse": { statut: "qc_ok", publiable: false },
+  });
+  try {
+    assert.deepEqual(revueAFaire("2026-12-10", "autonome", racine), []);
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+  }
+});
+
+test("revue : une journée sans épisode, ou un dépôt sans dossier d'épisodes, ne demande rien", () => {
+  const racine = depotTemporaire({ "2026-12-09-1-la-veille": { statut: "en_revue", publiable: true } });
+  const vide = mkdtempSync(join(tmpdir(), "fm-revue-vide-"));
+  try {
+    assert.deepEqual(revueAFaire("2026-12-10", "autonome", racine), []);
+    assert.deepEqual(revueAFaire("2026-12-10", "autonome", vide), []);
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+    rmSync(vide, { recursive: true, force: true });
+  }
+});
+
+test("revue : la commande écrit « action identifiant », une ligne par vidéo, avec le mode lu dans config/chaine.json", () => {
+  const racine = depotTemporaire({
+    "2026-12-10-1-walle-nettoyage-agents": { statut: "en_revue", publiable: true },
+    "2026-12-10-2-blueprint-visites-3d-service": { statut: "programme", publiable: true },
+    "2026-12-10-3-claude-enterprise-file-checks": { statut: "qc_ok", publiable: true },
+  });
+  const script = fileURLToPath(new URL("./horloge.mjs", import.meta.url));
+  const lancer = (mode) => {
+    mkdirSync(join(racine, "config"), { recursive: true });
+    writeFileSync(join(racine, "config", "chaine.json"), JSON.stringify({ publication: { mode } }));
+    return execFileSync(process.execPath, [script, "revue", "2026-12-10"], { cwd: racine, encoding: "utf8" });
+  };
+  try {
+    assert.equal(lancer("autonome"), "approuver 2026-12-10-1-walle-nettoyage-agents\nenvoyer 2026-12-10-3-claude-enterprise-file-checks\n");
+    assert.equal(lancer("approbation"), "envoyer 2026-12-10-3-claude-enterprise-file-checks\n");
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+  }
+});
+
+test("revue : la commande n'écrit rien quand la journée ne demande rien, et refuse une date mal formée", () => {
+  const racine = depotTemporaire({ "2026-12-10-2-blueprint-visites-3d-service": { statut: "programme", publiable: true } });
+  mkdirSync(join(racine, "config"), { recursive: true });
+  writeFileSync(join(racine, "config", "chaine.json"), JSON.stringify({ publication: { mode: "autonome" } }));
+  const script = fileURLToPath(new URL("./horloge.mjs", import.meta.url));
+  try {
+    assert.equal(execFileSync(process.execPath, [script, "revue", "2026-12-10"], { cwd: racine, encoding: "utf8" }), "");
+    assert.throws(() => execFileSync(process.execPath, [script, "revue", "demain"], { cwd: racine, encoding: "utf8", stdio: "pipe" }), /Usage/);
+    assert.throws(() => execFileSync(process.execPath, [script, "revue"], { cwd: racine, encoding: "utf8", stdio: "pipe" }), /Usage/);
+  } finally {
+    rmSync(racine, { recursive: true, force: true });
+  }
 });
