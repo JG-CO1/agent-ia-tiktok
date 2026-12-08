@@ -47,13 +47,23 @@ if (conf.regle) {
   if (fs.readFileSync(path.resolve("histoires/compteur-regles.txt"), "utf8").trim() !== "5") throw new Error("Le compteur de règles doit valoir 5");
 }
 
+// ---- animation d'appel (même règle que video/histoire/AppelAbonne.tsx : fenêtre de 3 à 4 s qui démarre sur le mot « Abonne-toi »)
+const minAll = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8")) as { mots: Array<{ texte: string; debut: number; fin: number }> };
+const nrm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+const iA = minAll.mots.findIndex((m) => nrm(m.texte) === "abonnetoi");
+if (iA < 0) throw new Error("Le mot « Abonne-toi » est absent du minutage");
+const iD = minAll.mots.findIndex((m, j) => j >= iA && nrm(m.texte) === "demain");
+const aDebut = Math.max(0, minAll.mots[iA].debut - 0.05);
+const aDuree = Math.min(4, Math.max(3, minAll.mots[iD].fin - aDebut + 0.25));
+const textAppel = `ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : de ${tc(aDebut)} à ${tc(aDebut + aDuree)} (${aDuree.toFixed(1)} s), calée sur la phrase « Abonne-toi, sinon la ville t'oubliera. Règle numéro six, demain. ». Un bouton rouge arrondi « S'ABONNER » glisse depuis la gauche et fait un léger rebond ; un curseur clique et le bouton passe en gris « ✓ ABONNÉ » ; une cloche jaune apparaît et se balance ; un pouce levé « J'AIME » apparaît et pulse. Placement : bande juste au-dessus des sous-titres, entre 54 % et 67 % de la hauteur, largeur utile 70–908 px sur 1080 (les 12 % de droite et les 20 % du bas restent libres).`;
+const textST = "SOUS-TITRES : un mot à la fois, gros, blanc à contour noir épais, centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. La question finale reste affichée sur 2 lignes au plus.";
 fs.mkdirSync(out, { recursive: true });
 fs.copyFileSync(path.join(src, "final.mp4"), path.join(out, "video_finale.mp4"));
 const L = [`SCRIPT — ${pub.titre}`, "", `NARRATION INTÉGRALE (${mots} mots)`, "", tous, "", "DÉCOUPAGE SCÈNE PAR SCÈNE"];
 recit.scenes.forEach((s, i) => L.push("", `Scène ${i + 1} — ${s.titre ?? ""} (${tc(min.scenes[i].debut)} → ${tc(min.scenes[i].fin)}, ${(min.scenes[i].fin - min.scenes[i].debut).toFixed(1)} s)`, s.texte));
-L.push("", "TWIST", recit.twist ?? "", "", "QUESTION FINALE", recit.cloture, "");
+L.push("", "TWIST", recit.twist ?? "", "", "QUESTION FINALE", recit.cloture, "", textST, "", textAppel, "");
 fs.writeFileSync(path.join(out, "script.txt"), L.join("\n"));
-fs.writeFileSync(path.join(out, "storyboard.txt"), sansMd(fs.readFileSync(path.join(src, "storyboard.md"), "utf8")));
+fs.writeFileSync(path.join(out, "storyboard.txt"), sansMd(fs.readFileSync(path.join(src, "storyboard.md"), "utf8")) + "\n\nSURCOUCHES (communes aux plans)\n" + textST + "\n" + textAppel + "\n");
 const bio = [pub.bio.join(" "), pub.question, pub.rappel, pub.hashtags.join(" ")].join("\n");
 fs.writeFileSync(path.join(out, "publication.txt"), [`TITRE (${pub.titre.length}/100 caractères) : ${pub.titre}`, "", "BIO (à placer sous la vidéo) :", bio, ""].join("\n"));
 for (const f of ["script.txt", "storyboard.txt", "publication.txt"]) {
@@ -68,7 +78,9 @@ fs.writeFileSync(
     "",
     `Titre (${pub.titre.length} car.) : ${pub.titre}`,
     `Durée : ${d.toFixed(1)} s · Narration : ${mots} mots · 1080×1920, 30 i/s, H.264 + AAC · musique de fond « Numbers » (composition locale par programmation) · voix off ElevenLabs, personnages et décors 100 % procéduraux (Remotion + Three.js).`,
-    conf.regle ? "Règle n°5 de la ville : `histoires/compteur-regles.txt` passé à 5 (la prochaine sera la n°6). La phrase d'abonnement (« Abonne-toi, sinon la ville t'oubliera. Règle numéro six, demain. ») précède la question finale, qui reste la dernière phrase ; elle est prononcée « numéro six » pour la diction." : "Cette vidéo n'est pas une règle numérotée.",
+    conf.regle ? (id === "regle-enchante" ? "Règle n°5 de la ville : `histoires/compteur-regles.txt` passé à 5 (la prochaine sera la n°6). " : "Cette vidéo n'est pas une règle numérotée, mais elle annonce la règle n°6 de la ville. ") + "La phrase d'abonnement (« Abonne-toi, sinon la ville t'oubliera. Règle numéro six, demain. ») précède la question finale, qui reste la dernière phrase ; elle est prononcée « numéro six » pour la diction." : "Cette vidéo n'est pas une règle numérotée.",
+    textST,
+    textAppel,
     "Rien n'est publié par ce dossier (aucune publication simulée).",
     "",
   ].join("\n"),

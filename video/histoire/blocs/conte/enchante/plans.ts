@@ -144,11 +144,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s03p4", t(PLACE, HUGO + " lit une lettre de maman (« Mon grand, tout va bien ici »)", "Hugo repense à la lettre de sa mère", "plan serré, la lettre dans le cadre"), 2, 12, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(visage(c, "hugo", 5.2, -1.6), visage(c, "hugo", 4.4, -1.2), k), tete(c, "hugo", -0.1), mel(32, 28, k), 0.5, 0.4), 0.4);
+    return etat(c, viser(m3(visage(c, "hugo", 5.2, 1.6), visage(c, "hugo", 4.4, 1.2), k), tete(c, "hugo", -0.1), mel(32, 28, k), 0.5, 0.4), 0.4);
   }),
   P("s03p5", t(PLACE, GIL + " traverse la place vers Hugo", "Gilbert arrive, la main déjà tendue", "plan moyen, léger travelling"), 2, 18, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0.5, 6.8, 13.5), pt(0.0, 6.8, 12.5), k), m3(pt(-7, 2, -1), pt(-3, 2, 3.5), k), 50, 0.5, 0.44), 0.32);
+    return etat(c, viser(m3(pt(1.5, 8.6, 17.5), pt(1.0, 8.6, 16.5), k), m3(pt(-7, 2, -1), pt(-3, 2, 3.5), k), 46, 0.5, 0.42), 0.32);
   }),
   P("s03p6", t(PLACE, GIL + " et " + HUGO, "« Enchanté. » : la main tendue de Gilbert, que Hugo ne prend pas", "plan moyen de profil"), 2, 25, (c) => {
     const k = lisse(c.p);
