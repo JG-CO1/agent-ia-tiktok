@@ -761,3 +761,8 @@ s09p7 · 01:13.44 → 01:16.18 (2.7 s)
 Carte finale
 
 Après la dernière parole, fondu au noir puis la question s'affiche : « Et toi, si ta mère t'oubliait demain, te présenterais-tu chaque matin ? »
+
+
+SURCOUCHES (communes aux plans)
+SOUS-TITRES : un mot à la fois, gros, blanc à contour noir épais, centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. La question finale reste affichée sur 2 lignes au plus.
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : de 1:07.1 à 1:11.1 (4.0 s), calée sur la phrase « Abonne-toi, sinon la ville t'oubliera. Règle numéro six, demain. ». Un bouton rouge arrondi « S'ABONNER » glisse depuis la gauche et fait un léger rebond ; un curseur clique et le bouton passe en gris « ✓ ABONNÉ » ; une cloche jaune apparaît et se balance ; un pouce levé « J'AIME » apparaît et pulse. Placement : bande juste au-dessus des sous-titres, entre 54 % et 67 % de la hauteur, largeur utile 70–908 px sur 1080 (les 12 % de droite et les 20 % du bas restent libres).

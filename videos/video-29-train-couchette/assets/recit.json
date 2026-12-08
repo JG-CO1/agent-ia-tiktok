@@ -31,7 +31,7 @@
     },
     {
       "titre": "Le couloir",
-      "texte": "Je remonte le couloir. Les lanternes défilent sur les vitres. À chaque arrêt, personne ne monte, personne ne descend, et le train repart quand même."
+      "texte": "Je remonte le couloir. À chaque arrêt, personne ne monte, personne ne descend, et le train repart quand même."
     },
     {
       "titre": "Le contrôleur",
@@ -47,7 +47,7 @@
     },
     {
       "titre": "La vérité",
-      "texte": "Le contrôleur murmure : « Il y a vingt-cinq ans, un jeune cheminot a laissé son bébé dans une gare, avec une moufle. Il n'avait plus rien. Depuis, il reprend ce train chaque nuit, au cas où son fils y monterait. »"
+      "texte": "Le contrôleur murmure : « Il y a vingt-cinq ans, un jeune cheminot a laissé son bébé dans une gare, avec une moufle. Depuis, il reprend ce train chaque nuit, au cas où son fils y monterait. »"
     },
     {
       "titre": "La raison de la règle",
@@ -55,7 +55,7 @@
     },
     {
       "titre": "Les retrouvailles",
-      "texte": "Je m'assieds sur la couchette. L'homme ouvre les yeux, regarde les moufles, puis moi. « Tu as mis du temps, Noé. » Il m'a laissé, mais jamais lâché : pendant vingt-cinq ans, il m'a gardé une place. Et toi, qui te garde une place sans que tu le saches ?"
+      "texte": "Je m'assieds sur la couchette. L'homme ouvre les yeux, regarde les moufles, puis moi. « Tu as mis du temps, Noé. » Il m'a laissé, mais jamais lâché : pendant vingt-cinq ans, il m'a gardé une place. Abonne-toi, sinon la ville t'oubliera. Règle numéro six, demain. Et toi, qui te garde une place sans que tu le saches ?"
     }
   ],
   "cloture": "Et toi, qui te garde une place sans que tu le saches ?",
@@ -65,5 +65,7 @@
   "queue": 1.5,
   "acceleration": 1.08,
   "decalage_mots": -0.13,
-  "format": "blocs"
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": true
 }

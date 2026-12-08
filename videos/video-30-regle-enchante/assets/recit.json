@@ -65,5 +65,7 @@
   "queue": 1.5,
   "acceleration": 1.08,
   "decalage_mots": -0.13,
-  "format": "blocs"
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": true
 }

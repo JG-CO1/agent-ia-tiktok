@@ -4,18 +4,18 @@
 
 **1. La règle** — Dans ce train de nuit, chaque compartiment garde une couchette vide, et il est interdit de s'y asseoir. Le contrôleur y pose une couverture et un pain au chocolat. Chaque soir. Pour personne.
 **2. L'indice** — Moi, j'ai vingt-cinq ans. Pour tout souvenir de mes parents, une moufle rouge et un ticket, trouvés sur moi dans une gare : « Train de nuit, compartiment neuf. »
-**3. Le couloir** — Je remonte le couloir. Les lanternes défilent sur les vitres. À chaque arrêt, personne ne monte, personne ne descend, et le train repart quand même.
+**3. Le couloir** — Je remonte le couloir. À chaque arrêt, personne ne monte, personne ne descend, et le train repart quand même.
 **4. Le contrôleur** — Devant le neuf, le contrôleur me barre le passage, la main sur son sifflet. « Pas celui-là, monsieur. Pas cette nuit. » Ses doigts tremblent.
 **5. Le compartiment neuf** — Je passe. Un homme aux tempes grises dort, un manteau de cheminot sur les genoux. Sous lui, la couchette vide : une couverture, un pain au chocolat, une carte. « Réservé : Noé. » C'est mon prénom.
 **6. Les moufles** — Sur la couverture, une moufle rouge. Je sors la mienne. Côte à côte, elles font une paire.
-**7. La vérité** — Le contrôleur murmure : « Il y a vingt-cinq ans, un jeune cheminot a laissé son bébé dans une gare, avec une moufle. Il n'avait plus rien. Depuis, il reprend ce train chaque nuit, au cas où son fils y monterait. »
+**7. La vérité** — Le contrôleur murmure : « Il y a vingt-cinq ans, un jeune cheminot a laissé son bébé dans une gare, avec une moufle. Depuis, il reprend ce train chaque nuit, au cas où son fils y monterait. »
 **8. La raison de la règle** — Il ne savait pas dans quel compartiment je reviendrais. Alors la compagnie en garde un vide dans chaque wagon. La règle, c'était pour moi.
-**9. Les retrouvailles** — Je m'assieds sur la couchette. L'homme ouvre les yeux, regarde les moufles, puis moi. « Tu as mis du temps, Noé. » Il m'a laissé, mais jamais lâché : pendant vingt-cinq ans, il m'a gardé une place. Et toi, qui te garde une place sans que tu le saches ?
+**9. Les retrouvailles** — Je m'assieds sur la couchette. L'homme ouvre les yeux, regarde les moufles, puis moi. « Tu as mis du temps, Noé. » Il m'a laissé, mais jamais lâché : pendant vingt-cinq ans, il m'a gardé une place. Abonne-toi, sinon la ville t'oubliera. Règle numéro six, demain. Et toi, qui te garde une place sans que tu le saches ?
 
 ## Chiffres
 
-- Nombre de mots : **267**
-- Durée de la narration (voix réelle) : **79.1 s** · durée de la vidéo : **80.6 s** (débit 3.38 mots/s)
+- Nombre de mots : **266**
+- Durée de la narration (voix réelle) : **79.3 s** · durée de la vidéo : **80.8 s** (débit 3.36 mots/s)
 
 ## Accroche (3 premières secondes)
 
