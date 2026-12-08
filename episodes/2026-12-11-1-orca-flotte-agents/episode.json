@@ -204,8 +204,21 @@
     ],
     "commentaire_epingle": "Combien d'agents tu lancerais en même temps ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 89,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/89",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "4rBaigOi9tM",
+      "url": "https://youtube.com/shorts/4rBaigOi9tM",
+      "statut": "programme",
+      "verifie_le": "2026-12-08T12:21:26.396Z",
+      "programme_pour": "2026-12-11T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-08T11:54:11.174Z",
@@ -316,6 +329,16 @@
       "date": "2026-12-08T12:20:08.322Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-08T12:20:54.903Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/89"
+    },
+    {
+      "date": "2026-12-08T12:21:26.396Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-11T09:00:00+01:00"
     }
   ]
 }

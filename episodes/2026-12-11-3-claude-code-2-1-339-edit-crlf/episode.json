@@ -178,8 +178,21 @@
     ],
     "commentaire_epingle": "Tu travailles sous Windows ou sous Mac ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 91,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/91",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "ddEBkzOfoOI",
+      "url": "https://youtube.com/shorts/ddEBkzOfoOI",
+      "statut": "programme",
+      "verifie_le": "2026-12-08T12:22:56.891Z",
+      "programme_pour": "2026-12-11T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-08T11:54:11.174Z",
@@ -245,6 +258,16 @@
       "date": "2026-12-08T12:20:17.063Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-08T12:22:24.798Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/91"
+    },
+    {
+      "date": "2026-12-08T12:22:56.891Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-11T19:00:00+01:00"
     }
   ]
 }

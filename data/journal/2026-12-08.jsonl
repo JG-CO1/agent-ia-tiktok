@@ -623,3 +623,19 @@
 {"date":"2026-12-08T12:20:17.063Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-08T12:20:17.063Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-08T12:20:17.063Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-08T12:20:51.828Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : 4rBaigOi9tM [uploaded]"}
+{"date":"2026-12-08T12:20:54.903Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/89"}
+{"date":"2026-12-08T12:20:55.886Z","niveau":"info","etape":"youtube","message":"4rBaigOi9tM : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-08T12:21:26.395Z","niveau":"ok","etape":"youtube","message":"4rBaigOi9tM programmée pour 2026-12-11T07:15:00Z"}
+{"date":"2026-12-08T12:21:28.884Z","niveau":"ok","etape":"revue","message":"2026-12-11-1-orca-flotte-agents approuvé"}
+{"date":"2026-12-08T12:21:36.459Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : oxVm1OMEKKc [uploaded]"}
+{"date":"2026-12-08T12:21:39.628Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/90"}
+{"date":"2026-12-08T12:21:41.093Z","niveau":"info","etape":"youtube","message":"oxVm1OMEKKc : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-08T12:22:12.135Z","niveau":"ok","etape":"youtube","message":"oxVm1OMEKKc programmée pour 2026-12-11T13:15:00Z"}
+{"date":"2026-12-08T12:22:14.876Z","niveau":"ok","etape":"revue","message":"2026-12-11-2-dark-social-attribution-service approuvé"}
+{"date":"2026-12-08T12:22:22.128Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : ddEBkzOfoOI [uploaded]"}
+{"date":"2026-12-08T12:22:24.798Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/91"}
+{"date":"2026-12-08T12:22:25.930Z","niveau":"info","etape":"youtube","message":"ddEBkzOfoOI : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-08T12:22:56.891Z","niveau":"ok","etape":"youtube","message":"ddEBkzOfoOI programmée pour 2026-12-11T17:15:00Z"}
+{"date":"2026-12-08T12:22:59.960Z","niveau":"ok","etape":"revue","message":"2026-12-11-3-claude-code-2-1-339-edit-crlf approuvé"}
+{"date":"2026-12-08T12:23:00.410Z","niveau":"ok","etape":"legendes","message":"72 légende(s) TikTok, dont 2 brouillon(s) à publier"}
