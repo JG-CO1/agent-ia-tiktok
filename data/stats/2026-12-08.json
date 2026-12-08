@@ -1,0 +1,2205 @@
+{
+  "2026-11-18-1-poki-agent-iphone": {
+    "id": "2026-11-18-1-poki-agent-iphone",
+    "maj": "2026-12-08T08:22:06.826Z",
+    "youtube": {
+      "id": "u52oosig444",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7709488525883870497",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18126955118312460",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-18-2-audits-seo-skill-marketing": {
+    "id": "2026-11-18-2-audits-seo-skill-marketing",
+    "maj": "2026-12-08T08:22:06.828Z",
+    "youtube": {
+      "id": "l89l5gMotsM",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7709488663184395552",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18067470056535309",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-18-3-filigrane-texte-claude": {
+    "id": "2026-11-18-3-filigrane-texte-claude",
+    "maj": "2026-12-08T08:22:06.829Z",
+    "youtube": {
+      "id": "JUS5C5PbgAM",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7709488748588846368",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18114424835624889",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-19-1-claude-code-mcp-add-json-status": {
+    "id": "2026-11-19-1-claude-code-mcp-add-json-status",
+    "maj": "2026-12-08T08:22:06.830Z",
+    "youtube": {
+      "id": "cwDF0mJRWEg",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7709804172568169760",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18042790799846632",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-19-2-linked-billing-api": {
+    "id": "2026-11-19-2-linked-billing-api",
+    "maj": "2026-12-08T08:22:06.831Z",
+    "youtube": {
+      "id": "WzaVRBeJiLs",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7709914367613046048",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18015323511002343",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-19-3-claude-fable-5-2": {
+    "id": "2026-11-19-3-claude-fable-5-2",
+    "maj": "2026-12-08T08:22:06.832Z",
+    "youtube": {
+      "id": "wDqLZHOy-dA",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710399978409037089",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17899817151417764",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-20-1-lot-map-carte-claude-code": {
+    "id": "2026-11-20-1-lot-map-carte-claude-code",
+    "maj": "2026-12-08T08:22:06.833Z",
+    "youtube": {
+      "id": "mqW82VTRqzA",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": null,
+    "instagram": {
+      "id": "18197287153400794",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-20-2-line-art-animation-service": {
+    "id": "2026-11-20-2-line-art-animation-service",
+    "maj": "2026-12-08T08:22:06.834Z",
+    "youtube": {
+      "id": "rSR7J-a4Q6o",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710400100912123169",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18100626260662135",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-20-3-managed-agents-auto-heberges": {
+    "id": "2026-11-20-3-managed-agents-auto-heberges",
+    "maj": "2026-12-08T08:22:06.835Z",
+    "youtube": {
+      "id": "Z-M9CJxChgM",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710400201730755872",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18120776950791528",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-21-1-cinematic-skill-film-code": {
+    "id": "2026-11-21-1-cinematic-skill-film-code",
+    "maj": "2026-12-08T08:22:06.836Z",
+    "youtube": {
+      "id": "xuECWIkAJ8g",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710766529138281761",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17955609111305183",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-21-2-career-ops-candidatures": {
+    "id": "2026-11-21-2-career-ops-candidatures",
+    "maj": "2026-12-08T08:22:06.837Z",
+    "youtube": {
+      "id": "Tl4n60y3PBw",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710766648654974240",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18131577973914355",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-21-3-claude-physique-trous-noirs": {
+    "id": "2026-11-21-3-claude-physique-trous-noirs",
+    "maj": "2026-12-08T08:22:06.837Z",
+    "youtube": {
+      "id": "lBugTN36K3w",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710766760038845729",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18109677169984592",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-22-1-agentes-chat-slack-open-source-agents": {
+    "id": "2026-11-22-1-agentes-chat-slack-open-source-agents",
+    "maj": "2026-12-08T08:22:06.838Z",
+    "youtube": {
+      "id": "NWvGOBJbOnE",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7710986119629786401",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18104685113652770",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-22-2-maquettes-commerces-ui-ux-pro-max": {
+    "id": "2026-11-22-2-maquettes-commerces-ui-ux-pro-max",
+    "maj": "2026-12-08T08:22:06.839Z",
+    "youtube": {
+      "id": "81tqKqEYEyc",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711055238685281568",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18496608343129945",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-22-3-hyperframes-html-vers-video": {
+    "id": "2026-11-22-3-hyperframes-html-vers-video",
+    "maj": "2026-12-08T08:22:06.839Z",
+    "youtube": {
+      "id": "GmH6Btt99xU",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711103573890780449",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17970215112077696",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-23-1-last30days-recherche-30-jours": {
+    "id": "2026-11-23-1-last30days-recherche-30-jours",
+    "maj": "2026-12-08T08:22:06.840Z",
+    "youtube": {
+      "id": "xbTqUAhwTSg",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711317093135764768",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18122220305107008",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-23-2-diagram-design-schemas-marque": {
+    "id": "2026-11-23-2-diagram-design-schemas-marque",
+    "maj": "2026-12-08T08:22:06.842Z",
+    "youtube": {
+      "id": "Ue3Emas2AT4",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711404757604240672",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18134768170666426",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-23-1-traxagent-budget-ia": {
+    "id": "2026-11-23-1-traxagent-budget-ia",
+    "maj": "2026-12-08T08:22:06.842Z",
+    "youtube": {
+      "id": "C1IQTU5J_IA",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711666041755028769",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18352407574282174",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-23-3-anthropic-cloture-introduction-bourse": {
+    "id": "2026-11-23-3-anthropic-cloture-introduction-bourse",
+    "maj": "2026-12-08T08:22:06.843Z",
+    "youtube": {
+      "id": "xbEMjtwYAOU",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711476393170717984",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18381538240213322",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-24-1-sprite-stacking-pixel-art-3d": {
+    "id": "2026-11-24-1-sprite-stacking-pixel-art-3d",
+    "maj": "2026-12-08T08:22:06.844Z",
+    "youtube": {
+      "id": "AAo1C57stB4",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711837553573285159",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17921424660525816",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-24-2-mobile-agent-testers-qa": {
+    "id": "2026-11-24-2-mobile-agent-testers-qa",
+    "maj": "2026-12-08T08:22:06.845Z",
+    "youtube": {
+      "id": "ZGSCxE9Ju84",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711837781097549089",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18080415695743953",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-24-3-opus-4-5-retrait-api": {
+    "id": "2026-11-24-3-opus-4-5-retrait-api",
+    "maj": "2026-12-08T08:22:06.846Z",
+    "youtube": {
+      "id": "UI0DmuiO0gc",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7711838170966543649",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18103476884421066",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-25-1-skill-distill-session-vers-skill": {
+    "id": "2026-11-25-1-skill-distill-session-vers-skill",
+    "maj": "2026-12-08T08:22:06.848Z",
+    "youtube": {
+      "id": "fe_kR5r271c",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712222533075946785",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17869301940675333",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-25-2-animated-shorts-service-commerces": {
+    "id": "2026-11-25-2-animated-shorts-service-commerces",
+    "maj": "2026-12-08T08:22:06.848Z",
+    "youtube": {
+      "id": "W9cURPRgbqY",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712236589287623975",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18118680980153068",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-26-1-elephant-goldfish-model-google": {
+    "id": "2026-11-26-1-elephant-goldfish-model-google",
+    "maj": "2026-12-08T08:22:06.849Z",
+    "youtube": {
+      "id": "T8Qm5T4WuAs",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712519409335668001",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17916734460288705",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-26-2-teardown-simulateurs-3d": {
+    "id": "2026-11-26-2-teardown-simulateurs-3d",
+    "maj": "2026-12-08T08:22:06.849Z",
+    "youtube": {
+      "id": "Hj41B1D5kzg",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712519276715953447",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17958475377292703",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-27-1-ponytail-agent-flemmard": {
+    "id": "2026-11-27-1-ponytail-agent-flemmard",
+    "maj": "2026-12-08T08:22:06.850Z",
+    "youtube": {
+      "id": "vCBb8eaW6IU",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712795571496553761",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17917239558289969",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-27-2-unslop-interfaces-vibecodees": {
+    "id": "2026-11-27-2-unslop-interfaces-vibecodees",
+    "maj": "2026-12-08T08:22:06.851Z",
+    "youtube": {
+      "id": "yZo_ycWE3YM",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712851335984450849",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17967094395233632",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-27-3-enterprise-frontier-safeguards": {
+    "id": "2026-11-27-3-enterprise-frontier-safeguards",
+    "maj": "2026-12-08T08:22:06.851Z",
+    "youtube": {
+      "id": "H9Y8rUiwep4",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712922537126071585",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18156310363530624",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-26-3-claude-code-2-1-332-skills-mcp": {
+    "id": "2026-11-26-3-claude-code-2-1-332-skills-mcp",
+    "maj": "2026-12-08T08:22:06.852Z",
+    "youtube": {
+      "id": "agGGdYnMfXs",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7712961441300565281",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18135753508800649",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-28-1-kurocat-ecto": {
+    "id": "2026-11-28-1-kurocat-ecto",
+    "maj": "2026-12-08T08:22:06.852Z",
+    "youtube": {
+      "id": "bBVrOjWytFc",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713135813583850785",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17898294321684299",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-28-2-ocr-relecture-code-service": {
+    "id": "2026-11-28-2-ocr-relecture-code-service",
+    "maj": "2026-12-08T08:22:06.853Z",
+    "youtube": {
+      "id": "PIjVEw3MFZY",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713220561966501153",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18115774184229149",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-28-3-opengame-studio-jeux-agents": {
+    "id": "2026-11-28-3-opengame-studio-jeux-agents",
+    "maj": "2026-12-08T08:22:06.853Z",
+    "youtube": null,
+    "tiktok": {
+      "id": "7713273707971611937",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18070568159716561",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-28-3-opengame-ecto": {
+    "id": "2026-11-28-3-opengame-ecto",
+    "maj": "2026-12-08T08:22:06.853Z",
+    "youtube": {
+      "id": "shbwgdWGZ8o",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713542608508685607",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": null
+  },
+  "2026-11-29-1-graphify-graphe-code": {
+    "id": "2026-11-29-1-graphify-graphe-code",
+    "maj": "2026-12-08T08:22:06.854Z",
+    "youtube": null,
+    "tiktok": null,
+    "instagram": {
+      "id": "18135229150870017",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-29-1-graphify-ecto": {
+    "id": "2026-11-29-1-graphify-ecto",
+    "maj": "2026-12-08T08:22:06.854Z",
+    "youtube": {
+      "id": "ONWw1fUKYHk",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713552427961601313",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": null
+  },
+  "2026-11-29-2-obsidian-ecto": {
+    "id": "2026-11-29-2-obsidian-ecto",
+    "maj": "2026-12-08T08:22:06.855Z",
+    "youtube": {
+      "id": "utW0zYzexTw",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713589328013724967",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18136224616756529",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-29-3-caveman-ecto": {
+    "id": "2026-11-29-3-caveman-ecto",
+    "maj": "2026-12-08T08:22:06.855Z",
+    "youtube": {
+      "id": "jGDStFafT40",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713677850183732513",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18130163017920560",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-30-1-loop-30-jours": {
+    "id": "2026-11-30-1-loop-30-jours",
+    "maj": "2026-12-08T08:22:06.856Z",
+    "youtube": {
+      "id": "_m6m8hV4MSo",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7714033239618276641",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17910345903340824",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-30-2-archify-ecto": {
+    "id": "2026-11-30-2-archify-ecto",
+    "maj": "2026-12-08T08:22:06.856Z",
+    "youtube": {
+      "id": "fYWYCyPs0n0",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7713967388647099681",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18125010526746695",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-11-30-3-claude-ship-ecto": {
+    "id": "2026-11-30-3-claude-ship-ecto",
+    "maj": "2026-12-08T08:22:06.857Z",
+    "youtube": {
+      "id": "Bzu1jxreauQ",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7714087356646575399",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18166502356498979",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-01-1-planning-with-files-reprise-clear": {
+    "id": "2026-12-01-1-planning-with-files-reprise-clear",
+    "maj": "2026-12-08T08:22:06.857Z",
+    "youtube": {
+      "id": "qStkgMmOY4k",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715129508726115623",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18221918476355356",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-01-2-impeccable-audit-design-service": {
+    "id": "2026-12-01-2-impeccable-audit-design-service",
+    "maj": "2026-12-08T08:22:06.858Z",
+    "youtube": {
+      "id": "loCPXZZOxKs",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715129028968992039",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17923310556245921",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-01-3-claude-code-2-1-332-model-default-repli": {
+    "id": "2026-12-01-3-claude-code-2-1-332-model-default-repli",
+    "maj": "2026-12-08T08:22:06.858Z",
+    "youtube": {
+      "id": "VJ_mOLECTxc",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715129299141020961",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18184223920433396",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-02-1-rtk-tokens-commandes": {
+    "id": "2026-12-02-1-rtk-tokens-commandes",
+    "maj": "2026-12-08T08:22:06.859Z",
+    "youtube": {
+      "id": "n6L769cQxKA",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715129751035235617",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17996198219851751",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-02-2-open-design-maquettes-service": {
+    "id": "2026-12-02-2-open-design-maquettes-service",
+    "maj": "2026-12-08T08:22:06.859Z",
+    "youtube": {
+      "id": "20I6p6d13t0",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": null,
+    "instagram": {
+      "id": "18067874798524714",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-02-3-claude-code-2-1-332-dictee-vocale": {
+    "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
+    "maj": "2026-12-08T08:22:06.860Z",
+    "youtube": {
+      "id": "FDGVAPUKudE",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715139193936334119",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18379954126211139",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-03-1-safe-anything-audit-securite": {
+    "id": "2026-12-03-1-safe-anything-audit-securite",
+    "maj": "2026-12-08T08:22:06.860Z",
+    "youtube": {
+      "id": "gFdpDc2_WMk",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715138948330229025",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18034759196921683",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-03-2-paperclip-equipe-agents-service": {
+    "id": "2026-12-03-2-paperclip-equipe-agents-service",
+    "maj": "2026-12-08T08:22:06.860Z",
+    "youtube": {
+      "id": "jXg9JE5f9WI",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715157468002684199",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18121492355621671",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-03-3-claude-code-2-1-332-compaction": {
+    "id": "2026-12-03-3-claude-code-2-1-332-compaction",
+    "maj": "2026-12-08T08:22:06.861Z",
+    "youtube": {
+      "id": "zOBaIrdi98M",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715157646592036135",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18048583223838714",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-04-1-screenbench-design-multi-ecrans": {
+    "id": "2026-12-04-1-screenbench-design-multi-ecrans",
+    "maj": "2026-12-08T08:22:06.861Z",
+    "youtube": {
+      "id": "ba9UVpslVZY",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715390484021054759",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17911884726598163",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-04-2-review-md-relecture-service": {
+    "id": "2026-12-04-2-review-md-relecture-service",
+    "maj": "2026-12-08T08:22:06.862Z",
+    "youtube": {
+      "id": "J9EVKmsQVdg",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715484064471387425",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17923870848463604",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-04-3-managed-agents-bedrock": {
+    "id": "2026-12-04-3-managed-agents-bedrock",
+    "maj": "2026-12-08T08:22:06.862Z",
+    "youtube": {
+      "id": "C6lf-0svb-A",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715530014036413729",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18095837405223787",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-05-1-agent-skills-addy": {
+    "id": "2026-12-05-1-agent-skills-addy",
+    "maj": "2026-12-08T08:22:06.864Z",
+    "youtube": {
+      "id": "LlU7hNXeBX0",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715816423951568167",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18085591283342989",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-05-2-migration-sonnet-4-5-service": {
+    "id": "2026-12-05-2-migration-sonnet-4-5-service",
+    "maj": "2026-12-08T08:22:06.865Z",
+    "youtube": {
+      "id": "4GPn74pJKYg",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715816529752902945",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18073373735517839",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-05-3-claude-code-2-1-334-recherche-model": {
+    "id": "2026-12-05-3-claude-code-2-1-334-recherche-model",
+    "maj": "2026-12-08T08:22:06.865Z",
+    "youtube": {
+      "id": "XEGe5_s8KrU",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7715966017456901415",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18120156044024704",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-06-1-claude-mem-memoire-sessions": {
+    "id": "2026-12-06-1-claude-mem-memoire-sessions",
+    "maj": "2026-12-08T08:22:06.866Z",
+    "youtube": {
+      "id": "YH74H0dk8VY",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716127614338895143",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18117406972862391",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-06-2-ratchet-relecture-regles-service": {
+    "id": "2026-12-06-2-ratchet-relecture-regles-service",
+    "maj": "2026-12-08T08:22:06.866Z",
+    "youtube": {
+      "id": "NWimh8uq-k8",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716191805661908257",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17997635223100367",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-06-3-claude-code-2-1-335-mcp-add-web": {
+    "id": "2026-12-06-3-claude-code-2-1-335-mcp-add-web",
+    "maj": "2026-12-08T08:22:06.867Z",
+    "youtube": {
+      "id": "T59y4_wl2l4",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716265471879712039",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18667560460062448",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-07-1-pibot-equipe-agents-locale": {
+    "id": "2026-12-07-1-pibot-equipe-agents-locale",
+    "maj": "2026-12-08T08:22:06.867Z",
+    "youtube": {
+      "id": "DunJOpkUm-o",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716512131369274663",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18048190070840029",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-07-2-gstack-office-hours-service": {
+    "id": "2026-12-07-2-gstack-office-hours-service",
+    "maj": "2026-12-08T08:22:06.867Z",
+    "youtube": {
+      "id": "dQEJJWRRzbw",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716557597511355681",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18379065127242232",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-07-3-terraform-claude-platform-beta": {
+    "id": "2026-12-07-3-terraform-claude-platform-beta",
+    "maj": "2026-12-08T08:22:06.868Z",
+    "youtube": {
+      "id": "WGSKt1Pvaqs",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716620706976517415",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "17913148839328027",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  },
+  "2026-12-08-1-cc-switch-fournisseurs-claude-code": {
+    "id": "2026-12-08-1-cc-switch-fournisseurs-claude-code",
+    "maj": "2026-12-08T08:22:06.868Z",
+    "youtube": {
+      "id": "o4xTSoe99dI",
+      "vues": null,
+      "vues_engagees": null,
+      "minutes_vues": null,
+      "duree_moyenne_s": null,
+      "pourcentage_moyen": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "abonnes_gagnes": null,
+      "retention": null,
+      "note": "Pas de jeton YouTube : lancer le workflow « Autorisation » (service youtube) ou `fm auth youtube`"
+    },
+    "tiktok": {
+      "id": "7716843841692749095",
+      "vues": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "note": "vidéo absente des 0 dernières du compte"
+    },
+    "instagram": {
+      "id": "18134314435877115",
+      "vues": null,
+      "couverture": null,
+      "likes": null,
+      "commentaires": null,
+      "partages": null,
+      "enregistrements": null,
+      "note": "Variable d'environnement manquante : INSTAGRAM_ACCESS_TOKEN (voir docs/INSTALLATION.md)"
+    }
+  }
+}

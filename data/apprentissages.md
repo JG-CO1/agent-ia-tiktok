@@ -7,6 +7,9 @@ Dernier bilan : 22/11/2026, sur les 12 vidéos du 18 au 21/11 (relevé du 21/11 
 
 Bilan du 23/11/2026 : relevé impossible (jeton YouTube absent, 17 vidéos en n/d) ; constats ci-dessous inchangés.
 
+Bilan du 08/12/2026 : relevé impossible (jeton YouTube chiffré non déchiffrable, YOUTUBE_CLIENT_SECRET absent ; 43 vidéos
+du 24/11 au 08/12 toutes en n/d). Aucun constat nouveau ; ceux ci-dessous restent ceux du 22/11.
+
 ## Ce qui marche
 - **TikTok porte la portée** : 3 040 vues TikTok (11 vidéos mesurées) contre 1 257 sur YouTube (12), soit 2,4 fois
   plus pour les mêmes vidéos. (22/11)
