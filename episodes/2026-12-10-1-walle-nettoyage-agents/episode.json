@@ -235,18 +235,19 @@
     ],
     "commentaire_epingle": "Combien de Go ton agent a laissés sur ton disque ?"
   },
-  "statut": "en_revue",
+  "statut": "programme",
   "diffusion": {
     "revue": {
-      "release": "videos-2026-12",
       "issue": 83,
-      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/83"
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/83",
+      "release": "videos-2026-12"
     },
     "youtube": {
       "id": "peUWqoZQCFY",
       "url": "https://youtube.com/shorts/peUWqoZQCFY",
-      "statut": "prive_revue",
-      "verifie_le": "2026-12-07T13:45:38.289Z"
+      "statut": "programme",
+      "verifie_le": "2026-12-08T08:18:51.826Z",
+      "programme_pour": "2026-12-10T07:15:00Z"
     }
   },
   "journal": [
@@ -324,6 +325,11 @@
       "date": "2026-12-07T13:45:41.007Z",
       "etape": "revue",
       "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/83"
+    },
+    {
+      "date": "2026-12-08T08:18:51.826Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-10T09:00:00+01:00"
     }
   ]
 }
