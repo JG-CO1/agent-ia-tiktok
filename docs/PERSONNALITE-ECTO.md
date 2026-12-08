@@ -78,7 +78,7 @@ FAIS EXPRÈS ?! »), un mot final isolé et criant. La voix « normale » est au
 - **Pas de musique de fond** : `config/chaine.json > musique.fichier` est `null` (pour la réactiver : `"musique/ambiance-studio.m4a"`).
 - **Les mots s'enchaînent** : le moteur coupe le silence de tête/queue et resserre toute pause entre deux mots (`resserrer`, `PAUSE_MAX` dans
   `src/voice/voice.ts`) ; écrire sans « ... », en phrases courtes. Voix de base plus rapide (vitesse 1,12).
-- **Ouverture** : « ARRÊTE DE SCROLLER !!! » → « Tu veux lancer des business ou des projets, mais tu scrolles bêtement ? REGARDE ÇA ! » (furie) → « Mais heureusement, je suis là pour toi ! » (calme + objet) → alternance
+- **Ouverture (depuis le 2026-12-08)** : plus de « ARRÊTE DE SCROLLER » ni de cri d'entrée ; la scène 1 montre le résultat en ton normal, la colère vient au milieu → alternance
   gentil / énervé. **Surnoms ≤ 2 par vidéo.**
 
 - **Aucun bruitage pendant la colère** : pas de tension, grognement, fumée ni crépitement (sons gardés : soupir du retour au calme, poof des objets, gorgées, lancer, verre brisé).

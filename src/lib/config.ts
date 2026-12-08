@@ -26,6 +26,13 @@ const ChaineSchema = z.object({
     })
     .default({}),
   duree: z.object({ min: z.number(), max: z.number(), cible: z.number() }),
+  /**
+   * Ligne éditoriale du 2026-12-08 (vidéos plus courtes, ouverture « résultat d'abord », plus de « Arrête de scroller »).
+   * S'applique aux vidéos publiées à partir de `depuis` ; celles d'avant gardent `duree_avant` (déjà produites et contrôlées).
+   */
+  nouvelle_ligne: z
+    .object({ depuis: z.string(), duree_avant: z.object({ min: z.number(), max: z.number(), cible: z.number() }) })
+    .optional(),
   voix: z.object({
     fournisseur: z.enum(["elevenlabs", "local"]),
     voice_id: z.string(),
@@ -73,6 +80,16 @@ export function signatureVideo(c: Chaine = chaine()): string {
   const connus = Object.values(c.handles).filter((h): h is string => Boolean(h && h.trim()));
   const uniques = new Set(connus.map((h) => h.trim().toLowerCase()));
   return connus.length && uniques.size === 1 ? connus[0].trim() : c.nom;
+}
+
+/** Vrai si la vidéo (date de publication prévue) suit la ligne éditoriale du 2026-12-08. */
+export function suitNouvelleLigne(publicationPrevue: string, c: Chaine = chaine()): boolean {
+  return !c.nouvelle_ligne || publicationPrevue.slice(0, 10) >= c.nouvelle_ligne.depuis;
+}
+
+/** Durée cible d'une vidéo selon sa date de publication (les vidéos produites avant le changement gardent l'ancienne). */
+export function dureeCible(publicationPrevue: string, c: Chaine = chaine()): Chaine["duree"] {
+  return suitNouvelleLigne(publicationPrevue, c) ? c.duree : c.nouvelle_ligne!.duree_avant;
 }
 
 let cached: Chaine | null = null;

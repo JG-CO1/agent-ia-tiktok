@@ -18,7 +18,7 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 - 2026-11-30 — `erkamyaman/safe-anything` (relecteur de sécurité en Rust, MIT, plus de 900 étoiles, créé le 22/11) et `paperclipai/paperclip` (orchestration d'équipes d'agents, plus de 118 000 étoiles) : traités le 03/12. Source : `fm repo` du 30/11.
 
 ## Hooks et ouvertures
-- Ouverture de la chaîne depuis le 23/11 (choix du propriétaire) : « Arrête de scroller, car maintenant, avec Claude (Code), … », sans effet sonore, avec plongée d'Ecto vers la caméra sur « scroller ». Remplace « Hop hop hop, arrête de scroller ! … ».
+- **2026-12-08 (décision du propriétaire)** : fin de « Arrête de scroller » (utilisée du 23/11 au 11/12). Constat : 43 vidéos plafonnées à 550-700 vues TikTok, % vu médian YouTube ≈ 50 % ; seule « animated-shorts » (résultat concret annoncé d'emblée) a fait 12 168 vues. Nouvelle règle : le résultat d'abord, à l'écran dès la 1re image, accroche ≤ 12 mots différente à chaque vidéo, vidéos de 25-30 s, sujets grand public, plus de sujets « nouvelle version ».
 - Les accroches « nom Claude + changement concret » font les meilleures actus (Fable 5.2 : 586 vues TikTok ; managed agents : 679). Signal, n = 3 (22/11).
 - Outil : `npm run fm -- hook "…"` note une accroche /100 ; elle ne prouve pas la vérité, qui reste contrôlée par `fm verifier`.
 - Interdits : commencer par « Un… / Voici… / Et si… / Aujourd'hui… », hyperboles, promesse de gains, piège à clics.

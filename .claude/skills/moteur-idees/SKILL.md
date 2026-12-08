@@ -18,13 +18,13 @@ Noter chaque idée de 0 à 10 sur : viral, originalite, utilite, curiosite, part
 Retenir les meilleures en variant les catégories de la journée.
 
 ## 2. Cinq hooks
-L'ouverture de la chaîne est imposée (voir `ecrire-episode` §2 : « Arrête de scroller, car maintenant, avec Claude (Code), … »). Les 5 hooks sont donc **5 versions de la promesse qui la suit**, avec 5 leviers différents.
+Depuis le 2026-12-08 il n'y a plus d'ouverture imposée : les 5 hooks sont **5 façons de dire le résultat en ≤ 12 mots**, avec 5 leviers différents, compréhensibles par quelqu'un qui ne code pas (voir `ecrire-episode` §2). Jamais « Arrête de scroller » ni un début déjà utilisé dans les 10 dernières vidéos.
 Aides : `viral-hooks`, `hook-anatomy`. Chaque hook doit être compris tout de suite, créer de la curiosité, annoncer une promesse précise, correspondre au contenu réel.
 `npm run fm -- hook "<hook 1>" "<hook 2>" …` classe les hooks /100 (aide au tri, pas une prédiction). Choisir le meilleur dont **chaque fait est prouvé** ; citer les 4 autres dans le bilan.
 Les exemples « il construit ton business pendant que tu dors », « ce repo transforme Claude en employé » ne sont **pas des affirmations à reprendre** : seulement ce que la source prouve.
 
 ## 3. Script et démonstration d'abord
-Une seule idée centrale. Structure indicative : 0-3 s hook · 3-8 s problème/opportunité · 8-20 s démonstration · 20-35 s résultat concret et intérêt · 35-45 s conclusion ou question orale. Durée 30–40 s (apprentissages).
+Une seule idée centrale. Structure : 0-3 s le résultat montré à l'écran · 3-20 s comment on l'obtient · 20-28 s limite honnête + question orale. Durée 25–30 s (ligne du 2026-12-08).
 **Démonstration d'abord** : montrer le résultat à l'écran (capture réelle `fm capture`, commande réelle de la doc, sortie réelle). Si la démonstration n'a pas été réalisée, ne jamais la présenter comme une expérience personnelle : dire ce que dit la source (« le README montre… »).
 Business : distinguer ce qui est automatisable, ce qui exige un humain, les coûts, les compétences, les limites ; jamais de revenus promis ni de chiffre de gains non sourcé.
 

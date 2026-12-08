@@ -30,10 +30,13 @@ description: Recherche, vérifie et note les meilleurs sujets du jour sur l'éco
    Score = moyenne pondérée (fiabilite et utilite comptent 1,5). **fiabilite ≥ 4 obligatoire.**
 5. Doublons : consulter `data/historique.json` ; même outil ou même annonce publiés il y a moins de 60 jours
    = écarter (sauf mise à jour majeure, présentée comme telle).
-   Une page « journal » (changelog, notes de version, registre npm) n'est pas un sujet : chaque nouvelle version
-   de Claude Code ou nouvelle entrée est un sujet neuf, même si une version précédente a déjà eu sa vidéo
-   (le contrôle `pas_de_doublon` ne refuse que la même entrée, citée à l'identique).
-6. Répartition indicative : créneau 1 (matin) Découverte, 2 (midi) Business, 3 (soir) Actu/Tutoriel.
+   Les pages « journal » (changelog, notes de version, registre npm) ne fournissent plus de sujets (voir 5 bis).
+5 bis. **Grand public d'abord (ligne du propriétaire du 2026-12-08)** : un bon sujet se résume en un résultat que tout le monde
+   comprend et veut (gagner de l'argent, gagner du temps, créer un truc impressionnant sans savoir coder) et qu'on peut
+   **montrer à l'écran** dès la 1re seconde. `interet_fr` et `viralite` < 4 = écarté. **Plus de sujets « nouvelle version »**
+   (Claude Code 2.1.x, notes de version, réglages techniques, Terraform, Bedrock, compaction…) : une actu n'est retenue que si
+   elle change quelque chose de visible pour le grand public (nouveau modèle, nouvelle capacité spectaculaire).
+6. Répartition indicative : créneau 1 (matin) Découverte, 2 (midi) Business, 3 (soir) Actu grand public (à défaut, une 2e découverte ou un 2e business).
    Flexible : les meilleurs sujets gagnent, en variant les formats dans la journée.
 7. Écrire `data/plans/<date>.json` :
    `{ "date", "sujets": [{ "creneau", "format", "titre_de_travail", "angle", "sources": [urls], "scores": {…}, "pourquoi" }], "reserve": [...] }`

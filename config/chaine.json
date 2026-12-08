@@ -14,9 +14,21 @@
     "soir": "19:00"
   },
   "horaires": {
-    "youtube": { "matin": "08:15", "midi": "14:15", "soir": "18:15" },
-    "tiktok": { "matin": "08:15", "midi": "14:15", "soir": "18:15" },
-    "instagram": { "matin": "08:15", "midi": "14:15", "soir": "18:15" }
+    "youtube": {
+      "matin": "08:15",
+      "midi": "14:15",
+      "soir": "18:15"
+    },
+    "tiktok": {
+      "matin": "08:15",
+      "midi": "14:15",
+      "soir": "18:15"
+    },
+    "instagram": {
+      "matin": "08:15",
+      "midi": "14:15",
+      "soir": "18:15"
+    }
   },
   "formats_par_creneau": {
     "matin": "decouverte",
@@ -24,9 +36,17 @@
     "soir": "actu"
   },
   "duree": {
-    "min": 30,
-    "max": 60,
-    "cible": 45
+    "min": 24,
+    "max": 32,
+    "cible": 28
+  },
+  "nouvelle_ligne": {
+    "depuis": "2026-12-12",
+    "duree_avant": {
+      "min": 30,
+      "max": 60,
+      "cible": 45
+    }
   },
   "voix": {
     "fournisseur": "elevenlabs",

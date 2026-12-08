@@ -108,7 +108,7 @@ export async function writeReport(opts: { days: number }) {
         accroche,
         type_accroche: hookType(accroche),
         duree,
-        tranche: duree === null ? "n/d" : duree < 40 ? "30–40 s" : duree < 50 ? "40–50 s" : "50–60 s",
+        tranche: duree === null ? "n/d" : duree < 30 ? "< 30 s" : duree < 40 ? "30–40 s" : duree < 50 ? "40–50 s" : "50–60 s",
         yt_vues: y?.vues ?? null,
         yt_pct: y?.pourcentage_moyen ?? null,
         yt_r3: y?.retention?.a3s ?? null,

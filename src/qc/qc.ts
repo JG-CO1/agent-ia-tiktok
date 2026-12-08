@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { chaine, signatureVideo } from "../lib/config";
+import { chaine, dureeCible, signatureVideo } from "../lib/config";
 import { journal, readJson, saveEpisode, writeJson } from "../lib/episodes";
 import { run } from "../lib/exec";
 import { log } from "../lib/log";
@@ -120,7 +120,8 @@ export async function runQc(ep: Episode, opts: { visuel?: "ok" | "ko"; note?: st
     add("format_vertical", v?.width === 1080 && v?.height === 1920, true, `${v?.width}x${v?.height}`);
     add("codec", v?.codec_name === "h264" && v?.pix_fmt === "yuv420p" && a?.codec_name === "aac", true, `${v?.codec_name}/${v?.pix_fmt} + ${a?.codec_name ?? "pas d'audio"}`);
     add("cadence", v?.r_frame_rate === "30/1", true, `${v?.r_frame_rate} i/s`);
-    add("duree", dur >= c.duree.min && dur <= c.duree.max + 1, true, `${dur.toFixed(1)} s (cible ${c.duree.min}–${c.duree.max} s)`);
+    const d = dureeCible(ep.publication_prevue);
+    add("duree", dur >= d.min && dur <= d.max + 1, true, `${dur.toFixed(1)} s (cible ${d.min}–${d.max} s)`);
     add("poids", Number(p.format.size) < 280e6, true, `${(Number(p.format.size) / 1e6).toFixed(1)} Mo`);
     add("poids_optimal", Number(p.format.size) < 60e6, false, Number(p.format.size) < 60e6 ? "taille raisonnable" : "fichier lourd (> 60 Mo) : vérifier les textures animées");
     const au = await audioStats(video);

@@ -107,6 +107,9 @@ const sceneBase = {
 
 const Icone = z.string().max(32).optional(); // nom d'icône lucide (ex. "Rocket", "Terminal")
 
+/** Types permis pour la 1re scène : l'accroche texte, ou un visuel qui montre le résultat dès la 1re seconde. */
+export const PREMIERES_SCENES = new Set(["accroche", "capture", "chiffre", "comparaison", "terminal", "code"]);
+
 export const SceneSchema = z.discriminatedUnion("type", [
   z.object({
     ...sceneBase,
@@ -329,7 +332,9 @@ export const EpisodeSchema = z
       }
     }
     const first = ep.scenes[0];
-    if (first.type !== "accroche") ctx.addIssue({ code: "custom", message: "la première scène doit être de type 'accroche'" });
+    // Depuis le 2026-12-08 la 1re scène peut montrer directement le résultat (capture, chiffre, avant/après, terminal, code).
+    if (!PREMIERES_SCENES.has(first.type))
+      ctx.addIssue({ code: "custom", message: `la première scène doit être de type ${[...PREMIERES_SCENES].join(", ")}` });
     const last = ep.scenes[ep.scenes.length - 1];
     if (last.type !== "cta") ctx.addIssue({ code: "custom", message: "la dernière scène doit être de type 'cta'" });
     const norm = (t: string) => t.replace(/\*/g, "").replace(/\s+/g, " ").trim().toLowerCase();

@@ -30,17 +30,16 @@ commentaires, erreurs fréquentes.
 - Exemple : « Tu utilises Claude Code ? Alors tu passes probablement à côté de ce repository qui peut
   complètement changer ta façon de travailler. »
 
-## Structure d'une vidéo (30–60 s)
-1. **Ouverture signature** (scène 1, choix du propriétaire du 2026-11-23) — « Arrête de scroller, car maintenant,
-   avec Claude (Code), … » suivi dans la même phrase du bénéfice concret et vrai du sujet. À l'écran :
-   « ARRÊTE DE SCROLLER ». Pas d'effet sonore dans l'intro ; Ecto fonce vers la caméra sur « scroller ».
-   L'ancienne ouverture « Hop hop hop… » n'est plus utilisée. On n'annonce jamais un bénéfice que la vidéo ne donne pas.
-2. **Le bénéfice de l'ouverture est l'accroche du sujet** — il crée un manque (erreur à éviter, résultat chiffré,
-   secret, avant/après, contre-intuitif) et reste vrai. 5 candidates écrites, la meilleure gardée (skill `ecrire-episode`).
-3. **Promesse** — pourquoi rester jusqu'au bout.
-4. **Démonstration** — 2 à 4 scènes concrètes.
-5. **Bénéfice ou limite** — honnête.
-6. **Appel à l'action** — abonnement, commentaire (question), enregistrement.
+## Structure d'une vidéo (25–30 s, ligne du propriétaire du 2026-12-08, vidéos publiées à partir du 12/12)
+Pourquoi : 43 vidéos bloquées à 550-700 vues TikTok (le 1er groupe de test décroche) ; la seule à 12 168 vues annonçait
+d'emblée un résultat concret et impressionnant.
+1. **Le résultat d'abord (0-3 s)** — une phrase ≤ 12 mots, différente à chaque vidéo, que tout le monde comprend,
+   et le résultat **visible à l'écran dès la 1re image** (capture, avant/après, chiffre). Plus de « Arrête de scroller »,
+   plus de cri d'entrée, plus de fiche GitHub en 2e scène.
+2. **Comment on l'obtient** — 2 à 3 scènes concrètes.
+3. **Limite honnête** — une phrase.
+4. **Question de fin** — pour les commentaires. La fiche du dépôt (étoiles, licence) éventuelle passe ici, en court.
+Sujets : grand public (argent, temps, créer sans coder), plus de mises à jour de version.
 
 ## Interdits
 - Insultes discriminatoires (handicap, orientation, origine, religion) ; mots enfantins (« patate », « cornichon »…).

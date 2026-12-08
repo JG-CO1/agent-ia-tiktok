@@ -1,5 +1,5 @@
 /** Règles éditoriales automatiques (appliquées par `fm valider` et `fm qc`). */
-import { chaine } from "../lib/config";
+import { dureeCible, suitNouvelleLigne } from "../lib/config";
 import { narration, type Episode } from "../schema/episode";
 import { ACCESSOIRE_DEFS, NIVEAU_NUM, saisonNoel, tonsDesScenes } from "../core/colere";
 
@@ -77,9 +77,28 @@ function perso(ep: Episode): Issue[] {
   return issues;
 }
 
+/** Mots de l'ancienne ouverture répétée sur toutes les vidéos jusqu'au 2026-12-11 (abandonnée : les gens la reconnaissent et swipent). */
+const OUVERTURE_USEE = /arr[êe]te de scroller|regarde [çc]a|tu scrolles b[êe]tement|mais heureusement,? je suis l[àa]/i;
+/** Numéro de version (« 2.1.337 ») : sujet trop pointu pour le grand public de TikTok. */
+const NUMERO_VERSION = /\b\d+\.\d+\.\d+\b/;
+
+/** Ligne du 2026-12-08 : ouverture qui montre le résultat, sans formule répétée ni numéro de version. */
+function ouverture(ep: Episode): Issue[] {
+  const issues: Issue[] = [];
+  const s1 = ep.scenes[0];
+  const debut = `${ep.accroche} ${s1.voix} ${"titre" in s1 ? (s1.titre ?? "") : ""}`.replace(/\*/g, "");
+  if (OUVERTURE_USEE.test(debut) || OUVERTURE_USEE.test(ep.publication.titre))
+    issues.push({ bloquant: true, message: "Ouverture abandonnée (« Arrête de scroller », « Regarde ça », « Mais heureusement je suis là ») : la 1re phrase montre directement le résultat" });
+  if (NUMERO_VERSION.test(debut) || NUMERO_VERSION.test(ep.publication.titre))
+    issues.push({ bloquant: true, message: "Numéro de version dans l'accroche ou le titre : trop pointu, dire le résultat concret pour tout le monde" });
+  const mots = ep.accroche.replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
+  if (mots > 14) issues.push({ bloquant: true, message: `Accroche de ${mots} mots : 14 maximum (elle doit tenir dans les 2 premières secondes)` });
+  return issues;
+}
+
 export function editorialLint(ep: Episode): Issue[] {
   const issues: Issue[] = [];
-  const c = chaine();
+  const c = { duree: dureeCible(ep.publication_prevue) };
   const text = narration(ep);
   const words = text.split(/\s+/).filter(Boolean).length;
   const est = words / WORDS_PER_SECOND;
@@ -91,6 +110,7 @@ export function editorialLint(ep: Episode): Issue[] {
   const first = ep.scenes[0].voix.replace(/\*/g, "");
   const firstSentence = first.split(/(?<=[.?!])\s/)[0];
   if (firstSentence.split(/\s+/).length > 14) issues.push({ bloquant: false, message: `Accroche longue (${firstSentence.split(/\s+/).length} mots) : viser ≤ 12 mots pour les 2 premières secondes` });
+  if (suitNouvelleLigne(ep.publication_prevue)) issues.push(...ouverture(ep));
   for (const re of INTROS_INTERDITES) if (re.test(text)) issues.push({ bloquant: true, message: `Introduction interdite (${re.source}) : entrer directement dans le sujet` });
   for (const re of PROMESSES_IRREALISTES) if (re.test(text + " " + ep.publication.titre + " " + ep.publication.description_tiktok)) issues.push({ bloquant: true, message: `Promesse irréaliste ou trompeuse (${re.source})` });
   for (const sc of ep.scenes) {

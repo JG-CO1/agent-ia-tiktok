@@ -27,12 +27,12 @@ Les bilans du 23/11 et du 08/12 (matin) étaient sans chiffres (relevé effacé,
   pour le 18–23/11 (n = 19, âge 15 j et +).
 
 ## À appliquer dès maintenant
-1. Chaque jour au moins un sujet d'actualité datée de moins de 7 jours avec un nom Claude.
-2. Ouverture « ARRÊTE DE SCROLLER !!! » : choix du propriétaire, on la garde telle que `ecrire-episode` la décrit. Ce qui
-   varie d'une vidéo à l'autre, c'est la suite : l'objectif précis du sujet, avec le nom Claude et le changement concret.
+1. L'actu du soir seulement si elle change quelque chose de visible pour le grand public ; sinon une 2e découverte ou un 2e business.
+2. **Depuis le 2026-12-08 (choix du propriétaire)** : plus de « ARRÊTE DE SCROLLER ». La 1re phrase dit le résultat (≤ 12 mots,
+   différente à chaque vidéo) et la 1re image le montre. Sujets grand public, plus de mises à jour de version.
 3. Un seul chiffre fort par scène, 3 chiffres maximum par vidéo.
 4. Question courte à l'oral dans la dernière scène (en cours de test, voir plus bas).
-5. Durée 30–40 s : les 40–50 s n'ont pas fait mieux (% vu médian 39 %, n = 5, contre 56 %, n = 27).
+5. Durée 25–30 s depuis le 2026-12-08 (avant : 30–40 s, % vu médian 56 %, n = 27 ; les gens partaient vers la moitié).
 
 ## Hypothèses à tester
 - Skills/dépôts installables sur Instagram : tester 3 sujets du même type et comparer à ~130 vues.

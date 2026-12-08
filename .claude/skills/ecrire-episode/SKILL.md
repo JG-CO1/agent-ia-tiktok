@@ -1,6 +1,6 @@
 ---
 name: ecrire-episode
-description: Écrit et produit un épisode de 30 à 60 s (episode.json) pour TikTok et YouTube Shorts à partir d'un sujet vérifié — angle, accroche, script, storyboard, sources avec citations exactes, textes de publication — puis enchaîne validation, vérification, voix, rendu et contrôle qualité. À utiliser pour toute nouvelle vidéo ou pour corriger une vidéo existante.
+description: Écrit et produit un épisode de 25 à 30 s (episode.json) pour TikTok et YouTube Shorts à partir d'un sujet vérifié — angle, accroche, script, storyboard, sources avec citations exactes, textes de publication — puis enchaîne validation, vérification, voix, rendu et contrôle qualité. À utiliser pour toute nouvelle vidéo ou pour corriger une vidéo existante.
 ---
 
 # Écrire et produire un épisode
@@ -18,22 +18,25 @@ Formule : « [bénéfice concret] grâce à [outil / fonction] en [effort faible
 ## 2. Ouverture et accroche (les premières secondes) — la partie la plus importante
 Le spectateur décide de rester ou de swiper en 1 à 2 secondes.
 
-**Ouverture signature (choix du propriétaire, mise à jour du 2026-11-27, toutes les vidéos) — 3 temps enchaînés, sans blanc :**
-1. **Scène 1 (`accroche`, `colere: "furie"`)** : « ARRÊTE DE *SCROLLER* !!! » (les premiers mots ne changent jamais), puis tout de suite l'objectif du spectateur :
-   « Tu veux [objectif réel du sujet : lancer des *business* ou des projets, gagner du temps, mieux coder…] mais tu scrolles bêtement ? REGARDE ÇA ! »
-   (l'objectif doit être vrai du sujet, jamais une promesse de gains ; variante : « T'as failli louper [bénéfice] ! » ; le surnom « frérot » est permis ici, une fois). `titre` « ARRÊTE DE SCROLLER »,
-   `surligne` ["SCROLLER"], `accroche` = début exact de la voix de la scène 1.
-2. **Scène 2 (`colere: "calme"` + accessoire)** : il redevient gentil : « Mais heureusement, je suis là pour toi ! » puis il enchaîne sur le sujet.
-3. Ensuite il **alterne gentil et énervé** (voir 2 bis). L'ancienne ouverture « Arrête de scroller, car maintenant, avec Claude (Code) » est abandonnée.
+**Ligne du propriétaire du 2026-12-08 (toutes les vidéos publiées à partir du 12/12) — « le résultat d'abord » :**
+Constat chiffré : 43 vidéos bloquées à 550-700 vues TikTok (le premier groupe de test décroche), la seule à 12 168 vues
+annonçait d'emblée un résultat concret et impressionnant. Donc :
+1. **Plus jamais** « Arrête de scroller », « Regarde ça », « Tu scrolles bêtement », « Mais heureusement, je suis là »
+   (`fm valider` les bloque) : les abonnés reconnaissent la formule et swipent. **Chaque accroche est différente** des
+   10 dernières (lire `data/historique.json`) : pas deux vidéos de suite avec le même début de phrase.
+2. **La 1re phrase dit le résultat**, ≤ 12 mots (14 = refus), compréhensible par quelqu'un qui ne code pas :
+   « Cette IA te fait un site complet pendant que tu dors. », « Claude a corrigé 300 photos floues en une commande. »
+   Vraie et sourcée (jamais un résultat que la vidéo ne montre pas, jamais de gains promis).
+3. **La 1re scène MONTRE le résultat dès la 1re image** : de préférence une `capture` du résultat réel (page, appli,
+   rendu, sortie), sinon `comparaison` avant/après, `chiffre`, `terminal` ou `code` (types permis en 1re scène).
+   Le type `accroche` (texte seul) ne sert plus que si aucun visuel du résultat n'existe ; jamais « ARRÊTE DE SCROLLER » à l'écran.
+4. Scène 1 en ton `normal` (énergique, pas de cri) : la colère d'Ecto vient plus tard, jamais dans les 3 premières secondes.
+5. La fiche du dépôt (`repo` : étoiles, licence) passe **à la fin**, en une scène courte, jamais en 2e scène.
 - **Aucun bruitage pendant la colère** (retour du propriétaire : ni tension, ni grognement, ni fumée, ni crépitement) ; restent le soupir du calme, le « poof » des objets, le lancer et l'impact.
-- **Aucune musique de fond** (le fond musical est désactivé : `config/chaine.json > musique.fichier` = null). Pas de whoosh/pop/impact génériques avant la fin de la scène 1.
-- **Pas de blanc** : phrases courtes qui s'enchaînent, **pas de points de suspension** (« ... » = pause), pas de scène muette. Le moteur resserre
-  aussi les silences de la voix (pause max 0,10 s en colère, 0,16 s normal, 0,26 s calme).
-- Dès le mot « scroller », Ecto fonce vers la caméra (automatique) : ne rien écrire pour ça.
-- « maintenant » doit rester vrai : nouveauté datée < 21 jours, ou capacité réellement disponible aujourd'hui
-  (dans ce cas ne pas présenter le sujet comme une nouveauté ailleurs dans la vidéo). On n'annonce jamais un
-  bénéfice que la vidéo ne donne pas : ce serait un piège à clics.
-- L'avertissement « accroche longue » (> 12 mots) de `fm valider` est connu et accepté pour cette ouverture.
+- **Aucune musique de fond** (`config/chaine.json > musique.fichier` = null).
+- **Pas de blanc** : phrases courtes qui s'enchaînent, **pas de points de suspension**, pas de scène muette.
+- « maintenant » doit rester vrai : nouveauté datée < 21 jours, ou capacité réellement disponible aujourd'hui.
+  On n'annonce jamais un bénéfice que la vidéo ne donne pas : ce serait un piège à clics.
 
 **Le bénéfice qui suit l'ouverture** est l'accroche du sujet : il doit **créer un manque** (curiosité, enjeu,
 surprise) que seule la suite de la vidéo comble, et rester **vrai et sourcé** (pas de piège à clics).
@@ -61,8 +64,8 @@ Exemples à ne plus faire → version forte :
 - « Un audit SEO pour un petit commerce, avec Claude Code. » → « Ce commerce perd des clients sur Google. Claude Code trouve pourquoi. »
 - « Quatre modèles Claude portent désormais un filigrane de texte. » → « Ton texte écrit par Claude est maintenant repérable. »
 
-**À l'écran :** la scène 1 affiche « ARRÊTE DE SCROLLER » ; la scène 2 enchaîne tout de suite sur le visuel le
-plus fort du sujet (repo, chiffre, capture). Le visuel bouge dès la 1ʳᵉ seconde (pas d'écran fixe). Dans les 5 secondes qui suivent, la **promesse** dit ce qu'on
+**À l'écran :** la scène 1 montre le résultat (capture, avant/après, chiffre) ; la scène 2 explique comment on l'obtient.
+Le visuel bouge dès la 1ʳᵉ seconde (pas d'écran fixe). Dans les 5 secondes qui suivent, la **promesse** dit ce qu'on
 va gagner à rester (« En 30 secondes, je te montre comment. »).
 
 ## 2 bis. Personnalité d'Ecto (signature depuis 2026-11-27) — lire `docs/PERSONNALITE-ECTO.md`
@@ -70,8 +73,8 @@ Ecto parle comme un pote sans filtre : familier, provocateur, parfois vulgaire (
 « TDC », « putain »), il engueule le spectateur… puis redevient adorable avec un accessoire de réconfort. Le contraste fait la
 signature : **chaque vidéo** a au moins un accès de colère et un retour au calme, sauf sujet grave (alerte, sécurité) où on
 reste `calme`/`normal`. Les faits, sources et citations restent identiques : seul le ton change.
-- **Ouverture** : la phrase signature reste (« Arrête de *scroller*… »), mais en `furie` ou `enerve` :
-  `"fantome": {"colere": "furie"}` sur la scène 1, puis scène 2 courte en `calme` + `accessoire` (« Bon… pardon mon reuf, je t'explique. »).
+- **Ouverture** : depuis le 2026-12-08, pas de colère en scène 1 (le résultat d'abord, voir §2). Le premier accès de colère arrive
+  au milieu (une réaction sur un piège ou une erreur courante), suivi d'un retour au calme avec accessoire. Vidéo courte : 1 seule furie suffit.
 - **Le ton de voix est PAR SCÈNE** (`ton` : normal | doux | enerve | furie, déduit de `fantome.colere` sinon) : un cri et le retour
   au calme sont donc dans deux scènes différentes. Une scène de cri = 1 à 2 phrases courtes en MAJUSCULES avec `?!`.
 - **Accessoire** : `npm run fm -- accessoires` donne les moins utilisés ; en choisir un **différent des 3 dernières vidéos**, le
@@ -87,9 +90,10 @@ reste `calme`/`normal`. Les faits, sources et citations restent identiques : seu
 - Gros mots : dosés (un ou deux par vidéo) ; l'agent ne pousse pas plus fort que ce que `bilan-performances` montre accepté.
 
 ## 3. Script (la voix)
-- Français oral, tutoiement, phrases courtes (≤ 15 mots), débit ≈ 2,75 mots/s : **85 à 160 mots** au total.
-- Structure : ouverture signature (avec le bénéfice du sujet) → promesse (pourquoi rester) → démonstration concrète
-  (2-4 scènes) → bénéfice ou limite honnête → appel à l'action. Les 85 à 160 mots comprennent l'ouverture.
+- Français oral, tutoiement, phrases courtes (≤ 12 mots), débit ≈ 2,75 mots/s : **66 à 88 mots** au total (vidéo de 25 à 30 s,
+  `config/chaine.json > duree` 24-32 s, contrôlé par `fm valider` et `fm qc`).
+- Structure : résultat montré (0-3 s) → comment on l'obtient (2-3 scènes) → limite honnête en une phrase → question de fin.
+  Couper tout ce qui ne sert pas le résultat : pas de présentation de la licence ou des étoiles à l'oral sauf si c'est le point fort.
 - Expliquer simplement (« en gros », une analogie), comme un expert passionné. Jamais condescendant sur le fond : Ecto insulte comme un pote (voir 2 bis), il ne rabaisse pas.
 - Mettre *entre astérisques* 1 à 3 mots-clés par scène (ils s'affichent en orange dans les sous-titres).
 - Interdits : « Bonjour à tous », « aujourd'hui on va voir », superlatifs en série, promesses de gains,
@@ -97,11 +101,11 @@ reste `calme`/`normal`. Les faits, sources et citations restent identiques : seu
 - Prononciation : si un sigle ou un mot anglais risque d'être mal lu, l'ajouter à `config/prononciation.json`.
 
 ## 4. Storyboard (`scenes[]`)
-5 à 9 scènes de 3 à 9 s ; une scène = un visuel + une ou deux phrases.
+4 à 6 scènes de 3 à 7 s ; une scène = un visuel + une ou deux phrases.
 
 | type | usage | champs clés |
 |---|---|---|
-| accroche | toujours en premier | titre, surligne, sur_titre |
+| accroche | en premier seulement s'il n'existe aucun visuel du résultat | titre, surligne, sur_titre |
 | repo | présenter un dépôt GitHub | nom, description, etoiles/licence/langage/mis_a_jour **copiés de `fm repo`**, points |
 | terminal | une commande réelle | lignes (cmd / sortie / succes / commentaire) — seulement des commandes de la doc |
 | code | un fichier réel (SKILL.md, config) | fichier, code (extrait réel), surligner |
@@ -124,8 +128,7 @@ reste `calme`/`normal`. Les faits, sources et citations restent identiques : seu
 - Positions supplémentaires d'Ecto : `gros-plan` (il se rapproche de la caméra, scènes pleines : accroche, titre, cta)
   et `recule` (il laisse la place au visuel). Sans consigne, le moteur varie lui-même sa position et le relance
   à mi-scène : ne surcharge pas `fantome` quand ce n'est pas utile.
-- **Mise en scène automatique (style de la chaîne depuis le 2026-11-23, rien à écrire)** : Ecto fonce vers la
-  caméra sur « scroller » ; chaque tableau (repo, étapes, liste, citation, chiffre, capture, code, terminal) est
+- **Mise en scène automatique (rien à écrire)** : Ecto fonce vers la caméra sur le premier mot mis en valeur de la scène 1 ; chaque tableau (repo, étapes, liste, citation, chiffre, capture, code, terminal) est
   hissé à la corde par Ecto depuis un côté, tantôt fluide, tantôt d'un coup sec, tantôt en galérant (sueur) ;
   un seul bruitage quand le tableau est en place ; son visage change tout seul environ toutes les 2 secondes.
 - **Plongées vers la caméra** : sur 1 ou 2 phrases vraiment percutantes (hors scène 1), ajoute un temps fort
@@ -160,7 +163,7 @@ reste `calme`/`normal`. Les faits, sources et citations restent identiques : seu
   la sourcer ou la retirer.
 
 ## 5 bis. Moteur Phantom (idées, hooks, packaging)
-Le sujet vient du classement `fm idees` (skill `moteur-idees`). Le bénéfice qui suit l'ouverture est choisi parmi 5 versions
+Le sujet vient du classement `fm idees` (skill `moteur-idees`). L'accroche (1re phrase, le résultat) est choisie parmi 5 versions
 notées avec `npm run fm -- hook "…" "…"` (aide au tri) ; seul un hook dont **chaque fait est sourcé** peut être retenu.
 
 ## 6. Publication
