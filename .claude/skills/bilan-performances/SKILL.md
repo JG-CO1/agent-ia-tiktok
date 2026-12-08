@@ -13,10 +13,18 @@ description: Analyse les statistiques réelles des vidéos publiées (vues, rét
    - Un réseau sans chiffres : citer telle quelle sa note dans `data/stats/derniers.json`, sans rien en déduire
      d'autre sur les identifiants (l'agent ne les voit pas).
 2. Analyser sans extrapoler : formats, créneaux, types d'accroche, durées, sujets. Ne conclure que sur des
-   groupes d'au moins 3 vidéos, en citant les chiffres (n, moyenne). Signaler les données manquantes (n/d).
-3. Mettre à jour `data/apprentissages.md` (80 lignes max) : « Ce qui marche », « Ce qui ne marche pas »,
-   « Hypothèses à tester », « Expérience en cours » (une ou deux à la fois, par exemple accroche question
-   contre affirmation sur 6 vidéos). Chaque point : constat + chiffres + date.
+   groupes d'au moins 3 vidéos, en citant les chiffres (n, médiane, moyenne). Signaler les données manquantes (n/d).
+   - Pour comparer des groupes, prendre la **médiane** du rapport : une seule vidéo hors norme (12 000 vues, 258 % vu)
+     fausse la moyenne.
+   - Ne citer que des chiffres recopiés du rapport ou de `data/stats/derniers.json`. Pas de médiane, de moyenne
+     « sans tel cas » ni de total calculés de tête (sans calculatrice, ils sortent faux : le 08/12, un écart
+     d'accroche « 72 % contre 51 % » qui n'existait pas). Si le chiffre manque au rapport, le dire.
+3. Mettre à jour la partie Studio Fantôme de `data/apprentissages.md`, du début jusqu'au premier séparateur `---`
+   (80 lignes max pour cette partie) : « Ce qui marche », « Ce qui ne marche pas », « Hypothèses à tester »,
+   « Expérience en cours » (une ou deux à la fois). Chaque point : constat + chiffres + date.
+   Ne pas modifier ce qui suit le séparateur : ce sont les notes d'autres projets (par exemple « Studio Histoires »).
 4. Règle solide (au moins 8 vidéos, écart net) : proposer l'ajustement de `config/chaine.json`
-   (créneaux, durée cible) dans le bilan, sans le modifier sans validation humaine.
+   (créneaux, durée cible) dans le bilan, sans le modifier sans validation humaine. De même pour ce que le
+   propriétaire a choisi lui-même (l'ouverture « ARRÊTE DE SCROLLER !!! », la personnalité d'Ecto) : le bilan peut
+   proposer un essai, jamais l'inscrire dans « À appliquer ».
 5. Résumé de 10 lignes maximum dans `data/rapports/<date>-bilan.md`.
