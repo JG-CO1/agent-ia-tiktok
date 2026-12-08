@@ -8,7 +8,7 @@
 import path from "node:path";
 import { chaine } from "../lib/config";
 import { loadEpisode, readJson, saveEpisode, writeJson } from "../lib/episodes";
-import { log } from "../lib/log";
+import { FmError, log } from "../lib/log";
 import { DATA_DIR } from "../lib/paths";
 import * as ig from "../publish/instagram";
 import * as tt from "../publish/tiktok";
@@ -120,11 +120,44 @@ async function youtubeStats(videoId: string, publishedAt: string, durationS: num
   return out;
 }
 
+type Releve = Record<string, EpisodeStats>;
+
+const fichierDerniers = () => path.join(DATA_DIR, "stats", "derniers.json");
+const depotFichiers = {
+  lire: (): Releve => readJson<{ episodes: Releve }>(fichierDerniers())?.episodes ?? {},
+  ecrire: (episodes: Releve) => {
+    writeJson(fichierDerniers(), { maj: new Date().toISOString(), episodes });
+    writeJson(path.join(DATA_DIR, "stats", `${fmtDate(new Date())}.json`), episodes);
+  },
+};
+
+type Bloc = { note?: string } & Record<string, unknown>;
+
+const estChiffre = (v: unknown) => typeof v === "number";
+/** Le bloc d'un réseau porte-t-il au moins un chiffre relevé (compteur ou point de rétention) ? */
+const aDesChiffres = (bloc: Bloc) => Object.values(bloc).some((v) => estChiffre(v) || (v !== null && typeof v === "object" && Object.values(v).some(estChiffre)));
+
+/**
+ * Enregistre un relevé par-dessus le précédent (derniers.json + instantané daté) ; rend le nombre d'épisodes suivis.
+ * Un relevé qui a tenté des mesures sans en obtenir une seule (identifiants absents, API coupée) est un échec :
+ * rien n'est écrit, le relevé précédent reste en place.
+ */
+export function enregistrerReleve(releves: EpisodeStats[], depot = depotFichiers): number {
+  const blocs = releves.flatMap((s) => [s.youtube, s.tiktok, s.instagram]).filter((b) => b != null) as Bloc[];
+  if (blocs.length > 0 && !blocs.some(aDesChiffres)) {
+    const causes = [...new Set(blocs.map((b) => b.note).filter(Boolean))];
+    throw new FmError(`Aucun chiffre relevé sur ${blocs.length} mesure(s) tentée(s) : relevé précédent conservé, rien n'est écrit. Cause(s) : ${causes.join(" ; ") || "inconnue"}`, "stats");
+  }
+  const episodes = depot.lire();
+  for (const s of releves) episodes[s.id] = s;
+  depot.ecrire(episodes);
+  return Object.keys(episodes).length;
+}
+
 export async function collectStats() {
   const c = chaine();
   const hist = readHistory().publications;
-  const file = path.join(DATA_DIR, "stats", "derniers.json");
-  const latest = readJson<{ episodes: Record<string, EpisodeStats> }>(file) ?? { episodes: {} };
+  const releves: EpisodeStats[] = [];
   // TikTok : liste des vidéos récentes du compte (pour rapprocher par post_id)
   let ttVideos: tt.TtVideo[] = [];
   if (c.publication.tiktok.actif) {
@@ -161,9 +194,7 @@ export async function collectStats() {
     }
     const igId = ep.diffusion.instagram?.media_id;
     if (igId) s.instagram = await ig.statsReel(igId);
-    latest.episodes[h.id] = s;
+    releves.push(s);
   }
-  writeJson(file, { maj: new Date().toISOString(), episodes: latest.episodes });
-  writeJson(path.join(DATA_DIR, "stats", `${fmtDate(new Date())}.json`), latest.episodes);
-  log("ok", "stats", `${Object.keys(latest.episodes).length} épisode(s) suivis`);
+  log("ok", "stats", `${enregistrerReleve(releves)} épisode(s) suivis`);
 }

@@ -5,7 +5,13 @@ description: Analyse les statistiques réelles des vidéos publiées (vues, rét
 
 # Bilan de performances
 
-1. `npm run fm -- stats`, puis `npm run fm -- rapport --jours 14`, et lire `data/rapports/<date>.md`.
+1. Lire le rapport le plus récent, `data/rapports/<date>.md`.
+   - Mode automatique (workflow GitHub) : le relevé vient d'être fait par l'étape précédente, la seule à avoir les
+     identifiants. **Ne pas lancer `npm run fm -- stats`** : sans identifiants il ne relève rien (la commande est
+     refusée et le relevé précédent conservé). Au besoin, `npm run fm -- rapport --jours 14` régénère le rapport.
+   - Session locale du propriétaire (avec `.env`) : `npm run fm -- stats`, puis `npm run fm -- rapport --jours 14`.
+   - Un réseau sans chiffres : citer telle quelle sa note dans `data/stats/derniers.json`, sans rien en déduire
+     d'autre sur les identifiants (l'agent ne les voit pas).
 2. Analyser sans extrapoler : formats, créneaux, types d'accroche, durées, sujets. Ne conclure que sur des
    groupes d'au moins 3 vidéos, en citant les chiffres (n, moyenne). Signaler les données manquantes (n/d).
 3. Mettre à jour `data/apprentissages.md` (80 lignes max) : « Ce qui marche », « Ce qui ne marche pas »,
