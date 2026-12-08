@@ -650,3 +650,7 @@
 {"date":"2026-12-08T14:03:18.221Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-08T14:03:19.757Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-08-2-nanoclaw-assistant-equipe-service)"}
 {"date":"2026-12-08T14:03:20.212Z","niveau":"ok","etape":"legendes","message":"72 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-08T15:38:08.775Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-08T15:38:09.440Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-08T15:38:11.045Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-08-2-nanoclaw-assistant-equipe-service)"}
+{"date":"2026-12-08T15:38:11.614Z","niveau":"ok","etape":"legendes","message":"72 légende(s) TikTok, dont 2 brouillon(s) à publier"}
