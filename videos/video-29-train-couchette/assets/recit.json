@@ -1,0 +1,69 @@
+{
+  "mise_en_scene": "train",
+  "episode": "train-couchette",
+  "id": "train-couchette",
+  "titre": "DANS CE TRAIN DE NUIT, UNE COUCHETTE RESTE VIDE DEPUIS VINGT-CINQ ANS… ET ELLE PORTE MON NOM",
+  "publication": {
+    "titre": "Dans ce train de nuit, une couchette reste vide depuis vingt-cinq ans… et elle porte mon nom",
+    "bio": [
+      "Dans ce train de nuit, chaque compartiment garde une couchette vide, et personne n'a le droit de s'y asseoir.",
+      "Cette nuit, j'ai désobéi au contrôleur, et j'ai trouvé mon prénom écrit sur l'une d'elles."
+    ],
+    "question": "Et toi, qui te garde une place sans que tu le saches ?",
+    "rappel": "Règle n°6 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#InThisTown",
+      "#TrainDeNuit",
+      "#Storytime",
+      "#Twist"
+    ]
+  },
+  "twist": "Le narrateur, enfant trouvé dans une gare avec une seule moufle rouge, monte dans le train de nuit du ticket « compartiment neuf ». La règle (une couchette vide dans chaque compartiment) existe parce que son père, jeune cheminot qui l'avait laissé faute de moyens, reprend ce train chaque nuit depuis vingt-cinq ans au cas où son fils y monterait : il ignorait dans quel compartiment il reviendrait, donc la compagnie en garde un vide partout. La seconde moufle rouge l'attend sur la couverture, avec une carte « Réservé : Noé ».",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans ce train de nuit, chaque compartiment garde une couchette vide, et il est interdit de s'y asseoir. Le contrôleur y pose une couverture et un pain au chocolat. Chaque soir. Pour personne."
+    },
+    {
+      "titre": "L'indice",
+      "texte": "Moi, j'ai vingt-cinq ans. Pour tout souvenir de mes parents, une moufle rouge et un ticket, trouvés sur moi dans une gare : « Train de nuit, compartiment neuf. »"
+    },
+    {
+      "titre": "Le couloir",
+      "texte": "Je remonte le couloir. Les lanternes défilent sur les vitres. À chaque arrêt, personne ne monte, personne ne descend, et le train repart quand même."
+    },
+    {
+      "titre": "Le contrôleur",
+      "texte": "Devant le neuf, le contrôleur me barre le passage, la main sur son sifflet. « Pas celui-là, monsieur. Pas cette nuit. » Ses doigts tremblent."
+    },
+    {
+      "titre": "Le compartiment neuf",
+      "texte": "Je passe. Un homme aux tempes grises dort, un manteau de cheminot sur les genoux. Sous lui, la couchette vide : une couverture, un pain au chocolat, une carte. « Réservé : Noé. » C'est mon prénom."
+    },
+    {
+      "titre": "Les moufles",
+      "texte": "Sur la couverture, une moufle rouge. Je sors la mienne. Côte à côte, elles font une paire."
+    },
+    {
+      "titre": "La vérité",
+      "texte": "Le contrôleur murmure : « Il y a vingt-cinq ans, un jeune cheminot a laissé son bébé dans une gare, avec une moufle. Il n'avait plus rien. Depuis, il reprend ce train chaque nuit, au cas où son fils y monterait. »"
+    },
+    {
+      "titre": "La raison de la règle",
+      "texte": "Il ne savait pas dans quel compartiment je reviendrais. Alors la compagnie en garde un vide dans chaque wagon. La règle, c'était pour moi."
+    },
+    {
+      "titre": "Les retrouvailles",
+      "texte": "Je m'assieds sur la couchette. L'homme ouvre les yeux, regarde les moufles, puis moi. « Tu as mis du temps, Noé. » Il m'a laissé, mais jamais lâché : pendant vingt-cinq ans, il m'a gardé une place. Et toi, qui te garde une place sans que tu le saches ?"
+    }
+  ],
+  "cloture": "Et toi, qui te garde une place sans que tu le saches ?",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13,
+  "format": "blocs"
+}
