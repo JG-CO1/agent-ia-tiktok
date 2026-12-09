@@ -1,0 +1,263 @@
+{
+  "mise_en_scene": "jereviens",
+  "episode": "humour-je-reviens",
+  "id": "humour-je-reviens",
+  "titre": "Dans cette ville, dire JE REVIENS est interdit 😂",
+  "publication": {
+    "titre": "Dans cette ville, dire JE REVIENS est interdit 😂",
+    "bio": [
+      "Une règle municipale complètement absurde…",
+      "…et un policier qui la prend beaucoup trop au sérieux. 😂"
+    ],
+    "question": "Vous inventeriez quelle règle pour cette ville ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Roleplay",
+      "#Animation3D",
+      "#Sketch"
+    ]
+  },
+  "twist": "Le policier zélé tombe dans son propre piège : il dit « je reviens » devant le maire, puis le maire dit « je vous laisse » et doit revenir en courant. Depuis, le maire ne quitte plus la mairie.",
+  "scenes": [
+    {
+      "titre": "Accroche",
+      "texte": "Dans cette ville, dire JE REVIENS sans revenir dans les cinq secondes est passible d'une amende. Et le maire vient d'embaucher le pire policier de l'histoire. ATTENTION ! Quelqu'un vient de dire je reviens ! Je… je n'ai rien dit, monsieur l'agent !",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Dans cette ville, dire JE REVIENS sans revenir dans les cinq secondes est passible d'une amende. Et le maire vient d'embaucher le pire policier de l'histoire.",
+          "pause_avant": 0.0
+        },
+        {
+          "qui": "policier",
+          "texte": "ATTENTION ! Quelqu'un vient de dire je reviens !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "habitant",
+          "texte": "Je… je n'ai rien dit, monsieur l'agent !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le portefeuille",
+      "texte": "Attends, je reviens, j'ai oublié mon portefeuille ! VOUS AVEZ CINQ SECONDES ! Mais je vais juste chercher mon portefeuille ! Quatre secondes ! Trois… deux… un… JE SUIS REVENU ! Très bien. Circulez.",
+      "repliques": [
+        {
+          "qui": "habitant",
+          "texte": "Attends, je reviens, j'ai oublié mon portefeuille !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "policier",
+          "texte": "VOUS AVEZ CINQ SECONDES !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "habitant",
+          "texte": "Mais je vais juste chercher mon portefeuille !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "policier",
+          "texte": "Quatre secondes !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "policier",
+          "texte": "Trois… deux… un…",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "habitant",
+          "texte": "JE SUIS REVENU !",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "policier",
+          "texte": "Très bien. Circulez.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La clé de douze",
+      "texte": "Je reviens, je vais chercher une clé de 12. CINQ SECONDES ! C'est quoi ÇA ? Une clé de 12. Douze quoi ? Douze mètres. J'avais pas précisé.",
+      "repliques": [
+        {
+          "qui": "mecanicien",
+          "texte": "Je reviens, je vais chercher une clé de 12.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "policier",
+          "texte": "CINQ SECONDES !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "policier",
+          "texte": "C'est quoi ÇA ?",
+          "pause_avant": 2.3
+        },
+        {
+          "qui": "mecanicien",
+          "texte": "Une clé de 12.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "policier",
+          "texte": "Douze quoi ?",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "mecanicien",
+          "texte": "Douze mètres. J'avais pas précisé.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le commissariat",
+      "texte": "Pourquoi avez-vous fui les lieux ? J'ai dit à ma femme que je revenais. Depuis combien de temps ? Trois semaines. TROIS SEMAINES ?! MAIS C'EST UN CRIME INTERNATIONAL ! Elle m'attend encore devant le supermarché. Avec les surgelés.",
+      "repliques": [
+        {
+          "qui": "policier",
+          "texte": "Pourquoi avez-vous fui les lieux ?",
+          "pause_avant": 1.4
+        },
+        {
+          "qui": "suspect",
+          "texte": "J'ai dit à ma femme que je revenais.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "policier",
+          "texte": "Depuis combien de temps ?",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "suspect",
+          "texte": "Trois semaines.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "policier",
+          "texte": "TROIS SEMAINES ?! MAIS C'EST UN CRIME INTERNATIONAL !",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "suspect",
+          "texte": "Elle m'attend encore devant le supermarché. Avec les surgelés.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Le badge",
+      "texte": "Monsieur l'agent, cette règle devient incontrôlable. Je vais vous retirer votre badge. Très bien monsieur le maire. Je reviens avec mon rapport. Vous avez cinq secondes. MAIS JE SUIS DÉJÀ LÀ !",
+      "repliques": [
+        {
+          "qui": "maire",
+          "texte": "Monsieur l'agent, cette règle devient incontrôlable. Je vais vous retirer votre badge.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "policier",
+          "texte": "Très bien monsieur le maire. Je reviens avec mon rapport.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "maire",
+          "texte": "Vous avez cinq secondes.",
+          "pause_avant": 1.7
+        },
+        {
+          "qui": "policier",
+          "texte": "MAIS JE SUIS DÉJÀ LÀ !",
+          "pause_avant": 2.0
+        }
+      ]
+    },
+    {
+      "titre": "La chute",
+      "texte": "Bon, moi, je vous laisse. MONSIEUR LE MAIRE ! VOUS AVEZ DIT JE VOUS LAISSE ! Je suis… revenu ! Je suis… revenu ! Depuis ce jour, le maire n'a plus jamais quitté la mairie. Et vous, quelle règle complètement débile vous inventeriez pour cette ville ?",
+      "repliques": [
+        {
+          "qui": "maire",
+          "texte": "Bon, moi, je vous laisse.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "policier",
+          "texte": "MONSIEUR LE MAIRE ! VOUS AVEZ DIT JE VOUS LAISSE !",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "maire",
+          "texte": "Je suis… revenu ! Je suis… revenu !",
+          "pause_avant": 2.0
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Depuis ce jour, le maire n'a plus jamais quitté la mairie.",
+          "pause_avant": 1.6
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et vous, quelle règle complètement débile vous inventeriez pour cette ville ?",
+          "pause_avant": 1.3
+        }
+      ]
+    }
+  ],
+  "cloture": "ÉCRIS TA RÈGLE EN COMMENTAIRE",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 3.0,
+  "acceleration": 1.1,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": false,
+  "voix_multi": true,
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.1
+    },
+    "policier": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "hauteur": 1.08,
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.6
+    },
+    "habitant": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.6
+    },
+    "mecanicien": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 0.98,
+      "stabilite": 0.5
+    },
+    "suspect": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 0.97,
+      "stabilite": 0.6
+    },
+    "maire": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "hauteur": 0.93,
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.6
+    }
+  }
+}

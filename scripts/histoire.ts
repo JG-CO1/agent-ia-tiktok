@@ -20,8 +20,8 @@ import { processVoice } from "../src/voice/voice";
 import { decouper, dureeBlocs, motsAffiches, type RecitBlocs } from "../video/histoire/blocs/decoupage";
 import { plansDe } from "../video/histoire/blocs/plans-registre";
 
-type Scene = { texte: string; rythme?: number; titre?: string; decor?: string; personnages?: string; balle?: string; son?: string };
-type Spec = { id: string; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; decalage_mots?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
+type Scene = { repliques?: import("./voix-multi").Replique[]; texte: string; rythme?: number; titre?: string; decor?: string; personnages?: string; balle?: string; son?: string };
+type Spec = { id: string; voix_multi?: boolean; voix_persos?: Record<string, import("./voix-multi").PersoVoix>; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; decalage_mots?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
 const BOUTON_LIKE = process.argv.includes("--bouton-like"); // test : active le bouton like au rendu sans modifier le récit JSON
 const [cmd, id, arg, arg2] = process.argv.slice(2).filter((a) => a !== "--bouton-like");
 if (!cmd || !id) throw new Error("Usage : tsx scripts/histoire.ts <voix|rendu|image|miniature|plans|planche|sous-titres|storyboard> <id> [sec|quoi] [nom]");
@@ -117,7 +117,20 @@ async function voixPiper() {
   sousTitres();
 }
 
+async function voixMultiPersonnages() {
+  const { voixMulti } = await import("./voix-multi");
+  const r = await voixMulti({ scenes: spec.scenes, voix_persos: spec.voix_persos!, decalage_mots: spec.decalage_mots, acceleration: spec.acceleration }, outDir);
+  const duree = r.fin + (spec.queue ?? 2.6);
+  const pub = path.resolve("video/public/histoires");
+  fs.mkdirSync(pub, { recursive: true });
+  fs.copyFileSync(r.mp3, path.join(pub, `${id}.mp3`));
+  fs.writeFileSync(minFile, JSON.stringify({ duree, mots: r.mots, scenes: r.scenes, repliques: r.repliques, voix: `histoires/${id}.mp3` }, null, 2));
+  console.log(`voix multi OK : ${r.mots.length} mots, ${r.repliques.length} répliques, narration ${r.fin.toFixed(1)} s, total ${duree.toFixed(1)} s`);
+  sousTitres();
+}
+
 async function voix() {
+  if (spec.voix_multi) return voixMultiPersonnages();
   if (spec.tts === "piper") return voixPiper();
   // Prononciation : ce que la voix DIT (ex. « Heuss ») diffère de ce qui s'AFFICHE (« HUSS! »). Un mot pour un mot.
   const pron = spec.prononciation ?? {};
