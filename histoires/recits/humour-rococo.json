@@ -1,0 +1,287 @@
+{
+  "mise_en_scene": "rococo",
+  "episode": "humour-rococo",
+  "id": "humour-rococo",
+  "titre": "Il voulait juste être normal… puis il est devenu Rococo 💀",
+  "publication": {
+    "titre": "Il voulait juste être normal… puis il est devenu Rococo 💀",
+    "description": "Dans cette ville RP, il suffit d'une humeur Rococo pour transformer tout le monde en boys band 😂 Même la police a craqué… 💀",
+    "bio": [
+      "Dans cette ville RP, il suffit d'une humeur Rococo pour transformer tout le monde en boys band 😂",
+      "Même la police a craqué… 💀"
+    ],
+    "question": "",
+    "rappel": "",
+    "hashtags": [
+      "#Roblox",
+      "#Rococo",
+      "#Adkin",
+      "#Humour",
+      "#RobloxFR",
+      "#GTA",
+      "#VilleRP",
+      "#Shorts",
+      "#TikTokFrance"
+    ]
+  },
+  "twist": "Le policier qui arrête le boys band pour « excès de chorégraphie » vérifie que personne ne le regarde, retire ses lunettes, dévoile un t-shirt de fan sous son uniforme et réclame le centre : c'était le leader. Toute la ville danse derrière lui ; l'ami conclut « J'aurais dû rester chez moi. »",
+  "scenes": [
+    {
+      "titre": "Le déclencheur",
+      "texte": "Dans cette ville, tout le monde était normal… jusqu'à lui. Frère, pourquoi tu marches comme ça ? Je crois que je suis d'humeur rococo.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Dans cette ville, tout le monde était normal… jusqu'à lui.",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "ami",
+          "texte": "Frère, pourquoi tu marches comme ça ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "heros",
+          "texte": "Je crois que je suis d'humeur rococo.",
+          "pause_avant": 0.55
+        }
+      ]
+    },
+    {
+      "titre": "Première transformation",
+      "texte": "Silence gênant. Mais frérot, on est devant le Lidl. Un mec seul qui danse, c'est triste. Il me faut un groupe.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Silence gênant.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "ami",
+          "texte": "Mais frérot, on est devant le Lidl.",
+          "dit": "Mais frérot, on est devant le Lidel.",
+          "pause_avant": 2.65
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Un mec seul qui danse, c'est triste.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "heros",
+          "texte": "Il me faut un groupe.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La contamination",
+      "texte": "Toi, le livreur. Toi, le policier. Et toi, le mec du bus. Je suis en pause. Plus maintenant. Mais j'ai un colis ! Garde-le. Deux pas à droite. Deux à gauche. Les bras. Demi-tour. Pose. Le livreur a compris le concept. Le colis aussi.",
+      "repliques": [
+        {
+          "qui": "heros",
+          "texte": "Toi, le livreur. Toi, le policier. Et toi, le mec du bus.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "policier_pause",
+          "texte": "Je suis en pause.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "heros",
+          "texte": "Plus maintenant.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "livreur",
+          "texte": "Mais j'ai un colis !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "heros",
+          "texte": "Garde-le.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "heros",
+          "texte": "Deux pas à droite. Deux à gauche. Les bras. Demi-tour. Pose.",
+          "pause_avant": 2.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Le livreur a compris le concept. Le colis aussi.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le groupe devient ingérable",
+      "texte": "La ville entière suit. Devant la mairie. Au passage piéton. Le livreur rate sa livraison pour une pose. Voilà. Un boys band est né. Personne n'avait rien demandé. Et là… un gyrophare.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "La ville entière suit. Devant la mairie. Au passage piéton.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Le livreur rate sa livraison pour une pose.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Voilà. Un boys band est né. Personne n'avait rien demandé.",
+          "pause_avant": 2.95
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et là… un gyrophare.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "L'intervention policière",
+      "texte": "STOP ! Vous êtes tous arrêtés pour excès de chorégraphie ! Monsieur, on peut au moins finir le refrain ? Non. Le policier vérifie que personne ne le regarde.",
+      "repliques": [
+        {
+          "qui": "policier",
+          "texte": "STOP ! Vous êtes tous arrêtés pour excès de chorégraphie !",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "heros",
+          "texte": "Monsieur, on peut au moins finir le refrain ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "policier",
+          "texte": "Non.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Le policier vérifie que personne ne le regarde.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le twist final",
+      "texte": "Bon. Mais moi, je prends le centre. Il danse. Mieux que tout le monde. La police est officiellement d'humeur rococo. J'aurais dû rester chez moi.",
+      "repliques": [
+        {
+          "qui": "policier",
+          "texte": "Bon. Mais moi, je prends le centre.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Il danse. Mieux que tout le monde.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narrateur",
+          "texte": "La police est officiellement d'humeur rococo.",
+          "pause_avant": 2.55
+        },
+        {
+          "qui": "ami",
+          "texte": "J'aurais dû rester chez moi.",
+          "pause_avant": 0.45
+        }
+      ]
+    }
+  ],
+  "cloture": "LA POLICE EST OFFICIELLEMENT D'HUMEUR ROCOCO.",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 0.3,
+  "acceleration": 1.0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": false,
+  "mots_jaunes": [
+    "rococo",
+    "police",
+    "boys",
+    "band",
+    "leader"
+  ],
+  "mots_rouges": [],
+  "voix_multi": true,
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.08,
+      "stabilite": 0.35,
+      "style": 0.45
+    },
+    "heros": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.1,
+      "stabilite": 0.22,
+      "style": 0.75
+    },
+    "ami": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.0,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "policier": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.05,
+      "stabilite": 0.7,
+      "style": 0.25,
+      "hauteur": 0.93
+    },
+    "policier_pause": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 0.95,
+      "stabilite": 0.6,
+      "style": 0.1,
+      "hauteur": 0.95
+    },
+    "livreur": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.05,
+      "stabilite": 0.35,
+      "style": 0.6,
+      "hauteur": 1.07
+    }
+  },
+  "emplacements_musicaux": [
+    {
+      "n": 1,
+      "debut": 12.0,
+      "fin": 14.0,
+      "repere": "D'humeur rococo",
+      "texte": "IL A CHANGÉ DE PERSONNALITÉ"
+    },
+    {
+      "n": 2,
+      "debut": 32.0,
+      "fin": 34.0,
+      "repere": "Vas-y, vas-y, ose",
+      "texte": "RECRUTEMENT DU GROUPE"
+    },
+    {
+      "n": 3,
+      "debut": 51.0,
+      "fin": 53.0,
+      "repere": "Strike a pose",
+      "texte": "LE NOUVEAU BOYS BAND DE LA VILLE"
+    },
+    {
+      "n": 4,
+      "debut": 77.0,
+      "fin": 79.0,
+      "repere": "Strike a pose",
+      "texte": "LE PIRE, C'EST QUE C'ÉTAIT LE LEADER"
+    }
+  ]
+}
