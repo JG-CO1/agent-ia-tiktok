@@ -32,7 +32,7 @@ export const PLANS: PlanLongue[] = [
   }),
   PL("quartier", "s02p3", T("rue calme de Wilmington, maisons basses à pignon, vérandas, grands chênes, panneau en bois « Wilmington, Caroline du Nord »", "maison jaune de la famille au fond à gauche", "Michael grandit principalement à Wilmington, en Caroline du Nord", "travelling latéral qui avance dans la rue vers le panneau", "matin doré, ciel bleu", "poussière dorée", "oiseaux du matin, vent dans les arbres"), 1, 14, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-34, 4.6, 4.6], [2, 4.2, 4.0], k), mel3([8, 4.4, 9.2], [9.5, 4.4, 9.2], k), mel(50, 42, k), 0.5, 0.44), { wilm: true, vignette: 0.28 });
+    return E(c, viser(mel3([-34, 4.4, -1.0], [-9, 4.2, -1.0], k), mel3([8.6, 4.4, 8.0], [10, 4.4, 8.0], k), mel(44, 34, k), 0.5, 0.44), { wilm: true, vignette: 0.28 });
   }),
   PL("quartier", "s02p4", T("jardin de la famille derrière une clôture de piquets blancs, pelouse, dalle de basket", "garçon (t-shirt jaune) qui dribble, voisin qui court, ballons", "il fréquente la Laney High School et pratique plusieurs sports", "travelling latéral derrière la clôture", "matin doré, ombres douces", "poussière dorée", "ballon qui rebondit, pas de course, oiseaux"), 1, 23, (c) => {
     const k = lisse(c.p);
@@ -40,7 +40,7 @@ export const PLANS: PlanLongue[] = [
   }),
   PL("quartier", "s02p5", T("pelouse du jardin, plaque de baseball, clôture et maison jaune au fond", "père (casquette, chemise verte) qui lance, garçon avec une batte", "son père lui fait aimer le baseball : lancer, élan, balle frappée", "plan latéral bas qui avance, vue de trois quarts", "soleil du matin sur la pelouse", "poussière dorée", "balle dans le gant, batte, oiseaux"), 1, 33, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-1.0, 3.2, -11.2], [7.5, 3.0, -12.4], k), mel3([3.2, 2.2, -25], [4.2, 2.2, -25], k), mel(44, 40, k), 0.5, 0.45), { wilm: true, vignette: 0.3 });
+    return E(c, viser(mel3([5.5, 3.2, -10.4], [12.5, 3.0, -11.6], k), mel3([3.2, 2.2, -25], [4.2, 2.2, -25], k), mel(44, 40, k), 0.5, 0.45), { wilm: true, vignette: 0.3 });
   }),
   PL("quartier", "s02p6", T("dalle de basket du jardin, panier au fond", "Larry (t-shirt vert d'eau, plus grand) qui dribble, le garçon qui le regarde avec admiration", "c'est son frère aîné, Larry, qu'il admire avant tout", "contre-plongée qui s'élève du garçon vers Larry", "matin doré", "poussière dorée", "ballon qui rebondit, souffle"), 1, 40, (c) => {
     const k = lisse(c.p);

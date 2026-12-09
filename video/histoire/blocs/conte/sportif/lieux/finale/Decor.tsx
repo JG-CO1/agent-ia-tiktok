@@ -137,12 +137,12 @@ const Tableau: React.FC<{ tex: THREE.Texture }> = ({ tex }) => (
 // ------------------------------------------------------------------ confettis
 const COUL_CONF = ["#F2C230", "#7B4FC0", "#D6252B", "#FFFFFF"];
 const Confettis: React.FC<{ T: number; t0: number; n: number; coul: string; idx: number }> = ({ T, t0, n, coul, idx }) => (
-  <PointsFn n={n} T={T} taille={0.55} couleur={coul} opacite={0.95} additif={false} fn={(i, t, o) => {
+  <PointsFn n={n} T={T} taille={0.85} couleur={coul} opacite={0.95} additif={false} fn={(i, t, o) => {
     const s = i + idx * 997;
     const dt = t - t0 - alea(s * 3.3) * 1.2;
     if (dt < 0) return false;
-    const vit = 2.6 + alea(s * 1.9) * 2.2;
-    const y = 36 - dt * vit;
+    const vit = 3.0 + alea(s * 1.9) * 3.0;
+    const y = 10 + alea(s * 2.7) * 18 - dt * vit;
     o[0] = -26 + alea(s * 7.1) * 52 + Math.sin(dt * (1.2 + alea(s) * 1.5) + s) * 1.4;
     o[2] = -15 + alea(s * 5.3) * 30 + Math.cos(dt * 1.1 + s * 1.7) * 1.2;
     o[1] = Math.max(0.1, y);
@@ -284,7 +284,7 @@ const Arene98: React.FC<{ e: EtatConte; T: number; ev: Ev; data: DonneesConte; p
         o[1] = 3 + alea(i * 5.9) * 13;
         return true;
       }} />
-      {apres && COUL_CONF.map((c, k) => <Confettis key={k} T={T} t0={ev.finale_buzzer} n={170} coul={c} idx={k} />)}
+      {apres && COUL_CONF.map((c, k) => <Confettis key={k} T={T} t0={ev.finale_buzzer} n={240} coul={c} idx={k} />)}
       {apres && tPasse > 0 && <Lueur p={[0, 20, 0]} s={70} c="#FFE2A8" o={0.1 * clair} />}
       {/* six trophées : trois avant la première retraite, trois après */}
       {dim > 0.02 && (

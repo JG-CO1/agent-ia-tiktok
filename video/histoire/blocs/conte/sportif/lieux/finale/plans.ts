@@ -103,17 +103,17 @@ export const PLANS: PlanLongue[] = [
   // F10 · « Chicago gagne » : explosion de la salle, banc qui bondit
   PL("finale", "s06pF10", "Décor : les tribunes qui explosent, spectateurs debout bras levés, flashs d'appareils | Personnages : banc de Chicago qui bondit sur le parquet, joueurs violets qui s'effondrent | Action : le filet bouge, Chicago gagne 87 à 86 | Caméra : balayage lent au ras du parquet vers les tribunes", S5, 184, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([8, 2.3, 5.5], [10.5, 3.4, 3.5], k), mel3([24, 8, 20], [19, 10.5, 23], k), mel(58, 50, k), 0.5, 0.42), "98", { vignette: 0.34, amb: "bug", tremble: 0.035, flash: flashDe(c, "#FFE8B0", 0, 0.5, 0.45) });
+    return E(c, viser(mel3([-6, 3.0, 1], [-3, 4, 0], k), mel3([22, 9, 16], [16, 9, 22], k), mel(58, 50, k), 0.5, 0.42), "98", { vignette: 0.34, amb: "bug", tremble: 0.035, flash: flashDe(c, "#FFE8B0", 0, 0.35, 0.3) });
   }),
   // F11 · « 87 à 86 » : Jordan, les bras s'ouvrent
   PL("finale", "s06pF11", "Décor : le parquet, arène en liesse flou derrière lui | Personnages : Jordan, bras écartés, qui regarde le panier | Action : 87 à 86, le tir est entré | Caméra : plan moyen de face, poussée lente, profondeur de champ simulée", S5, 187, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(rel(c, "finale.mj", [mel(-1.7, -0.6, k), 2.8, mel(5.2, 3.9, k)]), rel(c, "finale.mj", [0, 2.5, 0]), mel(34, 28, k), 0.5, 0.4), "98", { vignette: 0.45, amb: "bug bokeh" });
+    return E(c, viser(rel(c, "finale.mj", [mel(-3, -1.5, k), mel(6.8, 6.0, k), mel(9, 7.6, k)]), rel(c, "finale.mj", [0, 2.4, 0]), mel(36, 31, k), 0.5, 0.4), "98", { vignette: 0.45, amb: "bug bokeh" });
   }),
   // F12 · « C'est le sixième championnat » : buzzer, confettis, le ballon levé
   PL("finale", "s06pF12", "Décor : pluie de confettis dorés, violets, rouges et blancs sous les projecteurs | Personnages : Jordan qui brandit le ballon | Action : la sirène retentit, le sixième championnat | Caméra : contre-plongée tournante autour de Jordan, montée lente", S5, 189, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(rel(c, "finale.mj", [mel(-4.2, 2.4, k), mel(1.2, 2.3, k), mel(4.2, 5.4, k)]), rel(c, "finale.mj", [0, mel(3.5, 4.8, k), 0]), mel(52, 46, k), 0.5, 0.42), "98", { vignette: 0.32, teinte: ["#FFD27A", 0.08], flash: flashDe(c, "#FFF6DC", 0, 0.45, 0.8) });
+    return E(c, viser(rel(c, "finale.mj", [mel(-4, 2, k), 3.4, mel(8, 7, k)]), rel(c, "finale.mj", [0, mel(5.0, 5.6, k), 0]), 52, 0.5, 0.42), "98", { vignette: 0.32, teinte: ["#FFD27A", 0.08], flash: flashDe(c, "#FFF6DC", 0, 0.3, 0.55) });
   }),
   // F13 · « avec les Bulls » : les blocs qui s'embrassent
   PL("finale", "s06pF13", "Décor : le parquet sous les confettis qui retombent | Personnages : Jordan et les joueurs du banc qui s'embrassent en cercle | Action : l'étreinte de l'équipe | Caméra : orbite lente autour du groupe, légère montée", S5, 195, (c) => {

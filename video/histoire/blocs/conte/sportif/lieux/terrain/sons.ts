@@ -17,7 +17,7 @@ export function sonsTerrain(_r: RecitBlocs, m: Minutage, plans: PlanMinute<PlanL
   const out: Son[] = [];
   const ajoute = (n: string, t: number, volume: number, duree?: number) => out.push({ src: S(n), t, volume, duree });
   const fin0 = plans.find((p) => p.def.id === "s01p7")?.fin ?? ev.terrain_voici + 2.6;
-  const finAube = Math.min(plans.find((p) => p.def.id === "s02p20")?.fin ?? Infinity, (m.scenes[1]?.fin ?? ev.terrain_univ + 1.5) + 1.0);
+  const finAube = Math.min(plans.find((p) => p.def.id === "s02p20")?.fin ?? Infinity, (m.scenes[1]?.fin ?? ev.terrain_univ + 1.5));
 
   // ---------------------------------------------------------------- introduction : nuit
   out.push(bouclePro(S("vent-nuit"), ev.terrain_s0, fin0, 0.16, 0.6, 0.6));

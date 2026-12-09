@@ -152,8 +152,8 @@ export const MondeQuartier: React.FC<{ e: EtatConte; T: number; frame: number; d
       )}
       {!bk && (
         <>
-          <Banderole p={[9.5, 4.4, 9.2]} ry={-PI / 2} w={13} h={3.0} tex={banderole("wil", ["WILMINGTON", "CAROLINE DU NORD"], 1280, 292, 84)} o={fadeW} />
-          {[-1, 1].map((s) => <Bloc key={s} p={[9.5, 1.9, 9.2 + s * 6.0]} s={[0.4, 3.8, 0.4]} c="#6E4A33" />)}
+          <Banderole p={[10, 4.4, 8.0]} ry={-PI / 2 - 0.44} w={13} h={3.0} tex={banderole("wil", ["WILMINGTON", "CAROLINE DU NORD"], 1280, 292, 84)} o={fadeW} />
+          {[-1, 1].map((s) => <Bloc key={s} p={[10 - s * 2.58, 1.9, 8.0 + s * 5.4]} s={[0.4, 3.8, 0.4]} c="#6E4A33" />)}
           <Tache p={[16, 0.11, -25]} s={[34, 24]} c="#FFE6A8" o={0.14} />
           <Anneau p={HOOP_Q} swish={swish} ry={0} />
           {mj.balle && <Balle p={ballesMJ as V3} T={T} />}

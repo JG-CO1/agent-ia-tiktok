@@ -116,7 +116,7 @@ export function habitants(mot: Mot): Habitant[] {
 
   // ================= QUAD
   // Jordan arrive à pied (civil, sac sur l'épaule) et rejoint la porte du gymnase
-  h.push({ id: "campus.mjq", tenue: T_MJ_SAC, graine: 0.31, echelle: E_MJ, etapes: [...trajet([[2, 0, 19], [2, 0, 8], [8, 0, 2.6], [26, 0, 1.4], GYM_PORTE_Q], t0 - 2, 3.3), st(GYM_PORTE_Q, tEnd, { ry: PI / 2 })] });
+  h.push({ id: "campus.mjq", tenue: T_MJ_SAC, graine: 0.31, echelle: E_MJ, etapes: [st([15.5, 0, 3.4], t0, { ry: PI / 2 }), ...trajet([[15.5, 0, 3.4], [28, 0, 1.2], GYM_PORTE_Q], ev.campus_s, 3.35), st(GYM_PORTE_Q, tEnd, { ry: PI / 2 })] });
   // étudiants : promenades sur les allées, en va-et-vient
   h.push({ id: "campus.etu1", tenue: pull(0), graine: 0.12, etapes: allerRetour([[2.6, 0, 70], [2.6, 0, 3], [2.6, 0, -46]], t0 - 20, 2.6, tEnd) });
   h.push({ id: "campus.etu2", tenue: pull(1), graine: 0.52, etapes: allerRetour([[-2.4, 0, -44], [-2.4, 0, 20], [-2.4, 0, 90]], t0, 2.5, tEnd) });
@@ -149,8 +149,8 @@ export function habitants(mot: Mot): Habitant[] {
   });
 
   // ================= ARENE
-  const tCourse1 = ev.campus_tip + 1.0;
-  const tBack = ev.campus_tableau - 4.0;
+  const tCourse1 = ev.campus_tip + 0.8;
+  const tBack = ev.campus_tableau - 3.5;
   const tPose = ev.campus_chrono - 0.6;
   const tJoie = ev.campus_net + 0.15;
   const mi = (id: string, tenue: Tenue, g: number, depart: V3, mid: V3, fin: V3, cible: V3, ech = 1): Habitant => {

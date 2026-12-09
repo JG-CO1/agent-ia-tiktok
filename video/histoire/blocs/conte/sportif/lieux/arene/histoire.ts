@@ -135,23 +135,23 @@ export function scenario(mot: Mot): Scenario {
   const a = ev;
   mj.start(a.a3_debut - 0.6, -4, 0.5, E).hold(a.a3_debut + 1.0);
   mj.go(t(3, 31) - 0.35, 8.5, -2, "course").go(t(3, 33) - 0.05, 13, -1.5).hold(t(3, 40) - 0.2);
-  mj.tp(t(3, 40), 3.4, 0.8, W).hold(t(3, 49) - 0.6);
+  mj.tp(t(3, 40), 3.4, 0.8, W).hold(t(3, 50) - 0.05);
   // montée rapide et dunk
-  mj.tp(t(3, 49) - 0.5, -14, -1.5, E).go(t(3, 49) + 2.55, 14.5, 0, "course").go(t(3, 49) + 3.5, 17.9, 0).hold(t(3, 57) - 0.1);
+  mj.tp(t(3, 50), -4, -1.5, E).go(t(3, 49) + 2.55, 14.5, 0, "course").go(t(3, 49) + 3.5, 17.9, 0).hold(t(3, 57) - 0.1);
   // la chute
   mj.tp(t(3, 57), -2, 5.5, E).go(a.a3_fracture - 0.1, 7.5, -0.5).hold(t(3, 73) - 0.1);
   // béquilles puis banc
   mj.tp(t(3, 73), -2.5, 8.8, SUD).go(t(3, 73) + 1.5, -5.9, 12.2).go(t(3, 73) + 2.0, -6.5, 13.4, "debout", N).hold(t(3, 79) - 0.4);
   // retour par le tunnel
-  mj.tp(t(3, 79) - 0.3, -44, 0, E).go(t(3, 88) - 0.1, -21.5, 0.3, "course").hold(t(3, 88) - 0.05);
+  mj.tp(t(3, 79), -44, 0, E).go(t(3, 88) - 0.1, -21.5, 0.3, "course").hold(t(3, 88) - 0.05);
   mj.tp(t(3, 88), -1.3, 0, E).hold(t(3, 94) - 0.05);
   // 63 points
   mj.tp(t(3, 94), 3, -5, E).go(t(3, 94) + 0.95, 9.5, -2.5).hold(t(3, 101) - 0.05);
-  mj.tp(t(3, 101), 12.5, 0, W).hold(t(3, 111) - 0.05);
-  mj.tp(t(3, 111), 0.8, 0.5, E).hold(t(3, 121) - 0.05);
+  mj.tp(t(3, 101), 12.5, 0, W).hold(t(3, 106) - 0.05);
+  mj.tp(t(3, 106), 0.8, 0.5, E).hold(t(3, 121) - 0.05);
   // 37,1 : deux tirs
   mj.tp(t(3, 121), -9, 3, E).go(t(3, 121) + 0.9, 3, 3.5).hold(t(3, 133) - 0.05);
-  mj.tp(t(3, 133), 5, -6, E).go(t(3, 133) + 1.9, 14.8, -1.0, "course").go(t(3, 133) + 2.75, 17.9, -0.2).hold(t(3, 141) - 0.05);
+  mj.tp(t(3, 133), 5, -6, E).go(t(3, 133) + 1.5, 14.8, -1.0, "course").go(t(3, 133) + 2.2, 17.9, -0.2).hold(t(3, 141) - 0.05);
   // cérémonie 1988
   mj.tp(t(3, 141), 0, -1.2, SUD).hold(t(3, 158) - 0.05);
   // seul contre les Pistons
@@ -161,33 +161,33 @@ export function scenario(mot: Mot): Scenario {
   mj.tp(t(3, 182), -2, 0, E).hold(t(3, 189) - 0.06);
   mj.tp(t(3, 189), 0, 6, N).hold(t(3, 194));
   // 1991
-  mj.tp(t(4, 0) - 0.4, -1.6, 0, E).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, -6, 3).hold(t(4, 10) - 0.05);
+  mj.tp(t(4, 0) - 0.03, -1.6, 0, E).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, -6, 3).hold(t(4, 10) - 0.05);
   mj.tp(t(4, 10), -6, 4, E).go(t(4, 10) + 1.9, 12.5, 1.5, "course").go(t(4, 10) + 2.8, 16.3, 0.8).hold(t(4, 18) - 0.05);
   mj.tp(t(4, 18), -5.6, 13.45, N).hold(t(4, 29) - 0.1);
   mj.tp(t(4, 29) - 0.05, 0, 0, SUD).hold(t(4, 45) - 0.05);
   mj.tp(t(4, 56), 0, 2.6, SUD).hold(t(4, 78));
   // 1993
-  mj.tp(t(4, 162) - 0.5, 1.5, 0.5, E).hold(t(4, 174) - 0.05);
+  mj.tp(t(4, 162) - 0.03, 1.5, 0.5, E).hold(t(4, 174) - 0.05);
   mj.tp(t(4, 174), 5.5, 0.4, E).hold(t(4, 180) - 0.05);
   mj.tp(t(4, 180), -10, 0, W).hold(t(4, 195) - 0.05);
   mj.go(t(4, 195) + 18, -64, 0);
   // 1995 : aube, vestiaire, retour
-  mj.tp(t(5, 40) - 0.3, -3, 0, E).hold(t(5, 74) - 0.2);
-  mj.tp(t(5, 74) - 0.1, VX, VZ + 9, N).go(t(5, 79) - 0.2, VX, VZ + 1.2).hold(t(5, 79) - 0.05);
+  mj.tp(t(5, 40) - 0.03, -3, 0, E).hold(t(5, 74) - 0.2);
+  mj.tp(t(5, 74) - 0.03, VX, VZ + 9, N).go(t(5, 79) - 0.2, VX, VZ + 1.2).hold(t(5, 79) - 0.05);
   mj.tp(t(5, 79), -38, 0, E).go(t(5, 84) - 0.05, -17, 0.5, "course").hold(t(5, 84) - 0.03);
   mj.tp(t(5, 84), -8, -3, E).go(t(5, 84) + 2.1, 13.3, -1.2, "course").go(t(5, 84) + 2.9, 17.5, -0.5).hold(t(5, 90) - 0.05);
   mj.tp(t(5, 90), 0, 5, SUD).hold(t(5, 103) - 0.05);
   mj.tp(t(5, 113), 0, -1.4, SUD).hold(t(5, 122));
   // 1999
-  mj.tp(t(6, 0) - 0.4, -17, 0, E).go(t(6, 0) + 3.8, -1.2, 0).hold(t(6, 9) - 1.4).go(t(6, 9) - 0.6, -1.2, 0).hold(t(6, 9) + 1.4).go(t(6, 9) + 3.2, -6.5, 0.2).hold(t(6, 18));
-  visible("arene.mj", [a.a3_debut - 0.7, t(3, 194)], [t(4, 0) - 0.5, t(4, 45)], [t(4, 56), t(4, 78)], [t(4, 162) - 0.6, t(5, 0) + 0.3], [t(5, 40) - 0.4, t(5, 103)], [t(5, 113) - 0.1, t(5, 122)], [t(6, 0) - 0.5, t(6, 18)]);
+  mj.tp(t(6, 0) - 0.03, -17, 0, E).go(t(6, 0) + 3.8, -1.2, 0).hold(t(6, 9) - 1.4).go(t(6, 9) - 0.6, -1.2, 0).hold(t(6, 9) + 1.4).go(t(6, 9) + 3.2, -6.5, 0.2).hold(t(6, 18));
+  visible("arene.mj", [a.a3_debut - 0.7, t(3, 194)], [t(4, 0) - 0.03, t(4, 45)], [t(4, 56), t(4, 78)], [t(4, 162) - 0.03, t(5, 0) + 0.3], [t(5, 40) - 0.03, t(5, 103)], [t(5, 113) - 0.03, t(5, 122)], [t(6, 0) - 0.03, t(6, 18)]);
   // actions du héros
   const mjA = (t0: number, t1: number, n: NomAction, x?: number) => act("arene.mj", t0, t1, n, x);
   mjA(a.a3_debut - 0.6, t(3, 31) - 0.35, "dribble");
   mjA(t(3, 31) - 0.35, t(3, 33) - 0.05, "dribble", 3.1);
   mjA(t(3, 33) - 0.05, t(3, 33) + 0.8, "tir", 1.5);
-  mjA(t(3, 40), t(3, 49) - 0.55, "ballon-sous");
-  mjA(t(3, 49) - 0.5, t(3, 49) + 2.55, "dribble", 3.1);
+  mjA(t(3, 40), t(3, 50) - 0.05, "ballon-sous");
+  mjA(t(3, 50), t(3, 49) + 2.55, "dribble", 3.1);
   mjA(t(3, 49) + 2.55, t(3, 49) + 3.4, "dunk", 1.4);
   mjA(t(3, 57), a.a3_fracture - 0.1, "dribble", 2.8);
   mjA(a.a3_fracture - 0.05, t(3, 73) - 0.05, "assissol");
@@ -197,13 +197,13 @@ export function scenario(mot: Mot): Scenario {
   mjA(t(3, 88) + 1.1, t(3, 94) - 0.05, "sautballe");
   mjA(t(3, 94), t(3, 94) + 0.95, "dribble", 3);
   mjA(t(3, 94) + 0.95, t(3, 94) + 2.25, "tir", 1.55);
-  mjA(t(3, 101), t(3, 111) - 0.05, "mainsgenoux");
-  mjA(t(3, 111), t(3, 121) - 0.05, "regarde");
+  mjA(t(3, 101), t(3, 106) - 0.05, "mainsgenoux");
+  mjA(t(3, 106), t(3, 121) - 0.05, "regarde");
   mjA(t(3, 121), t(3, 121) + 0.9, "dribble", 3);
   mjA(t(3, 121) + 0.9, t(3, 121) + 1.7, "tir", 1.5);
   mjA(t(3, 121) + 2.15, t(3, 121) + 2.85, "tir", 1.5);
-  mjA(t(3, 133), t(3, 133) + 1.9, "dribble", 3.1);
-  mjA(t(3, 133) + 1.9, t(3, 133) + 2.8, "dunk", 1.4);
+  mjA(t(3, 133), t(3, 133) + 1.5, "dribble", 3.1);
+  mjA(t(3, 133) + 1.5, t(3, 133) + 2.3, "dunk", 1.4);
   mjA(t(3, 141), a.a3_tr2 + 1.4, "celebre");
   mjA(t(3, 158), t(3, 158) + 2.2, "dribble", 2.6);
   mjA(t(3, 158) + 2.2, t(3, 158) + 2.9, "tir", 1.4);
@@ -213,20 +213,20 @@ export function scenario(mot: Mot): Scenario {
   mjA(t(3, 169) + 1.9, t(3, 169) + 2.4, "attente");
   mjA(t(3, 182), t(3, 189) - 0.1, "dribble", 2.2);
   mjA(t(3, 189), t(3, 194), "tetebasse");
-  mjA(t(4, 0) - 0.4, t(4, 0) + 3.2, "groupe");
+  mjA(t(4, 0) - 0.03, t(4, 0) + 3.2, "groupe");
   mjA(t(4, 0) + 4.0, t(4, 10) - 0.05, "attente");
   mjA(t(4, 10), t(4, 10) + 1.9, "dribble", 3.0);
   mjA(t(4, 10) + 1.9, t(4, 10) + 2.8, "tir", 1.5);
   mjA(t(4, 18), t(4, 29) - 0.1, "banc");
   mjA(t(4, 29) - 0.05, t(4, 45), "coupe");
   mjA(t(4, 56), t(4, 78), "coupe");
-  mjA(t(4, 162) - 0.6, t(4, 167), "dribble", 1.7);
+  mjA(t(4, 162) - 0.03, t(4, 167), "dribble", 1.7);
   mjA(t(4, 167), t(4, 174) - 0.05, "ballon-sous");
   mjA(t(4, 174), t(4, 174) + 0.9, "dribble", 1.9);
   mjA(t(4, 174) + 0.9, t(4, 174) + 1.7, "tir", 0.6);
   mjA(t(4, 174) + 1.8, t(4, 195) - 0.05, "tetebasse");
   mjA(t(4, 195), t(5, 0) + 0.3, "ballon-sous");
-  mjA(t(5, 40) - 0.3, t(5, 57), "regarde");
+  mjA(t(5, 40) - 0.03, t(5, 57), "regarde");
   mjA(t(5, 74), t(5, 79), "attente");
   mjA(t(5, 79), t(5, 84), "dribble", 0.0);
   mjA(t(5, 84), t(5, 84) + 2.1, "dribble", 3.0);
@@ -251,8 +251,8 @@ export function scenario(mot: Mot): Scenario {
     { k: "main", t0: a.a3_debut - 0.6, t1: t(3, 33) - 0.05, id: "arene.mj", ancre: "dribble", freq: 3.0 },
     ...tirer("arene.mj", t(3, 33) - 0.05, t(3, 33) + 0.4, t(3, 33) + 1.1, 1),
     { k: "pos", t0: t(3, 33) + 3.3, t1: t(3, 40), p: [19.5, 0.3, 1.5] },
-    { k: "main", t0: t(3, 40), t1: t(3, 49) - 0.55, id: "arene.mj", ancre: "sous" },
-    { k: "main", t0: t(3, 49) - 0.5, t1: t(3, 49) + 2.55, id: "arene.mj", ancre: "dribble", freq: 3.1 },
+    { k: "main", t0: t(3, 40), t1: t(3, 50) - 0.05, id: "arene.mj", ancre: "sous" },
+    { k: "main", t0: t(3, 50), t1: t(3, 49) + 2.55, id: "arene.mj", ancre: "dribble", freq: 3.1 },
     { k: "main", t0: t(3, 49) + 2.55, t1: t(3, 49) + 3.2, id: "arene.mj", ancre: "haut" },
     { k: "chute", t0: t(3, 49) + 3.2, t1: t(3, 57) - 0.05, p: [18.3, 4.6, -0.2], dx: 0.9 },
     { k: "main", t0: t(3, 57), t1: a.a3_fracture - 0.1, id: "arene.mj", ancre: "dribble", freq: 2.8 },
@@ -284,9 +284,9 @@ export function scenario(mot: Mot): Scenario {
     { k: "chute", t0: t(3, 121) + 3.0, t1: t(3, 133) - 0.05, p: [18.3, 4.5, 0], dx: 0.5 },
   );
   B(
-    { k: "main", t0: t(3, 133), t1: t(3, 133) + 1.9, id: "arene.mj", ancre: "dribble", freq: 3.1 },
-    { k: "main", t0: t(3, 133) + 1.9, t1: t(3, 133) + 2.5, id: "arene.mj", ancre: "haut" },
-    { k: "chute", t0: t(3, 133) + 2.5, t1: t(3, 141) - 0.05, p: [18.3, 4.6, -0.2], dx: 0.9 },
+    { k: "main", t0: t(3, 133), t1: t(3, 133) + 1.5, id: "arene.mj", ancre: "dribble", freq: 3.1 },
+    { k: "main", t0: t(3, 133) + 1.5, t1: t(3, 133) + 2.1, id: "arene.mj", ancre: "haut" },
+    { k: "chute", t0: t(3, 133) + 2.1, t1: t(3, 141) - 0.05, p: [18.3, 4.6, -0.2], dx: 0.9 },
   );
   // seul contre les Pistons : tir manqué ; ronde de passes
   B(
@@ -314,7 +314,7 @@ export function scenario(mot: Mot): Scenario {
     ...tirer("arene.mj", t(4, 10) + 1.9, t(4, 10) + 2.3, t(4, 10) + 2.8, 1, 0.7),
   );
   B({ k: "rebond", t0: t(4, 18), t1: t(4, 29), p: [-3.5, 0.3, 12.0], freq: 0.9, amp: 0.22 });
-  B({ k: "main", t0: t(4, 162) - 0.6, t1: t(4, 167), id: "arene.mj", ancre: "dribble", freq: 1.7 }, { k: "main", t0: t(4, 167), t1: t(4, 174) - 0.05, id: "arene.mj", ancre: "sous" });
+  B({ k: "main", t0: t(4, 162) - 0.03, t1: t(4, 167), id: "arene.mj", ancre: "dribble", freq: 1.7 }, { k: "main", t0: t(4, 167), t1: t(4, 174) - 0.05, id: "arene.mj", ancre: "sous" });
   B(
     { k: "main", t0: t(4, 174), t1: t(4, 174) + 0.9, id: "arene.mj", ancre: "dribble", freq: 1.9 },
     ...tirer("arene.mj", t(4, 174) + 0.9, t(4, 174) + 1.35, t(4, 174) + 1.95, 1, 0),
@@ -322,7 +322,7 @@ export function scenario(mot: Mot): Scenario {
     { k: "main", t0: t(4, 180), t1: t(5, 0) + 0.3, id: "arene.mj", ancre: "sous" },
   );
   // 1995 : ballon au sol dans l'arène vide de l'aube
-  B({ k: "pos", t0: t(5, 40) - 0.3, t1: t(5, 57), p: [-2.0, 0.3, 1.0] });
+  B({ k: "pos", t0: t(5, 40) - 0.03, t1: t(5, 57), p: [-2.0, 0.3, 1.0] });
   B({ k: "main", t0: t(5, 79), t1: t(5, 84), id: "arene.mj", ancre: "sous" });
   B(
     { k: "main", t0: t(5, 84), t1: t(5, 84) + 2.1, id: "arene.mj", ancre: "dribble", freq: 3.0 },
@@ -343,8 +343,8 @@ export function scenario(mot: Mot): Scenario {
   b1.start(a24 - 0.6, -6, 5, E).hold(a24 + 1.0).go(t(3, 31) - 0.3, 7, 6, "course").go(t(3, 33), 12, 5.5).hold(t(3, 40) - 0.2);
   b2.start(a24 - 0.6, -7, -5, E).hold(a24 + 1.0).go(t(3, 31) - 0.3, 6, -6.5, "course").go(t(3, 33), 11, -6).hold(t(3, 40) - 0.2);
   b3.start(a24 - 0.6, -9, 0, E).hold(a24 + 1.0).go(t(3, 31) - 0.3, 4, 1.5, "course").go(t(3, 33), 9, 1).hold(t(3, 40) - 0.2);
-  b1.tp(t(3, 49) - 0.5, -16, 4, E).go(t(3, 49) + 2.55, 12, 4.5, "course").hold(t(3, 49) + 3.6);
-  b2.tp(t(3, 49) - 0.5, -17, -4, E).go(t(3, 49) + 2.55, 11, -5.5, "course").hold(t(3, 49) + 3.6);
+  b1.tp(t(3, 50), -6, 4, E).go(t(3, 49) + 2.55, 12, 4.5, "course").hold(t(3, 49) + 3.6);
+  b2.tp(t(3, 50), -7, -4, E).go(t(3, 49) + 2.55, 11, -5.5, "course").hold(t(3, 49) + 3.6);
   // match de 1986 (équipiers immobiles autour)
   b1.tp(t(3, 88), -5, 5, E).hold(t(3, 94) - 0.05);
   b2.tp(t(3, 88), -5, -5, E).hold(t(3, 94) - 0.05);
@@ -360,9 +360,9 @@ export function scenario(mot: Mot): Scenario {
   b2.tp(t(3, 169), 12, -6, W).hold(t(3, 174) - 0.05);
   b3.tp(t(3, 169), 15.5, 0.5, W).hold(t(3, 174) - 0.05);
   // 1991 : cercle, match, banc, fête
-  b1.tp(t(4, 0) - 0.4, 0, 1.6, N).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, 2, 6).hold(t(4, 10) - 0.05);
-  b2.tp(t(4, 0) - 0.4, 1.6, 0, W).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, 4, -5).hold(t(4, 10) - 0.05);
-  b3.tp(t(4, 0) - 0.4, 0, -1.6, SUD).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, -3, -2).hold(t(4, 10) - 0.05);
+  b1.tp(t(4, 0) - 0.03, 0, 1.6, N).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, 2, 6).hold(t(4, 10) - 0.05);
+  b2.tp(t(4, 0) - 0.03, 1.6, 0, W).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, 4, -5).hold(t(4, 10) - 0.05);
+  b3.tp(t(4, 0) - 0.03, 0, -1.6, SUD).hold(t(4, 0) + 3.2).go(t(4, 0) + 4.0, -3, -2).hold(t(4, 10) - 0.05);
   b1.tp(t(4, 10), -3, -4, E).go(t(4, 10) + 2.0, 8, -5, "course").hold(t(4, 18) - 0.05);
   b2.tp(t(4, 10), -8, -1, E).go(t(4, 10) + 2.0, 11, 4.5, "course").hold(t(4, 18) - 0.05);
   b3.tp(t(4, 10), -9, 5, E).go(t(4, 10) + 2.0, 6, 6, "course").hold(t(4, 18) - 0.05);
@@ -370,19 +370,19 @@ export function scenario(mot: Mot): Scenario {
   b2.tp(t(4, 29) - 0.05, 3.2, 2.6, SUD).hold(t(4, 40));
   b3.tp(t(4, 29) - 0.05, 0.4, -3.6, SUD).hold(t(4, 40));
   // vestiaire de 1995
-  b1.tp(t(5, 74) - 0.1, VX - 5, VZ - 4.2, SUD).hold(t(5, 75) + 0.8).go(t(5, 76) + 0.4, VX - 4, VZ - 1.6).hold(t(5, 79) - 0.05);
-  b2.tp(t(5, 74) - 0.1, VX, VZ - 4.2, SUD).hold(t(5, 75) + 1.0).go(t(5, 76) + 0.6, VX + 0.6, VZ - 1.0).hold(t(5, 79) - 0.05);
-  b3.tp(t(5, 74) - 0.1, VX + 5, VZ - 4.2, SUD).hold(t(5, 75) + 1.2).go(t(5, 76) + 0.8, VX + 4, VZ - 1.6).hold(t(5, 79) - 0.05);
+  b1.tp(t(5, 74) - 0.03, VX - 5, VZ - 4.2, SUD).hold(t(5, 75) + 0.8).go(t(5, 76) + 0.4, VX - 4, VZ - 1.6).hold(t(5, 79) - 0.05);
+  b2.tp(t(5, 74) - 0.03, VX, VZ - 4.2, SUD).hold(t(5, 75) + 1.0).go(t(5, 76) + 0.6, VX + 0.6, VZ - 1.0).hold(t(5, 79) - 0.05);
+  b3.tp(t(5, 74) - 0.03, VX + 5, VZ - 4.2, SUD).hold(t(5, 75) + 1.2).go(t(5, 76) + 0.8, VX + 4, VZ - 1.6).hold(t(5, 79) - 0.05);
   // 1996 : la fête sous le tableau
   b1.tp(t(5, 90), -3.5, 5.5, SUD).hold(t(5, 103) - 0.05);
   b2.tp(t(5, 90), 3.5, 5.5, SUD).hold(t(5, 103) - 0.05);
-  visible("arene.b1", [a24 - 0.7, t(3, 49) + 3.7], [t(3, 88) - 0.05, t(3, 94) + 0.0], [t(3, 121) - 0.05, t(3, 121) + 3.95], [t(3, 158) - 0.05, t(3, 174) - 0.02], [t(4, 0) - 0.5, t(4, 18) - 0.02], [t(4, 29) - 0.1, t(4, 40)], [t(5, 74) - 0.1, t(5, 79)], [t(5, 90), t(5, 103)]);
-  visible("arene.b2", [a24 - 0.7, t(3, 49) + 3.7], [t(3, 88) - 0.05, t(3, 94)], [t(3, 121) - 0.05, t(3, 121) + 3.95], [t(3, 158) - 0.05, t(3, 174) - 0.02], [t(4, 0) - 0.5, t(4, 18) - 0.02], [t(4, 29) - 0.1, t(4, 40)], [t(5, 74) - 0.1, t(5, 79)], [t(5, 90), t(5, 103)]);
-  visible("arene.b3", [a24 - 0.7, t(3, 40) - 0.2], [t(3, 88) - 0.05, t(3, 94)], [t(3, 158) - 0.05, t(3, 174) - 0.02], [t(4, 0) - 0.5, t(4, 18) - 0.02], [t(4, 29) - 0.1, t(4, 40)], [t(5, 74) - 0.1, t(5, 79)]);
+  visible("arene.b1", [a24 - 0.7, t(3, 49) + 3.7], [t(3, 88) - 0.05, t(3, 94) + 0.0], [t(3, 121) - 0.05, t(3, 121) + 3.95], [t(3, 158) - 0.05, t(3, 174) - 0.02], [t(4, 0) - 0.03, t(4, 18) - 0.02], [t(4, 29) - 0.1, t(4, 40)], [t(5, 74) - 0.03, t(5, 79)], [t(5, 90), t(5, 103)]);
+  visible("arene.b2", [a24 - 0.7, t(3, 49) + 3.7], [t(3, 88) - 0.05, t(3, 94)], [t(3, 121) - 0.05, t(3, 121) + 3.95], [t(3, 158) - 0.05, t(3, 174) - 0.02], [t(4, 0) - 0.03, t(4, 18) - 0.02], [t(4, 29) - 0.1, t(4, 40)], [t(5, 74) - 0.03, t(5, 79)], [t(5, 90), t(5, 103)]);
+  visible("arene.b3", [a24 - 0.7, t(3, 40) - 0.2], [t(3, 88) - 0.05, t(3, 94)], [t(3, 158) - 0.05, t(3, 174) - 0.02], [t(4, 0) - 0.03, t(4, 18) - 0.02], [t(4, 29) - 0.1, t(4, 40)], [t(5, 74) - 0.03, t(5, 79)]);
   act("arene.b1", a24, t(3, 31) - 0.3, "attente");
   for (const [id, t0, t1, n] of [
     ["arene.b1", t(3, 121) + 2.1, t(3, 121) + 2.5, "passe"], ["arene.b1", t(3, 169) + 0.95, t(3, 169) + 1.25, "attente"], ["arene.b1", t(3, 169) + 1.25, t(3, 169) + 1.65, "passe"], ["arene.b2", t(3, 169) + 1.95, t(3, 169) + 2.3, "passe"],
-    ["arene.b1", t(4, 0) - 0.4, t(4, 0) + 3.2, "groupe"], ["arene.b2", t(4, 0) - 0.4, t(4, 0) + 3.2, "groupe"], ["arene.b3", t(4, 0) - 0.4, t(4, 0) + 3.2, "groupe"],
+    ["arene.b1", t(4, 0) - 0.03, t(4, 0) + 3.2, "groupe"], ["arene.b2", t(4, 0) - 0.03, t(4, 0) + 3.2, "groupe"], ["arene.b3", t(4, 0) - 0.03, t(4, 0) + 3.2, "groupe"],
     ["arene.b1", t(4, 29) - 0.05, t(4, 40), "celebre"], ["arene.b2", t(4, 29) - 0.05, t(4, 40), "celebre"], ["arene.b3", t(4, 29) - 0.05, t(4, 40), "celebre"],
     ["arene.b1", t(5, 76) + 0.4, t(5, 79), "celebre"], ["arene.b2", t(5, 76) + 0.6, t(5, 79), "celebre"], ["arene.b3", t(5, 76) + 0.8, t(5, 79), "celebre"],
     ["arene.b1", t(5, 90), t(5, 103), "celebre"], ["arene.b2", t(5, 90), t(5, 103), "celebre"],
@@ -392,19 +392,19 @@ export function scenario(mot: Mot): Scenario {
     act(id, t(3, 158), t(3, 169) - 0.05, "attente");
     act(id, t(4, 18) - 2, t(4, 18), "attente");
   }
-  act("arene.b1", t(5, 74) - 0.1, t(5, 76) + 0.4, "attente");
+  act("arene.b1", t(5, 74) - 0.03, t(5, 76) + 0.4, "attente");
 
   // =========================================================== CELTICS (vert et blanc) : entre-deux, 63 points
   const ce = (n: number) => R(`arene.ce${n}`, T_CELTICS(n), 10 + n);
   const ce1 = ce(1), ce2 = ce(2), ce3 = ce(3), ce4 = ce(4);
-  ce1.start(t(3, 88) - 0.4, 1.3, 0, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 10.8, -1.2, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 5.5, -4, E).hold(t(3, 111) - 0.05);
-  ce2.start(t(3, 88) - 0.4, 5, 5, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 10.6, -4.3, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 7.5, 3.4, E).hold(t(3, 111) - 0.05);
-  ce3.start(t(3, 88) - 0.4, 5, -5, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 11.8, 2.2, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 3.8, 3.8, E).hold(t(3, 111) - 0.05);
-  ce4.start(t(3, 88) - 0.4, 8, 0, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 13.5, 5, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 9, -2, E).hold(t(3, 111) - 0.05);
+  ce1.start(t(3, 88) - 0.03, 1.3, 0, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 10.8, -1.2, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 5.5, -4, E).hold(t(3, 106) - 0.05);
+  ce2.start(t(3, 88) - 0.03, 5, 5, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 10.6, -4.3, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 7.5, 3.4, E).hold(t(3, 106) - 0.05);
+  ce3.start(t(3, 88) - 0.03, 5, -5, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 11.8, 2.2, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 3.8, 3.8, E).hold(t(3, 106) - 0.05);
+  ce4.start(t(3, 88) - 0.03, 8, 0, W).hold(t(3, 94) - 0.05).tp(t(3, 94), 13.5, 5, W).hold(t(3, 101) - 0.05).tp(t(3, 101), 9, -2, E).hold(t(3, 106) - 0.05);
   for (const id of ["arene.ce1", "arene.ce2", "arene.ce3", "arene.ce4"]) {
-    visible(id, [t(3, 88) - 0.5, t(3, 111)]);
-    act(id, t(3, 88) - 0.4, t(3, 94) - 0.05, "attente");
-    act(id, t(3, 101), t(3, 111), "celebre");
+    visible(id, [t(3, 88) - 0.03, t(3, 106)]);
+    act(id, t(3, 88) - 0.03, t(3, 94) - 0.05, "attente");
+    act(id, t(3, 101), t(3, 106), "celebre");
   }
   act("arene.ce1", t(3, 88) + 1.1, t(3, 88) + 1.9, "sautballe");
   act("arene.ce1", t(3, 94), t(3, 94) + 0.95, "defense");
@@ -416,9 +416,9 @@ export function scenario(mot: Mot): Scenario {
 
   // arbitre
   const arb = R("arene.arb", T_ARBITRE, 3);
-  arb.start(t(3, 88) - 0.5, 0, 3.6, N).hold(t(3, 94) + 0.4);
-  visible("arene.arb", [t(3, 88) - 0.5, t(3, 94) + 0.4]);
-  act("arene.arb", t(3, 88) - 0.5, t(3, 88) + 1.4, "arbitre");
+  arb.start(t(3, 88) - 0.03, 0, 3.6, N).hold(t(3, 94) + 0.4);
+  visible("arene.arb", [t(3, 88) - 0.03, t(3, 94) + 0.4]);
+  act("arene.arb", t(3, 88) - 0.03, t(3, 88) + 1.4, "arbitre");
   act("arene.arb", t(3, 88) + 1.4, t(3, 94) + 0.4, "attente");
 
   // soigneur
@@ -453,14 +453,14 @@ export function scenario(mot: Mot): Scenario {
   // =========================================================== LAKERS (violet et or)
   const la = (n: number) => R(`arene.la${n}`, T_LAKERS(n), 30 + n);
   const la1 = la(1), la2 = la(2), la3 = la(3), la4 = la(4);
-  [la1, la2, la3, la4].forEach((p, i) => p.start(t(4, 0) - 0.5, 9, -6 + i * 4, W).hold(t(4, 10) - 0.05));
+  [la1, la2, la3, la4].forEach((p, i) => p.start(t(4, 0) - 0.03, 9, -6 + i * 4, W).hold(t(4, 10) - 0.05));
   la1.tp(t(4, 10), -3.5, 3, E).go(t(4, 10) + 1.9, 10.5, 1.2, "course").hold(t(4, 18) - 0.05);
   la2.tp(t(4, 10), 0, 6.5, E).go(t(4, 10) + 2.0, 13.5, 3.5, "course").hold(t(4, 18) - 0.05);
   la3.tp(t(4, 10), -6, -3, E).go(t(4, 10) + 2.0, 8.5, -3.5, "course").hold(t(4, 18) - 0.05);
   la4.tp(t(4, 10), 2, -6, E).go(t(4, 10) + 2.0, 14, -4.5, "course").hold(t(4, 18) - 0.05);
   for (const id of ["arene.la1", "arene.la2", "arene.la3", "arene.la4"]) {
-    visible(id, [t(4, 0) - 0.6, t(4, 18) - 0.02]);
-    act(id, t(4, 0) - 0.5, t(4, 0) + 3.9, "brascroises");
+    visible(id, [t(4, 0) - 0.03, t(4, 18) - 0.02]);
+    act(id, t(4, 0) - 0.03, t(4, 0) + 3.9, "brascroises");
     act(id, t(4, 10) + 1.9, t(4, 18), "defense");
   }
   act("arene.la1", t(4, 10) + 2.1, t(4, 10) + 2.8, "contre");
@@ -468,12 +468,12 @@ export function scenario(mot: Mot): Scenario {
   // =========================================================== SEATTLE (bleu-vert et jaune)
   const se = (n: number) => R(`arene.se${n}`, T_SEATTLE(n), 40 + n);
   const se1 = se(1), se2 = se(2), se3 = se(3), se4 = se(4);
-  se1.start(t(5, 84) - 0.1, -4.5, -2, E).go(t(5, 84) + 2.2, 14.5, -1.0, "course").hold(t(5, 90) - 0.05);
-  se2.start(t(5, 84) - 0.1, -3, -6, E).go(t(5, 84) + 2.2, 11.5, -3.6, "course").hold(t(5, 90) - 0.05);
-  se3.start(t(5, 84) - 0.1, -1, 1, E).go(t(5, 84) + 2.2, 13, 2.8, "course").hold(t(5, 90) - 0.05);
-  se4.start(t(5, 84) - 0.1, 3, 5, E).go(t(5, 84) + 2.2, 15.5, 4.8, "course").hold(t(5, 90) - 0.05);
+  se1.start(t(5, 84) - 0.03, -4.5, -2, E).go(t(5, 84) + 2.2, 14.5, -1.0, "course").hold(t(5, 90) - 0.05);
+  se2.start(t(5, 84) - 0.03, -3, -6, E).go(t(5, 84) + 2.2, 11.5, -3.6, "course").hold(t(5, 90) - 0.05);
+  se3.start(t(5, 84) - 0.03, -1, 1, E).go(t(5, 84) + 2.2, 13, 2.8, "course").hold(t(5, 90) - 0.05);
+  se4.start(t(5, 84) - 0.03, 3, 5, E).go(t(5, 84) + 2.2, 15.5, 4.8, "course").hold(t(5, 90) - 0.05);
   for (const id of ["arene.se1", "arene.se2", "arene.se3", "arene.se4"]) {
-    visible(id, [t(5, 84) - 0.15, t(5, 90)]);
+    visible(id, [t(5, 84) - 0.03, t(5, 90)]);
     act(id, t(5, 84) + 2.0, t(5, 90), "defense");
   }
   act("arene.se1", t(5, 84) + 2.2, t(5, 84) + 3.0, "contre");

@@ -45,7 +45,7 @@ export const POS_COUPES: V3[] = [[-6.5, 0, -7.0], [0, 0, -7.0], [6.5, 0, -7.0]];
 export const POS_MVP: V3[] = [[-6.5, 0, 7.6], [0, 0, 7.8], [6.5, 0, 7.6]];
 export const POS_MVP3: V3[] = [[-5.0, 0, 3.8], [0, 0, 4.3], [5.0, 0, 3.8]];
 /** Téléphone du vestiaire (posé sur la table basse, écran tourné vers le mur du fond, z négatif). */
-export const TEL: V3 = [VX + 7.0, 1.2, VZ + 5.0];
+export const TEL: V3 = [VX + 7.0, 1.2, VZ + 4.4];
 /** Panneaux d'année accrochés au mur nord. */
 export const PANNEAUX: V3[] = [[-9.5, 14.6, -28.8], [0, 14.6, -28.8], [9.5, 14.6, -28.8]];
 

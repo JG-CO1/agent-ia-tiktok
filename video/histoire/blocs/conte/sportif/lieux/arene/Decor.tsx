@@ -362,7 +362,7 @@ export const MondeArene: React.FC<{ e: EtatConte; T: number; frame: number; data
           {/* ---------- confettis */}
           <Confettis T={T} t0={E.a4_fete} t1={E.a4_fete + 6} />
           <Confettis T={T} t0={E.a4_c1 - 0.2} t1={E.a4_c1 + 1.5} />
-          <Confettis T={T} t0={E.a5_72 - 4.2} t1={E.a5_72 + 3} />
+          <Confettis T={T} t0={E.a5_72 - 1.5} t1={E.a5_72 + 3} />
           <Confettis T={T} t0={E.a5_v1 - 0.5} t1={E.a5_v3 + 1.2} />
 
           {/* ---------- ballons */}
@@ -454,37 +454,37 @@ const Trophees: React.FC<{ T: number; E: Ev }> = ({ T, E }) => {
     <>
       {rookie && (
         <>
-          <Trophee p={POS_ROOKIE} sorte="boule" k={k(E.a3_rookie) * (1 - k01(T, E.a3_rookie + 3.0, E.a3_rookie + 3.35))} echelle={1.4} teinte={or} pulse={pulse(T, E.a3_rookie)} />
-          {halo(POS_ROOKIE, E.a3_rookie, E.a3_rookie + 3.0, hautTrophee(1.4) * 0.72, 7)}
+          <Trophee p={POS_ROOKIE} sorte="boule" k={k(E.a3_rookie) * (1 - k01(T, E.a3_rookie + 3.0, E.a3_rookie + 3.35))} echelle={1.0} teinte={or} pulse={pulse(T, E.a3_rookie)} />
+          {halo(POS_ROOKIE, E.a3_rookie, E.a3_rookie + 3.0, hautTrophee(1.0) * 0.72, 6)}
         </>
       )}
       {t88 && [E.a3_tr1, E.a3_tr2].map((t0, i) => (
         <React.Fragment key={i}>
-          <Trophee p={POS_TR88[i]} sorte={i ? "boule" : "coupe"} k={k(t0)} echelle={1.5} teinte={or} pulse={pulse(T, t0)} />
-          {halo(POS_TR88[i], t0, 0, hautTrophee(1.5) * 0.72, 8)}
+          <Trophee p={POS_TR88[i]} sorte={i ? "boule" : "coupe"} k={k(t0)} echelle={1.1} teinte={or} pulse={pulse(T, t0)} />
+          {halo(POS_TR88[i], t0, 0, hautTrophee(1.1) * 0.72, 7)}
         </React.Fragment>
       ))}
       {/* 1991-1993 : trois coupes alignées, puis trois trophées de MVP des Finales */}
       {T >= E.a4_c1 - 0.1 && T < E.a4_fin1 + 1 && [E.a4_c1, E.a4_c2, E.a4_c3].map((t0, i) => (
         <React.Fragment key={i}>
-          <Trophee p={POS_COUPES[i]} sorte="coupe" k={k(t0)} echelle={1.6} teinte={or} pulse={pulse(T, t0)} />
-          {halo(POS_COUPES[i], t0, 0, hautTrophee(1.6) * 0.72, 9)}
+          <Trophee p={POS_COUPES[i]} sorte="coupe" k={k(t0)} echelle={1.25} teinte={or} pulse={pulse(T, t0)} />
+          {halo(POS_COUPES[i], t0, 0, hautTrophee(1.25) * 0.72, 8)}
         </React.Fragment>
       ))}
       {T >= E.a4_m1 - 0.1 && T < E.a4_fin1 + 1 && [E.a4_m1, E.a4_m2, E.a4_m3].map((t0, i) => {
         const t1 = [E.a4_b1, E.a4_b2, E.a4_b3][i];
         return (
           <React.Fragment key={i}>
-            <Trophee p={POS_MVP[i]} sorte="boule" k={k(t0)} echelle={1.5} teinte={or} pulse={Math.max(pulse(T, t0), pulse(T, t1))} />
-            {halo(POS_MVP[i], t0, 0, hautTrophee(1.5) * 0.72, 8 + 5 * pulse(T, t1))}
+            <Trophee p={POS_MVP[i]} sorte="boule" k={k(t0)} echelle={1.15} teinte={or} pulse={Math.max(pulse(T, t0), pulse(T, t1))} />
+            {halo(POS_MVP[i], t0, 0, hautTrophee(1.15) * 0.72, 7 + 5 * pulse(T, t1))}
           </React.Fragment>
         );
       })}
       {/* 1996-1998 : trois trophées de MVP des Finales devant le héros */}
       {T >= E.a5_v1 - 0.1 && T < E.a5_fin + 1 && [E.a5_v1, E.a5_v2, E.a5_v3].map((t0, i) => (
         <React.Fragment key={i}>
-          <Trophee p={POS_MVP3[i]} sorte="boule" k={k(t0)} echelle={1.5} teinte={or} pulse={pulse(T, t0)} />
-          {halo(POS_MVP3[i], t0, 0, hautTrophee(1.5) * 0.72, 8)}
+          <Trophee p={POS_MVP3[i]} sorte="boule" k={k(t0)} echelle={1.15} teinte={or} pulse={pulse(T, t0)} />
+          {halo(POS_MVP3[i], t0, 0, hautTrophee(1.15) * 0.72, 7)}
         </React.Fragment>
       ))}
     </>
@@ -532,17 +532,17 @@ const Vestiaire: React.FC<{ T: number; E: Ev; z: ReturnType<typeof construireAre
         </mesh>
       )}
       {/* téléphone appuyé sur la table basse, écran tourné vers le fond de la salle */}
-      <group position={[TEL[0], TEL[1] + 1.55, TEL[2]]} rotation={[-0.32, PI, 0]}>
-        <mesh position={[0, 0, 0.07]}>
-          <boxGeometry args={[2.0, 3.8, 0.14]} />
+      <group position={[TEL[0], TEL[1] + 1.3, TEL[2]]} rotation={[-0.32, PI, 0]}>
+        <mesh position={[0, 0, 0.05]}>
+          <boxGeometry args={[1.3, 2.5, 0.1]} />
           <meshBasicMaterial color="#0A0A0E" />
         </mesh>
         <mesh position={[0, 0, -0.005]} rotation={[0, PI, 0]}>
-          <planeGeometry args={[1.84, 3.64]} />
+          <planeGeometry args={[1.2, 2.34]} />
           <meshBasicMaterial map={texTelephone(n)} color={BLANC} toneMapped={false} />
         </mesh>
       </group>
-      <Lueur p={[TEL[0], TEL[1] + 3.2, TEL[2] - 1.0]} s={5.5} c="#CFE0FF" o={0.35 * (n > 0 ? 1 : clign)} />
+      <Lueur p={[TEL[0], TEL[1] + 1.3, TEL[2] + 0.6]} s={4.2} c="#CFE0FF" o={0.35 * (n > 0 ? 1 : clign)} />
     </>
   );
 };

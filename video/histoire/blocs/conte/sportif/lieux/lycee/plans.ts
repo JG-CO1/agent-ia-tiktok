@@ -43,7 +43,7 @@ export const PLANS: PlanLongue[] = [
   }),
   PL("lycee", "s02p11", T("bout du couloir : tableau d'affichage en liège, grande feuille avec la liste de l'équipe (lignes grises illisibles, aucun nom) et petites affiches", "le garçon, de dos, qui s'approche de la liste puis se retourne, tête basse", "il tente d'intégrer l'équipe principale et n'est pas retenu", "plan par-dessus l'épaule qui avance avec lui, le panneau au-dessus de sa tête", "froide, néons, panneau éclairé", "aucun", "pas, silence qui s'installe, petit son sourd"), 1, 95, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3(cor(-15.5, 2.9, 3.0), cor(-20.5, 2.7, 2.2), k), mel3(cor(-29.2, 4.0, 0.2), cor(-29.2, 3.7, 0.2), k), mel(52, 46, k), 0.5, 0.42), "cor", { vignette: 0.45, teinte: FROID });
+    return E(c, viser(mel3(cor(-17.5, 3.0, 3.0), cor(-20.5, 3.0, 2.4), k), mel3(cor(-29.2, 3.6, 0.2), cor(-29.2, 3.3, 0.2), k), mel(54, 48, k), 0.5, 0.46), "cor", { vignette: 0.45, teinte: FROID });
   }),
   PL("lycee", "s02p12", T("long couloir vide du lycée, casiers verts, tableau d'affichage tout au fond", "le garçon marche seul vers la caméra, tête basse", "cet épisode deviendra l'un des premiers obstacles marquants de son parcours", "travelling arrière devant lui, à hauteur d'yeux", "froide, grise", "aucun", "pas lents qui résonnent, souffle"), 1, 106, (c) => {
     const k = c.p;

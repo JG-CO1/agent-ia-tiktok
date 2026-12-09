@@ -250,7 +250,7 @@ function quad(sol: Batisseur, allee: Batisseur, bat: Batisseur, vit: Batisseur, 
   // ---------- pavillon des trophées (z = -40) : toit, colonnes, deux piédestaux
   bx(deco, -10, 10, 9.4, 10.2, -45, -35, C.pierre);
   deco.dans([0, 10.2, -40], 0, () => deco.pignon([0, 0, 0], 20.8, 3.4, 10.4, C.toit));
-  for (const x of [-9, -3, 3, 9]) for (const z of [-44, -36]) bx(deco, x - 0.5, x + 0.5, 0, 9.4, z - 0.5, z + 0.5, C.pierre);
+  for (const x of [-9.5, -6.4, 6.4, 9.5]) for (const z of [-44, -36]) bx(deco, x - 0.5, x + 0.5, 0, 9.4, z - 0.5, z + 0.5, C.pierre);
   bx(deco, -10, 10, 0, 0.5, -45, -35, "#B7B2A6");
   for (const x of [-3.2, 3.2]) {
     bx(deco, x - 1.4, x + 1.4, 0.5, 0.9, -41.4, -38.6, "#8E8A80");

@@ -151,7 +151,7 @@ export function etatMJ(T: number, ev: Record<string, number>): EtatMJ {
   }
   // l7 : il intègre l'équipe (cercle de joie)
   if (T < ev.lycee_progress - 0.06) {
-    return { ...base, p: CENTRE, ry: PI, echelle: 1.02, pose: poseJoie(T, 0.9), emotion: "sourire" };
+    return { ...base, p: CENTRE, ry: 0.15, echelle: 1.02, pose: poseJoie(T, 0.9), emotion: "sourire" };
   }
   // l8 : le match — il court à sa place puis tire
   if (T < ev.lycee_meilleurs - 0.06) {
@@ -213,7 +213,7 @@ export function etatFig(i: number, T: number, ev: Record<string, number>): EtatF
     return melange(adv ? banc() : cercle(), matchRun(), k);
   }
   // l9 : la salle est debout ; les équipiers l'entourent de chaque côté, les adversaires applaudissent derrière lui
-  const dxE = [-5.4, -3.2, 3.2, 5.4, -7.6];
+  const dxE = [-6.5, -4.0, 4.0, 6.5, -9.0];
   const dzE = [0.8, -0.2, -0.2, 0.8, 1.4];
   const p: V3 = adv ? [4 + (j - 2) * 3.6, 0, 4.5 - 5.2 - (j % 2) * 1.3] : [4 + dxE[j], 0, 4.5 + dzE[j]];
   const fin: EtatFig = { p, ry: Math.atan2(4 - p[0], 4.5 - p[2]), pose: adv ? poseAdmire(T, j) : poseJoie(T + j * 0.37, 1), visible: true };

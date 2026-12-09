@@ -223,7 +223,7 @@ export function construireQuartier(): ZonesQuartier {
   w(7.4, 0.07, PLAQUE[2], 1.6, 0.06, 1.6, "#C6AE84");
   w(7.4, 0.1, PLAQUE[2], 0.8, 0.06, 0.8, "#F4F4EC");
   // potager et banc le long de la maison
-  for (let k = 0; k < 4; k++) w(-1 + k * 0.0, 0.3, -19.5 - k * 1.8, 5.0, 0.6, 0.9, "#6A4A33");
+  for (let k = 0; k < 3; k++) w(0.5, 0.3, -31.0 - k * 1.7, 5.0, 0.6, 0.9, "#6A4A33");
   w(11.0, 0.9, -30.5, 3.4, 0.2, 1.0, "#8A5A33");
   w(11.0, 1.6, -31.0, 3.4, 0.9, 0.16, "#8A5A33");
   // clôture de fond et de côté (bois)
