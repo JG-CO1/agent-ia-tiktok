@@ -1769,12 +1769,12 @@
       "youtube": {
         "id": "0IfknaoG7Xo",
         "url": "https://youtube.com/shorts/0IfknaoG7Xo",
-        "statut": "erreur"
+        "statut": "public"
       },
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7717291739200817175",
         "mode": "brouillon",
-        "statut": "PROCESSING_UPLOAD"
+        "statut": "SEND_TO_USER_INBOX"
       },
       "instagram": {
         "media_id": "18120123443125324",

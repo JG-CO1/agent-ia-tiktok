@@ -192,7 +192,7 @@
     ],
     "commentaire_epingle": "Quel commerce de ton quartier aurait besoin d'une page plus soignée ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 81,
@@ -202,9 +202,9 @@
     "youtube": {
       "id": "0IfknaoG7Xo",
       "url": "https://youtube.com/shorts/0IfknaoG7Xo",
-      "statut": "erreur",
+      "statut": "public",
       "programme_pour": "2026-12-09T13:15:00Z",
-      "verifie_le": "2026-12-06T13:56:08.856Z",
+      "verifie_le": "2026-12-09T15:00:17.773Z",
       "erreur": "OAuth YouTube refusé (internal_failure: undefined). Si « invalid_grant » : le jeton a expiré (app OAuth en mode « Test » = 7 jours) -> passer l'app en production puis refaire l'autorisation (workflow « Autorisation » ou `fm auth youtube`)."
     },
     "tiktok": {
@@ -291,6 +291,11 @@
       "date": "2026-12-09T14:01:39.655Z",
       "etape": "publication",
       "message": "YouTube : ERREUR OAuth YouTube refusé (internal_failure: undefined). Si « invalid_grant » : le jeton a expiré (app OAuth en mode « Test » = 7 jours) -> passer l'app en production puis refaire l'autorisation (workflow « Autorisation » ou `fm auth youtube`)."
+    },
+    {
+      "date": "2026-12-09T15:00:17.773Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
