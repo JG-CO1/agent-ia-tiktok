@@ -354,3 +354,8 @@
 {"date":"2026-12-09T13:18:17.337Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-09T13:18:19.196Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-09-1-clipy-enregistreur-ecran-agents)"}
 {"date":"2026-12-09T13:18:19.645Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-09T14:01:28.722Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-09T14:01:42.488Z","niveau":"warn","etape":"publication","message":"2026-12-09-2-taste-skill-refonte-page-service : YouTube : ERREUR OAuth YouTube refusé (internal_failure: undefined). Si « invalid_grant » : le jeton a expiré (app OAuth en mode « Test » = 7 jours) -> passer l'app en production puis refaire l'autorisation (workflow « Autorisation » ou `fm auth youtube`)."}
+{"date":"2026-12-09T14:01:42.503Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-09T14:01:44.941Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-09-2-taste-skill-refonte-page-service)"}
+{"date":"2026-12-09T14:01:45.344Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}

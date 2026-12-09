@@ -202,15 +202,16 @@
     "youtube": {
       "id": "0IfknaoG7Xo",
       "url": "https://youtube.com/shorts/0IfknaoG7Xo",
-      "statut": "programme",
+      "statut": "erreur",
       "programme_pour": "2026-12-09T13:15:00Z",
-      "verifie_le": "2026-12-06T13:56:08.856Z"
+      "verifie_le": "2026-12-06T13:56:08.856Z",
+      "erreur": "OAuth YouTube refusé (internal_failure: undefined). Si « invalid_grant » : le jeton a expiré (app OAuth en mode « Test » = 7 jours) -> passer l'app en production puis refaire l'autorisation (workflow « Autorisation » ou `fm auth youtube`)."
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7717291739200817175",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-09T13:17:26.816Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-09T14:01:44.939Z"
     },
     "instagram": {
       "conteneur": "18179320090415126",
@@ -285,6 +286,11 @@
       "date": "2026-12-09T13:18:16.046Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-09T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DguqtoCSA6J/"
+    },
+    {
+      "date": "2026-12-09T14:01:39.655Z",
+      "etape": "publication",
+      "message": "YouTube : ERREUR OAuth YouTube refusé (internal_failure: undefined). Si « invalid_grant » : le jeton a expiré (app OAuth en mode « Test » = 7 jours) -> passer l'app en production puis refaire l'autorisation (workflow « Autorisation » ou `fm auth youtube`)."
     }
   ]
 }
