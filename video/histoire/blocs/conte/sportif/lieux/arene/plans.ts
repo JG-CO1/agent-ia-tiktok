@@ -259,7 +259,9 @@ export const PLANS: PlanLongue[] = [
   // 12. la retraite : il s'éloigne vers le tunnel, la date apparaît
   PL("arene", "s05p61", "Décor : parquet vide, tunnel au fond avec une plaque lumineuse « 6 OCTOBRE 1993 » au-dessus de l'entrée | Personnages : Jordan qui s'éloigne vers le tunnel, la balle sous le bras | Action : il annonce sa retraite du basketball, le 6 octobre 1993 | Caméra : plan large depuis le centre, léger travelling avant vers le tunnel | Lumière : fond du tunnel éblouissant, silhouette sombre | Effets : plaque dorée qui s'allume | Son : pas qui s'éloignent, souffle", 4, 195, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-1.5, 2.8, 0.2], [-9.5, 3.2, 0.2], k), mel3([-24, 4.6, 0], [-28, 5.0, 0], k), mel(48, 40, k), 0.5, 0.44), { brume: B_SOMBRE, vig: 0.52, tint: ["#E06A2A", 0.08] });
+    const h = H(c);
+    const t = lisse(entre(c.p, 0.25, 0.9));
+    return E(c, viser(mel3([-4, 4.4, 7.5], [-11, 5.2, 4.8], k), mel3(haut(h, 2.2), [-27, 8.2, 0], t), mel(52, 44, k), 0.5, 0.44), { brume: B_SOMBRE, vig: 0.52, tint: ["#E06A2A", 0.08] });
   }),
   // 13. fondu : il disparaît dans le tunnel
   PL("arene", "s05p62", "Décor : le tunnel des joueurs vu depuis le parquet, fond de lumière blanche | Personnages : Jordan en silhouette qui s'enfonce dans le tunnel | Action : et décide de se consacrer au baseball | Caméra : suivi par derrière, à hauteur d'épaule, jusqu'au fondu au noir | Lumière : contre-jour total | Effets : fondu au noir de sortie | Son : pas, écho du tunnel qui s'éteint", 4, 205, (c) => {
@@ -337,7 +339,7 @@ export const PLANS: PlanLongue[] = [
   // 2. il pose la balle au centre
   PL("arene", "s07p51", "Décor : rond central du parquet, emblème rouge, arène vide | Personnages : Jordan qui se penche et pose la balle au centre | Action : une deuxième retraite, sans un mot | Caméra : orbite basse autour du rond central | Lumière : dorée, projecteur de suivi | Effets : halo | Son : pas, ballon posé qui rebondit une fois, silence", 6, 5, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(orbite([-0.4, 0, 0], mel(7.0, 5.4, k), mel(1.1, 2.2, k), mel(1.7, 2.0, k)), [-0.4, 1.9, 0], mel(40, 36, k), 0.5, 0.45), { brume: B_SOIR, vig: 0.44, tint: ["#E8A04A", 0.08] });
+    return E(c, viser(orbite([-0.4, 0, 0], mel(9.5, 7.8, k), mel(1.1, 2.2, k), mel(2.0, 2.6, k)), [-0.4, 1.9, 0], mel(40, 36, k), 0.5, 0.45), { brume: B_SOIR, vig: 0.44, tint: ["#E8A04A", 0.08] });
   }),
   // 3. les lumières s'éteignent une à une
   PL("arene", "s07p52", "Décor : arène de Chicago où les huit projecteurs s'éteignent un à un, la balle abandonnée sur le rond central | Personnages : Jordan qui s'éloigne, tête basse | Action : mais son histoire avec la NBA n'est pas terminée | Caméra : grue ascendante et recul, la balle devient minuscule dans le noir | Lumière : les lumières s'éteignent une à une | Effets : brume, faisceaux qui disparaissent | Son : relais d'extinction un à un, silence", 6, 9, (c) => {

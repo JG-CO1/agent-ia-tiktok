@@ -170,7 +170,7 @@ export function scenario(mot: Mot): Scenario {
   mj.tp(t(4, 162) - 0.03, 1.5, 0.5, E).hold(t(4, 174) - 0.05);
   mj.tp(t(4, 174), 5.5, 0.4, E).hold(t(4, 180) - 0.05);
   mj.tp(t(4, 180), -10, 0, W).hold(t(4, 195) - 0.05);
-  mj.go(t(4, 195) + 18, -64, 0);
+  mj.go(t(4, 195) + 2.5, -16, 2.4).go(t(4, 195) + 18, -64, 2.4);
   // 1995 : aube, vestiaire, retour
   mj.tp(t(5, 40) - 0.03, -3, 0, E).hold(t(5, 74) - 0.2);
   mj.tp(t(5, 74) - 0.03, VX, VZ + 9, N).go(t(5, 79) - 0.2, VX, VZ + 1.2).hold(t(5, 79) - 0.05);

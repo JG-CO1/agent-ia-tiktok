@@ -72,7 +72,9 @@ function cles(E: Ev): Cle[] {
     [E.a5_sortie + 2.4, 1, 0.9, 1.1, 1.5, 1.3, 0.85, 0.9],
     [E.a5_fin + 1, 1, 0.9, 1.1, 1.5, 1.3, 0.85, 0.9],
     [E.a6_0 - 0.8, 1, 0.9, 1.0, 1.35, 0.85, 0.42, 0.45],
-    [E.a6_fin + 1, 1, 0.9, 1.0, 1.35, 0.85, 0.42, 0.45],
+    [E.a6_off - 0.2, 1, 0.9, 1.0, 1.35, 0.85, 0.42, 0.45],
+    [E.a6_off + 3.0, 1, 0.9, 0.5, 0.9, 0.55, 0.3, 0.2],
+    [E.a6_fin + 1, 1, 0.9, 0.5, 0.9, 0.55, 0.3, 0.2],
   ];
 }
 const memoCles = new WeakMap<Ev, Cle[]>();
@@ -338,7 +340,7 @@ export const MondeArene: React.FC<{ e: EtatConte; T: number; frame: number; data
           {T >= E.a4_plaque - 0.1 && T < E.a5_0 && (
             <group>
               <mesh position={[TUNNEL_X0 + 0.2, 8.5, 0]} rotation={[0, PI / 2, 0]}>
-                <planeGeometry args={[9.2, 2.3]} />
+                <planeGeometry args={[7.4, 1.85]} />
                 <meshBasicMaterial map={texPlaque("6 OCTOBRE 1993")} color={BLANC} transparent opacity={k01(T, E.a4_plaque, E.a4_plaque + 0.6)} toneMapped={false} />
               </mesh>
               <Lueur p={[TUNNEL_X0 + 1.5, 8.5, 0]} s={14} c="#FFC866" o={0.28 * k01(T, E.a4_plaque, E.a4_plaque + 0.8)} />
@@ -371,19 +373,20 @@ export const MondeArene: React.FC<{ e: EtatConte; T: number; frame: number; data
             return p ? <Balle key={i} p={p} ry={T * 2} /> : null;
           })}
 
-          {/* ---------- personnages */}
-          <Persos
-            lieu="arene"
-            data={data}
-            T={T}
-            frame={frame}
-            cam={cam}
-            teinte={(p) => teintePerso(h, p)}
-            retouche={(id, a, tt) => retouche(sc, data, id, a, tt)}
-            portee={120}
-          />
         </>
       )}
+
+      {/* ---------- personnages (arène et vestiaire) */}
+      <Persos
+        lieu="arene"
+        data={data}
+        T={T}
+        frame={frame}
+        cam={cam}
+        teinte={(p) => teintePerso(h, p)}
+        retouche={(id, a, tt) => retouche(sc, data, id, a, tt)}
+        portee={120}
+      />
 
       {/* ---------- vestiaire (salle séparée) */}
       {cam[2] < -150 && <Vestiaire T={T} E={E} z={z} />}
@@ -392,6 +395,7 @@ export const MondeArene: React.FC<{ e: EtatConte; T: number; frame: number; data
 };
 
 function teintePerso(h: Humeur, p: V3): Teinte {
+  if (p[2] < -150) return [1.12, 1.06, 0.98]; // vestiaire : éclairage de salle blanc chaud
   const base = tn(h, 1.05);
   // dans le tunnel : silhouette de plus en plus sombre
   if (p[0] < -27 && Math.abs(p[2]) < 6) {

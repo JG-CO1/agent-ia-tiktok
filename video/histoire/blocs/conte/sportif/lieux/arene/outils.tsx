@@ -1,5 +1,5 @@
 /**
- * Outils communs aux lieux « atelier », « cantine » et « gare » (copie identique dans chaque dossier : un lieu n'importe rien d'un autre lieu) :
+ * Outils communs du lieu « arene » (copie des outils des lieux de la vidéo longue : un lieu n'importe rien d'un autre lieu) :
  * hasard stable, textures canevas, particules, incrustation collée à la caméra (16:9), rendu des personnages avec retouches (poses, émotions, objets,
  * opacité) et utilitaires de pose.
  */

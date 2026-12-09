@@ -141,7 +141,7 @@ export function texPlaque(texte: string): THREE.CanvasTexture {
     c.lineWidth = 12;
     rr(c, 8, 8, 1008, 240, 24);
     c.stroke();
-    lueur(c, texte, 512, 134, 150, "#FFE2A0", "rgba(255,180,60,0.9)", 800);
+    lueur(c, texte, 512, 134, 100, "#FFE2A0", "rgba(255,180,60,0.9)", 800);
   });
 }
 
