@@ -516,7 +516,7 @@ export function texBulle(texte: string, fond = "#FFFFFF", encre = "#16213E"): { 
 export type Seg = [texte: string, couleur: string];
 export type LigneTexte = Seg[];
 /** Texte multi-lignes à gros caractères épais, contour sombre ; `jaune` colore les mots listés. Renvoie la texture et son rapport hauteur/largeur. */
-export function texTexteEcran(cle: string, lignes: LigneTexte[]): { tex: THREE.CanvasTexture; hw: number } {
+export function texTexteEcran(cle: string, lignes: LigneTexte[], visibles = lignes.length): { tex: THREE.CanvasTexture; hw: number } {
   const W = 1024;
   const LH = 150;
   const H = lignes.length * LH + 40;
@@ -533,6 +533,7 @@ export function texTexteEcran(cle: string, lignes: LigneTexte[]): { tex: THREE.C
     while (mesure(f) > W - 84 && f > 36) f -= 4;
     c.font = `900 ${f}px ${POLICE}`;
     lignes.forEach((l, i) => {
+      if (i >= visibles) return;
       const total = c.measureText(l.map((s) => s[0]).join("")).width;
       let x = (W - total) / 2;
       const y = 20 + LH * i + LH / 2;

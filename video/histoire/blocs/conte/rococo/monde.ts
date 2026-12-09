@@ -205,7 +205,7 @@ function mairie(B: B, pann: Panneau[]) {
   b.boite([x + 1.6, 4.5, -7.8], [2.7, 7.0, 0.2], "#8E5B34");
   l.boite([x - 0.5, 4.3, -7.6], [0.36, 0.36, 0.1], "#F4C20D");
   l.boite([x + 0.5, 4.3, -7.6], [0.36, 0.36, 0.1], "#F4C20D");
-  for (const sx of [-1, 1]) for (let k = 0; k < 2; k++) fenetre(B, x + sx * (11.2 + k * 0, 0) + 0, 7.0, -7.7, 2.6, 4.2, true);
+  for (const sx of [-1, 1]) fenetre(B, x + sx * 9.6, 7.0, -7.7, 2.6, 4.2, true);
   b.boite([x, 17.6, zB], [w + 1.2, 1.0, 17], "#D9534F");
   // plaque d'enseigne « MAIRIE » sur la frise du portique
   b.boite([x, 12.2, -3.2], [11.4, 1.7, 0.4], "#FFFFFF");
