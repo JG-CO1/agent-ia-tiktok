@@ -1,2 +1,2 @@
-/** Sons du lieu — SQUELETTE à remplacer. */
-export const sons = (): never[] => [];
+/** Sons du lieu « finale » (provisoire). */
+export const sonsFinale = (): never[] => [];

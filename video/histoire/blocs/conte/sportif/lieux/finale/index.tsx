@@ -1,13 +1,16 @@
-/** Lieu « finale » — SQUELETTE à remplacer. */
+/** Lieu « finale » (moment fort : finale NBA 1998 match n°6, puis Wizards 2000-2003) — voir monde.ts, toile.ts, poses.ts, jeu.ts, histoire.ts, Decor.tsx, plans.ts, sons.ts. */
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
-import { sons } from "./sons";
+import { MondeFinale, cielFinale } from "./Decor";
+import { evenements, habitants } from "./histoire";
+import { sonsFinale } from "./sons";
 
 export const lieu: Lieu = {
   id: "finale",
-  Monde: () => null,
-  ciel: () => "#101826",
-  habitants: () => [],
+  Monde: MondeFinale,
+  ciel: cielFinale,
+  habitants,
+  evenements,
   plans: PLANS,
-  sons,
+  sons: sonsFinale,
 };
