@@ -324,11 +324,11 @@ export const MondeArene: React.FC<{ e: EtatConte; T: number; frame: number; data
           <Panneaux T={T} E={E} />
 
           {/* ---------- compteur de matchs manqués au-dessus du banc */}
-          {T >= E.a3_64 && T < E.a3_64 + 10.5 && (
+          {T >= E.a3_64 && T < E.a3_64 + 5.8 && (
             <group>
               <mesh position={[-7.5, 7.2, 15.47]} rotation={[0, PI, 0]}>
                 <planeGeometry args={[3.7, 2.78]} />
-                <meshBasicMaterial map={texManques()} color={BLANC} transparent opacity={k01(T, E.a3_64, E.a3_64 + 0.4) * (1 - k01(T, E.a3_64 + 9.8, E.a3_64 + 10.4))} toneMapped={false} />
+                <meshBasicMaterial map={texManques()} color={BLANC} transparent opacity={k01(T, E.a3_64, E.a3_64 + 0.4) * (1 - k01(T, E.a3_64 + 5.1, E.a3_64 + 5.7))} toneMapped={false} />
               </mesh>
               <Lueur p={[-7.5, 7.2, 14.9]} s={7} c="#FF6A4A" o={0.2 * k01(T, E.a3_64, E.a3_64 + 0.6)} />
             </group>

@@ -136,8 +136,8 @@ const Tableau: React.FC<{ tex: THREE.Texture }> = ({ tex }) => (
 
 // ------------------------------------------------------------------ confettis
 const COUL_CONF = ["#F2C230", "#7B4FC0", "#D6252B", "#FFFFFF"];
-const Confettis: React.FC<{ T: number; t0: number; n: number; coul: string; idx: number }> = ({ T, t0, n, coul, idx }) => (
-  <PointsFn n={n} T={T} taille={0.85} couleur={coul} opacite={0.95} additif={false} fn={(i, t, o) => {
+const Confettis: React.FC<{ T: number; t0: number; n: number; coul: string; idx: number; op: number }> = ({ T, t0, n, coul, idx, op }) => (
+  <PointsFn n={n} T={T} taille={0.85} couleur={coul} opacite={0.95 * op} additif={false} fn={(i, t, o) => {
     const s = i + idx * 997;
     const dt = t - t0 - alea(s * 3.3) * 1.2;
     if (dt < 0) return false;
@@ -189,6 +189,11 @@ function retouche(data: DonneesConte, id: string, a: import("../../../../ville/f
     if (c.emotion) r.emotion = c.emotion;
     if (c.dy) r.dy = c.dy;
   }
+  if (ens === "98" && T >= ev.finale_dim0) {
+    const f = k01(T, ev.finale_dim0, ev.finale_dim0 + 0.9);
+    if (f >= 0.999) r.cache = true;
+    else r.opacite = 1 - f;
+  }
   if (!r.emotion && a.emotion === "effraye") r.emotion = "resolu";
   if (id === "finale.collab" && T < ev.finale_dossier) r.mainD = <Dossier />;
   return r;
@@ -207,7 +212,7 @@ export const MondeFinale: React.FC<{ e: EtatConte; T: number; frame: number; dat
       T={T}
       frame={frame}
       cam={cam}
-      teinte={() => (ens === "98" ? mul([1.02, 1.0, 1.0], 1 - 0.55 * k01(T, ev.finale_dim0, ev.finale_dim0 + 1.4)) : ens === "bureau" ? ([0.95, 1.0, 1.1] as Teinte) : ([0.98, 1.0, 1.05] as Teinte))}
+      teinte={() => (ens === "98" ? mul([1.02, 1.0, 1.0], 1 - 0.6 * k01(T, ev.finale_dim0, ev.finale_dim0 + 1.0)) : ens === "bureau" ? ([0.95, 1.0, 1.1] as Teinte) : ([0.98, 1.0, 1.05] as Teinte))}
       retouche={(id, a, tt) => retouche(data, id, a, tt, ens)}
     />
   );
@@ -221,8 +226,8 @@ export const MondeFinale: React.FC<{ e: EtatConte; T: number; frame: number; dat
 // ------------------------------------------------------------------ 1998
 const Arene98: React.FC<{ e: EtatConte; T: number; ev: Ev; data: DonneesConte; persos: React.ReactNode; flou: React.ReactNode; bug: boolean }> = ({ e, T, ev, data, persos, flou, bug }) => {
   const z = arene("98");
-  const dim = k01(T, ev.finale_dim0, ev.finale_dim0 + 1.4);
-  const clair = 1 - 0.72 * dim;
+  const dim = k01(T, ev.finale_dim0, ev.finale_dim0 + 1.0);
+  const clair = 1 - 0.86 * dim;
   const etatF: EtatFoule = T < ev.finale_utah ? "assis" : T < ev.finale_filet - 0.15 ? "debout" : "bras";
   const tab = texDynamique("tab98", 1024, 512, etatTableau98(T, ev), dessinerTableau);
   const b = balle98(T, ev, data.acteur);
@@ -268,7 +273,7 @@ const Arene98: React.FC<{ e: EtatConte; T: number; ev: Ev; data: DonneesConte; p
       )}
       {/* flashs d'appareils dans les tribunes, plus nombreux quand la salle explose */}
       <PointsFn n={90} T={T} taille={1.5} couleur="#FFFFFF" opacite={0.95} fn={(i, t, o) => {
-        const nombre = t >= ev.finale_filet ? 90 : t >= ev.finale_utah ? 40 : 14;
+        const nombre = t >= ev.finale_dim0 ? 0 : t >= ev.finale_filet ? 90 : t >= ev.finale_utah ? 40 : 14;
         if (i >= nombre) return false;
         const f = Math.sin(t * (5 + alea(i) * 7) + alea(i * 3.3) * 40);
         if (f < 0.93) return false;
@@ -284,7 +289,7 @@ const Arene98: React.FC<{ e: EtatConte; T: number; ev: Ev; data: DonneesConte; p
         o[1] = 3 + alea(i * 5.9) * 13;
         return true;
       }} />
-      {apres && COUL_CONF.map((c, k) => <Confettis key={k} T={T} t0={ev.finale_buzzer} n={240} coul={c} idx={k} />)}
+      {apres && T < ev.finale_dim0 + 1.7 && COUL_CONF.map((c, k) => <Confettis key={k} T={T} t0={ev.finale_buzzer} n={240} coul={c} idx={k} op={1 - k01(T, ev.finale_dim0 + 0.5, ev.finale_dim0 + 1.7)} />)}
       {apres && tPasse > 0 && <Lueur p={[0, 20, 0]} s={70} c="#FFE2A8" o={0.1 * clair} />}
       {/* six trophées : trois avant la première retraite, trois après */}
       {dim > 0.02 && (
@@ -309,7 +314,7 @@ const Arene98: React.FC<{ e: EtatConte; T: number; ev: Ev; data: DonneesConte; p
                     <meshBasicMaterial map={texPlaque(an)} transparent opacity={o} toneMapped={false} />
                   </mesh>
                 </group>
-                <Lueur p={[0, 5.4, 0.4]} s={7} c="#FFD97A" o={0.5 * o} />
+                <Lueur p={[0, 5.4, 0.4]} s={7} c="#FFD97A" o={0.5 * o * (1 + 0.6 * k01(T, ev.finale_dim1, ev.finale_dim1 + 1.5))} />
                 <Faisceau p={[0, 24, 0]} dir={[0, -1, 0]} long={22} rayon={2.8} c="#FFE9B0" o={0.1 * o} />
               </group>
             );
@@ -393,11 +398,11 @@ const Bureau: React.FC<{ T: number; ev: Ev; persos: React.ReactNode; flou: React
   return (
     <group>
       <group position={BUREAU}>
-        <Zone g={z.piece} t={[1.0, 1.0, 1.08]} />
-        <Zone g={z.bois} t={[1.1, 1.0, 0.9]} />
-        <Zone g={z.ville} t={[1, 1, 1]} />
-        <Zone g={z.lumineux} t={[1.1, 1.1, 1.1]} />
-        <Zone g={z.objets} t={[1, 1, 1]} />
+        <Zone g={z.piece} t={[1.3, 1.3, 1.42]} />
+        <Zone g={z.bois} t={[1.4, 1.25, 1.1]} />
+        <Zone g={z.ville} t={[1.1, 1.1, 1.1]} />
+        <Zone g={z.lumineux} t={[1.15, 1.15, 1.15]} />
+        <Zone g={z.objets} t={[1.25, 1.25, 1.25]} />
         {/* lumière de la baie vitrée sur le tapis et lueurs de plafond */}
         <Tache p={[0, 0.1, 3]} s={[16, 12]} c="#7FA6FF" o={0.16} />
         <Tache p={[0, 1.65, 0]} s={[8, 5]} c="#FFD9A0" o={0.3 * fl} />

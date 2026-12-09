@@ -211,12 +211,12 @@ const Confettis: React.FC<{ Tt: number; ev: Ev }> = ({ Tt, ev }) => {
   const t0 = ev.campus_net + 0.1;
   if (Tt < t0) return null;
   const mk = (graine: number, couleur: string, n: number) => (
-    <PointsFn key={couleur} n={n} T={Tt} taille={0.5} couleur={couleur} opacite={1} additif={false} fn={(i, t, o) => {
-      const ti = t0 + alea(i * 3 + graine) * 3.0;
+    <PointsFn key={couleur} n={n} T={Tt} taille={0.85} couleur={couleur} opacite={1} additif={false} fn={(i, t, o) => {
+      const ti = t0 + alea(i * 3 + graine) * 1.2;
       const dt = t - ti;
       if (dt < 0) return false;
-      const vit = 2.4 + alea(i * 5 + graine) * 2.0;
-      const y = 38 - dt * vit;
+      const vit = 2.2 + alea(i * 5 + graine) * 2.0;
+      const y = 16 + alea(i * 13 + graine) * 20 - dt * vit;
       if (y < 0.3) return false;
       const a = alea(i * 9 + graine) * PI * 2;
       const r = 4 + alea(i * 11 + graine) * 15;
@@ -316,8 +316,8 @@ const Titres: React.FC<{ e: EtatConte; Tt: number; ev: Ev }> = ({ e, Tt, ev }) =
   };
   return (
     <>
-      {L("1981", undefined, un(ev.campus_s + 0.2, ev.campus_s + 3.4), -0.27, 0.33, 0.3)}
-      {L("29 MARS 1982", "FINALE NCAA", un(ev.campus_ext + 0.2, ev.campus_toss + 2.2), 0, 0.31, 0.4)}
+      {L("1981", undefined, un(ev.campus_s + 0.4, ev.campus_s + 3.6), 0.27, 0.34, 0.26)}
+      {L("29 MARS 1982", "FINALE NCAA", un(ev.campus_ext + 0.2, ev.campus_ext + 3.0), 0, 0.31, 0.4)}
       {L("16 POINTS", undefined, un(ev.campus_pts, ev.campus_pts + 2.6), 0.26, 0.33, 0.3)}
     </>
   );

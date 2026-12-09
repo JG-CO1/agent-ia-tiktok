@@ -1,0 +1,21 @@
+import fs from "node:fs";
+import { preparerConte } from "../video/histoire/blocs/conte/lib";
+import { sonsArene } from "../video/histoire/blocs/conte/sportif/lieux/arene/sons";
+import { scenarioDe, habitants, evenements } from "../video/histoire/blocs/conte/sportif/lieux/arene/histoire";
+const spec = JSON.parse(fs.readFileSync("histoires/recits/sportif-jordan.json", "utf8"));
+const m = JSON.parse(fs.readFileSync("histoires/sorties/sportif-jordan/minutage.json", "utf8"));
+const data = preparerConte(spec, m, { habitants: (mot: any) => habitants(mot), evenements: (mot: any) => evenements(mot) });
+const t0 = Date.now();
+const s = sonsArene(spec, m, [], data);
+console.log("sons:", s.length, "ms", Date.now() - t0);
+const sc = scenarioDe(data.mot);
+// vérifie l'ordre strict des étapes
+for (const h of sc.habitants) for (let i = 1; i < h.etapes.length; i++) if (!(h.etapes[i].t > h.etapes[i - 1].t)) console.log("ORDRE", h.id, i, h.etapes[i - 1].t, h.etapes[i].t);
+const noms: Record<string, number> = {};
+for (const x of s) noms[x.src.split("/").pop()!] = (noms[x.src.split("/").pop()!] ?? 0) + 1;
+console.log(JSON.stringify(noms));
+const miss = new Set<string>();
+for (const x of s) if (!fs.existsSync("video/public/" + x.src)) miss.add(x.src);
+console.log("manquants:", [...miss]);
+console.log("rebonds:", s.filter((x) => /rebond/.test(x.src)).map((x) => x.t.toFixed(1)).join(" "));
+console.log("filets:", s.filter((x) => /filet|cercle|dunk/.test(x.src)).map((x) => x.src.split("/").pop() + "@" + x.t.toFixed(2)).join(" "));

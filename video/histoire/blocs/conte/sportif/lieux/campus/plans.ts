@@ -54,13 +54,13 @@ export const PLANS: PlanLongue[] = [
   // ============ 1. 1981 : le campus de briques en automne, grue descendante
   PL("campus", "s03p1", "Décor : campus de briques en automne, grand hall à tour d'horloge au fond, allées, pelouses, arbres rouges et orangés, gymnase de briques à droite | Personnages : étudiants qui se promènent, Jordan (sac sur l'épaule) qui marche vers le gymnase | Action : en 1981, il rejoint l'université | Caméra : grue descendante qui glisse vers la droite | Lumière : soleil doré d'automne | Effets : feuilles qui tombent, titre « 1981 » | Son : vent dans les feuilles, oiseaux, pas", S, 0, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-34, 30, 54], [-12, 12, 40], k), mel3([18, 4, -2], [24, 3, 0], k), mel(52, 46, k), 0.5, 0.46), "q|aut|jour", { entree: 0.4 });
+    return E(c, viser(mel3([-2, 33, 86], [3, 28, 58], k), mel3([12, 5, -8], [24, 3, 1], k), mel(52, 46, k), 0.5, 0.46), "q|aut|jour", { entree: 0.4 });
   }),
   // ============ 2. travelling : Jordan marche vers la porte du gymnase
   PL("campus", "s03p2", "Décor : allée est-ouest entre arbres d'automne, façade de briques du gymnase avec porte vitrée | Personnages : Jordan marche vers la porte, sac sur l'épaule | Action : « l'université de Caroline du Nord » ; il entre dans le gymnase | Caméra : travelling latéral, de la hanche au visage | Lumière : soleil bas, feuilles dorées | Effets : feuilles qui tombent | Son : pas sur le gravier, vent", S, 5, (c) => {
     const k = lisse(c.p);
     const j = pos(c, "campus.mjq");
-    return E(c, viser([j[0] - 6 + k * 4, 3.3, j[2] + 10 - k * 2.5], [j[0] + 2.2, 2.3, j[2]], mel(40, 34, k), 0.5, 0.45), "q|aut|jour");
+    return E(c, viser([j[0] - 9 + k * 1.5, 3.6, j[2] + 10.5], [j[0] + 1.8, 2.3, j[2]], mel(40, 34, k), 0.5, 0.44), "q|aut|jour");
   }),
   // ============ 3. le gymnase : les aînés, Jordan dans l'ombre
   PL("campus", "s03p3", "Décor : gymnase d'entraînement, parquet, hautes fenêtres, rayons de soleil bas, gradins de bois | Personnages : aînés plus grands qui s'entraînent (tir, dribble), entraîneur au bord, Jordan au fond le ballon sous le bras | Action : première année, il joue un peu dans l'ombre de joueurs plus âgés | Caméra : travelling latéral en plongée douce, aînés au premier plan | Lumière : rayons chauds par les fenêtres | Effets : poussière dorée | Son : ballons, baskets qui crissent, écho de salle", S, 19, (c) => {
@@ -70,7 +70,7 @@ export const PLANS: PlanLongue[] = [
   // ============ 4. Jordan seul au panier du bout : deux tirs
   PL("campus", "s03p4", "Décor : fond du gymnase, panier au mur, parquet clair | Personnages : Jordan, maillot bleu ciel, enchaîne les tirs en suspension | Action : il poursuit sa progression et participe au championnat | Caméra : derrière l'épaule, poussée lente vers le panier | Lumière : chaude, rayons de côté | Effets : filet qui claque | Son : ballon sur le parquet, filet", S, 30, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3(Gp(8.4, 3.2, -0.2), Gp(5.8, 3.5, -2.6), k), mel3(Gp(1.2, 3.3, -10.6), Gp(0.6, 3.5, -11.2), k), mel(46, 40, k), 0.5, 0.46), "g", { vignette: 0.3 });
+    return E(c, viser(mel3(Gp(10.4, 4.6, 5.0), Gp(7.4, 4.8, 2.4), k), mel3(Gp(1.4, 3.2, -9.6), Gp(0.8, 3.4, -10.2), k), mel(44, 38, k), 0.5, 0.44), "g", { vignette: 0.3 });
   }),
   // ============ 5. le soir de la finale : l'arène vue du parvis
   PL("campus", "s03p5", "Décor : parvis de l'arène au crépuscule, grand bol éclairé en bandes bleu ciel et blanches, entrées lumineuses, foule de supporters en bleu ciel et en gris, mâts de fanions sans inscription | Personnages : supporters en foule | Action : le 29 mars 1982, la finale | Caméra : grue qui descend vers l'entrée | Lumière : ciel rose et indigo, façade éclairée | Effets : titre « 29 MARS 1982 » | Son : rumeur de foule, vent", S, 40, (c) => {
@@ -99,7 +99,7 @@ export const PLANS: PlanLongue[] = [
   // ============ 9. le tir décisif au ralenti : prise, élan, suspension, lâcher
   PL("campus", "s03p9", "Décor : aile gauche de l'arène, panier au fond, gradins qui retiennent leur souffle | Personnages : Jordan reçoit la passe, saute et lâche le ballon ; le grand défenseur saute à sa hauteur | Action : Jordan inscrit le panier décisif de la rencontre | Caméra : bas et latérale, suspension et orbite lente | Lumière : projecteurs, vignette marquée | Effets : ralenti, flashs d'appareils dans les gradins | Son : silence tendu, souffle", S, 78, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3(Ap(1.4, 2.0, 9.4), Ap(3.2, 2.8, 8.2), k), mel3(Ap(3.0, 3.5, 17.4), Ap(2.8, 4.1, 17.9), k), mel(40, 33, k), 0.5, 0.5), "a", { vignette: 0.42, teinte: ["#CFE0FF", 0.12] });
+    return E(c, viser(mel3(Ap(13.2, 3.8, 4.2), Ap(12.0, 4.2, 6.6), k), mel3(Ap(3.4, 3.6, 17.4), Ap(3.0, 4.4, 17.9), k), mel(48, 42, k), 0.5, 0.42), "a", { vignette: 0.42, teinte: ["#CFE0FF", 0.12] });
   }),
   // ============ 10. le filet, l'explosion de la salle, confettis
   PL("campus", "s03p10", "Décor : panier et filet vus de dessous, puis toute l'arène | Personnages : foule debout, joueurs bleu ciel qui explosent de joie | Action : la balle traverse le filet, l'arène explose | Caméra : serrée sous le panier, puis recul et montée | Lumière : flash blanc au filet | Effets : filet animé, confettis bleu ciel, blancs et dorés | Son : swish, explosion du public", S, 85, (c) => {
@@ -131,13 +131,13 @@ export const PLANS: PlanLongue[] = [
   PL("campus", "s03p15", "Décor : pavillon de pierre aux colonnes, deux piédestaux avec plaques d'année, pelouses fleuries de printemps | Personnages : — | Action : élu meilleur joueur universitaire de l'année en 1983, puis en 1984 | Caméra : travelling latéral d'un piédestal à l'autre | Lumière : soleil de printemps | Effets : deux trophées dorés qui apparaissent avec une lueur, plaques « 1983 » et « 1984 » | Son : carillon doux", S, 133, (c) => {
     const k = lisse(c.p);
     const b = lisse(entre(c.p, 0.4, 0.72));
-    return E(c, viser([mel(-7.4, 7.4, k), 3.5, mel(-30.0, -31.2, k)], [mel(-3.2, 3.2, b), 3.4, -40], mel(36, 33, k), 0.5, 0.48), "q|pri|jour");
+    return E(c, viser([mel(-3.3, 3.3, k), 4.3, mel(-26.5, -27.5, k)], [mel(-3.2, 3.2, b), 3.4, -40], mel(40, 37, k), 0.5, 0.46), "q|pri|jour");
   }),
   // ============ 16. il quitte le campus
   PL("campus", "s03p16", "Décor : grande allée du campus au soleil couchant, gymnase de briques à l'arrière-plan | Personnages : Jordan marche vers la sortie, sac sur l'épaule | Action : après sa troisième saison, il décide de rejoindre le basketball professionnel | Caméra : travelling latéral qui l'accompagne | Lumière : soleil rasant orangé | Effets : feuilles qui tombent | Son : pas, vent, carillon lointain", S, 146, (c) => {
     const k = lisse(c.p);
     const j = pos(c, "campus.mjq2");
-    return E(c, viser([-8.5 + k * 1.5, 2.8, j[2] + 2.5], [j[0] + 0.5, 2.6, j[2] + 0.8], mel(40, 34, k), 0.5, 0.45), "q|aut|soir");
+    return E(c, viser([0.6 - k * 1.2, mel(3.4, 3.0, k), j[2] + 11.5], [j[0], 2.5, j[2]], mel(42, 38, k), 0.5, 0.44), "q|aut|soir");
   }),
   // ============ 17. derrière lui sur l'allée
   PL("campus", "s03p17", "Décor : grande allée bordée d'arbres jusqu'au portail de briques | Personnages : Jordan de dos | Action : En 1984, la NBA va découvrir un joueur qui... | Caméra : travelling arrière-avant, à distance | Lumière : contre-jour doré | Effets : feuilles | Son : pas, vent", S, 157, (c) => {
@@ -148,8 +148,9 @@ export const PLANS: PlanLongue[] = [
   // ============ 18. grand plan final, fondu de sortie
   PL("campus", "s03p18", "Décor : tout le campus au crépuscule, allée, hall et tour d'horloge, portail au loin | Personnages : Jordan minuscule qui s'éloigne | Action : un joueur qui ne tardera pas à transformer le visage de la ligue | Caméra : grue ascendante vers l'arrière | Lumière : ciel orange et indigo | Effets : fondu au noir | Son : vent, cloche lointaine", S, 165, (c) => {
     const k = lisse(c.p);
+    const kh = lisse(entre(c.p, 0, 0.55));
     const j = pos(c, "campus.mjq2");
-    return E(c, viser(mel3([7, 6, j[2] - 14], [20, 30, j[2] - 46], k), mel3([j[0], 2.6, j[2] + 6], [j[0], 3.0, j[2] + 18], k), mel(48, 52, k), 0.5, 0.45), "q|aut|soir", { sortie: 1.4 });
+    return E(c, viser(mel3([0.5, 5, j[2] - 13], [0.8, 25, j[2] - 38], kh), mel3([j[0], 2.6, j[2] + 6], [j[0], 3.0, j[2] + 20], k), mel(48, 54, k), 0.5, 0.45), "q|aut|soir", { sortie: 1.4 });
   }),
 ];
 void entre;

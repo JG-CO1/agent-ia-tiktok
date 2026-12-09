@@ -114,18 +114,30 @@ export function dessinerTableau(c: C2, w: number, h: number, e: EtatTableau) {
   for (let i = 0; i < h; i += 8) c.fillRect(20, i, w - 40, 2);
   if (e.date) {
     const [j, m, a] = e.date;
-    const hh = h * 0.5;
-    const wj = largeurSeg(j, hh);
-    const wa = largeurSeg(a, hh);
-    c.font = `900 ${h * 0.22}px ${POLICE}`;
-    const wm = c.measureText(m).width;
-    const tot = wj + wm + wa + 100;
-    let x = (w - tot) / 2;
-    seg7(c, j, x, h * 0.25, hh, AMBRE);
-    x += wj + 50;
-    texte(c, m, x + wm / 2, h * 0.5, h * 0.22, "#FFFFFF", "center", 900);
-    x += wm + 50;
-    seg7(c, a, x, h * 0.25, hh, AMBRE);
+    let hh = h * 0.5;
+    let fm = h * 0.22;
+    const mesurer = () => {
+      c.font = `900 ${fm}px ${POLICE}`;
+      const wm = c.measureText(m).width;
+      const gap = hh * 0.4;
+      return { wj: j ? largeurSeg(j, hh) : 0, wm, wa: largeurSeg(a, hh), gap, tot: (j ? largeurSeg(j, hh) + gap : 0) + wm + gap + largeurSeg(a, hh) };
+    };
+    let g = mesurer();
+    const k = (w - 90) / g.tot;
+    if (k < 1) {
+      hh *= k;
+      fm *= k;
+      g = mesurer();
+    }
+    let x = (w - g.tot) / 2;
+    const y0 = (h - hh) / 2;
+    if (j) {
+      seg7(c, j, x, y0, hh, AMBRE);
+      x += g.wj + g.gap;
+    }
+    texte(c, m, x + g.wm / 2, h * 0.5, fm, "#FFFFFF", "center", 900);
+    x += g.wm + g.gap;
+    seg7(c, a, x, y0, hh, AMBRE);
     return;
   }
   if (e.titre !== undefined) {

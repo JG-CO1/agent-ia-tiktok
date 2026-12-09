@@ -47,7 +47,7 @@ export const POS_MVP3: V3[] = [[-5.0, 0, 3.8], [0, 0, 4.3], [5.0, 0, 3.8]];
 /** Téléphone du vestiaire (posé sur la table basse, écran tourné vers le mur du fond, z négatif). */
 export const TEL: V3 = [VX + 7.0, 1.2, VZ + 4.4];
 /** Panneaux d'année accrochés au mur nord. */
-export const PANNEAUX: V3[] = [[-9.5, 14.6, -28.8], [0, 14.6, -28.8], [9.5, 14.6, -28.8]];
+export const PANNEAUX: V3[] = [[-9.5, 14.6, -28.25], [0, 14.6, -28.25], [9.5, 14.6, -28.25]];
 
 const bx = (b: Batisseur, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, c: string, lum = 1) =>
   b.boite([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], [x1 - x0, y1 - y0, z1 - z0], c, undefined, lum);
@@ -149,7 +149,7 @@ export function construireArene(): ZonesArene {
   const lampes = LAMPES.map(() => new Batisseur(false));
 
   // ---------- Sol : apron sombre, parquet à lattes, peinture, lignes, emblème neutre au centre
-  bx(sol, -27, 27, -1.2, -0.01, -16, 16, "#2A2024");
+  bx(sol, -27, 27, -1.2, -0.14, -16, 16, "#2A2024");
   const PX = 23.2;
   const PZ = 12.9;
   for (let k = 0; k < 27; k++) {
@@ -160,7 +160,7 @@ export function construireArene(): ZonesArene {
   for (let j = 0; j < 9; j++) {
     const x0 = -PX + (j * 2 * PX) / 9;
     // joints de lattes (traits fins en travers) pour la lisibilité du parquet
-    fl(sol, x0 - 0.04, x0 + 0.04, -PZ, PZ, 0.012, "#9C6E3C", 0.9);
+    fl(sol, x0 - 0.04, x0 + 0.04, -PZ, PZ, 0.02, "#9C6E3C", 0.9);
   }
   const LIGNE = "#F4EFE6";
   const w = 0.2;
@@ -411,8 +411,8 @@ export function construireArene(): ZonesArene {
   }
 
   // ---------- Extérieur : sol, immeubles (pour le plan final qui s'éloigne)
-  bx(ext, -900, 900, -2.0, -0.6, -900, 900, "#15171E");
-  bx(ext, -80, 80, -0.6, -0.05, -60, 60, "#22252E");
+  bx(ext, -900, 900, -2.0, -1.0, -900, 900, "#15171E");
+  bx(ext, -80, 80, -1.0, -0.55, -60, 60, "#22252E");
   for (let k = 0; k < 90; k++) {
     const a = alea(k * 3.3) * 2 * PI;
     const r = 120 + alea(k * 5.1) * 260;
@@ -429,7 +429,7 @@ export function construireArene(): ZonesArene {
       bx(extL, x - wd / 2 + 1.5 + alea(k + f) * (wd - 6), x - wd / 2 + 4.5 + alea(k + f) * (wd - 6), y, y + 2.2, z + wd / 2 - 0.05, z + wd / 2 + 0.1, "#FFD890");
     }
   }
-  bx(ext, -MUR_X - 2, MUR_X + 2, -0.6, 0, -MUR_Z - 2, MUR_Z + 2, "#2A2D38");
+  bx(ext, -MUR_X - 2, MUR_X + 2, -0.55, -0.3, -MUR_Z - 2, MUR_Z + 2, "#2A2D38");
 
   return {
     sol: sol.construire(),

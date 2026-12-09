@@ -88,7 +88,7 @@ export function balle98(T: number, ev: Ev, act: Act): BalleEtat {
   const tf = ev.finale_filet;
   const tb = ev.finale_buzzer;
   const spin = T * 7;
-  if (!mj || !st || !ma) return { p: [0, -50, 0], spin, visible: false };
+  if (!mj || !st || !ma || T >= ev.finale_dim0) return { p: [0, -50, 0], spin, visible: false };
   // 1. entre les mains du meneur jusqu'à la passe
   const mainsMeneur = Rv(st, 0.1, 1.75, 0.9);
   if (T < tp) return { p: [mainsMeneur[0], mainsMeneur[1] + 0.05 * Math.sin(T * 2), mainsMeneur[2]], spin: 0, visible: true };
@@ -158,7 +158,7 @@ export function jordanTir(a: Acteur, T: number, ts: number): Pose {
 export function balleW(T: number, ev: Ev, act: Act): BalleEtat {
   const mj = act("finale.mjw", T);
   const spin = T * 6;
-  if (!mj) return { p: [0, -50, 0], spin, visible: false };
+  if (!mj || T > ev.finale_ovation + 0.7) return { p: [0, -50, 0], spin, visible: false };
   const t1 = ev.finale_w1_tir;
   const t2 = ev.finale_w2_tir;
   const dribbleDe = ev.finale_foule + 0.002;

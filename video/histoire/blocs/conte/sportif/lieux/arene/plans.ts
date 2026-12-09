@@ -9,7 +9,7 @@ import { PL, fondu } from "../../../longue/contrat";
 import type { PlanLongue } from "../../../longue/contrat";
 import type { CtxGen } from "../../../../types";
 import type { EtatConte } from "../../../lib";
-import { entre, lisse, mel, mel3, orb, orbite, plus, pos, rel, secousse, viser, type Cam, type V3 } from "../../cam";
+import { entre, lisse, mel, mel3, orb, orbite, plus, pos, rel, secousse, viser, type Cam, type V3 } from "../../../cam";
 import { POS_COUPES, POS_MVP, POS_MVP3, POS_ROOKIE, POS_TR88, TEL, VX, VZ } from "./monde";
 
 type Ev = Record<string, number>;
@@ -59,8 +59,9 @@ export const PLANS: PlanLongue[] = [
     const h = H(c);
     const t1 = lisse(entre(c.p, 0.18, 0.5));
     const t2 = lisse(entre(c.p, 0.52, 0.95));
-    const cible = mel3(mel3(haut(h, 2.8), [17.5, 5.2, 0], t1), [0, 19.5, 0], t2);
-    return E(c, viser(mel3([4.5, 3.4, 8.2], [8.5, 4.8, 6.5], k), cible, mel(42, 56, k), 0.5, 0.44), { vig: 0.38 });
+    const cible = mel3(mel3(haut(h, 2.8), [17.5, 5.2, 0], t1), [0, 19.8, 0], t2);
+    const p = mel3(mel3([4.5, 3.4, 8.2], [8.5, 4.8, 6.5], lisse(entre(c.p, 0, 0.55))), [15, 13, 17], t2);
+    return E(c, viser(p, cible, mel(42, 56, k), 0.5, 0.44), { vig: 0.38 });
   }),
   // 3. le trophée de recrue de l'année
   PL("arene", "s04p52", "Décor : centre du parquet, socle sombre et trophée doré (boule) qui apparaît, projecteurs | Personnages : Jordan (ballon sous le bras) face au trophée | Action : il remporte le trophée de recrue de l'année | Caméra : orbite lente autour du trophée et du joueur | Lumière : or du trophée contre le rouge de l'arène | Effets : halo doré qui pulse, scintillement | Son : carillon du trophée, applaudissements", 3, 42, (c) => {
@@ -72,8 +73,8 @@ export const PLANS: PlanLongue[] = [
     const k = lisse(c.p);
     const h = H(c);
     const kk = lisse(entre(c.p, 0.0, 0.85));
-    const cible = mel3(haut(h, 2.4), [17.2, 5.0, 0], lisse(entre(c.p, 0.55, 0.9)));
-    return E(c, viser([mel(-5, 12.5, kk), mel(2.2, 3.4, k), mel(-9.6, -8.2, k)], cible, mel(54, 40, k), 0.5, 0.44), { vig: 0.4 });
+    const cible = mel3(haut(h, 2.4), [17.2, 4.2, 0], lisse(entre(c.p, 0.6, 0.92)));
+    return E(c, viser([mel(-5, 11.5, kk), mel(3.2, 3.8, k), mel(-13.5, -13.0, k)], cible, mel(54, 46, k), 0.5, 0.44), { vig: 0.4 });
   }),
   // 5. la chute : un os du pied gauche
   PL("arene", "s04p54", "Décor : parquet, gradins pleins qui se taisent, éclairage qui s'assombrit | Personnages : Jordan qui dribble puis s'écroule, assis par terre, la main sur le pied ; le soigneur accourt | Action : trois matchs après le début de sa deuxième saison, il se fracture un os du pied gauche | Caméra : travelling latéral puis poussée sèche sur le pied, petite secousse au choc | Lumière : projecteurs qui baissent, ambiance qui se glace | Effets : vignette, léger flash blanc | Son : craquement, silence de la salle", 3, 57, (c) => {
@@ -98,7 +99,7 @@ export const PLANS: PlanLongue[] = [
   PL("arene", "s04p56", "Décor : tunnel des joueurs, fond lumineux, arène qui se rallume | Personnages : Jordan qui sort du tunnel en courant, pied guéri | Action : il revient en fin de saison | Caméra : basse, face à la sortie du tunnel, panoramique qui accompagne sa course | Lumière : contre-jour très fort du tunnel, projecteurs qui remontent | Effets : halo du tunnel | Son : course, foule qui se réveille", 3, 79, (c) => {
     const k = lisse(c.p);
     const h = H(c);
-    return E(c, viser(mel3([-13.5, 2.0, 3.8], [-9.5, 2.4, 2.6], k), mel3([-30, 3.2, 0], haut(h, 2.4), lisse(entre(c.p, 0.08, 0.7))), mel(50, 44, k), 0.5, 0.46), { brume: B_SOMBRE, vig: 0.42 });
+    return E(c, viser(mel3([-14, 2.0, 7.6], [-9.5, 2.4, 5.2], k), mel3([-30, 3.2, 0], haut(h, 2.4), lisse(entre(c.p, 0.08, 0.7))), mel(50, 44, k), 0.5, 0.46), { brume: B_SOMBRE, vig: 0.42 });
   }),
   // 8. Boston : l'entre-deux
   PL("arene", "s04p57", "Décor : cercle central, arène pleine | Personnages : Jordan face à un joueur de Boston (maillot vert), l'arbitre qui lance le ballon, coéquipiers et adversaires en cercle | Action : en 1986, contre les Boston Celtics, l'entre-deux d'un match de playoffs | Caméra : contre-plongée basse devant l'arbitre, poussée lente | Lumière : projecteurs durs, public bruyant | Effets : flashs d'appareils | Son : sifflet, ballon lancé, clameur", 3, 88, (c) => {
@@ -114,26 +115,29 @@ export const PLANS: PlanLongue[] = [
   PL("arene", "s04p59", "Décor : parquet, cercle des Celtics qui exultent, tableau d'affichage qui remet le chronomètre en marche | Personnages : Jordan courbé, mains sur les genoux, adversaires verts qui se congratulent | Action : Chicago s'incline après deux prolongations : le chronomètre revient deux fois | Caméra : plongée qui s'élève du joueur vers le tableau | Lumière : tableau ambre, parquet qui se refroidit | Effets : points de période rouges, vignette | Son : buzzer, salle qui se tait", 3, 101, (c) => {
     const k = lisse(c.p);
     const kk = lisse(entre(c.p, 0.12, 0.92));
-    return E(c, viser(mel3([5.2, 3.2, 7.8], [3.6, 12.5, 11.5], k), mel3([12.5, 2.2, 0], [0, 19.5, 0], kk), mel(50, 60, k), 0.5, 0.44), { vig: 0.46, tint: ["#2A4A8A", 0.06] });
+    return E(c, viser(mel3([5.2, 3.2, 7.8], [17, 17.5, 20], k), mel3([12.5, 2.2, 0], [0, 19.8, 0], kk), mel(50, 56, k), 0.5, 0.44), { vig: 0.46, tint: ["#2A4A8A", 0.06] });
   }),
   // 11. le record
   PL("arene", "s04p60", "Décor : arène vue depuis le bord du parquet, tableau d'affichage « 63 PTS · RECORD » au-dessus du joueur | Personnages : Jordan seul au centre, le regard levé vers le tableau | Action : cette performance reste le record de points marqués dans un match de playoffs NBA | Caméra : plan large et lent depuis la tribune basse, léger travelling vers le centre | Lumière : tableau ambre, le reste de l'arène en retrait | Effets : brume, poussière lumineuse | Son : ambiance de salle, nappe sobre", 3, 106, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([24.5, 2.6, 8.2], [19.5, 3.6, 5.2], k), mel3([0.8, 3.0, 0.5], [0, 12.5, 0], k), mel(58, 52, k), 0.5, 0.46), { vig: 0.42 });
+    const t = lisse(entre(c.p, 0.3, 0.9));
+    return E(c, viser(mel3([24.5, 2.6, 8.2], [23, 11.5, 12], t), mel3([0.8, 3.0, 0.5], [0, 20, 0], t), mel(58, 50, k), 0.5, 0.46), { vig: 0.42 });
   }),
   // 12. 37,1 : le tir et la passe
   PL("arene", "s04p61", "Décor : parquet, panier est, tableau d'affichage qui s'allume sur 37,1 | Personnages : Jordan, un coéquipier qui lui passe le ballon | Action : la saison suivante, il tourne à 37,1 points de moyenne et prend son premier titre de meilleur marqueur | Caméra : travelling latéral puis relevé vers le tableau | Lumière : projecteurs chauds, tableau ambre | Effets : flashs | Son : ballon, filet, clameur", 3, 121, (c) => {
     const k = lisse(c.p);
     const h = H(c);
-    const t2 = lisse(entre(c.p, 0.74, 0.98));
-    const cible = mel3(mel3(haut(h, 2.4), [17.5, 5.0, 0], lisse(entre(c.p, 0.25, 0.6))), [0, 18.5, 0], t2);
-    return E(c, viser(mel3([-5.5, 3.2, 10.4], [9, 4.2, 9.4], k), cible, mel(52, 56, k), 0.5, 0.44), { vig: 0.38 });
+    const t2 = lisse(entre(c.p, 0.72, 0.98));
+    const mid: V3 = [(h[0] + 17.5) / 2, 3.4, 0];
+    const cible = mel3(mel3(haut(h, 2.4), mid, lisse(entre(c.p, 0.1, 0.5))), [0, 19.5, 0], t2);
+    const p = mel3(mel3([-5.5, 3.4, 12.4], [8, 4.4, 12.4], k), [15, 14, 20], t2);
+    return E(c, viser(p, cible, mel(54, 56, k), 0.5, 0.44), { vig: 0.38 });
   }),
   // 13. un dunk pour le titre de meilleur marqueur
   PL("arene", "s04p62", "Décor : panier est vu de sous le cercle | Personnages : Jordan qui s'envole pour un dunk | Action : il remporte le premier de ses titres de meilleur marqueur | Caméra : basse, sous le panier, contre-plongée qui suit l'envol | Lumière : projecteurs en contre-jour | Effets : flash du cercle | Son : dunk, cercle qui vibre, foule", 3, 133, (c) => {
     const k = lisse(c.p);
     const h = H(c);
-    return E(c, viser([mel(22.0, 21.4, k), mel(1.5, 2.2, k), mel(-5.0, -3.4, k)], mel3(haut(h, 2.6), [18.0, 5.4, -0.2], lisse(entre(c.p, 0.4, 0.85))), mel(62, 56, k), 0.5, 0.42), { vig: 0.42 });
+    return E(c, viser([mel(11.5, 15, k), mel(3.0, 3.4, k), mel(-9.8, -8.2, k)], mel3(haut(h, 2.6), [17.8, 4.6, -0.2], lisse(entre(c.p, 0.35, 0.8))), mel(56, 50, k), 0.5, 0.44), { vig: 0.42 });
   }),
   // 14. 1988 : le premier trophée
   PL("arene", "s04p63", "Décor : centre du parquet dans un cône de lumière, tout le reste de l'arène baissé, deux socles | Personnages : Jordan les bras levés | Action : en 1988, il est élu meilleur joueur de la saison régulière : le premier trophée apparaît | Caméra : poussée lente depuis le sud vers le joueur et le trophée | Lumière : projecteurs centraux dorés, public en silhouette | Effets : halo doré, fumée dans le faisceau | Son : applaudissements, carillon", 3, 141, (c) => {
@@ -183,7 +187,7 @@ export const PLANS: PlanLongue[] = [
   // 22. « … ce moment arrive finalement en 1991 »
   PL("arene", "s04p71", "Décor : arène entièrement éclairée mais vide, parquet brillant, emblème rouge au centre, ballon posé sur le rond central | Personnages : aucun | Action : et ce moment arrive finalement en 1991 | Caméra : travelling à hauteur d'homme depuis le tunnel vers le centre du parquet, lente montée d'espoir | Lumière : tous les projecteurs, rayons dorés | Effets : poussière lumineuse, halos | Son : montée aérienne, souffle qui s'ouvre", 3, 207, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-24.5, 2.4, 0.4], [-7.5, 2.2, 0.2], k), mel3([0, 0.9, 0], [0, 2.6, 0], lisse(entre(c.p, 0.3, 1))), mel(58, 44, k), 0.5, 0.46), { vig: 0.34 });
+    return E(c, viser(mel3([-22.5, 2.4, 2.2], [-7.5, 2.2, 0.2], k), mel3([0, 0.9, 0], [0, 2.6, 0], lisse(entre(c.p, 0.3, 1))), mel(58, 44, k), 0.5, 0.46), { vig: 0.34 });
   }),
 
   // =================================================================================== SCÈNE 4 (indice), mots 0 → 77 : 236,9 → 272,5 s

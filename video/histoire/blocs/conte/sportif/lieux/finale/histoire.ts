@@ -351,8 +351,10 @@ export function habitants(mot: Mot): Habitant[] {
     graine: 0.4,
     etapes: chemin([
       [tW - 0.4, -36.5, 0.0, "debout", PI / 2],
-      [tW + 2.7, -15.0, 0.0, C],
-      [tG - 0.002, -12.0, 0.0, M],
+      [tW + 0.5, -29.5, 1.2, C],
+      [tW + 1.2, -24.4, 3.7, C],
+      [tW + 2.7, -14.5, 2.2, C],
+      [tG - 0.002, -12.0, 0.6, M],
       // premier match : contre-attaque en dribble puis tir en suspension
       [tG + 0.002, -6.6, 0.0, "debout", -PI / 2],
       [tG + 0.65, P1[0], P1[2], C],

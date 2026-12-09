@@ -123,12 +123,12 @@ export const PLANS: PlanLongue[] = [
   // F14 · « trois titres avant sa première retraite » : trois trophées en fondu
   PL("finale", "s06pF14", "Décor : l'arène qui s'assombrit, trois piédestaux et trois coupes dorées sous des faisceaux, plaques « 1991 », « 1992 », « 1993 » | Personnages : aucun | Action : trois titres avant la première retraite | Caméra : travelling latéral bas devant les trois coupes", S5, 199, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-10.5, 3.0, 11.2], [-3, 3.6, 10.4], k), mel3([-6.8, 3.0, 0], [-5.2, 3.2, 0], k), mel(40, 36, k), 0.5, 0.42), "98", { vignette: 0.55, teinte: ["#FFD27A", 0.06] });
+    return E(c, viser(mel3([-10.5, 3.4, 11.4], [-3, 4.0, 10.6], k), mel3([-6.8, 3.7, 0], [-5.2, 3.8, 0], k), mel(46, 42, k), 0.5, 0.42), "98", { vignette: 0.55, teinte: ["#FFD27A", 0.06] });
   }),
   // F15 · « puis trois autres après son retour » : les trois suivants
   PL("finale", "s06pF15", "Décor : la même scène sombre, trois nouveaux piédestaux et coupes dorées, plaques « 1996 », « 1997 », « 1998 » | Personnages : aucun | Action : trois autres titres après le retour | Caméra : travelling latéral inverse, poussée douce", S5, 205, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([11.5, 3.6, 10.6], [3.5, 3.0, 11.2], k), mel3([8.4, 3.2, 0], [5.8, 3.0, 0], k), mel(40, 36, k), 0.5, 0.42), "98", { vignette: 0.55, teinte: ["#FFD27A", 0.06] });
+    return E(c, viser(mel3([11.5, 4.0, 10.8], [3.5, 3.4, 11.4], k), mel3([8.4, 3.8, 0], [5.8, 3.7, 0], k), mel(46, 42, k), 0.5, 0.42), "98", { vignette: 0.55, teinte: ["#FFD27A", 0.06] });
   }),
   // F16 · « Un accomplissement exceptionnel » : les six coupes, grand recul, fondu au noir
   PL("finale", "s06pF16", "Décor : les six coupes alignées dans l'arène sombre, faisceaux dorés, tribunes éteintes | Personnages : aucun | Action : un accomplissement exceptionnel dans l'histoire du basketball | Caméra : recul et montée lentes jusqu'au plan d'ensemble, fondu au noir", S5, 211, (c) => {
@@ -140,7 +140,7 @@ export const PLANS: PlanLongue[] = [
   // F01 · « Il rejoint l'organisation des Washington Wizards »
   PL("finale", "s07pF01", "Décor : arène des Wizards bleu nuit et bronze, tableau cubique qui affiche « WASHINGTON », tribunes calmes | Personnages : joueurs en échauffement, minuscules | Action : il rejoint l'organisation des Washington Wizards | Caméra : grue lente depuis le fond du terrain vers le tableau", S6, 18, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([24, 5.5, 11], [17, 10, 12.5], k), mel3([0, 22.5, 0], [-2, 13.5, 0], k), mel(58, 48, k), 0.5, 0.42), "wiz", { vignette: 0.34 });
+    return E(c, viser(mel3([38, 13, 15], [31, 18, 9], k), mel3([0, 21.5, 0], [0, 19.5, 0], k), mel(50, 48, k), 0.5, 0.42), "wiz", { vignette: 0.34 });
   }),
   // F02 · « en 2000, comme copropriétaire » : le bureau, plan d'ensemble, quelqu'un apporte un dossier
   PL("finale", "s07pF02", "Décor : vaste bureau bleu nuit et bronze, grand bureau de bois, baie vitrée sur la ville de nuit, bibliothèque | Personnages : Jordan en costume sombre assis au bureau, une collaboratrice qui entre avec un dossier | Action : copropriétaire de l'organisation, en 2000 | Caméra : plan d'ensemble depuis un coin, dolly lent", S6, 24, (c) => {
@@ -160,12 +160,12 @@ export const PLANS: PlanLongue[] = [
   // F05 · « pour revenir sur les terrains » : sortie du tunnel
   PL("finale", "s07pF05", "Décor : l'ouverture lumineuse du tunnel des joueurs au fond de l'arène des Wizards, parquet bronze | Personnages : Jordan en tenue bleu nuit de joueur qui sort du tunnel en courant | Action : pour revenir sur les terrains comme joueur | Caméra : plan large de face, la caméra recule devant lui", S6, 39, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-12.5, 3.4, 1.8], [-3.5, 3.6, 1.8], k), mel3([-31, 3.0, 0], [-17.5, 3.0, 0], lisse(entre(c.p, 0, 1))), mel(44, 38, k), 0.5, 0.42), "wiz", { vignette: 0.4 });
+    return E(c, viser(mel3([-11, 3.4, 7.5], [-3.5, 3.6, 5.5], k), haut(c, "finale.mjw", 2.0), mel(46, 38, k), 0.5, 0.42), "wiz", { vignette: 0.4 });
   }),
   // F06 · « en septembre 2001 » : le tableau
   PL("finale", "s07pF06", "Décor : le tableau cubique des Wizards qui affiche « SEPTEMBRE 2001 » | Personnages : aucun (Jordan entre sur le parquet, hors champ) | Action : le retour en septembre 2001 | Caméra : contre-plongée vers le tableau, légère dérive", S6, 47, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-12, 2.6, 14], [-9, 2.8, 14.5], k), mel3([-3, 18, 0], [-1, 20, 0], k), mel(60, 56, k), 0.5, 0.46), "wiz", { vignette: 0.4 });
+    return E(c, viser(mel3([-6, 16, 31], [-2, 17, 28], k), mel3([0, 24.5, 0], [0, 24.8, 0], k), mel(38, 34, k), 0.5, 0.42), "wiz", { vignette: 0.4 });
   }),
   // F07 · « Il dispute deux saisons » : premier match, contre-attaque et tir
   PL("finale", "s07pF07", "Décor : le parquet des Wizards, panier de gauche, tribunes assises bleu nuit | Personnages : Jordan en tenue bleu nuit qui dribble puis tire en suspension, adversaires en blanc | Action : il dispute deux saisons avec Washington | Caméra : travelling latéral bas qui accompagne le tireur", S6, 49, (c) => {
@@ -178,14 +178,14 @@ export const PLANS: PlanLongue[] = [
   PL("finale", "s07pF08", "Décor : le panier de gauche, filet qui bouge, puis le tableau qui affiche « 16 AVRIL 2003 » | Personnages : aucun | Action : le dernier jour, le 16 avril 2003 | Caméra : bascule vers le haut, du filet au tableau", S6, 55, (c) => {
     const kt = lisse(entre(c.p, 0.1, 0.8));
     const k = lisse(c.p);
-    return E(c, viser(mel3([-16.5, 1.8, 5.2], [-12, 2.6, 8.5], k), mel3([-20.2, 4.2, 0], [-2, 21, 0], kt), mel(46, 58, kt), 0.5, 0.44), "wiz", { vignette: 0.42 });
+    return E(c, viser(mel3([-10, 14, 32], [-10, 15, 29], k), mel3([-8, 20.5, 0], [-7, 20.8, 0], k), mel(46, 44, k), 0.5, 0.42), "wiz", { vignette: 0.42 });
   }),
   // F09 · « il joue son dernier match » : le dernier tir
   PL("finale", "s07pF09", "Décor : le parquet des Wizards, panier de gauche, tribunes pleines | Personnages : Jordan en tenue bleu nuit qui plie les genoux et tire | Action : son dernier match NBA | Caméra : orbite basse autour du tireur, ralenti de suspension", S6, 59, (c) => {
     const k = lisse(c.p);
     const d = dyW(c, "finale_w2_tir");
     const m = rel(c, "finale.mjw", [0, 2.4, 0]);
-    const pos = rel(c, "finale.mjw", [mel(-5.2, -3.4, k), mel(1.4, 2.2, k) + d * 0.6, mel(1.6, 5.2, k)]);
+    const pos = rel(c, "finale.mjw", [mel(5.4, 3.6, k), mel(1.4, 2.2, k) + d * 0.6, mel(0.6, 4.2, k)]);
     return E(c, viser(pos, [m[0], m[1] + d, m[2]], mel(36, 30, k), 0.5, 0.4), "wiz", { vignette: 0.5, amb: "flou" });
   }),
   // F10 · « match NBA. » : le ballon dans le filet
