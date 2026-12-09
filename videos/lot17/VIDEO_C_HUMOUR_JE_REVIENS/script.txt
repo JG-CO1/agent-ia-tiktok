@@ -1,0 +1,54 @@
+SCRIPT — Dans cette ville, dire JE REVIENS est interdit 😂
+
+DIALOGUES ET NARRATION (202 mots, une voix différente par personnage)
+
+SCÈNE 1 — Accroche (0:00.0 → 0:12.7, 12.7 s)
+NARRATEUR : « Dans cette ville, dire JE REVIENS sans revenir dans les cinq secondes est passible d'une amende. Et le maire vient d'embaucher le pire policier de l'histoire. »
+POLICIER : « ATTENTION ! Quelqu'un vient de dire je reviens ! »
+HABITANT : « Je… je n'ai rien dit, monsieur l'agent ! »
+
+SCÈNE 2 — Le portefeuille (0:12.7 → 0:27.0, 14.3 s)
+HABITANT : « Attends, je reviens, j'ai oublié mon portefeuille ! »
+POLICIER : « VOUS AVEZ CINQ SECONDES ! »
+HABITANT : « Mais je vais juste chercher mon portefeuille ! »
+POLICIER : « Quatre secondes ! »
+POLICIER : « Trois… deux… un… »
+HABITANT : « JE SUIS REVENU ! »
+POLICIER : « Très bien. Circulez. »
+
+SCÈNE 3 — La clé de douze (0:27.0 → 0:38.6, 11.6 s)
+MÉCANICIEN : « Je reviens, je vais chercher une clé de 12. »
+POLICIER : « CINQ SECONDES ! »
+POLICIER : « C'est quoi ÇA ? »
+MÉCANICIEN : « Une clé de 12. »
+POLICIER : « Douze quoi ? »
+MÉCANICIEN : « Douze mètres. J'avais pas précisé. »
+
+SCÈNE 4 — Le commissariat (0:38.6 → 0:51.3, 12.7 s)
+POLICIER : « Pourquoi avez-vous fui les lieux ? »
+SUSPECT : « J'ai dit à ma femme que je revenais. »
+POLICIER : « Depuis combien de temps ? »
+SUSPECT : « Trois semaines. »
+POLICIER : « TROIS SEMAINES ?! MAIS C'EST UN CRIME INTERNATIONAL ! »
+SUSPECT : « Elle m'attend encore devant le supermarché. Avec les surgelés. »
+
+SCÈNE 5 — Le badge (0:51.3 → 1:03.9, 12.6 s)
+MAIRE : « Monsieur l'agent, cette règle devient incontrôlable. Je vais vous retirer votre badge. »
+POLICIER : « Très bien monsieur le maire. Je reviens avec mon rapport. »
+MAIRE : « Vous avez cinq secondes. »
+POLICIER : « MAIS JE SUIS DÉJÀ LÀ ! »
+
+SCÈNE 6 — La chute (1:03.9 → 1:23.1, 19.3 s)
+MAIRE : « Bon, moi, je vous laisse. »
+POLICIER : « MONSIEUR LE MAIRE ! VOUS AVEZ DIT JE VOUS LAISSE ! »
+MAIRE : « Je suis… revenu ! Je suis… revenu ! »
+NARRATEUR : « Depuis ce jour, le maire n'a plus jamais quitté la mairie. »
+NARRATEUR : « Et vous, quelle règle complètement débile vous inventeriez pour cette ville ? »
+
+ÉCRAN FINAL
+« ÉCRIS TA RÈGLE EN COMMENTAIRE »
+
+CHUTE
+Le policier zélé tombe dans son propre piège : il dit « je reviens » devant le maire, puis le maire dit « je vous laisse » et doit revenir en courant. Depuis, le maire ne quitte plus la mairie.
+
+SOUS-TITRES : un mot à la fois, gros, blanc à contour noir épais, centrés à 73 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts.
