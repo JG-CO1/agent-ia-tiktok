@@ -113,7 +113,7 @@ export const texBandeauHof = () => texte("tro-hof", [{ t: "HALL OF FAME", taille
 
 // ------------------------------------------------------------------ Dernier plan : question et trois années
 export const texQuestion = () =>
-  texte("tro-question", [{ t: "QUEL EST SON MOMENT", taille: 176, couleur: "#FFFFFF", y: 150, espace: 4 }, { t: "LE PLUS IMPRESSIONNANT ?", taille: 176, couleur: "#FFD54A", y: 380, espace: 4 }], 2048, 540);
+  texte("tro-question", [{ t: "QUEL EST SON MOMENT", taille: 112, couleur: "#FFFFFF", y: 160, espace: 4 }, { t: "LE PLUS IMPRESSIONNANT ?", taille: 112, couleur: "#FFD54A", y: 370, espace: 4 }], 2048, 540);
 export const texAnnee = (a: string) => texte(`tro-annee-${a}`, [{ t: a, taille: 250, couleur: "#FFFFFF", y: 160 }], 768, 320);
 export const texPoint = () => texte("tro-point", [{ t: "·", taille: 260, couleur: "#FFD54A", y: 160 }], 256, 320);
 /** Voile sombre doux (dégradé vertical symétrique, bords transparents) derrière la question finale. */

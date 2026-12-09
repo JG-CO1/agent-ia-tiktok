@@ -315,7 +315,7 @@ export const MondeTrophees: React.FC<{ e: EtatConte; T: number; frame: number; d
     <>
       <group position={[X, 0, 0]}>
         {d === "draft" && <DraftDecor T={T} ev={ev} />}
-        {d === "salle" && <SalleDecor e={e} T={T} ev={ev} />}
+        {d === "salle" && <SalleDecor e={{ ...e, cam: { ...e.cam, pos: [e.cam.pos[0] - X, e.cam.pos[1], e.cam.pos[2]], look: [e.cam.look[0] - X, e.cam.look[1], e.cam.look[2]] } }} T={T} ev={ev} />}
         {d === "hof" && <HofDecor T={T} ev={ev} />}
         {(d === "urbain" || d === "plage" || d === "neige" || d === "toit") && <VignetteDecor vig={d} T={T} data={data} />}
       </group>

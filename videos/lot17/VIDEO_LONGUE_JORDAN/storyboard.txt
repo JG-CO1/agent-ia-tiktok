@@ -1,0 +1,1935 @@
+# Storyboard — La vie de Michael Jordan racontée façon Roblox
+
+Durée totale : 511.9 s · 153 plans · voix ElevenLabs, minutage mot à mot.
+
+## Scène 1 — Introduction  (00:00.00 → 00:19.60)
+
+> Six titres NBA. Six trophées de MVP des Finales. Une carrière légendaire. Pourtant, avant de devenir l'un des sportifs les plus célèbres du monde, Michael Jordan a connu le refus, les défaites et même une première retraite. Voici l'histoire d'un joueur hors du commun.
+
+### s01p1 · 00:00.00 → 00:05.49 (5.5 s)
+
+- **Texte prononcé** : Six titres NBA. Six trophées de MVP des Finales.
+- **Décor** : terrain de quartier de nuit, clôture grillagée, mur bas de pierre, six socles alignés devant le grillage à l'ouest
+- **Personnages** : aucun
+- **Actions et expressions** : six trophées dorés stylisés s'allument un à un, chacun avec un halo et un faisceau doré
+- **Mouvement de caméra** : travelling latéral bas le long de la rangée de socles, qui monte doucement
+- **Éclairage** : nuit bleue, or des trophées
+- **Effets visuels** : halos dorés, faisceaux, poussière
+- **Sous-titres affichés** : SIX · TITRES · NBA · SIX · TROPHÉES · DE · MVP · DES · FINALES
+- **Effets sonores et musique** : vent léger, carillon qui monte à chaque trophée allumé
+
+### s01p2 · 00:05.49 → 00:08.10 (2.6 s)
+
+- **Texte prononcé** : Une carrière légendaire. Pourtant,
+- **Décor** : même terrain de nuit, mur de trophées éclairés à l'ouest
+- **Personnages** : silhouette de Michael Jordan (maillot rouge, short noir) de dos, immobile face aux trophées
+- **Actions et expressions** : il contemple ses six titres et ses six trophées : une carrière légendaire
+- **Mouvement de caméra** : recul et grue montante derrière lui, la silhouette se détache sur le halo doré
+- **Éclairage** : contre-jour doré sur sa silhouette sombre
+- **Effets visuels** : halos, faisceaux, brume
+- **Sous-titres affichés** : UNE · CARRIÈRE · LÉGENDAIRE · POURTANT
+- **Effets sonores et musique** : carillon étouffé, vent
+
+### s01p3 · 00:08.10 → 00:12.48 (4.4 s)
+
+- **Texte prononcé** : avant de devenir l'un des sportifs les plus célèbres du monde, Michael Jordan a connu le
+- **Décor** : terrain de nuit : court en asphalte, panier éclairé par un seul projecteur à l'est, trophées qui s'éteignent à l'ouest
+- **Personnages** : silhouette de Jordan puis, au loin, un jeune garçon (t-shirt jaune, short bleu) qui tire seul au panier
+- **Actions et expressions** : avant d'être célèbre : un enfant dribble et tire, balle dans le filet
+- **Mouvement de caméra** : grand travelling avant au-dessus du court, par-dessus l'épaule de la silhouette puis jusqu'au garçon
+- **Éclairage** : bleu nuit, pool de lumière chaude autour du panier
+- **Effets visuels** : brume légère
+- **Sous-titres affichés** : AVANT · DE · DEVENIR · L'UN · DES · SPORTIFS · LES · PLUS · CÉLÈBRES · DU · MONDE · MICHAEL · JORDAN · A · CONNU · LE
+- **Effets sonores et musique** : rebond du ballon, filet, vent
+
+### s01p4 · 00:12.48 → 00:13.37 (0.9 s)
+
+- **Texte prononcé** : refus, les
+- **Décor** : portail grillagé du terrain, chaîne et cadenas, nuit
+- **Personnages** : le petit garçon (t-shirt jaune) dehors, de dos, la main sur le grillage
+- **Actions et expressions** : le refus : le portail est fermé
+- **Mouvement de caméra** : poussée rapide vers la chaîne et le cadenas
+- **Éclairage** : bleu nuit, halo froid du poteau
+- **Effets visuels** : éclat blanc au cut
+- **Sous-titres affichés** : REFUS · LES
+- **Effets sonores et musique** : cliquetis de chaîne, coup sourd
+
+### s01p5 · 00:13.37 → 00:14.34 (1.0 s)
+
+- **Texte prononcé** : défaites et
+- **Décor** : terrain sous la pluie, lumières froides, flaques
+- **Personnages** : silhouette de Jordan (tenue pro) à genoux au centre du court, tête basse, ballon qui roule à l'écart
+- **Actions et expressions** : les défaites
+- **Mouvement de caméra** : orbite rapide en contre-plongée autour de lui
+- **Éclairage** : lumière froide désaturée, ciel noir
+- **Effets visuels** : pluie, éclat rouge
+- **Sous-titres affichés** : DÉFAITES · ET
+- **Effets sonores et musique** : pluie battante, grondement sourd
+
+### s01p6 · 00:14.34 → 00:16.06 (1.7 s)
+
+- **Texte prononcé** : même une première retraite.
+- **Décor** : centre du court de nuit, ballon abandonné au sol, poteaux d'éclairage qui s'éteignent
+- **Personnages** : Jordan (tenue pro) s'éloigne lentement, de dos, vers le mur de trophées éteints
+- **Actions et expressions** : une première retraite : il laisse le ballon, les lumières s'éteignent une à une
+- **Mouvement de caméra** : caméra au ras du sol derrière le ballon qui recule lentement
+- **Éclairage** : bleu nuit, lumières qui s'éteignent
+- **Effets visuels** : obscurité qui gagne
+- **Sous-titres affichés** : MÊME · UNE · PREMIÈRE · RETRAITE
+- **Effets sonores et musique** : pas lents, clac des projecteurs qui s'éteignent
+
+### s01p7 · 00:16.06 → 00:19.54 (3.5 s)
+
+- **Texte prononcé** : Voici l'histoire d'un joueur hors du commun.
+- **Décor** : terrain de nuit, un seul projecteur allumé sur le panier, ciel étoilé, ville au loin
+- **Personnages** : le jeune garçon qui tire seul, tout petit sous la lumière
+- **Actions et expressions** : voici l'histoire d'un joueur hors du commun
+- **Mouvement de caméra** : grande grue qui s'élève et s'éloigne au-dessus du court
+- **Éclairage** : bleu nuit, cône de lumière chaude sur le garçon
+- **Effets visuels** : étoiles, brume
+- **Sous-titres affichés** : VOICI · L'HISTOIRE · D'UN · JOUEUR · HORS · DU · COMMUN
+- **Effets sonores et musique** : rebond du ballon, vent, fondu en fin de scène
+
+## Scène 2 — Chapitre 1 : Enfance et refus  (00:19.60 → 01:25.68)
+
+> Michael Jordan naît le 17 février 1963 à Brooklyn, dans l'État de New York. Il grandit principalement à Wilmington, en Caroline du Nord. Il fréquente la Laney High School et pratique plusieurs sports.
+
+Son père lui fait aimer le baseball. Mais c'est son frère aîné, Larry, qu'il admire avant tout, et avec lui, il joue de longues parties de un contre un. Dans le jardin de la famille, il y a même un terrain de basketball.
+
+Pourtant, son histoire ne commence pas par une domination immédiate. En deuxième année de lycée, il est encore mince, il tente d'intégrer l'équipe principale de basketball et n'est pas retenu. Cet épisode deviendra l'un des premiers obstacles marquants de son parcours.
+
+Il continue à travailler son jeu. L'été précédant sa troisième année de lycée, il grandit d'une dizaine de centimètres, et finit par intégrer l'équipe. Progressivement, ses capacités deviennent de plus en plus visibles, jusqu'à en faire l'un des meilleurs lycéens du pays.
+
+Ce jeune joueur n'est pas encore la superstar que le monde connaîtra. Il doit encore progresser et se faire remarquer.
+
+Après le lycée, une nouvelle étape l'attend : l'université de Caroline du Nord.
+
+### s02p1 · 00:19.54 → 00:23.16 (3.6 s)
+
+- **Texte prononcé** : Michael Jordan naît le 17 février 1963
+- **Décor** : rue de Brooklyn à l'aube : immeubles de briques, perrons, escaliers de secours, lampadaires encore allumés, banderole tendue en travers de la rue
+- **Personnages** : quelques passants sur les trottoirs
+- **Actions et expressions** : Michael Jordan naît le 17 février 1963 à Brooklyn : une fenêtre s'allume, la banderole apparaît (« BROOKLYN, NEW YORK — 17 FÉVRIER 1963 »)
+- **Mouvement de caméra** : grande grue qui descend au-dessus de la rue et avance vers la banderole
+- **Éclairage** : aube rose et or, fenêtres chaudes
+- **Effets visuels** : poussière dorée, halo de la fenêtre
+- **Sous-titres affichés** : MICHAEL · JORDAN · NAÎT · LE · 17 · FÉVRIER · 1963
+- **Effets sonores et musique** : rumeur de ville au réveil, klaxon lointain
+
+### s02p2 · 00:23.16 → 00:25.43 (2.3 s)
+
+- **Texte prononcé** : à Brooklyn, dans l'État de New York.
+- **Décor** : même rue de Brooklyn, grande avenue d'immeubles jusqu'à la skyline de New York au loin
+- **Personnages** : passants minuscules
+- **Actions et expressions** : dans l'État de New York : la ville s'étend à l'infini
+- **Mouvement de caméra** : recul et montée au-dessus de la rue, la banderole s'éloigne
+- **Éclairage** : aube rose, brume dorée
+- **Effets visuels** : brume
+- **Sous-titres affichés** : À · BROOKLYN · DANS · L'ÉTAT · DE · NEW · YORK
+- **Effets sonores et musique** : rumeur de ville qui grandit
+
+### s02p3 · 00:25.43 → 00:29.09 (3.7 s)
+
+- **Texte prononcé** : Il grandit principalement à Wilmington, en Caroline du Nord.
+- **Décor** : rue calme de Wilmington, maisons basses à pignon, vérandas, grands chênes, panneau en bois « Wilmington, Caroline du Nord »
+- **Personnages** : maison jaune de la famille au fond à gauche
+- **Actions et expressions** : Michael grandit principalement à Wilmington, en Caroline du Nord
+- **Mouvement de caméra** : travelling latéral qui avance dans la rue vers le panneau
+- **Éclairage** : matin doré, ciel bleu
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : IL · GRANDIT · PRINCIPALEMENT · À · WILMINGTON · EN · CAROLINE · DU · NORD
+- **Effets sonores et musique** : oiseaux du matin, vent dans les arbres
+
+### s02p4 · 00:29.09 → 00:32.63 (3.5 s)
+
+- **Texte prononcé** : Il fréquente la Laney High School et pratique plusieurs sports.
+- **Décor** : jardin de la famille derrière une clôture de piquets blancs, pelouse, dalle de basket
+- **Personnages** : garçon (t-shirt jaune) qui dribble, voisin qui court, ballons
+- **Actions et expressions** : il fréquente la Laney High School et pratique plusieurs sports
+- **Mouvement de caméra** : travelling latéral derrière la clôture
+- **Éclairage** : matin doré, ombres douces
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : IL · FRÉQUENTE · LA · LANEY · HIGH · SCHOOL · ET · PRATIQUE · PLUSIEURS · SPORTS
+- **Effets sonores et musique** : ballon qui rebondit, pas de course, oiseaux
+
+### s02p5 · 00:32.63 → 00:34.82 (2.2 s)
+
+- **Texte prononcé** : Son père lui fait aimer le baseball.
+- **Décor** : pelouse du jardin, plaque de baseball, clôture et maison jaune au fond
+- **Personnages** : père (casquette, chemise verte) qui lance, garçon avec une batte
+- **Actions et expressions** : son père lui fait aimer le baseball : lancer, élan, balle frappée
+- **Mouvement de caméra** : plan latéral bas qui avance, vue de trois quarts
+- **Éclairage** : soleil du matin sur la pelouse
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : SON · PÈRE · LUI · FAIT · AIMER · LE · BASEBALL
+- **Effets sonores et musique** : balle dans le gant, batte, oiseaux
+
+### s02p6 · 00:34.82 → 00:37.81 (3.0 s)
+
+- **Texte prononcé** : Mais c'est son frère aîné, Larry, qu'il admire avant tout,
+- **Décor** : dalle de basket du jardin, panier au fond
+- **Personnages** : Larry (t-shirt vert d'eau, plus grand) qui dribble, le garçon qui le regarde avec admiration
+- **Actions et expressions** : c'est son frère aîné, Larry, qu'il admire avant tout
+- **Mouvement de caméra** : contre-plongée qui s'élève du garçon vers Larry
+- **Éclairage** : matin doré
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : MAIS · C'EST · SON · FRÈRE · AÎNÉ · LARRY · QU'IL · ADMIRE · AVANT · TOUT
+- **Effets sonores et musique** : ballon qui rebondit, souffle
+
+### s02p7 · 00:37.81 → 00:41.05 (3.2 s)
+
+- **Texte prononcé** : et avec lui, il joue de longues parties de un contre un.
+- **Décor** : dalle de basket, panier à droite, clôture de bois
+- **Personnages** : Larry attaque, le garçon défend, ballon, tir en suspension, filet
+- **Actions et expressions** : avec lui, il joue de longues parties de un contre un
+- **Mouvement de caméra** : orbite autour des deux joueurs
+- **Éclairage** : matin doré
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : ET · AVEC · LUI · IL · JOUE · DE · LONGUES · PARTIES · DE · UN · CONTRE · UN
+- **Effets sonores et musique** : baskets qui crissent, ballon, filet
+
+### s02p8 · 00:41.05 → 00:44.69 (3.6 s)
+
+- **Texte prononcé** : Dans le jardin de la famille, il y a même un terrain de basketball.
+- **Décor** : jardin de la famille vu de haut puis dalle de basket et son panier
+- **Personnages** : le garçon qui tire seul
+- **Actions et expressions** : dans le jardin de la famille, il y a même un terrain de basketball
+- **Mouvement de caméra** : grue qui descend du ciel vers le panier
+- **Éclairage** : matin doré, lueur chaude
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : DANS · LE · JARDIN · DE · LA · FAMILLE · IL · Y · A · MÊME · UN · TERRAIN · DE · BASKETBALL
+- **Effets sonores et musique** : ballon dans le filet, oiseaux
+
+### s02p9 · 00:44.69 → 00:48.25 (3.6 s)
+
+- **Texte prononcé** : Pourtant, son histoire ne commence pas par une domination immédiate.
+- **Décor** : grand gymnase de lycée : parquet, lignes, deux paniers, gradins vides au fond, hautes fenêtres
+- **Personnages** : l'équipe (maillots verts et blancs) s'entraîne ; le garçon (t-shirt gris, short vert) la regarde depuis le bord du terrain, les bras croisés
+- **Actions et expressions** : Pourtant, son histoire ne commence pas par une domination immédiate
+- **Mouvement de caméra** : dolly latéral haut qui avance le long de la ligne de touche
+- **Éclairage** : lumière grise des hautes fenêtres, ambiance froide
+- **Effets visuels** : poussière dans les rayons
+- **Sous-titres affichés** : POURTANT · SON · HISTOIRE · NE · COMMENCE · PAS · PAR · UNE · DOMINATION · IMMÉDIATE
+- **Effets sonores et musique** : ballons qui rebondissent, crissements, écho du gymnase
+
+### s02p10 · 00:48.25 → 00:50.82 (2.6 s)
+
+- **Texte prononcé** : En deuxième année de lycée, il est encore mince,
+- **Décor** : couloir du lycée : casiers verts, carrelage, plafonniers froids
+- **Personnages** : le garçon (mince, t-shirt gris), debout, des élèves passent derrière lui
+- **Actions et expressions** : en deuxième année de lycée, il est encore mince
+- **Mouvement de caméra** : avance lente vers lui, à hauteur de ses yeux
+- **Éclairage** : froide, néons
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : EN · DEUXIÈME · ANNÉE · DE · LYCÉE · IL · EST · ENCORE · MINCE
+- **Effets sonores et musique** : murmure de couloir, pas, casier qui claque
+
+### s02p11 · 00:50.82 → 00:54.69 (3.9 s)
+
+- **Texte prononcé** : il tente d'intégrer l'équipe principale de basketball et n'est pas retenu.
+- **Décor** : bout du couloir : tableau d'affichage en liège, grande feuille avec la liste de l'équipe (lignes grises illisibles, aucun nom) et petites affiches
+- **Personnages** : le garçon, de dos, qui s'approche de la liste puis se retourne, tête basse
+- **Actions et expressions** : il tente d'intégrer l'équipe principale et n'est pas retenu
+- **Mouvement de caméra** : plan par-dessus l'épaule qui avance avec lui, le panneau au-dessus de sa tête
+- **Éclairage** : froide, néons, panneau éclairé
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : IL · TENTE · D'INTÉGRER · L'ÉQUIPE · PRINCIPALE · DE · BASKETBALL · ET · N'EST · PAS · RETENU
+- **Effets sonores et musique** : pas, silence qui s'installe, petit son sourd
+
+### s02p12 · 00:54.69 → 00:59.07 (4.4 s)
+
+- **Texte prononcé** : Cet épisode deviendra l'un des premiers obstacles marquants de son parcours.
+- **Décor** : long couloir vide du lycée, casiers verts, tableau d'affichage tout au fond
+- **Personnages** : le garçon marche seul vers la caméra, tête basse
+- **Actions et expressions** : cet épisode deviendra l'un des premiers obstacles marquants de son parcours
+- **Mouvement de caméra** : travelling arrière devant lui, à hauteur d'yeux
+- **Éclairage** : froide, grise
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : CET · ÉPISODE · DEVIENDRA · L'UN · DES · PREMIERS · OBSTACLES · MARQUANTS · DE · SON · PARCOURS
+- **Effets sonores et musique** : pas lents qui résonnent, souffle
+
+### s02p13 · 00:59.07 → 01:03.07 (4.0 s)
+
+- **Texte prononcé** : Il continue à travailler son jeu. L'été précédant sa troisième année de lycée,
+- **Décor** : gymnase vide, parquet doré, lumière des hautes fenêtres, panier à l'est
+- **Personnages** : le garçon seul qui dribble et tire encore et encore
+- **Actions et expressions** : il continue à travailler son jeu
+- **Mouvement de caméra** : dolly latéral qui se rapproche du tireur et du panier
+- **Éclairage** : lumière du jour qui revient, tons chauds
+- **Effets visuels** : poussière dorée dans les rayons
+- **Sous-titres affichés** : IL · CONTINUE · À · TRAVAILLER · SON · JEU · L'ÉTÉ · PRÉCÉDANT · SA · TROISIÈME · ANNÉE · DE · LYCÉE
+- **Effets sonores et musique** : ballon qui rebondit, filet, écho du gymnase vide
+
+### s02p14 · 01:03.07 → 01:05.94 (2.9 s)
+
+- **Texte prononcé** : il grandit d'une dizaine de centimètres, et finit par
+- **Décor** : chambre : mur crème, chambranle blanc couvert de traits de crayon, fenêtre chaude, lit
+- **Personnages** : le garçon debout contre le chambranle ; il grandit ; un nouveau trait de crayon apparaît au-dessus de sa tête
+- **Actions et expressions** : il grandit d'une dizaine de centimètres
+- **Mouvement de caméra** : avance lente et montée de la caméra qui suit sa taille
+- **Éclairage** : lumière chaude de fenêtre, poussière dorée
+- **Effets visuels** : particules dorées
+- **Sous-titres affichés** : IL · GRANDIT · D'UNE · DIZAINE · DE · CENTIMÈTRES · ET · FINIT · PAR
+- **Effets sonores et musique** : grincement de plancher, craie-crayon, souffle
+
+### s02p15 · 01:05.94 → 01:10.44 (4.5 s)
+
+- **Texte prononcé** : intégrer l'équipe. Progressivement, ses capacités deviennent de plus en plus visibles,
+- **Décor** : gymnase plein de monde : gradins pleins de silhouettes, deux paniers, parquet
+- **Personnages** : l'équipe en cercle autour du garçon qui lève les bras, puis le match : coureurs des deux équipes, le garçon qui tire
+- **Actions et expressions** : il finit par intégrer l'équipe ; progressivement, ses capacités deviennent visibles
+- **Mouvement de caméra** : départ serré sur le cercle, puis grande grue arrière qui révèle le match et les gradins
+- **Éclairage** : lumineuse, chaude
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : INTÉGRER · L'ÉQUIPE · PROGRESSIVEMENT · SES · CAPACITÉS · DEVIENNENT · DE · PLUS · EN · PLUS · VISIBLES
+- **Effets sonores et musique** : cris joyeux, ballon, sifflet, foule qui monte
+
+### s02p16 · 01:10.44 → 01:13.47 (3.0 s)
+
+- **Texte prononcé** : jusqu'à en faire l'un des meilleurs lycéens du pays.
+- **Décor** : gymnase plein : gradins debout, bannières vertes et blanches
+- **Personnages** : le garçon au centre, bras levés, ses coéquipiers qui sautent, les gradins debout derrière lui
+- **Actions et expressions** : jusqu'à en faire l'un des meilleurs lycéens du pays
+- **Mouvement de caméra** : contre-plongée qui monte devant lui, la foule en fond
+- **Éclairage** : lumineuse, dorée
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : JUSQU'À · EN · FAIRE · L'UN · DES · MEILLEURS · LYCÉENS · DU · PAYS
+- **Effets sonores et musique** : ovation, applaudissements, sifflet
+
+### s02p17 · 01:13.47 → 01:17.18 (3.7 s)
+
+- **Texte prononcé** : Ce jeune joueur n'est pas encore la superstar que le monde connaîtra.
+- **Décor** : le même terrain à l'aube, lumière dorée rasante, grillage, ciel rose et or
+- **Personnages** : le jeune joueur du lycée (t-shirt gris, short vert) qui s'entraîne seul
+- **Actions et expressions** : ce jeune joueur n'est pas encore la superstar : dribbles et tirs au petit matin
+- **Mouvement de caméra** : travelling d'accompagnement qui avance vers lui
+- **Éclairage** : dorée, contre-jour du soleil levant
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : CE · JEUNE · JOUEUR · N'EST · PAS · ENCORE · LA · SUPERSTAR · QUE · LE · MONDE · CONNAÎTRA
+- **Effets sonores et musique** : oiseaux de l'aube, rebonds du ballon
+
+### s02p18 · 01:17.18 → 01:20.00 (2.8 s)
+
+- **Texte prononcé** : Il doit encore progresser et se faire remarquer.
+- **Décor** : terrain à l'aube, panier à contre-jour
+- **Personnages** : le jeune joueur en tir en suspension
+- **Actions et expressions** : il doit encore progresser et se faire remarquer : tirs répétés
+- **Mouvement de caméra** : orbite basse autour de lui, du sud vers l'est
+- **Éclairage** : soleil bas derrière le panier, halo doré
+- **Effets visuels** : poussière dorée, halo
+- **Sous-titres affichés** : IL · DOIT · ENCORE · PROGRESSER · ET · SE · FAIRE · REMARQUER
+- **Effets sonores et musique** : balle dans le filet, oiseaux
+
+### s02p19 · 01:20.00 → 01:22.50 (2.5 s)
+
+- **Texte prononcé** : Après le lycée, une nouvelle étape l'attend :
+- **Décor** : terrain à l'aube, le portail s'ouvre
+- **Personnages** : le jeune joueur qui ramasse son ballon et traverse le court vers le portail
+- **Actions et expressions** : après le lycée, une nouvelle étape l'attend : il quitte le terrain
+- **Mouvement de caméra** : plan large latéral qui le suit en travelling
+- **Éclairage** : lumière dorée, longues ombres
+- **Effets visuels** : poussière
+- **Sous-titres affichés** : APRÈS · LE · LYCÉE · UNE · NOUVELLE · ÉTAPE · L'ATTEND
+- **Effets sonores et musique** : pas sur l'asphalte, grincement du portail
+
+### s02p20 · 01:22.50 → 01:25.62 (3.1 s)
+
+- **Texte prononcé** : l'université de Caroline du Nord.
+- **Décor** : route bordée d'arbres qui part du portail vers un campus de briques et sa tour, à l'horizon, soleil levant
+- **Personnages** : le jeune joueur qui s'éloigne sur la route avec son ballon
+- **Actions et expressions** : l'université de Caroline du Nord l'attend : la route vers le campus
+- **Mouvement de caméra** : grue ascendante qui s'élève derrière lui et vise la tour du campus
+- **Éclairage** : or et rose du soleil levant, brume dorée
+- **Effets visuels** : brume, fondu au noir en sortie
+- **Sous-titres affichés** : L'UNIVERSITÉ · DE · CAROLINE · DU · NORD
+- **Effets sonores et musique** : oiseaux, pas sur la route, vent
+
+## Scène 3 — Chapitre 2 : Université et tir décisif  (01:25.68 → 02:33.79)
+
+> En 1981, Michael Jordan rejoint l'université de Caroline du Nord. Pour sa première année, il joue un peu dans l'ombre de joueurs plus âgés, comme James Worthy et Sam Perkins. Il poursuit pourtant sa progression et participe au championnat universitaire.
+
+Le 29 mars 1982, lors de la finale NCAA contre Georgetown, et face à un autre grand joueur de première année, Patrick Ewing, North Carolina s'impose finalement 63 à 62. À moins de vingt secondes de la fin, Jordan inscrit le panier décisif de la rencontre. Il marque 16 points pendant cette finale.
+
+Ce moment devient l'un des premiers grands exploits de sa carrière. Il ne s'agit plus seulement d'un jeune joueur prometteur : il vient de contribuer directement à un titre universitaire majeur.
+
+Il poursuit ensuite son parcours pendant deux saisons supplémentaires. Il est élu meilleur joueur universitaire de l'année en 1983, puis en 1984. Après sa troisième saison, il décide de rejoindre le basketball professionnel.
+
+En 1984, la NBA va découvrir un joueur qui ne tardera pas à transformer le visage de la ligue.
+
+### s03p1 · 01:25.62 → 01:28.44 (2.8 s)
+
+- **Texte prononcé** : En 1981, Michael Jordan rejoint
+- **Décor** : campus de briques en automne, grand hall à tour d'horloge au fond, allées, pelouses, arbres rouges et orangés, gymnase de briques à droite
+- **Personnages** : étudiants qui se promènent, Jordan (sac sur l'épaule) qui marche vers le gymnase
+- **Actions et expressions** : en 1981, il rejoint l'université
+- **Mouvement de caméra** : grue descendante qui glisse vers la droite
+- **Éclairage** : soleil doré d'automne
+- **Effets visuels** : feuilles qui tombent, titre « 1981 »
+- **Sous-titres affichés** : EN · 1981 · MICHAEL · JORDAN · REJOINT
+- **Effets sonores et musique** : vent dans les feuilles, oiseaux, pas
+
+### s03p2 · 01:28.44 → 01:32.61 (4.2 s)
+
+- **Texte prononcé** : l'université de Caroline du Nord. Pour sa première année, il joue un peu dans
+- **Décor** : allée est-ouest entre arbres d'automne, façade de briques du gymnase avec porte vitrée
+- **Personnages** : Jordan marche vers la porte, sac sur l'épaule
+- **Actions et expressions** : « l'université de Caroline du Nord » ; il entre dans le gymnase
+- **Mouvement de caméra** : travelling latéral, de la hanche au visage
+- **Éclairage** : soleil bas, feuilles dorées
+- **Effets visuels** : feuilles qui tombent
+- **Sous-titres affichés** : L'UNIVERSITÉ · DE · CAROLINE · DU · NORD · POUR · SA · PREMIÈRE · ANNÉE · IL · JOUE · UN · PEU · DANS
+- **Effets sonores et musique** : pas sur le gravier, vent
+
+### s03p3 · 01:32.61 → 01:36.74 (4.1 s)
+
+- **Texte prononcé** : l'ombre de joueurs plus âgés, comme James Worthy et Sam Perkins.
+- **Décor** : gymnase d'entraînement, parquet, hautes fenêtres, rayons de soleil bas, gradins de bois
+- **Personnages** : aînés plus grands qui s'entraînent (tir, dribble), entraîneur au bord, Jordan au fond le ballon sous le bras
+- **Actions et expressions** : première année, il joue un peu dans l'ombre de joueurs plus âgés
+- **Mouvement de caméra** : travelling latéral en plongée douce, aînés au premier plan
+- **Éclairage** : rayons chauds par les fenêtres
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : L'OMBRE · DE · JOUEURS · PLUS · ÂGÉS · COMME · JAMES · WORTHY · ET · SAM · PERKINS
+- **Effets sonores et musique** : ballons, baskets qui crissent, écho de salle
+
+### s03p4 · 01:36.74 → 01:40.95 (4.2 s)
+
+- **Texte prononcé** : Il poursuit pourtant sa progression et participe au championnat universitaire.
+- **Décor** : fond du gymnase, panier au mur, parquet clair
+- **Personnages** : Jordan, maillot bleu ciel, enchaîne les tirs en suspension
+- **Actions et expressions** : il poursuit sa progression et participe au championnat
+- **Mouvement de caméra** : derrière l'épaule, poussée lente vers le panier
+- **Éclairage** : chaude, rayons de côté
+- **Effets visuels** : filet qui claque
+- **Sous-titres affichés** : IL · POURSUIT · POURTANT · SA · PROGRESSION · ET · PARTICIPE · AU · CHAMPIONNAT · UNIVERSITAIRE
+- **Effets sonores et musique** : ballon sur le parquet, filet
+
+### s03p5 · 01:40.95 → 01:44.15 (3.2 s)
+
+- **Texte prononcé** : Le 29 mars 1982, lors de la finale
+- **Décor** : parvis de l'arène au crépuscule, grand bol éclairé en bandes bleu ciel et blanches, entrées lumineuses, foule de supporters en bleu ciel et en gris, mâts de fanions sans inscription
+- **Personnages** : supporters en foule
+- **Actions et expressions** : le 29 mars 1982, la finale
+- **Mouvement de caméra** : grue qui descend vers l'entrée
+- **Éclairage** : ciel rose et indigo, façade éclairée
+- **Effets visuels** : titre « 29 MARS 1982 »
+- **Sous-titres affichés** : LE · 29 · MARS · 1982 · LORS · DE · LA · FINALE
+- **Effets sonores et musique** : rumeur de foule, vent
+
+### s03p6 · 01:44.15 → 01:47.47 (3.3 s)
+
+- **Texte prononcé** : NCAA contre Georgetown, et face à un autre
+- **Décor** : arène pleine, gradins en blocs, parquet clair avec cercle central, tableau suspendu, toit sombre
+- **Personnages** : équipe bleu ciel et blanc contre équipe gris et rouge sombre, arbitre qui lance le ballon
+- **Actions et expressions** : la finale NCAA contre Georgetown ; entre-deux
+- **Mouvement de caméra** : grue ascendante depuis le bord du terrain
+- **Éclairage** : projecteurs blancs, parquet doré
+- **Effets visuels** : —
+- **Sous-titres affichés** : NCAA · CONTRE · GEORGETOWN · ET · FACE · À · UN · AUTRE
+- **Effets sonores et musique** : foule, sifflet, ballon lancé
+
+### s03p7 · 01:47.47 → 01:51.05 (3.6 s)
+
+- **Texte prononcé** : grand joueur de première année, Patrick Ewing, North Carolina
+- **Décor** : bout de terrain, panier suspendu, gradins en fond
+- **Personnages** : le grand joueur adverse (gris, rouge sombre) et Jordan, maillot bleu ciel, se croisent en courant
+- **Actions et expressions** : face à un autre grand joueur de première année
+- **Mouvement de caméra** : travelling latéral qui suit les deux joueurs
+- **Éclairage** : projecteurs
+- **Effets visuels** : —
+- **Sous-titres affichés** : GRAND · JOUEUR · DE · PREMIÈRE · ANNÉE · PATRICK · EWING · NORTH · CAROLINA
+- **Effets sonores et musique** : baskets, foule
+
+### s03p8 · 01:51.05 → 01:56.02 (5.0 s)
+
+- **Texte prononcé** : s'impose finalement 63 à 62. À moins de vingt secondes de la fin,
+- **Décor** : tableau suspendu aux quatre faces, parquet, gradins
+- **Personnages** : joueurs qui se replacent, Jordan sur l'aile gauche
+- **Actions et expressions** : North Carolina s'impose 63 à 62 ; à moins de vingt secondes de la fin, le chrono descend
+- **Mouvement de caméra** : contre-plongée sur le tableau, puis bascule lente vers Jordan
+- **Éclairage** : tableau lumineux, projecteurs
+- **Effets visuels** : chrono qui défile
+- **Sous-titres affichés** : S'IMPOSE · FINALEMENT · 63 · À · 62 · À · MOINS · DE · VINGT · SECONDES · DE · LA · FIN
+- **Effets sonores et musique** : tension de la foule, sifflet
+
+### s03p9 · 01:56.02 → 01:58.21 (2.2 s)
+
+- **Texte prononcé** : Jordan inscrit le panier décisif de la
+- **Décor** : aile gauche de l'arène, panier au fond, gradins qui retiennent leur souffle
+- **Personnages** : Jordan reçoit la passe, saute et lâche le ballon ; le grand défenseur saute à sa hauteur
+- **Actions et expressions** : Jordan inscrit le panier décisif de la rencontre
+- **Mouvement de caméra** : bas et latérale, suspension et orbite lente
+- **Éclairage** : projecteurs, vignette marquée
+- **Effets visuels** : ralenti, flashs d'appareils dans les gradins
+- **Sous-titres affichés** : JORDAN · INSCRIT · LE · PANIER · DÉCISIF · DE · LA
+- **Effets sonores et musique** : silence tendu, souffle
+
+### s03p10 · 01:58.21 → 02:01.33 (3.1 s)
+
+- **Texte prononcé** : rencontre. Il marque 16 points pendant cette finale.
+- **Décor** : panier et filet vus de dessous, puis toute l'arène
+- **Personnages** : foule debout, joueurs bleu ciel qui explosent de joie
+- **Actions et expressions** : la balle traverse le filet, l'arène explose
+- **Mouvement de caméra** : serrée sous le panier, puis recul et montée
+- **Éclairage** : flash blanc au filet
+- **Effets visuels** : filet animé, confettis bleu ciel, blancs et dorés
+- **Sous-titres affichés** : RENCONTRE · IL · MARQUE · 16 · POINTS · PENDANT · CETTE · FINALE
+- **Effets sonores et musique** : swish, explosion du public
+
+### s03p11 · 02:01.33 → 02:04.82 (3.5 s)
+
+- **Texte prononcé** : Ce moment devient l'un des premiers grands exploits de sa carrière.
+- **Décor** : centre du terrain, confettis qui tombent
+- **Personnages** : Jordan entouré de ses coéquipiers qui sautent et s'étreignent, adversaires abattus au loin
+- **Actions et expressions** : il marque 16 points pendant cette finale
+- **Mouvement de caméra** : orbite autour du groupe
+- **Éclairage** : projecteurs, confettis
+- **Effets visuels** : confettis, titre « 16 POINTS »
+- **Sous-titres affichés** : CE · MOMENT · DEVIENT · L'UN · DES · PREMIERS · GRANDS · EXPLOITS · DE · SA · CARRIÈRE
+- **Effets sonores et musique** : acclamations
+
+### s03p12 · 02:04.82 → 02:07.44 (2.6 s)
+
+- **Texte prononcé** : Il ne s'agit plus seulement d'un jeune joueur prometteur
+- **Décor** : arène en liesse, confettis
+- **Personnages** : joueurs qui s'embrassent, entraîneur qui porte le trophée vers le centre
+- **Actions et expressions** : un des premiers grands exploits de sa carrière
+- **Mouvement de caméra** : grue haute, large
+- **Éclairage** : projecteurs
+- **Effets visuels** : confettis
+- **Sous-titres affichés** : IL · NE · S'AGIT · PLUS · SEULEMENT · D'UN · JEUNE · JOUEUR · PROMETTEUR
+- **Effets sonores et musique** : foule en fête
+
+### s03p13 · 02:07.44 → 02:11.94 (4.5 s)
+
+- **Texte prononcé** : : il vient de contribuer directement à un titre universitaire majeur.
+- **Décor** : centre du terrain sous les confettis
+- **Personnages** : l'entraîneur lève la coupe dorée, Jordan et ses coéquipiers autour
+- **Actions et expressions** : il vient de contribuer directement à un titre universitaire majeur
+- **Mouvement de caméra** : plan bas, poussée vers la coupe
+- **Éclairage** : projecteurs, reflets dorés
+- **Effets visuels** : confettis
+- **Sous-titres affichés** : IL · VIENT · DE · CONTRIBUER · DIRECTEMENT · À · UN · TITRE · UNIVERSITAIRE · MAJEUR
+- **Effets sonores et musique** : acclamations
+
+### s03p14 · 02:11.94 → 02:15.39 (3.5 s)
+
+- **Texte prononcé** : Il poursuit ensuite son parcours pendant deux saisons supplémentaires.
+- **Décor** : terrain extérieur enneigé du campus, panier sur poteau, arbres nus, bâtiments de briques sous la neige
+- **Personnages** : Jordan, maillot bleu ciel, tire seul
+- **Actions et expressions** : il poursuit ensuite son parcours pendant deux saisons supplémentaires
+- **Mouvement de caméra** : travelling latéral en arc
+- **Éclairage** : ciel d'hiver blanc-bleu
+- **Effets visuels** : neige qui tombe
+- **Sous-titres affichés** : IL · POURSUIT · ENSUITE · SON · PARCOURS · PENDANT · DEUX · SAISONS · SUPPLÉMENTAIRES
+- **Effets sonores et musique** : vent froid, ballon sur le bitume
+
+### s03p15 · 02:15.39 → 02:21.37 (6.0 s)
+
+- **Texte prononcé** : Il est élu meilleur joueur universitaire de l'année en 1983, puis en 1984.
+- **Décor** : pavillon de pierre aux colonnes, deux piédestaux avec plaques d'année, pelouses fleuries de printemps
+- **Personnages** : —
+- **Actions et expressions** : élu meilleur joueur universitaire de l'année en 1983, puis en 1984
+- **Mouvement de caméra** : travelling latéral d'un piédestal à l'autre
+- **Éclairage** : soleil de printemps
+- **Effets visuels** : deux trophées dorés qui apparaissent avec une lueur, plaques « 1983 » et « 1984 »
+- **Sous-titres affichés** : IL · EST · ÉLU · MEILLEUR · JOUEUR · UNIVERSITAIRE · DE · L'ANNÉE · EN · 1983 · PUIS · EN · 1984
+- **Effets sonores et musique** : carillon doux
+
+### s03p16 · 02:21.37 → 02:25.83 (4.5 s)
+
+- **Texte prononcé** : Après sa troisième saison, il décide de rejoindre le basketball professionnel.
+- **Décor** : grande allée du campus au soleil couchant, gymnase de briques à l'arrière-plan
+- **Personnages** : Jordan marche vers la sortie, sac sur l'épaule
+- **Actions et expressions** : après sa troisième saison, il décide de rejoindre le basketball professionnel
+- **Mouvement de caméra** : travelling latéral qui l'accompagne
+- **Éclairage** : soleil rasant orangé
+- **Effets visuels** : feuilles qui tombent
+- **Sous-titres affichés** : APRÈS · SA · TROISIÈME · SAISON · IL · DÉCIDE · DE · REJOINDRE · LE · BASKETBALL · PROFESSIONNEL
+- **Effets sonores et musique** : pas, vent, carillon lointain
+
+### s03p17 · 02:25.83 → 02:29.28 (3.5 s)
+
+- **Texte prononcé** : En 1984, la NBA va découvrir un joueur
+- **Décor** : grande allée bordée d'arbres jusqu'au portail de briques
+- **Personnages** : Jordan de dos
+- **Actions et expressions** : En 1984, la NBA va découvrir un joueur qui...
+- **Mouvement de caméra** : travelling arrière-avant, à distance
+- **Éclairage** : contre-jour doré
+- **Effets visuels** : feuilles
+- **Sous-titres affichés** : EN · 1984 · LA · NBA · VA · DÉCOUVRIR · UN · JOUEUR
+- **Effets sonores et musique** : pas, vent
+
+### s03p18 · 02:29.28 → 02:33.73 (4.4 s)
+
+- **Texte prononcé** : qui ne tardera pas à transformer le visage de la ligue.
+- **Décor** : tout le campus au crépuscule, allée, hall et tour d'horloge, portail au loin
+- **Personnages** : Jordan minuscule qui s'éloigne
+- **Actions et expressions** : un joueur qui ne tardera pas à transformer le visage de la ligue
+- **Mouvement de caméra** : grue ascendante vers l'arrière
+- **Éclairage** : ciel orange et indigo
+- **Effets visuels** : fondu au noir
+- **Sous-titres affichés** : QUI · NE · TARDERA · PAS · À · TRANSFORMER · LE · VISAGE · DE · LA · LIGUE
+- **Effets sonores et musique** : vent, cloche lointaine
+
+## Scène 4 — Chapitre 3 : Draft et ascension en NBA  (02:33.79 → 03:56.88)
+
+> En 1984, les Chicago Bulls sélectionnent Michael Jordan en troisième position de la draft NBA. Hakeem Olajuwon et Sam Bowie sont choisis avant lui.
+
+Dès sa première saison, Jordan impressionne : il affiche 28,2 points de moyenne et remporte le trophée de Rookie of the Year. Sa vitesse, ses qualités offensives et ses performances attirent rapidement l'attention.
+
+Mais trois matchs après le début de sa deuxième saison, il se fracture un os du pied gauche, et manque soixante-quatre rencontres.
+
+Il revient en fin de saison, et en 1986, contre les Boston Celtics, il inscrit 63 points dans un match de playoffs. Chicago s'incline après deux prolongations, mais cette performance reste le record de points marqués dans une rencontre de playoffs NBA.
+
+La saison suivante, il tourne à 37,1 points de moyenne et remporte le premier de ses titres de meilleur marqueur. En 1988, il est élu meilleur joueur de la saison régulière et meilleur défenseur de la ligue.
+
+Mais les performances individuelles ne suffisent pas à gagner un championnat. Les Bulls doivent progresser collectivement. Les Detroit Pistons représentent un obstacle important : ils éliminent Chicago en playoffs en 1988, en 1989, puis en 1990.
+
+Pour atteindre le sommet, il faut maintenant transformer Chicago en une équipe championne. Et ce moment arrive finalement en 1991.
+
+### s04t1 · 02:33.73 → 02:37.18 (3.5 s)
+
+- **Texte prononcé** : En 1984, les Chicago Bulls sélectionnent
+- **Décor** : grande scène de cérémonie, rideaux marine et bordeaux, panneau « DRAFT 1984 », trois pupitres numérotés 1, 2 et 3 alignés, public en silhouettes dans l'ombre
+- **Personnages** : trois silhouettes sombres derrière les pupitres
+- **Actions et expressions** : en 1984, la draft
+- **Mouvement de caméra** : grue qui descend du panneau vers la scène
+- **Éclairage** : projecteurs en rampe, bleu nuit et or
+- **Effets visuels** : flashs de photographes
+- **Sous-titres affichés** : EN · 1984 · LES · CHICAGO · BULLS · SÉLECTIONNENT
+- **Effets sonores et musique** : rumeur de salle, flashs
+
+### s04t2 · 02:37.18 → 02:40.93 (3.7 s)
+
+- **Texte prononcé** : Michael Jordan en troisième position de la draft NBA.
+- **Décor** : le pupitre numéroté 3 à droite de la scène, public sombre, rideaux
+- **Personnages** : la silhouette de Jordan en costume sombre derrière le pupitre
+- **Actions et expressions** : il est sélectionné en troisième position ; la plaque « 3 » s'allume, un faisceau tombe sur lui
+- **Mouvement de caméra** : travelling avant qui se rapproche du pupitre
+- **Éclairage** : faisceau doré qui jaillit, reste de la scène dans l'ombre
+- **Effets visuels** : éclat de lumière, flashs
+- **Sous-titres affichés** : MICHAEL · JORDAN · EN · TROISIÈME · POSITION · DE · LA · DRAFT · NBA
+- **Effets sonores et musique** : clic de projecteur, flashs, murmure
+
+### s04t3 · 02:40.93 → 02:44.63 (3.7 s)
+
+- **Texte prononcé** : Hakeem Olajuwon et Sam Bowie sont choisis avant lui.
+- **Décor** : la scène vue de côté, pupitres 1 et 2 à gauche et au centre
+- **Personnages** : deux silhouettes sombres qui lèvent la main quand leur pupitre s'allume
+- **Actions et expressions** : deux autres joueurs sont choisis avant lui ; les plaques « 1 » puis « 2 » s'allument
+- **Mouvement de caméra** : travelling latéral du pupitre 1 vers le pupitre 2
+- **Éclairage** : faisceaux dorés successifs
+- **Effets visuels** : éclats de lumière
+- **Sous-titres affichés** : HAKEEM · OLAJUWON · ET · SAM · BOWIE · SONT · CHOISIS · AVANT · LUI
+- **Effets sonores et musique** : clics de projecteurs, applaudissements
+
+### s04p50 · 02:44.63 → 02:48.21 (3.6 s)
+
+- **Texte prononcé** : Dès sa première saison, Jordan impressionne : il affiche
+- **Décor** : arène de Chicago pleine, rouge et noir, projecteurs, fumée légère, gradins en blocs
+- **Personnages** : Jordan (maillot rouge, short noir) qui dribble, trois coéquipiers qui courent en blocs
+- **Actions et expressions** : sa première saison, il lance l'action
+- **Mouvement de caméra** : grue descendante en plongée vers le joueur qui part en dribble
+- **Éclairage** : projecteurs chauds sur le parquet
+- **Effets visuels** : flashs d'appareils dans les gradins, poussière lumineuse
+- **Sous-titres affichés** : DÈS · SA · PREMIÈRE · SAISON · JORDAN · IMPRESSIONNE · IL · AFFICHE
+- **Effets sonores et musique** : foule, rebond du ballon, baskets
+
+### s04p51 · 02:48.21 → 02:51.33 (3.1 s)
+
+- **Texte prononcé** : 28,2 points de moyenne et remporte le trophée de
+- **Décor** : parquet, panier est, tableau d'affichage suspendu au centre de l'arène
+- **Personnages** : Jordan en suspension
+- **Actions et expressions** : tir en suspension, le ballon traverse le filet ; le tableau affiche sobrement 28,2
+- **Mouvement de caméra** : accompagnement bas derrière le tireur puis relevé vers le filet et le tableau
+- **Éclairage** : cône de projecteur sur le tir, tableau ambre
+- **Effets visuels** : flash, halo du tableau
+- **Sous-titres affichés** : 28,2 · POINTS · DE · MOYENNE · ET · REMPORTE · LE · TROPHÉE · DE
+- **Effets sonores et musique** : swish du filet, clameur
+
+### s04p52 · 02:51.33 → 02:54.23 (2.9 s)
+
+- **Texte prononcé** : Rookie of the Year. Sa vitesse, ses qualités
+- **Décor** : centre du parquet, socle sombre et trophée doré (boule) qui apparaît, projecteurs
+- **Personnages** : Jordan (ballon sous le bras) face au trophée
+- **Actions et expressions** : il remporte le trophée de recrue de l'année
+- **Mouvement de caméra** : orbite lente autour du trophée et du joueur
+- **Éclairage** : or du trophée contre le rouge de l'arène
+- **Effets visuels** : halo doré qui pulse, scintillement
+- **Sous-titres affichés** : ROOKIE · OF · THE · YEAR · SA · VITESSE · SES · QUALITÉS
+- **Effets sonores et musique** : carillon du trophée, applaudissements
+
+### s04p53 · 02:54.23 → 02:57.85 (3.6 s)
+
+- **Texte prononcé** : offensives et ses performances attirent rapidement l'attention.
+- **Décor** : parquet de profil, panier est, gradins
+- **Personnages** : Jordan qui part en contre-attaque, deux coéquipiers à ses côtés
+- **Actions et expressions** : sa vitesse et ses qualités offensives : course, appel et dunk
+- **Mouvement de caméra** : travelling latéral bas qui suit le joueur puis se resserre sur le cercle
+- **Éclairage** : projecteurs chauds, contre-jour des gradins
+- **Effets visuels** : flashs, fumée
+- **Sous-titres affichés** : OFFENSIVES · ET · SES · PERFORMANCES · ATTIRENT · RAPIDEMENT · L'ATTENTION
+- **Effets sonores et musique** : course sur le parquet, dunk, foule qui explose
+
+### s04p54 · 02:57.85 → 03:01.68 (3.8 s)
+
+- **Texte prononcé** : Mais trois matchs après le début de sa deuxième saison, il se fracture un os du
+- **Décor** : parquet, gradins pleins qui se taisent, éclairage qui s'assombrit
+- **Personnages** : Jordan qui dribble puis s'écroule, assis par terre, la main sur le pied ; le soigneur accourt
+- **Actions et expressions** : trois matchs après le début de sa deuxième saison, il se fracture un os du pied gauche
+- **Mouvement de caméra** : travelling latéral puis poussée sèche sur le pied, petite secousse au choc
+- **Éclairage** : projecteurs qui baissent, ambiance qui se glace
+- **Effets visuels** : vignette, léger flash blanc
+- **Sous-titres affichés** : MAIS · TROIS · MATCHS · APRÈS · LE · DÉBUT · DE · SA · DEUXIÈME · SAISON · IL · SE · FRACTURE · UN · OS · DU
+- **Effets sonores et musique** : craquement, silence de la salle
+
+### s04p55 · 03:01.68 → 03:04.50 (2.8 s)
+
+- **Texte prononcé** : pied gauche, et manque soixante-quatre rencontres.
+- **Décor** : bord du parquet, banc des Bulls dans la pénombre, plaque noire au-dessus du banc qui affiche 64 MATCHS, arène presque vide
+- **Personnages** : Jordan sur béquilles, pied immobilisé dans une botte blanche, qui s'assoit sur le banc
+- **Actions et expressions** : il manque soixante-quatre rencontres
+- **Mouvement de caméra** : travelling lent qui accompagne la marche puis découvre la plaque
+- **Éclairage** : sombre, froid, un seul halo sur le banc
+- **Effets visuels** : vignette lourde
+- **Sous-titres affichés** : PIED · GAUCHE · ET · MANQUE · SOIXANTE-QUATRE · RENCONTRES
+- **Effets sonores et musique** : béquilles sur le parquet, silence, nappe grave
+
+### s04p56 · 03:04.50 → 03:07.33 (2.8 s)
+
+- **Texte prononcé** : Il revient en fin de saison, et en 1986,
+- **Décor** : tunnel des joueurs, fond lumineux, arène qui se rallume
+- **Personnages** : Jordan qui sort du tunnel en courant, pied guéri
+- **Actions et expressions** : il revient en fin de saison
+- **Mouvement de caméra** : basse, face à la sortie du tunnel, panoramique qui accompagne sa course
+- **Éclairage** : contre-jour très fort du tunnel, projecteurs qui remontent
+- **Effets visuels** : halo du tunnel
+- **Sous-titres affichés** : IL · REVIENT · EN · FIN · DE · SAISON · ET · EN · 1986
+- **Effets sonores et musique** : course, foule qui se réveille
+
+### s04p57 · 03:07.33 → 03:09.77 (2.4 s)
+
+- **Texte prononcé** : contre les Boston Celtics, il inscrit
+- **Décor** : cercle central, arène pleine
+- **Personnages** : Jordan face à un joueur de Boston (maillot vert), l'arbitre qui lance le ballon, coéquipiers et adversaires en cercle
+- **Actions et expressions** : en 1986, contre les Boston Celtics, l'entre-deux d'un match de playoffs
+- **Mouvement de caméra** : contre-plongée basse devant l'arbitre, poussée lente
+- **Éclairage** : projecteurs durs, public bruyant
+- **Effets visuels** : flashs d'appareils
+- **Sous-titres affichés** : CONTRE · LES · BOSTON · CELTICS · IL · INSCRIT
+- **Effets sonores et musique** : sifflet, ballon lancé, clameur
+
+### s04p58 · 03:09.77 → 03:12.21 (2.4 s)
+
+- **Texte prononcé** : 63 points dans un match de playoffs.
+- **Décor** : raquette et panier est, tableau d'affichage « 63 PTS », arène en feu
+- **Personnages** : Jordan en pleine action, défenseurs verts qui tentent de le contrer
+- **Actions et expressions** : il inscrit 63 points dans un match de playoffs : le tir, étiré au ralenti
+- **Mouvement de caméra** : orbite lente autour du joueur en suspension
+- **Éclairage** : cône de projecteur sur le tireur
+- **Effets visuels** : ralenti, flashs, halo ambre du tableau
+- **Sous-titres affichés** : 63 · POINTS · DANS · UN · MATCH · DE · PLAYOFFS
+- **Effets sonores et musique** : ballon dans le filet, clameur étouffée
+
+### s04p59 · 03:12.21 → 03:14.44 (2.2 s)
+
+- **Texte prononcé** : Chicago s'incline après deux prolongations,
+- **Décor** : parquet, cercle des Celtics qui exultent, tableau d'affichage qui remet le chronomètre en marche
+- **Personnages** : Jordan courbé, mains sur les genoux, adversaires verts qui se congratulent
+- **Actions et expressions** : Chicago s'incline après deux prolongations : le chronomètre revient deux fois
+- **Mouvement de caméra** : plongée qui s'élève du joueur vers le tableau
+- **Éclairage** : tableau ambre, parquet qui se refroidit
+- **Effets visuels** : points de période rouges, vignette
+- **Sous-titres affichés** : CHICAGO · S'INCLINE · APRÈS · DEUX · PROLONGATIONS
+- **Effets sonores et musique** : buzzer, salle qui se tait
+
+### s04p60 · 03:14.44 → 03:19.41 (5.0 s)
+
+- **Texte prononcé** : mais cette performance reste le record de points marqués dans une rencontre de playoffs NBA.
+- **Décor** : arène vue depuis le bord du parquet, tableau d'affichage « 63 PTS · RECORD » au-dessus du joueur
+- **Personnages** : Jordan seul au centre, le regard levé vers le tableau
+- **Actions et expressions** : cette performance reste le record de points marqués dans un match de playoffs NBA
+- **Mouvement de caméra** : plan large et lent depuis la tribune basse, léger travelling vers le centre
+- **Éclairage** : tableau ambre, le reste de l'arène en retrait
+- **Effets visuels** : brume, poussière lumineuse
+- **Sous-titres affichés** : MAIS · CETTE · PERFORMANCE · RESTE · LE · RECORD · DE · POINTS · MARQUÉS · DANS · UNE · RENCONTRE · DE · PLAYOFFS · NBA
+- **Effets sonores et musique** : ambiance de salle, nappe sobre
+
+### s04p61 · 03:19.41 → 03:23.49 (4.1 s)
+
+- **Texte prononcé** : La saison suivante, il tourne à 37,1 points de moyenne et remporte
+- **Décor** : parquet, panier est, tableau d'affichage qui s'allume sur 37,1
+- **Personnages** : Jordan, un coéquipier qui lui passe le ballon
+- **Actions et expressions** : la saison suivante, il tourne à 37,1 points de moyenne et prend son premier titre de meilleur marqueur
+- **Mouvement de caméra** : travelling latéral puis relevé vers le tableau
+- **Éclairage** : projecteurs chauds, tableau ambre
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : LA · SAISON · SUIVANTE · IL · TOURNE · À · 37,1 · POINTS · DE · MOYENNE · ET · REMPORTE
+- **Effets sonores et musique** : ballon, filet, clameur
+
+### s04p62 · 03:23.49 → 03:26.02 (2.5 s)
+
+- **Texte prononcé** : le premier de ses titres de meilleur marqueur.
+- **Décor** : panier est vu de sous le cercle
+- **Personnages** : Jordan qui s'envole pour un dunk
+- **Actions et expressions** : il remporte le premier de ses titres de meilleur marqueur
+- **Mouvement de caméra** : basse, sous le panier, contre-plongée qui suit l'envol
+- **Éclairage** : projecteurs en contre-jour
+- **Effets visuels** : flash du cercle
+- **Sous-titres affichés** : LE · PREMIER · DE · SES · TITRES · DE · MEILLEUR · MARQUEUR
+- **Effets sonores et musique** : dunk, cercle qui vibre, foule
+
+### s04p63 · 03:26.02 → 03:28.67 (2.7 s)
+
+- **Texte prononcé** : En 1988, il est élu meilleur joueur
+- **Décor** : centre du parquet dans un cône de lumière, tout le reste de l'arène baissé, deux socles
+- **Personnages** : Jordan les bras levés
+- **Actions et expressions** : en 1988, il est élu meilleur joueur de la saison régulière : le premier trophée apparaît
+- **Mouvement de caméra** : poussée lente depuis le sud vers le joueur et le trophée
+- **Éclairage** : projecteurs centraux dorés, public en silhouette
+- **Effets visuels** : halo doré, fumée dans le faisceau
+- **Sous-titres affichés** : EN · 1988 · IL · EST · ÉLU · MEILLEUR · JOUEUR
+- **Effets sonores et musique** : applaudissements, carillon
+
+### s04p64 · 03:28.67 → 03:31.79 (3.1 s)
+
+- **Texte prononcé** : de la saison régulière et meilleur défenseur de la ligue.
+- **Décor** : le même cercle de lumière, deux trophées dorés sur leurs socles
+- **Personnages** : Jordan entre ses deux trophées
+- **Actions et expressions** : et meilleur défenseur de la ligue : le deuxième trophée apparaît
+- **Mouvement de caméra** : orbite lente autour du joueur
+- **Éclairage** : faisceau doré, gradins dans l'ombre
+- **Effets visuels** : halos, scintillement
+- **Sous-titres affichés** : DE · LA · SAISON · RÉGULIÈRE · ET · MEILLEUR · DÉFENSEUR · DE · LA · LIGUE
+- **Effets sonores et musique** : carillon, ovation
+
+### s04p65 · 03:31.79 → 03:35.20 (3.4 s)
+
+- **Texte prononcé** : Mais les performances individuelles ne suffisent pas à gagner un championnat.
+- **Décor** : parquet, panier est, arène sombre et hostile
+- **Personnages** : Jordan qui dribble, trois défenseurs en maillots sombres qui l'encerclent
+- **Actions et expressions** : les performances individuelles ne suffisent pas à gagner un championnat : son tir est manqué
+- **Mouvement de caméra** : travelling arrière-latéral qui suit le dribble puis se relève vers le cercle
+- **Éclairage** : rouge sombre, froide
+- **Effets visuels** : vignette
+- **Sous-titres affichés** : MAIS · LES · PERFORMANCES · INDIVIDUELLES · NE · SUFFISENT · PAS · À · GAGNER · UN · CHAMPIONNAT
+- **Effets sonores et musique** : ballon qui rebondit, tir qui claque sur le cercle
+
+### s04p66 · 03:35.20 → 03:37.85 (2.7 s)
+
+- **Texte prononcé** : Les Bulls doivent progresser collectivement.
+- **Décor** : parquet vu d'en haut, cercle de la raquette
+- **Personnages** : Jordan et deux coéquipiers qui se passent le ballon, deux défenseurs sombres qui reculent
+- **Actions et expressions** : les Bulls doivent progresser collectivement
+- **Mouvement de caméra** : plongée verticale qui accompagne la circulation du ballon
+- **Éclairage** : projecteur central, bords de l'arène dans l'ombre
+- **Effets visuels** : —
+- **Sous-titres affichés** : LES · BULLS · DOIVENT · PROGRESSER · COLLECTIVEMENT
+- **Effets sonores et musique** : passes sèches, baskets
+
+### s04p67 · 03:37.85 → 03:40.93 (3.1 s)
+
+- **Texte prononcé** : Les Detroit Pistons représentent un obstacle important :
+- **Décor** : milieu du parquet, arène sombre
+- **Personnages** : cinq joueurs de Detroit en maillots sombres, bras croisés, alignés ; Jordan de dos au premier plan
+- **Actions et expressions** : les Detroit Pistons représentent un obstacle important
+- **Mouvement de caméra** : poussée lente depuis l'épaule du héros vers la rangée de défenseurs
+- **Éclairage** : lueur rouge, fumée au sol
+- **Effets visuels** : vignette lourde
+- **Sous-titres affichés** : LES · DETROIT · PISTONS · REPRÉSENTENT · UN · OBSTACLE · IMPORTANT
+- **Effets sonores et musique** : nappe grave, pas lourds
+
+### s04p68 · 03:40.93 → 03:44.04 (3.1 s)
+
+- **Texte prononcé** : ils éliminent Chicago en playoffs en 1988,
+- **Décor** : centre du parquet, arène sombre, panneau « 1988 » en haut du mur nord
+- **Personnages** : Jordan encerclé par trois défenseurs de Detroit en maillots sombres
+- **Actions et expressions** : ils éliminent Chicago en playoffs en 1988 : le premier panneau s'éteint
+- **Mouvement de caméra** : orbite basse dans le cercle des défenseurs puis relevé vers le mur et ses panneaux
+- **Éclairage** : projecteur de suivi sur le héros, mur nord éclairé en ambre
+- **Effets visuels** : fumée, vignette
+- **Sous-titres affichés** : ILS · ÉLIMINENT · CHICAGO · EN · PLAYOFFS · EN · 1988
+- **Effets sonores et musique** : respirations lourdes, nappe grave, électricité qui s'éteint
+
+### s04p69 · 03:44.04 → 03:47.75 (3.7 s)
+
+- **Texte prononcé** : en 1989, puis en 1990.
+- **Décor** : mur nord de l'arène, trois grands panneaux d'année (1988 éteint, 1989 puis 1990 qui s'éteignent un à un)
+- **Personnages** : Jordan seul, tête basse, en silhouette au premier plan
+- **Actions et expressions** : en 1989 puis en 1990, Detroit les élimine encore
+- **Mouvement de caméra** : plan par-dessus l'épaule du héros, poussée lente vers les panneaux
+- **Éclairage** : panneaux ambre qui s'éteignent dans une salle vide
+- **Effets visuels** : brume, vignette
+- **Sous-titres affichés** : EN · 1989 · PUIS · EN · 1990
+- **Effets sonores et musique** : extinctions électriques, silence
+
+### s04p70 · 03:47.75 → 03:52.38 (4.6 s)
+
+- **Texte prononcé** : Pour atteindre le sommet, il faut maintenant transformer Chicago en une équipe championne.
+- **Décor** : arène vide, gradins rouges et noirs, huit projecteurs qui s'allument l'un après l'autre, ballon posé au centre
+- **Personnages** : aucun
+- **Actions et expressions** : pour atteindre le sommet, il faut transformer Chicago en équipe championne
+- **Mouvement de caméra** : grande grue en plongée depuis un angle des gradins, descente vers le parquet
+- **Éclairage** : projecteurs qui montent un à un, cônes lumineux dans la fumée
+- **Effets visuels** : fumée, poussière dorée
+- **Sous-titres affichés** : POUR · ATTEINDRE · LE · SOMMET · IL · FAUT · MAINTENANT · TRANSFORMER · CHICAGO · EN · UNE · ÉQUIPE · CHAMPIONNE
+- **Effets sonores et musique** : relais électriques, bourdonnement qui monte
+
+### s04p71 · 03:52.38 → 03:56.82 (4.4 s)
+
+- **Texte prononcé** : Et ce moment arrive finalement en 1991.
+- **Décor** : arène entièrement éclairée mais vide, parquet brillant, emblème rouge au centre, ballon posé sur le rond central
+- **Personnages** : aucun
+- **Actions et expressions** : et ce moment arrive finalement en 1991
+- **Mouvement de caméra** : travelling à hauteur d'homme depuis le tunnel vers le centre du parquet, lente montée d'espoir
+- **Éclairage** : tous les projecteurs, rayons dorés
+- **Effets visuels** : poussière lumineuse, halos
+- **Sous-titres affichés** : ET · CE · MOMENT · ARRIVE · FINALEMENT · EN · 1991
+- **Effets sonores et musique** : montée aérienne, souffle qui s'ouvre
+
+## Scène 5 — Chapitre 4 : Premiers titres et Dream Team  (03:56.88 → 05:24.52)
+
+> En 1991, Michael Jordan et les Chicago Bulls remportent leur premier championnat NBA contre les Los Angeles Lakers. Après une défaite au premier match, Chicago gagne quatre rencontres d'affilée.
+
+C'est le début d'une période exceptionnelle. Chicago gagne trois titres consécutifs, en 1991, 1992 et 1993. Jordan est élu MVP des Finales à chacune de ces occasions. En 1993, il devient le premier joueur élu MVP des Finales trois années de suite.
+
+Son influence dépasse désormais le championnat américain.
+
+En 1992, il rejoint la sélection américaine pour les Jeux olympiques de Barcelone. Cette équipe, dirigée par l'entraîneur Chuck Daly, entre dans l'histoire sous le nom de Dream Team. Pour la première fois, l'équipe olympique américaine de basketball intègre des joueurs NBA.
+
+Jordan joue aux côtés de Magic Johnson et de Larry Bird. La sélection remporte la médaille d'or avec huit victoires en huit matchs, et bat ses adversaires de quarante-quatre points en moyenne. Jordan possède également une médaille d'or olympique remportée en 1984.
+
+Mais en 1993, alors que beaucoup attendent la suite de sa domination, sa carrière prend une direction inattendue. Quelques mois après la mort de son père, James, et après son troisième titre consécutif, il annonce sa retraite du basketball, le 6 octobre 1993, et décide de se consacrer au baseball.
+
+### s05p50 · 03:56.82 → 04:01.66 (4.8 s)
+
+- **Texte prononcé** : En 1991, Michael Jordan et les Chicago Bulls remportent leur
+- **Décor** : arène pleine, tableau d'affichage « 1991 », cercle central
+- **Personnages** : Jordan et trois coéquipiers en cercle, bras tendus vers le centre ; quatre joueurs en violet et or, bras croisés, de l'autre côté
+- **Actions et expressions** : en 1991, Michael Jordan et les Chicago Bulls se préparent à affronter les Los Angeles Lakers
+- **Mouvement de caméra** : du tableau d'affichage, la caméra plonge vers le cercle d'équipe
+- **Éclairage** : projecteurs éclatants, flashs
+- **Effets visuels** : flashs d'appareils, fumée
+- **Sous-titres affichés** : EN · 1991 · MICHAEL · JORDAN · ET · LES · CHICAGO · BULLS · REMPORTENT · LEUR
+- **Effets sonores et musique** : foule en feu, tambour d'ambiance
+
+### s05p51 · 04:01.66 → 04:05.33 (3.7 s)
+
+- **Texte prononcé** : premier championnat NBA contre les Los Angeles Lakers.
+- **Décor** : parquet, panier est, Lakers en violet et or sans inscription
+- **Personnages** : Jordan qui part, tir, un défenseur violet qui tente de contrer
+- **Actions et expressions** : les Bulls remportent leur premier championnat NBA contre les Los Angeles Lakers : un panier décisif
+- **Mouvement de caméra** : travelling latéral qui accompagne le dribble puis cadre le tir
+- **Éclairage** : projecteurs chauds, public debout
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : PREMIER · CHAMPIONNAT · NBA · CONTRE · LES · LOS · ANGELES · LAKERS
+- **Effets sonores et musique** : baskets, ballon, filet, ovation
+
+### s05p52 · 04:05.33 → 04:09.49 (4.2 s)
+
+- **Texte prononcé** : Après une défaite au premier match, Chicago gagne quatre rencontres d'affilée.
+- **Décor** : banc des Bulls dans la pénombre, tableau d'affichage au-dessus du parquet qui affiche les pastilles de score 0–1, 1–1, 2–1, 3–1, 4–1
+- **Personnages** : Jordan assis sur le banc, tête basse
+- **Actions et expressions** : après une défaite au premier match, Chicago gagne quatre rencontres d'affilée
+- **Mouvement de caméra** : de son visage, la caméra s'élève et se relève vers le tableau
+- **Éclairage** : sombre puis qui se rallume à chaque victoire
+- **Effets visuels** : pastilles rouges (Bulls) et violettes (adversaire)
+- **Sous-titres affichés** : APRÈS · UNE · DÉFAITE · AU · PREMIER · MATCH · CHICAGO · GAGNE · QUATRE · RENCONTRES · D'AFFILÉE
+- **Effets sonores et musique** : sifflet, buzzers, clameur qui monte
+
+### s05p53 · 04:09.49 → 04:14.67 (5.2 s)
+
+- **Texte prononcé** : C'est le début d'une période exceptionnelle. Chicago gagne trois titres consécutifs,
+- **Décor** : centre du parquet, confettis rouges, dorés et blancs qui tombent, projecteurs
+- **Personnages** : Jordan qui brandit une coupe dorée générique, trois coéquipiers qui sautent
+- **Actions et expressions** : c'est le début d'une période exceptionnelle : la célébration
+- **Mouvement de caméra** : orbite autour du héros, de profil jusqu'à son visage
+- **Éclairage** : or, flashs
+- **Effets visuels** : confettis, flashs d'appareils
+- **Sous-titres affichés** : C'EST · LE · DÉBUT · D'UNE · PÉRIODE · EXCEPTIONNELLE · CHICAGO · GAGNE · TROIS · TITRES · CONSÉCUTIFS
+- **Effets sonores et musique** : clameur, confettis, applaudissements
+
+### s05p54 · 04:14.67 → 04:19.60 (4.9 s)
+
+- **Texte prononcé** : en 1991, 1992 et 1993.
+- **Décor** : parquet, trois socles alignés où apparaissent trois coupes dorées génériques (1991, 1992, 1993)
+- **Personnages** : Jordan au centre, la coupe levée
+- **Actions et expressions** : Chicago gagne trois titres consécutifs
+- **Mouvement de caméra** : travelling latéral bas le long de la rangée, du premier au troisième trophée
+- **Éclairage** : or sur fond sombre
+- **Effets visuels** : halos dorés, scintillement
+- **Sous-titres affichés** : EN · 1991 · 1992 · ET · 1993
+- **Effets sonores et musique** : trois carillons successifs, applaudissements
+
+### s05p55 · 04:19.60 → 04:23.35 (3.7 s)
+
+- **Texte prononcé** : Jordan est élu MVP des Finales à chacune de ces occasions.
+- **Décor** : parquet, trois trophées dorés (boules) de MVP des Finales qui apparaissent un à un sur leurs socles
+- **Personnages** : aucun (le héros hors champ)
+- **Actions et expressions** : Jordan est élu MVP des Finales à chacune de ces occasions
+- **Mouvement de caméra** : travelling latéral inverse, bas, qui découvre les trois trophées
+- **Éclairage** : or, halos
+- **Effets visuels** : scintillement, halos qui pulsent
+- **Sous-titres affichés** : JORDAN · EST · ÉLU · MVP · DES · FINALES · À · CHACUNE · DE · CES · OCCASIONS
+- **Effets sonores et musique** : carillons, applaudissements
+
+### s05p56 · 04:23.35 → 04:29.24 (5.9 s)
+
+- **Texte prononcé** : En 1993, il devient le premier joueur élu MVP des Finales trois années de suite.
+- **Décor** : parquet, rangée de trois coupes derrière lui et rangée de trois trophées de MVP des Finales devant lui
+- **Personnages** : Jordan, la coupe en main
+- **Actions et expressions** : en 1993, il devient le premier joueur élu MVP des Finales trois années de suite : les trois trophées brillent tour à tour
+- **Mouvement de caméra** : grande orbite lente autour du héros
+- **Éclairage** : or, projecteur de suivi
+- **Effets visuels** : halos qui pulsent à chaque année
+- **Sous-titres affichés** : EN · 1993 · IL · DEVIENT · LE · PREMIER · JOUEUR · ÉLU · MVP · DES · FINALES · TROIS · ANNÉES · DE · SUITE
+- **Effets sonores et musique** : trois sonneries cristallines, ovation
+
+### s05p57 · 04:29.24 → 04:32.48 (3.2 s)
+
+- **Texte prononcé** : Son influence dépasse désormais le championnat américain.
+- **Décor** : l'arène dont le toit coulisse, la ville nocturne tout autour
+- **Personnages** : — (le héros et les six trophées en bas, minuscules)
+- **Actions et expressions** : son influence dépasse désormais le championnat américain
+- **Mouvement de caméra** : grande montée verticale, la caméra quitte l'arène et s'éloigne au-dessus de la ville
+- **Éclairage** : l'arène brille dans la nuit, fenêtres jaunes de la ville
+- **Effets visuels** : toit qui s'ouvre, brume
+- **Sous-titres affichés** : SON · INFLUENCE · DÉPASSE · DÉSORMAIS · LE · CHAMPIONNAT · AMÉRICAIN
+- **Effets sonores et musique** : souffle d'air qui monte, nappe aérienne
+
+### s05o1 · 04:32.48 → 04:35.98 (3.5 s)
+
+- **Texte prononcé** : En 1992, il rejoint la sélection américaine pour les
+- **Décor** : grande salle de compétition générique (gradins pleins de spectateurs en blocs, drapeaux unis suspendus, rampes de lumière, tableau d'affichage cubique « BARCELONE 1992 » suspendu au centre)
+- **Personnages** : la sélection en ligne sur le parquet, Jordan qui sort du tunnel
+- **Actions et expressions** : 1992, Jeux olympiques de Barcelone
+- **Mouvement de caméra** : grue qui descend du tableau vers le parquet
+- **Éclairage** : blanc chaud des rampes, bleu marine et or
+- **Effets visuels** : flashs des photographes dans les gradins
+- **Sous-titres affichés** : EN · 1992 · IL · REJOINT · LA · SÉLECTION · AMÉRICAINE · POUR · LES
+- **Effets sonores et musique** : rumeur de salle comble, flashs
+
+### s05o2 · 04:35.98 → 04:38.93 (2.9 s)
+
+- **Texte prononcé** : Jeux olympiques de Barcelone. Cette équipe, dirigée par
+- **Décor** : le parquet vu de côté, la ligne de la sélection américaine devant le banc, gradins et drapeaux derrière
+- **Personnages** : onze coéquipiers en bleu marine et blanc (maillots sans inscription), Jordan arrive du tunnel et prend place dans la ligne
+- **Actions et expressions** : il rejoint la sélection américaine
+- **Mouvement de caméra** : travelling latéral à hauteur d'homme
+- **Éclairage** : parquet doré, fond bleu nuit
+- **Effets visuels** : —
+- **Sous-titres affichés** : JEUX · OLYMPIQUES · DE · BARCELONE · CETTE · ÉQUIPE · DIRIGÉE · PAR
+- **Effets sonores et musique** : applaudissements, pas sur le parquet
+
+### s05o3 · 04:38.93 → 04:43.18 (4.3 s)
+
+- **Texte prononcé** : l'entraîneur Chuck Daly, entre dans l'histoire sous le nom de Dream Team.
+- **Décor** : bord du terrain, banc de touche, gradins sombres derrière
+- **Personnages** : l'entraîneur en silhouette sombre, bras croisés, immobile (aucune parole)
+- **Actions et expressions** : l'équipe est dirigée par l'entraîneur
+- **Mouvement de caméra** : orbite lente autour de lui, plan légèrement bas
+- **Éclairage** : contre-jour froid sur le costume sombre
+- **Effets visuels** : —
+- **Sous-titres affichés** : L'ENTRAÎNEUR · CHUCK · DALY · ENTRE · DANS · L'HISTOIRE · SOUS · LE · NOM · DE · DREAM · TEAM
+- **Effets sonores et musique** : rumeur étouffée
+
+### s05o4 · 04:43.18 → 04:45.75 (2.6 s)
+
+- **Texte prononcé** : Pour la première fois, l'équipe olympique américaine
+- **Décor** : le parquet en pleine longueur, panier au fond à droite, gradins flous
+- **Personnages** : Jordan en bleu marine dribble à pleine vitesse, trois défenseurs turquoise
+- **Actions et expressions** : l'équipe olympique intègre pour la première fois des joueurs de la NBA ; la balle file
+- **Mouvement de caméra** : travelling latéral qui accompagne le dribble
+- **Éclairage** : blanc franc, parquet doré
+- **Effets visuels** : —
+- **Sous-titres affichés** : POUR · LA · PREMIÈRE · FOIS · L'ÉQUIPE · OLYMPIQUE · AMÉRICAINE
+- **Effets sonores et musique** : balle qui rebondit, baskets qui crissent
+
+### s05o5 · 04:45.75 → 04:48.61 (2.9 s)
+
+- **Texte prononcé** : de basketball intègre des joueurs NBA.
+- **Décor** : le panier est, filet et panneau blanc, parquet
+- **Personnages** : Jordan passe le ballon à un coéquipier qui s'envoie et claque un dunk
+- **Actions et expressions** : la passe, la course, le dunk
+- **Mouvement de caméra** : plan large qui suit la passe puis se rapproche du panier
+- **Éclairage** : blanc franc
+- **Effets visuels** : ballon qui retombe dans le filet
+- **Sous-titres affichés** : DE · BASKETBALL · INTÈGRE · DES · JOUEURS · NBA
+- **Effets sonores et musique** : passe, balle sur le parquet, claquement au cercle, filet
+
+### s05o6 · 04:48.61 → 04:52.06 (3.5 s)
+
+- **Texte prononcé** : Jordan joue aux côtés de Magic Johnson et de Larry Bird.
+- **Décor** : centre du parquet, tribunes et drapeaux en fond
+- **Personnages** : Jordan entouré de deux coéquipiers (aucun nom), joie, poings levés
+- **Actions et expressions** : Jordan joue aux côtés de deux légendes de la ligue
+- **Mouvement de caméra** : orbite lente autour du trio
+- **Éclairage** : dorée
+- **Effets visuels** : flashs dans les gradins
+- **Sous-titres affichés** : JORDAN · JOUE · AUX · CÔTÉS · DE · MAGIC · JOHNSON · ET · DE · LARRY · BIRD
+- **Effets sonores et musique** : ovation
+
+### s05o7 · 04:52.06 → 04:56.19 (4.1 s)
+
+- **Texte prononcé** : La sélection remporte la médaille d'or avec huit victoires en huit matchs,
+- **Décor** : podium doré à trois marches qui monte du sol au centre d'un tapis marine, puis le tableau d'affichage cubique
+- **Personnages** : Jordan et la sélection montent sur les marches
+- **Actions et expressions** : la sélection remporte la médaille d'or avec huit victoires en huit matchs : huit pastilles s'allument une à une, puis « 8 – 0 »
+- **Mouvement de caméra** : contre-plongée sur le podium puis relevé vers le tableau
+- **Éclairage** : or éclatant, confettis
+- **Effets visuels** : pluie de confettis, halo doré
+- **Sous-titres affichés** : LA · SÉLECTION · REMPORTE · LA · MÉDAILLE · D'OR · AVEC · HUIT · VICTOIRES · EN · HUIT · MATCHS
+- **Effets sonores et musique** : buzzer, ovation, podium qui monte
+
+### s05o8 · 04:56.19 → 04:59.30 (3.1 s)
+
+- **Texte prononcé** : et bat ses adversaires de quarante-quatre points en moyenne.
+- **Décor** : vue d'ensemble de l'arène : l'équipe réunie autour du podium doré, le tableau d'affichage au-dessus qui affiche « +44 »
+- **Personnages** : toute la sélection (douze joueurs en blocs), Jordan sur la marche du centre
+- **Actions et expressions** : elle bat ses adversaires de quarante-quatre points en moyenne
+- **Mouvement de caméra** : plan large depuis les gradins, glissé lent
+- **Éclairage** : or, flashs
+- **Effets visuels** : confettis
+- **Sous-titres affichés** : ET · BAT · SES · ADVERSAIRES · DE · QUARANTE-QUATRE · POINTS · EN · MOYENNE
+- **Effets sonores et musique** : ovation
+
+### s05o9 · 04:59.30 → 05:04.44 (5.1 s)
+
+- **Texte prononcé** : Jordan possède également une médaille d'or olympique remportée en 1984.
+- **Décor** : la marche haute du podium doré, tribune floue derrière
+- **Personnages** : Jordan lève le bras, sourire
+- **Actions et expressions** : il possède une médaille d'or olympique de 1992 ; une seconde, remportée en 1984, s'ajoute à côté de la première
+- **Mouvement de caméra** : travelling avant lent sur son visage, les deux médailles de part et d'autre
+- **Éclairage** : dorée, étincelles
+- **Effets visuels** : halos des médailles, étincelle à l'arrivée de la seconde
+- **Sous-titres affichés** : JORDAN · POSSÈDE · ÉGALEMENT · UNE · MÉDAILLE · D'OR · OLYMPIQUE · REMPORTÉE · EN · 1984
+- **Effets sonores et musique** : tintement des médailles
+
+### s05p58 · 05:04.44 → 05:09.16 (4.7 s)
+
+- **Texte prononcé** : Mais en 1993, alors que beaucoup attendent la suite de sa domination,
+- **Décor** : arène presque vide au crépuscule, verrières orangées, rayons de lumière, rares spectateurs, fumée basse
+- **Personnages** : Jordan seul avec sa balle, dribble lent au centre
+- **Actions et expressions** : en 1993, alors que beaucoup attendent la suite de sa domination
+- **Mouvement de caméra** : grande grue descendante, puis rapprochement lent
+- **Éclairage** : orange du soir, projecteur de suivi
+- **Effets visuels** : rayons de soleil à travers la fumée
+- **Sous-titres affichés** : MAIS · EN · 1993 · ALORS · QUE · BEAUCOUP · ATTENDENT · LA · SUITE · DE · SA · DOMINATION
+- **Effets sonores et musique** : arène vide, ballon qui résonne, souffle
+
+### s05p59 · 05:09.16 → 05:11.71 (2.6 s)
+
+- **Texte prononcé** : sa carrière prend une direction inattendue.
+- **Décor** : parquet, panier est, ballon qui roule au sol après le tir, arène crépusculaire
+- **Personnages** : Jordan qui tire un dernier panier tranquille, puis tête basse
+- **Actions et expressions** : sa carrière prend une direction inattendue
+- **Mouvement de caméra** : plan par-dessus l'épaule du tireur, traverse l'arc du ballon
+- **Éclairage** : orange sombre, projecteur de suivi
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : SA · CARRIÈRE · PREND · UNE · DIRECTION · INATTENDUE
+- **Effets sonores et musique** : ballon, filet, résonance de la salle
+
+### s05p60 · 05:11.71 → 05:16.65 (4.9 s)
+
+- **Texte prononcé** : Quelques mois après la mort de son père, James, et après son troisième titre consécutif,
+- **Décor** : bouche du tunnel des joueurs, lumière chaude qui s'en échappe, parquet vide
+- **Personnages** : Jordan debout, la balle sous le bras, tête basse, face au tunnel
+- **Actions et expressions** : quelques mois après la mort de son père, James, et après son troisième titre consécutif : une longue ombre s'étire sur le parquet depuis le tunnel (aucun visage)
+- **Mouvement de caméra** : poussée lente sur le héros et l'ombre qui avance vers lui
+- **Éclairage** : contre-jour chaud du tunnel, reste de la salle dans le noir
+- **Effets visuels** : ombre qui s'allonge, halo du tunnel
+- **Sous-titres affichés** : QUELQUES · MOIS · APRÈS · LA · MORT · DE · SON · PÈRE · JAMES · ET · APRÈS · SON · TROISIÈME · TITRE · CONSÉCUTIF
+- **Effets sonores et musique** : nappe grave très douce, silence, souffle
+
+### s05p61 · 05:16.65 → 05:21.07 (4.4 s)
+
+- **Texte prononcé** : il annonce sa retraite du basketball, le 6 octobre 1993,
+- **Décor** : parquet vide, tunnel au fond avec une plaque lumineuse « 6 OCTOBRE 1993 » au-dessus de l'entrée
+- **Personnages** : Jordan qui s'éloigne vers le tunnel, la balle sous le bras
+- **Actions et expressions** : il annonce sa retraite du basketball, le 6 octobre 1993
+- **Mouvement de caméra** : plan large depuis le centre, léger travelling avant vers le tunnel
+- **Éclairage** : fond du tunnel éblouissant, silhouette sombre
+- **Effets visuels** : plaque dorée qui s'allume
+- **Sous-titres affichés** : IL · ANNONCE · SA · RETRAITE · DU · BASKETBALL · LE · 6 · OCTOBRE · 1993
+- **Effets sonores et musique** : pas qui s'éloignent, souffle
+
+### s05p62 · 05:21.07 → 05:24.46 (3.4 s)
+
+- **Texte prononcé** : et décide de se consacrer au baseball.
+- **Décor** : le tunnel des joueurs vu depuis le parquet, fond de lumière blanche
+- **Personnages** : Jordan en silhouette qui s'enfonce dans le tunnel
+- **Actions et expressions** : et décide de se consacrer au baseball
+- **Mouvement de caméra** : suivi par derrière, à hauteur d'épaule, jusqu'au fondu au noir
+- **Éclairage** : contre-jour total
+- **Effets visuels** : fondu au noir de sortie
+- **Sous-titres affichés** : ET · DÉCIDE · DE · SE · CONSACRER · AU · BASEBALL
+- **Effets sonores et musique** : pas, écho du tunnel qui s'éteint
+
+## Scène 6 — Chapitre 5 : Baseball, retour et sixième titre  (05:24.52 → 06:56.21)
+
+> Après son départ du basketball en 1993, Michael Jordan rejoint le baseball professionnel. Il évolue en 1994 avec les Birmingham Barons, un club des ligues mineures affilié aux Chicago White Sox. Il y fait honnêtement son travail, sans éclat spectaculaire.
+
+Avec le conflit qui secoue le baseball professionnel, il tourne de nouveau son regard vers la NBA. En mars 1995, il annonce son retour, avec une phrase très simple : « I'm back ». Il retrouve les Chicago Bulls.
+
+Cette nouvelle période devient historique. En 1996, Chicago bat Seattle et remporte le championnat avec soixante-douze victoires en saison régulière, un record à l'époque. Puis les Bulls gagnent encore en 1997 et en 1998. Jordan est à chaque fois élu MVP des Finales.
+
+Il possède désormais six championnats NBA et six trophées de MVP des Finales.
+
+Le dernier titre arrive en 1998 contre les Utah Jazz. Lors du sixième match, Utah mène 86 à 85 à moins de vingt secondes de la fin. Jordan intercepte le ballon face à Karl Malone, puis inscrit le panier décisif, un tir à vingt pieds, soit environ six mètres. Chicago gagne 87 à 86.
+
+C'est le sixième championnat de Jordan avec les Bulls : trois titres avant sa première retraite, puis trois autres après son retour.
+
+Un accomplissement exceptionnel dans l'histoire du basketball.
+
+### s06bb1 · 05:24.46 → 05:27.75 (3.3 s)
+
+- **Texte prononcé** : Après son départ du basketball en 1993,
+- **Décor** : petit stade de ligue mineure en plein jour, terrain d'herbe rayée, losange de terre, tribunes de bois derrière le marbre, mur vert du champ extérieur et tableau de score, arbres et collines au loin
+- **Personnages** : joueurs minuscules en place, abris
+- **Actions et expressions** : après son départ du basketball en 1993
+- **Mouvement de caméra** : grue descendante depuis le champ extérieur vers le marbre
+- **Éclairage** : soleil de milieu de matinée, ciel bleu pâle
+- **Effets visuels** : poussière dorée dans l'air
+- **Sous-titres affichés** : APRÈS · SON · DÉPART · DU · BASKETBALL · EN · 1993
+- **Effets sonores et musique** : vent léger, oiseaux, rumeur lointaine d'un petit public
+
+### s06bb2 · 05:27.75 → 05:31.62 (3.9 s)
+
+- **Texte prononcé** : Michael Jordan rejoint le baseball professionnel. Il évolue en
+- **Décor** : abri de l'équipe côté troisième base, ligne de faute, terre battue
+- **Personnages** : Michael Jordan (uniforme gris, casquette et ceinture rouges, batte à l'épaule)
+- **Actions et expressions** : il rejoint le baseball professionnel, quitte l'abri et marche vers le marbre
+- **Mouvement de caméra** : travelling d'accompagnement devant lui, à hauteur de visage
+- **Éclairage** : soleil de face, ombres courtes
+- **Effets visuels** : —
+- **Sous-titres affichés** : MICHAEL · JORDAN · REJOINT · LE · BASEBALL · PROFESSIONNEL · IL · ÉVOLUE · EN
+- **Effets sonores et musique** : crampons sur la terre, petit public
+
+### s06bb3 · 05:31.62 → 05:35.20 (3.6 s)
+
+- **Texte prononcé** : 1994 avec les Birmingham Barons, un
+- **Décor** : derrière le marbre, grillage, terrain d'herbe jusqu'au mur vert, grand tableau de score « BIRMINGHAM 1994 » au fond
+- **Personnages** : Jordan dans la boîte du frappeur, réceptionneur et arbitre au premier plan, lanceur au loin
+- **Actions et expressions** : il évolue en 1994 dans un club de ligue mineure ; premier élan d'essai
+- **Mouvement de caméra** : poussée lente depuis l'arrière du marbre
+- **Éclairage** : plein jour
+- **Effets visuels** : —
+- **Sous-titres affichés** : 1994 · AVEC · LES · BIRMINGHAM · BARONS · UN
+- **Effets sonores et musique** : bruit de la batte dans l'air
+
+### s06bb4 · 05:35.20 → 05:38.74 (3.5 s)
+
+- **Texte prononcé** : club des ligues mineures affilié aux Chicago White Sox.
+- **Décor** : tribune de bois derrière le marbre avec quelques spectateurs dispersés, fanions, toit vert, abri de joueurs
+- **Personnages** : Jordan petit au fond qui enchaîne un second élan d'essai
+- **Actions et expressions** : un club des ligues mineures, ambiance modeste
+- **Mouvement de caméra** : panoramique-travelling latéral depuis le terrain
+- **Éclairage** : plein jour
+- **Effets visuels** : —
+- **Sous-titres affichés** : CLUB · DES · LIGUES · MINEURES · AFFILIÉ · AUX · CHICAGO · WHITE · SOX
+- **Effets sonores et musique** : applaudissements clairsemés, rumeur
+
+### s06bb5 · 05:38.74 → 05:40.76 (2.0 s)
+
+- **Texte prononcé** : Il y fait honnêtement son travail,
+- **Décor** : marbre vu du côté de la première base, terre battue, boîte du frappeur
+- **Personnages** : Jordan en position, lanceur au loin qui lance, réceptionneur
+- **Actions et expressions** : il y fait honnêtement son travail ; élan, contact modeste
+- **Mouvement de caméra** : plan bas, poussée lente puis léger tremblement au contact
+- **Éclairage** : plein jour
+- **Effets visuels** : poussière de terre
+- **Sous-titres affichés** : IL · Y · FAIT · HONNÊTEMENT · SON · TRAVAIL
+- **Effets sonores et musique** : lancer, claquement sec de la batte
+
+### s06bb6 · 05:40.76 → 05:42.36 (1.6 s)
+
+- **Texte prononcé** : sans éclat spectaculaire.
+- **Décor** : avant-champ, la balle roule vers l'arrêt-court, ligne de première base
+- **Personnages** : arrêt-court qui ramasse et relance, premier-base qui s'étire, Jordan qui court
+- **Actions et expressions** : un travail honnête, sans éclat spectaculaire : sortie en première base
+- **Mouvement de caméra** : travelling arrière devant le coureur, la balle traverse le champ
+- **Éclairage** : plein jour
+- **Effets visuels** : poussière de course, fondu de sortie court
+- **Sous-titres affichés** : SANS · ÉCLAT · SPECTACULAIRE
+- **Effets sonores et musique** : course sur la terre, claquement du gant
+
+### s06p50 · 05:42.36 → 05:45.22 (2.9 s)
+
+- **Texte prononcé** : Avec le conflit qui secoue le baseball professionnel,
+- **Décor** : arène vide à l'aube, lumière pâle bleu-blanc par les verrières, ballon posé sur le parquet
+- **Personnages** : Jordan debout au centre, immobile, de dos
+- **Actions et expressions** : avec le conflit qui secoue le baseball professionnel, il hésite
+- **Mouvement de caméra** : grue lente partant du ballon et s'élevant vers le joueur
+- **Éclairage** : froide, rayons pâles, brume
+- **Effets visuels** : rayons de lumière, brume matinale
+- **Sous-titres affichés** : AVEC · LE · CONFLIT · QUI · SECOUE · LE · BASEBALL · PROFESSIONNEL
+- **Effets sonores et musique** : arène vide, souffle, lointain
+
+### s06p51 · 05:45.22 → 05:48.21 (3.0 s)
+
+- **Texte prononcé** : il tourne de nouveau son regard vers la NBA.
+- **Décor** : arène vide à l'aube, panier est, verrières, rayons de lumière
+- **Personnages** : — (plan subjectif : ce que voit Jordan)
+- **Actions et expressions** : il tourne de nouveau son regard vers la NBA
+- **Mouvement de caméra** : subjective, le regard monte du panier vers les verrières et les rayons
+- **Éclairage** : aube pâle, rayons dorés
+- **Effets visuels** : rayons, poussière
+- **Sous-titres affichés** : IL · TOURNE · DE · NOUVEAU · SON · REGARD · VERS · LA · NBA
+- **Effets sonores et musique** : nappe pure, souffle
+
+### s06p52 · 05:48.21 → 05:52.17 (4.0 s)
+
+- **Texte prononcé** : En mars 1995, il annonce son retour, avec une
+- **Décor** : vestiaire des Bulls, casiers rouges et gris dont certains ouverts avec un maillot rouge sans numéro, bancs de bois, plaque lumineuse « MARS 1995 », téléphone posé sur la table basse
+- **Personnages** : aucun
+- **Actions et expressions** : en mars 1995
+- **Mouvement de caméra** : plan d'ensemble depuis la porte puis poussée vers le téléphone
+- **Éclairage** : luminaires blancs chauds, intérieur calme
+- **Effets visuels** : poussière, écran du téléphone qui s'allume
+- **Sous-titres affichés** : EN · MARS · 1995 · IL · ANNONCE · SON · RETOUR · AVEC · UNE
+- **Effets sonores et musique** : ambiance de vestiaire, bourdonnement de néon
+
+### s06p53 · 05:52.17 → 05:54.61 (2.4 s)
+
+- **Texte prononcé** : phrase très simple : « I'm back ».
+- **Décor** : gros plan sur le téléphone posé sur la table basse, casiers flous derrière
+- **Personnages** : aucun
+- **Actions et expressions** : il annonce son retour avec une phrase très simple : « I'M BACK » (le seul texte affiché)
+- **Mouvement de caméra** : poussée lente en gros plan vers l'écran
+- **Éclairage** : écran blanc dans la pénombre chaude
+- **Effets visuels** : halo de l'écran, texte qui apparaît
+- **Sous-titres affichés** : PHRASE · TRÈS · SIMPLE · I'M · BACK
+- **Effets sonores et musique** : notification, battement de cœur sourd
+
+### s06p54 · 05:54.61 → 05:57.01 (2.4 s)
+
+- **Texte prononcé** : Il retrouve les Chicago Bulls.
+- **Décor** : vestiaire, bancs et casiers
+- **Personnages** : trois coéquipiers (maillots blancs, shorts rouges) qui l'accueillent, Jordan qui entre par la porte
+- **Actions et expressions** : il retrouve les Chicago Bulls
+- **Mouvement de caméra** : plan par-dessus l'épaule des coéquipiers vers la porte, légère montée
+- **Éclairage** : lumière blanche chaude, contre-jour de la porte
+- **Effets visuels** : poussière
+- **Sous-titres affichés** : IL · RETROUVE · LES · CHICAGO · BULLS
+- **Effets sonores et musique** : porte, claques sur le dos, rires étouffés
+
+### s06p55 · 05:57.01 → 05:59.66 (2.7 s)
+
+- **Texte prononcé** : Cette nouvelle période devient historique.
+- **Décor** : tunnel et arène qui se rallume d'un coup, foule qui se lève
+- **Personnages** : Jordan qui court hors du tunnel, ballon sous le bras
+- **Actions et expressions** : cette nouvelle période devient historique
+- **Mouvement de caméra** : basse face au tunnel, panoramique qui accompagne sa course
+- **Éclairage** : contre-jour doré, projecteurs qui s'allument tous ensemble
+- **Effets visuels** : halos, poussière lumineuse
+- **Sous-titres affichés** : CETTE · NOUVELLE · PÉRIODE · DEVIENT · HISTORIQUE
+- **Effets sonores et musique** : course, foule qui explose, tonnerre de projecteurs
+
+### s06p56 · 05:59.66 → 06:02.99 (3.3 s)
+
+- **Texte prononcé** : En 1996, Chicago bat Seattle et
+- **Décor** : arène éclatante, public debout, panier est
+- **Personnages** : Jordan qui s'envole pour un dunk, défenseurs bleu-vert et jaune (Seattle, sans inscription)
+- **Actions et expressions** : en 1996, Chicago bat Seattle
+- **Mouvement de caméra** : travelling latéral en hauteur qui suit la course, plongée sur le dunk
+- **Éclairage** : or, solaire, énergique
+- **Effets visuels** : flashs, halos
+- **Sous-titres affichés** : EN · 1996 · CHICAGO · BAT · SEATTLE · ET
+- **Effets sonores et musique** : course, dunk, foule
+
+### s06p57 · 06:02.99 → 06:08.38 (5.4 s)
+
+- **Texte prononcé** : remporte le championnat avec soixante-douze victoires en saison régulière, un record à l'époque.
+- **Décor** : sous le tableau d'affichage qui s'allume sur « 72 · VICTOIRES », confettis rouges, dorés et blancs
+- **Personnages** : Jordan et deux coéquipiers qui exultent
+- **Actions et expressions** : Chicago remporte le championnat avec soixante-douze victoires en saison régulière, un record à l'époque
+- **Mouvement de caméra** : de la fête au ras du sol, la caméra se relève vers le tableau et son « 72 »
+- **Éclairage** : or du soir, flashs
+- **Effets visuels** : confettis, flashs, halo du tableau
+- **Sous-titres affichés** : REMPORTE · LE · CHAMPIONNAT · AVEC · SOIXANTE-DOUZE · VICTOIRES · EN · SAISON · RÉGULIÈRE · UN · RECORD · À · L'ÉPOQUE
+- **Effets sonores et musique** : clameur, confettis, sifflet
+
+### s06p58 · 06:08.38 → 06:13.73 (5.3 s)
+
+- **Texte prononcé** : Puis les Bulls gagnent encore en 1997 et en 1998.
+- **Décor** : mur nord de l'arène : trois grands panneaux « 1996 », « 1997 », « 1998 » qui s'allument un à un, foule en liesse sous eux
+- **Personnages** : —
+- **Actions et expressions** : puis les Bulls gagnent encore en 1997 et en 1998
+- **Mouvement de caméra** : grand travelling latéral devant le mur, de gauche à droite
+- **Éclairage** : panneaux ambre, flashs d'appareils
+- **Effets visuels** : confettis, flashs, halos
+- **Sous-titres affichés** : PUIS · LES · BULLS · GAGNENT · ENCORE · EN · 1997 · ET · EN · 1998
+- **Effets sonores et musique** : trois jingles de victoire, ovation
+
+### s06p59 · 06:13.73 → 06:17.18 (3.5 s)
+
+- **Texte prononcé** : Jordan est à chaque fois élu MVP des Finales.
+- **Décor** : centre du parquet, trois trophées dorés (boules) de MVP des Finales qui apparaissent un à un devant lui
+- **Personnages** : Jordan, les bras levés
+- **Actions et expressions** : Jordan est à chaque fois élu MVP des Finales
+- **Mouvement de caméra** : plan bas depuis le sud, léger travelling latéral vers le héros
+- **Éclairage** : or, projecteur de suivi
+- **Effets visuels** : halos qui pulsent, confettis
+- **Sous-titres affichés** : JORDAN · EST · À · CHAQUE · FOIS · ÉLU · MVP · DES · FINALES
+- **Effets sonores et musique** : trois carillons, ovation
+
+### s06t1 · 06:17.18 → 06:22.36 (5.2 s)
+
+- **Texte prononcé** : Il possède désormais six championnats NBA et six trophées de MVP des Finales.
+- **Décor** : longue salle des trophées au damier sombre, tapis rouge, six socles dans des niches dorées au fond, chandeliers
+- **Personnages** : aucun
+- **Actions et expressions** : « six championnats NBA » : six coupes dorées apparaissent une à une, puis « six trophées de MVP des Finales » : six balles dorées sur colonnes, par paires sur les six socles
+- **Mouvement de caméra** : travelling avant lent le long du tapis, très légère dérive latérale
+- **Éclairage** : or chaud, faisceaux qui s'allument sur chaque socle
+- **Effets visuels** : étincelles dorées à chaque apparition, halos
+- **Sous-titres affichés** : IL · POSSÈDE · DÉSORMAIS · SIX · CHAMPIONNATS · NBA · ET · SIX · TROPHÉES · DE · MVP · DES · FINALES
+- **Effets sonores et musique** : tintement à chaque objet, nappe de cordes
+
+### s06pF01 · 06:22.36 → 06:26.65 (4.3 s)
+
+- **Texte prononcé** : Le dernier titre arrive en 1998 contre les Utah Jazz.
+- **Décor** : grande arène de la finale, tribunes pleines violet et or, tableau cubique central qui affiche « 1998 »
+- **Personnages** : joueurs en échauffement, minuscules sur le parquet
+- **Actions et expressions** : le dernier titre arrive, l'arène en suspens
+- **Mouvement de caméra** : grue lente depuis un coin haut vers le tableau, plan d'ensemble
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LE · DERNIER · TITRE · ARRIVE · EN · 1998 · CONTRE · LES · UTAH · JAZZ
+- **Effets sonores et musique** : —
+
+### s06pF02 · 06:26.65 → 06:28.72 (2.1 s)
+
+- **Texte prononcé** : Lors du sixième match, Utah mène
+- **Décor** : le tableau cubique vu d'en bas, face affichant « MATCH 6 » en chiffres lumineux, projecteurs et fermes du toit
+- **Personnages** : aucun
+- **Actions et expressions** : le sixième match de la finale
+- **Mouvement de caméra** : contre-plongée sur le tableau, léger recul
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LORS · DU · SIXIÈME · MATCH · UTAH · MÈNE
+- **Effets sonores et musique** : —
+
+### s06pF03 · 06:28.72 → 06:31.33 (2.6 s)
+
+- **Texte prononcé** : 86 à 85 à moins de vingt
+- **Décor** : tableau « UTAH 86 – CHICAGO 85 » au-dessus du terrain, arène debout et tendue
+- **Personnages** : Jordan (rouge et noir) qui guette au loin, meneur adverse (violet et or)
+- **Actions et expressions** : Utah mène 86 à 85, la fin approche
+- **Mouvement de caméra** : bascule vers le bas depuis le tableau jusqu'à Jordan
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : 86 · À · 85 · À · MOINS · DE · VINGT
+- **Effets sonores et musique** : —
+
+### s06pF04 · 06:31.33 → 06:32.50 (1.2 s)
+
+- **Texte prononcé** : secondes de la fin.
+- **Décor** : le parquet flou derrière lui, projecteurs en bokeh
+- **Personnages** : Jordan en gros plan, regard fixe et résolu, adversaire au loin
+- **Actions et expressions** : moins de vingt secondes, l'horloge tourne
+- **Mouvement de caméra** : poussée lente vers le visage, profondeur de champ simulée
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : SECONDES · DE · LA · FIN
+- **Effets sonores et musique** : —
+
+### s06pF05 · 06:32.50 → 06:33.77 (1.3 s)
+
+- **Texte prononcé** : Jordan intercepte le
+- **Décor** : le parquet, côté gauche, entre le meneur et le grand intérieur adverse
+- **Personnages** : meneur (violet et or) qui passe, grand intérieur qui attend, Jordan qui surgit
+- **Actions et expressions** : la passe est détournée, Jordan intercepte le ballon
+- **Mouvement de caméra** : plan latéral bas, léger recul nerveux
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : JORDAN · INTERCEPTE · LE
+- **Effets sonores et musique** : —
+
+### s06pF06 · 06:33.77 → 06:35.33 (1.6 s)
+
+- **Texte prononcé** : ballon face à Karl Malone,
+- **Décor** : le parquet filant sous la caméra, tribunes debout en flou
+- **Personnages** : Jordan qui file en dribble, le grand intérieur adverse (plus grand que tous) loin derrière
+- **Actions et expressions** : balle volée face à Malone, la course commence
+- **Mouvement de caméra** : travelling de face qui recule devant le coureur, tremblement léger
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : BALLON · FACE · À · KARL · MALONE
+- **Effets sonores et musique** : —
+
+### s06pF07 · 06:35.33 → 06:37.35 (2.0 s)
+
+- **Texte prononcé** : puis inscrit le panier décisif,
+- **Décor** : le terrain vu de très haut, lignes du parquet, panier de droite au fond
+- **Personnages** : Jordan qui finit sa course puis s'arrête, un défenseur violet qui l'attend
+- **Actions et expressions** : la course s'achève, il se prépare à tirer
+- **Mouvement de caméra** : plongée haute qui suit Jordan, travelling lent
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : PUIS · INSCRIT · LE · PANIER · DÉCISIF
+- **Effets sonores et musique** : —
+
+### s06pF08 · 06:37.35 → 06:38.86 (1.5 s)
+
+- **Texte prononcé** : un tir à vingt pieds,
+- **Décor** : le parquet, panier de droite flou derrière lui
+- **Personnages** : Jordan qui plie, saute et arme le bras, défenseur au contact
+- **Actions et expressions** : le tir à vingt pieds, environ six mètres
+- **Mouvement de caméra** : orbite basse autour du tireur, ralenti de suspension
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : UN · TIR · À · VINGT · PIEDS
+- **Effets sonores et musique** : —
+
+### s06pF09 · 06:38.86 → 06:40.59 (1.7 s)
+
+- **Texte prononcé** : soit environ six mètres.
+- **Décor** : le panier, planche et cercle orange, filet blanc, tribunes en flou
+- **Personnages** : aucun au premier plan
+- **Actions et expressions** : le ballon s'envole et traverse le filet
+- **Mouvement de caméra** : subjective, travelling avant dans la trajectoire du ballon, profondeur de champ simulée
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : SOIT · ENVIRON · SIX · MÈTRES
+- **Effets sonores et musique** : —
+
+### s06pF10 · 06:40.59 → 06:42.44 (1.9 s)
+
+- **Texte prononcé** : Chicago gagne 87
+- **Décor** : les tribunes qui explosent, spectateurs debout bras levés, flashs d'appareils
+- **Personnages** : banc de Chicago qui bondit sur le parquet, joueurs violets qui s'effondrent
+- **Actions et expressions** : le filet bouge, Chicago gagne 87 à 86
+- **Mouvement de caméra** : balayage lent au ras du parquet vers les tribunes
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : CHICAGO · GAGNE · 87
+- **Effets sonores et musique** : —
+
+### s06pF11 · 06:42.44 → 06:43.90 (1.5 s)
+
+- **Texte prononcé** : à 86.
+- **Décor** : le parquet, arène en liesse flou derrière lui
+- **Personnages** : Jordan, bras écartés, qui regarde le panier
+- **Actions et expressions** : 87 à 86, le tir est entré
+- **Mouvement de caméra** : plan moyen de face, poussée lente, profondeur de champ simulée
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : À · 86
+- **Effets sonores et musique** : —
+
+### s06pF12 · 06:43.90 → 06:45.77 (1.9 s)
+
+- **Texte prononcé** : C'est le sixième championnat de Jordan
+- **Décor** : pluie de confettis dorés, violets, rouges et blancs sous les projecteurs
+- **Personnages** : Jordan qui brandit le ballon
+- **Actions et expressions** : la sirène retentit, le sixième championnat
+- **Mouvement de caméra** : contre-plongée tournante autour de Jordan, montée lente
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : C'EST · LE · SIXIÈME · CHAMPIONNAT · DE · JORDAN
+- **Effets sonores et musique** : —
+
+### s06pF13 · 06:45.77 → 06:46.74 (1.0 s)
+
+- **Texte prononcé** : avec les Bulls :
+- **Décor** : le parquet sous les confettis qui retombent
+- **Personnages** : Jordan et les joueurs du banc qui s'embrassent en cercle
+- **Actions et expressions** : l'étreinte de l'équipe
+- **Mouvement de caméra** : orbite lente autour du groupe, légère montée
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : AVEC · LES · BULLS
+- **Effets sonores et musique** : —
+
+### s06pF14 · 06:46.74 → 06:48.80 (2.1 s)
+
+- **Texte prononcé** : trois titres avant sa première retraite,
+- **Décor** : l'arène qui s'assombrit, trois piédestaux et trois coupes dorées sous des faisceaux, plaques « 1991 », « 1992 », « 1993 »
+- **Personnages** : aucun
+- **Actions et expressions** : trois titres avant la première retraite
+- **Mouvement de caméra** : travelling latéral bas devant les trois coupes
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : TROIS · TITRES · AVANT · SA · PREMIÈRE · RETRAITE
+- **Effets sonores et musique** : —
+
+### s06pF15 · 06:48.80 → 06:50.95 (2.1 s)
+
+- **Texte prononcé** : puis trois autres après son retour.
+- **Décor** : la même scène sombre, trois nouveaux piédestaux et coupes dorées, plaques « 1996 », « 1997 », « 1998 »
+- **Personnages** : aucun
+- **Actions et expressions** : trois autres titres après le retour
+- **Mouvement de caméra** : travelling latéral inverse, poussée douce
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : PUIS · TROIS · AUTRES · APRÈS · SON · RETOUR
+- **Effets sonores et musique** : —
+
+### s06pF16 · 06:50.95 → 06:56.15 (5.2 s)
+
+- **Texte prononcé** : Un accomplissement exceptionnel dans l'histoire du basketball.
+- **Décor** : les six coupes alignées dans l'arène sombre, faisceaux dorés, tribunes éteintes
+- **Personnages** : aucun
+- **Actions et expressions** : un accomplissement exceptionnel dans l'histoire du basketball
+- **Mouvement de caméra** : recul et montée lentes jusqu'au plan d'ensemble, fondu au noir
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : UN · ACCOMPLISSEMENT · EXCEPTIONNEL · DANS · L'HISTOIRE · DU · BASKETBALL
+- **Effets sonores et musique** : —
+
+## Scène 7 — Chapitre 6 : Wizards et héritage  (06:56.21 → 08:26.39)
+
+> En janvier 1999, Michael Jordan annonce une deuxième retraite. Mais son histoire avec la NBA n'est pas terminée.
+
+Il rejoint l'organisation des Washington Wizards en 2000, comme copropriétaire et responsable des opérations basketball, avant de renoncer à ces fonctions pour revenir sur les terrains comme joueur en septembre 2001. Il dispute deux saisons avec Washington.
+
+Le 16 avril 2003, il joue son dernier match NBA. Sa carrière de joueur prend définitivement fin.
+
+Son palmarès est exceptionnel : six championnats NBA, six trophées de MVP des Finales, cinq trophées de MVP de saison régulière et dix titres de meilleur marqueur, un record de la ligue. Il compte aussi quatorze sélections au All-Star Game et un titre de meilleur défenseur de l'année.
+
+Sa moyenne de 30,1 points par match en saison régulière reste la plus élevée de l'histoire de la NBA.
+
+En 2009, il entre au Basketball Hall of Fame.
+
+Son héritage dépasse les statistiques. Il a marqué plusieurs générations de joueurs et contribué à populariser le basketball dans le monde entier. Pour le Hall of Fame, il est devenu la personne la plus reconnaissable de la planète.
+
+Son parcours est celui d'un joueur qui a connu les obstacles, les défaites, les départs et les retours avant d'atteindre les sommets.
+
+Selon vous, quel est le moment le plus impressionnant de sa carrière : son panier universitaire de 1982, son retour en 1995 ou son dernier titre de 1998 ? Dites-le en commentaire.
+
+### s07p50 · 06:56.15 → 06:59.35 (3.2 s)
+
+- **Texte prononcé** : En janvier 1999, Michael Jordan
+- **Décor** : arène vide en soirée, lumière dorée des verrières, projecteurs allumés, parquet brillant
+- **Personnages** : Jordan qui avance seul vers le centre, la balle sous le bras
+- **Actions et expressions** : en janvier 1999, Michael Jordan annonce une deuxième retraite
+- **Mouvement de caméra** : basse, face à lui, poussée lente
+- **Éclairage** : dorée, mélancolique
+- **Effets visuels** : fondu d'entrée, poussière dorée
+- **Sous-titres affichés** : EN · JANVIER · 1999 · MICHAEL · JORDAN
+- **Effets sonores et musique** : arène vide, pas, nappe grave
+
+### s07p51 · 06:59.35 → 07:01.41 (2.1 s)
+
+- **Texte prononcé** : annonce une deuxième retraite.
+- **Décor** : rond central du parquet, emblème rouge, arène vide
+- **Personnages** : Jordan qui se penche et pose la balle au centre
+- **Actions et expressions** : une deuxième retraite, sans un mot
+- **Mouvement de caméra** : orbite basse autour du rond central
+- **Éclairage** : dorée, projecteur de suivi
+- **Effets visuels** : halo
+- **Sous-titres affichés** : ANNONCE · UNE · DEUXIÈME · RETRAITE
+- **Effets sonores et musique** : pas, ballon posé qui rebondit une fois, silence
+
+### s07p52 · 07:01.41 → 07:04.44 (3.0 s)
+
+- **Texte prononcé** : Mais son histoire avec la NBA n'est pas terminée.
+- **Décor** : arène de Chicago où les huit projecteurs s'éteignent un à un, la balle abandonnée sur le rond central
+- **Personnages** : Jordan qui s'éloigne, tête basse
+- **Actions et expressions** : mais son histoire avec la NBA n'est pas terminée
+- **Mouvement de caméra** : grue ascendante et recul, la balle devient minuscule dans le noir
+- **Éclairage** : les lumières s'éteignent une à une
+- **Effets visuels** : brume, faisceaux qui disparaissent
+- **Sous-titres affichés** : MAIS · SON · HISTOIRE · AVEC · LA · NBA · N'EST · PAS · TERMINÉE
+- **Effets sonores et musique** : relais d'extinction un à un, silence
+
+### s07pF01 · 07:04.44 → 07:07.18 (2.7 s)
+
+- **Texte prononcé** : Il rejoint l'organisation des Washington Wizards
+- **Décor** : arène des Wizards bleu nuit et bronze, tableau cubique qui affiche « WASHINGTON », tribunes calmes
+- **Personnages** : joueurs en échauffement, minuscules
+- **Actions et expressions** : il rejoint l'organisation des Washington Wizards
+- **Mouvement de caméra** : grue lente depuis le fond du terrain vers le tableau
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : IL · REJOINT · L'ORGANISATION · DES · WASHINGTON · WIZARDS
+- **Effets sonores et musique** : —
+
+### s07pF02 · 07:07.18 → 07:09.28 (2.1 s)
+
+- **Texte prononcé** : en 2000, comme copropriétaire et
+- **Décor** : vaste bureau bleu nuit et bronze, grand bureau de bois, baie vitrée sur la ville de nuit, bibliothèque
+- **Personnages** : Jordan en costume sombre assis au bureau, une collaboratrice qui entre avec un dossier
+- **Actions et expressions** : copropriétaire de l'organisation, en 2000
+- **Mouvement de caméra** : plan d'ensemble depuis un coin, dolly lent
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : EN · 2000 · COMME · COPROPRIÉTAIRE · ET
+- **Effets sonores et musique** : —
+
+### s07pF03 · 07:09.28 → 07:11.64 (2.4 s)
+
+- **Texte prononcé** : responsable des opérations basketball,
+- **Décor** : le bureau de bois, la baie vitrée et les lumières de la ville derrière lui
+- **Personnages** : Jordan en costume sombre, tête penchée sur le dossier ouvert, la collaboratrice debout
+- **Actions et expressions** : responsable des opérations basketball
+- **Mouvement de caméra** : plan moyen par-dessus le bureau, poussée lente
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : RESPONSABLE · DES · OPÉRATIONS · BASKETBALL
+- **Effets sonores et musique** : —
+
+### s07pF04 · 07:11.64 → 07:13.28 (1.6 s)
+
+- **Texte prononcé** : avant de renoncer à ces fonctions
+- **Décor** : le bureau, dossier posé sur le plateau, fauteuil de cuir
+- **Personnages** : Jordan qui referme le dossier puis se lève
+- **Actions et expressions** : il renonce à ces fonctions
+- **Mouvement de caméra** : plan moyen de côté, léger recul
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : AVANT · DE · RENONCER · À · CES · FONCTIONS
+- **Effets sonores et musique** : —
+
+### s07pF05 · 07:13.28 → 07:15.43 (2.1 s)
+
+- **Texte prononcé** : pour revenir sur les terrains comme joueur en
+- **Décor** : l'ouverture lumineuse du tunnel des joueurs au fond de l'arène des Wizards, parquet bronze
+- **Personnages** : Jordan en tenue bleu nuit de joueur qui sort du tunnel en courant
+- **Actions et expressions** : pour revenir sur les terrains comme joueur
+- **Mouvement de caméra** : plan large de face, la caméra recule devant lui
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : POUR · REVENIR · SUR · LES · TERRAINS · COMME · JOUEUR · EN
+- **Effets sonores et musique** : —
+
+### s07pF06 · 07:15.43 → 07:16.74 (1.3 s)
+
+- **Texte prononcé** : septembre 2001.
+- **Décor** : le tableau cubique des Wizards qui affiche « SEPTEMBRE 2001 »
+- **Personnages** : aucun (Jordan entre sur le parquet, hors champ)
+- **Actions et expressions** : le retour en septembre 2001
+- **Mouvement de caméra** : contre-plongée vers le tableau, légère dérive
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : SEPTEMBRE · 2001
+- **Effets sonores et musique** : —
+
+### s07pF07 · 07:16.74 → 07:19.26 (2.5 s)
+
+- **Texte prononcé** : Il dispute deux saisons avec Washington.
+- **Décor** : le parquet des Wizards, panier de gauche, tribunes assises bleu nuit
+- **Personnages** : Jordan en tenue bleu nuit qui dribble puis tire en suspension, adversaires en blanc
+- **Actions et expressions** : il dispute deux saisons avec Washington
+- **Mouvement de caméra** : travelling latéral bas qui accompagne le tireur
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : IL · DISPUTE · DEUX · SAISONS · AVEC · WASHINGTON
+- **Effets sonores et musique** : —
+
+### s07pF08 · 07:19.26 → 07:20.82 (1.6 s)
+
+- **Texte prononcé** : Le 16 avril 2003,
+- **Décor** : le panier de gauche, filet qui bouge, puis le tableau qui affiche « 16 AVRIL 2003 »
+- **Personnages** : aucun
+- **Actions et expressions** : le dernier jour, le 16 avril 2003
+- **Mouvement de caméra** : bascule vers le haut, du filet au tableau
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LE · 16 · AVRIL · 2003
+- **Effets sonores et musique** : —
+
+### s07pF09 · 07:20.82 → 07:21.96 (1.1 s)
+
+- **Texte prononcé** : il joue son dernier
+- **Décor** : le parquet des Wizards, panier de gauche, tribunes pleines
+- **Personnages** : Jordan en tenue bleu nuit qui plie les genoux et tire
+- **Actions et expressions** : son dernier match NBA
+- **Mouvement de caméra** : orbite basse autour du tireur, ralenti de suspension
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : IL · JOUE · SON · DERNIER
+- **Effets sonores et musique** : —
+
+### s07pF10 · 07:21.96 → 07:23.09 (1.1 s)
+
+- **Texte prononcé** : match NBA.
+- **Décor** : le cercle, le filet blanc et la planche vus de près
+- **Personnages** : aucun au premier plan
+- **Actions et expressions** : le ballon entre dans le filet
+- **Mouvement de caméra** : plan serré sur le panier, léger travelling
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : MATCH · NBA
+- **Effets sonores et musique** : —
+
+### s07pF11 · 07:23.09 → 07:24.19 (1.1 s)
+
+- **Texte prononcé** : Sa carrière de joueur
+- **Décor** : toute la salle debout qui applaudit, tribunes bleu nuit
+- **Personnages** : Jordan qui salue de la main, joueurs qui applaudissent
+- **Actions et expressions** : ovation de la salle
+- **Mouvement de caméra** : plan moyen de face, poussée lente vers Jordan
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : SA · CARRIÈRE · DE · JOUEUR
+- **Effets sonores et musique** : —
+
+### s07pF12 · 07:24.19 → 07:25.96 (1.8 s)
+
+- **Texte prononcé** : prend définitivement fin.
+- **Décor** : l'arène debout qui applaudit, ouverture lumineuse du tunnel au fond
+- **Personnages** : Jordan de dos qui marche vers la sortie
+- **Actions et expressions** : sa carrière de joueur prend définitivement fin, il sort
+- **Mouvement de caméra** : travelling arrière-épaule qui le suit lentement, fondu final
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : PREND · DÉFINITIVEMENT · FIN
+- **Effets sonores et musique** : —
+
+### s07t1 · 07:25.96 → 07:29.83 (3.9 s)
+
+- **Texte prononcé** : Son palmarès est exceptionnel : six championnats NBA,
+- **Décor** : galerie sombre, grand panneau de palmarès sur deux pieds dorés, six socles trophées en fond
+- **Personnages** : aucun
+- **Actions et expressions** : « son palmarès est exceptionnel » : le mot « PALMARÈS » puis la carte « 6 championnats NBA »
+- **Mouvement de caméra** : grue lente qui s'approche du panneau
+- **Éclairage** : bleu nuit, or
+- **Effets visuels** : halo
+- **Sous-titres affichés** : SON · PALMARÈS · EST · EXCEPTIONNEL · SIX · CHAMPIONNATS · NBA
+- **Effets sonores et musique** : nappe grave, tintement à chaque carte
+
+### s07t2 · 07:29.83 → 07:34.63 (4.8 s)
+
+- **Texte prononcé** : six trophées de MVP des Finales, cinq trophées de MVP de saison régulière
+- **Décor** : le panneau de palmarès, cartes chiffrées sobres
+- **Personnages** : aucun
+- **Actions et expressions** : « six trophées de MVP des Finales », « cinq trophées de MVP de saison régulière » : les cartes 6 puis 5
+- **Mouvement de caméra** : travelling latéral de droite à gauche devant le panneau
+- **Éclairage** : bleu et or
+- **Effets visuels** : —
+- **Sous-titres affichés** : SIX · TROPHÉES · DE · MVP · DES · FINALES · CINQ · TROPHÉES · DE · MVP · DE · SAISON · RÉGULIÈRE
+- **Effets sonores et musique** : tintements
+
+### s07t3 · 07:34.63 → 07:38.29 (3.7 s)
+
+- **Texte prononcé** : et dix titres de meilleur marqueur, un record de la ligue.
+- **Décor** : le panneau de palmarès vu depuis le bas puis de plus haut
+- **Personnages** : aucun
+- **Actions et expressions** : « dix titres de meilleur marqueur, un record de la ligue » : la carte 10
+- **Mouvement de caméra** : grue qui monte face au panneau
+- **Éclairage** : or sur marine
+- **Effets visuels** : —
+- **Sous-titres affichés** : ET · DIX · TITRES · DE · MEILLEUR · MARQUEUR · UN · RECORD · DE · LA · LIGUE
+- **Effets sonores et musique** : tintement
+
+### s07t4 · 07:38.29 → 07:43.73 (5.4 s)
+
+- **Texte prononcé** : Il compte aussi quatorze sélections au All-Star Game et un titre de meilleur défenseur de l'année.
+- **Décor** : le panneau de palmarès, trophées dorés en fond
+- **Personnages** : aucun
+- **Actions et expressions** : « quatorze sélections au All-Star Game et un titre de meilleur défenseur de l'année » : cartes 14 puis 1
+- **Mouvement de caméra** : orbite lente autour du panneau
+- **Éclairage** : or et marine
+- **Effets visuels** : —
+- **Sous-titres affichés** : IL · COMPTE · AUSSI · QUATORZE · SÉLECTIONS · AU · ALL-STAR · GAME · ET · UN · TITRE · DE · MEILLEUR · DÉFENSEUR · DE · L'ANNÉE
+- **Effets sonores et musique** : tintements
+
+### s07t5 · 07:43.73 → 07:50.08 (6.4 s)
+
+- **Texte prononcé** : Sa moyenne de 30,1 points par match en saison régulière reste la plus élevée de l'histoire de la NBA.
+- **Décor** : le panneau de palmarès, carte dorée « 30,1 points par match »
+- **Personnages** : aucun
+- **Actions et expressions** : « sa moyenne de 30,1 points par match reste la plus élevée de l'histoire de la NBA »
+- **Mouvement de caméra** : travelling avant lent vers la grande carte
+- **Éclairage** : or éclatant
+- **Effets visuels** : halo
+- **Sous-titres affichés** : SA · MOYENNE · DE · 30,1 · POINTS · PAR · MATCH · EN · SAISON · RÉGULIÈRE · RESTE · LA · PLUS · ÉLEVÉE · DE · L'HISTOIRE · DE · LA · NBA
+- **Effets sonores et musique** : tintement, nappe qui monte
+
+### s07t6 · 07:50.08 → 07:53.24 (3.2 s)
+
+- **Texte prononcé** : En 2009, il entre au Basketball Hall of Fame.
+- **Décor** : salle de cérémonie du Hall of Fame, bandeau doré « HALL OF FAME 2009 », rideau rouge qui s'ouvre sur une grande plaque de bronze sans nom lisible, public en silhouettes
+- **Personnages** : Jordan en costume sombre entre et salue
+- **Actions et expressions** : en 2009, il entre au Basketball Hall of Fame
+- **Mouvement de caméra** : travelling avant au-dessus des têtes du public vers la scène
+- **Éclairage** : or chaud, faisceaux
+- **Effets visuels** : flashs de photographes, rideau qui s'écarte
+- **Sous-titres affichés** : EN · 2009 · IL · ENTRE · AU · BASKETBALL · HALL · OF · FAME
+- **Effets sonores et musique** : ovation, flashs
+
+### s07t7 · 07:53.24 → 07:56.40 (3.2 s)
+
+- **Texte prononcé** : Son héritage dépasse les statistiques. Il a marqué
+- **Décor** : terrain de quartier urbain au soleil couchant, façades de briques, grillage, mur coloré
+- **Personnages** : des enfants qui dribblent et tirent au panier
+- **Actions et expressions** : son héritage dépasse les statistiques
+- **Mouvement de caméra** : travelling latéral à hauteur d'enfant vers le panier
+- **Éclairage** : couchant orangé
+- **Effets visuels** : —
+- **Sous-titres affichés** : SON · HÉRITAGE · DÉPASSE · LES · STATISTIQUES · IL · A · MARQUÉ
+- **Effets sonores et musique** : balles qui rebondissent, rires lointains
+
+### s07t8 · 07:56.40 → 07:59.56 (3.2 s)
+
+- **Texte prononcé** : plusieurs générations de joueurs et contribué à populariser
+- **Décor** : terrain de plage, sable doré, palmiers, mer turquoise
+- **Personnages** : des enfants en couleurs vives qui tirent au panier
+- **Actions et expressions** : il a marqué plusieurs générations de joueurs
+- **Mouvement de caméra** : travelling avant lent depuis la gauche
+- **Éclairage** : plein soleil
+- **Effets visuels** : —
+- **Sous-titres affichés** : PLUSIEURS · GÉNÉRATIONS · DE · JOUEURS · ET · CONTRIBUÉ · À · POPULARISER
+- **Effets sonores et musique** : vagues, balles qui rebondissent
+
+### s07t9 · 07:59.56 → 08:02.59 (3.0 s)
+
+- **Texte prononcé** : le basketball dans le monde entier. Pour le Hall of Fame,
+- **Décor** : terrain enneigé devant des chalets de bois et des sapins, flocons
+- **Personnages** : des enfants en manteaux colorés qui tirent au panier
+- **Actions et expressions** : il a contribué à populariser le basketball dans le monde entier
+- **Mouvement de caméra** : travelling latéral de la droite vers la gauche
+- **Éclairage** : bleutée, fenêtres chaudes
+- **Effets visuels** : neige qui tombe
+- **Sous-titres affichés** : LE · BASKETBALL · DANS · LE · MONDE · ENTIER · POUR · LE · HALL · OF · FAME
+- **Effets sonores et musique** : vent léger, balles qui rebondissent
+
+### s07t10 · 08:02.59 → 08:06.04 (3.5 s)
+
+- **Texte prononcé** : il est devenu la personne la plus reconnaissable de la planète.
+- **Décor** : terrain sur un toit d'immeuble au crépuscule, skyline violette aux fenêtres allumées, guirlandes lumineuses
+- **Personnages** : des jeunes qui tirent au panier
+- **Actions et expressions** : devenu la personne la plus reconnaissable de la planète
+- **Mouvement de caméra** : montée douce puis plongée vers le terrain
+- **Éclairage** : violet et rose, lumières de ville
+- **Effets visuels** : guirlandes
+- **Sous-titres affichés** : IL · EST · DEVENU · LA · PERSONNE · LA · PLUS · RECONNAISSABLE · DE · LA · PLANÈTE
+- **Effets sonores et musique** : ville lointaine, balles qui rebondissent
+
+### s07t11 · 08:06.04 → 08:10.08 (4.0 s)
+
+- **Texte prononcé** : Son parcours est celui d'un joueur qui a connu les obstacles, les défaites,
+- **Décor** : la salle des trophées, six socles garnis de coupes et de trophées dorés dans leurs niches
+- **Personnages** : une silhouette sombre vue de dos, debout au centre, face aux six trophées
+- **Actions et expressions** : son parcours, celui d'un joueur qui a connu les obstacles, les défaites, les départs et les retours
+- **Mouvement de caméra** : travelling avant lent par-dessus l'épaule de la silhouette
+- **Éclairage** : faisceaux dorés sur les socles
+- **Effets visuels** : poussières dorées
+- **Sous-titres affichés** : SON · PARCOURS · EST · CELUI · D'UN · JOUEUR · QUI · A · CONNU · LES · OBSTACLES · LES · DÉFAITES
+- **Effets sonores et musique** : nappe de cordes, silence feutré
+
+### s07t12 · 08:10.08 → 08:13.66 (3.6 s)
+
+- **Texte prononcé** : les départs et les retours avant d'atteindre les sommets.
+- **Décor** : la même salle, caméra basse près du sol, les six socles dorés en fond
+- **Personnages** : la silhouette de dos
+- **Actions et expressions** : avant d'atteindre les sommets
+- **Mouvement de caméra** : glissé latéral bas, la silhouette passe devant les trophées
+- **Éclairage** : or sur fond marine
+- **Effets visuels** : —
+- **Sous-titres affichés** : LES · DÉPARTS · ET · LES · RETOURS · AVANT · D'ATTEINDRE · LES · SOMMETS
+- **Effets sonores et musique** : nappe de cordes qui monte
+
+### s07t13 · 08:13.66 → 08:31.89 (18.2 s)
+
+- **Texte prononcé** : Selon vous, quel est le moment le plus impressionnant de sa carrière : son panier universitaire de 1982, son retour en 1995 ou son dernier titre de 1998 ? Dites-le en commentaire.
+- **Décor** : la salle des trophées, la silhouette de dos devant les six socles ; en surimpression la question « QUEL EST SON MOMENT LE PLUS IMPRESSIONNANT ? » puis les trois années « 1982 · 1995 · 1998 » qui s'allument l'une après l'autre
+- **Personnages** : la silhouette de dos
+- **Actions et expressions** : « selon vous, quel est le moment le plus impressionnant de sa carrière : son panier universitaire de 1982, son retour en 1995 ou son dernier titre de 1998 ? Dites-le en commentaire. »
+- **Mouvement de caméra** : lent recul qui dévoile toute la salle
+- **Éclairage** : or, dominante bleu nuit
+- **Effets visuels** : année en cours en or ; fondu au noir sur les six dernières secondes
+- **Sous-titres affichés** : SELON · VOUS · QUEL · EST · LE · MOMENT · LE · PLUS · IMPRESSIONNANT · DE · SA · CARRIÈRE · SON · PANIER · UNIVERSITAIRE · DE · 1982 · SON · RETOUR · EN · 1995 · OU · SON · DERNIER · TITRE · DE · 1998 ? · DITES-LE · EN · COMMENTAIRE
+- **Effets sonores et musique** : nappe qui s'éteint, silence

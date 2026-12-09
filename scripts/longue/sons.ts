@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { decouper, tempsMot } from "../../video/histoire/blocs/decoupage";
+import { preparerConte } from "../../video/histoire/blocs/conte/lib";
 import { PLANS as PLANS_LONGUE } from "../../video/histoire/blocs/conte/longue/plans";
 import { PLANS as PLANS_SPORTIF } from "../../video/histoire/blocs/conte/sportif/plans";
 
@@ -27,13 +28,17 @@ for (const l of LIEUX_IDS) {
 }
 const mot = (sc: number, k: number) => tempsMot(spec, minutage, sc, k);
 const ev: Record<string, number> = {};
+const hist: any[] = [];
 for (const l of LIEUX_IDS) {
   try {
     const h = await import(`../../video/histoire/blocs/conte/${BASE}/lieux/${l}/histoire.ts`);
     if (typeof h.evenements === "function") Object.assign(ev, h.evenements(mot));
+    hist.push(h);
   } catch (e: any) { if (!String(e.message).includes("Cannot find")) console.warn(`histoire.ts de ${l} :`, e.message); }
 }
-const data = { mot, ev, fin: minutage.duree } as any;
+// données complètes (personnages de tous les lieux) comme dans la composition : certains sons (balle, pas) suivent les trajectoires des acteurs
+const prepare = preparerConte(spec, minutage, { habitants: (mt) => hist.flatMap((h) => (typeof h.habitants === "function" ? h.habitants(mt) : [])), evenements: (mt) => Object.assign({}, ...hist.map((h) => (typeof h.evenements === "function" ? h.evenements(mt) : {}))) });
+const data = { ...prepare, mot, ev: { ...prepare.ev, ...ev }, fin: minutage.duree } as any;
 
 const sons = LIEUX_IDS.flatMap((l) => fns[l](spec, minutage, (plans as any[]).filter((p) => p.def.lieu === l), data)).filter((s) => s.t >= 0 && (s.duree ?? 1) > 0.05);
 fs.writeFileSync(path.resolve("histoires/sorties", id, "sons.json"), JSON.stringify(sons, null, 1));
