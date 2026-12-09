@@ -172,7 +172,7 @@
     ],
     "commentaire_epingle": "Quelle commande tu cherches toujours dans /help ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 82,
@@ -182,15 +182,15 @@
     "youtube": {
       "id": "HM1r7ovMoPQ",
       "url": "https://youtube.com/shorts/HM1r7ovMoPQ",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-09T17:15:00Z",
-      "verifie_le": "2026-12-06T13:56:55.619Z"
+      "verifie_le": "2026-12-09T18:01:33.257Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7717353826378401795",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-09T17:17:29.236Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-09T18:01:41.047Z"
     },
     "instagram": {
       "conteneur": "18179388415415126",
@@ -270,6 +270,11 @@
       "date": "2026-12-09T17:18:37.145Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-09T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgvGOGeCnli/"
+    },
+    {
+      "date": "2026-12-09T18:01:33.257Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
