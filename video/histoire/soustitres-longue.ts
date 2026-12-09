@@ -44,7 +44,8 @@ function enLignes(mots: MotSt[]): MotSt[][] {
   return [mots.slice(0, meilleur), mots.slice(meilleur)];
 }
 
-export function construirePhrases(mots: Mot[]): Phrase[] {
+export function construirePhrases(mots: Mot[], cles?: string[]): Phrase[] {
+  const estClePerso = cles ? new Set(cles.map(norm)) : null;
   const out: Phrase[] = [];
   let cur: MotSt[] = [];
   let sc = 0;
@@ -57,7 +58,7 @@ export function construirePhrases(mots: Mot[]): Phrase[] {
     if (cur.length && w.scene !== sc) vider();
     sc = w.scene;
     // « » ne sont pas des mots : on les rattache sans les séparer d'un voisin
-    cur.push({ texte: w.texte, debut: w.debut, fin: w.fin, cle: estCle(w.texte) });
+    cur.push({ texte: w.texte, debut: w.debut, fin: w.fin, cle: estClePerso ? estClePerso.has(norm(w.texte)) : estCle(w.texte) });
     const fort = /[.!?…]$/.test(w.texte) || w.texte === "»" && /[.!?…]$/.test(mots[i - 1]?.texte ?? "");
     const virgule = /[,;:]$/.test(w.texte);
     const suivant = mots[i + 1];

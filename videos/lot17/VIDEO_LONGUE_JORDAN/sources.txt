@@ -1,0 +1,403 @@
+SOURCES — « La vie de Michael Jordan racontée façon Roblox » (série sportifs n°1)
+==============================================================================
+Date de consultation de toutes les pages : 2026-12-09.
+Méthode : chaque fait de la narration est relié à au moins une page réellement consultée ; l'extrait cité (en anglais, langue d'origine) a été VÉRIFIÉ mot pour mot
+par un script (scripts/sportifs/sources-jordan.py) dans le texte récupéré de la page, après suppression des balises HTML. Les faits incertains ou non confirmés ont été exclus.
+Limite honnête : l'outil WebFetch de la session échoue en ENOTFOUND sur ces sites ; les pages ont donc été récupérées avec curl via le proxy de la session (HTTP 200), puis lues.
+La page USA Basketball (usab.com) n'apporte que la fiche d'identité (ville d'origine, lycée, université) ; elle n'a pas servi pour les statistiques.
+Aucune citation de Michael Jordan n'est prononcée ou affichée, hormis « I'm back » : message de retour de mars 1995, rapporté par NBA.com et Biography.com.
+Aucun dialogue ni parole n'est attribué à une personne réelle ; les scènes sont des illustrations stylisées en blocs, sans visage réaliste, sans logo, sans maillot officiel.
+Phrase éditoriale : la dernière scène (héritage, influence sur les joueurs et le public) est un commentaire éditorial de synthèse, sans chiffre ni attribution de propos.
+
+PAGES CONSULTÉES
+------------------------------------------------------------------------------
+[s1] Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+     https://www.hoophall.com/hall-of-famers/michael-jordan  (consultée le 2026-12-09)
+[s2] NBA.com — Legends profile: Michael Jordan
+     https://www.nba.com/news/history-nba-legend-michael-jordan  (consultée le 2026-12-09)
+[s3] NBA.com — Top NBA Finals moments: Michael Jordan's jumper seals 1998 title
+     https://www.nba.com/news/history-finals-moments-michael-jordan-last-shot-1998  (consultée le 2026-12-09)
+[s4] USA Basketball — fiche Michael Jordan
+     https://www.usab.com/players/michael-jordan  (consultée le 2026-12-09)
+[s5] FIBA Hall of Fame — Michael Jordan (classe 2015)
+     https://about.fiba.basketball/en/fiba-hall-of-fame/hall-of-famers/michael-jordan  (consultée le 2026-12-09)
+[s6] Team USA — 1992 U.S. Olympic Men's Basketball Team (Hall of Fame)
+     https://www.teamusa.com/hall-of-fame/hall-of-fame-members/1992-us-olympic-mens-basketball-team  (consultée le 2026-12-09)
+[s7] University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+     https://goheels.com/news/2003/4/17/205473895  (consultée le 2026-12-09)
+[s8] Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+     https://www.biography.com/athletes/michael-jordan  (consultée le 2026-12-09)
+
+FAITS ET SOURCES
+------------------------------------------------------------------------------
+01. FAIT : Naissance le 17 février 1963 à Brooklyn (État de New York)
+    Source [s1] : Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+    URL : https://www.hoophall.com/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Date of Birth February 17, 1963 Birthplace Brooklyn, NY »
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Feb. 17, 1963 - Born in Brooklyn, N.Y. »
+
+02. FAIT : Il grandit principalement à Wilmington, en Caroline du Nord ; Laney High School
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He attended Laney High School in Wilmington, North Carolina »
+    Source [s4] : USA Basketball — fiche Michael Jordan
+    URL : https://www.usab.com/players/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Hometown Wilmington, NC »
+    Remarque : « principalement » : la source indique Wilmington comme ville de jeunesse et d'origine sportive ; elle ne détaille pas les premières années à Brooklyn.
+
+03. FAIT : Son père lui fait aimer le baseball ; terrain de basketball dans le jardin familial ; frère aîné Larry, parties de un contre un
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « It was James who introduced his son Michael to baseball and built a basketball court in their backyard. Michael idolized his brother Larry, and the two would often play one-on-one into the night. »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « following his older brother, Larry, whom he idolized »
+
+04. FAIT : Deuxième année de lycée : n'intègre pas l'équipe principale (varsity)
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « as a 5-foot-11 skinny sophomore, he was cut from the varsity basketball team »
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He was notably assigned to the school’s junior varsity basketball team as a sophomore »
+    Remarque : Nuance : Biography.com précise qu'il a été affecté à l'équipe junior (JV) ; la narration dit seulement qu'il « n'est pas retenu » dans l'équipe principale, ce que les deux sources confirment. Aucun dialogue ni confrontation n'est représenté.
+
+05. FAIT : Été précédant la troisième année : il grandit d'une dizaine de centimètres et intègre l'équipe
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « The summer before his junior year, he grew to 6-foot-3 »
+    Remarque : 5 pieds 11 pouces → 6 pieds 3 pouces = 4 pouces ≈ 10 cm (calcul simple ; la narration dit « une dizaine de centimètres »).
+
+06. FAIT : Il devient l'un des meilleurs lycéens du pays
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « before developing into one of the country’s top recruits »
+
+07. FAIT : 1981 : arrive à l'université de Caroline du Nord ; joue dans l'ombre de James Worthy et Sam Perkins
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Jordan enrolled at North Carolina in 1981 »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « As a freshman, he played somewhat in the shadows of upperclassmen James Worthy and Sam Perkins »
+
+08. FAIT : 29 mars 1982 : finale NCAA contre Georgetown, victoire 63–62 de North Carolina
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « March 29, 1982 - As a freshman at North Carolina, hits game-winning basket for Tar Heels 63-62 win in the NCAA championship game against Georgetown. »
+
+09. FAIT : Face à un autre grand joueur de première année, Patrick Ewing
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « another great freshman, Patrick Ewing »
+
+10. FAIT : 16 points ; panier décisif à moins de vingt secondes de la fin
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Jordan scored 16 points, grabbed nine rebounds and made the winning basket on a 16-foot jumper with 18 seconds in the game for the 63-62 victory. »
+
+11. FAIT : Meilleur joueur universitaire de l'année en 1983 puis 1984
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He was also singled out as the NCAA College Player of the Year in 1983 and in 1984. »
+
+12. FAIT : Il quitte l'université après trois saisons (passage au basketball professionnel en 1984)
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Jordan left college after his junior year to join the NBA in 1984. »
+
+13. FAIT : Draft 1984 : 3e choix des Bulls, derrière Hakeem Olajuwon et Sam Bowie
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Bulls No. 1 draft choice, chosen third overall, behind Hakeem Olajuwon and Sam Bowie. »
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He was the third overall pick, behind Hakeem Olajuwon, who was selected first by the Houston Rockets, and Sam Bowie »
+
+14. FAIT : Première saison : 28,2 points de moyenne, Rookie of the Year
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « 1984-85 - NBA Rookie of the Year after averaging 28.2 points. »
+
+15. FAIT : Fracture d'un os du pied gauche trois matchs après le début de la deuxième saison ; 64 matchs manqués
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Three games into his second season, he broke a bone in his left foot. He was voted to the All-Star team but could not play as he was sidelined for 64 games. »
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Missed 64 games with broken foot. »
+
+16. FAIT : Playoffs 1986 contre Boston : 63 points, record de points en un match de playoffs, défaite après deux prolongations
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « to score a NBA playoff-record 63 points in a first-round game against the Celtics. The Bulls lost that game 132-131 in double-overtime »
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « April 20, 1986 - Scores playoff-record 63 points in a first-round game against Boston. »
+    Remarque : « reste le record » : formulation du récit reprise de la source NBA.com (record de playoffs au moment de la rédaction de la page, relu le 2026-12-09 : la page le présente toujours comme record).
+
+17. FAIT : 1986-87 : 37,1 points de moyenne, premier de ses titres de meilleur marqueur
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Averages 37.1 points to win first of seven straight NBA scoring titles. »
+
+18. FAIT : 1987-88 (« 1988 ») : MVP de la saison régulière et meilleur défenseur de l'année
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « 1987-88 - Slam Dunk Champion. Averages 35 points. Regular-season MVP. Defensive Player of the Year. »
+
+19. FAIT : Les Pistons de Detroit éliminent Chicago en 1988, 1989 et 1990
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « falling to the Pistons in five games in the conference semifinals »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « would defeat Jordan and the Bulls in the Eastern Conference finals in the next two seasons as well »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « That third consecutive playoff defeat to the Pistons »
+
+20. FAIT : 1991 : premier titre contre les Lakers ; défaite au premier match puis quatre victoires d'affilée
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « after losing the first game at home to the Los Angeles Lakers in the NBA Finals, the Bulls stormed back to win four straight »
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « won their first NBA championship the following year by defeating the Los Angeles Lakers »
+
+21. FAIT : Trois titres consécutifs 1991-1993 ; MVP des Finales à chaque fois
+    Source [s1] : Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+    URL : https://www.hoophall.com/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « winning three straight world championships »
+    Source [s5] : FIBA Hall of Fame — Michael Jordan (classe 2015)
+    URL : https://about.fiba.basketball/en/fiba-hall-of-fame/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Six-time NBA Finals MVP (1991–1993, 1996–1998) »
+
+22. FAIT : 1993 : premier joueur élu MVP des Finales trois années de suite
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Becomes first player named Finals MVP three years in a row. »
+
+23. FAIT : Jeux olympiques de Barcelone 1992 : équipe américaine dirigée par Chuck Daly, « Dream Team », première équipe olympique américaine avec des joueurs NBA
+    Source [s6] : Team USA — 1992 U.S. Olympic Men's Basketball Team (Hall of Fame)
+    URL : https://www.teamusa.com/hall-of-fame/hall-of-fame-members/1992-us-olympic-mens-basketball-team
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « It was also the first U.S. Olympic team to include NBA players »
+    Source [s6] : Team USA — 1992 U.S. Olympic Men's Basketball Team (Hall of Fame)
+    URL : https://www.teamusa.com/hall-of-fame/hall-of-fame-members/1992-us-olympic-mens-basketball-team
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Led by coach Chuck Daly »
+
+24. FAIT : Jordan aux côtés de Magic Johnson et Larry Bird
+    Source [s6] : Team USA — 1992 U.S. Olympic Men's Basketball Team (Hall of Fame)
+    URL : https://www.teamusa.com/hall-of-fame/hall-of-fame-members/1992-us-olympic-mens-basketball-team
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « its three all-time Basketball greats: Michael Jordan, Magic Johnson and Larry Bird »
+
+25. FAIT : Médaille d'or, huit victoires en huit matchs, victoires par 44 points de moyenne
+    Source [s6] : Team USA — 1992 U.S. Olympic Men's Basketball Team (Hall of Fame)
+    URL : https://www.teamusa.com/hall-of-fame/hall-of-fame-members/1992-us-olympic-mens-basketball-team
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « logging a perfect 8-0 record at the Olympic Games Barcelona 1992 »
+    Source [s6] : Team USA — 1992 U.S. Olympic Men's Basketball Team (Hall of Fame)
+    URL : https://www.teamusa.com/hall-of-fame/hall-of-fame-members/1992-us-olympic-mens-basketball-team
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « beat their competition at the Games by an average of 44 points »
+
+26. FAIT : Médaille d'or olympique déjà remportée en 1984
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « coming off a gold medal performance at the 1984 Olympics »
+    Source [s5] : FIBA Hall of Fame — Michael Jordan (classe 2015)
+    URL : https://about.fiba.basketball/en/fiba-hall-of-fame/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Olympic medalist (1984 and 1992) »
+
+27. FAIT : Mort de son père James (1993) ; retraite annoncée le 6 octobre 1993 pour se consacrer au baseball
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He first stepped away on October 6, 1993, at age 30 to pursue a career in baseball following the death of his father. »
+    Remarque : La page Biography.com situe le décès de James Jordan en juillet 1993 (« In July of that year, James was murdered… ») : « quelques mois » avant le 6 octobre 1993. La narration ne donne aucun détail sur les circonstances ; la scène le suggère uniquement par une ombre respectueuse.
+
+28. FAIT : 1994 : Birmingham Barons, club de ligues mineures affilié aux Chicago White Sox
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He spent the 1994 baseball season playing for the Birmingham Barons, an affiliate of the Chicago White Sox in the Class AA Southern League. »
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « March 31, 1994 - White Sox assign Jordan to the Class AA Birmingham Barons of the Southern League. »
+
+29. FAIT : « Il y fait honnêtement son travail, sans éclat spectaculaire »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He was a competent if unspectacular performer. »
+
+30. FAIT : Conflit du baseball professionnel ; il tourne son regard vers la NBA
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « with Major League Baseball embroiled in a labor dispute as the 1995 season neared, he focused his competitive fire back on the NBA »
+
+31. FAIT : Mars 1995 : retour, « I'm back »
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « he returned to the NBA in March 1995 with a two-word press release: “I’m back.” »
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « March 18, 1995 - Jordan and the Bulls announce he will rejoin the team »
+
+32. FAIT : 1996 : titre contre Seattle avec 72 victoires en saison régulière (record à l'époque)
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « to lead the Bulls to a then-record 72 regular-season wins before they defeated the Seattle SuperSonics for the NBA championship »
+
+33. FAIT : Titres 1997 et 1998 ; MVP des Finales à chaque fois
+    Source [s1] : Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+    URL : https://www.hoophall.com/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « the Bulls promptly won three consecutive titles, with Jordan being named Finals MVP each time »
+    Source [s5] : FIBA Hall of Fame — Michael Jordan (classe 2015)
+    URL : https://about.fiba.basketball/en/fiba-hall-of-fame/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Six-time NBA Finals MVP (1991–1993, 1996–1998) »
+
+34. FAIT : Six championnats NBA et six trophées de MVP des Finales
+    Source [s1] : Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+    URL : https://www.hoophall.com/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « 6x NBA Champion 6x NBA Finals MVP 5x NBA MVP »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Six-time NBA champion; Six-time NBA Finals MVP »
+    Remarque : Distinction respectée : 6 trophées de MVP des Finales ≠ 5 trophées de MVP de la saison régulière (5x NBA MVP).
+
+35. FAIT : Finale 1998, match n°6 : Utah mène 86–85 à moins de vingt secondes (18,9 s)
+    Source [s3] : NBA.com — Top NBA Finals moments: Michael Jordan's jumper seals 1998 title
+    URL : https://www.nba.com/news/history-finals-moments-michael-jordan-last-shot-1998
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « With the Jazz leading 86-85 with 18.9 seconds to play »
+
+36. FAIT : Jordan intercepte le ballon face à Karl Malone puis inscrit le tir décisif
+    Source [s3] : NBA.com — Top NBA Finals moments: Michael Jordan's jumper seals 1998 title
+    URL : https://www.nba.com/news/history-finals-moments-michael-jordan-last-shot-1998
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Michael Jordan steals the ball from Karl Malone in the post. »
+
+37. FAIT : Tir à vingt pieds (environ six mètres) ; Chicago gagne 87–86
+    Source [s3] : NBA.com — Top NBA Finals moments: Michael Jordan's jumper seals 1998 title
+    URL : https://www.nba.com/news/history-finals-moments-michael-jordan-last-shot-1998
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « to nail a 20-foot jumper for an 87-86 lead with 5.2 seconds to play »
+    Remarque : 20 pieds = 6,10 m (conversion exacte : 20 × 0,3048).
+
+38. FAIT : Sixième titre : trois avant la première retraite, trois après le retour
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Chicago wins its third straight NBA title and sixth in eight years. »
+    Source [s1] : Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+    URL : https://www.hoophall.com/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He returned to the NBA full-time in 1995, and the Bulls promptly won three consecutive titles »
+
+39. FAIT : Janvier 1999 : annonce sa retraite de la NBA
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Jan. 13, 1999 - Officially announces his retirement from the NBA »
+
+40. FAIT : 2000 : rejoint les Wizards comme copropriétaire et président des opérations basket
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Jan. 19, 2000 - Joins the Washington Wizards as part-owner and president of basketball operations. »
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « joined the Washington Wizards in 2000 as a part owner and as president of basketball operations »
+
+41. FAIT : Automne 2001 : abandonne ces rôles et revient jouer ; deux dernières saisons NBA avec les Wizards
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « In the fall of 2001, Jordan relinquished these roles to return to the court once more. He played for the Wizards for his final two NBA seasons. »
+    Source [s7] : University of North Carolina Athletics (goheels.com) — Michael Jordan Chronology (Associated Press, 16/04/2003)
+    URL : https://goheels.com/news/2003/4/17/205473895
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Sept. 25, 2001 - Jordan makes return official, agreeing to a two-year deal to play for the Wizards. »
+
+42. FAIT : Dernier match / fin de carrière le 16 avril 2003
+    Source [s8] : Biography.com — Michael Jordan: Biography, Basketball Player, Businessman
+    URL : https://www.biography.com/athletes/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « He finally hung up his jersey for good at age 40 on April 16, 2003. »
+
+43. FAIT : Palmarès : 6 titres, 6 MVP des Finales, 5 MVP de saison, 10 titres de meilleur marqueur, 30,1 points de moyenne en carrière
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Considered one of the greatest players ever, Michael Jordan made 11 All-NBA teams, won 5 MVPs, 6 Finals MVPs »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Ten scoring titles — an NBA record »
+    Source [s2] : NBA.com — Legends profile: Michael Jordan
+    URL : https://www.nba.com/news/history-nba-legend-michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Retired with the NBA’s highest scoring average of 30.1ppg »
+
+44. FAIT : Intronisé au Hall of Fame (Naismith) en 2009
+    Source [s1] : Naismith Memorial Basketball Hall of Fame — fiche Michael Jordan
+    URL : https://www.hoophall.com/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Enshrined 2009 »
+    Source [s5] : FIBA Hall of Fame — Michael Jordan (classe 2015)
+    URL : https://about.fiba.basketball/en/fiba-hall-of-fame/hall-of-famers/michael-jordan
+    Consultée le : 2026-12-09
+    Information confirmante (extrait exact) : « Naismith Memorial Basketball Hall of Fame Class of (2009) »
+

@@ -31,6 +31,7 @@ import { PLANS as PLANS_BEBESHORLOGE } from "./conte/bebeshorloge/plans";
 import { PLANS as PLANS_FAIMMEMOIRE } from "./conte/faimmemoire/plans";
 import { PLANS as PLANS_BROUILLARD } from "./conte/brouillard/plans";
 import { PLANS as PLANS_LONGUE } from "./conte/longue/plans";
+import { PLANS as PLANS_SPORTIF } from "./conte/sportif/plans";
 import { PLANS as PLANS_HOPITAL } from "./conte/hopital/plans";
 import { PLANS as PLANS_RIVES } from "./conte/rives/plans";
 import { PLANS as PLANS_DOUDOU } from "./conte/doudou/plans";
@@ -57,6 +58,7 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "statue") return PLANS_STATUE;
   if (nom === "village") return PLANS_VILLAGE;
   if (nom === "longue") return PLANS_LONGUE;
+  if (nom === "sportif") return PLANS_SPORTIF;
   if (nom === "reggae") return PLANS_REGGAE;
   if (nom === "bebeshorloge") return PLANS_BEBESHORLOGE;
   if (nom === "faimmemoire") return PLANS_FAIMMEMOIRE;

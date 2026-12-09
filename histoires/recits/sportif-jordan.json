@@ -1,0 +1,131 @@
+{
+  "mise_en_scene": "sportif",
+  "episode": "sportif-jordan",
+  "id": "sportif-jordan",
+  "format": "longue",
+  "titre": "La vie de Michael Jordan racontée façon Roblox",
+  "cloture": "",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 6.0,
+  "decalage_mots": -0.13,
+  "voix": {
+    "vitesse": 0.94,
+    "stabilite": 0.5,
+    "similarite": 0.8,
+    "style": 0.25
+  },
+  "prononciation": {
+    "NBA": "Enne-Bé-A",
+    "NCAA": "Enne-Cé-A-A",
+    "MVP": "Èm-Vé-Pé",
+    "Wizards": "Ouizardz",
+    "Bulls": "Boulz",
+    "Lakers": "Lé-keurz",
+    "Pistons": "Pisteunes",
+    "Georgetown": "Djordj-taoune",
+    "Utah": "Iou-ta",
+    "Jazz": "Djazz",
+    "Barons": "Baronz",
+    "Birmingham": "Beurmingame",
+    "Olajuwon": "Olajouone",
+    "Bowie": "Bo-ï",
+    "Hakeem": "Ha-kîme",
+    "Dream": "Drîme",
+    "Hall": "Hol",
+    "Fame": "Fèm",
+    "Laney": "Lé-ni",
+    "Celtics": "Sèl-tiks",
+    "playoffs": "plé-yoffs",
+    "draft": "drafte",
+    "baseball": "bèze-bol",
+    "basketball": "basquète-bol",
+    "Seattle": "Si-attle",
+    "Rookie of the Year": "Rou-ki ov ze Yir",
+    "I'm back": "Aïme bak",
+    "All-Star": "Ol-Star",
+    "White Sox": "Ouaïte Soks",
+    "Malone": "Ma-loune",
+    "Worthy": "Weurzi",
+    "Perkins": "Peurkinnze",
+    "Ewing": "Iou-inngue",
+    "Magic Johnson": "Madjik Djonnsone",
+    "Larry Bird": "Lari Beurde",
+    "Chuck Daly": "Tchoke Dé-li",
+    "Chicago": "Chi-ca-go",
+    "Team": "Tîme",
+    "Detroit": "Détroït",
+    "North Carolina": "Nord Caro-laïna",
+    "High": "Haï",
+    "School": "Skoul",
+    "Boston": "Bosse-tonne",
+    "Brooklyn": "Brouk-line",
+    "Wilmington": "Ouil-mingue-tonne",
+    "Karl": "Karle",
+    "Larry": "Lari",
+    "Washington": "Ouachingtonne"
+  },
+  "scenes": [
+    {
+      "titre": "Introduction",
+      "texte": "Six titres NBA. Six trophées de MVP des Finales. Une carrière légendaire. Pourtant, avant de devenir l'un des sportifs les plus célèbres du monde, Michael Jordan a connu le refus, les défaites et même une première retraite. Voici l'histoire d'un joueur hors du commun."
+    },
+    {
+      "titre": "Chapitre 1 : Enfance et refus",
+      "texte": "Michael Jordan naît le 17 février 1963 à Brooklyn, dans l'État de New York. Il grandit principalement à Wilmington, en Caroline du Nord. Il fréquente la Laney High School et pratique plusieurs sports.\n\nSon père lui fait aimer le baseball. Mais c'est son frère aîné, Larry, qu'il admire avant tout, et avec lui, il joue de longues parties de un contre un. Dans le jardin de la famille, il y a même un terrain de basketball.\n\nPourtant, son histoire ne commence pas par une domination immédiate. En deuxième année de lycée, il est encore mince, il tente d'intégrer l'équipe principale de basketball et n'est pas retenu. Cet épisode deviendra l'un des premiers obstacles marquants de son parcours.\n\nIl continue à travailler son jeu. L'été précédant sa troisième année de lycée, il grandit d'une dizaine de centimètres, et finit par intégrer l'équipe. Progressivement, ses capacités deviennent de plus en plus visibles, jusqu'à en faire l'un des meilleurs lycéens du pays.\n\nCe jeune joueur n'est pas encore la superstar que le monde connaîtra. Il doit encore progresser et se faire remarquer.\n\nAprès le lycée, une nouvelle étape l'attend : l'université de Caroline du Nord."
+    },
+    {
+      "titre": "Chapitre 2 : Université et tir décisif",
+      "texte": "En 1981, Michael Jordan rejoint l'université de Caroline du Nord. Pour sa première année, il joue un peu dans l'ombre de joueurs plus âgés, comme James Worthy et Sam Perkins. Il poursuit pourtant sa progression et participe au championnat universitaire.\n\nLe 29 mars 1982, lors de la finale NCAA contre Georgetown, et face à un autre grand joueur de première année, Patrick Ewing, North Carolina s'impose finalement 63 à 62. À moins de vingt secondes de la fin, Jordan inscrit le panier décisif de la rencontre. Il marque 16 points pendant cette finale.\n\nCe moment devient l'un des premiers grands exploits de sa carrière. Il ne s'agit plus seulement d'un jeune joueur prometteur : il vient de contribuer directement à un titre universitaire majeur.\n\nIl poursuit ensuite son parcours pendant deux saisons supplémentaires. Il est élu meilleur joueur universitaire de l'année en 1983, puis en 1984. Après sa troisième saison, il décide de rejoindre le basketball professionnel.\n\nEn 1984, la NBA va découvrir un joueur qui ne tardera pas à transformer le visage de la ligue."
+    },
+    {
+      "titre": "Chapitre 3 : Draft et ascension en NBA",
+      "texte": "En 1984, les Chicago Bulls sélectionnent Michael Jordan en troisième position de la draft NBA. Hakeem Olajuwon et Sam Bowie sont choisis avant lui.\n\nDès sa première saison, Jordan impressionne : il affiche 28,2 points de moyenne et remporte le trophée de Rookie of the Year. Sa vitesse, ses qualités offensives et ses performances attirent rapidement l'attention.\n\nMais trois matchs après le début de sa deuxième saison, il se fracture un os du pied gauche, et manque soixante-quatre rencontres.\n\nIl revient en fin de saison, et en 1986, contre les Boston Celtics, il inscrit 63 points dans un match de playoffs. Chicago s'incline après deux prolongations, mais cette performance reste le record de points marqués dans une rencontre de playoffs NBA.\n\nLa saison suivante, il tourne à 37,1 points de moyenne et remporte le premier de ses titres de meilleur marqueur. En 1988, il est élu meilleur joueur de la saison régulière et meilleur défenseur de la ligue.\n\nMais les performances individuelles ne suffisent pas à gagner un championnat. Les Bulls doivent progresser collectivement. Les Detroit Pistons représentent un obstacle important : ils éliminent Chicago en playoffs en 1988, en 1989, puis en 1990.\n\nPour atteindre le sommet, il faut maintenant transformer Chicago en une équipe championne. Et ce moment arrive finalement en 1991."
+    },
+    {
+      "titre": "Chapitre 4 : Premiers titres et Dream Team",
+      "texte": "En 1991, Michael Jordan et les Chicago Bulls remportent leur premier championnat NBA contre les Los Angeles Lakers. Après une défaite au premier match, Chicago gagne quatre rencontres d'affilée.\n\nC'est le début d'une période exceptionnelle. Chicago gagne trois titres consécutifs, en 1991, 1992 et 1993. Jordan est élu MVP des Finales à chacune de ces occasions. En 1993, il devient le premier joueur élu MVP des Finales trois années de suite.\n\nSon influence dépasse désormais le championnat américain.\n\nEn 1992, il rejoint la sélection américaine pour les Jeux olympiques de Barcelone. Cette équipe, dirigée par l'entraîneur Chuck Daly, entre dans l'histoire sous le nom de Dream Team. Pour la première fois, l'équipe olympique américaine de basketball intègre des joueurs NBA.\n\nJordan joue aux côtés de Magic Johnson et de Larry Bird. La sélection remporte la médaille d'or avec huit victoires en huit matchs, et bat ses adversaires de quarante-quatre points en moyenne. Jordan possède également une médaille d'or olympique remportée en 1984.\n\nMais en 1993, alors que beaucoup attendent la suite de sa domination, sa carrière prend une direction inattendue. Quelques mois après la mort de son père, James, et après son troisième titre consécutif, il annonce sa retraite du basketball, le 6 octobre 1993, et décide de se consacrer au baseball."
+    },
+    {
+      "titre": "Chapitre 5 : Baseball, retour et sixième titre",
+      "texte": "Après son départ du basketball en 1993, Michael Jordan rejoint le baseball professionnel. Il évolue en 1994 avec les Birmingham Barons, un club des ligues mineures affilié aux Chicago White Sox. Il y fait honnêtement son travail, sans éclat spectaculaire.\n\nAvec le conflit qui secoue le baseball professionnel, il tourne de nouveau son regard vers la NBA. En mars 1995, il annonce son retour, avec une phrase très simple : « I'm back ». Il retrouve les Chicago Bulls.\n\nCette nouvelle période devient historique. En 1996, Chicago bat Seattle et remporte le championnat avec soixante-douze victoires en saison régulière, un record à l'époque. Puis les Bulls gagnent encore en 1997 et en 1998. Jordan est à chaque fois élu MVP des Finales.\n\nIl possède désormais six championnats NBA et six trophées de MVP des Finales.\n\nLe dernier titre arrive en 1998 contre les Utah Jazz. Lors du sixième match, Utah mène 86 à 85 à moins de vingt secondes de la fin. Jordan intercepte le ballon face à Karl Malone, puis inscrit le panier décisif, un tir à vingt pieds, soit environ six mètres. Chicago gagne 87 à 86.\n\nC'est le sixième championnat de Jordan avec les Bulls : trois titres avant sa première retraite, puis trois autres après son retour.\n\nUn accomplissement exceptionnel dans l'histoire du basketball."
+    },
+    {
+      "titre": "Chapitre 6 : Wizards et héritage",
+      "texte": "En janvier 1999, Michael Jordan annonce une deuxième retraite. Mais son histoire avec la NBA n'est pas terminée.\n\nIl rejoint l'organisation des Washington Wizards en 2000, comme copropriétaire et responsable des opérations basketball, avant de renoncer à ces fonctions pour revenir sur les terrains comme joueur en septembre 2001. Il dispute deux saisons avec Washington.\n\nLe 16 avril 2003, il joue son dernier match NBA. Sa carrière de joueur prend définitivement fin.\n\nSon palmarès est exceptionnel : six championnats NBA, six trophées de MVP des Finales, cinq trophées de MVP de saison régulière et dix titres de meilleur marqueur, un record de la ligue. Il compte aussi quatorze sélections au All-Star Game et un titre de meilleur défenseur de l'année.\n\nSa moyenne de 30,1 points par match en saison régulière reste la plus élevée de l'histoire de la NBA.\n\nEn 2009, il entre au Basketball Hall of Fame.\n\nSon héritage dépasse les statistiques. Il a marqué plusieurs générations de joueurs et contribué à populariser le basketball dans le monde entier. Pour le Hall of Fame, il est devenu la personne la plus reconnaissable de la planète.\n\nSon parcours est celui d'un joueur qui a connu les obstacles, les défaites, les départs et les retours avant d'atteindre les sommets.\n\nSelon vous, quel est le moment le plus impressionnant de sa carrière : son panier universitaire de 1982, son retour en 1995 ou son dernier titre de 1998 ? Dites-le en commentaire."
+    }
+  ],
+  "ralentir": 0.95,
+  "mots_jaunes": [
+    "titres",
+    "titre",
+    "MVP",
+    "Finales",
+    "record",
+    "trophées",
+    "trophée",
+    "championnat",
+    "championnats",
+    "champion",
+    "Hall",
+    "Fame",
+    "décisif",
+    "dernier",
+    "sixième",
+    "premier",
+    "refus",
+    "retraite",
+    "retour",
+    "Dream",
+    "médaille",
+    "63",
+    "30,1",
+    "1982",
+    "1995",
+    "1998",
+    "2009",
+    "Michael",
+    "Jordan"
+  ]
+}

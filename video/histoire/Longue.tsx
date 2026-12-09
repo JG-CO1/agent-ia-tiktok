@@ -6,9 +6,12 @@ import * as THREE from "three";
 import { ensureFonts } from "../fonts";
 import type { Cam } from "./blocs/maths";
 import { decouper, planCourant, tempsMot, type Minutage, type RecitBlocs } from "./blocs/decoupage";
-import { PLANS } from "./blocs/conte/longue/plans";
-import { lieuDe } from "./blocs/conte/longue/lieux";
-import { preparer } from "./blocs/conte/longue/mise";
+import { PLANS as PLANS_LONGUE } from "./blocs/conte/longue/plans";
+import { lieuDe as lieuDeLongue } from "./blocs/conte/longue/lieux";
+import { preparer as preparerLongue } from "./blocs/conte/longue/mise";
+import { PLANS as PLANS_SPORTIF } from "./blocs/conte/sportif/plans";
+import { lieuDe as lieuDeSportif } from "./blocs/conte/sportif/lieux";
+import { preparer as preparerSportif } from "./blocs/conte/sportif/mise";
 import { construirePhrases, joindre, type Phrase } from "./soustitres-longue";
 
 ensureFonts();
@@ -20,6 +23,12 @@ ensureFonts();
 export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string> };
 export type MiniatureLongue = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue };
+
+/** Ensembles de mises en scène 16:9 : « longue » (10 règles…) et « sportif » (La vie de… racontée façon blocs). Choisi par `spec.mise_en_scene`. */
+const ENSEMBLES = {
+  longue: { PLANS: PLANS_LONGUE, lieuDe: lieuDeLongue, preparer: preparerLongue },
+  sportif: { PLANS: PLANS_SPORTIF, lieuDe: lieuDeSportif, preparer: preparerSportif },
+};
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
 const JAUNE = "#FFD83A";
@@ -71,13 +80,14 @@ const SousTitre: React.FC<{ p: Phrase; t: number; frame: number; fps: number }> 
 /** Plaque de chapitre « RÈGLE N° X » (en haut à gauche, quelques secondes au début de chaque règle). */
 const Plaque: React.FC<{ titre: string; age: number }> = ({ titre, age }) => {
   const m = /^Règle n°(\d+)\s*:\s*(.+)$/i.exec(titre);
-  if (!m) return null;
+  const c = /^Chapitre (\d+)\s*:\s*(.+)$/i.exec(titre);
+  if (!m && !c) return null;
   const o = interpolate(age, [0, 8, 100, 118], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (o <= 0) return null;
   return (
     <div style={{ position: "absolute", left: 96, top: 72, maxWidth: 980, padding: "14px 26px 16px", background: "rgba(8,10,22,0.62)", borderLeft: `8px solid ${JAUNE}`, opacity: o, transform: `translateX(${(1 - o) * -24}px)`, fontFamily: DISPLAY }}>
-      <div style={{ fontWeight: 900, fontSize: 34, color: JAUNE, letterSpacing: 3 }}>RÈGLE N° {m[1]}</div>
-      <div style={{ fontWeight: 800, fontSize: 30, color: "#fff", lineHeight: 1.2, textTransform: "uppercase" }}>{m[2]}</div>
+      <div style={{ fontWeight: 900, fontSize: 34, color: JAUNE, letterSpacing: 3 }}>{m ? `RÈGLE N° ${m[1]}` : `CHAPITRE ${c![1]}`}</div>
+      <div style={{ fontWeight: 800, fontSize: 30, color: "#fff", lineHeight: 1.2, textTransform: "uppercase" }}>{(m ?? c)![2]}</div>
     </div>
   );
 };
@@ -87,9 +97,10 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
   const { fps, width, height } = useVideoConfig();
   const t = miniature ? miniature.t : frame / fps;
 
-  const plans = useMemo(() => decouper(spec, minutage, PLANS), [spec, minutage]);
-  const data = useMemo(() => preparer(spec, minutage), [spec, minutage]);
-  const phrases = useMemo(() => construirePhrases(minutage.mots), [minutage]);
+  const ens = (spec as { mise_en_scene?: string }).mise_en_scene === "sportif" ? ENSEMBLES.sportif : ENSEMBLES.longue;
+  const plans = useMemo(() => decouper(spec, minutage, ens.PLANS), [spec, minutage, ens]);
+  const data = useMemo(() => ens.preparer(spec, minutage), [spec, minutage, ens]);
+  const phrases = useMemo(() => construirePhrases(minutage.mots, spec.mots_jaunes), [minutage, spec.mots_jaunes]);
 
   const plan = planCourant(plans, t);
   const d = Math.max(0.2, plan.fin - plan.debut);
@@ -108,7 +119,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
     if (miniature.brouillard) etat.brouillard = miniature.brouillard;
     etat.fx = { vignette: miniature.vignette ?? 0 };
   }
-  const lieu = lieuDe(plan.def.lieu);
+  const lieu = ens.lieuDe(plan.def.lieu);
   const ciel = miniature?.ciel ?? lieu.ciel(etat);
   const phrase = phrases.find((p) => t >= p.debut && t < p.fin);
   const sc = minutage.scenes[plan.def.scene];

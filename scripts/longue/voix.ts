@@ -18,6 +18,7 @@ const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.
   voix?: Record<string, number>;
   queue?: number;
   decalage_mots?: number;
+  ralentir?: number;
   prononciation?: Record<string, string>;
 };
 const outDir = path.resolve("histoires/sorties", id);
@@ -82,6 +83,15 @@ async function main() {
   ff(["-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", brut]);
   const traite = path.join(outDir, "voix.mp3");
   await processVoice(brut, traite);
+  // ralentissement uniforme (documentaire posé) : hauteur conservée, tous les instants étirés d'autant
+  const rl = spec.ralentir && spec.ralentir > 0 && spec.ralentir < 1 ? spec.ralentir : 1;
+  if (rl !== 1) {
+    const lent = path.join(outDir, "voix-lente.mp3");
+    ff(["-i", traite, "-filter:a", `atempo=${rl}`, "-b:a", "128k", lent]);
+    fs.renameSync(lent, traite);
+    for (const w of mots) { w.debut /= rl; w.fin /= rl; }
+    t /= rl;
+  }
 
   const dec = spec.decalage_mots ?? -0.13;
   for (const w of mots) { w.debut = Math.max(0.02, w.debut + dec); w.fin = Math.max(w.debut + 0.05, w.fin + dec); }

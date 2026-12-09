@@ -5,18 +5,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { decouper, tempsMot } from "../../video/histoire/blocs/decoupage";
-import { PLANS } from "../../video/histoire/blocs/conte/longue/plans";
+import { PLANS as PLANS_LONGUE } from "../../video/histoire/blocs/conte/longue/plans";
+import { PLANS as PLANS_SPORTIF } from "../../video/histoire/blocs/conte/sportif/plans";
 
 const id = process.argv[2] ?? "longue-dimanche";
 const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
+const sportif = spec.mise_en_scene === "sportif";
+const PLANS = sportif ? PLANS_SPORTIF : PLANS_LONGUE;
+const BASE = sportif ? "sportif" : "longue";
 const m = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8"));
 const minutage = { ...m, voix: null };
 const plans = decouper(spec, minutage, PLANS);
 // on importe uniquement les sons.ts de chaque lieu (les Decor.tsx créent des textures canvas : impossible hors navigateur)
-const LIEUX_IDS = ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
+const LIEUX_IDS = sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
 const fns: Record<string, (r: any, m: any, p: any, d: any) => any[]> = {};
 for (const l of LIEUX_IDS) {
-  const mod = await import(`../../video/histoire/blocs/conte/longue/lieux/${l}/sons.ts`);
+  const mod = await import(`../../video/histoire/blocs/conte/${BASE}/lieux/${l}/sons.ts`);
   const f = Object.values(mod).find((v) => typeof v === "function") as any;
   if (!f) throw new Error(`sons.ts de ${l} : aucune fonction exportée`);
   fns[l] = f;
@@ -25,7 +29,7 @@ const mot = (sc: number, k: number) => tempsMot(spec, minutage, sc, k);
 const ev: Record<string, number> = {};
 for (const l of LIEUX_IDS) {
   try {
-    const h = await import(`../../video/histoire/blocs/conte/longue/lieux/${l}/histoire.ts`);
+    const h = await import(`../../video/histoire/blocs/conte/${BASE}/lieux/${l}/histoire.ts`);
     if (typeof h.evenements === "function") Object.assign(ev, h.evenements(mot));
   } catch (e: any) { if (!String(e.message).includes("Cannot find")) console.warn(`histoire.ts de ${l} :`, e.message); }
 }
