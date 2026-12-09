@@ -195,7 +195,7 @@
     ],
     "commentaire_epingle": "Quel bug tu montrerais en premier à ton agent ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 80,
@@ -205,15 +205,15 @@
     "youtube": {
       "id": "pRpbUWg_zOk",
       "url": "https://youtube.com/shorts/pRpbUWg_zOk",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-09T07:15:00Z",
-      "verifie_le": "2026-12-06T13:55:22.665Z"
+      "verifie_le": "2026-12-09T08:01:32.876Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7717199109450631190",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-09T07:17:52.681Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-09T08:01:39.649Z"
     },
     "instagram": {
       "conteneur": "18179244544415126",
@@ -293,6 +293,11 @@
       "date": "2026-12-09T07:18:38.613Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-09T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DguBj-_OUPY/"
+    },
+    {
+      "date": "2026-12-09T08:01:32.876Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
