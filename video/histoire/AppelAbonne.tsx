@@ -28,8 +28,11 @@ export function fenetreAppel(mots: MotTemps[], duree: number): FenetreAppel | nu
   if (i < 0) return null;
   let fin = mots[i].fin;
   for (let j = i; j < Math.min(mots.length, i + 14); j++) if (norm(mots[j].texte) === "demain") { fin = mots[j].fin; break; }
-  const debut = Math.max(0, mots[i].debut - 0.05);
-  const d = Math.min(4, Math.max(3, fin - debut + 0.25));
+  // « Deviens habitant de la ville : abonne-toi » : la fenêtre démarre au premier mot de l'appel (au plus 6 mots avant).
+  let i0 = i;
+  for (let j = Math.max(0, i - 6); j < i; j++) if (norm(mots[j].texte) === "deviens") { i0 = j; break; }
+  const debut = Math.max(0, mots[i0].debut - 0.05);
+  const d = Math.min(i0 < i ? 4.2 : 4, Math.max(3, fin - debut + 0.25));
   return { debut, duree: Math.min(d, Math.max(3, duree - debut)) };
 }
 

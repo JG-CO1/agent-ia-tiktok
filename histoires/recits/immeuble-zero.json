@@ -23,7 +23,7 @@
   "scenes": [
     {
       "titre": "La règle",
-      "texte": "Dans cet immeuble, chaque enfant reçoit un étage à sa naissance, selon son pouvoir. Plus il est fort, plus on monte haut. Et on y vit pour toujours."
+      "texte": "Dans cet immeuble, chaque enfant reçoit un étage à sa naissance, selon son pouvoir. Plus il est fort, plus on monte haut. Interdit d'en changer."
     },
     {
       "titre": "Les étages",
@@ -31,11 +31,11 @@
     },
     {
       "titre": "Zéro",
-      "texte": "Je vis au rez-de-chaussée, avec maman. Les ascenseurs refusent de me monter. Tout l'immeuble rit : « Zéro ! » Papa, étage quatre-vingts : « Cet enfant ? Je ne le connais pas. » Seule maman répète : « Tu es spécial. »"
+      "texte": "Je vis au rez-de-chaussée, avec maman. Les ascenseurs refusent de me monter. Tout l'immeuble rit : « Zéro ! » Papa : « Cet enfant ? Je ne le connais pas. » Seule maman répète : « Tu es spécial. »"
     },
     {
       "titre": "La chute",
-      "texte": "Un soir, tout tremble. Les murs se fissurent. Les pouvoirs s'éteignent : la voisine lâche sa voiture, mon cousin tombe du ciel. Les ascenseurs s'arrêtent. Tous. Sauf le mien."
+      "texte": "Un soir, tout tremble. Les murs se fissurent. Les pouvoirs s'éteignent : la voisine lâche sa voiture, mon cousin tombe du ciel. Les ascenseurs s'arrêtent. Sauf le mien."
     },
     {
       "titre": "Le sous-sol",
@@ -51,7 +51,7 @@
     },
     {
       "titre": "Le retour",
-      "texte": "Les pouvoirs reviennent, étage après étage. L'immeuble se redresse. Papa, tout en haut, me cherche des yeux."
+      "texte": "Les pouvoirs reviennent, étage après étage. L'immeuble se redresse."
     },
     {
       "titre": "Maman",
