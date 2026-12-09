@@ -41,9 +41,11 @@ Les bilans du 23/11 et du 08/12 (matin) étaient sans chiffres (relevé effacé,
 - Cas isolé « animated-shorts » (TikTok 12 168 vues le 25/11, 0,2 % de likes) : sujet service commerces, cause inconnue (n = 1).
 
 ## Expériences en cours
-- **Ouverture « Arrête de scroller » (depuis le 22/11)** contre les 12 vidéos d'avant : pas de gain mesurable sur la rétention
-  à 3 s (médiane 108 %, n = 21, contre 114 %, n = 12). L'ouverture reste le choix du propriétaire : essayer une autre
-  ouverture sur 6 vidéos est une proposition à lui faire, pas une décision de l'agent.
+- **Ouverture « Arrête de scroller » (vidéos du 22/11 au 11/12) : terminée.** Contre les 12 vidéos d'avant, pas de gain
+  mesurable sur la rétention à 3 s (médiane 108 %, n = 21, contre 114 %, n = 12 ; 08/12). Le propriétaire y a mis fin le
+  08/12 (voir « À appliquer » n° 2).
+- **Le résultat d'abord, 25–30 s (vidéos publiées à partir du 12/12)** : aucune donnée avant le 12/12. À comparer aux vidéos
+  « Arrête de scroller » à ancienneté égale (% vu et rétention à 3 s sur YouTube, vues TikTok), au moins 3 vidéos par groupe.
 - **Question orale en fin de vidéo (depuis le 23/11)** : 7 commentaires au total sur 48 vidéos et 3 réseaux ; non concluant.
 
 ## Données manquantes

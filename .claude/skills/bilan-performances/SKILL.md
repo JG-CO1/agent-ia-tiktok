@@ -25,6 +25,8 @@ description: Analyse les statistiques réelles des vidéos publiées (vues, rét
    Ne pas modifier ce qui suit le séparateur : ce sont les notes d'autres projets (par exemple « Studio Histoires »).
 4. Règle solide (au moins 8 vidéos, écart net) : proposer l'ajustement de `config/chaine.json`
    (créneaux, durée cible) dans le bilan, sans le modifier sans validation humaine. De même pour ce que le
-   propriétaire a choisi lui-même (l'ouverture « ARRÊTE DE SCROLLER !!! », la personnalité d'Ecto) : le bilan peut
-   proposer un essai, jamais l'inscrire dans « À appliquer ».
+   propriétaire a décidé lui-même (la ligne éditoriale de `docs/LIGNE-EDITORIALE.md`, dont celle du 2026-12-08 : le
+   résultat d'abord, plus de « Arrête de scroller », 25–30 s, sujets grand public ; la personnalité d'Ecto) : ses
+   décisions restent telles quelles dans « À appliquer » ; le bilan peut proposer un essai contraire, jamais les
+   retirer ni les remplacer.
 5. Résumé de 10 lignes maximum dans `data/rapports/<date>-bilan.md`.
