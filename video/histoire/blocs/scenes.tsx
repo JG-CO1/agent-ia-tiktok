@@ -121,6 +121,9 @@ import { preparer as preparerImmeuble } from "./conte/immeuble/mise";
 import { MondeJereviens, cielJereviens } from "./conte/jereviens/Decor";
 import { sonsJereviens } from "./conte/jereviens/sons";
 import { preparer as preparerJereviens } from "./conte/jereviens/mise";
+import { MondeInventeur, cielInventeur } from "./conte/inventeur/Decor";
+import { sonsInventeur } from "./conte/inventeur/sons";
+import { preparer as preparerInventeur } from "./conte/inventeur/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -168,6 +171,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   frontiere: { Monde: MondeFrontiere, ciel: cielFrontiere, sons: sonsFrontiere, preparer: preparerFrontiere },
   immeuble: { Monde: MondeImmeuble, ciel: cielImmeuble, sons: sonsImmeuble, preparer: preparerImmeuble },
   jereviens: { Monde: MondeJereviens, ciel: cielJereviens, sons: sonsJereviens, preparer: preparerJereviens },
+  inventeur: { Monde: MondeInventeur, ciel: cielInventeur, sons: sonsInventeur, preparer: preparerInventeur },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

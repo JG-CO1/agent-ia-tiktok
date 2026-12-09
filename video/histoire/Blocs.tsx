@@ -50,8 +50,17 @@ function largeurEm(texte: string) {
   return w;
 }
 
+const nrmMot = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+/** Couleur d'un mot de sous-titre : jaune / rouge si le récit le demande (mots_jaunes / mots_rouges), sinon blanc. */
+function couleurMot(spec: { mots_jaunes?: string[]; mots_rouges?: string[] }, texte: string) {
+  const n = nrmMot(texte);
+  if (spec.mots_rouges?.some((m) => nrmMot(m) === n)) return "#FF3B30";
+  if (spec.mots_jaunes?.some((m) => nrmMot(m) === n)) return "#FFD400";
+  return "#FFFFFF";
+}
+
 /** Un seul mot à l'écran : très gros, blanc, contour noir épais, centré à ~53 % de la hauteur, sans bandeau. */
-const Mot: React.FC<{ texte: string; age: number; y?: number }> = ({ texte, age, y = 1018 }) => {
+const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string }> = ({ texte, age, y = 1018, couleur = "#FFFFFF" }) => {
   const taille = Math.min(150, Math.floor(930 / Math.max(1, largeurEm(texte))));
   const pop = age < 3 ? 0.86 + 0.14 * Math.min(1, (age + 1) / 3) + (age === 2 ? 0.03 : 0) : 1;
   return (
@@ -74,7 +83,7 @@ const Mot: React.FC<{ texte: string; age: number; y?: number }> = ({ texte, age,
           fontSize: taille,
           lineHeight: 1,
           letterSpacing: -1,
-          color: "#FFFFFF",
+          color: couleur,
           WebkitTextStroke: `${Math.round(taille * 0.15)}px #000000`,
           paintOrder: "stroke fill",
           transform: `scale(${pop})`,
@@ -149,7 +158,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
-      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} />}
+      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} />}
 
       {/* Question finale : reste à l'écran après le dernier mot (même style que les sous-titres, sans bandeau) */}
       {!miniature && cloture > 0 && (

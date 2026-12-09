@@ -11,7 +11,8 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { synthesize } from "../src/voice/voice";
 import { chaine } from "../src/lib/config";
 
-export type Replique = { qui: string; texte: string; pause_avant?: number };
+/** `dit` : ce que la voix prononce (mêmes jetons que `texte`, ex. « Faïve-Èm » pour « FiveM ») ; `fond` : voix superposée à la réplique précédente (chœur), sans sous-titre ni mot minuté. */
+export type Replique = { qui: string; texte: string; dit?: string; pause_avant?: number; fond?: boolean };
 export type PersoVoix = { voice_id: string; hauteur?: number; vitesse?: number; stabilite?: number; style?: number; similarite?: number };
 type SceneM = { texte: string; repliques?: Replique[] };
 export type SortieMulti = {
@@ -29,10 +30,11 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
   const dossier = path.join(outDir, "repliques");
   fs.mkdirSync(dossier, { recursive: true });
   const modele = chaine().voix.modele;
-  type Clip = { fichier: string; debut: number; scene: number; qui: string; mots: Array<{ texte: string; debut: number; fin: number }>; fin: number };
+  type Clip = { fond: boolean; fichier: string; debut: number; scene: number; qui: string; mots: Array<{ texte: string; debut: number; fin: number }>; fin: number };
   const clips: Clip[] = [];
   let t = 0.15;
   let n = 0;
+  let dernierDebut = 0;
   for (let s = 0; s < spec.scenes.length; s++) {
     for (const [r, rep] of (spec.scenes[s].repliques ?? []).entries()) {
       const p = spec.voix_persos[rep.qui];
@@ -40,14 +42,15 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
       const nom = `${String(++n).padStart(2, "0")}-${rep.qui}`;
       const brut = path.join(dossier, `${nom}.mp3`);
       const cache = path.join(dossier, `${nom}.json`);
-      const cle = JSON.stringify([rep.texte, p, modele]);
+      const parle = rep.dit ?? rep.texte;
+      const cle = JSON.stringify([parle, p, modele]);
       let al: { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] } | null = null;
       if (fs.existsSync(cache) && fs.existsSync(brut)) {
         const c = JSON.parse(fs.readFileSync(cache, "utf8"));
         if (c.cle === cle) al = c.al;
       }
       if (!al) {
-        al = (await synthesize(rep.texte, brut, { voiceId: p.voice_id, model: modele, timestamps: true, reglages: { stabilite: p.stabilite, similarite: p.similarite, style: p.style, vitesse: p.vitesse } })) as typeof al;
+        al = (await synthesize(parle, brut, { voiceId: p.voice_id, model: modele, timestamps: true, reglages: { stabilite: p.stabilite, similarite: p.similarite, style: p.style, vitesse: p.vitesse } })) as typeof al;
         if (!al) throw new Error(`Pas de minutage pour la réplique ${nom}`);
         fs.writeFileSync(cache, JSON.stringify({ cle, al }));
       }
@@ -68,9 +71,15 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
       const h = p.hauteur ?? 1;
       const filtre = [`atrim=0:${fin.toFixed(3)}`, "asetpts=PTS-STARTPTS", ...(h !== 1 ? [`asetrate=${Math.round(48000 * h)}`, "aresample=48000", `atempo=${(1 / h).toFixed(4)}`] : [])].join(",");
       ff(["-i", brut, "-af", filtre, "-ar", "48000", "-ac", "1", traite]);
-      if (!(rep.pause_avant === undefined && clips.length === 0)) t += rep.pause_avant ?? (r === 0 ? 0.5 : 0.25);
-      clips.push({ fichier: traite, debut: t, scene: s, qui: rep.qui, mots, fin });
-      t += duree(traite);
+      let debut: number;
+      if (rep.fond) debut = dernierDebut + (rep.pause_avant ?? 0.04);
+      else {
+        if (!(rep.pause_avant === undefined && clips.length === 0)) t += rep.pause_avant ?? (r === 0 ? 0.5 : 0.25);
+        debut = t;
+        dernierDebut = t;
+        t += duree(traite);
+      }
+      clips.push({ fond: !!rep.fond, fichier: traite, debut, scene: s, qui: rep.qui, mots, fin });
     }
   }
   // assemblage : chaque réplique décalée de son instant, sans normalisation du mélange
@@ -91,6 +100,7 @@ export async function voixMulti(spec: { scenes: SceneM[]; voix_persos: Record<st
   const mots: SortieMulti["mots"] = [];
   const reps: SortieMulti["repliques"] = [];
   for (const c of clips) {
+    if (c.fond) continue;
     const mot0 = mots.length;
     for (const w of c.mots) {
       const d = Math.max(0.02, (c.debut + w.debut) / acc + dec);
