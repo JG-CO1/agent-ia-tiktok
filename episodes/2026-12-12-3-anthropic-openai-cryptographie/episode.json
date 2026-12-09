@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "id": "2026-12-12-3-anthropic-openai-cryptographie",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-12T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Anthropic et OpenAI : des faiblesses trouvées dans certaines cryptographies d'Internet",
+  "angle": "Déclaration commune du 5 décembre : des chercheurs d'Anthropic et d'OpenAI ont trouvé, séparément, des faiblesses dans certaines cryptographies ; pas de menace immédiate pour le public selon les deux entreprises.",
+  "accroche": "Anthropic et OpenAI ont trouvé des faiblesses dans certaines cryptographies d'Internet.",
+  "humeur_musicale": "mysterieuse",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "titre": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "type": "officielle",
+      "date_publication": "2026-12-05",
+      "consultee_le": "2026-12-09T13:00:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Des chercheurs d'Anthropic et d'OpenAI ont trouvé séparément des faiblesses dans certaines cryptographies qui protègent Internet",
+      "source": "s1",
+      "citation": "researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet",
+      "statut": "verifiee",
+      "note": "separately = séparément ; formulation fidèle"
+    },
+    {
+      "id": "a2",
+      "texte": "Selon les deux entreprises, ce n'est pas une menace immédiate pour le public",
+      "source": "s1",
+      "citation": "they aren’t an immediate threat to the public",
+      "statut": "verifiee",
+      "note": "Déclaration commune : selon les deux entreprises"
+    },
+    {
+      "id": "a3",
+      "texte": "Les standards post-quantiques du NIST ne sont pas touchés",
+      "source": "s1",
+      "citation": "These findings do not affect NIST’s post-quantum standards",
+      "statut": "verifiee",
+      "note": "NIST post-quantum standards non affectés"
+    },
+    {
+      "id": "a4",
+      "texte": "Les faiblesses ont été signalées rapidement au gouvernement américain",
+      "source": "s1",
+      "citation": "We promptly reported these weaknesses to the US government",
+      "statut": "verifiee",
+      "note": "promptly reported = signalées rapidement"
+    },
+    {
+      "id": "a5",
+      "texte": "Anthropic et OpenAI avancent la migration de leurs propres systèmes à la première moitié de 2027",
+      "source": "s1",
+      "citation": "Anthropic and OpenAI are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027",
+      "statut": "verifiee",
+      "note": "migration de leurs propres systèmes, 1re moitié de 2027"
+    },
+    {
+      "id": "a7",
+      "texte": "Les chercheurs ont fait cette découverte en testant des modèles non publiés",
+      "source": "s1",
+      "citation": "while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses",
+      "statut": "verifiee",
+      "note": "while testing unreleased models : fidèle"
+    },
+    {
+      "id": "a8",
+      "texte": "Les systèmes critiques finissent leur migration plus tôt",
+      "source": "s1",
+      "citation": "with critical systems finishing migration earlier",
+      "statut": "verifiee",
+      "note": "critical systems finishing migration earlier : fidèle"
+    },
+    {
+      "id": "a6",
+      "texte": "La déclaration commune a été publiée le 5 décembre 2026",
+      "source": "s1",
+      "citation": "Published Dec 5, 2026",
+      "statut": "verifiee",
+      "note": "Published Dec 5, 2026 ; 7 jours à la sortie"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Anthropic et OpenAI ont trouvé des faiblesses dans certaines cryptographies d'Internet. Chacune de leur côté, en testant des modèles non publiés.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Anthropic",
+        "points": [
+          "Faiblesses trouvées"
+        ]
+      },
+      "droite": {
+        "nom": "OpenAI",
+        "points": [
+          "Faiblesses trouvées"
+        ]
+      }
+    },
+    {
+      "id": "pas-panique",
+      "voix": "Selon elles, ce n'est pas une menace immédiate pour le public.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Selon elles : pas de menace immédiate",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "details",
+      "voix": "Les standards post-quantiques du *NIST* ne sont pas touchés. Elles l'ont signalé rapidement au gouvernement américain.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ce qu'elles disent",
+      "items": [
+        {
+          "texte": "Standards post-quantiques du NIST : non touchés",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "NIST"
+        },
+        {
+          "texte": "Signalé au gouvernement américain",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "gouvernement"
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "voix": "Elles avancent la migration de leurs propres systèmes à la première moitié de *2027*. Les systèmes critiques finissent plus tôt.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Leurs systèmes : migration d'ici la 1re moitié de 2027",
+      "icone": "Clock"
+    },
+    {
+      "id": "cta",
+      "voix": "Cette annonce te rassure ou t'inquiète ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
+    "description_youtube": "Dans une déclaration commune publiée le 5 décembre, Anthropic et OpenAI disent que leurs chercheurs ont trouvé, séparément, des faiblesses dans certaines cryptographies qui protègent Internet. Selon elles, ce n'est pas une menace immédiate pour le public. Source : la déclaration d'Anthropic.",
+    "description_tiktok": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?",
+    "hashtags": [
+      "#anthropic",
+      "#openai",
+      "#cryptographie"
+    ],
+    "tags_youtube": [
+      "anthropic",
+      "openai",
+      "cryptographie",
+      "sécurité",
+      "post-quantique"
+    ],
+    "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-09T12:46:25.688Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-09T12:53:02.147Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-12-09T12:53:34.529Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-09T12:53:35.971Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-09T12:54:15.244Z",
+      "etape": "verificateur",
+      "message": "a1 OK : separately found weaknesses in some of the cryptography that protects the internet : conforme"
+    },
+    {
+      "date": "2026-12-09T12:54:18.781Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Déclaration commune : they aren't an immediate threat to the public ; attribution aux deux entreprises correcte. Écran : garder l'attribution (Selon elles)."
+    },
+    {
+      "date": "2026-12-09T12:54:19.310Z",
+      "etape": "verificateur",
+      "message": "a3 OK : These findings do not affect NIST's post-quantum standards : conforme"
+    },
+    {
+      "date": "2026-12-09T12:54:19.831Z",
+      "etape": "verificateur",
+      "message": "a4 OK : promptly reported to the US government : conforme. Préférer informé/signalé à prévenu."
+    },
+    {
+      "date": "2026-12-09T12:54:20.392Z",
+      "etape": "verificateur",
+      "message": "a5 OK : bringing forward the migration of our own systems to the first half of 2027 : conforme. Titre écran à préciser (migration de leurs systèmes)."
+    },
+    {
+      "date": "2026-12-09T12:54:20.993Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Published Dec 5, 2026 : conforme, source datée de 7 jours à la publication"
+    },
+    {
+      "date": "2026-12-09T12:57:37.621Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-09T12:57:39.743Z",
+      "etape": "verificateur",
+      "message": "a1 OK : separately = séparément ; formulation fidèle"
+    },
+    {
+      "date": "2026-12-09T12:57:40.165Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Déclaration commune : selon les deux entreprises"
+    },
+    {
+      "date": "2026-12-09T12:57:40.661Z",
+      "etape": "verificateur",
+      "message": "a3 OK : NIST post-quantum standards non affectés"
+    },
+    {
+      "date": "2026-12-09T12:57:41.108Z",
+      "etape": "verificateur",
+      "message": "a4 OK : promptly reported = signalées rapidement"
+    },
+    {
+      "date": "2026-12-09T12:57:41.644Z",
+      "etape": "verificateur",
+      "message": "a5 OK : migration de leurs propres systèmes, 1re moitié de 2027"
+    },
+    {
+      "date": "2026-12-09T12:57:42.062Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Published Dec 5, 2026 ; 7 jours à la sortie"
+    },
+    {
+      "date": "2026-12-09T12:57:54.922Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 21.8 s"
+    },
+    {
+      "date": "2026-12-09T12:58:08.264Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-09T12:58:14.822Z",
+      "etape": "verificateur",
+      "message": "a7 OK : while testing unreleased models : fidèle"
+    },
+    {
+      "date": "2026-12-09T12:58:15.139Z",
+      "etape": "verificateur",
+      "message": "a8 OK : critical systems finishing migration earlier : fidèle"
+    },
+    {
+      "date": "2026-12-09T12:58:24.485Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.2 s"
+    },
+    {
+      "date": "2026-12-09T13:01:30.853Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.1 s) en 180 s"
+    },
+    {
+      "date": "2026-12-09T13:01:40.979Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

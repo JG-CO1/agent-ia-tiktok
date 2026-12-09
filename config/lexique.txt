@@ -2,6 +2,8 @@
 # Ajouter un mot ici uniquement s'il est correct (nom propre, terme technique, anglicisme d'usage).
 Claude
 Anthropic
+Understand
+Anything
 GitHub
 Slack
 Grok

@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "id": "2026-12-12-2-understand-anything-onboarding-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-12T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : cartes interactives de projets de code avec Understand Anything",
+  "angle": "Idée à tester : proposer à une petite équipe une carte interactive de son projet de code, générée avec le plugin Understand Anything dans Claude Code, pour accueillir un nouveau développeur. Aucun revenu promis.",
+  "accroche": "Cette IA transforme n'importe quel code en carte interactive.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Egonex-AI/Understand-Anything",
+      "titre": "Egonex-AI/Understand-Anything (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-08",
+      "consultee_le": "2026-12-09T12:55:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Understand Anything transforme un code, une base de connaissances ou des docs en graphe interactif que tu peux explorer, chercher et interroger",
+      "source": "s1",
+      "citation": "Turn any codebase, knowledge base, or docs into an interactive knowledge graph you can explore, search, and ask questions about.",
+      "statut": "verifiee",
+      "note": "Citation exacte du README, sens identique"
+    },
+    {
+      "id": "a2",
+      "texte": "Il fonctionne avec Claude Code",
+      "source": "s1",
+      "citation": "Works with Claude Code, Devin, Codex, Cursor, Copilot, Gemini CLI, and more.",
+      "statut": "verifiee",
+      "note": "Works with Claude Code"
+    },
+    {
+      "id": "a3",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:Egonex-AI/Understand-Anything:licence=MIT",
+      "statut": "verifiee",
+      "note": "API MIT, badge MIT"
+    },
+    {
+      "id": "a4",
+      "texte": "Le dépôt compte plus de 95 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:Egonex-AI/Understand-Anything:etoiles>=95000",
+      "statut": "verifiee",
+      "note": "API 95967 >= 95000"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Cette IA transforme n'importe quel code en *carte interactive*. Voilà une idée de service à tester.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Avant",
+        "points": [
+          "Un projet de code"
+        ]
+      },
+      "droite": {
+        "nom": "Après",
+        "points": [
+          "Une carte à explorer"
+        ]
+      }
+    },
+    {
+      "id": "outil",
+      "voix": "*Understand Anything* en fait un graphe à explorer, chercher et interroger. Il marche avec Claude Code.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Un graphe à explorer",
+      "etapes": [
+        {
+          "titre": "Explorer",
+          "detail": "Parcourir le graphe",
+          "icone": "Search",
+          "sur_mot": "explorer"
+        },
+        {
+          "titre": "Chercher",
+          "detail": "Trouver un élément",
+          "icone": "FileText",
+          "sur_mot": "chercher"
+        },
+        {
+          "titre": "Interroger",
+          "detail": "Poser des questions",
+          "icone": "Brain",
+          "sur_mot": "interroger"
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "voix": "L'idée : proposer à une petite équipe la carte de son projet, pour accueillir un *nouveau développeur*. À tester, sans promesse de revenus.",
+      "ton": "normal",
+      "transition": "balayage",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Idée à tester",
+      "items": [
+        {
+          "texte": "Carte du projet de l'équipe",
+          "icone": "Workflow",
+          "etat": "ok",
+          "sur_mot": "carte"
+        },
+        {
+          "texte": "Pour un nouveau développeur",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "développeur"
+        },
+        {
+          "texte": "Aucun revenu promis",
+          "icone": "ShieldCheck",
+          "etat": "ok",
+          "sur_mot": "revenus"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU LIVRES ÇA SANS RELIRE ?! RELIS TOUT, IMBÉCILE !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "TOUT"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Relis avant de livrer",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "calme",
+      "voix": "Voilà, c'est mieux. Teste d'abord sur un petit projet.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 95000,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "étoiles GitHub, licence MIT"
+    },
+    {
+      "id": "cta",
+      "voix": "Tu proposerais ça à qui ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée à tester : une carte interactive du code d'un client",
+    "description_youtube": "Idée de service à tester : avec le plugin Claude Code open source Understand Anything (MIT), transformer le code d'un projet en graphe interactif à explorer, chercher et interroger, pour accueillir un nouveau développeur. Aucun revenu n'est promis. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée à tester : une carte interactive du code d'une petite équipe avec Understand Anything. Tu proposerais ça à qui ?",
+    "hashtags": [
+      "#understandanything",
+      "#claudecode",
+      "#freelance"
+    ],
+    "tags_youtube": [
+      "understand anything",
+      "claude code",
+      "graphe",
+      "idée de service",
+      "open source"
+    ],
+    "commentaire_epingle": "Tu proposerais ça à qui ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-09T12:46:25.688Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-09T12:47:44.631Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-09T12:52:28.553Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-09T12:53:06.159Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte du README, sens identique"
+    },
+    {
+      "date": "2026-12-09T12:53:06.558Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Works with Claude Code"
+    },
+    {
+      "date": "2026-12-09T12:53:06.970Z",
+      "etape": "verificateur",
+      "message": "a3 OK : API MIT, badge MIT"
+    },
+    {
+      "date": "2026-12-09T12:53:07.412Z",
+      "etape": "verificateur",
+      "message": "a4 OK : API 95967 >= 95000"
+    },
+    {
+      "date": "2026-12-09T12:53:46.673Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.3 s"
+    },
+    {
+      "date": "2026-12-09T12:57:25.870Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.2 s) en 210 s"
+    },
+    {
+      "date": "2026-12-09T12:58:14.523Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

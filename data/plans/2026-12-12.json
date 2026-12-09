@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "T3 Code : approuver les étapes de Claude Code depuis son téléphone",
+      "angle": "Application open source (MIT) qui fait tourner les agents sur ta machine et laisse approuver l'étape suivante depuis le téléphone.",
+      "sources": ["https://github.com/pingdotgg/t3code"],
+      "scores": {"interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, plus de 94 000 étoiles (fm repo 09/12), actif le jour même ; résultat visible en une phrase ; présenté comme découverte, pas comme nouveauté."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée à tester : carte interactive du code d'une petite équipe (Understand Anything)",
+      "angle": "Idée à tester : proposer à une petite équipe la carte interactive de son projet pour accueillir un nouveau développeur ; aucun revenu promis.",
+      "sources": ["https://github.com/Egonex-AI/Understand-Anything"],
+      "scores": {"interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, plus de 95 000 étoiles, actif le 08/12 ; le README promeut un autre produit de l'équipe (Ego), non mentionné."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Anthropic et OpenAI : faiblesses trouvées dans certaines cryptographies",
+      "angle": "Déclaration commune du 5/12 (source officielle anthropic.com) : faiblesses trouvées séparément, pas de menace immédiate selon les deux entreprises, migration avancée à la 1re moitié de 2027.",
+      "sources": ["https://www.anthropic.com/news/joint-statement-cryptography"],
+      "scores": {"interet_fr": 4, "nouveaute": 4, "utilite": 3, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "Actu grand public (sécurité d'Internet), source primaire datée du 5/12 (7 jours à la sortie) ; ton calme, aucune dramatisation."
+    }
+  ],
+  "reserve": [
+    {"format": "decouverte", "titre_de_travail": "weiyu-vibevideo-skills (licence CC BY-NC-SA : usage non commercial, à écarter pour un format business)", "sources": ["https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills"]},
+    {"format": "actu", "titre_de_travail": "Claude Code 2.1.340 : lockedEffortLevel (réglage technique, écarté par la ligne du 08/12)", "sources": ["https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"]}
+  ]
+}

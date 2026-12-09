@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "id": "2026-12-12-1-t3-code-agents-telephone",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-12T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "T3 Code : valider le travail de Claude Code depuis ton téléphone",
+  "angle": "T3 Code, application open source (MIT) qui fait tourner tes agents (Claude Code, Codex…) sur ta machine et te laisse approuver l'étape suivante depuis ton téléphone.",
+  "accroche": "Tu peux valider le travail de Claude Code depuis ton téléphone.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/pingdotgg/t3code",
+      "titre": "pingdotgg/t3code (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-09",
+      "consultee_le": "2026-12-09T12:50:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "T3 Code fait tourner les agents de code sur ta machine",
+      "source": "s1",
+      "citation": "T3 Code runs the coding agents on your machine and gives them one fast interface.",
+      "statut": "verifiee",
+      "note": "Citation exacte du README, sens identique"
+    },
+    {
+      "id": "a2",
+      "texte": "Tu démarres un fil à ton bureau, puis tu approuves l'étape suivante depuis ton téléphone",
+      "source": "s1",
+      "citation": "Start a thread at your desk, then approve the next step from your phone.",
+      "statut": "verifiee",
+      "note": "Phrase reprise à l'identique"
+    },
+    {
+      "id": "a3",
+      "texte": "T3 Code fonctionne avec Claude Code et Codex",
+      "source": "s1",
+      "citation": "It works with Claude Code, Codex, OpenCode, Grok Build",
+      "statut": "verifiee",
+      "note": "Claude Code et Codex dans la liste"
+    },
+    {
+      "id": "a4",
+      "texte": "T3 Code ne revend pas de jetons : il pilote les agents où tu es déjà connecté",
+      "source": "s1",
+      "citation": "T3 Code does not resell tokens. It drives the agents you are already signed in to.",
+      "statut": "verifiee",
+      "note": "Citation correspond"
+    },
+    {
+      "id": "a5",
+      "texte": "Bureau, web et téléphone montrent les mêmes conversations",
+      "source": "s1",
+      "citation": "One server, and every client shows the same threads.",
+      "statut": "verifiee",
+      "note": "Desktop, web, phone ; threads = conversations"
+    },
+    {
+      "id": "a6",
+      "texte": "T3 Code est open source",
+      "source": "s1",
+      "citation": "The open-source control plane for coding agents.",
+      "statut": "verifiee",
+      "note": "README : open-source control plane"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:pingdotgg/t3code:licence=MIT",
+      "statut": "verifiee",
+      "note": "API MIT"
+    },
+    {
+      "id": "a8",
+      "texte": "Le dépôt compte plus de 94 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:pingdotgg/t3code:etoiles>=94000",
+      "statut": "verifiee",
+      "note": "API 94170 >= 94000"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu peux valider le travail de *Claude Code* depuis ton téléphone. *T3 Code* fait tourner l'agent sur ton ordi.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Sur ton ordi",
+        "points": [
+          "Tu lances le fil",
+          "L'agent travaille"
+        ]
+      },
+      "droite": {
+        "nom": "Sur ton téléphone",
+        "points": [
+          "Tu approuves la suite"
+        ]
+      }
+    },
+    {
+      "id": "jetons",
+      "voix": "Il ne revend aucun jeton. Il pilote les agents où tu es *déjà connecté*.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Tes agents, ton compte",
+      "etapes": [
+        {
+          "titre": "Claude Code",
+          "detail": "Déjà connecté",
+          "icone": "Bot",
+          "sur_mot": "agents"
+        },
+        {
+          "titre": "T3 Code",
+          "detail": "Les pilote",
+          "icone": "Workflow",
+          "sur_mot": "pilote"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU APPROUVES SANS LIRE ?! LIS LA COMMANDE, TDC !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "COMMANDE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Lis avant d'approuver",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Bureau, web, téléphone : chaque écran montre les *mêmes conversations*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "the"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Un seul serveur",
+      "items": [
+        {
+          "texte": "Bureau",
+          "icone": "Terminal",
+          "etat": "ok",
+          "sur_mot": "Bureau"
+        },
+        {
+          "texte": "Web",
+          "icone": "Search",
+          "etat": "ok",
+          "sur_mot": "web"
+        },
+        {
+          "texte": "Téléphone",
+          "icone": "Zap",
+          "etat": "ok",
+          "sur_mot": "téléphone"
+        }
+      ]
+    },
+    {
+      "id": "chiffre",
+      "voix": "Open source, licence *MIT*, plus de 94 000 étoiles. Lis le README avant d'installer.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 94000,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "étoiles GitHub, licence MIT"
+    },
+    {
+      "id": "cta",
+      "voix": "Tu validerais quoi depuis ton téléphone ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Approuve les étapes de Claude Code depuis ton téléphone",
+    "description_youtube": "T3 Code est une application open source (MIT) qui fait tourner tes agents de code, dont Claude Code, sur ta machine. Tu démarres un fil à ton bureau, puis tu approuves l'étape suivante depuis ton téléphone. Source : le dépôt GitHub.",
+    "description_tiktok": "T3 Code : tu lances Claude Code sur ton ordi et tu approuves l'étape suivante depuis ton téléphone. Tu validerais quoi depuis ton téléphone ?",
+    "hashtags": [
+      "#t3code",
+      "#claudecode",
+      "#opensource"
+    ],
+    "tags_youtube": [
+      "t3 code",
+      "claude code",
+      "agents",
+      "open source",
+      "téléphone"
+    ],
+    "commentaire_epingle": "Tu validerais quoi depuis ton téléphone ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-09T12:46:25.688Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-09T12:47:03.479Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-09T12:47:12.220Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-09T12:47:49.230Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte du README, sens identique"
+    },
+    {
+      "date": "2026-12-09T12:47:49.666Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Phrase reprise à l'identique"
+    },
+    {
+      "date": "2026-12-09T12:47:50.110Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Claude Code et Codex dans la liste"
+    },
+    {
+      "date": "2026-12-09T12:47:50.505Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Citation correspond"
+    },
+    {
+      "date": "2026-12-09T12:47:50.937Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Desktop, web, phone ; threads = conversations"
+    },
+    {
+      "date": "2026-12-09T12:47:51.376Z",
+      "etape": "verificateur",
+      "message": "a6 OK : README : open-source control plane"
+    },
+    {
+      "date": "2026-12-09T12:47:51.736Z",
+      "etape": "verificateur",
+      "message": "a7 OK : API MIT"
+    },
+    {
+      "date": "2026-12-09T12:47:52.075Z",
+      "etape": "verificateur",
+      "message": "a8 OK : API 94170 >= 94000"
+    },
+    {
+      "date": "2026-12-09T12:48:07.072Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.3 s"
+    },
+    {
+      "date": "2026-12-09T12:52:11.233Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.2 s) en 227 s"
+    },
+    {
+      "date": "2026-12-09T12:52:24.551Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
