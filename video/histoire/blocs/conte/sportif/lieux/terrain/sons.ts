@@ -12,12 +12,12 @@ import { bouclePro, detecterBalle, pasDeHabitant } from "../terrain/sonsOutils";
 
 const S = (n: string) => `sfx/sportif/terrain/${n}.wav`;
 
-export function sonsTerrain(_r: RecitBlocs, _m: Minutage, plans: PlanMinute<PlanLongue>[], data: DonneesConte): Son[] {
+export function sonsTerrain(_r: RecitBlocs, m: Minutage, plans: PlanMinute<PlanLongue>[], data: DonneesConte): Son[] {
   const ev = data.ev;
   const out: Son[] = [];
   const ajoute = (n: string, t: number, volume: number, duree?: number) => out.push({ src: S(n), t, volume, duree });
   const fin0 = plans.find((p) => p.def.id === "s01p7")?.fin ?? ev.terrain_voici + 2.6;
-  const finAube = plans.find((p) => p.def.id === "s02p20")?.fin ?? ev.terrain_univ + 2.6;
+  const finAube = Math.min(plans.find((p) => p.def.id === "s02p20")?.fin ?? Infinity, (m.scenes[1]?.fin ?? ev.terrain_univ + 1.5) + 1.0);
 
   // ---------------------------------------------------------------- introduction : nuit
   out.push(bouclePro(S("vent-nuit"), ev.terrain_s0, fin0, 0.16, 0.6, 0.6));
@@ -43,7 +43,7 @@ export function sonsTerrain(_r: RecitBlocs, _m: Minutage, plans: PlanMinute<Plan
   ajoute("whoosh", ev.terrain_defaites - 0.1, 0.12, 0.5);
   // la retraite : le ballon abandonné roule, pas lents, les lumières s'éteignent
   ajoute("balle-roule", ev.terrain_retraite + 0.05, 0.1, 1.6);
-  pasDeHabitant(habitants(data.mot).find((h) => h.id === "terrain.mj_retraite"), ev.terrain_retraite, ev.terrain_voici + 0.3, 0.95, (t, k) => ajoute(k % 2 ? "pas-asphalte-b" : "pas-asphalte-a", t, 0.1, 0.4));
+  pasDeHabitant(habitants(data.mot).find((h) => h.id === "terrain.mj_retraite"), ev.terrain_retraite, ev.terrain_voici + 0.3, 1.1, (t, k) => ajoute(k % 2 ? "pas-asphalte-b" : "pas-asphalte-a", t, 0.1, 0.4));
   [ev.terrain_lampe1, ev.terrain_lampe2, ev.terrain_lampe3].forEach((t, i) => ajoute("lampe-eteinte", t - 0.02, 0.16 + 0.02 * i, 1.7));
   ajoute("whoosh", ev.terrain_voici - 0.05, 0.1, 0.5);
 
@@ -53,6 +53,6 @@ export function sonsTerrain(_r: RecitBlocs, _m: Minutage, plans: PlanMinute<Plan
   const a = detecterBalle((T) => etatAdo(T, ev), ev.terrain_aube - 0.1, ev.terrain_apres + 0.2);
   a.rebonds.forEach((r, i) => ajoute(nom[i % 3], r.t, 0.12 + 0.1 * r.v, 0.5));
   a.filets.forEach((t) => ajoute("filet", t - 0.02, 0.22, 0.6));
-  pasDeHabitant(habitants(data.mot).find((h) => h.id === "terrain.ado"), ev.terrain_apres, finAube, 0.95, (t, k) => ajoute(k % 2 ? "pas-asphalte-b" : "pas-asphalte-a", t, 0.1, 0.4));
+  pasDeHabitant(habitants(data.mot).find((h) => h.id === "terrain.ado"), ev.terrain_apres, finAube, 1.1, (t, k) => ajoute(k % 2 ? "pas-asphalte-b" : "pas-asphalte-a", t, 0.1, 0.4));
   return out.filter((s) => s.t >= 0 && (s.duree ?? 1) > 0.05);
 }

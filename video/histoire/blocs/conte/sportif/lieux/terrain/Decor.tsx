@@ -16,8 +16,9 @@ import { alea, k01, loc, poseAbattu, poseDebout, poseLente, ryVers, R_BALLE, mel
 import { E_MJ_LYCEE } from "../../cast";
 
 type Ev = Record<string, number>;
-const NUIT = texCielDeg("terrain-nuit", ["#030814", "#08142E", "#12305A", "#2B5486"]);
-const AUBE = texCielDeg("terrain-aube", ["#5E83C4", "#D9A1B0", "#F6C48C", "#FFE8B6"]);
+// textures créées à la demande (le module peut être importé hors navigateur, sans `document`)
+const NUIT = () => texCielDeg("terrain-nuit", ["#030814", "#08142E", "#12305A", "#2B5486"]);
+const AUBE = () => texCielDeg("terrain-aube", ["#5E83C4", "#D9A1B0", "#F6C48C", "#FFE8B6"]);
 
 type Amb = { nom: "nuit" | "pluie" | "aube"; sol: Teinte; bat: Teinte; loin: Teinte; fen: Teinte; veg: Teinte; campus: Teinte };
 const AMBS: Record<string, Amb> = {
@@ -187,7 +188,7 @@ export const MondeTerrain: React.FC<{ e: EtatConte; T: number; frame: number; da
 
   return (
     <>
-      <CielDeg cam={cam} tex={nuit ? NUIT : AUBE} />
+      <CielDeg cam={cam} tex={nuit ? NUIT() : AUBE()} />
       {nuit ? (
         <>
           <Ciel etoiles lune={[cam[0] - 150, cam[1] + 150, cam[2] - 330]} rayonLune={13} couleurLune="#E6EEFF" />

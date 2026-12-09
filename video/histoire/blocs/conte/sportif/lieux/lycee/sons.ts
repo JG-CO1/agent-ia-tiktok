@@ -46,10 +46,10 @@ export function sonsLycee(_r: RecitBlocs, _m: Minutage, plans: PlanMinute<PlanLo
   // il va au panneau, puis repart (pas calés sur la marche du garçon)
   const tM = ev.lycee_tente + 0.05;
   const dur = Math.abs(X_PANNEAU + 2.7 - X_DEPART_COULOIR) / 2.6;
-  for (let t = tM + 0.2, k = 0; t < tM + dur; t += 0.95 / 2.6, k++) ajoute(k % 2 ? "pas-carrelage-b" : "pas-carrelage-a", t, 0.12, 0.35);
+  for (let t = tM + 0.2, k = 0; t < tM + dur; t += 1.1 / 2.6, k++) ajoute(k % 2 ? "pas-carrelage-b" : "pas-carrelage-a", t, 0.12, 0.35);
   ajoute("papier", ev.lycee_tente + 1.5, 0.1, 0.8);
   ajoute("casier-b", ev.lycee_nest + 0.25, 0.1, 1.8); // un casier claque au loin : le silence qui pèse
-  for (let t = ev.lycee_obstacles + 0.5, k = 0; t < tC1; t += 0.95 / 2.3, k++) ajoute(k % 2 ? "pas-carrelage-b" : "pas-carrelage-a", t, 0.1, 0.35);
+  for (let t = ev.lycee_obstacles + 0.5, k = 0; t < tC1; t += 1.1 / 2.3, k++) ajoute(k % 2 ? "pas-carrelage-b" : "pas-carrelage-a", t, 0.1, 0.35);
   ajoute("whoosh", ev.lycee_obstacles - 0.08, 0.06, 0.5);
 
   // ---------------------------------------------------------------- l5 : seul dans le gymnase vide
@@ -94,9 +94,14 @@ export function sonsLycee(_r: RecitBlocs, _m: Minutage, plans: PlanMinute<PlanLo
   ajoute("applaudissements", ev.lycee_visibles - 0.4, 0.14, 5.4);
 
   // ---------------------------------------------------------------- l9 : la salle debout
-  ajoute("ovation", ev.lycee_meilleurs - 0.25, 0.3, 5.4);
-  ajoute("cri", ev.lycee_meilleurs + 0.35, 0.14, 1.9);
-  ajoute("sifflet", ev.lycee_meilleurs + 0.9, 0.1, 1.4);
-  ajoute("applaudissements", ev.lycee_pays - 0.6, 0.16, 5.4);
+  // les sons de la fin se fondent à la limite du lieu (le terrain à l'aube prend la suite)
+  const jusqua = (n: string, t: number, volume: number, dMax: number) => {
+    const d = Math.min(dMax, fin - t);
+    if (d > 0.1) out.push({ src: S(n), t, volume, duree: d, enveloppe: [[0, 1], [Math.max(0.05, d - 0.5), 1], [d, 0]] });
+  };
+  jusqua("ovation", ev.lycee_meilleurs - 0.25, 0.3, 5.4);
+  jusqua("cri", ev.lycee_meilleurs + 0.35, 0.14, 1.9);
+  jusqua("sifflet", ev.lycee_meilleurs + 0.9, 0.1, 1.4);
+  jusqua("applaudissements", ev.lycee_pays - 0.6, 0.16, 5.4);
   return out.filter((s) => s.t >= 0 && (s.duree ?? 1) > 0.05);
 }

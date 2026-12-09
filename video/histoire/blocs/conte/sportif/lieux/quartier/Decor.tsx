@@ -15,8 +15,8 @@ import { E_LARRY, etatLarryAff, etatMJ, etatPere, baseball } from "./histoire";
 import { alea, k01, poseCourse, poseDebout, PI } from "../terrain/pure";
 
 type Ev = Record<string, number>;
-const CIEL_B = texCielDeg("quartier-brooklyn", ["#8A8FC8", "#E5A3B4", "#F7C2A0", "#FFE0B8"]);
-const CIEL_W = texCielDeg("quartier-wilm", ["#6FA3DC", "#A8CBEA", "#F0E2BE", "#FFEBC4"]);
+const CIEL_B = () => texCielDeg("quartier-brooklyn", ["#8A8FC8", "#E5A3B4", "#F7C2A0", "#FFE0B8"]);
+const CIEL_W = () => texCielDeg("quartier-wilm", ["#6FA3DC", "#A8CBEA", "#F0E2BE", "#FFEBC4"]);
 
 const T_B: Teinte = [1.12, 0.94, 0.92];
 const T_BF: Teinte = [1.9, 1.5, 1.0];
@@ -100,7 +100,7 @@ export const MondeQuartier: React.FC<{ e: EtatConte; T: number; frame: number; d
 
   return (
     <>
-      <CielDeg cam={cam} tex={bk ? CIEL_B : CIEL_W} />
+      <CielDeg cam={cam} tex={bk ? CIEL_B() : CIEL_W()} />
       {bk ? (
         <sprite position={[cam[0] + 60, cam[1] + 8, cam[2] - 330]} scale={[420, 300, 1]} renderOrder={-26}>
           <spriteMaterial map={halo()} color="#FFC58A" transparent opacity={0.9} depthWrite={false} fog={false} />

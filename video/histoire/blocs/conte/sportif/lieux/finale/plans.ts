@@ -44,7 +44,7 @@ const haut = (c: CtxGen, id: string, h = 2.4, dy = 0): V3 => {
   const p = rel(c, id, [0, h, 0]);
   return [p[0], p[1] + dy, p[2]];
 };
-const flashDe = (c: CtxGen, couleur: string, t0: number, dur: number, max: number): [string, number] => [couleur, Math.max(0, 1 - (c.t - t0) / dur) * max];
+const flashDe = (c: CtxGen, couleur: string, t0: number, dur: number, max: number): [string, number] => [couleur, c.t < t0 ? 0 : Math.max(0, 1 - (c.t - t0) / dur) * max];
 
 export const PLANS: PlanLongue[] = [
   // ====================================================================== SCÈNE 5 — finale NBA 1998
