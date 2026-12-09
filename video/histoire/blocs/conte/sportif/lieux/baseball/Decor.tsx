@@ -94,7 +94,7 @@ export const MondeBase: React.FC<{ e: EtatConte; T: number; frame: number; data:
         o[2] = -5 + alea(i * 7) * 45 + Math.cos(t * 0.25 + i) * 0.8;
         return true;
       }} />
-      <Persos lieu="baseball" data={data} T={T} frame={frame} cam={cam} teinte={() => [0.94, 0.92, 0.9] as Teinte} retouche={(id, a, tt) => retoucheBase(data, id, a, tt)} />
+      <Persos lieu="baseball" data={data} T={T} frame={frame} cam={cam} teinte={(_p, id) => (id === "baseball.mj" ? [0.76, 0.78, 0.84] : [0.94, 0.92, 0.9]) as Teinte} retouche={(id, a, tt) => retoucheBase(data, id, a, tt)} />
     </>
   );
 };

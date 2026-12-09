@@ -317,7 +317,7 @@ export function construireArene(): ZonesArene {
   bx(mur, -3, 3, 1.4, 1.55, 12.1, 13.5, "#B3202A");
   bx(mur, -3, 3, 1.55, 2.0, 12.4, 12.6, "#101014");
   // petite plaque sombre derrière le banc des Bulls (support du compteur « 64 » dessiné dans le décor)
-  bx(mur, -9.4, -5.6, 5.6, 8.8, 15.5, 15.65, "#0D0D11");
+  //   bx(mur, -9.4, -5.6, 5.6, 8.8, 15.5, 15.65, "#0D0D11");
 
   // ---------- Tunnel
   const TW = "#2C2C35";

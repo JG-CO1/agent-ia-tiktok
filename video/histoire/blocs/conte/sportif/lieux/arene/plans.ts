@@ -194,8 +194,8 @@ export const PLANS: PlanLongue[] = [
   // 1. 1991 : la date, puis le cercle d'équipe
   PL("arene", "s05p50", "Décor : arène pleine, tableau d'affichage « 1991 », cercle central | Personnages : Jordan et trois coéquipiers en cercle, bras tendus vers le centre ; quatre joueurs en violet et or, bras croisés, de l'autre côté | Action : en 1991, Michael Jordan et les Chicago Bulls se préparent à affronter les Los Angeles Lakers | Caméra : du tableau d'affichage, la caméra plonge vers le cercle d'équipe | Lumière : projecteurs éclatants, flashs | Effets : flashs d'appareils, fumée | Son : foule en feu, tambour d'ambiance", 4, 0, (c) => {
     const k = lisse(c.p);
-    const t = lisse(entre(c.p, 0.28, 0.72));
-    return E(c, viser(mel3([1, 3.0, 11.5], [7.5, 3.6, 7.0], k), mel3([0, 19.5, 0], [0, 2.4, 0], t), mel(60, 50, k), 0.5, 0.44), { vig: 0.36, entree: 0 });
+    const t = lisse(entre(c.p, 0.3, 0.6));
+    return E(c, viser(mel3([16, 13.5, 17], [6.5, 3.4, 6.5], t), mel3([0, 19.8, 0], [0, 2.4, 0], t), mel(56, 50, k), 0.5, 0.44), { vig: 0.36 });
   }),
   // 2. la finale : un tir de Jordan
   PL("arene", "s05p51", "Décor : parquet, panier est, Lakers en violet et or sans inscription | Personnages : Jordan qui part, tir, un défenseur violet qui tente de contrer | Action : les Bulls remportent leur premier championnat NBA contre les Los Angeles Lakers : un panier décisif | Caméra : travelling latéral qui accompagne le dribble puis cadre le tir | Lumière : projecteurs chauds, public debout | Effets : flashs | Son : baskets, ballon, filet, ovation", 4, 10, (c) => {
@@ -206,8 +206,8 @@ export const PLANS: PlanLongue[] = [
   // 3. défaite au premier match, puis quatre victoires d'affilée
   PL("arene", "s05p52", "Décor : banc des Bulls dans la pénombre, tableau d'affichage au-dessus du parquet qui affiche les pastilles de score 0–1, 1–1, 2–1, 3–1, 4–1 | Personnages : Jordan assis sur le banc, tête basse | Action : après une défaite au premier match, Chicago gagne quatre rencontres d'affilée | Caméra : de son visage, la caméra s'élève et se relève vers le tableau | Lumière : sombre puis qui se rallume à chaque victoire | Effets : pastilles rouges (Bulls) et violettes (adversaire) | Son : sifflet, buzzers, clameur qui monte", 4, 18, (c) => {
     const k = lisse(c.p);
-    const t = lisse(entre(c.p, 0.3, 0.82));
-    return E(c, viser(mel3([-3.4, 2.6, 8.8], [-5.5, 12.5, 7.2], k), mel3([-5.6, 2.9, 13.4], [0, 19.5, 0], t), mel(44, 58, k), 0.5, 0.44), { vig: 0.44 });
+    const t = lisse(entre(c.p, 0.3, 0.88));
+    return E(c, viser(mel3([-3.4, 2.6, 8.8], [14, 14.5, 19], t), mel3([-5.6, 2.9, 13.4], [0, 19.8, 0], t), mel(44, 56, k), 0.5, 0.44), { vig: 0.44 });
   }),
   // 4. la fête
   PL("arene", "s05p53", "Décor : centre du parquet, confettis rouges, dorés et blancs qui tombent, projecteurs | Personnages : Jordan qui brandit une coupe dorée générique, trois coéquipiers qui sautent | Action : c'est le début d'une période exceptionnelle : la célébration | Caméra : orbite autour du héros, de profil jusqu'à son visage | Lumière : or, flashs | Effets : confettis, flashs d'appareils | Son : clameur, confettis, applaudissements", 4, 29, (c) => {
