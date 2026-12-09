@@ -102,6 +102,33 @@
       "commentaire_epingle": "Tu travailles sous Windows ou sous Mac ?"
     },
     {
+      "id": "2026-12-12-1-t3-code-agents-telephone",
+      "titre": "Approuve les étapes de Claude Code depuis ton téléphone",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-12T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "T3 Code : tu lances Claude Code sur ton ordi et tu approuves l'étape suivante depuis ton téléphone. Tu validerais quoi depuis ton téléphone ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #t3code #apprendresurtiktok",
+      "commentaire_epingle": "Tu validerais quoi depuis ton téléphone ?"
+    },
+    {
+      "id": "2026-12-12-2-understand-anything-onboarding-service",
+      "titre": "Idée à tester : une carte interactive du code d'un client",
+      "format": "business",
+      "heure_tiktok": "2026-12-12T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : une carte interactive du code d'une petite équipe avec Understand Anything. Tu proposerais ça à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #understandanything #apprendresurtiktok",
+      "commentaire_epingle": "Tu proposerais ça à qui ?"
+    },
+    {
+      "id": "2026-12-12-3-anthropic-openai-cryptographie",
+      "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
+      "format": "actu",
+      "heure_tiktok": "2026-12-12T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
+      "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
+    },
+    {
       "id": "2026-12-08-3-claude-code-2-1-337-plugin-install",
       "titre": "Claude Code 2.1.337 : /plugin install avec une adresse git",
       "format": "actu",

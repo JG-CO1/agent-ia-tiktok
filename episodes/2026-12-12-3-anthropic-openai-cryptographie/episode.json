@@ -183,8 +183,21 @@
     ],
     "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 94,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/94",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "uhdkY6BdeCc",
+      "url": "https://youtube.com/shorts/uhdkY6BdeCc",
+      "statut": "programme",
+      "verifie_le": "2026-12-09T13:04:19.324Z",
+      "programme_pour": "2026-12-12T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-09T12:46:25.688Z",
@@ -305,6 +318,16 @@
       "date": "2026-12-09T13:01:40.979Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-09T13:03:44.063Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/94"
+    },
+    {
+      "date": "2026-12-09T13:04:19.324Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-12T19:00:00+01:00"
     }
   ]
 }

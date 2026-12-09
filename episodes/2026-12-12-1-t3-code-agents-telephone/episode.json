@@ -229,8 +229,21 @@
     ],
     "commentaire_epingle": "Tu validerais quoi depuis ton téléphone ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 92,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/92",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "IeHnI1azE2E",
+      "url": "https://youtube.com/shorts/IeHnI1azE2E",
+      "statut": "programme",
+      "verifie_le": "2026-12-09T13:02:44.115Z",
+      "programme_pour": "2026-12-12T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-09T12:46:25.688Z",
@@ -301,6 +314,16 @@
       "date": "2026-12-09T12:52:24.551Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-09T13:02:12.406Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/92"
+    },
+    {
+      "date": "2026-12-09T13:02:44.115Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-12T09:00:00+01:00"
     }
   ]
 }
