@@ -1,0 +1,75 @@
+{
+  "mise_en_scene": "frontiere",
+  "episode": "regle-ligne",
+  "id": "regle-ligne",
+  "titre": "RÈGLE N°6 DE LA VILLE : NE TRAVERSE JAMAIS LA LIGNE BLEUE APRÈS 18 HEURES",
+  "publication": {
+    "titre": "Règle n°6 de la ville : ne traverse jamais la ligne bleue après 18 heures",
+    "bio": [
+      "Dans ma ville, une ligne lumineuse sépare le feu de la glace, et personne ne la traverse après 18 heures.",
+      "Ce soir, j'ai désobéi, et j'ai compris pourquoi ma grand-mère vit seule de l'autre côté."
+    ],
+    "question": "Et toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?",
+    "rappel": "Règle n°7 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle6",
+      "#InThisTown",
+      "#Storytime",
+      "#GrandMere"
+    ]
+  },
+  "twist": "La ligne n'a pas été créée pour séparer le feu de la glace. Il y a trente ans, la grand-mère du narrateur a gelé la moitié de la ville pour arrêter un incendie ; la ligne est son froid qui retient le feu, qu'elle tient seule depuis. Elle a inventé la règle pour que personne ne voie ce que cela lui coûte, et la ville a oublié. La ligne recule parce qu'elle faiblit. Le narrateur traverse, appelle les habitants du côté rouge, et toute la ville porte la ligne avec elle.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle numéro six de la ville : ne traverse jamais la ligne bleue après dix-huit heures."
+    },
+    {
+      "titre": "Deux zones",
+      "texte": "Ma ville est coupée en deux par une frontière lumineuse. Côté rouge : l'air brûle, le ciel est orange, des maisons fument. Côté bleu : neige, glace, brouillard. Chacun reste de son côté."
+    },
+    {
+      "titre": "Grand-mère",
+      "texte": "Moi, j'habite côté rouge. Ma grand-mère, côté bleu. Chaque soir, je la vois à la jumelle. Elle tricote. Elle me fait signe."
+    },
+    {
+      "titre": "La ligne bouge",
+      "texte": "Depuis une semaine, la ligne recule chaque nuit vers le bleu. Les voisins accusent : « Les bleus volent notre chaleur ! » Les autres : « Vous brûlez tout ! »"
+    },
+    {
+      "titre": "Le détail",
+      "texte": "Moi, je regarde. La ligne pulse. Lentement. Comme un cœur. Et chaque pulsation est plus faible. Personne d'autre ne le voit."
+    },
+    {
+      "titre": "Dix-huit heures",
+      "texte": "Dix-sept heures cinquante-neuf. Le feu avance sur ma rue. Côté bleu, la lumière de grand-mère s'éteint. Je cours. Dix-huit heures. Je traverse."
+    },
+    {
+      "titre": "Le froid",
+      "texte": "Le froid me mord. Je la trouve assise dans la neige, les mains sur la ligne, les cheveux blancs de givre. Elle sourit : « Tu as désobéi. Tant mieux. »"
+    },
+    {
+      "titre": "La vérité",
+      "texte": "« Il y a trente ans, un incendie a dévoré la ville. J'ai gelé la moitié pour l'arrêter. La ligne, c'est mon froid qui retient le feu. J'ai inventé la règle pour que personne ne voie ce que ça me coûte. »"
+    },
+    {
+      "titre": "Ensemble",
+      "texte": "Je hurle vers le côté rouge : « Venez ! » Un voisin traverse. Puis dix. Puis toute la rue, des braises dans les mains. La chaleur rejoint son froid. La ligne s'embrase en aurore, et la neige fond en lumière."
+    },
+    {
+      "titre": "L'appel",
+      "texte": "Deviens habitant de la ville : abonne-toi. Règle numéro sept, demain. Et toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?"
+    }
+  ],
+  "cloture": "Et toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": true
+}
