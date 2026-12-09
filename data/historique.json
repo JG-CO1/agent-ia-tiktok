@@ -1754,6 +1754,33 @@
         "permalien": "https://www.instagram.com/reel/DguBj-_OUPY/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-09-2-taste-skill-refonte-page-service",
+      "date": "2026-12-09T13:00:00+01:00",
+      "titre": "Idée à tester : pages de commerce soignées avec Claude",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : des pages web de commerce moins génériques avec taste-skill",
+      "sources": [
+        "https://github.com/Leonxlnx/taste-skill",
+        "https://raw.githubusercontent.com/Leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md"
+      ],
+      "youtube": {
+        "id": "0IfknaoG7Xo",
+        "url": "https://youtube.com/shorts/0IfknaoG7Xo",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7717291739200817175",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18120123443125324",
+        "permalien": "https://www.instagram.com/reel/DguqtoCSA6J/",
+        "statut": "publie"
+      }
     }
   ]
 }

@@ -20,21 +20,12 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-09-1-clipy-enregistreur-ecran-agents",
-      "titre": "Clipy : montre ton écran à Claude Code",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-09T07:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Clipy, enregistreur d'écran open source : Claude Code voit ton écran, tes clics et ta voix. Quel bug tu lui montrerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #clipy #apprendresurtiktok",
-      "commentaire_epingle": "Quel bug tu montrerais en premier à ton agent ?"
-    },
-    {
       "id": "2026-12-09-2-taste-skill-refonte-page-service",
       "titre": "Idée à tester : pages de commerce soignées avec Claude",
       "format": "business",
       "heure_tiktok": "2026-12-09T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Idée à tester : des pages de commerce plus soignées avec Claude Code et taste-skill. Quel commerce de ton quartier en aurait besoin ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #tasteskill #apprendresurtiktok",
       "commentaire_epingle": "Quel commerce de ton quartier aurait besoin d'une page plus soignée ?"
     },
@@ -127,6 +118,15 @@
       "etat": "a_venir",
       "legende": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
       "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
+    },
+    {
+      "id": "2026-12-09-1-clipy-enregistreur-ecran-agents",
+      "titre": "Clipy : montre ton écran à Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-09T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Clipy, enregistreur d'écran open source : Claude Code voit ton écran, tes clics et ta voix. Quel bug tu lui montrerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #clipy #apprendresurtiktok",
+      "commentaire_epingle": "Quel bug tu montrerais en premier à ton agent ?"
     },
     {
       "id": "2026-12-08-3-claude-code-2-1-337-plugin-install",
