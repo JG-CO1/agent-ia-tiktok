@@ -20,26 +20,6 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-09-2-taste-skill-refonte-page-service",
-      "titre": "Idée à tester : pages de commerce soignées avec Claude",
-      "format": "business",
-      "heure_tiktok": "2026-12-09T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Idée à tester : des pages de commerce plus soignées avec Claude Code et taste-skill. Quel commerce de ton quartier en aurait besoin ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #tasteskill #apprendresurtiktok",
-      "commentaire_epingle": "Quel commerce de ton quartier aurait besoin d'une page plus soignée ?"
-    },
-    {
-      "id": "2026-12-09-3-claude-code-2-1-336-recherche-help",
-      "titre": "Claude Code 2.1.336 : recherche dans /help",
-      "format": "actu",
-      "heure_tiktok": "2026-12-09T17:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Claude Code 2.1.336 : tu peux chercher dans /help. Quelle commande tu cherches toujours ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
-      "commentaire_epingle": "Quelle commande tu cherches toujours dans /help ?"
-    },
-    {
       "id": "2026-12-10-1-walle-nettoyage-agents",
       "titre": "walle : nettoie ce que Claude Code laisse",
       "format": "decouverte",
@@ -119,6 +99,24 @@
       "etat": "a_venir",
       "legende": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
       "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
+    },
+    {
+      "id": "2026-12-09-3-claude-code-2-1-336-recherche-help",
+      "titre": "Claude Code 2.1.336 : recherche dans /help",
+      "format": "actu",
+      "heure_tiktok": "2026-12-09T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Claude Code 2.1.336 : tu peux chercher dans /help. Quelle commande tu cherches toujours ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quelle commande tu cherches toujours dans /help ?"
+    },
+    {
+      "id": "2026-12-09-2-taste-skill-refonte-page-service",
+      "titre": "Idée à tester : pages de commerce soignées avec Claude",
+      "format": "business",
+      "heure_tiktok": "2026-12-09T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : des pages de commerce plus soignées avec Claude Code et taste-skill. Quel commerce de ton quartier en aurait besoin ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #tasteskill #apprendresurtiktok",
+      "commentaire_epingle": "Quel commerce de ton quartier aurait besoin d'une page plus soignée ?"
     },
     {
       "id": "2026-12-09-1-clipy-enregistreur-ecran-agents",

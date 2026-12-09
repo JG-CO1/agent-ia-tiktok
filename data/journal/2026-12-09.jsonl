@@ -375,3 +375,6 @@
 {"date":"2026-12-09T18:01:39.218Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-09T18:01:41.049Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-09-3-claude-code-2-1-336-recherche-help)"}
 {"date":"2026-12-09T18:01:41.453Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-09T20:59:49.464Z","niveau":"ok","etape":"stats","message":"68 épisode(s) suivis"}
+{"date":"2026-12-09T20:59:49.941Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-09.md (44 vidéo(s))"}
+{"date":"2026-12-09T20:59:50.399Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 2 brouillon(s) à publier"}
