@@ -1,0 +1,6 @@
+{"date":"2026-12-09T07:15:09.896Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-09T07:15:14.222Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7717199109450631190)"}
+{"date":"2026-12-09T07:18:39.344Z","niveau":"warn","etape":"publication","message":"2026-12-09-1-clipy-enregistreur-ecran-agents : YouTube : encore private (programmée 2026-12-09T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DguBj-_OUPY/"}
+{"date":"2026-12-09T07:18:39.360Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-09T07:18:41.037Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-09T07:18:41.615Z","niveau":"ok","etape":"legendes","message":"72 légende(s) TikTok, dont 3 brouillon(s) à publier"}

@@ -1728,6 +1728,32 @@
         "permalien": "https://www.instagram.com/reel/DgshbOHs504/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-09-1-clipy-enregistreur-ecran-agents",
+      "date": "2026-12-09T09:00:00+01:00",
+      "titre": "Clipy : montre ton écran à Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Clipy : un enregistreur d'écran que Claude Code peut regarder",
+      "sources": [
+        "https://github.com/clipy-recorder/clipy"
+      ],
+      "youtube": {
+        "id": "pRpbUWg_zOk",
+        "url": "https://youtube.com/shorts/pRpbUWg_zOk",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7717199109450631190",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18027293657930032",
+        "permalien": "https://www.instagram.com/reel/DguBj-_OUPY/",
+        "statut": "publie"
+      }
     }
   ]
 }
