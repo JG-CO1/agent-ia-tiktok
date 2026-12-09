@@ -112,6 +112,12 @@ import { preparer as preparerDoudou } from "./conte/doudou/mise";
 import { MondeEnchante, cielEnchante } from "./conte/enchante/Decor";
 import { sonsEnchante } from "./conte/enchante/sons";
 import { preparer as preparerEnchante } from "./conte/enchante/mise";
+import { MondeFrontiere, cielFrontiere } from "./conte/frontiere/Decor";
+import { sonsFrontiere } from "./conte/frontiere/sons";
+import { preparer as preparerFrontiere } from "./conte/frontiere/mise";
+import { MondeImmeuble, cielImmeuble } from "./conte/immeuble/Decor";
+import { sonsImmeuble } from "./conte/immeuble/sons";
+import { preparer as preparerImmeuble } from "./conte/immeuble/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -156,6 +162,8 @@ export const SCENES: Record<string, MiseEnScene> = {
   doudou: { Monde: MondeDoudou, ciel: cielDoudou, sons: sonsDoudou, preparer: preparerDoudou },
   train: { Monde: MondeTrain, ciel: cielTrain, sons: sonsTrain, preparer: preparerTrain },
   enchante: { Monde: MondeEnchante, ciel: cielEnchante, sons: sonsEnchante, preparer: preparerEnchante },
+  frontiere: { Monde: MondeFrontiere, ciel: cielFrontiere, sons: sonsFrontiere, preparer: preparerFrontiere },
+  immeuble: { Monde: MondeImmeuble, ciel: cielImmeuble, sons: sonsImmeuble, preparer: preparerImmeuble },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

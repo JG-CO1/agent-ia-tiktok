@@ -1,0 +1,47 @@
+SCRIPT — Règle n°6 de la ville : ne traverse jamais la ligne bleue après 18 heures
+
+NARRATION INTÉGRALE (264 mots)
+
+Règle numéro six de la ville : ne traverse jamais la ligne bleue après dix-huit heures. Ma ville est coupée en deux par une frontière lumineuse. Côté rouge : l'air brûle, le ciel est orange, des maisons fument. Côté bleu : neige, glace, brouillard. Chacun reste de son côté. Moi, j'habite côté rouge. Ma grand-mère, côté bleu. Chaque soir, je la vois à la jumelle. Elle tricote. Elle me fait signe. Depuis une semaine, la ligne recule chaque nuit vers le bleu. Les voisins accusent : « Les bleus volent notre chaleur ! » Les autres : « Vous brûlez tout ! » Moi, je regarde. La ligne pulse. Lentement. Comme un cœur. Et chaque pulsation est plus faible. Personne d'autre ne le voit. Dix-sept heures cinquante-neuf. Le feu avance sur ma rue. Côté bleu, la lumière de grand-mère s'éteint. Je cours. Dix-huit heures. Je traverse. Le froid me mord. Je la trouve assise dans la neige, les mains sur la ligne, les cheveux blancs de givre. Elle sourit : « Tu as désobéi. Tant mieux. » « Il y a trente ans, un incendie a dévoré la ville. J'ai gelé la moitié pour l'arrêter. La ligne, c'est mon froid qui retient le feu. J'ai inventé la règle pour que personne ne voie ce que ça me coûte. » Je hurle vers le côté rouge : « Venez ! » Un voisin traverse. Puis dix. Puis toute la rue, des braises dans les mains. La chaleur rejoint son froid. La ligne s'embrase en aurore, et la neige fond en lumière. Deviens habitant de la ville : abonne-toi. Règle numéro sept, demain. Et toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?
+
+DÉCOUPAGE SCÈNE PAR SCÈNE
+
+Scène 1 — La règle (0:00.0 → 0:04.8, 4.8 s)
+Règle numéro six de la ville : ne traverse jamais la ligne bleue après dix-huit heures.
+
+Scène 2 — Deux zones (0:04.8 → 0:16.3, 11.6 s)
+Ma ville est coupée en deux par une frontière lumineuse. Côté rouge : l'air brûle, le ciel est orange, des maisons fument. Côté bleu : neige, glace, brouillard. Chacun reste de son côté.
+
+Scène 3 — Grand-mère (0:16.3 → 0:23.3, 7.0 s)
+Moi, j'habite côté rouge. Ma grand-mère, côté bleu. Chaque soir, je la vois à la jumelle. Elle tricote. Elle me fait signe.
+
+Scène 4 — La ligne bouge (0:23.3 → 0:31.3, 8.0 s)
+Depuis une semaine, la ligne recule chaque nuit vers le bleu. Les voisins accusent : « Les bleus volent notre chaleur ! » Les autres : « Vous brûlez tout ! »
+
+Scène 5 — Le détail (0:31.3 → 0:39.3, 8.0 s)
+Moi, je regarde. La ligne pulse. Lentement. Comme un cœur. Et chaque pulsation est plus faible. Personne d'autre ne le voit.
+
+Scène 6 — Dix-huit heures (0:39.3 → 0:46.9, 7.6 s)
+Dix-sept heures cinquante-neuf. Le feu avance sur ma rue. Côté bleu, la lumière de grand-mère s'éteint. Je cours. Dix-huit heures. Je traverse.
+
+Scène 7 — Le froid (0:46.9 → 0:54.9, 8.0 s)
+Le froid me mord. Je la trouve assise dans la neige, les mains sur la ligne, les cheveux blancs de givre. Elle sourit : « Tu as désobéi. Tant mieux. »
+
+Scène 8 — La vérité (0:54.9 → 1:04.8, 9.9 s)
+« Il y a trente ans, un incendie a dévoré la ville. J'ai gelé la moitié pour l'arrêter. La ligne, c'est mon froid qui retient le feu. J'ai inventé la règle pour que personne ne voie ce que ça me coûte. »
+
+Scène 9 — Ensemble (1:04.8 → 1:16.5, 11.7 s)
+Je hurle vers le côté rouge : « Venez ! » Un voisin traverse. Puis dix. Puis toute la rue, des braises dans les mains. La chaleur rejoint son froid. La ligne s'embrase en aurore, et la neige fond en lumière.
+
+Scène 10 — L'appel (1:16.5 → 1:25.3, 8.7 s)
+Deviens habitant de la ville : abonne-toi. Règle numéro sept, demain. Et toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?
+
+TWIST
+La ligne n'a pas été créée pour séparer le feu de la glace. Il y a trente ans, la grand-mère du narrateur a gelé la moitié de la ville pour arrêter un incendie ; la ligne est son froid qui retient le feu, qu'elle tient seule depuis. Elle a inventé la règle pour que personne ne voie ce que cela lui coûte, et la ville a oublié. La ligne recule parce qu'elle faiblit. Le narrateur traverse, appelle les habitants du côté rouge, et toute la ville porte la ligne avec elle.
+
+QUESTION FINALE
+Et toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?
+
+SOUS-TITRES : un mot à la fois, gros, blanc à contour noir épais, centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. La question finale reste affichée sur 2 lignes au plus.
+
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : de 1:16.5 à 1:20.7 (4.2 s), calée sur la phrase « Deviens habitant de la ville : abonne-toi. Règle numéro sept, demain. ». Un bouton rouge arrondi « S'ABONNER » glisse depuis la gauche et fait un léger rebond ; un curseur clique et le bouton passe en gris « ✓ ABONNÉ » ; une cloche jaune apparaît et se balance ; un pouce levé « J'AIME » apparaît et pulse. Placement : bande juste au-dessus des sous-titres, entre 54 % et 67 % de la hauteur, largeur utile 70–908 px sur 1080 (les 12 % de droite et les 20 % du bas restent libres).

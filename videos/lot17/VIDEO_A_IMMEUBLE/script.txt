@@ -1,0 +1,47 @@
+SCRIPT — Dans cet immeuble, chaque enfant reçoit un étage selon son pouvoir… sauf moi
+
+NARRATION INTÉGRALE (246 mots)
+
+Dans cet immeuble, chaque enfant reçoit un étage à sa naissance, selon son pouvoir. Plus il est fort, plus on monte haut. Interdit d'en changer. Ma voisine, étage cinquante, soulève des voitures. Mon cousin, étage quatre-vingts, vole. Moi ? La balance du hall a écrit : zéro. Je vis au rez-de-chaussée, avec maman. Les ascenseurs refusent de me monter. Tout l'immeuble rit : « Zéro ! » Papa : « Cet enfant ? Je ne le connais pas. » Seule maman répète : « Tu es spécial. » Un soir, tout tremble. Les murs se fissurent. Les pouvoirs s'éteignent : la voisine lâche sa voiture, mon cousin tombe du ciel. Les ascenseurs s'arrêtent. Sauf le mien. Sa porte s'ouvre vers le bas. Je descends, seul, dans le sous-sol interdit. Au fond, une balance géante, éteinte. Sur son plateau, une empreinte de main. Celle de maman. Elle me rejoint, essoufflée. « À ta naissance, la balance a lu ton vrai pouvoir. Trop grand : ils t'auraient gardé ici pour toujours. Alors j'ai donné le mien. Tout. J'étais étage cent. » Elle sourit : « Ton pouvoir, c'est de rendre. Zéro, ce n'est pas rien. C'est tout ce que j'ai donné. » Je pose ma main sur la balance. Elle s'allume. Les pouvoirs reviennent, étage après étage. L'immeuble se redresse. Maman, vidée, fragile, me serre dans ses bras. « Je n'ai jamais eu honte de toi. Je te protégeais. Tu n'as jamais été zéro. Tu étais mon étage cent. » Abonne-toi, sinon l'immeuble t'oubliera. Règle numéro sept, demain. Et toi, que donnerais-tu pour protéger quelqu'un qui ne le saura jamais ?
+
+DÉCOUPAGE SCÈNE PAR SCÈNE
+
+Scène 1 — La règle (0:00.0 → 0:07.5, 7.5 s)
+Dans cet immeuble, chaque enfant reçoit un étage à sa naissance, selon son pouvoir. Plus il est fort, plus on monte haut. Interdit d'en changer.
+
+Scène 2 — Les étages (0:07.5 → 0:15.6, 8.1 s)
+Ma voisine, étage cinquante, soulève des voitures. Mon cousin, étage quatre-vingts, vole. Moi ? La balance du hall a écrit : zéro.
+
+Scène 3 — Zéro (0:15.6 → 0:26.7, 11.1 s)
+Je vis au rez-de-chaussée, avec maman. Les ascenseurs refusent de me monter. Tout l'immeuble rit : « Zéro ! » Papa : « Cet enfant ? Je ne le connais pas. » Seule maman répète : « Tu es spécial. »
+
+Scène 4 — La chute (0:26.7 → 0:35.8, 9.1 s)
+Un soir, tout tremble. Les murs se fissurent. Les pouvoirs s'éteignent : la voisine lâche sa voiture, mon cousin tombe du ciel. Les ascenseurs s'arrêtent. Sauf le mien.
+
+Scène 5 — Le sous-sol (0:35.8 → 0:46.1, 10.3 s)
+Sa porte s'ouvre vers le bas. Je descends, seul, dans le sous-sol interdit. Au fond, une balance géante, éteinte. Sur son plateau, une empreinte de main. Celle de maman.
+
+Scène 6 — Le secret (0:46.1 → 0:55.8, 9.6 s)
+Elle me rejoint, essoufflée. « À ta naissance, la balance a lu ton vrai pouvoir. Trop grand : ils t'auraient gardé ici pour toujours. Alors j'ai donné le mien. Tout. J'étais étage cent. »
+
+Scène 7 — Mon pouvoir (0:55.8 → 1:03.5, 7.7 s)
+Elle sourit : « Ton pouvoir, c'est de rendre. Zéro, ce n'est pas rien. C'est tout ce que j'ai donné. » Je pose ma main sur la balance. Elle s'allume.
+
+Scène 8 — Le retour (1:03.5 → 1:07.3, 3.8 s)
+Les pouvoirs reviennent, étage après étage. L'immeuble se redresse.
+
+Scène 9 — Maman (1:07.3 → 1:16.1, 8.8 s)
+Maman, vidée, fragile, me serre dans ses bras. « Je n'ai jamais eu honte de toi. Je te protégeais. Tu n'as jamais été zéro. Tu étais mon étage cent. »
+
+Scène 10 — L'appel (1:16.1 → 1:23.9, 7.9 s)
+Abonne-toi, sinon l'immeuble t'oubliera. Règle numéro sept, demain. Et toi, que donnerais-tu pour protéger quelqu'un qui ne le saura jamais ?
+
+TWIST
+À sa naissance, la balance du hall a lu le vrai pouvoir du narrateur, trop grand : l'immeuble l'aurait gardé au sous-sol pour toujours. Sa mère, alors étage cent, a donné tout son pouvoir pour que la balance écrive « zéro ». Son pouvoir à lui est de rendre : quand l'immeuble s'effondre et que tous les pouvoirs s'éteignent, il pose la main sur la balance et rend à chacun ce qu'on lui a pris. Sa mère n'a jamais eu honte de lui : elle le protégeait.
+
+QUESTION FINALE
+Et toi, que donnerais-tu pour protéger quelqu'un qui ne le saura jamais ?
+
+SOUS-TITRES : un mot à la fois, gros, blanc à contour noir épais, centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. La question finale reste affichée sur 2 lignes au plus.
+
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : de 1:16.0 à 1:20.0 (4.0 s), calée sur la phrase « Abonne-toi, sinon l'immeuble t'oubliera. Règle numéro sept, demain. ». Un bouton rouge arrondi « S'ABONNER » glisse depuis la gauche et fait un léger rebond ; un curseur clique et le bouton passe en gris « ✓ ABONNÉ » ; une cloche jaune apparaît et se balance ; un pouce levé « J'AIME » apparaît et pulse. Placement : bande juste au-dessus des sous-titres, entre 54 % et 67 % de la hauteur, largeur utile 70–908 px sur 1080 (les 12 % de droite et les 20 % du bas restent libres).
