@@ -11,7 +11,7 @@
 import type { CtxGen, PlanGen } from "../../types";
 import { P, entre, lisse, mel, mel3, secousse, viser, type Cam, type V3 } from "../cam";
 import type { EtatConte, FxConte } from "../lib";
-import { FEN, R } from "./histoire";
+import { FEN, R, vehicules } from "./histoire";
 import { tetePos, trouve, type Aff } from "./persos";
 
 type C = CtxGen;
@@ -56,9 +56,9 @@ const [F1, F2, F3, F4] = FEN;
 
 export const PLANS: PlanGen[] = [
   // ============================================================ SCÈNE 1 — la rue : la démarche, l'arrêt net
-  P("s1p1", "Décor : la rue, la supérette au fond, une voiture rouge qui passe, des passants | Personnages : le héros arrive en se déhanchant | Action : « Dans cette ville, tout le monde était normal… » | Caméra : plan large, poussée lente", 0, 0, (c) => {
-    const k = lisse(c.p);
-    return st(c, large([mel(-47, -43, k), 5.2, mel(23, 22, k)], [-38, 2.6, 11], 56, 0.62));
+  P("s1p1", "Décor : la rue, la supérette au fond, une voiture rouge qui passe, des passants | Personnages : le héros arrive en se déhanchant | Action : « Dans cette ville, tout le monde était normal… » | Caméra : plan large qui accompagne le héros", 0, 0, (c) => {
+    const h = tete(c, "heros", [-46, 3, 11.4]);
+    return st(c, large([h[0] + 3.5, 5.0, 23.0], [h[0] + 0.8, 2.0, 11.4], 48, 0.56));
   }),
   P("s1p2", "Personnages : le héros, démarche de star, lunettes de soleil | Action : « …jusqu'à LUI. » | Caméra : devant lui, gros plan qui recule", 0, 9, (c) => {
     const k = lisse(c.p);
@@ -70,7 +70,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s1p4", "Personnages : le héros traverse le cadre en se déhanchant, l'ami le suit des yeux | Action : « …comme ça ? » | Caméra : plan moyen de côté, suit le héros", 0, 13, (c) => {
     const h = tete(c, "heros", [-32, 3, 11.3]);
-    return st(c, large([h[0] + 1.5, 3.6, 21], [h[0] + 0.3, 2.6, 11.3], 48, 0.45));
+    return st(c, large([h[0] + 1.5, 4.2, 21], [h[0] + 0.3, 2.4, 11.3], 48, 0.38));
   }),
   P("s1p5", "Personnages : le héros figé en pleine enjambée, sourire de star | Action : « Je crois que je suis… » | Caméra : gros plan sur lui, immobile", 0, 17, (c) => {
     const k = lisse(c.p);
@@ -166,41 +166,39 @@ export const PLANS: PlanGen[] = [
   }),
   P("s3p9", "Personnages : le héros et ses recrues alignés, « deux pas à droite » | Action : « Deux pas… » | Caméra : plan large de dos, comme un jeu à la troisième personne", 2, 24, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(-34, -33, k), 6.4, mel(2.6, 4.2, k)], [-27, 3.4, 11.4], 52, 0.5));
+    return st(c, large([mel(-29, -27, k), 5.6, 26], [-27, 2.8, 10.8], 58, 0.5));
   }),
   P("s3p10", "Personnages : les recrues glissent de deux pas à gauche | Action : « …à gauche. » | Caméra : plan moyen de dos, plus bas", 2, 28, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(-31, -29, k), 4.8, mel(3.4, 2.6, k)], [-27, 3.0, 11.4], 52, 0.5));
+    return st(c, large([mel(-27, -25.5, k), 5.2, 25], [-27, 2.8, 10.8], 58, 0.5));
   }),
   P("s3p11", "Personnages : le groupe lève les bras | Action : « Les bras. » | Caméra : plan large de face, légèrement plongeant", 2, 31, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(-31, -29, k), 6.4, mel(24, 22, k)], [-27, 2.8, 10.8], 56, 0.5));
+    return st(c, large([mel(-26, -28, k), 5.2, mel(25, 23, k)], [-27, 2.8, 10.8], 56, 0.5));
   }),
   P("s3p12", "Personnages : le groupe tourne sur lui-même d'un demi-tour | Action : « Demi-tour. » | Caméra : plan moyen, tourne avec eux", 2, 33, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(-31, -26, k), 4.6, mel(21, 22, k)], [-27, 2.8, 10.8], 54, 0.5));
+    return st(c, large([mel(-28, -27, k), 5.0, mel(23, 22, k)], [-27, 2.8, 10.8], 56, 0.5));
   }),
   P("s3p13", "Personnages : la pose finale, les quatre alignés, visages joyeux | Action : « Pose. » | Caméra : plan moyen de face, léger recul", 2, 34, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(-27, -27, k), mel(4.2, 5.0, k), mel(20, 24, k)], [-27, 3.0, 10.8], 54, 0.5));
+    return st(c, large([-27, mel(4.6, 5.0, k), mel(21, 25, k)], [-27, 2.8, 10.8], 58, 0.5));
   }),
   P("s3p14", "Personnages : le livreur danse, le colis à bout de bras | Action : « Le livreur a compris le concept. » | Caméra : plan moyen sur le livreur", 2, 36, (c) => {
     const k = lisse(c.p);
-    return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(8.2, 6.6, k), 40, { az: 0.3, sy: 0.46, dc: -0.3 }), { vig: 0.12 });
+    return st(c, large([mel(-27, -24, k), 4.6, mel(24, 22, k)], [-24, 2.6, 11], 48, 0.5));
   }),
   P("s3p15", "Personnages : le colis fait sa petite danse, il saute sur place | Action : « Le colis aussi. » | Caméra : gros plan sur le colis et le livreur", 2, 42, (c) => {
     const k = lisse(c.p);
-    return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(6.0, 5.0, k), 38, { az: 0.2, sy: 0.46, dc: -0.5 }), { vig: 0.12 });
+    return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(6.6, 5.6, k), 40, { monde: 2.62, sy: 0.46, dc: 0.15, dh: 0.1 }), { vig: 0.12 });
   }),
-
-  // ============================================================ SCÈNE 4 — la ville suit, la pose collective (fenêtre 3), le boys band, le gyrophare
   P("s4p1", "Personnages : tous les habitants rejoignent la chorégraphie, la rue danse | Action : « La ville entière suit. » | Caméra : plan large, en diagonale", 3, 0, (c) => {
     const k = lisse(c.p);
     return st(c, large([mel(-48, -46, k), 6.4, mel(25, 23, k)], [-29, 2.4, 9.5], 58, 0.5));
   }),
   P("s4p2", "Personnages : un habitant danse sur les marches de la mairie | Action : « Devant la mairie. » | Caméra : plan large frontal, la mairie en fond", 3, 4, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(8, 14, k), 5.8, mel(22, 20, k)], [14, 3.4, 4], 56, 0.5));
+    return st(c, large([mel(6, 11, k), mel(6.0, 4.4, k), mel(24, 16, k)], [14, mel(5.2, 3.6, k), mel(2, -1.2, k)], mel(52, 36, k), 0.5));
   }),
   P("s4p3", "Personnages : un piéton danse au milieu du passage piéton, une voiture bleue klaxonne | Action : « Au passage piéton. » | Caméra : plan moyen depuis le trottoir", 3, 8, (c) => {
     const k = lisse(c.p);
@@ -208,18 +206,18 @@ export const PLANS: PlanGen[] = [
   }),
   P("s4p5", "Personnages : le livreur, l'air coupable, un colis sous le bras, devant une porte | Action : « Le livreur rate sa livraison… » | Caméra : gros plan sur le livreur, poussée", 3, 11, (c) => {
     const k = lisse(c.p);
-    return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(6.6, 5.4, k), 36, { az: 0.3, sy: 0.46 }), { vig: 0.16 });
+    return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(7.6, 6.4, k), 42, { monde: -0.55, sy: 0.46, dc: 0.15, dh: 0.5 }), { vig: 0.16 });
   }),
   P("s4p6", "Personnages : le livreur pose le colis par terre pour faire une pose, le colis tombe (BONK), un habitant sort de chez lui ; fenêtre 3 : pose collective synchronisée (LE NOUVEAU BOYS BAND DE LA VILLE) | Action : « …pour une pose. » | Caméra : plan moyen, puis caméra basse devant le groupe et zoom arrière", 3, 14, (c) => {
     const T = c.T;
     const ev = EV(c);
     if (T < ev.pose3 + 1.5) {
       const k = lisse(c.p);
-      return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(8.0, 6.4, k), 42, { az: 0.3, sy: 0.46, dc: -0.3 }), { vig: 0.12 });
+      return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(8.4, 7.2, k), 44, { monde: -0.55, sy: 0.46, dc: 0.1, dh: 0.5 }), { vig: 0.12 });
     }
     // fenêtre 3 : caméra basse (mais les visages restent dans le cadre) qui recule
     const k = lisse(entre(T, ev.pose3 + 1.5, F3[1]));
-    return st(c, large([mel(-29, -27, k), mel(2.4, 3.6, k), mel(18, 29, k)], [-27, mel(3.1, 2.8, k), 10.6], mel(52, 58, k), 0.5), { vig: 0.12 });
+    return st(c, large([mel(-29, -27, k), mel(3.0, 4.4, k), mel(22, 31, k)], [-27, 3.0, 10.6], mel(58, 62, k), 0.5), { vig: 0.12 });
   }),
   P("s4p7", "Personnages : les cinq danseurs en ligne, pose de boys band | Action : « Voilà. Un boys band est né. » | Caméra : plan moyen de face, rotation lente", 3, 18, (c) => {
     const k = lisse(c.p);
@@ -233,23 +231,25 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return st(c, visage(c, "ami", [-32.4, 3, 13.2], mel(6.0, 5.0, k), 36, { az: 0.3, sy: 0.46 }), { vig: 0.18 });
   }),
-  P("s4p10", "Décor : la rue au loin, une voiture de police arrive, gyrophare et sirène | Action : « Et là… » | Caméra : plan large depuis la route, la voiture entre dans le champ", 3, 28, (c) => {
+  P("s4p10", "Personnages : le boys band continue sa danse, au loin la sirène monte | Action : « Et là… » | Caméra : plan large de la bande, léger recul", 3, 28, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(8, 4, k), 4.6, 26.5], [mel(-4, -10, k), 2.8, 18.5], 52, 0.5));
+    return st(c, large([mel(-31, -27, k), 5.0, mel(24, 27, k)], [-27, 2.6, 10.6], mel(56, 60, k), 0.52), { vig: 0.14 });
   }),
-  P("s4p11", "Personnages : la voiture de police s'arrête, gyrophare rouge et bleu | Action : « …un gyrophare. » | Caméra : plan rapproché sur la voiture", 3, 31, (c) => {
+  P("s4p11", "Personnages : la voiture de police arrive à toute vitesse et s'arrête, gyrophare rouge et bleu | Action : « …un gyrophare. » | Caméra : panoramique qui suit la voiture", 3, 31, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(2.5, 0.5, k), 3.8, 25.5], [-10, 2.6, 18.5], mel(46, 42, k), 0.48), { vig: 0.16 });
+    const pc = vehicules(EV(c), c.T).find((v) => v.id === "police");
+    const x = Math.max(-10, pc ? pc.x : -10);
+    return st(c, large([x + mel(11, 9, k), 3.8, 28], [x, 2.2, 18.5], 46, 0.52), { vig: 0.16 });
   }),
 
   // ============================================================ SCÈNE 5 — « STOP ! » : l'arrestation
   P("s5p1", "Personnages : le policier descend de la voiture et court vers le groupe, tout le monde se fige en pose | Action : « STOP ! » | Caméra : plan large, le policier traverse la rue", 4, 0, (c) => {
-    const k = lisse(c.p);
-    return st(c, large([mel(-14, -22, k), 4.8, 27], [mel(-18, -25, k), 2.8, 13], 56, 0.5));
+    const h = tete(c, "policier", [-14, 3, 13.8]);
+    return st(c, large([h[0] + 3.5, 4.4, 24], [h[0] - 1.5, 2.4, 13.5], 52, 0.5));
   }),
   P("s5p2", "Personnages : le policier, lunettes de soleil, mine sévère, doigt pointé | Action : « Vous êtes tous arrêtés… » | Caméra : gros plan sur lui", 4, 2, (c) => {
     const k = lisse(c.p);
-    return st(c, visage(c, "policier", [-23.5, 3, 13.8], mel(6.0, 5.0, k), 36, { monde: 0.1, sy: 0.46 }), { vig: 0.18 });
+    return st(c, visage(c, "policier", [-23.5, 3, 13.8], mel(6.0, 5.0, k), 36, { monde: -1.2, sy: 0.46 }), { vig: 0.18 });
   }),
   P("s5p3", "Personnages : les danseurs figés en pose, sueur et yeux écarquillés | Action : « …pour excès de chorégraphie ! » | Caméra : plan moyen sur la bande figée", 4, 9, (c) => {
     const k = lisse(c.p);
@@ -263,7 +263,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return st(c, visage(c, "heros", [-27, 3, 11.2], mel(4.8, 3.9, k), mel(32, 28, k), { az: -0.2, sy: 0.44 }), { vig: 0.24 });
   }),
-  P("s5p6", "Personnages : le policier, inflexible | Action : « Non. » | Caméra : gros plan fixe sur le policier", 4, 20, (c) => st(c, visage(c, "policier", [-23.5, 3, 13.8], 4.8, 32, { monde: -0.9, sy: 0.44 }), { vig: 0.26 })),
+  P("s5p6", "Personnages : le policier, inflexible | Action : « Non. » | Caméra : gros plan fixe sur le policier", 4, 20, (c) => st(c, visage(c, "policier", [-23.5, 3, 13.8], 4.8, 32, { monde: -1.2, sy: 0.44 }), { vig: 0.26 })),
   P("s5p7", "Personnages : le policier, de face, regarde à gauche | Action : « Le policier… » | Caméra : plan moyen, il tourne la tête", 4, 21, (c) => {
     const k = lisse(c.p);
     return st(c, visage(c, "policier", [-23.5, 3, 13.8], mel(7.0, 6.0, k), 40, { az: 0.3, sy: 0.46 }), { vig: 0.16 });
@@ -308,7 +308,7 @@ export const PLANS: PlanGen[] = [
     // zoom brutal sur la pose spectaculaire : en 0,2 s, la caméra se rapproche de lui
     const k = lisse(entre(T, F4[0] + 0.15, F4[0] + 0.4));
     const kk = lisse(entre(T, F4[0] + 0.4, F4[1] + 0.1));
-    return st(c, visage(c, "policier", [-27, 3, 12.6], mel(mel(7.0, 4.6, k), 4.0, kk), mel(mel(42, 32, k), 28, kk), { az: 0.15, sy: 0.5, dc: -0.1 }), { vig: 0.26 });
+    return st(c, visage(c, "policier", [-27, 3, 12.6], mel(mel(8.0, 6.6, k), 6.0, kk), mel(mel(42, 34, k), 32, kk), { az: 0.15, sy: 0.5, dc: -0.2 }), { vig: 0.26 });
   }),
   P("s6p9", "Personnages : toute la ville danse derrière le policier, au centre ; l'ami au premier plan, bras ballants | Action : « La police… » | Caméra : plan large, la rue entière derrière le policier", 5, 14, (c) => {
     const k = lisse(c.p);
@@ -328,7 +328,8 @@ export const PLANS: PlanGen[] = [
   }),
   P("s6p13", "Personnages : toute la ville fait la pose finale derrière l'ami | Action : « …chez moi. » | Caméra : plan moyen, l'ami au premier plan, la pose collective derrière lui ; coupe brutale à la fin", 5, 24, (c) => {
     const k = lisse(c.p);
-    return st(c, large([mel(-36, -35, k), 4.6, mel(21, 20, k)], [-31, 2.9, 12.5], 56, 0.5));
+    const h = tete(c, "ami", [-32.4, 3, 13.2]);
+    return st(c, viser([h[0] - mel(3.4, 3.0, k), h[1] + 0.5, h[2] + mel(5.4, 4.8, k)], h, 40, 0.5, 0.42));
   }),
 ];
 

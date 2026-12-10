@@ -139,6 +139,18 @@ const DECOR: React.FC<PropsDyn> = ({ d, T, cam }) => {
     const k = Math.min(u, uf);
     return { p: [p0[0] - 2.4 * k, Math.max(sol, y), p0[2] - 3.0 * k] as V3, rot: Math.min(u, uf) * 9 };
   })();
+  // repère de la caméra : décalage à droite / en haut, légèrement vers la caméra
+  const fw: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]];
+  const lf = Math.hypot(fw[0], fw[1], fw[2]) || 1;
+  const rg: V3 = [-fw[2] / lf, 0, fw[0] / lf];
+  const rl = Math.hypot(rg[0], rg[2]) || 1;
+  const ra = (a: V3, dx: number, dy: number): V3 => [a[0] + (rg[0] / rl) * dx - (fw[0] / lf) * 1.0, a[1] + dy, a[2] + (rg[2] / rl) * dx - (fw[2] / lf) * 1.0];
+  const OnomaC: React.FC<{ a: V3; dx: number; dy: number; texte: string; u: number; s: number; fond: string; rot: number }> = ({ a, dx, dy, texte, u, s, fond, rot }) => {
+    if (u < 0 || u > 0.9) return null;
+    const dist = Math.hypot(a[0] - cam.pos[0], a[1] - cam.pos[1], a[2] - cam.pos[2]);
+    const f = Math.max(0.4, Math.min(1.2, dist / 11));
+    return <Onoma p={ra(a, dx * f, dy * f)} texte={texte} u={u} dur={0.9} s={s * f * 0.8} fond={fond} rot={rot} />;
+  };
   const hero = trouve(d, "heros", T);
   const cop = trouve(d, "policier", T);
   const hh = hero ? tetePos(hero) : ([-28, 3, 11] as V3);
@@ -174,18 +186,20 @@ const DECOR: React.FC<PropsDyn> = ({ d, T, cam }) => {
       <Eclats p={[hh[0] - 0.4, hh[1] + 1.4, hh[2] + 0.8]} u={T - FEN[2][0]} dur={0.9} n={10} r={3.2} s={1.3} />
       <Eclats p={[hl[0], hl[1] + 1.3, hl[2] + 0.8]} u={T - FEN[2][0] - 0.05} dur={0.8} n={7} r={2.4} s={1.0} />
       <Eclats p={[ch[0], ch[1] + 1.6, ch[2] + 0.9]} u={T - FEN[3][0]} dur={1.0} n={11} r={3.4} s={1.5} />
-      {/* onomatopées */}
-      <Onoma p={[hl[0] - 1.2, hl[1] + 1.9, hl[2] + 1.2]} texte="BONK !" u={T - ev.colisTombe} dur={0.9} s={2.2} fond="#FFD23F" rot={-0.1} />
-      <Onoma p={[hl[0] + 1.6, hl[1] + 1.5, hl[2] + 1.0]} texte="BOING !" u={T - ev.colisSaute} dur={0.9} s={2.0} fond="#7FD0FF" rot={0.1} />
-      <Onoma p={[ch[0] + 1.8, ch[1] + 1.0, ch[2] + 1.0]} texte="RRRIP !" u={T - ev.dechire - 0.1} dur={0.9} s={2.0} fond="#FF5A9A" rot={0.1} />
-      <Coeurs p={[ch[0] - 0.3, ch[1] + 0.2, ch[2] + 1.0]} u={T - ev.dechire - 0.55} dur={1.6} s={1.0} n={6} />
-      <Onoma p={[tpos("polp", 1.6)[0] - 1.2, tpos("polp", 1.6)[1], tpos("polp", 1.6)[2] + 0.8]} texte="SLURP" u={T - ev.cafe} dur={0.9} s={1.6} fond="#FFFFFF" rot={0.05} />
-      {/* bulles de chat de jeu RP */}
+      {/* onomatopées : placées par rapport à la caméra (à droite / à gauche et au-dessus de la tête), jamais coupées par un bord */}
+      <OnomaC a={hl} dx={-0.7} dy={2.0} texte="BONK !" u={T - ev.colisTombe} s={2.0} fond="#FFD23F" rot={-0.1} />
+      <OnomaC a={hl} dx={0.7} dy={2.0} texte="BOING !" u={T - ev.colisSaute} s={1.8} fond="#7FD0FF" rot={0.1} />
+      <OnomaC a={ch} dx={0.9} dy={0.9} texte="RRRIP !" u={T - ev.dechire - 0.1} s={1.9} fond="#FF5A9A" rot={0.1} />
+      <Coeurs p={ra(ch, -1.4, 0.2)} u={T - ev.dechire - 0.55} dur={1.6} s={1.0} n={6} />
+      <OnomaC a={tpos("polp", 0)} dx={0.2} dy={1.5} texte="SLURP" u={T - ev.cafe} s={1.5} fond="#FFFFFF" rot={0.05} />
+      {/* bulles de chat de jeu RP (seulement en plan large : sinon elles sortiraient du cadre) */}
       {bulles(ev).map((b, i) => {
         const h = tpos(b.qui, 1.6);
+        const dist = Math.hypot(h[0] - cam.pos[0], h[1] - cam.pos[1], h[2] - cam.pos[2]);
+        if (dist < 11) return null;
         return <BulleChat key={i} p={h} texte={b.texte} u={T - b.t0} dur={b.t1 - b.t0} s={1.3} />;
       })}
-      <Soleil cam={cam.pos} T={T} o={1} />
+      <Soleil cam={[cam.pos[0] + (0.18 - 0.34) * 330, cam.pos[1] + (0.93 - 0.5) * 330, cam.pos[2] + (-0.32 + 0.8) * 330]} T={T} o={1} />
     </>
   );
 };

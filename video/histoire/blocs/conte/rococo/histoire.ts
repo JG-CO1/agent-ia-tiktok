@@ -390,7 +390,7 @@ export function vehicules(ev: Record<string, number>, T: number): Vh[] {
   const v3 = trajet(T, [[ev.pieton - 2.4, -52, "lin"], [ev.pieton + 0.6, -14, "out"], [56.0, -14, "lin"], [58.4, 40, "in"]]);
   if (v3) out.push({ id: "v3", type: "voiture", couleur: "#2F7BE8", x: v3.x, z: R.sud, ry: 0, v: v3.v });
   // la voiture de police : entre à toute vitesse, freine, gyrophare et sirène
-  const pc = trajet(T, [[ev.voiturePolice, 92, "lin"], [ev.gyro + 0.15, 12, "lin"], [ev.arrivee, -10, "out"]]);
+  const pc = trajet(T, [[ev.voiturePolice, 92, "lin"], [ev.gyro + 0.15, 12, "lin"], [ev.arrivee, -10, "out"], [200, -10, "lin"]]);
   if (pc) out.push({ id: "police", type: "police", couleur: "#FFFFFF", x: pc.x, z: R.nord, ry: PI, v: pc.v, sirene: 1 });
   return out;
 }

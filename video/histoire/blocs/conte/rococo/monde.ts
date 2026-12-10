@@ -159,10 +159,10 @@ function supérette(B: B, pann: Panneau[]) {
   pann.push({ tex: "ens-sup", p: [x, 9.4, front + 0.6], w: 20, h: 2.7 });
   // caddies et plantes devant
   for (let k = 0; k < 3; k++) {
-    const cx = x + w / 2 - 3.6 + k * 0.5;
-    b.boite([cx, 1.5, 6.3 + k * 0.15], [1.7, 0.9, 2.4], "#B7C4D2");
-    b.boite([cx, 0.5, 6.3 + k * 0.15], [1.5, 0.5, 2.2], "#8E9EB0");
-    b.boite([cx, 2.4, 5.2 + k * 0.15], [1.7, 0.2, 0.2], "#FF6B6B");
+    const cx = x + w / 2 - 1.4 - k * 0.5;
+    b.boite([cx, 1.5, 4.9 + k * 0.15], [1.7, 0.9, 2.4], "#B7C4D2");
+    b.boite([cx, 0.5, 4.9 + k * 0.15], [1.5, 0.5, 2.2], "#8E9EB0");
+    b.boite([cx, 2.4, 3.9 + k * 0.15], [1.7, 0.2, 0.2], "#FF6B6B");
   }
   b.boite([x - w / 2 - 0.4, 0.8, 5.6], [1.6, 1.6, 1.6], "#8A5A36");
   buisson(B, x - w / 2 - 0.4, 5.6, 0.8, 1);
@@ -274,7 +274,7 @@ function ville(): { geo: SceneGeo; pann: Panneau[] } {
     maison(B, 140, -20 + k * 22, -PI / 2, 16, 14, 11 + (k % 2) * 2, pick(MURS, k + 6), pick(TOITS, k + 4), k + 90, { sansPorte: true });
   }
   // arbres, lampadaires, bancs, poubelles
-  [[-72, 12.2], [-44, 12.4], [1, 12.4], [32, 12.2], [62, 12.2], [-80, 36], [-40, 36.4], [4, 36.4], [48, 36.4], [86, 36.4]].forEach(([ax, az], i) => arbre(B, ax, az, 0.95 + (i % 3) * 0.08, i));
+  [[-72, 12.2], [1, 12.4], [32, 12.2], [62, 12.2], [-80, 36], [-40, 36.4], [4, 36.4], [48, 36.4], [86, 36.4]].forEach(([ax, az], i) => arbre(B, ax, az, 0.95 + (i % 3) * 0.08, i));
   for (const lx of [-66, -48, -14, 24, 58, 84]) lampadaire(B, lx, 13.0, 7);
   for (const lx of [-72, -24, 20, 66]) lampadaire(B, lx, 33.2, 7);
   banc(B, -48, 12.2, PI, "#8A5A36");
