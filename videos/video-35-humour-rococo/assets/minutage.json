@@ -1,0 +1,1292 @@
+{
+  "duree": 84.472166,
+  "mots": [
+    {
+      "texte": "Dans",
+      "debut": 0.16999999999999998,
+      "fin": 0.41000000000000003,
+      "scene": 0
+    },
+    {
+      "texte": "cette",
+      "debut": 0.46299999999999997,
+      "fin": 0.57,
+      "scene": 0
+    },
+    {
+      "texte": "ville,",
+      "debut": 0.65,
+      "fin": 1.13,
+      "scene": 0
+    },
+    {
+      "texte": "tout",
+      "debut": 1.21,
+      "fin": 1.29,
+      "scene": 0
+    },
+    {
+      "texte": "le",
+      "debut": 1.33,
+      "fin": 1.3800000000000001,
+      "scene": 0
+    },
+    {
+      "texte": "monde",
+      "debut": 1.4100000000000001,
+      "fin": 1.5300000000000002,
+      "scene": 0
+    },
+    {
+      "texte": "était",
+      "debut": 1.6099999999999999,
+      "fin": 1.77,
+      "scene": 0
+    },
+    {
+      "texte": "normal…",
+      "debut": 2.0100000000000002,
+      "fin": 2.81,
+      "scene": 0
+    },
+    {
+      "texte": "jusqu'à",
+      "debut": 2.89,
+      "fin": 3.21,
+      "scene": 0
+    },
+    {
+      "texte": "lui.",
+      "debut": 3.29,
+      "fin": 3.77,
+      "scene": 0
+    },
+    {
+      "texte": "Frère,",
+      "debut": 4.19,
+      "fin": 4.83,
+      "scene": 0
+    },
+    {
+      "texte": "pourquoi",
+      "debut": 4.91,
+      "fin": 5.07,
+      "scene": 0
+    },
+    {
+      "texte": "tu",
+      "debut": 5.15,
+      "fin": 5.23,
+      "scene": 0
+    },
+    {
+      "texte": "marches",
+      "debut": 5.283,
+      "fin": 5.430000000000001,
+      "scene": 0
+    },
+    {
+      "texte": "comme",
+      "debut": 5.470000000000001,
+      "fin": 5.63,
+      "scene": 0
+    },
+    {
+      "texte": "ça",
+      "debut": 5.71,
+      "fin": 5.79,
+      "scene": 0
+    },
+    {
+      "texte": "?",
+      "debut": 5.91,
+      "fin": 6.19,
+      "scene": 0
+    },
+    {
+      "texte": "Je",
+      "debut": 6.74,
+      "fin": 6.9,
+      "scene": 0
+    },
+    {
+      "texte": "crois",
+      "debut": 6.98,
+      "fin": 7.22,
+      "scene": 0
+    },
+    {
+      "texte": "que",
+      "debut": 7.3,
+      "fin": 7.38,
+      "scene": 0
+    },
+    {
+      "texte": "je",
+      "debut": 7.46,
+      "fin": 7.54,
+      "scene": 0
+    },
+    {
+      "texte": "suis",
+      "debut": 7.62,
+      "fin": 7.78,
+      "scene": 0
+    },
+    {
+      "texte": "d'humeur",
+      "debut": 7.82,
+      "fin": 8.26,
+      "scene": 0
+    },
+    {
+      "texte": "rococo.",
+      "debut": 8.42,
+      "fin": 9.379999999999999,
+      "scene": 0
+    },
+    {
+      "texte": "Silence",
+      "debut": 9.799999999999999,
+      "fin": 10.44,
+      "scene": 1
+    },
+    {
+      "texte": "gênant.",
+      "debut": 10.6,
+      "fin": 11.479999999999999,
+      "scene": 1
+    },
+    {
+      "texte": "Mais",
+      "debut": 14.129999999999999,
+      "fin": 14.29,
+      "scene": 1
+    },
+    {
+      "texte": "frérot,",
+      "debut": 14.37,
+      "fin": 15.01,
+      "scene": 1
+    },
+    {
+      "texte": "on",
+      "debut": 15.089999999999998,
+      "fin": 15.17,
+      "scene": 1
+    },
+    {
+      "texte": "est",
+      "debut": 15.209999999999999,
+      "fin": 15.26,
+      "scene": 1
+    },
+    {
+      "texte": "devant",
+      "debut": 15.329999999999998,
+      "fin": 15.489999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "le",
+      "debut": 15.53,
+      "fin": 15.58,
+      "scene": 1
+    },
+    {
+      "texte": "Lidl.",
+      "debut": 15.649999999999999,
+      "fin": 16.53,
+      "scene": 1
+    },
+    {
+      "texte": "Un",
+      "debut": 16.95,
+      "fin": 17.11,
+      "scene": 1
+    },
+    {
+      "texte": "mec",
+      "debut": 17.189999999999998,
+      "fin": 17.349999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "seul",
+      "debut": 17.43,
+      "fin": 17.669999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "qui",
+      "debut": 17.75,
+      "fin": 17.83,
+      "scene": 1
+    },
+    {
+      "texte": "danse,",
+      "debut": 17.95,
+      "fin": 18.63,
+      "scene": 1
+    },
+    {
+      "texte": "c'est",
+      "debut": 18.669999999999998,
+      "fin": 18.79,
+      "scene": 1
+    },
+    {
+      "texte": "triste.",
+      "debut": 18.87,
+      "fin": 19.59,
+      "scene": 1
+    },
+    {
+      "texte": "Il",
+      "debut": 19.959999999999997,
+      "fin": 20.119999999999997,
+      "scene": 1
+    },
+    {
+      "texte": "me",
+      "debut": 20.199999999999996,
+      "fin": 20.279999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "faut",
+      "debut": 20.319999999999997,
+      "fin": 20.439999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "un",
+      "debut": 20.519999999999996,
+      "fin": 20.599999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "groupe.",
+      "debut": 20.639999999999997,
+      "fin": 21.4,
+      "scene": 1
+    },
+    {
+      "texte": "Toi,",
+      "debut": 21.7,
+      "fin": 22.18,
+      "scene": 2
+    },
+    {
+      "texte": "le",
+      "debut": 22.22,
+      "fin": 22.27,
+      "scene": 2
+    },
+    {
+      "texte": "livreur.",
+      "debut": 22.34,
+      "fin": 22.9,
+      "scene": 2
+    },
+    {
+      "texte": "Toi,",
+      "debut": 23.22,
+      "fin": 23.62,
+      "scene": 2
+    },
+    {
+      "texte": "le",
+      "debut": 23.66,
+      "fin": 23.71,
+      "scene": 2
+    },
+    {
+      "texte": "policier.",
+      "debut": 23.779999999999998,
+      "fin": 24.58,
+      "scene": 2
+    },
+    {
+      "texte": "Et",
+      "debut": 24.66,
+      "fin": 24.74,
+      "scene": 2
+    },
+    {
+      "texte": "toi,",
+      "debut": 24.86,
+      "fin": 25.22,
+      "scene": 2
+    },
+    {
+      "texte": "le",
+      "debut": 25.259999999999998,
+      "fin": 25.31,
+      "scene": 2
+    },
+    {
+      "texte": "mec",
+      "debut": 25.38,
+      "fin": 25.54,
+      "scene": 2
+    },
+    {
+      "texte": "du",
+      "debut": 25.58,
+      "fin": 25.63,
+      "scene": 2
+    },
+    {
+      "texte": "bus.",
+      "debut": 25.7,
+      "fin": 26.34,
+      "scene": 2
+    },
+    {
+      "texte": "Je",
+      "debut": 26.56,
+      "fin": 26.72,
+      "scene": 2
+    },
+    {
+      "texte": "suis",
+      "debut": 26.799999999999997,
+      "fin": 26.959999999999997,
+      "scene": 2
+    },
+    {
+      "texte": "en",
+      "debut": 27.04,
+      "fin": 27.119999999999997,
+      "scene": 2
+    },
+    {
+      "texte": "pause.",
+      "debut": 27.32,
+      "fin": 27.84,
+      "scene": 2
+    },
+    {
+      "texte": "Plus",
+      "debut": 27.919207999999998,
+      "fin": 28.159207999999996,
+      "scene": 2
+    },
+    {
+      "texte": "maintenant.",
+      "debut": 28.279207999999997,
+      "fin": 28.959207999999997,
+      "scene": 2
+    },
+    {
+      "texte": "Mais",
+      "debut": 29.179208,
+      "fin": 29.339208,
+      "scene": 2
+    },
+    {
+      "texte": "j'ai",
+      "debut": 29.419207999999998,
+      "fin": 29.579207999999998,
+      "scene": 2
+    },
+    {
+      "texte": "un",
+      "debut": 29.619208,
+      "fin": 29.669208,
+      "scene": 2
+    },
+    {
+      "texte": "colis",
+      "debut": 29.739207999999998,
+      "fin": 30.139208,
+      "scene": 2
+    },
+    {
+      "texte": "!",
+      "debut": 30.219208,
+      "fin": 30.459208,
+      "scene": 2
+    },
+    {
+      "texte": "Garde-le.",
+      "debut": 30.525916,
+      "fin": 31.565915999999998,
+      "scene": 2
+    },
+    {
+      "texte": "Deux",
+      "debut": 34.065915999999994,
+      "fin": 34.305915999999996,
+      "scene": 2
+    },
+    {
+      "texte": "pas",
+      "debut": 34.385915999999995,
+      "fin": 34.46591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "à",
+      "debut": 34.50591599999999,
+      "fin": 34.55591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "droite.",
+      "debut": 34.625916,
+      "fin": 35.265916,
+      "scene": 2
+    },
+    {
+      "texte": "Deux",
+      "debut": 35.50591599999999,
+      "fin": 35.665915999999996,
+      "scene": 2
+    },
+    {
+      "texte": "à",
+      "debut": 35.82591599999999,
+      "fin": 35.87591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "gauche.",
+      "debut": 35.905916,
+      "fin": 36.54591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "Les",
+      "debut": 36.705915999999995,
+      "fin": 36.78591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "bras.",
+      "debut": 36.86591599999999,
+      "fin": 37.345915999999995,
+      "scene": 2
+    },
+    {
+      "texte": "Demi-tour.",
+      "debut": 37.585916,
+      "fin": 38.425915999999994,
+      "scene": 2
+    },
+    {
+      "texte": "Pose.",
+      "debut": 38.625916,
+      "fin": 39.345915999999995,
+      "scene": 2
+    },
+    {
+      "texte": "Le",
+      "debut": 39.565915999999994,
+      "fin": 39.72591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "livreur",
+      "debut": 39.805915999999996,
+      "fin": 40.125916,
+      "scene": 2
+    },
+    {
+      "texte": "a",
+      "debut": 40.205915999999995,
+      "fin": 40.28591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "compris",
+      "debut": 40.36591599999999,
+      "fin": 40.60591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "le",
+      "debut": 40.64591599999999,
+      "fin": 40.69591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "concept.",
+      "debut": 40.765916,
+      "fin": 41.565915999999994,
+      "scene": 2
+    },
+    {
+      "texte": "Le",
+      "debut": 41.60591599999999,
+      "fin": 41.65591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "colis",
+      "debut": 41.72591599999999,
+      "fin": 41.96591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "aussi.",
+      "debut": 42.04591599999999,
+      "fin": 42.60591599999999,
+      "scene": 2
+    },
+    {
+      "texte": "La",
+      "debut": 42.925915999999994,
+      "fin": 43.08591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "ville",
+      "debut": 43.165915999999996,
+      "fin": 43.40591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "entière",
+      "debut": 43.565915999999994,
+      "fin": 44.04591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "suit.",
+      "debut": 44.125916,
+      "fin": 44.445916,
+      "scene": 3
+    },
+    {
+      "texte": "Devant",
+      "debut": 44.925915999999994,
+      "fin": 45.165915999999996,
+      "scene": 3
+    },
+    {
+      "texte": "la",
+      "debut": 45.205915999999995,
+      "fin": 45.25591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "mairie.",
+      "debut": 45.32591599999999,
+      "fin": 45.72591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "Au",
+      "debut": 46.04591599999999,
+      "fin": 46.125916,
+      "scene": 3
+    },
+    {
+      "texte": "passage",
+      "debut": 46.205915999999995,
+      "fin": 46.445916,
+      "scene": 3
+    },
+    {
+      "texte": "piéton.",
+      "debut": 46.525915999999995,
+      "fin": 47.165915999999996,
+      "scene": 3
+    },
+    {
+      "texte": "Le",
+      "debut": 47.43591599999999,
+      "fin": 47.59591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "livreur",
+      "debut": 47.71591599999999,
+      "fin": 48.07591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "rate",
+      "debut": 48.23591599999999,
+      "fin": 48.47591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "sa",
+      "debut": 48.55591599999999,
+      "fin": 48.635915999999995,
+      "scene": 3
+    },
+    {
+      "texte": "livraison",
+      "debut": 48.71591599999999,
+      "fin": 49.11591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "pour",
+      "debut": 49.19591599999999,
+      "fin": 49.275915999999995,
+      "scene": 3
+    },
+    {
+      "texte": "une",
+      "debut": 49.35591599999999,
+      "fin": 49.43591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "pose.",
+      "debut": 49.51591599999999,
+      "fin": 50.15591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "Voilà.",
+      "debut": 53.025915999999995,
+      "fin": 53.585916,
+      "scene": 3
+    },
+    {
+      "texte": "Un",
+      "debut": 53.745915999999994,
+      "fin": 53.905916,
+      "scene": 3
+    },
+    {
+      "texte": "boys",
+      "debut": 53.985915999999996,
+      "fin": 54.225916,
+      "scene": 3
+    },
+    {
+      "texte": "band",
+      "debut": 54.305915999999996,
+      "fin": 54.545916,
+      "scene": 3
+    },
+    {
+      "texte": "est",
+      "debut": 54.625916,
+      "fin": 54.78591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "né.",
+      "debut": 54.905916,
+      "fin": 55.185916,
+      "scene": 3
+    },
+    {
+      "texte": "Personne",
+      "debut": 55.345915999999995,
+      "fin": 55.745915999999994,
+      "scene": 3
+    },
+    {
+      "texte": "n'avait",
+      "debut": 55.78591599999999,
+      "fin": 55.985915999999996,
+      "scene": 3
+    },
+    {
+      "texte": "rien",
+      "debut": 56.065915999999994,
+      "fin": 56.225916,
+      "scene": 3
+    },
+    {
+      "texte": "demandé.",
+      "debut": 56.345915999999995,
+      "fin": 56.86591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "Et",
+      "debut": 57.235915999999996,
+      "fin": 57.39591599999999,
+      "scene": 3
+    },
+    {
+      "texte": "là…",
+      "debut": 57.555915999999996,
+      "fin": 58.115916,
+      "scene": 3
+    },
+    {
+      "texte": "un",
+      "debut": 58.195916,
+      "fin": 58.275915999999995,
+      "scene": 3
+    },
+    {
+      "texte": "gyrophare.",
+      "debut": 58.35591599999999,
+      "fin": 59.235915999999996,
+      "scene": 3
+    },
+    {
+      "texte": "STOP",
+      "debut": 60.355916,
+      "fin": 60.755916,
+      "scene": 4
+    },
+    {
+      "texte": "!",
+      "debut": 61.075916,
+      "fin": 61.128916000000004,
+      "scene": 4
+    },
+    {
+      "texte": "Vous",
+      "debut": 61.182916,
+      "fin": 61.235916,
+      "scene": 4
+    },
+    {
+      "texte": "êtes",
+      "debut": 61.355916,
+      "fin": 61.475916,
+      "scene": 4
+    },
+    {
+      "texte": "tous",
+      "debut": 61.555916,
+      "fin": 61.715916,
+      "scene": 4
+    },
+    {
+      "texte": "arrêtés",
+      "debut": 61.835916,
+      "fin": 62.115916,
+      "scene": 4
+    },
+    {
+      "texte": "pour",
+      "debut": 62.195916000000004,
+      "fin": 62.275916,
+      "scene": 4
+    },
+    {
+      "texte": "excès",
+      "debut": 62.395916,
+      "fin": 62.595916,
+      "scene": 4
+    },
+    {
+      "texte": "de",
+      "debut": 62.635916,
+      "fin": 62.685916,
+      "scene": 4
+    },
+    {
+      "texte": "chorégraphie",
+      "debut": 62.755916,
+      "fin": 63.235916,
+      "scene": 4
+    },
+    {
+      "texte": "!",
+      "debut": 63.315916,
+      "fin": 63.555916,
+      "scene": 4
+    },
+    {
+      "texte": "Monsieur,",
+      "debut": 63.736666,
+      "fin": 64.45666600000001,
+      "scene": 4
+    },
+    {
+      "texte": "on",
+      "debut": 64.53666600000001,
+      "fin": 64.69666600000001,
+      "scene": 4
+    },
+    {
+      "texte": "peut",
+      "debut": 64.73666600000001,
+      "fin": 64.856666,
+      "scene": 4
+    },
+    {
+      "texte": "au",
+      "debut": 64.89666600000001,
+      "fin": 64.94666600000001,
+      "scene": 4
+    },
+    {
+      "texte": "moins",
+      "debut": 65.016666,
+      "fin": 65.17666600000001,
+      "scene": 4
+    },
+    {
+      "texte": "finir",
+      "debut": 65.25666600000001,
+      "fin": 65.416666,
+      "scene": 4
+    },
+    {
+      "texte": "le",
+      "debut": 65.496666,
+      "fin": 65.576666,
+      "scene": 4
+    },
+    {
+      "texte": "refrain",
+      "debut": 65.656666,
+      "fin": 65.97666600000001,
+      "scene": 4
+    },
+    {
+      "texte": "?",
+      "debut": 66.056666,
+      "fin": 66.296666,
+      "scene": 4
+    },
+    {
+      "texte": "Non.",
+      "debut": 66.716666,
+      "fin": 67.356666,
+      "scene": 4
+    },
+    {
+      "texte": "Le",
+      "debut": 67.941916,
+      "fin": 68.101916,
+      "scene": 4
+    },
+    {
+      "texte": "policier",
+      "debut": 68.14191600000001,
+      "fin": 68.581916,
+      "scene": 4
+    },
+    {
+      "texte": "vérifie",
+      "debut": 68.661916,
+      "fin": 69.06191600000001,
+      "scene": 4
+    },
+    {
+      "texte": "que",
+      "debut": 69.14191600000001,
+      "fin": 69.381916,
+      "scene": 4
+    },
+    {
+      "texte": "personne",
+      "debut": 69.581916,
+      "fin": 69.86191600000001,
+      "scene": 4
+    },
+    {
+      "texte": "ne",
+      "debut": 69.901916,
+      "fin": 69.951916,
+      "scene": 4
+    },
+    {
+      "texte": "le",
+      "debut": 69.98191600000001,
+      "fin": 70.03191600000001,
+      "scene": 4
+    },
+    {
+      "texte": "regarde.",
+      "debut": 70.101916,
+      "fin": 70.821916,
+      "scene": 4
+    },
+    {
+      "texte": "Bon.",
+      "debut": 71.441916,
+      "fin": 72.081916,
+      "scene": 5
+    },
+    {
+      "texte": "Mais",
+      "debut": 72.161916,
+      "fin": 72.241916,
+      "scene": 5
+    },
+    {
+      "texte": "moi,",
+      "debut": 72.28191600000001,
+      "fin": 72.72191600000001,
+      "scene": 5
+    },
+    {
+      "texte": "je",
+      "debut": 72.801916,
+      "fin": 72.881916,
+      "scene": 5
+    },
+    {
+      "texte": "prends",
+      "debut": 72.961916,
+      "fin": 73.068916,
+      "scene": 5
+    },
+    {
+      "texte": "le",
+      "debut": 73.09491600000001,
+      "fin": 73.14491600000001,
+      "scene": 5
+    },
+    {
+      "texte": "centre.",
+      "debut": 73.20191600000001,
+      "fin": 73.84191600000001,
+      "scene": 5
+    },
+    {
+      "texte": "Il",
+      "debut": 73.892166,
+      "fin": 74.132166,
+      "scene": 5
+    },
+    {
+      "texte": "danse.",
+      "debut": 74.212166,
+      "fin": 74.892166,
+      "scene": 5
+    },
+    {
+      "texte": "Mieux",
+      "debut": 75.092166,
+      "fin": 75.332166,
+      "scene": 5
+    },
+    {
+      "texte": "que",
+      "debut": 75.412166,
+      "fin": 75.57216600000001,
+      "scene": 5
+    },
+    {
+      "texte": "tout",
+      "debut": 75.65216600000001,
+      "fin": 75.732166,
+      "scene": 5
+    },
+    {
+      "texte": "le",
+      "debut": 75.812166,
+      "fin": 75.892166,
+      "scene": 5
+    },
+    {
+      "texte": "monde.",
+      "debut": 75.972166,
+      "fin": 76.532166,
+      "scene": 5
+    },
+    {
+      "texte": "La",
+      "debut": 79.002166,
+      "fin": 79.162166,
+      "scene": 5
+    },
+    {
+      "texte": "police",
+      "debut": 79.242166,
+      "fin": 79.562166,
+      "scene": 5
+    },
+    {
+      "texte": "est",
+      "debut": 79.642166,
+      "fin": 79.882166,
+      "scene": 5
+    },
+    {
+      "texte": "officiellement",
+      "debut": 80.002166,
+      "fin": 80.602166,
+      "scene": 5
+    },
+    {
+      "texte": "d'humeur",
+      "debut": 80.642166,
+      "fin": 81.002166,
+      "scene": 5
+    },
+    {
+      "texte": "rococo.",
+      "debut": 81.162166,
+      "fin": 82.122166,
+      "scene": 5
+    },
+    {
+      "texte": "J'aurais",
+      "debut": 82.57216600000001,
+      "fin": 82.892166,
+      "scene": 5
+    },
+    {
+      "texte": "dû",
+      "debut": 82.97216600000002,
+      "fin": 83.05216600000001,
+      "scene": 5
+    },
+    {
+      "texte": "rester",
+      "debut": 83.092166,
+      "fin": 83.372166,
+      "scene": 5
+    },
+    {
+      "texte": "chez",
+      "debut": 83.452166,
+      "fin": 83.532166,
+      "scene": 5
+    },
+    {
+      "texte": "moi.",
+      "debut": 83.61216600000002,
+      "fin": 84.172166,
+      "scene": 5
+    }
+  ],
+  "scenes": [
+    {
+      "debut": 0,
+      "fin": 9.799999999999999
+    },
+    {
+      "debut": 9.799999999999999,
+      "fin": 21.7
+    },
+    {
+      "debut": 21.7,
+      "fin": 42.925915999999994
+    },
+    {
+      "debut": 42.925915999999994,
+      "fin": 60.355916
+    },
+    {
+      "debut": 60.355916,
+      "fin": 71.441916
+    },
+    {
+      "debut": 71.441916,
+      "fin": 84.672166
+    }
+  ],
+  "repliques": [
+    {
+      "qui": "narrateur",
+      "scene": 0,
+      "debut": 0.16999999999999998,
+      "fin": 4.0200000000000005,
+      "mot0": 0,
+      "mot1": 9
+    },
+    {
+      "qui": "ami",
+      "scene": 0,
+      "debut": 4.19,
+      "fin": 6.44,
+      "mot0": 10,
+      "mot1": 16
+    },
+    {
+      "qui": "heros",
+      "scene": 0,
+      "debut": 6.74,
+      "fin": 9.63,
+      "mot0": 17,
+      "mot1": 23
+    },
+    {
+      "qui": "narrateur",
+      "scene": 1,
+      "debut": 9.799999999999999,
+      "fin": 11.73,
+      "mot0": 24,
+      "mot1": 25
+    },
+    {
+      "qui": "ami",
+      "scene": 1,
+      "debut": 14.129999999999999,
+      "fin": 16.78,
+      "mot0": 26,
+      "mot1": 32
+    },
+    {
+      "qui": "narrateur",
+      "scene": 1,
+      "debut": 16.95,
+      "fin": 19.84,
+      "mot0": 33,
+      "mot1": 39
+    },
+    {
+      "qui": "heros",
+      "scene": 1,
+      "debut": 19.959999999999997,
+      "fin": 21.649999999999995,
+      "mot0": 40,
+      "mot1": 44
+    },
+    {
+      "qui": "heros",
+      "scene": 2,
+      "debut": 21.7,
+      "fin": 26.589999999999996,
+      "mot0": 45,
+      "mot1": 56
+    },
+    {
+      "qui": "policier_pause",
+      "scene": 2,
+      "debut": 26.56,
+      "fin": 28.089999999999996,
+      "mot0": 57,
+      "mot1": 60
+    },
+    {
+      "qui": "heros",
+      "scene": 2,
+      "debut": 27.919207999999998,
+      "fin": 29.209207999999997,
+      "mot0": 61,
+      "mot1": 62
+    },
+    {
+      "qui": "livreur",
+      "scene": 2,
+      "debut": 29.179208,
+      "fin": 30.709207999999997,
+      "mot0": 63,
+      "mot1": 67
+    },
+    {
+      "qui": "heros",
+      "scene": 2,
+      "debut": 30.525916,
+      "fin": 31.815915999999998,
+      "mot0": 68,
+      "mot1": 68
+    },
+    {
+      "qui": "heros",
+      "scene": 2,
+      "debut": 34.065915999999994,
+      "fin": 39.595915999999995,
+      "mot0": 69,
+      "mot1": 79
+    },
+    {
+      "qui": "narrateur",
+      "scene": 2,
+      "debut": 39.565915999999994,
+      "fin": 42.85591599999999,
+      "mot0": 80,
+      "mot1": 88
+    },
+    {
+      "qui": "narrateur",
+      "scene": 3,
+      "debut": 42.925915999999994,
+      "fin": 47.415915999999996,
+      "mot0": 89,
+      "mot1": 98
+    },
+    {
+      "qui": "narrateur",
+      "scene": 3,
+      "debut": 47.43591599999999,
+      "fin": 50.405916,
+      "mot0": 99,
+      "mot1": 106
+    },
+    {
+      "qui": "narrateur",
+      "scene": 3,
+      "debut": 53.025915999999995,
+      "fin": 57.115916,
+      "mot0": 107,
+      "mot1": 116
+    },
+    {
+      "qui": "narrateur",
+      "scene": 3,
+      "debut": 57.235915999999996,
+      "fin": 59.485915999999996,
+      "mot0": 117,
+      "mot1": 120
+    },
+    {
+      "qui": "policier",
+      "scene": 4,
+      "debut": 60.355916,
+      "fin": 63.805916,
+      "mot0": 121,
+      "mot1": 131
+    },
+    {
+      "qui": "heros",
+      "scene": 4,
+      "debut": 63.736666,
+      "fin": 66.546666,
+      "mot0": 132,
+      "mot1": 140
+    },
+    {
+      "qui": "policier",
+      "scene": 4,
+      "debut": 66.716666,
+      "fin": 67.606666,
+      "mot0": 141,
+      "mot1": 141
+    },
+    {
+      "qui": "narrateur",
+      "scene": 4,
+      "debut": 67.941916,
+      "fin": 71.071916,
+      "mot0": 142,
+      "mot1": 149
+    },
+    {
+      "qui": "policier",
+      "scene": 5,
+      "debut": 71.441916,
+      "fin": 74.091916,
+      "mot0": 150,
+      "mot1": 156
+    },
+    {
+      "qui": "narrateur",
+      "scene": 5,
+      "debut": 73.892166,
+      "fin": 76.782166,
+      "mot0": 157,
+      "mot1": 163
+    },
+    {
+      "qui": "narrateur",
+      "scene": 5,
+      "debut": 79.002166,
+      "fin": 82.37216599999999,
+      "mot0": 164,
+      "mot1": 169
+    },
+    {
+      "qui": "ami",
+      "scene": 5,
+      "debut": 82.57216600000001,
+      "fin": 84.422166,
+      "mot0": 170,
+      "mot1": 174
+    }
+  ],
+  "voix": "histoires/humour-rococo.mp3"
+}

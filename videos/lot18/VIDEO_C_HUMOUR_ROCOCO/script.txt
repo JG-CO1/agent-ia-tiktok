@@ -1,0 +1,54 @@
+SCRIPT — Il voulait juste être normal… puis il est devenu Rococo 💀
+
+DIALOGUES ET VOIX OFF (170 mots, une voix différente par personnage ; la voix off est une voix de synthèse ElevenLabs)
+
+SCÈNE 1 — Le déclencheur (0:00.0 → 0:09.8, 9.8 s)
+VOIX OFF : « Dans cette ville, tout le monde était normal… jusqu'à lui. »
+AMI : « Frère, pourquoi tu marches comme ça ? »
+HÉROS : « Je crois que je suis d'humeur rococo. »
+
+SCÈNE 2 — Première transformation (0:09.8 → 0:21.7, 11.9 s)
+VOIX OFF : « Silence gênant. »
+AMI : « Mais frérot, on est devant le Lidl. »
+VOIX OFF : « Un mec seul qui danse, c'est triste. »
+HÉROS : « Il me faut un groupe. »
+
+SCÈNE 3 — La contamination (0:21.7 → 0:42.9, 21.2 s)
+HÉROS : « Toi, le livreur. Toi, le policier. Et toi, le mec du bus. »
+POLICIER EN PAUSE : « Je suis en pause. »
+HÉROS : « Plus maintenant. »
+LIVREUR : « Mais j'ai un colis ! »
+HÉROS : « Garde-le. »
+HÉROS : « Deux pas à droite. Deux à gauche. Les bras. Demi-tour. Pose. »
+VOIX OFF : « Le livreur a compris le concept. Le colis aussi. »
+
+SCÈNE 4 — Le groupe devient ingérable (0:42.9 → 1:00.4, 17.4 s)
+VOIX OFF : « La ville entière suit. Devant la mairie. Au passage piéton. »
+VOIX OFF : « Le livreur rate sa livraison pour une pose. »
+VOIX OFF : « Voilà. Un boys band est né. Personne n'avait rien demandé. »
+VOIX OFF : « Et là… un gyrophare. »
+
+SCÈNE 5 — L'intervention policière (1:00.4 → 1:11.4, 11.1 s)
+POLICIER : « STOP ! Vous êtes tous arrêtés pour excès de chorégraphie ! »
+HÉROS : « Monsieur, on peut au moins finir le refrain ? »
+POLICIER : « Non. »
+VOIX OFF : « Le policier vérifie que personne ne le regarde. »
+
+SCÈNE 6 — Le twist final (1:11.4 → 1:24.7, 13.2 s)
+POLICIER : « Bon. Mais moi, je prends le centre. »
+VOIX OFF : « Il danse. Mieux que tout le monde. »
+VOIX OFF : « La police est officiellement d'humeur rococo. »
+AMI : « J'aurais dû rester chez moi. »
+
+TEXTES À L'ÉCRAN
+- Ouverture : « Dans cette ville, tout le monde était normal… jusqu'à LUI. »
+- 00:12–00:14 : « IL A CHANGÉ DE PERSONNALITÉ »
+- 00:32–00:34 : « RECRUTEMENT DU GROUPE »
+- 00:51–00:53 : « LE NOUVEAU BOYS BAND DE LA VILLE »
+- 01:17–01:19 : « LE PIRE, C'EST QUE C'ÉTAIT LE LEADER »
+- Fin : « La police est officiellement d'humeur ROCOCO. »
+
+CHUTE
+Le policier qui arrête le boys band pour « excès de chorégraphie » vérifie que personne ne le regarde, retire ses lunettes, dévoile un t-shirt de fan sous son uniforme et réclame le centre : c'était le leader. Toute la ville danse derrière lui ; l'ami conclut « J'aurais dû rester chez moi. »
+
+SOUS-TITRES : un mot à la fois, gros, blanc à contour noir épais (ROCOCO, POLICE, BOYS, BAND, LEADER en jaune), centrés à 73 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts.
