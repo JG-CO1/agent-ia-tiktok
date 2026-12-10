@@ -100,7 +100,7 @@ export const MondeBibliotheque: React.FC<{ e: EtatConte; frame: number; data: Do
   const mots = motsPerdus(ev);
   const pg = pages(ev);
   const ll = livreLutrin(T, ev);
-  const titre = sm(T, 0.08, 0.4) * (1 - sm(T, ev.mot1 - 0.5, ev.mot1 - 0.12));
+  const titre = sm(T, 0.08, 0.4) * (1 - sm(T, ev.nef - 0.55, ev.nef - 0.15));
   const or = sm(T, ev.comprends - 0.1, ev.ces + 0.8);
   const variante = ll.tremble > 0.15 ? Math.floor(T * 14) % 3 : 0;
   const jx = ll.tremble > 0.15 ? Math.sin(T * 61) * 0.012 * ll.tremble : 0;
@@ -152,7 +152,7 @@ export const MondeBibliotheque: React.FC<{ e: EtatConte; frame: number; data: Do
 
       {/* le livre de l'accroche : il s'ouvre tout seul sur la table */}
       <Livre p={[LIVRE_ACCROCHE[0], LIVRE_ACCROCHE[1] + 0.175, LIVRE_ACCROCHE[2]]} rot={[-PI / 2, 0, 0]} w={1.5} h={1.05} ouv={accroche} couleur="#7A2E1E" t={tLi} pageD={T > ev.pageA + 0.5 ? texPageVierge(1) : texPageTexte(5)} pageG={texPageTexte(6, true)} />
-      {T < ev.s2 && <Lueur p={[LIVRE_ACCROCHE[0], LIVRE_ACCROCHE[1] + 0.6, LIVRE_ACCROCHE[2]]} s={4.4 + Math.sin(T * 7) * 0.2} c="#FFE2A8" o={0.55 * accroche * (1 - sm(T, ev.mot1 - 0.2, ev.mot1 + 0.4))} />}
+      {T < ev.s2 && <Lueur p={[LIVRE_ACCROCHE[0], LIVRE_ACCROCHE[1] + 0.6, LIVRE_ACCROCHE[2]]} s={4.4 + Math.sin(T * 7) * 0.2} c="#FFE2A8" o={0.55 * accroche * (1 - sm(T, ev.nef - 0.2, ev.nef + 0.4))} />}
       <TitreEcran cam={e.cam} cle="accroche" lignes={[[["CHAQUE LIVRE", "#FFFFFF"]], [["TE VOLE ", "#FFFFFF"], ["UN MOT", "#FFD24A"]]]} sy={0.165} o={titre} pop={0.9 + 0.1 * sm(T, 0.08, 0.34)} />
 
       {/* le livre qui dépasse du rayon (avant qu'il le prenne) */}

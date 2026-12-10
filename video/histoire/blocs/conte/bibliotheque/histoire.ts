@@ -58,7 +58,7 @@ export function evenements(mot: Mot): Ev {
   const ev: Ev = {
     s1: mot(0, 0), s2: mot(1, 0), s3: mot(2, 0), s4: mot(3, 0), s5: mot(4, 0), s6: mot(5, 0), s7: mot(6, 0), s8: mot(7, 0), s9: mot(8, 0),
     // scène 1 : l'accroche
-    chaque: mot(0, 3), ouvres: mot(0, 7), oublier: mot(0, 10), mot1: mot(0, 12), aimes: mot(0, 17),
+    chaque: mot(0, 3), ouvres: mot(0, 7), oublier: mot(0, 10), mot1: mot(0, 12), nef: mot(0, 13), aimes: mot(0, 17),
     // scène 2 : les règles, les lecteurs
     on2: mot(1, 3), surtout: mot(1, 7), lecteurs: mot(1, 14), poches: mot(1, 21), terrifies: mot(1, 22), etageres: mot(1, 24),
     // scène 3 : le livre de maman
@@ -83,7 +83,7 @@ export function evenements(mot: Mot): Ev {
   ev.page1 = ev.detache - 0.1; // la page du premier livre se détache
   ev.page2 = ev.deux + 0.5;
   ev.page3 = ev.trois + 0.45;
-  ev.pageA = ev.ouvres - 0.25; // la page de l'accroche
+  ev.pageA = ev.chaque - 0.15; // la page de l'accroche
   return ev;
 }
 
@@ -188,6 +188,8 @@ export type MotPerdu = {
   t0: number;
   /** instant où chaque lettre (ordre de lecture, espaces exclus) commence à s'éteindre */
   tDis: number[];
+  /** durée de l'extinction d'une lettre (s) ; défaut 0,85 */
+  dDis?: number;
   /** les points de suspension (« COUR… ») : [apparition, extinction], sinon null */
   points: [number, number] | null;
   /** hauteur d'écran du centre du mot (fraction) et part de la largeur d'écran occupée */
@@ -200,7 +202,7 @@ export const nbLettres = (lignes: string[]) => lignes.join("").replace(/ /g, "")
 export function motsPerdus(ev: Ev): MotPerdu[] {
   const suite = (n: number, t: number, pas: number) => Array.from({ length: n }, (_, i) => t + i * pas);
   return [
-    { cle: "merci", lignes: ["MERCI"], t0: ev.ouvres - 0.2, tDis: suite(5, ev.oublier - 0.05, 0.1), points: null, sy: 0.4, large: 0.5, source: "accroche" },
+    { cle: "merci", lignes: ["MERCI"], t0: ev.chaque + 0.1, tDis: suite(5, ev.oublier - 0.1, 0.07), dDis: 0.5, points: null, sy: 0.4, large: 0.5, source: "accroche" },
     { cle: "loup", lignes: ["P'TIT LOUP"], t0: ev.et4 - 0.12, tDis: suite(9, ev.disparait, 0.17), points: null, sy: 0.17, large: 0.82, source: "moi" },
     { cle: "soupe", lignes: ["À LA SOUPE,", "LES PIRATES !"], t0: ev.joublie - 0.25, tDis: suite(20, ev.aTable - 0.05, 0.062), points: null, sy: 0.17, large: 0.84, source: "moi" },
     { cle: "courage", lignes: ["COURAGE"], t0: ev.leMot - 0.2, tDis: [ev.sais + 0.05, ev.par + 0.24, ev.par + 0.12, ev.par, ev.il + 0.3, ev.il + 0.15, ev.il], points: [ev.il + 0.3, ev.sais + 0.25], sy: 0.17, large: 0.8, source: "moi" },
@@ -313,7 +315,7 @@ export function habitants(mot: Mot): Habitant[] {
   {
     const e: Etape[] = [W(0, LOIN)];
     // il entre par la grande porte et remonte lentement le tapis
-    jump(e, coupe(ev.mot1), pos(0, 40.4), "marche");
+    jump(e, coupe(ev.nef), pos(0, 36.0), "marche");
     e.push(W(ev.etageres - 0.9, pos(0, 22.0), "marche"), W(ev.etageres - 0.2, pos(0, 20.6), "debout", { ry: PI }));
     stay(e, ev.cherche - 0.1);
     e.push(W(ev.cherche - 0.08, pos(0, 20.6), "marche"), W(ev.je3 - 0.3, pos(0, 20.6 - 3.0 * (ev.je3 - 0.3 - ev.cherche + 0.08)), "debout", { ry: PI }));

@@ -88,7 +88,7 @@ export const bornesSouvenirs = (ev: Ev): Array<[number, number]> => [[coupe(ev.j
 /** Ressort : 0 → 1 avec un dépassement qui s'amortit (le bois qui claque puis se cale). */
 export const ressort = (k: number) => (k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.cos(k * 2.5 * PI) * Math.exp(-4 * k));
 /** Le poteau près duquel le passant revient sur ses pas (scène 2). */
-export const POTEAU_RETOUR = POTEAUX.find((p) => p.p[0] === 3.6 && p.p[2] === -24)?.id ?? -1;
+export const POTEAU_RETOUR = POTEAUX.find((p) => p.p[0] === 2.9 && p.p[2] === -24)?.id ?? -1;
 /** Le grand poteau du carrefour 1. */
 export const POTEAU_C1 = POTEAUX.find((p) => p.zone === "c1" && p.fleches.length === 4)?.id ?? -1;
 type Pivot = { t: number; q: number; d: number };
@@ -370,9 +370,9 @@ export function habitants(mot: Mot): Habitant[] {
     // carrefours, instant de passage au carrefour 1, vitesse, décalages
     [["B", "E", "D", "A"], 7.5, 2.9, -1.7, 1.6],
     [["B", "E", "F", "C"], 9.3, 2.8, 1.8, -1.5],
-    [["B", "E", "H", "G"], 5.6, 3.0, -2.2, -1.9],
+    [["B", "E", "H", "G"], 5.6, 3.0, -2.0, -1.9],
     [["D", "E", "F", "Fq"], 8.0, 2.7, 1.5, -1.7],
-    [["H", "E", "D", "G"], 8.6, 2.9, 2.2, 1.8],
+    [["H", "E", "D", "G"], 8.6, 2.9, 2.0, 1.8],
     [["F", "E", "H", "I"], 7.0, 3.1, -1.5, 1.4],
   ];
   imposes.forEach(([noeuds, tE, vit, ox, oz], i) => {
@@ -382,7 +382,7 @@ export function habitants(mot: Mot): Habitant[] {
   const DEPARTS = ["A", "C", "D", "F", "G", "I", "Cq", "Fq", "Iq", "H", "A", "G", "C", "I"];
   for (let i = 0; i < 14; i++) {
     const s = alea(i * 3.7) > 0.5 ? 1 : -1;
-    const ox = s * (1.4 + alea(i * 5.1) * 0.9);
+    const ox = s * (1.3 + alea(i * 5.1) * 0.7);
     const oz = (alea(i * 9.3) > 0.5 ? 1 : -1) * (1.3 + alea(i * 2.9) * 0.6);
     out.push({ id: `h${i + 6}`, tenue: tenueHabitant(i + 6), etapes: parcours(i + 6, [DEPARTS[i]], -4 - alea(i * 7.7) * 10, 2.5 + alea(i * 4.3) * 0.7, ox, oz, ev), graine: 40 + i * 3 });
   }

@@ -188,7 +188,7 @@ export const MotLumineux: React.FC<{ cam: CamL; T: number; mot: MotPerdu; origin
         const te = mot.t0 + (g.i / n) * 0.42;
         const ke = sm(T, te, te + 0.6);
         if (ke <= 0) return null;
-        const kd = entre(T, mot.tDis[g.i], mot.tDis[g.i] + 0.85);
+        const kd = entre(T, mot.tDis[g.i], mot.tDis[g.i] + (mot.dDis ?? 0.85));
         if (kd >= 1) return null;
         const [sx1, sy1] = slot(g);
         const a = alea(g.i * 7.3 + mot.cle.length);

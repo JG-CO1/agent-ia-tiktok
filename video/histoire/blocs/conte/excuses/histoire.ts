@@ -34,7 +34,7 @@ export const ENCRE: V3 = [6.05, BUREAU.y + 0.16, 2.95];
 export const PILE = { x: 3.65, y: BUREAU.y + 0.05, z: 3.05 };
 export const IMPR = { x: 7.0, y: BUREAU.y, z: 2.85 };
 export const ORDI = { x: 8.0, y: BUREAU.y, z: 2.95, ry: -0.42 };
-export const FEU = { x: -4.4, z: -2.2 };
+export const FEU = { x: -3.75, z: -1.2 };
 export const BARRIERE = { x: -3.6, z: 5.0, y: 1.75, L: 6.4 };
 /** Feuille tenue par le héros à la fenêtre (certificat / facture), face vers +z. */
 export const FEUILLE = { p: [2.52, 2.62, 0.3] as V3, w: 1.05, h: 1.45 };
@@ -80,10 +80,10 @@ export function evenements(mot: Mot, m: Minutage): Record<string, number> {
     t1: finMot(0, 29) + 0.1,
     t2: finMot(1, 13) + 0.1,
     t3: finMot(2, 24) + 0.1,
-    t4: finMot(3, 20) + 0.05,
+    t4: finMot(3, 20) - 0.05,
     t5: finMot(4, 16) + 0.1,
-    t6: finMot(4, 30) + 0.1,
-    t7: finMot(5, 19) + 0.1,
+    t6: finMot(4, 30) - 0.08,
+    t7: finMot(5, 19) - 0.05,
     t8: finMot(8, 13) + 0.1,
     finCri1: finMot(5, 5) + 0.1,
     finCri: finMot(5, 15) + 0.1,
@@ -97,7 +97,7 @@ export function evenements(mot: Mot, m: Minutage): Record<string, number> {
   e.bulle = e.chien - 0.1; // la bulle de pensée (le chien qui mange le téléphone)
   e.bullePop = e.nonChien + 0.16; // … éclate sur « Non. »
   e.telephone = e.oui - 0.2; // le héros montre son téléphone
-  e.penche = e.feu2 - 0.12; // le feu se penche et regarde le héros
+  e.penche = e.feu2 + 0.2; // le feu se penche et regarde le héros
   e.klaxon1 = e.histoire + 0.3;
   e.classeur = e.t5 + 0.6; // l'agent lève le classeur
   e.ouvre = e.assurees + 0.02; // … et l'ouvre : vide
@@ -111,7 +111,7 @@ export function evenements(mot: Mot, m: Minutage): Record<string, number> {
   e.verso = e.retourne + 0.3; // le verso est visible
   e.machoire = e.euros + 0.3; // sa mâchoire tombe
   e.klaxon2 = e.vous7 - 0.33;
-  e.regard = e.finValable + 0.1; // il regarde la caméra
+  e.regard = e.finValable + 0.02; // il regarde la caméra
   e.sort = e.finPied + 0.02; // la portière s'ouvre
   e.dehors = e.ne - 0.07; // il est dehors, il part à pied
   e.dossier = e.dehors + 0.9; // l'agent a posé SON dossier sur le bureau
@@ -144,11 +144,11 @@ export function gags(ev: Record<string, number>): Gag[] {
   if (!g) {
     const G = (k: number, coups: number[], d0: number, d1: number, o: Partial<Gag> = {}): Gag => ({ k, coups, t: coups[coups.length - 1], d0, d1, ...o });
     g = [
-      G(1, [ev.t1], ev.t1 - 0.32, ev.s1 + 0.1),
-      G(2, [ev.t2], ev.t2 - 0.32, ev.ca + 0.1),
-      G(3, [ev.t3 - 0.27, ev.t3], ev.t3 - 0.58, ev.s3 + 0.12),
-      G(4, [ev.t4 - 0.44, ev.t4 - 0.15, ev.t4], ev.t4 - 0.76, ev.feu2 - 0.065, { rebond: true }),
-      G(5, [ev.t5], ev.t5 - 0.3, ev.t5 + 0.82, { geant: true }),
+      G(1, [ev.t1], ev.t1 - 0.32, ev.non1 - 0.06),
+      G(2, [ev.t2], ev.t2 - 0.32, ev.ca + 0.45),
+      G(3, [ev.t3 - 0.27, ev.t3], ev.t3 - 0.58, ev.s3 + 0.4),
+      G(4, [ev.t4 - 0.44, ev.t4 - 0.15, ev.t4], ev.t4 - 0.76, ev.feu2 + 0.22, { rebond: true }),
+      G(5, [ev.t5], ev.t5 - 0.3, ev.t5 + 0.9, { geant: true }),
       G(6, [ev.t6 - 0.75, ev.t6 - 0.6, ev.t6 - 0.45, ev.t6 - 0.3, ev.t6 - 0.15, ev.t6], ev.t6 - 0.2, ev.s5 - 0.065),
       G(7, [ev.t7], ev.t7 - 0.32, ev.s6 - 0.065),
       G(8, [ev.t8], ev.t8 - 0.36, 999),
@@ -180,7 +180,7 @@ export function dernierCoup(ev: Record<string, number>, T: number): { t: number;
 
 // ------------------------------------------------------------------ Le tampon (position de la semelle, tenue en main)
 export type EtatTampon = { p: V3; ech: number; /** 0..1 : la main de l'agent le tient */ tenu: number; mains: 1 | 2; gag: Gag | null; visible: boolean; /** 0..1 : l'agent se penche */ penche: number };
-const HAUT = 1.05;
+const HAUT = 0.85;
 export const TAMPON_H = 0.66;
 function tamponNormal(g: Gag, T: number): EtatTampon {
   const a = g.coups[0];
@@ -207,14 +207,13 @@ function tamponNormal(g: Gag, T: number): EtatTampon {
     const u = (T - g.coups[i]) / gap;
     const H = Math.min(0.95, gap * 3.1);
     p = [cible[0], cible[1] + H * 4 * u * (1 - u), cible[2]];
-  } else if (T < z + 0.1 * lent) {
+  } else if (T < z + 0.08 * lent) {
     p = cible;
-  } else if (T < z + 0.42 * lent) {
-    p = [cible[0], cible[1] + 0.95 * lisse((T - z - 0.1 * lent) / (0.32 * lent)), cible[2]];
   } else {
-    const k = k01(T, z + 0.42 * lent, z + 0.9 * lent);
-    p = [mel(cible[0], ENCRE[0], k), mel(cible[1] + 0.95, ENCRE[1], k * k), mel(cible[2], ENCRE[2], k)];
-    tenu = 1 - k01(T, z + 0.9 * lent, z + 1.15 * lent);
+    // il repart tout de suite vers l'encreur, en cloche : l'empreinte est dégagée en 0,3 s
+    const k = k01(T, z + 0.08 * lent, z + 0.4 * lent);
+    p = [mel(cible[0], ENCRE[0], k), mel(cible[1], ENCRE[1], k) + 0.5 * Math.sin(k * PI), mel(cible[2], ENCRE[2], k)];
+    tenu = 1 - k01(T, z + 0.45 * lent, z + 0.75 * lent);
   }
   return { p, ech: 1, tenu, mains: 1, gag: g, visible: true, penche: tenu };
 }
@@ -222,7 +221,7 @@ function tamponNormal(g: Gag, T: number): EtatTampon {
 export const GEANT = 1.6;
 function tamponGeant(g: Gag, T: number): EtatTampon {
   const t = g.t;
-  const bas: V3 = [AGENT_P[0] + 0.1, 0.2, AGENT_P[2] + 0.02];
+  const bas: V3 = [AGENT_P[0] - 1.0, 0.3, AGENT_P[2] - 0.05];
   const hautP: V3 = [AGENT_P[0] + 0.12, 3.75, AGENT_P[2] + 0.35];
   const cible = EMPREINTE;
   let p: V3;
@@ -231,11 +230,14 @@ function tamponGeant(g: Gag, T: number): EtatTampon {
   else if (T < t) {
     const u = (T - (t - 0.2)) / 0.2;
     p = [mel(hautP[0], cible[0], u), mel(hautP[1], cible[1], u * u), mel(hautP[2], cible[2], Math.sqrt(u))];
-  } else if (T < t + 0.15) p = cible;
-  else if (T < t + 0.45) p = [cible[0], cible[1] + 1.5 * lisse((T - t - 0.15) / 0.3), cible[2]];
-  else {
-    const k = k01(T, t + 0.45, t + 0.78);
-    p = [mel(cible[0], bas[0], k), mel(cible[1] + 1.5, bas[1], k * k), mel(cible[2], bas[2], k)];
+  } else if (T < t + 0.12) p = cible;
+  else if (T < t + 0.42) {
+    // tiré vers l'agent : l'empreinte géante est dégagée en 0,3 s
+    const k = lisse((T - t - 0.12) / 0.3);
+    p = [mel(cible[0], bas[0], k), cible[1] + 0.55 * Math.sin(k * PI * 0.5), mel(cible[2], bas[2], k)];
+  } else {
+    const k = k01(T, t + 0.42, t + 0.78);
+    p = [bas[0], mel(cible[1] + 0.55, bas[1], k), bas[2]];
   }
   const tenu = fen(T, t - 1.3, t - 1.1, t + 0.7, t + 0.85);
   return { p, ech: GEANT, tenu, mains: 2, gag: g, visible: T > t - 1.3 && T < t + 0.8, penche: fen(T, t - 0.25, t - 0.05, t + 0.3, t + 0.6) };
@@ -247,7 +249,7 @@ export function tampon(ev: Record<string, number>, T: number): EtatTampon {
       continue;
     }
     const lent = g.doux ? 1.5 : 1;
-    if (T >= g.coups[0] - 0.55 * lent - 0.3 && T < g.t + 1.15 * lent) return tamponNormal(g, T);
+    if (T >= g.coups[0] - 0.55 * lent - 0.3 && T < g.t + 0.75 * lent) return tamponNormal(g, T);
   }
   return { p: ENCRE, ech: 1, tenu: 0, mains: 1, gag: null, visible: true, penche: 0 };
 }
@@ -387,7 +389,7 @@ export const arriveesFile = FILE.map(([t]) => t);
 export function marche(ev: Record<string, number>, T: number): { p: V3; ry: number; phase: number } {
   const u = Math.max(0, T - ev.dehors);
   const d = 2.45 * u;
-  return { p: [2.78 + 0.25 * k01(u, 0, 1.2), 0, -1.0 - d], ry: PI, phase: d * 2.86 };
+  return { p: [2.55, 0, -1.0 - d], ry: PI, phase: d * 2.86 };
 }
 
 // ------------------------------------------------------------------ Données du récit (voix, répliques)

@@ -227,8 +227,10 @@ function pont(b: Batisseur, z: number, demi: number) {
 const LABELS = ["ÉCOLE", "CANAL", "TOITS", "PONT", "PLACE", "MARCHÉ", "FOUR", "QUAI", "JARDIN", "LAVOIR", "MOULIN", "PORT"];
 function poteau(id: number, x: number, z: number, zone: ZonePoteau, h: number, n: number): Poteau {
   const fleches: Fleche[] = [];
+  // dans les rues, les flèches sont plus courtes (elles ne touchent jamais une façade)
+  const long = zone === "place" ? 2.3 : 2.1;
   for (let k = 0; k < n; k++) {
-    fleches.push({ y: h - 0.45 - k * 0.86, a0: Math.round(alea(id * 3.7 + k * 5.1) * 8) * (PI / 4) + (alea(id + k * 9) - 0.5) * 0.3, c: Math.floor(alea(id * 2.3 + k * 7.9) * 6) % 6, label: LABELS[Math.floor(alea(id * 5.9 + k * 3.3) * LABELS.length) % LABELS.length], long: 2.3, haut: 0.68 });
+    fleches.push({ y: h - 0.45 - k * 0.86, a0: Math.round(alea(id * 3.7 + k * 5.1) * 8) * (PI / 4) + (alea(id + k * 9) - 0.5) * 0.3, c: Math.floor(alea(id * 2.3 + k * 7.9) * 6) % 6, label: LABELS[Math.floor(alea(id * 5.9 + k * 3.3) * LABELS.length) % LABELS.length], long, haut: 0.68 });
   }
   return { id, p: [x, 0, z], h, zone, fleches };
 }
@@ -236,7 +238,7 @@ function poteau(id: number, x: number, z: number, zone: ZonePoteau, h: number, n
 export const POTEAUX: Poteau[] = (() => {
   const P: Poteau[] = [];
   let id = 0;
-  // la forêt de panneaux de la place (le couloir central reste libre)
+  // la forêt de panneaux de la place (les deux allées centrales et le parvis de l'école restent libres)
   for (let gx = -4; gx <= 4; gx++)
     for (let gz = -4; gz <= 4; gz++) {
       const x = gx * 2.9 + (alea(gx * 13 + gz * 7) - 0.5) * 1.5;
@@ -245,24 +247,24 @@ export const POTEAUX: Poteau[] = (() => {
       if (Math.abs(x - MAT.x) < 2.7 && z > MAT.z) continue; // le panneau de la règle reste visible depuis le sud
       if (Math.hypot(x - MAT.x, z - MAT.z) < 3.0) continue;
       if (alea(gx * 31 + gz * 3) < 0.34) continue;
-      if (z > 9.5 && Math.abs(x) < 6) continue;
+      if (z > 9.2) continue;
       P.push(poteau(id++, x, z, "place", 3.9 + alea(id * 3) * 2.2, 2 + Math.floor(alea(id * 7) * 3)));
     }
   // carrefours 1 et 2 : un poteau à chaque coin
   for (const [zc, zone] of [[C1, "c1"], [C2, "c2"]] as Array<[number, ZonePoteau]>)
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       if (zone === "c2" && sx > 0 && sz < 0) continue; // le coin de la boutique
-      P.push(poteau(id++, sx * 3.5, zc + sz * 3.4, zone, 4.6 + alea(id) * 0.9, 3));
+      P.push(poteau(id++, sx * 3.1, zc + sz * 3.0, zone, 4.6 + alea(id) * 0.9, 3));
     }
   // au milieu du carrefour 1 : un grand poteau (celui que le narrateur regarde tourner)
   P.push(poteau(id++, -1.9, C1 - 0.6, "c1", 5.6, 4));
   // le long de la Grand-rue, des quais
-  for (const [x, z] of [[3.6, -24], [-3.6, -30], [3.6, -52], [-3.6, -62], [-3.6, -70], [26.4, -6], [26.4, -30], [26.4, -50], [-27, -4.5], [-27, 4.5], [-3.7, -112], [3.7, -114]] as Array<[number, number]>) P.push(poteau(id++, x, z, "rue", 4.4 + alea(id) * 0.8, 2 + (id % 2)));
+  for (const [x, z] of [[2.9, -24], [-2.9, -30], [2.9, -52], [-2.9, -62], [-2.9, -70], [27.2, -6], [27.2, -30], [27.2, -50], [-27, -4.5], [-27, 4.5], [-2.9, -112], [2.9, -114]] as Array<[number, number]>) P.push(poteau(id++, x, z, "rue", 4.4 + alea(id) * 0.8, 2 + (id % 2)));
   // « HIER », « AVANT », « TROP TARD » : trois grands panneaux après la boutique
-  const H = (x: number, z: number, avant: string, apres: string): Poteau => ({ id: id++, p: [x, 0, z], h: 5.3, zone: "hier", fleches: [{ y: 4.7, a0: x > 0 ? PI : 0, c: 6, label: `${avant}>${apres}`, long: 3.5, haut: 1.12 }] });
+  const H = (x: number, z: number, avant: string, apres: string): Poteau => ({ id: id++, p: [x, 0, z], h: 5.3, zone: "hier", fleches: [{ y: 4.7, a0: 0, c: 6, label: `${avant}>${apres}`, long: 3.2, haut: 1.1 }] });
   P.push(H(3.3, -97.5, "PLACE", "HIER"), H(-3.3, -103, "ÉCOLE", "AVANT"), H(3.3, -108.5, "PONT", "TROP TARD"));
-  // le chemin neuf : poteaux de travers qui se remettent droits
-  for (const [x, z] of [[3.7, -152.6], [5.6, -162.3], [11.5, -154.2], [17, -162], [22.5, -154.2], [26.6, -162], [41, -154.4], [44.6, -161.8]] as Array<[number, number]>) P.push({ ...poteau(id++, x, z, "neuf", 4.3 + alea(id) * 0.7, 2), });
+  // le chemin neuf : flèches de travers qui se redressent (poteaux hauts : les flèches passent au-dessus des murs de jardin)
+  for (const [x, z] of [[3.6, -152.0], [7.5, -155.2], [12.5, -155.2], [14.8, -160.8], [27.4, -154.8], [27.4, -161.4], [40.6, -154.8], [40.6, -161.4]] as Array<[number, number]>) P.push(poteau(id++, x, z, "neuf", 6.0 + alea(id) * 0.5, 2));
   return P;
 })();
 

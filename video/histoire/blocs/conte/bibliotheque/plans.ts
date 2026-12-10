@@ -81,9 +81,9 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(m3(pt(-3.5, 3.05, 10.5), pt(-3.9, 2.8, 9.7), k), pt(LIVRE_ACCROCHE[0], LIVRE_ACCROCHE[1] + 0.4, LIVRE_ACCROCHE[2]), 36, 0.5, 0.6), 0.4);
   }),
-  P("s01p2", t(BIB, MOI + ", minuscule, qui entre par la grande porte", "« un mot que quelqu'un que tu aimes t'a appris » : la nef se révèle", "grue montante, fov large"), 0, 12, (c) => {
+  P("s01p2", t(BIB, MOI + ", minuscule, qui entre par la grande porte", "« un mot que quelqu'un que tu aimes t'a appris » : la nef se révèle", "grue montante, fov large"), 0, 13, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0, 3.4, 41.5), pt(0, 12.5, 42.6), k), m3(pt(0, 5, 10), pt(0, 9, -30), k), 58, 0.5, 0.5), 0.3);
+    return etat(c, viser(m3(pt(0.9, 3.8, 43.0), pt(0.9, 6.8, 43.0), k), tete(c, "moi"), 58, 0.5, 0.64), 0.3);
   }),
 
   // ============ SCÈNE 2 — les règles : trois panneaux, les lecteurs
@@ -185,7 +185,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(m3(pt(-4.8, 2.4, -26.2), pt(-5.6, 2.3, -26.6), k), pt(SPOT3[0], 1.9, SPOT3[2]), 42, 0.5, 0.5), 0.46);
   }),
-  P("s05p5", t(ALC + ", sombre et froide", MOI, "« le mot qu'elle répétait quand j'avais mal. » : le mot sort de sa poitrine", "plan rapproché, poussée", "Texte lisible : COURAGE"), 4, 13, (c) => {
+  P("s05p5", t(ALC + ", sombre et froide", MOI, "« le mot qu'elle répétait tout le temps. » : le mot sort de sa poitrine", "plan rapproché, poussée", "Texte lisible : COURAGE"), 4, 13, (c) => {
     const k = lisse(c.p);
     return etat(c, viser(s3(SPOT3, [0.5, 2.3, mel(4.9, 4.4, k)]), s3(SPOT3, [0, 2.2, 0]), 36, 0.5, 0.54), 0.46);
   }),
