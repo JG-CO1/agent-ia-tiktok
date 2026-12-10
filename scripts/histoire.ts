@@ -297,8 +297,22 @@ function listerPlans() {
   console.log(`${plans.length} plans, ${coupes} coupes, durée ${Math.max(dureeBlocs(minutage), plans[plans.length - 1].fin).toFixed(1)} s (${minutage.voix ? "vraie voix" : "aperçu muet"})`);
 }
 
+/** Son original d'une tendance (récit : `son_original.base`) : présent dans video/public/ ? Alors on le signale au rendu (voir video/histoire/blocs/son-original.ts). */
+function sonOriginalPresent(): { src: string; duree: number } | null {
+  const base = (spec as { son_original?: { base?: string } }).son_original?.base;
+  if (!base || process.env.SANS_SON_ORIGINAL) return null;
+  for (const ext of ["mp3", "wav", "m4a"]) {
+    const f = path.resolve("video/public", `${base}.${ext}`);
+    if (fs.existsSync(f)) return { src: `${base}.${ext}`, duree: Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString()) };
+  }
+  return null;
+}
+
 async function rendu() {
   const minutage = lireMinutage();
+  const so = sonOriginalPresent();
+  if ((spec as { son_original?: unknown }).son_original) console.log(so ? `son original : ${so.src} (${so.duree.toFixed(2)} s), joué à chaque balise [SON]` : "son original : fichier absent, la voix de synthèse dit le mot");
+  if (so) (minutage as unknown as { sonOriginal?: unknown }).sonOriginal = so;
   const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")), ...(BOUTON_LIKE ? { bouton_like: true } : {}) }, minutage };
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (process.env.CI ? null : "/usr/bin/google-chrome");
   const chromiumOptions = { gl: "swangle" as const };

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { ensureFonts } from "../fonts";
 import type { Cam } from "./blocs/maths";
 import { decouper, dureeBlocs, motsAffiches, planCourant, tempsMot, type Minutage, type RecitBlocs } from "./blocs/decoupage";
+import { balisesSon, fenetreSon, gainDucking, reglageSon, sonOriginalDe } from "./blocs/son-original";
 import { plansDe } from "./blocs/plans-registre";
 import { sceneDe } from "./blocs/scenes";
 import { BoutonLike, fenetreBoutonLike } from "./BoutonLike";
@@ -108,6 +109,15 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
   const mots = useMemo(() => motsAffiches(minutage.mots), [minutage]);
   const sons = useMemo(() => mes.sons(spec, minutage, plans, data), [spec, minutage, plans, data, mes]);
 
+  // son original d'une tendance (facultatif) : joué à chaque balise [SON] si le fichier existe, les autres pistes baissent pendant ce temps
+  const sonOriginal = useMemo(() => {
+    const son = sonOriginalDe(minutage), r = reglageSon(spec);
+    if (!son || !r) return null;
+    return { src: son.src, volume: r.volume ?? 1, fenetres: balisesSon(spec, minutage).map((b) => fenetreSon(b, son, r)) };
+  }, [spec, minutage]);
+  const duckVoix = (sec: number) => (sonOriginal ? gainDucking(sec, sonOriginal.fenetres, 0.06) : 1);
+  const duckFond = (sec: number) => (sonOriginal ? gainDucking(sec, sonOriginal.fenetres, 0.3) : 1);
+
   const plan = planCourant(plans, t);
   const d = Math.max(0.2, plan.fin - plan.debut);
   const loc = t - plan.debut;
@@ -185,12 +195,25 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {like && <BoutonLike debut={like.debut} duree={like.duree} />}
       {appel && <AppelAbonne debut={appel.debut} duree={appel.duree} top={Math.max(0, yST - 360)} />}
 
-      {!miniature && minutage.voix && <Audio src={staticFile(minutage.voix)} />}
-      {!miniature && sons.map((s, i) => (
-        <Sequence key={i} from={Math.max(0, Math.round(s.t * fps))} durationInFrames={Math.max(1, Math.min(totalFrames, Math.round((s.duree ?? 4) * fps)))} layout="none">
-          <Audio src={staticFile(s.src)} loop={s.boucle} loopVolumeCurveBehavior="extend" volume={s.enveloppe ? (f) => s.volume * interpolate(f, s.enveloppe!.map((x) => x[0] * fps), s.enveloppe!.map((x) => x[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : s.volume} />
-        </Sequence>
-      ))}
+      {!miniature && minutage.voix && <Audio src={staticFile(minutage.voix)} {...(sonOriginal ? { volume: (f: number) => duckVoix(f / fps) } : {})} />}
+      {!miniature && sons.map((s, i) => {
+        const from = Math.max(0, Math.round(s.t * fps));
+        const env = (f: number) => (s.enveloppe ? interpolate(f, s.enveloppe.map((x) => x[0] * fps), s.enveloppe.map((x) => x[1]), { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1);
+        return (
+          <Sequence key={i} from={from} durationInFrames={Math.max(1, Math.min(totalFrames, Math.round((s.duree ?? 4) * fps)))} layout="none">
+            <Audio src={staticFile(s.src)} loop={s.boucle} loopVolumeCurveBehavior="extend" volume={sonOriginal ? (f) => s.volume * env(f) * duckFond((from + f) / fps) : s.enveloppe ? (f) => s.volume * env(f) : s.volume} />
+          </Sequence>
+        );
+      })}
+      {/* piste dédiée au son original : une lecture par balise [SON], calée sur le début du mot, fondu de sortie de 80 ms */}
+      {!miniature && sonOriginal && sonOriginal.fenetres.map((f, i) => {
+        const n = Math.max(2, Math.round(f.duree * fps));
+        return (
+          <Sequence key={`so${i}`} from={Math.round(f.debut * fps)} durationInFrames={n} layout="none">
+            <Audio src={staticFile(sonOriginal.src)} volume={(k) => sonOriginal.volume * interpolate(k, [n - 0.08 * fps, n], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+          </Sequence>
+        );
+      })}
     </AbsoluteFill>
   );
 };
