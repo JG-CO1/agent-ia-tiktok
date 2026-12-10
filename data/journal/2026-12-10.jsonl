@@ -377,3 +377,18 @@
 {"date":"2026-12-10T17:40:05.035Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-10T17:40:05.035Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-10T17:40:05.035Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-10T17:44:11.261Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : 8Y3tgRWbPGM [uploaded]"}
+{"date":"2026-12-10T17:44:14.065Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/96"}
+{"date":"2026-12-10T17:44:16.217Z","niveau":"info","etape":"youtube","message":"8Y3tgRWbPGM : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-10T17:44:47.498Z","niveau":"ok","etape":"youtube","message":"8Y3tgRWbPGM programmée pour 2026-12-13T07:15:00Z"}
+{"date":"2026-12-10T17:44:50.155Z","niveau":"ok","etape":"revue","message":"2026-12-13-1-threejs-cinematic-image-scene-3d approuvé"}
+{"date":"2026-12-10T17:44:57.919Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : Rw4aFBNzGpU [uploaded]"}
+{"date":"2026-12-10T17:45:01.018Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/97"}
+{"date":"2026-12-10T17:45:02.504Z","niveau":"info","etape":"youtube","message":"Rw4aFBNzGpU : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-10T17:45:33.874Z","niveau":"ok","etape":"youtube","message":"Rw4aFBNzGpU programmée pour 2026-12-13T13:15:00Z"}
+{"date":"2026-12-10T17:45:36.722Z","niveau":"ok","etape":"revue","message":"2026-12-13-2-video-shotcraft-promo-produit-service approuvé"}
+{"date":"2026-12-10T17:45:43.955Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : 23dE0IriOLw [uploaded]"}
+{"date":"2026-12-10T17:45:47.082Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/98"}
+{"date":"2026-12-10T17:45:49.107Z","niveau":"ok","etape":"youtube","message":"23dE0IriOLw programmée pour 2026-12-13T17:15:00Z"}
+{"date":"2026-12-10T17:45:51.438Z","niveau":"ok","etape":"revue","message":"2026-12-13-3-i-have-adhd-reponses-claires approuvé"}
+{"date":"2026-12-10T17:45:52.101Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}

@@ -84,6 +84,33 @@
       "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
     },
     {
+      "id": "2026-12-13-1-threejs-cinematic-image-scene-3d",
+      "titre": "Une image devient une scène 3D de cinéma avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-13T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Tu donnes une image à Claude Code, il la recrée en scène 3D de cinéma dans ton navigateur. Tu recréerais quelle image ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #threejs #apprendresurtiktok",
+      "commentaire_epingle": "Tu recréerais quelle image en 3D ?"
+    },
+    {
+      "id": "2026-12-13-2-video-shotcraft-promo-produit-service",
+      "titre": "Idée de service : des vidéos promo pour commerces",
+      "format": "business",
+      "heure_tiktok": "2026-12-13T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : une vidéo promo pour un commerce, dessinée par du code à partir de ses captures et de ses textes. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #videoshotcraft #apprendresurtiktok",
+      "commentaire_epingle": "Tu proposerais ça à quel commerce ?"
+    },
+    {
+      "id": "2026-12-13-3-i-have-adhd-reponses-claires",
+      "titre": "Ton agent de code te donne d'abord la prochaine action",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-13T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Un skill qui demande à ton agent de code de donner d'abord la prochaine action, sans préambule. Tu lui demanderais quoi en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #ihaveadhd #apprendresurtiktok",
+      "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
+    },
+    {
       "id": "2026-12-10-2-blueprint-visites-3d-service",
       "titre": "Une maison en 3D depuis un plan, avec Claude",
       "format": "business",

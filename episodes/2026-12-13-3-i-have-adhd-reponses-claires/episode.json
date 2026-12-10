@@ -237,8 +237,21 @@
     ],
     "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 98,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/98",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "23dE0IriOLw",
+      "url": "https://youtube.com/shorts/23dE0IriOLw",
+      "statut": "programme",
+      "verifie_le": "2026-12-10T17:45:49.108Z",
+      "programme_pour": "2026-12-13T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-10T17:16:45.000Z",
@@ -314,6 +327,16 @@
       "date": "2026-12-10T17:40:05.035Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-10T17:45:47.081Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/98"
+    },
+    {
+      "date": "2026-12-10T17:45:49.108Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-13T19:00:00+01:00"
     }
   ]
 }

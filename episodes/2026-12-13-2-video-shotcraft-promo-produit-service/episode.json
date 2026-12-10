@@ -206,8 +206,21 @@
     ],
     "commentaire_epingle": "Tu proposerais ça à quel commerce ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 97,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/97",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "Rw4aFBNzGpU",
+      "url": "https://youtube.com/shorts/Rw4aFBNzGpU",
+      "statut": "programme",
+      "verifie_le": "2026-12-10T17:45:33.875Z",
+      "programme_pour": "2026-12-13T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-10T17:16:40.000Z",
@@ -278,6 +291,16 @@
       "date": "2026-12-10T17:39:59.850Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-10T17:45:01.018Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/97"
+    },
+    {
+      "date": "2026-12-10T17:45:33.875Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-13T13:00:00+01:00"
     }
   ]
 }

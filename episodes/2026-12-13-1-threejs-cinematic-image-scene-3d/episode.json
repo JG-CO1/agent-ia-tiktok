@@ -228,8 +228,21 @@
     ],
     "commentaire_epingle": "Tu recréerais quelle image en 3D ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 96,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/96",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "8Y3tgRWbPGM",
+      "url": "https://youtube.com/shorts/8Y3tgRWbPGM",
+      "statut": "programme",
+      "verifie_le": "2026-12-10T17:44:47.499Z",
+      "programme_pour": "2026-12-13T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-10T17:16:34.927Z",
@@ -310,6 +323,16 @@
       "date": "2026-12-10T17:39:54.715Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-10T17:44:14.063Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/96"
+    },
+    {
+      "date": "2026-12-10T17:44:47.499Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-13T09:00:00+01:00"
     }
   ]
 }
