@@ -225,8 +225,10 @@ function pont(b: Batisseur, z: number, demi: number) {
 
 // ------------------------------------------------------------------ Poteaux à flèches
 const LABELS = ["ÉCOLE", "CANAL", "TOITS", "PONT", "PLACE", "MARCHÉ", "FOUR", "QUAI", "JARDIN", "LAVOIR", "MOULIN", "PORT"];
-function poteau(id: number, x: number, z: number, zone: ZonePoteau, h: number, n: number): Poteau {
+function poteau(id: number, x: number, z: number, zone: ZonePoteau, h0: number, n: number): Poteau {
   const fleches: Fleche[] = [];
+  // la flèche la plus basse reste au-dessus des têtes (3,4 u au moins sous la planche) : personne ne la traverse
+  const h = Math.max(h0, 4.2 + (n - 1) * 0.86 + alea(id * 1.9) * 0.5);
   // dans les rues, les flèches sont plus courtes (elles ne touchent jamais une façade)
   const long = zone === "place" ? 2.3 : 2.1;
   for (let k = 0; k < n; k++) {
