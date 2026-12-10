@@ -204,7 +204,7 @@
     ],
     "commentaire_epingle": "Quel type de fichier tu bloquerais en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 85,
@@ -214,15 +214,15 @@
     "youtube": {
       "id": "oACZNGdsD1M",
       "url": "https://youtube.com/shorts/oACZNGdsD1M",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-10T17:15:00Z",
-      "verifie_le": "2026-12-07T13:48:09.796Z"
+      "verifie_le": "2026-12-10T18:00:50.040Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7717724926072883222",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-10T17:17:36.508Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-10T18:00:54.637Z"
     },
     "instagram": {
       "conteneur": "18179699071415126",
@@ -307,6 +307,11 @@
       "date": "2026-12-10T17:18:41.091Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-10T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgxrBoFy7VU/"
+    },
+    {
+      "date": "2026-12-10T18:00:50.040Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

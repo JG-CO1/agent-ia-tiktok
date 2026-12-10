@@ -392,3 +392,8 @@
 {"date":"2026-12-10T17:45:49.107Z","niveau":"ok","etape":"youtube","message":"23dE0IriOLw programmée pour 2026-12-13T17:15:00Z"}
 {"date":"2026-12-10T17:45:51.438Z","niveau":"ok","etape":"revue","message":"2026-12-13-3-i-have-adhd-reponses-claires approuvé"}
 {"date":"2026-12-10T17:45:52.101Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-10T18:00:49.042Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-10T18:00:53.108Z","niveau":"ok","etape":"publication","message":"2026-12-10-3-claude-enterprise-file-checks-inference-hooks : "}
+{"date":"2026-12-10T18:00:53.129Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-10T18:00:54.640Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-10-3-claude-enterprise-file-checks-inference-hooks)"}
+{"date":"2026-12-10T18:00:55.217Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}
