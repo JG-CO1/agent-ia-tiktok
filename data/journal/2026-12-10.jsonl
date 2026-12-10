@@ -15,3 +15,8 @@
 {"date":"2026-12-10T13:19:21.535Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-10T13:19:23.184Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-10-1-walle-nettoyage-agents)"}
 {"date":"2026-12-10T13:19:23.641Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-10T14:00:54.126Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-10T14:00:59.258Z","niveau":"ok","etape":"publication","message":"2026-12-10-2-blueprint-visites-3d-service : "}
+{"date":"2026-12-10T14:00:59.268Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-10T14:01:01.133Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-10-2-blueprint-visites-3d-service)"}
+{"date":"2026-12-10T14:01:01.537Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}
