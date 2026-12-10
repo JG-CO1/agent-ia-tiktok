@@ -112,8 +112,8 @@ export function evenements(mot: Mot, m: Minutage): Record<string, number> {
   e.machoire = e.euros + 0.12; // sa mâchoire tombe
   e.klaxon2 = e.vous7 - 0.33;
   e.regard = e.finValable + 0.02; // il regarde la caméra
-  e.sort = e.finPied + 0.02; // la portière s'ouvre
   e.dehors = e.ne - 0.07; // il est dehors, il part à pied
+  e.sort = Math.min(e.finPied + 0.02, e.dehors - 0.3); // la portière s'ouvre (avant la coupe : il est dehors au plan suivant)
   e.dossier = e.dehors + 0.9; // l'agent a posé SON dossier sur le bureau
   return new Proxy(e, {
     get(t, k) {

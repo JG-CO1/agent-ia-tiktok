@@ -88,7 +88,7 @@ export function sonsExcuses(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>
   H("papiers", ev.souffle, 0.55, { duck: 0.3 });
   H("oiseaux", ev.souffle + 0.12, 0.5, { duck: 0.3 });
   // ---------------------------------------------------------------- 7 L'ordinateur : analyse, « innocent », certificat
-  H("bip", ev.s6 - 0.42, 0.4);
+  H("bip", ev.s6 - 0.42, 0.25);
   H("analyse", ev.s6 - 0.22, 0.3, { duck: 0.5 });
   H("clavier", ev.resultat - 0.5, 0.3, { duck: 0.5 });
   H("jingle-innocent", ev.vert, 0.6, { duck: 0.35 });

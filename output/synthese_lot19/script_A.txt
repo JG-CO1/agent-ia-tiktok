@@ -1,0 +1,42 @@
+SCRIPT — Dans cette bibliothèque, chaque livre te vole un mot
+
+NARRATION — TEXTE INTÉGRAL (254 mots)
+
+Dans cette bibliothèque, chaque livre que tu ouvres te fait oublier un mot que quelqu'un que tu aimes t'a appris. Ici, on chuchote. On ne court pas. Et surtout, on n'ouvre rien au hasard. Les lecteurs avancent les mains dans les poches, terrifiés par les étagères. Moi, je cherche un seul livre : celui que maman me lisait chaque soir, quand j'étais petit. Je ne connais plus son titre. Alors j'ouvre. Premier livre. Une page se détache et s'envole. Et mon surnom disparaît. Celui que maman me donnait. Je sais qu'il existait. Je ne l'entends plus. Deuxième livre : j'oublie l'expression qu'on criait à table, en famille. Troisième : le mot qu'elle répétait tout le temps. Il commençait par… je ne sais plus. J'ai peur. Mais je continue. Tout au fond, un ouvrage ancien, sans titre. Je l'ouvre. Cette fois, rien ne s'efface. Mais les lignes tremblent, impossibles à lire. La bibliothécaire s'approche : « Ce livre ne contient pas une histoire. Il contient toutes les phrases que ta mère t'a racontées. » « C'est elle qui l'a écrit, quand tu étais enfant. Pour que tu retrouves ses histoires, même quand elle ne serait plus là. » Mes mains tremblent. Je tourne jusqu'à la dernière page. Son écriture. « Si tu as oublié ma voix, regarde autour de toi. Tu as grandi dans toutes les histoires que je t'ai racontées. » Alors je comprends. Ces mots, je ne les ai pas perdus. Ils m'ont construit. Je suis fait de ses histoires. Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?
+
+DÉCOUPAGE SCÈNE PAR SCÈNE (détail des plans, décors, caméras, lumières, animations et textes d'écran : storyboard.txt)
+
+Scène 1 — La règle (0:00.0 → 0:05.5, 5.5 s)
+Dans cette bibliothèque, chaque livre que tu ouvres te fait oublier un mot que quelqu'un que tu aimes t'a appris.
+
+Scène 2 — Les interdits (0:05.5 → 0:14.4, 8.9 s)
+Ici, on chuchote. On ne court pas. Et surtout, on n'ouvre rien au hasard. Les lecteurs avancent les mains dans les poches, terrifiés par les étagères.
+
+Scène 3 — Le livre de maman (0:14.4 → 0:22.0, 7.6 s)
+Moi, je cherche un seul livre : celui que maman me lisait chaque soir, quand j'étais petit. Je ne connais plus son titre. Alors j'ouvre.
+
+Scène 4 — Premier mot (0:22.0 → 0:30.7, 8.7 s)
+Premier livre. Une page se détache et s'envole. Et mon surnom disparaît. Celui que maman me donnait. Je sais qu'il existait. Je ne l'entends plus.
+
+Scène 5 — L'oubli (0:30.7 → 0:41.6, 11.0 s)
+Deuxième livre : j'oublie l'expression qu'on criait à table, en famille. Troisième : le mot qu'elle répétait tout le temps. Il commençait par… je ne sais plus. J'ai peur. Mais je continue.
+
+Scène 6 — Le livre illisible (0:41.6 → 0:56.0, 14.4 s)
+Tout au fond, un ouvrage ancien, sans titre. Je l'ouvre. Cette fois, rien ne s'efface. Mais les lignes tremblent, impossibles à lire. La bibliothécaire s'approche : « Ce livre ne contient pas une histoire. Il contient toutes les phrases que ta mère t'a racontées. »
+
+Scène 7 — Écrit par elle (0:56.0 → 1:04.5, 8.5 s)
+« C'est elle qui l'a écrit, quand tu étais enfant. Pour que tu retrouves ses histoires, même quand elle ne serait plus là. » Mes mains tremblent. Je tourne jusqu'à la dernière page.
+
+Scène 8 — La dernière page (1:04.5 → 1:11.4, 6.8 s)
+Son écriture. « Si tu as oublié ma voix, regarde autour de toi. Tu as grandi dans toutes les histoires que je t'ai racontées. »
+
+Scène 9 — Ce que je suis (1:11.4 → 1:21.5, 10.1 s)
+Alors je comprends. Ces mots, je ne les ai pas perdus. Ils m'ont construit. Je suis fait de ses histoires. Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?
+
+TWIST
+Le vieux livre illisible n'est pas une histoire : la mère du narrateur l'a écrit elle-même quand il était enfant, pour qu'il retrouve ses histoires même quand elle ne serait plus là. La dernière page, de sa main : « Si tu as oublié ma voix, regarde autour de toi. Tu as grandi dans toutes les histoires que je t'ai racontées. » Les mots ne sont pas que des souvenirs : ils ont construit la personne qu'il est devenu.
+
+QUESTION FINALE
+Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?
+
+SOUS-TITRES : incrustés, un mot à la fois, gros, blanc à contour noir épais (mots forts en couleur), centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous-titres.srt.

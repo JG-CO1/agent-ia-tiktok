@@ -168,7 +168,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p2", t(RUE_, "le vieil homme, la main sur la manche du narrateur", "« Ne reviens jamais en arrière, petit. » : il parle, sévère, en hochant la tête", "gros plan de trois quarts"), 3, 7, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0.9, 2.5, -26.0), pt(0.9, 2.5, -25.5), k), tete(c, "vieux"), 38, 0.5, 0.4), { vig: 0.4 });
+    return etat(c, viser(m3(pt(1.3, 2.5, -26.0), pt(1.25, 2.5, -25.6), k), tete(c, "vieux"), 35, 0.5, 0.4), { vig: 0.4 });
   }),
   P("s04p3", t(RUE_, "une dame (parapluie, robe prune, cheveux gris)", "« Une dame secoue la tête. »", "plan moyen en légère contre-plongée"), 3, 14, (c) => {
     return etat(c, viser(pt(0.9, 1.9, -21.9), tete(c, "dame", 0.2), 46, 0.5, 0.4), { vig: 0.38 });
@@ -260,7 +260,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p3", t("le carrefour ; " + SOUV, MERE + " et " + PETIT, "« elle inventait un détour » : elle s'arrête, montre une autre rue ; il rit et file devant", "plan moyen de face"), 6, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0.5, 2.1, -45.4), pt(0.9, 2.1, -45.0), k), pt(0.7, 2.0, -37.6), 48, 0.5, 0.44), { vig: 0.4 });
+    return etat(c, viser(m3(pt(0.5, 2.1, -46.0), pt(0.7, 2.1, -45.6), k), pt(0.6, 2.0, -37.6), 54, 0.5, 0.44), { vig: 0.4 });
   }),
   P("s07p4", t("le quai du canal, reflets dorés ; " + SOUV, MERE + " ; " + PETIT + " en équilibre sur la margelle", "« pour que le trajet » : il marche sur le bord du quai en lui tenant la main", "plan moyen de face, au-dessus de l'eau"), 6, 14, (c) => {
     const m = pos(c, "m_mere");
@@ -292,15 +292,15 @@ export const PLANS: PlanGen[] = [
   P("s08p3", t("le mur aux cartes de craie", MOI, "« Moi, je refusais de grandir. » : il relève la tête ; sa main quitte le mur", "gros plan qui s'élargit quand la main lâche"), 7, 14, (c) => {
     const ev = evD(c);
     const k = lisse(entre(c.T, ev.grandir - 0.1, ev.besoin - 0.1));
-    return etat(c, viser(m3(pt(-2.7, 2.5, -141.2), pt(-2.0, 2.45, -142.2), k), tete(c, "moi", -0.25 * k), mel(36, 40, k), 0.5, 0.38), { vig: 0.42 });
+    return etat(c, viser(m3(pt(-2.7, 2.5, -141.2), pt(-2.0, 2.45, -142.2), k), tete(c, "moi", -0.25 * k), mel(40, 42, k), 0.4, 0.38), { vig: 0.42 });
   }),
   P("s08p4", t(ENF, MOI, "« Je n'avais pas besoin de cette » : il se détourne du mur et s'éloigne, une larme, un sourire", "plan moyen de face, il vient vers nous"), 7, 19, (c) => {
     const k = lisse(c.p);
     return etat(c, viser(m3(pt(0.6, 2.35, -143.4), pt(0.9, 2.35, -143.9), k), tete(c, "moi"), 36, 0.5, 0.38), { vig: 0.4 });
   }),
-  P("s08p5", t("l'entrée d'une ruelle neuve vers l'est, poteaux dont les flèches se redressent", MOI, "« rue pour la retrouver. » : il prend un chemin qu'il n'a jamais pris ; les flèches de travers se redressent", "plan large depuis la ruelle, il vient vers nous"), 7, 25, (c) => {
+  P("s08p5", t("l'entrée d'une ruelle neuve vers l'est, poteaux dont les flèches se redressent", MOI, "« rue pour la retrouver. » : il prend un chemin qu'il n'a jamais pris ; les flèches de travers se redressent", "plan large dans son dos, vers la ruelle et le couchant"), 7, 25, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(13.6, 2.3, -159.0), pt(12.8, 2.3, -158.8), k), pt(2.6, 3.0, -154.6), 54, 0.5, 0.55), { vig: 0.36 });
+    return etat(c, viser(m3(pt(-1.0, 3.4, -145.0), pt(-0.6, 3.3, -146.2), k), pt(6.5, 4.3, -158.8), 50, 0.5, 0.42), { vig: 0.36 });
   }),
   P("s08p6", t("la ruelle neuve, lanternes, soleil couchant derrière la caméra", MOI + " ; à côté de lui, la silhouette lumineuse de maman", "« Elle marche dans chacun de mes » : la silhouette dorée marche à sa hauteur, il sourit", "travelling arrière devant eux, plan à deux"), 7, 29, (c) => {
     const m = pos(c, "moi");

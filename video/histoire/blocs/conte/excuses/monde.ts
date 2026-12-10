@@ -88,12 +88,11 @@ function poste(B: B, pann: Panneau[]) {
   for (let k = 0; k < 11; k++) b.boite([BUREAU.x0 + 0.25 + k * 0.5, TROT + 0.17, BUREAU.z1 + 0.02], [0.5, 0.34, 0.04], k % 2 ? "#23262E" : "#FFD23F");
   b.boite([cx, 1.0, BUREAU.z1 + 0.02], [3.7, 0.86, 0.05], "#2F4F8F");
   pann.push({ tex: "guichet", p: [cx, 1.0, BUREAU.z1 + 0.05], w: 3.5, h: 0.74 });
-  // mur du fond (seulement derrière le matériel : la rue reste visible derrière l'agent), mur de droite, poteau
+  // mur du fond (seulement derrière le matériel : la rue reste visible derrière l'agent), mur de droite (pas de poteau à gauche : l'auvent est en porte-à-faux, rien ne coupe la vue sur la rue)
   b.boite([7.15, 3.2, 0.45], [3.1, 6.0, 0.3], "#F6EEDA");
   b.boite([7.15, 0.8, 0.47], [3.14, 1.2, 0.3], "#6F8FAF");
   b.boite([8.8, 3.2, 2.4], [0.3, 6.0, 4.2], "#F6EEDA");
   b.boite([8.82, 0.8, 2.4], [0.3, 1.2, 4.24], "#6F8FAF");
-  b.cylindre([3.12, TROT, 0.45], 0.12, 6.0, "#3F4B5B", 6);
   // étagère de classeurs colorés au mur
   b.boite([7.5, 5.0, 0.78], [2.3, 0.1, 0.4], "#8A5A36");
   ["#E8433A", "#2F7BE8", "#3DBE6C", "#FFD23F", "#8E44AD", "#FF8A2B", "#1ABC9C"].forEach((c, k) => b.boite([6.6 + k * 0.3, 5.42, 0.78], [0.24, 0.74 - (k % 3) * 0.08, 0.34], c));

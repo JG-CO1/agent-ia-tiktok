@@ -82,7 +82,7 @@ export const PLANS: PlanGen[] = [
   PL("s2p1", "Personnages : le héros proteste, mains ouvertes | Action : « Non mais… mon réveil n'a pas sonné ! » | Caméra : le formulaire tamponné, puis gros plan sur le héros", 1, 0, (c) => st(heros(c, 5.0, 34))),
   PL("s2p2", "Personnages : l'agent, de marbre, tamponne | Action : « Mauvaise foi sans clignotant. » | Caméra : gros plan sur l'agent, puis plongée sur le formulaire : MAUVAISE FOI SANS CLIGNOTANT", 1, 10, (c) => st(agent(c, 5.6, 38, { dc: -0.15 }))),
   PL("s2p3", "Personnages : le héros, outré, le doigt tendu | Action : « Ça existe, ça ?! » | Caméra : gros plan", 1, 14, (c) => st(heros(c, 4.6, 34))),
-  PL("s2p4", "Personnages : l'agent ; à côté de lui l'imprimante crache une copie | Action : « Depuis ce matin. » | Caméra : plan moyen sur l'agent et l'imprimante", 1, 18, () => st(large([5.9, 3.3, 10.4], [5.9, 2.55, 2.6], 50, 0.46))),
+  PL("s2p4", "Personnages : l'agent ; à côté de lui l'imprimante crache une copie | Action : « Depuis ce matin. » | Caméra : plan moyen sur l'agent et l'imprimante", 1, 18, () => st(large([5.9, 3.3, 10.4], [5.9, 2.55, 2.6], 50, 0.56))),
   PL("s2p5", "Décor : la banderole ARTICLE 12 tombe d'un coup derrière l'agent | Action : « Article douze. » | Caméra : plan moyen, l'agent la désigne", 1, 21, () => st(large([6.1, 3.7, 9.6], [5.75, 3.45, 1.4], 46, 0.44))),
 
   // ============================================================ SCÈNE 3 — le chien, le téléphone
@@ -105,7 +105,7 @@ export const PLANS: PlanGen[] = [
 
   // ============================================================ SCÈNE 5 — tampon géant, classeur vide, rafale
   PL("s5p1", "Personnages : le héros, mains levées, sourire nerveux | Action : « Attendez, je peux tout vous expliquer… » | Caméra : gros plan", 4, 0, (c) => st(heros(c, mel(5.4, 5.0, lisse(c.p)), 36))),
-  PL("s5p2", "Décor : la file de voitures qui s'allonge derrière la citadine, un klaxon | Action : « …en fait c'est une longue histoire… » | Caméra : plan large en plongée", 4, 6, (c) => st(large([2.3, mel(6.6, 7.2, lisse(c.p)), 14.5], [0.9, 1.6, -7], 50, 0.52))),
+  PL("s5p2", "Décor : la file de voitures qui s'allonge derrière la citadine, un klaxon | Action : « …en fait c'est une longue histoire… » | Caméra : plan large en plongée", 4, 6, (c) => st(large([1.45, mel(6.6, 7.2, lisse(c.p)), 14.5], [0.3, 1.6, -7], 50, 0.52))),
   PL("s5p3", "Personnages : l'agent lève un tampon GÉANT à deux mains | Action : « Tentative de justification sans permis. » | Caméra : plan moyen, puis plongée sur le formulaire : TENTATIVE DE JUSTIFICATION SANS PERMIS", 4, 12, () => st(large([4.6, 1.95, 9.2], [4.8, 3.25, 2.1], 42, 0.47))),
   PL("s5p4", "Personnages : l'agent sort un classeur ASSURANCE EXCUSES | Action : « Vos excuses, elles sont… » | Caméra : plan rapproché sur l'agent et le classeur", 4, 17, () => st(large([5.55, 3.3, 7.8], [5.3, 3.0, 2.3], 40, 0.44))),
   PL("s5p5", "Personnages : l'agent ouvre le classeur : VIDE | Action : « …assurées ? » | Caméra : plan rapproché, le classeur ouvert", 4, 21, () => st(large([5.4, 3.3, 9.3], [5.35, 3.0, 2.3], 48, 0.44))),
@@ -144,7 +144,7 @@ export const PLANS: PlanGen[] = [
 
   // ============================================================ SCÈNE 9 — il rentre à pied
   PL("s9p1", "Personnages : le héros, regard caméra, glacial | Action : « Je rentre à pied. » | Caméra : gros plan de face, fixe", 8, 0, () => st(vis([SIEGE_X, 2.45, -0.5], 4.6, 34, { az: 0 }), { vig: 0.18 })),
-  PL("s9p2", "Décor : la citadine, portière ouverte, la file derrière | Personnages : le héros s'éloigne à pied, raide ; l'agent le suit des yeux | Action : « Ne me parlez plus jamais. » | Caméra : plan large de face", 8, 4, () => st(large([1.9, 3.5, 6.8], [2.65, 2.3, -2.4], 36, 0.45))),
+  PL("s9p2", "Décor : la citadine, portière ouverte, la file derrière | Personnages : le héros s'éloigne à pied, raide ; l'agent le suit des yeux | Action : « Ne me parlez plus jamais. » | Caméra : plan large de face", 8, 4, () => st(large([2.75, 3.5, 4.7], [2.6, 2.3, -2.4], 38, 0.45))),
   PL("s9p3", "Personnages : l'agent ; au fond le héros s'éloigne ; puis l'agent tamponne SON PROPRE dossier | Action : « Fuite à pied sans justification. » | Caméra : gros plan sur l'agent, puis plongée sur son dossier : FUITE À PIED SANS JUSTIFICATION", 8, 9, () => st(vis([4.75, 2.79, 2.0], 5.6, 38, { az: -0.1, sx: 0.66, dh: 0.3 }))),
 ];
 void [BANDEROLE];

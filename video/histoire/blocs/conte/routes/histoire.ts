@@ -427,7 +427,7 @@ export function habitants(mot: Mot): Habitant[] {
   me.va(ev.detour + 0.05, c3 - 0.01, [0.1, 0, -37.6]);
   en.en(c2, [1.0, 0, -35.5]);
   en.va(c2, c2 + 0.42, [1.0, 0, -36.9], { ry: PI });
-  en.va(ev.detour - 0.12, c3 - 0.01, [3.6, 0, -39.0], { mode: "course" });
+  en.va(ev.detour - 0.12, c3 - 0.01, [2.3, 0, -38.6], { mode: "course" });
   // le long du canal : lui en équilibre sur la margelle
   me.en(c3, [26.95, 0, -35.6]);
   me.va(c3, c4 - 0.01, [26.95, 0, -33.3]);

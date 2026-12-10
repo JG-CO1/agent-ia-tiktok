@@ -1,0 +1,71 @@
+[
+  {
+    "video": "A",
+    "id": "bibliotheque-mots",
+    "titre": "Dans cette bibliothèque, chaque livre te vole un mot",
+    "caracteres_titre": 52,
+    "mots": 254,
+    "duree_s": 82.517,
+    "bio": [
+      "Dans cette bibliothèque, chaque livre ouvert efface un mot que quelqu'un que tu aimes t'a appris.",
+      "J'y cherchais le livre que maman me lisait : j'ai trouvé celui qu'elle avait écrit pour moi."
+    ],
+    "question": "Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?",
+    "rappel": "Règle n°8 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#InThisTown",
+      "#Storytime",
+      "#Bibliotheque",
+      "#Maman"
+    ],
+    "dossier": "output/video_A_bibliotheque/",
+    "mp4": "output/video_A_bibliotheque/video_finale.mp4"
+  },
+  {
+    "video": "B",
+    "id": "regle-route",
+    "titre": "Règle n°7 de la ville : ne reprends jamais deux fois la même route",
+    "caracteres_titre": 66,
+    "mots": 238,
+    "duree_s": null,
+    "bio": [
+      "Dans ma ville, personne n'a le droit de reprendre deux fois exactement la même route.",
+      "J'ai désobéi pour retrouver le chemin que je prenais chaque soir avec maman, et j'ai compris pourquoi il changeait."
+    ],
+    "question": "Et toi, quel chemin referais-tu une dernière fois ?",
+    "rappel": "Règle n°8 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle7",
+      "#InThisTown",
+      "#Storytime",
+      "#Maman"
+    ],
+    "dossier": "output/video_B_regle_7/",
+    "mp4": null
+  },
+  {
+    "video": "C",
+    "id": "humour-excuses",
+    "titre": "Le contrôle technique des excuses : il était juste en retard 💀",
+    "caracteres_titre": 62,
+    "mots": 201,
+    "duree_s": null,
+    "bio": [
+      "Dans cette ville, un agent contrôle la validité de tes excuses… et aucune ne passe. 😂",
+      "Il voulait juste expliquer son retard : il repart avec une facture. 💀"
+    ],
+    "question": "Et toi, c'est quoi ta pire excuse de retard ?",
+    "rappel": null,
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Sketch",
+      "#VilleRP",
+      "#TikTokFrance"
+    ],
+    "dossier": "output/video_C_excuses/",
+    "mp4": null
+  }
+]

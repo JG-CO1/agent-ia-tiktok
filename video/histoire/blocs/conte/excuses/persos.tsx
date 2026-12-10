@@ -75,10 +75,11 @@ export function affAgent(d: DonneesE, T: number): Aff {
   if (cl.leve > 0.01) bg = mixM(bg, brasMonde(C, pose, [CLASSEUR.p[0] - 0.32, CLASSEUR.p[1] - 2.3 * (1 - cl.leve) - 0.52, CLASSEUR.p[2] - 0.1], 1), cl.leve);
   // ---- la main suit le tampon
   if (tp.tenu > 0.01 && tp.visible) {
-    const h = tp.p[1] + TAMPON_H * tp.ech * (tp.mains === 2 ? 0.55 : 0.98);
+    const h = tp.p[1] + (tp.mains === 2 ? 0.2 * tp.ech : TAMPON_H * tp.ech * 0.98);
     if (tp.mains === 2) {
-      bg = mixM(bg, brasMonde(C, pose, [tp.p[0] + 0.3, h, tp.p[2] - 0.05], 1), tp.tenu);
-      bd = mixM(bd, brasMonde(C, pose, [tp.p[0] - 0.3, h, tp.p[2] - 0.05], -1), tp.tenu);
+      // le tampon géant est tenu par les flancs de sa semelle : les bras s'écartent, le visage reste visible
+      bg = mixM(bg, brasMonde(C, pose, [tp.p[0] + 0.52 * tp.ech, h, tp.p[2] - 0.05], 1), tp.tenu);
+      bd = mixM(bd, brasMonde(C, pose, [tp.p[0] - 0.52 * tp.ech, h, tp.p[2] - 0.05], -1), tp.tenu);
     } else bg = mixM(bg, brasMonde(C, pose, [tp.p[0], h, tp.p[2]], 1), tp.tenu);
   }
   pose.brasG = bg;
@@ -152,7 +153,7 @@ function jeuHeros(T: number, ev: Record<string, number>): Jeu {
   if (T < ev.chien - 0.1) return { face: F("normal", "haut", "droite"), tete: VERS_AGENT, g: G.doigt() };
   if (T < ev.vous2 - 0.05) return { face: F("normal", "inquiet", "sourire", [-0.5, -0.25]), tete: [0.3, 0], g: G.doigt(r) };
   if (T < ev.nonChien - 0.1) return { face: F("rond", "haut", "pince", [0.5, 0], ["sueur"]), tete: VERS_AGENT, sueur: 0.6 };
-  if (T < ev.et2 - 0.05) return { face: F("points", "inquiet", "pince", [0, 0.5]), tete: [0.35, 0.22] };
+  if (T < ev.et2 - 0.05) return { face: F("rond", "un_haut", "pince", [-0.75, 0.25], ["sueur"]), tete: [0.2, 0.08], sueur: 0.5 };
   if (T < ev.telephone) return { face: F("mifermes", "inquiet", "pince", [0.75, 0], ["sueur"]), tete: [0.3, 0.1], sueur: 0.5 };
   if (T < ev.mensonge - 0.1) return { face: F("normal", "inquiet", "grimace", [0.5, 0], ["sueur"]), tete: VERS_AGENT, g: G.telephone(r * 0.5), sueur: 0.4 };
   if (T < ev.t3 - 0.3) return { face: F("rond", "haut", "pince"), tete: VERS_AGENT, g: G.telephone() };

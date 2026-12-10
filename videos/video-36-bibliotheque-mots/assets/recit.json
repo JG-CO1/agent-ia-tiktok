@@ -1,0 +1,71 @@
+{
+  "mise_en_scene": "bibliotheque",
+  "episode": "bibliotheque-mots",
+  "id": "bibliotheque-mots",
+  "titre": "DANS CETTE BIBLIOTHÈQUE, CHAQUE LIVRE TE VOLE UN MOT",
+  "publication": {
+    "titre": "Dans cette bibliothèque, chaque livre te vole un mot",
+    "bio": [
+      "Dans cette bibliothèque, chaque livre ouvert efface un mot que quelqu'un que tu aimes t'a appris.",
+      "J'y cherchais le livre que maman me lisait : j'ai trouvé celui qu'elle avait écrit pour moi."
+    ],
+    "question": "Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?",
+    "rappel": "Règle n°8 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#InThisTown",
+      "#Storytime",
+      "#Bibliotheque",
+      "#Maman"
+    ]
+  },
+  "twist": "Le vieux livre illisible n'est pas une histoire : la mère du narrateur l'a écrit elle-même quand il était enfant, pour qu'il retrouve ses histoires même quand elle ne serait plus là. La dernière page, de sa main : « Si tu as oublié ma voix, regarde autour de toi. Tu as grandi dans toutes les histoires que je t'ai racontées. » Les mots ne sont pas que des souvenirs : ils ont construit la personne qu'il est devenu.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette bibliothèque, chaque livre que tu ouvres te fait oublier un mot que quelqu'un que tu aimes t'a appris."
+    },
+    {
+      "titre": "Les interdits",
+      "texte": "Ici, on chuchote. On ne court pas. Et surtout, on n'ouvre rien au hasard. Les lecteurs avancent les mains dans les poches, terrifiés par les étagères."
+    },
+    {
+      "titre": "Le livre de maman",
+      "texte": "Moi, je cherche un seul livre : celui que maman me lisait chaque soir, quand j'étais petit. Je ne connais plus son titre. Alors j'ouvre."
+    },
+    {
+      "titre": "Premier mot",
+      "texte": "Premier livre. Une page se détache et s'envole. Et mon surnom disparaît. Celui que maman me donnait. Je sais qu'il existait. Je ne l'entends plus."
+    },
+    {
+      "titre": "L'oubli",
+      "texte": "Deuxième livre : j'oublie l'expression qu'on criait à table, en famille. Troisième : le mot qu'elle répétait tout le temps. Il commençait par… je ne sais plus. J'ai peur. Mais je continue."
+    },
+    {
+      "titre": "Le livre illisible",
+      "texte": "Tout au fond, un ouvrage ancien, sans titre. Je l'ouvre. Cette fois, rien ne s'efface. Mais les lignes tremblent, impossibles à lire. La bibliothécaire s'approche : « Ce livre ne contient pas une histoire. Il contient toutes les phrases que ta mère t'a racontées. »"
+    },
+    {
+      "titre": "Écrit par elle",
+      "texte": "« C'est elle qui l'a écrit, quand tu étais enfant. Pour que tu retrouves ses histoires, même quand elle ne serait plus là. » Mes mains tremblent. Je tourne jusqu'à la dernière page."
+    },
+    {
+      "titre": "La dernière page",
+      "texte": "Son écriture. « Si tu as oublié ma voix, regarde autour de toi. Tu as grandi dans toutes les histoires que je t'ai racontées. »"
+    },
+    {
+      "titre": "Ce que je suis",
+      "texte": "Alors je comprends. Ces mots, je ne les ai pas perdus. Ils m'ont construit. Je suis fait de ses histoires. Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?"
+    }
+  ],
+  "cloture": "Et toi, quel mot d'une personne que tu aimes ne voudrais-tu jamais oublier ?",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": false
+}
