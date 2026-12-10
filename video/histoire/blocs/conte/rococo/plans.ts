@@ -83,7 +83,7 @@ export const PLANS: PlanGen[] = [
   P("s1p7", "Personnages : le héros et l'ami côte à côte, l'ami sans voix | Action : « …rococo. » | Caméra : plan moyen de face", 0, 23, (c) => {
     const k = lisse(c.p);
     return st(c, large([mel(-28, -29, k), 4.4, mel(23, 20, k)], [-30, 2.7, 11.5], 50, 0.46));
-  }),
+  }, { continu: true }),
 
   // ============================================================ SCÈNE 2 — le silence gênant, la pose de superstar, le Lidl, la danse en solo
   P("s2p1", "Personnages : l'ami, grillon, silence | Action : « Silence… » | Caméra : plan large de face, poussée très lente", 1, 0, (c) => {
@@ -137,7 +137,7 @@ export const PLANS: PlanGen[] = [
   P("s3p2", "Personnages : le livreur, colis dans les bras, casquette | Action : « …le livreur. » | Caméra : gros plan sur le livreur qui sursaute", 2, 2, (c) => {
     const k = lisse(c.p);
     return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(6.2, 5.2, k), 36, { az: 0.35, sy: 0.46 }), { vig: 0.16 });
-  }),
+  }, { continu: true }),
   P("s3p3", "Personnages : le policier en pause, gobelet de café, moustache | Action : « Toi, le policier. » | Caméra : gros plan, gorgée de café", 2, 5, (c) => {
     const k = lisse(c.p);
     return st(c, visage(c, "polp", [-27, 3, 8.6], mel(6.2, 5.2, k), 36, { az: 0.3, sy: 0.46 }), { vig: 0.16 });
@@ -206,11 +206,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return st(c, large([mel(-12, -9, k), 4.4, 12.5], [-6, 2.6, 20], 50, 0.5));
   }),
-  P("s4p4", "Personnages : le livreur, colis sous le bras, devant une porte | Action : « Le livreur… » | Caméra : plan moyen de face", 3, 11, (c) => {
-    const k = lisse(c.p);
-    return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(9.0, 7.4, k), 42, { az: 0.3, sy: 0.46, dc: -0.2 }));
-  }),
-  P("s4p5", "Personnages : le livreur, l'air coupable, un colis sous le bras | Action : « …rate sa livraison… » | Caméra : gros plan sur le livreur", 3, 12, (c) => {
+  P("s4p5", "Personnages : le livreur, l'air coupable, un colis sous le bras, devant une porte | Action : « Le livreur rate sa livraison… » | Caméra : gros plan sur le livreur, poussée", 3, 11, (c) => {
     const k = lisse(c.p);
     return st(c, visage(c, "livreur", [-23.4, 3, 11], mel(6.6, 5.4, k), 36, { az: 0.3, sy: 0.46 }), { vig: 0.16 });
   }),
@@ -294,10 +290,6 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return st(c, large([mel(-30, -26, k), 4.8, 22], [-26, 2.8, 12.3], 52, 0.5));
   }),
-  P("s6p4", "Personnages : le policier au centre, la bande derrière lui | Action : « Il danse. » | Caméra : plan moyen de face", 5, 7, (c) => {
-    const k = lisse(c.p);
-    return st(c, visage(c, "policier", [-27, 3, 12.6], mel(8.0, 7.0, k), 42, { az: 0.2, sy: 0.46, dc: -0.3 }), { vig: 0.12 });
-  }),
   P("s6p5", "Personnages : le policier fait un moonwalk | Action : « …danse. » | Caméra : plan moyen de côté qui accompagne le glissement", 5, 8, (c) => {
     const h = tete(c, "policier", [-27, 3, 12.6]);
     return st(c, large([h[0] + 3, 3.4, h[2] + 8.4], [h[0], 2.3, h[2]], 46, 0.48));
@@ -305,11 +297,6 @@ export const PLANS: PlanGen[] = [
   P("s6p6", "Personnages : le policier saute les bras en l'air | Action : « Mieux… » | Caméra : plan moyen de face, il décolle", 5, 9, (c) => {
     const h = tete(c, "policier", [-27, 3, 12.6]);
     return st(c, large([h[0] - 1, 4.0, h[2] + 9.2], [h[0], h[1] - 0.6, h[2]], 46, 0.46));
-  }),
-  P("s6p7", "Personnages : deuxième saut puis grand écart, la bande bouche bée | Action : « …que tout le monde. » | Caméra : plan large de face, il enchaîne", 5, 11, (c) => {
-    const k = lisse(c.p);
-    const h = tete(c, "policier", [-27, 3, 12.6]);
-    return st(c, large([h[0] - 1.2, mel(3.6, 4.4, k), h[2] + mel(9.4, 10.4, k)], [h[0], 1.8, h[2]], mel(48, 52, k), 0.52));
   }),
   P("s6p8", "Personnages : le policier en pose de leader, poing levé ; fenêtre 4 : LE PIRE, C'ÉTAIT LE LEADER | Action : « …monde. » | Caméra : plan moyen, puis gros plan sur la pose, zoom brutal", 5, 13, (c) => {
     const T = c.T;
@@ -331,7 +318,7 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return st(c, visage(c, "policier", [-27, 3, 12.6], mel(9.0, 7.6, k), 44, { az: 0.2, sy: 0.5, dc: -0.3 }), { vig: 0.12 });
   }),
-  P("s6p11", "Personnages : le policier et le groupe, tout sourire | Action : « …d'humeur rococo. » | Caméra : plan large de trois quarts, légère rotation", 5, 18, (c) => {
+  P("s6p11", "Personnages : le policier et le groupe, tout sourire | Action : « …d'humeur rococo. » | Caméra : plan large de trois quarts, légère rotation", 5, 19, (c) => {
     const k = lisse(c.p);
     return st(c, large([mel(-37, -33, k), 5.6, mel(26, 24, k)], [-27, 2.7, 10.8], 60, 0.54));
   }),
