@@ -24,7 +24,8 @@
       "titre": "walle : nettoie ce que Claude Code laisse",
       "format": "decouverte",
       "heure_tiktok": "2026-12-10T07:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "walle nettoie derrière Claude Code : sauvegardes, paquets git inachevés, clones dans /tmp. Combien de Go ton agent a laissés sur ton disque ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #walle #apprendresurtiktok",
       "commentaire_epingle": "Combien de Go ton agent a laissés sur ton disque ?"
     },

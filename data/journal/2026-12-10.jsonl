@@ -1,0 +1,6 @@
+{"date":"2026-12-10T07:14:48.609Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-10T07:15:00.730Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7717569993382496278)"}
+{"date":"2026-12-10T07:18:29.757Z","niveau":"warn","etape":"publication","message":"2026-12-10-1-walle-nettoyage-agents : YouTube : encore private (programmée 2026-12-10T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgwmVfFPISr/"}
+{"date":"2026-12-10T07:18:29.766Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-10T07:18:31.428Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-10T07:18:31.778Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}

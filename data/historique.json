@@ -1808,6 +1808,32 @@
         "permalien": "https://www.instagram.com/reel/DgvGOGeCnli/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-10-1-walle-nettoyage-agents",
+      "date": "2026-12-10T09:00:00+01:00",
+      "titre": "walle : nettoie ce que Claude Code laisse",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "walle : nettoyer ce que Claude Code laisse sur ton disque",
+      "sources": [
+        "https://github.com/sidharthrajaram/walle"
+      ],
+      "youtube": {
+        "id": "peUWqoZQCFY",
+        "url": "https://youtube.com/shorts/peUWqoZQCFY",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7717569993382496278",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18118751207042067",
+        "permalien": "https://www.instagram.com/reel/DgwmVfFPISr/",
+        "statut": "publie"
+      }
     }
   ]
 }
