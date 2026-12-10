@@ -1834,6 +1834,32 @@
         "permalien": "https://www.instagram.com/reel/DgwmVfFPISr/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-10-2-blueprint-visites-3d-service",
+      "date": "2026-12-10T13:00:00+01:00",
+      "titre": "Une maison en 3D depuis un plan, avec Claude",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "blueprint : une maison en 3D à partir d'un plan (idée de service à tester)",
+      "sources": [
+        "https://github.com/Nyxera0x/blueprint"
+      ],
+      "youtube": {
+        "id": "FBS0D6dWnmQ",
+        "url": "https://youtube.com/shorts/FBS0D6dWnmQ",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7717662840856938518",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18235226395334802",
+        "permalien": "https://www.instagram.com/reel/DgxPm1cwnuc/",
+        "statut": "publie"
+      }
     }
   ]
 }

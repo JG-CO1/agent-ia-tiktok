@@ -9,5 +9,9 @@
 {"date":"2026-12-10T08:00:57.280Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-10T08:00:59.178Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-10-1-walle-nettoyage-agents)"}
 {"date":"2026-12-10T08:00:59.555Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}
-{"date":"2026-12-10T13:15:24.942Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
-{"date":"2026-12-10T13:15:33.247Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-10T13:14:43.669Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-10T13:14:49.733Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7717662840856938518)"}
+{"date":"2026-12-10T13:19:21.524Z","niveau":"warn","etape":"publication","message":"2026-12-10-2-blueprint-visites-3d-service : YouTube : encore private (programmée 2026-12-10T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgxPm1cwnuc/"}
+{"date":"2026-12-10T13:19:21.535Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-10T13:19:23.184Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-10-1-walle-nettoyage-agents)"}
+{"date":"2026-12-10T13:19:23.641Z","niveau":"ok","etape":"legendes","message":"75 légende(s) TikTok, dont 3 brouillon(s) à publier"}
