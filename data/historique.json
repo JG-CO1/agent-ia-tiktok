@@ -1860,6 +1860,33 @@
         "permalien": "https://www.instagram.com/reel/DgxPm1cwnuc/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-10-3-claude-enterprise-file-checks-inference-hooks",
+      "date": "2026-12-10T19:00:00+01:00",
+      "titre": "Claude Enterprise peut refuser des fichiers",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Enterprise : vérification des fichiers envoyés sur claude.ai (bêta)",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview",
+        "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks"
+      ],
+      "youtube": {
+        "id": "oACZNGdsD1M",
+        "url": "https://youtube.com/shorts/oACZNGdsD1M",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7717724926072883222",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18141771022631671",
+        "permalien": "https://www.instagram.com/reel/DgxrBoFy7VU/",
+        "statut": "publie"
+      }
     }
   ]
 }

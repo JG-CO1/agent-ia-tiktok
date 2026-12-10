@@ -20,21 +20,12 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-10-2-blueprint-visites-3d-service",
-      "titre": "Une maison en 3D depuis un plan, avec Claude",
-      "format": "business",
-      "heure_tiktok": "2026-12-10T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "blueprint, skill Claude Code : un plan devient une maison en 3D dans Blender. Idée à tester, sans promesse de revenus. À quel métier tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #blueprint #apprendresurtiktok",
-      "commentaire_epingle": "À quel métier tu proposerais ça ?"
-    },
-    {
       "id": "2026-12-10-3-claude-enterprise-file-checks-inference-hooks",
       "titre": "Claude Enterprise peut refuser des fichiers",
       "format": "actu",
       "heure_tiktok": "2026-12-10T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Claude Enterprise : le serveur de sécurité peut refuser un fichier avant son stockage (bêta). Ce n'est pas une barrière totale. Quel type de fichier tu bloquerais en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudeenterprise #apprendresurtiktok",
       "commentaire_epingle": "Quel type de fichier tu bloquerais en premier ?"
     },
@@ -91,6 +82,15 @@
       "etat": "a_venir",
       "legende": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
       "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
+    },
+    {
+      "id": "2026-12-10-2-blueprint-visites-3d-service",
+      "titre": "Une maison en 3D depuis un plan, avec Claude",
+      "format": "business",
+      "heure_tiktok": "2026-12-10T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "blueprint, skill Claude Code : un plan devient une maison en 3D dans Blender. Idée à tester, sans promesse de revenus. À quel métier tu proposerais ça ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #blueprint #apprendresurtiktok",
+      "commentaire_epingle": "À quel métier tu proposerais ça ?"
     },
     {
       "id": "2026-12-10-1-walle-nettoyage-agents",
