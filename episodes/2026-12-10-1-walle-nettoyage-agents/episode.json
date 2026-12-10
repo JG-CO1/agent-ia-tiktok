@@ -235,7 +235,7 @@
     ],
     "commentaire_epingle": "Combien de Go ton agent a laissés sur ton disque ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 83,
@@ -245,15 +245,15 @@
     "youtube": {
       "id": "peUWqoZQCFY",
       "url": "https://youtube.com/shorts/peUWqoZQCFY",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-10T07:15:00Z",
-      "verifie_le": "2026-12-08T08:18:51.826Z"
+      "verifie_le": "2026-12-10T08:00:54.752Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7717569993382496278",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-10T07:17:41.580Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-10T08:00:59.175Z"
     },
     "instagram": {
       "conteneur": "18179550466415126",
@@ -348,6 +348,11 @@
       "date": "2026-12-10T07:18:28.780Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-10T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgwmVfFPISr/"
+    },
+    {
+      "date": "2026-12-10T08:00:54.752Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
