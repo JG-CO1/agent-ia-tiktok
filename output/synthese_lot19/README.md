@@ -8,7 +8,7 @@
 
 ## Vidéo B — Règle n°7 de la ville : ne reprends jamais deux fois la même route
 - Dossier : `output/video_B_regle_7/` (copie : `videos/lot19/VIDEO_B_REGLE7/`)
-- Vidéo non encore rendue · 238 mots
+- Durée : 71.5 s · 238 mots
 - BIO : Dans ma ville, personne n'a le droit de reprendre deux fois exactement la même route. J'ai désobéi pour retrouver le chemin que je prenais chaque soir avec maman, et j'ai compris pourquoi il changeait. Et toi, quel chemin referais-tu une dernière fois ? Règle n°8 demain : abonne-toi pour devenir habitant de la ville.
 - Hashtags : #Shorts #Regle7 #InThisTown #Storytime #Maman
 

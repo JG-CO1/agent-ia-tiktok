@@ -28,7 +28,7 @@
     "titre": "Règle n°7 de la ville : ne reprends jamais deux fois la même route",
     "caracteres_titre": 66,
     "mots": 238,
-    "duree_s": null,
+    "duree_s": 71.466667,
     "bio": [
       "Dans ma ville, personne n'a le droit de reprendre deux fois exactement la même route.",
       "J'ai désobéi pour retrouver le chemin que je prenais chaque soir avec maman, et j'ai compris pourquoi il changeait."
@@ -43,7 +43,7 @@
       "#Maman"
     ],
     "dossier": "output/video_B_regle_7/",
-    "mp4": null
+    "mp4": "output/video_B_regle_7/video_finale.mp4"
   },
   {
     "video": "C",

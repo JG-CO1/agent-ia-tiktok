@@ -1,0 +1,71 @@
+{
+  "mise_en_scene": "routes",
+  "episode": "regle-route",
+  "id": "regle-route",
+  "titre": "RÈGLE N°7 DE LA VILLE : NE REPRENDS JAMAIS DEUX FOIS LA MÊME ROUTE",
+  "publication": {
+    "titre": "Règle n°7 de la ville : ne reprends jamais deux fois la même route",
+    "bio": [
+      "Dans ma ville, personne n'a le droit de reprendre deux fois exactement la même route.",
+      "J'ai désobéi pour retrouver le chemin que je prenais chaque soir avec maman, et j'ai compris pourquoi il changeait."
+    ],
+    "question": "Et toi, quel chemin referais-tu une dernière fois ?",
+    "rappel": "Règle n°8 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle7",
+      "#InThisTown",
+      "#Storytime",
+      "#Maman"
+    ]
+  },
+  "twist": "Le narrateur retrouve la rue de son enfance et découvre, tracés à la craie, des dizaines de chemins différents : sa mère inventait chaque soir un détour pour prolonger leur trajet ensemble, parce qu'elle savait qu'il grandissait. La règle n'empêche personne de rentrer chez soi : elle empêche de s'enfermer dans le passé. Il n'a pas besoin de cette rue pour retrouver sa mère.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, personne n'a le droit de reprendre deux fois exactement la même route. C'est la règle numéro sept."
+    },
+    {
+      "titre": "La ville",
+      "texte": "Depuis que je suis petit, les habitants changent de chemin chaque jour. Le boulanger passe par les toits. Ma voisine, par le canal. Et si tu reviens sur tes pas, les panneaux tournent tout seuls."
+    },
+    {
+      "titre": "Désobéir",
+      "texte": "Moi, je veux désobéir. Je veux retrouver la route que je prenais chaque soir avec maman, après l'école. Dans mes souvenirs, c'est toujours la même."
+    },
+    {
+      "titre": "Les avertissements",
+      "texte": "Un vieil homme m'attrape le bras : « Ne fais pas ça, petit. » Une dame : « Les rues n'aiment pas ça. » Je continue."
+    },
+    {
+      "titre": "Les rues changent",
+      "texte": "Premier carrefour déjà pris : les flèches pivotent. Deuxième : une boutique s'efface comme un dessin à la craie. Les panneaux indiquent maintenant « Hier », « Avant », « Trop tard ». Je cours."
+    },
+    {
+      "titre": "La rue",
+      "texte": "Et soudain, elle est là. La rue de mon enfance. Notre maison. Mais sur les murs, des traits de craie. Des dizaines de chemins. Tous différents. Tracés par maman."
+    },
+    {
+      "titre": "Les détours",
+      "texte": "Je croyais qu'elle obéissait à la règle. Non. Chaque soir, elle inventait un détour pour que notre trajet dure un peu plus longtemps. Elle savait que je grandissais."
+    },
+    {
+      "titre": "Hier",
+      "texte": "La règle n'empêche personne de rentrer chez soi. Elle empêche de s'enfermer dans hier. Moi, je refusais de grandir. Je n'ai pas besoin de cette rue pour la retrouver. Elle marche dans chacun de mes détours."
+    },
+    {
+      "titre": "L'appel",
+      "texte": "Tu survivras à la règle numéro huit ? Abonne-toi, rendez-vous demain. Et toi, quel chemin referais-tu une dernière fois ?"
+    }
+  ],
+  "cloture": "Et toi, quel chemin referais-tu une dernière fois ?",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.5,
+  "acceleration": 1.08,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": true
+}

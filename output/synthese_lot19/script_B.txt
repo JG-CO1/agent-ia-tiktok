@@ -1,0 +1,44 @@
+SCRIPT — Règle n°7 de la ville : ne reprends jamais deux fois la même route
+
+NARRATION — TEXTE INTÉGRAL (238 mots)
+
+Dans cette ville, personne n'a le droit de reprendre deux fois exactement la même route. C'est la règle numéro sept. Depuis que je suis petit, les habitants changent de chemin chaque jour. Le boulanger passe par les toits. Ma voisine, par le canal. Et si tu reviens sur tes pas, les panneaux tournent tout seuls. Moi, je veux désobéir. Je veux retrouver la route que je prenais chaque soir avec maman, après l'école. Dans mes souvenirs, c'est toujours la même. Un vieil homme m'attrape le bras : « Ne fais pas ça, petit. » Une dame : « Les rues n'aiment pas ça. » Je continue. Premier carrefour déjà pris : les flèches pivotent. Deuxième : une boutique s'efface comme un dessin à la craie. Les panneaux indiquent maintenant « Hier », « Avant », « Trop tard ». Je cours. Et soudain, elle est là. La rue de mon enfance. Notre maison. Mais sur les murs, des traits de craie. Des dizaines de chemins. Tous différents. Tracés par maman. Je croyais qu'elle obéissait à la règle. Non. Chaque soir, elle inventait un détour pour que notre trajet dure un peu plus longtemps. Elle savait que je grandissais. La règle n'empêche personne de rentrer chez soi. Elle empêche de s'enfermer dans hier. Moi, je refusais de grandir. Je n'ai pas besoin de cette rue pour la retrouver. Elle marche dans chacun de mes détours. Tu survivras à la règle numéro huit ? Abonne-toi, rendez-vous demain. Et toi, quel chemin referais-tu une dernière fois ?
+
+DÉCOUPAGE SCÈNE PAR SCÈNE (détail des plans, décors, caméras, lumières, animations et textes d'écran : storyboard.txt)
+
+Scène 1 — La règle (0:00.0 → 0:05.6, 5.6 s)
+Dans cette ville, personne n'a le droit de reprendre deux fois exactement la même route. C'est la règle numéro sept.
+
+Scène 2 — La ville (0:05.6 → 0:14.6, 9.1 s)
+Depuis que je suis petit, les habitants changent de chemin chaque jour. Le boulanger passe par les toits. Ma voisine, par le canal. Et si tu reviens sur tes pas, les panneaux tournent tout seuls.
+
+Scène 3 — Désobéir (0:14.6 → 0:21.8, 7.1 s)
+Moi, je veux désobéir. Je veux retrouver la route que je prenais chaque soir avec maman, après l'école. Dans mes souvenirs, c'est toujours la même.
+
+Scène 4 — Les avertissements (0:21.8 → 0:27.6, 5.9 s)
+Un vieil homme m'attrape le bras : « Ne fais pas ça, petit. » Une dame : « Les rues n'aiment pas ça. » Je continue.
+
+Scène 5 — Les rues changent (0:27.6 → 0:37.4, 9.7 s)
+Premier carrefour déjà pris : les flèches pivotent. Deuxième : une boutique s'efface comme un dessin à la craie. Les panneaux indiquent maintenant « Hier », « Avant », « Trop tard ». Je cours.
+
+Scène 6 — La rue (0:37.4 → 0:46.5, 9.1 s)
+Et soudain, elle est là. La rue de mon enfance. Notre maison. Mais sur les murs, des traits de craie. Des dizaines de chemins. Tous différents. Tracés par maman.
+
+Scène 7 — Les détours (0:46.5 → 0:53.9, 7.4 s)
+Je croyais qu'elle obéissait à la règle. Non. Chaque soir, elle inventait un détour pour que notre trajet dure un peu plus longtemps. Elle savait que je grandissais.
+
+Scène 8 — Hier (0:53.9 → 1:04.2, 10.3 s)
+La règle n'empêche personne de rentrer chez soi. Elle empêche de s'enfermer dans hier. Moi, je refusais de grandir. Je n'ai pas besoin de cette rue pour la retrouver. Elle marche dans chacun de mes détours.
+
+Scène 9 — L'appel (1:04.2 → 1:10.4, 6.3 s)
+Tu survivras à la règle numéro huit ? Abonne-toi, rendez-vous demain. Et toi, quel chemin referais-tu une dernière fois ?
+
+TWIST
+Le narrateur retrouve la rue de son enfance et découvre, tracés à la craie, des dizaines de chemins différents : sa mère inventait chaque soir un détour pour prolonger leur trajet ensemble, parce qu'elle savait qu'il grandissait. La règle n'empêche personne de rentrer chez soi : elle empêche de s'enfermer dans le passé. Il n'a pas besoin de cette rue pour retrouver sa mère.
+
+QUESTION FINALE
+Et toi, quel chemin referais-tu une dernière fois ?
+
+SOUS-TITRES : incrustés, un mot à la fois, gros, blanc à contour noir épais (mots forts en couleur), centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous-titres.srt.
+
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : de 1:05.8 à 1:08.8 (3.0 s), calée sur la phrase « Tu survivras à la règle numéro huit ? Abonne-toi, rendez-vous demain. » (10 mots), juste avant la question finale. Un bouton « S'ABONNER » apparaît, un curseur clique, le bouton devient « ABONNÉ », puis un pouce et une cloche s'animent.
