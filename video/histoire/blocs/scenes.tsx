@@ -136,6 +136,9 @@ import { preparer as preparerRoutes } from "./conte/routes/mise";
 import { MondeExcuses, cielExcuses } from "./conte/excuses/Decor";
 import { sonsExcuses } from "./conte/excuses/sons";
 import { preparer as preparerExcuses } from "./conte/excuses/mise";
+import { MondeBakoutoubo, cielBakoutoubo } from "./conte/bakoutoubo/Decor";
+import { sonsBakoutoubo } from "./conte/bakoutoubo/sons";
+import { preparer as preparerBakoutoubo } from "./conte/bakoutoubo/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -188,6 +191,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   bibliotheque: { Monde: MondeBibliotheque, ciel: cielBibliotheque, sons: sonsBibliotheque, preparer: preparerBibliotheque },
   routes: { Monde: MondeRoutes, ciel: cielRoutes, sons: sonsRoutes, preparer: preparerRoutes },
   excuses: { Monde: MondeExcuses, ciel: cielExcuses, sons: sonsExcuses, preparer: preparerExcuses },
+  bakoutoubo: { Monde: MondeBakoutoubo, ciel: cielBakoutoubo, sons: sonsBakoutoubo, preparer: preparerBakoutoubo },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

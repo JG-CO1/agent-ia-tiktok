@@ -7,6 +7,7 @@ import React, { createContext, useContext, useMemo } from "react";
 import * as THREE from "three";
 import type { V3 } from "./geo";
 import { visage, type Emotion } from "./textures";
+import { ContexteCinema } from "./cinema";
 
 export type Teinte = [number, number, number];
 
@@ -41,10 +42,24 @@ export function teinter(hex: string, t: Teinte = [1, 1, 1]): THREE.Color {
 /** Opacité imposée aux blocs d'un avatar (fantôme translucide). */
 const OpaciteCtx = createContext<number>(1);
 
-/** Bloc coloré : pièce élémentaire de tout ce qui bouge (avatars, accessoires). `brut` = lumineux, sans ombrage. */
-export const Bloc: React.FC<{ p?: V3; s: V3; c: string; t?: Teinte; r?: V3; brut?: boolean; opacite?: number }> = ({ p, s, c, t, r, brut, opacite }) => {
+/** Bloc coloré : pièce élémentaire de tout ce qui bouge (avatars, accessoires). `brut` = lumineux, sans ombrage.
+ *  En mode cinéma (voir cinema.tsx) le bloc devient un matériau éclairé qui projette et reçoit des ombres :
+ *  `rug` = rugosité (0 lisse, 1 mat), `metal` = métal (0 à 1), `lum` = émission (> 1 : rayonne dans le bloom),
+ *  `sansOmbre` = ne projette pas d'ombre. Ces quatre réglages sont ignorés hors mode cinéma. */
+const NOIR = new THREE.Color(0, 0, 0);
+export const Bloc: React.FC<{ p?: V3; s: V3; c: string; t?: Teinte; r?: V3; brut?: boolean; opacite?: number; rug?: number; metal?: number; lum?: number; sansOmbre?: boolean }> = ({ p, s, c, t, r, brut, opacite, rug, metal, lum, sansOmbre }) => {
   const ctx = useContext(OpaciteCtx);
+  const cine = useContext(ContexteCinema);
   const o = opacite ?? (ctx < 1 ? ctx : undefined);
+  if (cine) {
+    const col = teinter(c, t);
+    const emet = brut || lum !== undefined;
+    return (
+      <mesh position={p} scale={s} rotation={r} geometry={geometrieBloc()} castShadow={!sansOmbre && !brut && o === undefined} receiveShadow={!brut}>
+        <meshStandardMaterial color={brut ? NOIR : col} emissive={emet ? col : NOIR} emissiveIntensity={emet ? (lum ?? 1) : 0} roughness={rug ?? 0.8} metalness={metal ?? 0} transparent={o !== undefined} opacity={o ?? 1} depthWrite={o === undefined} />
+      </mesh>
+    );
+  }
   return (
     <mesh position={p} scale={s} rotation={r} geometry={geometrieBloc()}>
       <meshBasicMaterial vertexColors={!brut} color={teinter(c, t)} transparent={o !== undefined} opacity={o ?? 1} depthWrite={o === undefined} />
@@ -217,6 +232,7 @@ export const Avatar: React.FC<AvatarProps> = ({ p, ry = 0, pose, tenue, emotion 
   const tex = useMemo(() => visage(emotion, clin, dame), [emotion, clin, dame]);
   const gris = Math.min(1, (t[0] + t[1] + t[2]) / 3 + 0.25);
   const encre = useMemo(() => new THREE.Color().setRGB(gris, gris, gris), [gris]);
+  const cine = useContext(ContexteCinema);
   const [lacet, tangage] = pose.tete ?? [0, 0];
   const manche = dame ? "#6B5580" : "#191E28";
   return (
@@ -271,7 +287,7 @@ export const Avatar: React.FC<AvatarProps> = ({ p, ry = 0, pose, tenue, emotion 
             <Bloc p={[0, 0.4, 0]} s={[0.8, 0.8, 0.8]} c={tenue.peau} t={t} />
             <mesh position={[0, 0.4, 0.402]}>
               <planeGeometry args={[0.8, 0.8]} />
-              <meshBasicMaterial map={tex} transparent opacity={opacite} depthWrite={false} color={encre} />
+              {cine ? <meshStandardMaterial map={tex} transparent opacity={opacite} depthWrite={false} roughness={0.85} /> : <meshBasicMaterial map={tex} transparent opacity={opacite} depthWrite={false} color={encre} />}
             </mesh>
             {dame ? (
               <>

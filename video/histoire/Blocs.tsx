@@ -6,7 +6,8 @@ import * as THREE from "three";
 import { ensureFonts } from "../fonts";
 import type { Cam } from "./blocs/maths";
 import { decouper, dureeBlocs, motsAffiches, planCourant, tempsMot, type Minutage, type RecitBlocs } from "./blocs/decoupage";
-import { balisesSon, fenetreSon, gainDucking, reglageSon, sonOriginalDe } from "./blocs/son-original";
+import { balisesSon, fenetreSon, gainDucking, occurrencesMot, reglageSon, sonOriginalDe } from "./blocs/son-original";
+import { ContexteCinema, PostCinema, type ReglageCine } from "./blocs/cinema";
 import { plansDe } from "./blocs/plans-registre";
 import { sceneDe } from "./blocs/scenes";
 import { BoutonLike, fenetreBoutonLike } from "./BoutonLike";
@@ -61,9 +62,10 @@ function couleurMot(spec: { mots_jaunes?: string[]; mots_rouges?: string[] }, te
 }
 
 /** Un seul mot à l'écran : très gros, blanc, contour noir épais, centré à ~53 % de la hauteur, sans bandeau. */
-const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string }> = ({ texte, age, y = 1018, couleur = "#FFFFFF" }) => {
+const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string; fort?: boolean }> = ({ texte, age, y = 1018, couleur = "#FFFFFF", fort }) => {
   const taille = Math.min(150, Math.floor(930 / Math.max(1, largeurEm(texte))));
-  const pop = age < 3 ? 0.86 + 0.14 * Math.min(1, (age + 1) / 3) + (age === 2 ? 0.03 : 0) : 1;
+  // `fort` (mot de la tendance) : surgit plus gros, retombe en rebond, halo de sa couleur
+  const pop = fort ? 1.04 + 0.26 * Math.exp(-age / 2.2) * Math.cos(age * 0.9) : age < 3 ? 0.86 + 0.14 * Math.min(1, (age + 1) / 3) + (age === 2 ? 0.03 : 0) : 1;
   return (
     <div
       style={{
@@ -87,7 +89,8 @@ const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string }
           color: couleur,
           WebkitTextStroke: `${Math.round(taille * 0.15)}px #000000`,
           paintOrder: "stroke fill",
-          transform: `scale(${pop})`,
+          transform: `scale(${pop})${fort ? ` rotate(${(-2.2 * Math.exp(-age / 3)).toFixed(2)}deg)` : ""}`,
+          filter: fort ? `drop-shadow(0 0 ${Math.round(14 + 22 * Math.exp(-age / 4))}px ${couleur}99)` : undefined,
           whiteSpace: "nowrap",
         }}
       >
@@ -115,6 +118,13 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
     if (!son || !r) return null;
     return { src: son.src, volume: r.volume ?? 1, fenetres: balisesSon(spec, minutage).map((b) => fenetreSon(b, son, r)) };
   }, [spec, minutage]);
+  // instants (temps réel de la piste) où le mot de la tendance est prononcé ; `fort` = balise [SON]
+  const coups = useMemo(() => {
+    if (!reglageSon(spec)) return [] as Array<{ t: number; fort: boolean }>;
+    const forts = balisesSon(spec, minutage).map((b) => b.t);
+    return occurrencesMot(spec, minutage).map((o) => ({ t: o.t, fort: forts.some((x) => Math.abs(x - o.t) < 0.02) }));
+  }, [spec, minutage]);
+  const motFort = (texte: string) => { const r = reglageSon(spec); return !!r && nrmMot(texte) === nrmMot(r.mot); };
   const duckVoix = (sec: number) => (sonOriginal ? gainDucking(sec, sonOriginal.fenetres, 0.06) : 1);
   const duckFond = (sec: number) => (sonOriginal ? gainDucking(sec, sonOriginal.fenetres, 0.3) : 1);
 
@@ -137,6 +147,25 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
   }
   const ciel = miniature?.ciel ?? mes.ciel(etat);
 
+  // mot de la tendance : à chaque occurrence, coup de zoom (et secousse sur les balises [SON]) — vraie caméra, pas un recadrage 2D
+  if (!miniature && coups.length) {
+    let zoom = 0, secousse = 0;
+    for (const c of coups) {
+      const dt = t - c.t;
+      if (dt < -0.04 || dt > 0.6) continue;
+      const k = dt < 0.05 ? (dt + 0.04) / 0.09 : Math.exp(-(dt - 0.05) / 0.16);
+      zoom = Math.max(zoom, k * (c.fort ? 0.085 : 0.045));
+      if (c.fort) secousse = Math.max(secousse, k);
+    }
+    if (zoom > 0.0005) {
+      const cam = etat.cam;
+      const dist = Math.hypot(cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]);
+      const a = secousse * 0.011 * dist;
+      etat.cam = { ...cam, fov: cam.fov * (1 - zoom), look: [cam.look[0] + a * Math.sin(t * 71), cam.look[1] + a * Math.sin(t * 93 + 1.3), cam.look[2] + a * Math.cos(t * 67)] };
+    }
+  }
+  const cine = spec.rendu === "cinema";
+
   // mot courant : affiché jusqu'au mot suivant (ou 0,4 s après sa fin)
   let iMot = -1;
   for (let i = 0; i < mots.length; i++) if (t >= mots[i].debut) iMot = i;
@@ -155,11 +184,14 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
 
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
-      <ThreeCanvas flat width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.12, far: 950 }} gl={{ antialias: true }} style={{ background: ciel }}>
+      <ThreeCanvas flat={!cine} shadows={cine ? "percentage" : false} width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.12, far: 950 }} gl={cine ? ({ antialias: true, outputBufferType: THREE.HalfFloatType } as never) : { antialias: true }} style={{ background: ciel }}>
         <color attach="background" args={[ciel]} />
         {etat.brouillard && <fog attach="fog" args={[etat.brouillard[0], etat.brouillard[1], etat.brouillard[2]]} />}
         <ReglageCamera cam={etat.cam} />
-        <mes.Monde e={etat} frame={frame} data={data} />
+        <ContexteCinema.Provider value={cine}>
+          <mes.Monde e={etat} frame={frame} data={data} />
+        </ContexteCinema.Provider>
+        {cine && <PostCinema r={(etat as { cine?: ReglageCine }).cine} base={spec.cinema as ReglageCine | undefined} cam={etat.cam} frame={miniature ? 0 : frame} />}
       </ThreeCanvas>
 
       {/* effets de plan (récits sombres) : vignette, teinte (souvenirs), flash (révélations), fondu au noir */}
@@ -168,7 +200,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
-      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} />}
+      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} fort={motFort(mot.texte)} />}
 
       {/* Question finale : reste à l'écran après le dernier mot (même style que les sous-titres, sans bandeau) */}
       {!miniature && cloture > 0 && (

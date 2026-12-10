@@ -370,8 +370,12 @@ async function rendu() {
     console.log("image ->", out);
     return;
   }
-  const out = path.join(outDir, `${id}.mp4`);
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, crf: 20, pixelFormat: "yuv420p", ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
+  // RENDER_SORTIE : autre fichier de sortie (essais partiels) ; RENDER_CHRONO : affiche le temps par image
+  const out = process.env.RENDER_SORTIE ? path.resolve(process.env.RENDER_SORTIE) : path.join(outDir, `${id}.mp4`);
+  const t0 = Date.now();
+  let vu = 0;
+  const chrono = process.env.RENDER_CHRONO ? { onProgress: ({ renderedFrames }: { renderedFrames: number }) => { if (renderedFrames >= vu + 10) { vu = renderedFrames; console.log(`chrono : ${renderedFrames} images en ${((Date.now() - t0) / 1000).toFixed(1)} s`); } } } : {};
+  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, crf: 20, pixelFormat: "yuv420p", ...chrono, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
   console.log("vidéo ->", out, minutage.voix ? "(avec voix)" : "(aperçu muet)");
 }
 

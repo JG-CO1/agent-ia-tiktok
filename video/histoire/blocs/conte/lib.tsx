@@ -11,10 +11,11 @@ import { etoiles as geoEtoiles } from "../minuit/monde";
 import { type Acteur, type Habitant, evaluer } from "../ville/foule";
 import { tempsMot, type Minutage, type RecitBlocs } from "../decoupage";
 import type { Cam } from "../maths";
+import type { ReglageCine } from "../cinema";
 
 // ------------------------------------------------------------------ État et données
 export type FxConte = { vignette?: number; teinte?: [string, number]; flash?: [string, number]; noir?: number };
-export type EtatConte = { cam: Cam; brouillard?: [string, number, number]; ciel?: string; fx?: FxConte; /** ambiance propre au récit (« nuit », « aube »…) */ ambiance?: string };
+export type EtatConte = { cam: Cam; brouillard?: [string, number, number]; ciel?: string; fx?: FxConte; /** réglages d'image du plan en mode cinéma (mise au point, bloom, étalonnage…) : voir cinema.tsx */ cine?: ReglageCine; /** ambiance propre au récit (« nuit », « aube »…) */ ambiance?: string };
 export type DonneesConte = {
   mot: (scene: number, k: number) => number;
   habitants: Habitant[];

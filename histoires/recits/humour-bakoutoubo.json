@@ -1,394 +1,395 @@
 {
- "mise_en_scene": "bakoutoubo",
- "episode": "humour-bakoutoubo",
- "id": "humour-bakoutoubo",
- "titre": "Dans cette ville, tout le monde s'appelle Bakoutoubo… sauf moi 😂",
- "publication": {
+  "mise_en_scene": "bakoutoubo",
+  "episode": "humour-bakoutoubo",
+  "id": "humour-bakoutoubo",
   "titre": "Dans cette ville, tout le monde s'appelle Bakoutoubo… sauf moi 😂",
-  "bio": [
-   "Je viens d'arriver dans une ville où tout le monde porte le même prénom : le prof, le coach, la caissière, même l'haltère. 😂",
-   "J'ai tout essayé pour y échapper… jusqu'à ce que le pilote se retourne. 💀"
+  "publication": {
+    "titre": "Dans cette ville, tout le monde s'appelle Bakoutoubo… sauf moi 😂",
+    "bio": [
+      "Je viens d'arriver dans une ville où tout le monde porte le même prénom : le prof, le coach, la caissière, même l'haltère. 😂",
+      "J'ai tout essayé pour y échapper… jusqu'à ce que le pilote se retourne. 💀"
+    ],
+    "question": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Bakoutoubo",
+      "#Humour",
+      "#Sketch",
+      "#TikTokFrance"
+    ]
+  },
+  "twist": "Le héros est le seul à ne pas s'appeler Bakoutoubo… parce qu'il est le nouveau maire : Monsieur Bakoutoubo Premier.",
+  "scenes": [
+    {
+      "titre": "L'école",
+      "texte": "Je viens d'arriver dans une ville normale. Premier jour d'école, le prof fait l'appel. Bakoutoubo ? PRÉSENT ! Vingt-sept élèves, tous le même prénom. Même le hamster lève la patte. Je me dis : coïncidence.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Je viens d'arriver dans une ville normale. Premier jour d'école, le prof fait l'appel.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "prof",
+          "texte": "Bakoutoubo ?",
+          "pause_avant": 0.55,
+          "son": 1
+        },
+        {
+          "qui": "choeur",
+          "texte": "PRÉSENT !",
+          "pause_avant": 0.65
+        },
+        {
+          "qui": "choeur2",
+          "texte": "PRÉSENT !",
+          "pause_avant": 0.03,
+          "fond": true
+        },
+        {
+          "qui": "choeur3",
+          "texte": "PRÉSENT !",
+          "pause_avant": 0.06,
+          "fond": true
+        },
+        {
+          "qui": "moi",
+          "texte": "Vingt-sept élèves, tous le même prénom. Même le hamster lève la patte. Je me dis : coïncidence.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le club de sport",
+      "texte": "Je vais me défouler au club de sport. Bakoutoubo, cinquante pompes ! OUI COACH ! Même l'haltère s'appelle Bakoutoubo. C'est gravé dessus.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Je vais me défouler au club de sport.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "coach",
+          "texte": "Bakoutoubo, cinquante pompes !",
+          "pause_avant": 0.5,
+          "son": 1
+        },
+        {
+          "qui": "choeur",
+          "texte": "OUI COACH !",
+          "pause_avant": 0.65
+        },
+        {
+          "qui": "choeur2",
+          "texte": "OUI COACH !",
+          "pause_avant": 0.03,
+          "fond": true
+        },
+        {
+          "qui": "choeur3",
+          "texte": "OUI COACH !",
+          "pause_avant": 0.06,
+          "fond": true
+        },
+        {
+          "qui": "moi",
+          "texte": "Même l'haltère s'appelle Bakoutoubo. C'est gravé dessus.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le supermarché",
+      "texte": "Au supermarché, je veux juste payer mes pâtes. Votre carte fidélité, Bakoutoubo ? Je ne suis pas Bakoutoubo ! D'accord Bakoutoubo, ça fera douze euros. Sur le ticket : merci Bakoutoubo.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Au supermarché, je veux juste payer mes pâtes.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "caissiere",
+          "texte": "Votre carte fidélité, Bakoutoubo ?",
+          "pause_avant": 0.55
+        },
+        {
+          "qui": "heros",
+          "texte": "Je ne suis pas Bakoutoubo !",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "caissiere",
+          "texte": "D'accord Bakoutoubo, ça fera douze euros.",
+          "pause_avant": 0.5,
+          "son": 1
+        },
+        {
+          "qui": "moi",
+          "texte": "Sur le ticket : merci Bakoutoubo.",
+          "pause_avant": 0.75
+        }
+      ]
+    },
+    {
+      "titre": "La mairie",
+      "texte": "Il me faut des réponses. Je fonce à la mairie. Monsieur le maire, pourquoi tout le monde porte le même prénom ? Excellente question, Bakoutoubo. Sur sa plaque : maire Bakoutoubo, fils de Bakoutoubo, petit-fils de Bakoutoubo.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Il me faut des réponses. Je fonce à la mairie.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "heros",
+          "texte": "Monsieur le maire, pourquoi tout le monde porte le même prénom ?",
+          "pause_avant": 0.55
+        },
+        {
+          "qui": "maire",
+          "texte": "Excellente question, Bakoutoubo.",
+          "pause_avant": 0.6,
+          "son": 1
+        },
+        {
+          "qui": "moi",
+          "texte": "Sur sa plaque : maire Bakoutoubo, fils de Bakoutoubo, petit-fils de Bakoutoubo.",
+          "pause_avant": 0.75
+        }
+      ]
+    },
+    {
+      "titre": "L'hôpital",
+      "texte": "J'ai mal à la tête. Direction l'hôpital. Alors Bakoutoubo, qu'est-ce qui ne va pas ? Je m'appelle pas comme ça ! Pardon. Bakoutoubo suivant ! Toute la salle d'attente se lève. Même le squelette.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "J'ai mal à la tête. Direction l'hôpital.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "medecin",
+          "texte": "Alors Bakoutoubo, qu'est-ce qui ne va pas ?",
+          "pause_avant": 0.55
+        },
+        {
+          "qui": "heros",
+          "texte": "Je m'appelle pas comme ça !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "medecin",
+          "texte": "Pardon. Bakoutoubo suivant !",
+          "pause_avant": 0.5,
+          "son": 1
+        },
+        {
+          "qui": "moi",
+          "texte": "Toute la salle d'attente se lève. Même le squelette.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le cinéma",
+      "texte": "Au cinéma, je tente un faux prénom. Un billet pour Kevin. Séance pour Bakoutoubo, salle quatre ! Comment vous savez ?! Le film ? Bakoutoubo, le retour.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Au cinéma, je tente un faux prénom.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "heros",
+          "texte": "Un billet pour Kevin.",
+          "pause_avant": 0.55
+        },
+        {
+          "qui": "vendeur",
+          "texte": "Séance pour Bakoutoubo, salle quatre !",
+          "pause_avant": 0.5,
+          "son": 1
+        },
+        {
+          "qui": "heros",
+          "texte": "Comment vous savez ?!",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "moi",
+          "texte": "Le film ? Bakoutoubo, le retour.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "L'aéroport",
+      "texte": "Je craque. Je quitte cette ville. À l'aéroport, toutes les destinations s'appellent Bakoutoubo. Dernier appel pour Bakoutoubo ! BAKOUTOUBO ! STOP ! JE M'APPELLE PAS BAKOUTOUBO !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Je craque. Je quitte cette ville. À l'aéroport, toutes les destinations s'appellent Bakoutoubo.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "hotesse",
+          "texte": "Dernier appel pour Bakoutoubo !",
+          "pause_avant": 0.55
+        },
+        {
+          "qui": "choeur",
+          "texte": "BAKOUTOUBO !",
+          "pause_avant": 0.65,
+          "son": 1
+        },
+        {
+          "qui": "choeur2",
+          "texte": "BAKOUTOUBO !",
+          "pause_avant": 0.03,
+          "fond": true
+        },
+        {
+          "qui": "choeur3",
+          "texte": "BAKOUTOUBO !",
+          "pause_avant": 0.06,
+          "fond": true
+        },
+        {
+          "qui": "heros",
+          "texte": "STOP ! JE M'APPELLE PAS BAKOUTOUBO !",
+          "pause_avant": 0.75
+        }
+      ]
+    },
+    {
+      "titre": "Le nouveau maire",
+      "texte": "Dans l'avion, le pilote se retourne. Vous êtes le seul à ne pas vous appeler Bakoutoubo… parce que vous êtes le nouveau maire : Monsieur Bakoutoubo Premier. Et toi, tu aurais tenu combien de temps dans cette ville ?",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Dans l'avion, le pilote se retourne.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "pilote",
+          "texte": "Vous êtes le seul à ne pas vous appeler Bakoutoubo… parce que vous êtes le nouveau maire : Monsieur Bakoutoubo Premier.",
+          "pause_avant": 0.5,
+          "son": 2
+        },
+        {
+          "qui": "moi",
+          "texte": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
+          "pause_avant": 1.3
+        }
+      ]
+    }
   ],
-  "question": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
-  "rappel": "",
-  "hashtags": [
-   "#Shorts",
-   "#Bakoutoubo",
-   "#Humour",
-   "#Sketch",
-   "#TikTokFrance"
-  ]
- },
- "twist": "Le héros est le seul à ne pas s'appeler Bakoutoubo… parce qu'il est le nouveau maire : Monsieur Bakoutoubo Premier.",
- "scenes": [
-  {
-   "titre": "L'école",
-   "texte": "Je viens d'arriver dans une ville normale. Premier jour d'école, le prof fait l'appel. Bakoutoubo ? PRÉSENT ! Vingt-sept élèves, tous le même prénom. Même le hamster lève la patte. Je me dis : coïncidence.",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Je viens d'arriver dans une ville normale. Premier jour d'école, le prof fait l'appel.",
-     "pause_avant": 0.2
+  "cloture": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 1.2,
+  "acceleration": 1.26,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1402,
+  "appel_abonne": false,
+  "mots_jaunes": [
+    "Bakoutoubo"
+  ],
+  "mots_rouges": [
+    "stop"
+  ],
+  "son_original": {
+    "base": "audio/bakoutoubo-original",
+    "mot": "bakoutoubo"
+  },
+  "voix_multi": true,
+  "voix_persos": {
+    "moi": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.1,
+      "stabilite": 0.45,
+      "style": 0.35
     },
-    {
-     "qui": "prof",
-     "texte": "Bakoutoubo ?",
-     "pause_avant": 0.55,
-     "son": 1
+    "heros": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.1,
+      "stabilite": 0.22,
+      "style": 0.75
     },
-    {
-     "qui": "choeur",
-     "texte": "PRÉSENT !",
-     "pause_avant": 0.65
+    "prof": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.7,
+      "style": 0.2,
+      "hauteur": 0.95
     },
-    {
-     "qui": "choeur2",
-     "texte": "PRÉSENT !",
-     "pause_avant": 0.03,
-     "fond": true
+    "coach": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.1,
+      "stabilite": 0.3,
+      "style": 0.7,
+      "hauteur": 0.9
     },
-    {
-     "qui": "choeur3",
-     "texte": "PRÉSENT !",
-     "pause_avant": 0.06,
-     "fond": true
+    "caissiere": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.08,
+      "stabilite": 0.6,
+      "style": 0.3,
+      "hauteur": 1.14
     },
-    {
-     "qui": "moi",
-     "texte": "Vingt-sept élèves, tous le même prénom. Même le hamster lève la patte. Je me dis : coïncidence.",
-     "pause_avant": 0.7
+    "maire": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 0.95,
+      "stabilite": 0.8,
+      "style": 0.3,
+      "hauteur": 0.86
+    },
+    "medecin": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.75,
+      "style": 0.2
+    },
+    "vendeur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.1,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "hotesse": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.05,
+      "stabilite": 0.7,
+      "style": 0.3
+    },
+    "pilote": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.75,
+      "style": 0.3,
+      "hauteur": 0.92
+    },
+    "choeur": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.3,
+      "style": 0.7
+    },
+    "choeur2": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.3,
+      "style": 0.7
+    },
+    "choeur3": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.05,
+      "stabilite": 0.3,
+      "style": 0.7,
+      "hauteur": 1.05
     }
-   ]
   },
-  {
-   "titre": "Le club de sport",
-   "texte": "Je vais me défouler au club de sport. Bakoutoubo, cinquante pompes ! OUI COACH ! Même l'haltère s'appelle Bakoutoubo. C'est gravé dessus.",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Je vais me défouler au club de sport.",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "coach",
-     "texte": "Bakoutoubo, cinquante pompes !",
-     "pause_avant": 0.5,
-     "son": 1
-    },
-    {
-     "qui": "choeur",
-     "texte": "OUI COACH !",
-     "pause_avant": 0.65
-    },
-    {
-     "qui": "choeur2",
-     "texte": "OUI COACH !",
-     "pause_avant": 0.03,
-     "fond": true
-    },
-    {
-     "qui": "choeur3",
-     "texte": "OUI COACH !",
-     "pause_avant": 0.06,
-     "fond": true
-    },
-    {
-     "qui": "moi",
-     "texte": "Même l'haltère s'appelle Bakoutoubo. C'est gravé dessus.",
-     "pause_avant": 0.7
-    }
-   ]
-  },
-  {
-   "titre": "Le supermarché",
-   "texte": "Au supermarché, je veux juste payer mes pâtes. Votre carte fidélité, Bakoutoubo ? Je ne suis pas Bakoutoubo ! D'accord Bakoutoubo, ça fera douze euros. Sur le ticket : merci Bakoutoubo.",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Au supermarché, je veux juste payer mes pâtes.",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "caissiere",
-     "texte": "Votre carte fidélité, Bakoutoubo ?",
-     "pause_avant": 0.55
-    },
-    {
-     "qui": "heros",
-     "texte": "Je ne suis pas Bakoutoubo !",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "caissiere",
-     "texte": "D'accord Bakoutoubo, ça fera douze euros.",
-     "pause_avant": 0.5,
-     "son": 1
-    },
-    {
-     "qui": "moi",
-     "texte": "Sur le ticket : merci Bakoutoubo.",
-     "pause_avant": 0.75
-    }
-   ]
-  },
-  {
-   "titre": "La mairie",
-   "texte": "Il me faut des réponses. Je fonce à la mairie. Monsieur le maire, pourquoi tout le monde porte le même prénom ? Excellente question, Bakoutoubo. Sur sa plaque : maire Bakoutoubo, fils de Bakoutoubo, petit-fils de Bakoutoubo.",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Il me faut des réponses. Je fonce à la mairie.",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "heros",
-     "texte": "Monsieur le maire, pourquoi tout le monde porte le même prénom ?",
-     "pause_avant": 0.55
-    },
-    {
-     "qui": "maire",
-     "texte": "Excellente question, Bakoutoubo.",
-     "pause_avant": 0.6,
-     "son": 1
-    },
-    {
-     "qui": "moi",
-     "texte": "Sur sa plaque : maire Bakoutoubo, fils de Bakoutoubo, petit-fils de Bakoutoubo.",
-     "pause_avant": 0.75
-    }
-   ]
-  },
-  {
-   "titre": "L'hôpital",
-   "texte": "J'ai mal à la tête. Direction l'hôpital. Alors Bakoutoubo, qu'est-ce qui ne va pas ? Je m'appelle pas comme ça ! Pardon. Bakoutoubo suivant ! Toute la salle d'attente se lève. Même le squelette.",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "J'ai mal à la tête. Direction l'hôpital.",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "medecin",
-     "texte": "Alors Bakoutoubo, qu'est-ce qui ne va pas ?",
-     "pause_avant": 0.55
-    },
-    {
-     "qui": "heros",
-     "texte": "Je m'appelle pas comme ça !",
-     "pause_avant": 0.45
-    },
-    {
-     "qui": "medecin",
-     "texte": "Pardon. Bakoutoubo suivant !",
-     "pause_avant": 0.5,
-     "son": 1
-    },
-    {
-     "qui": "moi",
-     "texte": "Toute la salle d'attente se lève. Même le squelette.",
-     "pause_avant": 0.7
-    }
-   ]
-  },
-  {
-   "titre": "Le cinéma",
-   "texte": "Au cinéma, je tente un faux prénom. Un billet pour Kevin. Séance pour Bakoutoubo, salle quatre ! Comment vous savez ?! Le film ? Bakoutoubo, le retour.",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Au cinéma, je tente un faux prénom.",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "heros",
-     "texte": "Un billet pour Kevin.",
-     "pause_avant": 0.55
-    },
-    {
-     "qui": "vendeur",
-     "texte": "Séance pour Bakoutoubo, salle quatre !",
-     "pause_avant": 0.5,
-     "son": 1
-    },
-    {
-     "qui": "heros",
-     "texte": "Comment vous savez ?!",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "moi",
-     "texte": "Le film ? Bakoutoubo, le retour.",
-     "pause_avant": 0.5
-    }
-   ]
-  },
-  {
-   "titre": "L'aéroport",
-   "texte": "Je craque. Je quitte cette ville. À l'aéroport, toutes les destinations s'appellent Bakoutoubo. Dernier appel pour Bakoutoubo ! BAKOUTOUBO ! STOP ! JE M'APPELLE PAS BAKOUTOUBO !",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Je craque. Je quitte cette ville. À l'aéroport, toutes les destinations s'appellent Bakoutoubo.",
-     "pause_avant": 0.6
-    },
-    {
-     "qui": "hotesse",
-     "texte": "Dernier appel pour Bakoutoubo !",
-     "pause_avant": 0.55
-    },
-    {
-     "qui": "choeur",
-     "texte": "BAKOUTOUBO !",
-     "pause_avant": 0.65,
-     "son": 1
-    },
-    {
-     "qui": "choeur2",
-     "texte": "BAKOUTOUBO !",
-     "pause_avant": 0.03,
-     "fond": true
-    },
-    {
-     "qui": "choeur3",
-     "texte": "BAKOUTOUBO !",
-     "pause_avant": 0.06,
-     "fond": true
-    },
-    {
-     "qui": "heros",
-     "texte": "STOP ! JE M'APPELLE PAS BAKOUTOUBO !",
-     "pause_avant": 0.75
-    }
-   ]
-  },
-  {
-   "titre": "Le nouveau maire",
-   "texte": "Dans l'avion, le pilote se retourne. Vous êtes le seul à ne pas vous appeler Bakoutoubo… parce que vous êtes le nouveau maire : Monsieur Bakoutoubo Premier. Et toi, tu aurais tenu combien de temps dans cette ville ?",
-   "repliques": [
-    {
-     "qui": "moi",
-     "texte": "Dans l'avion, le pilote se retourne.",
-     "pause_avant": 0.8
-    },
-    {
-     "qui": "pilote",
-     "texte": "Vous êtes le seul à ne pas vous appeler Bakoutoubo… parce que vous êtes le nouveau maire : Monsieur Bakoutoubo Premier.",
-     "pause_avant": 0.5,
-     "son": 2
-    },
-    {
-     "qui": "moi",
-     "texte": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
-     "pause_avant": 1.3
-    }
-   ]
-  }
- ],
- "cloture": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
- "contenu_ia": true,
- "fabrication": "locale",
- "duree_min": 0,
- "queue": 1.2,
- "acceleration": 1.26,
- "decalage_mots": -0.13,
- "format": "blocs",
- "sous_titres_y": 1402,
- "appel_abonne": false,
- "mots_jaunes": [
-  "Bakoutoubo"
- ],
- "mots_rouges": [
-  "stop"
- ],
- "son_original": {
-  "base": "audio/bakoutoubo-original",
-  "mot": "bakoutoubo"
- },
- "voix_multi": true,
- "voix_persos": {
-  "moi": {
-   "voice_id": "3Tp5mYhT9wrfnry9pzvV",
-   "vitesse": 1.1,
-   "stabilite": 0.45,
-   "style": 0.35
-  },
-  "heros": {
-   "voice_id": "3Tp5mYhT9wrfnry9pzvV",
-   "vitesse": 1.1,
-   "stabilite": 0.22,
-   "style": 0.75
-  },
-  "prof": {
-   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
-   "vitesse": 1.0,
-   "stabilite": 0.7,
-   "style": 0.2,
-   "hauteur": 0.95
-  },
-  "coach": {
-   "voice_id": "jsScnYkNNda9Q1NES5nn",
-   "vitesse": 1.1,
-   "stabilite": 0.3,
-   "style": 0.7,
-   "hauteur": 0.9
-  },
-  "caissiere": {
-   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
-   "vitesse": 1.08,
-   "stabilite": 0.6,
-   "style": 0.3,
-   "hauteur": 1.14
-  },
-  "maire": {
-   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
-   "vitesse": 0.95,
-   "stabilite": 0.8,
-   "style": 0.3,
-   "hauteur": 0.86
-  },
-  "medecin": {
-   "voice_id": "jsScnYkNNda9Q1NES5nn",
-   "vitesse": 1.05,
-   "stabilite": 0.75,
-   "style": 0.2
-  },
-  "vendeur": {
-   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
-   "vitesse": 1.1,
-   "stabilite": 0.4,
-   "style": 0.5
-  },
-  "hotesse": {
-   "voice_id": "xclXfpLYbMIBNgiHTm8S",
-   "vitesse": 1.05,
-   "stabilite": 0.7,
-   "style": 0.3
-  },
-  "pilote": {
-   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
-   "vitesse": 1.0,
-   "stabilite": 0.75,
-   "style": 0.3,
-   "hauteur": 0.92
-  },
-  "choeur": {
-   "voice_id": "jsScnYkNNda9Q1NES5nn",
-   "vitesse": 1.05,
-   "stabilite": 0.3,
-   "style": 0.7
-  },
-  "choeur2": {
-   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
-   "vitesse": 1.05,
-   "stabilite": 0.3,
-   "style": 0.7
-  },
-  "choeur3": {
-   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
-   "vitesse": 1.05,
-   "stabilite": 0.3,
-   "style": 0.7,
-   "hauteur": 1.05
-  }
- }
+  "rendu": "cinema"
 }
