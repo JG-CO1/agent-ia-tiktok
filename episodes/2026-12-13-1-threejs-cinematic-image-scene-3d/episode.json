@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "id": "2026-12-13-1-threejs-cinematic-image-scene-3d",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-13T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "threejs-cinematic : transformer une image en scène 3D de cinéma avec Claude Code",
+  "angle": "Skill open source (MIT) : tu donnes une image de référence à ton agent, il recrée une scène 3D cinématique en temps réel dans le navigateur.",
+  "accroche": "Une image devient une scène 3D de cinéma.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+      "titre": "michaelheina/threejs-cinematic-skill-for-agents (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-04",
+      "consultee_le": "2026-12-10T17:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/michaelheina/threejs-cinematic-skill-for-agents/main/skills/threejs-cinematic-scenes/SKILL.md",
+      "titre": "SKILL.md du skill threejs-cinematic-scenes",
+      "type": "github",
+      "date_publication": "2026-12-04",
+      "consultee_le": "2026-12-10T17:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Tu donnes une image à un agent, il te rend une scène cinématique en temps réel en three.js",
+      "source": "s1",
+      "citation": "Give an AI agent a picture — get back a real-time cinematic scene in three.js.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens identique"
+    },
+    {
+      "id": "a2",
+      "texte": "La bande-annonce d'exemple tourne en direct dans le navigateur",
+      "source": "s1",
+      "citation": "a 64-second trailer rendered live in your browser",
+      "statut": "verifiee",
+      "note": "Démo en direct dans le navigateur, portée respectée"
+    },
+    {
+      "id": "a3",
+      "texte": "Pour installer le skill avec Claude Code, on copie son dossier dans ~/.claude/skills",
+      "source": "s1",
+      "citation": "cp -r threejs-cinematic-skill-for-agents/skills/threejs-cinematic-scenes ~/.claude/skills/",
+      "statut": "verifiee",
+      "note": "Commande cp -r dans la section Claude Code"
+    },
+    {
+      "id": "a4",
+      "texte": "Le skill demande de comparer le rendu à l'image de référence côte à côte",
+      "source": "s2",
+      "citation": "Match the reference side by side (reference | render).",
+      "statut": "verifiee",
+      "note": "SKILL.md étape 4, comparaison côte à côte"
+    },
+    {
+      "id": "a5",
+      "texte": "Pour la démo en direct, le dépôt conseille un ordinateur avec une carte graphique correcte",
+      "source": "s1",
+      "citation": "use a laptop or desktop with a decent GPU",
+      "statut": "verifiee",
+      "note": "Conseil pour la démo en direct, voix et description alignées"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:michaelheina/threejs-cinematic-skill-for-agents:licence=MIT",
+      "statut": "verifiee",
+      "note": "API MIT"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt compte plus de 240 étoiles",
+      "source": "s1",
+      "citation": "api:github:michaelheina/threejs-cinematic-skill-for-agents:etoiles>=240",
+      "statut": "verifiee",
+      "note": "API 242 >= 240"
+    },
+    {
+      "id": "a8",
+      "texte": "Tu demandes à l'agent de recréer ton image en scène three.js cinématique en temps réel",
+      "source": "s1",
+      "citation": "Recreate this image as a cinematic real-time three.js scene",
+      "statut": "verifiee",
+      "note": "Extrait littéral du prompt d'exemple"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Une *image* devient une scène 3D de cinéma. La démo tourne en direct dans ton *navigateur*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ton image",
+        "points": [
+          "Une référence"
+        ]
+      },
+      "droite": {
+        "nom": "Scène 3D",
+        "points": [
+          "Cinéma",
+          "En temps réel"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Tu copies le dossier du *skill* dans ton dossier de skills. Puis tu demandes à Claude de recréer ton image.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Deux gestes",
+      "etapes": [
+        {
+          "titre": "Copier le skill",
+          "detail": "Dans ~/.claude/skills",
+          "icone": "FolderGit2",
+          "sur_mot": "copies"
+        },
+        {
+          "titre": "Donner l'image",
+          "detail": "Demande de la recréer en 3D",
+          "icone": "Sparkles",
+          "sur_mot": "image"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU OUBLIES L'IMAGE ?! LE SKILL PART D'UNE RÉFÉRENCE, DÉBILE !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "RÉFÉRENCE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Donne-lui une image",
+      "icone": "Sparkles"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Le skill compare son rendu à ton image, *côte à côte*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Référence",
+        "points": [
+          "Ton image"
+        ]
+      },
+      "droite": {
+        "nom": "Rendu",
+        "points": [
+          "Comparé côte à côte"
+        ]
+      }
+    },
+    {
+      "id": "chiffre",
+      "voix": "Pour la démo, prévois une carte graphique correcte. Licence *MIT*, plus de 240 étoiles.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 240,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "étoiles GitHub, licence MIT"
+    },
+    {
+      "id": "cta",
+      "voix": "Tu recréerais quelle image en 3D ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Une image devient une scène 3D de cinéma avec Claude Code",
+    "description_youtube": "Le skill open source threejs-cinematic-scenes (licence MIT) demande à ton agent, Claude Code par exemple, de recréer une image de référence en scène 3D cinématique en temps réel avec three.js. Pour la démo en direct, le dépôt conseille une carte graphique correcte. Source : le dépôt GitHub.",
+    "description_tiktok": "Tu donnes une image à Claude Code, il la recrée en scène 3D de cinéma dans ton navigateur. Tu recréerais quelle image ?",
+    "hashtags": [
+      "#threejs",
+      "#claudecode",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "three.js",
+      "claude code",
+      "skill",
+      "3D",
+      "open source"
+    ],
+    "commentaire_epingle": "Tu recréerais quelle image en 3D ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-10T17:16:34.927Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-10T17:17:11.636Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-10T17:17:15.375Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:17:59.509Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:19:02.900Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:19:32.448Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte, sens identique"
+    },
+    {
+      "date": "2026-12-10T17:19:32.931Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Démo en direct dans le navigateur, portée respectée"
+    },
+    {
+      "date": "2026-12-10T17:19:33.408Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Commande cp -r dans la section Claude Code"
+    },
+    {
+      "date": "2026-12-10T17:19:33.893Z",
+      "etape": "verificateur",
+      "message": "a4 OK : SKILL.md étape 4, comparaison côte à côte"
+    },
+    {
+      "date": "2026-12-10T17:19:34.378Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Conseil pour la démo en direct, voix et description alignées"
+    },
+    {
+      "date": "2026-12-10T17:19:34.888Z",
+      "etape": "verificateur",
+      "message": "a6 OK : API MIT"
+    },
+    {
+      "date": "2026-12-10T17:19:35.448Z",
+      "etape": "verificateur",
+      "message": "a7 OK : API 242 >= 240"
+    },
+    {
+      "date": "2026-12-10T17:19:36.001Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Extrait littéral du prompt d'exemple"
+    },
+    {
+      "date": "2026-12-10T17:20:21.638Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.1 s"
+    },
+    {
+      "date": "2026-12-10T17:27:06.469Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.0 s) en 351 s"
+    },
+    {
+      "date": "2026-12-10T17:39:54.715Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

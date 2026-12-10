@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "id": "2026-12-13-3-i-have-adhd-reponses-claires",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-13T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "i-have-adhd : un skill pour que ton agent donne d'abord la prochaine action",
+  "angle": "Skill open source (MIT) qui empêche l'agent d'enterrer la réponse : prochaine action d'abord, tâches numérotées, pas de préambule.",
+  "accroche": "Ton agent de code te donne d'abord la prochaine action.",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "titre": "ayghri/i-have-adhd (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-10",
+      "consultee_le": "2026-12-10T17:30:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md",
+      "titre": "SKILL.md du skill i-have-adhd",
+      "type": "github",
+      "date_publication": "2026-12-10",
+      "consultee_le": "2026-12-10T17:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le skill demande à l'agent de commencer par la prochaine action",
+      "source": "s1",
+      "citation": "Lead with the next action.",
+      "statut": "verifiee",
+      "note": "Règle 1 du README"
+    },
+    {
+      "id": "a2",
+      "texte": "Il numérote les tâches en plusieurs étapes",
+      "source": "s1",
+      "citation": "Number multi-step tasks.",
+      "statut": "verifiee",
+      "note": "Règle 2 du README"
+    },
+    {
+      "id": "a3",
+      "texte": "Il supprime les digressions",
+      "source": "s1",
+      "citation": "Suppress tangents.",
+      "statut": "verifiee",
+      "note": "Suppress tangents = digressions"
+    },
+    {
+      "id": "a4",
+      "texte": "Pas de préambule, pas de récapitulatif",
+      "source": "s1",
+      "citation": "No preamble. No recap. No closers.",
+      "statut": "verifiee",
+      "note": "README règle 10, version courte exacte"
+    },
+    {
+      "id": "a5",
+      "texte": "Le skill sert à empêcher l'agent d'enterrer la réponse",
+      "source": "s1",
+      "citation": "A skill to stop your coding agent from burying the answer.",
+      "statut": "verifiee",
+      "note": "Première ligne du README"
+    },
+    {
+      "id": "a6",
+      "texte": "On l'active avec /i-have-adhd et il reste actif jusqu'à « stop adhd mode »",
+      "source": "s2",
+      "citation": "Invoke with /i-have-adhd; stays on until \"stop adhd mode\".",
+      "statut": "verifiee",
+      "note": "Front matter SKILL.md"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:ayghri/i-have-adhd:licence=MIT",
+      "statut": "verifiee",
+      "note": "API MIT"
+    },
+    {
+      "id": "a8",
+      "texte": "Le dépôt compte plus de 65 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:ayghri/i-have-adhd:etoiles>=65000",
+      "statut": "verifiee",
+      "note": "API 65931 >= 65000"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton agent de code te donne d'abord la *prochaine action*. Une fois installé, /i-have-adhd l'active.",
+      "ton": "normal",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "terminal",
+      "titre": "Une fois installé",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/i-have-adhd",
+          "sur_mot": "commande"
+        },
+        {
+          "type": "commentaire",
+          "texte": "La prochaine action d'abord"
+        }
+      ]
+    },
+    {
+      "id": "regles",
+      "voix": "Il *numérote* les tâches en plusieurs étapes. Il coupe les digressions et le préambule.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Ce qui change",
+      "items": [
+        {
+          "texte": "Tâches numérotées",
+          "icone": "ListChecks",
+          "etat": "ok",
+          "sur_mot": "numérote"
+        },
+        {
+          "texte": "Pas de digressions",
+          "icone": "Zap",
+          "etat": "ok",
+          "sur_mot": "digressions"
+        },
+        {
+          "texte": "Pas de préambule",
+          "icone": "FileText",
+          "etat": "ok",
+          "sur_mot": "préambule"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU FOUILLES LA RÉPONSE DANS UN MUR DE TEXTE ?! ACTIVE LE SKILL, ARRÊTE DE GALÉRER !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SKILL"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Réponse enterrée ?",
+      "icone": "Search"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Pour l'arrêter, tu écris *stop adhd mode*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "etapes",
+      "titre": "Activer, arrêter",
+      "etapes": [
+        {
+          "titre": "Activer",
+          "detail": "/i-have-adhd",
+          "icone": "Terminal",
+          "sur_mot": "respire"
+        },
+        {
+          "titre": "Arrêter",
+          "detail": "stop adhd mode",
+          "icone": "Clock",
+          "sur_mot": "stop"
+        }
+      ]
+    },
+    {
+      "id": "chiffre",
+      "voix": "Licence *MIT*, plus de 65 000 étoiles. Lis le skill avant de l'installer.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 65000,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "étoiles GitHub, licence MIT"
+    },
+    {
+      "id": "cta",
+      "voix": "Tu lui demanderais quoi en premier ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ton agent de code te donne d'abord la prochaine action",
+    "description_youtube": "Le skill open source i-have-adhd (licence MIT) demande à ton agent de code de commencer par la prochaine action, de numéroter les tâches en plusieurs étapes et de couper les digressions. On l'active avec /i-have-adhd et on l'arrête avec « stop adhd mode ». Source : le dépôt GitHub.",
+    "description_tiktok": "Un skill qui demande à ton agent de code de donner d'abord la prochaine action, sans préambule. Tu lui demanderais quoi en premier ?",
+    "hashtags": [
+      "#ihaveadhd",
+      "#claudecode",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "i-have-adhd",
+      "claude code",
+      "skill",
+      "productivité",
+      "open source"
+    ],
+    "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-10T17:16:45.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-10T17:18:46.191Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-10T17:18:58.298Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:20:02.217Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:20:35.474Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Règle 1 du README"
+    },
+    {
+      "date": "2026-12-10T17:20:36.012Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Règle 2 du README"
+    },
+    {
+      "date": "2026-12-10T17:20:36.512Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Suppress tangents = digressions"
+    },
+    {
+      "date": "2026-12-10T17:20:36.990Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README règle 10, version courte exacte"
+    },
+    {
+      "date": "2026-12-10T17:20:37.473Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Première ligne du README"
+    },
+    {
+      "date": "2026-12-10T17:20:37.955Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Front matter SKILL.md"
+    },
+    {
+      "date": "2026-12-10T17:20:38.440Z",
+      "etape": "verificateur",
+      "message": "a7 OK : API MIT"
+    },
+    {
+      "date": "2026-12-10T17:20:38.906Z",
+      "etape": "verificateur",
+      "message": "a8 OK : API 65931 >= 65000"
+    },
+    {
+      "date": "2026-12-10T17:20:52.768Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 27.7 s"
+    },
+    {
+      "date": "2026-12-10T17:39:26.410Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (28.6 s) en 372 s"
+    },
+    {
+      "date": "2026-12-10T17:40:05.035Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

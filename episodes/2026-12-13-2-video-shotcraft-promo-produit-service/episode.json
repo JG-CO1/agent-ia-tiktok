@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "id": "2026-12-13-2-video-shotcraft-promo-produit-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-13T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : des vidéos promo pour commerces avec le skill video-shotcraft",
+  "angle": "Idée à tester : à partir des captures et textes d'un client, le skill video-shotcraft (Remotion) fait dessiner par du code une vidéo promo modifiable.",
+  "accroche": "Une vidéo promo de commerce, dessinée à partir de ses captures d'écran.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft",
+      "titre": "Vincentwei1021/video-shotcraft (dépôt GitHub)",
+      "type": "github",
+      "consultee_le": "2026-12-10T17:25:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Chaque image est dessinée par du code à partir des captures et des textes du client",
+      "source": "s1",
+      "citation": "Every frame is drawn by code from your own screenshots and copy",
+      "statut": "verifiee",
+      "note": "Citation exacte, copy = textes"
+    },
+    {
+      "id": "a2",
+      "texte": "Ce n'est pas un générateur de vidéo",
+      "source": "s1",
+      "citation": "It is not a video generator.",
+      "statut": "verifiee",
+      "note": "Citation exacte, titre d'écran corrigé"
+    },
+    {
+      "id": "a3",
+      "texte": "Chaque plan est un composant React que toi ou l'agent pouvez modifier",
+      "source": "s1",
+      "citation": "every shot is a React component you or the agent can change",
+      "statut": "verifiee",
+      "note": "you or the agent can change, voix alignée sur l'agent"
+    },
+    {
+      "id": "a4",
+      "texte": "Remotion peut demander une licence payante aux entreprises",
+      "source": "s1",
+      "citation": "companies may need a paid license",
+      "statut": "verifiee",
+      "note": "Licence Remotion, peut demander une licence payante"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt est sous licence Apache-2.0",
+      "source": "s1",
+      "citation": "api:github:Vincentwei1021/video-shotcraft:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "API Apache-2.0 et README"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt compte plus de 26 000 étoiles",
+      "source": "s1",
+      "citation": "api:github:Vincentwei1021/video-shotcraft:etoiles>=26000",
+      "statut": "verifiee",
+      "note": "API 26279 >= 26000"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Une vidéo promo de commerce, dessinée à partir de ses *captures* d'écran. Idée de service à tester.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le client donne",
+        "points": [
+          "Ses captures",
+          "Ses textes"
+        ]
+      },
+      "droite": {
+        "nom": "Tu livres",
+        "points": [
+          "Une vidéo promo"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Le skill *video-shotcraft* dessine chaque image avec du code, depuis les captures et les textes du client.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Du code, pas un générateur de vidéo",
+      "etapes": [
+        {
+          "titre": "Captures et textes",
+          "detail": "Fournis par le client",
+          "icone": "FileText",
+          "sur_mot": "captures"
+        },
+        {
+          "titre": "Chaque image",
+          "detail": "Dessinée par du code",
+          "icone": "Terminal",
+          "sur_mot": "code"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU PROMETS SANS TESTER ?! FAIS UN ESSAI D'ABORD, ABRUTI !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "ESSAI"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Teste avant de vendre",
+      "icone": "ShieldCheck"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Chaque plan est un composant *React*, modifiable par toi ou par l'*agent*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "coussin"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "titre": "Modifiable ensuite",
+      "items": [
+        {
+          "texte": "Chaque plan est un composant React",
+          "icone": "Puzzle",
+          "etat": "ok",
+          "sur_mot": "composant"
+        },
+        {
+          "texte": "Toi ou l'agent pouvez le changer",
+          "icone": "Bot",
+          "etat": "ok",
+          "sur_mot": "agent"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention : Remotion peut demander une licence payante aux entreprises. Dépôt *Apache-2.0*.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 26000,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "étoiles GitHub, licence Apache-2.0"
+    },
+    {
+      "id": "cta",
+      "voix": "Tu proposerais ça à quel commerce ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée de service : des vidéos promo pour commerces",
+    "description_youtube": "Idée à tester : avec le skill open source video-shotcraft (Apache-2.0), l'agent dessine par du code une vidéo promo à partir des captures et des textes d'un client, puis tu peux la modifier. Attention : Remotion peut demander une licence payante aux entreprises. Aucun revenu n'est promis. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée à tester : une vidéo promo pour un commerce, dessinée par du code à partir de ses captures et de ses textes. Tu proposerais ça à quel commerce ?",
+    "hashtags": [
+      "#videoshotcraft",
+      "#remotion",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "video-shotcraft",
+      "remotion",
+      "skill",
+      "service",
+      "vidéo promo"
+    ],
+    "commentaire_epingle": "Tu proposerais ça à quel commerce ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-10T17:16:40.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-10T17:18:04.074Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-10T17:18:07.728Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:19:05.893Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:19:59.568Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-10T17:20:05.937Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte, copy = textes"
+    },
+    {
+      "date": "2026-12-10T17:20:06.407Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte, titre d'écran corrigé"
+    },
+    {
+      "date": "2026-12-10T17:20:06.909Z",
+      "etape": "verificateur",
+      "message": "a3 OK : you or the agent can change, voix alignée sur l'agent"
+    },
+    {
+      "date": "2026-12-10T17:20:07.407Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Licence Remotion, peut demander une licence payante"
+    },
+    {
+      "date": "2026-12-10T17:20:07.896Z",
+      "etape": "verificateur",
+      "message": "a5 OK : API Apache-2.0 et README"
+    },
+    {
+      "date": "2026-12-10T17:20:08.363Z",
+      "etape": "verificateur",
+      "message": "a6 OK : API 26279 >= 26000"
+    },
+    {
+      "date": "2026-12-10T17:20:33.507Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.7 s"
+    },
+    {
+      "date": "2026-12-10T17:33:06.013Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.6 s) en 351 s"
+    },
+    {
+      "date": "2026-12-10T17:39:59.850Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

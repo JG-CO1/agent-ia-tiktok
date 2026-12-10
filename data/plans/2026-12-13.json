@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "threejs-cinematic : une image devient une scène 3D cinématique",
+      "angle": "Donne une image à Claude Code avec ce skill : il recrée une scène 3D cinématique en temps réel dans le navigateur.",
+      "sources": ["https://github.com/michaelheina/threejs-cinematic-skill-for-agents"],
+      "scores": { "interet_fr": 4, "nouveaute": 4.5, "utilite": 4, "viralite": 4.5, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Résultat visuel immédiat, grand public ; dépôt créé le 2026-12-04, MIT, MAJ le jour même."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "video-shotcraft : idée de service, vidéos promo produit pour commerces",
+      "angle": "Idée à tester : proposer des vidéos promo animées à partir des captures et textes d'un client, avec le skill video-shotcraft (Remotion).",
+      "sources": ["https://github.com/Vincentwei1021/video-shotcraft"],
+      "scores": { "interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Idée de service concrète, aucun revenu promis ; Apache-2.0, actif (MAJ 2026-12-09)."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "i-have-adhd : des réponses de Claude plus faciles à lire",
+      "angle": "Un skill qui force l'agent à donner la prochaine action d'abord, sans préambule ni récapitulatif.",
+      "sources": ["https://github.com/ayghri/i-have-adhd"],
+      "scores": { "interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4, "explicable_60s": 5, "fiabilite": 4 },
+      "pourquoi": "Pas d'actu grand public sourcée de moins de 3 jours : 2e découverte (règle 6 de veille-claude). Actif 2026-12-10, MIT."
+    }
+  ],
+  "reserve": [
+    { "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux", "sources": ["https://github.com/mingzi206-gh/GemBridge"] },
+    { "titre_de_travail": "Knuth et Claude (HN, source primaire à trouver)", "sources": ["https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"] }
+  ]
+}
