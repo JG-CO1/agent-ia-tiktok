@@ -51,7 +51,7 @@
     "titre": "Le contrôle technique des excuses : il était juste en retard 💀",
     "caracteres_titre": 62,
     "mots": 201,
-    "duree_s": null,
+    "duree_s": 86.741,
     "bio": [
       "Dans cette ville, un agent contrôle la validité de tes excuses… et aucune ne passe. 😂",
       "Il voulait juste expliquer son retard : il repart avec une facture. 💀"
@@ -66,6 +66,6 @@
       "#TikTokFrance"
     ],
     "dossier": "output/video_C_excuses/",
-    "mp4": null
+    "mp4": "output/video_C_excuses/video_finale.mp4"
   }
 ]

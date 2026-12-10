@@ -1,0 +1,63 @@
+SCRIPT — Le contrôle technique des excuses : il était juste en retard 💀
+
+DIALOGUES — TEXTE INTÉGRAL (201 mots)
+
+Bonjour. Contrôle technique des excuses. Coupez le moteur, sortez vos justificatifs. Motif de votre retard ? Pardon ? Mes quoi ? Euh… j'ai raté mon réveil. Excuse périmée depuis hier. Quoi ? Non mais… mon réveil n'a pas sonné ! Mauvaise foi sans clignotant. Ça existe, ça ?! Depuis ce matin. Article douze. Bon. La vérité : mon chien a mangé mon téléphone. Vous avez un chien ? Non. Et un téléphone ? Oui. Mensonge en zone trente. J'étais bloqué par un feu rouge ! Pendant quarante minutes ? Il était vraiment très rouge. Retard aggravé par mauvaise foi. Et je retiens le feu comme témoin. Attendez, je peux tout vous expliquer, en fait c'est une longue histoire… Tentative de justification sans permis. Vos excuses, elles sont assurées ? Mais personne n'assure ses excuses ! Défaut d'assurance. MAIS JE SUIS JUSTE EN RETARD ! VOUS AVEZ UN PROBLÈME AVEC LES EXCUSES OU QUOI ?! Cri non homologué. Analyse terminée. Résultat : conducteur innocent. Ah. C'est rare. Félicitations. Voici votre certificat officiel, tamponné par mes soins. HA ! Je le savais ! Je vais l'encadrer ! Quatre mille huit cents euros ?! Pour « frais de contrôle des excuses » ?! Vous pouvez contester. Mais il vous faudra une excuse valable. Je rentre à pied. Ne me parlez plus jamais. Fuite à pied sans justification.
+
+DÉCOUPAGE SCÈNE PAR SCÈNE (détail des plans, décors, caméras, lumières, animations et textes d'écran : storyboard.txt)
+
+Scène 1 — Le contrôle (0:00.0 → 0:11.9, 11.9 s)
+  [0:00.2] AGENT : Bonjour. Contrôle technique des excuses. Coupez le moteur, sortez vos justificatifs. Motif de votre retard ?
+  [0:06.0] HEROS : Pardon ? Mes quoi ? Euh… j'ai raté mon réveil.
+  [0:09.4] AGENT : Excuse périmée depuis hier.
+
+Scène 2 — Le réveil (0:11.9 → 0:20.9, 8.9 s)
+  [0:11.9] HEROS : Quoi ? Non mais… mon réveil n'a pas sonné !
+  [0:14.6] AGENT : Mauvaise foi sans clignotant.
+  [0:17.0] HEROS : Ça existe, ça ?!
+  [0:18.6] AGENT : Depuis ce matin. Article douze.
+
+Scène 3 — Le chien (0:20.9 → 0:31.7, 10.9 s)
+  [0:20.9] HEROS : Bon. La vérité : mon chien a mangé mon téléphone.
+  [0:24.7] AGENT : Vous avez un chien ?
+  [0:26.1] HEROS : Non.
+  [0:26.9] AGENT : Et un téléphone ?
+  [0:28.3] HEROS : Oui.
+  [0:29.3] AGENT : Mensonge en zone trente.
+
+Scène 4 — Le feu rouge (0:31.7 → 0:41.6, 9.9 s)
+  [0:31.7] HEROS : J'étais bloqué par un feu rouge !
+  [0:33.8] AGENT : Pendant quarante minutes ?
+  [0:35.4] HEROS : Il était vraiment très rouge.
+  [0:37.6] AGENT : Retard aggravé par mauvaise foi. Et je retiens le feu comme témoin.
+
+Scène 5 — Sans permis (0:41.6 → 0:53.8, 12.2 s)
+  [0:41.6] HEROS : Attendez, je peux tout vous expliquer, en fait c'est une longue histoire…
+  [0:45.8] AGENT : Tentative de justification sans permis. Vos excuses, elles sont assurées ?
+  [0:49.7] HEROS : Mais personne n'assure ses excuses !
+  [0:51.9] AGENT : Défaut d'assurance.
+
+Scène 6 — Le craquage (0:53.8 → 1:00.2, 6.4 s)
+  [0:53.8] HEROS : MAIS JE SUIS JUSTE EN RETARD ! VOUS AVEZ UN PROBLÈME AVEC LES EXCUSES OU QUOI ?!
+  [0:58.1] AGENT : Cri non homologué.
+
+Scène 7 — L'ordinateur (1:00.2 → 1:12.2, 12.0 s)
+  [1:00.2] ORDINATEUR : Analyse terminée. Résultat : conducteur innocent.
+  [1:03.6] AGENT : Ah. C'est rare. Félicitations. Voici votre certificat officiel, tamponné par mes soins.
+  [1:08.7] HEROS : HA ! Je le savais ! Je vais l'encadrer !
+
+Scène 8 — La facture (1:12.2 → 1:20.1, 7.8 s)
+  [1:12.2] HEROS : Quatre mille huit cents euros ?! Pour « frais de contrôle des excuses » ?!
+  [1:16.3] AGENT : Vous pouvez contester. Mais il vous faudra une excuse valable.
+
+Scène 9 — La fuite (1:20.1 → 1:25.9, 5.8 s)
+  [1:20.1] HEROS : Je rentre à pied. Ne me parlez plus jamais.
+  [1:23.5] AGENT : Fuite à pied sans justification.
+
+TWIST
+Après sept tampons d'infractions de plus en plus absurdes, l'ordinateur déclare le conducteur innocent ; l'agent lui remet un certificat officiel dont le verso est une facture de 4 800 euros pour « frais de contrôle des excuses ». « Vous pouvez contester. Mais il vous faudra une excuse valable. » Le héros part à pied ; l'agent tamponne son propre dossier : « Fuite à pied sans justification. »
+
+DERNIER GAG
+FUITE À PIED SANS JUSTIFICATION.
+
+SOUS-TITRES : incrustés, un mot à la fois, gros, blanc à contour noir épais (mots forts en couleur), centrés à 73 % de la hauteur (zone 68–78 %) ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous-titres.srt.

@@ -14,6 +14,6 @@
 
 ## Vidéo C — Le contrôle technique des excuses : il était juste en retard 💀
 - Dossier : `output/video_C_excuses/` (copie : `videos/lot19/VIDEO_C_HUMOUR_EXCUSES/`)
-- Vidéo non encore rendue · 201 mots
+- Durée : 86.7 s · 201 mots
 - BIO : Dans cette ville, un agent contrôle la validité de tes excuses… et aucune ne passe. 😂 Il voulait juste expliquer son retard : il repart avec une facture. 💀 Et toi, c'est quoi ta pire excuse de retard ?
 - Hashtags : #Shorts #Humour #Sketch #VilleRP #TikTokFrance
