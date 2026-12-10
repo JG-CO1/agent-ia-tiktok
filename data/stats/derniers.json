@@ -1,24 +1,24 @@
 {
-  "maj": "2026-12-09T20:59:49.463Z",
+  "maj": "2026-12-10T22:44:43.961Z",
   "episodes": {
     "2026-11-18-1-poki-agent-iphone": {
       "id": "2026-11-18-1-poki-agent-iphone",
-      "maj": "2026-12-09T20:58:51.359Z",
+      "maj": "2026-12-10T22:43:48.255Z",
       "youtube": {
         "id": "u52oosig444",
-        "vues": 286,
-        "vues_engagees": 136,
+        "vues": 287,
+        "vues_engagees": 137,
         "minutes_vues": 44,
         "duree_moyenne_s": 18,
-        "pourcentage_moyen": 49.14,
+        "pourcentage_moyen": 49.08,
         "likes": 4,
         "commentaires": 0,
         "partages": 0,
         "abonnes_gagnes": 0,
         "retention": {
-          "a3s": 1.075,
-          "a50": 0.41,
-          "a90": 0.291
+          "a3s": 1.074,
+          "a50": 0.407,
+          "a90": 0.289
         }
       },
       "tiktok": {
@@ -40,7 +40,7 @@
     },
     "2026-11-18-2-audits-seo-skill-marketing": {
       "id": "2026-11-18-2-audits-seo-skill-marketing",
-      "maj": "2026-12-09T20:58:53.682Z",
+      "maj": "2026-12-10T22:43:49.832Z",
       "youtube": {
         "id": "l89l5gMotsM",
         "vues": 156,
@@ -77,7 +77,7 @@
     },
     "2026-11-18-3-filigrane-texte-claude": {
       "id": "2026-11-18-3-filigrane-texte-claude",
-      "maj": "2026-12-09T20:58:54.651Z",
+      "maj": "2026-12-10T22:43:50.683Z",
       "youtube": {
         "id": "JUS5C5PbgAM",
         "vues": 250,
@@ -114,7 +114,7 @@
     },
     "2026-11-19-1-claude-code-mcp-add-json-status": {
       "id": "2026-11-19-1-claude-code-mcp-add-json-status",
-      "maj": "2026-12-09T20:58:55.540Z",
+      "maj": "2026-12-10T22:43:51.568Z",
       "youtube": {
         "id": "cwDF0mJRWEg",
         "vues": 166,
@@ -151,7 +151,7 @@
     },
     "2026-11-19-2-linked-billing-api": {
       "id": "2026-11-19-2-linked-billing-api",
-      "maj": "2026-12-09T20:58:56.334Z",
+      "maj": "2026-12-10T22:43:52.549Z",
       "youtube": {
         "id": "WzaVRBeJiLs",
         "vues": 126,
@@ -188,7 +188,7 @@
     },
     "2026-11-19-3-claude-fable-5-2": {
       "id": "2026-11-19-3-claude-fable-5-2",
-      "maj": "2026-12-09T20:58:57.228Z",
+      "maj": "2026-12-10T22:43:53.731Z",
       "youtube": {
         "id": "wDqLZHOy-dA",
         "vues": 176,
@@ -225,7 +225,7 @@
     },
     "2026-11-20-1-lot-map-carte-claude-code": {
       "id": "2026-11-20-1-lot-map-carte-claude-code",
-      "maj": "2026-12-09T20:58:58.164Z",
+      "maj": "2026-12-10T22:43:54.658Z",
       "youtube": {
         "id": "mqW82VTRqzA",
         "vues": 80,
@@ -256,7 +256,7 @@
     },
     "2026-11-20-2-line-art-animation-service": {
       "id": "2026-11-20-2-line-art-animation-service",
-      "maj": "2026-12-09T20:58:59.085Z",
+      "maj": "2026-12-10T22:43:55.412Z",
       "youtube": {
         "id": "rSR7J-a4Q6o",
         "vues": 141,
@@ -293,10 +293,10 @@
     },
     "2026-11-20-3-managed-agents-auto-heberges": {
       "id": "2026-11-20-3-managed-agents-auto-heberges",
-      "maj": "2026-12-09T20:59:00.051Z",
+      "maj": "2026-12-10T22:43:56.403Z",
       "youtube": {
         "id": "Z-M9CJxChgM",
-        "vues": 49,
+        "vues": 50,
         "vues_engagees": 22,
         "minutes_vues": 11,
         "duree_moyenne_s": 29,
@@ -330,22 +330,22 @@
     },
     "2026-11-21-1-cinematic-skill-film-code": {
       "id": "2026-11-21-1-cinematic-skill-film-code",
-      "maj": "2026-12-09T20:59:00.932Z",
+      "maj": "2026-12-10T22:43:57.152Z",
       "youtube": {
         "id": "xuECWIkAJ8g",
-        "vues": 52,
-        "vues_engagees": 23,
-        "minutes_vues": 10,
-        "duree_moyenne_s": 26,
-        "pourcentage_moyen": 73.01,
+        "vues": 54,
+        "vues_engagees": 24,
+        "minutes_vues": 11,
+        "duree_moyenne_s": 27,
+        "pourcentage_moyen": 76.14,
         "likes": 2,
         "commentaires": 0,
         "partages": 0,
         "abonnes_gagnes": 1,
         "retention": {
-          "a3s": 1.261,
-          "a50": 0.739,
-          "a90": 0.565
+          "a3s": 1.292,
+          "a50": 0.792,
+          "a90": 0.583
         }
       },
       "tiktok": {
@@ -367,7 +367,7 @@
     },
     "2026-11-21-2-career-ops-candidatures": {
       "id": "2026-11-21-2-career-ops-candidatures",
-      "maj": "2026-12-09T20:59:01.868Z",
+      "maj": "2026-12-10T22:43:58.243Z",
       "youtube": {
         "id": "Tl4n60y3PBw",
         "vues": 93,
@@ -394,7 +394,7 @@
       },
       "instagram": {
         "id": "18131577973914355",
-        "vues": 211,
+        "vues": 213,
         "couverture": 189,
         "likes": 1,
         "commentaires": 0,
@@ -404,7 +404,7 @@
     },
     "2026-11-21-3-claude-physique-trous-noirs": {
       "id": "2026-11-21-3-claude-physique-trous-noirs",
-      "maj": "2026-12-09T20:59:02.711Z",
+      "maj": "2026-12-10T22:43:58.943Z",
       "youtube": {
         "id": "lBugTN36K3w",
         "vues": 556,
@@ -441,7 +441,7 @@
     },
     "2026-11-22-1-agentes-chat-slack-open-source-agents": {
       "id": "2026-11-22-1-agentes-chat-slack-open-source-agents",
-      "maj": "2026-12-09T20:59:03.625Z",
+      "maj": "2026-12-10T22:43:59.684Z",
       "youtube": {
         "id": "NWvGOBJbOnE",
         "vues": 139,
@@ -461,7 +461,7 @@
       },
       "tiktok": {
         "id": "7710986119629786401",
-        "vues": 521,
+        "vues": 522,
         "likes": 13,
         "commentaires": 0,
         "partages": 0
@@ -478,7 +478,7 @@
     },
     "2026-11-22-2-maquettes-commerces-ui-ux-pro-max": {
       "id": "2026-11-22-2-maquettes-commerces-ui-ux-pro-max",
-      "maj": "2026-12-09T20:59:04.408Z",
+      "maj": "2026-12-10T22:44:00.516Z",
       "youtube": {
         "id": "81tqKqEYEyc",
         "vues": 85,
@@ -515,7 +515,7 @@
     },
     "2026-11-22-3-hyperframes-html-vers-video": {
       "id": "2026-11-22-3-hyperframes-html-vers-video",
-      "maj": "2026-12-09T20:59:05.587Z",
+      "maj": "2026-12-10T22:44:01.308Z",
       "youtube": {
         "id": "GmH6Btt99xU",
         "vues": 389,
@@ -552,7 +552,7 @@
     },
     "2026-11-23-1-last30days-recherche-30-jours": {
       "id": "2026-11-23-1-last30days-recherche-30-jours",
-      "maj": "2026-12-09T20:59:06.476Z",
+      "maj": "2026-12-10T22:44:02.188Z",
       "youtube": {
         "id": "xbTqUAhwTSg",
         "vues": 2,
@@ -585,7 +585,7 @@
     },
     "2026-11-23-2-diagram-design-schemas-marque": {
       "id": "2026-11-23-2-diagram-design-schemas-marque",
-      "maj": "2026-12-09T20:59:08.079Z",
+      "maj": "2026-12-10T22:44:03.715Z",
       "youtube": {
         "id": "Ue3Emas2AT4",
         "vues": 9,
@@ -618,7 +618,7 @@
     },
     "2026-11-23-1-traxagent-budget-ia": {
       "id": "2026-11-23-1-traxagent-budget-ia",
-      "maj": "2026-12-09T20:59:07.316Z",
+      "maj": "2026-12-10T22:44:02.973Z",
       "youtube": {
         "id": "C1IQTU5J_IA",
         "vues": 1,
@@ -651,7 +651,7 @@
     },
     "2026-11-23-3-anthropic-cloture-introduction-bourse": {
       "id": "2026-11-23-3-anthropic-cloture-introduction-bourse",
-      "maj": "2026-12-09T20:59:09.097Z",
+      "maj": "2026-12-10T22:44:04.495Z",
       "youtube": {
         "id": "xbEMjtwYAOU",
         "vues": 74,
@@ -688,7 +688,7 @@
     },
     "2026-11-24-1-sprite-stacking-pixel-art-3d": {
       "id": "2026-11-24-1-sprite-stacking-pixel-art-3d",
-      "maj": "2026-12-09T20:59:09.919Z",
+      "maj": "2026-12-10T22:44:05.949Z",
       "youtube": {
         "id": "AAo1C57stB4",
         "vues": 181,
@@ -725,7 +725,7 @@
     },
     "2026-11-24-2-mobile-agent-testers-qa": {
       "id": "2026-11-24-2-mobile-agent-testers-qa",
-      "maj": "2026-12-09T20:59:10.789Z",
+      "maj": "2026-12-10T22:44:06.932Z",
       "youtube": {
         "id": "ZGSCxE9Ju84",
         "vues": 140,
@@ -745,7 +745,7 @@
       },
       "tiktok": {
         "id": "7711837781097549089",
-        "vues": 576,
+        "vues": 577,
         "likes": 25,
         "commentaires": 0,
         "partages": 1
@@ -762,7 +762,7 @@
     },
     "2026-11-24-3-opus-4-5-retrait-api": {
       "id": "2026-11-24-3-opus-4-5-retrait-api",
-      "maj": "2026-12-09T20:59:11.713Z",
+      "maj": "2026-12-10T22:44:07.787Z",
       "youtube": {
         "id": "UI0DmuiO0gc",
         "vues": 108,
@@ -799,7 +799,7 @@
     },
     "2026-11-25-1-skill-distill-session-vers-skill": {
       "id": "2026-11-25-1-skill-distill-session-vers-skill",
-      "maj": "2026-12-09T20:59:12.634Z",
+      "maj": "2026-12-10T22:44:08.636Z",
       "youtube": {
         "id": "fe_kR5r271c",
         "vues": 239,
@@ -823,7 +823,7 @@
         "likes": null,
         "commentaires": null,
         "partages": null,
-        "note": "vidéo absente des 64 dernières du compte"
+        "note": "vidéo absente des 67 dernières du compte"
       },
       "instagram": {
         "id": "17869301940675333",
@@ -837,7 +837,7 @@
     },
     "2026-11-25-2-animated-shorts-service-commerces": {
       "id": "2026-11-25-2-animated-shorts-service-commerces",
-      "maj": "2026-12-09T20:59:13.631Z",
+      "maj": "2026-12-10T22:44:09.387Z",
       "youtube": {
         "id": "W9cURPRgbqY",
         "vues": 39,
@@ -874,7 +874,7 @@
     },
     "2026-11-26-1-elephant-goldfish-model-google": {
       "id": "2026-11-26-1-elephant-goldfish-model-google",
-      "maj": "2026-12-09T20:59:14.585Z",
+      "maj": "2026-12-10T22:44:10.219Z",
       "youtube": {
         "id": "T8Qm5T4WuAs",
         "vues": 1,
@@ -907,7 +907,7 @@
     },
     "2026-11-26-2-teardown-simulateurs-3d": {
       "id": "2026-11-26-2-teardown-simulateurs-3d",
-      "maj": "2026-12-09T20:59:15.552Z",
+      "maj": "2026-12-10T22:44:10.980Z",
       "youtube": {
         "id": "Hj41B1D5kzg",
         "vues": 135,
@@ -944,27 +944,27 @@
     },
     "2026-11-27-1-ponytail-agent-flemmard": {
       "id": "2026-11-27-1-ponytail-agent-flemmard",
-      "maj": "2026-12-09T20:59:16.509Z",
+      "maj": "2026-12-10T22:44:11.925Z",
       "youtube": {
         "id": "vCBb8eaW6IU",
-        "vues": 52,
-        "vues_engagees": 25,
-        "minutes_vues": 14,
+        "vues": 54,
+        "vues_engagees": 27,
+        "minutes_vues": 15,
         "duree_moyenne_s": 32,
-        "pourcentage_moyen": 71.83,
+        "pourcentage_moyen": 73.22,
         "likes": 0,
         "commentaires": 0,
         "partages": 0,
         "abonnes_gagnes": 0,
         "retention": {
-          "a3s": 1.04,
-          "a50": 0.72,
-          "a90": 0.56
+          "a3s": 1.037,
+          "a50": 0.741,
+          "a90": 0.518
         }
       },
       "tiktok": {
         "id": "7712795571496553761",
-        "vues": 643,
+        "vues": 644,
         "likes": 9,
         "commentaires": 0,
         "partages": 0
@@ -981,7 +981,7 @@
     },
     "2026-11-27-2-unslop-interfaces-vibecodees": {
       "id": "2026-11-27-2-unslop-interfaces-vibecodees",
-      "maj": "2026-12-09T20:59:17.391Z",
+      "maj": "2026-12-10T22:44:12.775Z",
       "youtube": {
         "id": "yZo_ycWE3YM",
         "vues": 64,
@@ -1018,7 +1018,7 @@
     },
     "2026-11-27-3-enterprise-frontier-safeguards": {
       "id": "2026-11-27-3-enterprise-frontier-safeguards",
-      "maj": "2026-12-09T20:59:18.230Z",
+      "maj": "2026-12-10T22:44:13.542Z",
       "youtube": {
         "id": "H9Y8rUiwep4",
         "vues": 13,
@@ -1051,7 +1051,7 @@
     },
     "2026-11-26-3-claude-code-2-1-332-skills-mcp": {
       "id": "2026-11-26-3-claude-code-2-1-332-skills-mcp",
-      "maj": "2026-12-09T20:59:19.058Z",
+      "maj": "2026-12-10T22:44:14.292Z",
       "youtube": {
         "id": "agGGdYnMfXs",
         "vues": 95,
@@ -1088,7 +1088,7 @@
     },
     "2026-11-28-1-kurocat-ecto": {
       "id": "2026-11-28-1-kurocat-ecto",
-      "maj": "2026-12-09T20:59:19.948Z",
+      "maj": "2026-12-10T22:44:15.067Z",
       "youtube": {
         "id": "bBVrOjWytFc",
         "vues": 63,
@@ -1125,7 +1125,7 @@
     },
     "2026-11-28-2-ocr-relecture-code-service": {
       "id": "2026-11-28-2-ocr-relecture-code-service",
-      "maj": "2026-12-09T20:59:20.739Z",
+      "maj": "2026-12-10T22:44:15.805Z",
       "youtube": {
         "id": "PIjVEw3MFZY",
         "vues": 0,
@@ -1159,7 +1159,7 @@
     },
     "2026-11-28-3-opengame-studio-jeux-agents": {
       "id": "2026-11-28-3-opengame-studio-jeux-agents",
-      "maj": "2026-12-09T20:59:21.745Z",
+      "maj": "2026-12-10T22:44:16.688Z",
       "youtube": null,
       "tiktok": {
         "id": "7713273707971611937",
@@ -1180,7 +1180,7 @@
     },
     "2026-11-28-3-opengame-ecto": {
       "id": "2026-11-28-3-opengame-ecto",
-      "maj": "2026-12-09T20:59:22.156Z",
+      "maj": "2026-12-10T22:44:17.067Z",
       "youtube": {
         "id": "shbwgdWGZ8o",
         "vues": 569,
@@ -1209,12 +1209,12 @@
     },
     "2026-11-29-1-graphify-graphe-code": {
       "id": "2026-11-29-1-graphify-graphe-code",
-      "maj": "2026-12-09T20:59:22.648Z",
+      "maj": "2026-12-10T22:44:17.594Z",
       "youtube": null,
       "tiktok": null,
       "instagram": {
         "id": "18135229150870017",
-        "vues": 471,
+        "vues": 472,
         "couverture": 406,
         "likes": 3,
         "commentaires": 0,
@@ -1224,10 +1224,10 @@
     },
     "2026-11-29-1-graphify-ecto": {
       "id": "2026-11-29-1-graphify-ecto",
-      "maj": "2026-12-09T20:59:22.975Z",
+      "maj": "2026-12-10T22:44:17.827Z",
       "youtube": {
         "id": "ONWw1fUKYHk",
-        "vues": 106,
+        "vues": 107,
         "vues_engagees": 35,
         "minutes_vues": 10,
         "duree_moyenne_s": 15,
@@ -1253,10 +1253,10 @@
     },
     "2026-11-29-2-obsidian-ecto": {
       "id": "2026-11-29-2-obsidian-ecto",
-      "maj": "2026-12-09T20:59:23.599Z",
+      "maj": "2026-12-10T22:44:18.363Z",
       "youtube": {
         "id": "utW0zYzexTw",
-        "vues": 123,
+        "vues": 124,
         "vues_engagees": 36,
         "minutes_vues": 14,
         "duree_moyenne_s": 19,
@@ -1290,7 +1290,7 @@
     },
     "2026-11-29-3-caveman-ecto": {
       "id": "2026-11-29-3-caveman-ecto",
-      "maj": "2026-12-09T20:59:24.498Z",
+      "maj": "2026-12-10T22:44:19.348Z",
       "youtube": {
         "id": "jGDStFafT40",
         "vues": 135,
@@ -1327,7 +1327,7 @@
     },
     "2026-11-30-1-loop-30-jours": {
       "id": "2026-11-30-1-loop-30-jours",
-      "maj": "2026-12-09T20:59:25.440Z",
+      "maj": "2026-12-10T22:44:20.135Z",
       "youtube": {
         "id": "_m6m8hV4MSo",
         "vues": 116,
@@ -1347,7 +1347,7 @@
       },
       "tiktok": {
         "id": "7714033239618276641",
-        "vues": 664,
+        "vues": 665,
         "likes": 22,
         "commentaires": 0,
         "partages": 1
@@ -1364,7 +1364,7 @@
     },
     "2026-11-30-2-archify-ecto": {
       "id": "2026-11-30-2-archify-ecto",
-      "maj": "2026-12-09T20:59:26.314Z",
+      "maj": "2026-12-10T22:44:21.018Z",
       "youtube": {
         "id": "fYWYCyPs0n0",
         "vues": 11,
@@ -1397,7 +1397,7 @@
     },
     "2026-11-30-3-claude-ship-ecto": {
       "id": "2026-11-30-3-claude-ship-ecto",
-      "maj": "2026-12-09T20:59:27.219Z",
+      "maj": "2026-12-10T22:44:21.781Z",
       "youtube": {
         "id": "Bzu1jxreauQ",
         "vues": 27,
@@ -1430,7 +1430,7 @@
     },
     "2026-12-01-1-planning-with-files-reprise-clear": {
       "id": "2026-12-01-1-planning-with-files-reprise-clear",
-      "maj": "2026-12-09T20:59:28.034Z",
+      "maj": "2026-12-10T22:44:22.640Z",
       "youtube": {
         "id": "qStkgMmOY4k",
         "vues": 1,
@@ -1463,7 +1463,7 @@
     },
     "2026-12-01-2-impeccable-audit-design-service": {
       "id": "2026-12-01-2-impeccable-audit-design-service",
-      "maj": "2026-12-09T20:59:28.793Z",
+      "maj": "2026-12-10T22:44:23.551Z",
       "youtube": {
         "id": "loCPXZZOxKs",
         "vues": 32,
@@ -1483,7 +1483,7 @@
       },
       "tiktok": {
         "id": "7715129028968992039",
-        "vues": 650,
+        "vues": 652,
         "likes": 12,
         "commentaires": 0,
         "partages": 0
@@ -1500,22 +1500,22 @@
     },
     "2026-12-01-3-claude-code-2-1-332-model-default-repli": {
       "id": "2026-12-01-3-claude-code-2-1-332-model-default-repli",
-      "maj": "2026-12-09T20:59:29.675Z",
+      "maj": "2026-12-10T22:44:24.263Z",
       "youtube": {
         "id": "VJ_mOLECTxc",
-        "vues": 48,
-        "vues_engagees": 12,
+        "vues": 49,
+        "vues_engagees": 13,
         "minutes_vues": 4,
         "duree_moyenne_s": 18,
-        "pourcentage_moyen": 56.47,
+        "pourcentage_moyen": 58.550000000000004,
         "likes": 0,
         "commentaires": 0,
         "partages": 0,
         "abonnes_gagnes": 2,
         "retention": {
-          "a3s": 1.083,
-          "a50": 0.667,
-          "a90": 0.083
+          "a3s": 1.077,
+          "a50": 0.692,
+          "a90": 0.077
         }
       },
       "tiktok": {
@@ -1537,7 +1537,7 @@
     },
     "2026-12-02-1-rtk-tokens-commandes": {
       "id": "2026-12-02-1-rtk-tokens-commandes",
-      "maj": "2026-12-09T20:59:30.551Z",
+      "maj": "2026-12-10T22:44:25.039Z",
       "youtube": {
         "id": "n6L769cQxKA",
         "vues": 42,
@@ -1574,10 +1574,10 @@
     },
     "2026-12-02-2-open-design-maquettes-service": {
       "id": "2026-12-02-2-open-design-maquettes-service",
-      "maj": "2026-12-09T20:59:31.475Z",
+      "maj": "2026-12-10T22:44:25.746Z",
       "youtube": {
         "id": "20I6p6d13t0",
-        "vues": 26,
+        "vues": 27,
         "vues_engagees": 5,
         "minutes_vues": 2,
         "duree_moyenne_s": 22,
@@ -1601,10 +1601,10 @@
     },
     "2026-12-02-3-claude-code-2-1-332-dictee-vocale": {
       "id": "2026-12-02-3-claude-code-2-1-332-dictee-vocale",
-      "maj": "2026-12-09T20:59:32.571Z",
+      "maj": "2026-12-10T22:44:26.594Z",
       "youtube": {
         "id": "FDGVAPUKudE",
-        "vues": 38,
+        "vues": 40,
         "vues_engagees": 14,
         "minutes_vues": 11,
         "duree_moyenne_s": 45,
@@ -1638,7 +1638,7 @@
     },
     "2026-12-03-1-safe-anything-audit-securite": {
       "id": "2026-12-03-1-safe-anything-audit-securite",
-      "maj": "2026-12-09T20:59:33.574Z",
+      "maj": "2026-12-10T22:44:27.327Z",
       "youtube": {
         "id": "gFdpDc2_WMk",
         "vues": 8,
@@ -1671,14 +1671,14 @@
     },
     "2026-12-03-2-paperclip-equipe-agents-service": {
       "id": "2026-12-03-2-paperclip-equipe-agents-service",
-      "maj": "2026-12-09T20:59:34.552Z",
+      "maj": "2026-12-10T22:44:27.971Z",
       "youtube": {
         "id": "jXg9JE5f9WI",
-        "vues": 14,
-        "vues_engagees": 5,
+        "vues": 16,
+        "vues_engagees": 6,
         "minutes_vues": 3,
-        "duree_moyenne_s": 34,
-        "pourcentage_moyen": 87.87,
+        "duree_moyenne_s": 29,
+        "pourcentage_moyen": 74.5,
         "likes": 0,
         "commentaires": 0,
         "partages": 0,
@@ -1704,10 +1704,10 @@
     },
     "2026-12-03-3-claude-code-2-1-332-compaction": {
       "id": "2026-12-03-3-claude-code-2-1-332-compaction",
-      "maj": "2026-12-09T20:59:35.342Z",
+      "maj": "2026-12-10T22:44:28.663Z",
       "youtube": {
         "id": "zOBaIrdi98M",
-        "vues": 65,
+        "vues": 66,
         "vues_engagees": 19,
         "minutes_vues": 5,
         "duree_moyenne_s": 14,
@@ -1741,7 +1741,7 @@
     },
     "2026-12-04-1-screenbench-design-multi-ecrans": {
       "id": "2026-12-04-1-screenbench-design-multi-ecrans",
-      "maj": "2026-12-09T20:59:36.287Z",
+      "maj": "2026-12-10T22:44:29.373Z",
       "youtube": {
         "id": "ba9UVpslVZY",
         "vues": 9,
@@ -1774,7 +1774,7 @@
     },
     "2026-12-04-2-review-md-relecture-service": {
       "id": "2026-12-04-2-review-md-relecture-service",
-      "maj": "2026-12-09T20:59:37.079Z",
+      "maj": "2026-12-10T22:44:30.108Z",
       "youtube": {
         "id": "J9EVKmsQVdg",
         "vues": 23,
@@ -1811,7 +1811,7 @@
     },
     "2026-12-04-3-managed-agents-bedrock": {
       "id": "2026-12-04-3-managed-agents-bedrock",
-      "maj": "2026-12-09T20:59:37.823Z",
+      "maj": "2026-12-10T22:44:30.812Z",
       "youtube": {
         "id": "C6lf-0svb-A",
         "vues": 5,
@@ -1844,22 +1844,22 @@
     },
     "2026-12-05-1-agent-skills-addy": {
       "id": "2026-12-05-1-agent-skills-addy",
-      "maj": "2026-12-09T20:59:38.557Z",
+      "maj": "2026-12-10T22:44:31.534Z",
       "youtube": {
         "id": "LlU7hNXeBX0",
-        "vues": 89,
-        "vues_engagees": 31,
-        "minutes_vues": 11,
-        "duree_moyenne_s": 19,
-        "pourcentage_moyen": 55.78999999999999,
+        "vues": 97,
+        "vues_engagees": 32,
+        "minutes_vues": 12,
+        "duree_moyenne_s": 20,
+        "pourcentage_moyen": 57.37,
         "likes": 1,
         "commentaires": 0,
         "partages": 0,
         "abonnes_gagnes": 1,
         "retention": {
-          "a3s": 0.967,
-          "a50": 0.567,
-          "a90": 0.333
+          "a3s": 1,
+          "a50": 0.581,
+          "a90": 0.355
         }
       },
       "tiktok": {
@@ -1881,7 +1881,7 @@
     },
     "2026-12-05-2-migration-sonnet-4-5-service": {
       "id": "2026-12-05-2-migration-sonnet-4-5-service",
-      "maj": "2026-12-09T20:59:39.309Z",
+      "maj": "2026-12-10T22:44:32.194Z",
       "youtube": {
         "id": "4GPn74pJKYg",
         "vues": 6,
@@ -1914,7 +1914,7 @@
     },
     "2026-12-05-3-claude-code-2-1-334-recherche-model": {
       "id": "2026-12-05-3-claude-code-2-1-334-recherche-model",
-      "maj": "2026-12-09T20:59:40.117Z",
+      "maj": "2026-12-10T22:44:32.808Z",
       "youtube": {
         "id": "XEGe5_s8KrU",
         "vues": 5,
@@ -1947,7 +1947,7 @@
     },
     "2026-12-06-1-claude-mem-memoire-sessions": {
       "id": "2026-12-06-1-claude-mem-memoire-sessions",
-      "maj": "2026-12-09T20:59:40.885Z",
+      "maj": "2026-12-10T22:44:33.546Z",
       "youtube": {
         "id": "YH74H0dk8VY",
         "vues": 6,
@@ -1980,10 +1980,10 @@
     },
     "2026-12-06-2-ratchet-relecture-regles-service": {
       "id": "2026-12-06-2-ratchet-relecture-regles-service",
-      "maj": "2026-12-09T20:59:41.733Z",
+      "maj": "2026-12-10T22:44:34.341Z",
       "youtube": {
         "id": "NWimh8uq-k8",
-        "vues": 2,
+        "vues": 3,
         "vues_engagees": 1,
         "minutes_vues": 0,
         "duree_moyenne_s": 11,
@@ -2013,10 +2013,10 @@
     },
     "2026-12-06-3-claude-code-2-1-335-mcp-add-web": {
       "id": "2026-12-06-3-claude-code-2-1-335-mcp-add-web",
-      "maj": "2026-12-09T20:59:42.674Z",
+      "maj": "2026-12-10T22:44:35.167Z",
       "youtube": {
         "id": "T59y4_wl2l4",
-        "vues": 3,
+        "vues": 7,
         "vues_engagees": 0,
         "minutes_vues": 0,
         "duree_moyenne_s": 0,
@@ -2029,7 +2029,7 @@
       },
       "tiktok": {
         "id": "7716265471879712039",
-        "vues": 681,
+        "vues": 682,
         "likes": 16,
         "commentaires": 0,
         "partages": 0
@@ -2046,7 +2046,7 @@
     },
     "2026-12-07-1-pibot-equipe-agents-locale": {
       "id": "2026-12-07-1-pibot-equipe-agents-locale",
-      "maj": "2026-12-09T20:59:43.431Z",
+      "maj": "2026-12-10T22:44:36.029Z",
       "youtube": {
         "id": "DunJOpkUm-o",
         "vues": 2,
@@ -2062,7 +2062,7 @@
       },
       "tiktok": {
         "id": "7716512131369274663",
-        "vues": 653,
+        "vues": 654,
         "likes": 13,
         "commentaires": 0,
         "partages": 0
@@ -2079,23 +2079,24 @@
     },
     "2026-12-07-2-gstack-office-hours-service": {
       "id": "2026-12-07-2-gstack-office-hours-service",
-      "maj": "2026-12-09T20:59:44.279Z",
+      "maj": "2026-12-10T22:44:36.654Z",
       "youtube": {
         "id": "dQEJJWRRzbw",
         "vues": 0,
         "vues_engagees": null,
-        "minutes_vues": 0,
-        "duree_moyenne_s": 0,
-        "pourcentage_moyen": 0,
+        "minutes_vues": null,
+        "duree_moyenne_s": null,
+        "pourcentage_moyen": null,
         "likes": 0,
         "commentaires": 0,
-        "partages": 0,
-        "abonnes_gagnes": 0,
-        "retention": null
+        "partages": null,
+        "abonnes_gagnes": null,
+        "retention": null,
+        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
       },
       "tiktok": {
         "id": "7716557597511355681",
-        "vues": 629,
+        "vues": 630,
         "likes": 11,
         "commentaires": 1,
         "partages": 0
@@ -2112,14 +2113,14 @@
     },
     "2026-12-07-3-terraform-claude-platform-beta": {
       "id": "2026-12-07-3-terraform-claude-platform-beta",
-      "maj": "2026-12-09T20:59:45.024Z",
+      "maj": "2026-12-10T22:44:37.329Z",
       "youtube": {
         "id": "WGSKt1Pvaqs",
-        "vues": 1,
-        "vues_engagees": 0,
+        "vues": 2,
+        "vues_engagees": 1,
         "minutes_vues": 0,
-        "duree_moyenne_s": 0,
-        "pourcentage_moyen": 0,
+        "duree_moyenne_s": 9,
+        "pourcentage_moyen": 28.37,
         "likes": 0,
         "commentaires": 0,
         "partages": 0,
@@ -2145,20 +2146,19 @@
     },
     "2026-12-08-1-cc-switch-fournisseurs-claude-code": {
       "id": "2026-12-08-1-cc-switch-fournisseurs-claude-code",
-      "maj": "2026-12-09T20:59:45.781Z",
+      "maj": "2026-12-10T22:44:38.055Z",
       "youtube": {
         "id": "o4xTSoe99dI",
-        "vues": 4,
-        "vues_engagees": null,
-        "minutes_vues": null,
-        "duree_moyenne_s": null,
-        "pourcentage_moyen": null,
-        "likes": 1,
+        "vues": 3,
+        "vues_engagees": 2,
+        "minutes_vues": 0,
+        "duree_moyenne_s": 4,
+        "pourcentage_moyen": 12.34,
+        "likes": 0,
         "commentaires": 0,
-        "partages": null,
-        "abonnes_gagnes": null,
-        "retention": null,
-        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
+        "partages": 0,
+        "abonnes_gagnes": 0,
+        "retention": null
       },
       "tiktok": {
         "id": "7716843841692749095",
@@ -2179,20 +2179,23 @@
     },
     "2026-12-08-2-nanoclaw-assistant-equipe-service": {
       "id": "2026-12-08-2-nanoclaw-assistant-equipe-service",
-      "maj": "2026-12-09T20:59:46.373Z",
+      "maj": "2026-12-10T22:44:38.694Z",
       "youtube": {
         "id": "nMBYTt_Pmzs",
-        "vues": 30,
-        "vues_engagees": null,
-        "minutes_vues": null,
-        "duree_moyenne_s": null,
-        "pourcentage_moyen": null,
+        "vues": 29,
+        "vues_engagees": 13,
+        "minutes_vues": 2,
+        "duree_moyenne_s": 11,
+        "pourcentage_moyen": 33.24,
         "likes": 1,
         "commentaires": 0,
-        "partages": null,
-        "abonnes_gagnes": null,
-        "retention": null,
-        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
+        "partages": 0,
+        "abonnes_gagnes": 1,
+        "retention": {
+          "a3s": 1,
+          "a50": 0.231,
+          "a90": 0.077
+        }
       },
       "tiktok": {
         "id": "7716940552381517095",
@@ -2203,8 +2206,8 @@
       },
       "instagram": {
         "id": "18070123067518207",
-        "vues": 148,
-        "couverture": 126,
+        "vues": 150,
+        "couverture": 127,
         "likes": 4,
         "commentaires": 0,
         "partages": 4,
@@ -2213,32 +2216,31 @@
     },
     "2026-12-08-3-claude-code-2-1-337-plugin-install": {
       "id": "2026-12-08-3-claude-code-2-1-337-plugin-install",
-      "maj": "2026-12-09T20:59:46.949Z",
+      "maj": "2026-12-10T22:44:39.408Z",
       "youtube": {
         "id": "GWDnicDjq5k",
-        "vues": 22,
-        "vues_engagees": null,
-        "minutes_vues": null,
-        "duree_moyenne_s": null,
-        "pourcentage_moyen": null,
+        "vues": 17,
+        "vues_engagees": 3,
+        "minutes_vues": 1,
+        "duree_moyenne_s": 25,
+        "pourcentage_moyen": 78.44,
         "likes": 0,
         "commentaires": 0,
-        "partages": null,
-        "abonnes_gagnes": null,
-        "retention": null,
-        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
+        "partages": 0,
+        "abonnes_gagnes": 0,
+        "retention": null
       },
       "tiktok": {
         "id": "7716990215910444321",
-        "vues": 205,
+        "vues": 209,
         "likes": 11,
         "commentaires": 0,
         "partages": 0
       },
       "instagram": {
         "id": "18589539217076495",
-        "vues": 118,
-        "couverture": 104,
+        "vues": 119,
+        "couverture": 105,
         "likes": 0,
         "commentaires": 0,
         "partages": 0,
@@ -2247,10 +2249,10 @@
     },
     "2026-12-09-1-clipy-enregistreur-ecran-agents": {
       "id": "2026-12-09-1-clipy-enregistreur-ecran-agents",
-      "maj": "2026-12-09T20:59:47.465Z",
+      "maj": "2026-12-10T22:44:40.142Z",
       "youtube": {
         "id": "pRpbUWg_zOk",
-        "vues": 1,
+        "vues": 3,
         "vues_engagees": null,
         "minutes_vues": null,
         "duree_moyenne_s": null,
@@ -2264,27 +2266,27 @@
       },
       "tiktok": {
         "id": "7717220801006554401",
-        "vues": 226,
+        "vues": 237,
         "likes": 5,
         "commentaires": 0,
         "partages": 0
       },
       "instagram": {
         "id": "18027293657930032",
-        "vues": 242,
-        "couverture": 213,
-        "likes": 6,
+        "vues": 377,
+        "couverture": 336,
+        "likes": 10,
         "commentaires": 0,
-        "partages": 0,
-        "enregistrements": 11
+        "partages": 1,
+        "enregistrements": 16
       }
     },
     "2026-12-09-2-taste-skill-refonte-page-service": {
       "id": "2026-12-09-2-taste-skill-refonte-page-service",
-      "maj": "2026-12-09T20:59:48.099Z",
+      "maj": "2026-12-10T22:44:40.861Z",
       "youtube": {
         "id": "0IfknaoG7Xo",
-        "vues": 1,
+        "vues": 3,
         "vues_engagees": null,
         "minutes_vues": null,
         "duree_moyenne_s": null,
@@ -2298,27 +2300,27 @@
       },
       "tiktok": {
         "id": "7717374389653654823",
-        "vues": 153,
-        "likes": 1,
+        "vues": 236,
+        "likes": 3,
         "commentaires": 0,
         "partages": 0
       },
       "instagram": {
         "id": "18120123443125324",
-        "vues": 50,
-        "couverture": 40,
-        "likes": 1,
+        "vues": 124,
+        "couverture": 102,
+        "likes": 2,
         "commentaires": 0,
-        "partages": 0,
-        "enregistrements": 0
+        "partages": 1,
+        "enregistrements": 2
       }
     },
     "2026-12-09-3-claude-code-2-1-336-recherche-help": {
       "id": "2026-12-09-3-claude-code-2-1-336-recherche-help",
-      "maj": "2026-12-09T20:59:48.919Z",
+      "maj": "2026-12-10T22:44:41.605Z",
       "youtube": {
         "id": "HM1r7ovMoPQ",
-        "vues": 0,
+        "vues": 14,
         "vues_engagees": null,
         "minutes_vues": null,
         "duree_moyenne_s": null,
@@ -2332,16 +2334,118 @@
       },
       "tiktok": {
         "id": "7717374574270156071",
-        "vues": 152,
+        "vues": 218,
         "likes": 2,
         "commentaires": 0,
         "partages": 0
       },
       "instagram": {
         "id": "17937434418421835",
-        "vues": 37,
-        "couverture": 28,
+        "vues": 193,
+        "couverture": 172,
+        "likes": 4,
+        "commentaires": 0,
+        "partages": 1,
+        "enregistrements": 3
+      }
+    },
+    "2026-12-10-1-walle-nettoyage-agents": {
+      "id": "2026-12-10-1-walle-nettoyage-agents",
+      "maj": "2026-12-10T22:44:42.276Z",
+      "youtube": {
+        "id": "peUWqoZQCFY",
+        "vues": 0,
+        "vues_engagees": null,
+        "minutes_vues": null,
+        "duree_moyenne_s": null,
+        "pourcentage_moyen": null,
         "likes": 0,
+        "commentaires": 0,
+        "partages": null,
+        "abonnes_gagnes": null,
+        "retention": null,
+        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
+      },
+      "tiktok": {
+        "id": "7717635948196007201",
+        "vues": 224,
+        "likes": 9,
+        "commentaires": 0,
+        "partages": 0
+      },
+      "instagram": {
+        "id": "18118751207042067",
+        "vues": 126,
+        "couverture": 112,
+        "likes": 1,
+        "commentaires": 0,
+        "partages": 0,
+        "enregistrements": 1
+      }
+    },
+    "2026-12-10-2-blueprint-visites-3d-service": {
+      "id": "2026-12-10-2-blueprint-visites-3d-service",
+      "maj": "2026-12-10T22:44:42.808Z",
+      "youtube": {
+        "id": "FBS0D6dWnmQ",
+        "vues": 1,
+        "vues_engagees": null,
+        "minutes_vues": null,
+        "duree_moyenne_s": null,
+        "pourcentage_moyen": null,
+        "likes": 0,
+        "commentaires": 0,
+        "partages": null,
+        "abonnes_gagnes": null,
+        "retention": null,
+        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
+      },
+      "tiktok": {
+        "id": "7717676208661499169",
+        "vues": 209,
+        "likes": 8,
+        "commentaires": 0,
+        "partages": 0
+      },
+      "instagram": {
+        "id": "18235226395334802",
+        "vues": 115,
+        "couverture": 103,
+        "likes": 3,
+        "commentaires": 0,
+        "partages": 0,
+        "enregistrements": 1
+      }
+    },
+    "2026-12-10-3-claude-enterprise-file-checks-inference-hooks": {
+      "id": "2026-12-10-3-claude-enterprise-file-checks-inference-hooks",
+      "maj": "2026-12-10T22:44:43.356Z",
+      "youtube": {
+        "id": "oACZNGdsD1M",
+        "vues": 0,
+        "vues_engagees": null,
+        "minutes_vues": null,
+        "duree_moyenne_s": null,
+        "pourcentage_moyen": null,
+        "likes": 0,
+        "commentaires": 0,
+        "partages": null,
+        "abonnes_gagnes": null,
+        "retention": null,
+        "note": "compteurs en temps réel (API Data) ; durée vue, rétention et abonnés : Analytics, sous 24–72 h"
+      },
+      "tiktok": {
+        "id": "7717767556882353441",
+        "vues": 176,
+        "likes": 6,
+        "commentaires": 0,
+        "partages": 0
+      },
+      "instagram": {
+        "id": "18141771022631671",
+        "vues": 121,
+        "couverture": 113,
+        "likes": 1,
         "commentaires": 0,
         "partages": 0,
         "enregistrements": 0
