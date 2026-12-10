@@ -187,6 +187,8 @@ notées avec `npm run fm -- hook "…" "…"` (aide au tri) ; seul un hook dont 
    enregistres tels quels (`npm run fm -- verdict <id> <aN> ok|ko --note "…"`), sans en changer un seul. Si le
    sous-agent ne peut vraiment pas être lancé, fais le contrôle toi-même et écris-le en tête du bilan
    (« contrôle du sens non indépendant »).
+   Une affirmation ajoutée ou reformulée après son passage (script rallongé parce que la voix est trop courte,
+   fait corrigé) lui est renvoyée avant tout `fm verdict` : tu n'enregistres jamais un verdict qu'il n'a pas rendu.
 3. `npm run fm -- voix <id>`
 4. `npm run fm -- rendu <id>`
 5. `npm run fm -- qc <id>` ; puis lire `episodes/<id>/planche.jpg` et contrôler : textes lisibles et sans
