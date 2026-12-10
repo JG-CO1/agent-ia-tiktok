@@ -302,7 +302,12 @@
   ],
   "son_original": {
     "base": "audio/bakoutoubo-original",
-    "mot": "bakoutoubo"
+    "mot": "bakoutoubo",
+    "volume": 0.85,
+    "fond": 0.3,
+    "occurrences": "toutes",
+    "creneau": 0.74,
+    "avance": 0.02
   },
   "voix_multi": true,
   "voix_persos": {

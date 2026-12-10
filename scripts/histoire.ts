@@ -297,21 +297,22 @@ function listerPlans() {
   console.log(`${plans.length} plans, ${coupes} coupes, durée ${Math.max(dureeBlocs(minutage), plans[plans.length - 1].fin).toFixed(1)} s (${minutage.voix ? "vraie voix" : "aperçu muet"})`);
 }
 
-/** Son original d'une tendance (récit : `son_original.base`) : présent dans video/public/ ? Alors on le signale au rendu (voir video/histoire/blocs/son-original.ts). */
-function sonOriginalPresent(): { src: string; duree: number } | null {
-  const base = (spec as { son_original?: { base?: string } }).son_original?.base;
-  if (!base || process.env.SANS_SON_ORIGINAL) return null;
+/** Son original d'une tendance : actif seulement dans le récit dérivé (`son_original.actif`, voir scripts/bakoutoubo-vrai-son.ts), dont la voix a déjà
+ *  été coupée à chaque occurrence. Le fichier fourni (video/public/<base>.mp3|wav|m4a) est signalé au rendu tel quel, jamais modifié. */
+function sonOriginalPresent(): { src: string; duree: number; voixCoupee: boolean } | null {
+  const so = (spec as { son_original?: { base?: string; actif?: boolean } }).son_original;
+  if (!so?.base || !so.actif || process.env.SANS_SON_ORIGINAL) return null;
   for (const ext of ["mp3", "wav", "m4a"]) {
-    const f = path.resolve("video/public", `${base}.${ext}`);
-    if (fs.existsSync(f)) return { src: `${base}.${ext}`, duree: Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString()) };
+    const f = path.resolve("video/public", `${so.base}.${ext}`);
+    if (fs.existsSync(f)) return { src: `${so.base}.${ext}`, duree: Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString()), voixCoupee: true };
   }
-  return null;
+  throw new Error(`Son original introuvable : video/public/${so.base}.(mp3|wav|m4a)`);
 }
 
 async function rendu() {
   const minutage = lireMinutage();
   const so = sonOriginalPresent();
-  if ((spec as { son_original?: unknown }).son_original) console.log(so ? `son original : ${so.src} (${so.duree.toFixed(2)} s), joué à chaque balise [SON]` : "son original : fichier absent, la voix de synthèse dit le mot");
+  if ((spec as { son_original?: unknown }).son_original) console.log(so ? `son original : ${so.src} (${so.duree.toFixed(3)} s), joué à chaque occurrence du mot (voix coupée à ces instants)` : "version voix de synthèse : la voix dit le mot");
   if (so) (minutage as unknown as { sonOriginal?: unknown }).sonOriginal = so;
   const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")), ...(BOUTON_LIKE ? { bouton_like: true } : {}) }, minutage };
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (process.env.CI ? null : "/usr/bin/google-chrome");

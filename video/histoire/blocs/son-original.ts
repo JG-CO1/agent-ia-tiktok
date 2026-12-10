@@ -2,16 +2,17 @@
  * Son original d'une tendance (ex. « Bakoutoubo ») : piste audio dédiée, facultative.
  * Récit : `son_original: { base: "audio/bakoutoubo-original", mot: "bakoutoubo", volume?, decalage?, duree_max? }` et, sur les
  * répliques qui portent la balise [SON], `son: n` (n-ième occurrence du mot dans la réplique, 1 par défaut).
- * - Si le fichier `video/public/<base>.(mp3|wav|m4a)` existe au moment du rendu, `scripts/histoire.ts` le signale dans
- *   `minutage.sonOriginal` : il est alors joué à chaque balise, calé sur le début du mot, et la voix, la musique et les
- *   bruitages sont baissés pendant qu'il joue (ducking).
- * - Sinon rien ne change : la voix de synthèse dit le mot, et les mondes utilisent `balisesSon` pour leurs effets (zoom, secousse).
+ * - Récit de base : la voix de synthèse dit le mot (version « voix de synthèse »).
+ * - Récit dérivé (`son_original.actif`, généré par `scripts/bakoutoubo-vrai-son.ts`) : la voix a été coupée à chaque occurrence
+ *   (créneau de silence) ; `scripts/histoire.ts` signale le fichier `video/public/<base>.(mp3|wav|m4a)` dans `minutage.sonOriginal`
+ *   et la composition le joue TEL QUEL dans chaque créneau, calé sur le début du mot, musique et bruitages baissés (ducking).
+ * - Dans les deux cas le moteur et les mondes utilisent `occurrencesMot` / `balisesSon` pour leurs effets (zoom, secousse, réactions).
  * Fichier pur (aucun accès au DOM ni au disque) : utilisable par les mondes, la composition et les scripts.
  */
 import type { Minutage, RecitBlocs } from "./decoupage";
 
-export type ReglageSon = { base: string; mot: string; volume?: number; decalage?: number; duree_max?: number };
-export type SonOriginal = { src: string; duree: number };
+export type ReglageSon = { base: string; mot: string; volume?: number; decalage?: number; duree_max?: number; /** récit dérivé « son » : le fichier remplace la voix */ actif?: boolean; /** « toutes » (défaut) : chaque occurrence du mot ; « balises » : seulement les répliques marquées `son` */ occurrences?: "toutes" | "balises"; /** gain des musiques et bruitages pendant le son (défaut 0,3) */ fond?: number };
+export type SonOriginal = { src: string; duree: number; /** la piste voix a déjà été coupée à chaque occurrence (pas de ducking de la voix) */ voixCoupee?: boolean };
 /** Une balise [SON] : `t` = début réel du mot dans la piste voix (s), `finMot` = fin du mot, `scene` et `mot` = indices (mot dans tout le minutage). */
 export type BaliseSon = { t: number; finMot: number; scene: number; mot: number; qui: string };
 
@@ -54,8 +55,15 @@ export function balisesSon(spec: RecitBlocs, m: Minutage): BaliseSon[] {
   return out;
 }
 
+/** Instants où le son original est joué : toutes les occurrences du mot, ou seulement les balises [SON] (`occurrences: "balises"`). */
+export function lecturesSon(spec: RecitBlocs, m: Minutage): Array<{ t: number; finMot: number }> {
+  const r = reglageSon(spec);
+  if (!r) return [];
+  return r.occurrences === "balises" ? balisesSon(spec, m) : occurrencesMot(spec, m);
+}
+
 /** Fenêtre pendant laquelle le son original joue pour une balise : au moins la durée du mot dit, au plus `duree_max` (2,2 s par défaut). */
-export function fenetreSon(b: BaliseSon, son: SonOriginal, r: ReglageSon): { debut: number; duree: number } {
+export function fenetreSon(b: { t: number; finMot: number }, son: SonOriginal, r: ReglageSon): { debut: number; duree: number } {
   const max = r.duree_max ?? 2.2;
   const debut = Math.max(0, b.t + (r.decalage ?? 0));
   return { debut, duree: Math.max(b.finMot - b.t + 0.05, Math.min(son.duree, max)) };
