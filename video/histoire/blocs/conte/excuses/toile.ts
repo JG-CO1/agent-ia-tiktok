@@ -431,7 +431,7 @@ export function texFormulaire(k: number, n: number, dossier: boolean): THREE.Can
     c.fillStyle = "#3A4252";
     c.textAlign = "left";
     c.font = `900 34px ${POLICE}`;
-    c.fillText(dossier ? "ÉTAT : IRRÉPROCHABLE" : "MOTIF DU RETARD :", 50, 400);
+    c.fillText(dossier ? "ÉTAT : IRRÉPROCHABLE" : "MOTIF DU RETARD :", 50, 356);
     c.fillStyle = "#B9BDC8";
     for (let i = 0; i < 5; i++) remplir(c, 50, 600 + i * 50, i % 2 ? 560 : 660, 18, 9);
     // cases et signature
@@ -453,7 +453,7 @@ export function texFormulaire(k: number, n: number, dossier: boolean): THREE.Can
       const coups = k === 6 ? 1 : Math.min(total, Math.max(1, n));
       const alpha = total === 1 ? 0.95 : [0.42, total === 2 ? 0.95 : 0.66, 0.95][coups - 1];
       const hh = geant ? 480 : 300;
-      const cy = geant ? 470 : 432;
+      const cy = geant ? 545 : 530;
       if (k === 3 && coups === 2) empreinte(c, lignes, W / 2 - 10, cy - 12, 690, hh, 0.3, -0.07);
       empreinte(c, lignes, W / 2, cy, geant ? 720 : 700, hh, alpha, -0.1);
     }
@@ -685,10 +685,10 @@ export function texBulleChien(f: number): { tex: THREE.CanvasTexture; hw: number
 
 // ------------------------------------------------------------------ Écran de l'ordinateur (512 × 400)
 export type ModeEcran = "veille" | "parle" | "innocent" | "alerte";
-export function texOrdi(mode: ModeEcran, ouv: number, pts: number): THREE.CanvasTexture {
+export function texOrdi(mode: ModeEcran, ouv: number, pts: number, titre = "RÉSULTAT"): THREE.CanvasTexture {
   const W = 512;
   const H = 400;
-  return texture(`x-ordi|${mode}|${ouv}|${pts}`, W, H, (c) => {
+  return texture(`x-ordi|${mode}|${ouv}|${pts}|${mode === "parle" ? titre : ""}`, W, H, (c) => {
     const vert = mode === "innocent";
     const alerte = mode === "alerte";
     c.fillStyle = vert ? "#17B855" : alerte ? "#C8142C" : "#0B2A2E";
@@ -724,8 +724,8 @@ export function texOrdi(mode: ModeEcran, ouv: number, pts: number): THREE.Canvas
     } else {
       const C1 = "#7CFFB2";
       c.fillStyle = C1;
-      const txt = mode === "parle" ? "RÉSULTAT" : "ANALYSE" + ".".repeat(pts);
-      c.font = `900 44px ${POLICE}`;
+      const txt = mode === "parle" ? titre : "ANALYSE" + ".".repeat(pts);
+      c.font = `900 ${Math.min(44, ajuste(c, txt, W - 50, 44))}px ${POLICE}`;
       c.fillText(txt, W / 2, 56);
       // visage pixel
       c.fillRect(132, 140, 64, 64);

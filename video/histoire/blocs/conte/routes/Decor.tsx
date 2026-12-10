@@ -136,7 +136,7 @@ export const MondeRoutes: React.FC<{ e: EtatConte; frame: number; data: DonneesC
   const pop = (t0: number) => 1 + 0.16 * Math.exp(-(Math.max(0, T - t0)) * 9) * Math.cos((T - t0) * 16);
 
   const zb = zBarque(T);
-  const craieVisible = sv === 2 || T >= ev.des6 - 0.3;
+  const craieVisible = sv === 2 || T >= ev.des6 - 0.4;
 
   return (
     <>

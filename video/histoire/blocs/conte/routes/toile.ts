@@ -456,24 +456,31 @@ export function texCraie(graine: number, n = 5, sol = false): THREE.CanvasTextur
           const a = (k / 16) * Math.PI * 2;
           boucle.push([lx + Math.sin(a) * 46, ly - 46 + Math.cos(a) * 46]);
         }
-        trait(c, boucle, sol ? 12 : 8, g + 40);
+        trait(c, boucle, sol ? 22 : 11, g + 40);
       }
       if (r % 2 === 0) {
-        trait(c, cb, sol ? 13 : 9, g);
+        trait(c, cb, sol ? 24 : 12, g);
       } else {
         // pointillés (petits pas)
-        for (let i = 0; i < cb.length - 3; i += 6) trait(c, cb.slice(i, i + 4), sol ? 13 : 9, g + i);
+        for (let i = 0; i < cb.length - 3; i += 6) trait(c, cb.slice(i, i + 4), sol ? 24 : 12, g + i);
       }
       // pointe de flèche à l'arrivée
       const e = cb[cb.length - 1];
       const d = cb[cb.length - 5];
       const a = Math.atan2(e[1] - d[1], e[0] - d[0]);
-      trait(c, [[e[0] - Math.cos(a - 0.5) * 44, e[1] - Math.sin(a - 0.5) * 44], e, [e[0] - Math.cos(a + 0.5) * 44, e[1] - Math.sin(a + 0.5) * 44]], sol ? 12 : 8, g + 60);
+      trait(c, [[e[0] - Math.cos(a - 0.5) * 44, e[1] - Math.sin(a - 0.5) * 44], e, [e[0] - Math.cos(a + 0.5) * 44, e[1] - Math.sin(a + 0.5) * 44]], sol ? 22 : 11, g + 60);
       // la date, près du sommet du détour
       const m = cb[Math.floor(cb.length * (0.28 + 0.4 * al(g + 9)))];
       const date = `${1 + Math.floor(al(g + 11) * 28)} ${MOIS[Math.floor(al(g + 13) * MOIS.length) % MOIS.length]}`;
       c.save();
-      c.translate(Math.max(120, Math.min(W - 220, m[0])), Math.max(60, Math.min(H - 40, m[1] + (amp > 0 ? 58 : -40))));
+      // les étiquettes ne se chevauchent pas : on décale la suivante tant qu'elle touche une étiquette déjà posée
+      const posees = ((c as unknown as { etiq?: Array<[number, number]> }).etiq ??= []);
+      const lx = Math.max(160, Math.min(W - 260, m[0]));
+      let ly = Math.max(70, Math.min(H - 110, m[1] + (amp > 0 ? 58 : -40)));
+      const pasY = sol ? 150 : 110;
+      for (let essai = 0; essai < 8 && posees.some(([qx, qy]) => Math.abs(qx - lx) < (sol ? 420 : 330) && Math.abs(qy - ly) < pasY); essai++) ly = ly + pasY > H - 110 ? 70 + essai * 37 : ly + pasY;
+      posees.push([lx, ly]);
+      c.translate(lx, ly);
       c.rotate((al(g + 15) - 0.5) * 0.24);
       c.font = `italic 700 ${sol ? 64 : 46}px ${POLICE}`;
       c.textAlign = "center";

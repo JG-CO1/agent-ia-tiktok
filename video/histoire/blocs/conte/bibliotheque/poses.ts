@@ -25,7 +25,7 @@ export function poseLivre(T: number, g = 0, k = 1): Pose {
 /** Cherche du doigt sur une étagère : le bras droit levé vers les dos des livres. */
 export function poseCherche(T: number, g = 0): Pose {
   const s = Math.sin(T * 2.2 + g) * 0.12;
-  return { y: 0, torse: 0.03, tete: [s * 0.6, -0.12], jambeG: mb(-0.02, 0.07), jambeD: mb(0.02, 0.07), brasG: mb(0.03, 0.09, -0.05), brasD: mb(-1.75 + s * 0.4, 0.1 + s, -0.2) };
+  return { y: 0, torse: 0.03, tete: [-0.6 + s * 0.8, -0.1], jambeG: mb(-0.02, 0.07), jambeD: mb(0.02, 0.07), brasG: mb(0.03, 0.09, -0.05), brasD: mb(-1.75 + s * 0.4, 0.1 + s, -0.2) };
 }
 /** Tend le bras droit pour saisir un livre sur le rayon. */
 export function posePrend(T: number, g = 0): Pose {
@@ -43,13 +43,13 @@ export function poseRecul(T: number, g = 0, k = 1): Pose {
 /** Serre le livre contre son cœur, la tête penchée dessus, apaisé. */
 export function poseSerreLivre(T: number, g = 0, k = 1): Pose {
   const r = resp(T, g, 0.012);
-  return { y: 0, torse: 0.04 * k, tete: [0.1 * k, 0.1 * k + r], jambeG: mb(-0.03, 0.08), jambeD: mb(0.03, 0.08), brasG: mb(-0.95, -0.42 * k, -1.8), brasD: mb(-0.95, -0.42 * k, -1.8) };
+  return { y: 0, torse: 0.04 * k, tete: [0.1 * k, 0.1 * k + r], jambeG: mb(-0.03, 0.08), jambeD: mb(0.03, 0.08), brasG: mb(-0.62, -0.3 * k, -1.5), brasD: mb(-0.62, -0.3 * k, -1.5) };
 }
 /** Devant le lutrin : les deux mains posées sur les bords du grand livre, penché dessus. `tremble` : 0 → 1. */
 export function poseLutrin(T: number, g = 0, tremble = 0): Pose {
   const s = Math.sin(T * 37 + g) * 0.03 * tremble;
   const r = resp(T, g, 0.012);
-  return { y: -0.02, torse: 0.14, tete: [0, 0.36 + r], jambeG: mb(-0.04, 0.08), jambeD: mb(0.04, 0.08), brasG: mb(-0.92 + s, 0.16, -0.3), brasD: mb(-0.92 - s, 0.16, -0.3 + s) };
+  return { y: -0.02, torse: 0.14, tete: [0, 0.28 + r], jambeG: mb(-0.04, 0.08), jambeD: mb(0.04, 0.08), brasG: mb(-1.05 + s, 0.16, -0.2), brasD: mb(-1.05 - s, 0.16, -0.2 + s) };
 }
 /** Tourne les pages du grand livre (la main droite balaie de droite à gauche, `ph` : phase 0 → 1 d'une page). */
 export function poseTourne(T: number, g = 0, ph = 0): Pose {
@@ -78,6 +78,6 @@ export function poseParle(T: number, g = 0, k = 1): Pose {
 }
 /** Enfant calé sur ses oreillers (le corps est incliné par `rx`) : bras posés sur la couverture. */
 export function poseCale(T: number, g = 0, dort = 0): Pose {
-  return { y: 0, torse: 0, tete: [0.5 * (1 - dort) + 0.2 * dort, 0.3 * (1 - dort) + 0.1 * dort + resp(T, g, 0.02)], jambeG: mb(0.0, 0.05), jambeD: mb(0.0, 0.05), brasG: mb(-0.25, 0.25, -0.2), brasD: mb(-0.25, 0.25, -0.2) };
+  return { y: 0, torse: 0, tete: [-0.6 * (1 - dort) + 0.2 * dort, 0.12 * (1 - dort) + 0.1 * dort + resp(T, g, 0.02)], jambeG: mb(0.0, 0.05), jambeD: mb(0.0, 0.05), brasG: mb(-0.4, 0.06, -0.35), brasD: mb(-0.4, 0.06, -0.35) };
 }
 void [poseDebout];

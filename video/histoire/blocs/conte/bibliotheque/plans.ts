@@ -83,7 +83,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s01p2", t(BIB, MOI + ", minuscule, qui entre par la grande porte", "« un mot que quelqu'un que tu aimes t'a appris » : la nef se révèle", "grue montante, fov large"), 0, 13, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0.9, 3.8, 43.0), pt(0.9, 6.8, 43.0), k), tete(c, "moi"), 58, 0.5, 0.64), 0.3);
+    return etat(c, viser(m3(pt(0.9, 3.8, 43.0), pt(0.9, 6.8, 43.0), k), tete(c, "moi"), 58, 0.5, 0.56), 0.3);
   }),
 
   // ============ SCÈNE 2 — les règles : trois panneaux, les lecteurs
@@ -97,15 +97,18 @@ export const PLANS: PlanGen[] = [
   }),
   P("s02p3", t(BIB + ", portique de l'entrée", MOI + " de dos, sur le tapis", "« Et surtout, on n'ouvre rien au hasard. » : le grand panneau suspendu", "contre-plongée légère, poussée", "Texte lisible : N'OUVREZ RIEN AU HASARD"), 1, 7, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0, 4.4, 36.6), pt(0, 5.0, 35.4), k), PANNEAUX.hasard.p, 44, 0.5, 0.34), 0.32);
+    const bz = A(c, "moi")?.p[2] ?? 27;
+    return etat(c, viser(pt(0.5, 3.4, bz + mel(8.6, 7.6, k)), PANNEAUX.hasard.p, 50, 0.5, 0.2), 0.32);
   }),
-  P("s02p4", t(BIB + ", la nef et ses tables", "deux lecteurs qui avancent, mains dans les poches", "« Les lecteurs avancent, les mains dans les poches » : ils marchent sans rien toucher", "travelling latéral"), 1, 14, (c) => {
-    const k = c.p;
-    return etat(c, viser(m3(pt(7.6, 2.5, 12.4), pt(7.6, 2.5, 9.6), k), m3(pt(-0.4, 2.0, 10.8), pt(-0.4, 2.0, 8.0), k), 42, 0.5, 0.45), 0.34);
+  P("s02p4", t(BIB + ", la nef et ses tables", "deux lecteurs qui avancent, mains dans les poches", "« Les lecteurs avancent, les mains dans les poches » : ils marchent sans rien toucher", "travelling arrière, de face"), 1, 14, (c) => {
+    const a1 = A(c, "l1");
+    const a2 = A(c, "l2");
+    const mz = ((a1?.p[2] ?? 11) + (a2?.p[2] ?? 9.5)) / 2;
+    return etat(c, viser(pt(0.2, 2.25, mz - mel(10.6, 9.9, c.p)), pt(0.0, 2.4, mz), 40, 0.5, 0.42), 0.34);
   }),
-  P("s02p5", t(BIB, "un lecteur âgé, lunettes, qui lève des yeux terrifiés", "« terrifiés » : son regard file vers les rayonnages", "gros plan, face"), 1, 21, (c) => {
+  P("s02p5", t(BIB, "un lecteur âgé, cheveux gris, qui lève des yeux terrifiés", "« terrifiés » : son regard file vers les rayonnages", "gros plan, face"), 1, 21, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(fA(c, "l2", [-0.5, 2.6, mel(4.7, 4.2, k)]), tete(c, "l2"), 32, 0.5, 0.4), 0.42);
+    return etat(c, viser(fA(c, "l2", [-0.45, 2.55, mel(6.7, 6.2, k)]), tete(c, "l2"), 32, 0.5, 0.4), 0.42);
   }),
   P("s02p6", t(BIB + ", rayonnages et galerie vus d'en bas", "aucun", "« par les étagères » : les rayonnages écrasants", "contre-plongée brève, avancée"), 1, 24, (c) => {
     const k = lisse(c.p);
@@ -117,31 +120,31 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(fA(c, "moi", [0.45, 2.5, mel(5.0, 4.4, k)]), tete(c, "moi"), 32, 0.5, 0.4), 0.36);
   }),
-  P("s03p2", t(BIB + ", la nef", MOI + " de dos qui remonte le tapis, deux lecteurs au loin", "il s'enfonce entre les rayonnages", "travelling arrière haut, suivi"), 2, 3, (c) => {
+  P("s03p2", t(BIB + ", la nef", MOI + " qui remonte le tapis d'un pas décidé", "il s'enfonce entre les rayonnages", "travelling arrière de trois quarts face"), 2, 3, (c) => {
     const bz = A(c, "moi")?.p[2] ?? 15;
-    return etat(c, viser(pt(1.3, 4.4, bz + 7.5), pt(0, 3.0, bz - 12), 50, 0.5, 0.5), 0.32);
+    return etat(c, viser(pt(3.0, 2.3, bz - mel(6.2, 5.6, c.p)), tete(c, "moi"), 40, 0.5, 0.42), 0.32);
   }),
   P("s03p3", t(CHAMBRE, MAMAN + " au chevet, le livre ouvert ; l'enfant calé sur ses oreillers", "« Celui que maman me lisait » : elle lit, il écoute", "plan large, poussée lente", "Lumière : souvenir doré"), 2, 7, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(ch(-0.3, 3.2, 5.6), ch(-0.3, 3.0, 4.6), k), ch(-0.4, 2.25, -3.8), 40, 0.5, 0.42), 0.6, { eclat: ["#FFE9B8", 0.75] });
+    return etat(c, viser(m3(ch(2.5, 3.7, 3.0), ch(2.2, 3.55, 2.3), k), ch(-0.95, 2.1, -3.9), 46, 0.5, 0.45), 0.6, { eclat: ["#FFE9B8", 0.75] });
   }),
   P("s03p4", t(CHAMBRE, MAMAN + ", le visage tourné vers l'enfant", "« quand j'étais petit. » : elle lève les yeux du livre et lui sourit", "gros plan 3/4", "Lumière : souvenir doré"), 2, 14, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(ch(1.2, 2.95, -0.4), ch(0.9, 2.9, -0.9), k), ch(-1.45, 2.62, -3.5), 30, 0.5, 0.4), 0.6);
+    return etat(c, viser(plus(tete(c, "mere"), m3(pt(4.0, 0.3, 4.5), pt(3.6, 0.25, 4.1), k)), tete(c, "mere"), 30, 0.5, 0.4), 0.6);
   }),
   P("s03p5", t(ALC, MOI + " de profil, le doigt levé vers les dos des livres", "« Je ne connais pas le titre. » : il cherche parmi des reliures sans titre", "plan moyen de profil, léger travelling"), 2, 17, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-7.0, 2.2, -12.4), pt(-7.6, 2.2, -12.8), k), pt(-12.6, 1.95, -13.75), 40, 0.5, 0.42), 0.36, { eclat: ["#FFE9B8", 0.6] });
+    return etat(c, viser(m3(pt(-4.6, 2.5, -11.9), pt(-5.4, 2.5, -12.3), k), pt(-12.6, 2.3, -13.6), 40, 0.5, 0.45), 0.36, { eclat: ["#FFE9B8", 0.6] });
   }),
-  P("s03p6", t(ALC, "la main de " + MOI, "« Alors j'ouvre. » : il tire un livre du rayon", "gros plan sur la main et le livre"), 2, 23, (c) => {
+  P("s03p6", t(ALC, "la main de " + MOI, "« Alors j'ouvre. » : il tire un livre du rayon", "gros plan de profil : le visage, le bras tendu, le livre"), 2, 23, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-10.3, 2.7, -11.4), pt(-10.7, 2.6, -11.9), k), plus(LIVRE_RAYON, [0.1, -0.1, 0.3]), 36, 0.5, 0.45), 0.38);
+    return etat(c, viser(m3(pt(-7.2, 2.1, -13.2), pt(-7.6, 2.1, -13.3), k), pt(-12.7, 1.95, -13.62), 36, 0.5, 0.42), 0.38);
   }),
 
   // ============ SCÈNE 4 — premier livre : la page s'envole, « P'TIT LOUP » se défait
-  P("s04p1", t(ALC, MOI + " par-dessus l'épaule", "« Premier livre. » : il l'ouvre, les pages s'éclairent", "plongée par-dessus l'épaule"), 3, 0, (c) => {
+  P("s04p1", t(ALC, MOI + ", vu d'en haut, le livre dans les mains", "« Premier livre. » : il l'ouvre, les pages s'éclairent", "plongée de face sur le livre"), 3, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(s1(SPOT1, [mel(-1.1, -0.9, k), 3.35, -1.5]), s1(SPOT1, [0, 1.8, 0.8]), 40, 0.5, 0.5), 0.38);
+    return etat(c, viser(s1(SPOT1, [mel(0.7, 0.4, k), mel(4.1, 3.9, k), mel(3.5, 3.2, k)]), s1(SPOT1, [0, 1.95, 0.5]), 44, 0.5, 0.48), 0.38);
   }),
   P("s04p2", t(ALC, MOI + " de face, le livre ouvert", "« Une page se détache… et s'envole. » : la page quitte le livre et monte vers la lumière", "plan moyen puis panoramique vertical qui suit la page"), 3, 2, (c) => {
     const ev = evD(c);
@@ -157,15 +160,15 @@ export const PLANS: PlanGen[] = [
   }),
   P("s04p4", t(ALC, MOI + " qui lève les yeux vers le mot", "« Celui que maman me donnait. » : les lettres se défont une à une et s'éteignent", "gros plan 3/4", "Texte : P'TIT LOUP qui s'efface"), 3, 12, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(s1(SPOT1, [1.0, 2.5, mel(4.2, 3.8, k)]), s1(SPOT1, [0, 2.3, 0]), 32, 0.5, 0.48), 0.42);
+    return etat(c, viser(s1(SPOT1, [1.0, 2.5, mel(5.2, 4.7, k)]), s1(SPOT1, [0, 2.3, 0]), 32, 0.5, 0.48), 0.42);
   }),
   P("s04p5", t(ALC, MOI + ", la main à la tempe", "« Je sais qu'il existait. » : il cherche le mot, il ne vient plus", "gros plan de profil 3/4, poussée"), 3, 17, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(s1(SPOT1, [mel(1.9, 1.6, k), 2.5, mel(3.5, 3.1, k)]), tete(c, "moi", -0.05), 30, 0.5, 0.42), 0.44);
+    return etat(c, viser(s1(SPOT1, [mel(2.5, 2.2, k), 2.5, mel(4.8, 4.4, k)]), tete(c, "moi", -0.05), 30, 0.5, 0.42), 0.44);
   }),
   P("s04p6", t(ALC + ", vue de la nef", MOI + " tout petit entre les rayonnages", "« Je ne l'entends plus. » : il reste seul, le livre refermé", "recul et montée"), 3, 21, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-6.6, 2.6, -10.8), pt(-2.2, 4.4, -8.4), k), m3(pt(-12.6, 2.1, -13.2), pt(-12.6, 3.6, -13.2), k), mel(44, 50, k), 0.5, 0.5), 0.4);
+    return etat(c, viser(m3(pt(-6.6, 2.6, -10.8), pt(-2.2, 4.4, -8.4), k), tete(c, "moi"), mel(44, 50, k), 0.5, mel(0.5, 0.6, k)), 0.4);
   }),
 
   // ============ SCÈNE 5 — deuxième et troisième livres : tout s'accélère et s'assombrit
@@ -179,7 +182,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p3", t(ALC + ", plus sombre", MOI + ", le visage défait", "« à table, en famille. » : les lettres se brisent et s'éteignent", "gros plan 3/4", "Texte qui s'efface"), 4, 7, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(s2(SPOT2, [-0.9, 2.5, mel(3.9, 3.5, k)]), s2(SPOT2, [0, 2.3, 0]), 32, 0.5, 0.52), 0.46);
+    return etat(c, viser(s2(SPOT2, [-0.9, 2.5, mel(5.2, 4.7, k)]), s2(SPOT2, [0, 2.3, 0]), 32, 0.5, 0.52), 0.46);
   }),
   P("s05p4", t(ALC + ", sombre et froide", MOI + ", un troisième livre", "« Troisième » : il ouvre encore, la page s'arrache", "plan moyen depuis la nef, avancée"), 4, 11, (c) => {
     const k = lisse(c.p);
@@ -191,11 +194,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p6", t(ALC + ", sombre et froide", MOI + ", les yeux levés", "« Il commençait par… » : les lettres s'effacent par la fin", "gros plan, poussée", "Texte lisible : COUR… puis C…"), 4, 20, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(s3(SPOT3, [-0.5, 2.45, mel(3.9, 3.3, k)]), s3(SPOT3, [0, 2.3, 0]), 32, 0.5, 0.52), 0.5);
+    return etat(c, viser(s3(SPOT3, [-0.5, 2.45, mel(5.2, 4.6, k)]), s3(SPOT3, [0, 2.3, 0]), 32, 0.5, 0.52), 0.5);
   }),
   P("s05p7", t(ALC + ", sombre et froide", MOI + ", le regard perdu", "« je ne sais plus. » : le mot a disparu", "très gros plan"), 4, 23, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(s3(SPOT3, [0.35, 2.5, mel(2.9, 2.6, k)]), tete(c, "moi", 0.02), 28, 0.5, 0.42), 0.54);
+    return etat(c, viser(s3(SPOT3, [0.35, 2.5, mel(5.2, 4.8, k)]), tete(c, "moi", 0.02), 28, 0.5, 0.42), 0.54);
   }),
   P("s05p8", t(ALC + ", sombre et froide, vue de haut", MOI + " qui recule, le livre serré contre lui", "« J'ai peur. » : il recule entre les rayonnages", "plongée, caméra qui tremble"), 4, 27, (c) => {
     const k = lisse(c.p);
@@ -205,13 +208,13 @@ export const PLANS: PlanGen[] = [
   }),
   P("s05p9", t(BIB + ", la nef sombre ; au fond, la verrière et sa nappe de lumière", MOI + " de dos", "« Mais je continue. » : il marche vers la lumière du fond", "plan de dos, suivi"), 4, 29, (c) => {
     const bz = A(c, "moi")?.p[2] ?? -46;
-    return etat(c, viser(pt(1.1, 2.3, bz + 5.6), pt(0, 3.3, -63), 42, 0.5, 0.45), 0.5);
+    return etat(c, viser(pt(0.75, 2.2, bz + 7.6), pt(0, 3.0, -63), 42, 0.5, 0.5), 0.5);
   }),
 
   // ============ SCÈNE 6 — tout au fond : l'ouvrage sans titre, les lignes qui tremblent, la bibliothécaire
-  P("s06p1", t(FOND, MOI + " de dos, petit", "« Tout au fond » : le lutrin apparaît sous la verrière", "travelling avant en légère descente"), 5, 0, (c) => {
+  P("s06p1", t(FOND, "aucun", "« Tout au fond » : le lutrin apparaît sous la verrière", "travelling avant en légère descente"), 5, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0, 7.0, -40), pt(0, 5.8, -44.5), k), pt(0, 2.8, -63), 46, 0.5, 0.5), 0.4);
+    return etat(c, viser(m3(pt(0, 7.0, -40), pt(0, 5.8, -44.5), k), pt(0, 2.8, -63), 46, 0.5, 0.63), 0.4);
   }),
   P("s06p2", t(FOND, "aucun", "« un ouvrage ancien, sans titre. » : le vieux livre fermé, coins de laiton, dans la nappe de lumière", "arc lent autour du lutrin"), 5, 3, (c) => {
     const k = lisse(c.p);
@@ -221,9 +224,9 @@ export const PLANS: PlanGen[] = [
     const k = lisse(c.p);
     return etat(c, viser(m3(pt(1.3, 4.2, -59.3), pt(1.1, 4.0, -59.6), k), pt(0, 2.1, -62.9), 40, 0.5, 0.5), 0.38);
   }),
-  P("s06p4", t(FOND + ", la nef en perspective derrière lui", MOI + " de face, éclairé par la page", "« Cette fois, rien ne s'efface. » : il retient son souffle, puis s'étonne", "gros plan de face, poussée lente"), 5, 10, (c) => {
+  P("s06p4", t(FOND, MOI + " de trois quarts face, éclairé par la page", "« Cette fois, rien ne s'efface. » : il retient son souffle, puis s'étonne", "gros plan de trois quarts, poussée lente"), 5, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(1.0, 3.0, -65.7), pt(0.7, 2.95, -65.2), k), tete(c, "moi"), 32, 0.5, 0.4), 0.4);
+    return etat(c, viser(m3(pt(3.4, 2.4, -64.5), pt(3.1, 2.38, -64.2), k), tete(c, "moi"), 34, 0.44, 0.4), 0.4);
   }),
   P("s06p5", t("la page du grand livre, plein cadre", "aucun", "« Mais les lignes tremblent » : l'écriture ondule, illisible", "insert perpendiculaire à la page"), 5, 15, (c) => {
     const k = lisse(c.p);
@@ -231,29 +234,29 @@ export const PLANS: PlanGen[] = [
   }),
   P("s06p6", t(FOND, MOI + ", les yeux plissés", "« impossibles à lire. » : il se penche, n'y arrive pas", "très gros plan"), 5, 19, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-0.6, 2.9, -64.7), pt(-0.5, 2.88, -64.4), k), tete(c, "moi"), 27, 0.5, 0.42), 0.46);
+    return etat(c, viser(m3(pt(-4.1, 2.5, -63.7), pt(-3.8, 2.5, -63.5), k), tete(c, "moi"), 30, 0.63, 0.42), 0.46);
   }),
   P("s06p7", t(FOND, MOI + " au lutrin ; " + BIBLIO + " qui arrive", "« La bibliothécaire s'approche » : sa lanterne éclaire le lutrin", "plan large latéral, léger travelling"), 5, 22, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-5.0, 2.7, -55.6), pt(-4.2, 2.6, -56.4), k), pt(1.5, 2.3, -61.2), 44, 0.5, 0.45), 0.38);
+    return etat(c, viser(m3(pt(-4.7, 2.6, -58.2), pt(-4.3, 2.6, -58.6), k), pt(2.9, 2.3, -61.6), 56, 0.5, 0.45), 0.38);
   }),
   P("s06p8", t(FOND, BIBLIO, "« Ce livre ne contient pas une histoire. » : elle parle doucement, grave", "gros plan 3/4"), 5, 26, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(fA(c, "biblio", [0.3, 2.55, mel(4.7, 4.2, k)]), tete(c, "biblio"), 32, 0.5, 0.4), 0.42);
+    return etat(c, viser(fA(c, "biblio", [0.3, 2.55, mel(6.0, 5.5, k)]), tete(c, "biblio"), 32, 0.5, 0.4), 0.42);
   }),
-  P("s06p9", t(FOND + ", vu du nord", MOI + " et " + BIBLIO, "« Il contient toutes les phrases » : il l'écoute, tourné vers elle", "plan à deux, léger travelling"), 5, 34, (c) => {
+  P("s06p9", t(FOND, MOI + ", par-dessus l'épaule de " + BIBLIO, "« Il contient toutes les phrases » : il l'écoute, tourné vers elle", "amorce épaule, poussée"), 5, 34, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-1.3, 3.1, -67.2), pt(-1.0, 3.0, -66.6), k), pt(1.6, 2.5, -61.1), 42, 0.5, 0.42), 0.4);
+    return etat(c, viser(m3(pt(7.2, 3.0, -62.3), pt(6.8, 2.95, -62.2), k), tete(c, "moi"), 38, 0.5, 0.4), 0.4);
   }),
   P("s06p10", t(FOND, MOI + ", bouleversé", "« que ta mère t'a racontées. » : il comprend ce qu'il tient", "gros plan, poussée"), 5, 40, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-0.9, 2.95, -65.2), pt(-0.7, 2.9, -64.8), k), tete(c, "moi"), 28, 0.5, 0.4), 0.44);
+    return etat(c, viser(m3(pt(3.7, 2.85, -63.7), pt(3.4, 2.8, -63.5), k), tete(c, "moi"), 30, 0.5, 0.4), 0.44);
   }),
 
   // ============ SCÈNE 7 — le souvenir : maman écrit le livre, la nuit, pendant que l'enfant dort
   P("s07p1", t(CHAMBRE + ", la nuit, une bougie", MAMAN + " à son bureau, la plume à la main ; l'enfant endormi dans son lit", "« C'est elle qui l'a écrit » : elle écrit à la lueur de la bougie", "plan large, poussée lente", "Lumière : souvenir doré"), 6, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(ch(0.6, 3.6, 7.8), ch(0.4, 3.4, 7.0), k), ch(-0.2, 2.3, -0.6), 40, 0.5, 0.45), 0.62, { eclat: ["#FFE9B8", 0.75] });
+    return etat(c, viser(m3(ch(1.2, 3.6, 7.8), ch(1.0, 3.4, 7.1), k), ch(-0.6, 2.45, 0.6), 42, 0.5, 0.45), 0.62, { eclat: ["#FFE9B8", 0.75] });
   }),
   P("s07p2", t(CHAMBRE + ", le bureau", "la main de " + MAMAN, "« quand tu étais enfant. » : la plume court sur la page", "gros plan sur la main et le livre", "Lumière : souvenir doré"), 6, 6, (c) => {
     const k = lisse(c.p);
@@ -261,7 +264,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p3", t(CHAMBRE, MAMAN + ", qui relève la tête vers le lit", "« Pour que tu retrouves ses histoires » : elle regarde son enfant dormir", "gros plan", "Lumière : souvenir doré"), 6, 10, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(ch(0.5, 2.9, 4.9), ch(0.3, 2.85, 4.5), k), ch(-0.9, 2.62, 1.1), 30, 0.5, 0.4), 0.62);
+    return etat(c, viser(plus(tete(c, "mere"), m3(pt(2.0, 0.3, 5.5), pt(1.8, 0.25, 5.0), k)), tete(c, "mere"), 30, 0.5, 0.4), 0.62);
   }),
   P("s07p4", t(CHAMBRE, MAMAN + " qui s'efface en poussière d'or ; l'enfant endormi", "« même quand elle ne serait plus là. » : sa silhouette se dissout", "plan large, recul lent", "Lumière : souvenir doré"), 6, 16, (c) => {
     const k = lisse(c.p);
@@ -269,7 +272,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s07p5", t(FOND, "les mains de " + MOI + " sur le grand livre", "« Mes mains tremblent. »", "gros plan latéral"), 6, 24, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(2.4, 2.75, -61.8), pt(2.1, 2.7, -62.0), k), pt(0.2, 2.1, -62.5), 30, 0.5, 0.5), 0.42, { eclat: ["#FFE9B8", 0.6] });
+    return etat(c, viser(m3(pt(-3.0, 2.6, -62.0), pt(-2.7, 2.55, -62.05), k), pt(0.0, 1.7, -62.25), 40, 0.5, 0.5), 0.42, { eclat: ["#FFE9B8", 0.6] });
   }),
   P("s07p6", t(FOND, MOI + " par-dessus l'épaule", "« Je tourne jusqu'à la dernière page. » : les pages tournent une à une", "plongée, poussée"), 6, 27, (c) => {
     const k = lisse(c.p);
@@ -277,9 +280,9 @@ export const PLANS: PlanGen[] = [
   }),
 
   // ============ SCÈNE 8 — la dernière page : l'écriture de maman
-  P("s08p1", t(FOND, MOI + ", le visage éclairé par la page", "« Son écriture » : il la reconnaît", "gros plan de face"), 7, 0, (c) => {
+  P("s08p1", t(FOND, MOI + ", le visage éclairé par la page", "« Son écriture » : il la reconnaît", "gros plan de trois quarts"), 7, 0, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0.6, 2.95, -65.4), pt(0.45, 2.9, -65.0), k), tete(c, "moi"), 28, 0.5, 0.4), 0.42);
+    return etat(c, viser(m3(pt(-4.2, 2.45, -64.0), pt(-3.9, 2.45, -63.8), k), tete(c, "moi"), 30, 0.64, 0.4), 0.42);
   }),
   P("s08p2", t("la dernière page du grand livre, plein cadre", "aucun", "les mots de maman s'écrivent un à un, calés sur la voix", "insert perpendiculaire à la page, poussée très lente", "Texte lisible : Si tu as oublié ma voix, regarde autour de toi. Tu as grandi dans toutes les histoires que je t'ai racontées."), 7, 2, (c) => {
     const k = c.p;
@@ -305,11 +308,11 @@ export const PLANS: PlanGen[] = [
   }),
   P("s09p5", t(FOND + ", lumière dorée", MOI + " qui sourit, le livre serré contre lui", "« Et toi, quel mot d'une personne que tu aimes » : il nous regarde", "gros plan de face, poussée lente"), 8, 20, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0.6, 2.65, -56.4), pt(0.4, 2.65, -57.0), k), tete(c, "moi"), 30, 0.5, 0.4), 0.34);
+    return etat(c, viser(m3(pt(0.6, 2.65, -56.3), pt(0.4, 2.65, -56.8), k), tete(c, "moi"), 30, 0.5, 0.4), 0.34);
   }),
   P("s09p6", t(BIB + " tout entière, dorée, livres ouverts et histoires de lumière", MOI + " au centre, tout petit", "« ne voudrais-tu jamais oublier ? » : la bibliothèque s'éloigne, chaude et vivante", "grue arrière montante, fondu au noir"), 8, 30, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(0, 3.6, -51), pt(0, 10.2, -38.5), k), m3(pt(0, 3.3, -61), pt(0, 5.0, -63), k), 52, 0.5, 0.45), 0.3);
+    return etat(c, viser(m3(pt(0, 3.6, -51), pt(0, 10.2, -38.5), k), tete(c, "moi"), 52, 0.5, mel(0.5, 0.6, k)), 0.3);
   }),
 ];
 void [AU_LUTRIN, RY2, RY3, SPOT2];

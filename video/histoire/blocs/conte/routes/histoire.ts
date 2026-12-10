@@ -171,11 +171,11 @@ export const tChuteBoutique = (ev: Ev) => ev.comme + 0.3;
 // ------------------------------------------------------------------ La craie de la rue d'enfance
 /** Révélation (0 → 1) d'une carte murale : `rang` = ordre d'apparition (les plus proches de lui d'abord). Pendant le souvenir des détours, tout est tracé. */
 export function craieMur(rang: number, T: number, ev: Ev): number {
-  if (T < ev.des6 - 0.2) return 0;
-  return entre(T, ev.des6 + 0.02 + rang * 0.2, ev.des6 + 0.75 + rang * 0.2);
+  if (T < ev.des6 - 0.4) return 0;
+  return entre(T, ev.des6 - 0.3 + rang * 0.2, ev.des6 + 0.4 + rang * 0.2);
 }
 export function craieSol(rang: number, T: number, ev: Ev): number {
-  if (T < ev.des6 - 0.2) return 0;
+  if (T < ev.des6 - 0.4) return 0;
   return entre(T, ev.dizaines - 0.25 + rang * 0.16, ev.dizaines + 0.5 + rang * 0.16);
 }
 /** Le trait que la mère trace au sol dans le souvenir (0 → 1). */
@@ -240,7 +240,7 @@ const voisins = (n: string) => ARETES.filter(([a, b]) => a === n || b === n).map
 const cleArete = (a: string, b: string) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 /** Réservations : pendant ces intervalles, les habitants n'entrent pas dans ces rues ni sur ces carrefours (les scènes du narrateur s'y jouent). */
 function reserve(ev: Ev) {
-  const noeuds: Record<string, Array<[number, number]>> = { E: [[ev.s4 - 1.5, ev.deuxieme + 0.5]], H: [[ev.deuxieme - 1.2, ev.hier + 0.5]] };
+  const noeuds: Record<string, Array<[number, number]>> = { B: [[-3, 4.8]], E: [[ev.s4 - 1.5, ev.deuxieme + 0.5]], H: [[ev.deuxieme - 1.2, ev.hier + 0.5]] };
   const aretes: Record<string, Array<[number, number]>> = { "B-E": [[-99, 999]], "E-H": [[ev.s4, ev.lesp + 0.5]] };
   const touche = (l: Array<[number, number]> | undefined, t0: number, t1: number) => !!l && l.some(([a, b]) => t1 > a && t0 < b);
   return { noeud: (n: string, t: number) => touche(noeuds[n], t - 0.5, t + 0.5), arete: (a: string, b: string, t0: number, t1: number) => touche(aretes[cleArete(a, b)], t0, t1) };
@@ -292,7 +292,7 @@ export function habitants(mot: Mot): Habitant[] {
 
   // ---- le narrateur
   const m = trajet();
-  m.en(0, [-4.9, 0, 6.4], { ry: PI }); // scène 1 : devant le panneau de la règle
+  m.en(0, [-4.6, 0, 2.6], { ry: PI }); // scène 1 : devant le panneau de la règle
   m.en(c("s2"), [0.4, 0, 4.5], { ry: 0 }); // scène 3 : face à l'école
   m.va(ev.toujours + 0.15, c("s3") - 0.01, [0.3, 0, 0.7]); // demi-tour, vers la Grand-rue
   m.en(c("s3"), [0.3, 0, -18.8]);
@@ -332,7 +332,7 @@ export function habitants(mot: Mot): Habitant[] {
   const v = trajet();
   v.en(0, LOIN);
   v.en(c("dans"), [2.5, 0, -24.8], { ry: PI * 0.1 });
-  v.va(c("s3") - 1.7, ev.vieil + 0.35, [1.75, 0, -21.5], { ry: -PI / 2 - 0.45 });
+  v.va(c("s3") - 1.7, ev.vieil + 0.35, [1.75, 0, -21.5], { ry: -PI / 2 - 0.85 });
   v.en(c("deuxieme"), LOIN);
   out.push({ id: "vieux", tenue: T_VIEUX, etapes: v.fin(), graine: 5 });
   const d = trajet();
@@ -422,17 +422,17 @@ export function habitants(mot: Mot): Habitant[] {
   me.en(c1, [-2.5, 0, -130.4], { ry: PI / 2 - 0.25 });
   en.en(c1, [-2.75, 0, -132.1], { ry: PI / 2 - 0.05 });
   // au carrefour : elle tourne exprès ailleurs, il rit et file devant
-  me.en(c2, [0.9, 0, -35.5]);
-  me.va(c2, c2 + 0.42, [0.9, 0, -36.9], { ry: PI });
-  me.va(ev.detour + 0.05, c3 - 0.01, [1.9, 0, -37.5]);
-  en.en(c2, [-1.0, 0, -35.5]);
-  en.va(c2, c2 + 0.42, [-1.0, 0, -36.9], { ry: PI });
-  en.va(ev.detour - 0.12, c3 - 0.01, [2.4, 0, -39.4], { mode: "course" });
+  me.en(c2, [-0.9, 0, -35.5]);
+  me.va(c2, c2 + 0.42, [-0.9, 0, -36.9], { ry: PI });
+  me.va(ev.detour + 0.05, c3 - 0.01, [0.1, 0, -37.6]);
+  en.en(c2, [1.0, 0, -35.5]);
+  en.va(c2, c2 + 0.42, [1.0, 0, -36.9], { ry: PI });
+  en.va(ev.detour - 0.12, c3 - 0.01, [3.6, 0, -39.0], { mode: "course" });
   // le long du canal : lui en équilibre sur la margelle
-  me.en(c3, [26.95, 0, -31.3]);
-  me.va(c3, c4 - 0.01, [26.95, 0, -29.0]);
-  en.en(c3, [28.55, 0.28, -31.3]);
-  en.va(c3, c4 - 0.01, [28.55, 0.28, -29.0]);
+  me.en(c3, [26.95, 0, -35.6]);
+  me.va(c3, c4 - 0.01, [26.95, 0, -33.3]);
+  en.en(c3, [28.55, 0.28, -35.6]);
+  en.va(c3, c4 - 0.01, [28.55, 0.28, -33.3]);
   // par les toits
   me.en(c4, [-8.1, TY, -21.4]);
   me.va(c4, c5 - 0.01, [-8.1, TY, -23.5]);

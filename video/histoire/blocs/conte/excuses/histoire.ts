@@ -28,7 +28,7 @@ export const AGENT_P: V3 = [4.75, TROT, 1.95];
 /** Le formulaire en cours (centre, dessus de la pile de formulaires vierges) ; texte lisible depuis +z (haut du texte vers -z). */
 export const FORM = { x: 4.95, y: BUREAU.y + 0.1, z: 3.02, w: 1.1, h: 1.45 };
 /** Centre de l'empreinte du tampon sur le formulaire. */
-export const EMPREINTE: V3 = [FORM.x, FORM.y + 0.012, FORM.z - 0.14];
+export const EMPREINTE: V3 = [FORM.x, FORM.y + 0.012, FORM.z + 0.03];
 /** Encreur (repos du tampon), pile des formulaires tamponnés, imprimante, ordinateur. */
 export const ENCRE: V3 = [6.05, BUREAU.y + 0.16, 2.95];
 export const PILE = { x: 3.65, y: BUREAU.y + 0.05, z: 3.05 };
@@ -105,11 +105,11 @@ export function evenements(mot: Mot, m: Minutage): Record<string, number> {
   e.vert = e.innocent + 0.05; // l'écran passe au vert
   e.certSort = e.voici + 0.05; // l'imprimante sort le certificat
   e.tCert = e.tamponne + 0.12; // tampon doux sur le certificat
-  e.donne = e.tCert + 0.3; // l'agent tend le certificat
+  e.donne = e.tCert + 0.55; // l'agent tend le certificat
   e.pris = e.ha - 0.12; // le héros l'a en main
   e.retourne = e.s7 - 0.62; // il retourne la feuille
   e.verso = e.retourne + 0.3; // le verso est visible
-  e.machoire = e.euros + 0.3; // sa mâchoire tombe
+  e.machoire = e.euros + 0.12; // sa mâchoire tombe
   e.klaxon2 = e.vous7 - 0.33;
   e.regard = e.finValable + 0.02; // il regarde la caméra
   e.sort = e.finPied + 0.02; // la portière s'ouvre
@@ -163,6 +163,8 @@ export function insert(ev: Record<string, number>, T: number): Gag | null {
   for (const g of gags(ev)) if (g.k > 0 && T >= g.d0 && T < g.d1) return g;
   return null;
 }
+/** Vue en plongée sur le bureau (formulaire ou certificat) : la tête de l'agent sort du champ. */
+export const plongee = (ev: Record<string, number>, T: number) => !!insert(ev, T) || (T >= ev.tamponne - 0.12 && T < ev.donne);
 /** Nombre d'infractions au compteur. */
 export const infractions = (ev: Record<string, number>, T: number) => gags(ev).filter((g) => g.k > 0 && T >= g.t).length;
 /** Instant du dernier tampon tombé avant T (pour l'éclat du compteur), -99 s'il n'y en a pas. */
@@ -211,7 +213,7 @@ function tamponNormal(g: Gag, T: number): EtatTampon {
     p = cible;
   } else {
     // il repart tout de suite vers l'encreur, en cloche : l'empreinte est dégagée en 0,3 s
-    const k = k01(T, z + 0.08 * lent, z + 0.4 * lent);
+    const k = k01(T, z + 0.08 * lent, z + (g.doux ? 0.38 : 0.4 * lent));
     p = [mel(cible[0], ENCRE[0], k), mel(cible[1], ENCRE[1], k) + 0.5 * Math.sin(k * PI), mel(cible[2], ENCRE[2], k)];
     tenu = 1 - k01(T, z + 0.45 * lent, z + 0.75 * lent);
   }
@@ -309,7 +311,8 @@ export function impression(ev: Record<string, number>, T: number): { u: number; 
   let k = 0;
   for (const g of gags(ev)) {
     if (g.k < 2 || g.k > 7) continue;
-    const t0 = g.t + 0.3;
+    // la copie sort juste après le gros plan sur le formulaire (pour le 2e tampon : sur « Depuis ce matin », plan sur l'agent et l'imprimante)
+    const t0 = g.k === 2 ? ev.depuis - 0.05 : g.d1 + 0.05;
     if (T >= t0 + 1.3) bac++;
     else if (T >= t0) {
       u = (T - t0) / 1.3;
@@ -323,7 +326,7 @@ export function impression(ev: Record<string, number>, T: number): { u: number; 
 export type EtatFeuille = { p: V3; /** rotation (x, y, z) : à plat rx = -π/2 ; debout rx = 0 */ r: V3; visible: boolean; /** tenue par : */ main: "" | "agent" | "heros" };
 export function feuille(ev: Record<string, number>, T: number): EtatFeuille {
   const plat: V3 = [-PI / 2, 0, 0];
-  const bac: V3 = [IMPR.x, IMPR.y + 0.42, IMPR.z + 0.45];
+  const bac: V3 = [IMPR.x, IMPR.y + 0.44, IMPR.z + 0.62];
   const surForm: V3 = [FORM.x, FORM.y + 0.03, FORM.z];
   const tendu: V3 = [3.1, 2.55, 1.2];
   const tenue = FEUILLE.p;
@@ -386,10 +389,13 @@ export const arriveesFile = FILE.map(([t]) => t);
 
 // ------------------------------------------------------------------ Le héros qui part à pied
 /** Position, lacet et phase de marche du héros une fois dehors. */
-export function marche(ev: Record<string, number>, T: number): { p: V3; ry: number; phase: number } {
+export function marche(ev: Record<string, number>, T: number): { p: V3; ry: number; phase: number; /** 0..1 : retourné vers l'agent pour sa dernière phrase */ tourne: number } {
   const u = Math.max(0, T - ev.dehors);
-  const d = 2.45 * u;
-  return { p: [2.55, 0, -1.0 - d], ry: PI, phase: d * 2.86 };
+  const a = 0.5; // il s'arrête au bout de 0,5 s…
+  const b = Math.max(a + 0.6, ev.fuite - 0.72 - ev.dehors); // … se retourne (« Ne me parlez plus jamais. »), puis repart pour de bon
+  const d = 2.45 * (u < a ? u : u < b ? a : a + (u - b));
+  const tourne = fen(T, ev.dehors + a - 0.05, ev.dehors + a + 0.18, ev.dehors + b - 0.2, ev.dehors + b + 0.03);
+  return { p: [2.55, 0, -1.0 - d], ry: PI + (0.45 - PI) * tourne, phase: d * 2.86, tourne };
 }
 
 // ------------------------------------------------------------------ Données du récit (voix, répliques)

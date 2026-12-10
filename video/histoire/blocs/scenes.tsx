@@ -130,6 +130,12 @@ import { preparer as preparerRococo } from "./conte/rococo/mise";
 import { MondeBibliotheque, cielBibliotheque } from "./conte/bibliotheque/Decor";
 import { sonsBibliotheque } from "./conte/bibliotheque/sons";
 import { preparer as preparerBibliotheque } from "./conte/bibliotheque/mise";
+import { MondeRoutes, cielRoutes } from "./conte/routes/Decor";
+import { sonsRoutes } from "./conte/routes/sons";
+import { preparer as preparerRoutes } from "./conte/routes/mise";
+import { MondeExcuses, cielExcuses } from "./conte/excuses/Decor";
+import { sonsExcuses } from "./conte/excuses/sons";
+import { preparer as preparerExcuses } from "./conte/excuses/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -180,6 +186,8 @@ export const SCENES: Record<string, MiseEnScene> = {
   inventeur: { Monde: MondeInventeur, ciel: cielInventeur, sons: sonsInventeur, preparer: preparerInventeur },
   rococo: { Monde: MondeRococo, ciel: cielRococo, sons: sonsRococo, preparer: preparerRococo },
   bibliotheque: { Monde: MondeBibliotheque, ciel: cielBibliotheque, sons: sonsBibliotheque, preparer: preparerBibliotheque },
+  routes: { Monde: MondeRoutes, ciel: cielRoutes, sons: sonsRoutes, preparer: preparerRoutes },
+  excuses: { Monde: MondeExcuses, ciel: cielExcuses, sons: sonsExcuses, preparer: preparerExcuses },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

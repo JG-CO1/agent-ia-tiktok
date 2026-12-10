@@ -9,7 +9,7 @@ import type { V3 } from "../../geo";
 import { Avatar, Bloc, HANCHE, type Membre, type Pose, type Teinte, type Tenue } from "../../avatar";
 import { Ombre } from "../lib";
 import { type Bouche, type Extra, type Sourcils, type Yeux, peauRouge, texVisage } from "./toile";
-import { AGENT_P, CLASSEUR, type DonneesE, PI, SIEGE, TAMPON_H, classeur, fen, feuille, k01, marche, parle, tampon, zVoiture } from "./histoire";
+import { AGENT_P, CLASSEUR, type DonneesE, PI, SIEGE, TAMPON_H, classeur, fen, feuille, k01, marche, parle, plongee as enPlongee, tampon, zVoiture } from "./histoire";
 import { type Corps, G, brasMonde, mb, mixM, poseAuVolant, poseGuichet, poseVexe } from "./poses";
 import { VOLANT } from "./objets";
 
@@ -44,9 +44,11 @@ export function affAgent(d: DonneesE, T: number): Aff {
   const g = tp.gag;
   const sansRegard = g?.k === 7;
   const pose: Pose = poseGuichet(T);
-  const penche = tp.penche * (g?.doux ? 0.6 : 1) * (sansRegard ? 0.3 : 1);
+  // pendant le gros plan en plongée sur le formulaire, il reste droit : seul son bras entre dans le cadre (sa casquette ne cache pas le formulaire)
+  const plongee = enPlongee(ev, T);
+  const penche = tp.penche * (g?.doux ? 0.6 : 1) * (sansRegard ? 0.3 : 1) * (plongee ? 0.6 : 1);
   pose.torse = 0.02 + 0.3 * penche;
-  const C = CORPS_A;
+  const C: Corps = plongee ? { ...CORPS_A, p: [AGENT_P[0], AGENT_P[1], AGENT_P[2] + 0.1] } : CORPS_A;
   let bg = pose.brasG;
   let bd = pose.brasD;
   // ---- gestes du bras droit (côté héros)
@@ -98,8 +100,9 @@ export function affAgent(d: DonneesE, T: number): Aff {
   vers(0.5, 0.35, [0.25, 0.5], fen(T, ev.certSort, ev.certSort + 0.25, ev.tCert - 0.6, ev.tCert - 0.4));
   vers(-1.15, 0, [-0.75, 0], fen(T, ev.dehors + 0.1, ev.dehors + 0.5, ev.fuite - 0.45, ev.fuite - 0.15));
   if (T >= ev.fuite - 0.15) vers(0, 0, [0, 0], 1);
-  if (!sansRegard) vers(0, 0.5, [0, 0.75], Math.min(1, tp.penche * 1.3) * (tp.gag ? 1 : 0));
-  pose.tete = [lacet, tang];
+  if (!sansRegard) vers(0, -0.16, [0, 0.75], Math.min(1, tp.penche * 1.3) * (tp.gag ? 1 : 0));
+  // en plongée sur le formulaire, la tête est rejetée en arrière : elle sort du champ (seuls le bras et le tampon entrent dans l'image)
+  pose.tete = plongee ? [0, -1.4] : [lacet, tang];
   const face: Face = { yeux: "normal", sourcils: "plat", bouche: "droite", regard };
   if ((T >= ev.ah - 0.05 && T < ev.felic) || (T >= ev.pendant && T < ev.il3)) face.sourcils = "un_haut";
   return {
@@ -151,8 +154,8 @@ function jeuHeros(T: number, ev: Record<string, number>): Jeu {
   if (T < ev.nonChien - 0.1) return { face: F("rond", "haut", "pince", [0.5, 0], ["sueur"]), tete: VERS_AGENT, sueur: 0.6 };
   if (T < ev.et2 - 0.05) return { face: F("points", "inquiet", "pince", [0, 0.5]), tete: [0.35, 0.22] };
   if (T < ev.telephone) return { face: F("mifermes", "inquiet", "pince", [0.75, 0], ["sueur"]), tete: [0.3, 0.1], sueur: 0.5 };
-  if (T < ev.mensonge - 0.1) return { face: F("normal", "inquiet", "grimace", [0.5, 0], ["sueur"]), tete: VERS_AGENT, dr: G.telephone(r * 0.5), sueur: 0.4 };
-  if (T < ev.t3 - 0.3) return { face: F("rond", "haut", "pince"), tete: VERS_AGENT, dr: G.telephone() };
+  if (T < ev.mensonge - 0.1) return { face: F("normal", "inquiet", "grimace", [0.5, 0], ["sueur"]), tete: VERS_AGENT, g: G.telephone(r * 0.5), sueur: 0.4 };
+  if (T < ev.t3 - 0.3) return { face: F("rond", "haut", "pince"), tete: VERS_AGENT, g: G.telephone() };
   if (T < ev.s3 - 0.06) return { face: F("grand", "colere", "dents"), tete: VERS_AGENT, rouge: 1 };
   // ============ scène 4
   if (T < ev.pendant - 0.08) return { face: F("grand", "colere", "dents", [0.5, 0], ["veine"]), tete: [0.55, 0], dr: G.pointeCote(r), rouge: 2 };
@@ -197,9 +200,11 @@ export function affHeros(d: DonneesE, T: number): Aff {
   if (T >= ev.dehors) {
     const m = marche(ev, T);
     const pose = poseVexe(m.phase);
-    const kT = fen(T, ev.fuite - 2.0, ev.fuite - 1.75, ev.fuite - 1.0, ev.fuite - 0.8);
-    pose.tete = [-1.15 * kT, -0.12];
-    return { id: "heros", p: m.p, ry: m.ry, ech: 1, sx: 1, sy: 1, sz: 1, dy: 0, rx: 0, pose, face: F("mifermes", "froncesPlat", "pince", [0, 0]), ouv, tenue: TENUE_H, graine: 1, vapeur: 0.35, sueur: 0, machoire: 0, telephone: false, casquette: 0, sifflet: false, assis: false };
+    const k = m.tourne;
+    pose.tete = [0, -0.12 * (1 - k)];
+    pose.brasD = mixM(pose.brasD, G.doigt(0.1 * Math.sin(T * 14)), k);
+    pose.torse = -0.04 + 0.12 * k;
+    return { id: "heros", p: m.p, ry: m.ry, ech: 1, sx: 1, sy: 1, sz: 1, dy: 0, rx: 0, pose, face: k > 0.5 ? F("furie", "colere", "dents", [0, 0], ["veine"]) : F("mifermes", "froncesPlat", "pince", [0, 0]), ouv, tenue: TENUE_H, graine: 1, vapeur: 0.35, sueur: 0, machoire: 0, telephone: false, casquette: 0, sifflet: false, assis: false };
   }
   const j = jeuHeros(T, ev);
   const zV = zVoiture(ev, T);

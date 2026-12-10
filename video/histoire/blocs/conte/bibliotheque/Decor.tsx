@@ -166,7 +166,7 @@ export const MondeBibliotheque: React.FC<{ e: EtatConte; frame: number; data: Do
       {/* les pages qui s'envolent */}
       {pg.map((q, i) => {
         const pv = pageVol(T - q.t, q.de, q.vers, q.g);
-        return pv ? <PageVolante key={i} pv={pv} h={i === 0 ? 0.95 : 0.72} tex={texPageVierge(i)} t={[1.15, 1.1, 1.0]} /> : null;
+        return pv ? <PageVolante key={i} pv={pv} h={i === 0 ? 0.95 : 0.72} tex={texPageTexte(i + 1)} t={[1.02, 1.0, 0.94]} /> : null;
       })}
 
       {/* le grand livre du lutrin */}
@@ -195,7 +195,7 @@ export const MondeBibliotheque: React.FC<{ e: EtatConte; frame: number; data: Do
               ) : null;
             })}
           </Livre>
-          <Lueur p={[LIVRE_LUTRIN[0], LIVRE_LUTRIN[1] + 0.7, LIVRE_LUTRIN[2] + 0.2]} s={5.5 + Math.sin(T * 5) * 0.2} c="#FFD98A" o={0.2 + 0.4 * ll.ouv} />
+          <Lueur p={[LIVRE_LUTRIN[0], LIVRE_LUTRIN[1] + 0.7, LIVRE_LUTRIN[2] + 0.2]} s={4.2 + Math.sin(T * 5) * 0.15} c="#FFD98A" o={0.14 + 0.2 * ll.ouv} />
         </>
       )}
 
@@ -207,7 +207,7 @@ export const MondeBibliotheque: React.FC<{ e: EtatConte; frame: number; data: Do
           return (
             <React.Fragment key={i}>
               <Livre p={v.p} rot={[v.rx, v.ry, 0]} w={1.7} h={1.15} ouv={v.ouv} couleur={RELIURES[(i * 5) % RELIURES.length]} t={mixT(tLi, [1.3, 1.15, 0.85], 0.5)} pageD={texPageTexte(i % 4)} pageG={texPageTexte((i + 1) % 4, true)} />
-              <Lueur p={[v.p[0], v.p[1] + 0.3, v.p[2] + 0.3]} s={3.6 + Math.sin(T * 4 + i) * 0.3} c="#FFD27A" o={0.5 * v.ouv} />
+              <Lueur p={[v.p[0], v.p[1] + 0.3, v.p[2] + 0.3]} s={3.6 + Math.sin(T * 4 + i) * 0.3} c="#FFD27A" o={0.26 * v.ouv} />
             </React.Fragment>
           );
         })}

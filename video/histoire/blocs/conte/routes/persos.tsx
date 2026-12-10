@@ -33,7 +33,7 @@ const F: Record<string, Face> = {
   doux: { yeux: "normal", sourcils: "doux", bouche: "doux" },
   sourire: { yeux: "normal", sourcils: "doux", bouche: "sourire" },
   rire: { yeux: "joie", sourcils: "haut", bouche: "rire" },
-  resolu: { yeux: "plisse", sourcils: "colere", bouche: "pince" },
+  resolu: { yeux: "normal", sourcils: "colere", bouche: "pince" },
   surpris: { yeux: "grand", sourcils: "haut", bouche: "o" },
   inquiet: { yeux: "grand", sourcils: "inquiet", bouche: "triste" },
   peur: { yeux: "grand", sourcils: "inquiet", bouche: "o" },
@@ -177,7 +177,7 @@ function roleVieux(a: Acteur, T: number, ev: Ev, v: number): Retouche {
   const hoche = T >= ev.ne && T < ev.finVieux ? Math.sin((T - ev.ne) * 7) * 0.07 : 0;
   return {
     pose: { ...p, tete: [lerp(-0.1, -0.5, suit), -0.14 + hoche] },
-    ry: lacetVers(-PI / 2 - 0.45, -PI / 2 - 1.0, suit),
+    ry: lacetVers(-PI / 2 - 0.85, -PI / 2 - 1.25, suit),
     face: { ...(T < ev.je4 ? F.severe : F.triste), ouv: parle(T, ev.ne, ev.finVieux - 0.1) },
   };
 }
@@ -235,7 +235,7 @@ function roleMere(a: Acteur, T: number, ev: Ev, v: number): Retouche {
   if (T < coupe(ev.pour)) {
     // au carrefour : elle s'arrête, montre un autre chemin, y entraîne l'enfant
     const montre = k01(T, coupe(ev.elle7) + 0.4, coupe(ev.elle7) + 0.62);
-    if (v > 0.4 && T < coupe(ev.elle7) + 0.45) return { pose: { ...a.pose, brasG: MAIN_MERE }, face: F.sourire };
+    if (v > 0.4 && T < coupe(ev.elle7) + 0.45) return { pose: { ...a.pose, brasD: MAIN_MERE }, face: F.sourire };
     const pm = poseMontre(T, g, montre);
     if (v > 0.4) return { pose: melPose(a.pose, pm, 0.75), face: F.malice };
     return { pose: pm, ry: lacetVers(PI, PI / 2 + 0.5, k01(T, ev.detour - 0.2, ev.detour + 0.1)), face: F.malice };
@@ -260,7 +260,7 @@ function roleEnfant(a: Acteur, T: number, ev: Ev, v: number): Retouche {
   if (T < coupe(ev.pour)) {
     if (T < ev.detour - 0.12) {
       const st = k01(T, coupe(ev.elle7) + 0.4, coupe(ev.elle7) + 0.6);
-      return { pose: v > 0.4 ? { ...a.pose, brasD: MAIN_ENFANT } : avecTete(poseEtonne(T, g, st), -0.7, -0.35), face: st > 0.5 ? F.surpris : F.sourire };
+      return { pose: v > 0.4 ? { ...a.pose, brasG: MAIN_ENFANT } : avecTete(poseEtonne(T, g, st), 0.7, -0.35), face: st > 0.5 ? F.surpris : F.sourire };
     }
     // il rit et file devant, les bras en l'air
     return { pose: { ...a.pose, brasG: { x: -2.5 + Math.sin(T * 12) * 0.2, z: 0.4, pli: -0.2 }, brasD: { x: -2.5 - Math.sin(T * 12) * 0.2, z: 0.4, pli: -0.2 } }, face: F.rire };

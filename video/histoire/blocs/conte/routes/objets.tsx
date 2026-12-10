@@ -80,9 +80,16 @@ export const Bascules: React.FC<{ T: number; ev: Ev; t: Teinte }> = ({ T, ev, t 
           <group key={p.id} position={[p.p[0] + dx, f.y, p.p[2] + 0.22]}>
             <group rotation={[ang, 0, 0]}>
               <Bloc s={[f.long * 0.7, f.haut * 0.62, 0.09]} c="#4A2E28" t={t} />
-              <mesh position={[0, 0, 0.055]} scale={[f.long, f.haut, 1]} geometry={plan()}>
-                <meshBasicMaterial map={texFleche(avant, 0, versOuest ? "gauche" : "droite")} color={col} alphaTest={0.5} />
-              </mesh>
+              {ang < PI / 2 ? (
+                <mesh position={[0, 0, 0.055]} scale={[f.long, f.haut, 1]} geometry={plan()}>
+                  <meshBasicMaterial map={texFleche(avant, 0, versOuest ? "gauche" : "droite")} color={col} alphaTest={0.5} />
+                </mesh>
+              ) : (
+                // une fois basculée, la planche porte le nouveau mot des deux côtés (à l'endroit aussi vu du nord)
+                <mesh position={[0, 0, 0.055]} rotation={[0, 0, PI]} scale={[f.long, f.haut, 1]} geometry={plan()}>
+                  <meshBasicMaterial map={texFleche(apres, 7, versOuest ? "droite" : "gauche")} alphaTest={0.5} />
+                </mesh>
+              )}
               <mesh position={[0, 0, -0.055]} rotation={[PI, 0, 0]} scale={[f.long, f.haut, 1]} geometry={plan()}>
                 <meshBasicMaterial map={texFleche(apres, 7, versOuest ? "gauche" : "droite")} alphaTest={0.5} />
               </mesh>

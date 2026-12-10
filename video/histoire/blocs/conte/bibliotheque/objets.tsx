@@ -114,7 +114,7 @@ export const PageVolante: React.FC<{ pv: PageVol; h: number; tex: THREE.Texture;
         <planeGeometry args={[h * PAGE_AR, h]} />
         <meshBasicMaterial map={tex} color={teinter("#FFFFFF", t)} side={THREE.DoubleSide} transparent opacity={pv.o} depthWrite={false} fog={false} />
       </mesh>
-      <Lueur p={[0, 0, 0]} s={h * 3.4} c="#FFF0C8" o={0.42 * pv.o} />
+      <Lueur p={[0, 0, 0]} s={h * 2.6} c="#FFF0C8" o={0.24 * pv.o} />
     </group>
   );
 };
@@ -176,7 +176,7 @@ export const MotLumineux: React.FC<{ cam: CamL; T: number; mot: MotPerdu; origin
   let pts: React.ReactNode = null;
   if (mot.points && T >= mot.points[0] && T < mot.points[1] + 0.6) {
     let dernier = glyphes[0];
-    for (const g of glyphes) if (T < mot.tDis[g.i] + 0.25) dernier = g;
+    for (const g of glyphes) if (T < mot.tDis[g.i] + 0.1) dernier = g;
     const [sx, sy] = slot(dernier);
     const L = texLettre("…");
     const o = sm(T, mot.points[0], mot.points[0] + 0.25) * (1 - sm(T, mot.points[1], mot.points[1] + 0.5));
@@ -185,8 +185,8 @@ export const MotLumineux: React.FC<{ cam: CamL; T: number; mot: MotPerdu; origin
   return (
     <>
       {glyphes.map((g) => {
-        const te = mot.t0 + (g.i / n) * 0.42;
-        const ke = sm(T, te, te + 0.6);
+        const te = mot.t0 + (g.i / n) * 0.3;
+        const ke = sm(T, te, te + 0.5);
         if (ke <= 0) return null;
         const kd = entre(T, mot.tDis[g.i], mot.tDis[g.i] + (mot.dDis ?? 0.85));
         if (kd >= 1) return null;
@@ -214,7 +214,7 @@ export const MotLumineux: React.FC<{ cam: CamL; T: number; mot: MotPerdu; origin
 export const LettresOr: React.FC<{ cam: CamL; T: number; ev: Ev; pied: V3; e: number }> = ({ cam, T, ev, pied, e }) => {
   if (T < ev.ces - 0.2) return null;
   const q = quatCam(cam);
-  const SY = [0.085, 0.15, 0.215];
+  const SY = [0.13, 0.19, 0.25];
   const tous: Array<Glyphe & { phrase: number; E: number; larg: number }> = [];
   PHRASES_OR.forEach((ph, pi) => {
     const m = miseEnLigne([ph]);

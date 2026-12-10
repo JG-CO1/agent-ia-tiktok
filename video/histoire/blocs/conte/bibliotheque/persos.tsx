@@ -125,7 +125,7 @@ function roleBiblio(a: Acteur, T: number, ev: Ev, mv: boolean): Retouche {
   if (mv) return { pose: tete(a.pose, 0.1, 0.05), emotion: "neutre" };
   const parle = bosse(T, ev.dit - 0.1, ev.dit + 0.4, ev.s7 + 0.2, ev.s7 + 0.8);
   const pose = poseParle(T, g, parle);
-  return { pose, emotion: T < ev.dit ? "neutre" : T < ev.ilContient ? "resolu" : T < ev.s9 ? "apaise" : "sourire" };
+  return { pose, emotion: T < ev.dit ? "neutre" : T < ev.s9 ? "apaise" : "sourire" };
 }
 
 // ------------------------------------------------------------------ Les lecteurs
@@ -178,7 +178,7 @@ const LivreTenuAff: React.FC<{ l: LivreTenu; t: Teinte; T: number }> = ({ l, t, 
   return (
     <>
       <Livre p={p} rot={[mel(0.12, 0.87, k), PI, 0]} w={w} h={h} ouv={l.ouv} couleur={l.couleur} t={t} laiton={l.ancien} pageD={l.ancien ? texPageLignes(0) : texPageTexte(3)} pageG={l.ancien ? texPageLignes(1, true) : texPageTexte(4, true)} />
-      {l.lueur > 0.02 && <Lueur p={[p[0], p[1] + 0.25, p[2] - 0.1]} s={2.6 + Math.sin(T * 6) * 0.15} c={l.ancien ? "#FFD27A" : "#CFE0FF"} o={0.5 * l.lueur} />}
+      {l.lueur > 0.02 && <Lueur p={[p[0], p[1] + 0.1, p[2] + 0.05]} s={1.9 + Math.sin(T * 6) * 0.1} c={l.ancien ? "#FFD27A" : "#CFE0FF"} o={0.24 * l.lueur} />}
     </>
   );
 };
@@ -192,14 +192,27 @@ export const Perso: React.FC<{ a: ActeurAff; frame: number; t: Teinte; T: number
       <Avatar p={a.p} ry={a.ry} pose={a.pose} tenue={a.tenue} emotion={a.emotion} frame={frame} graine={a.graine} teinte={t} echelle={a.echelle} sansClin={a.sansClin} clinRapide={a.clinRapide} opacite={o} rx={a.rx} mainD={a.objet && OBJETS[a.objet] ? OBJETS[a.objet](T) : undefined}>
         <group position={[0, seatY, 0]} rotation={[a.pose.torse ?? 0, 0, 0]}>
           {a.livre && o > 0.5 && <LivreTenuAff l={a.livre} t={t} T={T} />}
+          {a.id === "mere" && a.objet === "plume" && (
+            <group position={[-0.3 + Math.sin(T * 11) * 0.035 * (1 - (a.pose.tete?.[0] ?? 0)), 0.42, 0.78]} rotation={[-0.5, 0, 0.35]}>
+              <Bloc p={[0, 0.34, 0]} s={[0.14, 0.52, 0.03]} c="#FFF3D0" t={t} />
+              <Bloc p={[0, 0.04, 0]} s={[0.035, 0.16, 0.035]} c="#C9A24A" t={t} />
+            </group>
+          )}
           {a.id === "biblio" && (
             <group position={[0, 1.0, 0]} rotation={[a.pose.tete?.[1] ?? 0, a.pose.tete?.[0] ?? 0, 0, "YXZ"]}>
-              <Bloc p={[0, 0.3, 0.435]} s={[0.84, 0.03, 0.03]} c="#C9A24A" t={t} />
+              {[-0.2, 0.2].map((x) => (
+                <React.Fragment key={x}>
+                  <Bloc p={[x, 0.585, 0.44]} s={[0.36, 0.035, 0.03]} c="#C9A24A" t={t} />
+                  <Bloc p={[x, 0.255, 0.44]} s={[0.36, 0.035, 0.03]} c="#C9A24A" t={t} />
+                  <Bloc p={[x - 0.165, 0.42, 0.44]} s={[0.035, 0.33, 0.03]} c="#C9A24A" t={t} />
+                  <Bloc p={[x + 0.165, 0.42, 0.44]} s={[0.035, 0.33, 0.03]} c="#C9A24A" t={t} />
+                </React.Fragment>
+              ))}
             </group>
           )}
         </group>
       </Avatar>
-      {a.halo ? <Lueur p={[a.p[0], a.p[1] + 2.0 * a.echelle, a.p[2] - 0.3]} s={7} c="#FFC96A" o={0.34 * a.halo * o} /> : null}
+      {a.halo ? <Lueur p={[a.p[0], a.p[1] + 2.0 * a.echelle, a.p[2] - 0.3]} s={7} c="#FFC96A" o={0.22 * a.halo * o} /> : null}
     </>
   );
 };

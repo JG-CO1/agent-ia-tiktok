@@ -106,7 +106,7 @@ export function sonsBibliotheque(_r: RecitBlocs, m: Minutage, _p: PlanMinute<Pla
   H(O("livre-ouvre"), ev.livre1 - 0.15, 0.2, { duck: 0.45 });
   H(O("page-envol"), ev.page1 - 0.02, 0.28, { duck: 0.4 });
   H(O("lettres-montent"), ev.et4 - 0.12, 0.2, { duck: 0.45 });
-  H(O("mot-eteint"), ev.disparait - 0.05, 0.3, { duck: 0.35 });
+  H(O("mot-eteint"), ev.disparait + 0.4, 0.3, { duck: 0.35 });
   H(O("livre-ferme"), ev.jeSais + 0.6, 0.16, { duck: 0.5 });
 
   // ---------------------------------------------------------------- Scène 5 : deuxième et troisième livres

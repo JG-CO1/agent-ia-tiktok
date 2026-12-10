@@ -194,9 +194,9 @@ export const Feu: React.FC<{ k: number; rouge: number; T: number }> = ({ k, roug
       )}
       {k > 0.5 && (
         <group position={[0, 1.55, 0.2]} rotation={[0, 0, -penche * 0.6]}>
-          <Bloc p={[0, 0, -0.03]} s={[1.5, 0.52, 0.05]} c="#FFFFFF" />
+          <Bloc p={[0, 0, -0.03]} s={[2.0, 0.7, 0.05]} c="#FFFFFF" />
           <mesh position={[0, 0, 0.005]} renderOrder={3}>
-            <planeGeometry args={[1.42, 0.44]} />
+            <planeGeometry args={[1.9, 0.6]} />
             <meshBasicMaterial map={texEnseigne("TÉMOIN", "#FFFFFF", "#D12B2B", { w: 512, h: 160 })} toneMapped={false} polygonOffset polygonOffsetFactor={-2} />
           </mesh>
         </group>

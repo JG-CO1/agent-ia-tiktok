@@ -23,12 +23,12 @@ export const sm = (T: number, a: number, b: number) => lisse(entre(T, a, b));
 export const E_MOI = 0.8;
 export const E_ENFANT = 0.5;
 export const T_MOI: Tenue = { genre: "figurant", peau: "#F2C9A5", haut: "#D9A52A", bas: "#3C4A66", chaussures: "#3A2A20", cheveux: "#4A3320", sac: "#7A5230" };
-export const T_BIBLIO: Tenue = { genre: "dame", peau: "#E8C4A6", haut: "#3F7A55", bas: "#4A3A32", chaussures: "#2E241E", cheveux: "#D6D0C6", bas2: "#4A3A32", robe: "#4A3A32", lunettes: "#EAF2F6" };
+export const T_BIBLIO: Tenue = { genre: "dame", peau: "#E8C4A6", haut: "#3F7A55", bas: "#4A3A32", chaussures: "#2E241E", cheveux: "#D6D0C6", bas2: "#4A3A32", robe: "#4A3A32" };
 export const T_MERE: Tenue = { genre: "figurant", peau: "#F6D2AE", haut: "#E9B565", bas: "#C98A4A", chaussures: "#7A5230", cheveux: "#7A4A26", robe: "#E9B565", bas2: "#F6D2AE", longs: "#7A4A26" };
 export const T_ENFANT: Tenue = { genre: "figurant", peau: "#F6D2AE", haut: "#E8E0C8", bas: "#E8E0C8", chaussures: "#E8E0C8", cheveux: "#4A3320" };
 const T_LECTEURS: Tenue[] = [
   { genre: "figurant", peau: "#E8B48C", haut: "#5A4A3A", bas: "#2E2A28", chaussures: "#1E1A18", cheveux: "#2A1D14", manteau: "#5A4A3A", echarpe: "#7A2E1E" },
-  { genre: "figurant", peau: "#D4A074", haut: "#35503A", bas: "#3A3A46", chaussures: "#1E1A18", cheveux: "#8A8A92", manteau: "#35503A", lunettes: "#D8E2E8" },
+  { genre: "figurant", peau: "#D4A074", haut: "#35503A", bas: "#3A3A46", chaussures: "#1E1A18", cheveux: "#8A8A92", manteau: "#35503A" },
   { genre: "figurant", peau: "#F2C9A5", haut: "#6E3B3B", bas: "#4A3A2E", chaussures: "#2E241E", cheveux: "#8B5A36", robe: "#6E3B3B", bas2: "#F2C9A5", longs: "#8B5A36" },
   { genre: "figurant", peau: "#C08A5E", haut: "#4A4A56", bas: "#2B2F3C", chaussures: "#1E1E22", cheveux: "#1E1612", feutre: "#2E2A28", manteau: "#4A4A56" },
   { genre: "figurant", peau: "#F6D0AE", haut: "#8C5A2B", bas: "#3C4A66", chaussures: "#2E241E", cheveux: "#C98A3E", echarpe: "#2F5D43" },
@@ -43,14 +43,14 @@ export const RY1 = 1.15;
 export const RY2 = -1.25;
 export const RY3 = 1.2;
 /** Devant le lutrin (face au nord), puis retourné vers la nef pour le final. */
-export const AU_LUTRIN: V3 = [LUTRIN[0], LUTRIN[1], LUTRIN[2] + 1.75];
+export const AU_LUTRIN: V3 = [LUTRIN[0], LUTRIN[1], LUTRIN[2] + 1.55];
 export const FINAL: V3 = [LUTRIN[0], LUTRIN[1], LUTRIN[2] + 2.25];
 export const BIBLIO_LUTRIN: V3 = [3.3, 0.3, LUTRIN[2] + 2.2];
 /** Le livre que le narrateur tire de l'étagère (dépasse du rayon, à hauteur de ses yeux). */
 export const LIVRE_RAYON: V3 = [SPOT1[0] - 0.3, 2.05, ALCOVES.un - 3.72];
 export const MERE_LIT: V3 = ch(CHAISE_MAMAN[0], 0, CHAISE_MAMAN[2]);
 export const MERE_BUREAU: V3 = ch(BUREAU.x, 0, BUREAU.z - 1.25);
-export const ENFANT_LIT: V3 = ch(LIT.x, 0, -3.5);
+export const ENFANT_LIT: V3 = ch(LIT.x - 0.5, 0, -3.5);
 export const H_SIEGE = 1.19;
 
 // ------------------------------------------------------------------ Événements (instants des mots)
@@ -203,9 +203,9 @@ export function motsPerdus(ev: Ev): MotPerdu[] {
   const suite = (n: number, t: number, pas: number) => Array.from({ length: n }, (_, i) => t + i * pas);
   return [
     { cle: "merci", lignes: ["MERCI"], t0: ev.chaque + 0.1, tDis: suite(5, ev.oublier - 0.1, 0.07), dDis: 0.5, points: null, sy: 0.4, large: 0.5, source: "accroche" },
-    { cle: "loup", lignes: ["P'TIT LOUP"], t0: ev.et4 - 0.12, tDis: suite(9, ev.disparait, 0.17), points: null, sy: 0.17, large: 0.82, source: "moi" },
-    { cle: "soupe", lignes: ["À LA SOUPE,", "LES PIRATES !"], t0: ev.joublie - 0.25, tDis: suite(20, ev.aTable - 0.05, 0.062), points: null, sy: 0.17, large: 0.84, source: "moi" },
-    { cle: "courage", lignes: ["COURAGE"], t0: ev.leMot - 0.2, tDis: [ev.sais + 0.05, ev.par + 0.24, ev.par + 0.12, ev.par, ev.il + 0.3, ev.il + 0.15, ev.il], points: [ev.il + 0.3, ev.sais + 0.25], sy: 0.17, large: 0.8, source: "moi" },
+    { cle: "loup", lignes: ["P'TIT LOUP"], t0: ev.et4 - 0.2, tDis: suite(9, ev.disparait + 0.45, 0.11), dDis: 0.65, points: null, sy: 0.17, large: 0.82, source: "moi" },
+    { cle: "soupe", lignes: ["À LA SOUPE,", "LES PIRATES !"], t0: ev.joublie - 0.25, tDis: suite(20, ev.aTable - 0.1, 0.045), dDis: 0.6, points: null, sy: 0.17, large: 0.84, source: "moi" },
+    { cle: "courage", lignes: ["COURAGE"], t0: ev.leMot - 0.2, tDis: [ev.sais + 0.25, ev.par + 0.75, ev.par + 0.6, ev.par + 0.45, ev.il + 0.3, ev.il + 0.15, ev.il], dDis: 0.55, points: [ev.il + 0.35, ev.sais + 0.3], sy: 0.17, large: 0.8, source: "moi" },
   ];
 }
 
@@ -335,11 +335,13 @@ export function habitants(mot: Mot): Habitant[] {
 
   // ---- la bibliothécaire : elle veille à l'entrée, puis s'approche du lutrin
   {
-    const e: Etape[] = [W(0, pos(7.4, 16.6), "lanterne", { ry: -0.7, objet: "lanterne" })];
+    const e: Etape[] = [W(0, pos(3.5, 17.6), "lanterne", { ry: -0.35, objet: "lanterne" })];
     jump(e, coupe(ev.s4), pos(9.2, -56.4), "lanterne", { ry: -1.2, objet: "lanterne" });
     stay(e, ev.biblio - 0.25);
     const de = pos(7.6, -58.2);
     e.push(W(ev.biblio - 0.2, de, "lanterne"), W(ev.biblio - 0.2 + duree(de, BIBLIO_LUTRIN, 3.0), BIBLIO_LUTRIN, "lanterne", { ry: -0.95 }));
+    // le final : en retrait, près du lutrin
+    jump(e, coupe(ev.s9), [2.5, 0.6, LUTRIN[2] + 0.7], "lanterne", { ry: -0.45, objet: "lanterne" });
     stay(e, FIN);
     ajoute({ id: "biblio", tenue: T_BIBLIO, etapes: e, graine: 2, echelle: 0.98 });
   }
@@ -347,17 +349,17 @@ export function habitants(mot: Mot): Habitant[] {
   // ---- cinq lecteurs silencieux
   {
     const L = (i: number, e: Etape[]) => ajoute({ id: `l${i + 1}`, tenue: T_LECTEURS[i], etapes: e, graine: 10 + i, echelle: [1.0, 1.04, 0.94, 1.02, 0.9][i] });
-    const e1: Etape[] = [W(0, pos(-1.9, 13.0), "debout", { ry: PI })];
-    e1.push(W(ev.lecteurs - 0.3, pos(-1.9, 13.0), "marche"), W(ev.etageres + 0.2, pos(-1.9, 13.0 - 2.4 * (ev.etageres + 0.5 - ev.lecteurs)), "debout", { ry: PI - 0.5 }));
+    const e1: Etape[] = [W(0, pos(-0.8, 12.2), "debout", { ry: PI })];
+    e1.push(W(ev.lecteurs - 0.3, pos(-0.8, 12.2), "marche"), W(ev.etageres + 0.2, pos(-0.8, 12.2 - 2.4 * (ev.etageres + 0.5 - ev.lecteurs)), "debout", { ry: PI - 0.5 }));
     stay(e1, FIN);
     L(0, e1);
-    const e2: Etape[] = [W(0, pos(1.7, 10.4), "debout", { ry: PI })];
-    e2.push(W(ev.lecteurs - 0.4, pos(1.7, 10.4), "marche"), W(ev.poches - 0.15, pos(1.7, 10.4 - 2.4 * (ev.poches + 0.25 - ev.lecteurs)), "debout", { ry: PI + 0.35 }));
+    const e2: Etape[] = [W(0, pos(0.85, 10.4), "debout", { ry: PI })];
+    e2.push(W(ev.lecteurs - 0.4, pos(0.85, 10.4), "marche"), W(ev.poches - 0.15, pos(0.85, 10.4 - 2.4 * (ev.poches + 0.25 - ev.lecteurs)), "debout", { ry: PI + 0.35 }));
     stay(e2, FIN);
     L(1, e2);
     L(2, [W(0, pos(-3.3, 2.4), "debout", { ry: -1.9 }), W(FIN, pos(-3.3, 2.4), "debout", { ry: -1.9 })]);
-    L(3, [W(0, pos(-7.7, 28.3), "debout", { ry: 0.5 }), W(FIN, pos(-7.7, 28.3), "debout", { ry: 0.5 })]);
-    L(4, [W(0, pos(7.3, 26.2), "debout", { ry: -0.35 }), W(FIN, pos(7.3, 26.2), "debout", { ry: -0.35 })]);
+    L(3, [W(0, pos(-6.7, 29.0), "debout", { ry: 0.3 }), W(FIN, pos(-6.7, 29.0), "debout", { ry: 0.3 })]);
+    L(4, [W(0, pos(6.75, 23.4), "debout", { ry: -0.25 }), W(FIN, pos(6.75, 23.4), "debout", { ry: -0.25 })]);
   }
 
   // ---- le souvenir : maman (au chevet, puis à son bureau la nuit) et l'enfant dans son petit lit

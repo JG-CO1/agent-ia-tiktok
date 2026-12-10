@@ -248,8 +248,8 @@ export const POTEAUX: Poteau[] = (() => {
       if (Math.abs(x) < 2.9 || Math.abs(z) < 2.5) continue;
       if (Math.abs(x - MAT.x) < 2.7 && z > MAT.z) continue; // le panneau de la règle reste visible depuis le sud
       if (Math.hypot(x - MAT.x, z - MAT.z) < 3.0) continue;
-      if (alea(gx * 31 + gz * 3) < 0.34) continue;
-      if (z > 9.2) continue;
+      if (alea(gx * 31 + gz * 3) < 0.16) continue;
+      if (z > 9.2 || (z > 6.4 && Math.abs(x) < 6.5)) continue; // rien devant la caméra de l'accroche
       P.push(poteau(id++, x, z, "place", 3.9 + alea(id * 3) * 2.2, 2 + Math.floor(alea(id * 7) * 3)));
     }
   // carrefours 1 et 2 : un poteau à chaque coin

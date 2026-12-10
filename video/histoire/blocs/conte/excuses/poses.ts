@@ -109,7 +109,7 @@ export const G = {
   pointeCote: (r = 0) => mb(-1.3 + r, 1.0, -0.12),
   furie: (r = 0) => mb(-2.25 + r, 0.62, -0.55),
   victoire: (r = 0) => mb(-2.7 + r, 0.4, -0.2),
-  telephone: (r = 0) => mb(-1.55 + r, 0.3, -1.25),
+  telephone: (r = 0) => mb(-1.5 + r, -0.2, -1.25),
   halte: (r = 0) => mb(-1.55 + r, 0.08, -0.05),
   demande: (r = 0) => mb(-0.95 + r, 0.55, -0.85),
   montreHaut: (r = 0) => mb(-0.25, 2.2 + r, -0.1),
