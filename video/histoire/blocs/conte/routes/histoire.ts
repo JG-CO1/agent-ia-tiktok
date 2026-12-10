@@ -312,8 +312,8 @@ export function habitants(mot: Mot): Habitant[] {
   m.en(c("mais"), [-0.6, 0, -134.2]);
   m.va(c("mais"), ev.des6 - 0.12, [-3.15, 0, -136], { ry: PI + 0.5 }); // vers le mur
   m.va(ev.besoin + 0.2, c("rue8") - 0.01, [-1.3, 0, -138.5]); // il lâche le mur et s'éloigne
-  m.en(c("rue8"), [1.4, 0, -152.4]);
-  m.va(c("rue8"), c("marche") - 0.01, [2.8, 0, -155.7]); // vers la ruelle
+  m.en(c("rue8"), [3.0, 0, -157.0]);
+  m.va(c("rue8"), c("marche") - 0.01, [6.0, 0, -158.2]); // il entre dans la ruelle
   m.en(c("marche"), [8.0, 0, -158.4]);
   m.va(c("marche"), c("s8") - 0.01, [14.0, 0, -158.4]); // le chemin neuf
   m.en(c("s8"), [20.5, 0, -158.2]);

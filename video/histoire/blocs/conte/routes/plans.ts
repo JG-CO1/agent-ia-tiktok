@@ -300,7 +300,7 @@ export const PLANS: PlanGen[] = [
   }),
   P("s08p5", t("l'entrée d'une ruelle neuve vers l'est, poteaux dont les flèches se redressent", MOI, "« rue pour la retrouver. » : il prend un chemin qu'il n'a jamais pris ; les flèches de travers se redressent", "plan large dans son dos, vers la ruelle et le couchant"), 7, 25, (c) => {
     const k = lisse(c.p);
-    return etat(c, viser(m3(pt(-1.0, 3.4, -145.0), pt(-0.6, 3.3, -146.2), k), pt(6.5, 4.3, -158.8), 50, 0.5, 0.42), { vig: 0.36 });
+    return etat(c, viser(m3(pt(-3.4, 2.3, -156.9), pt(-2.6, 2.3, -157.1), k), pt(14, 3.3, -158.2), 48, 0.5, 0.42), { vig: 0.36 });
   }),
   P("s08p6", t("la ruelle neuve, lanternes, soleil couchant derrière la caméra", MOI + " ; à côté de lui, la silhouette lumineuse de maman", "« Elle marche dans chacun de mes » : la silhouette dorée marche à sa hauteur, il sourit", "travelling arrière devant eux, plan à deux"), 7, 29, (c) => {
     const m = pos(c, "moi");
