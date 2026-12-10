@@ -5,11 +5,9 @@
  */
 import * as THREE from "three";
 import { POLICE, texture } from "../jereviens/toile";
-import { texTexteEcran, type LigneTexte } from "../rococo/toile";
 import type { Face } from "./histoire";
 
-export { texture, texTexteEcran };
-export type { LigneTexte };
+export { texture };
 type Ctx = CanvasRenderingContext2D;
 export const NOM = "BAKOUTOUBO";
 
@@ -508,39 +506,45 @@ export function texTicket(): THREE.CanvasTexture {
     for (let i = 0; i < 34; i++) c.fillRect(60 + i * 11.6, 578, i % 3 ? 4 : 8, 40);
   });
 }
-/** Plaque en laiton : trois lignes gravées ; `n` lignes déjà lues brillent. 1024 × 448. */
+/** Plaque en laiton (portrait) : trois générations gravées ; les `n` premières, déjà lues, sont plus sombres (encre fraîche). 768 × 1024. */
 export function texPlaque(n: number): THREE.CanvasTexture {
-  return texture(`bk-plaque|${n}`, 1024, 448, (c) => {
-    const g = c.createLinearGradient(0, 0, 0, 448);
-    g.addColorStop(0, "#E3C36A");
-    g.addColorStop(0.5, "#C9A345");
-    g.addColorStop(1, "#A98632");
+  return texture(`bk-plaque|${n}`, 768, 1024, (c) => {
+    const g = c.createLinearGradient(0, 0, 768, 1024);
+    g.addColorStop(0, "#E9CB74");
+    g.addColorStop(0.5, "#CDA748");
+    g.addColorStop(1, "#B08C36");
     c.fillStyle = g;
-    c.fillRect(0, 0, 1024, 448);
-    // brossage horizontal
-    for (let y = 0; y < 448; y += 3) {
-      c.fillStyle = `rgba(255,255,255,${0.03 + 0.05 * Math.abs(Math.sin(y * 12.9898) * 43758.5453 % 1)})`;
-      c.fillRect(0, y, 1024, 1);
+    c.fillRect(0, 0, 768, 1024);
+    for (let y = 0; y < 1024; y += 3) {
+      c.fillStyle = `rgba(255,255,255,${0.03 + 0.05 * Math.abs((Math.sin(y * 12.9898) * 43758.5453) % 1)})`;
+      c.fillRect(0, y, 768, 1);
     }
     c.strokeStyle = "#7A5E1E";
-    c.lineWidth = 8;
-    trait(c, 18, 18, 988, 412, 14);
-    for (const [x, y] of [[48, 48], [976, 48], [48, 400], [976, 400]]) {
+    c.lineWidth = 10;
+    trait(c, 22, 22, 724, 980, 18);
+    for (const [x, y] of [[58, 58], [710, 58], [58, 966], [710, 966]]) {
       c.fillStyle = "#7A5E1E";
       c.beginPath();
-      c.arc(x, y, 12, 0, Math.PI * 2);
+      c.arc(x, y, 14, 0, Math.PI * 2);
       c.fill();
     }
-    const L = [`MAIRE ${NOM}`, `FILS DE ${NOM}`, `PETIT-FILS DE ${NOM}`];
+    const L = ["MAIRE", "FILS DE", "PETIT-FILS DE"];
     L.forEach((l, i) => {
-      const y = 112 + i * 112;
-      ajuste(c, l, 860, 82);
+      const y = 150 + i * 310;
+      const lu = i < n;
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillStyle = "rgba(255,244,200,0.55)";
-      c.fillText(l, 512, y + 3);
-      c.fillStyle = i < n ? "#2A1C06" : "#5E4716";
-      c.fillText(l, 512, y);
+      for (const [t, yy, max] of [[l, y, 76], [NOM, y + 112, 118]] as Array<[string, number, number]>) {
+        ajuste(c, t, 620, max);
+        c.fillStyle = "rgba(255,244,200,0.6)";
+        c.fillText(t, 384, yy + 4);
+        c.fillStyle = lu ? "#1F1404" : "#6E5520";
+        c.fillText(t, 384, yy);
+      }
+      if (i < 2) {
+        c.fillStyle = "#7A5E1E";
+        c.fillRect(234, y + 212, 300, 6);
+      }
     });
   });
 }
@@ -803,5 +807,84 @@ export function texRond(): THREE.CanvasTexture {
     g.addColorStop(1, "rgba(255,255,255,0)");
     c.fillStyle = g;
     c.fillRect(0, 0, 64, 64);
+  });
+}
+
+/** Rangée de produits d'un rayon : huit paquets identiques « BAKOUTOUBO » (répétée sur la longueur du rayon). 1024 × 160. */
+export function texRayon(fond: string, n = 1): THREE.CanvasTexture {
+  const t = texture(`bk-rayon|${fond}|${n}`, 1024, 160, (c) => {
+    c.fillStyle = "#3B3F47";
+    c.fillRect(0, 0, 1024, 160);
+    for (let i = 0; i < 8; i++) {
+      const x = i * 128 + 5;
+      const g = c.createLinearGradient(x, 0, x + 118, 0);
+      g.addColorStop(0, meler(fond, "#000000", 0.18));
+      g.addColorStop(0.25, fond);
+      g.addColorStop(0.8, meler(fond, "#FFFFFF", 0.12));
+      g.addColorStop(1, meler(fond, "#000000", 0.12));
+      c.fillStyle = g;
+      plein(c, x, 6, 118, 154, 8);
+      c.fillStyle = "rgba(255,255,255,0.95)";
+      plein(c, x + 8, 50, 102, 58, 6);
+      ecrire(c, NOM, x + 59, 80, 92, 30, "#17171C");
+      c.fillStyle = "rgba(255,255,255,0.4)";
+      c.fillRect(x + 8, 124, 102, 8);
+    }
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.repeat.x = n;
+  return t;
+}
+/** Bande d'étiquettes répétée `n` fois sur la longueur du rayon. */
+export function texEtiquettesN(n: number): THREE.CanvasTexture {
+  const t = texture(`bk-etiquettes|${n}`, 1024, 96, (c) => {
+    c.fillStyle = "#DADFE3";
+    c.fillRect(0, 0, 1024, 96);
+    for (let i = 0; i < 4; i++) {
+      c.fillStyle = "#FFFFFF";
+      plein(c, 12 + i * 256, 10, 232, 76, 10);
+      c.fillStyle = "#E8572A";
+      plein(c, 12 + i * 256, 10, 232, 20, 10);
+      ecrire(c, NOM, 128 + i * 256, 58, 208, 40, "#17171C");
+    }
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.repeat.x = n;
+  return t;
+}
+/** Tableau d'acuité visuelle du cabinet : les lettres rapetissent… et épellent toujours le même prénom. 384 × 576. */
+export function texOptotype(): THREE.CanvasTexture {
+  return texture("bk-optotype", 384, 576, (c) => {
+    c.fillStyle = "#FDFCF7";
+    c.fillRect(0, 0, 384, 576);
+    c.strokeStyle = "#30323A";
+    c.lineWidth = 8;
+    c.strokeRect(6, 6, 372, 564);
+    const L: Array<[string, number, number]> = [["B", 150, 96], ["A K", 104, 224], ["O U T", 74, 320], ["O U B O", 52, 396], ["B A K O U", 36, 452], ["T O U B O", 26, 496], ["B A K O U T O U B O", 17, 532]];
+    c.fillStyle = "#17171C";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    for (const [t, taille, y] of L) {
+      c.font = `900 ${taille}px ${POLICE}`;
+      c.fillText(t, 192, y);
+    }
+  });
+}
+/** Texte d'accroche du premier plan (collé à la caméra) : blanc cerné de noir, la chute en jaune. Fond transparent. 1024 × 400. */
+export function texAccroche(): THREE.CanvasTexture {
+  return texture("bk-accroche", 1024, 400, (c) => {
+    c.clearRect(0, 0, 1024, 400);
+    c.lineJoin = "round";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    const L: Array<[string, string, number]> = [["TOUT LE MONDE", "#FFFFFF", 70], ["S'APPELLE PAREIL…", "#FFFFFF", 185], ["SAUF MOI", "#FFD400", 316]];
+    for (const [t, col, y] of L) {
+      ajuste(c, t, 930, col === "#FFD400" ? 132 : 104);
+      c.strokeStyle = "#101014";
+      c.lineWidth = 22;
+      c.strokeText(t, 512, y);
+      c.fillStyle = col;
+      c.fillText(t, 512, y);
+    }
   });
 }

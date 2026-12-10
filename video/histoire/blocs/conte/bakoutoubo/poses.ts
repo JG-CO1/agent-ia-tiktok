@@ -99,10 +99,12 @@ export function marche(phase: number, amp = 1): Pose {
     bd: [-s * a * 0.9, 0.05, -0.25 * amp],
   };
 }
+/** Hauteur d'assise des sièges du monde (pieds presque au sol). */
+export const SIEGE = 0.3;
 /** Hauteur du bassin d'un personnage assis sur une assise à `h`. */
 export const assisY = (h: number) => h + 0.23 - HANCHE;
 /** Assis (assise à `h` au-dessus du sol), mains sur les cuisses. */
-export function assis(T: number, h = 0.62, g = 0): Pose {
+export function assis(T: number, h = SIEGE, g = 0): Pose {
   const r = Math.sin(T * 1.3 + g) * 0.015;
   return { y: assisY(h), torse: 0.03, tete: [0, 0, 0], jg: [-1.5, 0.02, 1.45], jd: [-1.5, 0.02, 1.45], bg: [-0.55 + r, 0.06, -0.85], bd: [-0.55 - r, 0.06, -0.85] };
 }

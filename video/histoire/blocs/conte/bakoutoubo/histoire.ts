@@ -7,7 +7,7 @@
  */
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import type { DonneesConte } from "../lib";
-import { G, PI, alea, assis, assisY, borne, debout, fen, k01, marche, mel, mixM, mixP, pompe, sursaut, type Mb, type Pose, type V3 } from "./poses";
+import { G, PI, SIEGE, alea, assis, assisY, borne, debout, fen, k01, marche, mel, mixM, mixP, pompe, sursaut, type Mb, type Pose, type V3 } from "./poses";
 
 export type Rep = { qui: string; scene: number; debut: number; fin: number; mot0: number; mot1: number };
 export type DonneesB = DonneesConte & {
@@ -87,6 +87,8 @@ export type Act = {
   echarpe?: number;
   chapeau?: number | null;
   tient?: "pates" | "valise" | "registre" | "bloc" | "micro" | "billet" | "sac";
+  /** bras droit étiré (dessin animé) : allongement de l'avant-bras, en unités — la main levée dépasse nettement la tête */
+  long?: number;
 };
 const SEREIN: Face = F("normal", "doux", "grand_sourire");
 /** Lacet de la tête pour regarder `cible` depuis `p` (personnage tourné de `ry`), borné. */
@@ -107,7 +109,7 @@ function reagir(d: DonneesB, T: number, a: Act): Act {
 }
 
 // ================================================================== 1 — L'ÉCOLE
-export const ECOLE = { cols: [-4.2, -1.4, 1.4, 4.2], z0: -2.5, dz: 2.5, n: 28, heros: 6, prof: [-3.0, 0, -7.4] as V3, cage: [5.6, 2.0, -8.7] as V3, entree: [3.0, 0, -6.4] as V3 };
+export const ECOLE = { cols: [-4.2, -1.4, 1.4, 4.2], z0: -2.5, dz: 2.5, n: 28, heros: 6, prof: [-3.0, 0, -7.4] as V3, cage: [5.6, 2.0, -8.7] as V3, entree: [2.3, 0, -4.9] as V3 };
 export const siege = (i: number): V3 => [ECOLE.cols[i % 4], 0, ECOLE.z0 + ECOLE.dz * Math.floor(i / 4)];
 export function evEcole(d: DonneesB) {
   return { tourne: t(d, 0, 2), assis: t(d, 0, 7) - 0.2, prof: t(d, 0, 10), appel: t(d, 0, 14), finAppel: f(d, 0, 14), present: t(d, 0, 16), finPresent: f(d, 0, 16) + 0.45, vingt: t(d, 0, 18), hamster: t(d, 0, 24), patte: t(d, 0, 27), dis: t(d, 0, 30), coinc: t(d, 0, 34) };
@@ -115,7 +117,8 @@ export function evEcole(d: DonneesB) {
 function ecole(d: DonneesB, T: number): Act[] {
   const e = evEcole(d);
   const out: Act[] = [];
-  const pH: V3 = T < e.assis ? [mel(7.6, ECOLE.entree[0], k01(T, -0.4, e.tourne + 0.25)), 0, ECOLE.entree[2]] : siege(ECOLE.heros);
+  const kEntre = k01(T, -0.4, e.tourne + 0.25);
+  const pH: V3 = T < e.assis ? [mel(7.6, ECOLE.entree[0], kEntre), 0, mel(-6.3, ECOLE.entree[2], kEntre)] : siege(ECOLE.heros);
   // ---- les 27 élèves : mêmes gestes, au même instant
   const kTourne = fen(T, e.tourne, e.tourne + 0.14, e.prof - 0.25, e.prof - 0.05) + k01(T, e.coinc - 0.1, e.coinc + 0.1);
   const kLeve = fen(T, e.present - 0.06, e.present + 0.1, e.finPresent, e.finPresent + 0.3);
@@ -123,12 +126,12 @@ function ecole(d: DonneesB, T: number): Act[] {
   for (let i = 0; i < ECOLE.n; i++) {
     if (i === ECOLE.heros) continue;
     const p = siege(i);
-    const pose = assis(T, 0.62, 0);
+    const pose = assis(T, SIEGE, 0);
     pose.bg = [-1.05, 0.25, -0.75];
     pose.bd = mixM([-1.05, 0.25, -0.75], G.leve(), kLeve);
-    pose.y = (pose.y ?? 0) + 0.1 * kLeve + 0.05 * sursaut(T, e.present, 16);
+    pose.y = (pose.y ?? 0) + 0.22 * kLeve + 0.05 * sursaut(T, e.present, 16);
     pose.tete = [vers(p, PI, pH) * kTourne, -0.12 * kLeve - 0.08 * k01(T, e.appel, e.appel + 0.1) * (1 - k01(T, e.vingt, e.vingt + 0.3)), 0];
-    out.push(bak(`e${i}`, p, PI, pose, ouv));
+    out.push({ ...bak(`e${i}`, p, PI, pose, ouv), long: 0.55 * kLeve });
   }
   // ---- le prof : lunettes rondes, cravate, registre
   {
@@ -148,7 +151,7 @@ function ecole(d: DonneesB, T: number): Act[] {
     pose.tete = [0.5 * (1 - fige), 0, 0];
     out.push({ id: "heros", role: "heros", p: pH, ry: mel(-PI / 2, 0, k01(T, e.tourne - 0.1, e.tourne + 0.25)), pose, face: fige > 0.5 ? F("rond", "haut", "pince") : F("grand", "haut", "sourire"), ouv: 0, tient: "sac" });
   } else {
-    const pose = assis(T, 0.62, 1);
+    const pose = assis(T, SIEGE, 1);
     pose.bg = [-1.05, 0.25, -0.75];
     pose.bd = [-1.05, 0.25, -0.75];
     let face = F("normal", "doux", "sourire");
@@ -188,7 +191,7 @@ function ecole(d: DonneesB, T: number): Act[] {
 export const patteHamster = (d: DonneesB, T: number) => k01(T, evEcole(d).patte, evEcole(d).patte + 0.14);
 
 // ================================================================== 2 — LE CLUB DE SPORT
-export const CLUB = { xs: [-3.4, 0, 3.4], zs: [-1.6, 1.8, 5.2], coach: [0, 0.5, -5.6] as V3, heros: [0, 0, 1.8] as V3, haltere: [0.15, 0.3, -1.75] as V3 };
+export const CLUB = { xs: [-3.4, 0, 3.4], zs: [-1.6, 1.8, 5.2], coach: [0, 0.5, -5.6] as V3, heros: [0, 0, 1.8] as V3, haltere: [0.15, 0.36, -1.3] as V3 };
 export function evClub(d: DonneesB) {
   return { coach: t(d, 1, 8), finCoach: f(d, 1, 8), oui: t(d, 1, 12), halt: t(d, 1, 15), nom: t(d, 1, 18), grave: t(d, 1, 19) };
 }
@@ -203,7 +206,8 @@ function club(d: DonneesB, T: number): Act[] {
   let n = 0;
   for (const z of CLUB.zs)
     for (const x of CLUB.xs) {
-      if (x === 0 && z === CLUB.zs[1]) continue;
+      // la place du héros, et celle devant lui : l'haltère gravé y attend, bien en vue
+      if (x === 0 && z <= CLUB.zs[1]) continue;
       const g = debout(T, 0);
       g.bg = [0, 0.03, 0];
       g.bd = [0, 0.03, 0];
@@ -243,14 +247,14 @@ function club(d: DonneesB, T: number): Act[] {
     if (T >= e.halt + 0.2) face = T >= e.nom ? F("points", "haut", "pince", [0, 0.5], { sueur: true }) : F("plisse", "un_haut", "pince", [0, 0.5], { sueur: true });
     g.tete = [lacet, 0, 0];
     const pose = mixP(g, ph.pose, kH);
-    if (kH > 0.5) pose.tete = [0, mel(-0.75, -0.5, fige), 0];
+    if (kH > 0.5) pose.tete = [0, mel(-0.75, -1.05, fige), 0];
     out.push({ id: "heros", role: "heros", p: CLUB.heros, ry: PI, rx: ph.rx * kH, pose, face, ouv: 0, rouge: T >= tH + 0.5 ? 1 : 0 });
   }
   return out;
 }
 
 // ================================================================== 3 — LE SUPERMARCHÉ
-export const MARCHE = { heros: [-1.2, 0, 1.0] as V3, caissiere: [1.25, 0, 1.0] as V3, ticket: [0.72, 1.62, 2.35] as V3 };
+export const MARCHE = { heros: [-1.2, 0, 1.0] as V3, caissiere: [1.25, 0, 1.0] as V3, ticket: [0.3, 1.55, 2.5] as V3 };
 export function evMarche(d: DonneesB) {
   return { caisse: t(d, 2, 8) - 0.22, carte: t(d, 2, 8), nom1: t(d, 2, 11), non: t(d, 2, 13), accord: t(d, 2, 19), badge: f(d, 2, 20) + 0.04, douze: t(d, 2, 23), ticket: t(d, 2, 25), merci: t(d, 2, 29) };
 }
@@ -260,8 +264,8 @@ function marcheS(d: DonneesB, T: number): Act[] {
   const e = evMarche(d);
   const out: Act[] = [];
   // deux clients au fond du rayon : identiques, évidemment
-  out.push(bak("c0", [-1.9, 0, -9.5], PI / 2, { ...debout(T, 4), bd: G.tend(), tete: [0, 0.1, 0] }));
-  out.push(bak("c1", [1.9, 0, -6.2], -PI / 2, { ...debout(T, 5), bg: G.tend(), tete: [0, 0.1, 0] }));
+  out.push(bak("c0", [-1.9, 0, -9.5], -PI / 2, { ...debout(T, 4), bd: G.tend(), tete: [0, 0.1, 0] }));
+  out.push(bak("c1", [1.9, 0, -6.2], PI / 2, { ...debout(T, 5), bg: G.tend(), tete: [0, 0.1, 0] }));
   if (T < e.caisse) {
     const k = k01(T, e.caisse - 2.9, e.caisse - 0.1);
     const pose = marche(T * 8.2, 0.9);
@@ -277,7 +281,7 @@ function marcheS(d: DonneesB, T: number): Act[] {
     const pose = debout(T, 6);
     pose.bg = [-0.8, 0.1, -1.1];
     pose.bd = mixM([-0.9 + 0.2 * Math.sin(T * 6), 0.15, -1.0], G.tend(), k01(T, e.douze - 0.1, e.douze + 0.15) * (1 - k01(T, e.ticket - 0.2, e.ticket)));
-    pose.bd = mixM(pose.bd, [-1.5, 0.05, -0.05], kBadge);
+    pose.bg = mixM(pose.bg, [-1.5, 0.05, -0.05], kBadge);
     pose.torse = 0.5 * kBadge;
     pose.tete = [0, -0.3 * kBadge, 0.12 * fen(T, e.nom1 - 0.05, e.nom1 + 0.1, e.non - 0.2, e.non)];
     out.push(bak("caissiere", [MARCHE.caissiere[0] - 0.35 * kBadge, 0, MARCHE.caissiere[2]], -PI / 2, pose, parle(d, "caissiere", T), "caissiere"));
@@ -315,7 +319,7 @@ function marcheS(d: DonneesB, T: number): Act[] {
 }
 
 // ================================================================== 4 — LA MAIRIE
-export const MAIRIE = { heros: [0, 0, -0.5] as V3, maire: [0, 0, -5.7] as V3, plaque: [0, 2.05, -2.62] as V3 };
+export const MAIRIE = { heros: [0, 0, -0.5] as V3, maire: [0, 0, -5.7] as V3, plaque: [2.9, 2.2, -1.5] as V3, ryPlaque: -0.62 };
 export function evMairie(d: DonneesB) {
   return { arrive: t(d, 3, 10) - 0.22, monsieur: t(d, 3, 10), pourquoi: t(d, 3, 13), excellente: t(d, 3, 22), nom: t(d, 3, 24), finNom: f(d, 3, 24), plaque: t(d, 3, 25), l1: t(d, 3, 29), l2: t(d, 3, 31), l3: t(d, 3, 34), portraits: t(d, 3, 34) + 0.45 };
 }
@@ -347,6 +351,7 @@ function mairie(d: DonneesB, T: number): Act[] {
     pose.bd = mixM([-1.0, 0.25, -0.5], G.quoi(-r), kQ);
     pose.torse = 0.16 * (1 - kQ);
     let tang = 0;
+    let lacet = 0;
     if (T >= e.excellente - 0.05) {
       face = F("grand", "haut", "sourire");
       pose.torse = 0.05;
@@ -359,21 +364,22 @@ function mairie(d: DonneesB, T: number): Act[] {
       pose.torse = 0;
     }
     if (T >= e.plaque - 0.1) {
-      face = F("plisse", "un_haut", "pince", [0, 0.5]);
-      tang = 0.4;
+      face = F("plisse", "un_haut", "pince", [-0.75, 0]);
+      lacet = vers(MAIRIE.heros, PI, MAIRIE.plaque);
     }
     if (T >= e.portraits - 0.1) {
       face = F("rond", "haut", "o", [0, -0.75]);
       tang = -0.5;
+      lacet = 0;
     }
-    pose.tete = [0, tang, 0];
+    pose.tete = [lacet, tang, 0];
     out.push({ id: "heros", role: "heros", p: MAIRIE.heros, ry: PI, pose, face, ouv: parle(d, "heros", T, 3), rouge: T >= e.plaque ? 1 : 0 });
   }
   return out;
 }
 
 // ================================================================== 5 — L'HÔPITAL
-export const HOPITAL = { xs: [-5, -3, -1, 1, 3, 5], zs: [-3.2, 0.4], heros: [-1, 0, 0.4] as V3, medecin: [-5.0, 0, 3.6] as V3, squelette: [6.3, 0, -3.2] as V3 };
+export const HOPITAL = { xs: [-5, -3, -1, 1, 3, 5], zs: [-3.2, 0.4], heros: [-1, 0, 0.4] as V3, medecin: [-5.0, 0, 3.6] as V3, squelette: [3, 0, -3.2] as V3 };
 export function evHopital(d: DonneesB) {
   return { direction: t(d, 4, 5), alors: t(d, 4, 7), je: t(d, 4, 15), pardon: t(d, 4, 21), suivant: t(d, 4, 22), finSuivant: f(d, 4, 23), leve: t(d, 4, 25) + 0.12, meme: t(d, 4, 31), sq: t(d, 4, 31) + 0.1, tic: t(d, 4, 33) };
 }
@@ -387,11 +393,12 @@ function hopital(d: DonneesB, T: number): Act[] {
   for (const z of HOPITAL.zs)
     for (const x of HOPITAL.xs) {
       const p: V3 = [x, 0, z];
-      if (x === HOPITAL.heros[0] && z === HOPITAL.heros[2]) continue;
+      // la place à côté du nouveau reste vide (et le squelette attend son tour au deuxième rang)
+      if ((x === HOPITAL.heros[0] && z === HOPITAL.heros[2]) || (x === HOPITAL.squelette[0] && z === HOPITAL.squelette[2]) || (x === 1 && z === HOPITAL.heros[2])) continue;
       const d0 = debout(T, 0);
       d0.bg = [0, 0.03, 0];
       d0.bd = [0, 0.03, 0];
-      const pose = mixP(assis(T, 0.62, 0), d0, kLeve);
+      const pose = mixP(assis(T, SIEGE, 0), d0, kLeve);
       pose.tete = [vers(p, 0, HOPITAL.medecin) * k01(T, e.suivant - 0.1, e.suivant + 0.1), 0, 0];
       out.push(bak(`p${n++}`, p, 0, pose));
     }
@@ -400,8 +407,8 @@ function hopital(d: DonneesB, T: number): Act[] {
     const k = leveSquelette(d, T);
     const d0 = debout(T, 0);
     d0.bd = mixM([0, 0.03, 0], G.leve(Math.sin(T * 30) * 0.06), k01(T, e.sq + 0.3, e.sq + 0.5));
-    const pose = mixP(assis(T, 0.62, 0), d0, k);
-    pose.tete = [-0.25, 0, 0.1 * Math.sin(T * 34) * fen(T, e.sq, e.sq + 0.05, e.sq + 0.5, e.sq + 0.8)];
+    const pose = mixP(assis(T, SIEGE, 0), d0, k);
+    pose.tete = [-0.45 * k, 0, 0.1 * Math.sin(T * 34) * fen(T, e.sq, e.sq + 0.05, e.sq + 0.5, e.sq + 0.8)];
     out.push(bak("squelette", HOPITAL.squelette, 0, pose, 0, "squelette"));
   }
   // ---- le médecin : blouse blanche, stéthoscope, bloc-notes
@@ -412,7 +419,7 @@ function hopital(d: DonneesB, T: number): Act[] {
     const lit = fen(T, e.pardon - 0.1, e.pardon + 0.1, e.suivant - 0.18, e.suivant - 0.02) + (1 - k01(T, e.alors - 0.1, e.alors + 0.1));
     pose.tete = [mel(-0.35, 0.45, k01(T, e.suivant - 0.15, e.suivant + 0.05)) * (1 - lit), 0.36 * Math.min(1, lit), 0];
     pose.bd = mixM(pose.bd, G.leve(Math.sin(T * 12) * 0.12), fen(T, e.suivant - 0.05, e.suivant + 0.15, e.leve + 0.5, e.leve + 0.9));
-    out.push({ ...bak("medecin", [mel(-8.6, HOPITAL.medecin[0], k), 0, HOPITAL.medecin[2]], mel(PI / 2, 1.05, k), pose, parle(d, "medecin", T), "medecin"), tient: "bloc" });
+    out.push({ ...bak("medecin", [mel(-8.6, HOPITAL.medecin[0], k), 0, HOPITAL.medecin[2]], mel(PI / 2, 1.95, k), pose, parle(d, "medecin", T), "medecin"), tient: "bloc" });
   }
   // ---- le héros : mal à la tête, il se lève pour protester, se rassoit… et reste le seul assis
   {
@@ -421,7 +428,7 @@ function hopital(d: DonneesB, T: number): Act[] {
     const r = Math.sin(T * 13) * 0.06;
     d0.bg = G.poing(r);
     d0.bd = G.poing(-r);
-    const a0 = assis(T, 0.62, 1);
+    const a0 = assis(T, SIEGE, 1);
     let face = F("plisse", "inquiet", "grimace");
     let lacet = 0;
     let rouge = 0;
@@ -455,14 +462,15 @@ function hopital(d: DonneesB, T: number): Act[] {
       rouge = 1;
     }
     const pose = mixP(a0, d0, kDebout);
-    pose.tete = [lacet, 0, 0];
-    out.push({ id: "heros", role: "heros", p: HOPITAL.heros, ry: vM * 0.7 * kDebout, pose, face, ouv: parle(d, "heros", T, 4), rouge });
+    const ryH = vM * 0.7 * kDebout;
+    pose.tete = [T >= e.alors - 0.05 && T < e.leve ? lacet - ryH : lacet, 0, 0];
+    out.push({ id: "heros", role: "heros", p: HOPITAL.heros, ry: ryH, pose, face, ouv: parle(d, "heros", T, 4), rouge });
   }
   return out;
 }
 
 // ================================================================== 6 — LE CINÉMA
-export const CINE = { heros: [0, 0, -2.3] as V3, vendeur: [0, 0, -5.7] as V3, affiche: [4.6, 4.6, -7.68] as V3, billet: [0.5, 1.56, -4.0] as V3 };
+export const CINE = { heros: [0, 0, -2.3] as V3, vendeur: [0, 0, -5.7] as V3, affiche: [5.4, 4.6, -7.9] as V3, billet: [0.5, 1.25, -4.0] as V3 };
 export function evCine(d: DonneesB) {
   return { guichet: t(d, 5, 7) - 0.22, kevin: t(d, 5, 10), seance: t(d, 5, 11), nom: t(d, 5, 13), finNom: f(d, 5, 13), salle: t(d, 5, 14), comment: t(d, 5, 17), savez: t(d, 5, 19), film: t(d, 5, 21), retour: t(d, 5, 24) };
 }
@@ -526,8 +534,10 @@ export function evAero(d: DonneesB) {
 }
 /** Place d'un voyageur (grille 6 × 6 décalée, trou autour du héros). */
 export function placeVoyageur(i: number): V3 {
-  const x = -12.5 + 5 * (i % 6) + (alea(i * 3.1) - 0.5) * 2.2;
+  let x = -12.5 + 5 * (i % 6) + (alea(i * 3.1) - 0.5) * 2.2;
   const z = -8.5 + 3.7 * Math.floor(i / 6) + (alea(i * 7.7) - 0.5) * 1.6;
+  // couloir dégagé dans l'axe (la course du héros, puis la caméra face à lui)
+  if (Math.abs(x) < 2.1) x = x < 0 ? -2.1 : 2.1;
   const dx = x - AERO.heros[0];
   const dz = z - AERO.heros[2];
   const r = Math.hypot(dx, dz);
@@ -587,7 +597,7 @@ function aero(d: DonneesB, T: number): Act[] {
     const k = k01(T, e.hall - 1.9, e.hall);
     const pose = marche(T * 15, 1.6);
     pose.tete = [0.5 * Math.sin(T * 6), 0, 0];
-    out.push({ id: "heros", role: "heros", p: [mel(-1.5, 0, k), 0, mel(-9, -1.2, k)], ry: 0.1, pose, face: F("grand", "inquiet", "dents", [0, 0], { sueur: true }), ouv: 0, tient: "valise", rouge: 1 });
+    out.push({ id: "heros", role: "heros", p: [0, 0, mel(-9, -1.2, k)], ry: 0, pose, face: F("grand", "inquiet", "dents", [0, 0], { sueur: true }), ouv: 0, tient: "valise", rouge: 1 });
   } else {
     const pose = debout(T, 1);
     let face = F("grand", "inquiet", "pince", [0, -0.75]);
@@ -601,7 +611,7 @@ function aero(d: DonneesB, T: number): Act[] {
     if (T >= e.dernier - 0.1) {
       face = F("grand", "inquiet", "grimace", [0.75, 0], { sueur: true });
       tang = 0;
-      lacet = -vers(AERO.heros, PI, AERO.hotesse) * -1;
+      lacet = vers(AERO.heros, PI, AERO.hotesse);
     }
     if (T >= e.finAppel) {
       ry = mel(PI, 0, k01(T, e.finAppel, e.finAppel + 0.25));
@@ -647,7 +657,7 @@ function aero(d: DonneesB, T: number): Act[] {
 }
 
 // ================================================================== 8 — L'AVION
-export const AVION = { zs: [-5.4, -3.0, -0.6, 1.8, 4.2, 6.6], xs: [-2.6, -1.45, 1.45, 2.6], heros: [-1.45, 0, -0.6] as V3, pilote: [0, 0, -8.1] as V3 };
+export const AVION = { zs: [-5.4, -3.0, -0.6, 1.8, 4.2, 6.6], xs: [-2.6, -1.45, 1.45, 2.6], heros: [-1.45, 0, -5.4] as V3, pilote: [0, 0, -8.75] as V3 };
 export function evAvion(d: DonneesB) {
   return { pilote: t(d, 7, 2), retourne: t(d, 7, 5), vous: t(d, 7, 6), seul: t(d, 7, 9), nom1: t(d, 7, 15), parce: t(d, 7, 16), nouveau: t(d, 7, 21), monsieur: t(d, 7, 24), nom2: t(d, 7, 25), premier: t(d, 7, 26), badge: t(d, 7, 26) + 0.12, question: t(d, 7, 27) };
 }
@@ -667,21 +677,28 @@ function avion(d: DonneesB, T: number): Act[] {
     for (const x of AVION.xs) {
       const p: V3 = [x, 0, z];
       if (x === AVION.heros[0] && z === AVION.heros[2]) continue;
-      const a0 = assis(T, 0.62, 0);
+      const a0 = assis(T, SIEGE, 0);
       const d0 = debout(T, 0);
       d0.bg = G.clap(clap);
       d0.bd = G.clap(clap);
       // devant le héros : ils se lèvent et se retournent ; derrière : ils se penchent pour voir
       const devant = z < AVION.heros[2] - 0.5;
       const a1 = { ...a0, bg: G.clap(clap), bd: G.clap(clap), torse: 0.12 } as Pose;
-      const pose = mixP(a0, devant ? d0 : a1, kF);
+      void d0;
+      const pose = mixP(a0, a1, kF);
+      if (x === -2.6 && z === AVION.heros[2]) {
+        const kB = fen(T, e.badge - 0.3, e.badge - 0.02, e.badge + 0.15, e.badge + 0.5);
+        pose.bd = mixM(pose.bd, [-1.25, 1.15, -0.2], kB);
+        // le badge collé, il se recale contre le hublot : son épaule ne masque pas le torse du héros
+        pose.roulis = 0.3 * kB - 0.2 * k01(T, e.badge + 0.45, e.badge + 0.8);
+      }
       const ry = PI + (devant ? vers(p, PI, AVION.heros, PI) * kF : 0);
-      pose.tete = [devant ? 0 : vers(p, PI, AVION.heros) * kF, 0, 0];
+      pose.tete = [devant ? 0 : vers(p, PI, AVION.heros) * kF, devant ? -0.1 * kF : 0, 0];
       out.push(bak(`a${n++}`, p, ry, pose));
     }
   // ---- le pilote : casquette, épaulettes dorées ; il se retourne lentement
   {
-    const k = k01(T, e.pilote + 0.05, e.retourne + 0.35);
+    const k = k01(T, e.pilote - 0.05, e.retourne + 0.1);
     const pose = debout(T, 12);
     const r = Math.sin(T * 9) * 0.04;
     const ouvre = fen(T, e.parce - 0.1, e.parce + 0.15, e.nouveau - 0.15, e.nouveau);
@@ -694,7 +711,7 @@ function avion(d: DonneesB, T: number): Act[] {
   }
   // ---- le héros : affalé, soulagé… jusqu'à « nouveau maire »
   {
-    const a0 = assis(T, 0.62, 1);
+    const a0 = assis(T, SIEGE, 1);
     const sc = sacre(d, T);
     let face = F("joie", "doux", "sourire");
     let torse = -0.22;
@@ -722,6 +739,8 @@ function avion(d: DonneesB, T: number): Act[] {
       const trem = Math.sin((T - e.badge) * 31) > 0.2;
       face = T < e.badge + 0.35 ? F("points", "haut", "pince", [0, 0.75]) : F("mifermes", "plat", trem ? "coin" : "droite", [0, 0]);
       tang = T < e.badge + 0.35 ? 0.3 : 0;
+      a0.bg = [-0.3, 0.14, -0.3];
+      a0.bd = [-0.3, 0.14, -0.3];
     }
     a0.torse = torse;
     a0.tete = [0, tang, 0];

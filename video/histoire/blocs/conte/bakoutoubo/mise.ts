@@ -1,11 +1,6 @@
-/** « Bakoutoubo » (humour) — préparation : événements calés sur les mots, répliques des voix. */
+/** « Bakoutoubo » (humour) — préparation : instants RÉELS des mots (piste audio), répliques des voix, occurrences du prénom. */
 import type { Minutage, RecitBlocs } from "../../decoupage";
-import { preparerConte, type DonneesConte } from "../lib";
+import { preparerConte } from "../lib";
+import { completer, type DonneesB } from "./histoire";
 
-export type Rep = { qui: string; scene: number; debut: number; fin: number; mot0: number; mot1: number };
-export type DonneesB = DonneesConte & { rep: Rep[]; mots: Minutage["mots"] };
-export const preparer = (r: RecitBlocs, m: Minutage): DonneesB => {
-  const base = preparerConte(r, m, { habitants: () => [], evenements: () => ({}) });
-  const rep = ((m as unknown as { repliques?: Rep[] }).repliques ?? []) as Rep[];
-  return { ...base, rep, mots: m.mots } as DonneesB;
-};
+export const preparer = (r: RecitBlocs, m: Minutage): DonneesB => completer(preparerConte(r, m, { habitants: () => [], evenements: () => ({}) }), r, m);
