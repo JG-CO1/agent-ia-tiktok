@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11T13:23:32.568Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/alchaincyf/huashu-design/blob/master/README.en.md",
+      "http": 200,
+      "url_finale": "https://github.com/alchaincyf/huashu-design/blob/master/README.en.md",
+      "via": "raw:master/README.en.md",
+      "octets": 35535,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "http": 200,
+      "url_finale": "https://github.com/alchaincyf/huashu-design",
+      "via": "raw:README (master)",
+      "octets": 22430,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

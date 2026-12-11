@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-14",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "china : un film de 24 s vu près d'un million de fois, fait avec Claude Code",
+      "angle": "Un auteur a dirigé Claude Code pour fabriquer un court film (36 plans) ; code, prompts et workflow sont ouverts et reproductibles.",
+      "sources": ["https://github.com/zahT3/china"],
+      "scores": { "interet_fr": 4, "nouveaute": 4.5, "utilite": 3.5, "viralite": 5, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Résultat spectaculaire, grand public ; dépôt créé le 2026-12-04, MIT, poussé le 2026-12-05. README donne 97,7 W de vues au 2026-12-05."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "huashu-design : idée de service, animation de lancement et PPT éditable pour petites entreprises",
+      "angle": "Idée à tester : proposer à une petite entreprise une animation de lancement ou un diaporama éditable générés à partir de son logo et de ses couleurs.",
+      "sources": ["https://github.com/alchaincyf/huashu-design"],
+      "scores": { "interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "MIT (usage commercial libre selon le README), actif (poussé le 2026-12-10), 32 000+ étoiles ; jamais traité."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "icon-design : un jeu d'icônes propre dessiné par Claude Code",
+      "angle": "Un skill qui dessine 20 icônes cohérentes à partir d'un mot par icône et les vérifie sur fond clair et sombre.",
+      "sources": ["https://github.com/Jaksenc/icon-design"],
+      "scores": { "interet_fr": 4, "nouveaute": 5, "utilite": 4, "viralite": 4, "explicable_60s": 5, "fiabilite": 4 },
+      "pourquoi": "Créé le 2026-12-09, MIT, 355 étoiles ; pas d'actu grand public sourcée récente (règle 6) : 2e découverte."
+    }
+  ],
+  "reserve": [
+    { "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux", "sources": ["https://github.com/mingzi206-gh/GemBridge"] },
+    { "titre_de_travail": "nuwa-skill : distiller la façon de penser de quelqu'un", "sources": ["https://github.com/alchaincyf/nuwa-skill"] }
+  ]
+}

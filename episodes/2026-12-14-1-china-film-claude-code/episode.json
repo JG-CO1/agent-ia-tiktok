@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "id": "2026-12-14-1-china-film-claude-code",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-14T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "China : un film de 24 secondes, presque un million de vues, dirigé avec Claude Code",
+  "angle": "Un auteur a dirigé Claude Code pour faire un court film ; le dépôt ouvre le code, les prompts et le workflow pour comprendre comment.",
+  "accroche": "Ce film de 24 secondes frôle le million de vues.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/zahT3/china/blob/main/README.en.md",
+      "titre": "zahT3/china, README en anglais (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-05",
+      "consultee_le": "2026-12-11T13:30:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/zahT3/china",
+      "titre": "zahT3/china (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-05",
+      "consultee_le": "2026-12-11T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le film compte 977 000 lectures au 5 décembre",
+      "source": "s1",
+      "citation": "As of 5 December 2026 the film has 977,000 plays and the making-of video 400,000.",
+      "statut": "verifiee",
+      "note": "977 000 plays au 5 déc., frôle le million exact"
+    },
+    {
+      "id": "a2",
+      "texte": "L'auteur a dirigé Claude Code sur plusieurs versions du film, du 27 novembre au 2 décembre",
+      "source": "s1",
+      "citation": "zahT3 directed Claude Code through versions V5 to V9.15 between 27 November and 2 December 2026.",
+      "statut": "verifiee",
+      "note": "V5 à V9.15, 27 nov au 2 déc : plusieurs jours, version après version"
+    },
+    {
+      "id": "a3",
+      "texte": "Le film dure 24 secondes",
+      "source": "s1",
+      "citation": "is a 24-second film.",
+      "statut": "verifiee",
+      "note": "Film de 24 secondes"
+    },
+    {
+      "id": "a4",
+      "texte": "Le dépôt contient le code, les prompts, les notes de travail, le tutoriel et le workflow",
+      "source": "s1",
+      "citation": "This repository holds the code, prompts, working notes and tutorial, and the workflow drawn from them.",
+      "statut": "verifiee",
+      "note": "Code, prompts et workflow : sous-ensemble fidèle"
+    },
+    {
+      "id": "a5",
+      "texte": "Le code du dépôt est sous licence MIT",
+      "source": "s2",
+      "citation": "api:github:zahT3/china:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT du code (API), portée respectée : le code seulement"
+    },
+    {
+      "id": "a6",
+      "texte": "Le film lui-même se partage avec mention de l'auteur, mais pas pour un usage commercial",
+      "source": "s1",
+      "citation": "Share and adapt with credit, not for commercial use.",
+      "statut": "verifiee",
+      "note": "Film en CC BY-NC 4.0 : pas d'usage commercial"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce film de *24 secondes* frôle le million de vues. Son auteur l'a dirigé avec *Claude Code*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 977000,
+      "decimales": 0,
+      "suffixe": "",
+      "legende": "lectures du film China au 5 décembre"
+    },
+    {
+      "id": "methode",
+      "voix": "Il a dirigé Claude Code pendant plusieurs jours, version après version.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Version après version",
+      "etapes": [
+        {
+          "titre": "Il dirige",
+          "detail": "Claude Code exécute",
+          "icone": "Bot",
+          "sur_mot": "dirigé"
+        },
+        {
+          "titre": "Il retouche",
+          "detail": "De V5 à V9.15",
+          "icone": "Wrench",
+          "sur_mot": "version"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU CROIS À UN BOUTON MAGIQUE ?! IL A REFAIT LE FILM, VERSION APRÈS VERSION, DÉBILE !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Pas un bouton magique",
+      "icone": "Wrench"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Le dépôt contient le *code*, les prompts et le workflow.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Le code",
+          "sur_mot": "code"
+        },
+        {
+          "texte": "Les prompts",
+          "sur_mot": "prompts"
+        },
+        {
+          "texte": "Le workflow",
+          "sur_mot": "workflow"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Le code est en licence *MIT*. Le film, lui, reste interdit en usage commercial.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le code",
+        "points": [
+          "Licence MIT"
+        ]
+      },
+      "droite": {
+        "nom": "Le film",
+        "points": [
+          "Pas d'usage commercial"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu ferais quel film avec Claude Code ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Un film vu près d'un million de fois, dirigé avec Claude Code",
+    "description_youtube": "Le film China (24 secondes) a été dirigé avec Claude Code par son auteur, entre le 27 novembre et le 2 décembre. Le dépôt GitHub publie le code (licence MIT), les prompts et le workflow ; le film lui-même ne se réutilise pas à titre commercial. Source : le dépôt GitHub.",
+    "description_tiktok": "Un film de 24 secondes, presque un million de vues, dirigé avec Claude Code. Le dépôt montre comment. Tu ferais quel film ?",
+    "hashtags": [
+      "#claudecode",
+      "#film",
+      "#opensource"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "film",
+      "open source",
+      "vidéo",
+      "agent"
+    ],
+    "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-11T13:16:22.168Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-11T13:17:01.853Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-11T13:17:04.798Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-11T13:17:43.836Z",
+      "etape": "verificateur",
+      "message": "a1 OK : 977 000 plays au 5 déc., frôle le million exact"
+    },
+    {
+      "date": "2026-12-11T13:17:45.423Z",
+      "etape": "verificateur",
+      "message": "a2 OK : V5 à V9.15, 27 nov au 2 déc : plusieurs jours, version après version"
+    },
+    {
+      "date": "2026-12-11T13:17:46.872Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Film de 24 secondes"
+    },
+    {
+      "date": "2026-12-11T13:17:48.362Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Code, prompts et workflow : sous-ensemble fidèle"
+    },
+    {
+      "date": "2026-12-11T13:17:50.655Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Licence MIT du code (API), portée respectée : le code seulement"
+    },
+    {
+      "date": "2026-12-11T13:17:52.280Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Film en CC BY-NC 4.0 : pas d'usage commercial"
+    },
+    {
+      "date": "2026-12-11T13:18:12.298Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.8 s"
+    },
+    {
+      "date": "2026-12-11T13:23:16.425Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.7 s) en 285 s"
+    },
+    {
+      "date": "2026-12-11T13:23:40.609Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

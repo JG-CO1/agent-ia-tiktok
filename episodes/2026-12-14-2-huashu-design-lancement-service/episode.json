@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "id": "2026-12-14-2-huashu-design-lancement-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-14T13:00:00+01:00",
+  "format": "business",
+  "sujet": "huashu-design : idée de service, une animation de lancement à partir du logo d'un client",
+  "angle": "Idée à tester : proposer à une petite entreprise une animation de lancement produite avec le skill huashu-design à partir de son logo et de ses couleurs.",
+  "accroche": "Ce skill annonce une animation de lancement en 30 minutes maximum.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/alchaincyf/huashu-design/blob/master/README.en.md",
+      "titre": "alchaincyf/huashu-design, README en anglais (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-10",
+      "consultee_le": "2026-12-11T13:40:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "titre": "alchaincyf/huashu-design (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-10",
+      "consultee_le": "2026-12-11T13:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le dépôt annonce de 3 à 30 minutes pour livrer par exemple une animation de lancement produit",
+      "source": "s1",
+      "citation": "3 to 30 minutes — you ship a product launch animation, a clickable App prototype",
+      "statut": "verifiee",
+      "note": "Fourchette attribuée au dépôt, par exemple une animation de lancement"
+    },
+    {
+      "id": "a2",
+      "texte": "Avec le logo, les couleurs et des captures d'interface, le skill lit l'ambiance de la marque",
+      "source": "s1",
+      "citation": "Give the skill your brand assets (logo, colors, UI screenshots) and it reads your brand's voice",
+      "statut": "verifiee",
+      "note": "logo, couleurs, captures : lit l'ambiance de la marque"
+    },
+    {
+      "id": "a3",
+      "texte": "Sans éléments de marque, la qualité du design baisse",
+      "source": "s1",
+      "citation": "Brand-from-zero design quality drops to 60–65 points.",
+      "statut": "verifiee",
+      "note": "Sans éléments de marque, la qualité baisse"
+    },
+    {
+      "id": "a4",
+      "texte": "Le skill est gratuit en usage personnel et commercial, sans autorisation",
+      "source": "s1",
+      "citation": "free for personal and commercial use, no authorization required.",
+      "statut": "verifiee",
+      "note": "Gratuit en usage commercial, selon le dépôt"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s2",
+      "citation": "api:github:alchaincyf/huashu-design:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce skill annonce une animation de lancement en *30 minutes* maximum. Une idée de *service* à tester.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le logo d'un client",
+        "points": [
+          "Ses couleurs"
+        ]
+      },
+      "droite": {
+        "nom": "Animation de lancement",
+        "points": [
+          "Produite par le skill"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Tu donnes au skill le *logo*, les couleurs et des captures du client. Il lit l'ambiance de sa marque.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "titre": "Ce que tu donnes",
+      "etapes": [
+        {
+          "titre": "Logo",
+          "detail": "L'identité du client",
+          "icone": "Sparkles",
+          "sur_mot": "logo"
+        },
+        {
+          "titre": "Couleurs",
+          "detail": "Sa palette",
+          "icone": "Puzzle",
+          "sur_mot": "couleurs"
+        },
+        {
+          "titre": "Captures",
+          "detail": "Son interface",
+          "icone": "FileText",
+          "sur_mot": "captures"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU PARS SANS LE LOGO ?! SANS MARQUE, LA QUALITÉ CHUTE, IMBÉCILE !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Sans marque, la qualité chute",
+      "icone": "Palette"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Demande d'abord le *logo* et les couleurs au client.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Le logo du client",
+          "sur_mot": "logo"
+        },
+        {
+          "texte": "Ses couleurs",
+          "sur_mot": "couleurs"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Licence *MIT*, usage commercial gratuit selon le dépôt. Aucun revenu garanti : à toi de tester.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le skill",
+        "points": [
+          "Licence MIT",
+          "Usage commercial gratuit"
+        ]
+      },
+      "droite": {
+        "nom": "Ton service",
+        "points": [
+          "Idée à tester",
+          "Aucun revenu garanti"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu proposerais ça à quel commerce ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée de service : une animation de lancement à partir d'un logo",
+    "description_youtube": "Idée à tester : avec le skill open source huashu-design (licence MIT), produire une animation de lancement à partir du logo, des couleurs et des captures d'un client. Le dépôt indique 3 à 30 minutes pour livrer ce type de résultat, et une qualité qui baisse sans éléments de marque. Aucun revenu n'est garanti. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée de service à tester : transformer le logo d'un client en animation de lancement avec le skill huashu-design. Tu proposerais ça à quel commerce ?",
+    "hashtags": [
+      "#huashudesign",
+      "#skills",
+      "#service"
+    ],
+    "tags_youtube": [
+      "skill",
+      "animation",
+      "idée de service",
+      "design"
+    ],
+    "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-11T13:16:22.168Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-11T13:17:41.002Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-11T13:17:53.823Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-11T13:23:33.858Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-11T13:24:25.403Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Fourchette attribuée au dépôt, par exemple une animation de lancement"
+    },
+    {
+      "date": "2026-12-11T13:24:30.122Z",
+      "etape": "verificateur",
+      "message": "a2 OK : logo, couleurs, captures : lit l'ambiance de la marque"
+    },
+    {
+      "date": "2026-12-11T13:24:31.614Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Sans éléments de marque, la qualité baisse"
+    },
+    {
+      "date": "2026-12-11T13:24:32.968Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Gratuit en usage commercial, selon le dépôt"
+    },
+    {
+      "date": "2026-12-11T13:24:34.272Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Licence MIT confirmée par l'API"
+    },
+    {
+      "date": "2026-12-11T13:24:55.054Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.5 s"
+    },
+    {
+      "date": "2026-12-11T13:29:42.807Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.4 s) en 280 s"
+    },
+    {
+      "date": "2026-12-11T13:30:10.508Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

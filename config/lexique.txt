@@ -105,3 +105,8 @@ Edit
 Bedrock
 Foundry
 changelog
+huashu
+huashu-design
+icon-design
+icônes
+install

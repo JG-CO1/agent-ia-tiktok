@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-11T13:17:03.612Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/zahT3/china/blob/main/README.en.md",
+      "http": 200,
+      "url_finale": "https://github.com/zahT3/china/blob/main/README.en.md",
+      "via": "raw:main/README.en.md",
+      "octets": 5919,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/zahT3/china",
+      "http": 200,
+      "url_finale": "https://github.com/zahT3/china",
+      "via": "raw:README (main)",
+      "octets": 3315,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}
