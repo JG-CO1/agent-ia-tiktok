@@ -1,19 +1,16 @@
-/** Lieu « akron » (vidéo LeBron) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-lebron-regie.md). */
+/** Lieu « akron » (vidéo LeBron) : enfance à Akron (scène 1), école I PROMISE et conclusion (scène 6) — voir monde.ts, Decor.tsx, histoire.ts, plans.ts, sons.ts. */
 import React from "react";
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeAkron } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsAkron } from "./sons";
+import { ambDe } from "./ambiances";
 
 export const lieu: Lieu = {
   id: "akron",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: ({ e, T, frame, data }) => <MondeAkron e={e} T={T} frame={frame} data={data} />,
+  ciel: (e) => e.ciel ?? ambDe((e.ambiance ?? "jour").split("|")[0]).fond,
   habitants,
   evenements,
   plans: PLANS,
