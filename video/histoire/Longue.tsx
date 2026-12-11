@@ -24,7 +24,7 @@ ensureFonts();
  * La mise en scène vit dans video/histoire/blocs/conte/longue/ (un dossier par lieu ; contrat dans contrat.ts).
  */
 export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string> };
-export type MiniatureLongue = { t: number; cam: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
+export type MiniatureLongue = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue };
 
 /** Ensembles de mises en scène 16:9 : « longue » (10 règles…) et « sportif » (La vie de… racontée façon blocs). Choisi par `spec.mise_en_scene`. */
@@ -120,7 +120,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
     data,
   });
   if (miniature) {
-    etat.cam = miniature.cam;
+    if (miniature.cam) etat.cam = miniature.cam; // sans « cam » : la caméra du plan à l'instant t
     if (miniature.brouillard) etat.brouillard = miniature.brouillard;
     etat.fx = { vignette: miniature.vignette ?? 0 };
   }

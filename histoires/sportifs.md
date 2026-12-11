@@ -3,12 +3,12 @@
 Format : documentaire YouTube 16:9 (1920×1080, 30 i/s), 8 à 10 minutes, narration française, 6 chapitres, personnages en blocs stylisés.
 Règles d'honneur (vraies personnes) : faits réels et vérifiables uniquement (sources listées dans `sources.txt` de chaque vidéo), aucune citation ni dialogue inventés,
 aucun chiffre incertain, aucun logo / marque / écusson / maillot officiel / photo / extrait de match, personnages en blocs, rendu 100 % local.
-Moteur : composition `Longue` (mise en scène `sportif`), récit `histoires/recits/sportif-<nom>.json`, régie `docs/sportif-<nom>-regie.md`.
+Moteur : composition `Longue` (mise en scène `sportif` ; LeBron : ensemble `lebron`, un dossier par lieu), récit `histoires/recits/sportif-<nom>.json`, régie `docs/sportif-<nom>-regie.md`.
 
 | N° | Sportif | Statut | Dossier |
 |---|---|---|---|
 | 1 | Michael Jordan | **fait** | `videos/lot17/VIDEO_LONGUE_JORDAN/` |
-| 2 | LeBron James | à faire | |
+| 2 | LeBron James | **fait** | `videos/lot22/VIDEO_LONGUE_LEBRON/` |
 | 3 | Lionel Messi | à faire | |
 | 4 | Cristiano Ronaldo | à faire | |
 | 5 | Muhammad Ali | à faire | |
@@ -23,7 +23,7 @@ Moteur : composition `Longue` (mise en scène `sportif`), récit `histoires/reci
 | 14 | Michael Phelps | à faire | |
 | 15 | Zinédine Zidane | à faire | |
 
-Prochaine vidéo de la série : n° 2, LeBron James.
+Prochaine vidéo de la série : n° 3, Lionel Messi.
 
 ## Méthode pour chaque épisode
 1. Rechercher et lire des pages réelles (sites officiels, Hall of Fame, fédérations, universités, encyclopédies) ; ne retenir que les faits confirmés par au moins une source consultée ; exclure l'incertain.

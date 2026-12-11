@@ -414,7 +414,7 @@ export const MondeLosAngeles: React.FC<P> = (props) => {
     <>
       {d === "V" ? <DecorV {...props} /> : d === "AR" ? <DecorAR {...props} /> : <DecorR {...props} />}
       {cartons(props.T, ev).map((c, i) => (
-        <Incrust key={i} e={props.e} tex={c.tex} y={0.3} w={0.56} h={0.56 * 0.444} o={c.o} />
+        <Incrust key={i} e={props.e} tex={c.tex} y={0.25} w={0.56} h={0.56 * 0.444} o={c.o} />
       ))}
     </>
   );

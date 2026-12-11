@@ -29,9 +29,12 @@ export function texCarton(cle: string, morceaux: Morceau[], taille = 190): THREE
     c.font = `900 ${taille}px ${POLICE}`;
     c.textBaseline = "middle";
     c.lineJoin = "round";
-    const ls = c as unknown as { letterSpacing: string };
-    ls.letterSpacing = "6px";
-    const larg = morceaux.reduce((s, m) => s + c.measureText(m.t).width, 0);
+    // la ligne doit tenir dans le bandeau (marge de 200 px de chaque côté) : sinon la police est réduite
+    let larg = morceaux.reduce((s, m) => s + c.measureText(m.t).width, 0);
+    if (larg > 1640) {
+      c.font = `900 ${Math.floor((taille * 1640) / larg)}px ${POLICE}`;
+      larg = morceaux.reduce((s, m) => s + c.measureText(m.t).width, 0);
+    }
     let x = 1024 - larg / 2;
     for (const m of morceaux) {
       c.lineWidth = 14;
@@ -41,7 +44,6 @@ export function texCarton(cle: string, morceaux: Morceau[], taille = 190): THREE
       c.fillText(m.t, x, 262);
       x += c.measureText(m.t).width;
     }
-    ls.letterSpacing = "0px";
   });
 }
 const OR = "#F7CD5A";
