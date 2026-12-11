@@ -178,7 +178,7 @@
     ],
     "commentaire_epingle": "Tu travailles sous Windows ou sous Mac ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 91,
@@ -188,9 +188,22 @@
     "youtube": {
       "id": "ddEBkzOfoOI",
       "url": "https://youtube.com/shorts/ddEBkzOfoOI",
-      "statut": "programme",
-      "verifie_le": "2026-12-08T12:22:56.891Z",
-      "programme_pour": "2026-12-11T17:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-11T17:15:00Z",
+      "verifie_le": "2026-12-11T17:17:26.486Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7718096634655361027",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-11T17:20:09.408Z"
+    },
+    "instagram": {
+      "conteneur": "18179998090415126",
+      "media_id": "18134805647511179",
+      "permalien": "https://www.instagram.com/reel/Dg0QFJBoHq2/",
+      "statut": "publie",
+      "verifie_le": "2026-12-11T17:20:52.180Z"
     }
   },
   "journal": [
@@ -268,6 +281,11 @@
       "date": "2026-12-08T12:22:56.891Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-11T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-11T17:20:52.180Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg0QFJBoHq2/"
     }
   ]
 }

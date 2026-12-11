@@ -20,21 +20,12 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-11-2-dark-social-attribution-service",
-      "titre": "Un skill Claude Code pour le trafic invisible",
-      "format": "business",
-      "heure_tiktok": "2026-12-11T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Idée à tester : un skill Claude Code qui reconstitue le trafic que les UTM ne voient pas, à partir d'exports CSV. À quelle marque tu proposerais ça en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #darksocial #apprendresurtiktok",
-      "commentaire_epingle": "À quelle marque tu proposerais ça en premier ?"
-    },
-    {
       "id": "2026-12-11-3-claude-code-2-1-339-edit-crlf",
       "titre": "Claude Code 2.1.339 : Edit corrigé sur CRLF/LF",
       "format": "actu",
       "heure_tiktok": "2026-12-11T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Claude Code 2.1.339 : Edit ne réécrit plus toutes les fins de ligne des fichiers CRLF/LF mélangés, et Haiku 5.5 arrive dans /model sur Bedrock, Vertex et Foundry. Tu travailles sous Windows ou sous Mac ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Tu travailles sous Windows ou sous Mac ?"
     },
@@ -118,6 +109,15 @@
       "etat": "a_venir",
       "legende": "Vingt icônes propres, dessinées à partir d'un mot chacune : c'est le skill icon-design. Tu lui ferais dessiner quelles icônes ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #icondesign #apprendresurtiktok",
       "commentaire_epingle": "Tu ferais dessiner quelles icônes à ton agent ?"
+    },
+    {
+      "id": "2026-12-11-2-dark-social-attribution-service",
+      "titre": "Un skill Claude Code pour le trafic invisible",
+      "format": "business",
+      "heure_tiktok": "2026-12-11T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : un skill Claude Code qui reconstitue le trafic que les UTM ne voient pas, à partir d'exports CSV. À quelle marque tu proposerais ça en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #darksocial #apprendresurtiktok",
+      "commentaire_epingle": "À quelle marque tu proposerais ça en premier ?"
     },
     {
       "id": "2026-12-11-1-orca-flotte-agents",
