@@ -329,3 +329,7 @@
 {"date":"2026-12-11T13:42:27.199Z","niveau":"ok","etape":"youtube","message":"HKRWPM_aseU programmée pour 2026-12-14T17:15:00Z"}
 {"date":"2026-12-11T13:42:29.479Z","niveau":"ok","etape":"revue","message":"2026-12-14-3-icon-design-icones approuvé"}
 {"date":"2026-12-11T13:42:29.972Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-11T14:03:19.194Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-11T14:03:19.852Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-11T14:03:21.837Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-11-2-dark-social-attribution-service)"}
+{"date":"2026-12-11T14:03:22.431Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
