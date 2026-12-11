@@ -120,7 +120,13 @@ export const PLANS: PlanLongue[] = [
   // ============================================================ SCÈNE 6 — L'ÉCOLE I PROMISE (mots 49–110)
   PL(L, "s06a1", T("terrain du quartier d'Akron, vide, un matin d'été", "aucun (un ballon posé au pied du poteau)", "son héritage ne se construit pas uniquement sur les terrains", "travelling bas du ballon qui se relève vers la rue", "matin d'été lumineux", "poussière dorée", "oiseaux, vent léger"), 6, 49, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([70.2, 1.0, -19.6], [64, 5.4, -15.6], k), mel3([73.0, 0.5, -23.2], [34, 3.2, 8], k), mel(40, 48, k), 0.5, 0.48), "promise", { entree: 0.3 });
+    // la visée pivote (direction interpolée) du ballon vers la rue : la cible ne traverse jamais la caméra
+    const cam = mel3([70.2, 1.0, -19.6], [64, 5.4, -15.6], k);
+    const dir = (q: [number, number, number]) => { const d = [q[0] - cam[0], q[1] - cam[1], q[2] - cam[2]]; const n = Math.hypot(d[0], d[1], d[2]) || 1; return d.map((v) => v / n); };
+    const d0 = dir([73.0, 0.5, -23.2]), d1 = dir([34, 3.2, 8]);
+    const dm = d0.map((v, i) => v * (1 - k) + d1[i] * k);
+    const cible = [cam[0] + dm[0] * 20, cam[1] + dm[1] * 20, cam[2] + dm[2] * 20] as [number, number, number];
+    return E(c, viser(cam, cible, mel(40, 48, k), 0.5, 0.48), "promise", { entree: 0.3 });
   }),
   PL(L, "s06a2", T("trottoir de la rue d'Akron, maisons de bois", "cinq enfants avec sacs à dos, deux adultes qui les accompagnent", "2011 : la fondation imagine le programme I PROMISE (cartons « 2011 », « I PROMISE »)", "travelling arrière devant le groupe qui marche", "matin d'été", "poussière dorée", "pas, oiseaux"), 6, 60, (c) => {
     const k = lisse(c.p);
