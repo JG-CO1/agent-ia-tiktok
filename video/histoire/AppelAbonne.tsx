@@ -24,7 +24,9 @@ const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 
 /** Fenêtre de 3 à 4 s qui commence au mot « Abonne-toi » et couvre la phrase jusqu'à « demain ». `null` si la phrase n'est pas dans la narration. */
 export function fenetreAppel(mots: MotTemps[], duree: number): FenetreAppel | null {
-  const i = mots.findIndex((m) => norm(m.texte) === "abonnetoi");
+  let i = mots.findIndex((m) => norm(m.texte) === "abonnetoi");
+  // « Pas abonné ? La ville t'efface. Règle n°9, demain. » : la fenêtre démarre sur « Pas ».
+  if (i < 0) i = mots.findIndex((m, j) => j > 0 && norm(m.texte) === "abonne" && norm(mots[j - 1].texte) === "pas") - 1;
   if (i < 0) return null;
   let fin = mots[i].fin;
   for (let j = i; j < Math.min(mots.length, i + 14); j++) if (norm(mots[j].texte) === "demain") { fin = mots[j].fin; break; }
