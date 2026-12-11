@@ -1,0 +1,1723 @@
+# Storyboard — LeBron James : du petit garçon d'Akron à la légende de la NBA 🏀
+
+Durée totale : 519.1 s · 141 plans · voix ElevenLabs, minutage mot à mot.
+
+## Scène 1 — Introduction  (00:00.00 → 00:39.49)
+
+> Il est devenu l'un des plus grands joueurs de l'histoire du basketball. Il a remporté quatre championnats NBA, quatre trophées de meilleur joueur de la saison, et il a marqué l'histoire avec un record que personne n'avait encore atteint. Mais avant les trophées, avant les grandes arènes et les projecteurs, il n'y avait qu'un enfant qui grandissait dans une ville de l'Ohio. Son nom : LeBron James. Et son histoire ne parle pas uniquement de basketball. Elle raconte aussi les difficultés d'une enfance, le poids des attentes, les échecs, les retours, et la volonté de laisser quelque chose derrière soi. Voici l'histoire du garçon d'Akron.
+
+### s01p1 · 00:00.00 → 00:05.12 (5.1 s)
+
+- **Texte prononcé** : Il est devenu l'un des plus grands joueurs de l'histoire du basketball.
+- **Décor** : gymnase immense plongé dans le noir : parquet, murs de briques bleu nuit, hautes fenêtres d'où tombent des rais de lune, un seul projecteur suspendu au centre
+- **Personnages** : aucun
+- **Actions et expressions** : une balle cubique orange tombe du noir dans le faisceau et rebondit seule sur le parquet, vers la caméra
+- **Mouvement de caméra** : grue descendante depuis les hauteurs du gymnase jusqu'au ras du parquet, qui suit la balle
+- **Éclairage** : bleu nuit, cône de lumière chaude au centre, rais de lune bleus
+- **Effets visuels** : poussière dorée dans le faisceau, brume
+- **Sous-titres affichés** : IL · EST · DEVENU · L'UN · DES · PLUS · GRANDS · JOUEURS · DE · L'HISTOIRE · DU · BASKETBALL
+- **Effets sonores et musique** : salle vide qui résonne, rebonds sonores sur le parquet
+
+### s01p2 · 00:05.12 → 00:07.56 (2.4 s)
+
+- **Texte prononcé** : Il a remporté quatre championnats NBA,
+- **Décor** : le même gymnase sombre : quatre socles alignés au nord du rond central
+- **Personnages** : aucun
+- **Actions et expressions** : quatre coupes dorées génériques s'allument une à une pendant que la balle cubique rebondit le long de la rangée
+- **Mouvement de caméra** : travelling latéral rapide en contre-plongée, au ras des socles, à la vitesse de la balle
+- **Éclairage** : nuit bleue, chaque coupe s'allume en or avec un faisceau vertical
+- **Effets visuels** : halos dorés, faisceaux, poussière
+- **Sous-titres affichés** : IL · A · REMPORTÉ · QUATRE · CHAMPIONNATS · NBA
+- **Effets sonores et musique** : quatre carillons, rebonds
+
+### s01p3 · 00:07.56 → 00:09.83 (2.3 s)
+
+- **Texte prononcé** : quatre trophées de meilleur joueur de la saison,
+- **Décor** : le même gymnase sombre : quatre socles alignés au sud du rond central, gradins repliés au fond
+- **Personnages** : aucun
+- **Actions et expressions** : quatre trophées de meilleur joueur (colonne surmontée d'une balle dorée, sans inscription) s'allument un à un, la balle repasse en sens inverse
+- **Mouvement de caméra** : travelling latéral inverse, légèrement plongeant, qui longe les trophées
+- **Éclairage** : bleu nuit, or des trophées
+- **Effets visuels** : halos dorés, faisceaux
+- **Sous-titres affichés** : QUATRE · TROPHÉES · DE · MEILLEUR · JOUEUR · DE · LA · SAISON
+- **Effets sonores et musique** : quatre carillons plus aigus, rebonds
+
+### s01p4 · 00:09.83 → 00:14.13 (4.3 s)
+
+- **Texte prononcé** : et il a marqué l'histoire avec un record que personne n'avait encore atteint.
+- **Décor** : le gymnase sombre devient un graphique : quadrillage pâle suspendu devant le mur nord, une ligne de marque en pointillés tout en haut
+- **Personnages** : aucun
+- **Actions et expressions** : un record : une ligne lumineuse dorée monte par paliers, la balle cubique à sa tête, et franchit la ligne de marque dans un éclat
+- **Mouvement de caméra** : grue qui accompagne la tête de la ligne en montant, de la gauche vers le haut à droite
+- **Éclairage** : bleu nuit, ligne or incandescente, coupes encore allumées en contrebas
+- **Effets visuels** : éclat doré au franchissement, faisceau vertical
+- **Sous-titres affichés** : ET · IL · A · MARQUÉ · L'HISTOIRE · AVEC · UN · RECORD · QUE · PERSONNE · N'AVAIT · ENCORE · ATTEINT
+- **Effets sonores et musique** : nappe qui monte, impact sourd et scintillement au franchissement
+
+### s01p5 · 00:14.13 → 00:15.43 (1.3 s)
+
+- **Texte prononcé** : Mais avant les trophées,
+- **Décor** : terrain olympique : salle blanche et bleue, gradins pleins, grandes bannières unies, aucun symbole
+- **Personnages** : aucun
+- **Actions et expressions** : « avant les trophées » : la balle cubique file à l'envers (rembobinage) à travers le terrain
+- **Mouvement de caméra** : travelling latéral rapide qui accompagne la balle
+- **Éclairage** : lumière blanche éclatante
+- **Effets visuels** : éclat blanc au cut, flashs dans les gradins
+- **Sous-titres affichés** : MAIS · AVANT · LES · TROPHÉES
+- **Effets sonores et musique** : souffle de rembobinage, rebonds
+
+### s01p6 · 00:15.43 → 00:16.47 (1.0 s)
+
+- **Texte prononcé** : avant les grandes arènes
+- **Décor** : grande arène illuminée : cuvette de gradins bleu nuit remplie, anneau doré lumineux, écran cubique sans inscription, couronne de projecteurs
+- **Personnages** : aucun
+- **Actions et expressions** : « avant les grandes arènes » : la balle cubique continue de filer à l'envers sur le parquet
+- **Mouvement de caméra** : contre-plongée au ras du sol, travelling qui suit la balle devant la foule
+- **Éclairage** : parquet chaud éclatant, projecteurs
+- **Effets visuels** : flashs d'appareils photo, éclat au cut
+- **Sous-titres affichés** : AVANT · LES · GRANDES · ARÈNES
+- **Effets sonores et musique** : clameur qui passe, souffle de rembobinage
+
+### s01p7 · 00:16.47 → 00:17.58 (1.1 s)
+
+- **Texte prononcé** : et les projecteurs,
+- **Décor** : gymnase de lycée : murs de briques, gradins de bois, bannières unies, huit projecteurs au plafond
+- **Personnages** : aucun
+- **Actions et expressions** : « et les projecteurs » : la balle file encore à l'envers, puis les projecteurs s'éteignent un à un jusqu'au noir
+- **Mouvement de caméra** : travelling arrière qui suit la balle en montant légèrement
+- **Éclairage** : chaude, puis extinction progressive
+- **Effets visuels** : éclat au cut
+- **Sous-titres affichés** : ET · LES · PROJECTEURS
+- **Effets sonores et musique** : clac des projecteurs qui s'éteignent
+
+### s01p8 · 00:17.58 → 00:20.95 (3.4 s)
+
+- **Texte prononcé** : il n'y avait qu'un enfant qui grandissait dans une ville de l'Ohio.
+- **Décor** : terrain de quartier la nuit : rue mouillée, maisons de bois à porche, poteaux électriques, panier sur un poteau de bois, lampadaire au sodium
+- **Personnages** : un petit garçon (t-shirt bleu ciel, short rouge brique), seul
+- **Actions et expressions** : il n'y avait qu'un enfant : il dribble seul sous le panier de rue, dans la flaque de lumière orange
+- **Mouvement de caméra** : plan large depuis la rue puis lente poussée vers l'enfant
+- **Éclairage** : bleu nuit, pool de lumière orange du lampadaire
+- **Effets visuels** : étoiles, brume, reflets dans les flaques
+- **Sous-titres affichés** : IL · N'Y · AVAIT · QU'UN · ENFANT · QUI · GRANDISSAIT · DANS · UNE · VILLE · DE · L'OHIO
+- **Effets sonores et musique** : dribble sur l'asphalte, bourdonnement du lampadaire, ville lointaine
+
+### s01p9 · 00:20.95 → 00:23.09 (2.1 s)
+
+- **Texte prononcé** : Son nom : LeBron James.
+- **Décor** : le gymnase immense et sombre, la balle posée dans le faisceau au premier plan ; au fond, la grande porte
+- **Personnages** : la silhouette adulte de LeBron James (maillot et short bordeaux, bandeau blanc) dans l'encadrement de la porte
+- **Actions et expressions** : « Son nom : LeBron James » : la porte s'ouvre sur une lumière dorée et la silhouette apparaît progressivement, à contre-jour
+- **Mouvement de caméra** : plan bas derrière la balle, longue focale, très lente poussée vers la porte
+- **Éclairage** : contre-jour doré de la porte, faisceau chaud sur la balle, reste en bleu nuit
+- **Effets visuels** : rayon de lumière horizontal, poussière
+- **Sous-titres affichés** : SON · NOM · LEBRON · JAMES
+- **Effets sonores et musique** : grande porte qui s'ouvre, souffle grave
+
+### s01p10 · 00:23.09 → 00:26.08 (3.0 s)
+
+- **Texte prononcé** : Et son histoire ne parle pas uniquement de basketball.
+- **Décor** : la grande porte ouverte du gymnase, lumière dorée derrière
+- **Personnages** : la silhouette adulte (tenue bordeaux) qui s'avance lentement
+- **Actions et expressions** : « son histoire ne parle pas uniquement de basketball » : il entre dans le gymnase, silhouette sombre bordée d'or
+- **Mouvement de caméra** : contre-plongée qui recule devant lui en arc de cercle
+- **Éclairage** : contre-jour doré, gymnase bleu nuit
+- **Effets visuels** : rayon de lumière, poussière
+- **Sous-titres affichés** : ET · SON · HISTOIRE · NE · PARLE · PAS · UNIQUEMENT · DE · BASKETBALL
+- **Effets sonores et musique** : pas lents sur le parquet, résonance
+
+### s01p11 · 00:26.08 → 00:28.65 (2.6 s)
+
+- **Texte prononcé** : Elle raconte aussi les difficultés d'une enfance,
+- **Décor** : terrain de quartier la nuit, sous la pluie, trottoir et caniveau
+- **Personnages** : le petit garçon assis seul sur le bord du trottoir, la balle cubique à ses pieds
+- **Actions et expressions** : « les difficultés d'une enfance » : il regarde la rue, tête basse, sous la pluie
+- **Mouvement de caméra** : lent travelling latéral à hauteur d'enfant
+- **Éclairage** : bleu froid, lampadaire qui grésille et vacille
+- **Effets visuels** : pluie fine, reflets
+- **Sous-titres affichés** : ELLE · RACONTE · AUSSI · LES · DIFFICULTÉS · D'UNE · ENFANCE
+- **Effets sonores et musique** : pluie, grésillement du lampadaire, voiture lointaine
+
+### s01p12 · 00:28.65 → 00:31.73 (3.1 s)
+
+- **Texte prononcé** : le poids des attentes, les échecs, les retours,
+- **Décor** : la grande arène, gradins dans l'ombre, un spot sur le rond central
+- **Personnages** : la silhouette adulte (tenue bordeaux) seule au centre du terrain
+- **Actions et expressions** : le poids des attentes (flashs de tous côtés, tête basse), les échecs (lumière rouge sourde, épaules qui tombent), les retours (les lumières de l'arène se rallument en or, bras levés)
+- **Mouvement de caméra** : plongée verticale écrasante qui descend en spirale jusqu'à une contre-plongée
+- **Éclairage** : spot blanc, puis rouge sourd, puis flambée dorée
+- **Effets visuels** : flashs, éclats dorés
+- **Sous-titres affichés** : LE · POIDS · DES · ATTENTES · LES · ÉCHECS · LES · RETOURS
+- **Effets sonores et musique** : crépitement des flashs, coup sourd, puis clameur qui renaît
+
+### s01p13 · 00:31.73 → 00:34.63 (2.9 s)
+
+- **Texte prononcé** : et la volonté de laisser quelque chose derrière soi.
+- **Décor** : le gymnase sombre, la porte grande ouverte au fond sur la lumière dorée
+- **Personnages** : la silhouette adulte (tenue bordeaux) qui s'éloigne vers la lumière
+- **Actions et expressions** : « laisser quelque chose derrière soi » : il pose la balle dans le faisceau et s'en va sans se retourner
+- **Mouvement de caméra** : caméra au ras du parquet derrière la balle, léger travelling arrière
+- **Éclairage** : faisceau chaud sur la balle, contre-jour doré au fond
+- **Effets visuels** : poussière dans le faisceau
+- **Sous-titres affichés** : ET · LA · VOLONTÉ · DE · LAISSER · QUELQUE · CHOSE · DERRIÈRE · SOI
+- **Effets sonores et musique** : pas qui s'éloignent, résonance
+
+### s01p14 · 00:34.63 → 00:39.43 (4.8 s)
+
+- **Texte prononcé** : Voici l'histoire du garçon d'Akron.
+- **Décor** : le gymnase sombre, la balle cubique seule dans le faisceau
+- **Personnages** : la silhouette, minuscule, au loin dans la lumière de la porte
+- **Actions et expressions** : « Voici l'histoire du garçon d'Akron » : la caméra plonge dans la balle qui s'illumine
+- **Mouvement de caméra** : poussée lente puis accélérée jusqu'à entrer dans la balle
+- **Éclairage** : faisceau chaud, la balle rayonne orange
+- **Effets visuels** : fondu orange qui envahit l'écran, puis noir
+- **Sous-titres affichés** : VOICI · L'HISTOIRE · DU · GARÇON · D'AKRON
+- **Effets sonores et musique** : souffle qui monte, battement grave
+
+## Scène 2 — Chapitre 1 : Une enfance à Akron  (00:39.49 → 01:49.39)
+
+> LeBron Raymone James naît le 30 décembre 1984 à Akron, dans l'Ohio, aux États-Unis. Il est le fils unique de Gloria James, une mère célibataire. Ils vivent dans la pauvreté. Ils n'ont pas de voiture, et pendant plusieurs années, ils n'ont aucune stabilité : l'enfant ne sait pas toujours où il va vivre. Cette instabilité pèse aussi sur l'école. En CM1, LeBron manque quatre-vingt-trois jours d'école. D'autres familles d'Akron aident sa mère à l'élever. Puis, au milieu de son année de sixième, la mère et le fils trouvent enfin un appartement où ils peuvent rester, et ils y vivront presque jusqu'à la fin du lycée. Au milieu de cette instabilité, une activité prend une place immense dans sa vie : le sport. Selon sa mère, il tire déjà sur un petit panier en plastique à l'âge de deux ans. En grandissant, il joue au basketball, mais aussi au football américain. Il développe des capacités physiques et sportives remarquables. Le basketball devient progressivement plus qu'un simple jeu. C'est un domaine dans lequel il peut progresser, apprendre, et construire son avenir. À Akron, personne ne peut encore imaginer jusqu'où ce jeune garçon ira. Mais son talent commence déjà à attirer l'attention.
+
+### s01a1 · 00:39.43 → 00:46.04 (6.6 s)
+
+- **Texte prononcé** : LeBron Raymone James naît le 30 décembre 1984 à Akron, dans l'Ohio, aux États-Unis.
+- **Décor** : rue résidentielle d'Akron au crépuscule d'hiver : maisons de bois à pignon et grands porches, poteaux électriques et fils, arbres, fenêtres chaudes
+- **Personnages** : aucun (la maison bleue de Gloria, fenêtres de l'étage allumées)
+- **Actions et expressions** : naissance de LeBron Raymone James : cartons « AKRON — OHIO » puis « 30 DÉCEMBRE 1984 »
+- **Mouvement de caméra** : grue qui descend au-dessus de la rue vers la maison bleue
+- **Éclairage** : crépuscule bleu, fenêtres et lampadaires chauds
+- **Effets visuels** : neige légère, transition orange depuis la balle de l'introduction
+- **Sous-titres affichés** : LEBRON · RAYMONE · JAMES · NAÎT · LE · 30 · DÉCEMBRE · 1984 · À · AKRON · DANS · L'OHIO · AUX · ÉTATS-UNIS
+- **Effets sonores et musique** : vent d'hiver doux, carillon léger sur la date
+
+### s01a2 · 00:46.04 → 00:49.42 (3.4 s)
+
+- **Texte prononcé** : Il est le fils unique de Gloria James, une mère célibataire.
+- **Décor** : porche de la première maison (bois bleu passé), marches, jardin
+- **Personnages** : Gloria (pull prune) assise au bord du porche, son fils tout petit debout devant elle
+- **Actions et expressions** : fils unique, mère célibataire : ils se sourient
+- **Mouvement de caméra** : travelling avant bas depuis le trottoir
+- **Éclairage** : fin d'après-midi chaude
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : IL · EST · LE · FILS · UNIQUE · DE · GLORIA · JAMES · UNE · MÈRE · CÉLIBATAIRE
+- **Effets sonores et musique** : oiseaux, vent dans les feuilles
+
+### s01a3 · 00:49.42 → 00:52.06 (2.6 s)
+
+- **Texte prononcé** : Ils vivent dans la pauvreté. Ils n'ont pas de voiture,
+- **Décor** : arrêt de bus du quartier (abri, banc), rue, maisons
+- **Personnages** : Gloria et l'enfant qui attendent ; un bus de ville générique arrive
+- **Actions et expressions** : ils n'ont pas de voiture : ils attendent le bus
+- **Mouvement de caméra** : travelling latéral lent depuis le trottoir sud
+- **Éclairage** : fin d'après-midi
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : ILS · VIVENT · DANS · LA · PAUVRETÉ · ILS · N'ONT · PAS · DE · VOITURE
+- **Effets sonores et musique** : moteur et freins du bus, rue
+
+### s01a4 · 00:52.06 → 00:57.45 (5.4 s)
+
+- **Texte prononcé** : et pendant plusieurs années, ils n'ont aucune stabilité : l'enfant ne sait pas toujours où il va vivre.
+- **Décor** : rangée de logements tous différents (petit immeuble de briques, pavillon, maison à deux portes, maison mobile, maison de bois), piles de cartons devant chacun
+- **Personnages** : Gloria et l'enfant, cartons dans les bras, qui réapparaissent devant chaque logement
+- **Actions et expressions** : aucune stabilité : l'enfant ne sait pas où il va vivre (défilé symbolique des déménagements)
+- **Mouvement de caméra** : long travelling latéral continu le long de la rue
+- **Éclairage** : fin d'après-midi
+- **Effets visuels** : apparitions en fondu
+- **Sous-titres affichés** : ET · PENDANT · PLUSIEURS · ANNÉES · ILS · N'ONT · AUCUNE · STABILITÉ · L'ENFANT · NE · SAIT · PAS · TOUJOURS · OÙ · IL · VA · VIVRE
+- **Effets sonores et musique** : pas, cartons posés, souffle
+
+### s01a5 · 00:57.45 → 00:59.89 (2.4 s)
+
+- **Texte prononcé** : Cette instabilité pèse aussi sur l'école.
+- **Décor** : vieille école primaire de briques, cour, mât ; trottoir
+- **Personnages** : l'enfant de dos sur le trottoir, un carton à ses pieds ; des écoliers avec sacs entrent à l'école
+- **Actions et expressions** : l'instabilité pèse sur l'école : il regarde les autres entrer
+- **Mouvement de caméra** : travelling avant lent par-dessus son épaule
+- **Éclairage** : fin d'après-midi
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : CETTE · INSTABILITÉ · PÈSE · AUSSI · SUR · L'ÉCOLE
+- **Effets sonores et musique** : cloche d'école lointaine, pas
+
+### s01a6 · 00:59.89 → 01:03.39 (3.5 s)
+
+- **Texte prononcé** : En CM1, LeBron manque quatre-vingt-trois jours d'école.
+- **Décor** : salle de classe des années 1990 : pupitres, tableau vert, fenêtres ensoleillées
+- **Personnages** : élèves assis de dos ; un pupitre reste vide dans un rayon de soleil
+- **Actions et expressions** : en CM1, LeBron manque 83 jours d'école : « 83 JOURS » s'écrit au tableau
+- **Mouvement de caméra** : travelling avant lent vers le pupitre vide
+- **Éclairage** : rayon de soleil chaud, poussière
+- **Effets visuels** : poussière dans le rayon
+- **Sous-titres affichés** : EN · CM1 · LEBRON · MANQUE · QUATRE-VINGT-TROIS · JOURS · D'ÉCOLE
+- **Effets sonores et musique** : salle silencieuse, craie
+
+### s01a7 · 01:03.39 → 01:05.92 (2.5 s)
+
+- **Texte prononcé** : D'autres familles d'Akron aident sa mère à l'élever.
+- **Décor** : terrain vague entre deux maisons : longue table nappée, bancs, plats, guirlandes lumineuses
+- **Personnages** : familles voisines, Gloria et l'enfant à table, un voisin debout, deux enfants
+- **Actions et expressions** : d'autres familles d'Akron aident sa mère à l'élever : repas partagé, sourires
+- **Mouvement de caméra** : orbite lente autour de la table
+- **Éclairage** : heure dorée, ampoules chaudes
+- **Effets visuels** : guirlandes
+- **Sous-titres affichés** : D'AUTRES · FAMILLES · D'AKRON · AIDENT · SA · MÈRE · À · L'ÉLEVER
+- **Effets sonores et musique** : rumeur de repas sans paroles, couverts
+
+### s01a8 · 01:05.92 → 01:09.96 (4.0 s)
+
+- **Texte prononcé** : Puis, au milieu de son année de sixième, la mère et le fils trouvent enfin
+- **Décor** : rue, immeuble de briques de trois niveaux, auvent d'entrée
+- **Personnages** : Gloria (clé dorée à la main) et l'enfant (un carton dans les bras)
+- **Actions et expressions** : en sixième, ils arrivent devant l'appartement : la clé brille
+- **Mouvement de caméra** : travelling qui suit leur marche puis se resserre sur la clé
+- **Éclairage** : heure dorée
+- **Effets visuels** : éclat de la clé
+- **Sous-titres affichés** : PUIS · AU · MILIEU · DE · SON · ANNÉE · DE · SIXIÈME · LA · MÈRE · ET · LE · FILS · TROUVENT · ENFIN
+- **Effets sonores et musique** : pas, clés qui tintent
+
+### s01a9 · 01:09.96 → 01:14.34 (4.4 s)
+
+- **Texte prononcé** : un appartement où ils peuvent rester, et ils y vivront presque jusqu'à la fin du lycée.
+- **Décor** : porte de l'appartement, auvent, piles de cartons
+- **Personnages** : Gloria et l'enfant de dos
+- **Actions et expressions** : la porte s'ouvre sur une lumière chaude ; ils entrent : ils y vivront jusqu'à la fin du lycée
+- **Mouvement de caméra** : travelling avant derrière eux jusqu'au seuil
+- **Éclairage** : lumière chaude qui sort de la porte
+- **Effets visuels** : lumière dorée
+- **Sous-titres affichés** : UN · APPARTEMENT · OÙ · ILS · PEUVENT · RESTER · ET · ILS · Y · VIVRONT · PRESQUE · JUSQU'À · LA · FIN · DU · LYCÉE
+- **Effets sonores et musique** : serrure, porte qui grince doucement
+
+### s01a10 · 01:14.34 → 01:20.02 (5.7 s)
+
+- **Texte prononcé** : Au milieu de cette instabilité, une activité prend une place immense dans sa vie : le sport.
+- **Décor** : terrain de basket du quartier (asphalte, lignes délavées, grillage, deux paniers)
+- **Personnages** : l'enfant (t-shirt bleu ciel, short brique)
+- **Actions et expressions** : un ballon roule jusqu'à ses pieds ; sur « le sport », il le ramasse
+- **Mouvement de caméra** : caméra au ras du sol qui suit le ballon puis se relève vers l'enfant
+- **Éclairage** : heure dorée rasante
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : AU · MILIEU · DE · CETTE · INSTABILITÉ · UNE · ACTIVITÉ · PREND · UNE · PLACE · IMMENSE · DANS · SA · VIE · LE · SPORT
+- **Effets sonores et musique** : ballon qui roule, rebond
+
+### s01a11 · 01:20.02 → 01:24.44 (4.4 s)
+
+- **Texte prononcé** : Selon sa mère, il tire déjà sur un petit panier en plastique à l'âge de deux ans.
+- **Décor** : jardin devant la première maison, petit panier en plastique (poteau rouge, panneau bleu)
+- **Personnages** : le petit de deux ans, Gloria qui le regarde depuis le porche
+- **Actions et expressions** : à deux ans, il tire déjà sur un petit panier en plastique
+- **Mouvement de caméra** : travelling latéral bas à hauteur d'enfant
+- **Éclairage** : souvenir : lumière douce et chaude
+- **Effets visuels** : vignette marquée, poussière dorée
+- **Sous-titres affichés** : SELON · SA · MÈRE · IL · TIRE · DÉJÀ · SUR · UN · PETIT · PANIER · EN · PLASTIQUE · À · L'ÂGE · DE · DEUX · ANS
+- **Effets sonores et musique** : petite balle en mousse, cercle en plastique
+
+### s01a12 · 01:24.44 → 01:26.63 (2.2 s)
+
+- **Texte prononcé** : En grandissant, il joue au basketball,
+- **Décor** : terrain du quartier
+- **Personnages** : l'enfant, deux copains (un défend, un attend le rebond)
+- **Actions et expressions** : en grandissant, il joue au basketball : dribble, tir
+- **Mouvement de caméra** : orbite autour du joueur
+- **Éclairage** : heure dorée
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : EN · GRANDISSANT · IL · JOUE · AU · BASKETBALL
+- **Effets sonores et musique** : rebonds, baskets qui crissent, filet
+
+### s01a13 · 01:26.63 → 01:32.02 (5.4 s)
+
+- **Texte prononcé** : mais aussi au football américain. Il développe des capacités physiques et sportives remarquables.
+- **Décor** : terrain de football américain (herbe, lignes blanches, poteaux en H jaunes, petits gradins)
+- **Personnages** : l'enfant (receveur), un quarterback, deux défenseurs (couleurs génériques)
+- **Actions et expressions** : il joue aussi au football américain : passe, réception, course rapide (capacités physiques remarquables)
+- **Mouvement de caméra** : travelling latéral qui suit sa course
+- **Éclairage** : heure dorée
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : MAIS · AUSSI · AU · FOOTBALL · AMÉRICAIN · IL · DÉVELOPPE · DES · CAPACITÉS · PHYSIQUES · ET · SPORTIVES · REMARQUABLES
+- **Effets sonores et musique** : pas sur l'herbe, ballon qui siffle, réception
+
+### s01a14 · 01:32.02 → 01:35.32 (3.3 s)
+
+- **Texte prononcé** : Le basketball devient progressivement plus qu'un simple jeu.
+- **Décor** : terrain du quartier vu de la ligne de fond, près du panier
+- **Personnages** : l'enfant seul qui tire encore et encore
+- **Actions et expressions** : le basketball devient plus qu'un simple jeu
+- **Mouvement de caméra** : travelling latéral en plongée douce depuis la ligne de fond
+- **Éclairage** : soleil qui se couche, les projecteurs s'allument
+- **Effets visuels** : faisceaux naissants
+- **Sous-titres affichés** : LE · BASKETBALL · DEVIENT · PROGRESSIVEMENT · PLUS · QU'UN · SIMPLE · JEU
+- **Effets sonores et musique** : rebonds, filet
+
+### s01a15 · 01:35.32 → 01:39.94 (4.6 s)
+
+- **Texte prononcé** : C'est un domaine dans lequel il peut progresser, apprendre, et construire son avenir.
+- **Décor** : terrain du quartier à la nuit tombante, projecteurs allumés
+- **Personnages** : l'enfant
+- **Actions et expressions** : progresser, apprendre, construire son avenir : dribbles appliqués puis tir réussi
+- **Mouvement de caméra** : orbite basse face à lui
+- **Éclairage** : heure bleue, halos des projecteurs
+- **Effets visuels** : faisceaux, halos
+- **Sous-titres affichés** : C'EST · UN · DOMAINE · DANS · LEQUEL · IL · PEUT · PROGRESSER · APPRENDRE · ET · CONSTRUIRE · SON · AVENIR
+- **Effets sonores et musique** : dribbles réguliers, filet
+
+### s01a16 · 01:39.94 → 01:44.23 (4.3 s)
+
+- **Texte prononcé** : À Akron, personne ne peut encore imaginer jusqu'où ce jeune garçon ira.
+- **Décor** : le quartier d'Akron vu de haut : terrain, rue, maisons, lampadaires
+- **Personnages** : l'enfant, tout petit, au milieu du terrain
+- **Actions et expressions** : personne ne peut encore imaginer jusqu'où il ira
+- **Mouvement de caméra** : grue qui s'élève et recule
+- **Éclairage** : heure bleue, ville qui s'allume
+- **Effets visuels** : lumières de la ville
+- **Sous-titres affichés** : À · AKRON · PERSONNE · NE · PEUT · ENCORE · IMAGINER · JUSQU'OÙ · CE · JEUNE · GARÇON · IRA
+- **Effets sonores et musique** : vent, ville lointaine
+
+### s01a17 · 01:44.23 → 01:49.33 (5.1 s)
+
+- **Texte prononcé** : Mais son talent commence déjà à attirer l'attention.
+- **Décor** : couloir d'école (casiers bleus, néons) qui s'ouvre sur un gymnase très lumineux
+- **Personnages** : l'enfant de dos ; deux entraîneurs (silhouettes) dans l'encadrement qui se retournent vers lui
+- **Actions et expressions** : son talent commence à attirer l'attention
+- **Mouvement de caméra** : travelling qui le suit dans le couloir jusqu'aux portes
+- **Éclairage** : néons, puis lumière blanche du gymnase
+- **Effets visuels** : lumière qui déborde, fondu
+- **Sous-titres affichés** : MAIS · SON · TALENT · COMMENCE · DÉJÀ · À · ATTIRER · L'ATTENTION
+- **Effets sonores et musique** : pas dans le couloir, portes battantes, rumeur du gymnase
+
+## Scène 3 — Chapitre 2 : Le prodige du lycée  (01:49.39 → 02:56.59)
+
+> LeBron rejoint le lycée St. Vincent–St. Mary, à Akron. Très rapidement, ses performances attirent l'attention dans tout le pays. Il ne ressemble déjà plus à un simple espoir local. Sa taille, sa puissance, sa vision du jeu et sa technique font de lui un phénomène du basketball scolaire américain. Il joue aussi au football américain, et il est sélectionné parmi les meilleurs receveurs de l'État. Sur les parquets, il conduit son équipe à trois titres de champion de l'État de l'Ohio en quatre saisons. Il est élu trois fois meilleur joueur de lycée de l'Ohio. Lors de sa troisième année de lycée, alors qu'il n'est encore qu'un adolescent, il fait la couverture du magazine Sports Illustrated. Le magazine le présente sous un surnom qui va le suivre : The Chosen One, l'Élu. À ce moment-là, les attentes sont déjà immenses. Les observateurs du basketball suivent chacun de ses matchs. Tout le monde a compris qu'un joueur exceptionnel est en train d'émerger. LeBron choisit de ne pas passer par l'université. En 2003, il se présente directement à la draft NBA. Le garçon d'Akron est prêt à entrer dans le monde professionnel.
+
+### s02p1 · 01:49.33 → 01:53.45 (4.1 s)
+
+- **Texte prononcé** : LeBron rejoint le lycée St. Vincent–St. Mary, à Akron.
+- **Décor** : façade d'un lycée catholique fictif en briques rouges (tour centrale, fenêtres à encadrement de pierre, perron, pelouse, allée, arbres), aucun nom ni inscription
+- **Personnages** : LeBron adolescent (maillot et short vert sapin, bandeau or, ballon sous le bras) remonte l'allée ; quelques élèves avec sacs à dos
+- **Actions et expressions** : il rejoint le lycée St. Vincent–St. Mary, à Akron
+- **Mouvement de caméra** : grue qui descend derrière lui et le suit dans l'allée, la tour se dresse au fond
+- **Éclairage** : après-midi doré, ciel bleu clair
+- **Effets visuels** : fondu d'entrée
+- **Sous-titres affichés** : LEBRON · REJOINT · LE · LYCÉE · ST · VINCENT–ST · MARY · À · AKRON
+- **Effets sonores et musique** : oiseaux, pas sur l'allée, brouhaha d'élèves lointain
+
+### s02p2 · 01:53.45 → 02:00.15 (6.7 s)
+
+- **Texte prononcé** : Très rapidement, ses performances attirent l'attention dans tout le pays. Il ne ressemble déjà plus à un simple espoir local.
+- **Décor** : gymnase du lycée bondé : murs vert sapin à soubassement or, parquet chaud, raquettes vertes, tribunes pleines de silhouettes, tableau de score stylisé sans chiffres
+- **Personnages** : LeBron (vert, bandeau or) en contre-attaque, coéquipiers en vert, adversaires en blanc et gris
+- **Actions et expressions** : il traverse le terrain en dribblant et s'envole pour un dunk ; la salle explose ; ses performances attirent l'attention dans tout le pays
+- **Mouvement de caméra** : travelling bas qui le suit à pleine vitesse, puis grue arrière qui révèle la salle entière
+- **Éclairage** : projecteurs du plafond, brume légère
+- **Effets visuels** : flashs dans les gradins, poussière dans la lumière
+- **Sous-titres affichés** : TRÈS · RAPIDEMENT · SES · PERFORMANCES · ATTIRENT · L'ATTENTION · DANS · TOUT · LE · PAYS · IL · NE · RESSEMBLE · DÉJÀ · PLUS · À · UN · SIMPLE · ESPOIR · LOCAL
+- **Effets sonores et musique** : dribble, crissements, dunk sur le cercle, clameur
+
+### s02p3 · 02:00.15 → 02:02.80 (2.7 s)
+
+- **Texte prononcé** : Sa taille, sa puissance, sa vision du jeu
+- **Décor** : gymnase plein, panier est, tribunes nord
+- **Personnages** : LeBron qui fonce vers le cercle, deux défenseurs blancs qui se referment sur lui, un coéquipier seul à l'opposé
+- **Actions et expressions** : sa taille, sa puissance, sa vision du jeu : il attire la défense et passe sans regarder ; le coéquipier marque
+- **Mouvement de caméra** : plan en légère contre-plongée depuis le coin, panoramique qui suit le ballon
+- **Éclairage** : projecteurs, brume
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : SA · TAILLE · SA · PUISSANCE · SA · VISION · DU · JEU
+- **Effets sonores et musique** : pas lourds, passe, double pas, filet, cris
+
+### s02p4 · 02:02.80 → 02:07.18 (4.4 s)
+
+- **Texte prononcé** : et sa technique font de lui un phénomène du basketball scolaire américain.
+- **Décor** : raquette est du gymnase, le cercle, tribunes floues derrière
+- **Personnages** : LeBron face à son défenseur, à la ligne des lancers francs
+- **Actions et expressions** : et sa technique : dribble, feinte, tir en suspension au RALENTI ; le ballon file et traverse le filet ; un phénomène du basketball scolaire
+- **Mouvement de caméra** : contre-plongée qui tourne lentement autour de lui, puis suit le ballon jusqu'au cercle
+- **Éclairage** : projecteur sur le tireur, halo doré
+- **Effets visuels** : ralenti, flashs, poussière
+- **Sous-titres affichés** : ET · SA · TECHNIQUE · FONT · DE · LUI · UN · PHÉNOMÈNE · DU · BASKETBALL · SCOLAIRE · AMÉRICAIN
+- **Effets sonores et musique** : son étiré, souffle, filet net, clameur
+
+### s02p5 · 02:07.18 → 02:12.32 (5.1 s)
+
+- **Texte prononcé** : Il joue aussi au football américain, et il est sélectionné parmi les meilleurs receveurs de l'État.
+- **Décor** : terrain de football américain la nuit : herbe rayée, lignes blanches sans chiffres, poteaux jaunes, tribune pleine, pylônes d'éclairage
+- **Personnages** : LeBron receveur (vert sapin) qui court le long de la ligne, le quart-arrière (vert et or) qui lance, deux défenseurs blancs à sa poursuite
+- **Actions et expressions** : il joue aussi au football américain : réception parfaite en pleine course, parmi les meilleurs receveurs de l'État
+- **Mouvement de caméra** : travelling latéral à hauteur d'homme qui court avec lui, légère montée à la réception
+- **Éclairage** : projecteurs blancs, nuit bleue
+- **Effets visuels** : faisceaux dans la brume, flashs dans la tribune
+- **Sous-titres affichés** : IL · JOUE · AUSSI · AU · FOOTBALL · AMÉRICAIN · ET · IL · EST · SÉLECTIONNÉ · PARMI · LES · MEILLEURS · RECEVEURS · DE · L'ÉTAT
+- **Effets sonores et musique** : foulées sur l'herbe, ballon qui siffle, réception, clameur
+
+### s02p6 · 02:12.32 → 02:17.99 (5.7 s)
+
+- **Texte prononcé** : Sur les parquets, il conduit son équipe à trois titres de champion de l'État de l'Ohio en quatre saisons.
+- **Décor** : gymnase plein, mur nord au-dessus des tribunes
+- **Personnages** : l'équipe en cercle qui saute de joie autour de LeBron, bras levés
+- **Actions et expressions** : trois titres de champion de l'État de l'Ohio : trois bannières dorées « CHAMPION » (sans année) se déroulent l'une après l'autre
+- **Mouvement de caméra** : départ serré sur le groupe, puis la caméra bascule vers le haut et s'approche des bannières
+- **Éclairage** : projecteurs dorés, halo sur les bannières
+- **Effets visuels** : confettis or et vert, éclats de lumière à chaque bannière
+- **Sous-titres affichés** : SUR · LES · PARQUETS · IL · CONDUIT · SON · ÉQUIPE · À · TROIS · TITRES · DE · CHAMPION · DE · L'ÉTAT · DE · L'OHIO · EN · QUATRE · SAISONS
+- **Effets sonores et musique** : ovation, confettis, trois coups de gong doux
+
+### s02p7 · 02:17.99 → 02:21.28 (3.3 s)
+
+- **Texte prononcé** : Il est élu trois fois meilleur joueur de lycée de l'Ohio.
+- **Décor** : table nappée de vert à liseré or au bord du terrain
+- **Personnages** : trois petits trophées dorés génériques au premier plan, LeBron souriant derrière, ses coéquipiers
+- **Actions et expressions** : élu trois fois meilleur joueur de lycée de l'Ohio : les trophées s'allument un par un
+- **Mouvement de caméra** : travelling latéral très bas le long des trophées
+- **Éclairage** : lumière chaude, halos dorés
+- **Effets visuels** : scintillements
+- **Sous-titres affichés** : IL · EST · ÉLU · TROIS · FOIS · MEILLEUR · JOUEUR · DE · LYCÉE · DE · L'OHIO
+- **Effets sonores et musique** : trois carillons, applaudissements
+
+### s02p8 · 02:21.28 → 02:24.95 (3.7 s)
+
+- **Texte prononcé** : Lors de sa troisième année de lycée, alors qu'il n'est encore qu'un adolescent,
+- **Décor** : studio photo : fond arrondi vert sapin, halo doré, boîtes à lumière sur pieds
+- **Personnages** : LeBron qui prend la pose (bras croisés, ballon sur la hanche) ; trois photographes en noir
+- **Actions et expressions** : en troisième année, encore adolescent : séance photo
+- **Mouvement de caméra** : orbite lente autour de lui, au-dessus des épaules des photographes
+- **Éclairage** : lumière de studio, contre-jour doré
+- **Effets visuels** : flashs blancs successifs
+- **Sous-titres affichés** : LORS · DE · SA · TROISIÈME · ANNÉE · DE · LYCÉE · ALORS · QU'IL · N'EST · ENCORE · QU'UN · ADOLESCENT
+- **Effets sonores et musique** : déclencheurs, flashs qui se rechargent
+
+### s02p9 · 02:24.95 → 02:28.44 (3.5 s)
+
+- **Texte prononcé** : il fait la couverture du magazine Sports Illustrated.
+- **Décor** : studio photo, fond vert et halo doré
+- **Personnages** : LeBron immobile, bras croisés ; un grand cadre blanc descend devant lui
+- **Actions et expressions** : il fait la couverture d'un magazine : le cadre de la couverture (fictive, sans logo) se pose
+- **Mouvement de caméra** : travelling avant de trois quarts
+- **Éclairage** : lumière de studio
+- **Effets visuels** : éclair blanc quand le cadre se pose
+- **Sous-titres affichés** : IL · FAIT · LA · COUVERTURE · DU · MAGAZINE · SPORTS · ILLUSTRATED
+- **Effets sonores et musique** : souffle, déclic, éclair
+
+### s02p10 · 02:28.44 → 02:34.00 (5.6 s)
+
+- **Texte prononcé** : Le magazine le présente sous un surnom qui va le suivre : The Chosen One, l'Élu.
+- **Décor** : la couverture FICTIVE vue de face : cadre blanc, fond vert, halo doré
+- **Personnages** : LeBron au centre du cadre, bras croisés, regard fixe
+- **Actions et expressions** : le magazine le présente sous un surnom : « THE CHOSEN ONE », l'Élu (le titre s'imprime en haut du cadre)
+- **Mouvement de caméra** : lent travelling avant, de face, centré
+- **Éclairage** : contre-jour doré
+- **Effets visuels** : le titre apparaît avec un léger rebond
+- **Sous-titres affichés** : LE · MAGAZINE · LE · PRÉSENTE · SOUS · UN · SURNOM · QUI · VA · LE · SUIVRE · THE · CHOSEN · ONE · L'ÉLU
+- **Effets sonores et musique** : déclic, impact sourd au titre
+
+### s02p11 · 02:34.00 → 02:37.03 (3.0 s)
+
+- **Texte prononcé** : À ce moment-là, les attentes sont déjà immenses.
+- **Décor** : gymnase comble, porte du couloir éclairée au fond, tableau de score stylisé
+- **Personnages** : LeBron qui entre sur le parquet, ses coéquipiers derrière lui en file
+- **Actions et expressions** : à ce moment-là, les attentes sont déjà immenses : tout le public est debout
+- **Mouvement de caméra** : travelling arrière en contre-plongée devant lui
+- **Éclairage** : contre-jour de la porte, projecteurs
+- **Effets visuels** : rafales de flashs dans les tribunes
+- **Sous-titres affichés** : À · CE · MOMENT-LÀ · LES · ATTENTES · SONT · DÉJÀ · IMMENSES
+- **Effets sonores et musique** : clameur qui monte, flashs, pas sur le parquet
+
+### s02p12 · 02:37.03 → 02:40.23 (3.2 s)
+
+- **Texte prononcé** : Les observateurs du basketball suivent chacun de ses matchs.
+- **Décor** : bord du terrain sud : rangée de recruteurs en costume avec carnets, caméra de télévision générique sur trépied
+- **Personnages** : les recruteurs de dos qui écrivent et suivent LeBron qui dribble sur le terrain
+- **Actions et expressions** : les observateurs du basketball suivent chacun de ses matchs
+- **Mouvement de caméra** : travelling latéral derrière les recruteurs
+- **Éclairage** : projecteurs, premier plan sombre
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : LES · OBSERVATEURS · DU · BASKETBALL · SUIVENT · CHACUN · DE · SES · MATCHS
+- **Effets sonores et musique** : stylos, rumeur, dribble
+
+### s02p13 · 02:40.23 → 02:44.10 (3.9 s)
+
+- **Texte prononcé** : Tout le monde a compris qu'un joueur exceptionnel est en train d'émerger.
+- **Décor** : sous le panier est, le cercle et le panneau au-dessus, tribunes debout
+- **Personnages** : LeBron qui s'envole au RALENTI, un adversaire qui saute trop tard
+- **Actions et expressions** : tout le monde a compris qu'un joueur exceptionnel est en train d'émerger : dunk au ralenti
+- **Mouvement de caméra** : contre-plongée depuis la ligne de fond, la caméra suit sa montée
+- **Éclairage** : halo des projecteurs derrière le cercle
+- **Effets visuels** : ralenti, flashs, poussière
+- **Sous-titres affichés** : TOUT · LE · MONDE · A · COMPRIS · QU'UN · JOUEUR · EXCEPTIONNEL · EST · EN · TRAIN · D'ÉMERGER
+- **Effets sonores et musique** : son étiré, dunk qui fait trembler le cercle, explosion de la foule
+
+### s02p14 · 02:44.10 → 02:46.93 (2.8 s)
+
+- **Texte prononcé** : LeBron choisit de ne pas passer par l'université.
+- **Décor** : le gymnase vide le soir, gradins déserts, un seul projecteur allumé au-dessus du banc
+- **Personnages** : LeBron assis seul sur le banc, le ballon à ses pieds ; il relève la tête puis se lève
+- **Actions et expressions** : il choisit de ne pas passer par l'université
+- **Mouvement de caméra** : lent travelling avant, face à lui
+- **Éclairage** : un cône de lumière chaude, le reste dans la pénombre
+- **Effets visuels** : poussière dans le faisceau
+- **Sous-titres affichés** : LEBRON · CHOISIT · DE · NE · PAS · PASSER · PAR · L'UNIVERSITÉ
+- **Effets sonores et musique** : silence de salle vide, grincement du banc, souffle
+
+### s02p15 · 02:46.93 → 02:50.76 (3.8 s)
+
+- **Texte prononcé** : En 2003, il se présente directement à la draft NBA.
+- **Décor** : la façade du lycée au crépuscule, fenêtres et lanternes allumées, ciel violet et orange
+- **Personnages** : LeBron qui sort et descend l'allée, ballon sous le bras
+- **Actions et expressions** : en 2003, il se présente directement à la draft NBA : carton « 2003 — NBA DRAFT »
+- **Mouvement de caméra** : travelling arrière devant lui
+- **Éclairage** : crépuscule, réverbères chauds
+- **Effets visuels** : carton typographique en haut de l'image
+- **Sous-titres affichés** : EN · 2003 · IL · SE · PRÉSENTE · DIRECTEMENT · À · LA · DRAFT · NBA
+- **Effets sonores et musique** : pas sur l'allée, vent du soir, rumeur lointaine de la ville
+
+### s02p16 · 02:50.76 → 02:56.53 (5.8 s)
+
+- **Texte prononcé** : Le garçon d'Akron est prêt à entrer dans le monde professionnel.
+- **Décor** : le lycée la nuit, la ville au loin et ses projecteurs qui balaient le ciel étoilé
+- **Personnages** : LeBron de dos, arrêté au bout de l'allée, qui regarde l'horizon
+- **Actions et expressions** : le garçon d'Akron est prêt à entrer dans le monde professionnel
+- **Mouvement de caméra** : grue qui part de derrière lui et monte très haut vers les projecteurs
+- **Éclairage** : nuit bleue, faisceaux blancs
+- **Effets visuels** : étoiles, fondu au noir final
+- **Sous-titres affichés** : LE · GARÇON · D'AKRON · EST · PRÊT · À · ENTRER · DANS · LE · MONDE · PROFESSIONNEL
+- **Effets sonores et musique** : vent, rumeur de foule très lointaine qui grandit
+
+## Scène 4 — Chapitre 3 : L'ascension vers la NBA  (02:56.59 → 04:16.00)
+
+> Le 26 juin 2003, les Cleveland Cavaliers sélectionnent LeBron James avec le premier choix de la draft NBA. À dix-huit ans, il passe directement du lycée à la ligue des meilleurs joueurs du monde. La pression est immense. Beaucoup attendent de lui qu'il devienne immédiatement une superstar. Et il répond rapidement. Le 29 octobre 2003, pour son tout premier match, il marque vingt-cinq points. À la fin de la saison, il est élu Rookie of the Year, le meilleur débutant de la ligue. C'est la première fois qu'un joueur de Cleveland reçoit ce trophée. Au fil des années, il devient l'un des joueurs les plus complets du championnat. Il ne se contente pas de marquer. Il distribue le ballon, prend des rebonds, défend, et organise le jeu. En 2007, il conduit Cleveland jusqu'aux finales NBA, pour la première fois de l'histoire de la franchise. Pendant ces playoffs, face à Detroit, il marque quarante-huit points dans un seul match, dont les vingt-cinq derniers points de son équipe. Mais en finale, l'aventure s'arrête face aux San Antonio Spurs, qui remportent la série quatre matchs à zéro. Cette défaite ne met pas fin à son ascension. En 2009, puis en 2010, LeBron est élu meilleur joueur de la saison régulière. Pourtant, malgré ses performances, le titre NBA lui échappe toujours. Une décision majeure va alors bouleverser sa carrière.
+
+### s03pdraft1 · 02:56.53 → 02:59.64 (3.1 s)
+
+- **Texte prononcé** : Le 26 juin 2003, les Cleveland Cavaliers
+- **Décor** : grande salle de cérémonie noire et FICTIVE : scène à liseré blanc lumineux, écran géant, pupitre générique sans logo, tables rondes nappées de blanc, public en silhouettes
+- **Personnages** : LeBron (costume clair) assis à une table avec ses proches, de loin
+- **Actions et expressions** : la soirée de la draft : l'écran géant affiche « 26 JUIN 2003 »
+- **Mouvement de caméra** : grande grue qui descend du fond de la salle vers la scène
+- **Éclairage** : salle sombre, projecteurs mobiles qui balaient le public, écran bleu
+- **Effets visuels** : flashs dans la salle, halo de l'écran
+- **Sous-titres affichés** : LE · 26 · JUIN · 2003 · LES · CLEVELAND · CAVALIERS
+- **Effets sonores et musique** : rumeur de salle, projecteurs, petit impact quand la date s'affiche
+
+### s03pdraft2 · 02:59.64 → 03:03.89 (4.3 s)
+
+- **Texte prononcé** : sélectionnent LeBron James avec le premier choix de la draft NBA.
+- **Décor** : même salle, côté de la scène
+- **Personnages** : LeBron (costume clair, ni casquette ni logo) ; ses proches qui se lèvent et applaudissent ; l'officiel au pupitre (sans parole) ; deux photographes
+- **Actions et expressions** : les projecteurs se verrouillent sur lui, il se lève, sourit, rejoint la scène et salue le public ; l'écran passe à « PREMIER CHOIX »
+- **Mouvement de caméra** : plan de trois quarts sur lui assis, puis la caméra pivote et s'élève pour le suivre jusqu'à la scène, l'écran au-dessus
+- **Éclairage** : projecteurs blancs convergents, écran doré
+- **Effets visuels** : rafales de flashs
+- **Sous-titres affichés** : SÉLECTIONNENT · LEBRON · JAMES · AVEC · LE · PREMIER · CHOIX · DE · LA · DRAFT · NBA
+- **Effets sonores et musique** : ovation, flashs, pas sur la scène
+
+### s04p20 · 03:03.89 → 03:08.53 (4.6 s)
+
+- **Texte prononcé** : À dix-huit ans, il passe directement du lycée à la ligue des meilleurs joueurs du monde.
+- **Décor** : Cleveland en hiver au crépuscule : lac gelé avec plaques de glace, rivière encaissée, ponts d'acier, tours du centre, toits enneigés, fenêtres allumées
+- **Personnages** : aucun (la ville)
+- **Actions et expressions** : LeBron arrive dans l'équipe de sa région
+- **Mouvement de caméra** : grue au-dessus du lac qui avance vers la ligne des tours
+- **Éclairage** : ciel bleu acier rosé à l'horizon, fenêtres chaudes
+- **Effets visuels** : neige qui tombe, fondu d'ouverture court
+- **Sous-titres affichés** : À · DIX-HUIT · ANS · IL · PASSE · DIRECTEMENT · DU · LYCÉE · À · LA · LIGUE · DES · MEILLEURS · JOUEURS · DU · MONDE
+- **Effets sonores et musique** : vent d'hiver, rumeur de la ville, cloche lointaine
+
+### s04p21 · 03:08.53 → 03:13.92 (5.4 s)
+
+- **Texte prononcé** : La pression est immense. Beaucoup attendent de lui qu'il devienne immédiatement une superstar.
+- **Décor** : arène de Cleveland (générique, bordeaux, or et acier), parquet clair, rond central bleu nuit, gradins sombres
+- **Personnages** : LeBron seul au centre en tenue bordeaux, photographes accroupis en arc devant lui, caméras de télévision
+- **Actions et expressions** : la pression est immense sur le jeune joueur
+- **Mouvement de caméra** : poussée lente et basse depuis derrière les photographes jusqu'à son visage
+- **Éclairage** : rampes à moitié, un projecteur de suivi sur lui
+- **Effets visuels** : flashs d'appareils en rafale
+- **Sous-titres affichés** : LA · PRESSION · EST · IMMENSE · BEAUCOUP · ATTENDENT · DE · LUI · QU'IL · DEVIENNE · IMMÉDIATEMENT · UNE · SUPERSTAR
+- **Effets sonores et musique** : déclencheurs, flashs, murmure de la salle
+
+### s04p22 · 03:13.92 → 03:17.16 (3.2 s)
+
+- **Texte prononcé** : Et il répond rapidement. Le 29 octobre 2003,
+- **Décor** : parquet de l'arène pleine, gradins bordeaux, ruban doré
+- **Personnages** : LeBron qui monte la balle en dribblant, deux coéquipiers bordeaux, deux défenseurs en blanc et sarcelle
+- **Actions et expressions** : il répond sur le terrain dès son premier match ; le carton 29 OCTOBRE 2003 apparaît
+- **Mouvement de caméra** : travelling latéral bas qui accompagne sa course
+- **Éclairage** : rampes pleines, froides
+- **Effets visuels** : flashs dans les gradins
+- **Sous-titres affichés** : ET · IL · RÉPOND · RAPIDEMENT · LE · 29 · OCTOBRE · 2003
+- **Effets sonores et musique** : rebonds du ballon, crissements, foule
+
+### s04p23 · 03:17.16 → 03:20.40 (3.2 s)
+
+- **Texte prononcé** : pour son tout premier match, il marque vingt-cinq points.
+- **Décor** : raquette bordeaux et panier est, tableau octogonal au loin
+- **Personnages** : LeBron qui perce et smashe, défenseur en blanc qui saute trop tard
+- **Actions et expressions** : il marque 25 points ; le carton 25 PTS s'affiche
+- **Mouvement de caméra** : contre-plongée sous le panier qui suit la percée puis le dunk
+- **Éclairage** : rampes pleines, ruban or qui pulse au dunk
+- **Effets visuels** : petite secousse au dunk, flashs
+- **Sous-titres affichés** : POUR · SON · TOUT · PREMIER · MATCH · IL · MARQUE · VINGT-CINQ · POINTS
+- **Effets sonores et musique** : course, dunk, arceau, clameur
+
+### s04p24 · 03:20.40 → 03:25.45 (5.1 s)
+
+- **Texte prononcé** : À la fin de la saison, il est élu Rookie of the Year, le meilleur débutant de la ligue.
+- **Décor** : centre du parquet, socle bordeaux et or, trophée doré de meilleur débutant qui apparaît
+- **Personnages** : LeBron qui s'approche du trophée
+- **Actions et expressions** : il est élu meilleur débutant de la saison ; carton ROOKIE OF THE YEAR
+- **Mouvement de caméra** : orbite lente autour du socle et du joueur
+- **Éclairage** : rampes à moitié, projecteur chaud sur le trophée
+- **Effets visuels** : halo doré qui pulse
+- **Sous-titres affichés** : À · LA · FIN · DE · LA · SAISON · IL · EST · ÉLU · ROOKIE · OF · THE · YEAR · LE · MEILLEUR · DÉBUTANT · DE · LA · LIGUE
+- **Effets sonores et musique** : carillon du trophée, applaudissements
+
+### s04p25 · 03:25.45 → 03:29.12 (3.7 s)
+
+- **Texte prononcé** : C'est la première fois qu'un joueur de Cleveland reçoit ce trophée.
+- **Décor** : centre du parquet, gradins debout
+- **Personnages** : LeBron qui lève le trophée de meilleur débutant, trois coéquipiers bordeaux qui l'applaudissent
+- **Actions et expressions** : ce titre lui revient
+- **Mouvement de caméra** : contre-plongée frontale qui glisse doucement
+- **Éclairage** : rampes pleines, ruban or vif
+- **Effets visuels** : flashs en rafale dans les gradins
+- **Sous-titres affichés** : C'EST · LA · PREMIÈRE · FOIS · QU'UN · JOUEUR · DE · CLEVELAND · REÇOIT · CE · TROPHÉE
+- **Effets sonores et musique** : ovation
+
+### s04p26 · 03:29.12 → 03:32.82 (3.7 s)
+
+- **Texte prononcé** : Au fil des années, il devient l'un des joueurs les plus complets du championnat.
+- **Décor** : tout le parquet, gradins, ruban doré, tableau octogonal
+- **Personnages** : LeBron en contre-attaque, coéquipiers bordeaux de chaque côté, deux défenseurs qui reculent
+- **Actions et expressions** : il devient l'un des meilleurs joueurs de la ligue : course à travers le terrain et dunk
+- **Mouvement de caméra** : grand plan en grue qui descend et suit la course
+- **Éclairage** : rampes pleines
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : AU · FIL · DES · ANNÉES · IL · DEVIENT · L'UN · DES · JOUEURS · LES · PLUS · COMPLETS · DU · CHAMPIONNAT
+- **Effets sonores et musique** : course, dunk, foule qui se lève
+
+### s04p27 · 03:32.82 → 03:35.81 (3.0 s)
+
+- **Texte prononcé** : Il ne se contente pas de marquer. Il distribue le ballon,
+- **Décor** : demi-terrain est, raquette bordeaux
+- **Personnages** : LeBron qui perce, trois défenseurs blancs qui se resserrent, un coéquipier démarqué à l'aile
+- **Actions et expressions** : il marque, mais il distribue aussi : passe décisive, le coéquipier tire et marque
+- **Mouvement de caméra** : panoramique qui suit le ballon du passeur au tireur puis au filet
+- **Éclairage** : rampes pleines
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : IL · NE · SE · CONTENTE · PAS · DE · MARQUER · IL · DISTRIBUE · LE · BALLON
+- **Effets sonores et musique** : passe, filet, clameur
+
+### s04p28 · 03:35.81 → 03:36.82 (1.0 s)
+
+- **Texte prononcé** : prend des rebonds,
+- **Décor** : sous le panier est, arceau et planche
+- **Personnages** : LeBron qui s'élève et capte le rebond, un défenseur blanc contre lui
+- **Actions et expressions** : il prend des rebonds
+- **Mouvement de caméra** : contre-plongée très basse, légère montée
+- **Éclairage** : rampes pleines en contre-jour
+- **Effets visuels** : petite secousse à la réception
+- **Sous-titres affichés** : PREND · DES · REBONDS
+- **Effets sonores et musique** : rebond sur l'arceau, saut, réception
+
+### s04p29 · 03:36.82 → 03:37.62 (0.8 s)
+
+- **Texte prononcé** : défend, et
+- **Décor** : demi-terrain ouest
+- **Personnages** : un adversaire en blanc qui dribble, LeBron en position défensive qui saute et contre
+- **Actions et expressions** : il défend ; le ballon part dans le décor
+- **Mouvement de caméra** : de profil, au ras du parquet, petite poussée
+- **Éclairage** : rampes pleines
+- **Effets visuels** : secousse au contre
+- **Sous-titres affichés** : DÉFEND · ET
+- **Effets sonores et musique** : contre sec, crissement, clameur
+
+### s04p30 · 03:37.62 → 03:38.72 (1.1 s)
+
+- **Texte prononcé** : organise le jeu.
+- **Décor** : demi-terrain ouest, gradins
+- **Personnages** : LeBron qui montre les placements, trois coéquipiers bordeaux qui se replacent
+- **Actions et expressions** : il organise le jeu de toute l'équipe
+- **Mouvement de caméra** : grue qui monte devant lui et découvre l'équipe
+- **Éclairage** : rampes pleines
+- **Effets visuels** : poussière lumineuse
+- **Sous-titres affichés** : ORGANISE · LE · JEU
+- **Effets sonores et musique** : appels, pas sur le parquet
+
+### s04p31 · 03:38.72 → 03:42.29 (3.6 s)
+
+- **Texte prononcé** : En 2007, il conduit Cleveland jusqu'aux finales NBA,
+- **Décor** : parquet sous les rampes, foule debout, ruban or vif, tableau qui affiche 2007
+- **Personnages** : LeBron qui mène ses coéquipiers bordeaux sur le parquet ; en face, les adversaires en noir et argent, bras croisés
+- **Actions et expressions** : en 2007, il emmène son équipe en finale ; carton 2007 — FINALES NBA
+- **Mouvement de caméra** : travelling arrière, bas, devant LeBron qui avance
+- **Éclairage** : rampes pleines, chaudes
+- **Effets visuels** : flashs en rafale
+- **Sous-titres affichés** : EN · 2007 · IL · CONDUIT · CLEVELAND · JUSQU'AUX · FINALES · NBA
+- **Effets sonores et musique** : foule qui gronde, pas, battements
+
+### s04p32 · 03:42.29 → 03:44.74 (2.4 s)
+
+- **Texte prononcé** : pour la première fois de l'histoire de la franchise.
+- **Décor** : l'arène entière vue de l'anneau supérieur : gradins pleins et debout, rampes, charpente d'acier, tableau octogonal
+- **Personnages** : les deux équipes alignées sur le parquet
+- **Actions et expressions** : une première dans l'histoire de la franchise
+- **Mouvement de caméra** : plan très large depuis le haut des gradins, lent glissement latéral
+- **Éclairage** : rampes pleines
+- **Effets visuels** : flashs dans tout l'anneau
+- **Sous-titres affichés** : POUR · LA · PREMIÈRE · FOIS · DE · L'HISTOIRE · DE · LA · FRANCHISE
+- **Effets sonores et musique** : ovation énorme
+
+### s04p33 · 03:44.74 → 03:46.88 (2.1 s)
+
+- **Texte prononcé** : Pendant ces playoffs, face à Detroit,
+- **Décor** : rond central vu du dessus
+- **Personnages** : LeBron qui dribble, encerclé par quatre défenseurs en bleu et rouge
+- **Actions et expressions** : pendant les playoffs, contre Detroit, toute la défense se resserre sur lui
+- **Mouvement de caméra** : plongée verticale qui tourne lentement et descend
+- **Éclairage** : rampes, ombres courtes
+- **Effets visuels** : vignette
+- **Sous-titres affichés** : PENDANT · CES · PLAYOFFS · FACE · À · DETROIT
+- **Effets sonores et musique** : rebonds, foule tendue
+
+### s04p34 · 03:46.88 → 03:49.54 (2.7 s)
+
+- **Texte prononcé** : il marque quarante-huit points dans un seul match,
+- **Décor** : parquet vers le panier est, raquette bordeaux
+- **Personnages** : LeBron qui s'échappe et smashe, défenseurs bleu et rouge distancés
+- **Actions et expressions** : il marque 48 points dans un match ; carton 48 PTS
+- **Mouvement de caméra** : travelling latéral rapide qui suit la percée puis se resserre sur le cercle
+- **Éclairage** : rampes pleines, ruban or qui pulse
+- **Effets visuels** : secousse au dunk, flashs
+- **Sous-titres affichés** : IL · MARQUE · QUARANTE-HUIT · POINTS · DANS · UN · SEUL · MATCH
+- **Effets sonores et musique** : course, dunk, arceau, clameur
+
+### s04p35 · 03:49.54 → 03:51.85 (2.3 s)
+
+- **Texte prononcé** : dont les vingt-cinq derniers points de son équipe.
+- **Décor** : aile est, ligne à trois points
+- **Personnages** : LeBron qui tire en reculant, défenseur bleu et rouge qui saute trop tard, deux coéquipiers bordeaux qui exultent
+- **Actions et expressions** : dont les 25 derniers points de son équipe
+- **Mouvement de caméra** : orbite autour du tireur
+- **Éclairage** : projecteurs pleins
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : DONT · LES · VINGT-CINQ · DERNIERS · POINTS · DE · SON · ÉQUIPE
+- **Effets sonores et musique** : filet, buzzer, explosion de la foule
+
+### s04p36 · 03:51.85 → 03:55.26 (3.4 s)
+
+- **Texte prononcé** : Mais en finale, l'aventure s'arrête face aux San Antonio Spurs,
+- **Décor** : parquet, ambiance plus froide
+- **Personnages** : LeBron qui perce, un adversaire en noir et argent qui le contre, coéquipiers loin
+- **Actions et expressions** : en finale, l'adversaire est plus fort : le tir est contré
+- **Mouvement de caméra** : travelling latéral qui accompagne la percée puis s'arrête au contre
+- **Éclairage** : rampes à 85 %, dominante bleue
+- **Effets visuels** : secousse au contre
+- **Sous-titres affichés** : MAIS · EN · FINALE · L'AVENTURE · S'ARRÊTE · FACE · AUX · SAN · ANTONIO · SPURS
+- **Effets sonores et musique** : contre sourd, rumeur qui retombe
+
+### s04p37 · 03:55.26 → 03:57.83 (2.6 s)
+
+- **Texte prononcé** : qui remportent la série quatre matchs à zéro.
+- **Décor** : parquet sous une lumière froide
+- **Personnages** : les adversaires en noir et argent qui fêtent leur victoire, LeBron tête basse au premier plan
+- **Actions et expressions** : ils remportent la série quatre victoires à zéro ; pastilles 0 – 1, 0 – 2, 0 – 3, 0 – 4
+- **Mouvement de caméra** : poussée lente qui s'élève au-dessus de LeBron vers les vainqueurs
+- **Éclairage** : bleue, froide
+- **Effets visuels** : vignette lourde
+- **Sous-titres affichés** : QUI · REMPORTENT · LA · SÉRIE · QUATRE · MATCHS · À · ZÉRO
+- **Effets sonores et musique** : pastilles qui tombent une à une, joie lointaine
+
+### s04p38 · 03:57.83 → 04:00.32 (2.5 s)
+
+- **Texte prononcé** : Cette défaite ne met pas fin à son ascension.
+- **Décor** : arène qui se vide, sièges bordeaux vides, rampes qui baissent
+- **Personnages** : LeBron seul au centre qui lève les yeux
+- **Actions et expressions** : cette défaite ne met pas fin à son ascension
+- **Mouvement de caméra** : départ face à lui puis montée lente vers la charpente d'acier
+- **Éclairage** : froide, un projecteur sur lui
+- **Effets visuels** : poussière dans les faisceaux
+- **Sous-titres affichés** : CETTE · DÉFAITE · NE · MET · PAS · FIN · À · SON · ASCENSION
+- **Effets sonores et musique** : salle vide, nappe grave
+
+### s04p39 · 04:00.32 → 04:05.54 (5.2 s)
+
+- **Texte prononcé** : En 2009, puis en 2010, LeBron est élu meilleur joueur de la saison régulière.
+- **Décor** : centre du parquet dans la pénombre, deux socles avec plaques 2009 et 2010
+- **Personnages** : LeBron fier entre les deux socles
+- **Actions et expressions** : il est élu meilleur joueur de la saison en 2009 puis en 2010 : chaque trophée s'allume à son tour
+- **Mouvement de caméra** : travelling latéral lent devant lui
+- **Éclairage** : deux projecteurs chauds qui s'allument
+- **Effets visuels** : halos dorés, scintillement
+- **Sous-titres affichés** : EN · 2009 · PUIS · EN · 2010 · LEBRON · EST · ÉLU · MEILLEUR · JOUEUR · DE · LA · SAISON · RÉGULIÈRE
+- **Effets sonores et musique** : deux coups de lumière, carillons, applaudissements
+
+### s04p40 · 04:05.54 → 04:10.13 (4.6 s)
+
+- **Texte prononcé** : Pourtant, malgré ses performances, le titre NBA lui échappe toujours.
+- **Décor** : socle vide dans la pénombre, au-dessus la silhouette transparente d'une coupe
+- **Personnages** : LeBron de dos qui regarde le socle
+- **Actions et expressions** : pourtant, le titre lui échappe : la coupe fantôme s'efface
+- **Mouvement de caméra** : par-dessus son épaule, poussée lente vers le socle
+- **Éclairage** : un seul projecteur sur le socle
+- **Effets visuels** : coupe translucide qui disparaît
+- **Sous-titres affichés** : POURTANT · MALGRÉ · SES · PERFORMANCES · LE · TITRE · NBA · LUI · ÉCHAPPE · TOUJOURS
+- **Effets sonores et musique** : nappe grave, souffle
+
+### s04p41 · 04:10.13 → 04:11.73 (1.6 s)
+
+- **Texte prononcé** : Une décision majeure va
+- **Décor** : arène entière, rampes de lumière au plafond
+- **Personnages** : LeBron tête basse, minuscule au centre
+- **Actions et expressions** : une question demeure : les rampes s'éteignent une à une
+- **Mouvement de caméra** : plan large frontal qui recule lentement
+- **Éclairage** : de pleine à presque noire
+- **Effets visuels** : halos qui meurent
+- **Sous-titres affichés** : UNE · DÉCISION · MAJEURE · VA
+- **Effets sonores et musique** : lampes qui claquent une à une
+
+### s04p42 · 04:11.73 → 04:15.94 (4.2 s)
+
+- **Texte prononcé** : alors bouleverser sa carrière.
+- **Décor** : extérieur de nuit, hiver : façade vitrée de l'arène avec bandeaux or et bordeaux, place enneigée, route du sud bordée de lampadaires
+- **Personnages** : aucun
+- **Actions et expressions** : alors, la façade s'éteint ; la caméra quitte Cleveland vers le sud
+- **Mouvement de caméra** : face à la façade, puis glissement et longue fuite au-dessus de la route du sud
+- **Éclairage** : nuit bleue, lampadaires
+- **Effets visuels** : neige, fondu au noir
+- **Sous-titres affichés** : ALORS · BOULEVERSER · SA · CARRIÈRE
+- **Effets sonores et musique** : vent, lampes qui s'éteignent, nappe
+
+## Scène 5 — Chapitre 4 : Miami et les premiers titres  (04:16.00 → 05:32.63)
+
+> Le 8 juillet 2010, lors d'une émission spéciale en direct à la télévision, appelée The Decision, LeBron annonce qu'il quitte Cleveland pour rejoindre le Miami Heat. La réaction est énorme. À Cleveland, beaucoup de supporters se sentent trahis. Certains brûlent son maillot en public. À Miami, LeBron rejoint Dwyane Wade et Chris Bosh. L'équipe devient immédiatement l'une des plus attendues de la NBA. Mais la première saison ne se termine pas comme prévu. En 2011, Miami atteint les finales, et perd contre les Dallas Mavericks. LeBron essuie de nombreuses critiques. Cette défaite devient un épisode important de son parcours. Il doit répondre sur le terrain. Et il le fait. En 2012, Miami remporte le championnat NBA face à Oklahoma City. LeBron est élu meilleur joueur des finales pour la première fois. En 2013, le Heat conserve son titre en battant San Antonio, au terme d'une série en sept matchs. LeBron remporte son deuxième championnat consécutif, et cette même année, son quatrième trophée de meilleur joueur de la saison régulière. Il a enfin accompli ce qu'il cherchait depuis ses débuts : devenir champion NBA. Mais son histoire avec Cleveland n'est pas terminée.
+
+### s05pD01 · 04:15.94 → 04:22.25 (6.3 s)
+
+- **Texte prononcé** : Le 8 juillet 2010, lors d'une émission spéciale en direct à la télévision, appelée The Decision,
+- **Décor** : plateau de télévision générique (aucun logo de chaîne), estrade ronde bordée de bleu, deux hauts tabourets, caméras sur pied, grand mur d'écran « 8 JUILLET 2010 » puis « THE DECISION »
+- **Personnages** : LeBron en civil (costume bleu nuit) assis face à un animateur générique, deux cadreurs
+- **Actions et expressions** : l'émission spéciale en direct
+- **Mouvement de caméra** : travelling avant depuis l'arrière des caméras, plan d'ensemble
+- **Éclairage** : projecteurs chauds sur l'estrade, fond bleu
+- **Effets visuels** : le titre de l'émission apparaît sur l'écran
+- **Sous-titres affichés** : LE · 8 · JUILLET · 2010 · LORS · D'UNE · ÉMISSION · SPÉCIALE · EN · DIRECT · À · LA · TÉLÉVISION · APPELÉE · THE · DECISION
+- **Effets sonores et musique** : rumeur de plateau, projecteur qui s'allume
+
+### s05pD02 · 04:22.25 → 04:26.46 (4.2 s)
+
+- **Texte prononcé** : LeBron annonce qu'il quitte Cleveland pour rejoindre le Miami Heat.
+- **Décor** : le plateau, derrière LeBron le mur d'écran bordeaux qui bascule, bande après bande, en noir et rouge
+- **Personnages** : LeBron en civil, assis, calme, l'animateur de dos
+- **Actions et expressions** : il annonce qu'il quitte Cleveland pour Miami
+- **Mouvement de caméra** : lente poussée vers lui, plan rapproché de trois quarts
+- **Éclairage** : chaude sur lui, puis reflets rouges
+- **Effets visuels** : bascule du panneau
+- **Sous-titres affichés** : LEBRON · ANNONCE · QU'IL · QUITTE · CLEVELAND · POUR · REJOINDRE · LE · MIAMI · HEAT
+- **Effets sonores et musique** : silence de plateau, bascule
+
+### s05pD03 · 04:26.46 → 04:31.64 (5.2 s)
+
+- **Texte prononcé** : La réaction est énorme. À Cleveland, beaucoup de supporters se sentent trahis.
+- **Décor** : rue de Cleveland la nuit, façades de briques, réverbères orangés, vitrine de télévisions bleutées
+- **Personnages** : supporters génériques en bordeaux et or, de dos devant la vitrine, qui se détournent un à un, déçus, certains s'en vont
+- **Actions et expressions** : la réaction, le sentiment de trahison
+- **Mouvement de caméra** : lent travelling avant depuis la chaussée
+- **Éclairage** : vitrine bleue, réverbères
+- **Effets visuels** : écrans qui scintillent
+- **Sous-titres affichés** : LA · RÉACTION · EST · ÉNORME · À · CLEVELAND · BEAUCOUP · DE · SUPPORTERS · SE · SENTENT · TRAHIS
+- **Effets sonores et musique** : rue de nuit, voiture au loin
+
+### s05pD04 · 04:31.64 → 04:34.08 (2.4 s)
+
+- **Texte prononcé** : Certains brûlent son maillot en public.
+- **Décor** : le trottoir, un baril métallique
+- **Personnages** : silhouettes de supporters autour du feu
+- **Actions et expressions** : un maillot bordeaux GÉNÉRIQUE (sans numéro ni inscription) brûle dans le baril : petites flammes stylisées, étincelles, fumée
+- **Mouvement de caméra** : contre-plongée, poussée lente vers le baril
+- **Éclairage** : orange du feu sur les visages
+- **Effets visuels** : étincelles, fumée
+- **Sous-titres affichés** : CERTAINS · BRÛLENT · SON · MAILLOT · EN · PUBLIC
+- **Effets sonores et musique** : crépitement, embrasement
+
+### s05pD05 · 04:34.08 → 04:36.57 (2.5 s)
+
+- **Texte prononcé** : À Miami, LeBron rejoint Dwyane Wade
+- **Décor** : Miami de nuit vue du ciel : océan, plage, promenade de palmiers, hôtels Art déco aux néons roses et turquoise, arène noir et rouge sur le front de mer
+- **Personnages** : aucun
+- **Actions et expressions** : l'arrivée à Miami
+- **Mouvement de caméra** : vol au-dessus de l'océan vers la côte et l'arène
+- **Éclairage** : nuit violette, néons
+- **Effets visuels** : lune, reflets
+- **Sous-titres affichés** : À · MIAMI · LEBRON · REJOINT · DWYANE · WADE
+- **Effets sonores et musique** : vagues, néons qui grésillent, survol
+
+### s05pD06 · 04:36.57 → 04:41.87 (5.3 s)
+
+- **Texte prononcé** : et Chris Bosh. L'équipe devient immédiatement l'une des plus attendues de la NBA.
+- **Décor** : le tunnel des joueurs de l'arène noir et rouge, fumée, lumière blanche au fond
+- **Personnages** : deux joueurs en noir (silhouettes génériques) attendent ; LeBron (noir, bandeau rouge) les rejoint ; les trois sortent ensemble
+- **Actions et expressions** : les trois joueurs se réunissent ; l'équipe la plus attendue
+- **Mouvement de caméra** : contre-plongée sur le parquet, recul lent pendant qu'ils avancent
+- **Éclairage** : contre-jour, puis la salle s'illumine
+- **Effets visuels** : fumée, éclair des projecteurs
+- **Sous-titres affichés** : ET · CHRIS · BOSH · L'ÉQUIPE · DEVIENT · IMMÉDIATEMENT · L'UNE · DES · PLUS · ATTENDUES · DE · LA · NBA
+- **Effets sonores et musique** : foule qui gronde, projecteurs
+
+### s05pD07 · 04:41.87 → 04:45.16 (3.3 s)
+
+- **Texte prononcé** : Mais la première saison ne se termine pas comme prévu.
+- **Décor** : l'arène pleine, noir et rouge
+- **Personnages** : LeBron dribble et tire, défenseur générique bleu marine, joueurs des deux équipes
+- **Actions et expressions** : le tir touche le cercle et ressort ; la saison ne finit pas comme prévu
+- **Mouvement de caméra** : grue qui descend vers l'action
+- **Éclairage** : chaude, puis plus froide
+- **Effets visuels** : rebond sur le cercle
+- **Sous-titres affichés** : MAIS · LA · PREMIÈRE · SAISON · NE · SE · TERMINE · PAS · COMME · PRÉVU
+- **Effets sonores et musique** : dribbles, cercle, soupir de la salle
+
+### s05pD08 · 04:45.16 → 04:50.13 (5.0 s)
+
+- **Texte prononcé** : En 2011, Miami atteint les finales, et perd contre les Dallas Mavericks.
+- **Décor** : le tableau « 2011 », puis le parquet
+- **Personnages** : adversaires génériques bleu marine qui fêtent leur titre au centre ; LeBron s'éloigne, mains sur les hanches ; coéquipiers abattus
+- **Actions et expressions** : la défaite en finale
+- **Mouvement de caméra** : contre-plongée sur le tableau, puis bascule vers le bas et LeBron au premier plan
+- **Éclairage** : froide
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : EN · 2011 · MIAMI · ATTEINT · LES · FINALES · ET · PERD · CONTRE · LES · DALLAS · MAVERICKS
+- **Effets sonores et musique** : coup grave, la salle se tait, déception
+
+### s05pD09 · 04:50.13 → 04:52.69 (2.6 s)
+
+- **Texte prononcé** : LeBron essuie de nombreuses critiques.
+- **Décor** : l'arène plongée dans le noir
+- **Personnages** : LeBron seul au centre, mains sur la tête
+- **Actions et expressions** : les critiques : des pages de journaux ILLISIBLES (rectangles gris) tourbillonnent autour de lui, flashs d'appareils
+- **Mouvement de caméra** : orbite lente autour de lui
+- **Éclairage** : un seul faisceau froid
+- **Effets visuels** : journaux, flashs
+- **Sous-titres affichés** : LEBRON · ESSUIE · DE · NOMBREUSES · CRITIQUES
+- **Effets sonores et musique** : froissements, déclics, flashs
+
+### s05pD10 · 04:52.69 → 04:55.89 (3.2 s)
+
+- **Texte prononcé** : Cette défaite devient un épisode important de son parcours.
+- **Décor** : l'arène vide, sièges sans spectateurs, lumières basses
+- **Personnages** : LeBron assis seul sur le banc, avant-bras sur les genoux
+- **Actions et expressions** : un épisode important de son parcours
+- **Mouvement de caméra** : long travelling latéral depuis le parquet
+- **Éclairage** : un faisceau sur le banc
+- **Effets visuels** : poussière dans le faisceau
+- **Sous-titres affichés** : CETTE · DÉFAITE · DEVIENT · UN · ÉPISODE · IMPORTANT · DE · SON · PARCOURS
+- **Effets sonores et musique** : arène vide, écho
+
+### s05pD11 · 04:55.89 → 04:58.88 (3.0 s)
+
+- **Texte prononcé** : Il doit répondre sur le terrain. Et il le fait.
+- **Décor** : la salle vide, lumières à moitié allumées
+- **Personnages** : LeBron (noir, bandeau rouge) seul à l'entraînement
+- **Actions et expressions** : il dribble, tire, panier propre
+- **Mouvement de caméra** : travelling qui le suit de dos, au ras du parquet, vers le panier
+- **Éclairage** : demi-jour
+- **Effets visuels** : filet qui ondule
+- **Sous-titres affichés** : IL · DOIT · RÉPONDRE · SUR · LE · TERRAIN · ET · IL · LE · FAIT
+- **Effets sonores et musique** : dribbles qui résonnent, filet
+
+### s05pD12 · 04:58.88 → 05:03.94 (5.1 s)
+
+- **Texte prononcé** : En 2012, Miami remporte le championnat NBA face à Oklahoma City.
+- **Décor** : le tableau « 2012 », puis « CHAMPION » ; l'arène noir et rouge en liesse
+- **Personnages** : les joueurs en noir sautent et s'étreignent ; adversaires génériques bleu et orange abattus
+- **Actions et expressions** : le premier titre
+- **Mouvement de caméra** : contre-plongée sur le tableau, puis grue qui descend sur le parquet
+- **Éclairage** : rouge, or
+- **Effets visuels** : confettis noirs, rouges, or ; flashs
+- **Sous-titres affichés** : EN · 2012 · MIAMI · REMPORTE · LE · CHAMPIONNAT · NBA · FACE · À · OKLAHOMA · CITY
+- **Effets sonores et musique** : sirène, rugissement, confettis
+
+### s05pD13 · 05:03.94 → 05:07.68 (3.7 s)
+
+- **Texte prononcé** : LeBron est élu meilleur joueur des finales pour la première fois.
+- **Décor** : le parquet sous les confettis
+- **Personnages** : LeBron brandit un trophée générique (ballon doré sur un socle) ; coéquipiers qui applaudissent
+- **Actions et expressions** : meilleur joueur des finales pour la première fois
+- **Mouvement de caméra** : orbite basse en contre-plongée
+- **Éclairage** : rouge et or
+- **Effets visuels** : confettis, flashs
+- **Sous-titres affichés** : LEBRON · EST · ÉLU · MEILLEUR · JOUEUR · DES · FINALES · POUR · LA · PREMIÈRE · FOIS
+- **Effets sonores et musique** : ovation, flashs
+
+### s05pD14 · 05:07.68 → 05:11.81 (4.1 s)
+
+- **Texte prononcé** : En 2013, le Heat conserve son titre en battant San Antonio,
+- **Décor** : le tableau « 2013 », puis le parquet
+- **Personnages** : LeBron tire en suspension face à un défenseur générique argent et noir
+- **Actions et expressions** : la deuxième finale gagnée
+- **Mouvement de caméra** : contre-plongée sur la face sud du tableau, bascule, puis plan latéral du tir (LeBron à gauche, le panier à droite)
+- **Éclairage** : rouge et blanche
+- **Effets visuels** : filet
+- **Sous-titres affichés** : EN · 2013 · LE · HEAT · CONSERVE · SON · TITRE · EN · BATTANT · SAN · ANTONIO
+- **Effets sonores et musique** : dribbles, filet, clameur
+
+### s05pD15 · 05:11.81 → 05:15.39 (3.6 s)
+
+- **Texte prononcé** : au terme d'une série en sept matchs. LeBron remporte son
+- **Décor** : le tableau de près : « 2013 », sept pastilles qui s'allument une à une (cinq claires neutres, puis les matchs 6 et 7 en rouge), puis « 4 – 3 »
+- **Personnages** : aucun
+- **Actions et expressions** : une série en sept matchs
+- **Mouvement de caméra** : travelling latéral devant le tableau
+- **Éclairage** : LED rouges
+- **Effets visuels** : éclat du score
+- **Sous-titres affichés** : AU · TERME · D'UNE · SÉRIE · EN · SEPT · MATCHS · LEBRON · REMPORTE · SON
+- **Effets sonores et musique** : une note par pastille, coup sur « 4 – 3 », rugissement
+
+### s05pD16 · 05:15.39 → 05:18.29 (2.9 s)
+
+- **Texte prononcé** : deuxième championnat consécutif, et cette même année,
+- **Décor** : deux coupes dorées génériques sur un podium rouge, plaques « 2012 » et « 2013 »
+- **Personnages** : LeBron derrière, bras levés ; coéquipiers qui sautent
+- **Actions et expressions** : deux titres consécutifs
+- **Mouvement de caméra** : contre-plongée, poussée lente vers les coupes
+- **Éclairage** : or
+- **Effets visuels** : confettis
+- **Sous-titres affichés** : DEUXIÈME · CHAMPIONNAT · CONSÉCUTIF · ET · CETTE · MÊME · ANNÉE
+- **Effets sonores et musique** : ovation, tintements
+
+### s05pD17 · 05:18.29 → 05:21.70 (3.4 s)
+
+- **Texte prononcé** : son quatrième trophée de meilleur joueur de la saison régulière.
+- **Décor** : l'arène dans le noir, quatre piédestaux rouges, statuettes dorées génériques, plaques « 2009 », « 2010 », « 2012 », « 2013 »
+- **Personnages** : aucun
+- **Actions et expressions** : le quatrième trophée de la saison s'allume
+- **Mouvement de caméra** : poussée lente et latérale vers le quatrième
+- **Éclairage** : faisceaux dorés
+- **Effets visuels** : éclat
+- **Sous-titres affichés** : SON · QUATRIÈME · TROPHÉE · DE · MEILLEUR · JOUEUR · DE · LA · SAISON · RÉGULIÈRE
+- **Effets sonores et musique** : quatre tintements
+
+### s05pD18 · 05:21.70 → 05:27.18 (5.5 s)
+
+- **Texte prononcé** : Il a enfin accompli ce qu'il cherchait depuis ses débuts : devenir champion NBA.
+- **Décor** : l'arène dans la pénombre, poussière d'or dans un faisceau
+- **Personnages** : LeBron seul au centre, la coupe générique levée
+- **Actions et expressions** : il est devenu champion NBA
+- **Mouvement de caméra** : orbite lente en contre-plongée
+- **Éclairage** : faisceau doré
+- **Effets visuels** : poussière d'or, halo
+- **Sous-titres affichés** : IL · A · ENFIN · ACCOMPLI · CE · QU'IL · CHERCHAIT · DEPUIS · SES · DÉBUTS · DEVENIR · CHAMPION · NBA
+- **Effets sonores et musique** : nappe grave, applaudissements lointains
+
+### s05pD19 · 05:27.18 → 05:32.57 (5.4 s)
+
+- **Texte prononcé** : Mais son histoire avec Cleveland n'est pas terminée.
+- **Décor** : Miami de nuit, l'arène du front de mer, les hôtels Art déco, la chaussée sur l'eau
+- **Personnages** : une voiture qui part vers le nord
+- **Actions et expressions** : les lumières de l'arène s'éteignent, puis les néons ; la route vers le nord
+- **Mouvement de caméra** : panoramique de l'arène vers la chaussée, la voiture s'éloigne
+- **Éclairage** : nuit, puis presque noir
+- **Effets visuels** : extinction, fondu au noir
+- **Sous-titres affichés** : MAIS · SON · HISTOIRE · AVEC · CLEVELAND · N'EST · PAS · TERMINÉE
+- **Effets sonores et musique** : extinction, voiture qui s'éloigne, vagues
+
+## Scène 6 — Chapitre 5 : Le retour à Cleveland  (05:32.63 → 06:44.88)
+
+> Le 11 juillet 2014, LeBron annonce une nouvelle décision : il retourne à Cleveland. Son objectif est clair : offrir un championnat à la région où il a grandi. Les Cavaliers atteignent les finales NBA dès 2015, mais ils s'inclinent face aux Golden State Warriors. L'année suivante, les deux équipes se retrouvent en finale. Golden State mène la série trois victoires à une. Cleveland est au bord de l'élimination. Mais l'équipe de LeBron réalise une remontée historique. Les Cavaliers gagnent le cinquième match. Puis le sixième. Tout se joue sur un septième match, chez les Warriors. À moins de deux minutes de la fin, le score est à égalité. Golden State part en contre-attaque, et LeBron surgit derrière Andre Iguodala pour contrer son tir. Le 19 juin 2016, Cleveland gagne quatre-vingt-treize à quatre-vingt-neuf, et remporte la série quatre victoires à trois. C'est le premier titre de l'histoire de la franchise. Et c'est la fin d'une longue attente : depuis cinquante-deux ans, aucune équipe professionnelle de Cleveland n'avait gagné de championnat. LeBron est élu meilleur joueur des finales. Il ne s'agit plus seulement de gagner un championnat. Il s'agit de ramener un trophée à la maison.
+
+### s06p20 · 05:32.57 → 05:38.21 (5.6 s)
+
+- **Texte prononcé** : Le 11 juillet 2014, LeBron annonce une nouvelle décision : il retourne à Cleveland.
+- **Décor** : Cleveland en été, soir doré : rivière, pont à treillis d'acier rouillé, tours du centre au fond, arbres verts
+- **Personnages** : LeBron en tenue bordeaux qui traverse le pont à pied vers la ville
+- **Actions et expressions** : 2014, il revient à Cleveland ; carton 2014 — CLEVELAND
+- **Mouvement de caméra** : grue qui descend sur la rivière puis se place derrière lui, la ville devant
+- **Éclairage** : soleil bas orangé, fenêtres qui s'allument
+- **Effets visuels** : fondu d'entrée
+- **Sous-titres affichés** : LE · 11 · JUILLET · 2014 · LEBRON · ANNONCE · UNE · NOUVELLE · DÉCISION · IL · RETOURNE · À · CLEVELAND
+- **Effets sonores et musique** : ville d'été, vent léger, pas sur l'acier
+
+### s06p21 · 05:38.21 → 05:43.01 (4.8 s)
+
+- **Texte prononcé** : Son objectif est clair : offrir un championnat à la région où il a grandi.
+- **Décor** : place de l'arène pleine de monde, façade vitrée de l'arène, tours autour
+- **Personnages** : LeBron qui remonte l'allée centrale, la foule qui lève les bras de chaque côté
+- **Actions et expressions** : la ville l'accueille ; l'arène se rallume
+- **Mouvement de caméra** : derrière lui, puis grue qui monte pour révéler la place et la ville
+- **Éclairage** : soir, bandeaux or de l'arène qui se rallument
+- **Effets visuels** : flashs de téléphones
+- **Sous-titres affichés** : SON · OBJECTIF · EST · CLAIR · OFFRIR · UN · CHAMPIONNAT · À · LA · RÉGION · OÙ · IL · A · GRANDI
+- **Effets sonores et musique** : foule qui acclame, bandeaux qui s'allument
+
+### s06p22 · 05:43.01 → 05:46.34 (3.3 s)
+
+- **Texte prononcé** : Les Cavaliers atteignent les finales NBA dès 2015,
+- **Décor** : l'arène pleine, ruban or, tableau qui affiche 2015
+- **Personnages** : LeBron qui perce et tire, défenseurs en bleu et or
+- **Actions et expressions** : en 2015, il atteint la finale ; carton 2015 — FINALES NBA
+- **Mouvement de caméra** : travelling latéral qui suit la percée
+- **Éclairage** : rampes pleines
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : LES · CAVALIERS · ATTEIGNENT · LES · FINALES · NBA · DÈS · 2015
+- **Effets sonores et musique** : foule, rebonds, filet
+
+### s06p23 · 05:46.34 → 05:49.33 (3.0 s)
+
+- **Texte prononcé** : mais ils s'inclinent face aux Golden State Warriors.
+- **Décor** : parquet sous une lumière froide
+- **Personnages** : les adversaires en bleu et or qui fêtent, LeBron les mains sur les genoux
+- **Actions et expressions** : mais il perd la finale
+- **Mouvement de caméra** : orbite lente autour de lui, les vainqueurs en arrière-plan
+- **Éclairage** : froide, bleue
+- **Effets visuels** : vignette
+- **Sous-titres affichés** : MAIS · ILS · S'INCLINENT · FACE · AUX · GOLDEN · STATE · WARRIORS
+- **Effets sonores et musique** : joie adverse lointaine, nappe grave
+
+### s06pD01 · 05:49.33 → 05:52.36 (3.0 s)
+
+- **Texte prononcé** : L'année suivante, les deux équipes se retrouvent en finale.
+- **Décor** : arène adverse elliptique bleu et or, cuvette pleine, coursive lumineuse, cube de tableau « 2016 », lumière froide bleutée
+- **Personnages** : les deux équipes face à face au rond central (bordeaux contre bleu et or)
+- **Actions et expressions** : l'année suivante, les deux mêmes équipes en finale
+- **Mouvement de caméra** : grue qui descend d'un angle haut vers le rond central, plan d'ensemble
+- **Éclairage** : faisceaux froids, brume bleue
+- **Effets visuels** : flashs dans les tribunes
+- **Sous-titres affichés** : L'ANNÉE · SUIVANTE · LES · DEUX · ÉQUIPES · SE · RETROUVENT · EN · FINALE
+- **Effets sonores et musique** : foule adverse électrique
+
+### s06pD02 · 05:52.36 → 05:55.26 (2.9 s)
+
+- **Texte prononcé** : Golden State mène la série trois victoires à une.
+- **Décor** : le cube du tableau vu d'en bas, deux plaques de couleur (bordeaux, bleu-or) et leurs pastilles, anneaux de LED
+- **Personnages** : aucun
+- **Actions et expressions** : la série affiche « 1 – 3 »
+- **Mouvement de caméra** : contre-plongée sur le tableau, léger travelling latéral
+- **Éclairage** : froide
+- **Effets visuels** : éclat du chiffre
+- **Sous-titres affichés** : GOLDEN · STATE · MÈNE · LA · SÉRIE · TROIS · VICTOIRES · À · UNE
+- **Effets sonores et musique** : rumeur, coup grave sur « 1 – 3 »
+
+### s06pD03 · 05:55.26 → 05:57.83 (2.6 s)
+
+- **Texte prononcé** : Cleveland est au bord de l'élimination.
+- **Décor** : le parquet, l'arène floue derrière lui, adversaires qui célèbrent au loin
+- **Personnages** : LeBron (bordeaux, bandeau blanc), penché, mains sur les genoux, tête basse ; coéquipiers mains sur les hanches
+- **Actions et expressions** : au bord de l'élimination
+- **Mouvement de caméra** : poussée lente vers lui, plan moyen, profondeur de champ simulée
+- **Éclairage** : bleu froid
+- **Effets visuels** : bokeh
+- **Sous-titres affichés** : CLEVELAND · EST · AU · BORD · DE · L'ÉLIMINATION
+- **Effets sonores et musique** : cœur, foule adverse
+
+### s06pD04 · 05:57.83 → 06:01.12 (3.3 s)
+
+- **Texte prononcé** : Mais l'équipe de LeBron réalise une remontée historique.
+- **Décor** : le parquet, faisceaux au-dessus
+- **Personnages** : LeBron qui se redresse, quatre coéquipiers bordeaux qui l'entourent, mains jointes au centre
+- **Actions et expressions** : le début d'une remontée historique
+- **Mouvement de caméra** : orbite basse en contre-plongée autour du groupe
+- **Éclairage** : le froid se réchauffe légèrement
+- **Effets visuels** : bokeh
+- **Sous-titres affichés** : MAIS · L'ÉQUIPE · DE · LEBRON · RÉALISE · UNE · REMONTÉE · HISTORIQUE
+- **Effets sonores et musique** : rumeur qui monte
+
+### s06pD05 · 06:01.12 → 06:04.74 (3.6 s)
+
+- **Texte prononcé** : Les Cavaliers gagnent le cinquième match. Puis le sixième.
+- **Décor** : le tableau de près, deux plaques de couleur, pastilles bordeaux qui s'allument
+- **Personnages** : aucun
+- **Actions et expressions** : « 2 – 3 », puis « 3 – 3 »
+- **Mouvement de caméra** : travelling latéral rapproché devant le tableau
+- **Éclairage** : LED or et bleues
+- **Effets visuels** : éclat à chaque victoire
+- **Sous-titres affichés** : LES · CAVALIERS · GAGNENT · LE · CINQUIÈME · MATCH · PUIS · LE · SIXIÈME
+- **Effets sonores et musique** : deux coups clairs
+
+### s06pD06 · 06:04.74 → 06:07.94 (3.2 s)
+
+- **Texte prononcé** : Tout se joue sur un septième match, chez les Warriors.
+- **Décor** : « MATCH 7 » sur le tableau, puis toute l'arène adverse debout, mer de supporters or et bleu
+- **Personnages** : les joueurs minuscules au rond central
+- **Actions et expressions** : tout se joue sur un septième match, chez l'adversaire
+- **Mouvement de caméra** : recul et montée depuis le tableau jusqu'à une plongée vertigineuse
+- **Éclairage** : froide, coursive lumineuse
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : TOUT · SE · JOUE · SUR · UN · SEPTIÈME · MATCH · CHEZ · LES · WARRIORS
+- **Effets sonores et musique** : foule adverse qui gronde
+
+### s06pD07 · 06:07.94 → 06:11.47 (3.5 s)
+
+- **Texte prononcé** : À moins de deux minutes de la fin, le score est à égalité.
+- **Décor** : le tableau, horloge rouge sous les deux minutes, plaques de couleur, puis le parquet où Cleveland attaque
+- **Personnages** : joueurs en attaque placée, meneur bordeaux qui dribble
+- **Actions et expressions** : « 89 – 89 », égalité dans les deux dernières minutes
+- **Mouvement de caméra** : contre-plongée sur le tableau puis bascule vers le bas, vers le jeu
+- **Éclairage** : froide, tendue
+- **Effets visuels** : éclat sur « 89 – 89 »
+- **Sous-titres affichés** : À · MOINS · DE · DEUX · MINUTES · DE · LA · FIN · LE · SCORE · EST · À · ÉGALITÉ
+- **Effets sonores et musique** : tension, cœur, dribbles
+
+### s06pD08 · 06:11.47 → 06:14.67 (3.2 s)
+
+- **Texte prononcé** : Golden State part en contre-attaque, et LeBron surgit derrière
+- **Décor** : le parquet qui file, tribunes floues
+- **Personnages** : l'attaquant adverse (bleu et or) qui file en dribble vers le panier de droite ; LeBron (bordeaux) qui surgit derrière et accélère
+- **Actions et expressions** : contre-attaque adverse, LeBron lancé à sa poursuite
+- **Mouvement de caméra** : travelling latéral au ras du parquet qui suit l'attaquant, LeBron entre par la gauche au premier plan
+- **Éclairage** : froide
+- **Effets visuels** : légère secousse
+- **Sous-titres affichés** : GOLDEN · STATE · PART · EN · CONTRE-ATTAQUE · ET · LEBRON · SURGIT · DERRIÈRE
+- **Effets sonores et musique** : dribbles rapides, pas de course, souffle de la foule
+
+### s06pD09 · 06:14.67 → 06:17.16 (2.5 s)
+
+- **Texte prononcé** : Andre Iguodala pour contrer son tir.
+- **Décor** : le panier de droite, planche et cercle orange, la salle assombrie, un faisceau blanc sur l'action
+- **Personnages** : l'attaquant (bleu et or) qui monte au lay-up ; LeBron (bordeaux) qui vole derrière lui, bras tendu
+- **Actions et expressions** : au ralenti, la main de LeBron stoppe le ballon, qui repart
+- **Mouvement de caméra** : contre-plongée sous le panier, lente dérive latérale
+- **Éclairage** : faisceau blanc, salle sombre
+- **Effets visuels** : RALENTI, traînée du ballon, éclair blanc au contact
+- **Sous-titres affichés** : ANDRE · IGUODALA · POUR · CONTRER · SON · TIR
+- **Effets sonores et musique** : ralenti, coup sec du contre
+
+### s06pD10 · 06:17.16 → 06:21.87 (4.7 s)
+
+- **Texte prononcé** : Le 19 juin 2016, Cleveland gagne quatre-vingt-treize à quatre-vingt-neuf,
+- **Décor** : le tableau qui affiche « 19 JUIN 2016 », puis le score « 93 – 89 » et l'horloge à zéro
+- **Personnages** : aucun
+- **Actions et expressions** : Cleveland gagne 93 à 89
+- **Mouvement de caméra** : poussée lente en contre-plongée vers le tableau
+- **Éclairage** : froide qui commence à s'éclaircir
+- **Effets visuels** : éclat sur le score
+- **Sous-titres affichés** : LE · 19 · JUIN · 2016 · CLEVELAND · GAGNE · QUATRE-VINGT-TREIZE · À · QUATRE-VINGT-NEUF
+- **Effets sonores et musique** : foule adverse qui se tait, coup grave
+
+### s06pD11 · 06:21.87 → 06:24.55 (2.7 s)
+
+- **Texte prononcé** : et remporte la série quatre victoires à trois.
+- **Décor** : la sirène, « 4 – 3 » sur le tableau, pluie de confettis bordeaux et or, faisceaux qui balaient la salle
+- **Personnages** : les joueurs de Cleveland qui courent et sautent au centre, adversaires abattus
+- **Actions et expressions** : Cleveland remporte la série quatre victoires à trois
+- **Mouvement de caméra** : depuis les tribunes, le tableau « 4 – 3 » au-dessus de la salle en liesse, lente poussée
+- **Éclairage** : explosion bordeaux et or
+- **Effets visuels** : confettis, flashs
+- **Sous-titres affichés** : ET · REMPORTE · LA · SÉRIE · QUATRE · VICTOIRES · À · TROIS
+- **Effets sonores et musique** : sirène, rugissement, confettis
+
+### s06pD12 · 06:24.55 → 06:27.35 (2.8 s)
+
+- **Texte prononcé** : C'est le premier titre de l'histoire de la franchise.
+- **Décor** : le parquet sous les confettis bordeaux et or, faisceaux chauds
+- **Personnages** : LeBron à genoux, visage dans les mains ; ses coéquipiers l'entourent et l'étreignent
+- **Actions et expressions** : le premier titre de l'histoire de la franchise
+- **Mouvement de caméra** : orbite lente en contre-plongée autour du groupe
+- **Éclairage** : bordeaux et or
+- **Effets visuels** : confettis, bokeh chaud
+- **Sous-titres affichés** : C'EST · LE · PREMIER · TITRE · DE · L'HISTOIRE · DE · LA · FRANCHISE
+- **Effets sonores et musique** : ovation, applaudissements
+
+### s06p60 · 06:27.35 → 06:30.80 (3.5 s)
+
+- **Texte prononcé** : Et c'est la fin d'une longue attente : depuis cinquante-deux ans,
+- **Décor** : Cleveland en plein jour d'été, ciel bleu, lac scintillant, tours, ponts d'acier, rues pleines
+- **Personnages** : la ville
+- **Actions et expressions** : la ville attendait un titre depuis 52 ans ; carton 52 ANS
+- **Mouvement de caméra** : grue qui s'élève au-dessus du lac vers les tours
+- **Éclairage** : soleil doré
+- **Effets visuels** : confettis au loin
+- **Sous-titres affichés** : ET · C'EST · LA · FIN · D'UNE · LONGUE · ATTENTE · DEPUIS · CINQUANTE-DEUX · ANS
+- **Effets sonores et musique** : foule immense au loin, klaxons
+
+### s06p61 · 06:30.80 → 06:34.55 (3.7 s)
+
+- **Texte prononcé** : aucune équipe professionnelle de Cleveland n'avait gagné de championnat.
+- **Décor** : avenue bordée d'arbres, foule compacte des deux côtés, confettis bordeaux, or et blancs
+- **Personnages** : la foule qui lève les bras, le bus à toit ouvert (bordeaux, sans inscription) avec LeBron et ses coéquipiers
+- **Actions et expressions** : la ville entière est dans la rue
+- **Mouvement de caméra** : au milieu de l'avenue, face au bus qui approche, légère montée
+- **Éclairage** : soleil doré
+- **Effets visuels** : pluie de confettis
+- **Sous-titres affichés** : AUCUNE · ÉQUIPE · PROFESSIONNELLE · DE · CLEVELAND · N'AVAIT · GAGNÉ · DE · CHAMPIONNAT
+- **Effets sonores et musique** : foule, confettis, klaxon du bus
+
+### s06p62 · 06:34.55 → 06:37.12 (2.6 s)
+
+- **Texte prononcé** : LeBron est élu meilleur joueur des finales.
+- **Décor** : avenue, foule et confettis
+- **Personnages** : LeBron debout sur le pont du bus, le trophée doré à bout de bras, coéquipiers qui célèbrent
+- **Actions et expressions** : LeBron soulève le trophée devant la foule
+- **Mouvement de caméra** : de côté, à hauteur du pont du bus, qui avance avec lui
+- **Éclairage** : soleil doré, reflets sur le trophée
+- **Effets visuels** : confettis
+- **Sous-titres affichés** : LEBRON · EST · ÉLU · MEILLEUR · JOUEUR · DES · FINALES
+- **Effets sonores et musique** : clameur, confettis
+
+### s06p63 · 06:37.12 → 06:39.60 (2.5 s)
+
+- **Texte prononcé** : Il ne s'agit plus seulement de gagner un championnat.
+- **Décor** : ciel bleu au-dessus de l'avenue
+- **Personnages** : LeBron et le trophée levé, vus d'en bas
+- **Actions et expressions** : il a tenu sa promesse
+- **Mouvement de caméra** : contre-plongée qui tourne lentement autour de lui
+- **Éclairage** : soleil derrière le trophée
+- **Effets visuels** : confettis, halo
+- **Sous-titres affichés** : IL · NE · S'AGIT · PLUS · SEULEMENT · DE · GAGNER · UN · CHAMPIONNAT
+- **Effets sonores et musique** : clameur qui enfle
+
+### s06p64 · 06:39.60 → 06:44.82 (5.2 s)
+
+- **Texte prononcé** : Il s'agit de ramener un trophée à la maison.
+- **Décor** : avenue en fête, ciel bleu
+- **Personnages** : LeBron les bras levés, le trophée qui quitte ses mains et s'élève
+- **Actions et expressions** : 2016, retour à la maison : carton 2016 — RETOUR À LA MAISON ; le trophée monte et devient lumière
+- **Mouvement de caméra** : accompagne la montée du trophée en se relevant
+- **Éclairage** : blanc chaud qui envahit tout
+- **Effets visuels** : halo croissant, rayons, fondu au blanc chaud
+- **Sous-titres affichés** : IL · S'AGIT · DE · RAMENER · UN · TROPHÉE · À · LA · MAISON
+- **Effets sonores et musique** : montée lumineuse, cloches, foule
+
+## Scène 7 — Chapitre 6 : Records et héritage  (06:44.88 → 08:30.56)
+
+> En 2018, LeBron rejoint les Los Angeles Lakers. Deux ans plus tard, en octobre 2020, il remporte un quatrième championnat NBA, face à Miami. Il est élu meilleur joueur des finales pour la quatrième fois, et il devient le premier joueur à recevoir ce trophée avec trois équipes différentes. Mais son héritage ne se construit pas uniquement sur les terrains. En 2011, sa fondation imagine le programme I PROMISE, destiné à accompagner des enfants d'Akron en difficulté scolaire. Le 30 juillet 2018, l'école publique I PROMISE ouvre ses portes à Akron, avec deux cent quarante élèves. Le garçon qui avait manqué tant de jours d'école ouvre une école dans sa ville. Sur le terrain, il continue aussi à écrire l'histoire. Le 7 février 2023, il dépasse Kareem Abdul-Jabbar, et ses trente-huit mille trois cent quatre-vingt-sept points, un record qui tenait depuis près de quarante ans. LeBron devient le meilleur marqueur de l'histoire de la NBA. Puis, le 2 mars 2024, il devient le premier joueur de l'histoire de la ligue à atteindre quarante mille points. La même année, à Paris, il remporte avec les États-Unis sa troisième médaille d'or olympique, et il est élu meilleur joueur du tournoi. Mais l'histoire de LeBron James ne se résume pas à quatre championnats ou à un record de points. Elle commence avec un enfant d'Akron, élevé par une mère seule qui a dû surmonter de nombreuses difficultés. Elle passe par une pression immense, des défaites, des critiques et des décisions controversées. Elle se poursuit avec des titres, des records et des projets éducatifs. Et elle laisse une question essentielle : que peut-on faire de sa réussite, lorsqu'on a enfin atteint le sommet ? Pour LeBron James, une partie de la réponse se trouve à Akron, dans une école. Car certains champions gagnent des trophées. Et d'autres cherchent aussi à changer quelque chose autour d'eux.
+
+### s07la1 · 06:44.82 → 06:48.65 (3.8 s)
+
+- **Texte prononcé** : En 2018, LeBron rejoint les Los Angeles Lakers.
+- **Décor** : ville inspirée de Los Angeles au couchant : collines violettes, palmiers le long d'un boulevard, blocs pastel, grande arène ronde violette cerclée d'or au bout
+- **Personnages** : aucun
+- **Actions et expressions** : « En 2018, LeBron rejoint Los Angeles » : on survole le boulevard jusqu'à l'arène
+- **Mouvement de caméra** : grand survol aérien qui descend le long du boulevard vers l'arène, soleil couchant derrière elle
+- **Éclairage** : couchant violet, orange et or ; fenêtres allumées
+- **Effets visuels** : halo du soleil, carton « 2018 — LOS ANGELES »
+- **Sous-titres affichés** : EN · 2018 · LEBRON · REJOINT · LES · LOS · ANGELES · LAKERS
+- **Effets sonores et musique** : ville lointaine, vent chaud, palmiers
+
+### s07la2 · 06:48.65 → 06:51.05 (2.4 s)
+
+- **Texte prononcé** : Deux ans plus tard, en octobre 2020, il
+- **Décor** : intérieur de l'arène violet et or en 2020 : gradins plongés dans l'ombre (finale jouée sans public), parquet éclairé
+- **Personnages** : LeBron James (tenue or et violet de Los Angeles, bandeau blanc), deux coéquipiers en or, trois adversaires en noir et rouge génériques
+- **Actions et expressions** : « Deux ans plus tard, en octobre 2020 » : il remonte le terrain en dribblant face à la défense
+- **Mouvement de caméra** : orbite basse autour de lui pendant qu'il avance
+- **Éclairage** : spot chaud sur le terrain, gradins sombres, anneau doré
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : DEUX · ANS · PLUS · TARD · EN · OCTOBRE · 2020 · IL
+- **Effets sonores et musique** : baskets qui crissent, dribbles qui résonnent dans la salle vide
+
+### s07la3 · 06:51.05 → 06:54.46 (3.4 s)
+
+- **Texte prononcé** : remporte un quatrième championnat NBA, face à Miami.
+- **Décor** : l'arène de 2020, gradins dans l'ombre, confettis or et violet
+- **Personnages** : LeBron James (tenue de Los Angeles), coéquipiers qui exultent, adversaires tête basse
+- **Actions et expressions** : « il remporte un quatrième championnat NBA, face à Miami » : il lance la balle très haut et lève les bras
+- **Mouvement de caméra** : contre-plongée au ras du parquet, lente poussée vers lui
+- **Éclairage** : spot chaud, éclats dorés
+- **Effets visuels** : pluie de confettis, carton « 2020 — CHAMPION »
+- **Sous-titres affichés** : REMPORTE · UN · QUATRIÈME · CHAMPIONNAT · NBA · FACE · À · MIAMI
+- **Effets sonores et musique** : buzzer final, confettis, clameur
+
+### s07la4 · 06:54.46 → 06:57.49 (3.0 s)
+
+- **Texte prononcé** : Il est élu meilleur joueur des finales pour la quatrième fois,
+- **Décor** : l'arène de 2020 dans la pénombre ; au centre, quatre colonnes sombres
+- **Personnages** : aucun
+- **Actions et expressions** : « élu meilleur joueur des finales pour la quatrième fois » : trois trophées dorés déjà allumés, le quatrième s'allume
+- **Mouvement de caméra** : travelling latéral le long des quatre trophées, qui finit sur le quatrième
+- **Éclairage** : pénombre violette, faisceaux dorés verticaux
+- **Effets visuels** : éclat doré quand le quatrième s'allume
+- **Sous-titres affichés** : IL · EST · ÉLU · MEILLEUR · JOUEUR · DES · FINALES · POUR · LA · QUATRIÈME · FOIS
+- **Effets sonores et musique** : trois notes graves, puis carillon lumineux
+
+### s07la5 · 06:57.49 → 07:02.25 (4.8 s)
+
+- **Texte prononcé** : et il devient le premier joueur à recevoir ce trophée avec trois équipes différentes.
+- **Décor** : l'arène de 2020 dans la pénombre
+- **Personnages** : LeBron James (tenue de Los Angeles), de dos
+- **Actions et expressions** : « premier joueur à recevoir ce trophée avec trois équipes différentes » : trois maillots génériques sans numéro ni inscription (bordeaux, noir, or) s'éclairent un à un devant lui
+- **Mouvement de caméra** : grue qui recule et monte derrière lui
+- **Éclairage** : trois faisceaux chauds, un par maillot
+- **Effets visuels** : carton « 3 ÉQUIPES »
+- **Sous-titres affichés** : ET · IL · DEVIENT · LE · PREMIER · JOUEUR · À · RECEVOIR · CE · TROPHÉE · AVEC · TROIS · ÉQUIPES · DIFFÉRENTES
+- **Effets sonores et musique** : trois coups sourds, nappe chaude
+
+### s06a1 · 07:02.25 → 07:05.45 (3.2 s)
+
+- **Texte prononcé** : Mais son héritage ne se construit pas uniquement sur les terrains.
+- **Décor** : terrain du quartier d'Akron, vide, un matin d'été
+- **Personnages** : aucun (un ballon posé au pied du poteau)
+- **Actions et expressions** : son héritage ne se construit pas uniquement sur les terrains
+- **Mouvement de caméra** : travelling bas du ballon qui se relève vers la rue
+- **Éclairage** : matin d'été lumineux
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : MAIS · SON · HÉRITAGE · NE · SE · CONSTRUIT · PAS · UNIQUEMENT · SUR · LES · TERRAINS
+- **Effets sonores et musique** : oiseaux, vent léger
+
+### s06a2 · 07:05.45 → 07:09.37 (3.9 s)
+
+- **Texte prononcé** : En 2011, sa fondation imagine le programme I PROMISE,
+- **Décor** : trottoir de la rue d'Akron, maisons de bois
+- **Personnages** : cinq enfants avec sacs à dos, deux adultes qui les accompagnent
+- **Actions et expressions** : 2011 : la fondation imagine le programme I PROMISE (cartons « 2011 », « I PROMISE »)
+- **Mouvement de caméra** : travelling arrière devant le groupe qui marche
+- **Éclairage** : matin d'été
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : EN · 2011 · SA · FONDATION · IMAGINE · LE · PROGRAMME · I · PROMISE
+- **Effets sonores et musique** : pas, oiseaux
+
+### s06a3 · 07:09.37 → 07:13.03 (3.7 s)
+
+- **Texte prononcé** : destiné à accompagner des enfants d'Akron en difficulté scolaire.
+- **Décor** : salle de classe claire, vide après les cours
+- **Personnages** : une adulte penchée vers un élève, un livre ouvert sur le pupitre
+- **Actions et expressions** : accompagner des enfants d'Akron en difficulté scolaire
+- **Mouvement de caméra** : travelling avant lent face à eux
+- **Éclairage** : lumière claire de l'après-midi
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : DESTINÉ · À · ACCOMPAGNER · DES · ENFANTS · D'AKRON · EN · DIFFICULTÉ · SCOLAIRE
+- **Effets sonores et musique** : page qui tourne, salle calme
+
+### s06a4 · 07:13.03 → 07:16.40 (3.4 s)
+
+- **Texte prononcé** : Le 30 juillet 2018, l'école publique I PROMISE
+- **Décor** : école publique I PROMISE : façade claire, grandes baies, auvent violet, lettres « I PROMISE » ; cour pleine d'enfants
+- **Personnages** : ≈ 240 élèves suggérés par la cour pleine
+- **Actions et expressions** : 30 juillet 2018 : l'école ouvre (carton « 30 JUILLET 2018 — AKRON, OHIO »)
+- **Mouvement de caméra** : grue qui s'élève depuis la rue vers la façade
+- **Éclairage** : matin d'été lumineux
+- **Effets visuels** : poussière dorée
+- **Sous-titres affichés** : LE · 30 · JUILLET · 2018 · L'ÉCOLE · PUBLIQUE · I · PROMISE
+- **Effets sonores et musique** : rumeur joyeuse de cour sans paroles
+
+### s06a5 · 07:16.40 → 07:20.15 (3.7 s)
+
+- **Texte prononcé** : ouvre ses portes à Akron, avec deux cent quarante élèves. Le garçon
+- **Décor** : entrée de l'école I PROMISE, portes vitrées, auvent violet, cour pleine
+- **Personnages** : LeBron adulte en costume bleu nuit à côté de l'entrée ; une file d'élèves qui entre
+- **Actions et expressions** : les portes s'ouvrent : les élèves entrent, il les accueille d'un geste (sans discours)
+- **Mouvement de caméra** : travelling en arc de la cour vers l'entrée
+- **Éclairage** : matin d'été
+- **Effets visuels** : lumière chaude dans l'entrée
+- **Sous-titres affichés** : OUVRE · SES · PORTES · À · AKRON · AVEC · DEUX · CENT · QUARANTE · ÉLÈVES · LE · GARÇON
+- **Effets sonores et musique** : portes qui coulissent, pas d'enfants, rumeur
+
+### s06a6 · 07:20.15 → 07:24.06 (3.9 s)
+
+- **Texte prononcé** : qui avait manqué tant de jours d'école ouvre une école dans sa ville.
+- **Décor** : la salle de classe (la même qu'au chapitre 1), claire et pleine
+- **Personnages** : élèves à tous les pupitres ; le dernier élève s'assoit au pupitre qui était vide ; LeBron adulte debout près du mur, l'institutrice au tableau
+- **Actions et expressions** : le garçon qui avait manqué tant de jours d'école ouvre une école dans sa ville
+- **Mouvement de caméra** : même cadrage qu'au chapitre 1, puis recul en hauteur
+- **Éclairage** : lumière claire
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : QUI · AVAIT · MANQUÉ · TANT · DE · JOURS · D'ÉCOLE · OUVRE · UNE · ÉCOLE · DANS · SA · VILLE
+- **Effets sonores et musique** : chaise qui glisse, salle vivante
+
+### s07la6 · 07:24.06 → 07:27.18 (3.1 s)
+
+- **Texte prononcé** : Sur le terrain, il continue aussi à écrire l'histoire.
+- **Décor** : l'arène violet et or en 2023 : gradins pleins (foule bleu nuit), couronne de projecteurs
+- **Personnages** : LeBron James (tenue de Los Angeles), deux défenseurs en bleu ardoise génériques
+- **Actions et expressions** : « Sur le terrain, il continue aussi à écrire l'histoire » : il remonte le terrain en dribblant vers la raquette
+- **Mouvement de caméra** : travelling latéral qui l'accompagne à hauteur d'homme
+- **Éclairage** : parquet éclairé, flashs dans la foule
+- **Effets visuels** : flashs d'appareils photo
+- **Sous-titres affichés** : SUR · LE · TERRAIN · IL · CONTINUE · AUSSI · À · ÉCRIRE · L'HISTOIRE
+- **Effets sonores et musique** : clameur, dribbles, baskets qui crissent
+
+### s07la7 · 07:27.18 → 07:31.18 (4.0 s)
+
+- **Texte prononcé** : Le 7 février 2023, il dépasse Kareem Abdul-Jabbar, et ses
+- **Décor** : l'arène de 2023, la foule figée dans la pénombre
+- **Personnages** : LeBron James (tenue de Los Angeles) en silhouette, un défenseur bleu ardoise
+- **Actions et expressions** : « Le 7 février 2023, il dépasse » : dos au panier, il pivote et tire en s'éloignant ; tout passe au ralenti, la balle trace une traînée dorée et entre dans le filet
+- **Mouvement de caméra** : plan bas en contre-jour, lent mouvement qui suit la balle jusqu'au panier
+- **Éclairage** : contre-jour doré derrière lui, salle assombrie
+- **Effets visuels** : traînée dorée, carton « 7 FÉVRIER 2023 »
+- **Sous-titres affichés** : LE · 7 · FÉVRIER · 2023 · IL · DÉPASSE · KAREEM · ABDUL-JABBAR · ET · SES
+- **Effets sonores et musique** : son étouffé, battement de cœur, souffle du ralenti, filet
+
+### s07la8 · 07:31.18 → 07:33.33 (2.1 s)
+
+- **Texte prononcé** : trente-huit mille trois cent quatre-vingt-sept points,
+- **Décor** : le vide bleu nuit du record : sol quadrillé, mur de grille pâle, une ligne en pointillés marquée « 38 387 »
+- **Personnages** : aucun
+- **Actions et expressions** : « ses 38 387 points » : la ligne dorée monte, la balle cubique à sa tête, et franchit la marque dans un éclat
+- **Mouvement de caméra** : la caméra accompagne la tête de la ligne en montant
+- **Éclairage** : bleu nuit, ligne or incandescente
+- **Effets visuels** : éclat doré et gerbe d'étincelles au franchissement
+- **Sous-titres affichés** : TRENTE-HUIT · MILLE · TROIS · CENT · QUATRE-VINGT-SEPT · POINTS
+- **Effets sonores et musique** : nappe qui monte, impact et scintillement
+
+### s07la9 · 07:33.33 → 07:35.94 (2.6 s)
+
+- **Texte prononcé** : un record qui tenait depuis près de quarante ans.
+- **Décor** : le vide bleu nuit du record
+- **Personnages** : aucun
+- **Actions et expressions** : « un record qui tenait depuis près de quarante ans » : l'ancienne marque en pointillés s'étire loin vers le passé
+- **Mouvement de caméra** : panoramique qui file vers la gauche le long de l'ancienne marque, puis recule
+- **Éclairage** : bleu nuit, marque pâle, ligne dorée
+- **Effets visuels** : poussière bleue
+- **Sous-titres affichés** : UN · RECORD · QUI · TENAIT · DEPUIS · PRÈS · DE · QUARANTE · ANS
+- **Effets sonores et musique** : nappe grave
+
+### s07la10 · 07:35.94 → 07:39.85 (3.9 s)
+
+- **Texte prononcé** : LeBron devient le meilleur marqueur de l'histoire de la NBA.
+- **Décor** : l'arène de 2023, foule debout, couronne de projecteurs, confettis dorés
+- **Personnages** : LeBron James (tenue de Los Angeles), bras levés
+- **Actions et expressions** : « LeBron devient le meilleur marqueur de l'histoire de la NBA » : il lève les bras, la salle se lève
+- **Mouvement de caméra** : orbite large et montante autour de lui
+- **Éclairage** : projecteurs pleins, or
+- **Effets visuels** : confettis, flashs, carton « 2023 — HISTOIRE »
+- **Sous-titres affichés** : LEBRON · DEVIENT · LE · MEILLEUR · MARQUEUR · DE · L'HISTOIRE · DE · LA · NBA
+- **Effets sonores et musique** : ovation qui explose, confettis
+
+### s07la11 · 07:39.85 → 07:41.92 (2.1 s)
+
+- **Texte prononcé** : Puis, le 2 mars 2024,
+- **Décor** : le vide bleu nuit du record ; plus haut, une nouvelle marque en pointillés « 40 000 »
+- **Personnages** : aucun
+- **Actions et expressions** : « Puis, le 2 mars 2024 » : la ligne dorée repart vers la nouvelle marque
+- **Mouvement de caméra** : plan large qui monte doucement
+- **Éclairage** : bleu nuit, or
+- **Effets visuels** : carton « 2 MARS 2024 »
+- **Sous-titres affichés** : PUIS · LE · 2 · MARS · 2024
+- **Effets sonores et musique** : nappe qui reprend sa montée
+
+### s07la12 · 07:41.92 → 07:46.25 (4.3 s)
+
+- **Texte prononcé** : il devient le premier joueur de l'histoire de la ligue à atteindre quarante mille points.
+- **Décor** : le vide bleu nuit du record
+- **Personnages** : aucun
+- **Actions et expressions** : « premier joueur de l'histoire de la ligue à atteindre 40 000 points » : la ligne atteint la marque « 40 000 » dans un éclat doré
+- **Mouvement de caméra** : la caméra suit la tête de la ligne puis recule largement
+- **Éclairage** : bleu nuit, or incandescent
+- **Effets visuels** : éclat doré, gerbe d'étincelles
+- **Sous-titres affichés** : IL · DEVIENT · LE · PREMIER · JOUEUR · DE · L'HISTOIRE · DE · LA · LIGUE · À · ATTEINDRE · QUARANTE · MILLE · POINTS
+- **Effets sonores et musique** : montée, impact lumineux, scintillement
+
+### s06pparis1 · 07:46.25 → 07:49.41 (3.2 s)
+
+- **Texte prononcé** : La même année, à Paris, il remporte avec les États-Unis sa
+- **Décor** : salle olympique GÉNÉRIQUE bleu, blanc, or : tribunes pleines tout autour, anneau de lumière, cube d'écrans sans texte, disques colorés génériques espacés (aucun anneau olympique, aucun logo, aucun drapeau), podium à trois marches au centre
+- **Personnages** : l'équipe nationale en bleu marine générique sur la plus haute marche, LeBron (adulte, bandeau blanc) au centre, deux équipes génériques sur les autres marches
+- **Actions et expressions** : la fin du tournoi : ils saluent la salle, bras levés ; carton « 2024 — PARIS »
+- **Mouvement de caméra** : grue qui plonge du haut des tribunes vers le podium
+- **Éclairage** : projecteurs blancs et dorés sur le podium, salle bleue
+- **Effets visuels** : flashs dans les tribunes
+- **Sous-titres affichés** : LA · MÊME · ANNÉE · À · PARIS · IL · REMPORTE · AVEC · LES · ÉTATS-UNIS · SA
+- **Effets sonores et musique** : ovation, flashs, impact doux au carton
+
+### s06pparis2 · 07:49.41 → 07:53.49 (4.1 s)
+
+- **Texte prononcé** : troisième médaille d'or olympique, et il est élu meilleur joueur du tournoi.
+- **Décor** : le podium, la salle bleue et ses tribunes floues derrière
+- **Personnages** : LeBron (bleu marine, bandeau blanc) au centre de la plus haute marche, ses coéquipiers génériques autour
+- **Actions et expressions** : sa troisième médaille d'or olympique : le disque doré se pose sur sa poitrine, il le regarde puis lève le poing ; confettis ; élu meilleur joueur du tournoi, il lève un petit trophée générique ; carton « MVP DU TOURNOI »
+- **Mouvement de caméra** : contre-plongée qui tourne lentement autour de lui en se rapprochant
+- **Éclairage** : faisceau chaud sur lui, contre-jour bleu
+- **Effets visuels** : éclat doré à la médaille, confettis or, blanc et bleu, flashs
+- **Sous-titres affichés** : TROISIÈME · MÉDAILLE · D'OR · OLYMPIQUE · ET · IL · EST · ÉLU · MEILLEUR · JOUEUR · DU · TOURNOI
+- **Effets sonores et musique** : médaille, ovation, confettis, trophée
+
+### s06b1 · 07:53.49 → 07:58.46 (5.0 s)
+
+- **Texte prononcé** : Mais l'histoire de LeBron James ne se résume pas à quatre championnats ou à un record de points.
+- **Décor** : terrain du quartier d'Akron au crépuscule, soleil bas au bout du terrain
+- **Personnages** : les quatre âges de LeBron en silhouettes (enfant, adolescent en vert, jeune pro en bordeaux, adulte en or), l'un derrière l'autre
+- **Actions et expressions** : son histoire ne se résume pas à des titres : quatre âges qui marchent vers le soleil couchant
+- **Mouvement de caméra** : travelling avant lent derrière eux, contre-jour
+- **Éclairage** : crépuscule doré et rose, contre-jour
+- **Effets visuels** : halo du soleil
+- **Sous-titres affichés** : MAIS · L'HISTOIRE · DE · LEBRON · JAMES · NE · SE · RÉSUME · PAS · À · QUATRE · CHAMPIONNATS · OU · À · UN · RECORD · DE · POINTS
+- **Effets sonores et musique** : pas lents, vent du soir
+
+### s06b2 · 07:58.46 → 08:04.29 (5.8 s)
+
+- **Texte prononcé** : Elle commence avec un enfant d'Akron, élevé par une mère seule qui a dû surmonter de nombreuses difficultés.
+- **Décor** : trottoir de la rue d'Akron au crépuscule, maisons, poteaux électriques
+- **Personnages** : Gloria et son fils, côte à côte
+- **Actions et expressions** : un enfant d'Akron élevé par une mère seule qui a dû surmonter de nombreuses difficultés
+- **Mouvement de caméra** : travelling arrière devant eux
+- **Éclairage** : crépuscule chaud, fenêtres qui s'allument
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : ELLE · COMMENCE · AVEC · UN · ENFANT · D'AKRON · ÉLEVÉ · PAR · UNE · MÈRE · SEULE · QUI · A · DÛ · SURMONTER · DE · NOMBREUSES · DIFFICULTÉS
+- **Effets sonores et musique** : pas sur le trottoir, oiseaux du soir
+
+### s06b3 · 08:04.29 → 08:09.68 (5.4 s)
+
+- **Texte prononcé** : Elle passe par une pression immense, des défaites, des critiques et des décisions controversées.
+- **Décor** : terrain du quartier sous une pluie fine, ombres longues
+- **Personnages** : LeBron adulte (costume bleu nuit), seul, tête baissée
+- **Actions et expressions** : pression immense, défaites, critiques, décisions controversées : évoquées sobrement
+- **Mouvement de caméra** : travelling avant lent et lointain
+- **Éclairage** : gris-bleu, lampadaires faibles
+- **Effets visuels** : pluie fine
+- **Sous-titres affichés** : ELLE · PASSE · PAR · UNE · PRESSION · IMMENSE · DES · DÉFAITES · DES · CRITIQUES · ET · DES · DÉCISIONS · CONTROVERSÉES
+- **Effets sonores et musique** : pluie, vent
+
+### s06b4 · 08:09.68 → 08:13.70 (4.0 s)
+
+- **Texte prononcé** : Elle se poursuit avec des titres, des records et des projets éducatifs.
+- **Décor** : le même terrain : la pluie cesse, des lumières dorées montent du sol
+- **Personnages** : LeBron adulte qui relève la tête
+- **Actions et expressions** : titres, records, projets éducatifs : la lumière revient
+- **Mouvement de caméra** : orbite lente qui passe devant lui
+- **Éclairage** : pluie → lumière dorée
+- **Effets visuels** : particules dorées ascendantes
+- **Sous-titres affichés** : ELLE · SE · POURSUIT · AVEC · DES · TITRES · DES · RECORDS · ET · DES · PROJETS · ÉDUCATIFS
+- **Effets sonores et musique** : pluie qui s'arrête, scintillements
+
+### s06b5 · 08:13.70 → 08:19.84 (6.1 s)
+
+- **Texte prononcé** : Et elle laisse une question essentielle : que peut-on faire de sa réussite, lorsqu'on a enfin atteint le sommet ?
+- **Décor** : grand plan du quartier : le terrain à gauche, la rue, l'école I PROMISE éclairée à droite
+- **Personnages** : LeBron adulte, tout petit au centre du terrain, qui se tourne vers l'école
+- **Actions et expressions** : une question : que faire de sa réussite une fois au sommet ? (plan large silencieux)
+- **Mouvement de caméra** : lent travelling latéral en hauteur
+- **Éclairage** : crépuscule doré
+- **Effets visuels** : lumières de la ville
+- **Sous-titres affichés** : ET · ELLE · LAISSE · UNE · QUESTION · ESSENTIELLE · QUE · PEUT-ON · FAIRE · DE · SA · RÉUSSITE · LORSQU'ON · A · ENFIN · ATTEINT · LE · SOMMET ?
+- **Effets sonores et musique** : silence, vent léger
+
+### s06b6 · 08:19.84 → 08:24.61 (4.8 s)
+
+- **Texte prononcé** : Pour LeBron James, une partie de la réponse se trouve à Akron, dans une école.
+- **Décor** : l'école I PROMISE au crépuscule, baies et lettres éclairées
+- **Personnages** : LeBron adulte de dos dans la cour, qui regarde l'école
+- **Actions et expressions** : une partie de la réponse se trouve à Akron, dans une école
+- **Mouvement de caméra** : travelling avant vers la façade, par-dessus son épaule
+- **Éclairage** : crépuscule, fenêtres chaudes
+- **Effets visuels** : lueur des lettres
+- **Sous-titres affichés** : POUR · LEBRON · JAMES · UNE · PARTIE · DE · LA · RÉPONSE · SE · TROUVE · À · AKRON · DANS · UNE · ÉCOLE
+- **Effets sonores et musique** : vent léger, rumeur lointaine
+
+### s06b7 · 08:24.61 → 08:26.88 (2.3 s)
+
+- **Texte prononcé** : Car certains champions gagnent des trophées.
+- **Décor** : le terrain d'Akron à la tombée de la nuit
+- **Personnages** : aucun : la balle cubique orange du début
+- **Actions et expressions** : la balle du début rebondit au ralenti sur l'asphalte d'Akron
+- **Mouvement de caméra** : caméra au ras du sol qui accompagne la balle
+- **Éclairage** : crépuscule qui bascule vers la nuit
+- **Effets visuels** : ralenti, halo orange
+- **Sous-titres affichés** : CAR · CERTAINS · CHAMPIONS · GAGNENT · DES · TROPHÉES
+- **Effets sonores et musique** : rebonds amples et lents
+
+### s06b8 · 08:26.88 → 08:30.50 (3.6 s)
+
+- **Texte prononcé** : Et d'autres cherchent aussi à changer quelque chose autour d'eux.
+- **Décor** : le terrain d'Akron, la rue et les maisons qui s'allument
+- **Personnages** : l'enfant qui attrape la balle, sa mère près de lui
+- **Actions et expressions** : d'autres cherchent aussi à changer quelque chose autour d'eux
+- **Mouvement de caméra** : la caméra recule et monte au-dessus du quartier
+- **Éclairage** : crépuscule → nuit
+- **Effets visuels** : lumières de la ville
+- **Sous-titres affichés** : ET · D'AUTRES · CHERCHENT · AUSSI · À · CHANGER · QUELQUE · CHOSE · AUTOUR · D'EUX
+- **Effets sonores et musique** : balle attrapée, vent
+
+### s06b9 · 08:30.50 → 08:39.06 (8.6 s)
+
+- **Texte prononcé** : —
+- **Décor** : Akron vu de très haut, la nuit : rues, maisons, lumières de la ville, étoiles
+- **Personnages** : aucun
+- **Actions et expressions** : titre final « L'HISTOIRE DU GARÇON D'AKRON », puis fondu au noir complet
+- **Mouvement de caméra** : la caméra continue de monter et de reculer au-dessus de la ville
+- **Éclairage** : nuit étoilée, fenêtres chaudes
+- **Effets visuels** : titre, fondu au noir
+- **Sous-titres affichés** : —
+- **Effets sonores et musique** : vent nocturne qui s'éteint
