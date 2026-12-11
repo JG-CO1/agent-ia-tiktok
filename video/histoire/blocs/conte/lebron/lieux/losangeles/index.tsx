@@ -1,19 +1,15 @@
-/** Lieu « losangeles » (vidéo LeBron) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-lebron-regie.md). */
+/** Lieu « losangeles » (vidéo LeBron, scène 6) — voir histoire.ts, monde.ts, toile.ts, Decor.tsx, plans.ts, sons.ts. */
 import React from "react";
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeLosAngeles, cielLosAngeles } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsLosangeles } from "./sons";
 
 export const lieu: Lieu = {
   id: "losangeles",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: ({ e, T, frame, data }) => <MondeLosAngeles e={e} T={T} frame={frame} data={data} />,
+  ciel: cielLosAngeles,
   habitants,
   evenements,
   plans: PLANS,

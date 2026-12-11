@@ -1,19 +1,15 @@
-/** Lieu « paris » (vidéo LeBron) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-lebron-regie.md). */
+/** Lieu « paris » (vidéo LeBron, scène 6, mots 175 à 197) — voir histoire.ts, monde.ts, Decor.tsx, plans.ts, sons.ts. */
 import React from "react";
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeParis } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsParis } from "./sons";
 
 export const lieu: Lieu = {
   id: "paris",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: ({ e, T, frame, data }) => <MondeParis e={e} T={T} frame={frame} data={data} />,
+  ciel: (e) => e.ciel ?? "#0A1330",
   habitants,
   evenements,
   plans: PLANS,
