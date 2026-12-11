@@ -1,0 +1,1622 @@
+{
+  "id": "humour-bakoutoubo",
+  "mots": [
+    {
+      "index": 1,
+      "texte": "JE",
+      "debut": 0.148,
+      "fin": 0.307,
+      "cloture": false
+    },
+    {
+      "index": 2,
+      "texte": "VIENS",
+      "debut": 0.307,
+      "fin": 0.433,
+      "cloture": false
+    },
+    {
+      "index": 3,
+      "texte": "D'ARRIVER",
+      "debut": 0.433,
+      "fin": 0.761,
+      "cloture": false
+    },
+    {
+      "index": 4,
+      "texte": "DANS",
+      "debut": 0.761,
+      "fin": 0.91,
+      "cloture": false
+    },
+    {
+      "index": 5,
+      "texte": "UNE",
+      "debut": 0.91,
+      "fin": 1.037,
+      "cloture": false
+    },
+    {
+      "index": 6,
+      "texte": "VILLE",
+      "debut": 1.037,
+      "fin": 1.227,
+      "cloture": false
+    },
+    {
+      "index": 7,
+      "texte": "NORMALE",
+      "debut": 1.227,
+      "fin": 1.894,
+      "cloture": false
+    },
+    {
+      "index": 8,
+      "texte": "PREMIER",
+      "debut": 1.894,
+      "fin": 2.116,
+      "cloture": false
+    },
+    {
+      "index": 9,
+      "texte": "JOUR",
+      "debut": 2.116,
+      "fin": 2.211,
+      "cloture": false
+    },
+    {
+      "index": 10,
+      "texte": "D'ÉCOLE",
+      "debut": 2.211,
+      "fin": 2.751,
+      "cloture": false
+    },
+    {
+      "index": 11,
+      "texte": "LE",
+      "debut": 2.751,
+      "fin": 2.878,
+      "cloture": false
+    },
+    {
+      "index": 12,
+      "texte": "PROF",
+      "debut": 2.878,
+      "fin": 3.259,
+      "cloture": false
+    },
+    {
+      "index": 13,
+      "texte": "FAIT",
+      "debut": 3.259,
+      "fin": 3.386,
+      "cloture": false
+    },
+    {
+      "index": 14,
+      "texte": "L'APPEL",
+      "debut": 3.386,
+      "fin": 4.267,
+      "cloture": false
+    },
+    {
+      "index": 15,
+      "texte": "BAKOUTOUBO ?",
+      "debut": 4.267,
+      "fin": 5.492,
+      "cloture": false
+    },
+    {
+      "index": 16,
+      "texte": "PRÉSENT !",
+      "debut": 5.494,
+      "fin": 6.592,
+      "cloture": false
+    },
+    {
+      "index": 17,
+      "texte": "VINGT-SEPT",
+      "debut": 6.684,
+      "fin": 7.129,
+      "cloture": false
+    },
+    {
+      "index": 18,
+      "texte": "ÉLÈVES",
+      "debut": 7.129,
+      "fin": 7.605,
+      "cloture": false
+    },
+    {
+      "index": 19,
+      "texte": "TOUS",
+      "debut": 7.605,
+      "fin": 7.859,
+      "cloture": false
+    },
+    {
+      "index": 20,
+      "texte": "LE",
+      "debut": 7.859,
+      "fin": 7.954,
+      "cloture": false
+    },
+    {
+      "index": 21,
+      "texte": "MÊME",
+      "debut": 7.954,
+      "fin": 8.081,
+      "cloture": false
+    },
+    {
+      "index": 22,
+      "texte": "PRÉNOM",
+      "debut": 8.081,
+      "fin": 8.621,
+      "cloture": false
+    },
+    {
+      "index": 23,
+      "texte": "MÊME",
+      "debut": 8.621,
+      "fin": 8.811,
+      "cloture": false
+    },
+    {
+      "index": 24,
+      "texte": "LE",
+      "debut": 8.811,
+      "fin": 9.034,
+      "cloture": false
+    },
+    {
+      "index": 25,
+      "texte": "HAMSTER",
+      "debut": 9.034,
+      "fin": 9.287,
+      "cloture": false
+    },
+    {
+      "index": 26,
+      "texte": "LÈVE",
+      "debut": 9.287,
+      "fin": 9.383,
+      "cloture": false
+    },
+    {
+      "index": 27,
+      "texte": "LA",
+      "debut": 9.383,
+      "fin": 9.478,
+      "cloture": false
+    },
+    {
+      "index": 28,
+      "texte": "PATTE",
+      "debut": 9.478,
+      "fin": 10.018,
+      "cloture": false
+    },
+    {
+      "index": 29,
+      "texte": "JE",
+      "debut": 10.018,
+      "fin": 10.113,
+      "cloture": false
+    },
+    {
+      "index": 30,
+      "texte": "ME",
+      "debut": 10.113,
+      "fin": 10.272,
+      "cloture": false
+    },
+    {
+      "index": 31,
+      "texte": "DIS",
+      "debut": 10.272,
+      "fin": 10.769,
+      "cloture": false
+    },
+    {
+      "index": 32,
+      "texte": "COÏNCIDENCE",
+      "debut": 10.769,
+      "fin": 11.91,
+      "cloture": false
+    },
+    {
+      "index": 33,
+      "texte": "JE",
+      "debut": 11.922,
+      "fin": 12.113,
+      "cloture": false
+    },
+    {
+      "index": 34,
+      "texte": "VAIS",
+      "debut": 12.113,
+      "fin": 12.24,
+      "cloture": false
+    },
+    {
+      "index": 35,
+      "texte": "ME",
+      "debut": 12.24,
+      "fin": 12.367,
+      "cloture": false
+    },
+    {
+      "index": 36,
+      "texte": "DÉFOULER",
+      "debut": 12.367,
+      "fin": 12.748,
+      "cloture": false
+    },
+    {
+      "index": 37,
+      "texte": "AU",
+      "debut": 12.748,
+      "fin": 12.875,
+      "cloture": false
+    },
+    {
+      "index": 38,
+      "texte": "CLUB",
+      "debut": 12.875,
+      "fin": 13.034,
+      "cloture": false
+    },
+    {
+      "index": 39,
+      "texte": "DE",
+      "debut": 13.034,
+      "fin": 13.129,
+      "cloture": false
+    },
+    {
+      "index": 40,
+      "texte": "SPORT",
+      "debut": 13.129,
+      "fin": 13.97,
+      "cloture": false
+    },
+    {
+      "index": 41,
+      "texte": "BAKOUTOUBO",
+      "debut": 13.97,
+      "fin": 14.795,
+      "cloture": false
+    },
+    {
+      "index": 42,
+      "texte": "CINQUANTE",
+      "debut": 14.795,
+      "fin": 15.049,
+      "cloture": false
+    },
+    {
+      "index": 43,
+      "texte": "POMPES !",
+      "debut": 15.049,
+      "fin": 15.948,
+      "cloture": false
+    },
+    {
+      "index": 44,
+      "texte": "OUI",
+      "debut": 15.948,
+      "fin": 16.202,
+      "cloture": false
+    },
+    {
+      "index": 45,
+      "texte": "COACH !",
+      "debut": 16.202,
+      "fin": 17.236,
+      "cloture": false
+    },
+    {
+      "index": 46,
+      "texte": "MÊME",
+      "debut": 17.329,
+      "fin": 17.551,
+      "cloture": false
+    },
+    {
+      "index": 47,
+      "texte": "L'HALTÈRE",
+      "debut": 17.551,
+      "fin": 17.932,
+      "cloture": false
+    },
+    {
+      "index": 48,
+      "texte": "S'APPELLE",
+      "debut": 17.932,
+      "fin": 18.217,
+      "cloture": false
+    },
+    {
+      "index": 49,
+      "texte": "BAKOUTOUBO",
+      "debut": 18.217,
+      "fin": 18.852,
+      "cloture": false
+    },
+    {
+      "index": 50,
+      "texte": "C'EST",
+      "debut": 18.852,
+      "fin": 19.043,
+      "cloture": false
+    },
+    {
+      "index": 51,
+      "texte": "GRAVÉ",
+      "debut": 19.043,
+      "fin": 19.233,
+      "cloture": false
+    },
+    {
+      "index": 52,
+      "texte": "DESSUS",
+      "debut": 19.233,
+      "fin": 20.014,
+      "cloture": false
+    },
+    {
+      "index": 53,
+      "texte": "AU",
+      "debut": 20.027,
+      "fin": 20.281,
+      "cloture": false
+    },
+    {
+      "index": 54,
+      "texte": "SUPERMARCHÉ",
+      "debut": 20.281,
+      "fin": 20.948,
+      "cloture": false
+    },
+    {
+      "index": 55,
+      "texte": "JE",
+      "debut": 20.948,
+      "fin": 21.043,
+      "cloture": false
+    },
+    {
+      "index": 56,
+      "texte": "VEUX",
+      "debut": 21.043,
+      "fin": 21.265,
+      "cloture": false
+    },
+    {
+      "index": 57,
+      "texte": "JUSTE",
+      "debut": 21.265,
+      "fin": 21.487,
+      "cloture": false
+    },
+    {
+      "index": 58,
+      "texte": "PAYER",
+      "debut": 21.487,
+      "fin": 21.741,
+      "cloture": false
+    },
+    {
+      "index": 59,
+      "texte": "MES",
+      "debut": 21.741,
+      "fin": 21.826,
+      "cloture": false
+    },
+    {
+      "index": 60,
+      "texte": "PÂTES",
+      "debut": 21.826,
+      "fin": 22.686,
+      "cloture": false
+    },
+    {
+      "index": 61,
+      "texte": "VOTRE",
+      "debut": 22.686,
+      "fin": 23.003,
+      "cloture": false
+    },
+    {
+      "index": 62,
+      "texte": "CARTE",
+      "debut": 23.003,
+      "fin": 23.194,
+      "cloture": false
+    },
+    {
+      "index": 63,
+      "texte": "FIDÉLITÉ",
+      "debut": 23.194,
+      "fin": 23.765,
+      "cloture": false
+    },
+    {
+      "index": 64,
+      "texte": "BAKOUTOUBO ?",
+      "debut": 23.765,
+      "fin": 24.667,
+      "cloture": false
+    },
+    {
+      "index": 65,
+      "texte": "JE",
+      "debut": 24.667,
+      "fin": 24.826,
+      "cloture": false
+    },
+    {
+      "index": 66,
+      "texte": "NE",
+      "debut": 24.826,
+      "fin": 24.921,
+      "cloture": false
+    },
+    {
+      "index": 67,
+      "texte": "SUIS",
+      "debut": 24.921,
+      "fin": 25.175,
+      "cloture": false
+    },
+    {
+      "index": 68,
+      "texte": "PAS",
+      "debut": 25.175,
+      "fin": 25.302,
+      "cloture": false
+    },
+    {
+      "index": 69,
+      "texte": "BAKOUTOUBO !",
+      "debut": 25.302,
+      "fin": 26.524,
+      "cloture": false
+    },
+    {
+      "index": 70,
+      "texte": "D'ACCORD",
+      "debut": 26.524,
+      "fin": 26.905,
+      "cloture": false
+    },
+    {
+      "index": 71,
+      "texte": "BAKOUTOUBO",
+      "debut": 26.905,
+      "fin": 27.604,
+      "cloture": false
+    },
+    {
+      "index": 72,
+      "texte": "ÇA",
+      "debut": 27.604,
+      "fin": 27.731,
+      "cloture": false
+    },
+    {
+      "index": 73,
+      "texte": "FERA",
+      "debut": 27.731,
+      "fin": 28.048,
+      "cloture": false
+    },
+    {
+      "index": 74,
+      "texte": "DOUZE",
+      "debut": 28.048,
+      "fin": 28.238,
+      "cloture": false
+    },
+    {
+      "index": 75,
+      "texte": "EUROS",
+      "debut": 28.238,
+      "fin": 29.035,
+      "cloture": false
+    },
+    {
+      "index": 76,
+      "texte": "SUR",
+      "debut": 29.035,
+      "fin": 29.225,
+      "cloture": false
+    },
+    {
+      "index": 77,
+      "texte": "LE",
+      "debut": 29.225,
+      "fin": 29.448,
+      "cloture": false
+    },
+    {
+      "index": 78,
+      "texte": "TICKET",
+      "debut": 29.448,
+      "fin": 29.987,
+      "cloture": false
+    },
+    {
+      "index": 79,
+      "texte": "MERCI",
+      "debut": 29.987,
+      "fin": 30.432,
+      "cloture": false
+    },
+    {
+      "index": 80,
+      "texte": "BAKOUTOUBO",
+      "debut": 30.432,
+      "fin": 31.53,
+      "cloture": false
+    },
+    {
+      "index": 81,
+      "texte": "IL",
+      "debut": 31.606,
+      "fin": 31.797,
+      "cloture": false
+    },
+    {
+      "index": 82,
+      "texte": "ME",
+      "debut": 31.797,
+      "fin": 31.902,
+      "cloture": false
+    },
+    {
+      "index": 83,
+      "texte": "FAUT",
+      "debut": 31.902,
+      "fin": 32.019,
+      "cloture": false
+    },
+    {
+      "index": 84,
+      "texte": "DES",
+      "debut": 32.019,
+      "fin": 32.114,
+      "cloture": false
+    },
+    {
+      "index": 85,
+      "texte": "RÉPONSES",
+      "debut": 32.114,
+      "fin": 32.749,
+      "cloture": false
+    },
+    {
+      "index": 86,
+      "texte": "JE",
+      "debut": 32.749,
+      "fin": 32.876,
+      "cloture": false
+    },
+    {
+      "index": 87,
+      "texte": "FONCE",
+      "debut": 32.876,
+      "fin": 33.098,
+      "cloture": false
+    },
+    {
+      "index": 88,
+      "texte": "À",
+      "debut": 33.098,
+      "fin": 33.162,
+      "cloture": false
+    },
+    {
+      "index": 89,
+      "texte": "LA",
+      "debut": 33.162,
+      "fin": 33.225,
+      "cloture": false
+    },
+    {
+      "index": 90,
+      "texte": "MAIRIE",
+      "debut": 33.225,
+      "fin": 34.075,
+      "cloture": false
+    },
+    {
+      "index": 91,
+      "texte": "MONSIEUR",
+      "debut": 34.075,
+      "fin": 34.36,
+      "cloture": false
+    },
+    {
+      "index": 92,
+      "texte": "LE",
+      "debut": 34.36,
+      "fin": 34.424,
+      "cloture": false
+    },
+    {
+      "index": 93,
+      "texte": "MAIRE",
+      "debut": 34.424,
+      "fin": 34.9,
+      "cloture": false
+    },
+    {
+      "index": 94,
+      "texte": "POURQUOI",
+      "debut": 34.9,
+      "fin": 35.217,
+      "cloture": false
+    },
+    {
+      "index": 95,
+      "texte": "TOUT",
+      "debut": 35.217,
+      "fin": 35.313,
+      "cloture": false
+    },
+    {
+      "index": 96,
+      "texte": "LE",
+      "debut": 35.313,
+      "fin": 35.376,
+      "cloture": false
+    },
+    {
+      "index": 97,
+      "texte": "MONDE",
+      "debut": 35.376,
+      "fin": 35.694,
+      "cloture": false
+    },
+    {
+      "index": 98,
+      "texte": "PORTE",
+      "debut": 35.694,
+      "fin": 35.852,
+      "cloture": false
+    },
+    {
+      "index": 99,
+      "texte": "LE",
+      "debut": 35.852,
+      "fin": 35.979,
+      "cloture": false
+    },
+    {
+      "index": 100,
+      "texte": "MÊME",
+      "debut": 35.979,
+      "fin": 36.106,
+      "cloture": false
+    },
+    {
+      "index": 101,
+      "texte": "PRÉNOM ?",
+      "debut": 36.106,
+      "fin": 37.014,
+      "cloture": false
+    },
+    {
+      "index": 102,
+      "texte": "EXCELLENTE",
+      "debut": 37.027,
+      "fin": 37.567,
+      "cloture": false
+    },
+    {
+      "index": 103,
+      "texte": "QUESTION",
+      "debut": 37.567,
+      "fin": 37.789,
+      "cloture": false
+    },
+    {
+      "index": 104,
+      "texte": "BAKOUTOUBO",
+      "debut": 37.789,
+      "fin": 38.951,
+      "cloture": false
+    },
+    {
+      "index": 105,
+      "texte": "SUR",
+      "debut": 39.025,
+      "fin": 39.279,
+      "cloture": false
+    },
+    {
+      "index": 106,
+      "texte": "SA",
+      "debut": 39.279,
+      "fin": 39.374,
+      "cloture": false
+    },
+    {
+      "index": 107,
+      "texte": "PLAQUE",
+      "debut": 39.374,
+      "fin": 40.041,
+      "cloture": false
+    },
+    {
+      "index": 108,
+      "texte": "MAIRE",
+      "debut": 40.041,
+      "fin": 40.295,
+      "cloture": false
+    },
+    {
+      "index": 109,
+      "texte": "BAKOUTOUBO",
+      "debut": 40.295,
+      "fin": 41.057,
+      "cloture": false
+    },
+    {
+      "index": 110,
+      "texte": "FILS",
+      "debut": 41.057,
+      "fin": 41.311,
+      "cloture": false
+    },
+    {
+      "index": 111,
+      "texte": "DE",
+      "debut": 41.311,
+      "fin": 41.438,
+      "cloture": false
+    },
+    {
+      "index": 112,
+      "texte": "BAKOUTOUBO",
+      "debut": 41.438,
+      "fin": 42.2,
+      "cloture": false
+    },
+    {
+      "index": 113,
+      "texte": "PETIT-FILS",
+      "debut": 42.2,
+      "fin": 42.708,
+      "cloture": false
+    },
+    {
+      "index": 114,
+      "texte": "DE",
+      "debut": 42.708,
+      "fin": 42.835,
+      "cloture": false
+    },
+    {
+      "index": 115,
+      "texte": "BAKOUTOUBO",
+      "debut": 42.835,
+      "fin": 43.87,
+      "cloture": false
+    },
+    {
+      "index": 116,
+      "texte": "J'AI",
+      "debut": 43.882,
+      "fin": 44.136,
+      "cloture": false
+    },
+    {
+      "index": 117,
+      "texte": "MAL",
+      "debut": 44.136,
+      "fin": 44.285,
+      "cloture": false
+    },
+    {
+      "index": 118,
+      "texte": "À",
+      "debut": 44.285,
+      "fin": 44.327,
+      "cloture": false
+    },
+    {
+      "index": 119,
+      "texte": "LA",
+      "debut": 44.327,
+      "fin": 44.454,
+      "cloture": false
+    },
+    {
+      "index": 120,
+      "texte": "TÊTE",
+      "debut": 44.454,
+      "fin": 45.152,
+      "cloture": false
+    },
+    {
+      "index": 121,
+      "texte": "DIRECTION",
+      "debut": 45.152,
+      "fin": 45.501,
+      "cloture": false
+    },
+    {
+      "index": 122,
+      "texte": "L'HÔPITAL",
+      "debut": 45.501,
+      "fin": 46.478,
+      "cloture": false
+    },
+    {
+      "index": 123,
+      "texte": "ALORS",
+      "debut": 46.478,
+      "fin": 46.795,
+      "cloture": false
+    },
+    {
+      "index": 124,
+      "texte": "BAKOUTOUBO",
+      "debut": 46.795,
+      "fin": 47.451,
+      "cloture": false
+    },
+    {
+      "index": 125,
+      "texte": "QU'EST-CE",
+      "debut": 47.451,
+      "fin": 47.589,
+      "cloture": false
+    },
+    {
+      "index": 126,
+      "texte": "QUI",
+      "debut": 47.589,
+      "fin": 47.652,
+      "cloture": false
+    },
+    {
+      "index": 127,
+      "texte": "NE",
+      "debut": 47.652,
+      "fin": 47.747,
+      "cloture": false
+    },
+    {
+      "index": 128,
+      "texte": "VA",
+      "debut": 47.747,
+      "fin": 47.874,
+      "cloture": false
+    },
+    {
+      "index": 129,
+      "texte": "PAS ?",
+      "debut": 47.874,
+      "fin": 48.486,
+      "cloture": false
+    },
+    {
+      "index": 130,
+      "texte": "JE",
+      "debut": 48.486,
+      "fin": 48.655,
+      "cloture": false
+    },
+    {
+      "index": 131,
+      "texte": "M'APPELLE",
+      "debut": 48.655,
+      "fin": 48.93,
+      "cloture": false
+    },
+    {
+      "index": 132,
+      "texte": "PAS",
+      "debut": 48.93,
+      "fin": 49.025,
+      "cloture": false
+    },
+    {
+      "index": 133,
+      "texte": "COMME",
+      "debut": 49.025,
+      "fin": 49.279,
+      "cloture": false
+    },
+    {
+      "index": 134,
+      "texte": "ÇA !",
+      "debut": 49.279,
+      "fin": 50.089,
+      "cloture": false
+    },
+    {
+      "index": 135,
+      "texte": "PARDON",
+      "debut": 50.089,
+      "fin": 50.851,
+      "cloture": false
+    },
+    {
+      "index": 136,
+      "texte": "BAKOUTOUBO",
+      "debut": 50.851,
+      "fin": 51.263,
+      "cloture": false
+    },
+    {
+      "index": 137,
+      "texte": "SUIVANT !",
+      "debut": 51.263,
+      "fin": 52.139,
+      "cloture": false
+    },
+    {
+      "index": 138,
+      "texte": "TOUTE",
+      "debut": 52.295,
+      "fin": 52.549,
+      "cloture": false
+    },
+    {
+      "index": 139,
+      "texte": "LA",
+      "debut": 52.549,
+      "fin": 52.676,
+      "cloture": false
+    },
+    {
+      "index": 140,
+      "texte": "SALLE",
+      "debut": 52.676,
+      "fin": 52.866,
+      "cloture": false
+    },
+    {
+      "index": 141,
+      "texte": "D'ATTENTE",
+      "debut": 52.866,
+      "fin": 53.184,
+      "cloture": false
+    },
+    {
+      "index": 142,
+      "texte": "SE",
+      "debut": 53.184,
+      "fin": 53.311,
+      "cloture": false
+    },
+    {
+      "index": 143,
+      "texte": "LÈVE",
+      "debut": 53.311,
+      "fin": 53.882,
+      "cloture": false
+    },
+    {
+      "index": 144,
+      "texte": "MÊME",
+      "debut": 53.882,
+      "fin": 54.041,
+      "cloture": false
+    },
+    {
+      "index": 145,
+      "texte": "LE",
+      "debut": 54.041,
+      "fin": 54.136,
+      "cloture": false
+    },
+    {
+      "index": 146,
+      "texte": "SQUELETTE",
+      "debut": 54.136,
+      "fin": 55.108,
+      "cloture": false
+    },
+    {
+      "index": 147,
+      "texte": "AU",
+      "debut": 55.12,
+      "fin": 55.311,
+      "cloture": false
+    },
+    {
+      "index": 148,
+      "texte": "CINÉMA",
+      "debut": 55.311,
+      "fin": 55.882,
+      "cloture": false
+    },
+    {
+      "index": 149,
+      "texte": "JE",
+      "debut": 55.882,
+      "fin": 56.009,
+      "cloture": false
+    },
+    {
+      "index": 150,
+      "texte": "TENTE",
+      "debut": 56.009,
+      "fin": 56.263,
+      "cloture": false
+    },
+    {
+      "index": 151,
+      "texte": "UN",
+      "debut": 56.263,
+      "fin": 56.359,
+      "cloture": false
+    },
+    {
+      "index": 152,
+      "texte": "FAUX",
+      "debut": 56.359,
+      "fin": 56.517,
+      "cloture": false
+    },
+    {
+      "index": 153,
+      "texte": "PRÉNOM",
+      "debut": 56.517,
+      "fin": 57.398,
+      "cloture": false
+    },
+    {
+      "index": 154,
+      "texte": "UN",
+      "debut": 57.398,
+      "fin": 57.557,
+      "cloture": false
+    },
+    {
+      "index": 155,
+      "texte": "BILLET",
+      "debut": 57.557,
+      "fin": 57.779,
+      "cloture": false
+    },
+    {
+      "index": 156,
+      "texte": "POUR",
+      "debut": 57.779,
+      "fin": 58.033,
+      "cloture": false
+    },
+    {
+      "index": 157,
+      "texte": "KEVIN",
+      "debut": 58.033,
+      "fin": 58.747,
+      "cloture": false
+    },
+    {
+      "index": 158,
+      "texte": "SÉANCE",
+      "debut": 58.747,
+      "fin": 59.192,
+      "cloture": false
+    },
+    {
+      "index": 159,
+      "texte": "POUR",
+      "debut": 59.192,
+      "fin": 59.319,
+      "cloture": false
+    },
+    {
+      "index": 160,
+      "texte": "BAKOUTOUBO",
+      "debut": 59.319,
+      "fin": 60.049,
+      "cloture": false
+    },
+    {
+      "index": 161,
+      "texte": "SALLE",
+      "debut": 60.049,
+      "fin": 60.271,
+      "cloture": false
+    },
+    {
+      "index": 162,
+      "texte": "QUATRE !",
+      "debut": 60.271,
+      "fin": 61.179,
+      "cloture": false
+    },
+    {
+      "index": 163,
+      "texte": "COMMENT",
+      "debut": 61.192,
+      "fin": 61.509,
+      "cloture": false
+    },
+    {
+      "index": 164,
+      "texte": "VOUS",
+      "debut": 61.509,
+      "fin": 61.668,
+      "cloture": false
+    },
+    {
+      "index": 165,
+      "texte": "SAVEZ ?!",
+      "debut": 61.668,
+      "fin": 62.414,
+      "cloture": false
+    },
+    {
+      "index": 166,
+      "texte": "LE",
+      "debut": 62.414,
+      "fin": 62.605,
+      "cloture": false
+    },
+    {
+      "index": 167,
+      "texte": "FILM ?",
+      "debut": 62.605,
+      "fin": 63.208,
+      "cloture": false
+    },
+    {
+      "index": 168,
+      "texte": "BAKOUTOUBO",
+      "debut": 63.208,
+      "fin": 63.906,
+      "cloture": false
+    },
+    {
+      "index": 169,
+      "texte": "LE",
+      "debut": 63.906,
+      "fin": 64.001,
+      "cloture": false
+    },
+    {
+      "index": 170,
+      "texte": "RETOUR",
+      "debut": 64.001,
+      "fin": 64.973,
+      "cloture": false
+    },
+    {
+      "index": 171,
+      "texte": "JE",
+      "debut": 64.986,
+      "fin": 65.208,
+      "cloture": false
+    },
+    {
+      "index": 172,
+      "texte": "CRAQUE",
+      "debut": 65.208,
+      "fin": 65.747,
+      "cloture": false
+    },
+    {
+      "index": 173,
+      "texte": "JE",
+      "debut": 65.747,
+      "fin": 65.938,
+      "cloture": false
+    },
+    {
+      "index": 174,
+      "texte": "QUITTE",
+      "debut": 65.938,
+      "fin": 66.097,
+      "cloture": false
+    },
+    {
+      "index": 175,
+      "texte": "CETTE",
+      "debut": 66.097,
+      "fin": 66.351,
+      "cloture": false
+    },
+    {
+      "index": 176,
+      "texte": "VILLE",
+      "debut": 66.351,
+      "fin": 66.795,
+      "cloture": false
+    },
+    {
+      "index": 177,
+      "texte": "À",
+      "debut": 66.795,
+      "fin": 66.869,
+      "cloture": false
+    },
+    {
+      "index": 178,
+      "texte": "L'AÉROPORT",
+      "debut": 66.869,
+      "fin": 67.589,
+      "cloture": false
+    },
+    {
+      "index": 179,
+      "texte": "TOUTES",
+      "debut": 67.589,
+      "fin": 67.747,
+      "cloture": false
+    },
+    {
+      "index": 180,
+      "texte": "LES",
+      "debut": 67.747,
+      "fin": 67.874,
+      "cloture": false
+    },
+    {
+      "index": 181,
+      "texte": "DESTINATIONS",
+      "debut": 67.874,
+      "fin": 68.319,
+      "cloture": false
+    },
+    {
+      "index": 182,
+      "texte": "S'APPELLENT",
+      "debut": 68.319,
+      "fin": 68.732,
+      "cloture": false
+    },
+    {
+      "index": 183,
+      "texte": "BAKOUTOUBO",
+      "debut": 68.732,
+      "fin": 69.803,
+      "cloture": false
+    },
+    {
+      "index": 184,
+      "texte": "DERNIER",
+      "debut": 69.803,
+      "fin": 70.184,
+      "cloture": false
+    },
+    {
+      "index": 185,
+      "texte": "APPEL",
+      "debut": 70.184,
+      "fin": 70.438,
+      "cloture": false
+    },
+    {
+      "index": 186,
+      "texte": "POUR",
+      "debut": 70.438,
+      "fin": 70.565,
+      "cloture": false
+    },
+    {
+      "index": 187,
+      "texte": "BAKOUTOUBO !",
+      "debut": 70.565,
+      "fin": 71.727,
+      "cloture": false
+    },
+    {
+      "index": 188,
+      "texte": "BAKOUTOUBO !",
+      "debut": 71.779,
+      "fin": 73.068,
+      "cloture": false
+    },
+    {
+      "index": 189,
+      "texte": "STOP !",
+      "debut": 73.359,
+      "fin": 73.993,
+      "cloture": false
+    },
+    {
+      "index": 190,
+      "texte": "JE",
+      "debut": 73.993,
+      "fin": 74.078,
+      "cloture": false
+    },
+    {
+      "index": 191,
+      "texte": "M'APPELLE",
+      "debut": 74.078,
+      "fin": 74.396,
+      "cloture": false
+    },
+    {
+      "index": 192,
+      "texte": "PAS",
+      "debut": 74.396,
+      "fin": 74.501,
+      "cloture": false
+    },
+    {
+      "index": 193,
+      "texte": "BAKOUTOUBO !",
+      "debut": 74.501,
+      "fin": 75.663,
+      "cloture": false
+    },
+    {
+      "index": 194,
+      "texte": "DANS",
+      "debut": 75.835,
+      "fin": 76.025,
+      "cloture": false
+    },
+    {
+      "index": 195,
+      "texte": "L'AVION",
+      "debut": 76.025,
+      "fin": 76.533,
+      "cloture": false
+    },
+    {
+      "index": 196,
+      "texte": "LE",
+      "debut": 76.533,
+      "fin": 76.66,
+      "cloture": false
+    },
+    {
+      "index": 197,
+      "texte": "PILOTE",
+      "debut": 76.66,
+      "fin": 76.946,
+      "cloture": false
+    },
+    {
+      "index": 198,
+      "texte": "SE",
+      "debut": 76.946,
+      "fin": 77.041,
+      "cloture": false
+    },
+    {
+      "index": 199,
+      "texte": "RETOURNE",
+      "debut": 77.041,
+      "fin": 77.946,
+      "cloture": false
+    },
+    {
+      "index": 200,
+      "texte": "VOUS",
+      "debut": 77.946,
+      "fin": 78.136,
+      "cloture": false
+    },
+    {
+      "index": 201,
+      "texte": "ÊTES",
+      "debut": 78.136,
+      "fin": 78.263,
+      "cloture": false
+    },
+    {
+      "index": 202,
+      "texte": "LE",
+      "debut": 78.263,
+      "fin": 78.39,
+      "cloture": false
+    },
+    {
+      "index": 203,
+      "texte": "SEUL",
+      "debut": 78.39,
+      "fin": 78.549,
+      "cloture": false
+    },
+    {
+      "index": 204,
+      "texte": "À",
+      "debut": 78.549,
+      "fin": 78.644,
+      "cloture": false
+    },
+    {
+      "index": 205,
+      "texte": "NE",
+      "debut": 78.644,
+      "fin": 78.771,
+      "cloture": false
+    },
+    {
+      "index": 206,
+      "texte": "PAS",
+      "debut": 78.771,
+      "fin": 78.898,
+      "cloture": false
+    },
+    {
+      "index": 207,
+      "texte": "VOUS",
+      "debut": 78.898,
+      "fin": 79.025,
+      "cloture": false
+    },
+    {
+      "index": 208,
+      "texte": "APPELER",
+      "debut": 79.025,
+      "fin": 79.343,
+      "cloture": false
+    },
+    {
+      "index": 209,
+      "texte": "BAKOUTOUBO",
+      "debut": 79.343,
+      "fin": 80.295,
+      "cloture": false
+    },
+    {
+      "index": 210,
+      "texte": "PARCE",
+      "debut": 80.295,
+      "fin": 80.443,
+      "cloture": false
+    },
+    {
+      "index": 211,
+      "texte": "QUE",
+      "debut": 80.443,
+      "fin": 80.549,
+      "cloture": false
+    },
+    {
+      "index": 212,
+      "texte": "VOUS",
+      "debut": 80.549,
+      "fin": 80.676,
+      "cloture": false
+    },
+    {
+      "index": 213,
+      "texte": "ÊTES",
+      "debut": 80.676,
+      "fin": 80.771,
+      "cloture": false
+    },
+    {
+      "index": 214,
+      "texte": "LE",
+      "debut": 80.771,
+      "fin": 80.866,
+      "cloture": false
+    },
+    {
+      "index": 215,
+      "texte": "NOUVEAU",
+      "debut": 80.866,
+      "fin": 81.057,
+      "cloture": false
+    },
+    {
+      "index": 216,
+      "texte": "MAIRE",
+      "debut": 81.057,
+      "fin": 81.66,
+      "cloture": false
+    },
+    {
+      "index": 217,
+      "texte": "MONSIEUR",
+      "debut": 81.66,
+      "fin": 81.946,
+      "cloture": false
+    },
+    {
+      "index": 218,
+      "texte": "BAKOUTOUBO",
+      "debut": 81.946,
+      "fin": 82.454,
+      "cloture": false
+    },
+    {
+      "index": 219,
+      "texte": "PREMIER",
+      "debut": 82.454,
+      "fin": 83.425,
+      "cloture": false
+    },
+    {
+      "index": 220,
+      "texte": "ET",
+      "debut": 83.591,
+      "fin": 83.813,
+      "cloture": false
+    },
+    {
+      "index": 221,
+      "texte": "TOI",
+      "debut": 83.813,
+      "fin": 84.162,
+      "cloture": false
+    },
+    {
+      "index": 222,
+      "texte": "TU",
+      "debut": 84.162,
+      "fin": 84.257,
+      "cloture": false
+    },
+    {
+      "index": 223,
+      "texte": "AURAIS",
+      "debut": 84.257,
+      "fin": 84.48,
+      "cloture": false
+    },
+    {
+      "index": 224,
+      "texte": "TENU",
+      "debut": 84.48,
+      "fin": 84.67,
+      "cloture": false
+    },
+    {
+      "index": 225,
+      "texte": "COMBIEN",
+      "debut": 84.67,
+      "fin": 84.924,
+      "cloture": false
+    },
+    {
+      "index": 226,
+      "texte": "DE",
+      "debut": 84.924,
+      "fin": 85.051,
+      "cloture": false
+    },
+    {
+      "index": 227,
+      "texte": "TEMPS",
+      "debut": 85.051,
+      "fin": 85.22,
+      "cloture": false
+    },
+    {
+      "index": 228,
+      "texte": "DANS",
+      "debut": 85.22,
+      "fin": 85.347,
+      "cloture": false
+    },
+    {
+      "index": 229,
+      "texte": "CETTE",
+      "debut": 85.347,
+      "fin": 85.496,
+      "cloture": false
+    },
+    {
+      "index": 230,
+      "texte": "VILLE ?",
+      "debut": 85.496,
+      "fin": 86.34,
+      "cloture": false
+    },
+    {
+      "index": 231,
+      "texte": "Et toi, tu aurais tenu combien de temps dans cette ville ?",
+      "debut": 86.39,
+      "fin": 87.14,
+      "cloture": true
+    }
+  ]
+}

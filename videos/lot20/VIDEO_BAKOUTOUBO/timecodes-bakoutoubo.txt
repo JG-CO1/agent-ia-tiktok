@@ -40,3 +40,26 @@ VERSION SON ORIGINAL — video_finale.mp4 (88.53 s) : instants où le fichier es
   19. 1:15.75 → 1:16.45  image 2273  scène 7  heros     
   20. 1:20.75 → 1:21.45  image 2423  scène 8  pilote    
   21. 1:23.22 → 1:23.92  image 2497  scène 8  pilote      [SON]
+
+VERSION VOIX DE SYNTHÈSE — video_finale_voix_synthese.mp4 (87.17 s) : instants où la voix dit le mot
+   1. 0:04.40 → 0:04.90  image  132  scène 1  prof        [SON]
+   2. 0:14.10 → 0:14.86  image  423  scène 2  coach       [SON]
+   3. 0:18.35 → 0:18.89  image  550  scène 2  moi       
+   4. 0:23.90 → 0:24.28  image  717  scène 3  caissiere 
+   5. 0:25.43 → 0:25.94  image  763  scène 3  heros     
+   6. 0:27.04 → 0:27.67  image  811  scène 3  caissiere   [SON]
+   7. 0:30.56 → 0:31.26  image  917  scène 3  moi       
+   8. 0:37.92 → 0:38.68  image 1138  scène 4  maire       [SON]
+   9. 0:40.43 → 0:41.12  image 1213  scène 4  moi       
+  10. 0:41.57 → 0:42.27  image 1247  scène 4  moi       
+  11. 0:42.96 → 0:43.60  image 1289  scène 4  moi       
+  12. 0:46.93 → 0:47.56  image 1408  scène 5  medecin   
+  13. 0:50.98 → 0:51.36  image 1529  scène 5  medecin     [SON]
+  14. 0:59.45 → 1:00.15  image 1783  scène 6  vendeur     [SON]
+  15. 1:03.34 → 1:04.00  image 1900  scène 6  moi       
+  16. 1:08.86 → 1:09.56  image 2066  scène 7  moi       
+  17. 1:10.69 → 1:11.20  image 2121  scène 7  hotesse   
+  18. 1:11.91 → 1:12.61  image 2157  scène 7  choeur      [SON]
+  19. 1:14.63 → 1:15.14  image 2239  scène 7  heros     
+  20. 1:19.47 → 1:20.36  image 2384  scène 8  pilote    
+  21. 1:22.08 → 1:22.52  image 2462  scène 8  pilote      [SON]
