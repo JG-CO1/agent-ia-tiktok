@@ -1,0 +1,6 @@
+{"date":"2026-12-11T07:15:15.221Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-11T07:15:20.129Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7717941342583785494)"}
+{"date":"2026-12-11T07:18:46.167Z","niveau":"warn","etape":"publication","message":"2026-12-11-1-orca-flotte-agents : YouTube : encore private (programmée 2026-12-11T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgzLKMYRGqS/"}
+{"date":"2026-12-11T07:18:46.178Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-11T07:18:47.232Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-11T07:18:47.650Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}
