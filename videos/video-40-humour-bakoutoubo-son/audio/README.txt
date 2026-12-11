@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : bakoutoubo/affiche, bakoutoubo/applaudissements, bakoutoubo/bip, bakoutoubo/bloc, bakoutoubo/boum, bakoutoubo/cabine, bakoutoubo/carillon, bakoutoubo/clac, bakoutoubo/cloche, bakoutoubo/cotillon, bakoutoubo/couic, bakoutoubo/ding, bakoutoubo/fanfare, bakoutoubo/fwip, bakoutoubo/glisse, bakoutoubo/laiton-1, bakoutoubo/laiton-2, bakoutoubo/laiton-3, bakoutoubo/os, bakoutoubo/paf, bakoutoubo/palettes, bakoutoubo/pas-a, bakoutoubo/pas-b, bakoutoubo/plop, bakoutoubo/pof, bakoutoubo/poum, bakoutoubo/sifflet, bakoutoubo/tching, bakoutoubo/ticket, bakoutoubo/ting, bakoutoubo/whoosh, conte/carillon

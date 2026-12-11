@@ -1,0 +1,42 @@
+TIMECODES « BAKOUTOUBO »
+
+Le mot est prononcé 21 fois ; 8 de ces occurrences sont les balises [SON] du script (la chute de chaque scène).
+À CHAQUE occurrence : coup de zoom de la caméra (plus fort, avec secousse, sur les 8 balises [SON]) et sous-titre « BAKOUTOUBO » en jaune.
+
+FICHIER DU SON
+  Emplacement : video/public/audio/bakoutoubo-original.mp3 (ou .wav / .m4a) — présent : video/public/audio/bakoutoubo-original.mp3, 0.816 s
+  Le fichier est lu tel quel (jamais modifié, jamais imité) : seuls son volume et la durée du créneau sont réglables.
+
+COMMANDE UNIQUE (refait la version avec le vrai son : voix coupée à chaque occurrence, rendu, assemblage, livraison)
+  npx tsx scripts/bakoutoubo-vrai-son.ts
+  (préparation seule, sans rendu : npx tsx scripts/bakoutoubo-vrai-son.ts --preparer)
+
+RÉGLAGES (champ son_original de histoires/recits/humour-bakoutoubo.json, puis relancer la commande)
+  volume      : 0.85   niveau du son original (1 = niveau du fichier)
+  fond        : 0.3    gain de la musique et des bruitages pendant le son (ducking)
+  occurrences : toutes   "toutes" = chaque fois que le mot est prononcé ; "balises" = seulement les 8 balises [SON]
+  creneau     : 0.74 s   durée de silence réservée dans la voix à chaque occurrence (partie audible du fichier)
+  avance      : 0.02 s   silence de tête du fichier : le son démarre cette durée avant le créneau, pour que l'attaque tombe sur le début du mot
+
+VERSION SON ORIGINAL — video_finale.mp4 (88.53 s) : instants où le fichier est joué
+   1. 0:04.32 → 0:05.02  image  130  scène 1  prof        [SON]
+   2. 0:14.19 → 0:14.89  image  426  scène 2  coach       [SON]
+   3. 0:18.39 → 0:19.09  image  552  scène 2  moi       
+   4. 0:24.09 → 0:24.79  image  723  scène 3  caissiere 
+   5. 0:25.92 → 0:26.62  image  778  scène 3  heros     
+   6. 0:27.59 → 0:28.29  image  828  scène 3  caissiere   [SON]
+   7. 0:31.15 → 0:31.85  image  935  scène 3  moi       
+   8. 0:38.62 → 0:39.32  image 1159  scène 4  maire       [SON]
+   9. 0:41.05 → 0:41.75  image 1232  scène 4  moi       
+  10. 0:42.25 → 0:42.95  image 1268  scène 4  moi       
+  11. 0:43.69 → 0:44.39  image 1311  scène 4  moi       
+  12. 0:47.72 → 0:48.42  image 1432  scène 5  medecin   
+  13. 0:51.79 → 0:52.49  image 1554  scène 5  medecin     [SON]
+  14. 1:00.49 → 1:01.19  image 1815  scène 6  vendeur     [SON]
+  15. 1:04.42 → 1:05.12  image 1933  scène 6  moi       
+  16. 1:09.99 → 1:10.69  image 2100  scène 7  moi       
+  17. 1:11.92 → 1:12.62  image 2158  scène 7  hotesse   
+  18. 1:13.19 → 1:13.89  image 2196  scène 7  choeur      [SON]
+  19. 1:15.75 → 1:16.45  image 2273  scène 7  heros     
+  20. 1:20.75 → 1:21.45  image 2423  scène 8  pilote    
+  21. 1:23.22 → 1:23.92  image 2497  scène 8  pilote      [SON]

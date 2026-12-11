@@ -1,0 +1,65 @@
+SCRIPT — Dans cette ville, tout le monde s'appelle Bakoutoubo… sauf moi 😂
+
+DIALOGUES — TEXTE INTÉGRAL (230 mots, 8 scènes)
+
+Je viens d'arriver dans une ville normale. Premier jour d'école, le prof fait l'appel. Bakoutoubo ? PRÉSENT ! Vingt-sept élèves, tous le même prénom. Même le hamster lève la patte. Je me dis : coïncidence. Je vais me défouler au club de sport. Bakoutoubo, cinquante pompes ! OUI COACH ! Même l'haltère s'appelle Bakoutoubo. C'est gravé dessus. Au supermarché, je veux juste payer mes pâtes. Votre carte fidélité, Bakoutoubo ? Je ne suis pas Bakoutoubo ! D'accord Bakoutoubo, ça fera douze euros. Sur le ticket : merci Bakoutoubo. Il me faut des réponses. Je fonce à la mairie. Monsieur le maire, pourquoi tout le monde porte le même prénom ? Excellente question, Bakoutoubo. Sur sa plaque : maire Bakoutoubo, fils de Bakoutoubo, petit-fils de Bakoutoubo. J'ai mal à la tête. Direction l'hôpital. Alors Bakoutoubo, qu'est-ce qui ne va pas ? Je m'appelle pas comme ça ! Pardon. Bakoutoubo suivant ! Toute la salle d'attente se lève. Même le squelette. Au cinéma, je tente un faux prénom. Un billet pour Kevin. Séance pour Bakoutoubo, salle quatre ! Comment vous savez ?! Le film ? Bakoutoubo, le retour. Je craque. Je quitte cette ville. À l'aéroport, toutes les destinations s'appellent Bakoutoubo. Dernier appel pour Bakoutoubo ! BAKOUTOUBO ! STOP ! JE M'APPELLE PAS BAKOUTOUBO ! Dans l'avion, le pilote se retourne. Vous êtes le seul à ne pas vous appeler Bakoutoubo… parce que vous êtes le nouveau maire : Monsieur Bakoutoubo Premier. Et toi, tu aurais tenu combien de temps dans cette ville ?
+
+DÉCOUPAGE SCÈNE PAR SCÈNE (instants de video_finale.mp4, version son original ; [SON] = balise du son « Bakoutoubo »)
+
+Scène 1 — L'école (0:00.00 → 0:12.08)
+  [0:00.15] NARRATEUR (moi) : Je viens d'arriver dans une ville normale. Premier jour d'école, le prof fait l'appel.
+  [0:04.19] PROF : Bakoutoubo ?  [SON]
+  [0:05.65] CHOEUR : PRÉSENT !
+  [0:06.84] NARRATEUR (moi) : Vingt-sept élèves, tous le même prénom. Même le hamster lève la patte. Je me dis : coïncidence.
+
+Scène 2 — Le club de sport (0:12.08 → 0:20.21)
+  [0:12.08] NARRATEUR (moi) : Je vais me défouler au club de sport.
+  [0:14.06] COACH : Bakoutoubo, cinquante pompes !  [SON]
+  [0:15.99] CHOEUR : OUI COACH !
+  [0:17.37] NARRATEUR (moi) : Même l'haltère s'appelle Bakoutoubo. C'est gravé dessus.
+
+Scène 3 — Le supermarché (0:20.21 → 0:32.25)
+  [0:20.21] NARRATEUR (moi) : Au supermarché, je veux juste payer mes pâtes.
+  [0:22.87] CAISSIERE : Votre carte fidélité, Bakoutoubo ?
+  [0:25.23] HEROS : Je ne suis pas Bakoutoubo !
+  [0:27.15] CAISSIERE : D'accord Bakoutoubo, ça fera douze euros.  [SON]
+  [0:29.64] NARRATEUR (moi) : Sur le ticket : merci Bakoutoubo.
+
+Scène 4 — La mairie (0:32.25 → 0:44.72)
+  [0:32.25] NARRATEUR (moi) : Il me faut des réponses. Je fonce à la mairie.
+  [0:34.72] HEROS : Monsieur le maire, pourquoi tout le monde porte le même prénom ?
+  [0:37.67] MAIRE : Excellente question, Bakoutoubo.  [SON]
+  [0:39.71] NARRATEUR (moi) : Sur sa plaque : maire Bakoutoubo, fils de Bakoutoubo, petit-fils de Bakoutoubo.
+
+Scène 5 — L'hôpital (0:44.72 → 0:56.23)
+  [0:44.72] NARRATEUR (moi) : J'ai mal à la tête. Direction l'hôpital.
+  [0:47.31] MEDECIN : Alors Bakoutoubo, qu'est-ce qui ne va pas ?
+  [0:49.35] HEROS : Je m'appelle pas comme ça !
+  [0:50.96] MEDECIN : Pardon. Bakoutoubo suivant !  [SON]
+  [0:53.40] NARRATEUR (moi) : Toute la salle d'attente se lève. Même le squelette.
+
+Scène 6 — Le cinéma (0:56.23 → 1:06.18)
+  [0:56.23] NARRATEUR (moi) : Au cinéma, je tente un faux prénom.
+  [0:58.50] HEROS : Un billet pour Kevin.
+  [0:59.85] VENDEUR : Séance pour Bakoutoubo, salle quatre !  [SON]
+  [1:02.31] HEROS : Comment vous savez ?!
+  [1:03.53] NARRATEUR (moi) : Le film ? Bakoutoubo, le retour.
+
+Scène 7 — L'aéroport (1:06.18 → 1:17.11)
+  [1:06.18] NARRATEUR (moi) : Je craque. Je quitte cette ville. À l'aéroport, toutes les destinations s'appellent Bakoutoubo.
+  [1:10.98] HOTESSE : Dernier appel pour Bakoutoubo !
+  [1:13.06] CHOEUR : BAKOUTOUBO !  [SON]
+  [1:14.46] HEROS : STOP ! JE M'APPELLE PAS BAKOUTOUBO !
+
+Scène 8 — Le nouveau maire (1:17.11 → 1:27.81)
+  [1:17.11] NARRATEUR (moi) : Dans l'avion, le pilote se retourne.
+  [1:19.22] PILOTE : Vous êtes le seul à ne pas vous appeler Bakoutoubo… parce que vous êtes le nouveau maire : Monsieur Bakoutoubo Premier.  [SON]
+  [1:24.96] NARRATEUR (moi) : Et toi, tu aurais tenu combien de temps dans cette ville ?
+
+CHUTE
+Le héros est le seul à ne pas s'appeler Bakoutoubo… parce qu'il est le nouveau maire : Monsieur Bakoutoubo Premier.
+
+QUESTION FINALE (dernière phrase)
+Et toi, tu aurais tenu combien de temps dans cette ville ?
+
+SOUS-TITRES : incrustés, un mot à la fois, gros, blanc à contour noir épais ; « BAKOUTOUBO » en JAUNE avec rebond et halo à chaque occurrence, « STOP » en rouge ; centrés à 73 % de la hauteur, les 20 % du bas restent libres pour l'interface. Fichier séparé : sous-titres.srt.
