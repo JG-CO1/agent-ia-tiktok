@@ -339,3 +339,7 @@
 {"date":"2026-12-11T17:20:54.163Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-11T17:20:55.719Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-11-2-dark-social-attribution-service)"}
 {"date":"2026-12-11T17:20:56.305Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-11T18:00:45.684Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-11T18:00:46.424Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-11T18:00:47.752Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-11-3-claude-code-2-1-339-edit-crlf)"}
+{"date":"2026-12-11T18:00:48.376Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}

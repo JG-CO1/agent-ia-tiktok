@@ -25,7 +25,7 @@
       "format": "actu",
       "heure_tiktok": "2026-12-11T17:15:00.000Z",
       "etat": "a_publier",
-      "arrivee_confirmee": false,
+      "arrivee_confirmee": true,
       "legende": "Claude Code 2.1.339 : Edit ne réécrit plus toutes les fins de ligne des fichiers CRLF/LF mélangés, et Haiku 5.5 arrive dans /model sur Bedrock, Vertex et Foundry. Tu travailles sous Windows ou sous Mac ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Tu travailles sous Windows ou sous Mac ?"
     },
