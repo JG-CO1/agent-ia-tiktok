@@ -473,7 +473,9 @@ const MOIS = ["JANV.", "FÉVR.", "MARS", "AVRIL", "MAI", "JUIN", "JUIL.", "AOÛT
 export function dateBocal(i: number): string {
   if (i === 0) return "14 MARS";
   if (i === 1) return "2 JUIN";
-  return `${1 + Math.floor(al(i * 2.31) * 28)} ${MOIS[Math.floor(al(i * 5.17) * 12)]}`;
+  const dt = `${1 + Math.floor(al(i * 2.31) * 28)} ${MOIS[Math.floor(al(i * 5.17) * 12)]}`;
+  // les dates de la régie restent uniques (une seule étiquette « 14 MARS » : celle du bocal du gros plan)
+  return dt === "14 MARS" || dt === "2 JUIN" ? `${15 + Math.floor(al(i * 3.7) * 13)} ${MOIS[Math.floor(al(i * 5.17) * 12)]}` : dt;
 }
 function etiquette(c: Ctx, x: number, y: number, w: number, h: number, texte: string, graine: number) {
   c.save();

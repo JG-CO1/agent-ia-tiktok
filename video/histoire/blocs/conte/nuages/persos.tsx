@@ -249,9 +249,8 @@ export function figure(L: Liste, a: Act, T = 0): void {
   // ---------------------------------------------------------------- objets tenus
   switch (a.tient) {
     case "papier": {
-      // papier déplié tenu à deux mains, face au lecteur ; dos crème pour les vues de face. Tenu un peu de biais (-0,62 rad dans son plan) :
-      // le plan « lecture » (caméra en arrière, au-dessus et à GAUCHE de la tête) le voit alors droit
-      const M = tr(To, [0, 0.66, 0.72], [-2.24, 0, Math.PI - 0.62]);
+      // papier déplié tenu à deux mains, face au lecteur ; dos crème pour les vues de face
+      const M = tr(To, [0, 0.66, 0.72], [-2.24, 0, Math.PI]);
       pq(L, [0, 0, 0], [0.62, 0.41], texPapier([a.mot ?? "PARDON"], (a.mot ?? "P").length), { M, rug: 0.9 });
       bx(L, [0, 0, -0.012], [0.62, 0.41, 0.012], "#EFE6D0", "mat", undefined, M);
       break;

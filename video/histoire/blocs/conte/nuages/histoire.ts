@@ -245,8 +245,10 @@ export function chemin(d: DonneesN, id: string, T: number): Chemin {
       const k = k01(T, t0, t0 + 0.9);
       const x = cote * mel(RUE.facade - 0.4, 4.2, k);
       const avance = Math.max(0, T - t0 - 1.0);
-      const z = z0 + 0.95 * avance;
-      return c(x, z, T < t0 + 0.9 ? -cote * PI / 2 : 0, avance > 0 ? 0.95 : k > 0 && k < 1 ? 0.8 : 0, z * 2.1 + (k < 1 ? k * 3 : 0), T > t0 - 0.05);
+      // celui du trottoir de droite part vers le fond (il ne traverse pas la vieille dame ni le narrateur, scène 4)
+      const sens = i === 1 ? -1 : 1;
+      const z = z0 + sens * 0.95 * avance;
+      return c(x, z, T < t0 + 0.9 ? -cote * PI / 2 : sens > 0 ? 0 : PI, avance > 0 ? 0.95 : k > 0 && k < 1 ? 0.8 : 0, z * 2.1 + (k < 1 ? k * 3 : 0), T > t0 - 0.05);
     }
     case "f0":
     case "f1": {

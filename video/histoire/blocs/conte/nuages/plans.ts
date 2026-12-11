@@ -64,18 +64,17 @@ function papier(c: CtxGen, lieu: number, id: string): { p: V3; t: V3 } | null {
   return { p: pt(sq.torse, [0, 0.66, 0.72]), t: pt(sq.tete, [0, 0.4, 0]) };
 }
 /** Plan par-dessus l'épaule sur le papier lu (texte lisible, aucun flou). */
-function lecture(c: CtxGen, lieu: number, id: string, cote: number, d0: number, d1: number, base?: ReglageCine): EtatN {
+function lecture(c: CtxGen, lieu: number, id: string, f0: number, f1: number, base?: ReglageCine): EtatN {
   const q = papier(c, lieu, id);
   if (!q) return S(lieu, viser([0, 2, 3], [0, 1.5, 0], 40, 0.5, 0.5));
-  // le papier est tenu incliné sous le visage, texte tourné vers le lecteur : caméra en arrière, au-dessus et sur la GAUCHE de la tête (cote = +1)
-  // (la visée passe à côté de la tête, à ~35° de la normale du papier ; le papier est tenu de biais dans persos.tsx pour que le texte soit droit à l'écran)
+  // plan subjectif : la caméra est DANS la tête du lecteur (les faces intérieures de ses boîtes sont invisibles), elle regarde le papier tenu
+  // sous le visage : texte à l'endroit (le haut de l'écran = l'avant du lecteur), vu à ~25° de sa normale, jamais coupé
   const a = acteur(D(c), c.T, lieu, id);
-  const ry = a?.ry ?? 0;
-  const fw: V3 = [Math.sin(ry), 0, Math.cos(ry)];
-  const sd: V3 = [Math.cos(ry), 0, -Math.sin(ry)];
-  const ds = mel(d0, d1, lisse(c.p)) * (a?.ech ?? 1);
-  const pos: V3 = [q.p[0] + (sd[0] * cote * 1.2 - fw[0] * 1.25) * ds, q.p[1] + 1.25 * ds, q.p[2] + (sd[2] * cote * 1.2 - fw[2] * 1.25) * ds];
-  return S(lieu, viser(pos, q.p, 30, 0.5, 0.42), { flou: 0 }, { base });
+  if (!a) return S(lieu, viser([0, 2, 3], [0, 1.5, 0], 40, 0.5, 0.5));
+  const h = centreTete(a.p, a.ry, a.pose, a.ech ?? 1, a.rx ?? 0);
+  const fw: V3 = [Math.sin(a.ry), 0, Math.cos(a.ry)];
+  const pos: V3 = [h[0] + fw[0] * 0.05, h[1] + 0.05, h[2] + fw[2] * 0.05];
+  return S(lieu, viser(pos, q.p, mel(f0, f1, lisse(c.p)), 0.5, 0.42), { flou: 0, ouverture: 0 }, { base });
 }
 /** Gros plan : visage visé à (sx, sy), mise au point dessus. */
 function gros(c: CtxGen, lieu: number, id: string, pos: V3, fov: number, sy = 0.46, sx = 0.5, cine: ReglageCine = {}, o: { dore?: number; base?: ReglageCine } = {}): EtatN {
@@ -154,7 +153,7 @@ export const PLANS: PlanGen[] = [
     const d = D(c);
     const nn = nuageNarr(d, c.T);
     const k = lisse(c.p);
-    const pos: V3 = [nn.c[0] - 2.5, mel(3.2, 3.8, k), nn.c[2] - mel(9.5, 8.0, k)];
+    const pos: V3 = [nn.c[0] - 2.5, mel(5.2, 5.8, k), nn.c[2] - mel(9.5, 8.0, k)];
     return S(0, viser(pos, [nn.c[0], nn.c[1] - 0.6, nn.c[2]], 56, 0.5, 0.42));
   }),
   P("s3p5", "Par-dessus son épaule : les gens changent de trottoir", 2, 17, (c) => {
@@ -178,7 +177,11 @@ export const PLANS: PlanGen[] = [
   P("s5p1", "Il lève les yeux", 4, 0, (c) => face(c, 0, "narr", 1.1, 3.2, mel(1.5, 1.8, lisse(c.p)), 46, 0.5)),
   P("s5p2", "Son nuage s'étire au-dessus des toits", 4, 4, (c) => {
     const k = lisse(c.p);
-    return S(0, viser([2.0, 0.6, mel(-5.0, -5.6, k)], [mel(1.8, 1.2, k), mel(7.0, 8.0, k), mel(-11, -15, k)], 66, 0.5, 0.5));
+    const n = pieds(c, "narr");
+    const nn = nuageNarr(D(c), c.T);
+    // contre-plongée depuis derrière lui : le nuage au-dessus de sa tête, puis la traînée qui s'étire vers le fond (la colline)
+    const look = mel3([nn.c[0] - 0.3, nn.c[1] + 0.3, nn.c[2] - 2.5], [nn.c[0] - 1.2, nn.c[1] + 1.6, nn.c[2] - 9], k);
+    return S(0, viser([n[0] - 0.7, mel(1.0, 1.3, k), n[2] + mel(5.6, 5.0, k)], look, 66, 0.5, 0.5));
   }),
   P("s5p3", "Vue aérienne : la longue traînée grise file vers la colline", 4, 10, (c) => {
     const k = lisse(c.p);
@@ -225,9 +228,9 @@ export const PLANS: PlanGen[] = [
   // ================================================================ 7 — LA PLUIE DE PAPIERS
   P("s7p1", "« Il ne pleut pas de l'eau » : il lève la tête", 6, 0, (c) => face(c, 0, "narr", 0.4, 4.4, -1.1, 46, 0.45, { base: COLLINE })),
   P("s7p2", "Des petits papiers lui tombent dans la main", 6, 6, (c) => face(c, 0, "narr", 0.5, mel(3.9, 3.5, lisse(c.p)), -0.4, 46, 0.34, { base: COLLINE })),
-  P("s7p3", "« PARDON. » (le papier, par-dessus son épaule)", 6, 11, (c) => lecture(c, 0, "narr", 1, 1.15, 1.02, COLLINE)),
+  P("s7p3", "« PARDON. » (le papier, en vue subjective)", 6, 11, (c) => lecture(c, 0, "narr", 66, 60, COLLINE)),
   P("s7p4", "Ses larmes", 6, 12, (c) => face(c, 0, "narr", -0.3, 3.8, 0, 40, 0.47, { base: COLLINE })),
-  P("s7p5", "« JE REVIENS »", 6, 15, (c) => lecture(c, 0, "narr", 1, 1.12, 1.0, COLLINE)),
+  P("s7p5", "« JE REVIENS »", 6, 15, (c) => lecture(c, 0, "narr", 66, 60, COLLINE)),
   P("s7p6", "Tous les mots jamais dits : le ciel plein de papiers", 6, 17, (c) => {
     const k = lisse(c.p);
     const h = tete(c, 0, "narr");
@@ -259,7 +262,7 @@ export const PLANS: PlanGen[] = [
     return S(1, viser(pos, look, 36, 0.5, 0.44), { flou: 0, expo: 0.85 });
   }),
   P("s8p7", "Par la fenêtre : elle lit un papier, chaque matin", 7, 18, (c) => gros(c, 1, "mere", [mel(7.1, 6.8, lisse(c.p)), 2.35, 0.95], 42, 0.47)),
-  P("s8p8", "« Elle lisait mes regrets » (le papier, par-dessus son épaule)", 7, 26, (c) => lecture(c, 1, "mere", 1, 1.12, 1.0)),
+  P("s8p8", "« Elle lisait mes regrets » (le papier, en vue subjective)", 7, 26, (c) => lecture(c, 1, "mere", 66, 60)),
   // ================================================================ 9 — LE SOLEIL
   P("s9p1", "« Je frappe »", 8, 0, (c) => {
     const pos: V3 = [mel(3.5, 3.3, lisse(c.p)), PLATEAU + 2.2, -115.3];
@@ -268,10 +271,10 @@ export const PLANS: PlanGen[] = [
   }),
   P("s9p2", "Elle ouvre (par-dessus son épaule)", 8, 2, (c) => {
     const k = lisse(c.p);
-    return S(0, viser([mel(-2.0, -1.85, k), PLATEAU + 2.4, mel(-116.3, -116.5, k)], [0.05, PLATEAU + 2.0, -120.5], 46, 0.5, 0.46), { focus: 4.5, ouverture: 0.0005 }, { base: COLLINE });
+    return S(0, viser([mel(-2.4, -2.25, k), PLATEAU + 2.4, mel(-116.3, -116.5, k)], [0.05, PLATEAU + 2.0, -120.5], 46, 0.5, 0.46), { focus: 4.5, ouverture: 0.0005 }, { base: COLLINE });
   }),
-  P("s9p3", "« Je dis enfin »", 8, 4, (c) => gros(c, 0, "narr", [mel(-0.42, -0.38, lisse(c.p)), PLATEAU + 2.4, -120.3], 44, 0.46, 0.5, {}, { base: COLLINE })),
-  P("s9p4", "« Pardon, maman. »", 8, 8, (c) => gros(c, 0, "mere", [mel(-1.35, -1.25, lisse(c.p)), PLATEAU + 2.45, mel(-116.9, -117.1, lisse(c.p))], 40, 0.47, 0.5, {}, { base: COLLINE })),
+  P("s9p3", "« Je dis enfin »", 8, 4, (c) => gros(c, 0, "narr", [mel(2.45, 2.35, lisse(c.p)), PLATEAU + 2.5, -119.82], 50, 0.45, 0.5, {}, { base: COLLINE })),
+  P("s9p4", "« Pardon, maman. »", 8, 8, (c) => gros(c, 0, "mere", [mel(-1.75, -1.65, lisse(c.p)), PLATEAU + 2.45, mel(-116.9, -117.1, lisse(c.p))], 40, 0.47, 0.5, {}, { base: COLLINE })),
   P("s9p5", "L'étreinte ; au-dessus d'eux, le nuage se fissure d'or", 8, 10, (c) => {
     const k = lisse(c.p);
     const d = D(c);
@@ -283,11 +286,11 @@ export const PLANS: PlanGen[] = [
     const e = E(D(c));
     const k = lisse(c.p);
     const dore = k01(c.T, e.eclate - 0.1, e.eclate + 1.1);
-    return S(0, viser([mel(5.8, 5.2, k), PLATEAU + 0.8, mel(-105.6, -106.6, k)], [0, PLATEAU + 6.2, -119], 62, 0.5, 0.5), {}, { base: COLLINE, dore });
+    return S(0, viser([mel(4.8, 4.3, k), PLATEAU + 0.8, mel(-109.2, -109.8, k)], [0, PLATEAU + 6.2, -119], 62, 0.5, 0.5), {}, { base: COLLINE, dore });
   }),
   P("s9p7", "Plan calme : l'étreinte dans la lumière dorée ; la plaque « RÈGLE N°9 » (appel à s'abonner)", 8, 18, (c) => {
     const k = lisse(c.p);
-    return S(0, viser([mel(0.9, 0.7, k), PLATEAU + 2.55, mel(-113.5, -113.9, k)], [0.1, PLATEAU + 2.5, -119.3], 46, 0.5, 0.45), { flou: 0 }, { base: COLLINE, dore: 1 });
+    return S(0, viser([mel(0.9, 0.7, k), PLATEAU + 2.45, mel(-113.5, -113.9, k)], [0.1, PLATEAU + 2.45, -119.3], 48, 0.5, 0.41), { flou: 0 }, { base: COLLINE, dore: 1 });
   }),
   P("s9p8", "« Et toi ? » : la caméra s'élève au-dessus de la maison au soleil", 8, 27, (c) => {
     const k = lisse(c.p);

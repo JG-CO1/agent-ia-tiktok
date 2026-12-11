@@ -608,7 +608,7 @@ export function accessoires(d: DonneesN, T: number, lieu: number, acts: Act[], c
   }
   // ---------------------------------------------------------------- la porte de la maison (s'ouvre vers l'intérieur), le panneau « RÈGLE N°9 »
   {
-    const k = k01(T, e.ouvre - 0.05, e.ouvre + 0.55);
+    const k = k01(T, e.ouvre - 0.25, e.ouvre + 0.12);
     const M = tr(null, [0.68, PLATEAU, MAISON.z - 0.15], [0, -1.75 * k, 0]);
     bx(L, [-0.68, 1.47, 0], [1.34, 2.92, 0.12], "#7A4A2A", "lisse", undefined, M);
     bx(L, [-1.18, 1.35, 0.09], [0.08, 0.08, 0.08], "#C9A24A", "metal", undefined, M);

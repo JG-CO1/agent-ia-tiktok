@@ -89,7 +89,7 @@ export function sonsNuages(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[
   H("papier", e.matin + 0.1, 0.3);
   // ---------------------------------------------------------------- 9 Le soleil
   for (let k = 0; k < 3; k++) H("toc", e.frappe + 0.02 + k * 0.17, 0.5 - k * 0.05);
-  H("porte", e.ouvre - 0.08, 0.38, { duck: 0.3 });
+  H("porte", e.ouvre - 0.27, 0.38, { duck: 0.3 });
   H("fissures", e.eclate - 1.55, 0.35, { duck: 0.3 });
   H("eclat", e.eclate - 0.04, 0.5, { duck: 0.25 });
   H("scintille", e.regle9 - 0.1, 0.3, { duck: 0.5 });
