@@ -20,21 +20,12 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-11-1-orca-flotte-agents",
-      "titre": "Orca : une flotte d'agents avec ton abonnement",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-11T07:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Orca lance une flotte d'agents avec ton propre abonnement : Claude Code, Codex, machines locales ou distantes, Slack ou téléphone. Combien d'agents tu lancerais en même temps ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #orca #apprendresurtiktok",
-      "commentaire_epingle": "Combien d'agents tu lancerais en même temps ?"
-    },
-    {
       "id": "2026-12-11-2-dark-social-attribution-service",
       "titre": "Un skill Claude Code pour le trafic invisible",
       "format": "business",
       "heure_tiktok": "2026-12-11T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Idée à tester : un skill Claude Code qui reconstitue le trafic que les UTM ne voient pas, à partir d'exports CSV. À quelle marque tu proposerais ça en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #darksocial #apprendresurtiktok",
       "commentaire_epingle": "À quelle marque tu proposerais ça en premier ?"
     },
@@ -100,6 +91,15 @@
       "etat": "a_venir",
       "legende": "Un skill qui demande à ton agent de code de donner d'abord la prochaine action, sans préambule. Tu lui demanderais quoi en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #ihaveadhd #apprendresurtiktok",
       "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
+    },
+    {
+      "id": "2026-12-11-1-orca-flotte-agents",
+      "titre": "Orca : une flotte d'agents avec ton abonnement",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-11T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Orca lance une flotte d'agents avec ton propre abonnement : Claude Code, Codex, machines locales ou distantes, Slack ou téléphone. Combien d'agents tu lancerais en même temps ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #orca #apprendresurtiktok",
+      "commentaire_epingle": "Combien d'agents tu lancerais en même temps ?"
     },
     {
       "id": "2026-12-10-3-claude-enterprise-file-checks-inference-hooks",

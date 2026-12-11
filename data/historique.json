@@ -1913,6 +1913,32 @@
         "permalien": "https://www.instagram.com/reel/DgzLKMYRGqS/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-11-2-dark-social-attribution-service",
+      "date": "2026-12-11T13:00:00+01:00",
+      "titre": "Un skill Claude Code pour le trafic invisible",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "dark-social-attribution : une idée de service d'analyse de trafic avec un skill Claude Code",
+      "sources": [
+        "https://github.com/sarwarner/dark-social-attribution"
+      ],
+      "youtube": {
+        "id": "oxVm1OMEKKc",
+        "url": "https://youtube.com/shorts/oxVm1OMEKKc",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718034587347388438",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17906436780612387",
+        "permalien": "https://www.instagram.com/reel/Dgz0ibIN1-o/",
+        "statut": "publie"
+      }
     }
   ]
 }

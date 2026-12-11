@@ -9,3 +9,9 @@
 {"date":"2026-12-11T08:00:50.829Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-11T08:00:52.278Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-11-1-orca-flotte-agents)"}
 {"date":"2026-12-11T08:00:52.861Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-11T13:16:28.412Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-11T13:16:33.314Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7718034587347388438)"}
+{"date":"2026-12-11T13:20:17.042Z","niveau":"ok","etape":"publication","message":"2026-12-11-2-dark-social-attribution-service : TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dgz0ibIN1-o/"}
+{"date":"2026-12-11T13:20:17.055Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-11T13:20:18.805Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-11-1-orca-flotte-agents)"}
+{"date":"2026-12-11T13:20:19.354Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}

@@ -200,7 +200,7 @@
     ],
     "commentaire_epingle": "À quelle marque tu proposerais ça en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 90,
@@ -210,9 +210,22 @@
     "youtube": {
       "id": "oxVm1OMEKKc",
       "url": "https://youtube.com/shorts/oxVm1OMEKKc",
-      "statut": "programme",
-      "verifie_le": "2026-12-08T12:22:12.136Z",
-      "programme_pour": "2026-12-11T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-11T13:15:00Z",
+      "verifie_le": "2026-12-11T13:16:29.390Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7718034587347388438",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-11T13:19:12.377Z"
+    },
+    "instagram": {
+      "conteneur": "18179930041415126",
+      "media_id": "17906436780612387",
+      "permalien": "https://www.instagram.com/reel/Dgz0ibIN1-o/",
+      "statut": "publie",
+      "verifie_le": "2026-12-11T13:20:14.604Z"
     }
   },
   "journal": [
@@ -290,6 +303,11 @@
       "date": "2026-12-08T12:22:12.136Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-11T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-11T13:20:14.604Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dgz0ibIN1-o/"
     }
   ]
 }
