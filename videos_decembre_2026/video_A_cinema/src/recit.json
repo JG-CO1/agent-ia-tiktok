@@ -1,0 +1,84 @@
+{
+ "mise_en_scene": "projection",
+ "episode": "cinema-ecran",
+ "id": "cinema-ecran",
+ "titre": "DANS CE CINÉMA, L'ÉCRAN GARDE UN SPECTATEUR",
+ "publication": {
+  "titre": "Dans ce cinéma, l'écran garde un spectateur à chaque séance",
+  "bio": [
+   "Dans ce cinéma, à la fin de chaque séance, un spectateur disparaît de son fauteuil et réapparaît dans le film.",
+   "J'y suis revenu pour mon père, disparu quand j'avais sept ans, et j'ai enfin compris pourquoi il n'est jamais rentré."
+  ],
+  "question": "Et toi, tu aurais pris la place de quelqu'un que tu aimes ?",
+  "rappel": "Règle n°9 de la ville demain sur la chaîne.",
+  "hashtags": [
+   "#Shorts",
+   "#InThisTown",
+   "#Storytime",
+   "#Cinema",
+   "#Papa"
+  ]
+ },
+ "twist": "Le registre du projectionniste révèle que, le soir de la disparition, l'écran avait choisi l'enfant du rang F (le narrateur) : son père s'est levé et a pris sa place. Il n'est jamais parti : il est resté dans le film pour que son fils grandisse. Vieilli sur l'écran, il détourne le faisceau qui revient vers son fils, pose sa paume contre l'image et articule « vis ». Le narrateur sort, pour la première fois, avant le générique.",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Dans ce cinéma, à la fin de chaque séance, l'écran garde un spectateur. Son fauteuil se vide, et on le retrouve dans le film."
+  },
+  {
+   "titre": "Les disparus",
+   "texte": "La semaine dernière, une dame au parapluie est apparue dans un western. Un ado, dans un film de fusées. Leurs fauteuils étaient encore chauds. Depuis, personne ne reste jusqu'au générique."
+  },
+  {
+   "titre": "Mon père",
+   "texte": "Moi, je reviens pour mon père. Il a disparu ici quand j'avais sept ans. On m'a toujours dit qu'il était parti sans se retourner."
+  },
+  {
+   "titre": "Les affiches",
+   "texte": "Dans le couloir, les vieilles affiches. Au fond de chaque image, un homme en veste bleue. Toujours le même. Il vieillit d'affiche en affiche."
+  },
+  {
+   "titre": "La séance",
+   "texte": "Je m'assois rang F, la place que j'avais enfant. La lumière s'éteint. Le faisceau du projecteur glisse sur les visages. Il approche."
+  },
+  {
+   "titre": "La cabine",
+   "texte": "Je m'enfuis jusqu'à la cabine. Le projectionniste ouvre un vieux registre. Séance du douze mars. Spectateur choisi : l'enfant du rang F."
+  },
+  {
+   "titre": "La vérité",
+   "texte": "En dessous, une ligne : remplacé par son père. Ce soir-là, l'écran m'avait choisi. Papa s'est levé, il a marché vers la lumière, et il a pris ma place. Il n'est jamais parti. Il est resté pour que je grandisse."
+  },
+  {
+   "titre": "L'écran",
+   "texte": "Dans la salle, sur l'écran, mon père a les cheveux gris. Il me regarde. Le faisceau revient vers moi. Papa lève la main, et la lumière se détourne. Il pose sa paume contre l'image. Je pose la mienne."
+  },
+  {
+   "titre": "Le générique",
+   "texte": "Ses lèvres disent un seul mot : vis. Pour la première fois, je suis sorti avant le générique. Et toi, tu aurais pris la place de quelqu'un que tu aimes ?"
+  }
+ ],
+ "cloture": "Et toi, tu aurais pris la place de quelqu'un que tu aimes ?",
+ "queue": 1.5,
+ "acceleration": 1.08,
+ "appel_abonne": false,
+ "mots_jaunes": [
+  "écran",
+  "film",
+  "rang",
+  "papa",
+  "père",
+  "vis"
+ ],
+ "mots_rouges": [
+  "disparu",
+  "choisi"
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1402,
+ "rendu": "cinema"
+}

@@ -376,6 +376,13 @@ async function rendu() {
   const t0 = Date.now();
   let vu = 0;
   const chrono = process.env.RENDER_CHRONO ? { onProgress: ({ renderedFrames }: { renderedFrames: number }) => { if (renderedFrames >= vu + 10) { vu = renderedFrames; console.log(`chrono : ${renderedFrames} images en ${((Date.now() - t0) / 1000).toFixed(1)} s`); } } } : {};
+  // RENDER_AUDIO_SEUL=chemin.m4a : ne rend que la piste son (correction du mixage sans re-rendre l'image ; remuxer ensuite avec -c:v copy)
+  if (process.env.RENDER_AUDIO_SEUL) {
+    const outA = path.resolve(process.env.RENDER_AUDIO_SEUL);
+    await renderMedia({ composition, serveUrl, codec: "aac", outputLocation: outA, inputProps: props, browserExecutable, chromiumOptions, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}) });
+    console.log("piste son ->", outA);
+    return;
+  }
   await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, crf: 20, pixelFormat: "yuv420p", ...chrono, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
   console.log("vidéo ->", out, minutage.voix ? "(avec voix)" : "(aperçu muet)");
 }

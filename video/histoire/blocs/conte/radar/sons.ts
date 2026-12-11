@@ -1,7 +1,7 @@
 /**
  * « Le radar piéton » (humour) — bande son. Musique ORIGINALE « Numbers » (stems de src/audio/synth-numbers.ts), TRÈS discrète sous les voix :
  * « ticks » guillerets sur les trois premières tentatives, arpège léger au pingouin, tension qui monte au craquage et se coupe NET sur « STOP ! »,
- * arpège rapide pendant la poursuite, coussin majeur pour la chute.
+ * arpège rapide pendant la poursuite, coussin majeur continu très bas (coupé seulement sur « STOP ! »), plus présent pour la chute.
  * Bruitages synthétisés (video/public/sfx/radar/, src/audio/synth-radar.ts ; aucune voix) calés sur les MOTS et les événements de l'histoire
  * (jamais de temps fixe). Les sons forts sont plafonnés (0,3 à 0,5).
  */
@@ -35,7 +35,8 @@ export function sonsRadar(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[]
   M("arpege-majeur", 0.75, [[s(2), 0], [s(2) + 0.4, 0.4], [s(3) - 0.2, 0.35], [s(3) + 0.3, 0]]);
   M("tension", 0.8, [[e.et5, 0], [e.et5 + 0.4, 0.25], [e.envers, 0.5], [e.stop - 0.03, 0.62], [e.stop, 0]]);
   M("arpege-rapide", 0.8, [[e.depart - 0.2, 0], [e.depart + 0.1, 0.5], [e.flash5 - 0.1, 0.5], [e.flash5 + 0.05, 0], [e.retour, 0], [e.retour + 0.3, 0.35], [e.agent - 0.2, 0.3], [e.agent + 0.3, 0]]);
-  M("pad-majeur", 0.85, [[s(6) - 0.2, 0], [s(6) + 0.6, 0.3], [e.je - 0.3, 0.3], [e.je, 0.12], [s(7) - 0.3, 0.12], [s(7) + 0.4, 0.45], [fin - 0.5, 0.4], [fin, 0.15]]);
+  // coussin continu (QC : sans lui, les pauses comiques entre répliques tombaient à un silence total de 0,7 à 0,9 s) ; seule coupure : « STOP ! »
+  M("pad-majeur", 0.85, [[0, 0], [0.5, 0.4], [e.stop - 0.03, 0.4], [e.stop, 0], [e.stop + 0.9, 0], [e.stop + 1.6, 0.4], [e.je - 0.3, 0.4], [e.je, 0.35], [s(7) - 0.3, 0.35], [s(7) + 0.4, 0.45], [fin - 0.5, 0.45], [fin, 0.15]]);
   M("basse", 0.7, [[e.depart - 0.2, 0], [e.depart + 0.1, 0.35], [e.flash5 - 0.1, 0.35], [e.flash5 + 0.05, 0]]);
 
   // ---------------------------------------------------------------- Le gag qui revient : flash, bip, impression, souche, paf

@@ -1,0 +1,85 @@
+{
+ "mise_en_scene": "nuages",
+ "episode": "regle-nuages",
+ "id": "regle-nuages",
+ "titre": "RÈGLE N°8 DE LA VILLE : CHAQUE REGRET DEVIENT UN NUAGE",
+ "publication": {
+  "titre": "Règle n°8 de la ville : chaque regret devient un nuage qui te pleut dessus",
+  "bio": [
+   "Dans ma ville, chaque regret devient un petit nuage qui te suit partout et qui te pleut dessus.",
+   "Le mien ne pleuvait jamais… jusqu'au jour où j'ai découvert au-dessus de quelle maison il pleuvait."
+  ],
+  "question": "Et toi, quel mot tomberait de ton nuage ?",
+  "rappel": "Règle n°9 demain : abonne-toi pour devenir habitant de la ville.",
+  "hashtags": [
+   "#Shorts",
+   "#Regle8",
+   "#InThisTown",
+   "#Storytime",
+   "#Maman"
+  ]
+ },
+ "twist": "Le nuage du narrateur ne pleut jamais sur lui : il pleut au-dessus de la maison de sa mère, à qui il ne parle plus depuis trois ans. Il y pleut des petits papiers (« Pardon », « Tu me manques », « Je reviens ») : les mots qu'il n'a jamais osé dire. Sa mère les a tous ramassés, séchés et rangés dans des centaines de bocaux datés ; elle n'a jamais cru qu'il l'avait oubliée. Il dit enfin « pardon, maman » : le nuage éclate en soleil.",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Dans cette ville, chaque regret devient un petit nuage qui te suit partout et qui te pleut dessus. C'est la règle numéro huit."
+  },
+  {
+   "titre": "Les nuages",
+   "texte": "Le boulanger reçoit du pain brûlé sur la tête. Ma voisine, des lettres qu'elle n'a jamais envoyées. Les enfants, des bonbons volés. Ici, tout le monde marche sous un parapluie."
+  },
+  {
+   "titre": "Mon nuage",
+   "texte": "Moi, mon nuage ne pleut jamais. Il grossit. Depuis trois ans, il me suit, noir, énorme, silencieux. Les gens changent de trottoir quand je passe."
+  },
+  {
+   "titre": "L'avertissement",
+   "texte": "Une vieille dame m'arrête : « Un nuage qui ne pleut pas, petit, c'est qu'il pleut ailleurs. » Ailleurs ? Où ça ?"
+  },
+  {
+   "titre": "La traînée",
+   "texte": "Je lève les yeux. Mon nuage s'étire au-dessus des toits, comme une longue traînée grise. Je la suis. Les rues, le pont, la colline. Je cours."
+  },
+  {
+   "titre": "La maison",
+   "texte": "Elle s'arrête au-dessus d'une maison. Celle de maman. Je ne lui parle plus depuis trois ans, depuis notre dispute. Dans son jardin, il pleut sans arrêt."
+  },
+  {
+   "titre": "La pluie",
+   "texte": "Il ne pleut pas de l'eau. Il pleut des petits papiers. Pardon. Tu me manques. Je reviens. Tous les mots que je n'ai jamais osé lui dire."
+  },
+  {
+   "titre": "Les bocaux",
+   "texte": "Et sur ses étagères, des centaines de bocaux. Elle les a tous ramassés, séchés, rangés. Avec une date. Elle n'a jamais cru que je l'avais oubliée. Chaque matin, elle lisait mes regrets."
+  },
+  {
+   "titre": "Le soleil",
+   "texte": "Je frappe. Elle ouvre. Je dis enfin : pardon, maman. Au-dessus de nous, le nuage éclate en soleil. Pas abonné ? La ville t'efface. Règle n°9, demain. Et toi, quel mot tomberait de ton nuage ?"
+  }
+ ],
+ "cloture": "Et toi, quel mot tomberait de ton nuage ?",
+ "queue": 1.5,
+ "acceleration": 1.08,
+ "appel_abonne": true,
+ "prononciation": {
+  "n°9": "numéro-neuf"
+ },
+ "mots_jaunes": [
+  "nuage",
+  "regret",
+  "pardon",
+  "maman",
+  "bocaux"
+ ],
+ "mots_rouges": [
+  "efface"
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1402,
+ "rendu": "cinema"
+}
