@@ -1,0 +1,266 @@
+{
+ "mise_en_scene": "radar",
+ "episode": "humour-radar",
+ "id": "humour-radar",
+ "titre": "LE RADAR PIÉTON : flashé à 14 km/h… en marchant 💀",
+ "publication": {
+  "titre": "LE RADAR PIÉTON : flashé à 14 km/h… en marchant 💀",
+  "bio": [
+   "Dans cette ville, un radar verbalise les piétons qui marchent trop vite. 😂",
+   "Un livreur voulait juste livrer sa pizza : cinq amendes plus tard, c'est le policier qui se fait flasher. 💀"
+  ],
+  "question": "Et toi, tu aurais tenu combien d'amendes ?",
+  "rappel": "",
+  "hashtags": [
+   "#Shorts",
+   "#Humour",
+   "#Sketch",
+   "#VilleRP",
+   "#TikTokFrance"
+  ]
+ },
+ "twist": "En poursuivant le livreur qui a craqué après cinq amendes absurdes, le policier se fait flasher par son propre radar à 22 km/h : amende pour excès de vitesse à pied. Il colle une contravention « pour délation » sur le radar, qui le verbalise aussitôt pour collage d'affiche ; il demande sa mutation « dans un bureau, assis ». Le livreur mange la pizza sur un banc.",
+ "scenes": [
+  {
+   "titre": "Le flash",
+   "texte": "Piéton en excès de vitesse. Halte ! Monsieur, mon radar vous a flashé à quatorze kilomètres-heure. Sur un trottoir. Quoi ? Je livre une pizza, moi ! C'est une caméra cachée ? Non. C'est une contravention. Première amende. Pour avoir marché ?! Pour avoir marché vite.",
+   "repliques": [
+    {
+     "qui": "radar",
+     "texte": "Piéton en excès de vitesse.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "policier",
+     "texte": "Halte ! Monsieur, mon radar vous a flashé à quatorze kilomètres-heure. Sur un trottoir.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "livreur",
+     "texte": "Quoi ? Je livre une pizza, moi ! C'est une caméra cachée ?",
+     "pause_avant": 0.55
+    },
+    {
+     "qui": "policier",
+     "texte": "Non. C'est une contravention. Première amende.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "livreur",
+     "texte": "Pour avoir marché ?!",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "policier",
+     "texte": "Pour avoir marché vite.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "Le ralenti",
+   "texte": "D'accord… je repars… tout… doucement… Flash. Marche suspecte au ralenti. Deuxième amende. J'étais à deux à l'heure ! Justement. Vous bouchez le trottoir. Les escargots se plaignent.",
+   "repliques": [
+    {
+     "qui": "livreur",
+     "texte": "D'accord… je repars… tout… doucement…",
+     "pause_avant": 0.85
+    },
+    {
+     "qui": "radar",
+     "texte": "Flash.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "policier",
+     "texte": "Marche suspecte au ralenti. Deuxième amende.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "livreur",
+     "texte": "J'étais à deux à l'heure !",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "policier",
+     "texte": "Justement. Vous bouchez le trottoir. Les escargots se plaignent.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "Les petits pas",
+   "texte": "Petits pas… petits pas… je suis un pingouin… je suis une plume… Flash. Démarche non homologuée. Troisième amende. Et vous faites peur aux pigeons.",
+   "repliques": [
+    {
+     "qui": "livreur",
+     "texte": "Petits pas… petits pas… je suis un pingouin… je suis une plume…",
+     "pause_avant": 0.85
+    },
+    {
+     "qui": "radar",
+     "texte": "Flash.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "policier",
+     "texte": "Démarche non homologuée. Troisième amende. Et vous faites peur aux pigeons.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "L'immobile",
+   "texte": "Bon. Je bouge plus. Je reste là. Comme une statue. Flash. Stationnement gênant sur trottoir. Quatrième amende. Je suis garé, moi ?! Je suis un piéton !",
+   "repliques": [
+    {
+     "qui": "livreur",
+     "texte": "Bon. Je bouge plus. Je reste là. Comme une statue.",
+     "pause_avant": 0.75
+    },
+    {
+     "qui": "radar",
+     "texte": "Flash.",
+     "pause_avant": 0.65
+    },
+    {
+     "qui": "policier",
+     "texte": "Stationnement gênant sur trottoir. Quatrième amende.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "livreur",
+     "texte": "Je suis garé, moi ?! Je suis un piéton !",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "Le craquage",
+   "texte": "Et une cinquième, pour regard insistant envers un radar. STOP ! J'en ai marre ! Je refuse de payer pour avoir des jambes ! Gardez vos papiers, moi je cours !",
+   "repliques": [
+    {
+     "qui": "policier",
+     "texte": "Et une cinquième, pour regard insistant envers un radar.",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "livreur",
+     "texte": "STOP ! J'en ai marre ! Je refuse de payer pour avoir des jambes ! Gardez vos papiers, moi je cours !",
+     "pause_avant": 0.35
+    }
+   ]
+  },
+  {
+   "titre": "La poursuite",
+   "texte": "Arrêtez-vous ! Au nom du code du trottoir ! Jamais ! Ma pizza refroidit ! Excès de vitesse. Vingt-deux kilomètres-heure. …Moi ?",
+   "repliques": [
+    {
+     "qui": "policier",
+     "texte": "Arrêtez-vous ! Au nom du code du trottoir !",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "livreur",
+     "texte": "Jamais ! Ma pizza refroidit !",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "radar",
+     "texte": "Excès de vitesse. Vingt-deux kilomètres-heure.",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "policier",
+     "texte": "…Moi ?",
+     "pause_avant": 0.45
+    }
+   ]
+  },
+  {
+   "titre": "Le retournement",
+   "texte": "Agent municipal. Excès de vitesse à pied. Amende. Ah non. Toi, tu ne me flashes pas. Contravention pour délation de collègue. Collage d'affiche sur radar. Amende. …Je vais demander ma mutation. Dans un bureau. Assis.",
+   "repliques": [
+    {
+     "qui": "radar",
+     "texte": "Agent municipal. Excès de vitesse à pied. Amende.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "policier",
+     "texte": "Ah non. Toi, tu ne me flashes pas. Contravention pour délation de collègue.",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "radar",
+     "texte": "Collage d'affiche sur radar. Amende.",
+     "pause_avant": 0.55
+    },
+    {
+     "qui": "policier",
+     "texte": "…Je vais demander ma mutation. Dans un bureau. Assis.",
+     "pause_avant": 0.65
+    }
+   ]
+  },
+  {
+   "titre": "La pizza",
+   "texte": "Finalement, la pizza, je la mange ici. Et toi, tu aurais tenu combien d'amendes ?",
+   "repliques": [
+    {
+     "qui": "livreur",
+     "texte": "Finalement, la pizza, je la mange ici. Et toi, tu aurais tenu combien d'amendes ?",
+     "pause_avant": 0.75
+    }
+   ]
+  }
+ ],
+ "cloture": "Et toi, tu aurais tenu combien d'amendes ?",
+ "queue": 1.3,
+ "acceleration": 1.15,
+ "appel_abonne": false,
+ "mots_jaunes": [
+  "radar",
+  "flash",
+  "flashé",
+  "amende",
+  "quatorze",
+  "vingt-deux",
+  "pizza"
+ ],
+ "mots_rouges": [
+  "stop",
+  "contravention",
+  "mutation"
+ ],
+ "voix_multi": true,
+ "voix_persos": {
+  "policier": {
+   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+   "vitesse": 1.1,
+   "stabilite": 0.8,
+   "style": 0.0,
+   "hauteur": 0.94
+  },
+  "livreur": {
+   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+   "vitesse": 1.15,
+   "stabilite": 0.22,
+   "style": 0.75
+  },
+  "radar": {
+   "voice_id": "jsScnYkNNda9Q1NES5nn",
+   "vitesse": 1.05,
+   "stabilite": 0.95,
+   "style": 0.0,
+   "hauteur": 1.12
+  }
+ },
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1402,
+ "rendu": "cinema"
+}
