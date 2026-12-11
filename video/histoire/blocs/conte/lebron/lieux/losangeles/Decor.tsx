@@ -107,7 +107,7 @@ function cartons(T: number, ev: Ev): Array<{ tex: THREE.Texture; o: number }> {
     { tex: CARTONS.equipes(), o: f(ev.la_m0, ev.la_m2 + 3) },
     { tex: CARTONS.fev2023(), o: f(ev.la_date, ev.la_ses - 0.1) },
     { tex: CARTONS.histoire(), o: f(ev.la_lebron + 0.1, ev.la_puis - 0.1) },
-    { tex: CARTONS.mars2024(), o: f(ev.la_mars - 0.15, ev.la_fin + 2) },
+    { tex: CARTONS.mars2024(), o: f(ev.la_mars - 0.15, ev.la_il + 0.3) }, // s'efface avant que la marque « 40 000 » ne monte sous le carton
   ];
   return out.filter((c) => c.o > 0.01);
 }
