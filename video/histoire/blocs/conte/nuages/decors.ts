@@ -581,7 +581,9 @@ export function accessoires(d: DonneesN, T: number, lieu: number, acts: Act[], c
   if (!loin([0, 0, (JARDIN.z0 + JARDIN.z1) / 2], 90)) {
     const pp: Chute[] = [];
     pluiePapiers(d, T, pp);
-    dessinerChutes(L, pp);
+    // plan de l'appel (« Pas abonné ? ») : aucun papier ne passe devant les deux visages (couloir caméra → étreinte)
+    const calme = T > e.abonne - 0.5 && T < e.toi;
+    dessinerChutes(L, calme ? pp.filter((o) => !(Math.abs(o.p[0] - 0.3) < 1.5 && o.p[2] > -120 && o.p[2] < -112.5 && o.p[1] > PLATEAU + 1.2 && o.p[1] < PLATEAU + 4.2)) : pp);
   }
   // ---------------------------------------------------------------- l'éclat en soleil : rayons dorés, poussière de lumière
   if (T > e.audessus - 0.1) {

@@ -46,7 +46,7 @@ function materiau(k: Fam): THREE.Material {
         ? new THREE.MeshBasicMaterial()
         : k === "verre"
           ? new THREE.MeshStandardMaterial({ roughness: 0.06, metalness: 0, transparent: true, opacity: 0.3, depthWrite: false, envMapIntensity: 1 })
-          : new THREE.MeshStandardMaterial(k === "mat" || k === "sans" ? { roughness: 0.86, metalness: 0 } : k === "lisse" ? { roughness: 0.34, metalness: 0 } : k === "mouille" ? { roughness: 0.36, metalness: 0.05 } : { roughness: 0.42, metalness: 0.92 });
+          : new THREE.MeshStandardMaterial(k === "mat" || k === "sans" ? { roughness: 0.86, metalness: 0 } : k === "lisse" ? { roughness: 0.34, metalness: 0 } : k === "mouille" ? { roughness: 0.5, metalness: 0.05 } : { roughness: 0.42, metalness: 0.92 });
     mats.set(k, m);
   }
   return m;
