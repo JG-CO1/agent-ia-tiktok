@@ -4,3 +4,8 @@
 {"date":"2026-12-11T07:18:46.178Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-11T07:18:47.232Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-11T07:18:47.650Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-11T08:00:47.870Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-11T08:00:50.810Z","niveau":"ok","etape":"publication","message":"2026-12-11-1-orca-flotte-agents : "}
+{"date":"2026-12-11T08:00:50.829Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-11T08:00:52.278Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-11-1-orca-flotte-agents)"}
+{"date":"2026-12-11T08:00:52.861Z","niveau":"ok","etape":"legendes","message":"78 légende(s) TikTok, dont 3 brouillon(s) à publier"}

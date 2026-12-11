@@ -204,7 +204,7 @@
     ],
     "commentaire_epingle": "Combien d'agents tu lancerais en même temps ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 89,
@@ -214,15 +214,15 @@
     "youtube": {
       "id": "4rBaigOi9tM",
       "url": "https://youtube.com/shorts/4rBaigOi9tM",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-11T07:15:00Z",
-      "verifie_le": "2026-12-08T12:21:26.396Z"
+      "verifie_le": "2026-12-11T08:00:48.883Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7717941342583785494",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-11T07:17:57.825Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-11T08:00:52.276Z"
     },
     "instagram": {
       "conteneur": "18179852815415126",
@@ -357,6 +357,11 @@
       "date": "2026-12-11T07:18:43.807Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-11T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DgzLKMYRGqS/"
+    },
+    {
+      "date": "2026-12-11T08:00:48.883Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

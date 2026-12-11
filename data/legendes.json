@@ -25,7 +25,7 @@
       "format": "decouverte",
       "heure_tiktok": "2026-12-11T07:15:00.000Z",
       "etat": "a_publier",
-      "arrivee_confirmee": false,
+      "arrivee_confirmee": true,
       "legende": "Orca lance une flotte d'agents avec ton propre abonnement : Claude Code, Codex, machines locales ou distantes, Slack ou téléphone. Combien d'agents tu lancerais en même temps ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #orca #apprendresurtiktok",
       "commentaire_epingle": "Combien d'agents tu lancerais en même temps ?"
     },
