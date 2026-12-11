@@ -93,6 +93,33 @@
       "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
     },
     {
+      "id": "2026-12-14-1-china-film-claude-code",
+      "titre": "Un film vu près d'un million de fois, dirigé avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-14T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Un film de 24 secondes, presque un million de vues, dirigé avec Claude Code. Le dépôt montre comment. Tu ferais quel film ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
+    },
+    {
+      "id": "2026-12-14-2-huashu-design-lancement-service",
+      "titre": "Idée de service : une animation de lancement à partir d'un logo",
+      "format": "business",
+      "heure_tiktok": "2026-12-14T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée de service à tester : transformer le logo d'un client en animation de lancement avec le skill huashu-design. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #huashudesign #apprendresurtiktok",
+      "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
+    },
+    {
+      "id": "2026-12-14-3-icon-design-icones",
+      "titre": "Vingt icônes propres à partir d'un mot chacune avec icon-design",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-14T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Vingt icônes propres, dessinées à partir d'un mot chacune : c'est le skill icon-design. Tu lui ferais dessiner quelles icônes ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #icondesign #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais dessiner quelles icônes à ton agent ?"
+    },
+    {
       "id": "2026-12-11-1-orca-flotte-agents",
       "titre": "Orca : une flotte d'agents avec ton abonnement",
       "format": "decouverte",

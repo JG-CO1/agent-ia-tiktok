@@ -214,8 +214,21 @@
     ],
     "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 99,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/99",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "MliqcjiAYTk",
+      "url": "https://youtube.com/shorts/MliqcjiAYTk",
+      "statut": "programme",
+      "verifie_le": "2026-12-11T13:40:57.219Z",
+      "programme_pour": "2026-12-14T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-11T13:16:22.168Z",
@@ -276,6 +289,16 @@
       "date": "2026-12-11T13:23:40.609Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-11T13:40:25.436Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/99"
+    },
+    {
+      "date": "2026-12-11T13:40:57.219Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-14T09:00:00+01:00"
     }
   ]
 }

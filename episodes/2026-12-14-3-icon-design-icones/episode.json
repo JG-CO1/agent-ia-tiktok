@@ -218,8 +218,21 @@
     ],
     "commentaire_epingle": "Tu ferais dessiner quelles icônes à ton agent ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 101,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/101",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "HKRWPM_aseU",
+      "url": "https://youtube.com/shorts/HKRWPM_aseU",
+      "statut": "programme",
+      "verifie_le": "2026-12-11T13:42:27.199Z",
+      "programme_pour": "2026-12-14T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-11T13:16:22.168Z",
@@ -285,6 +298,16 @@
       "date": "2026-12-11T13:35:54.355Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-11T13:41:55.420Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/101"
+    },
+    {
+      "date": "2026-12-11T13:42:27.199Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-14T19:00:00+01:00"
     }
   ]
 }

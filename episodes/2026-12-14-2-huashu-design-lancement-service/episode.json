@@ -217,8 +217,21 @@
     ],
     "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 100,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/100",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "ZP95I6YYIdI",
+      "url": "https://youtube.com/shorts/ZP95I6YYIdI",
+      "statut": "programme",
+      "verifie_le": "2026-12-11T13:41:42.373Z",
+      "programme_pour": "2026-12-14T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-11T13:16:22.168Z",
@@ -279,6 +292,16 @@
       "date": "2026-12-11T13:30:10.508Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-11T13:41:10.752Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/100"
+    },
+    {
+      "date": "2026-12-11T13:41:42.373Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-14T13:00:00+01:00"
     }
   ]
 }

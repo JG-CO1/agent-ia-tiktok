@@ -313,3 +313,19 @@
 {"date":"2026-12-11T13:35:54.354Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-11T13:35:54.355Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-11T13:35:54.355Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-11T13:40:21.675Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : MliqcjiAYTk [uploaded]"}
+{"date":"2026-12-11T13:40:25.436Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/99"}
+{"date":"2026-12-11T13:40:26.685Z","niveau":"info","etape":"youtube","message":"MliqcjiAYTk : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-11T13:40:57.219Z","niveau":"ok","etape":"youtube","message":"MliqcjiAYTk programmée pour 2026-12-14T07:15:00Z"}
+{"date":"2026-12-11T13:40:59.708Z","niveau":"ok","etape":"revue","message":"2026-12-14-1-china-film-claude-code approuvé"}
+{"date":"2026-12-11T13:41:07.766Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : ZP95I6YYIdI [uploaded]"}
+{"date":"2026-12-11T13:41:10.753Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/100"}
+{"date":"2026-12-11T13:41:11.897Z","niveau":"info","etape":"youtube","message":"ZP95I6YYIdI : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-11T13:41:42.373Z","niveau":"ok","etape":"youtube","message":"ZP95I6YYIdI programmée pour 2026-12-14T13:15:00Z"}
+{"date":"2026-12-11T13:41:44.339Z","niveau":"ok","etape":"revue","message":"2026-12-14-2-huashu-design-lancement-service approuvé"}
+{"date":"2026-12-11T13:41:52.557Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : HKRWPM_aseU [uploaded]"}
+{"date":"2026-12-11T13:41:55.421Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/101"}
+{"date":"2026-12-11T13:41:56.558Z","niveau":"info","etape":"youtube","message":"HKRWPM_aseU : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-11T13:42:27.199Z","niveau":"ok","etape":"youtube","message":"HKRWPM_aseU programmée pour 2026-12-14T17:15:00Z"}
+{"date":"2026-12-11T13:42:29.479Z","niveau":"ok","etape":"revue","message":"2026-12-14-3-icon-design-icones approuvé"}
+{"date":"2026-12-11T13:42:29.972Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
