@@ -15,7 +15,18 @@ Titre de publication : « LeBron James : du petit garçon d'Akron à la légende
 | `README.md` | `README.txt` | ce document |
 
 ## Contrôles techniques réels (ffprobe / ffmpeg sur `video_finale.mp4`)
-(en cours : mis à jour après l'encodage final)
+- Durée 519,07 s (8 min 39 s) ; 15 572 images ; 1920×1080 ; 30 i/s ; H.264 High yuv420p (≈ 1,25 Mb/s) + AAC LC 44,1 kHz stéréo (≈ 192 kb/s) ;
+  93,8 Mo (encodage 2 passes pour rester sous la limite de 100 Mo de GitHub). Décodage complet sans erreur.
+- Son : −16,0 LUFS intégrés, plage dynamique 3,4 LU, crête vraie −4,2 dBFS ; volume moyen −19,7 dB. Aucun silence de plus de 0,6 s sous −50 dB.
+  Au mixage, pendant la voix : voix −16,7 dB RMS, musique −34,3 dB, bruitages −27,3 dB (musique discrète).
+- Noir : seulement le fondu de 0,5 s entre les chapitres 4 et 5 (332,1 → 332,6 s) et le fondu final (518,5 → 519,0 s). Aucune image figée (> 2,5 s).
+- Planches contact relues sur toute la vidéo (1 image / 6 s), plus des planches resserrées sur tous les cartons de dates et sur le chapitre 6 re-rendu :
+  7 parties (introduction + 6 chapitres), sous-titres de 1 à 2 lignes bien lisibles en bas de l'image et calés mot à mot sur la voix ; cartons
+  AKRON — OHIO, 2003 — NBA DRAFT, 2012 CHAMPION, 2016 — RETOUR À LA MAISON, 2023 — HISTOIRE, 2024 — PARIS présents ; fin : ballon, caméra qui
+  s'élève au-dessus d'Akron, « L'HISTOIRE DU GARÇON D'AKRON », fondu au noir.
+- Narration : 1416 mots, voix masculine française (ElevenLabs), à la troisième personne ; fin de la voix à 510,1 s.
+- Chapitres (début réel des scènes) : 00:00, 00:40, 01:50, 02:57, 04:16, 05:33, 06:45.
+- Miniature : 1280×720, 144 Ko.
 
 ## Fabrication (100 % locale, aucun générateur d'images ou de vidéo externe)
 Remotion + React Three.js (composition `Longue`, ensemble de mise en scène `lebron` : 9 lieux 3D en blocs dans
