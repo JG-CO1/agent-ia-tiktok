@@ -139,6 +139,15 @@ import { preparer as preparerExcuses } from "./conte/excuses/mise";
 import { MondeBakoutoubo, cielBakoutoubo } from "./conte/bakoutoubo/Decor";
 import { sonsBakoutoubo } from "./conte/bakoutoubo/sons";
 import { preparer as preparerBakoutoubo } from "./conte/bakoutoubo/mise";
+import { MondeNuages, cielNuages } from "./conte/nuages/Decor";
+import { sonsNuages } from "./conte/nuages/sons";
+import { preparer as preparerNuages } from "./conte/nuages/mise";
+import { MondeRadar, cielRadar } from "./conte/radar/Decor";
+import { sonsRadar } from "./conte/radar/sons";
+import { preparer as preparerRadar } from "./conte/radar/mise";
+import { MondeProjection, cielProjection } from "./conte/projection/Decor";
+import { sonsProjection } from "./conte/projection/sons";
+import { preparer as preparerProjection } from "./conte/projection/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -192,6 +201,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   routes: { Monde: MondeRoutes, ciel: cielRoutes, sons: sonsRoutes, preparer: preparerRoutes },
   excuses: { Monde: MondeExcuses, ciel: cielExcuses, sons: sonsExcuses, preparer: preparerExcuses },
   bakoutoubo: { Monde: MondeBakoutoubo, ciel: cielBakoutoubo, sons: sonsBakoutoubo, preparer: preparerBakoutoubo },
+  nuages: { Monde: MondeNuages, ciel: cielNuages, sons: sonsNuages, preparer: preparerNuages },
+  radar: { Monde: MondeRadar, ciel: cielRadar, sons: sonsRadar, preparer: preparerRadar },
+  projection: { Monde: MondeProjection, ciel: cielProjection, sons: sonsProjection, preparer: preparerProjection },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

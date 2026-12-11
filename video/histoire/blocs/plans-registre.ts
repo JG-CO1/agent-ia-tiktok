@@ -46,6 +46,9 @@ import { PLANS as PLANS_BIBLIOTHEQUE } from "./conte/bibliotheque/plans";
 import { PLANS as PLANS_ROUTES } from "./conte/routes/plans";
 import { PLANS as PLANS_EXCUSES } from "./conte/excuses/plans";
 import { PLANS as PLANS_BAKOUTOUBO } from "./conte/bakoutoubo/plans";
+import { PLANS as PLANS_NUAGES } from "./conte/nuages/plans";
+import { PLANS_RADAR } from "./conte/radar/plans";
+import { PLANS as PLANS_PROJECTION } from "./conte/projection/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
 export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
@@ -96,5 +99,8 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "routes") return PLANS_ROUTES;
   if (nom === "excuses") return PLANS_EXCUSES;
   if (nom === "bakoutoubo") return PLANS_BAKOUTOUBO;
+  if (nom === "nuages") return PLANS_NUAGES;
+  if (nom === "radar") return PLANS_RADAR;
+  if (nom === "projection") return PLANS_PROJECTION;
   throw new Error(`Mise en scène inconnue : « ${nom} » (connues : enchante, train, doudou, hopital, ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire, immeuble, jereviens, inventeur, rococo)`);
 }
