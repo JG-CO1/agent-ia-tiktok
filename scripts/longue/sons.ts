@@ -8,17 +8,19 @@ import { decouper, tempsMot } from "../../video/histoire/blocs/decoupage";
 import { preparerConte } from "../../video/histoire/blocs/conte/lib";
 import { PLANS as PLANS_LONGUE } from "../../video/histoire/blocs/conte/longue/plans";
 import { PLANS as PLANS_SPORTIF } from "../../video/histoire/blocs/conte/sportif/plans";
+import { PLANS as PLANS_LEBRON, LIEUX_IDS_LEBRON } from "../../video/histoire/blocs/conte/lebron/plans";
 
 const id = process.argv[2] ?? "longue-dimanche";
 const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
 const sportif = spec.mise_en_scene === "sportif";
-const PLANS = sportif ? PLANS_SPORTIF : PLANS_LONGUE;
-const BASE = sportif ? "sportif" : "longue";
+const lebron = spec.mise_en_scene === "lebron";
+const PLANS = lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
+const BASE = lebron ? "lebron" : sportif ? "sportif" : "longue";
 const m = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8"));
 const minutage = { ...m, voix: null };
 const plans = decouper(spec, minutage, PLANS);
 // on importe uniquement les sons.ts de chaque lieu (les Decor.tsx créent des textures canvas : impossible hors navigateur)
-const LIEUX_IDS = sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
+const LIEUX_IDS = lebron ? LIEUX_IDS_LEBRON : sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
 const fns: Record<string, (r: any, m: any, p: any, d: any) => any[]> = {};
 for (const l of LIEUX_IDS) {
   const mod = await import(`../../video/histoire/blocs/conte/${BASE}/lieux/${l}/sons.ts`);
