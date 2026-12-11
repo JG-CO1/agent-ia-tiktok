@@ -8,8 +8,9 @@ import { lieu as cleveland } from "./lieux/cleveland";
 import { lieu as miami } from "./lieux/miami";
 import { lieu as losangeles } from "./lieux/losangeles";
 import { lieu as paris } from "./lieux/paris";
+import { lieu as finale } from "./lieux/finale";
 
-export const LIEUX: Lieu[] = [epoques, akron, lycee, draft, cleveland, miami, losangeles, paris];
+export const LIEUX: Lieu[] = [epoques, akron, lycee, draft, cleveland, miami, losangeles, paris, finale];
 export const LIEUX_IDS = LIEUX.map((l) => l.id);
 export const lieuDe = (id: string): Lieu => {
   const l = LIEUX.find((x) => x.id === id);

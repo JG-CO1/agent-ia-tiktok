@@ -8,8 +8,9 @@ import { PLANS as cleveland } from "./lieux/cleveland/plans";
 import { PLANS as miami } from "./lieux/miami/plans";
 import { PLANS as losangeles } from "./lieux/losangeles/plans";
 import { PLANS as paris } from "./lieux/paris/plans";
+import { PLANS as finale } from "./lieux/finale/plans";
 
-export const PLANS: PlanLongue[] = [epoques, akron, lycee, draft, cleveland, miami, losangeles, paris]
+export const PLANS: PlanLongue[] = [epoques, akron, lycee, draft, cleveland, miami, losangeles, paris, finale]
   .flatMap((l, i) => l.map((p, j) => ({ p, i, j })))
   .sort((a, b) => a.p.scene - b.p.scene || a.p.mot - b.p.mot || a.i - b.i || a.j - b.j)
   .map((x) => x.p);
@@ -23,4 +24,5 @@ export const LIEUX_IDS_LEBRON = [
   "miami",
   "losangeles",
   "paris",
+  "finale",
 ];
