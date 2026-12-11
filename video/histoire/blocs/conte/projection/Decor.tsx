@@ -356,7 +356,7 @@ export const MondeProjection: React.FC<{ e: EtatConte; frame: number; data: unkn
           }
         }
         const kv = fen(T, ev.vis - 0.05, ev.vis + 0.05, ev.finVis + 0.55, ev.finVis + 0.85);
-        if (kv > 0.01) pq(L, [1.35, 2.6, Z_ECRAN + 0.04], [1.9, 0.74], texVis(), { brut: 1.0, alpha: true, opac: Math.round(kv * 10) / 10 });
+        if (kv > 0.01) pq(L, [1.65, 2.55, Z_ECRAN + 0.04], [1.6, 0.62], texVis(), { brut: 1.0, alpha: true, opac: Math.round(kv * 10) / 10 });
       }
     }
     return L;

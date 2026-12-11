@@ -166,8 +166,8 @@ function filmFusee(): Liste {
   // la fusée (corps, hublots, ailerons, coiffe en gradins)
   const x = 3.4;
   const z = -21;
-  for (let k = 0; k < 6; k++) bx(L, [x, SCENE_H + 0.8 + k * 1.3, z], [1.7, 1.3, 1.7], k % 2 ? "#DCD6CA" : "#E8E2D6", "lisse");
-  for (let k = 0; k < 4; k++) bx(L, [x, SCENE_H + 8.4 + k * 0.45, z], [1.4 - k * 0.32, 0.45, 1.4 - k * 0.32], k === 3 ? "#A0443A" : "#D8D2C6", "lisse");
+  for (let k = 0; k < 6; k++) bx(L, [x, SCENE_H + 0.8 + k * 1.3, z], [1.7, 1.3, 1.7], k % 2 ? "#BEB8AC" : "#CAC4B8", "lisse");
+  for (let k = 0; k < 4; k++) bx(L, [x, SCENE_H + 8.4 + k * 0.45, z], [1.4 - k * 0.32, 0.45, 1.4 - k * 0.32], k === 3 ? "#A0443A" : "#C2BCB0", "lisse");
   for (const [dx, dz] of [[1.15, 0], [-1.15, 0], [0, 1.15], [0, -1.15]]) bx(L, [x + dx, SCENE_H + 0.9, z + dz], [dx ? 0.6 : 0.12, 1.8, dz ? 0.6 : 0.12], "#A0443A");
   cy(L, [x, SCENE_H + 5.0, z + 0.87], [0.6, 0.06, 0.6], "#FFE6B0", "lum", [PI / 2, 0, 0], null, 1.6);
   // la tour de lancement (treillis)

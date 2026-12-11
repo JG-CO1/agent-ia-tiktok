@@ -146,7 +146,7 @@ export const PLANS: PlanGen[] = [
     // l'homme est peint à (360, 500) sur 512 × 768 : z − 0,39, y ≈ 2,1
     const cible: V3 = [COULOIR.xMur + 0.13, 2.12, z - 0.39];
     const pos: V3 = [mel(-0.6, -0.95, k), 2.2, z - 0.39 + mel(0.35, 0.25, k)];
-    return S(3, viser(pos, cible, 40, 0.5, 0.62), { focus: dist(pos, cible), ouverture: 0.0006, flou: 0.004 });
+    return S(3, viser(pos, cible, 27, 0.5, 0.6), { focus: dist(pos, cible), ouverture: 0.0006, flou: 0.004 });
   }),
   P("s4p4", "Toujours le même", 3, 16, (c) => {
     const h = tete(c, 3, "narrateur", [0.65, 2.6, -3.5]);
@@ -155,8 +155,8 @@ export const PLANS: PlanGen[] = [
   P("s4p5", "Il vieillit d'affiche en affiche", 3, 19, (c) => {
     const k = lisse(c.p);
     const z = mel(-5.2, -10.2, k);
-    const pos: V3 = [1.5, 2.6, z];
-    return S(3, viser(pos, [COULOIR.xMur, COULOIR.y - 0.1, z - 2.6], 52, 0.5, 0.42), { focus: 4.2, ouverture: 0.0004 });
+    const pos: V3 = [1.9, 2.6, z];
+    return S(3, viser(pos, [COULOIR.xMur, COULOIR.y - 0.1, z - 3.0], 56, 0.5, 0.42), { focus: 4.6, ouverture: 0.0004 });
   }),
 
   // ================================================================ 5 — RANG F
@@ -296,7 +296,7 @@ export const PLANS: PlanGen[] = [
   P("s8p6", "…et la lumière se détourne", 7, 23, (c) => {
     const h = tete(c, 0, "narrateur", [0.15, 3, 0.5]);
     const k = lisse(c.p);
-    return moyen(0, [mel(2.0, 2.2, k), 3.0, h[2] - 2.6], [h[0], h[1] + 0.5, h[2]], 50, 0.5);
+    return moyen(0, [mel(2.0, 2.2, k), h[1] + 0.15, h[2] - 2.8], [h[0], h[1] + 0.2, h[2]], 52, 0.5);
   }),
   P("s8p7", "Il pose sa paume contre l'image", 7, 28, (c) => {
     const k = lisse(c.p);
@@ -306,7 +306,7 @@ export const PLANS: PlanGen[] = [
   P("s8p8", "Je pose la mienne", 7, 34, (c) => {
     const k = lisse(c.p);
     // contrechamp depuis le film : le visage du fils derrière l'image, sa paume contre celle du père (épaule du père en amorce)
-    const pos: V3 = [mel(1.9, 1.75, k), 3.05, mel(-14.7, -14.5, k)];
+    const pos: V3 = [mel(2.7, 2.55, k), 3.05, mel(-14.85, -14.7, k)];
     const h = tete(c, 0, "narrateur", [0.15, 3.4, -11.2]);
     return moyen(0, pos, [0.45, h[1] - 0.25, h[2] - 0.6], 42, 0.42, 0.5, { focus: dist(pos, h) });
   }),
@@ -320,8 +320,9 @@ export const PLANS: PlanGen[] = [
   P("s9p2", "« VIS. »", 8, 7, (c) => {
     // par-dessus l'épaule GAUCHE du fils : le visage du père et le sous-titre du film « VIS. » à sa droite
     const h = tete(c, 0, "pereFilm", [0.15, 3.3, -13.15]);
-    const pos: V3 = [mel(1.65, 1.55, c.p), 3.1, mel(-9.55, -9.7, c.p)];
-    return S(0, viser(pos, [0.65, 2.85, -12.6], 50, 0.5, 0.42), { focus: dist(pos, h), ouverture: 0.0003 });
+    // en hauteur, à droite : le fils sort du cadre à gauche, les deux paumes passent SOUS le visage du père, « VIS. » à sa droite
+    const pos: V3 = [mel(2.4, 2.3, c.p), 4.4, mel(-8.6, -8.75, c.p)];
+    return S(0, viser(pos, [1.13, 2.9, -12.5], 60, 0.5, 0.45), { focus: dist(pos, h), ouverture: 0.0003 });
   }),
   P("s9p3", "Pour la première fois, je suis sorti avant le générique", 8, 8, (c) => {
     const n = pieds(c, 0, "narrateur", [0.15, 0.7, -11.2]);
