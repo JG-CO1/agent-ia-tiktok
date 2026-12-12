@@ -1,0 +1,82 @@
+{
+ "mise_en_scene": "plage",
+ "episode": "plage-dos-mer",
+ "id": "plage-dos-mer",
+ "titre": "DANS MA VILLE, IL EST INTERDIT DE TOURNER LE DOS À LA MER",
+ "publication": {
+  "titre": "Dans ma ville, il est interdit de tourner le dos à la mer… alors je me suis retourné",
+  "bio": [
+   "Dans ma ville, au bord de la mer, personne n'a le droit de lui tourner le dos. Jamais.",
+   "Mon père a disparu en mer il y a sept ans… jusqu'au soir où j'ai enfin regardé derrière moi."
+  ],
+  "question": "Et toi, pour qui tu te retournerais ?",
+  "rappel": "Règle n°10 de la ville demain sur la chaîne.",
+  "hashtags": [
+   "#Shorts",
+   "#Plage",
+   "#InThisTown",
+   "#Storytime",
+   "#Papa"
+  ]
+ },
+ "twist": "Le père, qu'on croyait perdu en mer depuis sept ans, est rentré à pied par la dune la nuit de la tempête ; ayant tourné le dos à la mer, il n'avait plus le droit de redescendre sur la plage. Chaque soir il allumait une lampe derrière la ville en espérant que quelqu'un se retourne : c'est la petite lumière que le narrateur voyait dans le reflet de l'eau.",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Dans ma ville, il est interdit de tourner le dos à la mer. Jamais. Même pas une seconde."
+  },
+  {
+   "titre": "Les habitants",
+   "texte": "Ici, les cabanes n'ont des fenêtres que côté vagues. Le marchand de glaces sert à reculons. On rentre chez soi en marchant en arrière. Parce que, dit la règle, la mer oublie ceux qui lui tournent le dos."
+  },
+  {
+   "titre": "Papa",
+   "texte": "Moi, la mer, je la déteste. Il y a sept ans, elle a pris le bateau de papa. Depuis, chaque soir, maman fixe l'horizon depuis les rochers noirs."
+  },
+  {
+   "titre": "La lumière",
+   "texte": "Moi, je regarde l'eau. Chaque soir, dans le reflet, une petite lumière s'allume derrière nous, sur la dune. Je n'ai jamais eu le droit de vérifier."
+  },
+  {
+   "titre": "Le geste",
+   "texte": "Ce soir, je craque. Sur la promenade, devant tout le monde, je me retourne. Dos à la mer. Les gens hurlent. Les vagues s'arrêtent net, suspendues dans l'air."
+  },
+  {
+   "titre": "La dune",
+   "texte": "Et pour la première fois, je vois ce qu'il y a derrière nous. La dune. Une vieille cabane. À sa fenêtre, une lampe. Et un homme qui la tient."
+  },
+  {
+   "titre": "Le retour",
+   "texte": "Papa. Plus vieux, la barbe blanche. La nuit de la tempête, il est rentré à pied, par la dune. Mais il avait tourné le dos à la mer : il n'avait plus le droit de redescendre. Alors chaque soir, il allumait sa lampe, en attendant que quelqu'un se retourne."
+  },
+  {
+   "titre": "Maman",
+   "texte": "Je crie : maman, retourne-toi ! Pour la première fois en sept ans, maman tourne le dos à la mer. Derrière nous, les vagues retombent, toutes douces. La mer ne nous a pas oubliés. Elle attendait qu'on regarde ailleurs. Et toi, pour qui tu te retournerais ?"
+  }
+ ],
+ "cloture": "Et toi, pour qui tu te retournerais ?",
+ "queue": 1.5,
+ "acceleration": 1.08,
+ "appel_abonne": false,
+ "mots_jaunes": [
+  "mer",
+  "dos",
+  "papa",
+  "maman",
+  "lumière",
+  "lampe",
+  "dune"
+ ],
+ "mots_rouges": [
+  "interdit",
+  "retourne",
+  "retourne-toi"
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1402,
+ "rendu": "cinema"
+}

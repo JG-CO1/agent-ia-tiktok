@@ -38,6 +38,10 @@ export function sonsFleurs(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[
   // ---------------------------------------------------------------- Musique (très discrète)
   const NIV: Pt[] = [[0, 0.3]];
   const M = (stem: string, gain: number, pts: Pt[]) => c.piste(STEM(stem), gain, 0.6, (x) => lire(pts, x), { niveau: NIV });
+  // coussin continu, niveau propre (pas NIV) : contrôle du premier rendu, 4 pauses entre deux phrases tombaient à −56/−69 dB (silence) —
+  // majeur au jour, mineur de l'école à la nuit, majeur à nouveau pour le vase ; fondus croisés, jamais de trou
+  c.piste(STEM("pad-majeur"), 0.85, 0.6, (x) => lire([[0, 0.72], [e.ecole - 0.5, 0.72], [e.ecole + 0.4, 0], [e.dans - 0.3, 0], [e.dans + 0.6, 0.72], [fin - 0.6, 0.8], [fin, 0.3]], x));
+  c.piste(STEM("pad"), 0.85, 0.6, (x) => lire([[e.ecole - 0.5, 0], [e.ecole + 0.4, 0.72], [e.dans - 0.3, 0.72], [e.dans + 0.6, 0]], x));
   M("arpege-majeur", 0.7, [[0, 0], [0.4, 0.4], [s(2) - 0.3, 0.4], [s(2) + 0.5, 0]]);
   M("pad-majeur", 0.8, [[0, 0], [0.6, 0.3], [s(2), 0.3], [s(2) + 0.6, 0.15], [e.ecole, 0.1], [e.ecole + 0.5, 0]]);
   M("pad", 0.85, [[e.ecole - 0.5, 0], [e.ecole + 0.4, 0.35], [s(4) - 0.2, 0.45], [s(5), 0.3], [s(6), 0.25], [e.dans, 0.15], [e.dans + 0.6, 0]]);

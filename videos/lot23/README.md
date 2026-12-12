@@ -23,7 +23,7 @@ videos/lot23/
 
 ## Vidéo A — Dans ma ville, il est interdit de tourner le dos à la mer… alors je me suis retourné
 
-- Fichier : `VIDEO_A_PLAGE.mp4` · pas encore rendue · 259 mots · récit `histoires/recits/plage-dos-mer.json`
+- Fichier : `VIDEO_A_PLAGE.mp4` · durée 73.24 s · 38.6 Mo · 259 mots · récit `histoires/recits/plage-dos-mer.json`
 
 Commandes de rendu :
 
@@ -33,11 +33,41 @@ npx tsx scripts/assembler-videos.ts plage-dos-mer
 npx tsx scripts/sortie-lot23.ts plage-dos-mer
 ```
 
-(contrôle qualité non encore consigné)
+### Contrôle qualité réel (vidéo A — plage)
+
+Contrôles faits sur le MP4 livré, avec FFmpeg et ffprobe et à l'œil sur des planches contact.
+
+| Contrôle | Résultat |
+|---|---|
+| Format | H.264 High, 1080×1920, 30 i/s, AAC 48 kHz stéréo |
+| Durée | 73,24 s : dans 60–90 s |
+| Décodage complet (`ffmpeg -f null`) | aucune erreur |
+| Images noires (`blackdetect` d=0,1) | aucune |
+| Images figées (`freezedetect` d=1,5) | aucune |
+| Silences (`silencedetect` −45 dB, 0,3 s) | un seul, 41,81–42,13 s (0,32 s), voulu (voir plus bas) |
+| Sonie (EBU R128) | −17,2 LUFS intégrés, LRA 4,6 LU, crête −3,4 dBFS |
+| Accroche 0–3 s | « INTERDIT DE TOURNER LE DOS À LA MER » en sous-titre dès 0,4 s, panneau sur la plage |
+| Décors demandés | mer, vagues, sable, cabines de plage, rochers, promenade, coucher de soleil (planche de 24 images) |
+| Sous-titres | gros, lisibles, 2 lignes max, mots-clés en jaune et rouge, calés mot à mot sur la vraie voix |
+| Personnages | narratrice, mère, père âgé à la lampe : identiques d'un plan à l'autre |
+| Fin | question finale « Et toi, pour qui tu te retournerais ? » à l'écran (73,1 s) et dans la voix |
+
+**Problème trouvé et corrigé après le premier rendu :**
+1. **Plan s3p3 (« Elle a pris le bateau », 18,3–18,7 s).**
+   - Une vague éclairée par l'éclair passait devant l'objectif, placé à 2,6 m : l'image devenait presque blanche et cachait le bateau.
+   - Correctif : la caméra monte à 6,2 m et regarde vers le bas.
+   - Les images 545 à 590 ont été rendues à nouveau (`RENDER_RANGE`), recollées, puis vérifiées autour des deux raccords.
+
+**Silence voulu :** à 41,8 s, juste après « derrière nous. », les vagues se figent et la musique est coupée net. Il reste 0,32 s de silence avant « La dune. ». C'est un effet de tension, pas un trou.
+
+**Défauts mineurs restants (assumés) :**
+- Contre-jour fort sur la mère (19,8–21 s).
+- Plan du reflet dans la flaque (26,4–28,9 s) : vu à l'envers, assez abstrait, avec la chaussure de la narratrice en haut.
+- Plan de foule (36,4 s) chargé.
 
 ## Vidéo B — Règle n°9 de la ville : chaque mensonge fait pousser une fleur sur ta tête
 
-- Fichier : `VIDEO_B_REGLE_9.mp4` · pas encore rendue · 261 mots · récit `histoires/recits/regle-fleurs.json`
+- Fichier : `VIDEO_B_REGLE_9.mp4` · durée 76.33 s · 84.1 Mo · 261 mots · récit `histoires/recits/regle-fleurs.json`
 
 Commandes de rendu :
 
@@ -47,7 +77,36 @@ npx tsx scripts/assembler-videos.ts regle-fleurs
 npx tsx scripts/sortie-lot23.ts regle-fleurs
 ```
 
-(contrôle qualité non encore consigné)
+### Contrôle qualité réel (vidéo B — règle n°9)
+
+Contrôles faits sur le MP4 livré, avec FFmpeg et ffprobe et à l'œil sur des planches contact.
+
+| Contrôle | Résultat |
+|---|---|
+| Format | H.264 High, 1080×1920, 30 i/s, AAC 48 kHz stéréo, 84,1 Mo |
+| Durée | 76,33 s : dans 60–90 s |
+| Décodage complet (`ffmpeg -f null`) | aucune erreur |
+| Images noires (`blackdetect` d=0,1) | aucune |
+| Images figées (`freezedetect` d=1,5) | aucune |
+| Silences (`silencedetect` −45 dB, 0,3 s) | aucun (après correction, voir plus bas) |
+| Sonie (EBU R128) | −17,4 LUFS intégrés, LRA 3,7 LU, crête −4,4 dBFS |
+| Accroche 0–3 s | titre « RÈGLE N°9 — CHAQUE MENSONGE FAIT POUSSER UNE FLEUR » dès 0,3 s, fleur qui éclot sur la tête du monsieur à 3 s |
+| Sous-titres | gros, lisibles, mot à mot, mots-clés en jaune et rouge (« ARRACHE », « JARDIN », « CISEAUX », « VASE »), calés sur la vraie voix |
+| Personnages | narrateur, mère (chapeau de paille puis jardin de fleurs-étiquettes), habitants : identiques d'un plan à l'autre (planches de 40 images) |
+| Scène des ciseaux (52–56 s) | trois fleurs coupées, une par « clac », sur « Une fleur. Deux. Trois. » ; clics des ciseaux dans le son |
+| Appel à s'abonner | « Abonne-toi, sinon la ville t'oubliera. Règle n°10, demain. » à 68,6 s, animation S'ABONNER → ABONNÉ → cloche → J'AIME, panneau « RÈGLE N°10 DEMAIN » |
+| Fin | question finale « Et toi, combien de fleurs pousseraient sur ta tête ? » dans la voix (dernière phrase) et à l'écran jusqu'à la fin |
+
+**Problème trouvé et corrigé après le premier rendu :**
+1. **Musique « Numbers » qui disparaissait entre deux phrases.**
+   - 4 trous de silence d'environ 0,3 s (18,8 s, 43,6 s, 55,0 s, 59,9 s), mesurés à −56 à −69 dB.
+   - Correctif : un coussin musical continu, à niveau propre, a été ajouté dans `fleurs/sons.ts`. Il est majeur au jour, mineur de l'école à la nuit, puis majeur pour le vase, avec des fondus croisés.
+   - Seule la piste son a été rendue à nouveau (`RENDER_AUDIO_SEUL`), puis remontée sur l'image sans réencodage.
+   - Les pauses sont maintenant entre −41 et −44 dB, environ 20 dB sous la voix, et il n'y a plus aucun silence.
+
+**Défauts mineurs restants (assumés) :**
+- Pendant les « clacs », les ciseaux ne se voient qu'en partie (une pointe sombre) ; on les voit nettement en gros plan à 50 s.
+- La question finale à l'écran est écrite plus petit que les sous-titres. C'est le carton de fin habituel.
 
 ## Vidéo C — LE COMMISSARIAT DES TICKETS : même pour un braquage, il faut prendre un ticket 🎟️💀
 

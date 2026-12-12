@@ -79,7 +79,7 @@ fs.copyFileSync(path.join(src, "final.mp4"), mp4);
 fs.copyFileSync(path.resolve("histoires/sorties", id, "sous-titres.srt"), path.join(out, "sous-titres.srt"));
 const d = duree(mp4);
 if (d < 60 || d > 90) throw new Error(`Durée hors 60–90 s (${d.toFixed(1)})`);
-const taille = sonde(mp4, "-select_streams v:0 -show_entries stream=width,height").replace(",", "×");
+const taille = sonde(mp4, "-select_streams v:0 -show_entries stream=width,height").replace(/,+$/, "").replace(",", "×");
 if (taille !== "1080×1920") throw new Error(`Résolution inattendue ${taille}`);
 
 // ---- script.txt
