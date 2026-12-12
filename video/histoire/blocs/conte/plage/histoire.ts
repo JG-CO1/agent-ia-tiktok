@@ -184,7 +184,7 @@ type Pal = Omit<Amb, "sol" | "pluie" | "eclair"> & { el: number };
 const PAL: Pal[] = [
   { zen: "#3C7ACB", mil: "#8DBBE4", hor: "#DDEAF0", solC: "#FFF1DC", solI: 3.1, halo: 0.25, disque: 3, hemiC: "#CFE2FF", hemiS: "#C9A77A", hemiI: 0.95, envI: 0.55, brume: ["#CFDFE8", 70, 520], nuages: 0.35, el: 24 },
   { zen: "#4A70B4", mil: "#B8BFD0", hor: "#FFD39A", solC: "#FFD08C", solI: 3.0, halo: 0.55, disque: 3.2, hemiC: "#E8D8C8", hemiS: "#B8895A", hemiI: 0.85, envI: 0.6, brume: ["#EBC8A0", 70, 500], nuages: 0.5, el: 10 },
-  { zen: "#2E3C7A", mil: "#C67597", hor: "#FF9450", solC: "#FF9046", solI: 2.8, halo: 0.6, disque: 2.4, hemiC: "#F2AE96", hemiS: "#6A4450", hemiI: 0.78, envI: 0.65, brume: ["#EC9468", 60, 470], nuages: 0.6, el: 3.2 },
+  { zen: "#2E3C7A", mil: "#C67597", hor: "#FF9450", solC: "#FF9046", solI: 2.8, halo: 0.6, disque: 2.4, hemiC: "#F2AE96", hemiS: "#9A7466", hemiI: 0.85, envI: 0.65, brume: ["#EC9468", 60, 470], nuages: 0.6, el: 3.2 },
 ];
 const SOIRS: Array<[string, string, string, string]> = [
   ["#2A3472", "#B86A90", "#FF8A50", "#FF8A40"],
@@ -357,6 +357,14 @@ function allure(T: number, v: number, g = 0): Pose {
 
 // ---------------------------------------------------------------- Les habitants (positions fixes, tous tournés vers la mer)
 type Hab = { x: number; z: number; v: number; ech: number; g: number };
+/** Caméra de l'accroche (S1) : la foule laisse un couloir de visée jusqu'au narrateur. */
+export const CAM_ACCROCHE: V3 = [11.2, 3.4, 11.8];
+function dSeg(x: number, z: number, a: V3, b: V3): number {
+  const vx = b[0] - a[0];
+  const vz = b[2] - a[2];
+  const k = borne(((x - a[0]) * vx + (z - a[2]) * vz) / (vx * vx + vz * vz));
+  return Math.hypot(x - a[0] - k * vx, z - a[2] - k * vz);
+}
 function genFoule(): { plage: Hab[]; prom: Hab[]; soir: Hab[] } {
   const plage: Hab[] = [];
   const rangs = [3.4, 5.9, 8.6];
@@ -365,6 +373,7 @@ function genFoule(): { plage: Hab[]; prom: Hab[]; soir: Hab[] } {
     for (let x = 4 + r * 0.9; x < 28.5; x += 2.35 + alea(n * 3 + r) * 0.9) {
       n++;
       if (Math.abs(x - BORD[0]) < (r === 0 ? 1.7 : 1.3)) continue;
+      if (dSeg(x, z, CAM_ACCROCHE, BORD) < 1.25) continue;
       if (alea(n * 7 + 1) < 0.18) continue;
       const enfant = alea(n * 11 + 2) < 0.2;
       plage.push({ x: x + (alea(n) - 0.5) * 0.5, z: z + (alea(n + 40) - 0.5) * 0.7, v: n % 10, ech: enfant ? 0.72 : 0.94 + alea(n * 5) * 0.1, g: alea(n * 13) * 6 });

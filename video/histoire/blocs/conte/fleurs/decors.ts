@@ -8,10 +8,10 @@
  *   lieu 3 : la chambre de la mère (commode, VASE qui déborde, outils de jardin) ; lieu 4 : le cabinet du dentiste (fauteuil, scialytique).
  */
 import { CHEVET, CABINET, CERISIERS, CHAMBRE, CHAMBRE_MERE, COMMODE, CUISINE, ECOLE, FONTAINE, LIT, LIT_MERE, MAIRIE, MAISONS, PANNEAU10, PANNEAU9, PENTE, PLACE, PORTE_CH, POT_TERRE, RUE, TABLE_COUR, TABLE_CUISINE, VASE, type Maison, type Piece } from "./monde";
-import { E, FILLETTE, bout, chapeauLibre, fleursVase, type Act, type DonneesF } from "./histoire";
+import { E, FILLETTE, FLEURS_NARR, bout, chapeauLibre, chutes, fleursVase, type Act, type DonneesF } from "./histoire";
 import { bx, liste, pq, seg, type Liste } from "./objets";
-import { chapeau, fleur } from "./persos";
-import { PI, alea, k01, tr, type V3 } from "./poses";
+import { ECH_COUCHE, chapeau, fleur, mainGauche, repereFleurCouche } from "./persos";
+import { PI, alea, k01, lisse, mel, pt, tr, type V3 } from "./poses";
 import { texEnseigne, texEtiquette, texEtiquetteFond, texHerbe, texParquet, texPave, texRegle10, texRegle9, texReveil, texSable } from "./toile";
 import { ETIQ_VASE } from "./monde";
 
@@ -454,14 +454,17 @@ function decorChambre(): Liste {
     for (let k = 0; k < 4; k++) bx(L, [x - l / 2 + 0.2 + k * 0.43, h + 0.755, z + 0.55], [0.06, 0.01, lg - 1.3], "#7FBF8A");
     bx(L, [x, h + 0.62, z - 0.12], [l + 0.06, 0.3, 0.14], "#F4F1E8");
   }
-  // table de chevet, réveil « 6:00 », lampe éteinte, verre d'eau
+  // table de chevet, réveil « 6:00 », veilleuse allumée, verre d'eau
   {
     const [x, , z] = CHEVET;
     bx(L, [x, 0.36, z], [0.7, 0.72, 0.6], "#8A5A3A", "lisse");
     bx(L, [x, 0.74, z], [0.74, 0.04, 0.64], "#7A4E2A", "lisse");
     bx(L, [x - 0.1, 0.89, z + 0.02], [0.4, 0.26, 0.2], "#3A3A44", "lisse", [0, 0.5, 0]);
     pq(L, [x - 0.1 + Math.sin(0.5) * 0.105, 0.89, z + 0.02 + Math.cos(0.5) * 0.105], [0.34, 0.17], texReveil("6:00"), { r: [0, 0.5, 0], lum: 2.6 });
-    bx(L, [x + 0.2, 0.86, z - 0.12], [0.1, 0.2, 0.1], "#DCEBF2", "verre");
+    bx(L, [x + 0.24, 0.86, z + 0.18], [0.1, 0.2, 0.1], "#DCEBF2", "verre");
+    bx(L, [x + 0.2, 0.8, z - 0.16], [0.14, 0.06, 0.14], "#C9A24A", "metal");
+    bx(L, [x + 0.2, 0.92, z - 0.16], [0.04, 0.2, 0.04], "#C9A24A", "metal");
+    bx(L, [x + 0.2, 1.1, z - 0.16], [0.26, 0.2, 0.26], "#FFD9A0", "lum", undefined, null, 0.9);
   }
   // affiche (dessin d'enfant), tapis, jouets
   cadre(L, [-P.x + 0.03, 2.3, 1.2], PI / 2, 0.9, 0.7, "#F7F5EF", 2);
@@ -611,6 +614,20 @@ export function accessoires(d: DonneesF, T: number, lieu: number, acts: Act[], c
     const l = PORTE_CH.z1 - PORTE_CH.z0;
     bx(L, [0, 1.2, l / 2], [0.08, 2.4, l - 0.04], "#E8DCC8", "lisse", undefined, M);
     bx(L, [-0.07, 1.15, l - 0.18], [0.08, 0.08, 0.08], "#C9A24A", "metal", undefined, M);
+    // chaque « clac » : la fleur coupée tombe de la tête de l'enfant dans la main gauche de la mère
+    const narr = acts.find((a) => a.id === "narr");
+    const mere = acts.find((a) => a.id === "mere");
+    if (narr && mere) {
+      for (const { i, u } of chutes(d, T)) {
+        const fl = FLEURS_NARR[i];
+        const p0 = pt(repereFleurCouche(narr, fl), [0, 0, 0]);
+        const p1 = mainGauche(mere);
+        const v = lisse(u);
+        const pos: V3 = [mel(p0[0], p1[0], v), mel(p0[1], p1[1], u * u) + 0.22 * Math.sin(PI * Math.min(1, u * 1.4)), mel(p0[2], p1[2], v)];
+        const ech = narr.ech ?? 1;
+        fleur(L, tr(null, pos, [-0.37 - 1.6 * u, 0.8 * u, (i - 1) * 0.7 * u]), fl.k, fl.c, fl.h * ech, 1, ECH_COUCHE * ech);
+      }
+    }
     return L;
   }
   if (lieu === 3) {

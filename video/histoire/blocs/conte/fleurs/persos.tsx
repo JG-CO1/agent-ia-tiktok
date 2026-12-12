@@ -421,7 +421,7 @@ export function figure(L: Liste, a: Act, T = 0): void {
     const couche = (a.rx ?? 0) < -1;
     for (const fl of a.fleurs) {
       const M = couche ? tr(H, [fl.x, 0.74, fl.z + 0.05], [1.2, 0, fl.r ?? 0]) : tr(H, [fl.x, 0.8, fl.z], [-(fl.z * 0.6), 0, (fl.r ?? 0) - fl.x * 0.6]);
-      fleur(L, M, fl.k, fl.c, fl.h, fl.g, a.role === "eleve" || a.role === "fillette" || a.role === "narr" ? 1.15 : 1.3, fl.pop);
+      fleur(L, M, fl.k, fl.c, fl.h, fl.g, couche ? ECH_COUCHE : a.role === "eleve" || a.role === "fillette" || a.role === "narr" ? 1.15 : 1.3, fl.pop);
     }
   }
   if (a.haie) haie(L, H, a.haie);
@@ -469,8 +469,19 @@ function bouquet(L: Liste, coude: M4, n: number): void {
   const cols = ["#E0475A", "#F2C230", "#8E5BC9"];
   for (let i = 0; i < n; i++) {
     const M = tr(coude, [0, -0.5, 0.06], [-1.1 + i * 0.25, 0, (i - 1) * 0.35]);
-    fleur(L, M, "petite", cols[i % 3], 0.32, 1, 1.1);
+    fleur(L, M, "petite", cols[i % 3], 0.4, 1, 1.5);
   }
+}
+/** Échelle des petites fleurs du narrateur couché (scène des ciseaux : elles doivent se lire). */
+export const ECH_COUCHE = 1.9;
+/** Repère (monde) de la fleur `fl` sur la tête d'un acteur couché, comme dans `figure`. */
+export function repereFleurCouche(a: Act, fl: Omit<Fl, "g">): M4 {
+  const H = squelette(a.p, a.ry, a.pose, a.ech ?? 1, a.rx ?? 0).tete;
+  return tr(H, [fl.x, 0.74, fl.z + 0.05], [1.2, 0, fl.r ?? 0]);
+}
+/** Main gauche (monde) d'un acteur : là où `bouquet` range les fleurs coupées. */
+export function mainGauche(a: Act): V3 {
+  return pt(squelette(a.p, a.ry, a.pose, a.ech ?? 1, a.rx ?? 0).coudeG, [0, -0.5, 0.06]);
 }
 /** Centre de la tête (monde) d'un acteur. */
 export function teteDe(a: Act): V3 {

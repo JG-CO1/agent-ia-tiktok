@@ -21,7 +21,7 @@ export const retro = (r = 0): Mb => [-1.25 + r, -0.32, -1.75];
 /** Bras levé, avant-bras replié vers l'arrière par-dessus l'épaule (cornet tendu au client, dans le dos). */
 export const epaule = (r = 0): Mb => [-2.95 + r, 0.12, -1.35];
 /** Main sur la joue (hurlement). */
-export const joue = (r = 0): Mb => [-1.85 + r, -0.42, -2.35];
+export const joue = (r = 0): Mb => [-2.55 + r, 0.62, -0.55];
 /** Main en porte-voix au coin de la bouche (le cri). */
 export const portevoix = (r = 0): Mb => [-1.65 + r, -0.5, -2.2];
 /** Bras qui tient la lampe-tempête devant soi (coude plié, lampe à hauteur de poitrine). */

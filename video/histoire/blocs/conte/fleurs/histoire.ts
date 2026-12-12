@@ -493,6 +493,13 @@ export function coupees(d: DonneesF, T: number): number {
   const e = E(d);
   return (T > e.c1 ? 1 : 0) + (T > e.c2 ? 1 : 0) + (T > e.c3 ? 1 : 0);
 }
+/** Durée de la chute d'une fleur coupée, de la tête de l'enfant à la main gauche de la mère (s). */
+export const CHUTE = 0.55;
+/** Fleurs coupées en train de tomber : indice et avancement 0..1. */
+export function chutes(d: DonneesF, T: number): Array<{ i: number; u: number }> {
+  const e = E(d);
+  return [e.c1, e.c2, e.c3].map((tc, i) => ({ i, u: (T - tc) / CHUTE })).filter((x) => x.u >= 0 && x.u < 1);
+}
 /** Le narrateur couché : racine (pieds) telle que sa tête soit sur l'oreiller. */
 export const NARR_LIT: V3 = [TETE_LIT[0], LIT.h + 0.5, TETE_LIT[2] + 2.35 * ECH_NARR];
 export function mereNuit(d: DonneesF, T: number): Chemin {
@@ -532,22 +539,29 @@ function chambre(d: DonneesF, T: number): Act[] {
     if (T > e.penche - 0.2) fm = F("bas", "doux", "doux", [0, 0.8], ["rides", "cernes"]);
     if (T > e.pourQue - 0.25) fm = F("bas", "doux", "sourire", [0, 0.8], ["rides", "cernes", "larme"]);
     const ouvre = T < e.coupe ? 0.2 : Math.max(0, ...[e.c1, e.c2, e.c3].map((tc) => (T > tc - 0.35 && T < tc ? (T - (tc - 0.35)) / 0.35 : 0)));
-    out.push({ id: "mere", role: "mere", v: 0, p: m.p, ry: m.ry, pose, face: fm, ouv: 0, jardin: 1, tient: "ciseaux", ouvre, nb: n });
+    const recues = [e.c1, e.c2, e.c3].filter((tc) => T >= tc + CHUTE).length;
+    out.push({ id: "mere", role: "mere", v: 0, p: m.p, ry: m.ry, pose, face: fm, ouv: 0, jardin: 1, tient: "ciseaux", ouvre, nb: recues });
   }
   return out;
 }
 void CHEVET;
 
 // ------------------------------------------------------------------ Scènes 7-8 : la chambre de la mère (le vase)
+/** Où le fils s'arrête pour prendre la main de sa mère (chambre de la mère). */
+const FILS_FIN: V3 = [0.95, 0, -2.5];
 export function mereChambre(d: DonneesF, T: number): Chemin {
   const e = E(d);
   // elle entre et va au vase (« elle a gardé tous les miens »), puis se tourne vers son fils (« porté tous les siens »)
   const a: V3 = [2.2, 0, 1.6];
-  const b: V3 = [0.3, 0, -2.85];
+  // elle s'arrête à gauche du vase et lui fait face (de profil pour la caméra), puis se tourne vers son fils
+  const b: V3 = [-0.15, 0, -3.2];
   const k = k01(T, e.garde - 1.0, e.garde + 0.3);
   const p: V3 = [mel(a[0], b[0], k), 0, mel(a[2], b[2], k)];
+  const kV = k01(T, e.garde, e.garde + 0.4);
   const kT = k01(T, e.porte8 + 0.5, e.porte8 + 1.2);
-  return { p, ry: mel(PI, PI / 2 + 0.2, kT), vit: k > 0 && k < 1 ? 0.7 : 0, phase: k * 12 };
+  const ryV = vers(b, VASE);
+  const melA = (x: number, y: number, k: number) => x + Math.atan2(Math.sin(y - x), Math.cos(y - x)) * k;
+  return { p, ry: melA(melA(vers(a, b), ryV, kV), vers(b, FILS_FIN), kT), vit: k > 0 && k < 1 ? 0.7 : 0, phase: k * 12 };
 }
 function chambreMere(d: DonneesF, T: number): Act[] {
   const e = E(d);
@@ -565,7 +579,7 @@ function chambreMere(d: DonneesF, T: number): Act[] {
   out.push({ id: "mere", role: "mere", v: 0, p: m.p, ry: m.ry, pose: tete(pose, T > e.porte8 + 0.9 ? 0.3 : 0, T < e.porte8 ? 0.35 : 0.1), face: fm, ouv: 0, chapeau, jardin: chapeau ? 0 : 1, tient: T < e.garde + 0.2 ? "bouquet" : undefined, nb: 3 });
   // le narrateur, sur le seuil, puis il vient lui prendre la main
   const kN = k01(T, e.porte8 + 0.2, e.porte8 + 1.3);
-  const pN: V3 = [mel(3.2, 1.6, kN), 0, mel(1.2, -2.35, kN)];
+  const pN: V3 = [mel(3.2, FILS_FIN[0], kN), 0, mel(1.2, FILS_FIN[2], kN)];
   let pn = kN > 0 && kN < 1 ? marche(kN * 10, 0.8) : debout(T, 1);
   pn = avecBras(pn, mixM(pn.bd, [-0.5, -0.35, -0.25], k01(T, e.porte8 + 1.0, e.porte8 + 1.6)), undefined);
   const fn = T < e.porte8 ? F("normal", "triste", "pince", [-0.6, 0], ["larme"]) : F("normal", "doux", "sourire", [-0.8, -0.4], ["larme"]);

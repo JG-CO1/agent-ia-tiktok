@@ -77,7 +77,7 @@ export type EtatMer = {
 export const MER_CALME: EtatMer = { tm: 0, amp: 1, tempete: 0, geant: 0, zg: 0 };
 /** Vagues géantes : crête au large → crête au bord, hauteur max, phase latérale. */
 export const GEANTES: Array<{ z0: number; z1: number; h: number; ph: number }> = [
-  { z0: -34, z1: -7, h: 6.2, ph: 0 },
+  { z0: -34, z1: -7, h: 7.2, ph: 0 },
   { z0: -54, z1: -22, h: 4.6, ph: 2.1 },
   { z0: -74, z1: -38, h: 3.2, ph: 4.0 },
 ];
@@ -117,12 +117,17 @@ export function hMer(x: number, z: number, s: EtatMer): Hm {
   if (s.geant > 0.001) {
     for (const g of GEANTES) {
       const zc = g.z0 + (g.z1 - g.z0) * s.zg + 0.9 * Math.sin(0.045 * x + g.ph);
-      const H = g.h * s.geant * (1 + 0.14 * Math.sin(0.08 * x + g.ph * 1.7));
+      const H = hGeante(g, x, s);
       const dz = z - zc;
       const w = dz > 0 ? 1.1 : 3.4;
       const pr = H * Math.exp(-(dz / w) * (dz / w));
       h += pr;
       if (pr > 0.62 * H && H > 0.4) ecume = Math.max(ecume, Math.min(1, ((pr / H - 0.62) / 0.3) * s.geant));
+      // traînées d'écume verticales sur la face (l'eau suspendue)
+      if (H > 0.8 && pr > 0.1 * H && dz > -0.8) {
+        const tr = 0.5 + 0.5 * Math.sin(x * 1.9 + g.ph * 3 + 2 * Math.sin(x * 0.41));
+        ecume = Math.max(ecume, tr * tr * 0.75 * Math.min(1, (pr / H - 0.1) / 0.45) * s.geant);
+      }
     }
   }
   // bord : la nappe d'eau qui lèche le sable
@@ -131,8 +136,11 @@ export function hMer(x: number, z: number, s: EtatMer): Hm {
   return { h, ecume: Math.max(0, Math.min(1, ecume)) };
 }
 /** Crête d'une vague géante (pour l'écume suspendue et les gouttes). */
+export function hGeante(g: (typeof GEANTES)[number], x: number, s: EtatMer): number {
+  return g.h * s.geant * (1 + 0.14 * Math.sin(0.08 * x + g.ph * 1.7) + 0.08 * Math.sin(0.33 * x + g.ph));
+}
 export function creteGeante(g: (typeof GEANTES)[number], x: number, s: EtatMer): V3 {
   const zc = g.z0 + (g.z1 - g.z0) * s.zg + 0.9 * Math.sin(0.045 * x + g.ph);
-  const H = g.h * s.geant * (1 + 0.14 * Math.sin(0.08 * x + g.ph * 1.7));
+  const H = hGeante(g, x, s);
   return [x, H + hMer(x, zc - 6, { ...s, geant: 0 }).h * 0.5, zc];
 }

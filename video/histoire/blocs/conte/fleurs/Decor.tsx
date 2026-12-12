@@ -52,7 +52,7 @@ const Cuisine: React.FC = () => (
 
 const Chambre: React.FC<{ porte: number }> = ({ porte }) => (
   <>
-    <AmbianceCine ciel="#5A6E9E" sol="#1E1A2A" i={0.55} />
+    <AmbianceCine ciel="#5A6E9E" sol="#1E1A2A" i={0.7} />
     <EnvCine i={0.16} />
     {/* la lune par la fenêtre du fond */}
     <SoleilCine pos={[2.6, 8, -CHAMBRE.z - 8]} cible={[-2.0, 0.8, -2.8]} couleur="#A9BEFF" i={1.5} zone={7} portee={40} rayon={2.2} ombre={0.6} />
@@ -61,6 +61,9 @@ const Chambre: React.FC<{ porte: number }> = ({ porte }) => (
     {/* le réveil */}
     <pointLight position={[CHEVET[0] - 0.05, 0.95, CHEVET[2] + 0.35]} color="#7DFFB0" intensity={0.9} distance={2.2} decay={2} />
     <pointLight position={[-1.2, 2.9, 1.6]} color="#8EA2D8" intensity={4} distance={8} decay={2} />
+    {/* la veilleuse du chevet (chaude) et un rai de lune sur l'oreiller : la tête de l'enfant et ses petites fleurs se lisent */}
+    <pointLight position={[CHEVET[0] + 0.2, 1.2, CHEVET[2] + 0.1]} color="#FFC27A" intensity={6} distance={4.5} decay={2} />
+    <pointLight position={[-2.6, 2.9, -3.1]} color="#BFD0FF" intensity={3.2} distance={3.6} decay={2} />
   </>
 );
 

@@ -17,7 +17,7 @@ import { centreTete, k01, pt, squelette } from "./poses";
 // ------------------------------------------------------------------ Étalonnages
 const PRINTEMPS: ReglageCine = { chaud: 0.05, sat: 1.1, contraste: 1.06, bloom: 0.32, seuil: 1.6, vignette: 0.28, lumieres: [1.04, 1.0, 0.95], ombres: [0.97, 0.98, 1.04], grain: 0.025 };
 const CUISINE: ReglageCine = { chaud: 0.12, sat: 1.06, contraste: 1.07, bloom: 0.38, seuil: 1.4, vignette: 0.34, lumieres: [1.07, 1.0, 0.9], ombres: [0.98, 0.96, 1.02], grain: 0.03 };
-const NUIT: ReglageCine = { chaud: -0.12, sat: 0.86, contraste: 1.1, bloom: 0.42, seuil: 1.2, vignette: 0.46, expo: 1.05, lumieres: [1.04, 0.98, 0.92], ombres: [0.9, 0.95, 1.12], grain: 0.04 };
+const NUIT: ReglageCine = { chaud: -0.12, sat: 0.88, contraste: 1.08, bloom: 0.42, seuil: 1.2, vignette: 0.42, expo: 1.2, lumieres: [1.04, 0.98, 0.92], ombres: [0.9, 0.95, 1.12], grain: 0.04 };
 const AUBE: ReglageCine = { chaud: 0.02, sat: 0.98, contraste: 1.06, bloom: 0.38, seuil: 1.3, vignette: 0.4, lumieres: [1.06, 1.0, 0.92], ombres: [0.94, 0.96, 1.08], grain: 0.035 };
 const CABINET: ReglageCine = { expo: 0.78, chaud: -0.04, sat: 1.02, contraste: 1.06, bloom: 0.3, seuil: 1.6, vignette: 0.3, lumieres: [1.0, 1.01, 1.03], grain: 0.025 };
 const MATIN: ReglageCine = { chaud: 0.14, sat: 1.1, contraste: 1.05, bloom: 0.38, seuil: 1.5, vignette: 0.26, lumieres: [1.08, 1.0, 0.88], ombres: [1.0, 0.96, 1.03], grain: 0.025 };
@@ -210,12 +210,22 @@ export const PLANS: PlanGen[] = [
   }),
   // ================================================================ 7 — LES CISEAUX
   P("s7p1", "« Et elle coupe » : la tête de l'enfant, ses petites fleurs, les ciseaux", 6, 0, (c) => vue(2, [-4.6, 2.3, -1.4], [-1.9, 1.5, -3.6], 46, 0.48)),
-  P("s7p2", "« Une fleur » : clic", 6, 3, (c) => vue(2, [-3.7, 3.0, -2.2], [-2.3, 1.3, -4.0], 36, 0.45)),
-  P("s7p3", "« Deux » : clic", 6, 5, (c) => vue(2, [-3.4, 3.1, -2.6], [-2.3, 1.3, -4.0], 34, 0.45), { continu: true }),
+  P("s7p2", "« Une fleur » : clic", 6, 3, (c) => {
+    const h = tete(c, 2, "narr");
+    const f: V3 = [h[0] + 0.05, h[1] + 0.3, h[2] - 0.3];
+    const k = lisse(c.p);
+    return vue(2, [f[0] - 1.25, f[1] + mel(1.35, 1.2, k), f[2] + mel(1.5, 1.3, k)], f, 36, 0.45);
+  }),
+  P("s7p3", "« Deux » : clic", 6, 5, (c) => {
+    const h = tete(c, 2, "narr");
+    const f: V3 = [h[0] + 0.05, h[1] + 0.3, h[2] - 0.3];
+    const k = lisse(c.p);
+    return vue(2, [f[0] - mel(1.2, 1.1, k), f[1] + 1.2, f[2] + mel(1.25, 1.1, k)], f, 36, 0.45);
+  }, { continu: true }),
   P("s7p4", "« Trois » : clic ; « Mes mensonges » : il fait semblant de dormir, un œil entrouvert", 6, 6, (c) => {
     const h = tete(c, 2, "narr");
     const k = lisse(c.p);
-    return vue(2, [h[0] - 0.8, h[1] + mel(2.2, 1.9, k), h[2] + 1.4], [h[0], h[1] + 0.1, h[2]], 40, 0.46);
+    return vue(2, [h[0] - 1.0, h[1] + mel(1.9, 1.7, k), h[2] + 1.6], [h[0] + 0.05, h[1] + mel(0.3, 0.1, k), h[2] - mel(0.3, 0, k)], 38, 0.46);
   }),
   P("s7p6", "« Depuis toujours, elle les coupe pendant que je dors, pour que personne ne se moque de moi » : la chambre, la mère penchée", 6, 9, (c) => {
     const k = lisse(c.p);
@@ -240,11 +250,11 @@ export const PLANS: PlanGen[] = [
   P("s8p3", "Étiquette : « PAPA ME MANQUE PAS »", 7, 10, (c) => etiquetteVase(c, 2)),
   P("s8p4", "« Elle a gardé tous les miens » : la mère dépose le bouquet du soir dans le vase", 7, 15, (c) => {
     const k = lisse(c.p);
-    return vue(3, [mel(-3.0, -2.6, k), 3.0, mel(0.4, 0.0, k)], [0.6, 1.5, -3.3], 46, 0.5);
+    return vue(3, [mel(-0.9, -0.6, k), 2.4, mel(0.6, 0.2, k)], [0.35, 1.5, -3.5], 44, 0.5);
   }),
   P("s8p5", "« Elle a porté tous les siens » : elle remet son chapeau, il lui prend la main", 7, 21, (c) => {
     const k = lisse(c.p);
-    return vue(3, [mel(-1.6, -1.3, k), 2.9, mel(3.3, 2.9, k)], [0.95, 1.5, -2.6], 48, 0.5);
+    return vue(3, [mel(-1.6, -1.3, k), 2.9, mel(3.3, 2.9, k)], [0.4, 1.5, -2.9], 48, 0.5);
   }),
   P("s8p6", "Plan calme : la rue en pente au matin, mère et fils main dans la main ; au loin « RÈGLE N°10 » (appel à s'abonner)", 7, 27, (c) => {
     const k = lisse(c.p);

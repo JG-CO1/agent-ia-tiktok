@@ -9,7 +9,7 @@ import type { CtxGen, PlanGen } from "../../types";
 import { P, lisse, mel, mel3, viser, type Cam, type V3 } from "../cam";
 import type { EtatConte } from "../lib";
 import type { EtatPl } from "./Decor";
-import { E, FOULE, P_, RENCONTRE, acteur, ambiance, bateau, periode, type Periode } from "./histoire";
+import { CAM_ACCROCHE, E, FOULE, P_, RENCONTRE, acteur, ambiance, bateau, periode, type Periode } from "./histoire";
 import { BORD, CABANE, PANNEAU, PROM, ROCHER_MERE, Z_CAB_AV, yDune } from "./monde";
 import { centreTete, k01 } from "./poses";
 
@@ -65,7 +65,7 @@ export const PLANS: PlanGen[] = [
   P("s1p1", "Toute la plage regarde la mer ; un seul garçon jette un œil derrière lui (accroche)", 0, 0, (c) => {
     const k = lisse(c.p);
     const h = tete(c, "narrateur", NARR_BORD);
-    const pos: V3 = [mel(11.2, 11.8, k), mel(3.3, 3.1, k), mel(9.6, 8.8, k)];
+    const pos: V3 = [mel(CAM_ACCROCHE[0], CAM_ACCROCHE[0] + 0.8, k), mel(CAM_ACCROCHE[1], CAM_ACCROCHE[1] - 0.2, k), mel(CAM_ACCROCHE[2], CAM_ACCROCHE[2] - 1.2, k)];
     const app = k01(c.T, 0.02, 0.25) * (1 - k01(c.T, 3.0, 3.25));
     return S(c, viser(pos, h, 46, 0.42, 0.66), { flou: 0, focus: dist(pos, h) }, { texte: app });
   }),
@@ -334,8 +334,8 @@ export const PLANS: PlanGen[] = [
   }),
   P("s8p6", "Elle attendait qu'on regarde ailleurs", 7, 34, (c) => {
     const k = lisse(c.p);
-    const pos: V3 = [mel(-3.6, -2.6, k), mel(8.6, 8.2, k), 29.4];
-    return moyen(c, pos, [-1.5, 3.8, 22.8], 50, 0.5);
+    const pos: V3 = [mel(-15, -14, k), mel(5.4, 5.2, k), mel(28.6, 28.2, k)];
+    return moyen(c, pos, [-4, 3.9, 23.6], 46, 0.48);
   }),
   P("s8p7", "Au couchant, la famille au milieu de la plage — « Et toi ? »", 7, 39, (c) => {
     const k = lisse(c.p);
