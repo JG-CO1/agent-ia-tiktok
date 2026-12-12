@@ -709,13 +709,15 @@ export function acteurs(d: DonneesPl, T: number): Act[] {
   const cri = fen(T, e.gens - 0.15, e.hurlent + 0.1, e.vagues5 + 0.2, e.arretent + 0.6);
   const fige = T > e.arretent ? 0.35 * fen(T, e.arretent, e.net, e.s8, e.s8 + 0.5) : 0;
   FOULE.prom.forEach((h, i) => {
-    const tr = k01(T, e.elle + 0.18 * i, e.elle + 0.18 * i + 0.6);
+    const r0 = e.elle + Math.min(2.6, 0.075 * Math.abs(h.x)) + 0.08 * (h.z - 21);
+    const tr = k01(T, r0, r0 + 0.6);
     const a = habitant(`r${i}`, h, T, Math.max(cri, fige), n ? n.p : null, tr);
     if (T > e.arretent && T < e.s8) a.face = F("grand", "inquiet", "o", [0, 0]);
     out.push(a);
   });
   FOULE.soir.forEach((h, i) => {
-    const tr = k01(T, e.elle + 0.4 + 0.22 * i, e.elle + 0.4 + 0.22 * i + 0.6);
+    const r0 = e.elle + 0.4 + Math.min(3, 0.08 * Math.abs(h.x)) + 0.05 * i;
+    const tr = k01(T, r0, r0 + 0.6);
     out.push(habitant(`s${i}`, h, T, 0, null, tr));
   });
   if (duneVisible(d, T)) {

@@ -7,7 +7,7 @@ import type { ReglageCine } from "../../cinema";
 import type { CtxGen } from "../../types";
 import { P, lisse, mel, mel3, plus, secousse, viser, type Cam, type V3 } from "../cam";
 import type { EtatConte } from "../lib";
-import { FONTAINE, GUICHET, MACH, MACHINE, PLANTE, R, SALLE, TICKET_H, acteur, acteurs, tickets, type Role } from "./histoire";
+import { FONTAINE, GUICHET, MACH, MACHINE, PLANTE, R, SALLE, TICKET_H, acteur, acteurs, braqueurPos, tickets, type Role } from "./histoire";
 import { centreTete, k01 } from "./poses";
 
 /** État d'un plan de ce monde : `lieu` 0 dedans, 1 dehors ; `titre` (0..1) = titre d'accroche ; `compteur: false` cache le compteur de tickets. */
@@ -168,8 +168,10 @@ export const PLANS_COMMISSARIAT = [
 
   // ================================================================ 2 — LE BRAQUEUR
   P("s2p1", "« Bonjour, excusez-moi. » Le braqueur entre poliment", 1, 0, (c) => {
+    // la caméra SUIT le braqueur (contrôle du rendu : à cible fixe il sortait du cadre sur « excusez-moi », mur vide ≈ 0,7 s)
     const k = lisse(c.p);
-    return large(c, [1.6, 2.6, mel(4.9, 4.6, k)], [6.6, 1.9, mel(2.6, 1.2, k)], 42, { sy: 0.46 });
+    const b = braqueurPos(E(c), c.T);
+    return large(c, [1.2, 2.5, mel(5.6, 5.2, k)], [b[0], 1.75, b[2]], 42, { sy: 0.46 });
   }),
   P("s2p2", "« C'est pour un braquage. » vu du guichet", 1, 2, (c) => guichetVu(c, "braqueur", 46, { sy: 0.4, zoom: zp(c.T, E(c).braquage2, 0.08) })),
   P("s2p3", "« Prenez un ticket. » L'inspecteur bouche bée", 1, 6, (c) => large(c, [0.4, 2.8, 2.4], [4.0, 1.8, -2.1], 42, { sy: 0.45 })),

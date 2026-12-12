@@ -225,7 +225,7 @@ export const PLANS: PlanGen[] = [
   P("s7p4", "« Trois » : clic ; « Mes mensonges » : il fait semblant de dormir, un œil entrouvert", 6, 6, (c) => {
     const h = tete(c, 2, "narr");
     const k = lisse(c.p);
-    return vue(2, [h[0] - 1.0, h[1] + mel(1.9, 1.7, k), h[2] + 1.6], [h[0] + 0.05, h[1] + mel(0.3, 0.1, k), h[2] - mel(0.3, 0, k)], 38, 0.46);
+    return vue(2, [h[0] - 1.6, h[1] + mel(1.7, 1.55, k), h[2] + 0.45], [h[0] + 0.05, h[1] + mel(0.3, 0.1, k), h[2] - mel(0.3, 0, k)], 38, 0.46);
   }),
   P("s7p6", "« Depuis toujours, elle les coupe pendant que je dors, pour que personne ne se moque de moi » : la chambre, la mère penchée", 6, 9, (c) => {
     const k = lisse(c.p);
@@ -250,7 +250,7 @@ export const PLANS: PlanGen[] = [
   P("s8p3", "Étiquette : « PAPA ME MANQUE PAS »", 7, 10, (c) => etiquetteVase(c, 2)),
   P("s8p4", "« Elle a gardé tous les miens » : la mère dépose le bouquet du soir dans le vase", 7, 15, (c) => {
     const k = lisse(c.p);
-    return vue(3, [mel(-0.9, -0.6, k), 2.4, mel(0.6, 0.2, k)], [0.35, 1.5, -3.5], 44, 0.5);
+    return vue(3, [mel(0.6, 0.45, k), 2.6, mel(2.3, 1.8, k)], [0.3, 1.6, -3.6], 44, 0.5);
   }),
   P("s8p5", "« Elle a porté tous les siens » : elle remet son chapeau, il lui prend la main", 7, 21, (c) => {
     const k = lisse(c.p);

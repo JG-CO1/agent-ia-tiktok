@@ -469,7 +469,7 @@ function bouquet(L: Liste, coude: M4, n: number): void {
   const cols = ["#E0475A", "#F2C230", "#8E5BC9"];
   for (let i = 0; i < n; i++) {
     const M = tr(coude, [0, -0.5, 0.06], [-1.1 + i * 0.25, 0, (i - 1) * 0.35]);
-    fleur(L, M, "petite", cols[i % 3], 0.4, 1, 1.5);
+    fleur(L, M, "petite", cols[i % 3], 0.34, 1, 1.1);
   }
 }
 /** Échelle des petites fleurs du narrateur couché (scène des ciseaux : elles doivent se lire). */

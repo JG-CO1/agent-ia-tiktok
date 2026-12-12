@@ -43,9 +43,10 @@ export function sonsCommissariat(_r: RecitBlocs, m: Minutage, _p: PlanMinute<Pla
   };
 
   // ---------------------------------------------------------------- Musique (très discrète, jamais de silence complet)
-  const NIV: Pt[] = [[0, 0.17]];
+  const NIV: Pt[] = [[0, 0.42]]; // relevé après contrôle du rendu : à 0,17 les pauses comiques tombaient à −63 dB (silence)
   const M = (stem: string, gain: number, pts: Pt[]) => c.piste(STEM(stem), gain, 0.6, (x) => lire(pts, x), { niveau: NIV });
-  M("pad-majeur", 0.85, [[0, 0.3], [0.6, 0.42], [e.suffit - 0.4, 0.42], [e.suffit, 0.3], [e.auSol + 0.4, 0.3], [e.auSol + 1.2, 0.42], [s(6) - 0.4, 0.42], [s(6) + 0.6, 0.55], [fin - 0.6, 0.55], [fin, 0.2]]);
+  // coussin continu : niveau propre (pas NIV) — mesuré après rendu, les pauses doivent rester vers −40 dB (jamais de silence), ≈ 20 dB sous les voix
+  c.piste(STEM("pad-majeur"), 0.85, 0.6, (x) => lire([[0, 0.72], [0.6, 0.8], [e.suffit - 0.4, 0.8], [e.suffit, 0.72], [e.auSol + 0.4, 0.72], [e.auSol + 1.2, 0.72], [s(6) - 0.4, 0.72], [s(6) + 0.6, 0.85], [fin - 0.6, 0.85], [fin, 0.3]], x));
   M("ticks", 0.8, [[0, 0], [e.prenez1, 0], [e.prenez1 + 0.5, 0.32], [s(1) - 0.3, 0.32], [s(1), 0.12], [e.prenez2, 0.12], [e.prenez2 + 0.4, 0.3], [e.passe - 0.2, 0.3], [e.passe, 0.2], [e.ticket5 - 0.4, 0.2], [e.ticket5, 0]]);
   M("arpege-majeur", 0.7, [[0, 0], [e.tres - 0.2, 0], [e.tres + 0.2, 0.3], [e.livre + 0.6, 0.3], [e.livre + 1.2, 0]]);
   M("tension", 0.8, [[e.ticket5 - 0.2, 0], [e.ticket5 + 0.4, 0.2], [e.eclipse, 0.38], [e.suffit - 0.03, 0.5], [e.suffit + 0.2, 0.25], [e.marre, 0]]);

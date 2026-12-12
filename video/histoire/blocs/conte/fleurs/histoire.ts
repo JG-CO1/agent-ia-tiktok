@@ -506,7 +506,7 @@ export function mereNuit(d: DonneesF, T: number): Chemin {
   const e = E(d);
   const a: V3 = [5.5, 0, 1.45];
   const b: V3 = [1.4, 0, -1.2];
-  const c: V3 = [-1.1, 0, -3.35];
+  const c: V3 = [-1.2, 0, -3.6];
   const k1 = k01(T, e.maman - 0.35, e.ciseaux - 0.2);
   const k2 = k01(T, e.ciseaux - 0.2, e.penche + 0.1);
   if (k1 < 1) return { p: [mel(a[0], b[0], k1), 0, mel(a[2], b[2], k1)], ry: vers(a, b), vit: k1 > 0 ? 0.5 : 0, phase: k1 * 14 };
@@ -534,7 +534,8 @@ function chambre(d: DonneesF, T: number): Act[] {
     // couper : la main droite (ciseaux) va au-dessus de la tête de l'enfant, petits gestes à chaque coupe
     const snip = Math.max(0, sursaut(T, e.c1 - 0.1, 18, 0.12), sursaut(T, e.c2 - 0.1, 18, 0.12), sursaut(T, e.c3 - 0.1, 18, 0.12));
     // elle s'agenouille au bord du lit (sa tête fleurie reste en retrait de l'oreiller)
-    pose = mixP(pose, { ...debout(T, 5), y: -0.55, torse: 0.06, tete: [0, 0.4, 0], bd: [-1.25 + 0.08 * snip, 0.2, -0.15], bg: [-0.9, -0.2, -0.9], jg: [-0.2, 0.05, 1.75], jd: [-0.15, 0.05, 1.75] }, kP);
+    // (bras droit réglé numériquement : le sécateur arrive au pied des fleurs, ≈ [-2.01, 1.57, -4.21] ; buste droit pour que son jardin ne couvre pas l'enfant)
+    pose = mixP(pose, { ...debout(T, 5), y: -0.55, torse: 0.06, tete: [0, 0.4, 0], bd: [-1.9 + 0.08 * snip, -0.3, 0.1], bg: [-0.9, -0.2, -0.9], jg: [-0.2, 0.05, 1.75], jd: [-0.15, 0.05, 1.75] }, kP);
     let fm: Face = F("normal", "doux", "pince", [0, 0.2], ["rides", "cernes"]);
     if (T > e.penche - 0.2) fm = F("bas", "doux", "doux", [0, 0.8], ["rides", "cernes"]);
     if (T > e.pourQue - 0.25) fm = F("bas", "doux", "sourire", [0, 0.8], ["rides", "cernes", "larme"]);
@@ -548,16 +549,16 @@ void CHEVET;
 
 // ------------------------------------------------------------------ Scènes 7-8 : la chambre de la mère (le vase)
 /** Où le fils s'arrête pour prendre la main de sa mère (chambre de la mère). */
-const FILS_FIN: V3 = [0.95, 0, -2.5];
+const FILS_FIN: V3 = [0.3, 0, -2.6];
 export function mereChambre(d: DonneesF, T: number): Chemin {
   const e = E(d);
   // elle entre et va au vase (« elle a gardé tous les miens »), puis se tourne vers son fils (« porté tous les siens »)
   const a: V3 = [2.2, 0, 1.6];
   // elle s'arrête à gauche du vase et lui fait face (de profil pour la caméra), puis se tourne vers son fils
-  const b: V3 = [-0.15, 0, -3.2];
-  const k = k01(T, e.garde - 1.0, e.garde + 0.3);
+  const b: V3 = [-0.6, 0, -3.3];
+  const k = k01(T, e.garde - 1.7, e.garde - 0.1);
   const p: V3 = [mel(a[0], b[0], k), 0, mel(a[2], b[2], k)];
-  const kV = k01(T, e.garde, e.garde + 0.4);
+  const kV = k01(T, e.garde - 0.3, e.garde + 0.1);
   const kT = k01(T, e.porte8 + 0.5, e.porte8 + 1.2);
   const ryV = vers(b, VASE);
   const melA = (x: number, y: number, k: number) => x + Math.atan2(Math.sin(y - x), Math.cos(y - x)) * k;
@@ -566,7 +567,7 @@ export function mereChambre(d: DonneesF, T: number): Chemin {
 function chambreMere(d: DonneesF, T: number): Act[] {
   const e = E(d);
   const out: Act[] = [];
-  if (T < e.garde - 1.0) return out;
+  if (T < e.garde - 1.7) return out;
   const m = mereChambre(d, T);
   const chapeau = T > e.porte8 + 0.85;
   const kPose = k01(T, e.garde - 0.1, e.garde + 0.3) * (1 - k01(T, e.porte8 - 0.2, e.porte8));

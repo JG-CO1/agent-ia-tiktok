@@ -424,7 +424,7 @@ export function ecumeSuspendue(L: Liste, s: EtatMer, chute: number, cx: number):
           const y = h0 - 4.9 * t * t;
           if (y < c[1] - 1.2 * k - 0.4) continue;
           const sc = 0.06 + 0.09 * b;
-          bx(L, [x + (b - 0.5) * pas, y, c[2] + 0.2 + 1.1 * a + 0.8 * t], [sc, sc, sc], "#EEF8FA", "lisse");
+          bx(L, [x + (b - 0.5) * pas, y, c[2] + 0.2 + 1.1 * a + 0.8 * t], [sc, sc, sc], "#EEF8FA", "lum", undefined, null, 0.62);
         }
       }
     }

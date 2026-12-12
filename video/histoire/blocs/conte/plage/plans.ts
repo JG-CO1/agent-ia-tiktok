@@ -205,18 +205,18 @@ export const PLANS: PlanGen[] = [
   P("s5p5", "Les gens hurlent", 4, 18, (c) => {
     const k = lisse(c.p);
     const h = tete(c, `r${CRI}`, [-4.6, 4.7, 22.6]);
-    const pos: V3 = [h[0] + mel(0.9, 0.5, k), h[1] - 0.1, h[2] - mel(4.4, 4.0, k)];
-    return gros(c, pos, [h[0] - 0.5, h[1] - 0.35, h[2] + 0.6], 40, 0.4, 0.5, { ouverture: 0.0004 });
+    const pos: V3 = [h[0] + mel(1.6, 1.2, k), h[1] - 0.6, h[2] - mel(7.0, 6.4, k)];
+    return moyen(c, pos, [h[0] + 0.2, h[1] - 0.3, h[2] + 0.4], 42, 0.42, 0.5, { ouverture: 0.0003 });
   }),
   P("s5p6", "Les vagues s'arrêtent net", 4, 21, (c) => {
     const k = lisse(c.p);
-    const pos: V3 = [mel(-7, -8, k), mel(1.7, 1.9, k), mel(7, 6.2, k)];
-    return moyen(c, pos, [-5, 2.6, -10], 46, 0.5, 0.5, { focus: 17 });
+    const pos: V3 = [mel(16, 14.5, k), mel(9.4, 9.8, k), 25.2];
+    return moyen(c, pos, [-24, 3.2, 3], 50, 0.5, 0.5, { flou: 0, focus: 30 });
   }),
   P("s5p7", "Suspendues dans l'air", 4, 25, (c) => {
     const k = lisse(c.p);
-    const pos: V3 = [mel(-6.4, -6.0, k), mel(0.9, 1.1, k), mel(1.2, 0.4, k)];
-    return moyen(c, pos, [-5, 6.8, -7.5], 50, 0.5, 0.5, { focus: 9 });
+    const pos: V3 = [mel(30, 28, k), mel(2.4, 2.8, k), -2.4];
+    return moyen(c, pos, [-10, 5.2, -7.6], 50, 0.5, 0.5, { flou: 0, focus: 40 });
   }),
 
   // ================================================================ 6 — CE QU'IL Y A DERRIÈRE NOUS
@@ -323,8 +323,8 @@ export const PLANS: PlanGen[] = [
   }),
   P("s8p4", "Derrière nous, les vagues retombent, toutes douces", 7, 24, (c) => {
     const k = lisse(c.p);
-    const pos: V3 = [mel(-7.4, -8.2, k), mel(1.8, 2.0, k), mel(6.8, 7.6, k)];
-    return moyen(c, pos, [-5, 2.4, -10], 48, 0.52, 0.5, { focus: 17 });
+    const pos: V3 = [mel(-14, -12, k), mel(8.8, 8.4, k), mel(27.0, 27.4, k)];
+    return moyen(c, pos, [2, 3.6, -8], 50, 0.5, 0.5, { flou: 0, focus: 36 });
   }),
   P("s8p5", "La mer ne nous a pas oubliés", 7, 27, (c) => {
     const k = lisse(c.p);
@@ -334,12 +334,12 @@ export const PLANS: PlanGen[] = [
   }),
   P("s8p6", "Elle attendait qu'on regarde ailleurs", 7, 34, (c) => {
     const k = lisse(c.p);
-    const pos: V3 = [mel(-15, -14, k), mel(5.4, 5.2, k), mel(28.6, 28.2, k)];
-    return moyen(c, pos, [-4, 3.9, 23.6], 46, 0.48);
+    const pos: V3 = [mel(0.6, 0, k), mel(7.8, 7.5, k), 29.6];
+    return moyen(c, pos, [-7.5, 3.9, 22.4], 50, 0.5, 0.5, { flou: 0, focus: 10 });
   }),
   P("s8p7", "Au couchant, la famille au milieu de la plage — « Et toi ? »", 7, 39, (c) => {
     const k = lisse(c.p);
-    const pos: V3 = mel3([1.5, 6.6, 25.5], [2.5, 9.0, 30.5], k);
+    const pos: V3 = mel3([-1.2, 6.6, 25.5], [-0.6, 9.0, 30.5], k);
     return moyen(c, pos, [0.6, 1.8, 9.2], mel(40, 46, k), 0.66);
   }),
 ];

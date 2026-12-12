@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : commissariat/bip, commissariat/boing, commissariat/chaise, commissariat/chute, commissariat/course-a, commissariat/course-b, commissariat/dechire, commissariat/dechire-b, commissariat/dingdong, commissariat/fontaine, commissariat/glisse, commissariat/guirlande, commissariat/impression, commissariat/papiers, commissariat/pas-a, commissariat/pas-b, commissariat/plante, commissariat/pling, commissariat/porte, commissariat/porte-douce, commissariat/portiere, commissariat/rembobine, commissariat/sirene, commissariat/tampon, commissariat/vapeur
