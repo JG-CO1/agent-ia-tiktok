@@ -20,26 +20,6 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-12-1-t3-code-agents-telephone",
-      "titre": "Approuve les étapes de Claude Code depuis ton téléphone",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-12T07:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "T3 Code : tu lances Claude Code sur ton ordi et tu approuves l'étape suivante depuis ton téléphone. Tu validerais quoi depuis ton téléphone ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #t3code #apprendresurtiktok",
-      "commentaire_epingle": "Tu validerais quoi depuis ton téléphone ?"
-    },
-    {
-      "id": "2026-12-12-2-understand-anything-onboarding-service",
-      "titre": "Idée à tester : une carte interactive du code d'un client",
-      "format": "business",
-      "heure_tiktok": "2026-12-12T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": false,
-      "legende": "Idée à tester : une carte interactive du code d'une petite équipe avec Understand Anything. Tu proposerais ça à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #understandanything #apprendresurtiktok",
-      "commentaire_epingle": "Tu proposerais ça à qui ?"
-    },
-    {
       "id": "2026-12-12-3-anthropic-openai-cryptographie",
       "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
       "format": "actu",
@@ -128,6 +108,24 @@
       "etat": "a_venir",
       "legende": "Un skill Claude qui écrit tes prompts pour Cursor, Midjourney, Claude Code et plus de vingt outils : prompt-master. Pour quel outil tu lui demanderais un prompt ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #promptmaster #apprendresurtiktok",
       "commentaire_epingle": "Pour quel outil tu veux un meilleur prompt ?"
+    },
+    {
+      "id": "2026-12-12-2-understand-anything-onboarding-service",
+      "titre": "Idée à tester : une carte interactive du code d'un client",
+      "format": "business",
+      "heure_tiktok": "2026-12-12T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : une carte interactive du code d'une petite équipe avec Understand Anything. Tu proposerais ça à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #understandanything #apprendresurtiktok",
+      "commentaire_epingle": "Tu proposerais ça à qui ?"
+    },
+    {
+      "id": "2026-12-12-1-t3-code-agents-telephone",
+      "titre": "Approuve les étapes de Claude Code depuis ton téléphone",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-12T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "T3 Code : tu lances Claude Code sur ton ordi et tu approuves l'étape suivante depuis ton téléphone. Tu validerais quoi depuis ton téléphone ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #t3code #apprendresurtiktok",
+      "commentaire_epingle": "Tu validerais quoi depuis ton téléphone ?"
     },
     {
       "id": "2026-12-11-3-claude-code-2-1-339-edit-crlf",

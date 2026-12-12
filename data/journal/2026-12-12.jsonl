@@ -364,3 +364,8 @@
 {"date":"2026-12-12T13:41:57.521Z","niveau":"ok","etape":"youtube","message":"RPSI9naEp1I programmée pour 2026-12-15T17:15:00Z"}
 {"date":"2026-12-12T13:41:59.716Z","niveau":"ok","etape":"revue","message":"2026-12-15-3-prompt-master-prompts approuvé"}
 {"date":"2026-12-12T13:42:00.169Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-12T14:01:00.208Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-12T14:01:03.984Z","niveau":"ok","etape":"publication","message":"2026-12-12-2-understand-anything-onboarding-service : "}
+{"date":"2026-12-12T14:01:03.999Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-12T14:01:06.493Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-12-1-t3-code-agents-telephone, 2026-12-12-2-understand-anything-onboarding-service)"}
+{"date":"2026-12-12T14:01:06.902Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 2 brouillon(s) à publier"}

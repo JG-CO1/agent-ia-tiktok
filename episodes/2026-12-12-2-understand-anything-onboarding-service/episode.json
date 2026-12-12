@@ -202,7 +202,7 @@
     ],
     "commentaire_epingle": "Tu proposerais ça à qui ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 93,
@@ -212,15 +212,16 @@
     "youtube": {
       "id": "vCb_IwzdQcM",
       "url": "https://youtube.com/shorts/vCb_IwzdQcM",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-12T13:15:00Z",
-      "verifie_le": "2026-12-09T13:03:30.688Z"
+      "verifie_le": "2026-12-12T14:01:01.283Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7718405161660237846",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-12T13:17:36.398Z"
+      "statut": "PUBLISH_COMPLETE",
+      "verifie_le": "2026-12-12T14:01:06.491Z",
+      "post_id": "7718409291446684961"
     },
     "instagram": {
       "conteneur": "18180224389415126",
@@ -295,6 +296,11 @@
       "date": "2026-12-12T13:18:23.358Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-12T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg2ZHWzBK5I/"
+    },
+    {
+      "date": "2026-12-12T14:01:01.283Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
