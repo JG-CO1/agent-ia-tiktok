@@ -70,7 +70,7 @@ function voit(pos: V3, cible: V3, obs: Obst[]): boolean {
  * Gros plan : caméra placée depuis la tête de `id`, à l'azimut (lacet du personnage + `off`, ou monde si `abs`), à `d`, hauteur relative `h`.
  * L'azimut est choisi au début du plan (le plus proche qui voit la tête sans obstacle sur tout le plan), puis la caméra suit la tête.
  */
-function gros(c: CtxGen, id: string, off: number, d: number, fov: number, o: { h?: number; sy?: number; sx?: number; zoom?: number; cine?: ReglageCine; abs?: boolean; dy?: number } = {}): EtatB {
+function gros(c: CtxGen, id: string, off: number, d: number, fov: number, o: { h?: number; sy?: number; sx?: number; zoom?: number; cine?: ReglageCine; abs?: boolean; dy?: number; fixe?: boolean } = {}): EtatB {
   const D = R(c);
   // contrôle du rendu : à 3,5–4 m la tête (0,8) remplissait 60 % de la largeur ; ×1,3 → ≈ 45 %
   d *= 1.3;
@@ -82,7 +82,7 @@ function gros(c: CtxGen, id: string, off: number, d: number, fov: number, o: { h
   const ech = instants.map((T) => ({ t: tete(c, id, T), obs: obstacles(D, T, id) }));
   let az = base;
   let meilleur = -1;
-  for (const k of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
+  for (const k of o.fixe ? [0] : [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
     const z = base + k * 0.15;
     const n = ech.filter(({ t, obs }) => voit([t[0] + Math.sin(z) * d, t[1] + h, t[2] + Math.cos(z) * d], t, obs)).length;
     if (n > meilleur) {
@@ -263,7 +263,7 @@ export const PLANS_BOURGOUI = [
   P("s3p3", "« Tu offres la tournée à toute la ville ? » Le serveur, plateau à la main", 3, 4, (c) => gros(c, "serveur", -0.3, 4.0, 34, { sy: 0.42 })),
   P("s3p4", "« …à toute la ville ? » Panoramique en plongée sur la terrasse : tout le monde attend", 3, 9, (c) => {
     const k = lisse(c.p);
-    return large(L(1, mel(2.0, 3.2, k), 3.9, 5.2), L(1, mel(5.0, 9.4, k), 1.5, -4.2), 42, { sy: 0.47 });
+    return large(L(1, mel(2.0, 2.5, k), 4.3, 5.6), L(1, mel(5.0, 7.0, k), 1.5, -4.2), 42, { sy: 0.47 });
   }),
   P("s3p5", "« Oui. » Malo, résigné", 3, 13, (c) => gros(c, "malo", 0.1, 3.8, 34, { sy: 0.4, h: 0.55 })),
   P("s3p6", "« Mon portefeuille s'envole. » Il s'ouvre, les billets s'échappent, il bat des ailes vers le ciel", 3, 14, (c) => {
@@ -335,7 +335,7 @@ export const PLANS_BOURGOUI = [
   }),
   P("s6p5", "« Enfin ! » Le maire, aux anges, larmes de joie", 6, 11, (c) => gros(c, "maire", 0.25, 3.6, 34, { sy: 0.42, zoom: zp(c.T, E(c).enfin, 0.12) })),
   P("s6p6", "« Douze ans que j'attends ça ! » Il fonce vers Malo", 6, 13, (c) => deux(c, "maire", "malo", -0.5, 5.2, 44, { sy: 0.44 })),
-  P("s6p7", "« Chaque année, on me demande si je reste maire… » Le maire, accablé", 6, 19, (c) => gros(c, "maire", 0.35, 3.6, 34, { sy: 0.42 })),
+  P("s6p7", "« Chaque année, on me demande si je reste maire… » Le maire, accablé", 6, 19, (c) => gros(c, "maire", -0.6, 2.3, 38, { sy: 0.4, h: -0.3, fixe: true })),
   P("s6p8", "« …et je dois dire oui ! » Coup de zoom", 6, 28, (c) => gros(c, "maire", -0.2, 3.0, 32, { sy: 0.42, zoom: zp(c.T, E(c).oui6, 0.14) })),
 
   // ================================================================ 7 — LE NOUVEAU MAIRE
