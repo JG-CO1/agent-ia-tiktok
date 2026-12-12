@@ -12,6 +12,7 @@ import { plansDe } from "./blocs/plans-registre";
 import { sceneDe } from "./blocs/scenes";
 import { BoutonLike, fenetreBoutonLike } from "./BoutonLike";
 import { AppelAbonne, fenetreAppel } from "./AppelAbonne";
+import { COULEUR_CLOTURE_HABILLAGE, Habillage, SousTitresGroupes, forcePunch, groupesSousTitres, instantsChute, type HabillageSpec } from "./Habillage";
 
 ensureFonts();
 
@@ -21,7 +22,7 @@ ensureFonts();
  * caméra de joueur, coupes franches calées sur les mots de la narration, un seul mot à l'écran.
  * La mise en scène de chaque histoire vit dans son dossier (video/histoire/blocs/minuit/).
  */
-export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string> };
+export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string>; /** habillage « ville à règle » (histoires/style-montage-inspiration.md) */ habillage?: HabillageSpec };
 /** Mode miniature : image fixe propre (sans sous-titres, sans son) à l'instant `t`, avec une caméra recomposée à la main. */
 export type MiniatureSpec = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec };
@@ -111,6 +112,10 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
   const data = useMemo(() => mes.preparer?.(spec, minutage), [spec, minutage, mes]);
   const mots = useMemo(() => motsAffiches(minutage.mots), [minutage]);
   const sons = useMemo(() => mes.sons(spec, minutage, plans, data), [spec, minutage, plans, data, mes]);
+  // habillage « ville à règle » : sous-titres par groupes de 1 à 3 mots et zoom punch sur la chute de chaque phrase
+  const hab = spec.habillage;
+  const groupes = useMemo(() => (hab?.sous_titres === "groupes" ? groupesSousTitres(minutage.mots) : null), [hab, minutage]);
+  const chutes = useMemo(() => (hab?.punch ? instantsChute(groupes ?? groupesSousTitres(minutage.mots)) : []), [hab, groupes, minutage]);
 
   // son original d'une tendance (facultatif) : joué à chaque balise [SON] si le fichier existe, les autres pistes baissent pendant ce temps
   const sonOriginal = useMemo(() => {
@@ -165,6 +170,11 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       etat.cam = { ...cam, fov: cam.fov * (1 - zoom), look: [cam.look[0] + a * Math.sin(t * 71), cam.look[1] + a * Math.sin(t * 93 + 1.3), cam.look[2] + a * Math.cos(t * 67)] };
     }
   }
+  // zoom « punch » (habillage) : vrai resserrement de la caméra sur la chute de chaque phrase
+  if (!miniature && chutes.length) {
+    const z = forcePunch(chutes, t);
+    if (z > 0.0005) etat.cam = { ...etat.cam, fov: etat.cam.fov * (1 - z) };
+  }
   const cine = spec.rendu === "cinema";
 
   // mot courant : affiché jusqu'au mot suivant (ou 0,4 s après sa fin)
@@ -201,7 +211,9 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
-      {!miniature && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} fort={motFort(mot.texte)} />}
+      {!miniature && hab && <Habillage h={hab} spec={spec} minutage={minutage} t={t} />}
+      {!miniature && groupes && cloture < 0.01 && <SousTitresGroupes groupes={groupes} t={t} y={yST} spec={spec} />}
+      {!miniature && !groupes && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} fort={motFort(mot.texte)} />}
 
       {/* Question finale : reste à l'écran après le dernier mot (même style que les sous-titres, sans bandeau) */}
       {!miniature && cloture > 0 && (
@@ -214,7 +226,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
               lineHeight: 1.12,
               textAlign: "center",
               textTransform: "uppercase",
-              color: "#FFFFFF",
+              color: hab ? COULEUR_CLOTURE_HABILLAGE : "#FFFFFF",
               WebkitTextStroke: `${Math.round(tailleCloture * 0.167)}px #000000`,
               paintOrder: "stroke fill",
               transform: `scale(${0.94 + 0.06 * cloture})`,
