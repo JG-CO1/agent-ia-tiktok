@@ -131,8 +131,9 @@ export const PLANS: PlanGen[] = [
   P("s3p3", "Elle a pris le bateau", 2, 13, (c) => {
     const b = bateau(P_(c), c.T).p;
     const k = lisse(c.p);
-    const pos: V3 = add(b, [mel(-14, -16, k), 2.6, mel(16, 18, k)]);
-    return moyen(c, pos, add(b, [0, 1.2, -2]), 42, 0.52);
+    // contrôle du rendu : à 2,6 m une vague passait devant l'objectif (image presque blanche ≈ 0,3 s) — caméra plus haute, regard plongeant
+    const pos: V3 = add(b, [mel(-13, -15, k), 6.2, mel(15, 17, k)]);
+    return moyen(c, pos, add(b, [0, 0.8, -2]), 42, 0.52);
   }),
   P("s3p4", "Depuis, chaque soir, maman fixe l'horizon", 2, 18, (c) => {
     const h = tete(c, "mere", MERE_T);
