@@ -6,7 +6,7 @@
  * Mobiles (chaque image) : le bateau de pêche dans la tempête, la crête d'écume et les gouttes des vagues suspendues, la pluie, les lampes.
  * Aucun logo, aucune marque, aucun texte hors « GLACES » et le panneau de la règle.
  */
-import { CAB, CABANE, CABANES, ESCALIER, GEANTES, KIOSQUE, PANNEAU, RUE, Y_PROM, Z_CAB_AV, Z_FACADE, Z_FOND, Z_MUR, Z_PROM1, creteGeante, sol, ySable, yDune, type EtatMer } from "./monde";
+import { CAB, CABANE, CABANES, ESCALIER, GEANTES, KIOSQUE, PANNEAU, RUE, Y_PROM, Z_CAB_AV, Z_FACADE, Z_FOND, Z_MUR, creteGeante, sol, ySable, yDune, type EtatMer } from "./monde";
 import { bx, cy, liste, pq, type Liste } from "./objets";
 import { PI, alea, tr, type V3 } from "./poses";
 import { RATIO_GLACES, RATIO_PANNEAU, texGlaces, texPanneau } from "./toile";
@@ -440,25 +440,6 @@ export function pluie(L: Liste, cam: V3, T: number, k: number): void {
     const v = 18 + 6 * alea(i + 7);
     const y = cam[1] + 12 - (((T * v + alea(i * 11) * 30) % 30) + 30) % 30;
     bx(L, [cam[0] + Math.cos(a) * r, y, cam[2] + Math.sin(a) * r], [0.018, 0.7, 0.018], "#C4D4E4", "lum", [0.18, 0, 0.1], null, 0.55);
-  }
-}
-/** Écume de bord : la frange blanche qui court sur le sable (rendue par la mer elle-même) — ici, les reflets de soleil sur l'eau (paillettes). */
-export function paillettes(L: Liste, cam: V3, sol_: V3, T: number, force: number, hauteur: (x: number, z: number) => number): void {
-  if (force < 0.05) return;
-  // le long de la ligne caméra → soleil, sur l'eau
-  const dx = sol_[0];
-  const dz = sol_[2];
-  const n = Math.hypot(dx, dz);
-  for (let i = 0; i < 140; i++) {
-    const u = 15 + 260 * Math.pow(alea(i * 3 + 1), 1.6);
-    const lat = (alea(i * 7 + 2) - 0.5) * (2 + u * 0.12);
-    const x = cam[0] + (dx / n) * u - (dz / n) * lat;
-    const z = cam[2] + (dz / n) * u + (dx / n) * lat;
-    if (z > -2) continue;
-    const sc = 0.12 + u * 0.012;
-    const cl = 0.5 + 0.5 * Math.sin(T * (5 + 7 * alea(i)) + i * 2.1);
-    if (cl < 0.35) continue;
-    bx(L, [x, hauteur(x, z) + 0.06, z], [sc * 2.2, 0.02, sc * 0.5], "#FFE6B8", "lum", undefined, null, force * 2.2 * cl);
   }
 }
 export { sol };
