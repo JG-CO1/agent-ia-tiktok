@@ -142,12 +142,21 @@ import { preparer as preparerBakoutoubo } from "./conte/bakoutoubo/mise";
 import { MondeNuages, cielNuages } from "./conte/nuages/Decor";
 import { sonsNuages } from "./conte/nuages/sons";
 import { preparer as preparerNuages } from "./conte/nuages/mise";
+import { MondeFleurs, cielFleurs } from "./conte/fleurs/Decor";
+import { sonsFleurs } from "./conte/fleurs/sons";
+import { preparer as preparerFleurs } from "./conte/fleurs/mise";
 import { MondeRadar, cielRadar } from "./conte/radar/Decor";
 import { sonsRadar } from "./conte/radar/sons";
 import { preparer as preparerRadar } from "./conte/radar/mise";
 import { MondeProjection, cielProjection } from "./conte/projection/Decor";
 import { sonsProjection } from "./conte/projection/sons";
 import { preparer as preparerProjection } from "./conte/projection/mise";
+import { MondePlage, cielPlage } from "./conte/plage/Decor";
+import { sonsPlage } from "./conte/plage/sons";
+import { preparer as preparerPlage } from "./conte/plage/mise";
+import { MondeCommissariat, cielCommissariat } from "./conte/commissariat/Decor";
+import { sonsCommissariat } from "./conte/commissariat/sons";
+import { preparer as preparerCommissariat } from "./conte/commissariat/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -202,8 +211,11 @@ export const SCENES: Record<string, MiseEnScene> = {
   excuses: { Monde: MondeExcuses, ciel: cielExcuses, sons: sonsExcuses, preparer: preparerExcuses },
   bakoutoubo: { Monde: MondeBakoutoubo, ciel: cielBakoutoubo, sons: sonsBakoutoubo, preparer: preparerBakoutoubo },
   nuages: { Monde: MondeNuages, ciel: cielNuages, sons: sonsNuages, preparer: preparerNuages },
+  fleurs: { Monde: MondeFleurs, ciel: cielFleurs, sons: sonsFleurs, preparer: preparerFleurs },
   radar: { Monde: MondeRadar, ciel: cielRadar, sons: sonsRadar, preparer: preparerRadar },
   projection: { Monde: MondeProjection, ciel: cielProjection, sons: sonsProjection, preparer: preparerProjection },
+  plage: { Monde: MondePlage, ciel: cielPlage, sons: sonsPlage, preparer: preparerPlage },
+  commissariat: { Monde: MondeCommissariat, ciel: cielCommissariat, sons: sonsCommissariat, preparer: preparerCommissariat },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 
