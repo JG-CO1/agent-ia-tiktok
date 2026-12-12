@@ -9,3 +9,9 @@
 {"date":"2026-12-12T08:00:52.316Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-12T08:00:53.833Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-12-1-t3-code-agents-telephone)"}
 {"date":"2026-12-12T08:00:54.412Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-12T13:14:51.446Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-12T13:14:57.065Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7718405161660237846)"}
+{"date":"2026-12-12T13:18:24.112Z","niveau":"warn","etape":"publication","message":"2026-12-12-2-understand-anything-onboarding-service : YouTube : encore private (programmée 2026-12-12T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg2ZHWzBK5I/"}
+{"date":"2026-12-12T13:18:24.123Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-12T13:18:25.829Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-12T13:18:26.323Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 4 brouillon(s) à publier"}

@@ -1992,6 +1992,32 @@
         "permalien": "https://www.instagram.com/reel/Dg1v5fHxIRH/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-12-2-understand-anything-onboarding-service",
+      "date": "2026-12-12T13:00:00+01:00",
+      "titre": "Idée à tester : une carte interactive du code d'un client",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : cartes interactives de projets de code avec Understand Anything",
+      "sources": [
+        "https://github.com/Egonex-AI/Understand-Anything"
+      ],
+      "youtube": {
+        "id": "vCb_IwzdQcM",
+        "url": "https://youtube.com/shorts/vCb_IwzdQcM",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718405161660237846",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17982511698151776",
+        "permalien": "https://www.instagram.com/reel/Dg2ZHWzBK5I/",
+        "statut": "publie"
+      }
     }
   ]
 }
