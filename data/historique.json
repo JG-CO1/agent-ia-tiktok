@@ -1966,6 +1966,32 @@
         "permalien": "https://www.instagram.com/reel/Dg0QFJBoHq2/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-12-1-t3-code-agents-telephone",
+      "date": "2026-12-12T09:00:00+01:00",
+      "titre": "Approuve les étapes de Claude Code depuis ton téléphone",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "T3 Code : valider le travail de Claude Code depuis ton téléphone",
+      "sources": [
+        "https://github.com/pingdotgg/t3code"
+      ],
+      "youtube": {
+        "id": "IeHnI1azE2E",
+        "url": "https://youtube.com/shorts/IeHnI1azE2E",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718311936697419798",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18141176483500606",
+        "permalien": "https://www.instagram.com/reel/Dg1v5fHxIRH/",
+        "statut": "publie"
+      }
     }
   ]
 }
