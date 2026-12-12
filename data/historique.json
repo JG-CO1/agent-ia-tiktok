@@ -2018,6 +2018,32 @@
         "permalien": "https://www.instagram.com/reel/Dg2ZHWzBK5I/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-12-3-anthropic-openai-cryptographie",
+      "date": "2026-12-12T19:00:00+01:00",
+      "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Anthropic et OpenAI : des faiblesses trouvées dans certaines cryptographies d'Internet",
+      "sources": [
+        "https://www.anthropic.com/news/joint-statement-cryptography"
+      ],
+      "youtube": {
+        "id": "uhdkY6BdeCc",
+        "url": "https://youtube.com/shorts/uhdkY6BdeCc",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718466045811591190",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18100336592161413",
+        "permalien": "https://www.instagram.com/reel/Dg20uZUBsED/",
+        "statut": "publie"
+      }
     }
   ]
 }
