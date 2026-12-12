@@ -464,7 +464,7 @@ function decorChambre(): Liste {
     bx(L, [x + 0.24, 0.86, z + 0.18], [0.1, 0.2, 0.1], "#DCEBF2", "verre");
     bx(L, [x + 0.2, 0.8, z - 0.16], [0.14, 0.06, 0.14], "#C9A24A", "metal");
     bx(L, [x + 0.2, 0.92, z - 0.16], [0.04, 0.2, 0.04], "#C9A24A", "metal");
-    bx(L, [x + 0.2, 1.1, z - 0.16], [0.26, 0.2, 0.26], "#FFD9A0", "lum", undefined, null, 0.9);
+    bx(L, [x + 0.2, 1.1, z - 0.16], [0.26, 0.2, 0.26], "#FFD9A0", "lum", undefined, null, 0.6);
   }
   // affiche (dessin d'enfant), tapis, jouets
   cadre(L, [-P.x + 0.03, 2.3, 1.2], PI / 2, 0.9, 0.7, "#F7F5EF", 2);

@@ -62,7 +62,7 @@ const Chambre: React.FC<{ porte: number }> = ({ porte }) => (
     <pointLight position={[CHEVET[0] - 0.05, 0.95, CHEVET[2] + 0.35]} color="#7DFFB0" intensity={0.9} distance={2.2} decay={2} />
     <pointLight position={[-1.2, 2.9, 1.6]} color="#8EA2D8" intensity={4} distance={8} decay={2} />
     {/* la veilleuse du chevet (chaude) et un rai de lune sur l'oreiller : la tête de l'enfant et ses petites fleurs se lisent */}
-    <pointLight position={[CHEVET[0] + 0.2, 1.2, CHEVET[2] + 0.1]} color="#FFC27A" intensity={6} distance={4.5} decay={2} />
+    <pointLight position={[CHEVET[0] + 0.2, 1.2, CHEVET[2] + 0.1]} color="#FFC27A" intensity={3.5} distance={4.5} decay={2} />
     <pointLight position={[-2.6, 2.7, -4.0]} color="#BFD0FF" intensity={2.2} distance={3.2} decay={2} />
   </>
 );

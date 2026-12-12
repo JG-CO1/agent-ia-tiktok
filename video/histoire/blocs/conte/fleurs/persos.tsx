@@ -445,12 +445,12 @@ export function figure(L: Liste, a: Act, T = 0): void {
     }
     case "ciseaux": {
       // sécateur de jardin : poignées rouges, lames d'acier (ouverture `ouvre`)
-      const M = tr(sq.coudeD, [0, -0.56, 0.08], [-1.2, 0, 0]);
+      const M = tr(sq.coudeD, [0, -0.56, 0.08], [-1.2, 0, 0], 1.35);
       const o = (a.ouvre ?? 0) * 0.45;
       for (const s of [-1, 1]) {
         const P = tr(M, [0, 0, 0], [0, 0, s * o * 0.5]);
         bx(L, [s * 0.03, -0.12, 0], [0.06, 0.24, 0.05], "#C9343A", "lisse", undefined, P);
-        bx(L, [s * 0.015, 0.14, 0], [0.035, 0.24, 0.025], "#C8CED6", "metal", undefined, P);
+        bx(L, [s * 0.015, 0.14, 0], [0.035, 0.24, 0.025], "#E9EDF2", "lisse", undefined, P);
       }
       bx(L, [0, 0.02, 0], [0.06, 0.06, 0.06], "#8A929C", "metal", undefined, M);
       // les fleurs coupées dans la main gauche
