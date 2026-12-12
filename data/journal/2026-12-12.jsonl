@@ -379,3 +379,6 @@
 {"date":"2026-12-12T18:00:46.005Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
 {"date":"2026-12-12T18:00:48.380Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-12-3-anthropic-openai-cryptographie)"}
 {"date":"2026-12-12T18:00:48.848Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-12T22:12:32.395Z","niveau":"ok","etape":"stats","message":"77 épisode(s) suivis"}
+{"date":"2026-12-12T22:12:33.050Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-12.md (43 vidéo(s))"}
+{"date":"2026-12-12T22:12:33.456Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 2 brouillon(s) à publier"}

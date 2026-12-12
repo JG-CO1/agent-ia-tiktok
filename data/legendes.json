@@ -20,16 +20,6 @@
       "commentaire_epingle": "Quel commerce de ta ville aurait besoin d'une maquette ?"
     },
     {
-      "id": "2026-12-12-3-anthropic-openai-cryptographie",
-      "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
-      "format": "actu",
-      "heure_tiktok": "2026-12-12T17:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
-      "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
-    },
-    {
       "id": "2026-12-13-1-threejs-cinematic-image-scene-3d",
       "titre": "Une image devient une scène 3D de cinéma avec Claude Code",
       "format": "decouverte",
@@ -109,6 +99,15 @@
       "etat": "a_venir",
       "legende": "Un skill Claude qui écrit tes prompts pour Cursor, Midjourney, Claude Code et plus de vingt outils : prompt-master. Pour quel outil tu lui demanderais un prompt ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #promptmaster #apprendresurtiktok",
       "commentaire_epingle": "Pour quel outil tu veux un meilleur prompt ?"
+    },
+    {
+      "id": "2026-12-12-3-anthropic-openai-cryptographie",
+      "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
+      "format": "actu",
+      "heure_tiktok": "2026-12-12T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Anthropic et OpenAI ont trouvé, chacune de leur côté, des faiblesses dans certaines cryptographies d'Internet. Selon elles, pas de menace immédiate. Cette annonce te rassure ou t'inquiète ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
+      "commentaire_epingle": "Cette annonce te rassure ou t'inquiète ?"
     },
     {
       "id": "2026-12-12-2-understand-anything-onboarding-service",
