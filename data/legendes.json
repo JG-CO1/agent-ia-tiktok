@@ -103,6 +103,33 @@
       "commentaire_epingle": "Tu ferais dessiner quelles icônes à ton agent ?"
     },
     {
+      "id": "2026-12-15-1-claude-shorts-skills-histoires-3d",
+      "titre": "Des histoires 3D faites sur ton PC, sans générateur vidéo IA",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-15T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Des histoires animées en 3D, rendues sur ton PC, sans générateur vidéo IA : c'est claude-shorts-skills. Tu raconterais quelle histoire ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudeshorts #apprendresurtiktok",
+      "commentaire_epingle": "Quelle histoire tu ferais animer en 3D ?"
+    },
+    {
+      "id": "2026-12-15-2-wrap-anything-recap-service",
+      "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
+      "format": "business",
+      "heure_tiktok": "2026-12-15T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : des bilans de l'année façon Spotify Wrapped, en vidéo, avec le skill wrap-anything. Tu ferais le récap de qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #wrapanything #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais le récap de quelle équipe ou de quel club ?"
+    },
+    {
+      "id": "2026-12-15-3-prompt-master-prompts",
+      "titre": "Ce skill écrit tes prompts pour n'importe quel outil d'IA",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-15T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Un skill Claude qui écrit tes prompts pour Cursor, Midjourney, Claude Code et plus de vingt outils : prompt-master. Pour quel outil tu lui demanderais un prompt ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #promptmaster #apprendresurtiktok",
+      "commentaire_epingle": "Pour quel outil tu veux un meilleur prompt ?"
+    },
+    {
       "id": "2026-12-11-3-claude-code-2-1-339-edit-crlf",
       "titre": "Claude Code 2.1.339 : Edit corrigé sur CRLF/LF",
       "format": "actu",

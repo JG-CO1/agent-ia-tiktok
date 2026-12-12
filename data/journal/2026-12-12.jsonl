@@ -348,3 +348,19 @@
 {"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-12T13:39:54.764Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : va1AZJAIxfc [uploaded]"}
+{"date":"2026-12-12T13:39:57.180Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/102"}
+{"date":"2026-12-12T13:39:58.819Z","niveau":"info","etape":"youtube","message":"va1AZJAIxfc : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-12T13:40:30.066Z","niveau":"ok","etape":"youtube","message":"va1AZJAIxfc programmée pour 2026-12-15T07:15:00Z"}
+{"date":"2026-12-12T13:40:32.021Z","niveau":"ok","etape":"revue","message":"2026-12-15-1-claude-shorts-skills-histoires-3d approuvé"}
+{"date":"2026-12-12T13:40:38.551Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : 3nWzQpAK24E [uploaded]"}
+{"date":"2026-12-12T13:40:41.675Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/103"}
+{"date":"2026-12-12T13:40:43.172Z","niveau":"info","etape":"youtube","message":"3nWzQpAK24E : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-12T13:41:13.674Z","niveau":"ok","etape":"youtube","message":"3nWzQpAK24E programmée pour 2026-12-15T13:15:00Z"}
+{"date":"2026-12-12T13:41:16.062Z","niveau":"ok","etape":"revue","message":"2026-12-15-2-wrap-anything-recap-service approuvé"}
+{"date":"2026-12-12T13:41:22.728Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : RPSI9naEp1I [uploaded]"}
+{"date":"2026-12-12T13:41:25.112Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/104"}
+{"date":"2026-12-12T13:41:26.769Z","niveau":"info","etape":"youtube","message":"RPSI9naEp1I : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-12T13:41:57.521Z","niveau":"ok","etape":"youtube","message":"RPSI9naEp1I programmée pour 2026-12-15T17:15:00Z"}
+{"date":"2026-12-12T13:41:59.716Z","niveau":"ok","etape":"revue","message":"2026-12-15-3-prompt-master-prompts approuvé"}
+{"date":"2026-12-12T13:42:00.169Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 4 brouillon(s) à publier"}

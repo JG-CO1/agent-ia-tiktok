@@ -234,8 +234,21 @@
     ],
     "commentaire_epingle": "Quelle histoire tu ferais animer en 3D ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 102,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/102",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "va1AZJAIxfc",
+      "url": "https://youtube.com/shorts/va1AZJAIxfc",
+      "statut": "programme",
+      "verifie_le": "2026-12-12T13:40:30.066Z",
+      "programme_pour": "2026-12-15T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-12T13:16:42.230Z",
@@ -316,6 +329,16 @@
       "date": "2026-12-12T13:26:06.096Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-12T13:39:57.180Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/102"
+    },
+    {
+      "date": "2026-12-12T13:40:30.066Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-15T09:00:00+01:00"
     }
   ]
 }

@@ -226,8 +226,21 @@
     ],
     "commentaire_epingle": "Tu ferais le récap de quelle équipe ou de quel club ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 103,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/103",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "3nWzQpAK24E",
+      "url": "https://youtube.com/shorts/3nWzQpAK24E",
+      "statut": "programme",
+      "verifie_le": "2026-12-12T13:41:13.674Z",
+      "programme_pour": "2026-12-15T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-12T13:16:42.230Z",
@@ -298,6 +311,16 @@
       "date": "2026-12-12T13:31:03.219Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-12T13:40:41.675Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/103"
+    },
+    {
+      "date": "2026-12-12T13:41:13.674Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-15T13:00:00+01:00"
     }
   ]
 }
