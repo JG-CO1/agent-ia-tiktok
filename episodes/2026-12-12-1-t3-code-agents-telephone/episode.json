@@ -229,7 +229,7 @@
     ],
     "commentaire_epingle": "Tu validerais quoi depuis ton téléphone ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 92,
@@ -239,15 +239,15 @@
     "youtube": {
       "id": "IeHnI1azE2E",
       "url": "https://youtube.com/shorts/IeHnI1azE2E",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-12T07:15:00Z",
-      "verifie_le": "2026-12-09T13:02:44.115Z"
+      "verifie_le": "2026-12-12T08:00:49.473Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7718311936697419798",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-12T07:17:27.509Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-12T08:00:53.829Z"
     },
     "instagram": {
       "conteneur": "18180155140415126",
@@ -342,6 +342,11 @@
       "date": "2026-12-12T07:18:16.007Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-12T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg1v5fHxIRH/"
+    },
+    {
+      "date": "2026-12-12T08:00:49.473Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

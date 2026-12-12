@@ -4,3 +4,8 @@
 {"date":"2026-12-12T07:18:16.653Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-12T07:18:17.947Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-12T07:18:18.513Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-12T08:00:48.497Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-12T08:00:52.296Z","niveau":"ok","etape":"publication","message":"2026-12-12-1-t3-code-agents-telephone : "}
+{"date":"2026-12-12T08:00:52.316Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-12T08:00:53.833Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-12-1-t3-code-agents-telephone)"}
+{"date":"2026-12-12T08:00:54.412Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
