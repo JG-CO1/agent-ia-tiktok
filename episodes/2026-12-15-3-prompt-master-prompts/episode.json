@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "id": "2026-12-15-3-prompt-master-prompts",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-15T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "prompt-master : un skill qui écrit tes prompts pour n'importe quel outil d'IA",
+  "angle": "Skill Claude open source (MIT) : tu décris ce que tu veux, il pose au plus trois questions puis écrit le prompt adapté à l'outil visé (Cursor, Midjourney, Claude Code…).",
+  "accroche": "Ce skill écrit tes prompts pour n'importe quel outil d'IA.",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nidhinjs/prompt-master",
+      "titre": "nidhinjs/prompt-master (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-11",
+      "consultee_le": "2026-12-12T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "C'est un skill Claude qui écrit les prompts pour n'importe quel outil d'IA",
+      "source": "s1",
+      "citation": "A Claude skill that writes the accurate prompts for any AI tool.",
+      "statut": "verifiee",
+      "note": "Première phrase du README"
+    },
+    {
+      "id": "a2",
+      "texte": "Il pose au plus trois questions si une information essentielle manque",
+      "source": "s1",
+      "citation": "max 3 questions if critical info is missing, never more",
+      "statut": "verifiee",
+      "note": "3 questions max"
+    },
+    {
+      "id": "a3",
+      "texte": "Il inclut des profils pour plus de vingt outils",
+      "source": "s1",
+      "citation": "Prompt Master includes specific profiles for 20+ tools.",
+      "statut": "verifiee",
+      "note": "Plus de vingt : README dit 20+ et 30+"
+    },
+    {
+      "id": "a4",
+      "texte": "Exemple de demande : écrire un prompt pour Cursor",
+      "source": "s1",
+      "citation": "Write me a prompt for Cursor to refactor my auth module",
+      "statut": "verifiee",
+      "note": "Exemple Cursor"
+    },
+    {
+      "id": "a5",
+      "texte": "Sur claude.ai, on envoie le dépôt en ZIP depuis la section Skills",
+      "source": "s1",
+      "citation": "Go to **claude.ai → Sidebar → Plugins → Skills → Add a skill → Upload the ZIP file **",
+      "statut": "verifiee",
+      "note": "Installation ZIP sur claude.ai"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:nidhinjs/prompt-master:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API"
+    },
+    {
+      "id": "a7",
+      "texte": "Dans chaque nouvelle session, il faut redonner le bloc mémoire",
+      "source": "s1",
+      "citation": "Re-provide the Memory Block in every new session",
+      "statut": "verifiee",
+      "note": "Bloc mémoire à redonner à chaque session"
+    },
+    {
+      "id": "a8",
+      "texte": "On peut aussi lui demander un prompt Midjourney",
+      "source": "s1",
+      "citation": "Generate a Midjourney prompt for a cyberpunk city at night",
+      "statut": "verifiee",
+      "note": "Exemple Midjourney"
+    },
+    {
+      "id": "a9",
+      "texte": "On peut lui demander un prompt pour Claude Code",
+      "source": "s1",
+      "citation": "I need a prompt for Claude Code to build a REST API",
+      "statut": "verifiee",
+      "note": "Exemple Claude Code"
+    },
+    {
+      "id": "a10",
+      "texte": "Il détecte l'outil visé et choisit la bonne approche",
+      "source": "s1",
+      "citation": "figures out which AI system the prompt is for and routes silently to the right approach",
+      "statut": "verifiee",
+      "note": "Détecte l'outil visé"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce skill écrit tes *prompts* pour n'importe quel outil d'IA.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ta demande",
+        "points": [
+          "En quelques mots"
+        ]
+      },
+      "droite": {
+        "nom": "Le prompt",
+        "points": [
+          "Pour Cursor",
+          "Pour Midjourney",
+          "Pour Claude Code"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Tu décris ce que tu veux. Il pose *trois* questions au maximum, puis écrit le prompt. Il a des profils pour plus de vingt outils.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Tu décris",
+          "detail": "Ce que tu veux",
+          "icone": "MessageSquare"
+        },
+        {
+          "titre": "3 questions max",
+          "detail": "Si une info manque",
+          "icone": "HelpCircle",
+          "sur_mot": "trois"
+        },
+        {
+          "titre": "Le prompt",
+          "detail": "Adapté à l'outil",
+          "icone": "Sparkles"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU RÉÉCRIS TON PROMPT QUATRE FOIS, IMBÉCILE ?! DEMANDE-LUI !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Demande-lui",
+      "icone": "MessageSquare"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Sur claude.ai, tu envoies le dépôt en *ZIP* dans la section Skills.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Télécharger le dépôt en ZIP",
+          "sur_mot": "ZIP"
+        },
+        {
+          "texte": "Sidebar, Plugins, Skills"
+        },
+        {
+          "texte": "Add a skill, puis le ZIP"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Licence *MIT*. Dans chaque nouvelle session, il faut redonner le bloc mémoire.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT"
+        ]
+      },
+      "droite": {
+        "nom": "Limite",
+        "points": [
+          "Bloc mémoire à redonner",
+          "À chaque nouvelle session"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Pour quel outil tu lui demanderais un prompt ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ce skill écrit tes prompts pour n'importe quel outil d'IA",
+    "description_youtube": "prompt-master (licence MIT) est un skill Claude qui écrit les prompts pour n'importe quel outil d'IA : tu décris ce que tu veux, il pose au plus trois questions si une information essentielle manque, puis écrit le prompt. Il inclut des profils pour plus de vingt outils. Sur claude.ai, on envoie le dépôt en ZIP depuis la section Skills. Dans chaque nouvelle session, il faut redonner le bloc mémoire. Source : le dépôt GitHub.",
+    "description_tiktok": "Un skill Claude qui écrit tes prompts pour Cursor, Midjourney, Claude Code et plus de vingt outils : prompt-master. Pour quel outil tu lui demanderais un prompt ?",
+    "hashtags": [
+      "#promptmaster",
+      "#prompt",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "prompt",
+      "skill",
+      "claude",
+      "prompt engineering"
+    ],
+    "commentaire_epingle": "Pour quel outil tu veux un meilleur prompt ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-12T13:16:42.230Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-12T13:18:27.538Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-12T13:18:30.413Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-12T13:19:37.115Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-12T13:20:12.434Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Première phrase du README"
+    },
+    {
+      "date": "2026-12-12T13:20:12.847Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 3 questions max"
+    },
+    {
+      "date": "2026-12-12T13:20:13.300Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Plus de vingt : README dit 20+ et 30+"
+    },
+    {
+      "date": "2026-12-12T13:20:13.668Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Exemple Cursor"
+    },
+    {
+      "date": "2026-12-12T13:20:14.082Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Installation ZIP sur claude.ai"
+    },
+    {
+      "date": "2026-12-12T13:20:14.480Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Licence MIT confirmée par l'API"
+    },
+    {
+      "date": "2026-12-12T13:20:14.908Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Bloc mémoire à redonner à chaque session"
+    },
+    {
+      "date": "2026-12-12T13:20:15.305Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Exemple Midjourney"
+    },
+    {
+      "date": "2026-12-12T13:20:15.682Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Exemple Claude Code"
+    },
+    {
+      "date": "2026-12-12T13:20:16.009Z",
+      "etape": "verificateur",
+      "message": "a10 OK : Détecte l'outil visé"
+    },
+    {
+      "date": "2026-12-12T13:31:17.599Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.9 s"
+    },
+    {
+      "date": "2026-12-12T13:35:25.180Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.8 s) en 242 s"
+    },
+    {
+      "date": "2026-12-12T13:35:37.820Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

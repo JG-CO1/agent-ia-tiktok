@@ -110,3 +110,15 @@ huashu-design
 icon-design
 icônes
 install
+Node
+ffmpeg
+claude-shorts-skills
+wrap-anything
+prompt-master
+Spotify
+Wrapped
+fps
+Cursor
+Midjourney
+Sidebar
+Add

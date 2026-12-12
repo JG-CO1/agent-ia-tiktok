@@ -9,9 +9,342 @@
 {"date":"2026-12-12T08:00:52.316Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-12T08:00:53.833Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-12-1-t3-code-agents-telephone)"}
 {"date":"2026-12-12T08:00:54.412Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 3 brouillon(s) à publier"}
-{"date":"2026-12-12T13:14:51.446Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
-{"date":"2026-12-12T13:14:57.065Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7718405161660237846)"}
-{"date":"2026-12-12T13:18:24.112Z","niveau":"warn","etape":"publication","message":"2026-12-12-2-understand-anything-onboarding-service : YouTube : encore private (programmée 2026-12-12T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg2ZHWzBK5I/"}
-{"date":"2026-12-12T13:18:24.123Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
-{"date":"2026-12-12T13:18:25.829Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
-{"date":"2026-12-12T13:18:26.323Z","niveau":"ok","etape":"legendes","message":"81 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-12T13:15:28.008Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
+{"date":"2026-12-12T13:15:40.405Z","niveau":"ok","etape":"veille","message":"release notes plateforme : 8 sujet(s)"}
+{"date":"2026-12-12T13:15:40.521Z","niveau":"ok","etape":"veille","message":"actualités Anthropic : 4 sujet(s)"}
+{"date":"2026-12-12T13:15:40.651Z","niveau":"ok","etape":"veille","message":"blog engineering Anthropic : 0 sujet(s)"}
+{"date":"2026-12-12T13:15:40.916Z","niveau":"ok","etape":"veille","message":"changelog Claude Code : 7 sujet(s)"}
+{"date":"2026-12-12T13:15:59.643Z","niveau":"ok","etape":"veille","message":"GitHub : 95 sujet(s)"}
+{"date":"2026-12-12T13:15:59.948Z","niveau":"ok","etape":"veille","message":"Hacker News : 15 sujet(s)"}
+{"date":"2026-12-12T13:15:59.955Z","niveau":"ok","etape":"veille","message":"129 candidat(s), 6 nouveau(x) dans le backlog (324 à traiter)"}
+{"date":"2026-12-12T13:16:25.215Z","niveau":"info","etape":"accessoires","message":"couverture  5 emploi(s), dernier : 2026-12-11 — couverture (ne se lance pas)"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"lunettes    5 emploi(s), dernier : 2026-12-11 — lunettes de lecture (ne se lance pas)"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"plaid       5 emploi(s), dernier : 2026-12-12 — plaid (ne se lance pas)"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"the         6 emploi(s), dernier : 2026-12-12 — tasse de thé"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"chocolat    6 emploi(s), dernier : 2026-12-13 — tasse de chocolat chaud"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"doudou      6 emploi(s), dernier : 2026-12-13 — doudou"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"coussin     6 emploi(s), dernier : 2026-12-13 — petit coussin"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"peluche     6 emploi(s), dernier : 2026-12-14 — petite peluche"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"livre       6 emploi(s), dernier : 2026-12-14 — petit livre"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"info","etape":"accessoires","message":"fleur       6 emploi(s), dernier : 2026-12-14 — fleur"}
+{"date":"2026-12-12T13:16:25.216Z","niveau":"ok","etape":"accessoires","message":"À privilégier (les moins employés) : couverture, lunettes, plaid"}
+{"date":"2026-12-12T13:16:42.230Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-15-1-claude-shorts-skills-histoires-3d/episode.json (decouverte, publication 2026-12-15T09:00:00+01:00)"}
+{"date":"2026-12-12T13:16:58.744Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-15-2-wrap-anything-recap-service/episode.json (business, publication 2026-12-15T13:00:00+01:00)"}
+{"date":"2026-12-12T13:16:59.031Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-15-3-prompt-master-prompts/episode.json (actu, publication 2026-12-15T19:00:00+01:00)"}
+{"date":"2026-12-12T13:17:32.384Z","niveau":"ok","etape":"validation","message":"2026-12-15-1-claude-shorts-skills-histoires-3d valide (83 mots de narration)"}
+{"date":"2026-12-12T13:17:34.684Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/fahniazz/claude-shorts-skills"}
+{"date":"2026-12-12T13:17:34.684Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Aucun générateur vidéo IA : l'image est rendue avec three.js »"}
+{"date":"2026-12-12T13:17:34.684Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Le skill cartoon-3d-short fait des histoires verticales de 5 »"}
+{"date":"2026-12-12T13:17:34.684Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un autre skill produit des sous-titres synchronisés mot par  »"}
+{"date":"2026-12-12T13:17:34.684Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Ce sont des skills Claude Code pour faire des vidéos vertica »"}
+{"date":"2026-12-12T13:17:35.209Z","niveau":"ok","etape":"verifier","message":"a5 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-12T13:17:35.209Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Il faut Node 20 ou plus, ainsi que Python 3 et ffmpeg »"}
+{"date":"2026-12-12T13:17:35.209Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Python 3 et ffmpeg font partie des outils à installer »"}
+{"date":"2026-12-12T13:17:35.209Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-12T13:17:59.548Z","niveau":"ok","etape":"validation","message":"2026-12-15-2-wrap-anything-recap-service valide (86 mots de narration)"}
+{"date":"2026-12-12T13:18:03.054Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/Butter-Creatives/wrap-anything"}
+{"date":"2026-12-12T13:18:03.054Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill transforme tes propres données en récap vertical an »"}
+{"date":"2026-12-12T13:18:03.055Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On lui donne un export CSV ou JSON, une liste de favoris, de »"}
+{"date":"2026-12-12T13:18:03.055Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « L'agent écrit toute la vidéo dans un seul sketch p5.js »"}
+{"date":"2026-12-12T13:18:03.055Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Une page permet de prévisualiser, avec un bouton d'export en »"}
+{"date":"2026-12-12T13:18:03.055Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « On choisit un style : une parodie directe de Spotify Wrapped »"}
+{"date":"2026-12-12T13:18:03.604Z","niveau":"ok","etape":"verifier","message":"a6 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-12T13:18:03.604Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Node.js doit être installé »"}
+{"date":"2026-12-12T13:18:03.605Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-12T13:18:22.909Z","niveau":"erreur","etape":"validation","message":"episode.json invalide (2026-12-15-3-prompt-master-prompts) :\n  - (racine) : la première scène doit être de type accroche, capture, chiffre, comparaison, terminal, code"}
+{"date":"2026-12-12T13:18:27.539Z","niveau":"ok","etape":"validation","message":"2026-12-15-3-prompt-master-prompts valide (84 mots de narration)"}
+{"date":"2026-12-12T13:18:29.877Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/nidhinjs/prompt-master"}
+{"date":"2026-12-12T13:18:29.877Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « C'est un skill Claude qui écrit les prompts pour n'importe q »"}
+{"date":"2026-12-12T13:18:29.878Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Il pose au plus trois questions si une information essentiel »"}
+{"date":"2026-12-12T13:18:29.878Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Il inclut des profils pour plus de vingt outils »"}
+{"date":"2026-12-12T13:18:29.878Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Exemples de demandes : un prompt pour Cursor, ou un prompt M »"}
+{"date":"2026-12-12T13:18:29.878Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Sur claude.ai, on envoie le dépôt en ZIP depuis la section S »"}
+{"date":"2026-12-12T13:18:30.412Z","niveau":"ok","etape":"verifier","message":"a6 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-12T13:18:30.413Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Dans chaque nouvelle session, il faut redonner le bloc mémoi »"}
+{"date":"2026-12-12T13:18:30.413Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-12T13:19:34.267Z","niveau":"ok","etape":"validation","message":"2026-12-15-3-prompt-master-prompts valide (84 mots de narration)"}
+{"date":"2026-12-12T13:19:36.575Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/nidhinjs/prompt-master"}
+{"date":"2026-12-12T13:19:36.575Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « C'est un skill Claude qui écrit les prompts pour n'importe q »"}
+{"date":"2026-12-12T13:19:36.575Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Il pose au plus trois questions si une information essentiel »"}
+{"date":"2026-12-12T13:19:36.576Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Il inclut des profils pour plus de vingt outils »"}
+{"date":"2026-12-12T13:19:36.576Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Exemple de demande : écrire un prompt pour Cursor »"}
+{"date":"2026-12-12T13:19:36.576Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Sur claude.ai, on envoie le dépôt en ZIP depuis la section S »"}
+{"date":"2026-12-12T13:19:37.114Z","niveau":"ok","etape":"verifier","message":"a6 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-12T13:19:37.114Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Dans chaque nouvelle session, il faut redonner le bloc mémoi »"}
+{"date":"2026-12-12T13:19:37.115Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « On peut aussi lui demander un prompt Midjourney »"}
+{"date":"2026-12-12T13:19:37.115Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « On peut lui demander un prompt pour Claude Code »"}
+{"date":"2026-12-12T13:19:37.115Z","niveau":"ok","etape":"verifier","message":"a10 citation trouvee — « Il détecte l'outil visé et choisit la bonne approche »"}
+{"date":"2026-12-12T13:19:37.115Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-12T13:19:38.100Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/Butter-Creatives/wrap-anything"}
+{"date":"2026-12-12T13:19:38.101Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill transforme tes propres données en récap vertical an »"}
+{"date":"2026-12-12T13:19:38.101Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On lui donne un export CSV ou JSON, une liste de favoris, de »"}
+{"date":"2026-12-12T13:19:38.101Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « L'agent écrit toute la vidéo dans un seul sketch p5.js »"}
+{"date":"2026-12-12T13:19:38.101Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Une page permet de prévisualiser, avec un bouton d'export en »"}
+{"date":"2026-12-12T13:19:38.101Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « L'agent choisit un style : une parodie directe de Spotify Wr »"}
+{"date":"2026-12-12T13:19:38.675Z","niveau":"ok","etape":"verifier","message":"a6 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-12T13:19:38.675Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Node.js est nécessaire pour l'installation rapide (npx) »"}
+{"date":"2026-12-12T13:19:38.675Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-12T13:19:39.684Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/fahniazz/claude-shorts-skills"}
+{"date":"2026-12-12T13:19:39.685Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Aucun générateur vidéo IA : l'image est rendue avec three.js »"}
+{"date":"2026-12-12T13:19:39.685Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Le skill cartoon-3d-short fait des histoires verticales de 5 »"}
+{"date":"2026-12-12T13:19:39.685Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un autre skill produit des sous-titres synchronisés mot par  »"}
+{"date":"2026-12-12T13:19:39.685Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Ce sont des skills Claude Code pour faire des vidéos vertica »"}
+{"date":"2026-12-12T13:19:40.257Z","niveau":"ok","etape":"verifier","message":"a5 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-12T13:19:40.257Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Il faut Node 20 ou plus »"}
+{"date":"2026-12-12T13:19:40.258Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Python 3 et ffmpeg font partie des outils à installer »"}
+{"date":"2026-12-12T13:19:40.258Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Chaque image est rendue sur un PC avec three.js dans Remotio »"}
+{"date":"2026-12-12T13:19:40.258Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « Remotion avec @remotion/three fait partie des outils à insta »"}
+{"date":"2026-12-12T13:19:40.258Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-12T13:20:03.897Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a1 -> ok"}
+{"date":"2026-12-12T13:20:04.366Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a2 -> ok"}
+{"date":"2026-12-12T13:20:04.837Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a3 -> ok"}
+{"date":"2026-12-12T13:20:05.349Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a4 -> ok"}
+{"date":"2026-12-12T13:20:05.728Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a5 -> ok"}
+{"date":"2026-12-12T13:20:06.131Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a6 -> ok"}
+{"date":"2026-12-12T13:20:06.606Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a7 -> ok"}
+{"date":"2026-12-12T13:20:07.103Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a8 -> ok"}
+{"date":"2026-12-12T13:20:07.458Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-1-claude-shorts-skills-histoires-3d a9 -> ok"}
+{"date":"2026-12-12T13:20:09.545Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a1 -> ok"}
+{"date":"2026-12-12T13:20:09.972Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a2 -> ok"}
+{"date":"2026-12-12T13:20:10.410Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a3 -> ok"}
+{"date":"2026-12-12T13:20:10.872Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a4 -> ok"}
+{"date":"2026-12-12T13:20:11.233Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a5 -> ok"}
+{"date":"2026-12-12T13:20:11.636Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a6 -> ok"}
+{"date":"2026-12-12T13:20:12.042Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-2-wrap-anything-recap-service a7 -> ok"}
+{"date":"2026-12-12T13:20:12.435Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a1 -> ok"}
+{"date":"2026-12-12T13:20:12.848Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a2 -> ok"}
+{"date":"2026-12-12T13:20:13.301Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a3 -> ok"}
+{"date":"2026-12-12T13:20:13.669Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a4 -> ok"}
+{"date":"2026-12-12T13:20:14.083Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a5 -> ok"}
+{"date":"2026-12-12T13:20:14.480Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a6 -> ok"}
+{"date":"2026-12-12T13:20:14.908Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a7 -> ok"}
+{"date":"2026-12-12T13:20:15.306Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a8 -> ok"}
+{"date":"2026-12-12T13:20:15.682Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a9 -> ok"}
+{"date":"2026-12-12T13:20:16.010Z","niveau":"ok","etape":"verificateur","message":"2026-12-15-3-prompt-master-prompts a10 -> ok"}
+{"date":"2026-12-12T13:20:17.900Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 193 caractères"}
+{"date":"2026-12-12T13:20:23.997Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 112 caractères"}
+{"date":"2026-12-12T13:20:26.568Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 98 caractères"}
+{"date":"2026-12-12T13:20:29.376Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 67 caractères"}
+{"date":"2026-12-12T13:20:32.474Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 63 caractères"}
+{"date":"2026-12-12T13:20:34.670Z","niveau":"ok","etape":"voix","message":"80 mots, 30.6 s (elevenlabs)"}
+{"date":"2026-12-12T13:20:36.894Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-12-12T13:20:54.361Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-12-12T13:21:28.502Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-12-12T13:21:52.948Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-12-12T13:22:16.550Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-12-12T13:22:44.585Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-12-12T13:23:42.052Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-12-12T13:24:13.570Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-12-12T13:24:39.711Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-12-12T13:25:04.690Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-12-12T13:25:32.830Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-12-12T13:25:43.508Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-12-12T13:25:48.443Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-15-1-claude-shorts-skills-histoires-3d/video.mp4 (31.5 s de vidéo, rendu en 294 s)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"faits_verifies — 9/9 affirmations vérifiées (2026-12-12T13:19:38.977Z)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 80/80 mots minutés"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.00 s"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"duree — 31.6 s (cible 24–32 s)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"poids — 16.4 Mo"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"crete — crête -0.9 dBFS"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"warn","etape":"qc","message":"orthographe — 3 mot(s) inconnu(s) à relire : Node, ffmpeg, claude-shorts-skills"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-12-12T13:25:53.921Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-12-12T13:25:53.922Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"faits_verifies — 9/9 affirmations vérifiées (2026-12-12T13:19:38.977Z)"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 80/80 mots minutés"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.00 s"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-12-12T13:26:06.095Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"duree — 31.6 s (cible 24–32 s)"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"poids — 16.4 Mo"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"crete — crête -0.9 dBFS"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"orthographe — aucun mot inconnu"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-12-12T13:26:06.096Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-12T13:26:07.730Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 180 caractères"}
+{"date":"2026-12-12T13:26:11.781Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 109 caractères"}
+{"date":"2026-12-12T13:26:13.899Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 90 caractères"}
+{"date":"2026-12-12T13:26:16.942Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 96 caractères"}
+{"date":"2026-12-12T13:26:19.617Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 58 caractères"}
+{"date":"2026-12-12T13:26:21.469Z","niveau":"ok","etape":"voix","message":"83 mots, 27.9 s (elevenlabs)"}
+{"date":"2026-12-12T13:26:23.080Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-12-12T13:26:27.310Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-12-12T13:26:57.423Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-12-12T13:27:20.826Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-12-12T13:27:42.632Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-12-12T13:28:19.944Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-12-12T13:29:05.694Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-12-12T13:29:28.919Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-12-12T13:29:51.824Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-12-12T13:30:13.568Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-12-12T13:30:37.752Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-12-12T13:30:46.578Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-12-12T13:30:51.459Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-15-2-wrap-anything-recap-service/video.mp4 (28.8 s de vidéo, rendu en 264 s)"}
+{"date":"2026-12-12T13:30:56.320Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 1 remarque(s) non bloquante(s)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"warn","etape":"qc","message":"remarque — Durée estimée 32 s, limite (24–32 s)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"faits_verifies — 7/7 affirmations vérifiées (2026-12-12T13:19:37.434Z)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 83/83 mots minutés"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.00 s"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"duree — 28.9 s (cible 24–32 s)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"poids — 15.8 Mo"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"crete — crête -1.3 dBFS"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"warn","etape":"qc","message":"orthographe — 3 mot(s) inconnu(s) à relire : Spotify, Wrapped, fps"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-12-12T13:30:56.321Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 1 remarque(s) non bloquante(s)"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"warn","etape":"qc","message":"remarque — Durée estimée 32 s, limite (24–32 s)"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"faits_verifies — 7/7 affirmations vérifiées (2026-12-12T13:19:37.434Z)"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 83/83 mots minutés"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-12-12T13:31:03.218Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.00 s"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"duree — 28.9 s (cible 24–32 s)"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"poids — 15.8 Mo"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"crete — crête -1.3 dBFS"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"orthographe — aucun mot inconnu"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-12-12T13:31:03.219Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-12T13:31:04.907Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 186 caractères"}
+{"date":"2026-12-12T13:31:08.647Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 97 caractères"}
+{"date":"2026-12-12T13:31:10.433Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 94 caractères"}
+{"date":"2026-12-12T13:31:13.068Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 76 caractères"}
+{"date":"2026-12-12T13:31:15.270Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 77 caractères"}
+{"date":"2026-12-12T13:31:17.599Z","niveau":"ok","etape":"voix","message":"80 mots, 24.9 s (elevenlabs)"}
+{"date":"2026-12-12T13:31:19.329Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-12-12T13:31:23.541Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-12-12T13:31:50.586Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-12-12T13:32:11.163Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-12-12T13:32:31.358Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-12-12T13:33:03.662Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-12-12T13:33:43.195Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-12-12T13:34:04.055Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-12-12T13:34:27.554Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-12-12T13:34:49.256Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-12-12T13:35:12.751Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-12-12T13:35:20.791Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-12-12T13:35:25.179Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-15-3-prompt-master-prompts/video.mp4 (25.8 s de vidéo, rendu en 242 s)"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"faits_verifies — 10/10 affirmations vérifiées (2026-12-12T13:19:35.911Z)"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 80/80 mots minutés"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.00 s"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"duree — 25.8 s (cible 24–32 s)"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"poids — 14.1 Mo"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"crete — crête -1.3 dBFS"}
+{"date":"2026-12-12T13:35:29.711Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"warn","etape":"qc","message":"orthographe — 4 mot(s) inconnu(s) à relire : Cursor, Midjourney, Sidebar, Add"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-12-12T13:35:29.712Z","niveau":"warn","etape":"qc","message":"Contrôles OK — revue visuelle à faire (fm qc <id> --visuel ok)"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"regles_editoriales — 0 remarque(s) non bloquante(s)"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"faits_verifies — 10/10 affirmations vérifiées (2026-12-12T13:19:35.911Z)"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"voix_presente — elevenlabs / eleven_v4"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"voix_production — voix de production"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"sous_titres_couverture — 80/80 mots minutés"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"sous_titres_synchro — minutage croissant et dans la durée"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"accroche_immediate — premier mot à 0.00 s"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"reperes_mots — tous les temps forts sont calés"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"format_vertical — 1080x1920"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"codec — h264/yuv420p + aac"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"cadence — 30/1 i/s"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"duree — 25.8 s (cible 24–32 s)"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"poids — 14.1 Mo"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"poids_optimal — taille raisonnable"}
+{"date":"2026-12-12T13:35:37.819Z","niveau":"ok","etape":"qc","message":"loudness — -14.0 LUFS intégrés (cible -14)"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"crete — crête -1.3 dBFS"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"pas_de_temps_mort — aucun silence > 1,2 s"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"images_noires — 0 séquence(s) noire(s)"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"images_figees — 0 séquence(s) figée(s) > 1,6 s"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"planche_contact — planche.jpg pour la revue visuelle"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"orthographe — aucun mot inconnu"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"provenance_assets — 0 asset(s) déclaré(s)"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"licence_musique — sans musique"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"pas_d_affiliation — aucune affiliation suggérée"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"pas_de_doublon — sujet inédit sur 60 jours"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
+{"date":"2026-12-12T13:35:37.820Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}

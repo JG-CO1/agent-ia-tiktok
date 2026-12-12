@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "id": "2026-12-15-1-claude-shorts-skills-histoires-3d",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-15T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "claude-shorts-skills : des histoires animées en 3D faites sur ton PC, sans générateur vidéo IA",
+  "angle": "Quatre skills Claude Code open source (MIT) pour fabriquer des vidéos verticales sur ton propre PC : histoires 3D, sous-titres synchronisés, Minecraft. L'image est rendue avec three.js dans Remotion, pas par un générateur vidéo IA.",
+  "accroche": "Des histoires animées en 3D, faites sur ton PC.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/fahniazz/claude-shorts-skills",
+      "titre": "fahniazz/claude-shorts-skills (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-11",
+      "consultee_le": "2026-12-12T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Aucun générateur vidéo IA : l'image est rendue avec three.js dans Remotion",
+      "source": "s1",
+      "citation": "No AI video generator: the picture is rendered with three.js inside Remotion.",
+      "statut": "verifiee",
+      "note": "Citation exacte, sens identique"
+    },
+    {
+      "id": "a2",
+      "texte": "Le skill cartoon-3d-short fait des histoires verticales de 55 à 70 secondes, avec des personnages 2D dans un monde 3D",
+      "source": "s1",
+      "citation": "55-70 s vertical cartoon story shorts: 2D characters in a 3D world.",
+      "statut": "verifiee",
+      "note": "55-70 s, personnages 2D dans un monde 3D"
+    },
+    {
+      "id": "a3",
+      "texte": "Un autre skill produit des sous-titres synchronisés mot par mot, en clip sur fond vert",
+      "source": "s1",
+      "citation": "Word-synced captions as a separate green-screen (and optional ProRes 4444 alpha) clip for After Effects",
+      "statut": "verifiee",
+      "note": "Sous-titres synchronisés, clip fond vert"
+    },
+    {
+      "id": "a4",
+      "texte": "Ce sont des skills Claude Code pour faire des vidéos verticales sur son propre PC",
+      "source": "s1",
+      "citation": "for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC",
+      "statut": "verifiee",
+      "note": "Skills Claude Code, vidéos verticales sur son PC"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:fahniazz/claude-shorts-skills:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API"
+    },
+    {
+      "id": "a6",
+      "texte": "Il faut Node 20 ou plus",
+      "source": "s1",
+      "citation": "Install the tools the video skills use: Node 20+",
+      "statut": "verifiee",
+      "note": "Node 20+"
+    },
+    {
+      "id": "a7",
+      "texte": "Python 3 et ffmpeg font partie des outils à installer",
+      "source": "s1",
+      "citation": "Python 3 and ffmpeg.",
+      "statut": "verifiee",
+      "note": "Python 3 et ffmpeg dans les outils à installer"
+    },
+    {
+      "id": "a8",
+      "texte": "Chaque image est rendue sur un PC avec three.js dans Remotion, sans générateur vidéo IA",
+      "source": "s1",
+      "citation": "Every frame is rendered on a home PC with three.js inside Remotion; no AI video generator, no stock footage.",
+      "statut": "verifiee",
+      "note": "Rendu sur un PC avec three.js dans Remotion"
+    },
+    {
+      "id": "a9",
+      "texte": "Remotion avec @remotion/three fait partie des outils à installer",
+      "source": "s1",
+      "citation": "with `@remotion/three`, Python 3 and ffmpeg.",
+      "statut": "verifiee",
+      "note": "Remotion avec @remotion/three à installer"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Des *histoires* animées en 3D, faites sur ton PC. Aucun générateur vidéo IA.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Générateur vidéo IA",
+        "points": [
+          "Aucun"
+        ]
+      },
+      "droite": {
+        "nom": "Ton PC",
+        "points": [
+          "Image rendue en 3D",
+          "Histoires verticales"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Le skill cartoon-3d-short fait des histoires verticales de 55 à 70 secondes, avec des *personnages* 2D dans un monde 3D.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Histoires de 55 à 70 s",
+          "sur_mot": "histoires"
+        },
+        {
+          "texte": "Personnages 2D",
+          "sur_mot": "personnages"
+        },
+        {
+          "texte": "Monde 3D",
+          "sur_mot": "3D"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU ATTENDAIS UN GÉNÉRATEUR VIDÉO, DÉBILE ?! L'IMAGE EST RENDUE SUR TON PC !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Rendu sur ton PC",
+      "icone": "Monitor"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Il y a aussi des *sous-titres* synchronisés mot par mot, sur fond vert.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Sous-titres mot par mot",
+          "sur_mot": "sous-titres"
+        },
+        {
+          "texte": "Clip sur fond vert",
+          "sur_mot": "vert"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Licence *MIT*. Il faut Node 20 ou plus, Remotion, Python 3 et ffmpeg.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT"
+        ]
+      },
+      "droite": {
+        "nom": "À installer",
+        "points": [
+          "Node 20+",
+          "Remotion",
+          "Python 3 et ffmpeg"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu raconterais quelle histoire ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Des histoires 3D faites sur ton PC, sans générateur vidéo IA",
+    "description_youtube": "claude-shorts-skills (licence MIT) regroupe des skills Claude Code pour faire des vidéos verticales sur ton propre PC : histoires animées en 3D, sous-titres synchronisés mot par mot. L'image est rendue avec three.js dans Remotion, sans générateur vidéo IA. Il faut Node 20 ou plus, Remotion, Python 3 et ffmpeg. Source : le dépôt GitHub.",
+    "description_tiktok": "Des histoires animées en 3D, rendues sur ton PC, sans générateur vidéo IA : c'est claude-shorts-skills. Tu raconterais quelle histoire ?",
+    "hashtags": [
+      "#claudeshorts",
+      "#remotion",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "remotion",
+      "animation 3D"
+    ],
+    "commentaire_epingle": "Quelle histoire tu ferais animer en 3D ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-12T13:16:42.230Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-12T13:17:32.383Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-12T13:17:35.209Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-12T13:19:40.258Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-12T13:20:03.897Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte, sens identique"
+    },
+    {
+      "date": "2026-12-12T13:20:04.366Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 55-70 s, personnages 2D dans un monde 3D"
+    },
+    {
+      "date": "2026-12-12T13:20:04.836Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Sous-titres synchronisés, clip fond vert"
+    },
+    {
+      "date": "2026-12-12T13:20:05.348Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Skills Claude Code, vidéos verticales sur son PC"
+    },
+    {
+      "date": "2026-12-12T13:20:05.727Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Licence MIT confirmée par l'API"
+    },
+    {
+      "date": "2026-12-12T13:20:06.130Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Node 20+"
+    },
+    {
+      "date": "2026-12-12T13:20:06.605Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Python 3 et ffmpeg dans les outils à installer"
+    },
+    {
+      "date": "2026-12-12T13:20:07.103Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Rendu sur un PC avec three.js dans Remotion"
+    },
+    {
+      "date": "2026-12-12T13:20:07.457Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Remotion avec @remotion/three à installer"
+    },
+    {
+      "date": "2026-12-12T13:20:34.670Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 30.6 s"
+    },
+    {
+      "date": "2026-12-12T13:25:48.444Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (31.5 s) en 294 s"
+    },
+    {
+      "date": "2026-12-12T13:26:06.096Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

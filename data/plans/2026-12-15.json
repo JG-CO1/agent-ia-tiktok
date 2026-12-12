@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "claude-shorts-skills : des histoires animées en 3D faites sur ton PC, sans générateur vidéo IA",
+      "angle": "Quatre skills Claude Code (MIT) pour faire des vidéos verticales : histoires 3D, sous-titres synchronisés, Minecraft ; image rendue avec three.js dans Remotion.",
+      "sources": ["https://github.com/fahniazz/claude-shorts-skills"],
+      "scores": { "interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4.5, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Résultat visuel grand public ; MIT, 670 étoiles, poussé le 2026-12-11 (fm repo du 12/12). Jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "wrap-anything : idée de service, bilans de l'année façon Spotify Wrapped en vidéo",
+      "angle": "Idée à tester : transformer un export CSV/JSON en vidéo verticale animée de type Wrapped pour un club ou une petite structure. Aucun revenu promis.",
+      "sources": ["https://github.com/Butter-Creatives/wrap-anything"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4.5, "explicable_60s": 4.5, "fiabilite": 4 },
+      "pourquoi": "Effet « Wrapped » compris de tous ; MIT, 396 étoiles, créé le 2026-11-30, poussé le 2026-12-09. Jamais traité."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "prompt-master : un skill qui écrit tes prompts pour n'importe quel outil d'IA",
+      "angle": "Skill Claude (MIT, 16 839 étoiles) : tu décris, il pose au plus 3 questions, puis écrit le prompt adapté à l'outil visé.",
+      "sources": ["https://github.com/nidhinjs/prompt-master"],
+      "scores": { "interet_fr": 5, "nouveaute": 3, "utilite": 4.5, "viralite": 3.5, "explicable_60s": 4.5, "fiabilite": 4 },
+      "pourquoi": "Grand public (utilisable sur claude.ai) ; poussé le 2026-12-11. Pas d'actu grand public sourcée récente : 2e découverte (règle 6)."
+    }
+  ],
+  "reserve": [
+    { "titre_de_travail": "atlas : voir un dépôt de code comme des boîtes imbriquées", "sources": ["https://github.com/papapitufo/atlas"] },
+    { "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux", "sources": ["https://github.com/mingzi206-gh/GemBridge"] }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "id": "2026-12-15-2-wrap-anything-recap-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-15T13:00:00+01:00",
+  "format": "business",
+  "sujet": "wrap-anything : idée de service, des bilans de l'année façon Spotify Wrapped en vidéo",
+  "angle": "Idée à tester : avec le skill wrap-anything, transformer un export de données (CSV ou JSON) en vidéo verticale animée de type « Wrapped », par exemple un bilan de l'année pour un club ou une petite structure. Aucun revenu promis.",
+  "accroche": "Un récap façon Spotify Wrapped, avec tes propres données.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Butter-Creatives/wrap-anything",
+      "titre": "Butter-Creatives/wrap-anything (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-09",
+      "consultee_le": "2026-12-12T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le skill transforme tes propres données en récap vertical animé dans le style de Spotify Wrapped",
+      "source": "s1",
+      "citation": "Turn your own data into a vertical, animated recap in the style of Spotify Wrapped",
+      "statut": "verifiee",
+      "note": "Récap vertical animé style Wrapped"
+    },
+    {
+      "id": "a2",
+      "texte": "On lui donne un export CSV ou JSON, une liste de favoris, des photos et des clips",
+      "source": "s1",
+      "citation": "Give it your data (a CSV or JSON export, a list of favorites, photos and clips)",
+      "statut": "verifiee",
+      "note": "Export CSV/JSON, favoris, photos, clips"
+    },
+    {
+      "id": "a3",
+      "texte": "L'agent écrit toute la vidéo dans un seul sketch p5.js",
+      "source": "s1",
+      "citation": "Write the whole video as a single p5.js sketch",
+      "statut": "verifiee",
+      "note": "Vidéo écrite en un sketch p5.js"
+    },
+    {
+      "id": "a4",
+      "texte": "Une page permet de prévisualiser, avec un bouton d'export en vidéo 1080x1920 à 60 images par seconde",
+      "source": "s1",
+      "citation": "Give you a page to preview it and an export button that records it as a 1080x1920, 60fps video",
+      "statut": "verifiee",
+      "note": "Prévisualisation et export 1080x1920 60 fps"
+    },
+    {
+      "id": "a5",
+      "texte": "L'agent choisit un style : une parodie directe de Spotify Wrapped, ou un style personnalisé",
+      "source": "s1",
+      "citation": "Pick a style: a direct parody of Spotify Wrapped, or a custom look",
+      "statut": "verifiee",
+      "note": "L'agent choisit un style"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:Butter-Creatives/wrap-anything:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API"
+    },
+    {
+      "id": "a7",
+      "texte": "Node.js est nécessaire pour l'installation rapide (npx)",
+      "source": "s1",
+      "citation": "You need Node.js installed.",
+      "statut": "verifiee",
+      "note": "Node.js pour l'installation rapide"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Un récap façon *Spotify* Wrapped, avec tes propres données.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tes données",
+        "points": [
+          "CSV ou JSON",
+          "Photos et clips"
+        ]
+      },
+      "droite": {
+        "nom": "Vidéo Wrapped",
+        "points": [
+          "Verticale",
+          "1080x1920, 60 fps"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Le skill wrap-anything transforme un export *CSV* ou JSON en vidéo animée. Idée à tester : un bilan de l'année pour un club.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Un export",
+          "detail": "CSV ou JSON",
+          "icone": "FileText",
+          "sur_mot": "CSV"
+        },
+        {
+          "titre": "Un style",
+          "detail": "Wrapped ou sur mesure",
+          "icone": "Palette"
+        },
+        {
+          "titre": "Une vidéo",
+          "detail": "Prête à exporter",
+          "icone": "Video"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU MONTES ÇA À LA MAIN, FRÉROT ?! L'AGENT ÉCRIT TOUTE LA VIDÉO EN CODE !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "FRÉROT"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Toute la vidéo en code",
+      "icone": "Code"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon. Il choisit un *style*, puis un bouton exporte la vidéo en 1080 par 1920.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Parodie de Spotify Wrapped",
+          "sur_mot": "style"
+        },
+        {
+          "texte": "Ou style personnalisé"
+        },
+        {
+          "texte": "Export 1080x1920",
+          "sur_mot": "exporte"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Licence *MIT*, Node.js pour l'installation rapide. Aucun revenu garanti : c'est une idée à tester.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT",
+          "Node.js pour l'install rapide"
+        ]
+      },
+      "droite": {
+        "nom": "Le service",
+        "points": [
+          "Idée à tester",
+          "Aucun revenu garanti"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu ferais le récap de qui ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
+    "description_youtube": "Idée à tester : avec le skill wrap-anything (licence MIT), ton agent transforme un export de données CSV ou JSON en vidéo verticale animée de type Wrapped, exportable en 1080x1920 à 60 images par seconde. Node.js est nécessaire pour l'installation rapide. Aucun revenu n'est promis : à toi de voir si des clubs ou petites structures en veulent. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée à tester : des bilans de l'année façon Spotify Wrapped, en vidéo, avec le skill wrap-anything. Tu ferais le récap de qui ?",
+    "hashtags": [
+      "#wrapanything",
+      "#spotifywrapped",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "wrapped",
+      "skill",
+      "idée de service",
+      "vidéo"
+    ],
+    "commentaire_epingle": "Tu ferais le récap de quelle équipe ou de quel club ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-12T13:16:42.230Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-12T13:17:59.548Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-12T13:18:03.604Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-12T13:19:38.675Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-12T13:20:09.544Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Récap vertical animé style Wrapped"
+    },
+    {
+      "date": "2026-12-12T13:20:09.971Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Export CSV/JSON, favoris, photos, clips"
+    },
+    {
+      "date": "2026-12-12T13:20:10.410Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vidéo écrite en un sketch p5.js"
+    },
+    {
+      "date": "2026-12-12T13:20:10.871Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Prévisualisation et export 1080x1920 60 fps"
+    },
+    {
+      "date": "2026-12-12T13:20:11.232Z",
+      "etape": "verificateur",
+      "message": "a5 OK : L'agent choisit un style"
+    },
+    {
+      "date": "2026-12-12T13:20:11.635Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Licence MIT confirmée par l'API"
+    },
+    {
+      "date": "2026-12-12T13:20:12.042Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Node.js pour l'installation rapide"
+    },
+    {
+      "date": "2026-12-12T13:26:21.469Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 27.9 s"
+    },
+    {
+      "date": "2026-12-12T13:30:51.460Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (28.8 s) en 264 s"
+    },
+    {
+      "date": "2026-12-12T13:31:03.219Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
