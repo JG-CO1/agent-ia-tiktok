@@ -422,7 +422,7 @@ function glaces(d: DonneesPl, T: number, p: string): Act[] {
   pose.tete = [-0.12 * tend, -0.05, 0];
   out.push(ac("glacier", "glacier", pv, PI, pose, tend > 0.5 ? F("doux", "doux", "sourire", [-0.5, 0]) : F("normal", "plat", "sourire", [0, -0.1]), { tient: "cornet" }));
   if (p === "jour") {
-    const pc: V3 = [KIOSQUE[0] - 1.25, Y_PROM, KIOSQUE[2] + 1.85];
+    const pc: V3 = [KIOSQUE[0] + 0.95, Y_PROM, KIOSQUE[2] + 1.85];
     const pc2 = debout(T, 3);
     const prend = fen(T, e.marchand - 0.2, e.marchand + 0.3, e.reculons + 0.5, e.reculons + 0.9);
     pc2.bd = mixM(pc2.bd, [-1.55, -0.05, -0.15], prend);

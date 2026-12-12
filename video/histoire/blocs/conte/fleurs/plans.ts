@@ -210,8 +210,8 @@ export const PLANS: PlanGen[] = [
   }),
   // ================================================================ 7 — LES CISEAUX
   P("s7p1", "« Et elle coupe » : la tête de l'enfant, ses petites fleurs, les ciseaux", 6, 0, (c) => vue(2, [-4.6, 2.3, -1.4], [-1.9, 1.5, -3.6], 46, 0.48)),
-  P("s7p2", "« Une fleur » : clic", 6, 3, (c) => vue(2, [-4.2, 2.2, -2.0], [-2.4, 1.45, -3.9], 38, 0.45)),
-  P("s7p3", "« Deux » : clic", 6, 5, (c) => vue(2, [-4.6, 1.7, -3.2], [-2.4, 1.45, -3.9], 38, 0.45), { continu: true }),
+  P("s7p2", "« Une fleur » : clic", 6, 3, (c) => vue(2, [-3.7, 3.0, -2.2], [-2.3, 1.3, -4.0], 36, 0.45)),
+  P("s7p3", "« Deux » : clic", 6, 5, (c) => vue(2, [-3.4, 3.1, -2.6], [-2.3, 1.3, -4.0], 34, 0.45), { continu: true }),
   P("s7p4", "« Trois » : clic ; « Mes mensonges » : il fait semblant de dormir, un œil entrouvert", 6, 6, (c) => {
     const h = tete(c, 2, "narr");
     const k = lisse(c.p);
@@ -240,11 +240,11 @@ export const PLANS: PlanGen[] = [
   P("s8p3", "Étiquette : « PAPA ME MANQUE PAS »", 7, 10, (c) => etiquetteVase(c, 2)),
   P("s8p4", "« Elle a gardé tous les miens » : la mère dépose le bouquet du soir dans le vase", 7, 15, (c) => {
     const k = lisse(c.p);
-    return vue(3, [mel(3.2, 2.9, k), 3.3, mel(-0.2, -0.6, k)], [0.7, 1.75, -3.6], 46, 0.5);
+    return vue(3, [mel(-3.0, -2.6, k), 3.0, mel(0.4, 0.0, k)], [0.6, 1.5, -3.3], 46, 0.5);
   }),
   P("s8p5", "« Elle a porté tous les siens » : elle remet son chapeau, il lui prend la main", 7, 21, (c) => {
     const k = lisse(c.p);
-    return vue(3, [mel(4.4, 4.1, k), 3.0, mel(1.0, 0.6, k)], [0.9, 1.9, -2.6], 46, 0.5);
+    return vue(3, [mel(-1.6, -1.3, k), 2.9, mel(3.3, 2.9, k)], [0.95, 1.5, -2.6], 48, 0.5);
   }),
   P("s8p6", "Plan calme : la rue en pente au matin, mère et fils main dans la main ; au loin « RÈGLE N°10 » (appel à s'abonner)", 7, 27, (c) => {
     const k = lisse(c.p);

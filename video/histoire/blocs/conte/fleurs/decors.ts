@@ -509,7 +509,7 @@ function decorChambreMere(): Liste {
     bx(L, [x, 1.02, z], [2.14, 0.04, 0.7], "#7A4E2A", "lisse");
     // lampe (abat-jour chaud)
     bx(L, [x + 0.8, 1.2, z - 0.1], [0.16, 0.32, 0.16], "#C9A24A", "metal");
-    bx(L, [x + 0.8, 1.55, z - 0.1], [0.46, 0.36, 0.46], "#FFE2B0", "lum", undefined, null, 0.75);
+    bx(L, [x + 0.8, 1.55, z - 0.1], [0.46, 0.36, 0.46], "#FFE2B0", "lum", undefined, null, 0.5);
     // sachets de graines, petit sécateur posé
     for (let k = 0; k < 3; k++) bx(L, [x - 0.75 + k * 0.14, 1.06, z + 0.18], [0.12, 0.02, 0.18], ["#F2C230", "#E0475A", "#5F9A6A"][k], "mat", [0, k * 0.2, 0]);
     // le vase : verre bleuté, eau

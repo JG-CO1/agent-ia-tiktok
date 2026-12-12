@@ -355,7 +355,13 @@ export function dune(): Liste {
   mur(px0, px1, porte.h, h);
   mur(px1, xd, 0, h);
   // planches (joints) et cadre de fenêtre
-  for (let x = xg + 0.35; x < xd; x += 0.35) bx(L, [x, cyy + h / 2, zf - 0.09], [0.03, h, 0.02], boisF, "sans");
+  for (let x = xg + 0.35; x < xd; x += 0.35) {
+    if (x > fx0 - 0.02 && x < fx1 + 0.02) {
+      bx(L, [x, cyy + fen.y / 2, zf - 0.09], [0.03, fen.y, 0.02], boisF, "sans");
+      bx(L, [x, cyy + (fen.y + fen.h + h) / 2, zf - 0.09], [0.03, h - fen.y - fen.h, 0.02], boisF, "sans");
+    } else if (x > px0 - 0.02 && x < px1 + 0.02) bx(L, [x, cyy + (porte.h + h) / 2, zf - 0.09], [0.03, h - porte.h, 0.02], boisF, "sans");
+    else bx(L, [x, cyy + h / 2, zf - 0.09], [0.03, h, 0.02], boisF, "sans");
+  }
   bx(L, [cx + fen.x, cyy + fen.y - 0.05, zf - 0.1], [fen.l + 0.2, 0.1, 0.25], "#E8E0D0");
   bx(L, [cx + fen.x, cyy + fen.y + fen.h + 0.05, zf - 0.08], [fen.l + 0.2, 0.1, 0.12], "#E8E0D0");
   for (const s of [-1, 1]) bx(L, [cx + fen.x + (s * (fen.l + 0.1)) / 2, cyy + fen.y + fen.h / 2, zf - 0.08], [0.1, fen.h + 0.2, 0.12], "#E8E0D0");

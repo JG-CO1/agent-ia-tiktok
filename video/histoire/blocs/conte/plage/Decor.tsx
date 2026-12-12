@@ -52,7 +52,7 @@ function fnMer(s: EtatMer, tempete: boolean): FnChamp {
     if (z < -30) o.c.lerp(PROFOND, Math.min(1, (-30 - z) / 60));
     // la mer s'éclaircit sur le haut des vagues (lumière transmise)
     const crete = Math.max(0, Math.min(1, (m.h - 0.3) / 4));
-    o.c.lerp(TMP.set("#7CDCCC"), crete * 0.85);
+    o.c.lerp(TMP.set("#A6F2E4"), crete);
     o.c.lerp(ECUME, m.ecume);
   };
 }
