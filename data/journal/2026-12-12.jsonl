@@ -375,3 +375,7 @@
 {"date":"2026-12-12T17:19:43.029Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-12T17:19:44.406Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-12T17:19:44.811Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-12T18:00:45.513Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-12T18:00:46.005Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-12T18:00:48.380Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-12-3-anthropic-openai-cryptographie)"}
+{"date":"2026-12-12T18:00:48.848Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 3 brouillon(s) à publier"}
