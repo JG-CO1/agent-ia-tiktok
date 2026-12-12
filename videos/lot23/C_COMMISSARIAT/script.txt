@@ -1,0 +1,63 @@
+LE COMMISSARIAT DES TICKETS : même pour un braquage, il faut prendre un ticket 🎟️💀
+
+Durée : 77.3 s · Dialogues : 200 mots · 1080×1920, 30 i/s
+
+DIALOGUES — TEXTE INTÉGRAL
+
+Vite ! Il me faut des renforts, il y a un braquage en face ! Prenez un ticket. Ticket quatre-vingt-sept. Attente : trois heures. Trois heures ?! Mais je suis la police ! Alors prenez un ticket police. Ticket police numéro un. Attente : un mardi. Bonjour, excusez-moi. C'est pour un braquage. Prenez un ticket. Ticket quatre-vingt-huit. Attente : deux jours. Très bien. J'ai apporté un livre. Mais c'est lui, le braqueur ! Arrêtez-le ! Une arrestation ? Formulaire B-12, en trois exemplaires. Au stylo bleu. J'ai un stylo noir ! Alors prenez un ticket stylo. Ticket stylo. Attente : une rentrée scolaire. Je passe devant, c'est une urgence ! Hé, doucement ! Moi, j'attends depuis l'an deux mille ! Resquille détectée. Retour au ticket numéro un. Ticket un. Attente : une éclipse totale. Ça suffit ! J'en ai marre de vos tickets ! Usager agité. Ticket mille. Attente : jusqu'à la retraite. Monsieur, vous froissez la file d'attente. Pardon, monsieur l'agent. Je voudrais porter plainte. Contre qui ?! Contre moi. J'ai braqué une banque ce matin. Ça m'a beaucoup choqué. Plainte contre soi-même : bureau de l'inspecteur Martin. Mais c'est moi, l'inspecteur Martin ! Alors prenez un ticket. Ticket inspecteur Martin. Vous serez reçu par vous-même dans six heures. On a le temps. Et toi, tu aurais tenu combien de tickets ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — L'urgence (0:00.0 → 0:14.5, 14.5 s, 40 mots)
+  [0:00.2] POLICIER : Vite ! Il me faut des renforts, il y a un braquage en face !
+  [0:02.9] ACCUEIL : Prenez un ticket.
+  [0:04.1] MACHINE : Ticket quatre-vingt-sept. Attente : trois heures.
+  [0:06.9] POLICIER : Trois heures ?! Mais je suis la police !
+  [0:09.3] ACCUEIL : Alors prenez un ticket police.
+  [0:11.1] MACHINE : Ticket police numéro un. Attente : un mardi.
+
+Scène 2 — Le braqueur (0:14.5 → 0:23.2, 8.7 s, 20 mots)
+  [0:14.5] BRAQUEUR : Bonjour, excusez-moi. C'est pour un braquage.
+  [0:17.1] ACCUEIL : Prenez un ticket.
+  [0:18.3] MACHINE : Ticket quatre-vingt-huit. Attente : deux jours.
+  [0:21.2] BRAQUEUR : Très bien. J'ai apporté un livre.
+
+Scène 3 — Le formulaire (0:23.2 → 0:35.7, 12.5 s, 31 mots)
+  [0:23.2] POLICIER : Mais c'est lui, le braqueur ! Arrêtez-le !
+  [0:25.4] ACCUEIL : Une arrestation ? Formulaire B-12, en trois exemplaires. Au stylo bleu.
+  [0:29.5] POLICIER : J'ai un stylo noir !
+  [0:31.0] ACCUEIL : Alors prenez un ticket stylo.
+  [0:32.9] MACHINE : Ticket stylo. Attente : une rentrée scolaire.
+
+Scène 4 — La file (0:35.7 → 0:46.3, 10.6 s, 27 mots)
+  [0:35.7] POLICIER : Je passe devant, c'est une urgence !
+  [0:37.6] PAPY : Hé, doucement ! Moi, j'attends depuis l'an deux mille !
+  [0:40.4] ACCUEIL : Resquille détectée. Retour au ticket numéro un.
+  [0:43.2] MACHINE : Ticket un. Attente : une éclipse totale.
+
+Scène 5 — Le craquage (0:46.3 → 0:55.9, 9.6 s, 22 mots)
+  [0:46.3] POLICIER : Ça suffit ! J'en ai marre de vos tickets !
+  [0:49.2] MACHINE : Usager agité. Ticket mille. Attente : jusqu'à la retraite.
+  [0:53.3] ACCUEIL : Monsieur, vous froissez la file d'attente.
+
+Scène 6 — La plainte (0:55.9 → 1:13.2, 17.3 s, 48 mots)
+  [0:55.9] BRAQUEUR : Pardon, monsieur l'agent. Je voudrais porter plainte.
+  [0:58.5] POLICIER : Contre qui ?!
+  [0:59.5] BRAQUEUR : Contre moi. J'ai braqué une banque ce matin. Ça m'a beaucoup choqué.
+  [1:03.2] ACCUEIL : Plainte contre soi-même : bureau de l'inspecteur Martin.
+  [1:06.1] POLICIER : Mais c'est moi, l'inspecteur Martin !
+  [1:08.0] ACCUEIL : Alors prenez un ticket.
+  [1:09.5] MACHINE : Ticket inspecteur Martin. Vous serez reçu par vous-même dans six heures.
+
+Scène 7 — L'attente (1:13.2 → 1:16.5, 3.3 s, 12 mots)
+  [1:13.2] BRAQUEUR : On a le temps. Et toi, tu aurais tenu combien de tickets ?
+
+CHUTE
+
+Le braqueur, toujours assis avec son ticket au milieu de la salle saccagée, veut porter plainte contre lui-même ; la plainte relève du bureau de l'inspecteur Martin, qui doit donc prendre un ticket pour traiter sa propre affaire : il sera reçu par lui-même dans six heures.
+
+QUESTION FINALE
+
+Et toi, tu aurais tenu combien de tickets ?
+
+SOUS-TITRES : incrustés, gros, blanc à contour noir épais, 2 lignes au maximum, mots-clés colorés en jaune ou en rouge, centrés à 73 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous-titres.srt.

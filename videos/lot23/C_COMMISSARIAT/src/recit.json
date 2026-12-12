@@ -1,0 +1,283 @@
+{
+ "mise_en_scene": "commissariat",
+ "episode": "humour-commissariat",
+ "id": "humour-commissariat",
+ "titre": "LE COMMISSARIAT DES TICKETS : même pour un braquage, prends un ticket 🎟️",
+ "publication": {
+  "titre": "LE COMMISSARIAT DES TICKETS : même pour un braquage, il faut prendre un ticket 🎟️💀",
+  "bio": [
+   "Dans ce commissariat, tout se fait au ticket. Même les renforts. Même les braquages. 😂",
+   "Un inspecteur pressé, une agente d'accueil inflexible et un braqueur très poli : devine qui craque en premier. 💀"
+  ],
+  "question": "Et toi, tu aurais tenu combien de tickets ?",
+  "rappel": "",
+  "hashtags": [
+   "#Shorts",
+   "#Humour",
+   "#Sketch",
+   "#VilleRP",
+   "#TikTokFrance"
+  ]
+ },
+ "twist": "Le braqueur, toujours assis avec son ticket au milieu de la salle saccagée, veut porter plainte contre lui-même ; la plainte relève du bureau de l'inspecteur Martin, qui doit donc prendre un ticket pour traiter sa propre affaire : il sera reçu par lui-même dans six heures.",
+ "scenes": [
+  {
+   "titre": "L'urgence",
+   "texte": "Vite ! Il me faut des renforts, il y a un braquage en face ! Prenez un ticket. Ticket quatre-vingt-sept. Attente : trois heures. Trois heures ?! Mais je suis la police ! Alors prenez un ticket police. Ticket police numéro un. Attente : un mardi.",
+   "repliques": [
+    {
+     "qui": "policier",
+     "texte": "Vite ! Il me faut des renforts, il y a un braquage en face !",
+     "pause_avant": 0.2
+    },
+    {
+     "qui": "accueil",
+     "texte": "Prenez un ticket.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "machine",
+     "texte": "Ticket quatre-vingt-sept. Attente : trois heures.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "policier",
+     "texte": "Trois heures ?! Mais je suis la police !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "accueil",
+     "texte": "Alors prenez un ticket police.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "machine",
+     "texte": "Ticket police numéro un. Attente : un mardi.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "Le braqueur",
+   "texte": "Bonjour, excusez-moi. C'est pour un braquage. Prenez un ticket. Ticket quatre-vingt-huit. Attente : deux jours. Très bien. J'ai apporté un livre.",
+   "repliques": [
+    {
+     "qui": "braqueur",
+     "texte": "Bonjour, excusez-moi. C'est pour un braquage.",
+     "pause_avant": 0.8
+    },
+    {
+     "qui": "accueil",
+     "texte": "Prenez un ticket.",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "machine",
+     "texte": "Ticket quatre-vingt-huit. Attente : deux jours.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "braqueur",
+     "texte": "Très bien. J'ai apporté un livre.",
+     "pause_avant": 0.35
+    }
+   ]
+  },
+  {
+   "titre": "Le formulaire",
+   "texte": "Mais c'est lui, le braqueur ! Arrêtez-le ! Une arrestation ? Formulaire B-12, en trois exemplaires. Au stylo bleu. J'ai un stylo noir ! Alors prenez un ticket stylo. Ticket stylo. Attente : une rentrée scolaire.",
+   "repliques": [
+    {
+     "qui": "policier",
+     "texte": "Mais c'est lui, le braqueur ! Arrêtez-le !",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "accueil",
+     "texte": "Une arrestation ? Formulaire B-12, en trois exemplaires. Au stylo bleu.",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "policier",
+     "texte": "J'ai un stylo noir !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "accueil",
+     "texte": "Alors prenez un ticket stylo.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "machine",
+     "texte": "Ticket stylo. Attente : une rentrée scolaire.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "La file",
+   "texte": "Je passe devant, c'est une urgence ! Hé, doucement ! Moi, j'attends depuis l'an deux mille ! Resquille détectée. Retour au ticket numéro un. Ticket un. Attente : une éclipse totale.",
+   "repliques": [
+    {
+     "qui": "policier",
+     "texte": "Je passe devant, c'est une urgence !",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "papy",
+     "texte": "Hé, doucement ! Moi, j'attends depuis l'an deux mille !",
+     "pause_avant": 0.2
+    },
+    {
+     "qui": "accueil",
+     "texte": "Resquille détectée. Retour au ticket numéro un.",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "machine",
+     "texte": "Ticket un. Attente : une éclipse totale.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "Le craquage",
+   "texte": "Ça suffit ! J'en ai marre de vos tickets ! Usager agité. Ticket mille. Attente : jusqu'à la retraite. Monsieur, vous froissez la file d'attente.",
+   "repliques": [
+    {
+     "qui": "policier",
+     "texte": "Ça suffit ! J'en ai marre de vos tickets !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "machine",
+     "texte": "Usager agité. Ticket mille. Attente : jusqu'à la retraite.",
+     "pause_avant": 1.2
+    },
+    {
+     "qui": "accueil",
+     "texte": "Monsieur, vous froissez la file d'attente.",
+     "pause_avant": 0.4
+    }
+   ]
+  },
+  {
+   "titre": "La plainte",
+   "texte": "Pardon, monsieur l'agent. Je voudrais porter plainte. Contre qui ?! Contre moi. J'ai braqué une banque ce matin. Ça m'a beaucoup choqué. Plainte contre soi-même : bureau de l'inspecteur Martin. Mais c'est moi, l'inspecteur Martin ! Alors prenez un ticket. Ticket inspecteur Martin. Vous serez reçu par vous-même dans six heures.",
+   "repliques": [
+    {
+     "qui": "braqueur",
+     "texte": "Pardon, monsieur l'agent. Je voudrais porter plainte.",
+     "pause_avant": 0.9
+    },
+    {
+     "qui": "policier",
+     "texte": "Contre qui ?!",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "braqueur",
+     "texte": "Contre moi. J'ai braqué une banque ce matin. Ça m'a beaucoup choqué.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "accueil",
+     "texte": "Plainte contre soi-même : bureau de l'inspecteur Martin.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "policier",
+     "texte": "Mais c'est moi, l'inspecteur Martin !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "accueil",
+     "texte": "Alors prenez un ticket.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "machine",
+     "texte": "Ticket inspecteur Martin. Vous serez reçu par vous-même dans six heures.",
+     "pause_avant": 0.3
+    }
+   ]
+  },
+  {
+   "titre": "L'attente",
+   "texte": "On a le temps. Et toi, tu aurais tenu combien de tickets ?",
+   "repliques": [
+    {
+     "qui": "braqueur",
+     "texte": "On a le temps. Et toi, tu aurais tenu combien de tickets ?",
+     "pause_avant": 0.7
+    }
+   ]
+  }
+ ],
+ "cloture": "Et toi, tu aurais tenu combien de tickets ?",
+ "queue": 1.3,
+ "acceleration": 1.15,
+ "appel_abonne": false,
+ "prononciation": {
+  "B-12": "bé-douze"
+ },
+ "mots_jaunes": [
+  "ticket",
+  "tickets",
+  "braquage",
+  "plainte",
+  "attente",
+  "trois",
+  "heures"
+ ],
+ "mots_rouges": [
+  "renforts",
+  "suffit",
+  "resquille",
+  "arrêtez-le"
+ ],
+ "voix_multi": true,
+ "voix_persos": {
+  "policier": {
+   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+   "vitesse": 1.1,
+   "stabilite": 0.55,
+   "style": 0.35,
+   "hauteur": 0.94
+  },
+  "accueil": {
+   "voice_id": "xclXfpLYbMIBNgiHTm8S",
+   "vitesse": 0.95,
+   "stabilite": 1.0,
+   "style": 0.0
+  },
+  "braqueur": {
+   "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+   "vitesse": 0.95,
+   "stabilite": 0.75,
+   "style": 0.1,
+   "hauteur": 0.93
+  },
+  "machine": {
+   "voice_id": "jsScnYkNNda9Q1NES5nn",
+   "vitesse": 1.05,
+   "stabilite": 0.95,
+   "style": 0.0,
+   "hauteur": 1.12
+  },
+  "papy": {
+   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+   "vitesse": 1.05,
+   "stabilite": 0.3,
+   "style": 0.6,
+   "hauteur": 0.88
+  }
+ },
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1402,
+ "rendu": "cinema"
+}
