@@ -118,12 +118,16 @@ function table(L: Liste, M: M4): void {
   bx(L, [0.15, 1.17, 0.1], [0.12, 0.24, 0.12], "#DCEFF8", "lisse", undefined, M);
   bx(L, [-0.18, 1.1, -0.1], [0.16, 0.1, 0.16], "#FFFFFF", "lisse", undefined, M);
 }
-/** Ciel : grands panneaux peints très loin autour d'un décor. */
-function ciel(L: Liste, o: V3): void {
-  pq(L, [o[0], 26, o[2] - 70], [220, 90], texCiel(), { brut: 1.0 });
-  pq(L, [o[0], 26, o[2] + 70], [220, 90], texCiel(), { brut: 1.0, r: [0, PI, 0] });
-  pq(L, [o[0] + 80, 26, o[2]], [220, 90], texCiel(), { brut: 1.0, r: [0, -PI / 2, 0] });
-  pq(L, [o[0] - 80, 26, o[2]], [220, 90], texCiel(), { brut: 1.0, r: [0, PI / 2, 0] });
+/**
+ * Ciel : grands panneaux peints autour d'un décor (ouest à `o − ouest`, est à `o + est`, nord/sud à ± `nz`).
+ * Contrôle du rendu : à ± 80 m, le panneau ouest de la rue (x = 2) coupait la place en deux (mur beige plein cadre) ; les panneaux de chaque
+ * décor restent maintenant ENTRE les décors (place x ∈ [−18, 18], rue x ∈ [50, 116]).
+ */
+function ciel(L: Liste, o: V3, ouest: number, est: number, nz: number): void {
+  pq(L, [o[0], 26, o[2] - nz], [220, 90], texCiel(), { brut: 1.0 });
+  pq(L, [o[0], 26, o[2] + nz], [220, 90], texCiel(), { brut: 1.0, r: [0, PI, 0] });
+  pq(L, [o[0] + est, 26, o[2]], [220, 90], texCiel(), { brut: 1.0, r: [0, -PI / 2, 0] });
+  pq(L, [o[0] - ouest, 26, o[2]], [220, 90], texCiel(), { brut: 1.0, r: [0, PI / 2, 0] });
 }
 
 // ================================================================== 0 — La place de la mairie
@@ -172,7 +176,6 @@ function place(L: Liste): void {
     pq(L, [0, 0.82, 0.352], [1.12, 0.88], texPupitre(), { M, rug: 0.5 });
     bx(L, [0.35, 1.75, 0.15], [0.04, 0.5, 0.04], "#2A2A30", "metal", [0.35, 0, 0], M);
     bx(L, [0.35, 2.0, 0.24], [0.11, 0.15, 0.11], "#3A3A44", "metal", undefined, M);
-    drapeau(L, tr(M, [-0.58, 1.48, 0.18], [0, 0, 0.15]));
   }
   // drapeaux au-dessus de l'entrée
   drapeau(L, tr(null, [0.5, 8.1, Z + 0.4], [0, 0, -0.5]));
@@ -198,7 +201,7 @@ function place(L: Liste): void {
   // guirlandes de fanions au-dessus de la place
   fanions(L, [-7.6, 9.6, MAIRIE_Z + 0.4], [-14.3, 7.5, 2], 16, 0.8);
   fanions(L, [7.6, 9.6, MAIRIE_Z + 0.4], [14.3, 7.5, 2], 16, 0.8);
-  ciel(L, [0, 0, 0]);
+  ciel(L, [0, 0, 0], 40, 40, 30);
 }
 
 // ================================================================== 1 — La rue pavée
@@ -258,7 +261,7 @@ function rue(L: Liste): void {
   for (let i = 0; i < 3; i++) maison(L, tr(null, Lx(1, 21.5 + i * 7.5, 0, -6.2)), 7.4, 8 + (i % 2) * 1.4, COUL[(i + 1) % 6], VOL[(i + 2) % 5]);
   for (let i = 0; i < 10; i++) maison(L, tr(null, Lx(1, -17 + i * 6.4, 0, 6.2), [0, PI, 0]), 6.3, 8 + (i % 3) * 1.1, COUL[(i + 3) % 6], VOL[i % 5]);
   for (const x of [-6.8, 1.8, 12.2, 23, 37]) reverbere(L, tr(null, Lx(1, x, 0.12, -4.0)));
-  for (const x of [-9, 5, 18, 30]) arbre(L, tr(null, Lx(1, x, 0.12, 4.9)), 0.95);
+  for (const x of [-9, 5, 18, 40]) arbre(L, tr(null, Lx(1, x, 0.12, 4.9)), 0.95);
   // ---- la fête du radis : la scène, son cadre, la banderole, les guirlandes, l'étal de radis
   const S = SCENE_FETE;
   bx(L, Lx(1, S.x, S.h / 2, (S.z0 + S.z1) / 2), [S.l, S.h, S.z1 - S.z0], "#B8844A", "lisse");
@@ -286,7 +289,7 @@ function rue(L: Liste): void {
       bx(L, [x, 1.25, z], [0.06, 0.25, 0.06], "#3FA85C", "mat", [0.3, i, 0.3], M);
     }
   }
-  ciel(L, LIEUX1);
+  ciel(L, LIEUX1, 36, 38, 40);
 }
 const LIEUX1: V3 = Lx(1, 12, 0, 0);
 
@@ -384,10 +387,10 @@ function librairieInt(L: Liste): void {
   const z = o[2] + COMPTOIR.z;
   bx(L, [o[0], COMPTOIR.h / 2, z], [5.2, COMPTOIR.h, COMPTOIR.p], "#6A3E22", "lisse");
   bx(L, [o[0], COMPTOIR.h + 0.03, z], [5.4, 0.06, COMPTOIR.p + 0.1], "#8A5A30", "lisse");
-  bx(L, [o[0] + 1.7, COMPTOIR.h + 0.22, z], [0.6, 0.4, 0.5], "#C8A040", "metal");
-  bx(L, [o[0] + 0.9, COMPTOIR.h + 0.3, z - 0.1], [0.05, 0.55, 0.05], "#C8A040", "metal");
-  bx(L, [o[0] + 0.9, COMPTOIR.h + 0.6, z], [0.5, 0.14, 0.24], "#2A7A4A", "lisse");
-  bx(L, [o[0] + 0.9, COMPTOIR.h + 0.52, z], [0.42, 0.04, 0.2], "#FFF2C0", "lum", undefined, null, 1.4);
+  bx(L, [o[0] + 1.6, COMPTOIR.h + 0.22, z], [0.6, 0.4, 0.5], "#C8A040", "metal");
+  bx(L, [o[0] + 2.35, COMPTOIR.h + 0.3, z - 0.1], [0.05, 0.55, 0.05], "#C8A040", "metal");
+  bx(L, [o[0] + 2.35, COMPTOIR.h + 0.6, z], [0.5, 0.14, 0.24], "#2A7A4A", "lisse");
+  bx(L, [o[0] + 2.35, COMPTOIR.h + 0.52, z], [0.42, 0.04, 0.2], "#FFF2C0", "lum", undefined, null, 1.4);
   // piles de livres au sol
   for (const [x, zz, n] of [[-3.6, 1.6, 9], [-3.0, 2.6, 6], [3.4, 1.9, 11], [3.9, 0.9, 7]] as Array<[number, number, number]>) for (let i = 0; i < n; i++) bx(L, [o[0] + x, 0.05 + i * 0.09, o[2] + zz], [0.6, 0.085, 0.42], COUL_TOMES[(i * 3) % 4], "mat", [0, (alea(i + x) - 0.5) * 0.5, 0]);
   // échelle
@@ -460,9 +463,9 @@ export function accessoires(d: DonneesB, T: number, acts: Act[]): Liste {
     const u = T - (e.sourire0 + 0.3);
     if (u > -0.1 && u < 0.9) {
       const h = centreTete(maire.p, maire.ry, maire.pose);
-      const sc = 0.12 + 0.55 * Math.max(0, Math.sin(PI * borne((u + 0.1) / 0.75)));
+      const sc = 0.06 + 0.3 * Math.max(0, Math.sin(PI * borne((u + 0.1) / 0.75)));
       const rot = u * 2.5;
-      pq(L, [h[0] + 0.2, h[1] - 0.12, h[2] + 0.48], [sc, sc], texEclat(), { brut: 2.4, alpha: true, r: [0, 0, rot] });
+      pq(L, [h[0] + 0.24, h[1] - 0.2, h[2] + 0.46], [sc, sc], texEclat(), { brut: 1.6, alpha: true, r: [0, 0, rot] });
     }
   }
   // ---- le gâteau de mariage : sort de sous le comptoir, puis glisse dans les bras de Malo

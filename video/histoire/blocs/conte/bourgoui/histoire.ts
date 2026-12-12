@@ -843,18 +843,22 @@ export function chevre(d: DonneesB, T: number): Chevre | null {
   }
   if (T < e.tu5 - 1.0) return null;
   const fl = chemin(filletteChemin(e), T);
-  if (T < e.la5 - 0.35) {
-    // elle suit la fillette, à sa gauche
+  const depart = e.la5 - 1.35;
+  if (T < depart) {
+    // elle suit la fillette, à sa gauche ; à l'arrêt, tournée vers nous (et un peu vers Malo) : on voit sa frimousse
     const p: V3 = [fl.p[0] + 0.85, 0, fl.p[2] - 0.2];
-    const ry = fl.v > 0.25 ? fl.dir : -PI / 2 - 0.3;
+    const ry = fl.v > 0.25 ? fl.dir : -0.35;
     const bele = fen(T, e.chevre5 + 0.1, e.chevre5 + 0.2, e.chevre5 + 0.7, e.chevre5 + 0.9);
     return { p, ry, tete: [0, -0.2 - 0.3 * bele], mache: 0, regard: [-0.4, -0.3], yeux: bele > 0.3 ? "ferme" : "grand", morceau: false, saut: 0, echarpe: false, bele, pas: fl.d * 6 };
   }
-  // elle va brouter le costume de Malo
-  const ch = chemin([[e.la5 - 0.35, 2.6, 0.8], [e.la5 + 0.25, 0.95, 0.6]], T);
+  // elle file brouter le costume de Malo, côté gauche (contrôle du rendu : côté droit, la fillette et le gâteau masquaient sa tête) :
+  // elle contourne la fillette par devant, au petit galop
+  const arrivee = e.la5 + 0.25;
+  const ch = chemin([[depart, 2.6, 0.8], [depart + 0.3, 2.3, 1.9], [depart + 0.8, 0.6, 2.0], [depart + 1.25, -1.3, 1.5], [arrivee, -1.15, 0.35]], T);
   const p = ch.p;
-  let ry = ch.v > 0.25 ? ch.dir : viserA(p, [0, 0, 0.15]);
-  let tete: [number, number] = [0, 0.35];
+  // arrivée : le corps de 3/4 vers nous, la tête tournée de côté et baissée, dans le bas du costume (sous le gâteau) : on voit sa frimousse
+  let ry = T < arrivee ? ch.dir : 0.5;
+  let tete: [number, number] = T < arrivee ? [0, 0.35] : [0.85, 0.45];
   let mache = T >= e.mange ? 0.5 + 0.5 * Math.sin(Tp * 13) : 0;
   let regard: [number, number] = [0, -0.3];
   let morceau = T >= e.morsure0;
@@ -862,8 +866,9 @@ export function chevre(d: DonneesB, T: number): Chevre | null {
   let saut = 0;
   if (T >= e.elle - 0.1) {
     // « Elle me regarde » : tête levée vers lui (et vers nous), mâchouille, un bout de radis qui pend
-    tete = [0.35, -0.45];
-    regard = [0.2, -0.6];
+    // la tête se relève et se tourne vers l'objectif
+    tete = [0.1, -0.45];
+    regard = [0.1, -0.5];
     mache = 0.5 + 0.5 * Math.sin(Tp * 8);
   }
   if (T >= e.non) {
@@ -901,7 +906,7 @@ export function placeFoule(e: Ev, i: number, s: number, T: number): { p: V3; ass
       [4.4, -4.7, true],
       [8.5, -4.7, true],
       [9.9, -4.7, true],
-      [3.3, -1.0, true],
+      [6.6, -3.3, true], // (contrôle du rendu : en [3,3, -1,0], il était sur le trajet de Malo et masquait « Jour trois »)
       [10.2, -1.3, true],
       [11.6, -2.6, false],
       [2.0, -2.7, false],
@@ -911,8 +916,9 @@ export function placeFoule(e: Ev, i: number, s: number, T: number): { p: V3; ass
     return q ? { p: L(1, q[0], 0, q[1]), assis: q[2] } : null;
   }
   if (s === 4) {
-    const xs = [26.3, 27.6, 29.0, 30.4, 31.8, 33.2, 34.4, 27.0, 28.4, 31.2, 32.6, 25.4];
-    const zs = [0.4, 0.9, 0.5, 0.9, 0.5, 0.9, 0.3, 2.2, 2.4, 2.4, 2.2, 1.9];
+    // une trouée devant le maire et Malo (x 25,5–29,5) : les caméras y passent
+    const xs = [24.2, 30.8, 32.0, 33.2, 34.4, 23.2, 35.4, 24.6, 31.0, 32.4, 33.8, 35.0];
+    const zs = [0.9, 0.6, 1.0, 0.6, 1.0, 2.0, 1.7, 2.6, 2.6, 2.9, 2.6, 2.9];
     return { p: L(1, xs[i], 0, zs[i]), assis: false };
   }
   if (s === 5 || s === 6 || (s === 7 && T < e.cuts.s7pupitre)) {
@@ -988,6 +994,8 @@ export function villageois(d: DonneesB, T: number, i: number): Act | null {
     }
     if (T >= e.chaque) face = F("normal", "inquiet", "o", [0, 0]);
     if (T >= e.le7) face = F("normal", "haut", "sourire", [0, 0]);
+    // « …devient maire. » : « ooooh » de la foule
+    if (T >= e.celui + 0.6 && T < e.tuVeux) face = F("rond", "haut", "o", [0, 0]);
     if (T >= e.oui7 + 0.2) {
       cible = [m[0], 2.2, m[2]];
       face = F("joie", "haut", "beant", [0, 0]);

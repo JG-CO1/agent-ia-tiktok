@@ -185,16 +185,17 @@ function costumeRadis(L: Liste, B: M4, morsures: number): void {
   bx(L, [0.02, -0.78, -0.02], [0.16, 0.14, 0.16], "#F4EEE8", "lisse", undefined, B);
   bx(L, [0.04, -0.88, -0.04], [0.07, 0.1, 0.07], "#F4EEE8", "lisse", undefined, B);
   // morsures de la chèvre : chair blanche apparente, bord dentelé
+  // (côté gauche de l'image, face caméra : là où la chèvre broute)
   const bouts: Array<[V3, number]> = [
-    [[0.44, -0.32, 0.58], 0.3],
-    [[0.2, -0.42, 0.66], -0.2],
-    [[0.6, -0.12, 0.5], 0.6],
-    [[0.34, -0.5, 0.42], 0.1],
+    [[-0.44, -0.32, 0.58], -0.3],
+    [[-0.2, -0.42, 0.66], 0.2],
+    [[-0.6, -0.12, 0.5], -0.6],
+    [[-0.34, -0.5, 0.42], -0.1],
   ];
   for (let i = 0; i < Math.min(4, morsures); i++) {
     const [p, r] = bouts[i];
-    bx(L, p, [0.26, 0.2, 0.08], "#FBF4EE", "mat", [0, 0.5, r], B);
-    for (let k = 0; k < 3; k++) bx(L, [p[0] - 0.09 + k * 0.09, p[1] + 0.11, p[2] + 0.01], [0.07, 0.05, 0.08], C.radisF, "lisse", [0, 0.5, r], B);
+    bx(L, p, [0.26, 0.2, 0.08], "#FBF4EE", "mat", [0, -0.5, r], B);
+    for (let k = 0; k < 3; k++) bx(L, [p[0] - 0.09 + k * 0.09, p[1] + 0.11, p[2] + 0.01], [0.07, 0.05, 0.08], C.radisF, "lisse", [0, -0.5, r], B);
   }
 }
 /** Les feuilles du radis, en couronne sur la tête. */
@@ -303,7 +304,8 @@ export function figure(L: Liste, a: Act, T = 0): void {
           for (const x of [0.28, -0.28]) bx(L, [x, 0.55, cost ? 0.05 : 0.0], [0.08, 1.05, cost ? 1.62 : 1.04], "#6A4426", "mat", undefined, Tq);
         }
         if (inv.baguette) baguette(L, tr(Tq, [cost ? 0.84 : 0.55, 0.55, 0.18], [0.35, 0, 1.15]), 1.15);
-        if (inv.sac > 0) sac(L, tr(repereMain(a.p, a.ry, a.pose, "d", ech, a.rx ?? 0), [0, -0.05, 0.05]), inv.sac);
+        // en costume (jour 5), le sac de croissants pend aux sangles de la tour de tomes : devant, il masquait la chèvre qui broute
+        if (inv.sac > 0) sac(L, cost ? tr(Tq, [-0.5, 0.1, -0.62], [0, PI / 2, 0]) : tr(repereMain(a.p, a.ry, a.pose, "d", ech, a.rx ?? 0), [0, -0.05, 0.05]), inv.sac);
       }
       objet(L, a, "d", a.droite);
       break;
@@ -436,7 +438,7 @@ export function figureChevre(L: Liste, c: Chevre, T: number): void {
   bx(L, [0, 0.12, 0.02], [0.26, 0.34, 0.26], CR, "mat", [-0.3, 0, 0], N);
   const Hd = tr(N, [0, 0.32, 0.18]);
   bx(L, [0, 0, 0], [0.48, 0.44, 0.42], CR, "mat", undefined, Hd);
-  bx(L, [0, -0.1, 0.24], [0.32, 0.22, 0.14], "#F7D6D0", "mat", undefined, Hd);
+  // (le museau, les narines et la bouche sont peints sur la face : contrôle du rendu, une boîte rose les masquait comme un masque)
   // mâchoire qui mâchouille
   bx(L, [(c.mache - 0.5) * 0.04, -0.21 - 0.03 * c.mache - 0.05 * c.bele, 0.2], [0.26, 0.06, 0.16], "#EAD8C8", "mat", undefined, Hd);
   pq(L, [0, 0.0, 0.212], [0.48, 0.44], texChevre(c.yeux, c.regard, c.mache, c.bele), { M: Hd });
