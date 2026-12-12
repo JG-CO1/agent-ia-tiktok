@@ -549,9 +549,10 @@ export function inspecteur(d: DonneesC, T: number): Act {
     if (T >= e.trois3) face = F("rond", "inquiet", "pince", [0.4, 0.6], { sueur: true });
     if (T >= e.jai3 - 0.05) {
       // « J'ai un stylo noir ! » : il le brandit
-      droite = "stylo";
+      // brandi de la main GAUCHE : côté caméra dans le contrechamp « vu du guichet »
+      gauche = T < e.alors3 + 0.3 ? "stylo" : gauche;
       face = F("grand", "haut", ouv ? "beant" : "grand_sourire", [0, 0]);
-      pose = { ...pose, bd: mixM(pose.bd, [-2.5, -0.1, -0.4], fen(T, e.jai3 - 0.05, e.jai3 + 0.12, e.alors3 + 0.2, e.alors3 + 0.45)) };
+      pose = { ...pose, bg: mixM(pose.bg, [-2.5, -0.1, -0.4], fen(T, e.jai3 - 0.05, e.jai3 + 0.12, e.alors3 + 0.2, e.alors3 + 0.45)) };
       rouge = 0;
     }
     if (T >= e.alors3 + 0.1) {

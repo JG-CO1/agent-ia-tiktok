@@ -157,7 +157,7 @@ export const PLANS_COMMISSARIAT = [
   P("s1p3", "« Prenez un ticket. » L'agente ne lève pas les yeux", 0, 15, (c) => {
     // longue focale depuis le fond de la salle : l'inspecteur traverse le champ en trombe (gag), l'agente ne bouge pas
     const t = tete(c, "accueil");
-    const pos: V3 = [mel(-0.6, -0.3, lisse(c.p)), 2.55, -2.35];
+    const pos: V3 = [mel(-0.6, -0.3, lisse(c.p)), 2.55, -1.95];
     return S(viser(pos, t, 30, 0.5, 0.42), { focus: dist(pos, t), ouverture: 0.0005, flou: 0.004 });
   }),
   P("s1p4", "La machine : « Ticket quatre-vingt-sept. Attente : trois heures. »", 0, 18, (c) => surMachine(c, 0)),
@@ -232,7 +232,7 @@ export const PLANS_COMMISSARIAT = [
   P("s6p8", "« Ticket inspecteur Martin. Vous serez reçu par vous-même dans six heures. »", 5, 40, (c) => surMachine(c, 6)),
 
   // ================================================================ 7 — L'ATTENTE
-  P("s7p1", "« On a le temps. » Il s'effondre sur la chaise à côté du braqueur", 6, 0, (c) => large(c, [mel(2.7, 2.5, lisse(c.p)), 2.3, -2.6], [-0.2, 1.7, -4.9], 38, { sy: 0.44 })),
+  P("s7p1", "« On a le temps. » Il s'effondre sur la chaise à côté du braqueur", 6, 0, (c) => large(c, [mel(0.7, 0.4, lisse(c.p)), 3.0, 1.0], [-0.3, 1.5, -4.7], 40, { sy: 0.46 })),
   P("s7p2", "« Et toi, tu aurais tenu combien de tickets ? » Sous l'écran « N° 2 »", 6, 4, (c) => {
     const k = lisse(c.p);
     return large(c, [0.15, mel(2.5, 2.4, k), mel(2.0, 0.8, k)], [-0.2, 2.6, -5.0], 40, { sy: 0.47 });

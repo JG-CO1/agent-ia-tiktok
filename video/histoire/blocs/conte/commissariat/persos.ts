@@ -77,8 +77,10 @@ function objet(L: Liste, a: Act, cote: "g" | "d", quoi: Act["droite"]): void {
     case "stylo":
     case "stylobleu": {
       const S = tr(M, [0, -0.1, 0.1], [-0.3, 0, 0]);
-      bx(L, [0, -0.12, 0], [0.05, 0.42, 0.05], quoi === "stylo" ? C.noir : "#1F4FBF", "lisse", undefined, S);
-      bx(L, [0, 0.1, 0], [0.06, 0.05, 0.06], "#D8D8D8", "metal", undefined, S);
+      // le stylo noir de l'inspecteur est brandi comme une preuve : plus gros, lisible en gros plan
+      const g = quoi === "stylo" ? 1.8 : 1;
+      bx(L, [0, -0.12 * g, 0], [0.05 * g, 0.42 * g, 0.05 * g], quoi === "stylo" ? C.noir : "#1F4FBF", "lisse", undefined, S);
+      bx(L, [0, 0.1 * g, 0], [0.06 * g, 0.05 * g, 0.06 * g], "#D8D8D8", "metal", undefined, S);
       break;
     }
     case "livre": {
