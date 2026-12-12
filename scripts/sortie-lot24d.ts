@@ -48,7 +48,7 @@ const tmp = fs.mkdtempSync(path.join(path.resolve("histoires/sorties", id), "pla
 const N = 24;
 for (let i = 0; i < N; i++) {
   const t = 0.3 + ((d - 0.6) * i) / (N - 1);
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", t.toFixed(2), "-i", MP4, "-frames:v", "1", "-vf", `scale=270:480,drawtext=text='${tc(t)}':x=8:y=8:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.7`, path.join(tmp, `p${String(i).padStart(2, "0")}.png`)]);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", t.toFixed(2), "-i", MP4, "-frames:v", "1", "-vf", `scale=270:480,drawtext=text='${tc(t).replace(":", "\\:")}':x=8:y=8:fontsize=24:fontcolor=yellow:box=1:boxcolor=black@0.7`, path.join(tmp, `p${String(i).padStart(2, "0")}.png`)]);
 }
 execFileSync("ffmpeg", ["-v", "error", "-y", "-i", path.join(tmp, "p%02d.png"), "-vf", "tile=6x4:padding=6:color=white", "-q:v", "3", path.join(OUT, "planche_contact.jpg")]);
 fs.rmSync(tmp, { recursive: true, force: true });
