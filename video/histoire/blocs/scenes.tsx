@@ -160,6 +160,9 @@ import { preparer as preparerCommissariat } from "./conte/commissariat/mise";
 import { MondeBourgoui, cielBourgoui } from "./conte/bourgoui/Decor";
 import { sonsBourgoui } from "./conte/bourgoui/sons";
 import { preparer as preparerBourgoui } from "./conte/bourgoui/mise";
+import { MondePoirville, cielPoirville } from "./conte/poirville/Decor";
+import { sonsPoirville } from "./conte/poirville/sons";
+import { preparer as preparerPoirville } from "./conte/poirville/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -220,6 +223,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   plage: { Monde: MondePlage, ciel: cielPlage, sons: sonsPlage, preparer: preparerPlage },
   commissariat: { Monde: MondeCommissariat, ciel: cielCommissariat, sons: sonsCommissariat, preparer: preparerCommissariat },
   bourgoui: { Monde: MondeBourgoui, ciel: cielBourgoui, sons: sonsBourgoui, preparer: preparerBourgoui },
+  poirville: { Monde: MondePoirville, ciel: cielPoirville, sons: sonsPoirville, preparer: preparerPoirville },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 
