@@ -26,7 +26,9 @@ export type HabillageSpec = {
   /** « groupes » : 1 à 3 mots jaunes ; « mot » (défaut du moteur) : un seul mot blanc */
   sous_titres?: "groupes" | "mot";
   punch?: boolean;
-  effets?: Array<{ type: "billets" | "confettis"; duree?: number } & Repere>;
+  effets?: Array<{ type: "billets" | "confettis" | "poires"; duree?: number } & Repere>;
+  /** mots affichés environ 1,3 fois plus gros (mots-clés du gag : « POIRE », « ALARME »…) */
+  mots_geants?: string[];
 };
 
 const ETROIT = "IÎÏ'’.,!:;?";
@@ -108,7 +110,9 @@ const couleur = (spec: { mots_jaunes?: string[]; mots_rouges?: string[] }, texte
   return JAUNE;
 };
 
-export const SousTitresGroupes: React.FC<{ groupes: Groupe[]; t: number; y: number; spec: { mots_jaunes?: string[]; mots_rouges?: string[] } }> = ({ groupes, t, y, spec }) => {
+const GEANT = 1.32;
+export const SousTitresGroupes: React.FC<{ groupes: Groupe[]; t: number; y: number; spec: { mots_jaunes?: string[]; mots_rouges?: string[] }; geants?: string[] }> = ({ groupes, t, y, spec, geants }) => {
+  const estGeant = (texte: string) => !!geants?.some((m) => nrm(m) === nrm(texte));
   const { fps } = useVideoConfig();
   let i = -1;
   for (let k = 0; k < groupes.length; k++) if (t >= groupes[k].debut - 0.02) i = k;
@@ -117,8 +121,8 @@ export const SousTitresGroupes: React.FC<{ groupes: Groupe[]; t: number; y: numb
   const finVisible = Math.min(groupes[i + 1]?.debut ?? Infinity, g.fin + 0.5);
   if (t > finVisible) return null;
   // taille fixée sur le groupe entier (la mise en page ne bouge pas quand les mots apparaissent)
-  const em = largeurEm(g.mots.map((m) => m.texte).join(" "));
-  const taille = Math.round(Math.max(88, Math.min(138, 960 / Math.max(1, em))));
+  const em = g.mots.reduce((a, m, k) => a + largeurEm(m.texte) * (estGeant(m.texte) ? GEANT : 1) + (k ? 0.28 : 0), 0);
+  const taille = Math.round(Math.max(80, Math.min(138, 960 / Math.max(1, em))));
   return (
     <div style={{ position: "absolute", left: 50, right: 50, top: y, height: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", columnGap: taille * 0.26, rowGap: 0, maxWidth: 980 }}>
@@ -133,7 +137,7 @@ export const SousTitresGroupes: React.FC<{ groupes: Groupe[]; t: number; y: numb
               style={{
                 fontFamily: DISPLAY,
                 fontWeight: 900,
-                fontSize: taille * (c !== JAUNE ? 1.06 : 1),
+                fontSize: taille * (estGeant(m.texte) ? GEANT : c !== JAUNE ? 1.06 : 1),
                 lineHeight: 1.02,
                 letterSpacing: -1,
                 color: c,
@@ -229,10 +233,10 @@ function hasard(seed: number) {
   };
 }
 const COULEURS = ["#FF3B30", "#FFD60A", "#34C759", "#0A84FF", "#FF9F0A", "#BF5AF2", "#FF6FB5"];
-const Pluie: React.FC<{ type: "billets" | "confettis"; age: number; duree: number; seed: number }> = ({ type, age, duree, seed }) => {
+const Pluie: React.FC<{ type: "billets" | "confettis" | "poires"; age: number; duree: number; seed: number }> = ({ type, age, duree, seed }) => {
   if (age < 0 || age > duree + 1.6) return null;
   const rnd = hasard(seed);
-  const n = type === "billets" ? 30 : 120;
+  const n = type === "billets" ? 30 : type === "poires" ? 26 : 120;
   const fondu = 1 - k01((age - duree) / 0.5);
   const items: React.ReactNode[] = [];
   for (let i = 0; i < n; i++) {
@@ -250,6 +254,17 @@ const Pluie: React.FC<{ type: "billets" | "confettis"; age: number; duree: numbe
           <div style={{ width: 36, height: 36, borderRadius: 18, border: "4px solid #2E7D32", background: "#B7E6B1" }} />
           <span style={{ position: "absolute", left: 8, top: 2, fontFamily: DISPLAY, fontWeight: 900, fontSize: 18, color: "#1F5E22" }}>100</span>
           <span style={{ position: "absolute", right: 8, bottom: 2, fontFamily: DISPLAY, fontWeight: 900, fontSize: 18, color: "#1F5E22" }}>100</span>
+        </div>,
+      );
+    } else if (type === "poires") {
+      // poire dessinée (deux disques + queue + feuille), originale, sans marque
+      const k = 0.8 + rnd() * 0.5;
+      items.push(
+        <div key={i} style={{ position: "absolute", left: x, top: y, width: 90 * k, height: 120 * k, rotate: `${(rot0 % 60) - 30 + vr * 0.15 * a}deg`, opacity: fondu }}>
+          <div style={{ position: "absolute", left: "8%", top: "34%", width: "84%", height: "64%", borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #E8F07A, #A9C43A 70%, #7E9A22)", border: "4px solid #4E6315" }} />
+          <div style={{ position: "absolute", left: "24%", top: "12%", width: "52%", height: "46%", borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #EEF48C, #B2CC40 75%)", border: "4px solid #4E6315", borderBottom: "none" }} />
+          <div style={{ position: "absolute", left: "47%", top: "0%", width: "7%", height: "18%", background: "#6B4423", borderRadius: 4 }} />
+          <div style={{ position: "absolute", left: "54%", top: "4%", width: "26%", height: "12%", background: "#3FA34D", borderRadius: "0 80% 0 80%" }} />
         </div>,
       );
     } else {

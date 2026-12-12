@@ -212,7 +212,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
       {!miniature && hab && <Habillage h={hab} spec={spec} minutage={minutage} t={t} />}
-      {!miniature && groupes && cloture < 0.01 && <SousTitresGroupes groupes={groupes} t={t} y={yST} spec={spec} />}
+      {!miniature && groupes && cloture < 0.01 && <SousTitresGroupes groupes={groupes} t={t} y={yST} spec={spec} geants={hab?.mots_geants} />}
       {!miniature && !groupes && motVisible && mot && cloture < 0.01 && <Mot texte={mot.texte} age={frame - Math.round(mot.debut * fps)} y={yST} couleur={couleurMot(spec, mot.texte)} fort={motFort(mot.texte)} />}
 
       {/* Question finale : reste à l'écran après le dernier mot (même style que les sous-titres, sans bandeau) */}
