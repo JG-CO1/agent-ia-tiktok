@@ -189,8 +189,8 @@ function construire(mot: MotFn): Scenario {
     ["c4", coeq(4), [[t.debut - 0.5, -25, -15, "course"], [arr, -8, -12, "debout"]]],
     ["a1", adv(1), [[t.debut - 0.5, 12, 4, "course"], [t.passe, 24, 2, "course"], [k1 + 0.3, 33.4, -0.6, "debout", PI / 2]], "hanches"],
     ["a2", adv(2), [[t.debut - 0.5, 36, -6, "course"], [t.passe, 38, -4, "course"], [k1 + 0.4, 40, -2.6, "debout", PI / 2]], "tetebasse"],
-    ["a3", adv(3), [[t.debut - 0.5, 30, 12, "course"], [k1, 34, 9, "debout", PI / 2]], "tetebasse"],
-    ["a4", adv(4), [[t.debut - 0.5, 5, -12, "course"], [t.passe, 20, -9, "course"], [arr, 26, -6, "debout", PI / 2]], "hanches"],
+    ["a3", adv(3), [[t.debut - 0.5, 38, 7, "course"], [k1, 37, 7.5, "debout", PI / 2]], "tetebasse"],
+    ["a4", adv(4), [[t.debut - 0.5, 5, -12, "course"], [t.passe, 20, -9, "course"], [arr, 22, -10, "debout", PI / 2]], "hanches"],
     ["a5", adv(5), [[t.debut - 0.5, 0, 18, "course"], [k1, 15, 14, "debout", PI / 2]]],
   ];
   for (const [id, tenue, pts, fin] of fig) {

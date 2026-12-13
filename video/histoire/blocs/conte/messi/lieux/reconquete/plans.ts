@@ -38,12 +38,12 @@ export const PLANS: PlanLongue[] = [
   // B01 · « La réponse arrive en 2021. »
   PL(L, "s05pB01", "Décor : un grand stade ovale de nuit (deux anneaux de gradins, toit en anneau blanc, projecteurs), pelouse rayée | Personnages : les deux équipes à leur poste avant le coup d'envoi, immobiles (ciel / blanc contre jaune / vert) | Action : le ballon attend seul sur le point central | Caméra : départ au ras du ballon, puis grue qui s'élève et recule | Lumière : projecteurs blancs, brume | Effets : faisceaux, flashs | Son : rumeur de stade, souffle", S, 0, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([5.5, 1.1, 8.5], [15, 8.5, 24], k), [0, mel(0.6, 1.4, k), 0], mel(40, 46, k), 0.5, 0.5), "mara", { entree: 0.4, vignette: 0.34 });
+    return E(c, viser(mel3([0.6, 1.1, -8.5], [2, 9, -25], k), [0, mel(0.6, 1.4, k), 0], mel(40, 46, k), 0.5, 0.5), "mara", { entree: 0.4, vignette: 0.34 });
   }),
   // B02 · « En finale de la Copa América, l'Argentine affronte le Brésil, au Maracanã. »
   PL(L, "s05pB02", "Décor : le grand stade ovale de nuit vu d'en haut, gradins bleus et jaunes, tribunes à moitié pleines (supporters en jaune / vert et ciel / blanc), collines sombres et ville au loin | Personnages : les deux équipes en jeu (ciel / blanc contre jaune / vert), silhouettes génériques | Action : la finale commence | Caméra : grue aérienne qui plonge lentement vers la pelouse | Lumière : projecteurs, faisceaux dans la brume | Effets : titre « MARACANÃ 2021 », flashs | Son : foule, sifflet du coup d'envoi", S, 5, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([70, 58, 128], [40, 30, 92], k), mel3([4, 2, 0], [10, 1.5, 0], k), mel(50, 46, k), 0.5, 0.52), "mara", { vignette: 0.32 });
+    return E(c, viser(mel3([56, 92, 118], [36, 32, 86], k), mel3([4, 2, 0], [10, 1.5, 0], k), mel(50, 46, k), 0.5, 0.52), "mara", { vignette: 0.32 });
   }),
   // B03 · « À la vingt-deuxième minute, Ángel Di María marque. Un à zéro. »
   PL(L, "s05pB03", "Décor : la pelouse de nuit, le but et son filet, les tribunes floues | Personnages : un coéquipier-silhouette générique (ciel / blanc, sans numéro) qui reçoit une longue passe, file au but et lobe le gardien jaune qui sort ; un défenseur qui ne le rattrape pas | Action : le but à la 22e minute | Caméra : travelling latéral qui court avec l'attaquant jusqu'au but | Lumière : projecteurs | Effets : tableau « 22' » puis « 1 – 0 », le filet qui ondule | Son : longue passe, frappe, filet, explosion de la foule", S, 17, (c) => {
@@ -57,23 +57,23 @@ export const PLANS: PlanLongue[] = [
   PL(L, "s05pB04", "Décor : la pelouse au centre du stade de nuit, tribunes debout | Personnages : Messi (capitaine, ciel / blanc, brassard blanc, plus petit que les autres) qui tombe à genoux, bras levés vers le ciel ; ses coéquipiers qui accourent et l'entourent ; les adversaires jaune / vert abattus | Action : coup de sifflet final, la délivrance | Caméra : orbite lente autour de Messi à genoux, plan moyen en pied | Lumière : projecteurs, flashs | Effets : titre « 28 ANS » | Son : trois coups de sifflet, rugissement de la foule", S, 28, (c) => {
     const k = lisse(c.p);
     const g: V3 = [GENOUX[0], 0, GENOUX[1]];
-    return E(c, viser(orbite(g, mel(12.5, 10, k), mel(1.05, 0.55, k), mel(4.2, 3.4, k)), [g[0], 1.7, g[2]], 42, 0.5, 0.52), "mara", { vignette: 0.34 });
+    return E(c, viser(orbite(g, mel(13, 11, k), mel(1.05, 0.55, k), mel(5.4, 6.6, k)), [g[0], 1.4, g[2]], 42, 0.5, 0.52), "mara", { vignette: 0.34 });
   }),
   // B05 · « … et Messi, son capitaine, gagne enfin son premier grand titre avec la sélection. »
   PL(L, "s05pB05", "Décor : le centre de la pelouse, tribunes debout, confettis ciel / blanc / or | Personnages : Messi porté sur les épaules de deux coéquipiers, une coupe dorée générique levée à deux mains ; les autres sautent autour | Action : le capitaine porté en triomphe | Caméra : contre-plongée en orbite lente autour du groupe | Lumière : projecteurs, flashs | Effets : confettis, reflets dorés | Son : ovation, confettis", S, 38, (c) => {
     const k = lisse(c.p);
     const g: V3 = [GENOUX[0], 0, GENOUX[1]];
-    return E(c, viser(orbite(g, mel(14, 12, k), mel(0.25, -0.35, k), mel(2.0, 2.6, k)), [g[0], 3.6, g[2]], 46, 0.5, 0.46), "mara", { vignette: 0.32 });
+    return E(c, viser(orbite(g, mel(16.5, 14.5, k), mel(0.25, -0.35, k), mel(3.0, 3.6, k)), [g[0], 3.4, g[2]], 46, 0.5, 0.44), "mara", { vignette: 0.32 });
   }),
   // B06 · « Quelques semaines plus tard, un autre bouleversement : en août 2021… »
   PL(L, "s05pB06", "Décor : le grand stade bleu / grenat (trois anneaux en aplats unis, aucune inscription) totalement vide, en plein jour, ciel d'été | Personnages : aucun ; le ballon seul sur le point central | Action : le silence du stade vide | Caméra : grue lente au-dessus des gradins vides qui descend vers la pelouse | Lumière : soleil d'août, ombres du toit | Effets : titre « AOÛT 2021 » | Son : vent dans les gradins, oiseaux", S, 51, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([46, 44, 124], [14, 16, 66], k), mel3([0, 6, 0], [0, 1, 0], k), mel(52, 46, k), 0.5, 0.5), "vide", { vignette: 0.26 });
+    return E(c, viser(mel3([30, 95, 88], [12, 16, 64], k), mel3([0, 6, 0], [0, 1, 0], k), mel(52, 46, k), 0.5, 0.5), "vide", { vignette: 0.26 });
   }),
   // B07 · « … le FC Barcelone annonce que Messi quitte le club, à cause des règles d'inscription des joueurs… »
   PL(L, "s05pB07", "Décor : un vestiaire (carrelage, casiers en bois, murs bleu nuit et grenat, néons), un carton sur le banc | Personnages : Messi en costume sombre qui vide son casier : un maillot, une tenue pliée, un cadre, des chaussures ; il garde le ballon | Action : il quitte le club | Caméra : travelling latéral lent, plan moyen en pied | Lumière : néons froids | Effets : aucun | Son : néons, objets posés dans le carton, porte du casier", S, 62, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-7.2, 4.6, 3.6], [-5.4, 4.3, 2.0], k), [CASIER[0] + 0.6, 2.2, CASIER[2] + 1.6], 44, 0.5, 0.5), "vest", { vignette: 0.4 });
+    return E(c, viser(mel3([-8.2, 3.8, 5.4], [-6.0, 3.6, 4.2], k), [CASIER[0] + 0.8, 1.8, CASIER[2] + 1.8], 46, 0.5, 0.5), "vest", { vignette: 0.4 });
   }),
   // B08 · « Après dix-sept saisons en équipe première… »
   PL(L, "s05pB08", "Décor : la pelouse du grand stade vide en plein jour, gradins bleus et grenat vides | Personnages : Messi en costume qui traverse seul la pelouse vers le tunnel, s'arrête et se retourne vers les tribunes ; le ballon reste au point central | Action : le dernier regard après dix-sept saisons | Caméra : lent travelling arrière devant lui, puis il se retourne vers nous | Lumière : soleil de fin d'après-midi | Effets : aucun | Son : vent, pas sur la pelouse", S, 74, (c) => {
@@ -91,7 +91,7 @@ export const PLANS: PlanLongue[] = [
   PL(L, "s05pB10", "Décor : un stade de nuit aux sièges rouges, une grande arche blanche au-dessus du toit, foule ciel / blanc et bleue | Personnages : Messi (ciel / blanc, brassard) qui dribble deux défenseurs en bleu génériques et sert un coéquipier-silhouette qui marque | Action : la finale de 2022 | Caméra : grue qui plonge du ciel vers le jeu en suivant Messi | Lumière : projecteurs, arche éclairée | Effets : titre « WEMBLEY — JUIN 2022 » | Son : foule, ballon frappé, filet", S, 93, (c) => {
     const k = lisse(c.p);
     const lm = acteur(c, "reconquete.wem.lm")?.p ?? [10, 0, 10];
-    return E(c, viser(mel3([4, 62, -120], [10, 22, -62], k), [mel(lm[0], lm[0] + 6, k), 1.5, lm[2]], mel(56, 46, k), 0.5, 0.56), "wem", { vignette: 0.32 });
+    return E(c, viser(mel3([4, 100, -90], [10, 22, -62], k), [mel(lm[0], lm[0] + 6, k), 1.5, lm[2]], mel(56, 46, k), 0.5, 0.56), "wem", { vignette: 0.32 });
   }),
   // B11 · « … trois à zéro et remporte la Finalissima. »
   PL(L, "s05pB11", "Décor : la pelouse de nuit sous la grande arche blanche, tribunes en liesse | Personnages : Messi (ciel / blanc, brassard) qui lève une coupe dorée générique au milieu de ses coéquipiers qui sautent ; les adversaires bleus, mains sur les hanches | Action : la victoire « 3 – 0 », la Finalissima | Caméra : orbite lente en contre-plongée autour du groupe, l'arche en fond | Lumière : projecteurs, flashs | Effets : tableau « 3 – 0 », titre « FINALISSIMA », confettis | Son : ovation, confettis", S, 101, (c) => {

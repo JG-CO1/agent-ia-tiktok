@@ -109,8 +109,22 @@ const Pluie: React.FC<{ e: EtatConte; Tp: number; k: number; ralenti: boolean }>
 };
 
 // ------------------------------------------------------------------ écran géant
-const Ecran: React.FC<{ e: EtatJeu }> = ({ e }) => {
-  const tex = texDynamique("messi-epreuves-ecran", EW, EH, e.ecran, dessinerEcran);
+/** L'écran est-il ENTIÈREMENT dans l'image 16:9 ? Sinon il passe en veille (aucun texte coupé au bord du cadre). */
+function ecranEntier(c: EtatConte): boolean {
+  const cam = new THREE.PerspectiveCamera(c.cam.fov, 16 / 9, 0.1, 3000);
+  cam.position.set(...c.cam.pos);
+  cam.lookAt(...c.cam.look);
+  cam.updateMatrixWorld();
+  for (const [dy, dz] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+    const v = new THREE.Vector3(ECRAN[0] - 0.5, ECRAN[1] + (dy * ECRAN_H) / 2, ECRAN[2] + (dz * ECRAN_L) / 2).project(cam);
+    if (v.z > 1 || v.z < -1 || Math.abs(v.x) > 0.985 || Math.abs(v.y) > 0.985) return false;
+  }
+  return true;
+}
+const Ecran: React.FC<{ e: EtatJeu; c: EtatConte }> = ({ e, c }) => {
+  const tex = ecranEntier(c)
+    ? texDynamique("messi-epreuves-ecran", EW, EH, e.ecran, dessinerEcran)
+    : texDynamique("messi-epreuves-ecran-veille", EW, EH, { ca: e.ecran.ca, cb: e.ecran.cb, k: e.ecran.k }, dessinerEcran);
   const k = e.ecran.k ?? 1;
   return (
     <mesh position={[ECRAN[0] - 0.5, ECRAN[1], ECRAN[2]]} rotation={[0, -PI / 2, 0]}>
@@ -214,7 +228,7 @@ export const MondeEpreuves: React.FC<{ e: EtatConte; T: number; frame: number; d
           </group>
         );
       })}
-      <Ecran e={j} />
+      <Ecran e={j} c={e} />
       {j.ville && (
         <>
           <ZoneNette g={ville().tours} t={[0.62, 0.68, 0.85]} />

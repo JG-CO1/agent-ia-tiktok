@@ -137,7 +137,7 @@ function construireQuartier(): ZonesQuartier {
   const e = new Batisseur(false);
   const l = new Batisseur(false);
   // sol de base (terre et herbe sèche), rue, trottoirs, bordures
-  for (let i = -8; i < 12; i++) for (let j = -8; j < 8; j++) fl(s, i * 25, i * 25 + 25, j * 25, j * 25 + 25, -0.02, ["#A8925E", "#9E8A58", "#A48F60"][(i * 7 + j * 3 + 90) % 3]);
+  for (let i = -8; i < 6; i++) for (let j = -8; j < 8; j++) fl(s, i * 25, i * 25 + 25, j * 25, j * 25 + 25, -0.02, ["#A8925E", "#9E8A58", "#A48F60"][(i * 7 + j * 3 + 90) % 3]);
   fl(s, -64, RAMBARDE_X - 8, -7, 7, 0.01, "#857B6C");
   for (let i = 0; i < 26; i++) fl(s, -60 + i * 8 + alea(i) * 3, -60 + i * 8 + alea(i) * 3 + 2 + alea(i + 3) * 2, -6 + alea(i + 5) * 8, -6 + alea(i + 5) * 8 + 2.5, 0.02, "#7A7062");
   for (const sz of [-1, 1]) {

@@ -15,10 +15,11 @@ import { ou } from "./jeu";
 const TT = (decor: string, persos: string, action: string, camera: string, lumiere: string, effets: string, son: string) =>
   `Décor : ${decor} | Personnages : ${persos} | Action/expressions : ${action} | Caméra : ${camera} | Lumière : ${lumiere} | Effets : ${effets} | Son : ${son}`;
 
-type Brume = "jour" | "berge" | "couchant" | "gris" | "med" | "soir";
+type Brume = "aerien" | "jour" | "berge" | "couchant" | "gris" | "med" | "soir";
 const BRUME: Record<Brume, [string, number, number]> = {
   jour: ["#EAD9B0", 70, 420],
-  berge: ["#F0CC94", 70, 460],
+  aerien: ["#EAD9B0", 140, 700],
+  berge: ["#F2D2A0", 90, 620],
   couchant: ["#E39A6C", 70, 420],
   gris: ["#7E808A", 30, 220],
   med: ["#BFD8D0", 40, 200],
@@ -53,17 +54,17 @@ export const PLANS: PlanLongue[] = [
   // ================================================================== scène 1 : Rosario
   PL("rosario", "s02p1", TT("vue aérienne d'un quartier de Rosario dans les années 1990 : maisons basses colorées, toits plats, arbres, terrain vague de terre, petit club grillagé, fleuve au loin", "des enfants qui jouent au loin sur le terrain vague", "cartons « ROSARIO — ARGENTINE » puis « 24 JUIN 1987 »", "grue aérienne qui descend lentement vers le quartier", "après-midi jaune et chaud, ciel bleu pâle", "éclat jaune qui s'efface (raccord avec la fin de l'introduction), poussière dorée", "ambiance de quartier, oiseaux, rumeur lointaine"), 1, 0, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-12, 52, -38], [12, 24, -14], k), mel3([46, 0, 20], [48, 0, 26], k), mel(52, 48, k), 0.5, 0.56), { flash: eclat(c, 0.9, 1) });
+    return E(c, viser(mel3([-12, 52, -38], [12, 24, -14], k), mel3([46, 0, 20], [48, 0, 26], k), mel(52, 48, k), 0.5, 0.56), { brume: "aerien", flash: eclat(c, 0.9, 1) });
   }),
   PL("rosario", "s02p2", TT("la rue du quartier, chaussée de terre, maisons colorées", "les deux grands frères (maillots unis vert et orange), trois amis, et le petit Lionel (maillot rouge), plus petit", "« deux grands frères… le petit Lionel les accompagne, sans avoir peur des plus grands » : passes entre les grands, le petit les suit, prend le ballon et dribble entre eux sans hésiter", "travelling latéral sur le trottoir, à hauteur d'enfant, qui suit le petit", "soleil chaud de l'après-midi, ombres courtes", "poussière soulevée par les pas", "passes, rires sans paroles, pas de course"), 1, 12, (c) => {
     const k = lisse(c.p);
     const lm = qui(c, "lm", [-14, 0, 2]);
-    return E(c, viser([mel(4, -13, k), mel(3.2, 2.6, k), 6.6], [mel(-14, lm[0] - 4, k), 1.2, 0.5], 48, 0.5, 0.5));
+    return E(c, viser([mel(12, -2, k), mel(5.0, 4.4, k), 3.0], [mel(-15, Math.min(-22, lm[0] + 2), k), 1.0, 0.5], 38, 0.5, 0.42));
   }),
   PL("rosario", "s02p3", TT("le petit club de quartier : terrain vert pâle, grillage, buvette au toit de tôle ; la rue derrière", "le petit Lionel (maillot rouge), trois tout-petits qui attendent leur tour, un entraîneur générique (survêtement bleu)", "« il commence à jouer à quatre ans, au club… et dans la rue, tout le temps » : slalom rapide entre les plots, ballon collé au pied", "grue au-dessus du grillage puis travelling latéral bas qui accompagne le slalom", "lumière chaude, herbe pâle", "poussière, ombres des plots", "petites touches de balle, ambiance de club"), 1, 36, (c) => {
     const k = lisse(c.p);
     const lm = qui(c, "lm", [-100, 0, 4]);
-    return E(c, viser([mel(-112, -86, k), mel(7.5, 3.0, k), mel(30, 15.5, k)], [mel(-104, lm[0], 0.4 + 0.6 * k), 1.1, 3.5], mel(50, 46, k), 0.5, 0.5));
+    return E(c, viser([mel(-112, -88, k), mel(7.5, 3.6, k), mel(30, 19.5, k)], [mel(-104, lm[0], 0.4 + 0.6 * k), 1.1, 4], mel(50, 44, k), 0.5, 0.42));
   }),
   PL("rosario", "s02p4", TT("le petit club, terrain vert pâle", "sept garçons plus âgés (maillots blancs génériques) en rang ; un entraîneur", "« un jour, il manque un joueur dans une équipe de garçons plus âgés » : un trou dans le rang, le ballon posé dans le vide ; l'entraîneur s'approche et montre la place vide", "lent travelling avant face au rang", "lumière chaude", "ombres portées", "ambiance de terrain"), 1, 58, (c) => {
     const k = lisse(c.p);
@@ -71,13 +72,13 @@ export const PLANS: PlanLongue[] = [
   }),
   PL("rosario", "s02p5", TT("devant le portail grillagé du petit club", "la grand-mère (cheveux gris, gilet), l'entraîneur générique, le petit Lionel à côté, son ballon au pied", "« sa grand-mère demande à l'entraîneur de le faire jouer » : elle parle avec un geste ouvert de la main (aucune bulle), l'entraîneur croise les bras puis écoute", "plan moyen en léger arc autour du groupe", "lumière chaude de fin d'après-midi", "grillage en avant-plan flou", "ambiance de terrain, pas de dialogue audible"), 1, 71, (c) => {
     const k = lisse(c.p);
-    return E(c, viser([mel(-58.5, -61.5, k), mel(2.9, 2.6, k), mel(14.5, 13, k)], [-65.6, 1.55, 4.6], 44, 0.5, 0.45));
+    return E(c, viser([mel(-53.5, -55.5, k), mel(3.0, 2.7, k), mel(12.5, 10.5, k)], [-65.8, 1.5, 4.8], 42, 0.5, 0.44));
   }),
   PL("rosario", "s02p6", TT("le petit club, terrain vert pâle", "le petit Lionel (maillot rouge) au milieu de garçons plus âgés (maillots blancs et orange), la grand-mère au bord du terrain", "« il joue bien » : il dribble trois grands qui plongent dans le vide, frappe et marque ; il lève les bras ; la grand-mère applaudit", "travelling latéral qui suit le dribble, puis la caméra s'élève en grue au moment du but", "lumière chaude", "poussière, filet qui gonfle", "dribble, frappe, filet, applaudissements légers"), 1, 82, (c) => {
     const k = lisse(c.p);
     const kb = lisse(Math.max(0, Math.min(1, (c.T - (ev(c).r1_joue + 2.6)) / 2.2)));
     const lm = qui(c, "lm", [-80, 0, 0]);
-    return E(c, viser([mel(-101, -79, k), mel(2.8, 8.5, kb), mel(13, 17, kb)], [mel(lm[0], -73, kb), 1.2, 0], mel(48, 52, kb), 0.5, 0.5));
+    return E(c, viser([mel(-101, -79, k), mel(3.4, 8.5, kb), mel(16, 18, kb)], [mel(lm[0], -73, kb), 1.2, 0], mel(48, 52, kb), 0.5, 0.44));
   }),
   PL("rosario", "s02p7", TT("terrain d'un club de jeunes de Rosario (générique) : pelouse verte, petite tribune de béton aux rangs rouges et noirs, pylônes d'éclairage, vestiaires", "le petit Lionel en maillot rouge et noir générique (sans écusson ni numéro), des coéquipiers en rouge et noir, un entraîneur", "« à huit ans, il rejoint les équipes de jeunes… un club de Rosario » : il reçoit une passe, dribble deux défenseurs et marque", "lent arc de caméra autour de l'action, à mi-hauteur", "après-midi lumineux", "filet qui gonfle, herbe", "passe, dribble, frappe, filet"), 1, 98, (c) => {
     const k = lisse(c.p);
@@ -85,7 +86,7 @@ export const PLANS: PlanLongue[] = [
     const r = mel(24, 19, k);
     const lm = qui(c, "lm8", [NW[0] + 18, 0, 0]);
     const ctr: V3 = [mel(NW[0] + 14, lm[0], 0.6), 1.2, 0];
-    return E(c, viser([ctr[0] + Math.sin(a) * r, mel(6.5, 4.2, k), Math.cos(a) * r], ctr, 48, 0.5, 0.5));
+    return E(c, viser([ctr[0] + Math.sin(a) * r, mel(6.5, 4.6, k), Math.cos(a) * r], ctr, 48, 0.5, 0.44));
   }),
   PL("rosario", "s02p8", TT("le terrain du club de jeunes ; à droite du rang, une toise sur pied sans chiffres", "sept enfants en maillots rouge et noir génériques alignés ; le petit Lionel, nettement plus petit que tous", "« il est nettement plus petit que les enfants de son âge » : travelling le long du rang, sa tête arrive à l'épaule des autres ; il baisse la tête", "travelling latéral lent face au rang, à hauteur d'enfant", "lumière douce d'après-midi", "aucun", "vent léger, rumeur de terrain"), 1, 115, (c) => {
     const k = lisse(c.p);
@@ -105,7 +106,7 @@ export const PLANS: PlanLongue[] = [
   }),
   PL("rosario", "s02p12", TT("la promenade au bord du fleuve, fin de journée : rambarde, lampadaires, eau scintillante, îles basses à l'horizon", "le petit Lionel (maillot rouge), de dos", "« pour continuer à grandir, et pour continuer à jouer, il va falloir trouver une autre solution » : il s'avance jusqu'à la rambarde et regarde l'horizon ; le ballon roule lentement vers l'eau", "travelling avant derrière l'enfant puis élévation vers l'horizon", "lumière dorée rasante, reflets sur l'eau", "scintillements sur l'eau, léger fondu en sortie", "clapotis, vent, oiseaux lointains"), 1, 184, (c) => {
     const k = lisse(c.p);
-    return E(c, viser([mel(133, 140, k), mel(3.0, 6.5, k), mel(4.6, 2.0, k)], [mel(150, 200, k), mel(1.5, 3.5, k), mel(1, 0, k)], mel(48, 52, k), 0.5, mel(0.5, 0.6, k)), { brume: "berge", sortie: 0.7, teinte: ["#F0A050", 0.12] });
+    return E(c, viser([mel(137, 140.5, k), mel(3.0, 6.0, k), -4.5], [mel(152, 230, k), mel(1.2, 2.0, k), -4.2], mel(46, 50, k), 0.5, mel(0.44, 0.62, k)), { brume: "berge", sortie: 0.7, teinte: ["#F0A050", 0.12] });
   }),
 
   // ================================================================== scène 6 : conclusion au coucher du soleil

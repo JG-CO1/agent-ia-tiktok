@@ -46,6 +46,8 @@ export type EtatJeu = {
   balles: Balle[];
   trainee?: V3[];
   ecran: EtatEcran;
+  /** bandeau de score fixé à la caméra (1 – 2 puis toute la finale) */
+  bandeau?: EtatEcran;
   filet: [number, number];
   foule: "assis" | "debout" | "bras";
   /** 0..1 : intensité de la fête (confettis, feux d'artifice, lumières dorées) */
@@ -147,6 +149,16 @@ function gardien(id: string, tenue: Tenue, T: number, t: Tir): Fig {
   const roulis = -s * t.cote * 1.45 * lisse(k);
   return fig(id, tenue, [x, haut, lat], ry, posePlongeon(k), 1.04, { gants: GANTS, emotion: "resolu", roulis, ombre: 0.3 });
 }
+/** Le gardien se relève après un plongeon (tirDe), puis se replace pour le tir suivant (tirVers) : pas de saut sec. */
+function gardienEnchaine(id: string, tenue: Tenue, T: number, tirDe: Tir, tirVers: Tir, tRel: number): Fig {
+  if (T < tRel) return gardien(id, tenue, T, tirDe);
+  const dur = 0.55;
+  if (T >= tRel + dur) return gardien(id, tenue, T, tirVers);
+  const k = lisse((T - tRel) / dur);
+  const a = gardien(id, tenue, tRel, tirDe);
+  const b = gardien(id, tenue, T, tirVers);
+  return { ...b, p: mel3(a.p, b.p, k), pose: melPose(a.pose, b.pose, k), roulis: (a.roulis ?? 0) * (1 - k), ombre: 0.3 };
+}
 const gonfle = (T: number, t: Tir): number => {
   if (t.arret) return 0;
   const d = T - t.tK - t.duree;
@@ -239,8 +251,7 @@ export function etatJeu(T: number, ev: Ev): EtatJeu {
       const tB: Tir = { tK: ev.qatar_tir20, de: [DM_B[0] + 0.8, R, DM_B[2] + 0.5], cible: [70.2, 1.6, 4.6], duree: 0.42, cote: -1, sens: 1 };
       F.push(tireurPen("qatar.lm", T_LM_ARG_CAPITAINE, E_LM, T, tA, poseCelebre(T, 0.4), { emotion: "sourire" }));
       // le gardien adverse : plongeon sur le penalty, revient sur sa ligne, plonge à nouveau
-      if (T < tA.tK + 1.0) F.push(gardien("qatar.g", G_ADV, T, tA));
-      else F.push(gardien("qatar.g", G_ADV, T, tB));
+      F.push(gardienEnchaine("qatar.g", G_ADV, T, tA, tB, tA.tK + 0.9));
       const dmT0 = tA.tK + 0.5;
       if (T > dmT0) F.push(tireurCourse("qatar.a7", T_ARG[7], ECH[7], T, tB, DM_A, dmT0, poseAvion(T * 9), { emotion: "sourire" }));
       e.balles.push({ p: balleTir(T, tA), roule: T > tA.tK ? 2.5 : 0, T });
@@ -259,7 +270,7 @@ export function etatJeu(T: number, ev: Ev): EtatJeu {
       const swap = t1b.tK + 0.45;
       if (T < swap) F.push(tireurPen("qatar.b1", T_BLEU[1], 1.05, T, t1b, poseCelebre(T, 1)));
       else F.push(tireurCourse("qatar.b1", T_BLEU[1], 1.05, T, t2b, MB2_A, swap, poseAvion(T * 9)));
-      F.push(gardien("qatar.ga", G_ARG, T, T < swap ? t1b : t2b));
+      F.push(gardienEnchaine("qatar.ga", G_ARG, T, t1b, t2b, t1b.tK + 0.5));
       e.balles.push({ p: balleTir(T, t1b), roule: T < t1b.tK + 1 ? 2 : 0, T });
       if (T >= swap) e.balles.push({ p: balleTir(T, t2b, { de: MB2_A, t0: swap }), roule: 2, T });
       e.filet = [T < swap ? gonfle(T, t1b) : gonfle(T, t2b), 0];
@@ -370,6 +381,10 @@ export function etatJeu(T: number, ev: Ev): EtatJeu {
       break;
     }
   }
+  // bandeau de score : le 1 – 2 du premier match, puis toute la finale (le score courant, toujours lisible)
+  if (tab === 3 && T >= ev.qatar_12 - 0.05) e.bandeau = { ca: C_ARG, cb: C_VERT, a: "1", b: "2", flash: fen(T, ev.qatar_12 - 0.05, ev.qatar_12 + 0.8, 0.2) };
+  if (tab >= 6 && tab <= 9) e.bandeau = e.ecran;
+  if (tab === 10 || tab === 11) e.bandeau = { ...e.ecran, a: e.ecran.a ?? "3", b: e.ecran.b ?? "3" };
   void SOCLE_A;
   void SOCLE_B;
   void G_VERT;

@@ -490,10 +490,10 @@ const Cartons: React.FC<{ e: EtatConte; T: number; ev: Ev; data: DonneesConte }>
   const lignes = ["UNE HISTOIRE.", "UN BALLON.", "UNE LÉGENDE."];
   return (
     <>
-      <Carton cam={e.cam} tex={texTexte("rosario-arg", ligne("ROSARIO — ARGENTINE", 116), 1400, 180)} aspect={1400 / 180} h={0.12} y={0.36} o={o1} s={1 + 0.04 * (1 - k01(T, ev.r1_debut + 0.5, ev.r1_debut + 1.5))} />
-      <Carton cam={e.cam} tex={texTexte("rosario-date", ligne("24 JUIN 1987", 96, "#FFE08A"), 1000, 180)} aspect={1000 / 180} h={0.1} y={0.5} o={o2} />
+      <Carton cam={e.cam} tex={texTexte("rosario-arg2", ligne("ROSARIO — ARGENTINE", 116), 2200, 180)} aspect={2200 / 180} h={0.085} y={0.36} o={o1} s={1 + 0.04 * (1 - k01(T, ev.r1_debut + 0.5, ev.r1_debut + 1.5))} />
+      <Carton cam={e.cam} tex={texTexte("rosario-date2", ligne("24 JUIN 1987", 96, "#FFE08A"), 1600, 180)} aspect={1600 / 180} h={0.075} y={0.47} o={o2} />
       {lignes.map((l, i) => (
-        <Carton key={l} cam={e.cam} tex={texTexte(`fin-${i}`, ligne(l, 120, i === 2 ? "#FFD45E" : "#FFFFFF"), 1300, 180)} aspect={1300 / 180} h={0.115} y={0.27 + i * 0.135} o={apparait(T, f0 + i * 0.9, fin + 1, 0.6)} s={1 + 0.05 * (1 - k01(T, f0 + i * 0.9, f0 + i * 0.9 + 1.2))} />
+        <Carton key={l} cam={e.cam} tex={texTexte(`fin2-${i}`, ligne(l, 120, i === 2 ? "#FFD45E" : "#FFFFFF"), 1800, 180)} aspect={1800 / 180} h={0.105} y={0.27 + i * 0.135} o={apparait(T, f0 + i * 0.9, fin + 1, 0.6)} s={1 + 0.05 * (1 - k01(T, f0 + i * 0.9, f0 + i * 0.9 + 1.2))} />
       ))}
     </>
   );

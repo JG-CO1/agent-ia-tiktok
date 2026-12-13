@@ -14,7 +14,7 @@ import {
   ECRAN, ECRAN_H, ECRAN_L, H_TOIT, LX, NR, bord, construireCoupe, construireDesert, construireFoule, construireSphere, construireStade,
   type EtatFoule, type Palette, type ZonesStade,
 } from "./stade";
-import { EH, EW, dessinerEcran, rapportLegende, texDynamique, texLegende } from "./toile";
+import { BH, BW, EH, EW, dessinerBandeau, dessinerEcran, rapportLegende, texDynamique, texLegende, type EtatEcran } from "./toile";
 import { Figures, Incrust, PI, PointsFn, alea } from "./outils";
 import { etatJeu, type EtatJeu } from "./jeu";
 import { ESC_X0, MARCHES, MARCHE_H, MARCHE_L, SOCLE_A, SOCLE_B, type Ev } from "./pos";
@@ -63,20 +63,41 @@ const ZoneNette: React.FC<{ g: THREE.BufferGeometry; t: Teinte }> = ({ g, t }) =
 );
 
 // ------------------------------------------------------------------ écrans géants (même état sur les deux)
-const Ecrans: React.FC<{ e: EtatJeu }> = ({ e }) => {
-  const tex = texDynamique("messi-dq-ecran", EW, EH, e.ecran, dessinerEcran);
+/** L'écran (centre en x = sx · (ECRAN − 0,5)) est-il ENTIÈREMENT dans l'image 16:9 ? Sinon il passe en veille (aucun texte coupé au bord du cadre). */
+function ecranEntier(c: EtatConte, sx: number): boolean {
+  const cam = new THREE.PerspectiveCamera(c.cam.fov, 16 / 9, 0.1, 3000);
+  cam.position.set(...c.cam.pos);
+  cam.lookAt(...c.cam.look);
+  cam.updateMatrixWorld();
+  const x = sx * (ECRAN[0] - 0.5);
+  for (const [dy, dz] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+    const v = new THREE.Vector3(x, ECRAN[1] + (dy * ECRAN_H) / 2, ECRAN[2] + (dz * ECRAN_L) / 2).project(cam);
+    if (v.z > 1 || v.z < -1 || Math.abs(v.x) > 0.985 || Math.abs(v.y) > 0.985) return false;
+  }
+  return true;
+}
+const Ecrans: React.FC<{ e: EtatJeu; c: EtatConte }> = ({ e, c }) => {
+  const plein = texDynamique("messi-dq-ecran", EW, EH, e.ecran, dessinerEcran);
+  const veille = texDynamique("messi-dq-ecran-veille", EW, EH, { ca: e.ecran.ca, cb: e.ecran.cb }, dessinerEcran);
   return (
     <>
       <mesh position={[ECRAN[0] - 0.5, ECRAN[1], ECRAN[2]]} rotation={[0, -PI / 2, 0]}>
         <planeGeometry args={[ECRAN_L, ECRAN_H]} />
-        <meshBasicMaterial map={tex} toneMapped={false} fog={false} />
+        <meshBasicMaterial map={ecranEntier(c, 1) ? plein : veille} toneMapped={false} fog={false} />
       </mesh>
       <mesh position={[-ECRAN[0] + 0.5, ECRAN[1], ECRAN[2]]} rotation={[0, PI / 2, 0]}>
         <planeGeometry args={[ECRAN_L, ECRAN_H]} />
-        <meshBasicMaterial map={tex} toneMapped={false} fog={false} />
+        <meshBasicMaterial map={ecranEntier(c, -1) ? plein : veille} toneMapped={false} fog={false} />
       </mesh>
     </>
   );
+};
+/** Bandeau de score fixé à la caméra, coin supérieur gauche (au-dessus des sous-titres, loin des légendes centrées). */
+const Bandeau: React.FC<{ c: EtatConte; b: EtatEcran }> = ({ c, b }) => {
+  const tex = texDynamique("messi-dq-bandeau", BW, BH, b, dessinerBandeau);
+  const w = 0.24;
+  const h = (w * 16) / 9 / (BW / BH);
+  return <Incrust e={c} tex={tex} x={-0.5 + 0.035 + w / 2} y={0.5 - 0.05 - h / 2} w={w} h={h} o={1} />;
 };
 
 // ------------------------------------------------------------------ filets (gonflement vers l'extérieur)
@@ -272,7 +293,7 @@ export const MondeQatar: React.FC<{ e: EtatConte; T: number; frame: number; data
           </group>
         );
       })}
-      <Ecrans e={j} />
+      <Ecrans e={j} c={e} />
       {/* lumière dorée : rampe du toit, faisceaux des coins, reflets sur la pelouse */}
       {anneau.map((p, i) => (
         <Lueur key={i} p={p} s={7} c="#FFE2A0" o={0.55 * lum} />
@@ -299,6 +320,7 @@ export const MondeQatar: React.FC<{ e: EtatConte; T: number; frame: number; data
       <Feux T={T} k={j.feux ? 1 : 0} />
       <Confettis T={T} t0={j.t0Fete} k={j.fete} cam={e.cam.pos as V3} />
       <Titres e={e} j={j} />
+      {j.bandeau && <Bandeau c={e} b={j.bandeau} />}
     </>
   );
 };

@@ -130,7 +130,7 @@ export function construireArche(s: StyleStade): THREE.BufferGeometry {
 // ====================================================================== VESTIAIRE
 /** casier qu'on vide : centre de la niche (le casier n° 0, sans aucun numéro affiché) */
 export const CASIER: V3 = [0, 0, -5.2];
-export const CARTON: V3 = [2.6, 1.15, -2.4];
+export const CARTON: V3 = [2.8, 1.25, -0.8];
 export type ZonesVest = { piece: THREE.BufferGeometry; mobilier: THREE.BufferGeometry; lum: THREE.BufferGeometry };
 export function construireVestiaire(): ZonesVest {
   const p = new Batisseur(true);
@@ -164,8 +164,8 @@ export function construireVestiaire(): ZonesVest {
     }
   }
   // banc
-  bx(m, -15, 15, 1.0, 1.25, -3.6, -2.2, "#8A6440");
-  for (let k = -6; k <= 6; k += 2) bx(m, k * 2.4 - 0.15, k * 2.4 + 0.15, 0, 1.0, -3.3, -2.5, "#3A3E48");
+  bx(m, -15, 15, 1.0, 1.25, -1.5, -0.1, "#8A6440");
+  for (let k = -6; k <= 6; k += 2) bx(m, k * 2.4 - 0.15, k * 2.4 + 0.15, 0, 1.0, -1.2, -0.4, "#3A3E48");
   // néons au plafond
   for (const x of [-10, 0, 10]) bx(l, x - 3, x + 3, 7.45, 7.6, -1.5, -1.1, "#F4F8FF", 1.6);
   return { piece: p.construire(), mobilier: m.construire(), lum: l.construire() };

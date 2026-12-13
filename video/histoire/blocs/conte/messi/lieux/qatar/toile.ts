@@ -107,6 +107,67 @@ export function dessinerEcran(c: C2, w: number, h: number, e: EtatEcran) {
   }
 }
 
+// ------------------------------------------------------------------ bandeau de score fixé à la caméra (coin supérieur gauche)
+export const BW = 800;
+export const BH = 300;
+/** Bandeau sobre : deux plaques unies (AUCUN nom d'équipe), le score, puis le libellé (« 80' », « PROLONGATION ») ou les pastilles des tirs au but. */
+export function dessinerBandeau(c: C2, w: number, h: number, e: EtatEcran) {
+  c.clearRect(0, 0, w, h);
+  const r = 34;
+  c.fillStyle = "rgba(8,9,14,0.84)";
+  c.beginPath();
+  c.moveTo(r, 0);
+  c.arcTo(w, 0, w, h, r);
+  c.arcTo(w, h, 0, h, r);
+  c.arcTo(0, h, 0, 0, r);
+  c.arcTo(0, 0, w, 0, r);
+  c.closePath();
+  c.fill();
+  c.fillStyle = "#F2C14A";
+  c.fillRect(r, 0, w - 2 * r, 6);
+  const tab = e.tabA !== undefined && e.tabB !== undefined;
+  const yS = tab ? 92 : 112;
+  const fl = e.flash ?? 0;
+  if (fl > 0.01) {
+    c.fillStyle = `rgba(255,224,140,${0.28 * fl})`;
+    c.fillRect(190, yS - 70, w - 380, 140);
+  }
+  c.fillStyle = e.ca;
+  c.fillRect(48, yS - 36, 110, 72);
+  c.fillStyle = e.cb;
+  c.fillRect(w - 158, yS - 36, 110, 72);
+  texte(c, `${e.a ?? "0"} – ${e.b ?? "0"}`, w / 2, yS + 4, 124, fl > 0.3 ? "#FFF6D0" : "#FFFFFF");
+  if (tab) {
+    const rangee = (y: number, coul: string, t: string) => {
+      c.fillStyle = coul;
+      c.fillRect(48, y - 22, 110, 44);
+      for (let i = 0; i < 5; i++) {
+        const ch = t[i] ?? ".";
+        const x = 250 + i * 96;
+        c.beginPath();
+        c.arc(x, y, 24, 0, Math.PI * 2);
+        c.fillStyle = ch === "v" ? "#3BD16F" : ch === "r" ? "#E8423A" : "rgba(255,255,255,0.16)";
+        c.fill();
+        if (ch === "r") {
+          c.strokeStyle = "#FFFFFF";
+          c.lineWidth = 6;
+          c.beginPath();
+          c.moveTo(x - 10, y - 10);
+          c.lineTo(x + 10, y + 10);
+          c.moveTo(x + 10, y - 10);
+          c.lineTo(x - 10, y + 10);
+          c.stroke();
+        }
+      }
+    };
+    rangee(186, e.ca, e.tabA ?? "");
+    rangee(250, e.cb, e.tabB ?? "");
+  } else if (e.sous) {
+    const t = Math.min(76, (w * 0.86) / (e.sous.length * 0.62));
+    texte(c, e.sous, w / 2, 232, t, "#FFD27A", "center", 800);
+  }
+}
+
 const dyn = new Map<string, { tex: THREE.CanvasTexture; cle: string }>();
 /** Texture dynamique : redessinée seulement quand `e` change. */
 export function texDynamique<E>(id: string, w: number, h: number, e: E, dessin: (c: C2, w: number, h: number, e: E) => void): THREE.CanvasTexture {

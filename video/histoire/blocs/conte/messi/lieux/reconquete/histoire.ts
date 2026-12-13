@@ -97,7 +97,8 @@ export function habitants(mot: Mot): Habitant[] {
   const arg: Array<[number, number]> = [[-60, 0], [-42, -20], [-44, 0], [-42, 20], [-26, -28], [-24, 0], [-22, 24], [-8, -14], [-6, 12], [-2, 26]];
   arg.forEach(([x, z], i) => {
     const g = 200 + i;
-    let pts: Pt[] = [[s0, x * 0.6, z * 0.6, "debout", PI / 2], [ev.rq_mara - 0.2, x * 0.6, z * 0.6, "debout", PI / 2]];
+    const k0: [number, number] = [Math.min(x * 0.6, -9), z * 0.6];
+    let pts: Pt[] = [[s0, k0[0], k0[1], "debout", PI / 2], [ev.rq_mara - 0.2, k0[0], k0[1], "debout", PI / 2]];
     pts.push(...(i === 0 ? errance(ev.rq_mara, ev.rq_sifflet, [x, z], 2, g, 1.9, [0, 0]) : errance(ev.rq_mara, ev.rq_sifflet, [x + 8, z], 7, g, 1.6, [20, 0])));
     pts = avant(pts, ev.rq_sifflet - 0.2);
     // i = 9 : le buteur (silhouette générique) — appel en profondeur, lob, célébration au poteau de corner
@@ -121,7 +122,7 @@ export function habitants(mot: Mot): Habitant[] {
   });
   // Messi (capitaine)
   {
-    let pts: Pt[] = [[s0, -3, -4, "debout", PI / 2], [ev.rq_mara - 0.2, -3, -4, "debout", PI / 2]];
+    let pts: Pt[] = [[s0, -2.4, 2.6, "debout", PI / 2], [ev.rq_mara - 0.2, -2.4, 2.6, "debout", PI / 2]];
     pts.push(...errance(ev.rq_mara, ev.rq_sifflet, [6, -6], 6, 290, 1.5, [30, 0]));
     pts = avant(pts, ev.rq_sifflet - 1.4);
     pts.push([ev.rq_sifflet - 0.1, GENOUX[0], GENOUX[1], M], [ev.rq_sifflet + 0.05, GENOUX[0], GENOUX[1], "debout", 0.3], [s1, GENOUX[0], GENOUX[1], "debout", 0.3]);
@@ -131,7 +132,7 @@ export function habitants(mot: Mot): Habitant[] {
   const adv: Array<[number, number]> = [[60, 0], [44, -18], [46, 4], [44, 20], [30, -26], [26, 2], [24, 24], [10, -14], [8, 12], [2, -26], [16, 0]];
   adv.forEach(([x, z], i) => {
     const g = 400 + i;
-    let pts: Pt[] = [[s0, Math.max(4, x * 0.6), z * 0.6, "debout", -PI / 2], [ev.rq_mara - 0.2, Math.max(4, x * 0.6), z * 0.6, "debout", -PI / 2]];
+    let pts: Pt[] = [[s0, Math.max(10, x * 0.6), z * 0.6 + (Math.abs(z) < 3 ? 6 : 0), "debout", -PI / 2], [ev.rq_mara - 0.2, Math.max(10, x * 0.6), z * 0.6 + (Math.abs(z) < 3 ? 6 : 0), "debout", -PI / 2]];
     pts.push(...(i === 0 ? errance(ev.rq_mara, ev.rq_sifflet, [x, z], 2, g, 1.9, [0, 0]) : errance(ev.rq_mara, ev.rq_sifflet, [x - 4, z], 7, g, 1.6, [0, 0])));
     // le gardien sort au-devant du buteur, est lobé
     if (i === 0) {
@@ -148,7 +149,7 @@ export function habitants(mot: Mot): Habitant[] {
     pts.push([ev.rq_sifflet + 1.2, fin[0], fin[1], M], [s1, fin[0], fin[1] + 1, "debout", vers(fin, [0, 0])]);
     add({ id: `reconquete.mara.b${i}`, tenue: i === 0 ? T_GARDIEN(i, "#8A8F99") : T_JV(i), echelle: 1.0 + alea(i * 6.1) * 0.06, graine: 0.3 + i * 0.07, etapes: chemin(pts) });
   });
-  add({ id: "reconquete.mara.arb", tenue: T_ARB, graine: 0.45, etapes: chemin([[s0, 0, 8, "debout", PI / 2], ...avant(errance(ev.rq_mara, ev.rq_sifflet, [12, 6], 8, 450, 2.0, [20, 0]), ev.rq_sifflet - 0.5), [ev.rq_sifflet, 14, 10, "debout", -PI / 2], [s1, 16, 14, M]]) });
+  add({ id: "reconquete.mara.arb", tenue: T_ARB, graine: 0.45, etapes: chemin([[s0, 4, 12, "debout", PI / 2], ...avant(errance(ev.rq_mara, ev.rq_sifflet, [12, 6], 8, 450, 2.0, [20, 0]), ev.rq_sifflet - 0.5), [ev.rq_sifflet, 14, 10, "debout", -PI / 2], [s1, 16, 14, M]]) });
 
   // ================================================================ VESTIAIRE (R07) : il vide son casier, en costume
   const v0 = ev.rq_annonce - 0.5;
@@ -173,7 +174,7 @@ export function habitants(mot: Mot): Habitant[] {
 
   // ================================================================ PARIS (R09) : il contrôle le ballon sur le terrain d'entraînement, au crépuscule
   add({ id: "reconquete.paris.lm", tenue: T_LM_PARIS, echelle: E_LM, graine: 0.3, etapes: chemin([[ev.rq_part - 0.5, -6, 4, C], [ev.rq_part + 1.6, 2, -2, C], [ev.rq_juin + 0.5, 6, -6, C]]) });
-  [[-14, -8], [10, 10]].forEach(([x, z], i) => add({ id: `reconquete.paris.c${i}`, tenue: { ...T_LM_PARIS, peau: PEAUX[i + 2], cheveux: CHEVS[i + 3] }, echelle: 1.0, graine: 0.5 + i, etapes: chemin([[ev.rq_part - 0.5, x, z, M], [ev.rq_juin + 0.5, x + 3, z - 2, M]]) }));
+  [[-14, -8], [-18, -16]].forEach(([x, z], i) => add({ id: `reconquete.paris.c${i}`, tenue: { ...T_LM_PARIS, peau: PEAUX[i + 2], cheveux: CHEVS[i + 3] }, echelle: 1.0, graine: 0.5 + i, etapes: chemin([[ev.rq_part - 0.5, x, z, M], [ev.rq_juin + 0.5, x + 3, z - 2, M]]) }));
 
   // ================================================================ WEMBLEY (R10 → R11)
   const w0 = ev.rq_juin - 1;
