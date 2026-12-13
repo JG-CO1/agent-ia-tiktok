@@ -1,0 +1,48 @@
+Règle n°10 de la ville : après le coucher du soleil, ne prononce jamais le prénom de ta mère
+
+Durée : 85.1 s · Narration à la 1re personne : 256 mots · 1080×1920, 30 i/s
+
+NARRATION — TEXTE INTÉGRAL
+
+Règle n°10 de la ville : après le coucher du soleil, personne n'a le droit de prononcer le prénom de sa mère. Sinon, jusqu'au matin, elle ne se souvient plus de toi. J'ai grandi ici. Je connais la règle par cœur. Le soir, les mères deviennent la patronne, ma reine, madame soupe. Pour appeler sa mère, on tapote deux fois sur son cœur. Personne ne sait d'où vient la règle. Un soir, la vieille bibliothécaire m'a murmuré : le prénom d'une mère, c'est la femme qu'elle était avant toi. Si tu l'appelles la nuit, c'est elle qui revient. Ma mère, elle, oublie déjà tout. Le matin, elle me reconnaît encore, parfois. Le soir, elle cherche son prénom dans les tiroirs. Cette nuit, elle a disparu. Je la retrouve sur le vieux pont, en chemise de nuit, perdue. Elle répète : qui je suis ? Qui je suis ? Alors je brise la règle. Je dis son prénom. Rose. Toutes les fenêtres du quartier s'allument. Ma mère se redresse. Ses yeux brillent. Elle me regarde comme un inconnu. Dans sa tête, elle a vingt-cinq ans. Elle me confie un secret : demain, une jeune fille va déposer un bébé devant sa porte. Elle l'élèvera comme le sien. Elle l'appellera Sacha. Sacha, c'est moi. Personne ne me l'avait jamais dit. Son prénom gardait la seule femme qui s'en souvenait encore. Depuis, chaque soir, je dis Rose. Elle ne me reconnaît pas. Mais elle se souvient qu'elle m'a choisi. Deviens habitant de la ville : abonne-toi. Règle n°11, demain. Et toi, tu aurais prononcé son prénom ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — La règle (0:00.0 → 0:09.1, 9.1 s, 31 mots)
+Règle n°10 de la ville : après le coucher du soleil, personne n'a le droit de prononcer le prénom de sa mère. Sinon, jusqu'au matin, elle ne se souvient plus de toi.
+
+Scène 2 — Les surnoms (0:09.1 → 0:19.3, 10.2 s, 31 mots)
+J'ai grandi ici. Je connais la règle par cœur. Le soir, les mères deviennent la patronne, ma reine, madame soupe. Pour appeler sa mère, on tapote deux fois sur son cœur.
+
+Scène 3 — Le pourquoi (0:19.3 → 0:29.8, 10.5 s, 34 mots)
+Personne ne sait d'où vient la règle. Un soir, la vieille bibliothécaire m'a murmuré : le prénom d'une mère, c'est la femme qu'elle était avant toi. Si tu l'appelles la nuit, c'est elle qui revient.
+
+Scène 4 — Ma mère (0:29.8 → 0:37.3, 7.5 s, 22 mots)
+Ma mère, elle, oublie déjà tout. Le matin, elle me reconnaît encore, parfois. Le soir, elle cherche son prénom dans les tiroirs.
+
+Scène 5 — Le pont (0:37.3 → 0:45.3, 8.0 s, 25 mots)
+Cette nuit, elle a disparu. Je la retrouve sur le vieux pont, en chemise de nuit, perdue. Elle répète : qui je suis ? Qui je suis ?
+
+Scène 6 — Rose (0:45.3 → 0:54.9, 9.6 s, 29 mots)
+Alors je brise la règle. Je dis son prénom. Rose. Toutes les fenêtres du quartier s'allument. Ma mère se redresse. Ses yeux brillent. Elle me regarde comme un inconnu.
+
+Scène 7 — Le secret (0:54.9 → 1:04.7, 9.8 s, 31 mots)
+Dans sa tête, elle a vingt-cinq ans. Elle me confie un secret : demain, une jeune fille va déposer un bébé devant sa porte. Elle l'élèvera comme le sien. Elle l'appellera Sacha.
+
+Scène 8 — Sacha (1:04.7 → 1:10.7, 6.0 s, 19 mots)
+Sacha, c'est moi. Personne ne me l'avait jamais dit. Son prénom gardait la seule femme qui s'en souvenait encore.
+
+Scène 9 — Chaque soir (1:10.7 → 1:24.1, 13.3 s, 34 mots)
+Depuis, chaque soir, je dis Rose. Elle ne me reconnaît pas. Mais elle se souvient qu'elle m'a choisi. Deviens habitant de la ville : abonne-toi. Règle n°11, demain. Et toi, tu aurais prononcé son prénom ?
+
+RETOURNEMENT FINAL
+
+Prononcé la nuit, le prénom d'une mère fait revenir la femme qu'elle était avant son enfant. La mère du narrateur, qui perd la mémoire, retrouve ainsi ses vingt-cinq ans, ne le reconnaît pas, mais lui confie le secret qu'il ignorait : un bébé déposé devant sa porte, qu'elle a choisi d'élever et qu'elle a appelé Sacha. C'est lui. La règle, faite pour ne pas perdre sa mère une nuit, devient le seul moyen de lui rendre qui elle est.
+
+QUESTION FINALE
+
+Et toi, tu aurais prononcé son prénom ?
+
+SOUS-TITRES : incrustés, gros, blanc à contour noir épais, 2 lignes au maximum, mots-clés colorés en jaune ou en rouge, centrés à 70 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous-titres.srt.
+
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : à partir de 1:18.5, calée sur la phrase « Deviens habitant de la ville : abonne-toi. Règle n°11, demain. » (9 mots), juste avant la question finale. Un bouton « S'ABONNER » apparaît, un curseur clique, le bouton devient « ABONNÉ », puis un pouce et une cloche s'animent.

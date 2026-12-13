@@ -1,0 +1,92 @@
+{
+ "mise_en_scene": "prenommere",
+ "episode": "regle-prenom-mere",
+ "id": "regle-prenom-mere",
+ "titre": "RÈGLE N°10 DE LA VILLE : APRÈS LE COUCHER DU SOLEIL, NE PRONONCE JAMAIS LE PRÉNOM DE TA MÈRE",
+ "publication": {
+  "titre": "Règle n°10 de la ville : après le coucher du soleil, ne prononce jamais le prénom de ta mère",
+  "bio": [
+   "Dans ma ville, le soir, personne n'a le droit de dire le prénom de sa mère, sinon elle t'oublie jusqu'au matin.",
+   "Cette nuit, ma mère ne savait plus qui elle était… alors j'ai brisé la règle."
+  ],
+  "question": "Et toi, tu aurais prononcé son prénom ?",
+  "rappel": "Règle n°11 demain : abonne-toi pour devenir habitant de la ville.",
+  "hashtags": [
+   "#Shorts",
+   "#Regle10",
+   "#InThisTown",
+   "#Storytime",
+   "#Maman"
+  ]
+ },
+ "twist": "Prononcé la nuit, le prénom d'une mère fait revenir la femme qu'elle était avant son enfant. La mère du narrateur, qui perd la mémoire, retrouve ainsi ses vingt-cinq ans, ne le reconnaît pas, mais lui confie le secret qu'il ignorait : un bébé déposé devant sa porte, qu'elle a choisi d'élever et qu'elle a appelé Sacha. C'est lui. La règle, faite pour ne pas perdre sa mère une nuit, devient le seul moyen de lui rendre qui elle est.",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Règle n°10 de la ville : après le coucher du soleil, personne n'a le droit de prononcer le prénom de sa mère. Sinon, jusqu'au matin, elle ne se souvient plus de toi."
+  },
+  {
+   "titre": "Les surnoms",
+   "texte": "J'ai grandi ici. Je connais la règle par cœur. Le soir, les mères deviennent la patronne, ma reine, madame soupe. Pour appeler sa mère, on tapote deux fois sur son cœur."
+  },
+  {
+   "titre": "Le pourquoi",
+   "texte": "Personne ne sait d'où vient la règle. Un soir, la vieille bibliothécaire m'a murmuré : le prénom d'une mère, c'est la femme qu'elle était avant toi. Si tu l'appelles la nuit, c'est elle qui revient."
+  },
+  {
+   "titre": "Ma mère",
+   "texte": "Ma mère, elle, oublie déjà tout. Le matin, elle me reconnaît encore, parfois. Le soir, elle cherche son prénom dans les tiroirs."
+  },
+  {
+   "titre": "Le pont",
+   "texte": "Cette nuit, elle a disparu. Je la retrouve sur le vieux pont, en chemise de nuit, perdue. Elle répète : qui je suis ? Qui je suis ?"
+  },
+  {
+   "titre": "Rose",
+   "texte": "Alors je brise la règle. Je dis son prénom. Rose. Toutes les fenêtres du quartier s'allument. Ma mère se redresse. Ses yeux brillent. Elle me regarde comme un inconnu."
+  },
+  {
+   "titre": "Le secret",
+   "texte": "Dans sa tête, elle a vingt-cinq ans. Elle me confie un secret : demain, une jeune fille va déposer un bébé devant sa porte. Elle l'élèvera comme le sien. Elle l'appellera Sacha."
+  },
+  {
+   "titre": "Sacha",
+   "texte": "Sacha, c'est moi. Personne ne me l'avait jamais dit. Son prénom gardait la seule femme qui s'en souvenait encore."
+  },
+  {
+   "titre": "Chaque soir",
+   "texte": "Depuis, chaque soir, je dis Rose. Elle ne me reconnaît pas. Mais elle se souvient qu'elle m'a choisi. Deviens habitant de la ville : abonne-toi. Règle n°11, demain. Et toi, tu aurais prononcé son prénom ?"
+  }
+ ],
+ "cloture": "Et toi, tu aurais prononcé son prénom ?",
+ "queue": 1.5,
+ "acceleration": 1,
+ "appel_abonne": true,
+ "prononciation": {
+  "n°10": "numéro-dix",
+  "n°11": "numéro-onze"
+ },
+ "mots_jaunes": [
+  "prénom",
+  "mère",
+  "Rose",
+  "Sacha",
+  "secret",
+  "bébé",
+  "choisi",
+  "soleil"
+ ],
+ "mots_rouges": [
+  "interdit",
+  "brise",
+  "disparu",
+  "jamais"
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema"
+}
