@@ -58,7 +58,7 @@ function surTete(c: CtxGen, id: string, cam: V3, fov: number, o: { sy?: number; 
 }
 /** Le plan fétiche (identique aux cinq occurrences) : le moniteur à travers sa vitre, de trois quarts avant, il abaisse ses lunettes. */
 function fetiche(c: CtxGen, exact: number): EtatB {
-  return surTete(c, "moniteur", [-7.0, 4.0, 3.2], 38, { sy: 0.43, dy: -0.45, zoom: zp(c.T, exact, 0.1) });
+  return surTete(c, "moniteur", [-7.0, 4.0, 3.2], 41, { sy: 0.53, dy: -0.45, zoom: zp(c.T, exact, 0.1) });
 }
 /** Les deux à travers le pare-brise (plan moyen : toute la largeur de la voiture, le capot en bas). */
 const duo = (c: CtxGen, fov = 46, recul = 11.5) => auto(c, [0.0, 4.3, recul], [0, 2.3, 0], fov, { sy: 0.47 });
