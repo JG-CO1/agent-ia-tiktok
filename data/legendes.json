@@ -103,6 +103,33 @@
       "commentaire_epingle": "Pour quel outil tu veux un meilleur prompt ?"
     },
     {
+      "id": "2026-12-16-1-atlas-code-en-boites",
+      "titre": "Ton code en boîtes qui s'ouvrent, avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-16T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Atlas transforme ton dépôt en boîtes qui s'ouvrent, avec la chronologie des commits en bas. Tu l'essaierais sur quel projet ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #atlas #apprendresurtiktok",
+      "commentaire_epingle": "Sur quel projet tu lancerais Atlas en premier ?"
+    },
+    {
+      "id": "2026-12-16-2-scrolltide-sites-scroll-service",
+      "titre": "Idée à tester : des sites animés au défilement pour commerces",
+      "format": "business",
+      "heure_tiktok": "2026-12-16T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : des sites qui bougent au défilement pour un commerce local, avec un skill Claude gratuit. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #scrollanimation #apprendresurtiktok",
+      "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'une page qui bouge ?"
+    },
+    {
+      "id": "2026-12-16-3-job-agent-candidatures",
+      "titre": "Un agent qui prépare tes candidatures et ton CV",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-16T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "job-agent trouve les offres, adapte ton CV sans rien inventer et remplit la candidature et, selon ton réglage, s'arrête au bouton Envoyer. Tu lui confierais quelle candidature ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #jobagent #apprendresurtiktok",
+      "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
+    },
+    {
       "id": "2026-12-12-3-anthropic-openai-cryptographie",
       "titre": "Anthropic et OpenAI : des faiblesses dans certaines cryptographies",
       "format": "actu",

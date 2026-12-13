@@ -383,3 +383,19 @@
 {"date":"2026-12-13T13:40:47.273Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-13T13:40:47.273Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-13T13:40:47.274Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-13T13:46:31.210Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : o0i055muMrY [uploaded]"}
+{"date":"2026-12-13T13:46:33.493Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/105"}
+{"date":"2026-12-13T13:46:35.032Z","niveau":"info","etape":"youtube","message":"o0i055muMrY : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-13T13:47:06.186Z","niveau":"ok","etape":"youtube","message":"o0i055muMrY programmée pour 2026-12-16T07:15:00Z"}
+{"date":"2026-12-13T13:47:08.307Z","niveau":"ok","etape":"revue","message":"2026-12-16-1-atlas-code-en-boites approuvé"}
+{"date":"2026-12-13T13:47:14.732Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : Kf9oBIb_lbU [uploaded]"}
+{"date":"2026-12-13T13:47:17.104Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/106"}
+{"date":"2026-12-13T13:47:18.182Z","niveau":"info","etape":"youtube","message":"Kf9oBIb_lbU : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-13T13:47:48.737Z","niveau":"ok","etape":"youtube","message":"Kf9oBIb_lbU programmée pour 2026-12-16T13:15:00Z"}
+{"date":"2026-12-13T13:47:50.772Z","niveau":"ok","etape":"revue","message":"2026-12-16-2-scrolltide-sites-scroll-service approuvé"}
+{"date":"2026-12-13T13:47:57.355Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : sGnsOD4dP-c [uploaded]"}
+{"date":"2026-12-13T13:47:59.506Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/107"}
+{"date":"2026-12-13T13:48:01.124Z","niveau":"info","etape":"youtube","message":"sGnsOD4dP-c : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-13T13:48:32.322Z","niveau":"ok","etape":"youtube","message":"sGnsOD4dP-c programmée pour 2026-12-16T17:15:00Z"}
+{"date":"2026-12-13T13:48:34.751Z","niveau":"ok","etape":"revue","message":"2026-12-16-3-job-agent-candidatures approuvé"}
+{"date":"2026-12-13T13:48:35.318Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}

@@ -201,8 +201,21 @@
     ],
     "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'une page qui bouge ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 106,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/106",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "Kf9oBIb_lbU",
+      "url": "https://youtube.com/shorts/Kf9oBIb_lbU",
+      "statut": "programme",
+      "verifie_le": "2026-12-13T13:47:48.737Z",
+      "programme_pour": "2026-12-16T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-13T13:16:50.000Z",
@@ -268,6 +281,16 @@
       "date": "2026-12-13T13:35:38.292Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-13T13:47:17.104Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/106"
+    },
+    {
+      "date": "2026-12-13T13:47:48.737Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-16T13:00:00+01:00"
     }
   ]
 }

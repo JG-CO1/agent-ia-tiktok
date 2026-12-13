@@ -216,8 +216,21 @@
     ],
     "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 107,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/107",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "sGnsOD4dP-c",
+      "url": "https://youtube.com/shorts/sGnsOD4dP-c",
+      "statut": "programme",
+      "verifie_le": "2026-12-13T13:48:32.322Z",
+      "programme_pour": "2026-12-16T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-13T13:16:51.000Z",
@@ -298,6 +311,16 @@
       "date": "2026-12-13T13:40:47.274Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-13T13:47:59.505Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/107"
+    },
+    {
+      "date": "2026-12-13T13:48:32.322Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-16T19:00:00+01:00"
     }
   ]
 }
