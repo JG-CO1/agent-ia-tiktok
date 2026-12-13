@@ -594,22 +594,23 @@ export function texVitre(teinte: string): THREE.CanvasTexture {
 }
 /** Reflet transparent d'un pare-brise (fond transparent, deux bandes claires). */
 export function texReflet(): THREE.CanvasTexture {
-  return texture("ae-reflet", 256, 256, (c) => {
+  // reflets fins dans les COINS de la vitre (jamais au milieu, où sont les visages)
+  return texture("ae-reflet2", 256, 256, (c) => {
     c.clearRect(0, 0, 256, 256);
-    c.fillStyle = "rgba(255,255,255,0.55)";
+    c.fillStyle = "rgba(255,255,255,0.42)";
     c.beginPath();
-    c.moveTo(150, 0);
-    c.lineTo(190, 0);
-    c.lineTo(120, 256);
-    c.lineTo(80, 256);
+    c.moveTo(0, 46);
+    c.lineTo(46, 0);
+    c.lineTo(66, 0);
+    c.lineTo(0, 66);
     c.closePath();
     c.fill();
-    c.fillStyle = "rgba(255,255,255,0.3)";
+    c.fillStyle = "rgba(255,255,255,0.26)";
     c.beginPath();
-    c.moveTo(210, 0);
-    c.lineTo(226, 0);
-    c.lineTo(156, 256);
-    c.lineTo(140, 256);
+    c.moveTo(256, 196);
+    c.lineTo(196, 256);
+    c.lineTo(184, 256);
+    c.lineTo(256, 184);
     c.closePath();
     c.fill();
   });

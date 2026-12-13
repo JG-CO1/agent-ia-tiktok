@@ -13,7 +13,7 @@ import * as THREE from "three";
 import { AmbianceCine, EnvCine, SoleilCine } from "../../cinema";
 import type { EtatConte } from "../lib";
 import { decorFixe, decorVivant } from "./decors";
-import { A_, acteurs, ecran, lampeCabine, moyenneT2, periode, rang, type DonneesA } from "./histoire";
+import { A_, E, acteurs, ecran, lampeCabine, moyenneT2, periode, rang, type DonneesA } from "./histoire";
 import { COUL, LAMPE, PORTE7, SEC, T1, T2, zoneDe } from "./monde";
 import { Dessin, bx, liste, pq, repereEcran, type Liste } from "./objets";
 import { C as COUL_P, figure } from "./persos";
@@ -25,7 +25,7 @@ export type EtatA = EtatConte & { voile?: number; tel?: number };
 
 // ================================================================== Lumières
 const PL: Record<number, Array<{ p: V3; i: number; d: number }>> = {
-  0: [-34, -22, -10].flatMap((x) => [-8, 6].map((z) => ({ p: [x, T1.h - 2.4, z] as V3, i: 210, d: 34 }))),
+  0: [-34, -22, -10].flatMap((x) => [-3, 7].map((z) => ({ p: [x, T1.h - 2.4, z] as V3, i: 210, d: 34 }))),
   1: [
     { p: [3.5, SEC.h - 0.9, -3.4], i: 55, d: 16 },
     { p: [10.5, SEC.h - 0.9, -3.4], i: 55, d: 16 },
@@ -82,8 +82,13 @@ const Lumieres: React.FC<{ d: DonneesA; T: number; cam: V3; look: V3 }> = ({ d, 
   const coulP = passe ? "#FFC890" : "#EAF0FF";
   const lampe = lampeCabine(d, T);
   const e7 = ecran(d, T, PORTE7.ecran[0]);
-  const lueur = e7 === "ancien" ? 14 : e7 === "noir" ? 0 : 6;
-  const hemi = noir ? { c: "#3A5AA0", s: "#0A0C16", i: 0.2 } : passe ? { c: "#FFD8A8", s: "#4A3020", i: 0.5 } : { c: "#C4D2EE", s: "#3A3A44", i: 0.18 + 0.4 * m };
+  // 8e ponctuelle : lueur de l'écran de la porte 7 ; dans le noir, la lune par les baies sur l'enfant et Léo (S7–S8),
+  // puis la lumière de la cabine qui déborde sur le palier et l'escalier quand la mère sort (fin S8)
+  const ev = E(d);
+  let lueur = { p: [PORTE7.ecran[0], PORTE7.ecran[1] - 0.4, PORTE7.ecran[2] + 1.6] as V3, c: "#DDE6FF", i: e7 === "ancien" ? 14 : e7 === "noir" ? 0 : 6, d: 11 };
+  if (noir && T >= ev.sous - 0.6 && T < ev.derriere - 0.1) lueur = { p: [87.1, 2.6, -5.2], c: "#A8C0FF", i: 14, d: 9 };
+  if (noir && T >= ev.derriere - 0.1) lueur = { p: [101.5, 8.6, 8.0], c: "#FFC890", i: 30, d: 15 };
+  const hemi = noir ? { c: "#4A6AB8", s: "#10141E", i: 0.34 } : passe ? { c: "#FFD8A8", s: "#4A3020", i: 0.5 } : { c: "#C4D2EE", s: "#3A3A44", i: 0.18 + 0.4 * m };
   return (
     <>
       <AmbianceCine ciel={hemi.c} sol={hemi.s} i={hemi.i} />
@@ -92,8 +97,8 @@ const Lumieres: React.FC<{ d: DonneesA; T: number; cam: V3; look: V3 }> = ({ d, 
       {pts.map((q, k) => (
         <pointLight key={k} position={q.p} color={coulP} intensity={q.i} distance={q.d} decay={2} />
       ))}
-      <pointLight position={[LAMPE[0] + 0.4, LAMPE[1] - 0.5, LAMPE[2] + 1.2]} color="#FFB868" intensity={34 * lampe} distance={12} decay={2} />
-      <pointLight position={[PORTE7.ecran[0], PORTE7.ecran[1] - 0.4, PORTE7.ecran[2] + 1.6]} color="#DDE6FF" intensity={lueur} distance={11} decay={2} />
+      <pointLight position={[LAMPE[0] + 0.4, LAMPE[1] - 0.5, LAMPE[2] + 1.2]} color="#FFB868" intensity={48 * lampe} distance={15} decay={2} />
+      <pointLight position={lueur.p} color={lueur.c} intensity={lueur.i} distance={lueur.d} decay={2} />
     </>
   );
 };
@@ -136,7 +141,7 @@ function telephoneCam(L: Liste, cam: { pos: V3; look: V3; fov: number }, k: numb
   // la main (pouce sur le bord gauche, doigts à droite), la manche bleue qui entre par le bas
   const P = COUL_P.peau;
   bx(L, [w * 0.02, -h * 0.47, -0.05], [w * 0.95, h * 0.2, 0.08], P, "mat", undefined, M);
-  bx(L, [-w * 0.54, -h * 0.18, -0.02], [0.05, h * 0.36, 0.06], P, "mat", [0, 0, -0.12], M);
+  bx(L, [-w * 0.5, -h * 0.3, 0.004], [0.042, 0.1, 0.035], P, "mat", [0, 0, -0.45], M);
   for (let i = 0; i < 3; i++) bx(L, [w * 0.55, -h * (0.05 + 0.13 * i), -0.03], [0.06, 0.05, 0.06], P, "mat", undefined, M);
   bx(L, [w * 0.1, -h * 0.72, -0.12], [w * 1.25, h * 0.36, 0.18], COUL_P.bleu, "mat", [0.15, 0, 0.05], M);
 }

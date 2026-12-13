@@ -47,7 +47,8 @@ const Ville: React.FC<{ d: DonneesP; T: number; cam: V3; look: V3; fb: boolean }
       <pointLight position={[10, 3.4, 7.8]} color="#FFC27A" intensity={34 * gk} distance={15} decay={2} />
       <pointLight position={[l1.p[0], l1.p[1] - 0.3, l1.p[2]]} color="#FFC878" intensity={22 * Math.min(1, l1.k)} distance={12} decay={2} />
       <pointLight position={[l2.p[0], l2.p[1] - 0.3, l2.p[2]]} color="#FFC878" intensity={22 * Math.min(1, l2.k)} distance={12} decay={2} />
-      <pointLight position={[PORTE[0], 2.4, PERRON.z + 0.4]} color="#FFC888" intensity={(nuit ? 9 : 0) + 26 * po} distance={10} decay={2} />
+      <pointLight position={[PORTE[0], 3.4, PERRON.z + 0.2]} color="#FFC888" intensity={fb ? 2 + 3 * po : (nuit ? 6 : 0) + 4 * po} distance={9} decay={2} />
+      {T >= e.s5 && T < e.s9 && !fb ? <pointLight position={[1.6, 3.4, 22.6]} color="#FFD7A0" intensity={7} distance={8} decay={2} /> : null}
     </>
   );
 };

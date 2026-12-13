@@ -273,7 +273,8 @@ export function figureAuto(L: Liste, a: Auto, T: number): void {
   const onD = (a.clignoD || a.warn > 0) && cl;
   for (const s of [1, -1]) {
     bx(L, [s * 1.25, 1.38, 3.25], [0.78, 0.38, 0.06], "#FFF4D8", "lum", undefined, B, 1.25);
-    bx(L, [s * 1.35, 1.5, -3.26], [0.62, 0.36, 0.06], "#E8141E", a.stop ? "lum" : "lisse", undefined, B, a.stop ? 3.2 : undefined);
+    bx(L, [s * 1.35, 1.5, -3.26], [0.62, 0.36, 0.06], a.stop ? "#FF1A1A" : "#9E1018", a.stop ? "lum" : "lisse", undefined, B, a.stop ? 3.6 : undefined);
+    if (a.stop) pq(L, [s * 1.35, 1.5, -3.34], [1.5, 1.1], texHalo("#FF2A2A"), { M: B, r: [0, PI, 0], alpha: true, brut: 1.4 });
     const on = s > 0 ? onG : onD;
     bx(L, [s * 1.72, 1.38, 3.25], [0.26, 0.26, 0.07], on ? "#FFA21A" : "#C86A1A", on ? "lum" : "lisse", undefined, B, on ? 4.0 : undefined);
     bx(L, [s * 1.72, 1.12, -3.27], [0.26, 0.2, 0.07], on ? "#FFA21A" : "#C86A1A", on ? "lum" : "lisse", undefined, B, on ? 4.0 : undefined);
@@ -361,11 +362,11 @@ export function freinMain(L: Liste, a: Auto, k: number): void {
 export function contenuGants(L: Liste, a: Auto, k: number): void {
   if (k <= 0.05) return;
   const B = repereAuto(a);
-  // la pile de feuilles sur le couvercle ouvert
+  // la pile de 13 feuilles « RECALÉ » sur le couvercle ouvert (en éventail ; la feuille du dessus lisible depuis l'habitacle)
   const G = tr(B, [-0.9, 1.72, 0.82], [-1.45, 0, 0]);
-  const P = tr(G, [0, 0.2, -0.04 - 0.02], [0, 0, 0]);
-  for (let i = 0; i < 13; i++) bx(L, [0.02 * Math.sin(i * 2.1), 0.0, -0.01 - i * 0.022], [0.62, 0.34, 0.016], "#FBFAF4", "mat", [0, 0, 0.05 * Math.sin(i * 1.7)], P);
-  pq(L, [0, 0.0, -0.31], [0.6, 0.32], texFeuille(true), { M: tr(P, [0, 0, 0], [PI, 0, 0]), rug: 0.7 });
+  const P = tr(G, [0, 0.2, -0.06], [0, 0, 0]);
+  for (let i = 0; i < 13; i++) bx(L, [0.05 * Math.sin(i * 2.1), 0.03 * Math.cos(i * 1.3), -0.01 - (12 - i) * 0.018], [0.46, 0.6, 0.012], "#FBFAF4", "mat", [0, 0, 0.16 * Math.sin(i * 1.7)], P);
+  pq(L, [0.05 * Math.sin(12 * 2.1), 0.03 * Math.cos(12 * 1.3), 0.0], [0.45, 0.6], texFeuille(true), { M: tr(P, [0, 0, 0], [0, 0, PI + 0.16 * Math.sin(12 * 1.7)]), rug: 0.7 });
   // le livre et le calendrier, dressés dans la boîte, face au candidat
   const S = tr(B, [-0.9, 2.12, 0.78], [0, PI, 0]);
   const m = Math.min(1, k * 1.3);
@@ -379,7 +380,8 @@ export function feuilleExamen(L: Liste, a: Auto, tamponnee: boolean): void {
   const B = repereAuto(a);
   const M = tr(B, FEUILLE, [-PI / 2 + 0.2, PI, 0.1]);
   bx(L, [0, 0, -0.01], [0.62, 0.84, 0.012], "#FBFAF4", "mat", undefined, M);
-  pq(L, [0, 0, 0.002], [0.6, 0.8], texFeuille(tamponnee), { M, rug: 0.7 });
+  // la face écrite est le côté -z du repère (celui qui regarde vers le haut) ; texte à l'endroit pour qui regarde vers l'avant
+  pq(L, [0, 0, 0.018], [0.6, 0.8], texFeuille(tamponnee), { M: tr(M, [0, 0, 0], [PI, 0, 0]), rug: 0.7 });
 }
 
 // ------------------------------------------------------------------ Cônes, poubelles, banane

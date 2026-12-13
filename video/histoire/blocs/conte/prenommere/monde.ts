@@ -18,7 +18,7 @@ export const PENTE = 0.24;
 export const PLACE = { x: 18, z0: 4, z1: 15.6 };
 export const RUE = { x: 3.4, trot: 5.0, z0: 3, z1: -70 };
 export const RIVIERE = { z0: 16.4, z1: 25.6, eau: -1.7, lit: -2.6 };
-export const PONT = { x: 2.4, z0: 15.0, z1: 27.0, bosse: 0.8, parapet: 1.0 };
+export const PONT = { x: 2.4, z0: 15.0, z1: 27.0, bosse: 0.8, parapet: 0.85 };
 /** Hauteur du tablier du pont en z. */
 export const yPont = (z: number) => (z <= PONT.z0 || z >= PONT.z1 ? 0 : PONT.bosse * Math.sin((PI * (z - PONT.z0)) / (PONT.z1 - PONT.z0)));
 /** Hauteur du sol (pieds) en (x, z). */
@@ -90,11 +90,11 @@ export const CAFE = MAISONS.find((m) => m.special === "cafe")!;
 /** Terrasse du café : tables (x, z). */
 export const TABLES: Array<[number, number]> = [[7.4, 6.4], [10.2, 6.2], [13.0, 6.6], [8.6, 9.0], [11.6, 9.2]];
 /** Panneau municipal « RÈGLE N°10 » (place, à l'ouest de la tête du pont, face au sud) et « RÈGLE N°11 » (haut de la rue, face au sud). */
-export const PANNEAU10: V3 = [-4.6, 0, 9.8];
-export const RY_PANNEAU10 = 0.9;
+export const PANNEAU10: V3 = [-6.2, 0, 14.6];
+export const RY_PANNEAU10 = 2.55;
 export const PANNEAU11: V3 = [2.2, PENTE * (RUE.z0 + 50), -50];
 /** Lanternes du pont : (x, z) des poteaux (sur les parapets). */
-export const LANTERNES: Array<[number, number]> = [-1, 1].flatMap((s) => [17.0, 21.0, 25.0].map((z) => [s * (PONT.x - 0.2), z] as [number, number]));
+export const LANTERNES: Array<[number, number]> = [-1, 1].flatMap((s) => [16.6, 23.6, 26.6].map((z) => [s * (PONT.x - 0.2), z] as [number, number]));
 /** Réverbères de la rue et de la place : (x, z) ; ils s'allument en remontant la rue, juste après le coucher du soleil. */
 export const REVERBERES: Array<[number, number]> = [
   [-8.5, 13.6], [8.5, 14.4], [-15.5, 9.6], [15.8, 11.6], [3.9, 2.6], [-3.9, -4.4],
@@ -111,16 +111,16 @@ export const RIVE_SUD = 37;
 export const PONT_ROSE: V3 = [0.35, yPont(21.2), 21.2];
 export const PONT_SACHA: V3 = [-0.45, yPont(19.4), 19.4];
 /** S1 : l'adolescent et sa mère (place, devant le panneau). */
-export const ADO: V3 = [-1.6, 0, 9.4];
-export const MERE_ADO: V3 = [1.8, 0, 7.6];
+export const ADO: V3 = [-0.8, 0, 9.8];
+export const MERE_ADO: V3 = [1.6, 0, 8.2];
 
 // ------------------------------------------------------------------ Intérieurs
 export type Piece = { x: number; z: number; h: number };
 /** Bibliothèque : centrée sur l'origine ; le mur des ombres est le mur nord (z = -z), une table de lecture et la lampe verte. */
 export const BIBLIO: Piece = { x: 7.5, z: 6.0, h: 5.6 };
-export const TABLE_B: V3 = [-2.2, 0, -0.6];
+export const TABLE_B: V3 = [0.2, 0, -0.6];
 export const MUR_OMBRES: V3 = [0.9, 2.75, -BIBLIO.z + 0.32];
 /** Maison : cuisine (ouest), commode (mur nord, est), fenêtre au sud-est. */
 export const MAISON_I: Piece = { x: 6.0, z: 5.0, h: 4.4 };
 export const COMMODE: V3 = [2.6, 0, -4.35];
-export const TABLE_M: V3 = [-2.2, 0, 0.2];
+export const TABLE_M: V3 = [-2.6, 0, 2.0];

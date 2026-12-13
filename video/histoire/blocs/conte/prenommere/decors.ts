@@ -154,17 +154,15 @@ function cafe(L: Liste): void {
     if (i < 3) cy(L, [x + 0.15, 1.2, z + 0.1], [0.16, 0.1, 0.16], "#F2EEE6", "lisse");
   });
   // guirlande : poteaux et fils, ampoules
-  const poteaux: V3[] = [[5.8, 0, 10.8], [10.0, 0, 11.2], [14.2, 0, 10.6]];
+  const poteaux: V3[] = [[5.4, 0, 12.6], [14.4, 0, 12.0]];
   const attaches: V3[] = [[6.0, 4.3, m.z + 0.2], [10.0, 4.3, m.z + 0.2], [14.0, 4.3, m.z + 0.2]];
   for (const p of poteaux) {
     cy(L, [p[0], 1.9, p[2]], [0.14, 3.8, 0.14], FER, "metal");
     cy(L, [p[0], 0.08, p[2]], [0.6, 0.16, 0.6], "#3A3A3A", "lisse");
   }
   const fils: Array<[V3, V3]> = [];
-  for (let i = 0; i < 3; i++) fils.push([attaches[i], [poteaux[i][0], 3.75, poteaux[i][2]]]);
-  for (let i = 0; i < 2; i++) fils.push([[poteaux[i][0], 3.75, poteaux[i][2]], [poteaux[i + 1][0], 3.75, poteaux[i + 1][2]]]);
-  fils.push([attaches[0], [poteaux[1][0], 3.75, poteaux[1][2]]]);
-  fils.push([attaches[2], [poteaux[1][0], 3.75, poteaux[1][2]]]);
+  const sommet = (i: number): V3 => [poteaux[i][0], 3.75, poteaux[i][2]];
+  fils.push([attaches[0], sommet(0)], [attaches[1], sommet(0)], [attaches[1], sommet(1)], [attaches[2], sommet(1)], [sommet(0), sommet(1)]);
   for (const [a, b] of fils) {
     const l = Math.hypot(b[0] - a[0], b[2] - a[2]);
     const nb = Math.max(4, Math.round(l / 0.7));
@@ -380,7 +378,7 @@ function ville(): Liste {
   // ---- la place : panneau « RÈGLE N°10 », bancs, arbres, bornes
   panneau(L, PANNEAU10, RY_PANNEAU10, texRegle10(), 2.9, 1.98, 2.65);
   panneau(L, PANNEAU11, 0, texRegle11(), 3.2, 1.75, 2.4);
-  for (const [x, z, ry] of [[-14, 12.6, 0], [-2.9, 13.2, 0.15], [16.5, 13.6, 0], [-17.5, 6.2, PI / 2]] as Array<[number, number, number]>) {
+  for (const [x, z, ry] of [[-14, 12.6, 0], [16.5, 13.6, 0], [-17.5, 6.2, PI / 2]] as Array<[number, number, number]>) {
     const M = tr(null, [x, 0, z], [0, ry, 0]);
     bx(L, [0, 0.62, 0], [2.4, 0.1, 0.6], "#6A4A2E", "lisse", undefined, M);
     bx(L, [0, 1.05, -0.28], [2.4, 0.5, 0.08], "#6A4A2E", "lisse", undefined, M);
@@ -456,17 +454,20 @@ export const POSTITS: Array<{ p: V3; ry: number; t: string; s: number }> = [];
 function interieur(): Liste {
   const L = liste();
   const { x: X, z: Z, h: Hh } = MAISON_I;
-  bx(L, [0, -0.35, 0], [2 * X + 2, 0.6, 2 * Z + 2], "#2A1E16", "mat");
-  pq(L, [0, 0, 0], [2 * X, 2 * Z], texParquet([5, 4], "#9A6E46"), { r: [-PI / 2, 0, 0], rug: 0.5 });
+  // la pièce est prolongée vers le sud (ZS) : de la place pour reculer la caméra et filmer en pied
+  const ZS = Z + 3;
+  const zc = (ZS - Z) / 2;
+  bx(L, [0, -0.35, zc], [2 * X + 2, 0.6, Z + ZS + 2], "#2A1E16", "mat");
+  pq(L, [0, 0, zc], [2 * X, Z + ZS], texParquet([5, 6], "#9A6E46"), { r: [-PI / 2, 0, 0], rug: 0.5 });
   const pp = "#D8C9A4";
   // murs : nord (fenêtre), est (porte d'entrée), ouest (cuisine), sud
   mur(L, "x", -Z - 0.2, -X - 0.4, X + 0.4, Hh, 0.4, pp, [[-1.0, 0.8, 1.3, 3.2]]);
-  mur(L, "z", X + 0.2, -Z, Z, Hh, 0.4, pp, [[0.8, 2.0, 0, 2.4]]);
-  mur(L, "z", -X - 0.2, -Z, Z, Hh, 0.4, pp);
-  mur(L, "x", Z + 0.2, -X - 0.4, X + 0.4, Hh, 0.4, pp, [[-3.0, -1.4, 1.3, 3.2]]);
-  for (const [p, s, ry] of [[[0, Hh / 2, -Z + 0.02], [2 * X, Hh], 0], [[-X + 0.02, Hh / 2, 0], [2 * Z, Hh], PI / 2]] as Array<[V3, [number, number], number]>) pq(L, p, s, texPapierPeint("#D8C9A4", "#A08A5E"), { r: [0, ry, 0], rug: 0.9 });
+  mur(L, "z", X + 0.2, -Z, ZS, Hh, 0.4, pp, [[0.8, 2.0, 0, 2.4]]);
+  mur(L, "z", -X - 0.2, -Z, ZS, Hh, 0.4, pp);
+  mur(L, "x", ZS + 0.2, -X - 0.4, X + 0.4, Hh, 0.4, pp, [[-3.0, -1.4, 1.3, 3.2]]);
+  for (const [p, s, ry] of [[[0, Hh / 2, -Z + 0.02], [2 * X, Hh], 0], [[-X + 0.02, Hh / 2, zc], [Z + ZS, Hh], PI / 2]] as Array<[V3, [number, number], number]>) pq(L, p, s, texPapierPeint("#D8C9A4", "#A08A5E"), { r: [0, ry, 0], rug: 0.9 });
   bx(L, [0, 0.12, -Z + 0.06], [2 * X, 0.24, 0.12], "#F2EAD8", "lisse");
-  bx(L, [0, Hh + 0.2, 0], [2 * X + 1, 0.4, 2 * Z + 1], "#EDE4D2", "sans");
+  bx(L, [0, Hh + 0.2, zc], [2 * X + 1, 0.4, Z + ZS + 1], "#EDE4D2", "sans");
   // fenêtre nord : croisillons, rideaux
   bx(L, [-0.1, 2.25, -Z - 0.05], [0.08, 1.9, 0.1], "#F2EAD8", "lisse");
   bx(L, [-0.1, 2.25, -Z - 0.05], [1.8, 0.08, 0.1], "#F2EAD8", "lisse");
@@ -524,7 +525,7 @@ function interieur(): Liste {
   P([-X + 0.95, 1.45, -4.3], PI / 2, "TON FILS = SACHA", 0.6);
   P([-X + 0.95, 0.85, -4.25], PI / 2, "LAIT");
   P([cx0 - 0.42, 2.95, -Z + 0.22], 0, "TON FILS = SACHA", 0.5);
-  P([cx0 + 0.45, 2.1, -Z + 0.22], 0, "CLÉS");
+  P([cx0 - 1.05, 1.95, -Z + 0.22], 0, "CLÉS");
   P([cx0 + 0.42, 3.05, -Z + 0.22], 0, "LUNETTES");
   P([X - 0.06, 1.7, 2.35], -PI / 2, "PORTE");
   P([-0.1, 1.45, -Z + 0.22], 0, "FENÊTRE");
@@ -593,7 +594,7 @@ export function anime(d: DonneesP, T: number, lieu: number, fb: boolean, cam: V3
     // la porte de la maison (s'ouvre vers le perron) et la lumière de l'entrée ; l'applique
     const po = porte(d, T, fb);
     const px = PORTE[0];
-    if (po > 0.02) bx(L, [px, 1.76, MAISON.z + 0.05], [1.1, 2.2, 0.04], "#FFCF8A", "lum", undefined, null, 1.6 * po);
+    if (po > 0.02) bx(L, [px, 1.76, MAISON.z + 0.05], [1.1, 2.2, 0.04], "#E8A868", "lum", undefined, null, 0.6 * po);
     const H = tr(null, [px - 0.55, 0.66, MAISON.z + 0.12], [0, -1.6 * po, 0]);
     bx(L, [0.55, 1.1, 0], [1.08, 2.2, 0.1], "#3E5E4A", "lisse", undefined, H);
     bx(L, [0.92, 1.1, 0.08], [0.08, 0.08, 0.1], "#B8964A", "metal", undefined, H);

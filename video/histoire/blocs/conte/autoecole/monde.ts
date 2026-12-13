@@ -112,14 +112,14 @@ function rueEcole(L: Liste): void {
   bx(L, Lx(0, 0.6, 5.0, Z + 0.3), [9.6, 2.9, 0.5], "#FF7A1A", "lisse");
   pq(L, Lx(0, 0.6, 5.0, Z + 0.56), [9.3, 2.7], texEnseigneEcole(), { rug: 0.4 });
   // vitrine : intérieur sombre, le tableau d'honneur accroché, vitre à reflets
-  bx(L, Lx(0, -2.6, 2.1, Z - 1.2), [8.4, 3.2, 2.2], "#F4EAD8", "mat");
-  bx(L, Lx(0, -2.6, 2.1, Z + 0.02), [8.8, 3.6, 0.04], "#E36A12", "lisse");
-  bx(L, Lx(0, -2.6, 2.1, Z - 0.02), [8.4, 3.2, 0.1], "#2A2E36", "lisse");
-  bx(L, Lx(0, ECOLE.tableau[0], ECOLE.tableau[1], ECOLE.tableau[2] - 0.1), [3.1, 2.6, 0.12], "#8A5A22", "lisse");
+  // (tout est posé DEVANT le nu de la façade, z = Z : le bloc de façade est plein)
+  bx(L, Lx(0, -2.6, 2.1, Z + 0.03), [8.8, 3.6, 0.06], "#E36A12", "lisse");
+  bx(L, Lx(0, -2.6, 2.1, Z + 0.08), [8.4, 3.2, 0.04], "#2E3440", "lisse");
+  bx(L, Lx(0, ECOLE.tableau[0], ECOLE.tableau[1], ECOLE.tableau[2] - 0.06), [3.1, 2.6, 0.1], "#8A5A22", "lisse");
   pq(L, Lx(0, ECOLE.tableau[0], ECOLE.tableau[1], ECOLE.tableau[2]), [2.9, 2.42], texTableau(), { rug: 0.6 });
   // un petit panneau « CODE · CONDUITE » à côté du tableau
-  pq(L, Lx(0, -5.4, 2.6, Z - 0.35), [1.8, 0.7], texPancarte("CODE · CONDUITE", "#1F5FC8", "#FFFFFF", 512, 200), { rug: 0.5 });
-  pq(L, Lx(0, -2.6, 2.1, Z + 0.12), [8.4, 3.2], texReflet(), { alpha: true, brut: 1.0 });
+  pq(L, Lx(0, -5.4, 2.6, Z + 0.12), [1.8, 0.7], texPancarte("CODE · CONDUITE", "#1F5FC8", "#FFFFFF", 512, 200), { rug: 0.5 });
+  pq(L, Lx(0, -2.6, 2.1, Z + 0.3), [8.4, 3.2], texReflet(), { alpha: true, brut: 1.0 });
   // porte vitrée
   bx(L, Lx(0, 4.6, 1.6, Z + 0.03), [2.0, 3.2, 0.08], "#E36A12", "lisse");
   bx(L, Lx(0, 4.6, 1.55, Z + 0.08), [1.7, 2.9, 0.04], "#6E9CC0", "lisse");
@@ -267,8 +267,8 @@ function avenueDecor(L: Liste, e: Ev): void {
   const M = tr(null, Lx(4, X, 0, -12));
   bx(L, [0, 6, -5], [30, 12, 10], "#F4F6FA", "mat", undefined, M);
   bx(L, [0, 12.25, -5], [30.4, 0.5, 10.4], "#1F5FC8", "lisse", undefined, M);
-  bx(L, [0, 9.0, 0.3], [24, 2.6, 0.5], "#1F5FC8", "lisse", undefined, M);
-  pq(L, [0, 9.0, 0.6], [23, 2.3], texEnseigne("CENTRE D'EXAMEN", "#1F5FC8", "#FFFFFF", 1600, 160, true), { M, rug: 0.4 });
+  bx(L, [0, 6.7, 0.3], [11.6, 2.0, 0.5], "#1F5FC8", "lisse", undefined, M);
+  pq(L, [0, 6.7, 0.6], [11.2, 1.75], texEnseigne("CENTRE D'EXAMEN", "#1F5FC8", "#FFFFFF", 1400, 220, true), { M, rug: 0.4 });
   for (const x of [-11, -5.5, 5.5, 11]) fenetre(L, tr(M, [x, 4.2, 0]), 2.6, 2.2);
   bx(L, [0, 1.8, 0.05], [4.4, 3.6, 0.1], "#3A4A5A", "lisse", undefined, M);
   bx(L, [0, 1.8, 0.12], [4.0, 3.3, 0.04], "#6E9CC0", "lisse", undefined, M);
@@ -339,8 +339,8 @@ export function accessoires(d: DonneesB, T: number, acts: Act[]): Liste {
   for (const b of autresAutos(d, T)) figureAuto(L, b, T);
   // frein à main : relevé au craquage (S5), il le reste jusqu'au départ du moniteur
   freinMain(L, a, s >= 5 ? k01(T, e.stop - 0.05, e.stop + 0.08) : 0);
-  // le contenu de la boîte à gants (S6, S7)
-  if (s >= 6) contenuGants(L, a, a.gants ?? 0);
+  // le contenu de la boîte à gants (S6 ; en S7 la feuille d'examen doit rester visible)
+  if (s === 6) contenuGants(L, a, a.gants ?? 0);
   // la feuille d'examen sur le tableau de bord (S7), tamponnée « RECALÉ »
   if (s === 7) feuilleExamen(L, a, T >= e.tampon);
   // poubelles du parking

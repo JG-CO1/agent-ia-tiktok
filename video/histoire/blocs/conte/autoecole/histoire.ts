@@ -65,7 +65,7 @@ export const SIEGE_C: V3 = [0.9, 0.5, -0.55];
 export const SIEGE_M: V3 = [-0.9, 0.5, -0.55];
 export const ASSISE = 0.5;
 /** La rue de l'auto-école (décor 0) : façade au nord (z = -8). */
-export const ECOLE = { z: -9, x0: -8, x1: 8, trottoir: -5.6, voiture: [4.2, -3.4] as [number, number], tableau: [-2.2, 2.2, -9.45] as V3 };
+export const ECOLE = { z: -9, x0: -8, x1: 8, trottoir: -5.6, voiture: [4.2, -3.4] as [number, number], tableau: [-2.2, 2.2, -8.78] as V3 };
 /** La rue du créneau (décor 2) : voitures garées le long du trottoir nord (bordure z = -5.5), mur des façades à z = -12. */
 export const CRENEAU = { rouge: -7.2, bleue: 7.2, z: -3.4, bord: -5.5, mur: -12 };
 /** Le rond-point (décor 3) : anneau de roulage, îlot, banc de la mamie (à l'est), radar au centre de l'îlot. */
@@ -574,7 +574,7 @@ export function autresAutos(d: DonneesB, T: number): Auto[] {
   const s = sceneA(e, T);
   const l: Auto[] = [];
   const base = (id: string, lieu: number, x: number, z: number, ry: number, couleur: string, o: Partial<Auto> = {}): Auto => ({ id, p: L(lieu, x, 0, z), ry, roulis: 0, tangage: 0, saut: 0, roue: 0, braq: 0, clignoG: false, clignoD: false, warn: 0, stop: false, couleur, ...o });
-  if (s === 0) l.push(base("gar0", 0, -9.5, -3.4, -PI / 2, "#3F8A5A"));
+  if (s === 0) l.push(base("gar0", 0, -17, -3.4, -PI / 2, "#3F8A5A"));
   if (s === 1) {
     l.push(base("p1", 1, -6, -13.5, PI, "#C8C2B8"));
     l.push(base("p2", 1, 12, -13.5, PI, "#4A6AA8"));
@@ -592,10 +592,10 @@ export function autresAutos(d: DonneesB, T: number): Auto[] {
   }
   if (s === 3) {
     // une voiture qui attend pour entrer dans le rond-point (au sud-ouest)
-    l.push(base("att3", 3, -3.0, ROND.ext + 6.5, PI, "#3F8A5A", { conducteur: 1 }));
+    l.push(base("att3", 3, -3.0, ROND.ext + 9.5, PI, "#3F8A5A", { conducteur: 1 }));
   }
-  if (s >= 4) {
-    // l'avenue : deux voitures devant (dans notre sens), deux en face ; à « prioritaires », elles pilent et s'écartent
+  if (s === 4) {
+    // l'avenue (S5 seulement : ensuite elles ont filé, la voie reste libre pour les plans de la fin) : deux voitures devant (dans notre sens), deux en face ; à « prioritaires », elles pilent et s'écartent
     const tm = e.maint;
     const ecart = (t0: number) => k01(T, t0, t0 + 0.55);
     const roule = (x0: number, v: number, t0: number) => x0 + v * (Math.min(T, t0 + 0.6) - e.t0av) - (T > t0 ? 0 : 0);
@@ -812,9 +812,10 @@ export function moniteur(d: DonneesB, T: number): Act {
   // ================================================================ plan final : descendu, fier, mains sur les hanches
   if (T >= e.cuts.final) {
     const a = autoEcole(d, T);
-    const p = surAutoPlat(a, [-3.4, 0, 0.6]);
+    // devant le capot (côté centre d'examen), face à la caméra du plan final
+    const p = surAutoPlat(a, [0.9, 0, 3.9]);
     const pose: Pose = { ...debout(T, 2), torse: -0.14, bg: [0.25, 0.55, -1.5], bd: [0.25, 0.55, -1.5], tete: [0.25, -0.16, 0] };
-    return { id: "moniteur", role: "moniteur", p, ry: a.ry - PI / 2 + 0.55, pose, face: F("plisse", "un_haut", "smirk", [0.3, 0]), ouv: 0, droite: "rien", lun: 2 };
+    return { id: "moniteur", role: "moniteur", p, ry: a.ry - 2.2, pose, face: F("plisse", "un_haut", "smirk", [0.3, 0]), ouv: 0, droite: "rien", lun: 2 };
   }
   // ================================================================ assis dans la voiture
   const a = autoEcole(d, T);
@@ -902,7 +903,7 @@ export function moniteur(d: DonneesB, T: number): Act {
     droite = "rien";
     lacet = 0.35 * Math.sin(T * 1.7);
     if (T >= e.cette - 0.1) {
-      pose = { ...pose, torse: 0.18 * k01(T, e.cette, e.gants), bd: mixM(pose.bd, [-1.15, 0.05, -0.35], k01(T, e.cette - 0.1, e.gants)) };
+      pose = { ...pose, torse: 0.18 * k01(T, e.cette, e.gants), bd: mixM(pose.bd, [-1.15, 0.05, -0.35], k01(T, e.cette - 0.1, e.gants) * (1 - k01(T, e.gants + 0.45, e.gants + 0.85))) };
       lacet = 0.1;
       tangage = 0.25;
     }

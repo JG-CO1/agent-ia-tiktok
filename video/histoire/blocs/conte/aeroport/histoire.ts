@@ -478,7 +478,7 @@ const FIGS: Fig[] = [
   { id: "m2", role: "voy", v: 8, p: [0, 0, 0], ry: 0, quoi: "debout", et: [[0, [-37, 0, 7.6]], [16, [-3, 0, 7.6]]], chariot: true, g: 0.8 },
   { id: "m3", role: "voy", v: 9, p: [0, 0, 0], ry: 0, quoi: "debout", et: [[0, [-31, 0, -1.6]], [16, [-1, 0, -0.2]]], valise: true, g: 1.6 },
   // ---- portiques
-  { id: "su", role: "surete", v: 0, p: [9.4, 0, 0], ry: -PI / 2, quoi: "surete", g: 0.5 },
+  { id: "su", role: "surete", v: 0, p: [8.6, 0, -4.6], ry: -PI / 2, quoi: "surete", g: 0.5 },
   { id: "pl", role: "voy", v: 10, p: [4.0, 0, 4.0], ry: 0, quoi: "plateau", g: 1.1 },
   { id: "pq", role: "voy", v: 11, p: [2.2, 0, -2.4], ry: PI / 2, quoi: "deboutTel", valise: true, g: 1.9 },
   // ---- couloir vitré
@@ -608,7 +608,8 @@ function decolle(T: number, t0: number, x0: number, sens: 1 | -1, a: number, vr:
 export function avions(d: DonneesA, T: number): Avion[] {
   const e = E(d);
   const out: Avion[] = [
-    { p: AVION_P7, ry: -PI / 2, tangage: 0, train: 1 },
+    // l'avion de la porte 7 est parti quand Léo revient à la baie (S10) : la piste est dégagée pour le décollage final
+    ...(T < cut(d, 9, 0) - 0.05 ? [{ p: AVION_P7, ry: -PI / 2, tangage: 0, train: 1 }] : []),
     { p: [30, 0, -42], ry: -PI / 2, tangage: 0, train: 1 },
     { p: [33, 0, 40], ry: PI / 2, tangage: 0, train: 1 },
     { p: [-30, 0, -46], ry: -PI / 2, tangage: 0, train: 1 },

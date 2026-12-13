@@ -6,7 +6,7 @@
  * qui vibrent, lampe de la cabine, avions (garés, qui roulent, qui décollent), valise laissée à la porte 7, poussière de lumière quand l'enfant disparaît.
  */
 import type * as THREE from "three";
-import { AUTRES_PORTES, CABINE, COMPTOIRS, COUL, ECRANS_COUL, ECRANS_T1, ECRANS_T2, ESC, HP, LAMPE, LARGE_SIEGE, PALIER, PILIERS_T2, PORTE7, PORTIQUES, RANGEES_Z, RANGS_T1, RANGS_T2, REGLE, SEC, SIEGE_MERE, T1, T2, TABLEAU, TAPIS, TRONCONS, Y_TARMAC, Z_COMPTOIR, Z_PISTE, Z_TAXI, type V3 } from "./monde";
+import { AUTRES_PORTES, CABINE, COMPTOIRS, COUL, ECRANS_COUL, ECRANS_T1, ECRANS_T2, ESC, HP, LAMPE, LARGE_SIEGE, PALIER, PILIERS_T2, HP_PILIER, PORTE7, PORTIQUES, RANGEES_Z, RANGS_T1, RANGS_T2, REGLE, SEC, SIEGE_MERE, T1, T2, TABLEAU, TAPIS, TRONCONS, Y_TARMAC, Z_COMPTOIR, Z_PISTE, Z_TAXI, type V3 } from "./monde";
 import { E, avions, cut, ecran, lampeCabine, mainDansMain, periode, rang, vibreHP, ECART_MAIN, VALISE_P7, type Avion, type DonneesA } from "./histoire";
 import { bx, cy, liste, pq, type Fam, type Liste } from "./objets";
 import { PI, alea, tr, type M4 } from "./poses";
@@ -150,18 +150,18 @@ export function avion(L: Liste, a: Avion, T: number, beacon = true): void {
     cy(L, [5.85, y0 - 2.4, s * 6.4], [1.8, 0.12, 1.8], "#2A2E36", "lisse", [0, 0, PI / 2], M);
     bx(L, [2.6, y0 - 1.5, s * 6.4], [2.4, 0.8, 0.4], ventre, "lisse", undefined, M);
     // feux de navigation (rouge à gauche, vert à droite)
-    bx(L, [-2.4, y0 + 0.4, s * 16.1], [0.35, 0.35, 0.35], s > 0 ? "#FF3030" : "#30FF70", "lum", undefined, M, 4);
+    bx(L, [-2.4, y0 + 0.4, s * 16.1], [0.35, 0.35, 0.35], s > 0 ? "#FF3030" : "#30FF70", "lum", undefined, M, 2.5);
   }
   // empennage : dérive (bande bleue géométrique), plans horizontaux
   bx(L, [-17.0, y0 + 4.4, 0], [5.2, 6.4, 0.4], blanc, "lisse", [0, 0, 0.55], M);
   bx(L, [-17.8, y0 + 5.0, 0], [3.0, 2.4, 0.44], bande, "lisse", [0, 0, 0.55], M);
   bx(L, [-17.6, y0 + 4.1, 0], [2.6, 0.7, 0.45], "#4A86D8", "lisse", [0, 0, 0.55], M);
   bx(L, [-18.6, y0 + 0.9, 0], [3.0, 0.3, 11], blanc, "lisse", [0, 0.25, 0], M);
-  bx(L, [-20.0, y0 + 1.1, 0], [0.3, 0.3, 0.3], "#FFFFFF", "lum", undefined, M, 4);
+  bx(L, [-20.0, y0 + 1.1, 0], [0.3, 0.3, 0.3], "#FFFFFF", "lum", undefined, M, 2);
   // gyrophare rouge (clignote)
   if (beacon && Math.sin(T * 6.3 + a.p[0]) > 0.6) {
-    bx(L, [0, y0 + 2.2, 0], [0.4, 0.3, 0.4], "#FF2A2A", "lum", undefined, M, 6);
-    bx(L, [0, y0 - 2.2, 0], [0.4, 0.3, 0.4], "#FF2A2A", "lum", undefined, M, 6);
+    bx(L, [0, y0 + 2.2, 0], [0.4, 0.3, 0.4], "#FF2A2A", "lum", undefined, M, 3);
+    bx(L, [0, y0 - 2.2, 0], [0.4, 0.3, 0.4], "#FF2A2A", "lum", undefined, M, 3);
   }
   // train d'atterrissage
   if (a.train > 0.05) {
@@ -188,7 +188,7 @@ export function decorFixe(): Liste {
   sol(L, T1.x0, T1.x1, T1.z0, T1.z1, carT1);
   bx(L, [-20, T1.h + 0.3, 0], [40.6, 0.6, 32.6], PLAFOND, "mat");
   for (let x = -36; x <= -4; x += 8) bx(L, [x, T1.h - 0.4, 0], [0.5, 0.8, 32], "#30363F", "mat");
-  for (const z of RANGS_T1) bx(L, [-20, T1.h - 0.25, z], [38, 0.14, 0.7], LUM_NEON, "lum", undefined, null, 3.2);
+  for (const z of RANGS_T1) bx(L, [-20, T1.h - 0.25, z], [38, 0.14, 0.7], LUM_NEON, "lum", undefined, null, 2.2);
   // murs : fond (porte d'entrée), gauche, droite (ouverture vers les portiques)
   murZ(L, T1.z1 + 0.3, T1.x0, -23.2, 0, T1.h);
   murZ(L, T1.z1 + 0.3, -16.8, T1.x1, 0, T1.h);
@@ -209,8 +209,8 @@ export function decorFixe(): Liste {
     bx(L, [x, 1.05, Z_COMPTOIR + 0.58], [2.3, 0.28, 0.06], "#1E4A8A", "lisse");
     bx(L, [x + 1.75, 0.25, Z_COMPTOIR - 0.1], [1.0, 0.5, 1.3], "#24262A", "lisse");
     bx(L, [x + 1.75, 0.52, Z_COMPTOIR - 0.1], [1.1, 0.06, 1.4], METAL, "metal");
-    bx(L, [x + 0.55, 1.78, Z_COMPTOIR + 0.3], [0.98, 0.64, 0.08], "#16181C", "lisse");
-    pq(L, [x + 0.55, 1.78, Z_COMPTOIR + 0.35], [0.9, 0.56], texComptoir(), { lum: 1.3 });
+    bx(L, [x + 0.95, 1.78, Z_COMPTOIR + 0.3], [0.98, 0.64, 0.08], "#16181C", "lisse");
+    pq(L, [x + 0.95, 1.78, Z_COMPTOIR + 0.35], [0.9, 0.56], texComptoir(), { lum: 1.3 });
     bx(L, [x - 0.4, 1.7, Z_COMPTOIR - 0.25], [0.8, 0.5, 0.06], "#16181C", "lisse", [0, PI, -0.2]);
     enseigne(L, [x, 3.0, -8.2], 0.9, 0.7, 0, texEnseigne(`${i + 1}`, "#0C1A3A", "#FFC93A", 192, 150));
   });
@@ -221,7 +221,7 @@ export function decorFixe(): Liste {
   for (const x of [-TABLEAU.l / 2 + 0.5, TABLEAU.l / 2 - 0.5]) bx(L, [TABLEAU.p[0] + x, (TABLEAU.p[1] + TABLEAU.h / 2 + T1.h) / 2, TABLEAU.p[2] - 0.25], [0.08, T1.h - TABLEAU.p[1] - TABLEAU.h / 2, 0.08], METAL, "metal");
   bx(L, [REGLE.p[0], REGLE.p[1], REGLE.p[2] - 0.2], [REGLE.l + 0.3, REGLE.h + 0.3, 0.3], "#0A0E18", "lisse");
   pq(L, [REGLE.p[0], REGLE.p[1], REGLE.p[2] - 0.02], [REGLE.l, REGLE.h], texRegle(), { lum: 1.15 });
-  for (const x of [-REGLE.l / 2 + 0.15, REGLE.l / 2 - 0.15]) bx(L, [REGLE.p[0] + x, (REGLE.p[1] + REGLE.h / 2 + T1.h) / 2, REGLE.p[2] - 0.2], [0.07, T1.h - REGLE.p[1] - REGLE.h / 2, 0.07], METAL, "metal");
+  for (const x of [-REGLE.l / 2 + 0.15, REGLE.l / 2 - 0.15]) bx(L, [REGLE.p[0] + x, (REGLE.p[1] + REGLE.h / 2 + T1.h) / 2, REGLE.p[2] - 0.2], [0.025, T1.h - REGLE.p[1] - REGLE.h / 2, 0.025], METAL, "metal");
   for (const p of ECRANS_T1) ecranSuspendu(L, p, 0, T1.h);
   // poteaux à sangle (file du comptoir 4)
   for (const x of [-12.6, -7.4])
@@ -437,12 +437,12 @@ export function decorVivant(d: DonneesA, T: number, cam: V3): Liste {
   for (const x of RANGS_T2) {
     const k = rang(d, T, x);
     const passe = per === "passe";
-    if (k > 0.3) bx(L, [x, T2.h - 0.25, -1], [0.7, 0.14, 32], passe ? "#FFE2B0" : LUM_NEON, "lum", undefined, null, Math.round(3.2 * Math.min(1.3, k) * 10) / 10);
+    if (k > 0.3) bx(L, [x, T2.h - 0.25, -1], [0.7, 0.14, 32], passe ? "#FFE2B0" : LUM_NEON, "lum", undefined, null, Math.round(2.2 * Math.min(1.3, k) * 10) / 10);
     else bx(L, [x, T2.h - 0.25, -1], [0.7, 0.14, 32], "#2A2E36", "mat" as Fam);
   }
   // ---- écrans
   const tab = ecran(d, T, TABLEAU.p[0]);
-  pq(L, [TABLEAU.p[0], TABLEAU.p[1], TABLEAU.p[2] - 0.02], [TABLEAU.l, TABLEAU.l / RATIO_TABLEAU], texTableau(tab), { lum: tab === "annonce" ? 1.25 : 1.15 });
+  pq(L, [TABLEAU.p[0], TABLEAU.p[1], TABLEAU.p[2] - 0.02], [TABLEAU.l, TABLEAU.l / RATIO_TABLEAU], texTableau(tab), { lum: tab === "annonce" ? 0.95 : 0.9 });
   for (const p of ECRANS_T1) pq(L, [p[0], p[1], p[2] - 0.02], [2.6, 1.46], texEcran(ecran(d, T, p[0])), { lum: 1.2 });
   for (const p of ECRANS_COUL) {
     const M = tr(null, p, [0, -PI / 2, 0]);
@@ -460,7 +460,7 @@ export function decorVivant(d: DonneesA, T: number, cam: V3): Liste {
   // ---- haut-parleurs qui vibrent : ondes lumineuses (3 anneaux qui s'agrandissent)
   const v = vibreHP(d, T);
   if (v > 0.02)
-    for (const p of HP) {
+    for (const p of [...HP, [HP_PILIER[0], HP_PILIER[1], HP_PILIER[2] - 0.35] as V3]) {
       if (Math.hypot(p[0] - cam[0], p[2] - cam[2]) > 60) continue;
       for (let i = 0; i < 3; i++) {
         const u = (T * 1.6 + i / 3) % 1;

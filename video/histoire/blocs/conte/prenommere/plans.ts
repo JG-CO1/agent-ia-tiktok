@@ -13,7 +13,7 @@ import type { CtxGen } from "../../types";
 import { P, lisse, mel, mel3, viser, type Cam, type V3 } from "../cam";
 import type { EtatP } from "./Decor";
 import { E, N, acteur, ambiance, type DonneesP } from "./histoire";
-import { COMMODE, MUR_OMBRES, PANNEAU10, PANNEAU11, PERRON, RY_PANNEAU10, solY } from "./monde";
+import { PANNEAU10, PANNEAU11, PERRON, RY_PANNEAU10, solY, yPont } from "./monde";
 import { repereBebe, teteDe } from "./persos";
 import { k01, pt } from "./poses";
 
@@ -25,7 +25,7 @@ const MATIN: ReglageCine = { chaud: 0.1, sat: 1.05, contraste: 1.05, bloom: 0.36
 const SOIR4: ReglageCine = { chaud: 0.0, sat: 0.92, contraste: 1.08, bloom: 0.42, seuil: 1.2, vignette: 0.46, expo: 1.15, lumieres: [1.05, 1.0, 0.9], ombres: [0.88, 0.94, 1.14], grain: 0.04 };
 const NUIT: ReglageCine = { chaud: -0.1, sat: 0.9, contraste: 1.1, bloom: 0.55, seuil: 1.0, vignette: 0.46, expo: 1.3, lumieres: [1.06, 1.0, 0.9], ombres: [0.86, 0.94, 1.16], grain: 0.04 };
 const OR: ReglageCine = { chaud: 0.02, sat: 1.0, contraste: 1.08, bloom: 0.6, seuil: 0.95, vignette: 0.4, expo: 1.28, lumieres: [1.1, 1.0, 0.86], ombres: [0.88, 0.94, 1.14], grain: 0.035 };
-const SOUVENIR: ReglageCine = { chaud: 0.24, sat: 0.82, contraste: 1.05, bloom: 0.55, seuil: 1.0, vignette: 0.56, expo: 1.3, lumieres: [1.12, 1.0, 0.84], ombres: [1.0, 0.92, 0.9], grain: 0.07 };
+const SOUVENIR: ReglageCine = { chaud: 0.24, sat: 0.82, contraste: 1.05, bloom: 0.45, seuil: 1.15, vignette: 0.56, expo: 1.15, lumieres: [1.12, 1.0, 0.84], ombres: [1.0, 0.92, 0.9], grain: 0.07 };
 const PERRON_S: ReglageCine = { chaud: 0.06, sat: 1.02, contraste: 1.07, bloom: 0.55, seuil: 1.0, vignette: 0.4, expo: 1.22, lumieres: [1.08, 1.0, 0.88], ombres: [0.9, 0.94, 1.12], grain: 0.035 };
 
 const PI_ = Math.PI;
@@ -70,11 +70,17 @@ function vue(c: CtxGen, lieu: number, pos: V3, look: V3, fov: number, sy = 0.45,
   return S(c, lieu, viser(pos, look, fov, 0.5, sy), { focus: dist(pos, look), ouverture: 0.00035, flou: 0.004, ...cine }, o);
 }
 /** Plan MOYEN : personnages en pied (centre des pieds + `haut`), caméra à `d` dans la direction monde `az` (0 = côté +z), `h` au-dessus du centre. */
-function moyen(c: CtxGen, lieu: number, ids: string[], az: number, d: number, o: { fov?: number; h?: number; sy?: number; fb?: boolean; haut?: number; sx?: number; cine?: ReglageCine; fx?: EtatP["fx"] } = {}): EtatP {
+type OptM = { fov?: number; h?: number; sy?: number; fb?: boolean; haut?: number; sx?: number; cine?: ReglageCine; fx?: EtatP["fx"]; texte?: number };
+function moyen(c: CtxGen, lieu: number, ids: string[], az: number, d: number, o: OptM = {}): EtatP {
   const ps = ids.map((id) => pied(c, lieu, id, o.fb)).filter((p): p is V3 => !!p);
-  const m: V3 = ps.length ? [ps.reduce((a, p) => a + p[0], 0) / ps.length, Math.min(...ps.map((p) => p[1])) + (o.haut ?? 1.35), ps.reduce((a, p) => a + p[2], 0) / ps.length] : [0, 1.4, 0];
+  const m: V3 = ps.length ? [ps.reduce((a, p) => a + p[0], 0) / ps.length, Math.min(...ps.map((p) => p[1])), ps.reduce((a, p) => a + p[2], 0) / ps.length] : [0, 0, 0];
+  return cadre(c, lieu, m, az, d, o);
+}
+/** Plan autour d'un point au sol FIXE `m` (pieds) : visée à `haut` au-dessus, caméra à `d` dans la direction `az`, `h` plus haut que la visée. */
+function cadre(c: CtxGen, lieu: number, m0: V3, az: number, d: number, o: OptM = {}): EtatP {
+  const m: V3 = [m0[0], m0[1] + (o.haut ?? 1.35), m0[2]];
   const pos: V3 = [m[0] + Math.sin(az) * d, m[1] + (o.h ?? 0.6), m[2] + Math.cos(az) * d];
-  return S(c, lieu, viser(pos, m, o.fov ?? 44, o.sx ?? 0.5, o.sy ?? 0.45), { focus: dist(pos, m), ouverture: 0.0004, flou: 0.005, ...o.cine }, { fb: o.fb, fx: o.fx });
+  return S(c, lieu, viser(pos, m, o.fov ?? 44, o.sx ?? 0.5, o.sy ?? 0.45), { focus: dist(pos, m), ouverture: 0.0004, flou: 0.005, ...o.cine }, { fb: o.fb, fx: o.fx, texte: o.texte });
 }
 /** GROS PLAN sur un visage : caméra à `d` de la tête, dans la direction monde `az`, `h` au-dessus ; visage à (0,5 ; sy). */
 function gros(c: CtxGen, lieu: number, id: string, az: number, d: number, o: { fov?: number; h?: number; sy?: number; fb?: boolean; cine?: ReglageCine; fx?: EtatP["fx"] } = {}): EtatP {
@@ -83,6 +89,8 @@ function gros(c: CtxGen, lieu: number, id: string, az: number, d: number, o: { f
   return S(c, lieu, viser(pos, t, o.fov ?? 40, 0.5, o.sy ?? 0.42), { focus: dist(pos, t), ouverture: 0.0007, flou: 0.007, ...o.cine }, { fb: o.fb, fx: o.fx });
 }
 const k = (c: CtxGen) => lisse(c.p);
+/** Le couple sur le pont (milieu des pieds de Sacha et de Rose) ; axe Sacha → Rose ≈ 0,42 rad. */
+const PONT_C: V3 = [-0.05, yPont(20.3), 20.3];
 
 export const PLANS_PRENOMMERE = [
   // ================================================================ 1 — LA RÈGLE
@@ -95,117 +103,101 @@ export const PLANS_PRENOMMERE = [
     const q = k(c);
     const a = RY_PANNEAU10;
     const pc: V3 = [PANNEAU10[0], 2.65, PANNEAU10[2]];
-    const dd = mel(9.6, 8.6, q);
-    return vue(c, 0, [pc[0] + Math.sin(a) * dd + 0.6, 2.9, pc[2] + Math.cos(a) * dd], [pc[0], 2.4, pc[2]], 44, 0.42, { flou: 0, ouverture: 0 });
+    const dd = mel(9.0, 8.2, q);
+    return vue(c, 0, [pc[0] + Math.sin(a) * dd, 3.0, pc[2] + Math.cos(a) * dd], [pc[0], 2.4, pc[2]], 44, 0.42, { flou: 0, ouverture: 0 });
   }),
   P("s1p3", "« Sinon, jusqu'au matin, elle ne se souvient plus de toi » : l'ado appelle sa mère par son prénom ; « ? » ; elle passe son chemin", 0, 22, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(5.6, 4.6, q), 3.0, mel(17.2, 16.6, q)], [0.2, 1.55, 8.4], 44, 0.45);
+    return cadre(c, 0, [0.4, 0, 9.0], 0.1 - 0.06 * k(c), mel(10.6, 10.0, k(c)), { h: 0.8 });
   }),
   // ================================================================ 2 — LES SURNOMS
   P("s2p1", "« J'ai grandi ici. Je connais la règle par cœur » : Sacha traverse le vieux pont au crépuscule", 1, 0, (c) => {
-    const q = k(c);
-    const s = pied(c, 0, "sacha") ?? [0, 0, 20];
-    return vue(c, 0, [mel(-3.6, -3.0, q), 2.9, mel(9.0, 8.6, q)], [mel(0.4, s[0], 0.4), 1.6, Math.max(14.5, s[2]) + 1], 44, 0.45);
+    return moyen(c, 0, ["sacha"], PI_ + 0.05, 10, { h: 1.6 });
   }),
   P("s2p2", "« Le soir, les mères deviennent… » : le bas de la rue, les mères et leurs enfants, la terrasse du café", 1, 9, (c) => {
     const q = k(c);
-    return vue(c, 0, [mel(1.6, 0.8, q), 3.4, mel(17.5, 16.8, q)], [0.2, 2.2, 5.0], 44, 0.46);
+    return vue(c, 0, [mel(6.0, 5.6, q), 4.0, mel(17.0, 16.6, q)], [0.2, 1.6, 6.6], 46, 0.46);
   }),
   P("s2p3", "« La patronne, ma reine, madame soupe » : travelling le long des trois mères", 1, 14, (c) => {
     const d = D(c);
     const e = E(d);
     const x = c.T < e.reine - 0.15 ? mel(-3.2, -2.6, k01(c.T, e.patronne - 0.3, e.reine - 0.15)) : c.T < e.soupe - 0.15 ? mel(-2.6, 0.0, k01(c.T, e.reine - 0.35, e.reine + 0.1)) : mel(0.0, 3.2, k01(c.T, e.soupe - 0.35, e.soupe + 0.15));
-    return vue(c, 0, [x + 0.9, 2.5, 14.0], [x + 0.6, 1.5, 6.2], 44, 0.45);
+    return vue(c, 0, [x + 0.9, 2.9, 16.0], [x + 0.6, 1.4, 6.4], 44, 0.45);
   }),
   P("s2p4", "« Pour appeler sa mère, on tapote deux fois sur son cœur » : la terrasse du café, la mère se retourne en souriant", 1, 20, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(13.6, 13.0, q), 2.6, mel(15.6, 15.0, q)], [8.2, 1.4, 9.8], 44, 0.46);
+    return cadre(c, 0, [8.1, 0, 8.9], -1.2, mel(9.6, 9.0, k(c)), { h: 0.9 });
   }),
   // ================================================================ 3 — LA BIBLIOTHÈQUE
   P("s3p1", "« Personne ne sait d'où vient la règle » : la vieille bibliothèque, Sacha adolescent lit sous la lampe verte", 2, 0, (c) => {
     const q = k(c);
-    return vue(c, 1, [mel(5.6, 5.0, q), 3.4, mel(5.2, 4.8, q)], [-1.8, 1.6, -1.6], 46, 0.46);
+    return vue(c, 1, [mel(6.6, 6.0, q), 3.8, mel(5.5, 5.0, q)], [0.0, 1.3, -1.0], 46, 0.46);
   }),
   P("s3p2", "« Un soir, la vieille bibliothécaire m'a murmuré » : elle traverse les rayonnages et se penche vers lui", 2, 7, (c) => {
     const q = k(c);
-    return vue(c, 1, [mel(-5.6, -5.2, q), 2.5, mel(4.6, 4.2, q)], [-1.2, 1.45, -0.2], 44, 0.46);
+    return vue(c, 1, [mel(-5.0, -4.6, q), 3.0, mel(5.2, 4.8, q)], [0.9, 1.4, -0.2], 48, 0.46);
   }),
   P("s3p3", "« Le prénom d'une mère, c'est la femme qu'elle était avant toi » : sur le mur nu, l'ombre d'une mère ; derrière elle, l'ombre de la jeune femme qu'elle était", 2, 14, (c) => {
     const q = k(c);
-    const m = MUR_OMBRES;
-    return vue(c, 1, [mel(-0.4, 0.0, q), 2.6, mel(4.4, 3.6, q)], [m[0] + 0.5, 2.4, m[2]], 44, 0.42, { flou: 0.003 });
+    return vue(c, 1, [mel(-0.3, -0.5, q), 4.9, mel(5.5, 5.2, q)], [1.3, 1.9, -3.0], 50, 0.45, { flou: 0.003 });
   }),
-  P("s3p4", "« Si tu l'appelles la nuit, c'est elle qui revient » : le doigt sur la bouche ; Sacha, les yeux ronds ; les deux ombres derrière", 2, 26, (c) => {
+  P("s3p4", "« Si tu l'appelles la nuit, c'est elle qui revient » : le doigt sur la bouche ; Sacha, les yeux ronds (vus depuis le mur des ombres)", 2, 26, (c) => {
     const q = k(c);
-    return vue(c, 1, [mel(3.8, 3.4, q), 2.5, mel(3.6, 3.2, q)], [-1.4, 1.5, -1.2], 44, 0.46);
+    return vue(c, 1, [-1.2, 3.6, mel(-5.4, -5.2, q)], [0.8, 1.3, 0.1], 58, 0.47);
   }),
   // ================================================================ 4 — MA MÈRE
   P("s4p1", "« Ma mère, elle, oublie déjà tout » : des post-it partout dans la cuisine (« SEL », « THÉ », « TON FILS = SACHA »), Rose perdue au milieu", 3, 0, (c) => {
     const q = k(c);
-    return vue(c, 2, mel3([-3.0, 2.3, 0.6], [3.4, 2.6, 4.2], q), mel3([-5.6, 2.2, -2.0], [-2.0, 1.4, -1.4], q), 46, 0.46, { flou: 0, ouverture: 0 });
+    return vue(c, 2, mel3([4.8, 3.0, 7.2], [4.2, 2.9, 6.4], q), [-2.6, 1.5, -1.4], 46, 0.46, { flou: 0, ouverture: 0 });
   }),
   P("s4p2", "« Le matin, elle me reconnaît encore, parfois » : il entre ; elle sourit et pose la main sur sa joue", 3, 6, (c) => {
-    const q = k(c);
-    return vue(c, 2, [mel(5.2, 4.8, q), 2.6, mel(4.4, 4.0, q)], [-0.2, 1.45, -0.4], 44, 0.46);
+    return cadre(c, 2, [-0.2, 0, -0.35], 0.05, mel(7.9, 7.4, k(c)), { h: 1.0, fov: 48, sy: 0.48 });
   }),
   P("s4p3", "« Le soir, elle cherche son prénom dans les tiroirs » : la commode, les tiroirs vidés, les papiers qui volent", 3, 13, (c) => {
     const q = k(c);
-    const [cx0, , cz0] = COMMODE;
-    return vue(c, 2, [mel(5.4, 5.0, q), 2.6, mel(2.2, 1.6, q)], [cx0 - 0.2, 1.5, cz0 + 0.4], 44, 0.44, { flou: 0.002 });
+    return vue(c, 2, [mel(0.6, 0.2, q), 3.3, mel(3.6, 3.0, q)], [2.5, 1.2, -3.6], 48, 0.52, { flou: 0.002 });
   }),
   // ================================================================ 5 — LE PONT
   P("s5p1", "« Cette nuit, elle a disparu. Je la retrouve » : la porte ouverte sur la nuit ; Sacha sort et court", 4, 0, (c) => {
     const q = k(c);
-    const s = pied(c, 0, "sacha") ?? [PERRON.x, 0, 4];
-    return vue(c, 0, [mel(-2.2, -1.4, q), 3.0, mel(13.2, 13.8, q)], [mel(-7.6, s[0], 0.5), 1.7, mel(4.4, s[2], 0.5)], 44, 0.46);
+    return vue(c, 0, [mel(4.0, 3.4, q), 3.6, mel(12.4, 12.0, q)], [mel(PERRON.x + 0.8, PERRON.x + 2.0, q), 1.6, mel(4.6, 5.6, q)], 44, 0.46);
   }),
   P("s5p2", "« Sur le vieux pont, en chemise de nuit, perdue » : le pont de pierre, les lanternes, la rivière noire ; Rose au milieu", 4, 11, (c) => {
     const q = k(c);
-    return vue(c, 0, [mel(-15, -13.5, q), mel(5.4, 5.0, q), mel(27, 26, q)], [0, 1.8, 20.6], 44, 0.47);
+    return vue(c, 0, [mel(-9.6, -9.0, q), 6.2, mel(24.2, 23.6, q)], [0.0, 2.0, 20.4], 44, 0.47);
   }),
   P("s5p3", "« Elle répète : qui je suis ? Qui je suis ? » : Rose voûtée, les mains qui tremblent ; Sacha approche", 4, 17, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(-1.6, -1.3, q), 2.6, mel(28.4, 27.6, q)], [0.1, 1.95, 20.8], 44, 0.45);
+    return cadre(c, 0, PONT_C, -1.3, mel(10, 9.2, k(c)), { h: 3.4, sy: 0.47 });
   }),
   // ================================================================ 6 — ROSE
   P("s6p1", "« Alors je brise la règle. Je dis son prénom » : Sacha face à elle, il tend la main", 5, 0, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(1.7, 1.5, q), 2.6, mel(27.0, 26.2, q)], [-0.1, 1.9, 20.2], 44, 0.45);
+    return cadre(c, 0, PONT_C, 1.4, mel(9.4, 8.8, k(c)), { h: 3.2, sy: 0.47 });
   }),
-  P("s6p2", "« Rose. » (gros plan)", 5, 9, (c) => gros(c, 0, "sacha", 0.35 + 0.08 * k(c), 3.6, { sy: 0.4 })),
+  P("s6p2", "« Rose. » (gros plan)", 5, 9, (c) => gros(c, 0, "sacha", 1.6 + 0.06 * k(c), 4.4, { sy: 0.42, cine: { expo: 1.55 } })),
   P("s6p3", "« Toutes les fenêtres du quartier s'allument » : très grand plan large, la cascade de lumière sur toute la colline", 5, 10, (c) => {
     const q = k(c);
     return vue(c, 0, [mel(5, 4, q), mel(20, 22, q), mel(66, 64, q)], [0, 9, -18], 50, 0.5, { flou: 0, ouverture: 0 });
   }),
   P("s6p4", "« Ma mère se redresse » : Rose en pied, le dos se déroule", 5, 16, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(1.6, 1.4, q), 2.6, mel(13.4, 13.9, q)], [0.3, 1.9, 21.2], 44, 0.45);
+    return moyen(c, 0, ["rose"], -1.75, mel(10, 9.5, k(c)), { h: 3.0, sy: 0.47 });
   }),
-  P("s6p5", "« Ses yeux brillent » (gros plan)", 5, 20, (c) => gros(c, 0, "rose", PI_ + 0.25 - 0.06 * k(c), 3.4, { sy: 0.4 })),
+  P("s6p5", "« Ses yeux brillent » (gros plan)", 5, 20, (c) => gros(c, 0, "rose", 2.96 - 0.05 * k(c), 4.0, { sy: 0.42 })),
   P("s6p6", "« Elle me regarde comme un inconnu »", 5, 23, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(4.6, 4.2, q), 2.8, mel(13.6, 14.0, q)], [0.0, 1.85, 20.4], 44, 0.45);
+    return cadre(c, 0, PONT_C, -1.1, mel(9.8, 9.3, k(c)), { h: 3.2, sy: 0.47 });
   }),
   // ================================================================ 7 — LE SECRET
   P("s7p1", "« Dans sa tête, elle a vingt-cinq ans » : fondu lumineux doux, Rose âgée devient Rose jeune, même place, même pose", 6, 0, (c) => {
-    const q = k(c);
-    const d = D(c);
-    const e = E(d);
+    const e = E(D(c));
     const fl = 0.35 * Math.max(0, 1 - Math.abs(c.T - e.vingt) / 0.45);
-    return vue(c, 0, [mel(1.4, 1.1, q), 2.6, mel(13.6, 14.4, q)], [0.2, 1.9, 21.0], 44, 0.45, {}, { fx: { flash: ["#FFE6B8", Math.round(fl * 100) / 100] } });
+    return moyen(c, 0, ["rose"], -1.85, mel(8.6, 8.0, k(c)), { h: 3.0, sy: 0.47, fx: { flash: ["#FFE6B8", Math.round(fl * 100) / 100] } });
   }),
   P("s7p2", "« Elle me confie un secret » : Rose jeune se penche et lui murmure à l'oreille", 6, 7, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(1.8, 1.6, q), 2.5, mel(24.6, 24.0, q)], [-0.1, 1.95, 20.3], 44, 0.45);
+    return cadre(c, 0, PONT_C, 1.75, mel(9.2, 8.6, k(c)), { h: 3.0, sy: 0.47 });
   }),
   P("s7p3", "Souvenir : « Demain, une jeune fille va déposer un bébé devant sa porte » : une nuit, la jeune fille en capuche pose le couffin sur le perron et s'enfuit", 6, 13, (c) => {
     const q = k(c);
-    return vue(c, 0, [mel(-2.8, -3.4, q), 3.0, mel(13.6, 13.0, q)], [-8.4, 1.6, 4.6], 44, 0.46, {}, { fb: true, fx: { teinte: ["#FFB060", 0.08] } });
+    return vue(c, 0, [mel(-0.4, -1.0, q), 3.4, mel(12.6, 12.0, q)], [-9.0, 1.4, 5.2], 44, 0.46, {}, { fb: true, fx: { teinte: ["#FFB060", 0.08] } });
   }),
   P("s7p4", "Souvenir : « Elle l'élèvera comme le sien » : Rose jeune ouvre, prend le bébé dans ses bras et sourit", 6, 24, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(-5.4, -5.8, q), 2.6, mel(11.6, 11.0, q)], [-7.7, 1.75, 3.7], 44, 0.45, {}, { fb: true, fx: { teinte: ["#FFB060", 0.08] } });
+    return cadre(c, 0, [PERRON.x + 0.35, PERRON.h * 3, PERRON.z - 3 * PERRON.p], 0.35, mel(8.6, 8.0, k(c)), { h: 1.2, fb: true, fx: { teinte: ["#FFB060", 0.08] } });
   }),
   P("s7p5", "Souvenir : « Elle l'appellera Sacha » : le petit carton brodé « SACHA » sur la couverture (gros plan)", 6, 29, (c) => {
     const d = D(c);
@@ -217,22 +209,21 @@ export const PLANS_PRENOMMERE = [
     const nn: V3 = [n[0] - cc[0], n[1] - cc[1], n[2] - cc[2]];
     const dd = mel(1.9, 1.6, k(c));
     const pos: V3 = [cc[0] + nn[0] * dd, cc[1] + nn[1] * dd + 0.35, cc[2] + nn[2] * dd];
-    return S(c, 0, viser(pos, [cc[0], cc[1] + 0.12, cc[2]], 34, 0.5, 0.44), { flou: 0, ouverture: 0 }, { fb: true, fx: { teinte: ["#FFB060", 0.08] } });
+    return S(c, 0, viser(pos, [cc[0], cc[1] + 0.12, cc[2]], 34, 0.5, 0.44), { flou: 0, ouverture: 0, expo: 1.05, bloom: 0.3, seuil: 1.5 }, { fb: true, fx: { teinte: ["#FFB060", 0.06] } });
   }),
   // ================================================================ 8 — SACHA
-  P("s8p1", "« Sacha, c'est moi » (gros plan) : les larmes", 7, 0, (c) => gros(c, 0, "sacha", 0.3 - 0.06 * k(c), 3.5, { sy: 0.4 })),
+  P("s8p1", "« Sacha, c'est moi » (gros plan) : les larmes", 7, 0, (c) => gros(c, 0, "sacha", 1.3 - 0.06 * k(c), 4.4, { sy: 0.42, cine: { expo: 1.55 } })),
   P("s8p2", "« Personne ne me l'avait jamais dit » : Rose jeune et Sacha sur le pont", 7, 3, (c) => {
-    const q = k(c);
-    return vue(c, 0, [mel(1.8, 1.6, q), 2.5, mel(25.4, 24.6, q)], [-0.1, 1.85, 20.3], 44, 0.45);
+    return cadre(c, 0, PONT_C, -1.4, mel(9.4, 8.9, k(c)), { h: 3.4, sy: 0.47 });
   }),
   P("s8p3", "« Son prénom gardait la seule femme qui s'en souvenait encore » : le pont, les lanternes, la ville allumée", 7, 9, (c) => {
     const q = k(c);
-    return vue(c, 0, [mel(-17, -15, q), mel(6.5, 7.5, q), mel(31, 30, q)], [0, 4.0, 14], 46, 0.48);
+    return vue(c, 0, [mel(-14.5, -13.5, q), mel(6.8, 7.6, q), mel(33.5, 32.5, q)], [0, 4.0, 14], 46, 0.48);
   }),
   // ================================================================ 9 — CHAQUE SOIR
   P("s9p1", "« Depuis, chaque soir » : un soir, sur le perron, Rose et Sacha assis côte à côte", 8, 0, (c) => {
     const q = k(c);
-    return vue(c, 0, [mel(-3.0, -2.4, q), 3.4, mel(14.2, 13.6, q)], [-8.0, 1.9, 3.6], 44, 0.46);
+    return vue(c, 0, [mel(-2.4, -1.8, q), 3.6, mel(13.8, 13.2, q)], [-8.0, 1.6, 3.6], 44, 0.46);
   }),
   P("s9p2", "« Je dis Rose. Elle ne me reconnaît pas » : un autre soir ; elle sourit", 8, 3, (c) => {
     const q = k(c);

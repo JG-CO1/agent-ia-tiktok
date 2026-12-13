@@ -345,12 +345,12 @@ export const acteur = (d: DonneesP, T: number, lieu: number, id: string, fb = fa
 
 // ------------------------------------------------------------------ Figurants (scènes 1-2)
 const FLANEURS: Array<{ pts: Array<[number, number]>; v: number; vit: number; role: Role }> = [
-  { pts: [[-14, 10.5], [14, 11.5]], v: 1, vit: 0.85, role: "passant" },
-  { pts: [[13, 13.8], [-13, 13.2]], v: 2, vit: 0.75, role: "passant" },
+  { pts: [[-16, 14.8], [-5, 15.0]], v: 1, vit: 0.85, role: "passant" },
+  { pts: [[-5, 4.4], [-16, 4.8]], v: 2, vit: 0.75, role: "passant" },
   { pts: [[-1.8, -24], [-1.6, 4]], v: 3, vit: 0.8, role: "passant" },
   { pts: [[2.0, 3], [2.2, -30]], v: 4, vit: 0.7, role: "passant" },
   { pts: [[-12, 5.4], [3, 5.6]], v: 5, vit: 0.8, role: "passant" },
-  { pts: [[0.6, 30], [0.6, 12]], v: 6, vit: 0.9, role: "passant" },
+  { pts: [[1.4, -14], [1.2, 4]], v: 6, vit: 0.9, role: "passant" },
 ];
 function passants(d: DonneesP, T: number, scene: number): Act[] {
   const out: Act[] = [];
@@ -397,7 +397,7 @@ function consequence(d: DonneesP, T: number): Act[] {
     bulle,
   });
   // l'ado arrive en courant du pont, l'appelle (bouche ouverte, bras tendu), puis reste planté là, les bras ballants
-  const ac = trajet([[7.0, 12.8, e.sinon - 2.0], [ADO[0], ADO[2], e.sinon - 0.05]], T, 2.2);
+  const ac = trajet([[9.0, 11.0, e.sinon - 2.0], [ADO[0], ADO[2], e.sinon - 0.05]], T, 2.2);
   const appel = fen(T, e.sinon - 0.1, e.sinon + 0.15, e.matin1 + 0.4, e.matin1 + 0.7);
   let pa = ac.vit > 0 ? course(ac.phase) : debout(T, 5);
   pa = bras(pa, appel > 0 ? mixM(pa.bd, H.tend(0.15), appel) : pa.bd);
@@ -414,18 +414,18 @@ export const MERES: Array<{ id: Role; p: V3; t: "patronne" | "reine" | "soupe" }
   { id: "reine", p: [-0.4, 0, 6.0], t: "reine" },
   { id: "soupe", p: [2.8, 0, 6.4], t: "soupe" },
 ];
-export const ENFANT_COEUR: V3 = [7.0, 0, 11.6];
-export const MERE_COEUR: V3 = [9.6, 0, 8.4];
+export const ENFANT_COEUR: V3 = [6.6, 0, 10.4];
+export const MERE_COEUR: V3 = [9.6, 0, 7.4];
 export function sachaArrive(d: DonneesP, T: number): Chemin {
   const e = E(d);
-  return trajet([[0.5, 26.5, e.s2 - 0.3], [0.2, 15.6, e.s2 + 2.4], [-1.6, 11.2, e.connais + 1.4], [-2.2, 10.4, e.connais + 2.2]], T, 2.4);
+  return trajet([[0.4, 24.5, e.s2 - 0.3], [0.2, 17.8, e.connais + 1.0]], T, 2.4);
 }
 function surnoms(d: DonneesP, T: number): Act[] {
   const e = E(d);
   const out: Act[] = [];
   // Sacha (adulte) rentre du pont et traverse la place, en souriant
   const s = sachaArrive(d, T);
-  out.push({ id: "sacha", role: "sacha", v: 0, p: s.p, ry: s.vit > 0 ? s.ry : melA(s.ry, -0.6, k01(T, e.connais + 2.2, e.connais + 2.8)), pose: tete(allure(s, T, 1), 0.15 * Math.sin(T * 0.8), -0.04), face: F("normal", "doux", "sourire", [0.3, 0]), ouv: 0 });
+  out.push({ id: "sacha", role: "sacha", v: 0, p: s.p, ry: s.vit > 0 ? s.ry : melA(s.ry, PI, k01(T, e.connais + 1.0, e.connais + 1.6)), pose: tete(allure(s, T, 1), 0.15 * Math.sin(T * 0.8), -0.04), face: F("normal", "doux", "sourire", [0.3, 0]), ouv: 0 });
   // les trois mères, chacune appelée par son enfant
   const tN = { patronne: e.patronne, reine: e.reine, soupe: e.soupe };
   MERES.forEach((m, i) => {
@@ -457,10 +457,10 @@ function surnoms(d: DonneesP, T: number): Act[] {
 }
 
 // ------------------------------------------------------------------ Scène 3 : la bibliothèque
-export const SACHA_ADO: V3 = [-2.2, 0, 0.35];
+export const SACHA_ADO: V3 = [0.2, 0, 0.35];
 export function biblioChemin(d: DonneesP, T: number): Chemin {
   const e = E(d);
-  return trajet([[5.4, -1.4, e.unSoir - 0.5], [-0.9, 0.0, e.unSoir + 1.6]], T, 2.2);
+  return trajet([[5.6, -1.2, e.unSoir - 0.5], [1.5, 0.0, e.unSoir + 1.6]], T, 2.2);
 }
 function bibliotheque(d: DonneesP, T: number): Act[] {
   const e = E(d);
@@ -470,7 +470,8 @@ function bibliotheque(d: DonneesP, T: number): Act[] {
   const ps = bras(assis(T, 0.62, 1), [-0.95, -0.25, -0.95], [-0.95, -0.25, -0.95]);
   out.push({ id: "sacha", role: "sacha", v: 0, p: SACHA_ADO, ry: PI, ech: 0.86, pose: tete(ps, -0.55 * ecoute + 0.25 * k01(T, e.femme, e.femme + 0.6) * (1 - k01(T, e.si, e.si + 0.5)), mel(0.35, -0.05, ecoute)), face: T < e.murmure ? F("bas", "plat", "ferme", [0, 0.7]) : T < e.si ? F("grand", "haut", "o", [-0.5, -0.1]) : F("grand", "inquiet", "ferme", [-0.6, -0.1]), ouv: 0, tient: "livre" });
   // la bibliothécaire : arrive des rayonnages, se penche et lui murmure à l'oreille ; puis un doigt sur la bouche
-  const b = biblioChemin(d, T);
+  const b0 = biblioChemin(d, T);
+  const b = { ...b0, p: [b0.p[0], 0, b0.p[2]] as V3 };
   const parle = T > e.murmure - 0.1 && T < e.revient + 0.4;
   let pb = allure(b, T, 4);
   if (b.vit < 0.05) pb = { ...pb, torse: 0.28 * k01(T, e.murmure - 0.6, e.murmure - 0.1) };
@@ -490,7 +491,8 @@ function maison(d: DonneesP, T: number): Act[] {
   const out: Act[] = [];
   if (!estSoir4(d, T)) {
     // le matin : elle tient une tasse, perdue au milieu des post-it ; il entre, elle le reconnaît et pose la main sur sa joue
-    const s = trajet([[4.6, 1.4, e.matin4 - 0.9], [0.55, -0.1, e.matin4 + 0.7]], T, 2.4);
+    const s0 = trajet([[4.6, 1.4, e.matin4 - 0.9], [0.55, -0.1, e.matin4 + 0.7]], T, 2.4);
+    const s = { ...s0, p: [s0.p[0], 0, s0.p[2]] as V3 };
     const reconnait = k01(T, e.reconnait - 0.15, e.reconnait + 0.25);
     const joue = k01(T, e.reconnait + 0.1, e.reconnait + 0.6);
     const perdue = T < e.matin4 - 0.2;
