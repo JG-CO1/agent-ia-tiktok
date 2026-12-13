@@ -1,0 +1,624 @@
+SOURCES — « La vie de Lionel Messi racontée en Roblox » (série sportifs n°3)
+==============================================================================
+Date de consultation de toutes les pages : 2026-12-13.
+Méthode : chaque fait de la narration est relié à au moins une page réellement consultée ; l'extrait cité (langue d'origine : anglais ou espagnol) a été
+VÉRIFIÉ mot pour mot par un script (scripts/sportifs/sources-messi.py) dans le texte récupéré de la page, après suppression des balises HTML.
+Les faits incertains ou non confirmés ont été exclus. Les horodatages indiquent le début de la phrase concernée dans la vidéo (minutage réel de la voix).
+Aucune citation de Lionel Messi ni d'aucune autre personne n'est prononcée ou affichée ; aucun dialogue ni aucune pensée n'est attribué à une personne réelle.
+Les scènes sont des illustrations stylisées en blocs, sans visage réaliste, sans logo, sans maillot officiel, sans images de match.
+
+PAGES CONSULTÉES ET CITÉES
+------------------------------------------------------------------------------
+[bio] Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+     https://www.biography.com/athletes/lionel-messi  (consultée le 2026-12-13)
+[card] FC Barcelona — fiche « Leo Messi » (01/02/2018, mise à jour)
+     https://www.fcbarcelona.com/en/card/2214377/leo-messi  (consultée le 2026-12-13)
+[grd] FC Barcelona — Leo Messi: 'Winning the cup was a turning point' (extraits d'un entretien à Diario Olé)
+     https://www.fcbarcelona.com/en/news/2153395/leo-messi-winning-the-cup-was-a-turning-point  (consultée le 2026-12-13)
+[nap] Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+     https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749  (consultée le 2026-12-13)
+[deb] FC Barcelona — 16 years today since Leo Messi's debut (16/10/2020)
+     https://www.fcbarcelona.com/en/news/1861936/16-years-today-since-leo-messis-debut  (consultée le 2026-12-13)
+[but] FC Barcelona — 15 years since Lionel Messi's first official goal (01/05/2020)
+     https://www.fcbarcelona.com/en/news/1655354/15-years-since-lionel-messis-first-official-goal  (consultée le 2026-12-13)
+[rec] FC Barcelona — Leo Messi, FC Barcelona's historic record breaker (05/08/2021, chiffres mis à jour)
+     https://www.fcbarcelona.com/en/news/2070529/leo-messi-fc-barcelonas-historic-record-breaker  (consultée le 2026-12-13)
+[dec] FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+     https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history  (consultée le 2026-12-13)
+[leg] FC Barcelona — A Barça legend (05/08/2021)
+     https://www.fcbarcelona.com/en/news/2181095/a-barca-legend  (consultée le 2026-12-13)
+[adi] FC Barcelona — Emotional farewell for Leo Messi with Argentina (07/10/2026)
+     https://www.fcbarcelona.com/en/news/4587673/emotional-farewell-for-leo-messi-with-argentina  (consultée le 2026-12-13)
+[gb14] FC Barcelona — Leo Messi wins the Golden Ball of the 2014 World Cup (12/07/2014)
+     https://www.fcbarcelona.com/en/news/1122436/leo-messi-wins-the-golden-ball-of-the-2014-world-cup  (consultée le 2026-12-13)
+[dia] FC Barcelona — FC Barcelona World Cup Diary (Coupe du monde 2022)
+     https://www.fcbarcelona.com/en/news/2910012/fc-barcelona-world-cup-diary  (consultée le 2026-12-13)
+[gwr] Guinness World Records — Most football goals scored in a calendar year
+     https://www.guinnessworldrecords.com/world-records/106274-most-football-goals-scored-in-a-calendar-year  (consultée le 2026-12-13)
+[c15] CONMEBOL — Chile gana la Copa América-2015 al vencer 4-1 por penales a Argentina (04/07/2015)
+     https://www.conmebol.com/noticias/chile-gana-la-copa-america-2015-al-vencer-4-1-por-penales-argentina/  (consultée le 2026-12-13)
+[c16] CONMEBOL — Chile, campeón de la Copa América Centenario
+     https://www.conmebol.com/noticias/chile-campeon-de-la-copa-america-centenario/  (consultée le 2026-12-13)
+[c21] CONMEBOL — ¡Argentina campeón de América! (11/07/2021)
+     https://www.conmebol.com/noticias/argentina-campeon-de-america/  (consultée le 2026-12-13)
+[fin] CONMEBOL — ¡La Finalissima es para Argentina! (01/06/2022)
+     https://www.conmebol.com/noticias/la-finalissima-es-para-argentina/  (consultée le 2026-12-13)
+[ksa] CONMEBOL — Argentina cae en su debut en el Mundial de Catar 2022 (22/11/2022)
+     https://www.conmebol.com/noticias/argentina-cae-en-su-debut-en-el-mundial-de-catar-2022/  (consultée le 2026-12-13)
+[m22] CONMEBOL — La Copa regresa a casa: ARGENTINA CAMPEÓN MUNDIAL
+     https://www.conmebol.com/noticias/la-copa-regresa-a-casa-argentina-campeon-mundial/  (consultée le 2026-12-13)
+[c24] CONMEBOL — ¡Argentina es bicampeón de la CONMEBOL Copa América™! (15/07/2024)
+     https://www.conmebol.com/noticias/argentina-es-bicampeon-de-la-conmebol-copa-america/  (consultée le 2026-12-13)
+[last] MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+     https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina  (consultée le 2026-12-13)
+[rw] MLSsoccer.com — Lionel Messi re-writes record books during Argentina's epic World Cup (C. Meachem, juillet 2026)
+     https://www.mlssoccer.com/news/lionel-messi-re-writes-record-books-during-argentina-s-epic-world-cup  (consultée le 2026-12-13)
+[w26] MLSsoccer.com — Lionel Messi's magical World Cup falls just short of repeat (C. Boehm, 19/07/2026)
+     https://www.mlssoccer.com/competitions/fifa-world-cup/news/lionel-messi-s-magical-world-cup-falls-just-short-of-repeat  (consultée le 2026-12-13)
+[shd] MLSsoccer.com — Inter Miami win 2024 MLS Supporters' Shield (J. Sigal)
+     https://www.mlssoccer.com/news/inter-miami-win-2024-mls-supporters-shield  (consultée le 2026-12-13)
+[cup] MLSsoccer.com — CHAMPIONS! Inter Miami & Lionel Messi win MLS Cup over Vancouver Whitecaps (J. Sigal)
+     https://www.mlssoccer.com/playoffs/2025/news/champions-inter-miami-lionel-messi-win-mls-cup-over-vancouver-whitecaps  (consultée le 2026-12-13)
+
+FAITS ET SOURCES
+------------------------------------------------------------------------------
+01. FAIT : Huit Ballons d'Or, record (plus que n'importe quel autre joueur) ; années 2009, 2010, 2011, 2012, 2015, 2019, 2021 et 2023
+    Passage de la vidéo : Intro (0:01) — « Il a remporté huit… »
+    Source [rec] : FC Barcelona — Leo Messi, FC Barcelona's historic record breaker (05/08/2021, chiffres mis à jour)
+    URL : https://www.fcbarcelona.com/en/news/2070529/leo-messi-fc-barcelonas-historic-record-breaker
+    Consultée le : 2026-12-13
+    Extrait exact : « Player with the most Ballons d'Or. He has won eight. They came in the years 2009, 2010, 2011, 2012, 2015, 2019, 2021 and 2023 »
+    Remarque : Repris au ch. 3 (premier Ballon d'Or, puis les trois années suivantes) et au ch. 6 (huitième en 2023).
+
+02. FAIT : Quatre Ligues des champions (2006, 2009, 2011, 2015)
+    Passage de la vidéo : Intro (0:05) — « Il a gagné quatre… »
+    Source [dec] : FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+    URL : https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history
+    Consultée le : 2026-12-13
+    Extrait exact : « The long list of course includes four Champions League wins (2006, 2009, 2011, 2015). »
+
+03. FAIT : Diagnostic : déficit hormonal qui freine sa croissance ; plus petit que les enfants de son âge
+    Passage de la vidéo : Intro (0:22) — « Un garçon dont la… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Recognizably smaller than most of the kids in his age group, Messi was eventually diagnosed by doctors as suffering from a hormone deficiency that restricted his growth. »
+    Remarque : Repris au ch. 1.
+
+04. FAIT : Naissance le 24 juin 1987 à Rosario (Argentine)
+    Passage de la vidéo : Ch. 1 (0:43) — « Lionel Andrés Messi naît… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Luis Lionel Andres “Leo” Messi was born on June 24, 1987, in Rosario, Argentina. »
+    Source [card] : FC Barcelona — fiche « Leo Messi » (01/02/2018, mise à jour)
+    URL : https://www.fcbarcelona.com/en/card/2214377/leo-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi (Rosario, Argentina, 24 June 1987) »
+    Remarque : Le nom complet est donné de façon variable selon les sources ; la vidéo dit « Lionel Andrés Messi ».
+
+05. FAIT : Deux grands frères ; il les suit quand ils jouent avec leurs amis, sans avoir peur des plus grands
+    Passage de la vidéo : Ch. 1 (0:49) — « Il a deux grands… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « As a young boy, Messi tagged along when his two older brothers played soccer with their friends, unintimidated by the bigger boys. »
+
+06. FAIT : Selon son propre récit : il commence à quatre ans au club de Grandoli ; sa grand-mère demande à l'entraîneur de le faire jouer ; la semaine suivante, elle l'emmène à l'entraînement
+    Passage de la vidéo : Ch. 1 (0:56) — « Selon son propre récit,… »
+    Source [grd] : FC Barcelona — Leo Messi: 'Winning the cup was a turning point' (extraits d'un entretien à Diario Olé)
+    URL : https://www.fcbarcelona.com/en/news/2153395/leo-messi-winning-the-cup-was-a-turning-point
+    Consultée le : 2026-12-13
+    Extrait exact : « At the age of four, I started playing at the club, and on the street all the time. »
+    Source [grd] : FC Barcelona — Leo Messi: 'Winning the cup was a turning point' (extraits d'un entretien à Diario Olé)
+    URL : https://www.fcbarcelona.com/en/news/2153395/leo-messi-winning-the-cup-was-a-turning-point
+    Consultée le : 2026-12-13
+    Extrait exact : « I remember the first games with Grandoli. »
+    Source [grd] : FC Barcelona — Leo Messi: 'Winning the cup was a turning point' (extraits d'un entretien à Diario Olé)
+    URL : https://www.fcbarcelona.com/en/news/2153395/leo-messi-winning-the-cup-was-a-turning-point
+    Consultée le : 2026-12-13
+    Extrait exact : « They were missing a player on an older boys team and my grandmother told the coach to put me on. »
+    Source [grd] : FC Barcelona — Leo Messi: 'Winning the cup was a turning point' (extraits d'un entretien à Diario Olé)
+    URL : https://www.fcbarcelona.com/en/news/2153395/leo-messi-winning-the-cup-was-a-turning-point
+    Consultée le : 2026-12-13
+    Extrait exact : « I played well and my grandmother took me to train the following week. »
+    Remarque : Propos de Lionel Messi rapportés par FC Barcelona (entretien à Diario Olé) ; la narration les reformule à la 3e personne (« selon son propre récit »), sans les citer.
+
+07. FAIT : À 8 ans, il rejoint les équipes de jeunes de Newell's Old Boys, club de Rosario
+    Passage de la vidéo : Ch. 1 (1:14) — « À huit ans, il… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « At the age of 8, he was recruited to join the youth system of Newell’s Old Boys, a Rosario-based club. »
+    Source [card] : FC Barcelona — fiche « Leo Messi » (01/02/2018, mise à jour)
+    URL : https://www.fcbarcelona.com/en/card/2214377/leo-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Leo Messi 's footballing career started in 1995 at Newell's Old Boys, where he played until the year 2000. »
+
+08. FAIT : Injections d'hormone de croissance chaque soir ; plusieurs centaines de dollars par mois, devenus impossibles à payer
+    Passage de la vidéo : Ch. 1 (1:30) — « Ses parents choisissent un… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi’s parents, Jorge and Ceclia, decided on a regimen of nightly growth-hormone injections for their son, though it soon proved impossible to pay several hundred dollars per month for the medication. »
+    Remarque : Le brief parlait d'injections « dans les jambes » : ce détail n'a été trouvé dans aucune page consultée ; il n'est ni dit ni montré (l'image reste symbolique).
+
+09. FAIT : Essai de deux semaines à Barcelone ; certains entraîneurs pas convaincus ; en décembre, la famille demande une réponse
+    Passage de la vidéo : Ch. 2 (1:52) — « Le jeune Lionel fait… »
+    Source [nap] : Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+    URL : https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749
+    Consultée le : 2026-12-13
+    Extrait exact : « when Messi arrived that September he trained for a couple of weeks with Barcelona. »
+    Source [nap] : Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+    URL : https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749
+    Consultée le : 2026-12-13
+    Extrait exact : « They liked the look of him but some of the coaches weren’t that convinced. »
+    Source [nap] : Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+    URL : https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749
+    Consultée le : 2026-12-13
+    Extrait exact : « Time went by and in December the parents said they had to find out if Barcelona were interested or not, so that they could look for alternatives. »
+    Remarque : Propos de l'agent Horacio Gaggioli rapportés par FIFA ; reformulés à la 3e personne, sans citation.
+
+10. FAIT : Carles Rexach, directeur du football, regarde un match de jeunes, part au bout de dix minutes, puis rédige l'engagement sur une serviette en papier datée du 14 décembre 2000
+    Passage de la vidéo : Ch. 2 (2:05) — « Le directeur du football… »
+    Source [nap] : Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+    URL : https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749
+    Consultée le : 2026-12-13
+    Extrait exact : « Carles Rexach, the club’s director of football at the time, watched the youngster in a youth match. »
+    Source [nap] : Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+    URL : https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749
+    Consultée le : 2026-12-13
+    Extrait exact : « His decision to leave after just ten minutes caused concern among Messi’s family and representatives, though the fact was he had already seen enough to make his mind up. »
+    Source [nap] : Inside FIFA — The kid who was signed on a napkin (25/01/2016)
+    URL : https://inside.fifa.com/news/the-kid-who-was-signed-on-a-napkin-2756749
+    Consultée le : 2026-12-13
+    Extrait exact : « Quickly convening a meeting with them, and with nothing else to hand, Rexach took hold of a napkin and wrote the following on it: “In Barcelona, on 14 December 2000 »
+    Remarque : Le texte de la serviette n'est ni lu ni affiché ; seule la date « 14 DÉCEMBRE 2000 » est affichée.
+
+11. FAIT : À 13 ans, départ en Espagne avec sa famille ; frais médicaux pris en charge par Barcelone ; entrée à La Masia ; mal du pays ; progression rapide dans les catégories de jeunes
+    Passage de la vidéo : Ch. 2 (2:24) — « À treize ans, Lionel… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « So, at the age of 13, when Messi was offered the chance to train at soccer powerhouse FC Barcelona’s youth academy, La Masia, and have his medical bills covered by the team, Messi’s family picked up and moved across the Atlantic to make a new home in Spain. »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Although he was often homesick in his new country, Messi moved quickly through the junior system ranks. »
+
+12. FAIT : Débuts officiels le 16 octobre 2004 dans le derby contre l'Espanyol, à 17 ans, entré à huit minutes de la fin
+    Passage de la vidéo : Ch. 2 (2:45) — « Le 16 octobre 2004,… »
+    Source [deb] : FC Barcelona — 16 years today since Leo Messi's debut (16/10/2020)
+    URL : https://www.fcbarcelona.com/en/news/1861936/16-years-today-since-leo-messis-debut
+    Consultée le : 2026-12-13
+    Extrait exact : « The Argentinian appeared in his first official game for Barça on 16 October 2004 in a derby againstEspanyol »
+    Source [deb] : FC Barcelona — 16 years today since Leo Messi's debut (16/10/2020)
+    URL : https://www.fcbarcelona.com/en/news/1861936/16-years-today-since-leo-messis-debut
+    Consultée le : 2026-12-13
+    Extrait exact : « With eight minutes to go, he came on for the scorer of the only goal that day, Deco. »
+    Source [deb] : FC Barcelona — 16 years today since Leo Messi's debut (16/10/2020)
+    URL : https://www.fcbarcelona.com/en/news/1861936/16-years-today-since-leo-messis-debut
+    Consultée le : 2026-12-13
+    Extrait exact : « that 17-year-old substitute »
+    Remarque : « againstEspanyol » : coquille de la page d'origine, recopiée telle quelle.
+
+13. FAIT : Premier but officiel le 1er mai 2005 contre Albacete au Camp Nou, à la 91e minute, sur une passe de Ronaldinho, d'un lob ; il avait 17 ans et était entré à la 87e minute
+    Passage de la vidéo : Ch. 3 (3:01) — « Le premier mai 2005,… »
+    Source [but] : FC Barcelona — 15 years since Lionel Messi's first official goal (01/05/2020)
+    URL : https://www.fcbarcelona.com/en/news/1655354/15-years-since-lionel-messis-first-official-goal
+    Consultée le : 2026-12-13
+    Extrait exact : « May 1, 2005. Barça-Albacete, the 34th league match of the season »
+    Source [but] : FC Barcelona — 15 years since Lionel Messi's first official goal (01/05/2020)
+    URL : https://www.fcbarcelona.com/en/news/1655354/15-years-since-lionel-messis-first-official-goal
+    Consultée le : 2026-12-13
+    Extrait exact : « decided Messi would replace Samuel Eto'o in the 87th minute. »
+    Source [but] : FC Barcelona — 15 years since Lionel Messi's first official goal (01/05/2020)
+    URL : https://www.fcbarcelona.com/en/news/1655354/15-years-since-lionel-messis-first-official-goal
+    Consultée le : 2026-12-13
+    Extrait exact : « In the 91st minute, the Argentinian received another gem of a pass from the Brazilian, and this time his lob over goalkeeper Valbuena earned him his first senior goal. »
+    Source [but] : FC Barcelona — 15 years since Lionel Messi's first official goal (01/05/2020)
+    URL : https://www.fcbarcelona.com/en/news/1655354/15-years-since-lionel-messis-first-official-goal
+    Consultée le : 2026-12-13
+    Extrait exact : « a 17 year old Leo Messi »
+    Source [but] : FC Barcelona — 15 years since Lionel Messi's first official goal (01/05/2020)
+    URL : https://www.fcbarcelona.com/en/news/1655354/15-years-since-lionel-messis-first-official-goal
+    Consultée le : 2026-12-13
+    Extrait exact : « in a league match at the Camp Nou »
+
+14. FAIT : Été 2005 : vainqueur de la Coupe du monde des moins de 20 ans avec l'Argentine
+    Passage de la vidéo : Ch. 3 (3:17) — « L'été suivant, il remporte… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « In summer 2005, Messi quickly made a name for himself on his native country’s under-20 squad. He led Argentina to the title in the FIFA U-20 World Cup »
+
+15. FAIT : Ligue des champions 2006 : la première des quatre de son palmarès
+    Passage de la vidéo : Ch. 3 (3:21) — « En 2006, Barcelone gagne… »
+    Source [dec] : FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+    URL : https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history
+    Consultée le : 2026-12-13
+    Extrait exact : « four Champions League wins (2006, 2009, 2011, 2015) »
+    Source [card] : FC Barcelona — fiche « Leo Messi » (01/02/2018, mise à jour)
+    URL : https://www.fcbarcelona.com/en/card/2214377/leo-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « in the 2005/06 campaign that the Argentine really came to centre stage as he helped the team to their second Champions League victory »
+    Remarque : Formulation prudente : la vidéo ne dit pas qu'il a joué la finale de 2006.
+
+16. FAIT : Médaille d'or olympique en 2008 à Pékin
+    Passage de la vidéo : Ch. 3 (3:27) — « En 2008, à Pékin,… »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi added to his personal trophy cabinet in 2008 by winning an Olympic gold medal in Beijing. »
+    Source [adi] : FC Barcelona — Emotional farewell for Leo Messi with Argentina (07/10/2026)
+    URL : https://www.fcbarcelona.com/en/news/4587673/emotional-farewell-for-leo-messi-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « an Olympic gold medal »
+
+17. FAIT : 2009 : championnat, Coupe du Roi et Ligue des champions ; six trophées dans l'année
+    Passage de la vidéo : Ch. 3 (3:32) — « Puis arrive 2009. Barcelone… »
+    Source [card] : FC Barcelona — fiche « Leo Messi » (01/02/2018, mise à jour)
+    URL : https://www.fcbarcelona.com/en/card/2214377/leo-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Leo Messi and the treble trophies from 2009: Copa del Rey, Champions League and Liga »
+    Source [card] : FC Barcelona — fiche « Leo Messi » (01/02/2018, mise à jour)
+    URL : https://www.fcbarcelona.com/en/card/2214377/leo-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « including the six won in 2009 »
+    Source [dec] : FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+    URL : https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history
+    Consultée le : 2026-12-13
+    Extrait exact : « to ensure the record six trophy winning season »
+
+18. FAIT : Premier Ballon d'Or en 2009, premier Argentin à le remporter ; puis les trois années suivantes
+    Passage de la vidéo : Ch. 3 (3:40) — « Cette année-là, Messi reçoit… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « That same year, after two consecutive runner-up finishes, he took home his first FIFA World Player of the Year honor, as well as his first Ballon d’Or award »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi became the first Argentinian player to win the Ballon d’Or. »
+    Source [rec] : FC Barcelona — Leo Messi, FC Barcelona's historic record breaker (05/08/2021, chiffres mis à jour)
+    URL : https://www.fcbarcelona.com/en/news/2070529/leo-messi-fc-barcelonas-historic-record-breaker
+    Consultée le : 2026-12-13
+    Extrait exact : « 2009, 2010, 2011, 2012 »
+
+19. FAIT : Mars 2012 : premier joueur à marquer cinq buts dans un match de Ligue des champions
+    Passage de la vidéo : Ch. 3 (3:49) — « En mars 2012, il… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « He became the first player to score five goals in a Champions League match in early March »
+
+20. FAIT : 2012 : record de 91 buts en une année civile (club et sélection), battant les 85 buts de Gerd Müller en 1972
+    Passage de la vidéo : Ch. 3 (3:54) — « Et cette année-là, il… »
+    Source [gwr] : Guinness World Records — Most football goals scored in a calendar year
+    URL : https://www.guinnessworldrecords.com/world-records/106274-most-football-goals-scored-in-a-calendar-year
+    Consultée le : 2026-12-13
+    Extrait exact : « The most football goals scored in a calendar year is 91, and was achieved by Lionel Messi (Argentina) »
+    Source [gwr] : Guinness World Records — Most football goals scored in a calendar year
+    URL : https://www.guinnessworldrecords.com/world-records/106274-most-football-goals-scored-in-a-calendar-year
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi surpassed Gerhard Müller's total of 85 goals during 1972. »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « By the end of the year, Messi had accumulated an astounding 91 goals in club and international play, eclipsing the 85 netted in a single calendar year by Gerd Muller in 1972. »
+    Remarque : Guinness précise que les 91 buts sont marqués en matchs officiels, sans compter 5 buts en matchs amicaux.
+
+21. FAIT : 17 saisons, 778 matchs, 672 buts, 35 trophées dont 10 Liga et 4 Ligues des champions avec Barcelone ; record du club pour les buts, les matchs et les titres
+    Passage de la vidéo : Ch. 3 (4:10) — « En dix-sept saisons avec… »
+    Source [dec] : FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+    URL : https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history
+    Consultée le : 2026-12-13
+    Extrait exact : « Having played for 17 seasons, 778 games and scoring 672 goals, Leo Messi has won 10 Ligas, 7 Copas del Rey, 8 Spanish Super Cups, 4 Champions Leagues, 3 European Super Cups, and 3 World Club Championships. »
+    Source [leg] : FC Barcelona — A Barça legend (05/08/2021)
+    URL : https://www.fcbarcelona.com/en/news/2181095/a-barca-legend
+    Consultée le : 2026-12-13
+    Extrait exact : « 17 seasons in the FC Barcelona first team »
+    Source [rec] : FC Barcelona — Leo Messi, FC Barcelona's historic record breaker (05/08/2021, chiffres mis à jour)
+    URL : https://www.fcbarcelona.com/en/news/2070529/leo-messi-fc-barcelonas-historic-record-breaker
+    Consultée le : 2026-12-13
+    Extrait exact : « the player with the most goals, the most appearances, the most titles »
+    Source [adi] : FC Barcelona — Emotional farewell for Leo Messi with Argentina (07/10/2026)
+    URL : https://www.fcbarcelona.com/en/news/4587673/emotional-farewell-for-leo-messi-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « 778 appearances as a blaugrana with some 672 goals and 35 trophies during his FC Barcelona career, more than anyone else in the Club's history. »
+
+22. FAIT : Coupe du monde 2014 au Brésil : capitaine, finale perdue 1-0 après prolongation contre l'Allemagne ; trophée de meilleur joueur du tournoi
+    Passage de la vidéo : Ch. 4 (4:33) — « En 2014, au Brésil,… »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « Now 27, Messi made his third World Cup appearance in the 2014 edition in Brazil. »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « The legendary No. 10 captained his national team and tallied 4g/1a, leading Argentina to the tournament final, where they lost to Germany 1-0 in extra time. »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi won the Golden Ball, awarded to the tournament's best player. »
+    Source [gb14] : FC Barcelona — Leo Messi wins the Golden Ball of the 2014 World Cup (12/07/2014)
+    URL : https://www.fcbarcelona.com/en/news/1122436/leo-messi-wins-the-golden-ball-of-the-2014-world-cup
+    Consultée le : 2026-12-13
+    Extrait exact : « Leo Messi wins the Golden Ball of the 2014 World Cup »
+
+23. FAIT : Finale de la Copa América 2015 à Santiago contre le Chili : 0-0 après 120 minutes, Chili vainqueur 4-1 aux tirs au but ; Messi marque son tir au but
+    Passage de la vidéo : Ch. 4 (4:49) — « Un an plus tard,… »
+    Source [c15] : CONMEBOL — Chile gana la Copa América-2015 al vencer 4-1 por penales a Argentina (04/07/2015)
+    URL : https://www.conmebol.com/noticias/chile-gana-la-copa-america-2015-al-vencer-4-1-por-penales-argentina/
+    Consultée le : 2026-12-13
+    Extrait exact : « Chile alcanzó por fin su primer título de Copa América en 36 participaciones al imponerse 4-1 en penales (0-0 en 120 minutos) este sábado en Santiago a la Argentina del astro Lionel Messi »
+    Source [c15] : CONMEBOL — Chile gana la Copa América-2015 al vencer 4-1 por penales a Argentina (04/07/2015)
+    URL : https://www.conmebol.com/noticias/chile-gana-la-copa-america-2015-al-vencer-4-1-por-penales-argentina/
+    Consultée le : 2026-12-13
+    Extrait exact : « en tanto que Messi anotó el único para la albiceleste. »
+
+24. FAIT : Finale de la Copa América Centenario 2016 (MetLife Stadium, New York) : 0-0, Chili vainqueur 4-2 aux tirs au but ; le tir de Messi passe à côté
+    Passage de la vidéo : Ch. 4 (5:02) — « En 2016, les deux… »
+    Source [c16] : CONMEBOL — Chile, campeón de la Copa América Centenario
+    URL : https://www.conmebol.com/noticias/chile-campeon-de-la-copa-america-centenario/
+    Consultée le : 2026-12-13
+    Extrait exact : « el partido final ante Argentina terminara 0-0 tanto en el los 90 minutos normales como en los 30 de complemento este domingo en el MetLife Stadium, de Nueva York. »
+    Source [c16] : CONMEBOL — Chile, campeón de la Copa América Centenario
+    URL : https://www.conmebol.com/noticias/chile-campeon-de-la-copa-america-centenario/
+    Consultée le : 2026-12-13
+    Extrait exact : « En la tanda de penales, Chile ganó por 4 a 2, luego que Lionel Messi pateara afuera »
+    Remarque : La page CONMEBOL situe le stade « de Nueva York » ; la vidéo dit « à New York ».
+
+25. FAIT : Deuxième finale perdue de suite contre le Chili ; annonce de son départ de la sélection, puis retour sur sa décision
+    Passage de la vidéo : Ch. 4 (5:14) — « C'est la deuxième finale… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « In 2016, following Argentina’s second consecutive loss to Chile in the final of the Copa America tournament, Messi announced he was ending his run with the national team. The soccer great eventually reversed his decision »
+
+26. FAIT : Coupe du monde 2018 : élimination en huitième de finale par la France, 4-3
+    Passage de la vidéo : Ch. 4 (5:23) — « En 2018, l'aventure s'arrête… »
+    Source [rw] : MLSsoccer.com — Lionel Messi re-writes record books during Argentina's epic World Cup (C. Meachem, juillet 2026)
+    URL : https://www.mlssoccer.com/news/lionel-messi-re-writes-record-books-during-argentina-s-epic-world-cup
+    Consultée le : 2026-12-13
+    Extrait exact : « Following a Round of 16 exit to eventual champions France at the 2018 FIFA World Cup »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « a 4-3 defeat that sent Argentina packing »
+
+27. FAIT : Critiques sur son incapacité à offrir un grand titre à l'Argentine
+    Passage de la vidéo : Ch. 4 (5:29) — « Il est souvent critiqué… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi repeatedly came under fire for his inability to help Argentina’s national team win a major title. »
+
+28. FAIT : Copa América 2021 : finale gagnée 1-0 contre le Brésil au Maracanã, but de Di María à la 22e minute ; premier titre après 28 ans ; premier grand titre de Messi en sélection
+    Passage de la vidéo : Ch. 5 (5:42) — « La réponse arrive en… »
+    Source [c21] : CONMEBOL — ¡Argentina campeón de América! (11/07/2021)
+    URL : https://www.conmebol.com/noticias/argentina-campeon-de-america/
+    Consultée le : 2026-12-13
+    Extrait exact : « La Argentina de Lionel Messi logró su primer título después de 28 años ante Brasil y lo hizo en el Maracaná, el templo del fútbol sudamericano, al vencerlo por 1-0 en la final de la CONMEBOL Copa América. »
+    Source [c21] : CONMEBOL — ¡Argentina campeón de América! (11/07/2021)
+    URL : https://www.conmebol.com/noticias/argentina-campeon-de-america/
+    Consultée le : 2026-12-13
+    Extrait exact : « Angel Di María, autor de un golazo al minuto 22 »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « In 2021, Messi finally won his first-ever senior international title. »
+    Remarque : La page CONMEBOL écrit « Maracaná » ; la vidéo écrit « Maracanã » (graphie brésilienne du même stade).
+
+29. FAIT : Août 2021 : départ de Barcelone à cause des règles d'inscription des joueurs de la Liga, après 17 saisons ; signature au Paris Saint-Germain
+    Passage de la vidéo : Ch. 5 (6:04) — « Quelques semaines plus tard,… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « On August 5, 2021, FC Barcelona announced it couldn’t resign Messi due to the team’s budget constraints and La Liga restrictions. »
+    Source [leg] : FC Barcelona — A Barça legend (05/08/2021)
+    URL : https://www.fcbarcelona.com/en/news/2181095/a-barca-legend
+    Consultée le : 2026-12-13
+    Extrait exact : « this could happen because of the Spanish LaLiga regulations on player registration »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Four days after the shocking news from FC Barcelona, Messi signed with Paris Saint-Germain. »
+    Remarque : « this could happen » : formulation de la page d'origine (le sens est « cela n'a pas pu se faire »).
+
+30. FAIT : Finalissima, 1er juin 2022, à Wembley : Argentine 3-0 Italie
+    Passage de la vidéo : Ch. 5 (6:18) — « En juin 2022, à… »
+    Source [fin] : CONMEBOL — ¡La Finalissima es para Argentina! (01/06/2022)
+    URL : https://www.conmebol.com/noticias/la-finalissima-es-para-argentina/
+    Consultée le : 2026-12-13
+    Extrait exact : « La Albiceleste se impuso de manera contundente en la Finalissima contra Italia (3-0), en un duelo entre los campeones de Sudamérica y Europa disputado este miércoles en el estadio londinense de Wembley. »
+    Source [fin] : CONMEBOL — ¡La Finalissima es para Argentina! (01/06/2022)
+    URL : https://www.conmebol.com/noticias/la-finalissima-es-para-argentina/
+    Consultée le : 2026-12-13
+    Extrait exact : « junio 1, 2022 »
+
+31. FAIT : Premier match de la Coupe du monde 2022 : défaite 2-1 contre l'Arabie saoudite, but de Messi sur penalty
+    Passage de la vidéo : Ch. 5 (6:28) — « Et tout commence mal… »
+    Source [ksa] : CONMEBOL — Argentina cae en su debut en el Mundial de Catar 2022 (22/11/2022)
+    URL : https://www.conmebol.com/noticias/argentina-cae-en-su-debut-en-el-mundial-de-catar-2022/
+    Consultée le : 2026-12-13
+    Extrait exact : « Lionel Messi, de penal, marcó el único tanto argentino en el inicio de la Copa Mundial de la FIFA. Argentina sufrió una derrota 2-1 ante Arabia Saudita, en su debut en el Grupo C de la Copa Mundial – Catar 2022. »
+
+32. FAIT : Finale du 18 décembre 2022 contre la France : 3-3 après prolongation, 4-2 aux tirs au but
+    Passage de la vidéo : Ch. 5 (6:36) — « L'équipe se relève, match… »
+    Source [m22] : CONMEBOL — La Copa regresa a casa: ARGENTINA CAMPEÓN MUNDIAL
+    URL : https://www.conmebol.com/noticias/la-copa-regresa-a-casa-argentina-campeon-mundial/
+    Consultée le : 2026-12-13
+    Extrait exact : « superó 4-2 a Francia por penales tras empatar 3-3 en 120 minutos. Argentina ganó este domingo 18 de diciembre, en el estadio de Lusail »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Argentina captured the World Cup trophy on December 18, 2022, after a thrilling game against France that ended in a penalty shootout. »
+
+33. FAIT : Déroulé de la finale : Messi sur penalty, Di María 2-0, Mbappé deux fois en une minute à dix minutes de la fin, Messi en prolongation, Mbappé sur penalty (triplé)
+    Passage de la vidéo : Ch. 5 (6:42) — « Messi ouvre le score… »
+    Source [dia] : FC Barcelona — FC Barcelona World Cup Diary (Coupe du monde 2022)
+    URL : https://www.fcbarcelona.com/en/news/2910012/fc-barcelona-world-cup-diary
+    Consultée le : 2026-12-13
+    Extrait exact : « Leo Messi put the South American's ahead from the penalty spot after Di Maria was brought down in the French box. The same player made it 2-0 on the counter »
+    Source [dia] : FC Barcelona — FC Barcelona World Cup Diary (Coupe du monde 2022)
+    URL : https://www.fcbarcelona.com/en/news/2910012/fc-barcelona-world-cup-diary
+    Consultée le : 2026-12-13
+    Extrait exact : « with just 10 minutes to go. Mbappé scored from the spot and then added a second on the volley just a minute later to send the game into extra time. »
+    Source [dia] : FC Barcelona — FC Barcelona World Cup Diary (Coupe du monde 2022)
+    URL : https://www.fcbarcelona.com/en/news/2910012/fc-barcelona-world-cup-diary
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi's goal in the second half of extra time appeared to have decided the game in Argentina's favour before another penalty for France and a hat-trick for Mbappé meant a penalty shoot out »
+    Source [m22] : CONMEBOL — La Copa regresa a casa: ARGENTINA CAMPEÓN MUNDIAL
+    URL : https://www.conmebol.com/noticias/la-copa-regresa-a-casa-argentina-campeon-mundial/
+    Consultée le : 2026-12-13
+    Extrait exact : « por los goles de Lionel Messi y Ángel Di María »
+    Remarque : « The same player made it 2-0 » désigne Di María (cité juste avant) ; la page CONMEBOL confirme les buteurs de la première mi-temps (Messi et Di María).
+
+34. FAIT : Tirs au but : Messi réussit le sien, Emiliano Martínez arrête la tentative de Coman, Montiel marque le dernier
+    Passage de la vidéo : Ch. 5 (7:00) — « Tout se joue aux… »
+    Source [dec] : FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+    URL : https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history
+    Consultée le : 2026-12-13
+    Extrait exact : « the Argentinian scored two goals in the recent 2022 World Cup final, plus his penalty in the shootout »
+    Source [dia] : FC Barcelona — FC Barcelona World Cup Diary (Coupe du monde 2022)
+    URL : https://www.fcbarcelona.com/en/news/2910012/fc-barcelona-world-cup-diary
+    Consultée le : 2026-12-13
+    Extrait exact : « Argentine goalkeeper Emi Martínez was the hero in the shoot out, saving Coman's penalty. Montiel scored the decided for the South American from the spot »
+    Source [m22] : CONMEBOL — La Copa regresa a casa: ARGENTINA CAMPEÓN MUNDIAL
+    URL : https://www.conmebol.com/noticias/la-copa-regresa-a-casa-argentina-campeon-mundial/
+    Consultée le : 2026-12-13
+    Extrait exact : « Gonzalo Montiel hizo el 4-2 que sentenció la historia. »
+
+35. FAIT : Deuxième trophée de meilleur joueur de la Coupe du monde (2014 et 2022) : seul joueur à l'avoir gagné deux fois
+    Passage de la vidéo : Ch. 5 (7:13) — « Il reçoit aussi, pour… »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « He was awarded his second World Cup Golden Ball, becoming the first player ever to win multiple »
+    Source [w26] : MLSsoccer.com — Lionel Messi's magical World Cup falls just short of repeat (C. Boehm, 19/07/2026)
+    URL : https://www.mlssoccer.com/competitions/fifa-world-cup/news/lionel-messi-s-magical-world-cup-falls-just-short-of-repeat
+    Consultée le : 2026-12-13
+    Extrait exact : « No one but Messi has won the World Cup’s Golden Ball (MVP) trophy twice (2014 and 2022) »
+
+36. FAIT : Huitième Ballon d'Or en 2023, record
+    Passage de la vidéo : Ch. 6 (7:23) — « En 2023, Messi reçoit… »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « later claimed his record eighth Ballon d'Or in 2023. »
+    Source [rec] : FC Barcelona — Leo Messi, FC Barcelona's historic record breaker (05/08/2021, chiffres mis à jour)
+    URL : https://www.fcbarcelona.com/en/news/2070529/leo-messi-fc-barcelonas-historic-record-breaker
+    Consultée le : 2026-12-13
+    Extrait exact : « He has won eight. »
+
+37. FAIT : Juillet 2023 : arrivée à l'Inter Miami ; victoire en Leagues Cup (août 2023)
+    Passage de la vidéo : Ch. 6 (7:28) — « Cette même année, il… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « In July 2023, he joined the MLS club Inter Miami. »
+    Source [dec] : FC Barcelona — Leo Messi becomes the most decorated player in history (20/08/2023)
+    URL : https://www.fcbarcelona.com/en/news/3642383/leo-messi-becomes-the-most-decorated-player-in-history
+    Consultée le : 2026-12-13
+    Extrait exact : « Inter Miami and Lionel Messi have just become Leagues Cup winners, with the side from Florida winning on penalties in Nashville after a 1-1 draw in normal time. »
+
+38. FAIT : 2024 : Supporters' Shield (première place de la saison régulière)
+    Passage de la vidéo : Ch. 6 (7:35) — « En 2024, Miami termine… »
+    Source [shd] : MLSsoccer.com — Inter Miami win 2024 MLS Supporters' Shield (J. Sigal)
+    URL : https://www.mlssoccer.com/news/inter-miami-win-2024-mls-supporters-shield
+    Consultée le : 2026-12-13
+    Extrait exact : « Inter Miami CF have won their first-ever Supporters' Shield, with Wednesday's 3-2 victory at the Columbus Crew guaranteeing Lionel Messi & Co. will finish 2024 atop the regular-season standings. »
+
+39. FAIT : Copa América 2024 : deuxième titre consécutif (1-0 après prolongation contre la Colombie)
+    Passage de la vidéo : Ch. 6 (7:40) — « La même année, l'Argentine… »
+    Source [c24] : CONMEBOL — ¡Argentina es bicampeón de la CONMEBOL Copa América™! (15/07/2024)
+    URL : https://www.conmebol.com/noticias/argentina-es-bicampeon-de-la-conmebol-copa-america/
+    Consultée le : 2026-12-13
+    Extrait exact : « Argentina se consagró campeón de la CONMEBOL Copa América 2024 USA™ al vencer 1-0 Colombia, en el tiempo extra del partido decisivo »
+    Source [last] : MLSsoccer.com — Last dance: Lionel Messi's best moments with Argentina (C. Meachem)
+    URL : https://www.mlssoccer.com/news/last-dance-lionel-messi-s-best-moments-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « leading Argentina to yet another continental title with a 1-0 extra-time win over Colombia in the final. »
+
+40. FAIT : Meilleur joueur (MVP) de la saison de MLS en 2024 et 2025, seul à l'avoir été deux fois de suite
+    Passage de la vidéo : Ch. 6 (7:45) — « En 2024 puis en… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « In 2024 and 2025, he won back-to-back Landon Donovan Awards as the Most Valuable Player in MLS, becoming the only repeat winner in history. »
+
+41. FAIT : 6 décembre 2025 : Inter Miami bat Vancouver 3-1 et remporte la Coupe de la MLS ; deux passes décisives de Messi
+    Passage de la vidéo : Ch. 6 (7:54) — « Le 6 décembre 2025,… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « On December 6, 2025, Inter Miami defeated the Vancouver Whitecaps FC, 3-1, to earn the franchise’s first ever MLS Cup title. Messi was named MVP with two assists. »
+    Source [cup] : MLSsoccer.com — CHAMPIONS! Inter Miami & Lionel Messi win MLS Cup over Vancouver Whitecaps (J. Sigal)
+    URL : https://www.mlssoccer.com/playoffs/2025/news/champions-inter-miami-lionel-messi-win-mls-cup-over-vancouver-whitecaps
+    Consultée le : 2026-12-13
+    Extrait exact : « Lionel Messi assisted second-half goals from Rodrigo De Paul and Tadeo Allende »
+
+42. FAIT : Coupe du monde 2026 : sa sixième, à 39 ans ; finale perdue 1-0 contre l'Espagne
+    Passage de la vidéo : Ch. 6 (8:02) — « En 2026, à trente-neuf… »
+    Source [w26] : MLSsoccer.com — Lionel Messi's magical World Cup falls just short of repeat (C. Boehm, 19/07/2026)
+    URL : https://www.mlssoccer.com/competitions/fifa-world-cup/news/lionel-messi-s-magical-world-cup-falls-just-short-of-repeat
+    Consultée le : 2026-12-13
+    Extrait exact : « It’s an agonizing end to his sixth World Cup »
+    Source [w26] : MLSsoccer.com — Lionel Messi's magical World Cup falls just short of repeat (C. Boehm, 19/07/2026)
+    URL : https://www.mlssoccer.com/competitions/fifa-world-cup/news/lionel-messi-s-magical-world-cup-falls-just-short-of-repeat
+    Consultée le : 2026-12-13
+    Extrait exact : « his Argentina narrowly denied 1-0 by a meticulous, relentless, superbly-drilled Spain »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « Messi—who turned 39 during the tournament »
+    Remarque : Fait de 2026 conservé car confirmé par deux sources consultées (MLSsoccer.com et Biography.com).
+
+43. FAIT : Adieux à la sélection argentine en 2026 après 208 matchs et 126 buts ; il continue avec l'Inter Miami
+    Passage de la vidéo : Ch. 6 (8:10) — « Quelques mois plus tard,… »
+    Source [adi] : FC Barcelona — Emotional farewell for Leo Messi with Argentina (07/10/2026)
+    URL : https://www.fcbarcelona.com/en/news/4587673/emotional-farewell-for-leo-messi-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « Leo Messi ends his international career after making 208 appearances for Argentina in which he scored 126 goals. »
+    Source [adi] : FC Barcelona — Emotional farewell for Leo Messi with Argentina (07/10/2026)
+    URL : https://www.fcbarcelona.com/en/news/4587673/emotional-farewell-for-leo-messi-with-argentina
+    Consultée le : 2026-12-13
+    Extrait exact : « his footballing career continues with Inter Miami in the USA »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « He announced his retirement from Argentina’s national team in August 2026. »
+    Remarque : Fait de 2026 conservé car confirmé par deux sources consultées (FC Barcelona, 07/10/2026, et Biography.com).
+
+44. FAIT : « L'un des plus grands joueurs de l'histoire du football »
+    Passage de la vidéo : Ch. 6 (8:34) — « Le garçon de Rosario… »
+    Source [bio] : Biography.com — Lionel Messi: Biography, Soccer Player, Inter Miami, Argentina, World Cup (mise à jour du 31/08/2026)
+    URL : https://www.biography.com/athletes/lionel-messi
+    Consultée le : 2026-12-13
+    Extrait exact : « is one of the world’s greatest soccer players »
+
+FAITS DU BRIEF ÉCARTÉS (non confirmés par une page consultée, ou volontairement non dits)
+------------------------------------------------------------------------------
+- « 100 buts avec l'Inter Miami » : non trouvé dans les pages consultées.
+- « Prolongation de contrat jusqu'en 2028 » : une seule source (Biography.com) ; non confirmée par une deuxième page, donc écartée.
+- Injections « dans les jambes » : détail non trouvé ; seule la fréquence (chaque soir) et le coût sont dits.
+- Fracture du 5e métatarsien du pied gauche (novembre 2006, contre Saragosse, environ 3 mois) : les pages UEFA.com qui l'attestent n'ont pas pu
+  être récupérées depuis la session (connexion interrompue par le site) ; le fait n'est pas dit.
+- Rôle de Messi en finale de Ligue des champions 2006 : non dit (la vidéo dit seulement que Barcelone gagne la compétition en 2006, la première de ses quatre).
+- Prénoms des parents : Biography.com écrit « Jorge and Ceclia » (coquille probable) ; aucun prénom des parents n'est dit.
+- Désignation de meilleur joueur de la Copa América 2021 : les sources divergent (meilleur joueur selon Biography.com, co-meilleur joueur avec Neymar
+  selon MLSsoccer.com) ; non dit.
+- Défaite en finale de la Copa América 2007 et détails des matchs de 2018 : non utiles au récit, non dits.
+
+PAGES NON EXPLOITABLES
+------------------------------------------------------------------------------
+- www.fifa.com (articles et fiches de match) : pages servies sans texte (contenu chargé par script) ; non citées.
+- www.uefa.com et www.olympics.com : connexion interrompue par le site (HTTP/2 INTERNAL_ERROR) ; non citées.
+- messi.com, intermiamicf.com, francefootball.fr, ballondor.com : hôtes non autorisés par le réseau de la session ; non consultés.
+
+PRÉCISIONS
+------------------------------------------------------------------------------
+- Biography.com date la victoire en Copa América 2021 d'août 2021 ; la page CONMEBOL est datée du 11 juillet 2021 (finale du 10 juillet). La vidéo dit seulement « en 2021 ».
+- Biography.com (mise à jour du 31/08/2026) et MLSsoccer.com relatent la Coupe du monde 2026 ; seuls la sixième participation, l'âge (39 ans) et la finale
+  perdue 1-0 contre l'Espagne sont dits (faits présents dans deux sources). Les records individuels de 2026 ne sont pas dits.

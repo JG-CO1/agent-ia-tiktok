@@ -1,0 +1,120 @@
+{
+ "mise_en_scene": "messi",
+ "episode": "sportif-messi",
+ "id": "sportif-messi",
+ "format": "longue",
+ "titre": "La vie de Lionel Messi racontée en Roblox ⚽",
+ "cloture": "",
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "queue": 12.0,
+ "decalage_mots": -0.13,
+ "voix": {
+  "vitesse": 0.94,
+  "stabilite": 0.5,
+  "similarite": 0.8,
+  "style": 0.25
+ },
+ "prononciation": {
+  "Newell's Old Boys": "Niou-elz Old Boïz",
+  "La Masia": "La Massia",
+  "Espanyol": "Espagnol",
+  "Albacete": "Albacété",
+  "Ronaldinho": "Ronaldigno",
+  "Carles Rexach": "Carlès Rechak",
+  "Gerd Müller": "Guèrd Mulleur",
+  "Copa América": "Copa Amérika",
+  "Inter Miami": "Inter Maïami",
+  "Miami": "Maïami",
+  "Leagues Cup": "Lîgz Keup",
+  "Supporters' Shield": "Seupporteurz Chîld",
+  "MLS": "Èm-Èl-Èss",
+  "Wembley": "Ouèmbli",
+  "Gonzalo Montiel": "Gonzalo Monntiel",
+  "Emiliano Martínez": "Émiliano Martinez",
+  "Kylian Mbappé": "Kylian Mbappé",
+  "Grandoli": "Grandoli",
+  "Camp Nou": "Camp Nou",
+  "Finalissima": "Finalissima",
+  "Andrés": "Andrèss"
+ },
+ "ralentir": 0.95,
+ "mots_jaunes": [
+  "Rosario",
+  "Messi",
+  "Lionel",
+  "Ballon",
+  "Ballons",
+  "Or",
+  "record",
+  "mondial",
+  "champion",
+  "champions",
+  "Coupe",
+  "monde",
+  "finale",
+  "finales",
+  "trophée",
+  "trophées",
+  "Barcelone",
+  "Masia",
+  "olympique",
+  "or",
+  "2000",
+  "2004",
+  "2005",
+  "2008",
+  "2009",
+  "2012",
+  "2014",
+  "2016",
+  "2021",
+  "2022",
+  "2023",
+  "2026",
+  "Grandoli",
+  "Newell's",
+  "serviette",
+  "quatre-vingt-onze",
+  "huitième",
+  "triplé",
+  "Copa"
+ ],
+ "scenes": [
+  {
+   "titre": "Introduction",
+   "texte": "Il a remporté huit Ballons d'Or, plus que n'importe quel autre joueur. Il a gagné quatre Ligues des champions, il a soulevé la Coupe du monde, et il a marqué quatre-vingt-onze buts en une seule année, un record mondial. Mais avant les stades pleins et les trophées dorés, il y avait un petit garçon, plus petit que les autres, qui courait derrière un ballon dans une ville d'Argentine. Un garçon dont la croissance était freinée par un manque d'hormone. Son nom : Lionel Messi. Et son histoire ne parle pas seulement de football. Elle parle d'un départ très loin de chez soi, de finales perdues, de patience, et d'un rêve qui a mis des années à se réaliser. Voici l'histoire du garçon de Rosario."
+  },
+  {
+   "titre": "Chapitre 1 : Une enfance à Rosario",
+   "texte": "Lionel Andrés Messi naît le 24 juin 1987 à Rosario, en Argentine. Il a deux grands frères. Quand ils jouent au football avec leurs amis, le petit Lionel les accompagne, sans avoir peur des plus grands. Selon son propre récit, il commence à jouer à quatre ans, au club de Grandoli, et dans la rue, tout le temps. Un jour, il manque un joueur dans une équipe de garçons plus âgés. C'est sa grand-mère qui demande à l'entraîneur de le faire jouer. Il joue bien, et la semaine suivante, elle l'emmène à l'entraînement. C'est là que tout commence. À huit ans, il rejoint les équipes de jeunes de Newell's Old Boys, un club de Rosario. Mais une chose se voit de plus en plus : il est nettement plus petit que les enfants de son âge. Les médecins finissent par trouver la cause : un manque d'hormone qui freine sa croissance. Ses parents choisissent un traitement. Chaque soir, l'enfant reçoit une injection d'hormone de croissance. Mais le médicament coûte plusieurs centaines de dollars par mois. Et très vite, la famille ne peut plus payer. Pour continuer à grandir, et pour continuer à jouer, il va falloir trouver une autre solution.",
+   "pause_avant": 2.8
+  },
+  {
+   "titre": "Chapitre 2 : Le départ pour Barcelone",
+   "texte": "La solution vient de l'autre côté de l'océan. Le jeune Lionel fait d'abord un essai de deux semaines avec le FC Barcelone. Le club l'apprécie, mais certains entraîneurs ne sont pas convaincus. Les semaines passent. En décembre, la famille demande une réponse. Le directeur du football du club, Carles Rexach, vient alors le voir jouer un match de jeunes. Au bout de dix minutes, il s'en va. La famille s'inquiète. En réalité, il en a déjà assez vu. Lors de la réunion qui suit, faute d'avoir autre chose sous la main, il rédige l'engagement sur une serviette en papier, datée du 14 décembre 2000. À treize ans, Lionel Messi traverse l'Atlantique avec sa famille pour s'installer en Espagne. Barcelone prend en charge ses frais médicaux, et il entre à La Masia, le centre de formation du club. Le début n'est pas facile : loin de l'Argentine, il a souvent le mal du pays. Mais sur le terrain, il progresse très vite, et il gravit une à une les catégories de jeunes. Le 16 octobre 2004, à dix-sept ans, il fait ses débuts officiels en équipe première, lors du derby contre l'Espanyol. Il entre à huit minutes de la fin. Le petit garçon de Rosario vient de poser le pied dans le football professionnel.",
+   "pause_avant": 2.8
+  },
+  {
+   "titre": "Chapitre 3 : L'ascension",
+   "texte": "Le premier mai 2005, au Camp Nou, Barcelone reçoit Albacete. Messi entre en fin de match. À la quatre-vingt-onzième minute, Ronaldinho lui offre une passe, et Messi lobe le gardien. C'est son premier but officiel avec Barcelone, à dix-sept ans. L'été suivant, il remporte avec l'Argentine la Coupe du monde des moins de vingt ans. En 2006, Barcelone gagne la Ligue des champions : c'est la première des quatre qui figureront à son palmarès. En 2008, à Pékin, il décroche avec l'Argentine la médaille d'or olympique. Puis arrive 2009. Barcelone gagne le championnat, la Coupe du Roi et la Ligue des champions, et termine l'année avec six trophées. Cette année-là, Messi reçoit son premier Ballon d'Or. Il est le premier Argentin à le remporter. Et il le gagne encore les trois années suivantes. En mars 2012, il devient le premier joueur à marquer cinq buts dans un même match de Ligue des champions. Et cette année-là, il bat un record mondial : quatre-vingt-onze buts en une année civile, avec son club et avec sa sélection. Le record précédent, quatre-vingt-cinq buts, appartenait depuis 1972 à Gerd Müller. Les records tombent les uns après les autres. En dix-sept saisons avec l'équipe première, Messi dispute sept cent soixante-dix-huit matchs, marque six cent soixante-douze buts, et remporte trente-cinq trophées, dont dix championnats d'Espagne et quatre Ligues des champions. Plus de buts, plus de matchs et plus de titres que n'importe quel autre joueur de l'histoire du club.",
+   "pause_avant": 2.8
+  },
+  {
+   "titre": "Chapitre 4 : Les épreuves",
+   "texte": "Mais avec l'Argentine, le grand titre se refuse à lui. En 2014, au Brésil, il est le capitaine de la sélection et il la mène jusqu'en finale de la Coupe du monde. Face à l'Allemagne, le match va jusqu'en prolongation. L'Argentine perd un à zéro. Messi reçoit le trophée de meilleur joueur du tournoi, mais la coupe lui échappe. Un an plus tard, en 2015, nouvelle finale : celle de la Copa América, à Santiago, face au Chili. Zéro à zéro après cent vingt minutes. Aux tirs au but, Messi réussit le sien, mais le Chili gagne quatre à un. En 2016, les deux équipes se retrouvent encore en finale, à New York. Encore zéro à zéro. Encore les tirs au but. Cette fois, le tir de Messi passe à côté, et le Chili s'impose quatre à deux. C'est la deuxième finale de suite perdue face au Chili. Après ce match, Messi annonce qu'il quitte la sélection argentine. Puis il revient sur sa décision. En 2018, l'aventure s'arrête en huitième de finale, face à la France, sur le score de quatre à trois. Il est souvent critiqué : on lui reproche de ne pas réussir à offrir un grand titre à son pays. Les années passent. Et la question revient sans cesse : ce titre, le gagnera-t-il un jour ?",
+   "pause_avant": 2.8
+  },
+  {
+   "titre": "Chapitre 5 : La reconquête",
+   "texte": "La réponse arrive en 2021. En finale de la Copa América, l'Argentine affronte le Brésil, au Maracanã. À la vingt-deuxième minute, Ángel Di María marque. Un à zéro. Après vingt-huit ans d'attente, l'Argentine remporte enfin un grand titre, et Messi, son capitaine, gagne enfin son premier grand titre avec la sélection. Quelques semaines plus tard, un autre bouleversement : en août 2021, le FC Barcelone annonce que Messi quitte le club, à cause des règles d'inscription des joueurs du championnat d'Espagne. Après dix-sept saisons en équipe première, il part pour le Paris Saint-Germain. En juin 2022, à Wembley, l'Argentine bat l'Italie trois à zéro et remporte la Finalissima. Puis vient la Coupe du monde 2022, au Qatar. Et tout commence mal : pour son premier match, l'Argentine perd deux à un contre l'Arabie saoudite, malgré un but de Messi sur penalty. L'équipe se relève, match après match, jusqu'à la finale du 18 décembre 2022, face à la France. Messi ouvre le score sur penalty. Di María double la mise. Mais à dix minutes de la fin, Kylian Mbappé marque deux fois en une minute. Deux partout. En prolongation, Messi redonne l'avantage à l'Argentine. Mbappé égalise encore, sur penalty, et signe un triplé. Trois partout. Tout se joue aux tirs au but. Messi réussit le sien. Le gardien Emiliano Martínez arrête une tentative française. Et Gonzalo Montiel marque le dernier : quatre tirs au but à deux. Lionel Messi est champion du monde. Il reçoit aussi, pour la deuxième fois, le trophée de meilleur joueur de la Coupe du monde. Personne ne l'avait jamais gagné deux fois.",
+   "pause_avant": 2.8
+  },
+  {
+   "titre": "Chapitre 6 : L'héritage",
+   "texte": "En 2023, Messi reçoit son huitième Ballon d'Or, un record. Cette même année, il rejoint l'Inter Miami, aux États-Unis. Dès son premier été, le club remporte la Leagues Cup. En 2024, Miami termine en tête de la saison régulière et gagne le Supporters' Shield. La même année, l'Argentine remporte une deuxième Copa América consécutive. En 2024 puis en 2025, il est élu meilleur joueur de la saison de MLS : personne avant lui ne l'avait été deux fois de suite. Le 6 décembre 2025, Miami bat Vancouver trois à un et remporte la Coupe de la MLS, avec deux passes décisives de Messi. En 2026, à trente-neuf ans, il dispute sa sixième Coupe du monde. L'Argentine atteint encore la finale, mais la perd face à l'Espagne. Quelques mois plus tard, il fait ses adieux à la sélection argentine, après deux cent huit matchs et cent vingt-six buts. Avec l'Inter Miami, il continue de jouer. Au fond, son histoire tient dans un ballon. Celui des rues de Rosario, où un enfant plus petit que les autres jouait avec des garçons plus grands. Celui qu'il a emporté de l'autre côté de l'océan, à treize ans. Celui des finales perdues, puis de la finale gagnée. Le garçon de Rosario est devenu l'un des plus grands joueurs de l'histoire du football.",
+   "pause_avant": 2.8
+  }
+ ]
+}

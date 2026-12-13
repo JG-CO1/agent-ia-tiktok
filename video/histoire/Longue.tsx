@@ -15,6 +15,9 @@ import { preparer as preparerSportif } from "./blocs/conte/sportif/mise";
 import { PLANS as PLANS_LEBRON } from "./blocs/conte/lebron/plans";
 import { lieuDe as lieuDeLebron } from "./blocs/conte/lebron/lieux";
 import { preparer as preparerLebron } from "./blocs/conte/lebron/mise";
+import { PLANS as PLANS_MESSI } from "./blocs/conte/messi/plans";
+import { lieuDe as lieuDeMessi } from "./blocs/conte/messi/lieux";
+import { preparer as preparerMessi } from "./blocs/conte/messi/mise";
 import { construirePhrases, joindre, type Phrase } from "./soustitres-longue";
 
 ensureFonts();
@@ -32,6 +35,7 @@ const ENSEMBLES = {
   longue: { PLANS: PLANS_LONGUE, lieuDe: lieuDeLongue, preparer: preparerLongue },
   sportif: { PLANS: PLANS_SPORTIF, lieuDe: lieuDeSportif, preparer: preparerSportif },
   lebron: { PLANS: PLANS_LEBRON, lieuDe: lieuDeLebron, preparer: preparerLebron },
+  messi: { PLANS: PLANS_MESSI, lieuDe: lieuDeMessi, preparer: preparerMessi },
 };
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
@@ -102,7 +106,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
   const t = miniature ? miniature.t : frame / fps;
 
   const mes = (spec as { mise_en_scene?: string }).mise_en_scene;
-  const ens = mes === "sportif" ? ENSEMBLES.sportif : mes === "lebron" ? ENSEMBLES.lebron : ENSEMBLES.longue;
+  const ens = mes === "sportif" ? ENSEMBLES.sportif : mes === "lebron" ? ENSEMBLES.lebron : mes === "messi" ? ENSEMBLES.messi : ENSEMBLES.longue;
   const plans = useMemo(() => decouper(spec, minutage, ens.PLANS), [spec, minutage, ens]);
   const data = useMemo(() => ens.preparer(spec, minutage), [spec, minutage, ens]);
   const phrases = useMemo(() => construirePhrases(minutage.mots, spec.mots_jaunes), [minutage, spec.mots_jaunes]);
