@@ -2097,6 +2097,33 @@
         "permalien": "https://www.instagram.com/reel/Dg4-AysBmJo/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-13-3-i-have-adhd-reponses-claires",
+      "date": "2026-12-13T19:00:00+01:00",
+      "titre": "Ton agent de code te donne d'abord la prochaine action",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "i-have-adhd : un skill pour que ton agent donne d'abord la prochaine action",
+      "sources": [
+        "https://github.com/ayghri/i-have-adhd",
+        "https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md"
+      ],
+      "youtube": {
+        "id": "23dE0IriOLw",
+        "url": "https://youtube.com/shorts/23dE0IriOLw",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718838092338251798",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17982150471177672",
+        "permalien": "https://www.instagram.com/reel/Dg5ZW9hOP9a/",
+        "statut": "publie"
+      }
     }
   ]
 }
