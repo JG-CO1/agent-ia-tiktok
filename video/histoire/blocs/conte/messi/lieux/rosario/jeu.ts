@@ -273,7 +273,7 @@ function construire(ev: Ev): Seq {
     const d = ev.r6_ocean;
     const g = ev.r6_garcon;
     const reg = (T: number) => (T < ev.r6_finales ? "regarde_haut" : "debout") as "regarde_haut" | "debout";
-    const pos: Array<[string, Tenue, number, number, number]> = [["f1", T_FRERE1, 0.82, -6, 0.6], ["f2", T_FRERE2, 0.78, -9.5, -5.0], ["a1", T_AMI1, 0.8, -3.2, -6.2], ["a2", T_AMI2, 0.76, -13, -1.2], ["a3", T_AMI3, 0.76, 1.5, 1.6]];
+    const pos: Array<[string, Tenue, number, number, number]> = [["f1", T_FRERE1, 0.82, -8.4, 2.4], ["f2", T_FRERE2, 0.78, -9.5, -5.0], ["a1", T_AMI1, 0.8, -3.2, -6.2], ["a2", T_AMI2, 0.76, -13, -1.2], ["a3", T_AMI3, 0.76, 1.5, 1.6]];
     // pendant le passage de l'avion (au sud), tous lèvent la tête vers lui ; ensuite ils se tournent vers le centre
     const fi = ev.r6_finales;
     pos.forEach(([id, t, e, x, z], i) => add({ id, tenue: t, e, g: i + 1, t0: d - 0.1, t1: g, piste: fixe(d - 1, g, [c[0] + x, 0, c[2] + z]), regard: (T) => (T < fi ? [c[0] + x * 0.4, 0, c[2] - 80] : [c[0] - 2, 0, c[2]]) as V3, act: (T) => [reg(T), 0] }));
