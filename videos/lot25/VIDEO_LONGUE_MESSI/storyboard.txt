@@ -1,0 +1,1387 @@
+# Storyboard — La vie de Lionel Messi racontée en Roblox ⚽
+
+Durée totale : 530.6 s · 113 plans · voix ElevenLabs, minutage mot à mot.
+
+## Scène 1 — Introduction  (00:00.00 → 00:43.20)
+
+> Il a remporté huit Ballons d'Or, plus que n'importe quel autre joueur. Il a gagné quatre Ligues des champions, il a soulevé la Coupe du monde, et il a marqué quatre-vingt-onze buts en une seule année, un record mondial. Mais avant les stades pleins et les trophées dorés, il y avait un petit garçon, plus petit que les autres, qui courait derrière un ballon dans une ville d'Argentine. Un garçon dont la croissance était freinée par un manque d'hormone. Son nom : Lionel Messi. Et son histoire ne parle pas seulement de football. Elle parle d'un départ très loin de chez soi, de finales perdues, de patience, et d'un rêve qui a mis des années à se réaliser. Voici l'histoire du garçon de Rosario.
+
+### s00pA01 · 00:00.00 → 00:05.54 (5.5 s)
+
+- **Texte prononcé** : Il a remporté huit Ballons d'Or, plus que n'importe quel autre joueur.
+- **Décor** : grand stade de football générique, la nuit, vide et sombre : pelouse rayée, lignes blanches, tribunes bleu nuit désertes, quatre mâts d'éclairage, brume ; au nord, un long socle noir portant huit sphères dorées génériques
+- **Personnages** : aucun
+- **Actions et expressions** : un ballon seul roule au centre de la pelouse ; « huit Ballons d'Or » : les huit sphères s'allument une à une, puis un grand « 8 » doré apparaît au-dessus du socle
+- **Mouvement de caméra** : grue descendante depuis le haut des tribunes sud jusqu'au ras de la pelouse, qui accompagne le ballon
+- **Éclairage** : nuit bleue, faisceaux blancs qui balaient la brume, poursuite chaude sur le ballon, or des sphères
+- **Effets visuels** : faisceaux volumétriques, poussière lumineuse, halos dorés
+- **Sous-titres affichés** : IL · A · REMPORTÉ · HUIT · BALLONS · D'OR · PLUS · QUE · N'IMPORTE · QUEL · AUTRE · JOUEUR
+- **Effets sonores et musique** : stade vide qui résonne, ballon qui roule, huit carillons
+
+### s00pA02 · 00:05.54 → 00:09.07 (3.5 s)
+
+- **Texte prononcé** : Il a gagné quatre Ligues des champions, il a soulevé la Coupe du monde,
+- **Décor** : le même stade sombre : au sud du rond central, quatre socles portant quatre coupes dorées génériques ; derrière, une grande coupe stylisée générique monte du sol dans un faisceau
+- **Personnages** : aucun
+- **Actions et expressions** : « quatre Ligues des champions » : les quatre coupes s'allument une à une et un « 4 » doré apparaît ; « il a soulevé la Coupe du monde » : la grande coupe dorée (forme générique, jamais la vraie) s'élève du sol ; le ballon roule le long de la rangée
+- **Mouvement de caméra** : travelling latéral au ras des socles, en légère contre-plongée, à la vitesse du ballon
+- **Éclairage** : nuit bleue, chaque coupe s'allume en or avec un faisceau vertical
+- **Effets visuels** : halos dorés, faisceaux, poussière
+- **Sous-titres affichés** : IL · A · GAGNÉ · QUATRE · LIGUES · DES · CHAMPIONS · IL · A · SOULEVÉ · LA · COUPE · DU · MONDE
+- **Effets sonores et musique** : quatre carillons, souffle grave qui monte avec la grande coupe
+
+### s00pA03 · 00:09.07 → 00:14.00 (4.9 s)
+
+- **Texte prononcé** : et il a marqué quatre-vingt-onze buts en une seule année, un record mondial.
+- **Décor** : le stade sombre, devant le but est : poteaux blancs, filet en quadrillage
+- **Personnages** : aucun
+- **Actions et expressions** : « quatre-vingt-onze buts en une seule année » : le ballon part en lucarne et gonfle le filet, puis une pluie de ballons dorés translucides s'engouffre dans le but ; un grand « 91 » lumineux s'allume au-dessus de la cage
+- **Mouvement de caméra** : plan à hauteur de pelouse derrière la trajectoire, puis recul en grue qui élargit sur le but et le « 91 »
+- **Éclairage** : nuit bleue, flambée dorée dans le but
+- **Effets visuels** : ballons dorés en traînées, halo, éclat au « 91 »
+- **Sous-titres affichés** : ET · IL · A · MARQUÉ · QUATRE-VINGT-ONZE · BUTS · EN · UNE · SEULE · ANNÉE · UN · RECORD · MONDIAL
+- **Effets sonores et musique** : frappe, filet, cascade de filets, scintillement
+
+### s00pA04 · 00:14.00 → 00:16.95 (2.9 s)
+
+- **Texte prononcé** : Mais avant les stades pleins et les trophées dorés, il y avait
+- **Décor** : le stade : les projecteurs s'allument d'un coup, tribunes pleines de silhouettes en blocs, flashs, trophées dorés au bord du chemin ; au sud, la bouche du tunnel baignée d'une lumière chaude
+- **Personnages** : aucun (foule de silhouettes génériques)
+- **Actions et expressions** : « mais avant les stades pleins et les trophées dorés » : le ballon quitte le rond central, roule entre les coupes dorées et file vers le tunnel, d'où vient une lumière chaude
+- **Mouvement de caméra** : caméra au ras du sol derrière le ballon, travelling avant qui le suit jusque dans le tunnel
+- **Éclairage** : projecteurs blancs éclatants, puis lumière chaude du tunnel qui envahit l'image
+- **Effets visuels** : flashs dans les tribunes, éclat chaud en sortie
+- **Sous-titres affichés** : MAIS · AVANT · LES · STADES · PLEINS · ET · LES · TROPHÉES · DORÉS · IL · Y · AVAIT
+- **Effets sonores et musique** : clameur qui gonfle puis s'étouffe, ballon qui roule, souffle de passage
+
+### s00pA05 · 00:16.95 → 00:22.08 (5.1 s)
+
+- **Texte prononcé** : un petit garçon, plus petit que les autres, qui courait derrière un ballon dans une ville d'Argentine.
+- **Décor** : une rue de quartier de Rosario, fin d'après-midi : maisons basses colorées à toits plats, balcons à grilles, réservoirs d'eau, arbres, poteaux électriques, chaussée de terre battue
+- **Personnages** : quatre enfants génériques (maillots unis vert, blanc, orange, violet) et le petit Lionel (maillot rouge uni), visiblement plus petit
+- **Actions et expressions** : « il y avait un petit garçon, plus petit que les autres, qui courait derrière un ballon » : passes entre les grands, le petit court derrière le ballon, le récupère et repart en dribble
+- **Mouvement de caméra** : travelling avant dans l'axe de la rue, au niveau des enfants, qui accompagne le petit
+- **Éclairage** : soleil chaud de fin de journée, poussière dorée
+- **Effets visuels** : éclat chaud qui s'efface (sortie du tunnel), poussière
+- **Sous-titres affichés** : UN · PETIT · GARÇON · PLUS · PETIT · QUE · LES · AUTRES · QUI · COURAIT · DERRIÈRE · UN · BALLON · DANS · UNE · VILLE · D'ARGENTINE
+- **Effets sonores et musique** : rue animée, passes, pas de course sur la terre
+
+### s00pA06 · 00:22.08 → 00:25.58 (3.5 s)
+
+- **Texte prononcé** : Un garçon dont la croissance était freinée par un manque d'hormone.
+- **Décor** : le terrain vague du quartier, devant un mur de briques ; sur le mur, une toise peinte sans chiffres
+- **Personnages** : cinq enfants alignés dos au mur, dont le petit Lionel au milieu, nettement plus petit
+- **Actions et expressions** : « sa croissance était freinée par un manque d'hormone » : leurs ombres se dessinent sur le mur ; celle du petit est beaucoup plus courte ; il baisse la tête
+- **Mouvement de caméra** : lent travelling avant face au rang d'enfants
+- **Éclairage** : lumière rasante dorée de face, ombres longues sur le mur
+- **Effets visuels** : ombres symboliques sur le mur
+- **Sous-titres affichés** : UN · GARÇON · DONT · LA · CROISSANCE · ÉTAIT · FREINÉE · PAR · UN · MANQUE · D'HORMONE
+- **Effets sonores et musique** : vent léger, bruits du quartier lointains
+
+### s00pA07 · 00:25.58 → 00:29.96 (4.4 s)
+
+- **Texte prononcé** : Son nom : Lionel Messi. Et son histoire ne parle pas seulement de football.
+- **Décor** : le stade sombre ; au fond, la bouche du tunnel des joueurs inondée de lumière chaude
+- **Personnages** : la silhouette adulte de Lionel Messi (maillot bleu ciel uni, short blanc, bandeau blanc), petite, à contre-jour
+- **Actions et expressions** : « Son nom : Lionel Messi » : la silhouette apparaît dans la lumière du tunnel, le ballon au pied, puis s'avance lentement sur la pelouse en le poussant
+- **Mouvement de caméra** : plan bas sur la pelouse, longue focale, lente poussée vers le tunnel
+- **Éclairage** : contre-jour doré du tunnel, nuit bleue tout autour, faisceaux qui balaient
+- **Effets visuels** : rayon de lumière, poussière, brume
+- **Sous-titres affichés** : SON · NOM · LIONEL · MESSI · ET · SON · HISTOIRE · NE · PARLE · PAS · SEULEMENT · DE · FOOTBALL
+- **Effets sonores et musique** : souffle grave, pas sur l'herbe, ballon poussé
+
+### s00pA08 · 00:29.96 → 00:34.84 (4.9 s)
+
+- **Texte prononcé** : Elle parle d'un départ très loin de chez soi, de finales perdues, de patience, et
+- **Décor** : le stade vide sous un ciel froid : une valise brune seule sur la pelouse dans un faisceau, le ballon à côté ; au nord, la tour de l'horloge
+- **Personnages** : aucun
+- **Actions et expressions** : « un départ très loin de chez soi » : un avion en blocs traverse le ciel au-dessus du stade ; « de finales perdues » : la pluie tombe, tout devient gris ; « de patience » : les aiguilles de la grande horloge tournent à toute vitesse
+- **Mouvement de caméra** : plan bas derrière la valise puis lente contre-plongée qui monte vers le ciel et l'horloge
+- **Éclairage** : bleu froid, puis gris de pluie, cadran éclairé
+- **Effets visuels** : traînée de l'avion, rideau de pluie
+- **Sous-titres affichés** : ELLE · PARLE · D'UN · DÉPART · TRÈS · LOIN · DE · CHEZ · SOI · DE · FINALES · PERDUES · DE · PATIENCE · ET
+- **Effets sonores et musique** : avion lointain, pluie, tic-tac qui s'accélère
+
+### s00pA09 · 00:34.84 → 00:43.14 (8.3 s)
+
+- **Texte prononcé** : d'un rêve qui a mis des années à se réaliser. Voici l'histoire du garçon de Rosario.
+- **Décor** : le stade s'embrase d'une lumière dorée, la pluie cesse ; le ballon seul sur le point central
+- **Personnages** : la silhouette adulte (maillot bleu ciel, bandeau blanc), de dos, qui lève la tête vers la lumière
+- **Actions et expressions** : « et d'un rêve qui a mis des années à se réaliser » : particules dorées qui montent ; « Voici l'histoire du garçon de Rosario » : la caméra plonge vers le ballon qui rayonne jusqu'à ce que la lumière chaude envahisse l'image
+- **Mouvement de caméra** : grand plan large en grue qui descend en spirale, puis plongée accélérée jusqu'au ballon
+- **Éclairage** : or chaud des projecteurs, halo jaune du ballon
+- **Effets visuels** : particules dorées, fondu jaune chaud qui envahit l'écran
+- **Sous-titres affichés** : D'UN · RÊVE · QUI · A · MIS · DES · ANNÉES · À · SE · RÉALISER · VOICI · L'HISTOIRE · DU · GARÇON · DE · ROSARIO
+- **Effets sonores et musique** : nappe chaude, souffle qui monte, battement grave
+
+## Scène 2 — Chapitre 1 : Une enfance à Rosario  (00:43.20 → 01:49.64)
+
+> Lionel Andrés Messi naît le 24 juin 1987 à Rosario, en Argentine. Il a deux grands frères. Quand ils jouent au football avec leurs amis, le petit Lionel les accompagne, sans avoir peur des plus grands. Selon son propre récit, il commence à jouer à quatre ans, au club de Grandoli, et dans la rue, tout le temps. Un jour, il manque un joueur dans une équipe de garçons plus âgés. C'est sa grand-mère qui demande à l'entraîneur de le faire jouer. Il joue bien, et la semaine suivante, elle l'emmène à l'entraînement. C'est là que tout commence. À huit ans, il rejoint les équipes de jeunes de Newell's Old Boys, un club de Rosario. Mais une chose se voit de plus en plus : il est nettement plus petit que les enfants de son âge. Les médecins finissent par trouver la cause : un manque d'hormone qui freine sa croissance. Ses parents choisissent un traitement. Chaque soir, l'enfant reçoit une injection d'hormone de croissance. Mais le médicament coûte plusieurs centaines de dollars par mois. Et très vite, la famille ne peut plus payer. Pour continuer à grandir, et pour continuer à jouer, il va falloir trouver une autre solution.
+
+### s01pA01 · 00:43.14 → 00:49.45 (6.3 s)
+
+- **Texte prononcé** : Lionel Andrés Messi naît le 24 juin 1987 à Rosario, en Argentine.
+- **Décor** : vue aérienne d'un quartier de Rosario dans les années 1990 : maisons basses colorées, toits plats, arbres, terrain vague de terre, petit club grillagé, fleuve au loin
+- **Personnages** : des enfants qui jouent au loin sur le terrain vague
+- **Actions et expressions** : cartons « ROSARIO — ARGENTINE » puis « 24 JUIN 1987 »
+- **Mouvement de caméra** : grue aérienne qui descend lentement vers le quartier
+- **Éclairage** : après-midi jaune et chaud, ciel bleu pâle
+- **Effets visuels** : éclat jaune qui s'efface (raccord avec la fin de l'introduction), poussière dorée
+- **Sous-titres affichés** : LIONEL · ANDRÉS · MESSI · NAÎT · LE · 24 · JUIN · 1987 · À · ROSARIO · EN · ARGENTINE
+- **Effets sonores et musique** : ambiance de quartier, oiseaux, rumeur lointaine
+
+### s01pA02 · 00:49.45 → 00:56.44 (7.0 s)
+
+- **Texte prononcé** : Il a deux grands frères. Quand ils jouent au football avec leurs amis, le petit Lionel les accompagne, sans avoir peur des plus grands.
+- **Décor** : la rue du quartier, chaussée de terre, maisons colorées
+- **Personnages** : les deux grands frères (maillots unis vert et orange), trois amis, et le petit Lionel (maillot rouge), plus petit
+- **Actions et expressions** : « deux grands frères… le petit Lionel les accompagne, sans avoir peur des plus grands » : passes entre les grands, le petit les suit, prend le ballon et dribble entre eux sans hésiter
+- **Mouvement de caméra** : travelling latéral sur le trottoir, à hauteur d'enfant, qui suit le petit
+- **Éclairage** : soleil chaud de l'après-midi, ombres courtes
+- **Effets visuels** : poussière soulevée par les pas
+- **Sous-titres affichés** : IL · A · DEUX · GRANDS · FRÈRES · QUAND · ILS · JOUENT · AU · FOOTBALL · AVEC · LEURS · AMIS · LE · PETIT · LIONEL · LES · ACCOMPAGNE · SANS · AVOIR · PEUR · DES · PLUS · GRANDS
+- **Effets sonores et musique** : passes, rires sans paroles, pas de course
+
+### s01pA03 · 00:56.44 → 01:02.72 (6.3 s)
+
+- **Texte prononcé** : Selon son propre récit, il commence à jouer à quatre ans, au club de Grandoli, et dans la rue, tout le temps.
+- **Décor** : le petit club de quartier : terrain vert pâle, grillage, buvette au toit de tôle ; la rue derrière
+- **Personnages** : le petit Lionel (maillot rouge), trois tout-petits qui attendent leur tour, un entraîneur générique (survêtement bleu)
+- **Actions et expressions** : « il commence à jouer à quatre ans, au club… et dans la rue, tout le temps » : slalom rapide entre les plots, ballon collé au pied
+- **Mouvement de caméra** : grue au-dessus du grillage puis travelling latéral bas qui accompagne le slalom
+- **Éclairage** : lumière chaude, herbe pâle
+- **Effets visuels** : poussière, ombres des plots
+- **Sous-titres affichés** : SELON · SON · PROPRE · RÉCIT · IL · COMMENCE · À · JOUER · À · QUATRE · ANS · AU · CLUB · DE · GRANDOLI · ET · DANS · LA · RUE · TOUT · LE · TEMPS
+- **Effets sonores et musique** : petites touches de balle, ambiance de club
+
+### s01pA04 · 01:02.72 → 01:06.35 (3.6 s)
+
+- **Texte prononcé** : Un jour, il manque un joueur dans une équipe de garçons plus âgés.
+- **Décor** : le petit club, terrain vert pâle
+- **Personnages** : sept garçons plus âgés (maillots blancs génériques) en rang ; un entraîneur
+- **Actions et expressions** : « un jour, il manque un joueur dans une équipe de garçons plus âgés » : un trou dans le rang, le ballon posé dans le vide ; l'entraîneur s'approche et montre la place vide
+- **Mouvement de caméra** : lent travelling avant face au rang
+- **Éclairage** : lumière chaude
+- **Effets visuels** : ombres portées
+- **Sous-titres affichés** : UN · JOUR · IL · MANQUE · UN · JOUEUR · DANS · UNE · ÉQUIPE · DE · GARÇONS · PLUS · ÂGÉS
+- **Effets sonores et musique** : ambiance de terrain
+
+### s01pA05 · 01:06.35 → 01:09.16 (2.8 s)
+
+- **Texte prononcé** : C'est sa grand-mère qui demande à l'entraîneur de le faire jouer.
+- **Décor** : devant le portail grillagé du petit club
+- **Personnages** : la grand-mère (cheveux gris, gilet), l'entraîneur générique, le petit Lionel à côté, son ballon au pied
+- **Actions et expressions** : « sa grand-mère demande à l'entraîneur de le faire jouer » : elle parle avec un geste ouvert de la main (aucune bulle), l'entraîneur croise les bras puis écoute
+- **Mouvement de caméra** : plan moyen en léger arc autour du groupe
+- **Éclairage** : lumière chaude de fin d'après-midi
+- **Effets visuels** : grillage en avant-plan flou
+- **Sous-titres affichés** : C'EST · SA · GRAND-MÈRE · QUI · DEMANDE · À · L'ENTRAÎNEUR · DE · LE · FAIRE · JOUER
+- **Effets sonores et musique** : ambiance de terrain, pas de dialogue audible
+
+### s01pA06 · 01:09.16 → 01:14.67 (5.5 s)
+
+- **Texte prononcé** : Il joue bien, et la semaine suivante, elle l'emmène à l'entraînement. C'est là que tout commence.
+- **Décor** : le petit club, terrain vert pâle
+- **Personnages** : le petit Lionel (maillot rouge) au milieu de garçons plus âgés (maillots blancs et orange), la grand-mère au bord du terrain
+- **Actions et expressions** : « il joue bien » : il dribble trois grands qui plongent dans le vide, frappe et marque ; il lève les bras ; la grand-mère applaudit
+- **Mouvement de caméra** : travelling latéral qui suit le dribble, puis la caméra s'élève en grue au moment du but
+- **Éclairage** : lumière chaude
+- **Effets visuels** : poussière, filet qui gonfle
+- **Sous-titres affichés** : IL · JOUE · BIEN · ET · LA · SEMAINE · SUIVANTE · ELLE · L'EMMÈNE · À · L'ENTRAÎNEMENT · C'EST · LÀ · QUE · TOUT · COMMENCE
+- **Effets sonores et musique** : dribble, frappe, filet, applaudissements légers
+
+### s01pA07 · 01:14.67 → 01:19.89 (5.2 s)
+
+- **Texte prononcé** : À huit ans, il rejoint les équipes de jeunes de Newell's Old Boys, un club de Rosario.
+- **Décor** : terrain d'un club de jeunes de Rosario (générique) : pelouse verte, petite tribune de béton aux rangs rouges et noirs, pylônes d'éclairage, vestiaires
+- **Personnages** : le petit Lionel en maillot rouge et noir générique (sans écusson ni numéro), des coéquipiers en rouge et noir, un entraîneur
+- **Actions et expressions** : « à huit ans, il rejoint les équipes de jeunes… un club de Rosario » : il reçoit une passe, dribble deux défenseurs et marque
+- **Mouvement de caméra** : lent arc de caméra autour de l'action, à mi-hauteur
+- **Éclairage** : après-midi lumineux
+- **Effets visuels** : filet qui gonfle, herbe
+- **Sous-titres affichés** : À · HUIT · ANS · IL · REJOINT · LES · ÉQUIPES · DE · JEUNES · DE · NEWELL'S · OLD · BOYS · UN · CLUB · DE · ROSARIO
+- **Effets sonores et musique** : passe, dribble, frappe, filet
+
+### s01pA08 · 01:19.89 → 01:25.12 (5.2 s)
+
+- **Texte prononcé** : Mais une chose se voit de plus en plus : il est nettement plus petit que les enfants de son âge.
+- **Décor** : le terrain du club de jeunes ; à droite du rang, une toise sur pied sans chiffres
+- **Personnages** : sept enfants en maillots rouge et noir génériques alignés ; le petit Lionel, nettement plus petit que tous
+- **Actions et expressions** : « il est nettement plus petit que les enfants de son âge » : travelling le long du rang, sa tête arrive à l'épaule des autres ; il baisse la tête
+- **Mouvement de caméra** : travelling latéral lent face au rang, à hauteur d'enfant
+- **Éclairage** : lumière douce d'après-midi
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : MAIS · UNE · CHOSE · SE · VOIT · DE · PLUS · EN · PLUS · IL · EST · NETTEMENT · PLUS · PETIT · QUE · LES · ENFANTS · DE · SON · ÂGE
+- **Effets sonores et musique** : vent léger, rumeur de terrain
+
+### s01pA09 · 01:25.12 → 01:30.00 (4.9 s)
+
+- **Texte prononcé** : Les médecins finissent par trouver la cause : un manque d'hormone qui freine sa croissance.
+- **Décor** : un cabinet médical stylisé : carrelage, murs vert d'eau, négatoscope au mur, toise murale, bureau, lit d'examen
+- **Personnages** : deux médecins génériques (blouses blanches), le petit Lionel près de la toise, sa mère
+- **Actions et expressions** : « les médecins finissent par trouver la cause : un manque d'hormone » : un médecin montre une radiographie de main générique qui s'allume, l'autre observe l'enfant à la toise
+- **Mouvement de caméra** : lente poussée vers la scène, plan d'ensemble de la pièce
+- **Éclairage** : lumière blanche du jour par la fenêtre, lueur bleutée du négatoscope
+- **Effets visuels** : radiographie lumineuse générique
+- **Sous-titres affichés** : LES · MÉDECINS · FINISSENT · PAR · TROUVER · LA · CAUSE · UN · MANQUE · D'HORMONE · QUI · FREINE · SA · CROISSANCE
+- **Effets sonores et musique** : bourdonnement du négatoscope, horloge discrète
+
+### s01pA10 · 01:30.00 → 01:35.64 (5.6 s)
+
+- **Texte prononcé** : Ses parents choisissent un traitement. Chaque soir, l'enfant reçoit une injection d'hormone de croissance.
+- **Décor** : la cuisine familiale, le soir : table, chaises en bois, lampe suspendue, fenêtre sur la nuit, calendrier mural sans chiffres
+- **Personnages** : le père (silhouette générique), la mère, le petit Lionel assis sur un tabouret
+- **Actions et expressions** : « ses parents choisissent un traitement. Chaque soir, l'enfant reçoit une injection » : la mère se penche vers l'enfant avec une petite seringue stylisée (aucun détail médical) ; les pages du calendrier tournent
+- **Mouvement de caméra** : lent travelling avant vers la table
+- **Éclairage** : lumière chaude et basse de la lampe, nuit bleue à la fenêtre
+- **Effets visuels** : pages du calendrier qui tournent
+- **Sous-titres affichés** : SES · PARENTS · CHOISISSENT · UN · TRAITEMENT · CHAQUE · SOIR · L'ENFANT · REÇOIT · UNE · INJECTION · D'HORMONE · DE · CROISSANCE
+- **Effets sonores et musique** : tic-tac d'horloge, page qui tourne
+
+### s01pA11 · 01:35.64 → 01:41.66 (6.0 s)
+
+- **Texte prononcé** : Mais le médicament coûte plusieurs centaines de dollars par mois. Et très vite, la famille ne peut plus payer.
+- **Décor** : la même cuisine, le soir
+- **Personnages** : le père et la mère assis à la table, soucieux
+- **Actions et expressions** : « le médicament coûte plusieurs centaines de dollars par mois… la famille ne peut plus payer » : des piles de pièces dorées diminuent une à une (aucun montant affiché), la tirelire se renverse, vide ; les parents se prennent la tête dans les mains
+- **Mouvement de caméra** : plan rapproché sur la table qui se resserre lentement
+- **Éclairage** : lumière chaude de la lampe qui se fait plus sombre
+- **Effets visuels** : pièces qui disparaissent
+- **Sous-titres affichés** : MAIS · LE · MÉDICAMENT · COÛTE · PLUSIEURS · CENTAINES · DE · DOLLARS · PAR · MOIS · ET · TRÈS · VITE · LA · FAMILLE · NE · PEUT · PLUS · PAYER
+- **Effets sonores et musique** : pièces qui tintent puis silence
+
+### s01pA12 · 01:41.66 → 01:49.58 (7.9 s)
+
+- **Texte prononcé** : Pour continuer à grandir, et pour continuer à jouer, il va falloir trouver une autre solution.
+- **Décor** : la promenade au bord du fleuve, fin de journée : rambarde, lampadaires, eau scintillante, îles basses à l'horizon
+- **Personnages** : le petit Lionel (maillot rouge), de dos
+- **Actions et expressions** : « pour continuer à grandir, et pour continuer à jouer, il va falloir trouver une autre solution » : il s'avance jusqu'à la rambarde et regarde l'horizon ; le ballon roule lentement vers l'eau
+- **Mouvement de caméra** : travelling avant derrière l'enfant puis élévation vers l'horizon
+- **Éclairage** : lumière dorée rasante, reflets sur l'eau
+- **Effets visuels** : scintillements sur l'eau, léger fondu en sortie
+- **Sous-titres affichés** : POUR · CONTINUER · À · GRANDIR · ET · POUR · CONTINUER · À · JOUER · IL · VA · FALLOIR · TROUVER · UNE · AUTRE · SOLUTION
+- **Effets sonores et musique** : clapotis, vent, oiseaux lointains
+
+## Scène 3 — Chapitre 2 : Le départ pour Barcelone  (01:49.64 → 03:01.98)
+
+> La solution vient de l'autre côté de l'océan. Le jeune Lionel fait d'abord un essai de deux semaines avec le FC Barcelone. Le club l'apprécie, mais certains entraîneurs ne sont pas convaincus. Les semaines passent. En décembre, la famille demande une réponse. Le directeur du football du club, Carles Rexach, vient alors le voir jouer un match de jeunes. Au bout de dix minutes, il s'en va. La famille s'inquiète. En réalité, il en a déjà assez vu. Lors de la réunion qui suit, faute d'avoir autre chose sous la main, il rédige l'engagement sur une serviette en papier, datée du 14 décembre 2000. À treize ans, Lionel Messi traverse l'Atlantique avec sa famille pour s'installer en Espagne. Barcelone prend en charge ses frais médicaux, et il entre à La Masia, le centre de formation du club. Le début n'est pas facile : loin de l'Argentine, il a souvent le mal du pays. Mais sur le terrain, il progresse très vite, et il gravit une à une les catégories de jeunes. Le 16 octobre 2004, à dix-sept ans, il fait ses débuts officiels en équipe première, lors du derby contre l'Espanyol. Il entre à huit minutes de la fin. Le petit garçon de Rosario vient de poser le pied dans le football professionnel.
+
+### s02pB01 · 01:49.58 → 01:52.61 (3.0 s)
+
+- **Texte prononcé** : La solution vient de l'autre côté de l'océan.
+- **Décor** : l'océan Atlantique vu de très haut, facettes bleues, crêtes d'écume, nuages en blocs sous l'avion
+- **Personnages** : aucun (un avion de ligne en blocs, fuselage blanc, dérive bleue unie, sans inscription)
+- **Actions et expressions** : l'avion traverse l'océan d'ouest en est
+- **Mouvement de caméra** : travelling aérien qui accompagne l'avion en plongée puis le dépasse par le côté
+- **Éclairage** : plein jour, ciel bleu
+- **Effets visuels** : traînées de vapeur, ombre de l'avion sur la mer
+- **Sous-titres affichés** : LA · SOLUTION · VIENT · DE · L'AUTRE · CÔTÉ · DE · L'OCÉAN
+- **Effets sonores et musique** : souffle des réacteurs, vent
+
+### s02pB02 · 01:52.61 → 01:57.16 (4.5 s)
+
+- **Texte prononcé** : Le jeune Lionel fait d'abord un essai de deux semaines avec le FC Barcelone.
+- **Décor** : terrain d'entraînement au bord de la Méditerranée (pelouse rayée, cages, muret, petite tribune couverte bleue, palmiers, collines, plage, mer)
+- **Personnages** : le jeune Lionel (survêtement bleu nuit, nettement plus petit) qui conduit le ballon au milieu d'autres jeunes en chasubles orange et blanches
+- **Actions et expressions** : l'essai de deux semaines ; deux jeunes le poursuivent sans le rattraper
+- **Mouvement de caméra** : grue qui passe au-dessus de la tribune et descend vers le terrain, plan d'ensemble puis plan large
+- **Éclairage** : après-midi ensoleillé
+- **Effets visuels** : titre « BARCELONE »
+- **Sous-titres affichés** : LE · JEUNE · LIONEL · FAIT · D'ABORD · UN · ESSAI · DE · DEUX · SEMAINES · AVEC · LE · FC · BARCELONE
+- **Effets sonores et musique** : oiseaux, ballon frappé, crampons sur l'herbe
+
+### s02pB03 · 01:57.16 → 02:01.12 (4.0 s)
+
+- **Texte prononcé** : Le club l'apprécie, mais certains entraîneurs ne sont pas convaincus.
+- **Décor** : la touche du terrain d'entraînement, muret blanc, banc de l'allée, plage et Méditerranée derrière
+- **Personnages** : trois entraîneurs-silhouettes en survêtement sombre, bras croisés, l'un la main au menton, l'autre qui fait « non » de la tête
+- **Actions et expressions** : ils regardent le jeune Lionel jouer, pas convaincus
+- **Mouvement de caméra** : travelling latéral lent devant eux, plan moyen en pied
+- **Éclairage** : après-midi, soleil de côté
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : LE · CLUB · L'APPRÉCIE · MAIS · CERTAINS · ENTRAÎNEURS · NE · SONT · PAS · CONVAINCUS
+- **Effets sonores et musique** : ballon au loin, vent marin
+
+### s02pB04 · 02:01.12 → 02:05.24 (4.1 s)
+
+- **Texte prononcé** : Les semaines passent. En décembre, la famille demande une réponse.
+- **Décor** : le terrain d'entraînement, jours et nuits qui défilent (ciel et lumière qui changent), puis la lumière froide de décembre
+- **Personnages** : le jeune Lionel qui jongle seul ; son père qui attend au bord du terrain, puis s'approche, mains sur les hanches
+- **Actions et expressions** : les semaines passent ; la famille attend une réponse
+- **Mouvement de caméra** : orbite lente autour de l'enfant qui jongle
+- **Éclairage** : alternance jour / nuit accélérée
+- **Effets visuels** : pages de calendrier (sans texte) qui s'envolent, titre « DÉCEMBRE 2000 »
+- **Sous-titres affichés** : LES · SEMAINES · PASSENT · EN · DÉCEMBRE · LA · FAMILLE · DEMANDE · UNE · RÉPONSE
+- **Effets sonores et musique** : tic-tac, pages, ballon jonglé
+
+### s02pB05 · 02:05.24 → 02:10.29 (5.1 s)
+
+- **Texte prononcé** : Le directeur du football du club, Carles Rexach, vient alors le voir jouer un match de jeunes.
+- **Décor** : l'allée derrière le muret du terrain, un match de jeunes en cours (bleu nuit contre blanc et vert), palmiers, lumière basse d'hiver
+- **Personnages** : un dirigeant-silhouette générique (costume gris, manteau brun, jamais ressemblant) qui arrive par l'allée, s'arrête, bras croisés ; le jeune Lionel qui joue derrière lui
+- **Actions et expressions** : il vient voir le jeune jouer
+- **Mouvement de caméra** : travelling d'accompagnement le long de l'allée, puis glissement en trois-quarts face quand il s'arrête
+- **Éclairage** : soleil bas de décembre, ombres longues
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : LE · DIRECTEUR · DU · FOOTBALL · DU · CLUB · CARLES · REXACH · VIENT · ALORS · LE · VOIR · JOUER · UN · MATCH · DE · JEUNES
+- **Effets sonores et musique** : pas sur le gravier, match de jeunes, sifflet lointain
+
+### s02pB06 · 02:10.29 → 02:14.08 (3.8 s)
+
+- **Texte prononcé** : Au bout de dix minutes, il s'en va. La famille s'inquiète.
+- **Décor** : le banc de l'allée, le muret, le match de jeunes à gauche
+- **Personnages** : le père et la mère du jeune Lionel assis sur le banc, de profil, qui suivent des yeux le dirigeant ; le dirigeant qui tourne les talons et s'éloigne
+- **Actions et expressions** : au bout de « 10 MIN », il repart ; la famille s'inquiète
+- **Mouvement de caméra** : travelling latéral lent à hauteur des parents, profondeur vers le dirigeant qui s'éloigne
+- **Éclairage** : soleil bas, ombres longues
+- **Effets visuels** : chronomètre stylisé « 10 MIN » (aiguille qui balaie un sixième du cadran)
+- **Sous-titres affichés** : AU · BOUT · DE · DIX · MINUTES · IL · S'EN · VA · LA · FAMILLE · S'INQUIÈTE
+- **Effets sonores et musique** : tic-tac, pas qui s'éloignent, murmure du match
+
+### s02pB07 · 02:14.08 → 02:16.83 (2.8 s)
+
+- **Texte prononcé** : En réalité, il en a déjà assez vu.
+- **Décor** : le terrain d'entraînement en hiver, cages avec filet
+- **Personnages** : le jeune Lionel (bleu nuit) qui élimine deux défenseurs (blanc et vert) et marque ; le gardien plonge du mauvais côté
+- **Actions et expressions** : il en a déjà assez vu : le talent saute aux yeux
+- **Mouvement de caméra** : travelling latéral rasant qui suit la course jusqu'au but
+- **Éclairage** : soleil bas, contre-jour doré
+- **Effets visuels** : le filet qui ondule
+- **Sous-titres affichés** : EN · RÉALITÉ · IL · EN · A · DÉJÀ · ASSEZ · VU
+- **Effets sonores et musique** : crampons, frappe, filet
+
+### s02pB08 · 02:16.83 → 02:19.98 (3.1 s)
+
+- **Texte prononcé** : Lors de la réunion qui suit, faute d'avoir autre chose sous la main,
+- **Décor** : salle de restaurant chaleureuse (carrelage terre cuite, lambris, poutres, suspensions), grande baie sur la mer au crépuscule, table ronde nappée
+- **Personnages** : le dirigeant-silhouette face à nous, le père de dos, deux intermédiaires-silhouettes, assis
+- **Actions et expressions** : la réunion qui suit le match
+- **Mouvement de caméra** : lent travelling avant vers la table, plan d'ensemble puis plan moyen
+- **Éclairage** : lampes chaudes, bougie
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : LORS · DE · LA · RÉUNION · QUI · SUIT · FAUTE · D'AVOIR · AUTRE · CHOSE · SOUS · LA · MAIN
+- **Effets sonores et musique** : salle de restaurant feutrée, couverts
+
+### s02pB09 · 02:19.98 → 02:24.78 (4.8 s)
+
+- **Texte prononcé** : il rédige l'engagement sur une serviette en papier, datée du 14 décembre 2000.
+- **Décor** : la nappe blanche, une serviette en papier gaufrée
+- **Personnages** : la main du dirigeant (manche de costume) qui écrit au stylo
+- **Actions et expressions** : des lignes illisibles, puis la date « 14 DÉCEMBRE 2000 », seul texte lisible
+- **Mouvement de caméra** : plongée en gros plan sur la serviette, légère rotation et approche
+- **Éclairage** : chaude, bougie
+- **Effets visuels** : l'encre qui apparaît sous la pointe
+- **Sous-titres affichés** : IL · RÉDIGE · L'ENGAGEMENT · SUR · UNE · SERVIETTE · EN · PAPIER · DATÉE · DU · 14 · DÉCEMBRE · 2000
+- **Effets sonores et musique** : stylo sur le papier
+
+### s02pB10 · 02:24.78 → 02:29.83 (5.1 s)
+
+- **Texte prononcé** : À treize ans, Lionel Messi traverse l'Atlantique avec sa famille pour s'installer en Espagne.
+- **Décor** : l'océan au coucher du soleil, nuages dorés, la côte espagnole qui approche
+- **Personnages** : aucun (l'avion de ligne en blocs)
+- **Actions et expressions** : la famille traverse l'Atlantique pour s'installer en Espagne
+- **Mouvement de caméra** : travelling arrière-latéral qui suit l'avion vers le soleil et la côte
+- **Éclairage** : couchant orangé, reflet doré sur la mer
+- **Effets visuels** : titre « 13 ANS »
+- **Sous-titres affichés** : À · TREIZE · ANS · LIONEL · MESSI · TRAVERSE · L'ATLANTIQUE · AVEC · SA · FAMILLE · POUR · S'INSTALLER · EN · ESPAGNE
+- **Effets sonores et musique** : réacteurs, vent
+
+### s02pB11 · 02:29.83 → 02:35.47 (5.6 s)
+
+- **Texte prononcé** : Barcelone prend en charge ses frais médicaux, et il entre à La Masia, le centre de formation du club.
+- **Décor** : La Masia, vieille ferme en pierre générique (aucun nom), toit de tuiles, volets verts, cyprès, cour, chemin de terre
+- **Personnages** : le jeune Lionel, un ballon sous le bras, suivi de son père et de sa mère qui portent les valises ; il s'arrête, regarde la maison, puis entre
+- **Actions et expressions** : il entre à La Masia, le centre de formation
+- **Mouvement de caméra** : travelling qui suit la famille de dos puis découvre la façade
+- **Éclairage** : matin clair
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : BARCELONE · PREND · EN · CHARGE · SES · FRAIS · MÉDICAUX · ET · IL · ENTRE · À · LA · MASIA · LE · CENTRE · DE · FORMATION · DU · CLUB
+- **Effets sonores et musique** : pas sur le gravier, roulettes de valises, oiseaux
+
+### s02pB12 · 02:35.47 → 02:40.27 (4.8 s)
+
+- **Texte prononcé** : Le début n'est pas facile : loin de l'Argentine, il a souvent le mal du pays.
+- **Décor** : La Masia la nuit, une seule fenêtre allumée à l'étage, la lune au-dessus du toit, étoiles
+- **Personnages** : le jeune Lionel à la fenêtre, mains sur l'appui, le regard levé, triste ; une petite photo de famille floue sur l'appui, le ballon au pied du lit
+- **Actions et expressions** : le mal du pays
+- **Mouvement de caméra** : lente approche en contre-plongée vers la fenêtre
+- **Éclairage** : nuit bleue, lampe de chevet chaude
+- **Effets visuels** : halo de la fenêtre
+- **Sous-titres affichés** : LE · DÉBUT · N'EST · PAS · FACILE · LOIN · DE · L'ARGENTINE · IL · A · SOUVENT · LE · MAL · DU · PAYS
+- **Effets sonores et musique** : grillons, vent léger, horloge lointaine
+
+### s02pB13 · 02:40.27 → 02:45.66 (5.4 s)
+
+- **Texte prononcé** : Mais sur le terrain, il progresse très vite, et il gravit une à une les catégories de jeunes.
+- **Décor** : le terrain d'entraînement en plein soleil
+- **Personnages** : le jeune Lionel (bleu nuit) qui grandit à vue d'œil en courant, balle au pied ; trois paires d'adversaires de catégories successives (rouge, vert, blanc), de plus en plus grands, éliminées l'une après l'autre
+- **Actions et expressions** : il gravit une à une les catégories de jeunes
+- **Mouvement de caméra** : travelling latéral rasant à la vitesse du joueur
+- **Éclairage** : grand soleil
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : MAIS · SUR · LE · TERRAIN · IL · PROGRESSE · TRÈS · VITE · ET · IL · GRAVIT · UNE · À · UNE · LES · CATÉGORIES · DE · JEUNES
+- **Effets sonores et musique** : crampons, touches de balle, souffle
+
+### s02pB14 · 02:45.66 → 02:50.72 (5.1 s)
+
+- **Texte prononcé** : Le 16 octobre 2004, à dix-sept ans, il fait ses débuts officiels en équipe première,
+- **Décor** : grand stade générique de nuit, trois anneaux de gradins bleus et grenat (aplats unis, aucune inscription), toit sombre, projecteurs, écran géant « 16 OCTOBRE 2004 », foule
+- **Personnages** : deux équipes en jeu (bleu / grenat contre blanc et bleu), silhouettes génériques
+- **Actions et expressions** : le grand soir des débuts en équipe première
+- **Mouvement de caméra** : grue qui plonge par-dessus le toit vers la pelouse, plan d'ensemble
+- **Éclairage** : projecteurs blancs, faisceaux dans la brume
+- **Effets visuels** : titre « 16 OCTOBRE 2004 », flashs
+- **Sous-titres affichés** : LE · 16 · OCTOBRE · 2004 · À · DIX-SEPT · ANS · IL · FAIT · SES · DÉBUTS · OFFICIELS · EN · ÉQUIPE · PREMIÈRE
+- **Effets sonores et musique** : foule du stade, rumeur, sifflet
+
+### s02pB15 · 02:50.72 → 02:54.67 (4.0 s)
+
+- **Texte prononcé** : lors du derby contre l'Espanyol. Il entre à huit minutes de la fin.
+- **Décor** : la pelouse du stade la nuit, bancs de touche, tribunes floues
+- **Personnages** : les joueurs du derby (bleu / grenat contre blanc et bleu) ; sur la touche, le jeune Lionel (bleu / grenat, plus petit) qui sautille, prêt à entrer, à côté du quatrième arbitre ; le joueur remplacé qui sort
+- **Actions et expressions** : il entre à huit minutes de la fin
+- **Mouvement de caméra** : plan moyen-large sur l'action puis panoramique vers la touche
+- **Éclairage** : projecteurs
+- **Effets visuels** : tableau stylisé « 82' »
+- **Sous-titres affichés** : LORS · DU · DERBY · CONTRE · L'ESPANYOL · IL · ENTRE · À · HUIT · MINUTES · DE · LA · FIN
+- **Effets sonores et musique** : foule qui gronde, ballon frappé, coup de sifflet
+
+### s02pB16 · 02:54.67 → 03:01.92 (7.2 s)
+
+- **Texte prononcé** : Le petit garçon de Rosario vient de poser le pied dans le football professionnel.
+- **Décor** : la ligne de touche blanche, la pelouse, puis tout le stade illuminé
+- **Personnages** : le jeune Lionel ; ses chaussures qui franchissent la ligne, le ballon qui roule jusqu'à lui ; il s'élance sur la pelouse
+- **Actions et expressions** : il pose le pied dans le football professionnel
+- **Mouvement de caméra** : au ras de la pelouse sur les chaussures, puis grue qui s'élève et recule jusqu'au plan très large du stade
+- **Éclairage** : projecteurs, foule debout
+- **Effets visuels** : flashs, fondu au noir
+- **Sous-titres affichés** : LE · PETIT · GARÇON · DE · ROSARIO · VIENT · DE · POSER · LE · PIED · DANS · LE · FOOTBALL · PROFESSIONNEL
+- **Effets sonores et musique** : clameur qui monte, puis s'éteint dans le fondu
+
+## Scène 4 — Chapitre 3 : L'ascension  (03:01.98 → 04:30.14)
+
+> Le premier mai 2005, au Camp Nou, Barcelone reçoit Albacete. Messi entre en fin de match. À la quatre-vingt-onzième minute, Ronaldinho lui offre une passe, et Messi lobe le gardien. C'est son premier but officiel avec Barcelone, à dix-sept ans. L'été suivant, il remporte avec l'Argentine la Coupe du monde des moins de vingt ans. En 2006, Barcelone gagne la Ligue des champions : c'est la première des quatre qui figureront à son palmarès. En 2008, à Pékin, il décroche avec l'Argentine la médaille d'or olympique. Puis arrive 2009. Barcelone gagne le championnat, la Coupe du Roi et la Ligue des champions, et termine l'année avec six trophées. Cette année-là, Messi reçoit son premier Ballon d'Or. Il est le premier Argentin à le remporter. Et il le gagne encore les trois années suivantes. En mars 2012, il devient le premier joueur à marquer cinq buts dans un même match de Ligue des champions. Et cette année-là, il bat un record mondial : quatre-vingt-onze buts en une année civile, avec son club et avec sa sélection. Le record précédent, quatre-vingt-cinq buts, appartenait depuis 1972 à Gerd Müller. Les records tombent les uns après les autres. En dix-sept saisons avec l'équipe première, Messi dispute sept cent soixante-dix-huit matchs, marque six cent soixante-douze buts, et remporte trente-cinq trophées, dont dix championnats d'Espagne et quatre Ligues des champions. Plus de buts, plus de matchs et plus de titres que n'importe quel autre joueur de l'histoire du club.
+
+### s03pC01 · 03:01.92 → 03:06.38 (4.5 s)
+
+- **Texte prononcé** : Le premier mai 2005, au Camp Nou, Barcelone reçoit Albacete.
+- **Décor** : le grand stade générique de nuit vu du ciel, bol ovale aux tribunes bleues et grenat SANS lettrage, pelouse rayée sous les projecteurs, écran géant « 1ER MAI 2005 » derrière le but
+- **Personnages** : les joueurs (bleu et grenat contre blanc et noir génériques) minuscules sur la pelouse
+- **Actions et expressions** : un match de fin de saison
+- **Mouvement de caméra** : grue aérienne qui descend vers le stade
+- **Éclairage** : nuit bleue, projecteurs blancs
+- **Effets visuels** : flashs dans les tribunes, faisceaux
+- **Sous-titres affichés** : LE · PREMIER · MAI · 2005 · AU · CAMP · NOU · BARCELONE · REÇOIT · ALBACETE
+- **Effets sonores et musique** : rumeur de stade, foule
+
+### s03pC02 · 03:06.38 → 03:09.75 (3.4 s)
+
+- **Texte prononcé** : Messi entre en fin de match. À la quatre-vingt-onzième minute,
+- **Décor** : la pelouse rayée, les tribunes pleines, l'écran géant affiche « 91' »
+- **Personnages** : Messi (maillot bleu, short grenat, petit gabarit) entre depuis la ligne de touche et court vers l'attaque ; joueurs génériques
+- **Actions et expressions** : il entre en fin de match
+- **Mouvement de caméra** : travelling au ras de la pelouse qui accompagne sa course
+- **Éclairage** : projecteurs
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : MESSI · ENTRE · EN · FIN · DE · MATCH · À · LA · QUATRE-VINGT-ONZIÈME · MINUTE
+- **Effets sonores et musique** : sifflet bref, crampons, foule
+
+### s03pC03 · 03:09.75 → 03:13.34 (3.6 s)
+
+- **Texte prononcé** : Ronaldinho lui offre une passe, et Messi lobe le gardien.
+- **Décor** : la surface de réparation, le but blanc et son filet, la foule derrière
+- **Personnages** : un coéquipier-silhouette aux cheveux longs (générique) passe le ballon, Messi le contrôle, accélère et lobe le gardien générique qui sort et saute trop tard
+- **Actions et expressions** : la passe, puis le lob au RALENTI
+- **Mouvement de caméra** : travelling latéral qui suit l'action jusqu'au but
+- **Éclairage** : projecteurs, teinte bleutée du ralenti
+- **Effets visuels** : ballon qui monte lentement
+- **Sous-titres affichés** : RONALDINHO · LUI · OFFRE · UNE · PASSE · ET · MESSI · LOBE · LE · GARDIEN
+- **Effets sonores et musique** : passe, frappe douce, souffle du ralenti
+
+### s03pC04 · 03:13.34 → 03:17.03 (3.7 s)
+
+- **Texte prononcé** : C'est son premier but officiel avec Barcelone, à dix-sept ans.
+- **Décor** : le but, le ballon dans le filet qui se gonfle, puis le coin du terrain et la tribune debout
+- **Personnages** : le gardien battu assis ; Messi court bras écartés vers le public, ses coéquipiers le rejoignent et sautent avec lui
+- **Actions et expressions** : son premier but officiel, l'explosion de joie
+- **Mouvement de caméra** : depuis le côté du but, panoramique qui suit Messi
+- **Éclairage** : projecteurs
+- **Effets visuels** : filet qui ondule, flashs, foule bras levés, carton « 17 ANS »
+- **Sous-titres affichés** : C'EST · SON · PREMIER · BUT · OFFICIEL · AVEC · BARCELONE · À · DIX-SEPT · ANS
+- **Effets sonores et musique** : filet, rugissement de la foule
+
+### s03pC05 · 03:17.03 → 03:21.37 (4.3 s)
+
+- **Texte prononcé** : L'été suivant, il remporte avec l'Argentine la Coupe du monde des moins de vingt ans.
+- **Décor** : le centre de la pelouse sous une lumière bleu ciel, tribunes dans la pénombre
+- **Personnages** : Messi (maillot bleu ciel uni, short blanc) lève un petit trophée générique ; ses coéquipiers bleu ciel sautent autour de lui
+- **Actions et expressions** : le titre mondial des moins de 20 ans
+- **Mouvement de caméra** : orbite basse autour du groupe
+- **Éclairage** : faisceau bleu ciel et blanc
+- **Effets visuels** : confettis bleu ciel, blancs et dorés ; cartons « 2005 » puis « MOINS DE 20 ANS »
+- **Sous-titres affichés** : L'ÉTÉ · SUIVANT · IL · REMPORTE · AVEC · L'ARGENTINE · LA · COUPE · DU · MONDE · DES · MOINS · DE · VINGT · ANS
+- **Effets sonores et musique** : clameur, confettis
+
+### s03pC06 · 03:21.37 → 03:27.77 (6.4 s)
+
+- **Texte prononcé** : En 2006, Barcelone gagne la Ligue des champions : c'est la première des quatre qui figureront à son palmarès.
+- **Décor** : la pelouse dans la pénombre, un socle sombre au faisceau doré
+- **Personnages** : aucun
+- **Actions et expressions** : une grande coupe dorée générique aux grandes anses surgit (« 2006 ») ; puis trois autres socles apparaissent, leurs coupes encore sombres : la première est la seule allumée (« 1 / 4 »)
+- **Mouvement de caméra** : plan rapproché de la coupe, puis long recul latéral qui révèle les quatre socles
+- **Éclairage** : faisceaux dorés
+- **Effets visuels** : éclat de la coupe
+- **Sous-titres affichés** : EN · 2006 · BARCELONE · GAGNE · LA · LIGUE · DES · CHAMPIONS · C'EST · LA · PREMIÈRE · DES · QUATRE · QUI · FIGURERONT · À · SON · PALMARÈS
+- **Effets sonores et musique** : tintement, nappe
+
+### s03pC07 · 03:27.77 → 03:32.69 (4.9 s)
+
+- **Texte prononcé** : En 2008, à Pékin, il décroche avec l'Argentine la médaille d'or olympique.
+- **Décor** : un podium à trois marches au centre de la pelouse, lanternes rouges qui montent dans la nuit (évocation, aucun symbole)
+- **Personnages** : Messi (bleu ciel) sur la plus haute marche, une médaille d'or générique (disque doré) sur la poitrine ; deux silhouettes génériques grises sur les autres marches applaudissent
+- **Actions et expressions** : la médaille d'or olympique ; il lève les bras
+- **Mouvement de caméra** : lente poussée en légère contre-plongée
+- **Éclairage** : faisceau chaud, reflets rouges
+- **Effets visuels** : lanternes, éclat de la médaille ; carton « PÉKIN 2008 »
+- **Sous-titres affichés** : EN · 2008 · À · PÉKIN · IL · DÉCROCHE · AVEC · L'ARGENTINE · LA · MÉDAILLE · D'OR · OLYMPIQUE
+- **Effets sonores et musique** : nappe, applaudissements
+
+### s03pC08 · 03:32.69 → 03:37.45 (4.8 s)
+
+- **Texte prononcé** : Puis arrive 2009. Barcelone gagne le championnat, la Coupe du Roi et la
+- **Décor** : six socles en arc de cercle sur la pelouse, six trophées dorés génériques de formes différentes encore sombres
+- **Personnages** : aucun
+- **Actions et expressions** : « 2009 » ; le championnat, la Coupe du Roi : les deux premiers trophées s'allument
+- **Mouvement de caméra** : travelling latéral devant l'arc
+- **Éclairage** : faisceau doré large
+- **Effets visuels** : éclats
+- **Sous-titres affichés** : PUIS · ARRIVE · 2009 · BARCELONE · GAGNE · LE · CHAMPIONNAT · LA · COUPE · DU · ROI · ET · LA
+- **Effets sonores et musique** : tintements
+
+### s03pC09 · 03:37.45 → 03:40.74 (3.3 s)
+
+- **Texte prononcé** : Ligue des champions, et termine l'année avec six trophées.
+- **Décor** : l'arc des six trophées, tous s'allument un à un
+- **Personnages** : aucun
+- **Actions et expressions** : la Ligue des champions, puis les six trophées de l'année (« 6 »)
+- **Mouvement de caméra** : grue qui s'élève et recule au-dessus de l'arc
+- **Éclairage** : or
+- **Effets visuels** : confettis bleus, grenat et or ; grand « 6 »
+- **Sous-titres affichés** : LIGUE · DES · CHAMPIONS · ET · TERMINE · L'ANNÉE · AVEC · SIX · TROPHÉES
+- **Effets sonores et musique** : tintements, coup, ovation
+
+### s03pC10 · 03:40.74 → 03:48.99 (8.3 s)
+
+- **Texte prononcé** : Cette année-là, Messi reçoit son premier Ballon d'Or. Il est le premier Argentin à le remporter. Et il le gagne encore les trois années suivantes.
+- **Décor** : la pelouse dans la nuit, une sphère dorée stylisée (générique) sur un socle, plaque « 2009 » ; puis trois autres sphères « 2010 », « 2011 », « 2012 » s'allument à côté
+- **Personnages** : Messi en costume bleu nuit s'approche, salue le public, regarde la sphère, applaudit
+- **Actions et expressions** : premier Ballon d'Or, premier Argentin (liseré bleu ciel), puis trois de plus
+- **Mouvement de caméra** : plan moyen qui pousse doucement, puis long recul qui révèle les quatre sphères
+- **Éclairage** : faisceaux dorés
+- **Effets visuels** : éclats ; cartons « 2009 » puis « 2010 · 2011 · 2012 »
+- **Sous-titres affichés** : CETTE · ANNÉE-LÀ · MESSI · REÇOIT · SON · PREMIER · BALLON · D'OR · IL · EST · LE · PREMIER · ARGENTIN · À · LE · REMPORTER · ET · IL · LE · GAGNE · ENCORE · LES · TROIS · ANNÉES · SUIVANTES
+- **Effets sonores et musique** : nappe, quatre tintements
+
+### s03pC11 · 03:48.99 → 03:54.63 (5.6 s)
+
+- **Texte prononcé** : En mars 2012, il devient le premier joueur à marquer cinq buts dans un même match de Ligue des champions.
+- **Décor** : le stade illuminé, le but, l'écran géant « MARS 2012 »
+- **Personnages** : Messi (bleu et grenat) à l'entrée de la surface ; gardien générique vert qui plonge à chaque tir
+- **Actions et expressions** : cinq tirs, cinq ballons qui entrent dans le filet l'un après l'autre et y restent (montage symbolique) ; compteur 1 → 5
+- **Mouvement de caméra** : travelling latéral lent au bord de la surface
+- **Éclairage** : projecteurs
+- **Effets visuels** : filet qui ondule, flashs, foule debout à chaque but
+- **Sous-titres affichés** : EN · MARS · 2012 · IL · DEVIENT · LE · PREMIER · JOUEUR · À · MARQUER · CINQ · BUTS · DANS · UN · MÊME · MATCH · DE · LIGUE · DES · CHAMPIONS
+- **Effets sonores et musique** : frappes, filets, clameurs
+
+### s03pC12 · 03:54.63 → 04:02.08 (7.5 s)
+
+- **Texte prononcé** : Et cette année-là, il bat un record mondial : quatre-vingt-onze buts en une année civile, avec son club et avec sa sélection.
+- **Décor** : le stade de nuit, l'écran géant « 2012 » ; au centre de la pelouse une jauge dorée faite de plaques empilées qui monte
+- **Personnages** : aucun
+- **Actions et expressions** : le compteur grimpe jusqu'à « 91 »
+- **Mouvement de caméra** : plan large depuis les tribunes, puis grue qui descend vers la jauge et la regarde monter
+- **Éclairage** : projecteurs atténués, faisceau doré, rallumage sur 91
+- **Effets visuels** : éclat au sommet, foule debout
+- **Sous-titres affichés** : ET · CETTE · ANNÉE-LÀ · IL · BAT · UN · RECORD · MONDIAL · QUATRE-VINGT-ONZE · BUTS · EN · UNE · ANNÉE · CIVILE · AVEC · SON · CLUB · ET · AVEC · SA · SÉLECTION
+- **Effets sonores et musique** : compteur qui défile, coup grave, rugissement
+
+### s03pC13 · 04:02.08 → 04:07.81 (5.7 s)
+
+- **Texte prononcé** : Le record précédent, quatre-vingt-cinq buts, appartenait depuis 1972 à Gerd Müller.
+- **Décor** : le sommet de la jauge dorée (plaque « 91 ») et, juste en dessous, une ligne grise « 85 » accompagnée de « 1972 » (aucun visage, aucun nom)
+- **Personnages** : aucun
+- **Actions et expressions** : 91 dépasse la ligne 85
+- **Mouvement de caméra** : orbite lente à hauteur du sommet
+- **Éclairage** : or contre gris froid
+- **Effets visuels** : la ligne grise se trace
+- **Sous-titres affichés** : LE · RECORD · PRÉCÉDENT · QUATRE-VINGT-CINQ · BUTS · APPARTENAIT · DEPUIS · 1972 · À · GERD · MÜLLER
+- **Effets sonores et musique** : nappe grave, petit tintement sur 85 et 1972
+
+### s03pC14 · 04:07.81 → 04:10.29 (2.5 s)
+
+- **Texte prononcé** : Les records tombent les uns après les autres.
+- **Décor** : une file de grandes dalles claires à liserés dorés (sans inscription) dressées en travers de la pelouse
+- **Personnages** : aucun
+- **Actions et expressions** : les dalles basculent l'une après l'autre comme des dominos
+- **Mouvement de caméra** : travelling latéral rasant qui suit la chute
+- **Éclairage** : projecteurs à demi
+- **Effets visuels** : étincelles dorées à chaque impact
+- **Sous-titres affichés** : LES · RECORDS · TOMBENT · LES · UNS · APRÈS · LES · AUTRES
+- **Effets sonores et musique** : chocs en cascade
+
+### s03pC15 · 04:10.29 → 04:14.42 (4.1 s)
+
+- **Texte prononcé** : En dix-sept saisons avec l'équipe première, Messi dispute sept cent soixante-dix-huit
+- **Décor** : la pelouse sous les projecteurs, tribunes pleines
+- **Personnages** : Messi (bleu et grenat) conduit le ballon à toute vitesse, deux défenseurs génériques blancs à ses trousses
+- **Actions et expressions** : les saisons défilent ; compteur « 778 MATCHS »
+- **Mouvement de caméra** : travelling latéral qui court avec lui
+- **Éclairage** : projecteurs
+- **Effets visuels** : flashs
+- **Sous-titres affichés** : EN · DIX-SEPT · SAISONS · AVEC · L'ÉQUIPE · PREMIÈRE · MESSI · DISPUTE · SEPT · CENT · SOIXANTE-DIX-HUIT
+- **Effets sonores et musique** : crampons, ballon, foule, compteur
+
+### s03pC16 · 04:14.42 → 04:16.90 (2.5 s)
+
+- **Texte prononcé** : matchs, marque six cent soixante-douze buts,
+- **Décor** : le but ouest et son filet, la tribune derrière
+- **Personnages** : aucun
+- **Actions et expressions** : une pluie de ballons entre dans le filet, qui se remplit ; compteur « 672 BUTS »
+- **Mouvement de caméra** : poussée lente vers le but
+- **Éclairage** : projecteurs
+- **Effets visuels** : filet qui ondule sans cesse
+- **Sous-titres affichés** : MATCHS · MARQUE · SIX · CENT · SOIXANTE-DOUZE · BUTS
+- **Effets sonores et musique** : frappes et filets en rafale, foule
+
+### s03pC17 · 04:16.90 → 04:21.96 (5.1 s)
+
+- **Texte prononcé** : et remporte trente-cinq trophées, dont dix championnats d'Espagne et quatre Ligues des champions.
+- **Décor** : trente-cinq trophées dorés génériques sur leurs socles, en grille sur la pelouse
+- **Personnages** : aucun
+- **Actions et expressions** : ils apparaissent un à un (« 35 TROPHÉES ») ; dix coupes élancées s'allument (« 10 »), puis les quatre grandes coupes aux anses du premier rang (« 4 »)
+- **Mouvement de caméra** : grue qui glisse au-dessus de la grille et descend vers le premier rang
+- **Éclairage** : faisceau doré large
+- **Effets visuels** : éclats
+- **Sous-titres affichés** : ET · REMPORTE · TRENTE-CINQ · TROPHÉES · DONT · DIX · CHAMPIONNATS · D'ESPAGNE · ET · QUATRE · LIGUES · DES · CHAMPIONS
+- **Effets sonores et musique** : tintements en cascade
+
+### s03pC18 · 04:21.96 → 04:30.08 (8.1 s)
+
+- **Texte prononcé** : Plus de buts, plus de matchs et plus de titres que n'importe quel autre joueur de l'histoire du club.
+- **Décor** : le stade entier illuminé, foule debout, feux d'artifice au-dessus du rebord
+- **Personnages** : Messi seul au rond central, le ballon à ses pieds, ouvre lentement les bras vers les tribunes
+- **Actions et expressions** : l'ovation
+- **Mouvement de caméra** : plan moyen qui s'élève et recule jusqu'à un plan très large du stade illuminé
+- **Éclairage** : projecteurs, or
+- **Effets visuels** : feux d'artifice, confettis, flashs ; fondu au noir
+- **Sous-titres affichés** : PLUS · DE · BUTS · PLUS · DE · MATCHS · ET · PLUS · DE · TITRES · QUE · N'IMPORTE · QUEL · AUTRE · JOUEUR · DE · L'HISTOIRE · DU · CLUB
+- **Effets sonores et musique** : ovation, feux d'artifice
+
+## Scène 5 — Chapitre 4 : Les épreuves  (04:30.14 → 05:42.56)
+
+> Mais avec l'Argentine, le grand titre se refuse à lui. En 2014, au Brésil, il est le capitaine de la sélection et il la mène jusqu'en finale de la Coupe du monde. Face à l'Allemagne, le match va jusqu'en prolongation. L'Argentine perd un à zéro. Messi reçoit le trophée de meilleur joueur du tournoi, mais la coupe lui échappe. Un an plus tard, en 2015, nouvelle finale : celle de la Copa América, à Santiago, face au Chili. Zéro à zéro après cent vingt minutes. Aux tirs au but, Messi réussit le sien, mais le Chili gagne quatre à un. En 2016, les deux équipes se retrouvent encore en finale, à New York. Encore zéro à zéro. Encore les tirs au but. Cette fois, le tir de Messi passe à côté, et le Chili s'impose quatre à deux. C'est la deuxième finale de suite perdue face au Chili. Après ce match, Messi annonce qu'il quitte la sélection argentine. Puis il revient sur sa décision. En 2018, l'aventure s'arrête en huitième de finale, face à la France, sur le score de quatre à trois. Il est souvent critiqué : on lui reproche de ne pas réussir à offrir un grand titre à son pays. Les années passent. Et la question revient sans cesse : ce titre, le gagnera-t-il un jour ?
+
+### s04pD01 · 04:30.08 → 04:33.62 (3.5 s)
+
+- **Texte prononcé** : Mais avec l'Argentine, le grand titre se refuse à lui.
+- **Décor** : stade générique la nuit sous une pluie battante, tribunes grises, rampe de projecteurs froids sous le toit, pelouse luisante
+- **Personnages** : Messi (ciel et blanc, bandeau blanc de capitaine) seul au rond central, ballon au pied
+- **Actions et expressions** : il attend sous la pluie, tête légèrement basse
+- **Mouvement de caméra** : grue qui descend de la tribune vers lui, plan d'ensemble puis plan large
+- **Éclairage** : froide, bleutée
+- **Effets visuels** : pluie en traits, éclaboussures, faisceaux dans la pluie
+- **Sous-titres affichés** : MAIS · AVEC · L'ARGENTINE · LE · GRAND · TITRE · SE · REFUSE · À · LUI
+- **Effets sonores et musique** : pluie, rumeur lointaine
+
+### s04pD02 · 04:33.62 → 04:39.98 (6.4 s)
+
+- **Texte prononcé** : En 2014, au Brésil, il est le capitaine de la sélection et il la mène jusqu'en finale de la Coupe du monde.
+- **Décor** : bouche sombre du tunnel des joueurs sous la tribune, pluie qui tombe devant
+- **Personnages** : deux files sortent côte à côte : les ciel et blanc menés par Messi (bandeau de capitaine), les adversaires en blanc
+- **Actions et expressions** : il mène son équipe jusqu'en finale
+- **Mouvement de caméra** : travelling arrière qui accompagne la file, puis se resserre sur le capitaine
+- **Éclairage** : froide, contre-jour du stade
+- **Effets visuels** : légende « BRÉSIL 2014 »
+- **Sous-titres affichés** : EN · 2014 · AU · BRÉSIL · IL · EST · LE · CAPITAINE · DE · LA · SÉLECTION · ET · IL · LA · MÈNE · JUSQU'EN · FINALE · DE · LA · COUPE · DU · MONDE
+- **Effets sonores et musique** : pas sur le béton mouillé, foule qui gronde
+
+### s04pD03 · 04:39.98 → 04:45.12 (5.1 s)
+
+- **Texte prononcé** : Face à l'Allemagne, le match va jusqu'en prolongation. L'Argentine perd un à zéro.
+- **Décor** : la pelouse détrempée, tribunes grises, écran géant au-dessus du but
+- **Personnages** : Messi conduit le ballon sous la pluie, adversaires en blanc qui convergent, coéquipiers ciel et blanc
+- **Actions et expressions** : la prolongation, puis l'écran affiche « 0 – 1 »
+- **Mouvement de caméra** : travelling latéral au ras de la pelouse qui suit Messi, puis grue qui monte et pivote vers l'écran
+- **Éclairage** : froide
+- **Effets visuels** : pluie, gerbes d'eau, éclat sur le score
+- **Sous-titres affichés** : FACE · À · L'ALLEMAGNE · LE · MATCH · VA · JUSQU'EN · PROLONGATION · L'ARGENTINE · PERD · UN · À · ZÉRO
+- **Effets sonores et musique** : crampons dans l'eau, ballon frappé, coup grave sur « 0 – 1 »
+
+### s04pD04 · 04:45.12 → 04:49.33 (4.2 s)
+
+- **Texte prononcé** : Messi reçoit le trophée de meilleur joueur du tournoi, mais la coupe lui échappe.
+- **Décor** : bord du terrain sous la pluie, une vitre ruisselante, derrière elle une coupe dorée GÉNÉRIQUE sur un socle
+- **Personnages** : Messi, tête basse, tient une petite sphère dorée générique (trophée de meilleur joueur)
+- **Actions et expressions** : il reçoit le trophée, mais la coupe s'éloigne derrière la vitre
+- **Mouvement de caméra** : plan moyen frontal, puis travelling latéral vers la vitre et la coupe qui recule
+- **Éclairage** : froide, reflet doré sur la sphère
+- **Effets visuels** : légende « MEILLEUR JOUEUR DU TOURNOI », gouttes sur la vitre
+- **Sous-titres affichés** : MESSI · REÇOIT · LE · TROPHÉE · DE · MEILLEUR · JOUEUR · DU · TOURNOI · MAIS · LA · COUPE · LUI · ÉCHAPPE
+- **Effets sonores et musique** : pluie, applaudissements épars, souffle grave
+
+### s04pD05 · 04:49.33 → 04:56.02 (6.7 s)
+
+- **Texte prononcé** : Un an plus tard, en 2015, nouvelle finale : celle de la Copa América, à Santiago, face au Chili.
+- **Décor** : pelouse luisante, le rond central, tribune d'honneur
+- **Personnages** : le ballon qui roule seul vers la caméra ; derrière, les deux équipes alignées : ciel et blanc (Messi en tête, bandeau) et rouges génériques
+- **Actions et expressions** : un an plus tard, nouvelle finale
+- **Mouvement de caméra** : ras de la pelouse qui suit le ballon, puis grue qui s'élève et révèle l'alignement
+- **Éclairage** : froide
+- **Effets visuels** : légende « SANTIAGO 2015 », gerbes d'eau du ballon
+- **Sous-titres affichés** : UN · AN · PLUS · TARD · EN · 2015 · NOUVELLE · FINALE · CELLE · DE · LA · COPA · AMÉRICA · À · SANTIAGO · FACE · AU · CHILI
+- **Effets sonores et musique** : ballon qui roule dans l'eau, foule
+
+### s04pD06 · 04:56.02 → 05:02.84 (6.8 s)
+
+- **Texte prononcé** : Zéro à zéro après cent vingt minutes. Aux tirs au but, Messi réussit le sien, mais le Chili gagne quatre à un.
+- **Décor** : l'écran géant « 0 – 0 · 120' » au-dessus du but, puis le point de penalty, le but, le gardien
+- **Personnages** : Messi (bandeau) face au but, gardien adverse générique
+- **Actions et expressions** : son tir au but est réussi (pastille verte), puis l'écran affiche les tirs au but et « 1 – 4 »
+- **Mouvement de caméra** : descente de l'écran vers le dos de Messi, puis remontée vers l'écran
+- **Éclairage** : froide
+- **Effets visuels** : filet qui gonfle, pastilles vertes et rouges, éclat sur « 1 – 4 »
+- **Sous-titres affichés** : ZÉRO · À · ZÉRO · APRÈS · CENT · VINGT · MINUTES · AUX · TIRS · AU · BUT · MESSI · RÉUSSIT · LE · SIEN · MAIS · LE · CHILI · GAGNE · QUATRE · À · UN
+- **Effets sonores et musique** : sifflet, course, frappe, filet, clameur adverse
+
+### s04pD07 · 05:02.84 → 05:10.21 (7.4 s)
+
+- **Texte prononcé** : En 2016, les deux équipes se retrouvent encore en finale, à New York. Encore zéro à zéro. Encore les tirs au but.
+- **Décor** : le stade vu du ciel, au-delà du toit une ville de tours en blocs aux fenêtres allumées (stylisée), puis la pelouse
+- **Personnages** : les deux équipes alignées au rond central, bras sur les épaules, face au but ; le gardien rouge générique
+- **Actions et expressions** : encore la finale, encore « 0 – 0 », encore les tirs au but
+- **Mouvement de caméra** : grande grue qui plonge depuis le ciel jusque derrière la ligne des joueurs
+- **Éclairage** : froide, fenêtres chaudes au loin
+- **Effets visuels** : légende « NEW YORK 2016 », pluie
+- **Sous-titres affichés** : EN · 2016 · LES · DEUX · ÉQUIPES · SE · RETROUVENT · ENCORE · EN · FINALE · À · NEW · YORK · ENCORE · ZÉRO · À · ZÉRO · ENCORE · LES · TIRS · AU · BUT
+- **Effets sonores et musique** : vent, pluie, foule tendue
+
+### s04pD08 · 05:10.21 → 05:12.53 (2.3 s)
+
+- **Texte prononcé** : Cette fois, le tir de Messi passe à côté,
+- **Décor** : le but adverse, la barre transversale, la tribune derrière, pluie suspendue
+- **Personnages** : Messi (bandeau) qui frappe ; le gardien rouge qui plonge
+- **Actions et expressions** : au ralenti, le ballon monte et passe au-dessus de la barre
+- **Mouvement de caméra** : de côté, au ras de la pelouse, lente dérive qui suit la trajectoire vers le haut
+- **Éclairage** : la salle s'assombrit, un faisceau blanc sur le tireur
+- **Effets visuels** : RALENTI, traînée du ballon, gouttes ralenties
+- **Sous-titres affichés** : CETTE · FOIS · LE · TIR · DE · MESSI · PASSE · À · CÔTÉ
+- **Effets sonores et musique** : ralenti, frappe sourde, souffle de la foule
+
+### s04pD09 · 05:12.53 → 05:17.83 (5.3 s)
+
+- **Texte prononcé** : et le Chili s'impose quatre à deux. C'est la deuxième finale de suite perdue face au Chili.
+- **Décor** : la surface de réparation sous la pluie, le but, l'écran « 2 – 4 » (pastilles), la ville au loin
+- **Personnages** : Messi accroupi, mains sur la tête ; derrière lui, les rouges génériques sautent de joie autour de leur gardien ; deux coéquipiers abattus
+- **Actions et expressions** : la deuxième finale de suite perdue
+- **Mouvement de caméra** : orbite lente en plongée autour de Messi
+- **Éclairage** : froide, grise
+- **Effets visuels** : légende « 2E FINALE PERDUE », pluie
+- **Sous-titres affichés** : ET · LE · CHILI · S'IMPOSE · QUATRE · À · DEUX · C'EST · LA · DEUXIÈME · FINALE · DE · SUITE · PERDUE · FACE · AU · CHILI
+- **Effets sonores et musique** : clameur adverse lointaine, pluie, souffle
+
+### s04pD10 · 05:17.83 → 05:23.43 (5.6 s)
+
+- **Texte prononcé** : Après ce match, Messi annonce qu'il quitte la sélection argentine. Puis il revient sur sa décision.
+- **Décor** : le banc de touche vide sous son abri, l'eau qui ruisselle, la bouche du tunnel
+- **Personnages** : Messi (sans bandeau) s'éloigne vers le tunnel ; plus tard il revient et reprend le brassard
+- **Actions et expressions** : un brassard blanc posé sur le banc vide, puis repris
+- **Mouvement de caméra** : à hauteur du banc, lente poussée vers l'assise
+- **Éclairage** : froide, une lampe d'abri
+- **Effets visuels** : gouttes, flaques
+- **Sous-titres affichés** : APRÈS · CE · MATCH · MESSI · ANNONCE · QU'IL · QUITTE · LA · SÉLECTION · ARGENTINE · PUIS · IL · REVIENT · SUR · SA · DÉCISION
+- **Effets sonores et musique** : pluie sur l'abri, pas qui s'éloignent puis reviennent
+
+### s04pD11 · 05:23.43 → 05:29.20 (5.8 s)
+
+- **Texte prononcé** : En 2018, l'aventure s'arrête en huitième de finale, face à la France, sur le score de quatre à trois.
+- **Décor** : la pelouse sous la pluie, écran géant
+- **Personnages** : Messi (bandeau) conduit le ballon, adversaires bleu marine génériques qui l'encerclent, coéquipiers ciel et blanc
+- **Actions et expressions** : le huitième de finale, puis l'écran « 3 – 4 »
+- **Mouvement de caméra** : travelling latéral qui suit Messi, puis grue vers l'écran
+- **Éclairage** : froide
+- **Effets visuels** : légende « 2018 · HUITIÈME DE FINALE », éclat sur « 3 – 4 »
+- **Sous-titres affichés** : EN · 2018 · L'AVENTURE · S'ARRÊTE · EN · HUITIÈME · DE · FINALE · FACE · À · LA · FRANCE · SUR · LE · SCORE · DE · QUATRE · À · TROIS
+- **Effets sonores et musique** : crampons, ballon, coup grave
+
+### s04pD12 · 05:29.20 → 05:34.34 (5.1 s)
+
+- **Texte prononcé** : Il est souvent critiqué : on lui reproche de ne pas réussir à offrir un grand titre à son pays.
+- **Décor** : le rond central sous la pluie, stade assombri
+- **Personnages** : Messi seul, tête basse, ballon à ses pieds ; derrière lui, des silhouettes sombres génériques de photographes
+- **Actions et expressions** : les critiques : gros titres ILLISIBLES (rectangles gris) qui tournent autour de lui, flashs
+- **Mouvement de caméra** : orbite lente autour de lui, plan large puis moyen
+- **Éclairage** : froide, flashs blancs en contre-jour
+- **Effets visuels** : flashs, papiers qui volent, pluie
+- **Sous-titres affichés** : IL · EST · SOUVENT · CRITIQUÉ · ON · LUI · REPROCHE · DE · NE · PAS · RÉUSSIR · À · OFFRIR · UN · GRAND · TITRE · À · SON · PAYS
+- **Effets sonores et musique** : déclencheurs, froissements de papier, pluie
+
+### s04pD13 · 05:34.34 → 05:37.45 (3.1 s)
+
+- **Texte prononcé** : Les années passent. Et la question revient sans cesse :
+- **Décor** : une grande horloge de stade sous le toit, au-dessus du but opposé, le terrain vide
+- **Personnages** : aucun
+- **Actions et expressions** : les aiguilles tournent vite, les années passent, la pluie s'arrête peu à peu
+- **Mouvement de caméra** : lente poussée et montée vers l'horloge
+- **Éclairage** : froide qui s'éclaircit
+- **Effets visuels** : pluie qui cesse
+- **Sous-titres affichés** : LES · ANNÉES · PASSENT · ET · LA · QUESTION · REVIENT · SANS · CESSE
+- **Effets sonores et musique** : tic-tac, pluie qui s'éteint
+
+### s04pD14 · 05:37.45 → 05:42.50 (5.1 s)
+
+- **Texte prononcé** : ce titre, le gagnera-t-il un jour ?
+- **Décor** : le stade sous une pluie fine, le point central
+- **Personnages** : aucun ; un ballon seul au centre de la pelouse
+- **Actions et expressions** : la question reste en suspens
+- **Mouvement de caméra** : grue qui recule et s'élève lentement, le ballon au centre de l'image
+- **Éclairage** : froide, un halo doré très léger s'allume sur le ballon
+- **Effets visuels** : pluie fine, fondu au noir de sortie
+- **Sous-titres affichés** : CE · TITRE · LE · GAGNERA-T-IL · UN · JOUR ?
+- **Effets sonores et musique** : pluie fine, silence
+
+## Scène 6 — Chapitre 5 : La reconquête  (05:42.56 → 07:23.53)
+
+> La réponse arrive en 2021. En finale de la Copa América, l'Argentine affronte le Brésil, au Maracanã. À la vingt-deuxième minute, Ángel Di María marque. Un à zéro. Après vingt-huit ans d'attente, l'Argentine remporte enfin un grand titre, et Messi, son capitaine, gagne enfin son premier grand titre avec la sélection. Quelques semaines plus tard, un autre bouleversement : en août 2021, le FC Barcelone annonce que Messi quitte le club, à cause des règles d'inscription des joueurs du championnat d'Espagne. Après dix-sept saisons en équipe première, il part pour le Paris Saint-Germain. En juin 2022, à Wembley, l'Argentine bat l'Italie trois à zéro et remporte la Finalissima. Puis vient la Coupe du monde 2022, au Qatar. Et tout commence mal : pour son premier match, l'Argentine perd deux à un contre l'Arabie saoudite, malgré un but de Messi sur penalty. L'équipe se relève, match après match, jusqu'à la finale du 18 décembre 2022, face à la France. Messi ouvre le score sur penalty. Di María double la mise. Mais à dix minutes de la fin, Kylian Mbappé marque deux fois en une minute. Deux partout. En prolongation, Messi redonne l'avantage à l'Argentine. Mbappé égalise encore, sur penalty, et signe un triplé. Trois partout. Tout se joue aux tirs au but. Messi réussit le sien. Le gardien Emiliano Martínez arrête une tentative française. Et Gonzalo Montiel marque le dernier : quatre tirs au but à deux. Lionel Messi est champion du monde. Il reçoit aussi, pour la deuxième fois, le trophée de meilleur joueur de la Coupe du monde. Personne ne l'avait jamais gagné deux fois.
+
+### s05pB01 · 05:42.50 → 05:45.20 (2.7 s)
+
+- **Texte prononcé** : La réponse arrive en 2021.
+- **Décor** : un grand stade ovale de nuit (deux anneaux de gradins, toit en anneau blanc, projecteurs), pelouse rayée
+- **Personnages** : les deux équipes à leur poste avant le coup d'envoi, immobiles (ciel / blanc contre jaune / vert)
+- **Actions et expressions** : le ballon attend seul sur le point central
+- **Mouvement de caméra** : départ au ras du ballon, puis grue qui s'élève et recule
+- **Éclairage** : projecteurs blancs, brume
+- **Effets visuels** : faisceaux, flashs
+- **Sous-titres affichés** : LA · RÉPONSE · ARRIVE · EN · 2021
+- **Effets sonores et musique** : rumeur de stade, souffle
+
+### s05pB02 · 05:45.20 → 05:50.04 (4.8 s)
+
+- **Texte prononcé** : En finale de la Copa América, l'Argentine affronte le Brésil, au Maracanã.
+- **Décor** : le grand stade ovale de nuit vu d'en haut, gradins bleus et jaunes, tribunes à moitié pleines (supporters en jaune / vert et ciel / blanc), collines sombres et ville au loin
+- **Personnages** : les deux équipes en jeu (ciel / blanc contre jaune / vert), silhouettes génériques
+- **Actions et expressions** : la finale commence
+- **Mouvement de caméra** : grue aérienne qui plonge lentement vers la pelouse
+- **Éclairage** : projecteurs, faisceaux dans la brume
+- **Effets visuels** : titre « MARACANÃ 2021 », flashs
+- **Sous-titres affichés** : EN · FINALE · DE · LA · COPA · AMÉRICA · L'ARGENTINE · AFFRONTE · LE · BRÉSIL · AU · MARACANÃ
+- **Effets sonores et musique** : foule, sifflet du coup d'envoi
+
+### s05pB03 · 05:50.04 → 05:54.42 (4.4 s)
+
+- **Texte prononcé** : À la vingt-deuxième minute, Ángel Di María marque. Un à zéro.
+- **Décor** : la pelouse de nuit, le but et son filet, les tribunes floues
+- **Personnages** : un coéquipier-silhouette générique (ciel / blanc, sans numéro) qui reçoit une longue passe, file au but et lobe le gardien jaune qui sort ; un défenseur qui ne le rattrape pas
+- **Actions et expressions** : le but à la 22e minute
+- **Mouvement de caméra** : travelling latéral qui court avec l'attaquant jusqu'au but
+- **Éclairage** : projecteurs
+- **Effets visuels** : tableau « 22' » puis « 1 – 0 », le filet qui ondule
+- **Sous-titres affichés** : À · LA · VINGT-DEUXIÈME · MINUTE · ÁNGEL · DI · MARÍA · MARQUE · UN · À · ZÉRO
+- **Effets sonores et musique** : longue passe, frappe, filet, explosion de la foule
+
+### s05pB04 · 05:54.42 → 05:59.01 (4.6 s)
+
+- **Texte prononcé** : Après vingt-huit ans d'attente, l'Argentine remporte enfin un grand titre,
+- **Décor** : la pelouse au centre du stade de nuit, tribunes debout
+- **Personnages** : Messi (capitaine, ciel / blanc, brassard blanc, plus petit que les autres) qui tombe à genoux, bras levés vers le ciel ; ses coéquipiers qui accourent et l'entourent ; les adversaires jaune / vert abattus
+- **Actions et expressions** : coup de sifflet final, la délivrance
+- **Mouvement de caméra** : orbite lente autour de Messi à genoux, plan moyen en pied
+- **Éclairage** : projecteurs, flashs
+- **Effets visuels** : titre « 28 ANS »
+- **Sous-titres affichés** : APRÈS · VINGT-HUIT · ANS · D'ATTENTE · L'ARGENTINE · REMPORTE · ENFIN · UN · GRAND · TITRE
+- **Effets sonores et musique** : trois coups de sifflet, rugissement de la foule
+
+### s05pB05 · 05:59.01 → 06:04.02 (5.0 s)
+
+- **Texte prononcé** : et Messi, son capitaine, gagne enfin son premier grand titre avec la sélection.
+- **Décor** : le centre de la pelouse, tribunes debout, confettis ciel / blanc / or
+- **Personnages** : Messi porté sur les épaules de deux coéquipiers, une coupe dorée générique levée à deux mains ; les autres sautent autour
+- **Actions et expressions** : le capitaine porté en triomphe
+- **Mouvement de caméra** : contre-plongée en orbite lente autour du groupe
+- **Éclairage** : projecteurs, flashs
+- **Effets visuels** : confettis, reflets dorés
+- **Sous-titres affichés** : ET · MESSI · SON · CAPITAINE · GAGNE · ENFIN · SON · PREMIER · GRAND · TITRE · AVEC · LA · SÉLECTION
+- **Effets sonores et musique** : ovation, confettis
+
+### s05pB06 · 06:04.02 → 06:08.19 (4.2 s)
+
+- **Texte prononcé** : Quelques semaines plus tard, un autre bouleversement : en août 2021,
+- **Décor** : le grand stade bleu / grenat (trois anneaux en aplats unis, aucune inscription) totalement vide, en plein jour, ciel d'été
+- **Personnages** : aucun ; le ballon seul sur le point central
+- **Actions et expressions** : le silence du stade vide
+- **Mouvement de caméra** : grue lente au-dessus des gradins vides qui descend vers la pelouse
+- **Éclairage** : soleil d'août, ombres du toit
+- **Effets visuels** : titre « AOÛT 2021 »
+- **Sous-titres affichés** : QUELQUES · SEMAINES · PLUS · TARD · UN · AUTRE · BOULEVERSEMENT · EN · AOÛT · 2021
+- **Effets sonores et musique** : vent dans les gradins, oiseaux
+
+### s05pB07 · 06:08.19 → 06:11.64 (3.5 s)
+
+- **Texte prononcé** : le FC Barcelone annonce que Messi quitte le club, à cause des
+- **Décor** : un vestiaire (carrelage, casiers en bois, murs bleu nuit et grenat, néons), un carton sur le banc
+- **Personnages** : Messi en costume sombre qui vide son casier : un maillot, une tenue pliée, un cadre, des chaussures ; il garde le ballon
+- **Actions et expressions** : il quitte le club
+- **Mouvement de caméra** : travelling latéral lent, plan moyen en pied
+- **Éclairage** : néons froids
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : LE · FC · BARCELONE · ANNONCE · QUE · MESSI · QUITTE · LE · CLUB · À · CAUSE · DES
+- **Effets sonores et musique** : néons, objets posés dans le carton, porte du casier
+
+### s05pB08 · 06:11.64 → 06:15.94 (4.3 s)
+
+- **Texte prononcé** : règles d'inscription des joueurs du championnat d'Espagne. Après dix-sept saisons en équipe
+- **Décor** : la pelouse du grand stade vide en plein jour, gradins bleus et grenat vides
+- **Personnages** : Messi en costume qui traverse seul la pelouse vers le tunnel, s'arrête et se retourne vers les tribunes ; le ballon reste au point central
+- **Actions et expressions** : le dernier regard après dix-sept saisons
+- **Mouvement de caméra** : lent travelling arrière devant lui, puis il se retourne vers nous
+- **Éclairage** : soleil de fin d'après-midi
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : RÈGLES · D'INSCRIPTION · DES · JOUEURS · DU · CHAMPIONNAT · D'ESPAGNE · APRÈS · DIX-SEPT · SAISONS · EN · ÉQUIPE
+- **Effets sonores et musique** : vent, pas sur la pelouse
+
+### s05pB09 · 06:15.94 → 06:18.72 (2.8 s)
+
+- **Texte prononcé** : première, il part pour le Paris Saint-Germain.
+- **Décor** : un terrain d'entraînement sur une hauteur, au crépuscule ; toits de zinc et immeubles crème jusqu'à l'horizon, une tour métallique stylisée en blocs au loin
+- **Personnages** : Messi en tenue bleu marine générique, sans inscription, qui conduit le ballon puis jongle ; deux coéquipiers en bleu marine
+- **Actions et expressions** : il part pour Paris
+- **Mouvement de caméra** : travelling arrière-latéral qui découvre la ville et la tour
+- **Éclairage** : crépuscule rose et orangé
+- **Effets visuels** : fenêtres qui s'allument
+- **Sous-titres affichés** : PREMIÈRE · IL · PART · POUR · LE · PARIS · SAINT-GERMAIN
+- **Effets sonores et musique** : ville au loin, touches de balle
+
+### s05pB10 · 06:18.72 → 06:22.17 (3.5 s)
+
+- **Texte prononcé** : En juin 2022, à Wembley, l'Argentine bat l'Italie
+- **Décor** : un stade de nuit aux sièges rouges, une grande arche blanche au-dessus du toit, foule ciel / blanc et bleue
+- **Personnages** : Messi (ciel / blanc, brassard) qui dribble deux défenseurs en bleu génériques et sert un coéquipier-silhouette qui marque
+- **Actions et expressions** : la finale de 2022
+- **Mouvement de caméra** : grue qui plonge du ciel vers le jeu en suivant Messi
+- **Éclairage** : projecteurs, arche éclairée
+- **Effets visuels** : titre « WEMBLEY — JUIN 2022 »
+- **Sous-titres affichés** : EN · JUIN · 2022 · À · WEMBLEY · L'ARGENTINE · BAT · L'ITALIE
+- **Effets sonores et musique** : foule, ballon frappé, filet
+
+### s05pB11 · 06:22.17 → 06:24.90 (2.7 s)
+
+- **Texte prononcé** : trois à zéro et remporte la Finalissima.
+- **Décor** : la pelouse de nuit sous la grande arche blanche, tribunes en liesse
+- **Personnages** : Messi (ciel / blanc, brassard) qui lève une coupe dorée générique au milieu de ses coéquipiers qui sautent ; les adversaires bleus, mains sur les hanches
+- **Actions et expressions** : la victoire « 3 – 0 », la Finalissima
+- **Mouvement de caméra** : orbite lente en contre-plongée autour du groupe, l'arche en fond
+- **Éclairage** : projecteurs, flashs
+- **Effets visuels** : tableau « 3 – 0 », titre « FINALISSIMA », confettis
+- **Sous-titres affichés** : TROIS · À · ZÉRO · ET · REMPORTE · LA · FINALISSIMA
+- **Effets sonores et musique** : ovation, confettis
+
+### s05pD01 · 06:24.90 → 06:28.36 (3.5 s)
+
+- **Texte prononcé** : Puis vient la Coupe du monde 2022, au Qatar.
+- **Décor** : la nuit dans le désert, dunes, un stade moderne GÉNÉRIQUE à la façade dorée ajourée, toit lumineux, une ville basse au loin
+- **Personnages** : aucun (foule minuscule dans les tribunes)
+- **Actions et expressions** : la Coupe du monde 2022 commence
+- **Mouvement de caméra** : grue aérienne qui plonge du ciel vers le stade
+- **Éclairage** : dorée, chaude, ciel nocturne violet sombre
+- **Effets visuels** : légende « QATAR 2022 », feux d'artifice discrets, flash doré d'entrée
+- **Sous-titres affichés** : PUIS · VIENT · LA · COUPE · DU · MONDE · 2022 · AU · QATAR
+- **Effets sonores et musique** : vent du désert, clameur qui monte, feux d'artifice lointains
+
+### s05pD02 · 06:28.36 → 06:31.43 (3.1 s)
+
+- **Texte prononcé** : Et tout commence mal : pour son premier match, l'Argentine
+- **Décor** : la pelouse dorée sous les projecteurs, tribunes ciel et blanc
+- **Personnages** : Messi (bandeau de capitaine), mains sur les hanches ; des adversaires verts génériques fêtent un but derrière lui ; deux coéquipiers abattus
+- **Actions et expressions** : tout commence mal
+- **Mouvement de caméra** : travelling latéral bas qui passe devant Messi, adversaires en fond
+- **Éclairage** : dorée mais froide sur Messi
+- **Effets visuels** : aucun
+- **Sous-titres affichés** : ET · TOUT · COMMENCE · MAL · POUR · SON · PREMIER · MATCH · L'ARGENTINE
+- **Effets sonores et musique** : clameur adverse, sifflets
+
+### s05pD03 · 06:31.43 → 06:36.10 (4.7 s)
+
+- **Texte prononcé** : perd deux à un contre l'Arabie saoudite, malgré un but de Messi sur penalty.
+- **Décor** : l'écran géant au-dessus du but affiche « 1 – 2 », puis le point de penalty, le but
+- **Personnages** : Messi (bandeau) frappe son penalty, gardien jaune générique qui plonge du mauvais côté
+- **Actions et expressions** : malgré un but de Messi sur penalty, défaite
+- **Mouvement de caméra** : part de l'écran, puis descend derrière le tireur
+- **Éclairage** : dorée
+- **Effets visuels** : filet qui gonfle
+- **Sous-titres affichés** : PERD · DEUX · À · UN · CONTRE · L'ARABIE · SAOUDITE · MALGRÉ · UN · BUT · DE · MESSI · SUR · PENALTY
+- **Effets sonores et musique** : coup grave sur « 1 – 2 », course, frappe, filet, clameur brève
+
+### s05pD04 · 06:36.10 → 06:39.26 (3.2 s)
+
+- **Texte prononcé** : L'équipe se relève, match après match, jusqu'à la finale
+- **Décor** : un escalier doré SYMBOLIQUE posé sur la pelouse, cinq marches qui s'allument une à une
+- **Personnages** : Messi (bandeau) et quatre coéquipiers ciel et blanc génériques montent ensemble
+- **Actions et expressions** : match après match, jusqu'à la finale
+- **Mouvement de caméra** : travelling latéral qui accompagne la montée en légère contre-plongée
+- **Éclairage** : dorée, chaque marche s'illumine
+- **Effets visuels** : halos dorés sur les marches
+- **Sous-titres affichés** : L'ÉQUIPE · SE · RELÈVE · MATCH · APRÈS · MATCH · JUSQU'À · LA · FINALE
+- **Effets sonores et musique** : pas, accord qui monte d'un ton à chaque marche
+
+### s05pD05 · 06:39.26 → 06:42.63 (3.4 s)
+
+- **Texte prononcé** : du 18 décembre 2022, face à la France.
+- **Décor** : le stade doré bondé, la nuit de la finale
+- **Personnages** : les deux équipes alignées face à la tribune : ciel et blanc (Messi en tête, bandeau) et bleu foncé génériques
+- **Actions et expressions** : la finale
+- **Mouvement de caméra** : grue qui descend lentement face à l'alignement
+- **Éclairage** : dorée, projecteurs
+- **Effets visuels** : légende « 18 DÉCEMBRE 2022 », lueurs, quelques feux d'artifice
+- **Sous-titres affichés** : DU · 18 · DÉCEMBRE · 2022 · FACE · À · LA · FRANCE
+- **Effets sonores et musique** : clameur immense, tambours
+
+### s05pD06 · 06:42.63 → 06:46.55 (3.9 s)
+
+- **Texte prononcé** : Messi ouvre le score sur penalty. Di María double la mise.
+- **Décor** : la surface de réparation, le but, l'écran géant au-dessus
+- **Personnages** : Messi (bandeau) frappe le penalty ; puis un coéquipier ciel et blanc GÉNÉRIQUE conclut une course ; gardien adverse générique (gants) ; défenseurs bleu foncé
+- **Actions et expressions** : « 1 – 0 », puis « 2 – 0 »
+- **Mouvement de caméra** : de côté à hauteur d'homme, dérive avec l'action, puis remonte vers l'écran
+- **Éclairage** : dorée
+- **Effets visuels** : filet qui gonfle deux fois, éclats sur le score
+- **Sous-titres affichés** : MESSI · OUVRE · LE · SCORE · SUR · PENALTY · DI · MARÍA · DOUBLE · LA · MISE
+- **Effets sonores et musique** : frappe, filet, explosion de joie ×2
+
+### s05pD07 · 06:46.55 → 06:51.98 (5.4 s)
+
+- **Texte prononcé** : Mais à dix minutes de la fin, Kylian Mbappé marque deux fois en une minute. Deux partout.
+- **Décor** : l'autre but, l'écran géant au-dessus (« 2 – 0 · 80' »)
+- **Personnages** : un attaquant bleu foncé GÉNÉRIQUE (silhouette, jamais ressemblant) marque deux fois ; gardien ciel et blanc (gants) ; coéquipiers abattus
+- **Actions et expressions** : « 2 – 1 », puis « 2 – 2 »
+- **Mouvement de caméra** : descend de l'écran vers l'action, suit, puis remonte à l'écran
+- **Éclairage** : dorée qui pâlit
+- **Effets visuels** : filet qui gonfle, éclats sur le score
+- **Sous-titres affichés** : MAIS · À · DIX · MINUTES · DE · LA · FIN · KYLIAN · MBAPPÉ · MARQUE · DEUX · FOIS · EN · UNE · MINUTE · DEUX · PARTOUT
+- **Effets sonores et musique** : silence tendu, frappes, clameur adverse
+
+### s05pD08 · 06:51.98 → 06:55.30 (3.3 s)
+
+- **Texte prononcé** : En prolongation, Messi redonne l'avantage à l'Argentine.
+- **Décor** : la surface de réparation, l'écran « PROLONGATION »
+- **Personnages** : Messi (bandeau) surgit et pousse le ballon au fond ; gardien adverse générique ; défenseurs bleu foncé
+- **Actions et expressions** : « 3 – 2 »
+- **Mouvement de caméra** : travelling qui accompagne la course depuis le côté, puis remonte vers l'écran
+- **Éclairage** : dorée
+- **Effets visuels** : filet, éclat sur « 3 – 2 »
+- **Sous-titres affichés** : EN · PROLONGATION · MESSI · REDONNE · L'AVANTAGE · À · L'ARGENTINE
+- **Effets sonores et musique** : course, frappe, explosion de joie
+
+### s05pD09 · 06:55.30 → 07:00.19 (4.9 s)
+
+- **Texte prononcé** : Mbappé égalise encore, sur penalty, et signe un triplé. Trois partout.
+- **Décor** : le but opposé, l'écran géant au-dessus
+- **Personnages** : l'attaquant bleu foncé GÉNÉRIQUE tire le penalty ; gardien ciel et blanc (gants) plonge ; Messi (bandeau) regarde, mains sur les hanches
+- **Actions et expressions** : « 3 – 3 »
+- **Mouvement de caméra** : derrière Messi, lente poussée, puis remontée vers l'écran
+- **Éclairage** : dorée
+- **Effets visuels** : filet, éclat sur « 3 – 3 »
+- **Sous-titres affichés** : MBAPPÉ · ÉGALISE · ENCORE · SUR · PENALTY · ET · SIGNE · UN · TRIPLÉ · TROIS · PARTOUT
+- **Effets sonores et musique** : souffle de la foule, frappe, clameur adverse
+
+### s05pD10 · 07:00.19 → 07:07.18 (7.0 s)
+
+- **Texte prononcé** : Tout se joue aux tirs au but. Messi réussit le sien. Le gardien Emiliano Martínez arrête une tentative française.
+- **Décor** : l'écran géant (tirs au but en pastilles), le point de penalty, le but
+- **Personnages** : Messi (bandeau) réussit son tir ; un tireur bleu foncé générique ; le gardien ciel et blanc GÉNÉRIQUE (silhouette, gants clairs) plonge et arrête
+- **Actions et expressions** : pastille verte pour Messi, pastille rouge pour l'adversaire
+- **Mouvement de caméra** : part de l'écran, descend derrière le point de penalty, puis contre-plongée au ras du sol sur le plongeon du gardien
+- **Éclairage** : dorée
+- **Effets visuels** : pastilles, ballon repoussé
+- **Sous-titres affichés** : TOUT · SE · JOUE · AUX · TIRS · AU · BUT · MESSI · RÉUSSIT · LE · SIEN · LE · GARDIEN · EMILIANO · MARTÍNEZ · ARRÊTE · UNE · TENTATIVE · FRANÇAISE
+- **Effets sonores et musique** : silence tendu, frappes, filet, arrêt, explosion de joie
+
+### s05pD11 · 07:07.18 → 07:11.35 (4.2 s)
+
+- **Texte prononcé** : Et Gonzalo Montiel marque le dernier : quatre tirs au but à deux.
+- **Décor** : le but, la barre, la tribune ciel et blanc derrière, l'écran géant
+- **Personnages** : un tireur ciel et blanc GÉNÉRIQUE (silhouette, jamais ressemblant) ; gardien adverse générique qui plonge du mauvais côté
+- **Actions et expressions** : au RALENTI, le dernier tir entre ; « 4 – 2 »
+- **Mouvement de caméra** : de côté au ras de la pelouse, lente dérive qui suit le ballon, puis remonte à l'écran
+- **Éclairage** : s'assombrit pendant le ralenti, un faisceau doré sur le tireur ; explosion de lumière sur « 4 – 2 »
+- **Effets visuels** : RALENTI, traînée du ballon, éclat doré
+- **Sous-titres affichés** : ET · GONZALO · MONTIEL · MARQUE · LE · DERNIER · QUATRE · TIRS · AU · BUT · À · DEUX
+- **Effets sonores et musique** : ralenti, cœur qui bat, frappe sourde, filet, explosion de la foule
+
+### s05pD12 · 07:11.35 → 07:13.73 (2.4 s)
+
+- **Texte prononcé** : Lionel Messi est champion du monde.
+- **Décor** : le centre de la pelouse sous une pluie de confettis ciel, blanc et or, feux d'artifice au-dessus du toit
+- **Personnages** : Messi (bandeau) soulève une coupe dorée GÉNÉRIQUE (forme stylisée, jamais la vraie) ; coéquipiers ciel et blanc génériques qui sautent autour
+- **Actions et expressions** : champion du monde
+- **Mouvement de caméra** : contre-plongée basse qui tourne lentement autour de lui
+- **Éclairage** : explosion dorée, faisceau sur la coupe
+- **Effets visuels** : confettis, feux d'artifice, lueurs
+- **Sous-titres affichés** : LIONEL · MESSI · EST · CHAMPION · DU · MONDE
+- **Effets sonores et musique** : explosion de joie, feux d'artifice, chant de la foule
+
+### s05pD13 · 07:13.73 → 07:18.46 (4.7 s)
+
+- **Texte prononcé** : Il reçoit aussi, pour la deuxième fois, le trophée de meilleur joueur de la Coupe du monde.
+- **Décor** : deux socles sombres au centre de la pelouse, confettis qui retombent
+- **Personnages** : Messi (bandeau) derrière deux sphères dorées GÉNÉRIQUES : celle de 2014 à gauche, la deuxième apparaît à droite
+- **Actions et expressions** : deuxième trophée de meilleur joueur
+- **Mouvement de caméra** : lente poussée frontale, légère contre-plongée
+- **Éclairage** : dorée, halos sur les sphères
+- **Effets visuels** : légende « MEILLEUR JOUEUR », éclat à l'apparition de la deuxième sphère
+- **Sous-titres affichés** : IL · REÇOIT · AUSSI · POUR · LA · DEUXIÈME · FOIS · LE · TROPHÉE · DE · MEILLEUR · JOUEUR · DE · LA · COUPE · DU · MONDE
+- **Effets sonores et musique** : carillon doré, applaudissements
+
+### s05pD14 · 07:18.46 → 07:23.47 (5.0 s)
+
+- **Texte prononcé** : Personne ne l'avait jamais gagné deux fois.
+- **Décor** : le stade doré entier, la nuit, feux d'artifice ciel, blanc et or au-dessus du toit, le désert autour
+- **Personnages** : Messi (bandeau), bras écartés, au centre, entre les deux sphères
+- **Actions et expressions** : personne ne l'avait jamais gagné deux fois
+- **Mouvement de caméra** : grue de recul qui s'élève jusqu'au-dessus du toit
+- **Éclairage** : dorée
+- **Effets visuels** : légende « ×2 · MEILLEUR JOUEUR », feux d'artifice, confettis, fondu au noir de sortie
+- **Sous-titres affichés** : PERSONNE · NE · L'AVAIT · JAMAIS · GAGNÉ · DEUX · FOIS
+- **Effets sonores et musique** : feux d'artifice, clameur qui s'éloigne
+
+## Scène 7 — Chapitre 6 : L'héritage  (07:23.53 → 08:39.06)
+
+> En 2023, Messi reçoit son huitième Ballon d'Or, un record. Cette même année, il rejoint l'Inter Miami, aux États-Unis. Dès son premier été, le club remporte la Leagues Cup. En 2024, Miami termine en tête de la saison régulière et gagne le Supporters' Shield. La même année, l'Argentine remporte une deuxième Copa América consécutive. En 2024 puis en 2025, il est élu meilleur joueur de la saison de MLS : personne avant lui ne l'avait été deux fois de suite. Le 6 décembre 2025, Miami bat Vancouver trois à un et remporte la Coupe de la MLS, avec deux passes décisives de Messi. En 2026, à trente-neuf ans, il dispute sa sixième Coupe du monde. L'Argentine atteint encore la finale, mais la perd face à l'Espagne. Quelques mois plus tard, il fait ses adieux à la sélection argentine, après deux cent huit matchs et cent vingt-six buts. Avec l'Inter Miami, il continue de jouer. Au fond, son histoire tient dans un ballon. Celui des rues de Rosario, où un enfant plus petit que les autres jouait avec des garçons plus grands. Celui qu'il a emporté de l'autre côté de l'océan, à treize ans. Celui des finales perdues, puis de la finale gagnée. Le garçon de Rosario est devenu l'un des plus grands joueurs de l'histoire du football.
+
+### s06pC01 · 07:23.47 → 07:28.23 (4.8 s)
+
+- **Texte prononcé** : En 2023, Messi reçoit son huitième Ballon d'Or, un record.
+- **Décor** : la pelouse du stade rose et noir au couchant, ciel rose, orange et violet
+- **Personnages** : Messi en costume bleu nuit au bout de la rangée
+- **Actions et expressions** : huit sphères dorées génériques alignées s'allument une à une, la huitième plus grande et plus éclatante ; il applaudit puis salue
+- **Mouvement de caméra** : travelling latéral le long de la rangée jusqu'à la huitième sphère
+- **Éclairage** : couchant, faisceau doré
+- **Effets visuels** : éclats ; cartons « 2023 » puis « 8 »
+- **Sous-titres affichés** : EN · 2023 · MESSI · REÇOIT · SON · HUITIÈME · BALLON · D'OR · UN · RECORD
+- **Effets sonores et musique** : tintements, nappe, applaudissements
+
+### s06pC02 · 07:28.23 → 07:31.60 (3.4 s)
+
+- **Texte prononcé** : Cette même année, il rejoint l'Inter Miami, aux États-Unis.
+- **Décor** : Miami en blocs au couchant : l'océan, la plage, les tours pastel aux néons roses, les palmiers, et le stade générique rose et noir en fer à cheval
+- **Personnages** : Messi (maillot rose, short noir) entre sur la pelouse et salue
+- **Actions et expressions** : arrivée à Miami
+- **Mouvement de caméra** : vue aérienne depuis l'océan qui plonge vers le stade
+- **Éclairage** : soleil bas à l'horizon, néons
+- **Effets visuels** : reflets sur l'océan
+- **Sous-titres affichés** : CETTE · MÊME · ANNÉE · IL · REJOINT · L'INTER · MIAMI · AUX · ÉTATS-UNIS
+- **Effets sonores et musique** : vent, mer, survol, rumeur du stade
+
+### s06pC03 · 07:31.60 → 07:35.09 (3.5 s)
+
+- **Texte prononcé** : Dès son premier été, le club remporte la Leagues Cup.
+- **Décor** : le centre de la pelouse rose et noire, tribunes pleines au couchant
+- **Personnages** : Messi et ses coéquipiers génériques (rose et noir)
+- **Actions et expressions** : il soulève une coupe dorée générique, les autres sautent autour de lui
+- **Mouvement de caméra** : orbite basse autour du groupe
+- **Éclairage** : couchant, faisceau rose
+- **Effets visuels** : confettis roses, blancs et dorés ; carton « LEAGUES CUP »
+- **Sous-titres affichés** : DÈS · SON · PREMIER · ÉTÉ · LE · CLUB · REMPORTE · LA · LEAGUES · CUP
+- **Effets sonores et musique** : clameur, confettis
+
+### s06pC04 · 07:35.09 → 07:40.82 (5.7 s)
+
+- **Texte prononcé** : En 2024, Miami termine en tête de la saison régulière et gagne le Supporters' Shield.
+- **Décor** : la pelouse au couchant, un bouclier doré générique uni (sans inscription) sur un socle
+- **Personnages** : l'équipe (rose et noir) avance en ligne et se place derrière le bouclier, Messi au centre
+- **Actions et expressions** : le bouclier s'allume, l'équipe célèbre
+- **Mouvement de caméra** : lente poussée depuis un plan large
+- **Éclairage** : couchant, faisceau doré
+- **Effets visuels** : éclat, confettis ; cartons « 2024 » puis « SUPPORTERS' SHIELD »
+- **Sous-titres affichés** : EN · 2024 · MIAMI · TERMINE · EN · TÊTE · DE · LA · SAISON · RÉGULIÈRE · ET · GAGNE · LE · SUPPORTERS' · SHIELD
+- **Effets sonores et musique** : coup grave, clameur
+
+### s06pC05 · 07:40.82 → 07:45.37 (4.5 s)
+
+- **Texte prononcé** : La même année, l'Argentine remporte une deuxième Copa América consécutive.
+- **Décor** : la pelouse, faisceau bleu ciel, deux coupes dorées génériques sur socles
+- **Personnages** : Messi capitaine (maillot bleu ciel et blanc, brassard) et ses coéquipiers argentins génériques
+- **Actions et expressions** : la première coupe est là, la deuxième apparaît ; ils lèvent les bras
+- **Mouvement de caméra** : travelling circulaire autour du capitaine
+- **Éclairage** : bleu ciel et or
+- **Effets visuels** : confettis bleu ciel, blancs et dorés ; carton « COPA AMÉRICA 2024 »
+- **Sous-titres affichés** : LA · MÊME · ANNÉE · L'ARGENTINE · REMPORTE · UNE · DEUXIÈME · COPA · AMÉRICA · CONSÉCUTIVE
+- **Effets sonores et musique** : tintements, rugissement
+
+### s06pC06 · 07:45.37 → 07:51.21 (5.8 s)
+
+- **Texte prononcé** : En 2024 puis en 2025, il est élu meilleur joueur de la saison de MLS :
+- **Décor** : la pelouse dans la pénombre du soir, deux statuettes dorées génériques sur socles, plaques « 2024 » et « 2025 »
+- **Personnages** : Messi (rose et noir) avance entre les deux trophées
+- **Actions et expressions** : les trophées apparaissent l'un après l'autre
+- **Mouvement de caméra** : lente poussée frontale
+- **Éclairage** : deux faisceaux dorés
+- **Effets visuels** : éclats ; carton « MVP » « 2024 · 2025 »
+- **Sous-titres affichés** : EN · 2024 · PUIS · EN · 2025 · IL · EST · ÉLU · MEILLEUR · JOUEUR · DE · LA · SAISON · DE · MLS
+- **Effets sonores et musique** : deux tintements, nappe
+
+### s06pC07 · 07:51.21 → 07:54.04 (2.8 s)
+
+- **Texte prononcé** : personne avant lui ne l'avait été deux fois de suite.
+- **Décor** : les deux trophées dorés de part et d'autre
+- **Personnages** : Messi seul entre les deux
+- **Actions et expressions** : il les regarde, puis ouvre les bras ; les deux trophées brillent ensemble
+- **Mouvement de caméra** : léger travelling latéral, plan moyen
+- **Éclairage** : faisceaux dorés, ciel violet
+- **Effets visuels** : éclat double
+- **Sous-titres affichés** : PERSONNE · AVANT · LUI · NE · L'AVAIT · ÉTÉ · DEUX · FOIS · DE · SUITE
+- **Effets sonores et musique** : tintement double, foule
+
+### s06pC08 · 07:54.04 → 07:58.21 (4.2 s)
+
+- **Texte prononcé** : Le 6 décembre 2025, Miami bat Vancouver trois à un et
+- **Décor** : le stade rose et noir plein au couchant, l'écran géant affiche « 3 – 1 »
+- **Personnages** : Messi conduit le ballon ; deux coéquipiers (rose et noir) ; adversaires génériques bleu et blanc, gardien
+- **Actions et expressions** : deux passes décisives de Messi, deux ballons au fond du filet
+- **Mouvement de caméra** : travelling latéral en hauteur qui suit l'action jusqu'au but
+- **Éclairage** : projecteurs et couchant
+- **Effets visuels** : filet qui ondule, flashs ; cartons « 6 DÉCEMBRE 2025 » puis « 3 – 1 »
+- **Sous-titres affichés** : LE · 6 · DÉCEMBRE · 2025 · MIAMI · BAT · VANCOUVER · TROIS · À · UN · ET
+- **Effets sonores et musique** : passes, frappes, filets, clameurs
+
+### s06pC09 · 07:58.21 → 08:02.29 (4.1 s)
+
+- **Texte prononcé** : remporte la Coupe de la MLS, avec deux passes décisives de Messi.
+- **Décor** : le centre de la pelouse, tribunes debout, feux d'artifice au-dessus du rebord
+- **Personnages** : Messi soulève une coupe dorée générique, ses coéquipiers sautent autour
+- **Actions et expressions** : le titre
+- **Mouvement de caméra** : contre-plongée qui tourne autour du groupe
+- **Éclairage** : couchant, projecteurs
+- **Effets visuels** : confettis roses et dorés, feux d'artifice ; carton « MLS CUP »
+- **Sous-titres affichés** : REMPORTE · LA · COUPE · DE · LA · MLS · AVEC · DEUX · PASSES · DÉCISIVES · DE · MESSI
+- **Effets sonores et musique** : rugissement, confettis, artifices
+
+### s06pC10 · 08:02.29 → 08:06.62 (4.3 s)
+
+- **Texte prononcé** : En 2026, à trente-neuf ans, il dispute sa sixième Coupe du monde.
+- **Décor** : un grand stade générique de nuit (tribunes gris bleuté, foule bleu ciel, blanche, rouge et jaune), projecteurs blancs
+- **Personnages** : Messi capitaine (bleu ciel et blanc, brassard) entre sur la pelouse en tête de ses coéquipiers ; adversaires génériques rouge et jaune en file
+- **Actions et expressions** : l'entrée des équipes
+- **Mouvement de caméra** : travelling arrière devant lui
+- **Éclairage** : nuit, projecteurs
+- **Effets visuels** : flashs ; cartons « 2026 » « 39 ANS » puis « 6E COUPE DU MONDE »
+- **Sous-titres affichés** : EN · 2026 · À · TRENTE-NEUF · ANS · IL · DISPUTE · SA · SIXIÈME · COUPE · DU · MONDE
+- **Effets sonores et musique** : rumeur, pas
+
+### s06pC11 · 08:06.62 → 08:10.50 (3.9 s)
+
+- **Texte prononcé** : L'Argentine atteint encore la finale, mais la perd face à l'Espagne.
+- **Décor** : la finale, le stade de nuit
+- **Personnages** : Messi capitaine conduit le ballon ; adversaires génériques rouge et jaune ; au coup de sifflet ils célèbrent au loin, lui s'arrête, tête basse
+- **Actions et expressions** : la défaite, sobre
+- **Mouvement de caméra** : lente poussée vers lui
+- **Éclairage** : les projecteurs baissent, lumière froide
+- **Effets visuels** : vignette
+- **Sous-titres affichés** : L'ARGENTINE · ATTEINT · ENCORE · LA · FINALE · MAIS · LA · PERD · FACE · À · L'ESPAGNE
+- **Effets sonores et musique** : foule qui retombe, sifflet de fin
+
+### s06pC12 · 08:10.50 → 08:16.57 (6.1 s)
+
+- **Texte prononcé** : Quelques mois plus tard, il fait ses adieux à la sélection argentine, après deux cent huit matchs et cent vingt-six buts.
+- **Décor** : le stade générique plein, lumière douce du soir
+- **Personnages** : Messi capitaine seul au centre, il lève le bras et salue chaque tribune
+- **Actions et expressions** : les adieux à la sélection
+- **Mouvement de caméra** : grue qui descend lentement des tribunes vers lui
+- **Éclairage** : douce et chaude, faisceau
+- **Effets visuels** : flashs, confettis bleu ciel et blancs ; compteurs « 208 MATCHS » et « 126 BUTS »
+- **Sous-titres affichés** : QUELQUES · MOIS · PLUS · TARD · IL · FAIT · SES · ADIEUX · À · LA · SÉLECTION · ARGENTINE · APRÈS · DEUX · CENT · HUIT · MATCHS · ET · CENT · VINGT-SIX · BUTS
+- **Effets sonores et musique** : ovation, applaudissements, compteurs
+
+### s06pC13 · 08:16.57 → 08:19.47 (2.9 s)
+
+- **Texte prononcé** : Avec l'Inter Miami, il continue de jouer.
+- **Décor** : le stade rose et noir ouvert sur le soleil couchant
+- **Personnages** : Messi (rose et noir) court avec le ballon vers le soleil
+- **Actions et expressions** : il continue
+- **Mouvement de caméra** : travelling latéral qui l'accompagne
+- **Éclairage** : couchant doré, contre-jour
+- **Effets visuels** : halo du soleil, court fondu doré final vers le lieu suivant
+- **Sous-titres affichés** : AVEC · L'INTER · MIAMI · IL · CONTINUE · DE · JOUER
+- **Effets sonores et musique** : pas de course, ballon, foule douce
+
+### s06pA01 · 08:19.47 → 08:22.00 (2.5 s)
+
+- **Texte prononcé** : Au fond, son histoire tient dans un ballon.
+- **Décor** : le terrain vague de Rosario au coucher du soleil, terre orangée, mur de briques
+- **Personnages** : aucun
+- **Actions et expressions** : « au fond, son histoire tient dans un ballon » : un ballon seul, au centre du terrain vague
+- **Mouvement de caméra** : poussée lente au ras du sol vers le ballon centré
+- **Éclairage** : coucher de soleil orange et rose, contre-jour
+- **Effets visuels** : poussière dorée en suspension
+- **Sous-titres affichés** : AU · FOND · SON · HISTOIRE · TIENT · DANS · UN · BALLON
+- **Effets sonores et musique** : vent doux, oiseaux du soir
+
+### s06pA02 · 08:22.00 → 08:27.18 (5.2 s)
+
+- **Texte prononcé** : Celui des rues de Rosario, où un enfant plus petit que les autres jouait avec des garçons plus grands.
+- **Décor** : le terrain vague de Rosario au coucher du soleil, cages en bois
+- **Personnages** : le petit Lionel (maillot rouge) et cinq garçons plus grands (maillots unis)
+- **Actions et expressions** : « celui des rues de Rosario, où un enfant plus petit que les autres jouait avec des garçons plus grands » : il dribble les grands et marque dans la cage en bois
+- **Mouvement de caméra** : plan large en travelling latéral qui suit le dribble
+- **Éclairage** : coucher de soleil, ombres très longues
+- **Effets visuels** : poussière soulevée, contre-jour
+- **Sous-titres affichés** : CELUI · DES · RUES · DE · ROSARIO · OÙ · UN · ENFANT · PLUS · PETIT · QUE · LES · AUTRES · JOUAIT · AVEC · DES · GARÇONS · PLUS · GRANDS
+- **Effets sonores et musique** : dribble, frappe, rires sans paroles
+
+### s06pA03 · 08:27.18 → 08:30.72 (3.5 s)
+
+- **Texte prononcé** : Celui qu'il a emporté de l'autre côté de l'océan, à treize ans.
+- **Décor** : le terrain vague au coucher du soleil ; dans le ciel, au loin, un avion de ligne en blocs
+- **Personnages** : les enfants immobiles, tête levée vers le ciel ; le petit Lionel parmi eux
+- **Actions et expressions** : « celui qu'il a emporté de l'autre côté de l'océan, à treize ans » : un avion traverse le ciel en laissant une traînée ; son ombre glisse sur le terrain
+- **Mouvement de caméra** : légère grue montante depuis le mur, plan large qui inclut le ciel
+- **Éclairage** : ciel orange et violet
+- **Effets visuels** : traînée de l'avion, ombre portée qui glisse
+- **Sous-titres affichés** : CELUI · QU'IL · A · EMPORTÉ · DE · L'AUTRE · CÔTÉ · DE · L'OCÉAN · À · TREIZE · ANS
+- **Effets sonores et musique** : avion lointain qui passe
+
+### s06pA04 · 08:30.72 → 08:34.00 (3.3 s)
+
+- **Texte prononcé** : Celui des finales perdues, puis de la finale gagnée.
+- **Décor** : le terrain vague : une brève averse grise, puis le soleil perce en rayons dorés
+- **Personnages** : les enfants ; le petit Lionel s'avance avec le ballon vers le centre
+- **Actions et expressions** : « celui des finales perdues, puis de la finale gagnée » : la pluie tombe et tout devient gris, puis la lumière dorée revient et fait briller l'air
+- **Mouvement de caméra** : lent arc de caméra autour des enfants
+- **Éclairage** : gris de pluie puis or éclatant
+- **Effets visuels** : rideau de pluie, puis rayons et particules dorées
+- **Sous-titres affichés** : CELUI · DES · FINALES · PERDUES · PUIS · DE · LA · FINALE · GAGNÉE
+- **Effets sonores et musique** : pluie qui s'arrête, nappe chaude
+
+### s06pA05 · 08:34.00 → 08:37.83 (3.8 s)
+
+- **Texte prononcé** : Le garçon de Rosario est devenu l'un des plus grands joueurs de l'histoire du
+- **Décor** : le terrain vague au coucher du soleil, le soleil bas à l'horizon entre les toits
+- **Personnages** : le petit Lionel (maillot rouge) et, à côté de lui, la silhouette adulte de Lionel Messi (maillot bleu ciel uni, bandeau blanc), tous deux de dos ; le ballon entre eux
+- **Actions et expressions** : « le garçon de Rosario est devenu l'un des plus grands joueurs de l'histoire du football » : la silhouette adulte apparaît doucement à côté de l'enfant ; ils regardent le couchant
+- **Mouvement de caméra** : plan moyen de dos, lente poussée
+- **Éclairage** : contre-jour doré et rose
+- **Effets visuels** : halo du ballon, poussière dorée
+- **Sous-titres affichés** : LE · GARÇON · DE · ROSARIO · EST · DEVENU · L'UN · DES · PLUS · GRANDS · JOUEURS · DE · L'HISTOIRE · DU
+- **Effets sonores et musique** : nappe chaude qui monte
+
+### s06pA06 · 08:37.83 → 08:50.56 (12.7 s)
+
+- **Texte prononcé** : football.
+- **Décor** : Rosario au coucher du soleil, vu de haut : terrain vague, toits plats, rues, fleuve au loin
+- **Personnages** : l'enfant et la silhouette adulte côte à côte, de plus en plus petits
+- **Actions et expressions** : carton final « UNE HISTOIRE. UN BALLON. UNE LÉGENDE. », puis fondu au noir complet
+- **Mouvement de caméra** : grue qui s'élève au-dessus du terrain vague et de la ville
+- **Éclairage** : coucher de soleil orange, rose et violet
+- **Effets visuels** : carton typographique, fondu au noir sur les 2 dernières secondes
+- **Sous-titres affichés** : FOOTBALL
+- **Effets sonores et musique** : nappe finale, silence
