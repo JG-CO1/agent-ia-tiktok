@@ -250,7 +250,7 @@ function construire(ev: Ev): Seq {
     const a = ev.r1_continuer;
     const t1 = ev.r1_fin;
     add({ id: "lmf", tenue: T_LM_ENFANT, e: E_LM_ENFANT, g: 5, t0: a - 0.1, t1, piste: [P(a - 1, 144.8, -4.3), P(a + 0.2, 144.8, -4.3), P(a + 1.9, 147.6, -4.6), P(t1, 147.6, -4.6)], ry: PI / 2 });
-    ballon.push({ t0: a - 1, t1, f: roule([B(a - 1, 140, -2.6), B(a + 0.2, 140, -2.6), B(a + 2.6, 147.6, -3.4), B(a + 3.4, 148.8, -3.6)]) });
+    ballon.push({ t0: a - 1, t1, f: roule([B(a - 1, 143.4, -3.0), B(a + 0.2, 143.4, -3.0), B(a + 2.6, 147.6, -3.4), B(a + 3.4, 148.8, -3.6)]) });
   }
   // ---------------------------------------------------------------- Z : scène 6, le terrain vague au coucher du soleil
   {
