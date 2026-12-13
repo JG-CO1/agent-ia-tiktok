@@ -113,10 +113,15 @@ export function habitants(mot: Mot): Habitant[] {
     }
     // coup de sifflet : tous accourent vers Messi à genoux, puis l'entourent ; deux d'entre eux le portent (rq_cap)
     const a = (i / arg.length) * 2 * PI;
-    const r = i < 2 ? 0.95 : 2.4 + (i % 3) * 0.5;
+    // d'abord un cercle large (Messi à genoux reste visible), puis deux d'entre eux viennent le porter (rq_cap)
+    const r0 = 3.4 + (i % 3) * 0.6;
+    const r = i < 2 ? 0.95 : 2.6 + (i % 3) * 0.5;
+    const large: [number, number] = [GENOUX[0] + Math.cos(a) * r0, GENOUX[1] + Math.sin(a) * r0];
     const cible: [number, number] = [GENOUX[0] + Math.cos(a) * r, GENOUX[1] + Math.sin(a) * r];
-    pts.push([ev.rq_sifflet + 1.6 + (i % 4) * 0.35, GENOUX[0] + Math.cos(a) * (r + 1.2), GENOUX[1] + Math.sin(a) * (r + 1.2), C]);
-    pts.push([ev.rq_sifflet + 2.4 + (i % 4) * 0.35, cible[0], cible[1], "debout", vers(cible, GENOUX)]);
+    pts.push([ev.rq_sifflet + 1.6 + (i % 4) * 0.35, GENOUX[0] + Math.cos(a) * (r0 + 1.2), GENOUX[1] + Math.sin(a) * (r0 + 1.2), C]);
+    pts.push([ev.rq_sifflet + 2.4 + (i % 4) * 0.35, large[0], large[1], "debout", vers(large, GENOUX)]);
+    pts.push([ev.rq_cap - 0.9, large[0], large[1], "debout", vers(large, GENOUX)]);
+    pts.push([ev.rq_cap - 0.3, cible[0], cible[1], "debout", vers(cible, GENOUX)]);
     pts.push([s1, cible[0], cible[1], "debout", vers(cible, GENOUX)]);
     add({ id: `reconquete.mara.a${i}`, tenue: i === 0 ? T_GARDIEN(i, "#3A9A5A") : T_ARG(i), echelle: 1.0 + alea(i * 4.1) * 0.06, graine: 0.1 + i * 0.07, etapes: chemin(pts) });
   });

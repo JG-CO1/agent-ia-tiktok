@@ -21,7 +21,7 @@ export const T_FRERE1 = enfant("#2E7A55", "#3A3F4A", 1);
 export const T_FRERE2 = enfant("#D9682E", "#46689E", 3);
 export const T_AMI1 = enfant("#F2F2F2", "#2A2A30", 2);
 export const T_AMI2 = enfant("#8A4FA0", "#3A3F4A", 4);
-export const T_AMI3 = enfant("#C9A43A", "#5A4A3A", 0);
+export const T_AMI3 = enfant("#3A6EC0", "#5A4A3A", 0);
 const T_BLANC = (i: number) => enfant("#EEF0F2", "#23304F", i);
 const T_ORANGE = (i: number) => enfant("#E8782E", "#2A2A30", i);
 const T_NOB = (i: number): Tenue => ({ ...T_LM_NEWELLS, peau: PE[(i + 1) % PE.length], cheveux: CH[(i + 2) % CH.length] });
@@ -107,7 +107,7 @@ function construire(ev: Ev): Seq {
     const t1 = ev.r0_nom;
     const z = POT.mur - 2.2;
     [["f1", T_FRERE1, 0.82, 41], ["a1", T_AMI1, 0.8, 43.6], ["lm", T_LM_ENFANT, E_LM_ENFANT, 46.0], ["f2", T_FRERE2, 0.78, 48.3], ["a2", T_AMI2, 0.74, 50.8]].forEach(([id, t, e, x], i) =>
-      add({ id: id as string, tenue: t as Tenue, e: e as number, g: i + 1, t0: a - 0.6, t1, piste: fixe(a - 1, t1, [x as number, 0, z]), ry: PI, act: id === "lm" ? fen([[a + 1.4, t1, "tete_basse"]]) : undefined }),
+      add({ id: id as string, tenue: t as Tenue, e: e as number, g: i + 1, t0: a - 0.1, t1, piste: fixe(a - 1, t1, [x as number, 0, z]), ry: PI, act: id === "lm" ? fen([[a + 1.4, t1, "tete_basse"]]) : undefined }),
     );
   }
   // ---------------------------------------------------------------- Q : scène 1, ouverture (vie du quartier, enfants qui jouent au loin sur le terrain vague)
@@ -266,14 +266,14 @@ function construire(ev: Ev): Seq {
     add({ id: "f2", tenue: T_FRERE2, e: 0.78, g: 3, t0: b - 0.1, t1: tb, piste: [P(b - 1, c[0] - 8.6, c[2] - 3.4), P(b + 1.9, c[0] - 8.6, c[2] - 3.4), P(b + 2.3, c[0] - 8.6, c[2] - 1.6), P(tb, c[0] - 11, c[2] - 2.4)], act: fen([[b + 2.0, b + 2.4, "plonge"]]) });
     add({ id: "a1", tenue: T_AMI1, e: 0.8, g: 2, t0: b - 0.1, t1: tb, piste: [P(b - 1, c[0] - 12, c[2] + 3.2), P(b + 2.9, c[0] - 12, c[2] + 3.2), P(b + 3.3, c[0] - 12.6, c[2] + 1.6), P(tb, c[0] - 13.5, c[2] + 2.4)], act: fen([[b + 3.0, b + 3.4, "plonge"]]) });
     add({ id: "a2", tenue: T_AMI2, e: 0.76, g: 4, t0: b - 0.1, t1: tb, piste: fixe(b - 1, tb, [c[0] - 17, 0, c[2]]), regard: (T) => surPiste(lm.piste, T).p, act: fen([[ts + 0.05, ts + 0.6, "plonge"]]) });
-    add({ id: "a3", tenue: T_AMI3, e: 0.76, g: 6, t0: b - 0.1, t1: tb, piste: [P(b - 1, c[0] + 4, c[2] - 4), P(tb, c[0] - 6, c[2] - 5)] });
+    add({ id: "a3", tenue: T_AMI3, e: 0.76, g: 6, t0: b - 0.1, t1: tb, piste: [P(b - 1, c[0] + 4, c[2] + 5), P(tb, c[0] - 6, c[2] + 6)] });
     ballon.push({ t0: b, t1: ts, f: (T) => (T < b + 0.2 ? { p: [c[0], R, c[2]], roule: 0 } : auPied(lm, T, 0.5)) });
     ballon.push({ t0: ts, t1: tb, f: tir(ts, [c[0] - 14.0, R, c[2] + 0.1], [c[0] - 16.9, 1.0, c[2] - 0.6], 0.4, 0.5) });
     // Z3-Z4 : l'avion passe, puis l'averse et la lumière dorée ; les enfants s'arrêtent
     const d = ev.r6_ocean;
     const g = ev.r6_garcon;
     const reg = (T: number) => (T < ev.r6_finales ? "regarde_haut" : "debout") as "regarde_haut" | "debout";
-    const pos: Array<[string, Tenue, number, number, number]> = [["f1", T_FRERE1, 0.82, -6, 3.4], ["f2", T_FRERE2, 0.78, -9.5, -2.6], ["a1", T_AMI1, 0.8, -3.2, -3.6], ["a2", T_AMI2, 0.76, -13, 1.5], ["a3", T_AMI3, 0.76, 1.5, 4.4]];
+    const pos: Array<[string, Tenue, number, number, number]> = [["f1", T_FRERE1, 0.82, -6, 0.6], ["f2", T_FRERE2, 0.78, -9.5, -5.0], ["a1", T_AMI1, 0.8, -3.2, -6.2], ["a2", T_AMI2, 0.76, -13, -1.2], ["a3", T_AMI3, 0.76, 1.5, 1.6]];
     // pendant le passage de l'avion (au sud), tous lèvent la tête vers lui ; ensuite ils se tournent vers le centre
     const fi = ev.r6_finales;
     pos.forEach(([id, t, e, x, z], i) => add({ id, tenue: t, e, g: i + 1, t0: d - 0.1, t1: g, piste: fixe(d - 1, g, [c[0] + x, 0, c[2] + z]), regard: (T) => (T < fi ? [c[0] + x * 0.4, 0, c[2] - 80] : [c[0] - 2, 0, c[2]]) as V3, act: (T) => [reg(T), 0] }));

@@ -44,7 +44,7 @@ export const PLANS: PlanLongue[] = [
   // ================================================================== scène 0 (introduction) : la rue de Rosario
   PL("rosario", "s01p5", TT("une rue de quartier de Rosario, fin d'après-midi : maisons basses colorées à toits plats, balcons à grilles, réservoirs d'eau, arbres, poteaux électriques, chaussée de terre battue", "quatre enfants génériques (maillots unis vert, blanc, orange, violet) et le petit Lionel (maillot rouge uni), visiblement plus petit", "« il y avait un petit garçon, plus petit que les autres, qui courait derrière un ballon » : passes entre les grands, le petit court derrière le ballon, le récupère et repart en dribble", "travelling avant dans l'axe de la rue, au niveau des enfants, qui accompagne le petit", "soleil chaud de fin de journée, poussière dorée", "éclat chaud qui s'efface (sortie du tunnel), poussière", "rue animée, passes, pas de course sur la terre"), 0, 51, (c) => {
     const k = lisse(c.p);
-    return E(c, viser([mel(-21, -3, k), mel(3.4, 2.5, k), mel(5.0, 4.6, k)], [mel(3, 13, k), 1.25, 0.5], mel(46, 44, k), 0.5, 0.5), { flash: eclat(c, 0.9) });
+    return E(c, viser([mel(-25, -8, k), mel(5.0, 4.2, k), 3.4], [mel(4, 14, k), 1.0, 0.8], 38, 0.5, 0.42), { flash: eclat(c, 0.9) });
   }),
   PL("rosario", "s01p6", TT("le terrain vague du quartier, devant un mur de briques ; sur le mur, une toise peinte sans chiffres", "cinq enfants alignés dos au mur, dont le petit Lionel au milieu, nettement plus petit", "« sa croissance était freinée par un manque d'hormone » : leurs ombres se dessinent sur le mur ; celle du petit est beaucoup plus courte ; il baisse la tête", "lent travelling avant face au rang d'enfants", "lumière rasante dorée de face, ombres longues sur le mur", "ombres symboliques sur le mur", "vent léger, bruits du quartier lointains"), 0, 68, (c) => {
     const k = lisse(c.p);
@@ -117,11 +117,11 @@ export const PLANS: PlanLongue[] = [
   PL("rosario", "s07p42", TT("le terrain vague de Rosario au coucher du soleil, cages en bois", "le petit Lionel (maillot rouge) et cinq garçons plus grands (maillots unis)", "« celui des rues de Rosario, où un enfant plus petit que les autres jouait avec des garçons plus grands » : il dribble les grands et marque dans la cage en bois", "plan large en travelling latéral qui suit le dribble", "coucher de soleil, ombres très longues", "poussière soulevée, contre-jour", "dribble, frappe, rires sans paroles"), 6, 162, (c) => {
     const k = lisse(c.p);
     const lm = qui(c, "lmz", [PC[0] - 6, 0, PC[2]]);
-    return E(c, viser([mel(PC[0] + 6, PC[0] - 6, k), mel(4.0, 3.2, k), PC[2] - 15.5], [mel(PC[0] - 2, lm[0], 0.5 + 0.5 * k), 1.2, PC[2] + 0.5], 50, 0.5, 0.5), { brume: "couchant", teinte: ["#F08050", 0.1] });
+    return E(c, viser([mel(PC[0] + 6, PC[0] - 6, k), mel(4.6, 4.0, k), PC[2] - 15.5], [mel(PC[0] - 2, lm[0], 0.5 + 0.5 * k), 1.0, PC[2] + 1.0], 48, 0.5, 0.42), { brume: "couchant", teinte: ["#F08050", 0.1] });
   }),
   PL("rosario", "s07p43", TT("le terrain vague au coucher du soleil ; dans le ciel, au loin, un avion de ligne en blocs", "les enfants immobiles, tête levée vers le ciel ; le petit Lionel parmi eux", "« celui qu'il a emporté de l'autre côté de l'océan, à treize ans » : un avion traverse le ciel en laissant une traînée ; son ombre glisse sur le terrain", "légère grue montante depuis le mur, plan large qui inclut le ciel", "ciel orange et violet", "traînée de l'avion, ombre portée qui glisse", "avion lointain qui passe"), 6, 181, (c) => {
     const k = lisse(c.p);
-    return E(c, viser([mel(PC[0] + 1, PC[0] - 1, k), mel(5.0, 6.0, k), mel(45, 44, k)], [PC[0] - 1, mel(1.0, 1.6, k), PC[2] + 1], 52, 0.5, 0.66), { brume: "couchant", teinte: ["#E07858", 0.12] });
+    return E(c, viser([mel(PC[0] + 1, PC[0] - 1, k), mel(5.6, 6.3, k), mel(45.6, 45.2, k)], [PC[0] - 1, 0.2, 15.5], 52, 0.5, 0.5), { brume: "couchant", teinte: ["#E07858", 0.12] });
   }),
   PL("rosario", "s07p44", TT("le terrain vague : une brève averse grise, puis le soleil perce en rayons dorés", "les enfants ; le petit Lionel s'avance avec le ballon vers le centre", "« celui des finales perdues, puis de la finale gagnée » : la pluie tombe et tout devient gris, puis la lumière dorée revient et fait briller l'air", "lent arc de caméra autour des enfants", "gris de pluie puis or éclatant", "rideau de pluie, puis rayons et particules dorées", "pluie qui s'arrête, nappe chaude"), 6, 193, (c) => {
     const k = lisse(c.p);
