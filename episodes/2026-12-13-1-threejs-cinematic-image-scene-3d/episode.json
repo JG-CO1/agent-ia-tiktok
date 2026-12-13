@@ -228,7 +228,7 @@
     ],
     "commentaire_epingle": "Tu recréerais quelle image en 3D ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 96,
@@ -238,15 +238,15 @@
     "youtube": {
       "id": "8Y3tgRWbPGM",
       "url": "https://youtube.com/shorts/8Y3tgRWbPGM",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-13T07:15:00Z",
-      "verifie_le": "2026-12-10T17:44:47.499Z"
+      "verifie_le": "2026-12-13T08:00:58.361Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7718683052809177110",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-13T07:17:25.041Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-13T08:01:02.388Z"
     },
     "instagram": {
       "conteneur": "18180439435415126",
@@ -351,6 +351,11 @@
       "date": "2026-12-13T07:18:51.521Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-13T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg4UxPphPux/"
+    },
+    {
+      "date": "2026-12-13T08:00:58.361Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
