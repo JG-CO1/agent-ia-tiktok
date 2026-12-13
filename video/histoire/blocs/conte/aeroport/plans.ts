@@ -112,7 +112,7 @@ export const PLANS_AEROPORT = [
   // ================================================================ S9 — Le message
   P("s9p1", "Il se retourne : l'enfant a disparu", 8, 0, (c) => pied(c, [92.6, 1.7, 1.1], [93.0, 1.7, 1.3], sol(c, "leo"), 46, 0.64, 0.42)),
   P("s9p2", "Les lumières reviennent, les voyageurs aussi", 8, 7, (c) => pied(c, [80.0, 2.4, 7.6], [80.4, 2.4, 7.5], sol(c, "leo"), 50, 0.62, 0.5)),
-  P("s9p3", "Le téléphone vibre", 8, 11, (c) => suitPied(c, "leo", [-8.2, 1.7, -3.6], [-7.6, 1.7, -3.3], 44, 0.62, 0.5)),
+  P("s9p3", "Le téléphone vibre", 8, 11, (c) => suitPied(c, "leo", [-6.0, 3.6, -2.6], [-5.6, 3.6, -2.4], 44, 0.62, 0.5)),
   P("s9p4", "GROS : le message de Maman", 8, 13, (c) => {
     const e = E(A_(c));
     const p = pa(c, "leo");
