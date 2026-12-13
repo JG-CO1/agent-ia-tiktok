@@ -410,3 +410,8 @@
 {"date":"2026-12-13T17:18:15.124Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-13T17:18:16.877Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-13T17:18:17.326Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier"}
+{"date":"2026-12-13T18:00:56.823Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-13T18:01:00.199Z","niveau":"ok","etape":"publication","message":"2026-12-13-3-i-have-adhd-reponses-claires : "}
+{"date":"2026-12-13T18:01:00.213Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-13T18:01:02.467Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-13-3-i-have-adhd-reponses-claires)"}
+{"date":"2026-12-13T18:01:02.963Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier"}

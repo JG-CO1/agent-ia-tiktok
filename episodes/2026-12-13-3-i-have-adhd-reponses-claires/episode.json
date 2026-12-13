@@ -237,7 +237,7 @@
     ],
     "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 98,
@@ -247,15 +247,15 @@
     "youtube": {
       "id": "23dE0IriOLw",
       "url": "https://youtube.com/shorts/23dE0IriOLw",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-13T17:15:00Z",
-      "verifie_le": "2026-12-10T17:45:49.108Z"
+      "verifie_le": "2026-12-13T18:00:57.843Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7718838092338251798",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-13T17:17:27.502Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-13T18:01:02.464Z"
     },
     "instagram": {
       "conteneur": "18180578686415126",
@@ -355,6 +355,11 @@
       "date": "2026-12-13T17:18:14.273Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-13T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg5ZW9hOP9a/"
+    },
+    {
+      "date": "2026-12-13T18:00:57.844Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
