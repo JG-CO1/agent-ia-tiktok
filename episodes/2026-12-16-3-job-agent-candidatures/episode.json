@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "id": "2026-12-16-3-job-agent-candidatures",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-16T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "job-agent : un agent qui trie les offres et prépare ta candidature, tu gardes la main sur l'envoi",
+  "angle": "Skills open source (MIT) : l'agent trouve des offres, les note, adapte le CV sans rien inventer et remplit le formulaire, en s'arrêtant au bouton Envoyer si tu le règles ainsi.",
+  "accroche": "Cet agent remplit ta candidature jusqu'au bouton Envoyer.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/kevin-2023-code/job-agent",
+      "titre": "kevin-2023-code/job-agent (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-08",
+      "consultee_le": "2026-12-13T13:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Il trouve les offres qui valent le coup, les note selon tes objectifs et adapte le CV sans rien inventer",
+      "source": "s1",
+      "citation": "finds the roles worth your time, scores each against your goals, tailors your résumé without inventing anything",
+      "statut": "verifiee",
+      "note": "Citation mot pour mot dans README l.9; sujet 'il' = l'agent; 'sans rien inventer' = promesse du README, reprise fidèlement"
+    },
+    {
+      "id": "a2",
+      "texte": "Il remplit sur les sites des entreprises comme tu l'as réglé : il envoie, ou s'arrête au bouton Envoyer pour toi",
+      "source": "s1",
+      "citation": "applies on company sites the way you set it (it submits, or stops at the Submit button for you)",
+      "statut": "verifiee",
+      "note": "Citation exacte README l.9; envoi ou arrêt au bouton selon réglage, fidèle. Défaut = arrêt (What it won't do l.150)"
+    },
+    {
+      "id": "a3",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:kevin-2023-code/job-agent:licence=MIT",
+      "statut": "verifiee",
+      "note": "README 'MIT' (l.196) et API GitHub licence=MIT"
+    },
+    {
+      "id": "a4",
+      "texte": "Le service TrueInterview fonctionne avec un compte gratuit",
+      "source": "s1",
+      "citation": "A free account works.",
+      "statut": "verifiee",
+      "note": "README l.85 'A free account works.' (mode connecté TrueInterview); formulation 'fonctionne avec un compte gratuit' fidèle"
+    },
+    {
+      "id": "a5",
+      "texte": "Ce sont des skills open source de recherche d'emploi",
+      "source": "s1",
+      "citation": "Open-source job-search skills",
+      "statut": "verifiee",
+      "note": "README l.4 et l.7 'Open-source job-search skills'"
+    },
+    {
+      "id": "a6",
+      "texte": "Il utilise le service TrueInterview",
+      "source": "s1",
+      "citation": "Uses the TrueInterview MCP.",
+      "statut": "verifiee",
+      "note": "README l.4 'Uses the TrueInterview MCP.' (service par défaut, mode local possible)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Cet agent remplit ta *candidature* jusqu'au bouton Envoyer.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Toi",
+        "points": [
+          "Tu règles l'envoi"
+        ]
+      },
+      "droite": {
+        "nom": "L'agent",
+        "points": [
+          "Trouve les offres qui valent le coup",
+          "Adapte le CV",
+          "Remplit le formulaire"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Il trouve les offres, les note, et adapte ton *CV* sans rien inventer.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Trouve",
+          "detail": "Les offres qui valent le coup",
+          "icone": "Search",
+          "sur_mot": "trouve"
+        },
+        {
+          "titre": "Note",
+          "detail": "Selon tes objectifs",
+          "icone": "TrendingUp",
+          "sur_mot": "note"
+        },
+        {
+          "titre": "Adapte",
+          "detail": "Ton CV, sans rien inventer",
+          "icone": "FileText",
+          "sur_mot": "CV"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU ENVOIES LE MÊME CV PARTOUT, DÉBILE ?! ADAPTE-LE, C'EST PAS COMPLIQUÉ !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Un CV adapté",
+      "icone": "FileText"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Il remplit comme tu l'as *réglé* : il envoie, ou il s'arrête au bouton pour toi.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Réglage : il envoie",
+          "sur_mot": "envoie"
+        },
+        {
+          "texte": "Ou il s'arrête au bouton pour toi",
+          "sur_mot": "bouton"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Licence *MIT*. Il utilise le service TrueInterview, qui fonctionne avec un compte gratuit.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT"
+        ]
+      },
+      "droite": {
+        "nom": "Le service",
+        "points": [
+          "TrueInterview",
+          "Compte gratuit"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu lui confierais quelle candidature ? Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Un agent qui prépare tes candidatures et ton CV",
+    "description_youtube": "job-agent (licence MIT) est un ensemble de skills open source : il trouve les offres qui valent le coup, les note selon tes objectifs, adapte ton CV sans rien inventer et remplit le formulaire comme tu l'as réglé, en envoyant ou en s'arrêtant au bouton Envoyer. Il utilise le service TrueInterview, qui fonctionne avec un compte gratuit. Source : le dépôt GitHub.",
+    "description_tiktok": "job-agent trouve les offres, adapte ton CV sans rien inventer et remplit la candidature et, selon ton réglage, s'arrête au bouton Envoyer. Tu lui confierais quelle candidature ?",
+    "hashtags": [
+      "#jobagent",
+      "#cv",
+      "#emploi"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "candidature",
+      "cv"
+    ],
+    "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-13T13:16:51.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-13T13:18:50.209Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-13T13:18:57.379Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-13T13:19:18.501Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation mot pour mot dans README l.9; sujet 'il' = l'agent; 'sans rien inventer' = promesse du README, reprise fidèlement"
+    },
+    {
+      "date": "2026-12-13T13:19:19.243Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte README l.9; envoi ou arrêt au bouton selon réglage, fidèle. Défaut = arrêt (What it won't do l.150)"
+    },
+    {
+      "date": "2026-12-13T13:19:19.793Z",
+      "etape": "verificateur",
+      "message": "a3 OK : README 'MIT' (l.196) et API GitHub licence=MIT"
+    },
+    {
+      "date": "2026-12-13T13:19:20.532Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README l.85 'A free account works' (mode connecté TrueInterview). Préférer 'fonctionne avec un compte gratuit' : 'suffit' peut laisser croire que tout est gratuit"
+    },
+    {
+      "date": "2026-12-13T13:24:45.298Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-13T13:25:00.928Z",
+      "etape": "verificateur",
+      "message": "a4 OK : README l.85 'A free account works.' (mode connecté TrueInterview); formulation 'fonctionne avec un compte gratuit' fidèle"
+    },
+    {
+      "date": "2026-12-13T13:25:01.471Z",
+      "etape": "verificateur",
+      "message": "a5 OK : README l.4 et l.7 'Open-source job-search skills'"
+    },
+    {
+      "date": "2026-12-13T13:25:01.938Z",
+      "etape": "verificateur",
+      "message": "a6 OK : README l.4 'Uses the TrueInterview MCP.' (service par défaut, mode local possible)"
+    },
+    {
+      "date": "2026-12-13T13:29:58.329Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.7 s"
+    },
+    {
+      "date": "2026-12-13T13:35:13.092Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-13T13:35:32.288Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.4 s"
+    },
+    {
+      "date": "2026-12-13T13:40:32.958Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.3 s) en 289 s"
+    },
+    {
+      "date": "2026-12-13T13:40:47.274Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

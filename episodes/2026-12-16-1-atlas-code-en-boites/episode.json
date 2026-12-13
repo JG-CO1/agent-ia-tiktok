@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "id": "2026-12-16-1-atlas-code-en-boites",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-16T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "atlas : voir ton code comme des boîtes qui s'ouvrent, et ce qui a changé",
+  "angle": "Plugin Claude Code (MIT) : /atlas dans un dépôt ouvre une page interactive où l'appli est une boîte qui s'ouvre en frontend, backend et base de données, avec la chronologie des commits en bas.",
+  "accroche": "Ton code devient des boîtes qui s'ouvrent.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/papapitufo/atlas",
+      "titre": "papapitufo/atlas (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-12",
+      "consultee_le": "2026-12-13T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Atlas est un plugin Claude Code",
+      "source": "s1",
+      "citation": "Atlas is a Claude Code plugin.",
+      "statut": "verifiee",
+      "note": "Citation exacte"
+    },
+    {
+      "id": "a2",
+      "texte": "Le résultat est une page interactive : l'appli est une boîte qui s'ouvre en frontend, backend et base de données",
+      "source": "s1",
+      "citation": "single interactive page: the app as one box, which opens into frontend / backend / database",
+      "statut": "verifiee",
+      "note": "Page interactive, boite en frontend/backend/base"
+    },
+    {
+      "id": "a3",
+      "texte": "La page ajoute les vrais imports et les tables de la base de données",
+      "source": "s1",
+      "citation": "then a builder adds the facts (real imports, database tables, outside services, git history).",
+      "statut": "verifiee",
+      "note": "Vrais imports et tables"
+    },
+    {
+      "id": "a4",
+      "texte": "Une chronologie des commits récents court en bas de la page",
+      "source": "s1",
+      "citation": "A timeline of recent commits runs along the bottom.",
+      "statut": "verifiee",
+      "note": "Chronologie en bas"
+    },
+    {
+      "id": "a5",
+      "texte": "En choisissant un commit, les boîtes modifiées s'allument",
+      "source": "s1",
+      "citation": "the boxes that changed light up with",
+      "statut": "verifiee",
+      "note": "Boites modifiees allumees"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:papapitufo/atlas:licence=MIT",
+      "statut": "verifiee",
+      "note": "MIT confirme par l'API"
+    },
+    {
+      "id": "a7",
+      "texte": "Par défaut, /atlas publie la page comme artefact Claude privé",
+      "source": "s1",
+      "citation": "publishes the page as a private Claude artifact.",
+      "statut": "verifiee",
+      "note": "Publication privee par defaut"
+    },
+    {
+      "id": "a8",
+      "texte": "Pour tout garder sur sa machine, il existe /atlas local",
+      "source": "s1",
+      "citation": "To keep everything on your machine, run",
+      "statut": "verifiee",
+      "note": "atlas local present dans la source"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton code devient des *boîtes* qui s'ouvrent.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ton dépôt",
+        "points": [
+          "Une appli"
+        ]
+      },
+      "droite": {
+        "nom": "Atlas",
+        "points": [
+          "Frontend",
+          "Backend",
+          "Base de données"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Atlas est un *plugin* Claude Code. Il ouvre une page interactive avec les vrais imports et les tables de ta base.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Plugin Claude Code",
+          "sur_mot": "plugin"
+        },
+        {
+          "texte": "Vrais imports",
+          "sur_mot": "imports"
+        },
+        {
+          "texte": "Tables de la base",
+          "sur_mot": "tables"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU CHERCHES CE QUI A CHANGÉ À L'ŒIL, DÉBILE ?! LA CHRONOLOGIE EST EN BAS !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Les commits en bas",
+      "icone": "Clock"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Choisis un commit, et les boîtes modifiées *s'allument*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "the"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Un commit choisi",
+          "sur_mot": "commit"
+        },
+        {
+          "texte": "Les boîtes modifiées s'allument",
+          "sur_mot": "s'allument"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Licence *MIT*. Par défaut, la page est publiée en artefact Claude privé. Pour tout garder chez toi, il y a atlas local.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT"
+        ]
+      },
+      "droite": {
+        "nom": "La page",
+        "points": [
+          "Artefact Claude privé par défaut",
+          "atlas local : tout chez toi"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu l'essaierais sur quel projet ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ton code en boîtes qui s'ouvrent, avec Claude Code",
+    "description_youtube": "Atlas (licence MIT) est un plugin Claude Code : il ouvre une page interactive où l'appli est une boîte qui s'ouvre en frontend, backend et base de données, avec les vrais imports et une chronologie des commits en bas. Les boîtes modifiées s'allument quand tu choisis un commit. Par défaut, /atlas publie la page comme artefact Claude privé ; /atlas local garde tout sur ta machine. Source : le dépôt GitHub.",
+    "description_tiktok": "Atlas transforme ton dépôt en boîtes qui s'ouvrent, avec la chronologie des commits en bas. Tu l'essaierais sur quel projet ?",
+    "hashtags": [
+      "#atlas",
+      "#claudecode",
+      "#plugin"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "plugin",
+      "atlas",
+      "visualisation de code"
+    ],
+    "commentaire_epingle": "Sur quel projet tu lancerais Atlas en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-13T13:16:23.180Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-13T13:17:09.572Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-13T13:17:12.401Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-13T13:18:13.367Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-13T13:18:52.926Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte"
+    },
+    {
+      "date": "2026-12-13T13:18:53.363Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Page interactive, boite en frontend/backend/base"
+    },
+    {
+      "date": "2026-12-13T13:18:53.757Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vrais imports et tables"
+    },
+    {
+      "date": "2026-12-13T13:18:54.134Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Chronologie en bas"
+    },
+    {
+      "date": "2026-12-13T13:18:54.564Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Boites modifiees allumees"
+    },
+    {
+      "date": "2026-12-13T13:18:54.965Z",
+      "etape": "verificateur",
+      "message": "a6 OK : MIT confirme par l'API"
+    },
+    {
+      "date": "2026-12-13T13:18:55.401Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Publication privee par defaut"
+    },
+    {
+      "date": "2026-12-13T13:18:55.804Z",
+      "etape": "verificateur",
+      "message": "a8 OK : atlas local present dans la source"
+    },
+    {
+      "date": "2026-12-13T13:19:17.268Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.8 s"
+    },
+    {
+      "date": "2026-12-13T13:24:26.111Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.7 s) en 275 s"
+    },
+    {
+      "date": "2026-12-13T13:29:39.917Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-16",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "atlas : voir ton code comme des boîtes qui s'ouvrent, et ce qui a changé",
+      "angle": "Plugin Claude Code (MIT) : /atlas dans un dépôt, Claude groupe le code par ce qu'il fait, une page interactive s'ouvre, boîte par boîte, avec la chronologie des commits.",
+      "sources": ["https://github.com/papapitufo/atlas"],
+      "scores": { "interet_fr": 4, "nouveaute": 4.5, "utilite": 4, "viralite": 4, "explicable_60s": 4.5, "fiabilite": 4 },
+      "pourquoi": "Résultat visuel montrable dès la 1re image ; MIT, 721 étoiles, créé le 2026-12-07, poussé le 2026-12-12 (fm repo du 13/12). Jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "ai-studio-skill : idée de service, sites qui s'animent au défilement pour petits commerces",
+      "angle": "Idée à tester : proposer à un commerce local une page d'accueil qui réagit au scroll, construite avec le skill gratuit de Scrolltide ; vérifiée à 5 points de défilement sur ordinateur et téléphone. Aucun revenu promis. Licence absente : ne pas inciter à réutiliser le code.",
+      "sources": ["https://github.com/scrolltide/ai-studio-skill"],
+      "scores": { "interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Effet visuel parlant ; 1 315 étoiles, poussé le 2026-12-03 (fm repo du 13/12). Jamais traité. Avertissement : pas de licence explicite."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "job-agent : un agent qui trie les offres et prépare ta candidature, tu valides l'envoi",
+      "angle": "Skills open source (MIT) : il repère les offres, les note, adapte le CV sans rien inventer, remplit le formulaire jusqu'au bouton Envoyer.",
+      "sources": ["https://github.com/kevin-2023-code/job-agent"],
+      "scores": { "interet_fr": 4.5, "nouveaute": 4, "utilite": 4, "viralite": 3.5, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Grand public (emploi) ; MIT, 146 étoiles, créé le 2026-11-26, poussé le 2026-12-08. Pas d'actu grand public sourcée récente : 2e découverte (règle 6). Ne pas pousser l'installation (script curl, service tiers TrueInterview)."
+    }
+  ],
+  "reserve": [
+    { "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux", "sources": ["https://github.com/mingzi206-gh/GemBridge"] },
+    { "titre_de_travail": "claude-multi-desktop : plusieurs comptes Claude Desktop en même temps sur Mac", "sources": ["https://github.com/jackson-cmd/claude-multi-desktop"] }
+  ]
+}

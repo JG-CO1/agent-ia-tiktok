@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "id": "2026-12-16-2-scrolltide-sites-scroll-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-16T13:00:00+01:00",
+  "format": "business",
+  "sujet": "ai-studio-skill : idée de service, des sites qui s'animent au défilement pour petits commerces",
+  "angle": "Idée à tester : proposer à un commerce local une page qui joue une scène quand on défile, construite avec le skill gratuit de Scrolltide, vérifiée à 5 points de défilement sur ordinateur et téléphone. Aucun revenu promis.",
+  "accroche": "Ce skill gratuit crée des sites qui bougent au défilement.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/scrolltide/ai-studio-skill",
+      "titre": "scrolltide/ai-studio-skill (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-03",
+      "consultee_le": "2026-12-13T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "C'est un skill Claude gratuit pour des sites qui réagissent au défilement",
+      "source": "s1",
+      "citation": "A free Claude skill for websites that do something when you scroll.",
+      "statut": "verifiee",
+      "note": "Citation README identique : skill Claude gratuit, sites qui réagissent au défilement."
+    },
+    {
+      "id": "a2",
+      "texte": "Sans lui, Claude donne en général un document : des sections empilées, des éléments qui apparaissent en fondu",
+      "source": "s1",
+      "citation": "Ask Claude for a landing page and you usually get a document: sections stacked, things fading in.",
+      "statut": "verifiee",
+      "note": "Citation exacte (usually get a document, sections stacked, fading in). 'Sans lui' est implicite mais fidèle au contraste du README."
+    },
+    {
+      "id": "a3",
+      "texte": "Le skill choisit un build de départ proche du moment de défilement voulu parmi la bibliothèque gratuite",
+      "source": "s1",
+      "citation": "Picks a starting build from the free shelf, the closest in scroll moment and shape.",
+      "statut": "verifiee",
+      "note": "Étape 2 du README : build de départ de la free shelf, le plus proche en moment de défilement et forme. Voix 'proche de ton idée' = paraphrase acceptable."
+    },
+    {
+      "id": "a4",
+      "texte": "Il adapte ensuite les textes, la palette et les médias au projet",
+      "source": "s1",
+      "citation": "your words, your palette and type in Scrolltide's house style, your media.",
+      "statut": "verifiee",
+      "note": "Étape 4 du README : mots, palette, médias adaptés. Voix et écran ne disent rien de plus."
+    },
+    {
+      "id": "a5",
+      "texte": "Il vérifie à 0, 25, 50, 75 et 100 % du défilement, sur ordinateur et sur téléphone",
+      "source": "s1",
+      "citation": "screenshots at 0, 25, 50, 75 and 100% on a desktop and a phone",
+      "statut": "verifiee",
+      "note": "Étape 5 du README : captures à 0, 25, 50, 75, 100 % sur ordinateur et téléphone."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce skill gratuit crée des sites qui *bougent* au défilement.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Page classique",
+        "points": [
+          "Sections empilées",
+          "Fondus"
+        ]
+      },
+      "droite": {
+        "nom": "Skill Scrolltide",
+        "points": [
+          "Le défilement joue une scène"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Il part d'un build gratuit proche de ton idée, puis adapte *textes*, palette et médias.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Build de départ",
+          "detail": "Le plus proche de ton idée",
+          "icone": "Puzzle",
+          "sur_mot": "build"
+        },
+        {
+          "titre": "Adapté",
+          "detail": "Textes, palette, médias",
+          "icone": "Wrench",
+          "sur_mot": "textes"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU MONTRES ENCORE DES PAGES FIGÉES, DÉBILE ?! FAIS-LES BOUGER !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Des pages qui bougent",
+      "icone": "Sparkles"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Idée à tester : le proposer à un commerce local. Il *vérifie* cinq points de défilement, sur ordinateur et téléphone.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Idée à tester : un commerce local",
+          "sur_mot": "tester"
+        },
+        {
+          "texte": "5 points de défilement vérifiés",
+          "sur_mot": "vérifie"
+        },
+        {
+          "texte": "Ordinateur et téléphone",
+          "sur_mot": "téléphone"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Aucun revenu promis. Lis les *conditions* du dépôt avant de livrer un client.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Aucun revenu promis"
+        },
+        {
+          "texte": "Lire les conditions du dépôt",
+          "sur_mot": "conditions"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Tu proposerais ça à quel commerce ? Dis-le en commentaire !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Idée à tester : des sites animés au défilement pour commerces",
+    "description_youtube": "Idée de service à tester : proposer à un commerce local une page qui joue une scène quand on défile. Le skill gratuit de Scrolltide choisit un build de départ, adapte textes, palette et médias, puis vérifie la page à 0, 25, 50, 75 et 100 % du défilement sur ordinateur et téléphone. Aucun revenu n'est promis. Lis les conditions du dépôt avant de livrer un client. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée à tester : des sites qui bougent au défilement pour un commerce local, avec un skill Claude gratuit. Tu proposerais ça à quel commerce ?",
+    "hashtags": [
+      "#scrollanimation",
+      "#skill",
+      "#siteweb"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "site web",
+      "animation au défilement"
+    ],
+    "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'une page qui bouge ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-13T13:16:50.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-13T13:17:50.106Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-13T13:18:14.358Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-13T13:18:35.393Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation README identique : skill Claude gratuit, sites qui réagissent au défilement."
+    },
+    {
+      "date": "2026-12-13T13:18:35.743Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte (usually get a document, sections stacked, fading in). 'Sans lui' est implicite mais fidèle au contraste du README."
+    },
+    {
+      "date": "2026-12-13T13:18:36.096Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Étape 2 du README : build de départ de la free shelf, le plus proche en moment de défilement et forme. Voix 'proche de ton idée' = paraphrase acceptable."
+    },
+    {
+      "date": "2026-12-13T13:18:36.448Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Étape 4 du README : mots, palette, médias adaptés. Voix et écran ne disent rien de plus."
+    },
+    {
+      "date": "2026-12-13T13:18:36.805Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Étape 5 du README : captures à 0, 25, 50, 75, 100 % sur ordinateur et téléphone."
+    },
+    {
+      "date": "2026-12-13T13:19:30.255Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.8 s"
+    },
+    {
+      "date": "2026-12-13T13:29:32.591Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.7 s) en 271 s"
+    },
+    {
+      "date": "2026-12-13T13:30:22.763Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.1 s"
+    },
+    {
+      "date": "2026-12-13T13:35:05.669Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.0 s) en 275 s"
+    },
+    {
+      "date": "2026-12-13T13:35:38.292Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
