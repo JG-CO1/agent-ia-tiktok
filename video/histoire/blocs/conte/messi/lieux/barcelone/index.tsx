@@ -1,19 +1,14 @@
-/** Lieu « barcelone » (vidéo Messi) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-messi-regie.md). */
-import React from "react";
+/** Lieu « barcelone » (vidéo Messi, scène 2) : océan, essai, match de jeunes, serviette, La Masia, progression, débuts — voir monde.ts, stade.ts, histoire.ts, Decor.tsx, plans.ts, sons.ts. */
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeBarcelone, cielBarcelone } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsBarcelone } from "./sons";
 
 export const lieu: Lieu = {
   id: "barcelone",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: MondeBarcelone,
+  ciel: cielBarcelone,
   habitants,
   evenements,
   plans: PLANS,

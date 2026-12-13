@@ -1,19 +1,14 @@
-/** Lieu « stade » (vidéo Messi) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-messi-regie.md). */
-import React from "react";
+/** Lieu « stade » (vidéo Messi, scène 3 : l'ascension 2005-2021) — voir monde.ts, toile.ts, objets.tsx, poses.ts, histoire.ts, Decor.tsx, plans.ts, sons.ts. */
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeStade, cielStade } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsStade } from "./sons";
 
 export const lieu: Lieu = {
   id: "stade",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: MondeStade,
+  ciel: cielStade,
   habitants,
   evenements,
   plans: PLANS,

@@ -1,19 +1,14 @@
-/** Lieu « epreuves » (vidéo Messi) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-messi-regie.md). */
-import React from "react";
+/** Lieu « epreuves » (vidéo Messi, agent D) : scène 4, les finales perdues sous la pluie — voir stade.ts, toile.ts, poses.ts, pos.ts, jeu.ts, Decor.tsx, plans.ts, sons.ts. */
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeEpreuves, cielEpreuves } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsEpreuves } from "./sons";
 
 export const lieu: Lieu = {
   id: "epreuves",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: MondeEpreuves,
+  ciel: cielEpreuves,
   habitants,
   evenements,
   plans: PLANS,
