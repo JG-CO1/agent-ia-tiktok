@@ -89,3 +89,4 @@ Le bloc `habillage` du récit active tout l'habillage 2D. Il est dessiné par `v
 ## Vidéos produites avec cette recette
 
 - Lot 24, VIDEO D : `videos/lot24/VIDEO_D_STYLE_VILLE/` (« Interdit de dire non », ville de Bourg-les-Oui).
+- Lot 24, VIDEO E : `videos/lot24/VIDEO_E_HOMME_POIRE/` (« Dire POIRE est obligatoire », ville de Poirville). C'est la première vidéo tournée avec la règle de cadrage dézoomé.
