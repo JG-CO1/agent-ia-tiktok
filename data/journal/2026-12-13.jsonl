@@ -1,0 +1,6 @@
+{"date":"2026-12-13T07:14:42.017Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-13T07:14:46.490Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7718683052809177110)"}
+{"date":"2026-12-13T07:18:52.449Z","niveau":"warn","etape":"publication","message":"2026-12-13-1-threejs-cinematic-image-scene-3d : YouTube : encore private (programmée 2026-12-13T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg4UxPphPux/"}
+{"date":"2026-12-13T07:18:52.461Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-13T07:18:54.311Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-13T07:18:54.788Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 3 brouillon(s) à publier"}

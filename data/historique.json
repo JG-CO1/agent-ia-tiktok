@@ -2044,6 +2044,33 @@
         "permalien": "https://www.instagram.com/reel/Dg20uZUBsED/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-13-1-threejs-cinematic-image-scene-3d",
+      "date": "2026-12-13T09:00:00+01:00",
+      "titre": "Une image devient une scène 3D de cinéma avec Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "threejs-cinematic : transformer une image en scène 3D de cinéma avec Claude Code",
+      "sources": [
+        "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+        "https://raw.githubusercontent.com/michaelheina/threejs-cinematic-skill-for-agents/main/skills/threejs-cinematic-scenes/SKILL.md"
+      ],
+      "youtube": {
+        "id": "8Y3tgRWbPGM",
+        "url": "https://youtube.com/shorts/8Y3tgRWbPGM",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718683052809177110",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18167899528485641",
+        "permalien": "https://www.instagram.com/reel/Dg4UxPphPux/",
+        "statut": "publie"
+      }
     }
   ]
 }
