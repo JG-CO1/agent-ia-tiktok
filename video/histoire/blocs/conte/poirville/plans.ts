@@ -223,7 +223,11 @@ export const PLANS_POIRVILLE = [
   ),
 
   // ================================================================ 1 — LA CORRECTION
-  P("s1p1", "« Bonjour monsieur le maire. » Un passant, poli, en pied", 1, 0, (c) => moyen(c, ["v0"], 0.5, { fov: 46 })),
+  P("s1p1", "« Bonjour monsieur le maire. » Un passant, poli, en pied", 1, 0, (c) => {
+    // passe 2 : depuis l'allée entre les deux groupes d'habitants : le passant en pied, de dos, la mairie et le maire derrière
+    const k = lisse(c.p);
+    return large([mel(-0.7, -0.5, k), 2.9, mel(3.4, 3.0, k)], [2.45, 1.5, -6.5], 50, { sy: 0.5, sx: 0.7 });
+  }),
   P("s1p2", "« Non ! On dit : bonjour, POIRE. » GAG : le maire hurle dans son mégaphone, coup de zoom", 1, 4, (c) => gros(c, "maire", -0.1, 2.8, 36, { sy: 0.42, zoom: zp(c.T, E(c).non1, 0.16) })),
   P("s1p4", "« Tu as oublié POIRE. » Plan d'ensemble : le passant de trois quarts dos, le maire au balcon qui le corrige", 1, 11, (c) => {
     const k = lisse(c.p);
@@ -251,26 +255,37 @@ export const PLANS_POIRVILLE = [
     const k = lisse(c.p);
     return large(r1(mel(-7.6, -8.6, k), 2.6, 4.6), r1(-12.6, 1.6, -4.4), 50, { sy: 0.47 });
   }),
-  P("s4p3", "« …une POIRE… un pain au chocolat ! » Le lapsus : le héros se fige, le boulanger lève un sourcil", 4, 6, (c) =>
-    moyen(c, ["heros", "boulanger"], -0.2, { abs: true, fov: 46, sy: 0.54, zoom: zp(c.T, E(c).poire4, 0.08) }),
-  ),
+  P("s4p3", "« …une POIRE… un pain au chocolat ! » Le lapsus : le héros se fige, le boulanger lève un sourcil", 4, 6, (c) => {
+    // passe 2 : depuis l'autre trottoir, le plus loin possible ; boulanger et héros en pied, enseigne BOULANGERIE au-dessus
+    const k = lisse(c.p);
+    return large(r1(mel(-14.6, -14.3, k), 2.3, 5.1), r1(-14.35, 1.55, -4.35), 46 * zp(c.T, E(c).poire4, 0.08), { sy: 0.46 });
+  }),
   P("s4p5", "« Alarme ! Vous avez dit chocolat… » La poire-alarme revient ; deux agents déboulent sur des scooters cubiques", 4, 13, (c) => {
     const k = lisse(c.p);
     return large(r1(mel(-14.8, -14.4, k), 3.6, 5.0), r1(mel(-11.6, -11.2, k), 1.2, -2.4), 54, { sy: 0.48 });
   }),
 
   // ================================================================ 5 — LES SCOOTERS
-  P("s5p2", "« …sans autorisation fruitière ! » L'agent, sur son scooter, pointe le héros", 5, 4, (c) => moyen(c, ["agent2"], 0.35, { fov: 44, zoom: zp(c.T, E(c).fruitiere, 0.08) })),
+  P("s5p2", "« …sans autorisation fruitière ! » L'agent, sur son scooter, pointe le héros", 5, 4, (c) => {
+    // passe 2 : face aux deux agents, scooters entiers, la rue derrière
+    const k = lisse(c.p);
+    return large(r1(mel(-16.8, -16.4, k), 2.5, 4.2), r1(-9.8, 1.25, -1.2), 46 * zp(c.T, E(c).fruitiere, 0.08), { sy: 0.47 });
+  }),
 
   // ================================================================ 6 — JOUR 3, LE TÉLÉPHONE
-  P("s6p1", "« Jour trois. Allô, je voudrais réserver une table pour deux POIRES. » Le héros en pied devant chez lui, au téléphone ; lente avancée", 6, 0, (c) =>
-    moyen(c, ["heros"], 0.3, { fov: 46, V: 5.2, zoom: mel(1, 0.86, lisse(c.p)) * zp(c.T, E(c).poires6, 0.08) }),
-  ),
+  P("s6p1", "« Jour trois. Allô, je voudrais réserver une table pour deux POIRES. » Le héros en pied devant chez lui, au téléphone ; lente avancée", 6, 0, (c) => {
+    // passe 2 : depuis l'autre trottoir, avancée limitée : le héros reste en pied jusqu'à la fin du plan
+    const h = hp(c);
+    const k = lisse(c.p);
+    return large([h[0] + 1.4, 2.3, mel(5.1, 4.5, k)], [h[0], 1.45, h[2]], mel(48, 45, k) * zp(c.T, E(c).poires6, 0.08), { sy: 0.46 });
+  }),
 
   // ================================================================ 7 — LE RESTAURANT
-  P("s7p1", "« Félicitations ! Vous êtes notre 800e client POIRE ! » La façade du RESTAURANT, le serveur au pupitre, ballons et serpentins", 7, 0, (c) =>
-    moyen(c, ["serveur"], 0.2, { abs: true, fov: 46, V: 6.2, sy: 0.52, zoom: mel(1, 0.9, lisse(c.p)) * zp(c.T, E(c).poire7, 0.08) }),
-  ),
+  P("s7p1", "« Félicitations ! Vous êtes notre 800e client POIRE ! » La façade du RESTAURANT, le serveur au pupitre, ballons et serpentins", 7, 0, (c) => {
+    // passe 2 : la façade RESTAURANT entière depuis l'autre trottoir, le serveur en pied au pupitre
+    const k = lisse(c.p);
+    return large(r1(mel(7.6, 7.9, k), 2.4, 5.1), r1(9.0, 1.8, -4.6), mel(48, 45, k) * zp(c.T, E(c).poire7, 0.08), { sy: 0.44 });
+  }),
 
   // ================================================================ 8 — LA FANFARE
   P("s8p1", "« Toute la ville était devenue complètement folle. » La rue : le héros, consterné, regarde la caméra ; la fanfare arrive", 8, 0, (c) => {
@@ -301,7 +316,8 @@ export const PLANS_POIRVILLE = [
   }),
   P("s10p3", "« …d'aller régler ça avec le maire. » De profil, travelling latéral : le héros et les poires", 10, 6, (c) => {
     const h = hp(c);
-    return large([h[0], 1.6, 3.9], [h[0] + 0.3, 1.35, h[2]], 86, { sy: 0.5 });
+    // passe 2 : en poursuite, de trois quarts dos derrière les trois poires (champ 50) ; poires et héros entiers
+    return large([h[0] - 16.0, 3.4, -2.0], [h[0] - 3.6, 1.0, 0.2], 48, { sy: 0.5 });
   }),
   P("s10p5", "« Poursuivi par trois poires. » De face, au ras des pavés : le héros et les trois poires, gyrophares", 10, 12, (c) => {
     const h = hp(c);
@@ -325,7 +341,8 @@ export const PLANS_POIRVILLE = [
     // de côté (comme s11p1, plus serré) : le héros, le bouton rouge et le maire dans le même cadre ;
     // un insert plus serré laissait le dos du héros en aplat devant la caméra.
     const k = lisse(c.p);
-    return large(r2(mel(4.0, 3.7, k), 2.05, -1.3), r2(0.4, 1.45, -1.7), 72 * zp(c.T, E(c).impact, 0.14), { sy: 0.5 });
+    // passe 2 : de côté et en hauteur, au-dessus du dos du héros penché : le bouton à côté de son coude, le maire, le bureau
+    return large(r2(4.5, mel(3.4, 3.3, k), mel(-1.0, -1.1, k)), r2(0.5, 1.3, -1.6), 66 * zp(c.T, E(c).impact, 0.14), { sy: 0.5 });
   }),
 
   // ================================================================ 13 — POIRE MAXIMUM
@@ -347,7 +364,8 @@ export const PLANS_POIRVILLE = [
   // ================================================================ 15 — LES TAXIS
   P("s15p1", "« Attendez… mais ils adorent ça ! » Le héros perplexe, les habitants passent à cheval sur les poires", 15, 0, (c) => {
     const k = lisse(c.p);
-    return large([mel(-2.8, -2.4, k), 5.2, mel(5.4, 4.8, k)], [0.4, 1.4, -0.6], 50, { sy: 0.48 });
+    // passe 2 : plus haut et plus loin : le héros en pied au milieu des habitants qui passent à cheval sur les poires
+    return large([mel(-3.8, -3.4, k), 6.6, mel(8.6, 8.0, k)], [0.5, 1.2, -1.4], 50, { sy: 0.47 });
   }),
   P("s15p3", "« Ils prennent les poires comme des taxis ! » La place : des habitants à cheval sur les poires, panneaux TAXI", 15, 6, (c) => {
     const k = lisse(c.p);
@@ -368,16 +386,20 @@ export const PLANS_POIRVILLE = [
     const k = lisse(c.p);
     return large(r3(mel(11.0, 10.6, k), 8.0, mel(9.5, 9.0, k)), r3(7.4, 1.2, -1.2), 50, { sy: 0.47 });
   }),
-  P("s17p3", "« Que des bananes. Il avait transformé… » Le héros derrière son comptoir de bananes, un client repart ravi", 17, 5, (c) =>
-    moyen(c, ["heros", "v1"], 0.3, { abs: true, fov: 46, sy: 0.5 }),
-  ),
+  P("s17p3", "« Que des bananes. Il avait transformé… » Le héros derrière son comptoir de bananes, un client repart ravi", 17, 5, (c) => {
+    // passe 2 : en hauteur, de trois quarts : l'échoppe entière, le héros derrière son comptoir, les clients en pied
+    const k = lisse(c.p);
+    return large(r3(mel(11.0, 10.7, k), 5.2, 10.6), r3(8.3, 1.2, -0.4), 50, { sy: 0.47 });
+  }),
   P("s17p5", "« …toute la ville en publicité… » Le marché en plongée : magasin, cagettes invendues, la file chez le héros", 17, 11, (c) => {
     const k = lisse(c.p);
     return large(r3(4.3, mel(8.5, 9.2, k), mel(11.0, 11.6, k)), r3(4.3, 0.5, -4.0), 60, { sy: 0.46 });
   }),
-  P("s17p6", "« …et il a fini ruiné par une banane. » Le maire à genoux, larmes de comédie, devant sa montagne de poires invendues", 17, 16, (c) =>
-    moyen(c, ["maire"], 0.35, { abs: true, fov: 42, haut: 1.1, V: 4.6 }),
-  ),
+  P("s17p6", "« …et il a fini ruiné par une banane. » Le maire à genoux, larmes de comédie, devant sa montagne de poires invendues", 17, 16, (c) => {
+    // passe 2 : le maire en pied, à genoux, devant la montagne de poires invendues (pas un gag de visage)
+    const k = lisse(c.p);
+    return large(r3(mel(0.6, 0.3, k), 2.6, 6.6), r3(-2.0, 1.6, -3.6), 46, { sy: 0.47 });
+  }),
 
   // ================================================================ 18 — ENFIN UNE VILLE NORMALE
   P("s18p1", "« Enfin une ville normale. » GAG : le visage du héros, apaisé, qui croque sa banane", 18, 0, (c) => gros(c, "heros", 0.1, 2.6, 36, { sy: 0.42 })),
