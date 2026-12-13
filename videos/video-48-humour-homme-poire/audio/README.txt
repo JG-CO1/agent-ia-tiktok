@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/papier, conte/klaxon, conte/murmure, poirville/ambiance, poirville/bip, poirville/boing, poirville/clameur, poirville/clic, poirville/clochette, poirville/croque, poirville/explosion, poirville/fanfare, poirville/fete, poirville/foule-oh, poirville/frein, poirville/impact, poirville/kaching, poirville/klaxon, poirville/moteur, poirville/murmure, poirville/papier, poirville/pas-a, poirville/pas-b, poirville/roule, poirville/sifflet, poirville/sirene, poirville/sirene-longue, poirville/sonnerie, poirville/verre

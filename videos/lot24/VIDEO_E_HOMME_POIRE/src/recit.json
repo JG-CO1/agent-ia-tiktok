@@ -1,0 +1,435 @@
+{
+  "mise_en_scene": "poirville",
+  "episode": "humour-homme-poire",
+  "id": "humour-homme-poire",
+  "titre": "DANS CETTE VILLE, DIRE POIRE EST OBLIGATOIRE 🍐",
+  "publication": {
+    "titre": "Dans cette ville, dire POIRE est obligatoire 🍐",
+    "bio": [
+      "Dans cette ville, le maire a inventé la règle la plus absurde de l'histoire. 🍐",
+      "Au bout de 4 jours, j'ai complètement perdu patience…"
+    ],
+    "question": "Et toi, tu tiendrais combien de jours dans cette ville ? 😂",
+    "rappel": "",
+    "hashtags": [
+      "#HommePoire",
+      "#HommesPoires",
+      "#Humour",
+      "#Shorts",
+      "#PourToi"
+    ]
+  },
+  "twist": "Toute la règle n'était qu'une campagne publicitaire du maire pour vendre les poires de son magasin municipal géant. Le héros ouvre « Anti-Poire Express », qui ne vend que des bananes : le maire finit ruiné, à genoux devant ses poires invendues. Dernier gag : « Enfin une ville normale. » — une poire-alarme surgit et sonne.",
+  "regle_honneur": "La blague vise l'obsession du maire et la bureaucratie, jamais le physique : aucun personnage n'est moqué pour son poids ou sa silhouette.",
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette ville, le maire a interdit de parler sans dire POIRE ! Bonjour, POIRE, chers habitants !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Dans cette ville, le maire a interdit de parler sans dire POIRE !",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "maire",
+          "texte": "Bonjour, POIRE, chers habitants !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La correction",
+      "texte": "Bonjour monsieur le maire. Non ! On dit : bonjour, POIRE. Tu as oublié POIRE. Recommence.",
+      "repliques": [
+        {
+          "qui": "passant",
+          "texte": "Bonjour monsieur le maire.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "maire",
+          "texte": "Non ! On dit : bonjour, POIRE. Tu as oublié POIRE. Recommence.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Jour 1 — la boulangerie",
+      "texte": "Jour un. Bonjour, je voudrais un pain au chocolat. Alarme ! Poire oubliée !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Jour un. Bonjour, je voudrais un pain au chocolat.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "alarme",
+          "texte": "Alarme ! Poire oubliée !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Jour 1 — l'agent",
+      "texte": "INFRACTION ! Vous avez oublié POIRE !",
+      "repliques": [
+        {
+          "qui": "agent",
+          "texte": "INFRACTION ! Vous avez oublié POIRE !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Jour 2 — la boulangerie",
+      "texte": "Jour deux. Bonjour, je voudrais une POIRE… enfin, un pain au chocolat ! Alarme !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Jour deux. Bonjour, je voudrais une POIRE… enfin, un pain au chocolat !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "alarme",
+          "texte": "Alarme !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Jour 2 — les scooters",
+      "texte": "Vous avez dit chocolat sans autorisation fruitière !",
+      "repliques": [
+        {
+          "qui": "agent2",
+          "texte": "Vous avez dit chocolat sans autorisation fruitière !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Jour 3 — le téléphone",
+      "texte": "Jour trois. Allô, je voudrais réserver une table pour deux POIRES.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Jour trois. Allô, je voudrais réserver une table pour deux POIRES.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Jour 3 — le restaurant",
+      "texte": "Félicitations ! Vous êtes notre 800e client POIRE !",
+      "repliques": [
+        {
+          "qui": "serveur",
+          "texte": "Félicitations ! Vous êtes notre 800e client POIRE !",
+          "dit": "Félicitations ! Vous êtes notre huit-centième client POIRE !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La fanfare",
+      "texte": "Toute la ville était devenue complètement folle. Il y avait même une fanfare de poires.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Toute la ville était devenue complètement folle. Il y avait même une fanfare de poires.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "L'amende",
+      "texte": "Amende : quarante-sept oublis du mot POIRE. Mais vous êtes sérieux ?! Alarme !",
+      "repliques": [
+        {
+          "qui": "agent",
+          "texte": "Amende : quarante-sept oublis du mot POIRE.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "moi",
+          "texte": "Mais vous êtes sérieux ?!",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "alarme",
+          "texte": "Alarme !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Jour 4 — la course",
+      "texte": "Jour quatre. Alors, j'ai décidé d'aller régler ça directement avec le maire. Poursuivi par trois poires.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Jour quatre. Alors, j'ai décidé d'aller régler ça directement avec le maire. Poursuivi par trois poires.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le bureau",
+      "texte": "Monsieur le maire, votre règlement est complètement absurde !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Monsieur le maire, votre règlement est complètement absurde !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le bouton rouge",
+      "texte": "VOUS AVEZ DIT ABSURDE SANS DIRE POIRE !",
+      "repliques": [
+        {
+          "qui": "maire",
+          "texte": "VOUS AVEZ DIT ABSURDE SANS DIRE POIRE !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Poire maximum",
+      "texte": "Et là… j'ai déclenché le protocole POIRE MAXIMUM. Toutes les poires de la ville se sont réveillées.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Et là… j'ai déclenché le protocole POIRE MAXIMUM. Toutes les poires de la ville se sont réveillées.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "L'invasion",
+      "texte": "ARRÊTEZ LES POIRES !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "ARRÊTEZ LES POIRES !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Les taxis-poires",
+      "texte": "Attendez… mais ils adorent ça ! Ils prennent les poires comme des taxis !",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Attendez… mais ils adorent ça ! Ils prennent les poires comme des taxis !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le twist",
+      "texte": "C'était une campagne publicitaire ! Toute la règle ! Pour vendre mes poires ! Achetez mes poires !",
+      "repliques": [
+        {
+          "qui": "maire",
+          "texte": "C'était une campagne publicitaire ! Toute la règle ! Pour vendre mes poires ! Achetez mes poires !",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Anti-Poire Express",
+      "texte": "Alors j'ai ouvert Anti-Poire Express. Que des bananes. Il avait transformé toute la ville en publicité… et il a fini ruiné par une banane.",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Alors j'ai ouvert Anti-Poire Express. Que des bananes.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "moi",
+          "texte": "Il avait transformé toute la ville en publicité… et il a fini ruiné par une banane.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Enfin une ville normale",
+      "texte": "Enfin une ville normale. Alarme ! Poire oubliée ! Et toi, tu tiendrais combien de jours dans cette ville ?",
+      "repliques": [
+        {
+          "qui": "moi",
+          "texte": "Enfin une ville normale.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "alarme",
+          "texte": "Alarme ! Poire oubliée !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "moi",
+          "texte": "Et toi, tu tiendrais combien de jours dans cette ville ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ],
+  "cloture": "Et toi, tu tiendrais combien de jours dans cette ville ?",
+  "queue": 1.3,
+  "acceleration": 1.15,
+  "appel_abonne": false,
+  "prononciation": {
+    "Poirville": "Poir-ville"
+  },
+  "mots_jaunes": [
+    "maire",
+    "banane",
+    "bananes",
+    "chocolat",
+    "maximum",
+    "express"
+  ],
+  "mots_rouges": [
+    "poire",
+    "poires",
+    "infraction",
+    "alarme",
+    "absurde",
+    "amende"
+  ],
+  "voix_multi": true,
+  "voix_persos": {
+    "moi": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.1,
+      "stabilite": 0.45,
+      "style": 0.4
+    },
+    "maire": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1,
+      "stabilite": 0.45,
+      "style": 0.55,
+      "hauteur": 0.93
+    },
+    "passant": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1,
+      "stabilite": 0.6,
+      "style": 0.2
+    },
+    "agent": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.08,
+      "stabilite": 0.35,
+      "style": 0.6,
+      "hauteur": 0.97
+    },
+    "agent2": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.05,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "serveur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.65,
+      "hauteur": 1.06
+    },
+    "alarme": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.15,
+      "stabilite": 0.95,
+      "style": 0,
+      "hauteur": 1.3
+    }
+  },
+  "habillage": {
+    "accroche": {
+      "haut": "DANS CETTE VILLE…",
+      "regle": "INTERDIT DE PARLER SANS DIRE POIRE",
+      "rouge": [
+        "POIRE"
+      ],
+      "jusqua": {
+        "scene": 1,
+        "mot": 0
+      }
+    },
+    "lieu": {
+      "nom": "POIRVILLE",
+      "sous_titre": "capitale de la poire"
+    },
+    "jours": [
+      {
+        "label": "JOUR 1",
+        "scene": 2,
+        "mot": 0
+      },
+      {
+        "label": "JOUR 2",
+        "scene": 4,
+        "mot": 0
+      },
+      {
+        "label": "JOUR 3",
+        "scene": 6,
+        "mot": 0
+      },
+      {
+        "label": "JOUR 4",
+        "scene": 10,
+        "mot": 0
+      }
+    ],
+    "sous_titres": "groupes",
+    "punch": true,
+    "mots_geants": [
+      "poire",
+      "poires",
+      "infraction",
+      "alarme",
+      "maximum",
+      "jour"
+    ],
+    "effets": [
+      {
+        "type": "confettis",
+        "scene": 7,
+        "mot": 0,
+        "duree": 3
+      },
+      {
+        "type": "poires",
+        "scene": 13,
+        "mot": 4,
+        "duree": 3.2
+      },
+      {
+        "type": "billets",
+        "scene": 16,
+        "mot": 0,
+        "duree": 2.6
+      },
+      {
+        "type": "poires",
+        "scene": 18,
+        "mot": 4,
+        "duree": 2
+      }
+    ]
+  },
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema"
+}
