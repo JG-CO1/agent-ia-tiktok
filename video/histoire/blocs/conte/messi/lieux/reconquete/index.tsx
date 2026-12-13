@@ -1,19 +1,14 @@
-/** Lieu « reconquete » (vidéo Messi) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-messi-regie.md). */
-import React from "react";
+/** Lieu « reconquete » (vidéo Messi, scène 5, mots 0 → 107) : Maracanã 2021, août 2021 (stade vide, casier), Paris, Wembley 2022 — voir monde.ts, histoire.ts, Decor.tsx, plans.ts, sons.ts. */
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeReconquete, cielReconquete } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsReconquete } from "./sons";
 
 export const lieu: Lieu = {
   id: "reconquete",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: MondeReconquete,
+  ciel: cielReconquete,
   habitants,
   evenements,
   plans: PLANS,

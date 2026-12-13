@@ -46,7 +46,7 @@ export const PLANS: PlanLongue[] = [
   // C01 · « En 2023, Messi reçoit son huitième Ballon d'Or, un record. »
   PL(L, "s06pC01", "Décor : la pelouse du stade rose et noir au couchant, ciel rose, orange et violet | Personnages : Messi en costume bleu nuit au bout de la rangée | Action : huit sphères dorées génériques alignées s'allument une à une, la huitième plus grande et plus éclatante ; il applaudit puis salue | Caméra : travelling latéral le long de la rangée jusqu'à la huitième sphère | Lumière : couchant, faisceau doré | Effets : éclats ; cartons « 2023 » puis « 8 » | Son : tintements, nappe, applaudissements", S, 0, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-24, 3.0, 10], [9, 3.6, 11], k), mel3([-9, 2.2, 0], [16.5, 2.4, 0.8], k), mel(46, 42, k), 0.5, 0.5), { entree: 0.4, vignette: 0.38 });
+    return E(c, viser(mel3([-22, 5.2, 24], [6, 4.2, 19], k), mel3([-4, 2.0, 0], [13, 2.2, 0.8], k), mel(46, 42, k), 0.5, 0.55), { entree: 0.4, vignette: 0.38 });
   }),
   // C02 · « Cette même année, il rejoint l'Inter Miami, aux États-Unis. »
   PL(L, "s06pC02", "Décor : Miami en blocs au couchant : l'océan, la plage, les tours pastel aux néons roses, les palmiers, et le stade générique rose et noir en fer à cheval | Personnages : Messi (maillot rose, short noir) entre sur la pelouse et salue | Action : arrivée à Miami | Caméra : vue aérienne depuis l'océan qui plonge vers le stade | Lumière : soleil bas à l'horizon, néons | Effets : reflets sur l'océan | Son : vent, mer, survol, rumeur du stade", S, 10, (c) => {
@@ -77,7 +77,7 @@ export const PLANS: PlanLongue[] = [
   // C07 · « personne avant lui ne l'avait été deux fois de suite. »
   PL(L, "s06pC07", "Décor : les deux trophées dorés de part et d'autre | Personnages : Messi seul entre les deux | Action : il les regarde, puis ouvre les bras ; les deux trophées brillent ensemble | Caméra : léger travelling latéral, plan moyen | Lumière : faisceaux dorés, ciel violet | Effets : éclat double | Son : tintement double, foule", S, 70, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([-6, 2.4, 11], [-2.2, 2.3, 11.5], k), [0, 2.4, 1.5], 40, 0.5, 0.52), { vignette: 0.45 });
+    return E(c, viser(mel3([-7.5, 3.2, 15.5], [-3, 3.0, 16], k), [0, 2.8, 1.2], 44, 0.5, 0.55), { vignette: 0.45 });
   }),
   // C08 · « Le 6 décembre 2025, Miami bat Vancouver trois à un »
   PL(L, "s06pC08", "Décor : le stade rose et noir plein au couchant, l'écran géant affiche « 3 – 1 » | Personnages : Messi conduit le ballon ; deux coéquipiers (rose et noir) ; adversaires génériques bleu et blanc, gardien | Action : deux passes décisives de Messi, deux ballons au fond du filet | Caméra : travelling latéral en hauteur qui suit l'action jusqu'au but | Lumière : projecteurs et couchant | Effets : filet qui ondule, flashs ; cartons « 6 DÉCEMBRE 2025 » puis « 3 – 1 » | Son : passes, frappes, filets, clameurs", S, 80, (c) => {
@@ -87,13 +87,13 @@ export const PLANS: PlanLongue[] = [
   // C09 · « et remporte la Coupe de la MLS, avec deux passes décisives de Messi. »
   PL(L, "s06pC09", "Décor : le centre de la pelouse, tribunes debout, feux d'artifice au-dessus du rebord | Personnages : Messi soulève une coupe dorée générique, ses coéquipiers sautent autour | Action : le titre | Caméra : contre-plongée qui tourne autour du groupe | Lumière : couchant, projecteurs | Effets : confettis roses et dorés, feux d'artifice ; carton « MLS CUP » | Son : rugissement, confettis, artifices", S, 91, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([7, 1.5, 9.5], [-6, 2.0, 10], k), [0, 3.2, 1], 46, 0.5, 0.52));
+    return E(c, viser(mel3([9, 2.0, 16], [-8, 2.6, 16.5], k), [0, 3.0, 1], 44, 0.5, 0.55));
   }),
   // C10 · « En 2026, à trente-neuf ans, il dispute sa sixième Coupe du monde. »
   PL(L, "s06pC10", "Décor : un grand stade générique de nuit (tribunes gris bleuté, foule bleu ciel, blanche, rouge et jaune), projecteurs blancs | Personnages : Messi capitaine (bleu ciel et blanc, brassard) entre sur la pelouse en tête de ses coéquipiers ; adversaires génériques rouge et jaune en file | Action : l'entrée des équipes | Caméra : travelling arrière devant lui | Lumière : nuit, projecteurs | Effets : flashs ; cartons « 2026 » « 39 ANS » puis « 6E COUPE DU MONDE » | Son : rumeur, pas", S, 103, (c) => {
     const m = pos(c, "miami.lma");
     const k = lisse(c.p);
-    return E(c, viser(add(m, [mel(2.6, 1.4, k), 2.5, mel(-9.5, -6.5, k)]), add(m, [0, 1.9, 0]), 44, 0.5, 0.5), { amb: "nuit" });
+    return E(c, viser(add(m, [mel(-3.2, -1.6, k), 2.5, mel(-10, -7, k)]), add(m, [0, 1.9, 0]), 44, 0.5, 0.5), { amb: "nuit" });
   }),
   // C11 · « L'Argentine atteint encore la finale, mais la perd face à l'Espagne. »
   PL(L, "s06pC11", "Décor : la finale, le stade de nuit | Personnages : Messi capitaine conduit le ballon ; adversaires génériques rouge et jaune ; au coup de sifflet ils célèbrent au loin, lui s'arrête, tête basse | Action : la défaite, sobre | Caméra : lente poussée vers lui | Lumière : les projecteurs baissent, lumière froide | Effets : vignette | Son : foule qui retombe, sifflet de fin", S, 115, (c) => {
@@ -105,12 +105,12 @@ export const PLANS: PlanLongue[] = [
   // C12 · « Quelques mois plus tard, il fait ses adieux à la sélection argentine, après deux cent huit matchs et cent vingt-six buts. »
   PL(L, "s06pC12", "Décor : le stade générique plein, lumière douce du soir | Personnages : Messi capitaine seul au centre, il lève le bras et salue chaque tribune | Action : les adieux à la sélection | Caméra : grue qui descend lentement des tribunes vers lui | Lumière : douce et chaude, faisceau | Effets : flashs, confettis bleu ciel et blancs ; compteurs « 208 MATCHS » et « 126 BUTS » | Son : ovation, applaudissements, compteurs", S, 126, (c) => {
     const k = lisse(c.p);
-    return E(c, viser(mel3([0, 30, 60], [3.5, 4.2, 15.5], k), [0, 2.4, 0], mel(48, 40, k), 0.5, mel(0.55, 0.58, k)), { amb: "adieux", vignette: 0.36 });
+    return E(c, viser(mel3([0, 30, 60], [3, 3.8, 13], k), [0, 2.4, 0], mel(48, 40, k), 0.5, mel(0.55, 0.6, k)), { amb: "adieux", vignette: 0.36 });
   }),
   // C13 · « Avec l'Inter Miami, il continue de jouer. »
   PL(L, "s06pC13", "Décor : le stade rose et noir ouvert sur le soleil couchant | Personnages : Messi (rose et noir) court avec le ballon vers le soleil | Action : il continue | Caméra : travelling latéral qui l'accompagne | Lumière : couchant doré, contre-jour | Effets : halo du soleil, court fondu doré final vers le lieu suivant | Son : pas de course, ballon, foule douce", S, 147, (c) => {
     const m = pos(c, "miami.lm");
     const dore = Math.max(0, Math.min(1, (c.t - (c.d - 0.45)) / 0.4));
-    return E(c, viser([m[0] + 4.5, 2.1, m[2] + 8.5], [m[0] - 5.5, 2.4, m[2] - 0.5], 46, 0.5, 0.52), { flash: ["#FFD890", 0.6 * dore], vignette: 0.34, teinte: ["#FFB060", 0.08] });
+    return E(c, viser([m[0] + 6.5, 2.1, m[2] + 1.6], [m[0], 1.7, m[2]], 46, 0.64, 0.56), { flash: ["#FFD890", 0.6 * dore], vignette: 0.34, teinte: ["#FFB060", 0.08] });
   }),
 ];

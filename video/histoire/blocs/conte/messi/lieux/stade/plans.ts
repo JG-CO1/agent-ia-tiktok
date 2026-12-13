@@ -60,7 +60,7 @@ export const PLANS: PlanLongue[] = [
     const m = pos(c, "stade.lm");
     const kc = lisse(entre(c.p, 0.12, 0.6));
     const t = T(c);
-    return E(c, viser(mel3([47, 3.8, -13], [32, 6.6, 3], k), mel3([49, 1.2, 0.5], add(m, [0, 1.7, 0]), kc), mel(40, 46, k), 0.5, 0.46), { flash: flashA(c, t.but + 0.35, 0.35, 0.18, "#FFF4D8") });
+    return E(c, viser(mel3([47, 3.8, -13], [31, 7.2, -5], k), mel3([49, 1.2, 0.5], add(m, [0, 1.7, 0]), kc), mel(40, 46, k), 0.5, 0.46), { flash: flashA(c, t.but + 0.35, 0.35, 0.18, "#FFF4D8") });
   }),
   // C05 · « L'été suivant, il remporte avec l'Argentine la Coupe du monde des moins de vingt ans. »
   PL(L, "s03pC05", "Décor : le centre de la pelouse sous une lumière bleu ciel, tribunes dans la pénombre | Personnages : Messi (maillot bleu ciel uni, short blanc) lève un petit trophée générique ; ses coéquipiers bleu ciel sautent autour de lui | Action : le titre mondial des moins de 20 ans | Caméra : orbite basse autour du groupe | Lumière : faisceau bleu ciel et blanc | Effets : confettis bleu ciel, blancs et dorés ; cartons « 2005 » puis « MOINS DE 20 ANS » | Son : clameur, confettis", S, 40, (c) => {

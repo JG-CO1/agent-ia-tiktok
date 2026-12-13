@@ -91,7 +91,7 @@ export const PLANS: PlanLongue[] = [
   PL("epreuves", "s04pD09", "Décor : la surface de réparation sous la pluie, le but, l'écran « 2 – 4 » (pastilles), la ville au loin | Personnages : Messi accroupi, mains sur la tête ; derrière lui, les rouges génériques sautent de joie autour de leur gardien ; deux coéquipiers abattus | Action : la deuxième finale de suite perdue | Caméra : orbite lente en plongée autour de Messi | Lumière : froide, grise | Effets : légende « 2E FINALE PERDUE », pluie | Son : clameur adverse lointaine, pluie, souffle", S, 131, (c) => {
     const k = lisse(c.p);
     const a = viser([60, 11.5, -9], ECRAN_C, 38, 0.5, 0.47);
-    const o = viser(orbite([M09[0], 0, M09[2]], mel(12.5, 10.5, k), mel(-1.05, -1.7, k), mel(7.6, 6.2, k)), [M09[0] + 3, 1.2, M09[2] + 0.5], 40, 0.5, 0.56);
+    const o = viser(orbite([M09[0], 0, M09[2]], mel(12, 10, k), mel(-1.05, -1.7, k), mel(5.2, 4.4, k)), [M09[0] + 2.5, 1.0, M09[2] + 0.3], 40, 0.5, 0.5);
     return E(c, melCam(a, o, k2(c, 0.3, 0.52)), { vignette: 0.45 });
   }),
   // D10 · « Après ce match, Messi annonce qu'il quitte la sélection argentine. Puis il revient sur sa décision. »

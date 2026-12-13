@@ -45,7 +45,7 @@ export function tps(mot: MotFn): Tps {
 // ------------------------------------------------------------------ Dispositions (repère du stade)
 /** Huit sphères dorées alignées sur la pelouse (de l'ouest vers l'est). */
 export const SPHERES8: V3[] = Array.from({ length: 8 }, (_, i) => [-15.4 + i * 4.4, 0, 0] as V3);
-export const COPAS: V3[] = [[-3.4, 0, -1.6], [3.4, 0, -1.6]];
+export const COPAS: V3[] = [[-3.3, 0, -2.4], [3.3, 0, -2.4]];
 export const MVPS: V3[] = [[-4.2, 0, 0], [4.2, 0, 0]];
 export const ANS_MVP = ["2024", "2025"];
 export const BOUCLIER: V3 = [0, 0, 0];
@@ -205,7 +205,7 @@ function construire(mot: MotFn): Scenario {
   act("lma", t.deuxieme - 0.1, t.mvp, "celebre");
   act("lma", t.perd - 0.5, t.adieux, "tetebasse");
   act("lma", t.adieux + 0.3, t.suite, "ovation");
-  const argPos: Array<[number, number, number]> = [[-2.8, 2.4, 0.4], [2.8, 2.3, -0.4], [-5.4, 0.6, 0.6], [5.3, 0.5, -0.6]];
+  const argPos: Array<[number, number, number]> = [[-6.2, 1.6, 0.5], [6.2, 1.5, -0.5], [-8.6, -0.6, 0.7], [8.5, -0.7, -0.7]];
   argPos.forEach(([x, z, ry], i) => {
     H.push(hab(`a${i}`, arg(i), [
       [t.copa - 0.1, x, z, "debout", ry],
@@ -214,8 +214,8 @@ function construire(mot: MotFn): Scenario {
       [t.wc - 0.1, -6 - (i + 1) * 2.2, 26 + (i + 1) * 2.6, "marche"],
       [t.finale - 0.4, -6 - (i + 1) * 2.2, 11 + (i + 1) * 2.6, "marche"],
       // la finale : dispersés, puis immobiles
-      [t.finale - 0.05, -18 + i * 5, -10 + i * 6, "course"],
-      [t.perd - 0.3, -10 + i * 4, -7 + i * 5, "debout", -PI / 2 + 0.3],
+      [t.finale - 0.05, -22 + i * 4, -13 + i * 3.5, "course"],
+      [t.perd - 0.3, -17 + i * 3, -9 + i * 2.2, "debout", -PI / 2 + 0.3],
     ], 21 + i));
     vis(`a${i}`, [t.copa, t.mvp], [t.wc, t.adieux]);
     act(`a${i}`, t.copa, t.deuxieme, "applaudit");
@@ -277,10 +277,10 @@ function construire(mot: MotFn): Scenario {
 
   // ================================================================ Finale 2026 (486,7 → 490,6) : adversaires rouge et jaune, défaite sobre
   const rouges: Array<Pt[]> = [
-    [[t.wc - 0.1, 6, 26, "marche"], [t.finale - 0.4, 6, 11, "marche"], [t.finale - 0.05, -4, 4, "course"], [t.perd - 0.6, -9, 3, "course"], [t.perd, -11, 6, "debout", 0.4]],
-    [[t.wc - 0.1, 8.2, 28.6, "marche"], [t.finale - 0.4, 8.2, 13.6, "marche"], [t.finale - 0.05, -2, -3, "course"], [t.perd - 0.6, -7, -2, "course"], [t.perd, -12.5, 2.2, "debout", -0.4]],
-    [[t.wc - 0.1, 10.4, 31.2, "marche"], [t.finale - 0.4, 10.4, 16.2, "marche"], [t.finale - 0.05, -20, 6, "course"], [t.perd - 0.6, -18, 7, "course"], [t.perd, -14, 4.6, "debout", 0.9]],
-    [[t.wc - 0.1, 12.6, 33.8, "marche"], [t.finale - 0.05, -24, -4, "course"], [t.perd - 0.6, -18, -1, "course"], [t.perd, -13.6, 0.4, "debout", 1.2]],
+    [[t.wc - 0.1, 10, 26, "marche"], [t.finale - 0.4, 10, 11, "marche"], [t.finale - 0.05, -4, 4, "course"], [t.perd - 0.6, -9, 3, "course"], [t.perd, -11, 6, "debout", 0.4]],
+    [[t.wc - 0.1, 12.2, 28.6, "marche"], [t.finale - 0.4, 12.2, 13.6, "marche"], [t.finale - 0.05, -2, -3, "course"], [t.perd - 0.6, -7, -2, "course"], [t.perd, -12.5, 2.2, "debout", -0.4]],
+    [[t.wc - 0.1, 14.4, 31.2, "marche"], [t.finale - 0.4, 14.4, 16.2, "marche"], [t.finale - 0.05, -20, 6, "course"], [t.perd - 0.6, -18, 7, "course"], [t.perd, -14, 4.6, "debout", 0.9]],
+    [[t.wc - 0.1, 16.6, 33.8, "marche"], [t.finale - 0.4, 16.6, 18.8, "marche"], [t.finale - 0.05, -24, -4, "course"], [t.perd - 0.6, -18, -1, "course"], [t.perd, -13.6, 0.4, "debout", 1.2]],
   ];
   rouges.forEach((pts, i) => {
     H.push(hab(`e${i}`, advR(i), pts, 71 + i));

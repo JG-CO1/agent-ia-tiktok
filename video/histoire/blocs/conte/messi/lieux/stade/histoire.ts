@@ -183,7 +183,7 @@ function construire(mot: MotFn): Scenario {
   act("passeur", t.passe - 0.15, t.passe + 0.4, "passe");
   act("passeur", arr + 2.2, fin05, "celebre");
   const fig: Array<[string, Tenue, Pt[], NomAction?]> = [
-    ["c1", coeq(1), [[t.debut - 0.5, 10, 15, "course"], [t.lobe, 25, 18, "course"], [arr + 2.3, 39.5, 21.6, "debout", -2.2]], "celebre"],
+    ["c1", coeq(1), [[t.debut - 0.5, 10, 22, "course"], [t.lobe, 30, 26, "course"], [arr + 2.3, 39.5, 21.6, "debout", -2.2]], "celebre"],
     ["c2", coeq(2), [[t.debut - 0.5, -15, -2, "course"], [t.lobe, 8, -14, "course"], [arr + 2.6, 42.8, 17.4, "debout", -1.4]], "celebre"],
     ["c3", coeq(3), [[t.debut - 0.5, -30, 10, "course"], [arr, -5, 8, "course"], [fin05, 4, 10, "debout"]]],
     ["c4", coeq(4), [[t.debut - 0.5, -25, -15, "course"], [arr, -8, -12, "debout"]]],

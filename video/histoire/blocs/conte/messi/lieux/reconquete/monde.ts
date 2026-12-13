@@ -68,7 +68,7 @@ export function construirePelouse(verts: [string, string, string], drapeau: stri
 }
 
 /** Ville et collines autour du stade de nuit (blocs sombres, fenêtres allumées, reliefs). */
-export function construireVilleNuit(rayon: number, collines: boolean): THREE.BufferGeometry {
+export function construireVilleNuit(rayon: number, collines: boolean, jour = false): THREE.BufferGeometry {
   const vi = new Batisseur(false);
   for (let k = 0; k < 110; k++) {
     const u = (k / 110) * 2 * PI;
@@ -77,17 +77,18 @@ export function construireVilleNuit(rayon: number, collines: boolean): THREE.Buf
     const z = Math.sin(u) * r;
     const h = 8 + alea(k * 1.7) * 26;
     vi.dans([x, 0, z], -u, () => {
-      vi.boite([0, h / 2, 0], [14 + alea(k) * 14, h, 12], "#141827");
-      for (let f = 0; f < 6; f++) if (alea(k * 7 + f) > 0.45) vi.boite([(alea(k * 11 + f) - 0.5) * 12, 2 + alea(k * 13 + f) * (h - 3), 6.1], [1.2, 1.0, 0.1], "#FFD58A", undefined, 1.6);
+      vi.boite([0, h / 2, 0], [14 + alea(k) * 14, h, 12], jour ? ["#E8E0D0", "#D8D2C4", "#C9C2B4", "#EDE6D8"][k % 4] : "#141827");
+      if (jour) vi.boite([0, h + 0.6, 0], [14 + alea(k) * 14 - 1, 1.2, 11], "#B8603E");
+      else for (let f = 0; f < 6; f++) if (alea(k * 7 + f) > 0.45) vi.boite([(alea(k * 11 + f) - 0.5) * 12, 2 + alea(k * 13 + f) * (h - 3), 6.1], [1.2, 1.0, 0.1], "#FFD58A", undefined, 1.6);
     });
   }
   if (collines)
     for (let k = 0; k < 14; k++) {
       const u = -0.6 + (k / 13) * 2.2;
       const r = 520 + alea(k * 2.1) * 120;
-      vi.boule([Math.cos(u) * r, -20, Math.sin(u) * r], [110 + alea(k) * 80, 90 + alea(k * 4) * 120, 90], "#0E1622", 0, alea(k));
+      vi.boule([Math.cos(u) * r, -20, Math.sin(u) * r], [110 + alea(k) * 80, 90 + alea(k * 4) * 120, 90], jour ? "#6E8A58" : "#0E1622", 0, alea(k));
     }
-  vi.quad([-1000, -0.2, -1000], [-1000, -0.2, 1000], [1000, -0.2, 1000], [1000, -0.2, -1000], "#0C0F18");
+  vi.quad([-1000, -0.2, -1000], [-1000, -0.2, 1000], [1000, -0.2, 1000], [1000, -0.2, -1000], jour ? "#8A8E80" : "#0C0F18");
   return vi.construire();
 }
 

@@ -376,7 +376,7 @@ export function construireVille(genre: "miami" | "nuit"): ZonesVille {
     for (const [x, z] of contour(HX_EXT + 14, HZ_EXT + 14, RC0 + DR * NB_RANGS + 14, 16)) fen.boite([x, 4, z], [0.8, 0.8, 0.8], "#FFE2A8");
   } else {
     // sol (asphalte et pelouses au couchant), plage, océan
-    sol.boite([-300, -1.5, 0], [1400, 1, 1800], "#4A4252");
+    sol.boite([-300, -1.5, 0], [1400, 1, 1800], "#6E5E6E");
     for (const [x, z] of contour(HX_EXT + 10, HZ_EXT + 10, RC0 + DR * NB_RANGS + 10, 3)) sol.boite([x, -0.95, z], [3.2, 0.1, 10], "#5A6E4A");
     sol.boite([300, -1.2, 0], [70, 1, 1800], "#E8C79A");
     sol.boite([268, -1.1, 0], [4, 1, 1800], "#C9AE88");

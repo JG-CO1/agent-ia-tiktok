@@ -307,7 +307,7 @@ const Cartons: React.FC<{ e: EtatConte; T: number; t: Tps }> = ({ e, T, t }) => 
   };
   // 2023 · 8
   date("a23", "2023", t.a2023 - 0.05, t.ville - 0.05, 0, 0.36, 0.11);
-  nombre("n8", "8", t.huitieme, t.ville - 0.05, 0, 0.2, 0.24);
+  nombre("n8", "8", t.huitieme, t.ville - 0.05, 0.3, 0.26, 0.24);
   // Leagues Cup
   date("lc", "LEAGUES CUP", t.leagues - 0.15, t.shield0 - 0.05);
   // 2024 · Supporters' Shield
