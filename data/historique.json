@@ -2071,6 +2071,32 @@
         "permalien": "https://www.instagram.com/reel/Dg4UxPphPux/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-13-2-video-shotcraft-promo-produit-service",
+      "date": "2026-12-13T13:00:00+01:00",
+      "titre": "Idée de service : des vidéos promo pour commerces",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service à tester : des vidéos promo pour commerces avec le skill video-shotcraft",
+      "sources": [
+        "https://github.com/Vincentwei1021/video-shotcraft"
+      ],
+      "youtube": {
+        "id": "Rw4aFBNzGpU",
+        "url": "https://youtube.com/shorts/Rw4aFBNzGpU",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7718776275683166230",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18620139616067506",
+        "permalien": "https://www.instagram.com/reel/Dg4-AysBmJo/",
+        "statut": "publie"
+      }
     }
   ]
 }

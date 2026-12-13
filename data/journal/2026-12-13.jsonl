@@ -9,3 +9,9 @@
 {"date":"2026-12-13T08:01:00.926Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-13T08:01:02.390Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-13-1-threejs-cinematic-image-scene-3d)"}
 {"date":"2026-12-13T08:01:02.819Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 3 brouillon(s) à publier"}
+{"date":"2026-12-13T13:14:46.945Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-13T13:14:53.531Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7718776275683166230)"}
+{"date":"2026-12-13T13:19:15.422Z","niveau":"warn","etape":"publication","message":"2026-12-13-2-video-shotcraft-promo-produit-service : YouTube : encore private (programmée 2026-12-13T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg4-AysBmJo/"}
+{"date":"2026-12-13T13:19:15.432Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-13T13:19:17.497Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-13T13:19:17.970Z","niveau":"ok","etape":"legendes","message":"84 légende(s) TikTok, dont 4 brouillon(s) à publier"}
