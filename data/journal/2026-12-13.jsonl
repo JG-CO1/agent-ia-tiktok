@@ -399,3 +399,8 @@
 {"date":"2026-12-13T13:48:32.322Z","niveau":"ok","etape":"youtube","message":"sGnsOD4dP-c programmée pour 2026-12-16T17:15:00Z"}
 {"date":"2026-12-13T13:48:34.751Z","niveau":"ok","etape":"revue","message":"2026-12-16-3-job-agent-candidatures approuvé"}
 {"date":"2026-12-13T13:48:35.318Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-13T14:00:47.532Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-13T14:00:51.334Z","niveau":"ok","etape":"publication","message":"2026-12-13-2-video-shotcraft-promo-produit-service : "}
+{"date":"2026-12-13T14:00:51.356Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-13T14:00:53.320Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-13-2-video-shotcraft-promo-produit-service)"}
+{"date":"2026-12-13T14:00:53.917Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}

@@ -206,7 +206,7 @@
     ],
     "commentaire_epingle": "Tu proposerais ça à quel commerce ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 97,
@@ -216,15 +216,15 @@
     "youtube": {
       "id": "Rw4aFBNzGpU",
       "url": "https://youtube.com/shorts/Rw4aFBNzGpU",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-13T13:15:00Z",
-      "verifie_le": "2026-12-10T17:45:33.875Z"
+      "verifie_le": "2026-12-13T14:00:49.174Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7718776275683166230",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-13T13:17:34.101Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-13T14:00:53.317Z"
     },
     "instagram": {
       "conteneur": "18180515440415126",
@@ -319,6 +319,11 @@
       "date": "2026-12-13T13:19:14.445Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-13T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg4-AysBmJo/"
+    },
+    {
+      "date": "2026-12-13T14:00:49.174Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
