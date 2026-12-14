@@ -218,7 +218,7 @@
     ],
     "commentaire_epingle": "Tu ferais dessiner quelles icônes à ton agent ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 101,
@@ -228,15 +228,15 @@
     "youtube": {
       "id": "HKRWPM_aseU",
       "url": "https://youtube.com/shorts/HKRWPM_aseU",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-14T17:15:00Z",
-      "verifie_le": "2026-12-11T13:42:27.199Z"
+      "verifie_le": "2026-12-14T17:37:06.737Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719209456315140098",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-14T17:18:06.496Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-14T17:37:12.629Z"
     },
     "instagram": {
       "conteneur": "18180894343415126",
@@ -326,6 +326,11 @@
       "date": "2026-12-14T17:19:02.842Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-14T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg7-QjnTi8Q/"
+    },
+    {
+      "date": "2026-12-14T17:37:06.737Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
