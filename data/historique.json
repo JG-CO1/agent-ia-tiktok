@@ -2151,6 +2151,33 @@
         "permalien": "https://www.instagram.com/reel/Dg65g-bO-io/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-14-2-huashu-design-lancement-service",
+      "date": "2026-12-14T13:00:00+01:00",
+      "titre": "Idée de service : une animation de lancement à partir d'un logo",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "huashu-design : idée de service, une animation de lancement à partir du logo d'un client",
+      "sources": [
+        "https://github.com/alchaincyf/huashu-design/blob/master/README.en.md",
+        "https://github.com/alchaincyf/huashu-design"
+      ],
+      "youtube": {
+        "id": "ZP95I6YYIdI",
+        "url": "https://youtube.com/shorts/ZP95I6YYIdI",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719147594680666134",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18424456798083838",
+        "permalien": "https://www.instagram.com/reel/Dg7iwmUONwx/",
+        "statut": "publie"
+      }
     }
   ]
 }

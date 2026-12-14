@@ -30,41 +30,12 @@
       "commentaire_epingle": "Tu recréerais quelle image en 3D ?"
     },
     {
-      "id": "2026-12-13-2-video-shotcraft-promo-produit-service",
-      "titre": "Idée de service : des vidéos promo pour commerces",
-      "format": "business",
-      "heure_tiktok": "2026-12-13T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Idée à tester : une vidéo promo pour un commerce, dessinée par du code à partir de ses captures et de ses textes. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #videoshotcraft #apprendresurtiktok",
-      "commentaire_epingle": "Tu proposerais ça à quel commerce ?"
-    },
-    {
-      "id": "2026-12-13-3-i-have-adhd-reponses-claires",
-      "titre": "Ton agent de code te donne d'abord la prochaine action",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-13T17:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Un skill qui demande à ton agent de code de donner d'abord la prochaine action, sans préambule. Tu lui demanderais quoi en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #ihaveadhd #apprendresurtiktok",
-      "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
-    },
-    {
-      "id": "2026-12-14-1-china-film-claude-code",
-      "titre": "Un film vu près d'un million de fois, dirigé avec Claude Code",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-14T07:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Un film de 24 secondes, presque un million de vues, dirigé avec Claude Code. Le dépôt montre comment. Tu ferais quel film ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
-      "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
-    },
-    {
       "id": "2026-12-14-2-huashu-design-lancement-service",
       "titre": "Idée de service : une animation de lancement à partir d'un logo",
       "format": "business",
       "heure_tiktok": "2026-12-14T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Idée de service à tester : transformer le logo d'un client en animation de lancement avec le skill huashu-design. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #huashudesign #apprendresurtiktok",
       "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
     },
@@ -130,6 +101,33 @@
       "etat": "a_venir",
       "legende": "job-agent trouve les offres, adapte ton CV sans rien inventer et remplit la candidature et, selon ton réglage, s'arrête au bouton Envoyer. Tu lui confierais quelle candidature ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #jobagent #apprendresurtiktok",
       "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
+    },
+    {
+      "id": "2026-12-14-1-china-film-claude-code",
+      "titre": "Un film vu près d'un million de fois, dirigé avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-14T07:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un film de 24 secondes, presque un million de vues, dirigé avec Claude Code. Le dépôt montre comment. Tu ferais quel film ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
+    },
+    {
+      "id": "2026-12-13-3-i-have-adhd-reponses-claires",
+      "titre": "Ton agent de code te donne d'abord la prochaine action",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-13T17:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Un skill qui demande à ton agent de code de donner d'abord la prochaine action, sans préambule. Tu lui demanderais quoi en premier ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #ihaveadhd #apprendresurtiktok",
+      "commentaire_epingle": "Tu lui demanderais quoi en premier ?"
+    },
+    {
+      "id": "2026-12-13-2-video-shotcraft-promo-produit-service",
+      "titre": "Idée de service : des vidéos promo pour commerces",
+      "format": "business",
+      "heure_tiktok": "2026-12-13T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée à tester : une vidéo promo pour un commerce, dessinée par du code à partir de ses captures et de ses textes. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #videoshotcraft #apprendresurtiktok",
+      "commentaire_epingle": "Tu proposerais ça à quel commerce ?"
     },
     {
       "id": "2026-12-12-3-anthropic-openai-cryptographie",

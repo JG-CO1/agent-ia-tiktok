@@ -9,3 +9,9 @@
 {"date":"2026-12-14T08:00:46.720Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-14T08:00:49.547Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-14-1-china-film-claude-code)"}
 {"date":"2026-12-14T08:00:50.009Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier"}
+{"date":"2026-12-14T13:15:18.584Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-14T13:15:25.414Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719147594680666134)"}
+{"date":"2026-12-14T13:19:06.112Z","niveau":"ok","etape":"publication","message":"2026-12-14-2-huashu-design-lancement-service : TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg7iwmUONwx/"}
+{"date":"2026-12-14T13:19:06.122Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-14T13:19:11.134Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-13-2-video-shotcraft-promo-produit-service, 2026-12-13-3-i-have-adhd-reponses-claires, 2026-12-14-1-china-film-claude-code)"}
+{"date":"2026-12-14T13:19:11.575Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}

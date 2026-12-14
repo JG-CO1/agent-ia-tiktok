@@ -217,7 +217,7 @@
     ],
     "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 100,
@@ -227,9 +227,22 @@
     "youtube": {
       "id": "ZP95I6YYIdI",
       "url": "https://youtube.com/shorts/ZP95I6YYIdI",
-      "statut": "programme",
-      "verifie_le": "2026-12-11T13:41:42.373Z",
-      "programme_pour": "2026-12-14T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-14T13:15:00Z",
+      "verifie_le": "2026-12-14T13:15:19.487Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7719147594680666134",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-14T13:18:05.353Z"
+    },
+    "instagram": {
+      "conteneur": "18180822352415126",
+      "media_id": "18424456798083838",
+      "permalien": "https://www.instagram.com/reel/Dg7iwmUONwx/",
+      "statut": "publie",
+      "verifie_le": "2026-12-14T13:19:03.725Z"
     }
   },
   "journal": [
@@ -302,6 +315,11 @@
       "date": "2026-12-11T13:41:42.373Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-14T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-14T13:19:03.725Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg7iwmUONwx/"
     }
   ]
 }
