@@ -93,7 +93,7 @@ export function faite(m: Maison): V3 {
 
 // ------------------------------------------------------------------ Mobilier
 /** Lampadaires (x, z) ; celui des mariés est le premier. */
-export const LAMPADAIRES: Array<[number, number]> = [[10.5, 2.5], [-10.5, -9.5], [10.5, -9.5], [-10.5, 9.5], [1.0, 12.8], [-13.2, 12.8], [13.5, -14.5], [-13.5, -14.5], [3.8, 26], [-3.8, 36], [3.8, 46]];
+export const LAMPADAIRES: Array<[number, number]> = [[10.5, 2.5], [-10.5, -9.5], [10.5, -9.5], [-10.5, 9.5], [6.0, 12.9], [-13.2, 12.8], [13.5, -14.5], [-13.5, -14.5], [3.8, 26], [-3.8, 36], [3.8, 46]];
 export const H_LAMPA = 5.2;
 export const LAMPA_MARIES: V3 = [LAMPADAIRES[0][0], 0, LAMPADAIRES[0][1]];
 /** Bancs en fer : centre (x, z), lacet (le dossier est derrière, côté -z local). */

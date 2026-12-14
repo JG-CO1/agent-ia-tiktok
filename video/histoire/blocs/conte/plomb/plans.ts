@@ -94,7 +94,7 @@ export const PLANS_PLOMB = [
   P("s1p1", "« Règle n°11… » (accroche) : la place au soleil d'après-midi ; un enfant éclate de rire et s'envole jusqu'au premier étage, sa maman le rattrape par la cheville", 0, 0, (c) => {
     const q = k(c);
     const texte = k01(c.T, 0.05, 0.35);
-    return vue(c, [mel(3.6, 4.4, q), mel(6.4, 6.0, q), mel(13.6, 13.2, q)], [12.6, 0.9, 7.0], 52, 0.56, { flou: 0, ouverture: 0 }, { texte });
+    return vue(c, [mel(0.2, 0.8, q), 2.2, 9.5], [12.6, 2.1, 7.0], 52, 0.48, { flou: 0, ouverture: 0 }, { texte });
   }),
   P("s1p2", "« Ici, quand on est heureux, on s'envole » : le panneau « RÈGLE N°11 » ; derrière, les passants marchent lourd", 0, 12, (c) => {
     const q = k(c);
@@ -103,16 +103,18 @@ export const PLANS_PLOMB = [
     return vue(c, [PANNEAU11[0] + Math.sin(a) * dd, 3.4, PANNEAU11[2] + Math.cos(a) * dd], [PANNEAU11[0], 3.1, PANNEAU11[2]], 54, 0.36, { flou: 0, ouverture: 0 });
   }),
   // ================================================================ 2 — TOUT LE MONDE MARCHE LOURD
-  P("s2p1", "« Alors tout le monde marche lourd » (gros plan) : des chaussures de plomb grises qui frappent les pavés, CLONK", 1, 0, (c) => {
+  P("s2p1", "« Alors tout le monde marche lourd » : contre-plongée au ras des pavés, un passant en pied, ses chaussures de plomb grises frappent les pavés, CLONK", 1, 0, (c) => {
     const id = marcheurSuivi(D(c), T0(c), T0(c) + c.d);
     const p = pied(c, id);
     const a = acteur(D(c), c.T, id);
     const ry = a ? a.ry : 0;
     // caméra basse, de trois quarts avant, qui recule avec le marcheur
     const az = ry + 0.95;
-    const pos: V3 = [p[0] + Math.sin(az) * 3.8, 0.55, p[2] + Math.cos(az) * 3.8];
-    const look: V3 = [p[0] + Math.sin(ry) * 0.3, 0.5, p[2] + Math.cos(ry) * 0.3];
-    return S(c, viser(pos, look, 40, 0.5, 0.48), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
+    // contre-plongée au ras des pavés : le marcheur EN PIED, ses chaussures de plomb grises au premier plan
+    // (toujours sur la place : jamais dans une façade)
+    const pos: V3 = [Math.max(-17, Math.min(17, p[0] + Math.sin(az) * 8.0)), 0.45, Math.max(-16.5, Math.min(13.5, p[2] + Math.cos(az) * 8.0))];
+    const look: V3 = [p[0] + Math.sin(ry) * 0.6, 1.2, p[2] + Math.cos(ry) * 0.6];
+    return S(c, viser(pos, look, 44, 0.5, 0.44), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
   }),
   P("s2p2", "« Aux anniversaires, on attache les enfants aux bancs » : quatre enfants attachés au banc par une corde, qui flottent en riant ; les parents applaudissent", 1, 6, (c) => {
     const q = k(c);
@@ -252,7 +254,7 @@ export const PLANS_PLOMB = [
   P("s8p2", "« … flotter ensemble au-dessus des toits » : depuis la place, la foule lève la tête et montre le ciel", 7, 8, (c) => {
     // contrechamp : derrière eux, en plongée, la foule sur la place lève la tête vers eux (vers nous)
     const q = k(c);
-    return vue(c, [mel(2.0, 2.4, q), mel(22.5, 23.5, q), mel(10.5, 11.0, q)], [0, 3.0, -5.0], 64, 0.5);
+    return vue(c, [mel(2.4, 2.8, q), mel(26.5, 27.5, q), mel(12.0, 12.6, q)], [-0.5, 9.0, -4.5], 60, 0.5);
   }),
   // ================================================================ 9 — DEMAIN
   P("s9p1", "Plan calme (appel à s'abonner) : la place de nuit ; au pied de la tour, le panneau « RÈGLE N°12 / DEMAIN »", 8, 0, (c) => {

@@ -65,6 +65,7 @@ function degages(as: Act[], cam: V3, look: V3): Act[] {
     const v: V3 = [c[0] - cam[0], c[1] - cam[1], c[2] - cam[2]];
     const t = v[0] * u[0] + v[1] * u[1] + v[2] * u[2];
     if (Math.hypot(v[0], v[2]) < 1.3) return false;
+    if (t > 0 && Math.hypot(v[0], v[2]) < 3.2) return false; // une tête au premier plan
     if (t <= 0 || t > 0.8 * dl) return true;
     const lat = Math.hypot(v[0] - t * u[0], v[1] - t * u[1], v[2] - t * u[2]);
     return lat > 1.5 + 0.06 * t;
