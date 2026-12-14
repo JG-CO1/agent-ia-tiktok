@@ -136,3 +136,7 @@
 {"date":"2026-12-14T13:20:38.716Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 166 caractères"}
 {"date":"2026-12-14T13:20:38.903Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 131000. You have 8 credits remaining, while 73 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"4a67be23ce0ce1bdb7d0018e5903f1cc\"}}"}
 {"date":"2026-12-14T13:25:12.776Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-14T14:01:19.416Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-14T14:01:20.167Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-14T14:01:22.152Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-14-2-huashu-design-lancement-service)"}
+{"date":"2026-12-14T14:01:22.799Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}
