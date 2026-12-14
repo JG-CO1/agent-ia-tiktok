@@ -110,7 +110,7 @@ export const PLANS_PLOMB = [
     // derrière lui, le panneau « RÈGLE N°11 » entier et les façades
     const pos: V3 = [Math.max(-17, Math.min(17, p[0] + 7.5)), 1.2, p[2] - 3.0];
     const look: V3 = [p[0] + 0.3, 1.5, p[2]];
-    return S(c, viser(pos, look, 50, 0.5, 0.44), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
+    return S(c, viser(pos, look, 52, 0.58, 0.44), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
   }),
   P("s2p2", "« Aux anniversaires, on attache les enfants aux bancs » : quatre enfants attachés au banc par une corde, qui flottent en riant ; les parents applaudissent", 1, 6, (c) => {
     const q = k(c);

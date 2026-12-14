@@ -54,7 +54,7 @@ const Lumieres: React.FC<{ d: DonneesP; T: number; cam: V3; look: V3; fb: boolea
  * Les figurants qui boucheraient l'objectif : ceux qui sont entre la caméra et le sujet, tout près de l'axe de visée (ou sur la caméra elle-même),
  * ne sont pas dessinés. Les deux héros et tout ce qui est à moins de 3 u du point visé restent toujours.
  */
-function degages(as: Act[], cam: V3, look: V3): Act[] {
+function degages(as: Act[], cam: V3, look: V3, fov = 50): Act[] {
   const dir: V3 = [look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]];
   const dl = Math.hypot(...dir);
   if (dl < 1e-3) return as;
@@ -68,6 +68,13 @@ function degages(as: Act[], cam: V3, look: V3): Act[] {
     if (Math.hypot(v[0], v[2]) < 1.3) return false;
     // une tête ou un corps coupé au premier plan (caméra basse) : on le retire
     if (t > 0 && Math.hypot(v[0], v[2]) < (cam[1] < 6 ? Math.max(4.2, 0.36 * dl) : 4.2)) return false;
+    // un figurant proche coupé par le bord gauche ou droit de l'image : on le retire aussi
+    if (/^(pa|fo|d)\d/.test(a.id) && t > 0 && t < Math.min(0.8 * dl, 10)) {
+      const rh = Math.hypot(u[0], u[2]) || 1;
+      const xr = (v[0] * -u[2] + v[2] * u[0]) / rh;
+      const nx = Math.abs(xr) / (t * Math.tan((fov * Math.PI) / 360) * (9 / 16));
+      if (nx > 0.7 && nx < 1.5) return false;
+    }
     if (t <= 0 || t > 0.8 * dl) return true;
     const lat = Math.hypot(v[0] - t * u[0], v[1] - t * u[1], v[2] - t * u[2]);
     return lat > 1.5 + 0.06 * t;
@@ -84,7 +91,7 @@ export const MondePlomb: React.FC<{ e: EtatConte; frame: number; data: unknown }
   const look = e.cam.look as V3;
   const mobile = useMemo(() => {
     const L: ListeP = anime(d, T, fb, cam);
-    for (const a of degages(acteurs(d, T, fb), cam, look)) figure(L, a, T, cam);
+    for (const a of degages(acteurs(d, T, fb), cam, look, e.cam.fov)) figure(L, a, T, cam);
     return L;
   }, [d, T, fb, cam, look]);
   const k = en.texte ?? 0;
