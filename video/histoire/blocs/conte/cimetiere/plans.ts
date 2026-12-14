@@ -77,7 +77,7 @@ const entre2 = (c: CtxGen, a: string, b: string): V3 => {
 
 export const PLANS_CIMETIERE = [
   // ================================================================ S1 — La règle
-  P("s1p1", "Le panneau de la règle, le portail ; au fond, une cloche sonne et la terre se referme", 0, 0, (c) => L(c, [9.0, 2.4, 31.0], [4.6, 5.2, 26.4], [5.6, 1.9, 22.0], [-5.6, 0.4, 12.0], 46, 0.46, { flou: 0 }, mel(0, 1, lisse((c.p - 0.3) / 0.6)))),
+  P("s1p1", "Le panneau de la règle, le portail ; au fond, une cloche sonne et la terre se referme", 0, 0, (c) => L(c, [9.0, 2.4, 31.0], [5.4, 2.1, 25.8], [5.6, 1.9, 22.0], [-5.6, 0.3, 12.0], 46, 0.46, { flou: 0 }, mel(0, 1, lisse((c.p - 0.3) / 0.6)))),
   P("s1p2", "La cloche de la tombe sonne, le fossoyeur lève la tête", 0, 9, (c) => pied(c, [-3.6, 2.5, 4.4], [-4.0, 2.4, 3.9], sol(c, "fos"), 44, 0.62, 0.42)),
   P("s1p3", "La terre se referme toute seule", 0, 18, (c) => pied(c, [-13.6, 4.2, 7.0], [-13.2, 4.1, 6.6], [-10.2, 0, -2.2], 46, 0.6, 0.5)),
   // ================================================================ S2 — Chaque tombe a sa cloche
@@ -90,7 +90,7 @@ export const PLANS_CIMETIERE = [
     const m = entre2(c, "fos", "nar");
     return pied(c, [-4.6, 4.4, 13.2], [-5.4, 4.2, 12.6], m, 46, 0.6, 0.5);
   }),
-  P("s2p4", "La veuve sur son banc, les bougies, le calendrier ; sa cloche oscille", 1, 22, (c) => pied(c, [-9.2, 3.0, 6.8], [-9.4, 3.0, 7.1], [-10.6, 0, 12.2], 46, 0.62, 0.5)),
+  P("s2p4", "La veuve sur son banc, les bougies, le calendrier ; sa cloche oscille", 1, 22, (c) => pied(c, [-4.2, 5.8, 17.6], [-4.6, 5.6, 17.2], [-10.4, 0, 12.0], 46, 0.6, 0.5)),
   // ================================================================ S3 — L'enterrement
   P("s3p1", "L'enterrement : l'assemblée autour de la fosse", 2, 0, (c) => L(c, [14.6, 7.0, 12.6], [14.0, 6.6, 11.8], [9.6, 0.4, -2.0], [9.6, 0.4, -2.2], 46, 0.52)),
   P("s3p2", "Le cercueil descend", 2, 5, (c) => L(c, [6.6, 4.8, -10.2], [6.8, 4.6, -9.8], [9.6, 0.0, -1.6], [9.6, 0.0, -1.6], 46, 0.5)),
@@ -137,6 +137,11 @@ export const PLANS_CIMETIERE = [
   P("s8p3", "Une fleur sur la tombe minuscule", 7, 14, (c) => pied(c, [6.8, 2.4, -16.2], [6.6, 2.4, -16.5], [3.4, 0, -20.4], 44, 0.6, 0.5)),
   P("s8p4", "Final : son visage à l'aube, puis la grue s'élève au-dessus du cimetière, la vallée au soleil levant", 7, 22, (c) => {
     const k = lisse(c.p);
-    return S(c, viser(mel3([3.4, 2.0, -23.0], [-6.5, 12.5, -23.0], k), mel3([4.35, 1.0, -18.55], [-3.0, -3.0, 24.0], k), mel(46, 50, k), 0.5, mel(0.55, 0.5, k)));
+    // la grue monte d'abord (au-dessus du toit de la chapelle), puis glisse vers l'ouest ; la visée reste haute à mi-course
+    const ky = lisse(Math.min(1, c.p * 1.7));
+    const cam: V3 = [mel(3.4, -10.0, k), mel(2.0, 14.0, ky), mel(-23.0, -22.5, k)];
+    const vis = mel3([4.35, 1.0, -18.55], [-5.5, -3.0, 24.0], k);
+    vis[1] += 6 * Math.sin(PI * k);
+    return S(c, viser(cam, vis, mel(46, 50, k), 0.5, mel(0.55, 0.5, k)));
   }),
 ];

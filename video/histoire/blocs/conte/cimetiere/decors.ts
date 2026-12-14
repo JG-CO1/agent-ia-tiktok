@@ -244,8 +244,6 @@ export function decorFixe(): Liste {
     const z = 120 + alea(i * 7 + 2) * 90;
     maison(L, [x, -26, z], 4 + alea(i * 11) * 4, 3 + alea(i * 13) * 3, alea(i * 17) * PI, ["#D8CCB4", "#C8B89A", "#E0D4BE", "#B8A890"][i % 4]);
   }
-  bx(L, [12, -20, 150], [3, 12, 3], "#C8BCA4", "mat");
-  bx(L, [12, -13.4, 150], [2.2, 2.2, 2.2], "#6A4A3A", "mat", [0, PI / 4, PI / 4]);
   for (let i = 0; i < 14; i++) bx(L, [-200 + i * 32, -25.9, 280 + (i % 3) * 20], [30, 0.4, 18], ["#8A8A4A", "#9A7A3A", "#6A7A3A"][i % 3], "mat", [0, alea(i) * 0.5, 0]);
   // collines au loin (bleutées)
   for (let i = 0; i < 12; i++) {

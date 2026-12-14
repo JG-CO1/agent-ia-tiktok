@@ -689,7 +689,8 @@ export function lampeTorche(d: DonneesC, T: number): { on: number; p: V3; dir: V
   const av: V3 = [Math.sin(n.ry), 0, Math.cos(n.ry)];
   const dir: V3 = [m.dir[0] * 0.6 + av[0] * 0.4, m.dir[1] * 0.6 - 0.12, m.dir[2] * 0.6 + av[2] * 0.4];
   const k = Math.hypot(dir[0], dir[1], dir[2]) || 1;
-  const on = k01(T, cut(d, 3, 12) + 0.15, cut(d, 3, 12) + 0.2);
+  // allumée sur « nuit », éteinte peu après le lever du jour
+  const on = k01(T, cut(d, 3, 12) + 0.15, cut(d, 3, 12) + 0.2) * (1 - k01(T, cut(d, 7, 0) + 0.6, cut(d, 7, 0) + 1.2));
   return { on, p: [m.p[0] + m.dir[0] * 0.28, m.p[1] + m.dir[1] * 0.28, m.p[2] + m.dir[2] * 0.28], dir: [dir[0] / k, dir[1] / k, dir[2] / k] };
 }
 /** La lanterne du fossoyeur (la nuit, à la main ou posée au sol). */
