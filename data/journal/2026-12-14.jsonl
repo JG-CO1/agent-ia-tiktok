@@ -135,3 +135,4 @@
 {"date":"2026-12-14T13:20:35.567Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a10 -> ok"}
 {"date":"2026-12-14T13:20:38.716Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 166 caractères"}
 {"date":"2026-12-14T13:20:38.903Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 131000. You have 8 credits remaining, while 73 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"4a67be23ce0ce1bdb7d0018e5903f1cc\"}}"}
+{"date":"2026-12-14T13:25:12.776Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier (inchangé)"}
