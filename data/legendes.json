@@ -54,7 +54,8 @@
       "titre": "Un film vu près d'un million de fois, dirigé avec Claude Code",
       "format": "decouverte",
       "heure_tiktok": "2026-12-14T07:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Un film de 24 secondes, presque un million de vues, dirigé avec Claude Code. Le dépôt montre comment. Tu ferais quel film ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
       "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
     },

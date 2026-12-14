@@ -2124,6 +2124,33 @@
         "permalien": "https://www.instagram.com/reel/Dg5ZW9hOP9a/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-14-1-china-film-claude-code",
+      "date": "2026-12-14T09:00:00+01:00",
+      "titre": "Un film vu près d'un million de fois, dirigé avec Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "China : un film de 24 secondes, presque un million de vues, dirigé avec Claude Code",
+      "sources": [
+        "https://github.com/zahT3/china/blob/main/README.en.md",
+        "https://github.com/zahT3/china"
+      ],
+      "youtube": {
+        "id": "MliqcjiAYTk",
+        "url": "https://youtube.com/shorts/MliqcjiAYTk",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719054399074699286",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18116374313244790",
+        "permalien": "https://www.instagram.com/reel/Dg65g-bO-io/",
+        "statut": "publie"
+      }
     }
   ]
 }
