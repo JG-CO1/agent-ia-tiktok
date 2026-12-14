@@ -1,0 +1,102 @@
+# Lot 26 — lundi 14 décembre 2026 : 3 Shorts (YouTube Shorts + TikTok)
+
+Vidéos verticales 1080×1920 (9:16), 30 i/s, H.264 + AAC, 60 à 90 s, fabriquées 100 % en local (Remotion + Three.js en mode « cinéma », FFmpeg ; voix ElevenLabs ; musique de fond « Numbers » composée localement ; bruitages synthétisés). Cadrage dézoomé : plans larges et moyens, personnages en pied, gros plans réservés aux gags et aux émotions clés. Aucun générateur vidéo externe, aucun logo ni élément Roblox / FiveM / GTA. Rien n'est publié par ce dossier.
+
+## Structure
+
+```
+videos/lot26/
+├── README.md
+├── video_A_cimetiere.mp4
+├── video_B_regle_11.mp4
+├── video_C_permis_de_parler.mp4
+├── A_CIMETIERE/ · B_REGLE_11/ · C_PERMIS_DE_PARLER/
+│   ├── script.txt             (texte intégral + scène par scène minuté)
+│   ├── titre_description.txt  (titre ≤ 100 caractères + description courte + question)
+│   ├── hashtags.txt           (exactement 5 hashtags)
+│   ├── decoupage.md           (découpage scène par scène + annexe plan par plan)
+│   ├── publication.txt        (titre + BIO prête à coller)
+│   ├── miniature.jpg          (1080×1920, < 2 Mo)
+│   ├── sous-titres.srt
+│   └── src/                   (récit, minutage réel, sous-titres, SOURCES.md)
+```
+
+## Vidéo A — Dans ce cimetière, les morts peuvent refuser leur enterrement… ma mère a refusé le sien
+
+- Fichier : `video_A_cimetiere.mp4` · durée 76.91 s · 49.4 Mo · 239 mots · récit `histoires/recits/cimetiere-cloches.json`
+
+Commandes de rendu :
+
+```bash
+flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts rendu cimetiere-cloches
+npx tsx scripts/assembler-videos.ts cimetiere-cloches
+npx tsx scripts/sortie-lot26.ts cimetiere-cloches
+```
+
+### Contrôle qualité réel (vidéo A, « Dans ce cimetière, les morts peuvent refuser leur enterrement… ma mère a refusé le sien »)
+
+Contrôles faits sur le MP4 livré :
+- FFmpeg et ffprobe ;
+- à l'œil, sur une planche contact de 30 images (une toutes les 2,6 s sur toute la durée) ;
+- planche serrée autour du seul plan douteux (24,6–37 s) ;
+- avant le rendu complet, sur les planches des 39 plans (agent du monde, puis relecture).
+
+| Contrôle | Résultat |
+|---|---|
+| Format | H.264 High, 1080×1920, 30 i/s ; AAC LC 48 kHz stéréo ; 49,4 Mo |
+| Durée | 76,9 s (dans 60–90 s), 239 mots, voix ElevenLabs d'homme jamais accélérée |
+| Décodage complet (`ffmpeg -f null`) | aucune erreur |
+| Images noires (`blackdetect` d=0,1) | aucune |
+| Images figées (`freezedetect` d=1,5) | aucune |
+| Silences (`silencedetect` −45 dB, 0,3 s) | aucun |
+| Sonie (EBU R128) | −16,9 LUFS intégrés, LRA 3,0 LU, crête −3,4 dBFS |
+| Accroche 0–1 s | Portail du cimetière et panneau « ICI, LES MORTS PEUVENT REFUSER » lisible ; la règle est dite dans la première phrase. |
+| Sous-titres | 1 mot à la fois, blanc à contour noir épais, centrés en bas, calés sur la vraie voix ; mots-clés en jaune (CIMETIÈRE, CLOCHE, MÈRE, TERRE) ou en rouge (JAMAIS). Lisibles sur toutes les images de la planche, y compris la nuit. |
+| Histoire lisible à l'image | cloches qui sonnent avec leur onde dorée, enterrement (assemblée, cercueil, photo de la mère), terre qui remonte et fleurs recrachées, nuit à la lampe torche, tombe minuscule « 12 MARS », fossoyeur à la lanterne, aube et plan de grue final. |
+| Fin | La question « Et toi, tu aurais voulu savoir ? » est dite et affichée en dernier. |
+| Rythme | 39 plans pour 76,9 s : un nouveau plan toutes les 2 s en moyenne (0,7 à 4 s) |
+| Son | Musique « Numbers » discrète sous la voix ; 16 bruitages originaux (cloches, vent, grillons, chouette, pelle, terre, gravier, porte). Pas de saturation. |
+
+**Cadrage dézoomé.** Plans larges ou moyens, personnages en pied dans la grande majorité des plans ; 2 gros plans (la pierre « 12 MARS », le visage sur « frère ») et un insert sur une cloche.
+
+**Défauts restants (mineurs, non bloquants)**
+- 25,6–27,3 s (« Elle recrache les fleurs ») : contre-plongée voulue sur les fleurs projetées vers le ciel ; le ciel occupe une grande partie de l'image et un arbre est coupé au bord droit.
+- Quelques plans de nuit en amorce de dos (le narrateur de dos au premier plan) et un plan où le fossoyeur est coupé au bord gauche (≈ 64,5 s).
+- Écoute : le mixage n'a pas pu être écouté au casque dans cet environnement ; il est vérifié par mesures (sonie, crêtes, absence de silence) et par la liste des sons calés sur les mots.
+
+## Vidéo B — Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb… les gens heureux s'envolent
+
+- Fichier : `video_B_regle_11.mp4` · pas encore rendue · 227 mots · récit `histoires/recits/regle-plomb.json`
+
+Commandes de rendu :
+
+```bash
+flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts rendu regle-plomb
+npx tsx scripts/assembler-videos.ts regle-plomb
+npx tsx scripts/sortie-lot26.ts regle-plomb
+```
+
+(contrôle qualité non encore consigné)
+
+## Vidéo C — Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀
+
+- Fichier : `video_C_permis_de_parler.mp4` · pas encore rendue · 207 mots · récit `histoires/recits/humour-permis-parler.json`
+
+Commandes de rendu :
+
+```bash
+flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts rendu humour-permis-parler
+npx tsx scripts/assembler-videos.ts humour-permis-parler
+npx tsx scripts/sortie-lot26.ts humour-permis-parler
+```
+
+(contrôle qualité non encore consigné)
+
+## Compteurs
+
+- `histoires/compteur-regles.txt` = 11 (B est la règle n°11 ; la prochaine sera la n°12).
+- `histoires/compteur-humour.txt` = 6, non modifié (la consigne du lot ne demandait pas de le changer).
+
+## Reproduire depuis zéro
+
+Voix (à refaire seulement si le texte change) : `ELEVENLABS_API_KEY=dummy NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts voix <id>`. Un seul rendu à la fois (concurrence 1, sous `flock`). Les voix ne sont jamais accélérées après coup (`acceleration: 1`). Miniatures : `python3 scripts/miniatures/lot26.py`. Régie (direction artistique, règle de cadrage dézoomé et chronologies) : `docs/lot26-regie.md`.
