@@ -39,3 +39,7 @@ JAUNE, BLANC, ROUGE = (255, 214, 10), (255, 255, 255), (255, 60, 50)
 # A — le narrateur en larmes, la nuit, au cimetière (lampe torche, cloche et lanterne derrière lui ; t = 63,9 s) : « ELLE A REFUSÉ… »
 fabriquer("histoires/sorties/cimetiere-cloches/miniature-brut-a.png", "videos/lot26/A_CIMETIERE/miniature.jpg",
           [["ELLE A REFUSÉ"], ["SON ENTERREMENT"]], [150, 300], [120, 110], [BLANC, JAUNE])
+
+# B — la mère qui rit enfin, en serrant son fils dans le ciel de nuit (t = 53,3 s) : « RÈGLE N°11 »
+fabriquer("histoires/sorties/regle-plomb/miniature-brut-a.png", "videos/lot26/B_REGLE_11/miniature.jpg",
+          [["RÈGLE N°11"], ["ELLE S'EST ENVOLÉE"]], [180, 345], [130, 100], [BLANC, JAUNE], vignette=(0.25, 0.85, 0.45))

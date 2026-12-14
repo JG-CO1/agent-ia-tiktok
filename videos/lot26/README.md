@@ -66,7 +66,7 @@ Contrôles faits sur le MP4 livré :
 
 ## Vidéo B — Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb… les gens heureux s'envolent
 
-- Fichier : `video_B_regle_11.mp4` · pas encore rendue · 227 mots · récit `histoires/recits/regle-plomb.json`
+- Fichier : `video_B_regle_11.mp4` · durée 70.27 s · 70.9 Mo · 227 mots · récit `histoires/recits/regle-plomb.json`
 
 Commandes de rendu :
 
@@ -76,7 +76,36 @@ npx tsx scripts/assembler-videos.ts regle-plomb
 npx tsx scripts/sortie-lot26.ts regle-plomb
 ```
 
-(contrôle qualité non encore consigné)
+### Contrôle qualité réel (vidéo B, « Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb… les gens heureux s'envolent »)
+
+Contrôles faits sur le MP4 livré :
+- FFmpeg et ffprobe ;
+- à l'œil, sur une planche contact de 30 images (une toutes les 2,3 s sur toute la durée) ;
+- avant le rendu complet, sur les planches des 33 plans (agent du monde, versions v5 à v8, puis relecture).
+
+| Contrôle | Résultat |
+|---|---|
+| Format | H.264 High, 1080×1920, 30 i/s ; AAC LC 48 kHz stéréo ; 70,9 Mo |
+| Durée | 70,3 s (dans 60–90 s), 227 mots, voix ElevenLabs d'homme jamais accélérée |
+| Décodage complet (`ffmpeg -f null`) | aucune erreur |
+| Images noires (`blackdetect` d=0,1) | aucune |
+| Images figées (`freezedetect` d=1,5) | aucune |
+| Silences (`silencedetect` −45 dB, 0,3 s) | aucun |
+| Sonie (EBU R128) | −16,6 LUFS intégrés, LRA 2,3 LU, crête −4,1 dBFS |
+| Accroche 0–1 s | Titre « RÈGLE N°11 — INTERDIT D'ENLEVER SES CHAUSSURES DE PLOMB » sur la place ; un enfant qui rit décolle et sa mère le rattrape. |
+| Sous-titres | 1 mot à la fois, blanc à contour noir épais, centrés en bas, calés sur la vraie voix ; mots-clés en jaune (FONTE, CHAUSSURES). Lisibles sur toutes les images de la planche, de jour comme de nuit. |
+| Histoire lisible à l'image | panneau de la règle, chaussures grises, envols dorés (enfants, voisin sur un toit), sabots de fonte de la mère, fête au crépuscule où tout le monde flotte sauf elle, le narrateur qui s'envole au-dessus des toits, la mère qui délace ses sabots et monte plus vite que tout le monde, l'étreinte dans le ciel, la ville qui lève la tête. |
+| Fidélisation | « Tu survivras à la règle n°12 ? Abonne-toi, rendez-vous demain. » juste avant la question finale, avec l'animation S'ABONNER et le panneau « RÈGLE N°12 — DEMAIN » lisible. |
+| Fin | La question « Et toi, tu enlèverais tes chaussures ? » est dite et affichée en dernier. |
+| Rythme | 33 plans pour 70,3 s : un nouveau plan toutes les 2,1 s en moyenne (1,1 à 4,2 s) |
+| Son | Musique « Numbers » discrète sous la voix ; 15 bruitages originaux (pas lourds, sabots de fonte, rires, envols, scintillement, cloche, accordéon, foule, oiseaux, vent). Pas de saturation. |
+
+**Cadrage dézoomé.** Place, rue et toits visibles sur la grande majorité des plans ; personnages en pied ou en plan moyen ; 2 gros plans (les semelles, le sourire de la mère).
+
+**Défauts restants (mineurs, non bloquants)**
+- ≈ 45 s : quand la mère se penche pour délacer ses sabots, son chignon remplit un moment le haut de l'image.
+- ≈ 52 s et ≈ 57 s : l'étreinte dans le ciel est filmée de près ; on voit surtout les dos et les têtes, les visages un instant seulement.
+- Écoute : le mixage n'a pas pu être écouté au casque dans cet environnement ; il est vérifié par mesures (sonie, crêtes, absence de silence) et par la liste des sons calés sur les mots.
 
 ## Vidéo C — Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀
 

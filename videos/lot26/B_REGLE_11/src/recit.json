@@ -1,0 +1,92 @@
+{
+ "mise_en_scene": "plomb",
+ "episode": "regle-plomb",
+ "id": "regle-plomb",
+ "titre": "RÈGLE N°11 DE LA VILLE : INTERDIT D'ENLEVER SES CHAUSSURES DE PLOMB",
+ "publication": {
+  "titre": "Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb… les gens heureux s'envolent",
+  "bio": [
+   "Dans ma ville, quand on est heureux, on s'envole : il est interdit d'enlever ses chaussures de plomb.",
+   "Ma mère portait les plus lourdes de toute la ville… et le soir de la fête, j'ai enfin compris pourquoi."
+  ],
+  "question": "Et toi, tu enlèverais tes chaussures ?",
+  "rappel": "Règle n°12 demain : abonne-toi pour devenir habitant de la ville.",
+  "hashtags": [
+   "#Shorts",
+   "#Regle11",
+   "#InThisTown",
+   "#Storytime",
+   "#Maman"
+  ]
+ },
+ "twist": "Dans la ville, le bonheur fait s'envoler : tout le monde porte des chaussures de plomb. La mère du narrateur porte les plus lourdes (des semelles de fonte) et ne décolle jamais : il croit qu'elle n'est jamais heureuse, peut-être à cause de lui. Quand il enlève ses chaussures et s'envole sans pouvoir redescendre, elle délace ses semelles et monte plus vite et plus haut que tout le monde pour le rattraper : elle n'était pas triste, elle était trop heureuse depuis sa naissance, et portait la fonte pour ne jamais s'envoler loin de lui.",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb. Ici, quand on est heureux, on s'envole."
+  },
+  {
+   "titre": "Marcher lourd",
+   "texte": "Alors tout le monde marche lourd. Aux anniversaires, on attache les enfants aux bancs. Aux mariages, on accroche les mariés aux lampadaires. Un fou rire de trop, et le voisin finit sur un toit."
+  },
+  {
+   "titre": "Les semelles de fonte",
+   "texte": "Ma mère, elle, porte les chaussures les plus lourdes de la ville. Des semelles en fonte. Je ne l'ai jamais vue décoller d'un centimètre. Même pas à mes anniversaires."
+  },
+  {
+   "titre": "La fête",
+   "texte": "Je croyais qu'elle n'était jamais heureuse. À cause de moi, peut-être. Le soir de la fête de la ville, tout le monde flottait un peu. Elle, elle restait collée au sol."
+  },
+  {
+   "titre": "Pieds nus",
+   "texte": "Alors j'ai voulu savoir ce que ça faisait. J'ai enlevé mes chaussures. Je suis monté au-dessus des toits, plus haut que l'horloge, plus haut que les oiseaux. Impossible de redescendre."
+  },
+  {
+   "titre": "Elle s'envole",
+   "texte": "En bas, ma mère a délacé ses semelles de fonte. Et elle s'est envolée. Plus vite que tout le monde. Plus haut que moi. Elle m'a attrapé juste sous les nuages."
+  },
+  {
+   "titre": "Trop heureuse",
+   "texte": "Elle n'était pas triste. Depuis ma naissance, elle était trop heureuse pour rester au sol. Elle portait la fonte pour ne jamais s'envoler loin de moi."
+  },
+  {
+   "titre": "Ensemble",
+   "texte": "Ce soir-là, toute la ville nous a regardés flotter ensemble au-dessus des toits."
+  },
+  {
+   "titre": "Demain",
+   "texte": "Tu survivras à la règle n°12 ? Abonne-toi, rendez-vous demain. Et toi, tu enlèverais tes chaussures ?"
+  }
+ ],
+ "cloture": "Et toi, tu enlèverais tes chaussures ?",
+ "queue": 1.5,
+ "acceleration": 1,
+ "appel_abonne": true,
+ "prononciation": {
+  "n°11": "numéro-onze",
+  "n°12": "numéro-douze"
+ },
+ "mots_jaunes": [
+  "plomb",
+  "heureux",
+  "heureuse",
+  "mère",
+  "fonte",
+  "chaussures",
+  "envolée",
+  "nuages",
+  "ensemble"
+ ],
+ "mots_rouges": [
+  "interdit",
+  "jamais",
+  "impossible"
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema"
+}

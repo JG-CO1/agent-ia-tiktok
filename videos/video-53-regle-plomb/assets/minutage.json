@@ -1,0 +1,1424 @@
+{
+  "duree": 70.25,
+  "mots": [
+    {
+      "texte": "Règle",
+      "debut": 0.02,
+      "fin": 0.19,
+      "scene": 0
+    },
+    {
+      "texte": "n°11",
+      "debut": 0.27,
+      "fin": 0.9500000000000001,
+      "scene": 0
+    },
+    {
+      "texte": "de",
+      "debut": 0.9900000000000001,
+      "fin": 1.0699999999999998,
+      "scene": 0
+    },
+    {
+      "texte": "la",
+      "debut": 1.1099999999999999,
+      "fin": 1.16,
+      "scene": 0
+    },
+    {
+      "texte": "ville",
+      "debut": 1.23,
+      "fin": 1.4700000000000002,
+      "scene": 0
+    },
+    {
+      "texte": ":",
+      "debut": 1.87,
+      "fin": 2.003,
+      "scene": 0
+    },
+    {
+      "texte": "interdit",
+      "debut": 2.137,
+      "fin": 2.43,
+      "scene": 0
+    },
+    {
+      "texte": "d'enlever",
+      "debut": 2.47,
+      "fin": 2.83,
+      "scene": 0
+    },
+    {
+      "texte": "ses",
+      "debut": 2.91,
+      "fin": 2.99,
+      "scene": 0
+    },
+    {
+      "texte": "chaussures",
+      "debut": 3.0300000000000002,
+      "fin": 3.39,
+      "scene": 0
+    },
+    {
+      "texte": "de",
+      "debut": 3.43,
+      "fin": 3.48,
+      "scene": 0
+    },
+    {
+      "texte": "plomb.",
+      "debut": 3.5500000000000003,
+      "fin": 4.19,
+      "scene": 0
+    },
+    {
+      "texte": "Ici,",
+      "debut": 4.2700000000000005,
+      "fin": 4.83,
+      "scene": 0
+    },
+    {
+      "texte": "quand",
+      "debut": 4.87,
+      "fin": 4.99,
+      "scene": 0
+    },
+    {
+      "texte": "on",
+      "debut": 5.07,
+      "fin": 5.12,
+      "scene": 0
+    },
+    {
+      "texte": "est",
+      "debut": 5.15,
+      "fin": 5.23,
+      "scene": 0
+    },
+    {
+      "texte": "heureux,",
+      "debut": 5.3100000000000005,
+      "fin": 5.87,
+      "scene": 0
+    },
+    {
+      "texte": "on",
+      "debut": 5.91,
+      "fin": 5.96,
+      "scene": 0
+    },
+    {
+      "texte": "s'envole.",
+      "debut": 6.11,
+      "fin": 6.75,
+      "scene": 0
+    },
+    {
+      "texte": "Alors",
+      "debut": 6.91,
+      "fin": 7.15,
+      "scene": 1
+    },
+    {
+      "texte": "tout",
+      "debut": 7.23,
+      "fin": 7.3100000000000005,
+      "scene": 1
+    },
+    {
+      "texte": "le",
+      "debut": 7.3500000000000005,
+      "fin": 7.4,
+      "scene": 1
+    },
+    {
+      "texte": "monde",
+      "debut": 7.47,
+      "fin": 7.63,
+      "scene": 1
+    },
+    {
+      "texte": "marche",
+      "debut": 7.71,
+      "fin": 7.95,
+      "scene": 1
+    },
+    {
+      "texte": "lourd.",
+      "debut": 8.056999999999999,
+      "fin": 8.59,
+      "scene": 1
+    },
+    {
+      "texte": "Aux",
+      "debut": 8.67,
+      "fin": 8.75,
+      "scene": 1
+    },
+    {
+      "texte": "anniversaires,",
+      "debut": 8.79,
+      "fin": 9.549999999999999,
+      "scene": 1
+    },
+    {
+      "texte": "on",
+      "debut": 9.629999999999999,
+      "fin": 9.709999999999999,
+      "scene": 1
+    },
+    {
+      "texte": "attache",
+      "debut": 9.83,
+      "fin": 10.11,
+      "scene": 1
+    },
+    {
+      "texte": "les",
+      "debut": 10.149999999999999,
+      "fin": 10.2,
+      "scene": 1
+    },
+    {
+      "texte": "enfants",
+      "debut": 10.27,
+      "fin": 10.51,
+      "scene": 1
+    },
+    {
+      "texte": "aux",
+      "debut": 10.59,
+      "fin": 10.67,
+      "scene": 1
+    },
+    {
+      "texte": "bancs.",
+      "debut": 10.75,
+      "fin": 11.177,
+      "scene": 1
+    },
+    {
+      "texte": "Aux",
+      "debut": 11.203,
+      "fin": 11.253,
+      "scene": 1
+    },
+    {
+      "texte": "mariages,",
+      "debut": 11.309999999999999,
+      "fin": 11.923,
+      "scene": 1
+    },
+    {
+      "texte": "on",
+      "debut": 11.976999999999999,
+      "fin": 12.03,
+      "scene": 1
+    },
+    {
+      "texte": "accroche",
+      "debut": 12.11,
+      "fin": 12.43,
+      "scene": 1
+    },
+    {
+      "texte": "les",
+      "debut": 12.51,
+      "fin": 12.59,
+      "scene": 1
+    },
+    {
+      "texte": "mariés",
+      "debut": 12.67,
+      "fin": 12.909999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "aux",
+      "debut": 12.95,
+      "fin": 13,
+      "scene": 1
+    },
+    {
+      "texte": "lampadaires.",
+      "debut": 13.069999999999999,
+      "fin": 13.87,
+      "scene": 1
+    },
+    {
+      "texte": "Un",
+      "debut": 13.909999999999998,
+      "fin": 13.959999999999999,
+      "scene": 1
+    },
+    {
+      "texte": "fou",
+      "debut": 14.03,
+      "fin": 14.11,
+      "scene": 1
+    },
+    {
+      "texte": "rire",
+      "debut": 14.19,
+      "fin": 14.27,
+      "scene": 1
+    },
+    {
+      "texte": "de",
+      "debut": 14.35,
+      "fin": 14.43,
+      "scene": 1
+    },
+    {
+      "texte": "trop,",
+      "debut": 14.469999999999999,
+      "fin": 14.989999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "et",
+      "debut": 15.03,
+      "fin": 15.08,
+      "scene": 1
+    },
+    {
+      "texte": "le",
+      "debut": 15.11,
+      "fin": 15.16,
+      "scene": 1
+    },
+    {
+      "texte": "voisin",
+      "debut": 15.229999999999999,
+      "fin": 15.549999999999999,
+      "scene": 1
+    },
+    {
+      "texte": "finit",
+      "debut": 15.59,
+      "fin": 15.79,
+      "scene": 1
+    },
+    {
+      "texte": "sur",
+      "debut": 15.87,
+      "fin": 15.949999999999998,
+      "scene": 1
+    },
+    {
+      "texte": "un",
+      "debut": 15.99,
+      "fin": 16.04,
+      "scene": 1
+    },
+    {
+      "texte": "toit.",
+      "debut": 16.11,
+      "fin": 16.67,
+      "scene": 1
+    },
+    {
+      "texte": "Ma",
+      "debut": 16.71,
+      "fin": 16.76,
+      "scene": 2
+    },
+    {
+      "texte": "mère,",
+      "debut": 16.830000000000002,
+      "fin": 17.310000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "elle,",
+      "debut": 17.43,
+      "fin": 17.790000000000003,
+      "scene": 2
+    },
+    {
+      "texte": "porte",
+      "debut": 17.91,
+      "fin": 18.03,
+      "scene": 2
+    },
+    {
+      "texte": "les",
+      "debut": 18.11,
+      "fin": 18.19,
+      "scene": 2
+    },
+    {
+      "texte": "chaussures",
+      "debut": 18.23,
+      "fin": 18.59,
+      "scene": 2
+    },
+    {
+      "texte": "les",
+      "debut": 18.67,
+      "fin": 18.75,
+      "scene": 2
+    },
+    {
+      "texte": "plus",
+      "debut": 18.87,
+      "fin": 18.990000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "lourdes",
+      "debut": 19.03,
+      "fin": 19.310000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "de",
+      "debut": 19.39,
+      "fin": 19.44,
+      "scene": 2
+    },
+    {
+      "texte": "la",
+      "debut": 19.470000000000002,
+      "fin": 19.55,
+      "scene": 2
+    },
+    {
+      "texte": "ville.",
+      "debut": 19.67,
+      "fin": 20.11,
+      "scene": 2
+    },
+    {
+      "texte": "Des",
+      "debut": 20.23,
+      "fin": 20.35,
+      "scene": 2
+    },
+    {
+      "texte": "semelles",
+      "debut": 20.43,
+      "fin": 20.67,
+      "scene": 2
+    },
+    {
+      "texte": "en",
+      "debut": 20.75,
+      "fin": 20.830000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "fonte.",
+      "debut": 20.91,
+      "fin": 21.470000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "Je",
+      "debut": 21.51,
+      "fin": 21.560000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "ne",
+      "debut": 21.630000000000003,
+      "fin": 21.680000000000003,
+      "scene": 2
+    },
+    {
+      "texte": "l'ai",
+      "debut": 21.683,
+      "fin": 21.87,
+      "scene": 2
+    },
+    {
+      "texte": "jamais",
+      "debut": 21.95,
+      "fin": 22.19,
+      "scene": 2
+    },
+    {
+      "texte": "vue",
+      "debut": 22.27,
+      "fin": 22.35,
+      "scene": 2
+    },
+    {
+      "texte": "décoller",
+      "debut": 22.43,
+      "fin": 22.75,
+      "scene": 2
+    },
+    {
+      "texte": "d'un",
+      "debut": 22.830000000000002,
+      "fin": 22.990000000000002,
+      "scene": 2
+    },
+    {
+      "texte": "centimètre.",
+      "debut": 23.11,
+      "fin": 23.87,
+      "scene": 2
+    },
+    {
+      "texte": "Même",
+      "debut": 23.91,
+      "fin": 24.11,
+      "scene": 2
+    },
+    {
+      "texte": "pas",
+      "debut": 24.150000000000002,
+      "fin": 24.200000000000003,
+      "scene": 2
+    },
+    {
+      "texte": "à",
+      "debut": 24.23,
+      "fin": 24.28,
+      "scene": 2
+    },
+    {
+      "texte": "mes",
+      "debut": 24.35,
+      "fin": 24.43,
+      "scene": 2
+    },
+    {
+      "texte": "anniversaires.",
+      "debut": 24.51,
+      "fin": 25.39,
+      "scene": 2
+    },
+    {
+      "texte": "Je",
+      "debut": 25.43,
+      "fin": 25.48,
+      "scene": 3
+    },
+    {
+      "texte": "croyais",
+      "debut": 25.51,
+      "fin": 25.71,
+      "scene": 3
+    },
+    {
+      "texte": "qu'elle",
+      "debut": 25.75,
+      "fin": 25.87,
+      "scene": 3
+    },
+    {
+      "texte": "n'était",
+      "debut": 25.91,
+      "fin": 26.19,
+      "scene": 3
+    },
+    {
+      "texte": "jamais",
+      "debut": 26.27,
+      "fin": 26.43,
+      "scene": 3
+    },
+    {
+      "texte": "heureuse.",
+      "debut": 26.55,
+      "fin": 27.23,
+      "scene": 3
+    },
+    {
+      "texte": "À",
+      "debut": 27.310000000000002,
+      "fin": 27.39,
+      "scene": 3
+    },
+    {
+      "texte": "cause",
+      "debut": 27.470000000000002,
+      "fin": 27.55,
+      "scene": 3
+    },
+    {
+      "texte": "de",
+      "debut": 27.630000000000003,
+      "fin": 27.71,
+      "scene": 3
+    },
+    {
+      "texte": "moi,",
+      "debut": 27.75,
+      "fin": 27.897000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "peut-être.",
+      "debut": 27.923000000000002,
+      "fin": 28.75,
+      "scene": 3
+    },
+    {
+      "texte": "Le",
+      "debut": 28.790000000000003,
+      "fin": 28.840000000000003,
+      "scene": 3
+    },
+    {
+      "texte": "soir",
+      "debut": 28.91,
+      "fin": 29.07,
+      "scene": 3
+    },
+    {
+      "texte": "de",
+      "debut": 29.11,
+      "fin": 29.16,
+      "scene": 3
+    },
+    {
+      "texte": "la",
+      "debut": 29.19,
+      "fin": 29.240000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "fête",
+      "debut": 29.310000000000002,
+      "fin": 29.470000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "de",
+      "debut": 29.51,
+      "fin": 29.560000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "la",
+      "debut": 29.59,
+      "fin": 29.64,
+      "scene": 3
+    },
+    {
+      "texte": "ville,",
+      "debut": 29.71,
+      "fin": 30.19,
+      "scene": 3
+    },
+    {
+      "texte": "tout",
+      "debut": 30.27,
+      "fin": 30.35,
+      "scene": 3
+    },
+    {
+      "texte": "le",
+      "debut": 30.39,
+      "fin": 30.44,
+      "scene": 3
+    },
+    {
+      "texte": "monde",
+      "debut": 30.470000000000002,
+      "fin": 30.59,
+      "scene": 3
+    },
+    {
+      "texte": "flottait",
+      "debut": 30.67,
+      "fin": 30.990000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "un",
+      "debut": 31.03,
+      "fin": 31.080000000000002,
+      "scene": 3
+    },
+    {
+      "texte": "peu.",
+      "debut": 31.150000000000002,
+      "fin": 31.630000000000003,
+      "scene": 3
+    },
+    {
+      "texte": "Elle,",
+      "debut": 31.71,
+      "fin": 32.19,
+      "scene": 3
+    },
+    {
+      "texte": "elle",
+      "debut": 32.269999999999996,
+      "fin": 32.349999999999994,
+      "scene": 3
+    },
+    {
+      "texte": "restait",
+      "debut": 32.47,
+      "fin": 32.75,
+      "scene": 3
+    },
+    {
+      "texte": "collée",
+      "debut": 32.83,
+      "fin": 32.989999999999995,
+      "scene": 3
+    },
+    {
+      "texte": "au",
+      "debut": 33.029999999999994,
+      "fin": 33.07999999999999,
+      "scene": 3
+    },
+    {
+      "texte": "sol.",
+      "debut": 33.15,
+      "fin": 33.71,
+      "scene": 3
+    },
+    {
+      "texte": "Alors",
+      "debut": 33.79,
+      "fin": 33.949999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "j'ai",
+      "debut": 33.989999999999995,
+      "fin": 34.11,
+      "scene": 4
+    },
+    {
+      "texte": "voulu",
+      "debut": 34.137,
+      "fin": 34.269999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "savoir",
+      "debut": 34.39,
+      "fin": 34.589999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "ce",
+      "debut": 34.629999999999995,
+      "fin": 34.67999999999999,
+      "scene": 4
+    },
+    {
+      "texte": "que",
+      "debut": 34.71,
+      "fin": 34.76,
+      "scene": 4
+    },
+    {
+      "texte": "ça",
+      "debut": 34.83,
+      "fin": 34.91,
+      "scene": 4
+    },
+    {
+      "texte": "faisait.",
+      "debut": 34.949999999999996,
+      "fin": 35.55,
+      "scene": 4
+    },
+    {
+      "texte": "J'ai",
+      "debut": 35.589999999999996,
+      "fin": 35.71,
+      "scene": 4
+    },
+    {
+      "texte": "enlevé",
+      "debut": 35.75,
+      "fin": 35.949999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "mes",
+      "debut": 35.989999999999995,
+      "fin": 36.03999999999999,
+      "scene": 4
+    },
+    {
+      "texte": "chaussures.",
+      "debut": 36.11,
+      "fin": 36.83,
+      "scene": 4
+    },
+    {
+      "texte": "Je",
+      "debut": 36.87,
+      "fin": 36.919999999999995,
+      "scene": 4
+    },
+    {
+      "texte": "suis",
+      "debut": 36.989999999999995,
+      "fin": 37.15,
+      "scene": 4
+    },
+    {
+      "texte": "monté",
+      "debut": 37.269999999999996,
+      "fin": 37.629999999999995,
+      "scene": 4
+    },
+    {
+      "texte": "au-dessus",
+      "debut": 37.669999999999995,
+      "fin": 38.029999999999994,
+      "scene": 4
+    },
+    {
+      "texte": "des",
+      "debut": 38.11,
+      "fin": 38.19,
+      "scene": 4
+    },
+    {
+      "texte": "toits,",
+      "debut": 38.23,
+      "fin": 38.589999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "plus",
+      "debut": 38.71,
+      "fin": 38.83,
+      "scene": 4
+    },
+    {
+      "texte": "haut",
+      "debut": 38.857,
+      "fin": 38.91,
+      "scene": 4
+    },
+    {
+      "texte": "que",
+      "debut": 38.989999999999995,
+      "fin": 39.07,
+      "scene": 4
+    },
+    {
+      "texte": "l'horloge,",
+      "debut": 39.096999999999994,
+      "fin": 39.71,
+      "scene": 4
+    },
+    {
+      "texte": "plus",
+      "debut": 39.83,
+      "fin": 39.949999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "haut",
+      "debut": 40.003,
+      "fin": 40.11,
+      "scene": 4
+    },
+    {
+      "texte": "que",
+      "debut": 40.15,
+      "fin": 40.199999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "les",
+      "debut": 40.269999999999996,
+      "fin": 40.349999999999994,
+      "scene": 4
+    },
+    {
+      "texte": "oiseaux.",
+      "debut": 40.43,
+      "fin": 41.07,
+      "scene": 4
+    },
+    {
+      "texte": "Impossible",
+      "debut": 41.39,
+      "fin": 41.71,
+      "scene": 4
+    },
+    {
+      "texte": "de",
+      "debut": 41.79,
+      "fin": 41.839999999999996,
+      "scene": 4
+    },
+    {
+      "texte": "redescendre.",
+      "debut": 41.87,
+      "fin": 42.75,
+      "scene": 4
+    },
+    {
+      "texte": "En",
+      "debut": 42.79,
+      "fin": 42.839999999999996,
+      "scene": 5
+    },
+    {
+      "texte": "bas,",
+      "debut": 42.91,
+      "fin": 43.309999999999995,
+      "scene": 5
+    },
+    {
+      "texte": "ma",
+      "debut": 43.39,
+      "fin": 43.47,
+      "scene": 5
+    },
+    {
+      "texte": "mère",
+      "debut": 43.51,
+      "fin": 43.629999999999995,
+      "scene": 5
+    },
+    {
+      "texte": "a",
+      "debut": 43.71,
+      "fin": 43.79,
+      "scene": 5
+    },
+    {
+      "texte": "délacé",
+      "debut": 43.87,
+      "fin": 44.269999999999996,
+      "scene": 5
+    },
+    {
+      "texte": "ses",
+      "debut": 44.349999999999994,
+      "fin": 44.51,
+      "scene": 5
+    },
+    {
+      "texte": "semelles",
+      "debut": 44.589999999999996,
+      "fin": 44.75,
+      "scene": 5
+    },
+    {
+      "texte": "de",
+      "debut": 44.83,
+      "fin": 44.91,
+      "scene": 5
+    },
+    {
+      "texte": "fonte.",
+      "debut": 44.989999999999995,
+      "fin": 45.55,
+      "scene": 5
+    },
+    {
+      "texte": "Et",
+      "debut": 45.589999999999996,
+      "fin": 45.63999999999999,
+      "scene": 5
+    },
+    {
+      "texte": "elle",
+      "debut": 45.71,
+      "fin": 45.79,
+      "scene": 5
+    },
+    {
+      "texte": "s'est",
+      "debut": 45.83,
+      "fin": 46.029999999999994,
+      "scene": 5
+    },
+    {
+      "texte": "envolée.",
+      "debut": 46.11,
+      "fin": 46.669999999999995,
+      "scene": 5
+    },
+    {
+      "texte": "Plus",
+      "debut": 46.79,
+      "fin": 46.91,
+      "scene": 5
+    },
+    {
+      "texte": "vite",
+      "debut": 46.989999999999995,
+      "fin": 47.15,
+      "scene": 5
+    },
+    {
+      "texte": "que",
+      "debut": 47.23,
+      "fin": 47.309999999999995,
+      "scene": 5
+    },
+    {
+      "texte": "tout",
+      "debut": 47.349999999999994,
+      "fin": 47.39999999999999,
+      "scene": 5
+    },
+    {
+      "texte": "le",
+      "debut": 47.43,
+      "fin": 47.48,
+      "scene": 5
+    },
+    {
+      "texte": "monde.",
+      "debut": 47.55,
+      "fin": 48.029999999999994,
+      "scene": 5
+    },
+    {
+      "texte": "Plus",
+      "debut": 48.11,
+      "fin": 48.19,
+      "scene": 5
+    },
+    {
+      "texte": "haut",
+      "debut": 48.349999999999994,
+      "fin": 48.51,
+      "scene": 5
+    },
+    {
+      "texte": "que",
+      "debut": 48.589999999999996,
+      "fin": 48.669999999999995,
+      "scene": 5
+    },
+    {
+      "texte": "moi.",
+      "debut": 48.75,
+      "fin": 49.23,
+      "scene": 5
+    },
+    {
+      "texte": "Elle",
+      "debut": 49.269999999999996,
+      "fin": 49.349999999999994,
+      "scene": 5
+    },
+    {
+      "texte": "m'a",
+      "debut": 49.39,
+      "fin": 49.47,
+      "scene": 5
+    },
+    {
+      "texte": "attrapé",
+      "debut": 49.55,
+      "fin": 49.949999999999996,
+      "scene": 5
+    },
+    {
+      "texte": "juste",
+      "debut": 50.11,
+      "fin": 50.43,
+      "scene": 5
+    },
+    {
+      "texte": "sous",
+      "debut": 50.51,
+      "fin": 50.589999999999996,
+      "scene": 5
+    },
+    {
+      "texte": "les",
+      "debut": 50.629999999999995,
+      "fin": 50.67999999999999,
+      "scene": 5
+    },
+    {
+      "texte": "nuages.",
+      "debut": 50.75,
+      "fin": 51.47,
+      "scene": 5
+    },
+    {
+      "texte": "Elle",
+      "debut": 51.51,
+      "fin": 51.589999999999996,
+      "scene": 6
+    },
+    {
+      "texte": "n'était",
+      "debut": 51.629999999999995,
+      "fin": 51.87,
+      "scene": 6
+    },
+    {
+      "texte": "pas",
+      "debut": 51.91,
+      "fin": 51.959999999999994,
+      "scene": 6
+    },
+    {
+      "texte": "triste.",
+      "debut": 52.029999999999994,
+      "fin": 52.669999999999995,
+      "scene": 6
+    },
+    {
+      "texte": "Depuis",
+      "debut": 52.75,
+      "fin": 52.91,
+      "scene": 6
+    },
+    {
+      "texte": "ma",
+      "debut": 52.949999999999996,
+      "fin": 52.99999999999999,
+      "scene": 6
+    },
+    {
+      "texte": "naissance,",
+      "debut": 53.23,
+      "fin": 53.629999999999995,
+      "scene": 6
+    },
+    {
+      "texte": "elle",
+      "debut": 53.71,
+      "fin": 53.79,
+      "scene": 6
+    },
+    {
+      "texte": "était",
+      "debut": 53.91,
+      "fin": 54.029999999999994,
+      "scene": 6
+    },
+    {
+      "texte": "trop",
+      "debut": 54.07,
+      "fin": 54.269999999999996,
+      "scene": 6
+    },
+    {
+      "texte": "heureuse",
+      "debut": 54.349999999999994,
+      "fin": 54.669999999999995,
+      "scene": 6
+    },
+    {
+      "texte": "pour",
+      "debut": 54.75,
+      "fin": 54.83,
+      "scene": 6
+    },
+    {
+      "texte": "rester",
+      "debut": 54.91,
+      "fin": 55.15,
+      "scene": 6
+    },
+    {
+      "texte": "au",
+      "debut": 55.19,
+      "fin": 55.239999999999995,
+      "scene": 6
+    },
+    {
+      "texte": "sol.",
+      "debut": 55.309999999999995,
+      "fin": 55.79,
+      "scene": 6
+    },
+    {
+      "texte": "Elle",
+      "debut": 55.83,
+      "fin": 55.949999999999996,
+      "scene": 6
+    },
+    {
+      "texte": "portait",
+      "debut": 56.029999999999994,
+      "fin": 56.269999999999996,
+      "scene": 6
+    },
+    {
+      "texte": "la",
+      "debut": 56.349999999999994,
+      "fin": 56.43,
+      "scene": 6
+    },
+    {
+      "texte": "fonte",
+      "debut": 56.51,
+      "fin": 56.83,
+      "scene": 6
+    },
+    {
+      "texte": "pour",
+      "debut": 56.91,
+      "fin": 57.07,
+      "scene": 6
+    },
+    {
+      "texte": "ne",
+      "debut": 57.15,
+      "fin": 57.23,
+      "scene": 6
+    },
+    {
+      "texte": "jamais",
+      "debut": 57.39,
+      "fin": 57.629999999999995,
+      "scene": 6
+    },
+    {
+      "texte": "s'envoler",
+      "debut": 57.71,
+      "fin": 58.029999999999994,
+      "scene": 6
+    },
+    {
+      "texte": "loin",
+      "debut": 58.11,
+      "fin": 58.269999999999996,
+      "scene": 6
+    },
+    {
+      "texte": "de",
+      "debut": 58.309999999999995,
+      "fin": 58.35999999999999,
+      "scene": 6
+    },
+    {
+      "texte": "moi.",
+      "debut": 58.43,
+      "fin": 58.91,
+      "scene": 6
+    },
+    {
+      "texte": "Ce",
+      "debut": 58.949999999999996,
+      "fin": 58.99999999999999,
+      "scene": 7
+    },
+    {
+      "texte": "soir-là,",
+      "debut": 59.07,
+      "fin": 59.71,
+      "scene": 7
+    },
+    {
+      "texte": "toute",
+      "debut": 59.763,
+      "fin": 59.87,
+      "scene": 7
+    },
+    {
+      "texte": "la",
+      "debut": 59.949999999999996,
+      "fin": 60.029999999999994,
+      "scene": 7
+    },
+    {
+      "texte": "ville",
+      "debut": 60.11,
+      "fin": 60.269999999999996,
+      "scene": 7
+    },
+    {
+      "texte": "nous",
+      "debut": 60.309999999999995,
+      "fin": 60.43,
+      "scene": 7
+    },
+    {
+      "texte": "a",
+      "debut": 60.47,
+      "fin": 60.519999999999996,
+      "scene": 7
+    },
+    {
+      "texte": "regardés",
+      "debut": 60.589999999999996,
+      "fin": 60.989999999999995,
+      "scene": 7
+    },
+    {
+      "texte": "flotter",
+      "debut": 61.07,
+      "fin": 61.39,
+      "scene": 7
+    },
+    {
+      "texte": "ensemble",
+      "debut": 61.629999999999995,
+      "fin": 61.87,
+      "scene": 7
+    },
+    {
+      "texte": "au-dessus",
+      "debut": 62.029999999999994,
+      "fin": 62.43,
+      "scene": 7
+    },
+    {
+      "texte": "des",
+      "debut": 62.47,
+      "fin": 62.519999999999996,
+      "scene": 7
+    },
+    {
+      "texte": "toits.",
+      "debut": 62.589999999999996,
+      "fin": 63.309999999999995,
+      "scene": 7
+    },
+    {
+      "texte": "Tu",
+      "debut": 63.39,
+      "fin": 63.47,
+      "scene": 8
+    },
+    {
+      "texte": "survivras",
+      "debut": 63.55,
+      "fin": 63.87,
+      "scene": 8
+    },
+    {
+      "texte": "à",
+      "debut": 63.910000000000004,
+      "fin": 63.96,
+      "scene": 8
+    },
+    {
+      "texte": "la",
+      "debut": 63.99,
+      "fin": 64.04,
+      "scene": 8
+    },
+    {
+      "texte": "règle",
+      "debut": 64.11,
+      "fin": 64.27000000000001,
+      "scene": 8
+    },
+    {
+      "texte": "n°12",
+      "debut": 64.35000000000001,
+      "fin": 64.83,
+      "scene": 8
+    },
+    {
+      "texte": "?",
+      "debut": 65.15,
+      "fin": 65.203,
+      "scene": 8
+    },
+    {
+      "texte": "Abonne-toi,",
+      "debut": 65.257,
+      "fin": 65.95,
+      "scene": 8
+    },
+    {
+      "texte": "rendez-vous",
+      "debut": 66.03,
+      "fin": 66.35000000000001,
+      "scene": 8
+    },
+    {
+      "texte": "demain.",
+      "debut": 66.43,
+      "fin": 66.91000000000001,
+      "scene": 8
+    },
+    {
+      "texte": "Et",
+      "debut": 66.99000000000001,
+      "fin": 67.07000000000001,
+      "scene": 8
+    },
+    {
+      "texte": "toi,",
+      "debut": 67.15,
+      "fin": 67.47,
+      "scene": 8
+    },
+    {
+      "texte": "tu",
+      "debut": 67.55000000000001,
+      "fin": 67.63000000000001,
+      "scene": 8
+    },
+    {
+      "texte": "enlèverais",
+      "debut": 67.67,
+      "fin": 67.95,
+      "scene": 8
+    },
+    {
+      "texte": "tes",
+      "debut": 67.99000000000001,
+      "fin": 68.04,
+      "scene": 8
+    },
+    {
+      "texte": "chaussures",
+      "debut": 68.11,
+      "fin": 68.43,
+      "scene": 8
+    },
+    {
+      "texte": "?",
+      "debut": 68.55000000000001,
+      "fin": 68.75,
+      "scene": 8
+    }
+  ],
+  "scenes": [
+    {
+      "debut": 0,
+      "fin": 6.91
+    },
+    {
+      "debut": 6.91,
+      "fin": 16.71
+    },
+    {
+      "debut": 16.71,
+      "fin": 25.43
+    },
+    {
+      "debut": 25.43,
+      "fin": 33.79
+    },
+    {
+      "debut": 33.79,
+      "fin": 42.79
+    },
+    {
+      "debut": 42.79,
+      "fin": 51.51
+    },
+    {
+      "debut": 51.51,
+      "fin": 58.949999999999996
+    },
+    {
+      "debut": 58.949999999999996,
+      "fin": 63.39
+    },
+    {
+      "debut": 63.39,
+      "fin": 69.25
+    }
+  ],
+  "voix": "histoires/regle-plomb.mp3"
+}
