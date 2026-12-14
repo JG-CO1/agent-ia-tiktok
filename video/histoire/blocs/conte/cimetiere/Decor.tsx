@@ -119,10 +119,10 @@ const Lumieres: React.FC<{ d: DonneesC; T: number; cam: V3; look: V3 }> = ({ d, 
       <AmbianceCine ciel={hemi.c} sol={hemi.s} i={hemi.i} />
       <EnvCine i={env} />
       <SoleilCine pos={xK(pos)} cible={xK(foyer)} couleur={coulS} i={iS} zone={24 * K} portee={120 * K} rayon={nuit ? 3.2 : 2.4} />
-      <Torche p={xK(lt.p)} dir={lt.dir} i={lt.on * 70 * K2} />
+      <Torche p={xK(lt.p)} dir={lt.dir} i={lt.on * 12 * K2} />
       <pointLight position={xK([0, 3.6, CHAP.z1 + 1.4])} color="#FFB870" intensity={22 * vit * K2} distance={12 * K} decay={2} />
-      <pointLight position={xK([1.6, 2.2, CHAP.z0 - 1.6])} color="#FFB870" intensity={(14 * vit + 36 * porte * (nuit ? 1 : 0.4)) * K2} distance={12 * K} decay={2} />
-      <pointLight position={xK(lf ?? [0, -50, 0])} color="#FFC47A" intensity={lf ? 16 * K2 : 0} distance={10 * K} decay={2} />
+      <pointLight position={xK([1.6, 2.0, CHAP.z0 + 1.0])} color="#FFB870" intensity={(5 * vit + 6 * porte) * K2} distance={12 * K} decay={2} />
+      <pointLight position={xK(lf ?? [0, -50, 0])} color="#FFC47A" intensity={lf ? 8 * K2 : 0} distance={10 * K} decay={2} />
       <pointLight position={xK([cl.p[0], cl.p[1] + 0.4, cl.p[2] + 0.6])} color="#FFD27A" intensity={(nuit ? 14 : 5) * cl.v * K2} distance={7 * K} decay={2} />
       <pointLight position={xK([ln[0], ln[1] + 0.2, ln[2] + 0.4])} color="#FFC870" intensity={(nuit ? 7 : per === "soir" ? 3 * s : 0) * K2} distance={7 * K} decay={2} />
     </>

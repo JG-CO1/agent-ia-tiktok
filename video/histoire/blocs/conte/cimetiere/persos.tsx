@@ -283,6 +283,6 @@ export function lanterneObjet(L: Liste, p: V3, ry: number): void {
   bx(L, [0, 0.3, 0], [0.36, 0.08, 0.36], "#1E1E22", "metal", undefined, M);
   bx(L, [0, 0.4, 0], [0.2, 0.1, 0.2], "#1E1E22", "metal", undefined, M);
   for (const [x, z] of [[-0.15, -0.15], [0.15, -0.15], [-0.15, 0.15], [0.15, 0.15]]) bx(L, [x, 0, z], [0.04, 0.56, 0.04], "#1E1E22", "metal", undefined, M);
-  bx(L, [0, 0, 0], [0.26, 0.5, 0.26], "#FFC870", "lum", undefined, M, 2.4);
+  bx(L, [0, 0, 0], [0.26, 0.5, 0.26], "#FFC870", "lum", undefined, M, 1.5);
   bx(L, [0, 0.52, 0], [0.03, 0.16, 0.24], "#2A2A2E", "metal", undefined, M);
 }

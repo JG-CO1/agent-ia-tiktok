@@ -191,7 +191,7 @@ type Pal = Amb;
 const JOUR: Pal = { zen: "#3A86D8", mil: "#8CC2EE", hor: "#FFE4BE", sol: nrm([-0.55, 0.62, 0.56]), solC: "#FFE2AE", solI: 3.0, halo: 0.7, disque: 4, nuit: 0, nuages: 0.3, hemiC: "#D2E8FF", hemiS: "#8E7A5E", hemiI: 0.95, envI: 0.42, brume: ["#F0DCC0", 110, 520], nuageC: "#FFFFFF", nuageO: "#E8D4C8" };
 const CREP: Pal = { zen: "#46408E", mil: "#E2809E", hor: "#FFB274", sol: nrm([-0.97, 0.13, 0.2]), solC: "#FF9E64", solI: 2.3, halo: 1.4, disque: 6, nuit: 0.05, nuages: 0.55, hemiC: "#F4AEC2", hemiS: "#5E4258", hemiI: 0.88, envI: 0.34, brume: ["#E8A0A4", 100, 480], nuageC: "#FFC2C8", nuageO: "#B87090" };
 const VIOLET: Pal = { zen: "#22185A", mil: "#6A3E9C", hor: "#E87CAA", sol: nrm([-0.98, 0.07, 0.18]), solC: "#FF8EB4", solI: 1.3, halo: 1.0, disque: 0, nuit: 0.3, nuages: 0.45, hemiC: "#A07ED4", hemiS: "#3A2A4A", hemiI: 0.82, envI: 0.28, brume: ["#8A62A8", 110, 520], nuageC: "#FFB4CE", nuageO: "#7A4C8E" };
-const NUIT: Pal = { zen: "#080A26", mil: "#181C4A", hor: "#3A3876", sol: nrm([0.42, 0.62, -0.5]), solC: "#BCC8F2", solI: 0.9, halo: 0.35, disque: 1.6, nuit: 1, nuages: 0.15, hemiC: "#4C5694", hemiS: "#17151F", hemiI: 0.62, envI: 0.2, brume: ["#1C2046", 110, 520], nuageC: "#6E6AA8", nuageO: "#2A2A52" };
+const NUIT: Pal = { zen: "#080A26", mil: "#181C4A", hor: "#3A3876", sol: nrm([0.42, 0.62, -0.5]), solC: "#BCC8F2", solI: 0.9, halo: 0.35, disque: 1.6, nuit: 1, nuages: 0.15, hemiC: "#4C5694", hemiS: "#17151F", hemiI: 0.62, envI: 0.2, brume: ["#1C2046", 70, 300], nuageC: "#6E6AA8", nuageO: "#2A2A52" };
 const hx = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 export const melC = (a: string, b: string, k: number) => "#" + hx(a).map((v, i) => Math.round(v + (hx(b)[i] - v) * borne(k)).toString(16).padStart(2, "0")).join("");
 function melPal(a: Pal, b: Pal, k: number): Pal {
@@ -293,7 +293,7 @@ const plus = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 export function acteurs(d: DonneesP, T: number, fb = false): Act[] {
   if (fb) return souvenir(d, T);
   const e = E(d);
-  if (T < e.s3) return [...passants(d, T, 0), ...enfantVolant(d, T), ...anniversaire(d, T), ...maries(d, T), ...voisin(d, T)];
+  if (T < e.s3) return [...passants(d, T, 0), ...enfantVolant(d, T), ...(T >= e.s2 - 0.1 ? [...anniversaire(d, T), ...maries(d, T)] : []), ...voisin(d, T)];
   if (T < e.s4) return [...passants(d, T, 1), ...rue(d, T), ...voisin(d, T)];
   if (T < e.s7) return [...fete(d, T), ...famille(d, T)];
   return [...foule(d, T), ...ensemble(d, T)];
@@ -302,12 +302,12 @@ export const acteur = (d: DonneesP, T: number, id: string, fb = false): Act | un
 
 // ------------------------------------------------------------------ Figurants qui marchent LOURD (scènes 1 à 3)
 const MARCHEURS: Array<{ pts: Array<[number, number]>; v: number; vit: number }> = [
-  { pts: [[-16, 12.2], [16, 12.2]], v: 1, vit: 0.85 },
-  { pts: [[15.5, -1.5], [-6.5, -3.0]], v: 2, vit: 0.8 },
-  { pts: [[6.6, 13.2], [6.4, -11]], v: 3, vit: 0.75 },
-  { pts: [[-15, -14], [15, -14.4]], v: 4, vit: 0.8 },
-  { pts: [[1.5, 13.4], [-1.6, 2.6], [-12.5, -4.2]], v: 5, vit: 0.85 },
-  { pts: [[-2.5, -12.5], [-8.5, -6], [-16, -5]], v: 6, vit: 0.7 },
+  { pts: [[-16, 9.2], [16, 9.6]], v: 1, vit: 1.40 },
+  { pts: [[15.5, -1.5], [-6.5, -3.0]], v: 2, vit: 1.32 },
+  { pts: [[6.6, 13.2], [6.4, -11]], v: 3, vit: 1.24 },
+  { pts: [[-15, -14], [15, -14.4]], v: 4, vit: 1.32 },
+  { pts: [[1.5, 13.4], [-1.6, 2.6], [-12.5, -4.2]], v: 5, vit: 1.40 },
+  { pts: [[-2.5, -12.5], [-8.5, -6], [-16, -5]], v: 6, vit: 1.15 },
 ];
 /** Position d'un marcheur sur sa ligne (aller simple en boucle). */
 function surLigne(pts: Array<[number, number]>, u: number): { x: number; z: number; ry: number } | null {
@@ -330,7 +330,7 @@ function passants(d: DonneesP, T: number, scene: number): Act[] {
     if (u < 0 || u > l) return;
     const q = surLigne(m.pts, u);
     if (!q) return;
-    out.push({ id: `pa${i}`, role: "passant", v: m.v + scene * 6, p: [q.x, 0, q.z], ry: q.ry, pose: tete(lourd(u * 2.3, 0.95), 0.2 * Math.sin(T * 0.7 + i), 0.05), face: F("normal", "plat", alea(i) > 0.5 ? "pince" : "ferme"), ouv: 0 });
+    out.push({ id: `pa${i}`, role: "passant", v: m.v + scene * 6, p: [q.x, 0, q.z], ry: q.ry, pose: tete(lourd(u * 2.8, 0.95), 0.2 * Math.sin(T * 0.7 + i), 0.05), face: F("normal", "plat", alea(i) > 0.5 ? "pince" : "ferme"), ouv: 0 });
   });
   return out;
 }
@@ -359,7 +359,7 @@ export function pasMarcheurs(d: DonneesP): Array<{ t: number; id: string }> {
     for (let k = 1; k < m.pts.length; k++) l += Math.hypot(m.pts[k][0] - m.pts[k - 1][0], m.pts[k][1] - m.pts[k - 1][1]);
     const ph = (scene: number) => (T: number) => {
       const u = (((T + i * 9.1 + scene * 4.3) * m.vit) % (l + 5)) - 2;
-      return u < 0 || u > l ? null : u * 2.3;
+      return u < 0 || u > l ? null : u * 2.8;
     };
     for (const t of contacts(ph(0), 0, e.s3)) out.push({ t, id: `pa${i}` });
     for (const t of contacts(ph(1), e.s3, e.s4)) out.push({ t, id: `pa${i}` });
@@ -397,7 +397,7 @@ export const MAMAN1: V3 = [13.6, 0, 7.6];
 export function volEnfant1(d: DonneesP, T: number): number {
   const e = E(d);
   const bob = 0.12 * Math.sin(T * 3.1);
-  return Math.max(0, courbe([[e.decolle1 - 0.15, 0], [e.decolle1 + 0.9, 2.6], [e.haut1, 3.5], [e.attrape1 + 0.15, 2.3], [e.sol1, 0.0]], T) + (T > e.decolle1 && T < e.attrape1 ? bob : 0));
+  return Math.max(0, courbe([[e.decolle1 - 0.15, 0], [e.decolle1 + 0.9, 1.9], [e.haut1, 2.5], [e.attrape1 + 0.15, 1.6], [e.sol1, 0.0]], T) + (T > e.decolle1 && T < e.attrape1 ? bob : 0));
 }
 function enfantVolant(d: DonneesP, T: number): Act[] {
   const e = E(d);
@@ -464,7 +464,7 @@ function maries(d: DonneesP, T: number): Act[] {
   out.push({ id: "marie", role: "marie", v: 0, p: plus(c, [-cote[0], 0.15, -cote[2]]), ry, pose: tete(pm, -0.3, -0.05), face: F("joie", "doux", "rire", [0, 0], ["joues"]), ouv: rit(T, 0), eti: 0.6, corde: att });
   out.push({ id: "mariee", role: "mariee", v: 0, p: plus(c, cote), ry, pose: tete(pf, 0.3, -0.05), face: F("joie", "doux", "rire", [0, 0], ["joues", "cils"]), ouv: rit(T, 2), eti: 0.6, corde: att });
   // les invités en bas : ils lèvent la tête, applaudissent
-  const INV: Array<[number, number]> = [[8.0, 5.6], [9.6, 6.6], [12.6, 5.6], [7.4, 3.2]];
+  const INV: Array<[number, number]> = [[9.0, -0.4], [11.4, -1.0], [14.0, 1.2], [14.4, 4.8]];
   INV.forEach(([x, z], i) => {
     const cl = Math.abs(Math.sin(T * 6 + i * 1.3));
     out.push({ id: `inv${i}`, role: "passant", v: 40 + i, p: [x, 0, z], ry: vers([x, 0, z], c), pose: tete(bras(debout(T, i + 2), H.clap(cl), H.clap(cl)), 0, -0.45), face: F("joie", "doux", "sourire", [0, -0.5], ["joues"]), ouv: 0 });
@@ -554,7 +554,7 @@ function rue(d: DonneesP, T: number): Act[] {
   out.push({ id: "fils", role: "fils", v: 0, p: pf, ry: arret ? vers(pf, m.p) : m.ry, ech: 0.8, pose: tete(m.vit > 0 ? lourd(m.phase + 1.2, 0.9) : debout(T, 1), m.vit > 0 ? 0.6 : 0, -0.05), face: F("normal", "doux", "sourire", [0.4, -0.2]), ouv: 0 });
   // « Je ne l'ai jamais vue décoller » : autour d'elle, un couple éclate de rire et décolle de quelques dizaines de centimètres
   if (T > e.jamais3 - 0.4) {
-    const RIEURS: Array<[number, number, number]> = [[-2.9, 5.4, 0], [-2.1, 10.2, 1], [2.5, 4.8, 2]];
+    const RIEURS: Array<[number, number, number]> = [[-2.6, 5.6, 0], [3.2, 5.4, 1], [1.6, 10.6, 2]];
     RIEURS.forEach(([x, z, i]) => {
       const lev = (0.35 + 0.25 * i) * k01(T, e.jamais3 + 0.1 * i, e.jamais3 + 0.8 + 0.1 * i) + 0.08 * Math.sin(T * 2.5 + i);
       const po = bras(flotte(T, i, 0.6), H.ventre(Math.abs(Math.sin(T * 9 + i))), H.ventre(Math.abs(Math.sin(T * 9 + i))));
@@ -577,8 +577,8 @@ function souvenir(d: DonneesP, T: number): Act[] {
   out.push({ id: "mere", role: "mere", v: 0, p: [tx + 2.0, 0, tz - 0.6], ry: -1.0, pose: tete(bras(debout(T, 5), H.jointes(), H.jointes()), 0.25, 0.08), face: F("normal", "doux", "doux", [-0.3, 0.2]), ouv: 0, pieds: "fonte" });
   // les invités flottent autour (attachés aux chaises)
   const INV: Array<[number, number, number, number]> = dix
-    ? [[-1.9, 0.2, 1.3, 0], [-1.6, 1.6, 0.9, 1], [1.2, 2.0, 1.6, 2], [-0.4, -2.6, 1.9, 3], [2.4, -2.4, 1.2, 4]]
-    : [[-1.8, 0.6, 1.0, 5], [-1.4, 1.9, 1.5, 6], [1.0, 2.2, 1.2, 7], [0.2, -2.8, 1.7, 8]];
+    ? [[-1.9, 0.2, 1.3, 0], [-2.4, 1.0, 0.9, 1], [-2.6, -1.4, 2.2, 2], [-0.4, -2.6, 1.9, 3], [2.4, -2.4, 1.2, 4]]
+    : [[-1.8, 0.6, 1.0, 5], [-2.4, 1.4, 1.5, 6], [-1.0, -2.6, 1.2, 7], [0.2, -2.8, 1.7, 8]];
   INV.forEach(([dx, dz, y, i]) => {
     const p: V3 = [tx + dx, y + 0.15 * Math.sin(T * 2 + i), tz + dz];
     const enfant = i % 2 === 1;
@@ -613,7 +613,7 @@ export function fete(d: DonneesP, T: number): Act[] {
   const souf = 0.5 + 0.5 * Math.sin(T * 3.2);
   out.push({ id: "accord", role: "accordeon", v: 0, p: pa, ry: 0.5 + 0.2 * Math.sin(T * 0.9), pose: tete(bras({ ...flotte(T, 3, 0.5), roulis: 0.1 * Math.sin(T * 3.2) }, H.accordeon(souf, 1), H.accordeon(souf, -1)), 0.2 * Math.sin(T * 1.6), -0.1 * leve), face: F("joie", "doux", "sourire", [0, 0], ["moustache", "joues"]), ouv: 0, tient: "accordeon", eti: 0.3 });
   // des enfants avec des ballons, qui flottent un peu plus haut
-  [[-6.6, 2.4], [6.8, 2.8], [0.8, 6.4]].forEach(([x, z], i) => {
+  [[-6.6, 2.4], [6.8, 2.8], [-1.2, -3.6]].forEach(([x, z], i) => {
     const p: V3 = [x + 0.4 * Math.sin(T * 0.7 + i), 1.0 + 0.4 * alea(i + 9) + 0.2 * Math.sin(T * 1.8 + i), z];
     out.push({ id: `kf${i}`, role: "enfant", v: 10 + i, p, ry: vers(p, leve > 0 ? cible : MERE_FETE) + 0.3, ech: 0.6, pose: tete(bras(flotte(T, i), leve > 0.5 ? H.pointeHaut() : H.joie(0.2 * Math.sin(T * 5 + i)), [-1.1, 0.3, -0.4]), 0, -0.6 * leve), face: F("joie", "haut", leve > 0.4 ? "o" : "rire", [0, 0], ["joues"]), ouv: rit(T, i), eti: 0.55, tient: "ballon", ballon: BALLONS[(i + 2) % BALLONS.length] });
   });
@@ -672,7 +672,7 @@ export function ryCouple(d: DonneesP, T: number): number {
 /** Le fils blotti contre la mère (pieds), la mère étant en `m` et tournée de `ry`. */
 function embrasse(fils: V3, ry: number): { mere: V3; fils: V3 } {
   const av: V3 = [Math.sin(ry) * 0.5, 0, Math.cos(ry) * 0.5];
-  return { fils, mere: [fils[0] - av[0], fils[1] + 0.2, fils[2] - av[2]] };
+  return { fils, mere: [fils[0] - av[0], fils[1] + 0.5, fils[2] - av[2]] };
 }
 /** Le couple après l'étreinte : sous les nuages (scènes 6-7), puis au-dessus des toits (scènes 8-9). */
 export function couple(d: DonneesP, T: number): { mere: V3; fils: V3; haut: boolean } {
@@ -686,7 +686,7 @@ export function couple(d: DonneesP, T: number): { mere: V3; fils: V3; haut: bool
   }
   // au-dessus des toits, côte à côte, ils se tiennent la main et dérivent lentement au-dessus de la place
   const u = T - e.s8;
-  const c: V3 = [-1.0 + 0.35 * u, 21.5 + 0.6 * Math.sin(u * 0.8), -3.0 - 0.15 * u];
+  const c: V3 = [-1.0 + 0.35 * u, 16.5 + 0.6 * Math.sin(u * 0.8), -3.0 - 0.15 * u];
   return { mere: [c[0] + 0.75, c[1] + 0.1, c[2]], fils: [c[0] - 0.75, c[1] - 0.1, c[2]], haut: false };
 }
 /** Chaussures du fils posées au pied du banc (après « J'ai enlevé mes chaussures ») ; sabots de fonte de la mère (après « fonte »). */

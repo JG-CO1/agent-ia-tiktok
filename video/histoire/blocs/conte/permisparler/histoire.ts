@@ -66,7 +66,7 @@ export const LAMPADAIRES: number[] = [-30, -7.2, 6.2, 16];
 export const ARBRES_RUE: number[] = [-36, 8.6, 22, 30];
 export const ARBRE_TEMPETE: V3 = [8.6, 0, -4.7];
 export const VOITURE: V3 = [9.0, 0, -1.9];
-export const NUAGE: V3 = [46, 19, 1.5];
+export const NUAGE: V3 = [-46, 19, 1.5];
 /** Plaque de rue « RUE DE LA PAROLE » (sur la façade, entre la boulangerie et le café). */
 export const PLAQUE_RUE: V3 = [-4.6, 5.4, -11.9];
 /** Hauteur de l'assise des bancs. */
@@ -243,9 +243,9 @@ export function contraventions(e: Ev): Contra[] {
     // la tempête (S8) : il verbalise tout ce qui l'entoure
     c("cvoit", "VERBALISÉ", "VOITURE BAVARDE", e.monde7, e.monde7 + 0.55, { k: "monde", p: [VOITURE[0] - 0.2, 0.95, VOITURE[2] + 1.03], r: [0, 0, 0.1] }, 1.15),
     c("clamp", "VERBALISÉ", "LUMIÈRE NON DÉCLARÉE", e.verbal, e.verbal + 0.45, { k: "monde", p: [LAMPADAIRES[2], 2.6, RUE.BN - 0.6 + 0.12], r: [0, 0, -0.08] }, 0.9),
-    c("crue", "VERBALISÉ", "LA RUE", e.rue7, e.rue7 + 0.5, { k: "monde", p: [PLAQUE_RUE[0], PLAQUE_RUE[1], RUE.FN + 0.42], r: [0, 0, 0.12] }, 1.3),
-    c("carbre", "VERBALISÉ", "LES ARBRES", e.arbres, e.arbres + 0.55, { k: "monde", p: [ARBRE_TEMPETE[0], 3.95, ARBRE_TEMPETE[2] + 1.27], r: [0, 0, -0.12] }, 1.1),
-    c("cnuage", "VERBALISÉ", "LES NUAGES", e.nuages, e.nuages + 1.1, { k: "monde", p: [NUAGE[0] - 2.85, NUAGE[1] - 1.0, NUAGE[2] - 1.6], r: [0, -PI / 2, 0.08] }, 7.0),
+    c("crue", "VERBALISÉ", "LA RUE", e.rue7 - 0.3, e.rue7 + 0.05, { k: "monde", p: [PLAQUE_RUE[0], PLAQUE_RUE[1], RUE.FN + 0.42], r: [0, 0, 0.12] }, 1.3),
+    c("carbre", "VERBALISÉ", "LES ARBRES", e.arbres - 0.25, e.arbres + 0.2, { k: "monde", p: [ARBRE_TEMPETE[0], 3.95, ARBRE_TEMPETE[2] + 1.27], r: [0, 0, -0.12] }, 1.1),
+    c("cnuage", "VERBALISÉ", "LES NUAGES", e.nuages - 0.3, e.nuages + 0.7, { k: "monde", p: [NUAGE[0] + 2.85, NUAGE[1] - 1.0, NUAGE[2] + 1.6], r: [0, PI / 2, 0.08] }, 7.0),
     // le twist : c'est le collègue qui verbalise le chef
     c("c50", "50 €", "PAROLE SANS PERMIS", e.cinquante, e.euros8 + 0.05, { k: "os", act: "policier", os: "tete", p: [0.03, 0.64, 0.45], r: [-0.05, 0, 0.12] }, 0.5, "collegue", e.vous8 + 0.4),
   ];
@@ -519,13 +519,14 @@ export function policier(d: DonneesB, T: number): Act {
       pose = { ...debout(T, 1), bg: [-0.95, -0.42, -1.2], bd: [-1.6 + 0.5 * fouet, 1.0 + 0.3 * fouet, -0.2], torse: -0.05 };
       gauche = "carnet";
     }
-    if (T >= e.nuages - 0.1) {
+    const n0 = e.nuages - 0.25; // le lancer coïncide avec l'envol de la contravention (déchirée à nuages − 0,3)
+    if (T >= n0 - 0.1) {
       // les nuages : il lance vers le ciel
-      const k = k01(T, e.nuages - 0.1, e.nuages + 0.1);
-      ry = melA(P.ry + (e.nuages - 0.1 - e.tout) * 7.0, viserA(P.p, NUAGE), k01(T, e.nuages - 0.12, e.nuages + 0.02));
+      const k = k01(T, n0 - 0.1, n0 + 0.1);
+      ry = melA(P.ry + (n0 - 0.1 - e.tout) * 7.0, viserA(P.p, NUAGE), k01(T, n0 - 0.12, n0 + 0.02));
       pose = { ...debout(T, 1), bg: [-0.95, -0.42, -1.2], bd: mixM([-1.6, 1.0, -0.2], [-3.0, 0.2, -0.1], k), torse: -0.18 * k };
       tangage = -0.7 * k;
-      y = 0.3 * k * (1 - k01(T, e.nuages + 0.3, e.nuages + 0.7));
+      y = 0.3 * k * (1 - k01(T, n0 + 0.3, n0 + 0.7));
     }
   }
   // ---- S9 : « Supprimé ?! » : il proteste… puis la contravention sur le front : il se fige et louche

@@ -116,8 +116,8 @@ function tombe(L: Liste, t: Tombe, avecCloche: boolean): void {
   if (petite) {
     // petite stèle d'enfant : socle, pierre arrondie, inscription « 12 MARS »
     bx(L, [0, 0.08, 0], [0.86, 0.16, 0.44], PIERRE_F, "lisse", undefined, M);
-    bx(L, [0, 0.47, 0], [0.62, 0.62, 0.18], "#BDB6A8", "lisse", undefined, M);
-    cy(L, [0, 0.78, 0], [0.62, 0.18, 0.62], "#BDB6A8", "lisse", [PI / 2, 0, 0], M);
+    bx(L, [0, 0.47, 0], [0.62, 0.62, 0.18], "#A39C8E", "mat", undefined, M);
+    cy(L, [0, 0.78, 0], [0.62, 0.18, 0.62], "#A39C8E", "mat", [PI / 2, 0, 0], M);
     pq(L, [0, 0.5, 0.15], [0.56, 0.56 / RATIO_PETITE], texPetite(), { M, rug: 0.75 });
     bx(L, [0, 0.07, 0.62], [0.7, 0.14, 0.8], PIERRE_F, "lisse", undefined, M);
     for (let i = 0; i < 6; i++) bx(L, [-0.3 + i * 0.12, 0.17, 0.4 + (i % 2) * 0.25], [0.06, 0.06, 0.06], "#5A7A3A", "mat", [0, i, 0], M);
@@ -244,14 +244,17 @@ export function decorFixe(): Liste {
     const z = 120 + alea(i * 7 + 2) * 90;
     maison(L, [x, -26, z], 4 + alea(i * 11) * 4, 3 + alea(i * 13) * 3, alea(i * 17) * PI, ["#D8CCB4", "#C8B89A", "#E0D4BE", "#B8A890"][i % 4]);
   }
-  bx(L, [12, -14, 150], [4, 26, 4], "#C8BCA4", "mat");
-  bx(L, [12, 0.5, 150], [3, 3, 3], "#6A4A3A", "mat", [0, PI / 4, PI / 4]);
+  bx(L, [12, -20, 150], [3, 12, 3], "#C8BCA4", "mat");
+  bx(L, [12, -13.4, 150], [2.2, 2.2, 2.2], "#6A4A3A", "mat", [0, PI / 4, PI / 4]);
   for (let i = 0; i < 14; i++) bx(L, [-200 + i * 32, -25.9, 280 + (i % 3) * 20], [30, 0.4, 18], ["#8A8A4A", "#9A7A3A", "#6A7A3A"][i % 3], "mat", [0, alea(i) * 0.5, 0]);
   // collines au loin (bleutées)
   for (let i = 0; i < 12; i++) {
     const a = -PI * 0.95 + (i / 11) * PI * 1.25;
     const r = 260 + alea(i * 5) * 80;
-    bx(L, [Math.cos(a) * r, -30, Math.sin(a) * r - 40], [120 + alea(i) * 80, 60 + alea(i * 3) * 50, 90], i % 2 ? "#4A5A52" : "#566656", "mat", [0, a, PI / 4]);
+    const c = i % 2 ? "#4A5A52" : "#566656";
+    const w = 150 + alea(i) * 90;
+    cy(L, [Math.cos(a) * r, -36, Math.sin(a) * r - 40], [w, 56 + alea(i * 3) * 20, w * 0.7], c, "mat");
+    cy(L, [Math.cos(a) * r, -4, Math.sin(a) * r - 40], [w * 0.6, 20 + alea(i * 7) * 14, w * 0.45], c, "mat");
   }
   // ---------------------------------------------------------------- l'enceinte, le portail, le panneau
   mur(L, ENC.x0, -3.6, ENC.z1, ENC.z1, ENC.h);
@@ -283,7 +286,7 @@ export function decorFixe(): Liste {
   pq(L, [0, 5.45, ENC.z1 - 0.11], [4.3, 4.3 / RATIO_ARCHE], texArche(), { rug: 0.5, r: [0, PI, 0] });
   // panneau de la règle (dehors, à droite du portail, tourné vers la montée)
   {
-    const M = tr(null, [6.2, 0, 22.2], [0, -0.32, 0]);
+    const M = tr(null, [6.2, 0, 22.2], [0, 0.25, 0]);
     for (const x of [-1.6, 1.6]) bx(L, [x, 1.25, -0.1], [0.16, 2.5, 0.16], "#4A3220", "mat", undefined, M);
     bx(L, [0, 1.95, -0.12], [3.7, 1.75, 0.12], "#3A2618", "mat", undefined, M);
     pq(L, [0, 1.95, 0.0], [3.5, 3.5 / RATIO_REGLE], texRegle(), { M, rug: 0.7 });
@@ -355,9 +358,9 @@ export function decorFixe(): Liste {
       cy(L, [tv[0] - 0.35 + (i % 4) * 0.22, 0.32 + h / 2, tv[2] - 0.2 + Math.floor(i / 4) * 0.3], [0.09, h, 0.09], "#F0E6D0", "lisse");
       bx(L, [tv[0] - 0.35 + (i % 4) * 0.22, 0.33, tv[2] - 0.2 + Math.floor(i / 4) * 0.3], [0.16, 0.02, 0.16], "#E8DCC0", "lisse");
     }
-    bx(L, [tv[0] + 0.85, 0.6, tv[2] + 1.0], [0.06, 1.2, 0.06], BOIS, "mat");
-    bx(L, [tv[0] + 0.85, 1.2, tv[2] + 1.0], [0.06, 0.5, 0.5], "#3A2A1E", "mat");
-    pq(L, [tv[0] + 0.89, 1.2, tv[2] + 1.0], [0.44, 0.44], texCalendrier(), { r: [0, PI / 2, 0], rug: 0.9 });
+    bx(L, [tv[0] + 0.85, 0.6, tv[2] - 0.9], [0.06, 1.2, 0.06], BOIS, "mat");
+    bx(L, [tv[0] + 0.85, 1.2, tv[2] - 0.9], [0.06, 0.5, 0.5], "#3A2A1E", "mat");
+    pq(L, [tv[0] + 0.89, 1.2, tv[2] - 0.9], [0.44, 0.44], texCalendrier(), { r: [0, PI / 2, 0], rug: 0.9 });
     // dalle de la tombe de la veuve (avec une couronne fanée)
     bx(L, [tv[0], 0.16, tv[2]], [1.2, 0.32, 2.3], "#8E8A80", "lisse");
   }
@@ -536,7 +539,7 @@ export function decorVivant(d: DonneesC, T: number, cam: V3): Liste {
     const M = tr(null, [2.25, 0, CHAP.z0 - 0.05], [0, -1.7 * k, 0]);
     bx(L, [-0.65, 1.2, -0.05], [1.3, 2.4, 0.1], "#5A3A22", "lisse", undefined, M);
     bx(L, [-1.15, 1.2, -0.12], [0.08, 0.08, 0.06], "#2A2A2A", "metal", undefined, M);
-    if (k > 0.05) bx(L, [1.6, 1.2, CHAP.z0 + 0.62], [1.2, 2.3, 0.04], "#FFB870", "lum", undefined, null, Math.round(1.4 * k * 10) / 10);
+    if (k > 0.05) bx(L, [1.6, 1.2, CHAP.z0 + 0.62], [1.2, 2.3, 0.04], "#E8A060", "lum", undefined, null, Math.round(0.7 * k * 10) / 10);
   }
   const vit = nuit ? 1.9 : per === "soir" ? 0.6 + soir(d, T) : 0.35 + 0.4 * (1 - ab);
   pq(L, [0, 3.85, CHAP.z1 + 0.1], [2.1, 2.1], texVitrail(), { lum: Math.round(vit * 10) / 10, alpha: true });

@@ -235,7 +235,7 @@ function rue(L: Liste): void {
   for (const x of LAMPADAIRES) lampadaire(L, tr(null, [x, 0, RUE.BN - 0.6]));
   for (const x of [-22, -4, 20, 30]) lampadaire(L, tr(null, [x, 0, RUE.BS + 0.6], [0, PI, 0]));
   for (const x of ARBRES_RUE) arbre(L, tr(null, [x, 0, -4.7]), 1);
-  for (const x of [-26, -10, 4, 18]) arbre(L, tr(null, [x, 0, 4.9]), 1);
+  for (const x of [-30, -15.5, 24, 34]) arbre(L, tr(null, [x, 0, 4.9]), 1);
   // l'affiche de la loi (panneau d'affichage municipal, deux pieds verts)
   {
     const M = tr(null, AFFICHE, [0, -0.2, 0]);
@@ -261,8 +261,8 @@ function rue(L: Liste): void {
     bx(L, [2.11, 0.8, 0.62], [0.04, 0.2, 0.36], "#FFF4C8", "lum", undefined, M, 0.4);
     bx(L, [2.11, 0.8, -0.62], [0.04, 0.2, 0.36], "#FFF4C8", "lum", undefined, M, 0.4);
   }
-  // le gros nuage (blocs blancs) tout au bout de la rue, face à l'ouest (+z local = -x monde)
-  const Mn = tr(null, NUAGE, [0, -PI / 2, 0], 1.6);
+  // le gros nuage (blocs blancs) tout au bout de la rue, côté ouest, face à la rue (+z local = +x monde)
+  const Mn = tr(null, NUAGE, [0, PI / 2, 0], 1.6);
   for (const [p, s] of [
     [[0, 0, 0], [7, 2.8, 3]],
     [[-3.2, -0.4, 0.4], [3.6, 2.0, 2.6]],

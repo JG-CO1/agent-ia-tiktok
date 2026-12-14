@@ -45,7 +45,7 @@ export function seg(L: ListeP, a: V3, b: V3, ep: number, c: string): void {
 function chaussure(L: ListeP, g: M4, pieds: "plomb" | "fonte" | "nus"): void {
   if (pieds === "plomb") {
     bx(L, [0, -0.44, 0.07], [0.62, 0.07, 0.8], C.plombF, "lisse", undefined, g);
-    bx(L, [0, -0.31, 0.06], [0.56, 0.2, 0.72], C.plomb, "metal", undefined, g);
+    bx(L, [0, -0.31, 0.06], [0.56, 0.2, 0.72], C.plomb, "lisse", undefined, g);
     bx(L, [0, -0.2, -0.02], [0.5, 0.06, 0.5], C.plombF, "lisse", undefined, g);
     for (const z of [0.12, 0.26]) bx(L, [0, -0.205, z], [0.34, 0.03, 0.04], "#EDEAE4", "mat", undefined, g);
   } else if (pieds === "fonte") {

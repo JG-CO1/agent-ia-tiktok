@@ -9,7 +9,7 @@ import React, { useMemo } from "react";
 import { AmbianceCine, SoleilCine } from "../../cinema";
 import type { EtatConte } from "../lib";
 import { AMPOULES, TETES_LAMPA, anime, decor } from "./decors";
-import { acteurs, ambiance, guirlande, phase, type DonneesP } from "./histoire";
+import { acteurs, ambiance, guirlande, phase, type Act, type DonneesP } from "./histoire";
 import { Ciel, Dessin, EnvCiel, liste, repereEcran, type ListeP } from "./objets";
 import { figure } from "./persos";
 import { RATIO_ACCROCHE, texAccroche } from "./toile";
@@ -31,6 +31,9 @@ const Lumieres: React.FC<{ d: DonneesP; T: number; cam: V3; look: V3; fb: boolea
   // la lampe de lampadaire et l'ampoule de guirlande les plus proches du foyer
   const proche = (l: V3[]) => l.map((p) => ({ p, dd: Math.hypot(p[0] - foyer[0], p[1] - foyer[1], p[2] - foyer[2]) })).sort((x, y) => x.dd - y.dd)[0];
   const l1 = proche(TETES_LAMPA);
+  const kA = fb ? 0 : Math.max(0, Math.min(1, (ph - 1.45) / 0.6));
+  const appoint: V3 = [cam[0] + (foyer[0] - cam[0]) * 0.25, cam[1] + (foyer[1] - cam[1]) * 0.25 + 2.2, cam[2] + (foyer[2] - cam[2]) * 0.25];
+  const da = Math.hypot(appoint[0] - foyer[0], appoint[1] - foyer[1], appoint[2] - foyer[2]);
   const g1 = proche(AMPOULES);
   return (
     <>
@@ -40,9 +43,33 @@ const Lumieres: React.FC<{ d: DonneesP; T: number; cam: V3; look: V3; fb: boolea
       <pointLight position={[g1.p[0], g1.p[1] - 0.4, g1.p[2]]} color="#FFC27A" intensity={40 * gk} distance={16} decay={2} />
       {/* lumière chaude d'ensemble de la fête (au-dessus de la place) */}
       <pointLight position={[0, 9, 1]} color="#FFB070" intensity={90 * gk * (ph < 2.5 ? 1 : 0.7)} distance={40} decay={2} />
+      {/* lumière d'appoint (clair de lune / ciel violet) : depuis le côté de la caméra, pour que les visages ne soient jamais en contre-jour noir */}
+      <pointLight position={appoint} color={ph > 2.5 ? "#B8C6FF" : "#FFC0DC"} intensity={kA * 1.6 * da * da} distance={0} decay={2} />
     </>
   );
 };
+
+/**
+ * Les figurants qui boucheraient l'objectif : ceux qui sont entre la caméra et le sujet, tout près de l'axe de visée (ou sur la caméra elle-même),
+ * ne sont pas dessinés. Les deux héros et tout ce qui est à moins de 3 u du point visé restent toujours.
+ */
+function degages(as: Act[], cam: V3, look: V3): Act[] {
+  const dir: V3 = [look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]];
+  const dl = Math.hypot(...dir);
+  if (dl < 1e-3) return as;
+  const u: V3 = [dir[0] / dl, dir[1] / dl, dir[2] / dl];
+  return as.filter((a) => {
+    if (a.id === "mere" || a.id === "fils") return true;
+    const c: V3 = [a.p[0], a.p[1] + 1.3 * (a.ech ?? 1), a.p[2]];
+    if (Math.hypot(c[0] - look[0], c[2] - look[2]) < 1.6) return true;
+    const v: V3 = [c[0] - cam[0], c[1] - cam[1], c[2] - cam[2]];
+    const t = v[0] * u[0] + v[1] * u[1] + v[2] * u[2];
+    if (Math.hypot(v[0], v[2]) < 1.3) return false;
+    if (t <= 0 || t > 0.8 * dl) return true;
+    const lat = Math.hypot(v[0] - t * u[0], v[1] - t * u[1], v[2] - t * u[2]);
+    return lat > 1.5 + 0.06 * t;
+  });
+}
 
 export const MondePlomb: React.FC<{ e: EtatConte; frame: number; data: unknown }> = ({ e, frame, data }) => {
   const d = data as DonneesP;
@@ -54,13 +81,13 @@ export const MondePlomb: React.FC<{ e: EtatConte; frame: number; data: unknown }
   const look = e.cam.look as V3;
   const mobile = useMemo(() => {
     const L: ListeP = anime(d, T, fb, cam);
-    for (const a of acteurs(d, T, fb)) figure(L, a, T, cam);
+    for (const a of degages(acteurs(d, T, fb), cam, look)) figure(L, a, T, cam);
     return L;
-  }, [d, T, fb, cam]);
+  }, [d, T, fb, cam, look]);
   const k = en.texte ?? 0;
   const accroche = useMemo(() => {
     const L: ListeP = liste();
-    if (k > 0.01) L.p.push({ m: repereEcran(e.cam, 2, 0.5, 0.19 + 0.02 * (1 - k), 0.84 * (0.9 + 0.1 * k), RATIO_ACCROCHE), tex: texAccroche(), brut: 1.0, alpha: true, opac: Math.round(k * 10) / 10, dessus: true });
+    if (k > 0.01) L.p.push({ m: repereEcran(e.cam, 2, 0.5, 0.17 + 0.02 * (1 - k), 0.76 * (0.9 + 0.1 * k), RATIO_ACCROCHE), tex: texAccroche(), brut: 1.0, alpha: true, opac: Math.round(k * 10) / 10, dessus: true });
     return L;
   }, [e.cam, k]);
   const a = ambiance(d, T, fb);

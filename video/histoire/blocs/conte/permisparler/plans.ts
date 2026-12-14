@@ -77,7 +77,7 @@ function deux(c: CtxGen, a: string, b: string, o: { dx?: number; recul?: number;
 /** Plan moyen sur UN personnage (en pied ou presque) : caméra à (`dx`, `h`, `dz`) de ses pieds, visée à (`vx`, `vy`, `vz`). */
 function seul(c: CtxGen, id: string, cam: V3, vise: V3, fov = 44, o: { sy?: number; T?: number } = {}): EtatB {
   const p = pieds(c, id, o.T ?? c.T);
-  return large([p[0] + cam[0], cam[1], p[2] + cam[2]], [p[0] + vise[0], vise[1], p[2] + vise[2]], fov, { sy: o.sy ?? 0.46 });
+  return large([p[0] + cam[0] * 1.3, cam[1], p[2] + cam[2] * 1.3], [p[0] + vise[0], vise[1], p[2] + vise[2]], fov, { sy: o.sy ?? 0.47 });
 }
 
 export const PLANS_PERMISPARLER = [
@@ -89,7 +89,7 @@ export const PLANS_PERMISPARLER = [
     trav(c, [-22.6, 2.7, 3.8], [-22.2, 2.6, 3.2], [-22.1, 1.9, -7.8], [-22.0, 1.9, -7.8], 46, { sy: 0.5 }),
   ),
   P("s0p3", "« Et c'est MOI qui contrôle. » Plan moyen : il pointe la caméra (coup de zoom sur « moi »)", 0, 8, (c) =>
-    large([-20.6, 2.3, mel(1.4, 0.8, lisse(c.p))], [-20.6, 1.4, -6.9], 46 * zp(c.T, E(c).moi0, 0.1), { sy: 0.47 }),
+    large([-20.6, 2.4, mel(2.6, 2.0, lisse(c.p))], [-20.6, 1.55, -6.9], 46 * zp(c.T, E(c).moi0, 0.1), { sy: 0.47 }),
   ),
 
   // ================================================================ S2 — BONJOUR
@@ -139,7 +139,7 @@ export const PLANS_PERMISPARLER = [
   P("s5p2", "« Vous, le pigeon ! » Il BONDIT vers le pigeon qui picore", 5, 6, () => large([-1.4, 1.7, 3.6], [0.9, 1.15, -5.6], 48, { sy: 0.5 })),
   P("s5p3", "« Vous avez le permis pour roucouler ? » GROS PLAN : le pigeon, et le policier penché au-dessus", 5, 10, (c) => {
     const k = lisse(c.p);
-    return large([mel(3.3, 3.0, k), 2.0, mel(-0.9, -1.3, k)], [1.2, 1.05, -5.4], 46, { sy: 0.5 });
+    return large([mel(3.8, 3.5, k), 2.1, mel(0.2, -0.2, k)], [1.1, 1.1, -5.4], 46, { sy: 0.5 });
   }),
   P("s5p4", "« Deux mille euros ! » Le pigeon s'envole avec sa contravention dans les pattes", 5, 17, (c) => {
     const g = pigeon(D(c), c.T);
@@ -163,16 +163,18 @@ export const PLANS_PERMISPARLER = [
     trav(c, [0.6, 2.6, 4.6], [0.8, 2.5, 4.0], [0.6, 1.35, -6.2], [0.9, 1.35, -6.2], 46, { sy: 0.48 }),
   ),
   P("s7p2", "« vous l'avez, le permis de parler ? » Contre-plongée à hauteur d'enfant : le policier, carnet en main", 7, 3, () => large([-1.6, 1.2, 0.8], [1.5, 1.85, -6.4], 46, { sy: 0.48 })),
-  P("s7p3", "« MOI ?! » GROS PLAN : il devient rouge écarlate, la veine qui bat", 7, 10, (c) => face(c, "policier", 4.2, 40, { lat: 0.55, dh: 0.05, sy: 0.42, zoom: zp(c.T, E(c).moi7, 0.08) })),
+  P("s7p3", "« MOI ?! » GROS PLAN : il devient rouge écarlate, la veine qui bat", 7, 10, (c) => face(c, "policier", 5.2, 40, { lat: 0.55, dh: 0.05, sy: 0.42, dy: -0.25, zoom: zp(c.T, E(c).moi7, 0.08) })),
   P("s7p4", "« …LA LOI ! » Contre-plongée : il saute sur place, les bras en l'air", 7, 14, () => large([0.4, 0.8, 2.2], [1.8, 2.1, -6.5], 48, { sy: 0.47 })),
   P("s7p5", "« TOUT LE MONDE EST VERBALISÉ ! » Plan large le long de la rue : il tourne comme une toupie, les papiers volent ; la voiture, le lampadaire", 7, 17, (c) =>
-    trav(c, [14.5, 3.8, 6.8], [14.0, 4.2, 7.2], [6.0, 1.3, -4.4], [5.8, 1.4, -4.6], 50, { sy: 0.5 }),
+    trav(c, [12.6, 5.0, 8.6], [12.0, 5.3, 9.0], [5.0, 1.0, -5.0], [4.8, 1.1, -5.2], 50, { sy: 0.5 }),
   ),
   P("s7p6", "« LA RUE ! » La plaque RUE DE LA PAROLE reçoit sa contravention", 7, 23, () => large([-4.0, 3.4, -4.4], [PLAQUE_RUE[0] + 0.1, 4.6, -11.6], 46, { sy: 0.47 })),
-  P("s7p7", "« LES ARBRES ! » L'arbre verbalisé (une contravention dans le feuillage)", 7, 26, () => large([7.4, 2.8, 3.4], [8.5, 3.1, -4.6], 48, { sy: 0.47 })),
+  P("s7p7", "« LES ARBRES ! » L'arbre verbalisé (une contravention dans le feuillage)", 7, 26, () => large([5.6, 2.3, 4.8], [9.2, 3.3, -4.0], 46, { sy: 0.45 })),
   P("s7p8", "« LES NUAGES ! » De dos, il lance une contravention vers le ciel… qui va se coller sur le gros nuage au bout de la rue", 7, 29, (c) => {
     const k = lisse(c.p);
-    return large([mel(-1.4, -1.9, k), 1.7, mel(-6.3, -6.5, k)], [NUAGE[0] - 3, NUAGE[1] - 4.5, NUAGE[2] - 1.5], 48, { sy: 0.36 });
+    // Derrière lui, côté nord (l'arbre de la tempête hors champ, au sud) : lui de dos au centre, le nuage au-dessus.
+    const cam: V3 = [mel(13.0, 12.4, k), 2.2, mel(-8.2, -8.1, k)];
+    return large(cam, [NUAGE[0] + 2.85, NUAGE[1] - 1.0, NUAGE[2] + 1.6], 50, { sx: 0.42, sy: 0.25 });
   }),
 
   // ================================================================ S9 — SUPPRIMÉ
@@ -198,19 +200,19 @@ export const PLANS_PERMISPARLER = [
 
   // ================================================================ S10 — LE CARNET
   P("s9p1", "« MAIS QUI M'A DONNÉ CE CARNET ?! » GROS PLAN : il hurle face à nous, la contravention toujours sur le front", 9, 0, (c) => face(c, "policier", 4.2, 40, { lat: 0.0, dh: 0.05, sy: 0.42, T: E(c).mais9 + 0.25, zoom: mel(1, 0.94, lisse(c.p)) })),
-  P("s9p2", "« Vous-même. » Plan large : le collègue, impassible, posté à côté de l'affiche, la montre du bras", 9, 7, () => large([4.4, 3.0, 6.4], [4.5, 1.6, -8.0], 50, { sy: 0.48 })),
+  P("s9p2", "« Vous-même. » Plan large : le collègue, impassible, posté à côté de l'affiche, la montre du bras", 9, 7, () => large([5.2, 3.0, 6.4], [5.0, 1.6, -8.0], 50, { sy: 0.48 })),
   P("s9p3", "« Vous avez créé… » INSERT : l'affiche « LOI DU PERMIS DE PARLER — PROPOSÉE PAR : LUI-MÊME — HIER »", 9, 8, (c) => {
     const k = lisse(c.p);
     const A: V3 = [AFFICHE[0], 2.25, AFFICHE[2]];
     const ry = -0.2;
-    const d = mel(3.3, 2.9, k);
-    return S(viser([A[0] + Math.sin(ry) * d, 2.35, A[2] + Math.cos(ry) * d], A, 44, 0.5, 0.45), { flou: 0 }, A);
+    const d = mel(6.4, 5.9, k);
+    return S(viser([A[0] + Math.sin(ry) * d, 2.4, A[2] + Math.cos(ry) * d], A, 44, 0.5, 0.45), { flou: 0 }, A);
   }),
-  P("s9p4", "« …la loi hier. » Il s'évanouit, raide comme une planche, sur le banc ; la pluie de contraventions commence", 9, 12, () => large([3.6, 3.2, 5.0], [3.6, 1.1, -8.0], 50, { sy: 0.48 })),
+  P("s9p4", "« …la loi hier. » Il s'évanouit, raide comme une planche, sur le banc ; la pluie de contraventions commence", 9, 12, () => large([4.4, 3.2, 5.0], [4.4, 1.1, -8.0], 50, { sy: 0.48 })),
   P("s9p5", "« Et toi, ta première contravention… » L'enfant revient vers nous, malicieux ; le policier évanoui derrière", 9, 14, (c) => {
     const p = pieds(c, "enfant");
     const k = lisse(c.p);
-    return large([p[0] + 0.6, 1.9, p[2] + mel(6.6, 6.0, k)], [p[0] + 1.3, 1.0, p[2] - 0.5], 44, { sy: 0.47 });
+    return large([p[0] + 0.5, 1.9, p[2] + mel(7.0, 6.4, k)], [p[0] + 0.7, 1.0, p[2] - 0.5], 44, { sy: 0.52 });
   }),
   P("s9p6", "« …ce serait pour quelle phrase ? » Plan d'ensemble final : la rue couverte de papiers jaunes", 9, 19, (c) => {
     const k = lisse(c.p);

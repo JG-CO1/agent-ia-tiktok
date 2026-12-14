@@ -25,7 +25,7 @@ export const R_FONTAINE = 2.6;
 // ------------------------------------------------------------------ Les maisons
 export type Maison = { cx: number; cz: number; ry: number; w: number; p: number; h: number; mur: string; toit: string; volet: string; detail: boolean; special?: "cordonnerie" | "voisin" };
 export const MURS = ["#A8E6CF", "#FF9E8A", "#FCE38A", "#9AD0F5", "#D7B8F3", "#FFC8A2", "#B5EAD7", "#FFB3C1"];
-export const TOITS = ["#C8553D", "#D9714E", "#B84A3A", "#E08A5A", "#A8443A"];
+export const TOITS = ["#D2603F", "#E89A5C", "#4E9C96", "#C24E5A", "#E07A4E", "#6E86C8", "#D98A3A"];
 export const VOLETS = ["#3D8FB8", "#E06A6A", "#4CAF8E", "#F2A93B", "#8A6FD1", "#2E7D6A"];
 const al = (i: number) => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -93,7 +93,7 @@ export function faite(m: Maison): V3 {
 
 // ------------------------------------------------------------------ Mobilier
 /** Lampadaires (x, z) ; celui des mariés est le premier. */
-export const LAMPADAIRES: Array<[number, number]> = [[10.5, 2.5], [-10.5, -9.5], [10.5, -9.5], [-10.5, 9.5], [4.4, 12.5], [-4.4, 12.5], [13.5, -14.5], [-13.5, -14.5], [3.8, 26], [-3.8, 36], [3.8, 46]];
+export const LAMPADAIRES: Array<[number, number]> = [[10.5, 2.5], [-10.5, -9.5], [10.5, -9.5], [-10.5, 9.5], [1.0, 12.8], [-13.2, 12.8], [13.5, -14.5], [-13.5, -14.5], [3.8, 26], [-3.8, 36], [3.8, 46]];
 export const H_LAMPA = 5.2;
 export const LAMPA_MARIES: V3 = [LAMPADAIRES[0][0], 0, LAMPADAIRES[0][1]];
 /** Bancs en fer : centre (x, z), lacet (le dossier est derrière, côté -z local). */
@@ -101,7 +101,7 @@ export const BANCS: Array<{ p: V3; ry: number }> = [
   { p: [-13.6, 0, 2.6], ry: PI / 2 }, // l'anniversaire (enfants attachés)
   { p: [-4.2, 0, 4.8], ry: 2.03 }, // le banc du narrateur (tourné vers la mère, au milieu de la fête)
   { p: [13.6, 0, 8.6], ry: -PI / 2 },
-  { p: [6.4, 0, -12.6], ry: 0 },
+  { p: [11.2, 0, -12.6], ry: 0 },
   { p: [-6.4, 0, -12.6], ry: 0 },
 ];
 export const BANC_ANNIV = BANCS[0];
@@ -109,8 +109,8 @@ export const BANC_FILS = BANCS[1];
 /** Table et gâteau de l'anniversaire (place, près du banc ouest). */
 export const TABLE_ANNIV: V3 = [-10.2, 0, 2.6];
 /** Panneau municipal « RÈGLE N°11 » (place, sud-ouest, tourné vers le sud-est) ; « RÈGLE N°12 / DEMAIN » (pied de la tour, la nuit de la fin). */
-export const PANNEAU11: V3 = [-7.2, 0, 9.6];
-export const RY_PANNEAU11 = 0.45;
+export const PANNEAU11: V3 = [-9.6, 0, 11.4];
+export const RY_PANNEAU11 = 1.25;
 export const PANNEAU12: V3 = [6.6, 0, -15.2];
 export const RY_PANNEAU12 = -0.12;
 

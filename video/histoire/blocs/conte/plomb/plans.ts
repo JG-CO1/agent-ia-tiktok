@@ -12,7 +12,7 @@ import type { ReglageCine } from "../../cinema";
 import type { CtxGen } from "../../types";
 import { P, lisse, mel, viser, type Cam, type V3 } from "../cam";
 import type { EtatP } from "./Decor";
-import { N, acteur, ambiance, couple, marcheurSuivi, phase, posFils, posMere, posVoisin, type DonneesP } from "./histoire";
+import { N, RUE_B, acteur, ambiance, couple, marcheurSuivi, phase, posFils, posMere, posVoisin, type DonneesP } from "./histoire";
 import { BANC_FILS, MERE_FETE, PANNEAU11, PANNEAU12, RY_PANNEAU11, RY_PANNEAU12 } from "./monde";
 import { teteDe } from "./persos";
 import { k01 } from "./poses";
@@ -94,13 +94,13 @@ export const PLANS_PLOMB = [
   P("s1p1", "« Règle n°11… » (accroche) : la place au soleil d'après-midi ; un enfant éclate de rire et s'envole jusqu'au premier étage, sa maman le rattrape par la cheville", 0, 0, (c) => {
     const q = k(c);
     const texte = k01(c.T, 0.05, 0.35);
-    return vue(c, [mel(-3.2, -1.8, q), mel(5.6, 5.2, q), mel(12.8, 12.2, q)], [12.4, 2.3, 6.6], 56, 0.5, { flou: 0, ouverture: 0 }, { texte });
+    return vue(c, [mel(3.6, 4.4, q), mel(6.4, 6.0, q), mel(13.6, 13.2, q)], [12.6, 0.9, 7.0], 52, 0.56, { flou: 0, ouverture: 0 }, { texte });
   }),
   P("s1p2", "« Ici, quand on est heureux, on s'envole » : le panneau « RÈGLE N°11 » ; derrière, les passants marchent lourd", 0, 12, (c) => {
     const q = k(c);
     const a = RY_PANNEAU11;
-    const dd = mel(7.0, 6.4, q);
-    return vue(c, [PANNEAU11[0] + Math.sin(a) * dd, 2.9, PANNEAU11[2] + Math.cos(a) * dd], [PANNEAU11[0] - 0.2, 2.5, PANNEAU11[2]], 46, 0.4, { flou: 0, ouverture: 0 });
+    const dd = mel(9.8, 9.2, q);
+    return vue(c, [PANNEAU11[0] + Math.sin(a) * dd, 3.4, PANNEAU11[2] + Math.cos(a) * dd], [PANNEAU11[0], 3.1, PANNEAU11[2]], 54, 0.36, { flou: 0, ouverture: 0 });
   }),
   // ================================================================ 2 — TOUT LE MONDE MARCHE LOURD
   P("s2p1", "« Alors tout le monde marche lourd » (gros plan) : des chaussures de plomb grises qui frappent les pavés, CLONK", 1, 0, (c) => {
@@ -110,13 +110,13 @@ export const PLANS_PLOMB = [
     const ry = a ? a.ry : 0;
     // caméra basse, de trois quarts avant, qui recule avec le marcheur
     const az = ry + 0.95;
-    const pos: V3 = [p[0] + Math.sin(az) * 2.6, 0.55, p[2] + Math.cos(az) * 2.6];
-    const look: V3 = [p[0] + Math.sin(ry) * 0.3, 0.45, p[2] + Math.cos(ry) * 0.3];
-    return S(c, viser(pos, look, 42, 0.5, 0.5), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
+    const pos: V3 = [p[0] + Math.sin(az) * 3.8, 0.55, p[2] + Math.cos(az) * 3.8];
+    const look: V3 = [p[0] + Math.sin(ry) * 0.3, 0.5, p[2] + Math.cos(ry) * 0.3];
+    return S(c, viser(pos, look, 40, 0.5, 0.48), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
   }),
   P("s2p2", "« Aux anniversaires, on attache les enfants aux bancs » : quatre enfants attachés au banc par une corde, qui flottent en riant ; les parents applaudissent", 1, 6, (c) => {
     const q = k(c);
-    return vue(c, [mel(-1.8, -2.6, q), 3.0, mel(7.6, 7.0, q)], [-11.8, 2.0, 2.6], 48, 0.42);
+    return vue(c, [mel(-4.4, -5.0, q), 3.6, mel(10.8, 10.4, q)], [-11.4, 2.0, 2.6], 50, 0.42);
   }),
   P("s2p3", "« Aux mariages, on accroche les mariés aux lampadaires » : les mariés flottent au bout d'une corde nouée au lampadaire ; les invités applaudissent", 1, 14, (c) => {
     const q = k(c);
@@ -131,24 +131,23 @@ export const PLANS_PLOMB = [
   }),
   // ================================================================ 3 — LES SEMELLES DE FONTE
   P("s3p1", "« Ma mère, elle, porte les chaussures les plus lourdes de la ville » : la mère traverse la place à pas lourds, son fils à côté", 2, 0, (c) => {
-    return moyen(c, ["mere", "fils"], mel(-1.25, -1.05, k(c)), 9.6, { h: 0.9 });
+    return moyen(c, ["mere", "fils"], mel(-1.95, -1.8, k(c)), 8.6, { h: 0.9 });
   }),
   P("s3p2", "« Des semelles en fonte » (gros plan) : les énormes sabots de fonte noire à rivets ; ils laissent des empreintes dans les pavés", 2, 12, (c) => {
     const p = pied(c, "mere");
     const a = acteur(D(c), c.T, "mere");
     const ry = a ? a.ry : 0;
-    const az = ry + 1.25;
-    const pos: V3 = [p[0] + Math.sin(az) * 2.4, 0.6, p[2] + Math.cos(az) * 2.4];
+    const az = ry - 1.25;
+    const pos: V3 = [p[0] + Math.sin(az) * 3.0, 0.7, p[2] + Math.cos(az) * 3.0];
     const look: V3 = [p[0] - Math.sin(ry) * 0.2, 0.35, p[2] - Math.cos(ry) * 0.2];
-    return S(c, viser(pos, look, 40, 0.5, 0.48), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
+    return S(c, viser(pos, look, 42, 0.5, 0.46), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
   }),
   P("s3p3", "« Je ne l'ai jamais vue décoller d'un centimètre » : la mère s'arrête ; autour d'elle, des rieurs décollent", 2, 16, (c) => {
-    const q = k(c);
-    return vue(c, [mel(-0.2, -0.6, q), 3.0, mel(19.8, 19.0, q)], [-0.5, 1.5, 7.0], 50, 0.46);
+    return cadre(c, [RUE_B[0], 0, RUE_B[2] + 0.5], mel(-1.78, -1.68, k(c)), 10.5, { h: 0.8, fov: 48 });
   }),
   P("s3p4", "Souvenir : « Même pas à mes anniversaires » : le gâteau avec la bougie 7, puis 10 ; les invités flottent, la mère reste au sol", 2, 24, (c) => {
     const q = k(c);
-    return vue(c, [mel(6.4, 5.8, q), 2.7, mel(5.4, 4.8, q)], [4.4, 1.3, -1.8], 48, 0.46, {}, { fb: true, fx: SEPIA });
+    return vue(c, [mel(7.6, 7.0, q), 3.2, mel(8.6, 8.0, q)], [3.9, 1.5, -1.7], 48, 0.46, {}, { fb: true, fx: SEPIA });
   }),
   // ================================================================ 4 — LA FÊTE
   P("s4p1", "« Je croyais qu'elle n'était jamais heureuse » : le crépuscule rose ; la mère au milieu de la place, sourire retenu", 3, 0, (c) => {
@@ -159,7 +158,7 @@ export const PLANS_PLOMB = [
   }),
   P("s4p3", "« Le soir de la fête de la ville, tout le monde flottait un peu » : la place illuminée de guirlandes, les danseurs flottent, l'accordéon", 3, 11, (c) => {
     const q = k(c);
-    return vue(c, [mel(13.0, 11.6, q), mel(8.6, 7.6, q), mel(12.8, 12.2, q)], [-1.0, 2.6, -4.0], 50, 0.5);
+    return vue(c, [mel(12.5, 11.0, q), mel(11.5, 10.5, q), mel(13.2, 12.4, q)], [-1.0, 2.0, -4.0], 52, 0.5);
   }),
   P("s4p4", "« Elle, elle restait collée au sol » : caméra basse ; la mère, pieds au sol, entourée de danseurs qui flottent", 3, 25, (c) => {
     return cadre(c, MERE_FETE, mel(0.35, 0.2, k(c)), mel(9.4, 8.8, k(c)), { h: -0.2, haut: 1.5 });
@@ -210,14 +209,14 @@ export const PLANS_PLOMB = [
   P("s6p3", "« Plus vite que tout le monde » : vue plongeante ; elle monte vers la caméra, la fête rapetisse en bas", 5, 14, (c) => {
     const d = D(c);
     const m = suivi((T) => posMere(d, T), c.T, 0.22);
-    return vue(c, [m[0] + 4.4, m[1] + 8.8, m[2] + 6.0], [m[0], m[1] + 0.6, m[2]], 54, 0.4);
+    return vue(c, [m[0] + 3.2, m[1] + 6.4, m[2] + 4.4], [m[0], m[1] + 0.8, m[2]], 54, 0.4);
   }),
   P("s6p4", "« Plus haut que moi » : elle le dépasse dans le ciel violet, traînée d'étincelles", 5, 20, (c) => {
     const d = D(c);
     const f = posFils(d, c.T);
     const m = posMere(d, c.T);
     const mid: V3 = [(f[0] + m[0]) / 2, (f[1] + m[1]) / 2 + 1.2, (f[2] + m[2]) / 2];
-    return vue(c, [mid[0] + 12.6, mid[1] - 1.5, mid[2] + 9.0], mid, 54, 0.45);
+    return vue(c, [mid[0] + 15.0, mid[1] - 1.5, mid[2] + 11.0], mid, 56, 0.45);
   }),
   P("s6p5", "« Elle m'a attrapé juste sous les nuages » : grand plan large ; elle le rattrape, ils s'enlacent sous les nuages roses", 5, 24, (c) => {
     const d = D(c);
@@ -227,12 +226,13 @@ export const PLANS_PLOMB = [
   }),
   // ================================================================ 7 — TROP HEUREUSE
   P("s7p1", "« Elle n'était pas triste » : la nuit étoilée ; la mère et le fils enlacés, flottant sous les nuages", 6, 0, (c) => {
-    return moyen(c, ["mere", "fils"], mel(0.9, 1.05, k(c)), 7.6, { h: 0.4, haut: 1.4 });
+    const ry = acteur(D(c), c.T, "mere")?.ry ?? 0;
+    return moyen(c, ["mere", "fils"], ry + mel(1.25, 1.1, k(c)), 7.8, { h: 0.6, haut: 1.4 });
   }),
   P("s7p2", "« Depuis ma naissance » (gros plan) : le sourire de la mère, une larme de joie", 6, 4, (c) => {
     const d = D(c);
     const ry = acteur(d, c.T, "mere")?.ry ?? 0;
-    return gros(c, "mere", ry + 0.35, mel(3.4, 3.1, k(c)), { sy: 0.4 });
+    return gros(c, "mere", ry + 0.5, mel(4.8, 4.4, k(c)), { sy: 0.38, fov: 34, h: 1.1 });
   }),
   P("s7p3", "« Elle était trop heureuse pour rester au sol » : plan large ; les deux, minuscules sous les nuages, la ville allumée tout en bas", 6, 9, (c) => {
     const d = D(c);
@@ -241,26 +241,25 @@ export const PLANS_PLOMB = [
     return vue(c, [f[0] + mel(9, 10, q), f[1] + mel(7, 8, q), f[2] + mel(13, 14, q)], [f[0] - 1, f[1] - 4, f[2] - 3], 52, 0.38);
   }),
   P("s7p4", "« Elle portait la fonte pour ne jamais s'envoler loin de moi » : le fils lève les yeux vers sa mère", 6, 15, (c) => {
-    return moyen(c, ["mere", "fils"], mel(-0.9, -1.1, k(c)), 7.2, { h: 0.2, haut: 1.4 });
+    const ry = acteur(D(c), c.T, "mere")?.ry ?? 0;
+    return moyen(c, ["mere", "fils"], ry - mel(1.2, 1.35, k(c)), 7.4, { h: 0.3, haut: 1.4 });
   }),
   // ================================================================ 8 — ENSEMBLE
   P("s8p1", "« Ce soir-là, toute la ville nous a regardés » : très large ; la ville de nuit, la tour, les guirlandes ; les deux au-dessus des toits", 7, 0, (c) => {
     const q = k(c);
-    return vue(c, [mel(13.5, 12.0, q), mel(15.0, 14.0, q), mel(31.0, 29.0, q)], [-0.5, 12.0, -6.0], 50, 0.48);
+    return vue(c, [mel(10.0, 9.0, q), mel(24.0, 23.0, q), mel(30.0, 29.0, q)], [-0.5, 9.0, -4.0], 50, 0.46);
   }),
   P("s8p2", "« … flotter ensemble au-dessus des toits » : depuis la place, la foule lève la tête et montre le ciel", 7, 8, (c) => {
-    const d = D(c);
-    const cp = couple(d, c.T);
-    const m: V3 = [(cp.mere[0] + cp.fils[0]) / 2, (cp.mere[1] + cp.fils[1]) / 2 + 1.2, (cp.mere[2] + cp.fils[2]) / 2];
+    // contrechamp : derrière eux, en plongée, la foule sur la place lève la tête vers eux (vers nous)
     const q = k(c);
-    return vue(c, [mel(4.0, 3.6, q), 1.9, mel(11.6, 11.0, q)], [mel(m[0], 1.5, 0.35), mel(m[1], 3.0, 0.45), mel(m[2], 4.0, 0.35)], 56, 0.42);
+    return vue(c, [mel(2.0, 2.4, q), mel(22.5, 23.5, q), mel(10.5, 11.0, q)], [0, 3.0, -5.0], 64, 0.5);
   }),
   // ================================================================ 9 — DEMAIN
   P("s9p1", "Plan calme (appel à s'abonner) : la place de nuit ; au pied de la tour, le panneau « RÈGLE N°12 / DEMAIN »", 8, 0, (c) => {
     const q = k(c);
     const a = RY_PANNEAU12;
-    const dd = mel(9.6, 9.0, q);
-    return vue(c, [PANNEAU12[0] + Math.sin(a) * dd, 3.1, PANNEAU12[2] + Math.cos(a) * dd], [PANNEAU12[0], 3.1, PANNEAU12[2]], 46, 0.36, { flou: 0, ouverture: 0 });
+    const dd = mel(12.8, 12.2, q);
+    return vue(c, [PANNEAU12[0] + Math.sin(a) * dd, 3.6, PANNEAU12[2] + Math.cos(a) * dd], [PANNEAU12[0], 3.3, PANNEAU12[2]], 46, 0.3, { flou: 0, ouverture: 0 });
   }),
   P("s9p2", "« Et toi, tu enlèverais tes chaussures ? » : la ville de nuit vue de la grand-rue ; la caméra s'élève lentement, les deux flottent au-dessus de la place", 8, 10, (c) => {
     const q = k(c);
