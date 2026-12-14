@@ -60,6 +60,9 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "regle-prenom-mere": { n: "50", slug: "regle-prenom-mere", dossier: "prenommere" },
   "humour-auto-ecole": { n: "51", slug: "humour-auto-ecole", dossier: "autoecole" },
   "aeroport-annonce": { n: "49", slug: "aeroport-annonce", dossier: "aeroport" },
+  "cimetiere-cloches": { n: "52", slug: "cimetiere-cloches", dossier: "cimetiere" },
+  "humour-permis-parler": { n: "54", slug: "humour-permis-parler", dossier: "permisparler" },
+  "regle-plomb": { n: "53", slug: "regle-plomb", dossier: "plomb" },
 };
 const id = process.argv[2];
 const cible = CIBLES[id];

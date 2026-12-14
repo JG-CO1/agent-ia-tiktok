@@ -172,6 +172,15 @@ import { preparer as preparerAutoecole } from "./conte/autoecole/mise";
 import { MondeAeroport, cielAeroport } from "./conte/aeroport/Decor";
 import { sonsAeroport } from "./conte/aeroport/sons";
 import { preparer as preparerAeroport } from "./conte/aeroport/mise";
+import { MondeCimetiere, cielCimetiere } from "./conte/cimetiere/Decor";
+import { sonsCimetiere } from "./conte/cimetiere/sons";
+import { preparer as preparerCimetiere } from "./conte/cimetiere/mise";
+import { MondePermisparler, cielPermisparler } from "./conte/permisparler/Decor";
+import { sonsPermisparler } from "./conte/permisparler/sons";
+import { preparer as preparerPermisparler } from "./conte/permisparler/mise";
+import { MondePlomb, cielPlomb } from "./conte/plomb/Decor";
+import { sonsPlomb } from "./conte/plomb/sons";
+import { preparer as preparerPlomb } from "./conte/plomb/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -236,6 +245,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   prenommere: { Monde: MondePrenommere, ciel: cielPrenommere, sons: sonsPrenommere, preparer: preparerPrenommere },
   autoecole: { Monde: MondeAutoecole, ciel: cielAutoecole, sons: sonsAutoecole, preparer: preparerAutoecole },
   aeroport: { Monde: MondeAeroport, ciel: cielAeroport, sons: sonsAeroport, preparer: preparerAeroport },
+  cimetiere: { Monde: MondeCimetiere, ciel: cielCimetiere, sons: sonsCimetiere, preparer: preparerCimetiere },
+  permisparler: { Monde: MondePermisparler, ciel: cielPermisparler, sons: sonsPermisparler, preparer: preparerPermisparler },
+  plomb: { Monde: MondePlomb, ciel: cielPlomb, sons: sonsPlomb, preparer: preparerPlomb },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 
