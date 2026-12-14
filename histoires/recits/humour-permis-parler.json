@@ -302,52 +302,52 @@
   },
   "jours": [
    {
-    "label": "AMENDES : 150 €",
+    "label": "150 €",
     "scene": 1,
     "mot": 10
    },
    {
-    "label": "AMENDES : 450 €",
+    "label": "450 €",
     "scene": 2,
     "mot": 11
    },
    {
-    "label": "AMENDES : 950 €",
+    "label": "950 €",
     "scene": 2,
     "mot": 21
    },
    {
-    "label": "AMENDES : 1 750 €",
+    "label": "1 750 €",
     "scene": 3,
     "mot": 13
    },
    {
-    "label": "AMENDES : 2 650 €",
+    "label": "2 650 €",
     "scene": 3,
     "mot": 28
    },
    {
-    "label": "AMENDES : 3 650 €",
+    "label": "3 650 €",
     "scene": 4,
     "mot": 2
    },
    {
-    "label": "AMENDES : 5 650 €",
+    "label": "5 650 €",
     "scene": 5,
     "mot": 17
    },
    {
-    "label": "AMENDES : 8 650 €",
+    "label": "8 650 €",
     "scene": 5,
     "mot": 28
    },
    {
-    "label": "AMENDES : 12 650 €",
+    "label": "12 650 €",
     "scene": 6,
     "mot": 27
    },
    {
-    "label": "POLICIER : 50 €",
+    "label": "LUI : 50 €",
     "scene": 8,
     "mot": 23
    }
