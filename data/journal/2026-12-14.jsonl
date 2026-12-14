@@ -4,3 +4,8 @@
 {"date":"2026-12-14T07:18:28.653Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-14T07:18:30.624Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-14T07:18:31.087Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier"}
+{"date":"2026-12-14T08:00:43.940Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-14T08:00:46.707Z","niveau":"ok","etape":"publication","message":"2026-12-14-1-china-film-claude-code : "}
+{"date":"2026-12-14T08:00:46.720Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-14T08:00:49.547Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-14-1-china-film-claude-code)"}
+{"date":"2026-12-14T08:00:50.009Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier"}

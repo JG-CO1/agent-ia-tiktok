@@ -214,7 +214,7 @@
     ],
     "commentaire_epingle": "Tu ferais quel film de 24 secondes avec Claude Code ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 99,
@@ -224,15 +224,15 @@
     "youtube": {
       "id": "MliqcjiAYTk",
       "url": "https://youtube.com/shorts/MliqcjiAYTk",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-14T07:15:00Z",
-      "verifie_le": "2026-12-11T13:40:57.219Z"
+      "verifie_le": "2026-12-14T08:00:44.757Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719054399074699286",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-14T07:17:41.614Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-14T08:00:49.545Z"
     },
     "instagram": {
       "conteneur": "18180738682415126",
@@ -317,6 +317,11 @@
       "date": "2026-12-14T07:18:27.834Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-14T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg65g-bO-io/"
+    },
+    {
+      "date": "2026-12-14T08:00:44.757Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
