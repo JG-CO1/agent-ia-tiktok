@@ -233,7 +233,8 @@ export function decorFixe(): Liste {
   for (const r of dehors.slice(0, 3)) dalle(L, r, -3.2, 0, HERBE);
   // pentes (vers le sud, l'est, l'ouest, le nord) et vallée
   bx(L, [0, -14, 34 + 30], [180, 2, 64], "#5E6A3C", "mat", [0.42, 0, 0]);
-  bx(L, [0, -2.5, 64], [3.2, 0.3, 60], "#A89E86", "mat", [0.42, 0, 0]);
+  // le chemin posé SUR la pente (centre de la pente + 1,2 selon sa normale [0, cos, sin])
+  bx(L, [0, -12.9, 64.5], [3.2, 0.3, 60], "#A89E86", "mat", [0.42, 0, 0]);
   bx(L, [70 + 28, -12, -18], [60, 2, 140], "#5A663A", "mat", [0, 0, -0.42]);
   bx(L, [-70 - 28, -12, -18], [60, 2, 140], "#5A663A", "mat", [0, 0, 0.42]);
   bx(L, [0, -12, -70 - 28], [260, 2, 60], "#56623A", "mat", [-0.42, 0, 0]);

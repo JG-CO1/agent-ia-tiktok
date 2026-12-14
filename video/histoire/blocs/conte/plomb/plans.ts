@@ -106,8 +106,9 @@ export const PLANS_PLOMB = [
   P("s2p1", "« Alors tout le monde marche lourd » : caméra basse de trois quarts avant, un passant en pied traverse la place, ses chaussures de plomb grises frappent les pavés, CLONK", 1, 0, (c) => {
     const id = marcheurSuivi(D(c), T0(c), T0(c) + c.d);
     const p = pied(c, id);
-    // caméra basse, devant lui côté grand-rue (rien entre elle et lui : ni banc ni lampadaire), qui l'accompagne
-    const pos: V3 = [Math.max(-17, Math.min(17, p[0] + 6.2)), 1.2, Math.min(13.6, p[2] + 4.2)];
+    // caméra basse, devant lui côté place (rien entre elle et lui : ni banc ni lampadaire), qui l'accompagne ;
+    // derrière lui, le panneau « RÈGLE N°11 » entier et les façades
+    const pos: V3 = [Math.max(-17, Math.min(17, p[0] + 7.5)), 1.2, p[2] - 3.0];
     const look: V3 = [p[0] + 0.3, 1.5, p[2]];
     return S(c, viser(pos, look, 50, 0.5, 0.44), { focus: dist(pos, look), ouverture: 0.0009, flou: 0.008 });
   }),
@@ -206,7 +207,9 @@ export const PLANS_PLOMB = [
   P("s6p3", "« Plus vite que tout le monde » : vue plongeante ; elle monte vers la caméra, la fête rapetisse en bas", 5, 14, (c) => {
     const d = D(c);
     const m = suivi((T) => posMere(d, T), c.T, 0.22);
-    return vue(c, [m[0] + 3.2, m[1] + 6.4, m[2] + 4.4], [m[0], m[1] + 0.8, m[2]], 54, 0.4);
+    // la caméra (en retard) plane au-dessus ; le point visé suit la mère sans retard : elle reste entière dans l'image
+    const mv = posMere(d, c.T);
+    return vue(c, [m[0] + 5.4, m[1] + 8.2, m[2] + 7.4], [mv[0], mv[1] + 1.4, mv[2]], 54, 0.42);
   }),
   P("s6p4", "« Plus haut que moi » : elle le dépasse dans le ciel violet, traînée d'étincelles", 5, 20, (c) => {
     const d = D(c);

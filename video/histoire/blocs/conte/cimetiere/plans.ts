@@ -137,10 +137,10 @@ export const PLANS_CIMETIERE = [
   P("s8p3", "Une fleur sur la tombe minuscule", 7, 14, (c) => pied(c, [6.8, 2.4, -16.2], [6.6, 2.4, -16.5], [3.4, 0, -20.4], 44, 0.6, 0.5)),
   P("s8p4", "Final : son visage à l'aube, puis la grue s'élève au-dessus du cimetière, la vallée au soleil levant", 7, 22, (c) => {
     const k = lisse(c.p);
-    // la grue monte d'abord (au-dessus du toit de la chapelle), puis glisse vers l'ouest ; la visée reste haute à mi-course
+    // la grue monte d'abord (au-dessus du toit de la chapelle), puis glisse vers l'est, à côté de la chapelle ; la visée reste haute à mi-course
     const ky = lisse(Math.min(1, c.p * 1.7));
-    const cam: V3 = [mel(3.4, -10.0, k), mel(2.0, 14.0, ky), mel(-23.0, -22.5, k)];
-    const vis = mel3([4.35, 1.0, -18.55], [-5.5, -3.0, 24.0], k);
+    const cam: V3 = [mel(3.4, 9.0, k), mel(2.0, 15.0, ky), mel(-23.0, -24.0, k)];
+    const vis = mel3([4.35, 1.0, -18.55], [1.0, -3.0, 24.0], k);
     vis[1] += 6 * Math.sin(PI * k);
     return S(c, viser(cam, vis, mel(46, 50, k), 0.5, mel(0.55, 0.5, k)));
   }),

@@ -44,7 +44,8 @@ const Lumieres: React.FC<{ d: DonneesP; T: number; cam: V3; look: V3; fb: boolea
       {/* lumière chaude d'ensemble de la fête (au-dessus de la place) */}
       <pointLight position={[0, 9, 1]} color="#FFB070" intensity={90 * gk * (ph < 2.5 ? 1 : 0.7)} distance={40} decay={2} />
       {/* lumière d'appoint (clair de lune / ciel violet) : depuis le côté de la caméra, pour que les visages ne soient jamais en contre-jour noir */}
-      <pointLight position={appoint} color={ph > 2.5 ? "#B8C6FF" : "#FFC0DC"} intensity={kA * 1.6 * da * da} distance={0} decay={2} />
+      {/* (plafonnée selon sa hauteur : les pavés juste en dessous ne doivent jamais virer au blanc) */}
+      <pointLight position={appoint} color={ph > 2.5 ? "#B8C6FF" : "#FFC0DC"} intensity={kA * Math.min(1.6 * da * da, 2.0 * appoint[1] * appoint[1])} distance={0} decay={2} />
     </>
   );
 };
@@ -65,7 +66,8 @@ function degages(as: Act[], cam: V3, look: V3): Act[] {
     const v: V3 = [c[0] - cam[0], c[1] - cam[1], c[2] - cam[2]];
     const t = v[0] * u[0] + v[1] * u[1] + v[2] * u[2];
     if (Math.hypot(v[0], v[2]) < 1.3) return false;
-    if (t > 0 && Math.hypot(v[0], v[2]) < 4.2) return false; // une tête au premier plan
+    // une tête ou un corps coupé au premier plan (caméra basse) : on le retire
+    if (t > 0 && Math.hypot(v[0], v[2]) < (cam[1] < 6 ? Math.max(4.2, 0.36 * dl) : 4.2)) return false;
     if (t <= 0 || t > 0.8 * dl) return true;
     const lat = Math.hypot(v[0] - t * u[0], v[1] - t * u[1], v[2] - t * u[2]);
     return lat > 1.5 + 0.06 * t;
