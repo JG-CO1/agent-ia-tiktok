@@ -9,9 +9,129 @@
 {"date":"2026-12-14T08:00:46.720Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-14T08:00:49.547Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-14-1-china-film-claude-code)"}
 {"date":"2026-12-14T08:00:50.009Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier"}
-{"date":"2026-12-14T13:15:18.584Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
-{"date":"2026-12-14T13:15:25.414Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719147594680666134)"}
-{"date":"2026-12-14T13:19:06.112Z","niveau":"ok","etape":"publication","message":"2026-12-14-2-huashu-design-lancement-service : TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg7iwmUONwx/"}
-{"date":"2026-12-14T13:19:06.122Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
-{"date":"2026-12-14T13:19:11.134Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-13-2-video-shotcraft-promo-produit-service, 2026-12-13-3-i-have-adhd-reponses-claires, 2026-12-14-1-china-film-claude-code)"}
-{"date":"2026-12-14T13:19:11.575Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-14T13:15:15.477Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
+{"date":"2026-12-14T13:15:30.378Z","niveau":"ok","etape":"veille","message":"release notes plateforme : 7 sujet(s)"}
+{"date":"2026-12-14T13:15:30.514Z","niveau":"ok","etape":"veille","message":"actualités Anthropic : 4 sujet(s)"}
+{"date":"2026-12-14T13:15:30.612Z","niveau":"ok","etape":"veille","message":"blog engineering Anthropic : 0 sujet(s)"}
+{"date":"2026-12-14T13:15:31.002Z","niveau":"ok","etape":"veille","message":"changelog Claude Code : 5 sujet(s)"}
+{"date":"2026-12-14T13:15:50.492Z","niveau":"ok","etape":"veille","message":"GitHub : 96 sujet(s)"}
+{"date":"2026-12-14T13:15:50.865Z","niveau":"ok","etape":"veille","message":"Hacker News : 14 sujet(s)"}
+{"date":"2026-12-14T13:15:50.874Z","niveau":"ok","etape":"veille","message":"126 candidat(s), 3 nouveau(x) dans le backlog (334 à traiter)"}
+{"date":"2026-12-14T13:16:36.022Z","niveau":"info","etape":"accessoires","message":"coussin     6 emploi(s), dernier : 2026-12-13 — petit coussin"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"peluche     6 emploi(s), dernier : 2026-12-14 — petite peluche"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"livre       6 emploi(s), dernier : 2026-12-14 — petit livre"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"fleur       6 emploi(s), dernier : 2026-12-14 — fleur"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"plaid       6 emploi(s), dernier : 2026-12-15 — plaid (ne se lance pas)"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"couverture  6 emploi(s), dernier : 2026-12-15 — couverture (ne se lance pas)"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"lunettes    6 emploi(s), dernier : 2026-12-15 — lunettes de lecture (ne se lance pas)"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"the         7 emploi(s), dernier : 2026-12-16 — tasse de thé"}
+{"date":"2026-12-14T13:16:36.023Z","niveau":"info","etape":"accessoires","message":"chocolat    7 emploi(s), dernier : 2026-12-16 — tasse de chocolat chaud"}
+{"date":"2026-12-14T13:16:36.024Z","niveau":"info","etape":"accessoires","message":"doudou      7 emploi(s), dernier : 2026-12-16 — doudou"}
+{"date":"2026-12-14T13:16:36.024Z","niveau":"ok","etape":"accessoires","message":"À privilégier (les moins employés) : coussin, peluche, livre"}
+{"date":"2026-12-14T13:16:36.519Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-17-1-clean-your-phone-android/episode.json (decouverte, publication 2026-12-17T09:00:00+01:00)"}
+{"date":"2026-12-14T13:16:36.977Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-17-2-explainer-video-service/episode.json (business, publication 2026-12-17T13:00:00+01:00)"}
+{"date":"2026-12-14T13:16:37.433Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-17-3-claude-multi-desktop-comptes/episode.json (actu, publication 2026-12-17T19:00:00+01:00)"}
+{"date":"2026-12-14T13:18:08.519Z","niveau":"ok","etape":"validation","message":"2026-12-17-1-clean-your-phone-android valide (83 mots de narration)"}
+{"date":"2026-12-14T13:18:08.976Z","niveau":"ok","etape":"validation","message":"2026-12-17-2-explainer-video-service valide (85 mots de narration)"}
+{"date":"2026-12-14T13:18:09.422Z","niveau":"ok","etape":"validation","message":"2026-12-17-3-claude-multi-desktop-comptes valide (81 mots de narration)"}
+{"date":"2026-12-14T13:18:12.667Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/Mingo07-dev/Clean_your_phone"}
+{"date":"2026-12-14T13:18:12.668Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Les outils de nettoyage donnent une liste de 300 noms de paq »"}
+{"date":"2026-12-14T13:18:12.668Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Claude explique chaque appli en mots simples »"}
+{"date":"2026-12-14T13:18:12.668Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Les étapes : questions, sauvegarde, scan, tableau expliqué,  »"}
+{"date":"2026-12-14T13:18:12.668Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Les téléphones contiennent des dizaines d'applis que tu n'as »"}
+{"date":"2026-12-14T13:18:12.668Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Sans root, et chaque changement est réversible »"}
+{"date":"2026-12-14T13:18:12.668Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Le nettoyage se fait à tes risques »"}
+{"date":"2026-12-14T13:18:13.422Z","niveau":"ok","etape":"verifier","message":"a7 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-14T13:18:13.423Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:18:14.879Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/doorlessai/explainer-video"}
+{"date":"2026-12-14T13:18:14.880Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill propose 132 modèles de vidéos en Three.js, WebGL et »"}
+{"date":"2026-12-14T13:18:14.880Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Un prompt, un style au choix, une vidéo MP4 1080p avec voix, »"}
+{"date":"2026-12-14T13:18:14.880Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Aucune clé d'API image ou vidéo payante n'est nécessaire »"}
+{"date":"2026-12-14T13:18:14.880Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le rendu se fait en local, avec une voix gratuite »"}
+{"date":"2026-12-14T13:18:14.880Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Licence MIT, gratuit pour un usage personnel et commercial »"}
+{"date":"2026-12-14T13:18:14.881Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:18:16.078Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/jackson-cmd/claude-multi-desktop"}
+{"date":"2026-12-14T13:18:16.079Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude Desktop ne gère qu'un compte à la fois »"}
+{"date":"2026-12-14T13:18:16.080Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On peut ouvrir plusieurs comptes Claude Desktop en même temp »"}
+{"date":"2026-12-14T13:18:16.080Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Chaque fenêtre a sa propre connexion et tout partage un seul »"}
+{"date":"2026-12-14T13:18:16.080Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « C'est un seul script bash, sans dépendance, qui ne modifie j »"}
+{"date":"2026-12-14T13:18:16.080Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Il est non officiel, pour un usage légitime, et ne sert pas  »"}
+{"date":"2026-12-14T13:18:16.080Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Il fonctionne uniquement sur macOS »"}
+{"date":"2026-12-14T13:18:16.851Z","niveau":"ok","etape":"verifier","message":"a7 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-14T13:18:16.854Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:18:47.874Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-2-explainer-video-service a1 -> ok"}
+{"date":"2026-12-14T13:18:48.342Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-2-explainer-video-service a2 -> ok"}
+{"date":"2026-12-14T13:18:48.788Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-2-explainer-video-service a3 -> ok"}
+{"date":"2026-12-14T13:18:49.219Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-2-explainer-video-service a4 -> ok"}
+{"date":"2026-12-14T13:18:49.652Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-2-explainer-video-service a5 -> ok"}
+{"date":"2026-12-14T13:18:52.488Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 169 caractères"}
+{"date":"2026-12-14T13:18:52.762Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 131000. You have 8 credits remaining, while 74 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"fe3fb0d1978174d436730ae6dbc57355\"}}"}
+{"date":"2026-12-14T13:19:13.378Z","niveau":"ok","etape":"validation","message":"2026-12-17-1-clean-your-phone-android valide (81 mots de narration)"}
+{"date":"2026-12-14T13:19:13.825Z","niveau":"ok","etape":"validation","message":"2026-12-17-3-claude-multi-desktop-comptes valide (81 mots de narration)"}
+{"date":"2026-12-14T13:19:18.253Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/Mingo07-dev/Clean_your_phone"}
+{"date":"2026-12-14T13:19:18.254Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Selon le README, des outils de nettoyage donnent une liste d »"}
+{"date":"2026-12-14T13:19:18.254Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Claude explique chaque appli en mots simples »"}
+{"date":"2026-12-14T13:19:18.254Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Les étapes : questions, sauvegarde, scan, tableau expliqué,  »"}
+{"date":"2026-12-14T13:19:18.255Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Les téléphones contiennent des dizaines d'applis que tu n'as »"}
+{"date":"2026-12-14T13:19:18.255Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Sans root, et chaque changement est réversible »"}
+{"date":"2026-12-14T13:19:18.255Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Le nettoyage se fait à tes risques »"}
+{"date":"2026-12-14T13:19:18.255Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Clean Your Phone est un skill Claude Code qui nettoie des té »"}
+{"date":"2026-12-14T13:19:18.887Z","niveau":"ok","etape":"verifier","message":"a7 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-14T13:19:18.889Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:19:20.422Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/jackson-cmd/claude-multi-desktop"}
+{"date":"2026-12-14T13:19:20.422Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude Desktop ne gère qu'un compte à la fois »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On peut ouvrir plusieurs comptes Claude Desktop en même temp »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Chaque fenêtre a sa propre connexion et tout partage un seul »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « C'est un seul script bash, sans dépendance, qui ne modifie j »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Il est non officiel et réservé à un usage légitime »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Sans l'outil, il faut se déconnecter d'un compte pour utilis »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « Il ne faut pas s'en servir pour contourner les limites d'usa »"}
+{"date":"2026-12-14T13:19:20.423Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Il fonctionne uniquement sur macOS »"}
+{"date":"2026-12-14T13:19:20.999Z","niveau":"ok","etape":"verifier","message":"a7 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-14T13:19:21.001Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:20:01.233Z","niveau":"ok","etape":"validation","message":"2026-12-17-1-clean-your-phone-android valide (83 mots de narration)"}
+{"date":"2026-12-14T13:20:01.677Z","niveau":"ok","etape":"validation","message":"2026-12-17-3-claude-multi-desktop-comptes valide (83 mots de narration)"}
+{"date":"2026-12-14T13:20:05.153Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/Mingo07-dev/Clean_your_phone"}
+{"date":"2026-12-14T13:20:05.154Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Selon le README, des outils de nettoyage donnent une liste d »"}
+{"date":"2026-12-14T13:20:05.154Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Claude explique chaque appli en mots simples »"}
+{"date":"2026-12-14T13:20:05.154Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Les étapes : questions, sauvegarde, scan, tableau expliqué,  »"}
+{"date":"2026-12-14T13:20:05.154Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Les téléphones contiennent des dizaines d'applis que tu n'as »"}
+{"date":"2026-12-14T13:20:05.155Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Sans root, et chaque changement est réversible »"}
+{"date":"2026-12-14T13:20:05.155Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Le nettoyage se fait à tes risques »"}
+{"date":"2026-12-14T13:20:05.155Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « Il refuse de continuer tant que tu n'as pas confirmé une sau »"}
+{"date":"2026-12-14T13:20:05.155Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Clean Your Phone est un skill Claude Code qui nettoie des té »"}
+{"date":"2026-12-14T13:20:06.594Z","niveau":"ok","etape":"verifier","message":"a7 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-14T13:20:06.595Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:20:08.422Z","niveau":"ok","etape":"verifier","message":"s1 200 https://github.com/jackson-cmd/claude-multi-desktop"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Claude Desktop ne gère qu'un compte à la fois »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On peut ouvrir plusieurs comptes Claude Desktop en même temp »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Chaque fenêtre a sa propre connexion et tout partage un seul »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « C'est un seul script bash, sans dépendance, qui ne modifie j »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Il est non officiel et réservé à un usage légitime »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a10 citation trouvee — « Il est conçu pour une personne qui a un compte Claude perso  »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Sans l'outil, il faut se déconnecter d'un compte pour utilis »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « Il ne faut pas s'en servir pour contourner les limites d'usa »"}
+{"date":"2026-12-14T13:20:08.423Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Il fonctionne uniquement sur macOS »"}
+{"date":"2026-12-14T13:20:10.062Z","niveau":"ok","etape":"verifier","message":"a7 API GitHub licence=MIT = MIT"}
+{"date":"2026-12-14T13:20:10.065Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-14T13:20:25.861Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a1 -> ok"}
+{"date":"2026-12-14T13:20:26.309Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a2 -> ok"}
+{"date":"2026-12-14T13:20:26.749Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a3 -> ok"}
+{"date":"2026-12-14T13:20:27.190Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a4 -> ok"}
+{"date":"2026-12-14T13:20:27.633Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a5 -> ok"}
+{"date":"2026-12-14T13:20:28.097Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a6 -> ok"}
+{"date":"2026-12-14T13:20:28.535Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a7 -> ok"}
+{"date":"2026-12-14T13:20:28.976Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a8 -> ok"}
+{"date":"2026-12-14T13:20:29.421Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-1-clean-your-phone-android a9 -> ok"}
+{"date":"2026-12-14T13:20:31.510Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a1 -> ok"}
+{"date":"2026-12-14T13:20:31.995Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a2 -> ok"}
+{"date":"2026-12-14T13:20:32.445Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a3 -> ok"}
+{"date":"2026-12-14T13:20:32.879Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a4 -> ok"}
+{"date":"2026-12-14T13:20:33.319Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a5 -> ok"}
+{"date":"2026-12-14T13:20:33.774Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a6 -> ok"}
+{"date":"2026-12-14T13:20:34.221Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a7 -> ok"}
+{"date":"2026-12-14T13:20:34.656Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a8 -> ok"}
+{"date":"2026-12-14T13:20:35.116Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a9 -> ok"}
+{"date":"2026-12-14T13:20:35.567Z","niveau":"ok","etape":"verificateur","message":"2026-12-17-3-claude-multi-desktop-comptes a10 -> ok"}
+{"date":"2026-12-14T13:20:38.716Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 166 caractères"}
+{"date":"2026-12-14T13:20:38.903Z","niveau":"erreur","etape":"voix","message":"ElevenLabs (eleven_v4) a échoué : 401 {\"detail\":{\"type\":\"invalid_request\",\"code\":\"quota_exceeded\",\"message\":\"This request exceeds your quota of 131000. You have 8 credits remaining, while 73 credits are required for this request.\",\"status\":\"quota_exceeded\",\"request_id\":\"4a67be23ce0ce1bdb7d0018e5903f1cc\"}}"}

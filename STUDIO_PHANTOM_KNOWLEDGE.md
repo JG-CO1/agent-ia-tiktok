@@ -45,6 +45,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 
 - Relecture indépendante du 08/12 (vidéos du 8 au 10/12, aucun fait inventé) : la voix ne dit pas « une seule commande » quand le terminal en montre deux (Clipy : `/plugin marketplace add` puis `/plugin install`) ; pour un ajout du changelog, dire où il s'applique quand la source le précise (« Run in background » : sessions Desktop, cloud et Remote Control).
 
+- Production du 17/12 : quota ElevenLabs épuisé (8 crédits restants, ~74 requis par épisode) : la voix s'arrête et aucun épisode n'est publiable ; vérifier le quota avant d'écrire une journée. Le vérificateur refuse « appli par appli » quand le README parle d'une liste finale, « sauvegarde » quand l'outil l'exige seulement, et un « Interdit » plus fort que « Do not use it ». Sujets neufs : Clean_your_phone, explainer-video, claude-multi-desktop.
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).

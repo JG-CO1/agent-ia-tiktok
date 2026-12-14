@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "id": "2026-12-17-3-claude-multi-desktop-comptes",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-17T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "claude-multi-desktop : deux comptes Claude Desktop ouverts en même temps sur Mac",
+  "angle": "Script bash MIT : une fenêtre par compte (perso et pro), un seul réglage Claude Code partagé. Usage légitime seulement.",
+  "accroche": "Deux comptes Claude Desktop ouverts en même temps sur ton Mac.",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/jackson-cmd/claude-multi-desktop",
+      "titre": "jackson-cmd/claude-multi-desktop (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-11-16",
+      "consultee_le": "2026-12-14T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Claude Desktop ne gère qu'un compte à la fois",
+      "source": "s1",
+      "citation": "Claude Desktop runs one account at a time.",
+      "statut": "verifiee",
+      "note": "Claude Desktop runs one account at a time"
+    },
+    {
+      "id": "a2",
+      "texte": "On peut ouvrir plusieurs comptes Claude Desktop en même temps sur un Mac",
+      "source": "s1",
+      "citation": "Run multiple Claude Desktop accounts at the same time on one Mac.",
+      "statut": "verifiee",
+      "note": "plusieurs comptes en même temps sur un Mac"
+    },
+    {
+      "id": "a3",
+      "texte": "Chaque fenêtre a sa propre connexion et tout partage un seul réglage Claude Code",
+      "source": "s1",
+      "citation": "Each window has its own sign-in, and all of them share one Claude Code setup",
+      "statut": "verifiee",
+      "note": "une connexion par fenêtre, un réglage Claude Code partagé"
+    },
+    {
+      "id": "a4",
+      "texte": "C'est un seul script bash, sans dépendance, qui ne modifie jamais Claude.app",
+      "source": "s1",
+      "citation": "One bash script · no dependencies · never modifies Claude.app · macOS",
+      "statut": "verifiee",
+      "note": "un script bash, sans dépendance, ne modifie jamais Claude.app"
+    },
+    {
+      "id": "a5",
+      "texte": "Il est non officiel et réservé à un usage légitime",
+      "source": "s1",
+      "citation": "Unofficial, for legitimate use only.",
+      "statut": "verifiee",
+      "note": "Unofficial, for legitimate use only"
+    },
+    {
+      "id": "a10",
+      "texte": "Il est conçu pour une personne qui a un compte Claude perso et un compte pro",
+      "source": "s1",
+      "citation": "It is built for one person with a personal and a work Claude account",
+      "statut": "verifiee",
+      "note": "conçu pour une personne avec un compte perso et un compte pro"
+    },
+    {
+      "id": "a8",
+      "texte": "Sans l'outil, il faut se déconnecter d'un compte pour utiliser l'autre",
+      "source": "s1",
+      "citation": "without this tool you sign out of one account to use the other.",
+      "statut": "verifiee",
+      "note": "sans l'outil, il faut se déconnecter d'un compte pour utiliser l'autre"
+    },
+    {
+      "id": "a9",
+      "texte": "Il ne faut pas s'en servir pour contourner les limites d'usage ni partager des comptes",
+      "source": "s1",
+      "citation": "Do not use it to get around usage limits or to share accounts",
+      "statut": "verifiee",
+      "note": "ne pas contourner les limites ni partager des comptes, citation exacte"
+    },
+    {
+      "id": "a6",
+      "texte": "Il fonctionne uniquement sur macOS",
+      "source": "s1",
+      "citation": "macOS only.",
+      "statut": "verifiee",
+      "note": "macOS only"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:jackson-cmd/claude-multi-desktop:licence=MIT",
+      "statut": "verifiee",
+      "note": "licence MIT confirmée par l'API"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Deux comptes Claude Desktop ouverts en même temps sur ton *Mac*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Claude Desktop",
+        "points": [
+          "Un compte à la fois"
+        ]
+      },
+      "droite": {
+        "nom": "Avec ce script",
+        "points": [
+          "Une fenêtre par compte",
+          "Perso et pro ensemble"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Chaque fenêtre a sa propre *connexion*, et tout partage un seul réglage Claude Code.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Une fenêtre",
+          "detail": "Par compte",
+          "icone": "Puzzle",
+          "sur_mot": "fenêtre"
+        },
+        {
+          "titre": "Sa connexion",
+          "detail": "Chacune la sienne",
+          "icone": "ShieldCheck",
+          "sur_mot": "connexion"
+        },
+        {
+          "titre": "Claude Code",
+          "detail": "Un seul réglage partagé",
+          "icone": "Terminal",
+          "sur_mot": "partage"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU TE RECONNECTES À CHAQUE FOIS, PERSO, PRO, PERSO ?! MAIS C'EST DÉBILE !",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Perso, pro, perso...",
+      "icone": "Clock"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. C'est un seul script *bash*, sans dépendance, qui ne modifie jamais Claude.app.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "coussin"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Un seul script bash",
+          "icone": "Terminal",
+          "sur_mot": "bash"
+        },
+        {
+          "texte": "Sans dépendance",
+          "icone": "Puzzle",
+          "sur_mot": "dépendance"
+        },
+        {
+          "texte": "Ne modifie jamais Claude.app",
+          "icone": "ShieldCheck",
+          "sur_mot": "jamais"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Mac seulement, non officiel, et pas pour contourner les *limites* d'usage ni partager des comptes.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Possible",
+        "points": [
+          "macOS",
+          "Licence MIT"
+        ]
+      },
+      "droite": {
+        "nom": "À ne pas faire",
+        "points": [
+          "Contourner les limites",
+          "Partager des comptes"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Perso et pro : tu les sépares comment ? Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Deux comptes Claude Desktop en même temps sur Mac",
+    "description_youtube": "claude-multi-desktop (licence MIT) est un script bash non officiel : une fenêtre Claude Desktop par compte, chacune avec sa connexion, et un seul réglage Claude Code partagé. macOS uniquement ; il ne sert pas à contourner les limites d'usage. Source : le dépôt GitHub.",
+    "description_tiktok": "claude-multi-desktop : deux comptes Claude Desktop ouverts en même temps sur Mac, un par fenêtre. Non officiel, macOS seulement. Perso et pro : tu les sépares comment ?",
+    "hashtags": [
+      "#claudedesktop",
+      "#mac",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "claude desktop",
+      "mac",
+      "compte",
+      "claude code"
+    ],
+    "commentaire_epingle": "Tu as un compte perso et un compte pro ?"
+  },
+  "statut": "redige",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-14T13:16:37.433Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-14T13:18:09.421Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-14T13:18:16.851Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-14T13:19:21.001Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-14T13:20:10.063Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-14T13:20:31.509Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Claude Desktop runs one account at a time"
+    },
+    {
+      "date": "2026-12-14T13:20:31.994Z",
+      "etape": "verificateur",
+      "message": "a2 OK : plusieurs comptes en même temps sur un Mac"
+    },
+    {
+      "date": "2026-12-14T13:20:32.444Z",
+      "etape": "verificateur",
+      "message": "a3 OK : une connexion par fenêtre, un réglage Claude Code partagé"
+    },
+    {
+      "date": "2026-12-14T13:20:32.878Z",
+      "etape": "verificateur",
+      "message": "a4 OK : un script bash, sans dépendance, ne modifie jamais Claude.app"
+    },
+    {
+      "date": "2026-12-14T13:20:33.318Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Unofficial, for legitimate use only"
+    },
+    {
+      "date": "2026-12-14T13:20:33.773Z",
+      "etape": "verificateur",
+      "message": "a6 OK : macOS only"
+    },
+    {
+      "date": "2026-12-14T13:20:34.221Z",
+      "etape": "verificateur",
+      "message": "a7 OK : licence MIT confirmée par l'API"
+    },
+    {
+      "date": "2026-12-14T13:20:34.655Z",
+      "etape": "verificateur",
+      "message": "a8 OK : sans l'outil, il faut se déconnecter d'un compte pour utiliser l'autre"
+    },
+    {
+      "date": "2026-12-14T13:20:35.115Z",
+      "etape": "verificateur",
+      "message": "a9 OK : ne pas contourner les limites ni partager des comptes, citation exacte"
+    },
+    {
+      "date": "2026-12-14T13:20:35.566Z",
+      "etape": "verificateur",
+      "message": "a10 OK : conçu pour une personne avec un compte perso et un compte pro"
+    }
+  ]
+}

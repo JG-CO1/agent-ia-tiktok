@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-17",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Clean Your Phone : un technicien IA qui nettoie ton téléphone Android, tu valides chaque suppression",
+      "angle": "Skill Claude Code (MIT) : il t'interroge, sauvegarde, scanne tous les paquets, explique chaque appli en mots simples, ne supprime que ce que tu approuves, tout est réversible, sans root.",
+      "sources": ["https://github.com/Mingo07-dev/Clean_your_phone"],
+      "scores": { "interet_fr": 4.5, "nouveaute": 4, "utilite": 4.5, "viralite": 4, "explicable_60s": 4.5, "fiabilite": 4 },
+      "pourquoi": "Grand public (téléphone) ; MIT, 278 étoiles, créé le 2026-11-29, poussé le 2026-12-03 (fm repo du 14/12). Jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "explainer-video : idée de service, vidéos explicatives animées en code pour petites entreprises",
+      "angle": "Idée à tester : proposer à une petite entreprise une vidéo explicative 1080p générée avec le skill (132 modèles Three.js/Canvas, MIT). Aucun revenu promis ; distinguer ce qui est automatisé de ce qui reste humain (message, validation du client).",
+      "sources": ["https://github.com/doorlessai/explainer-video"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Résultat visuel immédiat ; MIT, 522 étoiles, créé le 2026-12-06, poussé le 2026-12-14 (fm repo du 14/12). Jamais traité."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "claude-multi-desktop : deux comptes Claude Desktop ouverts en même temps sur Mac",
+      "angle": "Script bash MIT : une fenêtre par compte (perso et pro), un seul réglage Claude Code partagé. Usage légitime seulement, pas pour contourner les limites.",
+      "sources": ["https://github.com/jackson-cmd/claude-multi-desktop"],
+      "scores": { "interet_fr": 3.5, "nouveaute": 3.5, "utilite": 4, "viralite": 3, "explicable_60s": 4.5, "fiabilite": 4 },
+      "pourquoi": "MIT, 627 étoiles, créé le 2026-11-16, poussé le 2026-12-04 (fm repo du 14/12). Écartés : Explore (page publique indisponible dans l'UE, source de 8 jours à la sortie), garimpo (prospection à froid WhatsApp)."
+    }
+  ],
+  "reserve": [
+    { "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux", "sources": ["https://github.com/mingzi206-gh/GemBridge"] },
+    { "titre_de_travail": "doorlessai/explainer-video en découverte", "sources": ["https://github.com/doorlessai/explainer-video"] }
+  ]
+}
