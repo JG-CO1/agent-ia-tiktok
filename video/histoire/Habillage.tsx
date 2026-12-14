@@ -203,8 +203,9 @@ const Pastille: React.FC<{ l: NonNullable<HabillageSpec["lieu"]>; t: number }> =
 
 // ------------------------------------------------------------------ (d) Autocollant calendrier
 const Calendrier: React.FC<{ label: string; age: number }> = ({ label, age }) => {
-  const [haut, ...reste] = label.split(" ");
-  const num = reste.join(" ");
+  // « HAUT|bas » sépare explicitement l'en-tête rouge du chiffre (sinon : premier mot = en-tête)
+  const [haut, ...reste] = label.includes("|") ? label.split("|") : label.split(" ");
+  const num = reste.join(label.includes("|") ? "|" : " ");
   // saut à chaque nouveau jour : arrive gros et penché, rebondit, se pose
   const s = age < 0.5 ? 1 + 0.45 * Math.exp(-age / 0.12) * Math.cos(age * 22) : 1;
   const r = 5 + 14 * Math.exp(-age / 0.15);
@@ -213,10 +214,10 @@ const Calendrier: React.FC<{ label: string; age: number }> = ({ label, age }) =>
       <div style={{ background: "#E3141B", height: 66, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "18px 18px 0 0", position: "relative" }}>
         <div style={{ position: "absolute", top: 8, left: 40, width: 14, height: 14, borderRadius: 7, background: "#7a0a0e" }} />
         <div style={{ position: "absolute", top: 8, right: 40, width: 14, height: 14, borderRadius: 7, background: "#7a0a0e" }} />
-        <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 42, color: "#fff", letterSpacing: 1, marginTop: 8 }}>{haut}</span>
+        <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: haut.length > 5 ? 30 : 42, color: "#fff", letterSpacing: 1, marginTop: 8, whiteSpace: "nowrap" }}>{haut}</span>
       </div>
       <div style={{ height: 136, display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(#fff, #f1f1f1)" }}>
-        <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: num.length > 2 ? 70 : 118, color: "#111", lineHeight: 1 }}>{num}</span>
+        <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: num.length > 2 ? Math.min(70, Math.floor(300 / num.length)) : 118, color: "#111", lineHeight: 1, whiteSpace: "nowrap" }}>{num}</span>
       </div>
     </div>
   );
