@@ -140,3 +140,9 @@
 {"date":"2026-12-14T14:01:20.167Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
 {"date":"2026-12-14T14:01:22.152Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-14-2-huashu-design-lancement-service)"}
 {"date":"2026-12-14T14:01:22.799Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-14T17:15:18.924Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-14T17:15:27.163Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719209456315140098)"}
+{"date":"2026-12-14T17:19:03.761Z","niveau":"warn","etape":"publication","message":"2026-12-14-3-icon-design-icones : YouTube : encore private (programmée 2026-12-14T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg7-QjnTi8Q/"}
+{"date":"2026-12-14T17:19:03.772Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-14T17:19:06.019Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-14T17:19:06.443Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier"}

@@ -2178,6 +2178,32 @@
         "permalien": "https://www.instagram.com/reel/Dg7iwmUONwx/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-14-3-icon-design-icones",
+      "date": "2026-12-14T19:00:00+01:00",
+      "titre": "Vingt icônes propres à partir d'un mot chacune avec icon-design",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "icon-design : un jeu d'icônes cohérent dessiné par ton agent",
+      "sources": [
+        "https://github.com/Jaksenc/icon-design"
+      ],
+      "youtube": {
+        "id": "HKRWPM_aseU",
+        "url": "https://youtube.com/shorts/HKRWPM_aseU",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719209456315140098",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18125808632058905",
+        "permalien": "https://www.instagram.com/reel/Dg7-QjnTi8Q/",
+        "statut": "publie"
+      }
     }
   ]
 }
