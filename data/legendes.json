@@ -30,16 +30,6 @@
       "commentaire_epingle": "Tu recréerais quelle image en 3D ?"
     },
     {
-      "id": "2026-12-14-2-huashu-design-lancement-service",
-      "titre": "Idée de service : une animation de lancement à partir d'un logo",
-      "format": "business",
-      "heure_tiktok": "2026-12-14T13:15:00.000Z",
-      "etat": "a_publier",
-      "arrivee_confirmee": true,
-      "legende": "Idée de service à tester : transformer le logo d'un client en animation de lancement avec le skill huashu-design. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #huashudesign #apprendresurtiktok",
-      "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
-    },
-    {
       "id": "2026-12-14-3-icon-design-icones",
       "titre": "Vingt icônes propres à partir d'un mot chacune avec icon-design",
       "format": "decouverte",
@@ -102,6 +92,15 @@
       "etat": "a_venir",
       "legende": "job-agent trouve les offres, adapte ton CV sans rien inventer et remplit la candidature et, selon ton réglage, s'arrête au bouton Envoyer. Tu lui confierais quelle candidature ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #jobagent #apprendresurtiktok",
       "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
+    },
+    {
+      "id": "2026-12-14-2-huashu-design-lancement-service",
+      "titre": "Idée de service : une animation de lancement à partir d'un logo",
+      "format": "business",
+      "heure_tiktok": "2026-12-14T13:15:00.000Z",
+      "etat": "publiee",
+      "legende": "Idée de service à tester : transformer le logo d'un client en animation de lancement avec le skill huashu-design. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #huashudesign #apprendresurtiktok",
+      "commentaire_epingle": "Tu proposerais une animation de lancement à quel commerce ?"
     },
     {
       "id": "2026-12-14-1-china-film-claude-code",
