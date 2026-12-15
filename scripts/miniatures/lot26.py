@@ -6,7 +6,7 @@ cadrage dézoomé (personnage en pied ou en plan moyen, décor visible). 100 % l
 Régénération des images brutes (une à la fois, sous flock) :
   flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature cimetiere-cloches scripts/miniatures/lot26_cimetiere_a.json
   flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature regle-plomb scripts/miniatures/lot26_plomb_a.json
-  flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature humour-permis-parler scripts/miniatures/lot26_permis_b.json
+  flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature humour-permis-parler scripts/miniatures/lot26_permis_a.json
 puis : python3 scripts/miniatures/lot26.py
 Sorties : videos/lot26/{A_CIMETIERE,B_REGLE_11,C_PERMIS_DE_PARLER}/miniature.jpg
 """
@@ -43,3 +43,7 @@ fabriquer("histoires/sorties/cimetiere-cloches/miniature-brut-a.png", "videos/lo
 # B — la mère qui rit enfin, en serrant son fils dans le ciel de nuit (t = 53,3 s) : « RÈGLE N°11 »
 fabriquer("histoires/sorties/regle-plomb/miniature-brut-a.png", "videos/lot26/B_REGLE_11/miniature.jpg",
           [["RÈGLE N°11"], ["ELLE S'EST ENVOLÉE"]], [180, 345], [130, 100], [BLANC, JAUNE], vignette=(0.25, 0.85, 0.45))
+
+# C — l'agent écarlate de colère, la veine qui bat (« MOI ?! », t = 55,0 s) : « 150 € POUR UN BONJOUR »
+fabriquer("histoires/sorties/humour-permis-parler/miniature-brut-a.png", "videos/lot26/C_PERMIS_DE_PARLER/miniature.jpg",
+          [["150 €"], ["POUR UN BONJOUR !"]], [200, 380], [170, 105], [ROUGE, BLANC], vignette=(0.2, 0.85, 0.45), etal=(1.05, 1.08))

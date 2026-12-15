@@ -109,7 +109,7 @@ Contrôles faits sur le MP4 livré :
 
 ## Vidéo C — Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀
 
-- Fichier : `video_C_permis_de_parler.mp4` · pas encore rendue · 207 mots · récit `histoires/recits/humour-permis-parler.json`
+- Fichier : `video_C_permis_de_parler.mp4` · durée 76.78 s · 52.6 Mo · 207 mots · récit `histoires/recits/humour-permis-parler.json`
 
 Commandes de rendu :
 
@@ -119,7 +119,38 @@ npx tsx scripts/assembler-videos.ts humour-permis-parler
 npx tsx scripts/sortie-lot26.ts humour-permis-parler
 ```
 
-(contrôle qualité non encore consigné)
+### Contrôle qualité réel (vidéo C, « Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀 »)
+
+Contrôles faits sur le MP4 livré :
+- FFmpeg et ffprobe ;
+- à l'œil, sur une planche contact de 30 images (une toutes les 2,6 s sur toute la durée) ;
+- planche serrée du compteur d'amendes (27, 59, 78 s) après sa correction ;
+- avant le rendu complet, sur les planches des plans (agent du monde, puis relecture).
+
+| Contrôle | Résultat |
+|---|---|
+| Format | H.264 High, 1080×1920, 30 i/s ; AAC LC 48 kHz stéréo ; 52,6 Mo |
+| Durée | 76,8 s (dans 60–90 s), 207 mots, 28 répliques ElevenLabs à plusieurs voix (policier, passant, mamie, boulanger, enfant, collègue), jamais accélérées |
+| Décodage complet (`ffmpeg -f null`) | aucune erreur |
+| Images noires (`blackdetect` d=0,1) | aucune |
+| Images figées (`freezedetect` d=1,5) | aucune |
+| Silences (`silencedetect` −45 dB, 0,3 s) | aucun |
+| Sonie (EBU R128) | −16,3 LUFS intégrés, LRA 4,9 LU, crête −3,5 dBFS |
+| Accroche 0–1 s | « IL FAUT UN PERMIS / POUR PARLER DANS CETTE VILLE » à l'écran, panneau « PERMIS DE PARLER OBLIGATOIRE », l'agent planté sur le trottoir. |
+| Gag récurrent | « Vous avez le permis pour dire ça ? » suivi d'une amende disproportionnée et visible (papier jaune collé : 150 €, 300 € « QUESTION NON HOMOLOGUÉE », boulanger, éternuement, pigeon, mime, café du collègue) ; compteur « TOTAL € » de 150 à 12 650 en haut à droite : un gag toutes les 5 à 10 s. |
+| Retournement | Il promet de rester calme, rechute (pigeon, mime) ; l'enfant lui demande s'il a le permis → il craque ; le collègue annonce que le permis est supprimé (document officiel) ; il se prend 50 € (compteur « LUI 50 € ») ; « MAIS QUI M'A DONNÉ CE CARNET ?! » → « Vous-même. Vous avez créé la loi hier. » avec l'affiche « LOI DU PERMIS DE PARLER — PROPOSÉE PAR : LUI-MÊME — HIER » ; il s'évanouit. |
+| Personnages secondaires | passant, mamie, boulanger, mime, enfant, collègue (6). |
+| Sous-titres | Par groupes de mots, blanc ou jaune à contour noir épais, mots-clés en rouge (INTERDIT, CALME…), centrés en bas, calés sur les vraies voix ; lisibles sur toutes les images de la planche. |
+| Fin | La question « Et toi, ta première contravention, ce serait pour quelle phrase ? » est dite (par l'enfant) et affichée en dernier, sur le plan d'ensemble de la rue couverte de contraventions. |
+| Rythme | 48 plans pour 76,8 s : un nouveau plan toutes les 1,6 s en moyenne (0,8 à 3,2 s) |
+| Son | Musique « Numbers » très discrète sous les voix ; 21 bruitages originaux (sifflet, stylo, carnet, tampon, caisse, gong, boing, chute, tempête de papiers, pas, ailes). Pas de saturation. |
+
+**Défaut corrigé avant le rendu.** Le compteur d'amendes coupait le montant en deux (« 1 » dans l'en-tête rouge, « 750 € » en dessous) : en-tête explicite « TOTAL € » et montant entier, vérifié sur planche.
+
+**Défauts restants (mineurs, non bloquants)**
+- ≈ 56,7 s : une voiture passe en gros au premier plan pendant la course de l'agent.
+- Quelques plans où un lampadaire frôle un personnage au bord de l'image.
+- Écoute : le mixage n'a pas pu être écouté au casque dans cet environnement ; il est vérifié par mesures (sonie, crêtes, absence de silence) et par la liste des sons et des répliques calés sur les mots.
 
 ## Compteurs
 

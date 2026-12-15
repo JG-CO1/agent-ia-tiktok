@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/souffle, permisparler/ailes, permisparler/ambiance, permisparler/boing, permisparler/chute, permisparler/course-a, permisparler/course-b, permisparler/feuilles, permisparler/gong, permisparler/kaching, permisparler/pas-a, permisparler/pas-b, permisparler/rourou, permisparler/schlak, permisparler/sifflet, permisparler/souffle, permisparler/stylo, permisparler/tadaa, permisparler/tampon, permisparler/tempete, permisparler/zen, permisparler/zrrip
