@@ -2256,6 +2256,32 @@
         "permalien": "https://www.instagram.com/reel/Dg-HjPxywRs/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-15-3-prompt-master-prompts",
+      "date": "2026-12-15T19:00:00+01:00",
+      "titre": "Ce skill écrit tes prompts pour n'importe quel outil d'IA",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "prompt-master : un skill qui écrit tes prompts pour n'importe quel outil d'IA",
+      "sources": [
+        "https://github.com/nidhinjs/prompt-master"
+      ],
+      "youtube": {
+        "id": "RPSI9naEp1I",
+        "url": "https://youtube.com/shorts/RPSI9naEp1I",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719580444349646870",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17987440805932292",
+        "permalien": "https://www.instagram.com/reel/Dg-i_P6hQSR/",
+        "statut": "publie"
+      }
     }
   ]
 }

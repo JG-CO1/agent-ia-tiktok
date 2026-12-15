@@ -22,5 +22,9 @@
 {"date":"2026-12-15T13:18:54.025Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier"}
 {"date":"2026-12-15T13:28:47.503Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
 {"date":"2026-12-15T13:28:54.008Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier (inchangé)"}
-{"date":"2026-12-15T17:15:23.923Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
-{"date":"2026-12-15T17:15:29.865Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-15T17:14:58.786Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-15T17:15:04.357Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719580444349646870)"}
+{"date":"2026-12-15T17:18:35.910Z","niveau":"warn","etape":"publication","message":"2026-12-15-3-prompt-master-prompts : YouTube : encore private (programmée 2026-12-15T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg-i_P6hQSR/"}
+{"date":"2026-12-15T17:18:35.914Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-15T17:18:39.000Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-15T17:18:39.397Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 7 brouillon(s) à publier"}
