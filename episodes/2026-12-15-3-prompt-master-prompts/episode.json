@@ -248,7 +248,7 @@
     ],
     "commentaire_epingle": "Pour quel outil tu veux un meilleur prompt ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 104,
@@ -258,9 +258,9 @@
     "youtube": {
       "id": "RPSI9naEp1I",
       "url": "https://youtube.com/shorts/RPSI9naEp1I",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-15T17:15:00Z",
-      "verifie_le": "2026-12-12T13:41:57.521Z"
+      "verifie_le": "2026-12-15T18:00:49.532Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719580444349646870",
@@ -376,6 +376,11 @@
       "date": "2026-12-15T17:18:33.478Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-15T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg-i_P6hQSR/"
+    },
+    {
+      "date": "2026-12-15T18:00:49.532Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

@@ -28,3 +28,8 @@
 {"date":"2026-12-15T17:18:35.914Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-15T17:18:39.000Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-15T17:18:39.397Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 7 brouillon(s) à publier"}
+{"date":"2026-12-15T18:00:48.602Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-15T18:00:52.285Z","niveau":"ok","etape":"publication","message":"2026-12-15-3-prompt-master-prompts : "}
+{"date":"2026-12-15T18:00:52.290Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-15T18:00:55.222Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-15T18:00:55.715Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 7 brouillon(s) à publier (inchangé)"}
