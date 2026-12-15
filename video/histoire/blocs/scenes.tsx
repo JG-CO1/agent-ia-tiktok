@@ -181,6 +181,15 @@ import { preparer as preparerPermisparler } from "./conte/permisparler/mise";
 import { MondePlomb, cielPlomb } from "./conte/plomb/Decor";
 import { sonsPlomb } from "./conte/plomb/sons";
 import { preparer as preparerPlomb } from "./conte/plomb/mise";
+import { MondeLutin, cielLutin } from "./conte/lutin/Decor";
+import { sonsLutin } from "./conte/lutin/sons";
+import { preparer as preparerLutin } from "./conte/lutin/mise";
+import { MondeOmbres, cielOmbres } from "./conte/ombres/Decor";
+import { sonsOmbres } from "./conte/ombres/sons";
+import { preparer as preparerOmbres } from "./conte/ombres/mise";
+import { MondeSupermarche, cielSupermarche } from "./conte/supermarche/Decor";
+import { sonsSupermarche } from "./conte/supermarche/sons";
+import { preparer as preparerSupermarche } from "./conte/supermarche/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -248,6 +257,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   cimetiere: { Monde: MondeCimetiere, ciel: cielCimetiere, sons: sonsCimetiere, preparer: preparerCimetiere },
   permisparler: { Monde: MondePermisparler, ciel: cielPermisparler, sons: sonsPermisparler, preparer: preparerPermisparler },
   plomb: { Monde: MondePlomb, ciel: cielPlomb, sons: sonsPlomb, preparer: preparerPlomb },
+  lutin: { Monde: MondeLutin, ciel: cielLutin, sons: sonsLutin, preparer: preparerLutin },
+  ombres: { Monde: MondeOmbres, ciel: cielOmbres, sons: sonsOmbres, preparer: preparerOmbres },
+  supermarche: { Monde: MondeSupermarche, ciel: cielSupermarche, sons: sonsSupermarche, preparer: preparerSupermarche },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 
