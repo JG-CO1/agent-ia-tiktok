@@ -1,3 +1,9 @@
 {"date":"2026-12-15T01:45:21.285Z","niveau":"ok","etape":"stats","message":"83 épisode(s) suivis"}
 {"date":"2026-12-15T01:45:21.657Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-15.md (42 vidéo(s))"}
 {"date":"2026-12-15T01:45:22.030Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 4 brouillon(s) à publier"}
+{"date":"2026-12-15T07:14:47.976Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-15T07:14:52.391Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719425490238572566)"}
+{"date":"2026-12-15T07:18:16.392Z","niveau":"warn","etape":"publication","message":"2026-12-15-1-claude-shorts-skills-histoires-3d : YouTube : encore private (programmée 2026-12-15T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg9eSiiNjEo/"}
+{"date":"2026-12-15T07:18:16.403Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-15T07:18:18.431Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-15T07:18:18.908Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier"}

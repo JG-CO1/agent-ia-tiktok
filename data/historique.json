@@ -2204,6 +2204,32 @@
         "permalien": "https://www.instagram.com/reel/Dg7-QjnTi8Q/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-15-1-claude-shorts-skills-histoires-3d",
+      "date": "2026-12-15T09:00:00+01:00",
+      "titre": "Des histoires 3D faites sur ton PC, sans générateur vidéo IA",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "claude-shorts-skills : des histoires animées en 3D faites sur ton PC, sans générateur vidéo IA",
+      "sources": [
+        "https://github.com/fahniazz/claude-shorts-skills"
+      ],
+      "youtube": {
+        "id": "va1AZJAIxfc",
+        "url": "https://youtube.com/shorts/va1AZJAIxfc",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719425490238572566",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18148658893721010",
+        "permalien": "https://www.instagram.com/reel/Dg9eSiiNjEo/",
+        "statut": "publie"
+      }
     }
   ]
 }

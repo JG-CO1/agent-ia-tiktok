@@ -44,7 +44,8 @@
       "titre": "Des histoires 3D faites sur ton PC, sans générateur vidéo IA",
       "format": "decouverte",
       "heure_tiktok": "2026-12-15T07:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Des histoires animées en 3D, rendues sur ton PC, sans générateur vidéo IA : c'est claude-shorts-skills. Tu raconterais quelle histoire ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudeshorts #apprendresurtiktok",
       "commentaire_epingle": "Quelle histoire tu ferais animer en 3D ?"
     },
