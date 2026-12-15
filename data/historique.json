@@ -2230,6 +2230,32 @@
         "permalien": "https://www.instagram.com/reel/Dg9eSiiNjEo/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-15-2-wrap-anything-recap-service",
+      "date": "2026-12-15T13:00:00+01:00",
+      "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "wrap-anything : idée de service, des bilans de l'année façon Spotify Wrapped en vidéo",
+      "sources": [
+        "https://github.com/Butter-Creatives/wrap-anything"
+      ],
+      "youtube": {
+        "id": "3nWzQpAK24E",
+        "url": "https://youtube.com/shorts/3nWzQpAK24E",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719518659013756950",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18108313085533359",
+        "permalien": "https://www.instagram.com/reel/Dg-HjPxywRs/",
+        "statut": "publie"
+      }
     }
   ]
 }

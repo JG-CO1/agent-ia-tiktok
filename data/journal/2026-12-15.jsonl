@@ -14,5 +14,9 @@
 {"date":"2026-12-15T08:01:01.339Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier"}
 {"date":"2026-12-15T11:24:02.724Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
 {"date":"2026-12-15T11:24:10.919Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier (inchangé)"}
-{"date":"2026-12-15T13:15:14.215Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
-{"date":"2026-12-15T13:15:23.367Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 5 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-15T13:15:18.228Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-15T13:15:24.223Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719518659013756950)"}
+{"date":"2026-12-15T13:18:51.345Z","niveau":"ok","etape":"publication","message":"2026-12-15-2-wrap-anything-recap-service : TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg-HjPxywRs/"}
+{"date":"2026-12-15T13:18:51.353Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-15T13:18:53.552Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-15T13:18:54.025Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 6 brouillon(s) à publier"}

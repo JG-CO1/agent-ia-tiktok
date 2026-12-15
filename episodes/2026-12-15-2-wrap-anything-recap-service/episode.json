@@ -226,7 +226,7 @@
     ],
     "commentaire_epingle": "Tu ferais le récap de quelle équipe ou de quel club ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 103,
@@ -236,9 +236,22 @@
     "youtube": {
       "id": "3nWzQpAK24E",
       "url": "https://youtube.com/shorts/3nWzQpAK24E",
-      "statut": "programme",
-      "verifie_le": "2026-12-12T13:41:13.674Z",
-      "programme_pour": "2026-12-15T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-15T13:15:00Z",
+      "verifie_le": "2026-12-15T13:15:19.596Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7719518659013756950",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-15T13:18:03.374Z"
+    },
+    "instagram": {
+      "conteneur": "18181116772415126",
+      "media_id": "18108313085533359",
+      "permalien": "https://www.instagram.com/reel/Dg-HjPxywRs/",
+      "statut": "publie",
+      "verifie_le": "2026-12-15T13:18:49.067Z"
     }
   },
   "journal": [
@@ -321,6 +334,11 @@
       "date": "2026-12-12T13:41:13.674Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-15T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-15T13:18:49.067Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg-HjPxywRs/"
     }
   ]
 }
