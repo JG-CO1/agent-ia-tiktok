@@ -234,7 +234,7 @@
     ],
     "commentaire_epingle": "Quelle histoire tu ferais animer en 3D ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 102,
@@ -244,15 +244,15 @@
     "youtube": {
       "id": "va1AZJAIxfc",
       "url": "https://youtube.com/shorts/va1AZJAIxfc",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-15T07:15:00Z",
-      "verifie_le": "2026-12-12T13:40:30.066Z"
+      "verifie_le": "2026-12-15T08:00:55.743Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719425490238572566",
       "mode": "brouillon",
-      "statut": "PROCESSING_UPLOAD",
-      "verifie_le": "2026-12-15T07:17:31.657Z"
+      "statut": "SEND_TO_USER_INBOX",
+      "verifie_le": "2026-12-15T08:01:00.740Z"
     },
     "instagram": {
       "conteneur": "18181041841415126",
@@ -357,6 +357,11 @@
       "date": "2026-12-15T07:18:15.513Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-15T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/Dg9eSiiNjEo/"
+    },
+    {
+      "date": "2026-12-15T08:00:55.743Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
