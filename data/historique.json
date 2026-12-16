@@ -2282,6 +2282,32 @@
         "permalien": "https://www.instagram.com/reel/Dg-i_P6hQSR/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-16-1-atlas-code-en-boites",
+      "date": "2026-12-16T09:00:00+01:00",
+      "titre": "Ton code en boîtes qui s'ouvrent, avec Claude Code",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "atlas : voir ton code comme des boîtes qui s'ouvrent, et ce qui a changé",
+      "sources": [
+        "https://github.com/papapitufo/atlas"
+      ],
+      "youtube": {
+        "id": "o0i055muMrY",
+        "url": "https://youtube.com/shorts/o0i055muMrY",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719795880605419542",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18124084397058114",
+        "permalien": "https://www.instagram.com/reel/DhADFs2t4Y7/",
+        "statut": "publie"
+      }
     }
   ]
 }

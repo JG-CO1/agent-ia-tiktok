@@ -3,5 +3,9 @@
 {"date":"2026-12-16T02:21:47.958Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 7 brouillon(s) à publier (inchangé)"}
 {"date":"2026-12-16T06:58:12.228Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
 {"date":"2026-12-16T06:58:19.670Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 7 brouillon(s) à publier (inchangé)"}
-{"date":"2026-12-16T07:15:12.687Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
-{"date":"2026-12-16T07:15:19.764Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 7 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-16T07:14:47.846Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-16T07:14:52.477Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7719795880605419542)"}
+{"date":"2026-12-16T07:18:22.373Z","niveau":"warn","etape":"publication","message":"2026-12-16-1-atlas-code-en-boites : YouTube : encore private (programmée 2026-12-16T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhADFs2t4Y7/"}
+{"date":"2026-12-16T07:18:22.379Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-16T07:18:25.153Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-16T07:18:25.699Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 8 brouillon(s) à publier"}
