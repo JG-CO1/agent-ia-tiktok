@@ -226,7 +226,7 @@
     ],
     "commentaire_epingle": "Sur quel projet tu lancerais Atlas en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 105,
@@ -236,9 +236,9 @@
     "youtube": {
       "id": "o0i055muMrY",
       "url": "https://youtube.com/shorts/o0i055muMrY",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-16T07:15:00Z",
-      "verifie_le": "2026-12-13T13:47:06.186Z"
+      "verifie_le": "2026-12-16T08:00:57.278Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719795880605419542",
@@ -344,6 +344,11 @@
       "date": "2026-12-16T07:18:21.457Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-16T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhADFs2t4Y7/"
+    },
+    {
+      "date": "2026-12-16T08:00:57.278Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
