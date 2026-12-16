@@ -32,3 +32,8 @@
 {"date":"2026-12-16T17:16:34.248Z","niveau":"ok","etape":"stats","message":"88 épisode(s) suivis"}
 {"date":"2026-12-16T17:16:34.893Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-16.md (42 vidéo(s))"}
 {"date":"2026-12-16T17:16:35.569Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 9 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-16T18:00:50.394Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-16T18:00:53.978Z","niveau":"ok","etape":"publication","message":"2026-12-16-3-job-agent-candidatures : "}
+{"date":"2026-12-16T18:00:53.980Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-16T18:00:57.938Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-16T18:00:58.576Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 10 brouillon(s) à publier (inchangé)"}

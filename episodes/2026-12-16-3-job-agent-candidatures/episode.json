@@ -216,7 +216,7 @@
     ],
     "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 107,
@@ -226,9 +226,9 @@
     "youtube": {
       "id": "sGnsOD4dP-c",
       "url": "https://youtube.com/shorts/sGnsOD4dP-c",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-16T17:15:00Z",
-      "verifie_le": "2026-12-13T13:48:32.322Z"
+      "verifie_le": "2026-12-16T18:00:51.312Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719951516341143574",
@@ -339,6 +339,11 @@
       "date": "2026-12-16T17:18:18.484Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-16T17:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhBHvt6TDtM/"
+    },
+    {
+      "date": "2026-12-16T18:00:51.312Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
