@@ -2308,6 +2308,32 @@
         "permalien": "https://www.instagram.com/reel/DhADFs2t4Y7/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-16-2-scrolltide-sites-scroll-service",
+      "date": "2026-12-16T13:00:00+01:00",
+      "titre": "Idée à tester : des sites animés au défilement pour commerces",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "ai-studio-skill : idée de service, des sites qui s'animent au défilement pour petits commerces",
+      "sources": [
+        "https://github.com/scrolltide/ai-studio-skill"
+      ],
+      "youtube": {
+        "id": "Kf9oBIb_lbU",
+        "url": "https://youtube.com/shorts/Kf9oBIb_lbU",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719888801464354838",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17924877198240480",
+        "permalien": "https://www.instagram.com/reel/DhAsSatQffY/",
+        "statut": "publie"
+      }
     }
   ]
 }

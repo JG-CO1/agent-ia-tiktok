@@ -84,7 +84,8 @@
       "titre": "Idée à tester : des sites animés au défilement pour commerces",
       "format": "business",
       "heure_tiktok": "2026-12-16T13:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "Idée à tester : des sites qui bougent au défilement pour un commerce local, avec un skill Claude gratuit. Tu proposerais ça à quel commerce ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #scrollanimation #apprendresurtiktok",
       "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'une page qui bouge ?"
     },
