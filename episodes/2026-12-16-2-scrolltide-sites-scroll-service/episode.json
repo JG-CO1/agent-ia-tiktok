@@ -201,7 +201,7 @@
     ],
     "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'une page qui bouge ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 106,
@@ -211,9 +211,9 @@
     "youtube": {
       "id": "Kf9oBIb_lbU",
       "url": "https://youtube.com/shorts/Kf9oBIb_lbU",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-16T13:15:00Z",
-      "verifie_le": "2026-12-13T13:47:48.737Z"
+      "verifie_le": "2026-12-16T14:01:04.721Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7719888801464354838",
@@ -309,6 +309,11 @@
       "date": "2026-12-16T13:18:17.521Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-16T13:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhAsSatQffY/"
+    },
+    {
+      "date": "2026-12-16T14:01:04.721Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
