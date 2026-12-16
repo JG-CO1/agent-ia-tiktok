@@ -94,7 +94,8 @@
       "titre": "Un agent qui prépare tes candidatures et ton CV",
       "format": "decouverte",
       "heure_tiktok": "2026-12-16T17:15:00.000Z",
-      "etat": "a_venir",
+      "etat": "a_publier",
+      "arrivee_confirmee": false,
       "legende": "job-agent trouve les offres, adapte ton CV sans rien inventer et remplit la candidature et, selon ton réglage, s'arrête au bouton Envoyer. Tu lui confierais quelle candidature ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #jobagent #apprendresurtiktok",
       "commentaire_epingle": "Quelle partie d'une candidature tu déléguerais en premier ?"
     },

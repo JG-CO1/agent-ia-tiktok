@@ -2334,6 +2334,32 @@
         "permalien": "https://www.instagram.com/reel/DhAsSatQffY/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-16-3-job-agent-candidatures",
+      "date": "2026-12-16T19:00:00+01:00",
+      "titre": "Un agent qui prépare tes candidatures et ton CV",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "job-agent : un agent qui trie les offres et prépare ta candidature, tu gardes la main sur l'envoi",
+      "sources": [
+        "https://github.com/kevin-2023-code/job-agent"
+      ],
+      "youtube": {
+        "id": "sGnsOD4dP-c",
+        "url": "https://youtube.com/shorts/sGnsOD4dP-c",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7719951516341143574",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "17958075009346970",
+        "permalien": "https://www.instagram.com/reel/DhBHvt6TDtM/",
+        "statut": "publie"
+      }
     }
   ]
 }
