@@ -181,9 +181,9 @@ export function evenements(d: Mw, mr: number[][]) {
     /** le héros arrache la cloche */
     arrache: e.fini - 0.28,
     /** le lutin claque la porte d'entrée en partant */
-    claque: Math.max(e.adore + 0.25, Fi(5, 32) + 0.05),
+    claque: Math.min(Math.max(e.adore + 0.25, Fi(5, 32) + 0.05), cuts.scene[6] - 0.1),
     /** le bonnet vert passe sur la tête du héros */
-    bonnet: e.contrat + 0.12,
+    bonnet: e.chez + 0.55,
   };
 }
 /** Scène courante (selon les coupes de plans). */
@@ -206,7 +206,7 @@ export function pops(e: Ev): Pop[] {
     { t: e.surp2 - 0.06, p: [POS.lutin3[0], 1.0, POS.lutin3[1]], qui: "lutin" },
     { t: e.le4 - 0.25, p: [POS.lutin4b[0], 1.0, POS.lutin4b[1]], qui: "lutin" },
     { t: e.surp4 - 0.06, p: [POS.heros8[0], 1.6, POS.heros8[1]], qui: "heros" },
-    { t: e.le8 - 0.15, p: [POS.lutin8[0], TRAINEAU[1] + TRAINEAU_T.h + 1.0, POS.lutin8[1]], qui: "lutin" },
+    { t: e.le8 - 0.15, p: [POS.lutin8[0], TRAINEAU[1] + TRAINEAU_T.h + 2.0, POS.lutin8[1]], qui: "lutin" },
   ];
   memoPop.set(e, l);
   return l;
@@ -373,7 +373,7 @@ export const POS = {
   heros8: [TRAINEAU[0] + 3.4, TRAINEAU[2] - 2.0] as [number, number],
   heros8b: [TRAINEAU[0] + 1.0, TRAINEAU[2] - 3.2] as [number, number],
   pn8: [TRAINEAU[0] - 3.9, TRAINEAU[2] - 2.5] as [number, number],
-  lutin8: [TRAINEAU[0] + 1.3, TRAINEAU[2] + 0.1] as [number, number],
+  lutin8: [TRAINEAU[0] + 2.2, TRAINEAU[2] - 0.3] as [number, number],
 };
 
 // ------------------------------------------------------------------ Poses utilitaires
@@ -967,7 +967,7 @@ export function lutin(d: DonneesL, T: number): Act | null {
     // S8 : il revient (POP) debout sur le traîneau emballé, mètre ruban à la main
     if (T < e.le8 - 0.15) return null;
     p = [POS.lutin8[0], 0, POS.lutin8[1]];
-    y = TRAINEAU[1] + TRAINEAU_T.h + 0.12;
+    y = TRAINEAU[1] + 0.55 + TRAINEAU_T.h + 0.52;
     ry = PI - 0.25;
     ech = echPop(T, e.le8 - 0.15);
     droite = "metre";
@@ -1023,7 +1023,7 @@ export function pereNoel(d: DonneesL, T: number): Act | null {
     if (T >= e.chez - 0.2) {
       // il sort le bonnet vert et le pose sur la tête du héros
       droite = T < e.bonnet ? "bonnet" : "rien";
-      const k = k01(T, e.chez, e.contrat);
+      const k = k01(T, e.chez, e.bonnet);
       pose = { ...debout(T, 4.2), bd: mixM([-1.2, 0.2, -0.8], [-2.45, -0.75, -0.5], k), bg: [-0.3, 0.2, -0.3] };
       if (T >= e.bonnet) pose = { ...debout(T, 4.2), bd: mixM([-2.45, -0.75, -0.5], [-1.5, -0.55, -0.1], k01(T, e.bonnet, e.bonnet + 0.3)) };
       face = F("joie", "haut", ouv ? "dents" : "grand_sourire", [0.3, 0.2], { rose: true });
@@ -1087,7 +1087,7 @@ export const frigoTire = (e: Ev, T: number) => (T >= e.et5 - 0.2 && T < e.le5 + 
 export const porte = (e: Ev, T: number) => {
   if (T < e.cuts.scene[5]) return 0;
   if (T < e.cuts.scene[6]) return fen(T, e.claque - 0.55, e.claque - 0.35, e.claque - 0.12, e.claque);
-  return k01(T, e.ho - 0.75, e.ho - 0.25) * (1 - k01(T, e.tu7b, e.tu7b + 0.5));
+  return k01(T, e.cuts.scene[6] - 0.02, e.cuts.scene[6] + 0.35) * (1 - k01(T, e.tu7b, e.tu7b + 0.5));
 };
 /** Le traîneau est-il emballé ? (oui à partir de S8) */
 export const emballe = (e: Ev, T: number) => sceneA(e, T) >= 7;

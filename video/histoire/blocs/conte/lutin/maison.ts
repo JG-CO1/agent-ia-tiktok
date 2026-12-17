@@ -409,7 +409,7 @@ function maison(L: Liste): void {
     }
     // poteaux du parcours (piquets dorés)
     for (const [x, z] of [[x0, z1], [x0, z0 + 0.5], [x0, (z0 + z1) / 2]] as Array<[number, number]>) {
-      bx(L, [x, 2.4, z], [0.16, 4.8, 0.16], "#E2B33C", "metal");
+      bx(L, [x, 2.4, z], [0.16, 4.8, 0.16], "#A8802A", "lisse");
       bx(L, [x, 0.1, z], [0.6, 0.2, 0.6], "#2A2A30", "metal");
     }
     fils.forEach(([a, b], i) => guirlande(L, a, b, i));
@@ -460,10 +460,10 @@ function maison(L: Liste): void {
     for (const s of [1, -1]) bx(L, [s * 0.95, 2.1, 0], [1.1, 0.07, 0.07], BOIS_F, "mat", [0, 0, s * 0.5], B);
     // clôture en bois enneigée
     for (let x = -32; x <= 40; x += 2.4) {
-      bx(L, [x, Y_NEIGE + 0.7, -36], [0.2, 1.4, 0.2], BOIS, "mat");
-      bx(L, [x, Y_NEIGE + 1.45, -36], [0.26, 0.1, 0.26], "#FBFDFF", "mat");
+      bx(L, [x, Y_NEIGE + 0.7, -52], [0.2, 1.4, 0.2], BOIS, "mat");
+      bx(L, [x, Y_NEIGE + 1.45, -52], [0.26, 0.1, 0.26], "#FBFDFF", "mat");
     }
-    for (const y of [0.55, 1.1]) bx(L, [4, Y_NEIGE + y, -36], [72.4, 0.14, 0.08], BOIS, "mat");
+    for (const y of [0.55, 1.1]) bx(L, [4, Y_NEIGE + y, -52], [72.4, 0.14, 0.08], BOIS, "mat");
     // allée de pas japonais jusqu'à la porte, réverbère
     for (let i = 0; i < 6; i++) bx(L, [PORTE.x + 0.4 * Math.sin(i), Y_NEIGE + 0.04, FOND - EP - 2.2 - i * 1.6], [1.0, 0.1, 0.8], "#B8B0A4", "mat", [0, 0.3 * i, 0]);
     bx(L, [17.5, Y_NEIGE + 2.0, -15.5], [0.18, 4.0, 0.18], "#2A2A30", "metal");
@@ -509,6 +509,7 @@ function couverts(L: Liste, d: DonneesL, T: number): void {
     const x = mel(x0, x1, ((i % 12) + 0.5 * alea(i)) / 12);
     const z = mel(z0, z1, (Math.floor(i / 12) + 0.6 * alea(i + 100)) / 7);
     if (Math.abs(x - TABLE[0]) < 1.4 && Math.abs(z - TABLE[2]) < 0.6) continue;
+    if (Math.abs(x - FRIGO[0]) < 1.8 && z < FRIGO[2] + 1.6) continue;
     const yb = mel(y0, y1, alea(i * 3.3));
     const amp = 0.06 + 0.25 * agite;
     const ax = amp * Math.sin(T * (2.2 + alea(i) * 1.5) + i);
@@ -560,9 +561,9 @@ function frigoA(L: Liste, d: DonneesL, T: number): void {
   bx(L, [0, h * 0.62, p / 2 + 0.01], [l - 0.08, 0.04, 0.02], "#B8C0C8", "metal", undefined, M);
   bx(L, [-l / 2 + 0.25, h * 0.45, p / 2 + 0.06], [0.1, 0.9, 0.1], "#B8C0C8", "metal", undefined, M);
   // le ruban (une croix tout autour), le nœud géant devant, en haut
-  bx(L, [0, h / 2, 0], [l + 0.1, 0.34, p + 0.1], "#D21F2A", "lisse", undefined, M);
+  bx(L, [0, h * 0.55, 0], [l + 0.1, 0.34, p + 0.1], "#D21F2A", "lisse", undefined, M);
   bx(L, [0.15, h / 2, 0], [0.34, h + 0.1, p + 0.1], "#D21F2A", "lisse", undefined, M);
-  noeudCadeau(L, tr(M, [0.15, h / 2 - 0.25, p / 2 + 0.3], [PI / 2, 0, 0]), 1.7 + 0.08 * k, "#D21F2A");
+  noeudCadeau(L, tr(M, [0.15, h + 0.05, 0.1], [0, 0.25 * Math.sin(T * 40) * k * 0.1, 0]), 1.6 + 0.08 * k, "#D21F2A");
   // aimants sur la porte
   for (const [x, y, c] of [[0.5, 2.9, "#FFD23A"], [0.2, 2.4, "#3A8AFF"], [0.6, 1.4, "#3AC86A"]] as Array<[number, number, string]>) bx(L, [x, y, p / 2 + 0.03], [0.16, 0.16, 0.04], c, "lisse", undefined, M);
 }
@@ -594,7 +595,7 @@ function chaiseA(L: Liste, d: DonneesL, T: number): void {
   noeudCadeau(L, tr(M, [0, seat[1] + back[1], -0.5]), 1.5, "#F2B630");
   // l'étiquette, pendue au ruban, sur la face avant de l'assise (lisible)
   const We = 1.05;
-  const Et = tr(M, [0.0, seat[1] * 0.55, seat[2] / 2 + 0.06], [0, 0, 0.06]);
+  const Et = tr(M, [0.0, seat[1] + 0.95, -0.5 + back[2] / 2 + 0.05], [0, 0, 0.05]);
   bx(L, [0, 0, -0.015], [We + 0.04, We / RATIO.etiquette + 0.04, 0.02], "#B8862A", "mat", undefined, Et);
   pq(L, [0, 0, 0.0], [We, We / RATIO.etiquette], texEtiquetteChaise(), { M: Et, rug: 0.6 });
 }

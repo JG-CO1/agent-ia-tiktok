@@ -94,7 +94,7 @@ function corps(L: ListeO, sq: Sq, role: Role, v: number, fam: Fam, noir?: string
     if (longue) {
       B([0, -0.16, 0], [1.0, 0.4, 0.56], st.jupe, sq.bassin);
       B([0, -0.5, 0], [1.22, 0.36, 0.64], st.jupe, sq.bassin);
-      B([0, -0.8, 0], [1.46, 0.28, 0.72], role === "mere" ? C.robeF : st.jupe, sq.bassin);
+      B([0, -0.8, 0], [1.62, 0.28, 0.76], role === "mere" ? C.robeF : st.jupe, sq.bassin);
     } else {
       B([0, -0.24, 0], [1.02, 0.5, 0.56], st.jupe, sq.bassin);
       B([0, -0.48, 0], [1.14, 0.12, 0.62], st.jupe, sq.bassin);
@@ -116,13 +116,20 @@ function corps(L: ListeO, sq: Sq, role: Role, v: number, fam: Fam, noir?: string
       break;
     }
     case "mere": {
-      // longs cheveux bruns détachés : calotte, raie, grand pan dans le dos jusqu'aux omoplates, mèches qui DÉBORDENT des épaules
+      // longs cheveux bruns détachés, soulevés par le vent du canal : une longue mèche qui s'envole sur le côté (lisible en ombre chinoise)
       B([0, 0.85, -0.02], [0.9, 0.16, 0.9], st.poil, H);
-      B([0, 0.0, -0.46], [1.02, 1.5, 0.14], st.poil, H);
-      for (const s of [-1, 1]) {
-        B([s * 0.47, 0.32, -0.08], [0.16, 1.02, 0.66], st.poil, H);
-        B([s * 0.56, -0.38, -0.12], [0.3, 0.7, 0.46], st.poil, H, [0, 0, s * 0.12]);
+      B([0, 0.28, -0.46], [0.92, 1.0, 0.12], st.poil, H);
+      for (const s of [-1, 1]) B([s * 0.47, 0.4, -0.08], [0.12, 0.8, 0.62], st.poil, H);
+      if (noir) {
+        // en ombre chinoise : la mèche s'envole franchement (la silhouette se lit au premier coup d'œil)
+        B([0.66, 0.34, -0.2], [0.44, 0.5, 0.32], st.poil, H, [0, 0, -0.45]);
+        B([1.0, 0.08, -0.26], [0.5, 0.36, 0.26], st.poil, H, [0, 0, -0.65]);
+        B([1.32, -0.2, -0.3], [0.42, 0.24, 0.2], st.poil, H, [0, 0, -0.85]);
+      } else {
+        // en volume : les longues mèches retombent sur l'épaule, à peine soulevées
+        B([0.56, -0.12, -0.18], [0.24, 0.8, 0.44], st.poil, H, [0, 0, -0.18]);
       }
+      B([-0.54, -0.02, -0.14], [0.22, 0.72, 0.42], st.poil, H, [0, 0, -0.1]);
       B([0.12, 0.78, 0.42], [0.58, 0.14, 0.07], st.poil, H, [0, 0, -0.12]);
       // châle crème sur les épaules
       B([0, 0.86, -0.02], [1.02, 0.26, 0.54], C.chale, sq.torse);

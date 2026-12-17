@@ -16,12 +16,12 @@ import { K } from "./monde";
 const BASES: Record<Lieu, ReglageCine> = {
   parking: { chaud: 0.1, sat: 1.0, contraste: 1.05, bloom: 0.28, seuil: 1.5, vignette: 0.3, ao: 1.0, grain: 0.02, lumieres: [1.03, 1.0, 0.96] },
   colline: { chaud: 0.12, sat: 1.0, contraste: 1.05, bloom: 0.28, seuil: 1.5, vignette: 0.3, ao: 1.0, grain: 0.02, lumieres: [1.03, 1.0, 0.96] },
-  magJour: { chaud: 0.04, sat: 1.0, contraste: 1.05, bloom: 0.32, seuil: 1.35, vignette: 0.3, ao: 1.0, grain: 0.02 },
+  magJour: { chaud: 0.04, sat: 1.0, contraste: 1.06, bloom: 0.28, seuil: 1.5, vignette: 0.3, ao: 1.0, expo: 0.92, grain: 0.02 },
   rueSoir: { chaud: 0.25, sat: 0.98, contraste: 1.08, bloom: 0.4, seuil: 1.2, vignette: 0.4, ao: 1.0, grain: 0.025, ombres: [0.92, 0.92, 1.08], lumieres: [1.08, 0.98, 0.9] },
   rueNuit: { chaud: -0.12, sat: 0.95, contraste: 1.1, bloom: 0.55, seuil: 1.1, vignette: 0.45, ao: 1.0, expo: 1.3, grain: 0.03, ombres: [0.86, 0.94, 1.16] },
   matin: { chaud: 0.25, sat: 1.02, contraste: 1.04, bloom: 0.42, seuil: 1.25, vignette: 0.32, ao: 1.0, grain: 0.02, lumieres: [1.08, 1.0, 0.92] },
-  magSoir: { chaud: -0.04, sat: 0.95, contraste: 1.1, bloom: 0.55, seuil: 1.1, vignette: 0.45, ao: 1.0, expo: 1.22, grain: 0.03, ombres: [0.88, 0.94, 1.12], lumieres: [1.1, 1.0, 0.9] },
-  flash: { chaud: 0.45, sat: 0.35, contraste: 0.98, bloom: 0.42, seuil: 1.2, vignette: 0.5, ao: 1.0, grain: 0.05 },
+  magSoir: { chaud: -0.04, sat: 0.95, contraste: 1.1, bloom: 0.55, seuil: 1.1, vignette: 0.45, ao: 1.0, expo: 1.05, grain: 0.03, ombres: [0.88, 0.94, 1.12], lumieres: [1.1, 1.0, 0.9] },
+  flash: { chaud: 0.6, sat: 0.3, contraste: 0.98, bloom: 0.42, seuil: 1.2, vignette: 0.5, ao: 1.0, grain: 0.05 },
   annees: { chaud: 0.15, sat: 0.95, contraste: 1.06, bloom: 0.45, seuil: 1.2, vignette: 0.42, ao: 1.0, expo: 1.1, grain: 0.03, lumieres: [1.08, 1.0, 0.92] },
 };
 const BRUME: Record<Lieu, [string, number, number]> = {
@@ -44,7 +44,7 @@ function S(c: CtxGen, cam0: Cam, cine: ReglageCine = {}): EtatConte {
   const l = lieu(C_(c), c.T);
   const b = BRUME[l];
   const cam: Cam = { pos: xK(cam0.pos as V3), look: xK(cam0.look as V3), fov: cam0.fov };
-  const fx: FxConte | undefined = l === "flash" ? { teinte: ["#C89A5A", 0.35], vignette: 0.2 } : undefined;
+  const fx: FxConte | undefined = l === "flash" ? { teinte: ["#C89A5A", 0.48], vignette: 0.2 } : undefined;
   return {
     cam,
     ciel: b[0],
@@ -80,25 +80,25 @@ function c7(c: CtxGen): { p: V3; ry: number } {
 
 export const PLANS_SUPERMARCHE = [
   // ================================================================ S1 — La règle
-  P("s1p1", "Le parking du MARCHÉ DU PONT ; un caddie roule tout seul entre les voitures", 0, 0, (c) => L(c, [11.0, 2.6, 34.0], [9.2, 2.4, 31.0], [1.5, 2.4, 6.0], [0.5, 2.2, 6.0], 46, 0.5)),
+  P("s1p1", "Le parking du MARCHÉ DU PONT ; un caddie roule tout seul entre les voitures", 0, 0, (c) => L(c, [9.0, 2.3, 29.0], [7.6, 2.2, 26.6], [1.0, 1.8, 9.0], [0.0, 1.7, 8.6], 46, 0.48)),
   P("s1p2", "Le caddie revient cogner les talons du client qui charge son coffre", 0, 6, (c) => pied(c, [5.0, 2.2, 16.6], [4.6, 2.1, 16.0], [-1.6, 0, 12.7], 44, 0.62, 0.5)),
   P("s1p3", "Le panneau de la règle, près de l'entrée", 0, 11, (c) => L(c, [-5.2, 2.5, 13.8], [-6.4, 2.3, 11.9], [-7.6, 1.9, 2.2], [-7.6, 1.9, 2.2], 44, 0.42, { flou: 0 })),
   // ================================================================ S2 — Tout le monde le sait
   P("s2p1", "Les clients rangent leur caddie dans l'abri, le vigile regarde", 1, 0, (c) => L(c, [-7.0, 3.2, 29.0], [-5.6, 3.0, 27.6], [3.5, 0.8, 18.0], [4.0, 0.8, 18.0], 46, 0.5)),
   P("s2p2", "Au crépuscule, le voisin rentre chez lui ; un caddie le suit", 1, 7, (c) => {
     const v = pa(c, "voisin", [140, 0, -5]);
-    const sol: V3 = [v[0] - 1.4, 0, -5.0];
-    return pied(c, add(sol, [7.4, 2.3, 4.4]), add(sol, [7.0, 2.3, 4.2]), sol, 44, 0.62, 0.5);
+    const sol: V3 = [v[0] - 1.5, 0, -5.0];
+    return pied(c, add(sol, [9.6, 2.6, 5.0]), add(sol, [9.2, 2.6, 4.8]), sol, 44, 0.6, 0.5);
   }),
   P("s2p3", "La nuit, le caddie cogne contre sa porte ; le voisin ouvre, en peignoir", 1, 16, (c) => pied(c, [154.8, 2.3, 1.8], [154.3, 2.3, 1.3], [150.1, 0, -5.9], 44, 0.6, 0.5)),
   // ================================================================ S3 — Le caddie n°7
   P("s3p1", "Dans un rayon, le narrateur fait ses courses ; le caddie le suit", 2, 0, (c) => {
     const n = pa(c, "nar", [-5.75, 0, -15]);
-    return pied(c, [n[0] + 0.7, 2.4, n[2] - 8.4], [n[0] + 0.7, 2.4, n[2] - 8.4], [n[0] + 0.25, 0, n[2] + 1.4], 44, 0.62, 0.5);
+    return pied(c, [n[0] + 0.7, 2.5, n[2] - 8.6], [n[0] + 0.7, 2.5, n[2] - 8.6], [n[0] + 0.25, 0, n[2] + 0.9], 44, 0.6, 0.5);
   }),
   P("s3p2", "Un vieux caddie rouillé, de trois quarts", 2, 7, (c) => {
-    const n = pa(c, "nar", [-5.75, 0, -20]);
-    return pied(c, [-4.0, 1.7, n[2] - 5.6], [-4.0, 1.7, n[2] - 5.3], [-5.4, 0, n[2] + 1.8], 46, 0.62, 0.5);
+    const k = c7(c);
+    return pied(c, [k.p[0] + 0.9, 2.4, k.p[2] + 6.2], [k.p[0] + 0.9, 2.4, k.p[2] + 5.8], [k.p[0] - 0.2, 0, k.p[2] - 1.6], 44, 0.62, 0.5);
   }),
   P("s3p3", "GROS : la plaque « 7 » au-dessus de la poignée", 2, 11, (c) => {
     const k = c7(c);
@@ -110,35 +110,38 @@ export const PLANS_SUPERMARCHE = [
   }),
   P("s3p4", "Il se retourne, le caddie s'arrête net ; il hausse les épaules", 2, 13, (c) => pied(c, [-3.9, 2.4, -31.0], [-4.1, 2.4, -30.4], [-5.5, 0, -22.0], 44, 0.6, 0.5)),
   // ================================================================ S4 — S'en débarrasser
-  P("s4p1", "Il pousse le caddie jusqu'à l'abri", 3, 0, (c) => pied(c, [2.6, 2.4, 25.0], [3.2, 2.4, 24.4], [1.4, 0, 14.8], 44, 0.62, 0.5)),
-  P("s4p2", "Il l'enchaîne, cadenas", 3, 8, (c) => L(c, [1.4, 1.7, 11.6], [1.7, 1.6, 12.0], [4.6, 0.6, 15.8], [4.6, 0.6, 15.8], 42, 0.55)),
-  P("s4p3", "En haut de la colline, il le pousse dans la descente", 3, 13, (c) => pied(c, [-22.0, 15.6, 100.0], [-22.3, 15.8, 100.6], [-23.9, 13.3, 93.4], 46, 0.6, 0.45)),
-  P("s4p4", "Il l'enferme dans la chambre froide", 3, 21, (c) => pied(c, [11.8, 2.5, -27.8], [11.6, 2.5, -28.6], [10.4, 0, -36.0], 44, 0.6, 0.5)),
-  P("s4p5", "Chaque matin, derrière les portes automatiques, le caddie l'attend", 3, 26, (c) => pied(c, [-5.4, 2.5, 13.0], [-6.0, 2.4, 12.4], [-12.9, 0, 2.6], 44, 0.62, 0.5)),
+  P("s4p1", "Il pousse le caddie jusqu'à l'abri", 3, 0, (c) => {
+    const n = pa(c, "nar", [0, 0, 14]);
+    return pied(c, [1.2, 2.6, 26.0], [2.4, 2.6, 25.4], [n[0] + 0.5, 0, n[2] + 0.3], 44, 0.6, 0.5);
+  }),
+  P("s4p2", "Il l'enchaîne, cadenas", 3, 8, (c) => pied(c, [0.6, 2.2, 11.0], [0.8, 2.2, 11.3], [4.4, 0, 15.4], 42, 0.6, 0.4)),
+  P("s4p3", "En haut de la colline, il le pousse dans la descente", 3, 13, (c) => pied(c, [-21.4, 17.6, 101.4], [-21.6, 17.9, 102.0], [-23.9, 13.3, 93.4], 46, 0.62, 0.42)),
+  P("s4p4", "Il l'enferme dans la chambre froide", 3, 21, (c) => pied(c, [12.4, 2.8, -25.0], [12.2, 2.8, -25.6], [10.4, 0, -35.6], 44, 0.6, 0.5)),
+  P("s4p5", "Chaque matin, derrière les portes automatiques, le caddie l'attend", 3, 26, (c) => pied(c, [-14.6, 2.3, -5.8], [-14.5, 2.3, -5.4], [-13.4, 0, 1.0], 44, 0.6, 0.5)),
   // ================================================================ S5 — Le soir où il l'a poussé
   P("s5p1", "Il marche plus vite ; le caddie lui cogne les talons", 4, 0, (c) => {
     const n = pa(c, "nar", [0.5, 0, -28]);
-    return pied(c, [n[0] + 1.2, 2.3, n[2] + 7.2], [n[0] + 1.2, 2.3, n[2] + 7.2], [n[0], 0, n[2] - 0.6], 44, 0.62, 0.5);
+    return pied(c, [n[0] + 1.4, 2.5, n[2] + 7.6], [n[0] + 1.4, 2.5, n[2] + 7.6], [n[0] - 0.3, 0, n[2] - 1.2], 44, 0.6, 0.5);
   }),
   P("s5p2", "Un soir, dans le magasin à moitié éteint, le caddie le pousse", 4, 9, (c) => {
     const n = pa(c, "nar", [4, 0, -13.4]);
-    return suit(c, [-2.4, 3.2, -11.6], [-2.0, 3.1, -11.7], [n[0], 1.0, n[2]], 46, 0.5, 0.5);
+    return suit(c, [-5.0, 3.4, -11.7], [-4.4, 3.3, -11.8], [n[0], 1.0, n[2]], 46, 0.5, 0.5);
   }),
   P("s5p3", "De rayon en rayon, jusqu'à la caisse 7", 4, 19, (c) => {
     const n = pa(c, "nar", [18, 0, -10]);
-    return suit(c, [13.4, 3.3, -2.6], [13.9, 3.1, -3.0], [n[0], 1.0, n[2]], 46, 0.5, 0.5);
+    return suit(c, [12.0, 4.4, -1.4], [12.4, 4.2, -1.8], [n[0], 1.0, n[2]], 46, 0.52, 0.5);
   }),
   P("s5p4", "La rangée de caisses éteintes ; seule la 7 est allumée", 4, 27, (c) => L(c, [-7.0, 3.0, -4.2], [-5.0, 2.9, -4.6], [19.5, 1.2, -7.5], [19.5, 1.2, -7.5], 42, 0.5)),
   // ================================================================ S6 — La caissière
-  P("s6p1", "Une vieille caissière sous la lampe ; elle lève les yeux", 5, 0, (c) => pied(c, [14.6, 2.4, -1.6], [14.9, 2.4, -2.0], [19.3, 0, -6.6], 44, 0.62, 0.5)),
-  P("s6p2", "Elle se lève, pose la main sur la poignée", 5, 10, (c) => pied(c, [13.6, 2.2, -4.6], [13.9, 2.2, -4.8], [19.6, 0, -6.6], 44, 0.62, 0.5)),
-  P("s6p3", "« C'est le caddie où je t'ai laissé »", 5, 22, (c) => pied(c, [16.2, 2.1, -1.0], [16.4, 2.1, -1.3], [20.1, 0, -5.8], 42, 0.62, 0.5)),
+  P("s6p1", "Une vieille caissière sous la lampe ; elle lève les yeux", 5, 0, (c) => pied(c, [6.0, 2.9, -5.0], [6.4, 2.9, -5.1], [19.0, 0, -6.55], 40, 0.62, 0.5)),
+  P("s6p2", "Elle se lève, pose la main sur la poignée", 5, 10, (c) => pied(c, [18.8, 2.6, -0.6], [18.95, 2.6, -0.9], [19.55, 0, -7.0], 46, 0.6, 0.5)),
+  P("s6p3", "« C'est le caddie où je t'ai laissé »", 5, 22, (c) => pied(c, [11.0, 2.6, -5.5], [11.3, 2.6, -5.6], [20.1, 0, -5.75], 42, 0.64, 0.5)),
   // ================================================================ S7 — Le souvenir (sépia)
   P("s7p1", "Il y a vingt-cinq ans, une jeune mère arrive devant l'entrée, un bébé dans les bras", 6, 0, (c) => L(c, [-1.0, 2.8, 15.5], [-2.2, 2.6, 13.8], [-9.6, 1.4, 3.6], [-10.0, 1.2, 3.0], 46, 0.5)),
-  P("s7p2", "Elle dépose le bébé dans le caddie 7, l'embrasse", 6, 13, (c) => pied(c, [-6.2, 2.2, 7.4], [-6.5, 2.2, 7.0], [-10.4, 0, 2.6], 44, 0.62, 0.5)),
+  P("s7p2", "Elle dépose le bébé dans le caddie 7, l'embrasse", 6, 13, (c) => pied(c, [-13.6, 2.3, 7.4], [-13.4, 2.3, 7.0], [-10.3, 0, 2.1], 44, 0.62, 0.5)),
   P("s7p3", "Elle s'en va en se retournant ; le bébé reste dans le caddie", 6, 20, (c) => {
     const m = pa(c, "mere", [-7, 0, 8]);
-    return pied(c, [-14.4, 2.6, 0.6], [-14.2, 2.6, 0.7], m, 46, 0.6, 0.55);
+    return pied(c, [-13.9, 2.7, -1.8], [-13.9, 2.7, -1.9], [mel(-10.4, m[0], 0.75), 0, mel(3.4, m[2], 0.75)], 44, 0.62, 0.5);
   }),
   P("s7p4", "GROS : son visage — ce bébé, c'était moi", 6, 28, (c) => {
     const n = acteur(C_(c), c.T, "nar");
@@ -154,9 +157,9 @@ export const PLANS_SUPERMARCHE = [
   P("s8p4", "Le printemps, cheveux poivre et sel", 7, 20, (c) => pied(c, [14.7, 2.3, -3.1], [14.9, 2.3, -3.3], [18.3, 0, -8.0], 42, 0.62, 0.5)),
   P("s8p5", "L'automne, cheveux gris : elle regarde toujours l'entrée", 7, 25, (c) => pied(c, [14.8, 2.3, -3.2], [15.0, 2.3, -3.4], [18.3, 0, -8.0], 42, 0.62, 0.5)),
   // ================================================================ S9 — Le caddie s'arrête
-  P("s9p1", "GROS : sa main à côté de la sienne sur la poignée", 8, 0, (c) => L(c, [20.1, 1.75, -5.0], [20.15, 1.7, -5.1], [20.4, 1.1, -6.5], [20.4, 1.1, -6.5], 40, 0.5, { ouverture: 0.0004 })),
-  P("s9p2", "Tous les deux derrière le caddie", 8, 9, (c) => pied(c, [20.3, 2.0, -0.9], [20.3, 2.0, -1.2], [20.4, 0, -6.4], 44, 0.62, 0.5)),
-  P("s9p3", "Pour la première fois, le caddie s'arrête", 8, 14, (c) => pied(c, [16.8, 1.6, -2.0], [16.9, 1.6, -2.2], [20.4, 0, -6.2], 44, 0.62, 0.5)),
+  P("s9p1", "GROS : sa main à côté de la sienne sur la poignée", 8, 0, (c) => L(c, [20.35, 2.15, -5.15], [20.38, 2.1, -5.25], [20.4, 1.08, -6.45], [20.4, 1.08, -6.45], 40, 0.55, { ouverture: 0.0004 })),
+  P("s9p2", "Tous les deux derrière le caddie", 8, 9, (c) => pied(c, [20.3, 2.4, -0.7], [20.3, 2.4, -0.9], [20.4, 0, -6.4], 48, 0.64, 0.5)),
+  P("s9p3", "Pour la première fois, le caddie s'arrête", 8, 14, (c) => pied(c, [15.4, 2.0, -0.9], [15.6, 2.0, -1.1], [20.3, 0, -6.2], 44, 0.64, 0.5)),
   P("s9p4", "Final : la caisse 7 allumée dans le magasin sombre", 8, 23, (c) => {
     const k = lisse(c.p);
     return S(c, viser(mel3([16.0, 2.3, -2.0], [3.0, 5.4, -1.2], k), [20.0, 1.0, -6.4], mel(44, 48, k), 0.5, 0.5));

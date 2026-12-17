@@ -44,7 +44,7 @@ const Lumieres: React.FC<{ cam: V3; look: V3; dehors: boolean }> = ({ cam, look,
       : x < CUISINE[1]
         ? { p: [TABLE[0], MAISON.H - 2.7, TABLE[2]], c: "#FFE2B0", i: 40 }
         : x < SALON[1]
-          ? { p: [12, 4.6, -2], c: "#FFE8C8", i: 34 }
+          ? { p: [7.5, 5.2, 2.5], c: "#FFE8C8", i: 34 }
           : { p: [23, 4.6, -4], c: "#FFE8C8", i: 34 };
   return (
     <>

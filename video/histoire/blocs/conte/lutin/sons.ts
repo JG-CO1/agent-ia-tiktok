@@ -51,7 +51,7 @@ export function sonsLutin(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[]
   c.piste(STEM("pad-majeur"), 0.75, 0.65, (x) => lire([[0, 0.5], [fin - 0.6, 0.55], [fin, 0.3]], x));
   // ambiance : la maison (feu qui crépite) jusqu'à S8, puis le vent du jardin
   c.piste(O("ambiance"), 0.34, 0.3, (x) => lire([[0, 0.5], [S7 - 0.1, 0.5], [S7 + 0.2, 0], [fin, 0]], x), { periode: duree(O("ambiance")) - 0.02 });
-  c.piste(O("vent"), 0.3, 0.3, (x) => lire([[0, 0], [e.ho - 0.8, 0], [e.ho - 0.4, 0.25], [S7 - 0.1, 0.2], [S7 + 0.2, 0.5], [fin, 0.5]], x), { periode: duree(O("vent")) - 0.02 });
+  c.piste(O("vent"), 0.3, 0.3, (x) => lire([[0, 0], [S(6) - 0.05, 0], [S(6) + 0.3, 0.25], [S7 - 0.1, 0.2], [S7 + 0.2, 0.5], [fin, 0.5]], x), { periode: duree(O("vent")) - 0.02 });
   M("ticks", 0.85, [[0, 0.2], [e.cest - 0.3, 0.2], [e.cest, 0.28], [S(5), 0.22], [fin - 0.6, 0.22], [fin, 0]]);
   M("basse", 0.75, [[0, 0.0], [0.6, 0.16], [S(5), 0.2], [S7, 0.18], [fin - 0.6, 0.18], [fin, 0]]);
   M("arpege-majeur", 0.6, [[0, 0.12], [e.cest - 0.2, 0.12], [e.cest, 0.2], [S(5) + 0.3, 0.1], [fin, 0.12]]);
@@ -93,13 +93,13 @@ export function sonsLutin(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[]
   pas(e.avec + 0.2, e.claque - 0.4, 0.3, 0.08);
   H("porte", e.claque - 0.1, 0.4);
   // ---------------------------------------------------------------- S7 le Père Noël
-  H("porte", e.ho - 0.75, 0.16, { duck: 0.6, duree: 0.6, fade: 0.2 });
-  H("grelots", e.ho - 0.7, 0.12, { duck: 0.6 });
+  H("porte", S(6), 0.16, { duck: 0.6, duree: 0.6, fade: 0.2 });
+  H("grelots", S(6) + 0.05, 0.12, { duck: 0.6 });
   pas(e.ho - 0.1, e.ho + 0.9, 0.34, 0.12);
   H("boing", e.moi - 0.05, 0.2, { duck: 0.55 });
   H("ding-court", e.cloche + 0.05, 0.16, { duck: 0.6 });
   H("papier", e.bonnet - 0.1, 0.14, { duck: 0.6 });
-  H("tadaa", e.contrat + 0.3, 0.18, { duck: 0.6 });
+  H("tadaa", e.bonnet + 0.05, 0.18, { duck: 0.6 });
   // ---------------------------------------------------------------- S8 le traîneau
   H("grelots", S7 + 0.1, 0.16, { duck: 0.55 });
   H("papier", e.pret - 0.1, 0.2, { duck: 0.5 });

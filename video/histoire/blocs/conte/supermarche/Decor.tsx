@@ -54,22 +54,22 @@ const Lumieres: React.FC<{ d: DonneesS; T: number; cam: V3; look: V3 }> = ({ d, 
   if (l === "magJour" || (l === "parking" && sousToit)) {
     dir = nrm([0.18, 1, 0.3]);
     coulS = "#F4F6FF";
-    iS = 1.35;
-    hemi = { c: "#F2F2EE", s: "#A8A296", i: 0.85 };
-    env = 0.3;
+    iS = 0.95;
+    hemi = { c: "#F2F2EE", s: "#A8A296", i: 0.6 };
+    env = 0.22;
     zone = 16;
   } else if (l === "magSoir") {
     dir = nrm([0.2, 1, 0.25]);
     coulS = "#B8C8E8";
-    iS = 0.42;
-    hemi = { c: "#6A7496", s: "#2A2830", i: 0.38 };
-    env = 0.12;
+    iS = 0.22;
+    hemi = { c: "#5A6488", s: "#1E1C24", i: 0.2 };
+    env = 0.05;
     zone = 16;
   } else if (l === "annees") {
     dir = nrm([0.2, 1, 0.25]);
     coulS = "#E8ECF6";
-    iS = 0.75;
-    hemi = { c: "#C8C4BC", s: "#4A4440", i: 0.55 };
+    iS = 0.5;
+    hemi = { c: "#C8C4BC", s: "#4A4440", i: 0.4 };
     env = 0.18;
     zone = 14;
   } else if (l === "rueSoir") {
@@ -108,7 +108,7 @@ const Lumieres: React.FC<{ d: DonneesS; T: number; cam: V3; look: V3 }> = ({ d, 
   // ponctuelles
   const lampe = l === "magSoir" ? 26 : l === "annees" ? 16 : l === "magJour" ? 4 : 0;
   const froide = l === "magJour" ? 10 : 0;
-  const appoint = sousToit || l === "magJour" ? (l === "magSoir" ? 3 : l === "annees" ? 5 : 9) : 0;
+  const appoint = sousToit || l === "magJour" ? (l === "magSoir" ? 1.2 : l === "annees" ? 3 : 5) : 0;
   const pv = porteVoisin(d, T);
   const fv = fenetreVoisin(d, T);
   const rue = l === "rueSoir" || l === "rueNuit";
@@ -122,7 +122,7 @@ const Lumieres: React.FC<{ d: DonneesS; T: number; cam: V3; look: V3 }> = ({ d, 
       <pointLight position={xK([LAMPE7[0], LAMPE7[1] - 0.4, LAMPE7[2]])} color="#FFC27A" intensity={lampe * K2} distance={9 * K} decay={2} />
       <pointLight position={xK([FROIDE.x, 2.9, -42])} color="#9CCBFF" intensity={froide * K2} distance={12 * K} decay={2} />
       <pointLight position={xK([foyer[0], 5.6, foyer[2]])} color={l === "magSoir" ? "#B8C8E8" : "#F4F6FF"} intensity={appoint * K2} distance={14 * K} decay={2} />
-      <pointLight position={xK(rue ? [PORTE_V[0], 2.2, PORTE_V[2] + 0.9] : LOIN)} color="#FFC884" intensity={rue ? (10 * pv + 3 * fv) * K2 : 0} distance={9 * K} decay={2} />
+      <pointLight position={xK(rue ? [PORTE_V[0], 2.2, PORTE_V[2] + 0.9] : LOIN)} color="#FFC884" intensity={rue ? (6 * pv + 3 * fv) * K2 : 0} distance={9 * K} decay={2} />
       <pointLight position={xK(rue ? [xr, 4.8, 4.0] : LOIN)} color="#FFD49A" intensity={rue ? (l === "rueNuit" ? 16 : 6) * K2 : 0} distance={14 * K} decay={2} />
     </>
   );

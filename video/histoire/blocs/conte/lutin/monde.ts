@@ -87,6 +87,6 @@ export const SAPINS_JARDIN: V3[] = [
   [-4, Y_NEIGE, -21],
   [-14, Y_NEIGE, -27],
   [-24, Y_NEIGE, -20],
-  [29, Y_NEIGE, -34],
+  [36, Y_NEIGE, -31],
   [17, Y_NEIGE, -38],
 ];

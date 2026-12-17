@@ -49,8 +49,8 @@ const Lumieres: React.FC<{ d: DonneesO; T: number; cam: V3; look: V3; fb: boolea
       <pointLight position={[amp[0], amp[1] - 0.4, amp[2]]} color="#FFC27A" intensity={40 * gk} distance={16} decay={2} />
       <pointLight position={[17, 8.5, 0]} color="#FFB070" intensity={70 * gk} distance={36} decay={2} />
       {/* la vitrine éclaire le quai devant elle */}
-      <pointLight position={[VITRINE.x, 2.2, VITRINE.z + 1.4]} color="#FFD8A0" intensity={vit * (ph < 1.6 ? 6 : 16)} distance={9} decay={2} />
-      <pointLight position={[LANTERNE[0], LANTERNE[1] - 0.2, LANTERNE[2] + 0.4]} color="#FFC87A" intensity={22 * lan} distance={11} decay={2} />
+      <pointLight position={[VITRINE.x, 3.2, VITRINE.z + 0.6]} color="#FFD8A0" intensity={vit * (ph < 1.6 ? 3 : 6)} distance={8} decay={2} />
+      <pointLight position={[LANTERNE[0], LANTERNE[1] - 0.2, LANTERNE[2] + 1.0]} color="#FFC87A" intensity={6 * lan} distance={10} decay={2} />
       {/* la chambre du souvenir : la lampe suspendue */}
       <pointLight position={fb ? [LAMPE_CH[0], LAMPE_CH[1] - 0.2, LAMPE_CH[2]] : [CH[0], -50, CH[2]]} color="#FFC27A" intensity={fb ? 30 : 0} distance={14} decay={2} castShadow={false} />
       <pointLight position={appoint} color={fb ? "#FFD2A0" : ph > 2.5 ? "#B8C6FF" : "#FFC8DC"} intensity={kA * Math.min(1.5 * da * da, 1.8 * appoint[1] * appoint[1])} distance={0} decay={2} />
@@ -62,6 +62,7 @@ const Lumieres: React.FC<{ d: DonneesO; T: number; cam: V3; look: V3; fb: boolea
  * Les figurants qui boucheraient l'objectif (entre la caméra et le sujet, près de l'axe de visée, ou sur la caméra) ne sont pas dessinés,
  * ni leur ombre ni leur laisse. Les deux héros et tout ce qui est à moins de 1,6 u du point visé restent toujours.
  */
+const SUJETS = new Set(["perdu", "v1", "v2", "b1", "b2", "efface", "fl", "acc", "tam"]);
 function degages(as: Act[], cam: V3, look: V3): Set<string> {
   const out = new Set<string>();
   const dir: V3 = [look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]];
@@ -78,7 +79,9 @@ function degages(as: Act[], cam: V3, look: V3): Set<string> {
       out.add(a.id);
       continue;
     }
-    if (t > 0 && Math.hypot(v[0], v[2]) < (cam[1] < 6 ? Math.max(3.6, 0.3 * dl) : 3.6)) {
+    // figurants « du récit » (sujet du plan) : jamais retirés au titre de l'axe de visée
+    if (SUJETS.has(a.id) || a.id.startsWith("kt")) continue;
+    if (t > 0 && Math.hypot(v[0], v[2]) < (cam[1] < 6 ? Math.max(5.5, 0.4 * dl) : 4.0)) {
       out.add(a.id);
       continue;
     }

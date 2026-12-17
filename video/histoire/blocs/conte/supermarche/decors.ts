@@ -174,7 +174,8 @@ export function decorFixe(): Liste {
   bx(L, [PORTES.x, PORTES.h + 0.2, 0.05], [PORTES.l + 0.4, 0.4, 0.5], "#4A5058", "metal");
   // auvent vert au-dessus de l'entrée
   bx(L, [PORTES.x, 3.85, 1.4], [6.6, 0.22, 2.8], VERT, "lisse");
-  for (const s of [-1, 1]) cy(L, [PORTES.x + s * 3.1, 1.9, 2.6], [0.14, 3.8, 0.14], "#4A5058", "metal");
+  // auvent en console : deux tirants obliques accrochés au bandeau (pas de poteau au sol : le caddie 7 du souvenir est posé là)
+  for (const s of [-1, 1]) bx(L, [PORTES.x + s * 3.1, 4.575, 1.45], [0.1, 0.1, 2.8], "#4A5058", "metal", [0.464, 0, 0]);
   // enseigne lumineuse
   bx(L, [3.0, 5.3, 0.3], [12.4, 2.2, 0.2], "#16502E", "lisse");
   pq(L, [3.0, 5.3, 0.42], [12.0, 12.0 / RATIO_ENSEIGNE], texEnseigne(), { lum: 1.25 });
@@ -241,7 +242,7 @@ export function decorFixe(): Liste {
     bx(L, [FROIDE.x0 - 0.15, MAG.h / 2, zc - 0.2], [0.3, MAG.h, L2], c, "mat");
     bx(L, [FROIDE.x1 + 0.15, MAG.h / 2, zc - 0.2], [0.3, MAG.h, L2], c, "mat");
     bx(L, [FROIDE.x, MAG.h / 2, FROIDE.z0 - 0.15], [FROIDE.x1 - FROIDE.x0 + 0.6, MAG.h, 0.3], c, "mat");
-    bx(L, [FROIDE.x, -0.05, zc], [FROIDE.x1 - FROIDE.x0, 0.1, L2], "#B8C8D4", "lisse");
+    bx(L, [FROIDE.x, -0.05, zc - 0.2], [FROIDE.x1 - FROIDE.x0 + 0.6, 0.1, L2 + 0.4], "#B8C8D4", "lisse");
     bx(L, [FROIDE.x, 3.2, zc], [FROIDE.x1 - FROIDE.x0, 0.1, L2], "#C8D8E4", "sans");
     for (const x of [FROIDE.x0 + 0.5, FROIDE.x1 - 0.5])
       for (let r = 0; r < 3; r++) {
@@ -313,7 +314,7 @@ export function decorFixe(): Liste {
   // ---------------------------------------------------------------- herbe autour du parking, la colline et sa route, le plateau
   bx(L, [-72, -0.1, 24], [44, 0.2, 60], HERBE, "mat");
   bx(L, [72, -0.1, 24], [44, 0.2, 60], HERBE, "mat");
-  bx(L, [0, -0.1, -60], [240, 0.2, 40], HERBE, "mat");
+  bx(L, [0, -0.22, -60], [240, 0.2, 40], HERBE, "mat");
   {
     const lz = Math.hypot(COL.z1 - COL.z0, COL.h);
     const zc = (COL.z0 + COL.z1) / 2;
@@ -380,7 +381,7 @@ export function decorFixe(): Liste {
       cy(L, [x, 2.6, 4.4], [0.14, 5.2, 0.14], "#2A2E34", "metal");
       bx(L, [x, 5.2, 4.0], [0.4, 0.3, 0.7], "#2A2E34", "metal");
     }
-    for (let i = 0; i < 10; i++) bx(L, [RUE.x - 200 + i * 40, -1, -40 - alea(i) * 20], [30, 12 + alea(i * 3) * 18, 18], "#3A3E4A", "mat");
+    for (let i = 0; i < 7; i++) bx(L, [RUE.x - 54 + i * 18, -1, -24 - alea(i) * 10], [14, 12 + alea(i * 3) * 14, 10], "#3A3E4A", "mat");
   }
   MEMO = L;
   return L;
@@ -433,7 +434,7 @@ export function decorVivant(d: DonneesS, T: number, cam: V3): Liste {
     pq(L, [0, 0.9, 0.075], [FROIDE.l - 0.1, 1.7], texGivrePorte(), { M, alpha: true, rug: 0.4 });
     const gv = givre(d, T);
     if (gv > 0.02)
-      for (let i = 0; i < 6; i++) face(L, [FROIDE.x + (alea(i) - 0.5) * 2.4, 0.4 + alea(i * 3) * 1.6 + 0.3 * gv, MAG.z0 + 0.9 + alea(i * 5) * 0.8], 1.6 + i * 0.25, cam, texGivre(), 0.8 * gv);
+      for (let i = 0; i < 4; i++) face(L, [FROIDE.x + (alea(i) - 0.5) * 2.4, 0.4 + alea(i * 3) * 1.6 + 0.3 * gv, MAG.z0 + 0.9 + alea(i * 5) * 0.8], 1.4 + i * 0.2, cam, texGivre(), 0.22 * gv);
     // lumière bleutée de la chambre froide (plafonnier)
     bx(L, [FROIDE.x, 3.1, (FROIDE.z0 + FROIDE.z1) / 2], [2.4, 0.06, 0.4], "#CFE6FF", "lum", undefined, null, 2.2);
   }
@@ -499,7 +500,7 @@ export function decorVivant(d: DonneesS, T: number, cam: V3): Liste {
     bx(L, [0.65, 1.15, 0], [1.3, 2.3, 0.1], "#2E5A8A", "lisse", undefined, M);
     for (const y of [0.6, 1.7]) bx(L, [0.65, y, 0.06], [1.0, 0.7, 0.03], "#25496E", "lisse", undefined, M);
     bx(L, [1.15, 1.1, 0.08], [0.06, 0.06, 0.08], "#C8A040", "metal", undefined, M);
-    if (k > 0.05) bx(L, [PORTE_V[0], 1.15, RUE.zMaisonsN + 0.03], [1.3, 2.3, 0.02], "#FFD08A", "lum", undefined, null, Math.round(1.8 * k * 10) / 10);
+    if (k > 0.05) bx(L, [PORTE_V[0], 1.15, RUE.zMaisonsN + 0.03], [1.3, 2.3, 0.02], "#FFD08A", "lum", undefined, null, Math.round(0.6 * k * 10) / 10);
     const fv = fenetreVoisin(d, T);
     const tf = texFenetre();
     if (fv > 0.05) pq(L, [PORTE_V[0] - 1.6, 3.8, RUE.zMaisonsN + 0.13], [1.1, 1.3], tf, { lum: Math.round(1.6 * fv * 10) / 10 });

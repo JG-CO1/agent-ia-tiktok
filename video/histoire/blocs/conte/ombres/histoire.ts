@@ -283,7 +283,8 @@ export function ombreSol(id: string, forme: Role, v: number, ech: number, pose: 
   const U0 = nrm([dir[0], 0, dir[2]]);
   const N0: V3 = [0, 1, 0];
   const Lat = cross(N0, U0);
-  const a = o.cab ?? 0;
+  // une ombre très étirée ne se cabre presque pas (sinon : une planche noire dressée) ; la tête ne monte jamais de plus de 0,5
+  const a = s > 1.6 ? Math.min(o.cab ?? 0, 0.5 / (2.9 * s)) : (o.cab ?? 0);
   const U: V3 = add([U0[0] * Math.cos(a), U0[1] * Math.cos(a), U0[2] * Math.cos(a)], N0, Math.sin(a));
   const Nn: V3 = add([0, Math.cos(a), 0], U0, -Math.sin(a));
   return { id, forme, v, ech, pose, th, O: [O[0], solY(O[0], O[2]) + 0.03 * Math.sin(a), O[2]], U, Lat, Nn, s, w: o.w ?? 1, lueur: o.lueur };
@@ -641,7 +642,7 @@ function ombreFuyante(d: DonneesO, T: number, fils: Act, lo: { dir: V3; s: numbe
     const cab = 1.15 * k01(T, e.arracheeP, e.trottoir) * (1 - k01(T, e.file - 0.35, e.file)) + 0.18 * Math.sin(T * 8) * k01(T, e.arracheeP, e.trottoir);
     if (T < e.file) {
       const p = add(base, lo.dir, 1.2 * k1);
-      return ombreSol("o-fils", "mere", 0, 1, tete(court(T * 6, 0.8), 0.3 * Math.sin(T * 5), 0), PI / 2 * (1 - k01(T, e.arracheeP, e.trottoir)) * 0.6, p, rotY(lo.dir, 0.2 * Math.sin(T * 3)), lo.s * mel(1, 0.75, k01(T, e.arracheeP, e.trottoir)), { cab });
+      return ombreSol("o-fils", "mere", 0, 1, tete(court(T * 6, 0.8), 0.3 * Math.sin(T * 5), 0), PI / 2 * (1 - k01(T, e.arracheeP, e.trottoir)) * 0.6, p, rotY(lo.dir, 0.2 * Math.sin(T * 3)), mel(lo.s, 1.0, k01(T, e.arracheeP - 0.3, e.arracheeP + 0.2)), { cab });
     }
     const u = T - e.file;
     const tr = trajet([[base[0] + lo.dir[0] * 1.2, base[2] + lo.dir[2] * 1.2, e.file], [9.0, -1.0, e.file + 0.35], [1.5, -6.8, e.file + 0.9], [-8.0, -8.4, e.s5 + 0.1]], T);
@@ -816,7 +817,7 @@ function efface(d: DonneesO, sc: Scene, T: number): void {
   if (T < e.s9 - 0.2 || T > e.r13P + 0.5) return;
   const op = 1 - k01(T, e.efface9 - 0.1, e.efface9 + 0.8);
   if (op < 0.03) return;
-  sc.acts.push({ id: "efface", role: "passant", v: 50, p: [-37.6, 0, -6.4], ry: -0.4, pose: tete(debout(T, 3), 0.2, 0.05), face: F("normal", "doux", "ferme", [0, 0]), ouv: 0, opac: op });
+  sc.acts.push({ id: "efface", role: "passant", v: 50, p: [-35.6, 0, -6.7], ry: 0.5, pose: tete(debout(T, 3), 0.2, 0.05), face: F("normal", "doux", "ferme", [0, 0]), ouv: 0, opac: op });
 }
 
 // ------------------------------------------------------------------ Scène 7 : le souvenir (la chambre, la nuit de la naissance)
@@ -835,7 +836,7 @@ function souvenir(d: DonneesO, T: number): Scene {
   const mere: Act = { id: "mere", role: "mere", v: 0, p: pm, ry: vers(pm, BERCEAU) + 0.15, pose: po, face: kG > 0.5 ? F("normal", "doux", "sourire", [0, 0.4], ["larme"]) : kP > 0.5 ? F("normal", "inquiet", "pince", [0, 0.5]) : F("normal", "doux", "doux", [0, 0.5]), ouv: 0 };
   sc.acts.push(mere);
   // le bébé dans le berceau : AUCUNE ombre
-  const bebe: Act = { id: "bebe", role: "bebe", v: 0, p: [bx0, 0.78, bz0], ry: PI / 2, rx: -PI / 2 + 0.05, ech: 0.3, pose: bras(debout(T, 2), [-0.6 + 0.2 * Math.sin(T * 2), 0.3, -0.5], [-0.6 + 0.2 * Math.sin(T * 2.3), 0.3, -0.5]), face: F("ferme", "doux", "sourire", [0, 0], ["joues"]), ouv: 0 };
+  const bebe: Act = { id: "bebe", role: "bebe", v: 0, p: [bx0 + 0.3, 0.78, bz0], ry: PI / 2, rx: -PI / 2 + 0.05, ech: 0.3, pose: bras(debout(T, 2), [-0.6 + 0.2 * Math.sin(T * 2), 0.3, -0.5], [-0.6 + 0.2 * Math.sin(T * 2.3), 0.3, -0.5]), face: F("ferme", "doux", "sourire", [0, 0], ["joues"]), ouv: 0 };
   sc.acts.push(bebe);
   // son ombre (sa forme : cheveux longs, robe) : à ses pieds (tenue en laisse) ; décollée, levée, posée sous le berceau
   const lo = lumiereOmbre(d, T, pm, true);

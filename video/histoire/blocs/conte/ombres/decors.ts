@@ -94,16 +94,16 @@ function mercerie(L: ListeO): void {
   const { x, z, y0, y1, l } = VITRINE;
   const zf = -QUAI;
   // encadrement de bois turquoise sombre
-  bx(L, [x, (y0 + y1) / 2, zf + 0.06], [l + 0.5, y1 - y0 + 0.5, 0.1], "#1C4A4C", "lisse");
+  bx(L, [x, (y0 + y1) / 2, zf], [l + 0.5, y1 - y0 + 0.5, 0.1], "#1C4A4C", "lisse");
   // fond de vitrine (sa couleur est donnée par `anime` : chaude et lumineuse)
   bx(L, [x, y0 - 0.2, z + 0.02], [l + 0.5, 0.4, 0.5], "#1C4A4C", "lisse");
   bx(L, [x, y1 + 0.18, z + 0.02], [l + 0.5, 0.36, 0.4], "#1C4A4C", "lisse");
   for (const s of [-1, 1]) bx(L, [x + s * (l / 2 + 0.17), (y0 + y1) / 2, z + 0.02], [0.3, y1 - y0 + 0.6, 0.4], "#1C4A4C", "lisse");
   // bobines et rouleaux de tissu, en bas de vitrine
   const cols = ["#E8504A", "#F2C230", "#4F8FC8", "#7FC88A", "#E88AB8", "#F4F0E6"];
-  for (let i = 0; i < 9; i++) cy(L, [x - l / 2 + 0.3 + i * 0.35, y0 + 0.18, z - 0.06], [0.24, 0.3, 0.24], cols[i % cols.length], "mat");
+  for (let i = 0; i < 9; i++) cy(L, [x - l / 2 + 0.3 + i * 0.35, y0 + 0.08, z + 0.04], [0.18, 0.14, 0.12], cols[i % cols.length], "mat");
   // enseigne
-  pq(L, [x, y1 + 0.95, zf + 0.14], [4.4, 4.4 / RATIO_MERCERIE], texMercerie(), { rug: 0.6 });
+  pq(L, [x, y1 + 0.95, zf + 0.24], [4.4, 4.4 / RATIO_MERCERIE], texMercerie(), { rug: 0.6 }); // devant les linteaux de l'étage (0,18)
   // auvent rayé
   for (let i = 0; i < 8; i++) bx(L, [x - 2.1 + i * 0.6 + 0.3, y1 + 1.75, zf + 0.75], [0.6, 0.06, 1.4], i % 2 ? "#F4F0E6" : "#2FA8A0", "mat", [0.35, 0, 0]);
 }
@@ -213,9 +213,8 @@ function ville(): ListeO {
     // culées (piles) au pied des quais
     bx(L, [px, (EAU_Y - 0.1) / 2, s * (CANAL.z - 0.55)], [PONT.l, -EAU_Y + 0.2, 1.1], "#8E3A28", "mat");
   }
-  // arche : voûte sombre sous le tablier (demi-cylindre d'axe x, à peine plus étroit que le pont)
-  cy(L, [px, -0.3, 0], [2 * CANAL.z - 1.6, PONT.l - 0.04, 1.4], "#2E1A16", "mat", [0, 0, PI / 2]);
-  for (const s of [-1, 1]) cy(L, [px + s * (PONT.l / 2 - 0.01), -0.32, 0], [2 * CANAL.z - 1.2, 0.04, 1.6], PIERRE, "mat", [0, 0, PI / 2]);
+  // bandeau de pierre sous le tablier (l'arche est ouverte : l'eau passe dessous)
+  for (const s of [-1, 1]) bx(L, [px + s * (PONT.l / 2 + 0.02), -0.2, 0], [0.08, 0.16, 2 * CANAL.z], PIERRE, "mat");
   // maisons
   MAISONS.forEach((m, g) => maison(L, m, g));
   mercerie(L);
@@ -262,7 +261,7 @@ function chambre(): ListeO {
     bx(L, [bx0, 1.25, bz0 + s * 0.4], [1.3, 0.06, 0.06], "#C89A6A", "mat");
   }
   // tapis rond, fauteuil
-  cy(L, [x + 0.6, 0.015, z + 0.4], [3.4, 0.02, 3.4], "#B85A4A", "mat");
+  cy(L, [x + 1.6, 0.015, z + 1.4], [2.2, 0.02, 2.2], "#C88A5A", "mat");
   const F = tr(null, [x - 3.0, 0, z - 2.6], [0, 0.6, 0]);
   bx(L, [0, 0.45, 0], [1.2, 0.5, 1.1], "#5A7A9A", "mat", undefined, F);
   bx(L, [0, 1.1, -0.45], [1.2, 1.0, 0.25], "#5A7A9A", "mat", undefined, F);
@@ -330,19 +329,19 @@ export function anime(d: DonneesO, T: number, fb: boolean, cam: V3): ListeO {
   }
   // vitrine de la mercerie : toujours éclairée (fond chaud uni), plus forte la nuit
   const { x, z, y0, y1, l } = VITRINE;
-  bx(L, [x, (y0 + y1) / 2, z - 0.06], [l, y1 - y0, 0.04], "#FFE6B8", "lum", undefined, null, Math.round((ph < 1.6 ? 1.05 : 1.25) * 10) / 10);
+  bx(L, [x, (y0 + y1) / 2, z - 0.04], [l, y1 - y0, 0.04], "#FFE6B8", "lum", undefined, null, Math.round((ph < 1.6 ? 1.0 : 1.15) * 10) / 10);
   // réverbères : globes (allumés du coucher à la nuit) et halos
   const lk = lampes(d, T);
   GLOBES.forEach((p) => {
     if (lk > 0.05) {
-      sp(L, p, [0.62, 0.62, 0.62], "#FFE2A6", "lum", undefined, null, Math.round(2.4 * lk * 10) / 10);
-      if (Math.hypot(p[0] - cam[0], p[2] - cam[2]) < 70) halo(L, p, 2.2, 0.32 * lk, cam);
+      sp(L, p, [0.62, 0.62, 0.62], "#FFE2A6", "lum", undefined, null, Math.round(1.6 * lk * 10) / 10);
+      if (Math.hypot(p[0] - cam[0], p[2] - cam[2]) < 70) halo(L, p, 1.3, 0.22 * lk, cam);
     } else sp(L, p, [0.62, 0.62, 0.62], "#F4F0E6", "lisse");
   });
   // lanterne de la famille
   const [lx, ly, lz] = LANTERNE;
-  bx(L, [lx, ly + 0.07, lz], [0.36, 0.7, 0.36], lk > 0.05 ? "#FFD08A" : "#E8E2D6", lk > 0.05 ? "lum" : "lisse", undefined, null, 2.2);
-  if (lk > 0.05) halo(L, [lx, ly, lz], 1.6, 0.35 * lk, cam);
+  bx(L, [lx, ly + 0.07, lz], [0.36, 0.7, 0.36], lk > 0.05 ? "#FFD08A" : "#E8E2D6", lk > 0.05 ? "lum" : "lisse", undefined, null, 1.4);
+  if (lk > 0.05) halo(L, [lx, ly, lz], 0.9, 0.18 * lk, cam);
   // guirlandes (scène 4 : la fête)
   if (guirlande(d, T) > 0) {
     for (const [a, b] of SEGS) tube(L, a, b, 0.03, "#2A2A2E", "mat");
@@ -354,7 +353,7 @@ export function anime(d: DonneesO, T: number, fb: boolean, cam: V3): ListeO {
   }
   // panneau « RÈGLE N°13 / DEMAIN » (la nuit de la fin, sur le quai)
   if (!fb && T >= e.s9 - 0.3) {
-    panneau(L, PANNEAU13, RY_PANNEAU13, 3.4, RATIO_R13, texRegle13(), 2.9, 0.95);
+    panneau(L, PANNEAU13, RY_PANNEAU13, 3.4, RATIO_R13, texRegle13(), 2.9, 0.5);
     const M = tr(null, PANNEAU13, [0, RY_PANNEAU13, 0]);
     bx(L, [0, 2.9 + 3.4 / RATIO_R13 / 2 + 0.28, 0.28], [0.8, 0.1, 0.3], "#FFE8B0", "lum", undefined, M, 2.0);
   }
