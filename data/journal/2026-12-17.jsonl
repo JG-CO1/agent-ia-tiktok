@@ -7,3 +7,7 @@
 {"date":"2026-12-17T13:06:55.800Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 8 brouillon(s) à publier"}
 {"date":"2026-12-17T13:15:37.395Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
 {"date":"2026-12-17T13:19:36.929Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 8 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-17T17:14:45.299Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-17T17:14:45.890Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-17T17:14:49.949Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-16-1-atlas-code-en-boites, 2026-12-16-2-scrolltide-sites-scroll-service)"}
+{"date":"2026-12-17T17:14:50.534Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 8 brouillon(s) à publier"}
