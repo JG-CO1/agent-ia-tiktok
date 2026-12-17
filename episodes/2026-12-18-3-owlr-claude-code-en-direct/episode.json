@@ -221,8 +221,21 @@
     ],
     "commentaire_epingle": "Tu préfères voir l'IA coder en direct ou juste le résultat ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 111,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/111",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "SO-BcFXRApg",
+      "url": "https://youtube.com/shorts/SO-BcFXRApg",
+      "statut": "programme",
+      "verifie_le": "2026-12-17T18:10:47.572Z",
+      "programme_pour": "2026-12-18T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-17T18:30:00.000Z",
@@ -288,6 +301,16 @@
       "date": "2026-12-17T18:05:26.449Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-17T18:10:15.745Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/111"
+    },
+    {
+      "date": "2026-12-17T18:10:47.572Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-18T19:00:00+01:00"
     }
   ]
 }

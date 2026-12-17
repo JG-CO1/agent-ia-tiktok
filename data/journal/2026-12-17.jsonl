@@ -622,3 +622,19 @@
 {"date":"2026-12-17T18:05:26.449Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-17T18:05:26.449Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-17T18:05:26.449Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-17T18:08:33.920Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : uu8g5iF_pXM [uploaded]"}
+{"date":"2026-12-17T18:08:37.878Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/109"}
+{"date":"2026-12-17T18:08:39.378Z","niveau":"info","etape":"youtube","message":"uu8g5iF_pXM : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-17T18:09:10.575Z","niveau":"ok","etape":"youtube","message":"uu8g5iF_pXM programmée pour 2026-12-18T07:15:00Z"}
+{"date":"2026-12-17T18:09:13.321Z","niveau":"ok","etape":"revue","message":"2026-12-18-1-brag-video-lancement approuvé"}
+{"date":"2026-12-17T18:09:22.907Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : H_lh0VvRDh0 [uploaded]"}
+{"date":"2026-12-17T18:09:27.141Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/110"}
+{"date":"2026-12-17T18:09:28.828Z","niveau":"info","etape":"youtube","message":"H_lh0VvRDh0 : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-17T18:09:59.984Z","niveau":"ok","etape":"youtube","message":"H_lh0VvRDh0 programmée pour 2026-12-18T13:15:00Z"}
+{"date":"2026-12-17T18:10:03.035Z","niveau":"ok","etape":"revue","message":"2026-12-18-2-opentv-videos-verticales-service approuvé"}
+{"date":"2026-12-17T18:10:11.847Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : SO-BcFXRApg [uploaded]"}
+{"date":"2026-12-17T18:10:15.746Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/111"}
+{"date":"2026-12-17T18:10:16.866Z","niveau":"info","etape":"youtube","message":"SO-BcFXRApg : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-17T18:10:47.572Z","niveau":"ok","etape":"youtube","message":"SO-BcFXRApg programmée pour 2026-12-18T17:15:00Z"}
+{"date":"2026-12-17T18:10:50.450Z","niveau":"ok","etape":"revue","message":"2026-12-18-3-owlr-claude-code-en-direct approuvé"}
+{"date":"2026-12-17T18:10:51.085Z","niveau":"ok","etape":"legendes","message":"90 légende(s) TikTok, dont 8 brouillon(s) à publier"}
