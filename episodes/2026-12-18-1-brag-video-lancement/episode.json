@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "id": "2026-12-18-1-brag-video-lancement",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-18T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "brag : un skill qui transforme ton projet en courte vidéo promo partageable",
+  "angle": "Skill d'agent (MIT) : /brag transforme le projet que tu viens de créer en courte vidéo promo, musique, animation et texte de partage compris ; gratuit et open source ; Node 22 et FFmpeg requis.",
+  "accroche": "Une commande transforme ton projet en vidéo promo.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/latent-spaces/brag",
+      "titre": "latent-spaces/brag (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-06-16",
+      "consultee_le": "2026-12-17T17:50:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "brag transforme le projet que tu as créé en courte vidéo promo partageable, avec musique, animation et texte de partage",
+      "source": "s1",
+      "citation": "turns the project you created into a short, shareable launch video — music, motion, and share copy included.",
+      "statut": "verifiee",
+      "note": "citation README couvre projet, vidéo, musique, animation, texte de partage"
+    },
+    {
+      "id": "a2",
+      "texte": "On installe le skill avec une commande npx skills add",
+      "source": "s1",
+      "citation": "npx skills add https://github.com/latent-spaces/brag --skill brag",
+      "statut": "verifiee",
+      "note": "commande exacte, voix dit seulement ajouter le skill"
+    },
+    {
+      "id": "a3",
+      "texte": "Le skill reste gratuit et open source",
+      "source": "s1",
+      "citation": "The skill stays free and open source.",
+      "statut": "verifiee",
+      "note": "citation exacte"
+    },
+    {
+      "id": "a4",
+      "texte": "La voix off est coupée par défaut",
+      "source": "s1",
+      "citation": "Voiceover is off by default.",
+      "statut": "verifiee",
+      "note": "citation exacte"
+    },
+    {
+      "id": "a5",
+      "texte": "Il faut Node 22 ou plus",
+      "source": "s1",
+      "citation": "Node.js 22+",
+      "statut": "verifiee",
+      "note": "Node.js 22+ dans Requirements"
+    },
+    {
+      "id": "a6",
+      "texte": "Il faut FFmpeg dans le PATH",
+      "source": "s1",
+      "citation": "FFmpeg on `PATH`",
+      "statut": "verifiee",
+      "note": "FFmpeg dans Requirements, voix dit notamment"
+    },
+    {
+      "id": "a8",
+      "texte": "Une seule commande transforme le projet en courte vidéo partageable",
+      "source": "s1",
+      "citation": "Turn the project you just created into a short, shareable launch video with one command.",
+      "statut": "verifiee",
+      "note": "one command, README L4"
+    },
+    {
+      "id": "a9",
+      "texte": "On lance /brag dans le projet",
+      "source": "s1",
+      "citation": "Then run `/brag` inside any project.",
+      "statut": "verifiee",
+      "note": "run /brag inside any project"
+    },
+    {
+      "id": "a10",
+      "texte": "Le skill demande aussi la CLI Hyperframes, donc la liste des prérequis donnée n'est qu'un extrait",
+      "source": "s1",
+      "citation": "Hyperframes CLI",
+      "statut": "verifiee",
+      "note": "Hyperframes CLI dans Requirements, liste donnée en extrait"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:latent-spaces/brag:licence=MIT",
+      "statut": "verifiee",
+      "note": "licence MIT via API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Une commande transforme ton *projet* en vidéo promo.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ton projet",
+        "points": [
+          "Ton projet créé"
+        ]
+      },
+      "droite": {
+        "nom": "Vidéo promo",
+        "points": [
+          "Musique",
+          "Animation",
+          "Texte à partager"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Tu *ajoutes* le skill, tu lances /brag dans ton projet, et il te sort une vidéo avec musique, animation et texte à partager.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Ajouter",
+          "detail": "Le skill brag",
+          "icone": "Terminal",
+          "sur_mot": "ajoutes"
+        },
+        {
+          "titre": "Lancer",
+          "detail": "La commande /brag",
+          "icone": "Rocket",
+          "sur_mot": "lances"
+        },
+        {
+          "titre": "Partager",
+          "detail": "Vidéo + texte prêts",
+          "icone": "Sparkles",
+          "sur_mot": "partager"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TON PROJET EST TERMINÉ ET TU LE MONTRES À PERSONNE, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Personne ne le voit",
+      "icone": "Rocket"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Le skill reste *gratuit* et open source, et la voix off est coupée par défaut.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Gratuit et open source",
+          "icone": "Sparkles",
+          "sur_mot": "gratuit"
+        },
+        {
+          "texte": "Voix off coupée par défaut",
+          "icone": "Clock",
+          "sur_mot": "voix"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Il te faut notamment *Node* 22 ou plus et FFmpeg. Licence MIT.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Prérequis (extrait)",
+        "points": [
+          "Node 22 ou plus",
+          "FFmpeg"
+        ]
+      },
+      "droite": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu lancerais ça sur quel projet ? Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Une commande transforme ton projet en vidéo promo",
+    "description_youtube": "brag (licence MIT) est un skill d'agent qui transforme le projet que tu as créé en courte vidéo promo partageable, avec musique, animation et texte de partage. Il demande Node 22 ou plus et FFmpeg ; la voix off est coupée par défaut. Source : le dépôt GitHub.",
+    "description_tiktok": "brag : un skill gratuit et open source qui transforme ton projet en courte vidéo promo, avec musique et texte à partager. Tu le lancerais sur quel projet ?",
+    "hashtags": [
+      "#brag",
+      "#videopromo",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "video promo",
+      "open source"
+    ],
+    "commentaire_epingle": "Sur quel projet tu lancerais brag en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T17:42:49.357Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T17:43:33.338Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:43:48.057Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T17:43:49.934Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:44:13.469Z",
+      "etape": "verificateur",
+      "message": "a1 OK : README L13 : turns the project you created into a short, shareable launch video, music, motion, share copy. Ne couvre pas 'une commande'."
+    },
+    {
+      "date": "2026-12-17T17:44:13.885Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Commande exacte (README, 'Any other agent'). Portée : autres agents ; Claude Code = /plugin install."
+    },
+    {
+      "date": "2026-12-17T17:44:14.295Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte."
+    },
+    {
+      "date": "2026-12-17T17:44:14.696Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Voiceover is off by default ; activable avec /brag --voice."
+    },
+    {
+      "date": "2026-12-17T17:44:15.109Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Node.js 22+ dans Requirements."
+    },
+    {
+      "date": "2026-12-17T17:44:15.520Z",
+      "etape": "verificateur",
+      "message": "a6 OK : FFmpeg on PATH dans Requirements. Liste incomplete (Hyperframes CLI aussi requis)."
+    },
+    {
+      "date": "2026-12-17T17:44:15.937Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Licence MIT via API GitHub (valeur_api MIT) ; non écrite dans le README ; verification.json repos vide."
+    },
+    {
+      "date": "2026-12-17T17:44:51.168Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:45:21.320Z",
+      "etape": "verificateur",
+      "message": "a1 OK : citation README couvre projet, vidéo, musique, animation, texte de partage"
+    },
+    {
+      "date": "2026-12-17T17:45:21.870Z",
+      "etape": "verificateur",
+      "message": "a2 OK : commande exacte, voix dit seulement ajouter le skill"
+    },
+    {
+      "date": "2026-12-17T17:45:22.329Z",
+      "etape": "verificateur",
+      "message": "a3 OK : citation exacte"
+    },
+    {
+      "date": "2026-12-17T17:45:22.776Z",
+      "etape": "verificateur",
+      "message": "a4 OK : citation exacte"
+    },
+    {
+      "date": "2026-12-17T17:45:23.239Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Node.js 22+ dans Requirements"
+    },
+    {
+      "date": "2026-12-17T17:45:23.731Z",
+      "etape": "verificateur",
+      "message": "a6 OK : FFmpeg dans Requirements, voix dit notamment"
+    },
+    {
+      "date": "2026-12-17T17:45:24.195Z",
+      "etape": "verificateur",
+      "message": "a7 OK : licence MIT via API GitHub"
+    },
+    {
+      "date": "2026-12-17T17:45:24.653Z",
+      "etape": "verificateur",
+      "message": "a8 OK : one command, README L4"
+    },
+    {
+      "date": "2026-12-17T17:45:25.103Z",
+      "etape": "verificateur",
+      "message": "a9 OK : run /brag inside any project"
+    },
+    {
+      "date": "2026-12-17T17:45:25.573Z",
+      "etape": "verificateur",
+      "message": "a10 OK : Hyperframes CLI dans Requirements, liste donnée en extrait"
+    },
+    {
+      "date": "2026-12-17T17:45:38.558Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.0 s"
+    },
+    {
+      "date": "2026-12-17T17:51:48.292Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.9 s) en 331 s"
+    },
+    {
+      "date": "2026-12-17T17:52:06.194Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

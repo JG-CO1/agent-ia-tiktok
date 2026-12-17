@@ -246,7 +246,7 @@
     ],
     "commentaire_epingle": "Combien d'applis inutiles tu as sur ton téléphone ?"
   },
-  "statut": "redige",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -318,6 +318,31 @@
       "date": "2026-12-14T13:20:29.420Z",
       "etape": "verificateur",
       "message": "a9 OK : Backup gate : refuse de continuer sans sauvegarde confirmée"
+    },
+    {
+      "date": "2026-12-17T17:15:54.086Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.3 s"
+    },
+    {
+      "date": "2026-12-17T17:22:13.240Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.2 s) en 356 s"
+    },
+    {
+      "date": "2026-12-17T17:22:44.351Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.5 s"
+    },
+    {
+      "date": "2026-12-17T17:28:47.451Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.4 s) en 356 s"
+    },
+    {
+      "date": "2026-12-17T17:29:05.429Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

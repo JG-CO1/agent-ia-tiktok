@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "id": "2026-12-18-2-opentv-videos-verticales-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-18T13:00:00+01:00",
+  "format": "business",
+  "sujet": "OpenTV : idée de service à tester, des vidéos à partir de modèles à remixer pour un commerce local",
+  "angle": "Idée à tester, sans revenu promis : un outil open source (Apache 2.0) fournit plus de 210 modèles de vidéos à remixer, sans abonnement logiciel ; ce qui reste humain : trouver le client et valider le message.",
+  "accroche": "Plus de 210 modèles de vidéos à remixer, sans abonnement logiciel.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/nexu-io/opentv",
+      "titre": "nexu-io/opentv (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-17",
+      "consultee_le": "2026-12-17T18:05:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "OpenTV fournit plus de 210 modèles de vidéos prêts à remixer",
+      "source": "s1",
+      "citation": "OpenTV ships 210+ ready-to-remix video templates",
+      "statut": "verifiee",
+      "note": "210+ ready-to-remix video templates (README) ; excès verticales corrigé"
+    },
+    {
+      "id": "a2",
+      "texte": "OpenTV sert à réaliser des vidéos verticales 9:16 : courts drames, motion comics, films IA",
+      "source": "s1",
+      "citation": "Direct 9:16 short dramas, motion comics, and AI films on an infinite canvas",
+      "statut": "verifiee",
+      "note": "9:16 dans le README, texte alt du hero"
+    },
+    {
+      "id": "a3",
+      "texte": "OpenTV ne facture aucun abonnement logiciel",
+      "source": "s1",
+      "citation": "OpenTV charges zero software subscription fees.",
+      "statut": "verifiee",
+      "note": "zero software subscription fees ; voix dit abonnement logiciel"
+    },
+    {
+      "id": "a4",
+      "texte": "On ajoute ses propres clés pour les modèles d'IA dans les réglages",
+      "source": "s1",
+      "citation": "Add your own keys under Settings → Providers",
+      "statut": "verifiee",
+      "note": "propres clés dans Settings Providers"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt est sous licence Apache 2.0",
+      "source": "s1",
+      "citation": "api:github:nexu-io/opentv:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "Apache-2.0 via API GitHub et README"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Plus de *210* modèles de vidéos à remixer, sans abonnement logiciel.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 210,
+      "decimales": 0,
+      "suffixe": "+",
+      "legende": "modèles de vidéos à remixer"
+    },
+    {
+      "id": "methode",
+      "voix": "Idée à tester : tu choisis un *modèle*, tu l'*adaptes*, puis tu proposes la vidéo à un commerce.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Modèle",
+          "detail": "Parmi 210+ à remixer",
+          "icone": "Sparkles",
+          "sur_mot": "modèle"
+        },
+        {
+          "titre": "Adapter",
+          "detail": "Ton remix",
+          "icone": "FileText",
+          "sur_mot": "adaptes"
+        },
+        {
+          "titre": "Proposer",
+          "detail": "À un commerce local",
+          "icone": "Send",
+          "sur_mot": "proposes"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU CHERCHES UNE IDÉE DE SERVICE ET TU NE TESTES RIEN, DÉBILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Teste une idée",
+      "icone": "Wrench"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Le logiciel est sans *abonnement*, et tu ajoutes ta propre clé pour les modèles d'IA.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Aucun abonnement logiciel",
+          "icone": "ShieldCheck",
+          "sur_mot": "abonnement"
+        },
+        {
+          "texte": "Ta propre clé pour les modèles IA",
+          "icone": "Plug",
+          "sur_mot": "clé"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Aucun client n'est promis, le trouver reste ton *travail*. Licence Apache 2.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "L'outil",
+        "points": [
+          "Modèles à remixer",
+          "Licence Apache 2.0"
+        ]
+      },
+      "droite": {
+        "nom": "À toi",
+        "points": [
+          "Trouver le client",
+          "Valider le message"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu proposerais ça à quel commerce ? Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "210 modèles de vidéos à remixer, sans abonnement logiciel",
+    "description_youtube": "OpenTV (licence Apache 2.0) est un outil open source de vidéos (dont du format 9:16) : plus de 210 modèles à remixer, sans abonnement logiciel ; les modèles d'IA se branchent avec tes propres clés. Idée de service à tester auprès d'un commerce local : aucun revenu n'est promis, trouver le client et valider le message restent ton travail. Source : le dépôt GitHub.",
+    "description_tiktok": "OpenTV : plus de 210 modèles de vidéos à remixer, sans abonnement logiciel. Une idée à tester, aucun revenu promis. Tu la proposerais à quel commerce ?",
+    "hashtags": [
+      "#opentv",
+      "#videoia",
+      "#opensource"
+    ],
+    "tags_youtube": [
+      "opentv",
+      "video ia",
+      "open source",
+      "idee de service"
+    ],
+    "commentaire_epingle": "Quel commerce de ta ville aurait besoin de courtes vidéos ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T18:05:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T17:44:51.613Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T17:44:53.687Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:46:06.425Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:46:06.840Z",
+      "etape": "verificateur",
+      "message": "a1 OK : 210+ ready-to-remix video templates (README) ; excès verticales corrigé"
+    },
+    {
+      "date": "2026-12-17T17:46:07.285Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 9:16 dans le README, texte alt du hero"
+    },
+    {
+      "date": "2026-12-17T17:46:07.724Z",
+      "etape": "verificateur",
+      "message": "a3 OK : zero software subscription fees ; voix dit abonnement logiciel"
+    },
+    {
+      "date": "2026-12-17T17:46:08.170Z",
+      "etape": "verificateur",
+      "message": "a4 OK : propres clés dans Settings Providers"
+    },
+    {
+      "date": "2026-12-17T17:46:08.611Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Apache-2.0 via API GitHub et README"
+    },
+    {
+      "date": "2026-12-17T17:52:18.782Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.6 s"
+    },
+    {
+      "date": "2026-12-17T17:57:56.484Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.5 s) en 329 s"
+    },
+    {
+      "date": "2026-12-17T17:58:12.868Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

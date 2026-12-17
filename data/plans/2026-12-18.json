@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-18",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "brag : une commande, une vidéo de lancement de ton projet",
+      "angle": "Skill d'agent (MIT) : /brag transforme le projet que tu viens de créer en courte vidéo de lancement partageable (musique, animation, texte de partage). Montrer le résultat d'abord ; dire que le skill est gratuit et open source.",
+      "sources": ["https://github.com/latent-spaces/brag"],
+      "scores": { "interet_fr": 4.5, "nouveaute": 4, "utilite": 4, "viralite": 4.5, "explicable_60s": 4.5, "fiabilite": 4.5 },
+      "pourquoi": "Résultat visuel immédiat, grand public ; MIT, 24 403 étoiles, créé le 2026-06-16, poussé le 2026-12-16 (fm repo du 17/12). Jamais traité. Pas présenté comme nouveau (créé en juin)."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "opentv : idée de service, mini-vidéos verticales pour petites entreprises",
+      "angle": "Idée à tester : s'appuyer sur les modèles de vidéos verticales d'un outil open source (Apache 2.0) pour proposer des courtes vidéos à un commerce local. Aucun revenu promis ; ignorer les promesses « 1M vues / 100K$ » du README ; dire ce qui reste humain (trouver le client, valider le message).",
+      "sources": ["https://github.com/nexu-io/opentv"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Visuel, grand public ; Apache 2.0, 200+ modèles annoncés par le README (à relire mot pour mot avant écriture). Prudence : README promotionnel, ne reprendre aucune promesse de gains."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "owlr : regarde Claude Code modifier ton code en direct dans VS Code",
+      "angle": "Extension VS Code (MIT) : chaque fichier modifié par l'agent s'ouvre et se rejoue en direct, un groupe de changements par prompt, curseur orange pour Claude Code.",
+      "sources": ["https://github.com/JJordan0C/owlr-ai"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4.5, "fiabilite": 4.5 },
+      "pourquoi": "Démo visuelle simple (curseur coloré en direct) ; MIT, 820 étoiles, créé le 2026-12-07, poussé le 2026-12-17 (fm repo du 17/12). Jamais traité."
+    }
+  ],
+  "reserve": [
+    { "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux (MIT, créé le 2026-12-06 ; attention : exposition HTTPS/Tailscale à bien expliquer)", "sources": ["https://github.com/mingzi206-gh/GemBridge"] },
+    { "titre_de_travail": "doorlessai/explainer-video en découverte", "sources": ["https://github.com/doorlessai/explainer-video"] }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "id": "2026-12-18-3-owlr-claude-code-en-direct",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-18T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "owlr : voir Claude Code modifier ton code en direct dans VS Code",
+  "angle": "Extension VS Code (MIT) : chaque fichier modifié par l'agent s'ouvre et se rejoue en direct, curseur orange pour Claude Code, un groupe de changements par prompt, avec pause, accélération et saut au résultat.",
+  "accroche": "Tu vois Claude Code modifier ton code en direct, curseur orange compris.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/JJordan0C/owlr-ai",
+      "titre": "JJordan0C/owlr-ai (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-07",
+      "consultee_le": "2026-12-17T18:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "owlr suit Claude Code en direct dans VS Code : chaque fichier modifié par l'agent s'ouvre et se rejoue pendant qu'il change",
+      "source": "s1",
+      "citation": "owlr follows Claude Code and Codex live in VS Code: every file the agent edits opens and is replayed as it changes",
+      "statut": "verifiee",
+      "note": "README l.20-21, citation exacte"
+    },
+    {
+      "id": "a2",
+      "texte": "Le curseur est orange pour Claude Code et bleu pour Codex",
+      "source": "s1",
+      "citation": "orange for Claude Code, blue for Codex.",
+      "statut": "verifiee",
+      "note": "caret orange Claude Code, bleu Codex"
+    },
+    {
+      "id": "a3",
+      "texte": "Un prompt correspond à un groupe de changements",
+      "source": "s1",
+      "citation": "One prompt, one group.",
+      "statut": "verifiee",
+      "note": "One prompt, one group."
+    },
+    {
+      "id": "a4",
+      "texte": "On peut mettre le replay en pause, l'accélérer ou sauter au résultat",
+      "source": "s1",
+      "citation": "Pause it, speed it up or skip to the result.",
+      "statut": "verifiee",
+      "note": "Pause it, speed it up or skip to the result."
+    },
+    {
+      "id": "a5",
+      "texte": "Il faut un agent compatible : Claude Code, Codex, Gemini CLI ou Antigravity Desktop avec Gemini",
+      "source": "s1",
+      "citation": "You need Claude Code, Codex, Gemini CLI or Antigravity Desktop with Gemini.",
+      "statut": "verifiee",
+      "note": "liste d'agents compatibles, l.51"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:JJordan0C/owlr-ai:licence=MIT",
+      "statut": "verifiee",
+      "note": "licence MIT via API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu vois Claude Code modifier ton *code* en direct, curseur orange compris.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Claude Code",
+        "points": [
+          "Curseur orange"
+        ]
+      },
+      "droite": {
+        "nom": "Codex",
+        "points": [
+          "Curseur bleu"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Chaque fichier modifié s'ouvre et se rejoue en *direct*. Un prompt, un groupe de changements.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Fichier ouvert",
+          "detail": "Pendant que l'agent le modifie",
+          "icone": "FileText",
+          "sur_mot": "fichier"
+        },
+        {
+          "titre": "Rejoué",
+          "detail": "En direct dans VS Code",
+          "icone": "Sparkles",
+          "sur_mot": "direct"
+        },
+        {
+          "titre": "Un groupe",
+          "detail": "Par prompt",
+          "icone": "Workflow",
+          "sur_mot": "groupe"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU LAISSES L'IA TOUCHER TON CODE SANS RIEN VOIR, DÉBILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Sans rien voir",
+      "icone": "Search"
+    },
+    {
+      "id": "calme",
+      "voix": "Bon, respire. Tu peux mettre en *pause*, accélérer ou sauter au résultat.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Pause",
+          "icone": "Clock",
+          "sur_mot": "pause"
+        },
+        {
+          "texte": "Accélérer",
+          "icone": "Zap",
+          "sur_mot": "accélérer"
+        },
+        {
+          "texte": "Sauter au résultat",
+          "icone": "Zap",
+          "sur_mot": "résultat"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Il te faut un agent comme *Claude* Code, Codex ou Gemini CLI. Licence MIT.",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Il te faut",
+        "points": [
+          "Claude Code, Codex",
+          "Gemini CLI, Antigravity"
+        ]
+      },
+      "droite": {
+        "nom": "Le dépôt",
+        "points": [
+          "Licence MIT"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Tu le testerais sur quel projet ? Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Vois Claude Code modifier ton code en direct dans VS Code",
+    "description_youtube": "owlr (licence MIT) suit Claude Code et Codex dans VS Code : chaque fichier modifié s'ouvre et se rejoue en direct, avec un curseur orange pour Claude Code et bleu pour Codex, et un groupe de changements par prompt. On peut mettre en pause, accélérer ou sauter au résultat. Il faut un agent compatible. Source : le dépôt GitHub.",
+    "description_tiktok": "owlr : tu vois Claude Code modifier ton code en direct dans VS Code, avec un curseur orange et un groupe de changements par prompt. Tu le testerais sur quel projet ?",
+    "hashtags": [
+      "#owlr",
+      "#vscode",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "vs code",
+      "owlr",
+      "extension"
+    ],
+    "commentaire_epingle": "Tu préfères voir l'IA coder en direct ou juste le résultat ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T18:30:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T17:58:44.652Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T17:58:46.456Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:59:25.262Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T17:59:25.687Z",
+      "etape": "verificateur",
+      "message": "a1 OK : README l.20-21, citation exacte"
+    },
+    {
+      "date": "2026-12-17T17:59:26.127Z",
+      "etape": "verificateur",
+      "message": "a2 OK : caret orange Claude Code, bleu Codex"
+    },
+    {
+      "date": "2026-12-17T17:59:26.561Z",
+      "etape": "verificateur",
+      "message": "a3 OK : One prompt, one group."
+    },
+    {
+      "date": "2026-12-17T17:59:27.010Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Pause it, speed it up or skip to the result."
+    },
+    {
+      "date": "2026-12-17T17:59:27.449Z",
+      "etape": "verificateur",
+      "message": "a5 OK : liste d'agents compatibles, l.51"
+    },
+    {
+      "date": "2026-12-17T17:59:27.883Z",
+      "etape": "verificateur",
+      "message": "a6 OK : licence MIT via API GitHub"
+    },
+    {
+      "date": "2026-12-17T17:59:41.424Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.5 s"
+    },
+    {
+      "date": "2026-12-17T18:05:10.975Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.4 s) en 321 s"
+    },
+    {
+      "date": "2026-12-17T18:05:26.449Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

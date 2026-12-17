@@ -205,7 +205,7 @@
     ],
     "commentaire_epingle": "Pour quel type d'entreprise une vidéo explicative serait utile ?"
   },
-  "statut": "redige",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -247,6 +247,21 @@
       "date": "2026-12-14T13:18:49.651Z",
       "etape": "verificateur",
       "message": "a5 OK : licence MIT, gratuit en usage personnel et commercial"
+    },
+    {
+      "date": "2026-12-17T17:29:19.795Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.8 s"
+    },
+    {
+      "date": "2026-12-17T17:35:07.912Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.7 s) en 340 s"
+    },
+    {
+      "date": "2026-12-17T17:35:21.531Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }
