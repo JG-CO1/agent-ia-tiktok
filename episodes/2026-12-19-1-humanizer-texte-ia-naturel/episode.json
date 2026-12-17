@@ -233,8 +233,21 @@
     ],
     "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 112,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/112",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "bHuPAWhOO5g",
+      "url": "https://youtube.com/shorts/bHuPAWhOO5g",
+      "statut": "programme",
+      "verifie_le": "2026-12-17T19:29:59.043Z",
+      "programme_pour": "2026-12-19T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-17T19:00:33.525Z",
@@ -325,6 +338,16 @@
       "date": "2026-12-17T19:24:30.908Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-17T19:29:27.718Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/112"
+    },
+    {
+      "date": "2026-12-17T19:29:59.043Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-19T09:00:00+01:00"
     }
   ]
 }

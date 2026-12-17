@@ -215,8 +215,21 @@
     ],
     "commentaire_epingle": "Quelle documentation tu aimerais transformer en skill ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 113,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/113",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "OxMmPkbD_TU",
+      "url": "https://youtube.com/shorts/OxMmPkbD_TU",
+      "statut": "programme",
+      "verifie_le": "2026-12-17T19:30:42.972Z",
+      "programme_pour": "2026-12-19T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-17T19:00:33.909Z",
@@ -292,6 +305,16 @@
       "date": "2026-12-17T19:24:34.568Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-17T19:30:11.380Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/113"
+    },
+    {
+      "date": "2026-12-17T19:30:42.972Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-19T13:00:00+01:00"
     }
   ]
 }

@@ -235,8 +235,21 @@
     ],
     "commentaire_epingle": "Quelle figure tu voudrais ne plus jamais dessiner à la main ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 114,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/114",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "mSfYhF2zXds",
+      "url": "https://youtube.com/shorts/mSfYhF2zXds",
+      "statut": "programme",
+      "verifie_le": "2026-12-17T19:31:29.828Z",
+      "programme_pour": "2026-12-19T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-17T19:00:34.282Z",
@@ -332,6 +345,16 @@
       "date": "2026-12-17T19:24:38.477Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-17T19:30:56.408Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/114"
+    },
+    {
+      "date": "2026-12-17T19:31:29.828Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-19T19:00:00+01:00"
     }
   ]
 }

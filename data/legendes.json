@@ -107,6 +107,33 @@
       "commentaire_epingle": "Tu préfères voir l'IA coder en direct ou juste le résultat ?"
     },
     {
+      "id": "2026-12-19-1-humanizer-texte-ia-naturel",
+      "titre": "Ce skill rend tes textes d'IA plus humains",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-19T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Humanizer : un skill qui réécrit un texte d'IA pour qu'il sonne comme toi. Il édite de l'anglais. Tu lui donnerais quel texte ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #humanizer #apprendresurtiktok",
+      "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
+    },
+    {
+      "id": "2026-12-19-2-skill-seekers-docs-en-skill-service",
+      "titre": "Transforme une doc en skill pour Claude : idée de service",
+      "format": "business",
+      "heure_tiktok": "2026-12-19T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Skill Seekers transforme une documentation en skill pour Claude avec deux commandes. Idée de service à tester, rien de garanti. Tu l'essaierais sur quelle doc ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #skillseekers #apprendresurtiktok",
+      "commentaire_epingle": "Quelle documentation tu aimerais transformer en skill ?"
+    },
+    {
+      "id": "2026-12-19-3-paperdraw-figures-articles",
+      "titre": "Des IA dessinent les figures de ton article scientifique",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-19T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "PaperDraw : plusieurs IA dessinent la même figure d'article scientifique, tu choisis celle que tu préfères. Tu le testerais sur quel article ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #paperdraw #apprendresurtiktok",
+      "commentaire_epingle": "Quelle figure tu voudrais ne plus jamais dessiner à la main ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",
