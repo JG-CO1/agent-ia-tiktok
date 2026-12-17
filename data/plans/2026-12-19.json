@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Humanizer : un skill qui réécrit un texte d'IA pour qu'il sonne humain",
+      "angle": "Skill sous licence MIT, 26 schémas d'écriture vérifiés, réécriture pour le lecteur ; édite de l'anglais.",
+      "sources": ["https://github.com/blader/humanizer"],
+      "scores": { "interet_fr": 4, "nouveaute": 2, "utilite": 4, "viralite": 4, "explicable_60s": 5, "fiabilite": 5 },
+      "pourquoi": "Résultat compréhensible par tous (avant/après), montrable dès la 1re image. Dépôt actif (poussé le 13/12), 81 794 étoiles au 17/12."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Skill Seekers : transformer une documentation en skill, idée de service à tester",
+      "angle": "Idée à tester : préparer des skills à partir de la documentation d'une petite équipe ; aucun revenu promis.",
+      "sources": ["https://github.com/yusufkaraaslan/Skill_Seekers"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Deux commandes issues du README, MIT, 15 523 étoiles au 17/12, activité le 16/12."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "PaperDraw : des IA dessinent la figure 1 d'un article scientifique",
+      "angle": "Plusieurs modèles dessinent la même figure, l'auteur choisit, puis affinage et installation dans l'article LaTeX.",
+      "sources": ["https://github.com/xzx34/PaperDraw"],
+      "scores": { "interet_fr": 4, "nouveaute": 5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Dépôt créé le 16/12 (Apache-2.0, 572 étoiles au 17/12), résultat visuel clair. Public plus étudiant/chercheur."
+    }
+  ],
+  "reserve": [
+    "Panniantong/Agent-Reach (MIT, 121 686 étoiles) : lecture de X, Reddit, etc. sans API, risque CGU à bien cadrer",
+    "mingzi206-gh/GemBridge : exposition HTTPS à bien expliquer"
+  ]
+}

@@ -6,6 +6,14 @@ brag
 OpenTV
 owlr
 Antigravity
+Seekers
+Wikipedia
+PaperDraw
+macOS
+LaTeX
+Chromium
+tectonic
+latexmk
 Understand
 Anything
 GitHub

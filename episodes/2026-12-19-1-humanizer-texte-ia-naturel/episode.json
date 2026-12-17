@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "id": "2026-12-19-1-humanizer-texte-ia-naturel",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-19T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Humanizer : un skill qui réécrit un texte d'IA pour qu'il sonne humain",
+  "angle": "Skill sous licence MIT qui vérifie 26 schémas d'écriture typiques de l'IA et réécrit pour la personne qui lit ; il édite de l'anglais et peut ajouter des détails à relire.",
+  "accroche": "Ce skill fait sonner ton texte d'IA comme toi.",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/blader/humanizer",
+      "titre": "blader/humanizer (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-13",
+      "consultee_le": "2026-12-17T19:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Humanizer est un skill qui fait sonner l'écriture de l'IA comme la tienne",
+      "source": "s1",
+      "citation": "Make AI writing sound like you.",
+      "statut": "verifiee",
+      "note": "Tagline du README"
+    },
+    {
+      "id": "a2",
+      "texte": "Il vérifie 26 schémas d'écriture tirés de Wikipedia (signes d'écriture de l'IA)",
+      "source": "s1",
+      "citation": "Humanizer checks 26 writing patterns drawn from Wikipedia",
+      "statut": "verifiee",
+      "note": "26 schémas tirés de Wikipedia (Signs of AI writing), README l.51"
+    },
+    {
+      "id": "a3",
+      "texte": "Il réécrit en pensant à la personne qui lit",
+      "source": "s1",
+      "citation": "Humanizer edits for the person on the other end.",
+      "statut": "verifiee",
+      "note": "Humanizer edits for the person on the other end"
+    },
+    {
+      "id": "a4",
+      "texte": "Exemple avant/après : « Great question! The shop opens Friday. I hope this helps. » devient « The shop opens Friday. »",
+      "source": "s1",
+      "citation": "Great question! The shop opens Friday. I hope this helps. | The shop opens Friday.",
+      "statut": "verifiee",
+      "note": "Motif 22 du tableau, avant/après exact"
+    },
+    {
+      "id": "a5",
+      "texte": "Sans terminal, on copie le prompt dans le chat et on colle son brouillon dessous",
+      "source": "s1",
+      "citation": "copy it into your chat and paste your draft underneath",
+      "statut": "verifiee",
+      "note": "No terminal? copy it into your chat"
+    },
+    {
+      "id": "a6",
+      "texte": "Dans Claude Code, il s'installe avec /plugin marketplace add puis /plugin install",
+      "source": "s1",
+      "citation": "/plugin marketplace add blader/humanizer",
+      "statut": "verifiee",
+      "note": "Deux commandes plugin, l.99-100"
+    },
+    {
+      "id": "a7",
+      "texte": "Humanizer édite de l'anglais",
+      "source": "s1",
+      "citation": "Humanizer edits English prose for human readers.",
+      "statut": "verifiee",
+      "note": "English prose, l.252"
+    },
+    {
+      "id": "a8",
+      "texte": "Il faut vérifier les nouveaux détails avant de publier",
+      "source": "s1",
+      "citation": "Check new details before you publish.",
+      "statut": "verifiee",
+      "note": "Check new details before you publish, l.92"
+    },
+    {
+      "id": "a9",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:blader/humanizer:licence=MIT",
+      "statut": "verifiee",
+      "note": "MIT via API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce skill fait sonner ton texte d'*IA* comme toi.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Avant",
+        "points": [
+          "Great question!",
+          "The shop opens Friday.",
+          "I hope this helps."
+        ]
+      },
+      "droite": {
+        "nom": "Après",
+        "points": [
+          "The shop opens Friday."
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Il vérifie *26* schémas typiques de l'IA, tirés de Wikipedia, puis réécrit pour la personne qui te lit.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "26 schémas",
+          "detail": "Typiques de l'IA",
+          "icone": "Search",
+          "sur_mot": "26"
+        },
+        {
+          "titre": "Réécriture",
+          "detail": "Pour celui qui lit",
+          "icone": "FileText",
+          "sur_mot": "réécrit"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU ENVOIES ENCORE UN MAIL ROBOTIQUE, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Mail robotique",
+      "icone": "Bot"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Dans Claude Code, deux commandes l'installent. Sans terminal, colle le *prompt* dans le chat, puis ton brouillon dessous.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin marketplace add blader/humanizer"
+        },
+        {
+          "type": "cmd",
+          "texte": "/plugin install humanizer@humanizer"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, il édite de l'anglais. Relis les détails ajoutés. Quel texte tu lui donnes ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Limite",
+        "points": [
+          "Texte en anglais"
+        ]
+      },
+      "droite": {
+        "nom": "À faire",
+        "points": [
+          "Relire les détails"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ce skill rend tes textes d'IA plus humains",
+    "description_youtube": "Humanizer (licence MIT) est un skill qui vérifie 26 schémas d'écriture typiques de l'IA et réécrit pour la personne qui lit. Il s'installe dans Claude Code avec deux commandes, ou se colle comme prompt dans un chat. Il édite de l'anglais et peut ajouter des détails : relis avant de publier. Source : le dépôt GitHub.",
+    "description_tiktok": "Humanizer : un skill qui réécrit un texte d'IA pour qu'il sonne comme toi. Il édite de l'anglais. Tu lui donnerais quel texte ?",
+    "hashtags": [
+      "#humanizer",
+      "#claudecode",
+      "#skills"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "humanizer",
+      "écriture"
+    ],
+    "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T19:00:33.525Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T19:01:06.809Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T19:01:09.358Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T19:03:15.038Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T19:03:54.223Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T19:04:14.526Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Tagline du README"
+    },
+    {
+      "date": "2026-12-17T19:04:14.994Z",
+      "etape": "verificateur",
+      "message": "a2 OK : 26 schémas tirés de Wikipedia (Signs of AI writing), README l.51"
+    },
+    {
+      "date": "2026-12-17T19:04:15.388Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Humanizer edits for the person on the other end"
+    },
+    {
+      "date": "2026-12-17T19:04:15.866Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Motif 22 du tableau, avant/après exact"
+    },
+    {
+      "date": "2026-12-17T19:04:16.323Z",
+      "etape": "verificateur",
+      "message": "a5 OK : No terminal? copy it into your chat"
+    },
+    {
+      "date": "2026-12-17T19:04:16.755Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Deux commandes plugin, l.99-100"
+    },
+    {
+      "date": "2026-12-17T19:04:17.164Z",
+      "etape": "verificateur",
+      "message": "a7 OK : English prose, l.252"
+    },
+    {
+      "date": "2026-12-17T19:04:17.568Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Check new details before you publish, l.92"
+    },
+    {
+      "date": "2026-12-17T19:04:17.940Z",
+      "etape": "verificateur",
+      "message": "a9 OK : MIT via API GitHub"
+    },
+    {
+      "date": "2026-12-17T19:04:34.257Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 21.7 s"
+    },
+    {
+      "date": "2026-12-17T19:05:08.144Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.8 s"
+    },
+    {
+      "date": "2026-12-17T19:14:17.334Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.7 s) en 253 s"
+    },
+    {
+      "date": "2026-12-17T19:24:30.908Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
