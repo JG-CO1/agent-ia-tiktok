@@ -638,3 +638,7 @@
 {"date":"2026-12-17T18:10:47.572Z","niveau":"ok","etape":"youtube","message":"SO-BcFXRApg programmée pour 2026-12-18T17:15:00Z"}
 {"date":"2026-12-17T18:10:50.450Z","niveau":"ok","etape":"revue","message":"2026-12-18-3-owlr-claude-code-en-direct approuvé"}
 {"date":"2026-12-17T18:10:51.085Z","niveau":"ok","etape":"legendes","message":"90 légende(s) TikTok, dont 8 brouillon(s) à publier"}
+{"date":"2026-12-17T19:06:22.158Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-17T19:06:22.824Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
+{"date":"2026-12-17T19:06:25.788Z","niveau":"ok","etape":"tiktok","message":"Brouillons : statut mis à jour (2026-12-16-3-job-agent-candidatures)"}
+{"date":"2026-12-17T19:06:26.381Z","niveau":"ok","etape":"legendes","message":"90 légende(s) TikTok, dont 8 brouillon(s) à publier"}
