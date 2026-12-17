@@ -1,5 +1,6 @@
-/** « Dans ce supermarché, un caddie abandonné revient toujours (lot 27 A) » — préparation (SQUELETTE à remplacer par l'agent de monde). */
+/** « Dans ce supermarché, un caddie abandonné revient toujours vers son propriétaire » (supermarche) — préparation : instants RÉELS des mots (piste audio : minutage + décalage). */
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import { preparerConte } from "../lib";
+import { completer, type DonneesS } from "./histoire";
 
-export const preparer = (r: RecitBlocs, m: Minutage) => preparerConte(r, m, { habitants: () => [], evenements: () => ({}) });
+export const preparer = (r: RecitBlocs, m: Minutage): DonneesS => completer(preparerConte(r, m, { habitants: () => [], evenements: () => ({}) }), r, m);
