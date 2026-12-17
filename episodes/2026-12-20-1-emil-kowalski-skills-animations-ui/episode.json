@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "id": "2026-12-20-1-emil-kowalski-skills-animations-ui",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-20T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Les skills d'Emil Kowalski : auditer les animations d'une appli",
+  "angle": "Dépôt MIT de skills pour designers et développeurs : un skill audite toutes les animations d'un projet et rend des plans classés par priorité ; un autre cherche où le mouvement apporte quelque chose.",
+  "accroche": "Ce skill audite toutes les animations de ton appli.",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/emilkowalski/skills",
+      "titre": "emilkowalski/skills (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-17",
+      "consultee_le": "2026-12-17T21:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le skill improve-animations audite toutes les animations du code et rend des plans classés par priorité, exécutables par n'importe quel agent",
+      "source": "s1",
+      "citation": "Audit all the animations in your codebase and get prioritized, self-contained plans that any agent can execute.",
+      "statut": "verifiee",
+      "note": "improve-animations, citation exacte"
+    },
+    {
+      "id": "a2",
+      "texte": "Le skill find-animation-opportunities cherche où le mouvement apporterait quelque chose, et dit aussi quoi ne pas animer",
+      "source": "s1",
+      "citation": "Search your UI for places that would genuinely benefit from motion, while also telling you what not to animate.",
+      "statut": "verifiee",
+      "note": "find-animation-opportunities"
+    },
+    {
+      "id": "a3",
+      "texte": "Dans Claude Code, il s'installe avec /plugin marketplace add puis /plugin install",
+      "source": "s1",
+      "citation": "/plugin marketplace add emilkowalski/skills",
+      "statut": "verifiee",
+      "note": "deux commandes plugin, source l.36-37"
+    },
+    {
+      "id": "a4",
+      "texte": "Le skill review-animations juge les animations de façon stricte, selon les règles de l'auteur",
+      "source": "s1",
+      "citation": "Review your animations in a strict way, based on my rules.",
+      "statut": "verifiee",
+      "note": "review-animations, règles de l'auteur"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:emilkowalski/skills:licence=MIT",
+      "statut": "verifiee",
+      "note": "MIT via API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce skill audite toutes les *animations* de ton appli.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Sans skill",
+        "points": [
+          "Animations non auditées"
+        ]
+      },
+      "droite": {
+        "nom": "Avec le skill",
+        "points": [
+          "Plans classés par priorité"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Il rend des plans classés par *priorité*, exécutables par n'importe quel agent. Un autre skill cherche où ajouter du mouvement.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Audit",
+          "detail": "Plans par priorité",
+          "icone": "Search",
+          "sur_mot": "priorité"
+        },
+        {
+          "titre": "Opportunités",
+          "detail": "Où ajouter du mouvement",
+          "icone": "Sparkles",
+          "sur_mot": "mouvement"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TES ANIMATIONS SONT BÂCLÉES, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Animations bâclées",
+      "icone": "Wrench"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Dans Claude Code, deux commandes l'installent, sous licence *MIT*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin marketplace add emilkowalski/skills"
+        },
+        {
+          "type": "cmd",
+          "texte": "/plugin install emil@emilkowalski"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, le skill de revue suit les règles d'Emil Kowalski, pas les tiennes. Tu le testes sur quelle appli ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Limite",
+        "points": [
+          "Revue selon les règles de l'auteur"
+        ]
+      },
+      "droite": {
+        "nom": "À faire",
+        "points": [
+          "Tester sur ton appli"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ce skill audite toutes les animations de ton appli",
+    "description_youtube": "Le dépôt emilkowalski/skills (licence MIT) propose des skills pour Claude Code. Le skill improve-animations audite les animations d'un projet et rend des plans classés par priorité ; find-animation-opportunities cherche où le mouvement apporte quelque chose. Il s'installe dans Claude Code avec deux commandes. Le skill de revue suit les règles de son auteur : teste-le sur ton appli. Source : le dépôt GitHub.",
+    "description_tiktok": "Un skill qui audite toutes les animations de ton appli et rend des plans classés par priorité. Le skill de revue suit les règles d'Emil Kowalski. Tu l'essaies sur quelle appli ?",
+    "hashtags": [
+      "#emilkowalski",
+      "#claudecode",
+      "#skills"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skill",
+      "animations",
+      "design"
+    ],
+    "commentaire_epingle": "Quelle animation de ton appli mérite un audit ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T21:32:39.523Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T21:34:09.146Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T21:34:19.039Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:35:31.947Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:39:26.511Z",
+      "etape": "verificateur",
+      "message": "a1 OK : improve-animations, citation exacte"
+    },
+    {
+      "date": "2026-12-17T21:39:26.835Z",
+      "etape": "verificateur",
+      "message": "a2 OK : find-animation-opportunities"
+    },
+    {
+      "date": "2026-12-17T21:39:27.173Z",
+      "etape": "verificateur",
+      "message": "a3 OK : deux commandes plugin, source l.36-37"
+    },
+    {
+      "date": "2026-12-17T21:39:27.503Z",
+      "etape": "verificateur",
+      "message": "a4 OK : review-animations, règles de l'auteur"
+    },
+    {
+      "date": "2026-12-17T21:39:27.844Z",
+      "etape": "verificateur",
+      "message": "a5 OK : MIT via API GitHub"
+    },
+    {
+      "date": "2026-12-17T21:39:48.021Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.1 s"
+    },
+    {
+      "date": "2026-12-17T21:43:21.598Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.0 s) en 194 s"
+    },
+    {
+      "date": "2026-12-17T21:47:22.116Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

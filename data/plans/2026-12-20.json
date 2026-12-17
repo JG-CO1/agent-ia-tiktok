@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Skills d'Emil Kowalski : auditer les animations d'une appli",
+      "angle": "Dépôt MIT (66 353 étoiles au 17/12) : improve-animations audite les animations et rend des plans classés par priorité.",
+      "sources": ["https://github.com/emilkowalski/skills"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Résultat clair, dépôt actif (poussé le 17/12), jamais traité dans l'historique."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Skills Shopify : analyser l'export d'une boutique, idée de service à tester",
+      "angle": "Idée à tester pour un petit commerçant ; exemple CSV fourni ; aucun revenu promis.",
+      "sources": ["https://github.com/Ryze-AI-Adgent/shopify-mcp"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "MIT, créé le 03/12. Dépôt promotionnel de l'éditeur Ryze AI : la vidéo reste sur le chemin CSV, sans connecteur payant."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "Scientific Agent Skills : 177 skills de science",
+      "angle": "Bibliothèque MIT, 177 skills et plus de 100 bases de données ; avertissement : un skill peut exécuter du code.",
+      "sources": ["https://github.com/K-Dense-AI/scientific-agent-skills"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "60 851 étoiles au 17/12, activité le 14/12, chiffre fort montrable dès la 1re image."
+    }
+  ],
+  "reserve": [
+    "ruvnet/RuView (MIT, 107 652 étoiles) : détection par WiFi, affirmations de santé à cadrer prudemment",
+    "Panniantong/Agent-Reach : risque CGU"
+  ]
+}

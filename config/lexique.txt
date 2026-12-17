@@ -1,5 +1,10 @@
 # Mots techniques acceptés par le correcteur (un par ligne, insensible à la casse).
 # Ajouter un mot ici uniquement s'il est correct (nom propre, terme technique, anglicisme d'usage).
+Scientific
+Shopify
+Kowalski
+improve-animations
+find-animation-opportunities
 Claude
 Anthropic
 brag

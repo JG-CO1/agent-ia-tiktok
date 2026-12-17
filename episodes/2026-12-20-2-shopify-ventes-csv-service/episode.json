@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "id": "2026-12-20-2-shopify-ventes-csv-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-20T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Skills Shopify : analyser les ventes d'une boutique à partir d'un export CSV, idée de service à tester",
+  "angle": "Idée à tester : analyser l'export d'une petite boutique Shopify avec cinq skills Claude (baisse des ventes, produits, clients fidèles, codes promo, remboursements). Chemin hors ligne par CSV ; aucun revenu promis.",
+  "accroche": "Claude cherche pourquoi les ventes d'une boutique ont baissé.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Ryze-AI-Adgent/shopify-mcp",
+      "titre": "Ryze-AI-Adgent/shopify-mcp (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-03",
+      "consultee_le": "2026-12-17T21:42:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le skill de baisse des ventes montre où la baisse a commencé, ce que chaque étape du parcours explique et quels best-sellers sont épuisés",
+      "source": "s1",
+      "citation": "Where the drop started, how much each funnel step explains and which bestsellers sold out",
+      "statut": "verifiee",
+      "note": "citation exacte, sold out = épuisés"
+    },
+    {
+      "id": "a2",
+      "texte": "Un skill calcule le profit brut, les retours et la couverture de stock par variante de produit",
+      "source": "s1",
+      "citation": "Gross profit, returns and stock cover by variant",
+      "statut": "verifiee",
+      "note": "corrigé en couverture de stock selon la correction du vérificateur"
+    },
+    {
+      "id": "a6",
+      "texte": "Un skill calcule les taux de clients qui reviennent sous 60 jours",
+      "source": "s1",
+      "citation": "60-day repeat rates by first order month, product and discount code",
+      "statut": "verifiee",
+      "note": "taux 60 jours"
+    },
+    {
+      "id": "a7",
+      "texte": "Un skill montre qui utilise chaque code promo, ce que ça coûte et quels articles se vendent à perte",
+      "source": "s1",
+      "citation": "Who uses each code, how much it costs and which items sell below cost",
+      "statut": "verifiee",
+      "note": "codes promo, vente à perte"
+    },
+    {
+      "id": "a8",
+      "texte": "Un skill rapproche les remboursements totaux, partiels et non alloués",
+      "source": "s1",
+      "citation": "A reconciled list of full, partial and unallocated refunds before a reporting cutoff",
+      "statut": "verifiee",
+      "note": "remboursements totaux, partiels, non alloués"
+    },
+    {
+      "id": "a9",
+      "texte": "La question posée à Claude est « Why did my Shopify sales drop? »",
+      "source": "s1",
+      "citation": "Why did my Shopify sales drop?",
+      "statut": "verifiee",
+      "note": "question mot pour mot"
+    },
+    {
+      "id": "a3",
+      "texte": "Les skills tournent sur des exports de la boutique",
+      "source": "s1",
+      "citation": "Run the skills on Shopify exports.",
+      "statut": "verifiee",
+      "note": "exports de la boutique"
+    },
+    {
+      "id": "a4",
+      "texte": "Un exemple CSV est fourni et se lance avec une commande Python",
+      "source": "s1",
+      "citation": "python skills/shopify-repeat-customers/first_run.py skills/shopify-repeat-customers/sample.csv --as-of 2026-03-31",
+      "statut": "verifiee",
+      "note": "commande identique à la source"
+    },
+    {
+      "id": "a5",
+      "texte": "Les skills lisent les données de la boutique et laissent les modifications à l'utilisateur",
+      "source": "s1",
+      "citation": "The skills read store data and leave changes in Shopify to you.",
+      "statut": "verifiee",
+      "note": "lecture des données, modifications laissées à l'utilisateur"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "*Claude* cherche pourquoi les ventes d'une boutique ont baissé.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Question",
+        "points": [
+          "Why did my Shopify sales drop?"
+        ]
+      },
+      "droite": {
+        "nom": "Réponse",
+        "points": [
+          "Début de la baisse",
+          "Étapes qui l'expliquent",
+          "Best-sellers épuisés"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Des skills lisent un *export* de la boutique : ventes, produits, clients qui reviennent, codes promo, remboursements.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Baisse des ventes",
+          "sur_mot": "ventes"
+        },
+        {
+          "texte": "Produits et profit",
+          "sur_mot": "produits"
+        },
+        {
+          "texte": "Clients qui reviennent",
+          "sur_mot": "clients"
+        },
+        {
+          "texte": "Codes promo",
+          "sur_mot": "promo"
+        },
+        {
+          "texte": "Remboursements",
+          "sur_mot": "remboursements"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU REGARDES TES VENTES BAISSER SANS RIEN FAIRE, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Ventes en baisse",
+      "icone": "TrendingDown"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Le dépôt fournit un exemple CSV sur les clients fidèles, lancé avec une commande Python.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "python skills/shopify-repeat-customers/first_run.py \\"
+        },
+        {
+          "type": "cmd",
+          "texte": "  skills/shopify-repeat-customers/sample.csv --as-of 2026-03-31"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Idée à tester : analyser l'export d'un petit commerçant. Aucun gain garanti, et les modifications dans Shopify restent à toi. Tu tenterais ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Limite",
+        "points": [
+          "Aucun gain garanti"
+        ]
+      },
+      "droite": {
+        "nom": "Sécurité",
+        "points": [
+          "Les modifications restent à toi"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Pourquoi les ventes baissent ? Claude analyse l'export Shopify",
+    "description_youtube": "Des skills Claude analysent l'export d'une boutique Shopify : baisse des ventes, produits, clients qui reviennent, codes promo, remboursements. Un exemple CSV est fourni dans le dépôt. Idée de service à tester pour un petit commerçant : aucun revenu promis, et les modifications dans Shopify restent à toi. Source : le dépôt GitHub.",
+    "description_tiktok": "Idée à tester : analyser l'export d'une petite boutique Shopify avec Claude pour comprendre une baisse des ventes. Aucun gain garanti. Tu proposerais ça à quel commerçant ?",
+    "hashtags": [
+      "#shopify",
+      "#claudecode",
+      "#skills"
+    ],
+    "tags_youtube": [
+      "claude",
+      "shopify",
+      "skill",
+      "e-commerce"
+    ],
+    "commentaire_epingle": "À quel commerçant tu proposerais cette analyse ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T21:32:39.523Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T21:34:15.817Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T21:34:20.196Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-12-17T21:34:29.137Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:35:30.308Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:39:26.185Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:39:33.409Z",
+      "etape": "verificateur",
+      "message": "a1 OK : citation exacte, sold out = épuisés"
+    },
+    {
+      "date": "2026-12-17T21:39:33.877Z",
+      "etape": "verificateur",
+      "message": "a2 OK : corrigé en couverture de stock selon la correction du vérificateur"
+    },
+    {
+      "date": "2026-12-17T21:39:34.274Z",
+      "etape": "verificateur",
+      "message": "a3 OK : exports de la boutique"
+    },
+    {
+      "date": "2026-12-17T21:39:34.683Z",
+      "etape": "verificateur",
+      "message": "a4 OK : commande identique à la source"
+    },
+    {
+      "date": "2026-12-17T21:39:35.149Z",
+      "etape": "verificateur",
+      "message": "a5 OK : lecture des données, modifications laissées à l'utilisateur"
+    },
+    {
+      "date": "2026-12-17T21:39:35.572Z",
+      "etape": "verificateur",
+      "message": "a6 OK : taux 60 jours"
+    },
+    {
+      "date": "2026-12-17T21:39:35.982Z",
+      "etape": "verificateur",
+      "message": "a7 OK : codes promo, vente à perte"
+    },
+    {
+      "date": "2026-12-17T21:39:36.390Z",
+      "etape": "verificateur",
+      "message": "a8 OK : remboursements totaux, partiels, non alloués"
+    },
+    {
+      "date": "2026-12-17T21:39:36.789Z",
+      "etape": "verificateur",
+      "message": "a9 OK : question mot pour mot"
+    },
+    {
+      "date": "2026-12-17T21:39:58.154Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.1 s"
+    },
+    {
+      "date": "2026-12-17T21:47:04.041Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.0 s) en 216 s"
+    },
+    {
+      "date": "2026-12-17T21:47:25.489Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

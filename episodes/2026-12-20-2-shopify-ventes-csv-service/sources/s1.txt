@@ -1,0 +1,249 @@
+# https://github.com/Ryze-AI-Adgent/shopify-mcp
+# consulté le 2026-12-17T21:39:25.351Z via raw:README (main)
+
+Claude skills to analyze Shopify orders, refunds, customer cohorts and product performance, with an offline CSV path.
+<!-- ryze-readme-header-v7 -->
+
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-ai-agent-shopify-mcp&amp;utm_content=readme_logo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/ryze-wordmark-dark.png">
+      <img alt="Ryze AI" src="assets/ryze-wordmark-light.png" width="270">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">Ryze AI - Shopify MCP and Claude skills for store analytics</h1>
+
+<p align="center"><b>Shopify MCP and five Claude skills from <a href="https://www.get-ryze.ai/">Ryze AI</a> to track sales, product profitability, repeat purchases, discount use and cohort performance.</b><br /> Run the skills on Shopify exports. <b>Even better with <a href="https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_intro">Ryze AI</a></b>. The optional hosted connector can supply Shopify data when the relevant tools and permissions are available.<br /> For Claude Code, Claude.ai and Claude Desktop. MIT licensed.</p>
+
+<p align="center"><a href="#workflow-preview">Workflow preview</a> · <a href="#try-the-included-csv">Try the included CSV</a> · <a href="#related-ryze-repositories">Related repositories</a> · <a href="#license">License</a></p>
+
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-ai-agent-shopify-mcp&amp;utm_content=readme_badge"><img alt="Ryze AI" src="https://img.shields.io/badge/Ryze_AI-FF6B35"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
+  <a href="https://agentskills.io/"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-SKILL.md-6b7280"></a>
+</p>
+
+## Workflow preview
+
+<p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - Shopify MCP and Claude skills for store analytics workflow comparison"></p>
+
+| Capability | Without [Ryze](https://www.get-ryze.ai/) | With [Ryze](https://www.get-ryze.ai/) |
+| --- | :---: | :---: |
+| Review repeat customers and reconcile refunds using store exports | ✅ | ✅ |
+| Compare products, discounts and sales over selected dates | ✅ | ✅ |
+| Pull available orders and sales for the selected dates from the connected Shopify store | ❌ | ✅ |
+| Pull current product stock from the connected store without inventory exports | ❌ | ✅ |
+
+These skills analyze Shopify orders, refunds, and cohorts from exports without Ryze. [Connect Ryze](https://help.get-ryze.ai/claude/connect) to save time pulling data from a connected Shopify store.
+
+## Overview
+
+Find where shoppers leave the funnel, which products lose money, who buys again and whether a discount code may have leaked. Each report shows the data behind its findings and suggests where to act.
+
+## Install
+
+**Claude Code from unpacked source.** In your terminal, replace the example path with the full path to the unpacked repository:
+
+```text
+claude plugin marketplace add "/path/to/unpacked-repository"
+claude plugin install shopify@shopify-mcp
+```
+
+Restart Claude Code or run `/reload-plugins` at its prompt. The skills use exports. Install the hosted MCP connector separately.
+
+**GitHub marketplace.** When you have access to the GitHub release, run these commands at the Claude Code prompt.
+
+```bash
+/plugin marketplace add Ryze-AI-Adgent/ryze-ai-agent-shopify-mcp
+/plugin install shopify@shopify-mcp
+```
+
+**Skill ZIP for Claude.ai or Claude Desktop.** If your client supports skill uploads, upload the release ZIP for the skill you want. It contains `SKILL.md`, `LICENSE` and `NOTICE`. It installs only the skill.
+
+1. Choose the individual release ZIP or build it with `python .github/scripts/pack_skills.py path/to/output` from the unpacked source.
+2. In Claude, open **Customize > Skills > + > Create skill** and upload the zip.
+3. Repeat for the other skills you want.
+
+**Your first check.** Start a new chat and ask:
+
+```
+My Shopify sales dropped this month. What should I export?
+```
+
+Claude lists the exports it needs and tells you where to find them. Upload those files for the analysis.
+
+<details>
+<summary><b>Prefer your system terminal?</b></summary>
+<br />
+
+Run this command in your system terminal to install the same skills for Claude Code:
+
+```bash
+npx skills add Ryze-AI-Adgent/ryze-ai-agent-shopify-mcp -a claude-code
+```
+
+</details>
+
+<details>
+<summary><b>Updating</b></summary>
+<br />
+
+1. At the Claude Code prompt: `/plugin marketplace update shopify-mcp`
+2. In a terminal: `claude plugin update shopify@shopify-mcp`
+3. Back in Claude Code: `/reload-plugins`
+
+Or turn on auto-update in `/plugin` (Marketplaces tab). With `npx skills`, run `npx skills update`. Changes: [CHANGELOG.md](.github/CHANGELOG.md).
+
+</details>
+
+## Try the included CSV
+
+Run this example from the unpacked repository with Python 3.9 or later:
+
+```text
+python skills/shopify-repeat-customers/first_run.py skills/shopify-repeat-customers/sample.csv --as-of 2026-03-31
+```
+
+One of two eligible customers placed a repeat order within 60 days. The report excludes one customer without a complete follow-up period, one fully refunded order and one order placed after the cutoff.
+
+
+
+[Sample output](examples/offline-first-run.md). Provide one paid, non-canceled row per order and stable customer IDs. Include history before the first purchase cohort and refunds known at the stated cutoff. Partial refunds preserve the purchase; fully refunded or zero-value orders are excluded.
+
+## The five skills
+
+| Skill | Ask Claude | What you get |
+|---|---|---|
+| [Sales drop](skills/shopify-sales-drop/SKILL.md) | "Why did my Shopify sales drop?" | Where the drop started, how much each funnel step explains and which bestsellers sold out |
+| [Product profit](skills/shopify-product-report/SKILL.md) | "Which products make money?" | Gross profit, returns and stock cover by variant |
+| [Repeat customers](skills/shopify-repeat-customers/SKILL.md) | "Do my customers come back?" | 60-day repeat rates by first order month, product and discount code |
+| [Discount check](skills/shopify-discount-check/SKILL.md) | "Did a discount code leak?" | Who uses each code, how much it costs and which items sell below cost |
+| [Refund reconciliation](skills/shopify-refund-reconciliation/SKILL.md) | "Why do refunded orders and net sales disagree across exports?" | A reconciled list of full, partial and unallocated refunds before a reporting cutoff |
+
+The skills use your store data as the basis for comparisons. See the [runs on sample data](examples/README.md).
+
+## What to export
+
+Each skill asks for the exports it needs.
+
+| Export | Where in Shopify admin | Used by |
+|---|---|---|
+| Orders | Orders > Export | Order-based sales, product value, discount and customer cohort checks |
+| Products, with cost per item | Products > Export | product report, discount check |
+| Inventory | Products > Inventory > Export | sales drop, product report |
+| Conversion rate breakdown by day | Analytics > Reports | sales drop |
+| Returns by variant | Analytics > Reports | product report |
+
+Before uploading orders, replace each email with a stable customer ID. Remove names, addresses, phone numbers and payment details. Each skill folder includes an export guide.
+
+## On your own or with [Ryze AI](https://www.get-ryze.ai/)
+
+| | On your own | With authorized [Ryze](https://www.get-ryze.ai/) tools |
+|---|---|---|
+| Orders, costs and stock | Export from Shopify | Request available order, cost and stock fields from an authorized store |
+| Order history | Include the dates you need | Check the earliest returned date and supply exports for any missing history |
+| Funnel and returns | Export from Shopify Analytics | Add the same exports |
+| Ads for a sold-out product | Pause them in your ad account | Pausing an ad requires an available write tool, ad-account permission and your confirmation of the exact ad |
+| Regular checks | Export fresh data each time | Use a read-only scheduled task where Claude supports the connector |
+
+### Connect [Ryze AI](https://www.get-ryze.ai/)
+
+The optional [Ryze](https://www.get-ryze.ai/) MCP is hosted separately. The local test covered the Claude Code skills plugin and the synthetic CSV example. It did not cover skill uploads in Claude.ai or Claude Desktop, connector authorization, live reads or account actions. Available tools depend on the linked accounts, workspace access and permissions. [Ryze](https://www.get-ryze.ai/) documents an active plan or trial for using account tools. [Trial and billing terms](https://www.get-ryze.ai/refund-policy?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_trial_terms)
+
+- **Claude.ai or Claude Desktop.** In **Customize > Connectors**, add a custom web connector for `https://connector.get-ryze.ai/mcp`. Connect and authorize your [Ryze](https://www.get-ryze.ai/) workspace, then add the relevant account. The [connector guide](connector/README.md) links to the provider's instructions.
+- **Claude Code:** run `/plugin install ryze-connector@shopify-mcp` after adding the marketplace.
+
+Connect Shopify inside [Ryze](https://www.get-ryze.ai/). See the [Ryze connection guide](https://help.get-ryze.ai/claude/connect?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_connect_help) or the [connector README](connector/README.md).
+
+## Trust
+
+The skills read store data and leave changes in Shopify to you. Keep approval on for any available ad write tool. Shopify reads depend on the tools and account permissions available to the connector.
+
+## Limits
+
+Shopify's Admin API documents a 60-day default for its Order object. The hosted connector's coverage for your store can vary. Check the returned dates. [Shopify Order API](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) Add older orders for buyer history and a full 90-day product report. Add Shopify Analytics exports for the funnel and returns. Each skill has a [recorded run on sample data](tests/runs.md).
+
+## FAQ
+
+<a name="is-there-a-shopify-mcp-server-for-claude"></a>
+
+<details>
+<summary>Is there a Shopify MCP server for Claude?</summary>
+
+Yes. [Ryze AI](https://www.get-ryze.ai/) hosts the Shopify MCP connection. This repository includes the Claude skills and the configuration for adding that connector.
+
+</details>
+
+<a name="which-skill-tells-me-why-shopify-sales-dropped"></a>
+
+<details>
+<summary>Which skill tells me why Shopify sales dropped?</summary>
+
+Use [Sales drop](skills/shopify-sales-drop/SKILL.md) with orders and the daily conversion funnel. It checks traffic, cart activity, checkout and average order value. Add inventory to check for stockouts.
+
+</details>
+
+<a name="how-do-i-find-a-leaked-shopify-discount-code"></a>
+
+<details>
+<summary>How do I find a leaked Shopify discount code?</summary>
+
+Use [Discount check](skills/shopify-discount-check/SKILL.md). Tell Claude who the code is for. It looks for a sudden rise in use by first-time buyers, then estimates the extra discount against your welcome offer.
+
+</details>
+
+<a name="what-data-does-ryze-see"></a>
+
+<details>
+<summary>What data does <a href="https://www.get-ryze.ai/">Ryze</a> see?</summary>
+
+When you connect an account, [Ryze](https://www.get-ryze.ai/) can access data allowed by that connection. With the export workflow, you upload the files to Claude. See the [Ryze privacy policy](https://www.get-ryze.ai/privacy?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_privacy) and [security guide](https://help.get-ryze.ai/security/overview?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_security).
+
+</details>
+
+<a name="can-the-skills-change-my-products-or-discount-codes"></a>
+
+<details>
+<summary>Can the skills change my products or discount codes?</summary>
+
+Store changes stay with you. If an ad promotes a confirmed sold-out product, pausing that ad requires the matching write tool, account permission and your approval.
+
+</details>
+
+<a name="where-do-i-report-a-wrong-result"></a>
+
+<details>
+<summary>Where do I report a wrong result?</summary>
+
+Open a [Wrong result issue](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-mcp/issues/new?template=wrong-result.yml). Leave out store names, emails and order numbers. Use [Platform changed](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-mcp/issues/new?template=platform-changed.yml) for a menu that moved.
+
+</details>
+
+## Sponsor [Ryze AI](https://www.get-ryze.ai/)
+
+[Connect Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_sponsor_connect) to use the skills with live data. You can also star the repo, share it with your team or report a wrong result.
+
+## Contributing
+
+Found a bug? Open an issue with a sample export, personal data removed. See [CONTRIBUTING.md](.github/CONTRIBUTING.md) and issues labeled [`good first issue`](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-mcp/labels/good%20first%20issue).
+
+**Integration guides**  
+[Shopify](https://help.get-ryze.ai/integrations/shopify)
+
+## Related [Ryze](https://www.get-ryze.ai/) repositories
+
+- [Ryze AI - Shopify ads Claude skills](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-ads-skills): Claude skills for connecting Shopify product margins and Google Shopping ad results from exports.
+- [Ryze AI - Conversion Tracking Claude Skills for Google Ads, Meta Ads, and GA4](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills): Claude skills to audit conversion counts, reconcile order IDs and gate checkout tracking changes from exports.
+- [Ryze AI - Google Analytics MCP and Google Analytics skill pack for Claude](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-analytics-mcp): Claude skills to analyze GA4 acquisition, landing pages and key events from exports or authorized hosted reports.
+
+## License
+
+[MIT](LICENSE)
+
+Built and maintained by [Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=readme_footer). Shopify is a trademark of Shopify Inc. This is an independent project. See [NOTICE](NOTICE).
+
+---
+
+<p align="center"><a href="https://www.get-ryze.ai/">Ryze AI</a> · <a href="https://help.get-ryze.ai/">Help Center</a></p>

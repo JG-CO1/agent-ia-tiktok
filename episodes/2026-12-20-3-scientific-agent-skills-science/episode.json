@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "id": "2026-12-20-3-scientific-agent-skills-science",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-20T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Scientific Agent Skills : 177 skills de science pour ton agent",
+  "angle": "Bibliothèque MIT de 177 skills et plus de 100 bases de données scientifiques (biologie, chimie, médecine), compatible Claude Code ; un skill peut exécuter du code, à relire avant d'installer.",
+  "accroche": "Cette bibliothèque donne 177 skills de science à ton agent.",
+  "humeur_musicale": "mysterieuse",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "titre": "K-Dense-AI/scientific-agent-skills (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-14",
+      "consultee_le": "2026-12-17T21:44:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "La bibliothèque compte 177 skills prêts à l'emploi et plus de 100 bases de données scientifiques",
+      "source": "s1",
+      "citation": "177 ready-to-use validated skills plus 100+ scientific databases",
+      "statut": "verifiee",
+      "note": "177 skills et 100+ bases, README l.4"
+    },
+    {
+      "id": "a2",
+      "texte": "Elle couvre la biologie, la chimie, la médecine et la découverte de médicaments",
+      "source": "s1",
+      "citation": "covering biology, chemistry, medicine, and drug discovery.",
+      "statut": "verifiee",
+      "note": "biologie, chimie, médecine, README l.4"
+    },
+    {
+      "id": "a3",
+      "texte": "Elle est compatible avec Claude Code",
+      "source": "s1",
+      "citation": "Compatible with Cursor, Claude Code, Codex, Pi, Antigravity, and the open Agent Skills standard.",
+      "statut": "verifiee",
+      "note": "Compatible Claude Code, README l.4"
+    },
+    {
+      "id": "a4",
+      "texte": "L'installation se fait avec une commande npx",
+      "source": "s1",
+      "citation": "npx skills add K-Dense-AI/scientific-agent-skills",
+      "statut": "verifiee",
+      "note": "commande npx, README l.177"
+    },
+    {
+      "id": "a5",
+      "texte": "Un skill peut exécuter du code : il faut relire ce qu'on installe",
+      "source": "s1",
+      "citation": "Skills can execute code and influence your coding agent's behavior. Review what you install.",
+      "statut": "verifiee",
+      "note": "avertissement, README l.270"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:K-Dense-AI/scientific-agent-skills:licence=MIT",
+      "statut": "verifiee",
+      "note": "MIT via API GitHub ; formulation corrigée : le dépôt est sous MIT"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Cette bibliothèque donne *177* skills de science à ton agent.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 177,
+      "decimales": 0,
+      "suffixe": " skills",
+      "legende": "de science, prêts à l'emploi"
+    },
+    {
+      "id": "methode",
+      "voix": "Plus de 100 *bases de données* scientifiques : biologie, chimie, médecine. Elle est compatible avec Claude Code.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "100+ bases",
+          "detail": "Données scientifiques",
+          "icone": "Brain",
+          "sur_mot": "bases"
+        },
+        {
+          "titre": "Claude Code",
+          "detail": "Compatible",
+          "icone": "Terminal",
+          "sur_mot": "Claude"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU CHERCHES TOUT À LA MAIN, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Tout à la main",
+      "icone": "Search"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. L'installation tient en une commande *npx*. Le dépôt est sous licence MIT.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "coussin"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "npx skills add K-Dense-AI/scientific-agent-skills"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, un skill peut exécuter du code. Relis ce que tu installes. Tu l'utiliserais pour quoi ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Risque",
+        "points": [
+          "Un skill peut exécuter du code"
+        ]
+      },
+      "droite": {
+        "nom": "À faire",
+        "points": [
+          "Relire avant d'installer"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "177 skills de science pour ton agent IA",
+    "description_youtube": "Scientific Agent Skills (dépôt sous licence MIT) réunit 177 skills prêts à l'emploi et plus de 100 bases de données scientifiques : biologie, chimie, médecine, découverte de médicaments. Compatible avec Claude Code, installation avec une commande npx. Un skill peut exécuter du code : relis ce que tu installes. Source : le dépôt GitHub.",
+    "description_tiktok": "177 skills de science et plus de 100 bases de données pour ton agent, compatible Claude Code. Relis ce que tu installes. Tu l'utiliserais pour quoi ?",
+    "hashtags": [
+      "#scientificagentskills",
+      "#claudecode",
+      "#science"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "skills",
+      "science",
+      "recherche"
+    ],
+    "commentaire_epingle": "Quel domaine scientifique tu voudrais confier à un agent ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-17T21:32:39.523Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-17T21:34:09.762Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-17T21:34:21.990Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:35:33.738Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-17T21:35:40.903Z",
+      "etape": "verificateur",
+      "message": "a1 OK : 177 skills et 100+ bases, README l.4"
+    },
+    {
+      "date": "2026-12-17T21:35:41.328Z",
+      "etape": "verificateur",
+      "message": "a2 OK : biologie, chimie, médecine, README l.4"
+    },
+    {
+      "date": "2026-12-17T21:35:41.778Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Compatible Claude Code, README l.4"
+    },
+    {
+      "date": "2026-12-17T21:35:42.125Z",
+      "etape": "verificateur",
+      "message": "a4 OK : commande npx, README l.177"
+    },
+    {
+      "date": "2026-12-17T21:35:42.535Z",
+      "etape": "verificateur",
+      "message": "a5 OK : avertissement, README l.270"
+    },
+    {
+      "date": "2026-12-17T21:35:43.062Z",
+      "etape": "verificateur",
+      "message": "a6 OK : MIT via API GitHub ; formulation corrigée : le dépôt est sous MIT"
+    },
+    {
+      "date": "2026-12-17T21:35:53.769Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.7 s"
+    },
+    {
+      "date": "2026-12-17T21:39:16.439Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.6 s) en 187 s"
+    },
+    {
+      "date": "2026-12-17T21:47:28.629Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
