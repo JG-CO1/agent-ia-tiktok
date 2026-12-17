@@ -5,7 +5,4 @@
 {"date":"2026-12-17T13:06:54.751Z","niveau":"ok","etape":"stats","message":"89 épisode(s) suivis"}
 {"date":"2026-12-17T13:06:55.261Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-17.md (40 vidéo(s))"}
 {"date":"2026-12-17T13:06:55.800Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 8 brouillon(s) à publier"}
-{"date":"2026-12-17T13:14:48.676Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
-{"date":"2026-12-17T13:14:49.431Z","niveau":"info","etape":"publication","message":"Aucun épisode à publier maintenant"}
-{"date":"2026-12-17T13:14:52.836Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
-{"date":"2026-12-17T13:14:53.463Z","niveau":"ok","etape":"legendes","message":"87 légende(s) TikTok, dont 8 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-17T13:15:37.395Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
