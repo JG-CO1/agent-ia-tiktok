@@ -1420,3 +1420,19 @@
 {"date":"2026-12-17T21:47:28.629Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-17T21:47:28.629Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-17T21:47:28.629Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-17T21:47:58.907Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : jF3euIbej54 [uploaded]"}
+{"date":"2026-12-17T21:48:01.635Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/115"}
+{"date":"2026-12-17T21:48:02.627Z","niveau":"info","etape":"youtube","message":"jF3euIbej54 : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-17T21:48:33.286Z","niveau":"ok","etape":"youtube","message":"jF3euIbej54 programmée pour 2026-12-20T07:15:00Z"}
+{"date":"2026-12-17T21:48:35.451Z","niveau":"ok","etape":"revue","message":"2026-12-20-1-emil-kowalski-skills-animations-ui approuvé"}
+{"date":"2026-12-17T21:48:42.834Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : pD_SXGXPmiM [uploaded]"}
+{"date":"2026-12-17T21:48:45.415Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/116"}
+{"date":"2026-12-17T21:48:46.389Z","niveau":"info","etape":"youtube","message":"pD_SXGXPmiM : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-17T21:49:17.001Z","niveau":"ok","etape":"youtube","message":"pD_SXGXPmiM programmée pour 2026-12-20T13:15:00Z"}
+{"date":"2026-12-17T21:49:20.094Z","niveau":"ok","etape":"revue","message":"2026-12-20-2-shopify-ventes-csv-service approuvé"}
+{"date":"2026-12-17T21:49:27.753Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : uZmPvar-uHE [uploaded]"}
+{"date":"2026-12-17T21:49:30.404Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/117"}
+{"date":"2026-12-17T21:49:32.069Z","niveau":"info","etape":"youtube","message":"uZmPvar-uHE : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-17T21:50:02.638Z","niveau":"ok","etape":"youtube","message":"uZmPvar-uHE programmée pour 2026-12-20T17:15:00Z"}
+{"date":"2026-12-17T21:50:04.500Z","niveau":"ok","etape":"revue","message":"2026-12-20-3-scientific-agent-skills-science approuvé"}
+{"date":"2026-12-17T21:50:04.924Z","niveau":"ok","etape":"legendes","message":"96 légende(s) TikTok, dont 8 brouillon(s) à publier"}

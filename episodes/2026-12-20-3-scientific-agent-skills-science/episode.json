@@ -195,8 +195,21 @@
     ],
     "commentaire_epingle": "Quel domaine scientifique tu voudrais confier à un agent ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 117,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/117",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "uZmPvar-uHE",
+      "url": "https://youtube.com/shorts/uZmPvar-uHE",
+      "statut": "programme",
+      "verifie_le": "2026-12-17T21:50:02.638Z",
+      "programme_pour": "2026-12-20T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-17T21:32:39.523Z",
@@ -262,6 +275,16 @@
       "date": "2026-12-17T21:47:28.629Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-17T21:49:30.404Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/117"
+    },
+    {
+      "date": "2026-12-17T21:50:02.638Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-20T19:00:00+01:00"
     }
   ]
 }

@@ -134,6 +134,33 @@
       "commentaire_epingle": "Quelle figure tu voudrais ne plus jamais dessiner à la main ?"
     },
     {
+      "id": "2026-12-20-1-emil-kowalski-skills-animations-ui",
+      "titre": "Ce skill audite toutes les animations de ton appli",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-20T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Un skill qui audite toutes les animations de ton appli et rend des plans classés par priorité. Le skill de revue suit les règles d'Emil Kowalski. Tu l'essaies sur quelle appli ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #emilkowalski #apprendresurtiktok",
+      "commentaire_epingle": "Quelle animation de ton appli mérite un audit ?"
+    },
+    {
+      "id": "2026-12-20-2-shopify-ventes-csv-service",
+      "titre": "Pourquoi les ventes baissent ? Claude analyse l'export Shopify",
+      "format": "business",
+      "heure_tiktok": "2026-12-20T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : analyser l'export d'une petite boutique Shopify avec Claude pour comprendre une baisse des ventes. Aucun gain garanti. Tu proposerais ça à quel commerçant ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #shopify #apprendresurtiktok",
+      "commentaire_epingle": "À quel commerçant tu proposerais cette analyse ?"
+    },
+    {
+      "id": "2026-12-20-3-scientific-agent-skills-science",
+      "titre": "177 skills de science pour ton agent IA",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-20T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "177 skills de science et plus de 100 bases de données pour ton agent, compatible Claude Code. Relis ce que tu installes. Tu l'utiliserais pour quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #scientificagentskills #apprendresurtiktok",
+      "commentaire_epingle": "Quel domaine scientifique tu voudrais confier à un agent ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",
