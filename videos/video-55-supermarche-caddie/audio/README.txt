@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/souffle, blocs/vent, conte/choc, conte/coeur, conte/grillons, supermarche/bip, supermarche/bonk, supermarche/cadenas, supermarche/chaine, supermarche/choc, supermarche/coeur, supermarche/devale, supermarche/ding, supermarche/froide, supermarche/grillons, supermarche/grince-a, supermarche/grince-b, supermarche/magasin, supermarche/neons, supermarche/parking, supermarche/portes, supermarche/roulettes, supermarche/roulettes-bitume, supermarche/souvenir, supermarche/vent

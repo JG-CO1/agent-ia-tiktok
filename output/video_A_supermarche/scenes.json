@@ -1,0 +1,306 @@
+{
+ "titre": "Dans ce supermarché, un caddie abandonné revient toujours… celui-là me suit depuis 25 ans",
+ "duree_s": 80.11,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 253,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 6.11,
+   "texte": "Dans ce supermarché, un caddie abandonné revient toujours vers son propriétaire. Même des années plus tard.",
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.21,
+     "image": "Le parking du MARCHÉ DU PONT ; un caddie roule tout seul entre les voitures"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.21,
+     "duree_s": 2.16,
+     "image": "Le caddie revient cogner les talons du client qui charge son coffre"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.37,
+     "duree_s": 1.68,
+     "image": "Le panneau de la règle, près de l'entrée"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le voisin",
+   "debut_s": 6.11,
+   "fin_s": 13.55,
+   "texte": "Ici, personne ne laisse traîner son caddie. Celui de mon voisin l'a suivi jusque chez lui. Il a cogné contre sa porte toute la nuit.",
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.05,
+     "duree_s": 2.64,
+     "image": "Les clients rangent leur caddie dans l'abri, le vigile regarde"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.69,
+     "duree_s": 2.28,
+     "image": "Au crépuscule, le voisin rentre chez lui ; un caddie le suit"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.97,
+     "duree_s": 2.52,
+     "image": "La nuit, le caddie cogne contre sa porte ; le voisin ouvre, en peignoir"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le numéro sept",
+   "debut_s": 13.55,
+   "fin_s": 21.55,
+   "texte": "Moi, un caddie me suit depuis toujours. Un vieux caddie rouillé, numéro sept. Pourtant, je n'ai jamais abandonné un caddie de ma vie.",
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 13.49,
+     "duree_s": 2.4,
+     "image": "Dans un rayon, le narrateur fait ses courses ; le caddie le suit"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 15.89,
+     "duree_s": 1.52,
+     "image": "Un vieux caddie rouillé, de trois quarts"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 17.41,
+     "duree_s": 1.12,
+     "image": "GROS : la plaque « 7 » au-dessus de la poignée"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 18.53,
+     "duree_s": 2.96,
+     "image": "Il se retourne, le caddie s'arrête net ; il hausse les épaules"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le perdre",
+   "debut_s": 21.55,
+   "fin_s": 31.98,
+   "texte": "Alors j'ai essayé de le perdre. Je l'ai enchaîné au parking. Je l'ai poussé du haut de la colline. Je l'ai enfermé dans la chambre froide. Chaque matin, il m'attendait devant les portes automatiques.",
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 21.49,
+     "duree_s": 2.24,
+     "image": "Il pousse le caddie jusqu'à l'abri"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 23.73,
+     "duree_s": 1.47,
+     "image": "Il l'enchaîne, cadenas"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 25.2,
+     "duree_s": 2.01,
+     "image": "En haut de la colline, il le pousse dans la descente"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 27.21,
+     "duree_s": 1.8,
+     "image": "Il l'enferme dans la chambre froide"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 29.01,
+     "duree_s": 2.91,
+     "image": "Chaque matin, derrière les portes automatiques, le caddie l'attend"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Il me pousse",
+   "debut_s": 31.98,
+   "fin_s": 43.15,
+   "texte": "Et il devenait pressé. Il me cognait les talons. Un soir, il m'a poussé à travers tout le magasin, rayon après rayon, jusqu'à la caisse numéro sept. La seule où personne ne fait jamais la queue.",
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 31.92,
+     "duree_s": 2.69,
+     "image": "Il marche plus vite ; le caddie lui cogne les talons"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 34.61,
+     "duree_s": 2.8,
+     "image": "Un soir, dans le magasin à moitié éteint, le caddie le pousse"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 37.41,
+     "duree_s": 3,
+     "image": "De rayon en rayon, jusqu'à la caisse 7"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 40.41,
+     "duree_s": 2.68,
+     "image": "La rangée de caisses éteintes ; seule la 7 est allumée"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La caissière",
+   "debut_s": 43.15,
+   "fin_s": 51.47,
+   "texte": "Une vieille caissière m'attendait là. Elle a vu le caddie. Elle a posé sa main tremblante sur la poignée, et elle a murmuré : c'est le caddie où je t'ai laissé.",
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 43.09,
+     "duree_s": 2.75,
+     "image": "Une vieille caissière sous la lampe ; elle lève les yeux"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 45.84,
+     "duree_s": 2.65,
+     "image": "Elle se lève, pose la main sur la poignée"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 48.49,
+     "duree_s": 2.92,
+     "image": "« C'est le caddie où je t'ai laissé »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Il y a vingt-cinq ans",
+   "debut_s": 51.47,
+   "fin_s": 61.07,
+   "texte": "Il y a vingt-cinq ans, une jeune mère qui n'avait plus rien a déposé son bébé dans le caddie sept, à l'entrée, pour qu'une famille meilleure le trouve. Ce bébé, c'était moi.",
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 51.41,
+     "duree_s": 3.12,
+     "image": "Il y a vingt-cinq ans, une jeune mère arrive devant l'entrée, un bébé dans les bras"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 54.53,
+     "duree_s": 1.88,
+     "image": "Elle dépose le bébé dans le caddie 7, l'embrasse"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 56.41,
+     "duree_s": 2.76,
+     "image": "Elle s'en va en se retournant ; le bébé reste dans le caddie"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 59.17,
+     "duree_s": 1.84,
+     "image": "GROS : son visage — ce bébé, c'était moi"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Pas vide",
+   "debut_s": 61.07,
+   "fin_s": 72.19,
+   "texte": "Un caddie abandonné revient toujours à sa propriétaire. Mais celui-là ne voulait pas revenir vide. Et elle, depuis vingt-cinq ans, elle tenait la caisse sept, pour être là le jour où il reviendrait.",
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 61.01,
+     "duree_s": 3.2,
+     "image": "Il fait le tour du caddie, vient à côté d'elle"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 64.21,
+     "duree_s": 2.2,
+     "image": "Le caddie entre eux deux, la plaque 7"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 66.41,
+     "duree_s": 1.88,
+     "image": "Les années : l'hiver, elle regarde l'entrée"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 68.29,
+     "duree_s": 1.44,
+     "image": "Le printemps, cheveux poivre et sel"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 69.73,
+     "duree_s": 2.4,
+     "image": "L'automne, cheveux gris : elle regarde toujours l'entrée"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La poignée",
+   "debut_s": 72.19,
+   "fin_s": 79.09,
+   "texte": "J'ai posé ma main à côté de la sienne. Et pour la première fois, le caddie s'est arrêté. Et toi, tu lui aurais pardonné ?",
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 72.13,
+     "duree_s": 1.84,
+     "image": "GROS : sa main à côté de la sienne sur la poignée"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 73.97,
+     "duree_s": 1.32,
+     "image": "Tous les deux derrière le caddie"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 75.29,
+     "duree_s": 2.68,
+     "image": "Pour la première fois, le caddie s'arrête"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 77.97,
+     "duree_s": 2.12,
+     "image": "Final : la caisse 7 allumée dans le magasin sombre"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu lui aurais pardonné ?"
+}
