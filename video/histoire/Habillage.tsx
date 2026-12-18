@@ -214,7 +214,7 @@ const Calendrier: React.FC<{ label: string; age: number }> = ({ label, age }) =>
       <div style={{ background: "#E3141B", height: 66, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "18px 18px 0 0", position: "relative" }}>
         <div style={{ position: "absolute", top: 8, left: 40, width: 14, height: 14, borderRadius: 7, background: "#7a0a0e" }} />
         <div style={{ position: "absolute", top: 8, right: 40, width: 14, height: 14, borderRadius: 7, background: "#7a0a0e" }} />
-        <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: haut.length > 5 ? 30 : 42, color: "#fff", letterSpacing: 1, marginTop: 8, whiteSpace: "nowrap" }}>{haut}</span>
+        <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: haut.length > 5 ? Math.min(30, Math.floor(240 / haut.length)) : 42, color: "#fff", letterSpacing: haut.length > 8 ? 0 : 1, marginTop: 8, whiteSpace: "nowrap" }}>{haut}</span>
       </div>
       <div style={{ height: 136, display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(#fff, #f1f1f1)" }}>
         <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: num.length > 2 ? Math.min(70, Math.floor(300 / num.length)) : 118, color: "#111", lineHeight: 1, whiteSpace: "nowrap" }}>{num}</span>
