@@ -1,0 +1,84 @@
+name: Viral Radar (histoire-roblox)
+
+# Viral Intelligence System (docs/VIRAL.md) :
+#  - chaque matin : collecte YouTube (API officielle, aucun quota Claude) + radar automatique ;
+#  - lundi, mercredi, vendredi (ou à la demande) : l'agent Viral Researcher (Claude Code) analyse TikTok, sons, mèmes,
+#    montage, propose 3 adaptations par tendance et écrit le radar complet + les fiches de production.
+on:
+  schedule:
+    - cron: "35 6 * * *"
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+    inputs:
+      analyse:
+        description: "Lancer aussi l'analyse IA (Viral Researcher)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: viral
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dépendances npm
+        run: npm ci --no-audit --no-fund
+      - name: Approuver le dépôt pour Claude Code
+        run: node scripts/approuver-espace-claude.mjs "$GITHUB_WORKSPACE"
+      - name: Collecte YouTube (Shorts récents, suivi, nos Shorts)
+        id: collecte
+        shell: bash
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ vars.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FM_CLE_JETONS: ${{ secrets.FM_CLE_JETONS }}
+        run: |
+          npm run --silent fm -- viral collecte 2>&1 | tee collecte.txt
+          npm run --silent fm -- viral radar
+      - name: Analyse IA (lundi, mercredi, vendredi ou à la demande)
+        id: analyse
+        if: ${{ inputs.analyse || github.event_name == 'schedule' }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FORCER: ${{ inputs.analyse }}
+          CONSIGNE_OUTILS: "Mode automatique (GitHub Actions) : pour lire un fichier utilise Read, Glob ou Grep ; pour écrire, Write ou Edit (seulement dans data/viral/) ; en shell, seulement « npm run fm -- viral … ». cat, node, curl et les scripts shell sont refusés par conception : ne t'arrête pas sur un refus, utilise l'outil prévu."
+        run: |
+          jour=$(TZ=Europe/Paris date +%u)
+          if [ "$FORCER" != "true" ] && [ "$jour" != "1" ] && [ "$jour" != "3" ] && [ "$jour" != "5" ]; then echo "Pas de jour d'analyse IA ($jour)"; exit 0; fi
+          date_j=$(TZ=Europe/Paris date +%F)
+          npx -y @anthropic-ai/claude-code@latest -p "Utilise le skill viral-researcher pour le Viral Radar complet du $date_j. $CONSIGNE_OUTILS" \
+            --permission-mode dontAsk --permission-prompts none \
+            --allowedTools "Bash(npm run fm:*)" "Bash(npm run --silent fm:*)" Read Write Edit Glob Grep WebFetch WebSearch \
+            --output-format text > analyse.txt || true
+          tail -n 20 analyse.txt || true
+          if ! grep -q "Radar \*\*complet\*\*" "data/viral/radar/$date_j.md" 2>/dev/null; then
+            echo "::error::Radar complet non écrit (souvent la limite d'usage Claude) : le radar automatique du jour reste disponible."
+            exit 1
+          fi
+      - name: Enregistrer
+        if: always()
+        run: ./scripts/commit-etat.sh "Viral Radar du $(TZ=Europe/Paris date +%F)"
+      - name: Signaler un échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titre="🛰️ Viral Radar en échec ($(TZ=Europe/Paris date +%F))"
+          corps=$(printf "Étape en échec : collecte=%s, analyse=%s.\n\nFin du journal :\n\n\`\`\`\n%s\n\`\`\`\n\nJournal complet : %s/%s/actions/runs/%s" \
+            "${{ steps.collecte.outcome }}" "${{ steps.analyse.outcome }}" "$(tail -n 15 collecte.txt analyse.txt 2>/dev/null)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          gh issue list --state open --search "Viral Radar en échec in:title" --json number --jq '.[].number' | grep -q . || gh issue create --title "$titre" --body "$corps"

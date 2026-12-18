@@ -71,6 +71,7 @@ Studio Fantôme — commandes (npm run fm -- <commande>)
     idees <fichier.json>       Classe ≥ 10 idées notées par critère (calcul /100 en code) → data/idees/<date>.json
     hook "<accroche>" […]      Note des accroches /100 (clarté, curiosité, précision, enjeu, promesse) et signale les pièges
     repo <owner/repo>          Faits vérifiés sur un dépôt GitHub (existence, licence, activité…)
+    viral <sous-commande>      Viral Intelligence System histoire-roblox (fm viral aide ; docs/VIRAL.md)
 
   Publication
     legendes                   Légendes TikTok prêtes à copier (data/legendes.json -> page docs/legendes.html) :
@@ -460,6 +461,12 @@ async function main() {
         }
       });
       console.table(rows);
+      return;
+    }
+
+    case "viral": {
+      const { viral } = await import("./viral/cli");
+      await viral(args, flags);
       return;
     }
 

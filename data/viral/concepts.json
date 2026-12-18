@@ -1,0 +1,323 @@
+{
+  "prenom-lettre-a": {
+    "id": "prenom-lettre-a",
+    "source_cle": "yt:m_9HHBSBDpw",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, on ne peut aimer que quelqu'un dont le prénom finit comme le tien",
+    "accroche": "Dans ma ville, on ne peut aimer que quelqu'un dont le prénom finit par la même lettre que le tien.",
+    "deroulement": [
+      "La règle est affichée sur le panneau de la mairie ; le narrateur la subit depuis l'enfance.",
+      "Le narrateur s'éprend de la nouvelle voisine dont le prénom ne finit pas pareil.",
+      "Il tente de contourner la règle en changeant de prénom, la ville s'y oppose."
+    ],
+    "chute": "Le narrateur découvre que son propre prénom sur le panneau a été modifié par sa mère pour qu'il ne soit jamais heureux.",
+    "question_finale": "Tu changerais de prénom pour la personne que tu aimes ?",
+    "mecanisme_viral": "Règle arbitraire liée au prénom : chacun la teste sur le sien et partage.",
+    "sons_suggeres": [
+      {
+        "description": "Ambiance douce puis grave, à choisir dans la sonothèque"
+      }
+    ],
+    "montage": [
+      "Règle dite en 1 s, texte à l'écran",
+      "Zoom sur le panneau",
+      "Silence avant la chute"
+    ],
+    "ne_pas_reprendre": [
+      "la règle de la première lettre telle quelle",
+      "dialogues de TeamDeam",
+      "personnages et noms de la vidéo source"
+    ],
+    "mecanismes": [
+      "regle_prenom",
+      "amour_interdit"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/prenom-lettre-a.md"
+  },
+  "prenom-lettre-b": {
+    "id": "prenom-lettre-b",
+    "source_cle": "yt:m_9HHBSBDpw",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Dans ma ville, le prénom qu'on te donne décide de ton métier à vie",
+    "accroche": "Dans ma ville, ton prénom décide de ton métier, et le mien est celui du boulanger.",
+    "deroulement": [
+      "Le narrateur est destiné au four alors qu'il rêve de musique.",
+      "Il cache un instrument dans la réserve de farine.",
+      "La ville le découvre la nuit de la fête annuelle."
+    ],
+    "chute": "Tous les habitants en secret ont un instrument caché : la ville entière joue la nuit.",
+    "question_finale": "Quel métier ton prénom t'aurait-il donné ?",
+    "mecanisme_viral": "Règle arbitraire sur le prénom, identification personnelle, révélation collective.",
+    "sons_suggeres": [
+      {
+        "description": "Mélodie cachée qui monte, bruitage original"
+      }
+    ],
+    "montage": [
+      "Plans courts de la boulangerie",
+      "Son étouffé puis musique pleine à la révélation"
+    ],
+    "ne_pas_reprendre": [
+      "thème amoureux de la source",
+      "dialogues et noms de TeamDeam"
+    ],
+    "mecanismes": [
+      "regle_prenom",
+      "tout_le_monde_sauf_moi"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "propose"
+  },
+  "prenom-lettre-c": {
+    "id": "prenom-lettre-c",
+    "source_cle": "yt:m_9HHBSBDpw",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans ma ville, les prénoms sont distribués au distributeur automatique",
+    "accroche": "Dans ma ville, tu insères une pièce et la machine te donne un prénom.",
+    "deroulement": [
+      "Un habitant insère une pièce et obtient un prénom absurde.",
+      "Il recommence, le prénom empire à chaque essai.",
+      "Le maire essaie à son tour."
+    ],
+    "chute": "Le maire obtient « Dominique » et reste en larmes devant la machine : c'était son vrai prénom.",
+    "question_finale": "Quel prénom ta machine t'aurait-elle donné ?",
+    "mecanisme_viral": "Absurde en une phrase, escalade, chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Bruitage de monnaie et de machine, original"
+      }
+    ],
+    "montage": [
+      "Cuts rapides sur chaque essai",
+      "Bruitage comique à chaque prénom"
+    ],
+    "ne_pas_reprendre": [
+      "thème amoureux de la source",
+      "titre et dialogues de TeamDeam"
+    ],
+    "mecanismes": [
+      "gag_escalade",
+      "regle_prenom"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "propose"
+  },
+  "porte-12-a": {
+    "id": "porte-12-a",
+    "source_cle": "yt:erl_V_OMVUs",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, à 12 ans on choisit une fenêtre qu'on ne pourra plus fermer",
+    "accroche": "Dans ma ville, à 12 ans, chaque enfant choisit une fenêtre qu'il devra garder ouverte toute sa vie.",
+    "deroulement": [
+      "Le jour de mes 12 ans, je choisis la fenêtre de la cuisine.",
+      "Je remarque que celles des autres enfants restent toujours dans le noir.",
+      "Une nuit, ma fenêtre montre quelqu'un qui me regarde."
+    ],
+    "chute": "C'est moi, plus âgé, qui me regarde et me fait signe de changer de fenêtre.",
+    "question_finale": "Quelle fenêtre aurais-tu choisie ?",
+    "mecanisme_viral": "Choix irréversible à 12 ans, mystère et retournement personnel.",
+    "sons_suggeres": [
+      {
+        "description": "Drone grave de la sonothèque"
+      }
+    ],
+    "montage": [
+      "Plans sur les fenêtres",
+      "Sous-titres synchronisés"
+    ],
+    "ne_pas_reprendre": [
+      "la porte à 12 ans telle quelle",
+      "contenu et chute de Kip Stories"
+    ],
+    "mecanismes": [
+      "regle_age",
+      "choix_irreversible"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/porte-12-a.md"
+  },
+  "porte-12-b": {
+    "id": "porte-12-b",
+    "source_cle": "yt:erl_V_OMVUs",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Dans ma ville, à 12 ans on reçoit la clé d'une seule maison, la sienne",
+    "accroche": "Dans ma ville, à 12 ans on reçoit une clé, et elle n'ouvre qu'une seule maison.",
+    "deroulement": [
+      "Ma clé ouvre une maison abandonnée au bout de la rue.",
+      "À l'intérieur, une chambre à mon nom, intacte.",
+      "Les autres enfants n'ont jamais voulu y entrer."
+    ],
+    "chute": "La chambre est préparée pour mon retour : mes parents savaient depuis ma naissance que je serais le seul à revenir.",
+    "question_finale": "Tu entrerais dans la maison ?",
+    "mecanisme_viral": "Rite de passage, mystère, malaise familial.",
+    "sons_suggeres": [
+      {
+        "description": "Grincement de porte, bruitage original"
+      }
+    ],
+    "montage": [
+      "Caméra subjective dans la maison",
+      "Coupure noire avant la chute"
+    ],
+    "ne_pas_reprendre": [
+      "le choix de porte de la source",
+      "dialogues et chute de Kip Stories"
+    ],
+    "mecanismes": [
+      "rite_passage",
+      "parent_disparu"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "propose"
+  },
+  "porte-12-c": {
+    "id": "porte-12-c",
+    "source_cle": "yt:erl_V_OMVUs",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans ma ville, à 12 ans on choisit son vrai ennemi dans un catalogue",
+    "accroche": "Dans ma ville, à 12 ans, on choisit son ennemi officiel dans un catalogue.",
+    "deroulement": [
+      "Je feuillette le catalogue, ennemis classés par prix.",
+      "Je prends le moins cher : mon voisin.",
+      "Il m'a choisi aussi, en promotion."
+    ],
+    "chute": "Nous nous disputons pour savoir qui a le plus mauvais ennemi, puis nous devenons amis.",
+    "question_finale": "Qui serait ton ennemi officiel ?",
+    "mecanisme_viral": "Absurde en une phrase, escalade comique et chute attachante.",
+    "sons_suggeres": [
+      {
+        "description": "Bruitage de pages tournées et de caisse enregistreuse"
+      }
+    ],
+    "montage": [
+      "Cuts rapides sur les pages",
+      "Zoom comique final"
+    ],
+    "ne_pas_reprendre": [
+      "structure des portes de la source",
+      "titre et chute de Kip Stories"
+    ],
+    "mecanismes": [
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "propose"
+  },
+  "toboggan-or-a": {
+    "id": "toboggan-or-a",
+    "source_cle": "yt:a2L7QIDQ2uA",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Mon frère a choisi la balançoire dorée. Depuis, il ne dit plus un mot.",
+    "accroche": "Dans ma ville, au parc, il y a une balançoire dorée, et mon frère l'a choisie.",
+    "deroulement": [
+      "Mon frère s'y balance une seule fois.",
+      "Il rentre et ne parle plus, mais fredonne.",
+      "Je découvre que tous les enfants dorés fredonnent le même air."
+    ],
+    "chute": "Le fredonnement est la berceuse que notre mère chantait avant de disparaître.",
+    "question_finale": "Tu aurais testé la balançoire ?",
+    "mecanisme_viral": "Objet tentant, changement d'un proche, retournement personnel.",
+    "sons_suggeres": [
+      {
+        "description": "Berceuse déformée, composition originale"
+      }
+    ],
+    "montage": [
+      "Plan fixe sur le frère",
+      "Silence puis fredonnement"
+    ],
+    "ne_pas_reprendre": [
+      "toboggan doré et sourire permanent",
+      "titre et dialogues de Kip Stories"
+    ],
+    "mecanismes": [
+      "objet_tentant",
+      "ami_change",
+      "parent_disparu"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/toboggan-or-a.md"
+  },
+  "toboggan-or-b": {
+    "id": "toboggan-or-b",
+    "source_cle": "yt:a2L7QIDQ2uA",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Dans ma ville, chaque élève reçoit un badge, et le mien est invisible",
+    "accroche": "Dans ma ville, chaque élève reçoit un badge de couleur, et le mien n'a pas de couleur.",
+    "deroulement": [
+      "Les autres évitent de me parler.",
+      "Je découvre que le badge incolore ne s'attribue qu'une fois par génération.",
+      "Le badge devient visible quand je mens."
+    ],
+    "chute": "Il devient rouge devant le directeur : l'école m'a choisi pour mentir à sa place.",
+    "question_finale": "Quelle couleur aurait ton badge ?",
+    "mecanisme_viral": "Règle arbitraire, exclusion sociale, retournement personnel.",
+    "sons_suggeres": [
+      {
+        "description": "Note tenue de la sonothèque"
+      }
+    ],
+    "montage": [
+      "Plans serrés sur le badge",
+      "Changement de couleur en fin de vidéo"
+    ],
+    "ne_pas_reprendre": [
+      "thème de l'ami qui sourit",
+      "dialogues de Kip Stories"
+    ],
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "regle_bizarre"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "propose"
+  },
+  "toboggan-or-c": {
+    "id": "toboggan-or-c",
+    "source_cle": "yt:a2L7QIDQ2uA",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Mon meilleur ami a goûté la glace dorée. Maintenant il applaudit tout.",
+    "accroche": "Mon meilleur ami a goûté la glace dorée, et maintenant il applaudit tout ce qui bouge.",
+    "deroulement": [
+      "Il applaudit un lampadaire.",
+      "Il applaudit la pluie.",
+      "Toute la ville se met à applaudir."
+    ],
+    "chute": "Le glacier lui fait un rappel en l'applaudissant à son tour.",
+    "question_finale": "Tu goûterais la glace dorée ?",
+    "mecanisme_viral": "Gag d'escalade en une phrase, chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Applaudissements en bruitage original"
+      }
+    ],
+    "montage": [
+      "Cuts rapides",
+      "Montée du volume d'applaudissements"
+    ],
+    "ne_pas_reprendre": [
+      "toboggan et sourire permanent de la source",
+      "titre de Kip Stories"
+    ],
+    "mecanismes": [
+      "gag_escalade",
+      "objet_tentant"
+    ],
+    "cree_le": "2026-12-18",
+    "statut": "propose"
+  }
+}

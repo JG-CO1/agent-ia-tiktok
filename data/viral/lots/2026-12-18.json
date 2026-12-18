@@ -1,0 +1,244 @@
+{
+  "elements": [
+    {
+      "type": "video", "univers": "roblox",
+      "titre": "Your Name Picks Your Girlfriend... #roblox #robloxstory #usa",
+      "url": "https://www.youtube.com/shorts/m_9HHBSBDpw", "plateforme": "youtube", "createur": "TeamDeam",
+      "date_publication": "2026-12-12", "langue": "en", "pays": "US",
+      "releves": [{ "date": "2026-12-18", "source": "https://www.youtube.com/shorts/m_9HHBSBDpw", "vues": 17864210, "likes": 393598, "commentaires": 3944 }],
+      "analyse": {
+        "sujet": "Règle de ville : le prénom (sa lettre) décide avec qui on peut sortir.",
+        "accroche": "mécanisme : règle bizarre sur l'amour liée au prénom, énoncée dans le titre",
+        "deroulement": "Non lu : seul le titre est visible sans connexion ; le déroulé n'a pas pu être vu.",
+        "moment_fort": "Non vu (vidéo non visionnée).",
+        "chute": "Non vue (vidéo non visionnée).",
+        "mecanisme_psychologique": "Règle arbitraire sur un sujet intime (l'amour) : chacun se demande ce que son propre prénom déciderait, ce qui pousse à commenter et partager.",
+        "raisons_succes": ["Hypothèse : la règle tient en une phrase et touche tous les spectateurs via leur prénom.", "Hypothèse : trois vidéos de la même famille de règles (lettre du prénom) sont sorties les 12 et 13 décembre, ce qui suggère une vague de format plutôt qu'un coup isolé."],
+        "potentiel_roblox": "Très élevé : règle bizarre + retournement personnel, c'est exactement notre format gagnant.",
+        "faits": ["Titre lu sur la page YouTube ; compteurs relevés par l'API YouTube du matin (17 864 210 vues le 2026-12-18)."],
+        "indisponible": ["Accroche exacte, déroulé et chute : page YouTube sans contenu lisible hors connexion.", "Vues TikTok non consultées."],
+        "mecanismes": ["regle_prenom", "tout_le_monde_sauf_moi", "amour_interdit"]
+      },
+      "notes": {
+        "dynamique": { "note": 10, "pourquoi": "17,9 M de vues en 6 jours relevées, ≈ 2,8 M/jour." },
+        "retention": { "note": 6, "pourquoi": "Vidéo non vue : estimation d'après le format court à règle." },
+        "partage": { "note": 8, "pourquoi": "Chacun veut tester son prénom et l'envoyer à son partenaire." },
+        "compatibilite": { "note": 9, "pourquoi": "Règle de ville + 1re personne : notre format direct." },
+        "production": { "note": 8, "pourquoi": "Peu de décors et de personnages nécessaires." },
+        "originalite": { "note": 5, "pourquoi": "Plusieurs créateurs reprennent déjà la même règle : adaptation à différencier." },
+        "timing": { "note": 8, "pourquoi": "Publiée il y a 6 jours, vague encore montante." }
+      }
+    },
+    {
+      "type": "video", "univers": "roblox",
+      "titre": "In This Town, You Pick a Door When You Turn 12",
+      "url": "https://www.youtube.com/shorts/erl_V_OMVUs", "plateforme": "youtube", "createur": "Kip Stories",
+      "date_publication": "2026-12-13", "langue": "en", "pays": "US",
+      "releves": [{ "date": "2026-12-18", "source": "https://www.youtube.com/shorts/erl_V_OMVUs", "vues": 6626022, "likes": 131804, "commentaires": 488 }],
+      "analyse": {
+        "sujet": "Règle de rite de passage : à 12 ans, on choisit une porte.",
+        "accroche": "In This Town, You Pick a Door When You Turn 12 (titre exact)",
+        "deroulement": "Non lu : seul le titre est visible sans connexion.",
+        "moment_fort": "Non vu (vidéo non visionnée).",
+        "chute": "Non vue (vidéo non visionnée).",
+        "mecanisme_psychologique": "Choix à enjeu inconnu : curiosité sur ce qu'il y a derrière chaque porte et identification à l'enfant qui choisit.",
+        "raisons_succes": ["Hypothèse : formule « In This Town » exactement dans le format que décrit la page Virlo (règle bizarre dès la 1re seconde).", "Hypothèse : la chaîne est citée comme créateur émergent sur la page Virlo storytelling (Instagram), signe d'un format qui se répète."],
+        "potentiel_roblox": "Élevé : porte = décor simple, règle claire, retournement personnel facile.",
+        "faits": ["Titre lu sur la page YouTube ; compteurs de l'API YouTube du 2026-12-18.", "Kip Stories est cité sur virlo.ai (page mise à jour le 2026-12-03)."],
+        "indisponible": ["Déroulé, chute et durée : non visibles hors connexion."],
+        "mecanismes": ["regle_age", "choix_irreversible", "rite_passage"]
+      },
+      "notes": {
+        "dynamique": { "note": 8, "pourquoi": "6,6 M de vues en 5 jours relevées, ≈ 1,2 M/jour." },
+        "retention": { "note": 6, "pourquoi": "Vidéo non vue : estimation d'après le format à choix." },
+        "partage": { "note": 6, "pourquoi": "Les spectateurs commentent la porte qu'ils choisiraient." },
+        "compatibilite": { "note": 10, "pourquoi": "Titre au format exact de notre série In This Town." },
+        "production": { "note": 8, "pourquoi": "Portes et un seul personnage : production légère." },
+        "originalite": { "note": 5, "pourquoi": "Format très répandu, la différence viendra du retournement." },
+        "timing": { "note": 8, "pourquoi": "Publiée le 13 décembre, encore en croissance." }
+      }
+    },
+    {
+      "type": "video", "univers": "roblox",
+      "titre": "My Best Friend Picked the Golden Slide. Now He Never Stops Smiling.",
+      "url": "https://www.youtube.com/shorts/a2L7QIDQ2uA", "plateforme": "youtube", "createur": "Kip Stories",
+      "date_publication": "2026-12-14", "langue": "en", "pays": "US",
+      "releves": [{ "date": "2026-12-18", "source": "https://www.youtube.com/shorts/a2L7QIDQ2uA", "vues": 4447735, "likes": 60725, "commentaires": 234 }],
+      "analyse": {
+        "sujet": "Un ami choisit un toboggan doré et sourit en permanence.",
+        "accroche": "My Best Friend Picked the Golden Slide. Now He Never Stops Smiling. (titre exact)",
+        "deroulement": "Non lu : seul le titre est visible.",
+        "moment_fort": "Non vu (vidéo non visionnée).",
+        "chute": "Non vue (vidéo non visionnée).",
+        "mecanisme_psychologique": "Conséquence inquiétante d'un choix banal : le sourire permanent crée un malaise et la peur pour un proche.",
+        "raisons_succes": ["Hypothèse : première personne et proche en danger, retournement personnel dès le titre.", "Hypothèse : la page Virlo cite aussi un mécanisme « gold-statue » dans la même famille visuelle."],
+        "potentiel_roblox": "Élevé : objet unique, malaise, un seul personnage.",
+        "faits": ["Titre lu ; compteurs API YouTube du 2026-12-18."],
+        "indisponible": ["Déroulé, chute, durée non visibles hors connexion."],
+        "mecanismes": ["malaise", "ami_change", "objet_tentant"]
+      },
+      "notes": {
+        "dynamique": { "note": 7, "pourquoi": "4,4 M de vues en 4 jours relevées, ≈ 1,0 M/jour." },
+        "retention": { "note": 7, "pourquoi": "Le titre pose une question à laquelle seule la fin répond." },
+        "partage": { "note": 6, "pourquoi": "Malaise partageable, mais moins de commentaires (234)." },
+        "compatibilite": { "note": 9, "pourquoi": "1re personne et retournement personnel, comme notre format." },
+        "production": { "note": 8, "pourquoi": "Un toboggan et deux personnages." },
+        "originalite": { "note": 6, "pourquoi": "Mécanisme de l'objet qui change l'ami, adaptable avec nos propres lieux." },
+        "timing": { "note": 8, "pourquoi": "Publiée le 14 décembre." }
+      }
+    },
+    {
+      "type": "son", "univers": "son",
+      "titre": "Santa's Christmas Jazz Party — Ella Frostlight (TikTok US)",
+      "url": "https://tokchart.com/trending/US", "plateforme": "web",
+      "date_publication": "2026-12-18", "langue": "en", "pays": "US",
+      "releves": [{ "date": "2026-12-18", "source": "https://tokchart.com/trending/US", "utilisations": 102000, "utilisations_jour": 19600 }],
+      "categorie_son": "musique_tendance",
+      "contexte_usage": "Ambiance de fête de Noël décalée, contraste possible avec une scène inquiétante.",
+      "videos_exemples": [],
+      "usage_autorise": "Choisir le son dans la bibliothèque de l'appli TikTok au moment de poster ; pour YouTube, recréer un bruitage ou une ambiance originale avec src/audio. Aucun téléchargement.",
+      "etiquettes": ["noel", "tokchart"]
+    },
+    {
+      "type": "tendance", "univers": "roblox",
+      "titre": "Roblox Storytelling — « In this town… » (Virlo)",
+      "url": "https://virlo.ai/agents/roblox-storytelling-cg2spb", "plateforme": "web",
+      "date_publication": "2026-12-03", "langue": "en", "pays": "US",
+      "resume": "Page Virlo mise à jour le 2026-12-03 : règle bizarre en ouverture, enjeux dans les premières secondes, avatars en blocs et audio sombre, mini-séries.",
+      "releves": [],
+      "analyse": {
+        "sujet": "Famille de récits « In this town… » : règle impossible, enjeux sociaux, retournement.",
+        "accroche": "mécanisme : règle bizarre dite d'entrée (ex. page Virlo : « In this town, the day before you die, your shadow disappears. »)",
+        "deroulement": "Selon Virlo : règle, enjeux en quelques secondes, mini-séries et cliffhangers.",
+        "moment_fort": "Non précisé par la source.",
+        "chute": "Non précisée par la source.",
+        "mecanisme_psychologique": "Règle impossible = curiosité immédiate ; enjeu social ou personnel = implication émotionnelle.",
+        "raisons_succes": ["Hypothèse : le format est simple à répéter et la règle suffit à retenir le spectateur."],
+        "potentiel_roblox": "Direct : c'est notre format. La concurrence est forte, la différenciation vient du retournement personnel.",
+        "faits": ["Page Virlo (2026-12-03) : 2,6 K vidéos analysées, 82 vidéos « In This Town/World », statut stable."],
+        "indisponible": ["Chiffres Virlo non vérifiables indépendamment ; dates par vidéo non affichées."],
+        "mecanismes": ["regle_bizarre", "mini_serie"]
+      }
+    }
+  ],
+  "concepts": [
+    {
+      "id": "prenom-lettre-a", "source_cle": "yt:m_9HHBSBDpw", "variante": "A", "format": "histoire_A",
+      "titre": "Dans ma ville, on ne peut aimer que quelqu'un dont le prénom finit comme le tien",
+      "accroche": "Dans ma ville, on ne peut aimer que quelqu'un dont le prénom finit par la même lettre que le tien.",
+      "deroulement": ["La règle est affichée sur le panneau de la mairie ; le narrateur la subit depuis l'enfance.", "Le narrateur s'éprend de la nouvelle voisine dont le prénom ne finit pas pareil.", "Il tente de contourner la règle en changeant de prénom, la ville s'y oppose."],
+      "chute": "Le narrateur découvre que son propre prénom sur le panneau a été modifié par sa mère pour qu'il ne soit jamais heureux.",
+      "question_finale": "Tu changerais de prénom pour la personne que tu aimes ?",
+      "mecanisme_viral": "Règle arbitraire liée au prénom : chacun la teste sur le sien et partage.",
+      "sons_suggeres": [{ "description": "Ambiance douce puis grave, à choisir dans la sonothèque" }],
+      "montage": ["Règle dite en 1 s, texte à l'écran", "Zoom sur le panneau", "Silence avant la chute"],
+      "ne_pas_reprendre": ["la règle de la première lettre telle quelle", "dialogues de TeamDeam", "personnages et noms de la vidéo source"],
+      "mecanismes": ["regle_prenom", "amour_interdit"]
+    },
+    {
+      "id": "prenom-lettre-b", "source_cle": "yt:m_9HHBSBDpw", "variante": "B", "format": "regle_B",
+      "titre": "Dans ma ville, le prénom qu'on te donne décide de ton métier à vie",
+      "accroche": "Dans ma ville, ton prénom décide de ton métier, et le mien est celui du boulanger.",
+      "deroulement": ["Le narrateur est destiné au four alors qu'il rêve de musique.", "Il cache un instrument dans la réserve de farine.", "La ville le découvre la nuit de la fête annuelle."],
+      "chute": "Tous les habitants en secret ont un instrument caché : la ville entière joue la nuit.",
+      "question_finale": "Quel métier ton prénom t'aurait-il donné ?",
+      "mecanisme_viral": "Règle arbitraire sur le prénom, identification personnelle, révélation collective.",
+      "sons_suggeres": [{ "description": "Mélodie cachée qui monte, bruitage original" }],
+      "montage": ["Plans courts de la boulangerie", "Son étouffé puis musique pleine à la révélation"],
+      "ne_pas_reprendre": ["thème amoureux de la source", "dialogues et noms de TeamDeam"],
+      "mecanismes": ["regle_prenom", "tout_le_monde_sauf_moi"]
+    },
+    {
+      "id": "prenom-lettre-c", "source_cle": "yt:m_9HHBSBDpw", "variante": "C", "format": "humour_C",
+      "titre": "Dans ma ville, les prénoms sont distribués au distributeur automatique",
+      "accroche": "Dans ma ville, tu insères une pièce et la machine te donne un prénom.",
+      "deroulement": ["Un habitant insère une pièce et obtient un prénom absurde.", "Il recommence, le prénom empire à chaque essai.", "Le maire essaie à son tour."],
+      "chute": "Le maire obtient « Dominique » et reste en larmes devant la machine : c'était son vrai prénom.",
+      "question_finale": "Quel prénom ta machine t'aurait-elle donné ?",
+      "mecanisme_viral": "Absurde en une phrase, escalade, chute visuelle.",
+      "sons_suggeres": [{ "description": "Bruitage de monnaie et de machine, original" }],
+      "montage": ["Cuts rapides sur chaque essai", "Bruitage comique à chaque prénom"],
+      "ne_pas_reprendre": ["thème amoureux de la source", "titre et dialogues de TeamDeam"],
+      "mecanismes": ["gag_escalade", "regle_prenom"]
+    },
+    {
+      "id": "porte-12-a", "source_cle": "yt:erl_V_OMVUs", "variante": "A", "format": "histoire_A",
+      "titre": "Dans ma ville, à 12 ans on choisit une fenêtre qu'on ne pourra plus fermer",
+      "accroche": "Dans ma ville, à 12 ans, chaque enfant choisit une fenêtre qu'il devra garder ouverte toute sa vie.",
+      "deroulement": ["Le jour de mes 12 ans, je choisis la fenêtre de la cuisine.", "Je remarque que celles des autres enfants restent toujours dans le noir.", "Une nuit, ma fenêtre montre quelqu'un qui me regarde."],
+      "chute": "C'est moi, plus âgé, qui me regarde et me fait signe de changer de fenêtre.",
+      "question_finale": "Quelle fenêtre aurais-tu choisie ?",
+      "mecanisme_viral": "Choix irréversible à 12 ans, mystère et retournement personnel.",
+      "sons_suggeres": [{ "description": "Drone grave de la sonothèque" }],
+      "montage": ["Plans sur les fenêtres", "Sous-titres synchronisés"],
+      "ne_pas_reprendre": ["la porte à 12 ans telle quelle", "contenu et chute de Kip Stories"],
+      "mecanismes": ["regle_age", "choix_irreversible"]
+    },
+    {
+      "id": "porte-12-b", "source_cle": "yt:erl_V_OMVUs", "variante": "B", "format": "regle_B",
+      "titre": "Dans ma ville, à 12 ans on reçoit la clé d'une seule maison, la sienne",
+      "accroche": "Dans ma ville, à 12 ans on reçoit une clé, et elle n'ouvre qu'une seule maison.",
+      "deroulement": ["Ma clé ouvre une maison abandonnée au bout de la rue.", "À l'intérieur, une chambre à mon nom, intacte.", "Les autres enfants n'ont jamais voulu y entrer."],
+      "chute": "La chambre est préparée pour mon retour : mes parents savaient depuis ma naissance que je serais le seul à revenir.",
+      "question_finale": "Tu entrerais dans la maison ?",
+      "mecanisme_viral": "Rite de passage, mystère, malaise familial.",
+      "sons_suggeres": [{ "description": "Grincement de porte, bruitage original" }],
+      "montage": ["Caméra subjective dans la maison", "Coupure noire avant la chute"],
+      "ne_pas_reprendre": ["le choix de porte de la source", "dialogues et chute de Kip Stories"],
+      "mecanismes": ["rite_passage", "parent_disparu"]
+    },
+    {
+      "id": "porte-12-c", "source_cle": "yt:erl_V_OMVUs", "variante": "C", "format": "humour_C",
+      "titre": "Dans ma ville, à 12 ans on choisit son vrai ennemi dans un catalogue",
+      "accroche": "Dans ma ville, à 12 ans, on choisit son ennemi officiel dans un catalogue.",
+      "deroulement": ["Je feuillette le catalogue, ennemis classés par prix.", "Je prends le moins cher : mon voisin.", "Il m'a choisi aussi, en promotion."],
+      "chute": "Nous nous disputons pour savoir qui a le plus mauvais ennemi, puis nous devenons amis.",
+      "question_finale": "Qui serait ton ennemi officiel ?",
+      "mecanisme_viral": "Absurde en une phrase, escalade comique et chute attachante.",
+      "sons_suggeres": [{ "description": "Bruitage de pages tournées et de caisse enregistreuse" }],
+      "montage": ["Cuts rapides sur les pages", "Zoom comique final"],
+      "ne_pas_reprendre": ["structure des portes de la source", "titre et chute de Kip Stories"],
+      "mecanismes": ["gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "toboggan-or-a", "source_cle": "yt:a2L7QIDQ2uA", "variante": "A", "format": "histoire_A",
+      "titre": "Mon frère a choisi la balançoire dorée. Depuis, il ne dit plus un mot.",
+      "accroche": "Dans ma ville, au parc, il y a une balançoire dorée, et mon frère l'a choisie.",
+      "deroulement": ["Mon frère s'y balance une seule fois.", "Il rentre et ne parle plus, mais fredonne.", "Je découvre que tous les enfants dorés fredonnent le même air."],
+      "chute": "Le fredonnement est la berceuse que notre mère chantait avant de disparaître.",
+      "question_finale": "Tu aurais testé la balançoire ?",
+      "mecanisme_viral": "Objet tentant, changement d'un proche, retournement personnel.",
+      "sons_suggeres": [{ "description": "Berceuse déformée, composition originale" }],
+      "montage": ["Plan fixe sur le frère", "Silence puis fredonnement"],
+      "ne_pas_reprendre": ["toboggan doré et sourire permanent", "titre et dialogues de Kip Stories"],
+      "mecanismes": ["objet_tentant", "ami_change", "parent_disparu"]
+    },
+    {
+      "id": "toboggan-or-b", "source_cle": "yt:a2L7QIDQ2uA", "variante": "B", "format": "regle_B",
+      "titre": "Dans ma ville, chaque élève reçoit un badge, et le mien est invisible",
+      "accroche": "Dans ma ville, chaque élève reçoit un badge de couleur, et le mien n'a pas de couleur.",
+      "deroulement": ["Les autres évitent de me parler.", "Je découvre que le badge incolore ne s'attribue qu'une fois par génération.", "Le badge devient visible quand je mens."],
+      "chute": "Il devient rouge devant le directeur : l'école m'a choisi pour mentir à sa place.",
+      "question_finale": "Quelle couleur aurait ton badge ?",
+      "mecanisme_viral": "Règle arbitraire, exclusion sociale, retournement personnel.",
+      "sons_suggeres": [{ "description": "Note tenue de la sonothèque" }],
+      "montage": ["Plans serrés sur le badge", "Changement de couleur en fin de vidéo"],
+      "ne_pas_reprendre": ["thème de l'ami qui sourit", "dialogues de Kip Stories"],
+      "mecanismes": ["tout_le_monde_sauf_moi", "regle_bizarre"]
+    },
+    {
+      "id": "toboggan-or-c", "source_cle": "yt:a2L7QIDQ2uA", "variante": "C", "format": "humour_C",
+      "titre": "Mon meilleur ami a goûté la glace dorée. Maintenant il applaudit tout.",
+      "accroche": "Mon meilleur ami a goûté la glace dorée, et maintenant il applaudit tout ce qui bouge.",
+      "deroulement": ["Il applaudit un lampadaire.", "Il applaudit la pluie.", "Toute la ville se met à applaudir."],
+      "chute": "Le glacier lui fait un rappel en l'applaudissant à son tour.",
+      "question_finale": "Tu goûterais la glace dorée ?",
+      "mecanisme_viral": "Gag d'escalade en une phrase, chute visuelle.",
+      "sons_suggeres": [{ "description": "Applaudissements en bruitage original" }],
+      "montage": ["Cuts rapides", "Montée du volume d'applaudissements"],
+      "ne_pas_reprendre": ["toboggan et sourire permanent de la source", "titre de Kip Stories"],
+      "mecanismes": ["gag_escalade", "objet_tentant"]
+    }
+  ],
+  "performances": []
+}
