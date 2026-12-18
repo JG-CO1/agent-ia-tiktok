@@ -1,0 +1,1713 @@
+{
+  "id": "regle-ombre",
+  "mots": [
+    {
+      "index": 1,
+      "texte": "RÈGLE",
+      "debut": 0.02,
+      "fin": 0.27,
+      "cloture": false
+    },
+    {
+      "index": 2,
+      "texte": "N°12",
+      "debut": 0.27,
+      "fin": 0.99,
+      "cloture": false
+    },
+    {
+      "index": 3,
+      "texte": "DE",
+      "debut": 0.99,
+      "fin": 1.07,
+      "cloture": false
+    },
+    {
+      "index": 4,
+      "texte": "LA",
+      "debut": 1.07,
+      "fin": 1.23,
+      "cloture": false
+    },
+    {
+      "index": 5,
+      "texte": "VILLE",
+      "debut": 1.23,
+      "fin": 1.99,
+      "cloture": false
+    },
+    {
+      "index": 6,
+      "texte": "CHACUN",
+      "debut": 1.99,
+      "fin": 2.51,
+      "cloture": false
+    },
+    {
+      "index": 7,
+      "texte": "DOIT",
+      "debut": 2.51,
+      "fin": 2.75,
+      "cloture": false
+    },
+    {
+      "index": 8,
+      "texte": "TENIR",
+      "debut": 2.75,
+      "fin": 3.07,
+      "cloture": false
+    },
+    {
+      "index": 9,
+      "texte": "SON",
+      "debut": 3.07,
+      "fin": 3.23,
+      "cloture": false
+    },
+    {
+      "index": 10,
+      "texte": "OMBRE",
+      "debut": 3.23,
+      "fin": 3.51,
+      "cloture": false
+    },
+    {
+      "index": 11,
+      "texte": "EN",
+      "debut": 3.51,
+      "fin": 3.59,
+      "cloture": false
+    },
+    {
+      "index": 12,
+      "texte": "LAISSE",
+      "debut": 3.59,
+      "fin": 4.35,
+      "cloture": false
+    },
+    {
+      "index": 13,
+      "texte": "UNE",
+      "debut": 4.35,
+      "fin": 4.63,
+      "cloture": false
+    },
+    {
+      "index": 14,
+      "texte": "OMBRE",
+      "debut": 4.63,
+      "fin": 4.83,
+      "cloture": false
+    },
+    {
+      "index": 15,
+      "texte": "QUI",
+      "debut": 4.83,
+      "fin": 4.95,
+      "cloture": false
+    },
+    {
+      "index": 16,
+      "texte": "S'ÉCHAPPE",
+      "debut": 4.95,
+      "fin": 5.55,
+      "cloture": false
+    },
+    {
+      "index": 17,
+      "texte": "NE",
+      "debut": 5.55,
+      "fin": 5.71,
+      "cloture": false
+    },
+    {
+      "index": 18,
+      "texte": "REVIENT",
+      "debut": 5.71,
+      "fin": 6.11,
+      "cloture": false
+    },
+    {
+      "index": 19,
+      "texte": "JAMAIS",
+      "debut": 6.11,
+      "fin": 6.83,
+      "cloture": false
+    },
+    {
+      "index": 20,
+      "texte": "AU",
+      "debut": 6.83,
+      "fin": 6.99,
+      "cloture": false
+    },
+    {
+      "index": 21,
+      "texte": "COUCHER",
+      "debut": 6.99,
+      "fin": 7.27,
+      "cloture": false
+    },
+    {
+      "index": 22,
+      "texte": "DU",
+      "debut": 7.27,
+      "fin": 7.39,
+      "cloture": false
+    },
+    {
+      "index": 23,
+      "texte": "SOLEIL",
+      "debut": 7.39,
+      "fin": 8.03,
+      "cloture": false
+    },
+    {
+      "index": 24,
+      "texte": "LES",
+      "debut": 8.03,
+      "fin": 8.19,
+      "cloture": false
+    },
+    {
+      "index": 25,
+      "texte": "OMBRES",
+      "debut": 8.19,
+      "fin": 8.51,
+      "cloture": false
+    },
+    {
+      "index": 26,
+      "texte": "S'ALLONGENT",
+      "debut": 8.51,
+      "fin": 9.11,
+      "cloture": false
+    },
+    {
+      "index": 27,
+      "texte": "ET",
+      "debut": 9.11,
+      "fin": 9.31,
+      "cloture": false
+    },
+    {
+      "index": 28,
+      "texte": "TIRENT",
+      "debut": 9.31,
+      "fin": 9.71,
+      "cloture": false
+    },
+    {
+      "index": 29,
+      "texte": "COMME",
+      "debut": 9.71,
+      "fin": 9.87,
+      "cloture": false
+    },
+    {
+      "index": 30,
+      "texte": "DES",
+      "debut": 9.87,
+      "fin": 10.03,
+      "cloture": false
+    },
+    {
+      "index": 31,
+      "texte": "CHIENS",
+      "debut": 10.03,
+      "fin": 10.75,
+      "cloture": false
+    },
+    {
+      "index": 32,
+      "texte": "LES",
+      "debut": 10.75,
+      "fin": 10.91,
+      "cloture": false
+    },
+    {
+      "index": 33,
+      "texte": "VIEUX",
+      "debut": 10.91,
+      "fin": 11.23,
+      "cloture": false
+    },
+    {
+      "index": 34,
+      "texte": "S'ACCROCHENT",
+      "debut": 11.23,
+      "fin": 11.75,
+      "cloture": false
+    },
+    {
+      "index": 35,
+      "texte": "AUX",
+      "debut": 11.75,
+      "fin": 11.87,
+      "cloture": false
+    },
+    {
+      "index": 36,
+      "texte": "LAMPADAIRES",
+      "debut": 11.87,
+      "fin": 12.71,
+      "cloture": false
+    },
+    {
+      "index": 37,
+      "texte": "LES",
+      "debut": 12.71,
+      "fin": 12.83,
+      "cloture": false
+    },
+    {
+      "index": 38,
+      "texte": "ENFANTS",
+      "debut": 12.83,
+      "fin": 13.23,
+      "cloture": false
+    },
+    {
+      "index": 39,
+      "texte": "SE",
+      "debut": 13.23,
+      "fin": 13.39,
+      "cloture": false
+    },
+    {
+      "index": 40,
+      "texte": "FONT",
+      "debut": 13.39,
+      "fin": 13.59,
+      "cloture": false
+    },
+    {
+      "index": 41,
+      "texte": "TRAÎNER",
+      "debut": 13.59,
+      "fin": 13.95,
+      "cloture": false
+    },
+    {
+      "index": 42,
+      "texte": "SUR",
+      "debut": 13.95,
+      "fin": 14.07,
+      "cloture": false
+    },
+    {
+      "index": 43,
+      "texte": "DES",
+      "debut": 14.07,
+      "fin": 14.19,
+      "cloture": false
+    },
+    {
+      "index": 44,
+      "texte": "RUES",
+      "debut": 14.19,
+      "fin": 14.59,
+      "cloture": false
+    },
+    {
+      "index": 45,
+      "texte": "ENTIÈRES",
+      "debut": 14.59,
+      "fin": 15.47,
+      "cloture": false
+    },
+    {
+      "index": 46,
+      "texte": "MON",
+      "debut": 15.47,
+      "fin": 15.67,
+      "cloture": false
+    },
+    {
+      "index": 47,
+      "texte": "OMBRE",
+      "debut": 15.67,
+      "fin": 15.83,
+      "cloture": false
+    },
+    {
+      "index": 48,
+      "texte": "À",
+      "debut": 15.83,
+      "fin": 15.95,
+      "cloture": false
+    },
+    {
+      "index": 49,
+      "texte": "MOI",
+      "debut": 15.95,
+      "fin": 16.35,
+      "cloture": false
+    },
+    {
+      "index": 50,
+      "texte": "N'A",
+      "debut": 16.35,
+      "fin": 16.59,
+      "cloture": false
+    },
+    {
+      "index": 51,
+      "texte": "JAMAIS",
+      "debut": 16.59,
+      "fin": 16.87,
+      "cloture": false
+    },
+    {
+      "index": 52,
+      "texte": "TIRÉ",
+      "debut": 16.87,
+      "fin": 17.59,
+      "cloture": false
+    },
+    {
+      "index": 53,
+      "texte": "POURTANT",
+      "debut": 17.59,
+      "fin": 18.27,
+      "cloture": false
+    },
+    {
+      "index": 54,
+      "texte": "CHAQUE",
+      "debut": 18.27,
+      "fin": 18.51,
+      "cloture": false
+    },
+    {
+      "index": 55,
+      "texte": "SOIR",
+      "debut": 18.51,
+      "fin": 19.11,
+      "cloture": false
+    },
+    {
+      "index": 56,
+      "texte": "MA",
+      "debut": 19.11,
+      "fin": 19.23,
+      "cloture": false
+    },
+    {
+      "index": 57,
+      "texte": "MÈRE",
+      "debut": 19.23,
+      "fin": 19.47,
+      "cloture": false
+    },
+    {
+      "index": 58,
+      "texte": "TENAIT",
+      "debut": 19.47,
+      "fin": 19.71,
+      "cloture": false
+    },
+    {
+      "index": 59,
+      "texte": "MA",
+      "debut": 19.71,
+      "fin": 19.843,
+      "cloture": false
+    },
+    {
+      "index": 60,
+      "texte": "LAISSE",
+      "debut": 19.843,
+      "fin": 20.03,
+      "cloture": false
+    },
+    {
+      "index": 61,
+      "texte": "AVEC",
+      "debut": 20.03,
+      "fin": 20.27,
+      "cloture": false
+    },
+    {
+      "index": 62,
+      "texte": "MOI",
+      "debut": 20.27,
+      "fin": 20.75,
+      "cloture": false
+    },
+    {
+      "index": 63,
+      "texte": "À",
+      "debut": 20.75,
+      "fin": 20.87,
+      "cloture": false
+    },
+    {
+      "index": 64,
+      "texte": "DEUX",
+      "debut": 20.87,
+      "fin": 21.03,
+      "cloture": false
+    },
+    {
+      "index": 65,
+      "texte": "MAINS",
+      "debut": 21.03,
+      "fin": 21.63,
+      "cloture": false
+    },
+    {
+      "index": 66,
+      "texte": "ET",
+      "debut": 21.63,
+      "fin": 21.83,
+      "cloture": false
+    },
+    {
+      "index": 67,
+      "texte": "ELLE",
+      "debut": 21.83,
+      "fin": 22.35,
+      "cloture": false
+    },
+    {
+      "index": 68,
+      "texte": "ELLE",
+      "debut": 22.35,
+      "fin": 22.47,
+      "cloture": false
+    },
+    {
+      "index": 69,
+      "texte": "N'AVAIT",
+      "debut": 22.47,
+      "fin": 22.75,
+      "cloture": false
+    },
+    {
+      "index": 70,
+      "texte": "PAS",
+      "debut": 22.75,
+      "fin": 22.87,
+      "cloture": false
+    },
+    {
+      "index": 71,
+      "texte": "D'OMBRE",
+      "debut": 22.87,
+      "fin": 23.63,
+      "cloture": false
+    },
+    {
+      "index": 72,
+      "texte": "JE",
+      "debut": 23.63,
+      "fin": 23.75,
+      "cloture": false
+    },
+    {
+      "index": 73,
+      "texte": "CROYAIS",
+      "debut": 23.75,
+      "fin": 24.07,
+      "cloture": false
+    },
+    {
+      "index": 74,
+      "texte": "QUE",
+      "debut": 24.07,
+      "fin": 24.15,
+      "cloture": false
+    },
+    {
+      "index": 75,
+      "texte": "LA",
+      "debut": 24.15,
+      "fin": 24.27,
+      "cloture": false
+    },
+    {
+      "index": 76,
+      "texte": "SIENNE",
+      "debut": 24.27,
+      "fin": 24.55,
+      "cloture": false
+    },
+    {
+      "index": 77,
+      "texte": "S'ÉTAIT",
+      "debut": 24.55,
+      "fin": 24.83,
+      "cloture": false
+    },
+    {
+      "index": 78,
+      "texte": "ENFUIE",
+      "debut": 24.83,
+      "fin": 25.79,
+      "cloture": false
+    },
+    {
+      "index": 79,
+      "texte": "LE",
+      "debut": 25.79,
+      "fin": 25.91,
+      "cloture": false
+    },
+    {
+      "index": 80,
+      "texte": "SOIR",
+      "debut": 25.91,
+      "fin": 26.07,
+      "cloture": false
+    },
+    {
+      "index": 81,
+      "texte": "DE",
+      "debut": 26.07,
+      "fin": 26.19,
+      "cloture": false
+    },
+    {
+      "index": 82,
+      "texte": "LA",
+      "debut": 26.19,
+      "fin": 26.35,
+      "cloture": false
+    },
+    {
+      "index": 83,
+      "texte": "FÊTE",
+      "debut": 26.35,
+      "fin": 26.91,
+      "cloture": false
+    },
+    {
+      "index": 84,
+      "texte": "J'ÉTAIS",
+      "debut": 26.91,
+      "fin": 27.27,
+      "cloture": false
+    },
+    {
+      "index": 85,
+      "texte": "SEUL",
+      "debut": 27.27,
+      "fin": 27.55,
+      "cloture": false
+    },
+    {
+      "index": 86,
+      "texte": "SUR",
+      "debut": 27.55,
+      "fin": 27.67,
+      "cloture": false
+    },
+    {
+      "index": 87,
+      "texte": "LA",
+      "debut": 27.67,
+      "fin": 27.79,
+      "cloture": false
+    },
+    {
+      "index": 88,
+      "texte": "PLACE",
+      "debut": 27.79,
+      "fin": 28.59,
+      "cloture": false
+    },
+    {
+      "index": 89,
+      "texte": "AU",
+      "debut": 28.59,
+      "fin": 28.723,
+      "cloture": false
+    },
+    {
+      "index": 90,
+      "texte": "DERNIER",
+      "debut": 28.723,
+      "fin": 28.99,
+      "cloture": false
+    },
+    {
+      "index": 91,
+      "texte": "RAYON",
+      "debut": 28.99,
+      "fin": 29.63,
+      "cloture": false
+    },
+    {
+      "index": 92,
+      "texte": "MA",
+      "debut": 29.63,
+      "fin": 29.763,
+      "cloture": false
+    },
+    {
+      "index": 93,
+      "texte": "LAISSE",
+      "debut": 29.763,
+      "fin": 29.95,
+      "cloture": false
+    },
+    {
+      "index": 94,
+      "texte": "A",
+      "debut": 29.95,
+      "fin": 30.11,
+      "cloture": false
+    },
+    {
+      "index": 95,
+      "texte": "CASSÉ",
+      "debut": 30.11,
+      "fin": 30.83,
+      "cloture": false
+    },
+    {
+      "index": 96,
+      "texte": "MON",
+      "debut": 30.83,
+      "fin": 30.99,
+      "cloture": false
+    },
+    {
+      "index": 97,
+      "texte": "OMBRE",
+      "debut": 30.99,
+      "fin": 31.27,
+      "cloture": false
+    },
+    {
+      "index": 98,
+      "texte": "S'EST",
+      "debut": 31.27,
+      "fin": 31.55,
+      "cloture": false
+    },
+    {
+      "index": 99,
+      "texte": "ARRACHÉE",
+      "debut": 31.55,
+      "fin": 31.83,
+      "cloture": false
+    },
+    {
+      "index": 100,
+      "texte": "DU",
+      "debut": 31.83,
+      "fin": 31.95,
+      "cloture": false
+    },
+    {
+      "index": 101,
+      "texte": "TROTTOIR",
+      "debut": 31.95,
+      "fin": 32.59,
+      "cloture": false
+    },
+    {
+      "index": 102,
+      "texte": "ET",
+      "debut": 32.59,
+      "fin": 32.71,
+      "cloture": false
+    },
+    {
+      "index": 103,
+      "texte": "ELLE",
+      "debut": 32.71,
+      "fin": 32.83,
+      "cloture": false
+    },
+    {
+      "index": 104,
+      "texte": "A",
+      "debut": 32.83,
+      "fin": 32.99,
+      "cloture": false
+    },
+    {
+      "index": 105,
+      "texte": "FILÉ",
+      "debut": 32.99,
+      "fin": 33.27,
+      "cloture": false
+    },
+    {
+      "index": 106,
+      "texte": "À",
+      "debut": 33.27,
+      "fin": 33.35,
+      "cloture": false
+    },
+    {
+      "index": 107,
+      "texte": "TRAVERS",
+      "debut": 33.35,
+      "fin": 33.67,
+      "cloture": false
+    },
+    {
+      "index": 108,
+      "texte": "LA",
+      "debut": 33.67,
+      "fin": 33.79,
+      "cloture": false
+    },
+    {
+      "index": 109,
+      "texte": "VILLE",
+      "debut": 33.79,
+      "fin": 34.39,
+      "cloture": false
+    },
+    {
+      "index": 110,
+      "texte": "JE",
+      "debut": 34.39,
+      "fin": 34.47,
+      "cloture": false
+    },
+    {
+      "index": 111,
+      "texte": "L'AI",
+      "debut": 34.47,
+      "fin": 34.67,
+      "cloture": false
+    },
+    {
+      "index": 112,
+      "texte": "POURSUIVIE",
+      "debut": 34.67,
+      "fin": 35.15,
+      "cloture": false
+    },
+    {
+      "index": 113,
+      "texte": "SUR",
+      "debut": 35.15,
+      "fin": 35.35,
+      "cloture": false
+    },
+    {
+      "index": 114,
+      "texte": "LES",
+      "debut": 35.35,
+      "fin": 35.47,
+      "cloture": false
+    },
+    {
+      "index": 115,
+      "texte": "TOITS",
+      "debut": 35.47,
+      "fin": 35.83,
+      "cloture": false
+    },
+    {
+      "index": 116,
+      "texte": "LE",
+      "debut": 35.83,
+      "fin": 35.95,
+      "cloture": false
+    },
+    {
+      "index": 117,
+      "texte": "LONG",
+      "debut": 35.95,
+      "fin": 36.11,
+      "cloture": false
+    },
+    {
+      "index": 118,
+      "texte": "DU",
+      "debut": 36.11,
+      "fin": 36.27,
+      "cloture": false
+    },
+    {
+      "index": 119,
+      "texte": "CANAL",
+      "debut": 36.27,
+      "fin": 36.71,
+      "cloture": false
+    },
+    {
+      "index": 120,
+      "texte": "SOUS",
+      "debut": 36.71,
+      "fin": 36.87,
+      "cloture": false
+    },
+    {
+      "index": 121,
+      "texte": "LE",
+      "debut": 36.87,
+      "fin": 36.99,
+      "cloture": false
+    },
+    {
+      "index": 122,
+      "texte": "PONT",
+      "debut": 36.99,
+      "fin": 37.63,
+      "cloture": false
+    },
+    {
+      "index": 123,
+      "texte": "DANS",
+      "debut": 37.63,
+      "fin": 37.75,
+      "cloture": false
+    },
+    {
+      "index": 124,
+      "texte": "UNE",
+      "debut": 37.75,
+      "fin": 37.87,
+      "cloture": false
+    },
+    {
+      "index": 125,
+      "texte": "VITRINE",
+      "debut": 37.87,
+      "fin": 38.59,
+      "cloture": false
+    },
+    {
+      "index": 126,
+      "texte": "J'AI",
+      "debut": 38.59,
+      "fin": 38.95,
+      "cloture": false
+    },
+    {
+      "index": 127,
+      "texte": "ENFIN",
+      "debut": 38.95,
+      "fin": 39.23,
+      "cloture": false
+    },
+    {
+      "index": 128,
+      "texte": "VU",
+      "debut": 39.23,
+      "fin": 39.47,
+      "cloture": false
+    },
+    {
+      "index": 129,
+      "texte": "SA",
+      "debut": 39.47,
+      "fin": 39.75,
+      "cloture": false
+    },
+    {
+      "index": 130,
+      "texte": "FORME",
+      "debut": 39.75,
+      "fin": 39.99,
+      "cloture": false
+    },
+    {
+      "index": 131,
+      "texte": "ENTIÈRE",
+      "debut": 39.99,
+      "fin": 40.83,
+      "cloture": false
+    },
+    {
+      "index": 132,
+      "texte": "DES",
+      "debut": 40.83,
+      "fin": 40.99,
+      "cloture": false
+    },
+    {
+      "index": 133,
+      "texte": "CHEVEUX",
+      "debut": 40.99,
+      "fin": 41.31,
+      "cloture": false
+    },
+    {
+      "index": 134,
+      "texte": "LONGS",
+      "debut": 41.31,
+      "fin": 41.95,
+      "cloture": false
+    },
+    {
+      "index": 135,
+      "texte": "UNE",
+      "debut": 41.95,
+      "fin": 42.11,
+      "cloture": false
+    },
+    {
+      "index": 136,
+      "texte": "ROBE",
+      "debut": 42.11,
+      "fin": 42.83,
+      "cloture": false
+    },
+    {
+      "index": 137,
+      "texte": "CE",
+      "debut": 42.83,
+      "fin": 42.99,
+      "cloture": false
+    },
+    {
+      "index": 138,
+      "texte": "N'ÉTAIT",
+      "debut": 42.99,
+      "fin": 43.19,
+      "cloture": false
+    },
+    {
+      "index": 139,
+      "texte": "PAS",
+      "debut": 43.19,
+      "fin": 43.31,
+      "cloture": false
+    },
+    {
+      "index": 140,
+      "texte": "MOI",
+      "debut": 43.31,
+      "fin": 43.99,
+      "cloture": false
+    },
+    {
+      "index": 141,
+      "texte": "ELLE",
+      "debut": 43.99,
+      "fin": 44.11,
+      "cloture": false
+    },
+    {
+      "index": 142,
+      "texte": "S'EST",
+      "debut": 44.11,
+      "fin": 44.39,
+      "cloture": false
+    },
+    {
+      "index": 143,
+      "texte": "ARRÊTÉE",
+      "debut": 44.39,
+      "fin": 44.67,
+      "cloture": false
+    },
+    {
+      "index": 144,
+      "texte": "DEVANT",
+      "debut": 44.67,
+      "fin": 44.91,
+      "cloture": false
+    },
+    {
+      "index": 145,
+      "texte": "CHEZ",
+      "debut": 44.91,
+      "fin": 45.043,
+      "cloture": false
+    },
+    {
+      "index": 146,
+      "texte": "NOUS",
+      "debut": 45.043,
+      "fin": 45.55,
+      "cloture": false
+    },
+    {
+      "index": 147,
+      "texte": "AUX",
+      "debut": 45.55,
+      "fin": 45.67,
+      "cloture": false
+    },
+    {
+      "index": 148,
+      "texte": "PIEDS",
+      "debut": 45.67,
+      "fin": 45.87,
+      "cloture": false
+    },
+    {
+      "index": 149,
+      "texte": "DE",
+      "debut": 45.87,
+      "fin": 45.95,
+      "cloture": false
+    },
+    {
+      "index": 150,
+      "texte": "MA",
+      "debut": 45.95,
+      "fin": 46.07,
+      "cloture": false
+    },
+    {
+      "index": 151,
+      "texte": "MÈRE",
+      "debut": 46.07,
+      "fin": 46.91,
+      "cloture": false
+    },
+    {
+      "index": 152,
+      "texte": "EXACTEMENT",
+      "debut": 46.91,
+      "fin": 47.43,
+      "cloture": false
+    },
+    {
+      "index": 153,
+      "texte": "À",
+      "debut": 47.43,
+      "fin": 47.55,
+      "cloture": false
+    },
+    {
+      "index": 154,
+      "texte": "SA",
+      "debut": 47.55,
+      "fin": 47.83,
+      "cloture": false
+    },
+    {
+      "index": 155,
+      "texte": "PLACE",
+      "debut": 47.83,
+      "fin": 48.47,
+      "cloture": false
+    },
+    {
+      "index": 156,
+      "texte": "MA",
+      "debut": 48.47,
+      "fin": 48.59,
+      "cloture": false
+    },
+    {
+      "index": 157,
+      "texte": "MÈRE",
+      "debut": 48.59,
+      "fin": 48.75,
+      "cloture": false
+    },
+    {
+      "index": 158,
+      "texte": "S'EST",
+      "debut": 48.75,
+      "fin": 49.03,
+      "cloture": false
+    },
+    {
+      "index": 159,
+      "texte": "AGENOUILLÉE",
+      "debut": 49.03,
+      "fin": 49.83,
+      "cloture": false
+    },
+    {
+      "index": 160,
+      "texte": "ET",
+      "debut": 49.83,
+      "fin": 49.95,
+      "cloture": false
+    },
+    {
+      "index": 161,
+      "texte": "ELLE",
+      "debut": 49.95,
+      "fin": 50.083,
+      "cloture": false
+    },
+    {
+      "index": 162,
+      "texte": "M'A",
+      "debut": 50.083,
+      "fin": 50.27,
+      "cloture": false
+    },
+    {
+      "index": 163,
+      "texte": "TOUT",
+      "debut": 50.27,
+      "fin": 50.43,
+      "cloture": false
+    },
+    {
+      "index": 164,
+      "texte": "AVOUÉ",
+      "debut": 50.43,
+      "fin": 51.11,
+      "cloture": false
+    },
+    {
+      "index": 165,
+      "texte": "JE",
+      "debut": 51.11,
+      "fin": 51.23,
+      "cloture": false
+    },
+    {
+      "index": 166,
+      "texte": "SUIS",
+      "debut": 51.23,
+      "fin": 51.47,
+      "cloture": false
+    },
+    {
+      "index": 167,
+      "texte": "NÉ",
+      "debut": 51.47,
+      "fin": 51.71,
+      "cloture": false
+    },
+    {
+      "index": 168,
+      "texte": "SANS",
+      "debut": 51.71,
+      "fin": 51.95,
+      "cloture": false
+    },
+    {
+      "index": 169,
+      "texte": "OMBRE",
+      "debut": 51.95,
+      "fin": 52.67,
+      "cloture": false
+    },
+    {
+      "index": 170,
+      "texte": "ICI",
+      "debut": 52.67,
+      "fin": 53.31,
+      "cloture": false
+    },
+    {
+      "index": 171,
+      "texte": "UN",
+      "debut": 53.31,
+      "fin": 53.47,
+      "cloture": false
+    },
+    {
+      "index": 172,
+      "texte": "ENFANT",
+      "debut": 53.47,
+      "fin": 53.79,
+      "cloture": false
+    },
+    {
+      "index": 173,
+      "texte": "SANS",
+      "debut": 53.79,
+      "fin": 54.03,
+      "cloture": false
+    },
+    {
+      "index": 174,
+      "texte": "OMBRE",
+      "debut": 54.03,
+      "fin": 54.55,
+      "cloture": false
+    },
+    {
+      "index": 175,
+      "texte": "LA",
+      "debut": 54.55,
+      "fin": 54.67,
+      "cloture": false
+    },
+    {
+      "index": 176,
+      "texte": "VILLE",
+      "debut": 54.67,
+      "fin": 54.87,
+      "cloture": false
+    },
+    {
+      "index": 177,
+      "texte": "L'EFFACE",
+      "debut": 54.87,
+      "fin": 55.87,
+      "cloture": false
+    },
+    {
+      "index": 178,
+      "texte": "ALORS",
+      "debut": 55.87,
+      "fin": 56.39,
+      "cloture": false
+    },
+    {
+      "index": 179,
+      "texte": "LE",
+      "debut": 56.39,
+      "fin": 56.51,
+      "cloture": false
+    },
+    {
+      "index": 180,
+      "texte": "JOUR",
+      "debut": 56.51,
+      "fin": 56.71,
+      "cloture": false
+    },
+    {
+      "index": 181,
+      "texte": "DE",
+      "debut": 56.71,
+      "fin": 56.79,
+      "cloture": false
+    },
+    {
+      "index": 182,
+      "texte": "MA",
+      "debut": 56.79,
+      "fin": 57.11,
+      "cloture": false
+    },
+    {
+      "index": 183,
+      "texte": "NAISSANCE",
+      "debut": 57.11,
+      "fin": 57.67,
+      "cloture": false
+    },
+    {
+      "index": 184,
+      "texte": "ELLE",
+      "debut": 57.67,
+      "fin": 57.79,
+      "cloture": false
+    },
+    {
+      "index": 185,
+      "texte": "M'A",
+      "debut": 57.79,
+      "fin": 57.91,
+      "cloture": false
+    },
+    {
+      "index": 186,
+      "texte": "DONNÉ",
+      "debut": 57.91,
+      "fin": 58.15,
+      "cloture": false
+    },
+    {
+      "index": 187,
+      "texte": "LA",
+      "debut": 58.15,
+      "fin": 58.27,
+      "cloture": false
+    },
+    {
+      "index": 188,
+      "texte": "SIENNE",
+      "debut": 58.27,
+      "fin": 59.11,
+      "cloture": false
+    },
+    {
+      "index": 189,
+      "texte": "DEPUIS",
+      "debut": 59.11,
+      "fin": 59.67,
+      "cloture": false
+    },
+    {
+      "index": 190,
+      "texte": "C'EST",
+      "debut": 59.67,
+      "fin": 59.95,
+      "cloture": false
+    },
+    {
+      "index": 191,
+      "texte": "ELLE",
+      "debut": 59.95,
+      "fin": 60.19,
+      "cloture": false
+    },
+    {
+      "index": 192,
+      "texte": "QUI",
+      "debut": 60.19,
+      "fin": 60.43,
+      "cloture": false
+    },
+    {
+      "index": 193,
+      "texte": "VIT",
+      "debut": 60.43,
+      "fin": 60.55,
+      "cloture": false
+    },
+    {
+      "index": 194,
+      "texte": "À",
+      "debut": 60.55,
+      "fin": 60.63,
+      "cloture": false
+    },
+    {
+      "index": 195,
+      "texte": "MOITIÉ",
+      "debut": 60.63,
+      "fin": 60.99,
+      "cloture": false
+    },
+    {
+      "index": 196,
+      "texte": "EFFACÉE",
+      "debut": 60.99,
+      "fin": 61.75,
+      "cloture": false
+    },
+    {
+      "index": 197,
+      "texte": "ELLE",
+      "debut": 61.75,
+      "fin": 61.87,
+      "cloture": false
+    },
+    {
+      "index": 198,
+      "texte": "A",
+      "debut": 61.87,
+      "fin": 62.03,
+      "cloture": false
+    },
+    {
+      "index": 199,
+      "texte": "RENOUÉ",
+      "debut": 62.03,
+      "fin": 62.31,
+      "cloture": false
+    },
+    {
+      "index": 200,
+      "texte": "LA",
+      "debut": 62.31,
+      "fin": 62.39,
+      "cloture": false
+    },
+    {
+      "index": 201,
+      "texte": "LAISSE",
+      "debut": 62.39,
+      "fin": 62.617,
+      "cloture": false
+    },
+    {
+      "index": 202,
+      "texte": "À",
+      "debut": 62.617,
+      "fin": 62.67,
+      "cloture": false
+    },
+    {
+      "index": 203,
+      "texte": "MON",
+      "debut": 62.67,
+      "fin": 62.83,
+      "cloture": false
+    },
+    {
+      "index": 204,
+      "texte": "POIGNET",
+      "debut": 62.83,
+      "fin": 63.51,
+      "cloture": false
+    },
+    {
+      "index": 205,
+      "texte": "ELLE",
+      "debut": 63.51,
+      "fin": 63.67,
+      "cloture": false
+    },
+    {
+      "index": 206,
+      "texte": "A",
+      "debut": 63.67,
+      "fin": 63.83,
+      "cloture": false
+    },
+    {
+      "index": 207,
+      "texte": "DIT",
+      "debut": 63.83,
+      "fin": 64.377,
+      "cloture": false
+    },
+    {
+      "index": 208,
+      "texte": "GARDE-LA",
+      "debut": 64.377,
+      "fin": 65.07,
+      "cloture": false
+    },
+    {
+      "index": 209,
+      "texte": "MOI",
+      "debut": 65.07,
+      "fin": 65.51,
+      "cloture": false
+    },
+    {
+      "index": 210,
+      "texte": "JE",
+      "debut": 65.51,
+      "fin": 65.63,
+      "cloture": false
+    },
+    {
+      "index": 211,
+      "texte": "T'AI",
+      "debut": 65.63,
+      "fin": 66.27,
+      "cloture": false
+    },
+    {
+      "index": 212,
+      "texte": "DEPUIS",
+      "debut": 66.27,
+      "fin": 66.91,
+      "cloture": false
+    },
+    {
+      "index": 213,
+      "texte": "JE",
+      "debut": 66.91,
+      "fin": 67.07,
+      "cloture": false
+    },
+    {
+      "index": 214,
+      "texte": "MARCHE",
+      "debut": 67.07,
+      "fin": 67.43,
+      "cloture": false
+    },
+    {
+      "index": 215,
+      "texte": "TOUJOURS",
+      "debut": 67.43,
+      "fin": 67.79,
+      "cloture": false
+    },
+    {
+      "index": 216,
+      "texte": "TOUT",
+      "debut": 67.79,
+      "fin": 67.95,
+      "cloture": false
+    },
+    {
+      "index": 217,
+      "texte": "PRÈS",
+      "debut": 67.95,
+      "fin": 68.19,
+      "cloture": false
+    },
+    {
+      "index": 218,
+      "texte": "D'ELLE",
+      "debut": 68.19,
+      "fin": 68.63,
+      "cloture": false
+    },
+    {
+      "index": 219,
+      "texte": "POUR",
+      "debut": 68.63,
+      "fin": 68.75,
+      "cloture": false
+    },
+    {
+      "index": 220,
+      "texte": "QUE",
+      "debut": 68.75,
+      "fin": 68.91,
+      "cloture": false
+    },
+    {
+      "index": 221,
+      "texte": "NOTRE",
+      "debut": 68.91,
+      "fin": 69.19,
+      "cloture": false
+    },
+    {
+      "index": 222,
+      "texte": "OMBRE",
+      "debut": 69.19,
+      "fin": 69.39,
+      "cloture": false
+    },
+    {
+      "index": 223,
+      "texte": "NOUS",
+      "debut": 69.39,
+      "fin": 69.63,
+      "cloture": false
+    },
+    {
+      "index": 224,
+      "texte": "COUVRE",
+      "debut": 69.63,
+      "fin": 70.03,
+      "cloture": false
+    },
+    {
+      "index": 225,
+      "texte": "TOUS",
+      "debut": 70.03,
+      "fin": 70.19,
+      "cloture": false
+    },
+    {
+      "index": 226,
+      "texte": "LES",
+      "debut": 70.19,
+      "fin": 70.31,
+      "cloture": false
+    },
+    {
+      "index": 227,
+      "texte": "DEUX",
+      "debut": 70.31,
+      "fin": 70.99,
+      "cloture": false
+    },
+    {
+      "index": 228,
+      "texte": "PAS",
+      "debut": 70.99,
+      "fin": 71.23,
+      "cloture": false
+    },
+    {
+      "index": 229,
+      "texte": "ABONNÉ ?",
+      "debut": 71.23,
+      "fin": 71.87,
+      "cloture": false
+    },
+    {
+      "index": 230,
+      "texte": "LA",
+      "debut": 71.87,
+      "fin": 72.03,
+      "cloture": false
+    },
+    {
+      "index": 231,
+      "texte": "VILLE",
+      "debut": 72.03,
+      "fin": 72.35,
+      "cloture": false
+    },
+    {
+      "index": 232,
+      "texte": "T'EFFACE",
+      "debut": 72.35,
+      "fin": 73.39,
+      "cloture": false
+    },
+    {
+      "index": 233,
+      "texte": "RÈGLE",
+      "debut": 73.39,
+      "fin": 73.71,
+      "cloture": false
+    },
+    {
+      "index": 234,
+      "texte": "N°13",
+      "debut": 73.71,
+      "fin": 74.75,
+      "cloture": false
+    },
+    {
+      "index": 235,
+      "texte": "DEMAIN",
+      "debut": 74.75,
+      "fin": 75.47,
+      "cloture": false
+    },
+    {
+      "index": 236,
+      "texte": "ET",
+      "debut": 75.47,
+      "fin": 75.67,
+      "cloture": false
+    },
+    {
+      "index": 237,
+      "texte": "TOI",
+      "debut": 75.67,
+      "fin": 76.11,
+      "cloture": false
+    },
+    {
+      "index": 238,
+      "texte": "TU",
+      "debut": 76.11,
+      "fin": 76.217,
+      "cloture": false
+    },
+    {
+      "index": 239,
+      "texte": "LUI",
+      "debut": 76.217,
+      "fin": 76.35,
+      "cloture": false
+    },
+    {
+      "index": 240,
+      "texte": "AURAIS",
+      "debut": 76.35,
+      "fin": 76.59,
+      "cloture": false
+    },
+    {
+      "index": 241,
+      "texte": "RENDU",
+      "debut": 76.59,
+      "fin": 76.83,
+      "cloture": false
+    },
+    {
+      "index": 242,
+      "texte": "SON",
+      "debut": 76.83,
+      "fin": 76.99,
+      "cloture": false
+    },
+    {
+      "index": 243,
+      "texte": "OMBRE ?",
+      "debut": 76.99,
+      "fin": 77.95,
+      "cloture": false
+    },
+    {
+      "index": 244,
+      "texte": "Et toi, tu lui aurais rendu son ombre ?",
+      "debut": 78,
+      "fin": 79.05,
+      "cloture": true
+    }
+  ]
+}

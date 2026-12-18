@@ -1,0 +1,48 @@
+Règle n°12 de la ville : chacun doit tenir son ombre en laisse… la mienne n'était pas à moi
+
+Durée : 79.1 s · Narration à la 1re personne : 243 mots · 1080×1920, 30 i/s
+
+NARRATION — TEXTE INTÉGRAL
+
+Règle n°12 de la ville : chacun doit tenir son ombre en laisse. Une ombre qui s'échappe ne revient jamais. Au coucher du soleil, les ombres s'allongent et tirent comme des chiens. Les vieux s'accrochent aux lampadaires. Les enfants se font traîner sur des rues entières. Mon ombre à moi n'a jamais tiré. Pourtant, chaque soir, ma mère tenait ma laisse avec moi, à deux mains. Et elle, elle n'avait pas d'ombre. Je croyais que la sienne s'était enfuie. Le soir de la fête, j'étais seul sur la place. Au dernier rayon, ma laisse a cassé. Mon ombre s'est arrachée du trottoir et elle a filé à travers la ville. Je l'ai poursuivie sur les toits, le long du canal, sous le pont. Dans une vitrine, j'ai enfin vu sa forme entière. Des cheveux longs. Une robe. Ce n'était pas moi. Elle s'est arrêtée devant chez nous. Aux pieds de ma mère. Exactement à sa place. Ma mère s'est agenouillée, et elle m'a tout avoué. Je suis né sans ombre. Ici, un enfant sans ombre, la ville l'efface. Alors, le jour de ma naissance, elle m'a donné la sienne. Depuis, c'est elle qui vit à moitié effacée. Elle a renoué la laisse à mon poignet. Elle a dit : garde-la, moi, je t'ai. Depuis, je marche toujours tout près d'elle, pour que notre ombre nous couvre tous les deux. Pas abonné ? La ville t'efface. Règle n°13, demain. Et toi, tu lui aurais rendu son ombre ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — La règle (0:00.0 → 0:06.8, 6.8 s, 19 mots)
+Règle n°12 de la ville : chacun doit tenir son ombre en laisse. Une ombre qui s'échappe ne revient jamais.
+
+Scène 2 — Le coucher (0:06.8 → 0:15.5, 8.6 s, 26 mots)
+Au coucher du soleil, les ombres s'allongent et tirent comme des chiens. Les vieux s'accrochent aux lampadaires. Les enfants se font traîner sur des rues entières.
+
+Scène 3 — Ma mère (0:15.5 → 0:25.8, 10.3 s, 33 mots)
+Mon ombre à moi n'a jamais tiré. Pourtant, chaque soir, ma mère tenait ma laisse avec moi, à deux mains. Et elle, elle n'avait pas d'ombre. Je croyais que la sienne s'était enfuie.
+
+Scène 4 — La laisse casse (0:25.8 → 0:34.4, 8.6 s, 31 mots)
+Le soir de la fête, j'étais seul sur la place. Au dernier rayon, ma laisse a cassé. Mon ombre s'est arrachée du trottoir et elle a filé à travers la ville.
+
+Scène 5 — La poursuite (0:34.4 → 0:44.0, 9.6 s, 31 mots)
+Je l'ai poursuivie sur les toits, le long du canal, sous le pont. Dans une vitrine, j'ai enfin vu sa forme entière. Des cheveux longs. Une robe. Ce n'était pas moi.
+
+Scène 6 — À sa place (0:44.0 → 0:51.1, 7.1 s, 24 mots)
+Elle s'est arrêtée devant chez nous. Aux pieds de ma mère. Exactement à sa place. Ma mère s'est agenouillée, et elle m'a tout avoué.
+
+Scène 7 — Né sans ombre (0:51.1 → 1:01.8, 10.6 s, 32 mots)
+Je suis né sans ombre. Ici, un enfant sans ombre, la ville l'efface. Alors, le jour de ma naissance, elle m'a donné la sienne. Depuis, c'est elle qui vit à moitié effacée.
+
+Scène 8 — Garde-la (1:01.8 → 1:11.0, 9.2 s, 31 mots)
+Elle a renoué la laisse à mon poignet. Elle a dit : garde-la, moi, je t'ai. Depuis, je marche toujours tout près d'elle, pour que notre ombre nous couvre tous les deux.
+
+Scène 9 — Demain (1:11.0 → 1:18.1, 7.1 s, 16 mots)
+Pas abonné ? La ville t'efface. Règle n°13, demain. Et toi, tu lui aurais rendu son ombre ?
+
+RETOURNEMENT FINAL
+
+Dans la ville, chacun tient son ombre en laisse : au coucher du soleil, les ombres tirent et une ombre échappée ne revient jamais. L'ombre du narrateur ne tire jamais, mais sa mère tient sa laisse avec lui chaque soir, et elle n'a pas d'ombre. Le soir de la fête, la laisse casse ; il poursuit son ombre à travers la ville et voit dans une vitrine qu'elle a des cheveux longs et une robe. L'ombre s'arrête aux pieds de sa mère : il est né sans ombre, et ici la ville efface un enfant sans ombre ; à sa naissance, sa mère lui a donné la sienne et vit depuis à moitié effacée. Elle la lui renoue au poignet : « garde-la, moi, je t'ai. »
+
+QUESTION FINALE
+
+Et toi, tu lui aurais rendu son ombre ?
+
+SOUS-TITRES : incrustés, gros, blanc à contour noir épais, 2 lignes au maximum, mots-clés colorés en jaune ou en rouge, centrés à 70 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt.
+
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : à partir de 1:11.0, calée sur la phrase « Pas abonné ? La ville t'efface. Règle n°13, demain. » (8 mots), juste avant la question finale. Un bouton « S'ABONNER » apparaît, un curseur clique, le bouton devient « ABONNÉ », puis un pouce et une cloche s'animent.

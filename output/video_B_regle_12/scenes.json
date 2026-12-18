@@ -1,0 +1,313 @@
+{
+ "titre": "Règle n°12 de la ville : chacun doit tenir son ombre en laisse… la mienne n'était pas à moi",
+ "duree_s": 79.08,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 243,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 6.83,
+   "texte": "Règle n°12 de la ville : chacun doit tenir son ombre en laisse. Une ombre qui s'échappe ne revient jamais.",
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.93,
+     "image": "« Règle n°12 de la ville » (accroche) : la place au soleil rasant doré ; chaque passant tient au bout d'une laisse rouge son ombre plate et noire, qui trotte, flaire, tire"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.93,
+     "duree_s": 2.36,
+     "image": "« Chacun doit tenir son ombre en laisse » : le panneau « RÈGLE N°12 » ; à côté, la fleuriste et son ombre qui flaire les seaux de fleurs"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.29,
+     "duree_s": 2.48,
+     "image": "« Une ombre qui s'échappe ne revient jamais » : contre-jour doré sur le canal ; une ombre a cassé sa laisse et file sur le quai puis sur l'eau, vers le soleil ; son propriétaire tend le bras"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le coucher",
+   "debut_s": 6.83,
+   "fin_s": 15.47,
+   "texte": "Au coucher du soleil, les ombres s'allongent et tirent comme des chiens. Les vieux s'accrochent aux lampadaires. Les enfants se font traîner sur des rues entières.",
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.77,
+     "duree_s": 2.28,
+     "image": "« Au coucher du soleil, les ombres s'allongent » : la place vue d'en haut ; les ombres s'étirent vers l'est"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 9.05,
+     "duree_s": 1.64,
+     "image": "« … et tirent comme des chiens » : sur le quai, deux passants penchés en arrière, tirés par leur ombre au bout de la laisse tendue"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.69,
+     "duree_s": 1.96,
+     "image": "« Les vieux s'accrochent aux lampadaires » : un vieux monsieur à l'horizontale, cramponné au réverbère, son ombre tire vers l'est"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 12.65,
+     "duree_s": 2.76,
+     "image": "« Les enfants se font traîner sur des rues entières » : travelling ; trois enfants glissent assis sur les pavés, tirés par leur ombre, ravis"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Ma mère",
+   "debut_s": 15.47,
+   "fin_s": 25.79,
+   "texte": "Mon ombre à moi n'a jamais tiré. Pourtant, chaque soir, ma mère tenait ma laisse avec moi, à deux mains. Et elle, elle n'avait pas d'ombre. Je croyais que la sienne s'était enfuie.",
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 15.41,
+     "duree_s": 2.12,
+     "image": "« Mon ombre à moi n'a jamais tiré » : le narrateur marche sur le quai, son ombre sage à ses pieds"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 17.53,
+     "duree_s": 2.44,
+     "image": "« Pourtant, chaque soir, ma mère tenait ma laisse avec moi » : la mère et le fils en pied ; elle tient la laisse à deux mains"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 19.97,
+     "duree_s": 1.6,
+     "image": "« … à deux mains » (gros plan) : les mains de la mère sur la laisse rouge, à côté du poignet du fils"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 21.57,
+     "duree_s": 2,
+     "image": "« Et elle, elle n'avait pas d'ombre » : plan large en plongée ; tout le quai a une ombre allongée au bout d'une laisse, sauf elle"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 23.57,
+     "duree_s": 2.16,
+     "image": "« Je croyais que la sienne s'était enfuie » : contre-jour ; la mère se tourne vers le soleil couchant, au bout du canal"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La laisse casse",
+   "debut_s": 25.79,
+   "fin_s": 34.39,
+   "texte": "Le soir de la fête, j'étais seul sur la place. Au dernier rayon, ma laisse a cassé. Mon ombre s'est arrachée du trottoir et elle a filé à travers la ville.",
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 25.73,
+     "duree_s": 2.8,
+     "image": "« Le soir de la fête, j'étais seul sur la place » : la place en fête (guirlandes, danseurs, accordéon) ; le narrateur seul au milieu"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 28.53,
+     "duree_s": 2.24,
+     "image": "« Au dernier rayon, ma laisse a cassé » : le soleil passe derrière les toits ; son ombre tire de plus en plus fort ; la laisse claque"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 30.77,
+     "duree_s": 1.76,
+     "image": "« Mon ombre s'est arrachée du trottoir » : l'ombre se cabre, se décolle des pavés et se dresse, noire, devant lui"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 32.53,
+     "duree_s": 1.8,
+     "image": "« … et elle a filé à travers la ville » : l'ombre file, de profil, vers les quais ; il court derrière elle"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La poursuite",
+   "debut_s": 34.39,
+   "fin_s": 43.99,
+   "texte": "Je l'ai poursuivie sur les toits, le long du canal, sous le pont. Dans une vitrine, j'ai enfin vu sa forme entière. Des cheveux longs. Une robe. Ce n'était pas moi.",
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 34.33,
+     "duree_s": 1.44,
+     "image": "« Je l'ai poursuivie sur les toits » : crépuscule bleu ; l'ombre court sur les pans d'ardoise, de toit en toit ; il court sur le quai"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 35.77,
+     "duree_s": 1.8,
+     "image": "« … le long du canal, sous le pont » : l'ombre glisse sur l'eau et passe sous l'arche du pont"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 37.57,
+     "duree_s": 3.2,
+     "image": "« Dans une vitrine, j'ai enfin vu sa forme entière » : l'ombre atteint la vitrine éclairée de la mercerie et s'y dresse"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 40.77,
+     "duree_s": 2,
+     "image": "« Des cheveux longs. Une robe. » (plan clé) : de face, sur la vitre éclairée, la silhouette noire d'une femme aux longs cheveux, en robe ; le narrateur devant"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 42.77,
+     "duree_s": 1.16,
+     "image": "« Ce n'était pas moi » (gros plan) : le visage du narrateur, éclairé par la vitrine, qui comprend"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "À sa place",
+   "debut_s": 43.99,
+   "fin_s": 51.11,
+   "texte": "Elle s'est arrêtée devant chez nous. Aux pieds de ma mère. Exactement à sa place. Ma mère s'est agenouillée, et elle m'a tout avoué.",
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 43.93,
+     "duree_s": 1.56,
+     "image": "« Elle s'est arrêtée devant chez nous » : l'ombre quitte la vitrine et file sur le quai jusqu'à la porte turquoise"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 45.49,
+     "duree_s": 2.92,
+     "image": "« Aux pieds de ma mère. Exactement à sa place. » (plan clé) : la mère devant sa porte ; l'ombre vient se glisser à ses pieds et s'ajuste exactement à sa silhouette, dans un frisson doré"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 48.41,
+     "duree_s": 2.64,
+     "image": "« Ma mère s'est agenouillée, et elle m'a tout avoué » : elle s'agenouille devant lui, la main sur sa joue"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Né sans ombre",
+   "debut_s": 51.11,
+   "fin_s": 61.75,
+   "texte": "Je suis né sans ombre. Ici, un enfant sans ombre, la ville l'efface. Alors, le jour de ma naissance, elle m'a donné la sienne. Depuis, c'est elle qui vit à moitié effacée.",
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 51.05,
+     "duree_s": 1.56,
+     "image": "Souvenir : « Je suis né sans ombre » : la chambre dorée ; sous la lampe, le bébé dans son berceau n'a aucune ombre"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 52.61,
+     "duree_s": 3.2,
+     "image": "Souvenir : « Ici, un enfant sans ombre, la ville l'efface » : la jeune mère, inquiète, penchée sur le berceau"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 55.81,
+     "duree_s": 3.24,
+     "image": "Souvenir : « … elle m'a donné la sienne » (plan clé) : agenouillée, elle décolle son ombre du plancher, la soulève dans un scintillement doré et la pose sous le berceau"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 59.05,
+     "duree_s": 2.64,
+     "image": "« Depuis, c'est elle qui vit à moitié effacée » : retour à la nuit ; la mère, pâle et translucide, agenouillée devant son fils"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Garde-la",
+   "debut_s": 61.75,
+   "fin_s": 70.99,
+   "texte": "Elle a renoué la laisse à mon poignet. Elle a dit : garde-la, moi, je t'ai. Depuis, je marche toujours tout près d'elle, pour que notre ombre nous couvre tous les deux.",
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 61.69,
+     "duree_s": 1.76,
+     "image": "« Elle a renoué la laisse à mon poignet » : plan rapproché ; agenouillée, elle noue la laisse rouge au poignet de son fils"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 63.45,
+     "duree_s": 2.76,
+     "image": "« Elle a dit : garde-la. Moi, je t'ai. » : elle se relève, la main sur sa joue ; il lui sourit"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 66.21,
+     "duree_s": 2.36,
+     "image": "« Depuis, je marche toujours tout près d'elle » : travelling ; ils marchent collés l'un à l'autre le long du quai"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 68.57,
+     "duree_s": 2.36,
+     "image": "« … pour que notre ombre nous couvre tous les deux » (plan clé) : vue d'en haut ; sous la lanterne, une seule ombre les couvre tous les deux"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Demain",
+   "debut_s": 70.99,
+   "fin_s": 78.05,
+   "texte": "Pas abonné ? La ville t'efface. Règle n°13, demain. Et toi, tu lui aurais rendu son ombre ?",
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 70.93,
+     "duree_s": 2.4,
+     "image": "Plan calme (appel à s'abonner) : « Pas abonné ? La ville t'efface. » ; le quai de nuit ; sous un réverbère, un passant sans ombre s'efface doucement"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 73.33,
+     "duree_s": 2.08,
+     "image": "Plan calme : « Règle n°13, demain » : le panneau « RÈGLE N°13 / DEMAIN » sur le quai, lisible ; les pavés vides en bas"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 75.41,
+     "duree_s": 1.52,
+     "image": "« Et toi… » : la mère et le fils marchent côte à côte sous les réverbères, une seule ombre pour deux"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 76.93,
+     "duree_s": 2.12,
+     "image": "« … tu lui aurais rendu son ombre ? » : la ville de canaux de nuit ; la caméra s'élève lentement au-dessus de l'eau"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu lui aurais rendu son ombre ?",
+ "appel_abonnement": "Pas abonné ? La ville t'efface. Règle n°13, demain."
+}

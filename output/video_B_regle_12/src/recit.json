@@ -1,0 +1,91 @@
+{
+ "mise_en_scene": "ombres",
+ "episode": "regle-ombre",
+ "id": "regle-ombre",
+ "titre": "RÈGLE N°12 DE LA VILLE : CHACUN DOIT TENIR SON OMBRE EN LAISSE",
+ "publication": {
+  "titre": "Règle n°12 de la ville : chacun doit tenir son ombre en laisse… la mienne n'était pas à moi",
+  "bio": [
+   "Dans ma ville, au coucher du soleil, les ombres tirent comme des chiens : il est interdit de lâcher la sienne.",
+   "Ma mère n'avait pas d'ombre… et le soir où ma laisse a cassé, j'ai découvert à qui appartenait la mienne."
+  ],
+  "question": "Et toi, tu lui aurais rendu son ombre ?",
+  "rappel": "Règle n°13 demain : abonne-toi pour devenir habitant de la ville.",
+  "hashtags": [
+   "#Shorts",
+   "#Regle12",
+   "#InThisTown",
+   "#Storytime",
+   "#Maman"
+  ]
+ },
+ "twist": "Dans la ville, chacun tient son ombre en laisse : au coucher du soleil, les ombres tirent et une ombre échappée ne revient jamais. L'ombre du narrateur ne tire jamais, mais sa mère tient sa laisse avec lui chaque soir, et elle n'a pas d'ombre. Le soir de la fête, la laisse casse ; il poursuit son ombre à travers la ville et voit dans une vitrine qu'elle a des cheveux longs et une robe. L'ombre s'arrête aux pieds de sa mère : il est né sans ombre, et ici la ville efface un enfant sans ombre ; à sa naissance, sa mère lui a donné la sienne et vit depuis à moitié effacée. Elle la lui renoue au poignet : « garde-la, moi, je t'ai. »",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Règle n°12 de la ville : chacun doit tenir son ombre en laisse. Une ombre qui s'échappe ne revient jamais."
+  },
+  {
+   "titre": "Le coucher",
+   "texte": "Au coucher du soleil, les ombres s'allongent et tirent comme des chiens. Les vieux s'accrochent aux lampadaires. Les enfants se font traîner sur des rues entières."
+  },
+  {
+   "titre": "Ma mère",
+   "texte": "Mon ombre à moi n'a jamais tiré. Pourtant, chaque soir, ma mère tenait ma laisse avec moi, à deux mains. Et elle, elle n'avait pas d'ombre. Je croyais que la sienne s'était enfuie."
+  },
+  {
+   "titre": "La laisse casse",
+   "texte": "Le soir de la fête, j'étais seul sur la place. Au dernier rayon, ma laisse a cassé. Mon ombre s'est arrachée du trottoir et elle a filé à travers la ville."
+  },
+  {
+   "titre": "La poursuite",
+   "texte": "Je l'ai poursuivie sur les toits, le long du canal, sous le pont. Dans une vitrine, j'ai enfin vu sa forme entière. Des cheveux longs. Une robe. Ce n'était pas moi."
+  },
+  {
+   "titre": "À sa place",
+   "texte": "Elle s'est arrêtée devant chez nous. Aux pieds de ma mère. Exactement à sa place. Ma mère s'est agenouillée, et elle m'a tout avoué."
+  },
+  {
+   "titre": "Né sans ombre",
+   "texte": "Je suis né sans ombre. Ici, un enfant sans ombre, la ville l'efface. Alors, le jour de ma naissance, elle m'a donné la sienne. Depuis, c'est elle qui vit à moitié effacée."
+  },
+  {
+   "titre": "Garde-la",
+   "texte": "Elle a renoué la laisse à mon poignet. Elle a dit : garde-la, moi, je t'ai. Depuis, je marche toujours tout près d'elle, pour que notre ombre nous couvre tous les deux."
+  },
+  {
+   "titre": "Demain",
+   "texte": "Pas abonné ? La ville t'efface. Règle n°13, demain. Et toi, tu lui aurais rendu son ombre ?"
+  }
+ ],
+ "cloture": "Et toi, tu lui aurais rendu son ombre ?",
+ "appel_abonne": true,
+ "prononciation": {
+  "n°12": "numéro-douze",
+  "n°13": "numéro-treize"
+ },
+ "mots_jaunes": [
+  "ombre",
+  "laisse",
+  "mère",
+  "robe",
+  "naissance",
+  "sienne",
+  "ensemble"
+ ],
+ "mots_rouges": [
+  "jamais",
+  "efface",
+  "cassé",
+  "effacée"
+ ],
+ "queue": 1.5,
+ "acceleration": 1,
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema"
+}
