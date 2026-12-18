@@ -57,6 +57,11 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 - Skills externes installées (texte pur, relues) : voir `docs/SKILLS-EXTERNES.md`. N'en installer aucune autre sans relecture complète
   (une skill est une consigne : pas de scripts, pas de commande réseau, pas de lecture de `.env`, pas de consigne commerciale).
 
+## Viral Intelligence System — histoire-roblox (2026-12-18)
+- Veille des tendances de la chaîne histoire-roblox (« In This Town »), distincte de Studio Fantôme : lire `docs/VIRAL.md`.
+- `npm run fm -- viral …` (collecte YouTube, radar, ajout, fiche, cherche, sons, perf) ; skill et sous-agent `viral-researcher` ;
+  workflow `viral.yml` (collecte chaque matin, analyse IA lun/mer/ven). Données dans `data/viral/`.
+
 ## Personnalité d'Ecto (2026-11-27)
 - Ecto est un pote sans filtre qui part en fumée puis revient avec un doudou : lire `docs/PERSONNALITE-ECTO.md` avant d'écrire.
   Consignes dans `episode.json` : `fantome.colere` (calme | enerve | furie), `fantome.accessoire`, `temps_forts[].lancer`, `ton` de scène.
