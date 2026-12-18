@@ -41,9 +41,10 @@ Le code plafonne la dynamique à 4/10 s'il n'y a aucun chiffre relevé et signal
 1. Écrire le lot dans `data/viral/lots/<AAAA-MM-JJ>.json` (schéma : `src/viral/schema.ts`, `LotSchema` : `elements`, `concepts`, `performances`).
 2. `npm run fm -- viral ajout data/viral/lots/<date>.json` → lire la sortie : « DÉJÀ VU » = doublon (normal), ⚠ = corriger le lot et relancer.
 3. Sons : `type: "son"`, `univers: "son"`, `categorie_son` (humoristique, reaction, surprise, malaise, dramatique, transition, musique_tendance, meme_audio, bruitage), `contexte_usage`, `videos_exemples`, `usage_autorise` (ex. « choisir le son dans la bibliothèque de l'appli TikTok au moment de poster ; pour YouTube, recréer un bruitage original avec src/audio »). **Jamais** de téléchargement.
-4. Nos vidéos : compléter `data/viral/nos-mecanismes.json` (`{ "<id YouTube>": { "format": "...", "mecanismes": [...] } }`) pour les Shorts listés dans `data/viral/performances.json` qui n'ont pas encore d'étiquettes.
-5. `npm run fm -- viral radar --complet` puis relire `data/viral/radar/<date>.md` : chaque section a-t-elle du solide ? Sinon, la laisser vide plutôt que remplir.
-6. Pour les 3 opportunités : `npm run fm -- viral fiche <concept-id>` (fiches lues par le chef et le créateur).
+4. Concepts réalisés : si un de nos Shorts récents (`data/viral/performances.json`) reprend clairement un concept de `concepts.json`, `npm run fm -- viral produit <concept-id> --video <url du Short>` (la boucle d'apprentissage relie alors tendance → concept → résultat).
+5. Nos vidéos : compléter `data/viral/nos-mecanismes.json` (`{ "<id YouTube>": { "format": "...", "mecanismes": [...] } }`) pour les Shorts listés dans `data/viral/performances.json` qui n'ont pas encore d'étiquettes.
+6. `npm run fm -- viral radar --complet` puis relire `data/viral/radar/<date>.md` : chaque section a-t-elle du solide ? Sinon, la laisser vide plutôt que remplir.
+7. Pour les 3 opportunités : `npm run fm -- viral fiche <concept-id>` (fiches lues par le chef et le créateur).
 
 ## 6. Règles de fond (ne jamais casser)
 - Format gagnant « Dans [lieu], [règle bizarre]… et [retournement personnel] », 60–90 s, 1re personne, question finale ; fidélisation sur B ; humour = concept absurde en une phrase, escalade, chute visuelle.

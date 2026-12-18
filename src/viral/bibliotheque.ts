@@ -77,6 +77,19 @@ export function cleCanonique(u: string, type?: string): string {
   return `url:${hote}${chemin}${type === "son" && x.search ? x.search : ""}`;
 }
 
+/**
+ * Clé d'un élément selon son type : une vidéo garde la clé de sa vidéo ; un son, une technique de montage ou une
+ * expression relevés SUR une vidéo ou une page de classement ne doivent pas prendre la clé de cette page
+ * (sinon tous les sons du même classement, ou la vidéo et sa technique, se confondraient).
+ */
+export function cleElement(type: string, u: string, titre: string): string {
+  const k = cleCanonique(u, type);
+  if (type === "video") return k;
+  if (type === "son" && k.startsWith("ttson:")) return k;
+  if (k.startsWith("yt:") || k.startsWith("tt:") || ["son", "montage", "expression"].includes(type)) return `${type}:${slug(titre)}`;
+  return k;
+}
+
 export const slug = (t: string) =>
   t
     .normalize("NFD")
@@ -95,7 +108,7 @@ export interface ResultatAjout {
 /** Ajoute ou met à jour un élément. Un doublon n'est jamais recréé : on fusionne ses nouveaux relevés et analyses. */
 export function ajouterElement(b: Base, entree: ElementEntree, maintenant = new Date(), collecte?: Element["collecte"]): ResultatAjout {
   const e = ElementSchema.parse(entree);
-  const cle = e.cle ?? cleCanonique(e.url, e.type);
+  const cle = e.cle ?? cleElement(e.type, e.url, e.titre);
   const existant = b.elements[cle];
   const jour = aujourdhui(maintenant);
   const vu_le = maintenant.toISOString();
@@ -141,7 +154,11 @@ export function entretenir(b: Base, maintenant = new Date(), dir = VIRAL_DIR): {
     const avant = el.statut;
     el.statut = statutCalcule(el, maintenant) === "obsolete" ? "obsolete" : el.statut;
     if (el.statut === "obsolete" && avant !== "obsolete") obsoletes++;
-    if (el.statut === "obsolete" && (maintenant.getTime() - Date.parse(el.vu_le)) / 86_400_000 > 30) aArchiver.push(el);
+    const ageJ = (maintenant.getTime() - Date.parse(el.vu_le)) / 86_400_000;
+    const decouvertJ = (maintenant.getTime() - Date.parse(el.date_decouverte)) / 86_400_000;
+    // Vidéo ramassée par la collecte automatique, jamais analysée ni notée : archivée après 15 jours de suivi
+    const brute = el.type === "video" && el.collecte && !el.analyse && !el.notes && decouvertJ > 15;
+    if ((el.statut === "obsolete" && ageJ > 30) || brute) aArchiver.push(el);
   }
   for (const el of aArchiver) {
     const f = fichier(path.join(dir, "archives"), `${el.vu_le.slice(0, 7)}.json`);

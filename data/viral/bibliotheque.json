@@ -1,7 +1,7 @@
 {
-  "maj": "2026-12-18T09:12:36.784Z",
+  "maj": "2026-12-18T09:17:01.251Z",
   "elements": {
-    "url:tokchart.com/trending/us": {
+    "son:santa-s-christmas-jazz-party-ella-frostlight-tiktok-us": {
       "type": "son",
       "univers": "son",
       "titre": "Santa's Christmas Jazz Party — Ella Frostlight (TikTok US)",
@@ -26,7 +26,7 @@
         "noel",
         "tokchart"
       ],
-      "cle": "url:tokchart.com/trending/us",
+      "cle": "son:santa-s-christmas-jazz-party-ella-frostlight-tiktok-us",
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:12:35.005Z",
       "statut": "croissance",
@@ -168,7 +168,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox funny skit",
         "univers": "humour"
@@ -1463,7 +1465,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:12:35.005Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox in this town",
         "univers": "roblox"
@@ -2980,7 +2984,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:12:35.004Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox in this town",
         "univers": "roblox"
@@ -3963,7 +3969,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "emergent",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox story plot twist",
         "univers": "roblox"
@@ -4029,7 +4037,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "emergent",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "in this town roblox story",
         "univers": "roblox"
@@ -4163,7 +4173,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox funny skit",
         "univers": "humour"
@@ -4830,7 +4842,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:12:34.996Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox in this town",
         "univers": "roblox"
@@ -5910,7 +5924,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox funny skit",
         "univers": "humour"
@@ -6338,7 +6354,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "croissance",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox funny skit",
         "univers": "humour"
@@ -6569,7 +6587,9 @@
       "date_decouverte": "2026-12-18",
       "vu_le": "2026-12-18T09:10:57.085Z",
       "statut": "emergent",
-      "proposes": [],
+      "proposes": [
+        "2026-12-18"
+      ],
       "collecte": {
         "requete": "roblox meme trend",
         "univers": "humour"

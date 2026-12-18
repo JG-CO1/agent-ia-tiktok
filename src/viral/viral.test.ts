@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 process.env.FM_NO_JOURNAL = "1";
-import { ajouterConcept, ajouterElement, chargerBase, chargerPerformances, cleCanonique, entretenir, type Base } from "./bibliotheque";
+import { ajouterConcept, ajouterElement, chargerBase, chargerPerformances, cleCanonique, cleElement, entretenir, type Base } from "./bibliotheque";
 import { analyserPerformances, mediane } from "./performances";
 import { ecrireRadar, genererFiche, genererRadar } from "./radar";
 import { LotSchema, type Concept, type Notes } from "./schema";
@@ -25,6 +25,11 @@ test("clé canonique : même vidéo = même clé, quelle que soit l'adresse", ()
   assert.equal(cleCanonique("https://www.tiktok.com/@z01nk5_/video/7718821499397885215?lang=fr"), "tt:7718821499397885215");
   assert.equal(cleCanonique("https://www.tiktok.com/music/boom-clap-7301234567890123456"), "ttson:7301234567890123456");
   assert.equal(cleCanonique("https://virlo.ai/trends/in-this-town-the-monster-dances-first/"), "url:virlo.ai/trends/in-this-town-the-monster-dances-first");
+  // deux sons du même classement, ou une technique relevée sur une vidéo, ne prennent pas la clé de la page
+  assert.equal(cleElement("son", "https://tokchart.com/trending/US", "Boom Clap"), "son:boom-clap");
+  assert.notEqual(cleElement("son", "https://tokchart.com/trending/US", "Autre son"), cleElement("son", "https://tokchart.com/trending/US", "Boom Clap"));
+  assert.equal(cleElement("montage", "https://youtu.be/AbC123xyz_-", "Zoom punch sur la chute"), "montage:zoom-punch-sur-la-chute");
+  assert.equal(cleElement("video", "https://youtu.be/AbC123xyz_-", "x"), "yt:AbC123xyz_-");
 });
 
 test("anti-doublon : un élément revu fusionne ses relevés au lieu d'être recréé", () => {
@@ -177,6 +182,25 @@ test("performances : médianes par format et par mécanisme, dernier relevé seu
   assert.equal(a.videos, 2);
   assert.equal(a.par_mecanisme[0].nom, "parent_disparu");
   assert.equal(a.par_mecanisme[0].mediane, 72_577);
+});
+
+test("notre chaîne : un identifiant @ qui mène à une autre chaîne est refusé, recherche par nom exact", async () => {
+  const dir = tmp();
+  const fetcher = (async (u: string) => {
+    const url = new URL(u);
+    const r = url.pathname.split("/").at(-1);
+    const ch = (id: string, title: string) => ({ items: [{ id, snippet: { title }, contentDetails: { relatedPlaylists: { uploads: `UU${id}` } } }] });
+    const corps =
+      r === "channels" ? (url.searchParams.get("forHandle") ? ch("UCautre", "Berry Roblox") : ch(url.searchParams.get("id")!, "histoire-roblox"))
+      : r === "search" ? { items: [{ id: { channelId: "UCfaux" }, snippet: { title: "Histoire Roblox FR" } }, { id: { channelId: "UCbon" }, snippet: { title: "histoire-roblox" } }] }
+      : r === "playlistItems" ? { items: [] }
+      : { items: [] };
+    return new Response(JSON.stringify(corps), { status: 200 });
+  }) as typeof fetch;
+  const { collecterNosVideos } = await import("./youtube");
+  const cfg: ConfigViral = { youtube: { budget_unites: 500, fenetre_jours: 7, min_vues: 1, min_vues_par_jour: 1, suivi_jours: 14, max_par_requete: 5, requetes: [] }, notre_chaine: { titre: "histoire-roblox", handles: ["@histoire-roblox"] }, sources_web: {} };
+  await collecterNosVideos({ quota: new Quota(500), fetcher, auth: async () => ({ key: "k" }) }, cfg, NOW, dir);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "notre-chaine.json"), "utf8")).id, "UCbon");
 });
 
 test("utilitaires YouTube", () => {

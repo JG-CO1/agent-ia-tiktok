@@ -3,28 +3,91 @@
   "youtube": {
     "budget_unites": 1600,
     "fenetre_jours": 7,
-    "min_vues": 20000,
-    "min_vues_par_jour": 5000,
+    "min_vues": 100000,
+    "min_vues_par_jour": 20000,
     "suivi_jours": 14,
     "max_par_requete": 25,
     "requetes": [
-      { "univers": "roblox", "q": "roblox in this town", "langue": "en", "region": "US" },
-      { "univers": "roblox", "q": "in this town roblox story", "langue": "en", "region": "US" },
-      { "univers": "roblox", "q": "roblox storytime sad", "langue": "en", "region": "US" },
-      { "univers": "roblox", "q": "roblox story plot twist", "langue": "en", "region": "US" },
-      { "univers": "roblox", "q": "roblox animated story mom", "langue": "en", "region": "US" },
-      { "univers": "roblox", "q": "dans cette ville roblox", "langue": "fr", "region": "FR" },
-      { "univers": "roblox", "q": "histoire roblox triste", "langue": "fr", "region": "FR" },
-      { "univers": "humour", "q": "fivem funny", "langue": "en", "region": "US" },
-      { "univers": "humour", "q": "gta rp funny moments", "langue": "en", "region": "US" },
-      { "univers": "humour", "q": "roblox funny skit", "langue": "en", "region": "US" },
-      { "univers": "humour", "q": "sketch fivem rp", "langue": "fr", "region": "FR" },
-      { "univers": "humour", "q": "roblox meme trend", "langue": "en", "region": "US" }
+      {
+        "univers": "roblox",
+        "q": "roblox in this town",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "roblox",
+        "q": "in this town roblox story",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "roblox",
+        "q": "roblox storytime sad",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "roblox",
+        "q": "roblox story plot twist",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "roblox",
+        "q": "roblox animated story mom",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "roblox",
+        "q": "dans cette ville roblox",
+        "langue": "fr",
+        "region": "FR"
+      },
+      {
+        "univers": "roblox",
+        "q": "histoire roblox triste",
+        "langue": "fr",
+        "region": "FR"
+      },
+      {
+        "univers": "humour",
+        "q": "fivem funny",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "humour",
+        "q": "gta rp funny moments",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "humour",
+        "q": "roblox funny skit",
+        "langue": "en",
+        "region": "US"
+      },
+      {
+        "univers": "humour",
+        "q": "sketch fivem rp",
+        "langue": "fr",
+        "region": "FR"
+      },
+      {
+        "univers": "humour",
+        "q": "roblox meme trend",
+        "langue": "en",
+        "region": "US"
+      }
     ]
   },
   "notre_chaine": {
     "titre": "histoire-roblox",
-    "handles": ["@histoire-roblox", "@histoireroblox"]
+    "handles": [
+      "@histoire-roblox",
+      "@histoireroblox"
+    ]
   },
   "sources_web": {
     "sons": [
@@ -32,7 +95,10 @@
       "https://tokchart.com/trending/US",
       "https://soundcharts.com/en/charts/tiktok/france"
     ],
-    "tendances": ["https://virlo.ai/trends", "https://knowyourmeme.com/memes/sort/newest"],
+    "tendances": [
+      "https://virlo.ai/trends",
+      "https://knowyourmeme.com/memes/sort/newest"
+    ],
     "recherches": [
       "roblox in this town trend tiktok",
       "virlo.ai trends roblox",

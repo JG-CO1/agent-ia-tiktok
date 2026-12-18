@@ -215,16 +215,37 @@ export async function collecterNosVideos(ctx: Contexte, cfg: ConfigViral, mainte
       return null;
     }
   })();
+  if (ch && !memeNom(ch.titre, cfg.notre_chaine.titre) && ch.id !== cfg.notre_chaine.id) ch = null; // cache d'une autre chaîne : on le refait
   if (!ch) {
-    for (const h of cfg.notre_chaine.handles) {
-      const j = await appel<{ items?: { id: string; snippet: { title: string }; contentDetails: { relatedPlaylists: { uploads: string } } }[] }>(ctx, "channels", { part: "snippet,contentDetails", forHandle: h }, 1);
+    type Ch = { id: string; snippet: { title: string }; contentDetails: { relatedPlaylists: { uploads: string } } };
+    const essais: Record<string, string>[] = [
+      ...(cfg.notre_chaine.id ? [{ id: cfg.notre_chaine.id }] : []),
+      ...cfg.notre_chaine.handles.map((h) => ({ forHandle: h })),
+    ];
+    const vus: string[] = [];
+    for (const p of essais) {
+      const j = await appel<{ items?: Ch[] }>(ctx, "channels", { part: "snippet,contentDetails", ...p }, 1);
       const it = j.items?.[0];
-      if (it) {
+      if (!it) continue;
+      vus.push(`${Object.values(p)[0]} → « ${it.snippet.title} »`);
+      // Un identifiant (@…) peut appartenir à une autre chaîne : on exige le bon nom (sauf id explicite dans la config)
+      if (p.id || memeNom(it.snippet.title, cfg.notre_chaine.titre)) {
         ch = { id: it.id, titre: it.snippet.title, uploads: it.contentDetails.relatedPlaylists.uploads };
         break;
       }
     }
-    if (!ch) throw new FmError(`chaîne introuvable par ses identifiants (${cfg.notre_chaine.handles.join(", ")}) : renseigner notre_chaine.handles dans config/viral.json`, "viral");
+    if (!ch) {
+      // Dernier recours : recherche de chaîne par son nom exact (100 unités, une seule fois : le résultat est mis en cache)
+      const j = await appel<{ items?: { id: { channelId?: string }; snippet: { title: string } }[] }>(ctx, "search", { part: "snippet", type: "channel", q: cfg.notre_chaine.titre, maxResults: "10" }, 100);
+      const it = (j.items ?? []).find((i) => i.id.channelId && memeNom(i.snippet.title, cfg.notre_chaine.titre));
+      if (it?.id.channelId) {
+        const k = await appel<{ items?: Ch[] }>(ctx, "channels", { part: "snippet,contentDetails", id: it.id.channelId }, 1);
+        const c = k.items?.[0];
+        if (c) ch = { id: c.id, titre: c.snippet.title, uploads: c.contentDetails.relatedPlaylists.uploads };
+      }
+      vus.push(`recherche « ${cfg.notre_chaine.titre} » → ${(j.items ?? []).map((i) => i.snippet.title).slice(0, 5).join(", ") || "rien"}`);
+    }
+    if (!ch) throw new FmError(`chaîne « ${cfg.notre_chaine.titre} » introuvable (${vus.join(" ; ")}) : renseigner notre_chaine.id (UC…) dans config/viral.json`, "viral");
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(cache, JSON.stringify(ch, null, 2) + "\n");
   }
@@ -259,6 +280,12 @@ export async function collecterNosVideos(ctx: Contexte, cfg: ConfigViral, mainte
   sauverPerformances(perf, dir);
   return videos.length;
 }
+
+/** Même nom de chaîne, sans tenir compte de la casse, des espaces, tirets et accents. */
+export const memeNom = (a: string, b: string) => {
+  const n = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return n(a) === n(b);
+};
 
 /** data/viral/nos-mecanismes.json : { "<id YouTube>": { format, mecanismes[], concept_id? } }, tenu par l'agent Viral Researcher. */
 export function lireMecanismes(dir: string): Record<string, { format: Performance["format"]; mecanismes: string[]; concept_id?: string }> {

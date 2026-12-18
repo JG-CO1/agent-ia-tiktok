@@ -15,8 +15,9 @@ import type { Concept, Element, Performance } from "./schema";
 
 const JOUR = 86_400_000;
 
-export function classer(els: Element[], maintenant: Date): Element[] {
-  const cle = (e: Element) => e.score ?? (dynamiqueMesuree(e, maintenant) ?? 0) * 10 - 1; // un élément noté passe devant à valeur égale
+/** Classement : radar complet = éléments analysés et notés d'abord (par score) ; sinon vitesse mesurée. */
+export function classer(els: Element[], maintenant: Date, complet = false): Element[] {
+  const cle = (e: Element) => (complet && e.score !== undefined ? 1000 : 0) + (e.score ?? (dynamiqueMesuree(e, maintenant) ?? 0) * 10 - 1);
   return [...els].sort((a, b) => cle(b) - cle(a) || (vuesParJour(b, maintenant) ?? 0) - (vuesParJour(a, maintenant) ?? 0));
 }
 
@@ -72,7 +73,7 @@ export function genererRadar(base: Base, concepts: Record<string, Concept>, perf
   const maintenant = o.maintenant ?? new Date(`${o.date}T12:00:00Z`);
   const actifs = Object.values(base.elements).filter((e) => e.statut !== "obsolete" && e.statut !== "sature" && !(o.complet && dejaPropose(e, maintenant)));
   const cs = Object.values(concepts);
-  const top = (filtre: (e: Element) => boolean, k: number) => classer(actifs.filter(filtre), maintenant).slice(0, k);
+  const top = (filtre: (e: Element) => boolean, k: number) => classer(actifs.filter(filtre), maintenant, o.complet).slice(0, k);
   const roblox = top((e) => e.univers === "roblox" && e.type !== "son" && e.type !== "montage", 5);
   const humour = top((e) => (e.univers === "humour" || e.univers === "meme") && e.type !== "son" && e.type !== "montage", 5);
   const sons = top((e) => e.type === "son", 5);

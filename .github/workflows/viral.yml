@@ -54,11 +54,11 @@ jobs:
           npm run --silent fm -- viral radar
       - name: Analyse IA (lundi, mercredi, vendredi ou à la demande)
         id: analyse
-        if: ${{ inputs.analyse || github.event_name == 'schedule' || github.event_name == 'push' }}
+        if: ${{ inputs.analyse || github.event_name == 'schedule' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          FORCER: ${{ inputs.analyse || github.event_name == 'push' }}
+          FORCER: ${{ inputs.analyse }}
           CONSIGNE_OUTILS: "Mode automatique (GitHub Actions) : pour lire un fichier utilise Read, Glob ou Grep ; pour écrire, Write ou Edit (seulement dans data/viral/) ; en shell, seulement « npm run fm -- viral … ». cat, node, curl et les scripts shell sont refusés par conception : ne t'arrête pas sur un refus, utilise l'outil prévu."
         run: |
           jour=$(TZ=Europe/Paris date +%u)
