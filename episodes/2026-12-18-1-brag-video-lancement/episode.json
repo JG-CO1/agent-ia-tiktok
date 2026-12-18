@@ -250,7 +250,7 @@
     ],
     "commentaire_epingle": "Sur quel projet tu lancerais brag en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 109,
@@ -260,9 +260,9 @@
     "youtube": {
       "id": "uu8g5iF_pXM",
       "url": "https://youtube.com/shorts/uu8g5iF_pXM",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-18T07:15:00Z",
-      "verifie_le": "2026-12-17T18:09:10.576Z"
+      "verifie_le": "2026-12-18T08:01:06.537Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7720538777122244630",
@@ -418,6 +418,11 @@
       "date": "2026-12-18T07:18:31.030Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-18T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhFMs5iT6Lc/"
+    },
+    {
+      "date": "2026-12-18T08:01:06.537Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
