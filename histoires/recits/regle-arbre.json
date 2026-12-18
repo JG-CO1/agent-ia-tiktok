@@ -1,0 +1,208 @@
+{
+ "mise_en_scene": "arbres",
+ "episode": "regle-arbre",
+ "id": "regle-arbre",
+ "titre": "RÈGLE N°14 DE LA VILLE : UN ARBRE PAR HABITANT",
+ "publication": {
+  "titre": "Règle n°14 de la ville : un arbre par habitant… si ton arbre meurt, tu dois partir",
+  "bio": [
+   "Dans ma ville, on plante ton arbre devant ta maison le jour de ta naissance, et si ton arbre meurt, tu dois partir.",
+   "Cet hiver, mon petit érable s'est couvert de feuilles… pendant que le chêne de mon père mourait."
+  ],
+  "question": "Et toi, tu donnerais une branche de ton arbre à qui ?",
+  "rappel": "Règle n°15 demain : abonne-toi pour devenir habitant de la ville.",
+  "hashtags": [
+   "#Shorts",
+   "#Regle14",
+   "#InThisTown",
+   "#Storytime",
+   "#Papa"
+  ]
+ },
+ "twist": "Règle n°14 : à la naissance de chaque habitant, on plante son arbre devant sa maison ; si l'arbre meurt, l'habitant doit quitter la ville (les inspectrices tracent une croix rouge, une valise apparaît devant la porte). Devant la maison du narrateur (12 ans) : le chêne immense de son père et son petit érable qui n'a jamais tenu debout seul. Cet hiver, l'érable se couvre de feuilles en plein hiver pendant que le chêne perd ses branches ; le père tousse, maigrit, et chaque nuit une échelle cogne contre le chêne. L'inspectrice trace une croix rouge sur le chêne du père. Le fils le suit la nuit : le père scie une branche de son chêne et la greffe sur l'érable. Le fils est né trop tôt, son arbre n'avait pas de racines : depuis 12 ans, le père lui donne ses branches. Toutes les feuilles de l'érable sont celles du chêne. Ce soir, c'est le fils qui monte à l'échelle et donne une branche de son érable au chêne. Pas de mère dans l'histoire.",
+ "cloture": "Et toi, tu donnerais une branche de ton arbre à qui ?",
+ "appel_abonne": true,
+ "queue": 1.5,
+ "prononciation": {
+  "n°14": "numéro-quatorze",
+  "n°15": "numéro-quinze"
+ },
+ "mots_jaunes": [
+  "arbre",
+  "érable",
+  "chêne",
+  "papa",
+  "feuilles",
+  "branche",
+  "branches",
+  "racines"
+ ],
+ "mots_rouges": [
+  "meurt",
+  "croix",
+  "rouge",
+  "mort",
+  "quitter"
+ ],
+ "voix_persos": {
+  "narrateur": {
+   "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+   "vitesse": 1.1,
+   "stabilite": 0.42,
+   "style": 0.3
+  },
+  "papa": {
+   "voice_id": "fEtpdogpDkBrq53KdupV",
+   "vitesse": 1.04,
+   "stabilite": 0.5,
+   "style": 0.35
+  },
+  "inspectrice": {
+   "voice_id": "glDtoWIoIgk38YbycCwG",
+   "vitesse": 1.15,
+   "stabilite": 0.5,
+   "style": 0.4
+  }
+ },
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Règle n°14 de la ville : à ta naissance, on plante ton arbre devant ta maison. Si ton arbre meurt, tu dois quitter la ville.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Règle n°14 de la ville : à ta naissance, on plante ton arbre devant ta maison. Si ton arbre meurt, tu dois quitter la ville.",
+     "pause_avant": 0.15,
+     "dit": "Règle numéro-quatorze de la ville : à ta naissance, on plante ton arbre devant ta maison. Si ton arbre meurt, tu dois quitter la ville."
+    }
+   ]
+  },
+  {
+   "titre": "Les inspectrices",
+   "texte": "Chaque hiver, les inspectrices des arbres passent avec leur bombe de peinture rouge. Arbre quarante-deux : conforme. Arbre quarante-trois : croix rouge ! Une croix rouge, et le lendemain, une valise t'attend devant ta porte.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Chaque hiver, les inspectrices des arbres passent avec leur bombe de peinture rouge.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Arbre quarante-deux : conforme. Arbre quarante-trois : croix rouge !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Une croix rouge, et le lendemain, une valise t'attend devant ta porte.",
+     "pause_avant": 0.3
+    }
+   ]
+  },
+  {
+   "titre": "Deux arbres",
+   "texte": "Devant chez nous, il y a deux arbres. Celui de papa, un chêne immense. Et le mien, un petit érable qui n'a jamais tenu debout tout seul.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Devant chez nous, il y a deux arbres. Celui de papa, un chêne immense. Et le mien, un petit érable qui n'a jamais tenu debout tout seul.",
+     "pause_avant": 0.4
+    }
+   ]
+  },
+  {
+   "titre": "En plein hiver",
+   "texte": "Cet hiver, mon érable s'est couvert de feuilles. En plein hiver. Et le chêne de papa perdait ses branches, une par une.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Cet hiver, mon érable s'est couvert de feuilles. En plein hiver. Et le chêne de papa perdait ses branches, une par une.",
+     "pause_avant": 0.45
+    }
+   ]
+  },
+  {
+   "titre": "L'échelle",
+   "texte": "Papa toussait. Papa maigrissait. Et chaque nuit, j'entendais une échelle contre le chêne. Va te coucher, fiston. Ce n'est rien.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Papa toussait. Papa maigrissait. Et chaque nuit, j'entendais une échelle contre le chêne.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "papa",
+     "texte": "Va te coucher, fiston. Ce n'est rien.",
+     "pause_avant": 0.35
+    }
+   ]
+  },
+  {
+   "titre": "La croix",
+   "texte": "Arbre numéro douze. Ce chêne est presque mort, monsieur. Elle a tracé une croix rouge. Sur l'arbre de papa.",
+   "repliques": [
+    {
+     "qui": "inspectrice",
+     "texte": "Arbre numéro douze. Ce chêne est presque mort, monsieur.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Elle a tracé une croix rouge. Sur l'arbre de papa.",
+     "pause_avant": 0.4
+    }
+   ]
+  },
+  {
+   "titre": "La greffe",
+   "texte": "Cette nuit-là, je l'ai suivi. Papa sciait une branche de son chêne… et la greffait sur mon érable. Tu es né trop tôt. Ton arbre n'avait pas de racines. Alors depuis douze ans, je lui donne mes branches. Toutes les feuilles de mon arbre… c'étaient les siennes.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Cette nuit-là, je l'ai suivi. Papa sciait une branche de son chêne… et la greffait sur mon érable.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "papa",
+     "texte": "Tu es né trop tôt. Ton arbre n'avait pas de racines. Alors depuis douze ans, je lui donne mes branches.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Toutes les feuilles de mon arbre… c'étaient les siennes.",
+     "pause_avant": 0.7
+    }
+   ]
+  },
+  {
+   "titre": "Ce soir",
+   "texte": "Ce soir, c'est moi qui monte à l'échelle. Une branche de mon érable pour son chêne. Chaque nuit. Tu survivras à la règle n°15 ? Abonne-toi, rendez-vous demain. Et toi, tu donnerais une branche de ton arbre à qui ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ce soir, c'est moi qui monte à l'échelle. Une branche de mon érable pour son chêne. Chaque nuit.",
+     "pause_avant": 0.6
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Tu survivras à la règle n°15 ? Abonne-toi, rendez-vous demain.",
+     "pause_avant": 0.45,
+     "dit": "Tu survivras à la règle numéro-quinze ? Abonne-toi, rendez-vous demain."
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, tu donnerais une branche de ton arbre à qui ?",
+     "pause_avant": 0.4
+    }
+   ]
+  }
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema",
+ "acceleration": 1.05,
+ "voix_multi": true
+}

@@ -1,0 +1,377 @@
+{
+ "mise_en_scene": "poignees",
+ "episode": "humour-poignees",
+ "id": "humour-poignees",
+ "titre": "DANS CETTE VILLE, LA POLICE CONTRÔLE LES POIGNÉES DE MAIN",
+ "publication": {
+  "titre": "Dans cette ville, la police contrôle les poignées de main… CLAC-BIP ! 🤝🚨😂",
+  "bio": [
+   "Dans ma ville, chaque poignée de main doit être homologuée, et une brigade contrôle toutes les salutations avec un appareil très strict 🤝",
+   "Deux doigts, coude, gant de cuisine, poisson… CLAC-BIP ! Jusqu'au jour où l'inspecteur a enfin vérifié son appareil 🚨😂"
+  ],
+  "question": "Et vous, vous m'auriez serré la main comment ?",
+  "rappel": "",
+  "hashtags": [
+   "#Shorts",
+   "#Humour",
+   "#Sketch",
+   "#PoigneeDeMain",
+   "#Police"
+  ]
+ },
+ "twist": "Dans la ville, chaque poignée de main doit être homologuée par la mairie ; la brigade des poignées de main (l'inspecteur Bertrand, très sérieux, et la brigadière Lola, sa collègue, qui aggrave tout) contrôle les salutations avec un appareil qui hurle « CLAC-BIP ! POIGNÉE NON CONFORME ! ». Escalade : deux doigts (boulanger), coude (sportif, que Lola envoie dans la fontaine en voulant montrer), gant de cuisine (mamie), poignée à distance avec une pince extensible (voisin), poignée en sautant (le maire), poignée avec un poisson (poissonnier). L'inspecteur devient obsédé, verbalise toute la ville (chiens, statue) puis craque. Twist : l'appareil était réglé sur « poignée de pied » et refusait toutes les mains normales ; il imprime une contravention pour l'inspecteur ; le maire promeut Lola commandante ; elle lui demande de lui serrer la main : CLAC-BIP ! POIGNÉE NON CONFORME ! Fin comique, aucune tristesse.",
+ "cloture": "Et vous, vous m'auriez serré la main comment ?",
+ "appel_abonne": false,
+ "queue": 1.3,
+ "mots_jaunes": [
+  "poignée",
+  "poignées",
+  "main",
+  "doigts",
+  "coude",
+  "gant",
+  "poisson",
+  "commandante",
+  "appareil"
+ ],
+ "mots_rouges": [
+  "CLAC-BIP",
+  "conforme",
+  "Verbalisés",
+  "Contravention",
+  "jamais"
+ ],
+ "voix_persos": {
+  "inspecteur": {
+   "voice_id": "DbbNuBL7lf62XwY7arQb",
+   "vitesse": 1.18,
+   "stabilite": 0.4,
+   "style": 0.5
+  },
+  "collegue": {
+   "voice_id": "FvmvwvObRqIHojkEGh5N",
+   "vitesse": 1.18,
+   "stabilite": 0.4,
+   "style": 0.55
+  },
+  "appareil": {
+   "voice_id": "McVZB9hVxVSk3Equu8EH",
+   "vitesse": 1.2,
+   "stabilite": 0.7,
+   "style": 0.3
+  },
+  "boulanger": {
+   "voice_id": "jsScnYkNNda9Q1NES5nn",
+   "vitesse": 1.18,
+   "stabilite": 0.4,
+   "style": 0.55
+  },
+  "sportif": {
+   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+   "vitesse": 1.18,
+   "stabilite": 0.4,
+   "style": 0.55
+  },
+  "mamie": {
+   "voice_id": "EMuO6fFLrXKOryHzij6K",
+   "vitesse": 1.18,
+   "stabilite": 0.45,
+   "style": 0.5
+  },
+  "voisin": {
+   "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+   "vitesse": 1.18,
+   "stabilite": 0.4,
+   "style": 0.5
+  },
+  "maire": {
+   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+   "vitesse": 1.18,
+   "stabilite": 0.45,
+   "style": 0.5,
+   "hauteur": 0.88
+  }
+ },
+ "habillage": {
+  "accroche": {
+   "haut": "DANS CETTE VILLE, LA POLICE",
+   "regle": "CONTRÔLE LES POIGNÉES DE MAIN",
+   "rouge": [
+    "POLICE"
+   ],
+   "jusqua": {
+    "scene": 1,
+    "mot": 0
+   }
+  },
+  "lieu": {
+   "nom": "SALUVILLE",
+   "sous_titre": "brigade des poignées de main"
+  },
+  "sous_titres": "groupes",
+  "punch": true,
+  "mots_geants": [
+   "CLAC-BIP",
+   "poisson",
+   "commandante",
+   "pied"
+  ],
+  "effets": [],
+  "jours": [
+   {
+    "label": "AMENDES|1",
+    "scene": 1,
+    "mot": 9
+   },
+   {
+    "label": "AMENDES|2",
+    "scene": 2,
+    "mot": 6
+   },
+   {
+    "label": "AMENDES|5",
+    "scene": 3,
+    "mot": 6
+   },
+   {
+    "label": "AMENDES|99",
+    "scene": 4,
+    "mot": 20
+   },
+   {
+    "label": "AMENDES|TOUS",
+    "scene": 5,
+    "mot": 8
+   },
+   {
+    "label": "AMENDES|+1",
+    "scene": 6,
+    "mot": 18
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "titre": "Contrôle !",
+   "texte": "Police des poignées de main ! Personne ne bouge ! CLAC-BIP ! Poignée non conforme ! Ici, chaque poignée de main doit être homologuée par la mairie. Et moi, je contrôle. Et moi, j'aide ! Enfin… j'essaie.",
+   "repliques": [
+    {
+     "qui": "inspecteur",
+     "texte": "Police des poignées de main ! Personne ne bouge !",
+     "pause_avant": 0.1
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Ici, chaque poignée de main doit être homologuée par la mairie. Et moi, je contrôle.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "collegue",
+     "texte": "Et moi, j'aide ! Enfin… j'essaie.",
+     "pause_avant": 0.2
+    }
+   ]
+  },
+  {
+   "titre": "Deux doigts",
+   "texte": "Bonjour chef ! Deux doigts, c'est plus hygiénique ! CLAC-BIP ! Poignée non conforme ! Amende de deux euros. Un euro par doigt ! Deux euros ? C'est le prix d'une baguette !",
+   "repliques": [
+    {
+     "qui": "boulanger",
+     "texte": "Bonjour chef ! Deux doigts, c'est plus hygiénique !",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "collegue",
+     "texte": "Amende de deux euros. Un euro par doigt !",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "boulanger",
+     "texte": "Deux euros ? C'est le prix d'une baguette !",
+     "pause_avant": 0.2
+    }
+   ]
+  },
+  {
+   "titre": "Le coude",
+   "texte": "Check du coude, c'est la mode ! CLAC-BIP ! Poignée non conforme ! Attendez, je vous montre comment on fait ! Aïe ! Ma coiffure !",
+   "repliques": [
+    {
+     "qui": "sportif",
+     "texte": "Check du coude, c'est la mode !",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "collegue",
+     "texte": "Attendez, je vous montre comment on fait !",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "sportif",
+     "texte": "Aïe ! Ma coiffure !",
+     "pause_avant": 0.9
+    }
+   ]
+  },
+  {
+   "titre": "Le gant",
+   "texte": "Excusez le gant, mon petit, j'ai un gratin au four ! CLAC-BIP ! Poignée non conforme ! Madame, c'est un gant, pas une main ! Et vous, c'est une tête, pas un cerveau !",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Excusez le gant, mon petit, j'ai un gratin au four !",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Madame, c'est un gant, pas une main !",
+     "pause_avant": 0.2
+    },
+    {
+     "qui": "mamie",
+     "texte": "Et vous, c'est une tête, pas un cerveau !",
+     "pause_avant": 0.2
+    }
+   ]
+  },
+  {
+   "titre": "À distance",
+   "texte": "Salut voisin ! Poignée à distance ! CLAC-BIP ! Et une poignée en sautant, c'est festif ! CLAC-BIP ! Verbalisés ! Tout le monde ! Les chiens aussi ! La statue aussi !",
+   "repliques": [
+    {
+     "qui": "voisin",
+     "texte": "Salut voisin ! Poignée à distance !",
+     "pause_avant": 0.45
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "maire",
+     "texte": "Et une poignée en sautant, c'est festif !",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Verbalisés ! Tout le monde ! Les chiens aussi ! La statue aussi !",
+     "pause_avant": 0.2
+    }
+   ]
+  },
+  {
+   "titre": "Il craque",
+   "texte": "Chef, le poissonnier salue avec un poisson. CLAC-BIP ! Plus personne ne se serre la main ! Plus jamais ! Tout le monde se salue de loin !",
+   "repliques": [
+    {
+     "qui": "collegue",
+     "texte": "Chef, le poissonnier salue avec un poisson.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP !",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Plus personne ne se serre la main ! Plus jamais ! Tout le monde se salue de loin !",
+     "pause_avant": 0.2
+    }
+   ]
+  },
+  {
+   "titre": "Le réglage",
+   "texte": "Chef… votre appareil est réglé sur poignée de pied. Il refuse toutes les mains normales. Hein ? Poignée de pied ? Contravention : l'inspecteur. Abus de contrôle. Brigadière Lola, vous êtes promue commandante !",
+   "repliques": [
+    {
+     "qui": "collegue",
+     "texte": "Chef… votre appareil est réglé sur poignée de pied. Il refuse toutes les mains normales.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Hein ? Poignée de pied ?",
+     "pause_avant": 0.2
+    },
+    {
+     "qui": "appareil",
+     "texte": "Contravention : l'inspecteur. Abus de contrôle.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "maire",
+     "texte": "Brigadière Lola, vous êtes promue commandante !",
+     "pause_avant": 0.3
+    }
+   ]
+  },
+  {
+   "titre": "Commandante",
+   "texte": "Inspecteur… serrez-moi la main. Avec plaisir, commandante. CLAC-BIP ! Poignée non conforme ! Noooon ! Et vous, vous m'auriez serré la main comment ?",
+   "repliques": [
+    {
+     "qui": "collegue",
+     "texte": "Inspecteur… serrez-moi la main.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Avec plaisir, commandante.",
+     "pause_avant": 0.25
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Noooon !",
+     "pause_avant": 0.1
+    },
+    {
+     "qui": "collegue",
+     "texte": "Et vous, vous m'auriez serré la main comment ?",
+     "pause_avant": 0.6
+    }
+   ]
+  }
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema",
+ "acceleration": 1.13,
+ "voix_multi": true
+}

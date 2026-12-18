@@ -199,6 +199,15 @@ import { preparer as preparerBougies } from "./conte/bougies/mise";
 import { MondeEntree, cielEntree } from "./conte/entree/Decor";
 import { sonsEntree } from "./conte/entree/sons";
 import { preparer as preparerEntree } from "./conte/entree/mise";
+import { MondePiscine, cielPiscine } from "./conte/piscine/Decor";
+import { sonsPiscine } from "./conte/piscine/sons";
+import { preparer as preparerPiscine } from "./conte/piscine/mise";
+import { MondeArbres, cielArbres } from "./conte/arbres/Decor";
+import { sonsArbres } from "./conte/arbres/sons";
+import { preparer as preparerArbres } from "./conte/arbres/mise";
+import { MondePoignees, cielPoignees } from "./conte/poignees/Decor";
+import { sonsPoignees } from "./conte/poignees/sons";
+import { preparer as preparerPoignees } from "./conte/poignees/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -272,6 +281,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   musee: { Monde: MondeMusee, ciel: cielMusee, sons: sonsMusee, preparer: preparerMusee },
   bougies: { Monde: MondeBougies, ciel: cielBougies, sons: sonsBougies, preparer: preparerBougies },
   entree: { Monde: MondeEntree, ciel: cielEntree, sons: sonsEntree, preparer: preparerEntree },
+  piscine: { Monde: MondePiscine, ciel: cielPiscine, sons: sonsPiscine, preparer: preparerPiscine },
+  arbres: { Monde: MondeArbres, ciel: cielArbres, sons: sonsArbres, preparer: preparerArbres },
+  poignees: { Monde: MondePoignees, ciel: cielPoignees, sons: sonsPoignees, preparer: preparerPoignees },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 
