@@ -125,7 +125,7 @@ test("collecte YouTube (API simulée) : filtre les non-Shorts et les faibles, su
         case "channels":
           return { items: [{ id: "UCnotre", snippet: { title: "histoire-roblox" }, contentDetails: { relatedPlaylists: { uploads: "UUnotre" } } }] };
         case "playlistItems":
-          return { items: [{ contentDetails: { videoId: "NOTRE00001" } }] };
+          return { items: [{ contentDetails: { videoId: "NOTRE00001" }, snippet: { title: "Règle n°13 de la ville : …" } }] };
       }
       return {};
     })();
@@ -133,7 +133,7 @@ test("collecte YouTube (API simulée) : filtre les non-Shorts et les faibles, su
   }) as typeof fetch;
   const config: ConfigViral = {
     youtube: { budget_unites: 250, fenetre_jours: 7, min_vues: 20_000, min_vues_par_jour: 5_000, suivi_jours: 14, max_par_requete: 25, requetes: [1, 2, 3].map((i) => ({ univers: "roblox" as const, q: `q${i}`, langue: "en", region: "US" })) },
-    notre_chaine: { titre: "histoire-roblox", handles: ["@histoire-roblox"] },
+    notre_chaine: { titre: "histoire-roblox", handles: ["@histoire-roblox"], titres_temoins: ["R[èe]gle n°\\s?\\d+ de la ville"] },
     sources_web: {},
   };
   const bilan = await collecterYouTube({ config, dir, maintenant: NOW, ctx: { fetcher, auth: async () => ({ key: "test" }), quota: new Quota(250) } });
@@ -184,7 +184,7 @@ test("performances : médianes par format et par mécanisme, dernier relevé seu
   assert.equal(a.par_mecanisme[0].mediane, 72_577);
 });
 
-test("notre chaîne : un identifiant @ qui mène à une autre chaîne est refusé, recherche par nom exact", async () => {
+test("notre chaîne : une homonyme ou un identifiant @ d'une autre chaîne est refusé ; seule la chaîne qui a NOS titres est retenue", async () => {
   const dir = tmp();
   const fetcher = (async (u: string) => {
     const url = new URL(u);
@@ -192,13 +192,13 @@ test("notre chaîne : un identifiant @ qui mène à une autre chaîne est refus�
     const ch = (id: string, title: string) => ({ items: [{ id, snippet: { title }, contentDetails: { relatedPlaylists: { uploads: `UU${id}` } } }] });
     const corps =
       r === "channels" ? (url.searchParams.get("forHandle") ? ch("UCautre", "Berry Roblox") : ch(url.searchParams.get("id")!, "histoire-roblox"))
-      : r === "search" ? { items: [{ id: { channelId: "UCfaux" }, snippet: { title: "Histoire Roblox FR" } }, { id: { channelId: "UCbon" }, snippet: { title: "histoire-roblox" } }] }
-      : r === "playlistItems" ? { items: [] }
+      : r === "search" ? { items: [{ id: { channelId: "UCfaux" }, snippet: { title: "Histoire Roblox" } }, { id: { channelId: "UCbon" }, snippet: { title: "histoire-roblox" } }] }
+      : r === "playlistItems" ? { items: url.searchParams.get("playlistId") === "UUUCbon" ? [{ snippet: { title: "Règle n°12 de la ville : siffler" }, contentDetails: { videoId: "v1" } }] : [{ snippet: { title: "Mon histoire de 2025" }, contentDetails: { videoId: "v2" } }] }
       : { items: [] };
     return new Response(JSON.stringify(corps), { status: 200 });
   }) as typeof fetch;
   const { collecterNosVideos } = await import("./youtube");
-  const cfg: ConfigViral = { youtube: { budget_unites: 500, fenetre_jours: 7, min_vues: 1, min_vues_par_jour: 1, suivi_jours: 14, max_par_requete: 5, requetes: [] }, notre_chaine: { titre: "histoire-roblox", handles: ["@histoire-roblox"] }, sources_web: {} };
+  const cfg: ConfigViral = { youtube: { budget_unites: 500, fenetre_jours: 7, min_vues: 1, min_vues_par_jour: 1, suivi_jours: 14, max_par_requete: 5, requetes: [] }, notre_chaine: { titre: "histoire-roblox", handles: ["@histoire-roblox"], titres_temoins: ["R[èe]gle n°\\s?\\d+ de la ville"] }, sources_web: {} };
   await collecterNosVideos({ quota: new Quota(500), fetcher, auth: async () => ({ key: "k" }) }, cfg, NOW, dir);
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, "notre-chaine.json"), "utf8")).id, "UCbon");
 });

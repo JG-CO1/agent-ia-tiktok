@@ -25,7 +25,7 @@ export interface ConfigViral {
     max_par_requete: number;
     requetes: { univers: "roblox" | "humour" | "montage" | "meme"; q: string; langue: string; region: string }[];
   };
-  notre_chaine: { titre: string; handles: string[]; id?: string };
+  notre_chaine: { titre: string; handles: string[]; id?: string; titres_temoins?: string[]; recherches_video?: string[] };
   sources_web: Record<string, string[]>;
 }
 export const chargerConfig = (): ConfigViral => JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, "viral.json"), "utf8"));
@@ -208,51 +208,56 @@ export async function collecterYouTube(o: { ctx?: Partial<Contexte>; maintenant?
 /** Retrouve l'identifiant de notre chaîne (mis en cache dans data/viral/notre-chaine.json), puis relève nos Shorts. */
 export async function collecterNosVideos(ctx: Contexte, cfg: ConfigViral, maintenant: Date, dir: string): Promise<number> {
   const cache = path.join(dir, "notre-chaine.json");
-  let ch = (() => {
+  let ch: { id: string; titre: string; uploads: string; verifiee?: boolean } | null = (() => {
     try {
-      return JSON.parse(fs.readFileSync(cache, "utf8")) as { id: string; titre: string; uploads: string };
+      return JSON.parse(fs.readFileSync(cache, "utf8")) as { id: string; titre: string; uploads: string; verifiee?: boolean };
     } catch {
       return null;
     }
   })();
-  if (ch && !memeNom(ch.titre, cfg.notre_chaine.titre) && ch.id !== cfg.notre_chaine.id) ch = null; // cache d'une autre chaîne : on le refait
+  if (ch && !ch.verifiee) ch = null; // cache non vérifié par nos titres (anciennes versions) : on refait
   if (!ch) {
     type Ch = { id: string; snippet: { title: string }; contentDetails: { relatedPlaylists: { uploads: string } } };
-    const essais: Record<string, string>[] = [
-      ...(cfg.notre_chaine.id ? [{ id: cfg.notre_chaine.id }] : []),
-      ...cfg.notre_chaine.handles.map((h) => ({ forHandle: h })),
-    ];
     const vus: string[] = [];
-    for (const p of essais) {
+    // Plusieurs chaînes s'appellent « Histoire Roblox » et un identifiant @ peut appartenir à une autre : une candidate
+    // n'est retenue que si ses dernières vidéos contiennent un de NOS titres témoins (config notre_chaine.titres_temoins).
+    const temoins = (cfg.notre_chaine.titres_temoins ?? []).map((t) => new RegExp(t, "i"));
+    const essayer = async (p: Record<string, string>): Promise<boolean> => {
       const j = await appel<{ items?: Ch[] }>(ctx, "channels", { part: "snippet,contentDetails", ...p }, 1);
       const it = j.items?.[0];
-      if (!it) continue;
-      vus.push(`${Object.values(p)[0]} → « ${it.snippet.title} »`);
-      // Un identifiant (@…) peut appartenir à une autre chaîne : on exige le bon nom (sauf id explicite dans la config)
-      if (p.id || memeNom(it.snippet.title, cfg.notre_chaine.titre)) {
-        ch = { id: it.id, titre: it.snippet.title, uploads: it.contentDetails.relatedPlaylists.uploads };
-        break;
-      }
-    }
-    if (!ch) {
-      // Dernier recours : recherche de chaîne par son nom exact (100 unités, une seule fois : le résultat est mis en cache)
+      if (!it) return false;
+      const up = it.contentDetails.relatedPlaylists.uploads;
+      const l = await appel<{ items?: { snippet: { title: string } }[] }>(ctx, "playlistItems", { part: "snippet", playlistId: up, maxResults: "50" }, 1);
+      const titres = (l.items ?? []).map((x) => x.snippet.title);
+      const ok = temoins.length ? titres.some((t) => temoins.some((r) => r.test(t))) : Boolean(p.id);
+      vus.push(`${Object.values(p)[0]} → « ${it.snippet.title} » ${ok ? "(nos titres)" : "(pas nos titres)"}`);
+      if (ok) ch = { id: it.id, titre: it.snippet.title, uploads: up, verifiee: true };
+      return ok;
+    };
+    let trouve = false;
+    if (cfg.notre_chaine.id) trouve = await essayer({ id: cfg.notre_chaine.id });
+    for (const h of cfg.notre_chaine.handles) if (!trouve) trouve = await essayer({ forHandle: h });
+    if (!trouve) {
+      // Recherche par nom (100 unités, une fois : le résultat vérifié est mis en cache)
       const j = await appel<{ items?: { id: { channelId?: string }; snippet: { title: string } }[] }>(ctx, "search", { part: "snippet", type: "channel", q: cfg.notre_chaine.titre, maxResults: "10" }, 100);
-      const it = (j.items ?? []).find((i) => i.id.channelId && memeNom(i.snippet.title, cfg.notre_chaine.titre));
-      if (it?.id.channelId) {
-        const k = await appel<{ items?: Ch[] }>(ctx, "channels", { part: "snippet,contentDetails", id: it.id.channelId }, 1);
-        const c = k.items?.[0];
-        if (c) ch = { id: c.id, titre: c.snippet.title, uploads: c.contentDetails.relatedPlaylists.uploads };
-      }
-      vus.push(`recherche « ${cfg.notre_chaine.titre} » → ${(j.items ?? []).map((i) => i.snippet.title).slice(0, 5).join(", ") || "rien"}`);
+      for (const it of j.items ?? []) if (!trouve && it.id.channelId && ctx.quota.peut(2)) trouve = await essayer({ id: it.id.channelId });
+    }
+    for (const q of cfg.notre_chaine.recherches_video ?? []) {
+      if (trouve || !ctx.quota.peut(110)) break;
+      // Recherche d'une de NOS vidéos par son titre : la chaîne qui la publie est candidate (puis vérifiée)
+      const j = await appel<{ items?: { snippet: { channelId: string; title: string } }[] }>(ctx, "search", { part: "snippet", type: "video", q, regionCode: "FR", relevanceLanguage: "fr", maxResults: "10" }, 100);
+      const ids = [...new Set((j.items ?? []).filter((i) => temoins.some((r) => r.test(i.snippet.title))).map((i) => i.snippet.channelId))];
+      for (const id of ids) if (!trouve && ctx.quota.peut(2)) trouve = await essayer({ id });
     }
     if (!ch) throw new FmError(`chaîne « ${cfg.notre_chaine.titre} » introuvable (${vus.join(" ; ")}) : renseigner notre_chaine.id (UC…) dans config/viral.json`, "viral");
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(cache, JSON.stringify(ch, null, 2) + "\n");
   }
+  const c = ch as { id: string; titre: string; uploads: string; verifiee?: boolean };
   const ids: string[] = [];
   let page: string | undefined;
   do {
-    const j = await appel<{ items?: { contentDetails: { videoId: string } }[]; nextPageToken?: string }>(ctx, "playlistItems", { part: "contentDetails", playlistId: ch.uploads, maxResults: "50", ...(page ? { pageToken: page } : {}) }, 1);
+    const j = await appel<{ items?: { contentDetails: { videoId: string } }[]; nextPageToken?: string }>(ctx, "playlistItems", { part: "contentDetails", playlistId: c.uploads, maxResults: "50", ...(page ? { pageToken: page } : {}) }, 1);
     ids.push(...(j.items ?? []).map((i) => i.contentDetails.videoId));
     page = j.nextPageToken;
   } while (page && ids.length < 300);

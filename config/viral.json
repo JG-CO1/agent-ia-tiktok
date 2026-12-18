@@ -87,6 +87,15 @@
     "handles": [
       "@histoire-roblox",
       "@histoireroblox"
+    ],
+    "titres_temoins": [
+      "R[èe]gle n°\\s?\\d+ de la ville",
+      "Bakoutoubo",
+      "dans (ma|cette) ville"
+    ],
+    "recherches_video": [
+      "\"Règle n°3 de la ville\"",
+      "\"Règle n°\" \"de la ville\" roblox"
     ]
   },
   "sources_web": {
