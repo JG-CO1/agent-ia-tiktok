@@ -380,3 +380,8 @@
 {"date":"2026-12-18T17:16:09.049Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-18T17:16:13.012Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-18T17:16:13.387Z","niveau":"ok","etape":"legendes","message":"97 légende(s) TikTok, dont 11 brouillon(s) à publier"}
+{"date":"2026-12-18T18:00:57.468Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-18T18:01:00.694Z","niveau":"ok","etape":"publication","message":"2026-12-18-3-owlr-claude-code-en-direct : "}
+{"date":"2026-12-18T18:01:00.706Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-18T18:01:04.210Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-18T18:01:04.774Z","niveau":"ok","etape":"legendes","message":"97 légende(s) TikTok, dont 11 brouillon(s) à publier (inchangé)"}

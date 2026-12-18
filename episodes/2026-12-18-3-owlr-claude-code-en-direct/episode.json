@@ -221,7 +221,7 @@
     ],
     "commentaire_epingle": "Tu préfères voir l'IA coder en direct ou juste le résultat ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 111,
@@ -231,9 +231,9 @@
     "youtube": {
       "id": "SO-BcFXRApg",
       "url": "https://youtube.com/shorts/SO-BcFXRApg",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-18T17:15:00Z",
-      "verifie_le": "2026-12-17T18:10:47.572Z"
+      "verifie_le": "2026-12-18T18:00:58.408Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7720693675084236803",
@@ -329,6 +329,11 @@
       "date": "2026-12-18T17:16:08.057Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-18T17:15:00Z) | TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DhGRFhhSnC7/"
+    },
+    {
+      "date": "2026-12-18T18:00:58.408Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
