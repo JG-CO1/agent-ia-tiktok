@@ -1,0 +1,331 @@
+{
+ "titre": "Règle n°13 de la ville : une bougie par habitant… ma mère en allume une de trop depuis 12 ans",
+ "duree_s": 73.24,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 228,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 8.15,
+   "texte": "Règle n°13 de la ville : chaque soir, on allume une bougie par habitant devant sa porte. Une bougie de trop, et les veilleurs viennent la souffler.",
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.89,
+     "image": "« Règle n°13 de la ville » (accroche) : la rue en pente sous la neige, au crépuscule bleu ; devant chaque porte, des bougies ; un veilleur au grand éteignoir coiffe une bougie en trop"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.89,
+     "duree_s": 3.52,
+     "image": "« Chaque soir, on allume une bougie par habitant devant sa porte » : une famille de trois allume ses bougies sur la marche ; au fond, le panneau « RÈGLE N°13 » de la place"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 5.41,
+     "duree_s": 2.68,
+     "image": "« Une bougie de trop, et les veilleurs viennent la souffler » : en face, une maison a deux bougies pour un seul habitant ; le veilleur coiffe la deuxième, un filet de fumée"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Les veilleurs",
+   "debut_s": 8.15,
+   "fin_s": 17.11,
+   "texte": "À la nuit tombée, toute la rue brille. Les veilleurs passent avec leurs grands éteignoirs. Ils comptent les flammes, maison par maison, et ils ne se trompent jamais.",
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 8.09,
+     "duree_s": 2.52,
+     "image": "« À la nuit tombée, toute la rue brille » : grue au-dessus de la place ; toute la rue en pente scintille de centaines de petites flammes"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 10.61,
+     "duree_s": 2.36,
+     "image": "« Les veilleurs passent avec leurs grands éteignoirs » : les trois veilleurs (chapeau, écharpe bordeaux, perche de laiton) remontent la rue"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 12.97,
+     "duree_s": 2.32,
+     "image": "« Ils comptent les flammes, maison par maison » : le veilleur pointe chaque bougie de sa perche ; le second note dans son registre"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 15.29,
+     "duree_s": 1.76,
+     "image": "« … et ils ne se trompent jamais » (gros plan) : le registre des flammes ; une coche au crayon"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Trois bougies",
+   "debut_s": 17.11,
+   "fin_s": 25.71,
+   "texte": "Chez nous, on est deux : ma mère et moi. Pourtant, chaque soir, elle allume trois bougies. Et la troisième flamme se penche toujours vers moi.",
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 17.05,
+     "duree_s": 2.72,
+     "image": "« Chez nous, on est deux : ma mère et moi » : la maison n°12 (porte bleu clair, plaque « 12 », lanterne) ; la mère et le fils sortent sur la marche"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 19.77,
+     "duree_s": 2.96,
+     "image": "« Pourtant, chaque soir, elle allume trois bougies » : à genoux sur la neige, elle allume la première, la deuxième, la troisième"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 22.73,
+     "duree_s": 1.32,
+     "image": "« Et la troisième flamme… » : il traverse devant la maison ; les trois flammes ; la mère s'écarte"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 24.05,
+     "duree_s": 1.6,
+     "image": "« … se penche toujours vers moi » (plan clé) : au ras des bougies ; la troisième flamme s'incline et le suit, il s'arrête, ébahi"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Les voisins",
+   "debut_s": 25.71,
+   "fin_s": 33.87,
+   "texte": "Les voisins chuchotaient derrière leurs rideaux. Les veilleurs ont frappé trois soirs de suite. Et ma mère rallumait la troisième bougie, les mains tremblantes.",
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 25.65,
+     "duree_s": 2.16,
+     "image": "« Les voisins chuchotaient derrière leurs rideaux » : en face, deux voisines chuchotent sur leur seuil ; aux fenêtres, des silhouettes derrière les rideaux"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 27.81,
+     "duree_s": 2.4,
+     "image": "« Les veilleurs ont frappé trois soirs de suite » : de la perche, un veilleur frappe à la porte bleue ; trois soirs (fondus au noir) ; ils sont de plus en plus nombreux"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 30.21,
+     "duree_s": 2.16,
+     "image": "« Et ma mère rallumait la troisième bougie » : à genoux, elle rallume ; le fils dans l'embrasure de la porte"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 32.37,
+     "duree_s": 1.44,
+     "image": "« … les mains tremblantes » (gros plan) : ses mains qui tremblent autour de l'allumette, la troisième bougie"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Douze ans",
+   "debut_s": 33.87,
+   "fin_s": 41.95,
+   "texte": "Le soir de mes douze ans, j'ai eu honte. J'ai soufflé moi-même la troisième flamme. Et j'ai senti un froid terrible, comme si quelqu'un lâchait ma main.",
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 33.81,
+     "duree_s": 1.36,
+     "image": "« Le soir de mes douze ans » : la façade ; à la fenêtre, un gâteau à douze bougies et la guirlande « 12 ANS »"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 35.17,
+     "duree_s": 0.96,
+     "image": "« … j'ai eu honte » : il sort, tête basse, dans la neige"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 36.13,
+     "duree_s": 2.11,
+     "image": "« J'ai soufflé moi-même la troisième flamme » : accroupi devant la marche, il souffle ; la flamme s'éteint, un filet de fumée"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 38.24,
+     "duree_s": 1.81,
+     "image": "« Et j'ai senti un froid terrible » : vue d'en haut ; un anneau de givre bleu court sur la neige, toutes les flammes de la rue frissonnent"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 40.05,
+     "duree_s": 1.84,
+     "image": "« … comme si quelqu'un lâchait ma main » (gros plan) : sa main ouverte, vide ; quelques étincelles dorées s'en échappent"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "À genoux",
+   "debut_s": 41.95,
+   "fin_s": 47.87,
+   "texte": "Ma mère est sortie en courant. Elle a rallumé la bougie, à genoux dans la neige. Et elle m'a enfin tout dit.",
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 41.89,
+     "duree_s": 1.4,
+     "image": "« Ma mère est sortie en courant » : la porte s'ouvre en grand, lumière chaude ; elle court vers lui"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 43.29,
+     "duree_s": 1.24,
+     "image": "« Elle a rallumé la bougie » : à genoux, elle rallume la troisième ; la flamme renaît, dorée"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 44.53,
+     "duree_s": 1.4,
+     "image": "« … à genoux dans la neige » : plan large ; la mère à genoux devant la maison, le fils debout, le givre qui recule"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 45.93,
+     "duree_s": 1.88,
+     "image": "« Et elle m'a enfin tout dit » : elle se tourne vers lui, lui prend les mains, et parle"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Une minute",
+   "debut_s": 47.87,
+   "fin_s": 54.59,
+   "texte": "Nous étions deux dans son ventre. Ma sœur jumelle n'a vécu qu'une minute. Et pendant cette minute, elle a tenu mon doigt.",
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 47.81,
+     "duree_s": 1.76,
+     "image": "Souvenir : « Nous étions deux dans son ventre » : la chambre de maternité dorée ; la jeune mère sur le lit, le berceau"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 49.57,
+     "duree_s": 2.24,
+     "image": "Souvenir : « Ma sœur jumelle n'a vécu qu'une minute » : dans le berceau, deux bébés (couverture jaune, couverture rose) ; la mère penchée sur eux"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 51.81,
+     "duree_s": 1.28,
+     "image": "Souvenir : « Et pendant cette minute… » : l'horloge murale, la trotteuse qui tourne ; sous elle, le berceau"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 53.09,
+     "duree_s": 1.44,
+     "image": "Souvenir : « … elle a tenu mon doigt » (gros plan) : la minuscule main rose se referme sur le doigt de son frère"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "La flamme",
+   "debut_s": 54.59,
+   "fin_s": 61.63,
+   "texte": "Depuis douze ans, ma mère allume sa bougie pour que la ville ne l'oublie pas. Et la flamme se penche vers moi, parce qu'elle ne m'a jamais lâché.",
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 54.53,
+     "duree_s": 1.28,
+     "image": "« Depuis douze ans… » : la mère, plus jeune, un bébé dans les bras, allume la bougie ; la flamme se penche vers le bébé"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 55.81,
+     "duree_s": 0.92,
+     "image": "« … ma mère allume sa bougie » : il a cinq ans, debout à côté d'elle, émerveillé"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 56.73,
+     "duree_s": 1.36,
+     "image": "« … pour que la ville ne l'oublie pas » : aujourd'hui ; tous les deux à genoux, de part et d'autre des trois bougies"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 58.09,
+     "duree_s": 1.72,
+     "image": "« Et la flamme se penche vers moi » : au ras des bougies ; la troisième flamme s'incline vers lui, il tend la main"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 59.81,
+     "duree_s": 1.76,
+     "image": "« … parce qu'elle ne m'a jamais lâché » : la mère le serre contre elle ; les trois flammes"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Demain",
+   "debut_s": 61.63,
+   "fin_s": 72.21,
+   "texte": "Ce soir, c'est moi qui allume les trois bougies. Deviens habitant de la ville : abonne-toi. Règle n°14, demain. Et toi, tu laisserais les veilleurs la souffler ?",
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 61.57,
+     "duree_s": 1.44,
+     "image": "« Ce soir, c'est moi… » : il est à genoux devant la marche ; sa mère sur le seuil, les mains sur le cœur"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 63.01,
+     "duree_s": 1.68,
+     "image": "« … qui allume les trois bougies » : il allume la deuxième, puis la troisième ; la flamme se penche vers lui"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 64.69,
+     "duree_s": 2.56,
+     "image": "Plan calme (appel à s'abonner) : « Deviens habitant de la ville : abonne-toi » : la rue de nuit vue de haut ; la maison n°12 et ses trois flammes au milieu ; la neige vide en bas"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 67.25,
+     "duree_s": 2.32,
+     "image": "Plan calme : « Règle n°14, demain » : sur la place, le panneau d'affichage « RÈGLE N°14 / DEMAIN » sous sa petite lampe ; la neige vide en bas"
+    },
+    {
+     "id": "s9p5",
+     "debut_s": 69.57,
+     "duree_s": 1.55,
+     "image": "« Et toi… » : au bas de la rue, les trois veilleurs remontent vers la maison n°12 ; le fils et la mère devant leurs trois flammes"
+    },
+    {
+     "id": "s9p6",
+     "debut_s": 71.12,
+     "duree_s": 2.09,
+     "image": "« … tu laisserais les veilleurs la souffler ? » : grue ; la rue scintillante ; devant la maison n°12, la troisième flamme penchée vers lui ; les veilleurs approchent"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu laisserais les veilleurs la souffler ?",
+ "appel_abonnement": "Deviens habitant de la ville : abonne-toi. Règle n°14, demain."
+}

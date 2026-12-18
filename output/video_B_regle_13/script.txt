@@ -1,0 +1,48 @@
+Règle n°13 de la ville : une bougie par habitant… ma mère en allume une de trop depuis 12 ans
+
+Durée : 73.2 s · Narration à la 1re personne : 228 mots · 1080×1920, 30 i/s
+
+NARRATION — TEXTE INTÉGRAL
+
+Règle n°13 de la ville : chaque soir, on allume une bougie par habitant devant sa porte. Une bougie de trop, et les veilleurs viennent la souffler. À la nuit tombée, toute la rue brille. Les veilleurs passent avec leurs grands éteignoirs. Ils comptent les flammes, maison par maison, et ils ne se trompent jamais. Chez nous, on est deux : ma mère et moi. Pourtant, chaque soir, elle allume trois bougies. Et la troisième flamme se penche toujours vers moi. Les voisins chuchotaient derrière leurs rideaux. Les veilleurs ont frappé trois soirs de suite. Et ma mère rallumait la troisième bougie, les mains tremblantes. Le soir de mes douze ans, j'ai eu honte. J'ai soufflé moi-même la troisième flamme. Et j'ai senti un froid terrible, comme si quelqu'un lâchait ma main. Ma mère est sortie en courant. Elle a rallumé la bougie, à genoux dans la neige. Et elle m'a enfin tout dit. Nous étions deux dans son ventre. Ma sœur jumelle n'a vécu qu'une minute. Et pendant cette minute, elle a tenu mon doigt. Depuis douze ans, ma mère allume sa bougie pour que la ville ne l'oublie pas. Et la flamme se penche vers moi, parce qu'elle ne m'a jamais lâché. Ce soir, c'est moi qui allume les trois bougies. Deviens habitant de la ville : abonne-toi. Règle n°14, demain. Et toi, tu laisserais les veilleurs la souffler ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — La règle (0:00.0 → 0:08.1, 8.1 s, 26 mots)
+Règle n°13 de la ville : chaque soir, on allume une bougie par habitant devant sa porte. Une bougie de trop, et les veilleurs viennent la souffler.
+
+Scène 2 — Les veilleurs (0:08.1 → 0:17.1, 9.0 s, 28 mots)
+À la nuit tombée, toute la rue brille. Les veilleurs passent avec leurs grands éteignoirs. Ils comptent les flammes, maison par maison, et ils ne se trompent jamais.
+
+Scène 3 — Trois bougies (0:17.1 → 0:25.7, 8.6 s, 25 mots)
+Chez nous, on est deux : ma mère et moi. Pourtant, chaque soir, elle allume trois bougies. Et la troisième flamme se penche toujours vers moi.
+
+Scène 4 — Les voisins (0:25.7 → 0:33.9, 8.2 s, 24 mots)
+Les voisins chuchotaient derrière leurs rideaux. Les veilleurs ont frappé trois soirs de suite. Et ma mère rallumait la troisième bougie, les mains tremblantes.
+
+Scène 5 — Douze ans (0:33.9 → 0:41.9, 8.1 s, 27 mots)
+Le soir de mes douze ans, j'ai eu honte. J'ai soufflé moi-même la troisième flamme. Et j'ai senti un froid terrible, comme si quelqu'un lâchait ma main.
+
+Scène 6 — À genoux (0:41.9 → 0:47.9, 5.9 s, 22 mots)
+Ma mère est sortie en courant. Elle a rallumé la bougie, à genoux dans la neige. Et elle m'a enfin tout dit.
+
+Scène 7 — Une minute (0:47.9 → 0:54.6, 6.7 s, 22 mots)
+Nous étions deux dans son ventre. Ma sœur jumelle n'a vécu qu'une minute. Et pendant cette minute, elle a tenu mon doigt.
+
+Scène 8 — La flamme (0:54.6 → 1:01.6, 7.0 s, 28 mots)
+Depuis douze ans, ma mère allume sa bougie pour que la ville ne l'oublie pas. Et la flamme se penche vers moi, parce qu'elle ne m'a jamais lâché.
+
+Scène 9 — Demain (1:01.6 → 1:12.2, 10.6 s, 26 mots)
+Ce soir, c'est moi qui allume les trois bougies. Deviens habitant de la ville : abonne-toi. Règle n°14, demain. Et toi, tu laisserais les veilleurs la souffler ?
+
+RETOURNEMENT FINAL
+
+Chaque soir, on allume une bougie par habitant devant sa porte ; les veilleurs comptent les flammes et soufflent celles en trop. Le narrateur et sa mère sont deux, mais elle en allume trois, et la troisième flamme se penche toujours vers lui. Le soir de ses douze ans, il la souffle lui-même et sent un froid terrible, comme si quelqu'un lâchait sa main. Sa mère la rallume à genoux dans la neige et avoue : ils étaient jumeaux, sa sœur n'a vécu qu'une minute et a tenu son doigt pendant cette minute. Depuis douze ans, la mère allume sa bougie pour que la ville ne l'oublie pas ; la flamme se penche vers lui parce que sa sœur ne l'a jamais lâché.
+
+QUESTION FINALE
+
+Et toi, tu laisserais les veilleurs la souffler ?
+
+SOUS-TITRES : incrustés, gros, blanc à contour noir épais, 2 lignes au maximum, mots-clés colorés en jaune ou en rouge, centrés à 70 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt.
+
+ANIMATION D'APPEL (dessinée par programmation, sans logo ni icône de plateforme) : à partir de 1:04.8, calée sur la phrase « Deviens habitant de la ville : abonne-toi. Règle n°14, demain. » (9 mots), juste avant la question finale. Un bouton « S'ABONNER » apparaît, un curseur clique, le bouton devient « ABONNÉ », puis un pouce et une cloche s'animent.
