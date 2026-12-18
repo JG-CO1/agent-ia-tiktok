@@ -79,9 +79,11 @@ function maison(L: ListeO, V: ListeO, m: Maison, g: number): void {
     if (m.special !== "famille") bx(L, [px, 1.15, 0.08], [1.06, 2.3, 0.1], m.porte, "lisse", undefined, M);
     bx(L, [px, 1.15, 0.05], [1.36, 2.6, 0.08], "#6A665E", "mat", undefined, M);
     sp(L, [px + 0.33, 1.15, 0.16], [0.09, 0.09, 0.09], "#D8B04A", "metal", undefined, M);
-    // petit auvent enneigé au-dessus de la porte
-    bx(L, [px, 2.65, 0.4], [1.8, 0.12, 0.8], BOIS, "mat", [0.25, 0, 0], M);
-    bx(L, [px, 2.78, 0.42], [1.86, 0.14, 0.84], NEIGE, "mat", [0.25, 0, 0], M);
+    // petit auvent enneigé au-dessus de la porte (pas sur la maison n°12 : la mère, debout sur la marche, y passait la tête)
+    if (m.special !== "famille") {
+      bx(L, [px, 2.65, 0.4], [1.8, 0.12, 0.8], BOIS, "mat", [0.25, 0, 0], M);
+      bx(L, [px, 2.78, 0.42], [1.86, 0.14, 0.84], NEIGE, "mat", [0.25, 0, 0], M);
+    }
     // la marche de seuil (enfoncée dans la pente) et sa couche de neige
     bx(L, [px, (MARCHE.h - 0.8) / 2, MARCHE.p / 2], [MARCHE.l, MARCHE.h + 0.8, MARCHE.p], PIERRE, "mat", undefined, M);
     bx(L, [px, MARCHE.h + 0.02, MARCHE.p / 2 - 0.05], [MARCHE.l - 0.12, 0.04, MARCHE.p - 0.14], NEIGE, "mat", undefined, M);
