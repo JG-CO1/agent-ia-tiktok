@@ -14,6 +14,16 @@ export interface Groupe {
   meilleur?: { video: string; vues: number };
 }
 
+/** Applique les étiquettes de data/viral/nos-mecanismes.json (clé = id YouTube) aux relevés de nos vidéos. */
+export function etiqueter(liste: Performance[], mecas: Record<string, { format?: Performance["format"]; mecanismes?: string[] } | string>): Performance[] {
+  return liste.map((p) => {
+    const id = p.url?.match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{6,})/)?.[1];
+    const m = id ? mecas[id] : undefined;
+    if (!m || typeof m === "string") return p;
+    return { ...p, ...(m.format ? { format: m.format } : {}), mecanismes: m.mecanismes?.length ? m.mecanismes : p.mecanismes };
+  });
+}
+
 export function mediane(xs: number[]): number {
   if (!xs.length) return 0;
   const s = [...xs].sort((a, b) => a - b);
@@ -33,7 +43,7 @@ export function analyserPerformances(liste: Performance[], o: { depuis?: string 
         const med = mediane(ps.map((p) => p.vues!));
         return { nom, n: ps.length, mediane: med, ratio: generale ? Math.round((med / generale) * 100) / 100 : 0, meilleur: { video: best.video, vues: best.vues! } };
       })
-      .sort((a, b) => b.mediane - a.mediane);
+      .sort((a, b) => Number(b.n >= 3) - Number(a.n >= 3) || b.mediane - a.mediane); // les groupes de 3 vidéos ou plus d'abord
   };
   return {
     videos: videos.length,

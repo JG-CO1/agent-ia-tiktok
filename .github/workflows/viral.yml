@@ -8,9 +8,6 @@ on:
   schedule:
     - cron: "35 6 * * *"
       timezone: "Europe/Paris"
-  push: # TEST TEMPORAIRE (retiré à la mise en service)
-    branches: [claude/viral-intelligence]
-    paths: [".github/workflows/viral.yml", "src/viral/**", "config/viral.json"]
   workflow_dispatch:
     inputs:
       analyse:

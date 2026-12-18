@@ -17,7 +17,8 @@ import {
   sauverPerformances,
   VIRAL_DIR,
 } from "./bibliotheque";
-import { analyserPerformances, performancesMarkdown } from "./performances";
+import { analyserPerformances, etiqueter, performancesMarkdown } from "./performances";
+import { lireMecanismes } from "./youtube";
 import { ecrireRadar, genererFiche, genererRadar } from "./radar";
 import { LotSchema } from "./schema";
 import { scorer } from "./score";
@@ -33,7 +34,7 @@ export const AIDE_VIRAL = `
     viral produit <concept-id> --video <dossier|url>   Marque un concept comme produit
     viral cherche "<texte>" [--univers roblox|humour|son|montage|meme] [--type son|video|…] [--archives]
     viral sons [--categorie humoristique|reaction|surprise|malaise|dramatique|transition|musique_tendance|meme_audio|bruitage]
-    viral perf                           Ce qui marche chez nous (médianes par format et par mécanisme)
+    viral perf [--depuis AAAA-MM-JJ]     Ce qui marche chez nous (médianes par format et par mécanisme)
     viral etat                           Résumé de la bibliothèque
     viral entretien                      Statuts, obsolètes, archivage (fait aussi par « collecte »)
 `;
@@ -71,7 +72,7 @@ export async function viral(args: string[], flags: Flags): Promise<void> {
       } catch {
         /* pas encore de collecte */
       }
-      const { markdown, proposes } = genererRadar(base, concepts, chargerPerformances(), { date, complet, journal });
+      const { markdown, proposes } = genererRadar(base, concepts, etiqueter(chargerPerformances(), lireMecanismes(VIRAL_DIR)), { date, complet, journal });
       const f = ecrireRadar(markdown, date, complet);
       if (!f) {
         log("info", "viral", `radar complet déjà écrit pour ${date} : le radar automatique ne l'écrase pas`);
@@ -143,7 +144,7 @@ export async function viral(args: string[], flags: Flags): Promise<void> {
       return;
     }
     case "perf": {
-      console.log(performancesMarkdown(analyserPerformances(chargerPerformances())));
+      console.log(performancesMarkdown(analyserPerformances(etiqueter(chargerPerformances(), lireMecanismes(VIRAL_DIR)), { depuis: typeof flags.depuis === "string" ? flags.depuis : undefined })));
       return;
     }
     case "etat": {

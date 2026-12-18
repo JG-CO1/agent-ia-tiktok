@@ -1,0 +1,294 @@
+{
+  "_doc": "Étiquettes de nos Shorts (format, mécanismes) posées d'après le titre et les rapports de l'analyste ; tenues ensuite par l'agent Viral Researcher. Clé = id YouTube.",
+  "w3JyeiW9P4o": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "interdit_lieu_familier",
+      "statue_qui_repond"
+    ]
+  },
+  "Eh8v_jd6Pv8": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "interdit_lieu_familier",
+      "souvenir_perdu"
+    ]
+  },
+  "sDoGhgt5IsY": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "0A8bCa32lb0": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "lO0QRSH0gU8": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "regle_collective",
+      "retournement_personnel"
+    ]
+  },
+  "X2aYf_rxdyQ": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "NsJnyLyWIpw": {
+    "format": "regle_B",
+    "mecanismes": [
+      "parent_present",
+      "interdit_lieu_familier"
+    ]
+  },
+  "JNZTivyvvBg": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "lieu_mystere"
+    ]
+  },
+  "XwI2-Hs-ZAI": {
+    "format": "regle_B",
+    "mecanismes": [
+      "parent_disparu",
+      "objet_souvenir",
+      "retournement_personnel"
+    ]
+  },
+  "C02VfXFaUDQ": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "retournement_personnel"
+    ]
+  },
+  "zCew-_fgPMM": {
+    "format": "regle_B",
+    "mecanismes": [
+      "parent_disparu",
+      "interdit_lieu_familier",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ]
+  },
+  "oTU8z9T1sMU": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "retournement_personnel"
+    ]
+  },
+  "fg5lMdwNW6o": {
+    "format": "regle_B",
+    "mecanismes": [
+      "parent_present",
+      "choix_a_12_ans"
+    ]
+  },
+  "mldSKrEoVPE": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "lieu_mystere",
+      "retournement_personnel"
+    ]
+  },
+  "tTUORJqJsFk": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "parent_disparu",
+      "objet_souvenir",
+      "voix_retrouvee"
+    ]
+  },
+  "tZGWh1zNplw": {
+    "format": "regle_B",
+    "mecanismes": [
+      "parent_present",
+      "regle_collective"
+    ]
+  },
+  "36vawh--vVw": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "tout_le_monde_sauf_moi"
+    ]
+  },
+  "p2dHhnXxP1w": {
+    "format": "humour_C",
+    "mecanismes": [
+      "interdit_mot"
+    ]
+  },
+  "TR_voAdejVM": {
+    "format": "humour_C",
+    "mecanismes": [
+      "reference_jeu"
+    ]
+  },
+  "RJHqycbiHT0": {
+    "format": "regle_B",
+    "mecanismes": [
+      "interdit_lieu_familier"
+    ]
+  },
+  "VDOUZLWPLGE": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "decor_sans_enjeu"
+    ]
+  },
+  "AaRwzSlxsk8": {
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_absurde"
+    ]
+  },
+  "CZg1KUxv7mE": {
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ]
+  },
+  "hGtacIAm9IA": {
+    "format": "regle_B",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "Wx6hisZRV5w": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "lieu_mystere"
+    ]
+  },
+  "r_lbATwgpM8": {
+    "format": "humour_C",
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "humour_absurde",
+      "gag_escalade"
+    ]
+  },
+  "L8G0042l5Ro": {
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ]
+  },
+  "kc_bvAPO3Zg": {
+    "format": "regle_B",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "lhK3y3xiGTE": {
+    "format": "humour_C",
+    "mecanismes": [
+      "interdit_mot",
+      "gag_escalade"
+    ]
+  },
+  "KNKeYkCbdUc": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "parent_disparu",
+      "interdit_lieu_familier",
+      "retournement_personnel"
+    ]
+  },
+  "8F6uIyHrnxI": {
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ]
+  },
+  "Hsiu2OOK874": {
+    "format": "regle_B",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "x3elnY9Fm_c": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "interdit_lieu_familier",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ]
+  },
+  "S9nh5x2MLrw": {
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ]
+  },
+  "T1deMiw3mRo": {
+    "format": "regle_B",
+    "mecanismes": [
+      "parent_disparu",
+      "interdit_mot"
+    ]
+  },
+  "yjdqDz4qZQw": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "parent_disparu",
+      "lieu_familier_triste",
+      "retournement_personnel"
+    ]
+  },
+  "XOiw-lapPdY": {
+    "format": "regle_B",
+    "mecanismes": [
+      "regle_collective"
+    ]
+  },
+  "srO-H6k2SvQ": {
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ]
+  },
+  "rE_s8y0Onks": {
+    "format": "humour_C",
+    "mecanismes": [
+      "reference_jeu"
+    ]
+  },
+  "EVoqVbMgv3A": {
+    "format": "histoire_A",
+    "mecanismes": [
+      "objet_souvenir",
+      "retournement_personnel"
+    ]
+  },
+  "kswCvS49rCM": {
+    "format": "regle_B",
+    "mecanismes": [
+      "regle_collective",
+      "retournement_personnel"
+    ]
+  },
+  "gD7hQCrlouQ": {
+    "format": "longue",
+    "mecanismes": [
+      "live_ia"
+    ]
+  },
+  "9suOXjK2mm4": {
+    "format": "longue",
+    "mecanismes": [
+      "live_ia"
+    ]
+  },
+  "TdpTV2-m-k4": {
+    "format": "longue",
+    "mecanismes": [
+      "live_ia"
+    ]
+  }
+}
