@@ -52,8 +52,12 @@
     "url": "https://www.youtube.com/shorts/yjdqDz4qZQw",
     "date_publication": "2026-12-14",
     "format": "histoire_A",
-    "mecanismes": [],
-    "vues": 34741,
+    "mecanismes": [
+      "parent_disparu",
+      "lieu_familier_triste",
+      "retournement_personnel"
+    ],
+    "vues": 34743,
     "likes": 1578,
     "commentaires": 1,
     "releve_le": "2026-12-18",
@@ -64,7 +68,9 @@
     "url": "https://www.youtube.com/shorts/Wx6hisZRV5w",
     "date_publication": "2026-12-11",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "lieu_mystere"
+    ],
     "vues": 1987,
     "likes": 60,
     "commentaires": 0,
@@ -76,9 +82,12 @@
     "url": "https://www.youtube.com/shorts/EVoqVbMgv3A",
     "date_publication": "2026-12-18",
     "format": "histoire_A",
-    "mecanismes": [],
-    "vues": 317,
-    "likes": 18,
+    "mecanismes": [
+      "objet_souvenir",
+      "retournement_personnel"
+    ],
+    "vues": 350,
+    "likes": 21,
     "commentaires": 0,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
@@ -88,7 +97,10 @@
     "url": "https://www.youtube.com/shorts/mldSKrEoVPE",
     "date_publication": "2026-12-08",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "lieu_mystere",
+      "retournement_personnel"
+    ],
     "vues": 1654,
     "likes": 50,
     "commentaires": 0,
@@ -100,7 +112,10 @@
     "url": "https://www.youtube.com/shorts/C02VfXFaUDQ",
     "date_publication": "2026-12-06",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "retournement_personnel"
+    ],
     "vues": 3740,
     "likes": 67,
     "commentaires": 1,
@@ -112,7 +127,11 @@
     "url": "https://www.youtube.com/shorts/x3elnY9Fm_c",
     "date_publication": "2026-12-13",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "interdit_lieu_familier",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ],
     "vues": 6150,
     "likes": 217,
     "commentaires": 1,
@@ -124,7 +143,9 @@
     "url": "https://www.youtube.com/shorts/oTU8z9T1sMU",
     "date_publication": "2026-12-07",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "retournement_personnel"
+    ],
     "vues": 5559,
     "likes": 89,
     "commentaires": 1,
@@ -136,7 +157,9 @@
     "url": "https://www.youtube.com/shorts/JNZTivyvvBg",
     "date_publication": "2026-12-05",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "lieu_mystere"
+    ],
     "vues": 2913,
     "likes": 70,
     "commentaires": 0,
@@ -148,7 +171,9 @@
     "url": "https://www.youtube.com/shorts/36vawh--vVw",
     "date_publication": "2026-12-09",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "tout_le_monde_sauf_moi"
+    ],
     "vues": 2767,
     "likes": 64,
     "commentaires": 2,
@@ -172,7 +197,9 @@
     "url": "https://www.youtube.com/shorts/VDOUZLWPLGE",
     "date_publication": "2026-12-10",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "decor_sans_enjeu"
+    ],
     "vues": 1276,
     "likes": 48,
     "commentaires": 0,
@@ -184,7 +211,10 @@
     "url": "https://www.youtube.com/shorts/lO0QRSH0gU8",
     "date_publication": "2026-12-04",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective",
+      "retournement_personnel"
+    ],
     "vues": 3040,
     "likes": 46,
     "commentaires": 0,
@@ -196,8 +226,12 @@
     "url": "https://www.youtube.com/shorts/tTUORJqJsFk",
     "date_publication": "2026-12-08",
     "format": "histoire_A",
-    "mecanismes": [],
-    "vues": 23551,
+    "mecanismes": [
+      "parent_disparu",
+      "objet_souvenir",
+      "voix_retrouvee"
+    ],
+    "vues": 23550,
     "likes": 449,
     "commentaires": 7,
     "releve_le": "2026-12-18",
@@ -267,8 +301,10 @@
     "video": "Dans cette ville, dire JE REVIENS est interdit",
     "url": "https://www.youtube.com/shorts/p2dHhnXxP1w",
     "date_publication": "2026-12-09",
-    "format": "histoire_A",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "interdit_mot"
+    ],
     "vues": 4713,
     "likes": 47,
     "commentaires": 0,
@@ -280,7 +316,10 @@
     "url": "https://www.youtube.com/shorts/w3JyeiW9P4o",
     "date_publication": "2026-12-01",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "interdit_lieu_familier",
+      "statue_qui_repond"
+    ],
     "vues": 6498,
     "likes": 167,
     "commentaires": 1,
@@ -291,8 +330,11 @@
     "video": "Dans cette ville, il est interdit de dire NON… alors j'ai dit oui à TOUT 😂",
     "url": "https://www.youtube.com/shorts/lhK3y3xiGTE",
     "date_publication": "2026-12-12",
-    "format": "histoire_A",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "interdit_mot",
+      "gag_escalade"
+    ],
     "vues": 3100,
     "likes": 60,
     "commentaires": 3,
@@ -316,7 +358,9 @@
     "url": "https://www.youtube.com/shorts/X2aYf_rxdyQ",
     "date_publication": "2026-12-04",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 3409,
     "likes": 55,
     "commentaires": 2,
@@ -328,7 +372,10 @@
     "url": "https://www.youtube.com/shorts/Eh8v_jd6Pv8",
     "date_publication": "2026-12-03",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "interdit_lieu_familier",
+      "souvenir_perdu"
+    ],
     "vues": 1981,
     "likes": 59,
     "commentaires": 0,
@@ -424,7 +471,9 @@
     "url": "https://www.youtube.com/shorts/sDoGhgt5IsY",
     "date_publication": "2026-12-03",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 1722,
     "likes": 32,
     "commentaires": 1,
@@ -460,7 +509,9 @@
     "url": "https://www.youtube.com/shorts/0A8bCa32lb0",
     "date_publication": "2026-12-03",
     "format": "histoire_A",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 1978,
     "likes": 59,
     "commentaires": 0,
@@ -483,8 +534,10 @@
     "video": "Dans cette ville, TOUT existait déjà sur FiveM 💀",
     "url": "https://www.youtube.com/shorts/TR_voAdejVM",
     "date_publication": "2026-12-09",
-    "format": "histoire_A",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "reference_jeu"
+    ],
     "vues": 1366,
     "likes": 42,
     "commentaires": 1,
@@ -507,8 +560,12 @@
     "video": "Dans cette ville, tout le monde s'appelle Bakoutoubo… sauf moi 😂",
     "url": "https://www.youtube.com/shorts/r_lbATwgpM8",
     "date_publication": "2026-12-11",
-    "format": "histoire_A",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "humour_absurde",
+      "gag_escalade"
+    ],
     "vues": 38522,
     "likes": 1506,
     "commentaires": 18,
@@ -592,8 +649,12 @@
     "url": "https://www.youtube.com/shorts/KNKeYkCbdUc",
     "date_publication": "2026-12-12",
     "format": "histoire_A",
-    "mecanismes": [],
-    "vues": 72876,
+    "mecanismes": [
+      "parent_disparu",
+      "interdit_lieu_familier",
+      "retournement_personnel"
+    ],
+    "vues": 72873,
     "likes": 1001,
     "commentaires": 3,
     "releve_le": "2026-12-18",
@@ -615,8 +676,10 @@
     "video": "deja sur fivem",
     "url": "https://www.youtube.com/shorts/rE_s8y0Onks",
     "date_publication": "2026-12-16",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "reference_jeu"
+    ],
     "vues": 1189,
     "likes": 32,
     "commentaires": 0,
@@ -747,8 +810,10 @@
     "video": "Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀",
     "url": "https://www.youtube.com/shorts/srO-H6k2SvQ",
     "date_publication": "2026-12-15",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ],
     "vues": 1569,
     "likes": 30,
     "commentaires": 0,
@@ -759,8 +824,10 @@
     "video": "Il voulait juste être normal… puis il est devenu Rococo 💀 #histoire #insolite #humour",
     "url": "https://www.youtube.com/shorts/AaRwzSlxsk8",
     "date_publication": "2026-12-10",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_absurde"
+    ],
     "vues": 2338,
     "likes": 72,
     "commentaires": 1,
@@ -772,7 +839,9 @@
     "url": "https://www.youtube.com/shorts/gD7hQCrlouQ",
     "date_publication": "2026-12-13",
     "format": "longue",
-    "mecanismes": [],
+    "mecanismes": [
+      "live_ia"
+    ],
     "vues": 27339,
     "likes": 115,
     "commentaires": 0,
@@ -784,7 +853,9 @@
     "url": "https://www.youtube.com/shorts/9suOXjK2mm4",
     "date_publication": "2026-12-13",
     "format": "longue",
-    "mecanismes": [],
+    "mecanismes": [
+      "live_ia"
+    ],
     "vues": 8805,
     "likes": 63,
     "commentaires": 0,
@@ -796,7 +867,9 @@
     "url": "https://www.youtube.com/shorts/TdpTV2-m-k4",
     "date_publication": "2026-12-13",
     "format": "longue",
-    "mecanismes": [],
+    "mecanismes": [
+      "live_ia"
+    ],
     "vues": 6525,
     "likes": 46,
     "commentaires": 0,
@@ -807,8 +880,10 @@
     "video": "L'AUTO-ÉCOLE DE L'ENFER : mon moniteur a éliminé 90 % de ses élèves… et il n'a pas le permis 🚗💀",
     "url": "https://www.youtube.com/shorts/S9nh5x2MLrw",
     "date_publication": "2026-12-13",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ],
     "vues": 1755,
     "likes": 31,
     "commentaires": 0,
@@ -891,8 +966,10 @@
     "video": "LE COMMISSARIAT DES TICKETS : même pour un braquage, il faut prendre un ticket 🎟️💀",
     "url": "https://www.youtube.com/shorts/8F6uIyHrnxI",
     "date_publication": "2026-12-12",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ],
     "vues": 1593,
     "likes": 20,
     "commentaires": 1,
@@ -903,8 +980,10 @@
     "video": "Le contrôle technique des excuses : il était juste en retard 💀  #histoire #humour #storytime",
     "url": "https://www.youtube.com/shorts/CZg1KUxv7mE",
     "date_publication": "2026-12-10",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ],
     "vues": 1563,
     "likes": 32,
     "commentaires": 0,
@@ -927,8 +1006,10 @@
     "video": "LE RADAR PIÉTON : flashé à 14 km/h… en marchant 💀",
     "url": "https://www.youtube.com/shorts/L8G0042l5Ro",
     "date_publication": "2026-12-11",
-    "format": "autre",
-    "mecanismes": [],
+    "format": "humour_C",
+    "mecanismes": [
+      "humour_autorite"
+    ],
     "vues": 1580,
     "likes": 23,
     "commentaires": 0,
@@ -1096,7 +1177,10 @@
     "url": "https://www.youtube.com/shorts/NsJnyLyWIpw",
     "date_publication": "2026-12-04",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "parent_present",
+      "interdit_lieu_familier"
+    ],
     "vues": 1245,
     "likes": 44,
     "commentaires": 0,
@@ -1108,7 +1192,10 @@
     "url": "https://www.youtube.com/shorts/T1deMiw3mRo",
     "date_publication": "2026-12-13",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "parent_disparu",
+      "interdit_mot"
+    ],
     "vues": 2063,
     "likes": 53,
     "commentaires": 0,
@@ -1120,7 +1207,9 @@
     "url": "https://www.youtube.com/shorts/XOiw-lapPdY",
     "date_publication": "2026-12-14",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 1328,
     "likes": 41,
     "commentaires": 0,
@@ -1132,9 +1221,12 @@
     "url": "https://www.youtube.com/shorts/kswCvS49rCM",
     "date_publication": "2026-12-18",
     "format": "regle_B",
-    "mecanismes": [],
-    "vues": 363,
-    "likes": 15,
+    "mecanismes": [
+      "regle_collective",
+      "retournement_personnel"
+    ],
+    "vues": 384,
+    "likes": 17,
     "commentaires": 0,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
@@ -1144,7 +1236,11 @@
     "url": "https://www.youtube.com/shorts/XwI2-Hs-ZAI",
     "date_publication": "2026-12-05",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "parent_disparu",
+      "objet_souvenir",
+      "retournement_personnel"
+    ],
     "vues": 23196,
     "likes": 205,
     "commentaires": 2,
@@ -1156,7 +1252,12 @@
     "url": "https://www.youtube.com/shorts/zCew-_fgPMM",
     "date_publication": "2026-12-06",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "parent_disparu",
+      "interdit_lieu_familier",
+      "voix_retrouvee",
+      "retournement_personnel"
+    ],
     "vues": 59423,
     "likes": 852,
     "commentaires": 5,
@@ -1168,7 +1269,10 @@
     "url": "https://www.youtube.com/shorts/fg5lMdwNW6o",
     "date_publication": "2026-12-07",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "parent_present",
+      "choix_a_12_ans"
+    ],
     "vues": 2118,
     "likes": 66,
     "commentaires": 0,
@@ -1180,7 +1284,10 @@
     "url": "https://www.youtube.com/shorts/tZGWh1zNplw",
     "date_publication": "2026-12-08",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "parent_present",
+      "regle_collective"
+    ],
     "vues": 1436,
     "likes": 49,
     "commentaires": 0,
@@ -1192,7 +1299,9 @@
     "url": "https://www.youtube.com/shorts/RJHqycbiHT0",
     "date_publication": "2026-12-09",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "interdit_lieu_familier"
+    ],
     "vues": 9643,
     "likes": 484,
     "commentaires": 2,
@@ -1204,7 +1313,9 @@
     "url": "https://www.youtube.com/shorts/hGtacIAm9IA",
     "date_publication": "2026-12-10",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 1729,
     "likes": 42,
     "commentaires": 2,
@@ -1216,7 +1327,9 @@
     "url": "https://www.youtube.com/shorts/kc_bvAPO3Zg",
     "date_publication": "2026-12-11",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 1989,
     "likes": 61,
     "commentaires": 0,
@@ -1228,7 +1341,9 @@
     "url": "https://www.youtube.com/shorts/Hsiu2OOK874",
     "date_publication": "2026-12-12",
     "format": "regle_B",
-    "mecanismes": [],
+    "mecanismes": [
+      "regle_collective"
+    ],
     "vues": 3969,
     "likes": 70,
     "commentaires": 0,
@@ -1266,7 +1381,7 @@
     "format": "autre",
     "mecanismes": [],
     "vues": 77,
-    "likes": 4,
+    "likes": 0,
     "commentaires": 0,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
