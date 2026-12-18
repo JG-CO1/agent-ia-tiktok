@@ -1,0 +1,6 @@
+{"date":"2026-12-18T07:14:57.194Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-18T07:15:02.104Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7720538777122244630)"}
+{"date":"2026-12-18T07:18:32.067Z","niveau":"warn","etape":"publication","message":"2026-12-18-1-brag-video-lancement : YouTube : encore private (programmée 2026-12-18T07:15:00Z) | TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhFMs5iT6Lc/"}
+{"date":"2026-12-18T07:18:32.080Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-18T07:18:35.239Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
+{"date":"2026-12-18T07:18:35.762Z","niveau":"ok","etape":"legendes","message":"96 légende(s) TikTok, dont 9 brouillon(s) à publier"}

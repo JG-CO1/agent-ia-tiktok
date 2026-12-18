@@ -2360,6 +2360,32 @@
         "permalien": "https://www.instagram.com/reel/DhBHvt6TDtM/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-18-1-brag-video-lancement",
+      "date": "2026-12-18T09:00:00+01:00",
+      "titre": "Une commande transforme ton projet en vidéo promo",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "brag : un skill qui transforme ton projet en courte vidéo promo partageable",
+      "sources": [
+        "https://github.com/latent-spaces/brag"
+      ],
+      "youtube": {
+        "id": "uu8g5iF_pXM",
+        "url": "https://youtube.com/shorts/uu8g5iF_pXM",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7720538777122244630",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18104217767428085",
+        "permalien": "https://www.instagram.com/reel/DhFMs5iT6Lc/",
+        "statut": "publie"
+      }
     }
   ]
 }
