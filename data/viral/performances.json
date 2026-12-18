@@ -57,8 +57,8 @@
       "lieu_familier_triste",
       "retournement_personnel"
     ],
-    "vues": 34743,
-    "likes": 1578,
+    "vues": 34798,
+    "likes": 1581,
     "commentaires": 1,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
@@ -86,8 +86,8 @@
       "objet_souvenir",
       "retournement_personnel"
     ],
-    "vues": 350,
-    "likes": 21,
+    "vues": 864,
+    "likes": 57,
     "commentaires": 0,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
@@ -231,7 +231,7 @@
       "objet_souvenir",
       "voix_retrouvee"
     ],
-    "vues": 23550,
+    "vues": 23551,
     "likes": 449,
     "commentaires": 7,
     "releve_le": "2026-12-18",
@@ -654,7 +654,7 @@
       "interdit_lieu_familier",
       "retournement_personnel"
     ],
-    "vues": 72873,
+    "vues": 72876,
     "likes": 1001,
     "commentaires": 3,
     "releve_le": "2026-12-18",
@@ -1225,8 +1225,8 @@
       "regle_collective",
       "retournement_personnel"
     ],
-    "vues": 384,
-    "likes": 17,
+    "vues": 900,
+    "likes": 40,
     "commentaires": 0,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
@@ -1381,7 +1381,7 @@
     "format": "autre",
     "mecanismes": [],
     "vues": 77,
-    "likes": 0,
+    "likes": 4,
     "commentaires": 0,
     "releve_le": "2026-12-18",
     "source": "API YouTube Data v3, videos.list (compteurs publics)"
