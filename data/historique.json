@@ -2386,6 +2386,32 @@
         "permalien": "https://www.instagram.com/reel/DhFMs5iT6Lc/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-18-2-opentv-videos-verticales-service",
+      "date": "2026-12-18T13:00:00+01:00",
+      "titre": "210 modèles de vidéos à remixer, sans abonnement logiciel",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "OpenTV : idée de service à tester, des vidéos à partir de modèles à remixer pour un commerce local",
+      "sources": [
+        "https://github.com/nexu-io/opentv"
+      ],
+      "youtube": {
+        "id": "H_lh0VvRDh0",
+        "url": "https://youtube.com/shorts/H_lh0VvRDh0",
+        "statut": "public"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7720631880089651222",
+        "mode": "brouillon",
+        "statut": "PROCESSING_UPLOAD"
+      },
+      "instagram": {
+        "media_id": "18046149443664082",
+        "permalien": "https://www.instagram.com/reel/DhF181yoOW1/",
+        "statut": "publie"
+      }
     }
   ]
 }

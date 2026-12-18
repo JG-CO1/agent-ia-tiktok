@@ -201,7 +201,7 @@
     ],
     "commentaire_epingle": "Quel commerce de ta ville aurait besoin de courtes vidéos ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 110,
@@ -211,9 +211,22 @@
     "youtube": {
       "id": "H_lh0VvRDh0",
       "url": "https://youtube.com/shorts/H_lh0VvRDh0",
-      "statut": "programme",
-      "verifie_le": "2026-12-17T18:09:59.984Z",
-      "programme_pour": "2026-12-18T13:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-18T13:15:00Z",
+      "verifie_le": "2026-12-18T13:15:21.854Z"
+    },
+    "tiktok": {
+      "publish_id": "v_inbox_file~v2.7720631880089651222",
+      "mode": "brouillon",
+      "statut": "PROCESSING_UPLOAD",
+      "verifie_le": "2026-12-18T13:18:09.587Z"
+    },
+    "instagram": {
+      "conteneur": "18182007163415126",
+      "media_id": "18046149443664082",
+      "permalien": "https://www.instagram.com/reel/DhF181yoOW1/",
+      "statut": "publie",
+      "verifie_le": "2026-12-18T13:18:59.385Z"
     }
   },
   "journal": [
@@ -286,6 +299,11 @@
       "date": "2026-12-17T18:09:59.984Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-18T13:00:00+01:00"
+    },
+    {
+      "date": "2026-12-18T13:18:59.385Z",
+      "etape": "publication",
+      "message": "TikTok : statut PROCESSING_UPLOAD (relu au prochain passage) | Instagram : Reel publié https://www.instagram.com/reel/DhF181yoOW1/"
     }
   ]
 }
