@@ -1,0 +1,312 @@
+{
+ "titre": "Dans ce musée, on expose le cœur de chaque visiteur… le mien battait déjà dans une vitrine",
+ "duree_s": 75.48,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 237,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 6.15,
+   "texte": "Dans ce musée, on enregistre le battement de cœur de chaque visiteur. Et deux cœurs identiques, c'est interdit.",
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 3.73,
+     "image": "La grande salle : des milliers de cœurs rouges qui battent dans leurs vitrines ; un visiteur lève les yeux"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 3.73,
+     "duree_s": 2.36,
+     "image": "Le hall du musée : le panneau « DEUX CŒURS IDENTIQUES : INTERDIT »"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "La grande salle",
+   "debut_s": 6.15,
+   "fin_s": 13.43,
+   "texte": "À l'entrée, tu poses ta main sur une plaque de verre. Ton cœur rejoint la grande salle, avec des milliers d'autres qui battent dans le noir.",
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.09,
+     "duree_s": 2.8,
+     "image": "Une visiteuse pose la main sur la plaque de verre de la borne"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.89,
+     "duree_s": 1.92,
+     "image": "Une lumière rouge s'échappe de la borne et file vers la grande salle"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.81,
+     "duree_s": 2.56,
+     "image": "Dans la salle, la lumière se pose dans une vitrine du balcon, au milieu des milliers d'autres"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "L'alarme",
+   "debut_s": 13.43,
+   "fin_s": 26.47,
+   "texte": "Moi, à la seconde où j'ai posé la main, toutes les alarmes ont hurlé. Mon cœur était déjà exposé. Vitrine 214, enregistré il y a dix-neuf ans. Le cœur d'un petit garçon : Théo, huit ans.",
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 13.37,
+     "duree_s": 2.12,
+     "image": "Le narrateur s'avance à la borne et pose la main"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 15.49,
+     "duree_s": 2.24,
+     "image": "Toutes les alarmes hurlent : gyrophares, écran « ALERTE : CŒUR EN DOUBLE », les gardiens accourent"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 17.73,
+     "duree_s": 1.92,
+     "image": "Dans la salle, une seule vitrine s'allume sous un cône de lumière : la 214"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 19.65,
+     "duree_s": 3.56,
+     "image": "La vitrine 214 sur son socle, le cœur bat plus fort que les autres"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 23.21,
+     "duree_s": 3.2,
+     "image": "GROS : l'étiquette « 214 — THÉO, 8 ANS », le cœur au-dessus"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La nuit",
+   "debut_s": 26.47,
+   "fin_s": 35.87,
+   "texte": "On m'a interdit l'entrée. Alors je suis revenu la nuit. Plus j'approchais de la vitrine, plus elle battait fort. Et toutes les lumières de la salle se sont mises à battre avec elle.",
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 26.41,
+     "duree_s": 1.96,
+     "image": "Deux gardiens raccompagnent le narrateur vers la sortie du hall"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 28.37,
+     "duree_s": 1.36,
+     "image": "La nuit, la porte de service de la galerie s'ouvre : il entre, une torche à la main"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 29.73,
+     "duree_s": 1.56,
+     "image": "Il remonte l'allée de la salle obscure, vers la 214 dans son cône de lumière"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 31.29,
+     "duree_s": 1.28,
+     "image": "Derrière la vitrine : la 214 bat fort ; plus loin, la torche approche ; une silhouette sombre devant le verre"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 32.57,
+     "duree_s": 3.24,
+     "image": "Toutes les lumières de la salle se mettent à battre avec elle : une vague rouge"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La gardienne",
+   "debut_s": 35.87,
+   "fin_s": 42.63,
+   "texte": "Devant la vitrine, il y avait la gardienne de nuit. Elle venait là chaque soir, la main posée sur le verre, depuis dix-neuf ans.",
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 35.81,
+     "duree_s": 1.52,
+     "image": "Clic : une torche s'allume. Devant la vitrine, une gardienne de nuit"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 37.33,
+     "duree_s": 2.48,
+     "image": "La gardienne de nuit, la main sur le verre de la 214"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 39.81,
+     "duree_s": 2.76,
+     "image": "Sa main posée sur le verre ; le cœur bat contre sa paume"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La cicatrice",
+   "debut_s": 42.63,
+   "fin_s": 49.39,
+   "texte": "Elle s'est retournée. Elle a vu la cicatrice sur ma poitrine, celle que j'ai depuis que je suis bébé. Et elle s'est mise à pleurer.",
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 42.57,
+     "duree_s": 1.44,
+     "image": "Elle se retourne vers lui"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 44.01,
+     "duree_s": 1.56,
+     "image": "GROS : la cicatrice sur sa poitrine"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 45.57,
+     "duree_s": 1.8,
+     "image": "Il pose la main sur sa cicatrice ; elle le regarde"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 47.37,
+     "duree_s": 1.96,
+     "image": "Elle se met à pleurer, les mains sur la bouche"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Théo",
+   "debut_s": 49.39,
+   "fin_s": 58.86,
+   "texte": "Théo, c'était son fils. Un accident, à huit ans. Ce jour-là, elle a dit oui : son cœur pouvait sauver un autre enfant. Un bébé, quelque part. Moi.",
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 49.33,
+     "duree_s": 1.92,
+     "image": "Souvenir : une jeune mère et son fils à casquette jaune, main dans la main, devant le musée"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 51.25,
+     "duree_s": 1.72,
+     "image": "Un couloir d'hôpital : la mère seule sur un banc, la casquette jaune dans les mains"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 52.97,
+     "duree_s": 1.64,
+     "image": "Une infirmière devant elle ; elle dit oui"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 54.61,
+     "duree_s": 2.12,
+     "image": "Théo, en lumière dorée ; son cœur s'en va"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 56.73,
+     "duree_s": 1.52,
+     "image": "La lumière dorée se pose sur un bébé dans sa couveuse"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 58.25,
+     "duree_s": 1.72,
+     "image": "GROS : son visage — « Moi. »"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "L'attente",
+   "debut_s": 58.86,
+   "fin_s": 64.7,
+   "texte": "Elle ne savait pas qui. Alors elle a gardé son battement ici, en espérant qu'un jour, l'alarme sonnerait.",
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 59.97,
+     "duree_s": 1.2,
+     "image": "Il y a longtemps : l'hiver, la neige dans les rayons de lune ; elle, la main sur le verre"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 61.17,
+     "duree_s": 1.56,
+     "image": "Puis la pluie sur la verrière ; elle revient, chaque soir"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 62.73,
+     "duree_s": 1.91,
+     "image": "Aujourd'hui, cheveux gris, elle lève les yeux vers le gyrophare éteint"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Écouter",
+   "debut_s": 64.7,
+   "fin_s": 74.45,
+   "texte": "Elle a posé sa main sur ma poitrine. Pour la première fois en dix-neuf ans, elle a entendu son fils. Maintenant, je reviens chaque soir. Et toi, tu la laisserais écouter ?",
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 64.64,
+     "duree_s": 1.85,
+     "image": "Elle pose la main sur sa poitrine"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 66.49,
+     "duree_s": 2.08,
+     "image": "Sa poitrine s'allume au rythme de la 214"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 68.57,
+     "duree_s": 1.56,
+     "image": "Elle ferme les yeux, elle sourit : elle entend son fils"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 70.13,
+     "duree_s": 2,
+     "image": "Toute la salle bat avec eux ; deux silhouettes sous le cône de lumière"
+    },
+    {
+     "id": "s9p5",
+     "debut_s": 72.13,
+     "duree_s": 3.32,
+     "image": "La caméra s'élève : des milliers de cœurs battent ensemble"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu la laisserais écouter ?"
+}

@@ -1,0 +1,91 @@
+{
+ "mise_en_scene": "musee",
+ "episode": "musee-coeur",
+ "id": "musee-coeur",
+ "titre": "DANS CE MUSÉE, ON EXPOSE LE BATTEMENT DE CŒUR DE CHAQUE VISITEUR",
+ "publication": {
+  "titre": "Dans ce musée, on expose le cœur de chaque visiteur… le mien battait déjà dans une vitrine",
+  "bio": [
+   "Dans ce musée, ton battement de cœur est enregistré à l'entrée, et deux cœurs identiques, c'est interdit.",
+   "Le jour où j'ai posé ma main, toutes les alarmes ont hurlé : mon cœur était exposé depuis dix-neuf ans."
+  ],
+  "question": "Et toi, tu la laisserais écouter ?",
+  "rappel": "Règle n°14 de la ville demain sur la chaîne.",
+  "hashtags": [
+   "#Shorts",
+   "#Musee",
+   "#Storytime",
+   "#Emotion",
+   "#InThisTown"
+  ]
+ },
+ "twist": "Dans ce musée, le battement de cœur de chaque visiteur est enregistré et exposé dans une vitrine qui pulse ; deux cœurs identiques déclenchent l'alarme. Le cœur du narrateur (19 ans) est déjà exposé : vitrine 214, enregistrée il y a 19 ans, celle de Théo, 8 ans. Une gardienne de nuit vient chaque soir poser la main sur cette vitrine. Elle voit la cicatrice que le narrateur a sur la poitrine depuis qu'il est bébé : Théo était son fils, mort dans un accident ; elle a accepté que son cœur sauve un autre enfant, un bébé inconnu. Ce bébé, c'est le narrateur. Elle a gardé le battement au musée en espérant qu'un jour l'alarme sonne. Elle pose la main sur sa poitrine et entend son fils.",
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Dans ce musée, on enregistre le battement de cœur de chaque visiteur. Et deux cœurs identiques, c'est interdit."
+  },
+  {
+   "titre": "La grande salle",
+   "texte": "À l'entrée, tu poses ta main sur une plaque de verre. Ton cœur rejoint la grande salle, avec des milliers d'autres qui battent dans le noir."
+  },
+  {
+   "titre": "L'alarme",
+   "texte": "Moi, à la seconde où j'ai posé la main, toutes les alarmes ont hurlé. Mon cœur était déjà exposé. Vitrine 214, enregistré il y a dix-neuf ans. Le cœur d'un petit garçon : Théo, huit ans."
+  },
+  {
+   "titre": "La nuit",
+   "texte": "On m'a interdit l'entrée. Alors je suis revenu la nuit. Plus j'approchais de la vitrine, plus elle battait fort. Et toutes les lumières de la salle se sont mises à battre avec elle."
+  },
+  {
+   "titre": "La gardienne",
+   "texte": "Devant la vitrine, il y avait la gardienne de nuit. Elle venait là chaque soir, la main posée sur le verre, depuis dix-neuf ans."
+  },
+  {
+   "titre": "La cicatrice",
+   "texte": "Elle s'est retournée. Elle a vu la cicatrice sur ma poitrine, celle que j'ai depuis que je suis bébé. Et elle s'est mise à pleurer."
+  },
+  {
+   "titre": "Théo",
+   "texte": "Théo, c'était son fils. Un accident, à huit ans. Ce jour-là, elle a dit oui : son cœur pouvait sauver un autre enfant. Un bébé, quelque part. Moi."
+  },
+  {
+   "titre": "L'attente",
+   "texte": "Elle ne savait pas qui. Alors elle a gardé son battement ici, en espérant qu'un jour, l'alarme sonnerait."
+  },
+  {
+   "titre": "Écouter",
+   "texte": "Elle a posé sa main sur ma poitrine. Pour la première fois en dix-neuf ans, elle a entendu son fils. Maintenant, je reviens chaque soir. Et toi, tu la laisserais écouter ?"
+  }
+ ],
+ "cloture": "Et toi, tu la laisserais écouter ?",
+ "appel_abonne": false,
+ "mots_jaunes": [
+  "musée",
+  "cœur",
+  "vitrine",
+  "Théo",
+  "gardienne",
+  "fils",
+  "poitrine",
+  "bébé"
+ ],
+ "mots_rouges": [
+  "interdit",
+  "alarmes",
+  "hurlé",
+  "accident"
+ ],
+ "prononciation": {
+  "214": "deux-cent-quatorze"
+ },
+ "queue": 1.5,
+ "acceleration": 1,
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema"
+}
