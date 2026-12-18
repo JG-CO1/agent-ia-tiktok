@@ -1,0 +1,595 @@
+{
+ "titre": "Le lutin a pété un câble : il a emballé toute ma maison… même ma chaise 🎁💀",
+ "duree_s": 81.07,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 203,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le lutin perfectionniste",
+   "debut_s": 0,
+   "fin_s": 9.27,
+   "texte": "J'ai engagé un lutin perfectionniste. SURPRISE ! Pourquoi mes couverts ont déménagé ? Rangement vertical. Ça libère les tiroirs !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "J'ai engagé un lutin perfectionniste.",
+     "debut_s": 0.17,
+     "fin_s": 3.3
+    },
+    {
+     "qui": "lutin",
+     "texte": "SURPRISE !",
+     "debut_s": 3.15,
+     "fin_s": 4.52
+    },
+    {
+     "qui": "heros",
+     "texte": "Pourquoi mes couverts ont déménagé ?",
+     "debut_s": 4.35,
+     "fin_s": 6.6
+    },
+    {
+     "qui": "lutin",
+     "texte": "Rangement vertical. Ça libère les tiroirs !",
+     "debut_s": 6.45,
+     "fin_s": 9.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 3.09,
+     "image": "« J'ai engagé un lutin perfectionniste. » La cuisine de Noël, plan d'ensemble : le héros en pyjama, tasse en main, bâille"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 3.09,
+     "duree_s": 1.2,
+     "image": "« SURPRISE ! » DING : le lutin JAILLIT dans un nuage d'étincelles, le héros bondit (la tasse s'envole)"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 4.29,
+     "duree_s": 2.1,
+     "image": "« Pourquoi mes couverts ont déménagé ? » Contre-plongée : des dizaines de couverts PENDUS AU PLAFOND, le héros en dessous"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 6.39,
+     "duree_s": 1.48,
+     "image": "« Rangement vertical. » Le lutin, fier, mains sur les hanches"
+    },
+    {
+     "id": "s0p5",
+     "debut_s": 7.87,
+     "duree_s": 1.33,
+     "image": "« Ça libère les tiroirs ! » Les tiroirs s'ouvrent tout seuls, VIDES… une cuillère tombe : BONK sur la tête du héros"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "L'armoire",
+   "debut_s": 9.27,
+   "fin_s": 20.57,
+   "texte": "Bon. Je m'habille, et je sors vite d'ici. Dressing prêt à offrir ! Je veux m'habiller, pas me déballer ! Même vos chaussettes ont une carte. Elle dit quoi ? Joyeux pied !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Bon. Je m'habille, et je sors vite d'ici.",
+     "debut_s": 9.27,
+     "fin_s": 12.32
+    },
+    {
+     "qui": "lutin",
+     "texte": "Dressing prêt à offrir !",
+     "debut_s": 12.17,
+     "fin_s": 14.34
+    },
+    {
+     "qui": "heros",
+     "texte": "Je veux m'habiller, pas me déballer !",
+     "debut_s": 14.03,
+     "fin_s": 16.76
+    },
+    {
+     "qui": "lutin",
+     "texte": "Même vos chaussettes ont une carte.",
+     "debut_s": 16.61,
+     "fin_s": 18.7
+    },
+    {
+     "qui": "heros",
+     "texte": "Elle dit quoi ?",
+     "debut_s": 18.39,
+     "fin_s": 19.52
+    },
+    {
+     "qui": "lutin",
+     "texte": "Joyeux pied !",
+     "debut_s": 19.37,
+     "fin_s": 20.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 9.21,
+     "duree_s": 1.68,
+     "image": "« Bon. Je m'habille, et je sors vite d'ici. » Le héros entre dans la chambre et file vers l'armoire"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 10.89,
+     "duree_s": 1.22,
+     "image": "« …je sors vite d'ici. » Il ouvre grand les battants de l'armoire"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 12.11,
+     "duree_s": 1.86,
+     "image": "« Dressing prêt à offrir ! » DING : le lutin surgit entre les vêtements EMBALLÉS ; le héros recule d'un bond"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 13.97,
+     "duree_s": 2.58,
+     "image": "« Je veux m'habiller, pas me déballer ! » Le héros brandit son pull emballé, furieux"
+    },
+    {
+     "id": "s1p5",
+     "debut_s": 16.55,
+     "duree_s": 1.78,
+     "image": "« Même vos chaussettes ont une carte. » Le lutin tend les chaussettes nouées de ruban, la grande carte"
+    },
+    {
+     "id": "s1p6",
+     "debut_s": 18.33,
+     "duree_s": 0.98,
+     "image": "« Elle dit quoi ? » Le héros se penche, plisse les yeux"
+    },
+    {
+     "id": "s1p7",
+     "debut_s": 19.31,
+     "duree_s": 1.2,
+     "image": "« Joyeux pied ! » INSERT : la carte « JOYEUX PIED ! »"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La chaise",
+   "debut_s": 20.57,
+   "fin_s": 28.78,
+   "texte": "Au moins, je peux m'asseoir. SURPRISE ! Ma chaise a un anniversaire ? Elle a un an. On ne la déballe pas avant minuit.",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Au moins, je peux m'asseoir.",
+     "debut_s": 20.57,
+     "fin_s": 22.82
+    },
+    {
+     "qui": "lutin",
+     "texte": "SURPRISE !",
+     "debut_s": 22.75,
+     "fin_s": 24.12
+    },
+    {
+     "qui": "heros",
+     "texte": "Ma chaise a un anniversaire ?",
+     "debut_s": 23.95,
+     "fin_s": 26.12
+    },
+    {
+     "qui": "lutin",
+     "texte": "Elle a un an. On ne la déballe pas avant minuit.",
+     "debut_s": 25.97,
+     "fin_s": 29.18
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 20.51,
+     "duree_s": 2.18,
+     "image": "« Au moins, je peux m'asseoir. » Le salon : sapin, cheminée, la chaise emballée ; le héros s'approche"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 22.69,
+     "duree_s": 1.2,
+     "image": "« SURPRISE ! » DING : le lutin tire la chaise… le héros tombe sur les fesses, jambes en l'air"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 23.89,
+     "duree_s": 2.02,
+     "image": "« Ma chaise a un anniversaire ? » Par terre, il pointe la chaise du doigt"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 25.91,
+     "duree_s": 1.16,
+     "image": "« Elle a un an. » INSERT : l'étiquette « NE PAS OUVRIR AVANT MINUIT »"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 27.07,
+     "duree_s": 1.66,
+     "image": "« On ne la déballe pas avant minuit. » Le lutin, catégorique ; le héros par terre, consterné"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Les guirlandes",
+   "debut_s": 28.78,
+   "fin_s": 38.47,
+   "texte": "Laisse-moi passer, c'est urgent ! Parcours homologué ! Je voulais aller aux toilettes ! Le papier toilette est emballé aussi. Ne le déchirez pas, il est numéroté.",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Laisse-moi passer, c'est urgent !",
+     "debut_s": 28.78,
+     "fin_s": 31.11
+    },
+    {
+     "qui": "lutin",
+     "texte": "Parcours homologué !",
+     "debut_s": 31.04,
+     "fin_s": 32.89
+    },
+    {
+     "qui": "heros",
+     "texte": "Je voulais aller aux toilettes !",
+     "debut_s": 32.69,
+     "fin_s": 34.78
+    },
+    {
+     "qui": "lutin",
+     "texte": "Le papier toilette est emballé aussi. Ne le déchirez pas, il est numéroté.",
+     "debut_s": 34.63,
+     "fin_s": 38.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 28.72,
+     "duree_s": 2.26,
+     "image": "« Laisse-moi passer, c'est urgent ! » Le héros, jambes croisées, sautille face au lutin (chronomètre en main)"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 30.98,
+     "duree_s": 1.64,
+     "image": "« Parcours homologué ! » Le PARCOURS DE GUIRLANDES jusqu'aux toilettes, le panneau « PARCOURS HOMOLOGUÉ »"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 32.63,
+     "duree_s": 1.94,
+     "image": "« Je voulais aller aux toilettes ! » Il a plongé : SUSPENDU tête en bas dans les guirlandes"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 34.57,
+     "duree_s": 1.96,
+     "image": "« Le papier toilette est emballé aussi. » DING : le lutin surgit sous lui avec le rouleau emballé"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 36.53,
+     "duree_s": 1.12,
+     "image": "« Ne le déchirez pas, » Le lutin brandit le rouleau étiqueté « N°001 »"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 37.65,
+     "duree_s": 0.76,
+     "image": "« il est numéroté. » Plan large : le héros pendu pleure, le lutin brandit le N°001"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La cuisine",
+   "debut_s": 38.47,
+   "fin_s": 49.59,
+   "texte": "Je veux juste un bol de céréales, s'il te plaît ! Triées par couleur, par taille et par humeur. Et j'ai noué le frigo pour garder le froid. Le désordre est organisé. C'EST TOI, LE DÉSORDRE !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Je veux juste un bol de céréales, s'il te plaît !",
+     "debut_s": 38.47,
+     "fin_s": 41.28
+    },
+    {
+     "qui": "lutin",
+     "texte": "Triées par couleur, par taille et par humeur. Et j'ai noué le frigo pour garder le froid.",
+     "debut_s": 41.13,
+     "fin_s": 46.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Le désordre est organisé.",
+     "debut_s": 45.64,
+     "fin_s": 47.81
+    },
+    {
+     "qui": "heros",
+     "texte": "C'EST TOI, LE DÉSORDRE !",
+     "debut_s": 47.49,
+     "fin_s": 49.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 38.41,
+     "duree_s": 2.66,
+     "image": "« Je veux juste un bol de céréales, s'il te plaît ! » La cuisine : le héros, bol à la main, guirlande au cou ; le lutin sur la table"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 41.07,
+     "duree_s": 2.84,
+     "image": "« Triées par couleur, par taille et par humeur. » Plongée sur la table : les céréales en rangées, les drapeaux d'humeur"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 43.91,
+     "duree_s": 1.67,
+     "image": "« Et j'ai noué le frigo pour garder le froid. » Le FRIGO noué d'un ruban géant (nœud au-dessus de la tête du héros, qui tire dessus)"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 45.58,
+     "duree_s": 1.85,
+     "image": "« Le désordre est organisé. » Le lutin, mains jointes, sourire angélique"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 47.43,
+     "duree_s": 2.1,
+     "image": "« C'EST TOI, LE DÉSORDRE ! » Le héros EXPLOSE : rouge, fumée, les couverts s'agitent au plafond"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La cloche",
+   "debut_s": 49.59,
+   "fin_s": 62.39,
+   "texte": "SURPRI… FINI, LES SURPRISES ! Je démissionne. Votre maison ne respecte pas mes standards. Ma maison ? Tu as emballé mon chat, et ma grand-mère ! Avec un double nœud. Ils ont adoré.",
+   "repliques": [
+    {
+     "qui": "lutin",
+     "texte": "SURPRI…",
+     "debut_s": 49.59,
+     "fin_s": 50.88
+    },
+    {
+     "qui": "heros",
+     "texte": "FINI, LES SURPRISES !",
+     "debut_s": 50.83,
+     "fin_s": 52.84
+    },
+    {
+     "qui": "lutin",
+     "texte": "Je démissionne. Votre maison ne respecte pas mes standards.",
+     "debut_s": 52.69,
+     "fin_s": 56.3
+    },
+    {
+     "qui": "heros",
+     "texte": "Ma maison ? Tu as emballé mon chat, et ma grand-mère !",
+     "debut_s": 55.94,
+     "fin_s": 59.87
+    },
+    {
+     "qui": "lutin",
+     "texte": "Avec un double nœud. Ils ont adoré.",
+     "debut_s": 59.72,
+     "fin_s": 62.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 49.53,
+     "duree_s": 1.24,
+     "image": "« SURPRI… » Le lutin, debout sur la table, lève sa cloche ; le héros se jette dessus"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 50.77,
+     "duree_s": 1.86,
+     "image": "« FINI, LES SURPRISES ! » GROS PLAN : le héros ARRACHE la cloche et la brandit"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 52.63,
+     "duree_s": 1.28,
+     "image": "« Je démissionne. » Le lutin saute de la table, la LETTRE DE DÉMISSION se déroule jusqu'au sol"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 53.91,
+     "duree_s": 1.97,
+     "image": "« Votre maison ne respecte pas mes standards. » Plan large : le lutin, menton levé, le héros abasourdi"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 55.88,
+     "duree_s": 2.56,
+     "image": "« Ma maison ? Tu as emballé mon chat, » Le salon : le CHAT emballé (double nœud) sur son coussin"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 58.44,
+     "duree_s": 1.22,
+     "image": "« …et ma grand-mère ! » La GRAND-MÈRE emballée dans son fauteuil fait coucou"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 59.66,
+     "duree_s": 2.67,
+     "image": "« Avec un double nœud. Ils ont adoré. » Le lutin s'en va, tête haute ; la porte CLAQUE"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le Père Noël",
+   "debut_s": 62.39,
+   "fin_s": 71.1,
+   "texte": "Ho ho ho ! Il a démissionné. Tu le remplaces ? Moi ? Tu as survécu à sa formation. Et tu as pris sa cloche. Chez nous, ça vaut contrat.",
+   "repliques": [
+    {
+     "qui": "pere_noel",
+     "texte": "Ho ho ho ! Il a démissionné. Tu le remplaces ?",
+     "debut_s": 62.39,
+     "fin_s": 66.24
+    },
+    {
+     "qui": "heros",
+     "texte": "Moi ?",
+     "debut_s": 65.82,
+     "fin_s": 66.79
+    },
+    {
+     "qui": "pere_noel",
+     "texte": "Tu as survécu à sa formation. Et tu as pris sa cloche. Chez nous, ça vaut contrat.",
+     "debut_s": 66.64,
+     "fin_s": 71.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 62.33,
+     "duree_s": 1.68,
+     "image": "« Ho ho ho ! » La porte d'entrée s'ouvre : le PÈRE NOËL entre, la neige derrière lui"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 64.01,
+     "duree_s": 1.74,
+     "image": "« Il a démissionné. Tu le remplaces ? » Le Père Noël, main sur l'épaule du héros"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 65.76,
+     "duree_s": 0.82,
+     "image": "« Moi ? » GROS PLAN : le héros se désigne, yeux ronds"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 66.58,
+     "duree_s": 1.84,
+     "image": "« Tu as survécu à sa formation. » Les deux, en pied, dans l'entrée"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 68.42,
+     "duree_s": 1.4,
+     "image": "« Et tu as pris sa cloche. » Le Père Noël pointe la cloche ; le héros la regarde, la cache derrière son dos"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 69.82,
+     "duree_s": 1.22,
+     "image": "« Chez nous, ça vaut contrat. » Le BONNET VERT de lutin atterrit sur la tête du héros"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le nouveau lutin",
+   "debut_s": 71.1,
+   "fin_s": 80.24,
+   "texte": "SURPRISE ! Mon traîneau ! Il est… emballé ? Prêt à offrir ! Le nœud est de travers ! Vous le garderiez, ce lutin ?",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "SURPRISE !",
+     "debut_s": 71.1,
+     "fin_s": 72.47
+    },
+    {
+     "qui": "pere_noel",
+     "texte": "Mon traîneau ! Il est… emballé ?",
+     "debut_s": 72.4,
+     "fin_s": 75.29
+    },
+    {
+     "qui": "heros",
+     "texte": "Prêt à offrir !",
+     "debut_s": 74.93,
+     "fin_s": 76.7
+    },
+    {
+     "qui": "lutin",
+     "texte": "Le nœud est de travers !",
+     "debut_s": 76.55,
+     "fin_s": 78.24
+    },
+    {
+     "qui": "heros",
+     "texte": "Vous le garderiez, ce lutin ?",
+     "debut_s": 77.98,
+     "fin_s": 79.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 71.04,
+     "duree_s": 1.3,
+     "image": "« SURPRISE ! » Le jardin enneigé : DING, le héros (bonnet vert) JAILLIT en secouant la cloche devant le traîneau emballé"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 72.34,
+     "duree_s": 2.53,
+     "image": "« Mon traîneau ! Il est… emballé ? » Le Père Noël, bouche bée, devant le paquet géant"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 74.87,
+     "duree_s": 1.62,
+     "image": "« Prêt à offrir ! » Le héros ouvre grand les bras devant le traîneau emballé"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 76.49,
+     "duree_s": 1.42,
+     "image": "« Le nœud est de travers ! » DING : le lutin réapparaît SUR le paquet et pointe le NŒUD DE TRAVERS"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 77.92,
+     "duree_s": 1.16,
+     "image": "« Vous le garderiez, ce lutin ? » Le héros se tourne vers nous"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 79.08,
+     "duree_s": 1.96,
+     "image": "« …ce lutin ? » Plan d'ensemble final : la maison sous la neige, le traîneau emballé, les trois personnages"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Vous le garderiez, ce lutin ?"
+}

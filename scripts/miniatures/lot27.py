@@ -6,7 +6,7 @@ cadrage dézoomé (personnage en pied ou en plan moyen, décor visible). 100 % l
 Régénération des images brutes (une à la fois, sous flock) :
   flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature supermarche-caddie scripts/miniatures/lot27_supermarche_c.json
   flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature regle-ombre scripts/miniatures/lot27_ombre_a.json
-  flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature humour-lutin scripts/miniatures/lot27_lutin_a.json
+  flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts miniature humour-lutin scripts/miniatures/lot27_lutin_b.json
 puis : python3 scripts/miniatures/lot27.py [A|B|C]
 Sorties : output/{video_A_supermarche,video_B_regle_12,video_C_lutin}/miniature.jpg
 """
@@ -46,3 +46,8 @@ if "A" in quoi:
 if "B" in quoi:
     fabriquer("histoires/sorties/regle-ombre/miniature-brut-a.png", "output/video_B_regle_12/miniature.jpg",
               [["RÈGLE N°12"], ["PAS MON OMBRE"]], [170, 350], [130, 110], [BLANC, JAUNE], vignette=(0.25, 0.85, 0.45))
+
+# C — le héros en pyjama, assis par terre, yeux ronds, le lutin hilare derrière lui au milieu des paquets (t = 23,3 s)
+if "C" in quoi:
+    fabriquer("histoires/sorties/humour-lutin/miniature-brut-b.png", "output/video_C_lutin/miniature.jpg",
+              [["SURPRISE !"], ["TOUT EST EMBALLÉ"]], [150, 340], [130, 100], [ROUGE, BLANC], vignette=(0.2, 0.85, 0.45), etal=(1.05, 1.08))

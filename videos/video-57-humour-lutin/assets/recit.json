@@ -1,0 +1,351 @@
+{
+ "mise_en_scene": "lutin",
+ "episode": "humour-lutin",
+ "id": "humour-lutin",
+ "titre": "LE LUTIN A PÉTÉ UN CÂBLE",
+ "publication": {
+  "titre": "Le lutin a pété un câble : il a emballé toute ma maison… même ma chaise 🎁💀",
+  "bio": [
+   "J'ai engagé un lutin de Noël perfectionniste : couverts au plafond, chaise emballée, frigo noué… et toujours ce « SURPRISE ! » 🔔😂",
+   "J'ai fini par lui prendre sa cloche… et le Père Noël m'a fait une proposition que je n'avais pas vue venir. 🎅💀"
+  ],
+  "question": "Vous le garderiez, ce lutin ?",
+  "rappel": "",
+  "hashtags": [
+   "#Shorts",
+   "#Humour",
+   "#Noel",
+   "#Lutin",
+   "#Sketch"
+  ]
+ },
+ "twist": "Le héros engage un lutin de Noël ultra-perfectionniste qui piège toute la maison (cuillères au plafond, vêtements emballés, chaise-cadeau, parcours de guirlandes, cuisine rangée de façon obsessionnelle) en criant « SURPRISE ! » avec sa cloche. À bout, le héros lui prend la cloche ; le lutin démissionne. Le Père Noël arrive et recrute le héros comme nouveau lutin. Dernier gag : le héros emballe le traîneau, et le lutin revient critiquer son nœud.",
+ "scenes": [
+  {
+   "titre": "Le lutin perfectionniste",
+   "texte": "J'ai engagé un lutin perfectionniste. SURPRISE ! Pourquoi mes couverts ont déménagé ? Rangement vertical. Ça libère les tiroirs !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "J'ai engagé un lutin perfectionniste.",
+     "pause_avant": 0.15
+    },
+    {
+     "qui": "lutin",
+     "texte": "SURPRISE !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Pourquoi mes couverts ont déménagé ?",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Rangement vertical. Ça libère les tiroirs !",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "L'armoire",
+   "texte": "Bon. Je m'habille, et je sors vite d'ici. Dressing prêt à offrir ! Je veux m'habiller, pas me déballer ! Même vos chaussettes ont une carte. Elle dit quoi ? Joyeux pied !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Bon. Je m'habille, et je sors vite d'ici.",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Dressing prêt à offrir !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Je veux m'habiller, pas me déballer !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Même vos chaussettes ont une carte.",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Elle dit quoi ?",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Joyeux pied !",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "La chaise",
+   "texte": "Au moins, je peux m'asseoir. SURPRISE ! Ma chaise a un anniversaire ? Elle a un an. On ne la déballe pas avant minuit.",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Au moins, je peux m'asseoir.",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "SURPRISE !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Ma chaise a un anniversaire ?",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Elle a un an. On ne la déballe pas avant minuit.",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "Les guirlandes",
+   "texte": "Laisse-moi passer, c'est urgent ! Parcours homologué ! Je voulais aller aux toilettes ! Le papier toilette est emballé aussi. Ne le déchirez pas, il est numéroté.",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Laisse-moi passer, c'est urgent !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Parcours homologué !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Je voulais aller aux toilettes !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Le papier toilette est emballé aussi. Ne le déchirez pas, il est numéroté.",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "La cuisine",
+   "texte": "Je veux juste un bol de céréales, s'il te plaît ! Triées par couleur, par taille et par humeur. Et j'ai noué le frigo pour garder le froid. Le désordre est organisé. C'EST TOI, LE DÉSORDRE !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Je veux juste un bol de céréales, s'il te plaît !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Triées par couleur, par taille et par humeur. Et j'ai noué le frigo pour garder le froid.",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Le désordre est organisé.",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "C'EST TOI, LE DÉSORDRE !",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "La cloche",
+   "texte": "SURPRI… FINI, LES SURPRISES ! Je démissionne. Votre maison ne respecte pas mes standards. Ma maison ? Tu as emballé mon chat, et ma grand-mère ! Avec un double nœud. Ils ont adoré.",
+   "repliques": [
+    {
+     "qui": "lutin",
+     "texte": "SURPRI…",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "FINI, LES SURPRISES !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Je démissionne. Votre maison ne respecte pas mes standards.",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Ma maison ? Tu as emballé mon chat, et ma grand-mère !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Avec un double nœud. Ils ont adoré.",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "Le Père Noël",
+   "texte": "Ho ho ho ! Il a démissionné. Tu le remplaces ? Moi ? Tu as survécu à sa formation. Et tu as pris sa cloche. Chez nous, ça vaut contrat.",
+   "repliques": [
+    {
+     "qui": "pere_noel",
+     "texte": "Ho ho ho ! Il a démissionné. Tu le remplaces ?",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Moi ?",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "pere_noel",
+     "texte": "Tu as survécu à sa formation. Et tu as pris sa cloche. Chez nous, ça vaut contrat.",
+     "pause_avant": 0.18
+    }
+   ]
+  },
+  {
+   "titre": "Le nouveau lutin",
+   "texte": "SURPRISE ! Mon traîneau ! Il est… emballé ? Prêt à offrir ! Le nœud est de travers ! Vous le garderiez, ce lutin ?",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "SURPRISE !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "pere_noel",
+     "texte": "Mon traîneau ! Il est… emballé ?",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Prêt à offrir !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "lutin",
+     "texte": "Le nœud est de travers !",
+     "pause_avant": 0.18
+    },
+    {
+     "qui": "heros",
+     "texte": "Vous le garderiez, ce lutin ?",
+     "pause_avant": 0.18
+    }
+   ]
+  }
+ ],
+ "cloture": "Vous le garderiez, ce lutin ?",
+ "queue": 1.3,
+ "acceleration": 1,
+ "appel_abonne": false,
+ "mots_jaunes": [
+  "lutin",
+  "cadeau",
+  "chaise",
+  "cloche",
+  "guirlandes",
+  "traîneau",
+  "nœud",
+  "emballé"
+ ],
+ "mots_rouges": [
+  "SURPRISE",
+  "démissionne",
+  "désordre",
+  "FINI"
+ ],
+ "voix_multi": true,
+ "voix_persos": {
+  "heros": {
+   "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+   "vitesse": 1.1,
+   "stabilite": 0.4,
+   "style": 0.55
+  },
+  "lutin": {
+   "voice_id": "jsScnYkNNda9Q1NES5nn",
+   "vitesse": 1.12,
+   "stabilite": 0.4,
+   "style": 0.6,
+   "hauteur": 1.22
+  },
+  "pere_noel": {
+   "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+   "vitesse": 1.0,
+   "stabilite": 0.5,
+   "style": 0.5,
+   "hauteur": 0.86
+  }
+ },
+ "habillage": {
+  "accroche": {
+   "haut": "LE LUTIN",
+   "regle": "A PÉTÉ UN CÂBLE",
+   "rouge": [
+    "CÂBLE"
+   ],
+   "jusqua": {
+    "scene": 1,
+    "mot": 0
+   }
+  },
+  "lieu": {
+   "nom": "MA MAISON",
+   "sous_titre": "24 décembre"
+  },
+  "sous_titres": "groupes",
+  "punch": true,
+  "mots_geants": [
+   "SURPRISE",
+   "démissionne",
+   "désordre",
+   "emballé"
+  ],
+  "effets": [],
+  "jours": [
+   {
+    "label": "SURPRISES|1",
+    "scene": 0,
+    "mot": 5
+   },
+   {
+    "label": "SURPRISES|2",
+    "scene": 2,
+    "mot": 5
+   },
+   {
+    "label": "SURPRISES|3",
+    "scene": 5,
+    "mot": 0
+   },
+   {
+    "label": "SURPRISES|STOP",
+    "scene": 5,
+    "mot": 3
+   },
+   {
+    "label": "SURPRISES|4",
+    "scene": 7,
+    "mot": 0
+   }
+  ]
+ },
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema"
+}
