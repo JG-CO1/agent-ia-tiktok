@@ -203,8 +203,21 @@
     ],
     "commentaire_epingle": "Quelle ville tu ferais écrire en code par Claude ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 119,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/119",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "onkaSgbD_qA",
+      "url": "https://youtube.com/shorts/onkaSgbD_qA",
+      "statut": "programme",
+      "verifie_le": "2026-12-18T13:46:00.405Z",
+      "programme_pour": "2026-12-21T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-18T13:16:16.803Z",
@@ -285,6 +298,16 @@
       "date": "2026-12-18T13:36:19.783Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-18T13:44:56.574Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/119"
+    },
+    {
+      "date": "2026-12-18T13:46:00.405Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-21T09:00:00+01:00"
     }
   ]
 }

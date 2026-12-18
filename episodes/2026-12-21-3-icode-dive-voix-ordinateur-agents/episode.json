@@ -210,7 +210,11 @@
     "commentaire_epingle": "Quelle tâche tu confierais à ta voix ?"
   },
   "statut": "qc_ok",
-  "diffusion": {},
+  "diffusion": {
+    "revue": {
+      "release": "videos-2026-12"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-18T13:17:53.071Z",

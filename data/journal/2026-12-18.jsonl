@@ -365,3 +365,12 @@
 {"date":"2026-12-18T13:36:27.017Z","niveau":"ok","etape":"qc","message":"personnage_coherent — Ecto d2d6870cfa8b (version actuelle)"}
 {"date":"2026-12-18T13:36:27.017Z","niveau":"ok","etape":"qc","message":"identite_chaine — « Studio Fantôme » affiché (comptes : youtube @PIlot-IA, tiktok @pilote.ia, instagram @studio_fantomeia)"}
 {"date":"2026-12-18T13:36:27.017Z","niveau":"ok","etape":"qc","message":"PUBLIABLE"}
+{"date":"2026-12-18T13:44:53.285Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : onkaSgbD_qA [uploaded]"}
+{"date":"2026-12-18T13:44:56.575Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/119"}
+{"date":"2026-12-18T13:44:58.072Z","niveau":"info","etape":"youtube","message":"onkaSgbD_qA : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-18T13:45:29.238Z","niveau":"info","etape":"youtube","message":"onkaSgbD_qA : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-18T13:46:00.405Z","niveau":"ok","etape":"youtube","message":"onkaSgbD_qA programmée pour 2026-12-21T07:15:00Z"}
+{"date":"2026-12-18T13:46:03.312Z","niveau":"ok","etape":"revue","message":"2026-12-21-1-cinematic-city-blender-film-8k approuvé"}
+{"date":"2026-12-18T13:46:10.669Z","niveau":"erreur","etape":"youtube","message":"YouTube : limite d'envois de la chaîne atteinte sur 24 h (uploadLimitExceeded). La vidéo est sauvegardée dans la Release : relancer l'envoi en revue (Production avec la date de l'épisode) quand les envois de la veille ont plus de 24 h. Pour l'éviter : étaler les envois (refus constaté au 11e envoi en 24 h)."}
+{"date":"2026-12-18T13:46:17.778Z","niveau":"erreur","etape":"youtube","message":"YouTube : limite d'envois de la chaîne atteinte sur 24 h (uploadLimitExceeded). La vidéo est sauvegardée dans la Release : relancer l'envoi en revue (Production avec la date de l'épisode) quand les envois de la veille ont plus de 24 h. Pour l'éviter : étaler les envois (refus constaté au 11e envoi en 24 h)."}
+{"date":"2026-12-18T13:46:18.286Z","niveau":"ok","etape":"legendes","message":"97 légende(s) TikTok, dont 10 brouillon(s) à publier"}

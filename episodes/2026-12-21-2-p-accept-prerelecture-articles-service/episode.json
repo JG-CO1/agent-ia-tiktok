@@ -204,7 +204,11 @@
     "commentaire_epingle": "Qui viserait ICLR et voudrait une pré-relecture ?"
   },
   "statut": "qc_ok",
-  "diffusion": {},
+  "diffusion": {
+    "revue": {
+      "release": "videos-2026-12"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-18T13:16:55.665Z",
