@@ -2412,6 +2412,32 @@
         "permalien": "https://www.instagram.com/reel/DhF181yoOW1/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-18-3-owlr-claude-code-en-direct",
+      "date": "2026-12-18T19:00:00+01:00",
+      "titre": "Vois Claude Code modifier ton code en direct dans VS Code",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "owlr : voir Claude Code modifier ton code en direct dans VS Code",
+      "sources": [
+        "https://github.com/JJordan0C/owlr-ai"
+      ],
+      "youtube": {
+        "id": "SO-BcFXRApg",
+        "url": "https://youtube.com/shorts/SO-BcFXRApg",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7720693675084236803",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18082743665766697",
+        "permalien": "https://www.instagram.com/reel/DhGRFhhSnC7/",
+        "statut": "publie"
+      }
     }
   ]
 }
