@@ -1,0 +1,480 @@
+{
+ "titre": "Dans cette piscine, personne ne nage dans le couloir 6 après la fermeture… sauf mon grand-père",
+ "duree_s": 85.25,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 241,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 7.52,
+   "texte": "Dans cette piscine, personne n'a le droit de nager dans le couloir six après la fermeture. Même les maîtres-nageurs n'y mettent jamais un pied.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Dans cette piscine, personne n'a le droit de nager dans le couloir six après la fermeture.",
+     "debut_s": 0.15,
+     "fin_s": 4.94
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Même les maîtres-nageurs n'y mettent jamais un pied.",
+     "debut_s": 4.85,
+     "fin_s": 7.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.3,
+     "image": "ACCROCHE : la halle de nuit, au ras de l'eau ; seul le couloir 6 brille, turquoise, caustiques au plafond"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.3,
+     "duree_s": 1.72,
+     "image": "La halle entière plongée dans le noir : un seul couloir allumé au milieu des lignes d'eau sombres"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 3.02,
+     "duree_s": 1.77,
+     "image": "Le panneau rouge « COULOIR 6 : INTERDIT APRÈS LA FERMETURE » devant le bassin"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 4.79,
+     "duree_s": 2.67,
+     "image": "La ronde des maîtres-nageurs, torches à la main : ils contournent le plot du couloir 6 sans le regarder"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le couloir six",
+   "debut_s": 7.52,
+   "fin_s": 15.87,
+   "texte": "À vingt heures, tout s'éteint, sauf le couloir six : ses lumières restent allumées toute la nuit. Couloir six fermé ! Tout le monde dehors !",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "À vingt heures, tout s'éteint, sauf le couloir six : ses lumières restent allumées toute la nuit.",
+     "debut_s": 7.52,
+     "fin_s": 13.19
+    },
+    {
+     "qui": "maitre",
+     "texte": "Couloir six fermé ! Tout le monde dehors !",
+     "debut_s": 13.15,
+     "fin_s": 15.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 7.46,
+     "duree_s": 1.14,
+     "image": "Le soir : la halle allumée, les nageurs ; l'horloge marque 20 h, le tableau « FERMETURE 20 H 00 »"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.6,
+     "duree_s": 2.34,
+     "image": "Clac, clac, clac : les rangées de lampes du plafond s'éteignent une à une"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.94,
+     "duree_s": 1.52,
+     "image": "Il ne reste que la lueur turquoise du couloir 6 ; les nageurs, immobiles, regardent"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 12.45,
+     "duree_s": 2.07,
+     "image": "La maître-nageuse, sifflet à la bouche, crie : « Couloir six fermé ! Tout le monde dehors ! »"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 14.53,
+     "duree_s": 1.28,
+     "image": "Les nageurs sortent de l'eau et filent vers les vestiaires ; le couloir 6 reste seul allumé"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Papi Jo",
+   "debut_s": 15.87,
+   "fin_s": 27.52,
+   "texte": "Mon grand-père, Papi Jo, était champion de natation. Maintenant, il oublie tout, même mon prénom. Bonjour, mademoiselle. Mais chaque soir à vingt heures, il part avec son vieux bonnet rouge.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Mon grand-père, Papi Jo, était champion de natation. Maintenant, il oublie tout, même mon prénom.",
+     "debut_s": 15.87,
+     "fin_s": 21.76
+    },
+    {
+     "qui": "papi",
+     "texte": "Bonjour, mademoiselle.",
+     "debut_s": 21.77,
+     "fin_s": 23.7
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Mais chaque soir à vingt heures, il part avec son vieux bonnet rouge.",
+     "debut_s": 23.78,
+     "fin_s": 27.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 15.81,
+     "duree_s": 1.65,
+     "image": "Le hall de la piscine : Inès (sweat violet) entre et va vers le banc où attend un vieil homme au bonnet rouge"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 17.46,
+     "duree_s": 1.43,
+     "image": "La vitrine : la coupe dorée et la vieille photo « CHAMPION — JO · 100 M NAGE LIBRE »"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 18.89,
+     "duree_s": 2.82,
+     "image": "Sur le banc, côte à côte : Papi Jo (bonnet rouge, peignoir marine, sac) et Inès"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 21.71,
+     "duree_s": 2.01,
+     "image": "Papi Jo se tourne vers elle, poli : « Bonjour mademoiselle. » Il ne la reconnaît pas"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 23.72,
+     "duree_s": 1.65,
+     "image": "GROS : le visage d'Inès, les yeux qui se remplissent de larmes"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 25.37,
+     "duree_s": 2.09,
+     "image": "Dehors, à 20 h, Papi Jo s'en va sous les réverbères, sac à l'épaule, son bonnet rouge"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La nuit",
+   "debut_s": 27.52,
+   "fin_s": 33.65,
+   "texte": "Alors un soir, je me suis cachée dans les vestiaires. Quand tout s'est éteint, j'ai plongé dans le couloir six.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors un soir, je me suis cachée dans les vestiaires. Quand tout s'est éteint, j'ai plongé dans le couloir six.",
+     "debut_s": 27.52,
+     "fin_s": 33.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 27.46,
+     "duree_s": 2.79,
+     "image": "Les vestiaires : Inès accroupie derrière un banc ; la maître-nageuse passe avec sa torche"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 30.25,
+     "duree_s": 1.14,
+     "image": "Les néons s'éteignent ; dans le noir, la porte de la halle luit en turquoise ; Inès se lève et y va"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 31.39,
+     "duree_s": 2.2,
+     "image": "Sur le plot du couloir 6, Inès (bonnet blanc, lunettes) plonge dans l'eau turquoise"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Sous l'eau",
+   "debut_s": 33.65,
+   "fin_s": 45.1,
+   "texte": "Sous l'eau, silence. Puis un bip : le chronomètre s'est lancé tout seul. Au tableau : neuf mille longueurs. Et au fond, la ligne noire n'était pas droite. C'étaient des lettres.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Sous l'eau, silence. Puis un bip : le chronomètre s'est lancé tout seul. Au tableau : neuf mille longueurs.",
+     "debut_s": 33.65,
+     "fin_s": 41.01
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et au fond, la ligne noire n'était pas droite. C'étaient des lettres.",
+     "debut_s": 41.06,
+     "fin_s": 45.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 33.59,
+     "duree_s": 1.98,
+     "image": "Sous l'eau : bleu profond, bulles, rayons ; Inès glisse, le silence"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 35.57,
+     "duree_s": 1.21,
+     "image": "Détail : le capteur de mouvement au bord du plongeoir ; son voyant passe du rouge au vert — bip"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 36.78,
+     "duree_s": 1.8,
+     "image": "Sur le mur, sous l'horloge, le chronomètre du couloir se lance : 00:00.0, 00:01.2…"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 38.58,
+     "duree_s": 2.42,
+     "image": "Le tableau d'affichage s'allume : « COULOIR 6 » … « 9 000 LONGUEURS » ; en bas, l'eau turquoise"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 41,
+     "duree_s": 2.72,
+     "image": "Sous l'eau, au ras du fond : la ligne noire, sous Inès, n'est pas droite — elle tourne"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 43.72,
+     "duree_s": 1.32,
+     "image": "Sous l'eau, vue d'au-dessus : les carreaux noirs forment des lettres — un I, puis un N"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Les lettres",
+   "debut_s": 45.1,
+   "fin_s": 54.16,
+   "texte": "J'ai nagé tout le long. Un prénom, en carreaux noirs, sur vingt-cinq mètres. Le mien. Inès. Sors de là ! C'est son couloir !",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'ai nagé tout le long. Un prénom, en carreaux noirs, sur vingt-cinq mètres. Le mien. Inès.",
+     "debut_s": 45.1,
+     "fin_s": 51.58
+    },
+    {
+     "qui": "maitre",
+     "texte": "Sors de là ! C'est son couloir !",
+     "debut_s": 51.72,
+     "fin_s": 54.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 45.04,
+     "duree_s": 2.28,
+     "image": "Inès nage le long des lettres, les yeux grands ouverts : I, N…"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 47.31,
+     "duree_s": 2.42,
+     "image": "Sous l'eau : l'È avec son accent, puis le S ; Inès les survole"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 49.74,
+     "duree_s": 1.93,
+     "image": "VUE PLONGEANTE : au fond du couloir 6 qui brille, les lettres noires « INÈS » ; Inès remonte"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 51.66,
+     "duree_s": 2.44,
+     "image": "Inès sort la tête de l'eau ; la porte claque : la maître-nageuse surgit, torche braquée : « Sors de là ! »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le secret",
+   "debut_s": 54.16,
+   "fin_s": 65.68,
+   "texte": "Le jour de ta naissance, ton grand-père a fait écrire ton prénom au fond du bassin. Aujourd'hui, il oublie tout, sauf nager. Alors toute la ville lui laisse ce couloir. À chaque longueur, il relit ton prénom.",
+   "repliques": [
+    {
+     "qui": "maitre",
+     "texte": "Le jour de ta naissance, ton grand-père a fait écrire ton prénom au fond du bassin.",
+     "debut_s": 54.16,
+     "fin_s": 58.29
+    },
+    {
+     "qui": "maitre",
+     "texte": "Aujourd'hui, il oublie tout, sauf nager. Alors toute la ville lui laisse ce couloir. À chaque longueur, il relit ton prénom.",
+     "debut_s": 58.3,
+     "fin_s": 65.44
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 54.1,
+     "duree_s": 1.98,
+     "image": "La maître-nageuse s'accroupit au bord, la voix douce ; Inès, dans l'eau, l'écoute"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 56.09,
+     "duree_s": 2.16,
+     "image": "Souvenir doré : le bassin vide en chantier ; deux ouvriers posent les carreaux noirs de l'È ; Papi Jo, jeune, tient le bébé"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 58.24,
+     "duree_s": 2.57,
+     "image": "Les soirs d'après : Papi Jo, seul dans le couloir 6, nage sous la lueur turquoise"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 60.81,
+     "duree_s": 2.24,
+     "image": "Dans la rue, les voisins le saluent ; le gardien lui tient la porte de la piscine"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 63.05,
+     "duree_s": 2.57,
+     "image": "À chaque longueur, le tableau compte : « 8 998 » … « 8 999 LONGUEURS » ; Papi Jo nage dessous"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Une longueur",
+   "debut_s": 65.68,
+   "fin_s": 76.23,
+   "texte": "Papi Jo est entré et a plongé à côté de moi. Une longueur, les yeux ouverts sur mon prénom. Puis il a sorti la tête de l'eau. Inès ? C'est toi, ma puce ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Papi Jo est entré et a plongé à côté de moi. Une longueur, les yeux ouverts sur mon prénom. Puis il a sorti la tête de l'eau.",
+     "debut_s": 65.68,
+     "fin_s": 73.11
+    },
+    {
+     "qui": "papi",
+     "texte": "Inès ? C'est toi, ma puce ?",
+     "debut_s": 73.53,
+     "fin_s": 75.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 65.62,
+     "duree_s": 1.43,
+     "image": "La porte s'ouvre : Papi Jo entre, peignoir et bonnet rouge ; Inès, dans l'eau, le regarde arriver"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 67.05,
+     "duree_s": 1.28,
+     "image": "Papi Jo plonge dans le couloir 6, à côté d'elle"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 68.33,
+     "duree_s": 2.79,
+     "image": "Sous l'eau : Papi Jo (bonnet rouge) nage au-dessus des lettres, les yeux sur le prénom ; Inès à côté"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 71.12,
+     "duree_s": 2.35,
+     "image": "Au bout nord, Papi Jo sort la tête de l'eau ; puis Inès, à côté de lui"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 73.47,
+     "duree_s": 1.14,
+     "image": "GROS : le visage de Papi Jo, mouillé, sous le bonnet rouge ; il la reconnaît : « Inès ? »"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 74.61,
+     "duree_s": 1.56,
+     "image": "« C'est toi, ma puce ? » Ils s'enlacent dans l'eau, au bout du couloir 6"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Nous deux",
+   "debut_s": 76.23,
+   "fin_s": 84.21,
+   "texte": "Depuis, le couloir six est toujours interdit après la fermeture. Sauf à nous deux. Et toi, quel prénom tu écrirais au fond de l'eau ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Depuis, le couloir six est toujours interdit après la fermeture. Sauf à nous deux.",
+     "debut_s": 76.23,
+     "fin_s": 81.09
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, quel prénom tu écrirais au fond de l'eau ?",
+     "debut_s": 81.15,
+     "fin_s": 83.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 76.17,
+     "duree_s": 1.65,
+     "image": "Ils nagent côte à côte dans le couloir 6 ; la maître-nageuse les regarde, bras croisés"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 77.82,
+     "duree_s": 2.13,
+     "image": "Le panneau « COULOIR 6 : INTERDIT APRÈS LA FERMETURE » ; derrière, les deux nageurs approchent"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 79.95,
+     "duree_s": 1.14,
+     "image": "Sous l'eau, vus d'en dessous : leurs deux silhouettes au-dessus des lettres, contre la surface qui brille"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 81.09,
+     "duree_s": 4.13,
+     "image": "Grue finale : on s'élève au-dessus du couloir 6 ; les deux nageurs passent sur « INÈS », le tableau « 9 001 »"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, quel prénom tu écrirais au fond de l'eau ?"
+}

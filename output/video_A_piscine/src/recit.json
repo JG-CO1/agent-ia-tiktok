@@ -1,0 +1,217 @@
+{
+ "mise_en_scene": "piscine",
+ "episode": "piscine-couloir6",
+ "id": "piscine-couloir6",
+ "titre": "DANS CETTE PISCINE, PERSONNE NE NAGE DANS LE COULOIR 6 APRÈS LA FERMETURE",
+ "publication": {
+  "titre": "Dans cette piscine, personne ne nage dans le couloir 6 après la fermeture… sauf mon grand-père",
+  "bio": [
+   "Dans cette piscine, le couloir six reste allumé toute la nuit, et personne n'a le droit d'y nager après la fermeture.",
+   "Mon grand-père oublie tout, même mon prénom… alors un soir, j'ai plongé dans son couloir."
+  ],
+  "question": "Et toi, quel prénom tu écrirais au fond de l'eau ?",
+  "rappel": "Règle n°15 de la ville demain sur la chaîne.",
+  "hashtags": [
+   "#Shorts",
+   "#Piscine",
+   "#Storytime",
+   "#GrandPere",
+   "#InThisTown"
+  ]
+ },
+ "twist": "Après la fermeture, personne ne nage dans le couloir six, qui reste allumé toute la nuit. La narratrice, Inès (12 ans), a un grand-père, Papi Jo, ancien champion de natation, qui oublie tout (il ne la reconnaît plus) mais part chaque soir à 20 h avec son vieux bonnet rouge. Elle se cache, plonge dans le couloir six : le chronomètre se lance seul, le tableau affiche 9 000 longueurs, et la ligne noire du fond n'est pas droite : c'est son prénom, INÈS, écrit en carreaux noirs sur 25 mètres. La maître-nageuse révèle : le jour de sa naissance, Papi Jo a fait écrire son prénom au fond du bassin ; aujourd'hui il oublie tout sauf nager, alors toute la ville lui laisse ce couloir pour qu'à chaque longueur il relise le prénom de sa petite-fille. Il arrive, plonge, nage une longueur les yeux ouverts sur le prénom, sort la tête : « Inès ? C'est toi, ma puce ? ». La règle ne protège pas les nageurs du couloir : elle protège le souvenir d'Inès dans la tête de son grand-père. Ce n'est PAS un fantôme.",
+ "cloture": "Et toi, quel prénom tu écrirais au fond de l'eau ?",
+ "appel_abonne": false,
+ "queue": 1.5,
+ "mots_jaunes": [
+  "piscine",
+  "couloir",
+  "Papi",
+  "Inès",
+  "prénom",
+  "lettres",
+  "longueur",
+  "grand-père"
+ ],
+ "mots_rouges": [
+  "interdit",
+  "fermeture",
+  "oublie",
+  "Sors"
+ ],
+ "voix_persos": {
+  "narratrice": {
+   "voice_id": "txtf1EDouKke753vN8SL",
+   "vitesse": 1.12,
+   "stabilite": 0.45,
+   "style": 0.35
+  },
+  "maitre": {
+   "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+   "vitesse": 1.12,
+   "stabilite": 0.45,
+   "style": 0.45
+  },
+  "papi": {
+   "voice_id": "t2969wgUwHbBoVCZNHRU",
+   "vitesse": 1.0,
+   "stabilite": 0.5,
+   "style": 0.35
+  }
+ },
+ "scenes": [
+  {
+   "titre": "La règle",
+   "texte": "Dans cette piscine, personne n'a le droit de nager dans le couloir six après la fermeture. Même les maîtres-nageurs n'y mettent jamais un pied.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Dans cette piscine, personne n'a le droit de nager dans le couloir six après la fermeture.",
+     "pause_avant": 0.15
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Même les maîtres-nageurs n'y mettent jamais un pied.",
+     "pause_avant": 0.25
+    }
+   ]
+  },
+  {
+   "titre": "Le couloir six",
+   "texte": "À vingt heures, tout s'éteint, sauf le couloir six : ses lumières restent allumées toute la nuit. Couloir six fermé ! Tout le monde dehors !",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "À vingt heures, tout s'éteint, sauf le couloir six : ses lumières restent allumées toute la nuit.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "maitre",
+     "texte": "Couloir six fermé ! Tout le monde dehors !",
+     "pause_avant": 0.3
+    }
+   ]
+  },
+  {
+   "titre": "Papi Jo",
+   "texte": "Mon grand-père, Papi Jo, était champion de natation. Maintenant, il oublie tout, même mon prénom. Bonjour, mademoiselle. Mais chaque soir à vingt heures, il part avec son vieux bonnet rouge.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Mon grand-père, Papi Jo, était champion de natation. Maintenant, il oublie tout, même mon prénom.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "papi",
+     "texte": "Bonjour, mademoiselle.",
+     "pause_avant": 0.35
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Mais chaque soir à vingt heures, il part avec son vieux bonnet rouge.",
+     "pause_avant": 0.35
+    }
+   ]
+  },
+  {
+   "titre": "La nuit",
+   "texte": "Alors un soir, je me suis cachée dans les vestiaires. Quand tout s'est éteint, j'ai plongé dans le couloir six.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors un soir, je me suis cachée dans les vestiaires. Quand tout s'est éteint, j'ai plongé dans le couloir six.",
+     "pause_avant": 0.4
+    }
+   ]
+  },
+  {
+   "titre": "Sous l'eau",
+   "texte": "Sous l'eau, silence. Puis un bip : le chronomètre s'est lancé tout seul. Au tableau : neuf mille longueurs. Et au fond, la ligne noire n'était pas droite. C'étaient des lettres.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Sous l'eau, silence. Puis un bip : le chronomètre s'est lancé tout seul. Au tableau : neuf mille longueurs.",
+     "pause_avant": 0.6
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et au fond, la ligne noire n'était pas droite. C'étaient des lettres.",
+     "pause_avant": 0.4
+    }
+   ]
+  },
+  {
+   "titre": "Les lettres",
+   "texte": "J'ai nagé tout le long. Un prénom, en carreaux noirs, sur vingt-cinq mètres. Le mien. Inès. Sors de là ! C'est son couloir !",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'ai nagé tout le long. Un prénom, en carreaux noirs, sur vingt-cinq mètres. Le mien. Inès.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "maitre",
+     "texte": "Sors de là ! C'est son couloir !",
+     "pause_avant": 0.5
+    }
+   ]
+  },
+  {
+   "titre": "Le secret",
+   "texte": "Le jour de ta naissance, ton grand-père a fait écrire ton prénom au fond du bassin. Aujourd'hui, il oublie tout, sauf nager. Alors toute la ville lui laisse ce couloir. À chaque longueur, il relit ton prénom.",
+   "repliques": [
+    {
+     "qui": "maitre",
+     "texte": "Le jour de ta naissance, ton grand-père a fait écrire ton prénom au fond du bassin.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "maitre",
+     "texte": "Aujourd'hui, il oublie tout, sauf nager. Alors toute la ville lui laisse ce couloir. À chaque longueur, il relit ton prénom.",
+     "pause_avant": 0.35
+    }
+   ]
+  },
+  {
+   "titre": "Une longueur",
+   "texte": "Papi Jo est entré et a plongé à côté de moi. Une longueur, les yeux ouverts sur mon prénom. Puis il a sorti la tête de l'eau. Inès ? C'est toi, ma puce ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Papi Jo est entré et a plongé à côté de moi. Une longueur, les yeux ouverts sur mon prénom. Puis il a sorti la tête de l'eau.",
+     "pause_avant": 0.6
+    },
+    {
+     "qui": "papi",
+     "texte": "Inès ? C'est toi, ma puce ?",
+     "pause_avant": 0.8
+    }
+   ]
+  },
+  {
+   "titre": "Nous deux",
+   "texte": "Depuis, le couloir six est toujours interdit après la fermeture. Sauf à nous deux. Et toi, quel prénom tu écrirais au fond de l'eau ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Depuis, le couloir six est toujours interdit après la fermeture. Sauf à nous deux.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, quel prénom tu écrirais au fond de l'eau ?",
+     "pause_avant": 0.4
+    }
+   ]
+  }
+ ],
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema",
+ "acceleration": 1.09,
+ "voix_multi": true
+}
