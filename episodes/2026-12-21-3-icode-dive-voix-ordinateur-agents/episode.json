@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "id": "2026-12-21-3-icode-dive-voix-ordinateur-agents",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-21T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "iCode Dive : piloter l'ordinateur et Claude Code à la voix",
+  "angle": "Dépôt Apache-2.0 : une voix pour cliquer, taper ou appeler Claude Code, sans compte hébergé ni télémétrie ; limite : les sessions en direct passent par un service en ligne avec identifiants.",
+  "accroche": "Tu parles, Dive clique, tape ou appelle Claude Code.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/icodehq/icode-dive",
+      "titre": "icodehq/icode-dive (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-18",
+      "consultee_le": "2026-12-18T13:45:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Une voix, une tâche, un résultat : l'outil clique, tape ou appelle Claude Code",
+      "source": "s1",
+      "citation": "One voice, one task, one result: Dive clicks, types, or calls Claude Code",
+      "statut": "verifiee",
+      "note": "Dive clique, tape ou appelle Claude Code"
+    },
+    {
+      "id": "a2",
+      "texte": "On télécharge la dernière version pour Windows, Linux ou macOS",
+      "source": "s1",
+      "citation": "Download the latest release for Windows, Linux or macOS from GitHub Releases.",
+      "statut": "verifiee",
+      "note": "Windows, Linux ou macOS"
+    },
+    {
+      "id": "a3",
+      "texte": "Il n'a ni compte hébergé, ni outil d'analyse, ni point de télémétrie",
+      "source": "s1",
+      "citation": "iCode Dive has no hosted account service, no analytics SDK and no telemetry endpoint.",
+      "statut": "verifiee",
+      "note": "pas de compte hébergé ni télémétrie"
+    },
+    {
+      "id": "a4",
+      "texte": "Les actions à effet peuvent demander une approbation explicite",
+      "source": "s1",
+      "citation": "Side-effect actions can require explicit approval, run automatically, or stop at a dry-run plan.",
+      "statut": "verifiee",
+      "note": "actions à effet : approbation possible"
+    },
+    {
+      "id": "a5",
+      "texte": "Les sessions en direct passent par des services en ligne qui demandent un accès réseau et des identifiants",
+      "source": "s1",
+      "citation": "Realtime providers are cloud WebSocket APIs, so live sessions need network access and provider credentials",
+      "statut": "verifiee",
+      "note": "service en ligne et identifiants"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence Apache-2.0",
+      "source": "s1",
+      "citation": "api:github:icodehq/icode-dive:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "Apache-2.0 via API"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu parles, Dive clique, tape ou appelle *Claude Code*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tu dis",
+        "points": [
+          "Une tâche, à la voix"
+        ]
+      },
+      "droite": {
+        "nom": "Il fait",
+        "points": [
+          "Il clique",
+          "Il tape",
+          "Il appelle Claude Code"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Une voix, une tâche, un résultat. Télécharge la dernière version sur GitHub pour *Windows*, Linux ou macOS.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Une voix",
+          "sur_mot": "voix"
+        },
+        {
+          "texte": "Une tâche",
+          "sur_mot": "tâche"
+        },
+        {
+          "texte": "Un résultat",
+          "sur_mot": "résultat"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU TAPES TOUT AU CLAVIER, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Tout au clavier",
+      "icone": "Terminal"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Il n'a ni compte hébergé ni télémétrie, et les actions à effet peuvent demander ton *accord*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "couverture"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Pas de télémétrie",
+          "sur_mot": "télémétrie"
+        },
+        {
+          "texte": "Accord possible avant d'agir",
+          "sur_mot": "accord"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, une session en direct passe par un service en ligne avec identifiants. Tu lui dirais quoi ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Limite",
+        "points": [
+          "Service en ligne et identifiants"
+        ]
+      },
+      "droite": {
+        "nom": "À faire",
+        "points": [
+          "Identifiants du service requis"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Parle à Dive : il clique, tape ou appelle Claude Code",
+    "description_youtube": "iCode Dive (dépôt sous licence Apache-2.0) : une voix, une tâche, un résultat. Dive clique, tape ou appelle Claude Code, et se télécharge pour Windows, Linux ou macOS. Il n'a ni compte hébergé ni télémétrie, et les actions à effet peuvent demander une approbation. Limite : les sessions en direct passent par un service en ligne qui demande un accès réseau et des identifiants. Source : le dépôt GitHub.",
+    "description_tiktok": "Tu parles, Dive clique, tape ou appelle Claude Code. Pas de télémétrie, mais une session en direct passe par un service en ligne avec identifiants. Tu lui dirais quoi ?",
+    "hashtags": [
+      "#icodedive",
+      "#claudecode",
+      "#voix"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "voix",
+      "agents",
+      "automatisation"
+    ],
+    "commentaire_epingle": "Quelle tâche tu confierais à ta voix ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-18T13:17:53.071Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-18T13:19:48.729Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-18T13:19:50.617Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-18T13:21:09.715Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-18T13:21:44.999Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Dive clique, tape ou appelle Claude Code"
+    },
+    {
+      "date": "2026-12-18T13:21:45.419Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Windows, Linux ou macOS"
+    },
+    {
+      "date": "2026-12-18T13:21:45.864Z",
+      "etape": "verificateur",
+      "message": "a3 OK : pas de compte hébergé ni télémétrie"
+    },
+    {
+      "date": "2026-12-18T13:21:46.321Z",
+      "etape": "verificateur",
+      "message": "a4 OK : actions à effet : approbation possible"
+    },
+    {
+      "date": "2026-12-18T13:21:46.731Z",
+      "etape": "verificateur",
+      "message": "a5 OK : service en ligne et identifiants"
+    },
+    {
+      "date": "2026-12-18T13:21:47.130Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Apache-2.0 via API"
+    },
+    {
+      "date": "2026-12-18T13:22:00.509Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 21.2 s"
+    },
+    {
+      "date": "2026-12-18T13:22:28.309Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.8 s"
+    },
+    {
+      "date": "2026-12-18T13:35:56.286Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.7 s) en 249 s"
+    },
+    {
+      "date": "2026-12-18T13:36:27.017Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

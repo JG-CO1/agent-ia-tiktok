@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "id": "2026-12-21-1-cinematic-city-blender-film-8k",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-21T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Cinematic City : un film 8K de Manhattan écrit en code par Claude",
+  "angle": "Dépôt MIT : dix secondes de Manhattan en 8K sans aucun modèle téléchargé, tout écrit en code par Claude, avec un skill Claude Code pour refaire un plan à soi.",
+  "accroche": "Ce film de Manhattan en 8K est écrit en code par Claude.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Prithvi-Web/cinematic-city-blender",
+      "titre": "Prithvi-Web/cinematic-city-blender (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-16",
+      "consultee_le": "2026-12-18T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le film montre Manhattan en vrai 8K, sur dix secondes, avec 7,5 millions de triangles, rendu sur un MacBook Air sans ventilateur",
+      "source": "s1",
+      "citation": "Ten seconds over Manhattan. 7.5 million triangles, 1,311 people, 150 vehicles, true 8K. Rendered on a MacBook Air with no fan.",
+      "statut": "verifiee",
+      "note": "7,5 M triangles, 8K, MacBook Air sans ventilateur ; voix exacte"
+    },
+    {
+      "id": "a2",
+      "texte": "Aucun modèle téléchargé n'est utilisé dans le plan",
+      "source": "s1",
+      "citation": "There is not one downloaded model in this shot.",
+      "statut": "verifiee",
+      "note": "aucun modèle téléchargé, couvre aussi l'écran 0 modèle"
+    },
+    {
+      "id": "a3",
+      "texte": "Chaque brique et chaque taxi sont du code écrit par Claude en une soirée, puis rendus pendant la nuit et l'après-midi suivant",
+      "source": "s1",
+      "citation": "Every brick, pigeon, taxi and water tank is code, written by Claude in one evening, then rendered overnight and through the next afternoon.",
+      "statut": "verifiee",
+      "note": "code écrit par Claude en une soirée, rendu une nuit et un après-midi"
+    },
+    {
+      "id": "a4",
+      "texte": "Le dépôt contient un skill Claude Code pour refaire un plan à soi",
+      "source": "s1",
+      "citation": "a Claude Code skill that can do it again for *your* shot",
+      "statut": "verifiee",
+      "note": "skill Claude Code pour refaire un plan"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt contient le film, la scène Blender et tout le code source",
+      "source": "s1",
+      "citation": "This repository holds all of it: the film, the Blender scene, every line of source",
+      "statut": "verifiee",
+      "note": "le dépôt contient film, scène Blender, source"
+    },
+    {
+      "id": "a5",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:Prithvi-Web/cinematic-city-blender:licence=MIT",
+      "statut": "verifiee",
+      "note": "MIT via API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce film de Manhattan en *8K* est écrit en code par Claude.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 8,
+      "decimales": 0,
+      "suffixe": "K",
+      "legende": "dix secondes de Manhattan, en code"
+    },
+    {
+      "id": "methode",
+      "voix": "Aucun modèle téléchargé. Plus de sept millions de triangles. Chaque brique, chaque taxi, c'est du *code*, écrit en une soirée.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "0 modèle téléchargé",
+          "detail": "Tout est généré",
+          "icone": "Box",
+          "sur_mot": "modèle"
+        },
+        {
+          "titre": "Du code",
+          "detail": "Écrit par Claude en une soirée",
+          "icone": "Terminal",
+          "sur_mot": "code"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU CHERCHES DES MODÈLES TOUT FAITS, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Rien de tout fait",
+      "icone": "Box"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Le dépôt contient un *skill* Claude Code pour refaire un plan à toi. Il est sous licence MIT.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Le film et la scène Blender",
+          "sur_mot": "Respire"
+        },
+        {
+          "texte": "Un skill Claude Code pour ton plan",
+          "sur_mot": "skill"
+        },
+        {
+          "texte": "Licence MIT",
+          "sur_mot": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, le rendu sur un MacBook Air a pris une nuit et un après-midi. Tu filmerais quelle ville ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Écrire",
+        "points": [
+          "Une soirée"
+        ]
+      },
+      "droite": {
+        "nom": "Rendre",
+        "points": [
+          "Une nuit et un après-midi"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ce film 8K de Manhattan est écrit en code par Claude",
+    "description_youtube": "Cinematic City (dépôt sous licence MIT) : dix secondes de Manhattan en 8K, sans aucun modèle téléchargé, tout écrit en code par Claude en une soirée puis rendu pendant la nuit et l'après-midi suivant. Le dépôt contient aussi un skill Claude Code pour refaire un plan à soi. Voir le dépôt pour les crédits de l'œuvre d'origine. Source : le dépôt GitHub.",
+    "description_tiktok": "Manhattan en 8K, sans aucun modèle téléchargé : tout est du code écrit par Claude. Un skill Claude Code est fourni pour refaire un plan. Tu filmerais quelle ville ?",
+    "hashtags": [
+      "#cinematiccity",
+      "#claudecode",
+      "#blender"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "blender",
+      "8k",
+      "skills"
+    ],
+    "commentaire_epingle": "Quelle ville tu ferais écrire en code par Claude ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-18T13:16:16.803Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-18T13:16:49.057Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-18T13:16:50.847Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-18T13:17:37.012Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-18T13:18:39.261Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Ten seconds over Manhattan, true 8K (README)"
+    },
+    {
+      "date": "2026-12-18T13:18:39.762Z",
+      "etape": "verificateur",
+      "message": "a2 OK : aucun modèle téléchargé, couvre aussi l'écran 0 modèle"
+    },
+    {
+      "date": "2026-12-18T13:18:40.265Z",
+      "etape": "verificateur",
+      "message": "a3 OK : code écrit par Claude en une soirée, rendu une nuit et un après-midi"
+    },
+    {
+      "date": "2026-12-18T13:18:40.662Z",
+      "etape": "verificateur",
+      "message": "a4 OK : skill Claude Code pour refaire un plan"
+    },
+    {
+      "date": "2026-12-18T13:18:41.102Z",
+      "etape": "verificateur",
+      "message": "a5 OK : MIT via API GitHub"
+    },
+    {
+      "date": "2026-12-18T13:18:41.524Z",
+      "etape": "verificateur",
+      "message": "a6 OK : le dépôt contient film, scène Blender, source"
+    },
+    {
+      "date": "2026-12-18T13:19:01.614Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 22.3 s"
+    },
+    {
+      "date": "2026-12-18T13:19:48.365Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-18T13:20:53.093Z",
+      "etape": "verificateur",
+      "message": "a1 OK : 7,5 M triangles, 8K, MacBook Air sans ventilateur ; voix exacte"
+    },
+    {
+      "date": "2026-12-18T13:21:29.175Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.9 s"
+    },
+    {
+      "date": "2026-12-18T13:27:06.046Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.8 s) en 256 s"
+    },
+    {
+      "date": "2026-12-18T13:36:19.783Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

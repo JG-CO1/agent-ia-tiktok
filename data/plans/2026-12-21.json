@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-21",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Cinematic City : un film 8K de Manhattan écrit en code par Claude",
+      "angle": "Dépôt MIT (302 étoiles au 18/12, créé le 16/12) : 10 secondes de Manhattan en 8K, sans aucun modèle téléchargé, tout écrit en code par Claude, plus un skill pour refaire un plan.",
+      "sources": ["https://github.com/Prithvi-Web/cinematic-city-blender"],
+      "scores": { "interet_fr": 4, "nouveaute": 5, "utilite": 3, "viralite": 5, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Résultat spectaculaire visible dès la 1re image, source primaire fraîche (2 jours)."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "P-Accept : idée de service de pré-relecture d'articles scientifiques",
+      "angle": "Idée à tester : estimer où se place un article avant soumission (comparaison à des articles acceptés l'année précédente). Aucun revenu promis ; limites de l'estimation dites.",
+      "sources": ["https://github.com/mikutyan4/P-Accept"],
+      "scores": { "interet_fr": 3, "nouveaute": 5, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "MIT, 1 356 étoiles, créé le 08/12, actif le 18/12. Niche : à écarter si le sens ne se prouve pas."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "iCode Dive : piloter l'ordinateur et ses agents à la voix",
+      "angle": "Dépôt Apache-2.0 (560 étoiles, créé le 15/12) : une voix pour des actions de bureau et des agents de code dont Claude Code.",
+      "sources": ["https://github.com/icodehq/icode-dive"],
+      "scores": { "interet_fr": 4, "nouveaute": 5, "utilite": 3, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Idée simple et grand public (parler à son ordinateur), source primaire fraîche."
+    }
+  ],
+  "reserve": [
+    "cheaper-inference/OmniRoute (MIT, 94 783 étoiles) : passerelle de modèles gratuits, risque CGU des offres gratuites",
+    "ruvnet/RuView : affirmations de santé à cadrer prudemment"
+  ]
+}
