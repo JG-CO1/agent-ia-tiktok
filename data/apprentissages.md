@@ -3,8 +3,8 @@
 > Règle : chaque constat cite ses chiffres (n vidéos, moyenne) et sa date. Pas de conclusion sur moins de 3 vidéos
 > (en dessous : « signal », à confirmer). Les vues sont cumulées depuis la mise en ligne : comparer à ancienneté égale.
 
-Dernier bilan : 08/12/2026 (relevé du 08/12 à 08 h 38 UTC, 55 vidéos du 18/11 au 08/12). Voir `data/rapports/2026-12-08-bilan.md`.
-Les bilans du 23/11 et du 08/12 (matin) étaient sans chiffres (relevé effacé, corrigé le 08/12).
+Dernier bilan : 18/12/2026 (relevé du 18/12 à 08 h 57 UTC, rapport 14 jours, 39 vidéos avec chiffres). Voir `data/rapports/2026-12-18-bilan.md`.
+Bilans précédents : 08/12 (`2026-12-08-bilan.md`) ; ceux du 23/11 et du 08/12 (matin) étaient sans chiffres (relevé effacé, corrigé le 08/12).
 
 ## Ce qui marche
 - **TikTok porte la portée sur YouTube** : le 22/11, 2,4 fois plus de vues TikTok que YouTube sur les mêmes vidéos. (22/11)
@@ -16,7 +16,21 @@ Les bilans du 23/11 et du 08/12 (matin) étaient sans chiffres (relevé effacé,
 - **Instagram, skills/dépôts** (08/12, signal) : 5 vidéos à 471–809 vues (cinematic 809, agent-skills-addy 768, ponytail 611,
   claude-mem 478, graphify 471) contre ~130 en général ; mais rtk, planning-with-files, caveman, pibot restent à 144–183.
 
+- **Rétention à 3 s plus haute depuis les accroches « résultat d'abord », < 30 s** (18/12) : rét. 3 s médiane 115 % (n 6) pour
+  les < 30 s contre 100 % (n 5) pour les 30–40 s ; affirmation 115 % (n 3) contre question 100 % (n 4). Les vidéos du 12/12 au
+  15/12 donnent 116 %, 115 %, 106 %, 117 %, 161 %, 113 % (YouTube). Le % vu médian ne bouge pas (57 % contre 56 %). Début de
+  signal, à confirmer avec plus de vidéos du nouveau régime (confondu : durée et accroche ont changé ensemble).
+- **Cas isolé « icon-design »** (14/12, soir, 28 s, YouTube 994 vues, 105 % vu, rét. 3 s 161 %, 2 abonnés) : meilleur YouTube de la
+  période, n = 1, cause inconnue (sujet : 20 icônes à partir d'un mot ; résultat visible d'emblée).
+
 ## Ce qui ne marche pas
+- **TikTok en chute depuis le 08/12** (18/12) : 546–709 vues par vidéo du 04/12 au 07/12, puis 200–252 du 08/12 au 10/12, puis
+  14, 217, 33 le 11/12 et 6, 9, 238 le 12/12 ; 6 et 12 le 13/12. La cause n'est pas connue (rien dans les données ne l'explique) ;
+  le gain YouTube du nouveau régime ne compense pas ce recul en vues totales. Voir « Hypothèses ».
+- **Abonnés YouTube toujours quasi nuls** (18/12) : 0 à 2 par vidéo sur les 39 vidéos du rapport (2 pour understand-anything
+  et icon-design, 1 ou 0 ailleurs).
+- **Instagram des dépôts/skills s'essouffle** (18/12, signal) : agent-skills-addy 772, claude-mem 479, clipy 380 (05–09/12) mais
+  jamais plus de 152 depuis le 12/12 (hors vidéos trop récentes).
 - **Commentaires quasi nuls** : 12 premières vidéos : 0 au 22/11 ; depuis la question orale (23/11) : YouTube 2, TikTok 1,
   Instagram 4 sur 48 vidéos (08/12). Abonnés YouTube : 25 en tout, 4 depuis le 30/11.
 - **Accroches « Un … » (définition)** (18/11, n = 2, signal ; bannies par `ecrire-episode`).
@@ -38,14 +52,19 @@ Les bilans du 23/11 et du 08/12 (matin) étaient sans chiffres (relevé effacé,
 - Skills/dépôts installables sur Instagram : tester 3 sujets du même type et comparer à ~130 vues.
 - 2 actus par jour (proposé le 22/11, pas de donnée nouvelle ; `config/chaine.json` inchangé sans accord).
 - Comprendre l'écart YouTube récent : attendre 7 jours d'âge avant de comparer au lot du 18–23/11.
+- Chute TikTok : vérifier côté propriétaire (compte, restriction de portée, brouillons) ; la publication TikTok est n/d pour 6 vidéos
+  du 13/12 au 18/12, ce qui peut aussi être un défaut de relevé. Proposition à valider : rien à changer dans `config/chaine.json`.
+- Essai contraire possible (le propriétaire décide) : un sujet « un outil, un résultat visible, une image forte » comme icon-design,
+  3 fois, à comparer à la médiane YouTube du lot.
 - Cas isolé « animated-shorts » (TikTok 12 168 vues le 25/11, 0,2 % de likes) : sujet service commerces, cause inconnue (n = 1).
 
 ## Expériences en cours
 - **Ouverture « Arrête de scroller » (vidéos du 22/11 au 11/12) : terminée.** Contre les 12 vidéos d'avant, pas de gain
   mesurable sur la rétention à 3 s (médiane 108 %, n = 21, contre 114 %, n = 12 ; 08/12). Le propriétaire y a mis fin le
   08/12 (voir « À appliquer » n° 2).
-- **Le résultat d'abord, 25–30 s (vidéos publiées à partir du 12/12)** : aucune donnée avant le 12/12. À comparer aux vidéos
-  « Arrête de scroller » à ancienneté égale (% vu et rétention à 3 s sur YouTube, vues TikTok), au moins 3 vidéos par groupe.
+- **Le résultat d'abord, 25–30 s (vidéos publiées à partir du 12/12)** : premières données au 18/12 (voir « Ce qui marche » :
+  rét. 3 s 115 % contre 100 %, % vu inchangé ; vues TikTok en baisse). Les vidéos du 16/12 et 18/12 n'ont pas encore d'Analytics.
+  À refaire à ancienneté égale (≥ 7 jours), au moins 3 vidéos par groupe.
 - **Question orale en fin de vidéo (depuis le 23/11)** : 7 commentaires au total sur 48 vidéos et 3 réseaux ; non concluant.
 
 ## Données manquantes
