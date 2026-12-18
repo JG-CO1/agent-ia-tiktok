@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : entree/ambiance-int, entree/ambiance-nuit, entree/ambiance-place, entree/applaudissements, entree/bonk, entree/cape, entree/clic, entree/confettis, entree/croissants-bip, entree/epique, entree/fanfare, entree/feuilles, entree/fumee, entree/imprimante-1, entree/imprimante-2, entree/imprimante-3, entree/imprimante-4, entree/imprimante-boucle, entree/levier, entree/off, entree/on, entree/orchestre, entree/papier-tas, entree/pas-a, entree/pas-b, entree/porte, entree/riff, entree/ting

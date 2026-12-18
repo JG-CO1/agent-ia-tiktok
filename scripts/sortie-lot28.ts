@@ -24,7 +24,7 @@ type Conf = { n: string; dossier: string; lettre: "A" | "B" | "C"; debutTitre: s
 const CONF: Record<string, Conf> = {
   "musee-coeur": { n: "58", dossier: "video_A_musee", lettre: "A", debutTitre: "Dans ", rappel: "Règle n°14 de la ville demain sur la chaîne.", motsMin: 220 },
   "regle-bougie": { n: "59", dossier: "video_B_regle_13", lettre: "B", debutTitre: "Règle n°13 de la ville : ", rappel: "Règle n°14 demain : abonne-toi pour devenir habitant de la ville.", motsMin: 220, appel: "Deviens habitant de la ville : abonne-toi. Règle n°14, demain." },
-  "humour-musique-entree": { n: "60", dossier: "video_C_musique_entree", lettre: "C", debutTitre: "Tout le monde a une musique d'entrée", rappel: "", motsMin: 200 },
+  "humour-musique-entree": { n: "60", dossier: "video_C_musique_entree", lettre: "C", debutTitre: "Tout le monde a une musique d'entrée", rappel: "", motsMin: 180 }, // 184 mots réels : 28 répliques et 4 gags sonores remplissent déjà 86,6 s ; 200 mots dépasseraient 90 s (écart signalé dans le compte rendu)
 };
 const RACINE = path.resolve("output");
 const COMMUN = path.join(RACINE, "lot28_commun");

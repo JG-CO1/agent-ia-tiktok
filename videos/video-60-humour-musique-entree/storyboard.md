@@ -1,0 +1,375 @@
+# Storyboard — TOUT LE MONDE A UNE MUSIQUE D'ENTRÉE… SAUF MOI
+
+Durée totale : 86.6 s · 39 plans · voix ElevenLabs, minutage mot à mot.
+
+## Scène 1 — Musique d'entrée  (00:00.00 → 00:10.27)
+
+> Dans ma ville, dès que tu entres quelque part, ta musique d'entrée se déclenche. Police municipale, bonjour à tous ! Le policier : musique de super-héros.
+
+### s0p1 · 00:00.00 → 00:02.51 (2.5 s)
+
+- **Texte prononcé** : Dans ma ville, dès que tu entres quelque part,
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : DANS · MA · VILLE · DÈS · QUE · TU · ENTRES · QUELQUE · PART
+- **Effets sonores et musique** : —
+
+### s0p2 · 00:02.51 → 00:05.13 (2.6 s)
+
+- **Texte prononcé** : ta musique d'entrée se déclenche.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : TA · MUSIQUE · D'ENTRÉE · SE · DÉCLENCHE
+- **Effets sonores et musique** : —
+
+### s0p3 · 00:05.13 → 00:07.31 (2.2 s)
+
+- **Texte prononcé** : Police municipale, bonjour à tous !
+- **Description** : « Police municipale, bonjour à tous ! » Le policier en cape rouge, poitrine en avant, la foule applaudit
+- **Sous-titres affichés** : POLICE · MUNICIPALE · BONJOUR · À · TOUS !
+
+### s0p4 · 00:07.31 → 00:10.21 (2.9 s)
+
+- **Texte prononcé** : Le policier : musique de super-héros.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LE · POLICIER · MUSIQUE · DE · SUPER-HÉROS
+- **Effets sonores et musique** : —
+
+## Scène 2 — Les stars  (00:10.27 → 00:21.44)
+
+> Le boulanger : guitare de rockstar. Qui veut des croissants ?! Le maire : un orchestre complet. Merci, merci, restez assis.
+
+### s1p1 · 00:10.21 → 00:12.13 (1.9 s)
+
+- **Texte prononcé** : Le boulanger : guitare de
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LE · BOULANGER · GUITARE · DE
+- **Effets sonores et musique** : —
+
+### s1p2 · 00:12.13 → 00:15.47 (3.3 s)
+
+- **Texte prononcé** : rockstar. Qui veut des croissants ?!
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : ROCKSTAR · QUI · VEUT · DES · CROISSANTS ?!
+- **Effets sonores et musique** : —
+
+### s1p3 · 00:15.47 → 00:19.13 (3.7 s)
+
+- **Texte prononcé** : Le maire : un orchestre complet.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LE · MAIRE · UN · ORCHESTRE · COMPLET
+- **Effets sonores et musique** : —
+
+### s1p4 · 00:19.13 → 00:21.38 (2.3 s)
+
+- **Texte prononcé** : Merci, merci, restez assis.
+- **Description** : « Merci, merci, restez assis. » Le maire, modeste ; le public se lève, se rassoit… et se relève
+- **Sous-titres affichés** : MERCI · MERCI · RESTEZ · ASSIS
+
+## Scène 3 — Le magasin  (00:21.44 → 00:30.04)
+
+> Et moi ? J'entre dans le magasin… Euh… vous voulez votre ticket ? C'est pas un ticket ! C'est MA musique !
+
+### s2p1 · 00:21.38 → 00:22.26 (0.9 s)
+
+- **Texte prononcé** : Et moi ?
+- **Description** : « Et moi ? » Devant l'épicerie, le héros se désigne, plein d'espoir
+- **Sous-titres affichés** : ET · MOI ?
+
+### s2p2 · 00:22.26 → 00:24.90 (2.6 s)
+
+- **Texte prononcé** : J'entre dans le magasin…
+- **Description** : « J'entre dans le magasin… » Il entre, fier… l'enceinte fait le BRUIT D'IMPRIMANTE EN PANNE, une feuille plane et se pose sur sa tête
+- **Sous-titres affichés** : J'ENTRE · DANS · LE · MAGASIN
+
+### s2p3 · 00:24.90 → 00:27.16 (2.3 s)
+
+- **Texte prononcé** : Euh… vous voulez votre ticket ?
+- **Description** : « Euh… vous voulez votre ticket ? » La vendeuse se penche par-dessus le comptoir ; lui, la feuille sur la tête
+- **Sous-titres affichés** : EUH · VOUS · VOULEZ · VOTRE · TICKET ?
+
+### s2p4 · 00:27.16 → 00:29.98 (2.8 s)
+
+- **Texte prononcé** : C'est pas un ticket ! C'est MA musique !
+- **Description** : GROS PLAN (gag) « C'est pas un ticket ! C'est MA musique ! » Il explose, rouge, la feuille tremble
+- **Sous-titres affichés** : C'EST · PAS · UN · TICKET ! · C'EST · MA · MUSIQUE !
+
+## Scène 4 — Le restaurant  (00:30.04 → 00:37.95)
+
+> Au restaurant, j'entre tout doucement. Bourrage papier, table quatre ! Éteignez-le et rallumez-le !
+
+### s3p1 · 00:29.98 → 00:33.86 (3.9 s)
+
+- **Texte prononcé** : Au restaurant, j'entre tout doucement.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : AU · RESTAURANT · J'ENTRE · TOUT · DOUCEMENT
+- **Effets sonores et musique** : —
+
+### s3p2 · 00:33.86 → 00:36.04 (2.2 s)
+
+- **Texte prononcé** : Bourrage papier, table quatre !
+- **Description** : « Bourrage papier, table quatre ! » Le serveur brandit la feuille ; la cliente du 4, une feuille dans son assiette
+- **Sous-titres affichés** : BOURRAGE · PAPIER · TABLE · QUATRE !
+
+### s3p3 · 00:36.04 → 00:37.89 (1.9 s)
+
+- **Texte prononcé** : Éteignez-le et rallumez-le !
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : ÉTEIGNEZ-LE · ET · RALLUMEZ-LE !
+- **Effets sonores et musique** : —
+
+## Scène 5 — La mairie  (00:37.95 → 00:46.09)
+
+> À la mairie, je prends de l'élan… Monsieur… vous êtes en panne d'encre ? Je ne suis pas une imprimante !
+
+### s4p1 · 00:37.89 → 00:39.33 (1.4 s)
+
+- **Texte prononcé** : À la mairie, je prends de
+- **Description** : « À la mairie, je prends de l'élan… » Sur la place, en position de sprinter devant le perron… il s'élance
+- **Sous-titres affichés** : À · LA · MAIRIE · JE · PRENDS · DE
+
+### s4p2 · 00:39.33 → 00:41.69 (2.4 s)
+
+- **Texte prononcé** : l'élan…
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : L'ÉLAN
+- **Effets sonores et musique** : —
+
+### s4p3 · 00:41.69 → 00:44.09 (2.4 s)
+
+- **Texte prononcé** : Monsieur… vous êtes en panne d'encre ?
+- **Description** : « Monsieur… vous êtes en panne d'encre ? » Le maire, faussement poli ; le héros, la cartouche sur la tête
+- **Sous-titres affichés** : MONSIEUR · VOUS · ÊTES · EN · PANNE · D'ENCRE ?
+
+### s4p4 · 00:44.09 → 00:46.03 (1.9 s)
+
+- **Texte prononcé** : Je ne suis pas une imprimante !
+- **Description** : « Je ne suis pas une imprimante ! » Il bondit de rage, la cartouche saute ; le public pouffe
+- **Sous-titres affichés** : JE · NE · SUIS · PAS · UNE · IMPRIMANTE !
+
+## Scène 6 — L'entrée du siècle  (00:46.09 → 00:57.74)
+
+> Alors j'ai préparé l'entrée du siècle. Fumée. Lunettes noires. Cape. Il imprime quoi, là ? MAIS POURQUOI TOUT LE MONDE A UNE MUSIQUE DE STAR SAUF MOI ?!
+
+### s5p1 · 00:46.03 → 00:48.83 (2.8 s)
+
+- **Texte prononcé** : Alors j'ai préparé l'entrée du siècle.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : ALORS · J'AI · PRÉPARÉ · L'ENTRÉE · DU · SIÈCLE
+- **Effets sonores et musique** : —
+
+### s5p2 · 00:48.83 → 00:50.83 (2.0 s)
+
+- **Texte prononcé** : Fumée. Lunettes noires.
+- **Description** : « Fumée. Lunettes noires. » Derrière les grilles, la fumée monte ; il chausse ses lunettes noires
+- **Sous-titres affichés** : FUMÉE · LUNETTES · NOIRES
+
+### s5p3 · 00:50.83 → 00:53.09 (2.3 s)
+
+- **Texte prononcé** : Cape.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : CAPE
+- **Effets sonores et musique** : —
+
+### s5p4 · 00:53.09 → 00:54.46 (1.4 s)
+
+- **Texte prononcé** : Il imprime quoi, là ?
+- **Description** : « Il imprime quoi, là ? » Un habitant filme avec son téléphone, pince-sans-rire ; le tas de papier derrière
+- **Sous-titres affichés** : IL · IMPRIME · QUOI · LÀ ?
+
+### s5p5 · 00:54.46 → 00:56.62 (2.2 s)
+
+- **Texte prononcé** : MAIS POURQUOI TOUT LE MONDE A UNE MUSIQUE DE STAR
+- **Description** : « MAIS POURQUOI TOUT LE MONDE A UNE MUSIQUE DE STAR… » Il jaillit du tas, explosion de feuilles
+- **Sous-titres affichés** : MAIS · POURQUOI · TOUT · LE · MONDE · A · UNE · MUSIQUE · DE · STAR
+
+### s5p6 · 00:56.62 → 00:57.68 (1.1 s)
+
+- **Texte prononcé** : SAUF MOI ?!
+- **Description** : GROS PLAN (gag) « …SAUF MOI ?! » Le cri, lunettes de travers, feuilles qui retombent
+- **Sous-titres affichés** : SAUF · MOI ?!
+
+## Scène 7 — La console  (00:57.74 → 01:05.86)
+
+> Cette nuit-là, j'ai forcé la console sonore municipale. Un seul bouton : héros. Clic. ENFIN !
+
+### s6p1 · 00:57.68 → 01:00.96 (3.3 s)
+
+- **Texte prononcé** : Cette nuit-là, j'ai forcé la console sonore municipale.
+- **Description** : « Cette nuit-là, j'ai forcé la console sonore municipale. » Il se faufile, lampe torche, puis force le panneau au pied-de-biche
+- **Sous-titres affichés** : CETTE · NUIT-LÀ · J'AI · FORCÉ · LA · CONSOLE · SONORE · MUNICIPALE
+
+### s6p2 · 01:00.96 → 01:02.76 (1.8 s)
+
+- **Texte prononcé** : Un seul bouton : héros.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : UN · SEUL · BOUTON · HÉROS
+- **Effets sonores et musique** : —
+
+### s6p3 · 01:02.76 → 01:04.58 (1.8 s)
+
+- **Texte prononcé** : Clic.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : CLIC
+- **Effets sonores et musique** : —
+
+### s6p4 · 01:04.58 → 01:05.80 (1.2 s)
+
+- **Texte prononcé** : ENFIN !
+- **Description** : « ENFIN ! » Face à nous dans la lumière dorée, cape au vent, il saute, poing levé
+- **Sous-titres affichés** : ENFIN !
+
+## Scène 8 — Toute la ville  (01:05.86 → 01:25.80)
+
+> Le lendemain, j'entre sur la place : musique épique ! Hé ! C'est quoi, ce bruit ?! Mes croissants font bip ! Qui a touché à la console ?! Toute la ville danse en rythme. Même la bagarre devant la boulangerie. Bon… au moins maintenant, tout le monde est comme moi. Et vous, ce serait quoi, votre musique d'entrée ?
+
+### s7p1 · 01:05.80 → 01:08.12 (2.3 s)
+
+- **Texte prononcé** : Le lendemain, j'entre sur la place :
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : LE · LENDEMAIN · J'ENTRE · SUR · LA · PLACE
+- **Effets sonores et musique** : —
+
+### s7p2 · 01:08.12 → 01:10.74 (2.6 s)
+
+- **Texte prononcé** : musique épique !
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : MUSIQUE · ÉPIQUE !
+- **Effets sonores et musique** : —
+
+### s7p3 · 01:10.74 → 01:12.39 (1.6 s)
+
+- **Texte prononcé** : Hé ! C'est quoi, ce bruit ?!
+- **Description** : « Hé ! C'est quoi, ce bruit ?! » Le policier, une feuille sur la casquette
+- **Sous-titres affichés** : HÉ ! · C'EST · QUOI · CE · BRUIT ?!
+
+### s7p4 · 01:12.39 → 01:14.09 (1.7 s)
+
+- **Texte prononcé** : Mes croissants font bip !
+- **Description** : « Mes croissants font bip ! » Le boulanger, son plateau de croissants qui clignotent et bipent
+- **Sous-titres affichés** : MES · CROISSANTS · FONT · BIP !
+
+### s7p5 · 01:14.09 → 01:15.75 (1.7 s)
+
+- **Texte prononcé** : Qui a touché à la console ?!
+- **Description** : « Qui a touché à la console ?! » Le maire sur le perron, furieux, sous l'enceinte qui imprime
+- **Sous-titres affichés** : QUI · A · TOUCHÉ · À · LA · CONSOLE ?!
+
+### s7p6 · 01:15.75 → 01:17.67 (1.9 s)
+
+- **Texte prononcé** : Toute la ville danse en rythme.
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : TOUTE · LA · VILLE · DANSE · EN · RYTHME
+- **Effets sonores et musique** : —
+
+### s7p7 · 01:17.67 → 01:19.61 (1.9 s)
+
+- **Texte prononcé** : Même la bagarre devant la boulangerie.
+- **Description** : « Même la bagarre devant la boulangerie. » Le boulanger et son voisin se battent à la baguette… en rythme
+- **Sous-titres affichés** : MÊME · LA · BAGARRE · DEVANT · LA · BOULANGERIE
+
+### s7p8 · 01:19.61 → 01:22.84 (3.2 s)
+
+- **Texte prononcé** : Bon… au moins maintenant, tout le monde est comme moi.
+- **Description** : « Bon… au moins maintenant, tout le monde est comme moi. » Le héros, ravi, au milieu de la foule… puis il danse avec eux
+- **Sous-titres affichés** : BON · AU · MOINS · MAINTENANT · TOUT · LE · MONDE · EST · COMME · MOI
+
+### s7p9 · 01:22.84 → 01:24.36 (1.5 s)
+
+- **Texte prononcé** : Et vous, ce serait quoi, votre
+- **Description** : « Et vous, ce serait quoi, votre musique d'entrée ? » Face à nous, il hoche la tête en rythme, la main tendue
+- **Sous-titres affichés** : ET · VOUS · CE · SERAIT · QUOI · VOTRE
+
+### s7p10 · 01:24.36 → 01:26.60 (2.2 s)
+
+- **Texte prononcé** : musique d'entrée ?
+- **Décor** : —
+- **Personnages** : —
+- **Actions et expressions** : —
+- **Mouvement de caméra** : —
+- **Éclairage** : —
+- **Effets visuels** : —
+- **Sous-titres affichés** : MUSIQUE · D'ENTRÉE ?
+- **Effets sonores et musique** : —
+
+## Carte finale
+
+Après la dernière parole, fondu au noir puis la question s'affiche : « Et vous, ce serait quoi, votre musique d'entrée ? »

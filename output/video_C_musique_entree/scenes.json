@@ -1,0 +1,505 @@
+{
+ "titre": "Tout le monde a une musique d'entrée… sauf moi ! 🎺🖨️💀",
+ "duree_s": 86.63,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 184,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Musique d'entrée",
+   "debut_s": 0,
+   "fin_s": 10.27,
+   "texte": "Dans ma ville, dès que tu entres quelque part, ta musique d'entrée se déclenche. Police municipale, bonjour à tous ! Le policier : musique de super-héros.",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Dans ma ville, dès que tu entres quelque part, ta musique d'entrée se déclenche.",
+     "debut_s": 0.17,
+     "fin_s": 4.42
+    },
+    {
+     "qui": "policier",
+     "texte": "Police municipale, bonjour à tous !",
+     "debut_s": 5.19,
+     "fin_s": 7.68
+    },
+    {
+     "qui": "heros",
+     "texte": "Le policier : musique de super-héros.",
+     "debut_s": 7.37,
+     "fin_s": 10.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 2.51,
+     "image": "« Dans ma ville… » BOURG-FANFARE, plan d'ensemble en grue : la place, l'arche, le héros au premier plan qui nous présente sa ville"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 2.51,
+     "duree_s": 2.62,
+     "image": "« …ta musique d'entrée se déclenche. » L'arche : l'enceinte municipale, la banderole qui s'allume « ♪ SUPER-HÉROS », le policier passe les grilles"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 5.13,
+     "duree_s": 2.18,
+     "image": "« Police municipale, bonjour à tous ! » Le policier en cape rouge, poitrine en avant, la foule applaudit"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 7.31,
+     "duree_s": 2.9,
+     "image": "« Le policier : musique de super-héros. » Le héros, bras croisés, jaloux, au premier plan ; le policier salue sous sa banderole"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Les stars",
+   "debut_s": 10.27,
+   "fin_s": 21.44,
+   "texte": "Le boulanger : guitare de rockstar. Qui veut des croissants ?! Le maire : un orchestre complet. Merci, merci, restez assis.",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Le boulanger : guitare de rockstar.",
+     "debut_s": 10.27,
+     "fin_s": 13.4
+    },
+    {
+     "qui": "boulanger",
+     "texte": "Qui veut des croissants ?!",
+     "debut_s": 14.07,
+     "fin_s": 15.68
+    },
+    {
+     "qui": "heros",
+     "texte": "Le maire : un orchestre complet.",
+     "debut_s": 15.53,
+     "fin_s": 18.42
+    },
+    {
+     "qui": "maire",
+     "texte": "Merci, merci, restez assis.",
+     "debut_s": 19.19,
+     "fin_s": 21.76
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 10.21,
+     "duree_s": 1.92,
+     "image": "« Le boulanger : guitare de rockstar. » La boulangerie, la foule qui attend devant la porte"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 12.13,
+     "duree_s": 3.34,
+     "image": "RIFF : la porte s'ouvre en grand, fumée, projecteurs, le boulanger glisse à genoux, guitare-baguette ; « Qui veut des croissants ?! »"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 15.47,
+     "duree_s": 3.66,
+     "image": "« Le maire : un orchestre complet. » Le hall : la grande porte s'ouvre, confettis, le maire avance sur le tapis rouge"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 19.13,
+     "duree_s": 2.25,
+     "image": "« Merci, merci, restez assis. » Le maire, modeste ; le public se lève, se rassoit… et se relève"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le magasin",
+   "debut_s": 21.44,
+   "fin_s": 30.04,
+   "texte": "Et moi ? J'entre dans le magasin… Euh… vous voulez votre ticket ? C'est pas un ticket ! C'est MA musique !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Et moi ? J'entre dans le magasin…",
+     "debut_s": 21.44,
+     "fin_s": 23.69
+    },
+    {
+     "qui": "vendeuse",
+     "texte": "Euh… vous voulez votre ticket ?",
+     "debut_s": 24.96,
+     "fin_s": 27.29
+    },
+    {
+     "qui": "heros",
+     "texte": "C'est pas un ticket ! C'est MA musique !",
+     "debut_s": 27.22,
+     "fin_s": 30.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 21.38,
+     "duree_s": 0.88,
+     "image": "« Et moi ? » Devant l'épicerie, le héros se désigne, plein d'espoir"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 22.26,
+     "duree_s": 2.64,
+     "image": "« J'entre dans le magasin… » Il entre, fier… l'enceinte fait le BRUIT D'IMPRIMANTE EN PANNE, une feuille plane et se pose sur sa tête"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 24.9,
+     "duree_s": 2.26,
+     "image": "« Euh… vous voulez votre ticket ? » La vendeuse se penche par-dessus le comptoir ; lui, la feuille sur la tête"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 27.16,
+     "duree_s": 2.82,
+     "image": "GROS PLAN (gag) « C'est pas un ticket ! C'est MA musique ! » Il explose, rouge, la feuille tremble"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le restaurant",
+   "debut_s": 30.04,
+   "fin_s": 37.95,
+   "texte": "Au restaurant, j'entre tout doucement. Bourrage papier, table quatre ! Éteignez-le et rallumez-le !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Au restaurant, j'entre tout doucement.",
+     "debut_s": 30.04,
+     "fin_s": 32.85
+    },
+    {
+     "qui": "serveur",
+     "texte": "Bourrage papier, table quatre !",
+     "debut_s": 33.92,
+     "fin_s": 36.25
+    },
+    {
+     "qui": "cliente",
+     "texte": "Éteignez-le et rallumez-le !",
+     "debut_s": 36.1,
+     "fin_s": 38.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 29.98,
+     "duree_s": 3.88,
+     "image": "« Au restaurant, j'entre tout doucement. » Sur la pointe des pieds… BOURRAGE : les feuilles volent dans les assiettes"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 33.86,
+     "duree_s": 2.18,
+     "image": "« Bourrage papier, table quatre ! » Le serveur brandit la feuille ; la cliente du 4, une feuille dans son assiette"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 36.04,
+     "duree_s": 1.86,
+     "image": "« Éteignez-le et rallumez-le ! » La cliente agite sa fourchette ; le serveur appuie sur le nez du héros : éteint… rallumé"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La mairie",
+   "debut_s": 37.95,
+   "fin_s": 46.09,
+   "texte": "À la mairie, je prends de l'élan… Monsieur… vous êtes en panne d'encre ? Je ne suis pas une imprimante !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "À la mairie, je prends de l'élan…",
+     "debut_s": 37.95,
+     "fin_s": 40.28
+    },
+    {
+     "qui": "maire",
+     "texte": "Monsieur… vous êtes en panne d'encre ?",
+     "debut_s": 41.75,
+     "fin_s": 44.48
+    },
+    {
+     "qui": "heros",
+     "texte": "Je ne suis pas une imprimante !",
+     "debut_s": 44.15,
+     "fin_s": 46.24
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 37.89,
+     "duree_s": 1.44,
+     "image": "« À la mairie, je prends de l'élan… » Sur la place, en position de sprinter devant le perron… il s'élance"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 39.33,
+     "duree_s": 2.36,
+     "image": "« …de l'élan… » Il déboule dans le hall : IMPRIMANTE, « PLUS D'ENCRE », la cartouche tombe — BONK — sur sa tête"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 41.69,
+     "duree_s": 2.39,
+     "image": "« Monsieur… vous êtes en panne d'encre ? » Le maire, faussement poli ; le héros, la cartouche sur la tête"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 44.09,
+     "duree_s": 1.94,
+     "image": "« Je ne suis pas une imprimante ! » Il bondit de rage, la cartouche saute ; le public pouffe"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "L'entrée du siècle",
+   "debut_s": 46.09,
+   "fin_s": 57.74,
+   "texte": "Alors j'ai préparé l'entrée du siècle. Fumée. Lunettes noires. Cape. Il imprime quoi, là ? MAIS POURQUOI TOUT LE MONDE A UNE MUSIQUE DE STAR SAUF MOI ?!",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Alors j'ai préparé l'entrée du siècle. Fumée. Lunettes noires. Cape.",
+     "debut_s": 46.09,
+     "fin_s": 51.78
+    },
+    {
+     "qui": "habitant",
+     "texte": "Il imprime quoi, là ?",
+     "debut_s": 53.15,
+     "fin_s": 54.76
+    },
+    {
+     "qui": "heros",
+     "texte": "MAIS POURQUOI TOUT LE MONDE A UNE MUSIQUE DE STAR SAUF MOI ?!",
+     "debut_s": 54.52,
+     "fin_s": 57.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 46.03,
+     "duree_s": 2.8,
+     "image": "« Alors j'ai préparé l'entrée du siècle. » La place : foule devant l'arche aux grilles fermées"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 48.83,
+     "duree_s": 2,
+     "image": "« Fumée. Lunettes noires. » Derrière les grilles, la fumée monte ; il chausse ses lunettes noires"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 50.83,
+     "duree_s": 2.26,
+     "image": "« Cape. » Les grilles s'ouvrent, cape violette au vent… IMPRIMANTE : l'enceinte géante crache une AVALANCHE de papier"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 53.09,
+     "duree_s": 1.37,
+     "image": "« Il imprime quoi, là ? » Un habitant filme avec son téléphone, pince-sans-rire ; le tas de papier derrière"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 54.46,
+     "duree_s": 2.16,
+     "image": "« MAIS POURQUOI TOUT LE MONDE A UNE MUSIQUE DE STAR… » Il jaillit du tas, explosion de feuilles"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 56.62,
+     "duree_s": 1.06,
+     "image": "GROS PLAN (gag) « …SAUF MOI ?! » Le cri, lunettes de travers, feuilles qui retombent"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La console",
+   "debut_s": 57.74,
+   "fin_s": 65.86,
+   "texte": "Cette nuit-là, j'ai forcé la console sonore municipale. Un seul bouton : héros. Clic. ENFIN !",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Cette nuit-là, j'ai forcé la console sonore municipale. Un seul bouton : héros. Clic.",
+     "debut_s": 57.74,
+     "fin_s": 63.67
+    },
+    {
+     "qui": "heros",
+     "texte": "ENFIN !",
+     "debut_s": 64.64,
+     "fin_s": 66.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 57.68,
+     "duree_s": 3.28,
+     "image": "« Cette nuit-là, j'ai forcé la console sonore municipale. » Il se faufile, lampe torche, puis force le panneau au pied-de-biche"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 60.96,
+     "duree_s": 1.8,
+     "image": "GROS PLAN (gag) « Un seul bouton : héros. » Il soulève le capot de verre du gros bouton rouge « HÉROS »"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 62.76,
+     "duree_s": 1.82,
+     "image": "« Clic. » Les écrans basculent : tout le monde passe en IMPRIMANTE, lui en ÉPIQUE — lumière dorée"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 64.58,
+     "duree_s": 1.22,
+     "image": "« ENFIN ! » Face à nous dans la lumière dorée, cape au vent, il saute, poing levé"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Toute la ville",
+   "debut_s": 65.86,
+   "fin_s": 85.8,
+   "texte": "Le lendemain, j'entre sur la place : musique épique ! Hé ! C'est quoi, ce bruit ?! Mes croissants font bip ! Qui a touché à la console ?! Toute la ville danse en rythme. Même la bagarre devant la boulangerie. Bon… au moins maintenant, tout le monde est comme moi. Et vous, ce serait quoi, votre musique d'entrée ?",
+   "repliques": [
+    {
+     "qui": "heros",
+     "texte": "Le lendemain, j'entre sur la place : musique épique !",
+     "debut_s": 65.86,
+     "fin_s": 70.03
+    },
+    {
+     "qui": "policier",
+     "texte": "Hé ! C'est quoi, ce bruit ?!",
+     "debut_s": 70.8,
+     "fin_s": 72.73
+    },
+    {
+     "qui": "boulanger",
+     "texte": "Mes croissants font bip !",
+     "debut_s": 72.45,
+     "fin_s": 74.3
+    },
+    {
+     "qui": "maire",
+     "texte": "Qui a touché à la console ?!",
+     "debut_s": 74.15,
+     "fin_s": 76.08
+    },
+    {
+     "qui": "heros",
+     "texte": "Toute la ville danse en rythme. Même la bagarre devant la boulangerie.",
+     "debut_s": 75.81,
+     "fin_s": 79.82
+    },
+    {
+     "qui": "heros",
+     "texte": "Bon… au moins maintenant, tout le monde est comme moi.",
+     "debut_s": 79.67,
+     "fin_s": 82.88
+    },
+    {
+     "qui": "heros",
+     "texte": "Et vous, ce serait quoi, votre musique d'entrée ?",
+     "debut_s": 82.9,
+     "fin_s": 85.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 65.8,
+     "duree_s": 2.32,
+     "image": "« Le lendemain, j'entre sur la place : » Il passe l'arche, cape au vent, sûr de lui"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 68.12,
+     "duree_s": 2.62,
+     "image": "« musique épique ! » Pose de star sous la banderole ÉPIQUE… puis l'IMPRIMANTE retentit : pour le policier !"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 70.74,
+     "duree_s": 1.64,
+     "image": "« Hé ! C'est quoi, ce bruit ?! » Le policier, une feuille sur la casquette"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 72.39,
+     "duree_s": 1.7,
+     "image": "« Mes croissants font bip ! » Le boulanger, son plateau de croissants qui clignotent et bipent"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 74.09,
+     "duree_s": 1.66,
+     "image": "« Qui a touché à la console ?! » Le maire sur le perron, furieux, sous l'enceinte qui imprime"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 75.75,
+     "duree_s": 1.92,
+     "image": "« Toute la ville danse en rythme. » Grand plan d'ensemble : toute la place danse la DANSE DE L'IMPRIMANTE sous une pluie de papier"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 77.67,
+     "duree_s": 1.94,
+     "image": "« Même la bagarre devant la boulangerie. » Le boulanger et son voisin se battent à la baguette… en rythme"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 79.61,
+     "duree_s": 3.23,
+     "image": "« Bon… au moins maintenant, tout le monde est comme moi. » Le héros, ravi, au milieu de la foule… puis il danse avec eux"
+    },
+    {
+     "id": "s7p9",
+     "debut_s": 82.84,
+     "duree_s": 1.52,
+     "image": "« Et vous, ce serait quoi, votre musique d'entrée ? » Face à nous, il hoche la tête en rythme, la main tendue"
+    },
+    {
+     "id": "s7p10",
+     "debut_s": 84.36,
+     "duree_s": 2.24,
+     "image": "« …votre musique d'entrée ? » On s'éloigne : toute BOURG-FANFARE danse sous la pluie de papier, jusqu'au noir"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et vous, ce serait quoi, votre musique d'entrée ?"
+}
