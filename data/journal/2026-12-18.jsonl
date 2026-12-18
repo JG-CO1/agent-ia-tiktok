@@ -385,3 +385,16 @@
 {"date":"2026-12-18T18:01:00.706Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-18T18:01:04.210Z","niveau":"info","etape":"tiktok","message":"Brouillons en attente : aucun changement de statut"}
 {"date":"2026-12-18T18:01:04.774Z","niveau":"ok","etape":"legendes","message":"97 légende(s) TikTok, dont 11 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-18T18:50:22.795Z","niveau":"info","etape":"revue","message":"2026-12-21-2-p-accept-prerelecture-articles-service : vidéo reprise de la Release videos-2026-12"}
+{"date":"2026-12-18T18:50:26.090Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : mFfrK2mLpVE [uploaded]"}
+{"date":"2026-12-18T18:50:28.710Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/121"}
+{"date":"2026-12-18T18:50:30.194Z","niveau":"info","etape":"youtube","message":"mFfrK2mLpVE : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-18T18:51:03.674Z","niveau":"ok","etape":"youtube","message":"mFfrK2mLpVE programmée pour 2026-12-21T13:15:00Z"}
+{"date":"2026-12-18T18:51:05.746Z","niveau":"ok","etape":"revue","message":"2026-12-21-2-p-accept-prerelecture-articles-service approuvé"}
+{"date":"2026-12-18T18:51:06.894Z","niveau":"info","etape":"revue","message":"2026-12-21-3-icode-dive-voix-ordinateur-agents : vidéo reprise de la Release videos-2026-12"}
+{"date":"2026-12-18T18:51:09.663Z","niveau":"ok","etape":"youtube","message":"Vidéo envoyée (privée) : 2oqcTCThBqA [uploaded]"}
+{"date":"2026-12-18T18:51:12.169Z","niveau":"ok","etape":"revue","message":"En revue : https://github.com/JG-CO1/agent-ia-tiktok/issues/122"}
+{"date":"2026-12-18T18:51:13.375Z","niveau":"info","etape":"youtube","message":"2oqcTCThBqA : programmation pas encore prise en compte (traitement en cours ?), nouvel essai dans 30 s"}
+{"date":"2026-12-18T18:51:43.693Z","niveau":"ok","etape":"youtube","message":"2oqcTCThBqA programmée pour 2026-12-21T17:15:00Z"}
+{"date":"2026-12-18T18:51:45.769Z","niveau":"ok","etape":"revue","message":"2026-12-21-3-icode-dive-voix-ordinateur-agents approuvé"}
+{"date":"2026-12-18T18:51:46.453Z","niveau":"ok","etape":"legendes","message":"99 légende(s) TikTok, dont 11 brouillon(s) à publier"}
