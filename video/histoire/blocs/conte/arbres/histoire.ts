@@ -547,7 +547,8 @@ function douze(d: DonneesA, sc: Scene, T: number): void {
   if (T < e.questionP - 0.5) {
     const pose = up < 0.98 ? grimpe((T - e.s8) * 6.5) : tete(bras(surEchelle(T, 2), T > e.branche8 && T < e.nuit8P ? H.noue(T) : H.hautD(), T > e.branche8 && T < e.nuit8P ? H.noue(T, 1) : H.hautG()), 0.2, -0.3);
     sc.acts.push(fils(surLEchelle(up * 0.85 * (1 - desc), 0.8), RY_ECH, pose, T > e.bourgeon ? F("normal", "doux", "sourire", [0, -0.5], ["joues"]) : F("plisse", "inquiet", "pince", [0, -0.4]), { tient: { secateur: up > 0.4 && T < e.branche8, branche: T < e.noue8 ? "rouge" : undefined } }));
-    const pp = L12(-0.15, 4.4);
+    // papa se tient à droite de l'échelle (vers l'érable) : il ne masque plus le fils qui grimpe (s8p1, s8p2)
+    const pp = L12(1.2, 5.0);
     sc.acts.push(papa(pp, vu(pp, ECH_PIED) + 0.2, tete(bras(debout(T, 1), H.lanterne(), H.hautG(0.9)), 0, -0.6), T > e.bourgeon ? F("normal", "doux", "sourire", [0, -0.6], ["larme"]) : F("normal", "inquiet", "doux", [0, -0.6]), d, T, { tient: { lanterne: true } }));
   } else {
     // la question : père et fils côte à côte sous les deux arbres liés

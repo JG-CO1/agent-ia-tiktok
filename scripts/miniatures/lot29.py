@@ -29,12 +29,23 @@ def b() -> None:
               "IL M'A TOUT DONNÉ", y=1330, taille=150, couleur=JAUNE, coupe=["IL M'A", "TOUT DONNÉ"],
               vignette=(0.4, 0.7, 0.45))
     # Variante 2 : le mystère — la croix rouge sur le chêne de papa.
-    fabriquer(f"{S}/regle-arbre/miniature-brut-2.png", f"{O}/video_B_regle_14/miniature_b.jpg",
-              "SON ARBRE VA MOURIR", y=420, taille=150, couleur=BLANC, coupe=["SON ARBRE", "VA MOURIR"], recadrage=(0.45, 0.4, 1.12),
+    fabriquer(f"{S}/regle-arbre/miniature-brut-2b.png", f"{O}/video_B_regle_14/miniature_b.jpg",
+              "SON ARBRE VA MOURIR", y=400, taille=150, couleur=BLANC, coupe=["SON ARBRE", "VA MOURIR"], recadrage=(0.5, 0.5, 1.15),
               vignette=(0.35, 0.7, 0.55))
 
 
-TOUT = {"A": a, "B": b}
+def c() -> None:
+    # Variante 1 : l'inspecteur, bouche ouverte, couvert de ses propres amendes (la chute du sketch).
+    fabriquer(f"{S}/humour-poignees/miniature-brut-1b.png", f"{O}/video_C_poignees_de_main/miniature.jpg",
+              "POIGNÉE NON CONFORME", y=420, taille=150, couleur=JAUNE, coupe=["POIGNÉE", "NON CONFORME"],
+              vignette=(0.35, 0.7, 0.5))
+    # Variante 2 : le gag — le boîtier CLAC-BIP verbalise une poignée de main ordinaire.
+    fabriquer(f"{S}/humour-poignees/miniature-brut-2.png", f"{O}/video_C_poignees_de_main/miniature_b.jpg",
+              "VERBALISÉ POUR UN BONJOUR", y=1290, taille=140, couleur=BLANC, coupe=["VERBALISÉ", "POUR UN", "BONJOUR"],
+              recadrage=(0.5, 0.5, 1.08), vignette=(0.35, 0.7, 0.45))
+
+
+TOUT = {"A": a, "B": b, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):
