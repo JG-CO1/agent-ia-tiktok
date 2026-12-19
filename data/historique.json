@@ -2438,6 +2438,32 @@
         "permalien": "https://www.instagram.com/reel/DhGRFhhSnC7/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-19-1-humanizer-texte-ia-naturel",
+      "date": "2026-12-19T09:00:00+01:00",
+      "titre": "Ce skill rend tes textes d'IA plus humains",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Humanizer : un skill qui réécrit un texte d'IA pour qu'il sonne humain",
+      "sources": [
+        "https://github.com/blader/humanizer"
+      ],
+      "youtube": {
+        "id": "bHuPAWhOO5g",
+        "url": "https://youtube.com/shorts/bHuPAWhOO5g",
+        "statut": "programme"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7720909820311717910",
+        "mode": "brouillon",
+        "statut": "SEND_TO_USER_INBOX"
+      },
+      "instagram": {
+        "media_id": "18136008484701123",
+        "permalien": "https://www.instagram.com/reel/DhHxYzzBQUw/",
+        "statut": "publie"
+      }
     }
   ]
 }
