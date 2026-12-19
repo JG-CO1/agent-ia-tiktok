@@ -33,8 +33,8 @@ def b() -> None:
               recadrage=(0.55, 0.42, 1.15), vignette=(0.35, 0.7, 0.4))
     # Variante 2 : le mystère — les trois flammes, la troisième penchée vers lui.
     fabriquer(f"{S}/regle-bougie/miniature-brut-c.png", f"{O}/video_B_regle_13/miniature_b.jpg",
-              "LA BOUGIE EN TROP", y=430, taille=150, couleur=BLANC, coupe=["LA BOUGIE", "EN TROP"],
-              vignette=(0.35, 0.7, 0.55))
+              "LA BOUGIE EN TROP", y=1390, taille=150, couleur=BLANC, coupe=["LA BOUGIE", "EN TROP"],
+              recadrage=(0.5, 0.5, 1.06), vignette=(0.35, 0.7, 0.45))
 
 
 def c() -> None:
