@@ -410,3 +410,7 @@
 {"date":"2026-12-19T17:16:40.651Z","niveau":"warn","etape":"publication","message":"2026-12-19-3-paperdraw-figures-articles : YouTube : encore private (programmée 2026-12-19T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhI18fXB_ME/"}
 {"date":"2026-12-19T17:16:40.666Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-19T17:16:41.323Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-19T17:49:53.805Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-19T17:49:56.481Z","niveau":"ok","etape":"publication","message":"2026-12-19-3-paperdraw-figures-articles : "}
+{"date":"2026-12-19T17:49:56.488Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-19T17:49:56.897Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

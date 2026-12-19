@@ -235,7 +235,7 @@
     ],
     "commentaire_epingle": "Quelle figure tu voudrais ne plus jamais dessiner à la main ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 114,
@@ -245,9 +245,9 @@
     "youtube": {
       "id": "mSfYhF2zXds",
       "url": "https://youtube.com/shorts/mSfYhF2zXds",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-19T17:15:00Z",
-      "verifie_le": "2026-12-17T19:31:29.828Z"
+      "verifie_le": "2026-12-19T17:49:54.565Z"
     },
     "instagram": {
       "conteneur": "18182373433415126",
@@ -367,6 +367,11 @@
       "date": "2026-12-19T17:16:39.803Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-19T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhI18fXB_ME/"
+    },
+    {
+      "date": "2026-12-19T17:49:54.565Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
