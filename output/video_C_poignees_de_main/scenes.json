@@ -1,0 +1,529 @@
+{
+ "titre": "Dans cette ville, la police contrôle les poignées de main… CLAC-BIP ! 🤝🚨😂",
+ "duree_s": 87.34,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 205,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Contrôle !",
+   "debut_s": 0,
+   "fin_s": 12.64,
+   "texte": "Police des poignées de main ! Personne ne bouge ! CLAC-BIP ! Poignée non conforme ! Ici, chaque poignée de main doit être homologuée par la mairie. Et moi, je contrôle. Et moi, j'aide ! Enfin… j'essaie.",
+   "repliques": [
+    {
+     "qui": "inspecteur",
+     "texte": "Police des poignées de main ! Personne ne bouge !",
+     "debut_s": 0.09,
+     "fin_s": 2.52
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "debut_s": 2.44,
+     "fin_s": 4.8
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Ici, chaque poignée de main doit être homologuée par la mairie. Et moi, je contrôle.",
+     "debut_s": 4.84,
+     "fin_s": 9.61
+    },
+    {
+     "qui": "collegue",
+     "texte": "Et moi, j'aide ! Enfin… j'essaie.",
+     "debut_s": 9.48,
+     "fin_s": 12.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 1.66,
+     "image": "« Police des poignées de main ! » La place de Saluville : deux habitants se serrent la main ; l'inspecteur Bertrand et Lola déboulent en courant"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 1.66,
+     "duree_s": 3.12,
+     "image": "PLAN SERRÉ (gag) « Personne ne bouge ! » L'appareil jaune détend son cou… CLAC ! Les mâchoires mordent la poignée, l'écran flashe rouge, le BIP"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 4.78,
+     "duree_s": 3.12,
+     "image": "« Ici, chaque poignée de main doit être homologuée par la mairie. » Plan d'ensemble : le panneau SALUVILLE, la statue, la mairie"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 7.9,
+     "duree_s": 1.52,
+     "image": "« Et moi, je contrôle. » L'inspecteur brandit l'appareil, fier, les habitants verbalisés derrière"
+    },
+    {
+     "id": "s0p5",
+     "debut_s": 9.42,
+     "duree_s": 3.16,
+     "image": "« Et moi, j'aide ! Enfin… j'essaie. » Lola salue, la casquette lui tombe sur les yeux… BONK dans le réverbère"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Deux doigts",
+   "debut_s": 12.64,
+   "fin_s": 22.76,
+   "texte": "Bonjour chef ! Deux doigts, c'est plus hygiénique ! CLAC-BIP ! Poignée non conforme ! Amende de deux euros. Un euro par doigt ! Deux euros ? C'est le prix d'une baguette !",
+   "repliques": [
+    {
+     "qui": "boulanger",
+     "texte": "Bonjour chef ! Deux doigts, c'est plus hygiénique !",
+     "debut_s": 12.64,
+     "fin_s": 15.35
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "debut_s": 15.31,
+     "fin_s": 17.67
+    },
+    {
+     "qui": "collegue",
+     "texte": "Amende de deux euros. Un euro par doigt !",
+     "debut_s": 17.59,
+     "fin_s": 20.44
+    },
+    {
+     "qui": "boulanger",
+     "texte": "Deux euros ? C'est le prix d'une baguette !",
+     "debut_s": 20.31,
+     "fin_s": 22.67
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 12.58,
+     "duree_s": 1.46,
+     "image": "« Bonjour chef ! » Le boulanger sort de sa boutique, deux doigts tendus"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 14.04,
+     "duree_s": 3.48,
+     "image": "« Deux doigts, c'est plus hygiénique ! » CLAC ! L'appareil mord les deux doigts ; le ticket sort"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 17.53,
+     "duree_s": 2.73,
+     "image": "« Amende de deux euros. Un euro par doigt ! » Lola, très sérieuse, compte sur ses doigts"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 20.25,
+     "duree_s": 2.45,
+     "image": "« Deux euros ? C'est le prix d'une baguette ! » Le boulanger, rouge, brandit sa baguette"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le coude",
+   "debut_s": 22.76,
+   "fin_s": 31.81,
+   "texte": "Check du coude, c'est la mode ! CLAC-BIP ! Poignée non conforme ! Attendez, je vous montre comment on fait ! Aïe ! Ma coiffure !",
+   "repliques": [
+    {
+     "qui": "sportif",
+     "texte": "Check du coude, c'est la mode !",
+     "debut_s": 22.76,
+     "fin_s": 24.84
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "debut_s": 24.8,
+     "fin_s": 27.16
+    },
+    {
+     "qui": "collegue",
+     "texte": "Attendez, je vous montre comment on fait !",
+     "debut_s": 27.07,
+     "fin_s": 29.29
+    },
+    {
+     "qui": "sportif",
+     "texte": "Aïe ! Ma coiffure !",
+     "debut_s": 29.78,
+     "fin_s": 31.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 22.7,
+     "duree_s": 2.91,
+     "image": "« Check du coude, c'est la mode ! » Le sportif arrive en trottinant, coude en avant… CLAC sur le coude"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 25.61,
+     "duree_s": 1.4,
+     "image": "« Poignée non conforme ! » Le long ticket sort ; le sportif, outré, bandeau de travers"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 27.01,
+     "duree_s": 1.31,
+     "image": "« Attendez, je vous montre… » Lola s'avance, très sûre d'elle"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 28.32,
+     "duree_s": 1.4,
+     "image": "« …comment on fait ! » Lola pivote coude en avant : BONG sur la tête de l'inspecteur (le képi s'envole), le sportif bascule dans la fontaine — PLOUF"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 29.72,
+     "duree_s": 2.03,
+     "image": "« Aïe ! Ma coiffure ! » Le sportif assis dans la fontaine, trempé ; l'inspecteur, cheveux en pétard, le képi de travers"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le gant",
+   "debut_s": 31.81,
+   "fin_s": 42.88,
+   "texte": "Excusez le gant, mon petit, j'ai un gratin au four ! CLAC-BIP ! Poignée non conforme ! Madame, c'est un gant, pas une main ! Et vous, c'est une tête, pas un cerveau !",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Excusez le gant, mon petit, j'ai un gratin au four !",
+     "debut_s": 31.81,
+     "fin_s": 35.16
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "debut_s": 35.12,
+     "fin_s": 37.55
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Madame, c'est un gant, pas une main !",
+     "debut_s": 37.49,
+     "fin_s": 40.06
+    },
+    {
+     "qui": "mamie",
+     "texte": "Et vous, c'est une tête, pas un cerveau !",
+     "debut_s": 39.93,
+     "fin_s": 42.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 31.75,
+     "duree_s": 2.05,
+     "image": "« Excusez le gant, mon petit… » Mamie arrive, gant de cuisine à carreaux et gratin fumant"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 33.8,
+     "duree_s": 3.63,
+     "image": "« …j'ai un gratin au four ! » CLAC sur le gant ; le RUBAN de tickets s'enroule autour de mamie"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 37.43,
+     "duree_s": 2.44,
+     "image": "« Madame, c'est un gant, pas une main ! » L'inspecteur pointe le gant ; mamie emmaillotée de ruban"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 39.87,
+     "duree_s": 2.95,
+     "image": "« Et vous, c'est une tête, pas un cerveau ! » Mamie tapote la tête de l'inspecteur avec son gant : BONG creux ; Lola pouffe"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "À distance",
+   "debut_s": 42.88,
+   "fin_s": 53.81,
+   "texte": "Salut voisin ! Poignée à distance ! CLAC-BIP ! Et une poignée en sautant, c'est festif ! CLAC-BIP ! Verbalisés ! Tout le monde ! Les chiens aussi ! La statue aussi !",
+   "repliques": [
+    {
+     "qui": "voisin",
+     "texte": "Salut voisin ! Poignée à distance !",
+     "debut_s": 42.88,
+     "fin_s": 45.17
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP !",
+     "debut_s": 45.3,
+     "fin_s": 46.46
+    },
+    {
+     "qui": "maire",
+     "texte": "Et une poignée en sautant, c'est festif !",
+     "debut_s": 46.42,
+     "fin_s": 48.78
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP !",
+     "debut_s": 48.75,
+     "fin_s": 49.98
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Verbalisés ! Tout le monde ! Les chiens aussi ! La statue aussi !",
+     "debut_s": 49.85,
+     "fin_s": 53.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 42.82,
+     "duree_s": 3.54,
+     "image": "« Salut voisin ! Poignée à distance ! » Le voisin, de l'autre côté de la place, tend sa pince extensible… on suit la pince jusqu'à l'habitant : le cou de l'appareil s'allonge… CLAC"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 46.36,
+     "duree_s": 3.43,
+     "image": "« Et une poignée en sautant, c'est festif ! » Le maire bondit comme un ressort… CLAC en plein vol"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 49.79,
+     "duree_s": 1.72,
+     "image": "« Verbalisés ! Tout le monde ! » L'inspecteur tourne sur lui-même : les rubans fusent vers tout le monde"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 51.51,
+     "duree_s": 2.24,
+     "image": "« Les chiens aussi ! La statue aussi ! » Le chien et son ticket ; la statue emmaillotée, ticket géant pendu à sa main"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Il craque",
+   "debut_s": 53.81,
+   "fin_s": 62.34,
+   "texte": "Chef, le poissonnier salue avec un poisson. CLAC-BIP ! Plus personne ne se serre la main ! Plus jamais ! Tout le monde se salue de loin !",
+   "repliques": [
+    {
+     "qui": "collegue",
+     "texte": "Chef, le poissonnier salue avec un poisson.",
+     "debut_s": 53.81,
+     "fin_s": 56.6
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP !",
+     "debut_s": 56.73,
+     "fin_s": 57.89
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Plus personne ne se serre la main ! Plus jamais ! Tout le monde se salue de loin !",
+     "debut_s": 57.76,
+     "fin_s": 62.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 53.75,
+     "duree_s": 1.66,
+     "image": "« Chef, le poissonnier salue… » Le poissonnier arrive, un gros poisson à la main"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 55.42,
+     "duree_s": 2.28,
+     "image": "(gag) « …avec un poisson. » SPLATCH : le poisson gifle l'inspecteur (coup de zoom)… CLAC sur le poisson"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 57.7,
+     "duree_s": 2.64,
+     "image": "« Plus personne ne se serre la main ! Plus jamais ! » L'inspecteur, couvert de tickets, hurle ; les pigeons s'envolent"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 60.34,
+     "duree_s": 1.94,
+     "image": "« Tout le monde se salue de loin ! » Plan d'ensemble : toute la place se fait de grands signes de loin"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le réglage",
+   "debut_s": 62.34,
+   "fin_s": 75.41,
+   "texte": "Chef… votre appareil est réglé sur poignée de pied. Il refuse toutes les mains normales. Hein ? Poignée de pied ? Contravention : l'inspecteur. Abus de contrôle. Brigadière Lola, vous êtes promue commandante !",
+   "repliques": [
+    {
+     "qui": "collegue",
+     "texte": "Chef… votre appareil est réglé sur poignée de pied. Il refuse toutes les mains normales.",
+     "debut_s": 62.34,
+     "fin_s": 67.39
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Hein ? Poignée de pied ?",
+     "debut_s": 67.26,
+     "fin_s": 69.13
+    },
+    {
+     "qui": "appareil",
+     "texte": "Contravention : l'inspecteur. Abus de contrôle.",
+     "debut_s": 69.18,
+     "fin_s": 72.88
+    },
+    {
+     "qui": "maire",
+     "texte": "Brigadière Lola, vous êtes promue commandante !",
+     "debut_s": 72.84,
+     "fin_s": 75.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 62.28,
+     "duree_s": 1.63,
+     "image": "« Chef… votre appareil… » Lola prend l'appareil, le retourne, plisse les yeux"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 63.91,
+     "duree_s": 1.56,
+     "image": "GROS PLAN (gag) « …réglé sur poignée de pied. » L'écran : MODE : POIGNÉE DE PIED, avec le petit pied"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 65.47,
+     "duree_s": 1.73,
+     "image": "« Il refuse toutes les mains normales. » Lola lève le pied : l'appareil le mord… écran vert CONFORME, ding"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 67.2,
+     "duree_s": 1.91,
+     "image": "« Hein ? Poignée de pied ?! » L'inspecteur, bouche bée, ticket au képi"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 69.12,
+     "duree_s": 3.66,
+     "image": "« Contravention : l'inspecteur. Abus de contrôle. » L'appareil imprime la contravention ; Lola la colle sur le front de l'inspecteur"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 72.78,
+     "duree_s": 2.57,
+     "image": "« Brigadière Lola, vous êtes promue commandante ! » Le maire au balcon lance l'insigne doré : il se pose sur la poitrine de Lola"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Commandante",
+   "debut_s": 75.41,
+   "fin_s": 86.52,
+   "texte": "Inspecteur… serrez-moi la main. Avec plaisir, commandante. CLAC-BIP ! Poignée non conforme ! Noooon ! Et vous, vous m'auriez serré la main comment ?",
+   "repliques": [
+    {
+     "qui": "collegue",
+     "texte": "Inspecteur… serrez-moi la main.",
+     "debut_s": 75.41,
+     "fin_s": 77.91
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Avec plaisir, commandante.",
+     "debut_s": 77.9,
+     "fin_s": 79.83
+    },
+    {
+     "qui": "appareil",
+     "texte": "CLAC-BIP ! Poignée non conforme !",
+     "debut_s": 79.88,
+     "fin_s": 82.38
+    },
+    {
+     "qui": "inspecteur",
+     "texte": "Noooon !",
+     "debut_s": 82.23,
+     "fin_s": 83.67
+    },
+    {
+     "qui": "collegue",
+     "texte": "Et vous, vous m'auriez serré la main comment ?",
+     "debut_s": 83.9,
+     "fin_s": 86.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 75.35,
+     "duree_s": 2.49,
+     "image": "« Inspecteur… serrez-moi la main. » Lola, insigne au cœur, tend la main ; l'appareil dans l'autre"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 77.84,
+     "duree_s": 2.86,
+     "image": "« Avec plaisir, commandante. » L'inspecteur hésite… serre la main… CLAC-BIP !"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 80.69,
+     "duree_s": 1.48,
+     "image": "« Poignée non conforme ! » Le ruban s'enroule autour de l'inspecteur ; les pigeons revenus sur la statue"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 82.17,
+     "duree_s": 1.66,
+     "image": "PLAN SERRÉ (gag) « Noooon ! » L'inspecteur à genoux, bras au ciel, emmailloté ; trombone triste"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 83.84,
+     "duree_s": 1.1,
+     "image": "« Et vous, vous m'auriez serré… » Lola se tourne vers nous, sourire en coin"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 84.93,
+     "duree_s": 2.39,
+     "image": "« …la main comment ? » On s'éloigne : toute la place, l'inspecteur emmailloté, la statue verbalisée"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et vous, vous m'auriez serré la main comment ?"
+}

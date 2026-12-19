@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (inspecteur, collegue, appareil, boulanger, sportif, mamie, voisin, maire ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : poignees/ambiance-fontaine, poignees/ambiance-pigeons, poignees/ambiance-place, poignees/boing, poignees/bong, poignees/clac-bip, poignees/colle, poignees/ding, poignees/doing, poignees/envol, poignees/extension, poignees/extension-longue, poignees/foule-oh, poignees/gifle, poignees/imprimante-ruban, poignees/imprimante-ticket, poignees/insigne, poignees/ouaf, poignees/pas-a, poignees/pas-b, poignees/plouf, poignees/roulement, poignees/sifflet, poignees/sting, poignees/trombone, poignees/whoosh

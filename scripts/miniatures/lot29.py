@@ -37,7 +37,7 @@ def b() -> None:
 def c() -> None:
     # Variante 1 : l'inspecteur, bouche ouverte, couvert de ses propres amendes (la chute du sketch).
     fabriquer(f"{S}/humour-poignees/miniature-brut-1b.png", f"{O}/video_C_poignees_de_main/miniature.jpg",
-              "POIGNÉE NON CONFORME", y=420, taille=150, couleur=JAUNE, coupe=["POIGNÉE", "NON CONFORME"],
+              "POIGNÉE NON CONFORME", y=490, taille=150, couleur=JAUNE, coupe=["POIGNÉE", "NON", "CONFORME"],
               vignette=(0.35, 0.7, 0.5))
     # Variante 2 : le gag — le boîtier CLAC-BIP verbalise une poignée de main ordinaire.
     fabriquer(f"{S}/humour-poignees/miniature-brut-2.png", f"{O}/video_C_poignees_de_main/miniature_b.jpg",

@@ -150,5 +150,5 @@ for (const u of utilises) {
   fs.mkdirSync(path.join(dir, "audio", "sfx", d), { recursive: true });
   fs.copyFileSync(path.resolve("video/public/sfx", d, `${n}.wav`), path.join(dir, "audio", "sfx", d, `${n}.wav`));
 }
-fs.writeFileSync(path.join(dir, "audio", "README.txt"), `Voix : ${recit.tts === "piper" ? "Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0)" : "ElevenLabs (voix d'homme de config/chaine.json)"}.\nSons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.\nUtilisés : ${[...utilises].sort().join(", ")}\n`);
+fs.writeFileSync(path.join(dir, "audio", "README.txt"), `Voix : ${recit.tts === "piper" ? "Piper (synthèse locale hors ligne, voix française « siwis », CC-BY 4.0)" : (recit as unknown as { voix_persos?: object }).voix_persos ? `ElevenLabs, une voix par personnage (${Object.keys((recit as unknown as { voix_persos: object }).voix_persos).join(", ")} ; identifiants dans assets/recit.json, champ voix_persos)` : "ElevenLabs (voix d'homme de config/chaine.json)"}.\nSons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.\nUtilisés : ${[...utilises].sort().join(", ")}\n`);
 console.log(`livrables -> ${dir} (${dureeFinale.toFixed(1)} s, ${nb} mots, ${utilises.size} sons)`);
