@@ -40,9 +40,9 @@ def c() -> None:
               "POIGNÉE NON CONFORME", y=490, taille=150, couleur=JAUNE, coupe=["POIGNÉE", "NON", "CONFORME"],
               vignette=(0.35, 0.7, 0.5))
     # Variante 2 : le gag — le boîtier CLAC-BIP verbalise une poignée de main ordinaire.
-    fabriquer(f"{S}/humour-poignees/miniature-brut-2b.png", f"{O}/video_C_poignees_de_main/miniature_b.jpg",
-              "VERBALISÉ POUR UN BONJOUR", y=1300, taille=130, couleur=BLANC, coupe=["VERBALISÉ", "POUR UN", "BONJOUR"],
-              recadrage=(0.5, 0.56, 1.12), vignette=(0.35, 0.7, 0.4))
+    fabriquer(f"{S}/humour-poignees/miniature-brut-2c.png", f"{O}/video_C_poignees_de_main/miniature_b.jpg",
+              "UN BONJOUR, UNE AMENDE", y=1390, taille=150, couleur=BLANC, coupe=["UN BONJOUR,", "UNE AMENDE"],
+              recadrage=(0.5, 0.53, 1.06), vignette=(0.35, 0.7, 0.4))
 
 
 TOUT = {"A": a, "B": b, "C": c}
