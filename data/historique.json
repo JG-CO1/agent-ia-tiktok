@@ -2485,6 +2485,27 @@
         "permalien": "https://www.instagram.com/reel/DhIaXmmQo1O/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-19-3-paperdraw-figures-articles",
+      "date": "2026-12-19T19:00:00+01:00",
+      "titre": "Des IA dessinent les figures de ton article scientifique",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "PaperDraw : plusieurs IA dessinent la même figure d'un article scientifique, tu choisis",
+      "sources": [
+        "https://github.com/xzx34/PaperDraw"
+      ],
+      "youtube": {
+        "id": "mSfYhF2zXds",
+        "url": "https://youtube.com/shorts/mSfYhF2zXds",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18008465967041374",
+        "permalien": "https://www.instagram.com/reel/DhI18fXB_ME/",
+        "statut": "publie"
+      }
     }
   ]
 }

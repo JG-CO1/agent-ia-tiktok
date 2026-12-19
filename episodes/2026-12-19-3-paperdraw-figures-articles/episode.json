@@ -246,8 +246,15 @@
       "id": "mSfYhF2zXds",
       "url": "https://youtube.com/shorts/mSfYhF2zXds",
       "statut": "programme",
-      "verifie_le": "2026-12-17T19:31:29.828Z",
-      "programme_pour": "2026-12-19T17:15:00Z"
+      "programme_pour": "2026-12-19T17:15:00Z",
+      "verifie_le": "2026-12-17T19:31:29.828Z"
+    },
+    "instagram": {
+      "conteneur": "18182373433415126",
+      "media_id": "18008465967041374",
+      "permalien": "https://www.instagram.com/reel/DhI18fXB_ME/",
+      "statut": "publie",
+      "verifie_le": "2026-12-19T17:16:39.803Z"
     }
   },
   "journal": [
@@ -355,6 +362,11 @@
       "date": "2026-12-17T19:31:29.828Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-19T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-19T17:16:39.803Z",
+      "etape": "publication",
+      "message": "YouTube : encore private (programmée 2026-12-19T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhI18fXB_ME/"
     }
   ]
 }

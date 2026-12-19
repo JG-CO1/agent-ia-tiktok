@@ -406,3 +406,7 @@
 {"date":"2026-12-19T13:42:16.198Z","niveau":"ok","etape":"youtube","message":"bKftC0J2RoQ programmée pour 2026-12-22T17:15:00Z"}
 {"date":"2026-12-19T13:42:18.418Z","niveau":"ok","etape":"revue","message":"2026-12-22-3-claude-conjectures-biologie approuvé"}
 {"date":"2026-12-19T13:42:18.934Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-19T17:14:54.318Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-19T17:16:40.651Z","niveau":"warn","etape":"publication","message":"2026-12-19-3-paperdraw-figures-articles : YouTube : encore private (programmée 2026-12-19T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhI18fXB_ME/"}
+{"date":"2026-12-19T17:16:40.666Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-19T17:16:41.323Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
