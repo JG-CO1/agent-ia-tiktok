@@ -18,3 +18,7 @@
 {"date":"2026-12-19T13:15:41.644Z","niveau":"warn","etape":"publication","message":"2026-12-19-2-skill-seekers-docs-en-skill-service : YouTube : encore private (programmée 2026-12-19T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhIaXmmQo1O/"}
 {"date":"2026-12-19T13:15:41.653Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
 {"date":"2026-12-19T13:15:42.153Z","niveau":"ok","etape":"legendes","message":"99 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-19T13:21:00.016Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-19T13:21:02.895Z","niveau":"ok","etape":"publication","message":"2026-12-19-2-skill-seekers-docs-en-skill-service : "}
+{"date":"2026-12-19T13:21:02.902Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-19T13:21:03.388Z","niveau":"ok","etape":"legendes","message":"99 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

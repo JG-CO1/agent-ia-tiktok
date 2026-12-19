@@ -215,7 +215,7 @@
     ],
     "commentaire_epingle": "Quelle documentation tu aimerais transformer en skill ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 113,
@@ -225,9 +225,9 @@
     "youtube": {
       "id": "OxMmPkbD_TU",
       "url": "https://youtube.com/shorts/OxMmPkbD_TU",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-19T13:15:00Z",
-      "verifie_le": "2026-12-17T19:30:42.972Z"
+      "verifie_le": "2026-12-19T13:21:00.808Z"
     },
     "instagram": {
       "conteneur": "18182310334415126",
@@ -327,6 +327,11 @@
       "date": "2026-12-19T13:15:40.744Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-19T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhIaXmmQo1O/"
+    },
+    {
+      "date": "2026-12-19T13:21:00.808Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
