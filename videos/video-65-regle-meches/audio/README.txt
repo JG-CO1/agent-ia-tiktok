@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narrateur, sacha, mesureuse ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : conte/carillon, conte/coeur, meches/bip-bas, meches/bus-moteur, meches/bus-portes, meches/cadran, meches/carillon, meches/chambre, meches/cloche-ecole, meches/coeur, meches/cour, meches/course-pave, meches/feuilles-saut, meches/glace-craque, meches/glissade, meches/montee, meches/nuit, meches/page, meches/pas-pave, meches/peigne, meches/porte-chambre, meches/rires, meches/sting, meches/tchiing, meches/tchiing-chaud, meches/velo-derape, meches/velo-roue, meches/vent-toit, meches/ville-lac, meches/whoosh

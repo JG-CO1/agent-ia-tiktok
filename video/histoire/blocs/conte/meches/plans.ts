@@ -128,7 +128,20 @@ export const PLANS_MECHES = [
   P("s5p1", "« Lundi, la mesureuse est venue » : grande, long manteau blanc cassé, chignon gris argent, gants blancs ; elle entre par la grille de la cour", 4, 0, (c) => trv(c, [26.7, 2.8, -7.8], [26.4, 2.8, -7.4], [19.6, 1.4, 0.0], 42, 0.46)),
   P("s5p2", "« … avec son peigne d'argent » : elle passe le peigne d'argent géant dans les cheveux de Sacha", 4, 6, (c) => trv(c, [26.0, 2.5, -5.4], [25.7, 2.5, -5.1], [21.6, 2.0, -0.7], 44, 0.45)),
   P("s5p3", "« Quatre-vingt-dix-neuf pour cent » (plan serré) : elle lève l'appareil ; l'aiguille du cadran file jusqu'à 99 %", 4, 9, (c) => cadranGros(c)),
-  P("s5p4", "« Encore une mèche, et tu pars à la Maison du Calme » : elle se penche vers Sacha, terrifié ; le narrateur derrière lui", 4, 12, (c) => trv(c, [21.6, 2.7, -7.4], [21.6, 2.7, -7.0], [21.6, 1.5, 0.0], 46, 0.46)),
+  // Correctif QC (lot 30) : l'ancien plan de profil mélangeait la mesureuse penchée, Sacha et le narrateur (son bras tendu, le peigne
+  // et l'appareil passent devant la tête de Sacha : tout plan rapproché est bouché). Plan large de trois quarts, côté appareil,
+  // caméra basse : le bras levé passe au-dessus de la tête de Sacha, dont on voit le visage.
+  P("s5p4", "« Encore une mèche, et tu pars à la Maison du Calme » : plan large de trois quarts, caméra basse : la mesureuse penchée sur Sacha, terrifié", 4, 12, (c) => {
+    const d = D(c);
+    const hs = tete(d, c.T, "sacha", [22.31, 1.87, -0.61]);
+    const hm = tete(d, c.T, "mes", [20.99, 2.58, -0.79]);
+    const hn = tete(d, c.T, "narr", [22.01, 1.88, 1.47]);
+    void hn;
+    const look: V3 = [(hs[0] * 2 + hm[0]) / 3, (hs[1] * 2 + hm[1]) / 3 - 0.3, (hs[2] * 2 + hm[2]) / 3];
+    const dd = mel(7.0, 6.3, k(c));
+    const pos: V3 = [hs[0] - 0.6 * dd, 1.55, hs[2] - 0.8 * dd];
+    return S(c, viser(pos, look, 46, 0.5, 0.45), { focus: dist(pos, hs), ouverture: 0.0004, flou: 0.004 });
+  }),
   P("s6p1", "« Le soir, j'ai trouvé son carnet » : la chambre de Sacha, la lampe de bureau allumée ; le narrateur trouve un carnet bleu sur le bureau", 5, 0, (c) => trv(c, [303.0, 2.5, 2.4], [302.7, 2.45, 2.1], [299.9, 1.1, -1.6], 50, 0.46)),
   P("s6p2", "« Chaque mèche avait une date » : par-dessus son épaule, il ouvre le carnet ; des mèches blanches scotchées, une date sous chacune", 5, 6, (c) => trv(c, [301.6, 2.35, -0.6], [301.4, 2.3, -0.9], [CARNET[0], CARNET[1], CARNET[2]], 46, 0.5)),
   P("s6p3", "« Le toit. Le lac. Le vélo. » (plan serré) : les pages tournent ; sous chaque mèche, un petit dessin : le toit, le lac, le vélo", 5, 11, (c) => {
@@ -178,9 +191,10 @@ export const PLANS_MECHES = [
     const h = s ? teteDe(s) : ([3.0, 1.88, 0.6] as V3);
     void s;
     const q = k(c);
-    const dd = mel(3.0, 2.75, q);
-    const pos: V3 = [h[0] + Math.sin(1.45) * dd, h[1] + 1.35, h[2] + Math.cos(1.45) * dd];
-    return S(c, viser(pos, [h[0], h[1] - 0.35, h[2]], 42, 0.5, 0.45), { focus: dist(pos, h), ouverture: 0.0008, flou: 0.006 });
+    // Correctif QC (lot 30) : caméra côté narrateur (le bras de la mesureuse masquait le visage), plus basse : le visage et la mèche
+    const dd = mel(2.3, 2.1, q);
+    const pos: V3 = [h[0] + Math.sin(1.05) * dd, h[1] + 0.65, h[2] + Math.cos(1.05) * dd];
+    return S(c, viser(pos, [h[0], h[1] - 0.2, h[2]], 42, 0.5, 0.45), { focus: dist(pos, h), ouverture: 0.0008, flou: 0.006 });
   }),
   P("s8p5", "« Celle du toit » : le narrateur montre au loin le toit de l'appentis ; Sacha le regarde", 7, 20, (c) => trv(c, [10.3, 2.3, 4.1], [10.0, 2.3, 4.0], [3.7, 1.5, 1.0], 46, 0.46)),
   P("s8p6", "« J'ai promis de ne plus y monter » : la main sur le cœur ; la mesureuse remonte dans le bus, qui repart vide", 7, 23, (c) => trv(c, [9.0, 2.6, -3.8], [8.7, 2.6, -3.5], [3.5, 1.4, 1.2], 48, 0.46)),

@@ -1,0 +1,464 @@
+{
+ "titre": "Règle n°15 de la ville : quand tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche",
+ "duree_s": 85.14,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 247,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 6.62,
+   "texte": "Règle n°15 de la ville : chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Règle n°15 de la ville : chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche.",
+     "debut_s": 0.15,
+     "fin_s": 6.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.16,
+     "image": "« Règle n°15 de la ville » (accroche) : sur la place au bord du lac, un enfant glisse sur les pavés ; sa mère, rousse, porte la main à sa bouche ; une mèche blanchit"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.16,
+     "duree_s": 2.11,
+     "image": "« Chaque fois que tu as peur pour quelqu'un » : vue large ; la place, les maisons à colombages, la ruelle qui monte vers la Maison du Calme sur la colline"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.27,
+     "duree_s": 2.29,
+     "image": "« Une mèche de tes cheveux devient blanche » : la mère touche sa nouvelle mèche ; derrière elle, le panneau « RÈGLE N°15 »"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "La colline",
+   "debut_s": 6.62,
+   "fin_s": 13.09,
+   "texte": "Les adultes ont des mèches blanches. Quand ta tête est toute blanche, un bus blanc t'emmène à la Maison du Calme.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Les adultes ont des mèches blanches. Quand ta tête est toute blanche, un bus blanc t'emmène à la Maison du Calme.",
+     "debut_s": 6.62,
+     "fin_s": 13.08
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.56,
+     "duree_s": 2.15,
+     "image": "« Les adultes ont des mèches blanches » : trois adultes bavardent près de la fontaine, les cheveux striés de blanc"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.71,
+     "duree_s": 1.63,
+     "image": "« Quand ta tête est toute blanche » : un vieux monsieur à la tête toute blanche quitte l'abri et va vers le bus blanc"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.34,
+     "duree_s": 1.41,
+     "image": "« Un bus blanc t'emmène » : les portes se ferment ; le bus aux vitres teintées démarre et monte la ruelle"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 11.75,
+     "duree_s": 1.29,
+     "image": "« … à la Maison du Calme » : sur la colline, la grande maison blanche aux volets blancs ; le bus monte vers elle"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Rien ne me fait peur",
+   "debut_s": 13.09,
+   "fin_s": 21.49,
+   "texte": "Moi, je n'ai jamais eu une seule mèche blanche. Rien ne me fait peur. Je saute des toits, je traverse le lac gelé, je dévale la colline à vélo.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Moi, je n'ai jamais eu une seule mèche blanche. Rien ne me fait peur. Je saute des toits, je traverse le lac gelé, je dévale la colline à vélo.",
+     "debut_s": 13.09,
+     "fin_s": 21.48
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 13.03,
+     "duree_s": 2.85,
+     "image": "« Moi, je n'ai jamais eu une seule mèche blanche » : le narrateur (veste en jean, sweat rouge), cheveux noirs en bataille, à côté de son BMX vert"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 15.88,
+     "duree_s": 1.3,
+     "image": "« Rien ne me fait peur » : contre-plongée ; debout au bord du toit de l'appentis de l'école, bras croisés"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 17.18,
+     "duree_s": 1.04,
+     "image": "« Je saute des toits » : il saute du toit dans le tas de feuilles mortes, qui explose"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 18.22,
+     "duree_s": 1.44,
+     "image": "« Je traverse le lac gelé » : bras écartés sur la glace ; la glace craque sous ses pieds"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 19.66,
+     "duree_s": 1.77,
+     "image": "« Je dévale la colline à vélo » : il descend la ruelle à toute vitesse sur son BMX et dérape sur la place"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le vieux",
+   "debut_s": 21.49,
+   "fin_s": 32.81,
+   "texte": "Mon meilleur ami, Sacha, a douze ans… et les cheveux presque blancs. À l'école, on l'appelle « le vieux ». Arrête, s'il te plaît. Descends de là ! Sacha a peur de tout.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Mon meilleur ami, Sacha, a douze ans… et les cheveux presque blancs. À l'école, on l'appelle « le vieux ».",
+     "debut_s": 21.49,
+     "fin_s": 28.18
+    },
+    {
+     "qui": "sacha",
+     "texte": "Arrête, s'il te plaît. Descends de là !",
+     "debut_s": 28.21,
+     "fin_s": 30.68
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Sacha a peur de tout.",
+     "debut_s": 30.59,
+     "fin_s": 32.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 21.43,
+     "duree_s": 2.48,
+     "image": "« Mon meilleur ami, Sacha » : dans la cour de l'école, le narrateur passe le bras autour des épaules de Sacha (cardigan beige, lunettes rondes, écharpe)"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 23.91,
+     "duree_s": 1.85,
+     "image": "« … et les cheveux presque blancs » : plan moyen sur Sacha ; ses cheveux presque tout blancs, deux mèches brunes"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 25.76,
+     "duree_s": 2.39,
+     "image": "« À l'école, on l'appelle ‹ le vieux › » : les élèves se moquent de lui en sautillant ; Sacha, seul, tête basse, serre son livre"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 28.15,
+     "duree_s": 2.38,
+     "image": "« Arrête, s'il te plaît. Descends de là ! » : le narrateur fait l'équilibriste sur le toit de l'appentis ; Sacha, en bas, crie"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 30.53,
+     "duree_s": 2.22,
+     "image": "« Sacha a peur de tout » (plan serré) : une mèche brune de Sacha devient blanche ; il baisse la tête"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La mesureuse",
+   "debut_s": 32.81,
+   "fin_s": 40.47,
+   "texte": "Lundi, la mesureuse est venue avec son peigne d'argent. Quatre-vingt-dix-neuf pour cent. Encore une mèche, et tu pars à la Maison du Calme.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Lundi, la mesureuse est venue avec son peigne d'argent.",
+     "debut_s": 32.81,
+     "fin_s": 36.17
+    },
+    {
+     "qui": "mesureuse",
+     "texte": "Quatre-vingt-dix-neuf pour cent. Encore une mèche, et tu pars à la Maison du Calme.",
+     "debut_s": 36.2,
+     "fin_s": 40.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 32.75,
+     "duree_s": 2.11,
+     "image": "« Lundi, la mesureuse est venue » : grande, long manteau blanc cassé, chignon gris argent, gants blancs ; elle entre par la grille de la cour"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 34.87,
+     "duree_s": 1.28,
+     "image": "« … avec son peigne d'argent » : elle passe le peigne d'argent géant dans les cheveux de Sacha"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 36.14,
+     "duree_s": 1.56,
+     "image": "« Quatre-vingt-dix-neuf pour cent » (plan serré) : elle lève l'appareil ; l'aiguille du cadran file jusqu'à 99 %"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 37.7,
+     "duree_s": 2.71,
+     "image": "« Encore une mèche, et tu pars à la Maison du Calme » : plan large de trois quarts, caméra basse : la mesureuse penchée sur Sacha, terrifié"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le carnet",
+   "debut_s": 40.47,
+   "fin_s": 58.24,
+   "texte": "Le soir, j'ai trouvé son carnet. Chaque mèche avait une date. Le toit. Le lac. Le vélo. Toutes mes bêtises. Ses cheveux ne sont pas blancs de peur. Ils sont blancs à cause de moi. Chaque fois que j'ai risqué ma vie, il a eu peur à ma place. Si tu tombes, qui aura peur pour toi ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Le soir, j'ai trouvé son carnet. Chaque mèche avait une date. Le toit. Le lac. Le vélo. Toutes mes bêtises.",
+     "debut_s": 40.47,
+     "fin_s": 48.42
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Ses cheveux ne sont pas blancs de peur. Ils sont blancs à cause de moi. Chaque fois que j'ai risqué ma vie, il a eu peur à ma place.",
+     "debut_s": 48.52,
+     "fin_s": 55.57
+    },
+    {
+     "qui": "sacha",
+     "texte": "Si tu tombes, qui aura peur pour toi ?",
+     "debut_s": 55.63,
+     "fin_s": 58.09
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 40.41,
+     "duree_s": 2.19,
+     "image": "« Le soir, j'ai trouvé son carnet » : la chambre de Sacha, la lampe de bureau allumée ; le narrateur trouve un carnet bleu sur le bureau"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 42.6,
+     "duree_s": 1.7,
+     "image": "« Chaque mèche avait une date » : par-dessus son épaule, il ouvre le carnet ; des mèches blanches scotchées, une date sous chacune"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 44.3,
+     "duree_s": 2.63,
+     "image": "« Le toit. Le lac. Le vélo. » (plan serré) : les pages tournent ; sous chaque mèche, un petit dessin : le toit, le lac, le vélo"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 46.93,
+     "duree_s": 1.53,
+     "image": "« Toutes mes bêtises » : il pivote sur sa chaise, le carnet ouvert, la main sur la bouche"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 48.46,
+     "duree_s": 2,
+     "image": "« Ses cheveux ne sont pas blancs de peur » : debout au milieu de la chambre, le carnet dans les mains"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 50.46,
+     "duree_s": 1.81,
+     "image": "« Ils sont blancs à cause de moi » (plan serré) : le choc ; ses yeux s'écarquillent, une larme"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 52.27,
+     "duree_s": 1.67,
+     "image": "« Chaque fois que j'ai risqué ma vie » : plan large ; seul au milieu de la chambre, le carnet ouvert, sous la lampe"
+    },
+    {
+     "id": "s6p8",
+     "debut_s": 53.94,
+     "duree_s": 1.63,
+     "image": "« … il a eu peur à ma place » : la porte de la chambre s'ouvre ; la lumière du couloir ; Sacha apparaît"
+    },
+    {
+     "id": "s6p9",
+     "debut_s": 55.57,
+     "duree_s": 2.61,
+     "image": "« Si tu tombes, qui aura peur pour toi ? » : Sacha, sur le seuil, les yeux humides, parle doucement à son ami"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Ma mèche",
+   "debut_s": 58.24,
+   "fin_s": 65.87,
+   "texte": "Cette nuit-là, pour la première fois, j'ai eu peur pour quelqu'un. Au matin, dans le miroir : ma première mèche blanche.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Cette nuit-là, pour la première fois, j'ai eu peur pour quelqu'un. Au matin, dans le miroir : ma première mèche blanche.",
+     "debut_s": 58.24,
+     "fin_s": 65.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 58.18,
+     "duree_s": 2.22,
+     "image": "« Cette nuit-là » : dans sa chambre, de nuit, à la fenêtre ; au loin sur la colline, la Maison du Calme illuminée"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 60.4,
+     "duree_s": 1.7,
+     "image": "« J'ai eu peur pour quelqu'un » : vu du dehors, son visage à la fenêtre, éclairé par la lune ; des cernes"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 62.11,
+     "duree_s": 1.93,
+     "image": "« Au matin, dans le miroir » : la salle de bains au petit matin ; il entre, les yeux encore gonflés, et va jusqu'au lavabo"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 64.03,
+     "duree_s": 1.78,
+     "image": "« … ma première mèche blanche » (plan serré, depuis le miroir) : une mèche blanche est apparue dans ses cheveux noirs ; il la touche, bouche bée"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le bus",
+   "debut_s": 65.87,
+   "fin_s": 84.13,
+   "texte": "Devant le bus, la mesureuse a repassé son peigne dans ses cheveux. Quatre-vingt-dix-huit pour cent. Une mèche est redevenue brune. Celle du toit. J'ai promis de ne plus y monter. Pas abonné ? La ville t'efface. Règle n°16, demain. Et toi, qui a déjà eu peur pour toi ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Devant le bus, la mesureuse a repassé son peigne dans ses cheveux.",
+     "debut_s": 65.87,
+     "fin_s": 69.89
+    },
+    {
+     "qui": "mesureuse",
+     "texte": "Quatre-vingt-dix-huit pour cent. Une mèche est redevenue brune.",
+     "debut_s": 69.85,
+     "fin_s": 73.2
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Celle du toit. J'ai promis de ne plus y monter.",
+     "debut_s": 73.29,
+     "fin_s": 76.56
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Pas abonné ? La ville t'efface. Règle n°16, demain.",
+     "debut_s": 76.67,
+     "fin_s": 81.35
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, qui a déjà eu peur pour toi ?",
+     "debut_s": 81.41,
+     "fin_s": 83.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 65.81,
+     "duree_s": 1.78,
+     "image": "« Devant le bus » : au petit matin, le bus blanc garé ; Sacha, sa valise à la main, devant la mesureuse ; le narrateur arrive en courant"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 67.59,
+     "duree_s": 2.2,
+     "image": "« … a repassé son peigne dans ses cheveux » : le peigne d'argent dans les cheveux de Sacha"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 69.79,
+     "duree_s": 1.48,
+     "image": "« Quatre-vingt-dix-huit pour cent » (plan serré) : le cadran redescend : 98 %"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 71.27,
+     "duree_s": 1.95,
+     "image": "« Une mèche est redevenue brune » (plan serré) : sur la tête de Sacha, une mèche blanche redevient brune ; il sourit"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 73.23,
+     "duree_s": 1.19,
+     "image": "« Celle du toit » : le narrateur montre au loin le toit de l'appentis ; Sacha le regarde"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 74.41,
+     "duree_s": 2.19,
+     "image": "« J'ai promis de ne plus y monter » : la main sur le cœur ; la mesureuse remonte dans le bus, qui repart vide"
+    },
+    {
+     "id": "s8p7",
+     "debut_s": 76.61,
+     "duree_s": 2.3,
+     "image": "« Pas abonné ? La ville t'efface. » : plan calme ; en haut, l'affiche « RÈGLE N°16 / DEMAIN » sur une façade ; le pavé vide en bas"
+    },
+    {
+     "id": "s8p8",
+     "debut_s": 78.9,
+     "duree_s": 2.44,
+     "image": "« Règle n°16, demain. » : l'affiche « RÈGLE N°16 / DEMAIN » se rapproche"
+    },
+    {
+     "id": "s8p9",
+     "debut_s": 81.35,
+     "duree_s": 3.78,
+     "image": "« Et toi, qui a déjà eu peur pour toi ? » : les deux amis côte à côte sur le quai, chacun sa mèche blanche ; le lac gelé derrière eux"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui a déjà eu peur pour toi ?",
+ "appel_abonnement": "Pas abonné ? La ville t'efface. Règle n°16, demain."
+}

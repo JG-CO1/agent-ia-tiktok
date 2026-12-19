@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (bernard, dore, boulangere, agente, infirmiere, directrice ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : conte/carillon, file/ailes, file/ambiance-hall, file/ambiance-hopital, file/ambiance-rue, file/bebe, file/bebe-rire, file/bip-bop, file/boing, file/carillon, file/casserole, file/cloches-noce, file/ding-dong, file/ding-dore, file/distributeur-long, file/fanfare, file/marche-nuptiale, file/mouette, file/ouaf, file/pas-a, file/pas-b, file/plop, file/pop, file/ronflement, file/roucoule, file/roulement, file/sirene, file/sting, file/tampon, file/trombone, file/whoosh

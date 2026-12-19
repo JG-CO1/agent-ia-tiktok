@@ -1,0 +1,211 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "meches",
+  "episode": "regle-meches",
+  "id": "regle-meches",
+  "titre": "RÈGLE N°15 DE LA VILLE : QUAND TU AS PEUR POUR QUELQU'UN, TES CHEVEUX BLANCHISSENT",
+  "publication": {
+    "titre": "Règle n°15 de la ville : quand tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche",
+    "bio": [
+      "Dans ma ville, chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche, et quand ta tête est toute blanche, tu dois partir.",
+      "Moi, je n'ai jamais eu peur de rien… mon meilleur ami Sacha, douze ans, a déjà les cheveux presque blancs."
+    ],
+    "question": "Et toi, qui a déjà eu peur pour toi ?",
+    "rappel": "Règle n°16 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle15",
+      "#InThisTown",
+      "#Storytime",
+      "#MeilleurAmi"
+    ]
+  },
+  "twist": "Règle n°15 : chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche ; quand toute la tête est blanche, tu pars vivre à la Maison du Calme, en haut de la colline (un bus blanc vient te chercher). Le narrateur (12 ans) n'a jamais eu une mèche blanche : il ne craint rien (toits, lac gelé, descente à vélo). Son meilleur ami Sacha, 12 ans, a les cheveux presque blancs ; on l'appelle « le vieux ». La mesureuse (peigne d'argent) : 99 %, encore une mèche et il part. Le soir, le narrateur trouve le carnet de Sacha : chaque mèche a une date, et chaque date est une de SES bêtises. Sacha n'a pas peur de tout : il a eu peur pour lui, à sa place. Cette nuit-là, le narrateur a peur pour Sacha : au matin, sa première mèche blanche. Au bus, la mesureuse repasse : 98 %, une mèche de Sacha est redevenue brune, celle du toit : le narrateur a promis de ne plus y monter. Pas de père, de mère ni de grand-père dans le twist.",
+  "cloture": "Et toi, qui a déjà eu peur pour toi ?",
+  "appel_abonne": true,
+  "queue": 1.5,
+  "prononciation": {
+    "n°15": "numéro-quinze",
+    "n°16": "numéro-seize"
+  },
+  "mots_jaunes": [
+    "Sacha",
+    "mèche",
+    "cheveux",
+    "carnet",
+    "brune",
+    "ami"
+  ],
+  "mots_rouges": [
+    "blanche",
+    "blancs",
+    "peur",
+    "partir",
+    "toit"
+  ],
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.1,
+      "stabilite": 0.42,
+      "style": 0.35
+    },
+    "sacha": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.05,
+      "stabilite": 0.45,
+      "style": 0.4
+    },
+    "mesureuse": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.1,
+      "stabilite": 0.55,
+      "style": 0.35
+    }
+  },
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle n°15 de la ville : chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Règle n°15 de la ville : chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche.",
+          "pause_avant": 0.15,
+          "dit": "Règle numéro-quinze de la ville : chaque fois que tu as peur pour quelqu'un, une mèche de tes cheveux devient blanche."
+        }
+      ]
+    },
+    {
+      "titre": "La colline",
+      "texte": "Les adultes ont des mèches blanches. Quand ta tête est toute blanche, un bus blanc t'emmène à la Maison du Calme.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Les adultes ont des mèches blanches. Quand ta tête est toute blanche, un bus blanc t'emmène à la Maison du Calme.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Rien ne me fait peur",
+      "texte": "Moi, je n'ai jamais eu une seule mèche blanche. Rien ne me fait peur. Je saute des toits, je traverse le lac gelé, je dévale la colline à vélo.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Moi, je n'ai jamais eu une seule mèche blanche. Rien ne me fait peur. Je saute des toits, je traverse le lac gelé, je dévale la colline à vélo.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le vieux",
+      "texte": "Mon meilleur ami, Sacha, a douze ans… et les cheveux presque blancs. À l'école, on l'appelle « le vieux ». Arrête, s'il te plaît. Descends de là ! Sacha a peur de tout.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Mon meilleur ami, Sacha, a douze ans… et les cheveux presque blancs. À l'école, on l'appelle « le vieux ».",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "sacha",
+          "texte": "Arrête, s'il te plaît. Descends de là !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Sacha a peur de tout.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La mesureuse",
+      "texte": "Lundi, la mesureuse est venue avec son peigne d'argent. Quatre-vingt-dix-neuf pour cent. Encore une mèche, et tu pars à la Maison du Calme.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Lundi, la mesureuse est venue avec son peigne d'argent.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "mesureuse",
+          "texte": "Quatre-vingt-dix-neuf pour cent. Encore une mèche, et tu pars à la Maison du Calme.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le carnet",
+      "texte": "Le soir, j'ai trouvé son carnet. Chaque mèche avait une date. Le toit. Le lac. Le vélo. Toutes mes bêtises. Ses cheveux ne sont pas blancs de peur. Ils sont blancs à cause de moi. Chaque fois que j'ai risqué ma vie, il a eu peur à ma place. Si tu tombes, qui aura peur pour toi ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Le soir, j'ai trouvé son carnet. Chaque mèche avait une date. Le toit. Le lac. Le vélo. Toutes mes bêtises.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Ses cheveux ne sont pas blancs de peur. Ils sont blancs à cause de moi. Chaque fois que j'ai risqué ma vie, il a eu peur à ma place.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "sacha",
+          "texte": "Si tu tombes, qui aura peur pour toi ?",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Ma mèche",
+      "texte": "Cette nuit-là, pour la première fois, j'ai eu peur pour quelqu'un. Au matin, dans le miroir : ma première mèche blanche.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Cette nuit-là, pour la première fois, j'ai eu peur pour quelqu'un. Au matin, dans le miroir : ma première mèche blanche.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le bus",
+      "texte": "Devant le bus, la mesureuse a repassé son peigne dans ses cheveux. Quatre-vingt-dix-huit pour cent. Une mèche est redevenue brune. Celle du toit. J'ai promis de ne plus y monter. Pas abonné ? La ville t'efface. Règle n°16, demain. Et toi, qui a déjà eu peur pour toi ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Devant le bus, la mesureuse a repassé son peigne dans ses cheveux.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "mesureuse",
+          "texte": "Quatre-vingt-dix-huit pour cent. Une mèche est redevenue brune.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Celle du toit. J'ai promis de ne plus y monter.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Pas abonné ? La ville t'efface. Règle n°16, demain.",
+          "pause_avant": 0.45,
+          "dit": "Pas abonné ? La ville t'efface. Règle numéro-seize, demain."
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et toi, qui a déjà eu peur pour toi ?",
+          "pause_avant": 0.4
+        }
+      ]
+    }
+  ]
+}
