@@ -1,0 +1,232 @@
+# https://github.com/Ryze-AI-Adgent/meta-ads-skills
+# consulté le 2026-12-19T13:19:29.849Z via raw:README (main)
+
+Meta Ads Claude skills by Ryze AI for Facebook and Instagram audits, creative fatigue, overlap, and A/B tests.
+<!-- ryze-readme-header-v7 -->
+
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-ai-agent-meta-ads-skills&amp;utm_content=readme_logo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/ryze-wordmark-dark.png">
+      <img alt="Ryze AI" src="assets/ryze-wordmark-light.png" width="270">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">Ryze AI - Meta Ads Claude Skills for Facebook and Instagram Ads</h1>
+
+<p align="center">Meta Ads Claude skills by <a href="https://www.get-ryze.ai/">Ryze AI</a> for Facebook and Instagram audits, creative fatigue, overlap, and A/B tests.</p>
+
+<p align="center"><a href="#workflow-preview">Workflow preview</a> · <a href="#quick-start">Quick start</a> · <a href="#related-ryze-repositories">Related repositories</a> · <a href="#license">License</a></p>
+
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-ai-agent-meta-ads-skills&amp;utm_content=readme_badge"><img alt="Ryze AI" src="https://img.shields.io/badge/Ryze_AI-FF6B35"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
+  <a href="https://agentskills.io/"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-SKILL.md-6b7280"></a>
+</p>
+
+## Workflow preview
+
+https://github.com/user-attachments/assets/bf57d045-ae2b-43ec-bdc6-35e8dae023b9
+
+<p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - Meta Ads Claude Skills for Facebook and Instagram Ads workflow comparison"></p>
+
+| Capability | Without [Ryze](https://www.get-ryze.ai/) | With [Ryze](https://www.get-ryze.ai/) |
+| --- | :---: | :---: |
+| Review ad-set outcomes and possible tracking gaps | ✅ | ✅ |
+| Flag fatigue or interpret an A/B test using supplied evidence | ✅ | ✅ |
+| Draft a budget or pause recommendation | ✅ | ✅ |
+| Pull current performance from a connected Meta Ads account | ❌ | ✅ |
+| Pause an eligible ad or ad set after explicit approval | ❌ | ✅ |
+| Apply an eligible budget change after explicit approval | ❌ | ✅ |
+
+These skills audit Facebook and Instagram Ads from your exports without Ryze. [Connect Ryze](https://help.get-ryze.ai/claude/connect) to save time pulling reports from connected ad accounts.
+
+## Overview
+
+Audit Facebook and Instagram Ads Manager exports in Claude to spot costly ad sets, diagnose performance drops, and interpret A/B tests. All five skills work from files. The optional [Ryze AI connector](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-meta-ads-skills&utm_content=readme_intro) lets Claude read data from an account you connect.
+
+## Quick start
+
+From the repository root, run the [CSV snapshot](skills/meta-ads-audit/scripts/adset_snapshot.py) with Python 3.8 or later. This command uses only the synthetic ad-set export.
+
+```sh
+python -B skills/meta-ads-audit/scripts/adset_snapshot.py tests/meta-ads-audit/input/adsets-28d.csv --event actions:offsite_conversion.fb_pixel_purchase --currency EUR --window "7-day click or 1-day view" --window "1-day click"
+```
+
+The snapshot counts **13 ad sets**. It reports a provisional **€28.12 CPA** (€9,925 / 353) for 7-day click or 1-day view and **€20.00 CPA** (€540 / 27) separately for 1-day click. For another single-period ad-set export without a breakdown, provide the exact Result indicator, the currency in the spend header, and the attribution labels you know. The snapshot reports observed results and CPA only. Use the full audit below for conditional spend, fatigue, and budget checks.
+
+### Full audit in Claude
+
+1. [Install the Meta Ads skills](#install). Use the [Meta Ads audit skill](skills/meta-ads-audit/SKILL.md) with the two synthetic exports, [ad sets for 28 days](tests/meta-ads-audit/input/adsets-28d.csv) and [ads by week for 8 weeks](tests/meta-ads-audit/input/ads-weekly-8w.csv). Attach both files in the client or put them in the project Claude Code can read.
+2. Run the prompt below using the sample files. You can run it without connecting Meta Ads or [Ryze](https://www.get-ryze.ai/).
+
+   ```text
+   Use meta-ads-audit on the two CSV files. Report the purchase CPA by
+   attribution setting, conditional spend findings, creative fatigue, and
+   whether a budget increase can be assessed. Use the files only.
+   Purchase is the main result. Target CPA, margins, order count, conversion
+   lag, ad-set performance goals, and daily spend and budget history are unknown.
+   Continue with the data available and label any assumptions.
+   ```
+
+3. Check for **€28.12 per purchase** (€9,925 / 353) on **7-day click or 1-day view**. Keep the 1-day-click ad set (€540 / 27 purchases) separate. The **€1,673.33** finding depends on confirming the goals, checking that conversions have had time to come in, and verifying tracking. Keep **€1,850** of landing-page-view spend outside that total until its goal and business purpose are confirmed. The weekly file covers 3 of 13 ad sets. Fatigue, ad rankings, weekly trends, and weekly CPR comparisons cover only those sets. A budget raise also needs daily spend and the budget in effect each day.
+
+With the **ad-set CSV alone**, expect the same CPA and **€1,210.72** in conditional ad-set findings. Fatigue, ad rankings, weekly trends, and the weekly CPR scaling check need the second CSV.
+
+See the [full sample request](tests/meta-ads-audit/prompt.md), [expected findings](tests/meta-ads-audit/expected.md), and [sample report](examples/real-run.md).
+
+## Install
+
+**Claude Code.** Run these commands at the Claude Code prompt.
+
+```text
+/plugin marketplace add Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills
+/plugin install meta-ads@meta-ads-skills
+```
+
+From the local copy you want to install, run `/plugin marketplace add /absolute/path/to/meta-ads-skills` and use the same install ID.
+
+To install from a terminal instead, run `npx skills add Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills -a claude-code`.
+
+**Claude.ai or Claude Desktop.** Copy its folder from `skills/` into a staging directory. Copy the root `LICENSE` and `NOTICE` into that staged skill folder, then zip the whole folder so the ZIP contains `<skill>/SKILL.md`, `<skill>/LICENSE`, `<skill>/NOTICE`, and the skill's other files. Enable code execution in Claude. Open **Customize → Skills → + → Create skill → Upload a skill**, then upload one ZIP per skill.
+
+For your own data, start with [what to export](#what-to-export) or the [Ryze setup](#connect-ryze-ai).
+
+<details>
+<summary>Update the skills</summary>
+
+In Claude Code, run `/plugin marketplace update meta-ads-skills`, then update the plugin in `/plugin`. For Claude.ai or Desktop, upload the new ZIPs. See the [changelog](.github/CHANGELOG.md).
+
+</details>
+
+## Demo
+
+The synthetic walkthrough shows the audit reading two CSVs and reporting **€28.12 per purchase** for 7-day click or 1-day view.
+
+## Skills
+
+| Skill | Ask Claude | What you get |
+|---|---|---|
+| [Meta Ads audit](skills/meta-ads-audit/SKILL.md) | “Audit my Meta ads.” | Wasted spend, tracking issues, learning status, and where to test a budget change |
+| [Creative fatigue](skills/meta-creative-fatigue/SKILL.md) | “Which ads should I replace first?” | A verdict for each ad and an estimate of the extra weekly cost |
+| [Audience overlap](skills/meta-audience-overlap/SKILL.md) | “Are my ad sets reaching the same people?” | Likely pairs, the evidence for each, and ways to merge or exclude audiences |
+| [Performance drop](skills/meta-performance-drop/SKILL.md) | “Why did my cost per purchase go up?” | Whether the rise exceeds normal variation and which ad sets explain it |
+| [A/B test readout](skills/meta-ab-test/SKILL.md) | “Did my Meta A/B test find a winner?” | Whether the test was fair, the estimated cost difference, and how much more data you may need |
+
+See sample reports for [creative fatigue](examples/real-run-fatigue.md), [audience overlap](examples/real-run-overlap.md), [performance drops](examples/real-run-performance-drop.md), and [A/B tests](examples/real-run-ab-test.md).
+
+## What to export
+
+Use CSV or Excel from Meta Ads Manager. Keep the date ranges and attribution settings visible.
+
+| Check | Start with |
+|---|---|
+| Audit | Ad sets for the last 28 days. Add ads by week for the last 8 full weeks for fatigue, ad rankings, and weekly trends. |
+| Creative fatigue | Ads by week for the last 8 full weeks |
+| Audience overlap | Ad set targeting settings and ad sets by week for 4 to 8 full weeks |
+| Performance drop | All ad sets with spend, by week for at least 4 full weeks |
+| A/B test | Both variants for the exact test dates and the test setup |
+
+## On your own or with [Ryze AI](https://www.get-ryze.ai/)
+
+| | On your own | With [Ryze AI](https://www.get-ryze.ai/) |
+|---|---|---|
+| Data | Export from Ads Manager and upload to Claude | Request account spend and performance through the authorized connector. Available fields depend on the account and tool response. |
+| Fixes | Make changes in Ads Manager | Confirm the exact pause or budget change in Claude, where the skill allows it |
+| Repeat checks | Export fresh files and ask again | Ask for a new read using the connected account |
+
+### Connect [Ryze AI](https://www.get-ryze.ai/)
+
+In Claude Code, run `/plugin install ryze-connector@meta-ads-skills`. In Claude.ai or Claude Desktop, choose [Ryze AI in the connector directory](https://claude.ai/directory/ryze-ai) or add `https://connector.get-ryze.ai/mcp` under **Connectors**. Connect Meta Ads in [Ryze](https://www.get-ryze.ai/) and start a new chat. [Ryze setup guide](https://help.get-ryze.ai/claude/connect?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-meta-ads-skills&utm_content=readme_connect_help)
+
+## Trust
+
+The skills read your exports in Claude. The [Ryze](https://www.get-ryze.ai/) connector reads the accounts you connect. **You stay in control of changes.** A skill may pause an ad or ad set or change a budget only after you confirm that exact change in chat. Set write and delete tools to **Needs approval**. [Ryze permissions](https://help.get-ryze.ai/claude/permissions?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-meta-ads-skills&utm_content=readme_permissions)
+
+## Limits
+
+Audience settings and delivery trends can suggest overlap. Use Meta's overlap figure to measure how much the audiences overlap. For tracking checks, you may need an Events Manager screenshot or order counts. Results depend on the dates, attribution settings, and conversion lag. See [test runs](tests/README.md).
+
+## FAQ
+
+<a name="which-claude-skill-can-audit-my-meta-ads-account"></a>
+
+<details>
+<summary>Which Claude skill can audit my Meta Ads account?</summary>
+
+Use **Meta Ads audit** for an account-wide check of spend, tracking, learning, creative fatigue, and budget. Give Claude a target cost per purchase or lead if you have one.
+
+</details>
+
+<a name="why-did-my-facebook-ads-cost-per-purchase-go-up"></a>
+
+<details>
+<summary>Why did my Facebook ads cost per purchase go up?</summary>
+
+Use **Performance drop** with at least four weeks of ad set data. It separates changes in auction costs, clicks, conversion rate, and where you spent the budget.
+
+</details>
+
+<a name="how-do-i-tell-if-a-meta-ad-is-fatigued"></a>
+
+<details>
+<summary>How do I tell if a Meta ad is fatigued?</summary>
+
+Use **Creative fatigue**. With weekly exports, link CTR must fall at least 25% and frequency must rise at least 20% against each of the ad’s first two usable weeks.
+
+</details>
+
+<a name="can-i-use-two-ads-in-one-ad-set-as-an-ab-test"></a>
+
+<details>
+<summary>Can I use two ads in one ad set as an A/B test?</summary>
+
+Use the results as a starting point. Meta may show the ads to different people or spend more on one. Use Meta’s A/B test tool to split the audience before deciding which ad won.
+
+</details>
+
+<a name="does-the-audit-work-with-advantage-campaigns"></a>
+
+<details>
+<summary>Does the audit work with Advantage+ campaigns?</summary>
+
+Yes. Use campaign and ad data where Meta hides ad set settings. The audit tells you which checks those settings would unlock.
+
+</details>
+
+<a name="can-claude-read-my-meta-ads-account-without-exports"></a>
+
+<details>
+<summary>Can Claude read my Meta Ads account without exports?</summary>
+
+Use the [Ryze](https://www.get-ryze.ai/) MCP connector after authorizing the Meta Ads account. Claude can ask for exports if a field is missing and still needs business targets or evidence such as an Events Manager screenshot.
+
+</details>
+
+## Sponsor [Ryze AI](https://www.get-ryze.ai/)
+
+[Ryze AI](https://www.get-ryze.ai/) builds and maintains these skills. Support the project by starring it, sharing it, or [using it with Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-meta-ads-skills&utm_content=readme_sponsor_connect).
+
+## Contributing
+
+If a result looks wrong, send a small sample export with account details removed. See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
+**Integration guides**  
+[Meta Ads](https://help.get-ryze.ai/integrations/meta-ads)
+
+## Related [Ryze](https://www.get-ryze.ai/) repositories
+
+- [Ryze AI - Facebook Ads MCP skills for Claude](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-facebook-ads-mcp): Claude skills for Facebook Ads budget pacing, placement reports, Pixel and Conversions API checks, and campaign briefs.
+- [Ryze AI - Meta Ad Library MCP and Claude Skills](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp): Claude skills to compare captured Meta Ad Library creatives, angles and coverage.
+- [Ryze AI - Conversion Tracking Claude Skills for Google Ads, Meta Ads, and GA4](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills): Claude skills to audit conversion counts, reconcile order IDs and gate checkout tracking changes from exports.
+
+## License
+
+[MIT](LICENSE)
+
+See [NOTICE](NOTICE) for credits.
+
+---
+
+<p align="center"><a href="https://www.get-ryze.ai/">Ryze AI</a> · <a href="https://help.get-ryze.ai/">Help Center</a></p>

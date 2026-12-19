@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "id": "2026-12-22-1-connectchats-chats-groupes",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-22T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "ConnectChats : demander à ton assistant ce que tu as raté dans tes groupes de discussion",
+  "angle": "Serveur MCP open source : tu relies WhatsApp, Telegram ou Slack, tu choisis les discussions partagées, l'assistant retrouve une décision noyée dans un groupe ; limite : chiffrement du texte stocké, pas de bout en bout.",
+  "accroche": "Ton assistant retrouve la décision noyée dans ton groupe de discussion.",
+  "humeur_musicale": "legere",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/ConnectChats/ConnectChats",
+      "titre": "ConnectChats/ConnectChats (dépôt GitHub)",
+      "type": "github",
+      "date_publication": "2026-12-18",
+      "consultee_le": "2026-12-19T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On relie WhatsApp, Telegram ou Slack, on choisit les discussions à partager et on demande ce qu'on a raté",
+      "source": "s1",
+      "citation": "Link WhatsApp, Telegram, or Slack, choose which chats to share, and ask what you missed.",
+      "statut": "verifiee",
+      "note": "Citation exacte, couvre relier/choisir/demander"
+    },
+    {
+      "id": "a2",
+      "texte": "L'assistant peut retrouver une décision noyée dans un groupe ou rédiger une réponse que tu approuves",
+      "source": "s1",
+      "citation": "Your assistant can find a decision buried in a group chat or draft a reply for you to approve.",
+      "statut": "verifiee",
+      "note": "Citation exacte, retrouver une décision et brouillon à approuver"
+    },
+    {
+      "id": "a3",
+      "texte": "Le chiffrement concerne le texte stocké, ce n'est pas du chiffrement de bout en bout",
+      "source": "s1",
+      "citation": "The promise is about text at rest. It is not end-to-end encryption",
+      "statut": "verifiee",
+      "note": "Citation exacte, texte stocke, pas de bout en bout"
+    },
+    {
+      "id": "a4",
+      "texte": "C'est un serveur MCP open source qui relie WhatsApp, Telegram, Signal, Slack et d'autres à Claude, ChatGPT et Gemini",
+      "source": "s1",
+      "citation": "Open-source MCP server to connect WhatsApp, Telegram, Signal, Slack and more to Claude, ChatGPT, and Gemini",
+      "statut": "verifiee",
+      "note": "Citation exacte, ligne 4 de s1 : serveur MCP open source, WhatsApp/Telegram/Signal/Slack, Claude/ChatGPT/Gemini"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton assistant retrouve la *décision* noyée dans ton groupe de discussion.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ton groupe",
+        "points": [
+          "Des messages partout"
+        ]
+      },
+      "droite": {
+        "nom": "Ton assistant",
+        "points": [
+          "Il retrouve la décision"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Tu relies *WhatsApp*, Telegram ou Slack. Tu choisis les discussions à partager, puis tu demandes simplement ce que tu as raté.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Relier",
+          "detail": "WhatsApp, Telegram ou Slack",
+          "icone": "Plug",
+          "sur_mot": "relies"
+        },
+        {
+          "titre": "Choisir",
+          "detail": "Les discussions à partager",
+          "icone": "ListChecks",
+          "sur_mot": "choisis"
+        },
+        {
+          "titre": "Demander",
+          "detail": "Ce que tu as raté",
+          "icone": "Search",
+          "sur_mot": "demandes"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU REMONTES TOUT LE GROUPE À LA MAIN, IMBÉCILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "IMBÉCILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Tout à la main",
+      "icone": "MessageSquare"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Il peut même rédiger une réponse, mais c'est toujours toi qui *approuves*.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Il rédige une réponse",
+          "sur_mot": "rédiger"
+        },
+        {
+          "texte": "Tu approuves",
+          "sur_mot": "approuves"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, le chiffrement protège seulement le texte stocké, ce n'est pas du bout en bout. Tu partagerais quels groupes ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Chiffrement",
+        "points": [
+          "Texte stocké"
+        ]
+      },
+      "droite": {
+        "nom": "Pas de",
+        "points": [
+          "Bout en bout"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Retrouve la décision noyée dans ton groupe de discussion",
+    "description_youtube": "ConnectChats est un serveur MCP open source pour ton assistant : tu relies WhatsApp, Telegram ou Slack, tu choisis les discussions à partager et tu demandes ce que tu as raté. Il peut aussi rédiger une réponse que tu approuves. Limite : le chiffrement concerne le texte stocké, ce n'est pas du chiffrement de bout en bout. Source : le dépôt GitHub.",
+    "description_tiktok": "Ton assistant retrouve la décision noyée dans ton groupe de discussion. Attention : le chiffrement concerne le texte stocké, pas le bout en bout. Tu partagerais quels groupes ?",
+    "hashtags": [
+      "#connectchats",
+      "#claude",
+      "#whatsapp"
+    ],
+    "tags_youtube": [
+      "claude",
+      "whatsapp",
+      "assistant",
+      "automatisation"
+    ],
+    "commentaire_epingle": "Quel groupe tu aimerais résumer en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-19T13:17:09.305Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-19T13:17:34.088Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-19T13:17:36.547Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-19T13:18:56.530Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-19T13:19:09.556Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Citation exacte, ligne 4 de s1 : serveur MCP open source, WhatsApp/Telegram/Signal/Slack, Claude/ChatGPT/Gemini"
+    },
+    {
+      "date": "2026-12-19T13:19:32.380Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-19T13:19:39.856Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte, couvre relier/choisir/demander"
+    },
+    {
+      "date": "2026-12-19T13:19:40.431Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation exacte, retrouver une décision et brouillon à approuver"
+    },
+    {
+      "date": "2026-12-19T13:19:40.997Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation exacte, texte stocke, pas de bout en bout"
+    },
+    {
+      "date": "2026-12-19T13:19:54.267Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 22.4 s"
+    },
+    {
+      "date": "2026-12-19T13:24:50.759Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (23.3 s) en 244 s"
+    },
+    {
+      "date": "2026-12-19T13:34:19.923Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-19T13:34:34.060Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.9 s"
+    },
+    {
+      "date": "2026-12-19T13:38:51.627Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.8 s) en 250 s"
+    },
+    {
+      "date": "2026-12-19T13:39:06.733Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

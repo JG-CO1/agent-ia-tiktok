@@ -7,6 +7,11 @@ improve-animations
 find-animation-opportunities
 Claude
 Anthropic
+WhatsApp
+Telegram
+ConnectChats
+Meta
+Ryze
 brag
 OpenTV
 owlr

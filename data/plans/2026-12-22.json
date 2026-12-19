@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-22",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "ConnectChats : demander à Claude ce que tu as raté dans tes groupes WhatsApp",
+      "angle": "Plugin MIT/AGPL (332 étoiles, créé le 03/12, actif le 18/12) : tu relies WhatsApp, Telegram ou Slack, tu choisis les discussions partagées, et l'assistant retrouve une décision noyée dans un groupe. Limite honnête : chiffrement au repos, pas de bout en bout.",
+      "sources": ["https://github.com/ConnectChats/ConnectChats"],
+      "scores": { "interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Problème que tout le monde connaît (groupes de discussion illisibles), résultat montrable dès la 1re image."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Idée de service : audit de publicités Meta pour petits commerces avec les skills meta-ads",
+      "angle": "Skills MIT (280 étoiles) qui travaillent sur des exports : repérer les pubs fatiguées, les audiences qui se chevauchent, lire un test A/B. Idée à tester auprès de petits commerces ; aucun revenu promis ; éditeur Ryze AI mentionné.",
+      "sources": ["https://github.com/Ryze-AI-Adgent/meta-ads-skills"],
+      "scores": { "interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 3, "explicable_60s": 4, "fiabilite": 4 },
+      "pourquoi": "Idée de service concrète ; dépôt créé le 03/12 (< 21 jours). Écarter si le sens ne se prouve pas."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude Conjectures : Anthropic publie des centaines de pistes de découvertes en biologie",
+      "angle": "Annonce du 17/12/2026 : catalogue ouvert de candidats de découvertes issus de données publiques de génomique, et jusqu'à 100 M$ de financement pour les tester. Ce sont des conjectures, pas des découvertes confirmées.",
+      "sources": ["https://www.anthropic.com/conjectures"],
+      "scores": { "interet_fr": 4, "nouveaute": 5, "utilite": 2, "viralite": 4, "explicable_60s": 4, "fiabilite": 5 },
+      "pourquoi": "Seule actu Anthropic visible pour le grand public de la semaine (source primaire, 17/12)."
+    }
+  ],
+  "reserve": [
+    "nexu-io/opentv, PaperDraw, icode-dive, cinematic-city : déjà produits",
+    "Ryze-AI-Adgent/google-analytics-mcp : 2e idée business possible"
+  ]
+}
