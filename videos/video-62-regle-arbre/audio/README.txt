@@ -1,0 +1,3 @@
+Voix : ElevenLabs (voix d'homme de config/chaine.json).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : arbres/bombe-bille, arbres/bombe-pscht, arbres/carillon, arbres/chute-branche, arbres/coeur, arbres/corbeaux, arbres/craquement, arbres/echelle, arbres/feuilles, arbres/lumiere-feuilles, arbres/metre, arbres/montee, arbres/nuit-hiver, arbres/pas-givre, arbres/pop-bourgeon, arbres/porte, arbres/ruban, arbres/rumeur, arbres/scie, arbres/sting, arbres/tampon, arbres/toux, arbres/valise, arbres/vent-hiver, arbres/whoosh, conte/carillon, conte/coeur
