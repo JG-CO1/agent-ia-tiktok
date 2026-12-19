@@ -1,5 +1,6 @@
-/** « Règle n°15 — les mèches blanches (lot 30 B) » — préparation (SQUELETTE à remplacer par l'agent de monde). */
+/** « Règle n°15 » (meches) — préparation : instants RÉELS des mots (piste audio) pour l'histoire, les plans et les sons. */
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import { preparerConte } from "../lib";
+import { completer, type DonneesM } from "./histoire";
 
-export const preparer = (r: RecitBlocs, m: Minutage) => preparerConte(r, m, { habitants: () => [], evenements: () => ({}) });
+export const preparer = (r: RecitBlocs, m: Minutage): DonneesM => completer(preparerConte(r, m, { habitants: () => [], evenements: () => ({}) }), r, m);

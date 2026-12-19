@@ -1,0 +1,517 @@
+{
+ "titre": "Dans cette ville, tout le monde a un ticket coupe-file… sauf moi 🎫😤😂",
+ "duree_s": 78.72,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 203,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La boulangerie",
+   "debut_s": 0,
+   "fin_s": 8.28,
+   "texte": "Bonjour ! Une baguette, s'il vous plaît. Pardon ! Ticket doré ! Ticket doré, priorité absolue ! Monsieur Bernard, vous attendez.",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Bonjour ! Une baguette, s'il vous plaît.",
+     "debut_s": 0.09,
+     "fin_s": 2.17
+    },
+    {
+     "qui": "dore",
+     "texte": "Pardon ! Ticket doré !",
+     "debut_s": 1.99,
+     "fin_s": 4.07
+    },
+    {
+     "qui": "boulangere",
+     "texte": "Ticket doré, priorité absolue ! Monsieur Bernard, vous attendez.",
+     "debut_s": 3.94,
+     "fin_s": 8.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 1.93,
+     "image": "« Bonjour ! Une baguette… » La grand-rue de Ticketville, la boulangerie jaune : Bernard, premier au comptoir, tout content"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 1.93,
+     "duree_s": 1.95,
+     "image": "« Pardon ! Ticket doré ! » L'homme doré déboule (whoosh), se glisse devant Bernard et brandit son ticket : DING"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 3.88,
+     "duree_s": 2.38,
+     "image": "« Ticket doré, priorité absolue ! » La boulangère tend la baguette à l'homme doré, devant Bernard"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 6.26,
+     "duree_s": 1.95,
+     "image": "« Monsieur Bernard, vous attendez. » Bernard, dépité ; la boulangère le montre du doigt"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le chien",
+   "debut_s": 8.28,
+   "fin_s": 15.71,
+   "texte": "Bon. À moi ? Non. Le chien a un ticket doré. Et la mouette aussi. Le chien aussi ?! Il ne sait même pas lire !",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Bon. À moi ?",
+     "debut_s": 8.28,
+     "fin_s": 9.65
+    },
+    {
+     "qui": "boulangere",
+     "texte": "Non. Le chien a un ticket doré. Et la mouette aussi.",
+     "debut_s": 9.52,
+     "fin_s": 13.15
+    },
+    {
+     "qui": "bernard",
+     "texte": "Le chien aussi ?! Il ne sait même pas lire !",
+     "debut_s": 12.98,
+     "fin_s": 15.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 8.22,
+     "duree_s": 2.09,
+     "image": "« Bon. À moi ? » Bernard s'avance, plein d'espoir ; contrechamp depuis le comptoir, la rue derrière lui"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 10.31,
+     "duree_s": 2.61,
+     "image": "« Non. Le chien a un ticket doré. » Le gros chien roux se glisse devant lui, le ticket dans la gueule (DING)… la mouette se pose sur sa tête (DING)"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 12.92,
+     "duree_s": 2.73,
+     "image": "« Le chien aussi ?! Il ne sait même pas lire ! » Bernard explose, montre le chien du doigt"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La mairie",
+   "debut_s": 15.71,
+   "fin_s": 24.7,
+   "texte": "Bonjour, je viens pour ma carte d'identité. Ticket ? Non ? Alors le bébé passe avant vous. Et sa tétine aussi. Il n'a même pas de prénom ! Ni de dents !",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Bonjour, je viens pour ma carte d'identité.",
+     "debut_s": 15.71,
+     "fin_s": 18.28
+    },
+    {
+     "qui": "agente",
+     "texte": "Ticket ? Non ? Alors le bébé passe avant vous. Et sa tétine aussi.",
+     "debut_s": 18.15,
+     "fin_s": 22.21
+    },
+    {
+     "qui": "bernard",
+     "texte": "Il n'a même pas de prénom ! Ni de dents !",
+     "debut_s": 22.11,
+     "fin_s": 24.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 15.65,
+     "duree_s": 2.44,
+     "image": "« Bonjour, je viens pour ma carte d'identité. » La mairie : damier, colonnes, horloge, le guichet ÉTAT CIVIL"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 18.09,
+     "duree_s": 1.63,
+     "image": "« Ticket ? Non ? » L'agente aux grosses lunettes, tampon à la main"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 19.72,
+     "duree_s": 2.33,
+     "image": "« Alors le bébé passe avant vous. Et sa tétine aussi. » La poussette roule toute seule et passe devant ; la tétine saute sur le comptoir (DING)"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 22.05,
+     "duree_s": 1.7,
+     "image": "« Il n'a même pas de prénom ! » Bernard furieux, le doigt sur le bébé"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 23.75,
+     "duree_s": 0.89,
+     "image": "GROS PLAN (gag) « Ni de dents ! » Le bébé éclate de rire : gencives"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "L'hôpital",
+   "debut_s": 24.7,
+   "fin_s": 33.92,
+   "texte": "Au secours ! J'ai une casserole coincée sur la tête ! C'est urgent ! Monsieur Pigeon ? Ticket doré ? Cabinet numéro un ! Et ses quarante cousins ! UN PIGEON ?!",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Au secours ! J'ai une casserole coincée sur la tête ! C'est urgent !",
+     "debut_s": 24.7,
+     "fin_s": 28.34
+    },
+    {
+     "qui": "infirmiere",
+     "texte": "Monsieur Pigeon ? Ticket doré ? Cabinet numéro un ! Et ses quarante cousins !",
+     "debut_s": 28.25,
+     "fin_s": 32.81
+    },
+    {
+     "qui": "bernard",
+     "texte": "UN PIGEON ?!",
+     "debut_s": 32.63,
+     "fin_s": 33.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 24.64,
+     "duree_s": 1.2,
+     "image": "« Au secours ! » Bernard déboule dans la salle d'attente, casserole coincée sur la tête"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 25.85,
+     "duree_s": 2.35,
+     "image": "« J'ai une casserole coincée sur la tête ! » Il tape dessus : BONG ; « C'est urgent ! »"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 28.19,
+     "duree_s": 0.92,
+     "image": "« Monsieur Pigeon ? » L'infirmière appelle ; l'écran affiche PIGEON"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 29.11,
+     "duree_s": 0.78,
+     "image": "GROS PLAN (gag) « Ticket doré ? » Monsieur Pigeon, sur sa chaise, montre son ticket (DING)"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 29.89,
+     "duree_s": 1.32,
+     "image": "« Cabinet numéro un ! » Monsieur Pigeon saute de sa chaise et file au cabinet, en passant devant Bernard"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 31.21,
+     "duree_s": 1.36,
+     "image": "« Et ses quarante cousins ! » La nuée entre par la fenêtre et passe au-dessus de Bernard, plié en deux"
+    },
+    {
+     "id": "s3p7",
+     "debut_s": 32.57,
+     "duree_s": 1.29,
+     "image": "« UN PIGEON ?! » Bernard, plumes sur la casserole, bras au ciel (coup de zoom)"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "L'escargot",
+   "debut_s": 33.92,
+   "fin_s": 46.35,
+   "texte": "Allez, allez, allez… Patience. Monsieur Escargot est prioritaire. Re-pardon ! Ticket doré, édition limitée ! Encore vous ?! Déguisé en mariée ?! Et j'ai invité toute la noce !",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Allez, allez, allez…",
+     "debut_s": 33.92,
+     "fin_s": 35.86
+    },
+    {
+     "qui": "infirmiere",
+     "texte": "Patience. Monsieur Escargot est prioritaire.",
+     "debut_s": 35.8,
+     "fin_s": 38.8
+    },
+    {
+     "qui": "dore",
+     "texte": "Re-pardon ! Ticket doré, édition limitée !",
+     "debut_s": 38.84,
+     "fin_s": 42.19
+    },
+    {
+     "qui": "bernard",
+     "texte": "Encore vous ?! Déguisé en mariée ?!",
+     "debut_s": 42.02,
+     "fin_s": 44.45
+    },
+    {
+     "qui": "dore",
+     "texte": "Et j'ai invité toute la noce !",
+     "debut_s": 44.32,
+     "fin_s": 46.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 33.86,
+     "duree_s": 1.88,
+     "image": "« Allez, allez, allez… » Bernard trépigne ; devant lui, un gros escargot avance (ticket doré planté sur la coquille)"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 35.74,
+     "duree_s": 3.04,
+     "image": "« Patience. Monsieur Escargot est prioritaire. » L'infirmière ; l'escargot s'endort en plein milieu (Zzz, DING)"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 38.78,
+     "duree_s": 1.11,
+     "image": "« Re-pardon ! » L'homme doré revient… déguisé en MARIÉE, en courant"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 39.89,
+     "duree_s": 2.07,
+     "image": "« Ticket doré, édition limitée ! » Le GRAND ticket brandi (gros DING)"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 41.96,
+     "duree_s": 2.3,
+     "image": "« Encore vous ?! Déguisé en mariée ?! » Bernard face à la mariée"
+    },
+    {
+     "id": "s4p6",
+     "debut_s": 44.26,
+     "duree_s": 2.03,
+     "image": "« Et j'ai invité toute la noce ! » La noce entre en file indienne (cloches, confettis) et repousse Bernard au bout"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Il craque",
+   "debut_s": 46.35,
+   "fin_s": 52.06,
+   "texte": "Trois heures ! J'attends depuis trois heures pour une baguette ! MAIS QUI EST LE DERNIER DANS CETTE VILLE ?!",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Trois heures ! J'attends depuis trois heures pour une baguette !",
+     "debut_s": 46.35,
+     "fin_s": 49.84
+    },
+    {
+     "qui": "bernard",
+     "texte": "MAIS QUI EST LE DERNIER DANS CETTE VILLE ?!",
+     "debut_s": 49.75,
+     "fin_s": 51.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 46.29,
+     "duree_s": 1.04,
+     "image": "« Trois heures ! » Retour à la boulangerie : une file immense (la mariée, le chien et la mouette, le bébé, les pigeons, l'escargot, la noce)… Bernard tout au bout ; l'horloge s'emballe"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 47.33,
+     "duree_s": 2.37,
+     "image": "« J'attends depuis trois heures pour une baguette ! » Bernard, le dernier"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 49.69,
+     "duree_s": 0.71,
+     "image": "« MAIS… » Il bondit : la casserole saute au-dessus de sa tête (coup de zoom)"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 50.4,
+     "duree_s": 1.59,
+     "image": "« … QUI EST LE DERNIER DANS CETTE VILLE ?! » Toute la file se retourne et le montre du doigt (coup de zoom sur « ville »)"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La plainte",
+   "debut_s": 52.06,
+   "fin_s": 65.75,
+   "texte": "Je viens porter plainte ! Tout le monde passe devant moi ! Ah, monsieur Bernard ! On vous attendait. Félicitations : vous êtes notre nouveau guichet officiel. Priorité absolue ! Le quoi ? Bonjour, guichet ! Une baguette, s'il vous plaît.",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Je viens porter plainte ! Tout le monde passe devant moi !",
+     "debut_s": 52.06,
+     "fin_s": 54.84
+    },
+    {
+     "qui": "directrice",
+     "texte": "Ah, monsieur Bernard ! On vous attendait. Félicitations : vous êtes notre nouveau guichet officiel. Priorité absolue !",
+     "debut_s": 54.75,
+     "fin_s": 62.5
+    },
+    {
+     "qui": "bernard",
+     "texte": "Le quoi ?",
+     "debut_s": 62.37,
+     "fin_s": 63.38
+    },
+    {
+     "qui": "dore",
+     "texte": "Bonjour, guichet ! Une baguette, s'il vous plaît.",
+     "debut_s": 63.38,
+     "fin_s": 65.67
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 52,
+     "duree_s": 2.7,
+     "image": "« Je viens porter plainte ! » Le hall du CENTRE ADMINISTRATIF ; Bernard entre à grands pas"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 54.69,
+     "duree_s": 2.62,
+     "image": "« Ah, monsieur Bernard ! On vous attendait. » La directrice, bras ouverts"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 57.31,
+     "duree_s": 2.19,
+     "image": "« Félicitations ! » Roulement de tambour, confettis ; la directrice applaudit"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 59.51,
+     "duree_s": 1.13,
+     "image": "« … notre nouveau guichet officiel. » Le guichet se referme autour de lui ; le panneau s'allume : GUICHET HUMAIN — PRIORITÉ ABSOLUE (fanfare)"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 60.64,
+     "duree_s": 1.66,
+     "image": "« Priorité absolue ! » Le gros tampon officiel : BAM sur le comptoir"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 62.31,
+     "duree_s": 1.02,
+     "image": "« Le quoi ? » Toute la ville entre en courant et fait la queue devant LUI"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 63.32,
+     "duree_s": 2.36,
+     "image": "« Bonjour, guichet ! Une baguette, s'il vous plaît. » La mariée, première de la file (DING)"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "La fuite",
+   "debut_s": 65.75,
+   "fin_s": 77.89,
+   "texte": "Non, non, non ! Je m'en vais ! Adieu, Ticketville ! Sortie de la ville ? Prenez un ticket ! Vous êtes le numéro neuf mille ! Même pour partir, je dois attendre ?! Et toi, qui t'a déjà doublé dans une file ?",
+   "repliques": [
+    {
+     "qui": "bernard",
+     "texte": "Non, non, non ! Je m'en vais ! Adieu, Ticketville !",
+     "debut_s": 65.75,
+     "fin_s": 69.38
+    },
+    {
+     "qui": "agente",
+     "texte": "Sortie de la ville ? Prenez un ticket ! Vous êtes le numéro neuf mille !",
+     "debut_s": 69.34,
+     "fin_s": 73.33
+    },
+    {
+     "qui": "bernard",
+     "texte": "Même pour partir, je dois attendre ?!",
+     "debut_s": 73.2,
+     "fin_s": 75.13
+    },
+    {
+     "qui": "bernard",
+     "texte": "Et toi, qui t'a déjà doublé dans une file ?",
+     "debut_s": 75.27,
+     "fin_s": 77.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 65.69,
+     "duree_s": 2.34,
+     "image": "« Non, non, non ! Je m'en vais ! » Il s'enfuit dans la grand-rue (sirène) ; toute la ville lui court après"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 68.02,
+     "duree_s": 1.26,
+     "image": "« Adieu, Ticketville ! » Le panneau SORTIE DE TICKETVILLE, l'arche… et une file immense"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 69.28,
+     "duree_s": 2.48,
+     "image": "« Sortie de la ville ? Prenez un ticket ! » L'agente de la sortie ; le distributeur crache le ticket N° 9000 (crrr)"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 71.76,
+     "duree_s": 1.38,
+     "image": "« Vous êtes le numéro neuf mille ! » La file à perte de vue ; l'écran passe au numéro suivant (ding) ; la ville le double et passe l'arche"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 73.14,
+     "duree_s": 2.07,
+     "image": "« Même pour partir, je dois attendre ?! » À genoux, le ticket N° 9000 à la main (trombone triste)"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 75.21,
+     "duree_s": 3.48,
+     "image": "« Et toi, qui t'a déjà doublé dans une file ? » Bernard se tourne vers nous (plan moyen)"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui t'a déjà doublé dans une file ?"
+}
