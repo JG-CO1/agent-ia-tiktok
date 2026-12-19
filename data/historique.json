@@ -2464,6 +2464,27 @@
         "permalien": "https://www.instagram.com/reel/DhHxYzzBQUw/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-19-2-skill-seekers-docs-en-skill-service",
+      "date": "2026-12-19T13:00:00+01:00",
+      "titre": "Transforme une doc en skill pour Claude : idée de service",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Skill Seekers : transformer une documentation en skill, idée de service à tester",
+      "sources": [
+        "https://github.com/yusufkaraaslan/Skill_Seekers"
+      ],
+      "youtube": {
+        "id": "OxMmPkbD_TU",
+        "url": "https://youtube.com/shorts/OxMmPkbD_TU",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18049854608838208",
+        "permalien": "https://www.instagram.com/reel/DhIaXmmQo1O/",
+        "statut": "publie"
+      }
     }
   ]
 }
