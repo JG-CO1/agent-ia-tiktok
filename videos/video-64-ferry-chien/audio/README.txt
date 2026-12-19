@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narratrice, matelote, capitaine ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/vent, conte/coeur, conte/corne, ferry/aboiement, ferry/bouee, ferry/bourdon, ferry/cloche, ferry/coeur, ferry/coque, ferry/corne, ferry/glisse, ferry/griffes, ferry/manette, ferry/mer, ferry/montee, ferry/moteur, ferry/mouette, ferry/plongeon, ferry/port, ferry/porte, ferry/proj-off, ferry/proj-on, ferry/queue, ferry/ralenti, ferry/remous, ferry/saut, ferry/sting, ferry/talkie, ferry/vague, ferry/vent

@@ -13,7 +13,10 @@ O = "output"
 
 
 def a() -> None:
-    raise SystemExit("miniature A : à définir après le rendu du monde ferry")
+    # Lina, les yeux embués, le museau du chien noir contre elle (scène 6) ; le texte reprend le panneau de l'accroche, sans la médaille.
+    fabriquer(f"{S}/ferry-chien/miniature-brut-1.png", f"{O}/video_A_bateau/miniature.jpg",
+              "NE PAS TOUCHER", y=470, taille=210, couleur=JAUNE, coupe=["NE PAS", "TOUCHER"],
+              recadrage=(0.42, 0.62, 1.2), vignette=(0.3, 0.7, 0.6), etal=(1.2, 1.45, 1.3))
 
 
 def b() -> None:

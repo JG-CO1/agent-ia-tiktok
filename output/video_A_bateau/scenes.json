@@ -1,0 +1,456 @@
+{
+ "titre": "Dans ce ferry de nuit, personne n'a le droit de toucher le chien noir… sauf moi",
+ "duree_s": 85.8,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 257,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 6.55,
+   "texte": "Dans ce ferry de nuit, un chien noir monte seul à bord, chaque soir. Personne n'a le droit de le toucher.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Dans ce ferry de nuit, un chien noir monte seul à bord, chaque soir. Personne n'a le droit de le toucher.",
+     "debut_s": 0.15,
+     "fin_s": 6.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.16,
+     "image": "ACCROCHE : le quai de nuit, le ferry illuminé ; le chien noir, seul, marche vers la passerelle d'embarquement"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.16,
+     "duree_s": 2.48,
+     "image": "Le panneau du quai « FERRY DE NUIT — NE PAS TOUCHER LE CHIEN » au premier plan ; derrière, le chien monte seul la passerelle ; corne de brume"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.64,
+     "duree_s": 1.84,
+     "image": "À bord, sur la coursive bâbord : un passager se plaque contre la paroi pour laisser passer le chien"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le chien",
+   "debut_s": 6.55,
+   "fin_s": 10.5,
+   "texte": "Il n'a pas de maître. Il s'assoit toujours à l'arrière, face à la mer.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Il n'a pas de maître. Il s'assoit toujours à l'arrière, face à la mer.",
+     "debut_s": 6.55,
+     "fin_s": 10.49
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.49,
+     "duree_s": 1.26,
+     "image": "Le ferry de nuit en pleine mer, plan large extérieur : sillage d'écume, lune derrière, salon éclairé"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 7.75,
+     "duree_s": 2.69,
+     "image": "Le chien traverse le pont arrière et s'assoit à sa place, face au sillage ; la caméra passe derrière lui : contre-jour sur le chemin de lune"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Six ans",
+   "debut_s": 10.5,
+   "fin_s": 16.97,
+   "texte": "Moi, je n'avais pas repris ce ferry depuis six ans, depuis la nuit où je suis tombée à l'eau. Je n'en garde aucun souvenir.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Moi, je n'avais pas repris ce ferry depuis six ans, depuis la nuit où je suis tombée à l'eau. Je n'en garde aucun souvenir.",
+     "debut_s": 10.5,
+     "fin_s": 16.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 10.44,
+     "duree_s": 2.81,
+     "image": "La porte étanche s'ouvre : Lina (ciré jaune, bonnet bleu, tresses, sac rouge) sort, traverse le pont et s'agrippe à la rambarde"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 13.25,
+     "duree_s": 1.81,
+     "image": "Plongée au-dessus de la rambarde : l'eau noire qui file contre la coque, l'écume"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 15.07,
+     "duree_s": 1.84,
+     "image": "« Je n'en garde aucun souvenir » : elle recule, les mains sur la bouche ; au fond, le chien se retourne"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Il me suit",
+   "debut_s": 16.97,
+   "fin_s": 26.29,
+   "texte": "Ce soir, le chien ne regarde pas la mer. Il me regarde, moi. Il me suit partout. Ne le touche pas, petite ! Il ne se laisse toucher par personne.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Ce soir, le chien ne regarde pas la mer. Il me regarde, moi. Il me suit partout.",
+     "debut_s": 16.97,
+     "fin_s": 22.77
+    },
+    {
+     "qui": "matelote",
+     "texte": "Ne le touche pas, petite ! Il ne se laisse toucher par personne.",
+     "debut_s": 22.73,
+     "fin_s": 26.23
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 16.91,
+     "duree_s": 2.74,
+     "image": "Le chien s'est levé et se tourne vers Lina, pas vers la mer"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.65,
+     "duree_s": 1.63,
+     "image": "Il la regarde, elle : le vieux chien noir au museau gris, de face, en pied"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 21.28,
+     "duree_s": 1.39,
+     "image": "Il la suit partout sur le pont ; elle se retourne : il est là"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 22.67,
+     "duree_s": 3.56,
+     "image": "La matelote (vareuse rayée, gilet orange, bonnet rouge) arrive, bras tendu : « Ne le touche pas, petite ! Il ne se laisse toucher par personne. »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Minuit",
+   "debut_s": 26.29,
+   "fin_s": 37.42,
+   "texte": "À minuit, le ferry s'arrête en pleine mer. Le chien court à la rambarde et aboie une fois. Projecteur ! Éclairez l'eau ! Le projecteur balaie les vagues. Ils cherchent quelque chose.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "À minuit, le ferry s'arrête en pleine mer. Le chien court à la rambarde et aboie une fois.",
+     "debut_s": 26.29,
+     "fin_s": 31.64
+    },
+    {
+     "qui": "capitaine",
+     "texte": "Projecteur ! Éclairez l'eau !",
+     "debut_s": 31.56,
+     "fin_s": 33.72
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Le projecteur balaie les vagues. Ils cherchent quelque chose.",
+     "debut_s": 33.76,
+     "fin_s": 37.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 26.23,
+     "duree_s": 2.7,
+     "image": "À la passerelle, l'horloge passe à 00:00 ; le capitaine (barbe blanche, casquette) ramène la manette des moteurs"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 28.93,
+     "duree_s": 2.56,
+     "image": "Le chien court à la rambarde arrière et aboie UNE fois vers la mer noire (la caméra s'approche)"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 31.5,
+     "duree_s": 2.2,
+     "image": "« Projecteur ! Éclairez l'eau ! » : le capitaine au micro, dans la lueur verte et ambre de la passerelle"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 33.7,
+     "duree_s": 1.96,
+     "image": "Le grand projecteur s'allume : son faisceau blanc-bleu balaie les vagues"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 35.66,
+     "duree_s": 1.69,
+     "image": "Les passagers à la rambarde, silencieux : ils cherchent quelque chose"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La vague",
+   "debut_s": 37.42,
+   "fin_s": 50.74,
+   "texte": "Une vague frappe la coque, je glisse… le chien se jette sur moi et attrape ma manche. Je le touche. Sur son vieux collier, une médaille au feutre : « Si tu me trouves, ramène-moi à Lina. » C'est mon écriture.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Une vague frappe la coque, je glisse… le chien se jette sur moi et attrape ma manche.",
+     "debut_s": 37.42,
+     "fin_s": 42.77
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Je le touche. Sur son vieux collier, une médaille au feutre : « Si tu me trouves, ramène-moi à Lina. » C'est mon écriture.",
+     "debut_s": 42.87,
+     "fin_s": 50.59
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 37.36,
+     "duree_s": 1.56,
+     "image": "Une vague frappe la coque bâbord : gerbe d'eau par-dessus la rambarde"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 38.91,
+     "duree_s": 2.56,
+     "image": "Lina glisse sur le pont mouillé vers la rambarde ; le chien se jette sur elle"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 41.47,
+     "duree_s": 2.53,
+     "image": "Il attrape sa manche dans sa gueule et la retient ; elle pose la main sur sa tête : elle le touche"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 44,
+     "duree_s": 2.63,
+     "image": "Le vieux collier rouge ; ses doigts trouvent une médaille dorée"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 46.62,
+     "duree_s": 2.56,
+     "image": "GROS PLAN : la médaille, au feutre d'une écriture d'enfant : « SI TU ME TROUVES, RAMÈNE-MOI À LINA »"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 49.18,
+     "duree_s": 2.46,
+     "image": "« C'est mon écriture. » GROS PLAN sur le visage de Lina, choc, les yeux qui s'embuent (STING) ; la matelote commence à raconter"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Il y a six ans",
+   "debut_s": 50.74,
+   "fin_s": 65.57,
+   "texte": "Il y a six ans, une petite fille est tombée ici. Son chien a sauté et l'a tenue hors de l'eau jusqu'au projecteur. Le courant l'a emporté. On l'a retrouvé sur l'île. Depuis, il revient chaque nuit, ici, pour qu'on éclaire la mer. Il te cherche encore.",
+   "repliques": [
+    {
+     "qui": "matelote",
+     "texte": "Il y a six ans, une petite fille est tombée ici. Son chien a sauté et l'a tenue hors de l'eau jusqu'au projecteur.",
+     "debut_s": 50.74,
+     "fin_s": 56.91
+    },
+    {
+     "qui": "matelote",
+     "texte": "Le courant l'a emporté. On l'a retrouvé sur l'île. Depuis, il revient chaque nuit, ici, pour qu'on éclaire la mer. Il te cherche encore.",
+     "debut_s": 56.87,
+     "fin_s": 65.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 51.64,
+     "duree_s": 1.74,
+     "image": "FLASH-BACK, il y a six ans : la petite Lina en ciré jaune, penchée sur la rambarde, tombe à l'eau"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 53.38,
+     "duree_s": 2.11,
+     "image": "Pilote, jeune et tout noir, saute par-dessus la rambarde ; dans l'eau noire, il la tient par la capuche"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 55.5,
+     "duree_s": 2.8,
+     "image": "Le faisceau du projecteur les trouve sur l'eau ; puis le courant emporte le chien, une bouée orange tombe près de la petite"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 58.29,
+     "duree_s": 1.48,
+     "image": "À l'aube, sur la petite plage de l'île au phare, le jeune chien couché, trempé, épuisé"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 59.77,
+     "duree_s": 2.59,
+     "image": "Une autre nuit : le chien noir monte seul la passerelle du ferry, le quai désert"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 62.37,
+     "duree_s": 1.41,
+     "image": "Chaque nuit, seul à la rambarde arrière, pendant que le faisceau balaie la mer"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 63.77,
+     "duree_s": 1.74,
+     "image": "« Il te cherche encore. » Lina serre le chien dans ses bras, en larmes"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Pilote",
+   "debut_s": 65.57,
+   "fin_s": 77.68,
+   "texte": "On m'avait dit qu'il vivait dans une ferme. Je murmure : Pilote. Il remue la queue. Pour la première fois en six ans, il n'aboie pas. Éteignez le projecteur. Il a fini son service.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "On m'avait dit qu'il vivait dans une ferme. Je murmure : Pilote.",
+     "debut_s": 65.57,
+     "fin_s": 69.96
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Il remue la queue. Pour la première fois en six ans, il n'aboie pas.",
+     "debut_s": 70.11,
+     "fin_s": 74.43
+    },
+    {
+     "qui": "capitaine",
+     "texte": "Éteignez le projecteur. Il a fini son service.",
+     "debut_s": 74.56,
+     "fin_s": 77.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 65.51,
+     "duree_s": 2.3,
+     "image": "« On m'avait dit qu'il vivait dans une ferme. » La matelote se relève ; Lina, le chien contre elle"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 67.81,
+     "duree_s": 2.24,
+     "image": "« Je murmure : Pilote. » Elle se penche vers lui, de profil ; il lève la tête, oreilles dressées"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 70.05,
+     "duree_s": 1.26,
+     "image": "Il remue la queue, qui tapote le pont"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 71.31,
+     "duree_s": 3.19,
+     "image": "Il pose la tête contre elle ; il n'aboie pas ; les passagers sourient"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 74.5,
+     "duree_s": 1.41,
+     "image": "« Éteignez le projecteur. » Le faisceau s'éteint au-dessus de la mer"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 75.9,
+     "duree_s": 1.72,
+     "image": "« Il a fini son service. » Le capitaine sourit dans la passerelle"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Ensemble",
+   "debut_s": 77.68,
+   "fin_s": 84.78,
+   "texte": "Maintenant, on traverse ensemble. À minuit, c'est moi qui le tiens. Et toi, tu aurais reconnu ton chien après six ans ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Maintenant, on traverse ensemble. À minuit, c'est moi qui le tiens.",
+     "debut_s": 77.68,
+     "fin_s": 81.48
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, tu aurais reconnu ton chien après six ans ?",
+     "debut_s": 81.54,
+     "fin_s": 84.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 77.62,
+     "duree_s": 1.85,
+     "image": "Le ferry repart dans la nuit vers l'île au phare, le projecteur éteint, la lune"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 79.48,
+     "duree_s": 2,
+     "image": "À l'arrière, Lina assise à la place du chien, le bras autour de lui, face au sillage"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 81.48,
+     "duree_s": 1.63,
+     "image": "« Et toi… » La caméra s'élève derrière eux : le pont, le salon éclairé, la mer"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 83.11,
+     "duree_s": 2.67,
+     "image": "Plan large final : le ferry et son sillage dans la nuit, l'île au phare au loin"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu aurais reconnu ton chien après six ans ?"
+}
