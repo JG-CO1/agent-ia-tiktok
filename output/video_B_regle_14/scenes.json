@@ -1,0 +1,446 @@
+{
+ "titre": "Règle n°14 de la ville : un arbre par habitant… si ton arbre meurt, tu dois partir",
+ "duree_s": 83.78,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 229,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 7.96,
+   "texte": "Règle n°14 de la ville : à ta naissance, on plante ton arbre devant ta maison. Si ton arbre meurt, tu dois quitter la ville.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Règle n°14 de la ville : à ta naissance, on plante ton arbre devant ta maison. Si ton arbre meurt, tu dois quitter la ville.",
+     "debut_s": 0.16,
+     "fin_s": 7.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.2,
+     "image": "« Règle n°14 de la ville » (accroche) : l'avenue grise en pente, givrée ; une inspectrice trace une grande croix rouge sur un arbre mort ; le panneau « RÈGLE N°14 »"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.2,
+     "duree_s": 3.04,
+     "image": "« À ta naissance, on plante ton arbre devant ta maison » : un père à genoux plante le petit arbre du nouveau-né ; la mère tient le bébé"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 5.24,
+     "duree_s": 2.66,
+     "image": "« Si ton arbre meurt, tu dois quitter la ville » : la famille du n°7 descend l'avenue, valises à la main, devant l'arbre barré de rouge"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Les inspectrices",
+   "debut_s": 7.96,
+   "fin_s": 21.48,
+   "texte": "Chaque hiver, les inspectrices des arbres passent avec leur bombe de peinture rouge. Arbre quarante-deux : conforme. Arbre quarante-trois : croix rouge ! Une croix rouge, et le lendemain, une valise t'attend devant ta porte.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Chaque hiver, les inspectrices des arbres passent avec leur bombe de peinture rouge.",
+     "debut_s": 7.96,
+     "fin_s": 12.47
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Arbre quarante-deux : conforme. Arbre quarante-trois : croix rouge !",
+     "debut_s": 12.43,
+     "fin_s": 17.48
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Une croix rouge, et le lendemain, une valise t'attend devant ta porte.",
+     "debut_s": 17.44,
+     "fin_s": 21.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 7.9,
+     "duree_s": 2.29,
+     "image": "« Chaque hiver, les inspectrices des arbres… » : les deux inspectrices (manteaux vert bouteille, chapeaux ronds) remontent le trottoir"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 10.18,
+     "duree_s": 2.19,
+     "image": "« … passent avec leur bombe de peinture rouge » : elle secoue sa bombe en marchant"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 12.37,
+     "duree_s": 2.51,
+     "image": "« Arbre quarante-deux : conforme » : le mètre-ruban jusqu'au tronc ; le tampon « CONFORME » sur la plaque"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 14.89,
+     "duree_s": 2.5,
+     "image": "« Arbre quarante-trois : croix rouge ! » : la bombe trace la croix sur le tronc ; la famille du n°43 sur le seuil"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 17.38,
+     "duree_s": 1.9,
+     "image": "« Une croix rouge, et le lendemain… » : la famille du n°43 devant l'arbre barré ; les inspectrices s'éloignent"
+    },
+    {
+     "id": "s2p6",
+     "debut_s": 19.29,
+     "duree_s": 2.13,
+     "image": "« … une valise t'attend devant ta porte » : la valise tombe sur le seuil, devant la porte du n°43"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Deux arbres",
+   "debut_s": 21.48,
+   "fin_s": 29.98,
+   "texte": "Devant chez nous, il y a deux arbres. Celui de papa, un chêne immense. Et le mien, un petit érable qui n'a jamais tenu debout tout seul.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Devant chez nous, il y a deux arbres. Celui de papa, un chêne immense. Et le mien, un petit érable qui n'a jamais tenu debout tout seul.",
+     "debut_s": 21.48,
+     "fin_s": 29.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 21.42,
+     "duree_s": 2.06,
+     "image": "« Devant chez nous, il y a deux arbres » : la maison n°12 (façade vert sauge, porte jaune) ; le chêne immense et le petit érable ; papa et son fils"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 23.48,
+     "duree_s": 2.51,
+     "image": "« Celui de papa, un chêne immense » : contre-plongée sur le chêne ; papa pose la main sur l'écorce et lève les yeux"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 25.99,
+     "duree_s": 1.68,
+     "image": "« Et le mien, un petit érable » : le fils près de son petit érable"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 27.67,
+     "duree_s": 2.26,
+     "image": "« … qui n'a jamais tenu debout tout seul » (plan serré) : les tuteurs et les cordes qui tiennent l'érable ; la moufle du fils sur une corde"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "En plein hiver",
+   "debut_s": 29.98,
+   "fin_s": 37.37,
+   "texte": "Cet hiver, mon érable s'est couvert de feuilles. En plein hiver. Et le chêne de papa perdait ses branches, une par une.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Cet hiver, mon érable s'est couvert de feuilles. En plein hiver. Et le chêne de papa perdait ses branches, une par une.",
+     "debut_s": 29.98,
+     "fin_s": 37.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 29.92,
+     "duree_s": 2.21,
+     "image": "« Cet hiver, mon érable s'est couvert de feuilles » : les feuilles rouges apparaissent sur les branches nues ; le fils lève les yeux, ébahi"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 32.13,
+     "duree_s": 2.13,
+     "image": "« En plein hiver » : vue large ; dans l'avenue grise, un seul arbre rouge ; les voisins s'arrêtent"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 34.27,
+     "duree_s": 3.05,
+     "image": "« Et le chêne de papa perdait ses branches, une à une » : une grosse branche craque et tombe près de papa, puis une autre ; givre qui gicle"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "L'échelle",
+   "debut_s": 37.37,
+   "fin_s": 45.96,
+   "texte": "Papa toussait. Papa maigrissait. Et chaque nuit, j'entendais une échelle contre le chêne. Va te coucher, fiston. Ce n'est rien.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Papa toussait. Papa maigrissait. Et chaque nuit, j'entendais une échelle contre le chêne.",
+     "debut_s": 37.37,
+     "fin_s": 43.33
+    },
+    {
+     "qui": "papa",
+     "texte": "Va te coucher, fiston. Ce n'est rien.",
+     "debut_s": 43.35,
+     "fin_s": 45.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 37.31,
+     "duree_s": 1.37,
+     "image": "« Papa toussait » : au portail, papa tousse dans son poing ; le fils le regarde"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 38.69,
+     "duree_s": 1.45,
+     "image": "« Papa maigrissait » : la cuisine ; papa, amaigri, repousse son assiette ; le fils en face"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 40.13,
+     "duree_s": 1.37,
+     "image": "« Et chaque nuit, j'entendais… » : la nuit ; le fils à la fenêtre de sa chambre, inquiet, regarde dehors"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 41.51,
+     "duree_s": 1.78,
+     "image": "« … une échelle contre le chêne » : vue large de nuit ; l'échelle contre le chêne, la lanterne en haut, papa qui grimpe"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 43.29,
+     "duree_s": 2.61,
+     "image": "« Va te coucher, fiston. Ce n'est rien. » : vu de la fenêtre (plongée) : au pied de l'échelle, papa lève sa lanterne et les yeux"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La croix",
+   "debut_s": 45.96,
+   "fin_s": 53.44,
+   "texte": "Arbre numéro douze. Ce chêne est presque mort, monsieur. Elle a tracé une croix rouge. Sur l'arbre de papa.",
+   "repliques": [
+    {
+     "qui": "inspectrice",
+     "texte": "Arbre numéro douze. Ce chêne est presque mort, monsieur.",
+     "debut_s": 45.96,
+     "fin_s": 49.86
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Elle a tracé une croix rouge. Sur l'arbre de papa.",
+     "debut_s": 49.92,
+     "fin_s": 53.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 45.9,
+     "duree_s": 1.75,
+     "image": "« Arbre numéro douze » : les inspectrices entrent dans le jardin ; papa amaigri et son fils devant le chêne"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 47.65,
+     "duree_s": 2.21,
+     "image": "« Ce chêne est presque mort, monsieur » : l'inspectrice face à papa ; derrière, le chêne dégarni"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 49.86,
+     "duree_s": 1.83,
+     "image": "« Elle a tracé une croix rouge » (plan serré) : la bombe trace la croix sur l'écorce du chêne"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 51.69,
+     "duree_s": 1.7,
+     "image": "« Sur l'arbre de papa » : large ; papa et son fils seuls devant le chêne barré de rouge ; les inspectrices s'en vont"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La greffe",
+   "debut_s": 53.44,
+   "fin_s": 69.78,
+   "texte": "Cette nuit-là, je l'ai suivi. Papa sciait une branche de son chêne… et la greffait sur mon érable. Tu es né trop tôt. Ton arbre n'avait pas de racines. Alors depuis douze ans, je lui donne mes branches. Toutes les feuilles de mon arbre… c'étaient les siennes.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Cette nuit-là, je l'ai suivi. Papa sciait une branche de son chêne… et la greffait sur mon érable.",
+     "debut_s": 53.44,
+     "fin_s": 59.32
+    },
+    {
+     "qui": "papa",
+     "texte": "Tu es né trop tôt. Ton arbre n'avait pas de racines. Alors depuis douze ans, je lui donne mes branches.",
+     "debut_s": 59.48,
+     "fin_s": 66.05
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Toutes les feuilles de mon arbre… c'étaient les siennes.",
+     "debut_s": 66.39,
+     "fin_s": 69.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 53.38,
+     "duree_s": 1.9,
+     "image": "« Cette nuit-là, je l'ai suivi » : papa traverse le jardin avec sa lanterne et sa scie ; le fils sort par la porte jaune et le suit"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 55.29,
+     "duree_s": 2.1,
+     "image": "« Papa sciait une branche de son chêne… » : en haut de l'échelle, à la lanterne, il scie un rameau de son propre chêne"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 57.38,
+     "duree_s": 2.04,
+     "image": "« … et la greffait sur mon érable » : il ligature la branche sur l'érable avec un ruban ; le fils, caché, regarde"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 59.42,
+     "duree_s": 1.49,
+     "image": "« Tu es né trop tôt, mon fils » : papa se retourne vers son fils (plan à deux, la lanterne au sol)"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 60.91,
+     "duree_s": 2.1,
+     "image": "Souvenir doré : « Ton arbre n'avait pas de racines » : papa jeune plante un minuscule érable sans racines ; à la fenêtre, un berceau"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 63,
+     "duree_s": 1.45,
+     "image": "Souvenir doré : « Alors depuis douze ans… » : papa greffe une branche de son chêne sur l'érable ; l'enfant de cinq ans regarde"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 64.45,
+     "duree_s": 1.89,
+     "image": "« … je lui donne mes branches » : retour à la nuit ; papa, la main sur l'érable, et son fils (plan à deux)"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 66.33,
+     "duree_s": 1.87,
+     "image": "« Toutes les feuilles de mon arbre… » : contre-plongée ; les feuilles de l'érable s'illuminent une à une"
+    },
+    {
+     "id": "s7p9",
+     "debut_s": 68.2,
+     "duree_s": 1.52,
+     "image": "« … c'étaient les siennes » (gros plan) : le fils, en larmes, lève les yeux ; derrière lui, l'érable rouge illuminé"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Ce soir",
+   "debut_s": 69.78,
+   "fin_s": 82.75,
+   "texte": "Ce soir, c'est moi qui monte à l'échelle. Une branche de mon érable pour son chêne. Chaque nuit. Tu survivras à la règle n°15 ? Abonne-toi, rendez-vous demain. Et toi, tu donnerais une branche de ton arbre à qui ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ce soir, c'est moi qui monte à l'échelle. Une branche de mon érable pour son chêne. Chaque nuit.",
+     "debut_s": 69.78,
+     "fin_s": 75.21
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Tu survivras à la règle n°15 ? Abonne-toi, rendez-vous demain.",
+     "debut_s": 75.32,
+     "fin_s": 79.37
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, tu donnerais une branche de ton arbre à qui ?",
+     "debut_s": 79.43,
+     "fin_s": 82.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 69.72,
+     "duree_s": 2.21,
+     "image": "« Ce soir, c'est moi qui monte à l'échelle » : le fils grimpe ; papa, amaigri, tient la lanterne en bas"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 71.93,
+     "duree_s": 2.21,
+     "image": "« Une branche de mon érable pour son chêne » : en haut de l'échelle, il greffe le rameau rouge sur le chêne et noue le ruban"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 74.14,
+     "duree_s": 1.11,
+     "image": "« Chaque nuit » (plan serré) : sur le chêne, à côté du rameau rouge, un bourgeon éclot"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 75.26,
+     "duree_s": 2.16,
+     "image": "« Tu survivras à la règle n°15 ? » : sur la place, de nuit, l'affiche « RÈGLE N°15 / DEMAIN »"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 77.42,
+     "duree_s": 3.1,
+     "image": "« Abonne-toi, rendez-vous demain » : plan calme ; l'affiche « RÈGLE N°15 / DEMAIN » en haut de l'image, le pavé vide en bas"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 80.51,
+     "duree_s": 0.99,
+     "image": "« Et toi, tu donnerais une branche… » : père et fils côte à côte sous les deux arbres liés par les greffes"
+    },
+    {
+     "id": "s8p7",
+     "debut_s": 81.51,
+     "duree_s": 2.25,
+     "image": "« … de ton arbre, à qui ? » : vue large ; le chêne et l'érable liés par les greffes ; père et fils au pied, la lanterne"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu donnerais une branche de ton arbre à qui ?",
+ "appel_abonnement": "Tu survivras à la règle n°15 ? Abonne-toi, rendez-vous demain."
+}
