@@ -191,8 +191,21 @@
     ],
     "commentaire_epingle": "Quelle découverte tu aimerais voir confirmée ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 125,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/125",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "bKftC0J2RoQ",
+      "url": "https://youtube.com/shorts/bKftC0J2RoQ",
+      "statut": "programme",
+      "verifie_le": "2026-12-19T13:42:16.198Z",
+      "programme_pour": "2026-12-22T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-19T13:17:30.000Z",
@@ -263,6 +276,16 @@
       "date": "2026-12-19T13:39:14.206Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-19T13:41:44.147Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/125"
+    },
+    {
+      "date": "2026-12-19T13:42:16.198Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-22T19:00:00+01:00"
     }
   ]
 }

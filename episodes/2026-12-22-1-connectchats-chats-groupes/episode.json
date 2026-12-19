@@ -197,8 +197,21 @@
     ],
     "commentaire_epingle": "Quel groupe tu aimerais résumer en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 123,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/123",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "nLMWsP1Xhok",
+      "url": "https://youtube.com/shorts/nLMWsP1Xhok",
+      "statut": "programme",
+      "verifie_le": "2026-12-19T13:40:50.142Z",
+      "programme_pour": "2026-12-22T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-19T13:17:09.305Z",
@@ -274,6 +287,16 @@
       "date": "2026-12-19T13:39:06.733Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-19T13:40:48.614Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/123"
+    },
+    {
+      "date": "2026-12-19T13:40:50.142Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-22T09:00:00+01:00"
     }
   ]
 }
