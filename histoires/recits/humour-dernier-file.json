@@ -1,0 +1,299 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "file",
+  "episode": "humour-dernier-file",
+  "id": "humour-dernier-file",
+  "titre": "DANS CETTE VILLE, TOUT LE MONDE A UN TICKET COUPE-FILE… SAUF MOI",
+  "publication": {
+    "titre": "Dans cette ville, tout le monde a un ticket coupe-file… sauf moi 🎫😤😂",
+    "bio": [
+      "Dans ma ville, tout le monde a un ticket doré coupe-file, et tout le monde passe devant moi : la boulangerie, la mairie, l'hôpital 🎫",
+      "Un bébé, un pigeon, un escargot… alors j'ai voulu porter plainte, et ça s'est encore pire passé 😤😂"
+    ],
+    "question": "Et toi, qui t'a déjà doublé dans une file ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Sketch",
+      "#FileDAttente",
+      "#SaufMoi"
+    ]
+  },
+  "twist": "Sketch absurde : à TICKETVILLE, tout le monde a un ticket doré coupe-file, sauf Bernard, toujours dernier. Boulangerie : un homme au ticket doré passe devant, puis un chien. Mairie : un bébé en poussette. Hôpital (casserole coincée sur la tête) : un pigeon. Escargot interminable, l'homme au ticket doré qui revient déguisé. Bernard craque : « MAIS QUI EST LE DERNIER DANS CETTE VILLE ?! » Il va porter plainte au centre administratif : il est devenu le GUICHET HUMAIN officiel, toute la ville fait la queue derrière lui (panneau « GUICHET HUMAIN — PRIORITÉ ABSOLUE »). Il s'enfuit, la ville le suit ; à la sortie de la ville, une file : « Même pour partir, je dois attendre ?! »",
+  "cloture": "Et toi, qui t'a déjà doublé dans une file ?",
+  "appel_abonne": false,
+  "queue": 1.3,
+  "mots_jaunes": [
+    "doré",
+    "ticket",
+    "guichet",
+    "pigeon",
+    "bébé",
+    "escargot"
+  ],
+  "mots_rouges": [
+    "dernier",
+    "attendre",
+    "plainte"
+  ],
+  "voix_persos": {
+    "bernard": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.18,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "dore": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.18,
+      "stabilite": 0.45,
+      "style": 0.5
+    },
+    "boulangere": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.18,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "agente": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.18,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "infirmiere": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.18,
+      "stabilite": 0.45,
+      "style": 0.45
+    },
+    "directrice": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.15,
+      "stabilite": 0.45,
+      "style": 0.5
+    }
+  },
+  "habillage": {
+    "accroche": {
+      "haut": "DANS CETTE VILLE, TOUT LE MONDE",
+      "regle": "A UN TICKET COUPE-FILE… SAUF MOI",
+      "rouge": [
+        "SAUF",
+        "MOI"
+      ],
+      "jusqua": {
+        "scene": 1,
+        "mot": 0
+      }
+    },
+    "lieu": {
+      "nom": "TICKETVILLE",
+      "sous_titre": "ici, tout le monde passe avant toi"
+    },
+    "sous_titres": "groupes",
+    "punch": true,
+    "mots_geants": [
+      "doré",
+      "pigeon",
+      "dernier",
+      "guichet"
+    ],
+    "effets": [],
+    "jours": []
+  },
+  "acceleration": 1.13,
+  "scenes": [
+    {
+      "titre": "La boulangerie",
+      "texte": "Bonjour ! Une baguette, s'il vous plaît. Pardon ! Ticket doré ! Ticket doré, priorité absolue ! Monsieur Bernard, vous attendez.",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Bonjour ! Une baguette, s'il vous plaît.",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "dore",
+          "texte": "Pardon ! Ticket doré !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "boulangere",
+          "texte": "Ticket doré, priorité absolue ! Monsieur Bernard, vous attendez.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le chien",
+      "texte": "Bon. À moi ? Non. Le chien a un ticket doré. Et la mouette aussi. Le chien aussi ?! Il ne sait même pas lire !",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Bon. À moi ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "boulangere",
+          "texte": "Non. Le chien a un ticket doré. Et la mouette aussi.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "bernard",
+          "texte": "Le chien aussi ?! Il ne sait même pas lire !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "La mairie",
+      "texte": "Bonjour, je viens pour ma carte d'identité. Ticket ? Non ? Alors le bébé passe avant vous. Et sa tétine aussi. Il n'a même pas de prénom ! Ni de dents !",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Bonjour, je viens pour ma carte d'identité.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "agente",
+          "texte": "Ticket ? Non ? Alors le bébé passe avant vous. Et sa tétine aussi.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "bernard",
+          "texte": "Il n'a même pas de prénom ! Ni de dents !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "L'hôpital",
+      "texte": "Au secours ! J'ai une casserole coincée sur la tête ! C'est urgent ! Monsieur Pigeon ? Ticket doré ? Cabinet numéro un ! Et ses quarante cousins ! UN PIGEON ?!",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Au secours ! J'ai une casserole coincée sur la tête ! C'est urgent !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "infirmiere",
+          "texte": "Monsieur Pigeon ? Ticket doré ? Cabinet numéro un ! Et ses quarante cousins !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "bernard",
+          "texte": "UN PIGEON ?!",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "L'escargot",
+      "texte": "Allez, allez, allez… Patience. Monsieur Escargot est prioritaire. Re-pardon ! Ticket doré, édition limitée ! Encore vous ?! Déguisé en mariée ?! Et j'ai invité toute la noce !",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Allez, allez, allez…",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "infirmiere",
+          "texte": "Patience. Monsieur Escargot est prioritaire.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "dore",
+          "texte": "Re-pardon ! Ticket doré, édition limitée !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "bernard",
+          "texte": "Encore vous ?! Déguisé en mariée ?!",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "dore",
+          "texte": "Et j'ai invité toute la noce !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Il craque",
+      "texte": "Trois heures ! J'attends depuis trois heures pour une baguette ! MAIS QUI EST LE DERNIER DANS CETTE VILLE ?!",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Trois heures ! J'attends depuis trois heures pour une baguette !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "bernard",
+          "texte": "MAIS QUI EST LE DERNIER DANS CETTE VILLE ?!",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La plainte",
+      "texte": "Je viens porter plainte ! Tout le monde passe devant moi ! Ah, monsieur Bernard ! On vous attendait. Félicitations : vous êtes notre nouveau guichet officiel. Priorité absolue ! Le quoi ? Bonjour, guichet ! Une baguette, s'il vous plaît.",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Je viens porter plainte ! Tout le monde passe devant moi !",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "directrice",
+          "texte": "Ah, monsieur Bernard ! On vous attendait. Félicitations : vous êtes notre nouveau guichet officiel. Priorité absolue !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "bernard",
+          "texte": "Le quoi ?",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "dore",
+          "texte": "Bonjour, guichet ! Une baguette, s'il vous plaît.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La fuite",
+      "texte": "Non, non, non ! Je m'en vais ! Adieu, Ticketville ! Sortie de la ville ? Prenez un ticket ! Vous êtes le numéro neuf mille ! Même pour partir, je dois attendre ?! Et toi, qui t'a déjà doublé dans une file ?",
+      "repliques": [
+        {
+          "qui": "bernard",
+          "texte": "Non, non, non ! Je m'en vais ! Adieu, Ticketville !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "agente",
+          "texte": "Sortie de la ville ? Prenez un ticket ! Vous êtes le numéro neuf mille !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "bernard",
+          "texte": "Même pour partir, je dois attendre ?!",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "bernard",
+          "texte": "Et toi, qui t'a déjà doublé dans une file ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

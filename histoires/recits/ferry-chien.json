@@ -1,0 +1,212 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "ferry",
+  "episode": "ferry-chien",
+  "id": "ferry-chien",
+  "titre": "DANS CE FERRY DE NUIT, PERSONNE N'A LE DROIT DE TOUCHER LE CHIEN NOIR",
+  "publication": {
+    "titre": "Dans ce ferry de nuit, personne n'a le droit de toucher le chien noir… sauf moi",
+    "bio": [
+      "Dans ce ferry de nuit, un chien noir monte à bord tout seul chaque soir, et personne n'a le droit de le toucher.",
+      "À minuit, il aboie vers la mer et le capitaine allume le projecteur… cette nuit, il m'a attrapé la manche."
+    ],
+    "question": "Et toi, tu aurais reconnu ton chien après six ans ?",
+    "rappel": "Règle n°16 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Chien",
+      "#Storytime",
+      "#Ferry",
+      "#InThisTown"
+    ]
+  },
+  "twist": "Un chien noir monte seul chaque soir sur le ferry de nuit et personne n'a le droit de le toucher. Lina (12 ans, narratrice) reprend ce ferry pour la première fois depuis six ans : à six ans, elle est tombée à l'eau la nuit, elle n'en garde aucun souvenir. Le chien la suit partout. À minuit, au milieu de la mer, il aboie une fois et le capitaine fait balayer l'eau au projecteur. Une vague, Lina glisse, le chien la retient par la manche ; sur son collier, une médaille écrite au feutre par une enfant : « Si tu me trouves, ramène-moi à Lina. » C'est son écriture. La matelote révèle : son chien Pilote a sauté derrière elle et l'a tenue hors de l'eau jusqu'au projecteur ; le courant l'a emporté, on l'a retrouvé trois jours plus tard sur l'île, et depuis il revient chaque nuit à cet endroit pour qu'on éclaire la mer : il la cherche encore. On lui avait dit qu'il vivait dans une ferme. Elle dit son nom ; pour la première fois en six ans il n'aboie pas ; le capitaine éteint le projecteur. Pas de parent dans l'histoire.",
+  "cloture": "Et toi, tu aurais reconnu ton chien après six ans ?",
+  "appel_abonne": false,
+  "queue": 1.5,
+  "mots_jaunes": [
+    "chien",
+    "Pilote",
+    "Lina",
+    "projecteur",
+    "médaille",
+    "collier",
+    "ferry"
+  ],
+  "mots_rouges": [
+    "toucher",
+    "minuit",
+    "tombée",
+    "aboie",
+    "glisse"
+  ],
+  "voix_persos": {
+    "narratrice": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.12,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "matelote": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.1,
+      "stabilite": 0.45,
+      "style": 0.4
+    },
+    "capitaine": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.02,
+      "stabilite": 0.5,
+      "style": 0.35
+    }
+  },
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans ce ferry de nuit, un chien noir monte seul à bord, chaque soir. Personne n'a le droit de le toucher.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Dans ce ferry de nuit, un chien noir monte seul à bord, chaque soir. Personne n'a le droit de le toucher.",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Le chien",
+      "texte": "Il n'a pas de maître. Il s'assoit toujours à l'arrière, face à la mer.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Il n'a pas de maître. Il s'assoit toujours à l'arrière, face à la mer.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Six ans",
+      "texte": "Moi, je n'avais pas repris ce ferry depuis six ans, depuis la nuit où je suis tombée à l'eau. Je n'en garde aucun souvenir.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Moi, je n'avais pas repris ce ferry depuis six ans, depuis la nuit où je suis tombée à l'eau. Je n'en garde aucun souvenir.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Il me suit",
+      "texte": "Ce soir, le chien ne regarde pas la mer. Il me regarde, moi. Il me suit partout. Ne le touche pas, petite ! Il ne se laisse toucher par personne.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Ce soir, le chien ne regarde pas la mer. Il me regarde, moi. Il me suit partout.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "matelote",
+          "texte": "Ne le touche pas, petite ! Il ne se laisse toucher par personne.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Minuit",
+      "texte": "À minuit, le ferry s'arrête en pleine mer. Le chien court à la rambarde et aboie une fois. Projecteur ! Éclairez l'eau ! Le projecteur balaie les vagues. Ils cherchent quelque chose.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "À minuit, le ferry s'arrête en pleine mer. Le chien court à la rambarde et aboie une fois.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "capitaine",
+          "texte": "Projecteur ! Éclairez l'eau !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Le projecteur balaie les vagues. Ils cherchent quelque chose.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La vague",
+      "texte": "Une vague frappe la coque, je glisse… le chien se jette sur moi et attrape ma manche. Je le touche. Sur son vieux collier, une médaille au feutre : « Si tu me trouves, ramène-moi à Lina. » C'est mon écriture.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Une vague frappe la coque, je glisse… le chien se jette sur moi et attrape ma manche.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Je le touche. Sur son vieux collier, une médaille au feutre : « Si tu me trouves, ramène-moi à Lina. » C'est mon écriture.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Il y a six ans",
+      "texte": "Il y a six ans, une petite fille est tombée ici. Son chien a sauté et l'a tenue hors de l'eau jusqu'au projecteur. Le courant l'a emporté. On l'a retrouvé sur l'île. Depuis, il revient chaque nuit, ici, pour qu'on éclaire la mer. Il te cherche encore.",
+      "repliques": [
+        {
+          "qui": "matelote",
+          "texte": "Il y a six ans, une petite fille est tombée ici. Son chien a sauté et l'a tenue hors de l'eau jusqu'au projecteur.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "matelote",
+          "texte": "Le courant l'a emporté. On l'a retrouvé sur l'île. Depuis, il revient chaque nuit, ici, pour qu'on éclaire la mer. Il te cherche encore.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Pilote",
+      "texte": "On m'avait dit qu'il vivait dans une ferme. Je murmure : Pilote. Il remue la queue. Pour la première fois en six ans, il n'aboie pas. Éteignez le projecteur. Il a fini son service.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "On m'avait dit qu'il vivait dans une ferme. Je murmure : Pilote.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Il remue la queue. Pour la première fois en six ans, il n'aboie pas.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "capitaine",
+          "texte": "Éteignez le projecteur. Il a fini son service.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Ensemble",
+      "texte": "Maintenant, on traverse ensemble. À minuit, c'est moi qui le tiens. Et toi, tu aurais reconnu ton chien après six ans ?",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Maintenant, on traverse ensemble. À minuit, c'est moi qui le tiens.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Et toi, tu aurais reconnu ton chien après six ans ?",
+          "pause_avant": 0.4
+        }
+      ]
+    }
+  ]
+}
