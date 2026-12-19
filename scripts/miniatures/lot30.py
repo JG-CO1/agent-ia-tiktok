@@ -24,7 +24,9 @@ def b() -> None:
 
 
 def c() -> None:
-    raise SystemExit("miniature C : image brute à choisir")
+    # Bernard craque dans la file (scène 6), un client en rouge le regarde, bouche bée ; le texte va sur le corps (haut du cadre trop court).
+    fabriquer(f"{S}/humour-dernier-file/miniature-brut-2b.png", f"{O}/video_C_dernier_de_la_file/miniature.jpg",
+              "TOUJOURS DERNIER", y=1290, taille=200, couleur=JAUNE, coupe=["TOUJOURS", "DERNIER"], vignette=(0.3, 0.7, 0.45))
 
 
 TOUT = {"A": a, "B": b, "C": c}
