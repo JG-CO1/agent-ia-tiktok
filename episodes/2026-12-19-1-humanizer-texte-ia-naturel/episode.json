@@ -233,7 +233,7 @@
     ],
     "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 112,
@@ -243,9 +243,9 @@
     "youtube": {
       "id": "bHuPAWhOO5g",
       "url": "https://youtube.com/shorts/bHuPAWhOO5g",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-19T07:15:00Z",
-      "verifie_le": "2026-12-17T19:29:59.043Z"
+      "verifie_le": "2026-12-19T08:00:59.104Z"
     },
     "tiktok": {
       "publish_id": "v_inbox_file~v2.7720909820311717910",
@@ -366,6 +366,11 @@
       "date": "2026-12-19T07:17:36.061Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-19T07:15:00Z) | TikTok : brouillon arrivé dans ta boîte de réception TikTok — ouvre l'app pour publier | Instagram : Reel publié https://www.instagram.com/reel/DhHxYzzBQUw/"
+    },
+    {
+      "date": "2026-12-19T08:00:59.104Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
