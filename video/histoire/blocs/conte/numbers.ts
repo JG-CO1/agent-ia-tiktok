@@ -20,6 +20,9 @@ export const EPS = 1e-4;
 
 export const NUM = (n: string) => `sfx/numbers/${n}.wav`;
 export const STEM = (n: string) => `sfx/numbers/stem-${n}.wav`;
+/** Consigne permanente (20/12/2026, Shorts et longues) : toute la musique « Numbers » passe par ce gain linéaire de 0,30 (environ 30 %),
+ *  jamais plus fort ; les voix restent nettement au-dessus. À appliquer à CHAQUE piste STEM(...) via { niveau: [[0, NIVEAU_MUSIQUE]] }. */
+export const NIVEAU_MUSIQUE = 0.3;
 /** Durée (s) d'un fichier généré (manifeste écrit par les scripts gen-sfx-*). */
 export const duree = (src: string) => (DUREES as Record<string, number>)[src] ?? 3;
 

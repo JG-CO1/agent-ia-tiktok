@@ -13,7 +13,7 @@
 import type { Minutage, PlanMinute, RecitBlocs } from "../../decoupage";
 import type { Son } from "../../minuit/sons";
 import type { PlanGen } from "../../types";
-import { STEM, chef, duree, lire, valides, type Pt } from "../numbers";
+import { NIVEAU_MUSIQUE, STEM, chef, duree, lire, valides, type Pt } from "../numbers";
 import { E, N } from "./histoire";
 
 const O = (n: string) => `sfx/meches/${n}.wav`;
@@ -35,13 +35,13 @@ export function sonsMeches(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   };
 
   // ---------------------------------------------------------------- Musique (discrète)
-  const NIV: Pt[] = [[0, 0.3]];
+  const NIV: Pt[] = [[0, NIVEAU_MUSIQUE]]; // gain musique 0,30 (consigne du 20/12/2026), appliqué à toutes les nappes
   const M = (stem: string, gain: number, pts: Pt[]) => c.piste(STEM(stem), gain, 0.6, (x) => lire(pts, x), { niveau: NIV });
   // un silence (coussin bas, jamais vide) juste avant « Ils sont blancs à cause de moi »
   const sil = (x: number) => (x > e.ilsP - 0.2 && x < e.sting + 0.3 ? 0.3 : 1);
   // coussin continu : nappe majeure (place, bus, casse-cou), mineure (Sacha, mesureuse, carnet, nuit), majeure de nouveau au matin
-  c.piste(STEM("pad-majeur"), 0.85, 0.6, (x) => lire([[0, 0.48], [e.s4 - 0.4, 0.46], [e.s4 + 0.8, 0], [e.matinP - 0.4, 0], [e.matinP + 0.8, 0.4], [e.s8, 0.5], [fin - 0.6, 0.6], [fin, 0.3]], x));
-  c.piste(STEM("pad"), 0.85, 0.6, (x) => lire([[e.s4 - 0.6, 0], [e.s4 + 0.5, 0.48], [e.s5, 0.5], [e.s6, 0.5], [e.s7, 0.52], [e.matinP, 0.45], [e.matinP + 1.0, 0.1], [e.s8 + 0.5, 0]], x) * sil(x));
+  c.piste(STEM("pad-majeur"), 0.85, 0.6, (x) => lire([[0, 0.48], [e.s4 - 0.4, 0.46], [e.s4 + 0.8, 0], [e.matinP - 0.4, 0], [e.matinP + 0.8, 0.4], [e.s8, 0.5], [fin - 0.6, 0.6], [fin, 0.3]], x), { niveau: NIV });
+  c.piste(STEM("pad"), 0.85, 0.6, (x) => lire([[e.s4 - 0.6, 0], [e.s4 + 0.5, 0.48], [e.s5, 0.5], [e.s6, 0.5], [e.s7, 0.52], [e.matinP, 0.45], [e.matinP + 1.0, 0.1], [e.s8 + 0.5, 0]], x) * sil(x), { niveau: NIV });
   M("arpege-majeur", 0.6, [[0, 0.14], [0.6, 0.22], [e.s2, 0.22], [e.s3 - 0.2, 0.16], [e.s3 + 0.5, 0]]);
   M("ticks", 0.5, [[0, 0], [0.4, 0.1], [e.s2, 0.14], [e.busP, 0.1], [e.s3, 0]]);
   M("arpege-rapide", 0.6, [[e.s3 - 0.2, 0], [e.s3 + 0.4, 0.14], [e.rienP, 0.22], [e.veloF, 0.24], [e.s4 - 0.1, 0.1], [e.s4 + 0.5, 0]]);

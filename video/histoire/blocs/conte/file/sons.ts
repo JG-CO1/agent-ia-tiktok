@@ -9,7 +9,7 @@
 import type { Minutage, PlanMinute, RecitBlocs } from "../../decoupage";
 import type { Son } from "../../minuit/sons";
 import type { PlanGen } from "../../types";
-import { STEM, chef, duree, lire, valides, type Pt } from "../numbers";
+import { NIVEAU_MUSIQUE, STEM, chef, duree, lire, valides, type Pt } from "../numbers";
 import { LIEU_S, R, dings, instantsDoubles, sceneA } from "./histoire";
 
 const O = (n: string) => `sfx/file/${n}.wav`;
@@ -54,13 +54,14 @@ export function sonsFile(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[],
   };
 
   // ---------------------------------------------------------------- Musique (très discrète, jamais de trou) et ambiances
-  const NIV: Pt[] = [[0, 0.16]];
+  const NIV: Pt[] = [[0, NIVEAU_MUSIQUE]]; // gain musique 0,30 (consigne du 20/12/2026 ; était 0,16), appliqué aussi à la nappe
   const M = (stem: string, gain: number, pts: Pt[]) => c.piste(STEM(stem), gain, 0.85, (x) => lire(pts, x), { niveau: NIV });
   const r0 = e.ferme7 - 1.5; // le roulement : la musique se retire
   const f0 = e.officiel; // la fanfare
   const t0 = e.meme - 0.1; // le trombone triste
   c.piste(STEM("pad-majeur"), 0.7, 0.7, (x) =>
     lire([[0, 0.45], [r0 - 0.3, 0.45], [r0, 0.16], [f0 + 1.6, 0.16], [f0 + 2.2, 0.42], [t0 - 0.3, 0.42], [t0, 0.18], [e.et8, 0.2], [e.et8 + 0.5, 0.35], [fin - 0.6, 0.35], [fin, 0.25]], x),
+    { niveau: NIV },
   );
   M("ticks", 0.8, [[0, 0.18], [S(5), 0.18], [S(5) + 0.2, 0.26], [e.mais - 0.2, 0.26], [e.mais, 0.12], [r0 - 0.3, 0.16], [r0, 0], [f0 + 2.2, 0], [f0 + 2.6, 0.16], [t0 - 0.3, 0.18], [t0, 0], [e.et8 + 0.5, 0], [e.et8 + 0.9, 0.12], [fin, 0.08]]);
   M("basse", 0.7, [[0, 0], [0.6, 0.14], [S(4), 0.18], [r0 - 0.3, 0.16], [r0, 0], [f0 + 2.2, 0], [f0 + 2.6, 0.16], [t0 - 0.3, 0.16], [t0, 0], [fin, 0]]);

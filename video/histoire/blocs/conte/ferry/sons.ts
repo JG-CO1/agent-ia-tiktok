@@ -11,7 +11,7 @@
 import type { Minutage, PlanMinute, RecitBlocs } from "../../decoupage";
 import type { Son } from "../../minuit/sons";
 import type { PlanGen } from "../../types";
-import { STEM, chef, duree, lire, valides, type Pt } from "../numbers";
+import { NIVEAU_MUSIQUE, STEM, chef, duree, lire, valides, type Pt } from "../numbers";
 import { C_, E, cut, lieu, projecteur, vitesse } from "./histoire";
 import { VITESSE } from "./monde";
 
@@ -49,7 +49,7 @@ export function sonsFerry(_r: RecitBlocs, m: Minutage, _p: PlanMinute<PlanGen>[]
   const calme1 = e.pilote8 - 0.02;
 
   // ---------------------------------------------------------------- Musique (discrète, jamais de silence complet)
-  const NIV: Pt[] = [[0, 0.3]];
+  const NIV: Pt[] = [[0, NIVEAU_MUSIQUE]]; // gain musique 0,30 (consigne du 20/12/2026)
   const M = (stem: string, gain: number, pts: Pt[]) => c.piste(STEM(stem), gain, 0.6, (u) => lire(pts, u), { niveau: NIV });
   M("pad", 0.85, [[0, 0.12], [0.5, 0.32], [s(2), 0.3], [s(3), 0.24], [e.minuit5, 0.18], [e.projOn, 0.12], [s(6) - 0.3, 0.1], [s(6) + 0.3, 0]]);
   M("arpege", 0.75, [[0, 0], [0.4, 0.24], [s(2) - 0.3, 0.2], [s(2) + 0.6, 0.06], [s(3), 0]]);

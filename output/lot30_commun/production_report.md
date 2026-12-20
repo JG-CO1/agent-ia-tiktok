@@ -26,7 +26,7 @@ Compteur de règles : 14 → **15** (`histoires/compteur-regles.txt`). La vidéo
 | Miniature (une seule) | « NE PAS TOUCHER » | « MA PREMIÈRE MÈCHE BLANCHE » | « TOUJOURS DERNIER » |
 | Rendu | fait et contrôlé | fait, 2 plans refaits, contrôlé | fait, 1 plan refait (20 déc.), contrôlé |
 | Voix | ElevenLabs, 3 voix | ElevenLabs, 3 voix | ElevenLabs, 6 voix |
-| Mixage | contrôlé (mesures) | contrôlé (mesures) | contrôlé (mesures) |
+| Mixage | musique à 0,30 (déjà le cas), contrôlé | remixé le 20 déc. (musique 0,30), contrôlé | remixé le 20 déc. (musique 0,30), contrôlé |
 | Miniature | faite, vérifiée | faite, vérifiée | faite, vérifiée |
 
 ### Fichiers de chaque vidéo
@@ -94,7 +94,8 @@ Outils :
 | Silence > 0,3 s sous −45 dB | aucun | aucun | aucun |
 | Intensité intégrée | −16,4 LUFS | −16,4 LUFS | −16,6 LUFS |
 | Crête | −3,1 dBFS | −3,9 dBFS | −4,0 dBFS |
-| Voix (médiane pendant les mots) | −16,5 dB | −16,2 dB | −17,9 dB |
+| Voix (médiane pendant les mots) | −16,5 dB | −16,3 dB | −17,9 dB |
+| Fond entre les répliques (≥ 0,3 s) | −31,8 dB | −37,6 dB | −24,8 dB (surtout bruitages) |
 | Transcription = script | oui (253/257 mots appariés) | oui (238/247) | oui (194/203) |
 | Avance des sous-titres sur la voix | 0,16 s (95 % < 0,21 s) | 0,16 s (95 % < 0,23 s) | 0,16 s (95 % < 0,24 s) |
 
@@ -113,6 +114,15 @@ L'avance de 0,16 s est voulue : le mot s'affiche juste avant d'être entendu (r�
   - aucun texte dans les 12 % du haut ni dans les 20 % du bas ;
   - rien de coupé ;
   - retournement non révélé.
+
+## Musique : gain 0,30 (consigne permanente du 20 décembre)
+
+- Toute la musique « Numbers » des trois vidéos passe par un seul gain linéaire de 0,30 : `NIVEAU_MUSIQUE` dans `video/histoire/blocs/conte/numbers.ts`, réutilisé par les prochains lots.
+- **A** était déjà à 0,30 partout : la piste son re-rendue est identique bit à bit, rien n'a changé.
+- **B** : deux nappes (`pad`, `pad-majeur`) échappaient au gain ; elles y passent maintenant. La musique est donc un peu plus basse.
+- **C** : la musique était à 0,16 et sa nappe `pad-majeur` échappait au gain ; tout passe maintenant par 0,30.
+- Pour B et C, seule la piste son a été re-rendue puis remontée sous les mêmes images (flux vidéo identique, vérifié par empreinte MD5). Contrôles refaits : intensité, crête, silences, voix au-dessus du fond, transcription = script, synchro des sous-titres (valeurs dans le tableau ci-dessus et dans les `controles.md`).
+- **À savoir** : la musique de ces vidéos est « Numbers », une composition originale synthétisée en local par ce projet (`src/audio/synth-numbers.ts`). Ce n'est pas l'enregistrement de TEMPOREX : aucun fichier de ce morceau n'existe dans le dépôt, et aucun n'a été téléchargé.
 
 ## Voix ElevenLabs (une voix distincte par personnage)
 
