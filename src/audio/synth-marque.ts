@@ -422,8 +422,9 @@ export function genererMelancolique() {
 
 // ------------------------------------------------------------------ Version 2 : RAPIDE (Fa majeur, 124 BPM)
 export const RAPIDE = { bpm: 124, mesures: 56 };
-export function genererRapide() {
-  const b = 60 / RAPIDE.bpm;
+/** `bpm` : 124 pour le fichier validé ; la boucle du moteur prend 403200/3250 ≈ 124,06 BPM pour durer exactement 3250 images (108,333 s). */
+export function genererRapide(bpm = RAPIDE.bpm) {
+  const b = 60 / bpm;
   const M = 4 * b;
   const N = Math.round(RAPIDE.mesures * M * SR);
   const mx = new Mix(N);
@@ -499,5 +500,5 @@ export function genererRapide() {
     // contre-chant pizzicato (sections B)
     if (sec === 2 || sec === 5) for (const d of [1, 3]) mx.add(marimba(c.s[2] + 12, 0.45), t0 + (d + 0.5) * b, 0.22, 0.45, 0.25);
   }
-  return { ...finir(mx, 0.45), N, bpm: RAPIDE.bpm, mesures: RAPIDE.mesures };
+  return { ...finir(mx, 0.45), N, bpm, mesures: RAPIDE.mesures };
 }

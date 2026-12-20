@@ -46,7 +46,7 @@ Lire `video/histoire/blocs/cinema.tsx`, puis `conte/bakoutoubo/Decor.tsx` et `pl
   - `toile.ts` (textures canvas : visages, panneaux, écrans) ;
   - `histoire.ts` (ce qui se passe à chaque instant ; pur, sans DOM) ;
   - `plans.ts` (caméras calées sur les MOTS) ;
-  - `sons.ts` (musique « Numbers » + bruitages) ;
+  - `sons.ts` (musique de marque + bruitages) ;
   - `mise.ts`.
 - Bruitages originaux :
   - `src/audio/synth-<nom>.ts` + `scripts/gen-sfx-<nom>.ts` → `video/public/sfx/<nom>/*.wav` ;
@@ -84,9 +84,10 @@ Ces fichiers et `numbers-durees.json` sont PARTAGÉS avec deux autres agents qui
 - Contenu :
   - aucun logo, aucune marque (ni compagnie aérienne réelle, ni constructeur automobile), aucun élément reconnaissable de Roblox / FiveM / GTA, aucun HUD ni menu de jeu ;
   - pas d'image ni de son externes : tout est procédural.
-- Musique « Numbers » :
-  - stems de `src/audio/synth-numbers.ts` (voir `conte/numbers.ts` et le `sons.ts` du monde de référence), avec ducking sous la voix ;
-  - jamais de silence complet : un coussin continu passe sous les respirations voulues.
+- Musique de MARQUE (validée le 20/12/2026, remplace « Numbers ») :
+  - un seul appel `musiqueMarque(c, "melancolique" | "rapide", courbe, { duck })` de `conte/marque.ts` (boucles
+    `video/public/musique/marque-*-boucle.wav`, synthèse `src/audio/synth-marque.ts`) ; « melancolique » pour A et B, « rapide » pour C ;
+  - jamais de silence complet : la `courbe` garde un coussin (≥ 0,25) sous les respirations voulues.
 - Bruitages originaux synthétisés : crête ≤ −3 dBFS ; les sons forts (klaxon, alarme, tampon, choc) plafonnés à 0,3–0,5 de volume.
 - Contrôle (TOUJOURS sous `flock` : un seul rendu à la fois sur la machine, que les deux autres agents utilisent aussi) :
   - commande : `flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts planche <id> <secondes|sNN|sNNpM> <nom>` ;
@@ -120,15 +121,16 @@ Ces fichiers et `numbers-durees.json` sont PARTAGÉS avec deux autres agents qui
 - À prévoir systématiquement : ambiance continue du lieu, pas (matière du sol), portes, impacts, chutes, whooshes de transition sur les
   coupes fortes, battements de cœur dans la tension, montées de tension, SILENCES STRATÉGIQUES (coussin très bas, jamais de vide), et
   un STING musical (accord original synthétisé) pile au moment du twist ; pour l'humour : effets comiques calés sur les réactions.
-- Mixage propre : la voix domine toujours (musique « Numbers » avec ducking, bruitages plafonnés), aucune crête > −3 dBFS.
+- Mixage propre : la voix domine toujours (musique de marque avec ducking, bruitages plafonnés), aucune crête > −3 dBFS.
 - Vise au moins 18 à 25 bruitages originaux par vidéo (synthèse dans `src/audio/synth-<nom>.ts`), dont 2 à 3 nappes d'ambiance en boucle.
 
 
 
 ## NOUVEAU (consigne permanente du 20/12/2026) — NIVEAU DE LA MUSIQUE
-Toute la musique « Numbers » passe par le gain linéaire `NIVEAU_MUSIQUE` (0,30) exporté par `conte/numbers.ts` : CHAQUE piste
-`c.piste(STEM(...), …)` reçoit `{ niveau: NIV }` avec `const NIV: Pt[] = [[0, NIVEAU_MUSIQUE]]` (voir `conte/meches/sons.ts`). Aucune
-nappe, aucun pad, aucun accent musical ne doit y échapper. Les voix restent nettement au-dessus. Les stings du twist sont des
+La musique de fond passe par le gain linéaire `NIVEAU_MUSIQUE` (0,30) exporté par `conte/numbers.ts`, appliqué automatiquement par
+`musiqueMarque()` (`conte/marque.ts`). Depuis le lot 31, c'est la musique de MARQUE (validée le 20/12/2026) qui remplace les stems
+« Numbers » : UNE seule piste par vidéo, version « melancolique » (A, B, vidéos longues) ou « rapide » (humour). Aucun autre pad ni
+accent musical en dehors d'elle. Les voix restent nettement au-dessus. Les stings du twist sont des
 bruitages (synth-<nom>), pas des stems.
 
 ## NOUVEAU — IMAGE BRUTE DE LA MINIATURE (UNE SEULE par vidéo)
@@ -197,8 +199,7 @@ pas sur les feuilles et la terre, branches qui craquent, ONDES de l'écorce (sci
 posée), éternuement lointain (synthèse, sans mot), porte de la maison, horloge de la cuisine, pluie fine/vent froid en S5, bombe de
 peinture (psssht), tronçonneuse au repos puis éteinte, chouette et grillons la nuit, course essoufflée sur les feuilles, battement de
 cœur S6, montée de tension, STING original (accord chaud) sur « Elle s'appelle Margot », SILENCE (coussin très bas) avant « Margot. »
-en S7, oiseaux du matin, carillon/vent doux à la fin. « Numbers » au gain 0,30 : mystérieuse (S1–S3), mélancolique (S4–S5), suspendue
-(S6), tendre et ample (S7).
+en S7, oiseaux du matin, carillon/vent doux à la fin. Musique de marque « melancolique » au gain 0,30 : entrée douce, coussin sous les silences de S6–S7, ample à la fin.
 
 ### Miniature (image brute)
 Gros plan de Margot, la joue et l'oreille collées contre l'écorce noueuse du grand chêne, yeux écarquillés et pleins de larmes, ondes
@@ -266,7 +267,7 @@ craquement de bois, vaisselle et vitres qui tintent : signature à chaque pas), 
 facteur, portail du cimetière qui grince, chant d'oiseau seul au cimetière, marteau et clous (S5), mètre ruban qui se déroule/claque, bip
 de l'appareil de l'inspectrice, battement de cœur S5–S6, montée de tension, STING original au franchissement de la ligne, porte de la
 cabane, feu de cheminée qui crépite, cartes qu'on déplie, SILENCE stratégique avant « Tu as grandi, bonhomme. », pas de papa sur la route,
-carillon doux à la fin. « Numbers » au gain 0,30 : curieuse (S1–S3), inquiète (S4–S5), suspendue (S6), tendre (S7).
+carillon doux à la fin. Musique de marque « melancolique » au gain 0,30, coussin sous le silence de S6.
 
 ### Miniature (image brute)
 Gros plan du narrateur (doudoune orange, bonnet à pompon) à la fenêtre de sa chambre, mains sur la vitre, bouche ouverte de terreur, et
@@ -327,7 +328,7 @@ grincements de chaises, chronomètre géant (tic-tac accéléré), genoux qui tr
 musique de chaises musicales ORIGINALE (quelques notes de manège qui s'arrêtent net), prise de catch (whoosh + impact + cloche de ring),
 tabouret qui vacille (grincement) et chute, avalanche de chaises dans la benne (fracas métallique et bois, en rafale), contravention qui se
 déroule (crrrrr de papier), roulement de tambour avant le twist, soupir d'extase (coussin doux), « tuuut » comique, petite fanfare finale.
-« Numbers » TRÈS discrète sous les voix, au gain 0,30.
+Musique de marque « rapide » TRÈS discrète sous les voix, au gain 0,30.
 
 ### Miniature (image brute)
 Gros plan de Lucien, visage décomposé (bouche grande ouverte, sourcils au plafond, sueur), TAMPON ROUGE « NON CONFORME » sur le front (le

@@ -135,12 +135,19 @@ accords staccato, cloche, nappe pendant la pause.
 - L'essai avec la version rapide, la plus chargée, a été transcrit automatiquement (ElevenLabs Scribe). La transcription reprend le
   texte du sketch mot pour mot.
 
-## Après validation
+## Validation et intégration (20/12/2026)
 
-Gabriel valide, puis on intègre :
-1. Brancher ces fichiers comme piste musicale par défaut du moteur :
-   - la version mélancolique pour les récits émotion et les règles ;
-   - la version rapide pour l'humour ;
-   - toujours au gain `NIVEAU_MUSIQUE` = 0,30, avec ducking sous la voix.
-2. Pour les vidéos longues, enchaîner la boucle parfaite (`--boucle`).
-3. Mettre à jour la consigne permanente sur la musique.
+Gabriel a validé les deux versions. Elles sont la musique **par défaut** de tous les Shorts et vidéos longues à partir du lot 31 :
+- version mélancolique : récits émotion (A), règles de la ville (B), vidéos longues ;
+- version rapide : humour (C) ;
+- toujours au gain `NIVEAU_MUSIQUE` = 0,30, avec ducking sous la voix : la voix reste nettement au-dessus.
+
+**Branchement dans le moteur**
+- `video/histoire/blocs/conte/marque.ts` : `musiqueMarque(c, "melancolique" | "rapide", courbe, { duck })` pose UNE piste au gain 0,30 ;
+  la `courbe` (0 à 1) dessine entrées, creux et fondu final, avec un coussin qui ne descend jamais à zéro.
+- Boucles du moteur, sans fondu, en nombre entier d'images à 30 i/s, pour un raccord exact quand la vidéo dépasse la boucle :
+  - `video/public/musique/marque-melancolique-boucle.wav` : 3 200 images (106,667 s), 72 BPM ;
+  - `video/public/musique/marque-rapide-boucle.wav` : 3 250 images (108,333 s), tempo ajusté à 403 200 / 3 250 ≈ 124,06 BPM
+    (au lieu de 124) pour tomber sur un nombre entier d'images ; l'écart (0,05 %) est inaudible.
+- Les fichiers validés (`marque-melancolique.wav`, `marque-rapide.wav` et leurs MP3) sont inchangés : le générateur les réécrit à
+  l'identique (empreintes md5 vérifiées).

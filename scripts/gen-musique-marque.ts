@@ -2,7 +2,9 @@
  * Génère la musique de marque (voir src/audio/synth-marque.ts) :
  *  - video/public/musique/marque-melancolique.wav et marque-rapide.wav (44,1 kHz, stéréo, 16 bits, fondus d'entrée et de sortie) ;
  *  - output/musique_marque/marque-melancolique.mp3 et marque-rapide.mp3 (192 kb/s, mêmes fichiers) ;
- *  - avec `--boucle <dossier>` : en plus, les boucles parfaites SANS fondu (marque-*-boucle.wav), pour l'enchaînement dans le moteur.
+ *  - video/public/musique/marque-*-boucle.wav : boucles parfaites SANS fondu, d'une durée d'un nombre entier d'images à 30 i/s (3200 et
+ *    3250 images), jouées par le moteur (video/histoire/blocs/conte/marque.ts) ; la boucle rapide est à 124,06 BPM au lieu de 124 (inaudible).
+ *  - avec `--boucle <dossier>` : copie de ces boucles dans un autre dossier (contrôles).
  * Usage : npx tsx scripts/gen-musique-marque.ts [--boucle <dossier>]
  */
 import fs from "node:fs";
@@ -48,8 +50,8 @@ function avecFondus(x: Float32Array, entree: number, sortie: number) {
 const iB = process.argv.indexOf("--boucle");
 const dossierBoucle = iB > 0 ? process.argv[iB + 1] : "";
 const versions = [
-  { nom: "marque-melancolique", gen: genererMelancolique, entree: 3, sortie: 5 },
-  { nom: "marque-rapide", gen: genererRapide, entree: 1.5, sortie: 4 },
+  { nom: "marque-melancolique", gen: genererMelancolique, boucle: genererMelancolique, entree: 3, sortie: 5 },
+  { nom: "marque-rapide", gen: () => genererRapide(), boucle: () => genererRapide(403200 / 3250), entree: 1.5, sortie: 4 },
 ];
 for (const v of versions) {
   const t = Date.now();
@@ -60,6 +62,9 @@ for (const v of versions) {
   const mp3 = path.resolve("output/musique_marque", `${v.nom}.mp3`);
   fs.mkdirSync(path.dirname(mp3), { recursive: true });
   execFileSync("ffmpeg", ["-v", "error", "-y", "-i", wav, "-c:a", "libmp3lame", "-b:a", "192k", mp3]);
-  if (dossierBoucle) ecrire(path.join(dossierBoucle, `${v.nom}-boucle.wav`), L, R);
+  const bo = v.boucle === v.gen ? { L, R, N } : v.boucle();
+  if (Math.abs(bo.N / SR * 30 - Math.round(bo.N / SR * 30)) > 0.01) throw new Error(`${v.nom} : boucle de ${bo.N / SR * 30} images (non entier)`);
+  ecrire(path.resolve("video/public/musique", `${v.nom}-boucle.wav`), bo.L, bo.R);
+  if (dossierBoucle) ecrire(path.join(dossierBoucle, `${v.nom}-boucle.wav`), bo.L, bo.R);
   console.log(`${v.nom} : ${bpm} BPM, ${mesures} mesures, ${(N / SR).toFixed(3)} s -> ${path.relative(".", wav)}, ${path.relative(".", mp3)} (${((Date.now() - t) / 1000).toFixed(1)} s de calcul)`);
 }
