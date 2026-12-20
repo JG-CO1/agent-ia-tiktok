@@ -2506,6 +2506,27 @@
         "permalien": "https://www.instagram.com/reel/DhI18fXB_ME/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-20-1-emil-kowalski-skills-animations-ui",
+      "date": "2026-12-20T09:00:00+01:00",
+      "titre": "Ce skill audite toutes les animations de ton appli",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "Les skills d'Emil Kowalski : auditer les animations d'une appli",
+      "sources": [
+        "https://github.com/emilkowalski/skills"
+      ],
+      "youtube": {
+        "id": "jF3euIbej54",
+        "url": "https://youtube.com/shorts/jF3euIbej54",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "17890949058503658",
+        "permalien": "https://www.instagram.com/reel/DhKV_I9BTq3/",
+        "statut": "publie"
+      }
     }
   ]
 }
