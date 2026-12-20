@@ -25,17 +25,26 @@
   },
   {
     "dossier": "videos/lot23/A_PLAGE|videos/lot23/VIDEO_A_PLAGE.mp4",
-    "statut": "a_envoyer"
+    "statut": "SEND_TO_USER_INBOX",
+    "titre": "Dans ma ville, il est interdit de tourner le dos à la mer… alors je me suis retourné",
+    "legende": "Dans ma ville, il est interdit de tourner le dos à la mer… alors je me suis retourné\n\nDans ma ville, au bord de la mer, personne n'a le droit de lui tourner le dos. Jamais. Mon père a disparu en mer il y a sept ans… jusqu'au soir où j'ai enfin regardé derrière moi.\nEt toi, pour qui tu te retournerais ?\nRègle n°10 de la ville demain sur la chaîne.\n#Plage #InThisTown #Storytime #Papa #roblox #histoire",
+    "publish_id": "v_inbox_file~v2.7721404955688617987",
+    "envoye_le": "2026-12-20T15:15:28.396Z"
   },
   {
     "dossier": "videos/lot12/VIDEO_B_REGLE3",
-    "statut": "a_envoyer",
+    "statut": "SEND_TO_USER_INBOX",
     "titre": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu",
-    "legende": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu\n\nDans ma ville, il est interdit de parler à la statue de la place, parce qu'elle apprend tout ce qu'on lui dit. Depuis que ma mère est partie, je lui parle chaque soir, et elle vient de me répondre avec une voix que je connais.\nEt toi, quelle phrase de ta mère aimerais-tu réentendre ?\n#InThisTown #Regle3 #Storytime #TwistFinal #Emotion #roblox #histoire"
+    "legende": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu\n\nDans ma ville, il est interdit de parler à la statue de la place, parce qu'elle apprend tout ce qu'on lui dit. Depuis que ma mère est partie, je lui parle chaque soir, et elle vient de me répondre avec une voix que je connais.\nEt toi, quelle phrase de ta mère aimerais-tu réentendre ?\n#InThisTown #Regle3 #Storytime #TwistFinal #Emotion #roblox #histoire",
+    "publish_id": "v_inbox_file~v2.7721405135419590678",
+    "envoye_le": "2026-12-20T15:16:21.631Z"
   },
   {
     "dossier": "videos/lot26/A_CIMETIERE|videos/lot26/video_A_cimetiere.mp4",
-    "statut": "a_envoyer"
+    "statut": "ERREUR",
+    "titre": "Dans ce cimetière, les morts peuvent refuser leur enterrement… ma mère a refusé le sien",
+    "legende": "Dans ce cimetière, les morts peuvent refuser leur enterrement… ma mère a refusé le sien\n\nDans ce cimetière, quand un mort refuse son enterrement, sa cloche sonne et la terre se referme toute seule. Ma mère a refusé le sien… et, la nuit, une deuxième cloche s'est mise à sonner au fond du cimetière.\nEt toi, tu aurais voulu savoir ?\nRègle n°12 de la ville demain sur la chaîne.\n#Cimetiere #InThisTown #Storytime #Maman #roblox #histoire",
+    "detail": "TikTok /v2/post/publish/inbox/video/init/ -> 400 spam_risk_too_many_pending_share spam_risk_too_many_pending_share (log_id 20261220151731F504E35919D187C19C26)"
   },
   {
     "dossier": "videos/lot15/VIDEO_ALLO_DOUDOU",
@@ -63,7 +72,9 @@
   },
   {
     "dossier": "videos/lot25/A_AEROPORT|videos/lot25/VIDEO_A_AEROPORT.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "Dans cet aéroport, ne réponds jamais à une annonce qui prononce ton prénom… j'ai répondu",
+    "legende": "Dans cet aéroport, ne réponds jamais à une annonce qui prononce ton prénom… j'ai répondu\n\nDans cet aéroport, si une annonce prononce ton prénom, il ne faut surtout pas répondre. Cette nuit, la voix qui m'appelait était celle de ma mère… et j'ai fini par répondre.\nEt toi, tu aurais répondu ?\nRègle n°11 de la ville demain sur la chaîne.\n#Aeroport #InThisTown #Storytime #Maman #roblox #histoire"
   },
   {
     "dossier": "videos/lot5/VIDEO_01_MONSTRE",
@@ -175,26 +186,38 @@
   },
   {
     "dossier": "videos/lot23/B_REGLE_9|videos/lot23/VIDEO_B_REGLE_9.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "Règle n°9 de la ville : chaque mensonge fait pousser une fleur sur ta tête",
+    "legende": "Règle n°9 de la ville : chaque mensonge fait pousser une fleur sur ta tête\n\nDans ma ville, chaque mensonge fait pousser une fleur sur ta tête. Ma mère cache un jardin entier sous son chapeau. J'avais honte d'elle… jusqu'à la nuit où je l'ai vue entrer dans ma chambre avec des ciseaux.\nEt toi, combien de fleurs pousseraient sur ta tête ?\nRègle n°10 demain : abonne-toi pour devenir habitant de la ville.\n#Regle9 #InThisTown #Storytime #Maman #roblox #histoire"
   },
   {
     "dossier": "videos/lot23/C_COMMISSARIAT|videos/lot23/VIDEO_C_COMMISSARIAT.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "LE COMMISSARIAT DES TICKETS : même pour un braquage, il faut prendre un ticket 🎟️💀",
+    "legende": "LE COMMISSARIAT DES TICKETS : même pour un braquage, il faut prendre un ticket 🎟️💀\n\nDans ce commissariat, tout se fait au ticket. Même les renforts. Même les braquages. 😂 Un inspecteur pressé, une agente d'accueil inflexible et un braqueur très poli : devine qui craque en premier. 💀\nEt toi, tu aurais tenu combien de tickets ?\n#Humour #Sketch #VilleRP #TikTokFrance #roblox #histoire"
   },
   {
     "dossier": "videos/lot25/B_REGLE_10|videos/lot25/VIDEO_B_REGLE_10.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "Règle n°10 de la ville : après le coucher du soleil, ne prononce jamais le prénom de ta mère",
+    "legende": "Règle n°10 de la ville : après le coucher du soleil, ne prononce jamais le prénom de ta mère\n\nDans ma ville, le soir, personne n'a le droit de dire le prénom de sa mère, sinon elle t'oublie jusqu'au matin. Cette nuit, ma mère ne savait plus qui elle était… alors j'ai brisé la règle.\nEt toi, tu aurais prononcé son prénom ?\nRègle n°11 demain : abonne-toi pour devenir habitant de la ville.\n#Regle10 #InThisTown #Storytime #Maman #roblox #histoire"
   },
   {
     "dossier": "videos/lot25/C_AUTO_ECOLE|videos/lot25/VIDEO_C_AUTO_ECOLE.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "L'AUTO-ÉCOLE DE L'ENFER : mon moniteur a éliminé 90 % de ses élèves… et il n'a pas le permis 🚗💀",
+    "legende": "L'AUTO-ÉCOLE DE L'ENFER : mon moniteur a éliminé 90 % de ses élèves… et il n'a pas le permis 🚗💀\n\nLe « meilleur moniteur de France » : yeux fermés, créneau raté, cône sur le toit… rien ne va. 😂 Et à chaque question, la même réponse : « C'est exactement ce qu'il ne fallait pas faire. » 💀\nEt toi, tu serais resté combien de temps dans cette voiture ?\n#Humour #Sketch #AutoEcole #Permis #roblox #histoire"
   },
   {
     "dossier": "videos/lot26/B_REGLE_11|videos/lot26/video_B_regle_11.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb… les gens heureux s'envolent",
+    "legende": "Règle n°11 de la ville : interdit d'enlever ses chaussures de plomb… les gens heureux s'envolent\n\nDans ma ville, quand on est heureux, on s'envole : il est interdit d'enlever ses chaussures de plomb. Ma mère portait les plus lourdes de toute la ville… et le soir de la fête, j'ai enfin compris pourquoi.\nEt toi, tu enlèverais tes chaussures ?\nRègle n°12 demain : abonne-toi pour devenir habitant de la ville.\n#Regle11 #InThisTown #Storytime #Maman #roblox #histoire"
   },
   {
     "dossier": "videos/lot26/C_PERMIS_DE_PARLER|videos/lot26/video_C_permis_de_parler.mp4",
-    "statut": "a_envoyer"
+    "statut": "a_envoyer",
+    "titre": "Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀",
+    "legende": "Il faut un PERMIS POUR PARLER dans cette ville… 150 € pour un « bonjour » 💀\n\nDans cette ville, dire « bonjour » sans permis coûte 150 €… et le policier ne s'arrête plus jamais. 😂 Mamie, boulanger, pigeon, collègue : tout le monde y passe… jusqu'au jour où le permis est supprimé. 💀\nEt toi, ta première contravention, ce serait pour quelle phrase ?\n#Humour #Sketch #Police #PermisDeParler #roblox #histoire"
   }
 ]
