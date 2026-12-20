@@ -195,7 +195,7 @@
     ],
     "commentaire_epingle": "Quel domaine scientifique tu voudrais confier à un agent ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 117,
@@ -205,9 +205,9 @@
     "youtube": {
       "id": "uZmPvar-uHE",
       "url": "https://youtube.com/shorts/uZmPvar-uHE",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-20T17:15:00Z",
-      "verifie_le": "2026-12-17T21:50:02.638Z"
+      "verifie_le": "2026-12-20T17:57:06.280Z"
     },
     "instagram": {
       "conteneur": "18182716816415126",
@@ -297,6 +297,11 @@
       "date": "2026-12-20T17:16:20.097Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-20T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhLatkXOrAj/"
+    },
+    {
+      "date": "2026-12-20T17:57:06.280Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
