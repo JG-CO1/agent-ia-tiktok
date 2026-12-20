@@ -1,0 +1,200 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "maisons",
+  "episode": "regle-maisons",
+  "id": "regle-maisons",
+  "titre": "RÈGLE N°16 DE LA VILLE : CHAQUE NUIT, TA MAISON MARCHE VERS CELUI QUE TU AIMES LE PLUS",
+  "publication": {
+    "titre": "Règle n°16 de la ville : chaque nuit, ta maison marche vers la personne que tu aimes le plus",
+    "bio": [
+      "Dans ma ville, chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus.",
+      "Moi, je disais que je n'aimais personne… jusqu'à la nuit où notre maison a marché vers la ligne blanche."
+    ],
+    "question": "Et toi, vers qui ta maison marcherait cette nuit ?",
+    "rappel": "Règle n°17 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle16",
+      "#InThisTown",
+      "#Storytime",
+      "#Famille"
+    ]
+  },
+  "twist": "Règle n°16 : chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus (le matin, on regarde où elle a dormi : la boulangère collée au facteur, le maire devant la pâtisserie, la maison de monsieur Joseph devant la tombe de sa femme). Le narrateur (12 ans) dit qu'il n'aime personne : sa maison n'a jamais bougé. Une nuit, elle se lève et traverse la rue ; chaque nuit un peu plus loin, vers la ligne blanche au bout de la ville. L'inspectrice du cadastre : si elle franchit la ligne, elle ne revient jamais et la ville vous oublie. Papa cloue les portes, elle avance quand même. Elle franchit la ligne et s'arrête devant une cabane éclairée : son oncle Jo, parti il y a quatre ans après une dispute avec papa ; chez eux, on n'avait plus le droit de dire son nom. Sur sa table, quatre cartes d'anniversaire jamais envoyées, toutes pour lui. C'est lui qui lui a appris le vélo et à nager : le narrateur l'avait rangé au fond de lui, sa maison ne l'avait pas oublié. Le lendemain, papa vient à pied ; la nuit suivante, la cabane de l'oncle fait un pas vers eux. Pas de mère dans le twist.",
+  "cloture": "Et toi, vers qui ta maison marcherait cette nuit ?",
+  "appel_abonne": true,
+  "queue": 1.5,
+  "prononciation": {
+    "n°16": "numéro-seize",
+    "n°17": "numéro-dix-sept"
+  },
+  "mots_jaunes": [
+    "maison",
+    "oncle",
+    "Jo",
+    "cartes",
+    "cabane",
+    "pas"
+  ],
+  "mots_rouges": [
+    "ligne",
+    "blanche",
+    "oubliera",
+    "jamais",
+    "personne"
+  ],
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.1,
+      "stabilite": 0.42,
+      "style": 0.35
+    },
+    "inspectrice": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.08,
+      "stabilite": 0.55,
+      "style": 0.35
+    },
+    "oncle": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.5,
+      "style": 0.4
+    }
+  },
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle n°16 de la ville : chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Règle n°16 de la ville : chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus.",
+          "pause_avant": 0.15,
+          "dit": "Règle numéro-seize de la ville : chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus."
+        }
+      ]
+    },
+    {
+      "titre": "Le matin",
+      "texte": "Le matin, tout le monde regarde où sa maison a dormi. La boulangère s'est réveillée collée au facteur. Le maire, devant la pâtisserie.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Le matin, tout le monde regarde où sa maison a dormi. La boulangère s'est réveillée collée au facteur. Le maire, devant la pâtisserie.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Monsieur Joseph",
+      "texte": "Et la maison de monsieur Joseph marche chaque nuit jusqu'au cimetière, devant la tombe de sa femme.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Et la maison de monsieur Joseph marche chaque nuit jusqu'au cimetière, devant la tombe de sa femme.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Personne",
+      "texte": "Moi, je disais que je n'aimais personne. Notre maison n'avait jamais bougé. Jusqu'à mardi. Cette nuit-là, elle s'est levée sur ses fondations et elle a traversé la rue.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Moi, je disais que je n'aimais personne. Notre maison n'avait jamais bougé.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Jusqu'à mardi. Cette nuit-là, elle s'est levée sur ses fondations et elle a traversé la rue.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La ligne blanche",
+      "texte": "Chaque nuit, un peu plus loin. Vers la ligne blanche, au bout de la ville. Si votre maison franchit la ligne, elle ne reviendra jamais. Et la ville vous oubliera. Papa a cloué les portes. Elle a avancé quand même.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Chaque nuit, un peu plus loin. Vers la ligne blanche, au bout de la ville.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "Si votre maison franchit la ligne, elle ne reviendra jamais. Et la ville vous oubliera.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Papa a cloué les portes. Elle a avancé quand même.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La cabane",
+      "texte": "Jeudi, elle a franchi la ligne. Elle s'est arrêtée devant une cabane éclairée. Tu as grandi, bonhomme. Mon oncle Jo. Parti il y a quatre ans, après une dispute avec papa. Chez nous, on n'avait plus le droit de dire son nom. Sur sa table, quatre cartes d'anniversaire jamais envoyées. Toutes pour moi.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Jeudi, elle a franchi la ligne. Elle s'est arrêtée devant une cabane éclairée.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "oncle",
+          "texte": "Tu as grandi, bonhomme.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Mon oncle Jo. Parti il y a quatre ans, après une dispute avec papa. Chez nous, on n'avait plus le droit de dire son nom.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Sur sa table, quatre cartes d'anniversaire jamais envoyées. Toutes pour moi.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Il savait",
+      "texte": "C'est lui qui m'a appris le vélo. À nager. À ne pas avoir peur. Je l'avais rangé au fond de moi. Ma maison, elle, ne l'avait pas oublié. Le lendemain, papa est venu à pied. Et la nuit suivante, la cabane de mon oncle a fait un pas vers nous. Abonne-toi, sinon la ville t'oubliera. Règle n°17, demain. Et toi, vers qui ta maison marcherait cette nuit ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "C'est lui qui m'a appris le vélo. À nager. À ne pas avoir peur. Je l'avais rangé au fond de moi. Ma maison, elle, ne l'avait pas oublié.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Le lendemain, papa est venu à pied. Et la nuit suivante, la cabane de mon oncle a fait un pas vers nous.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Abonne-toi, sinon la ville t'oubliera. Règle n°17, demain.",
+          "pause_avant": 0.45,
+          "dit": "Abonne-toi, sinon la ville t'oubliera. Règle numéro-dix-sept, demain."
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et toi, vers qui ta maison marcherait cette nuit ?",
+          "pause_avant": 0.4
+        }
+      ]
+    }
+  ]
+}
