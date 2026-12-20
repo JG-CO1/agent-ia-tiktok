@@ -199,7 +199,7 @@
     ],
     "commentaire_epingle": "Quelle animation de ton appli mérite un audit ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 115,
@@ -209,9 +209,9 @@
     "youtube": {
       "id": "jF3euIbej54",
       "url": "https://youtube.com/shorts/jF3euIbej54",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-20T07:15:00Z",
-      "verifie_le": "2026-12-17T21:48:33.286Z"
+      "verifie_le": "2026-12-20T08:00:56.237Z"
     },
     "instagram": {
       "conteneur": "18182551855415126",
@@ -296,6 +296,11 @@
       "date": "2026-12-20T07:15:51.217Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-20T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhKV_I9BTq3/"
+    },
+    {
+      "date": "2026-12-20T08:00:56.237Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
