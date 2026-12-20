@@ -1,5 +1,6 @@
-/** « Le permis de s'asseoir (lot 31 C) » — préparation (SQUELETTE à remplacer par l'agent de monde). */
+/** « Le permis de s'asseoir » (humour) — préparation : instants RÉELS des mots (piste audio), répliques, instants des gags. */
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import { preparerConte } from "../lib";
+import { completer, type DonneesE } from "./histoire";
 
-export const preparer = (r: RecitBlocs, m: Minutage) => preparerConte(r, m, { habitants: () => [], evenements: () => ({}) });
+export const preparer = (r: RecitBlocs, m: Minutage): DonneesE => completer(preparerConte(r, m, { habitants: () => [], evenements: () => ({}) }), r, m);
