@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "id": "2026-12-23-2-seo-skills-search-console-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-23T13:00:00+01:00",
+  "format": "business",
+  "sujet": "seo-skills : audit Search Console pour un petit site, idée de service à tester",
+  "angle": "Idée à tester : proposer un audit de visibilité Google à de petits sites, avec des skills qui relisent les exports Search Console et classent les corrections.",
+  "accroche": "Ce skill relit tes exports Search Console et te dit quoi corriger.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Ryze-AI-Adgent/seo-skills",
+      "titre": "Ryze-AI-Adgent/seo-skills (dépôt GitHub)",
+      "type": "github",
+      "consultee_le": "2026-12-20T13:40:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Ce sont des skills Claude pour les audits Google Search Console, les baisses de trafic, l'indexation et la recherche de mots-clés",
+      "source": "s1",
+      "citation": "Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.",
+      "statut": "verifiee",
+      "note": "Citation README mot pour mot, couvre audits, baisses de trafic, indexation, mots-clés."
+    },
+    {
+      "id": "a2",
+      "texte": "Le skill relit des exports Search Console pour trouver des problèmes SEO",
+      "source": "s1",
+      "citation": "Review Search Console exports for SEO issues",
+      "statut": "verifiee",
+      "note": "Ligne du tableau Capability, valable sans Ryze. Couvre aussi l'étape 'Tu exportes' (section What to export)."
+    },
+    {
+      "id": "a3",
+      "texte": "Il compare les clics organiques sur des périodes égales",
+      "source": "s1",
+      "citation": "Compare organic clicks across equal periods",
+      "statut": "verifiee",
+      "note": "Organic clicks across equal periods : fidèle ('clics organiques')."
+    },
+    {
+      "id": "a4",
+      "texte": "Il classe les corrections par priorité et explique ce que les preuves ne montrent pas",
+      "source": "s1",
+      "citation": "Prioritize fixes and explain gaps in the evidence",
+      "statut": "verifiee",
+      "note": "Prioritize fixes = classer par priorité ; explain gaps in the evidence = ce que les preuves ne montrent pas."
+    },
+    {
+      "id": "a5",
+      "texte": "Les skills marchent avec des exports Search Console, sans Ryze",
+      "source": "s1",
+      "citation": "These SEO skills work with Search Console exports without Ryze.",
+      "statut": "verifiee",
+      "note": "Citation README l.44 exacte; 'sans Ryze' fidèle, corrigé partout (scène limite, description)."
+    },
+    {
+      "id": "a6",
+      "texte": "L'accès Ryze est optionnel",
+      "source": "s1",
+      "citation": "optional Ryze AI access",
+      "statut": "verifiee",
+      "note": "'optional Ryze AI access' : fidèle."
+    },
+    {
+      "id": "a8",
+      "texte": "Les skills fonctionnent dans Claude Code, Claude.ai et Claude Desktop",
+      "source": "s1",
+      "citation": "Works in Claude Code, Claude.ai, and Claude Desktop.",
+      "statut": "verifiee",
+      "note": "README l.19 exacte: Claude Code, Claude.ai, Claude Desktop."
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:Ryze-AI-Adgent/seo-skills:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API GitHub et le README."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce skill relit tes exports *Search Console* et te dit quoi corriger.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tu donnes",
+        "points": [
+          "Exports Search Console",
+          "Tes rapports Google"
+        ]
+      },
+      "droite": {
+        "nom": "Il rend",
+        "points": [
+          "Problèmes SEO",
+          "Corrections classées"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Il compare les clics sur des périodes égales, puis classe les *corrections* par priorité.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Tu exportes",
+          "detail": "Search Console",
+          "icone": "FileText",
+          "sur_mot": "Compare"
+        },
+        {
+          "titre": "Il compare",
+          "detail": "Périodes égales",
+          "icone": "TrendingUp",
+          "sur_mot": "clics"
+        },
+        {
+          "titre": "Il classe",
+          "detail": "Corrections",
+          "icone": "Wrench",
+          "sur_mot": "corrections"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TON SITE RESTE INVISIBLE ET TU NE REGARDES RIEN, DÉBILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Site invisible",
+      "icone": "Search"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Idée à tester : propose cet audit à un petit site. Tu relis, et tu expliques au client.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Idée à tester",
+          "icone": "Sparkles",
+          "sur_mot": "tester"
+        },
+        {
+          "texte": "Tu relis et tu expliques",
+          "icone": "ShieldCheck",
+          "sur_mot": "relis"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, ça marche avec des *exports*, sans Ryze, dont l'accès reste optionnel. Tu l'essaierais sur quel site ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Sans Ryze",
+        "points": [
+          "Exports Search Console",
+          "Ça marche"
+        ]
+      },
+      "droite": {
+        "nom": "Avec Ryze",
+        "points": [
+          "Accès optionnel",
+          "Pas obligatoire"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Un audit Search Console avec Claude : idée à tester",
+    "description_youtube": "seo-skills (licence MIT) regroupe des skills Claude pour Google Search Console : audit, baisse de trafic, indexation, mots-clés. Ils relisent des exports, comparent les clics sur des périodes égales et classent les corrections. Ça marche sans Ryze, dont l'accès est optionnel. Idée de service à tester, aucun revenu promis. Source : le dépôt GitHub.",
+    "description_tiktok": "Des skills Claude relisent tes exports Search Console et classent les corrections SEO. Idée à tester pour un petit site. Tu l'essaierais sur quel site ?",
+    "hashtags": [
+      "#seo",
+      "#searchconsole",
+      "#claudecode"
+    ],
+    "tags_youtube": [
+      "claude",
+      "seo",
+      "search console",
+      "skill"
+    ],
+    "commentaire_epingle": "Quel petit site tu auditerais en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-20T13:40:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-20T13:18:00.117Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-20T13:18:02.729Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:18:20.113Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation README mot pour mot, couvre audits, baisses de trafic, indexation, mots-clés."
+    },
+    {
+      "date": "2026-12-20T13:18:20.984Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Ligne du tableau Capability, valable sans Ryze. Couvre aussi l'étape 'Tu exportes' (section What to export)."
+    },
+    {
+      "date": "2026-12-20T13:18:21.602Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Organic clicks across equal periods : fidèle ('clics organiques')."
+    },
+    {
+      "date": "2026-12-20T13:18:22.313Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Prioritize fixes = classer par priorité ; explain gaps in the evidence = ce que les preuves ne montrent pas."
+    },
+    {
+      "date": "2026-12-20T13:18:23.191Z",
+      "etape": "verificateur",
+      "message": "a5 KO : La citation dit 'without Ryze', pas 'sans compte Ryze'. Remplacer 'sans compte Ryze' par 'sans Ryze' dans a5 et description_youtube."
+    },
+    {
+      "date": "2026-12-20T13:18:23.720Z",
+      "etape": "verificateur",
+      "message": "a6 OK : 'optional Ryze AI access' : fidèle."
+    },
+    {
+      "date": "2026-12-20T13:18:24.334Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Licence MIT confirmée par l'API GitHub et le README."
+    },
+    {
+      "date": "2026-12-20T13:19:04.611Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:19:26.963Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation README l.44 exacte; 'sans Ryze' fidèle, corrigé partout (scène limite, description)."
+    },
+    {
+      "date": "2026-12-20T13:19:27.310Z",
+      "etape": "verificateur",
+      "message": "a8 OK : README l.19 exacte: Claude Code, Claude.ai, Claude Desktop."
+    },
+    {
+      "date": "2026-12-20T13:19:48.966Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.0 s"
+    },
+    {
+      "date": "2026-12-20T13:30:06.701Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.9 s) en 264 s"
+    },
+    {
+      "date": "2026-12-20T13:35:02.555Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

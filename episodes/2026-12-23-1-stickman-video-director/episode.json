@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "id": "2026-12-23-1-stickman-video-director",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-23T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "stickman-video-director : un message à ton agent, une vidéo stickman finie",
+  "angle": "Skill MIT pour Claude Code et d'autres agents : à partir d'un message, il prépare script, voix, sous-titres et sons, puis rend la vidéo stickman en local après ton accord.",
+  "accroche": "Ton agent te rend une vidéo stickman finie à partir d'un message.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/doorlessai/stickman-video-director",
+      "titre": "doorlessai/stickman-video-director (dépôt GitHub)",
+      "type": "github",
+      "consultee_le": "2026-12-20T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Un seul message à ton agent donne une vidéo stickman finie",
+      "source": "s1",
+      "citation": "Send your AI agent one message — get back a finished stickman video.",
+      "statut": "verifiee",
+      "note": "Citation README exacte ; l'accord intermédiaire est couvert par la scène methode (a3)"
+    },
+    {
+      "id": "a2",
+      "texte": "Le skill produit script, voix, sous-titres et sons",
+      "source": "s1",
+      "citation": "Script, voiceover, captions & sound",
+      "statut": "verifiee",
+      "note": "Citation tagline README : script, voix, sous-titres, sons"
+    },
+    {
+      "id": "a3",
+      "texte": "Après ton accord, en mode Code Engine, l'agent prépare les éléments et rend la vidéo complète en local",
+      "source": "s1",
+      "citation": "After I approve both, automatically prepare all assets, write the code, and render the complete video locally.",
+      "statut": "verifiee",
+      "note": "Citation = prompt Code Engine (B) : approbation script + aperçu, puis préparation des assets, code, rendu local. Texte a3 et voix 'moteur de code' conformes."
+    },
+    {
+      "id": "a4",
+      "texte": "Il propose vingt styles",
+      "source": "s1",
+      "citation": "20 battle-tested styles",
+      "statut": "verifiee",
+      "note": "20 battle-tested styles = vingt styles"
+    },
+    {
+      "id": "a5",
+      "texte": "Le skill lui-même est gratuit, open source sous licence MIT, pour des projets personnels et commerciaux",
+      "source": "s1",
+      "citation": "Yes, the Skill itself is free: it's open-source under the MIT license, for personal and commercial projects",
+      "statut": "verifiee",
+      "note": "Citation exacte : gratuit, MIT, personnel et commercial"
+    },
+    {
+      "id": "a6",
+      "texte": "Il tourne en local avec Python, Node.js et ffmpeg",
+      "source": "s1",
+      "citation": "Runs locally with Python, Node.js, and `ffmpeg` (zero telemetry)",
+      "statut": "verifiee",
+      "note": "Runs locally with Python, Node.js, ffmpeg ; voix 'il tourne avec' conforme"
+    },
+    {
+      "id": "a8",
+      "texte": "Il fonctionne avec Claude Code, Codex et d'autres agents",
+      "source": "s1",
+      "citation": "For Claude Code, Codex & more",
+      "statut": "verifiee",
+      "note": "For Claude Code, Codex & more"
+    },
+    {
+      "id": "a9",
+      "texte": "Les services connectés (plan de l'agent, API de voix ou d'images) ont leur propre coût",
+      "source": "s1",
+      "citation": "the services you connect have their own costs: your AI agent's plan (such as Codex or Claude Code), third-party API usage for images or voice (such as Google Gemini or ElevenLabs)",
+      "statut": "verifiee",
+      "note": "Citation exacte : couts agent et API voix/images"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:doorlessai/stickman-video-director:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par README (section License) et API GitHub"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton agent te rend une vidéo *stickman* finie à partir d'un message.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tu envoies",
+        "points": [
+          "Un message",
+          "À ton agent"
+        ]
+      },
+      "droite": {
+        "nom": "Tu reçois",
+        "points": [
+          "Vidéo stickman",
+          "Finie"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Script, voix, sous-titres et sons : tout est prévu. Tu valides, puis avec son moteur de code, il *rend* la vidéo chez toi.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Script, voix, sons",
+          "detail": "Préparés",
+          "icone": "FileText",
+          "sur_mot": "sons"
+        },
+        {
+          "titre": "Tu valides",
+          "detail": "Ton accord",
+          "icone": "ShieldCheck",
+          "sur_mot": "valides"
+        },
+        {
+          "titre": "Rendu local",
+          "detail": "Vidéo complète",
+          "icone": "Sparkles",
+          "sur_mot": "rend"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU MONTES TES VIDÉOS À LA MAIN, DÉBILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Montage à la main",
+      "icone": "Clock"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Il propose *vingt* styles, et le skill est gratuit, même en commercial.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "20 styles",
+          "icone": "Sparkles",
+          "sur_mot": "vingt"
+        },
+        {
+          "texte": "Skill gratuit, licence MIT",
+          "icone": "Euro",
+          "sur_mot": "gratuit"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, il tourne avec *Python*, Node.js et ffmpeg, et ton agent a son coût. Tu l'essaierais sur quel sujet ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Il tourne avec",
+        "points": [
+          "Python",
+          "Node.js"
+        ]
+      },
+      "droite": {
+        "nom": "Et aussi",
+        "points": [
+          "ffmpeg",
+          "Un agent"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Une vidéo stickman finie à partir d'un seul message",
+    "description_youtube": "stickman-video-director (licence MIT) est un skill pour agents comme Claude Code : un message, puis script, voix, sous-titres et sons sont préparés, et la vidéo est rendue en local après ton accord (avec son moteur de code, le mode Code Engine). Il propose 20 styles et tourne en local avec Python, Node.js et ffmpeg ; ton agent et les API de voix peuvent avoir leur propre coût. Source : le dépôt GitHub.",
+    "description_tiktok": "Un message à ton agent, et il prépare une vidéo stickman avec voix, sous-titres et sons. Tu l'essaierais sur quel sujet ?",
+    "hashtags": [
+      "#stickman",
+      "#claudecode",
+      "#video"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "stickman",
+      "skill",
+      "vidéo"
+    ],
+    "commentaire_epingle": "Quel sujet tu mettrais en vidéo stickman en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-20T13:16:26.028Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-20T13:17:04.864Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-20T13:17:07.569Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:17:43.952Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:18:33.386Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:18:53.884Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation README exacte ; l'accord intermédiaire est couvert par la scène methode (a3)"
+    },
+    {
+      "date": "2026-12-20T13:18:57.128Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte : gratuit, MIT, personnel et commercial"
+    },
+    {
+      "date": "2026-12-20T13:18:57.472Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Citation exacte (section Security) ; preferer 'il tourne avec' a 'il faut' si possible"
+    },
+    {
+      "date": "2026-12-20T13:18:57.820Z",
+      "etape": "verificateur",
+      "message": "a8 OK : For Claude Code, Codex & more"
+    },
+    {
+      "date": "2026-12-20T13:18:58.165Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Citation exacte : couts agent et API voix/images"
+    },
+    {
+      "date": "2026-12-20T13:18:58.506Z",
+      "etape": "verificateur",
+      "message": "a3 KO : Rendu local = Code Engine (B) seulement ; le mode Model Engine (A) genere les clips sur des plateformes en ligne. Texte a3 : 'Après ton accord, en mode Code Engine, l'agent prépare les éléments et rend la vidéo complète en local'"
+    },
+    {
+      "date": "2026-12-20T13:19:15.938Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:19:29.617Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Citation = prompt Code Engine (B) : approbation script + aperçu, puis préparation des assets, code, rendu local. Texte a3 et voix 'moteur de code' conformes."
+    },
+    {
+      "date": "2026-12-20T13:20:05.379Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:20:20.223Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation tagline README : script, voix, sous-titres, sons"
+    },
+    {
+      "date": "2026-12-20T13:20:20.567Z",
+      "etape": "verificateur",
+      "message": "a4 OK : 20 battle-tested styles = vingt styles"
+    },
+    {
+      "date": "2026-12-20T13:20:20.926Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Runs locally with Python, Node.js, ffmpeg ; voix 'il tourne avec' conforme"
+    },
+    {
+      "date": "2026-12-20T13:20:24.366Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Licence MIT confirmée par README (section License) et API GitHub"
+    },
+    {
+      "date": "2026-12-20T13:20:44.694Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.9 s"
+    },
+    {
+      "date": "2026-12-20T13:25:35.182Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.8 s) en 258 s"
+    },
+    {
+      "date": "2026-12-20T13:34:58.739Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

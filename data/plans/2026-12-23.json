@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-23",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "stickman-video-director : un message, une vidéo stickman finie",
+      "angle": "Résultat d'abord : un script devient une vidéo animée stickman avec voix, sous-titres et sons, via un skill pour agent.",
+      "sources": ["https://github.com/doorlessai/stickman-video-director"],
+      "scores": {"interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "MIT, 12 804 étoiles, actif aujourd'hui (fm repo du 20/12). Résultat visible d'emblée."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "seo-skills : audit Search Console, idée de service à tester",
+      "angle": "Idée à tester : proposer un audit de visibilité Google à de petits sites avec des skills Search Console. Distinguer automatisable / humain / limites.",
+      "sources": ["https://github.com/Ryze-AI-Adgent/seo-skills"],
+      "scores": {"interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4},
+      "pourquoi": "MIT, 282 étoiles, dépôt édité par une société qui vend un produit (le dire : accès Ryze optionnel). Sans revenu promis."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "unslop-godot : trouver les bugs d'un jeu avant les joueurs",
+      "angle": "Résultat d'abord : l'agent repère des liens cassés dans un jeu Godot et teste les corrections sur une copie.",
+      "sources": ["https://github.com/DeadInternetStudios/unslop-godot"],
+      "scores": {"interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, 1 348 étoiles, actif il y a 4 jours (fm repo du 20/12)."
+    }
+  ],
+  "reserve": [
+    {
+      "format": "decouverte",
+      "titre_de_travail": "family-migration-story : l'histoire d'une famille en vidéo-carte",
+      "sources": ["https://github.com/f/family-migration-story"],
+      "pourquoi": "MIT, 359 étoiles ; README en turc, citations à copier en turc."
+    }
+  ]
+}

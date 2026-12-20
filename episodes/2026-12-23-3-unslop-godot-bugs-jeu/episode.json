@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "id": "2026-12-23-3-unslop-godot-bugs-jeu",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-23T19:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "unslop-godot : trouver les liens cassés d'un jeu Godot avant les joueurs",
+  "angle": "Outil MIT pour Godot 4 : 74 règles vérifient scripts, scènes et réglages, et l'agent teste ses corrections sur une copie du jeu.",
+  "accroche": "Cet outil trouve les liens cassés de ton jeu Godot.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/DeadInternetStudios/unslop-godot",
+      "titre": "DeadInternetStudios/unslop-godot (dépôt GitHub)",
+      "type": "github",
+      "consultee_le": "2026-12-20T13:50:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "L'outil trouve les scripts GDScript et les connexions de scènes cassés dans Godot 4",
+      "source": "s1",
+      "citation": "Find broken GDScript and scene connections in Godot 4.",
+      "statut": "verifiee",
+      "note": "Citation = scripts GDScript + connexions de scènes cassés, Godot 4. Liens cassés = connexions OK"
+    },
+    {
+      "id": "a2",
+      "texte": "Il le fait avec Codex, Claude Code ou Cursor, en testant les corrections sur une copie du jeu",
+      "source": "s1",
+      "citation": "Test fixes in a copy of your game with Codex, Claude Code or Cursor",
+      "statut": "verifiee",
+      "note": "Citation prouve test des corrections sur copie avec Codex/Claude Code/Cursor"
+    },
+    {
+      "id": "a3",
+      "texte": "L'outil a 74 règles",
+      "source": "s1",
+      "citation": "74 rules",
+      "statut": "verifiee",
+      "note": "74 rules (How we test it + badge Rules 74)"
+    },
+    {
+      "id": "a4",
+      "texte": "Il faut Node.js 20 ou plus et Git",
+      "source": "s1",
+      "citation": "You need Node.js 20+ and Git.",
+      "statut": "verifiee",
+      "note": "Node.js 20+ = 20 ou plus, et Git"
+    },
+    {
+      "id": "a5",
+      "texte": "L'analyseur ne peut pas lire le C# ni l'intérieur des GDExtension",
+      "source": "s1",
+      "citation": "The scanner cannot analyze C# or GDExtension internals.",
+      "statut": "verifiee",
+      "note": "Citation exacte; préférer 'n analyse pas' à 'ne lit pas'"
+    },
+    {
+      "id": "a7",
+      "texte": "Il vérifie les scripts, les scènes, les ressources, les shaders et les réglages du projet",
+      "source": "s1",
+      "citation": "check scripts, scenes, resources, shaders and project settings",
+      "statut": "verifiee",
+      "note": "Citation exacte How we test it : scripts, scenes, resources, shaders, project settings"
+    },
+    {
+      "id": "a6",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:DeadInternetStudios/unslop-godot:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par API et README"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Cet outil trouve les *liens* cassés de ton jeu Godot.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Il cherche",
+        "points": [
+          "GDScript cassé",
+          "Scènes mal reliées"
+        ]
+      },
+      "droite": {
+        "nom": "Dans",
+        "points": [
+          "Godot 4",
+          "Ton jeu"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Soixante-quatorze *règles* vérifient scripts, scènes et réglages. Les corrections sont testées sur une copie de ton jeu.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "74 règles",
+          "detail": "Scripts, scènes, réglages",
+          "icone": "ShieldCheck",
+          "sur_mot": "règles"
+        },
+        {
+          "titre": "Corrections",
+          "detail": "L'agent teste",
+          "icone": "Wrench",
+          "sur_mot": "corrections"
+        },
+        {
+          "titre": "Copie du jeu",
+          "detail": "Testées dessus",
+          "icone": "FolderGit2",
+          "sur_mot": "copie"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU LAISSES TES JOUEURS TROUVER TES BUGS, DÉBILE ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "DÉBILE"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Bugs en prod",
+      "icone": "Bot"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Il marche avec Claude Code, Codex ou Cursor. Il te faut *Node.js* 20 ou plus et Git.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Claude Code, Codex, Cursor",
+          "icone": "Bot",
+          "sur_mot": "Claude"
+        },
+        {
+          "texte": "Node.js 20+ et Git",
+          "icone": "Terminal",
+          "sur_mot": "Node.js"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Attention, il n'analyse pas le *C#* ni l'intérieur des GDExtension. Tu l'essaierais sur quel jeu ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Il lit",
+        "points": [
+          "GDScript",
+          "Scènes, ressources"
+        ]
+      },
+      "droite": {
+        "nom": "Il ne lit pas",
+        "points": [
+          "C#",
+          "GDExtension"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Trouver les bugs de ton jeu Godot avec un agent",
+    "description_youtube": "unslop-godot (licence MIT) cherche les scripts GDScript et connexions de scènes cassés dans Godot 4, avec 74 règles, et laisse Claude Code, Codex ou Cursor tester les corrections sur une copie du jeu. Il faut Node.js 20 ou plus et Git ; le C# et l'intérieur des GDExtension ne sont pas analysés. Source : le dépôt GitHub.",
+    "description_tiktok": "Un outil cherche les liens cassés de ton jeu Godot et teste les corrections sur une copie. Tu l'essaierais sur quel jeu ?",
+    "hashtags": [
+      "#godot",
+      "#claudecode",
+      "#gamedev"
+    ],
+    "tags_youtube": [
+      "godot",
+      "claude code",
+      "gamedev",
+      "skill"
+    ],
+    "commentaire_epingle": "Quel bug de jeu t'a le plus fait perdre de temps ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-20T13:50:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-20T13:19:03.076Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-20T13:19:07.069Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:19:38.778Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation = scripts GDScript + connexions de scènes cassés, Godot 4. Liens cassés = connexions OK"
+    },
+    {
+      "date": "2026-12-20T13:19:39.122Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Citation prouve test des corrections sur copie avec Codex/Claude Code/Cursor"
+    },
+    {
+      "date": "2026-12-20T13:19:39.460Z",
+      "etape": "verificateur",
+      "message": "a3 KO : 74 rules seul ne prouve pas le périmètre. Séparer: a3 'L outil a 74 règles' (74 rules) + citation 'check scripts, scenes, resources, shaders and project settings' (ligne How we test it), ou citer 'The scanner checks scripts, scenes and project settings offline.'"
+    },
+    {
+      "date": "2026-12-20T13:19:39.810Z",
+      "etape": "verificateur",
+      "message": "a4 KO : Source: Node.js 20+ ; la voix dit Node.js 20 sans 'ou plus'. Dire 'Node.js 20 ou plus et Git'"
+    },
+    {
+      "date": "2026-12-20T13:19:40.190Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Citation exacte; préférer 'n analyse pas' à 'ne lit pas'"
+    },
+    {
+      "date": "2026-12-20T13:19:40.543Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Licence MIT confirmée par API et README"
+    },
+    {
+      "date": "2026-12-20T13:20:03.675Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-20T13:20:21.283Z",
+      "etape": "verificateur",
+      "message": "a3 OK : 74 rules (How we test it + badge Rules 74)"
+    },
+    {
+      "date": "2026-12-20T13:20:21.634Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Node.js 20+ = 20 ou plus, et Git"
+    },
+    {
+      "date": "2026-12-20T13:20:21.974Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Citation exacte How we test it : scripts, scenes, resources, shaders, project settings"
+    },
+    {
+      "date": "2026-12-20T13:20:57.027Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.8 s"
+    },
+    {
+      "date": "2026-12-20T13:34:34.815Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.7 s) en 261 s"
+    },
+    {
+      "date": "2026-12-20T13:35:06.338Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+# https://github.com/Ryze-AI-Adgent/seo-skills
+# consulté le 2026-12-20T13:19:03.458Z via raw:README (main)
+
+Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.
+<!-- ryze-readme-header-v7 -->
+
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-ai-agent-seo-skills&amp;utm_content=readme_logo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/ryze-wordmark-dark.png">
+      <img alt="Ryze AI" src="assets/ryze-wordmark-light.png" width="270">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">Ryze AI - SEO Claude Skills for Google Search Console</h1>
+
+<p align="center">Use these Claude skills from <a href="https://www.get-ryze.ai/">Ryze AI</a> to audit a site in Google Search Console, find why traffic fell, review indexing, and research keywords.<br>
+  Works in Claude Code, Claude.ai, and Claude Desktop. MIT licensed.</p>
+
+<p align="center"><a href="#workflow-preview">Workflow preview</a> · <a href="#install">Install</a> · <a href="#related-ryze-repositories">Related repositories</a> · <a href="#license">License</a></p>
+
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-ai-agent-seo-skills&amp;utm_content=readme_badge"><img alt="Ryze AI" src="https://img.shields.io/badge/Ryze_AI-FF6B35"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
+  <a href="https://agentskills.io/"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-SKILL.md-6b7280"></a>
+</p>
+
+## Workflow preview
+
+https://github.com/user-attachments/assets/4d5cbe6d-850f-46d1-9a7d-a0205cf30898
+
+<p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - SEO Claude Skills for Google Search Console workflow comparison"></p>
+
+| Capability | Without [Ryze](https://www.get-ryze.ai/) | With [Ryze](https://www.get-ryze.ai/) |
+| --- | :---: | :---: |
+| Review Search Console exports for SEO issues | ✅ | ✅ |
+| Compare organic clicks across equal periods | ✅ | ✅ |
+| Prioritize fixes and explain gaps in the evidence | ✅ | ✅ |
+| Pull reports from a connected Search Console property | ❌ | ✅ |
+| Read matching GA4 acquisition reports if connected | ❌ | ✅ |
+| Submit an eligible sitemap after explicit approval | ❌ | ✅ |
+
+These SEO skills work with Search Console exports without Ryze. [Connect Ryze](https://help.get-ryze.ai/claude/connect) to save time pulling reports from a connected Search Console property.
+
+## Install
+
+**Claude Code.** Run these commands at the Claude Code prompt.
+
+```text
+/plugin marketplace add Ryze-AI-Adgent/ryze-ai-agent-seo-skills
+/plugin install seo-search-console@seo-skills
+```
+
+From a terminal, you can also run `npx skills add Ryze-AI-Adgent/ryze-ai-agent-seo-skills -a claude-code`.
+
+**Claude.ai or Claude Desktop.** Zip a skill folder from `skills/` so the archive contains `<skill>/SKILL.md`. Enable code execution in Claude. Go to **Customize → Skills → + → Create skill → Upload a skill**. Upload one ZIP per skill.
+
+**First check.** Ask, “Audit my site's SEO. What should I export?” Claude tells you which files to export or reads Search Console through [Ryze](https://www.get-ryze.ai/). The audit ranks findings by clicks and gives you up to five actions.
+
+<details>
+<summary>Update the skills</summary>
+
+In Claude Code, run `/plugin marketplace update seo-skills`, then update the plugin in `/plugin`. For Claude.ai or Desktop, upload the new ZIPs. See the [changelog](.github/CHANGELOG.md).
+
+</details>
+
+## Skills
+
+| Skill | Ask Claude | What you get |
+|---|---|---|
+| [Search Console SEO audit](skills/search-console-seo-audit/SKILL.md) | “Audit my site's SEO.” | Indexing problems, pages losing clicks, low click-through rates, and queries worth targeting |
+| [Organic traffic drop](skills/search-console-traffic-drop/SKILL.md) | “Why did my organic traffic drop?” | When it started, which pages lost clicks, and what to check first |
+| [Search Console indexing](skills/search-console-indexing/SKILL.md) | “Why aren't my pages indexed?” | URLs to fix, review, or leave alone, with advice for each reason |
+| [SEO keyword research](skills/seo-keyword-research/SKILL.md) | “Which pages should I create or improve?” | Keyword groups and a ranked list of pages to create or update |
+
+## What to export
+
+| Task | Start with |
+|---|---|
+| SEO audit | Search Console Performance for the last three months compared with the previous period, plus Page indexing |
+| Traffic drop | Up to 16 months of daily Search Console clicks and a Performance export comparing the dates around the drop |
+| Indexing | The Page indexing report and URL lists for the issues you want to check |
+| Keyword research | A keyword list or Keyword Planner export. Add Search Console queries and query-page pairs to find pages you can improve. |
+
+## On your own or with [Ryze AI](https://www.get-ryze.ai/)
+
+| | On your own | With [Ryze AI](https://www.get-ryze.ai/) |
+|---|---|---|
+| Search Console | Export reports and open URL Inspection for individual pages | Claude pulls clicks, queries, and pages. It inspects up to 10 URLs per check |
+| Other data | Upload GA4, Google Ads search terms, or keyword exports | Claude pulls connected data and can look up keyword volumes and search results when available |
+| Fixes | Submit your sitemap in Search Console or make an agreed change in Google Ads | Confirm the exact sitemap submission or keyword test change in Claude |
+| Repeat checks | Export fresh files and ask again | Schedule a read-only check where the connector is available |
+
+### Connect [Ryze AI](https://www.get-ryze.ai/)
+
+In Claude Code, run `/plugin install ryze-connector@seo-skills`. In Claude.ai or Claude Desktop, choose [Ryze AI in the connector directory](https://claude.ai/directory/ryze-ai) or add `https://connector.get-ryze.ai/mcp` under **Connectors**. Connect Search Console in [Ryze](https://www.get-ryze.ai/) and start a new chat. [Ryze setup guide](https://help.get-ryze.ai/claude/connect?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-seo-skills&utm_content=readme_connect_help)
+
+## Trust
+
+The skills read your exports in Claude. The [Ryze](https://www.get-ryze.ai/) connector reads the accounts you connect. **No change on its own.** Claude may submit a sitemap. During an audit test you agree to, it may lower the bid on one Google Ads keyword or pause that keyword. Confirm each exact change in chat. Indexing requests stay in Search Console. Set write and delete tools to **Needs approval**. [Ryze permissions](https://help.get-ryze.ai/claude/permissions?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-seo-skills&utm_content=readme_permissions)
+
+## Limits
+
+Search Console may leave out some rows. Provide a crawl and any missing indexing URL lists. Estimates of additional clicks use your site's click-through rates. See the [test runs](tests/README.md).
+
+## FAQ
+
+<a name="which-claude-skill-can-audit-my-seo"></a>
+
+<details>
+<summary>Which Claude skill can audit my SEO?</summary>
+
+Use **Search Console SEO audit** to find indexing problems, lost clicks, weak titles, and queries near the top. Start with Performance and Page indexing exports, or connect Search Console through [Ryze](https://www.get-ryze.ai/).
+
+</details>
+
+<a name="why-did-my-organic-traffic-drop"></a>
+
+<details>
+<summary>Why did my organic traffic drop?</summary>
+
+Use **Organic traffic drop** to find when clicks fell and which pages or segments account for the loss. Add GA4 organic sessions to check whether tracking changed.
+
+</details>
+
+<a name="what-does-crawled---currently-not-indexed-mean"></a>
+
+<details>
+<summary>What does “Crawled - currently not indexed” mean?</summary>
+
+Google fetched the URL and left it out of the index. Use **Search Console indexing** to find important pages in that list. Check their content, internal links, and canonical URLs.
+
+</details>
+
+<a name="how-do-i-find-keywords-worth-targeting"></a>
+
+<details>
+<summary>How do I find keywords worth targeting?</summary>
+
+Use **SEO keyword research** to group terms by search intent and business fit. Search Console queries at positions 4 to 20 can point to pages worth improving.
+
+</details>
+
+<a name="do-i-need-google-analytics-4-or-google-ads"></a>
+
+<details>
+<summary>Do I need Google Analytics 4 or Google Ads?</summary>
+
+Start with Search Console. GA4 helps check changes in organic sessions. Google Ads search terms help check where ads and organic results overlap. Keyword research can start with a plain keyword list.
+
+</details>
+
+## Sponsor [Ryze AI](https://www.get-ryze.ai/)
+
+[Ryze AI](https://www.get-ryze.ai/) maintains these skills. Support the project by starring it, sharing it, or [using it with Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=ryze-ai-agent-seo-skills&utm_content=readme_sponsor_connect).
+
+## Contributing
+
+Report a wrong result with a sample export stripped of account details. See [Contributing](.github/CONTRIBUTING.md).
+
+**Integration guides**  
+[Google Ads](https://help.get-ryze.ai/integrations/google-ads) · [Google Analytics](https://help.get-ryze.ai/integrations/google-analytics) · [Google Search Console](https://help.get-ryze.ai/integrations/google-search-console)
+
+## Related [Ryze](https://www.get-ryze.ai/) repositories
+
+- [Ryze AI - Google Search Console MCP and Claude Skills](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-search-console-mcp): Claude skills to review Search Console traffic, queries and indexing, with an offline CSV path.
+- [Ryze AI - Technical SEO Claude skills](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-technical-seo-claude-skills): Claude skills to audit crawl findings, indexing, internal links and Product schema with local examples.
+- [Ryze AI - Semrush Claude skills for SEO exports | Semrush MCP alternative](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-semrush-claude-skills): Claude skills for Semrush keyword gaps, position changes, backlink gaps, and site audit exports. [Ryze AI](https://www.get-ryze.ai/) can add Search Console data.
+
+## License
+
+[MIT](LICENSE)
+
+See [NOTICE](NOTICE) for credits.
+
+---
+
+<p align="center"><a href="https://www.get-ryze.ai/">Ryze AI</a> · <a href="https://help.get-ryze.ai/">Help Center</a></p>

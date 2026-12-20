@@ -146,3 +146,12 @@ Cursor
 Midjourney
 Sidebar
 Add
+stickman
+stickman-video-director
+Engine
+Search
+seo-skills
+Godot
+GDExtension
+GDScript
+unslop-godot
