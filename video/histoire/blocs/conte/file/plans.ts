@@ -178,7 +178,8 @@ export const PLANS_FILE = [
   P("s4p3", "« Re-pardon ! » L'homme doré revient… déguisé en MARIÉE, en courant", 4, 8, F((c) =>
     trav(c, r2(5.0, 2.7, 6.8), r2(6.0, 2.7, 6.2), r2(5.6, 1.4, -4.0), r2(6.6, 1.4, -4.2), 46, { sy: 0.5 }),
   )),
-  P("s4p4", "« Ticket doré, édition limitée ! » Le GRAND ticket brandi (gros DING)", 4, 10, F((c) => seul(c, "dore", [0.6, 2.6, 9.6], [0.5, 1.6, -0.2], 44, { T: E(c).ticket5 }))),
+  // Correctif (lot 30, 20/12) : Bernard était coupé au bord gauche ; caméra décalée vers lui et champ un peu plus large : les deux en entier.
+  P("s4p4", "« Ticket doré, édition limitée ! » Le GRAND ticket brandi (gros DING)", 4, 10, F((c) => seul(c, "dore", [-0.5, 2.6, 10.4], [-0.6, 1.6, -0.2], 48, { T: E(c).ticket5 }))),
   P("s4p5", "« Encore vous ?! Déguisé en mariée ?! » Bernard face à la mariée", 4, 15, F((c) => groupe(c, ["bernard", "dore"], { recul: 10.0, dx: -0.6, h: 2.6, fov: 46, cy: 1.5 }))),
   P("s4p6", "« Et j'ai invité toute la noce ! » La noce entre en file indienne (cloches, confettis) et repousse Bernard au bout", 4, 22, F((c) =>
     large(r2(11.0, 3.4, 1.0), [pieds(c, "bernard")[0] - 2.0, 1.4, r2(0, 0, -4.2)[2]], 48, { sy: 0.45 }),

@@ -20,11 +20,11 @@ Compteur de règles : 14 → **15** (`histoires/compteur-regles.txt`). La vidéo
 | Durée | 85,8 s | 85,1 s | 78,7 s |
 | Mots dits | 257 (3 voix) | 247 (3 voix) | 203 (dialogues, 6 voix) |
 | Plans | 40 | 43 | 42 |
-| Taille | 52,7 Mo | 61,5 Mo | 55,9 Mo |
+| Taille | 52,7 Mo | 61,5 Mo | 59,8 Mo |
 | Question finale (dite en dernier) | Et toi, tu aurais reconnu ton chien après six ans ? | Et toi, qui a déjà eu peur pour toi ? | Et toi, qui t'a déjà doublé dans une file ? |
 | Hashtags | #Shorts #Chien #Storytime #Ferry #InThisTown | #Shorts #Regle15 #InThisTown #Storytime #MeilleurAmi | #Shorts #Humour #Sketch #FileDAttente #SaufMoi |
 | Miniature (une seule) | « NE PAS TOUCHER » | « MA PREMIÈRE MÈCHE BLANCHE » | « TOUJOURS DERNIER » |
-| Rendu | fait et contrôlé | fait, 2 plans refaits, contrôlé | fait et contrôlé |
+| Rendu | fait et contrôlé | fait, 2 plans refaits, contrôlé | fait, 1 plan refait (20 déc.), contrôlé |
 | Voix | ElevenLabs, 3 voix | ElevenLabs, 3 voix | ElevenLabs, 6 voix |
 | Mixage | contrôlé (mesures) | contrôlé (mesures) | contrôlé (mesures) |
 | Miniature | faite, vérifiée | faite, vérifiée | faite, vérifiée |
@@ -95,7 +95,7 @@ Outils :
 | Intensité intégrée | −16,4 LUFS | −16,4 LUFS | −16,6 LUFS |
 | Crête | −3,1 dBFS | −3,9 dBFS | −4,0 dBFS |
 | Voix (médiane pendant les mots) | −16,5 dB | −16,2 dB | −17,9 dB |
-| Transcription = script | oui (253/257 mots appariés) | oui (238/247) | oui (195/203) |
+| Transcription = script | oui (253/257 mots appariés) | oui (238/247) | oui (194/203) |
 | Avance des sous-titres sur la voix | 0,16 s (95 % < 0,21 s) | 0,16 s (95 % < 0,23 s) | 0,16 s (95 % < 0,24 s) |
 
 L'avance de 0,16 s est voulue : le mot s'affiche juste avant d'être entendu (réglage du lot 29).
@@ -143,7 +143,8 @@ L'avance de 0,16 s est voulue : le mot s'affiche juste avant d'être entendu (r�
    Seules les images de ces deux plans ont été re-rendues, puis remises à leur place. Aux raccords, le PSNR est d'environ 44 dB : les images sont identiques, à la compression près. Le contrôle complet a ensuite été refait.
 2. **Miniature C** : le premier cadrage coupait le chapeau de Bernard en haut. Un second rendu brut a été fait. Le texte est posé sur le corps, parce qu'il n'y a pas de place libre en haut.
 3. **Miniature A** : l'image brute de la scène 6 était trop sombre telle quelle. Elle a été recadrée sur le visage de Lina et éclaircie, avec plus de saturation. Le texte reprend le panneau de l'accroche, sans montrer la médaille.
-4. **A, en-tête du découpage** : il annonçait 265 mots ; le compte réel des mots dits est 257. C'est corrigé.
+4. **C, plan s4p4 (39,9 → 42,0 s), corrigé le 20 décembre** : Bernard était coupé à moitié au bord gauche pendant « Ticket doré, édition limitée ! ». La caméra est décalée vers lui et le champ un peu élargi (`video/histoire/blocs/conte/file/plans.ts`) : Bernard et la mariée sont entiers. Seules les images de ce plan ont été re-rendues puis remises à leur place (PSNR 43 à 48 dB aux raccords, piste son identique bit à bit). Le contrôle complet de C a été refait sur le fichier final (planches, pleine résolution à 40,2 / 41,0 / 41,9 s, son, synchro, transcription).
+5. **A, en-tête du découpage** : il annonçait 265 mots ; le compte réel des mots dits est 257. C'est corrigé.
 
 ## Limites connues (non bloquantes)
 
@@ -156,7 +157,6 @@ L'avance de 0,16 s est voulue : le mot s'affiche juste avant d'être entendu (r�
   - à 34,5 s, le soleil fait un fort halo derrière la mesureuse ;
   - l'affiche « RÈGLE N°16 / DEMAIN » est visible dans le décor dès la place, en teaser.
 - **C** :
-  - à 41,0 s, Bernard est à moitié coupé au bord gauche ;
   - à 64,5 s, il est petit dans son guichet, en partie caché par la mariée ;
   - à 71,3 s, un passant traverse le premier plan.
 - **C ressemble au sketch du lot 23** (`humour-commissariat`), qui avait aussi des tickets. C'est le concept imposé par la consigne du jour (tickets coupe-file, « GUICHET HUMAIN — PRIORITÉ ABSOLUE »). Le décor, les personnages et les gags sont nouveaux.

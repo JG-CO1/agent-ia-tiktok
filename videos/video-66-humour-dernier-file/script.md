@@ -31,5 +31,5 @@ Sketch absurde : à TICKETVILLE, tout le monde a un ticket doré coupe-file, sau
 ## Éléments de publication
 
 - **Titre** : Dans cette ville, tout le monde a un ticket coupe-file… sauf moi 🎫😤😂
-- **Description** : Dans ma ville, tout le monde a un ticket doré coupe-file, et tout le monde passe devant moi : la boulangerie, la mairie, l'hôpital 🎫 Un bébé, un pigeon, un escargot… alors j'ai voulu porter plainte, et ça s'est encore pire passé 😤😂 Et toi, qui t'a déjà doublé dans une file ?
+- **Description** : Dans ma ville, tout le monde a un ticket doré coupe-file, et tout le monde passe devant moi : la boulangerie, la mairie, l'hôpital 🎫 Un bébé, un pigeon, un escargot… alors j'ai voulu porter plainte, et ça a encore plus mal tourné 😤😂 Et toi, qui t'a déjà doublé dans une file ?
 - **Hashtags** : #Shorts #Humour #Sketch #FileDAttente #SaufMoi
