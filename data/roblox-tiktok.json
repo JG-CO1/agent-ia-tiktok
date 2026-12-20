@@ -24,6 +24,48 @@
     "envoye_le": "2026-12-20T15:09:46.080Z"
   },
   {
+    "dossier": "videos/lot23/A_PLAGE|videos/lot23/VIDEO_A_PLAGE.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot12/VIDEO_B_REGLE3",
+    "statut": "a_envoyer",
+    "titre": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu",
+    "legende": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu\n\nDans ma ville, il est interdit de parler à la statue de la place, parce qu'elle apprend tout ce qu'on lui dit. Depuis que ma mère est partie, je lui parle chaque soir, et elle vient de me répondre avec une voix que je connais.\nEt toi, quelle phrase de ta mère aimerais-tu réentendre ?\n#InThisTown #Regle3 #Storytime #TwistFinal #Emotion #roblox #histoire"
+  },
+  {
+    "dossier": "videos/lot26/A_CIMETIERE|videos/lot26/video_A_cimetiere.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot15/VIDEO_ALLO_DOUDOU",
+    "statut": "a_envoyer",
+    "titre": "Dans cette ville, Allo doudou cache le dernier souvenir de ma mère",
+    "legende": "Dans cette ville, Allo doudou cache le dernier souvenir de ma mère\n\nDans ma ville, chaque jour à dix-sept heures dix-sept, tout le monde danse Allo doudou, et je suis le seul à refuser. Jusqu'au jour où je trouve, dans le bureau du maire, une lettre que ma mère a écrite juste avant de partir.\nEt toi, quelle voix voudrais-tu entendre une dernière fois ?\n#AlloDoudou #InThisTown #Storytime #Emotion #roblox #histoire"
+  },
+  {
+    "dossier": "videos/lot10/VIDEO_B_REGLE2",
+    "statut": "a_envoyer",
+    "titre": "Règle n°2 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas",
+    "legende": "Règle n°2 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas\n\nDans ma ville, chaque maison n'a droit qu'à une seule photo de famille, et elle oublie ceux qui n'y sont pas. Le voisin d'en face sait tout de moi, et ma mère ne sait pas pourquoi elle dresse trois assiettes.\nEt chez toi, qui prend la photo sans jamais être dessus ?\n#InThisTown #Regle2 #Storytime #TwistFinal #Emotion #roblox #histoire"
+  },
+  {
+    "dossier": "videos/lot17/VIDEO_B_REGLE6",
+    "statut": "a_envoyer",
+    "titre": "Règle n°6 de la ville : ne traverse jamais la ligne bleue après 18 heures",
+    "legende": "Règle n°6 de la ville : ne traverse jamais la ligne bleue après 18 heures\n\nDans ma ville, une ligne lumineuse sépare le feu de la glace, et personne ne la traverse après 18 heures. Ce soir, j'ai désobéi, et j'ai compris pourquoi ma grand-mère vit seule de l'autre côté.\nEt toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?\nRègle n°7 demain : abonne-toi pour devenir habitant de la ville.\n#Regle6 #InThisTown #Storytime #GrandMere #roblox #histoire"
+  },
+  {
+    "dossier": "videos/lot6/VIDEO_03_CRAQUEMENTS",
+    "statut": "a_envoyer",
+    "titre": "Dans cette ville, faire craquer ses doigts est interdit… et la statue de la place apprend",
+    "legende": "Dans cette ville, faire craquer ses doigts est interdit… et la statue de la place apprend\n\nUn seul doigt craqué sous ma couverture, et un craquement lui a répondu, très loin. Chaque nuit, la statue de la place avait bougé un peu plus. Elle imitait quelqu'un.\nEt toi, tu craques tes doigts en ce moment ?\n#InThisTown #Horreur #TwistFinal #Suspense #Storytime #roblox #histoire"
+  },
+  {
+    "dossier": "videos/lot25/A_AEROPORT|videos/lot25/VIDEO_A_AEROPORT.mp4",
+    "statut": "a_envoyer"
+  },
+  {
     "dossier": "videos/lot5/VIDEO_01_MONSTRE",
     "statut": "a_envoyer",
     "titre": "Dans cette ville, une créature frappe chaque année à la porte d'une seule maison… cette année, c'est la nôtre",
@@ -40,12 +82,6 @@
     "statut": "a_envoyer",
     "titre": "Dans cette ville, chaque bruit devient du phonk… jusqu'à la porte blanche",
     "legende": "Dans cette ville, chaque bruit devient du phonk… jusqu'à la porte blanche\n\nUn pas, un klaxon, une porte qui claque : tout devient une basse qui fait trembler les murs. Mais un cowbell revient toujours au même rythme, et il mène à une porte blanche.\nEt toi, si tu vivais dans un rêve, voudrais-tu te réveiller ?\n#InThisTown #Phonk #TwistFinal #Mystere #Storytime #roblox #histoire"
-  },
-  {
-    "dossier": "videos/lot6/VIDEO_03_CRAQUEMENTS",
-    "statut": "a_envoyer",
-    "titre": "Dans cette ville, faire craquer ses doigts est interdit… et la statue de la place apprend",
-    "legende": "Dans cette ville, faire craquer ses doigts est interdit… et la statue de la place apprend\n\nUn seul doigt craqué sous ma couverture, et un craquement lui a répondu, très loin. Chaque nuit, la statue de la place avait bougé un peu plus. Elle imitait quelqu'un.\nEt toi, tu craques tes doigts en ce moment ?\n#InThisTown #Horreur #TwistFinal #Suspense #Storytime #roblox #histoire"
   },
   {
     "dossier": "videos/lot9/VIDEO_A_ECOLE",
@@ -66,22 +102,10 @@
     "legende": "Dans cet hôtel, la chambre 31 est réservée depuis 30 ans… mais personne n'y entre\n\nDepuis trente ans, la chambre 31 de mon hôtel est réservée, et personne n'a le droit d'y entrer. Cette nuit, j'ai désobéi, et j'ai découvert pourquoi sa clé n'avait jamais quitté son crochet.\nEt toi, quelle porte n'as-tu jamais osé ouvrir ?\n#InThisTown #Hotel #Storytime #TwistFinal #Emotion #roblox #histoire"
   },
   {
-    "dossier": "videos/lot10/VIDEO_B_REGLE2",
-    "statut": "a_envoyer",
-    "titre": "Règle n°2 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas",
-    "legende": "Règle n°2 de la ville : une seule photo par maison… et la maison oublie ceux qui n'y sont pas\n\nDans ma ville, chaque maison n'a droit qu'à une seule photo de famille, et elle oublie ceux qui n'y sont pas. Le voisin d'en face sait tout de moi, et ma mère ne sait pas pourquoi elle dresse trois assiettes.\nEt chez toi, qui prend la photo sans jamais être dessus ?\n#InThisTown #Regle2 #Storytime #TwistFinal #Emotion #roblox #histoire"
-  },
-  {
     "dossier": "videos/lot12/VIDEO_A_VILLAGE",
     "statut": "a_envoyer",
     "titre": "Dans ce village, quand quelqu'un pleure, tout le monde s'arrête… sauf moi, chaque soir",
     "legende": "Dans ce village, quand quelqu'un pleure, tout le monde s'arrête… sauf moi, chaque soir\n\nDans mon village, quand quelqu'un pleure, tout le monde s'arrête et ferme les yeux jusqu'à ce qu'il ait fini. Depuis trois ans, chaque soir à la même heure, tout se fige, et je suis le seul à bouger.\nEt toi, quand as-tu pleuré pour la dernière fois sans que personne ne le sache ?\n#InThisTown #Village #Storytime #TwistFinal #Emotion #roblox #histoire"
-  },
-  {
-    "dossier": "videos/lot12/VIDEO_B_REGLE3",
-    "statut": "a_envoyer",
-    "titre": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu",
-    "legende": "Règle n°3 de la ville : on ne parle jamais à la statue de la place… hier soir, elle m'a répondu\n\nDans ma ville, il est interdit de parler à la statue de la place, parce qu'elle apprend tout ce qu'on lui dit. Depuis que ma mère est partie, je lui parle chaque soir, et elle vient de me répondre avec une voix que je connais.\nEt toi, quelle phrase de ta mère aimerais-tu réentendre ?\n#InThisTown #Regle3 #Storytime #TwistFinal #Emotion #roblox #histoire"
   },
   {
     "dossier": "videos/lot14/VIDEO_A_HOPITAL",
@@ -94,12 +118,6 @@
     "statut": "a_envoyer",
     "titre": "Règle n°4 de la ville : à 12 ans, on choisit sa rive pour toujours… maman m'a dit de ne pas choisir",
     "legende": "Règle n°4 de la ville : à 12 ans, on choisit sa rive pour toujours… maman m'a dit de ne pas choisir\n\nDans ma ville, à douze ans, il faut choisir sa rive pour toujours, et ma mère m'a supplié de ne pas le faire. Cette nuit, je l'ai suivie en barque, et j'ai compris pourquoi sa porte est peinte de deux couleurs.\nEt toi, entre deux personnes que tu aimes, saurais-tu choisir ?\n#InThisTown #Regle4 #Storytime #TwistFinal #Maman #roblox #histoire"
-  },
-  {
-    "dossier": "videos/lot15/VIDEO_ALLO_DOUDOU",
-    "statut": "a_envoyer",
-    "titre": "Dans cette ville, Allo doudou cache le dernier souvenir de ma mère",
-    "legende": "Dans cette ville, Allo doudou cache le dernier souvenir de ma mère\n\nDans ma ville, chaque jour à dix-sept heures dix-sept, tout le monde danse Allo doudou, et je suis le seul à refuser. Jusqu'au jour où je trouve, dans le bureau du maire, une lettre que ma mère a écrite juste avant de partir.\nEt toi, quelle voix voudrais-tu entendre une dernière fois ?\n#AlloDoudou #InThisTown #Storytime #Emotion #roblox #histoire"
   },
   {
     "dossier": "videos/lot16/VIDEO_A_TRAIN",
@@ -118,12 +136,6 @@
     "statut": "a_envoyer",
     "titre": "Dans cet immeuble, chaque enfant reçoit un étage selon son pouvoir… sauf moi",
     "legende": "Dans cet immeuble, chaque enfant reçoit un étage selon son pouvoir… sauf moi\n\nDans mon immeuble, ton étage dépend de ton pouvoir, et le mien s'appelle zéro. Quand tout s'effondre, je découvre ce que maman cachait depuis ma naissance.\nEt toi, que donnerais-tu pour protéger quelqu'un qui ne le saura jamais ?\nRègle n°7 de la ville demain sur la chaîne.\n#InThisTown #Storytime #Pouvoir #Maman #roblox #histoire"
-  },
-  {
-    "dossier": "videos/lot17/VIDEO_B_REGLE6",
-    "statut": "a_envoyer",
-    "titre": "Règle n°6 de la ville : ne traverse jamais la ligne bleue après 18 heures",
-    "legende": "Règle n°6 de la ville : ne traverse jamais la ligne bleue après 18 heures\n\nDans ma ville, une ligne lumineuse sépare le feu de la glace, et personne ne la traverse après 18 heures. Ce soir, j'ai désobéi, et j'ai compris pourquoi ma grand-mère vit seule de l'autre côté.\nEt toi, aurais-tu traversé la ligne bleue pour elle… ou obéi à la règle ?\nRègle n°7 demain : abonne-toi pour devenir habitant de la ville.\n#Regle6 #InThisTown #Storytime #GrandMere #roblox #histoire"
   },
   {
     "dossier": "videos/lot17/VIDEO_C_HUMOUR_JE_REVIENS",
@@ -160,5 +172,29 @@
     "statut": "a_envoyer",
     "titre": "Le contrôle technique des excuses : il était juste en retard 💀",
     "legende": "Le contrôle technique des excuses : il était juste en retard 💀\n\nDans cette ville, un agent contrôle la validité de tes excuses… et aucune ne passe. 😂 Il voulait juste expliquer son retard : il repart avec une facture. 💀\nEt toi, c'est quoi ta pire excuse de retard ?\n#Humour #Sketch #VilleRP #TikTokFrance #roblox #histoire"
+  },
+  {
+    "dossier": "videos/lot23/B_REGLE_9|videos/lot23/VIDEO_B_REGLE_9.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot23/C_COMMISSARIAT|videos/lot23/VIDEO_C_COMMISSARIAT.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot25/B_REGLE_10|videos/lot25/VIDEO_B_REGLE_10.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot25/C_AUTO_ECOLE|videos/lot25/VIDEO_C_AUTO_ECOLE.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot26/B_REGLE_11|videos/lot26/video_B_regle_11.mp4",
+    "statut": "a_envoyer"
+  },
+  {
+    "dossier": "videos/lot26/C_PERMIS_DE_PARLER|videos/lot26/video_C_permis_de_parler.mp4",
+    "statut": "a_envoyer"
   }
 ]

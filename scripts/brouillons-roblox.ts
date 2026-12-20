@@ -3,6 +3,7 @@
  * Demande du propriétaire (19-20/12/2026) : le compte TikTok d'Ecto sert désormais aux vidéos Roblox.
  * L'application TikTok n'est pas auditée : l'API ne peut envoyer qu'en brouillon (boîte de réception de l'appli), sans
  * légende. La légende prête à copier est donc écrite dans docs/roblox.html (GitHub Pages).
+ * Une entrée « dossier|chemin.mp4 » désigne une vidéo rangée hors de son dossier (lots 23 et suivants).
  * Usage : tsx scripts/brouillons-roblox.ts [nombre]   (par défaut 3 ; TikTok limite les brouillons en attente)
  * Le statut enregistré dans data/roblox-tiktok.json vient toujours d'une réponse d'API.
  */
@@ -57,7 +58,7 @@ async function main() {
   // légendes de toutes les vidéos (pour la page), lues sur la branche de production
   for (const e of etat) {
     if (e.legende) continue;
-    const r = await fetch(RAW + e.dossier + "/publication.txt");
+    const r = await fetch(RAW + e.dossier.split("|")[0] + "/publication.txt");
     if (r.ok) Object.assign(e, legende(await r.text()));
   }
   let envoyes = 0;
@@ -66,7 +67,8 @@ async function main() {
     if (e.statut !== "a_envoyer" && e.statut !== "ERREUR") continue;
     const tmp = path.join(os.tmpdir(), "roblox.mp4");
     try {
-      const r = await fetch(RAW + e.dossier + "/video_finale.mp4");
+      const [, video] = e.dossier.split("|");
+      const r = await fetch(RAW + (video ?? e.dossier + "/video_finale.mp4"));
       if (!r.ok) throw new Error(`vidéo introuvable (HTTP ${r.status})`);
       fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()));
       const id = await uploadDraft(tmp);
