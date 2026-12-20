@@ -241,7 +241,7 @@
     ],
     "commentaire_epingle": "À quel commerçant tu proposerais cette analyse ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 116,
@@ -251,9 +251,9 @@
     "youtube": {
       "id": "pD_SXGXPmiM",
       "url": "https://youtube.com/shorts/pD_SXGXPmiM",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-20T13:15:00Z",
-      "verifie_le": "2026-12-17T21:49:17.001Z"
+      "verifie_le": "2026-12-20T13:29:36.289Z"
     },
     "instagram": {
       "conteneur": "18182639218415126",
@@ -368,6 +368,11 @@
       "date": "2026-12-20T13:16:00.458Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-20T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhK_KX_CQmX/"
+    },
+    {
+      "date": "2026-12-20T13:29:36.289Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
