@@ -226,8 +226,21 @@
     ],
     "commentaire_epingle": "Quel bug de jeu t'a le plus fait perdre de temps ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 128,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/128",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "JeAXN8Icvsk",
+      "url": "https://youtube.com/shorts/JeAXN8Icvsk",
+      "statut": "programme",
+      "verifie_le": "2026-12-20T13:41:52.684Z",
+      "programme_pour": "2026-12-23T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-20T13:50:00.000Z",
@@ -308,6 +321,16 @@
       "date": "2026-12-20T13:35:06.338Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-20T13:41:51.077Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/128"
+    },
+    {
+      "date": "2026-12-20T13:41:52.684Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-23T19:00:00+01:00"
     }
   ]
 }

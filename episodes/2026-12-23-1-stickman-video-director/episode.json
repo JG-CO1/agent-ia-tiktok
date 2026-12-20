@@ -242,8 +242,21 @@
     ],
     "commentaire_epingle": "Quel sujet tu mettrais en vidéo stickman en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 126,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/126",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "gn3MwGPU1-0",
+      "url": "https://youtube.com/shorts/gn3MwGPU1-0",
+      "statut": "programme",
+      "verifie_le": "2026-12-20T13:40:54.580Z",
+      "programme_pour": "2026-12-23T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-20T13:16:26.028Z",
@@ -349,6 +362,16 @@
       "date": "2026-12-20T13:34:58.739Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-20T13:40:22.381Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/126"
+    },
+    {
+      "date": "2026-12-20T13:40:54.580Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-23T09:00:00+01:00"
     }
   ]
 }
