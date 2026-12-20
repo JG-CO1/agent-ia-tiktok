@@ -2527,6 +2527,27 @@
         "permalien": "https://www.instagram.com/reel/DhKV_I9BTq3/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-20-2-shopify-ventes-csv-service",
+      "date": "2026-12-20T13:00:00+01:00",
+      "titre": "Pourquoi les ventes baissent ? Claude analyse l'export Shopify",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Skills Shopify : analyser les ventes d'une boutique à partir d'un export CSV, idée de service à tester",
+      "sources": [
+        "https://github.com/Ryze-AI-Adgent/shopify-mcp"
+      ],
+      "youtube": {
+        "id": "pD_SXGXPmiM",
+        "url": "https://youtube.com/shorts/pD_SXGXPmiM",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "17981190173936656",
+        "permalien": "https://www.instagram.com/reel/DhK_KX_CQmX/",
+        "statut": "publie"
+      }
     }
   ]
 }

@@ -11,3 +11,7 @@
 {"date":"2026-12-20T12:18:47.880Z","niveau":"ok","etape":"stats","message":"96 épisode(s) suivis"}
 {"date":"2026-12-20T12:18:48.526Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-20.md (38 vidéo(s))"}
 {"date":"2026-12-20T12:18:48.989Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-20T13:14:48.724Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-20T13:16:01.303Z","niveau":"warn","etape":"publication","message":"2026-12-20-2-shopify-ventes-csv-service : YouTube : encore private (programmée 2026-12-20T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhK_KX_CQmX/"}
+{"date":"2026-12-20T13:16:01.310Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-20T13:16:01.750Z","niveau":"ok","etape":"legendes","message":"102 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
