@@ -1,0 +1,43 @@
+name: Vidéos Roblox -> brouillons TikTok (Histoire Roblox)
+
+# Demande du propriétaire (19-20/12/2026) : le compte TikTok de Studio Fantôme devient « Histoire Roblox ».
+# Chaque jour, envoie les 3 vidéos Roblox suivantes (config/roblox-tiktok.json) en brouillon dans l'appli TikTok
+# (application non auditée : pas de publication directe possible) et met à jour la page des légendes docs/roblox.html.
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+    inputs:
+      nombre:
+        description: "Nombre de vidéos à envoyer"
+        default: "3"
+
+permissions:
+  contents: write
+
+# même groupe que Publication : un seul renouvellement du jeton TikTok à la fois
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          paquets_facultatifs: "true"
+      - name: Envoyer les brouillons
+        env:
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY || secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          FM_CLE_JETONS: ${{ secrets.FM_CLE_JETONS }}
+        run: npx tsx scripts/brouillons-roblox.ts "${{ inputs.nombre || '3' }}"
+      - name: Enregistrer
+        if: always()
+        run: |
+          git add -A -- docs/roblox.html 2>/dev/null || true
+          ./scripts/commit-etat.sh "Brouillons TikTok Roblox $(TZ=Europe/Paris date '+%F %H:%M')"
