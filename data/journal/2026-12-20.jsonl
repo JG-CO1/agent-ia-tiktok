@@ -401,3 +401,7 @@
 {"date":"2026-12-20T15:09:46.080Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7721402889767389206)"}
 {"date":"2026-12-20T15:15:28.395Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7721404955688617987)"}
 {"date":"2026-12-20T15:16:21.631Z","niveau":"ok","etape":"tiktok","message":"Brouillon envoyé (publish_id v_inbox_file~v2.7721405135419590678)"}
+{"date":"2026-12-20T17:14:59.037Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-20T17:16:20.681Z","niveau":"warn","etape":"publication","message":"2026-12-20-3-scientific-agent-skills-science : YouTube : encore private (programmée 2026-12-20T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhLatkXOrAj/"}
+{"date":"2026-12-20T17:16:20.693Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-20T17:16:21.312Z","niveau":"ok","etape":"legendes","message":"105 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

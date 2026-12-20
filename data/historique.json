@@ -2548,6 +2548,27 @@
         "permalien": "https://www.instagram.com/reel/DhK_KX_CQmX/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-20-3-scientific-agent-skills-science",
+      "date": "2026-12-20T19:00:00+01:00",
+      "titre": "177 skills de science pour ton agent IA",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "Scientific Agent Skills : 177 skills de science pour ton agent",
+      "sources": [
+        "https://github.com/K-Dense-AI/scientific-agent-skills"
+      ],
+      "youtube": {
+        "id": "uZmPvar-uHE",
+        "url": "https://youtube.com/shorts/uZmPvar-uHE",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18124212467005367",
+        "permalien": "https://www.instagram.com/reel/DhLatkXOrAj/",
+        "statut": "publie"
+      }
     }
   ]
 }
