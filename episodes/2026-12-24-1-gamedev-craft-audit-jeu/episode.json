@@ -208,8 +208,21 @@
     ],
     "commentaire_epingle": "C'est quoi le blocage n°1 de ton jeu ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 129,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/129",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "nsBlKvPmLDA",
+      "url": "https://youtube.com/shorts/nsBlKvPmLDA",
+      "statut": "programme",
+      "verifie_le": "2026-12-21T13:47:28.082Z",
+      "programme_pour": "2026-12-24T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-21T13:16:55.373Z",
@@ -280,6 +293,16 @@
       "date": "2026-12-21T13:40:28.263Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-21T13:46:54.732Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/129"
+    },
+    {
+      "date": "2026-12-21T13:47:28.082Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-24T09:00:00+01:00"
     }
   ]
 }
