@@ -2611,6 +2611,27 @@
         "permalien": "https://www.instagram.com/reel/DhNj9UcC9WG/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-21-3-icode-dive-voix-ordinateur-agents",
+      "date": "2026-12-21T19:00:00+01:00",
+      "titre": "Parle à Dive : il clique, tape ou appelle Claude Code",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "iCode Dive : piloter l'ordinateur et Claude Code à la voix",
+      "sources": [
+        "https://github.com/icodehq/icode-dive"
+      ],
+      "youtube": {
+        "id": "2oqcTCThBqA",
+        "url": "https://youtube.com/shorts/2oqcTCThBqA",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18112592816205137",
+        "permalien": "https://www.instagram.com/reel/DhN_cC-uWOg/",
+        "statut": "publie"
+      }
     }
   ]
 }

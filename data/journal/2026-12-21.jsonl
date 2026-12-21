@@ -486,3 +486,7 @@
 {"date":"2026-12-21T15:23:00.043Z","niveau":"ok","etape":"stats","message":"100 épisode(s) suivis"}
 {"date":"2026-12-21T15:23:00.425Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-21.md (39 vidéo(s))"}
 {"date":"2026-12-21T15:23:00.848Z","niveau":"ok","etape":"legendes","message":"107 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-21T17:14:49.656Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-21T17:15:48.834Z","niveau":"warn","etape":"publication","message":"2026-12-21-3-icode-dive-voix-ordinateur-agents : YouTube : encore private (programmée 2026-12-21T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhN_cC-uWOg/"}
+{"date":"2026-12-21T17:15:48.848Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-21T17:15:49.578Z","niveau":"ok","etape":"legendes","message":"106 légende(s) TikTok, dont 12 brouillon(s) à publier"}
