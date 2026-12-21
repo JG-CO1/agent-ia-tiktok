@@ -1,0 +1,108 @@
+{
+  "mise_en_scene": "ronaldo",
+  "episode": "sportif-ronaldo",
+  "id": "sportif-ronaldo",
+  "format": "longue",
+  "titre": "La vie de Cristiano Ronaldo racontée façon Roblox ⚽",
+  "cloture": "",
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "queue": 12.0,
+  "decalage_mots": -0.13,
+  "voix": {
+    "vitesse": 0.94,
+    "stabilite": 0.5,
+    "similarite": 0.8,
+    "style": 0.25
+  },
+  "prononciation": {
+    "Funchal": "Founnchal",
+    "Nacional": "Nassional",
+    "Bernabéu": "Bernabéou",
+    "Luzhniki": "Loujniki",
+    "Al-Nassr": "Al-Nasr",
+    "Al Fayha": "Al Faïha",
+    "Bolton": "Boltonne",
+    "Serie A": "Séri A",
+    "LaLiga": "La Liga"
+  },
+  "ralentir": 0.95,
+  "mots_jaunes": [
+    "Madère",
+    "Cristiano",
+    "Ronaldo",
+    "Ballon",
+    "Ballons",
+    "Or",
+    "record",
+    "records",
+    "Ligue",
+    "Ligues",
+    "champions",
+    "Coupe",
+    "Coupes",
+    "monde",
+    "Euro",
+    "finale",
+    "capitaine",
+    "Sporting",
+    "Manchester",
+    "Madrid",
+    "Juventus",
+    "Portugal",
+    "1985",
+    "2001",
+    "2002",
+    "2003",
+    "2008",
+    "2009",
+    "2014",
+    "2016",
+    "2017",
+    "2018",
+    "2022",
+    "2026",
+    "991",
+    "cinq",
+    "six",
+    "trente-et-un",
+    "Éder"
+  ],
+  "scenes": [
+    {
+      "titre": "L'enfant qui voulait conquérir le monde",
+      "texte": "Il a remporté cinq Ballons d'Or. Il a été le premier joueur à gagner cinq fois la Ligue des champions. Il a mené le Portugal, comme capitaine, vers son tout premier grand trophée. Et il est devenu le premier joueur à marquer dans six Coupes du monde différentes. Mais avant les stades immenses et les trophées, il y avait un enfant, sur une petite île de l'océan Atlantique, qui ne pensait qu'au football. Son nom : Cristiano Ronaldo. Et son histoire ne parle pas seulement de buts. Elle parle d'un départ très jeune, loin des siens, d'un travail sans relâche, de blessures, de nouveaux départs, et d'une volonté qui ne s'est jamais arrêtée. Voici sa vie, racontée façon Roblox."
+    },
+    {
+      "titre": "Chapitre 1 : Enfance à Madère",
+      "texte": "Cristiano Ronaldo dos Santos Aveiro naît le 5 février 1985 à Funchal, sur l'île de Madère, au Portugal. Il est le plus jeune de quatre enfants. Son prénom lui a été donné en hommage à Ronald Reagan, l'un des acteurs préférés de son père. La famille vit dans un quartier populaire, dans une petite maison au toit de tôle qui regarde l'océan. L'argent manque souvent. Sa mère travaille comme cuisinière et femme de ménage pour nourrir les enfants. C'est par son père qu'il découvre le football : celui-ci s'occupe pendant un temps de l'équipement d'un club de jeunes. Et très vite, le petit garçon ne vit plus que pour le ballon. Selon son parrain, il lui arrive de sauter un repas, ou de s'échapper par la fenêtre de sa chambre avec un ballon, au lieu de faire ses devoirs. Vers dix ans, on parle déjà de lui comme d'un phénomène. Il dribble, il tire, il recommence, encore et encore. Après un passage au club du Nacional, à Madère, son talent dépasse les frontières de l'île. En 2001, il signe au Sporting, à Lisbonne. Pour suivre son rêve, l'adolescent va devoir quitter Madère, sa mère et sa famille, et traverser la mer.",
+      "pause_avant": 2.8
+    },
+    {
+      "titre": "Chapitre 2 : Les premiers pas au Sporting",
+      "texte": "À Lisbonne, tout est plus grand. Le centre d'entraînement, la ville, les attentes. Le jeune Madérien est loin de chez lui, mais il s'accroche. Il s'entraîne, il progresse, il veut toujours plus. Chaque séance est une occasion de prouver qu'il a sa place. Le 14 août 2002, à seulement dix-sept ans, Cristiano Ronaldo fait ses débuts avec l'équipe première du Sporting. Le match se joue en Ligue des champions, au troisième tour de qualification, contre l'Inter Milan. Le score reste vierge, zéro à zéro, mais le jeune joueur a enfin franchi la porte du football professionnel. Puis arrive une soirée qui va tout changer. Lors d'un match face à Manchester United, Ronaldo éblouit tout le monde par ses dribbles et sa technique. Même les joueurs anglais sont impressionnés. Plusieurs d'entre eux demandent à leur entraîneur de recruter ce jeune Portugais. Le club anglais ne tarde pas. Le 16 août 2003, Cristiano Ronaldo joue son premier match avec Manchester United, face à Bolton. Victoire quatre à zéro. Son entraîneur, Sir Alex Ferguson, parle de débuts merveilleux. Le garçon de Madère arrive en Angleterre. Une nouvelle langue, un nouveau pays, un football plus rude, et souvent, de la pluie.",
+      "pause_avant": 2.8
+    },
+    {
+      "titre": "Chapitre 3 : L'ascension à Manchester",
+      "texte": "En Angleterre, tout est nouveau pour lui. En 2005, un drame le frappe : son père meurt. Ronaldo n'a que vingt ans, et il était proche de lui. Mais il continue d'avancer. Saison après saison, il marque de plus en plus. Avec Manchester United, il remporte trois titres de champion d'Angleterre. Lors de la saison 2007-2008, il marque trente-et-un buts en trente-quatre matchs de championnat et termine meilleur buteur. Puis arrive la finale de la Ligue des champions 2008, à Moscou, dans le stade Luzhniki, face à Chelsea. Ronaldo ouvre le score d'une tête. Mais Chelsea égalise, un partout. Il faut aller jusqu'aux tirs au but. Au bout du suspense, Manchester United s'impose six tirs au but à cinq. Ronaldo est champion d'Europe. La même année, il reçoit son premier Ballon d'Or, en tant que joueur de Manchester United. Après six saisons en Angleterre, le jeune garçon de Madère est devenu l'un des meilleurs joueurs du monde. Et un nouveau défi l'attend déjà, en Espagne.",
+      "pause_avant": 2.8
+    },
+    {
+      "titre": "Chapitre 4 : Le sommet au Real Madrid et avec le Portugal",
+      "texte": "Le 6 juillet 2009, Cristiano Ronaldo est présenté au public dans le stade Santiago Bernabéu. Ce jour-là, deux légendes l'accompagnent : Eusébio et Alfredo Di Stéfano. Au Real Madrid, il entre dans une autre dimension. Il marque, encore et encore : quatre cent cinquante-et-un buts en quatre cent trente-huit matchs officiels, plus d'un but par match en moyenne. Personne, dans toute l'histoire du club, n'a marqué autant. Il inscrit soixante-et-un buts en une seule saison, un record pour un joueur du Real Madrid. Et en une seule édition de la Ligue des champions, il en marque dix-sept, un record de la compétition. Il remporte le Ballon d'Or en 2013, puis en 2014, en 2016, et en 2017. Ce cinquième Ballon d'Or lui permet d'égaler le record de Lionel Messi. Avec le Real Madrid, il gagne deux championnats d'Espagne, et il soulève quatre Ligues des champions, dont trois d'affilée juste avant son départ. Il devient ainsi le premier homme à remporter la Ligue des champions cinq fois. Mais avec le Portugal, le chemin est plus difficile. En 2014, à l'approche de la Coupe du monde, il souffre d'une tendinite au genou gauche, et d'une blessure à la cuisse gauche. Deux ans plus tard, à l'Euro 2016, le Portugal atteint la finale, contre la France, au Stade de France. Mais en première période, son capitaine est touché, et doit quitter le terrain. Ses coéquipiers doivent continuer sans lui. Le match va jusqu'aux prolongations. À la cent-neuvième minute, Éder marque. Le Portugal gagne un à zéro et remporte le premier grand trophée de son histoire. Trois ans plus tard, Ronaldo soulève aussi la Ligue des nations, toujours comme capitaine.",
+      "pause_avant": 2.8
+    },
+    {
+      "titre": "Chapitre 5 : Les épreuves et les nouveaux défis",
+      "texte": "Après neuf saisons à Madrid, Ronaldo choisit de repartir de zéro. Le 10 juillet 2018, il signe à la Juventus, en Italie. À trente-trois ans, il découvre un nouveau pays, un nouveau championnat, une nouvelle défense à battre. À Turin, il remporte la Supercoupe, le championnat d'Italie, puis la Coupe d'Italie. Lors de ses trois premières saisons en Serie A, il marque quatre-vingt-un buts, plus que n'importe quel autre joueur du championnat. Il termine meilleur buteur de Serie A. Il devient ainsi le premier joueur à avoir été meilleur buteur en Angleterre, en Espagne et en Italie. En trois ans, il dispute cent trente-trois matchs, marque cent un buts et gagne cinq trophées. Le 31 août 2021, il fait son retour à Manchester United, le club qui l'avait révélé. Mais cette deuxième aventure s'arrête vite. En novembre 2022, le club annonce qu'il a trouvé un accord avec lui pour mettre fin à son contrat. Ronaldo choisit alors un nouveau défi. Le 30 décembre 2022, le club saoudien d'Al-Nassr annonce son arrivée. Fin janvier 2023, il joue son premier match en Arabie saoudite. Un nouveau continent, un nouveau championnat, et de nouveaux stades. Une fois encore, il repart de zéro. Et une fois encore, il continue de marquer.",
+      "pause_avant": 2.8
+    },
+    {
+      "titre": "Chapitre 6 : Un héritage historique",
+      "texte": "En 2026, Cristiano Ronaldo dispute sa sixième Coupe du monde. Pendant l'été, il marque les cent quarante-quatrième, cent quarante-cinquième et cent quarante-sixième buts de sa carrière internationale. Il devient le premier joueur à marquer dans six phases finales de Coupe du monde : en 2006, 2010, 2014, 2018, 2022 et 2026. Le 5 novembre 2026, il annonce sa retraite internationale. Il quitte la sélection du Portugal avec deux cent trente-quatre sélections et cent quarante-six buts. Deux records du football international masculin : le plus de matchs, et le plus de buts. Il est aussi devenu le premier joueur à atteindre neuf cents buts en carrière. Avec Al-Nassr, il continue de jouer, et il porte le brassard de capitaine. Le 17 décembre 2026, il marque deux fois face à Al Fayha, dans une victoire quatre à deux. Ce sont les buts numéro neuf cent quatre-vingt-dix et neuf cent quatre-vingt-onze de sa carrière. De son île de l'Atlantique aux stades d'Europe, puis jusqu'en Arabie saoudite, il n'a jamais cessé de chercher le prochain but. Au fond, son histoire tient dans un ballon. Celui de Madère, qu'un enfant emportait par la fenêtre de sa chambre au lieu de faire ses devoirs. Celui qu'il a emporté de l'autre côté de la mer, très jeune, loin des siens. Celui des finales gagnées, des blessures, et des nouveaux départs. L'enfant de Madère est devenu l'un des plus grands joueurs de l'histoire du football.",
+      "pause_avant": 2.8
+    }
+  ]
+}

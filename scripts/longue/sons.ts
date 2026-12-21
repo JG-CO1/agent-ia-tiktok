@@ -10,19 +10,21 @@ import { PLANS as PLANS_LONGUE } from "../../video/histoire/blocs/conte/longue/p
 import { PLANS as PLANS_SPORTIF } from "../../video/histoire/blocs/conte/sportif/plans";
 import { PLANS as PLANS_LEBRON, LIEUX_IDS_LEBRON } from "../../video/histoire/blocs/conte/lebron/plans";
 import { PLANS as PLANS_MESSI, LIEUX_IDS_MESSI } from "../../video/histoire/blocs/conte/messi/plans";
+import { PLANS as PLANS_RONALDO, LIEUX_IDS_RONALDO } from "../../video/histoire/blocs/conte/ronaldo/plans";
 
 const id = process.argv[2] ?? "longue-dimanche";
 const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
 const sportif = spec.mise_en_scene === "sportif";
 const lebron = spec.mise_en_scene === "lebron";
 const messi = spec.mise_en_scene === "messi";
-const PLANS = messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
-const BASE = messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";
+const ronaldo = spec.mise_en_scene === "ronaldo";
+const PLANS = ronaldo ? PLANS_RONALDO : messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
+const BASE = ronaldo ? "ronaldo" : messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";
 const m = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8"));
 const minutage = { ...m, voix: null };
 const plans = decouper(spec, minutage, PLANS);
 // on importe uniquement les sons.ts de chaque lieu (les Decor.tsx créent des textures canvas : impossible hors navigateur)
-const LIEUX_IDS = messi ? LIEUX_IDS_MESSI : lebron ? LIEUX_IDS_LEBRON : sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
+const LIEUX_IDS = ronaldo ? LIEUX_IDS_RONALDO : messi ? LIEUX_IDS_MESSI : lebron ? LIEUX_IDS_LEBRON : sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
 const fns: Record<string, (r: any, m: any, p: any, d: any) => any[]> = {};
 for (const l of LIEUX_IDS) {
   const mod = await import(`../../video/histoire/blocs/conte/${BASE}/lieux/${l}/sons.ts`);

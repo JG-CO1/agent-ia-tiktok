@@ -91,7 +91,8 @@ export async function synthesize(text: string, outMp3: string, o: SynthOptions):
         method: "POST",
         headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: withTs ? "application/json" : "audio/mpeg" },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(120_000),
+        // ELEVENLABS_TIMEOUT_MS : textes longs (vidéos longues, ~8 000 caractères) : le modèle peut dépasser 2 min ; un abandon prématuré est facturé.
+        signal: AbortSignal.timeout(Number(process.env.ELEVENLABS_TIMEOUT_MS) || 120_000),
       });
     } catch (e) {
       // Réseau coupé ou délai dépassé (panne passagère d'ElevenLabs) : on réessaie, plus patiemment que pour un 5xx.

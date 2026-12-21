@@ -34,6 +34,7 @@ import { PLANS as PLANS_LONGUE } from "./conte/longue/plans";
 import { PLANS as PLANS_SPORTIF } from "./conte/sportif/plans";
 import { PLANS as PLANS_LEBRON } from "./conte/lebron/plans";
 import { PLANS as PLANS_MESSI } from "./conte/messi/plans";
+import { PLANS as PLANS_RONALDO } from "./conte/ronaldo/plans";
 import { PLANS as PLANS_HOPITAL } from "./conte/hopital/plans";
 import { PLANS as PLANS_RIVES } from "./conte/rives/plans";
 import { PLANS as PLANS_DOUDOU } from "./conte/doudou/plans";
@@ -97,6 +98,7 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "sportif") return PLANS_SPORTIF;
   if (nom === "lebron") return PLANS_LEBRON;
   if (nom === "messi") return PLANS_MESSI;
+  if (nom === "ronaldo") return PLANS_RONALDO;
   if (nom === "reggae") return PLANS_REGGAE;
   if (nom === "bebeshorloge") return PLANS_BEBESHORLOGE;
   if (nom === "faimmemoire") return PLANS_FAIMMEMOIRE;
