@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narrateur, inspectrice, oncle ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : conte/carillon, conte/coeur, maisons/bip, maisons/carillon, maisons/cartes, maisons/clochette, maisons/coeur, maisons/feu, maisons/lande, maisons/leve-maison, maisons/marteau, maisons/metre, maisons/montee, maisons/nuit-hiver, maisons/oiseau, maisons/pas-cabane, maisons/pas-maison, maisons/pas-papa, maisons/portail, maisons/porte-cabane, maisons/pose-maison, maisons/poussiere, maisons/sting, maisons/velo-facteur, maisons/ville-hiver, maisons/whoosh

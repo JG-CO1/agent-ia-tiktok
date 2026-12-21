@@ -1,0 +1,423 @@
+{
+ "titre": "Règle n°16 de la ville : chaque nuit, ta maison marche vers la personne que tu aimes le plus",
+ "duree_s": 86.02,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 248,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 6.69,
+   "texte": "Règle n°16 de la ville : chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Règle n°16 de la ville : chaque nuit, ta maison fait un pas vers la personne que tu aimes le plus.",
+     "debut_s": 0.15,
+     "fin_s": 6.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.31,
+     "image": "« Règle n°16 de la ville » (accroche) : la nuit, dans la grand-rue enneigée, la boulangerie rouge sort quatre pattes de ses fondations et fait un pas lourd"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.31,
+     "duree_s": 2.07,
+     "image": "« Chaque nuit » (plan serré, au ras du givre) : une énorme patte de pierre se pose ; la neige gicle, les vitres tremblent"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.38,
+     "duree_s": 2.25,
+     "image": "« Vers la personne que tu aimes le plus » : le panneau « RÈGLE N°16 : TA MAISON SAIT QUI TU AIMES » ; derrière, la maison verte du maire se lève et traverse la place"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le matin",
+   "debut_s": 6.69,
+   "fin_s": 14.55,
+   "texte": "Le matin, tout le monde regarde où sa maison a dormi. La boulangère s'est réveillée collée au facteur. Le maire, devant la pâtisserie.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Le matin, tout le monde regarde où sa maison a dormi. La boulangère s'est réveillée collée au facteur. Le maire, devant la pâtisserie.",
+     "debut_s": 6.69,
+     "fin_s": 14.49
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.63,
+     "duree_s": 3.07,
+     "image": "« Le matin, toute la ville regarde » : la grand-rue au matin ; d'énormes empreintes dans le givre ; deux voisins devant le trou laissé par la boulangerie"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 9.71,
+     "duree_s": 2.7,
+     "image": "« La boulangère » : la boulangerie collée contre la poste ; la boulangère et le facteur, sur le trottoir, se regardent et rougissent"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 12.41,
+     "duree_s": 2.07,
+     "image": "« Le maire » (depuis la pâtisserie, derrière la vitrine) : le maire sort de sa maison plantée juste devant, nez à nez avec les gâteaux, et éclate de rire"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Monsieur Joseph",
+   "debut_s": 14.55,
+   "fin_s": 20.22,
+   "texte": "Et la maison de monsieur Joseph marche chaque nuit jusqu'au cimetière, devant la tombe de sa femme.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Et la maison de monsieur Joseph marche chaque nuit jusqu'au cimetière, devant la tombe de sa femme.",
+     "debut_s": 14.55,
+     "fin_s": 20.12
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 14.49,
+     "duree_s": 2.93,
+     "image": "« Monsieur Joseph » : sa maison jaune est plantée au bout de la rue, devant le cimetière ; il sort avec sa canne et ouvre le portail qui grince ; un oiseau s'envole"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 17.41,
+     "duree_s": 2.75,
+     "image": "« La tombe de sa femme » : dans le cimetière enneigé, il pose une fleur rouge sur la tombe"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Personne",
+   "debut_s": 20.22,
+   "fin_s": 30.1,
+   "texte": "Moi, je disais que je n'aimais personne. Notre maison n'avait jamais bougé. Jusqu'à mardi. Cette nuit-là, elle s'est levée sur ses fondations et elle a traversé la rue.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Moi, je disais que je n'aimais personne. Notre maison n'avait jamais bougé.",
+     "debut_s": 20.22,
+     "fin_s": 24.69
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Jusqu'à mardi. Cette nuit-là, elle s'est levée sur ses fondations et elle a traversé la rue.",
+     "debut_s": 24.69,
+     "fin_s": 30.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 20.16,
+     "duree_s": 2.37,
+     "image": "« Notre maison, elle, ne bouge jamais » : au crépuscule rose, le narrateur, bras croisés, devant sa maison bleu canard"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 22.53,
+     "duree_s": 2.1,
+     "image": "« Pas un pas » : toutes les maisons ont des empreintes devant leur porte ; pas la sienne"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 24.63,
+     "duree_s": 2.22,
+     "image": "« Jusqu'à mardi » : la nuit, il ne dort pas ; il est debout à la fenêtre de sa mansarde, sous le pignon"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 26.86,
+     "duree_s": 1.56,
+     "image": "« Elle s'est levée » (dans la mansarde) : le plancher monte d'un coup ; le narrateur se retourne, terrifié, une main sur la vitre ; dehors, la maison lilas d'en face finit son pas"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 28.41,
+     "duree_s": 1.63,
+     "image": "« Elle a traversé la rue » (plan large, en hauteur) : la maison enjambe la grand-rue à grands pas"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La ligne blanche",
+   "debut_s": 30.1,
+   "fin_s": 43.05,
+   "texte": "Chaque nuit, un peu plus loin. Vers la ligne blanche, au bout de la ville. Si votre maison franchit la ligne, elle ne reviendra jamais. Et la ville vous oubliera. Papa a cloué les portes. Elle a avancé quand même.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Chaque nuit, un peu plus loin. Vers la ligne blanche, au bout de la ville.",
+     "debut_s": 30.1,
+     "fin_s": 34.86
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Si votre maison franchit la ligne, elle ne reviendra jamais. Et la ville vous oubliera.",
+     "debut_s": 34.82,
+     "fin_s": 39.73
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Papa a cloué les portes. Elle a avancé quand même.",
+     "debut_s": 39.74,
+     "fin_s": 42.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 30.04,
+     "duree_s": 2.15,
+     "image": "« Chaque nuit un peu plus loin » : sous la lune, la maison marche vers l'est, sur la route"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 32.19,
+     "duree_s": 2.57,
+     "image": "« Vers la ligne blanche » : la ligne peinte en travers de la route et, en face, le panneau « FIN DE LA VILLE — AU-DELÀ, ON VOUS OUBLIE » ; derrière, la lande grise"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 34.76,
+     "duree_s": 1.85,
+     "image": "« Si elle passe la ligne » : l'inspectrice du cadastre déroule son grand mètre ruban jaune jusqu'à la ligne"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 36.62,
+     "duree_s": 1.44,
+     "image": "« Elle sera rayée du cadastre » : l'inspectrice lève son appareil ; bip ; écran vert"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 38.06,
+     "duree_s": 1.62,
+     "image": "« Et la ville nous oubliera » (gros plan) : le narrateur, bouche ouverte, panique"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 39.68,
+     "duree_s": 1.67,
+     "image": "« Papa a cloué des planches » : au crépuscule, papa cloue des planches en travers de la porte ; le narrateur tient la planche"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 41.35,
+     "duree_s": 1.64,
+     "image": "« Elle a avancé quand même » : la nuit, la maison aux planches clouées se relève et fait encore trois pas"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La cabane",
+   "debut_s": 43.05,
+   "fin_s": 61.62,
+   "texte": "Jeudi, elle a franchi la ligne. Elle s'est arrêtée devant une cabane éclairée. Tu as grandi, bonhomme. Mon oncle Jo. Parti il y a quatre ans, après une dispute avec papa. Chez nous, on n'avait plus le droit de dire son nom. Sur sa table, quatre cartes d'anniversaire jamais envoyées. Toutes pour moi.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Jeudi, elle a franchi la ligne. Elle s'est arrêtée devant une cabane éclairée.",
+     "debut_s": 43.05,
+     "fin_s": 47.51
+    },
+    {
+     "qui": "oncle",
+     "texte": "Tu as grandi, bonhomme.",
+     "debut_s": 47.75,
+     "fin_s": 49.55
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Mon oncle Jo. Parti il y a quatre ans, après une dispute avec papa. Chez nous, on n'avait plus le droit de dire son nom.",
+     "debut_s": 49.63,
+     "fin_s": 56.54
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Sur sa table, quatre cartes d'anniversaire jamais envoyées. Toutes pour moi.",
+     "debut_s": 56.64,
+     "fin_s": 61.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 42.99,
+     "duree_s": 2.11,
+     "image": "« Jeudi, elle a passé la ligne » (contre-plongée, au ras de la ligne) : la maison enjambe la ligne blanche"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 45.1,
+     "duree_s": 2.59,
+     "image": "« Elle s'est arrêtée devant une cabane » : sur la lande grise, la maison se pose devant une petite cabane ; la fenêtre est éclairée"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 47.69,
+     "duree_s": 1.88,
+     "image": "« Tu as grandi, bonhomme » : sur le perron, un homme qui ressemble à papa, les yeux mouillés ; le narrateur devant lui"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 49.57,
+     "duree_s": 1.26,
+     "image": "« Mon oncle Jo » : les deux, face à face, devant la cabane"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 50.83,
+     "duree_s": 3.04,
+     "image": "« Parti il y a quatre ans » (souvenir doré) : devant la maison bleue, papa montre la route ; Jo s'en va en poussant son vélo rouge ; le petit à la porte"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 53.87,
+     "duree_s": 2.71,
+     "image": "« Plus le droit de dire son nom » (souvenir) : le petit montre la route ; papa, accroupi, fait « chut »"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 56.58,
+     "duree_s": 2.59,
+     "image": "« Sur la table, quatre cartes d'anniversaire » (gros plan, vu d'au-dessus) : 9 ANS, 10 ANS, 11 ANS, 12 ANS, deux par deux"
+    },
+    {
+     "id": "s6p8",
+     "debut_s": 59.17,
+     "duree_s": 2.39,
+     "image": "« Jamais envoyées » : la pièce de la cabane ; le narrateur prend une carte ; Jo près du feu"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Il savait",
+   "debut_s": 61.62,
+   "fin_s": 85,
+   "texte": "C'est lui qui m'a appris le vélo. À nager. À ne pas avoir peur. Je l'avais rangé au fond de moi. Ma maison, elle, ne l'avait pas oublié. Le lendemain, papa est venu à pied. Et la nuit suivante, la cabane de mon oncle a fait un pas vers nous. Abonne-toi, sinon la ville t'oubliera. Règle n°17, demain. Et toi, vers qui ta maison marcherait cette nuit ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "C'est lui qui m'a appris le vélo. À nager. À ne pas avoir peur. Je l'avais rangé au fond de moi. Ma maison, elle, ne l'avait pas oublié.",
+     "debut_s": 61.62,
+     "fin_s": 70.31
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Le lendemain, papa est venu à pied. Et la nuit suivante, la cabane de mon oncle a fait un pas vers nous.",
+     "debut_s": 70.45,
+     "fin_s": 76.47
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Abonne-toi, sinon la ville t'oubliera. Règle n°17, demain.",
+     "debut_s": 76.57,
+     "fin_s": 81.7
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, vers qui ta maison marcherait cette nuit ?",
+     "debut_s": 81.76,
+     "fin_s": 84.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 61.56,
+     "duree_s": 1.7,
+     "image": "« Il m'a appris le vélo » (souvenir) : le petit sur son vélo rouge ; Jo court à côté en tenant la selle"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 63.26,
+     "duree_s": 2.44,
+     "image": "« À nager » (souvenir) : dans la mare, Jo lâche le petit, qui nage tout seul"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 65.71,
+     "duree_s": 1.78,
+     "image": "« Je l'avais rangé au fond de moi » : dans la cabane, il regarde la photo du vélo, la main sur le cœur ; Jo s'approche"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 67.49,
+     "duree_s": 2.91,
+     "image": "« Ma maison » : la nuit, les deux maisons côte à côte sur la lande, les fenêtres allumées"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 70.39,
+     "duree_s": 1.41,
+     "image": "« Le lendemain, papa » : au matin, papa franchit la ligne blanche à pied"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 71.8,
+     "duree_s": 2.04,
+     "image": "« Il est venu » : devant la cabane, les deux frères face à face ; ils se tendent la main"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 73.84,
+     "duree_s": 2.68,
+     "image": "« La nuit d'après » : la cabane se lève à son tour et fait deux pas vers la maison bleue"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 76.51,
+     "duree_s": 2.67,
+     "image": "« Abonne-toi, sinon la ville t'oubliera » : plan calme sur la place au petit matin ; en haut, l'affiche « RÈGLE N°17 / DEMAIN » ; la neige vide en bas"
+    },
+    {
+     "id": "s7p9",
+     "debut_s": 79.18,
+     "duree_s": 2.52,
+     "image": "« Règle n°17, demain » : l'affiche se rapproche"
+    },
+    {
+     "id": "s7p10",
+     "debut_s": 81.7,
+     "duree_s": 2.59,
+     "image": "« Et toi, vers qui ta maison marcherait » : les deux maisons côte à côte ; la caméra s'approche du perron où Jo et le narrateur rient ; papa en bas des marches"
+    },
+    {
+     "id": "s7p11",
+     "debut_s": 84.29,
+     "duree_s": 1.71,
+     "image": "« ? » : la caméra s'élève ; les deux maisons, la lande, la ville au loin derrière la ligne blanche"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, vers qui ta maison marcherait cette nuit ?",
+ "appel_abonnement": "Abonne-toi, sinon la ville t'oubliera. Règle n°17, demain."
+}
