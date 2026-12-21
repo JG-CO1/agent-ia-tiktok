@@ -185,7 +185,7 @@ export const PLANS_PARAPLUIE = [
   P("s7p2", "« Noé » (par-dessus l'épaule de Lila) : c'est son grand frère, trempé, qui tient le parapluie jaune au-dessus d'elle", 6, 5, (c) => {
     const d = D(c);
     const n = tete(d, c.T, "noe", [STOP[0] - 1.25, 2.3, STOP[2]]);
-    return trv(c, [STOP[0] + 2.75, 2.0, STOP[2] - 2.75], [STOP[0] + 2.5, 2.0, STOP[2] - 2.55], [n[0], n[1] - 0.2, n[2]], 40, 0.4);
+    return trv(c, [STOP[0] + 3.2, 2.25, STOP[2] - 1.95], [STOP[0] + 2.9, 2.25, STOP[2] - 1.75], [n[0], n[1] - 0.15, n[2]], 38, 0.42, { expo: 1.55 });
   }),
   P("s7p3", "« Les mains bleues de froid » : de profil, Noé, le bras levé qui tient le parapluie au-dessus de sa sœur ; son vieux parapluie noir fermé au poignet", 6, 9, (c) =>
     trv(c, [STOP[0] + 2.6, 1.7, STOP[2] + 5.9], [STOP[0] + 2.4, 1.7, STOP[2] + 5.6], [STOP[0] - 0.7, 1.9, STOP[2]], 48, 0.47)),

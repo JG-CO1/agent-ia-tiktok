@@ -26,7 +26,14 @@ def a() -> None:
               recadrage=(0.58, 0.5, 1.45), vignette=(0.3, 0.7, 0.55), etal=(1.12, 1.25, 1.0))
 
 
-TOUT = {"A": a, "C": c}
+def b() -> None:
+    # Lila en ciré rouge sous le parapluie jaune au pansement, larme, regard en arrière ; Noé caché.
+    fabriquer(f"{S}/regle-parapluie/miniature-brut-1.png", f"{O}/video_B_regle_17/miniature.jpg",
+              "QUI LE TIENT ?", y=1330, taille=230, couleur=JAUNE, coupe=["QUI LE", "TIENT ?"],
+              recadrage=(0.55, 0.5, 1.15), vignette=(0.3, 0.7, 0.5), etal=(1.12, 1.25, 1.0))
+
+
+TOUT = {"A": a, "B": b, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):

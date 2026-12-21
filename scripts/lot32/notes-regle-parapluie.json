@@ -1,0 +1,64 @@
+{
+ "lettre": "B",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Narratrice Lila (voix féminine « Jeanne »), Noé (voix d'homme jeune « Hugo »). Durée du minutage 84,9 s (+ 1,5 s de queue). Compteur de règles : 17.",
+  "- **Structure** : 10 scènes, 41 plans, 231 mots prononcés, 3 gros plans seulement (le pansement au cœur, le visage de Lila pendant le silence, la main de Noé sur le manche). Avant S7, Noé n'est jamais net de face. Appel d'abonnement parlé en S10 (« Deviens habitant de la ville : abonne-toi. Règle n°18, demain. ») juste avant la question finale.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Petite ville pluvieuse originale en blocs : rues pavées luisantes et flaques, façades étroites colorées aux auvents rayés, boulangerie, fleuriste, école avec préau, lampadaires ; partout des duos sous des parapluies de toutes les couleurs (chacun tient celui de l'autre). Panneau « RÈGLE N°17 : ON NE TIENT JAMAIS SON PROPRE PARAPLUIE », affiche « RÈGLE N°18 » à la fin.",
+  "",
+  "**Personnages.** Lila, 12 ans (ciré rouge cerise, cartable vert, couettes brunes), Noé, 17 ans (sweat gris anthracite trempé, cheveux noirs collés), le boulanger et la fleuriste, les jumeaux du numéro 8, élèves de l'école, passants.",
+  "",
+  "**Objet central.** Le parapluie jaune au pansement (cœur dessiné au feutre) : gros plan en S3, retour au twist en S7 (la main de Noé sur le manche, puis l'envol dans la tempête).",
+  "",
+  "**Son commun.** Musique de marque originale, version mélancolique, gain 0,30. 25 bruitages synthétisés en local (`video/public/sfx/parapluie/`), 85 sons placés sur les mots : pluie fine / tempête, tambourinement sur les toiles, flaques, parapluies arrachés, tonnerre, toux, battement de cœur, sting."
+ ],
+ "scenes": [
+  {
+   "son": "pluie fine, tambourinement sur les toiles, parapluie arraché (claquement + whoosh) vers 8,3 s.",
+   "transition": "ouverture directe sur la rue où personne ne tient son propre parapluie, coupe franche sur le panneau de la règle.",
+   "cle_titre": "Accroche (0–3 s)",
+   "cle": "une rue entière de duos sous des parapluies, et un passant qui se retourne : son parapluie s'envole."
+  },
+  {
+   "son": "pas dans les flaques, gouttières, petit gag des jumeaux qui tournent en rond.",
+   "transition": "coupes franches entre les duos (boulanger et fleuriste, jumeaux)."
+  },
+  {
+   "son": "« floup » d'ouverture du parapluie jaune vers 22,9 s, gouttes sur la toile, flash du souvenir à 25,5 s.",
+   "transition": "cadre sur Lila seule, puis gros plan du pansement au cœur, flash très bref du souvenir.",
+   "cle_titre": "Objet",
+   "cle": "le parapluie jaune et son pansement au cœur dessiné."
+  },
+  {
+   "son": "cloche de l'école, rires des élèves (souffles rythmés, sans mots), pluie sur le préau.",
+   "transition": "plans larges de la cour, Lila qui détourne le regard."
+  },
+  {
+   "son": "tempête à 37,5 s : rafales, pluie oblique, tonnerre, parapluies arrachés partout.",
+   "transition": "plans larges dans l'orage bleu nuit, le parapluie jaune tremble mais tient."
+  },
+  {
+   "son": "toux de Noé, puis silence stratégique (tempête baissée, battement de cœur) de 45,7 à 50,5 s.",
+   "transition": "Lila s'arrête net ; gros plan de son visage qui comprend."
+  },
+  {
+   "son": "sting à 50,5 s sur la révélation, rafale et envol du parapluie jaune vers 59,8 s.",
+   "transition": "Lila se retourne ; Noé de face, trempé, sous le parapluie jaune ; gros plan de sa main sur le manche ; le parapluie s'envole sous un éclair.",
+   "cle_titre": "Twist (S7)",
+   "cle": "c'est Noé qui tient le parapluie jaune depuis toujours."
+  },
+  {
+   "son": "pluie fine, musique de marque au plein niveau sous la voix.",
+   "transition": "souvenirs dans le même cadre : Lila à 5, 9 et 12 ans, Noé toujours derrière elle."
+  },
+  {
+   "son": "ouverture du vieux parapluie noir vers 69,6 s, pluie qui s'adoucit.",
+   "transition": "Lila, sur la pointe des pieds, tient le parapluie noir au-dessus de son frère ; ils rentrent ensemble."
+  },
+  {
+   "son": "pluie douce, fondu final de la musique.",
+   "transition": "affiche « RÈGLE N°18 » (vers 78,2 s), appel d'abonnement, plan large final de la rue sous la pluie ; question finale."
+  }
+ ]
+}
