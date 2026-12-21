@@ -128,8 +128,12 @@ export const PLANS_MAISONS = [
   // ================================================================ 5 — LA LIGNE BLANCHE
   P("s5p1", "« Chaque nuit un peu plus loin » : sous la lune, la maison marche vers l'est, sur la route", 4, 0, (c) => {
     const d = D(c);
-    const cm = suivi((T) => centreMaison(etatNarr(d, T), 5), c.T);
-    return vue(c, [cm[0] + 13, 2.0, cm[2] + 9.5], [cm[0], cm[1] + 0.5, cm[2]], 48, 0.52);
+    // suivi borné au début du plan : avant la coupe, la maison était encore à sa place d'avant (saut de nuit)
+    const t0 = c.T - c.t + 0.07;
+    const cm = suivi((T) => centreMaison(etatNarr(d, Math.max(T, t0)), 5), c.T);
+    // côté NORD de la chaussée, devant la maison (z = -4,5) : l'ancienne place (z = +9,5) traversait la rangée de maisons sud
+    // (façades à z = 7,4) et donnait six images noires ; le réverbère (50, -5,8) reste derrière l'objectif
+    return vue(c, [cm[0] + 15, 2.2, cm[2] - 4.5], [cm[0], cm[1] + 0.5, cm[2]], 48, 0.52);
   }),
   P("s5p2", "« Vers la ligne blanche » : la ligne peinte en travers de la route et, en face, le panneau « FIN DE LA VILLE — AU-DELÀ, ON VOUS OUBLIE » ; derrière, la lande grise", 4, 6, (c) =>
     trv(c, [53.9, 1.8, 11.9], [53.6, 1.8, 11.6], [61.0, 1.8, 6.6], 46, 0.42, NET)),
@@ -174,9 +178,12 @@ export const PLANS_MAISONS = [
   // ================================================================ 7 — IL SAVAIT
   P("s7p1", "« Il m'a appris le vélo » (souvenir) : le petit sur son vélo rouge ; Jo court à côté en tenant la selle", 6, 0, (c) => {
     const d = D(c);
-    const p = suivi((T) => acteur(d, T, "petit")?.p ?? [20, 0, 2], c.T, 0.25);
+    // suivi borné au début du plan : avant la coupe le petit n'existe pas encore (repli à x = 20, hors de sa trajectoire)
+    const t0 = c.T - c.t + 0.04;
+    const p = suivi((T) => acteur(d, Math.max(T, t0), "petit")?.p ?? [20, 0, 2], c.T, 0.25);
     // côté trottoir sud, un peu devant : le petit arrive vers nous, Jo derrière lui tient la selle
-    return vue(c, [p[0] + 3.0, 1.7, p[2] + 4.3], [p[0] + 0.3, 1.1, p[2] - 0.2], 46, 0.46);
+    // z + 2,6 (et non + 4,3) : l'objectif passait à travers le réverbère du trottoir sud (18, 5,8), barre noire à l'image
+    return vue(c, [p[0] + 3.0, 1.7, p[2] + 2.6], [p[0] + 0.3, 1.1, p[2] - 0.2], 46, 0.46);
   }),
   P("s7p2", "« À nager » (souvenir) : dans la mare, Jo lâche le petit, qui nage tout seul", 6, 7, (c) =>
     trv(c, [MARE.cx - 3.6, 2.3, MARE.cz + 6.2], [MARE.cx - 3.2, 2.2, MARE.cz + 5.8], [MARE.cx, 0.5, MARE.cz - 0.1], 46, 0.5)),

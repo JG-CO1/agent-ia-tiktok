@@ -643,9 +643,11 @@ function cabane6(d: DonneesM, sc: Scene, T: number): void {
     const kL = k01(T, e.tu, e.tu + 0.5);
     sc.acts.push(narr(c.p, c.vit > 0.05 ? c.ry : vers(c.p, PERRON), tete(c.vit > 0.05 ? allure(c, T, 2) : bras(debout(T, 2), [-0.2, 0.15, -0.2], [-0.2, -0.15, -0.2]), 0, -0.12 * kL), T > e.oncleP ? F("grand", "triste", "doux", [0, -0.3], ["larme"]) : F("grand", "haut", "o", [0, -0.3])));
   }
-  if (T >= e.eclairee + 0.4) {
+  if (T >= e.eclairee + 0.05) {
     const desc = k01(T, e.oncleP + 0.2, e.oncleP + 1.0);
-    const p: V3 = [PERRON[0] - 0.9 * desc, PERRON[1] * (1 - desc), PERRON[2]];
+    // il SORT de la cabane pendant que la porte s'ouvre (il apparaissait d'un coup sur le perron au début du plan s6p3)
+    const sort = k01(T, e.eclairee + 0.05, e.eclairee + 0.6);
+    const p: V3 = [mel(CABANE0[0] - 1.2, PERRON[0], sort) - 0.9 * desc, PERRON[1] * (1 - desc), PERRON[2]];
     sc.acts.push(oncle(p, -PI / 2, tete(bras(debout(T, 3), desc > 0.5 ? [-0.7, -0.1, -0.5] : [-0.4, 0.1, -0.6], [-0.2, -0.1, -0.3]), 0, 0.12), F("normal", "doux", T < e.bonhommeF + 0.3 ? "sourire" : "doux", [0, 0.25], ["larme"]), { ouv: bavarde(T, e.tu, e.bonhommeF, 3) }));
   }
 }
