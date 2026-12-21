@@ -237,7 +237,9 @@ export const PLANS_FORET = [
   P("s7p9", "Margot parle à l'arbre, la main sur l'écorce", 6, 40, (c) => proche(c, tt(c, "margot", [2.3, 1.4, -61.2]), [-0.25, -0.35], [4.6, 4.3], 38, 0.42)),
   P("s7p10", "La grand-mère, sur le banc, sourit en l'écoutant", 6, 45, (c) => proche(c, tt(c, "mamie", [-0.55, 1.6, -59.1]), [0.35, 0.28], [4.5, 4.2], 38, 0.42)),
   P("s7p11", "La caméra s'élève : le grand chêne à l'aube, les deux silhouettes à son pied, la forêt tout autour", 6, 50, (c) =>
-    L(c, [2.0, 2.0, -50.5], [6.5, 14, -41.0], [0.4, 2.6, -60], [0, 7, -62], 46, 0.5),
+    // grue verticale qui RESTE dans la clairière (rayon 15) et sous y = 7 : en reculant hors de la clairière, le filtre de la forêt
+    // (gene) faisait apparaître et disparaître des houppiers proches devant l'objectif
+    L(c, [2.0, 2.0, -50.5], [2.6, 6.4, -50.8], [0.4, 2.6, -60], [0.3, 3.2, -60.5], 46, 0.5),
   ),
 ];
 void pied;
