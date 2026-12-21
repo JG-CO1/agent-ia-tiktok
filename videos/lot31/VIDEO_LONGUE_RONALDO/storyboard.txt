@@ -1,0 +1,1579 @@
+STORYBOARD — La vie de Cristiano Ronaldo racontée façon Roblox ⚽
+
+Format 1920×1080 (16:9), 30 i/s · Durée totale : 515.1 s · 119 plans · voix ElevenLabs, minutage mot à mot.
+
+## Scène 1 (introduction) — L'enfant qui voulait conquérir le monde  (00:00.00 → 00:43.87)
+
+> Il a remporté cinq Ballons d'Or. Il a été le premier joueur à gagner cinq fois la Ligue des champions. Il a mené le Portugal, comme capitaine, vers son tout premier grand trophée. Et il est devenu le premier joueur à marquer dans six Coupes du monde différentes. Mais avant les stades immenses et les trophées, il y avait un enfant, sur une petite île de l'océan Atlantique, qui ne pensait qu'au football. Son nom : Cristiano Ronaldo. Et son histoire ne parle pas seulement de buts. Elle parle d'un départ très jeune, loin des siens, d'un travail sans relâche, de blessures, de nouveaux départs, et d'une volonté qui ne s'est jamais arrêtée. Voici sa vie, racontée façon Roblox.
+
+### s00pA01 · 00:00.00 → 00:03.77 (3.8 s)
+
+- **Texte prononcé** : Il a remporté cinq Ballons d'Or.
+- **Décor** : grand stade de football générique, la nuit, vide et sombre : pelouse rayée, lignes blanches, tribunes rouge sombre et vert sombre désertes, quatre mâts éteints, brume ; au nord, un long socle noir portant cinq sphères dorées génériques
+- **Personnages** : aucun
+- **Actions et expressions** : un ballon seul roule sur la pelouse ; « cinq Ballons d'Or » : les cinq sphères s'allument une à une, puis un grand « 5 » doré apparaît au-dessus du socle
+- **Mouvement de caméra** : grue descendante depuis le haut de la tribune sud jusqu'au ras de la pelouse, qui accompagne le ballon
+- **Éclairage** : nuit bleue, faisceaux blancs qui balaient la brume, poursuite chaude sur le ballon, or des sphères
+- **Animation et effets visuels (dont textes à l'écran)** : faisceaux volumétriques, poussière lumineuse, halos dorés
+- **Sous-titres affichés** : IL · A · REMPORTÉ · CINQ · BALLONS · D'OR
+- **Effets sonores** : stade vide qui résonne, ballon qui roule, cinq carillons
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA02 · 00:03.77 → 00:07.48 (3.7 s)
+
+- **Texte prononcé** : Il a été le premier joueur à gagner cinq fois la Ligue des champions.
+- **Décor** : le même stade sombre : au sud du rond central, cinq socles portant cinq coupes dorées génériques à deux anses ; derrière, la bouche du tunnel baignée de lumière chaude
+- **Personnages** : aucun
+- **Actions et expressions** : « le premier joueur à gagner cinq fois la Ligue des champions » : le ballon roule le long de la rangée, les cinq coupes s'allument une à une et un « 5 » doré apparaît
+- **Mouvement de caméra** : travelling latéral au ras des socles, en légère contre-plongée, à la vitesse du ballon
+- **Éclairage** : nuit bleue, chaque coupe s'allume en or avec un faisceau vertical
+- **Animation et effets visuels (dont textes à l'écran)** : halos dorés, faisceaux, poussière
+- **Sous-titres affichés** : IL · A · ÉTÉ · LE · PREMIER · JOUEUR · À · GAGNER · CINQ · FOIS · LA · LIGUE · DES · CHAMPIONS
+- **Effets sonores** : cinq carillons, ballon qui roule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA03 · 00:07.48 → 00:11.86 (4.4 s)
+
+- **Texte prononcé** : Il a mené le Portugal, comme capitaine, vers son tout premier grand trophée.
+- **Décor** : le rond central du stade sombre : sur un socle, une coupe dorée générique ; derrière, les gradins rouge sombre et vert sombre
+- **Personnages** : aucun
+- **Actions et expressions** : « il a mené le Portugal, comme capitaine » : un brassard blanc uni descend lentement du ciel et se pose autour de la coupe ; « son tout premier grand trophée » : la coupe s'allume en or
+- **Mouvement de caméra** : lent arc de caméra autour de la coupe, à hauteur d'homme
+- **Éclairage** : nuit bleue, faisceau doré sur la coupe, lueur blanche du brassard
+- **Animation et effets visuels (dont textes à l'écran)** : halo du brassard, faisceau, poussière
+- **Sous-titres affichés** : IL · A · MENÉ · LE · PORTUGAL · COMME · CAPITAINE · VERS · SON · TOUT · PREMIER · GRAND · TROPHÉE
+- **Effets sonores** : souffle qui descend, carillon grave quand la coupe s'allume
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA04 · 00:11.86 → 00:16.32 (4.5 s)
+
+- **Texte prononcé** : Et il est devenu le premier joueur à marquer dans six Coupes du monde différentes.
+- **Décor** : le stade sombre vu depuis la pelouse sud : au-dessus de la moitié nord, six globes de lumière en arc
+- **Personnages** : aucun
+- **Actions et expressions** : « le premier joueur à marquer dans six Coupes du monde différentes » : les six globes s'allument l'un après l'autre et projettent chacun un faisceau doré sur la pelouse ; un grand « 6 » doré apparaît
+- **Mouvement de caméra** : contre-plongée qui s'élève lentement en avançant vers le nord
+- **Éclairage** : nuit bleue, six faisceaux dorés
+- **Animation et effets visuels (dont textes à l'écran)** : halos, faisceaux volumétriques, poussière
+- **Sous-titres affichés** : ET · IL · EST · DEVENU · LE · PREMIER · JOUEUR · À · MARQUER · DANS · SIX · COUPES · DU · MONDE · DIFFÉRENTES
+- **Effets sonores** : six carillons qui montent
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA05 · 00:16.32 → 00:19.16 (2.8 s)
+
+- **Texte prononcé** : Mais avant les stades immenses et les trophées, il y avait
+- **Décor** : le stade sombre, tous les trophées génériques allumés ; au-dessus, la nuit étoilée
+- **Personnages** : aucun
+- **Actions et expressions** : « mais avant les stades immenses et les trophées » : le ballon s'élève lentement du rond central, lumineux, survole la tribune sud et s'enfuit dans la nuit
+- **Mouvement de caméra** : caméra au ras de la pelouse qui suit le ballon et bascule vers le ciel
+- **Éclairage** : nuit, or des trophées, traînée dorée du ballon
+- **Animation et effets visuels (dont textes à l'écran)** : traînée lumineuse, étoiles, éclat en fin de plan
+- **Sous-titres affichés** : MAIS · AVANT · LES · STADES · IMMENSES · ET · LES · TROPHÉES · IL · Y · AVAIT
+- **Effets sonores** : souffle qui monte, scintillement
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA06 · 00:19.16 → 00:24.05 (4.9 s)
+
+- **Texte prononcé** : un enfant, sur une petite île de l'océan Atlantique, qui ne pensait qu'au football.
+- **Décor** : l'océan Atlantique à l'aube, puis l'île de Madère : falaises vertes, montagnes, baie de Funchal aux maisons blanches et toits de tôle, ruelle en escalier qui descend vers la mer
+- **Personnages** : un enfant (t-shirt bleu océan, short beige) seul dans la ruelle
+- **Actions et expressions** : « il y avait un enfant, sur une petite île de l'océan Atlantique, qui ne pensait qu'au football » : le ballon lumineux tombe du ciel de l'aube ; l'enfant lève la tête, le reçoit et se met à jongler, face à la mer
+- **Mouvement de caméra** : grue aérienne au-dessus de la baie qui plonge dans la ruelle et finit derrière l'enfant, l'océan en fond
+- **Éclairage** : aube rose et orange, soleil bas à l'est, mer qui scintille
+- **Animation et effets visuels (dont textes à l'écran)** : éclat chaud qui s'efface (raccord), traînée du ballon, scintillements
+- **Sous-titres affichés** : UN · ENFANT · SUR · UNE · PETITE · ÎLE · DE · L'OCÉAN · ATLANTIQUE · QUI · NE · PENSAIT · QU'AU · FOOTBALL
+- **Effets sonores** : vagues, mouettes, vent du matin, rebonds de jonglage
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA07 · 00:24.05 → 00:28.57 (4.5 s)
+
+- **Texte prononcé** : Son nom : Cristiano Ronaldo. Et son histoire ne parle pas seulement de buts.
+- **Décor** : le stade sombre ; au fond, la bouche du tunnel des joueurs inondée de lumière chaude
+- **Personnages** : la silhouette adulte de Cristiano Ronaldo (maillot rouge sombre uni, short vert sombre, brassard blanc), grande et athlétique, à contre-jour, de face
+- **Actions et expressions** : « Son nom : Cristiano Ronaldo » : la silhouette apparaît dans la lumière du tunnel, le ballon au pied, puis s'avance lentement sur la pelouse
+- **Mouvement de caméra** : plan bas sur la pelouse, longue focale, lente poussée vers le tunnel
+- **Éclairage** : contre-jour doré du tunnel, nuit bleue tout autour, faisceaux qui balaient
+- **Animation et effets visuels (dont textes à l'écran)** : rayon de lumière, poussière, brume
+- **Sous-titres affichés** : SON · NOM · CRISTIANO · RONALDO · ET · SON · HISTOIRE · NE · PARLE · PAS · SEULEMENT · DE · BUTS
+- **Effets sonores** : souffle grave, pas sur l'herbe, ballon poussé
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA08 · 00:28.57 → 00:31.20 (2.6 s)
+
+- **Texte prononcé** : Elle parle d'un départ très jeune, loin des siens,
+- **Décor** : la jetée du port de Funchal au petit matin : pavés de béton, bollards, un grand ferry blanc à bande bleue (sans nom ni logo) amarré
+- **Personnages** : un adolescent (blouson bleu uni, sac en bandoulière) portant une valise ; au loin, sa mère et sa sœur
+- **Actions et expressions** : « un départ très jeune, loin des siens » : la valise avance le long du quai vers le ferry
+- **Mouvement de caméra** : travelling latéral bas qui accompagne la valise, le ferry en fond
+- **Éclairage** : lumière froide et bleutée du petit matin
+- **Animation et effets visuels (dont textes à l'écran)** : brume légère sur l'eau
+- **Sous-titres affichés** : ELLE · PARLE · D'UN · DÉPART · TRÈS · JEUNE · LOIN · DES · SIENS
+- **Effets sonores** : mer contre la jetée, mouettes, pas, roulement de valise, corne lointaine
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA09 · 00:31.20 → 00:33.75 (2.5 s)
+
+- **Texte prononcé** : d'un travail sans relâche, de blessures,
+- **Décor** : le stade vide sous la pluie, la nuit : un projecteur de travail éclaire le coin de la surface et le banc de touche abrité
+- **Personnages** : la silhouette adulte (maillot rouge sombre uni, short vert sombre)
+- **Actions et expressions** : « d'un travail sans relâche » : sous la pluie, il frappe, le ballon file au fond du filet ; « de blessures » : il va s'asseoir sur le banc, le genou gauche bandé de blanc, tête basse
+- **Mouvement de caméra** : travelling latéral bas qui accompagne la frappe puis glisse vers le banc
+- **Éclairage** : bleu froid et gris de pluie, projecteur blanc
+- **Animation et effets visuels (dont textes à l'écran)** : rideau de pluie, éclaboussures
+- **Sous-titres affichés** : D'UN · TRAVAIL · SANS · RELÂCHE · DE · BLESSURES
+- **Effets sonores** : pluie, frappe, filet, pas mouillés, souffle
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA10 · 00:33.75 → 00:37.64 (3.9 s)
+
+- **Texte prononcé** : de nouveaux départs, et d'une volonté qui ne s'est jamais arrêtée.
+- **Décor** : le stade vide ; la pluie cesse ; dans le ciel, un avion de ligne en blocs passe en clignotant
+- **Personnages** : aucun (la silhouette reste assise au loin, puis lève la tête)
+- **Actions et expressions** : « de nouveaux départs » : l'avion traverse le ciel ; « et d'une volonté qui ne s'est jamais arrêtée » : le ballon roule seul sur toute la pelouse, sans jamais s'arrêter, jusqu'au point central
+- **Mouvement de caméra** : caméra au ras de la pelouse qui suit le ballon, d'abord tournée vers le ciel et l'avion, puis vers le ballon
+- **Éclairage** : bleu froid qui s'éclaircit, nuit
+- **Animation et effets visuels (dont textes à l'écran)** : traînée de l'avion, gouttes qui brillent sur l'herbe
+- **Sous-titres affichés** : DE · NOUVEAUX · DÉPARTS · ET · D'UNE · VOLONTÉ · QUI · NE · S'EST · JAMAIS · ARRÊTÉE
+- **Effets sonores** : avion lointain, ballon qui roule, dernières gouttes
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s00pA11 · 00:37.64 → 00:43.81 (6.2 s)
+
+- **Texte prononcé** : Voici sa vie, racontée façon Roblox.
+- **Décor** : le stade s'embrase d'une lumière dorée : tous les trophées génériques se rallument autour du point central où le ballon s'est arrêté
+- **Personnages** : aucun
+- **Actions et expressions** : « Voici sa vie, racontée façon Roblox » : particules dorées qui montent ; la caméra plonge en spirale vers le ballon qui rayonne, jusqu'à ce que la lumière chaude envahisse l'image
+- **Mouvement de caméra** : grand plan large en grue qui descend en spirale, puis plongée accélérée jusqu'au ballon
+- **Éclairage** : or chaud, halo jaune du ballon
+- **Animation et effets visuels (dont textes à l'écran)** : particules dorées, fondu jaune chaud qui envahit l'écran
+- **Sous-titres affichés** : VOICI · SA · VIE · RACONTÉE · FAÇON · ROBLOX
+- **Effets sonores** : nappe chaude, souffle qui monte, battement grave
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+## Scène 2 (chapitre 1) — Chapitre 1 : Enfance à Madère  (00:43.87 → 01:51.16)
+
+> Cristiano Ronaldo dos Santos Aveiro naît le 5 février 1985 à Funchal, sur l'île de Madère, au Portugal. Il est le plus jeune de quatre enfants. Son prénom lui a été donné en hommage à Ronald Reagan, l'un des acteurs préférés de son père. La famille vit dans un quartier populaire, dans une petite maison au toit de tôle qui regarde l'océan. L'argent manque souvent. Sa mère travaille comme cuisinière et femme de ménage pour nourrir les enfants. C'est par son père qu'il découvre le football : celui-ci s'occupe pendant un temps de l'équipement d'un club de jeunes. Et très vite, le petit garçon ne vit plus que pour le ballon. Selon son parrain, il lui arrive de sauter un repas, ou de s'échapper par la fenêtre de sa chambre avec un ballon, au lieu de faire ses devoirs. Vers dix ans, on parle déjà de lui comme d'un phénomène. Il dribble, il tire, il recommence, encore et encore. Après un passage au club du Nacional, à Madère, son talent dépasse les frontières de l'île. En 2001, il signe au Sporting, à Lisbonne. Pour suivre son rêve, l'adolescent va devoir quitter Madère, sa mère et sa famille, et traverser la mer.
+
+### s01pA01 · 00:43.81 → 00:48.89 (5.1 s)
+
+- **Texte prononcé** : Cristiano Ronaldo dos Santos Aveiro naît le 5 février 1985
+- **Décor** : vue aérienne de l'île de Madère au milieu de l'océan Atlantique : montagnes vertes, falaises, cultures en terrasses, baie de Funchal
+- **Personnages** : aucun
+- **Actions et expressions** : cartons « FUNCHAL — MADÈRE » puis « 5 FÉVRIER 1985 »
+- **Mouvement de caméra** : grand survol aérien depuis l'océan qui s'approche de l'île
+- **Éclairage** : plein jour lumineux, mer bleu océan et turquoise
+- **Animation et effets visuels (dont textes à l'écran)** : éclat jaune qui s'efface (raccord avec l'introduction), scintillements sur la mer
+- **Sous-titres affichés** : CRISTIANO · RONALDO · DOS · SANTOS · AVEIRO · NAÎT · LE · 5 · FÉVRIER · 1985
+- **Effets sonores** : vent du large, vagues, mouettes
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA02 · 00:48.89 → 00:53.94 (5.1 s)
+
+- **Texte prononcé** : à Funchal, sur l'île de Madère, au Portugal. Il est le plus jeune de quatre enfants.
+- **Décor** : Funchal : quartier populaire en pente, maisons blanches aux volets verts, toits de tôle et de tuiles, ruelle en escalier, promenade au pavage ondulé, palmiers ; la petite maison familiale et sa terrasse
+- **Personnages** : quatre enfants : deux frères et une sœur plus grands (maillots unis jaune, vert ; haut rose) et le petit Cristiano (t-shirt bleu), le plus petit
+- **Actions et expressions** : ils se passent le ballon sur la terrasse ; « il est le plus jeune de quatre enfants » : ils s'alignent du plus grand au plus petit, le petit lève les bras, le ballon à ses pieds
+- **Mouvement de caméra** : grue qui descend au-dessus des toits jusqu'à la terrasse, puis lente poussée
+- **Éclairage** : plein jour, lumière franche, ombres courtes
+- **Animation et effets visuels (dont textes à l'écran)** : linge qui sèche, géraniums
+- **Sous-titres affichés** : À · FUNCHAL · SUR · L'ÎLE · DE · MADÈRE · AU · PORTUGAL · IL · EST · LE · PLUS · JEUNE · DE · QUATRE · ENFANTS
+- **Effets sonores** : rue de Madère, oiseaux, passes, rires sans paroles
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA03 · 00:53.94 → 00:59.06 (5.1 s)
+
+- **Texte prononcé** : Son prénom lui a été donné en hommage à Ronald Reagan, l'un des acteurs préférés de son père.
+- **Décor** : le salon de la maison familiale : carrelage de terre cuite, frise d'azulejos bleus et blancs, canapé rouge, petit téléviseur cathodique sur un meuble bas, tapis
+- **Personnages** : le père (chemise verte unie) assis sur le canapé ; le petit Cristiano assis à côté de lui
+- **Actions et expressions** : « son prénom… en hommage à un acteur préféré de son père » : l'écran neigeux s'allume sur un western générique (silhouette de cavalier, aucun visage) ; le père montre l'écran du doigt, l'enfant regarde
+- **Mouvement de caméra** : lent travelling latéral autour du canapé, plan moyen
+- **Éclairage** : jour doux par la fenêtre, lueur vacillante de l'écran
+- **Animation et effets visuels (dont textes à l'écran)** : neige de l'écran, rayon de soleil
+- **Sous-titres affichés** : SON · PRÉNOM · LUI · A · ÉTÉ · DONNÉ · EN · HOMMAGE · À · RONALD · REAGAN · L'UN · DES · ACTEURS · PRÉFÉRÉS · DE · SON · PÈRE
+- **Effets sonores** : grésillement de télévision, horloge discrète
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA04 · 00:59.06 → 01:04.32 (5.3 s)
+
+- **Texte prononcé** : La famille vit dans un quartier populaire, dans une petite maison au toit de tôle qui regarde l'océan.
+- **Décor** : le quartier populaire de Funchal vu de haut : la petite maison au toit de tôle ondulée (un peu rouillée), sa terrasse, la ruelle, les toits en cascade jusqu'à l'océan
+- **Personnages** : la mère étend le linge sur la terrasse ; l'enfant jongle dans la ruelle
+- **Actions et expressions** : « une petite maison au toit de tôle qui regarde l'océan »
+- **Mouvement de caméra** : plongée aérienne qui glisse au-dessus du toit de tôle vers l'océan
+- **Éclairage** : plein jour, mer bleu océan éclatante
+- **Animation et effets visuels (dont textes à l'écran)** : reflets sur la tôle, scintillements de la mer
+- **Sous-titres affichés** : LA · FAMILLE · VIT · DANS · UN · QUARTIER · POPULAIRE · DANS · UNE · PETITE · MAISON · AU · TOIT · DE · TÔLE · QUI · REGARDE · L'OCÉAN
+- **Effets sonores** : vent, tôle qui craque, mouettes, rumeur de la ville
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA05 · 01:04.32 → 01:09.73 (5.4 s)
+
+- **Texte prononcé** : L'argent manque souvent. Sa mère travaille comme cuisinière et femme de ménage pour nourrir les enfants.
+- **Décor** : la cuisine de la maison : table avec quelques pièces de monnaie et un petit porte-monnaie, cuisinière et casserole fumante, évier, étagère d'assiettes bleues et blanches
+- **Personnages** : la mère (tablier blanc)
+- **Actions et expressions** : « l'argent manque souvent » : deux pièces, puis une seule ; « sa mère travaille comme cuisinière et femme de ménage » : elle remue la casserole, puis passe la serpillière près du seau
+- **Mouvement de caméra** : panoramique-travelling qui part de la table et accompagne la mère
+- **Éclairage** : lumière douce du jour, vapeur dans le contre-jour
+- **Animation et effets visuels (dont textes à l'écran)** : vapeur, sol mouillé qui brille
+- **Sous-titres affichés** : L'ARGENT · MANQUE · SOUVENT · SA · MÈRE · TRAVAILLE · COMME · CUISINIÈRE · ET · FEMME · DE · MÉNAGE · POUR · NOURRIR · LES · ENFANTS
+- **Effets sonores** : pièces qui tintent, casserole qui mijote, serpillière et seau
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA06 · 01:09.73 → 01:15.27 (5.5 s)
+
+- **Texte prononcé** : C'est par son père qu'il découvre le football : celui-ci s'occupe pendant un temps de l'équipement d'un club de jeunes.
+- **Décor** : le local du matériel d'un club de jeunes : bancs de bois, patères avec maillots génériques noirs et blancs (sans numéro), filets de ballons, plots orange, porte ouverte sur le soleil
+- **Personnages** : le père (chemise verte) qui porte un filet de ballons ; le petit Cristiano qui le suit, émerveillé
+- **Actions et expressions** : « c'est par son père qu'il découvre le football… l'équipement d'un club de jeunes » : le père pose le filet sur le banc ; l'enfant prend un ballon et le lève, les yeux brillants
+- **Mouvement de caméra** : travelling latéral qui suit le père puis se resserre sur l'enfant
+- **Éclairage** : lumière dorée par la porte, poussière en suspension
+- **Animation et effets visuels (dont textes à l'écran)** : rayon de soleil, poussière
+- **Sous-titres affichés** : C'EST · PAR · SON · PÈRE · QU'IL · DÉCOUVRE · LE · FOOTBALL · CELUI-CI · S'OCCUPE · PENDANT · UN · TEMPS · DE · L'ÉQUIPEMENT · D'UN · CLUB · DE · JEUNES
+- **Effets sonores** : porte, pas sur le béton, filet de ballons posé, rebond
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA07 · 01:15.27 → 01:18.74 (3.5 s)
+
+- **Texte prononcé** : Et très vite, le petit garçon ne vit plus que pour le ballon.
+- **Décor** : la ruelle en escalier, maisons blanches, linge, une voisine assise devant sa porte
+- **Personnages** : le petit Cristiano (t-shirt bleu)
+- **Actions et expressions** : « très vite, le petit garçon ne vit plus que pour le ballon » : il jongle sans le laisser tomber, sourire aux lèvres ; la voisine le regarde
+- **Mouvement de caméra** : arc de caméra bas autour de l'enfant
+- **Éclairage** : plein jour, ombres franches sur les marches
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : ET · TRÈS · VITE · LE · PETIT · GARÇON · NE · VIT · PLUS · QUE · POUR · LE · BALLON
+- **Effets sonores** : rebonds de jonglage, rue de Madère, oiseaux
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA08 · 01:18.74 → 01:21.44 (2.7 s)
+
+- **Texte prononcé** : Selon son parrain, il lui arrive de sauter un repas,
+- **Décor** : la salle à manger de la maison : table, assiette pleine, porte ouverte sur le dehors lumineux
+- **Personnages** : le petit Cristiano à table ; son parrain (gilet gris), debout près de la porte, bras croisés
+- **Actions et expressions** : « selon son parrain, il lui arrive de sauter un repas » : l'enfant laisse son assiette pleine, saute de sa chaise et file vers la porte avec le ballon ; le parrain le suit des yeux
+- **Mouvement de caméra** : lente poussée vers la table puis léger panoramique vers la porte
+- **Éclairage** : jour doux, contre-jour de la porte
+- **Animation et effets visuels (dont textes à l'écran)** : rayon de lumière de la porte
+- **Sous-titres affichés** : SELON · SON · PARRAIN · IL · LUI · ARRIVE · DE · SAUTER · UN · REPAS
+- **Effets sonores** : chaise qui racle, petites touches de balle, porte
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA09 · 01:21.44 → 01:25.90 (4.5 s)
+
+- **Texte prononcé** : ou de s'échapper par la fenêtre de sa chambre avec un ballon, au lieu de faire ses devoirs.
+- **Décor** : la façade sud de la petite maison familiale (côté océan) : fenêtre de la chambre aux volets verts, terrasse, puis la ruelle en escalier qui descend vers la mer
+- **Personnages** : le petit Cristiano (t-shirt bleu), un ballon dans les bras
+- **Actions et expressions** : « ou de s'échapper par la fenêtre de sa chambre avec un ballon, au lieu de faire ses devoirs » : les volets s'ouvrent, il s'assoit sur le rebord, saute sur la terrasse (cahier ouvert abandonné sur le bureau) et dévale la ruelle en dribblant
+- **Mouvement de caméra** : plan moyen sur la fenêtre, puis la caméra accompagne la course en descendant la ruelle
+- **Éclairage** : plein jour, mer éclatante au bout de la ruelle
+- **Animation et effets visuels (dont textes à l'écran)** : volets qui claquent, petit saut
+- **Sous-titres affichés** : OU · DE · S'ÉCHAPPER · PAR · LA · FENÊTRE · DE · SA · CHAMBRE · AVEC · UN · BALLON · AU · LIEU · DE · FAIRE · SES · DEVOIRS
+- **Effets sonores** : volets, saut, course dans l'escalier, rebonds
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA10 · 01:25.90 → 01:29.10 (3.2 s)
+
+- **Texte prononcé** : Vers dix ans, on parle déjà de lui comme d'un phénomène.
+- **Décor** : le terrain de quartier en terre rouge, au bord de la mer : petites cages, muret de pierre, banc, arbre en fleurs ; l'océan derrière
+- **Personnages** : le petit Cristiano (t-shirt bleu) au milieu de garçons plus grands (maillots unis), un gardien en orange ; deux adultes sur le banc
+- **Actions et expressions** : « vers dix ans, on parle déjà de lui comme d'un phénomène » : il dribble trois grands qui plongent dans le vide ; les adultes se lèvent et le montrent du doigt
+- **Mouvement de caméra** : travelling latéral depuis le banc, les adultes en amorce, la mer au fond
+- **Éclairage** : plein jour, terre rouge chaude, mer bleue
+- **Animation et effets visuels (dont textes à l'écran)** : poussière rouge soulevée
+- **Sous-titres affichés** : VERS · DIX · ANS · ON · PARLE · DÉJÀ · DE · LUI · COMME · D'UN · PHÉNOMÈNE
+- **Effets sonores** : dribbles, pas sur la terre, enfants au loin, vagues
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA11 · 01:29.10 → 01:33.33 (4.2 s)
+
+- **Texte prononcé** : Il dribble, il tire, il recommence, encore et encore.
+- **Décor** : le terrain de terre rouge au bord de la mer, près de la cage
+- **Personnages** : le petit Cristiano, le gardien en orange, les grands
+- **Actions et expressions** : « il dribble, il tire, il recommence, encore et encore » : frappe au RALENTI, le ballon file au fond du filet ; on lui renvoie le ballon, il frappe encore et marque encore
+- **Mouvement de caméra** : caméra basse près du poteau, la balle traverse le cadre au ralenti
+- **Éclairage** : plein jour, mer scintillante derrière la cage
+- **Animation et effets visuels (dont textes à l'écran)** : poussière en suspension, filet qui gonfle
+- **Sous-titres affichés** : IL · DRIBBLE · IL · TIRE · IL · RECOMMENCE · ENCORE · ET · ENCORE
+- **Effets sonores** : frappe au ralenti (souffle), filet, deuxième frappe, applaudissements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA12 · 01:33.33 → 01:38.40 (5.1 s)
+
+- **Texte prononcé** : Après un passage au club du Nacional, à Madère, son talent dépasse les frontières de l'île.
+- **Décor** : le petit club de Madère : terrain synthétique vert rayé, petite tribune noire et blanche, pylônes, main courante ; l'océan juste derrière la cage
+- **Personnages** : Cristiano (maillot noir uni, short blanc) parmi des coéquipiers noir et blanc génériques ; adversaires en bleu ciel ; gardien en orange ; entraîneur en survêtement
+- **Actions et expressions** : « après un passage au club du Nacional, à Madère, son talent dépasse les frontières de l'île » : il reçoit une passe, dribble deux défenseurs et marque ; la caméra s'élève et découvre l'océan infini derrière le terrain
+- **Mouvement de caméra** : grue qui s'élève au-dessus du but jusqu'à l'horizon
+- **Éclairage** : plein jour, mer qui scintille jusqu'à l'horizon
+- **Animation et effets visuels (dont textes à l'écran)** : filet qui gonfle, scintillements
+- **Sous-titres affichés** : APRÈS · UN · PASSAGE · AU · CLUB · DU · NACIONAL · À · MADÈRE · SON · TALENT · DÉPASSE · LES · FRONTIÈRES · DE · L'ÎLE
+- **Effets sonores** : crampons sur le synthétique, frappe, filet, sifflet, applaudissements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA13 · 01:38.40 → 01:41.54 (3.1 s)
+
+- **Texte prononcé** : En 2001, il signe au Sporting, à Lisbonne.
+- **Décor** : la promenade de Funchal à l'heure dorée : pavage ondulé noir et blanc, rambarde, palmiers, l'océan qui brille
+- **Personnages** : l'adolescent Cristiano (blouson bleu uni, sac), un ballon à ses pieds, de dos
+- **Actions et expressions** : cartons « 2001 » puis « LISBONNE » : il s'avance jusqu'à la rambarde et regarde l'horizon
+- **Mouvement de caméra** : travelling avant lent derrière lui, vers le soleil bas
+- **Éclairage** : heure dorée, reflets sur la mer, contre-jour
+- **Animation et effets visuels (dont textes à l'écran)** : scintillements, halo du soleil
+- **Sous-titres affichés** : EN · 2001 · IL · SIGNE · AU · SPORTING · À · LISBONNE
+- **Effets sonores** : vagues contre le mur, vent, mouettes
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA14 · 01:41.54 → 01:46.51 (5.0 s)
+
+- **Texte prononcé** : Pour suivre son rêve, l'adolescent va devoir quitter Madère, sa mère et sa famille,
+- **Décor** : la jetée du port de Funchal à l'heure dorée ; le grand ferry blanc à bande bleue (sans nom ni logo), passerelle
+- **Personnages** : la mère, la sœur et les deux frères qui font signe ; l'adolescent Cristiano (blouson bleu, valise) qui marche vers la passerelle
+- **Actions et expressions** : « pour suivre son rêve, l'adolescent va devoir quitter Madère, sa mère et sa famille » : il se retourne, fait un signe de la main, puis monte à bord
+- **Mouvement de caméra** : lent travelling latéral derrière la famille, le ferry en fond
+- **Éclairage** : heure dorée, ombres longues, contre-jour chaud
+- **Animation et effets visuels (dont textes à l'écran)** : mouettes, reflets sur la coque
+- **Sous-titres affichés** : POUR · SUIVRE · SON · RÊVE · L'ADOLESCENT · VA · DEVOIR · QUITTER · MADÈRE · SA · MÈRE · ET · SA · FAMILLE
+- **Effets sonores** : pas, valise, corne du ferry, mouettes, vagues
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s01pA15 · 01:46.51 → 01:51.10 (4.6 s)
+
+- **Texte prononcé** : et traverser la mer.
+- **Décor** : la baie de Funchal vue du ciel à l'heure dorée : la jetée, la famille minuscule, le ferry qui s'éloigne en laissant un sillage blanc, l'océan
+- **Personnages** : la famille sur la jetée (minuscule)
+- **Actions et expressions** : « et traverser la mer » : le ferry quitte le port ; la caméra s'élève et l'île reste derrière
+- **Mouvement de caméra** : grue arrière qui s'élève au-dessus du port et suit le ferry
+- **Éclairage** : heure dorée, mer cuivrée
+- **Animation et effets visuels (dont textes à l'écran)** : sillage, scintillements
+- **Sous-titres affichés** : ET · TRAVERSER · LA · MER
+- **Effets sonores** : corne du ferry, moteur, vagues, vent qui monte, whoosh de transition
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+## Scène 3 (chapitre 2) — Chapitre 2 : Les premiers pas au Sporting  (01:51.16 → 03:04.29)
+
+> À Lisbonne, tout est plus grand. Le centre d'entraînement, la ville, les attentes. Le jeune Madérien est loin de chez lui, mais il s'accroche. Il s'entraîne, il progresse, il veut toujours plus. Chaque séance est une occasion de prouver qu'il a sa place. Le 14 août 2002, à seulement dix-sept ans, Cristiano Ronaldo fait ses débuts avec l'équipe première du Sporting. Le match se joue en Ligue des champions, au troisième tour de qualification, contre l'Inter Milan. Le score reste vierge, zéro à zéro, mais le jeune joueur a enfin franchi la porte du football professionnel. Puis arrive une soirée qui va tout changer. Lors d'un match face à Manchester United, Ronaldo éblouit tout le monde par ses dribbles et sa technique. Même les joueurs anglais sont impressionnés. Plusieurs d'entre eux demandent à leur entraîneur de recruter ce jeune Portugais. Le club anglais ne tarde pas. Le 16 août 2003, Cristiano Ronaldo joue son premier match avec Manchester United, face à Bolton. Victoire quatre à zéro. Son entraîneur, Sir Alex Ferguson, parle de débuts merveilleux. Le garçon de Madère arrive en Angleterre. Une nouvelle langue, un nouveau pays, un football plus rude, et souvent, de la pluie.
+
+### s02pB01 · 01:51.10 → 01:56.17 (5.1 s)
+
+- **Texte prononcé** : À Lisbonne, tout est plus grand. Le centre d'entraînement, la ville, les attentes.
+- **Décor** : Lisbonne low-poly vue du ciel — collines aux maisons blanches, ocre et pastel à TOITS ORANGE, rue en pente où montent deux trams jaunes génériques sans inscription, l'estuaire bleu et un grand pont suspendu générique ROUGE au loin ; puis le centre d'entraînement moderne (terrains rayés, bâtiment blanc à liseré vert, pins parasols)
+- **Personnages** : de jeunes joueurs minuscules sur le terrain
+- **Actions et expressions** : l'arrivée dans la grande ville
+- **Mouvement de caméra** : vol aérien qui longe le tram puis plonge vers le centre d'entraînement
+- **Éclairage** : plein jour, ciel bleu
+- **Animation et effets visuels (dont textes à l'écran)** : reflets sur l'estuaire
+- **Sous-titres affichés** : À · LISBONNE · TOUT · EST · PLUS · GRAND · LE · CENTRE · D'ENTRAÎNEMENT · LA · VILLE · LES · ATTENTES
+- **Effets sonores** : ville, cloche et roulement du tram, mouettes, vent
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB02 · 01:56.17 → 01:59.48 (3.3 s)
+
+- **Texte prononcé** : Le jeune Madérien est loin de chez lui, mais il s'accroche.
+- **Décor** : la chambre du dortoir la nuit (lit à couverture verte, bureau, valise, ballon au pied du lit, lampe de chevet), grande fenêtre sur l'estuaire, la lune et son reflet sur l'eau, les lumières du pont au loin
+- **Personnages** : le jeune Cristiano (maillot vert uni, short blanc, plus petit qu'un adulte) seul à la fenêtre, mains sur l'appui
+- **Actions et expressions** : il regarde la lune, loin de Madère
+- **Mouvement de caméra** : lente avancée depuis le fond de la chambre, plan d'ensemble puis plan moyen de dos
+- **Éclairage** : nuit bleue, lune froide, lampe chaude
+- **Animation et effets visuels (dont textes à l'écran)** : reflet scintillant de la lune
+- **Sous-titres affichés** : LE · JEUNE · MADÉRIEN · EST · LOIN · DE · CHEZ · LUI · MAIS · IL · S'ACCROCHE
+- **Effets sonores** : nuit calme, clapotis lointain, horloge
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB03 · 01:59.48 → 02:02.93 (3.5 s)
+
+- **Texte prononcé** : Il s'entraîne, il progresse, il veut toujours plus.
+- **Décor** : le terrain d'entraînement, une ligne de plots orange, échelle de rythme jaune, piquets, bâtiment blanc et pins au fond
+- **Personnages** : le jeune Cristiano (vert) slalome balle au pied entre les plots ; des coéquipiers en vert et en chasubles orange attendent leur tour ; deux éducateurs bras croisés
+- **Actions et expressions** : slalom rapide, il distance tout le monde
+- **Mouvement de caméra** : travelling latéral qui accompagne sa course
+- **Éclairage** : matin clair
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : IL · S'ENTRAÎNE · IL · PROGRESSE · IL · VEUT · TOUJOURS · PLUS
+- **Effets sonores** : touches de balle, crampons, sifflet bref d'éducateur, oiseaux
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB04 · 02:02.93 → 02:06.30 (3.4 s)
+
+- **Texte prononcé** : Chaque séance est une occasion de prouver qu'il a sa place.
+- **Décor** : le terrain d'entraînement en fin d'après-midi, trois ballons alignés devant le but, filet blanc
+- **Personnages** : le jeune Cristiano (vert) frappe les trois ballons l'un après l'autre ; un gardien générique (gris) plonge à chaque fois
+- **Actions et expressions** : frappes répétées, le filet se gonfle trois fois
+- **Mouvement de caméra** : glissement latéral derrière le tireur vers le but
+- **Éclairage** : soleil doré bas, ciel orangé
+- **Animation et effets visuels (dont textes à l'écran)** : halo du soleil, filet qui ondule
+- **Sous-titres affichés** : CHAQUE · SÉANCE · EST · UNE · OCCASION · DE · PROUVER · QU'IL · A · SA · PLACE
+- **Effets sonores** : frappes sèches, filet, souffle
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB05 · 02:06.30 → 02:09.25 (2.9 s)
+
+- **Texte prononcé** : Le 14 août 2002, à seulement dix-sept ans,
+- **Décor** : le grand stade vert générique de nuit vu du ciel (tribunes vertes unies, balcon crème, AUCUN lettrage), pelouse rayée sous les projecteurs
+- **Personnages** : les joueurs minuscules à l'échauffement
+- **Actions et expressions** : le grand soir arrive
+- **Mouvement de caméra** : grue aérienne qui tourne et descend vers le stade
+- **Éclairage** : nuit, projecteurs blancs verdâtres
+- **Animation et effets visuels (dont textes à l'écran)** : flashs dans les tribunes, cartons « 14 AOÛT 2002 » puis « 17 ANS »
+- **Sous-titres affichés** : LE · 14 · AOÛT · 2002 · À · SEULEMENT · DIX-SEPT · ANS
+- **Effets sonores** : rumeur de stade, foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB06 · 02:09.25 → 02:13.12 (3.9 s)
+
+- **Texte prononcé** : Cristiano Ronaldo fait ses débuts avec l'équipe première du Sporting.
+- **Décor** : la touche du grand stade vert, bancs de touche, panneaux unis verts et crème, tribunes pleines
+- **Personnages** : le jeune Cristiano (vert, short blanc) sautille sur la touche puis s'élance sur la pelouse ; coéquipiers verts et adversaires bleu nuit unis
+- **Actions et expressions** : son entrée pour ses débuts officiels
+- **Mouvement de caméra** : travelling bas qui suit sa course depuis la touche
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : flashs, foule qui se lève
+- **Sous-titres affichés** : CRISTIANO · RONALDO · FAIT · SES · DÉBUTS · AVEC · L'ÉQUIPE · PREMIÈRE · DU · SPORTING
+- **Effets sonores** : sifflet bref, crampons, rugissement de la foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB07 · 02:13.12 → 02:18.09 (5.0 s)
+
+- **Texte prononcé** : Le match se joue en Ligue des champions, au troisième tour de qualification, contre l'Inter Milan.
+- **Décor** : la pelouse rayée, le grand stade vert de nuit
+- **Personnages** : le jeune Cristiano conduit le ballon au milieu des adversaires bleu nuit (maillots unis, short noir), puis passe à un coéquipier ; l'arbitre en noir suit
+- **Actions et expressions** : le match
+- **Mouvement de caméra** : plan large surélevé qui accompagne l'action latéralement
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : carton « LIGUE DES CHAMPIONS — 3E TOUR DE QUALIFICATION »
+- **Sous-titres affichés** : LE · MATCH · SE · JOUE · EN · LIGUE · DES · CHAMPIONS · AU · TROISIÈME · TOUR · DE · QUALIFICATION · CONTRE · L'INTER · MILAN
+- **Effets sonores** : foule, touches de balle, appels lointains sans paroles
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB08 · 02:18.09 → 02:20.87 (2.8 s)
+
+- **Texte prononcé** : Le score reste vierge, zéro à zéro, mais le
+- **Décor** : l'écran géant au-dessus des tribunes affiche « 0 – 0 », puis la pelouse
+- **Personnages** : l'arbitre (tenue noire unie) siffle la fin, bras levé ; les joueurs s'arrêtent, mains sur les hanches ; le jeune Cristiano reprend son souffle
+- **Actions et expressions** : coup de sifflet final
+- **Mouvement de caméra** : panoramique qui descend de l'écran géant vers l'arbitre et les joueurs
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : écran lumineux
+- **Sous-titres affichés** : LE · SCORE · RESTE · VIERGE · ZÉRO · À · ZÉRO · MAIS · LE
+- **Effets sonores** : rumeur, coup de sifflet final (trois coups), applaudissements polis
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB09 · 02:20.87 → 02:24.80 (3.9 s)
+
+- **Texte prononcé** : jeune joueur a enfin franchi la porte du football professionnel.
+- **Décor** : le stade s'assombrit, seule la bouche du tunnel brille d'une lumière blanche et dorée
+- **Personnages** : le jeune Cristiano, de dos, marche vers la porte de lumière et s'y fond
+- **Actions et expressions** : il franchit symboliquement la porte du monde professionnel
+- **Mouvement de caméra** : lente avancée dans son dos, plan large puis plan moyen
+- **Éclairage** : projecteurs qui baissent, porte éclatante
+- **Animation et effets visuels (dont textes à l'écran)** : poussière lumineuse, halo
+- **Sous-titres affichés** : JEUNE · JOUEUR · A · ENFIN · FRANCHI · LA · PORTE · DU · FOOTBALL · PROFESSIONNEL
+- **Effets sonores** : la foule s'éloigne, nappe douce, souffle
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB10 · 02:24.80 → 02:29.67 (4.9 s)
+
+- **Texte prononcé** : Puis arrive une soirée qui va tout changer. Lors d'un match face à Manchester United,
+- **Décor** : le grand stade vert dans le noir ; les projecteurs se rallument un à un, avec un claquement ; la pelouse réapparaît
+- **Personnages** : les deux équipes en place, vert contre ROUGE uni (générique, sans inscription)
+- **Actions et expressions** : la soirée qui change tout commence
+- **Mouvement de caméra** : contre-plongée sur les projecteurs, puis grue qui recule et s'élève pour découvrir la pelouse
+- **Éclairage** : du noir à la pleine lumière
+- **Animation et effets visuels (dont textes à l'écran)** : éclats des projecteurs
+- **Sous-titres affichés** : PUIS · ARRIVE · UNE · SOIRÉE · QUI · VA · TOUT · CHANGER · LORS · D'UN · MATCH · FACE · À · MANCHESTER · UNITED
+- **Effets sonores** : claquements électriques successifs, rumeur qui monte
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB11 · 02:29.67 → 02:35.31 (5.6 s)
+
+- **Texte prononcé** : Ronaldo éblouit tout le monde par ses dribbles et sa technique. Même les joueurs anglais sont impressionnés.
+- **Décor** : la pelouse sous les projecteurs, tribunes debout
+- **Personnages** : le jeune Cristiano (vert) dribble au RALENTI trois défenseurs génériques en rouge uni qui se jettent et le manquent ; puis tous les joueurs rouges se retournent vers lui, bras ouverts, impressionnés (aucune parole)
+- **Actions et expressions** : la démonstration technique
+- **Mouvement de caméra** : travelling latéral bas au rythme du ralenti, puis recul qui découvre les rouges bras ouverts
+- **Éclairage** : projecteurs, teinte froide du ralenti
+- **Animation et effets visuels (dont textes à l'écran)** : flashs, foule bras levés
+- **Sous-titres affichés** : RONALDO · ÉBLOUIT · TOUT · LE · MONDE · PAR · SES · DRIBBLES · ET · SA · TECHNIQUE · MÊME · LES · JOUEURS · ANGLAIS · SONT · IMPRESSIONNÉS
+- **Effets sonores** : souffle du ralenti, touches de balle étouffées, crescendo de la foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pB12 · 02:35.31 → 02:40.97 (5.7 s)
+
+- **Texte prononcé** : Plusieurs d'entre eux demandent à leur entraîneur de recruter ce jeune Portugais. Le club anglais ne tarde pas.
+- **Décor** : le couloir sous la tribune après le match (béton, néons, soubassement vert, casiers verts, bancs), porte lumineuse au bout
+- **Personnages** : quatre joueurs en rouge uni parlent à leur entraîneur (silhouette générique en long manteau sombre, vue de dos et de loin, JAMAIS ressemblante) ; l'un désigne du bras le jeune Cristiano (vert) qui, au fond, ferme sa valise sur le banc
+- **Actions et expressions** : ils veulent le recruter ; la valise se ferme d'un coup sec
+- **Mouvement de caméra** : travelling avant au-dessus du groupe, qui longe le couloir jusqu'à la valise
+- **Éclairage** : néons froids, porte chaude
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : PLUSIEURS · D'ENTRE · EUX · DEMANDENT · À · LEUR · ENTRAÎNEUR · DE · RECRUTER · CE · JEUNE · PORTUGAIS · LE · CLUB · ANGLAIS · NE · TARDE · PAS
+- **Effets sonores** : couloir, pas, porte de vestiaire, fermeture de la valise (clac)
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pC01 · 02:40.97 → 02:44.15 (3.2 s)
+
+- **Texte prononcé** : Le 16 août 2003, Cristiano Ronaldo joue son premier
+- **Décor** : vue aérienne d'une ville de briques rouges (maisons mitoyennes, usines, cheminées), ciel gris, puis le stade de briques et sa pelouse
+- **Personnages** : les deux équipes en place (rouges génériques, adversaires blanc et bleu marine), Ronaldo (rouge uni, short blanc) prêt à entrer au bord du terrain
+- **Actions et expressions** : premier match
+- **Mouvement de caméra** : grande grue qui plonge du ciel vers le stade
+- **Éclairage** : grise, diffuse
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 16 AOÛT 2003 »
+- **Sous-titres affichés** : LE · 16 · AOÛT · 2003 · CRISTIANO · RONALDO · JOUE · SON · PREMIER
+- **Effets sonores** : vent en altitude, rumeur de la foule qui monte, sifflet
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pC02 · 02:44.15 → 02:49.01 (4.9 s)
+
+- **Texte prononcé** : match avec Manchester United, face à Bolton. Victoire quatre à zéro.
+- **Décor** : la pelouse du stade de briques, tribunes rouges pleines, écran géant au-dessus du but
+- **Personnages** : Ronaldo entre en jeu, reçoit le ballon et dribble ; deux défenseurs blancs génériques
+- **Actions et expressions** : il accélère, crochets ; l'écran affiche « 4 – 0 »
+- **Mouvement de caméra** : travelling latéral qui suit Ronaldo, puis grue qui monte vers l'écran
+- **Éclairage** : grise de fin d'été
+- **Animation et effets visuels (dont textes à l'écran)** : éclat sur « 4 – 0 »
+- **Sous-titres affichés** : MATCH · AVEC · MANCHESTER · UNITED · FACE · À · BOLTON · VICTOIRE · QUATRE · À · ZÉRO
+- **Effets sonores** : course, touches de balle, clameur, coup sourd du score
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pC03 · 02:49.01 → 02:53.35 (4.3 s)
+
+- **Texte prononcé** : Son entraîneur, Sir Alex Ferguson, parle de débuts merveilleux.
+- **Décor** : bord du terrain, banc de touche, tribune rouge
+- **Personnages** : l'entraîneur (silhouette générique en long manteau sombre et écharpe, de trois quarts dos, jamais ressemblant) applaudit ; trois remplaçants applaudissent ; Ronaldo trottine, ballon au pied
+- **Actions et expressions** : des débuts merveilleux
+- **Mouvement de caméra** : par-dessus l'épaule de l'entraîneur, lente avancée qui accompagne Ronaldo
+- **Éclairage** : grise
+- **Animation et effets visuels (dont textes à l'écran)** : aucun texte
+- **Sous-titres affichés** : SON · ENTRAÎNEUR · SIR · ALEX · FERGUSON · PARLE · DE · DÉBUTS · MERVEILLEUX
+- **Effets sonores** : applaudissements, foule, crampons
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pC04 · 02:53.35 → 02:58.17 (4.8 s)
+
+- **Texte prononcé** : Le garçon de Madère arrive en Angleterre. Une nouvelle langue, un nouveau pays,
+- **Décor** : une rue de maisons de briques rouges sous la pluie, trottoirs luisants, lampadaires, au bout le stade ; cheminées d'usines sous un ciel gris
+- **Personnages** : Ronaldo en tenue rouge, sac de sport sur l'épaule, de dos ; passants génériques sous des parapluies
+- **Actions et expressions** : il arrive en Angleterre ; un bus à impériale (sans inscription) le dépasse
+- **Mouvement de caméra** : grue qui descend du haut de la rue jusque derrière lui
+- **Éclairage** : grise, froide, vitrines chaudes
+- **Animation et effets visuels (dont textes à l'écran)** : pluie en traits, éclaboussures
+- **Sous-titres affichés** : LE · GARÇON · DE · MADÈRE · ARRIVE · EN · ANGLETERRE · UNE · NOUVELLE · LANGUE · UN · NOUVEAU · PAYS
+- **Effets sonores** : pluie sur les toits, pas sur les pavés, bus qui passe, ville
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s02pC05 · 02:58.17 → 03:04.23 (6.1 s)
+
+- **Texte prononcé** : un football plus rude, et souvent, de la pluie.
+- **Décor** : terrain d'entraînement détrempé, flaques, grillage, pavillon de briques, cheminées au loin
+- **Personnages** : Ronaldo seul, tenue rouge, un tas de ballons
+- **Actions et expressions** : il frappe des ballons au but, encore et encore, le filet se gonfle
+- **Mouvement de caméra** : travelling latéral au ras de la pelouse, puis grue qui s'élève
+- **Éclairage** : grise et froide
+- **Animation et effets visuels (dont textes à l'écran)** : pluie battante, gerbes d'eau à chaque frappe
+- **Sous-titres affichés** : UN · FOOTBALL · PLUS · RUDE · ET · SOUVENT · DE · LA · PLUIE
+- **Effets sonores** : pluie battante, frappes mouillées, filet, souffle
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+## Scène 4 (chapitre 3) — Chapitre 3 : L'ascension à Manchester  (03:04.29 → 04:05.50)
+
+> En Angleterre, tout est nouveau pour lui. En 2005, un drame le frappe : son père meurt. Ronaldo n'a que vingt ans, et il était proche de lui. Mais il continue d'avancer. Saison après saison, il marque de plus en plus. Avec Manchester United, il remporte trois titres de champion d'Angleterre. Lors de la saison 2007-2008, il marque trente-et-un buts en trente-quatre matchs de championnat et termine meilleur buteur. Puis arrive la finale de la Ligue des champions 2008, à Moscou, dans le stade Luzhniki, face à Chelsea. Ronaldo ouvre le score d'une tête. Mais Chelsea égalise, un partout. Il faut aller jusqu'aux tirs au but. Au bout du suspense, Manchester United s'impose six tirs au but à cinq. Ronaldo est champion d'Europe. La même année, il reçoit son premier Ballon d'Or, en tant que joueur de Manchester United. Après six saisons en Angleterre, le jeune garçon de Madère est devenu l'un des meilleurs joueurs du monde. Et un nouveau défi l'attend déjà, en Espagne.
+
+### s03pD01 · 03:04.23 → 03:07.60 (3.4 s)
+
+- **Texte prononcé** : En Angleterre, tout est nouveau pour lui. En 2005,
+- **Décor** : vestiaire de briques peintes, casiers avec des tenues rouges suspendues, banc de bois, fenêtres hautes où ruisselle la pluie, néons
+- **Personnages** : Ronaldo assis, lace ses crampons ; un coéquipier enfile son maillot, un autre assis
+- **Actions et expressions** : tout est nouveau
+- **Mouvement de caméra** : travelling latéral lent le long du banc
+- **Éclairage** : néons froids
+- **Animation et effets visuels (dont textes à l'écran)** : pluie sur les vitres
+- **Sous-titres affichés** : EN · ANGLETERRE · TOUT · EST · NOUVEAU · POUR · LUI · EN · 2005
+- **Effets sonores** : pluie dehors, casiers, lacets, porte lointaine
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD02 · 03:07.60 → 03:13.29 (5.7 s)
+
+- **Texte prononcé** : un drame le frappe : son père meurt. Ronaldo n'a que vingt ans, et il était proche de lui.
+- **Décor** : un banc au bord du terrain d'entraînement, le soir, sous la pluie ; une veste verte pliée posée sur le banc
+- **Personnages** : Ronaldo assis à l'autre bout du banc, tête baissée, immobile
+- **Actions et expressions** : le père meurt ; aucun pleur, aucun cri : le silence
+- **Mouvement de caméra** : la veste et Ronaldo aux deux bouts du banc, puis lent recul qui l'isole
+- **Éclairage** : froide, bleutée, projecteurs éteints
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 2005 », pluie fine
+- **Sous-titres affichés** : UN · DRAME · LE · FRAPPE · SON · PÈRE · MEURT · RONALDO · N'A · QUE · VINGT · ANS · ET · IL · ÉTAIT · PROCHE · DE · LUI
+- **Effets sonores** : pluie, vent, une seule note grave, puis silence
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD03 · 03:13.29 → 03:16.40 (3.1 s)
+
+- **Texte prononcé** : Mais il continue d'avancer. Saison après saison, il
+- **Décor** : le même banc sous la pluie qui faiblit, la veste reste posée ; au loin, les projecteurs du terrain s'allument
+- **Personnages** : Ronaldo se relève et s'éloigne, déterminé
+- **Actions et expressions** : il continue d'avancer
+- **Mouvement de caméra** : côté terrain, face au banc, grue qui s'élève en le regardant s'éloigner
+- **Éclairage** : froide, puis grise plus claire
+- **Animation et effets visuels (dont textes à l'écran)** : pluie qui diminue
+- **Sous-titres affichés** : MAIS · IL · CONTINUE · D'AVANCER · SAISON · APRÈS · SAISON · IL
+- **Effets sonores** : pluie qui s'éloigne, pas dans l'herbe mouillée
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD04 · 03:16.40 → 03:22.36 (6.0 s)
+
+- **Texte prononcé** : marque de plus en plus. Avec Manchester United, il remporte trois titres de champion d'Angleterre.
+- **Décor** : le stade de briques, le but vu de derrière le filet ; au bord de la pelouse, trois coupes dorées génériques sur socles
+- **Personnages** : Ronaldo marque deux fois (le gardien blanc générique plonge) ; défenseurs blancs
+- **Actions et expressions** : saison après saison, il marque ; puis les trois coupes s'allument une à une (« 3 »)
+- **Mouvement de caméra** : derrière le filet, puis grue qui passe au-dessus de la barre vers les coupes
+- **Éclairage** : grise, éclats dorés
+- **Animation et effets visuels (dont textes à l'écran)** : filet qui se gonfle, éclat doré sur chaque coupe, légende « 3 »
+- **Sous-titres affichés** : MARQUE · DE · PLUS · EN · PLUS · AVEC · MANCHESTER · UNITED · IL · REMPORTE · TROIS · TITRES · DE · CHAMPION · D'ANGLETERRE
+- **Effets sonores** : frappes, filet, clameur, trois tintements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD05 · 03:22.36 → 03:25.98 (3.6 s)
+
+- **Texte prononcé** : Lors de la saison 2007-2008, il marque trente-et-un buts
+- **Décor** : le stade de briques la nuit, projecteurs allumés, tribunes rouges
+- **Personnages** : Ronaldo face au ballon, mur de quatre défenseurs blancs génériques, gardien
+- **Actions et expressions** : coup franc enroulé au-dessus du mur, en pleine lucarne
+- **Mouvement de caméra** : derrière le tireur, lente poussée, la trajectoire traverse l'image
+- **Éclairage** : nuit, faisceaux blancs
+- **Animation et effets visuels (dont textes à l'écran)** : traînée du ballon, filet qui gonfle, légende « 2007-2008 »
+- **Sous-titres affichés** : LORS · DE · LA · SAISON · 2007-2008 · IL · MARQUE · TRENTE-ET-UN · BUTS
+- **Effets sonores** : silence tendu, frappe sèche, filet, explosion de la foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD06 · 03:25.98 → 03:29.67 (3.7 s)
+
+- **Texte prononcé** : en trente-quatre matchs de championnat et termine meilleur buteur.
+- **Décor** : le stade de nuit, tribunes debout
+- **Personnages** : Ronaldo bras écartés, sourire ; trois coéquipiers rouges le rejoignent
+- **Actions et expressions** : célébration sobre ; les compteurs défilent
+- **Mouvement de caméra** : orbite lente autour de lui
+- **Éclairage** : nuit, projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : compteur « 31 BUTS · 34 MATCHS », « MEILLEUR BUTEUR »
+- **Sous-titres affichés** : EN · TRENTE-QUATRE · MATCHS · DE · CHAMPIONNAT · ET · TERMINE · MEILLEUR · BUTEUR
+- **Effets sonores** : clameur, compteur qui cliquette, coup sourd
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD07 · 03:29.67 → 03:32.61 (2.9 s)
+
+- **Texte prononcé** : Puis arrive la finale de la Ligue des champions 2008,
+- **Décor** : un grand stade ovale la nuit, sous une pluie fine, tribunes bleu-gris, ville de tours aux fenêtres allumées
+- **Personnages** : les deux équipes alignées au centre (rouges et bleu roi génériques)
+- **Actions et expressions** : la finale
+- **Mouvement de caméra** : grande grue qui plonge du ciel vers la pelouse
+- **Éclairage** : nuit, projecteurs puissants
+- **Animation et effets visuels (dont textes à l'écran)** : pluie fine dans les faisceaux, légende « FINALE »
+- **Sous-titres affichés** : PUIS · ARRIVE · LA · FINALE · DE · LA · LIGUE · DES · CHAMPIONS · 2008
+- **Effets sonores** : vent, foule immense, pluie fine
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD08 · 03:32.61 → 03:35.88 (3.3 s)
+
+- **Texte prononcé** : à Moscou, dans le stade Luzhniki, face à Chelsea.
+- **Décor** : la pelouse de la finale, tribunes bleu-gris, pluie fine
+- **Personnages** : alignement des deux équipes, Ronaldo (rouge) en tête de file, adversaires bleu roi génériques
+- **Actions et expressions** : avant le coup d'envoi, ils attendent
+- **Mouvement de caméra** : travelling latéral le long de la file
+- **Éclairage** : nuit, projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : légende « MOSCOU — 2008 », pluie
+- **Sous-titres affichés** : À · MOSCOU · DANS · LE · STADE · LUZHNIKI · FACE · À · CHELSEA
+- **Effets sonores** : foule, pluie fine, sifflet
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD09 · 03:35.88 → 03:40.30 (4.4 s)
+
+- **Texte prononcé** : Ronaldo ouvre le score d'une tête. Mais Chelsea égalise, un partout.
+- **Décor** : la surface de réparation sous la pluie fine, le but, l'écran géant
+- **Personnages** : Ronaldo s'élève plus haut que le défenseur bleu roi et place une tête ; le gardien plonge
+- **Actions et expressions** : au RALENTI, le ballon file au fond ; « 1 – 0 », puis « 1 – 1 »
+- **Mouvement de caméra** : de côté, lente dérive au ralenti, puis grue vers l'écran
+- **Éclairage** : nuit
+- **Animation et effets visuels (dont textes à l'écran)** : RALENTI, traînée du ballon, gouttes ralenties, éclat sur le score
+- **Sous-titres affichés** : RONALDO · OUVRE · LE · SCORE · D'UNE · TÊTE · MAIS · CHELSEA · ÉGALISE · UN · PARTOUT
+- **Effets sonores** : ralenti, choc de la tête, filet, clameur, puis coup sourd du « 1 – 1 »
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD10 · 03:40.30 → 03:43.46 (3.2 s)
+
+- **Texte prononcé** : Il faut aller jusqu'aux tirs au but. Au bout du suspense,
+- **Décor** : le rond central, au loin le but et le point de penalty, écran « TIRS AU BUT »
+- **Personnages** : les deux équipes alignées, bras sur les épaules, Ronaldo parmi les rouges, inquiet
+- **Actions et expressions** : la tension monte
+- **Mouvement de caméra** : derrière la file, lente poussée vers le but
+- **Éclairage** : nuit
+- **Animation et effets visuels (dont textes à l'écran)** : légende « TIRS AU BUT », pluie fine
+- **Sous-titres affichés** : IL · FAUT · ALLER · JUSQU'AUX · TIRS · AU · BUT · AU · BOUT · DU · SUSPENSE
+- **Effets sonores** : battements de cœur, foule tendue
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD11 · 03:43.46 → 03:46.84 (3.4 s)
+
+- **Texte prononcé** : Manchester United s'impose six tirs au but à cinq.
+- **Décor** : le but, le point de penalty, l'écran géant et ses pastilles
+- **Personnages** : un tireur bleu roi générique, le gardien rouge générique qui plonge et repousse
+- **Actions et expressions** : le dernier tir est arrêté ; l'écran affiche « 6 – 5 »
+- **Mouvement de caméra** : de côté sur le tir, puis grue vers l'écran
+- **Éclairage** : nuit
+- **Animation et effets visuels (dont textes à l'écran)** : pastilles vertes et rouges, éclat sur « 6 – 5 », légende « 6 – 5 TAB »
+- **Sous-titres affichés** : MANCHESTER · UNITED · S'IMPOSE · SIX · TIRS · AU · BUT · À · CINQ
+- **Effets sonores** : silence tendu, frappe, arrêt, explosion de joie
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD12 · 03:46.84 → 03:50.82 (4.0 s)
+
+- **Texte prononcé** : Ronaldo est champion d'Europe. La même année, il reçoit son premier
+- **Décor** : la pelouse de la finale, pluie de confettis rouges
+- **Personnages** : Ronaldo soulève une grande coupe générique à anses, entouré de ses coéquipiers rouges qui sautent
+- **Actions et expressions** : champion d'Europe
+- **Mouvement de caméra** : orbite autour du groupe, légère contre-plongée
+- **Éclairage** : nuit, projecteurs, éclat doré
+- **Animation et effets visuels (dont textes à l'écran)** : confettis, reflets
+- **Sous-titres affichés** : RONALDO · EST · CHAMPION · D'EUROPE · LA · MÊME · ANNÉE · IL · REÇOIT · SON · PREMIER
+- **Effets sonores** : explosion de joie, confettis, foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD13 · 03:50.82 → 03:53.94 (3.1 s)
+
+- **Texte prononcé** : Ballon d'Or, en tant que joueur de Manchester United.
+- **Décor** : une salle de gala sombre, estrade circulaire, colonnes rouge sombre à filets lumineux
+- **Personnages** : Ronaldo en costume bleu nuit, à côté d'une sphère dorée générique sur socle
+- **Actions et expressions** : la sphère s'allume, il applaudit sobrement
+- **Mouvement de caméra** : orbite lente autour de l'estrade
+- **Éclairage** : faisceaux chauds
+- **Animation et effets visuels (dont textes à l'écran)** : éclat doré, légende « 2008 »
+- **Sous-titres affichés** : BALLON · D'OR · EN · TANT · QUE · JOUEUR · DE · MANCHESTER · UNITED
+- **Effets sonores** : applaudissements, flashs, tintement
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD14 · 03:53.94 → 03:59.52 (5.6 s)
+
+- **Texte prononcé** : Après six saisons en Angleterre, le jeune garçon de Madère est devenu l'un des meilleurs joueurs du monde.
+- **Décor** : le stade de briques illuminé au crépuscule, la ville de briques et ses cheminées tout autour
+- **Personnages** : Ronaldo seul au rond central, salue les tribunes (minuscule)
+- **Actions et expressions** : six saisons ont passé
+- **Mouvement de caméra** : orbite très large et lente qui s'élève
+- **Éclairage** : crépuscule mauve et orange, fenêtres chaudes
+- **Animation et effets visuels (dont textes à l'écran)** : aucun texte
+- **Sous-titres affichés** : APRÈS · SIX · SAISONS · EN · ANGLETERRE · LE · JEUNE · GARÇON · DE · MADÈRE · EST · DEVENU · L'UN · DES · MEILLEURS · JOUEURS · DU · MONDE
+- **Effets sonores** : foule lointaine, vent du soir
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s03pD15 · 03:59.52 → 04:05.44 (5.9 s)
+
+- **Texte prononcé** : Et un nouveau défi l'attend déjà, en Espagne.
+- **Décor** : tarmac d'aéroport au crépuscule, balisage lumineux, hangars
+- **Personnages** : aucun ; un ballon qui roule seul vers un avion de ligne blanc (sans inscription)
+- **Actions et expressions** : l'avion décolle vers l'Espagne
+- **Mouvement de caméra** : au ras du sol derrière le ballon, puis grue qui s'élève avec l'avion
+- **Éclairage** : crépuscule chaud
+- **Animation et effets visuels (dont textes à l'écran)** : feux de piste, traînée chaude des réacteurs
+- **Sous-titres affichés** : ET · UN · NOUVEAU · DÉFI · L'ATTEND · DÉJÀ · EN · ESPAGNE
+- **Effets sonores** : ballon qui roule, réacteurs qui montent, avion qui décolle, vent
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+## Scène 5 (chapitre 4) — Chapitre 4 : Le sommet au Real Madrid et avec le Portugal  (04:05.50 → 05:43.58)
+
+> Le 6 juillet 2009, Cristiano Ronaldo est présenté au public dans le stade Santiago Bernabéu. Ce jour-là, deux légendes l'accompagnent : Eusébio et Alfredo Di Stéfano. Au Real Madrid, il entre dans une autre dimension. Il marque, encore et encore : quatre cent cinquante-et-un buts en quatre cent trente-huit matchs officiels, plus d'un but par match en moyenne. Personne, dans toute l'histoire du club, n'a marqué autant. Il inscrit soixante-et-un buts en une seule saison, un record pour un joueur du Real Madrid. Et en une seule édition de la Ligue des champions, il en marque dix-sept, un record de la compétition. Il remporte le Ballon d'Or en 2013, puis en 2014, en 2016, et en 2017. Ce cinquième Ballon d'Or lui permet d'égaler le record de Lionel Messi. Avec le Real Madrid, il gagne deux championnats d'Espagne, et il soulève quatre Ligues des champions, dont trois d'affilée juste avant son départ. Il devient ainsi le premier homme à remporter la Ligue des champions cinq fois. Mais avec le Portugal, le chemin est plus difficile. En 2014, à l'approche de la Coupe du monde, il souffre d'une tendinite au genou gauche, et d'une blessure à la cuisse gauche. Deux ans plus tard, à l'Euro 2016, le Portugal atteint la finale, contre la France, au Stade de France. Mais en première période, son capitaine est touché, et doit quitter le terrain. Ses coéquipiers doivent continuer sans lui. Le match va jusqu'aux prolongations. À la cent-neuvième minute, Éder marque. Le Portugal gagne un à zéro et remporte le premier grand trophée de son histoire. Trois ans plus tard, Ronaldo soulève aussi la Ligue des nations, toujours comme capitaine.
+
+### s04pB01 · 04:05.44 → 04:11.18 (5.7 s)
+
+- **Texte prononcé** : Le 6 juillet 2009, Cristiano Ronaldo est présenté au public dans le stade Santiago Bernabéu.
+- **Décor** : Madrid low-poly en plein soleil (avenues bordées d'arbres, immeubles clairs aux toits ocre, rond-point et sa fontaine), puis l'immense stade BLANC générique (façade à ailettes, toit en anneau, liseré doré, AUCUN lettrage) plein à craquer
+- **Personnages** : Ronaldo minuscule en blanc sur une estrade au centre de la pelouse
+- **Actions et expressions** : la présentation
+- **Mouvement de caméra** : grue qui part de la fontaine, s'élève au-dessus de l'avenue et plonge dans le stade
+- **Éclairage** : plein jour
+- **Animation et effets visuels (dont textes à l'écran)** : jets de la fontaine, confettis blancs et dorés, carton « 6 JUILLET 2009 »
+- **Sous-titres affichés** : LE · 6 · JUILLET · 2009 · CRISTIANO · RONALDO · EST · PRÉSENTÉ · AU · PUBLIC · DANS · LE · STADE · SANTIAGO · BERNABÉU
+- **Effets sonores** : ville, fontaine, puis ovation
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB02 · 04:11.18 → 04:15.92 (4.7 s)
+
+- **Texte prononcé** : Ce jour-là, deux légendes l'accompagnent : Eusébio et Alfredo Di Stéfano.
+- **Décor** : l'estrade blanche à liseré doré au centre de la pelouse, les tribunes blanches pleines
+- **Personnages** : Ronaldo (maillot blanc uni) salue ; à ses côtés deux silhouettes âgées GÉNÉRIQUES (costumes sombres, cheveux gris, JAMAIS ressemblantes) applaudissent ; des photographes au pied de l'estrade
+- **Actions et expressions** : il est présenté au public
+- **Mouvement de caméra** : orbite lente autour de l'estrade, plan d'ensemble en pied
+- **Éclairage** : plein jour
+- **Animation et effets visuels (dont textes à l'écran)** : confettis, flashs
+- **Sous-titres affichés** : CE · JOUR-LÀ · DEUX · LÉGENDES · L'ACCOMPAGNENT · EUSÉBIO · ET · ALFREDO · DI · STÉFANO
+- **Effets sonores** : ovation, applaudissements, déclencheurs
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB03 · 04:15.92 → 04:18.89 (3.0 s)
+
+- **Texte prononcé** : Au Real Madrid, il entre dans une autre dimension.
+- **Décor** : le stade blanc de nuit, la bouche du tunnel éclatante
+- **Personnages** : Ronaldo (blanc) sort du tunnel en courant et s'élance sur la pelouse illuminée
+- **Actions et expressions** : il entre dans une autre dimension
+- **Mouvement de caméra** : travelling arrière bas devant lui
+- **Éclairage** : nuit bleue, projecteurs, porte lumineuse
+- **Animation et effets visuels (dont textes à l'écran)** : flash blanc à l'entrée
+- **Sous-titres affichés** : AU · REAL · MADRID · IL · ENTRE · DANS · UNE · AUTRE · DIMENSION
+- **Effets sonores** : rugissement de la foule, crampons
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB04 · 04:18.89 → 04:24.84 (6.0 s)
+
+- **Texte prononcé** : Il marque, encore et encore : quatre cent cinquante-et-un buts en quatre cent trente-huit matchs officiels,
+- **Décor** : la pelouse de nuit, le but blanc et son filet, la foule
+- **Personnages** : Ronaldo arme une frappe de loin ; le ballon file au RALENTI ; le gardien générique plonge trop tard ; puis d'autres ballons rentrent de tous les angles
+- **Actions et expressions** : il marque, encore et encore
+- **Mouvement de caméra** : travelling latéral qui suit le ballon jusqu'au filet, puis lente avancée sur le filet qui se gonfle
+- **Éclairage** : projecteurs, teinte froide pendant le ralenti
+- **Animation et effets visuels (dont textes à l'écran)** : filet qui ondule, flashs, compteur doré qui monte jusqu'à « 451 BUTS · 438 MATCHS »
+- **Sous-titres affichés** : IL · MARQUE · ENCORE · ET · ENCORE · QUATRE · CENT · CINQUANTE-ET-UN · BUTS · EN · QUATRE · CENT · TRENTE-HUIT · MATCHS · OFFICIELS
+- **Effets sonores** : souffle du ralenti, frappe, filets en rafale, rugissements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB05 · 04:24.84 → 04:30.17 (5.3 s)
+
+- **Texte prononcé** : plus d'un but par match en moyenne. Personne, dans toute l'histoire du club, n'a marqué autant.
+- **Décor** : le rond central, l'immense stade blanc illuminé, foule debout
+- **Personnages** : Ronaldo seul au rond central, bras écartés
+- **Actions et expressions** : le meilleur buteur de l'histoire du club
+- **Mouvement de caméra** : grande orbite qui s'élève
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : carton « MEILLEUR BUTEUR DE L'HISTOIRE DU CLUB »
+- **Sous-titres affichés** : PLUS · D'UN · BUT · PAR · MATCH · EN · MOYENNE · PERSONNE · DANS · TOUTE · L'HISTOIRE · DU · CLUB · N'A · MARQUÉ · AUTANT
+- **Effets sonores** : ovation
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB06 · 04:30.17 → 04:35.25 (5.1 s)
+
+- **Texte prononcé** : Il inscrit soixante-et-un buts en une seule saison, un record pour un joueur du Real Madrid.
+- **Décor** : la pelouse de nuit couverte de 61 ballons alignés en grille
+- **Personnages** : Ronaldo, mains sur les hanches, devant la grille
+- **Actions et expressions** : les ballons s'allument un à un, dorés
+- **Mouvement de caméra** : travelling latéral surélevé au-dessus des rangées
+- **Éclairage** : projecteurs, halos dorés
+- **Animation et effets visuels (dont textes à l'écran)** : compteur doré jusqu'à « 61 BUTS EN UNE SAISON »
+- **Sous-titres affichés** : IL · INSCRIT · SOIXANTE-ET-UN · BUTS · EN · UNE · SEULE · SAISON · UN · RECORD · POUR · UN · JOUEUR · DU · REAL · MADRID
+- **Effets sonores** : petits tintements en rafale, rumeur
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB07 · 04:35.25 → 04:40.84 (5.6 s)
+
+- **Texte prononcé** : Et en une seule édition de la Ligue des champions, il en marque dix-sept, un record de la compétition.
+- **Décor** : vu depuis l'intérieur du but blanc, le filet au premier plan, la pelouse et la foule au fond
+- **Personnages** : Ronaldo au point de penalty ; les ballons arrivent l'un après l'autre au fond des filets ; il lève le poing
+- **Actions et expressions** : dix-sept buts dans une seule édition
+- **Mouvement de caméra** : caméra fixe derrière le filet qui s'élève lentement
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : le filet se gonfle à chaque but, compteur doré de 1 à 17, carton « 17 BUTS EN UNE ÉDITION DE LIGUE DES CHAMPIONS »
+- **Sous-titres affichés** : ET · EN · UNE · SEULE · ÉDITION · DE · LA · LIGUE · DES · CHAMPIONS · IL · EN · MARQUE · DIX-SEPT · UN · RECORD · DE · LA · COMPÉTITION
+- **Effets sonores** : filets en rafale, frappes, rugissement final
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB08 · 04:40.84 → 04:47.20 (6.4 s)
+
+- **Texte prononcé** : Il remporte le Ballon d'Or en 2013, puis en 2014, en 2016, et en 2017.
+- **Décor** : la pelouse plongée dans la pénombre, un grand faisceau doré
+- **Personnages** : Ronaldo en costume bleu nuit, debout à gauche, applaudit
+- **Actions et expressions** : quatre sphères dorées génériques surgissent l'une après l'autre sur leurs socles, chacune avec sa petite plaque d'année
+- **Mouvement de caméra** : travelling latéral devant les sphères
+- **Éclairage** : nuit, faisceau doré
+- **Animation et effets visuels (dont textes à l'écran)** : éclats dorés, cartons « 2013 · 2014 · 2016 · 2017 »
+- **Sous-titres affichés** : IL · REMPORTE · LE · BALLON · D'OR · EN · 2013 · PUIS · EN · 2014 · EN · 2016 · ET · EN · 2017
+- **Effets sonores** : tintements, nappe douce
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB09 · 04:47.20 → 04:51.01 (3.8 s)
+
+- **Texte prononcé** : Ce cinquième Ballon d'Or lui permet d'égaler le record de Lionel Messi.
+- **Décor** : la pénombre, le faisceau doré
+- **Personnages** : Ronaldo en costume salue
+- **Actions et expressions** : une cinquième sphère s'allume : cinq sphères alignées « 5 » ; à côté apparaît une seconde rangée de cinq sphères dans l'ombre (le record égalé ; aucun personnage)
+- **Mouvement de caméra** : long recul latéral qui découvre les deux rangées
+- **Éclairage** : faisceau doré, rangée de droite bleutée et sombre
+- **Animation et effets visuels (dont textes à l'écran)** : éclat de la cinquième sphère
+- **Sous-titres affichés** : CE · CINQUIÈME · BALLON · D'OR · LUI · PERMET · D'ÉGALER · LE · RECORD · DE · LIONEL · MESSI
+- **Effets sonores** : tintement grave, boum sourd
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB10 · 04:51.01 → 04:54.53 (3.5 s)
+
+- **Texte prononcé** : Avec le Real Madrid, il gagne deux championnats d'Espagne, et il
+- **Décor** : la pelouse dans la pénombre, deux socles sous un faisceau doré
+- **Personnages** : aucun
+- **Actions et expressions** : deux coupes de championnat génériques surgissent (« 2 »)
+- **Mouvement de caméra** : orbite lente autour des deux coupes
+- **Éclairage** : faisceau doré
+- **Animation et effets visuels (dont textes à l'écran)** : éclats
+- **Sous-titres affichés** : AVEC · LE · REAL · MADRID · IL · GAGNE · DEUX · CHAMPIONNATS · D'ESPAGNE · ET · IL
+- **Effets sonores** : deux tintements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB11 · 04:54.53 → 04:58.80 (4.3 s)
+
+- **Texte prononcé** : soulève quatre Ligues des champions, dont trois d'affilée juste avant son départ.
+- **Décor** : la pelouse, quatre grandes coupes génériques aux grandes anses sur leurs socles derrière lui
+- **Personnages** : Ronaldo (blanc) soulève une grande coupe à bout de bras
+- **Actions et expressions** : quatre Ligues des champions (« 4 ») ; les trois dernières coupes s'allument d'affilée
+- **Mouvement de caméra** : plan moyen sur lui puis long recul qui découvre les quatre coupes
+- **Éclairage** : faisceau doré, projecteurs qui remontent
+- **Animation et effets visuels (dont textes à l'écran)** : confettis blancs et dorés
+- **Sous-titres affichés** : SOULÈVE · QUATRE · LIGUES · DES · CHAMPIONS · DONT · TROIS · D'AFFILÉE · JUSTE · AVANT · SON · DÉPART
+- **Effets sonores** : clameur, confettis, trois tintements rapprochés
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pB12 · 04:58.80 → 05:03.33 (4.5 s)
+
+- **Texte prononcé** : Il devient ainsi le premier homme à remporter la Ligue des champions cinq fois.
+- **Décor** : cinq grandes coupes alignées sur leurs socles (le premier ROUGE, les quatre autres BLANCS), puis l'immense stade blanc illuminé dans la nuit de Madrid
+- **Personnages** : Ronaldo devant les coupes, bras levés
+- **Actions et expressions** : le premier à gagner cinq fois la Ligue des champions (« 5 »)
+- **Mouvement de caméra** : grue qui s'élève et recule jusqu'au plan très large du stade et de la ville
+- **Éclairage** : projecteurs qui s'allument en grand
+- **Animation et effets visuels (dont textes à l'écran)** : confettis, feux d'artifice au-dessus du toit, flashs
+- **Sous-titres affichés** : IL · DEVIENT · AINSI · LE · PREMIER · HOMME · À · REMPORTER · LA · LIGUE · DES · CHAMPIONS · CINQ · FOIS
+- **Effets sonores** : ovation, feux d'artifice
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD01 · 05:03.33 → 05:06.74 (3.4 s)
+
+- **Texte prononcé** : Mais avec le Portugal, le chemin est plus difficile.
+- **Décor** : grand stade générique de nuit, tribunes rouge sombre et vert sombre, rampe de projecteurs dorée, brume
+- **Personnages** : Ronaldo (maillot rouge sombre, short vert sombre, bandeau blanc de capitaine) seul au rond central, le ballon au pied
+- **Actions et expressions** : il avance lentement, le ballon devant lui ; le chemin est plus difficile
+- **Mouvement de caméra** : grue qui descend des tribunes vers lui
+- **Éclairage** : nuit, faisceaux dorés
+- **Animation et effets visuels (dont textes à l'écran)** : léger fondu d'entrée
+- **Sous-titres affichés** : MAIS · AVEC · LE · PORTUGAL · LE · CHEMIN · EST · PLUS · DIFFICILE
+- **Effets sonores** : rumeur de stade grave, pas sur la pelouse, ballon poussé
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD02 · 05:06.74 → 05:09.39 (2.7 s)
+
+- **Texte prononcé** : En 2014, à l'approche de la Coupe du monde,
+- **Décor** : vestiaire carrelé, murs vert sombre et rouge sombre, casiers en bois, long banc, néons
+- **Personnages** : Ronaldo (tenue du Portugal, bandeau) assis seul sur le banc, tête baissée ; un kiné-silhouette (survêtement vert sombre) entre avec une poche de glace
+- **Actions et expressions** : la blessure avant la Coupe du monde
+- **Mouvement de caméra** : travelling latéral lent dans le vestiaire
+- **Éclairage** : froide, néons
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 2014 »
+- **Sous-titres affichés** : EN · 2014 · À · L'APPROCHE · DE · LA · COUPE · DU · MONDE
+- **Effets sonores** : néon qui bourdonne, pas du kiné sur le carrelage, porte
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD03 · 05:09.39 → 05:13.67 (4.3 s)
+
+- **Texte prononcé** : il souffre d'une tendinite au genou gauche, et d'une blessure à la cuisse gauche.
+- **Décor** : le vestiaire, table de soins, seau de glace
+- **Personnages** : Ronaldo assis, tête basse ; le kiné à genou devant lui
+- **Actions et expressions** : une poche de glace se pose sur son GENOU GAUCHE, puis un bandage blanc entoure sa CUISSE GAUCHE (sobre)
+- **Mouvement de caméra** : lent arc de cercle du côté gauche de Ronaldo, plan moyen
+- **Éclairage** : froide
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : IL · SOUFFRE · D'UNE · TENDINITE · AU · GENOU · GAUCHE · ET · D'UNE · BLESSURE · À · LA · CUISSE · GAUCHE
+- **Effets sonores** : glaçons, bande Velcro, souffle du néon
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD04 · 05:13.67 → 05:19.77 (6.1 s)
+
+- **Texte prononcé** : Deux ans plus tard, à l'Euro 2016, le Portugal atteint la finale, contre la France, au Stade de France.
+- **Décor** : le grand stade générique de nuit, plein, tribunes rouge sombre et vert sombre, écran géant « 0 – 0 »
+- **Personnages** : les deux équipes alignées face à la tribune : rouge sombre et vert sombre (Ronaldo en tête, bandeau) et bleu marine génériques
+- **Actions et expressions** : la finale
+- **Mouvement de caméra** : grue aérienne qui plonge du ciel jusqu'à l'alignement
+- **Éclairage** : projecteurs dorés
+- **Animation et effets visuels (dont textes à l'écran)** : légendes « EURO 2016 — FINALE » puis « SAINT-DENIS », feux d'artifice discrets
+- **Sous-titres affichés** : DEUX · ANS · PLUS · TARD · À · L'EURO · 2016 · LE · PORTUGAL · ATTEINT · LA · FINALE · CONTRE · LA · FRANCE · AU · STADE · DE · FRANCE
+- **Effets sonores** : clameur immense, tambours sourds, feux d'artifice
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD05 · 05:19.77 → 05:23.75 (4.0 s)
+
+- **Texte prononcé** : Mais en première période, son capitaine est touché, et doit quitter le terrain.
+- **Décor** : la pelouse de la finale, de nuit
+- **Personnages** : Ronaldo (bandeau) file avec le ballon ; un défenseur bleu marine générique le percute ; il tombe et reste assis, les mains sur le genou gauche ; deux soigneurs-silhouettes accourent, un coéquipier s'agenouille
+- **Actions et expressions** : il est touché et doit quitter le terrain
+- **Mouvement de caméra** : travelling latéral bas qui suit la course, puis s'approche doucement
+- **Éclairage** : projecteurs, la foule s'assombrit
+- **Animation et effets visuels (dont textes à l'écran)** : bandeau de score « 0 – 0 »
+- **Sous-titres affichés** : MAIS · EN · PREMIÈRE · PÉRIODE · SON · CAPITAINE · EST · TOUCHÉ · ET · DOIT · QUITTER · LE · TERRAIN
+- **Effets sonores** : course, crampons, choc, sifflet, foule qui retient son souffle
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD06 · 05:23.75 → 05:28.07 (4.3 s)
+
+- **Texte prononcé** : Ses coéquipiers doivent continuer sans lui. Le match va jusqu'aux prolongations.
+- **Décor** : la pelouse, la ligne de touche, le tunnel au loin ; l'écran géant
+- **Personnages** : Ronaldo allongé sur un brancard générique porté par quatre brancardiers-silhouettes ; un coéquipier porte désormais le bandeau blanc ; plus loin, ses coéquipiers rouge sombre et les bleu marine continuent de jouer
+- **Actions et expressions** : ils continuent sans lui ; le match va jusqu'aux prolongations
+- **Mouvement de caméra** : suit le brancard, puis pivote et s'élève vers le jeu et l'écran géant
+- **Éclairage** : nuit, plan silencieux et large
+- **Animation et effets visuels (dont textes à l'écran)** : écran et légende « PROLONGATIONS »
+- **Sous-titres affichés** : SES · COÉQUIPIERS · DOIVENT · CONTINUER · SANS · LUI · LE · MATCH · VA · JUSQU'AUX · PROLONGATIONS
+- **Effets sonores** : applaudissements respectueux, pas des brancardiers, la partie qui reprend, sifflet
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD07 · 05:28.07 → 05:30.82 (2.8 s)
+
+- **Texte prononcé** : À la cent-neuvième minute, Éder marque.
+- **Décor** : la surface adverse, le but, l'écran « 109' »
+- **Personnages** : un coéquipier rouge sombre GÉNÉRIQUE (silhouette, jamais ressemblant) frappe de loin ; le gardien bleu marine générique plonge trop tard ; défenseurs bleu marine
+- **Actions et expressions** : la frappe de la 109e minute, au RALENTI, le filet tremble
+- **Mouvement de caméra** : de côté au ras de la pelouse, lente dérive qui suit le ballon jusqu'au filet
+- **Éclairage** : s'assombrit pendant le ralenti, un faisceau doré sur le tireur
+- **Animation et effets visuels (dont textes à l'écran)** : RALENTI, traînée du ballon, légende « 109' », « 1 – 0 » sur l'écran
+- **Sous-titres affichés** : À · LA · CENT-NEUVIÈME · MINUTE · ÉDER · MARQUE
+- **Effets sonores** : cœur qui bat, frappe sourde, filet, explosion de la foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD08 · 05:30.82 → 05:35.62 (4.8 s)
+
+- **Texte prononcé** : Le Portugal gagne un à zéro et remporte le premier grand trophée de son histoire.
+- **Décor** : le centre de la pelouse sous une pluie de confettis rouge sombre, vert et or, feux d'artifice au-dessus du toit
+- **Personnages** : Ronaldo (bandeau, genouillère blanche au genou gauche) bras écartés puis soulève une coupe dorée GÉNÉRIQUE ; coéquipiers qui sautent autour
+- **Actions et expressions** : 1 – 0, premier grand trophée
+- **Mouvement de caméra** : contre-plongée basse qui tourne lentement autour de lui
+- **Éclairage** : explosion dorée
+- **Animation et effets visuels (dont textes à l'écran)** : grand « 1 – 0 » doré, confettis, feux d'artifice
+- **Sous-titres affichés** : LE · PORTUGAL · GAGNE · UN · À · ZÉRO · ET · REMPORTE · LE · PREMIER · GRAND · TROPHÉE · DE · SON · HISTOIRE
+- **Effets sonores** : sifflet final, explosion de joie, feux d'artifice, confettis
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD09 · 05:35.62 → 05:38.02 (2.4 s)
+
+- **Texte prononcé** : Trois ans plus tard, Ronaldo soulève aussi la
+- **Décor** : le même stade générique au coucher du soleil, ciel orangé, foule rouge sombre et verte
+- **Personnages** : Ronaldo (bandeau) au centre au milieu de ses coéquipiers qui applaudissent ; il commence à lever une coupe argent et or GÉNÉRIQUE
+- **Actions et expressions** : trois ans plus tard
+- **Mouvement de caméra** : grue aérienne qui s'approche du stade au couchant
+- **Éclairage** : dorée, rasante
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 2019 », feux d'artifice
+- **Sous-titres affichés** : TROIS · ANS · PLUS · TARD · RONALDO · SOULÈVE · AUSSI · LA
+- **Effets sonores** : whoosh, clameur, applaudissements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s04pD10 · 05:38.02 → 05:43.52 (5.5 s)
+
+- **Texte prononcé** : Ligue des nations, toujours comme capitaine.
+- **Décor** : le centre de la pelouse au couchant, confettis rouge sombre, vert, or et blanc
+- **Personnages** : Ronaldo (bandeau de capitaine) soulève la coupe générique argent et or ; coéquipiers qui sautent
+- **Actions et expressions** : la Ligue des nations, comme capitaine
+- **Mouvement de caméra** : arc de cercle bas, puis grue qui s'élève au-dessus du stade
+- **Éclairage** : coucher de soleil, halo doré sur la coupe
+- **Animation et effets visuels (dont textes à l'écran)** : légende « LIGUE DES NATIONS », confettis, feux d'artifice, fondu au noir de sortie
+- **Sous-titres affichés** : LIGUE · DES · NATIONS · TOUJOURS · COMME · CAPITAINE
+- **Effets sonores** : explosion de joie, confettis, feux d'artifice, clameur qui s'éloigne
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+## Scène 6 (chapitre 5) — Chapitre 5 : Les épreuves et les nouveaux défis  (05:43.58 → 06:59.78)
+
+> Après neuf saisons à Madrid, Ronaldo choisit de repartir de zéro. Le 10 juillet 2018, il signe à la Juventus, en Italie. À trente-trois ans, il découvre un nouveau pays, un nouveau championnat, une nouvelle défense à battre. À Turin, il remporte la Supercoupe, le championnat d'Italie, puis la Coupe d'Italie. Lors de ses trois premières saisons en Serie A, il marque quatre-vingt-un buts, plus que n'importe quel autre joueur du championnat. Il termine meilleur buteur de Serie A. Il devient ainsi le premier joueur à avoir été meilleur buteur en Angleterre, en Espagne et en Italie. En trois ans, il dispute cent trente-trois matchs, marque cent un buts et gagne cinq trophées. Le 31 août 2021, il fait son retour à Manchester United, le club qui l'avait révélé. Mais cette deuxième aventure s'arrête vite. En novembre 2022, le club annonce qu'il a trouvé un accord avec lui pour mettre fin à son contrat. Ronaldo choisit alors un nouveau défi. Le 30 décembre 2022, le club saoudien d'Al-Nassr annonce son arrivée. Fin janvier 2023, il joue son premier match en Arabie saoudite. Un nouveau continent, un nouveau championnat, et de nouveaux stades. Une fois encore, il repart de zéro. Et une fois encore, il continue de marquer.
+
+### s05pT01 · 05:43.52 → 05:47.54 (4.0 s)
+
+- **Texte prononcé** : Après neuf saisons à Madrid, Ronaldo choisit de repartir de zéro.
+- **Décor** : un vestiaire blanc et lumineux, carrelage blanc, rangée de casiers blancs fermés, un seul casier ouvert et vide, banc de bois clair
+- **Personnages** : Ronaldo en civil (costume bleu nuit), un sac de sport sur l'épaule
+- **Actions et expressions** : il referme ce chapitre, prend son sac et s'en va vers la porte lumineuse
+- **Mouvement de caméra** : travelling latéral lent qui l'accompagne
+- **Éclairage** : blanche, douce
+- **Animation et effets visuels (dont textes à l'écran)** : aucun texte
+- **Sous-titres affichés** : APRÈS · NEUF · SAISONS · À · MADRID · RONALDO · CHOISIT · DE · REPARTIR · DE · ZÉRO
+- **Effets sonores** : vestiaire vide, casier, pas sur le carrelage
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT02 · 05:47.54 → 05:51.67 (4.1 s)
+
+- **Texte prononcé** : Le 10 juillet 2018, il signe à la Juventus, en Italie.
+- **Décor** : vue aérienne d'une ville italienne en blocs : immeubles crème et ocre, toits de tuiles, une grande place à arcades, une coupole, un stade moderne gris et blanc, des montagnes enneigées à l'horizon
+- **Personnages** : passants minuscules, un tram orange générique qui traverse
+- **Actions et expressions** : il signe en Italie
+- **Mouvement de caméra** : grande grue qui plonge vers la place
+- **Éclairage** : été, soleil franc
+- **Animation et effets visuels (dont textes à l'écran)** : légendes « 10 JUILLET 2018 », « TURIN »
+- **Sous-titres affichés** : LE · 10 · JUILLET · 2018 · IL · SIGNE · À · LA · JUVENTUS · EN · ITALIE
+- **Effets sonores** : vent en altitude, cloches lointaines, tram, ville
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT03 · 05:51.67 → 05:55.35 (3.7 s)
+
+- **Texte prononcé** : À trente-trois ans, il découvre un nouveau pays, un nouveau championnat,
+- **Décor** : la place à arcades : portiques à colonnes, façades crème et ocre aux volets verts, pavage clair, lampadaires, rails de tram
+- **Personnages** : Ronaldo (tenue gris anthracite unie, short blanc) longe les arcades et regarde autour de lui ; passants en tenue d'été
+- **Actions et expressions** : il découvre la ville ; un tram passe devant la caméra puis le révèle
+- **Mouvement de caméra** : travelling latéral qui l'accompagne, le tram fait un volet
+- **Éclairage** : soleil d'été, ombres des colonnes
+- **Animation et effets visuels (dont textes à l'écran)** : aucun texte
+- **Sous-titres affichés** : À · TRENTE-TROIS · ANS · IL · DÉCOUVRE · UN · NOUVEAU · PAYS · UN · NOUVEAU · CHAMPIONNAT
+- **Effets sonores** : tram et sa cloche, pas sur les pavés, ville, cloches lointaines
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT04 · 05:55.35 → 05:58.38 (3.0 s)
+
+- **Texte prononcé** : une nouvelle défense à battre. À Turin, il remporte
+- **Décor** : un stade moderne gris et blanc en plein jour, tribunes claires, toit blanc
+- **Personnages** : Ronaldo (anthracite uni) conduit le ballon à travers une ligne de cinq défenseurs bleus génériques qui se jettent trop tard
+- **Actions et expressions** : une nouvelle défense à battre
+- **Mouvement de caméra** : travelling latéral rapide au ras de la pelouse
+- **Éclairage** : jour, soleil
+- **Animation et effets visuels (dont textes à l'écran)** : aucun texte
+- **Sous-titres affichés** : UNE · NOUVELLE · DÉFENSE · À · BATTRE · À · TURIN · IL · REMPORTE
+- **Effets sonores** : crampons, touches de balle, souffle des défenseurs, foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT05 · 05:58.38 → 06:02.19 (3.8 s)
+
+- **Texte prononcé** : la Supercoupe, le championnat d'Italie, puis la Coupe d'Italie.
+- **Décor** : le bord de la pelouse au soir, tribunes claires debout
+- **Personnages** : aucun au premier plan ; trois coupes dorées GÉNÉRIQUES sur socles sombres
+- **Actions et expressions** : les trois coupes s'allument une à une
+- **Mouvement de caméra** : travelling latéral lent le long des trois coupes
+- **Éclairage** : soir chaud, projecteurs qui s'allument
+- **Animation et effets visuels (dont textes à l'écran)** : éclat doré, légendes « SUPERCOUPE », « CHAMPIONNAT D'ITALIE », « COUPE D'ITALIE »
+- **Sous-titres affichés** : LA · SUPERCOUPE · LE · CHAMPIONNAT · D'ITALIE · PUIS · LA · COUPE · D'ITALIE
+- **Effets sonores** : trois tintements, applaudissements, foule
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT06 · 06:02.19 → 06:06.28 (4.1 s)
+
+- **Texte prononcé** : Lors de ses trois premières saisons en Serie A, il marque quatre-vingt-un buts,
+- **Décor** : le stade gris et blanc, le but adverse
+- **Personnages** : Ronaldo (anthracite uni) frappe de loin ; le gardien vert générique plonge trop tard
+- **Actions et expressions** : le ballon file en pleine lucarne
+- **Mouvement de caméra** : derrière le tireur, lente poussée qui suit la trajectoire
+- **Éclairage** : jour
+- **Animation et effets visuels (dont textes à l'écran)** : traînée du ballon, filet qui gonfle, légende « 81 BUTS »
+- **Sous-titres affichés** : LORS · DE · SES · TROIS · PREMIÈRES · SAISONS · EN · SERIE · A · IL · MARQUE · QUATRE-VINGT-UN · BUTS
+- **Effets sonores** : course, frappe sèche, filet, clameur
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT07 · 06:06.28 → 06:11.04 (4.8 s)
+
+- **Texte prononcé** : plus que n'importe quel autre joueur du championnat. Il termine meilleur buteur de Serie A.
+- **Décor** : le coin du terrain, tribunes debout
+- **Personnages** : Ronaldo court, puis bras écartés, sourire ; quatre coéquipiers anthracite le rejoignent
+- **Actions et expressions** : célébration sobre
+- **Mouvement de caméra** : orbite lente autour de lui
+- **Éclairage** : jour, fin d'après-midi
+- **Animation et effets visuels (dont textes à l'écran)** : légende « MEILLEUR BUTEUR DE SERIE A »
+- **Sous-titres affichés** : PLUS · QUE · N'IMPORTE · QUEL · AUTRE · JOUEUR · DU · CHAMPIONNAT · IL · TERMINE · MEILLEUR · BUTEUR · DE · SERIE · A
+- **Effets sonores** : clameur, applaudissements, coup sourd
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT08 · 06:11.04 → 06:17.29 (6.3 s)
+
+- **Texte prononcé** : Il devient ainsi le premier joueur à avoir été meilleur buteur en Angleterre, en Espagne et en Italie.
+- **Décor** : le rond central la nuit, projecteurs, tribunes sombres
+- **Personnages** : aucun ; trois drapeaux unis stylisés qui flottent (blanc à bande rouge ; rouge, jaune, rouge ; vert, blanc, rouge), sans emblème ; devant chacun, un soulier doré générique sur socle
+- **Actions et expressions** : les souliers s'allument un à un
+- **Mouvement de caméra** : travelling latéral lent le long des drapeaux
+- **Éclairage** : nuit, faisceaux
+- **Animation et effets visuels (dont textes à l'écran)** : poussière dorée, légende « ANGLETERRE · ESPAGNE · ITALIE » qui se construit
+- **Sous-titres affichés** : IL · DEVIENT · AINSI · LE · PREMIER · JOUEUR · À · AVOIR · ÉTÉ · MEILLEUR · BUTEUR · EN · ANGLETERRE · EN · ESPAGNE · ET · EN · ITALIE
+- **Effets sonores** : drapeaux qui claquent, trois tintements, foule lointaine
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pT09 · 06:17.29 → 06:22.78 (5.5 s)
+
+- **Texte prononcé** : En trois ans, il dispute cent trente-trois matchs, marque cent un buts et gagne cinq trophées.
+- **Décor** : le stade gris et blanc au crépuscule, la ville et les montagnes enneigées au loin
+- **Personnages** : Ronaldo trottine seul avec le ballon sur la pelouse
+- **Actions et expressions** : trois années résumées
+- **Mouvement de caméra** : grue qui s'élève et recule jusqu'au plan d'ensemble
+- **Éclairage** : crépuscule chaud, projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : compteurs « 133 MATCHS · 101 BUTS · 5 TROPHÉES »
+- **Sous-titres affichés** : EN · TROIS · ANS · IL · DISPUTE · CENT · TRENTE-TROIS · MATCHS · MARQUE · CENT · UN · BUTS · ET · GAGNE · CINQ · TROPHÉES
+- **Effets sonores** : foule, compteurs qui cliquettent, coup sourd
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pR01 · 06:22.78 → 06:28.72 (5.9 s)
+
+- **Texte prononcé** : Le 31 août 2021, il fait son retour à Manchester United, le club qui l'avait révélé.
+- **Décor** : le stade de briques en plein été, ciel bleu, tribunes rouges debout
+- **Personnages** : Ronaldo (rouge uni) sort du tunnel et marche vers la pelouse, deux coéquipiers ; un ballon roule vers lui
+- **Actions et expressions** : le retour ; il salue les tribunes
+- **Mouvement de caméra** : travelling arrière devant lui, puis grue qui s'élève sur le stade
+- **Éclairage** : soleil d'été, ombres franches
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 31 AOÛT 2021 »
+- **Sous-titres affichés** : LE · 31 · AOÛT · 2021 · IL · FAIT · SON · RETOUR · À · MANCHESTER · UNITED · LE · CLUB · QUI · L'AVAIT · RÉVÉLÉ
+- **Effets sonores** : ovation, applaudissements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pR02 · 06:28.72 → 06:32.97 (4.3 s)
+
+- **Texte prononcé** : Mais cette deuxième aventure s'arrête vite. En novembre 2022, le club
+- **Décor** : la rue de briques qui mène au stade ; le ciel bleu se couvre, la pluie revient
+- **Personnages** : passants génériques qui ouvrent leurs parapluies ; un bus à impériale
+- **Actions et expressions** : l'aventure s'arrête vite
+- **Mouvement de caméra** : grue qui monte lentement au-dessus de la rue vers le stade
+- **Éclairage** : du soleil au gris froid
+- **Animation et effets visuels (dont textes à l'écran)** : pluie qui commence, légende « NOVEMBRE 2022 »
+- **Sous-titres affichés** : MAIS · CETTE · DEUXIÈME · AVENTURE · S'ARRÊTE · VITE · EN · NOVEMBRE · 2022 · LE · CLUB
+- **Effets sonores** : tonnerre lointain, pluie qui commence, ville
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pR03 · 06:32.97 → 06:36.53 (3.6 s)
+
+- **Texte prononcé** : annonce qu'il a trouvé un accord avec lui pour mettre fin à son contrat.
+- **Décor** : le vestiaire qui se vide, casiers, un maillot rouge plié sur le banc
+- **Personnages** : Ronaldo en civil (costume bleu nuit) traverse le vestiaire et sort
+- **Actions et expressions** : départ d'un commun accord, sans conflit : la porte se referme doucement
+- **Mouvement de caméra** : travelling lent vers le maillot plié et la porte
+- **Éclairage** : néons calmes
+- **Animation et effets visuels (dont textes à l'écran)** : pluie sur les fenêtres hautes
+- **Sous-titres affichés** : ANNONCE · QU'IL · A · TROUVÉ · UN · ACCORD · AVEC · LUI · POUR · METTRE · FIN · À · SON · CONTRAT
+- **Effets sonores** : pas, porte qui se referme, pluie dehors
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pD01 · 06:36.53 → 06:40.80 (4.3 s)
+
+- **Texte prononcé** : Ronaldo choisit alors un nouveau défi. Le 30 décembre 2022,
+- **Décor** : le désert au coucher du soleil, dunes de sable dorées, ciel orangé et violet, un stade doré et une ville de tours au loin
+- **Personnages** : aucun (un avion de ligne générique, dérive sable unie, sans inscription)
+- **Actions et expressions** : un nouveau défi : l'avion traverse le ciel au-dessus des dunes, devant le soleil
+- **Mouvement de caméra** : panoramique qui accompagne l'avion en glissant au-dessus des dunes
+- **Éclairage** : couchant rasant, halo du soleil
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 30 DÉCEMBRE 2022 »
+- **Sous-titres affichés** : RONALDO · CHOISIT · ALORS · UN · NOUVEAU · DÉFI · LE · 30 · DÉCEMBRE · 2022
+- **Effets sonores** : vent du désert, sable, avion qui passe
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pD02 · 06:40.80 → 06:43.90 (3.1 s)
+
+- **Texte prononcé** : le club saoudien d'Al-Nassr annonce son arrivée.
+- **Décor** : la ville moderne de tours en blocs à l'heure bleue, fenêtres dorées, le stade à façade dorée ajourée au milieu du désert
+- **Personnages** : aucun (l'avion générique descend au-dessus du stade)
+- **Actions et expressions** : l'arrivée annoncée : la façade dorée du stade s'illumine
+- **Mouvement de caméra** : grue qui descend du ciel vers le stade pendant que l'avion traverse l'image
+- **Éclairage** : heure bleue, reflets dorés
+- **Animation et effets visuels (dont textes à l'écran)** : la façade clignote d'or
+- **Sous-titres affichés** : LE · CLUB · SAOUDIEN · D'AL-NASSR · ANNONCE · SON · ARRIVÉE
+- **Effets sonores** : rumeur de la ville, avion qui descend, whoosh
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pD03 · 06:43.90 → 06:47.98 (4.1 s)
+
+- **Texte prononcé** : Fin janvier 2023, il joue son premier match en Arabie saoudite.
+- **Décor** : le stade moderne de nuit, plein, tribunes sable et bleu nuit, foule jaune et bleue, l'entrée du tunnel
+- **Personnages** : Ronaldo (maillot jaune, short bleu, uni) sort du tunnel en tête de ses coéquipiers jaune et bleu
+- **Actions et expressions** : son premier match en Arabie saoudite
+- **Mouvement de caméra** : travelling arrière bas devant les joueurs qui avancent
+- **Éclairage** : projecteurs dorés, flashs dans les tribunes
+- **Animation et effets visuels (dont textes à l'écran)** : légende « JANVIER 2023 », feux d'artifice discrets
+- **Sous-titres affichés** : FIN · JANVIER · 2023 · IL · JOUE · SON · PREMIER · MATCH · EN · ARABIE · SAOUDITE
+- **Effets sonores** : clameur, tambours, pas dans le tunnel, feux d'artifice
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pD04 · 06:47.98 → 06:51.69 (3.7 s)
+
+- **Texte prononcé** : Un nouveau continent, un nouveau championnat, et de nouveaux stades.
+- **Décor** : vue aérienne nocturne du stade doré illuminé au milieu des dunes, la ville de tours éclairées derrière
+- **Personnages** : les joueurs jaune et bleu et blanc et bordeaux, minuscules, en plein match
+- **Actions et expressions** : nouveau continent, nouveaux stades
+- **Mouvement de caméra** : arc de cercle aérien qui descend autour du stade
+- **Éclairage** : nuit bleue, façade dorée, rampe de projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : UN · NOUVEAU · CONTINENT · UN · NOUVEAU · CHAMPIONNAT · ET · DE · NOUVEAUX · STADES
+- **Effets sonores** : foule lointaine, vent du désert, tambours
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pD05 · 06:51.69 → 06:55.27 (3.6 s)
+
+- **Texte prononcé** : Une fois encore, il repart de zéro. Et une fois encore,
+- **Décor** : le rond central de nuit, la pelouse rayée, les tribunes jaune et bleu
+- **Personnages** : Ronaldo devant le ballon posé au point central ; un coéquipier jaune et bleu ; adversaires blanc et bordeaux génériques en face
+- **Actions et expressions** : il repart de zéro : coup d'envoi, il pousse le ballon
+- **Mouvement de caméra** : poussée basse de trois quarts vers le ballon
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : UNE · FOIS · ENCORE · IL · REPART · DE · ZÉRO · ET · UNE · FOIS · ENCORE
+- **Effets sonores** : rumeur tendue, sifflet du coup d'envoi, touche de balle
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s05pD06 · 06:55.27 → 06:59.72 (4.5 s)
+
+- **Texte prononcé** : il continue de marquer.
+- **Décor** : la surface de réparation, le but, le stade plein
+- **Personnages** : Ronaldo (jaune et bleu) court et frappe ; gardien gris générique qui plonge ; défenseurs blanc et bordeaux
+- **Actions et expressions** : il continue de marquer : le filet tremble, bras écartés (sobre)
+- **Mouvement de caméra** : travelling latéral qui suit la course, puis grue de recul au-dessus de la surface
+- **Éclairage** : projecteurs dorés
+- **Animation et effets visuels (dont textes à l'écran)** : feux d'artifice, confettis or et bleus, fondu au noir de sortie
+- **Sous-titres affichés** : IL · CONTINUE · DE · MARQUER
+- **Effets sonores** : course, frappe, filet, clameur, feux d'artifice
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+## Scène 7 (chapitre 6) — Chapitre 6 : Un héritage historique  (06:59.78 → 08:23.58)
+
+> En 2026, Cristiano Ronaldo dispute sa sixième Coupe du monde. Pendant l'été, il marque les cent quarante-quatrième, cent quarante-cinquième et cent quarante-sixième buts de sa carrière internationale. Il devient le premier joueur à marquer dans six phases finales de Coupe du monde : en 2006, 2010, 2014, 2018, 2022 et 2026. Le 5 novembre 2026, il annonce sa retraite internationale. Il quitte la sélection du Portugal avec deux cent trente-quatre sélections et cent quarante-six buts. Deux records du football international masculin : le plus de matchs, et le plus de buts. Il est aussi devenu le premier joueur à atteindre neuf cents buts en carrière. Avec Al-Nassr, il continue de jouer, et il porte le brassard de capitaine. Le 16 décembre 2026, il marque deux fois face à Al Fayha, dans une victoire quatre à deux. Ce sont les buts numéro neuf cent quatre-vingt-dix et neuf cent quatre-vingt-onze de sa carrière. De son île de l'Atlantique aux stades d'Europe, puis jusqu'en Arabie saoudite, il n'a jamais cessé de chercher le prochain but. Au fond, son histoire tient dans un ballon. Celui de Madère, qu'un enfant emportait par la fenêtre de sa chambre au lieu de faire ses devoirs. Celui qu'il a emporté de l'autre côté de la mer, très jeune, loin des siens. Celui des finales gagnées, des blessures, et des nouveaux départs. L'enfant de Madère est devenu l'un des plus grands joueurs de l'histoire du football.
+
+### s06pD01 · 06:59.72 → 07:04.14 (4.4 s)
+
+- **Texte prononcé** : En 2026, Cristiano Ronaldo dispute sa sixième Coupe du monde.
+- **Décor** : grand stade générique en plein été, ciel bleu, soleil, tribunes rouge sombre et vertes pleines
+- **Personnages** : Ronaldo (bandeau de capitaine) sort du tunnel en tête de ses coéquipiers rouge sombre et vert sombre
+- **Actions et expressions** : sa sixième Coupe du monde
+- **Mouvement de caméra** : grue qui descend de la pelouse vers la sortie du tunnel, face aux joueurs
+- **Éclairage** : soleil d'été
+- **Animation et effets visuels (dont textes à l'écran)** : fondu d'entrée, légendes « 2026 » puis « 6E COUPE DU MONDE » (sous la plaque de chapitre)
+- **Sous-titres affichés** : EN · 2026 · CRISTIANO · RONALDO · DISPUTE · SA · SIXIÈME · COUPE · DU · MONDE
+- **Effets sonores** : clameur d'été, pas dans le tunnel, applaudissements
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD02 · 07:04.14 → 07:07.09 (2.9 s)
+
+- **Texte prononcé** : Pendant l'été, il marque les cent quarante-quatrième,
+- **Décor** : la surface de réparation au soleil, le but
+- **Personnages** : Ronaldo (bandeau) file balle au pied et frappe ; gardien générique (maillot jaune uni) ; défenseurs gris-bleu génériques
+- **Actions et expressions** : le 144e but
+- **Mouvement de caméra** : travelling latéral qui accompagne la course jusqu'au but
+- **Éclairage** : plein soleil
+- **Animation et effets visuels (dont textes à l'écran)** : filet qui gonfle, compteur doré « 144 »
+- **Sous-titres affichés** : PENDANT · L'ÉTÉ · IL · MARQUE · LES · CENT · QUARANTE-QUATRIÈME
+- **Effets sonores** : course, frappe, filet, clameur
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD03 · 07:07.09 → 07:11.44 (4.4 s)
+
+- **Texte prononcé** : cent quarante-cinquième et cent quarante-sixième buts de sa carrière internationale.
+- **Décor** : la surface, le but, les tribunes en fête
+- **Personnages** : Ronaldo (bandeau) marque de la tête sur un centre, puis d'une frappe en course ; gardien générique qui plonge
+- **Actions et expressions** : les 145e et 146e buts
+- **Mouvement de caméra** : plan large en diagonale qui pousse vers le but puis s'élève
+- **Éclairage** : soleil d'été
+- **Animation et effets visuels (dont textes à l'écran)** : filet qui gonfle deux fois, compteur doré « 144 · 145 · 146 »
+- **Sous-titres affichés** : CENT · QUARANTE-CINQUIÈME · ET · CENT · QUARANTE-SIXIÈME · BUTS · DE · SA · CARRIÈRE · INTERNATIONALE
+- **Effets sonores** : centre, tête, filet, clameur ; frappe, filet, explosion de joie
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD04 · 07:11.44 → 07:15.44 (4.0 s)
+
+- **Texte prononcé** : Il devient le premier joueur à marquer dans six phases finales de Coupe du monde
+- **Décor** : la pelouse au crépuscule, ciel violet, six socles sombres alignés portant six globes dorés encore éteints
+- **Personnages** : Ronaldo (bandeau) marche le long des globes
+- **Actions et expressions** : six phases finales
+- **Mouvement de caméra** : travelling latéral le long de la rangée
+- **Éclairage** : crépuscule froid, rampe de projecteurs pâle
+- **Animation et effets visuels (dont textes à l'écran)** : grand « 6 » doré
+- **Sous-titres affichés** : IL · DEVIENT · LE · PREMIER · JOUEUR · À · MARQUER · DANS · SIX · PHASES · FINALES · DE · COUPE · DU · MONDE
+- **Effets sonores** : rumeur du stade, pas, souffle grave
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD05 · 07:15.44 → 07:22.14 (6.7 s)
+
+- **Texte prononcé** : : en 2006, 2010, 2014, 2018, 2022 et 2026.
+- **Décor** : les six globes au crépuscule
+- **Personnages** : Ronaldo (bandeau) passe derrière la rangée
+- **Actions et expressions** : à chaque année prononcée, un globe s'allume et un faisceau de lumière descend du ciel
+- **Mouvement de caméra** : long travelling latéral qui suit l'allumage de gauche à droite
+- **Éclairage** : chaque globe s'illumine d'or
+- **Animation et effets visuels (dont textes à l'écran)** : années « 2006 · 2010 · 2014 · 2018 · 2022 · 2026 » qui s'ajoutent une à une
+- **Sous-titres affichés** : EN · 2006 · 2010 · 2014 · 2018 · 2022 · ET · 2026
+- **Effets sonores** : six tintements dorés montants, rumeur qui monte
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD06 · 07:22.14 → 07:26.37 (4.2 s)
+
+- **Texte prononcé** : Le 5 novembre 2026, il annonce sa retraite internationale.
+- **Décor** : le stade générique vide et sombre, un seul projecteur éclaire le centre
+- **Personnages** : Ronaldo seul au rond central ; il retire lentement son bandeau blanc de capitaine et le garde dans la main
+- **Actions et expressions** : il annonce sa retraite internationale
+- **Mouvement de caméra** : lente poussée frontale
+- **Éclairage** : faisceau unique, nuit profonde
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 5 NOVEMBRE 2026 »
+- **Sous-titres affichés** : LE · 5 · NOVEMBRE · 2026 · IL · ANNONCE · SA · RETRAITE · INTERNATIONALE
+- **Effets sonores** : vent dans le stade vide, souffle grave, un pas
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD07 · 07:26.37 → 07:31.53 (5.2 s)
+
+- **Texte prononcé** : Il quitte la sélection du Portugal avec deux cent trente-quatre sélections et cent quarante-six buts.
+- **Décor** : le stade vide, un socle sombre à liseré doré près du rond central
+- **Personnages** : Ronaldo pose le bandeau blanc sur le socle, se redresse et le regarde
+- **Actions et expressions** : il quitte la sélection
+- **Mouvement de caméra** : lent arc de cercle autour de lui et du socle
+- **Éclairage** : faisceau unique
+- **Animation et effets visuels (dont textes à l'écran)** : compteurs dorés qui défilent « 234 SÉLECTIONS » et « 146 BUTS »
+- **Sous-titres affichés** : IL · QUITTE · LA · SÉLECTION · DU · PORTUGAL · AVEC · DEUX · CENT · TRENTE-QUATRE · SÉLECTIONS · ET · CENT · QUARANTE-SIX · BUTS
+- **Effets sonores** : bandeau posé (doux), compteurs qui défilent, souffle grave
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD08 · 07:31.53 → 07:36.56 (5.0 s)
+
+- **Texte prononcé** : Deux records du football international masculin : le plus de matchs, et le plus de buts.
+- **Décor** : le stade se rallume, plein, la foule debout
+- **Personnages** : Ronaldo (sans bandeau) salue les tribunes, entre deux trophées dorés GÉNÉRIQUES posés sur des socles
+- **Actions et expressions** : deux records ; le stade applaudit debout
+- **Mouvement de caméra** : grue de recul qui s'élève au-dessus de la pelouse
+- **Éclairage** : projecteurs dorés
+- **Animation et effets visuels (dont textes à l'écran)** : « 234 » et « 146 » dorés, « RECORD » sous chacun, confettis légers
+- **Sous-titres affichés** : DEUX · RECORDS · DU · FOOTBALL · INTERNATIONAL · MASCULIN · LE · PLUS · DE · MATCHS · ET · LE · PLUS · DE · BUTS
+- **Effets sonores** : ovation, applaudissements debout, carillon doré
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD09 · 07:36.56 → 07:40.88 (4.3 s)
+
+- **Texte prononcé** : Il est aussi devenu le premier joueur à atteindre neuf cents buts en carrière.
+- **Décor** : le stade plongé dans la pénombre, un faisceau doré sur le but
+- **Personnages** : aucun (scène symbolique)
+- **Actions et expressions** : une pluie de ballons lumineux entre dans le filet, de plus en plus vite ; le compteur géant défile jusqu'à 900
+- **Mouvement de caméra** : lente poussée vers le but
+- **Éclairage** : nuit profonde, faisceau doré
+- **Animation et effets visuels (dont textes à l'écran)** : compteur doré « 900 » et « BUTS »
+- **Sous-titres affichés** : IL · EST · AUSSI · DEVENU · LE · PREMIER · JOUEUR · À · ATTEINDRE · NEUF · CENTS · BUTS · EN · CARRIÈRE
+- **Effets sonores** : souffle grave, frappes et filets en rafale, compteur qui défile, boum et carillon à 900
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD10 · 07:40.88 → 07:45.42 (4.5 s)
+
+- **Texte prononcé** : Avec Al-Nassr, il continue de jouer, et il porte le brassard de capitaine.
+- **Décor** : le stade de nuit, plein, tribunes jaune et bleu, près du tunnel
+- **Personnages** : Ronaldo (jaune et bleu) entouré de ses coéquipiers ; l'un d'eux lui tend un bandeau blanc de capitaine, qu'il met
+- **Actions et expressions** : il porte le brassard de capitaine
+- **Mouvement de caméra** : lent arc de cercle devant le groupe
+- **Éclairage** : projecteurs dorés
+- **Animation et effets visuels (dont textes à l'écran)** : aucun
+- **Sous-titres affichés** : AVEC · AL-NASSR · IL · CONTINUE · DE · JOUER · ET · IL · PORTE · LE · BRASSARD · DE · CAPITAINE
+- **Effets sonores** : clameur, applaudissements des coéquipiers, tambours
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD11 · 07:45.42 → 07:48.50 (3.1 s)
+
+- **Texte prononcé** : Le 16 décembre 2026, il marque deux fois
+- **Décor** : la surface de réparation de nuit, le but, le stade plein
+- **Personnages** : Ronaldo (bandeau de capitaine) file balle au pied et frappe ; adversaires vert et blanc génériques ; gardien orange générique
+- **Actions et expressions** : premier but de la soirée
+- **Mouvement de caméra** : travelling latéral qui accompagne la course
+- **Éclairage** : projecteurs
+- **Animation et effets visuels (dont textes à l'écran)** : légende « 16 DÉCEMBRE 2026 », filet qui gonfle
+- **Sous-titres affichés** : LE · 16 · DÉCEMBRE · 2026 · IL · MARQUE · DEUX · FOIS
+- **Effets sonores** : course, frappe, filet, clameur
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD12 · 07:48.50 → 07:51.34 (2.8 s)
+
+- **Texte prononcé** : face à Al Fayha, dans une victoire quatre à deux.
+- **Décor** : la surface, le but, l'écran géant au-dessus du but
+- **Personnages** : Ronaldo (bandeau) marque de la tête sur un centre ; gardien orange générique qui plonge ; défenseurs vert et blanc
+- **Actions et expressions** : le second but, puis le score final
+- **Mouvement de caméra** : plan de côté sur la tête, puis grue qui monte vers l'écran géant
+- **Éclairage** : projecteurs dorés
+- **Animation et effets visuels (dont textes à l'écran)** : filet qui gonfle, « 4 – 2 » sur l'écran géant
+- **Sous-titres affichés** : FACE · À · AL · FAYHA · DANS · UNE · VICTOIRE · QUATRE · À · DEUX
+- **Effets sonores** : centre, tête, filet, explosion de joie, boum sur le score
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pD13 · 07:51.34 → 07:56.22 (4.9 s)
+
+- **Texte prononcé** : Ce sont les buts numéro neuf cent quatre-vingt-dix et neuf cent quatre-vingt-onze de sa carrière.
+- **Décor** : le centre de la pelouse de nuit, confettis or, bleus et blancs, feux d'artifice au-dessus du toit doré
+- **Personnages** : Ronaldo (bandeau de capitaine) bras écartés, sobre, puis salue la foule ; ses coéquipiers applaudissent autour de lui
+- **Actions et expressions** : les buts 990 et 991 de sa carrière
+- **Mouvement de caméra** : contre-plongée basse qui tourne lentement autour de lui
+- **Éclairage** : projecteurs dorés
+- **Animation et effets visuels (dont textes à l'écran)** : compteur doré « 990 » puis « 991 », léger fondu de sortie
+- **Sous-titres affichés** : CE · SONT · LES · BUTS · NUMÉRO · NEUF · CENT · QUATRE-VINGT-DIX · ET · NEUF · CENT · QUATRE-VINGT-ONZE · DE · SA · CARRIÈRE
+- **Effets sonores** : ovation, compteur, carillon doré, feux d'artifice
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA01 · 07:56.22 → 08:00.25 (4.0 s)
+
+- **Texte prononcé** : De son île de l'Atlantique aux stades d'Europe, puis jusqu'en Arabie saoudite,
+- **Décor** : survol symbolique au coucher du soleil : la petite île au milieu de l'océan, puis des côtes et trois silhouettes de stades génériques illuminés, puis le désert, des dunes et un stade moderne générique
+- **Personnages** : aucun
+- **Actions et expressions** : « de son île de l'Atlantique aux stades d'Europe, puis jusqu'en Arabie saoudite, il n'a jamais cessé de chercher le prochain but »
+- **Mouvement de caméra** : long travelling aérien rapide au ras de l'eau puis au-dessus des terres
+- **Éclairage** : coucher de soleil orange, rose et violet
+- **Animation et effets visuels (dont textes à l'écran)** : reflets dorés sur la mer, projecteurs des stades
+- **Sous-titres affichés** : DE · SON · ÎLE · DE · L'ATLANTIQUE · AUX · STADES · D'EUROPE · PUIS · JUSQU'EN · ARABIE · SAOUDITE
+- **Effets sonores** : vent, whoosh de survol, rumeur lointaine de stade
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA02 · 08:00.25 → 08:03.19 (2.9 s)
+
+- **Texte prononcé** : il n'a jamais cessé de chercher le prochain but.
+- **Décor** : l'île de Madère au coucher du soleil, vue depuis l'océan : falaises, montagnes, baie de Funchal qui s'allume
+- **Personnages** : aucun
+- **Actions et expressions** : « … chercher le prochain but » : retour vers l'île
+- **Mouvement de caméra** : approche aérienne au-dessus de la mer, vers la baie
+- **Éclairage** : coucher de soleil, mer cuivrée
+- **Animation et effets visuels (dont textes à l'écran)** : scintillements dorés, mouettes
+- **Sous-titres affichés** : IL · N'A · JAMAIS · CESSÉ · DE · CHERCHER · LE · PROCHAIN · BUT
+- **Effets sonores** : vagues, vent, mouettes
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA03 · 08:03.19 → 08:05.84 (2.7 s)
+
+- **Texte prononcé** : Au fond, son histoire tient dans un ballon.
+- **Décor** : la ruelle en escalier au coucher du soleil, maisons blanches dorées, l'océan au bout
+- **Personnages** : aucun
+- **Actions et expressions** : « au fond, son histoire tient dans un ballon » : un ballon seul, au centre de l'image, sur une marche
+- **Mouvement de caméra** : lente poussée descendante vers le ballon centré
+- **Éclairage** : coucher de soleil, contre-jour doré
+- **Animation et effets visuels (dont textes à l'écran)** : halo du ballon, poussière dorée
+- **Sous-titres affichés** : AU · FOND · SON · HISTOIRE · TIENT · DANS · UN · BALLON
+- **Effets sonores** : vent doux, vagues lointaines
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA04 · 08:05.84 → 08:10.90 (5.1 s)
+
+- **Texte prononcé** : Celui de Madère, qu'un enfant emportait par la fenêtre de sa chambre au lieu de faire ses devoirs.
+- **Décor** : la petite chambre de la maison familiale : lit à couverture bleue, bureau avec un cahier ouvert, fenêtre aux volets verts ouverte sur l'océan au couchant ; un ballon posé sur le rebord
+- **Personnages** : le petit Cristiano (t-shirt bleu)
+- **Actions et expressions** : « celui de Madère, qu'un enfant emportait par la fenêtre de sa chambre au lieu de faire ses devoirs » : l'enfant entre, prend le ballon sur le rebord, s'assoit sur la fenêtre et saute dehors
+- **Mouvement de caméra** : caméra dans la chambre, lente poussée vers la fenêtre qui finit par cadrer l'extérieur
+- **Éclairage** : contre-jour doré du couchant dans la fenêtre, chambre dans la pénombre chaude
+- **Animation et effets visuels (dont textes à l'écran)** : rayon de soleil, poussière dorée
+- **Sous-titres affichés** : CELUI · DE · MADÈRE · QU'UN · ENFANT · EMPORTAIT · PAR · LA · FENÊTRE · DE · SA · CHAMBRE · AU · LIEU · DE · FAIRE · SES · DEVOIRS
+- **Effets sonores** : pas sur le plancher, volet, petit saut, course qui s'éloigne
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA05 · 08:10.90 → 08:15.19 (4.3 s)
+
+- **Texte prononcé** : Celui qu'il a emporté de l'autre côté de la mer, très jeune, loin des siens.
+- **Décor** : la promenade de Funchal au couchant, rambarde ; au loin sur la mer, un ferry blanc qui passe
+- **Personnages** : le petit Cristiano, de dos, le ballon à ses pieds
+- **Actions et expressions** : « celui qu'il a emporté de l'autre côté de la mer, très jeune, loin des siens » : il s'approche de la rambarde et regarde le ferry minuscule glisser sur l'horizon
+- **Mouvement de caméra** : lent travelling avant bas derrière l'enfant
+- **Éclairage** : coucher de soleil, mer cuivrée, contre-jour
+- **Animation et effets visuels (dont textes à l'écran)** : scintillements, mouettes
+- **Sous-titres affichés** : CELUI · QU'IL · A · EMPORTÉ · DE · L'AUTRE · CÔTÉ · DE · LA · MER · TRÈS · JEUNE · LOIN · DES · SIENS
+- **Effets sonores** : vagues contre le mur, corne de ferry lointaine, vent
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA06 · 08:15.19 → 08:19.11 (3.9 s)
+
+- **Texte prononcé** : Celui des finales gagnées, des blessures, et des nouveaux départs.
+- **Décor** : le terrain de terre rouge au bord de la mer, au couchant : une brève averse grise, puis le soleil perce en rayons dorés
+- **Personnages** : le petit Cristiano, des garçons plus grands, le gardien
+- **Actions et expressions** : « celui des finales gagnées, des blessures, et des nouveaux départs » : il marque ; puis la pluie tombe, il baisse la tête ; enfin la lumière dorée revient et il relève les yeux vers le ciel
+- **Mouvement de caméra** : lent arc de caméra autour du terrain
+- **Éclairage** : or du couchant, gris de pluie, puis or éclatant
+- **Animation et effets visuels (dont textes à l'écran)** : rideau de pluie, puis rayons et particules dorées
+- **Sous-titres affichés** : CELUI · DES · FINALES · GAGNÉES · DES · BLESSURES · ET · DES · NOUVEAUX · DÉPARTS
+- **Effets sonores** : frappe, filet, pluie qui commence et s'arrête, éclaircie
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA07 · 08:19.11 → 08:23.52 (4.4 s)
+
+- **Texte prononcé** : L'enfant de Madère est devenu l'un des plus grands joueurs de l'histoire du football.
+- **Décor** : la promenade de Funchal au coucher du soleil, le soleil bas sur l'océan
+- **Personnages** : le petit Cristiano (t-shirt bleu) et, à côté de lui, la silhouette adulte de Cristiano Ronaldo (maillot rouge sombre uni, short vert sombre, brassard blanc), tous deux de dos ; le ballon entre eux
+- **Actions et expressions** : « l'enfant de Madère est devenu l'un des plus grands joueurs de l'histoire du football » : la silhouette adulte apparaît doucement à côté de l'enfant ; ils regardent l'océan
+- **Mouvement de caméra** : plan moyen de dos, lente poussée
+- **Éclairage** : contre-jour doré et rose
+- **Animation et effets visuels (dont textes à l'écran)** : halo du ballon, poussière dorée, scintillements
+- **Sous-titres affichés** : L'ENFANT · DE · MADÈRE · EST · DEVENU · L'UN · DES · PLUS · GRANDS · JOUEURS · DE · L'HISTOIRE · DU · FOOTBALL
+- **Effets sonores** : vagues douces, nappe chaude qui monte
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
+### s06pA08 · 08:23.52 → 08:35.08 (11.6 s)
+
+- **Texte prononcé** : —
+- **Décor** : Funchal au coucher du soleil, vu de haut : la promenade, les toits de tôle et de tuiles, les montagnes, l'océan doré
+- **Personnages** : l'enfant et la silhouette adulte côte à côte, de plus en plus petits
+- **Actions et expressions** : carton final « UNE ÎLE. UN BALLON. UNE LÉGENDE. », puis fondu au noir complet
+- **Mouvement de caméra** : grue qui s'élève au-dessus de la promenade et de la ville
+- **Éclairage** : coucher de soleil orange, rose et violet
+- **Animation et effets visuels (dont textes à l'écran)** : carton typographique, fondu au noir sur les 2 dernières secondes
+- **Sous-titres affichés** : —
+- **Effets sonores** : nappe finale, vagues, silence
+- **Musique** : musique de marque originale (version mélancolique), gain 0,30, atténuée de 2,5 dB sous la voix ; fondu d'entrée 1,2 s, fondu final 1,5 s
+
