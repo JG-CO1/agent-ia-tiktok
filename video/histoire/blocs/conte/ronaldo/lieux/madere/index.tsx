@@ -1,19 +1,14 @@
-/** Lieu « madere » (vidéo Ronaldo) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-ronaldo-regie.md). */
-import React from "react";
+/** Lieu « madere » (vidéo Ronaldo) : l'aube sur l'île (scène 0), l'enfance à Madère (scène 1) et la conclusion au coucher du soleil (scène 6). */
 import type { Lieu } from "../../../longue/contrat";
-import { PLANS } from "./plans";
+import { MondeMadere, cielMadere } from "./Decor";
 import { evenements, habitants } from "./histoire";
+import { PLANS } from "./plans";
 import { sonsMadere } from "./sons";
 
 export const lieu: Lieu = {
   id: "madere",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: MondeMadere,
+  ciel: cielMadere,
   habitants,
   evenements,
   plans: PLANS,

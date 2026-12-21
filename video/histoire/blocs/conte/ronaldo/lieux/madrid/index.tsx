@@ -1,19 +1,14 @@
-/** Lieu « madrid » (vidéo Ronaldo) — SQUELETTE à remplacer par l'agent du lieu (voir docs/sportif-ronaldo-regie.md). */
-import React from "react";
+/** Lieu « madrid » (vidéo Ronaldo, scène 4, mots 0 → 165) — voir briques.ts, toile.ts, objets.tsx, poses.ts, histoire.ts, Decor.tsx, plans.ts, sons.ts. */
 import type { Lieu } from "../../../longue/contrat";
 import { PLANS } from "./plans";
+import { MondeMadrid, cielMadrid } from "./Decor";
 import { evenements, habitants } from "./histoire";
 import { sonsMadrid } from "./sons";
 
 export const lieu: Lieu = {
   id: "madrid",
-  Monde: () => (
-    <mesh rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[60, 60]} />
-      <meshBasicMaterial color="#556070" />
-    </mesh>
-  ),
-  ciel: () => "#20263A",
+  Monde: MondeMadrid,
+  ciel: cielMadrid,
   habitants,
   evenements,
   plans: PLANS,
