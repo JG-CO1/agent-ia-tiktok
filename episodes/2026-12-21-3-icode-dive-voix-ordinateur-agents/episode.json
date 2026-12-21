@@ -209,7 +209,7 @@
     ],
     "commentaire_epingle": "Quelle tâche tu confierais à ta voix ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 122,
@@ -219,9 +219,9 @@
     "youtube": {
       "id": "2oqcTCThBqA",
       "url": "https://youtube.com/shorts/2oqcTCThBqA",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-21T17:15:00Z",
-      "verifie_le": "2026-12-18T18:51:43.693Z"
+      "verifie_le": "2026-12-21T18:00:45.874Z"
     },
     "instagram": {
       "conteneur": "18183034552415126",
@@ -316,6 +316,11 @@
       "date": "2026-12-21T17:15:48.125Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-21T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhN_cC-uWOg/"
+    },
+    {
+      "date": "2026-12-21T18:00:45.874Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
