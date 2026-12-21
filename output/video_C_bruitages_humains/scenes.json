@@ -1,0 +1,624 @@
+{
+ "titre": "Dans ma ville, chaque objet exige son bruit humain…",
+ "duree_s": 89.07,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 204,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La brosse",
+   "debut_s": 0,
+   "fin_s": 4.63,
+   "texte": "Vrrrrrrrrrrrrr ! Gérard. C'est une brosse à dents manuelle.",
+   "repliques": [
+    {
+     "qui": "gerard",
+     "texte": "Vrrrrrrrrrrrrr !",
+     "debut_s": 0.09,
+     "fin_s": 1.99
+    },
+    {
+     "qui": "zoe",
+     "texte": "Gérard. C'est une brosse à dents manuelle.",
+     "debut_s": 1.93,
+     "fin_s": 4.67
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 1.87,
+     "image": "« Vrrrrrrr ! » Gérard se brosse les dents au balcon en faisant le moteur ; Zoé en bas, sur la place"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 1.87,
+     "duree_s": 1.29,
+     "image": "« Gérard. » Zoé, bras croisés, le regard levé vers le balcon"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 3.16,
+     "duree_s": 1.41,
+     "image": "« C'est une brosse à dents manuelle. » Gérard, la brosse en l'air, bulle « VRRR » (gros plan)"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Sauf moi",
+   "debut_s": 4.63,
+   "fin_s": 9.5,
+   "texte": "Dans ma ville, chaque objet exige son bruit humain. Tout le monde le fait. Sauf moi.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Dans ma ville, chaque objet exige son bruit humain. Tout le monde le fait. Sauf moi.",
+     "debut_s": 4.63,
+     "fin_s": 9.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 4.57,
+     "duree_s": 1.46,
+     "image": "« Dans ma ville… » CLIC-SUR-CLAC : la place pastel, la fontaine ; Zoé au milieu, les passants autour"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 6.03,
+     "duree_s": 1.43,
+     "image": "« …chaque objet exige son bruit humain. » Les passants : clés « CLING », parapluie « FLOP », sac « ZIIIP »"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 7.45,
+     "duree_s": 1.98,
+     "image": "« Tout le monde le fait. Sauf moi. » Zoé, boudeuse, entre les passants bruyants"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La porte",
+   "debut_s": 9.5,
+   "fin_s": 20.77,
+   "texte": "Bonjour Zoé ! Griiiiiiiiiic… Clac ! Madame Gondole, votre porte est neuve. Elle ne grince pas. Justement, ma chérie. Elle compte sur moi. Une porte sans bruit, c'est une porte triste.",
+   "repliques": [
+    {
+     "qui": "gondole",
+     "texte": "Bonjour Zoé ! Griiiiiiiiiic… Clac !",
+     "debut_s": 9.5,
+     "fin_s": 12.79
+    },
+    {
+     "qui": "zoe",
+     "texte": "Madame Gondole, votre porte est neuve. Elle ne grince pas.",
+     "debut_s": 12.66,
+     "fin_s": 15.96
+    },
+    {
+     "qui": "gondole",
+     "texte": "Justement, ma chérie. Elle compte sur moi. Une porte sans bruit, c'est une porte triste.",
+     "debut_s": 15.83,
+     "fin_s": 20.65
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 9.44,
+     "duree_s": 1.18,
+     "image": "« Bonjour Zoé ! » Madame Gondole (bigoudis, pantoufles) devant sa maison framboise"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 10.62,
+     "duree_s": 1.98,
+     "image": "« Griiiiiic… Clac ! » Elle ouvre sa PORTE NEUVE en grinçant elle-même, puis la claque"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 12.6,
+     "duree_s": 1.25,
+     "image": "« Madame Gondole, votre porte est neuve. » Zoé, sourcil levé"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 13.85,
+     "duree_s": 1.91,
+     "image": "« …elle ne grince pas. » La porte bleu ciel, flambant neuve ; Gondole et Zoé"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 15.77,
+     "duree_s": 1.25,
+     "image": "« Justement, ma chérie. » Gondole, main sur le cœur"
+    },
+    {
+     "id": "s2p6",
+     "debut_s": 17.02,
+     "duree_s": 1.11,
+     "image": "« Elle compte sur moi. » Elle CARESSE sa porte (gros plan)"
+    },
+    {
+     "id": "s2p7",
+     "debut_s": 18.13,
+     "duree_s": 2.57,
+     "image": "« Une porte sans bruit, c'est une porte triste. » Les deux, en pied, devant la porte"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le vélo",
+   "debut_s": 20.77,
+   "fin_s": 32.1,
+   "texte": "Vroooooom ! Vraoum ! Troisième ! Krrrk ! Vroooooooom ! Gérard, tu roules à deux à l'heure. C'est un vélo ! Un vélo de COURSE ! Virage ! Iiiiiiiiiiiiih !",
+   "repliques": [
+    {
+     "qui": "gerard",
+     "texte": "Vroooooom ! Vraoum ! Troisième ! Krrrk ! Vroooooooom !",
+     "debut_s": 20.77,
+     "fin_s": 25.45
+    },
+    {
+     "qui": "zoe",
+     "texte": "Gérard, tu roules à deux à l'heure. C'est un vélo !",
+     "debut_s": 25.39,
+     "fin_s": 28.55
+    },
+    {
+     "qui": "gerard",
+     "texte": "Un vélo de COURSE !",
+     "debut_s": 28.37,
+     "fin_s": 30
+    },
+    {
+     "qui": "gerard",
+     "texte": "Virage ! Iiiiiiiiiiiiih !",
+     "debut_s": 29.87,
+     "fin_s": 32.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 20.71,
+     "duree_s": 1.9,
+     "image": "« Vroooooom ! » Gérard (débardeur, cuissard violet) sur son vélo rouge… au pas ; Zoé sur le trottoir"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 22.61,
+     "duree_s": 1.34,
+     "image": "« Troisième ! Krrrk ! » Gérard passe une vitesse avec la bouche"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 23.95,
+     "duree_s": 1.38,
+     "image": "« Vroooooooom ! » Une poussette le double sur la piste en damier"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 25.33,
+     "duree_s": 1.99,
+     "image": "« Gérard, tu roules à deux à l'heure. » Zoé marche à côté du vélo, sans effort"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 27.33,
+     "duree_s": 0.99,
+     "image": "« C'est un vélo ! » Gérard, outré"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 28.31,
+     "duree_s": 1.5,
+     "image": "« Un vélo de COURSE ! » Contre-plongée héroïque… à deux à l'heure"
+    },
+    {
+     "id": "s3p7",
+     "debut_s": 29.81,
+     "duree_s": 2.23,
+     "image": "« Virage ! Iiiiiiih ! » Il contourne un cône en hurlant le crissement de pneus"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le mixeur",
+   "debut_s": 32.1,
+   "fin_s": 43.04,
+   "texte": "Un petit smoothie, Zoé ? Brrrrrraaaaaaaaaaaaaanng ! Les vitres ! Le chat ! Madame Pulpe, c'est UNE banane ! Une banane très résistante. Je la mixe depuis mardi.",
+   "repliques": [
+    {
+     "qui": "pulpe",
+     "texte": "Un petit smoothie, Zoé ? Brrrrrraaaaaaaaaaaaaanng !",
+     "debut_s": 32.1,
+     "fin_s": 35.67
+    },
+    {
+     "qui": "zoe",
+     "texte": "Les vitres ! Le chat ! Madame Pulpe, c'est UNE banane !",
+     "debut_s": 35.5,
+     "fin_s": 39.42
+    },
+    {
+     "qui": "pulpe",
+     "texte": "Une banane très résistante. Je la mixe depuis mardi.",
+     "debut_s": 39.29,
+     "fin_s": 43
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 32.04,
+     "duree_s": 1.62,
+     "image": "« Un petit smoothie, Zoé ? » La cuisine ouverte de Madame Pulpe (tablier vert, chignon blanc), le mixeur géant"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 33.66,
+     "duree_s": 2.05,
+     "image": "« Brrrrraaaaaanng ! » Pulpe imite le mixeur, les vitres vibrent, la fleur perd ses pétales"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 35.71,
+     "duree_s": 0.97,
+     "image": "« Les vitres ! » Toutes les fenêtres de la façade tremblent"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 36.69,
+     "duree_s": 0.72,
+     "image": "« Le chat ! » Le chat orange, hérissé, en orbite au-dessus de l'auvent (gros plan)"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 37.41,
+     "duree_s": 1.82,
+     "image": "« Madame Pulpe, c'est UNE banane ! » Zoé et Pulpe de part et d'autre du comptoir"
+    },
+    {
+     "id": "s4p6",
+     "debut_s": 39.23,
+     "duree_s": 1.95,
+     "image": "« Une banane très résistante. » La banane tourne, INTACTE, dans le mixeur (gros plan)"
+    },
+    {
+     "id": "s4p7",
+     "debut_s": 41.18,
+     "duree_s": 1.81,
+     "image": "« Je la mixe depuis mardi. » Pulpe, fière, la main sur le mixeur"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Toute la ville",
+   "debut_s": 43.04,
+   "fin_s": 50.28,
+   "texte": "Et ça continue. Le grille-pain du boulanger fait ding. Le lampadaire fait bzzz. Même le bébé imite son hochet.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Et ça continue. Le grille-pain du boulanger fait ding. Le lampadaire fait bzzz. Même le bébé imite son hochet.",
+     "debut_s": 43.04,
+     "fin_s": 50.23
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 42.98,
+     "duree_s": 1.18,
+     "image": "« Et ça continue. » Zoé traverse la place ; Gérard pédale au fond, toujours au pas"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 44.17,
+     "duree_s": 2.16,
+     "image": "« Le grille-pain du boulanger fait ding. » Le boulanger, toque blanche : « DING ! », le toast saute"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 46.32,
+     "duree_s": 1.95,
+     "image": "« Le lampadaire fait bzzz. » Un monsieur sous le lampadaire qui grésille : « BZZZ »"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 48.27,
+     "duree_s": 1.95,
+     "image": "« Même le bébé imite son hochet. » Le bébé dans sa poussette : « TCHIKA-TCHIKA »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le craquage",
+   "debut_s": 50.28,
+   "fin_s": 66.36,
+   "texte": "Stop ! Arrêtez les bruits ! Une porte, ça ne fait rien ! Un vélo, ça ne fait rien ! Une banane, ça se tait ! Griiic. Vroom. Brrr. Vous le faites exprès ? Non. Avec passion. Aaaaaaaaaaaaaaaaaaaaah !",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Stop ! Arrêtez les bruits ! Une porte, ça ne fait rien ! Un vélo, ça ne fait rien ! Une banane, ça se tait !",
+     "debut_s": 50.28,
+     "fin_s": 56.98
+    },
+    {
+     "qui": "gondole",
+     "texte": "Griiic.",
+     "debut_s": 56.9,
+     "fin_s": 58.24
+    },
+    {
+     "qui": "gerard",
+     "texte": "Vroom.",
+     "debut_s": 58.11,
+     "fin_s": 59.32
+    },
+    {
+     "qui": "pulpe",
+     "texte": "Brrr.",
+     "debut_s": 59.19,
+     "fin_s": 60.4
+    },
+    {
+     "qui": "zoe",
+     "texte": "Vous le faites exprès ?",
+     "debut_s": 60.43,
+     "fin_s": 61.63
+    },
+    {
+     "qui": "gerard",
+     "texte": "Non. Avec passion.",
+     "debut_s": 61.68,
+     "fin_s": 63.51
+    },
+    {
+     "qui": "zoe",
+     "texte": "Aaaaaaaaaaaaaaaaaaaaah !",
+     "debut_s": 63.47,
+     "fin_s": 65.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 50.22,
+     "duree_s": 1.88,
+     "image": "« Stop ! Arrêtez les bruits ! » Zoé, poings serrés, devant toute la ville réunie"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 52.1,
+     "duree_s": 1.51,
+     "image": "« Une porte, ça ne fait rien ! » Zoé se tourne vers Madame Gondole"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 53.6,
+     "duree_s": 1.72,
+     "image": "« Un vélo, ça ne fait rien ! » …vers Gérard (contrechamp)"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 55.32,
+     "duree_s": 1.52,
+     "image": "« Une banane, ça se tait ! » …vers Madame Pulpe"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 56.84,
+     "duree_s": 1.22,
+     "image": "« Griiic. » Gondole, timide, répond quand même"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 58.05,
+     "duree_s": 1.08,
+     "image": "« Vroom. » Gérard aussi"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 59.13,
+     "duree_s": 1.23,
+     "image": "« Brrr. » Et Pulpe"
+    },
+    {
+     "id": "s6p8",
+     "debut_s": 60.37,
+     "duree_s": 1.25,
+     "image": "« Vous le faites exprès ? » Zoé, de face, la veine qui bat (contrechamp depuis la foule)"
+    },
+    {
+     "id": "s6p9",
+     "debut_s": 61.62,
+     "duree_s": 1.79,
+     "image": "« Non. Avec passion. » Gérard, digne, par-dessus l'épaule de Zoé"
+    },
+    {
+     "id": "s6p10",
+     "debut_s": 63.41,
+     "duree_s": 1.39,
+     "image": "« Aaaaaaaaaah ! » Zoé HURLE : coup de zoom sur sa bouche, chignon dressé, lunettes de travers (gros plan)"
+    },
+    {
+     "id": "s6p11",
+     "debut_s": 64.8,
+     "duree_s": 1.5,
+     "image": "« ! » Souffle : la foule plaquée, les pigeons s'envolent, les vitres tremblent… puis SILENCE"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le plus beau bruit",
+   "debut_s": 66.36,
+   "fin_s": 76.22,
+   "texte": "C'était quoi, cet objet ? Le plus beau bruit de ma vie… Encore ! Encore ! Et là, toute la ville a hurlé avec moi. Même les portes.",
+   "repliques": [
+    {
+     "qui": "gerard",
+     "texte": "C'était quoi, cet objet ?",
+     "debut_s": 66.36,
+     "fin_s": 67.84
+    },
+    {
+     "qui": "gondole",
+     "texte": "Le plus beau bruit de ma vie…",
+     "debut_s": 67.8,
+     "fin_s": 69.84
+    },
+    {
+     "qui": "pulpe",
+     "texte": "Encore ! Encore !",
+     "debut_s": 69.89,
+     "fin_s": 72.14
+    },
+    {
+     "qui": "zoe",
+     "texte": "Et là, toute la ville a hurlé avec moi. Même les portes.",
+     "debut_s": 72.18,
+     "fin_s": 76.17
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 66.3,
+     "duree_s": 1.44,
+     "image": "« C'était quoi, cet objet ? » Gérard, sonné, la moustache ébouriffée"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 67.74,
+     "duree_s": 2.09,
+     "image": "« Le plus beau bruit de ma vie… » Madame Gondole, aux anges (yeux en cœur)"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 69.83,
+     "duree_s": 2.3,
+     "image": "« Encore ! Encore ! » Madame Pulpe sautille, le chignon qui tremble"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 72.12,
+     "duree_s": 1.53,
+     "image": "« Et là, toute la ville… » Zoé, de face, gênée et fière"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 73.65,
+     "duree_s": 1.18,
+     "image": "« …a hurlé avec moi. » Le CHŒUR : toute la ville hurle, bouches grandes ouvertes"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 74.84,
+     "duree_s": 1.32,
+     "image": "« Même les portes. » Les portes de la place s'ouvrent et claquent toutes seules : CLAC ! CLAC !"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La cheffe",
+   "debut_s": 76.22,
+   "fin_s": 88.25,
+   "texte": "Bon. Les portes, à mon signal. Les vélos, avec moi. Et… maintenant ! Zoé ! Tu nous fais la machine à laver ? … Essorage. Et toi, c'est quoi l'objet que tu imiterais le mieux ?",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Bon. Les portes, à mon signal. Les vélos, avec moi. Et… maintenant !",
+     "debut_s": 76.22,
+     "fin_s": 81.46
+    },
+    {
+     "qui": "pulpe",
+     "texte": "Zoé ! Tu nous fais la machine à laver ?",
+     "debut_s": 81.68,
+     "fin_s": 84.07
+    },
+    {
+     "qui": "zoe",
+     "texte": "… Essorage.",
+     "debut_s": 84.03,
+     "fin_s": 85.23
+    },
+    {
+     "qui": "zoe",
+     "texte": "Et toi, c'est quoi l'objet que tu imiterais le mieux ?",
+     "debut_s": 85.45,
+     "fin_s": 87.98
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 76.16,
+     "duree_s": 1.25,
+     "image": "« Bon. » Zoé grimpe sur le socle de la fontaine, le fouet à la main"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 77.41,
+     "duree_s": 0.9,
+     "image": "« Les portes, à mon signal. » Contrechamp : la foule, et les portes du sud qui claquent au geste du fouet"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 78.31,
+     "duree_s": 1.53,
+     "image": "« Les vélos, avec moi. » Les cyclistes tournent autour de la fontaine, Gérard en tête"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 79.84,
+     "duree_s": 1.77,
+     "image": "« Et… maintenant ! » LE CONCERT : Zoé cheffe d'orchestre au fouet, les portes claquent en rythme"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 81.62,
+     "duree_s": 2.35,
+     "image": "« Zoé ! Tu nous fais la machine à laver ? » Madame Pulpe, aux anges"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 83.97,
+     "duree_s": 1.43,
+     "image": "« … Essorage. » Zoé, impassible… puis TOUT se met à tourner (gros plan)"
+    },
+    {
+     "id": "s8p7",
+     "debut_s": 85.39,
+     "duree_s": 0.93,
+     "image": "« Et toi… » La place entière tourne comme un tambour"
+    },
+    {
+     "id": "s8p8",
+     "debut_s": 86.32,
+     "duree_s": 2.73,
+     "image": "« …c'est quoi l'objet que tu imiterais le mieux ? » Grand plan final en orbite rapide : la ville-machine à laver"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi l'objet que tu imiterais le mieux ?"
+}

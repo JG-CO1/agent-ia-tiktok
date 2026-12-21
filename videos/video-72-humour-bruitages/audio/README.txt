@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (zoe, gondole, pulpe, gerard ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : bruitages/ambiance-place, bruitages/boing, bruitages/bzzz, bruitages/claque, bruitages/crash, bruitages/derailleur, bruitages/ding, bruitages/essorage, bruitages/fontaine, bruitages/hochet, bruitages/miaou, bruitages/moteur-mixeur, bruitages/pas-a, bruitages/pas-b, bruitages/pedalier, bruitages/pigeons, bruitages/pop, bruitages/scratch, bruitages/serrure, bruitages/sonnette, bruitages/swish, bruitages/vitres, bruitages/whoosh
