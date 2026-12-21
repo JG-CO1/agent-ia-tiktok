@@ -1,0 +1,58 @@
+{
+ "lettre": "A",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Narrateur Léo (voix d'homme jeune « Kenzy »), papa (voix d'homme « Raphael »). Accélération 1,06. Durée du minutage 80,8 s (+ 1,5 s de queue).",
+  "- **Structure** : 9 scènes, 40 plans (aucun au-delà de 4 s), 246 mots prononcés, 3 gros plans seulement (l'autocollant, Léo en larmes, la canne blanche). Twist gardé jusqu'à S7 : le père, disparu dans l'avalanche, est vivant et aveugle dans la cabane de contrôle, au micro.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Station de ski originale en blocs : sommets enneigés, village de chalets aux fenêtres chaudes, pistes éclairées, télésiège n°9 (gare de départ avec un énorme « 9 » jaune sur bleu, pylônes numérotés, sièges biplaces rouges avec haut-parleur gris et autocollant « INTERDIT DE RÉPONDRE »), cabane de contrôle au sommet (pupitre, micro sur pied, lampe « EN LIGNE », photo de Léo enfant, canne blanche).",
+  "",
+  "**Personnages.** Léo, 13 ans (doudoune bleu électrique, bonnet rouge à pompon), papa (blouson orange de conducteur du 9, bonnet gris, barbe ; lunettes noires et canne blanche à partir de S7), deux moniteurs en combinaison rouge sans logo, skieurs figurants.",
+  "",
+  "**Son commun.** Musique de marque originale, version mélancolique, gain 0,30, ducking sous la voix et coussin bas pendant le silence de S6. 26 bruitages synthétisés en local (`video/public/sfx/telesiege/`, dont 3 boucles), 93 sons placés sur les mots."
+ ],
+ "scenes": [
+  {
+   "son": "vent d'altitude, cliquetis des sièges sur les poulies, grésillement du haut-parleur, freinage brusque à 5,3 s puis grincement du siège qui se balance.",
+   "transition": "ouverture directe sur le télésiège en contre-jour, coupe franche à l'arrêt.",
+   "cle_titre": "Accroche (0–3 s)",
+   "cle": "le télésiège n°9 au coucher du soleil, qui s'arrête net au-dessus du vide."
+  },
+  {
+   "son": "pas dans la neige, autocollant qu'on lisse, cliquetis continu du télésiège.",
+   "transition": "coupes franches de la gare aux sièges ; gros plan sur l'autocollant « INTERDIT DE RÉPONDRE »."
+  },
+  {
+   "son": "lumière froide du souvenir ; grondement grave de l'avalanche à 17,3 s, souffle de neige, puis vent seul.",
+   "transition": "bascule en flash-back désaturé, puis retour au présent sur Léo petit seul devant la gare."
+  },
+  {
+   "son": "montée de Léo sur le 9 à 22,4 s, grésillement avant « Tiens-toi bien, champion », cliquetis des pylônes.",
+   "transition": "coupes franches champ / contrechamp entre Léo et le haut-parleur."
+  },
+  {
+   "son": "carillon de « dernière montée », rafales, câbles qui grincent, brouillard qui monte.",
+   "transition": "plans larges de plus en plus voilés par le brouillard."
+  },
+  {
+   "son": "freinage à 44,0 s, puis silence stratégique (coussin de vent et battements de cœur) jusqu'à « Léo ? » (49,6 s).",
+   "transition": "plan large du siège immobile en plein ciel, puis gros plan de Léo en larmes.",
+   "cle_titre": "Rupture",
+   "cle": "Léo désobéit (« Papa ? C'est toi ? ») et le télésiège s'arrête en plein ciel."
+  },
+  {
+   "son": "le télésiège repart à 51,0 s, porte de la cabane à 54,2 s, radiateur, sting chaud à 56,5 s.",
+   "transition": "arrivée au sommet, cabane éclairée dans le brouillard ; papa de dos au micro, gros plan sur la canne blanche, puis il se tourne.",
+   "cle_titre": "Twist (S7)",
+   "cle": "la canne blanche contre le pupitre, le micro « EN LIGNE » et papa en lunettes noires : c'est lui, la voix."
+  },
+  {
+   "son": "radiateur, musique de marque au plein niveau sous la voix.",
+   "transition": "face-à-face père et fils, la photo de Léo enfant au mur entre eux."
+  },
+  {
+   "son": "descente de nuit, neige qui tombe, carillon doux du village, fondu final de la musique.",
+   "transition": "plan large final du télésiège sous les étoiles, village illuminé en bas ; question finale."
+  }
+ ]
+}

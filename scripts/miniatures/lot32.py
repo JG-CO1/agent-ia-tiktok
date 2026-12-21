@@ -19,7 +19,14 @@ def c() -> None:
               vignette=(0.3, 0.7, 0.55), etal=(1.12, 1.25, 1.0))
 
 
-TOUT = {"C": c}
+def a() -> None:
+    # Léo en larmes sur le siège n°9, bouche ouverte, haut-parleur aux ondes lumineuses ; papa non montré.
+    fabriquer(f"{S}/ski-telesiege9/miniature-brut-1.png", f"{O}/video_A_station_ski/miniature.jpg",
+              "NE RÉPONDS PAS", y=440, taille=200, couleur=JAUNE, coupe=["NE RÉPONDS", "PAS"],
+              recadrage=(0.58, 0.5, 1.45), vignette=(0.3, 0.7, 0.55), etal=(1.12, 1.25, 1.0))
+
+
+TOUT = {"A": a, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):
