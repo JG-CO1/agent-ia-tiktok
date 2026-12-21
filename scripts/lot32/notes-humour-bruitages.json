@@ -1,0 +1,68 @@
+{
+ "lettre": "C",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Quatre voix distinctes : Zoé, l'héroïne (voix féminine « Adina », jeune et énergique), Madame Gondole (voix féminine « Audrey »), Madame Pulpe (voix féminine âgée « Grandma Clo »), Gérard (voix d'homme « Maxime »). Les trois personnages féminins ont trois voix féminines différentes. Durée du minutage 89,0 s.",
+  "- **Structure** : 9 scènes, 56 plans (0,7 à 2,7 s, un plan toutes les 1,6 s en moyenne), 204 mots prononcés. Sketch absurde à CLIC-SUR-CLAC, où chacun imite à la bouche le bruit de chaque objet qu'il utilise : tout le monde le fait, sauf Zoé. Gags : la brosse à dents manuelle (hook), la porte neuve qui « grince » (Gondole), le vélo « de course » au pas (Gérard), la banane mixée depuis mardi (Pulpe, le chat en orbite), le grille-pain, le lampadaire, le bébé. Zoé craque et hurle ; son cri devient le plus beau bruit de la ville ; toute la ville (et les portes) l'imite ; Zoé finit cheffe d'orchestre au fouet de cuisine. Dernière réplique : « … Essorage. » puis la question finale.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant, aucun humour d'autorité.",
+  "",
+  "**Décor commun.** CLIC-SUR-CLAC : place carrée ensoleillée avec fontaine, façades pastel (menthe, framboise, citron), balcons fleuris, boulangerie, cuisine ouverte de Madame Pulpe, piste cyclable en damier, lampadaires ronds. Bulles d'onomatopées en blocs (« VRRR », « GRIIIC », « CLAC », « VROOOM », « BRRRANG », « DING », « BZZZ ») qui sortent de la bouche des habitants : la signature visuelle de la règle. Pastille de lieu « CLIC-SUR-CLAC — ici, chaque objet a sa voix ».",
+  "",
+  "**Personnages.** Zoé (salopette moutarde, tee-shirt rayé, chignon roux, grandes lunettes rondes), Gérard (marcel, cuissard violet, bandeau, moustache, vélo rouge), Madame Gondole (robe fuchsia, bigoudis, porte bleu ciel), Madame Pulpe (tablier vert pomme, chignon blanc, mixeur géant, chat orange), le boulanger, le monsieur du lampadaire (polo orange, casquette rose), le bébé et sa poussette, des passants.",
+  "",
+  "**Son commun.** Musique de marque originale, version rapide, gain 0,30, très discrète sous les voix. 23 bruitages synthétisés en local (`video/public/sfx/bruitages/`, dont 3 boucles : ambiance de place, fontaine, essorage) ; les vrais bruits des objets restent SOUS les bruitages humains des voix."
+ ],
+ "scenes": [
+  {
+   "son": "ambiance de place, fontaine ; « Vrrr » de la voix de Gérard ; petit tintement de bulle quand l'onomatopée apparaît.",
+   "transition": "ouverture directe sur le gag (aucun écran d'introduction), coupe franche.",
+   "cle_titre": "Accroche (0–3 s)",
+   "cle": "la brosse à dents MANUELLE qui « vrombit » : le concept est compris en une image."
+  },
+  {
+   "son": "passants (clés, parapluie, sac) en bruitages humains, pas sur les pavés.",
+   "transition": "coupe sur le large de la place, puis plan moyen sur Zoé bras croisés."
+  },
+  {
+   "son": "vrai clic discret de serrure SOUS le « griiic » de Gondole, claquement à 12,0 s, whoosh de coupe.",
+   "transition": "coupes franches champ / contrechamp, gros plan sur la caresse de la porte.",
+   "cle_titre": "Gag 1",
+   "cle": "la porte neuve qui « grince » par la bouche de sa propriétaire."
+  },
+  {
+   "son": "cliquetis du pédalier, « krrrk » de vitesse (23,5 s), sonnette, poussette qui double, crissement humain au virage (29,9 s).",
+   "transition": "travelling latéral au pas du vélo, contre-plongée « héroïque » sur « COURSE » (mot géant).",
+   "cle_titre": "Gag 2",
+   "cle": "le vélo « de course » qui roule à deux à l'heure."
+  },
+  {
+   "son": "moteur de mixeur discret sous le « brrraang » (33,7 → 35,2 s), vitres qui vibrent, miaulement synthétique du chat qui décolle (34,5 s), pétales.",
+   "transition": "zoom comique sur les vitres puis sur le chat en orbite (gros plan), gros plan sur la banane intacte.",
+   "cle_titre": "Gag 3",
+   "cle": "la banane « très résistante » mixée depuis mardi ; le chat retombe à 41,4 s."
+  },
+  {
+   "son": "« ding » de grille-pain (45,5 s), bourdonnement de lampadaire (47,3 s), hochet (49,3 s).",
+   "transition": "montage rapide d'escalade, un plan par objet.",
+   "cle_titre": "Escalade",
+   "cle": "toute la ville fait les bruits : boulanger, lampadaire, bébé."
+  },
+  {
+   "son": "« Stop ! » (mot géant), petites réponses des habitants, cymbale / grosse caisse comique et souffle sur le HURLEMENT (63,5 → 64,7 s), envol des pigeons (63,7 s), disque rayé puis SILENCE stratégique (64,8 → 66,4 s).",
+   "transition": "champs / contrechamps de plus en plus serrés, coup de zoom « punch » sur la bouche de Zoé, plan de souffle sur la foule.",
+   "cle_titre": "Craquage",
+   "cle": "Zoé demande d'arrêter, tout le monde continue, elle hurle."
+  },
+  {
+   "son": "silence (coussin très bas) puis chœur de toute la ville (73,7 s), portes qui claquent en rythme dès 74,8 s.",
+   "transition": "plans de réaction (Gérard sonné, Gondole yeux en cœur, Pulpe qui sautille), puis large sur le chœur.",
+   "cle_titre": "Chute (twist)",
+   "cle": "à 66,3 s : le hurlement est « le plus beau bruit » de la ville ; à 73,7 s tout le monde l'imite, même les portes."
+  },
+  {
+   "son": "coups de fouet de la cheffe (78,0 / 79,3 / 80,6 s), portes en rythme toutes les 0,48 s, essorage tournant (84,5 s), musique rapide qui remonte pour la fin.",
+   "transition": "Zoé grimpe sur la fontaine, contrechamp sur la foule, plan final en orbite rapide : la ville-machine à laver.",
+   "cle_titre": "Image finale",
+   "cle": "Zoé cheffe d'orchestre au fouet ; « … Essorage. » ; toute la place tourne comme un tambour ; question finale."
+  }
+ ]
+}

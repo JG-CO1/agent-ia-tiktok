@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Rendu complet du lot 32, puis assemblage et livraison dans output/.
+# Méthode réellement utilisée : rendu PAR TRANCHES de 300 images (un seul rendu à la fois, concurrence 1),
+# piste son rendue à part, recollage de l'IMAGE SEULE des tranches puis ajout du son.
+# (Recoller les tranches avec leurs pistes son vides faisait perdre des images : ne pas le faire.)
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+TMP=${TMP_RENDU:-/tmp/lot32-tranches}
+
+rendre() { # rendre <id> <nombre_d_images>
+  local id=$1 n=$2 d=$TMP/$1; mkdir -p "$d/vseul"
+  for ((a = 0; a < n; a += 300)); do
+    local b=$((a + 300 < n ? a + 300 : n)) f; f=$(printf "%s/t-%05d.mp4" "$d" "$a")
+    [ -s "$f" ] && continue
+    flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 RENDER_RANGE=$a,$b RENDER_SORTIE="$f" \
+      npx tsx scripts/histoire.ts rendu "$id"
+    rm -rf /tmp/remotion-webpack-bundle-*
+  done
+  [ -s "$d/audio.m4a" ] || flock /tmp/rendu.lock env NODE_USE_ENV_PROXY=1 RENDER_AUDIO_SEUL="$d/audio.m4a" \
+    npx tsx scripts/histoire.ts rendu "$id"
+  for f in "$d"/t-*.mp4; do ffmpeg -v error -y -i "$f" -an -c copy "$d/vseul/$(basename "$f")"; done
+  ls "$d"/vseul/t-*.mp4 | sed "s/^/file '/;s/$/'/" > "$d/vseul/liste.txt"
+  ffmpeg -v error -y -f concat -safe 0 -i "$d/vseul/liste.txt" -i "$d/audio.m4a" -map 0:v -map 1:a -c copy \
+    "histoires/sorties/$id/$id.mp4"
+  echo "$id : $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 \
+    "histoires/sorties/$id/$id.mp4") images (attendu $n)"
+  npx tsx scripts/assembler-videos.ts "$id"
+  npx tsx scripts/sortie-lot32.ts "$id"
+}
+
+# Nombre d'images = arrondi supérieur de (durée du minutage × 30).
+TOUT="ski-telesiege9:2424 regle-parapluie:2548 humour-bruitages:2672"
+for x in ${*:-$TOUT}; do rendre "${x%%:*}" "${x##*:}"; done
+[ -f scripts/miniatures/lot32.py ] && python3 scripts/miniatures/lot32.py || true
