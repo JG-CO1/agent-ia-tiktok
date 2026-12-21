@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (lucien, inspectrice, mamie, passant ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : assise/ambiance-plage, assise/ambiance-prefecture, assise/avalanche, assise/boing, assise/carte, assise/chute, assise/contravention, assise/coussin, assise/fanfare, assise/grincement, assise/jete, assise/kachonk, assise/manege, assise/morse, assise/mouette, assise/ouaf, assise/pas-a, assise/pas-b, assise/pschitt, assise/raclement, assise/ring, assise/roulement, assise/sifflet, assise/sting, assise/tabouret-grince, assise/tictac, assise/tuut, assise/whoosh, conte/grincement

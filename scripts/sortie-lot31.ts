@@ -170,7 +170,9 @@ if (fs.existsSync(sfxDir)) {
   for (const f of fs.readdirSync(sfxDir)) fs.copyFileSync(path.join(sfxDir, f), path.join(audio, "sfx", recit.mise_en_scene, f));
 }
 const rendu = ["#!/usr/bin/env bash", "# Rendu complet du lot 31 (un seul rendu à la fois, concurrence 1), puis assemblage et livraison dans output/.", "set -euo pipefail", "cd \"$(dirname \"$0\")/../..\"", ...Object.keys(CONF).flatMap((i) => [`flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts rendu ${i}`, `npx tsx scripts/assembler-videos.ts ${i}`, `npx tsx scripts/sortie-lot31.ts ${i}`]), "python3 scripts/miniatures/lot31.py", ""];
-fs.writeFileSync(path.join(COMMUN, "rendu.sh"), rendu.join("\n"), { mode: 0o755 });
+// rendu.sh écrit à la main (méthode par tranches réellement utilisée) : ne pas l'écraser par la version simple
+const renduSh = path.join(COMMUN, "rendu.sh");
+if (!(fs.existsSync(renduSh) && fs.readFileSync(renduSh, "utf8").includes("rendre()"))) fs.writeFileSync(renduSh, rendu.join("\n"), { mode: 0o755 });
 fs.writeFileSync(path.join(COMMUN, "README.md"), [
   "# Lot 31 — dossier commun",
   "",

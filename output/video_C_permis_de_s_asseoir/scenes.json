@@ -1,0 +1,595 @@
+{
+ "titre": "Dans cette ville, tout le monde a le permis de s'asseoir… sauf moi 🪑😤😂",
+ "duree_s": 86.72,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 205,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le banc",
+   "debut_s": 0,
+   "fin_s": 10.33,
+   "texte": "Trois heures de marche… Mes pieds fument ! Enfin, un banc ! Juste cinq minutes… Halte ! Permis de s'asseoir ? Le permis de quoi ? ASSISE NON CONFORME !",
+   "repliques": [
+    {
+     "qui": "lucien",
+     "texte": "Trois heures de marche… Mes pieds fument ! Enfin, un banc ! Juste cinq minutes…",
+     "debut_s": 0.09,
+     "fin_s": 5.5
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Halte ! Permis de s'asseoir ?",
+     "debut_s": 5.32,
+     "fin_s": 7.4
+    },
+    {
+     "qui": "lucien",
+     "texte": "Le permis de quoi ?",
+     "debut_s": 7.22,
+     "fin_s": 8.59
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "ASSISE NON CONFORME !",
+     "debut_s": 8.42,
+     "fin_s": 10.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 2.86,
+     "image": "« Trois heures de marche… » Lucien traverse la place de Debout-les-Bains, épuisé, les pieds qui FUMENT"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 2.86,
+     "duree_s": 2.4,
+     "image": "« Enfin un banc ! Juste deux minutes… » Il fonce vers le banc et se laisse descendre, extatique"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 5.26,
+     "duree_s": 1.9,
+     "image": "« HALTE ! Permis de s'asseoir ? » L'inspectrice surgit (coup de sifflet) et le fige à cinq centimètres du banc ; elle brandit sa carte"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 7.16,
+     "duree_s": 1.19,
+     "image": "« Le quoi ? » Lucien, accroupi dans le vide au-dessus du banc, la bouche ouverte"
+    },
+    {
+     "id": "s0p5",
+     "debut_s": 8.36,
+     "duree_s": 1.91,
+     "image": "« ASSISE NON CONFORME ! » Il bondit ; KA-CHONK : le tampon géant s'abat sur le banc"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Sauf moi",
+   "debut_s": 10.33,
+   "fin_s": 19.86,
+   "texte": "Mais tout le monde est assis ! Le monsieur, la dame, même le chien ! Permis catégorie canapé, mon vieux. Ils ont tous leur permis. Pas vous. Épreuves, guichet trois.",
+   "repliques": [
+    {
+     "qui": "lucien",
+     "texte": "Mais tout le monde est assis ! Le monsieur, la dame, même le chien !",
+     "debut_s": 10.33,
+     "fin_s": 13.82
+    },
+    {
+     "qui": "passant",
+     "texte": "Permis catégorie canapé, mon vieux.",
+     "debut_s": 13.69,
+     "fin_s": 15.91
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Ils ont tous leur permis. Pas vous. Épreuves, guichet trois.",
+     "debut_s": 15.78,
+     "fin_s": 19.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 10.27,
+     "duree_s": 1.35,
+     "image": "« Mais tout le monde est assis ! » Lucien sur la place ; la terrasse pleine derrière lui"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 11.62,
+     "duree_s": 1.42,
+     "image": "« Le monsieur, la dame… » La terrasse du Café du Repos : tout le monde assis, tasse à la main"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 13.03,
+     "duree_s": 1.52,
+     "image": "« Même le chien ! » Le chien, assis sur sa mini-chaise, la carte rose dans la gueule"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 14.55,
+     "duree_s": 1.17,
+     "image": "« Le canapé du vieux… » Le passant en peignoir, vautré sur son canapé en pleine rue"
+    },
+    {
+     "id": "s1p5",
+     "debut_s": 15.72,
+     "duree_s": 1.42,
+     "image": "« Ils ont tous leur permis. » L'inspectrice, implacable, face à Lucien"
+    },
+    {
+     "id": "s1p6",
+     "debut_s": 17.14,
+     "duree_s": 2.66,
+     "image": "« Pas vous. Épreuves au guichet trois. » Elle désigne la préfecture rose derrière elle"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La chaise invisible",
+   "debut_s": 19.86,
+   "fin_s": 28.16,
+   "texte": "Épreuve numéro un : la chaise invisible. Une minute. Mes genoux… font… du morse ! ASSISE NON CONFORME !",
+   "repliques": [
+    {
+     "qui": "inspectrice",
+     "texte": "Épreuve numéro un : la chaise invisible. Une minute.",
+     "debut_s": 19.86,
+     "fin_s": 23.64
+    },
+    {
+     "qui": "lucien",
+     "texte": "Mes genoux… font… du morse !",
+     "debut_s": 23.6,
+     "fin_s": 26.38
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "ASSISE NON CONFORME !",
+     "debut_s": 26.21,
+     "fin_s": 28.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 19.8,
+     "duree_s": 1.49,
+     "image": "« Épreuve numéro un : la chaise invisible. » La salle des épreuves de la préfecture : damier, chronomètre géant"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 21.29,
+     "duree_s": 2.25,
+     "image": "« Une minute. » Lucien assis sur RIEN, de profil, bras tendus ; le chronomètre démarre"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 23.54,
+     "duree_s": 2.61,
+     "image": "« Mes genoux font du morse… » Les genoux tremblent, le chronomètre géant au fond ; il s'écroule"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 26.15,
+     "duree_s": 1.96,
+     "image": "« ASSISE NON CONFORME ! » KA-CHONK sur la feuille du pupitre ; Lucien par terre"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Les mamies",
+   "debut_s": 28.16,
+   "fin_s": 38.96,
+   "texte": "Épreuve numéro deux : chaises musicales contre le club des mamies. Pousse-toi, mon grand ! Quatre-vingt-douze ans, ceinture noire ! Elle m'a fait une prise de catch ! ASSISE NON CONFORME !",
+   "repliques": [
+    {
+     "qui": "inspectrice",
+     "texte": "Épreuve numéro deux : chaises musicales contre le club des mamies.",
+     "debut_s": 28.16,
+     "fin_s": 31.94
+    },
+    {
+     "qui": "mamie",
+     "texte": "Pousse-toi, mon grand ! Quatre-vingt-douze ans, ceinture noire !",
+     "debut_s": 31.81,
+     "fin_s": 35.51
+    },
+    {
+     "qui": "lucien",
+     "texte": "Elle m'a fait une prise de catch !",
+     "debut_s": 35.38,
+     "fin_s": 37.18
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "ASSISE NON CONFORME !",
+     "debut_s": 37,
+     "fin_s": 38.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 28.1,
+     "duree_s": 1.42,
+     "image": "« Épreuve deux : les chaises musicales. » Le cercle de chaises, Lucien face au club des mamies en survêtement fluo"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 29.52,
+     "duree_s": 2.23,
+     "image": "« …contre le club des mamies. » Le manège tourne, caméra basse en orbite"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 31.75,
+     "duree_s": 1.32,
+     "image": "« Pousse-toi, grand ! » La musique s'arrête : la cheffe le soulève et le LANCE hors du cercle"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 33.07,
+     "duree_s": 1.51,
+     "image": "« Quatre-vingt-dix ans… » Les mamies assises, triomphantes ; la cheffe croise les bras"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 34.58,
+     "duree_s": 1.42,
+     "image": "« …ceinture noire. » Lucien assis par terre, sonné, la casquette de travers"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 36,
+     "duree_s": 0.95,
+     "image": "« Elle m'a fait une prise de catch ! » L'inspectrice approche, le tampon à la main"
+    },
+    {
+     "id": "s3p7",
+     "debut_s": 36.94,
+     "duree_s": 1.96,
+     "image": "« ASSISE NON CONFORME ! » KA-CHONK sur le parquet, à côté de son nez"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le tabouret",
+   "debut_s": 38.96,
+   "fin_s": 50.4,
+   "texte": "Épreuve numéro trois : le tabouret à une patte, en récitant l'alphabet à l'envers. Z… Y… X… euh… W… AÏE ! ASSISE NON CONFORME !",
+   "repliques": [
+    {
+     "qui": "inspectrice",
+     "texte": "Épreuve numéro trois : le tabouret à une patte, en récitant l'alphabet à l'envers.",
+     "debut_s": 38.96,
+     "fin_s": 43.87
+    },
+    {
+     "qui": "lucien",
+     "texte": "Z… Y… X… euh… W… AÏE !",
+     "debut_s": 43.78,
+     "fin_s": 48.62
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "ASSISE NON CONFORME !",
+     "debut_s": 48.45,
+     "fin_s": 50.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 38.9,
+     "duree_s": 2.44,
+     "image": "« Épreuve trois : le tabouret à une patte… » L'estrade bleue, le tabouret rouge et sa patte unique"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 41.34,
+     "duree_s": 1.59,
+     "image": "« …en récitant l'alphabet à l'envers. » Lucien perché sur le tabouret, qui vacille"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 42.93,
+     "duree_s": 1.71,
+     "image": "« Z… » L'inspectrice, chronomètre en main, juge"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 44.64,
+     "duree_s": 1.7,
+     "image": "« Y… X… » Ça vacille de plus en plus"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 46.34,
+     "duree_s": 1.35,
+     "image": "« …euh… W… » Gros effort : il transpire, les yeux exorbités"
+    },
+    {
+     "id": "s4p6",
+     "debut_s": 47.69,
+     "duree_s": 2.65,
+     "image": "« AÏE ! » Le tabouret part, Lucien tombe ; le tabouret se relève TOUT SEUL… KA-CHONK dessus"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Il craque",
+   "debut_s": 50.4,
+   "fin_s": 61.43,
+   "texte": "Ça suffit ! Pas de chaise pour moi ? Alors plus de chaises pour PERSONNE ! Chaises, tabourets, fauteuils, poufs : à la benne ! Voilà. Je m'assois par terre. Pas de chaise, pas de permis !",
+   "repliques": [
+    {
+     "qui": "lucien",
+     "texte": "Ça suffit ! Pas de chaise pour moi ? Alors plus de chaises pour PERSONNE !",
+     "debut_s": 50.4,
+     "fin_s": 54.25
+    },
+    {
+     "qui": "lucien",
+     "texte": "Chaises, tabourets, fauteuils, poufs : à la benne !",
+     "debut_s": 54.21,
+     "fin_s": 57.7
+    },
+    {
+     "qui": "lucien",
+     "texte": "Voilà. Je m'assois par terre. Pas de chaise, pas de permis !",
+     "debut_s": 57.92,
+     "fin_s": 61.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 50.34,
+     "duree_s": 2.01,
+     "image": "« Ça suffit ! » Lucien jaillit de la préfecture, furieux"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 52.35,
+     "duree_s": 1.04,
+     "image": "« Alors… » Il s'arrête au milieu de la place, l'œil fou"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 53.39,
+     "duree_s": 0.76,
+     "image": "« …PERSONNE ! » Il saute, les bras au ciel, caméra basse"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 54.15,
+     "duree_s": 1.27,
+     "image": "« Chaises, tabourets… » Il arrache les chaises de la terrasse et les jette dans la benne jaune"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 55.42,
+     "duree_s": 1.49,
+     "image": "« …fauteuils, poufs… » Les clients tombent sur les fesses, les meubles volent"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 56.91,
+     "duree_s": 0.96,
+     "image": "« …à la benne ! » AVALANCHE : la montagne de meubles déborde de la benne"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 57.86,
+     "duree_s": 1.84,
+     "image": "« Voilà. Je m'assois par terre. » Lucien se pose sur le trottoir, apaisé"
+    },
+    {
+     "id": "s5p8",
+     "debut_s": 59.7,
+     "duree_s": 1.66,
+     "image": "« Pas besoin de permis pour le sol ! » La place vidée de ses chaises ; les clients assis par terre"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "L'amende",
+   "debut_s": 61.43,
+   "fin_s": 68.29,
+   "texte": "Stationnement assis non autorisé ! Amende : trois jours debout ! Sur le TROTTOIR ?! ASSISE NON CONFORME !",
+   "repliques": [
+    {
+     "qui": "inspectrice",
+     "texte": "Stationnement assis non autorisé ! Amende : trois jours debout !",
+     "debut_s": 61.43,
+     "fin_s": 65.35
+    },
+    {
+     "qui": "lucien",
+     "texte": "Sur le TROTTOIR ?!",
+     "debut_s": 65.17,
+     "fin_s": 66.4
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "ASSISE NON CONFORME !",
+     "debut_s": 66.29,
+     "fin_s": 68.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 61.37,
+     "duree_s": 2.15,
+     "image": "« Stationnement assis prolongé sur la voie publique. » L'inspectrice revient au pas"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 63.52,
+     "duree_s": 1.04,
+     "image": "« Amende : trois jours… » La contravention sort du boîtier et se DÉROULE"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 64.55,
+     "duree_s": 0.91,
+     "image": "« …debout. » Lucien par terre, effondré"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 65.46,
+     "duree_s": 0.77,
+     "image": "« Sur le TROTTOIR ! » Elle colle la contravention, l'index levé"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 66.23,
+     "duree_s": 2,
+     "image": "« ASSISE NON CONFORME ! » KA-CHONK… sur le FRONT de Lucien"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Onze ans",
+   "debut_s": 68.29,
+   "fin_s": 85.89,
+   "texte": "Et vous, madame ? Vous vous asseyez quand ? Jamais. Onze ans que j'attends mon permis. Tenez. La dernière chaise de la ville. Aaah… Oh non. ASSISE NON CONFORME ! Madame… vous venez de vous verbaliser vous-même. Et toi, tu l'aurais eu, ton permis de s'asseoir ?",
+   "repliques": [
+    {
+     "qui": "lucien",
+     "texte": "Et vous, madame ? Vous vous asseyez quand ?",
+     "debut_s": 68.29,
+     "fin_s": 70.51
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Jamais. Onze ans que j'attends mon permis.",
+     "debut_s": 70.74,
+     "fin_s": 73.38
+    },
+    {
+     "qui": "lucien",
+     "texte": "Tenez. La dernière chaise de la ville.",
+     "debut_s": 73.43,
+     "fin_s": 75.93
+    },
+    {
+     "qui": "inspectrice",
+     "texte": "Aaah… Oh non. ASSISE NON CONFORME !",
+     "debut_s": 76.15,
+     "fin_s": 79.93
+    },
+    {
+     "qui": "lucien",
+     "texte": "Madame… vous venez de vous verbaliser vous-même.",
+     "debut_s": 80.06,
+     "fin_s": 83.06
+    },
+    {
+     "qui": "lucien",
+     "texte": "Et toi, tu l'aurais eu, ton permis de s'asseoir ?",
+     "debut_s": 83.2,
+     "fin_s": 85.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 68.23,
+     "duree_s": 2.44,
+     "image": "« Et vous, madame ? Quand avez-vous passé le vôtre ? » Lucien se relève, le tampon sur le front"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 70.68,
+     "duree_s": 0.92,
+     "image": "« Jamais. » L'inspectrice, fière, menton levé"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 71.6,
+     "duree_s": 1.77,
+     "image": "« Onze ans debout. » Ses jambes TREMBLENT sous la plaque « 11 ANS DEBOUT »"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 73.37,
+     "duree_s": 1.35,
+     "image": "« Tenez ! » Lucien file à la benne et en sort une chaise"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 74.71,
+     "duree_s": 1.38,
+     "image": "« La dernière chaise de la ville. » Il la pose devant elle, courtoisement"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 76.09,
+     "duree_s": 0.99,
+     "image": "« Aaaah… » Elle s'assoit. Extase totale"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 77.08,
+     "duree_s": 0.99,
+     "image": "« Oh. Non. » Son bras se lève TOUT SEUL, le tampon au poing"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 78.08,
+     "duree_s": 1.93,
+     "image": "« ASSISE NON CONFORME ! » KA-CHONK sur sa PROPRE contravention"
+    },
+    {
+     "id": "s7p9",
+     "debut_s": 80,
+     "duree_s": 1.63,
+     "image": "« Madame… » Lucien, sourire en coin"
+    },
+    {
+     "id": "s7p10",
+     "debut_s": 81.63,
+     "duree_s": 1.5,
+     "image": "« …vous venez de vous verbaliser. » L'inspectrice, assise, la contravention sur les genoux"
+    },
+    {
+     "id": "s7p11",
+     "debut_s": 83.14,
+     "duree_s": 1.42,
+     "image": "« Et toi, tu as ton permis ? » Lucien se tourne vers nous"
+    },
+    {
+     "id": "s7p12",
+     "debut_s": 84.55,
+     "duree_s": 2.14,
+     "image": "« …permis de s'asseoir ? » On recule : la place, la benne pleine, l'inspectrice assise"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu l'aurais eu, ton permis de s'asseoir ?"
+}

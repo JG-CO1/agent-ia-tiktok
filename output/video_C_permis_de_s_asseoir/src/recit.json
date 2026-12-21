@@ -1,0 +1,299 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "assise",
+  "episode": "humour-permis-assis",
+  "id": "humour-permis-assis",
+  "titre": "DANS CETTE VILLE, TOUT LE MONDE A LE PERMIS DE S'ASSEOIR… SAUF MOI",
+  "publication": {
+    "titre": "Dans cette ville, tout le monde a le permis de s'asseoir… sauf moi 🪑😤😂",
+    "bio": [
+      "Dans ma ville, il faut un permis officiel pour s'asseoir, et tout le monde l'a… sauf moi 🪑",
+      "Chaise invisible, mamies catcheuses, tabouret à une patte : l'inspectrice m'a tout recalé 😤😂"
+    ],
+    "question": "Et toi, tu l'aurais eu, ton permis de s'asseoir ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Sketch",
+      "#Absurde",
+      "#SaufMoi"
+    ]
+  },
+  "twist": "Sketch absurde : à DEBOUT-LES-BAINS, il faut un permis officiel pour s'asseoir. Tout le monde l'a (même le chien), sauf Lucien, épuisé, qui veut juste s'asseoir cinq minutes sur un banc. L'inspectrice municipale tamponne chaque tentative en criant « ASSISE NON CONFORME ! ». Épreuves : la chaise invisible (genoux qui tremblent), les chaises musicales contre le club des mamies (prise de catch), le tabouret à une patte en récitant l'alphabet à l'envers (chute). Lucien craque et jette toutes les chaises de la ville dans une benne, puis s'assoit par terre : amende pour « stationnement assis non autorisé ». Twist : l'inspectrice ne s'est jamais assise depuis onze ans, elle n'a pas de permis ; Lucien lui tend la dernière chaise, elle s'assoit, soupir de bonheur… et son propre tampon part tout seul : elle se verbalise. « Madame… vous venez de vous verbaliser vous-même. »",
+  "cloture": "Et toi, tu l'aurais eu, ton permis de s'asseoir ?",
+  "appel_abonne": false,
+  "queue": 1.3,
+  "mots_jaunes": [
+    "permis",
+    "chaise",
+    "chaises",
+    "tabouret",
+    "banc",
+    "mamies"
+  ],
+  "mots_rouges": [
+    "CONFORME",
+    "amende",
+    "onze",
+    "verbaliser"
+  ],
+  "voix_persos": {
+    "lucien": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.18,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "inspectrice": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.15,
+      "stabilite": 0.6,
+      "style": 0.45
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.15,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "passant": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.15,
+      "stabilite": 0.45,
+      "style": 0.5
+    }
+  },
+  "habillage": {
+    "accroche": {
+      "haut": "DANS CETTE VILLE, TOUT LE MONDE",
+      "regle": "A LE PERMIS DE S'ASSEOIR… SAUF MOI",
+      "rouge": [
+        "SAUF",
+        "MOI"
+      ],
+      "jusqua": {
+        "scene": 1,
+        "mot": 0
+      }
+    },
+    "lieu": {
+      "nom": "DEBOUT-LES-BAINS",
+      "sous_titre": "ici, on ne s'assoit pas sans papiers"
+    },
+    "sous_titres": "groupes",
+    "punch": true,
+    "mots_geants": [
+      "permis",
+      "CONFORME",
+      "amende",
+      "onze"
+    ],
+    "effets": [],
+    "jours": []
+  },
+  "acceleration": 1.13,
+  "scenes": [
+    {
+      "titre": "Le banc",
+      "texte": "Trois heures de marche… Mes pieds fument ! Enfin, un banc ! Juste cinq minutes… Halte ! Permis de s'asseoir ? Le permis de quoi ? ASSISE NON CONFORME !",
+      "repliques": [
+        {
+          "qui": "lucien",
+          "texte": "Trois heures de marche… Mes pieds fument ! Enfin, un banc ! Juste cinq minutes…",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "Halte ! Permis de s'asseoir ?",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "lucien",
+          "texte": "Le permis de quoi ?",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "ASSISE NON CONFORME !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Sauf moi",
+      "texte": "Mais tout le monde est assis ! Le monsieur, la dame, même le chien ! Permis catégorie canapé, mon vieux. Ils ont tous leur permis. Pas vous. Épreuves, guichet trois.",
+      "repliques": [
+        {
+          "qui": "lucien",
+          "texte": "Mais tout le monde est assis ! Le monsieur, la dame, même le chien !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "passant",
+          "texte": "Permis catégorie canapé, mon vieux.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "Ils ont tous leur permis. Pas vous. Épreuves, guichet trois.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "La chaise invisible",
+      "texte": "Épreuve numéro un : la chaise invisible. Une minute. Mes genoux… font… du morse ! ASSISE NON CONFORME !",
+      "repliques": [
+        {
+          "qui": "inspectrice",
+          "texte": "Épreuve numéro un : la chaise invisible. Une minute.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "lucien",
+          "texte": "Mes genoux… font… du morse !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "ASSISE NON CONFORME !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Les mamies",
+      "texte": "Épreuve numéro deux : chaises musicales contre le club des mamies. Pousse-toi, mon grand ! Quatre-vingt-douze ans, ceinture noire ! Elle m'a fait une prise de catch ! ASSISE NON CONFORME !",
+      "repliques": [
+        {
+          "qui": "inspectrice",
+          "texte": "Épreuve numéro deux : chaises musicales contre le club des mamies.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "mamie",
+          "texte": "Pousse-toi, mon grand ! Quatre-vingt-douze ans, ceinture noire !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "lucien",
+          "texte": "Elle m'a fait une prise de catch !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "ASSISE NON CONFORME !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Le tabouret",
+      "texte": "Épreuve numéro trois : le tabouret à une patte, en récitant l'alphabet à l'envers. Z… Y… X… euh… W… AÏE ! ASSISE NON CONFORME !",
+      "repliques": [
+        {
+          "qui": "inspectrice",
+          "texte": "Épreuve numéro trois : le tabouret à une patte, en récitant l'alphabet à l'envers.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "lucien",
+          "texte": "Z… Y… X… euh… W… AÏE !",
+          "pause_avant": 0.25,
+          "dit": "Zède… igrec… ixe… euh… doublevé… AÏE !"
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "ASSISE NON CONFORME !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Il craque",
+      "texte": "Ça suffit ! Pas de chaise pour moi ? Alors plus de chaises pour PERSONNE ! Chaises, tabourets, fauteuils, poufs : à la benne ! Voilà. Je m'assois par terre. Pas de chaise, pas de permis !",
+      "repliques": [
+        {
+          "qui": "lucien",
+          "texte": "Ça suffit ! Pas de chaise pour moi ? Alors plus de chaises pour PERSONNE !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "lucien",
+          "texte": "Chaises, tabourets, fauteuils, poufs : à la benne !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "lucien",
+          "texte": "Voilà. Je m'assois par terre. Pas de chaise, pas de permis !",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "L'amende",
+      "texte": "Stationnement assis non autorisé ! Amende : trois jours debout ! Sur le TROTTOIR ?! ASSISE NON CONFORME !",
+      "repliques": [
+        {
+          "qui": "inspectrice",
+          "texte": "Stationnement assis non autorisé ! Amende : trois jours debout !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "lucien",
+          "texte": "Sur le TROTTOIR ?!",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "ASSISE NON CONFORME !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Onze ans",
+      "texte": "Et vous, madame ? Vous vous asseyez quand ? Jamais. Onze ans que j'attends mon permis. Tenez. La dernière chaise de la ville. Aaah… Oh non. ASSISE NON CONFORME ! Madame… vous venez de vous verbaliser vous-même. Et toi, tu l'aurais eu, ton permis de s'asseoir ?",
+      "repliques": [
+        {
+          "qui": "lucien",
+          "texte": "Et vous, madame ? Vous vous asseyez quand ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "Jamais. Onze ans que j'attends mon permis.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "lucien",
+          "texte": "Tenez. La dernière chaise de la ville.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "inspectrice",
+          "texte": "Aaah… Oh non. ASSISE NON CONFORME !",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "lucien",
+          "texte": "Madame… vous venez de vous verbaliser vous-même.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "lucien",
+          "texte": "Et toi, tu l'aurais eu, ton permis de s'asseoir ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}
