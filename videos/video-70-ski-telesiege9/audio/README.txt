@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narrateur, papa ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : conte/carillon, conte/coeur, telesiege/autocollant, telesiege/avalanche, telesiege/barre, telesiege/carillon, telesiege/clac, telesiege/cloche, telesiege/coeur, telesiege/declic, telesiege/frein, telesiege/glisse, telesiege/gresille, telesiege/grince-cable, telesiege/grince-siege, telesiege/machinerie, telesiege/montee, telesiege/murmure-hp, telesiege/nuit, telesiege/porte, telesiege/radiateur, telesiege/rafale, telesiege/redemarrage, telesiege/sting, telesiege/vent-montagne, telesiege/whoosh

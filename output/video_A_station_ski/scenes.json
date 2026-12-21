@@ -1,0 +1,456 @@
+{
+ "titre": "Dans cette station, si tu réponds à la voix du télésiège n°9, il s'arrête en plein ciel",
+ "duree_s": 80.81,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 246,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La voix",
+   "debut_s": 0,
+   "fin_s": 6.72,
+   "texte": "Dans cette station, une voix te parle sur le télésiège numéro 9. Si tu lui réponds, le télésiège s'arrête en plein ciel.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dans cette station, une voix te parle sur le télésiège numéro 9. Si tu lui réponds, le télésiège s'arrête en plein ciel.",
+     "debut_s": 0.15,
+     "fin_s": 6.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.9,
+     "image": "ACCROCHE : la gare du 9 au couchant, le grand panneau « 9 », les sièges qui montent vers le sommet"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.9,
+     "duree_s": 1.66,
+     "image": "Sur le siège 4, une skieuse : le petit haut-parleur gris lui parle (ondes lumineuses)"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 3.56,
+     "duree_s": 1.02,
+     "image": "Elle tourne la tête vers le haut-parleur et lui répond"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 4.58,
+     "duree_s": 2.08,
+     "image": "Le télésiège s'arrête net : le siège 4 se balance au-dessus de la combe, en plein ciel"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le panneau",
+   "debut_s": 6.72,
+   "fin_s": 14.09,
+   "texte": "Alors personne ne répond. Les moniteurs disent que c'est un vieil enregistrement, et sur chaque siège, il y a un panneau : interdit de répondre.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Alors personne ne répond. Les moniteurs disent que c'est un vieil enregistrement, et sur chaque siège, il y a un panneau : interdit de répondre.",
+     "debut_s": 6.72,
+     "fin_s": 13.98
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.66,
+     "duree_s": 1.74,
+     "image": "Sur les sièges suivants, les passagers serrent les lèvres, les yeux sur le haut-parleur"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.39,
+     "duree_s": 2.23,
+     "image": "À la gare, deux moniteurs (combinaisons rouges) : l'un secoue la tête — « un vieil enregistrement »"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.62,
+     "duree_s": 2.05,
+     "image": "Le moniteur colle l'autocollant sur le dossier du siège 13, en gare"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 12.67,
+     "duree_s": 1.36,
+     "image": "GROS PLAN : l'autocollant « INTERDIT DE RÉPONDRE » sur le dossier"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Papa",
+   "debut_s": 14.09,
+   "fin_s": 21.38,
+   "texte": "Le 9, c'était le télésiège de mon père. Il y a six ans, une avalanche a tout recouvert, là-haut. On n'a jamais retrouvé papa.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Le 9, c'était le télésiège de mon père. Il y a six ans, une avalanche a tout recouvert, là-haut. On n'a jamais retrouvé papa.",
+     "debut_s": 14.09,
+     "fin_s": 21.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 14.03,
+     "duree_s": 2.42,
+     "image": "LE SOUVENIR : papa (blouson orange du conducteur) fait signe à Léo petit, devant la gare du 9"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 16.44,
+     "duree_s": 3.13,
+     "image": "Là-haut, l'avalanche dévale la face nord et recouvre la cabane de contrôle et la gare du sommet"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 19.57,
+     "duree_s": 1.75,
+     "image": "Léo petit, seul devant la gare, sous la neige ; sur le panneau, l'avis « DISPARU »"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Champion",
+   "debut_s": 21.38,
+   "fin_s": 30.08,
+   "texte": "Depuis, je prends le 9 tous les jours. Et à moi, la voix dit toujours la même chose. Tiens-toi bien, champion. C'est comme ça que papa m'appelait.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Depuis, je prends le 9 tous les jours. Et à moi, la voix dit toujours la même chose.",
+     "debut_s": 21.38,
+     "fin_s": 26.15
+    },
+    {
+     "qui": "papa",
+     "texte": "Tiens-toi bien, champion.",
+     "debut_s": 26.21,
+     "fin_s": 27.96
+    },
+    {
+     "qui": "narrateur",
+     "texte": "C'est comme ça que papa m'appelait.",
+     "debut_s": 28.1,
+     "fin_s": 29.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 21.32,
+     "duree_s": 2.11,
+     "image": "Léo (doudoune bleue, bonnet rouge) attend au départ ; le siège n°9 arrive derrière lui et le prend"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 23.43,
+     "duree_s": 2.72,
+     "image": "Léo seul sur le siège n°9 qui monte ; la barre baissée et son « 9 »"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 26.15,
+     "duree_s": 1.89,
+     "image": "« Tiens-toi bien, champion. » Le haut-parleur s'illumine ; Léo sourit"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 28.04,
+     "duree_s": 1.98,
+     "image": "Le siège n°9 dans le ciel rose, vers le sommet"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Dernière montée",
+   "debut_s": 30.08,
+   "fin_s": 39.62,
+   "texte": "Ce soir, ils ferment le 9 pour toujours. Dernière montée. Le brouillard tombe, et le vent fait grincer les câbles. N'aie pas peur, champion. Garde la barre baissée.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ce soir, ils ferment le 9 pour toujours. Dernière montée. Le brouillard tombe, et le vent fait grincer les câbles.",
+     "debut_s": 30.08,
+     "fin_s": 36.58
+    },
+    {
+     "qui": "papa",
+     "texte": "N'aie pas peur, champion. Garde la barre baissée.",
+     "debut_s": 36.74,
+     "fin_s": 39.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 30.02,
+     "duree_s": 2.49,
+     "image": "Ce soir, la gare : le panneau « DERNIÈRE MONTÉE », les moniteurs ; Léo au départ"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 32.51,
+     "duree_s": 2.23,
+     "image": "Dernière montée : Léo s'assoit sur le 9 ; le brouillard descend sur la ligne"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 34.73,
+     "duree_s": 1.94,
+     "image": "Le vent : le siège n°9 dans le brouillard, les câbles grincent"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 36.68,
+     "duree_s": 2.89,
+     "image": "« N'aie pas peur, champion. Garde la barre baissée. » Léo dans le brouillard serre la barre"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "J'ai répondu",
+   "debut_s": 39.62,
+   "fin_s": 50.69,
+   "texte": "Alors j'ai désobéi. Papa ? C'est toi ? Le télésiège s'est arrêté en plein ciel. Plus un bruit. Juste mon cœur. Léo ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Alors j'ai désobéi.",
+     "debut_s": 39.62,
+     "fin_s": 41.45
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Papa ? C'est toi ?",
+     "debut_s": 41.63,
+     "fin_s": 43.39
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Le télésiège s'est arrêté en plein ciel. Plus un bruit. Juste mon cœur.",
+     "debut_s": 43.62,
+     "fin_s": 48.24
+    },
+    {
+     "qui": "papa",
+     "texte": "Léo ?",
+     "debut_s": 49.43,
+     "fin_s": 50.35
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 39.56,
+     "duree_s": 2.01,
+     "image": "Alors j'ai désobéi : le siège n°9 seul dans le brouillard, au-dessus de la combe"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 41.57,
+     "duree_s": 1.98,
+     "image": "GROS PLAN : Léo, en larmes, se tourne vers le haut-parleur : « Papa ? C'est toi ? »"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 43.56,
+     "duree_s": 2.26,
+     "image": "Le télésiège s'arrête net en plein ciel : le siège n°9 se balance au-dessus du vide"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 45.82,
+     "duree_s": 3.55,
+     "image": "Plus un bruit. Léo, figé ; juste son cœur (la main sur la poitrine)"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 49.37,
+     "duree_s": 1.26,
+     "image": "« Léo ? » Le haut-parleur s'allume dans le brouillard ; Léo tourne la tête"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La cabane",
+   "debut_s": 50.69,
+   "fin_s": 62.28,
+   "texte": "Le siège est reparti vers le sommet. Dans la cabane de contrôle, un homme, devant le micro. Contre le pupitre, une canne blanche. Chaque fois que quelqu'un répondait, j'arrêtais tout, pour écouter si c'était toi.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Le siège est reparti vers le sommet. Dans la cabane de contrôle, un homme, devant le micro. Contre le pupitre, une canne blanche.",
+     "debut_s": 50.69,
+     "fin_s": 57.95
+    },
+    {
+     "qui": "papa",
+     "texte": "Chaque fois que quelqu'un répondait, j'arrêtais tout, pour écouter si c'était toi.",
+     "debut_s": 58.11,
+     "fin_s": 62.12
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 50.63,
+     "duree_s": 1.96,
+     "image": "Le siège repart vers le sommet, dans le brouillard"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 52.59,
+     "duree_s": 1.28,
+     "image": "Au sommet, la nuit : Léo marche vers la cabane de contrôle éclairée"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 53.88,
+     "duree_s": 1.66,
+     "image": "Dans la cabane : un homme en blouson orange, de dos, parle tout bas dans le micro ; le voyant « EN LIGNE » rouge"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 55.54,
+     "duree_s": 2.51,
+     "image": "GROS PLAN : contre le pupitre, une CANNE BLANCHE (STING)"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 58.05,
+     "duree_s": 1.58,
+     "image": "Papa (lunettes noires) se tourne vers Léo, par-dessus l'épaule de Léo"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 59.63,
+     "duree_s": 2.58,
+     "image": "« J'arrêtais tout, pour écouter si c'était toi. » Papa parle à Léo"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Ses yeux",
+   "debut_s": 62.28,
+   "fin_s": 70.29,
+   "texte": "L'avalanche lui avait pris les yeux. Il ne voulait pas que je le voie comme ça. Alors il est resté là-haut, et pendant six ans, il m'a tenu la main avec sa voix.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "L'avalanche lui avait pris les yeux. Il ne voulait pas que je le voie comme ça. Alors il est resté là-haut, et pendant six ans, il m'a tenu la main avec sa voix.",
+     "debut_s": 62.28,
+     "fin_s": 70.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 62.22,
+     "duree_s": 1.74,
+     "image": "L'avalanche lui avait pris les yeux : papa se lève, face à Léo"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 63.95,
+     "duree_s": 1.89,
+     "image": "Il ne voulait pas que je le voie comme ça : papa baisse la tête"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 65.84,
+     "duree_s": 1.25,
+     "image": "La cabane éclairée dans la nuit et le brouillard, au sommet de la ligne"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 67.08,
+     "duree_s": 3.15,
+     "image": "Face à face, Léo prend la main de son père ; entre eux, au mur, la photo de Léo enfant"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Ensemble",
+   "debut_s": 70.29,
+   "fin_s": 79.79,
+   "texte": "Ce soir, on est redescendus tous les deux, sur le siège numéro 9. Et cette fois, c'est moi qui lui ai dit : tiens-toi bien, champion. Et toi, tu aurais répondu à la voix ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ce soir, on est redescendus tous les deux, sur le siège numéro 9. Et cette fois, c'est moi qui lui ai dit : tiens-toi bien, champion.",
+     "debut_s": 70.29,
+     "fin_s": 77.18
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, tu aurais répondu à la voix ?",
+     "debut_s": 77.33,
+     "fin_s": 79.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 70.23,
+     "duree_s": 2.11,
+     "image": "La nuit étoilée : le siège n°9 redescend, les lumières du village tout en bas"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 72.35,
+     "duree_s": 1.43,
+     "image": "Léo et papa, côte à côte sur le siège numéro 9, la canne blanche sur les genoux"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 73.78,
+     "duree_s": 2.01,
+     "image": "« Et cette fois, c'est moi qui lui ai dit : »"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 75.79,
+     "duree_s": 1.48,
+     "image": "« Tiens-toi bien, champion. » Papa sourit"
+    },
+    {
+     "id": "s9p5",
+     "debut_s": 77.27,
+     "duree_s": 1.4,
+     "image": "Le siège n°9 descend dans la nuit, la neige tombe"
+    },
+    {
+     "id": "s9p6",
+     "debut_s": 78.67,
+     "duree_s": 2.13,
+     "image": "« Et toi, tu aurais répondu à la voix ? » La caméra s'élève : le 9 s'éloigne vers le village illuminé"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu aurais répondu à la voix ?"
+}
