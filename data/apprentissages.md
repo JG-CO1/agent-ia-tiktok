@@ -149,3 +149,23 @@ Commentaires : 0 sur toutes les vidéos YouTube.
 - Pas d'histoire en blocs Higgsfield (crédits insuffisants avant le 01/12).
 
 - 29/11/2026 : à la demande de Gabriel, histoire-018 et 019 supprimées de YouTube et tâche programmée tous les 2 jours désactivée. Rien à relever pour ces deux vidéos.
+
+---
+
+## Relevé YouTube du 21/12/2026 (11 h UTC) — chaîne « try-thecrack » / histoire-roblox (30 Shorts les plus récents sur 98)
+> Source : YouTube Studio > Contenu > Shorts (vues et commentaires ; « J'aime » non affichés dans cette liste). Vues cumulées.
+> Seules les vidéos de 24 h ou plus (publiées le 20/12 ou avant) entrent dans les chiffres. TikTok : projet arrêté, rien relevé.
+> **Changement de contexte** : depuis le 10/12, aucune vidéo récente ne vient du moteur du dépôt (« Dans cette ville… » à compteur de vie)
+> ni des blocs Higgsfield : la chaîne publie 3 Shorts par jour produits par l'équipe « In This Town » (A histoire, B règle de la ville, C humour).
+> Les styles (a)/(b) du relevé du 29/11 n'ont donc plus de données récentes ; on compare les styles actuels.
+
+| Style actuel (10–20/12) | Vues | n | Médiane | Moyenne |
+|---|---|---|---|---|
+| A histoire « Dans ce/ma … » | 1 210, 1 989, 2 298, 2 962, 6 164, 40 383, 73 005 | 7 | 2 962 | 18 287 (tirée par 2 hits) |
+| B « Règle n°X de la ville » | 1 062, 1 357, 1 877, 1 992, 2 031, 2 070, 2 563, 3 973 | 8 | 2 012 | 2 116 |
+| C humour | 1 250, 1 285, 1 350, 1 547, 1 564, 1 582, 1 599, 1 629, 1 760, 3 119, 41 925 | 11 | 1 582 | 5 328 (tirée par 1 hit) |
+
+- Hits : « tourner le dos à la mer » 73 005 (12/12), « Bakoutoubo » 41 925 (11/12, 18 commentaires), « cimetière » 40 383 (14/12). Hors hits, les trois styles restent entre 1 000 et 3 000 vues.
+- Commentaires : 0 à 3 par vidéo, sauf Bakoutoubo (18). Moins de 24 h (21/12) : forêt 16 vues, permis de s'asseoir 0, règle n°16 0 : pas de moyenne.
+- Conclusion (n ≥ 3 par groupe) : le style B est le plus régulier ; A et C dépendent de rares hits. Aucune donnée récente ne permet de comparer avec le moteur du dépôt.
+- 21/12 : aucune production ni programmation lancée par cette tâche. Le dépôt indique (histoires/PRET-A-PUBLIER.md) que le 29/11 Gabriel a fait supprimer histoire-018/019 et désactiver cette tâche (« ne plus produire ni publier pour ce studio sans nouvelle demande »), et la chaîne reçoit déjà ses 3 Shorts par jour de l'équipe « In This Town » (limite de 3 par jour posée par Gabriel le 20/12). En attente de sa confirmation.
