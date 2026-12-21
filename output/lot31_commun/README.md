@@ -6,6 +6,7 @@ Tout est produit en local (Remotion + Three.js en mode « cinéma », FFmpeg). S
 - `audio/voix_*.mp3` : pistes de voix de chaque vidéo (ElevenLabs).
 - `audio/sfx/<monde>/*.wav` : bruitages originaux synthétisés en local (générateurs `src/audio/synth-<monde>.ts`).
 - `rendu.sh` : commandes de rendu, d'assemblage et de livraison, dans l'ordre.
+- `production_report.md` : rapport de production du lot (contrôles, corrections, limites) ; `scripts_complets.md` : les trois scripts complets.
 
 ## Composants réutilisables (dans le dépôt)
 - `video/histoire/Blocs.tsx` : composition verticale 1080×1920, sous-titres mot à mot, animation d'abonnement.
