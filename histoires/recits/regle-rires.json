@@ -1,0 +1,205 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "rires",
+  "episode": "regle-rires",
+  "id": "regle-rires",
+  "titre": "RÈGLE N°19 DE LA VILLE : INTERDIT D'ALLUMER UNE LAMPE… ICI, SEULS LES RIRES ÉCLAIRENT",
+  "publication": {
+    "titre": "Règle n°19 de la ville : interdit d'allumer une lampe… ici, seuls les rires éclairent",
+    "bio": [
+      "Dans ma ville, il est interdit d'allumer une lampe : seuls les rires éclairent les maisons.",
+      "Chez nous, plus personne ne riait… et pourtant, chaque nuit, une petite lumière se rallumait sous le plancher."
+    ],
+    "question": "Et toi, qui rallume la lumière chez toi ?",
+    "rappel": "Règle n°20 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle19",
+      "#InThisTown",
+      "#Storytime",
+      "#PetitFrere",
+      "#Famille"
+    ]
+  },
+  "twist": "Règle n°19 : interdit d'allumer une lampe ; seuls les rires éclairent les maisons (chez la boulangère on y voit comme en plein jour ; les jumeaux du huit se chatouillent pour finir leurs devoirs ; chez monsieur Fernand on mange à tâtons). Chez Nina (13 ans, narratrice), la lumière c'était papi et son LIVRE DE CENT BLAGUES. Papi est parti au printemps, plus personne ne rit. Pourtant, chaque nuit, une petite lumière tremble sous le plancher. Nina descend à la cave : derrière la porte, un rire qui n'a pas envie de rire. C'est Tom, son petit frère de six ans, en pyjama, le livre de papi sur les genoux, qui se force à rire, les joues pleines de larmes : « Je comprends pas les blagues, Nina. Mais si j'arrête, il va faire noir. » Elle s'assoit et lit la blague numéro un ; ils ne la comprennent pas, et éclatent d'un vrai rire qui éclaire toute la ville. Pas de mère au centre.",
+  "cloture": "Et toi, qui rallume la lumière chez toi ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "rires",
+    "lumière",
+    "papi",
+    "Tom",
+    "rire",
+    "ri",
+    "blagues"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "mort",
+    "noir",
+    "larmes",
+    "cave"
+  ],
+  "voix_persos": {
+    "narratrice": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.08,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "tom": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 0.98,
+      "stabilite": 0.4,
+      "style": 0.45,
+      "hauteur": 1.24
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.06,
+  "prononciation": {
+    "n°19": "numéro-dix-neuf",
+    "n°20": "numéro-vingt"
+  },
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle n°19 de la ville : interdit d'allumer une lampe. Ici, seuls les rires éclairent les maisons.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Règle n°19 de la ville : interdit d'allumer une lampe. Ici, seuls les rires éclairent les maisons.",
+          "pause_avant": 0.15,
+          "dit": "Règle numéro-dix-neuf de la ville : interdit d'allumer une lampe. Ici, seuls les rires éclairent les maisons."
+        }
+      ]
+    },
+    {
+      "titre": "À tâtons",
+      "texte": "Chez la boulangère, on y voit comme en plein jour. Les jumeaux du huit se chatouillent, pour finir leurs devoirs. Et chez monsieur Fernand… on mange à tâtons.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Chez la boulangère, on y voit comme en plein jour. Les jumeaux du huit se chatouillent, pour finir leurs devoirs. Et chez monsieur Fernand… on mange à tâtons.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Papi",
+      "texte": "Chez nous, la lumière, c'était papi. Il avait un livre de cent blagues, toutes nulles. On riait si fort que ça éclairait la rue.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Chez nous, la lumière, c'était papi. Il avait un livre de cent blagues, toutes nulles. On riait si fort que ça éclairait la rue.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le printemps",
+      "texte": "Au printemps, papi est mort. Et chez nous, plus personne n'a ri. Pas une seule fois.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Au printemps, papi est mort. Et chez nous, plus personne n'a ri. Pas une seule fois.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Sous le plancher",
+      "texte": "Pourtant, chaque nuit, la maison se rallumait. Une toute petite lumière, qui tremblait sous le plancher.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Pourtant, chaque nuit, la maison se rallumait. Une toute petite lumière, qui tremblait sous le plancher.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La cave",
+      "texte": "Samedi, à minuit, je suis descendue à la cave. Derrière la porte, quelqu'un riait. Un rire bizarre. Un rire qui n'avait pas envie de rire.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Samedi, à minuit, je suis descendue à la cave. Derrière la porte, quelqu'un riait. Un rire bizarre. Un rire qui n'avait pas envie de rire.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tom",
+      "texte": "J'ai ouvert. C'était Tom, mon petit frère. Six ans, le livre de papi sur les genoux. Il riait, les joues pleines de larmes. Je comprends pas les blagues, Nina. Mais si j'arrête, il va faire noir.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "J'ai ouvert. C'était Tom, mon petit frère. Six ans, le livre de papi sur les genoux. Il riait, les joues pleines de larmes.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "tom",
+          "texte": "Je comprends pas les blagues, Nina. Mais si j'arrête, il va faire noir.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Toutes les nuits",
+      "texte": "Toutes les nuits, il se forçait à rire, tout seul, pour qu'on ait encore de la lumière.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Toutes les nuits, il se forçait à rire, tout seul, pour qu'on ait encore de la lumière.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La blague",
+      "texte": "Alors je me suis assise, et j'ai lu. Quel est le comble de l'électricien ? Ne pas être au courant. J'ai pas compris. Moi non plus. Et on a ri. Pour de vrai. Cette nuit-là, on a éclairé toute la ville.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Alors je me suis assise, et j'ai lu. Quel est le comble de l'électricien ? Ne pas être au courant.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "tom",
+          "texte": "J'ai pas compris.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Moi non plus. Et on a ri. Pour de vrai. Cette nuit-là, on a éclairé toute la ville.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Demain",
+      "texte": "Deviens habitant de la ville : abonne-toi. Règle n°20, demain. Et toi, qui rallume la lumière chez toi ?",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Deviens habitant de la ville : abonne-toi. Règle n°20, demain.",
+          "pause_avant": 0.5,
+          "dit": "Deviens habitant de la ville : abonne-toi. Règle numéro-vingt, demain."
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Et toi, qui rallume la lumière chez toi ?",
+          "pause_avant": 0.4
+        }
+      ]
+    }
+  ]
+}

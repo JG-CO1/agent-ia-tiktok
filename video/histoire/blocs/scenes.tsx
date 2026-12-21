@@ -235,6 +235,24 @@ import { preparer as preparerParapluie } from "./conte/parapluie/mise";
 import { MondeBruitages, cielBruitages } from "./conte/bruitages/Decor";
 import { sonsBruitages } from "./conte/bruitages/sons";
 import { preparer as preparerBruitages } from "./conte/bruitages/mise";
+import { MondePatinoire, cielPatinoire } from "./conte/patinoire/Decor";
+import { sonsPatinoire } from "./conte/patinoire/sons";
+import { preparer as preparerPatinoire } from "./conte/patinoire/mise";
+import { MondeChaise, cielChaise } from "./conte/chaise/Decor";
+import { sonsChaise } from "./conte/chaise/sons";
+import { preparer as preparerChaise } from "./conte/chaise/mise";
+import { MondeCommentateurs, cielCommentateurs } from "./conte/commentateurs/Decor";
+import { sonsCommentateurs } from "./conte/commentateurs/sons";
+import { preparer as preparerCommentateurs } from "./conte/commentateurs/mise";
+import { MondePhare, cielPhare } from "./conte/phare/Decor";
+import { sonsPhare } from "./conte/phare/sons";
+import { preparer as preparerPhare } from "./conte/phare/mise";
+import { MondeRires, cielRires } from "./conte/rires/Decor";
+import { sonsRires } from "./conte/rires/sons";
+import { preparer as preparerRires } from "./conte/rires/mise";
+import { MondePhrases, cielPhrases } from "./conte/phrases/Decor";
+import { sonsPhrases } from "./conte/phrases/sons";
+import { preparer as preparerPhrases } from "./conte/phrases/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -320,6 +338,12 @@ export const SCENES: Record<string, MiseEnScene> = {
   telesiege: { Monde: MondeTelesiege, ciel: cielTelesiege, sons: sonsTelesiege, preparer: preparerTelesiege },
   parapluie: { Monde: MondeParapluie, ciel: cielParapluie, sons: sonsParapluie, preparer: preparerParapluie },
   bruitages: { Monde: MondeBruitages, ciel: cielBruitages, sons: sonsBruitages, preparer: preparerBruitages },
+  patinoire: { Monde: MondePatinoire, ciel: cielPatinoire, sons: sonsPatinoire, preparer: preparerPatinoire },
+  chaise: { Monde: MondeChaise, ciel: cielChaise, sons: sonsChaise, preparer: preparerChaise },
+  commentateurs: { Monde: MondeCommentateurs, ciel: cielCommentateurs, sons: sonsCommentateurs, preparer: preparerCommentateurs },
+  phare: { Monde: MondePhare, ciel: cielPhare, sons: sonsPhare, preparer: preparerPhare },
+  rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
+  phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 

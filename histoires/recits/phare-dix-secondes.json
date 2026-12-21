@@ -1,0 +1,187 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "phare",
+  "episode": "phare-dix-secondes",
+  "id": "phare-dix-secondes",
+  "titre": "DANS CE PHARE, LA LUMIÈRE S'ÉTEINT DIX SECONDES CHAQUE NUIT… ET IL EST INTERDIT DE DEMANDER POURQUOI",
+  "publication": {
+    "titre": "Dans ce phare, la lumière s'éteint dix secondes chaque nuit… interdit de demander pourquoi",
+    "bio": [
+      "Dans ce phare, la lumière s'éteint dix secondes chaque nuit, et il est interdit de demander pourquoi.",
+      "La gardienne, c'est ma tante. Hier soir, j'ai demandé… et elle m'a dit de me retourner."
+    ],
+    "question": "Et toi, à qui tu enverrais trois éclairs ?",
+    "rappel": "Règle n°20 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#MeilleurAmi",
+      "#Phare",
+      "#Amitie",
+      "#InThisTown"
+    ]
+  },
+  "twist": "Dans un phare, chaque nuit à vingt-deux heures, la lumière s'éteint dix secondes ; il est interdit de demander pourquoi. La gardienne est Rose, la tante de Malo (13 ans, narrateur), qui vit avec elle. Avant, Malo et son meilleur ami Yanis se faisaient signe chaque soir avec deux LAMPES DE POCHE ROUGES : trois éclairs, « je suis là ». Yanis a déménagé de l'autre côté de la baie ; Malo croit qu'il l'a oublié, a rangé sa lampe dans un tiroir et a interdit à sa tante de prononcer son prénom. Un soir il monte pendant le noir et crie « Pourquoi tu fais ça ? » ; Rose : « Retourne-toi. » De l'autre côté de l'eau, une minuscule lumière rouge : un éclair, deux, trois. La lampe de Yanis est trop faible : quand le phare est allumé, on ne la voit pas ; depuis un an, Rose éteint un phare entier pour qu'il la voie. Malo répond. Depuis, le phare s'éteint vingt secondes : dix pour lui, dix pour moi. Fin joyeuse, personne ne meurt, pas de mère au centre.",
+  "cloture": "Et toi, à qui tu enverrais trois éclairs ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "phare",
+    "lumière",
+    "Yanis",
+    "lampe",
+    "rouge",
+    "rouges",
+    "éclairs"
+  ],
+  "mots_rouges": [
+    "éteint",
+    "interdit",
+    "noir",
+    "désobéi",
+    "tiroir"
+  ],
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.06,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "rose": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.0,
+      "stabilite": 0.45,
+      "style": 0.4
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.06,
+  "scenes": [
+    {
+      "titre": "Dix secondes",
+      "texte": "Dans ce phare, la lumière s'éteint dix secondes chaque nuit. Et il est interdit de demander pourquoi.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Dans ce phare, la lumière s'éteint dix secondes chaque nuit. Et il est interdit de demander pourquoi.",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Vingt-deux heures",
+      "texte": "À vingt-deux heures pile, tout devient noir. Les pêcheurs comptent jusqu'à dix, sans respirer. Puis la lumière revient, et personne n'en parle.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "À vingt-deux heures pile, tout devient noir. Les pêcheurs comptent jusqu'à dix, sans respirer. Puis la lumière revient, et personne n'en parle.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Tante Rose",
+      "texte": "La gardienne du phare, c'est ma tante, Rose. Je vis avec elle, tout en haut. Et même à moi, elle répond toujours la même chose. Un jour, tu regarderas du bon côté.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "La gardienne du phare, c'est ma tante, Rose. Je vis avec elle, tout en haut. Et même à moi, elle répond toujours la même chose.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "rose",
+          "texte": "Un jour, tu regarderas du bon côté.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Trois éclairs",
+      "texte": "Avant, j'avais un meilleur ami, Yanis. Chaque soir, on se faisait signe, avec deux lampes rouges. Trois éclairs. Ça voulait dire : je suis là.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Avant, j'avais un meilleur ami, Yanis. Chaque soir, on se faisait signe, avec deux lampes rouges. Trois éclairs. Ça voulait dire : je suis là.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le tiroir",
+      "texte": "Et puis il a déménagé, de l'autre côté de la baie. Plus de nouvelles. J'ai jeté ma lampe dans un tiroir, et j'ai interdit à ma tante de prononcer son prénom.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Et puis il a déménagé, de l'autre côté de la baie. Plus de nouvelles. J'ai jeté ma lampe dans un tiroir, et j'ai interdit à ma tante de prononcer son prénom.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "J'ai demandé",
+      "texte": "Hier soir, le phare s'est éteint. J'ai grimpé les marches, et j'ai désobéi : pourquoi tu fais ça ? Retourne-toi, Malo.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Hier soir, le phare s'est éteint. J'ai grimpé les marches, et j'ai désobéi : pourquoi tu fais ça ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "rose",
+          "texte": "Retourne-toi, Malo.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La lumière rouge",
+      "texte": "Dans le noir, très loin, de l'autre côté de l'eau, il y avait une petite lumière rouge. Un éclair. Deux. Trois.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Dans le noir, très loin, de l'autre côté de l'eau, il y avait une petite lumière rouge. Un éclair. Deux. Trois.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Un phare entier",
+      "texte": "Sa lampe est trop faible. Quand le phare est allumé, on ne la voit pas. Depuis un an, chaque nuit, Yanis me disait : je suis là. Et ma tante éteignait un phare entier, pour que je le voie.",
+      "repliques": [
+        {
+          "qui": "rose",
+          "texte": "Sa lampe est trop faible. Quand le phare est allumé, on ne la voit pas.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Depuis un an, chaque nuit, Yanis me disait : je suis là. Et ma tante éteignait un phare entier, pour que je le voie.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Vingt secondes",
+      "texte": "J'ai couru chercher ma lampe. Trois éclairs. Depuis, chaque nuit, le phare s'éteint vingt secondes. Dix pour lui. Dix pour moi. Et toi, à qui tu enverrais trois éclairs ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "J'ai couru chercher ma lampe. Trois éclairs. Depuis, chaque nuit, le phare s'éteint vingt secondes. Dix pour lui. Dix pour moi.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et toi, à qui tu enverrais trois éclairs ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

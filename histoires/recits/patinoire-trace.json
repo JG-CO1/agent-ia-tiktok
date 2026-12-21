@@ -1,0 +1,178 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "patinoire",
+  "episode": "patinoire-trace",
+  "id": "patinoire-trace",
+  "titre": "DANS CETTE PATINOIRE, SI TU PATINES SEULE, UNE DEUXIÈME TRACE APPARAÎT À CÔTÉ DE LA TIENNE",
+  "publication": {
+    "titre": "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne",
+    "bio": [
+      "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne, et il est interdit de la suivre.",
+      "Depuis l'accident de ma petite sœur, je patinais seule… jusqu'à la nuit où j'ai suivi les deux lignes."
+    ],
+    "question": "Et toi, tu aurais suivi la deuxième trace ?",
+    "rappel": "Règle n°19 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#PetiteSoeur",
+      "#Patinoire",
+      "#Famille",
+      "#InThisTown"
+    ]
+  },
+  "twist": "Dans une patinoire, si l'on patine seule, une deuxième trace apparaît pendant la nuit à côté de la sienne, et le gardien interdit de la suivre. Jade (15 ans, narratrice) y patine seule chaque soir ; au matin, deux lignes fines, très serrées, longent sa trace : aucun patin ne fait ça. Avant, elle patinait main dans la main avec sa petite sœur Lou (10 ans) ; l'hiver dernier elles sont tombées et Lou est en fauteuil depuis ; Jade croit que Lou lui en veut. Un soir elle suit les deux lignes, qui font tous ses virages, tombent par endroits et repartent. Au bout, dans le noir, des lames : Lou, assise sur une CHAISE DE CUISINE JAUNE aux pieds de laquelle sont vissées des lames de patins, se pousse avec deux bâtons. Toutes les nuits le gardien lui ouvrait, et l'interdiction servait à garder son secret : elle s'entraînait dans les traces de sa sœur pour la rattraper. Elles patinent à nouveau main dans la main ; au matin, deux traces côte à côte. Fin lumineuse, pas de mère au centre, aucune pitié : Lou est l'héroïne.",
+  "cloture": "Et toi, tu aurais suivi la deuxième trace ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "trace",
+    "Lou",
+    "sœur",
+    "patinoire",
+    "lignes",
+    "chaise",
+    "main"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "tombées",
+    "désobéi",
+    "éteinte",
+    "noir"
+  ],
+  "voix_persos": {
+    "narratrice": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.5,
+      "style": 0.3
+    },
+    "lou": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.02,
+      "stabilite": 0.45,
+      "style": 0.4,
+      "hauteur": 1.17
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.06,
+  "scenes": [
+    {
+      "titre": "La trace",
+      "texte": "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne. Et il est interdit de la suivre.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne. Et il est interdit de la suivre.",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Deux lignes",
+      "texte": "Moi, j'y patine tous les soirs, après la fermeture. Et chaque matin, à côté de ma trace, il y en a une autre. Deux lignes fines, très serrées. Aucun patin ne fait ça.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Moi, j'y patine tous les soirs, après la fermeture. Et chaque matin, à côté de ma trace, il y en a une autre. Deux lignes fines, très serrées. Aucun patin ne fait ça.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Lou",
+      "texte": "Avant, je patinais avec ma petite sœur, Lou. Toujours main dans la main. L'hiver dernier, on est tombées. Moi, je me suis relevée.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Avant, je patinais avec ma petite sœur, Lou. Toujours main dans la main. L'hiver dernier, on est tombées. Moi, je me suis relevée.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le fauteuil",
+      "texte": "Depuis, Lou est en fauteuil. Et quand je parle de la patinoire, elle ferme sa porte. Je croyais qu'elle m'en voulait.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Depuis, Lou est en fauteuil. Et quand je parle de la patinoire, elle ferme sa porte. Je croyais qu'elle m'en voulait.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "J'ai suivi",
+      "texte": "Alors hier soir, j'ai désobéi. J'ai suivi les deux lignes. Elles prenaient tous mes virages. Par endroits, elles tombaient. Et elles repartaient.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Alors hier soir, j'ai désobéi. J'ai suivi les deux lignes. Elles prenaient tous mes virages. Par endroits, elles tombaient. Et elles repartaient.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Les lames",
+      "texte": "Au bout de la piste, la lumière s'est éteinte. Et j'ai entendu des lames. Tout près.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Au bout de la piste, la lumière s'est éteinte. Et j'ai entendu des lames. Tout près.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La chaise",
+      "texte": "Quelqu'un tournait dans le noir. Assis. Sur une chaise de cuisine, avec des lames de patins vissées aux pieds. Tu devais pas me voir avant que je sache tourner.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Quelqu'un tournait dans le noir. Assis. Sur une chaise de cuisine, avec des lames de patins vissées aux pieds.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "lou",
+          "texte": "Tu devais pas me voir avant que je sache tourner.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Rattraper",
+      "texte": "Lou. Toutes les nuits, le gardien lui ouvrait. L'interdiction, c'était pour garder son secret. Elle ne m'en voulait pas. Elle essayait de me rattraper.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Lou. Toutes les nuits, le gardien lui ouvrait. L'interdiction, c'était pour garder son secret. Elle ne m'en voulait pas. Elle essayait de me rattraper.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Côte à côte",
+      "texte": "Alors je lui ai repris la main. Et ce matin, sur la glace, il y avait deux traces, côte à côte. Et toi, tu aurais suivi la deuxième trace ?",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Alors je lui ai repris la main. Et ce matin, sur la glace, il y avait deux traces, côte à côte.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Et toi, tu aurais suivi la deuxième trace ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}
