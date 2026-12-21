@@ -25,7 +25,7 @@ rendre() { # rendre <id> <nombre_d_images>
     local s0 e0 m k; s0=$((10#$(basename "$f" .mp4 | cut -c3-))); e0=$((s0 + 300 < n ? s0 + 300 : n)); m=$((e0 - s0))
     k=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$f" | tr -d ,)
     if [ "$k" -eq "$m" ]; then ffmpeg -v error -y -i "$f" -an -c copy "$d/vseul/$(basename "$f")"
-    else ffmpeg -v error -y -i "$f" -an -frames:v "$m" -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 30 "$d/vseul/$(basename "$f")"; fi
+    else ffmpeg -v error -y -i "$f" -an -frames:v "$m" -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 30 -video_track_timescale 90000 "$d/vseul/$(basename "$f")"; fi
   done
   ls "$d"/vseul/t-*.mp4 | sed "s/^/file '/;s/$/'/" > "$d/vseul/liste.txt"
   ffmpeg -v error -y -f concat -safe 0 -i "$d/vseul/liste.txt" -i "$d/audio.m4a" -map 0:v -map 1:a -c copy \
