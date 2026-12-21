@@ -1,0 +1,34 @@
+{
+ "lot": 34,
+ "regle": 19,
+ "videos": {
+  "phare-dix-secondes": {
+   "n": "76",
+   "dossier": "video_A_phare",
+   "fichier": "VIDEO_A_PHARE_DIX_SECONDES.mp4",
+   "lettre": "A",
+   "debutTitre": "Dans ",
+   "rappel": "Règle n°20 de la ville demain sur la chaîne.",
+   "motsMin": 210
+  },
+  "regle-rires": {
+   "n": "77",
+   "dossier": "video_B_regle_19",
+   "fichier": "VIDEO_B_REGLE_19.mp4",
+   "lettre": "B",
+   "debutTitre": "Règle n°19 de la ville : ",
+   "rappel": "Règle n°20 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 220,
+   "appel": "Deviens habitant de la ville : abonne-toi. Règle n°20, demain."
+  },
+  "humour-phrases": {
+   "n": "78",
+   "dossier": "video_C_phrases",
+   "fichier": "VIDEO_C_PHRASES.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville, ",
+   "rappel": "",
+   "motsMin": 190
+  }
+ }
+}

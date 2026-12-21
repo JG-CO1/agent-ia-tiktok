@@ -72,7 +72,7 @@
     }
   },
   "appel_abonne": false,
-  "acceleration": 1.1,
+  "acceleration": 1.12,
   "habillage": {
     "accroche": {
       "haut": "DANS MA VILLE, PERSONNE",
@@ -123,11 +123,11 @@
     },
     {
       "titre": "Sauf moi",
-      "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Sauf moi.",
+      "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Et tout le monde trouve ça normal. Sauf moi.",
       "repliques": [
         {
           "qui": "margot",
-          "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Sauf moi.",
+          "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Et tout le monde trouve ça normal. Sauf moi.",
           "pause_avant": 0.3
         }
       ]
@@ -181,7 +181,7 @@
     },
     {
       "titre": "Steeve",
-      "texte": "Margot… depuis le premier jour, je voulais te dire que je… Oui, Steeve ? Voilà. Ça fait du bien.",
+      "texte": "Margot… depuis le premier jour, je voulais te dire que je… Oui, Steeve ? Voilà. Ça fait du bien. QU'EST-CE QUI FAIT DU BIEN, STEEVE ?",
       "repliques": [
         {
           "qui": "steeve",
@@ -197,16 +197,21 @@
           "qui": "steeve",
           "texte": "Voilà. Ça fait du bien.",
           "pause_avant": 0.5
+        },
+        {
+          "qui": "margot",
+          "texte": "QU'EST-CE QUI FAIT DU BIEN, STEEVE ?",
+          "pause_avant": 0.2
         }
       ]
     },
     {
       "titre": "Partout",
-      "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est.",
+      "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est. Même mon docteur m'a dit : rassurez-vous, vous avez juste.",
       "repliques": [
         {
           "qui": "margot",
-          "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est.",
+          "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est. Même mon docteur m'a dit : rassurez-vous, vous avez juste.",
           "pause_avant": 0.4
         }
       ]
@@ -239,7 +244,7 @@
     },
     {
       "titre": "La vérité",
-      "texte": "Bon. Margot. À chaque phrase finie, un bâtiment disparaît. … Ma boulangerie. Attendez. Il y avait une ville, ici. Donc depuis le début, c'est moi qui…",
+      "texte": "Bon. Margot. À chaque phrase finie, un bâtiment disparaît. … Ma boulangerie. Attendez. Il y avait une piscine, ici. Un cinéma. Des gens ! Donc depuis le début, c'est moi qui…",
       "repliques": [
         {
           "qui": "gontran",
@@ -253,19 +258,24 @@
         },
         {
           "qui": "margot",
-          "texte": "Attendez. Il y avait une ville, ici. Donc depuis le début, c'est moi qui…",
+          "texte": "Attendez. Il y avait une piscine, ici. Un cinéma. Des gens ! Donc depuis le début, c'est moi qui…",
           "pause_avant": 0.8
         }
       ]
     },
     {
       "titre": "Bravo",
-      "texte": "Elle l'a fait ! Elle n'a pas fini ! Margot, je t'… Moi aussi, je… Et toi, la phrase que tu ne finis jamais, c'est…",
+      "texte": "Elle l'a fait ! Elle n'a pas fini ! Bravo, Margot ! On est tellement… Margot, je t'… Moi aussi, je… Et toi, la phrase que tu ne finis jamais, c'est…",
       "repliques": [
         {
           "qui": "huguette",
           "texte": "Elle l'a fait ! Elle n'a pas fini !",
           "pause_avant": 0.6
+        },
+        {
+          "qui": "gontran",
+          "texte": "Bravo, Margot ! On est tellement…",
+          "pause_avant": 0.2
         },
         {
           "qui": "steeve",
