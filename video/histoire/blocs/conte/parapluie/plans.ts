@@ -182,10 +182,10 @@ export const PLANS_PARAPLUIE = [
   // ================================================================ 7 — ELLE SE RETOURNE
   P("s7p1", "« Alors je me suis retournée » : lentement, Lila pivote, dos à nous", 6, 0, (c) =>
     trv(c, [STOP[0] + 5.2, 1.25, STOP[2] + 0.25], [STOP[0] + 4.7, 1.25, STOP[2] + 0.22], [STOP[0], 1.7, STOP[2]], 44, 0.47, { ouverture: 0.0008, flou: 0.007 })),
-  P("s7p2", "« Noé » (par-dessus l'épaule de Lila) : c'est son grand frère, trempé, qui tient le parapluie jaune au-dessus d'elle", 6, 5, (c) => {
+  P("s7p2", "« Noé » (de trois-quarts face, Lila de dos au bord du cadre) : c'est son grand frère, trempé, qui tient le parapluie jaune au-dessus d'elle", 6, 5, (c) => {
     const d = D(c);
     const n = tete(d, c.T, "noe", [STOP[0] - 1.25, 2.3, STOP[2]]);
-    return trv(c, [STOP[0] + 3.2, 2.25, STOP[2] - 1.95], [STOP[0] + 2.9, 2.25, STOP[2] - 1.75], [n[0], n[1] - 0.15, n[2]], 38, 0.42, { expo: 1.55 });
+    return trv(c, [STOP[0] + 2.3, 2.3, STOP[2] - 4.3], [STOP[0] + 2.05, 2.3, STOP[2] - 3.95], [n[0], n[1] - 0.25, n[2]], 36, 0.42, { expo: 1.5 });
   }),
   P("s7p3", "« Les mains bleues de froid » : de profil, Noé, le bras levé qui tient le parapluie au-dessus de sa sœur ; son vieux parapluie noir fermé au poignet", 6, 9, (c) =>
     trv(c, [STOP[0] + 2.6, 1.7, STOP[2] + 5.9], [STOP[0] + 2.4, 1.7, STOP[2] + 5.6], [STOP[0] - 0.7, 1.9, STOP[2]], 48, 0.47)),
