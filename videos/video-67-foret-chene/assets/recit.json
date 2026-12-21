@@ -1,0 +1,210 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "foret",
+  "episode": "foret-chene",
+  "id": "foret-chene",
+  "titre": "DANS CETTE FORÊT, IL EST INTERDIT DE PARLER À VOIX HAUTE",
+  "publication": {
+    "titre": "Dans cette forêt, il est interdit de parler à voix haute : les arbres retiennent tout",
+    "bio": [
+      "Dans cette forêt, il est interdit de parler à voix haute, parce que les arbres retiennent tout ce qu'on dit.",
+      "Ma grand-mère, elle, ne retient plus rien… et demain, ils abattent le grand chêne."
+    ],
+    "question": "Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?",
+    "rappel": "Règle n°17 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Foret",
+      "#Storytime",
+      "#GrandMere",
+      "#InThisTown"
+    ]
+  },
+  "twist": "Dans cette forêt, il est interdit de parler à voix haute : les arbres retiennent tout ce qu'on dit, et en posant l'oreille contre une écorce on entend les voix d'autrefois (un chasseur qui éternue, un enfant qui compte, une demande en mariage d'il y a cinquante ans). Margot (12 ans, narratrice) passe ses vacances chez sa grand-mère, qui depuis un an oublie son prénom. Les bûcherons marquent d'une croix rouge le grand chêne au cœur de la forêt : il sera abattu demain ; la grand-mère pleure sans savoir pourquoi. La nuit, Margot pose l'oreille contre le chêne : elle entend la voix de sa grand-mère, il y a trois ans, quand elle a commencé à oublier : « Garde-la pour moi. Elle s'appelle Margot. » Chaque semaine, elle est venue confier au chêne tout ce qu'elle savait de sa petite-fille, pour que quelqu'un s'en souvienne à sa place. Le lendemain, devant les bûcherons, la grand-mère pose l'oreille contre le chêne et dit enfin : « Margot. » Le chêne n'est pas abattu. Pas de mère dans l'histoire.",
+  "cloture": "Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?",
+  "appel_abonne": false,
+  "queue": 1.5,
+  "mots_jaunes": [
+    "chêne",
+    "Margot",
+    "écorce",
+    "arbres",
+    "forêt",
+    "grand-mère"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "oublie",
+    "abat",
+    "croix",
+    "rouge"
+  ],
+  "voix_persos": {
+    "narratrice": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.12,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "grandmere": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.0,
+      "stabilite": 0.5,
+      "style": 0.35
+    },
+    "hetre": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.0,
+      "stabilite": 0.5,
+      "style": 0.4
+    },
+    "bucheron": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.05,
+      "stabilite": 0.5,
+      "style": 0.35
+    }
+  },
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Dans cette forêt, il est interdit de parler à voix haute. Les arbres retiennent tout ce qu'on dit.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Dans cette forêt, il est interdit de parler à voix haute. Les arbres retiennent tout ce qu'on dit.",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Les voix",
+      "texte": "Chez ma grand-mère, tout le monde chuchote sous les branches. Si tu poses l'oreille contre une écorce, tu entends les voix d'autrefois.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Chez ma grand-mère, tout le monde chuchote sous les branches. Si tu poses l'oreille contre une écorce, tu entends les voix d'autrefois.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "J'ai essayé",
+      "texte": "J'ai essayé. Le bouleau répète un chasseur qui éternue. Le sapin, un enfant qui compte jusqu'à cent. Et le vieux hêtre… Juliette, veux-tu m'épouser ? Cinquante ans plus tard, Juliette vient encore l'écouter.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "J'ai essayé. Le bouleau répète un chasseur qui éternue. Le sapin, un enfant qui compte jusqu'à cent. Et le vieux hêtre…",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "hetre",
+          "texte": "Juliette, veux-tu m'épouser ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Cinquante ans plus tard, Juliette vient encore l'écouter.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Ma grand-mère",
+      "texte": "Ma grand-mère, elle, ne retient plus rien. Depuis un an, elle oublie mon prénom. Bonjour, mademoiselle. Vous êtes la nouvelle voisine ? Chaque matin, je me présente. Chaque soir, elle m'oublie.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Ma grand-mère, elle, ne retient plus rien. Depuis un an, elle oublie mon prénom.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "grandmere",
+          "texte": "Bonjour, mademoiselle. Vous êtes la nouvelle voisine ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Chaque matin, je me présente. Chaque soir, elle m'oublie.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La croix rouge",
+      "texte": "Ce matin, des bûcherons ont peint une croix rouge sur le grand chêne, au cœur de la forêt. Il est creux. Demain, on l'abat. Ma grand-mère s'est mise à pleurer. Sans savoir pourquoi.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Ce matin, des bûcherons ont peint une croix rouge sur le grand chêne, au cœur de la forêt.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "bucheron",
+          "texte": "Il est creux. Demain, on l'abat.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Ma grand-mère s'est mise à pleurer. Sans savoir pourquoi.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le chêne",
+      "texte": "La nuit, j'ai couru jusqu'au chêne. J'ai posé l'oreille contre l'écorce. Chêne, je commence à oublier. Garde-la pour moi. Elle s'appelle Margot. Elle a peur du noir. Elle rit comme une cascade. Sa voix, il y a trois ans. Chaque semaine, elle est venue lui raconter tout de moi. Pour que quelqu'un s'en souvienne à sa place.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "La nuit, j'ai couru jusqu'au chêne. J'ai posé l'oreille contre l'écorce.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "grandmere",
+          "texte": "Chêne, je commence à oublier. Garde-la pour moi. Elle s'appelle Margot. Elle a peur du noir. Elle rit comme une cascade.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Sa voix, il y a trois ans. Chaque semaine, elle est venue lui raconter tout de moi. Pour que quelqu'un s'en souvienne à sa place.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Margot",
+      "texte": "Le lendemain, devant les bûcherons, je l'ai emmenée au chêne. Elle a posé l'oreille. Puis elle s'est tournée vers moi. Margot. Les bûcherons ont rangé leurs scies. Le chêne est toujours là. Maintenant, c'est moi qui lui raconte tout d'elle. Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Le lendemain, devant les bûcherons, je l'ai emmenée au chêne. Elle a posé l'oreille. Puis elle s'est tournée vers moi.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "grandmere",
+          "texte": "Margot.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Les bûcherons ont rangé leurs scies. Le chêne est toujours là. Maintenant, c'est moi qui lui raconte tout d'elle.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?",
+          "pause_avant": 0.45
+        }
+      ]
+    }
+  ]
+}

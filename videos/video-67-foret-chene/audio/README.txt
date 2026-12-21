@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narratrice, grandmere, hetre, bucheron ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : blocs/toc, conte/carillon, conte/coeur, conte/grillons, foret/atchoum, foret/bascule, foret/bombe, foret/branche, foret/camion, foret/carillon, foret/chouette, foret/chuchote, foret/coeur, foret/course, foret/feuilles, foret/grillons, foret/grince, foret/insectes, foret/lampe, foret/montee, foret/oiseaux, foret/ondes, foret/pluie, foret/porte, foret/ruisseau, foret/sting, foret/toc, foret/tronconneuse, foret/vent-feuilles, foret/whoosh

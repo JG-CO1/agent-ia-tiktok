@@ -1,0 +1,494 @@
+{
+ "titre": "Dans cette forêt, il est interdit de parler à voix haute : les arbres retiennent tout",
+ "duree_s": 88.21,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 243,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 5.73,
+   "texte": "Dans cette forêt, il est interdit de parler à voix haute. Les arbres retiennent tout ce qu'on dit.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Dans cette forêt, il est interdit de parler à voix haute. Les arbres retiennent tout ce qu'on dit.",
+     "debut_s": 0.15,
+     "fin_s": 5.72
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.61,
+     "image": "ACCROCHE : au milieu du sentier, un randonneur crie « Ohé ! » ; autour de lui, les arbres se penchent"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.61,
+     "duree_s": 1.78,
+     "image": "Il se tait d'un coup, la main sur la bouche, et lève les yeux : les branches au-dessus de lui"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 3.38,
+     "duree_s": 2.29,
+     "image": "Le panneau sculpté « FORÊT DU MURMURE — ICI, ON CHUCHOTE » ; derrière, le randonneur s'éloigne sur la pointe des pieds"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Les voix",
+   "debut_s": 5.73,
+   "fin_s": 12.87,
+   "texte": "Chez ma grand-mère, tout le monde chuchote sous les branches. Si tu poses l'oreille contre une écorce, tu entends les voix d'autrefois.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Chez ma grand-mère, tout le monde chuchote sous les branches. Si tu poses l'oreille contre une écorce, tu entends les voix d'autrefois.",
+     "debut_s": 5.73,
+     "fin_s": 12.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 5.67,
+     "duree_s": 1.63,
+     "image": "Margot (imperméable vert, bonnet orange, valise rouge) arrive au hameau ; la maison de sa grand-mère, la forêt immense derrière"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 7.3,
+     "duree_s": 1.59,
+     "image": "Deux villageois chuchotent à la lisière ; Margot passe, intriguée"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 8.89,
+     "duree_s": 2.04,
+     "image": "Une villageoise pose l'oreille contre l'écorce d'un hêtre : des ondes dorées ; Margot regarde, derrière"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 10.93,
+     "duree_s": 1.88,
+     "image": "Margot, les yeux grands ouverts, regarde la forêt"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "J'ai essayé",
+   "debut_s": 12.87,
+   "fin_s": 25.99,
+   "texte": "J'ai essayé. Le bouleau répète un chasseur qui éternue. Le sapin, un enfant qui compte jusqu'à cent. Et le vieux hêtre… Juliette, veux-tu m'épouser ? Cinquante ans plus tard, Juliette vient encore l'écouter.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'ai essayé. Le bouleau répète un chasseur qui éternue. Le sapin, un enfant qui compte jusqu'à cent. Et le vieux hêtre…",
+     "debut_s": 12.87,
+     "fin_s": 20.37
+    },
+    {
+     "qui": "hetre",
+     "texte": "Juliette, veux-tu m'épouser ?",
+     "debut_s": 20.41,
+     "fin_s": 22.57
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Cinquante ans plus tard, Juliette vient encore l'écouter.",
+     "debut_s": 22.61,
+     "fin_s": 25.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 12.81,
+     "duree_s": 1.26,
+     "image": "Margot entre seule dans la forêt : rais de lumière, poussières dorées"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 14.07,
+     "duree_s": 2.37,
+     "image": "Elle pose l'oreille contre le bouleau : un chasseur doré, translucide, éternue"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 16.44,
+     "duree_s": 2.63,
+     "image": "Le sapin : un enfant doré compte, le front contre le tronc ; Margot écoute de l'autre côté"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 19.07,
+     "duree_s": 1.28,
+     "image": "Le vieux hêtre, immense ; Margot s'en approche en levant les yeux"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 20.35,
+     "duree_s": 2.2,
+     "image": "L'oreille contre le hêtre : un jeune homme doré à genoux, un écrin ; la jeune Juliette porte la main à sa bouche"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 22.55,
+     "duree_s": 1.33,
+     "image": "Juliette âgée (manteau bleu, canne) arrive par le sentier ; Margot recule pour lui laisser la place"
+    },
+    {
+     "id": "s3p7",
+     "debut_s": 23.88,
+     "duree_s": 2.05,
+     "image": "Juliette écoute le hêtre, les yeux fermés, elle sourit ; Margot, la main sur le cœur"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Ma grand-mère",
+   "debut_s": 25.99,
+   "fin_s": 38.07,
+   "texte": "Ma grand-mère, elle, ne retient plus rien. Depuis un an, elle oublie mon prénom. Bonjour, mademoiselle. Vous êtes la nouvelle voisine ? Chaque matin, je me présente. Chaque soir, elle m'oublie.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Ma grand-mère, elle, ne retient plus rien. Depuis un an, elle oublie mon prénom.",
+     "debut_s": 25.99,
+     "fin_s": 30.82
+    },
+    {
+     "qui": "grandmere",
+     "texte": "Bonjour, mademoiselle. Vous êtes la nouvelle voisine ?",
+     "debut_s": 30.79,
+     "fin_s": 33.99
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Chaque matin, je me présente. Chaque soir, elle m'oublie.",
+     "debut_s": 33.95,
+     "fin_s": 37.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 25.93,
+     "duree_s": 2.67,
+     "image": "La maison de la grand-mère au bord de la forêt ; elle se balance sur la terrasse ; Margot arrive par le portillon"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 28.6,
+     "duree_s": 2.13,
+     "image": "La grand-mère (cardigan violet, chignon blanc, lunettes) dans sa chaise à bascule ; Margot devant elle"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 30.73,
+     "duree_s": 1.48,
+     "image": "« Bonjour, mademoiselle. » La grand-mère, polie, lève la main"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 32.21,
+     "duree_s": 1.69,
+     "image": "GROS PLAN : Margot, les yeux tristes, une larme"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 33.89,
+     "duree_s": 2.07,
+     "image": "Chaque matin, à la porte, Margot se présente ; la grand-mère lui serre la main, comme à une inconnue"
+    },
+    {
+     "id": "s4p6",
+     "debut_s": 35.97,
+     "duree_s": 2.05,
+     "image": "Le soir orangé : Margot repart vers le portillon, se retourne ; la grand-mère se balance"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La croix rouge",
+   "debut_s": 38.07,
+   "fin_s": 48.87,
+   "texte": "Ce matin, des bûcherons ont peint une croix rouge sur le grand chêne, au cœur de la forêt. Il est creux. Demain, on l'abat. Ma grand-mère s'est mise à pleurer. Sans savoir pourquoi.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Ce matin, des bûcherons ont peint une croix rouge sur le grand chêne, au cœur de la forêt.",
+     "debut_s": 38.07,
+     "fin_s": 42.91
+    },
+    {
+     "qui": "bucheron",
+     "texte": "Il est creux. Demain, on l'abat.",
+     "debut_s": 42.87,
+     "fin_s": 45.41
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Ma grand-mère s'est mise à pleurer. Sans savoir pourquoi.",
+     "debut_s": 45.42,
+     "fin_s": 48.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 38.01,
+     "duree_s": 1.85,
+     "image": "La clairière grise, le grand chêne ; le camion, les bûcherons ; Margot au bord"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 39.87,
+     "duree_s": 1.63,
+     "image": "Le bûcheron (chemise à carreaux, casque orange) peint une croix rouge sur le tronc"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 41.5,
+     "duree_s": 1.31,
+     "image": "En plongée : le grand chêne au cœur de la forêt, la croix, les rubans de chantier"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 42.81,
+     "duree_s": 1.07,
+     "image": "« Il est creux. » Le bûcheron toque contre le tronc"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 43.88,
+     "duree_s": 1.47,
+     "image": "« Demain, on l'abat. » Margot, au bord de la clairière, le cœur serré"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 45.36,
+     "duree_s": 1.93,
+     "image": "À la fenêtre qui donne sur la forêt, la grand-mère pleure sans savoir pourquoi"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 47.28,
+     "duree_s": 1.53,
+     "image": "La maison sous la bruine, la fenêtre éclairée, la forêt sombre"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le chêne",
+   "debut_s": 48.87,
+   "fin_s": 68.97,
+   "texte": "La nuit, j'ai couru jusqu'au chêne. J'ai posé l'oreille contre l'écorce. Chêne, je commence à oublier. Garde-la pour moi. Elle s'appelle Margot. Elle a peur du noir. Elle rit comme une cascade. Sa voix, il y a trois ans. Chaque semaine, elle est venue lui raconter tout de moi. Pour que quelqu'un s'en souvienne à sa place.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "La nuit, j'ai couru jusqu'au chêne. J'ai posé l'oreille contre l'écorce.",
+     "debut_s": 48.87,
+     "fin_s": 53.33
+    },
+    {
+     "qui": "grandmere",
+     "texte": "Chêne, je commence à oublier. Garde-la pour moi. Elle s'appelle Margot. Elle a peur du noir. Elle rit comme une cascade.",
+     "debut_s": 53.57,
+     "fin_s": 61.67
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Sa voix, il y a trois ans. Chaque semaine, elle est venue lui raconter tout de moi. Pour que quelqu'un s'en souvienne à sa place.",
+     "debut_s": 61.77,
+     "fin_s": 68.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 48.81,
+     "duree_s": 1.3,
+     "image": "La nuit : Margot court dans la forêt, la lampe torche à la main ; les lucioles"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 50.11,
+     "duree_s": 1.04,
+     "image": "La clairière au clair de lune ; le grand chêne et sa croix ; Margot court jusqu'au tronc"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 51.14,
+     "duree_s": 2.37,
+     "image": "Margot pose l'oreille contre l'écorce : les ondes dorées"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 53.51,
+     "duree_s": 2.3,
+     "image": "LE PASSÉ (automne doré) : la grand-mère, sur le banc, la main sur l'écorce, parle au chêne"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 55.81,
+     "duree_s": 1.19,
+     "image": "« Garde-la pour moi. » Le banc, le chêne, les feuilles d'automne qui tombent"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 57,
+     "duree_s": 1.33,
+     "image": "GROS PLAN : Margot s'écarte d'un coup, la main sur la bouche (STING)"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 58.33,
+     "duree_s": 1.33,
+     "image": "LE PASSÉ : la grand-mère sourit en parlant au chêne"
+    },
+    {
+     "id": "s6p8",
+     "debut_s": 59.66,
+     "duree_s": 2.05,
+     "image": "Margot, de nouveau l'oreille contre l'écorce, pleure et sourit"
+    },
+    {
+     "id": "s6p9",
+     "debut_s": 61.71,
+     "duree_s": 1.96,
+     "image": "« Sa voix, il y a trois ans. » Margot se laisse glisser au pied du tronc ; la lampe posée dans l'herbe"
+    },
+    {
+     "id": "s6p10",
+     "debut_s": 63.67,
+     "duree_s": 2.93,
+     "image": "LE PASSÉ : chaque semaine, la grand-mère vient par le sentier avec sa canne"
+    },
+    {
+     "id": "s6p11",
+     "debut_s": 66.6,
+     "duree_s": 2.31,
+     "image": "La nuit : Margot assise contre le chêne, la main sur l'écorce ; la caméra s'élève, lucioles, lune"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Margot",
+   "debut_s": 68.97,
+   "fin_s": 87.18,
+   "texte": "Le lendemain, devant les bûcherons, je l'ai emmenée au chêne. Elle a posé l'oreille. Puis elle s'est tournée vers moi. Margot. Les bûcherons ont rangé leurs scies. Le chêne est toujours là. Maintenant, c'est moi qui lui raconte tout d'elle. Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Le lendemain, devant les bûcherons, je l'ai emmenée au chêne. Elle a posé l'oreille. Puis elle s'est tournée vers moi.",
+     "debut_s": 68.97,
+     "fin_s": 75.58
+    },
+    {
+     "qui": "grandmere",
+     "texte": "Margot.",
+     "debut_s": 76.01,
+     "fin_s": 77.14
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Les bûcherons ont rangé leurs scies. Le chêne est toujours là. Maintenant, c'est moi qui lui raconte tout d'elle.",
+     "debut_s": 77.45,
+     "fin_s": 83.62
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?",
+     "debut_s": 83.72,
+     "fin_s": 86.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 68.91,
+     "duree_s": 2,
+     "image": "L'aube : Margot emmène sa grand-mère par la main sur le sentier, vers la clairière"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 70.91,
+     "duree_s": 1.41,
+     "image": "Devant les bûcherons (tronçonneuses à la main), elles arrivent au chêne"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 72.32,
+     "duree_s": 1.33,
+     "image": "La grand-mère pose l'oreille contre l'écorce : les ondes dorées"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 73.65,
+     "duree_s": 2.3,
+     "image": "Puis elle se tourne vers Margot"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 75.95,
+     "duree_s": 1.44,
+     "image": "GROS PLAN : « Margot. » La grand-mère pose la main sur sa joue"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 77.39,
+     "duree_s": 2.04,
+     "image": "Le chef efface la croix au chiffon ; juste à côté, les deux femmes s'enlacent"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 79.43,
+     "duree_s": 1.41,
+     "image": "Le chêne est toujours là, la croix effacée ; les deux femmes à son pied, le chef qui s'en va"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 80.84,
+     "duree_s": 2.82,
+     "image": "Maintenant, Margot, assise au pied du chêne, lui raconte ; sa grand-mère sur le banc, sourit"
+    },
+    {
+     "id": "s7p9",
+     "debut_s": 83.66,
+     "duree_s": 1.15,
+     "image": "Margot parle à l'arbre, la main sur l'écorce"
+    },
+    {
+     "id": "s7p10",
+     "debut_s": 84.81,
+     "duree_s": 1.37,
+     "image": "La grand-mère, sur le banc, sourit en l'écoutant"
+    },
+    {
+     "id": "s7p11",
+     "debut_s": 86.18,
+     "duree_s": 2,
+     "image": "La caméra s'élève : le grand chêne à l'aube, les deux silhouettes à son pied, la forêt tout autour"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qu'est-ce que tu voudrais qu'un arbre garde pour toi ?"
+}
