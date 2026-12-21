@@ -2590,6 +2590,27 @@
         "permalien": "https://www.instagram.com/reel/DhM60IHujRI/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-21-2-p-accept-prerelecture-articles-service",
+      "date": "2026-12-21T13:00:00+01:00",
+      "titre": "Idée de service : pré-relire des articles pour ICLR",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "P-Accept : idée de service de pré-relecture d'articles pour conférences d'IA",
+      "sources": [
+        "https://github.com/mikutyan4/P-Accept"
+      ],
+      "youtube": {
+        "id": "mFfrK2mLpVE",
+        "url": "https://youtube.com/shorts/mFfrK2mLpVE",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18124498781104339",
+        "permalien": "https://www.instagram.com/reel/DhNj9UcC9WG/",
+        "statut": "publie"
+      }
     }
   ]
 }

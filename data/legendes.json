@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-19-2-skill-seekers-docs-en-skill-service",
-      "titre": "Transforme une doc en skill pour Claude : idée de service",
-      "format": "business",
-      "heure_tiktok": "2026-12-19T13:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Skill Seekers transforme une documentation en skill pour Claude avec deux commandes. Idée de service à tester, rien de garanti. Tu l'essaierais sur quelle doc ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #skillseekers #apprendresurtiktok",
-      "commentaire_epingle": "Quelle documentation tu aimerais transformer en skill ?"
-    },
-    {
       "id": "2026-12-19-3-paperdraw-figures-articles",
       "titre": "Des IA dessinent les figures de ton article scientifique",
       "format": "decouverte",
