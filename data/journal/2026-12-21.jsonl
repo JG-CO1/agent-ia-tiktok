@@ -479,3 +479,7 @@
 {"date":"2026-12-21T13:49:02.553Z","niveau":"ok","etape":"youtube","message":"Bb5_t1ci-sg programmée pour 2026-12-24T17:15:00Z"}
 {"date":"2026-12-21T13:49:06.912Z","niveau":"ok","etape":"revue","message":"2026-12-24-3-reelcue-musique-video approuvé"}
 {"date":"2026-12-21T13:49:07.352Z","niveau":"ok","etape":"legendes","message":"107 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-21T14:00:43.531Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-21T14:00:46.616Z","niveau":"ok","etape":"publication","message":"2026-12-21-2-p-accept-prerelecture-articles-service : "}
+{"date":"2026-12-21T14:00:46.623Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-21T14:00:47.036Z","niveau":"ok","etape":"legendes","message":"107 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

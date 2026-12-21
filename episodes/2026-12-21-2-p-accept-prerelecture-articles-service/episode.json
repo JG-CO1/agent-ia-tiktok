@@ -203,7 +203,7 @@
     ],
     "commentaire_epingle": "Qui viserait ICLR et voudrait une pré-relecture ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 121,
@@ -213,9 +213,9 @@
     "youtube": {
       "id": "mFfrK2mLpVE",
       "url": "https://youtube.com/shorts/mFfrK2mLpVE",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-21T13:15:00Z",
-      "verifie_le": "2026-12-18T18:51:03.674Z"
+      "verifie_le": "2026-12-21T14:00:44.224Z"
     },
     "instagram": {
       "conteneur": "18182959999415126",
@@ -310,6 +310,11 @@
       "date": "2026-12-21T13:16:00.207Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-21T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhNj9UcC9WG/"
+    },
+    {
+      "date": "2026-12-21T14:00:44.224Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
