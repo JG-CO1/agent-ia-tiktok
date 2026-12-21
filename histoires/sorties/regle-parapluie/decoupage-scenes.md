@@ -119,7 +119,7 @@
 | Plan | Début | Durée | Image |
 |---|---|---|---|
 | s7p1 | 48,22 s | 2,17 s | « Alors je me suis retournée » : lentement, Lila pivote, dos à nous |
-| s7p2 | 50,39 s | 2,19 s | « Noé » (par-dessus l'épaule de Lila) : c'est son grand frère, trempé, qui tient le parapluie jaune au-dessus d'elle |
+| s7p2 | 50,39 s | 2,19 s | « Noé » (de trois-quarts face, Lila de dos au bord du cadre) : c'est son grand frère, trempé, qui tient le parapluie jaune au-dessus d'elle |
 | s7p3 | 52,57 s | 1,47 s | « Les mains bleues de froid » : de profil, Noé, le bras levé qui tient le parapluie au-dessus de sa sœur ; son vieux parapluie noir fermé au poignet |
 | s7p4 | 54,05 s | 3,17 s | « Et dans son poing, le manche de mon parapluie jaune » (gros plan) : la main bleue serrée sur le manche, puis, en remontant, le pansement au cœur |
 | s7p5 | 57,22 s | 2,28 s | « Fallait pas te retourner, Lila » : face à face, sous le parapluie jaune ; Noé lui parle doucement |
