@@ -1,0 +1,275 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "bruitages",
+  "episode": "humour-bruitages",
+  "id": "humour-bruitages",
+  "titre": "DANS MA VILLE, CHAQUE OBJET EXIGE SON BRUIT HUMAIN…",
+  "publication": {
+    "titre": "Dans ma ville, chaque objet exige son bruit humain…",
+    "bio": [
+      "Dans ma ville, chaque objet exige son bruit humain : la porte, le vélo, le mixeur… tout le monde fait le bruit, sauf moi 🔊",
+      "Madame Gondole grince, Gérard fait le moteur de course sur son vélo, Madame Pulpe mixe une banane comme une tronçonneuse 😂"
+    ],
+    "question": "Et toi, c'est quoi l'objet que tu imiterais le mieux ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Sketch",
+      "#Absurde",
+      "#Bruitage",
+      "#SaufMoi"
+    ]
+  },
+  "twist": "Dans la ville, chacun doit imiter le bruit de chaque objet qu'il utilise ; tout le monde le fait, sauf Zoé (l'héroïne) qui veut vivre normalement. Gérard fait « vrrrr » avec une brosse à dents manuelle ; Madame Gondole fait grincer sa porte neuve à la bouche ; Gérard fait un moteur de course sur un vélo qui avance à peine ; Madame Pulpe mixe une banane avec un bruitage de tronçonneuse qui fait trembler les vitres et décoller le chat ; le boulanger fait « ding » pour le grille-pain, le lampadaire est fait à la bouche, le bébé imite son hochet. Zoé craque, leur ordonne d'arrêter, ils continuent, elle hurle. Silence : c'est le plus beau bruit jamais entendu dans la ville. Tout le monde, puis les objets, l'imitent en chœur ; Zoé devient malgré elle la cheffe d'orchestre (un fouet de cuisine comme baguette). Dernière réplique : Madame Pulpe lui demande la machine à laver ; Zoé, résignée : « Essorage. » Aucun humour d'autorité, de police, d'amende ou d'excuses.",
+  "cloture": "Et toi, c'est quoi l'objet que tu imiterais le mieux ?",
+  "queue": 1.3,
+  "mots_jaunes": [
+    "porte",
+    "vélo",
+    "mixeur",
+    "banane",
+    "bruit"
+  ],
+  "mots_rouges": [
+    "STOP",
+    "Aaaaaaaaaaaaaaaaaaaaah",
+    "COURSE"
+  ],
+  "voix_persos": {
+    "zoe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.12,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "gondole": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.12,
+      "stabilite": 0.4,
+      "style": 0.6
+    },
+    "pulpe": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.12,
+      "stabilite": 0.4,
+      "style": 0.6
+    },
+    "gerard": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.12,
+      "stabilite": 0.4,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.15,
+  "scenes": [
+    {
+      "titre": "La brosse",
+      "texte": "Vrrrrrrrrrrrrr ! Gérard. C'est une brosse à dents manuelle.",
+      "repliques": [
+        {
+          "qui": "gerard",
+          "texte": "Vrrrrrrrrrrrrr !",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "zoe",
+          "texte": "Gérard. C'est une brosse à dents manuelle.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Sauf moi",
+      "texte": "Dans ma ville, chaque objet exige son bruit humain. Tout le monde le fait. Sauf moi.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Dans ma ville, chaque objet exige son bruit humain. Tout le monde le fait. Sauf moi.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La porte",
+      "texte": "Bonjour Zoé ! Griiiiiiiiiic… Clac ! Madame Gondole, votre porte est neuve. Elle ne grince pas. Justement, ma chérie. Elle compte sur moi. Une porte sans bruit, c'est une porte triste.",
+      "repliques": [
+        {
+          "qui": "gondole",
+          "texte": "Bonjour Zoé ! Griiiiiiiiiic… Clac !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "zoe",
+          "texte": "Madame Gondole, votre porte est neuve. Elle ne grince pas.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "gondole",
+          "texte": "Justement, ma chérie. Elle compte sur moi. Une porte sans bruit, c'est une porte triste.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le vélo",
+      "texte": "Vroooooom ! Vraoum ! Troisième ! Krrrk ! Vroooooooom ! Gérard, tu roules à deux à l'heure. C'est un vélo ! Un vélo de COURSE ! Virage ! Iiiiiiiiiiiiih !",
+      "repliques": [
+        {
+          "qui": "gerard",
+          "texte": "Vroooooom ! Vraoum ! Troisième ! Krrrk ! Vroooooooom !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "zoe",
+          "texte": "Gérard, tu roules à deux à l'heure. C'est un vélo !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "gerard",
+          "texte": "Un vélo de COURSE !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "gerard",
+          "texte": "Virage ! Iiiiiiiiiiiiih !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le mixeur",
+      "texte": "Un petit smoothie, Zoé ? Brrrrrraaaaaaaaaaaaaanng ! Les vitres ! Le chat ! Madame Pulpe, c'est UNE banane ! Une banane très résistante. Je la mixe depuis mardi.",
+      "repliques": [
+        {
+          "qui": "pulpe",
+          "texte": "Un petit smoothie, Zoé ? Brrrrrraaaaaaaaaaaaaanng !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "zoe",
+          "texte": "Les vitres ! Le chat ! Madame Pulpe, c'est UNE banane !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "pulpe",
+          "texte": "Une banane très résistante. Je la mixe depuis mardi.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Toute la ville",
+      "texte": "Et ça continue. Le grille-pain du boulanger fait ding. Le lampadaire fait bzzz. Même le bébé imite son hochet.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Et ça continue. Le grille-pain du boulanger fait ding. Le lampadaire fait bzzz. Même le bébé imite son hochet.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le craquage",
+      "texte": "Stop ! Arrêtez les bruits ! Une porte, ça ne fait rien ! Un vélo, ça ne fait rien ! Une banane, ça se tait ! Griiic. Vroom. Brrr. Vous le faites exprès ? Non. Avec passion. Aaaaaaaaaaaaaaaaaaaaah !",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Stop ! Arrêtez les bruits ! Une porte, ça ne fait rien ! Un vélo, ça ne fait rien ! Une banane, ça se tait !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "gondole",
+          "texte": "Griiic.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "gerard",
+          "texte": "Vroom.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "pulpe",
+          "texte": "Brrr.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "zoe",
+          "texte": "Vous le faites exprès ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "gerard",
+          "texte": "Non. Avec passion.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "zoe",
+          "texte": "Aaaaaaaaaaaaaaaaaaaaah !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le plus beau bruit",
+      "texte": "C'était quoi, cet objet ? Le plus beau bruit de ma vie… Encore ! Encore ! Et là, toute la ville a hurlé avec moi. Même les portes.",
+      "repliques": [
+        {
+          "qui": "gerard",
+          "texte": "C'était quoi, cet objet ?",
+          "pause_avant": 1.4
+        },
+        {
+          "qui": "gondole",
+          "texte": "Le plus beau bruit de ma vie…",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "pulpe",
+          "texte": "Encore ! Encore !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "zoe",
+          "texte": "Et là, toute la ville a hurlé avec moi. Même les portes.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La cheffe",
+      "texte": "Bon. Les portes, à mon signal. Les vélos, avec moi. Et… maintenant ! Zoé ! Tu nous fais la machine à laver ? … Essorage. Et toi, c'est quoi l'objet que tu imiterais le mieux ?",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Bon. Les portes, à mon signal. Les vélos, avec moi. Et… maintenant !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "pulpe",
+          "texte": "Zoé ! Tu nous fais la machine à laver ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "zoe",
+          "texte": "… Essorage.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "zoe",
+          "texte": "Et toi, c'est quoi l'objet que tu imiterais le mieux ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

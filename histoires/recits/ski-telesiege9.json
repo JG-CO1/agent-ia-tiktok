@@ -1,0 +1,205 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "telesiege",
+  "episode": "ski-telesiege9",
+  "id": "ski-telesiege9",
+  "titre": "DANS CETTE STATION, SI TU RÉPONDS À LA VOIX DU TÉLÉSIÈGE N°9, IL S'ARRÊTE EN PLEIN CIEL",
+  "publication": {
+    "titre": "Dans cette station, si tu réponds à la voix du télésiège n°9, il s'arrête en plein ciel",
+    "bio": [
+      "Dans cette station, une voix te parle sur le télésiège n°9, et si tu lui réponds, il s'arrête en plein ciel.",
+      "Six ans après l'avalanche qui a emporté mon père, j'ai désobéi pendant la dernière montée."
+    ],
+    "question": "Et toi, tu aurais répondu à la voix ?",
+    "rappel": "Règle n°18 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papa",
+      "#Ski",
+      "#Telesiege",
+      "#InThisTown"
+    ]
+  },
+  "twist": "Dans une station de ski, une voix parle aux skieurs pendant la montée du télésiège n°9 ; si l'on répond, le télésiège s'arrête en plein ciel, alors les moniteurs ont collé « INTERDIT DE RÉPONDRE » sur chaque siège et parlent d'un vieil enregistrement. Le père de Léo (13 ans, narrateur) conduisait le 9 ; il a disparu dans une avalanche il y a six ans, jamais retrouvé. À Léo seul, la voix dit toujours « Tiens-toi bien, champion », le surnom que lui donnait son père. Le soir de la fermeture définitive du 9, dans le brouillard, Léo répond : « Papa ? C'est toi ? » ; le télésiège s'arrête, silence, puis la voix : « Léo ? ». En haut, dans la cabane de contrôle : son père, vivant, devant le micro, une canne blanche contre le pupitre. L'avalanche l'a rendu aveugle ; il n'a pas voulu que son fils le voie ainsi et il est resté là-haut à guider les montées ; chaque fois que quelqu'un répondait, il arrêtait tout pour écouter si c'était Léo. Ils redescendent ensemble sur le siège n°9 ; c'est Léo qui lui dit « Tiens-toi bien, champion ». Pas de mère au centre.",
+  "cloture": "Et toi, tu aurais répondu à la voix ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "télésiège",
+    "voix",
+    "champion",
+    "papa",
+    "9",
+    "canne"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "avalanche",
+    "arrêté",
+    "ciel"
+  ],
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.08,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "papa": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 0.98,
+      "stabilite": 0.5,
+      "style": 0.4
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.06,
+  "scenes": [
+    {
+      "titre": "La voix",
+      "texte": "Dans cette station, une voix te parle sur le télésiège numéro 9. Si tu lui réponds, le télésiège s'arrête en plein ciel.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Dans cette station, une voix te parle sur le télésiège numéro 9. Si tu lui réponds, le télésiège s'arrête en plein ciel.",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Le panneau",
+      "texte": "Alors personne ne répond. Les moniteurs disent que c'est un vieil enregistrement, et sur chaque siège, il y a un panneau : interdit de répondre.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Alors personne ne répond. Les moniteurs disent que c'est un vieil enregistrement, et sur chaque siège, il y a un panneau : interdit de répondre.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Papa",
+      "texte": "Le 9, c'était le télésiège de mon père. Il y a six ans, une avalanche a tout recouvert, là-haut. On n'a jamais retrouvé papa.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Le 9, c'était le télésiège de mon père. Il y a six ans, une avalanche a tout recouvert, là-haut. On n'a jamais retrouvé papa.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Champion",
+      "texte": "Depuis, je prends le 9 tous les jours. Et à moi, la voix dit toujours la même chose. Tiens-toi bien, champion. C'est comme ça que papa m'appelait.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Depuis, je prends le 9 tous les jours. Et à moi, la voix dit toujours la même chose.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "papa",
+          "texte": "Tiens-toi bien, champion.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "narrateur",
+          "texte": "C'est comme ça que papa m'appelait.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Dernière montée",
+      "texte": "Ce soir, ils ferment le 9 pour toujours. Dernière montée. Le brouillard tombe, et le vent fait grincer les câbles. N'aie pas peur, champion. Garde la barre baissée.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Ce soir, ils ferment le 9 pour toujours. Dernière montée. Le brouillard tombe, et le vent fait grincer les câbles.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "papa",
+          "texte": "N'aie pas peur, champion. Garde la barre baissée.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "J'ai répondu",
+      "texte": "Alors j'ai désobéi. Papa ? C'est toi ? Le télésiège s'est arrêté en plein ciel. Plus un bruit. Juste mon cœur. Léo ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Alors j'ai désobéi.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Papa ? C'est toi ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Le télésiège s'est arrêté en plein ciel. Plus un bruit. Juste mon cœur.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "papa",
+          "texte": "Léo ?",
+          "pause_avant": 1.6
+        }
+      ]
+    },
+    {
+      "titre": "La cabane",
+      "texte": "Le siège est reparti vers le sommet. Dans la cabane de contrôle, un homme, devant le micro. Contre le pupitre, une canne blanche. Chaque fois que quelqu'un répondait, j'arrêtais tout, pour écouter si c'était toi.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Le siège est reparti vers le sommet. Dans la cabane de contrôle, un homme, devant le micro. Contre le pupitre, une canne blanche.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "papa",
+          "texte": "Chaque fois que quelqu'un répondait, j'arrêtais tout, pour écouter si c'était toi.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Ses yeux",
+      "texte": "L'avalanche lui avait pris les yeux. Il ne voulait pas que je le voie comme ça. Alors il est resté là-haut, et pendant six ans, il m'a tenu la main avec sa voix.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "L'avalanche lui avait pris les yeux. Il ne voulait pas que je le voie comme ça. Alors il est resté là-haut, et pendant six ans, il m'a tenu la main avec sa voix.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Ensemble",
+      "texte": "Ce soir, on est redescendus tous les deux, sur le siège numéro 9. Et cette fois, c'est moi qui lui ai dit : tiens-toi bien, champion. Et toi, tu aurais répondu à la voix ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Ce soir, on est redescendus tous les deux, sur le siège numéro 9. Et cette fois, c'est moi qui lui ai dit : tiens-toi bien, champion.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et toi, tu aurais répondu à la voix ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}
