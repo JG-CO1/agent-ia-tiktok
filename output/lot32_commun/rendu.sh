@@ -12,13 +12,21 @@ rendre() { # rendre <id> <nombre_d_images>
   for ((a = 0; a < n; a += 300)); do
     local b=$((a + 300 < n ? a + 300 : n)) f; f=$(printf "%s/t-%05d.mp4" "$d" "$a")
     [ -s "$f" ] && continue
-    flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 RENDER_RANGE=$a,$b RENDER_SORTIE="$f" \
+    flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 RENDER_RANGE=$a,$((b - 1)) RENDER_SORTIE="$f" \
       npx tsx scripts/histoire.ts rendu "$id"
     rm -rf /tmp/remotion-webpack-bundle-*
   done
   [ -s "$d/audio.m4a" ] || flock /tmp/rendu.lock env NODE_USE_ENV_PROXY=1 RENDER_AUDIO_SEUL="$d/audio.m4a" \
     npx tsx scripts/histoire.ts rendu "$id"
-  for f in "$d"/t-*.mp4; do ffmpeg -v error -y -i "$f" -an -c copy "$d/vseul/$(basename "$f")"; done
+  # frameRange de Remotion est INCLUSIF : chaque tranche fait exactement b - a images (fin exclusive ci-dessus).
+  # Les tranches rendues avant cette correction avaient une image de trop (doublon au raccord) : on garde les b - a
+  # premières (réencodage, une seule fois), sinon simple copie de l'image.
+  for f in "$d"/t-*.mp4; do
+    local s0 e0 m k; s0=$((10#$(basename "$f" .mp4 | cut -c3-))); e0=$((s0 + 300 < n ? s0 + 300 : n)); m=$((e0 - s0))
+    k=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$f" | tr -d ,)
+    if [ "$k" -eq "$m" ]; then ffmpeg -v error -y -i "$f" -an -c copy "$d/vseul/$(basename "$f")"
+    else ffmpeg -v error -y -i "$f" -an -frames:v "$m" -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 30 "$d/vseul/$(basename "$f")"; fi
+  done
   ls "$d"/vseul/t-*.mp4 | sed "s/^/file '/;s/$/'/" > "$d/vseul/liste.txt"
   ffmpeg -v error -y -f concat -safe 0 -i "$d/vseul/liste.txt" -i "$d/audio.m4a" -map 0:v -map 1:a -c copy \
     "histoires/sorties/$id/$id.mp4"
