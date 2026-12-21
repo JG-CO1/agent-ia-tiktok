@@ -1,0 +1,542 @@
+SOURCES — « La vie de Cristiano Ronaldo racontée façon Roblox » (série sportifs n°4)
+==============================================================================
+Date de consultation de toutes les pages : 2026-12-21.
+Méthode : chaque fait de la narration est relié à au moins une page réellement ouverte. Pour les pages récupérées directement, l'extrait cité
+(langue d'origine) a été VÉRIFIÉ mot pour mot par un script (scripts/sportifs/sources-ronaldo.py) dans le texte de la page, balises HTML retirées.
+Les pages UEFA.com (marquées « UEFA ») coupent les connexions directes depuis la session : elles ont été lues avec l'outil de lecture web, et leurs
+extraits sont recopiés tels que cet outil a rendu le texte de la page (non revérifiables par le script).
+Les faits incertains ou non confirmés ont été retirés (voir plus bas). Les horodatages indiquent le début de la phrase concernée dans la vidéo.
+Aucune citation de Cristiano Ronaldo ni d'aucune autre personne n'est prononcée ou affichée ; aucun dialogue ni aucune pensée n'est attribué à une
+personne réelle. Les scènes sont des illustrations stylisées en blocs, sans visage réaliste, sans logo, sans maillot officiel, sans images de match.
+
+PAGES CONSULTÉES ET CITÉES
+------------------------------------------------------------------------------
+[bio] Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup
+     Biography.com — publiée le 24/06/2026
+     https://www.biography.com/athletes/cristiano-ronaldo  (consultée le 2026-12-21)
+[rmh] Cristiano Ronaldo Dos Santos Aveiro - History and honours
+     Real Madrid C.F. (site officiel) — non datée (fiche de légende du club)
+     https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/  (consultée le 2026-12-21)
+[rmb] Cristiano Ronaldo, désigné meilleur Ballon d'Or de l'histoire
+     Real Madrid C.F. (site officiel) — publiée le 28/10/2026
+     https://www.realmadrid.com/fr-FR/actualites/club/latest-news/cristiano-ronaldo-elegido-mejor-balon-de-oro-de-la-historia-28-10-2026  (consultée le 2026-12-21)
+[pl21] Man Utd confirm Ronaldo signing
+     Premier League — publiée le 31/08/2021
+     https://www.premierleague.com/en/news/2234005  (consultée le 2026-12-21)
+[pl08] 2007/08 Season Review
+     Premier League — publiée le 25/05/2018
+     https://www.premierleague.com/en/news/693636/1000  (consultée le 2026-12-21)
+[juv] Juventus says goodbye to Cristiano Ronaldo
+     Juventus FC (site officiel) — publiée le 31/08/2021
+     https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo  (consultée le 2026-12-21)
+[fifa] Ronaldo signs for Juventus
+     FIFA (inside.fifa.com) — publiée le 10/07/2018
+     https://inside.fifa.com/news/ronaldo-signs-for-juventus  (consultée le 2026-12-21)
+[spl] 'Can't stop, won't stop': Ronaldo moves within NINE of magical mark as Al Nassr go top
+     Saudi Pro League — publiée le 17/12/2026
+     https://www.spl.com.sa/en/news/can-t-stop-won-t-stop-ronaldo-moves-within-nine-of-magical-mark-as-al-nassr-go-top  (consultée le 2026-12-21)
+[reu] Ronaldo suffering from tendinosis, say Portugal
+     Reuters (via Yahoo News) — publiée le 04/06/2014
+     https://www.yahoo.com/news/soccer-ronaldo-suffering-tendinosis-portugal-123700567.html  (consultée le 2026-12-21)
+[u02] Memories of Ronaldo's debut: on this day in 2002
+     UEFA.com — publiée le 14/08/2017 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/  (consultée le 2026-12-21)
+[u08] Fate favours triumphant Sir Alex
+     UEFA.com — publiée le 03/07/2008 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefachampionsleague/news/01cf-0e6f71aacef6-834e3e001fd3-1000--fate-favours-triumphant-sir-alex/  (consultée le 2026-12-21)
+[u17] Cristiano Ronaldo retains Ballon d'Or to match Messi
+     UEFA.com — publiée le 07/12/2017 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefachampionsleague/news/0240-0e981a776a76-ff51876b4b2c-1000--cristiano-ronaldo-retains-ballon-d-or-to-match-messi  (consultée le 2026-12-21)
+[u16] Portugal spoil France's party with extra-time win
+     UEFA.com — publiée le 10/07/2016 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/  (consultée le 2026-12-21)
+[urec] What UEFA records does Cristiano Ronaldo hold?
+     UEFA.com — publiée le 27/09/2026 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/  (consultée le 2026-12-21)
+[unl] Europe's most-capped men's international players: Cristiano Ronaldo retires on 234 appearances for Portugal
+     UEFA.com — publiée le 09/12/2026 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefanationsleague/news/023f-0e9797c3479b-bdb6067609d3-1000--europe-s-most-capped-men-international-players-cristia/  (consultée le 2026-12-21)
+[u25] Portugal vs Spain highlights and report: Seleção create Nations League history with shoot-out success
+     UEFA.com — publiée le 08/06/2025 — lue via l'outil de lecture web (UEFA)
+     https://www.uefa.com/uefanationsleague/news/029a-1df446a2d81d-0bc47d9324a5-1000--portugal-vs-spain-report-selecao-create-nations-league-history-with-shoot-out-success/  (consultée le 2026-12-21)
+
+FAITS ET SOURCES
+------------------------------------------------------------------------------
+01. FAIT : Cinq Ballons d'Or
+    Passage de la vidéo : Introduction (00:01) — « Il a remporté cinq… »
+    Source [rmb] : Cristiano Ronaldo, désigné meilleur Ballon d'Or de l'histoire (Real Madrid C.F. (site officiel), 28/10/2026)
+    URL : https://www.realmadrid.com/fr-FR/actualites/club/latest-news/cristiano-ronaldo-elegido-mejor-balon-de-oro-de-la-historia-28-10-2026
+    Consultée le : 2026-12-21
+    Extrait exact : « Ce fut le premier des cinq Ballons d'Or qu'il a remportés au cours de sa carrière. »
+
+02. FAIT : Premier joueur (homme) à gagner cinq fois la Ligue des champions
+    Passage de la vidéo : Introduction (00:03) — « Il a été le… »
+    Source [urec] : What UEFA records does Cristiano Ronaldo hold? (UEFA.com, 27/09/2026)
+    URL : https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/
+    Consultée le : 2026-12-21
+    Extrait exact : « The first man to win the UEFA Champions League on five occasions » [UEFA, outil de lecture web]
+
+03. FAIT : Capitaine du Portugal lors du premier grand trophée du pays (Euro 2016)
+    Passage de la vidéo : Introduction (00:07) — « Il a mené le… »
+    Source [pl21] : Man Utd confirm Ronaldo signing (Premier League, 31/08/2021)
+    URL : https://www.premierleague.com/en/news/2234005
+    Consultée le : 2026-12-21
+    Extrait exact : « captained his country to glory in the 2016 UEFA European Championship »
+    Source [u16] : Portugal spoil France's party with extra-time win (UEFA.com, 10/07/2016)
+    URL : https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/
+    Consultée le : 2026-12-21
+    Extrait exact : « to claim a first-ever major tournament trophy » [UEFA, outil de lecture web]
+
+04. FAIT : Premier joueur à marquer dans six Coupes du monde
+    Passage de la vidéo : Introduction (00:11) — « Et il est devenu… »
+    Source [urec] : What UEFA records does Cristiano Ronaldo hold? (UEFA.com, 27/09/2026)
+    URL : https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/
+    Consultée le : 2026-12-21
+    Extrait exact : « Only player to score at six World Cups: 2006, 2010, 2014, 2018, 2022, 2026 » [UEFA, outil de lecture web]
+
+05. FAIT : Naissance le 5 février 1985 à Funchal, sur l'île de Madère (Portugal)
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (00:43) — « Cristiano Ronaldo dos Santos… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « Cristiano Ronaldo dos Santos Aveiro was born on February 5, 1985, in Funchal, Portugal, on the small island of Madeira off the country's southwestern coast. »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « Place of birth Funchal (Portugal) Date of birth 05/02/1985 »
+
+06. FAIT : Le plus jeune de quatre enfants
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (00:52) — « Il est le plus… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « He is the youngest of four children born to Maria Dolores dos Santos and José Dinis Aveiro. »
+
+07. FAIT : Prénom donné en hommage à Ronald Reagan, l'un des acteurs préférés de son père
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (00:54) — « Son prénom lui a… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « He was named after former U.S. President Ronald Reagan , one of his father's favorite actors. »
+
+08. FAIT : Quartier populaire, petite maison au toit de tôle face à l'océan
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (00:59) — « La famille vit dans… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « Ronaldo grew up in a largely working class neighborhood in a small tin-roofed home that overlooked the ocean. »
+
+09. FAIT : Mère cuisinière et femme de ménage pour nourrir les enfants
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (01:05) — « Sa mère travaille comme… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « To help keep the children fed and maintain some financial stability, Ronaldo's mother worked as a cook and cleaning person. »
+
+10. FAIT : Découverte du football par son père, responsable de l'équipement d'un club de jeunes
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (01:09) — « C'est par son père… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « He was introduced to the game of soccer through his dad, who worked as an equipment manager at a boy's club for a time. »
+
+11. FAIT : Selon son parrain : il sautait des repas, s'échappait par la fenêtre avec un ballon au lieu de faire ses devoirs
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (01:18) — « Selon son parrain, il… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « He loved the game so much he'd miss meals or escape out of his bedroom window with a ball when he was supposed to be doing his homework. »
+    Remarque : Propos du parrain rapportés par Biography.com ; la narration les reformule à la 3e personne (« selon son parrain »), sans citation.
+
+12. FAIT : Vers dix ans, déjà considéré comme un phénomène
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (01:25) — « Vers dix ans, on… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « By the time he was 10 years old, Ronaldo was already recognized as a phenom »
+
+13. FAIT : Passage au Nacional (Madère), puis signature au Sporting en 2001
+    Passage de la vidéo : Chapitre 1 : Enfance à Madère (01:33) — « Après un passage au… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « After a stint with Nacional da liha da Madeira, he signed with Sporting Portugal in 2001. »
+    Remarque : Orthographe « liha » telle qu'écrite sur la page (coquille de la source) ; la vidéo dit « le club du Nacional, à Madère ».
+
+14. FAIT : Débuts avec le Sporting le 14 août 2002, à 17 ans
+    Passage de la vidéo : Chapitre 2 : Les premiers pas au Sporting (02:06) — « Le 14 août 2002,… »
+    Source [u02] : Memories of Ronaldo's debut: on this day in 2002 (UEFA.com, 14/08/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/
+    Consultée le : 2026-12-21
+    Extrait exact : « Cristiano Ronaldo made his debut for Sporting CP on 14 August 2002 » [UEFA, outil de lecture web]
+    Source [u02] : Memories of Ronaldo's debut: on this day in 2002 (UEFA.com, 14/08/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/
+    Consultée le : 2026-12-21
+    Extrait exact : « As for Cristiano Ronaldo, only 17 at the time » [UEFA, outil de lecture web]
+
+15. FAIT : Ligue des champions, 3e tour de qualification (aller) contre l'Inter : 0-0
+    Passage de la vidéo : Chapitre 2 : Les premiers pas au Sporting (02:13) — « Le match se joue… »
+    Source [u02] : Memories of Ronaldo's debut: on this day in 2002 (UEFA.com, 14/08/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/
+    Consultée le : 2026-12-21
+    Extrait exact : « the UEFA Champions League third qualifying round first leg against Inter finished goalless » [UEFA, outil de lecture web]
+
+16. FAIT : Sa performance contre Manchester United impressionne les joueurs anglais, qui demandent à leur entraîneur de le recruter
+    Passage de la vidéo : Chapitre 2 : Les premiers pas au Sporting (02:27) — « Lors d'un match face… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « wowing even his opponents with his footwork and deft skill. He made such an impression that a number of United players asked their manager to try and sign the young player, which the team soon did. »
+    Remarque : Biography.com écrit « with Portugal against Manchester United » ; c'est le Sporting qui affrontait Manchester United (la vidéo dit seulement « un match face à Manchester United »). Le caractère amical du match n'a pas été confirmé et n'est pas dit.
+
+17. FAIT : Premier match avec Manchester United le 16 août 2003 : 4-0 contre Bolton ; Sir Alex Ferguson parle de débuts merveilleux
+    Passage de la vidéo : Chapitre 2 : Les premiers pas au Sporting (02:41) — « Le 16 août 2003,… »
+    Source [u02] : Memories of Ronaldo's debut: on this day in 2002 (UEFA.com, 14/08/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/
+    Consultée le : 2026-12-21
+    Extrait exact : « Date: 16 August 2003 » [UEFA, outil de lecture web]
+    Source [u02] : Memories of Ronaldo's debut: on this day in 2002 (UEFA.com, 14/08/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/
+    Consultée le : 2026-12-21
+    Extrait exact : « Game: Manchester United 4-0 Bolton Wanderers (Premier League) » [UEFA, outil de lecture web]
+    Source [u02] : Memories of Ronaldo's debut: on this day in 2002 (UEFA.com, 14/08/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/023c-0e976af10937-6aed2a57b183-1000--memories-of-ronaldo-s-debut-on-this-day-in-2002/
+    Consultée le : 2026-12-21
+    Extrait exact : « "It was a marvellous debut," said Sir Alex Ferguson. » [UEFA, outil de lecture web]
+    Remarque : La phrase de Sir Alex Ferguson n'est ni affichée ni prononcée comme citation : la narration la résume (« parle de débuts merveilleux »).
+
+18. FAIT : Mort de son père en 2005, alors qu'il a 20 ans ; ils étaient proches
+    Passage de la vidéo : Chapitre 3 : L'ascension à Manchester (03:06) — « En 2005, un drame… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « In 2005, when Ronaldo was playing for Manchester United, his father died from alcohol-related kidney problems. The loss was especially hard for the then-20-year-old player, because he and his dad had been close. »
+    Remarque : La cause du décès n'est pas dite dans la vidéo (respect de la vie privée).
+
+19. FAIT : Six saisons à Manchester United (2003-2009), trois titres de champion d'Angleterre
+    Passage de la vidéo : Chapitre 3 : L'ascension à Manchester (03:18) — « Avec Manchester United, il… »
+    Source [pl21] : Man Utd confirm Ronaldo signing (Premier League, 31/08/2021)
+    URL : https://www.premierleague.com/en/news/2234005
+    Consultée le : 2026-12-21
+    Extrait exact : « Ronaldo spent six seasons at Man Utd between 2003 and 2009, winning three Premier League titles »
+
+20. FAIT : Saison 2007-2008 : 31 buts en 34 matchs, meilleur buteur du championnat
+    Passage de la vidéo : Chapitre 3 : L'ascension à Manchester (03:22) — « Lors de la saison… »
+    Source [pl21] : Man Utd confirm Ronaldo signing (Premier League, 31/08/2021)
+    URL : https://www.premierleague.com/en/news/2234005
+    Consultée le : 2026-12-21
+    Extrait exact : « He won the Golden Boot in 2007/08 with 31 goals in 34 matches »
+    Source [pl08] : 2007/08 Season Review (Premier League, 25/05/2018)
+    URL : https://www.premierleague.com/en/news/693636/1000
+    Consultée le : 2026-12-21
+    Extrait exact : « Cristiano Ronaldo netted 31 times to claim the Golden Boot »
+
+21. FAIT : Finale de Ligue des champions 2008 à Moscou (stade Luzhniki) contre Chelsea : tête de Ronaldo, 1-1, victoire 6-5 aux tirs au but
+    Passage de la vidéo : Chapitre 3 : L'ascension à Manchester (03:29) — « Puis arrive la finale… »
+    Source [u08] : Fate favours triumphant Sir Alex (UEFA.com, 03/07/2008)
+    URL : https://www.uefa.com/uefachampionsleague/news/01cf-0e6f71aacef6-834e3e001fd3-1000--fate-favours-triumphant-sir-alex/
+    Consultée le : 2026-12-21
+    Extrait exact : « defeated Chelsea FC 6-5 on penalties after a 1-1 draw to win the 2007/08 UEFA Champions League » [UEFA, outil de lecture web]
+    Source [u08] : Fate favours triumphant Sir Alex (UEFA.com, 03/07/2008)
+    URL : https://www.uefa.com/uefachampionsleague/news/01cf-0e6f71aacef6-834e3e001fd3-1000--fate-favours-triumphant-sir-alex/
+    Consultée le : 2026-12-21
+    Extrait exact : « after Ronaldo had headed United in front » [UEFA, outil de lecture web]
+    Source [u08] : Fate favours triumphant Sir Alex (UEFA.com, 03/07/2008)
+    URL : https://www.uefa.com/uefachampionsleague/news/01cf-0e6f71aacef6-834e3e001fd3-1000--fate-favours-triumphant-sir-alex/
+    Consultée le : 2026-12-21
+    Extrait exact : « at the Luzhniki Stadium » [UEFA, outil de lecture web]
+
+22. FAIT : Premier Ballon d'Or en 2008, comme joueur de Manchester United
+    Passage de la vidéo : Chapitre 3 : L'ascension à Manchester (03:49) — « La même année, il… »
+    Source [rmb] : Cristiano Ronaldo, désigné meilleur Ballon d'Or de l'histoire (Real Madrid C.F. (site officiel), 28/10/2026)
+    URL : https://www.realmadrid.com/fr-FR/actualites/club/latest-news/cristiano-ronaldo-elegido-mejor-balon-de-oro-de-la-historia-28-10-2026
+    Consultée le : 2026-12-21
+    Extrait exact : « pour sa saison 2008, lorsqu'il a remporté cette distinction individuelle en tant que joueur de Manchester United »
+
+23. FAIT : Présenté au Santiago Bernabéu le 6 juillet 2009, aux côtés d'Eusébio et d'Alfredo Di Stéfano
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (04:05) — « Le 6 juillet 2009,… »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « He was unveiled at the Santiago Bernabéu on 6 July 2009, where he was joined by Eusebio and Alfredo Di Stéfano »
+
+24. FAIT : 451 buts en 438 matchs officiels avec le Real Madrid (plus d'un but par match) ; meilleur buteur de l'histoire du club
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (04:18) — « Il marque, encore et… »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « He netted 451 times in 438 competitive appearances with Real Madrid (averaging over a goal a game). »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « Nobody throughout the club's history has scored as many goals as the Portuguese attacker »
+    Source [fifa] : Ronaldo signs for Juventus (FIFA (inside.fifa.com), 10/07/2018)
+    URL : https://inside.fifa.com/news/ronaldo-signs-for-juventus
+    Consultée le : 2026-12-21
+    Extrait exact : « 451 goals in 438 games »
+
+25. FAIT : 61 buts en une saison (record pour un joueur du Real Madrid) ; 17 buts en une édition de Ligue des champions (record)
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (04:30) — « Il inscrit soixante-et-un buts… »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « the most goals to have been scored by a Real Madrid player in a single season (61) »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « he also clinched the record for the most goals scored in a Champions League campaign (17) »
+
+26. FAIT : Ballons d'Or 2013, 2014, 2016 et 2017 ; le cinquième égale le record de Lionel Messi
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (04:40) — « Il remporte le Ballon… »
+    Source [rmb] : Cristiano Ronaldo, désigné meilleur Ballon d'Or de l'histoire (Real Madrid C.F. (site officiel), 28/10/2026)
+    URL : https://www.realmadrid.com/fr-FR/actualites/club/latest-news/cristiano-ronaldo-elegido-mejor-balon-de-oro-de-la-historia-28-10-2026
+    Consultée le : 2026-12-21
+    Extrait exact : « Les quatre autres ont été obtenus en 2013, 2014, 2016 et 2017, tous durant son passage au Real Madrid »
+    Source [u17] : Cristiano Ronaldo retains Ballon d'Or to match Messi (UEFA.com, 07/12/2017)
+    URL : https://www.uefa.com/uefachampionsleague/news/0240-0e981a776a76-ff51876b4b2c-1000--cristiano-ronaldo-retains-ballon-d-or-to-match-messi
+    Consultée le : 2026-12-21
+    Extrait exact : « Cristiano Ronaldo has won the Ballon d'Or for a fifth time, equalling the all-time record of Lionel Messi. » [UEFA, outil de lecture web]
+    Remarque : Record égalé à la date de 2017 (formulation de la vidéo : « lui permet d'égaler le record de Lionel Messi »).
+
+27. FAIT : Deux championnats d'Espagne ; quatre Ligues des champions, dont les trois dernières avant son départ
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (04:51) — « Avec le Real Madrid,… »
+    Source [rmh] : Cristiano Ronaldo Dos Santos Aveiro - History and honours (Real Madrid C.F. (site officiel), non datée (fiche de légende du club))
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/cristiano-ronaldo-dos-santos-aveiro/
+    Consultée le : 2026-12-21
+    Extrait exact : « four Champions League crowns, three Club World Cups and UEFA Super Cups apiece, two LaLiga titles »
+    Source [fifa] : Ronaldo signs for Juventus (FIFA (inside.fifa.com), 10/07/2018)
+    URL : https://inside.fifa.com/news/ronaldo-signs-for-juventus
+    Consultée le : 2026-12-21
+    Extrait exact : « four UEFA Champions Leagues - including the last three »
+    Remarque : La page FIFA (10/07/2018) parle des « trois dernières » éditions au moment de son départ : la vidéo dit « dont trois d'affilée juste avant son départ ».
+
+28. FAIT : Premier homme à remporter la Ligue des champions cinq fois
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (04:58) — « Il devient ainsi le… »
+    Source [urec] : What UEFA records does Cristiano Ronaldo hold? (UEFA.com, 27/09/2026)
+    URL : https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/
+    Consultée le : 2026-12-21
+    Extrait exact : « The first man to win the UEFA Champions League on five occasions » [UEFA, outil de lecture web]
+
+29. FAIT : 2014 : tendinite au genou gauche et blessure à la cuisse gauche avant la Coupe du monde
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (05:06) — « En 2014, à l'approche… »
+    Source [reu] : Ronaldo suffering from tendinosis, say Portugal (Reuters (via Yahoo News), 04/06/2014)
+    URL : https://www.yahoo.com/news/soccer-ronaldo-suffering-tendinosis-portugal-123700567.html
+    Consultée le : 2026-12-21
+    Extrait exact : « Cristiano Ronaldo is suffering from tendinosis in the region around his left kneecap »
+    Source [reu] : Ronaldo suffering from tendinosis, say Portugal (Reuters (via Yahoo News), 04/06/2014)
+    URL : https://www.yahoo.com/news/soccer-ronaldo-suffering-tendinosis-portugal-123700567.html
+    Consultée le : 2026-12-21
+    Extrait exact : « missed last Saturday's 0-0 draw at home to Greece with what the FPF described as a left thigh injury »
+    Remarque : Le brief parlait de « cuisse droite » : la source dit « left thigh » (cuisse GAUCHE) ; la vidéo dit « cuisse gauche ».
+
+30. FAIT : Euro 2016 : finale contre la France au Stade de France (Saint-Denis)
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (05:13) — « Deux ans plus tard,… »
+    Source [u16] : Portugal spoil France's party with extra-time win (UEFA.com, 10/07/2016)
+    URL : https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/
+    Consultée le : 2026-12-21
+    Extrait exact : « beat hosts France after extra time at Saint-Denis to get their hands on their first major trophy » [UEFA, outil de lecture web]
+
+31. FAIT : Le capitaine Ronaldo sort sur blessure en première période
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (05:19) — « Mais en première période,… »
+    Source [u16] : Portugal spoil France's party with extra-time win (UEFA.com, 10/07/2016)
+    URL : https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/
+    Consultée le : 2026-12-21
+    Extrait exact : « They did it without the talismanic Cristiano Ronaldo too, their captain forced off early in the first half through injury. » [UEFA, outil de lecture web]
+    Remarque : La minute exacte de la sortie n'est pas dite (la page donne des indications non concordantes).
+
+32. FAIT : Éder marque à la 109e minute ; Portugal 1-0 après prolongation ; premier grand trophée du Portugal
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (05:28) — « À la cent-neuvième minute,… »
+    Source [u16] : Portugal spoil France's party with extra-time win (UEFA.com, 10/07/2016)
+    URL : https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/
+    Consultée le : 2026-12-21
+    Extrait exact : « Sub Éder scores 109th-minute winner, his first competitive goal for country » [UEFA, outil de lecture web]
+    Source [u16] : Portugal spoil France's party with extra-time win (UEFA.com, 10/07/2016)
+    URL : https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/
+    Consultée le : 2026-12-21
+    Extrait exact : « Portugal 1-0 France (aet) » [UEFA, outil de lecture web]
+    Source [u16] : Portugal spoil France's party with extra-time win (UEFA.com, 10/07/2016)
+    URL : https://www.uefa.com/uefaeuro/history/news/0253-0d81c3763c88-e741506b5589-1000--portugal-spoil-france-s-party-with-extra-time-win/
+    Consultée le : 2026-12-21
+    Extrait exact : « to claim a first-ever major tournament trophy » [UEFA, outil de lecture web]
+
+33. FAIT : Ligue des nations 2018/19 remportée comme capitaine
+    Passage de la vidéo : Chapitre 4 : Le sommet au Real Madrid et avec le Portugal (05:35) — « Trois ans plus tard,… »
+    Source [pl21] : Man Utd confirm Ronaldo signing (Premier League, 31/08/2021)
+    URL : https://www.premierleague.com/en/news/2234005
+    Consultée le : 2026-12-21
+    Extrait exact : « captained his country to glory in the 2016 UEFA European Championship and 2018/19 UEFA Nations League »
+
+34. FAIT : Signature à la Juventus le 10 juillet 2018, après neuf saisons au Real Madrid
+    Passage de la vidéo : Chapitre 5 : Les épreuves et les nouveaux défis (05:47) — « Le 10 juillet 2018,… »
+    Source [juv] : Juventus says goodbye to Cristiano Ronaldo (Juventus FC (site officiel), 31/08/2021)
+    URL : https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « On 10 July 2018, two icons of the European and football world came together - Cristiano Ronaldo became a Juventus player »
+    Source [fifa] : Ronaldo signs for Juventus (FIFA (inside.fifa.com), 10/07/2018)
+    URL : https://inside.fifa.com/news/ronaldo-signs-for-juventus
+    Consultée le : 2026-12-21
+    Extrait exact : « Brings to an end a nine-year spell at Real Madrid »
+    Remarque : L'âge (33 ans) est calculé à partir de la date de naissance ; la page FIFA dit aussi « the 33-year-old ».
+
+35. FAIT : Supercoupe, championnat d'Italie, Coupe d'Italie ; 81 buts en Serie A sur ses trois premières saisons ; meilleur buteur de Serie A ; premier meilleur buteur en Serie A, LaLiga et Premier League
+    Passage de la vidéo : Chapitre 5 : Les épreuves et les nouveaux défis (05:57) — « À Turin, il remporte… »
+    Source [juv] : Juventus says goodbye to Cristiano Ronaldo (Juventus FC (site officiel), 31/08/2021)
+    URL : https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « the first Super Cup, obviously decided by him, the first Scudetto title, and this year, the first Italian Cup »
+    Source [juv] : Juventus says goodbye to Cristiano Ronaldo (Juventus FC (site officiel), 31/08/2021)
+    URL : https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « since his arrival in Serie A, he has scored more goals than any other player: 81 »
+    Source [juv] : Juventus says goodbye to Cristiano Ronaldo (Juventus FC (site officiel), 31/08/2021)
+    URL : https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « he also finished for the first time in Italy as the league's top scorer »
+    Source [juv] : Juventus says goodbye to Cristiano Ronaldo (Juventus FC (site officiel), 31/08/2021)
+    URL : https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « he also become the first to sit on the throne of the top goalscorers in Serie A, LaLiga and the Premier League »
+
+36. FAIT : Trois ans, 133 matchs, 101 buts, cinq trophées avec la Juventus
+    Passage de la vidéo : Chapitre 5 : Les épreuves et les nouveaux défis (06:17) — « En trois ans, il… »
+    Source [juv] : Juventus says goodbye to Cristiano Ronaldo (Juventus FC (site officiel), 31/08/2021)
+    URL : https://www.juventus.com/en/news/articles/juventus-says-goodbye-to-cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « after three years together and 133 appearances, 101 goals scored and five trophies won »
+
+37. FAIT : Retour à Manchester United (annonce du 31 août 2021)
+    Passage de la vidéo : Chapitre 5 : Les épreuves et les nouveaux défis (06:22) — « Le 31 août 2021,… »
+    Source [pl21] : Man Utd confirm Ronaldo signing (Premier League, 31/08/2021)
+    URL : https://www.premierleague.com/en/news/2234005
+    Consultée le : 2026-12-21
+    Extrait exact : « Man Utd confirm Ronaldo signing »
+    Remarque : Date de la page Premier League annonçant le retour : 31/08/2021.
+
+38. FAIT : Novembre 2022 : accord avec Manchester United pour mettre fin à son contrat
+    Passage de la vidéo : Chapitre 5 : Les épreuves et les nouveaux défis (06:31) — « En novembre 2022, le… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « In November 2022, the team announced it had reached a mutual agreement to terminate Ronaldo's contract »
+
+39. FAIT : 30 décembre 2022 : Al-Nassr annonce son arrivée ; premier match fin janvier 2023
+    Passage de la vidéo : Chapitre 5 : Les épreuves et les nouveaux défis (06:38) — « Le 30 décembre 2022,… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « Finally on December 30, 2022, the Saudi Pro League team Al-Nassr FC announced it had landed Ronaldo »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « Ronaldo made his debut with Al-Nassr in late January 2023 »
+
+40. FAIT : Été 2026 : 144e, 145e et 146e buts internationaux ; premier joueur à marquer dans six phases finales de Coupe du monde
+    Passage de la vidéo : Chapitre 6 : Un héritage historique (07:04) — « Pendant l'été, il marque… »
+    Source [unl] : Europe's most-capped men's international players: Cristiano Ronaldo retires on 234 appearances for Portugal (UEFA.com, 09/12/2026)
+    URL : https://www.uefa.com/uefanationsleague/news/023f-0e9797c3479b-bdb6067609d3-1000--europe-s-most-capped-men-international-players-cristia/
+    Consultée le : 2026-12-21
+    Extrait exact : « struck his 144th, 145th and 146th goals in summer 2026 » [UEFA, outil de lecture web]
+    Source [unl] : Europe's most-capped men's international players: Cristiano Ronaldo retires on 234 appearances for Portugal (UEFA.com, 09/12/2026)
+    URL : https://www.uefa.com/uefanationsleague/news/023f-0e9797c3479b-bdb6067609d3-1000--europe-s-most-capped-men-international-players-cristia/
+    Consultée le : 2026-12-21
+    Extrait exact : « as he became the first player to score at six World Cup final tournaments » [UEFA, outil de lecture web]
+    Source [urec] : What UEFA records does Cristiano Ronaldo hold? (UEFA.com, 27/09/2026)
+    URL : https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/
+    Consultée le : 2026-12-21
+    Extrait exact : « Only player to score at six World Cups: 2006, 2010, 2014, 2018, 2022, 2026 » [UEFA, outil de lecture web]
+
+41. FAIT : Retraite internationale annoncée le 5 novembre 2026
+    Passage de la vidéo : Chapitre 6 : Un héritage historique (07:22) — « Le 5 novembre 2026,… »
+    Source [unl] : Europe's most-capped men's international players: Cristiano Ronaldo retires on 234 appearances for Portugal (UEFA.com, 09/12/2026)
+    URL : https://www.uefa.com/uefanationsleague/news/023f-0e9797c3479b-bdb6067609d3-1000--europe-s-most-capped-men-international-players-cristia/
+    Consultée le : 2026-12-21
+    Extrait exact : « The 41-year-old surged clear before announcing his international retirement on 5 November 2026. » [UEFA, outil de lecture web]
+
+42. FAIT : 234 sélections et 146 buts : records du football international masculin (le plus de matchs, le plus de buts)
+    Passage de la vidéo : Chapitre 6 : Un héritage historique (07:26) — « Il quitte la sélection… »
+    Source [unl] : Europe's most-capped men's international players: Cristiano Ronaldo retires on 234 appearances for Portugal (UEFA.com, 09/12/2026)
+    URL : https://www.uefa.com/uefanationsleague/news/023f-0e9797c3479b-bdb6067609d3-1000--europe-s-most-capped-men-international-players-cristia/
+    Consultée le : 2026-12-21
+    Extrait exact : « has now retired on a total of 234 caps » [UEFA, outil de lecture web]
+    Source [unl] : Europe's most-capped men's international players: Cristiano Ronaldo retires on 234 appearances for Portugal (UEFA.com, 09/12/2026)
+    URL : https://www.uefa.com/uefanationsleague/news/023f-0e9797c3479b-bdb6067609d3-1000--europe-s-most-capped-men-international-players-cristia/
+    Consultée le : 2026-12-21
+    Extrait exact : « Cristiano Ronaldo retires from Portugal duty as the most-capped men's player of all time. » [UEFA, outil de lecture web]
+    Source [urec] : What UEFA records does Cristiano Ronaldo hold? (UEFA.com, 27/09/2026)
+    URL : https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/
+    Consultée le : 2026-12-21
+    Extrait exact : « Most international appearances in world football: 234 » [UEFA, outil de lecture web]
+    Source [urec] : What UEFA records does Cristiano Ronaldo hold? (UEFA.com, 27/09/2026)
+    URL : https://www.uefa.com/uefachampionsleague/news/0253-0d820b46805f-b78ccae2c451-1000--what-uefa-records-does-cristiano-ronaldo-ho/
+    Consultée le : 2026-12-21
+    Extrait exact : « Most international goals in world football: 146 » [UEFA, outil de lecture web]
+
+43. FAIT : Premier joueur à atteindre 900 buts en carrière
+    Passage de la vidéo : Chapitre 6 : Un héritage historique (07:36) — « Il est aussi devenu… »
+    Source [bio] : Cristiano Ronaldo: Biography, Soccer Player, Al-Nassr, 2026 World Cup (Biography.com, 24/06/2026)
+    URL : https://www.biography.com/athletes/cristiano-ronaldo
+    Consultée le : 2026-12-21
+    Extrait exact : « becoming the first player to score 900 career goals »
+
+44. FAIT : Capitaine d'Al-Nassr
+    Passage de la vidéo : Chapitre 6 : Un héritage historique (07:40) — « Avec Al-Nassr, il continue… »
+    Source [spl] : 'Can't stop, won't stop': Ronaldo moves within NINE of magical mark as Al Nassr go top (Saudi Pro League, 17/12/2026)
+    URL : https://www.spl.com.sa/en/news/can-t-stop-won-t-stop-ronaldo-moves-within-nine-of-magical-mark-as-al-nassr-go-top
+    Consultée le : 2026-12-21
+    Extrait exact : « Al Nassr captain registers goals No.990 and No.991 as champions defeat Al Fayha 4-2 »
+
+45. FAIT : 16 décembre 2026 (mercredi soir ; page publiée le 17/12/2026) : doublé lors de la victoire 4-2 contre Al Fayha ; buts n°990 et 991 de sa carrière
+    Passage de la vidéo : Chapitre 6 : Un héritage historique (07:45) — « Le 16 décembre 2026,… »
+    Source [spl] : 'Can't stop, won't stop': Ronaldo moves within NINE of magical mark as Al Nassr go top (Saudi Pro League, 17/12/2026)
+    URL : https://www.spl.com.sa/en/news/can-t-stop-won-t-stop-ronaldo-moves-within-nine-of-magical-mark-as-al-nassr-go-top
+    Consultée le : 2026-12-21
+    Extrait exact : « Al Nassr captain registers goals No.990 and No.991 as champions defeat Al Fayha 4-2 »
+    Source [spl] : 'Can't stop, won't stop': Ronaldo moves within NINE of magical mark as Al Nassr go top (Saudi Pro League, 17/12/2026)
+    URL : https://www.spl.com.sa/en/news/can-t-stop-won-t-stop-ronaldo-moves-within-nine-of-magical-mark-as-al-nassr-go-top
+    Consultée le : 2026-12-21
+    Extrait exact : « his double in the 4-2 victory at Al Fayha »
+    Source [spl] : 'Can't stop, won't stop': Ronaldo moves within NINE of magical mark as Al Nassr go top (Saudi Pro League, 17/12/2026)
+    URL : https://www.spl.com.sa/en/news/can-t-stop-won-t-stop-ronaldo-moves-within-nine-of-magical-mark-as-al-nassr-go-top
+    Consultée le : 2026-12-21
+    Extrait exact : « to take his career tally to 991 »
+    Source [spl] : 'Can't stop, won't stop': Ronaldo moves within NINE of magical mark as Al Nassr go top (Saudi Pro League, 17/12/2026)
+    URL : https://www.spl.com.sa/en/news/can-t-stop-won-t-stop-ronaldo-moves-within-nine-of-magical-mark-as-al-nassr-go-top
+    Consultée le : 2026-12-21
+    Extrait exact : « climbed another two goals closer to an astonishing 1,000 for his career on Wednesday night »
+    Remarque : La page de la Saudi Pro League est publiée le 17/12/2026 (un jeudi) et situe le match « on Wednesday night », soit le mercredi 16 décembre 2026. Extrait : « climbed another two goals closer to an astonishing 1,000 for his career on Wednesday night ». Une première version de la narration disait « 17 décembre » : la scène 6 a été resynthétisée avec la date du 16.
+
+STATISTIQUES ARRÊTÉES AU 20 DÉCEMBRE 2026
+------------------------------------------------------------------------------
+- Buts en carrière : 991 après le doublé du mercredi 16 décembre 2026 (Saudi Pro League, page du 17/12/2026 : « to take his career tally to 991 ») ;
+  aucun match éventuel entre le 17 et le 20 décembre 2026 n'a été vérifié : le total affiché reste celui de cette page.
+- Sélections avec le Portugal : 234 ; buts internationaux : 146 (UEFA, 09/12/2026 et page des records du 27/09/2026) ; retraite internationale
+  annoncée le 5 novembre 2026 : ces chiffres sont définitifs.
+- Ballons d'Or : 5 (2008, 2013, 2014, 2016, 2017 — Real Madrid, 28/10/2026 ; UEFA, 07/12/2017).
+- Ligues des champions : 5 (1 avec Manchester United en 2008, 4 avec le Real Madrid) — premier homme à la gagner cinq fois (UEFA, 27/09/2026).
+- Coupes du monde avec au moins un but : 6 (2006, 2010, 2014, 2018, 2022, 2026 — UEFA, 27/09/2026).
+- Real Madrid : 451 buts en 438 matchs officiels (Real Madrid ; FIFA, 10/07/2018). Juventus : 101 buts en 133 matchs (Juventus, 31/08/2021).
+
+FAITS DU BRIEF RETIRÉS OU REFORMULÉS (non confirmés par une page ouverte)
+------------------------------------------------------------------------------
+- Quartier « Santo António » : non trouvé dans les pages ouvertes ; la vidéo dit « un quartier populaire ».
+- Club « Andorinha » et père « intendant » de ce club : non trouvés ; la vidéo dit que son père s'occupait pendant un temps de l'équipement d'un club
+  de jeunes (Biography.com), sans nommer le club.
+- Départ de Madère « à 11 ans » : non confirmé (Biography.com dit seulement qu'il signe au Sporting en 2001) ; la vidéo dit « l'adolescent » et
+  « très jeune », sans âge.
+- Match « amical » contre Manchester United en 2003 : le caractère amical n'est pas confirmé ; la vidéo dit « lors d'un match face à Manchester United ».
+- « Quatre Ligues des champions entre 2014 et 2018 » : reformulé en « quatre Ligues des champions, dont trois d'affilée juste avant son départ » (FIFA).
+- Blessure de 2014 « à la cuisse droite » : la source (Reuters) dit « left thigh » ; la vidéo dit « cuisse gauche ».
+- Rivalité avec Lionel Messi : seul le fait daté est dit (en 2017, son cinquième Ballon d'Or égale le record de Messi) ; aucune opinion.
+- Ligue des nations 2025 : le Portugal l'a remportée (UEFA, 08/06/2025 : « Portugal won their second Nations League final after beating Iberian
+  neighbours Spain 5-3 on penalties following a 2-2 draw. ») ; la page lue ne détaillant pas le rôle de Ronaldo dans cette finale, ce titre n'est pas
+  dit dans la vidéo (seule la Ligue des nations 2018/19, où il était capitaine, est citée).
+
+PAGES NON EXPLOITABLES (non citées)
+------------------------------------------------------------------------------
+- https://backoffice.sporting.pt/pt/noticias/clube/2025-04-17/sporting-cp-regressa-ao-ano-2002-e-homenageia-cristiano-ronaldo : délai dépassé
+  à chaque tentative (même après autorisation de l'hôte) ; non consultée.
+- https://app.francefootball.fr/ballon-d-or/palmares/ : page introuvable (HTTP 404) ; non consultée. Les années des Ballons d'Or viennent du
+  Real Madrid (28/10/2026) et de l'UEFA (07/12/2017).
+- https://www.fifa.com/en/tournaments/mens/worldcup/articles/cristiano-ronaldo-portugal-retirement : page servie sans texte (contenu chargé par
+  script) ; non citée. La retraite internationale est sourcée par l'UEFA (09/12/2026).
+- Pages vues seulement dans des résultats de recherche, jamais ouvertes (goal.com, theplayerstribune.com, manutd.com) : non citées.
