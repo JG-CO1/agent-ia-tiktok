@@ -94,7 +94,8 @@ execFileSync("npx", ["tsx", "scripts/histoire.ts", "storyboard2", id], { stdio: 
 type Recit = { tts?: string; titre: string; scenes: Array<{ titre?: string; texte: string }>; cloture: string; twist?: string; publication: { titre: string; description?: string; bio?: string[]; question?: string; hashtags: string[] } };
 const recit = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")) as Recit;
 const min = JSON.parse(fs.readFileSync(path.join(src, "minutage.json"), "utf8")) as { duree: number; mots: Array<{ texte: string; debut: number; fin: number }> };
-if (recit.publication.hashtags.length !== (id === "humour-rococo" ? 9 : 5)) throw new Error(`Il faut exactement ${id === "humour-rococo" ? 9 : 5} hashtags`);
+const nh = recit.publication.hashtags.length, okLot32 = nh === 6 && recit.publication.hashtags[0] === "#Shorts"; // lot 32 : #Shorts + 5
+if (!okLot32 && nh !== (id === "humour-rococo" ? 9 : 5)) throw new Error(`Il faut exactement ${id === "humour-rococo" ? 9 : 5} hashtags`);
 
 const dir = path.resolve("videos", `video-${cible.n}-${cible.slug}`);
 fs.rmSync(dir, { recursive: true, force: true });
