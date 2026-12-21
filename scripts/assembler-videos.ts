@@ -78,6 +78,9 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "foret-chene": { n: "67", slug: "foret-chene", dossier: "foret" },
   "regle-maisons": { n: "68", slug: "regle-maisons", dossier: "maisons" },
   "humour-permis-assis": { n: "69", slug: "humour-permis-assis", dossier: "assise" },
+  "ski-telesiege9": { n: "70", slug: "ski-telesiege9", dossier: "telesiege" },
+  "regle-parapluie": { n: "71", slug: "regle-parapluie", dossier: "parapluie" },
+  "humour-bruitages": { n: "72", slug: "humour-bruitages", dossier: "bruitages" },
 };
 const id = process.argv[2];
 const cible = CIBLES[id];

@@ -71,6 +71,33 @@
   },
   "appel_abonne": false,
   "acceleration": 1.15,
+  "habillage": {
+    "accroche": {
+      "haut": "DANS MA VILLE, CHAQUE OBJET",
+      "regle": "EXIGE SON BRUIT HUMAIN…",
+      "rouge": [
+        "BRUIT",
+        "HUMAIN…"
+      ],
+      "jusqua": {
+        "scene": 2,
+        "mot": 0
+      }
+    },
+    "lieu": {
+      "nom": "CLIC-SUR-CLAC",
+      "sous_titre": "ici, chaque objet a sa voix"
+    },
+    "sous_titres": "groupes",
+    "punch": true,
+    "mots_geants": [
+      "Stop",
+      "COURSE",
+      "Essorage"
+    ],
+    "effets": [],
+    "jours": []
+  },
   "scenes": [
     {
       "titre": "La brosse",

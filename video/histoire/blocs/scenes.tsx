@@ -226,6 +226,15 @@ import { preparer as preparerMaisons } from "./conte/maisons/mise";
 import { MondeAssise, cielAssise } from "./conte/assise/Decor";
 import { sonsAssise } from "./conte/assise/sons";
 import { preparer as preparerAssise } from "./conte/assise/mise";
+import { MondeTelesiege, cielTelesiege } from "./conte/telesiege/Decor";
+import { sonsTelesiege } from "./conte/telesiege/sons";
+import { preparer as preparerTelesiege } from "./conte/telesiege/mise";
+import { MondeParapluie, cielParapluie } from "./conte/parapluie/Decor";
+import { sonsParapluie } from "./conte/parapluie/sons";
+import { preparer as preparerParapluie } from "./conte/parapluie/mise";
+import { MondeBruitages, cielBruitages } from "./conte/bruitages/Decor";
+import { sonsBruitages } from "./conte/bruitages/sons";
+import { preparer as preparerBruitages } from "./conte/bruitages/mise";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -308,6 +317,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   foret: { Monde: MondeForet, ciel: cielForet, sons: sonsForet, preparer: preparerForet },
   maisons: { Monde: MondeMaisons, ciel: cielMaisons, sons: sonsMaisons, preparer: preparerMaisons },
   assise: { Monde: MondeAssise, ciel: cielAssise, sons: sonsAssise, preparer: preparerAssise },
+  telesiege: { Monde: MondeTelesiege, ciel: cielTelesiege, sons: sonsTelesiege, preparer: preparerTelesiege },
+  parapluie: { Monde: MondeParapluie, ciel: cielParapluie, sons: sonsParapluie, preparer: preparerParapluie },
+  bruitages: { Monde: MondeBruitages, ciel: cielBruitages, sons: sonsBruitages, preparer: preparerBruitages },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },
 };
 
