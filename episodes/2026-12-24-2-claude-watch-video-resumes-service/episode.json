@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "id": "2026-12-24-2-claude-watch-video-resumes-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-24T13:00:00+01:00",
+  "format": "business",
+  "sujet": "claude-watch-video : idée de service à tester, comptes rendus de vidéos avec minutes citées",
+  "angle": "Idée à tester : proposer à de petites équipes des réponses sur leurs vidéos (Loom, YouTube, fichiers) avec la minute citée. Outil gratuit sans compte ; les minutes citées se contrôlent en quelques secondes.",
+  "accroche": "Claude répond sur ta vidéo et peut citer la minute.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/clipy-recorder/claude-watch-video",
+      "titre": "clipy-recorder/claude-watch-video (dépôt GitHub)",
+      "type": "github",
+      "consultee_le": "2026-12-21T13:30:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On donne à Claude Code une vidéo YouTube, un lien Loom ou un fichier vidéo, on pose une question et on obtient une réponse",
+      "source": "s1",
+      "citation": "Give Claude Code a YouTube video, a Loom link or a video file, ask a question, and get an answer",
+      "statut": "verifiee",
+      "note": "YouTube, Loom, fichier, question, réponse"
+    },
+    {
+      "id": "a2",
+      "texte": "Chaque réponse peut pointer une minute précise",
+      "source": "s1",
+      "citation": "every answer can point at a timestamp.",
+      "statut": "verifiee",
+      "note": "peut pointer une minute"
+    },
+    {
+      "id": "a3",
+      "texte": "L'outil est gratuit et ne demande aucun compte",
+      "source": "s1",
+      "citation": "The plugin, the Clipy CLI and this repo are free and open source (Apache-2.0), and no account is needed.",
+      "statut": "verifiee",
+      "note": "gratuit, sans compte"
+    },
+    {
+      "id": "a4",
+      "texte": "Les minutes citées se vérifient en quelques secondes",
+      "source": "s1",
+      "citation": "citing timestamps you can check in seconds.",
+      "statut": "verifiee",
+      "note": "minutes contrôlables en quelques secondes"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Claude répond sur ta vidéo et peut citer la *minute*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tu donnes",
+        "points": [
+          "Un lien YouTube ou Loom",
+          "Un fichier vidéo"
+        ]
+      },
+      "droite": {
+        "nom": "Il répond",
+        "points": [
+          "À ta question",
+          "Avec la minute citée"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Donne un lien YouTube, Loom ou un fichier, pose ta *question*, puis lis la *réponse*.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Un lien ou un fichier",
+          "detail": "YouTube, Loom, vidéo",
+          "icone": "Link",
+          "sur_mot": "lien"
+        },
+        {
+          "titre": "Ta question",
+          "detail": "Sur la vidéo",
+          "icone": "Search",
+          "sur_mot": "question"
+        },
+        {
+          "titre": "Réponse",
+          "detail": "Avec la minute",
+          "icone": "Clock",
+          "sur_mot": "réponse"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU REVOIS UNE HEURE DE RÉUNION POUR UNE PHRASE, T'ES SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Une phrase, une heure",
+      "icone": "Clock"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire un bon coup. Idée à tester : des comptes rendus de vidéos pour petites équipes. L'outil est *gratuit*, sans compte.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Idée à tester, rien de garanti",
+          "icone": "Lightbulb",
+          "sur_mot": "tester"
+        },
+        {
+          "texte": "Outil gratuit, sans compte",
+          "icone": "Euro",
+          "sur_mot": "gratuit"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Vérifie toi-même les minutes citées : elles se *contrôlent* en quelques secondes. Tu testerais sur quelle vidéo ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "L'outil",
+        "points": [
+          "Répond",
+          "Cite la minute"
+        ]
+      },
+      "droite": {
+        "nom": "Toi",
+        "points": [
+          "Vérifies la minute",
+          "Rends le résultat"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude répond sur tes vidéos et peut citer la minute",
+    "description_youtube": "claude-watch-video (Apache-2.0) donne à Claude Code une vidéo YouTube, un lien Loom ou un fichier vidéo : on pose une question et chaque réponse peut pointer une minute précise, vérifiable en quelques secondes. L'outil est gratuit et sans compte. Idée de service à tester, sans revenu garanti : vérifie toi-même les minutes citées, elles se contrôlent en quelques secondes. Projet indépendant d'Anthropic. Source : le dépôt GitHub.",
+    "description_tiktok": "Claude répond à tes questions sur une vidéo et peut citer la minute. Idée à tester pour de petites équipes. Tu testerais sur quelle vidéo ?",
+    "hashtags": [
+      "#claudecode",
+      "#loom",
+      "#youtube"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "vidéo",
+      "idée de service",
+      "skill"
+    ],
+    "commentaire_epingle": "Sur quelle vidéo tu voudrais une réponse avec la minute ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-21T13:16:55.373Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-21T13:17:51.562Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-21T13:17:52.533Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-21T13:20:28.758Z",
+      "etape": "verificateur",
+      "message": "a1 OK : YouTube, Loom, fichier, question, réponse"
+    },
+    {
+      "date": "2026-12-21T13:20:29.058Z",
+      "etape": "verificateur",
+      "message": "a2 OK : peut pointer une minute"
+    },
+    {
+      "date": "2026-12-21T13:20:29.360Z",
+      "etape": "verificateur",
+      "message": "a3 OK : gratuit, sans compte"
+    },
+    {
+      "date": "2026-12-21T13:20:29.658Z",
+      "etape": "verificateur",
+      "message": "a4 OK : minutes contrôlables en quelques secondes"
+    },
+    {
+      "date": "2026-12-21T13:21:03.334Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 22.4 s"
+    },
+    {
+      "date": "2026-12-21T13:28:11.673Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (23.3 s) en 202 s"
+    },
+    {
+      "date": "2026-12-21T13:32:29.887Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-21T13:32:44.625Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.0 s"
+    },
+    {
+      "date": "2026-12-21T13:39:47.142Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.9 s) en 207 s"
+    },
+    {
+      "date": "2026-12-21T13:40:31.468Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

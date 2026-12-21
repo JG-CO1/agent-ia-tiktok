@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-24",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "gamedev-craft : un audit de ton jeu par ton agent",
+      "angle": "Résultat d'abord : 20 skills pour agents qui auditent un jeu et classent ce qui bloque le joueur, installables dans Claude Code.",
+      "sources": ["https://github.com/ndragun92/gamedev-craft"],
+      "scores": {"interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, 290 étoiles, actif (fm repo du 21/12). Jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "claude-watch-video : idée de service, résumés horodatés de vidéos",
+      "angle": "Idée à tester : résumer des vidéos (Loom, YouTube, fichiers) avec timestamps vérifiables pour de petites équipes. Distinguer automatisable / humain / limites.",
+      "sources": ["https://github.com/clipy-recorder/claude-watch-video"],
+      "scores": {"interet_fr": 4, "nouveaute": 3, "utilite": 4, "viralite": 4, "explicable_60s": 5, "fiabilite": 4},
+      "pourquoi": "Apache-2.0, 661 étoiles, gratuit sans compte. Même famille que Clipy (traité le 09/12) mais autre dépôt, autre usage."
+    },
+    {
+      "creneau": 3,
+      "format": "decouverte",
+      "titre_de_travail": "ReelCue : une musique calée sur ta vidéo",
+      "angle": "Résultat d'abord : le skill gratuit compose une musique calée sur les coupes de ta vidéo. Dire les droits à vérifier et l'existence d'une version payante à part.",
+      "sources": ["https://github.com/bmz404/ReelCue"],
+      "scores": {"interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4, "explicable_60s": 4, "fiabilite": 4},
+      "pourquoi": "MIT, 278 étoiles, actif aujourd'hui. Produit payant en parallèle : à mentionner, aucune affiliation."
+    }
+  ],
+  "reserve": [
+    {
+      "format": "decouverte",
+      "titre_de_travail": "GemBridge : relier Claude Web à tes dépôts locaux",
+      "sources": ["https://github.com/mingzi206-gh/GemBridge"],
+      "pourquoi": "MIT, 767 étoiles ; sujet technique."
+    }
+  ]
+}

@@ -155,3 +155,7 @@ Godot
 GDExtension
 GDScript
 unslop-godot
+gamedev-craft
+claude-watch-video
+Loom
+ReelCue

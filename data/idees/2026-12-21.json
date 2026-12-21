@@ -1,0 +1,220 @@
+[
+  {
+    "titre": "claude-watch-video : résumés horodatés de vidéos, idée de service",
+    "categorie": "B",
+    "scores": {
+      "viral": 8,
+      "originalite": 7,
+      "utilite": 8,
+      "curiosite": 8,
+      "partage": 8,
+      "sauvegarde": 8,
+      "demonstration": 8,
+      "actualite": 6
+    },
+    "source": "https://github.com/clipy-recorder/claude-watch-video",
+    "date_source": "2026-12-06",
+    "verifiee": true,
+    "demonstration_realisable": true,
+    "score": 77,
+    "retenable": true,
+    "remarques": []
+  },
+  {
+    "titre": "ReelCue : musique calée sur les coupes d'une vidéo",
+    "categorie": "G",
+    "scores": {
+      "viral": 8,
+      "originalite": 8,
+      "utilite": 7,
+      "curiosite": 8,
+      "partage": 7,
+      "sauvegarde": 7,
+      "demonstration": 7,
+      "actualite": 8
+    },
+    "source": "https://github.com/bmz404/ReelCue",
+    "date_source": "2026-12-21",
+    "verifiee": true,
+    "demonstration_realisable": true,
+    "score": 75,
+    "retenable": true,
+    "remarques": []
+  },
+  {
+    "titre": "gamedev-craft : auditer son jeu avec 20 skills",
+    "categorie": "E",
+    "scores": {
+      "viral": 7,
+      "originalite": 7,
+      "utilite": 8,
+      "curiosite": 7,
+      "partage": 7,
+      "sauvegarde": 8,
+      "demonstration": 7,
+      "actualite": 8
+    },
+    "source": "https://github.com/ndragun92/gamedev-craft",
+    "date_source": "2026-12-19",
+    "verifiee": true,
+    "demonstration_realisable": true,
+    "score": 73.5,
+    "retenable": true,
+    "remarques": []
+  },
+  {
+    "titre": "GemBridge : relier Claude Web à ses dépôts locaux",
+    "categorie": "D",
+    "scores": {
+      "viral": 5,
+      "originalite": 6,
+      "utilite": 7,
+      "curiosite": 6,
+      "partage": 5,
+      "sauvegarde": 6,
+      "demonstration": 5,
+      "actualite": 6
+    },
+    "source": "https://github.com/mingzi206-gh/GemBridge",
+    "date_source": "2026-12-17",
+    "verifiee": true,
+    "demonstration_realisable": true,
+    "score": 57.5,
+    "retenable": true,
+    "remarques": []
+  },
+  {
+    "titre": "freemux : économiser ses crédits en déléguant les tâches simples",
+    "categorie": "H",
+    "scores": {
+      "viral": 5,
+      "originalite": 6,
+      "utilite": 6,
+      "curiosite": 6,
+      "partage": 5,
+      "sauvegarde": 6,
+      "demonstration": 5,
+      "actualite": 6
+    },
+    "source": "https://github.com/adam0307a/freemux",
+    "date_source": "2026-12-14",
+    "verifiee": true,
+    "demonstration_realisable": true,
+    "score": 56,
+    "retenable": true,
+    "remarques": []
+  },
+  {
+    "titre": "Images renvoyées par les outils MCP (bêta du connecteur MCP)",
+    "categorie": "F",
+    "scores": {
+      "viral": 4,
+      "originalite": 6,
+      "utilite": 6,
+      "curiosite": 5,
+      "partage": 4,
+      "sauvegarde": 5,
+      "demonstration": 4,
+      "actualite": 9
+    },
+    "source": "https://platform.claude.com/docs/en/release-notes/overview",
+    "date_source": "2026-12-18",
+    "verifiee": true,
+    "demonstration_realisable": false,
+    "score": 52.5,
+    "retenable": true,
+    "remarques": [
+      "pas de démonstration possible : note plafonnée à 70"
+    ]
+  },
+  {
+    "titre": "ai-trading-agent : screener d'actions par agent",
+    "categorie": "H",
+    "scores": {
+      "viral": 6,
+      "originalite": 5,
+      "utilite": 4,
+      "curiosite": 6,
+      "partage": 4,
+      "sauvegarde": 4,
+      "demonstration": 5,
+      "actualite": 6
+    },
+    "source": "https://github.com/zeeekh35k/ai-trading-agent",
+    "date_source": "2026-12-19",
+    "verifiee": true,
+    "demonstration_realisable": false,
+    "score": 50.5,
+    "retenable": true,
+    "remarques": [
+      "pas de démonstration possible : note plafonnée à 70"
+    ]
+  },
+  {
+    "titre": "Code Claude Code : /code-review --stack",
+    "categorie": "C",
+    "scores": {
+      "viral": 3,
+      "originalite": 5,
+      "utilite": 6,
+      "curiosite": 4,
+      "partage": 3,
+      "sauvegarde": 5,
+      "demonstration": 5,
+      "actualite": 9
+    },
+    "source": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+    "date_source": "2026-12-17",
+    "verifiee": true,
+    "demonstration_realisable": true,
+    "score": 49,
+    "retenable": true,
+    "remarques": []
+  },
+  {
+    "titre": "Compétences MCP en disponibilité générale (Claude Code 2.1.353)",
+    "categorie": "C",
+    "scores": {
+      "viral": 3,
+      "originalite": 5,
+      "utilite": 6,
+      "curiosite": 4,
+      "partage": 3,
+      "sauvegarde": 5,
+      "demonstration": 4,
+      "actualite": 9
+    },
+    "source": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+    "date_source": "2026-12-18",
+    "verifiee": true,
+    "demonstration_realisable": false,
+    "score": 47.5,
+    "retenable": true,
+    "remarques": [
+      "pas de démonstration possible : note plafonnée à 70"
+    ]
+  },
+  {
+    "titre": "open-robotics-plugin : skills de robotique pour agents",
+    "categorie": "E",
+    "scores": {
+      "viral": 4,
+      "originalite": 6,
+      "utilite": 4,
+      "curiosite": 6,
+      "partage": 4,
+      "sauvegarde": 4,
+      "demonstration": 4,
+      "actualite": 5
+    },
+    "source": "https://github.com/eust-w/open-robotics-plugin",
+    "date_source": "2026-12-06",
+    "verifiee": true,
+    "demonstration_realisable": false,
+    "score": 46,
+    "retenable": true,
+    "remarques": [
+      "pas de démonstration possible : note plafonnée à 70"
+    ]
+  }
+]

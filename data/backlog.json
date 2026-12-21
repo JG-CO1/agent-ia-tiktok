@@ -1,6 +1,81 @@
 {
-  "mis_a_jour": "2026-12-20T13:15:54.114Z",
+  "mis_a_jour": "2026-12-21T13:15:39.675Z",
   "sujets": [
+    {
+      "id": "gh-yogurtharbour7092--mcp-claude-kit",
+      "type": "github",
+      "titre": "yogurtharbour7092/mcp-claude-kit — Official-format Agent Skills for building Model Context Protocol (MCP) servers, Claude Code subagents, Cursor rules, and Open",
+      "url": "https://github.com/yogurtharbour7092/mcp-claude-kit",
+      "date": "2026-12-21",
+      "resume": "Official-format Agent Skills for building Model Context Protocol (MCP) servers, Claude Code subagents, Cursor rules, and OpenAI Agents.",
+      "signaux": {
+        "etoiles": 265,
+        "etoiles_par_jour": 265,
+        "cree_le": "2026-12-21",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "JavaScript",
+        "sujets": "agent-skills,ai-agents,anthropic,claude,claude-code,claude-skills,cline,codex"
+      },
+      "pre_scores": {
+        "nouveaute": 5,
+        "traction": 4.85,
+        "fiabilite": 4
+      },
+      "pre_score": 4.7,
+      "premiere_vue": "2026-12-21",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-replicaclickhouse274--analytics-mcp-kit",
+      "type": "github",
+      "titre": "replicaclickhouse274/analytics-mcp-kit — Production Agent Skills for Analytics & Mcp Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).",
+      "url": "https://github.com/replicaclickhouse274/analytics-mcp-kit",
+      "date": "2026-12-21",
+      "resume": "Production Agent Skills for Analytics & Mcp Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).",
+      "signaux": {
+        "etoiles": 265,
+        "etoiles_par_jour": 265,
+        "cree_le": "2026-12-21",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "JavaScript",
+        "sujets": "agent-skills,ai-agents,analytics,anthropic,axum-error-handling,axum-websockets-chat,claude-code,claude-skills"
+      },
+      "pre_scores": {
+        "nouveaute": 5,
+        "traction": 4.85,
+        "fiabilite": 4
+      },
+      "pre_score": 4.7,
+      "premiere_vue": "2026-12-21",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-schedulergasket--foundry-mcp-builder-kit",
+      "type": "github",
+      "titre": "schedulergasket/foundry-mcp-builder-kit — Production Agent Skills for Foundry & Mcp Builder Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).",
+      "url": "https://github.com/schedulergasket/foundry-mcp-builder-kit",
+      "date": "2026-12-21",
+      "resume": "Production Agent Skills for Foundry & Mcp Builder Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).",
+      "signaux": {
+        "etoiles": 265,
+        "etoiles_par_jour": 265,
+        "cree_le": "2026-12-21",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "JavaScript",
+        "sujets": "agent-skills,ai-agents,anthropic,claude-code,claude-skills,cline,codex,cursor"
+      },
+      "pre_scores": {
+        "nouveaute": 5,
+        "traction": 4.85,
+        "fiabilite": 4
+      },
+      "pre_score": 4.7,
+      "premiere_vue": "2026-12-21",
+      "statut": "nouveau"
+    },
     {
       "id": "rn-2026-11-12-november-9-2026-november-5-2026",
       "type": "release_note",
@@ -47,8 +122,8 @@
       "date": "2026-12-16",
       "resume": "PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex",
       "signaux": {
-        "etoiles": 974,
-        "etoiles_par_jour": 267.4,
+        "etoiles": 1035,
+        "etoiles_par_jour": 222.9,
         "cree_le": "2026-12-16",
         "pousse_le": "2026-12-16",
         "licence": "Apache-2.0",
@@ -147,10 +222,10 @@
       "date": "2026-12-14",
       "resume": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
       "signaux": {
-        "etoiles": 1701,
-        "etoiles_par_jour": 290.2,
+        "etoiles": 1929,
+        "etoiles_par_jour": 281.1,
         "cree_le": "2026-12-14",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai-agents,ai-video,claude-code,codex,deepseek,deepseek-harness,dramabox"
@@ -162,31 +237,6 @@
       },
       "pre_score": 4.55,
       "premiere_vue": "2026-12-17",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-icodehq--icode-dive",
-      "type": "github",
-      "titre": "icodehq/icode-dive — Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CL",
-      "url": "https://github.com/icodehq/icode-dive",
-      "date": "2026-12-15",
-      "resume": "Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi.",
-      "signaux": {
-        "etoiles": 563,
-        "etoiles_par_jour": 132.5,
-        "cree_le": "2026-12-15",
-        "pousse_le": "2026-12-19",
-        "licence": "Apache-2.0",
-        "langage": "Go",
-        "sujets": "chatgpt,claude-code,codex,computer-use,desktop-agent,desktop-automation,electron,gemini-live"
-      },
-      "pre_scores": {
-        "nouveaute": 4.5,
-        "traction": 4.81,
-        "fiabilite": 4
-      },
-      "pre_score": 4.48,
-      "premiere_vue": "2026-12-18",
       "statut": "nouveau"
     },
     {
@@ -386,25 +436,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "rn-2026-12-14-the-plugins-api-is-out-of-beta-and-no-lo",
-      "type": "release_note",
-      "titre": "The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header.",
-      "url": "https://platform.claude.com/docs/en/release-notes/overview",
-      "date": "2026-12-14",
-      "resume": "The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header. A request without the header must include a valid anthropic-version header. Its response has content_scan.reason values with underscores in place of hyphens, such as credential_exposure for credential-exposure . SDK and ant CLI releases that send the header get hyphens, so check code that compares these values before you upgrade. Claude Enterprise organizations can use the API to inventory their plugins, publish new versions from their own pipelines, and control who",
-      "signaux": {
-        "source": "Claude Platform release notes"
-      },
-      "pre_scores": {
-        "nouveaute": 4.5,
-        "traction": 4,
-        "fiabilite": 5
-      },
-      "pre_score": 4.45,
-      "premiere_vue": "2026-12-17",
-      "statut": "nouveau"
-    },
-    {
       "id": "news-policy-principles-embedded-evaluators",
       "type": "anthropic_news",
       "titre": "principles for embedding independent evaluators in frontier AI companies",
@@ -424,6 +455,31 @@
       "statut": "nouveau"
     },
     {
+      "id": "gh-icodehq--icode-dive",
+      "type": "github",
+      "titre": "icodehq/icode-dive — Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CL",
+      "url": "https://github.com/icodehq/icode-dive",
+      "date": "2026-12-15",
+      "resume": "Open-source alternative to OpenAI Skydive: voice-first, local-first computer-use harness with agent voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi.",
+      "signaux": {
+        "etoiles": 576,
+        "etoiles_par_jour": 92.2,
+        "cree_le": "2026-12-15",
+        "pousse_le": "2026-12-21",
+        "licence": "Apache-2.0",
+        "langage": "Go",
+        "sujets": "chatgpt,claude-code,codex,computer-use,desktop-agent,desktop-automation,electron,gemini-live"
+      },
+      "pre_scores": {
+        "nouveaute": 4.5,
+        "traction": 4.65,
+        "fiabilite": 4
+      },
+      "pre_score": 4.43,
+      "premiere_vue": "2026-12-18",
+      "statut": "nouveau"
+    },
+    {
       "id": "gh-prithvi-web--cinematic-city-blender",
       "type": "github",
       "titre": "Prithvi-Web/cinematic-city-blender — A 10 second 8K film of Manhattan, built entirely with code in Blender. With the full guide, the source, and the Claude Code",
@@ -431,8 +487,8 @@
       "date": "2026-12-16",
       "resume": "A 10 second 8K film of Manhattan, built entirely with code in Blender. With the full guide, the source, and the Claude Code skill that makes more like it.",
       "signaux": {
-        "etoiles": 413,
-        "etoiles_par_jour": 95.3,
+        "etoiles": 466,
+        "etoiles_par_jour": 87.4,
         "cree_le": "2026-12-16",
         "pousse_le": "2026-12-16",
         "licence": "MIT",
@@ -454,10 +510,10 @@
       "titre": "MIT + NO CLAUDE License (MITNC-1.0)",
       "url": "https://github.com/the-shop/mitnc",
       "date": "2026-12-19",
-      "resume": "1979 points, 460 commentaires sur Hacker News",
+      "resume": "2127 points, 514 commentaires sur Hacker News",
       "signaux": {
-        "points": 1979,
-        "commentaires": 460,
+        "points": 2127,
+        "commentaires": 514,
         "discussion": "https://news.ycombinator.com/item?id=50966598"
       },
       "pre_scores": {
@@ -475,10 +531,10 @@
       "titre": "Don't pay Claude API rates",
       "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
       "date": "2026-12-19",
-      "resume": "833 points, 387 commentaires sur Hacker News",
+      "resume": "979 points, 443 commentaires sur Hacker News",
       "signaux": {
-        "points": 833,
-        "commentaires": 387,
+        "points": 979,
+        "commentaires": 443,
         "discussion": "https://news.ycombinator.com/item?id=50971112"
       },
       "pre_scores": {
@@ -498,8 +554,8 @@
       "date": "2026-12-12",
       "resume": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
       "signaux": {
-        "etoiles": 1208,
-        "etoiles_par_jour": 147,
+        "etoiles": 1252,
+        "etoiles_par_jour": 135.8,
         "cree_le": "2026-12-12",
         "pousse_le": "2026-12-12",
         "licence": "MIT",
@@ -523,10 +579,10 @@
       "date": "2026-12-08",
       "resume": "Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture venues — blind peer-anchored ranking, local Web GUI, and Codex/Claude/Gemini Agent Skill.",
       "signaux": {
-        "etoiles": 1461,
-        "etoiles_par_jour": 119.7,
+        "etoiles": 1539,
+        "etoiles_par_jour": 116.5,
         "cree_le": "2026-12-08",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Python",
         "sujets": "academic-writing,agent-skill,calibration,iclr,llm-evaluation,neurips,peer-review,research-tools"
@@ -566,6 +622,27 @@
       "statut": "nouveau"
     },
     {
+      "id": "hn-50984048",
+      "type": "hacker_news",
+      "titre": "Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+      "date": "2026-12-21",
+      "resume": "555 points, 122 commentaires sur Hacker News",
+      "signaux": {
+        "points": 555,
+        "commentaires": 122,
+        "discussion": "https://news.ycombinator.com/item?id=50984048"
+      },
+      "pre_scores": {
+        "nouveaute": 5,
+        "traction": 4.939727369620818,
+        "fiabilite": 2.5
+      },
+      "pre_score": 4.35,
+      "premiere_vue": "2026-12-21",
+      "statut": "nouveau"
+    },
+    {
       "id": "gh-hejingzhouai--geminidock",
       "type": "github",
       "titre": "hejingzhouai/geminidock — GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.a",
@@ -573,20 +650,20 @@
       "date": "2026-12-12",
       "resume": "GeminiDock：把 macOS 本机 Gemini.app（任务模式）变成纯后台、零弹窗的 CLI 与 MCP 子代理，供 Antigravity / Codex / Claude Code / Cursor 直接调用 | Turn macOS Gemini.app into a zero-popup background subagent via MCP & CLI",
       "signaux": {
-        "etoiles": 930,
-        "etoiles_par_jour": 110.8,
+        "etoiles": 950,
+        "etoiles_par_jour": 101.2,
         "cree_le": "2026-12-12",
-        "pousse_le": "2026-12-18",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Python",
         "sujets": "ai-coding,antigravity,claude-code,codex,cursor,gemini,geminidock,macos"
       },
       "pre_scores": {
         "nouveaute": 4,
-        "traction": 4.93,
+        "traction": 4.89,
         "fiabilite": 4
       },
-      "pre_score": 4.33,
+      "pre_score": 4.31,
       "premiere_vue": "2026-12-12",
       "statut": "nouveau"
     },
@@ -598,8 +675,8 @@
       "date": "2026-12-09",
       "resume": "One icon skill for Claude Code, Codex, and Cursor. Match your app's icons or draw crisp custom sets from scratch.",
       "signaux": {
-        "etoiles": 1040,
-        "etoiles_par_jour": 98.2,
+        "etoiles": 1060,
+        "etoiles_par_jour": 91.5,
         "cree_le": "2026-12-09",
         "pousse_le": "2026-12-09",
         "licence": "MIT",
@@ -608,11 +685,36 @@
       },
       "pre_scores": {
         "nouveaute": 4,
-        "traction": 4.91,
+        "traction": 4.89,
         "fiabilite": 4
       },
-      "pre_score": 4.32,
+      "pre_score": 4.31,
       "premiere_vue": "2026-12-11",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-ndragun92--gamedev-craft",
+      "type": "github",
+      "titre": "ndragun92/gamedev-craft — Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Compatible with ",
+      "url": "https://github.com/ndragun92/gamedev-craft",
+      "date": "2026-12-17",
+      "resume": "Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Compatible with Claude Code, Codex and other AI agents.",
+      "signaux": {
+        "etoiles": 290,
+        "etoiles_par_jour": 78.6,
+        "cree_le": "2026-12-17",
+        "pousse_le": "2026-12-19",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "agent-skills,ai-agents,claude-code,codex,coding-agents,game-design,game-development,game-feel"
+      },
+      "pre_scores": {
+        "nouveaute": 4.5,
+        "traction": 4.31,
+        "fiabilite": 4
+      },
+      "pre_score": 4.31,
+      "premiere_vue": "2026-12-21",
       "statut": "nouveau"
     },
     {
@@ -623,8 +725,8 @@
       "date": "2026-12-18",
       "resume": "关键词：AI 中转 · API 中转 · GPT 中转 · 大模型 API 排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转站 · AI中转站 · AI中转站攻略 · 满血AI中转站 · 国内用户使用GPT · 国内AI中转站 · OpenAI API Proxy 排行 · Claude API 中转 · Claude Code 中转 · Codex 中转 · Codex API 中转 · 国内无法支付 OpenAI API 怎么办 · 找 ChatGPT API 优惠 · GPT API 便宜用法 · 全球AI中转站排行榜 · 海外AI中转站推荐 · 国内好用的AI中转站 · ",
       "signaux": {
-        "etoiles": 744,
-        "etoiles_par_jour": 342.5,
+        "etoiles": 894,
+        "etoiles_par_jour": 281.8,
         "cree_le": "2026-12-18",
         "pousse_le": "2026-12-19",
         "licence": null,
@@ -648,20 +750,20 @@
       "date": "2026-12-07",
       "resume": "Watch Claude Code and Codex edit your code live in VS Code: every edit replayed, one group per prompt.",
       "signaux": {
-        "etoiles": 1042,
-        "etoiles_par_jour": 81.4,
+        "etoiles": 1124,
+        "etoiles_par_jour": 81.5,
         "cree_le": "2026-12-07",
-        "pousse_le": "2026-12-19",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Rust",
         "sujets": "ai-agents,ai-coding,claude-code,codex,coding-agents,developer-tools,rust,vscode"
       },
       "pre_scores": {
         "nouveaute": 4,
-        "traction": 4.82,
+        "traction": 4.85,
         "fiabilite": 4
       },
-      "pre_score": 4.29,
+      "pre_score": 4.3,
       "premiere_vue": "2026-12-17",
       "statut": "nouveau"
     },
@@ -786,22 +888,21 @@
       "statut": "nouveau"
     },
     {
-      "id": "cc-2.1.347",
-      "type": "changelog_claude_code",
-      "titre": "Claude Code 2.1.347 : Added `/eval-builder` (beta on paid Claude plans) to test `/code-review` on your past pull requests and see if",
-      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "id": "rn-2026-12-14-the-plugins-api-is-out-of-beta-and-no-lo",
+      "type": "release_note",
+      "titre": "The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header.",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
       "date": "2026-12-14",
-      "resume": "Added `/eval-builder` (beta on paid Claude plans) to test `/code-review` on your past pull requests and see if a `REVIEW.md` change helps • Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press `ctrl+x y` to always allow it or `ctrl+x o` to allow it once • Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out) • Added a check on macOS, Linux and WSL that refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder • Added `/desktop` and `claude --desktop` for people signed in with an API key or a Console account; `/desktop` asks before it copies your session to Claude Desktop • Added company sign-in through device manag",
+      "resume": "The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header. A request without the header must include a valid anthropic-version header. Its response has content_scan.reason values with underscores in place of hyphens, such as credential_exposure for credential-exposure . SDK and ant CLI releases that send the header get hyphens, so check code that compares these values before you upgrade. Claude Enterprise organizations can use the API to inventory their plugins, publish new versions from their own pipelines, and control who",
       "signaux": {
-        "version": "2.1.347",
-        "nb_changements": 12
+        "source": "Claude Platform release notes"
       },
       "pre_scores": {
-        "nouveaute": 4.5,
-        "traction": 3.5,
+        "nouveaute": 4,
+        "traction": 4,
         "fiabilite": 5
       },
-      "pre_score": 4.28,
+      "pre_score": 4.25,
       "premiere_vue": "2026-12-17",
       "statut": "nouveau"
     },
@@ -813,8 +914,8 @@
       "date": "2026-12-07",
       "resume": "Claude Code plugin: see a codebase as nested boxes, and what changed",
       "signaux": {
-        "etoiles": 927,
-        "etoiles_par_jour": 72.1,
+        "etoiles": 949,
+        "etoiles_par_jour": 68.5,
         "cree_le": "2026-12-07",
         "pousse_le": "2026-12-19",
         "licence": "MIT",
@@ -823,7 +924,7 @@
       },
       "pre_scores": {
         "nouveaute": 4,
-        "traction": 4.72,
+        "traction": 4.71,
         "fiabilite": 4
       },
       "pre_score": 4.25,
@@ -1311,10 +1412,10 @@
       "titre": "Claude Conjectures",
       "url": "https://www.anthropic.com/conjectures",
       "date": "2026-12-17",
-      "resume": "673 points, 408 commentaires sur Hacker News",
+      "resume": "675 points, 410 commentaires sur Hacker News",
       "signaux": {
-        "points": 673,
-        "commentaires": 408,
+        "points": 675,
+        "commentaires": 410,
         "discussion": "https://news.ycombinator.com/item?id=50938868"
       },
       "pre_scores": {
@@ -1332,10 +1433,10 @@
       "titre": "I don't want your Claude output",
       "url": "https://news.ycombinator.com/item?id=50927814",
       "date": "2026-12-16",
-      "resume": "1904 points, 846 commentaires sur Hacker News",
+      "resume": "1916 points, 849 commentaires sur Hacker News",
       "signaux": {
-        "points": 1904,
-        "commentaires": 846,
+        "points": 1916,
+        "commentaires": 849,
         "discussion": "https://news.ycombinator.com/item?id=50927814"
       },
       "pre_scores": {
@@ -1516,6 +1617,27 @@
       "statut": "nouveau"
     },
     {
+      "id": "hn-50970379",
+      "type": "hacker_news",
+      "titre": "Cancel Claude and Keep AI Research Open",
+      "url": "https://dumpclaude.com/",
+      "date": "2026-12-19",
+      "resume": "284 points, 63 commentaires sur Hacker News",
+      "signaux": {
+        "points": 284,
+        "commentaires": 63,
+        "discussion": "https://news.ycombinator.com/item?id=50970379"
+      },
+      "pre_scores": {
+        "nouveaute": 5,
+        "traction": 4.415973012084668,
+        "fiabilite": 2.5
+      },
+      "pre_score": 4.17,
+      "premiere_vue": "2026-12-20",
+      "statut": "nouveau"
+    },
+    {
       "id": "gh-doorlessai--explainer-video",
       "type": "github",
       "titre": "doorlessai/explainer-video — Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.",
@@ -1523,8 +1645,8 @@
       "date": "2026-12-06",
       "resume": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
       "signaux": {
-        "etoiles": 4178,
-        "etoiles_par_jour": 296.9,
+        "etoiles": 4787,
+        "etoiles_par_jour": 317.6,
         "cree_le": "2026-12-06",
         "pousse_le": "2026-12-20",
         "licence": "MIT",
@@ -1569,10 +1691,10 @@
       "date": "2026-11-25",
       "resume": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
       "signaux": {
-        "etoiles": 7306,
-        "etoiles_par_jour": 290.9,
+        "etoiles": 7375,
+        "etoiles_par_jour": 282.4,
         "cree_le": "2026-11-25",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai-agents,ai-game-generator,claude-code,codex,deepseek,deepseek-harness,dsh"
@@ -1644,10 +1766,10 @@
       "date": "2026-04-14",
       "resume": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
       "signaux": {
-        "etoiles": 505251,
-        "etoiles_par_jour": 2016.8,
+        "etoiles": 506298,
+        "etoiles_par_jour": 2013,
         "cree_le": "2026-04-14",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai,android,claude-code,cli,cpp,dsh-plugin,html"
@@ -1669,10 +1791,10 @@
       "date": "2025-08-04",
       "resume": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
       "signaux": {
-        "etoiles": 162707,
-        "etoiles_par_jour": 323.5,
+        "etoiles": 162932,
+        "etoiles_par_jour": 323.3,
         "cree_le": "2025-08-04",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Rust",
         "sujets": "ai-tools,claude-code,codex,deepseek-harness,desktop-app,grok,grokbuild,hermes"
@@ -1694,10 +1816,10 @@
       "date": "2026-03-17",
       "resume": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
       "signaux": {
-        "etoiles": 198009,
-        "etoiles_par_jour": 711.2,
+        "etoiles": 201160,
+        "etoiles_par_jour": 720,
         "cree_le": "2026-03-17",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "ade,agent-ide,ai-agents,automation,bot,claude-code,codex,ghostty"
@@ -1719,10 +1841,10 @@
       "date": "2025-08-31",
       "resume": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
       "signaux": {
-        "etoiles": 123536,
-        "etoiles_par_jour": 259.7,
+        "etoiles": 123681,
+        "etoiles_par_jour": 259.5,
         "cree_le": "2025-08-31",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "TypeScript",
         "sujets": "ai,ai-agents,ai-memory,anthropic,artificial-intelligence,chromadb,claude,claude-agent-sdk"
@@ -1744,10 +1866,10 @@
       "date": "2026-03-02",
       "resume": "The open-source app everyone uses to manage agents at work",
       "signaux": {
-        "etoiles": 123210,
-        "etoiles_par_jour": 420.6,
+        "etoiles": 123451,
+        "etoiles_par_jour": 420,
         "cree_le": "2026-03-02",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "acpx,agent-orchestration,agent-skills,agentic-ai,ai-agents,ai-engineering,ai-governance,ai-tools"
@@ -1769,10 +1891,10 @@
       "date": "2025-06-07",
       "resume": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
       "signaux": {
-        "etoiles": 107833,
-        "etoiles_par_jour": 192.1,
+        "etoiles": 107996,
+        "etoiles_par_jour": 192,
         "cree_le": "2025-06-07",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Rust",
         "sujets": "claude,claude-code,esp32,firmware,home-assistant,home-automation,iot,mcp"
@@ -1789,15 +1911,15 @@
     {
       "id": "gh-cheaper-inference--omniroute",
       "type": "github",
-      "titre": "cheaper-inference/OmniRoute — ~11.8B free tokens a month. 540 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, qu",
+      "titre": "cheaper-inference/OmniRoute — ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, qu",
       "url": "https://github.com/cheaper-inference/OmniRoute",
       "date": "2026-02-13",
-      "resume": "~11.8B free tokens a month. 540 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+      "resume": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
       "signaux": {
-        "etoiles": 95163,
-        "etoiles_par_jour": 307,
+        "etoiles": 95372,
+        "etoiles_par_jour": 306.6,
         "cree_le": "2026-02-13",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "a2a,ai-agents,ai-gateway,anthropic,claude,claude-code,cline,codex"
@@ -1839,15 +1961,15 @@
     {
       "id": "gh-heygen-com--hyperframes",
       "type": "github",
-      "titre": "heygen-com/hyperframes — Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Writ",
+      "titre": "heygen-com/hyperframes — Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HT",
       "url": "https://github.com/heygen-com/hyperframes",
       "date": "2026-03-10",
-      "resume": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "resume": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
       "signaux": {
-        "etoiles": 110814,
-        "etoiles_par_jour": 388.2,
+        "etoiles": 111365,
+        "etoiles_par_jour": 388.7,
         "cree_le": "2026-03-10",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai,ai-agents,ai-video,ai-video-editor,animation,claude-code,ffmpeg"
@@ -1869,10 +1991,10 @@
       "date": "2026-04-04",
       "resume": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors an ATS-friendly resume and cover letter, preps interviews and tracks applications. You press Submit. Runs locally in Claude Code, Codex and other AI CLIs.",
       "signaux": {
-        "etoiles": 89616,
-        "etoiles_par_jour": 345,
+        "etoiles": 89799,
+        "etoiles_par_jour": 344.3,
         "cree_le": "2026-04-04",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "JavaScript",
         "sujets": "agent-skills,ai-agent,ai-job-search,ats,career-ops,claude-code,claude-code-plugin,claude-plugin"
@@ -1919,10 +2041,10 @@
       "date": "2025-11-16",
       "resume": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "signaux": {
-        "etoiles": 128721,
-        "etoiles_par_jour": 322.2,
+        "etoiles": 129097,
+        "etoiles_par_jour": 322.4,
         "cree_le": "2025-11-16",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "Rust",
         "sujets": "agent-skills,ai,anti-slop,design,slop"
@@ -1944,10 +2066,10 @@
       "date": "2026-04-28",
       "resume": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
       "signaux": {
-        "etoiles": 112879,
-        "etoiles_par_jour": 477.6,
+        "etoiles": 112983,
+        "etoiles_par_jour": 476,
         "cree_le": "2026-04-28",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai-design,byok,claude-code-for-design,claude-design,codex-design,cursor-design,deepseek"
@@ -1969,10 +2091,10 @@
       "date": "2024-05-24",
       "resume": "Your AI workspace for models, agents, and productivity.",
       "signaux": {
-        "etoiles": 54562,
+        "etoiles": 54663,
         "etoiles_par_jour": 58.1,
         "cree_le": "2024-05-24",
-        "pousse_le": "2026-12-19",
+        "pousse_le": "2026-12-21",
         "licence": "AGPL-3.0",
         "langage": "TypeScript",
         "sujets": "agent-skills,agent-workspace,agentic-workspace,ai-agents,ai-models,ai-productivity,ai-workspace,computer-use"
@@ -2044,10 +2166,10 @@
       "date": "2026-01-31",
       "resume": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.",
       "signaux": {
-        "etoiles": 31322,
-        "etoiles_par_jour": 97,
+        "etoiles": 31334,
+        "etoiles_par_jour": 96.7,
         "cree_le": "2026-01-31",
-        "pousse_le": "2026-12-19",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "ai-agents,ai-assistant,claude-code,claude-skills,codex,cursor,docker,openclaw"
@@ -2094,10 +2216,10 @@
       "date": "2025-11-30",
       "resume": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
       "signaux": {
-        "etoiles": 165889,
+        "etoiles": 166306,
         "etoiles_par_jour": 430.8,
         "cree_le": "2025-11-30",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Python",
         "sujets": "ai-skills,antigravity,claude,claude-code,codex,command-line,copilot,cursor-ai"
@@ -2119,10 +2241,10 @@
       "date": "2026-01-23",
       "resume": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
       "signaux": {
-        "etoiles": 86033,
-        "etoiles_par_jour": 260.2,
+        "etoiles": 86359,
+        "etoiles_par_jour": 260.4,
         "cree_le": "2026-01-23",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Python",
         "sujets": "agent-skills,ai-agents,artificial-intelligence,automation,claude-code,claude-code-plugin,claude-code-skills,claude-skills"
@@ -2139,15 +2261,15 @@
     {
       "id": "gh-elementalsouls--claude-bughunter",
       "type": "github",
-      "titre": "elementalsouls/Claude-BugHunter — A Claude Code skill bundle for bug hunting and external red-team work - 87 skills, 17 slash commands, 681 disclosed-report pat",
+      "titre": "elementalsouls/Claude-BugHunter — A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report pat",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "date": "2026-05-05",
-      "resume": "A Claude Code skill bundle for bug hunting and external red-team work - 87 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "resume": "A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
       "signaux": {
-        "etoiles": 39809,
-        "etoiles_par_jour": 173.8,
+        "etoiles": 40082,
+        "etoiles_par_jour": 174.2,
         "cree_le": "2026-05-05",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Python",
         "sujets": "ai-security,anthropic,application-security,bug-bounty,bugbounty,bugcrowd,claude,claude-code"
@@ -2169,8 +2291,8 @@
       "date": "2026-09-13",
       "resume": "Open-source plugin for designing and reviewing software with agents",
       "signaux": {
-        "etoiles": 27717,
-        "etoiles_par_jour": 283.2,
+        "etoiles": 27800,
+        "etoiles_par_jour": 281.2,
         "cree_le": "2026-09-13",
         "pousse_le": "2026-12-20",
         "licence": "Apache-2.0",
@@ -2194,10 +2316,10 @@
       "date": "2026-03-11",
       "resume": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
       "signaux": {
-        "etoiles": 145076,
-        "etoiles_par_jour": 511.4,
+        "etoiles": 145217,
+        "etoiles_par_jour": 510.1,
         "cree_le": "2026-03-11",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai-agents,claude-code,code-review,codex"
@@ -2219,10 +2341,10 @@
       "date": "2026-02-08",
       "resume": "The best way to control Claude Code, Codex and more from any computer or phone",
       "signaux": {
-        "etoiles": 106205,
-        "etoiles_par_jour": 337.6,
+        "etoiles": 107214,
+        "etoiles_par_jour": 339.8,
         "cree_le": "2026-02-08",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "agent-orchestration,agents,ai,chatgpt,claude,claude-code,code,vibe-coding"
@@ -2287,31 +2409,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-othmanadi--planning-with-files",
-      "type": "github",
-      "titre": "OthmanAdi/planning-with-files — Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel ta",
-      "url": "https://github.com/OthmanAdi/planning-with-files",
-      "date": "2026-01-03",
-      "resume": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.",
-      "signaux": {
-        "etoiles": 28690,
-        "etoiles_par_jour": 81.7,
-        "cree_le": "2026-01-03",
-        "pousse_le": "2026-12-19",
-        "licence": "MIT",
-        "langage": "Shell",
-        "sujets": "agent-skills,autonomous-agents,claude,claude-code,claude-code-skills,claude-skills,codex,coding-agent"
-      },
-      "pre_scores": {
-        "nouveaute": 3.5,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 4.15,
-      "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
       "id": "gh-jeffallan--claude-skills",
       "type": "github",
       "titre": "Jeffallan/claude-skills — 71 Specialized Skills for Full-Stack Developers. Transform Claude Code into your expert pair programmer.",
@@ -2344,10 +2441,10 @@
       "date": "2026-04-15",
       "resume": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
       "signaux": {
-        "etoiles": 112579,
-        "etoiles_par_jour": 451.5,
+        "etoiles": 112903,
+        "etoiles_par_jour": 451,
         "cree_le": "2026-04-15",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "JavaScript",
         "sujets": "agent-skills,ai-agents,architecture-diagram,claude-code,claude-skills,code-analysis,codex,coding-agents"
@@ -2369,8 +2466,8 @@
       "date": "2026-04-16",
       "resume": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
       "signaux": {
-        "etoiles": 83126,
-        "etoiles_par_jour": 335.5,
+        "etoiles": 83334,
+        "etoiles_par_jour": 334.9,
         "cree_le": "2026-04-16",
         "pousse_le": "2026-12-19",
         "licence": "MIT",
@@ -2494,10 +2591,10 @@
       "date": "2026-05-18",
       "resume": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
       "signaux": {
-        "etoiles": 59692,
-        "etoiles_par_jour": 275.8,
+        "etoiles": 59745,
+        "etoiles_par_jour": 274.7,
         "cree_le": "2026-05-18",
-        "pousse_le": "2026-12-19",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "Go",
         "sujets": "agent,agent-skills,code-review,code-review-assistant,harness,repository-level-context"
@@ -2544,10 +2641,10 @@
       "date": "2026-02-19",
       "resume": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "signaux": {
-        "etoiles": 131523,
-        "etoiles_par_jour": 433.1,
+        "etoiles": 131908,
+        "etoiles_par_jour": 433,
         "cree_le": "2026-02-19",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "JavaScript",
         "sujets": "agent-skills,ai-agents,anti-slop,claude-code,codex,cursor,design-system,frontend"
@@ -2594,10 +2691,10 @@
       "date": "2026-07-19",
       "resume": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.",
       "signaux": {
-        "etoiles": 28050,
-        "etoiles_par_jour": 182.1,
+        "etoiles": 28198,
+        "etoiles_par_jour": 181.8,
         "cree_le": "2026-07-19",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "Apache-2.0",
         "langage": "TypeScript",
         "sujets": "agent-skills,ai-agents,ai-video,claude-code,claude-code-skills,claude-skills,codex,motion-design"
@@ -2619,10 +2716,10 @@
       "date": "2026-01-18",
       "resume": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
       "signaux": {
-        "etoiles": 325462,
-        "etoiles_par_jour": 967.1,
+        "etoiles": 326033,
+        "etoiles_par_jour": 966,
         "cree_le": "2026-01-18",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "JavaScript",
         "sujets": "ai-agents,anthropic,claude,claude-code,developer-tools,llm,mcp,productivity"
@@ -2669,10 +2766,10 @@
       "date": "2026-03-15",
       "resume": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
       "signaux": {
-        "etoiles": 97128,
-        "etoiles_par_jour": 346.3,
+        "etoiles": 97247,
+        "etoiles_par_jour": 345.5,
         "cree_le": "2026-03-15",
-        "pousse_le": "2026-12-19",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "TypeScript",
         "sujets": "antigravity-skills,business-knowledge,claude-code,claude-skills,codebase-analysis,codex,codex-skills,developer-tools-ai-agent"
@@ -2719,8 +2816,8 @@
       "date": "2026-01-18",
       "resume": "Agent skill that removes signs of AI-generated writing from text",
       "signaux": {
-        "etoiles": 82696,
-        "etoiles_par_jour": 245.9,
+        "etoiles": 83129,
+        "etoiles_par_jour": 246.4,
         "cree_le": "2026-01-18",
         "pousse_le": "2026-12-19",
         "licence": "MIT",
@@ -2744,8 +2841,8 @@
       "date": "2026-02-15",
       "resume": "Production-grade engineering skills for AI coding agents.",
       "signaux": {
-        "etoiles": 125861,
-        "etoiles_par_jour": 409,
+        "etoiles": 126027,
+        "etoiles_par_jour": 408.2,
         "cree_le": "2026-02-15",
         "pousse_le": "2026-12-19",
         "licence": "MIT",
@@ -2787,24 +2884,203 @@
       "statut": "nouveau"
     },
     {
-      "id": "hn-50970379",
-      "type": "hacker_news",
-      "titre": "Cancel Claude and Keep AI Research Open",
-      "url": "https://dumpclaude.com/",
-      "date": "2026-12-19",
-      "resume": "265 points, 63 commentaires sur Hacker News",
+      "id": "gh-graphify-labs--graphify",
+      "type": "github",
+      "titre": "Graphify-Labs/graphify — Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, ",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "date": "2026-04-03",
+      "resume": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
       "signaux": {
-        "points": 265,
-        "commentaires": 63,
-        "discussion": "https://news.ycombinator.com/item?id=50970379"
+        "etoiles": 163435,
+        "etoiles_par_jour": 624.1,
+        "cree_le": "2026-04-03",
+        "pousse_le": "2026-12-20",
+        "licence": "Apache-2.0",
+        "langage": "Python",
+        "sujets": "ai-agents,antigravity,ast,claude-code,code-analysis,code-search,codex,cursor"
       },
       "pre_scores": {
-        "nouveaute": 5,
-        "traction": 4.361842573086254,
-        "fiabilite": 2.5
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
       },
       "pre_score": 4.15,
-      "premiere_vue": "2026-12-20",
+      "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-wshobson--agents",
+      "type": "github",
+      "titre": "wshobson/agents — Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in M",
+      "url": "https://github.com/wshobson/agents",
+      "date": "2025-07-24",
+      "resume": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
+      "signaux": {
+        "etoiles": 43998,
+        "etoiles_par_jour": 85.5,
+        "cree_le": "2025-07-24",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "agent-skills,agentic-ai,ai-agents,anthropic,antigravity,claude,claude-code,claude-code-marketplace"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-voltagent--claude-code-skills",
+      "type": "github",
+      "titre": "VoltAgent/claude-code-skills — Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude ",
+      "url": "https://github.com/VoltAgent/claude-code-skills",
+      "date": "2025-10-28",
+      "resume": "Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor, and more.",
+      "signaux": {
+        "etoiles": 38396,
+        "etoiles_par_jour": 91.6,
+        "cree_le": "2025-10-28",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": null,
+        "sujets": "agent-skills,ai-agents,awesome-list,claude-code,claude-code-skills,claude-skills,codex,codex-skills"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-12-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-teng-lin--notebooklm-py",
+      "type": "github",
+      "titre": "teng-lin/notebooklm-py — Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including ca",
+      "url": "https://github.com/teng-lin/notebooklm-py",
+      "date": "2026-01-07",
+      "resume": "Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
+      "signaux": {
+        "etoiles": 20629,
+        "etoiles_par_jour": 59.3,
+        "cree_le": "2026-01-07",
+        "pousse_le": "2026-12-20",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "agentic-skill,claude-skills,gemini-notebook,gemini-notebook-api,gemini-notebook-skill,google-notebooklm,notebooklm,notebooklm-api"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-k-dense-ai--scientific-agent-skills",
+      "type": "github",
+      "titre": "K-Dense-AI/scientific-agent-skills — Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "date": "2025-10-19",
+      "resume": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medicine, and drug discovery. Compatible with Cursor, Claude Code, Codex, Pi, Antigravity, and the open Agent Skills standard.",
+      "signaux": {
+        "etoiles": 61196,
+        "etoiles_par_jour": 143.1,
+        "cree_le": "2025-10-19",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "agent-skills,ai-scientist,bioinformatics,chemoinformatics,claude,claude-skills,claudecode,clinical-research"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-panniantong--agent-reach",
+      "type": "github",
+      "titre": "Panniantong/Agent-Reach — Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, z",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "date": "2026-02-24",
+      "resume": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "signaux": {
+        "etoiles": 122637,
+        "etoiles_par_jour": 408.2,
+        "cree_le": "2026-02-24",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "agent-infrastructure,ai-agent,ai-search,automation,bilibili,claude-code,cli,cursor"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-alchaincyf--huashu-design",
+      "type": "github",
+      "titre": "alchaincyf/huashu-design — Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "date": "2026-04-19",
+      "resume": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
+      "signaux": {
+        "etoiles": 32638,
+        "etoiles_par_jour": 132.7,
+        "cree_le": "2026-04-19",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "HTML",
+        "sujets": "agent-skills,ai-design,animation,claude-code,claude-code-skills,claude-skills,codex,cursor"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-alchaincyf--nuwa-skill",
+      "type": "github",
+      "titre": "alchaincyf/nuwa-skill — 你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
+      "url": "https://github.com/alchaincyf/nuwa-skill",
+      "date": "2026-04-05",
+      "resume": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
+      "signaux": {
+        "etoiles": 40936,
+        "etoiles_par_jour": 157.2,
+        "cree_le": "2026-04-05",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "agent-skills,ai-agents,claude-code,claude-code-skills,claude-skills,codex,cursor,decision-making"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 5,
+        "fiabilite": 4
+      },
+      "pre_score": 4.15,
+      "premiere_vue": "2026-11-13",
       "statut": "nouveau"
     },
     {
@@ -2892,6 +3168,31 @@
       "statut": "nouveau"
     },
     {
+      "id": "gh-deadinternetstudios--unslop-godot",
+      "type": "github",
+      "titre": "DeadInternetStudios/unslop-godot — Find broken GDScript and scene connections in Godot 4. Test fixes in a copy of your game with Codex, Claude Code or Cursor",
+      "url": "https://github.com/DeadInternetStudios/unslop-godot",
+      "date": "2026-12-03",
+      "resume": "Find broken GDScript and scene connections in Godot 4. Test fixes in a copy of your game with Codex, Claude Code or Cursor",
+      "signaux": {
+        "etoiles": 1348,
+        "etoiles_par_jour": 75.2,
+        "cree_le": "2026-12-03",
+        "pousse_le": "2026-12-20",
+        "licence": "MIT",
+        "langage": "JavaScript",
+        "sujets": "agent-skills,ai-agent-skills,ai-code-review,claude-code-skill,code-review,codex-skill,cursor-ai,debugging"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 4.89,
+        "fiabilite": 4
+      },
+      "pre_score": 4.11,
+      "premiere_vue": "2026-12-19",
+      "statut": "nouveau"
+    },
+    {
       "id": "hn-50826435",
       "type": "hacker_news",
       "titre": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
@@ -2952,6 +3253,26 @@
       },
       "pre_score": 4.1,
       "premiere_vue": "2026-12-03",
+      "statut": "nouveau"
+    },
+    {
+      "id": "cc-2.1.347",
+      "type": "changelog_claude_code",
+      "titre": "Claude Code 2.1.347 : Added `/eval-builder` (beta on paid Claude plans) to test `/code-review` on your past pull requests and see if",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "date": "2026-12-14",
+      "resume": "Added `/eval-builder` (beta on paid Claude plans) to test `/code-review` on your past pull requests and see if a `REVIEW.md` change helps • Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press `ctrl+x y` to always allow it or `ctrl+x o` to allow it once • Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out) • Added a check on macOS, Linux and WSL that refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder • Added `/desktop` and `claude --desktop` for people signed in with an API key or a Console account; `/desktop` asks before it copies your session to Claude Desktop • Added company sign-in through device manag",
+      "signaux": {
+        "version": "2.1.347",
+        "nb_changements": 12
+      },
+      "pre_scores": {
+        "nouveaute": 4,
+        "traction": 3.5,
+        "fiabilite": 5
+      },
+      "pre_score": 4.08,
+      "premiere_vue": "2026-12-17",
       "statut": "nouveau"
     },
     {
@@ -3402,8 +3723,8 @@
       "date": "2026-12-11",
       "resume": "AI API gateway ranking · OpenAI API reseller · Claude API relay · cheapest OpenAI API gateway · Claude API discount · AI API proxy ranking · GPT API gateway worldwide · Codex API gateway · Claude Code API relay · AI API gateway comparison · best AI API gateways · AI API provider rankings · third-party AI API providers · LLM API provider comparison ",
       "signaux": {
-        "etoiles": 997,
-        "etoiles_par_jour": 107.7,
+        "etoiles": 1064,
+        "etoiles_par_jour": 103.8,
         "cree_le": "2026-12-11",
         "pousse_le": "2026-12-14",
         "licence": null,
@@ -3412,7 +3733,7 @@
       },
       "pre_scores": {
         "nouveaute": 4,
-        "traction": 4.94,
+        "traction": 4.95,
         "fiabilite": 3
       },
       "pre_score": 4.08,
@@ -3519,17 +3840,17 @@
       "date": "2026-11-22",
       "resume": "Find the holes before someone else does. A security reviewer for your code and your AI agent: 110 rules · 9 languages · 15 lockfile formats · MCP server, Claude Code plugin and GitHub Action. 100% Rust.",
       "signaux": {
-        "etoiles": 1327,
-        "etoiles_par_jour": 47.6,
+        "etoiles": 1335,
+        "etoiles_par_jour": 46.3,
         "cree_le": "2026-11-22",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "MIT",
         "langage": "Rust",
         "sujets": "ai-agents,claude-code,claude-code-plugin,codex,cursor,devsecops,mcp,osv"
       },
       "pre_scores": {
         "nouveaute": 3.5,
-        "traction": 4.67,
+        "traction": 4.66,
         "fiabilite": 4
       },
       "pre_score": 4.03,
@@ -3562,31 +3883,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-zeeekh35k--ai-trading-agent",
-      "type": "github",
-      "titre": "zeeekh35k/ai-trading-agent — AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ tick",
-      "url": "https://github.com/zeeekh35k/ai-trading-agent",
-      "date": "2026-12-13",
-      "resume": "AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ tickers, risk-aware sizing, point-in-time backtests, MCP server for Claude Code, Cursor and Codex.",
-      "signaux": {
-        "etoiles": 295,
-        "etoiles_par_jour": 41.6,
-        "cree_le": "2026-12-13",
-        "pousse_le": "2026-12-19",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": "ai-stock-picker,ai-stock-prediction,ai-stock-scanner,ai-trading-agent,algorithmic-trading,claude-code,dow-jones,factor-model"
-      },
-      "pre_scores": {
-        "nouveaute": 4,
-        "traction": 4.02,
-        "fiabilite": 4
-      },
-      "pre_score": 4.01,
-      "premiere_vue": "2026-12-19",
-      "statut": "nouveau"
-    },
-    {
       "id": "hn-50778976",
       "type": "hacker_news",
       "titre": "I gave Claude a $100 drone and some instructions",
@@ -3605,6 +3901,31 @@
       },
       "pre_score": 4.01,
       "premiere_vue": "2026-12-06",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-zeeekh35k--ai-trading-agent",
+      "type": "github",
+      "titre": "zeeekh35k/ai-trading-agent — AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ tick",
+      "url": "https://github.com/zeeekh35k/ai-trading-agent",
+      "date": "2026-12-13",
+      "resume": "AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across 2,500+ tickers, risk-aware sizing, point-in-time backtests, MCP server for Claude Code, Cursor and Codex.",
+      "signaux": {
+        "etoiles": 295,
+        "etoiles_par_jour": 36.5,
+        "cree_le": "2026-12-13",
+        "pousse_le": "2026-12-19",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "ai-stock-picker,ai-stock-prediction,ai-stock-scanner,ai-trading-agent,algorithmic-trading,claude-code,dow-jones,factor-model"
+      },
+      "pre_scores": {
+        "nouveaute": 4,
+        "traction": 3.96,
+        "fiabilite": 4
+      },
+      "pre_score": 3.99,
+      "premiere_vue": "2026-12-19",
       "statut": "nouveau"
     },
     {
@@ -3721,20 +4042,20 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-emilkowalski--skills",
+      "id": "gh-othmanadi--planning-with-files",
       "type": "github",
-      "titre": "emilkowalski/skills — Skills for Designers and Engineers.",
-      "url": "https://github.com/emilkowalski/skills",
-      "date": "2026-03-16",
-      "resume": "Skills for Designers and Engineers.",
+      "titre": "OthmanAdi/planning-with-files — Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel ta",
+      "url": "https://github.com/OthmanAdi/planning-with-files",
+      "date": "2026-01-03",
+      "resume": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.",
       "signaux": {
-        "etoiles": 66922,
-        "etoiles_par_jour": 239.9,
-        "cree_le": "2026-03-16",
-        "pousse_le": "2026-12-17",
+        "etoiles": 28707,
+        "etoiles_par_jour": 81.5,
+        "cree_le": "2026-01-03",
+        "pousse_le": "2026-12-19",
         "licence": "MIT",
-        "langage": "Markdown",
-        "sujets": "agent-skills,animation,claude-code,codex,cursor,design-engineering"
+        "langage": "Shell",
+        "sujets": "agent-skills,autonomous-agents,claude,claude-code,claude-code-skills,claude-skills,codex,coding-agent"
       },
       "pre_scores": {
         "nouveaute": 3,
@@ -3746,20 +4067,20 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-graphify-labs--graphify",
+      "id": "gh-emilkowalski--skills",
       "type": "github",
-      "titre": "Graphify-Labs/graphify — Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, ",
-      "url": "https://github.com/Graphify-Labs/graphify",
-      "date": "2026-04-03",
-      "resume": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "titre": "emilkowalski/skills — Skills for Designers and Engineers.",
+      "url": "https://github.com/emilkowalski/skills",
+      "date": "2026-03-16",
+      "resume": "Skills for Designers and Engineers.",
       "signaux": {
-        "etoiles": 163029,
-        "etoiles_par_jour": 624.9,
-        "cree_le": "2026-04-03",
-        "pousse_le": "2026-12-18",
-        "licence": "Apache-2.0",
-        "langage": "Python",
-        "sujets": "ai-agents,antigravity,ast,claude-code,code-analysis,code-search,codex,cursor"
+        "etoiles": 67101,
+        "etoiles_par_jour": 239.7,
+        "cree_le": "2026-03-16",
+        "pousse_le": "2026-12-17",
+        "licence": "MIT",
+        "langage": "Markdown",
+        "sujets": "agent-skills,animation,claude-code,codex,cursor,design-engineering"
       },
       "pre_scores": {
         "nouveaute": 3,
@@ -3778,7 +4099,7 @@
       "date": "2026-01-15",
       "resume": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
       "signaux": {
-        "etoiles": 67347,
+        "etoiles": 67533,
         "etoiles_par_jour": 198.8,
         "cree_le": "2026-01-15",
         "pousse_le": "2026-12-17",
@@ -3803,8 +4124,8 @@
       "date": "2025-10-17",
       "resume": "Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills with automatic conflict detection",
       "signaux": {
-        "etoiles": 15532,
-        "etoiles_par_jour": 36.2,
+        "etoiles": 15538,
+        "etoiles_par_jour": 36.1,
         "cree_le": "2025-10-17",
         "pousse_le": "2026-12-16",
         "licence": "MIT",
@@ -3853,8 +4174,8 @@
       "date": "2026-04-04",
       "resume": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
       "signaux": {
-        "etoiles": 127769,
-        "etoiles_par_jour": 491.2,
+        "etoiles": 127984,
+        "etoiles_par_jour": 490.1,
         "cree_le": "2026-04-04",
         "pousse_le": "2026-12-16",
         "licence": "Apache-2.0",
@@ -3878,8 +4199,8 @@
       "date": "2026-06-16",
       "resume": "You built it. Now brag. Turn the project you just created into a short, shareable launch video with one command.",
       "signaux": {
-        "etoiles": 24568,
-        "etoiles_par_jour": 131.6,
+        "etoiles": 24631,
+        "etoiles_par_jour": 131.2,
         "cree_le": "2026-06-16",
         "pousse_le": "2026-12-16",
         "licence": "MIT",
@@ -3921,31 +4242,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-wshobson--agents",
-      "type": "github",
-      "titre": "wshobson/agents — Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in M",
-      "url": "https://github.com/wshobson/agents",
-      "date": "2025-07-24",
-      "resume": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals.",
-      "signaux": {
-        "etoiles": 43971,
-        "etoiles_par_jour": 85.6,
-        "cree_le": "2025-07-24",
-        "pousse_le": "2026-12-14",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": "agent-skills,agentic-ai,ai-agents,anthropic,antigravity,claude,claude-code,claude-code-marketplace"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
       "id": "gh-voltagent--awesome-openclaw-skills",
       "type": "github",
       "titre": "VoltAgent/awesome-openclaw-skills — The awesome collection of OpenClaw skills. 5,400+ skills filtered and categorized from the official OpenClaw Skills Registry",
@@ -3971,106 +4267,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-voltagent--claude-code-skills",
-      "type": "github",
-      "titre": "VoltAgent/claude-code-skills — Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude ",
-      "url": "https://github.com/VoltAgent/claude-code-skills",
-      "date": "2025-10-28",
-      "resume": "Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor, and more.",
-      "signaux": {
-        "etoiles": 38268,
-        "etoiles_par_jour": 91.5,
-        "cree_le": "2025-10-28",
-        "pousse_le": "2026-12-15",
-        "licence": "MIT",
-        "langage": null,
-        "sujets": "agent-skills,ai-agents,awesome-list,claude-code,claude-code-skills,claude-skills,codex,codex-skills"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-12-13",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-teng-lin--notebooklm-py",
-      "type": "github",
-      "titre": "teng-lin/notebooklm-py — Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including ca",
-      "url": "https://github.com/teng-lin/notebooklm-py",
-      "date": "2026-01-07",
-      "resume": "Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
-      "signaux": {
-        "etoiles": 20616,
-        "etoiles_par_jour": 59.6,
-        "cree_le": "2026-01-07",
-        "pousse_le": "2026-12-13",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": "agentic-skill,claude-skills,gemini-notebook,gemini-notebook-api,gemini-notebook-skill,google-notebooklm,notebooklm,notebooklm-api"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-k-dense-ai--scientific-agent-skills",
-      "type": "github",
-      "titre": "K-Dense-AI/scientific-agent-skills — Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177",
-      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
-      "date": "2025-10-19",
-      "resume": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medicine, and drug discovery. Compatible with Cursor, Claude Code, Codex, Pi, Antigravity, and the open Agent Skills standard.",
-      "signaux": {
-        "etoiles": 61078,
-        "etoiles_par_jour": 143.1,
-        "cree_le": "2025-10-19",
-        "pousse_le": "2026-12-14",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": "agent-skills,ai-scientist,bioinformatics,chemoinformatics,claude,claude-skills,claudecode,clinical-research"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-panniantong--agent-reach",
-      "type": "github",
-      "titre": "Panniantong/Agent-Reach — Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, z",
-      "url": "https://github.com/Panniantong/Agent-Reach",
-      "date": "2026-02-24",
-      "resume": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
-      "signaux": {
-        "etoiles": 121867,
-        "etoiles_par_jour": 409.7,
-        "cree_le": "2026-02-24",
-        "pousse_le": "2026-12-12",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": "agent-infrastructure,ai-agent,ai-search,automation,bilibili,claude-code,cli,cursor"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
       "id": "gh-clipy-recorder--clipy",
       "type": "github",
       "titre": "clipy-recorder/clipy — Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key",
@@ -4078,8 +4274,8 @@
       "date": "2026-11-22",
       "resume": "Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshots.",
       "signaux": {
-        "etoiles": 4334,
-        "etoiles_par_jour": 155.5,
+        "etoiles": 4791,
+        "etoiles_par_jour": 165.9,
         "cree_le": "2026-11-22",
         "pousse_le": "2026-12-10",
         "licence": "Apache-2.0",
@@ -4093,56 +4289,6 @@
       },
       "pre_score": 3.95,
       "premiere_vue": "2026-12-06",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-alchaincyf--huashu-design",
-      "type": "github",
-      "titre": "alchaincyf/huashu-design — Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的",
-      "url": "https://github.com/alchaincyf/huashu-design",
-      "date": "2026-04-19",
-      "resume": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
-      "signaux": {
-        "etoiles": 32261,
-        "etoiles_par_jour": 135,
-        "cree_le": "2026-04-19",
-        "pousse_le": "2026-12-10",
-        "licence": "MIT",
-        "langage": "HTML",
-        "sujets": "agent-skills,ai-design,animation,claude-code,claude-code-skills,claude-skills,codex,cursor"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-alchaincyf--nuwa-skill",
-      "type": "github",
-      "titre": "alchaincyf/nuwa-skill — 你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
-      "url": "https://github.com/alchaincyf/nuwa-skill",
-      "date": "2026-04-05",
-      "resume": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
-      "signaux": {
-        "etoiles": 40426,
-        "etoiles_par_jour": 159.6,
-        "cree_le": "2026-04-05",
-        "pousse_le": "2026-12-10",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": "agent-skills,ai-agents,claude-code,claude-code-skills,claude-skills,codex,cursor,decision-making"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 5,
-        "fiabilite": 4
-      },
-      "pre_score": 3.95,
-      "premiere_vue": "2026-11-13",
       "statut": "nouveau"
     },
     {
@@ -4646,31 +4792,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-deadinternetstudios--unslop-godot",
-      "type": "github",
-      "titre": "DeadInternetStudios/unslop-godot — Find broken GDScript and scene connections in Godot 4. Test fixes in a copy of your game with Codex, Claude Code or Cursor",
-      "url": "https://github.com/DeadInternetStudios/unslop-godot",
-      "date": "2026-12-03",
-      "resume": "Find broken GDScript and scene connections in Godot 4. Test fixes in a copy of your game with Codex, Claude Code or Cursor",
-      "signaux": {
-        "etoiles": 1348,
-        "etoiles_par_jour": 79.6,
-        "cree_le": "2026-12-03",
-        "pousse_le": "2026-12-16",
-        "licence": "MIT",
-        "langage": "JavaScript",
-        "sujets": "agent-skills,ai-agent-skills,ai-code-review,claude-code-skill,code-review,codex-skill,cursor-ai,debugging"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 4.91,
-        "fiabilite": 4
-      },
-      "pre_score": 3.92,
-      "premiere_vue": "2026-12-19",
-      "statut": "nouveau"
-    },
-    {
       "id": "hn-50825328",
       "type": "hacker_news",
       "titre": "Anthropic tries to block Claude from being used to crack security systems",
@@ -4699,10 +4820,10 @@
       "date": "2025-07-22",
       "resume": "The agent that grows with you",
       "signaux": {
-        "etoiles": 274724,
-        "etoiles_par_jour": 532.8,
+        "etoiles": 275071,
+        "etoiles_par_jour": 532.4,
         "cree_le": "2025-07-22",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "NOASSERTION",
         "langage": "Python",
         "sujets": "ai,ai-agent,ai-agents,anthropic,chatgpt,claude,claude-code,codex"
@@ -4724,10 +4845,10 @@
       "date": "2025-04-19",
       "resume": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins",
       "signaux": {
-        "etoiles": 60405,
-        "etoiles_par_jour": 99.1,
+        "etoiles": 60469,
+        "etoiles_par_jour": 99,
         "cree_le": "2025-04-19",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "NOASSERTION",
         "langage": "Python",
         "sujets": "agent-skills,agentic-code,agentic-coding,ai-workflow-optimization,ai-workflows,anthropic,anthropic-claude,awesome"
@@ -4749,10 +4870,10 @@
       "date": "2025-12-03",
       "resume": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.",
       "signaux": {
-        "etoiles": 71605,
-        "etoiles_par_jour": 187.2,
+        "etoiles": 71615,
+        "etoiles_par_jour": 186.7,
         "cree_le": "2025-12-03",
-        "pousse_le": "2026-12-20",
+        "pousse_le": "2026-12-21",
         "licence": "NOASSERTION",
         "langage": "TypeScript",
         "sujets": "ai,ai-agents,anthropic,chatgpt,claude,claude-skills,codex,cursor"
@@ -5051,27 +5172,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "hn-50964415",
-      "type": "hacker_news",
-      "titre": "Claude Conjectures copies unpublished results, and presents them as its own",
-      "url": "https://twitter.com/Jwestrob/status/2133940936669581496",
-      "date": "2026-12-19",
-      "resume": "91 points, 15 commentaires sur Hacker News",
-      "signaux": {
-        "points": 91,
-        "commentaires": 15,
-        "discussion": "https://news.ycombinator.com/item?id=50964415"
-      },
-      "pre_scores": {
-        "nouveaute": 5,
-        "traction": 3.526274506177969,
-        "fiabilite": 2.5
-      },
-      "pre_score": 3.86,
-      "premiere_vue": "2026-12-20",
-      "statut": "nouveau"
-    },
-    {
       "id": "hn-50541619",
       "type": "hacker_news",
       "titre": "Claude was trained on protein sequences at scale",
@@ -5098,15 +5198,15 @@
       "titre": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
       "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
       "date": "2026-12-16",
-      "resume": "177 points, 128 commentaires sur Hacker News",
+      "resume": "179 points, 128 commentaires sur Hacker News",
       "signaux": {
-        "points": 177,
+        "points": 179,
         "commentaires": 128,
         "discussion": "https://news.ycombinator.com/item?id=50924467"
       },
       "pre_scores": {
         "nouveaute": 4.5,
-        "traction": 4.046351879451252,
+        "traction": 4.055135455763808,
         "fiabilite": 2.5
       },
       "pre_score": 3.84,
@@ -5171,8 +5271,8 @@
       "date": "2026-11-28",
       "resume": "Typecheck your skills. Turn CLAUDE.md, AGENTS.md, and SKILL.md guardrails into deterministic rules across coding-agent harnesses.",
       "signaux": {
-        "etoiles": 588,
-        "etoiles_par_jour": 26.2,
+        "etoiles": 591,
+        "etoiles_par_jour": 25.2,
         "cree_le": "2026-11-28",
         "pousse_le": "2026-12-19",
         "licence": "MIT",
@@ -5181,7 +5281,7 @@
       },
       "pre_scores": {
         "nouveaute": 3.5,
-        "traction": 4.07,
+        "traction": 4.06,
         "fiabilite": 4
       },
       "pre_score": 3.82,
@@ -5281,6 +5381,27 @@
       "statut": "nouveau"
     },
     {
+      "id": "hn-50899093",
+      "type": "hacker_news",
+      "titre": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "date": "2026-12-15",
+      "resume": "156 points, 141 commentaires sur Hacker News",
+      "signaux": {
+        "points": 156,
+        "commentaires": 141,
+        "discussion": "https://news.ycombinator.com/item?id=50899093"
+      },
+      "pre_scores": {
+        "nouveaute": 4.5,
+        "traction": 3.947624277038031,
+        "fiabilite": 2.5
+      },
+      "pre_score": 3.81,
+      "premiere_vue": "2026-12-17",
+      "statut": "nouveau"
+    },
+    {
       "id": "hn-50496921",
       "type": "hacker_news",
       "titre": "The Claude Delusion",
@@ -5324,52 +5445,6 @@
       },
       "pre_score": 3.8,
       "premiere_vue": "2026-11-25",
-      "statut": "nouveau"
-    },
-    {
-      "id": "hn-50899093",
-      "type": "hacker_news",
-      "titre": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
-      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
-      "date": "2026-12-15",
-      "resume": "154 points, 141 commentaires sur Hacker News",
-      "signaux": {
-        "points": 154,
-        "commentaires": 141,
-        "discussion": "https://news.ycombinator.com/item?id=50899093"
-      },
-      "pre_scores": {
-        "nouveaute": 4.5,
-        "traction": 3.9375372975056337,
-        "fiabilite": 2.5
-      },
-      "pre_score": 3.8,
-      "premiere_vue": "2026-12-17",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-adam0307a--freemux",
-      "type": "github",
-      "titre": "adam0307a/freemux — Save premium AI IDE credits: turn Antigravity, Claude Desktop, or Codex into a manager that offloads simple & medium tasks to OpenCode, Kilo",
-      "url": "https://github.com/adam0307a/freemux",
-      "date": "2026-12-07",
-      "resume": "Save premium AI IDE credits: turn Antigravity, Claude Desktop, or Codex into a manager that offloads simple & medium tasks to OpenCode, Kilo, Gemini CLI, Claude & Codex via one Rust MCP server, CLI & TUI.",
-      "signaux": {
-        "etoiles": 192,
-        "etoiles_par_jour": 15.2,
-        "cree_le": "2026-12-07",
-        "pousse_le": "2026-12-14",
-        "licence": "MIT",
-        "langage": "Rust",
-        "sujets": "ai-agents,claude-desktop,codex,gemini-cli,kilocode,mcp,mcp-server,opencode"
-      },
-      "pre_scores": {
-        "nouveaute": 4,
-        "traction": 3.39,
-        "fiabilite": 4
-      },
-      "pre_score": 3.79,
-      "premiere_vue": "2026-12-14",
       "statut": "nouveau"
     },
     {
@@ -5423,28 +5498,28 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-mingzi206-gh--gembridge",
+      "id": "gh-adam0307a--freemux",
       "type": "github",
-      "titre": "mingzi206-gh/GemBridge — Bridge cloud AI clients (Gemini Web, Claude Web) to your local repos over HTTPS. Native Remote MCP (/mcp + OAuth 2.1), Local MCP Hub, l",
-      "url": "https://github.com/mingzi206-gh/GemBridge",
-      "date": "2026-12-06",
-      "resume": "Bridge cloud AI clients (Gemini Web, Claude Web) to your local repos over HTTPS. Native Remote MCP (/mcp + OAuth 2.1), Local MCP Hub, loopback console, and automatic checkpoints in 2 Python deps. Run with uvx gembridge up.",
+      "titre": "adam0307a/freemux — Save premium AI IDE credits: turn Antigravity, Claude Desktop, or Codex into a manager that offloads simple & medium tasks to OpenCode, Kilo",
+      "url": "https://github.com/adam0307a/freemux",
+      "date": "2026-12-07",
+      "resume": "Save premium AI IDE credits: turn Antigravity, Claude Desktop, or Codex into a manager that offloads simple & medium tasks to OpenCode, Kilo, Gemini CLI, Claude & Codex via one Rust MCP server, CLI & TUI.",
       "signaux": {
-        "etoiles": 758,
-        "etoiles_par_jour": 53.7,
-        "cree_le": "2026-12-06",
-        "pousse_le": "2026-12-17",
+        "etoiles": 193,
+        "etoiles_par_jour": 14.2,
+        "cree_le": "2026-12-07",
+        "pousse_le": "2026-12-14",
         "licence": "MIT",
-        "langage": "Python",
-        "sujets": "ai-agents,antigravity,developer-tools,gemini,mcp,oauth2,sqlite,tailscale"
+        "langage": "Rust",
+        "sujets": "ai-agents,claude-desktop,codex,gemini-cli,kilocode,mcp,mcp-server,opencode"
       },
       "pre_scores": {
-        "nouveaute": 3,
-        "traction": 4.5,
+        "nouveaute": 4,
+        "traction": 3.36,
         "fiabilite": 4
       },
       "pre_score": 3.78,
-      "premiere_vue": "2026-12-09",
+      "premiere_vue": "2026-12-14",
       "statut": "nouveau"
     },
     {
@@ -5495,6 +5570,31 @@
       },
       "pre_score": 3.78,
       "premiere_vue": "2026-11-27",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-mingzi206-gh--gembridge",
+      "type": "github",
+      "titre": "mingzi206-gh/GemBridge — Bridge cloud AI clients (Gemini Web, Claude Web) to your local repos over HTTPS. Native Remote MCP (/mcp + OAuth 2.1), Local MCP Hub, l",
+      "url": "https://github.com/mingzi206-gh/GemBridge",
+      "date": "2026-12-06",
+      "resume": "Bridge cloud AI clients (Gemini Web, Claude Web) to your local repos over HTTPS. Native Remote MCP (/mcp + OAuth 2.1), Local MCP Hub, loopback console, and automatic checkpoints in 2 Python deps. Run with uvx gembridge up.",
+      "signaux": {
+        "etoiles": 767,
+        "etoiles_par_jour": 50.7,
+        "cree_le": "2026-12-06",
+        "pousse_le": "2026-12-17",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "ai-agents,antigravity,developer-tools,gemini,mcp,oauth2,sqlite,tailscale"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 4.48,
+        "fiabilite": 4
+      },
+      "pre_score": 3.77,
+      "premiere_vue": "2026-12-09",
       "statut": "nouveau"
     },
     {
@@ -5686,31 +5786,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-kevinke1203--a-share-mcp",
-      "type": "github",
-      "titre": "kevinke1203/a-share-mcp — 🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by",
-      "url": "https://github.com/kevinke1203/a-share-mcp",
-      "date": "2026-12-10",
-      "resume": "🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by 马上雷达)",
-      "signaux": {
-        "etoiles": 147,
-        "etoiles_par_jour": 14.5,
-        "cree_le": "2026-12-10",
-        "pousse_le": "2026-12-19",
-        "licence": "MIT",
-        "langage": "TypeScript",
-        "sujets": "a-share,akshare,claude-code,codex,cursor,mcp,mcp-server,openclaw"
-      },
-      "pre_scores": {
-        "nouveaute": 4,
-        "traction": 3.26,
-        "fiabilite": 4
-      },
-      "pre_score": 3.74,
-      "premiere_vue": "2026-12-18",
-      "statut": "nouveau"
-    },
-    {
       "id": "gh-ericjujianzou--rederive",
       "type": "github",
       "titre": "EricJujianZou/rederive — Learn a codebase by re-deriving its design decisions yourself. A Claude Code skill.",
@@ -5761,28 +5836,53 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-yoorrard--hangeul-gosu",
+      "id": "gh-clipy-recorder--claude-code-screen-recorder",
       "type": "github",
-      "titre": "yoorrard/hangeul-gosu — 한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구. 보고서·계획서·제안서·안내문의 표·도식·그래프를 한글 표와 도형으로 그리고, 쪽을 아래까지 채우고, 문장·수치·개인정보를 점검합니다. Claude 스킬, ChatGPT·Gemini",
-      "url": "https://github.com/yoorrard/hangeul-gosu",
+      "titre": "clipy-recorder/claude-code-screen-recorder — Screen recorder for Claude Code: show Claude your screen and talk it through. One-command setup for a Record button",
+      "url": "https://github.com/clipy-recorder/claude-code-screen-recorder",
       "date": "2026-12-06",
-      "resume": "한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구. 보고서·계획서·제안서·안내문의 표·도식·그래프를 한글 표와 도형으로 그리고, 쪽을 아래까지 채우고, 문장·수치·개인정보를 점검합니다. Claude 스킬, ChatGPT·Gemini·MCP 지원",
+      "resume": "Screen recorder for Claude Code: show Claude your screen and talk it through. One-command setup for a Record button, /record and /watch. Open source, powered by Clipy.",
       "signaux": {
-        "etoiles": 169,
-        "etoiles_par_jour": 12.1,
+        "etoiles": 699,
+        "etoiles_par_jour": 46.1,
         "cree_le": "2026-12-06",
-        "pousse_le": "2026-12-11",
+        "pousse_le": "2026-12-06",
+        "licence": "Apache-2.0",
+        "langage": "PowerShell",
+        "sujets": "ai-agents,ai-screen-recorder,anthropic,arec,bug-report,claude,claude-code,claude-code-plugin"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 4.4,
+        "fiabilite": 4
+      },
+      "pre_score": 3.74,
+      "premiere_vue": "2026-12-21",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-kevinke1203--a-share-mcp",
+      "type": "github",
+      "titre": "kevinke1203/a-share-mcp — 🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by",
+      "url": "https://github.com/kevinke1203/a-share-mcp",
+      "date": "2026-12-10",
+      "resume": "🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by 马上雷达)",
+      "signaux": {
+        "etoiles": 147,
+        "etoiles_par_jour": 13.2,
+        "cree_le": "2026-12-10",
+        "pousse_le": "2026-12-19",
         "licence": "MIT",
-        "langage": "Python",
-        "sujets": "claude,claude-skills,document-generation,hangeul,hwp,hwpx,korean,mcp"
+        "langage": "TypeScript",
+        "sujets": "a-share,akshare,claude-code,codex,cursor,mcp,mcp-server,openclaw"
       },
       "pre_scores": {
         "nouveaute": 4,
-        "traction": 3.24,
+        "traction": 3.22,
         "fiabilite": 4
       },
       "pre_score": 3.73,
-      "premiere_vue": "2026-12-09",
+      "premiere_vue": "2026-12-18",
       "statut": "nouveau"
     },
     {
@@ -5907,6 +6007,31 @@
       "statut": "nouveau"
     },
     {
+      "id": "gh-clipy-recorder--claude-watch-video",
+      "type": "github",
+      "titre": "clipy-recorder/claude-watch-video — Let Claude watch videos: /watch a YouTube video, a Loom link or an MP4 in Claude Code (or Codex, Cursor) and get answers wit",
+      "url": "https://github.com/clipy-recorder/claude-watch-video",
+      "date": "2026-12-06",
+      "resume": "Let Claude watch videos: /watch a YouTube video, a Loom link or an MP4 in Claude Code (or Codex, Cursor) and get answers with timestamps. No account. Powered by Clipy.",
+      "signaux": {
+        "etoiles": 661,
+        "etoiles_par_jour": 43.6,
+        "cree_le": "2026-12-06",
+        "pousse_le": "2026-12-06",
+        "licence": "Apache-2.0",
+        "langage": "PowerShell",
+        "sujets": "ai-agents,anthropic,arec,claude,claude-code,claude-code-plugin,clipy,codex"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 4.35,
+        "fiabilite": 4
+      },
+      "pre_score": 3.72,
+      "premiere_vue": "2026-12-21",
+      "statut": "nouveau"
+    },
+    {
       "id": "gh-zaht3--china",
       "type": "github",
       "titre": "zahT3/china — 全网百万人看过的爆款中国宣传片《China》是如何用 Claude Code 制作的？代码、提示词、工作记录和工作流全部开源，可以用自己的 agent 复刻。How 《China》, a viral film seen by over a million people, was made w",
@@ -5914,8 +6039,8 @@
       "date": "2026-12-04",
       "resume": "全网百万人看过的爆款中国宣传片《China》是如何用 Claude Code 制作的？代码、提示词、工作记录和工作流全部开源，可以用自己的 agent 复刻。How 《China》, a viral film seen by over a million people, was made with Claude Code.",
       "signaux": {
-        "etoiles": 655,
-        "etoiles_par_jour": 41,
+        "etoiles": 658,
+        "etoiles_par_jour": 38.8,
         "cree_le": "2026-12-04",
         "pousse_le": "2026-12-05",
         "licence": "MIT",
@@ -5924,7 +6049,7 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 4.32,
+        "traction": 4.3,
         "fiabilite": 4
       },
       "pre_score": 3.71,
@@ -6010,8 +6135,8 @@
       "date": "2025-09-22",
       "resume": "Public repository for Agent Skills",
       "signaux": {
-        "etoiles": 210068,
-        "etoiles_par_jour": 462.8,
+        "etoiles": 210427,
+        "etoiles_par_jour": 462.6,
         "cree_le": "2025-09-22",
         "pousse_le": "2026-12-17",
         "licence": null,
@@ -6025,31 +6150,6 @@
       },
       "pre_score": 3.7,
       "premiere_vue": "2026-11-13",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-connectchats--connectchats",
-      "type": "github",
-      "titre": "ConnectChats/ConnectChats — Open-source MCP server to connect WhatsApp, Telegram, Signal, Slack and more to Claude, ChatGPT, and Gemini",
-      "url": "https://github.com/ConnectChats/ConnectChats",
-      "date": "2026-12-03",
-      "resume": "Open-source MCP server to connect WhatsApp, Telegram, Signal, Slack and more to Claude, ChatGPT, and Gemini",
-      "signaux": {
-        "etoiles": 332,
-        "etoiles_par_jour": 19.1,
-        "cree_le": "2026-12-03",
-        "pousse_le": "2026-12-18",
-        "licence": "MIT",
-        "langage": "Go",
-        "sujets": "chatgpt,claude,golang,mautrix,mcp,mcp-server,self-hosted,slack"
-      },
-      "pre_scores": {
-        "nouveaute": 3.5,
-        "traction": 3.7,
-        "fiabilite": 4
-      },
-      "pre_score": 3.7,
-      "premiere_vue": "2026-12-10",
       "statut": "nouveau"
     },
     {
@@ -6206,8 +6306,8 @@
       "date": "2026-12-01",
       "resume": "Cleans up after your coding agents like Claude Code and Codex. Entirely local utility, skill, and menu bar extension.",
       "signaux": {
-        "etoiles": 651,
-        "etoiles_par_jour": 34.9,
+        "etoiles": 655,
+        "etoiles_par_jour": 33.3,
         "cree_le": "2026-12-01",
         "pousse_le": "2026-12-12",
         "licence": "MIT",
@@ -6216,11 +6316,32 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 4.24,
+        "traction": 4.22,
         "fiabilite": 4
       },
       "pre_score": 3.68,
       "premiere_vue": "2026-12-07",
+      "statut": "nouveau"
+    },
+    {
+      "id": "hn-50964415",
+      "type": "hacker_news",
+      "titre": "Claude Conjectures copies unpublished results, and presents them as its own",
+      "url": "https://twitter.com/Jwestrob/status/2133940936669581496",
+      "date": "2026-12-19",
+      "resume": "94 points, 15 commentaires sur Hacker News",
+      "signaux": {
+        "points": 94,
+        "commentaires": 15,
+        "discussion": "https://news.ycombinator.com/item?id=50964415"
+      },
+      "pre_scores": {
+        "nouveaute": 4.5,
+        "traction": 3.5516301364794574,
+        "fiabilite": 2.5
+      },
+      "pre_score": 3.67,
+      "premiere_vue": "2026-12-20",
       "statut": "nouveau"
     },
     {
@@ -6298,8 +6419,8 @@
       "date": "2026-11-23",
       "resume": "Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.",
       "signaux": {
-        "etoiles": 1671,
-        "etoiles_par_jour": 62.1,
+        "etoiles": 1726,
+        "etoiles_par_jour": 61.8,
         "cree_le": "2026-11-23",
         "pousse_le": "2026-12-03",
         "licence": "NOASSERTION",
@@ -6308,7 +6429,7 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 4.88,
+        "traction": 4.89,
         "fiabilite": 3
       },
       "pre_score": 3.66,
@@ -6363,6 +6484,31 @@
       },
       "pre_score": 3.64,
       "premiere_vue": "2026-11-13",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-bmz404--reelcue",
+      "type": "github",
+      "titre": "bmz404/ReelCue — Frame-locked video scoring engine & local MCP multitrack workstation. Orchestrates real CC0 studio samples by code into clean native stems (no ",
+      "url": "https://github.com/bmz404/ReelCue",
+      "date": "2026-12-03",
+      "resume": "Frame-locked video scoring engine & local MCP multitrack workstation. Orchestrates real CC0 studio samples by code into clean native stems (no blurry AI stem splitting). Works with Claude Code, Cursor, Codex, Antigravity & Gemini CLI.",
+      "signaux": {
+        "etoiles": 278,
+        "etoiles_par_jour": 15.5,
+        "cree_le": "2026-12-03",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "ai-music,audio-mixing,cc0-samples,claude-code,clean-stems,codex,cursor-mcp,daw"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 3.54,
+        "fiabilite": 4
+      },
+      "pre_score": 3.64,
+      "premiere_vue": "2026-12-21",
       "statut": "nouveau"
     },
     {
@@ -6740,8 +6886,8 @@
       "date": "2026-11-24",
       "resume": "A pen sketch, a floor plan or 3 references in, a 3D house that builds itself out. A Claude Code skill: every part in Blender as code.",
       "signaux": {
-        "etoiles": 535,
-        "etoiles_par_jour": 20.5,
+        "etoiles": 542,
+        "etoiles_par_jour": 20,
         "cree_le": "2026-11-24",
         "pousse_le": "2026-11-24",
         "licence": "MIT",
@@ -6865,8 +7011,8 @@
       "date": "2026-12-04",
       "resume": "Give an AI agent a picture, get a real-time cinematic three.js scene. An open skill for Claude, Codex and other coding agents + two full trailer examples: Last Autumn on Earth and Last Harbor.",
       "signaux": {
-        "etoiles": 393,
-        "etoiles_par_jour": 24.6,
+        "etoiles": 401,
+        "etoiles_par_jour": 23.7,
         "cree_le": "2026-12-04",
         "pousse_le": "2026-12-10",
         "licence": "MIT",
@@ -6875,7 +7021,7 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 3.89,
+        "traction": 3.88,
         "fiabilite": 4
       },
       "pre_score": 3.56,
@@ -7000,31 +7146,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-xintu1314--screenbench",
-      "type": "github",
-      "titre": "xintu1314/screenbench — Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity.",
-      "url": "https://github.com/xintu1314/screenbench",
-      "date": "2026-11-30",
-      "resume": "Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity.",
-      "signaux": {
-        "etoiles": 408,
-        "etoiles_par_jour": 20.5,
-        "cree_le": "2026-11-30",
-        "pousse_le": "2026-12-13",
-        "licence": "MIT",
-        "langage": "HTML",
-        "sujets": "claude-code,codex,cursor,design-system,mcp,mcp-server,ui-design,vibe-coding"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 3.82,
-        "fiabilite": 4
-      },
-      "pre_score": 3.54,
-      "premiere_vue": "2026-12-03",
-      "statut": "nouveau"
-    },
-    {
       "id": "hn-50802246",
       "type": "hacker_news",
       "titre": "Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code",
@@ -7046,20 +7167,20 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-butter-creatives--wrap-anything",
+      "id": "gh-xintu1314--screenbench",
       "type": "github",
-      "titre": "Butter-Creatives/wrap-anything — Agent skill that turns any data into Wrapped-style year-in-review videos. Works with Claude Code, Codex, Cursor.",
-      "url": "https://github.com/Butter-Creatives/wrap-anything",
+      "titre": "xintu1314/screenbench — Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity.",
+      "url": "https://github.com/xintu1314/screenbench",
       "date": "2026-11-30",
-      "resume": "Agent skill that turns any data into Wrapped-style year-in-review videos. Works with Claude Code, Codex, Cursor.",
+      "resume": "Multi-Screen UI Design Systems & Local MCP Visual Workbench for Claude Code, Cursor, Codex & Antigravity.",
       "signaux": {
-        "etoiles": 403,
-        "etoiles_par_jour": 20.1,
+        "etoiles": 412,
+        "etoiles_par_jour": 19.7,
         "cree_le": "2026-11-30",
-        "pousse_le": "2026-12-09",
+        "pousse_le": "2026-12-13",
         "licence": "MIT",
         "langage": "HTML",
-        "sujets": "agent-skills,claude-code,creative-coding,p5js,shaders,spotify-wrapped"
+        "sujets": "claude-code,codex,cursor,design-system,mcp,mcp-server,ui-design,vibe-coding"
       },
       "pre_scores": {
         "nouveaute": 3,
@@ -7067,7 +7188,7 @@
         "fiabilite": 4
       },
       "pre_score": 3.53,
-      "premiere_vue": "2026-12-09",
+      "premiere_vue": "2026-12-03",
       "statut": "nouveau"
     },
     {
@@ -7088,6 +7209,31 @@
         "fiabilite": 2.5
       },
       "pre_score": 3.53,
+      "premiere_vue": "2026-12-09",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-butter-creatives--wrap-anything",
+      "type": "github",
+      "titre": "Butter-Creatives/wrap-anything — Agent skill that turns any data into Wrapped-style year-in-review videos. Works with Claude Code, Codex, Cursor.",
+      "url": "https://github.com/Butter-Creatives/wrap-anything",
+      "date": "2026-11-30",
+      "resume": "Agent skill that turns any data into Wrapped-style year-in-review videos. Works with Claude Code, Codex, Cursor.",
+      "signaux": {
+        "etoiles": 404,
+        "etoiles_par_jour": 19.2,
+        "cree_le": "2026-11-30",
+        "pousse_le": "2026-12-09",
+        "licence": "MIT",
+        "langage": "HTML",
+        "sujets": "agent-skills,claude-code,creative-coding,p5js,shaders,spotify-wrapped"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 3.78,
+        "fiabilite": 4
+      },
+      "pre_score": 3.52,
       "premiere_vue": "2026-12-09",
       "statut": "nouveau"
     },
@@ -7160,6 +7306,31 @@
       },
       "pre_score": 3.51,
       "premiere_vue": "2026-11-29",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-kevin-2023-code--job-agent",
+      "type": "github",
+      "titre": "kevin-2023-code/job-agent — Open-source job-search skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: score roles, tailor your résumé, fill applicat",
+      "url": "https://github.com/kevin-2023-code/job-agent",
+      "date": "2026-11-26",
+      "resume": "Open-source job-search skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: score roles, tailor your résumé, fill applications up to Submit, track and prep. Uses the TrueInterview MCP.",
+      "signaux": {
+        "etoiles": 212,
+        "etoiles_par_jour": 8.5,
+        "cree_le": "2026-11-26",
+        "pousse_le": "2026-12-21",
+        "licence": "MIT",
+        "langage": "JavaScript",
+        "sujets": "agent-skills,career,claude-code,claude-code-plugin,claude-skills,codex,cursor,gemini-cli"
+      },
+      "pre_scores": {
+        "nouveaute": 3.5,
+        "traction": 3.17,
+        "fiabilite": 4
+      },
+      "pre_score": 3.51,
+      "premiere_vue": "2026-12-07",
       "statut": "nouveau"
     },
     {
@@ -7237,10 +7408,10 @@
       "date": "2026-12-02",
       "resume": "让 Gemini 网页/桌面/手机端直接操控本地电脑（53 工具 · ~9ms Win32 桌面引擎 · 改错自动还原 · 反向派单省 Antigravity 额度 · 兼容 Muse/Cue/Claude/ChatGPT）| Turn Gemini into your full local PC dev & automation agent with ask-gemini-mcp",
       "signaux": {
-        "etoiles": 171,
-        "etoiles_par_jour": 9.3,
+        "etoiles": 176,
+        "etoiles_par_jour": 9.1,
         "cree_le": "2026-12-02",
-        "pousse_le": "2026-12-19",
+        "pousse_le": "2026-12-21",
         "licence": "AGPL-3.0",
         "langage": "JavaScript",
         "sujets": "ai-agent,antigravity,browser-automation,chrome-devtools,claude-code,cloudflare-tunnel,codex,cross-platform"
@@ -7252,6 +7423,31 @@
       },
       "pre_score": 3.5,
       "premiere_vue": "2026-12-17",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-connectchats--connectchats",
+      "type": "github",
+      "titre": "ConnectChats/ConnectChats — Open-source MCP server to connect WhatsApp, Telegram, Signal, Slack and more to Claude, ChatGPT, and Gemini",
+      "url": "https://github.com/ConnectChats/ConnectChats",
+      "date": "2026-12-03",
+      "resume": "Open-source MCP server to connect WhatsApp, Telegram, Signal, Slack and more to Claude, ChatGPT, and Gemini",
+      "signaux": {
+        "etoiles": 331,
+        "etoiles_par_jour": 18,
+        "cree_le": "2026-12-03",
+        "pousse_le": "2026-12-18",
+        "licence": "MIT",
+        "langage": "Go",
+        "sujets": "chatgpt,claude,golang,mautrix,mcp,mcp-server,self-hosted,slack"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 3.68,
+        "fiabilite": 4
+      },
+      "pre_score": 3.49,
+      "premiere_vue": "2026-12-10",
       "statut": "nouveau"
     },
     {
@@ -7375,8 +7571,8 @@
       "date": "2026-11-26",
       "resume": "Soy ağacından kaynaklı aile tarihi raporu ve Türkçe seslendirmeli göç haritası videosu üreten Claude Code skill'i",
       "signaux": {
-        "etoiles": 359,
-        "etoiles_par_jour": 15,
+        "etoiles": 364,
+        "etoiles_par_jour": 14.6,
         "cree_le": "2026-11-26",
         "pousse_le": "2026-12-11",
         "licence": "MIT",
@@ -7435,56 +7631,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-ryze-ai-adgent--seo-skills",
-      "type": "github",
-      "titre": "Ryze-AI-Adgent/seo-skills — Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.",
-      "url": "https://github.com/Ryze-AI-Adgent/seo-skills",
-      "date": "2026-12-03",
-      "resume": "Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.",
-      "signaux": {
-        "etoiles": 282,
-        "etoiles_par_jour": 16.1,
-        "cree_le": "2026-12-03",
-        "pousse_le": "2026-12-03",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": ""
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 3.56,
-        "fiabilite": 4
-      },
-      "pre_score": 3.45,
-      "premiere_vue": "2026-12-10",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-ryze-ai-adgent--meta-ads-skills",
-      "type": "github",
-      "titre": "Ryze-AI-Adgent/meta-ads-skills — Meta Ads Claude skills by Ryze AI for Facebook and Instagram audits, creative fatigue, overlap, and A/B tests.",
-      "url": "https://github.com/Ryze-AI-Adgent/meta-ads-skills",
-      "date": "2026-12-03",
-      "resume": "Meta Ads Claude skills by Ryze AI for Facebook and Instagram audits, creative fatigue, overlap, and A/B tests.",
-      "signaux": {
-        "etoiles": 280,
-        "etoiles_par_jour": 16,
-        "cree_le": "2026-12-03",
-        "pousse_le": "2026-12-03",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": ""
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 3.56,
-        "fiabilite": 4
-      },
-      "pre_score": 3.45,
-      "premiere_vue": "2026-12-11",
-      "statut": "nouveau"
-    },
-    {
       "id": "gh-deenukhan--animation-styles",
       "type": "github",
       "titre": "deenukhan/animation-styles — 39 animation styles drawn in code with Remotion, as a Claude Code skill. One 5-second chai film in every style, ready to retell wit",
@@ -7510,40 +7656,40 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-sakuraoxo-clio--weiyu-vibevideo-skills",
+      "id": "gh-ryze-ai-adgent--seo-skills",
       "type": "github",
-      "titre": "sakuraoxo-clio/weiyu-vibevideo-skills — 喂鱼的 AI 剪辑 Skills，单月涨粉6w：人后大字 + 圆窗关系图（Claude Code / Codex），个人免费，禁止商用 CC BY-NC-SA 4.0",
-      "url": "https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills",
-      "date": "2026-12-05",
-      "resume": "喂鱼的 AI 剪辑 Skills，单月涨粉6w：人后大字 + 圆窗关系图（Claude Code / Codex），个人免费，禁止商用 CC BY-NC-SA 4.0",
+      "titre": "Ryze-AI-Adgent/seo-skills — Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.",
+      "url": "https://github.com/Ryze-AI-Adgent/seo-skills",
+      "date": "2026-12-03",
+      "resume": "Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.",
       "signaux": {
-        "etoiles": 587,
-        "etoiles_par_jour": 39.6,
-        "cree_le": "2026-12-05",
-        "pousse_le": "2026-12-05",
-        "licence": "NOASSERTION",
-        "langage": "TypeScript",
-        "sujets": "claude-code,codex,remotion,skills,video-editing"
+        "etoiles": 282,
+        "etoiles_par_jour": 15.2,
+        "cree_le": "2026-12-03",
+        "pousse_le": "2026-12-03",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": ""
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 4.26,
-        "fiabilite": 3
+        "traction": 3.54,
+        "fiabilite": 4
       },
       "pre_score": 3.44,
-      "premiere_vue": "2026-12-07",
+      "premiere_vue": "2026-12-10",
       "statut": "nouveau"
     },
     {
-      "id": "gh-ryze-ai-adgent--google-ads-skills",
+      "id": "gh-ryze-ai-adgent--meta-ads-skills",
       "type": "github",
-      "titre": "Ryze-AI-Adgent/google-ads-skills — Google Ads Claude skills by Ryze AI for account audits, search terms, Smart Bidding, and Performance Max.",
-      "url": "https://github.com/Ryze-AI-Adgent/google-ads-skills",
+      "titre": "Ryze-AI-Adgent/meta-ads-skills — Meta Ads Claude skills by Ryze AI for Facebook and Instagram audits, creative fatigue, overlap, and A/B tests.",
+      "url": "https://github.com/Ryze-AI-Adgent/meta-ads-skills",
       "date": "2026-12-03",
-      "resume": "Google Ads Claude skills by Ryze AI for account audits, search terms, Smart Bidding, and Performance Max.",
+      "resume": "Meta Ads Claude skills by Ryze AI for Facebook and Instagram audits, creative fatigue, overlap, and A/B tests.",
       "signaux": {
-        "etoiles": 271,
-        "etoiles_par_jour": 15.4,
+        "etoiles": 280,
+        "etoiles_par_jour": 15.1,
         "cree_le": "2026-12-03",
         "pousse_le": "2026-12-03",
         "licence": "MIT",
@@ -7567,8 +7713,8 @@
       "date": "2026-11-29",
       "resume": "🧹📱 Your AI phone technician: a Claude Code skill that safely debloats any Android phone (no root, fully reversible) and reviews iPhone privacy. Asks first, explains every app, removes only what you approve.",
       "signaux": {
-        "etoiles": 300,
-        "etoiles_par_jour": 14.5,
+        "etoiles": 303,
+        "etoiles_par_jour": 14,
         "cree_le": "2026-11-29",
         "pousse_le": "2026-12-03",
         "licence": "MIT",
@@ -7577,7 +7723,7 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 3.54,
+        "traction": 3.53,
         "fiabilite": 4
       },
       "pre_score": 3.44,
@@ -7592,8 +7738,8 @@
       "date": "2026-11-25",
       "resume": "Robotics agent skills (MuJoCo, perception, planning, sim2real, bring-up) for Claude Code, Antigravity, Codex, Gemini CLI, Cursor and more. Adapted from google-deepmind/robotics-antigravity-plugin (Apache-2.0).",
       "signaux": {
-        "etoiles": 334,
-        "etoiles_par_jour": 13.5,
+        "etoiles": 335,
+        "etoiles_par_jour": 13,
         "cree_le": "2026-11-25",
         "pousse_le": "2026-12-06",
         "licence": "Apache-2.0",
@@ -7602,36 +7748,11 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 3.55,
-        "fiabilite": 4
-      },
-      "pre_score": 3.44,
-      "premiere_vue": "2026-12-03",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-ryze-ai-adgent--shopify-mcp",
-      "type": "github",
-      "titre": "Ryze-AI-Adgent/shopify-mcp — Claude skills to analyze Shopify orders, refunds, customer cohorts and product performance, with an offline CSV path.",
-      "url": "https://github.com/Ryze-AI-Adgent/shopify-mcp",
-      "date": "2026-12-03",
-      "resume": "Claude skills to analyze Shopify orders, refunds, customer cohorts and product performance, with an offline CSV path.",
-      "signaux": {
-        "etoiles": 270,
-        "etoiles_par_jour": 15.4,
-        "cree_le": "2026-12-03",
-        "pousse_le": "2026-12-03",
-        "licence": "MIT",
-        "langage": "Python",
-        "sujets": ""
-      },
-      "pre_scores": {
-        "nouveaute": 3,
         "traction": 3.53,
         "fiabilite": 4
       },
       "pre_score": 3.44,
-      "premiere_vue": "2026-12-10",
+      "premiere_vue": "2026-12-03",
       "statut": "nouveau"
     },
     {
@@ -7660,15 +7781,40 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-ryze-ai-adgent--reddit-ads-mcp",
+      "id": "gh-sakuraoxo-clio--weiyu-vibevideo-skills",
       "type": "github",
-      "titre": "Ryze-AI-Adgent/reddit-ads-mcp — Claude skills to review Reddit Ads placements, campaigns and conversion reports from exports.",
-      "url": "https://github.com/Ryze-AI-Adgent/reddit-ads-mcp",
-      "date": "2026-12-03",
-      "resume": "Claude skills to review Reddit Ads placements, campaigns and conversion reports from exports.",
+      "titre": "sakuraoxo-clio/weiyu-vibevideo-skills — 喂鱼的 AI 剪辑 Skills，单月涨粉6w：人后大字 + 圆窗关系图（Claude Code / Codex），个人免费，禁止商用 CC BY-NC-SA 4.0",
+      "url": "https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills",
+      "date": "2026-12-05",
+      "resume": "喂鱼的 AI 剪辑 Skills，单月涨粉6w：人后大字 + 圆窗关系图（Claude Code / Codex），个人免费，禁止商用 CC BY-NC-SA 4.0",
       "signaux": {
-        "etoiles": 269,
-        "etoiles_par_jour": 15.3,
+        "etoiles": 592,
+        "etoiles_par_jour": 37.4,
+        "cree_le": "2026-12-05",
+        "pousse_le": "2026-12-05",
+        "licence": "NOASSERTION",
+        "langage": "TypeScript",
+        "sujets": "claude-code,codex,remotion,skills,video-editing"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 4.24,
+        "fiabilite": 3
+      },
+      "pre_score": 3.43,
+      "premiere_vue": "2026-12-07",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-ryze-ai-adgent--google-ads-skills",
+      "type": "github",
+      "titre": "Ryze-AI-Adgent/google-ads-skills — Google Ads Claude skills by Ryze AI for account audits, search terms, Smart Bidding, and Performance Max.",
+      "url": "https://github.com/Ryze-AI-Adgent/google-ads-skills",
+      "date": "2026-12-03",
+      "resume": "Google Ads Claude skills by Ryze AI for account audits, search terms, Smart Bidding, and Performance Max.",
+      "signaux": {
+        "etoiles": 271,
+        "etoiles_par_jour": 14.6,
         "cree_le": "2026-12-03",
         "pousse_le": "2026-12-03",
         "licence": "MIT",
@@ -7677,10 +7823,60 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 3.52,
+        "traction": 3.5,
         "fiabilite": 4
       },
-      "pre_score": 3.43,
+      "pre_score": 3.42,
+      "premiere_vue": "2026-12-11",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-ryze-ai-adgent--shopify-mcp",
+      "type": "github",
+      "titre": "Ryze-AI-Adgent/shopify-mcp — Claude skills to analyze Shopify orders, refunds, customer cohorts and product performance, with an offline CSV path.",
+      "url": "https://github.com/Ryze-AI-Adgent/shopify-mcp",
+      "date": "2026-12-03",
+      "resume": "Claude skills to analyze Shopify orders, refunds, customer cohorts and product performance, with an offline CSV path.",
+      "signaux": {
+        "etoiles": 270,
+        "etoiles_par_jour": 14.6,
+        "cree_le": "2026-12-03",
+        "pousse_le": "2026-12-03",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": ""
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 3.5,
+        "fiabilite": 4
+      },
+      "pre_score": 3.42,
+      "premiere_vue": "2026-12-10",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-ryze-ai-adgent--reddit-ads-mcp",
+      "type": "github",
+      "titre": "Ryze-AI-Adgent/reddit-ads-mcp — Claude skills to review Reddit Ads placements, campaigns and conversion reports from exports.",
+      "url": "https://github.com/Ryze-AI-Adgent/reddit-ads-mcp",
+      "date": "2026-12-03",
+      "resume": "Claude skills to review Reddit Ads placements, campaigns and conversion reports from exports.",
+      "signaux": {
+        "etoiles": 269,
+        "etoiles_par_jour": 14.5,
+        "cree_le": "2026-12-03",
+        "pousse_le": "2026-12-03",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": ""
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 3.5,
+        "fiabilite": 4
+      },
+      "pre_score": 3.42,
       "premiere_vue": "2026-12-10",
       "statut": "nouveau"
     },
@@ -7910,6 +8106,31 @@
       "statut": "nouveau"
     },
     {
+      "id": "gh-yoorrard--hangeul-gosu",
+      "type": "github",
+      "titre": "yoorrard/hangeul-gosu — 한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구. 보고서·계획서·제안서·안내문의 표·도식·그래프를 한글 표와 도형으로 그리고, 쪽을 아래까지 채우고, 문장·수치·개인정보를 점검합니다. Claude 스킬, ChatGPT·Gemini",
+      "url": "https://github.com/yoorrard/hangeul-gosu",
+      "date": "2026-12-06",
+      "resume": "한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구. 보고서·계획서·제안서·안내문의 표·도식·그래프를 한글 표와 도형으로 그리고, 쪽을 아래까지 채우고, 문장·수치·개인정보를 점검합니다. Claude 스킬, ChatGPT·Gemini·MCP 지원",
+      "signaux": {
+        "etoiles": 179,
+        "etoiles_par_jour": 11.9,
+        "cree_le": "2026-12-06",
+        "pousse_le": "2026-12-11",
+        "licence": "MIT",
+        "langage": "Python",
+        "sujets": "claude,claude-skills,document-generation,hangeul,hwp,hwpx,korean,mcp"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 3.25,
+        "fiabilite": 4
+      },
+      "pre_score": 3.34,
+      "premiere_vue": "2026-12-09",
+      "statut": "nouveau"
+    },
+    {
       "id": "gh-ccarter01011--traxagent-claude-plugin",
       "type": "github",
       "titre": "ccarter01011/traxagent-claude-plugin — Ask Claude, ChatGPT, Claude Code, Cursor or VS Code who spent your AI budget and what to fix. TraxAgent's read-only MCP s",
@@ -8032,31 +8253,6 @@
       },
       "pre_score": 3.32,
       "premiere_vue": "2026-11-19",
-      "statut": "nouveau"
-    },
-    {
-      "id": "gh-kevin-2023-code--job-agent",
-      "type": "github",
-      "titre": "kevin-2023-code/job-agent — Open-source job-search skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: score roles, tailor your résumé, fill applicat",
-      "url": "https://github.com/kevin-2023-code/job-agent",
-      "date": "2026-11-26",
-      "resume": "Open-source job-search skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: score roles, tailor your résumé, fill applications up to Submit, track and prep. Uses the TrueInterview MCP.",
-      "signaux": {
-        "etoiles": 212,
-        "etoiles_par_jour": 8.9,
-        "cree_le": "2026-11-26",
-        "pousse_le": "2026-12-17",
-        "licence": "MIT",
-        "langage": "JavaScript",
-        "sujets": "agent-skills,career,claude-code,claude-code-plugin,claude-skills,codex,cursor,gemini-cli"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 3.19,
-        "fiabilite": 4
-      },
-      "pre_score": 3.32,
-      "premiere_vue": "2026-12-07",
       "statut": "nouveau"
     },
     {
@@ -8243,7 +8439,7 @@
       "resume": "Claude skills to analyze GA4 acquisition, landing pages and key events from exports or authorized hosted reports.",
       "signaux": {
         "etoiles": 149,
-        "etoiles_par_jour": 8.5,
+        "etoiles_par_jour": 8,
         "cree_le": "2026-12-03",
         "pousse_le": "2026-12-03",
         "licence": "MIT",
@@ -8252,10 +8448,10 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 3.03,
+        "traction": 3.01,
         "fiabilite": 4
       },
-      "pre_score": 3.26,
+      "pre_score": 3.25,
       "premiere_vue": "2026-12-11",
       "statut": "nouveau"
     },
@@ -8268,7 +8464,7 @@
       "resume": "Claude skills for LinkedIn Ads delivery and Insight Tag checks, with CSV and optional hosted access.",
       "signaux": {
         "etoiles": 142,
-        "etoiles_par_jour": 8.1,
+        "etoiles_par_jour": 7.7,
         "cree_le": "2026-12-03",
         "pousse_le": "2026-12-03",
         "licence": "MIT",
@@ -8277,10 +8473,10 @@
       },
       "pre_scores": {
         "nouveaute": 3,
-        "traction": 2.99,
+        "traction": 2.97,
         "fiabilite": 4
       },
-      "pre_score": 3.25,
+      "pre_score": 3.24,
       "premiere_vue": "2026-12-11",
       "statut": "nouveau"
     },
@@ -8310,31 +8506,6 @@
       "statut": "nouveau"
     },
     {
-      "id": "gh-firmable--firmable-mcp-gtm-skills",
-      "type": "github",
-      "titre": "Firmable/firmable-mcp-gtm-skills — 22 GTM skills for Claude Code and other MCP clients, built on the Firmable MCP: account briefs, lookalikes, CRM checks, marke",
-      "url": "https://github.com/Firmable/firmable-mcp-gtm-skills",
-      "date": "2026-11-24",
-      "resume": "22 GTM skills for Claude Code and other MCP clients, built on the Firmable MCP: account briefs, lookalikes, CRM checks, market sizing.",
-      "signaux": {
-        "etoiles": 167,
-        "etoiles_par_jour": 6.4,
-        "cree_le": "2026-11-24",
-        "pousse_le": "2026-12-11",
-        "licence": "MIT",
-        "langage": "JavaScript",
-        "sujets": "abm,b2b-data,claude-code,claude-skills,firmable,gtm,mcp,sales-intelligence"
-      },
-      "pre_scores": {
-        "nouveaute": 3,
-        "traction": 2.96,
-        "fiabilite": 4
-      },
-      "pre_score": 3.24,
-      "premiere_vue": "2026-12-03",
-      "statut": "nouveau"
-    },
-    {
       "id": "gh-akarachen--cc-remote",
       "type": "github",
       "titre": "AkaraChen/cc-remote — Claude Code with the model on a remote host and the tools on your machine",
@@ -8357,6 +8528,31 @@
       },
       "pre_score": 3.24,
       "premiere_vue": "2026-11-29",
+      "statut": "nouveau"
+    },
+    {
+      "id": "gh-firmable--firmable-mcp-gtm-skills",
+      "type": "github",
+      "titre": "Firmable/firmable-mcp-gtm-skills — 22 GTM skills for Claude Code and other MCP clients, built on the Firmable MCP: account briefs, lookalikes, CRM checks, marke",
+      "url": "https://github.com/Firmable/firmable-mcp-gtm-skills",
+      "date": "2026-11-24",
+      "resume": "22 GTM skills for Claude Code and other MCP clients, built on the Firmable MCP: account briefs, lookalikes, CRM checks, market sizing.",
+      "signaux": {
+        "etoiles": 168,
+        "etoiles_par_jour": 6.2,
+        "cree_le": "2026-11-24",
+        "pousse_le": "2026-12-11",
+        "licence": "MIT",
+        "langage": "JavaScript",
+        "sujets": "abm,b2b-data,claude-code,claude-skills,firmable,gtm,mcp,sales-intelligence"
+      },
+      "pre_scores": {
+        "nouveaute": 3,
+        "traction": 2.95,
+        "fiabilite": 4
+      },
+      "pre_score": 3.23,
+      "premiere_vue": "2026-12-03",
       "statut": "nouveau"
     },
     {

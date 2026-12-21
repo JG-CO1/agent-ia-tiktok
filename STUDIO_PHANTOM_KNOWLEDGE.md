@@ -47,6 +47,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 
 - Production du 17/12 : quota ElevenLabs épuisé (8 crédits restants, ~74 requis par épisode) : la voix s'arrête et aucun épisode n'est publiable ; vérifier le quota avant d'écrire une journée. Le vérificateur refuse « appli par appli » quand le README parle d'une liste finale, « sauvegarde » quand l'outil l'exige seulement, et un « Interdit » plus fort que « Do not use it ». Sujets neufs : Clean_your_phone, explainer-video, claude-multi-desktop.
 
+- Production du 24/12 : le QC refuse une voix < 24 s (21,9 et 22,4 s à 73 et 71 mots) : viser ≥ 78 mots dès l'écriture. Le vérificateur refuse un ordre non sourcé (« puis »), « exacte » quand la source dit « can point at », « un humain vérifie » quand la source dit seulement « check in seconds ». Dépôts « *-mcp-kit » à étoiles identiques le jour de leur création : écartés. Sujets neufs : gamedev-craft, claude-watch-video, ReelCue (hook ep.1 : « Ton agent audite ton jeu en suivant le parcours d'un joueur. »).
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).
