@@ -319,5 +319,224 @@
     ],
     "cree_le": "2026-12-18",
     "statut": "propose"
+  },
+  "monstre-rouge-a": {
+    "id": "monstre-rouge-a",
+    "source_cle": "yt:NGsC5jEPcn4",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, le monstre ne voit que le bleu. Ma mère portait du bleu.",
+    "accroche": "Dans ma ville, le monstre ne voit que la couleur bleue, alors on ne porte jamais de bleu.",
+    "deroulement": [
+      "Toute la ville s'habille en gris et cache le bleu, même le ciel est couvert de bâches.",
+      "Le soir où ma mère est partie, j'ai retrouvé son manteau bleu sur le perron.",
+      "Je comprends qu'elle l'a mis volontairement pour que le monstre ne vienne pas chez nous."
+    ],
+    "chute": "Le monstre ne l'a jamais prise : il suit son manteau depuis, pour me protéger.",
+    "question_finale": "Quelle couleur ferais-tu disparaître de ta ville ?",
+    "mecanisme_viral": "Règle de survie testable (couleur) plus parent disparu, notre mécanisme le mieux classé.",
+    "sons_suggeres": [
+      {
+        "description": "Drone grave puis note de piano, bruitage original"
+      }
+    ],
+    "montage": [
+      "Règle dite en 1 s avec texte à l'écran",
+      "Ville en gris, un seul point bleu",
+      "Silence avant la chute"
+    ],
+    "ne_pas_reprendre": [
+      "la couleur rouge de la source",
+      "le monstre et le décor de FactoHQ",
+      "titre et dialogues de la vidéo source"
+    ],
+    "mecanismes": [
+      "regle_couleur",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-21",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/monstre-rouge-a.md"
+  },
+  "monstre-rouge-b": {
+    "id": "monstre-rouge-b",
+    "source_cle": "yt:NGsC5jEPcn4",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle n°5 de la ville : le brouillard n'entend que ceux qui chuchotent",
+    "accroche": "Règle n°5 de la ville : quand le brouillard tombe, on parle fort, car il n'entend que les chuchotements.",
+    "deroulement": [
+      "Chaque soir toute la ville crie des banalités pour couvrir les voix.",
+      "Mon père chuchote toujours une phrase à ma fenêtre.",
+      "Je réalise que je dois répondre à voix haute, jamais en chuchotant."
+    ],
+    "chute": "Le chuchotement de mon père était sa voix, retenue dans le brouillard depuis son départ.",
+    "question_finale": "Tu répondrais à une voix que tu reconnais ?",
+    "mecanisme_viral": "Règle sensorielle (son à la place de la couleur) avec voix retrouvée, mécanisme classé 2e chez nous.",
+    "sons_suggeres": [
+      {
+        "description": "Brouillard sonore et chuchotement, composition originale"
+      }
+    ],
+    "montage": [
+      "Plans larges dans le brouillard",
+      "Sous-titres qui s'effacent quand on chuchote"
+    ],
+    "ne_pas_reprendre": [
+      "monstre qui voit la couleur",
+      "titre et décor de FactoHQ"
+    ],
+    "mecanismes": [
+      "regle_sensorielle",
+      "voix_retrouvee",
+      "parent_disparu"
+    ],
+    "cree_le": "2026-12-21",
+    "statut": "propose"
+  },
+  "monstre-rouge-c": {
+    "id": "monstre-rouge-c",
+    "source_cle": "yt:NGsC5jEPcn4",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans ma ville, le monstre ne voit que les chaussettes dépareillées",
+    "accroche": "Dans ma ville, le monstre ne voit que les chaussettes dépareillées, alors tout le monde les assortit.",
+    "deroulement": [
+      "Le maire contrôle les chaussettes à l'entrée de la ville.",
+      "Je suis le seul à avoir perdu une chaussette dans la machine.",
+      "Je me cache dans un tiroir de chaussettes, le monstre arrive."
+    ],
+    "chute": "Le monstre est juste venu rendre la chaussette perdue.",
+    "question_finale": "Où va ta chaussette perdue ?",
+    "mecanisme_viral": "Absurde en une phrase, escalade, chute visuelle, identification universelle.",
+    "sons_suggeres": [
+      {
+        "description": "Bruitage comique de tiroir et de pas, original"
+      }
+    ],
+    "montage": [
+      "Cuts rapides sur chaque contrôle",
+      "Zoom comique final"
+    ],
+    "ne_pas_reprendre": [
+      "la couleur rouge",
+      "le ton de survie de la source"
+    ],
+    "mecanismes": [
+      "gag_escalade",
+      "humour_absurde",
+      "tout_le_monde_sauf_moi"
+    ],
+    "cree_le": "2026-12-21",
+    "statut": "propose"
+  },
+  "une-phrase-a": {
+    "id": "une-phrase-a",
+    "source_cle": "yt:XVmrVgXTqD8",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, on n'a le droit de dire qu'une phrase par jour. J'ai gaspillé la mienne.",
+    "accroche": "Dans ma ville, chaque habitant n'a le droit qu'à une seule phrase par jour.",
+    "deroulement": [
+      "Les habitants préparent leur phrase du jour à l'avance, la ville est silencieuse.",
+      "Ma mère disparue me laissait toujours sa phrase sur un papier à ma porte.",
+      "Ce matin, le papier est là, mais ce n'est pas son écriture."
+    ],
+    "chute": "C'est mon écriture : je lui avais laissé la dernière phrase avant qu'elle parte, elle me la rend.",
+    "question_finale": "Quelle serait ta phrase du jour ?",
+    "mecanisme_viral": "Contrainte formelle de la tendance plus parent disparu et objet souvenir (nos meilleurs mécanismes).",
+    "sons_suggeres": [
+      {
+        "description": "Silence, puis note de piano originale"
+      }
+    ],
+    "montage": [
+      "Chaque phrase en gros texte à l'écran",
+      "Silence entre les phrases"
+    ],
+    "ne_pas_reprendre": [
+      "la contrainte telle quelle de Baseplate",
+      "dialogues et personnages de la source"
+    ],
+    "mecanismes": [
+      "phrase_unique",
+      "parent_disparu",
+      "objet_souvenir"
+    ],
+    "cree_le": "2026-12-21",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/une-phrase-a.md"
+  },
+  "une-phrase-b": {
+    "id": "une-phrase-b",
+    "source_cle": "yt:XVmrVgXTqD8",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle n°7 de la ville : chacun a un seul mot de trop, et le mien est mon prénom",
+    "accroche": "Règle n°7 de la ville : chaque habitant a un seul mot qu'il ne doit jamais dire, et le mien est mon prénom.",
+    "deroulement": [
+      "Les autres échangent leurs mots interdits comme des secrets.",
+      "Personne ne m'appelle jamais, on m'appelle « toi ».",
+      "Un soir quelqu'un crie mon prénom dans la rue."
+    ],
+    "chute": "C'était ma mère, qui avait aussi un mot interdit : le mien.",
+    "question_finale": "Quel mot t'est interdit ?",
+    "mecanisme_viral": "Règle verbale personnelle avec voix retrouvée, proche de interdit_mot.",
+    "sons_suggeres": [
+      {
+        "description": "Note tenue de la sonothèque"
+      }
+    ],
+    "montage": [
+      "Le mot masqué à l'écran",
+      "Silence avant la chute"
+    ],
+    "ne_pas_reprendre": [
+      "contrainte une phrase de la source"
+    ],
+    "mecanismes": [
+      "interdit_mot",
+      "voix_retrouvee",
+      "parent_disparu"
+    ],
+    "cree_le": "2026-12-21",
+    "statut": "propose"
+  },
+  "une-phrase-c": {
+    "id": "une-phrase-c",
+    "source_cle": "yt:XVmrVgXTqD8",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans ma ville, le maire ne parle qu'en une seule phrase de 40 mots",
+    "accroche": "Dans ma ville, le maire n'a le droit qu'à une seule phrase, alors il ne s'arrête jamais.",
+    "deroulement": [
+      "Le maire commence son discours et refuse de finir sa phrase.",
+      "Les habitants attendent un point qui ne vient pas.",
+      "Il passe la nuit à la rallonger avec des virgules."
+    ],
+    "chute": "Le point final arrive : « bref. », et toute la ville applaudit.",
+    "question_finale": "Quelle serait ta phrase interminable ?",
+    "mecanisme_viral": "Gag d'escalade en une phrase, chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Applaudissements en bruitage original"
+      }
+    ],
+    "montage": [
+      "Texte qui défile sans fin",
+      "Cuts rapides sur les visages"
+    ],
+    "ne_pas_reprendre": [
+      "l'histoire de Baseplate",
+      "dialogues et personnages de la source"
+    ],
+    "mecanismes": [
+      "gag_escalade",
+      "humour_absurde",
+      "phrase_unique"
+    ],
+    "cree_le": "2026-12-21",
+    "statut": "propose"
   }
 }
