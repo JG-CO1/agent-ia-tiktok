@@ -1,0 +1,202 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "parapluie",
+  "episode": "regle-parapluie",
+  "id": "regle-parapluie",
+  "titre": "RÈGLE N°17 DE LA VILLE : PERSONNE N'A LE DROIT DE TENIR SON PROPRE PARAPLUIE",
+  "publication": {
+    "titre": "Règle n°17 de la ville : personne n'a le droit de tenir son propre parapluie",
+    "bio": [
+      "Dans ma ville, personne n'a le droit de tenir son propre parapluie : quelqu'un le tient pour toi, et si tu te retournes pour voir qui, il s'envole pour toujours.",
+      "Moi, j'avais honte de mon grand frère, toujours trempé… jusqu'au soir de la tempête où je me suis retournée."
+    ],
+    "question": "Et toi, qui tient ton parapluie depuis toujours ?",
+    "rappel": "Règle n°18 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle17",
+      "#InThisTown",
+      "#Storytime",
+      "#GrandFrere",
+      "#Famille"
+    ]
+  },
+  "twist": "Règle n°17 : personne n'a le droit de tenir son propre parapluie ; quelqu'un doit le tenir pour toi, et si tu te retournes pour voir qui, ton parapluie s'envole pour toujours (quand il pleut, on marche par deux : le boulanger abrite la fleuriste, les jumeaux du numéro huit s'abritent l'un l'autre en tournant en rond). Depuis ses cinq ans, dès qu'il pleut, un parapluie jaune s'ouvre au-dessus de Lila (12 ans, narratrice), avec le pansement qu'elle y a collé à cinq ans. Son grand frère Noé (17 ans) est toujours trempé ; à l'école on l'appelle « l'éponge » ; elle a honte et fait semblant de ne pas le connaître. Un soir de tempête, son parapluie tient, mais derrière elle quelqu'un tousse, une toux qu'elle connaît par cœur. Elle se retourne : Noé, trempé, tient le manche du parapluie jaune ; le parapluie s'envole. Depuis sept ans, il marchait derrière elle sous la pluie. Elle ouvre le vieux parapluie noir de Noé et, pour la première fois, c'est elle qui le tient au-dessus de son frère. Pas de mère au centre.",
+  "cloture": "Et toi, qui tient ton parapluie depuis toujours ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "parapluie",
+    "jaune",
+    "Noé",
+    "frère",
+    "pluie"
+  ],
+  "mots_rouges": [
+    "retournes",
+    "s'envole",
+    "tempête",
+    "trempé",
+    "honte"
+  ],
+  "voix_persos": {
+    "narratrice": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.1,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "noe": {
+      "voice_id": "DbbNuBL7lf62XwY7arQb",
+      "vitesse": 1.02,
+      "stabilite": 0.45,
+      "style": 0.4
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.06,
+  "prononciation": {
+    "n°17": "numéro-dix-sept",
+    "n°18": "numéro-dix-huit"
+  },
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle n°17 de la ville : personne n'a le droit de tenir son propre parapluie. Quelqu'un doit le tenir pour toi. Et si tu te retournes pour voir qui, ton parapluie s'envole pour toujours.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Règle n°17 de la ville : personne n'a le droit de tenir son propre parapluie. Quelqu'un doit le tenir pour toi. Et si tu te retournes pour voir qui, ton parapluie s'envole pour toujours.",
+          "pause_avant": 0.15,
+          "dit": "Règle numéro-dix-sept de la ville : personne n'a le droit de tenir son propre parapluie. Quelqu'un doit le tenir pour toi. Et si tu te retournes pour voir qui, ton parapluie s'envole pour toujours."
+        }
+      ]
+    },
+    {
+      "titre": "Par deux",
+      "texte": "Alors, quand il pleut, on marche par deux. Le boulanger abrite la fleuriste. Les jumeaux du numéro huit s'abritent l'un l'autre, en tournant en rond.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Alors, quand il pleut, on marche par deux. Le boulanger abrite la fleuriste. Les jumeaux du numéro huit s'abritent l'un l'autre, en tournant en rond.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le parapluie jaune",
+      "texte": "Moi, depuis mes cinq ans, dès qu'il pleut, un parapluie jaune s'ouvre au-dessus de ma tête. Avec le pansement que j'ai collé dessus, cette année-là.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Moi, depuis mes cinq ans, dès qu'il pleut, un parapluie jaune s'ouvre au-dessus de ma tête. Avec le pansement que j'ai collé dessus, cette année-là.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "L'éponge",
+      "texte": "Mon grand frère, Noé, lui, est toujours trempé. À l'école, on l'appelle l'éponge. Moi, j'avais honte. Je faisais semblant de ne pas le connaître.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Mon grand frère, Noé, lui, est toujours trempé. À l'école, on l'appelle l'éponge. Moi, j'avais honte. Je faisais semblant de ne pas le connaître.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La tempête",
+      "texte": "Mardi soir, une tempête est tombée sur la ville. Les parapluies s'envolaient de partout. Le mien tremblait, mais il tenait.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Mardi soir, une tempête est tombée sur la ville. Les parapluies s'envolaient de partout. Le mien tremblait, mais il tenait.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La toux",
+      "texte": "Derrière moi, quelqu'un toussait. Une toux que je connaissais par cœur.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Derrière moi, quelqu'un toussait. Une toux que je connaissais par cœur.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Je me suis retournée",
+      "texte": "Alors je me suis retournée. Noé. Les cheveux collés, les mains bleues de froid, et dans son poing, le manche de mon parapluie jaune. Fallait pas te retourner, Lila. Le parapluie s'est envolé.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Alors je me suis retournée.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Noé. Les cheveux collés, les mains bleues de froid, et dans son poing, le manche de mon parapluie jaune.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "noe",
+          "texte": "Fallait pas te retourner, Lila.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Le parapluie s'est envolé.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Sept ans",
+      "texte": "Depuis sept ans, il marchait derrière moi sous la pluie. Il se laissait tremper, pour que moi, je reste au sec.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Depuis sept ans, il marchait derrière moi sous la pluie. Il se laissait tremper, pour que moi, je reste au sec.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Mon tour",
+      "texte": "Ce soir-là, j'ai ouvert son vieux parapluie noir. Et pour la première fois, c'est moi qui l'ai tenu au-dessus de mon frère.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Ce soir-là, j'ai ouvert son vieux parapluie noir. Et pour la première fois, c'est moi qui l'ai tenu au-dessus de mon frère.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Demain",
+      "texte": "Deviens habitant de la ville : abonne-toi. Règle n°18, demain. Et toi, qui tient ton parapluie depuis toujours ?",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Deviens habitant de la ville : abonne-toi. Règle n°18, demain.",
+          "pause_avant": 0.6,
+          "dit": "Deviens habitant de la ville : abonne-toi. Règle numéro-dix-huit, demain."
+        },
+        {
+          "qui": "narratrice",
+          "texte": "Et toi, qui tient ton parapluie depuis toujours ?",
+          "pause_avant": 0.4
+        }
+      ]
+    }
+  ]
+}

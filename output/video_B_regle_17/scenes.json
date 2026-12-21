@@ -1,0 +1,456 @@
+{
+ "titre": "Règle n°17 de la ville : personne n'a le droit de tenir son propre parapluie",
+ "duree_s": 84.95,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 231,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 10.95,
+   "texte": "Règle n°17 de la ville : personne n'a le droit de tenir son propre parapluie. Quelqu'un doit le tenir pour toi. Et si tu te retournes pour voir qui, ton parapluie s'envole pour toujours.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Règle n°17 de la ville : personne n'a le droit de tenir son propre parapluie. Quelqu'un doit le tenir pour toi. Et si tu te retournes pour voir qui, ton parapluie s'envole pour toujours.",
+     "debut_s": 0.15,
+     "fin_s": 10.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.53,
+     "image": "« Règle n°17 de la ville » (accroche) : la rue étroite sous la bruine, vue d'en haut ; des couples marchent sous des parapluies croisés"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.53,
+     "duree_s": 2.58,
+     "image": "« Personne n'a le droit de tenir son propre parapluie » : un couple marche ; chacun tient le parapluie de l'autre (les deux bras se croisent)"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 5.11,
+     "duree_s": 1.66,
+     "image": "« Quelqu'un doit le tenir pour toi » : le panneau « RÈGLE N°17 : NE TIENS JAMAIS TON PARAPLUIE » sur le trottoir"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 6.77,
+     "duree_s": 1.92,
+     "image": "« Et si tu te retournes pour voir qui » : un passant se retourne vers la dame qui tient son parapluie, derrière lui"
+    },
+    {
+     "id": "s1p5",
+     "debut_s": 8.7,
+     "duree_s": 2.19,
+     "image": "« Ton parapluie s'envole pour toujours » : le parapluie arraché tournoie et monte dans le ciel gris ; le passant, bouche bée"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Par deux",
+   "debut_s": 10.95,
+   "fin_s": 19.45,
+   "texte": "Alors, quand il pleut, on marche par deux. Le boulanger abrite la fleuriste. Les jumeaux du numéro huit s'abritent l'un l'autre, en tournant en rond.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors, quand il pleut, on marche par deux. Le boulanger abrite la fleuriste. Les jumeaux du numéro huit s'abritent l'un l'autre, en tournant en rond.",
+     "debut_s": 10.95,
+     "fin_s": 19.34
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 10.89,
+     "duree_s": 2.6,
+     "image": "« Alors, quand il pleut, on marche par deux » : la rue, en hauteur ; tous les passants vont par deux, parapluies croisés"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 13.49,
+     "duree_s": 2.23,
+     "image": "« Le boulanger abrite la fleuriste » : devant leurs boutiques, ils marchent côte à côte ; il tient le parapluie de la fleuriste, elle tient le sien"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 15.72,
+     "duree_s": 2.34,
+     "image": "« Les jumeaux du numéro huit s'abritent l'un l'autre » : devant leur porte (la plaque 8), deux enfants tournent en rond sous leurs deux parapluies"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 18.06,
+     "duree_s": 1.33,
+     "image": "« En tournant en rond » (plongée) : vus d'en haut, les deux parapluies tournent comme une toupie"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le parapluie jaune",
+   "debut_s": 19.45,
+   "fin_s": 27.19,
+   "texte": "Moi, depuis mes cinq ans, dès qu'il pleut, un parapluie jaune s'ouvre au-dessus de ma tête. Avec le pansement que j'ai collé dessus, cette année-là.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Moi, depuis mes cinq ans, dès qu'il pleut, un parapluie jaune s'ouvre au-dessus de ma tête. Avec le pansement que j'ai collé dessus, cette année-là.",
+     "debut_s": 19.45,
+     "fin_s": 27.08
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 19.39,
+     "duree_s": 2.49,
+     "image": "« Moi, depuis mes cinq ans, dès qu'il pleut » : Lila, ciré rouge et cartable, marche vers nous ; quelqu'un la suit, caché derrière elle"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 21.88,
+     "duree_s": 2.42,
+     "image": "« Un parapluie jaune s'ouvre au-dessus de ma tête » : une main derrière elle lève le parapluie jaune, qui s'ouvre d'un coup"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 24.29,
+     "duree_s": 1.21,
+     "image": "« Avec le pansement que j'ai collé dessus » (gros plan, vu d'en dessous) : sous la toile jaune, un pansement avec un petit cœur dessiné"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 25.5,
+     "duree_s": 1.63,
+     "image": "« Cette année-là » (souvenir bref) : Lila à cinq ans, sur la pointe des pieds, colle le pansement sous le parapluie jaune"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "L'éponge",
+   "debut_s": 27.19,
+   "fin_s": 36.14,
+   "texte": "Mon grand frère, Noé, lui, est toujours trempé. À l'école, on l'appelle l'éponge. Moi, j'avais honte. Je faisais semblant de ne pas le connaître.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Mon grand frère, Noé, lui, est toujours trempé. À l'école, on l'appelle l'éponge. Moi, j'avais honte. Je faisais semblant de ne pas le connaître.",
+     "debut_s": 27.19,
+     "fin_s": 36.04
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 27.13,
+     "duree_s": 1.85,
+     "image": "« Mon grand frère, Noé, lui » : la cour de l'école sous la pluie ; un grand garçon trempé entre, de dos"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 28.98,
+     "duree_s": 1.32,
+     "image": "« Est toujours trempé » : de dos, la capuche dégouline, les cheveux collés ; un vieux parapluie noir FERMÉ pend à son poignet"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 30.3,
+     "duree_s": 2.11,
+     "image": "« À l'école, on l'appelle l'éponge » : sous le préau, les élèves le montrent du doigt et rient"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 32.41,
+     "duree_s": 1.58,
+     "image": "« Moi, j'avais honte » : Lila, avec deux copines sous le préau ; elle baisse les yeux"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 34,
+     "duree_s": 2.08,
+     "image": "« Je faisais semblant de ne pas le connaître » : elle tourne la tête ; au fond, flou, son frère trempé passe seul vers la porte"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La tempête",
+   "debut_s": 36.14,
+   "fin_s": 43.71,
+   "texte": "Mardi soir, une tempête est tombée sur la ville. Les parapluies s'envolaient de partout. Le mien tremblait, mais il tenait.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Mardi soir, une tempête est tombée sur la ville. Les parapluies s'envolaient de partout. Le mien tremblait, mais il tenait.",
+     "debut_s": 36.14,
+     "fin_s": 43.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 36.08,
+     "duree_s": 2.04,
+     "image": "« Mardi soir, une tempête est tombée » : la rue la nuit, la pluie en biais, un éclair ; au loin, un petit parapluie jaune avance"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 38.12,
+     "duree_s": 0.98,
+     "image": "« Sur la ville » (très haut) : les toits sous l'orage, les lampadaires orange, un éclair"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 39.1,
+     "duree_s": 2.19,
+     "image": "« Les parapluies s'envolaient de partout » : les parapluies des couples s'arrachent et tournoient au-dessus de la rue"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 41.29,
+     "duree_s": 2.36,
+     "image": "« Le mien tremblait, mais il tenait » : Lila avance contre le vent ; le parapluie jaune tremble au-dessus d'elle, tenu par une main qu'on ne voit pas"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La toux",
+   "debut_s": 43.71,
+   "fin_s": 48.28,
+   "texte": "Derrière moi, quelqu'un toussait. Une toux que je connaissais par cœur.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Derrière moi, quelqu'un toussait. Une toux que je connaissais par cœur.",
+     "debut_s": 43.71,
+     "fin_s": 48.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 43.65,
+     "duree_s": 2.11,
+     "image": "« Derrière moi, quelqu'un toussait » : Lila s'arrête net sous le parapluie jaune ; elle tourne un peu la tête"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 45.76,
+     "duree_s": 2.45,
+     "image": "« Une toux que je connaissais par cœur » (gros plan) : le visage de Lila, les yeux grands ouverts ; elle a compris"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Je me suis retournée",
+   "debut_s": 48.28,
+   "fin_s": 61.79,
+   "texte": "Alors je me suis retournée. Noé. Les cheveux collés, les mains bleues de froid, et dans son poing, le manche de mon parapluie jaune. Fallait pas te retourner, Lila. Le parapluie s'est envolé.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors je me suis retournée.",
+     "debut_s": 48.28,
+     "fin_s": 50.1
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Noé. Les cheveux collés, les mains bleues de froid, et dans son poing, le manche de mon parapluie jaune.",
+     "debut_s": 50.45,
+     "fin_s": 57.03
+    },
+    {
+     "qui": "noe",
+     "texte": "Fallait pas te retourner, Lila.",
+     "debut_s": 57.28,
+     "fin_s": 59.33
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Le parapluie s'est envolé.",
+     "debut_s": 59.56,
+     "fin_s": 61.46
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 48.22,
+     "duree_s": 2.17,
+     "image": "« Alors je me suis retournée » : lentement, Lila pivote, dos à nous"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 50.39,
+     "duree_s": 2.19,
+     "image": "« Noé » (de trois-quarts face, Lila de dos au bord du cadre) : c'est son grand frère, trempé, qui tient le parapluie jaune au-dessus d'elle"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 52.57,
+     "duree_s": 1.47,
+     "image": "« Les mains bleues de froid » : de profil, Noé, le bras levé qui tient le parapluie au-dessus de sa sœur ; son vieux parapluie noir fermé au poignet"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 54.05,
+     "duree_s": 3.17,
+     "image": "« Et dans son poing, le manche de mon parapluie jaune » (gros plan) : la main bleue serrée sur le manche, puis, en remontant, le pansement au cœur"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 57.22,
+     "duree_s": 2.28,
+     "image": "« Fallait pas te retourner, Lila » : face à face, sous le parapluie jaune ; Noé lui parle doucement"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 59.5,
+     "duree_s": 2.23,
+     "image": "« Le parapluie s'est envolé » : le vent l'arrache ; le parapluie jaune tournoie et disparaît dans l'orage, sous un éclair"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Sept ans",
+   "debut_s": 61.79,
+   "fin_s": 68.45,
+   "texte": "Depuis sept ans, il marchait derrière moi sous la pluie. Il se laissait tremper, pour que moi, je reste au sec.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Depuis sept ans, il marchait derrière moi sous la pluie. Il se laissait tremper, pour que moi, je reste au sec.",
+     "debut_s": 61.79,
+     "fin_s": 68.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 61.73,
+     "duree_s": 1.62,
+     "image": "« Depuis sept ans, il marchait » (souvenir) : Lila à cinq ans sous le parapluie jaune ; Noé, dix ans, la suit, trempé"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 63.35,
+     "duree_s": 1.55,
+     "image": "« Derrière moi sous la pluie » (souvenir) : même rue, même parapluie ; Lila a neuf ans, Noé quatorze"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 64.89,
+     "duree_s": 1.36,
+     "image": "« Il se laissait tremper » (souvenir) : même rue ; Lila a douze ans, Noé dix-sept, la tête basse sous la pluie"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 66.25,
+     "duree_s": 2.13,
+     "image": "« Pour que moi, je reste au sec » : de face, Lila au sec sous le jaune ; derrière elle, Noé trempé"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Mon tour",
+   "debut_s": 68.45,
+   "fin_s": 75.43,
+   "texte": "Ce soir-là, j'ai ouvert son vieux parapluie noir. Et pour la première fois, c'est moi qui l'ai tenu au-dessus de mon frère.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Ce soir-là, j'ai ouvert son vieux parapluie noir. Et pour la première fois, c'est moi qui l'ai tenu au-dessus de mon frère.",
+     "debut_s": 68.45,
+     "fin_s": 75.18
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 68.39,
+     "duree_s": 3.02,
+     "image": "« Ce soir-là, j'ai ouvert son vieux parapluie noir » : Lila prend le parapluie noir au poignet de Noé et l'ouvre"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 71.4,
+     "duree_s": 1.4,
+     "image": "« Et pour la première fois » (contre-plongée) : sur la pointe des pieds, elle tient le parapluie noir au-dessus de son grand frère"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 72.8,
+     "duree_s": 2.57,
+     "image": "« C'est moi qui l'ai tenu au-dessus de mon frère » : ils rentrent ensemble sous la pluie dorée ; tout là-haut, un minuscule parapluie jaune"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Demain",
+   "debut_s": 75.43,
+   "fin_s": 83.93,
+   "texte": "Deviens habitant de la ville : abonne-toi. Règle n°18, demain. Et toi, qui tient ton parapluie depuis toujours ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Deviens habitant de la ville : abonne-toi. Règle n°18, demain.",
+     "debut_s": 75.43,
+     "fin_s": 80.8
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, qui tient ton parapluie depuis toujours ?",
+     "debut_s": 80.86,
+     "fin_s": 83.67
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 75.37,
+     "duree_s": 2.87,
+     "image": "« Deviens habitant de la ville : abonne-toi » : la rue dorée ; les couples sous leurs parapluies croisés ; Lila et Noé au milieu"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 78.23,
+     "duree_s": 2.57,
+     "image": "« Règle n°18, demain » : l'affiche « RÈGLE N°18 » sur son panneau, au bord du trottoir"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 80.8,
+     "duree_s": 1.66,
+     "image": "« Et toi, qui tient ton parapluie » : la rue, de loin ; des dizaines de parapluies croisés"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 82.46,
+     "duree_s": 2.47,
+     "image": "« Depuis toujours ? » : la caméra s'élève au-dessus des toits ; la pluie dorée ; les parapluies deviennent des points de couleur"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui tient ton parapluie depuis toujours ?",
+ "appel_abonnement": "Deviens habitant de la ville : abonne-toi. Règle n°18, demain."
+}

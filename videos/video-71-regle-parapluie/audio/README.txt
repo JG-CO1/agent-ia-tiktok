@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narratrice, noe ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : conte/carillon, conte/coeur, parapluie/arrache, parapluie/carillon, parapluie/claque-toile, parapluie/cloche-ecole, parapluie/coeur, parapluie/eclabousse, parapluie/eclair, parapluie/ecole, parapluie/gouttiere, parapluie/montee, parapluie/oiseaux, parapluie/ouvre-noir, parapluie/ouvre-parapluie, parapluie/pansement, parapluie/pas-flaque, parapluie/pluie-fine, parapluie/rafale, parapluie/rires, parapluie/souvenir, parapluie/sting, parapluie/tambour-toile, parapluie/tempete, parapluie/tonnerre, parapluie/toux, parapluie/whoosh
