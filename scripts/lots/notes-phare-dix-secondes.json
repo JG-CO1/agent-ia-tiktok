@@ -1,0 +1,27 @@
+{
+ "lettre": "A",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Malo, narrateur (« Jeunot »), Rose, sa tante, gardienne du phare (« Sarah Expressive »). Durée 85,5 s.",
+  "- **Structure** : 9 scènes, 49 plans, 233 mots prononcés, 3 vrais gros plans (la lampe « M + Y », le cri de Malo, son visage éclairé de rouge). Yanis n'apparaît sur l'autre rive qu'après 64,9 s. Pas d'appel d'abonnement parlé.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun lieu réel, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Petit port original en blocs : phare rayé bleu et blanc sur son rocher, lentille dorée, balcon, escalier en colimaçon, horloge de laiton arrêtée sur 22 h 00, maisons bleues, grande baie et maisons de l'autre rive, pancarte « INTERDIT DE DEMANDER POURQUOI ».",
+  "",
+  "**Personnages.** Malo (ciré jaune, marinière, cheveux noirs en épis), Rose (tresse blonde, foulard rouge, salopette de gardienne), Yanis (sweat rouge à bretelles, boucles brunes), quatre pêcheurs aux bonnets de couleur.",
+  "",
+  "**Objet central.** Les deux lampes rouges gravées « M + Y » : échangées en S4, jetée au tiroir en S5, retrouvée en S9. Le rouge ne revient dans l'image qu'au twist (57,11 s).",
+  "",
+  "**Son commun.** Musique de marque originale, version mélancolique, gain 0,30. 37 bruitages synthétisés en local (`video/public/sfx/phare/`), 158 sons placés sur les mots et les gestes : grand interrupteur du phare, mer, pluie, camion, tiroir, marches de fer, battement des éclairs, sting."
+ ],
+ "scenes": [
+  {"son": "faisceau qui ronronne, claquement de l'extinction à 1,71 s, mer calme.", "transition": "ouverture directe sur le phare allumé, puis la nuit nette.", "cle_titre": "Accroche (0–3 s)", "cle": "« la lumière s'éteint dix secondes chaque nuit » : le phare s'éteint sous nos yeux."},
+  {"son": "horloge du port, extinction à 7,85 s, souffles retenus, retour de la lumière à 12,76 s.", "transition": "le port entier passe au bleu nuit, puis tout reprend comme si de rien n'était."},
+  {"son": "chiffon sur le verre, vent du balcon.", "transition": "la lanterne, le balcon vu de la mer, le regard de Rose vers la baie."},
+  {"son": "trois petites notes pour trois éclairs, mouettes au crépuscule.", "transition": "souvenir rose : les deux amis se répondent d'un bord à l'autre du port."},
+  {"son": "pluie, moteur du camion, feuilles de calendrier, tiroir qui claque.", "transition": "jour gris, un an passe, la lampe disparaît dans le tiroir."},
+  {"son": "extinction à 44,95 s, marches de fer, cri à 48,0 s.", "transition": "l'escalier quatre à quatre, le balcon, puis « Retourne-toi, Malo »."},
+  {"son": "silence sur un souffle de vent, sting à 56,7 s, trois battements à 58,23, 59,25 et 60,00 s.", "transition": "la grande baie vide par-dessus l'épaule de Malo, puis la lumière rouge et son reflet.", "cle_titre": "Twist (S7)", "cle": "une petite lampe rouge clignote sur l'autre rive : Yanis n'a jamais cessé d'appeler."},
+  {"son": "interrupteur à 70,25 s, pluie, neige et nuit d'été sur l'autre rive.", "transition": "démonstration phare allumé puis éteint, trois saisons de Yanis, Rose abaisse l'interrupteur.", "cle_titre": "Vérité (S8)", "cle": "la tante éteignait un phare entier pour qu'il voie la lampe de son ami."},
+  {"son": "pas de course, tiroir, trois éclairs, cris de joie des pêcheurs (sans mots), fondu sur la mer.", "transition": "Malo répond, les pêcheurs lancent leurs bonnets, plan large final aux deux lumières rouges.", "cle_titre": "Fin", "cle": "la question est la dernière chose prononcée : « à qui tu enverrais trois éclairs ? »"}
+ ]
+}

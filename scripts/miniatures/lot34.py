@@ -12,6 +12,13 @@ S = "histoires/sorties"
 O = "output"
 
 
+def a() -> None:
+    # Malo, le visage éclairé de rouge par une lumière hors champ ; derrière lui, le phare est éteint. Yanis non montré.
+    fabriquer(f"{S}/phare-dix-secondes/miniature-brut-1.png", f"{O}/video_A_phare/miniature.jpg",
+              "ÉTEINS TOUT !", y=400, taille=230, couleur=JAUNE, coupe=["ÉTEINS", "TOUT !"],
+              recadrage=(0.5, 0.5, 1.0), vignette=(0.35, 0.6, 0.4), etal=(1.25, 1.35, 1.12))
+
+
 def c() -> None:
     # Margot hurle, yeux injectés, pendant que la maison violette part en fumée ; bulle « … ».
     fabriquer(f"{S}/humour-phrases/miniature-brut-1.png", f"{O}/video_C_phrases/miniature.jpg",
@@ -19,7 +26,7 @@ def c() -> None:
               recadrage=(0.511, 0.514, 1.12), vignette=(0.25, 0.7, 0.35), etal=(1.15, 1.35, 1.12))
 
 
-TOUT = {"C": c}
+TOUT = {"A": a, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):
