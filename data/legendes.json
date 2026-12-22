@@ -237,6 +237,33 @@
       "commentaire_epingle": "Tu mettrais quelle ambiance sur ta dernière vidéo ?"
     },
     {
+      "id": "2026-12-25-1-cinetic-film-de-lancement",
+      "titre": "Ton agent peut monter la vidéo de démo de ton projet",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-25T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Ton agent de code peut monter la vidéo de démo de ton projet avec le skill Cinetic. Tu filmerais quel projet ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quel projet tu voudrais voir en vidéo de démo ?"
+    },
+    {
+      "id": "2026-12-25-2-small-business-factures-service",
+      "titre": "Qui te doit de l'argent ? Claude prépare les relances",
+      "format": "business",
+      "heure_tiktok": "2026-12-25T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Avec le plugin Small Business, Claude peut préparer tes relances de factures en retard, et rien ne part sans ton accord. Idée de service à tester : tu la proposerais à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #facturation #apprendresurtiktok",
+      "commentaire_epingle": "À qui tu proposerais ce service ?"
+    },
+    {
+      "id": "2026-12-25-3-claude-3d-builds-impression",
+      "titre": "Décris un objet, Claude le modélise pour ton imprimante 3D",
+      "format": "actu",
+      "heure_tiktok": "2026-12-25T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Tu décris un objet, Claude construit le modèle 3D que ton imprimante peut fabriquer (bêta, offres Pro, Max et Ultra). Tu fabriquerais quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #claude3dbuilds #apprendresurtiktok",
+      "commentaire_epingle": "Quel objet tu ferais modéliser en premier ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",

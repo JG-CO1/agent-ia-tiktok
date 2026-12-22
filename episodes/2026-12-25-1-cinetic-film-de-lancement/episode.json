@@ -219,8 +219,21 @@
     ],
     "commentaire_epingle": "Quel projet tu voudrais voir en vidéo de démo ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 133,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/133",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "4friUeIawUg",
+      "url": "https://youtube.com/shorts/4friUeIawUg",
+      "statut": "programme",
+      "verifie_le": "2026-12-22T13:51:30.669Z",
+      "programme_pour": "2026-12-25T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-22T13:17:59.119Z",
@@ -291,6 +304,16 @@
       "date": "2026-12-22T13:42:06.361Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-22T13:50:58.678Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/133"
+    },
+    {
+      "date": "2026-12-22T13:51:30.670Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-25T09:00:00+01:00"
     }
   ]
 }
