@@ -1,0 +1,492 @@
+{
+ "titre": "Règle n°19 de la ville : interdit d'allumer une lampe… ici, seuls les rires éclairent",
+ "duree_s": 85.91,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 235,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 7.1,
+   "texte": "Règle n°19 de la ville : interdit d'allumer une lampe. Ici, seuls les rires éclairent les maisons.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Règle n°19 de la ville : interdit d'allumer une lampe. Ici, seuls les rires éclairent les maisons.",
+     "debut_s": 0.15,
+     "fin_s": 7.04
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.53,
+     "image": "« Règle n°19 de la ville » (accroche) : au balcon, la boulangère éclate de rire et TOUTE sa maison s'allume d'or ; puis une deuxième, une troisième"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.53,
+     "duree_s": 1.63,
+     "image": "« interdit d'allumer une lampe » : un homme tend la main vers l'interrupteur condamné par une croix en bois ; panneau RÈGLE N°19"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.17,
+     "duree_s": 2.87,
+     "image": "« Ici, seuls les rires éclairent les maisons » : la ruelle qui monte s'allume maison après maison"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "À tâtons",
+   "debut_s": 7.1,
+   "fin_s": 16.28,
+   "texte": "Chez la boulangère, on y voit comme en plein jour. Les jumeaux du huit se chatouillent, pour finir leurs devoirs. Et chez monsieur Fernand… on mange à tâtons.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Chez la boulangère, on y voit comme en plein jour. Les jumeaux du huit se chatouillent, pour finir leurs devoirs. Et chez monsieur Fernand… on mange à tâtons.",
+     "debut_s": 7.1,
+     "fin_s": 16.17
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 7.04,
+     "duree_s": 1.58,
+     "image": "« Chez la boulangère » : son mari danse avec une baguette en guise de moustache ; elle est pliée de rire"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.62,
+     "duree_s": 1.28,
+     "image": "« on voit comme en plein jour » : devant la vitrine éblouissante, un passant se protège derrière ses lunettes noires"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 9.9,
+     "duree_s": 1.58,
+     "image": "« Les jumeaux du 8 se chatouillent »"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 11.49,
+     "duree_s": 1.55,
+     "image": "« pour finir leurs devoirs » : ils écrivent à toute vitesse, la lumière baisse, un coup de plume la rallume"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 13.04,
+     "duree_s": 1.77,
+     "image": "« Et monsieur Fernand… » : seul dans le noir, il cherche sa bouche avec sa cuillère"
+    },
+    {
+     "id": "s2p6",
+     "debut_s": 14.81,
+     "duree_s": 1.41,
+     "image": "« …mange à tâtons » (gros plan) : la cuillère finit dans son oreille"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Papi",
+   "debut_s": 16.28,
+   "fin_s": 24.14,
+   "texte": "Chez nous, la lumière, c'était papi. Il avait un livre de cent blagues, toutes nulles. On riait si fort que ça éclairait la rue.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Chez nous, la lumière, c'était papi. Il avait un livre de cent blagues, toutes nulles. On riait si fort que ça éclairait la rue.",
+     "debut_s": 16.28,
+     "fin_s": 23.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 16.22,
+     "duree_s": 2.3,
+     "image": "« Chez nous, la lumière, c'était papi » : dans son fauteuil, papi lit ; toute la famille autour"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 18.52,
+     "duree_s": 1.77,
+     "image": "« Il avait un livre de cent blagues » (gros plan) : couverture jaune usée, une moustache dessinée"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 20.29,
+     "duree_s": 0.91,
+     "image": "« toutes nulles » : Nina se cache les yeux, papa lève les siens au ciel"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 21.2,
+     "duree_s": 1.21,
+     "image": "« On riait si fort » : toute la famille explose, le salon déborde d'or"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 22.4,
+     "duree_s": 1.68,
+     "image": "« que ça éclairait la rue » : dehors, l'or jaillit des fenêtres ; les passants s'arrêtent"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le printemps",
+   "debut_s": 24.14,
+   "fin_s": 29.97,
+   "texte": "Au printemps, papi est mort. Et chez nous, plus personne n'a ri. Pas une seule fois.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Au printemps, papi est mort. Et chez nous, plus personne n'a ri. Pas une seule fois.",
+     "debut_s": 24.14,
+     "fin_s": 29.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 24.08,
+     "duree_s": 2.19,
+     "image": "« Au printemps, papi est mort » : le fauteuil vide, le livre posé dessus ; la lumière s'éteint"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 26.27,
+     "duree_s": 2.23,
+     "image": "« Et plus personne n'a ri » : trois silhouettes à table, dans le bleu"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 28.5,
+     "duree_s": 1.42,
+     "image": "« Pas une seule fois » : une maison noire au milieu des maisons d'or"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Sous le plancher",
+   "debut_s": 29.97,
+   "fin_s": 36.56,
+   "texte": "Pourtant, chaque nuit, la maison se rallumait. Une toute petite lumière, qui tremblait sous le plancher.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Pourtant, chaque nuit, la maison se rallumait. Une toute petite lumière, qui tremblait sous le plancher.",
+     "debut_s": 29.97,
+     "fin_s": 36.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 29.91,
+     "duree_s": 1.66,
+     "image": "« Pourtant, chaque nuit » : dans son lit, Nina relève la tête"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 31.57,
+     "duree_s": 1.55,
+     "image": "« la maison se rallumait » : la maison endormie, une lueur qui tremble tout en bas"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 33.12,
+     "duree_s": 1.55,
+     "image": "« Une toute petite lumière » : au salon, des rais orangés entre les lattes ; sur le fauteuil, plus de livre"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 34.67,
+     "duree_s": 1.83,
+     "image": "« qui tremblait sous le plancher » : à genoux, Nina regarde entre les lattes, éclairée par en dessous"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La cave",
+   "debut_s": 36.56,
+   "fin_s": 45.94,
+   "texte": "Samedi, à minuit, je suis descendue à la cave. Derrière la porte, quelqu'un riait. Un rire bizarre. Un rire qui n'avait pas envie de rire.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Samedi, à minuit, je suis descendue à la cave. Derrière la porte, quelqu'un riait. Un rire bizarre. Un rire qui n'avait pas envie de rire.",
+     "debut_s": 36.56,
+     "fin_s": 45.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 36.5,
+     "duree_s": 1.43,
+     "image": "« Samedi, à minuit » : l'horloge ; Nina traverse le salon sur la pointe des pieds"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 37.93,
+     "duree_s": 1.74,
+     "image": "« je suis descendue à la cave » : elle descend l'escalier"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 39.67,
+     "duree_s": 2.23,
+     "image": "« Derrière la porte, quelqu'un riait » : une lueur tremble sous la porte"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 41.89,
+     "duree_s": 1.36,
+     "image": "« Un rire bizarre » (gros plan) : l'oreille contre la porte"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 43.25,
+     "duree_s": 2.62,
+     "image": "« Un rire qui n'a pas envie de rire » : sa main va vers la poignée"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Tom",
+   "debut_s": 45.94,
+   "fin_s": 58.38,
+   "texte": "J'ai ouvert. C'était Tom, mon petit frère. Six ans, le livre de papi sur les genoux. Il riait, les joues pleines de larmes. Je comprends pas les blagues, Nina. Mais si j'arrête, il va faire noir.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'ai ouvert. C'était Tom, mon petit frère. Six ans, le livre de papi sur les genoux. Il riait, les joues pleines de larmes.",
+     "debut_s": 45.94,
+     "fin_s": 53.88
+    },
+    {
+     "qui": "tom",
+     "texte": "Je comprends pas les blagues, Nina. Mais si j'arrête, il va faire noir.",
+     "debut_s": 54.22,
+     "fin_s": 58.46
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 45.88,
+     "duree_s": 0.98,
+     "image": "« J'ai ouvert » : vue de la cave, la porte pivote ; le visage de Nina s'éclaire"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 46.86,
+     "duree_s": 2.04,
+     "image": "« C'était Tom, mon petit frère » : minuscule sur sa caisse, dans la grande cave"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 48.89,
+     "duree_s": 2.42,
+     "image": "« Six ans. Le livre de papi sur les genoux »"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 51.31,
+     "duree_s": 2.85,
+     "image": "« Il riait, les joues pleines de larmes » (gros plan)"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 54.16,
+     "duree_s": 1.96,
+     "image": "« Je comprends pas les blagues, Nina » : Tom nous parle, face à nous"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 56.12,
+     "duree_s": 2.2,
+     "image": "« Mais si j'arrête, il va faire noir » : il s'arrête, la lueur meurt ; Nina, sur le seuil, a compris"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Toutes les nuits",
+   "debut_s": 58.38,
+   "fin_s": 63.6,
+   "texte": "Toutes les nuits, il se forçait à rire, tout seul, pour qu'on ait encore de la lumière.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Toutes les nuits, il se forçait à rire, tout seul, pour qu'on ait encore de la lumière.",
+     "debut_s": 58.38,
+     "fin_s": 63.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 58.32,
+     "duree_s": 0.91,
+     "image": "« Toutes les nuits » : Tom descend l'escalier en chaussettes trop grandes, le livre contre lui"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 59.22,
+     "duree_s": 2.34,
+     "image": "« il se forçait à rire, tout seul » : il s'endort sur le livre, la lueur baisse ; il se secoue et recommence"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 61.56,
+     "duree_s": 1.98,
+     "image": "« pour qu'on ait encore de la lumière » : toute la maison endormie au-dessus de lui"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La blague",
+   "debut_s": 63.6,
+   "fin_s": 76.99,
+   "texte": "Alors je me suis assise, et j'ai lu. Quel est le comble de l'électricien ? Ne pas être au courant. J'ai pas compris. Moi non plus. Et on a ri. Pour de vrai. Cette nuit-là, on a éclairé toute la ville.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors je me suis assise, et j'ai lu. Quel est le comble de l'électricien ? Ne pas être au courant.",
+     "debut_s": 63.6,
+     "fin_s": 69.73
+    },
+    {
+     "qui": "tom",
+     "texte": "J'ai pas compris.",
+     "debut_s": 69.89,
+     "fin_s": 71.19
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Moi non plus. Et on a ri. Pour de vrai. Cette nuit-là, on a éclairé toute la ville.",
+     "debut_s": 71.24,
+     "fin_s": 76.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 63.54,
+     "duree_s": 2.64,
+     "image": "« Alors je me suis assise, et j'ai lu » : Nina s'assied, prend le livre"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 66.19,
+     "duree_s": 2.04,
+     "image": "« Quel est le comble de l'électricien ? » : elle lit la blague"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 68.22,
+     "duree_s": 1.6,
+     "image": "« Ne pas être au courant » : silence ; ils froncent les sourcils"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 69.83,
+     "duree_s": 2.33,
+     "image": "« J'ai pas compris. — Moi non plus. » : ils se regardent, pouffent"
+    },
+    {
+     "id": "s9p5",
+     "debut_s": 72.16,
+     "duree_s": 0.98,
+     "image": "« Et on a ri » : l'explosion d'or"
+    },
+    {
+     "id": "s9p6",
+     "debut_s": 73.14,
+     "duree_s": 1.06,
+     "image": "« Pour de vrai » : l'or monte par l'escalier, remplit la maison, réveille papa qui rit aussi"
+    },
+    {
+     "id": "s9p7",
+     "debut_s": 74.19,
+     "duree_s": 1.47,
+     "image": "« Cette nuit-là, on a éclairé toute la ville » : fenêtre après fenêtre, jusqu'en haut de la colline"
+    },
+    {
+     "id": "s9p8",
+     "debut_s": 75.67,
+     "duree_s": 1.26,
+     "image": "« toute la ville » : dans la lumière, monsieur Fernand découvre qu'il mangeait du savon"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Demain",
+   "debut_s": 76.99,
+   "fin_s": 84.89,
+   "texte": "Deviens habitant de la ville : abonne-toi. Règle n°20, demain. Et toi, qui rallume la lumière chez toi ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Deviens habitant de la ville : abonne-toi. Règle n°20, demain.",
+     "debut_s": 76.99,
+     "fin_s": 81.99
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, qui rallume la lumière chez toi ?",
+     "debut_s": 82.05,
+     "fin_s": 84.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 76.93,
+     "duree_s": 2.72,
+     "image": "« Deviens habitant de la ville, abonne-toi » : toute la ruelle nous salue"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 79.65,
+     "duree_s": 2.34,
+     "image": "« Règle n°20, demain » : l'affiche RÈGLE N°20 / DEMAIN / ?"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 81.99,
+     "duree_s": 1.25,
+     "image": "« Et toi » : dans le fauteuil de papi, Nina lit ; Tom et papa rient aux éclats"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 83.23,
+     "duree_s": 2.65,
+     "image": "« qui rallume la lumière chez toi ? » : la caméra s'élève au-dessus de la ville d'or"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui rallume la lumière chez toi ?",
+ "appel_abonnement": "Deviens habitant de la ville : abonne-toi. Règle n°20, demain."
+}
