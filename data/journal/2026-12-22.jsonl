@@ -487,3 +487,7 @@
 {"date":"2026-12-22T14:02:34.685Z","niveau":"ok","etape":"stats","message":"103 épisode(s) suivis"}
 {"date":"2026-12-22T14:02:35.277Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-22.md (39 vidéo(s))"}
 {"date":"2026-12-22T14:02:35.910Z","niveau":"ok","etape":"legendes","message":"107 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-22T17:15:05.980Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-22T17:15:58.032Z","niveau":"warn","etape":"publication","message":"2026-12-22-3-claude-conjectures-biologie : YouTube : encore private (programmée 2026-12-22T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhQkP8Egzti/"}
+{"date":"2026-12-22T17:15:58.044Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-22T17:15:58.629Z","niveau":"ok","etape":"legendes","message":"106 légende(s) TikTok, dont 12 brouillon(s) à publier"}

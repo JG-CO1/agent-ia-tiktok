@@ -2674,6 +2674,27 @@
         "permalien": "https://www.instagram.com/reel/DhQI2phhuF0/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-22-3-claude-conjectures-biologie",
+      "date": "2026-12-22T19:00:00+01:00",
+      "titre": "Claude Conjectures : des pistes de découvertes en biologie",
+      "format": "actu",
+      "creneau": "soir",
+      "sujet": "Claude Conjectures : Anthropic publie des pistes de découvertes en biologie",
+      "sources": [
+        "https://www.anthropic.com/conjectures"
+      ],
+      "youtube": {
+        "id": "bKftC0J2RoQ",
+        "url": "https://youtube.com/shorts/bKftC0J2RoQ",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18105365012414633",
+        "permalien": "https://www.instagram.com/reel/DhQkP8Egzti/",
+        "statut": "publie"
+      }
     }
   ]
 }
