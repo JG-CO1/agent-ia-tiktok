@@ -89,11 +89,14 @@ Ces fichiers et `numbers-durees.json` sont PARTAGÉS avec deux autres agents qui
     `video/public/musique/marque-*-boucle.wav`, synthèse `src/audio/synth-marque.ts`) ; « melancolique » pour A et B, « rapide » pour C ;
   - jamais de silence complet : la `courbe` garde un coussin (≥ 0,25) sous les respirations voulues.
 - Bruitages originaux synthétisés : crête ≤ −3 dBFS ; les sons forts (klaxon, alarme, tampon, choc) plafonnés à 0,3–0,5 de volume.
-- Contrôle (TOUJOURS sous `flock` : un seul rendu à la fois sur la machine, que les deux autres agents utilisent aussi) :
-  - commande : `flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts planche <id> <secondes|sNN|sNNpM> <nom>` ;
-  - sois patient et regroupe tes instants dans une seule commande ;
+- Contrôle : TOUJOURS par `scripts/sous-verrou.sh`, qui prend le verrou commun et nettoie derrière lui (un seul rendu à la fois sur la machine) :
+  - planche : `scripts/sous-verrou.sh planche <id> <secondes|sNN|sNNpM> <nom>` (12 à 16 instants groupés) ; miniature : `scripts/sous-verrou.sh miniature <id> <fichier.json>` ;
+  - les rendus complets du lot 33 tournent en même temps : l'attente du verrou peut durer 10 à 30 minutes. Lance donc TOUJOURS ces commandes en
+    arrière-plan (délai de 2 h) et continue d'écrire en attendant ; jamais plus d'UNE commande en attente par agent ;
+  - n'efface JAMAIS toi-même `/tmp/remotion-webpack-bundle-*`, et ne termine pas ton travail avec une commande encore en attente ;
+  - tes fichiers sont compilés aussi par les rendus en cours : n'écris jamais d'`import` vers un fichier qui n'existe pas encore (crée d'abord le
+    fichier importé), et garde à tout instant une version qui compile ;
   - LIS ensuite les JPG `histoires/sorties/<id>/planche-*.jpg` et corrige ;
-  - après CHAQUE planche : `flock /tmp/rendu.lock rm -rf /tmp/remotion-webpack-bundle-*` ;
   - `npx tsx scripts/histoire.ts plans <id>` liste les plans.
   - Longueur totale = durée du minutage + `queue` du récit : ne pas la dépasser.
 - Interdits :
