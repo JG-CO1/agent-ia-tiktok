@@ -49,6 +49,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 
 - Production du 24/12 : le QC refuse une voix < 24 s (21,9 et 22,4 s à 73 et 71 mots) : viser ≥ 78 mots dès l'écriture. Le vérificateur refuse un ordre non sourcé (« puis »), « exacte » quand la source dit « can point at », « un humain vérifie » quand la source dit seulement « check in seconds ». Dépôts « *-mcp-kit » à étoiles identiques le jour de leur création : écartés. Sujets neufs : gamedev-craft, claude-watch-video, ReelCue (hook ep.1 : « Ton agent audite ton jeu en suivant le parcours d'un joueur. »).
 
+- Production du 25/12 (faite le 22/12) : « bande-annonce » et « lancement » déclenchent la règle « nouveauté » de `fm valider` (dire « vidéo de démo ») ; citer le README via `raw.githubusercontent.com` (la page `tree/…` ne contient pas tout) ; Claude Duet n'est pas disponible en France ni dans l'EEE (centre d'aide, 22/12) : ne pas le proposer au public français ; `fm capture` a échoué (« reading 'type' ») sur un squelette vide. Sujets neufs : Cinetic, plugin small-business, Claude 3D Builds (annonce du 21/12).
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).

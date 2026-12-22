@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-22T13:21:21.548Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "http": 200,
+      "url_finale": "https://github.com/Leonxlnx/cinetic",
+      "via": "raw:README (main)",
+      "octets": 6966,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a7",
+      "citation": "api_ok",
+      "valeur_api": "MIT",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [
+    {
+      "scene": "limite",
+      "nom": "Leonxlnx/cinetic",
+      "faits": {
+        "etoiles": 9891,
+        "licence": "MIT",
+        "pousse_le": "2026-12-19T21:40:49Z",
+        "avertissements": []
+      },
+      "problemes": []
+    }
+  ],
+  "erreurs": []
+}

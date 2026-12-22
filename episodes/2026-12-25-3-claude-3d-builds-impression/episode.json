@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "id": "2026-12-25-3-claude-3d-builds-impression",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-25T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude 3D Builds (bêta, annoncé le 21 décembre 2026) : décrire un objet, obtenir un modèle 3D à imprimer",
+  "angle": "Résultat d'abord : on décrit, Claude construit, on ajuste puis on exporte pour l'imprimante 3D. Limites : offres payantes, limites d'usage, tester les pièces.",
+  "accroche": "Tu décris, Claude modélise, ton imprimante fabrique.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/resources/articles/claude-3d-builds",
+      "titre": "Turn ideas into physical objects with Claude 3D Builds",
+      "type": "officielle",
+      "date_publication": "2026-12-21",
+      "consultee_le": "2026-12-22T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Claude 3D Builds est un nouveau type d'artifact pour concevoir des objets en 3D",
+      "source": "s1",
+      "citation": "a new type of artifact for designing 3D objects with Claude.",
+      "statut": "verifiee",
+      "note": "Nouveau type d'artifact pour concevoir des objets en 3D"
+    },
+    {
+      "id": "a2",
+      "texte": "On décrit ce qu'on veut, par exemple un rangement sur mesure, et Claude construit un modèle 3D",
+      "source": "s1",
+      "citation": "Describe what you want to make, like custom storage or toys that move on their own, and Claude builds a 3D model.",
+      "statut": "verifiee",
+      "note": "Rangement sur mesure et modèle 3D cités"
+    },
+    {
+      "id": "a3",
+      "texte": "Disponible en bêta sur les offres Pro, Max et Ultra",
+      "source": "s1",
+      "citation": "Claude 3D Builds is available today in beta on Claude Pro, Max, and Ultra plans.",
+      "statut": "verifiee",
+      "note": "Bêta sur Pro, Max et Ultra"
+    },
+    {
+      "id": "a4",
+      "texte": "On affine le modèle avec Claude puis on l'exporte pour l'imprimer en 3D ou le construire",
+      "source": "s1",
+      "citation": "Refine the model with Claude, then export it to 3D print or build yourself.",
+      "statut": "verifiee",
+      "note": "Affiner, exporter, imprimer ou construire"
+    },
+    {
+      "id": "a5",
+      "texte": "Chaque design compte dans les limites d'usage et consomme plus qu'une discussion ordinaire",
+      "source": "s1",
+      "citation": "count toward your plan’s usage limits, and each design uses more than a typical chat.",
+      "statut": "verifiee",
+      "note": "Limites d'usage, plus qu'une discussion ordinaire"
+    },
+    {
+      "id": "a6",
+      "texte": "Pour ce qui porte du poids ou touche à la sécurité, il faut aussi tester les pièces en vrai",
+      "source": "s1",
+      "citation": "For anything that holds weight or affects safety, test the parts in real life, too.",
+      "statut": "verifiee",
+      "note": "Test réel pour poids et sécurité"
+    },
+    {
+      "id": "a7",
+      "texte": "Claude 3D Builds a été lancé le 21 décembre 2026",
+      "source": "s1",
+      "citation": "Date December 21, 2026",
+      "statut": "verifiee",
+      "note": "Date December 21, 2026 dans s1"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu décris, Claude modélise, ton *imprimante* fabrique.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ta phrase",
+        "points": [
+          "« Un rangement sur mesure »"
+        ]
+      },
+      "droite": {
+        "nom": "Le résultat",
+        "points": [
+          "Un modèle 3D",
+          "À imprimer"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "C'est *3D Builds*, en bêta depuis le 21 décembre sur les offres Pro, Max et Ultra. Décris un rangement sur mesure, et Claude construit le modèle.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "3D Builds",
+          "detail": "Bêta : Pro, Max, Ultra",
+          "icone": "Box",
+          "sur_mot": "Builds"
+        },
+        {
+          "titre": "Décris",
+          "detail": "Ce que tu veux fabriquer",
+          "icone": "FileText",
+          "sur_mot": "Décris"
+        },
+        {
+          "titre": "Modèle 3D",
+          "detail": "Claude le construit",
+          "icone": "Printer",
+          "sur_mot": "modèle"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TON IMPRIMANTE PREND LA POUSSIÈRE DEPUIS DES MOIS, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Imprimante au chômage",
+      "icone": "Printer"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Ajuste le modèle en discutant, puis *exporte*-le pour l'imprimer ou le construire.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "lunettes"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Ajuste avec Claude",
+          "icone": "Wrench",
+          "sur_mot": "Ajuste"
+        },
+        {
+          "texte": "Exporte pour imprimer",
+          "icone": "Printer",
+          "sur_mot": "exporte"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Chaque design consomme plus qu'une discussion normale, et ce qui porte du poids se *teste* en vrai. Tu fabriquerais quoi ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tes limites",
+        "points": [
+          "Comptées",
+          "Plus qu'un chat"
+        ]
+      },
+      "droite": {
+        "nom": "Ta sécurité",
+        "points": [
+          "Teste la pièce",
+          "En vrai"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Décris un objet, Claude le modélise pour ton imprimante 3D",
+    "description_youtube": "Claude 3D Builds, annoncé le 21 décembre 2026, est en bêta sur les offres Pro, Max et Ultra : tu décris un objet, Claude construit un modèle 3D, tu l'ajustes puis tu l'exportes pour l'imprimer ou le construire. Les designs comptent dans tes limites d'usage, et les pièces qui portent du poids doivent être testées en vrai. Source : claude.com.",
+    "description_tiktok": "Tu décris un objet, Claude construit le modèle 3D que ton imprimante peut fabriquer (bêta, offres Pro, Max et Ultra). Tu fabriquerais quoi ?",
+    "hashtags": [
+      "#claude3dbuilds",
+      "#impression3d",
+      "#anthropic"
+    ],
+    "tags_youtube": [
+      "claude 3d builds",
+      "impression 3d",
+      "modélisation 3d",
+      "anthropic"
+    ],
+    "commentaire_epingle": "Quel objet tu ferais modéliser en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-22T13:18:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-22T13:19:43.865Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-12-22T13:20:07.596Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:21:24.931Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:21:50.121Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Nouveau type d'artifact pour concevoir des objets en 3D"
+    },
+    {
+      "date": "2026-12-22T13:21:50.418Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Rangement sur mesure et modèle 3D cités"
+    },
+    {
+      "date": "2026-12-22T13:21:50.713Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Bêta sur Pro, Max et Ultra"
+    },
+    {
+      "date": "2026-12-22T13:21:51.009Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Affiner, exporter, imprimer ou construire"
+    },
+    {
+      "date": "2026-12-22T13:21:51.304Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Limites d'usage, plus qu'une discussion ordinaire"
+    },
+    {
+      "date": "2026-12-22T13:21:51.594Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Test réel pour poids et sécurité"
+    },
+    {
+      "date": "2026-12-22T13:21:51.892Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Date December 21, 2026 dans s1"
+    },
+    {
+      "date": "2026-12-22T13:22:35.793Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 27.3 s"
+    },
+    {
+      "date": "2026-12-22T13:33:58.184Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (28.2 s) en 219 s"
+    },
+    {
+      "date": "2026-12-22T13:41:48.699Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (28.2 s) en 220 s"
+    },
+    {
+      "date": "2026-12-22T13:42:13.246Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

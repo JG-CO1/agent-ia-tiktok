@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "id": "2026-12-25-1-cinetic-film-de-lancement",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-25T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Cinetic : un skill de motion design pour que ton agent de code monte la vidéo de démo d'un projet",
+  "angle": "Résultat d'abord : à partir d'un brief, l'agent écrit, anime, cale sur la musique et vérifie l'export ; on garde le film et le code.",
+  "accroche": "Ton projet peut avoir sa vidéo de démo, montée par ton agent.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "titre": "Leonxlnx/cinetic (dépôt GitHub)",
+      "type": "github",
+      "consultee_le": "2026-12-22T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Cinetic est un skill de motion design pour agents de code",
+      "source": "s1",
+      "citation": "motion design skill for coding agents",
+      "statut": "verifiee",
+      "note": "Citation exacte : skill de motion design pour agents de code"
+    },
+    {
+      "id": "a2",
+      "texte": "On donne à l'agent un brief pour une sortie de produit, une démo, une mise à jour ou une vidéo explicative",
+      "source": "s1",
+      "citation": "Give your agent a brief for a launch, a feature demo, a product update or an explainer.",
+      "statut": "verifiee",
+      "note": "Lancement, démo, mise à jour produit et explication tous cités"
+    },
+    {
+      "id": "a3",
+      "texte": "Il aide à écrire le script, animer les visuels, caler sur la musique et vérifier l'export",
+      "source": "s1",
+      "citation": "helps it write the script, animate the artwork, cut to music and check the export",
+      "statut": "verifiee",
+      "note": "Script, animation, musique et contrôle de l'export cités"
+    },
+    {
+      "id": "a4",
+      "texte": "On récupère le film et le code pour le modifier",
+      "source": "s1",
+      "citation": "and the code to change it",
+      "statut": "verifiee",
+      "note": "La citation couvre le code"
+    },
+    {
+      "id": "a5",
+      "texte": "Les outils locaux demandent Python 3.10+ et FFmpeg",
+      "source": "s1",
+      "citation": "The bundled local tools use Python 3.10+ and FFmpeg",
+      "statut": "verifiee",
+      "note": "Porte bien sur les outils locaux, Python 3.10+ et FFmpeg"
+    },
+    {
+      "id": "a6",
+      "texte": "Les sons du catalogue ont leurs propres conditions d'utilisation",
+      "source": "s1",
+      "citation": "links to recordings under their own terms",
+      "statut": "verifiee",
+      "note": "Les enregistrements du catalogue ont leurs propres conditions"
+    },
+    {
+      "id": "a7",
+      "texte": "Le dépôt est sous licence MIT",
+      "source": "s1",
+      "citation": "api:github:Leonxlnx/cinetic:licence=MIT",
+      "statut": "verifiee",
+      "note": "Licence MIT confirmée par l'API GitHub et le README"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton projet peut avoir sa vidéo de *démo*, montée par ton agent.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tu donnes",
+        "points": [
+          "Un brief",
+          "Ton produit"
+        ]
+      },
+      "droite": {
+        "nom": "Tu récupères",
+        "points": [
+          "Un film animé",
+          "Le code"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Avec le skill *Cinetic*, tu donnes un brief, et il aide ton agent à écrire le script, *animer* les visuels, caler sur la musique et vérifier l'export.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Ton brief",
+          "detail": "Démo, mise à jour, explication",
+          "icone": "FileText",
+          "sur_mot": "brief"
+        },
+        {
+          "titre": "Animation",
+          "detail": "Script et visuels",
+          "icone": "Sparkles",
+          "sur_mot": "animer"
+        },
+        {
+          "titre": "Export",
+          "detail": "Musique et contrôle",
+          "icone": "Rocket",
+          "sur_mot": "export"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU LANCES TON APPLI AVEC TROIS CAPTURES FLOUES, FRÉROT ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "FRÉROT"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Des captures floues ?",
+      "icone": "Camera"
+    },
+    {
+      "id": "calme",
+      "voix": "Allez, on respire. Tu récupères le film *et le code*, pour le modifier.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "livre"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Le film",
+          "icone": "Film",
+          "sur_mot": "film"
+        },
+        {
+          "texte": "Le code pour le changer",
+          "icone": "Wrench",
+          "sur_mot": "code"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Les outils locaux de Cinetic demandent Python et *FFmpeg*. Vérifie les conditions de chaque son. Tu filmerais quel projet ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "repo",
+      "nom": "Leonxlnx/cinetic",
+      "description": "Motion design pour agents de code",
+      "licence": "MIT",
+      "points": [
+        "Outils locaux : Python 3.10+, FFmpeg",
+        "Sons : conditions à vérifier"
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ton agent peut monter la vidéo de démo de ton projet",
+    "description_youtube": "Cinetic est un skill de motion design pour agents de code (licence MIT) : à partir d'un brief, il aide à écrire le script, animer, caler sur la musique et vérifier l'export, et tu gardes le film et le code. Ses outils locaux demandent Python 3.10+ et FFmpeg, et chaque son du catalogue a ses propres conditions. Source : le dépôt GitHub.",
+    "description_tiktok": "Ton agent de code peut monter la vidéo de démo de ton projet avec le skill Cinetic. Tu filmerais quel projet ?",
+    "hashtags": [
+      "#claudecode",
+      "#motiondesign",
+      "#cinetic"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "motion design",
+      "video de demo",
+      "skill"
+    ],
+    "commentaire_epingle": "Quel projet tu voudrais voir en vidéo de démo ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-22T13:17:59.119Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-22T13:19:41.845Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:20:05.995Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:21:23.359Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:21:38.955Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Citation exacte : skill de motion design pour agents de code"
+    },
+    {
+      "date": "2026-12-22T13:21:39.262Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Lancement, démo, mise à jour produit et explication tous cités"
+    },
+    {
+      "date": "2026-12-22T13:21:39.573Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Script, animation, musique et contrôle de l'export cités"
+    },
+    {
+      "date": "2026-12-22T13:21:39.877Z",
+      "etape": "verificateur",
+      "message": "a4 OK : La citation couvre le code"
+    },
+    {
+      "date": "2026-12-22T13:21:40.183Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Porte bien sur les outils locaux, Python 3.10+ et FFmpeg"
+    },
+    {
+      "date": "2026-12-22T13:21:40.489Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Les enregistrements du catalogue ont leurs propres conditions"
+    },
+    {
+      "date": "2026-12-22T13:21:40.802Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Licence MIT confirmée par l'API GitHub et le README"
+    },
+    {
+      "date": "2026-12-22T13:22:05.881Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.5 s"
+    },
+    {
+      "date": "2026-12-22T13:26:30.820Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.4 s) en 218 s"
+    },
+    {
+      "date": "2026-12-22T13:42:06.361Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

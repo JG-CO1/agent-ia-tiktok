@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "id": "2026-12-25-2-small-business-factures-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-25T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Plugin small-business d'Anthropic : relances de factures en retard, idée de service à tester",
+  "angle": "Idée à tester : installer et régler ce plugin pour un artisan ; Claude prépare les relances, rien ne part sans accord.",
+  "accroche": "Qui te doit de l'argent ? Claude peut chercher.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/small-business/README.md",
+      "titre": "README du plugin small-business (dépôt anthropics/knowledge-work-plugins)",
+      "type": "github",
+      "consultee_le": "2026-12-22T13:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/small-business/skills/invoice-chase/SKILL.md",
+      "titre": "Skill invoice-chase (SKILL.md)",
+      "type": "documentation",
+      "consultee_le": "2026-12-22T13:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On peut demander à Claude qui nous doit de l'argent",
+      "source": "s1",
+      "citation": "who owes me money?",
+      "statut": "verifiee",
+      "note": "Demande type du README"
+    },
+    {
+      "id": "a2",
+      "texte": "Le skill rédige des e-mails de relance pour les factures en retard",
+      "source": "s2",
+      "citation": "Drafts overdue-invoice reminder emails",
+      "statut": "verifiee",
+      "note": "Rédaction d'e-mails de relance pour les factures en retard"
+    },
+    {
+      "id": "a3",
+      "texte": "Le ton est adapté à l'historique de paiement de chaque client",
+      "source": "s2",
+      "citation": "matched to each customer's payment history and tone",
+      "statut": "verifiee",
+      "note": "Ton adapté à l'historique de paiement"
+    },
+    {
+      "id": "a4",
+      "texte": "Rien n'est envoyé sans l'accord du propriétaire",
+      "source": "s2",
+      "citation": "Nothing sends until the owner says so.",
+      "statut": "verifiee",
+      "note": "Nothing sends until the owner says so"
+    },
+    {
+      "id": "a5",
+      "texte": "Sans outil connecté, un export CSV de la balance âgée des créances suffit ; on envoie alors les relances soi-même",
+      "source": "s2",
+      "citation": "Ask for the AR aging report as a CSV upload, score and draft from that, and hand the reminders back for manual send.",
+      "statut": "verifiee",
+      "note": "Couvre l'export CSV et l'envoi manuel, cas sans connecteur"
+    },
+    {
+      "id": "a6",
+      "texte": "Le plugin ne donne pas de conseil financier, fiscal, juridique ou RH",
+      "source": "s1",
+      "citation": "does not provide financial, tax, legal, or HR advice",
+      "statut": "verifiee",
+      "note": "Pas de conseil financier, fiscal, juridique ou RH"
+    },
+    {
+      "id": "a7",
+      "texte": "Le plugin s'installe avec claude plugin install small-business@knowledge-work-plugins",
+      "source": "s1",
+      "citation": "claude plugin install small-business@knowledge-work-plugins",
+      "statut": "verifiee",
+      "note": "Commande mot pour mot dans le README"
+    },
+    {
+      "id": "a8",
+      "texte": "Le dépôt est sous licence Apache-2.0",
+      "source": "s1",
+      "citation": "api:github:anthropics/knowledge-work-plugins:licence=Apache-2.0",
+      "statut": "verifiee",
+      "note": "Apache-2.0 confirmé par l'API"
+    },
+    {
+      "id": "a9",
+      "texte": "Le plugin Small Business est fait par Anthropic",
+      "source": "s1",
+      "citation": "**By Anthropic**",
+      "statut": "verifiee",
+      "note": "By Anthropic en tête du README"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Qui te doit de *l'argent* ? Claude peut chercher.",
+      "ton": "normal",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Toi",
+        "points": [
+          "Qui me doit ?"
+        ]
+      },
+      "droite": {
+        "nom": "Claude",
+        "points": [
+          "Des relances",
+          "Tu valides"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Avec le plugin *Small Business* d'Anthropic, il rédige les relances des factures en retard, au ton adapté à chaque client.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "claude plugin marketplace add anthropics/knowledge-work-plugins"
+        },
+        {
+          "type": "cmd",
+          "texte": "claude plugin install small-business@knowledge-work-plugins"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU LAISSES DORMIR DES FACTURES PARCE QUE RELANCER TE GÊNE, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Des factures qui dorment",
+      "icone": "Clock"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Rien ne part sans ton *accord*. Sans logiciel connecté, un *export* CSV de ta balance clients suffit, et c'est toi qui envoies.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "fleur"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Rien ne part sans ton accord",
+          "icone": "ShieldCheck",
+          "sur_mot": "accord"
+        },
+        {
+          "texte": "Sans connecteur : CSV, tu envoies",
+          "icone": "FileText",
+          "sur_mot": "export"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Idée à tester : l'installer chez un artisan. Ce n'est pas un conseil *juridique*. Tu le proposerais à qui ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ton service",
+        "points": [
+          "Installer",
+          "Régler le plugin"
+        ]
+      },
+      "droite": {
+        "nom": "Le client",
+        "points": [
+          "Relit",
+          "Valide l'envoi"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Qui te doit de l'argent ? Claude prépare les relances",
+    "description_youtube": "Le plugin small-business d'Anthropic (dépôt sous licence Apache-2.0) contient un skill qui rédige des relances pour les factures en retard, avec un ton adapté à chaque client ; rien n'est envoyé sans accord. Idée de service à tester, sans revenu garanti. Ce n'est pas un conseil financier, fiscal ou juridique. Source : le dépôt GitHub.",
+    "description_tiktok": "Avec le plugin Small Business, Claude peut préparer tes relances de factures en retard, et rien ne part sans ton accord. Idée de service à tester : tu la proposerais à qui ?",
+    "hashtags": [
+      "#claude",
+      "#facturation",
+      "#artisan"
+    ],
+    "tags_youtube": [
+      "claude",
+      "relance facture",
+      "idée de service",
+      "plugin"
+    ],
+    "commentaire_epingle": "À qui tu proposerais ce service ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-22T13:18:00.000Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-22T13:19:43.478Z",
+      "etape": "verifier",
+      "message": "3 problème(s)"
+    },
+    {
+      "date": "2026-12-22T13:20:07.210Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:21:24.527Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-22T13:21:47.395Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Demande type du README"
+    },
+    {
+      "date": "2026-12-22T13:21:47.688Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Rédaction d'e-mails de relance pour les factures en retard"
+    },
+    {
+      "date": "2026-12-22T13:21:47.989Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Ton adapté à l'historique de paiement"
+    },
+    {
+      "date": "2026-12-22T13:21:48.297Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Nothing sends until the owner says so"
+    },
+    {
+      "date": "2026-12-22T13:21:48.607Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Couvre l'export CSV et l'envoi manuel, cas sans connecteur"
+    },
+    {
+      "date": "2026-12-22T13:21:48.901Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Pas de conseil financier, fiscal, juridique ou RH"
+    },
+    {
+      "date": "2026-12-22T13:21:49.198Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Commande mot pour mot dans le README"
+    },
+    {
+      "date": "2026-12-22T13:21:49.492Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Apache-2.0 confirmé par l'API"
+    },
+    {
+      "date": "2026-12-22T13:21:49.786Z",
+      "etape": "verificateur",
+      "message": "a9 OK : By Anthropic en tête du README"
+    },
+    {
+      "date": "2026-12-22T13:22:20.044Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.7 s"
+    },
+    {
+      "date": "2026-12-22T13:30:13.586Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.6 s) en 218 s"
+    },
+    {
+      "date": "2026-12-22T13:38:03.379Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.6 s) en 211 s"
+    },
+    {
+      "date": "2026-12-22T13:42:09.676Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22T13:21:24.810Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/resources/articles/claude-3d-builds",
+      "http": 200,
+      "url_finale": "https://claude.com/resources/articles/claude-3d-builds",
+      "via": "http",
+      "octets": 10170,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a6",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a7",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

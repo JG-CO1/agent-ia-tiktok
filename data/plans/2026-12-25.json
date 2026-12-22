@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-25",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Cinetic : ton agent monte un film de lancement",
+      "angle": "Résultat d'abord : un skill MIT avec lequel un agent de code écrit, anime et cale un film sur la musique ; on garde le film et le code.",
+      "sources": ["https://github.com/Leonxlnx/cinetic"],
+      "scores": {"interet_fr": 4, "nouveaute": 3.5, "utilite": 4, "viralite": 4.5, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, 9887 étoiles, actif (fm repo du 22/12). Jamais traité ; auteur déjà vu avec taste-skill, autre dépôt."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Plugin small-business d'Anthropic : demande « qui me doit de l'argent ? »",
+      "angle": "Idée à tester : installer et régler ce plugin gratuit (open source) pour un petit commerce ; rien n'est envoyé sans accord explicite.",
+      "sources": ["https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 3, "utilite": 4.5, "viralite": 4, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "Dépôt officiel Anthropic, Apache-2.0. Jamais traité."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude 3D Builds : décris un objet, imprime-le en 3D",
+      "angle": "Annonce du 21/12 : bêta sur Pro, Max et Ultra ; on décrit, Claude construit un modèle 3D, on l'exporte pour l'imprimer. Limites dites.",
+      "sources": ["https://claude.com/resources/articles/claude-3d-builds", "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 5, "utilite": 4, "viralite": 5, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Source primaire datée du 21/12 (4 jours à la sortie), résultat visible."
+    }
+  ],
+  "reserve": [
+    {"format": "actu", "titre_de_travail": "Sonnet 5.6 devient le modèle par défaut du plan gratuit", "sources": ["https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"], "pourquoi": "Annonce du 21/12."},
+    {"format": "decouverte", "titre_de_travail": "just-add-z : une image devient un personnage 3D", "sources": ["https://github.com/lurkar/just-add-z"], "pourquoi": "MIT, 273 étoiles ; proche du sujet 3 Builds."}
+  ]
+}
