@@ -191,7 +191,7 @@
     ],
     "commentaire_epingle": "Quelle découverte tu aimerais voir confirmée ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 125,
@@ -201,9 +201,9 @@
     "youtube": {
       "id": "bKftC0J2RoQ",
       "url": "https://youtube.com/shorts/bKftC0J2RoQ",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-22T17:15:00Z",
-      "verifie_le": "2026-12-19T13:42:16.198Z"
+      "verifie_le": "2026-12-22T18:00:54.732Z"
     },
     "instagram": {
       "conteneur": "18183355690415126",
@@ -298,6 +298,11 @@
       "date": "2026-12-22T17:15:57.376Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-22T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhQkP8Egzti/"
+    },
+    {
+      "date": "2026-12-22T18:00:54.732Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
