@@ -1,0 +1,356 @@
+SOURCES — MARIE CURIE (vidéo longue, vies racontées en blocs n°6)
+==============================================================================
+
+Pages ouvertes et archivées le 2026-12-22. Chaque extrait a été comparé mot pour mot au texte de la page (scripts/sportifs/verif_sources.py).
+Aucune citation ni aucun dialogue inventés. Images : personnages en blocs, scènes reconstituées.
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Un échantillon de radium près de son lit, comme une veilleuse
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie, in turn, kept a sample at home next to her bed as a nightlight. »
+
+[00:05] Sa mort est attribuée à une longue exposition aux rayonnements
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Curie died on July 4, 1934, of aplastic anemia, believed to be caused by prolonged exposure to radiation. »
+    Remarque : « En train de la rendre malade » : la page dit « believed to be caused » ; le chapitre 6 dit « sûrement à cause ».
+
+[00:10] Première personne à recevoir deux fois le prix Nobel
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « the first person to win the award twice. »
+
+[00:11] 1903 : son nom absent de la première proposition
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « no recognition of Curie's contributions was offered, nor was there even any mention of her name. »
+
+CHAPITRE 1 : L'ÉCOLE INTERDITE
+------------------------------------------------------------------------------
+[00:19] Naissance le 7 novembre 1867 à Varsovie ; dernière de cinq enfants ; parents enseignants
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « was born on November 7, 1867, in Warsaw »
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Curie was the youngest of five children, following siblings Zosia, Józef, Bronya, and Hela. Both of Curie's parents were teachers. »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « born Maria Salomea Skłodowska »
+
+[00:33] À 11 ans, elle a perdu sa mère (tuberculose) et sa sœur aînée (typhus)
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « When she was only 11, Curie lost her mother, Bronislawa, to tuberculosis and her oldest sister to typhus. »
+
+[00:45] Excellente élève, mais l'université de Varsovie est réservée aux hommes
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Despite being a top student in her secondary school, Curie could not attend the male-only University of Warsaw. »
+
+[00:57] L'« université volante », des cours clandestins
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « "floating university," a set of underground, informal classes held in secret. »
+
+[01:09] Le pacte avec sa sœur Bronia
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « She would work to support Bronya while she was in school, and Bronya would return the favor after completing her studies. »
+
+[01:18] Environ cinq ans comme répétitrice et gouvernante ; elle étudie seule la physique, la chimie et les maths
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « For roughly five years, Curie worked as a tutor and a governess. She used her spare time to study, reading about physics, chemistry, and math. »
+
+[01:30] 1891 : départ pour Paris
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « In 1891, Curie finally made her way to Paris and enrolled at Sorbonne University »
+
+CHAPITRE 2 : DES TARTINES ET DES RAYONS
+------------------------------------------------------------------------------
+[01:44] Pain beurré et thé ; santé fragile
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « With little money, Curie survived on buttered bread and tea, and her health sometimes suffered because of her poor diet. »
+
+[01:53] 1893 : diplôme de physique ; 1894 : mathématiques
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Curie completed her master's degree in physics in 1893 and earned another degree in mathematics the following year. »
+
+[02:00] Une étude sur l'acier et ses propriétés magnétiques ; un collègue lui présente Pierre
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « They were introduced by a colleague of Marie's after she graduated from Sorbonne University »
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Marie had received a commission to perform a study on different types of steel and their magnetic properties and needed a lab for her work. »
+
+[02:11] Mariage le 26 juillet 1895
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Marie married French physicist Pierre Curie on July 26, 1895. »
+
+[02:15] 1897 : naissance d'Irène
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « In 1897, Marie and Pierre welcomed a daughter, Irène. »
+
+[02:20] Becquerel découvre les rayons de l'uranium ; Marie va plus loin
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Fascinated with the work of Henri Becquerel, a French physicist who discovered that uranium casts off rays »
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Curie took his work a few steps further. »
+
+[02:34] Les rayons restent constants ; ils viennent de l'atome
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « discovered they remained constant, no matter the condition or form of the uranium. The rays, she theorized, came from the element's atomic structure. »
+
+[02:48] Elle invente le mot « radioactivité »
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Curie herself coined the word "radioactivity" to describe the phenomena. »
+
+[02:52] Pierre met ses travaux de côté pour l'aider
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Pierre put aside his own work to support her research. »
+
+CHAPITRE 3 : LA CABANE À PATATES
+------------------------------------------------------------------------------
+[03:02] Le hangar vu par Wilhelm Ostwald : une plaisanterie, un croisement entre une étable et une remise à pommes de terre
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « described by the respected German chemist, Wilhelm Ostwald, as "a cross between a stable and a potato shed." »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « he assumed that it was "a practical joke." »
+    Remarque : Dit au style indirect.
+
+[03:12] Un hangar humide et plein de courants d'air
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « in the leaky, drafty shack »
+
+[03:22] Des journées entières à remuer des chaudrons de pechblende, brisée de fatigue
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « she often spent entire days stirring boiling cauldrons of uranium-rich pitchblende until "broken with fatigue". »
+
+[03:29] Plusieurs tonnes traitées à la main
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie had personally gone through multiple tons of uranium-rich slag in this manner. »
+
+[03:36] 1898 : le polonium, nommé d'après la Pologne, puis le radium
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « the pair discovered a new radioactive element in 1898. They named the element polonium, after Curie's native country of Poland. They also detected the presence of another radioactive material in the pitchblende and called that radium. »
+
+[03:55] 1902 : un décigramme de radium pur
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « In 1902, the Curies announced they had produced a decigram of pure radium »
+
+[04:06] Le radium luit et chauffe ; Pierre en garde un échantillon dans sa poche
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Pierre liked to keep a sample in his pocket so he could demonstrate its glowing and heating properties to the curious »
+
+[04:17] À l'époque, les dangers ne sont pas compris
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « little was concretely understood about both short and long-term health effects. »
+
+CHAPITRE 4 : LE NOM OUBLIÉ
+------------------------------------------------------------------------------
+[04:23] 1903 : des membres de l'Académie des sciences proposent les travaux des Curie et de Becquerel, sans citer Marie
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « In 1903, members of the French Academy of Sciences wrote a letter to the Swedish Academy »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « nor was there even any mention of her name. »
+
+[04:47] Mittag-Leffler prévient Pierre, qui écrit au comité
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « a professor of mathematics at Stockholm University College named Gösta Mittage-Leffler, wrote a letter to Pierre warning him of the glaring omission. »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « wrote the committee insisting that he and Curie be "considered together »
+    Remarque : La page écrit « Mittage-Leffler » ; l'orthographe usuelle est Mittag-Leffler.
+
+[04:57] Première femme à recevoir un prix Nobel
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie became the first woman in history to receive the Nobel Prize. »
+
+[05:08] Pas de brevet sur le radium ; méthode partagée ; peu d'argent pour le minerai
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie and Pierre balked at the opportunity to pursue a patent for it and to profit from its production, despite the fact that they had barely enough money to procure the uranium slag they needed »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « openly distributed the secrets of the process »
+
+[05:14] 1904 : naissance d'Ève
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « The couple had a second daughter, Ève, in 1904. »
+
+[05:18] 19 avril 1906 : mort de Pierre, renversé par une voiture à cheval, à 46 ans
+    Source [pie] : Pierre Curie (Biography.com, mise à jour le 19/05/2021)
+    URL : https://www.biography.com/scientists/pierre-curie
+    Extrait exact : « Curie died in an accident in Paris, France, on April 19, 1906. Curie lost his footing while crossing the street and fell beneath the wheels of a horse-drawn vehicle »
+    Source [pie] : Pierre Curie (Biography.com, mise à jour le 19/05/2021)
+    URL : https://www.biography.com/scientists/pierre-curie
+    Extrait exact : « He was 46 years old. »
+    Remarque : Montré avec pudeur (la rue, le parapluie, jamais l'accident).
+
+[05:32] Elle reprend le poste de Pierre : première femme professeure de la Sorbonne
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Despite her grief, she took over his teaching post at the Sorbonne, becoming the institution's first female professor. »
+
+CHAPITRE 5 : SEULE AU MILIEU DES HOMMES
+------------------------------------------------------------------------------
+[05:43] 1911 : candidature à l'Académie des sciences, débattue dans la presse, perdue de peu
+    Source [ein] : Albert Einstein Once Wrote Marie Curie a Letter — Here's What It Said (Biography.com, mise à jour le 27/07/2020)
+    URL : https://www.biography.com/scientists/a439170018/albert-einstein-letter-to-marie-curie
+    Extrait exact : « critics primarily arguing she should either a) concede the seat to an elder and wait her turn, b) leave scientific pursuits to men or c) go back to Poland. »
+    Source [ein] : Albert Einstein Once Wrote Marie Curie a Letter — Here's What It Said (Biography.com, mise à jour le 27/07/2020)
+    URL : https://www.biography.com/scientists/a439170018/albert-einstein-letter-to-marie-curie
+    Extrait exact : « Curie lost a close vote »
+
+[06:02] Congrès Solvay, Bruxelles, automne 1911 : seule femme sur 24 membres
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie was the only woman out of its 24 members. »
+    Source [ein] : Albert Einstein Once Wrote Marie Curie a Letter — Here's What It Said (Biography.com, mise à jour le 27/07/2020)
+    URL : https://www.biography.com/scientists/a439170018/albert-einstein-letter-to-marie-curie
+    Extrait exact : « in October at the Solvay Conference in Brussels, Belgium »
+
+[06:08] Einstein, impressionné, lui écrit de ne pas lire les attaques
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Einstein was so impressed by Curie »
+    Source [ein] : Albert Einstein Once Wrote Marie Curie a Letter — Here's What It Said (Biography.com, mise à jour le 27/07/2020)
+    URL : https://www.biography.com/scientists/a439170018/albert-einstein-letter-to-marie-curie
+    Extrait exact : « then simply don't read that hogwash »
+    Remarque : Dit au style indirect (« en gros »).
+
+[06:19] 1911 : prix Nobel de chimie, reçu seule ; hommage à Pierre dans son discours
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « In 1911, Curie won her second Nobel Prize, this time in Chemistry, for her discovery of radium and polonium. She received the prize alone, but shared the honor jointly with her late husband in her acceptance lecture. »
+
+[06:30] Seule personne récompensée dans deux sciences différentes
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « She remains the only person to be honored for accomplishments in two separate sciences. »
+    Remarque : Page mise à jour le 19/03/2026.
+
+[06:38] 1914 : le radium mis à l'abri dans une banque de Bordeaux
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « After personally delivering her stash of the valuable element to the safety of a bank vault in Bordeaux »
+
+[06:50] Plus de vingt véhicules équipés de rayons X, les « petites Curies »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie helped equip and operate more than twenty ambulances (known as "Little Curies") »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « so as to assist surgeons with the location and removal of shrapnel and bullets »
+
+[06:55] Elle forme des femmes et conduit elle-même près du front ; Irène la rejoint
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Not only did she personally instruct and supervise young women in the operation of the equipment, but she even drove and operated one such ambulance herself, despite the danger of venturing too close to the fighting on the front lines. »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « She joined her mother and began working as a nurse radiographer »
+
+[07:01] Estimation : peut-être un million de soldats sauvés
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « By the end of the war, it was estimated that Curie's x-ray equipment, as well as the Radon gas syringes she designed to sterilize wounds, may have saved the lives of a million soldiers. »
+    Remarque : Annoncé comme une estimation (« on estime », « peut-être »).
+
+CHAPITRE 6 : LA LUMIÈRE
+------------------------------------------------------------------------------
+[07:12] Années 1920 : 100 000 dollars le gramme, trop cher pour elle
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « By the 1920s, the price of a single gram of the element reached $100,000 and Curie could not afford to buy enough of the very thing she, herself, had discovered »
+
+[07:18] 1921 : voyage aux États-Unis pour financer du radium
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « She traveled to the United States twice—in 1921 and 1929—to raise funds to buy radium »
+
+[07:22] « Le radium est à tout le monde » (style indirect)
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Nonetheless, she had no regrets. "Radium is an element, it belongs to the people," »
+
+[07:26] Mains qui tremblent, doigts abîmés, fatigue
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « both were said to have had developed unsteady hands, as well as cracked and scarred fingers. »
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « Curie, too, complained of similar symptoms »
+
+[07:32] Des tubes de radium dans la poche de sa blouse
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « She was known to carry test tubes of radium around in the pocket of her lab coat. »
+
+[07:36] Mort le 4 juillet 1934 (anémie aplasique), à 66 ans
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Curie died on July 4, 1934, of aplastic anemia, believed to be caused by prolonged exposure to radiation. »
+    Remarque : Âge calculé (née le 7 novembre 1867). L'autre page de Biography.com parle de leucémie : la vidéo dit seulement « une maladie du sang ».
+
+[07:44] 1935 : prix Nobel de chimie d'Irène et Frédéric Joliot-Curie
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « winning the Nobel Prize in Chemistry in 1935. Known as Irène Joliot-Curie, she shared the honor with her husband, Frédéric Joliot »
+
+[07:53] 1995 : entrée au Panthéon
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « In 1995, Marie and Pierre's remains were interred in the Panthéon in Paris »
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Marie became the first woman, one of only five, to be laid to rest there. »
+    Remarque : Formulation prudente « pour son propre travail » : une autre femme, Sophie Berthelot, y repose depuis 1907 aux côtés de son mari.
+
+[08:01] Tombes doublées de plomb
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « Both Marie and Pierre Curie are buried in lead-lined tombs because their remains are still radioactive »
+
+[08:05] Carnets toujours radioactifs
+    Source [fac] : Marie Curie: 7 Facts About the Groundbreaking Scientist (Biography.com, mise à jour le 14/12/2020)
+    URL : https://www.biography.com/scientists/a64054915/marie-curie-biography-facts
+    Extrait exact : « all the couple's laboratory notes and many of their personal belongings are still so radioactive today that they cannot safely be viewed or studied. »
+    Source [bio] : Marie Curie: Biography, Scientist, Nobel Prize, Radioactivity (Biography.com, mise à jour le 19/03/2026)
+    URL : https://www.biography.com/scientists/marie-curie
+    Extrait exact : « are also radioactive and unable to be handled without precautions. »
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- Les pages évoquent la vie privée de Marie Curie en 1911 (affaire Langevin) : non racontée (aucune polémique) ; la vidéo dit seulement que des journaux s'acharnent sur elle.
+- Aucune citation présentée comme exacte : les propos sont tous dits au style indirect.
+- Les sites nobelprize.org, institut-curie.org et paris-pantheon.fr n'étaient pas accessibles depuis la machine de production : les faits reposent sur les quatre pages ci-dessus.
+- Décors, visages et couleurs des tubes : interprétation graphique en blocs, pas un document.

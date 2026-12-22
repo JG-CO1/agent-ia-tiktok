@@ -22,6 +22,8 @@ import { PLANS as PLANS_RONALDO } from "./blocs/conte/ronaldo/plans";
 import { lieuDe as lieuDeRonaldo } from "./blocs/conte/ronaldo/lieux";
 import { preparer as preparerRonaldo } from "./blocs/conte/ronaldo/mise";
 import { construirePhrases, joindre, type Phrase } from "./soustitres-longue";
+import { ContexteCinema, PostCinema, type ReglageCine } from "./blocs/cinema";
+import { MONDES_LONGS } from "./blocs/conte/atelier/mondes-longs";
 
 ensureFonts();
 
@@ -29,7 +31,7 @@ ensureFonts();
  * Format « longue » : vidéo YouTube 16:9 (1920×1080) — un film d'animation 3D en blocs, narration continue, sous-titres de 1 à 2 lignes calés sur les mots.
  * La mise en scène vit dans video/histoire/blocs/conte/longue/ (un dossier par lieu ; contrat dans contrat.ts).
  */
-export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string> };
+export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string>; /** titre plein écran après l'ouverture à froid : [nom, sous-titre] */ carton_titre?: string[] };
 export type MiniatureLongue = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue };
 
@@ -104,13 +106,33 @@ const Plaque: React.FC<{ titre: string; age: number }> = ({ titre, age }) => {
   );
 };
 
+/** Carton-titre : occupe la respiration entre la fin de l'ouverture à froid (scène 0) et le chapitre 1. Impact, puis lente poussée. */
+const CartonTitre: React.FC<{ lignes: string[]; minutage: Minutage; t: number }> = ({ lignes, minutage, t }) => {
+  const mots0 = minutage.mots.filter((m) => m.scene === 0);
+  const a = (mots0[mots0.length - 1]?.fin ?? 0) + 0.45;
+  const b = (minutage.scenes[1]?.debut ?? a + 3) - 0.12;
+  if (t < a || t > b) return null;
+  const k = Math.min(1, (t - a) / 0.16);
+  const s = Math.min(1, (b - t) / 0.3);
+  const z = (1.5 - 0.5 * (1 - (1 - k) ** 3)) * (1 + 0.03 * ((t - a) / Math.max(0.1, b - a)));
+  const k2 = Math.min(1, Math.max(0, (t - a - 0.55) / 0.3));
+  const taille = Math.min(230, Math.floor(1620 / (lignes[0].length * 0.64)));
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: s, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: `radial-gradient(ellipse at 50% 50%, rgba(4,5,12,${0.5 * k}) 0%, rgba(4,5,12,${0.82 * k}) 100%)`, fontFamily: DISPLAY, textAlign: "center" }}>
+      <div style={{ fontWeight: 900, fontSize: taille, lineHeight: 1, letterSpacing: -2, color: JAUNE, WebkitTextStroke: `${Math.round(taille * 0.09)}px #000`, paintOrder: "stroke fill", opacity: k, transform: `scale(${z})` }}>{lignes[0]}</div>
+      {lignes[1] && <div style={{ marginTop: 26, fontWeight: 800, fontSize: 64, color: "#fff", WebkitTextStroke: "8px #000", paintOrder: "stroke fill", opacity: k2, transform: `translateY(${(1 - k2) * 18}px)` }}>{lignes[1]}</div>}
+    </div>
+  );
+};
+
 export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = miniature ? miniature.t : frame / fps;
 
   const mes = (spec as { mise_en_scene?: string }).mise_en_scene;
-  const ens = mes === "sportif" ? ENSEMBLES.sportif : mes === "lebron" ? ENSEMBLES.lebron : mes === "messi" ? ENSEMBLES.messi : mes === "ronaldo" ? ENSEMBLES.ronaldo : ENSEMBLES.longue;
+  const long = mes ? MONDES_LONGS[mes] : undefined; // nouveau moteur (depuis Muhammad Ali) : atelier + rendu cinéma
+  const ens = long ? long : mes === "sportif" ? ENSEMBLES.sportif : mes === "lebron" ? ENSEMBLES.lebron : mes === "messi" ? ENSEMBLES.messi : mes === "ronaldo" ? ENSEMBLES.ronaldo : ENSEMBLES.longue;
   const plans = useMemo(() => decouper(spec, minutage, ens.PLANS), [spec, minutage, ens]);
   const data = useMemo(() => ens.preparer(spec, minutage), [spec, minutage, ens]);
   const phrases = useMemo(() => construirePhrases(minutage.mots, spec.mots_jaunes), [minutage, spec.mots_jaunes]);
@@ -134,17 +156,21 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
   }
   const lieu = ens.lieuDe(plan.def.lieu);
   const ciel = miniature?.ciel ?? lieu.ciel(etat);
+  const cine = Boolean(long) && (spec as { rendu?: string }).rendu === "cinema";
   const phrase = phrases.find((p) => t >= p.debut && t < p.fin);
   const sc = minutage.scenes[plan.def.scene];
   const ageScene = sc ? Math.round((t - sc.debut) * fps) : 99999;
 
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
-      <ThreeCanvas flat width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.1, far: 950 }} gl={{ antialias: true }} style={{ background: ciel }}>
+      <ThreeCanvas flat={!cine} shadows={cine ? "percentage" : false} width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.1, far: 950 }} gl={cine ? ({ antialias: true, outputBufferType: THREE.HalfFloatType } as never) : { antialias: true }} style={{ background: ciel }}>
         <color attach="background" args={[ciel]} />
         {etat.brouillard && <fog attach="fog" args={[etat.brouillard[0], etat.brouillard[1], etat.brouillard[2]]} />}
         <ReglageCamera cam={etat.cam} />
-        <lieu.Monde e={etat} T={t} frame={frame} data={data} />
+        <ContexteCinema.Provider value={cine}>
+          <lieu.Monde e={etat} T={t} frame={miniature ? Math.round(t * fps) : frame} data={data as never} />
+        </ContexteCinema.Provider>
+        {cine && <PostCinema r={(etat as { cine?: ReglageCine }).cine} base={(spec as { cinema?: ReglageCine }).cinema} cam={etat.cam} frame={miniature ? 0 : frame} />}
       </ThreeCanvas>
 
       {etat.fx?.vignette ? <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,${etat.fx.vignette}) 100%)` }} /> : null}
@@ -152,6 +178,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
       {etat.fx?.flash && etat.fx.flash[1] > 0.001 ? <div style={{ position: "absolute", inset: 0, background: etat.fx.flash[0], opacity: etat.fx.flash[1] }} /> : null}
       {etat.fx?.noir && etat.fx.noir > 0.001 ? <div style={{ position: "absolute", inset: 0, background: "#000", opacity: etat.fx.noir }} /> : null}
 
+      {!miniature && spec.carton_titre && plan.def.scene === 0 && <CartonTitre lignes={spec.carton_titre} minutage={minutage} t={t} />}
       {!miniature && plan.def.scene > 0 && sc && <Plaque titre={spec.scenes[plan.def.scene].titre ?? ""} age={ageScene} />}
       {!miniature && phrase && !(etat.fx?.noir && etat.fx.noir > 0.85) && <SousTitre p={phrase} t={t} frame={frame} fps={fps} />}
     </AbsoluteFill>

@@ -317,7 +317,7 @@ async function rendu() {
   const props = { spec: { ...spec, ...JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8")), ...(BOUTON_LIKE ? { bouton_like: true } : {}) }, minutage };
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (process.env.CI ? null : "/usr/bin/google-chrome");
   const chromiumOptions = { gl: "swangle" as const };
-  const serveUrl = await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public") });
+  const serveUrl = await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public"), symlinkPublicDir: true });
   const composition = await selectComposition({ serveUrl, id: ({ cadre: "Cadre", duel: "Duel", blocs: "Blocs", stick: "Stick", longue: "Longue" } as Record<string, string>)[(spec as { format?: string }).format ?? ""] ?? "Histoire", inputProps: props, browserExecutable, chromiumOptions });
   if (cmd === "planche") {
     // Planche contact : plusieurs images réduites, rangées dans l'ordre, pour contrôler les cadrages d'un coup d'œil.

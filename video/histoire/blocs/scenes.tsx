@@ -248,6 +248,12 @@ import { MondePhare, cielPhare } from "./conte/phare/Decor";
 import { sonsPhare } from "./conte/phare/sons";
 import { preparer as preparerPhare } from "./conte/phare/mise";
 import { DEMO } from "./conte/atelierdemo/Decor";
+import { LAVERIE } from "./conte/laverie/Decor";
+import { sonsLaverie } from "./conte/laverie/sons";
+import { CAVA } from "./conte/cava/Decor";
+import { sonsCava } from "./conte/cava/sons";
+import { PIGEON } from "./conte/pigeon/Decor";
+import { sonsPigeon } from "./conte/pigeon/sons";
 import { preparerAtelier } from "./conte/atelier/temps";
 import { MondeRires, cielRires } from "./conte/rires/Decor";
 import { sonsRires } from "./conte/rires/sons";
@@ -345,6 +351,9 @@ export const SCENES: Record<string, MiseEnScene> = {
   commentateurs: { Monde: MondeCommentateurs, ciel: cielCommentateurs, sons: sonsCommentateurs, preparer: preparerCommentateurs },
   phare: { Monde: MondePhare, ciel: cielPhare, sons: sonsPhare, preparer: preparerPhare },
   atelierdemo: { ...DEMO, sons: () => [], preparer: preparerAtelier },
+  laverie: { ...LAVERIE, sons: sonsLaverie, preparer: preparerAtelier },
+  cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
+  pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

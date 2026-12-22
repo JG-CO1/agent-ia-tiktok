@@ -11,6 +11,8 @@ import { PLANS as PLANS_SPORTIF } from "../../video/histoire/blocs/conte/sportif
 import { PLANS as PLANS_LEBRON, LIEUX_IDS_LEBRON } from "../../video/histoire/blocs/conte/lebron/plans";
 import { PLANS as PLANS_MESSI, LIEUX_IDS_MESSI } from "../../video/histoire/blocs/conte/messi/plans";
 import { PLANS as PLANS_RONALDO, LIEUX_IDS_RONALDO } from "../../video/histoire/blocs/conte/ronaldo/plans";
+import { PLANS as PLANS_ALI, LIEUX_IDS_ALI } from "../../video/histoire/blocs/conte/ali/plans";
+import { preparerAtelier } from "../../video/histoire/blocs/conte/atelier/temps";
 
 const id = process.argv[2] ?? "longue-dimanche";
 const spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
@@ -18,13 +20,16 @@ const sportif = spec.mise_en_scene === "sportif";
 const lebron = spec.mise_en_scene === "lebron";
 const messi = spec.mise_en_scene === "messi";
 const ronaldo = spec.mise_en_scene === "ronaldo";
-const PLANS = ronaldo ? PLANS_RONALDO : messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
-const BASE = ronaldo ? "ronaldo" : messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";
+/** Longues du nouveau moteur (atelier) : une ligne par vidéo. */
+const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI } };
+const atelier = ATELIER[spec.mise_en_scene];
+const PLANS = atelier ? atelier.PLANS : ronaldo ? PLANS_RONALDO : messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
+const BASE = atelier ? spec.mise_en_scene : ronaldo ? "ronaldo" : messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";
 const m = JSON.parse(fs.readFileSync(path.resolve("histoires/sorties", id, "minutage.json"), "utf8"));
 const minutage = { ...m, voix: null };
 const plans = decouper(spec, minutage, PLANS);
 // on importe uniquement les sons.ts de chaque lieu (les Decor.tsx créent des textures canvas : impossible hors navigateur)
-const LIEUX_IDS = ronaldo ? LIEUX_IDS_RONALDO : messi ? LIEUX_IDS_MESSI : lebron ? LIEUX_IDS_LEBRON : sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
+const LIEUX_IDS = atelier ? atelier.LIEUX : ronaldo ? LIEUX_IDS_RONALDO : messi ? LIEUX_IDS_MESSI : lebron ? LIEUX_IDS_LEBRON : sportif ? ["terrain", "quartier", "lycee", "campus", "arene", "finale", "olympique", "baseball", "trophees"] : ["place", "quartier", "atelier", "cantine", "gare", "theatre", "immeuble", "cour", "maison", "chambre"];
 const fns: Record<string, (r: any, m: any, p: any, d: any) => any[]> = {};
 for (const l of LIEUX_IDS) {
   const mod = await import(`../../video/histoire/blocs/conte/${BASE}/lieux/${l}/sons.ts`);
@@ -44,7 +49,7 @@ for (const l of LIEUX_IDS) {
 }
 // données complètes (personnages de tous les lieux) comme dans la composition : certains sons (balle, pas) suivent les trajectoires des acteurs
 const prepare = preparerConte(spec, minutage, { habitants: (mt) => hist.flatMap((h) => (typeof h.habitants === "function" ? h.habitants(mt) : [])), evenements: (mt) => Object.assign({}, ...hist.map((h) => (typeof h.evenements === "function" ? h.evenements(mt) : {}))) });
-const data = { ...prepare, mot, ev: { ...prepare.ev, ...ev }, fin: minutage.duree } as any;
+const data = { ...(atelier ? preparerAtelier(spec, minutage) : prepare), mot, ev: { ...prepare.ev, ...ev }, fin: minutage.duree } as any;
 
 const sons = LIEUX_IDS.flatMap((l) => fns[l](spec, minutage, (plans as any[]).filter((p) => p.def.lieu === l), data)).filter((s) => s.t >= 0 && (s.duree ?? 1) > 0.05);
 fs.writeFileSync(path.resolve("histoires/sorties", id, "sons.json"), JSON.stringify(sons, null, 1));

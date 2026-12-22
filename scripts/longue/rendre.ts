@@ -23,7 +23,7 @@ async function main() {
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (process.env.CI ? null : "/usr/bin/google-chrome");
   const chromiumOptions = { gl: "swangle" as const };
   const props = { spec, minutage: { ...minutage, voix: null } }; // pas d'audio dans le rendu vidéo (mixé après)
-  const serveUrl = await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public") });
+  const serveUrl = await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public"), symlinkPublicDir: true });
   const composition = await selectComposition({ serveUrl, id: "Longue", inputProps: props, browserExecutable, chromiumOptions });
   const total = composition.durationInFrames;
   const debuts = minutage.scenes.map((s, i) => (i === 0 ? 0 : Math.round(s.debut * composition.fps)));

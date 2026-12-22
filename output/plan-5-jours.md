@@ -4,11 +4,11 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 
 | Ordre | Quoi | Statut | Problèmes |
 |---|---|---|---|
-| 0 | Chantier 3D (physique, décors, matières) | en cours, essais rendus | lots 33 et 34 : rapport seulement, rien de refait |
-| 1 | Lot 35 (règle n°20) | à écrire | |
-| 2 | Longue Muhammad Ali | à faire | |
-| 3 | Lot 36 (règle n°21) | à faire | |
-| 4 | Longue Marie Curie | à faire | |
+| 0 | Chantier 3D (physique, décors, matières) | fait | lots 33 et 34 : rapport seulement, rien de refait |
+| 1 | Lot 35 (règle n°20 « ça va », laverie, pigeon) | voix faites, mondes 3D en cours | |
+| 2 | Longue Muhammad Ali (8 min 13) | voix et 48 faits vérifiés, décors en cours | |
+| 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | voix faites, décors à faire | |
+| 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, décors à faire | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22) | à faire | |
 | 6 | Longue Zinédine Zidane | à faire | |
 | 7 | Lot 38 (règle n°23) | à faire | |

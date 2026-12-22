@@ -1,0 +1,37 @@
+# Fabriquer le monde 3D d'un Short (consigne commune, lots 35 et suivants)
+
+Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/minutage.json`) existent déjà : **ne les modifie jamais**. Tu écris l'image, les plans, le son et les miniatures brutes.
+
+## À lire, dans cet ordre, et rien de plus
+1. `docs/PHYSIQUE-3D.md` ; 2. le récit et `npx tsx scripts/mots.ts <id>` (indices des mots) ; 3. `video/histoire/blocs/conte/atelierdemo/` (modèle complet) ;
+4. `video/histoire/blocs/conte/atelier/{Scene.tsx,temps.ts,decors.ts,persos.tsx,dessin.tsx}` et `../physique/mouvement.ts` (tes outils) ; 5. `conte/rires/sons.ts` + `src/audio/synth-rires.ts` (modèle de son).
+
+## Fichiers à livrer (dossier `video/histoire/blocs/conte/<monde>/`)
+- `histoire.ts` : `DECOUPE` ([plan, scène, mot]…), `horloge(DECOUPE)`, événements nommés (`E(d)`), trajets, positions. Pur, sans DOM.
+- `def.ts` : la `DefMonde` (acteurs, lieu, fixe, mobile, effets, lumiere, accroche). `Decor.tsx`, `physique.ts`, `mise.ts` : trois fichiers d'une ligne, comme la démo.
+- `plans.ts` : `PLANS_<MONDE>` ; `sons.ts` : `sons<Monde>` ; `src/audio/synth-<monde>.ts` : bruitages synthétisés dans `video/public/sfx/<monde>/`.
+- Déclarer le monde dans `plans-registre.ts`, `scenes.tsx` (`mise_en_scene`) et `scripts/assembler-videos.ts`. D'autres agents éditent ces trois fichiers en même temps : ajoute SEULEMENT tes lignes avec de petites modifications ciblées, relis juste avant.
+- `histoires/sorties/<id>/mini-1.json` et `mini-2.json` (`{"nom":"1","t":…,"cam":{pos,look,fov},"vignette":0.3}`) : 1 = émotion en gros plan, 2 = l'objet mystérieux ou le gag. Sujet au centre, place libre pour 2 à 4 mots entre 12 % et 30 % du haut.
+
+## Règles d'image
+- **Image 0 = la chose impossible EN TRAIN de se passer**, comprise sans lire, action déjà lancée (pas de fondu, pas de plan d'ensemble calme). L'accroche incrustée (`accroche`, 2 à 5 mots) reste 1,5 s au plus, hors du visage.
+- Un plan toutes les 2 à 4 s (22 à 32 plans), coupes sur les mots. **Un plan sur trois en gros plan** (visage ou objet qui remplit l'écran, fond flou). Le reste : larges et moyens, personnages en pied, décor lisible. Jamais deux plans de suite avec le même cadre.
+- Visages entre 15 % et 60 % de la hauteur : les sous-titres occupent la bande y ≈ 62 à 78 % (centre 1344 px). Rien d'important dessous.
+- **Trois profondeurs** dans chaque plan : avant-plan flou, action nette, fond vivant. Au moins 3 détails de vie par lieu. Lumière différente selon l'émotion (chaud / froid / contre-jour), jamais de visage noir ni brûlé.
+- **Un effet spectaculaire** à l'instant indiqué dans la direction du récit : c'est le clou de la vidéo, il occupe tout l'écran, avec réaction des corps (recul, bras devant le visage).
+- Jeu d'acteur : anticipation, regard AVANT le geste, respiration, réaction de celui qui écoute. Bouche animée seulement quand le personnage parle à l'image (`dit`). Le narrateur en voix off ne parle pas à l'écran.
+- Aucun logo, aucune marque, aucun jeu existant. Textes affichés en français correct, lisibles, peu nombreux.
+- Physique : `npx tsx scripts/controle-physique.ts <id>` doit finir à **0 grave** ; les moyennes : regarde chacune et corrige ce qui se voit.
+
+## Règles de son
+- `musiqueMarque(c, "melancolique"|"rapide", courbeMarque(fin, creux), { duck: 0.5 })` : un seul appel, creux avant la révélation. Voix toujours au-dessus.
+- Au moins 45 bruitages calés sur les gestes visibles (pas réels = `suit` donne les poses des pieds), 2 à 4 ambiances en boucle, une montée + un silence avant l'effet. Aucun mot dans les bruitages.
+
+## Machine partagée
+- Un seul rendu à la fois : TOUJOURS `scripts/sous-verrou.sh planche <id> <secondes,…> <nom>` (préfixes `ECHELLE=0.4 PAR_PAGE=12 COLONNES=6`), avec `timeout 580`. Le verrou est partagé avec d'autres agents : attends ton tour, ne tue rien, ne supprime aucun fichier que tu n'as pas créé.
+- Pas de rendu vidéo complet, pas de git, pas d'appel ElevenLabs, pas d'accès réseau. Fichiers temporaires dans le dossier que l'on te donne.
+- Ordre conseillé : histoire + def + plans → tsc → détecteur → planche 12 images → corrections → planche des 24-32 plans (une image au milieu de chaque) → corrections → son → miniatures.
+- Vérifie VRAIMENT chaque planche en l'ouvrant : visage caché, objet illisible, personnage de dos, trou noir, texte coupé, bras dans un corps, pieds en l'air. Corrige, puis re-contrôle.
+
+## Rapport final (court)
+Nombre de plans, résultat du détecteur, planches regardées, ce qui reste imparfait. Dis franchement ce qui n'est pas vérifié.

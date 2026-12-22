@@ -1,0 +1,34 @@
+{
+ "lot": 35,
+ "regle": 20,
+ "videos": {
+  "laverie-treize": {
+   "n": "79",
+   "dossier": "video_A_laverie",
+   "fichier": "VIDEO_A_LAVERIE_TREIZE.mp4",
+   "lettre": "A",
+   "debutTitre": "Mon papi",
+   "rappel": "Règle n°21 de la ville demain sur la chaîne.",
+   "motsMin": 210
+  },
+  "regle-cava": {
+   "n": "80",
+   "dossier": "video_B_regle_20",
+   "fichier": "VIDEO_B_REGLE_20.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°21 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 220,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°21."
+  },
+  "humour-pigeon": {
+   "n": "81",
+   "dossier": "video_C_pigeon",
+   "fichier": "VIDEO_C_PIGEON.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville, ",
+   "rappel": "",
+   "motsMin": 190
+  }
+ }
+}

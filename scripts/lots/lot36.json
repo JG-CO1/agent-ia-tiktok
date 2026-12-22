@@ -1,0 +1,34 @@
+{
+ "lot": 36,
+ "regle": 21,
+ "videos": {
+  "pinces-gaston": {
+   "n": "82",
+   "dossier": "video_A_pinces",
+   "fichier": "VIDEO_A_PINCES_GASTON.mp4",
+   "lettre": "A",
+   "debutTitre": "Mon petit frère",
+   "rappel": "Règle n°22 de la ville demain sur la chaîne.",
+   "motsMin": 205
+  },
+  "regle-promis": {
+   "n": "83",
+   "dossier": "video_B_regle_21",
+   "fichier": "VIDEO_B_REGLE_21.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°22 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 215,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°22."
+  },
+  "humour-sapin": {
+   "n": "84",
+   "dossier": "video_C_sapin",
+   "fichier": "VIDEO_C_SAPIN.mp4",
+   "lettre": "C",
+   "debutTitre": "Cette année",
+   "rappel": "",
+   "motsMin": 175
+  }
+ }
+}

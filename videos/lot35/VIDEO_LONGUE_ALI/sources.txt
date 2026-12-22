@@ -1,0 +1,323 @@
+SOURCES — MUHAMMAD ALI (vidéo longue, série sportifs n°5)
+==============================================================================
+
+Pages ouvertes et archivées le 2026-12-22. Chaque extrait a été comparé mot pour mot au texte de la page par scripts/sportifs/sources-ali.py.
+Aucune citation ni aucun dialogue inventé : les propos connus d'Ali sont dits au style indirect. Images : personnages en blocs, scènes reconstituées.
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Kinshasa, 1974 : Ali se laisse frapper, adossé aux cordes : c'est un piège
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « He baited Foreman into throwing wild punches with his "rope-a-dope" technique, before stunning his opponent with an eighth-round knockout to reclaim the heavyweight title. »
+    Source [for] : George Foreman (Biography.com, mise à jour le 24/03/2025)
+    URL : https://www.biography.com/athletes/george-foreman
+    Extrait exact : « Ali leaned back against the ropes to deflect Foreman's thunderous punches then turned aggressor and floored the bigger man in the eighth round. »
+
+[00:04] George Foreman, champion du monde invaincu, plus jeune et plus massif
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « against undefeated heavyweight champion George Foreman »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « For once, Ali was seen as the underdog to the younger, massive Foreman »
+
+CHAPITRE 1 : LE VÉLO VOLÉ
+------------------------------------------------------------------------------
+[00:24] Naissance le 17 janvier 1942 à Louisville, Kentucky ; nom de naissance Cassius Marcellus Clay Jr.
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Muhammad Ali was born on January 17, 1942, in Louisville, Kentucky. His birth name was Cassius Marcellus Clay Jr. »
+
+[00:34] Enfance dans le Sud ségrégationniste, racisme subi très tôt
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Growing up in the segregated South, he experienced racial prejudice and discrimination firsthand. »
+
+[00:42] À 12 ans, on lui vole son vélo ; il dit au policier Joe Martin qu'il veut frapper le voleur
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « At the age of 12, Clay discovered his talent for boxing through an odd twist of fate. After his bike was stolen, Clay told police officer Joe Martin that he wanted to beat up the thief. »
+
+[00:53] Joe Martin entraîne aussi de jeunes boxeurs dans une salle locale
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « In addition to being a police officer, Martin also trained young boxers at a local gym. »
+
+[00:57] La réponse du policier, rapportée (« reportedly ») : apprends d'abord à te battre
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Martin reportedly told him at the time. »
+    Remarque : Paraphrasée et annoncée comme rapportée (« d'après ce qu'on raconte ») : ce n'est pas présenté comme une citation exacte.
+
+[01:09] 1954 : premier combat amateur gagné, décision partagée
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « In his first amateur bout in 1954, he won the fight by split decision. »
+
+[01:20] Il rêve en classe, boxe dans le vide dans les couloirs ; des professeurs ne veulent pas le laisser finir
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Clay often daydreamed in class and shadowboxed in the halls »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « his grades were so bad that some of his teachers wanted to hold him back from graduation. »
+
+[01:27] Le principal du lycée voit son potentiel et s'y oppose
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « the school's principal Atwood Wilson could see Clay's potential and opposed this »
+
+CHAPITRE 2 : L'OR ET LE PARACHUTE
+------------------------------------------------------------------------------
+[01:45] Peur de l'avion après un vol agité vers la Californie pour les sélections olympiques
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « A rough flight to California for the 1960 Olympic Trials convinced Ali that the only flying he wanted to do from that point forward was around the boxing ring. »
+
+[01:54] Prêt à renoncer aux Jeux plutôt que de prendre l'avion ; son entraîneur Joe Martin le convainc
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « Ali was ready to skip the Olympics rather than fly to them, but Martin convinced him to change his mind. »
+
+[01:59] Il achète un parachute dans un surplus de l'armée et l'emporte dans l'avion
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « Prior to the flight, Ali stopped at an Army surplus store and bought a parachute that he took with him on the plane. »
+    Remarque : La page précise que les récits du vol lui-même divergent : la vidéo dit seulement qu'il monte dans l'avion avec.
+
+[02:04] Le « maire du village olympique »
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « shaking hands, introducing himself, swapping lapel pins »
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « "the Mayor of the Olympic Village." »
+
+[02:13] Taille : 6 pieds 3 pouces (190,5 cm)
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « At 6 feet, 3 inches tall »
+
+[02:16] Trois victoires puis l'or des mi-lourds contre Zbigniew Pietrzykowski (Pologne)
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « After winning his first three bouts, Clay defeated Zbigniew Pietrzkowski of Poland to win the light heavyweight Olympic gold medal. »
+
+[02:18] Le Polonais est plus âgé, plus expérimenté et plus fort
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « Pietrzykowski was older, more experienced, and stronger than Ali. »
+
+[02:23] Mal parti au 1er round, dominateur au 3e
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « looked likely to lose after the first round. »
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « The third and final round was all Ali »
+
+[02:32] Il porte sa médaille à New York, au défilé de Louisville, puis dans un restaurant qui refuse de le servir à cause de sa couleur de peau
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « He wore it through New York City, he wore it at the victory parade that greeted him upon his return to Louisville, and he wore it into a local restaurant where, despite the medal, he was refuse service because of the color of his skin. »
+
+CHAPITRE 3 : LE GAMIN QUI PARLAIT TROP
+------------------------------------------------------------------------------
+[02:55] Il se vante avant ses combats et se dit « le plus grand »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Often referring to himself as "The Greatest," Ali was not afraid to sing his own praises. He was known for boasting about his skills before a fight »
+
+[02:59] « Flotter comme un papillon, piquer comme une abeille »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali told reporters that he could "float like a butterfly, sting like a bee" in the boxing ring. »
+    Remarque : Traduit et dit au style indirect.
+
+[03:11] Liston jugé presque invincible avant le combat
+    Source [lis] : Sonny Liston (Biography.com, mise à jour le 23/04/2021)
+    URL : https://www.biography.com/athletes/sonny-liston
+    Extrait exact : « Liston, who was viewed as nearly invincible before the fight, was unable to answer the bell for the seventh round »
+
+[03:17] 25 février 1964, Miami : Clay champion du monde des poids lourds
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « He then knocked out Sonny Liston on February 25, 1964, to become the heavyweight champion of the world. »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « One Night in Miami »
+    Remarque : La vidéo montre Liston qui ne se relève pas de son tabouret au 7e round (Biography.com, page Liston), pas un K.-O. debout.
+
+[03:39] 26 février 1964 : il annonce son appartenance à la Nation of Islam, puis change de nom
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « The next morning, on February 26, Clay announced his affiliation with the Nation of Islam. At first, he called himself Cassius X before settling on the name Muhammad Ali. »
+
+CHAPITRE 4 : CELUI QUI A DIT NON
+------------------------------------------------------------------------------
+[03:55] Avril 1967 : appelé à l'armée, il refuse pour raisons religieuses ; arrêté, privé de titre et de licence
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Drafted into the military in April 1967, he refused to serve on the grounds that he was a practicing Muslim minister with religious beliefs that prevented him from fighting. He was arrested for committing a felony and almost immediately stripped of his world title and boxing license. »
+
+[04:09] Juin 1967 : condamné à cinq ans de prison, libre pendant l'appel
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « sentenced to five years in prison in June 1967 but remained free while appealing his conviction »
+
+[04:16] Plus de trois ans sans combat professionnel, ses meilleures années
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali missed more than three prime years of his athletic career. »
+
+[04:28] Chicago : il s'entraîne et boxe contre qui il peut dans des salles locales
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali found refuge on Chicago's South Side »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « He continued training, formed amateur boxing leagues, and fought whomever he could in local gyms. »
+
+[04:33] 26 octobre 1970, Atlanta : retour gagnant contre Jerry Quarry
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali returned to the ring at Atlanta's City Auditorium on October 26 with a win over Jerry Quarry. »
+
+[04:40] 8 mars 1971 : « combat du siècle » contre Joe Frazier à New York
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « On March 8, 1971, Ali took on Joe Frazier in what has been called the "Fight of the Century." »
+    Source [fra] : Joe Frazier (Biography.com, mise à jour le 23/04/2021)
+    URL : https://www.biography.com/athletes/joe-frazier
+    Extrait exact : « took place at New York's Madison Square »
+
+[04:50] Envoyé au tapis au 15e par un crochet du gauche ; relevé aussitôt ; première défaite pro après 31 victoires
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Frazier dropped Ali with a vicious left hook in the 15th. Ali recovered quickly, but the judges awarded the decision to Frazier, handing Ali his first professional loss after 31 wins. »
+
+[05:06] Juin 1971 : la Cour suprême annule sa condamnation
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Supreme Court overturned his conviction in June 1971 »
+
+CHAPITRE 5 : LE PIÈGE DE KINSHASA
+------------------------------------------------------------------------------
+[05:12] 30 octobre 1974, Kinshasa, Zaïre
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « took place on October 30, 1974, against undefeated heavyweight champion George Foreman »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « held in Kinshasa, Zaire. »
+
+[05:24] Foreman a 25 ans (né le 10 janvier 1949), Ali 32 ans (né le 17 janvier 1942)
+    Source [for] : George Foreman (Biography.com, mise à jour le 24/03/2025)
+    URL : https://www.biography.com/athletes/george-foreman
+    Extrait exact : « George Edward Foreman was born on January 10, 1949 »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Muhammad Ali was born on January 17, 1942 »
+    Remarque : Âges calculés à partir des dates de naissance.
+
+[05:35] Le « rope-a-dope », puis K.-O. au 8e round et titre reconquis
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « He baited Foreman into throwing wild punches with his "rope-a-dope" technique, before stunning his opponent with an eighth-round knockout to reclaim the heavyweight title. »
+    Source [for] : George Foreman (Biography.com, mise à jour le 24/03/2025)
+    URL : https://www.biography.com/athletes/george-foreman
+    Extrait exact : « Ali leaned back against the ropes to deflect Foreman's thunderous punches then turned aggressor and floored the bigger man in the eighth round. »
+
+[06:01] 1er octobre 1975, Philippines : troisième combat contre Frazier, arrêté après 14 rounds
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « In 1975, Ali and Frazier locked horns again for their grudge match on October 1 in Quezon City, Philippines. »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Frazier's trainer threw in the towel after the 14th round, giving the hard-fought victory to Ali. »
+
+[06:10] Frazier, gêné par ses yeux, est retenu par son entraîneur
+    Source [fra] : Joe Frazier (Biography.com, mise à jour le 23/04/2021)
+    URL : https://www.biography.com/athletes/joe-frazier
+    Extrait exact : « battling eyesight issues, was prevented from coming out for the final round by his trainer, Eddie Futch »
+
+[06:16] Ce qu'Ali a dit du combat, rapporté au style indirect
+    Source [fra] : Joe Frazier (Biography.com, mise à jour le 23/04/2021)
+    URL : https://www.biography.com/athletes/joe-frazier
+    Extrait exact : « It was the "closest thing to dyin' I know of," Ali later said of the fight. »
+
+[06:21] 1978 : titre perdu le 15 février contre Leon Spinks, repris le 15 septembre ; premier triple champion des poids lourds
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « After losing his title to Leon Spinks on February 15, 1978, Ali defeated him months later in a rematch on September 15. Ali became the first boxer to win the heavyweight championship three times. »
+
+CHAPITRE 6 : LA FLAMME
+------------------------------------------------------------------------------
+[06:33] Retraite en 1981 : 56 victoires, 5 défaites
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali had a career record of 56 wins, five losses, and 37 knockouts before his retirement in 1981 at the age of 39. »
+
+[06:40] 1984 : il annonce sa maladie de Parkinson et reste actif
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « In 1984, Ali announced that he had Parkinson's disease, a degenerative neurological condition. »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « he remained active in public life. »
+
+[06:49] Voyages d'aide ; soutien à Special Olympics et à Make-A-Wish
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali supported the Special Olympics and the Make-A-Wish Foundation, among other organizations. »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali traveled to numerous countries, including Mexico and Morocco, to help out those in need. »
+
+[06:53] 19 juillet 1996 : il allume la vasque des Jeux d'Atlanta
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « ening ceremony of the Centennial Olympic Games in Atlanta on July 19, 1996. »
+    Source [tus] : Muhammad Ali, U.S. Olympic & Paralympic Hall of Fame (Team USA (comité olympique américain), non datée (fiche du temple de la renommée))
+    URL : https://www.teamusa.com/hall-of-fame/hall-of-fame-members/muhammad-ali
+    Extrait exact : « He was chosen to light the cauldron for the Opening Ceremony at the Atlanta Games in 1996. »
+
+[07:14] Médaille de 1960 perdue ; une médaille de remplacement remise aux Jeux de 1996
+    Source [yah] : Muhammad Ali conquered fears to win first big title (National Constitution Center (Constitution Daily), via Yahoo News, 13/09/2012)
+    URL : https://www.yahoo.com/news/muhammad-ali-conquered-fears-win-first-big-title-090205813.html
+    Extrait exact : « claiming instead that he misplace the medal. Ali was awarded a replacement gold medal at the 1996 Atlanta games »
+    Remarque : L'histoire de la médaille jetée dans le fleuve n'est pas racontée : Ali est revenu dessus (même page).
+
+[07:18] 1998 : messager de la paix des Nations unies
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « In 1998, he was chosen to be a United Nations Messenger of Peace because of his work in developing nations. »
+
+[07:23] 2005 : le Muhammad Ali Center à Louisville, « plus qu'un bâtiment pour ses souvenirs »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « in his hometown of Louisville in 2005 »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « I wanted more than a building to house my memorabilia. I wanted a place that would inspire people to be the best that they could be »
+    Remarque : Dit au style indirect.
+
+[07:33] Mort le 3 juin 2016, à 74 ans
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « Ali died on June 3, 2016 »
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « He was 74 years old. »
+
+[07:37] Cortège à Louisville : maison d'enfance, lycée, première salle de boxe ; dizaines de milliers de personnes, fleurs, son nom crié
+    Source [bio] : Muhammad Ali: Biography, Boxer, Civil Rights Activist (Biography.com, mise à jour le 17/04/2023)
+    URL : https://www.biography.com/athletes/muhammad-ali
+    Extrait exact : « past Ali's childhood home, his high school, the first boxing gym where he trained, and along Ali Boulevard as tens of thousands of fans tossed flowers on his hearse and cheered his name. »
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- La page de Biography.com sur Joe Frazier rapporte des insultes échangées entre les deux hommes : non racontées (aucune polémique).
+- Les désaccords sur le décompte des K.-O. ou des juges ne sont pas évoqués ; seul le bilan total (56 victoires, 5 défaites) est donné.
+- Les couleurs des shorts, salles et foules sont une interprétation graphique, pas un fait affirmé.
