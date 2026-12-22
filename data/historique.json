@@ -2653,6 +2653,27 @@
         "permalien": "https://www.instagram.com/reel/DhPfmSTh-ty/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-22-2-meta-ads-audit-service",
+      "date": "2026-12-22T13:00:00+01:00",
+      "titre": "Une idée de service : auditer les pubs Meta d'un commerce",
+      "format": "business",
+      "creneau": "midi",
+      "sujet": "Idée de service : auditer les publicités Meta d'un petit commerce avec des skills Claude",
+      "sources": [
+        "https://github.com/Ryze-AI-Adgent/meta-ads-skills"
+      ],
+      "youtube": {
+        "id": "n962KoSBa2k",
+        "url": "https://youtube.com/shorts/n962KoSBa2k",
+        "statut": "public"
+      },
+      "instagram": {
+        "media_id": "17958327936344388",
+        "permalien": "https://www.instagram.com/reel/DhQI2phhuF0/",
+        "statut": "publie"
+      }
     }
   ]
 }
