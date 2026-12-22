@@ -18,6 +18,9 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
+| s1p1 | 0,00 s | 2,66 s | ACCROCHE : plongée oblique ; Jade patine seule et, juste derrière elle, une deuxième trace se grave toute seule |
+| s1p2 | 2,66 s | 2,53 s | La deuxième trace vient jusqu'à nous dans la glace ; Jade s'arrête et se retourne : personne |
+| s1p3 | 5,19 s | 2,08 s | « Interdit de suivre la deuxième trace » : la pancarte, le gardien qui fait non |
 
 - **Son** : lames sur la glace, crissement de la deuxième trace qui se grave toute seule.
 - **Transition** : ouverture directe sur la trace, puis Jade se retourne : personne.
@@ -29,9 +32,11 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s1p1 | 0,00 s | 2,66 s | ACCROCHE : plongée oblique ; Jade patine seule et, juste derrière elle, une deuxième trace se grave toute seule |
-| s1p2 | 2,66 s | 2,53 s | La deuxième trace vient jusqu'à nous dans la glace ; Jade s'arrête et se retourne : personne |
-| s1p3 | 5,19 s | 2,08 s | « Interdit de suivre la deuxième trace » : la pancarte, le gardien qui fait non |
+| s2p1 | 7,26 s | 2,00 s | « Moi, c'est Jade. » Une arabesque, écharpe au vent, sous les guirlandes |
+| s2p2 | 9,26 s | 1,32 s | Après la fermeture : la grande salle vide, les gradins, une seule petite silhouette rouge qui tourne |
+| s2p3 | 10,58 s | 3,32 s | Au matin, vue d'en haut : sa trace… et une autre, juste à côté, tout le long |
+| s2p4 | 13,90 s | 2,15 s | GROS PLAN : deux lignes très fines, serrées l'une contre l'autre ; les doigts de Jade s'approchent |
+| s2p5 | 16,06 s | 1,75 s | Jade accroupie dans la glace rose du matin : « Aucun patin ne fait ça » |
 
 - **Son** : halle vide, patinage régulier, souffle.
 - **Transition** : du soir au petit matin, vue d'en haut des deux traces, gros plan des lignes.
@@ -42,11 +47,10 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s2p1 | 7,26 s | 2,00 s | « Moi, c'est Jade. » Une arabesque, écharpe au vent, sous les guirlandes |
-| s2p2 | 9,26 s | 1,32 s | Après la fermeture : la grande salle vide, les gradins, une seule petite silhouette rouge qui tourne |
-| s2p3 | 10,58 s | 3,32 s | Au matin, vue d'en haut : sa trace… et une autre, juste à côté, tout le long |
-| s2p4 | 13,90 s | 2,15 s | GROS PLAN : deux lignes très fines, serrées l'une contre l'autre ; les doigts de Jade s'approchent |
-| s2p5 | 16,06 s | 1,75 s | Jade accroupie dans la glace rose du matin : « Aucun patin ne fait ça » |
+| s3p1 | 17,80 s | 2,42 s | LE SOUVENIR, doré : Jade et la petite Lou patinent vers nous, main dans la main |
+| s3p2 | 20,22 s | 2,34 s | « Toujours main dans la main » : elles rient, de trois quarts |
+| s3p3 | 22,56 s | 2,04 s | Les mains se lâchent : elles glissent, assises, dans une gerbe de glace |
+| s3p4 | 24,59 s | 1,83 s | « Moi, je me suis relevée. » Jade debout tend la main ; Lou reste assise sur la glace |
 
 - **Son** : glissades à deux, chute sur la glace.
 - **Transition** : souvenir doré ; les mains se lâchent à 23,6 s.
@@ -57,10 +61,9 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s3p1 | 17,80 s | 2,42 s | LE SOUVENIR, doré : Jade et la petite Lou patinent vers nous, main dans la main |
-| s3p2 | 20,22 s | 2,34 s | « Toujours main dans la main » : elles rient, de trois quarts |
-| s3p3 | 22,56 s | 2,04 s | Les mains se lâchent : elles glissent, assises, dans une gerbe de glace |
-| s3p4 | 24,59 s | 1,83 s | « Moi, je me suis relevée. » Jade debout tend la main ; Lou reste assise sur la glace |
+| s4p1 | 26,42 s | 2,19 s | Le couloir de la maison : Lou dans son fauteuil violet, anorak turquoise, bonnet aux deux pompons |
+| s4p2 | 28,61 s | 3,17 s | Jade tend une paire de patins ; Lou détourne la tête et ferme la porte de sa chambre |
+| s4p3 | 31,78 s | 1,68 s | « Je croyais qu'elle m'en voulait » : Jade assise contre la porte fermée, un filet de lumière sous elle |
 
 - **Son** : roues du fauteuil, porte qui se ferme de 30,6 à 31,3 s.
 - **Transition** : le couloir bleu, la porte de Lou, Jade seule devant.
@@ -71,9 +74,11 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s4p1 | 26,42 s | 2,19 s | Le couloir de la maison : Lou dans son fauteuil violet, anorak turquoise, bonnet aux deux pompons |
-| s4p2 | 28,61 s | 3,17 s | Jade tend une paire de patins ; Lou détourne la tête et ferme la porte de sa chambre |
-| s4p3 | 31,78 s | 1,68 s | « Je croyais qu'elle m'en voulait » : Jade assise contre la porte fermée, un filet de lumière sous elle |
+| s5p1 | 33,46 s | 2,45 s | Hier soir : Jade passe devant la pancarte et entre sur la glace |
+| s5p2 | 35,91 s | 1,55 s | Elle suit les deux lignes, de dos, dans les virages |
+| s5p3 | 37,46 s | 1,74 s | Vue d'en haut : les deux lignes tournent exactement comme sa trace, virage après virage |
+| s5p4 | 39,20 s | 1,70 s | Une étoile de glace éclatée : ici, les deux lignes sont tombées. Jade s'arrête |
+| s5p5 | 40,89 s | 1,57 s | « Et elles repartaient » : elle reprend la poursuite, face à nous |
 
 - **Son** : lames, craquement de l'étoile de glace à 40,2 s.
 - **Transition** : Jade passe la pancarte et suit les deux lignes, vues d'en haut puis de face.
@@ -84,11 +89,9 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s5p1 | 33,46 s | 2,45 s | Hier soir : Jade passe devant la pancarte et entre sur la glace |
-| s5p2 | 35,91 s | 1,55 s | Elle suit les deux lignes, de dos, dans les virages |
-| s5p3 | 37,46 s | 1,74 s | Vue d'en haut : les deux lignes tournent exactement comme sa trace, virage après virage |
-| s5p4 | 39,20 s | 1,70 s | Une étoile de glace éclatée : ici, les deux lignes sont tombées. Jade s'arrête |
-| s5p5 | 40,89 s | 1,57 s | « Et elles repartaient » : elle reprend la poursuite, face à nous |
+| s6p1 | 42,46 s | 2,83 s | Au bout de la piste : les guirlandes s'éteignent rangée par rangée, du fond jusqu'à elle |
+| s6p2 | 45,29 s | 1,47 s | Dans le clair de lune, Jade figée tourne la tête : un bruit de lames, quelque part |
+| s6p3 | 46,76 s | 1,53 s | GROS PLAN : ses yeux grands ouverts cherchent dans le noir. Tout près. |
 
 - **Son** : rangées de lumière qui claquent une à une dès 43,6 s, battement de cœur, coussin de silence de 45,4 à 49,1 s.
 - **Transition** : le noir gagne la piste ; gros plan des yeux de Jade.
@@ -100,9 +103,12 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s6p1 | 42,46 s | 2,83 s | Au bout de la piste : les guirlandes s'éteignent rangée par rangée, du fond jusqu'à elle |
-| s6p2 | 45,29 s | 1,47 s | Dans le clair de lune, Jade figée tourne la tête : un bruit de lames, quelque part |
-| s6p3 | 46,76 s | 1,53 s | GROS PLAN : ses yeux grands ouverts cherchent dans le noir. Tout près. |
+| s7p1 | 48,29 s | 1,89 s | Quelqu'un tourne dans le noir : une petite silhouette assise traverse le rayon de lune |
+| s7p2 | 50,18 s | 0,98 s | La silhouette de profil devant les baies bleues : elle est… assise |
+| s7p3 | 51,16 s | 1,47 s | Sur une chaise de cuisine jaune, qui file sur la glace, de trois quarts dos |
+| s7p4 | 52,63 s | 1,51 s | GROS PLAN : quatre lames de patin vissées aux pieds de la chaise |
+| s7p5 | 54,14 s | 1,08 s | Elle freine dans une gerbe de glace ; la lumière s'allume : LOU (STING) |
+| s7p6 | 55,22 s | 2,49 s | « Tu tournais trop vite. J'ai dû apprendre à tourner toute seule. » |
 
 - **Son** : lames toutes proches dans le noir, freinage à 54,56 s, sting à 54,64 s.
 - **Transition** : silhouette sous la lune, chaise jaune, lames, puis la lumière tombe sur Lou.
@@ -114,12 +120,12 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s7p1 | 48,29 s | 1,89 s | Quelqu'un tourne dans le noir : une petite silhouette assise traverse le rayon de lune |
-| s7p2 | 50,18 s | 0,98 s | La silhouette de profil devant les baies bleues : elle est… assise |
-| s7p3 | 51,16 s | 1,47 s | Sur une chaise de cuisine jaune, qui file sur la glace, de trois quarts dos |
-| s7p4 | 52,63 s | 1,51 s | GROS PLAN : quatre lames de patin vissées aux pieds de la chaise |
-| s7p5 | 54,14 s | 1,08 s | Elle freine dans une gerbe de glace ; la lumière s'allume : LOU (STING) |
-| s7p6 | 55,22 s | 2,49 s | « Tu tournais trop vite. J'ai dû apprendre à tourner toute seule. » |
+| s8p1 | 57,71 s | 1,66 s | Jade a rejoint sa petite sœur : « C'était Lou. » |
+| s8p2 | 59,37 s | 1,58 s | Les nuits d'avant : le gardien ouvre la porte à Lou dans son fauteuil ; la chaise jaune l'attend |
+| s8p3 | 60,95 s | 1,36 s | Le gardien plante la pancarte, un doigt sur les lèvres : le secret |
+| s8p4 | 62,31 s | 1,40 s | Lou tombée sur la glace à côté de la chaise renversée : elle rit et remonte |
+| s8p5 | 63,71 s | 1,21 s | « Elle ne m'en voulait pas » : les deux sœurs, les yeux qui brillent |
+| s8p6 | 64,91 s | 1,72 s | « Elle apprenait à me rattraper » : d'en haut, Lou suit la trace de Jade et grave les deux lignes |
 
 - **Son** : clés du gardien, portes de la halle, petite chute, lames.
 - **Transition** : les nuits d'entraînement de Lou, le gardien complice, puis retour aux deux sœurs.
@@ -131,12 +137,10 @@
 
 | Plan | Début | Durée | Image |
 |---|---|---|---|
-| s8p1 | 57,71 s | 1,66 s | Jade a rejoint sa petite sœur : « C'était Lou. » |
-| s8p2 | 59,37 s | 1,58 s | Les nuits d'avant : le gardien ouvre la porte à Lou dans son fauteuil ; la chaise jaune l'attend |
-| s8p3 | 60,95 s | 1,36 s | Le gardien plante la pancarte, un doigt sur les lèvres : le secret |
-| s8p4 | 62,31 s | 1,40 s | Lou tombée sur la glace à côté de la chaise renversée : elle rit et remonte |
-| s8p5 | 63,71 s | 1,21 s | « Elle ne m'en voulait pas » : les deux sœurs, les yeux qui brillent |
-| s8p6 | 64,91 s | 1,72 s | « Elle apprenait à me rattraper » : d'en haut, Lou suit la trace de Jade et grave les deux lignes |
+| s9p1 | 66,63 s | 1,89 s | La main de Jade retrouve la moufle rouge de Lou |
+| s9p2 | 68,52 s | 1,62 s | Au matin : elles patinent ensemble dans la lumière rose et dorée |
+| s9p3 | 70,14 s | 2,40 s | Vue d'en haut : deux traces, côte à côte, sur toute la glace |
+| s9p4 | 72,54 s | 3,82 s | Le gardien a arrêté sa surfaceuse et regarde les deux sœurs : oserais-tu suivre la deuxième trace ? |
 
 - **Son** : deux patinages ensemble, surfaceuse, musique qui s'ouvre puis fondu.
 - **Transition** : les mains se retrouvent, matin rose, deux traces côte à côte vues d'en haut, plan large final.

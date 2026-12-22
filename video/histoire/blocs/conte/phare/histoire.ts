@@ -503,6 +503,7 @@ function rose(d: DonneesP, T: number): Act | null {
     pose.tete = [0.5, 0.16 * k, 0.1 * k];
     return ac("rose", "rose", [-0.55, GAL, -6.6], PI / 2, pose, F("plisse", "doux", "sourire", [0, 0], true));
   }
+  if (en(d, T, [8, 15], [8, 18])) return null; // par-dessus l'épaule de Malo : seul le bras de Rose dépassait du bord
   if (T >= c(8, 5) && T < c(8, 21)) {
     const pose = T < c(8, 7) ? debout(T, 5) : hourra(debout(T, 5), 0.85, T, 1);
     return ac("rose", "rose", [-1.35, GAL, -6.9], PI, pose, F("plisse", "haut", "sourire", [0, 0]), { ouv: T >= c(8, 18) ? 0.5 : 0 });

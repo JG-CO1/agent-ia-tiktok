@@ -1,0 +1,486 @@
+{
+ "titre": "Dans ce phare, la lumière s'éteint dix secondes chaque nuit… interdit de demander pourquoi",
+ "duree_s": 85.55,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 233,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Dix secondes",
+   "debut_s": 0,
+   "fin_s": 6.19,
+   "texte": "Dans ce phare, la lumière s'éteint dix secondes chaque nuit. Et il est interdit de demander pourquoi.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dans ce phare, la lumière s'éteint dix secondes chaque nuit. Et il est interdit de demander pourquoi.",
+     "debut_s": 0.15,
+     "fin_s": 6.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.17,
+     "image": "ACCROCHE : le phare rayé et son faisceau doré qui balaie la mer ; sur « s'éteint », noir net, les étoiles surgissent"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.17,
+     "duree_s": 1.66,
+     "image": "Dix secondes de nuit : la grande baie bleue, le phare éteint vu de haut, la Voie lactée"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 3.83,
+     "duree_s": 2.3,
+     "image": "À la porte du phare : le panneau « INTERDIT DE DEMANDER POURQUOI » ; Malo hausse les épaules"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Vingt-deux heures",
+   "debut_s": 6.19,
+   "fin_s": 15.07,
+   "texte": "À vingt-deux heures pile, tout devient noir. Les pêcheurs comptent jusqu'à dix, sans respirer. Puis la lumière revient, et personne n'en parle.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "À vingt-deux heures pile, tout devient noir. Les pêcheurs comptent jusqu'à dix, sans respirer. Puis la lumière revient, et personne n'en parle.",
+     "debut_s": 6.19,
+     "fin_s": 14.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 6.13,
+     "duree_s": 1.43,
+     "image": "22 h 00 à l'horloge de laiton du port ; derrière, le phare tourne"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 7.56,
+     "duree_s": 1.28,
+     "image": "Le port entier : le faisceau s'éteint, tout devient noir (bleu nuit), le quai se tait"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 8.85,
+     "duree_s": 1.89,
+     "image": "Quatre pêcheurs en rang : joues gonflées, ils comptent jusqu'à dix sur leurs doigts"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 10.73,
+     "duree_s": 1.09,
+     "image": "Plus près : deux d'entre eux, tout rouges, sans respirer"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 11.83,
+     "duree_s": 3.18,
+     "image": "La lumière revient : ils soufflent… et reprennent comme si de rien n'était"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Tante Rose",
+   "debut_s": 15.07,
+   "fin_s": 25.12,
+   "texte": "La gardienne du phare, c'est ma tante, Rose. Je vis avec elle, tout en haut. Et même à moi, elle répond toujours la même chose. Un jour, tu regarderas du bon côté.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "La gardienne du phare, c'est ma tante, Rose. Je vis avec elle, tout en haut. Et même à moi, elle répond toujours la même chose.",
+     "debut_s": 15.07,
+     "fin_s": 22.48
+    },
+    {
+     "qui": "rose",
+     "texte": "Un jour, tu regarderas du bon côté.",
+     "debut_s": 22.54,
+     "fin_s": 24.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 15.01,
+     "duree_s": 2.72,
+     "image": "Dans la lanterne : Rose frotte la grande lentille dorée, Malo l'admire"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 17.73,
+     "duree_s": 1.74,
+     "image": "Vu de la mer : le balcon tout en haut, Rose et Malo nous font signe, le faisceau passe"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 19.46,
+     "duree_s": 3.02,
+     "image": "Malo pose sa question avec les yeux ; Rose s'essuie les mains, malicieuse"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 22.48,
+     "duree_s": 2.58,
+     "image": "« Un jour, tu regarderas du bon côté » : elle glisse un regard vers la baie"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Trois éclairs",
+   "debut_s": 25.12,
+   "fin_s": 34.38,
+   "texte": "Avant, j'avais un meilleur ami, Yanis. Chaque soir, on se faisait signe, avec deux lampes rouges. Trois éclairs. Ça voulait dire : je suis là.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Avant, j'avais un meilleur ami, Yanis. Chaque soir, on se faisait signe, avec deux lampes rouges. Trois éclairs. Ça voulait dire : je suis là.",
+     "debut_s": 25.12,
+     "fin_s": 34.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 25.06,
+     "duree_s": 2.79,
+     "image": "Crépuscule rose : Malo et Yanis, bras dessus bras dessous sur le quai"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 27.86,
+     "duree_s": 1.96,
+     "image": "Chaque soir, d'un bord à l'autre du port : trois éclairs rouges, trois éclairs en réponse"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 29.82,
+     "duree_s": 1.36,
+     "image": "GROS PLAN : la lampe rouge, gravée « M + Y »"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 31.18,
+     "duree_s": 1.02,
+     "image": "Malo sur son rocher, en pied : un, deux, trois éclairs"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 32.2,
+     "duree_s": 2.12,
+     "image": "En face, sur le môle, Yanis répond : « je suis là »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le tiroir",
+   "debut_s": 34.38,
+   "fin_s": 43.38,
+   "texte": "Et puis il a déménagé, de l'autre côté de la baie. Plus de nouvelles. J'ai jeté ma lampe dans un tiroir, et j'ai interdit à ma tante de prononcer son prénom.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Et puis il a déménagé, de l'autre côté de la baie. Plus de nouvelles. J'ai jeté ma lampe dans un tiroir, et j'ai interdit à ma tante de prononcer son prénom.",
+     "debut_s": 34.38,
+     "fin_s": 43.23
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 34.32,
+     "duree_s": 1.43,
+     "image": "Jour gris, pluie : le camion de déménagement s'en va, Yanis salue à la fenêtre"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 35.75,
+     "duree_s": 1.51,
+     "image": "Au bout du môle, face à la grande baie grise : Malo fait trois éclairs ; rien ne répond"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 37.26,
+     "duree_s": 1.21,
+     "image": "Un an passe : les feuilles du calendrier s'envolent, Malo a cessé de regarder la mer"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 38.47,
+     "duree_s": 1.7,
+     "image": "Il jette sa lampe rouge dans un tiroir"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 40.17,
+     "duree_s": 3.15,
+     "image": "Rose ouvre la bouche : il se bouche les oreilles"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "J'ai demandé",
+   "debut_s": 43.38,
+   "fin_s": 52.02,
+   "texte": "Hier soir, le phare s'est éteint. J'ai grimpé les marches, et j'ai désobéi : pourquoi tu fais ça ? Retourne-toi, Malo.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Hier soir, le phare s'est éteint. J'ai grimpé les marches, et j'ai désobéi : pourquoi tu fais ça ?",
+     "debut_s": 43.38,
+     "fin_s": 49.28
+    },
+    {
+     "qui": "rose",
+     "texte": "Retourne-toi, Malo.",
+     "debut_s": 49.81,
+     "fin_s": 51.49
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p0",
+     "debut_s": 43.32,
+     "duree_s": 0.98,
+     "image": "Hier soir : Malo boude, dos au phare allumé"
+    },
+    {
+     "id": "s6p1",
+     "debut_s": 44.3,
+     "duree_s": 1.32,
+     "image": "Le phare entier s'éteint d'un coup ; en bas, Malo fonce vers la porte"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 45.62,
+     "duree_s": 1.13,
+     "image": "Il grimpe l'escalier en colimaçon quatre à quatre"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 46.75,
+     "duree_s": 1.27,
+     "image": "Il débouche sur le balcon, dos à la mer, face à Rose"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 48.02,
+     "duree_s": 1.73,
+     "image": "GROS PLAN : Malo crie « Pourquoi tu fais ça ? »"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 49.75,
+     "duree_s": 2.21,
+     "image": "Rose tend le doigt derrière lui : « Retourne-toi, Malo »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La lumière rouge",
+   "debut_s": 52.02,
+   "fin_s": 61.08,
+   "texte": "Dans le noir, très loin, de l'autre côté de l'eau, il y avait une petite lumière rouge. Un éclair. Deux. Trois.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Dans le noir, très loin, de l'autre côté de l'eau, il y avait une petite lumière rouge. Un éclair. Deux. Trois.",
+     "debut_s": 52.02,
+     "fin_s": 60.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 51.96,
+     "duree_s": 1.21,
+     "image": "Il se retourne, face à la mer (face à nous) ; Rose derrière lui ; silence"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 53.17,
+     "duree_s": 2.42,
+     "image": "La grande baie bleue sous les étoiles, par-dessus son épaule : rien… rien…"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 55.58,
+     "duree_s": 2.26,
+     "image": "TWIST : de l'autre côté de l'eau, une petite lumière ROUGE (STING)"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 57.85,
+     "duree_s": 1.21,
+     "image": "Un éclair. Le visage de Malo s'éclaire de rouge"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 59.06,
+     "duree_s": 1.96,
+     "image": "Deux. Trois. La baie répond : la lumière bat comme un cœur"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Un phare entier",
+   "debut_s": 61.08,
+   "fin_s": 72.96,
+   "texte": "Sa lampe est trop faible. Quand le phare est allumé, on ne la voit pas. Depuis un an, chaque nuit, Yanis me disait : je suis là. Et ma tante éteignait un phare entier, pour que je le voie.",
+   "repliques": [
+    {
+     "qui": "rose",
+     "texte": "Sa lampe est trop faible. Quand le phare est allumé, on ne la voit pas.",
+     "debut_s": 61.08,
+     "fin_s": 64.79
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Depuis un an, chaque nuit, Yanis me disait : je suis là. Et ma tante éteignait un phare entier, pour que je le voie.",
+     "debut_s": 64.95,
+     "fin_s": 72.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 61.02,
+     "duree_s": 1.4,
+     "image": "Rose à côté de lui, un bras sur son épaule, face à la baie"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 62.41,
+     "duree_s": 2.47,
+     "image": "Démonstration : phare allumé, rien sur l'autre rive ; phare éteint, la petite lampe apparaît"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 64.89,
+     "duree_s": 1.21,
+     "image": "Sur l'autre rive : Yanis sous la pluie, sa lampe rouge tendue"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 66.09,
+     "duree_s": 1.21,
+     "image": "… sous la neige"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 67.3,
+     "duree_s": 2.04,
+     "image": "… et l'été, au milieu des lucioles : « je suis là »"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 69.34,
+     "duree_s": 1.06,
+     "image": "Rose abaisse le grand interrupteur, en regardant Malo du coin de l'œil"
+    },
+    {
+     "id": "s8p7",
+     "debut_s": 70.39,
+     "duree_s": 1.21,
+     "image": "Elle éteint un phare entier : tout le phare devient noir, la petite lampe rouge brille au loin"
+    },
+    {
+     "id": "s8p8",
+     "debut_s": 71.6,
+     "duree_s": 1.3,
+     "image": "Malo serre sa tante contre lui"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Vingt secondes",
+   "debut_s": 72.96,
+   "fin_s": 84.5,
+   "texte": "J'ai couru chercher ma lampe. Trois éclairs. Depuis, chaque nuit, le phare s'éteint vingt secondes. Dix pour lui. Dix pour moi. Et toi, à qui tu enverrais trois éclairs ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "J'ai couru chercher ma lampe. Trois éclairs. Depuis, chaque nuit, le phare s'éteint vingt secondes. Dix pour lui. Dix pour moi.",
+     "debut_s": 72.96,
+     "fin_s": 81.43
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, à qui tu enverrais trois éclairs ?",
+     "debut_s": 81.59,
+     "fin_s": 84.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 72.9,
+     "duree_s": 0.91,
+     "image": "Il dévale l'escalier"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 73.81,
+     "duree_s": 0.75,
+     "image": "Le tiroir s'ouvre : la lampe rouge"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 74.56,
+     "duree_s": 1.13,
+     "image": "Au balcon, bras tendu vers la baie : trois éclairs rouges"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 75.7,
+     "duree_s": 1.51,
+     "image": "En face, Yanis saute de joie et agite sa lampe comme un fou"
+    },
+    {
+     "id": "s9p5",
+     "debut_s": 77.21,
+     "duree_s": 1.96,
+     "image": "Le port : le phare s'éteint, les pêcheurs lancent leurs bonnets"
+    },
+    {
+     "id": "s9p6",
+     "debut_s": 79.17,
+     "duree_s": 1.09,
+     "image": "Dix secondes pour lui : la lampe de Yanis au loin, par-dessus l'épaule de Malo"
+    },
+    {
+     "id": "s9p7",
+     "debut_s": 80.26,
+     "duree_s": 1.26,
+     "image": "Dix pour moi : Malo, rayonnant, répond en rouge"
+    },
+    {
+     "id": "s9p8",
+     "debut_s": 81.53,
+     "duree_s": 3.98,
+     "image": "FINAL : le phare éteint sous les étoiles, entre deux petites lumières rouges qui se répondent"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, à qui tu enverrais trois éclairs ?"
+}

@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narrateur, rose ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : conte/coeur, conte/corne, phare/bonnets, phare/camion, phare/chiffon, phare/cire, phare/clameur, phare/coeur, phare/corne, phare/eclair-1, phare/etoiles, phare/extinction, phare/feuilles, phare/horloge, phare/inspire, phare/lampe-tombe, phare/levier, phare/mecanisme, phare/mer, phare/montee, phare/mouettes, phare/pluie, phare/porte, phare/rallumage, phare/soupir, phare/sting, phare/tiroir-ferme, phare/tiroir-ouvre, phare/vent-large, phare/whoosh

@@ -55,7 +55,8 @@ if (mots < conf.motsMin || mots > 270) throw new Error(`Texte hors ${conf.motsMi
 const dern = recit.scenes[recit.scenes.length - 1].texte;
 if (!dern.trim().endsWith(recit.cloture)) throw new Error("La dernière phrase doit être la question finale");
 const regles = fs.readFileSync(path.resolve("histoires/compteur-regles.txt"), "utf8").trim();
-if (Number(regles) < LOT.regle) throw new Error(`Le compteur de règles doit valoir au moins ${LOT.regle} (${regles})`);
+// le compteur ne passe au numéro du lot qu'une fois la vidéo B livrée : ici, on exige seulement que la règle précédente l'ait été
+if (Number(regles) < LOT.regle - 1) throw new Error(`Le compteur de règles doit valoir au moins ${LOT.regle - 1} (${regles})`);
 if (fs.readFileSync(path.resolve("histoires/compteur-humour.txt"), "utf8").trim() !== "6") throw new Error("Le compteur d'humour doit valoir 6");
 // accroche : le premier mot est prononcé dans les 3 premières secondes
 if (!(min.mots[0].debut < 3)) throw new Error("L'accroche n'arrive pas dans les 3 premières secondes");
