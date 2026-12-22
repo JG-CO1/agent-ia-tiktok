@@ -21,7 +21,7 @@ Compteur de règles : 16 → **17** (`histoires/compteur-regles.txt`), par la vi
 | Mots dits | 246 (narrateur à la 1re personne, 2 voix) | 231 (narratrice à la 1re personne, 2 voix) | 204 (dialogues, 4 voix) |
 | Voix | Léo « Kenzy », papa « Raphael » (voix d'homme) | Lila « Jeanne » (féminine), Noé « Hugo » | Zoé « Adina », Mme Gondole « Audrey », Mme Pulpe « Grandma Clo » (trois féminines distinctes), Gérard « Maxime » |
 | Plans | 40 (3 gros plans) | 41 (3 gros plans) | 56 (6 gros plans) |
-| Format | 1080×1920, 30 i/s, H.264 + AAC, 69,3 Mo | 1080×1920, 30 i/s, H.264 + AAC, 88,2 Mo | 1080×1920, 30 i/s, H.264 + AAC, 84,4 Mo |
+| Format | 1080×1920, 30 i/s, H.264 + AAC, 69,3 Mo | 1080×1920, 30 i/s, H.264 + AAC, 91,0 Mo | 1080×1920, 30 i/s, H.264 + AAC, 76,6 Mo |
 | Twist / chute | papa, disparu dans l'avalanche, est vivant et aveugle au micro de la cabane (canne blanche en gros plan) | c'est son grand frère Noé qui tient le parapluie jaune depuis sept ans | Zoé hurle : son cri devient le plus beau bruit de la ville |
 | Question finale | Et toi, tu aurais répondu à la voix ? | Et toi, qui tient ton parapluie depuis toujours ? | Et toi, c'est quoi l'objet que tu imiterais le mieux ? |
 | Hashtags | #Shorts #Storytime #Papa #Ski #Telesiege #InThisTown | #Shorts #Regle17 #InThisTown #Storytime #GrandFrere #Famille | #Shorts #Humour #Sketch #Absurde #Bruitage #SaufMoi |
@@ -58,3 +58,8 @@ Pour chaque vidéo (détail dans `controles.md`) :
 - B : plans de tempête sombres avec fenêtres très lumineuses ; gros plan du poing sombre ; Lila légèrement coupée à gauche sur deux plans de souvenir.
 - C : le sous-titre du cri « AAAA… » déborde des bords à 64–65 s ; quelques bulles d'onomatopées coupées au bord ; figurants qui traversent le premier plan.
 - Le mixage n'a pas été écouté par une oreille humaine : seules les mesures ci-dessus ont été faites.
+
+## Correction du 22/12/2026 (vidéos B et C)
+
+Images parasites aux coupes supprimées : 4 dans B, 8 dans C. Dans C, la fin (à partir de 80 s) a maintenant le même codage de couleur que
+le reste. Son, textes, miniatures et vidéo A inchangés. Détail dans les `controles.md` de B et de C.
