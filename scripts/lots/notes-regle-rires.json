@@ -1,0 +1,28 @@
+{
+ "lettre": "B",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Nina, narratrice (« Jeanne »), Tom, son petit frère de six ans (« Adina », voix rendue plus enfantine) : deux voix distinctes. Durée 85,9 s.",
+  "- **Structure** : 10 scènes, 47 plans, 235 mots prononcés, 4 gros plans (la cuillère dans l'oreille, le livre, l'oreille à la porte, les larmes de Tom). Appel d'abonnement parlé juste avant la question finale. Compteur de règles : 19.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun lieu réel, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Ville originale en blocs à la tombée de la nuit : ruelle pavée qui monte, façades mauves et pêche, toits violets, boulangerie, panneau « RÈGLE N°19 », interrupteur condamné, maison de Nina vue en coupe (chambres, salon, cave).",
+  "",
+  "**Personnages.** Nina (pyjama bleu à étoiles, cheveux bruns), Tom (cheveux blonds en épis, pull vert, chaussettes rayées), papi (lunettes rondes, nœud papillon), papa, la boulangère, les jumeaux, monsieur Fernand.",
+  "",
+  "**Objets centraux.** Le livre jaune « 100 BLAGUES » de papi : lu en S3, posé sur le fauteuil vide en S4, disparu du fauteuil en S5 (indice), retrouvé sur les genoux de Tom en S7. Sur le mur de la cave, les bâtons tracés à la craie comptent les nuits de Tom.",
+  "",
+  "**Son commun.** Musique de marque originale, version mélancolique, gain 0,30. 42 bruitages synthétisés en local (`video/public/sfx/rires/`), 108 sons placés sur les mots et les gestes : éclats de rire (sans mots), lumière qui gonfle et retombe, escalier, porte de la cave, sting."
+ ],
+ "scenes": [
+  {"son": "éclats de rire qui allument les maisons à 0, 1,0 et 1,75 s.", "transition": "ouverture directe sur la boulangère, puis l'interrupteur condamné et la ruelle qui s'allume.", "cle_titre": "Accroche (0–3 s)", "cle": "chaque éclat de rire allume une maison d'or : la règle se comprend sans un mot."},
+  {"son": "rires des jumeaux, plumes, cuillère qui tinte dans le noir à 15,2 s.", "transition": "trois maisons, trois lumières : plein jour, clignotante, éteinte."},
+  {"son": "page qui tourne, éclat de rire de famille, lumière qui déborde à 21,5 s.", "transition": "le fauteuil de papi, le livre, puis la rue inondée d'or."},
+  {"son": "lumière qui retombe de 24,4 à 26,2 s, horloge.", "transition": "le fauteuil vide, la table bleue, la seule maison noire de la rue."},
+  {"son": "bourdon tremblant sous le plancher, lattes qui craquent.", "transition": "Nina se réveille ; la lumière filtre entre les lattes. Indice : le livre n'est plus sur le fauteuil."},
+  {"son": "minuit à 37,5 s, marches, petit rire forcé derrière la porte dès 41,3 s.", "transition": "l'escalier de la cave, la lueur sous la porte, l'oreille contre le bois."},
+  {"son": "porte à 46,2 s, sting sur « Tom » à 47,5 s, rire qui se casse, noir à 57,8 s.", "transition": "contrechamp sur la grande cave, puis gros plan des larmes.", "cle_titre": "Twist (S7)", "cle": "c'est Tom, six ans, qui se force à rire pour qu'il ne fasse pas noir."},
+  {"son": "petits pas en chaussettes, rire fatigué, souffle de la maison endormie.", "transition": "les nuits de Tom, puis la maison en coupe : tout le monde dort au-dessus de sa lumière."},
+  {"son": "silence après la blague, pouffements à 71,9 s, explosion de rire à 72,8 s.", "transition": "l'or monte de la cave aux chambres, puis à toute la ville.", "cle_titre": "Résolution (S9)", "cle": "« Et on a ri. Pour de vrai » : leur rire éclaire toute la ville."},
+  {"son": "ruelle joyeuse, affiche qui claque à 79,65 s, musique en fondu.", "transition": "la ruelle salue, l'affiche RÈGLE N°20, le fauteuil de papi, puis la ville d'or.", "cle_titre": "Fin", "cle": "la question est la dernière chose prononcée : « qui rallume la lumière chez toi ? »"}
+ ]
+}

@@ -19,6 +19,13 @@ def a() -> None:
               recadrage=(0.5, 0.5, 1.0), vignette=(0.35, 0.6, 0.4), etal=(1.25, 1.35, 1.12))
 
 
+def b() -> None:
+    # Nina, éclairée par en dessous, regarde la lumière qui filtre entre les lattes du plancher ; Tom non montré.
+    fabriquer(f"{S}/regle-rires/miniature-brut-1.png", f"{O}/video_B_regle_19/miniature.jpg",
+              "QUI RIT ENCORE ?", y=400, taille=230, couleur=JAUNE, coupe=["QUI RIT", "ENCORE ?"],
+              recadrage=(0.5, 0.55, 1.12), vignette=(0.45, 0.65, 0.3), etal=(1.12, 1.08, 1.08))
+
+
 def c() -> None:
     # Margot hurle, yeux injectés, pendant que la maison violette part en fumée ; bulle « … ».
     fabriquer(f"{S}/humour-phrases/miniature-brut-1.png", f"{O}/video_C_phrases/miniature.jpg",
@@ -26,7 +33,7 @@ def c() -> None:
               recadrage=(0.511, 0.514, 1.12), vignette=(0.25, 0.7, 0.35), etal=(1.15, 1.35, 1.12))
 
 
-TOUT = {"A": a, "C": c}
+TOUT = {"A": a, "B": b, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):
