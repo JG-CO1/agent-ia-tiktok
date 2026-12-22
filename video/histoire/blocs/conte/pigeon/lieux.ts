@@ -244,7 +244,7 @@ function place(sale: boolean): ListeO {
   for (const [x, z, g] of [[-12.5, -13, 0], [12.6, -14, 2], [-13.5, 6, 4], [13.8, 7, 6]]) { arbre(L, [x, 0, z], 7.2, 0, { c: g % 4 ? "#6ABB4E" : "#5EB04A", g }); touffes(L, x, z, 2.4, 2.4, 14, 0, "#6AB04A", 0, g); }
   for (const [x, z] of [[-10.8, -14.5], [10.8, -15.5]]) lampadaire(L, [x, 0, z], x < 0 ? PI / 2 : -PI / 2, 0, 6);
   for (const [a, b] of [[[-10.8, 6, -14.5], [-1.4, 7.4, -16]], [[1.4, 7.4, -16], [10.8, 6, -15.5]], [[-18.8, 7.4, -8], [-10.8, 6, -14.5]], [[10.8, 6, -15.5], [18.8, 7.4, -8]]] as Array<[V3, V3]>) fanions(L, a, b, 12);
-  pancarte(L, [-5.5, 0, -14.2], 0.3, [1.7, 1.1], texPanneau({ lignes: ["TÊTE NUE", "INTERDITE ?"], fond: "#FFFFFF", bord: "#2E6AB8", encre: "#1A1A20", ratio: 0.65, neuf: true }), 2.8);
+  pancarte(L, [-11.6, 0, -9.4], 0.3, [1.7, 1.1], texPanneau({ lignes: ["TÊTE NUE", "INTERDITE ?"], fond: "#FFFFFF", bord: "#2E6AB8", encre: "#1A1A20", ratio: 0.65, neuf: true }), 2.8);
   if (sale) {
     plumesAuSol(L, { c: [0, 0, -3], s: [22, 26] }, 320, 0.5, 3); plumesAuSol(L, { c: [0, 0, 1], s: [7, 9] }, 90, 0.5, 71);
     // chapeaux et sacs abandonnés

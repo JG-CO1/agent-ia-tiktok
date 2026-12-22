@@ -76,7 +76,7 @@ export const NV: V3 = [0.62, 0, 0.72]; // la vérité
 export const NB: V3 = [1.32, 0, 0.95]; // derrière son bras
 /** Parc, scène 11. */
 export const NOE11: V3 = [0.28, 0, -0.6];
-export const SAMI11: V3 = [-0.95, 0, -2.0];
+export const SAMI11: V3 = [-1.1, 0, -2.0];
 export const NOE12: V3 = [0.84, 0, 0.22];
 export const SAMI12: V3 = [-0.8, 0, -0.1];
 
@@ -121,7 +121,7 @@ export function etatSami(d: Donnees, T: number): { visage: number; torse: number
   const e = E(d);
   return {
     visage: k01(T, e.col + 0.1, e.partout + 0.75), torse: k01(T, e.col - 0.2, e.partout + 0.5),
-    lum: lire([[e.c.s7p1, 2.2], [e.tremble, 2.2], [e.tremble + 1.2, 2.9], [e.c.s9p2, 2.8], [e.lueur, 3.4], [e.lueur + 0.8, 5], [e.boum - 0.4, 6], [e.boum, 14]], T) * (T > e.tremble && T < e.boum ? 0.86 + 0.14 * Math.sin(T * 23) : 1),
+    lum: lire([[e.c.s7p1, 2.2], [e.tremble, 2.2], [e.tremble + 1.2, 2.9], [e.c.s9p2, 2.8], [e.lueur, 3.1], [e.lueur + 0.8, 3.6], [e.boum - 0.4, 3.6], [e.boum, 7]], T) * (T > e.tremble && T < e.boum ? 0.86 + 0.14 * Math.sin(T * 23) : 1),
     tremble: lire([[e.tremble, 0], [e.tremble + 1.2, 0.8], [e.c.s9p2, 0.4], [e.lueur, 0.5], [e.c.s10p1, 0.9], [e.boum - 0.3, 0.25], [e.boum, 0.2]], T),
   };
 }

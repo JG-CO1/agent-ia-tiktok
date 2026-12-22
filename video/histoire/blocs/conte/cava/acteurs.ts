@@ -401,7 +401,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const m = suit(J.noe11, T, ECH.noe, undefined, { amp: 0.75, g: 1 }), v = suit(J.sami11, T, ECH.sami, undefined, { g: 2 });
       const mo = k01(T, e.montre - 0.15, e.montre + 0.25) * (1 - k01(T, e.c.s11p2 - 0.05, e.c.s11p2)), to = k01(T, e.touche - 0.35, e.touche), rien = k01(T, e.rien - 0.1, e.rien + 0.3);
       const q: Pose = { ...m.pose };
-      if (s === "s11p1") { q.bg = mixM(q.bg, [-1.05, 0.42, -1.75 + 0.12 * Math.sin(T * 9)], mo); q.bd = mixM(q.bd, [-1.05, 0.42, -1.75 - 0.12 * Math.sin(T * 9)], mo); q.tete = [0.04, mel(0.02, 0.1, mo), 0.05 * Math.sin(T * 3)]; }
+      if (s === "s11p1") { q.bg = mixM(q.bg, [-1.05, 0.42, -1.75 + 0.12 * Math.sin(T * 9)], mo); q.bd = mixM(q.bd, [-0.42, 0.34, -1.2 - 0.08 * Math.sin(T * 9)], mo); q.tete = [0.04, mel(0.02, 0.1, mo), 0.05 * Math.sin(T * 3)]; }
       else {
         q.tete = [-0.06 + 0.1 * to, 0.04, 0.08 - 0.05 * rien]; q.bd = [-0.35, 0.18, -0.8];
         const cible = pt(squelette(m.p, m.ry, q, ECH.noe).tete, [1.34, -0.1 - 0.5 * rien, 0.62]);
@@ -424,8 +424,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
 function explosion(d: Donnees, T: number): ActeurM[] {
   const e = E(d), sm = tempsEclats(T - e.boum), rn = vers(NV, S), rb = vers(NB, S), ry = mel(1.2, CALIN_S_RY, k01(T, e.genoux - 0.4, e.genoux));
   // Sami : souffle coupé, il regarde ses mains, tombe à genoux
-  const b = tient(T, S, ry, ECH.sami, {}, 3), p0 = poseSami(d, e.boum).pose, ouvre = lisse(sm / 0.16), mains = k01(T, e.c.s10p3 - 0.5, e.c.s10p3 + 0.35), kg = k01(T, e.genoux, e.genoux + 0.45), et = k01(T, e.court + 0.62, e.court + 0.98), fort = k01(T, e.serreFort, e.serreFort + 0.4), san = Math.sin(T * 8.5) * 0.02;
-  let qs: Pose = { ...b, torse: mel(p0.torse ?? 0, 0.1, mains), tete: mv2(p0.tete ?? [0, 0, 0], [0.02, 0.4, 0], mains), bg: mixM(mixM(p0.bg, [-0.5, 0.75, -0.3], ouvre), [-0.85, -0.12, -1.35], mains), bd: mixM(mixM(p0.bd, [-0.5, 0.75, -0.3], ouvre), [-0.85, -0.12, -1.35], mains) };
+  const b = tient(T, S, ry, ECH.sami, {}, 3), p0 = poseSami(d, e.boum).pose, ouvre = lisse(sm / 0.16), mains = k01(T, e.c.s10p3 - 0.5, e.c.s10p3 + 0.35), kg = k01(T, e.genoux, e.genoux + 0.45), et = k01(T, e.court + 0.7, e.court + 1.05), fort = k01(T, e.serreFort, e.serreFort + 0.4), san = Math.sin(T * 8.5) * 0.02;
+  let qs: Pose = { ...b, torse: mel(p0.torse ?? 0, 0.1, mains), tete: mv2(p0.tete ?? [0, 0, 0], [0.02, 0.4, 0], mains), bg: mixM(mixM(p0.bg, [-0.5, 0.75, -0.3], ouvre), [-0.42, 0.02, -1.5], mains), bd: mixM(mixM(p0.bd, [-0.5, 0.75, -0.3], ouvre), [-0.42, 0.02, -1.5], mains) };
   qs = plante(S, ry, ECH.sami, qs);
   if (kg > 0) qs = mixP(qs, { ...A_GENOUX, torse: 0.06 + san + 0.05 * fort, bg: qs.bg, bd: qs.bd, tete: [0.02, 0.18, 0] }, kg);
   // Noé : bras devant le visage, puis il court vers lui
@@ -443,8 +443,8 @@ function explosion(d: Donnees, T: number): ActeurM[] {
   if (ou1 > 0) { qn = { ...qn, bg: mixM(qn.bg, [-1.5, 0.95, -0.35], ou1), bd: mixM(qn.bd, [-1.5, 0.95, -0.35], ou1) }; qs = { ...qs, bg: mixM(qs.bg, [-0.9, 1.0, -0.4], ou2), bd: mixM(qs.bd, [-0.9, 1.0, -0.4], ou2) }; }
   const vS = squelette(S, ry, qs, ECH.sami), vN = squelette(N0.p, N0.ry, qn, ECH.noe);
   if (et > 0) { // l'étreinte : bras de Noé autour du cou, bras de Sami dans son dos, têtes côte à côte
-    qn = { ...saisir(N0.p, N0.ry, ECH.noe, qn, { g: pt(vS.torse, [-0.3, 0.9, -0.42]), d: pt(vS.torse, [0.42, 0.62, -0.4]) }, et), tete: [mel(0, 0.25, et), mel(0, 0.12, et), mel(0, 0.2, et)], torse: 0.03 + 0.09 * et + san * 0.5 };
-    qs = { ...saisir(S, ry, ECH.sami, qs, { g: pt(vN.torse, [-0.34, 0.62, -0.42]), d: pt(vN.torse, [0.3, 0.34, -0.42]) }, et), tete: [mel(0.02, 0.28, et), mel(0.18, 0.1, et), mel(0, 0.18, et)] };
+    qn = { ...saisir(N0.p, N0.ry, ECH.noe, qn, { g: pt(vS.torse, [-0.8, 1.25, -0.34]), d: pt(vS.torse, [0.9, 0.88, -0.58]) }, et), tete: [mel(0, -0.34, et), mel(0, 0.12, et), mel(0, 0.09, et)], torse: 0.03 + 0.09 * et + san * 0.5 };
+    qs = { ...saisir(S, ry, ECH.sami, qs, { g: pt(vN.torse, [-0.16, 0.9, -0.75]), d: pt(vN.torse, [0.77, 0.47, -0.45]) }, et), tete: [mel(0.02, -0.37, et), mel(0.18, 0.1, et), mel(0, -0.04, et)] };
   }
   const fn = !cours && abri > 0.3 ? F("ferme", "inquiet", "force", [0, 0], [], 1) : et > 0.4 ? F("ferme", "triste", "doux", [0, 0], [], 1) : F("grand", "haut", "o", [0, 0], [], 1);
   const fs = mains < 0.3 ? F("ferme", "triste", "triste", [0, 0], [], 2) : et > 0.4 ? F("ferme", "triste", "doux", [0, 0], [], 2) : kg > 0.4 ? F("normal", "triste", "triste", [0.2, 0], [], 2) : F("bas", "haut", "triste", [0, 0.5], [], 2);

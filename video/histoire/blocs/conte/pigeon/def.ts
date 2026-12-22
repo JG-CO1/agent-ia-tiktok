@@ -3,7 +3,7 @@ import { PI, alea, fen, k01, lisse, mel, pt, sursaut, tr, type M4, type V3 } fro
 import { feuilles, poussiere, repere } from "../atelier/decors";
 import { bx, cy, liste, pq, repereEcran, sp, type ListeO } from "../atelier/dessin";
 import type { DefMonde } from "../atelier/Scene";
-import { CANARD, PIGEONS, REPOS, acoup, battement, envol, oiseau, plumes, plumesQuiTombent, surTete, vers, vie, type VieOiseau } from "../atelier/oiseaux";
+import { CANARD, PIGEONS, REPOS, acoup, battement, envol, oiseau, plume, plumes, plumesQuiTombent, surTete, vers, vie, type VieOiseau } from "../atelier/oiseaux";
 import { PT, acteurs, becDe, perches } from "./acteurs";
 import { BANC6, CAISSE, E, ENZO2, H, lieuDe, tLent, type Donnees } from "./histoire";
 import { decor, lumiere } from "./lieux";
@@ -53,13 +53,12 @@ function marchandise(L: ListeO, d: Donnees, T: number): void {
   const M = tr(null, [x - 0.08, y + 0.01, z - 0.06], [0, PI - 0.35, 0], 0.92), tour = s * k01(T, e.torchon, e.torchon + 0.12) * (1 - k01(T, e.torchon + 0.55, e.torchon + 0.68));
   const v: VieOiseau = { ...REPOS, paupiere: 1, lacet: 0.35 * tour + 0.05 * Math.sin(T * 3), etire: [0, 0.03 * Math.sin(T * 4), 0.02], bec: 0.35 * tour, tasse: 0.2 };
   oiseau(L, M, CANARD, v);
-  // torchon à carreaux : une cloche de six pans, courte devant (le bec et les palmes dépassent)
-  const t = 1.12, tx = texTorchon(), H0 = tr(M, [v.etire[0] * t, 1.2 * t + v.etire[1], 0.17 * t], [0.04, v.lacet * 0.6, 0]);
-  const P = (q: V3, l: [number, number], r: V3, m: M4 = H0) => { bx(L, q, [l[0], l[1], 0.03], "#F6D8D8", "tissu", r, m, undefined, false); const N = tr(m, q, r); pq(L, [0, 0, 0.018], l, tx, { M: N, rug: 0.9 }); };
-  bx(L, [0, 0.0, 0], [0.62, 0.05, 0.6], "#F6D8D8", "tissu", undefined, H0, undefined, false); { const N = tr(H0, [0, 0.03, 0], [-PI / 2, 0, 0]); pq(L, [0, 0, 0], [0.62, 0.6], tx, { M: N, rug: 0.9 }); }
-  P([0, -0.1, 0.31], [0.64, 0.24], [-0.1, 0, 0]);
-  for (const q of [-1, 1]) { P([q * 0.38, -0.42, 0.02], [0.66, 0.92], [0, q * PI / 2, 0]); P([q * 0.36, -0.42, 0.3], [0.3, 0.9], [0, q * 0.72, q * 0.12]); }
-  P([0, -0.5, -0.46], [0.84, 1.08], [0.24, PI, 0]);
+  // torchon à carreaux : quatre pans évasés ; le bec passe au travers, les palmes dépassent dessous
+  const tx = texTorchon(), H0 = tr(M, [0, 0, 0.08], [0.03 * Math.sin(T * 4), v.lacet * 0.45, 0]), haut = 1.66, bas = 0.3, lh = haut - bas;
+  const pan = (ry: number, r: number, l: number) => { const N = tr(tr(H0, [0, haut, 0], [0, ry, 0]), [0, -lh / 2, r + 0.07], [-0.1, 0, 0]); bx(L, [0, 0, 0], [l, lh, 0.03], "#F2C8C8", "tissu", undefined, N, undefined, false); pq(L, [0, 0, 0.018], [l, lh], tx, { M: N, rug: 0.9 }); };
+  bx(L, [0, haut, 0], [0.72, 0.05, 0.78], "#F2C8C8", "tissu", undefined, H0, undefined, false); pq(L, [0, 0, 0], [0.72, 0.78], tx, { M: tr(H0, [0, haut + 0.028, 0], [-PI / 2, 0, 0]), rug: 0.9 });
+  pan(0, 0.38, 0.86); pan(PI, 0.4, 0.86); pan(PI / 2, 0.36, 0.92); pan(-PI / 2, 0.36, 0.92);
+  for (const q of [-1, 1]) for (const w of [-1, 1]) sp(L, [q * 0.44, bas + 0.16, w * 0.46], [0.2, 0.34, 0.2], "#F2C8C8", "tissu", undefined, H0);
 }
 
 export const DEF: DefMonde<Donnees> = {
@@ -76,7 +75,7 @@ export const DEF: DefMonde<Donnees> = {
         const a = k01(T, e.plumeA - 1.1, e.plumeA), b = Math.max(0, T - e.plumeB), posee: V3 = [ENZO2[0] + 0.12, 2.98, ENZO2[2] + 0.2];
         const q: V3 = b > 0 ? [posee[0] + 5.4 * b * b + 1.2 * b, posee[1] + 1.4 * b + 0.2 * Math.sin(b * 12), posee[2] + 0.6 * b] : [posee[0] - 0.9 * (1 - a) + 0.35 * Math.sin(a * 9) * (1 - a), posee[1] + 1.9 * (1 - a), posee[2]];
         const M = tr(null, q, b > 0 ? [b * 6, 0.6 + b * 5, b * 7] : [0.5 * Math.sin(a * 9) * (1 - a), 0.7, 0.5 * Math.cos(a * 8) * (1 - a)], 0.62);
-        bx(L, [0, 0, 0], [0.2, 0.03, 0.6], "#FFFFFF", "mat", undefined, M, undefined, false); bx(L, [0, 0, 0.36], [0.12, 0.026, 0.2], "#DDE4EE", "mat", undefined, M, undefined, false); bx(L, [0, 0.005, -0.12], [0.03, 0.04, 0.95], "#A9B8CB", "mat", undefined, M, undefined, false);
+        plume(L, [0, 0, 0], [0, 0, 0], 1, "#FFFFFF", M);
         if (T > e.plumeB - 0.25) feuilles(L, T * 2.2, { c: [0, 1.6, 0.6], s: [6, 3.4, 4] }, 16);
       }
       if (p === "s6p1") {
@@ -94,7 +93,7 @@ export const DEF: DefMonde<Donnees> = {
       const co = T >= e.coin ? sursaut(T, e.coin, 24, 0.09) : 0;
       if (T >= e.coin - 0.01 && T < e.coin + 0.95 && p === "s7p2") {
         const u = (T - e.coin) / 0.14, k = u < 1 ? 1.25 * lisse(u) : 1 + 0.25 * co, fin = 1 - k01(T, e.coin + 0.8, e.coin + 0.95);
-        L.p.push({ m: repereEcran(cam, 2, 0.5, 0.2, 0.8 * k * fin + 0.001, 1024 / 560), tex: texCoin(), brut: 1, alpha: true, dessus: true });
+        L.p.push({ m: repereEcran(cam, 2, 0.5, 0.165, 0.8 * k * fin + 0.001, 1024 / 560), tex: texCoin(), brut: 1, alpha: true, dessus: true });
       }
       if (p === "s8p3") {
         const V = perches(d), P8 = PT(d);

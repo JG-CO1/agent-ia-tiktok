@@ -1,6 +1,7 @@
 /** Aides du lieu « louisville » : acteurs debout plantés, assis, accroupis ; personnages secondaires ; voitures ; petites horloges. PUR. */
 import { acteur, F, type ActeurM, type Face, type Style } from "../../../atelier/persos";
-import { bx, cy, sp, tube, type Fam, type ListeO } from "../../../atelier/dessin";
+import type * as THREE from "three";
+import { bx, cy, pq, sp, tube, type Fam, type ListeO } from "../../../atelier/dessin";
 import { nuance } from "../../../atelier/decors";
 import { PI, debout, k01, pt, tr, type M4, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, plante, regarde } from "../../../physique/mouvement";
@@ -24,6 +25,9 @@ export function pose(id: string, p: V3, ry: number, ech: number, h: number, styl
 /** Ouverture de bouche d'une rumeur (cris de joie sans mots). */
 export const crie = (T: number, g: number): 0 | 1 | 2 => ([2, 1, 2, 2, 1, 2] as const)[Math.floor(T * 6 + g * 2.3) % 6];
 export const secousse = (T: number, amp: number): V3 => [Math.sin(T * 61.3) * amp, Math.sin(T * 47.7 + 1) * amp, Math.sin(T * 53.1 + 2) * amp];
+
+/** Plaque texturée transparente posée dans le repère `M`. */
+export const pq0 = (L: ListeO, p: V3, s: [number, number], tex: THREE.Texture, M: M4 | null, r?: V3): void => pq(L, p, s, tex, { M, r, alpha: true, rug: 0.9 });
 
 // ------------------------------------------------------------------ Qui est qui
 const B1 = "#8E5E40", B2 = "#7A5038", B3 = "#A9714A", B4 = "#5E3C2A", C1 = "#F0C8A4", C2 = "#E8B48C", C3 = "#D8A070";

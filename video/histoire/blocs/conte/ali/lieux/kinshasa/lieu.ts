@@ -44,7 +44,7 @@ const vibre = (T: number, F: Frappe[], de = "foreman") => F.reduce((s, c) => Mat
 function sueur(L: ListeO, u: number, p: V3, n: V3, force: number, g: number, nb = 26, e0 = 1): void {
   if (u < 0 || u > 0.95) return;
   for (let i = 0; i < nb * force; i++) {
-    const a = alea(g + i * 3) * 2 * PI, b = alea(g + i * 7), v = (1.4 + 3.8 * b) * force, o = 0.35 + 0.9 * alea(g + i * 5), e = (0.035 + 0.06 * alea(g + i * 11)) * e0 * (1 - 0.6 * u);
+    const a = alea(g + i * 3) * 2 * PI, b = alea(g + i * 7), v = (1.4 + 3.8 * b) * force, o = 0.35 + 0.9 * alea(g + i * 5), e = (0.018 + 0.036 * alea(g + i * 11)) * e0 * (1 - 0.6 * u);
     const x = p[0] + (n[0] * 1.1 + Math.cos(a) * o * 0.7) * v * u, y = p[1] + (0.35 + n[1] + Math.sin(a) * o * 0.8) * v * u - 5.5 * u * u, z = p[2] + (n[2] * 1.1 + Math.sin(a * 1.7) * o * 0.7) * v * u;
     if (y > SOL + 0.02) sp(L, [x, y, z], [e, e * 1.35, e], "#DCEFFF", i % 3 ? "lisse" : "lum", undefined, null, 0.85);
   }
@@ -116,7 +116,7 @@ export const LIEU: LieuAtelier = {
       for (const p of LAMPES) projo(L, [p[0], 9.6, p[2]], 0.9, cam, { c: "#FFD27A", l: 3.4, h: 8, force: 0.22 });
       fumee(L, T, [0, 6, -4], [30, 6, 16], 12, cam, 0.42, 0.5); fumee(L, T, [0, 5, 10], [30, 5, 6], 5, cam, 0.3, 0.5);
       poussiere(L, T, { c: [0, 4, 0], s: [9, 5, 9] }, 50, "#FFD890", 1.1);
-      tableau(L, [0, 8.6, -7.4], 0, 4.6, T < c(148) ? "1" : "14");
+      if (T >= c(161) && T < c(163)) tableau(L, [0, 7.9, -7.4], 0, 6.8, "14"); else tableau(L, [0, 8.6, -7.4], 0, 4.6, T < c(161) ? (T < c(148) ? "1" : "6") : "14");
       coupsVisibles(L, T, coupsManille(d), (t) => gensManille(d, t), cam);
       return L;
     }
@@ -132,8 +132,8 @@ export const LIEU: LieuAtelier = {
     // ---------------------------------------------------------------- stade de Kinshasa
     const lamp = eteint(d, T), n = nuit(d, T), bike = T < 100 && T >= o(45);
     tribunes(L, T, TRIB.kin, en, mel(0.05, T < c(13) && T > 100 ? 0.62 : 0.46, n));
-    if (!bike) proches(L, T, "kin", RANGS.kin, en, cam, { lum: mel(0.12, 1, n) });
-    LAMPES.forEach((p, i) => { projo(L, p, lamp[i], cam, { l: 3.1, h: 7.6, force: 0.2 }); if (lamp[i] > 0.1) moucherons(L, T, [p[0], p[1] - 0.6, p[2]], 9, 0.9, i * 40); });
+    if (!bike) proches(L, T, "kin", RANGS.kin, en, cam, { lum: mel(0.12, 1, n), vide: T > c(6) && T < c(13) ? (x, z) => x < -4.4 && x > -12.8 && z > 1.5 && z < 11.7 : undefined });
+    LAMPES.forEach((p, i) => { projo(L, p, lamp[i], cam, { l: 3.1, h: 7.6, force: 0.2 }); if (lamp[i] > 0.1) moucherons(L, T, [p[0], p[1] - 0.6, p[2]], 9, 0.9, i * 40, cam); });
     // la lune
     const lu: V3 = [-46, 47, -100]; sp(L, lu, [9, 9, 9], "#FFF3D8", "lum", undefined, null, 1.25); L.p.push({ m: tr(null, lu, [0, Math.atan2(cam.pos[0] - lu[0], cam.pos[2] - lu[2]), 0], [38, 38, 1]), tex: texHalo(), additif: true, alpha: true, opac: 0.35, brut: 0.8 });
     if (!bike) photos(L, T, { c: [0, 5, -20], s: [40, 9, 8] }, 6);
@@ -143,7 +143,7 @@ export const LIEU: LieuAtelier = {
       const k = k01(T, w0v(d) - 0.12, w0v(d) + 0.05);
       velo(L, poseVelo([0.1, SOL + 0.012, 0.1], 0.95, 0.05), { guidon: 0.32, bequille: true, T, roue: 0.5 + 2.2 * (1 - Math.exp(-(T - o(45)) * 0.7)) });
       projo(L, [0.2, 8.6, 0.2], k, cam, { l: 4.6, h: 7.6, force: 0.5, e: 1.2, c: "#FFF4DC" });
-      if (k > 0.1) { moucherons(L, T, [0.2, 7.2, 0.2], 12, 1.0, 7); poussiere(L, T, { c: [0.2, 4.2, 0.2], s: [3, 5.5, 3] }, 46, "#FFF0D0", 1.3); }
+      if (k > 0.1) { moucherons(L, T, [0.2, 7.2, 0.2], 12, 1.0, 7, cam); poussiere(L, T, { c: [0.2, 4.2, 0.2], s: [3, 5.5, 3] }, 46, "#FFF0D0", 1.3); }
       return L;
     }
     if (T > 100 && T < c(13)) banderole(L, T, [0, 8.75, 7.35], 0, 9.6, ["KINSHASA", "30 OCTOBRE 1974"]);

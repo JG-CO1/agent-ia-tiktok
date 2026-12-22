@@ -127,7 +127,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     case "s6p1": case "s6p2": if (sa) { const p = pt(sa.coudeD, [0, -0.45, 0]); etincelles(L, T, e.cede, p, [0.5, 0.6, 0.4], 26, 1.0, 1.6); saute(L, T, e.cede, p, [0.4, 0.5, 0.3], 14, 0.05); if (T > e.c.s6p2) for (let i = 0; i < 5; i++) etincelles(L, T, e.c.s6p2 + i * 0.5, pt(sa.coudeD, [0, -0.5, 0.05]), [0.1, 0.3, 0.3], 7, 1.1, 0.5); } break;
     case "s6p3": if (sa) { const a = pt(sa.coudeD, [0, -0.75, -0.04]), t = T - e.bout; if (t > 0) boutDoigt(L, [a[0] + 0.05 * t, Math.max(0.05, a[1] - 3.2 * t * t), a[2]], [t * 6, 0.3, t * 5], "#E8B48E", 1.05); } break;
     case "s7p1": if (sa) { for (let i = 0; i < 4; i++) etincelles(L, T, e.manche + 0.15 + i * 0.16, surface(sa, "avantD", [0.02, 0.1 - 0.08 * i], 0.03, true), [0.2, 0.4, 0.6], 8, 0.7, 0.8); for (let i = 0; i < 4; i++) saute(L, T, e.col + 0.35 + i * 0.35, surface(sa, "machoire", [-0.16 - 0.05 * i, -0.3 + 0.08 * i], 0.03), [-0.1, 0.4, 0.6], 8, 0.04, 0, 0.6); } break;
-    case "s8p3": if (noe) { for (let i = 0; i < 9; i++) { const u = i / 8, uv: [number, number] = [mel(0.6, 0.16, u), mel(0.16, -0.36, u)]; etincelles(L, T, mel(e.or0, e.or1 - 0.1, u), surface(noe, "joueG", uv, 0.03), [-0.3, 0.6, 0.5], 12, 0.8, 0.9); } } break;
+    case "s8p3": if (noe) { for (let i = 0; i < 7; i++) { const u = i / 6, uv: [number, number] = [mel(0.6, 0.16, u), mel(0.16, -0.36, u)]; etincelles(L, T, mel(e.or0, e.or1 - 0.1, u), surface(noe, "joueG", uv, 0.03), [-0.3, 0.6, 0.5], 4, 0.8, 0.9); } } break;
     case "s9p1": case "s9p2": if (sa) for (let i = 0; i < 12; i++) { const t0 = e.tremble + 0.3 + i * 0.4; saute(L, T, t0, surface(sa, i % 3 ? "torse" : "machoire", i % 3 ? [-0.2 + 0.12 * (i % 4), 0.3 - 0.08 * (i % 5)] : [-0.2, -0.2], 0.04), [0.3, 0.3, 0.5], 9, 0.045, 0, 0.7); } break;
     default:
   }
@@ -136,7 +136,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     for (let i = 0; i < 40; i++) { const a = i * 2.4 + T * 0.6, r = mel(1.7, 0.75, k * k) * (0.8 + 0.4 * alea(i)), y = 0.3 + 2.6 * alea(i * 3) + 0.2 * Math.sin(T * 3 + i); bx(L, [S[0] + Math.sin(a) * r, y, S[2] + Math.cos(a) * r], [0.05, 0.02, 0.07], i % 3 ? "#FFFDF4" : "#FFC24A", i % 3 ? "lisse" : "lum", [T * 3 + i, i, T * 2], null, 2.4, false); }
   }
   if (T >= e.boum) {
-    const sm = tempsEclats(T - e.boum), e2 = eclatsDe(sqBoum(d), sm, mel(2.6, 0.75, k01(sm, 0.2, 1.4)), [S[0] + 0.1, S[2] + 0.05, 0.62]);
+    const sm = tempsEclats(T - e.boum), e2 = eclatsDe(sqBoum(d), sm, mel(1.7, 0.6, k01(sm, 0.1, 1.1)), [S[0] + 0.1, S[2] + 0.05, 0.62]);
     for (const q of e2.b) { const m = q.m.elements, dd = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); if (dd > 0.42) L.b.push(q); }
     if (sm < 0.5) { // onde de choc : anneau de poussière d'or au sol et coquille de lumière
       const k = borne(sm / 0.42), r = 0.5 + 4.2 * lisse(k);
@@ -165,7 +165,7 @@ function avantPlan(L: ListeO, d: Donnees, T: number, s: Seg, cam: { pos: V3; loo
     case "s3p2": { const p = V(1.0, -0.98, 1.3), a = tr(null, p, [0, 0.3, 0], 0.8); cy(L, [0, 0, 0], [0.26, 0.42, 0.26], "#3A6A9A", "lisse", undefined, a, undefined, false); for (let i = 0; i < 5; i++) cy(L, [0.07 * Math.sin(i * 1.3), 0.34, 0.07 * Math.cos(i * 1.3)], [0.035, 0.46, 0.035], ["#E8B04A", "#D8283A", "#5AA85A", "#F4F0E4", "#8A4A8A"][i], "mat", [0.2 * Math.cos(i), 0, 0.2 * Math.sin(i * 1.3)], a, undefined, false); break; }
     case "s3p3": { const p = V(0.98, -0.95, 1.2); sp(L, p, [0.26, 0.25, 0.26], "#C8282E", "lisse"); cy(L, [p[0], p[1] + 0.14, p[2]], [0.02, 0.08, 0.02], "#4A3018", "mat", undefined, null, undefined, false); break; }
     case "s4p3": case "s6p1": case "s8p1": { const p = V(s === "s8p1" ? 1.0 : -1.02, -1.02, 1.3), a = tr(null, p, [0, 0.4, 0], 0.72); cy(L, [0, 0, 0], [0.3, 0.5, 0.3], "#4A5A6A", "lisse", undefined, a, undefined, false); for (let i = 0; i < 5; i++) cy(L, [0.07 * Math.sin(i * 1.3), 0.4, 0.07 * Math.cos(i * 1.3)], [0.035, 0.5, 0.035], i % 2 ? "#B8782E" : "#C8CED6", "bois", [0.2 * Math.cos(i), 0, 0.2 * Math.sin(i * 1.3)], a, undefined, false); break; }
-    case "s11p1": case "s12p1": { for (let i = 0; i < 9; i++) { const u = i % 2 ? -1.05 + 0.07 * i : 1.05 - 0.07 * i, p = V(u, -0.95 + 0.05 * alea(i), 1.3 + 0.1 * i); bx(L, p, [0.02, 0.36, 0.02], "#5E9A46", "mat", [0, 0, 0.14 * Math.sin(T * 1.6 + i)], null, undefined, false); if (i % 3 === 0) sp(L, [p[0], p[1] + 0.2, p[2]], [0.13, 0.1, 0.13], i % 2 ? "#F2C23C" : "#FFFFFF", "mat"); } break; }
+    case "s11p1": case "s12p1": { for (let i = 0; i < 9; i++) { const u = i % 2 ? -1.05 + 0.07 * i : 1.05 - 0.07 * i, p = V(u, -0.95 + 0.05 * alea(i), 1.3 + 0.1 * i); bx(L, p, [0.02, 0.36, 0.02], "#5E9A46", "mat", [0, 0, 0.14 * Math.sin(T * 1.6 + i)], null, undefined, false); if (i % 3 === 0) sp(L, [p[0], p[1] + 0.2, p[2]], [0.13, 0.1, 0.13], i % 2 ? "#E8B434" : "#E6DCD0", "mat"); } break; }
     default:
   }
 }
@@ -201,13 +201,13 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const et = etatSami(d, T), boum = T >= e.boum, sm = tempsEclats(T - e.boum), triste = k01(T, e.c.s6p3, e.c.s7p1) * (1 - k01(T, e.or0, e.or1)), apres = k01(T, e.c.s10p3, e.court + 1);
   Lp.push({ p: la, c: "#FFC47A", i: mel(11, 7.5, triste) + 3 * apres, dd: 11 });
   Lp.push({ p: [0.6, 3.4, 4.4], c: "#FFD2A0", i: mel(9, 6.5, triste) + 5 * apres, dd: 11 }); // plafonnier du couloir : on lit toujours les visages
-  if (noe && T < e.or1 + 0.6 && T > e.c.s6p3) joue(0.4 + (s === "s8p3" ? 1.4 * fen(T, e.or0, e.or0 + 0.3, e.or1, e.or1 + 0.5) : 0));
+  if (noe && T < e.or1 + 0.6 && T > e.c.s6p3) joue(0.4 + (s === "s8p3" ? 0.3 * fen(T, e.or0, e.or0 + 0.3, e.or1, e.or1 + 0.5) : 0));
   if (sa && !boum) {
     if (T > e.cede) Lp.push({ p: pt(sa.coudeD, [0.1, -0.5, 0.55]), c: JAUNE, i: 0.75 + 0.1 * Math.sin(T * 5), dd: 3.6 });
     if (T > e.col) Lp.push({ p: pt(sa.tete, [-0.3, 0.05, 0.85]), c: JAUNE, i: 0.35 * et.visage * et.lum / 2.2, dd: 3.2 });
-    if (T > e.tremble) Lp.push({ p: pt(sa.torse, [0, 0.6, 1.0]), c: "#FFC060", i: 0.5 * (et.lum - 1.8), dd: 6 });
+    if (T > e.tremble) Lp.push({ p: pt(sa.torse, [0, 0.6, 1.0]), c: "#FFC060", i: 0.4 * (et.lum - 1.8), dd: 6 });
   }
-  if (boum) Lp.push({ p: [S[0] + 0.3, 1.7, S[2] + 0.5], c: "#FFD894", i: 90 * Math.exp(-sm / 0.09) + 5 * Math.exp(-sm / 0.9) + 2.2, dd: 14 });
+  if (boum) Lp.push({ p: [S[0] + 0.3, 1.7, S[2] + 0.5], c: "#FFD894", i: 42 * Math.exp(-sm / 0.08) + 1.6 * Math.exp(-sm / 0.7) + 0.7, dd: 14 });
   return { ...ECLAIRAGES.interieurNuit, hemi: [triste > 0.5 ? "#8A8CC8" : "#A294B8", "#5A4238", mel(0.62, 0.56, triste) + 0.12 * apres], envI: 0.24, appoint: ["#FFDCB8", 0.17], lampes: Lp };
 }
 

@@ -24,6 +24,13 @@ export const texOmbre = (couleur = "rgba(38,18,14,1)", flou = 10): THREE.CanvasT
   champion(c, couleur);
   c.filter = "none";
 });
+/** Ombre d'un petit bras levé, poing fermé (l'ombre du bébé sur le mur). */
+export const texPoing = (couleur = "rgba(38,18,14,1)", flou = 9): THREE.CanvasTexture => texture(`lou-poing|${couleur}|${flou}`, 512, 640, (c) => {
+  c.clearRect(0, 0, 512, 640); c.filter = `blur(${flou}px)`; c.fillStyle = couleur; c.strokeStyle = couleur; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 116;
+  c.beginPath(); c.moveTo(250, 700); c.lineTo(236, 470); c.lineTo(256, 270); c.stroke();
+  rr(c, 158, 110, 196, 178, 58); c.fill(); for (let i = 0; i < 4; i++) { rr(c, 162 + i * 47, 92, 45, 74, 22); c.fill(); } rr(c, 142, 170, 60, 100, 28); c.fill();
+  c.filter = "none";
+});
 function champion(c: Ctx, k: string): void {
   c.fillStyle = k; c.strokeStyle = k; c.lineCap = "round"; c.lineJoin = "round";
   rr(c, 208, 150, 96, 104, 26); c.fill();                       // tête

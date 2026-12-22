@@ -285,11 +285,12 @@ export function envol(L: ListeO, T: number, t0: number, p: V3, s: StyleOiseau, o
 
 // ------------------------------------------------------------------ Plumes
 const PLUME = ["#FFFFFF", "#DDE4EE", "#A9B8CB", "#8E9FB6", "#F2ECE0", "#C8B0A0"];
-function plume(L: ListeO, p: V3, r: V3, e: number, c: string): void {
-  const M = tr(null, p, r, e);
-  bx(L, [0, 0, 0], [0.22, 0.03, 0.62], c, "mat", undefined, M, undefined, false);
-  bx(L, [0, 0, 0.36], [0.13, 0.026, 0.2], c, "mat", undefined, M, undefined, false);
-  bx(L, [0, 0.004, -0.14], [0.03, 0.04, 0.95], nu(c, 0.78), "mat", undefined, M, undefined, false);
+export function plume(L: ListeO, p: V3, r: V3, e: number, c: string, M0: M4 | null = null): void {
+  const M = tr(M0, p, r, e);
+  // deux lobes légèrement pliés le long de la tige : une vraie plume, pas une planchette
+  sp(L, [0.055, 0.014, 0.04], [0.19, 0.03, 0.74], c, "mat", [0, 0.09, 0.3], M);
+  sp(L, [-0.055, 0.014, 0.02], [0.19, 0.03, 0.7], nu(c, 0.93), "mat", [0, -0.09, -0.3], M);
+  bx(L, [0, 0.01, -0.14], [0.022, 0.03, 0.9], nu(c, 0.74), "mat", undefined, M, undefined, false);
 }
 /** Explosion de plumes en `p` : part d'un coup, freine dans l'air, redescend en se balançant puis se POSE au sol. */
 export function plumes(L: ListeO, T: number, t0: number, p: V3, o: { n?: number; v?: number; e?: number; g?: number; sol?: number; haut?: number; c?: string[]; chute?: number; dir?: V3 } = {}): void {

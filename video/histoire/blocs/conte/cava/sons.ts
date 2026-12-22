@@ -12,7 +12,7 @@ import { E, N, t as mot } from "./histoire";
 
 const O = (n: string) => `sfx/cava/${n}.wav`;
 /** Plafonds des sons forts (la voix reste toujours au-dessus). */
-const PLAFOND: Record<string, number> = { [O("explosion")]: 0.56, [O("retombee")]: 0.34, [O("montee")]: 0.28, [O("soudure")]: 0.34, [O("fissure")]: 0.36, [O("fissure-longue")]: 0.34, [O("gant-arrache")]: 0.42, [O("agrafe")]: 0.42, [O("coeur")]: 0.34, [O("carillon")]: 0.26, [O("vide")]: 0.24, [O("suspendu")]: 0.3 };
+const PLAFOND: Record<string, number> = { [O("explosion")]: 0.7, [O("retombee")]: 0.34, [O("montee")]: 0.28, [O("soudure")]: 0.38, [O("fissure")]: 0.48, [O("fissure-longue")]: 0.34, [O("gant-arrache")]: 0.42, [O("agrafe")]: 0.42, [O("coeur")]: 0.34, [O("carillon")]: 0.26, [O("vide")]: 0.24, [O("suspendu")]: 0.3 };
 /** Courbe lissée (fondus de 0,3 s) à partir d'intervalles [a, b, gain], échantillonnée tous les 0,05 s. */
 function fenetres(iv: Array<[number, number, number]>, fin: number): Pt[] {
   const g = (t: number) => Math.max(0, ...iv.map(([a, b, v]) => v * Math.min(1, Math.max(0, (t - a + 0.15) / 0.3), Math.max(0, (b + 0.15 - t) / 0.3))));
@@ -41,7 +41,7 @@ export function sonsCava(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   boucle("parc", 0.5, 0.4, fenetres([[q.s5p2, q.s5p3, 0.28], [q.s11p1, fin, 0.26]], fin));
 
   // ---------------------------------------------------------------- 1 La joue
-  H("fissure", 0, 0.36, { duck: 0.35 });
+  H("fissure", 0, 0.48, { duck: 0.3 });
   H("tesson", 1.05, 0.2);
   H("fissure-2", 0.48, 0.24);
   H("sursaut", e.sursaut + 0.02, 0.26);
@@ -50,7 +50,7 @@ export function sonsCava(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   H("whoosh", q.s2p1 - 0.15, 0.14);
   H("pas", q.s2p1 + 0.2, 0.12);
   H("whoosh", q.s2p1 + 1.15, 0.12);
-  H("fissure", e.ment - 0.04, 0.34, { duck: 0.4 });
+  H("fissure", e.ment - 0.04, 0.44, { duck: 0.4 });
   H("eclats", e.ment + 0.45, 0.2);
   H("doigt", e.doigt - 0.03, 0.36);
   H("tesson", e.pose - 0.02, 0.36, { duck: 0.35 });
@@ -113,7 +113,7 @@ export function sonsCava(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   H("pas", e.pas8 - 0.02, 0.24, { duree: 0.9 });
   H("renifle", q.s8p2 - 0.35, 0.2, { duree: 0.6 });
   H("coeur", mot(d, 7, 12) + 0.25, 0.2);
-  H("soudure", e.or0 - 0.05, 0.34, { duck: 0.35 });
+  H("soudure", e.or0 - 0.05, 0.38, { duck: 0.35 });
   H("or", e.or1 - 0.05, 0.28);
   // ---------------------------------------------------------------- 9 Moi non plus
   H("tremble", q.s9p1 + 0.15, 0.3, { duck: 0.4 });
@@ -123,7 +123,7 @@ export function sonsCava(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   H("fissure-longue", e.lueur - 0.1, 0.3, { duck: 0.45, duree: 1.35 });
   H("montee", e.boum - 2.02 - 0.16, 0.28, { duck: 0.4 });
   // ---------------------------------------------------------------- 10 Tout a pété (0,16 s de silence, puis tout)
-  H("explosion", e.boum - 0.005, 0.56, { duck: 0.2 });
+  H("explosion", e.boum - 0.005, 0.7, { duck: 0.2 });
   H("whoosh", e.boum + 0.08, 0.3, { duck: 0.3 });
   H("papier", e.boum + 0.2, 0.22);
   H("suspendu", e.boum + 0.55, 0.3, { duck: 0.4 });

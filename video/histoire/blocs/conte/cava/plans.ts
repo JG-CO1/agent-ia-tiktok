@@ -19,7 +19,7 @@ const G: Record<Amb, ReglageCine> = {
   dedans: { chaud: 0.04, sat: 1.1, contraste: 1.05, bloom: 0.42, seuil: 1.12, vignette: 0.3, expo: 1.1, lumieres: [1.05, 1.0, 0.95], ombres: [0.97, 0.94, 1.05], grain: 0.02 },
   nuit: { chaud: 0.04, sat: 1.12, contraste: 1.07, bloom: 0.6, seuil: 1.08, vignette: 0.42, expo: 1.3, lumieres: [1.08, 1.0, 0.92], ombres: [0.9, 0.9, 1.16], grain: 0.028 },
   bleu: { chaud: -0.02, sat: 1.06, contraste: 1.08, bloom: 0.6, seuil: 1.08, vignette: 0.48, expo: 1.28, lumieres: [1.05, 1.0, 0.95], ombres: [0.86, 0.92, 1.2], grain: 0.03 },
-  aube: { chaud: 0.06, sat: 1.14, contraste: 1.04, bloom: 0.55, seuil: 1.08, vignette: 0.24, expo: 1.08, lumieres: [1.07, 1.01, 0.93], ombres: [0.98, 0.95, 1.04], grain: 0.016 },
+  aube: { chaud: 0.06, sat: 1.14, contraste: 1.04, bloom: 0.36, seuil: 1.15, vignette: 0.24, expo: 1.0, lumieres: [1.07, 1.01, 0.93], ombres: [0.98, 0.95, 1.04], grain: 0.016 },
 };
 const NET: ReglageCine = { flou: 0, ouverture: 0 };
 /** Gros plan : fond franchement flou. */
@@ -81,16 +81,16 @@ const PL: Record<Seg, [string, Fn]> = {
   // ---------------------------------------------------------------- 8 La vérité
   s8p1: ["« J'savais pas quoi faire. Alors j'ai dit la vérité » : les deux frères, la chaise entre eux ; Noé fait un pas", (c) => trv(c, "bleu", [-0.7, 2.7, 6.6], [-0.35, 2.4, 5.7], [0.1, 1.5, 0.1], [0.0, 1.5, 0.2], 50, 0.46)],
   s8p2: ["NOÉ : « Moi, ça va pas, Sami. Il me manque trop. » : il lève les yeux vers lui", (c) => { const h = tete(N(c), c.T, "noe"); return trv(c, "bleu", add(h, [-2.05, 0.15, 2.35]), add(h, [-1.85, 0.1, 2.05]), add(h, [0, -0.18, 0]), add(h, [0, -0.14, 0]), 42, 0.42, GP); }],
-  s8p3: ["« Et ma joue… elle s'est refermée » (très gros plan) : l'or court dans la fissure et la soude", (c) => { const s = sqDe(N(c), c.T, "noe")!, j = surface(s, "joueG", [0.3, 0.02], 0); return trv(c, "nuit", add(j, [-0.95, 0.02, 1.85]), add(j, [-0.8, 0.0, 1.45]), j, j, 38, 0.44, { ...GP, bloom: 0.75 }); }],
+  s8p3: ["« Et ma joue… elle s'est refermée » (très gros plan) : l'or court dans la fissure et la soude", (c) => { const s = sqDe(N(c), c.T, "noe")!, j = surface(s, "joueG", [0.3, 0.02], 0); return trv(c, "nuit", add(j, [-1.3, 0.05, 1.75]), add(j, [-1.1, 0.03, 1.4]), add(j, [-0.06, 0, 0]), add(j, [-0.06, 0, 0]), 38, 0.42, { ...GP, bloom: 0.45, expo: 1.18 }); }],
   // ---------------------------------------------------------------- 9 Moi non plus
   s9p1: ["« Il m'a regardé. Il tremblait » : Sami baisse les yeux sur lui, la lumière bat sous le sweat", (c) => trv(c, "bleu", [2.0, 2.2, 4.4], [1.75, 2.15, 3.9], [-0.45, 1.65, 0.5], [-0.5, 1.7, 0.5], 46, 0.43)],
-  s9p2: ["SAMI : « Moi non plus, frérot. Ça va pas du tout. » (gros plan) : les fissures s'illuminent", (c) => { const h = tete(N(c), c.T, "sami"); return trv(c, "nuit", add(h, [2.35, -0.02, 2.2]), add(h, [2.05, -0.02, 1.95]), add(h, [0, -0.1, 0]), add(h, [0, -0.06, 0]), 40, 0.42, { ...GP, bloom: 0.8 }); }],
+  s9p2: ["SAMI : « Moi non plus, frérot. Ça va pas du tout. » (gros plan) : les fissures s'illuminent", (c) => { const h = tete(N(c), c.T, "sami"); return trv(c, "nuit", add(h, [2.35, -0.02, 2.2]), add(h, [2.05, -0.02, 1.95]), add(h, [0, -0.1, 0]), add(h, [0, -0.06, 0]), 40, 0.42, { ...GP, bloom: 0.55 }); }],
   // ---------------------------------------------------------------- 10 Tout a pété
   s10p1: ["« Et là, tout a pété » : la coque de porcelaine explose, plus de mille éclats blancs et dorés vers nous, au ralenti", (c) => {
     const e = E(N(c)), sm = tempsEclats(c.T - e.boum), k = lisse((c.T - e.c.s10p1) / 3), fl = c.T < e.boum ? 0 : Math.exp(-(c.T - e.boum) / 0.07) * 0.85;
-    return vue("nuit", add(mv([0.2, 2.1, 6.7], [0.3, 1.95, 5.9], k), secoue(c.T, e.boum, 0.12, 0.3)), [0.1, 1.6, 0.1], 51, 0.46, { bloom: 0.75, ouverture: 0.0004, flou: 0.004 }, { fx: { flash: ["#FFE7B0", fl] } as EtatA["fx"], foyer: [S[0], 1.6, S[2] + 0.4 * sm] });
+    return vue("nuit", add(mv([0.2, 2.1, 6.7], [0.3, 1.95, 5.9], k), secoue(c.T, e.boum, 0.12, 0.3)), [0.1, 1.6, 0.1], 51, 0.46, { bloom: 0.42, expo: 1.16, ouverture: 0.0004, flou: 0.004 }, { fx: { flash: ["#FFE7B0", fl] } as EtatA["fx"], foyer: [S[0], 1.6, S[2] + 0.4 * sm] });
   }],
-  s10p2: ["« Mille morceaux, dans toute la cuisine » : Noé derrière son bras, les éclats tournent, la lampe balance", (c) => trv(c, "nuit", [-0.35, 2.15, 4.5], [-0.15, 2.1, 4.1], [1.1, 1.75, 0.75], [1.08, 1.72, 0.75], 46, 0.44, { bloom: 0.7 })],
+  s10p2: ["« Mille morceaux, dans toute la cuisine » : Noé derrière son bras, les éclats tournent, la lampe balance", (c) => trv(c, "nuit", [-1.55, 2.15, 4.0], [-1.35, 2.1, 3.6], [1.05, 1.72, 0.85], [1.03, 1.7, 0.85], 46, 0.44, { bloom: 0.45 })],
   s10p3: ["« Et dessous, y'avait mon frère. Entier. Qui pleurait » : Sami intact, mains nues, tombe à genoux ; Noé court, ils se serrent", (c) => {
     const e = E(N(c)), k = lisse((c.T - e.c.s10p3) / 1.2), k2 = lisse((c.T - e.genoux) / 1.3);
     return vue("nuit", mv(mv([0.6, 2.1, 5.5], [0.45, 2.0, 5.0], k), [0.85, 1.75, 4.3], k2), mv([-0.45, 1.6, 0.4], [-0.45, 1.25, 0.5], k2), mel(48, 45, k2), 0.45, { ouverture: 0.0006, flou: 0.005 });
@@ -100,7 +100,7 @@ const PL: Record<Seg, [string, Fn]> = {
   s11p2: ["« Mais ça va. Et ma joue, elle a rien dit » (gros plan) : il touche sa joue, rien ; il sourit", (c) => { const h = tete(N(c), c.T, "noe"); return trv(c, "aube", add(h, [0.75, 0.06, 3.35]), add(h, [0.65, 0.04, 3.0]), add(h, [0.12, -0.12, 0]), add(h, [0.12, -0.1, 0]), 38, 0.42, GP); }],
   // ---------------------------------------------------------------- 12 Et toi ?
   s12p1: ["« Abonne-toi, et t'es d'la ville. Demain, règle n°21 » : les deux frères au pied du panneau du lendemain", (c) => trv(c, "aube", [0.05, 1.7, 7.4], [0.05, 1.75, 6.9], [PANNEAU2[0], 2.55, -0.4], [PANNEAU2[0], 2.55, -0.4], 47, 0.325, NET)],
-  s12p2: ["« Et toi, ça va ? Pour de vrai ? » (gros plan) : Noé nous regarde ; une petite fente dorée court dans le coin de l'image", (c) => { const h: V3 = [0.68, 1.96, 0.14]; return trv(c, "aube", add(h, [-0.3, 0.02, 3.3]), add(h, [-0.22, 0.0, 2.75]), add(h, [-0.02, -0.08, 0]), add(h, [-0.02, -0.05, 0]), 38, 0.42, GP); }],
+  s12p2: ["« Et toi, ça va ? Pour de vrai ? » (gros plan) : Noé nous regarde ; une petite fente dorée court dans le coin de l'image", (c) => { const h: V3 = [0.84, 1.96, 0.26]; return trv(c, "aube", add(h, [-0.3, 0.02, 3.3]), add(h, [-0.22, 0.0, 2.75]), add(h, [-0.02, -0.08, 0]), add(h, [-0.02, -0.05, 0]), 38, 0.42, GP); }],
 };
 export const PLANS_CAVA: PlanGen[] = DECOUPE.map(([id, s, m]) => P(id, PL[id][0], s, m, PL[id][1]));
 export { H };

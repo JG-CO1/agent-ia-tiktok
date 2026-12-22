@@ -45,7 +45,7 @@ export function tribunes(L: ListeO, T: number, t: Tribune, en: number, lum: numb
 export type Rang = { c: V3; ry: number; rangs: number; parRang: number; trou?: [number, number]; g: number };
 const PEAUX = { kin: ["#7E5236", "#6A4430", "#5E3C2A", "#8A5C3C", "#4E3222", "#A06A44"], man: ["#C89064", "#B87E54", "#D8A070", "#A06A44", "#E0B088"], usa: ["#F0C8A4", "#D8A070", "#A06A44", "#7A5038", "#5E3C2A", "#E8B48C"] };
 const HAB = { kin: ["#E8A83A", "#D8583A", "#F0E4C8", "#3E8E6A", "#C83A4A", "#4A7AB8", "#8A4A8A", "#E87A3A", "#2E6A5A"], man: ["#F2EAD6", "#EADFC0", "#D8C8A0", "#C8B088", "#B8D0C0", "#E8D090", "#D09A6A"], usa: ["#3A4A6A", "#7A3A44", "#4A4A54", "#7A6A5A", "#2E5A6A", "#A89878", "#C8C0B0"] };
-export function proches(L: ListeO, T: number, gens: Public, R: Rang[], en: number, cam: Vue, o: { eventail?: boolean; lum?: number } = {}): void {
+export function proches(L: ListeO, T: number, gens: Public, R: Rang[], en: number, cam: Vue, o: { eventail?: boolean; lum?: number; vide?: (x: number, z: number) => boolean } = {}): void {
   const f: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]], lf = Math.hypot(...f) || 1;
   for (const o1 of R) {
     const M = tr(null, o1.c, [0, o1.ry, 0]), P = PEAUX[gens], H = HAB[gens], cs = Math.cos(o1.ry), sn = Math.sin(o1.ry);
@@ -53,6 +53,7 @@ export function proches(L: ListeO, T: number, gens: Public, R: Rang[], en: numbe
       const q = o1.g + i * 97 + j * 13, a = alea(q), b = alea(q * 3), x = (j - (o1.parRang - 1) / 2) * 1.02 + (b - 0.5) * 0.22, z = -i * 1.05;
       if (a < 0.05 || (o1.trou && x > o1.trou[0] && x < o1.trou[1])) continue;
       const s = Math.max(0, Math.sin(T * (5 + 3 * b) + q)), y = i * 0.34 + en * en * 0.3 * s, wx = o1.c[0] + cs * x + sn * z, wz = o1.c[2] - sn * x + cs * z, wy = o1.c[1] + y + 1;
+      if (o.vide?.(wx, wz)) continue;
       const v: V3 = [wx - cam.pos[0], wy - cam.pos[1], wz - cam.pos[2]], d = Math.hypot(...v), av = (v[0] * f[0] + v[1] * f[1] + v[2] * f[2]) / lf;
       if (d < 2.6 || av < -1.5) continue; // jamais dans l'objectif, rien derrière la caméra
       const nu = (0.95 - 0.07 * i) * (o.lum ?? 1), N = tr(M, [x, y, z], [0.03 * Math.sin(T * 1.3 + q), (alea(q * 7) - 0.5) * 0.4, 0.04 * Math.sin(T * 1.7 + q)], 0.92 + 0.14 * a);
@@ -87,9 +88,10 @@ export function projo(L: ListeO, p: V3, on: number, cam: Vue, o: { c?: string; l
 }
 export const LAMPES: V3[] = [[-2.7, 9.1, -2.1], [0, 9.1, -2.1], [2.7, 9.1, -2.1], [-2.7, 9.1, 2.1], [0, 9.1, 2.1], [2.7, 9.1, 2.1]];
 /** Moucherons et papillons de nuit qui tournent dans la lumière. */
-export function moucherons(L: ListeO, T: number, c: V3, n: number, r = 1.3, g = 0): void {
+export function moucherons(L: ListeO, T: number, c: V3, n: number, r = 1.3, g = 0, cam?: Vue): void {
   for (let i = 0; i < n; i++) {
     const a = alea(g + i * 3), b = alea(g + i * 7), w = 1.6 + 3 * a, x = r * (0.3 + b) * Math.sin(T * w + i * 2.4), z = r * (0.3 + a) * Math.cos(T * w * 0.8 + i), y = 0.7 * Math.sin(T * (1.1 + b) + i * 1.7) - 0.7 * b, e = 0.035 + 0.035 * alea(i * 11), q = 0.6 + 0.4 * Math.sin(T * 44 + i);
+    if (cam && Math.hypot(c[0] + x - cam.pos[0], c[1] + y - cam.pos[1], c[2] + z - cam.pos[2]) < 2) continue;
     bx(L, [c[0] + x, c[1] + y, c[2] + z], [e * 2.2 * q, e * 0.4, e], "#FFF0C8", "lum", [0, a * 6 + T, 0.4], null, 1.1, false);
   }
 }

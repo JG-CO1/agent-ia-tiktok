@@ -95,9 +95,9 @@ export const RY5 = Math.PI / 2 - 0.3;
 export const CHAISEJC: V3 = [0, 1.12, -1.12];
 /** scène 6 */
 export const BANC6: V3 = [-4.85, 0, 3.0];
-export const VEND: V3 = [0.85, 0, 1.0];
-export const ENZO6: V3 = [-0.35, 0, -1.2];
-export const CAISSE: V3 = [1.36, 1.12, -0.38];
+export const VEND: V3 = [0.25, 0, 1.0];
+export const ENZO6: V3 = [-0.55, 0, -1.35];
+export const CAISSE: V3 = [1.72, 1.12, 0.42];
 export const ENTREE6 = (d: Donnees): Trajet => trajet([[-0.75, -9.2], [-0.7, -4], [ENZO6[0], ENZO6[2]]], E(d).c("s6p2") - 0.7, 3.0, { ryFin: cap(ENZO6, VEND) });
 export function cap(a: V3, b: V3): number { return Math.atan2(b[0] - a[0], b[2] - a[2]); }
 /** scènes 7 à 9 : la haie d'honneur, puis la panique */
@@ -112,7 +112,7 @@ export const HAIE: Array<{ p: V3; i: number }> = [
   ...[-3, -6.4].map((z, i) => ({ p: [-5.9, 0, z] as V3, i: i + 23 })),
   ...([[-4.1, 0, 3.0], [-3.2, 0, 4.7], [3.9, 0, 2.9], [-5.5, 0, 2.1]] as V3[]).map((p, i) => ({ p, i: i + 25 })),
 ];
-export const FUITE9 = (d: Donnees): Trajet => trajet([[0.9, -5.2], [2.1, -8.5], [5.5, -11.5]], E(d).c("s9p1") - 0.5, 1.75);
+export const FUITE9 = (d: Donnees): Trajet => trajet([[2.5, -2.4], [3.4, -6], [5.8, -13]], E(d).c("s9p1") - 0.6, 1.9);
 /** scènes 10 et 11 : le géant */
 export const ECH_G = 4.2;
 export const GEANT10: V3 = [0, 0, -5];

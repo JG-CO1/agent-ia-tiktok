@@ -275,7 +275,7 @@ export function becDe(M0: M4, v: VieOiseau, t = 1): M4 {
   return tr(H0, [0, 0.09, 0.36], undefined, 1 / t);
 }
 
-const liasse = (L: ListeO, M: M4, k = 1): void => { for (let i = 0; i < 3; i++) { const N = tr(M, [0.06 * (i - 1), -0.12 + 0.02 * i, 0.07 + 0.014 * i], [0.15, 0, 0.32 * (i - 1)], k); bx(L, [0, 0, 0], [0.56, 0.29, 0.012], "#B8E6C0", "papier", undefined, N, undefined, false); for (const s of [0, PI]) pq(L, [0, 0, s ? -0.008 : 0.008], [0.55, 0.28], texBillet(), { M: N, dessus: false }); } };
+const liasse = (L: ListeO, M: M4, k = 1.25): void => { for (let i = 0; i < 3; i++) { const N = tr(M, [0.06 * (i - 1), -0.12 + 0.02 * i, 0.07 + 0.014 * i], [0.15, 0, 0.32 * (i - 1)], k); bx(L, [0, 0, 0], [0.56, 0.29, 0.012], "#B8E6C0", "papier", undefined, N, undefined, false); for (const s of [0, PI]) pq(L, [0, 0, s ? -0.008 : 0.008], [0.55, 0.28], texBillet(), { M: N, dessus: false }); } };
 /** Scène 6 : le mec derrière le marché. */
 function s6(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, A: ActeurM[] = [];
@@ -293,30 +293,30 @@ function s6(c: Ctx): ActeurM[] {
   const ouvre = p === "s6p3" ? k01(T, e.manteau, e.manteau + 0.34) : p === "s6p4" ? 0.55 : p === "s6p5" ? 0.12 : 0;
   let po = respire(debout(T, 6), T, 6);
   po = { ...po, tete: p === "s6p2" ? [0.5 * Math.sin((T - e.c("s6p2")) * 2.4) * (1 - k01(T, e.c("s6p2") + 1.2, e.c("s6p2") + 1.6)), 0, 0] : p === "s6p4" ? [mel(-0.35, 0, k01(T, t2(d, 5, 20) - 0.3, t2(d, 5, 20))), mel(0.22, 0, k01(T, t2(d, 5, 20) - 0.3, t2(d, 5, 20))), 0.06] : [0, 0.02, 0.05 * Math.sin(T * 3)] };
-  const sq0 = squelette(VEND, rv, po, 1), ang = mel(0.1, 2.0, ouvre);
-  const pan = (s: 1 | -1): M4 => tr(sq0.torse, [s * 0.47, 0.18, 0.3], [0, -s * ang, 0]);
+  const sq0 = squelette(VEND, rv, po, 1), ang = mel(0.06, 2.55, ouvre);
+  const pan = (s: 1 | -1): M4 => tr(sq0.torse, [s * 0.47, 0.18, 0.3], [0, s * ang, 0]);
   const bord = (s: 1 | -1): V3 => pt(pan(s), [-s * 0.42, 0.28, 0.03]);
   if (p !== "s6p5") po = saisir(VEND, rv, 1, po, { g: bord(1), d: bord(-1) }, p === "s6p2" ? 0.98 : 1);
   const prend = k01(T, e.donne - 0.1, e.donne + 0.35);
-  const li: V3 = [0.25, 1.75, -0.05];
+  const li: V3 = [-0.22, 1.8, -0.2];
   if (p === "s6p5") po = saisir(VEND, rv, 1, { ...po, bg: [-0.7, 0.1, -1.2] }, { d: li }, prend);
   A.push(acteur("vendeur", VEND, rv, 1, plante(VEND, rv, 1, po), LE_VENDEUR, F("normal", "haut", "sourire", [0, 0], ["noires"]), { ouv: pv, plus: (L, sq) => {
     // pans du manteau ; doublure : œufs et cages
     for (const s of [-1, 1] as const) {
-      const M = tr(sq.torse, [s * 0.47, 0.18, 0.3], [0, -s * ang, 0]);
+      const M = tr(sq.torse, [s * 0.47, 0.18, 0.3], [0, s * ang, 0]);
       bx(L, [-s * 0.24, -0.04, 0], [0.5, 1.5, 0.06], "#C09A62", "tissu", undefined, M, undefined, false); bx(L, [-s * 0.24, -0.04, -0.035], [0.46, 1.44, 0.02], "#8A2A3A", "tissu", undefined, M, undefined, false); bx(L, [-s * 0.4, 0.62, 0.05], [0.2, 0.3, 0.05], "#A8844E", "tissu", [0, 0, s * 0.3], M, undefined, false);
       for (let i = 0; i < 6; i++) { const q: V3 = [-s * (0.12 + 0.24 * (i % 2)), 0.5 - 0.3 * Math.floor(i / 2), -0.1]; if (i === (s > 0 ? 2 : 3)) { cage(L, tr(M, [q[0], q[1] - 0.18, q[2] - 0.05]), [0, 0, 0], 0.32); continue; } sp(L, q, [0.17, 0.22, 0.17], ["#F8F0DC", "#CFE8F0", "#F0D0B0", "#FFE8A0"][(i + (s > 0 ? 1 : 0)) % 4], "lisse", undefined, M); bx(L, [q[0], q[1] - 0.1, q[2] + 0.02], [0.2, 0.1, 0.12], "#6A1E2C", "tissu", undefined, M, undefined, false); }
       cage(L, tr(M, [-s * 0.24, -0.76, -0.12]), [0, 0, 0], 0.36);
     }
-    if (p === "s6p5" && T > e.prend) liasse(L, tr(mainDe(sq, "d"), [0, -0.05, 0.05], [PI, 0, 0]));
+    if (p === "s6p5" && T > e.prend) liasse(L, tr(mainDe(sq, "d"), [0, -0.05, 0.16], [PI / 2, 0, 0]));
   } }));
   // Enzo
   let pz: Pose = p === "s6p2" ? m.pose : respire(debout(T), T);
   const re = cap(ENZO6, VEND), kE = p === "s6p5" ? 1 : 0;
   if (p === "s6p2") pz = { ...pz, tete: [0.5 * Math.sin((T - e.c("s6p2")) * 3.4) * (1 - k01(T, e.c("s6p2") + 1.5, e.c("s6p2") + 1.9)), 0, 0] };
   if (p === "s6p3") pz = { ...pz, torse: -0.12 * k01(T, e.manteau + 0.12, e.manteau + 0.4), tete: [0, -0.04, 0] };
-  if (kE) { const ex = fen(T, e.c("s6p5") + 0.02, e.c("s6p5") + 0.2, e.donne - 0.6, e.donne - 0.3); pz = { ...pz, bg: mixM(pz.bg, G.quoi(-0.4), ex), bd: mixM(pz.bd, G.quoi(-0.4), ex), torse: 0.1 * ex - 0.02, tete: [0, mel(0, 0.12, prend), 0.08 * Math.sin(T * 14) * ex] }; pz = saisir(ENZO6, re, 1, pz, { d: [li[0] - 0.12, li[1], li[2] - 0.28] }, k01(T, e.donne - 0.3, e.donne + 0.12) * (1 - k01(T, e.prend + 0.1, e.prend + 0.45))); }
-  A.push(enzo(c, eP, p === "s6p2" ? m.ry : re, kE || p === "s6p3" ? plante(eP, re, 1, pz) : pz, p === "s6p2" ? F("plisse", "inquiet", "pince") : p === "s6p3" ? F("grand", "haut", "o") : prend > 0.3 ? F("bas", "triste", pe ? "triste" : "pince") : F("grand", "haut", pe ? "rire" : "o"), { plus: (L, sq) => { if (kE && T > e.donne - 0.35 && T <= e.prend) liasse(L, tr(mainDe(sq, "d"), [0, -0.05, 0.05], [PI, 0, 0])); } }, pe));
+  if (kE) { const ex = fen(T, e.c("s6p5") + 0.02, e.c("s6p5") + 0.2, e.donne - 0.6, e.donne - 0.3); pz = { ...pz, bg: mixM(pz.bg, G.quoi(-0.4), ex), bd: mixM(pz.bd, G.quoi(-0.4), ex), torse: 0.1 * ex - 0.02, tete: [0, mel(0, 0.12, prend), 0.08 * Math.sin(T * 14) * ex] }; pz = saisir(ENZO6, re, 1, pz, { d: [li[0] - 0.1, li[1], li[2] - 0.3] }, k01(T, e.donne - 0.3, e.donne + 0.12) * (1 - k01(T, e.prend + 0.1, e.prend + 0.45))); }
+  A.push(enzo(c, eP, p === "s6p2" ? m.ry : re, kE || p === "s6p3" ? plante(eP, re, 1, pz) : pz, p === "s6p2" ? F("plisse", "inquiet", "pince") : p === "s6p3" ? F("grand", "haut", "o") : prend > 0.3 ? F("bas", "triste", pe ? "triste" : "pince") : F("grand", "haut", pe ? "rire" : "o"), { plus: (L, sq) => { if (kE && T > e.donne - 0.35 && T <= e.prend) liasse(L, tr(mainDe(sq, "d"), [0, -0.05, 0.16], [PI / 2, 0, 0])); } }, pe));
   // au marché, au loin, la vie continue
   for (const [i, x, v, dt] of [[3, -7, 1.6, 0], [8, 8, -1.7, 1], [11, -3, 1.5, 1.6], [15, 4, -1.6, 0.5]]) A.push(marcheur(`m${i}`, i, [[x, v > 0 ? -18.6 : -20.8], [x + v * 14, v > 0 ? -18.6 : -20.8]], e.c("s6p2") - 1.5 - dt, Math.abs(v), T));
   return p === "s6p4" ? A.filter((x) => x.id !== "enzo") : A;
@@ -347,8 +347,8 @@ function s78(c: Ctx): ActeurM[] {
   // Inès sourit, puis comprend
   const ri = cap(INES7, [P8[0], 0, P8[2]]), pi = dit(d, T, 7, 0, 3) || dit(d, T, 7, 7, 9), cr = k01(T, e.crie - 0.08, e.crie + 0.08);
   {
-    const q: V3 = INES7, r = ri; let po: Pose = respire(debout(T, 2), T, 2);
-    if (p === "s7p1" || p === "s7p2") po = { ...respire(debout(TL, 2), TL, 2), bg: [-0.9, -0.35, -1.9], bd: [-0.9, -0.35, -1.9], tete: [0.05, 0.03, 0.12] };
+    const q: V3 = INES7, r = p === "s7p1" || p === "s7p2" ? 1.42 : ri; let po: Pose = respire(debout(T, 2), T, 2);
+    if (p === "s7p1" || p === "s7p2") po = { ...respire(debout(TL, 2), TL, 2), bg: [-0.9, -0.35, -1.9], bd: [-0.9, -0.35, -1.9], tete: [p === "s7p2" ? 0.12 : 0.6, 0, 0.1 + 0.03 * Math.sin(TL * 5)] };
     else if (p === "s7p3") po = { ...debout(e.coin, 2), bg: [-0.9, -0.35, -1.9], bd: [-0.9, -0.35, -1.9] };
     else if (p === "s8p1") po = { ...po, bg: [-0.9, -0.35, -1.9], bd: mixM([-0.9, -0.35, -1.9], [-1.9, -0.1, -0.5], k01(T, t2(d, 7, 1) - 0.1, t2(d, 7, 1) + 0.15)), tete: regarde(INES7, ri, 0.95, [P8[0], 3.5, P8[2]], 1) };
     else if (p === "s8p3" && T > e.panique + 0.45) { const x = k01(T, e.panique + 0.45, e.panique + 0.75); po = flechit(INES7, ri, 0.95, plante(INES7, ri, 0.95, { ...po, torse: 0.1 + 0.25 * x, bd: mixM([-1.95, -0.12, -0.1], [-2.5, 0.25, -1.9], x), bg: mixM([-2.5, 0.5, -0.6], [-2.5, 0.25, -1.9], x), tete: [0.4 * Math.sin((T - e.panique) * 4), 0.05, 0] }), 0.2 * x); }
@@ -369,7 +369,7 @@ function s78(c: Ctx): ActeurM[] {
   }
   const lun = p === "s7p1" || p === "s7p2" ? 1 : p === "s7p3" ? 1 - k01(T, e.baisse - 0.15, e.baisse + 0.1) : 0;
   const co = fen(T, e.coin - 0.03, e.coin + 0.05, e.coin + 0.42, e.coin + 0.52), an = fen(T, e.coin - 0.3, e.coin - 0.1, e.coin - 0.04, e.coin + 0.02);
-  A.push(enzo(c, q, r, po, p === "s7p1" || p === "s7p2" ? F("normal", "haut", "sourire", [0, 0], ["joues"]) : p === "s7p3" ? F("haut", "haut", pe ? "o" : "pince") : p === "s8p1" ? F("grand", "plat", "ferme") : F("grand", "haut", pe ? "rire" : "o"), { plus: et((L, sq) => { if (debt ? p === "s7p3" : true) solaires(L, sq, lun); }, dessus("degrade", { s: CANARD, g: 12, calme: 0.12, v: (_M, v) => {
+  A.push(enzo(c, q, r, po, p === "s7p1" || p === "s7p2" ? F("ferme", "haut", "sourire", [0, 0], ["joues"]) : p === "s7p3" ? F("haut", "haut", pe ? "o" : "pince") : p === "s8p1" ? F("grand", "plat", "ferme") : F("grand", "haut", pe ? "rire" : "o"), { plus: et((L, sq) => { if (debt ? p === "s7p3" : true) solaires(L, sq, lun); }, dessus("degrade", { s: CANARD, g: 12, calme: 0.12, v: (_M, v) => {
     const bas = p === "s8p2" ? k01(T, e.c("s8p2") + 0.25, e.c("s8p2") + 0.42) : 0;
     const fier: VieOiseau = { ...v, paupiere: 0.3, colere: 0, gonfle: 0.55, etire: [0, 0.06, 0.02], avance: 0.35 * Math.max(0, Math.sin(TL * 6)), lacet: 0.35 * Math.sin(TL * 2.2), tangage: -0.06, regard: [0, 0] };
     if (p === "s7p1" || (p === "s7p2" && T < e.coin + 0.56)) return { ...fier, lacet: fier.lacet * (1 - k01(T, e.coin - 0.5, e.coin - 0.25)), bec: co, etire: [0, 0.06 + 0.2 * co - 0.12 * an, 0.02 + 0.14 * co - 0.06 * an], paupiere: co > 0.3 ? 0 : 0.3, aileG: 0.55 * co, aileD: 0.55 * co, bat: Math.sin(T * 40) * co, gonfle: 0.55 + 0.4 * an };

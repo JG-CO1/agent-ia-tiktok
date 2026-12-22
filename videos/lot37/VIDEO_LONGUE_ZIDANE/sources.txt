@@ -1,0 +1,347 @@
+SOURCES — ZINÉDINE ZIDANE (vidéo longue, vies racontées en blocs n°7)
+==============================================================================
+
+Pages ouvertes et archivées le 2026-12-22. Chaque extrait a été comparé mot pour mot au texte de la page (scripts/sportifs/verif_sources.py).
+Aucune citation ni aucun dialogue inventés. Images : personnages en blocs, scènes reconstituées.
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Ses deux points faibles selon lui : la tête et le pied gauche
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Mon jeu de tête et mon pied gauche sont mes points faibles", regrettait-il pourtant à l'époque… »
+
+[00:06] Finale 1998 : deux buts de la tête
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « inscrivant de la tête - "mon point faible", disait-il - deux des trois buts tricolores. »
+
+[00:11] Finale de la Ligue des champions 2002 : volée du pied gauche, but décisif
+    Source [rma] : Zinedine Zidane - History and honours (Real Madrid, consultée le 22/12/2026)
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/zinedine-zidane
+    Extrait exact : « scoring the decisive goal against Bayer Leverkusen. Zidane masterly struck home a left-foot volley »
+
+CHAPITRE 1 : LA COUPE DU MONDE D'EN BAS
+------------------------------------------------------------------------------
+[00:23] Né le 23 juin 1972 à Marseille ; Zinédine Yazid Zidane ; parents venus d'Algérie
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « Zinedine Yazid Zidane was born on June 23, 1972, in Marseille, France. The son of Algerian immigrants »
+
+[00:30] Famille kabyle, cinq enfants, il est le dernier
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « avoue le cadet d'une famille kabyle de cinq enfants. »
+
+[00:36] La Castellane, le foot appris dans la rue
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « Zidane learned to play soccer in the streets of La Castellane, a rough section of Marseille. »
+
+[00:41] Une dizaine de copains, le geste répété jusqu'à ce qu'il soit parfait
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Nous étions une dizaine de potes, on s'entraînait à faire le geste qui sortait de l'ordinaire, celui qu'on montrerait aux autres quand il serait parfait." »
+
+[00:55] L'essentiel appris dans son quartier
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "C'est là que j'ai appris l'essentiel de ce que je sais faire" »
+
+[00:59] La Coupe du monde inventée dans le quartier
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Comme tous les enfants, dans le quartier on s'inventait notre Coupe du Monde. »
+
+[01:07] Repéré à 14 ans dans un stage de la fédération par Jean Varraud, recruteur de Cannes
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « 14-year-old Zidane was discovered at a French Football Federation training camp by AS Cannes recruiter Jean Varraud »
+
+[01:13] Ni le plus costaud ni le plus rapide ; il ne pensait qu'à dribbler ; ses pieds parlaient avec le ballon
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Ce n'était pas le plus costaud ni le plus rapide, et il ne pensait qu'à dribbler" »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Un, deux, trois, cinq, six joueurs. C'était sublime. Ses pieds parlaient avec le ballon !" »
+
+CHAPITRE 2 : LE SEAU ET L'ÉPONGE
+------------------------------------------------------------------------------
+[01:29] À Cannes à 15 ans ; tout le monde l'appelle Yazid
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « Zidane a 15 ans lorsqu'il atterrit à Cannes. »
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « tous ceux qui le côtoyaient l'appelaient ainsi »
+
+[01:35] Famille d'accueil, frites entre deux tranches de pain, le seul resté en contact
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "gentil gamin qui mangeait les frites du mercredi entre deux tranches de pain." »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Nous avons hébergé de nombreux gamins de Cannes, mais c'est le seul qui soit resté en contact avec nous. »
+
+[01:50] Il prend des coups, il les rend, nombreuses suspensions
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Il prend des coups, mais il les rend, ce qui lui vaut de nombreuses suspensions. »
+
+[01:59] Le conseil de Guy Lacombe
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Des coups, tu en prendras jusqu'à la fin de ta carrière. C'est la règle pour les joueurs aussi doués que toi. Si tu joues les justiciers, tu passeras ta vie sur la touche à regarder les autres" »
+    Remarque : Paraphrase annoncée comme telle dans la vidéo (« En gros, il lui explique »).
+
+[02:15] Le seau et l'éponge, dès le lendemain et pendant toute la période cannoise
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Dès le lendemain, et régulièrement pendant toute sa période cannoise, on verra le futur meilleur joueur du monde un seau et une éponge à la main après les matches… »
+
+[02:29] Premier match en première division en 1989, à 17 ans, contre Nantes ; premier but en 1991 contre Nantes
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « ses débuts en première division en 1989 face à Nantes à 17 ans, ni son premier but face au même adversaire en 1991 »
+    Remarque : Biography.com écrit qu'il marque dès son premier match ; FIFA.com, plus précis (adversaire et année), est suivi.
+
+CHAPITRE 3 : DEUX BUTS EN DEUX MINUTES
+------------------------------------------------------------------------------
+[02:40] Bordeaux en 1992 ; buts, roulettes, coups francs
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « il quitte Cannes pour Bordeaux en 1992 »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Celui du terrain enchaîne buts, roulettes et coups francs millimétrés »
+
+[02:51] Le jongle du talon dans le vestiaire, raconté par Rolland Courbis
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « il s'est amusé à jongler, comme ça, en plein milieu de la bousculade, juste avec le talon »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « J'aurais pu passer la nuit à le regarder." »
+
+[03:03] Première sélection en 1994 à Bordeaux, menée 0-2 par la République tchèque, deux buts en deux minutes (tête et gauche)
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Alors que son équipe est menée 0-2 par la République tchèque, Aimé Jacquet lance Zizou , dans son jardin bordelais. En deux minutes, il inscrit deux superbes buts, d'une tête puissante et une frappe du gauche imparable après une feinte, et évite la défaite française. »
+
+[03:27] Lob du gauche de 40 mètres contre le Betis Séville ; Milan battu 3-0 après un 0-2 ; finale perdue contre le Bayern
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « un lob instantané du gauche de 40 mètres contre le Betis Séville en huitième de finale, ou un quart de finale retour d'anthologie face au grand AC Milan, remporté 3-0 après avoir perdu la première manche 0-2. Les Girondins s'inclinent en finale face au Bayern Munich »
+
+[03:47] Juventus en 1996, sur le conseil de Michel Platini
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « Zidane transferred to Juventus F.C. in Italy's prestigious Series A League in 1996. »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Zidane gagne un transfert à la Juventus, conseillé au staff bianconero par un certain Platini. »
+
+CHAPITRE 4 : LA TÊTE
+------------------------------------------------------------------------------
+[03:55] Préparation physique très dure ; comparaison avec Platini ; conseils de Marcello Lippi
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « La préparation physique est quasiment insurmontable pour un Zidane encore frêle »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Mais je lui ai toujours dit d'être tranquille, de jouer comme il savait le faire »
+
+[04:08] Champion d'Italie en 1997 et 1998
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « remporte deux scudetti (1997, 1998) »
+
+[04:10] Le ballon dans un quartier à 23 h, avec des amis
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « "Quand je sortais du restaurant vers 23h00, je voyais Zidane jouer au ballon avec des gens dans un quartier où il avait des amis algériens" »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Il me répondait : ‘Ça me fait plaisir de jouer avec mes amis’. »
+
+[04:22] Coupe du monde 1998 en France, numéro 10 ; exclusion au premier tour
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « propriétaire incontesté du numéro 10 »
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Exclu pour une mauvaise réaction contre l'Arabie Saoudite en phase de groupes »
+    Remarque : L'exclusion est dite en une phrase, sans détail ni jugement.
+
+[04:30] Finale du 12 juillet 1998 au Stade de France, 80 000 personnes, contre le Brésil tenant du titre
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « le 12 juillet 1998, lors de la finale de la Coupe du Monde de la FIFA »
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « The atmosphere inside the Stade de France was electric, and the majority of the 80,000 in attendance »
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « The holders versus the hosts »
+
+[04:38] 27e minute : corner, tête, but
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « There would, however, be no let-up for Brazil on 27 minutes. Emmanuel Petit whipped in an inswinging corner and Zidane rose above Leonardo to power a downward header into the back of the net from six yards. »
+
+[04:45] Juste avant la mi-temps : corner, tête, 2-0
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « Les Bleus punished this defect on the stroke of half-time. Youri Djorkaeff curled it in right-footed and Zidane, who had never been renowned for scoring headers, powered home his second of the game to make it 2-0. »
+
+[04:50] Ce qu'il dit de son jeu de tête après la finale
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « I've never been very good with my head, but thankfully I managed to get it right – twice." »
+
+[04:56] Petit marque le troisième but, 3-0, première étoile
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « slide the ball across Taffarel and into the bottom corner to seal a 3-0 victory. »
+    Source [fin] : Zidane heads France to the heavens (FIFA.com, consultée le 22/12/2026)
+    URL : https://inside.fifa.com/news/zidane-heads-france-the-heavens-2134354
+    Extrait exact : « Les Bleus had finally become the seventh team to lift the Trophy. »
+
+[05:02] Près de 23 millions de téléspectateurs
+    Source [rev] : The day France's World Cup dream came true (FIFA.com, 11/07/2018)
+    URL : https://inside.fifa.com/tournaments/mens/worldcup/2018russia/news/the-day-frances-world-cup-dream-came-true-2985189
+    Extrait exact : « almost 23 million people watching the match on TV »
+
+[05:07] Il pense à la Coupe du monde du quartier et dit représenter ses copains
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Celui du temps où avec les copains du quartier, on se faisait notre Coupe du Monde à nous. Quelque part, je les représente." »
+
+[05:13] Ballon d'or 1998
+    Source [rma] : Zinedine Zidane - History and honours (Real Madrid, consultée le 22/12/2026)
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/zinedine-zidane
+    Extrait exact : « where he won the Ballon d'Or in 1998 »
+
+[05:15] Champion d'Europe 2000 contre l'Italie
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « culminated with a 2-1 win over Italy for the European Championship »
+
+CHAPITRE 5 : LE PIED GAUCHE
+------------------------------------------------------------------------------
+[05:24] Finales de la Ligue des champions perdues en 1997 et 1998
+    Source [cin] : Zidane's five memorable Champions League moments (FIFA.com, 2017)
+    URL : https://inside.fifa.com/tournaments/mens/clubworldcup/uae2017/news/zidane-s-five-memorable-champions-league-moments-2891556
+    Extrait exact : « Borussia Dortmund 3-1 Juventus (28 May, Olympiastadion,Munich) »
+    Source [cin] : Zidane's five memorable Champions League moments (FIFA.com, 2017)
+    URL : https://inside.fifa.com/tournaments/mens/clubworldcup/uae2017/news/zidane-s-five-memorable-champions-league-moments-2891556
+    Extrait exact : « Juventus 0-1 Real Madrid (20 May, Amsterdam ArenA, Amsterdam) »
+
+[05:31] Real Madrid en 2001, transfert le plus cher du monde à ce moment-là
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « In 2001, Zidane signed with Spanish club Real Madrid for a world-record transfer fee of more than $66 million. »
+
+[05:37] Ce qu'il dit à sa présentation
+    Source [rma] : Zinedine Zidane - History and honours (Real Madrid, consultée le 22/12/2026)
+    URL : https://www.realmadrid.com/en-US/the-club/history/football-legends/zinedine-zidane
+    Extrait exact : « "I wanted to win the European Cup and I wanted to win it with Real Madrid", he declared during his official presentation as a Madrid player. »
+
+[05:44] Finale du 15 mai 2002 à Glasgow, un partout, but à la 44e minute
+    Source [nov] : We won La Novena 23 years ago (Real Madrid, 15/05/2025)
+    URL : https://www.realmadrid.com/en-US/news/club/latest-news/la-novena-cumple-23-anos-15-05-2025
+    Extrait exact : « Glasgow's Hampden Park hosted the Champions League final between Real Madrid and Bayer Leverkusen. It was on 15 May 2002 »
+    Source [nov] : We won La Novena 23 years ago (Real Madrid, 15/05/2025)
+    URL : https://www.realmadrid.com/en-US/news/club/latest-news/la-novena-cumple-23-anos-15-05-2025
+    Extrait exact : « 1-0 (min. 9): Raúl 1-1 (min. 14): Lucio 2-1 (min. 44): Zidane »
+
+[05:54] Le centre en cloche de Roberto Carlos, la volée du gauche dans la lucarne
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Sur un centre en cloche improbable de Roberto Carlos, le ballon arrive sur son pied gauche - son mauvais, paraît-il - qui expédie une volée magistrale dans la lucarne. »
+    Source [nov] : We won La Novena 23 years ago (Real Madrid, 15/05/2025)
+    URL : https://www.realmadrid.com/en-US/news/club/latest-news/la-novena-cumple-23-anos-15-05-2025
+    Extrait exact : « Roberto Carlos sent in a curling cross from the left wing to the edge of the area »
+
+[06:12] Les arrêts de Casillas en fin de match
+    Source [nov] : We won La Novena 23 years ago (Real Madrid, 15/05/2025)
+    URL : https://www.realmadrid.com/en-US/news/club/latest-news/la-novena-cumple-23-anos-15-05-2025
+    Extrait exact : « In the final stages, the Germans had several clear chances to equalise, but the Real Madrid legend managed to save them all »
+
+[06:20] Plus beau but de l'histoire de la Ligue des champions pour France Football (2020)
+    Source [nov] : We won La Novena 23 years ago (Real Madrid, 15/05/2025)
+    URL : https://www.realmadrid.com/en-US/news/club/latest-news/la-novena-cumple-23-anos-15-05-2025
+    Extrait exact : « In 2020, France Football magazine selected this goal as the most beautiful in the history of the Champions League »
+
+[06:32] Joueur de l'année de la FIFA en 1998, 2000 et 2003
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « trois titres de Joueur de l'Année de la FIFA (1998, 2000 et 2003) »
+
+CHAPITRE 6 : REPARTIR DE ZÉRO
+------------------------------------------------------------------------------
+[06:41] Adieux au stade Santiago Bernabéu : 80 000 maillots, « Merci pour ta magie », but de la tête
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « au stade Santiago Bernabeu : un but de la tête, une victoire, 80 000 spectateurs portant le maillot de Zidane et brandissant une pancarte "Merci pour ta magie." »
+
+[06:52] Finale 2006 : penalty en Panenka, carton rouge après une provocation, défaite aux tirs au but, dernier match
+    Source [eto] : Zidane, étoile d'or dans le ciel Bleu (FIFA.com, 23/06/2020)
+    URL : https://inside.fifa.com/fr/news/zidane-etoile-d-or-dans-le-ciel-bleu
+    Extrait exact : « Un coup de génie pour tromper Gianluigi Buffon par une Panenka sur penalty, et un carton rouge pour avoir répondu à la provocation du défenseur »
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « France subsequently lost on penalty kicks »
+    Remarque : Dit en une phrase, sans nommer l'adversaire ni montrer le geste (règles d'honneur : aucune polémique).
+
+[07:14] Il retrouve Guy Lacombe dans sa formation d'entraîneur, près de 30 ans après
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « En charge de la formation des cadres techniques à la Fédération Française de Football, il l'a retrouvé parmi ses élèves, dans son cursus pour devenir entraîneur »
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « il y a près de 30 ans »
+
+[07:21] L'humilité de démarrer de zéro
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « Zidane a su avoir l'humilité de démarrer de zéro. »
+
+[07:22] Adjoint, puis équipe réserve à partir de l'été 2014, puis équipe première en janvier 2016
+    Source [lac] : Lacombe, de Yazid le joueur à Zizou l'entraîneur (FIFA.com, 15/12/2016)
+    URL : https://inside.fifa.com/fr/news/lacombe-de-yazid-le-joueur-a-zizou-l-entraineur-2860306
+    Extrait exact : « Entraîneur de l'équipe réserve du Real Madrid à partir de l'été 2014, Zidane succède à Rafael Benitez sur le banc merengue en janvier 2016. »
+
+[07:29] Ligue des champions gagnée après cinq mois
+    Source [liz] : Lizarazu: Zidane does nothing piecemeal (FIFA.com, janvier 2017)
+    URL : https://inside.fifa.com/news/lizarazu-zidane-does-nothing-piecemeal-2862402
+    Extrait exact : « Zizou won the Champions League after five months »
+
+[07:36] Premier entraîneur à gagner trois Ligues des champions d'affilée
+    Source [bio] : Zinedine Zidane (Biography.com, mise à jour le 02/10/2019)
+    URL : https://www.biography.com/athletes/zinedine-zidane
+    Extrait exact : « becoming the first manager to win two and then three consecutive Champions League titles »
+
+[07:39] Sélectionneur de l'équipe de France le 28 juillet 2026
+    Source [oly] : Zinedine Zidane named France men's football head coach (Olympics.com, lue dans l'extrait du moteur de recherche le 22/12/2026 : le site a répondu « 503 » à l'ouverture directe)
+    URL : https://www.olympics.com/en/news/zinedine-zidane-france-football-coach-player-manager-career-numbres
+    Extrait exact : « was named as the new men's national team manager on Tuesday (28 July). »
+    Remarque : Annonce reprise le même jour par FIFA.com, France 24, Al Jazeera et ESPN (titres vus dans les résultats de recherche).
+
+[07:45] Offres de clubs refusées pour l'équipe de France
+    Source [oly] : Zinedine Zidane named France men's football head coach (Olympics.com, lue dans l'extrait du moteur de recherche le 22/12/2026 : le site a répondu « 503 » à l'ouverture directe)
+    URL : https://www.olympics.com/en/news/zinedine-zidane-france-football-coach-player-manager-career-numbres
+    Extrait exact : « he received offers to return to club management, and he turned them all down because of the France national team »
+
+[07:48] « Un rêve qui se réalise »
+    Source [oly] : Zinedine Zidane named France men's football head coach (Olympics.com, lue dans l'extrait du moteur de recherche le 22/12/2026 : le site a répondu « 503 » à l'ouverture directe)
+    URL : https://www.olympics.com/en/news/zinedine-zidane-france-football-coach-player-manager-career-numbres
+    Extrait exact : « "Today, in a way, it's a dream come true," »
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- Aucune citation inventée : les paroles rapportées sont des paraphrases de propos publiés, annoncées comme telles.
+- Aucun visage réaliste, aucun logo, aucun écusson, aucune photo, aucun extrait : maillots de couleurs, personnages en blocs.
+- Les deux cartons rouges sont dits en une phrase, sans détail, sans nommer l'adversaire et sans montrer le geste.
+- Le but du 15 mai 2002 est donné à la 44e ou à la 45e minute selon les pages : la vidéo dit « à la fin de la première mi-temps ».

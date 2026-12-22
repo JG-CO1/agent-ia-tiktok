@@ -29,8 +29,8 @@ export const salle = memoLieu(() => {
   // plafond : poutres et tuyaux (aucun plafond plein : la lumière entre)
   for (const z of [-3.4, -0.4, 2.6, 5.6]) bx(L, [0, H - 0.1, z], [13.2, 0.3, 0.26], "#5A4632", "bois", undefined, null, undefined, false);
   tube(L, [-6.5, 4.9, -4.6], [6.5, 4.9, -4.6], 0.14, "#8A8E92", "metal");
-  // vitres dépolies des hautes fenêtres : le dehors, très clair
-  for (const z of [2.9, -1.3]) { bx(L, [-6.72, 3.35, z], [0.03, 2.3, 2.2], "#F4F0E0", "lum", undefined, null, 1.7, false); for (let i = 1; i < 4; i++) bx(L, [-6.6, 3.35, z - 1.1 + i * 0.55], [0.12, 2.3, 0.06], "#4A4A50", "metal", undefined, null, undefined, false); for (const y of [2.95, 3.75]) bx(L, [-6.6, y, z], [0.12, 0.06, 2.2], "#4A4A50", "metal", undefined, null, undefined, false); }
+  // montants des hautes fenêtres (les vitres, dont la couleur suit l'heure, sont dans `vitres`)
+  for (const z of [2.9, -1.3]) { for (let i = 1; i < 4; i++) bx(L, [-6.6, 3.35, z - 1.1 + i * 0.55], [0.12, 2.3, 0.06], "#4A4A50", "metal", undefined, null, undefined, false); for (const y of [2.95, 3.75]) bx(L, [-6.6, y, z], [0.12, 0.06, 2.2], "#4A4A50", "metal", undefined, null, undefined, false); }
   ring(L, RINGLET.c, { r: RINGLET.r, h: RINGLET.h, tapis: "#C4BCA6", jupe: "#6A2A2A", coins: ["#A8242C", "#E8E0D0", "#23418E", "#E8E0D0"] });
   // sol usé, scotch, corde à sauter, seau, serviette, haltères, banc, médecine-ball
   for (const [x, z, a, l] of [[-3.8, -1.2, 0, 2.2], [-3.8, 0.3, 0.03, 2.2], [-4.9, -0.45, PI / 2, 1.5], [-2.7, -0.45, PI / 2, 1.5]]) bx(L, [x, 0.006, z], [l, 0.01, 0.07], "#E8DCB4", "mat", [0, a, 0], null, undefined, false);
@@ -46,6 +46,8 @@ export const salle = memoLieu(() => {
   const m: V3 = [(MIROIR.x0 + MIROIR.x1) / 2, (MIROIR.y0 + MIROIR.y1) / 2, SZ + 0.03]; bx(L, m, [MIROIR.x1 - MIROIR.x0, MIROIR.y1 - MIROIR.y0, 0.02], "#CFE0E8", "verre", undefined, null, undefined, "miroir");
   return L;
 });
+/** Vitres dépolies des hautes fenêtres : jour, soir orangé, matin doré. */
+export function vitres(L: ListeO, c: string, lum: number): void { for (const z of [2.9, -1.3]) bx(L, [-6.72, 3.35, z], [0.03, 2.3, 2.2], c, "lum", undefined, null, lum, false); }
 // ------------------------------------------------------------------ Ce qu'on voit DANS le miroir
 /** Image d'une liste dans le plan du miroir (z → 2·SZ − z) : chaque bloc est symétrique, sa réflexion reste donc une vraie rotation. */
 export function reflet(src: ListeO): ListeO {
