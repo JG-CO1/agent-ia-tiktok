@@ -1,0 +1,298 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "phrases",
+  "episode": "humour-phrases",
+  "id": "humour-phrases",
+  "titre": "DANS MA VILLE, PERSONNE NE FINIT JAMAIS SES PHRASES… SAUF MOI",
+  "publication": {
+    "titre": "Dans ma ville, personne ne finit jamais ses phrases… sauf moi 😂",
+    "bio": [
+      "Dans ma ville, personne ne finit jamais ses phrases : le boulanger, ma tante, mon amoureux… et moi je deviens folle 🤯",
+      "« Attention au… » Au QUOI ? 😂 Regarde bien le décor derrière moi, il se passe quelque chose à chaque fois que…"
+    ],
+    "question": "Et toi, la phrase que tu ne finis jamais, c'est…",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Sketch",
+      "#Absurde",
+      "#Phrase",
+      "#SaufMoi"
+    ]
+  },
+  "twist": "À POINT-DE-SUSPENSION, personne ne finit ses phrases, sauf Margot (l'héroïne). « Attention au… » : elle tombe dans une bouche d'eau. Le boulanger Gontran : « Surtout, ne la mangez jamais avec… Bonne journée ! » ; tatie Huguette : « Le secret de ma tarte, c'est de ne jamais… » BOUM ; Steeve, l'amoureux : « Je voulais te dire que je… Voilà. Ça fait du bien. » ; au cinéma on joue « Le Retour du ». INDICE VISIBLE : à chaque phrase que Margot termine, un élément du décor disparaît derrière elle dans un petit « pouf ». Elle craque : « Sujet ! Verbe ! Complément ! POINT ! » (quatre poufs). Révélation : Gontran, à contrecœur, finit sa phrase : « À chaque phrase finie, un bâtiment disparaît. » POUF, sa boulangerie disparaît. Margot se retourne : la ville est un champ vide. « Donc depuis le début, c'est moi qui… » Applaudissements : elle n'a pas fini sa phrase ! La question finale n'est pas finie non plus. Aucun humour d'autorité.",
+  "cloture": "Et toi, la phrase que tu ne finis jamais, c'est…",
+  "queue": 1.3,
+  "mots_jaunes": [
+    "phrases",
+    "baguette",
+    "tarte",
+    "Steeve",
+    "ville"
+  ],
+  "mots_rouges": [
+    "STOP",
+    "POINT",
+    "TROU",
+    "QUOI",
+    "disparaît"
+  ],
+  "voix_persos": {
+    "margot": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "gontran": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "huguette": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.1,
+      "stabilite": 0.4,
+      "style": 0.6
+    },
+    "steeve": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.08,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.12,
+  "habillage": {
+    "accroche": {
+      "haut": "DANS MA VILLE, PERSONNE",
+      "regle": "NE FINIT SES PHRASES…",
+      "rouge": [
+        "PHRASES…"
+      ],
+      "jusqua": {
+        "scene": 2,
+        "mot": 0
+      }
+    },
+    "lieu": {
+      "nom": "POINT-DE-SUSPENSION",
+      "sous_titre": "ici, on ne finit jamais ses…"
+    },
+    "sous_titres": "groupes",
+    "punch": true,
+    "mots_geants": [
+      "TROU",
+      "STOP",
+      "POINT"
+    ],
+    "effets": [],
+    "jours": []
+  },
+  "scenes": [
+    {
+      "titre": "Attention",
+      "texte": "Margot ! Attention au… Au quoi ? Au TROU, Gontran ! Au trou !",
+      "repliques": [
+        {
+          "qui": "gontran",
+          "texte": "Margot ! Attention au…",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "margot",
+          "texte": "Au quoi ?",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "margot",
+          "texte": "Au TROU, Gontran ! Au trou !",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Sauf moi",
+      "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Et tout le monde trouve ça normal. Sauf moi.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Et tout le monde trouve ça normal. Sauf moi.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La baguette",
+      "texte": "Et voilà votre baguette ! Surtout, ne la mangez jamais avec… Avec quoi ? Bonne journée ! AVEC QUOI, GONTRAN ?",
+      "repliques": [
+        {
+          "qui": "gontran",
+          "texte": "Et voilà votre baguette ! Surtout, ne la mangez jamais avec…",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "margot",
+          "texte": "Avec quoi ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "gontran",
+          "texte": "Bonne journée !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "margot",
+          "texte": "AVEC QUOI, GONTRAN ?",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "La tarte",
+      "texte": "Le secret de ma tarte, ma chérie, c'est de ne jamais, jamais… Jamais quoi, tatie Huguette ? Ah oui. Jamais ça.",
+      "repliques": [
+        {
+          "qui": "huguette",
+          "texte": "Le secret de ma tarte, ma chérie, c'est de ne jamais, jamais…",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "margot",
+          "texte": "Jamais quoi, tatie Huguette ?",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "huguette",
+          "texte": "Ah oui. Jamais ça.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Steeve",
+      "texte": "Margot… depuis le premier jour, je voulais te dire que je… Oui, Steeve ? Voilà. Ça fait du bien. QU'EST-CE QUI FAIT DU BIEN, STEEVE ?",
+      "repliques": [
+        {
+          "qui": "steeve",
+          "texte": "Margot… depuis le premier jour, je voulais te dire que je…",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "margot",
+          "texte": "Oui, Steeve ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "steeve",
+          "texte": "Voilà. Ça fait du bien.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "margot",
+          "texte": "QU'EST-CE QUI FAIT DU BIEN, STEEVE ?",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Partout",
+      "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est. Même mon docteur m'a dit : rassurez-vous, vous avez juste.",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est. Même mon docteur m'a dit : rassurez-vous, vous avez juste.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le craquage",
+      "texte": "STOP ! Finissez vos phrases ! Sujet ! Verbe ! Complément ! POINT ! Elle a raison, on devrait… Oui, tous ensemble, on pourrait… AAAAAAH !",
+      "repliques": [
+        {
+          "qui": "margot",
+          "texte": "STOP ! Finissez vos phrases ! Sujet ! Verbe ! Complément ! POINT !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "huguette",
+          "texte": "Elle a raison, on devrait…",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "steeve",
+          "texte": "Oui, tous ensemble, on pourrait…",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "margot",
+          "texte": "AAAAAAH !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "La vérité",
+      "texte": "Bon. Margot. À chaque phrase finie, un bâtiment disparaît. … Ma boulangerie. Attendez. Il y avait une piscine, ici. Un cinéma. Des gens ! Donc depuis le début, c'est moi qui…",
+      "repliques": [
+        {
+          "qui": "gontran",
+          "texte": "Bon. Margot. À chaque phrase finie, un bâtiment disparaît.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "gontran",
+          "texte": "… Ma boulangerie.",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "margot",
+          "texte": "Attendez. Il y avait une piscine, ici. Un cinéma. Des gens ! Donc depuis le début, c'est moi qui…",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Bravo",
+      "texte": "Elle l'a fait ! Elle n'a pas fini ! Bravo, Margot ! On est tellement… Margot, je t'… Moi aussi, je… Et toi, la phrase que tu ne finis jamais, c'est…",
+      "repliques": [
+        {
+          "qui": "huguette",
+          "texte": "Elle l'a fait ! Elle n'a pas fini !",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "gontran",
+          "texte": "Bravo, Margot ! On est tellement…",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "steeve",
+          "texte": "Margot, je t'…",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "margot",
+          "texte": "Moi aussi, je…",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "margot",
+          "texte": "Et toi, la phrase que tu ne finis jamais, c'est…",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+ "titre": "Dans ma ville, personne ne finit jamais ses phrases… sauf moi 😂",
+ "duree_s": 88,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 198,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Attention",
+   "debut_s": 0,
+   "fin_s": 5.89,
+   "texte": "Margot ! Attention au… Au quoi ? Au TROU, Gontran ! Au trou !",
+   "repliques": [
+    {
+     "qui": "gontran",
+     "texte": "Margot ! Attention au…",
+     "debut_s": 0.09,
+     "fin_s": 2.04
+    },
+    {
+     "qui": "margot",
+     "texte": "Au quoi ?",
+     "debut_s": 1.94,
+     "fin_s": 2.89
+    },
+    {
+     "qui": "margot",
+     "texte": "Au TROU, Gontran ! Au trou !",
+     "debut_s": 3.55,
+     "fin_s": 5.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 1.88,
+     "image": "« Margot ! Attention au… » Gontran agite les bras ; Margot marche vers nous sans regarder ; le trou d'eau au premier plan"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 1.88,
+     "duree_s": 1.61,
+     "image": "« Au quoi ? » Contrechamp : elle recule d'un pas de trop… SPLASH"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 3.49,
+     "duree_s": 1.33,
+     "image": "« Au TROU, Gontran ! » La tête ressort, un canard de bain dessus"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 4.82,
+     "duree_s": 1.01,
+     "image": "« Au trou ! » De côté : Margot dans l'eau, Gontran penaud"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Sauf moi",
+   "debut_s": 5.89,
+   "fin_s": 11.6,
+   "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Et tout le monde trouve ça normal. Sauf moi.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Dans ma ville, personne ne finit ses phrases. Jamais. Et tout le monde trouve ça normal. Sauf moi.",
+     "debut_s": 5.89,
+     "fin_s": 11.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 5.83,
+     "duree_s": 3.21,
+     "image": "« Dans ma ville, personne ne finit ses phrases. Jamais. » Margot trempée, la place ; derrière, premier pouf (l'arbre)"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 9.04,
+     "duree_s": 1.64,
+     "image": "« Et tout le monde trouve ça normal. » Pouf : le lampadaire"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 10.68,
+     "duree_s": 0.86,
+     "image": "« Sauf moi. » Margot, le pouce vers elle ; pouf : la statue, l'arbre orange"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La baguette",
+   "debut_s": 11.6,
+   "fin_s": 18.7,
+   "texte": "Et voilà votre baguette ! Surtout, ne la mangez jamais avec… Avec quoi ? Bonne journée ! AVEC QUOI, GONTRAN ?",
+   "repliques": [
+    {
+     "qui": "gontran",
+     "texte": "Et voilà votre baguette ! Surtout, ne la mangez jamais avec…",
+     "debut_s": 11.6,
+     "fin_s": 15.27
+    },
+    {
+     "qui": "margot",
+     "texte": "Avec quoi ?",
+     "debut_s": 15.23,
+     "fin_s": 16.25
+    },
+    {
+     "qui": "gontran",
+     "texte": "Bonne journée !",
+     "debut_s": 16.16,
+     "fin_s": 17.19
+    },
+    {
+     "qui": "margot",
+     "texte": "AVEC QUOI, GONTRAN ?",
+     "debut_s": 17.06,
+     "fin_s": 18.58
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 11.54,
+     "duree_s": 1.26,
+     "image": "« Et voilà votre baguette ! » Devant la BOULANGE"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 12.8,
+     "duree_s": 2.36,
+     "image": "« Surtout, ne la mangez jamais avec… » Gontran, le doigt levé ; la bulle « … » tombe"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 15.17,
+     "duree_s": 0.94,
+     "image": "« Avec quoi ? » Margot, la baguette en main"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 16.1,
+     "duree_s": 0.89,
+     "image": "« Bonne journée ! » Elle croque… BOING"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 17,
+     "duree_s": 1.64,
+     "image": "« AVEC QUOI, GONTRAN ? » Cheveux triplés, joues bleues ; pouf : le COIFFEUR"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La tarte",
+   "debut_s": 18.7,
+   "fin_s": 27.86,
+   "texte": "Le secret de ma tarte, ma chérie, c'est de ne jamais, jamais… Jamais quoi, tatie Huguette ? Ah oui. Jamais ça.",
+   "repliques": [
+    {
+     "qui": "huguette",
+     "texte": "Le secret de ma tarte, ma chérie, c'est de ne jamais, jamais…",
+     "debut_s": 18.7,
+     "fin_s": 23.08
+    },
+    {
+     "qui": "margot",
+     "texte": "Jamais quoi, tatie Huguette ?",
+     "debut_s": 22.99,
+     "fin_s": 25.02
+    },
+    {
+     "qui": "huguette",
+     "texte": "Ah oui. Jamais ça.",
+     "debut_s": 25.6,
+     "fin_s": 27.7
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 18.64,
+     "duree_s": 2.05,
+     "image": "« Le secret de ma tarte, ma chérie… » La cuisine-terrasse de tatie Huguette"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 20.69,
+     "duree_s": 2.25,
+     "image": "« …c'est de ne jamais, jamais… » Huguette, tarte en mains ; la bulle"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 22.93,
+     "duree_s": 2.61,
+     "image": "« Jamais quoi, tatie Huguette ? » Elle claque la porte du four… BOUM"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 25.54,
+     "duree_s": 1.07,
+     "image": "« Ah oui. » Noires de suie, les yeux qui clignent ; pouf : la maison violette"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 26.61,
+     "duree_s": 1.19,
+     "image": "« Jamais ça. » Contre-plongée ; pouf : le clocher"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Steeve",
+   "debut_s": 27.86,
+   "fin_s": 36.91,
+   "texte": "Margot… depuis le premier jour, je voulais te dire que je… Oui, Steeve ? Voilà. Ça fait du bien. QU'EST-CE QUI FAIT DU BIEN, STEEVE ?",
+   "repliques": [
+    {
+     "qui": "steeve",
+     "texte": "Margot… depuis le premier jour, je voulais te dire que je…",
+     "debut_s": 27.86,
+     "fin_s": 31.67
+    },
+    {
+     "qui": "margot",
+     "texte": "Oui, Steeve ?",
+     "debut_s": 31.79,
+     "fin_s": 33.03
+    },
+    {
+     "qui": "steeve",
+     "texte": "Voilà. Ça fait du bien.",
+     "debut_s": 33.24,
+     "fin_s": 35.19
+    },
+    {
+     "qui": "margot",
+     "texte": "QU'EST-CE QUI FAIT DU BIEN, STEEVE ?",
+     "debut_s": 35.06,
+     "fin_s": 36.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 27.8,
+     "duree_s": 2.07,
+     "image": "« Margot… depuis le premier jour… » Steeve à genoux, violon, pétales, fontaine en trois points"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 29.87,
+     "duree_s": 1.86,
+     "image": "« …je voulais te dire que je… » Steeve ; la bulle"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 31.73,
+     "duree_s": 1.45,
+     "image": "« Oui, Steeve ? » Margot, des cœurs dans les yeux (gros plan) ; pouf : le banc-virgule"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 33.18,
+     "duree_s": 1.82,
+     "image": "« Voilà. Ça fait du bien. » Il se relève, soulagé, et s'en va ; poufs : le violoniste, la fontaine"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 35,
+     "duree_s": 1.86,
+     "image": "« QU'EST-CE QUI FAIT DU BIEN, STEEVE ? » Margot, des pétales sur la tête ; pouf : la PHARMA"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Partout",
+   "debut_s": 36.91,
+   "fin_s": 50.01,
+   "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est. Même mon docteur m'a dit : rassurez-vous, vous avez juste.",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "Au cinéma, ils jouent : Le Retour du. Sur le pont, un panneau dit : Danger, ne pas. Et mon roman policier finit par : l'assassin, c'est. Même mon docteur m'a dit : rassurez-vous, vous avez juste.",
+     "debut_s": 36.91,
+     "fin_s": 50.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 36.85,
+     "duree_s": 1.57,
+     "image": "« Au cinéma, ils jouent… » Margot sous la marquise"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 38.43,
+     "duree_s": 1.29,
+     "image": "« …Le Retour du. » L'affiche inachevée"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 39.71,
+     "duree_s": 1.79,
+     "image": "« Sur le pont, un panneau dit… » Le pont coupé en deux"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 41.5,
+     "duree_s": 1.61,
+     "image": "« Danger, ne pas. » Un passant, le pied au-dessus du vide"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 43.1,
+     "duree_s": 1.94,
+     "image": "« Et mon roman policier finit par… » Margot lit sur le banc-virgule"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 45.04,
+     "duree_s": 1.56,
+     "image": "« …l'assassin, c'est. » La dernière page (gros plan)"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 46.6,
+     "duree_s": 1.44,
+     "image": "« Même mon docteur m'a dit… » Il lui tapote l'épaule, la radio à la main"
+    },
+    {
+     "id": "s5p8",
+     "debut_s": 48.04,
+     "duree_s": 1.91,
+     "image": "« Rassurez-vous, vous avez juste. » Et il s'en va"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le craquage",
+   "debut_s": 50.01,
+   "fin_s": 61.82,
+   "texte": "STOP ! Finissez vos phrases ! Sujet ! Verbe ! Complément ! POINT ! Elle a raison, on devrait… Oui, tous ensemble, on pourrait… AAAAAAH !",
+   "repliques": [
+    {
+     "qui": "margot",
+     "texte": "STOP ! Finissez vos phrases ! Sujet ! Verbe ! Complément ! POINT !",
+     "debut_s": 50.01,
+     "fin_s": 54.89
+    },
+    {
+     "qui": "huguette",
+     "texte": "Elle a raison, on devrait…",
+     "debut_s": 55.03,
+     "fin_s": 57.34
+    },
+    {
+     "qui": "steeve",
+     "texte": "Oui, tous ensemble, on pourrait…",
+     "debut_s": 57.24,
+     "fin_s": 59.76
+    },
+    {
+     "qui": "margot",
+     "texte": "AAAAAAH !",
+     "debut_s": 59.66,
+     "fin_s": 61.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 49.95,
+     "duree_s": 0.81,
+     "image": "« STOP ! » Bras en croix ; pouf : la piscine"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 50.76,
+     "duree_s": 1.17,
+     "image": "« Finissez vos phrases ! » Tous les quatre ; pouf : une tour"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 51.93,
+     "duree_s": 0.81,
+     "image": "« Sujet ! » Le poing dans la paume : le CINÉMA s'évapore"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 52.74,
+     "duree_s": 1.48,
+     "image": "« Verbe ! Complément ! » Deux tours, l'une après l'autre"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 54.21,
+     "duree_s": 0.76,
+     "image": "« POINT ! » Le cabinet du DOCTE disparaît"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 54.97,
+     "duree_s": 2.21,
+     "image": "« Elle a raison, on devrait… » Huguette ; la bulle"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 57.18,
+     "duree_s": 2.42,
+     "image": "« Oui, tous ensemble, on pourrait… » Steeve ; la bulle"
+    },
+    {
+     "id": "s6p8",
+     "debut_s": 59.6,
+     "duree_s": 2.16,
+     "image": "« AAAAAAH ! » Contre-plongée sur ciel : le hurlement (gros plan)"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "La vérité",
+   "debut_s": 61.82,
+   "fin_s": 74.94,
+   "texte": "Bon. Margot. À chaque phrase finie, un bâtiment disparaît. … Ma boulangerie. Attendez. Il y avait une piscine, ici. Un cinéma. Des gens ! Donc depuis le début, c'est moi qui…",
+   "repliques": [
+    {
+     "qui": "gontran",
+     "texte": "Bon. Margot. À chaque phrase finie, un bâtiment disparaît.",
+     "debut_s": 61.82,
+     "fin_s": 65.77
+    },
+    {
+     "qui": "gontran",
+     "texte": "… Ma boulangerie.",
+     "debut_s": 66.44,
+     "fin_s": 67.68
+    },
+    {
+     "qui": "margot",
+     "texte": "Attendez. Il y avait une piscine, ici. Un cinéma. Des gens ! Donc depuis le début, c'est moi qui…",
+     "debut_s": 68.26,
+     "fin_s": 74.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 61.76,
+     "duree_s": 1.43,
+     "image": "« Bon. Margot. » Gontran, à contrecœur, devant sa boulangerie"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 63.18,
+     "duree_s": 1.14,
+     "image": "« À chaque phrase finie… » Margot fronce les sourcils"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 64.33,
+     "duree_s": 2.05,
+     "image": "« …un bâtiment disparaît. » Silence… POUF : plus de boulangerie"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 66.38,
+     "duree_s": 1.82,
+     "image": "« …Ma boulangerie. » Il ne lui reste que la baguette… et pouf"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 68.2,
+     "duree_s": 2.57,
+     "image": "« Attendez. Il y avait une piscine, ici. » TRAVELLING ARRIÈRE : plus de ville, un champ et quatre personnes"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 70.77,
+     "duree_s": 1.81,
+     "image": "« Un cinéma. Des gens ! » Margot, au milieu du champ"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 72.58,
+     "duree_s": 0.94,
+     "image": "« Donc, depuis le début… » Flash-back : les poufs qu'elle n'avait pas vus"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 73.52,
+     "duree_s": 1.36,
+     "image": "« …c'est moi qui… » Elle plaque ses mains sur sa bouche"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Bravo",
+   "debut_s": 74.94,
+   "fin_s": 87.19,
+   "texte": "Elle l'a fait ! Elle n'a pas fini ! Bravo, Margot ! On est tellement… Margot, je t'… Moi aussi, je… Et toi, la phrase que tu ne finis jamais, c'est…",
+   "repliques": [
+    {
+     "qui": "huguette",
+     "texte": "Elle l'a fait ! Elle n'a pas fini !",
+     "debut_s": 74.94,
+     "fin_s": 77.46
+    },
+    {
+     "qui": "gontran",
+     "texte": "Bravo, Margot ! On est tellement…",
+     "debut_s": 77.33,
+     "fin_s": 79.86
+    },
+    {
+     "qui": "steeve",
+     "texte": "Margot, je t'…",
+     "debut_s": 79.89,
+     "fin_s": 81.55
+    },
+    {
+     "qui": "margot",
+     "texte": "Moi aussi, je…",
+     "debut_s": 81.58,
+     "fin_s": 83.46
+    },
+    {
+     "qui": "margot",
+     "texte": "Et toi, la phrase que tu ne finis jamais, c'est…",
+     "debut_s": 83.76,
+     "fin_s": 86.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 74.88,
+     "duree_s": 2.39,
+     "image": "« Elle l'a fait ! Elle n'a pas fini ! » Huguette saute de joie, tous applaudissent"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 77.27,
+     "duree_s": 1.12,
+     "image": "« Bravo, Margot ! » Gontran, les bras au ciel"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 78.39,
+     "duree_s": 1.43,
+     "image": "« On est tellement… » POP : la boulangerie revient"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 79.83,
+     "duree_s": 1.7,
+     "image": "« Margot, je t'… » Steeve et Margot ; la fontaine revient"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 81.52,
+     "duree_s": 2.18,
+     "image": "« Moi aussi, je… » Le violoniste, le cinéma reviennent"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 83.7,
+     "duree_s": 2.21,
+     "image": "« Et toi, la phrase que tu ne finis jamais… » Margot, face à nous"
+    },
+    {
+     "id": "s8p7",
+     "debut_s": 85.92,
+     "duree_s": 2.07,
+     "image": "« …c'est… » Elle se bouche la bouche, clin d'œil ; toute la ville revient d'un pop"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, la phrase que tu ne finis jamais, c'est…"
+}
