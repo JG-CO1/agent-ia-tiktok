@@ -216,7 +216,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     // ================================================================ 2 La règle
     case "s2p1": case "s2p2": {
-      const av = k01(T, e.ment - 0.05, e.ment + 1.0), casse = k01(T, e.ment, e.ment + 0.15), tombe = T >= e.doigt, vo: V3 = [-0.42, 0, 0.12], rv = vers(vo, BLANC);
+      const av = k01(T, e.ment - 0.05, e.ment + 1.0), casse = k01(T, e.ment, e.ment + 0.15), tombe = T >= e.doigt, vo: V3 = [-0.22, 0, 0.42], rv = vers(vo, BLANC);
       const pf = loc(BLANC, BLANC_RY, 1, [0.2, 0.05, 0.92]);
       let q: Pose;
       if (s === "s2p1") q = tient(T, BLANC, BLANC_RY, 1, { tete: [-0.35 * (1 - casse), 0.02 + 0.08 * casse, 0.05], bd: mixM([-1.0, 0.1, -1.55 + 0.1 * Math.sin(T * 6)], [-1.15, 0.22, -1.35], casse), bg: [-0.2, 0.14, -0.35] }, 2);
@@ -230,7 +230,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const f = s === "s2p1" ? F(casse > 0.5 ? "grand" : "joie", casse > 0.5 ? "haut" : "doux", casse > 0.5 ? "force" : "sourire", [-0.3 * (1 - casse), 0.3 * casse]) : F(T < e.doigt ? "normal" : T < e.pris + 0.3 ? "grand" : "normal", T < e.doigt ? "doux" : "haut", T < e.doigt ? "force" : T < e.pris + 0.25 ? "o" : "force", T < e.doigt ? [-0.3, 0] : [0, 0.8]);
       const A = [acteur("blanc", BLANC, BLANC_RY, 1, q, BLANC_S, f, {
         plus: (L, sq, t) => {
-          fissures(L, sq, 1, "joueG", av, 41, { T: t, lum: 2.8, ep: 1.25 }); fissures(L, sq, 1, "front", borne(av * 1.3 - 0.2), 43, { T: t, lum: 2.6, ep: 1.2 }); fissures(L, sq, 1, "mainD", borne(av * 1.4), 47, { T: t, lum: 2.6, ep: 1.1 }); fissures(L, sq, 1, "machoire", 0.45 + 0.5 * av, 44, { T: t, lum: 2.4 });
+          fissures(L, sq, 1, "joueG", av, 41, { T: t, lum: 2.0, ep: 1.2 }); fissures(L, sq, 1, "front", borne(av * 1.3 - 0.2), 43, { T: t, lum: 1.8, ep: 1.1 }); fissures(L, sq, 1, "mainD", borne(av * 1.4), 47, { T: t, lum: 1.9, ep: 1.1 }); fissures(L, sq, 1, "machoire", 0.45 + 0.5 * av, 44, { T: t, lum: 1.8 });
           const tend = s === "s2p2" && T < e.pose ? [1, 1, 1, 0] : [0.5, 0.5, 0.5, 0.3];
           doigts(L, sq.coudeD, -1, BLANC_S.peau, tend, tombe ? 3 : -1);
           if (tombe) bx(L, [0, -0.515, 0.127], [0.1, 0.03, 0.045], "#FFC050", "lum", undefined, sq.coudeD, 2.6, false);
@@ -299,19 +299,19 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const m = suit(J.sami4, T, ECH.sami, undefined, { amp: 1.1, g: 1, regard: teteA(add(NOE4, [0.3 - 0.9 * k01(T, e.arrive - 0.6, e.arrive), 0, 2.2 * (1 - k01(T, e.arrive - 0.6, e.arrive))]), 1.02) });
       const arr = k01(T, e.arrive, e.arrive + 0.35);
       const ps: Pose = { ...m.pose, bg: mixM(m.pose.bg, [0.1, 0.5, -1.25], arr), bd: mixM(m.pose.bd, [-0.15, 0.32, -0.5], arr) };
-      const rn = vers(NOE4, m.p), cible = pt(squelette(m.p, m.ry, ps, ECH.sami).tete, [0.62, 0.3, 0.5]);
-      let qn = tient(T, NOE4, rn, ECH.noe, { tete: regarde(NOE4, rn, ECH.noe, teteA(m.p, ECH.sami), 1), bg: [-0.3, 0.15, -0.6] }, 1);
-      qn = saisir(NOE4, rn, ECH.noe, qn, { d: mv([0.55, 1.35, 0.55], [mel(cible[0], 0.62, 0.55), 1.86, 0.32], k01(T, e.loupe - 0.35, e.loupe + 0.25)) }, 1);
-      return [sami(d, T, m.p, m.ry, ps, F("joie", "doux", "sourire", [0.3, 0.2])), noe(d, T, NOE4, rn, qn, F("plisse", "haut", "ferme", [0.1, -0.4]), { pliD: 0.95, tenu: (L, sq) => loupe(L, vise2(pt(sq.coudeD, [0, -0.52, 0.06]), 0.35 + rn)) }), ...rueVivante(T, 12.6, 3)];
+      const rn = vers(NOE4, m.p), k = k01(T, e.loupe - 0.35, e.loupe + 0.25);
+      let qn = tient(T, NOE4, rn, ECH.noe, { tete: regarde(NOE4, rn, ECH.noe, teteA(m.p, ECH.sami), 1), bd: [-0.3, 0.15, -0.6] }, 1);
+      qn = saisir(NOE4, rn, ECH.noe, qn, { g: mv(loc(NOE4, rn, ECH.noe, [0.35, 1.5, 0.6]), loc(NOE4, rn, ECH.noe, [0.2 + 0.14 * Math.sin(T * 5) * k, 1.86 + 0.1 * Math.sin(T * 3.2) * k, 0.74]), k) }, 1);
+      return [sami(d, T, m.p, m.ry, ps, F("joie", "doux", "sourire", [0.3, 0.2])), noe(d, T, NOE4, rn, qn, F("plisse", "haut", "ferme", [0.1, -0.4]), { pliG: 0.95, tenu: (L, sq) => loupe(L, vise2(pt(sq.coudeG, [0, -0.52, 0.06]), rn + 0.5)) }), ...rueVivante(T, 12.6, 3)];
     }
     case "s4p2": {
       const ry = 0.32, k = k01(T, e.clin + 0.25, e.clin + 0.5), parle = dit(d, T, 3, 9, 12);
       let q = tient(T, SAMI4, ry, ECH.sami, { tete: [-0.02 + 0.03 * Math.sin(T * 4), 0.02 + 0.03 * parle, 0.05 + 0.07 * k01(T, e.clin - 0.1, e.clin + 0.12)], bg: [-0.1, 0.14, -0.3] }, 3);
-      q = saisir(SAMI4, ry, ECH.sami, q, { d: loc(SAMI4, ry, ECH.sami, [-0.62, 1.7 + 0.12 * k, 0.72]) }, 1);
+      q = saisir(SAMI4, ry, ECH.sami, q, { d: loc(SAMI4, ry, ECH.sami, [-0.4, 1.56 + 0.12 * k, 0.8]) }, 1);
       return [sami(d, T, SAMI4, ry, q, F(T > e.clin - 0.02 && T < e.clin + 0.34 ? "normal" : "joie", "doux", "sourire", [0, 0.1]), { ouv: parle, pli: [0.35, 1], clin: 1, tenu: (L, sq) => pouce(L, sq.coudeD, -1, "", true) }), ...rueVivante(T, 15.5, 3)];
     }
     case "s4p3": {
-      const p: V3 = [-0.8, 0, 0.1], ry = 0.42, pn = add(CH_NOE, [-0.2, 0, 0]), rn = -PI / 2 + 0.25, c1 = (t0: number) => fen(T, t0 - 0.2, t0 - 0.05, t0 + 0.02, t0 + 0.12), elan = Math.max(c1(e.crepe1), c1(e.crepe2)), pouceK = k01(T, e.crepe2 + 0.35, e.crepe2 + 0.6);
+      const p: V3 = [-0.55, 0, 0.1], ry = 0.42, pn = add(CH_NOE, [-0.2, 0, 0]), rn = -PI / 2 + 0.25, c1 = (t0: number) => fen(T, t0 - 0.2, t0 - 0.05, t0 + 0.02, t0 + 0.12), elan = Math.max(c1(e.crepe1), c1(e.crepe2)), pouceK = k01(T, e.crepe2 + 0.35, e.crepe2 + 0.6);
       let q = tient(T, p, ry, ECH.sami, { tete: [mel(0.05, 0.62, k01(T, e.crepe1 + 0.7, e.crepe1 + 1)), -0.12, 0.04], bg: mixM([-0.2, 0.2, -0.5], [-1.3, 0.2, -1.35], pouceK) }, 3);
       q = saisir(p, ry, ECH.sami, q, { d: mainPoele(d, T) }, 1);
       const bras = fen(T, e.crepe1 + 0.55, e.crepe1 + 0.75, e.crepe2 + 0.9, e.crepe2 + 1.2), cl = Math.abs(Math.sin(T * 11)) * bras;
@@ -484,7 +484,7 @@ function fourchette(L: ListeO, M: M4, T: number): void {
 /** Main qui tient la poêle (monde). */
 export function mainPoele(d: Donnees, T: number): V3 {
   const e = E(d), c = (t0: number) => fen(T, t0 - 0.25, t0 - 0.08, t0 - 0.02, t0 + 0.14) * -0.18 + fen(T, t0 - 0.02, t0 + 0.05, t0 + 0.12, t0 + 0.35) * 0.28;
-  return add(loc([-0.8, 0, 0.1], 0.42, ECH.sami, [-0.42, 1.42, 0.7]), [0, c(e.crepe1) + c(e.crepe2), 0]);
+  return add(loc([-0.55, 0, 0.1], 0.42, ECH.sami, [-0.42, 1.36, 0.72]), [0, c(e.crepe1) + c(e.crepe2), 0]);
 }
 /** Loupe droite, verre face à la direction `ry`. */
 const vise2 = (p: V3, ry: number): M4 => tr(null, p, [0, ry, 0.18]);

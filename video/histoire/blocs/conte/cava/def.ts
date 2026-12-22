@@ -38,7 +38,7 @@ export const sqDe = (d: Donnees, T: number, id: string): SqP | undefined => gens
 /** Crêpe : dans la poêle, puis deux vols avec retournement. */
 export function etatCrepe(d: Donnees, T: number): { p: V3; r: V3; vol: boolean } {
   const e = E(d), base = (t: number): V3 => { const m = mainPoele(d, t); return [m[0] + 0.34, m[1] + 0.1, m[2] + 0.62]; };
-  for (const [t0, h, n] of [[e.crepe1, 1.15, 1], [e.crepe2, 1.5, 1.5]] as const) {
+  for (const [t0, h, n] of [[e.crepe1, 1.75, 1], [e.crepe2, 2.0, 1.5]] as const) {
     const D = 0.82 + 0.1 * (h - 1.15), u = (T - t0) / D;
     if (u > 0 && u < 1) { const a = base(t0), b = base(t0 + D); return { p: [mel(a[0], b[0], u), mel(a[1], b[1], u) + 4 * h * u * (1 - u), mel(a[2], b[2], u)], r: [u * 2 * PI * n, 0.3, 0.15 * Math.sin(u * 9)], vol: true }; }
   }
@@ -92,9 +92,6 @@ export function tesson(d: Donnees, T: number): V3 | null {
   const t = u + 0.16;
   return [a[0] + 0.12 * t, a[1] + 0.12 * t - 0.62 * t * t, a[2] + 0.2 * t];
 }
-function dansLe(L: ListeO, cam: { pos: V3; look: V3; fov: number }, u: number, v: number, dist: number, s: V3, c: string, k: "sans" | "tissu" | "bois" | "lisse" = "sans", r: V3 = [0, 0, 0]): void {
-  bx(L, devant(cam, u, v, dist), s, c, k, r, null, undefined, false);
-}
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
   const noe = sqDe(d, T, "noe"), sa = sqDe(d, T, "sami");
@@ -109,7 +106,6 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
       const q = tesson(d, T);
       if (q) { const M = tr(null, q, [T * 2.6 + 0.5, 0.4 + T * 1.2, T * 3.1]); bx(L, [0, 0, 0], [0.13, 0.1, 0.022], "#F4CBA8", "lisse", undefined, M, undefined, false); bx(L, [0.045, 0.05, 0], [0.07, 0.05, 0.022], "#F4CBA8", "lisse", [0, 0, 0.6], M, undefined, false); bx(L, [0, -0.048, 0], [0.128, 0.014, 0.018], "#FFC050", "lum", undefined, M, 3, false); }
       if (noe) for (const [t0, uv] of [[-0.12, [0.31, 0.0]], [0.42, [0.24, -0.12]], [0.9, [0.18, -0.26]], [e.sursaut + 0.32, [0.42, -0.24]]] as Array<[number, [number, number]]>) saute(L, T, t0, surface(sqDe(d, T, "noe")!, "joueG", uv, 0.03), [0.35, 0.3, 0.7], 11, 0.05);
-      if (s === "s1p1") { dansLe(L, cam, 1.12, -0.62, 1.1, [0.34, 0.9, 0.2], "#C8503A", "tissu", [0, 0, 0.12]); }
       break;
     }
     case "s2p1": case "s2p2": {
@@ -166,9 +162,9 @@ function avantPlan(L: ListeO, d: Donnees, T: number, s: Seg, cam: { pos: V3; loo
   const V = (u: number, v: number, z: number) => devant(cam, u, v, z);
   switch (s) {
     case "s2p2": case "s4p1": { const p = V(-1.05, -0.86, 1.5); for (let i = 0; i < 9; i++) sp(L, [p[0] + 0.12 * Math.sin(i * 2.1), p[1] + 0.1 * Math.cos(i * 1.7) + 0.02 * Math.sin(T * 1.5 + i), p[2] + 0.1 * Math.sin(i * 3)], [0.15, 0.13, 0.15], i % 3 ? "#4E8A3E" : "#E8553A", "tissu"); break; }
-    case "s3p2": { for (const [u, c] of [[-0.95, "#5A3418"], [0.95, "#C8742E"]] as Array<[number, string]>) { const p = V(u, -0.98, 1.9); bx(L, p, [0.52, 0.42, 0.5], c, "mat", [0, 0.2 * u, 0.03 * Math.sin(T * 2 + u)], null, undefined, false); } break; }
+    case "s3p2": { const p = V(1.0, -0.98, 1.3), a = tr(null, p, [0, 0.3, 0], 0.8); cy(L, [0, 0, 0], [0.26, 0.42, 0.26], "#3A6A9A", "lisse", undefined, a, undefined, false); for (let i = 0; i < 5; i++) cy(L, [0.07 * Math.sin(i * 1.3), 0.34, 0.07 * Math.cos(i * 1.3)], [0.035, 0.46, 0.035], ["#E8B04A", "#D8283A", "#5AA85A", "#F4F0E4", "#8A4A8A"][i], "mat", [0.2 * Math.cos(i), 0, 0.2 * Math.sin(i * 1.3)], a, undefined, false); break; }
     case "s3p3": { const p = V(0.98, -0.95, 1.2); sp(L, p, [0.26, 0.25, 0.26], "#C8282E", "lisse"); cy(L, [p[0], p[1] + 0.14, p[2]], [0.02, 0.08, 0.02], "#4A3018", "mat", undefined, null, undefined, false); break; }
-    case "s4p3": case "s6p1": case "s8p1": { const p = V(s === "s8p1" ? 1.0 : -1.04, -0.92, 1.4), a = tr(null, p, [0, 0.4, 0]); cy(L, [0, 0, 0], [0.3, 0.5, 0.3], "#3A8A9A", "lisse", undefined, a, undefined, false); for (let i = 0; i < 5; i++) cy(L, [0.07 * Math.sin(i * 1.3), 0.4, 0.07 * Math.cos(i * 1.3)], [0.035, 0.5, 0.035], i % 2 ? "#B8782E" : "#C8CED6", "bois", [0.2 * Math.cos(i), 0, 0.2 * Math.sin(i * 1.3)], a, undefined, false); break; }
+    case "s4p3": case "s6p1": case "s8p1": { const p = V(s === "s8p1" ? 1.0 : -1.02, -1.02, 1.3), a = tr(null, p, [0, 0.4, 0], 0.72); cy(L, [0, 0, 0], [0.3, 0.5, 0.3], "#4A5A6A", "lisse", undefined, a, undefined, false); for (let i = 0; i < 5; i++) cy(L, [0.07 * Math.sin(i * 1.3), 0.4, 0.07 * Math.cos(i * 1.3)], [0.035, 0.5, 0.035], i % 2 ? "#B8782E" : "#C8CED6", "bois", [0.2 * Math.cos(i), 0, 0.2 * Math.sin(i * 1.3)], a, undefined, false); break; }
     case "s11p1": case "s12p1": { for (let i = 0; i < 9; i++) { const u = i % 2 ? -1.05 + 0.07 * i : 1.05 - 0.07 * i, p = V(u, -0.95 + 0.05 * alea(i), 1.3 + 0.1 * i); bx(L, p, [0.02, 0.36, 0.02], "#5E9A46", "mat", [0, 0, 0.14 * Math.sin(T * 1.6 + i)], null, undefined, false); if (i % 3 === 0) sp(L, [p[0], p[1] + 0.2, p[2]], [0.13, 0.1, 0.13], i % 2 ? "#F2C23C" : "#FFFFFF", "mat"); } break; }
     default:
   }
@@ -188,7 +184,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "rue") {
     if (T < e.c.s3p1) { // fin d'après-midi dorée
       if (s === "s1p1" || s === "s1p2") joue(0.55 + 0.15 * Math.sin(T * 9));
-      if (T > e.ment && T < e.c.s3p1) { const b = sqDe(d, T, "blanc"); if (b) Lp.push({ p: surface(b, "joueG", [0.4, -0.1], 0.5), c: JAUNE, i: 0.9 * k01(T, e.ment, e.ment + 0.4), dd: 4 }); }
+      if (T > e.ment && T < e.c.s3p1) { const b = sqDe(d, T, "blanc"); if (b) Lp.push({ p: surface(b, "joueG", [0.4, -0.1], 0.5), c: JAUNE, i: 0.3 * k01(T, e.ment, e.ment + 0.4), dd: 3 }); }
       return { ...ECLAIRAGES.soir, hemi: ["#F4C6B0", "#8A6458", 0.78], soleil: { dir: [0.55, 0.5, 0.62], c: "#FFC890", i: 2.5, ombre: 0.7 }, appoint: ["#FFE2CC", 0.2], lampes: [...Lp, { p: [-3.0, 4.9, -1.2], c: "#FFC070", i: 9, dd: 9 }] };
     }
     return { ...ECLAIRAGES.jour, soleil: { dir: [0.5, 0.75, 0.6], c: "#FFEBC6", i: 2.6, ombre: 0.72 } };

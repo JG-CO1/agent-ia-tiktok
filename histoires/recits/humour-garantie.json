@@ -1,0 +1,297 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "garantie",
+  "episode": "humour-garantie",
+  "id": "humour-garantie",
+  "titre": "MA MÈRE M'A RAMENÉ AU MAGASIN… ET J'SUIS PLUS SOUS GARANTIE 😂",
+  "publication": {
+    "titre": "Ma mère m'a ramené au magasin… et j'suis plus sous garantie 😂",
+    "bio": [
+      "Ma mère m'a ramené au magasin, frérot. Elle voulait un remboursement. J'te jure.",
+      "Sauf que j'suis plus sous garantie… et le nouveau, il fait flipper tout l'monde."
+    ],
+    "question": "Et toi, tes parents, ils t'auraient gardé ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Noel",
+      "#Famille",
+      "#Magasin",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Wesh… ma mère est en train d'me rendre au magasin.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai une étiquette sur l'front. Moins soixante-dix pour cent."
+    },
+    {
+      "texte": "Frérot, j'suis plus sous garantie."
+    },
+    {
+      "texte": "Ma mère m'a échangé. Contre un mec qui repasse les plantes."
+    },
+    {
+      "texte": "T'as déjà fait la queue au service après-vente… en tant qu'article ?"
+    }
+  ],
+  "twist": "Lendemain de Noël, comptoir des retours d'un grand magasin : l'article à rendre, c'est Théo (14 ans, héros), nœud cadeau sur la tête. « Il range rien, il répond, et il s'allume pas avant midi. » « Vous avez essayé d'lui enlever l'téléphone ? — Il mord. » Plus sous garantie. On prête à sa mère le modèle PARFAIT, sourire fixe : « Bonjour, mère. J'ai rangé votre parking. » Théo finit en rayon à moins soixante-dix pour cent, une cliente le trouve « un peu rayé ». À trois heures du matin, le modèle parfait repasse les plantes : la mère craque et court le rechercher… avec un bon de réduction. Aucune autorité, aucun groupe visé, aucune marque.",
+  "cloture": "Et toi, tes parents, ils t'auraient gardé ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "magasin",
+    "garantie",
+    "REMBOURSEMENT",
+    "rayé",
+    "téléphone",
+    "parfait",
+    "mien"
+  ],
+  "mots_rouges": [
+    "mord",
+    "Moins",
+    "soixante-dix",
+    "plantes",
+    "AAAH",
+    "réduc",
+    "pire"
+  ],
+  "voix_persos": {
+    "theo": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.65
+    },
+    "mere": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "vendeuse": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.1,
+      "stabilite": 0.42,
+      "style": 0.45
+    },
+    "parfait": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.6,
+      "style": 0.2
+    },
+    "cliente": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.1,
+      "stabilite": 0.35,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.0,
+  "scenes": [
+    {
+      "titre": "Le retour",
+      "texte": "Wesh… ma mère est en train d'me rendre au magasin.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Wesh… ma mère est en train d'me rendre au magasin.",
+          "pause_avant": 0.05
+        }
+      ]
+    },
+    {
+      "titre": "Remboursement",
+      "texte": "Bonjour. C'est pour un échange ? Un remboursement. Un REMBOURSEMENT ?!",
+      "repliques": [
+        {
+          "qui": "vendeuse",
+          "texte": "Bonjour. C'est pour un échange ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "mere",
+          "texte": "Un remboursement.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "theo",
+          "texte": "Un REMBOURSEMENT ?!",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le problème",
+      "texte": "Il a quoi, comme problème ? Il range rien. Il répond. Et il s'allume pas avant midi. C'est FAUX ! Des fois, c'est treize heures !",
+      "repliques": [
+        {
+          "qui": "vendeuse",
+          "texte": "Il a quoi, comme problème ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "mere",
+          "texte": "Il range rien. Il répond. Et il s'allume pas avant midi.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "theo",
+          "texte": "C'est FAUX ! Des fois, c'est treize heures !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Il mord",
+      "texte": "Vous avez essayé d'lui enlever l'téléphone ? Il mord.",
+      "repliques": [
+        {
+          "qui": "vendeuse",
+          "texte": "Vous avez essayé d'lui enlever l'téléphone ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "mere",
+          "texte": "Il mord.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La garantie",
+      "texte": "Quatorze ans… Ah non. Il est plus sous garantie. HA ! Par contre, j'peux vous prêter celui-là.",
+      "repliques": [
+        {
+          "qui": "vendeuse",
+          "texte": "Quatorze ans… Ah non. Il est plus sous garantie.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "theo",
+          "texte": "HA !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "vendeuse",
+          "texte": "Par contre, j'peux vous prêter celui-là.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le modèle parfait",
+      "texte": "Bonjour, mère. J'ai rangé votre parking. Oh, il est BIEN, lui ! C'est QUI, ce fayot ?!",
+      "repliques": [
+        {
+          "qui": "parfait",
+          "texte": "Bonjour, mère. J'ai rangé votre parking.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "mere",
+          "texte": "Oh, il est BIEN, lui !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "theo",
+          "texte": "C'est QUI, ce fayot ?!",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "En rayon",
+      "texte": "Et moi, frérot, ils m'ont mis en rayon. Avec une étiquette. Moins soixante-dix pour cent, le sang ! Il est un peu rayé, non ? J'SUIS PAS RAYÉ, MADAME !",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et moi, frérot, ils m'ont mis en rayon. Avec une étiquette. Moins soixante-dix pour cent, le sang !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "cliente",
+          "texte": "Il est un peu rayé, non ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "theo",
+          "texte": "J'SUIS PAS RAYÉ, MADAME !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Trois heures du matin",
+      "texte": "Mère. Il est trois heures. J'ai repassé vos plantes. AAAH !",
+      "repliques": [
+        {
+          "qui": "parfait",
+          "texte": "Mère. Il est trois heures. J'ai repassé vos plantes.",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "mere",
+          "texte": "AAAH !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Rendez-moi le mien",
+      "texte": "Rendez-moi l'mien ! Vite ! T'as craqué, hein ? Tais-toi, et monte dans l'caddie.",
+      "repliques": [
+        {
+          "qui": "mere",
+          "texte": "Rendez-moi l'mien ! Vite !",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "theo",
+          "texte": "T'as craqué, hein ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "mere",
+          "texte": "Tais-toi, et monte dans l'caddie.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le bon de réduc",
+      "texte": "Et l'pire, frérot… elle a utilisé un bon d'réduc.",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et l'pire, frérot… elle a utilisé un bon d'réduc.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, tes parents, ils t'auraient gardé ?",
+      "repliques": [
+        {
+          "qui": "theo",
+          "texte": "Et toi, tes parents, ils t'auraient gardé ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

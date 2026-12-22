@@ -112,7 +112,7 @@ function boulangerie(): ListeO {
 }
 
 // ------------------------------------------------------------------ La classe
-export const ELEVES: V3[] = [[0, 0, 1.25], [-1.46, 0, 1.25], [1.46, 0, 1.25], [-0.81, 0, 3.3], [0.81, 0, 3.3], [2.45, 0, 3.3], [-2.45, 0, 3.3]];
+export const ELEVES: V3[] = [[0, 0, 1.25], [-1.28, 0, 1.25], [1.28, 0, 1.25], [-0.81, 0, 3.3], [0.81, 0, 3.3], [2.45, 0, 3.3], [-2.45, 0, 3.3]];
 function classe(): ListeO {
   const L = liste();
   sol(L, 0, 1, 11, 13, "#B8844E");
@@ -142,7 +142,7 @@ function classe(): ListeO {
   plante(L, [-3.9, 0, 5.3], 1.7, 0, "#C8743E");
   // pupitres et chaises
   ELEVES.forEach(([x, , z], i) => {
-    table(L, repere([x, 0, z - 0.78]), [1.3, 0.98, 0.72], "#C89456", "bois", "pupitre");
+    table(L, repere([x, 0, z - 0.78]), [1.12, 0.98, 0.72], "#C89456", "bois", "pupitre");
     bx(L, [x - 0.25, 1.0, z - 0.74], [0.46, 0.03, 0.34], i % 2 ? "#F4F0E4" : "#E8EEF6", "papier", [0, 0.1 * (i % 3 - 1), 0], null, undefined, F);
     cy(L, [x + 0.42, 1.08, z - 0.92], [0.15, 0.2, 0.15], ["#D85A4A", "#4A8AB8", "#F2C23C"][i % 3], "lisse", undefined, null, undefined, F);
     for (let k = 0; k < 3; k++) cy(L, [x + 0.4 + 0.03 * k, 1.24, z - 0.92], [0.03, 0.26, 0.03], ["#E8B04A", "#3A3A44", "#5AA85A"][k], "mat", [0.1 * (k - 1), 0, 0.12 * (k - 1)], null, undefined, F);

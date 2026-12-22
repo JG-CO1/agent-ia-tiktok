@@ -34,7 +34,7 @@ const memo = new WeakMap<Donnees, ReturnType<typeof calcul>>();
 export const K = (d: Donnees) => memo.get(d) ?? (memo.set(d, calcul(d)), memo.get(d)!);
 
 // ------------------------------------------------------------------ Ralenti de New York : le temps des boxeurs coule moins vite autour du crochet
-const LENT = 0.42;
+export const LENT = 0.5;
 /** Temps « vécu » par les boxeurs et la foule : égal à T avant le ralenti, continu ensuite. */
 export function tau(d: Donnees, T: number): number {
   const k = K(d), a = k.crochet + 0.02, b = k.seReleve - 0.05;

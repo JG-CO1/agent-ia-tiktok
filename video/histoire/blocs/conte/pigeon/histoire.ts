@@ -64,7 +64,7 @@ export function tLent(d: Donnees, T: number): number {
 /** scène 1 : Enzo au centre, demi-cercle de curieux */
 export const C1: V3 = [0, 0, 0];
 export const INES1: V3 = [1.8, 0, 0.95];
-export const DEVANT1: V3 = [-0.62, 0, 3.15];
+export const DEVANT1: V3 = [-0.54, 0, 3.1];
 const polaire = (r: number, deg: number): V3 => [Math.sin((deg * Math.PI) / 180) * r, 0, -Math.cos((deg * Math.PI) / 180) * r];
 export const FOULE1: Array<{ p: V3; i: number }> = [
   ...[-112, -75, -38, 0, 38, 75].map((a, i) => ({ p: polaire(2.95 + 0.12 * (i % 2), a), i })),

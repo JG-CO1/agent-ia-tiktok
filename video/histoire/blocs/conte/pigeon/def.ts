@@ -17,12 +17,12 @@ function bureauVivant(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), p = H.seg(d, T);
   if (p !== "s4p4") return;
   const u = T - e.tampon, leve = fen(T, e.tampon - 0.55, e.tampon - 0.2, e.tampon - 0.1, e.tampon), tape = u > -0.02 && u < 0.16 ? 1 : 0;
-  const C = tr(null, [-0.28, 1.175, 0.12], [-PI / 2, 0, 0.12]);
+  const C = tr(null, [-0.16, 1.175, 0.16], [-PI / 2, 0, 0.12]);
   bx(L, [0, 0, 0], [0.62, 0.84, 0.014], "#FFFFFF", "papier", undefined, C, undefined, false); pq(L, [0, 0, 0.01], [0.61, 0.83], texCV(u >= 0), { M: C });
-  const M = tr(null, [0.42, 1.165, -0.3], [0, 0.0, 0], 1.0), v0 = vie(T, 4, {}, 0.1);
-  const bas = k01(T, e.tampon - 0.1, e.tampon) * (1 - k01(T, e.tampon + 0.16, e.tampon + 0.45));
+  const M = tr(null, [0.36, 1.165, -0.34], [0, 0.0, 0], 1.0), v0 = vie(T, 4, {}, 0.1);
+  const bas = k01(T, e.tampon - 0.1, e.tampon) * (1 - k01(T, e.tampon + 0.12, e.tampon + 0.3));
   const v: VieOiseau = { ...v0, lacet: mel(-0.35, -0.95, Math.max(bas, leve)), tangage: mel(0.1 - 0.35 * leve, 0.82, bas), etire: [-0.34 * bas - 0.1 * leve, 0.12 * leve - 0.3 * bas, 0.22 * bas], paupiere: 0.42, colere: 0.4, bec: 0.45, corps: [-0.35, 0.22 * bas, 0], avance: 0 };
-  if (T > e.tampon + 0.5) { const k = k01(T, e.tampon + 0.5, e.tampon + 0.62); v.lacet = mel(v.lacet, 0.25, k); v.tangage = mel(v.tangage, -0.05, k); v.gonfle = 0.8 * k; }
+  if (T > e.tampon + 0.34) { const k = k01(T, e.tampon + 0.34, e.tampon + 0.44); v.lacet = mel(v.lacet, -0.2, k); v.tangage = mel(v.tangage, -0.05, k); v.gonfle = 0.8 * k; }
   oiseau(L, M, SIX, v);
   // le tampon, tenu dans le bec
   const B = becDe(M, v, SIX.t ?? 1), q = pt(B, [0, 0, 0.02]), z = Math.max(1.19, q[1] - 0.3);
@@ -34,7 +34,7 @@ function bureauVivant(L: ListeO, d: Donnees, T: number): void {
 function couvert(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), p = H.seg(d, T), y = 1.165;
   const vole = p === "s5p3" || (p === "s5p2" && T > e.frite + 0.04);
-  const B = repere([0.06, y, -0.34]);
+  const B = repere([0.3, y, -0.36]);
   cy(L, [0, 0.16, 0], [0.24, 0.32, 0.24], "#4AA8D8", "lisse", undefined, B, undefined, false);
   if (p !== "s5p3") for (let i = 0; i < 13; i++) { const a = i * 2.4, r = 0.09 + 0.17 * alea(i), h = 0.4 + 0.24 * alea(i * 3); bx(L, [Math.sin(a) * r * 0.7, h * 0.72, Math.cos(a) * r * 0.5], [0.03, h * 0.7, 0.03], "#3E8A3A", "mat", [0.3 * Math.cos(a), 0, -0.4 * Math.sin(a)], B, undefined, false); sp(L, [Math.sin(a) * r * 1.3, h + 0.08, Math.cos(a) * r], [0.2, 0.18, 0.2], ["#FF6A8A", "#FFD84A", "#FFFFFF", "#FF9A3C", "#C878E8"][i % 5], "mat", undefined, B); }
   for (const [x, z, k] of [[-0.52, 0.16, 0], [0.52, 0.16, 1], [0, -0.68, 2]] as Array<[number, number, number]>) {
@@ -81,7 +81,7 @@ export const DEF: DefMonde<Donnees> = {
       }
       if (p === "s6p1") {
         // un pigeon sans humain s'approche sur le banc, réfléchit, secoue la tête et s'en va
-        const a = e.c("s6p1"), q: V3 = [BANC6[0] + 0.05, 0.475, BANC6[2] - mel(1.3, 1.02, k01(T, a + 0.1, a + 0.4))], f = e.refus + 0.72;
+        const a = e.c("s6p1"), q: V3 = [BANC6[0] + 0.05, 0.475, BANC6[2] - mel(1.32, 1.12, k01(T, a + 0.1, a + 0.4))], f = e.refus + 0.72;
         if (T < f) { const M = tr(null, q, [0, 0.35, 0], 1.0), v = vie(T, 31, {}, 0.1), no = fen(T, e.refus, e.refus + 0.08, e.refus + 0.5, e.refus + 0.6); oiseau(L, M, PIGEONS[4], { ...vers(M, [BANC6[0] + 0.3, 2.3, BANC6[2]], v, k01(T, a + 0.3, a + 0.42)), lacet: vers(M, [BANC6[0] + 0.3, 2.3, BANC6[2]], v, 1).lacet + 0.6 * no * Math.sin((T - e.refus) * 21), paupiere: 0.4, colere: 0.3, tasse: 0.8 * k01(T, f - 0.14, f), avance: 0.7 * acoup(T, 2.2) }); }
         else { envol(L, T, f, q, PIGEONS[4], { cap: 0.5, g: 3, v: 1.25 }); plumes(L, T, f, [q[0], 1.1, q[2]], { n: 7, v: 2, e: 0.32, g: 5 }); }
       }

@@ -22,7 +22,7 @@ const BEBE: Style = { peau: "#8E5E40", poil: "#1A1210", coupe: "court", tenue: "
 const VIREUR_S: Style = { peau: "#F0C8A8", poil: "#C8963C", coupe: "court", tenue: "costume", haut: "#8A3A7A", bas: "#8A3A7A", pied: "#3A2418", acc: ["cravate"], c3: "#FFD43B" };
 /** Jean-Claude : lunettes rondes dorées, collier de perles. Il juge. */
 export const JC: StyleOiseau = { espece: "pigeon", corps: "#CFC8DC", aile: "#EDE8F4", barre: "#4A4270", cou: "#4AC0A8", poitrine: "#D8B8E0", iris: "#F08A24", acc: ["lunettes", "perle"], c3: "#F0B83A", t: 1.08 };
-const JC_TABLE: StyleOiseau = { ...JC, acc: ["lunettes", "serviette"], c3: "#E8384A" };
+const JC_TABLE: StyleOiseau = { ...JC, acc: ["lunettes", "serviette"] };
 const P_TOQUE: StyleOiseau = { ...PIGEONS[2], acc: ["toque"] };
 const P_CHEF: StyleOiseau = { ...PIGEONS[0], acc: ["cravate"], c3: "#D0303E", t: 1.1 };
 
@@ -153,7 +153,7 @@ function s2(c: Ctx): ActeurM[] {
     const a3 = e.c("s2p3"), s = fen(T, a3 + 0.02, a3 + 0.24, e.cheveux - 0.42, e.cheveux - 0.12), m = k01(T, e.cheveux - 0.3, e.cheveux + 0.12);
     const vent = k01(T, e.plumeB - 0.12, e.plumeB + 0.1);
     let pose = respire(debout(T), T);
-    pose = { ...pose, bg: mixM(pose.bg, G.quoi(-0.1), s), bd: mixM(mixM(pose.bd, G.quoi(-0.1), s), pose.bd, 0), torse: 0.04 - 0.1 * vent, tete: [mel(0, 0.24, m) - 0.25 * vent, mel(0.02, -0.12, m), mel(0, -0.14, m) + 0.12 * vent] };
+    pose = { ...pose, bg: mixM(pose.bg, G.quoi(-0.1), s), bd: mixM(pose.bd, G.quoi(-0.1), s), torse: 0.04 - 0.1 * vent, tete: [mel(0, 0.24, m) - 0.25 * vent, mel(0.02, -0.12, m), mel(0, -0.14, m) + 0.12 * vent] };
     pose = saisir(ENZO2, 0.12, 1, plante(ENZO2, 0.12, 1, pose), { d: [ENZO2[0] - 0.46, 2.78 + 0.04 * Math.sin(T * 10), ENZO2[2] + 0.34] }, m);
     A.push(enzo(c, ENZO2, 0.12, pose, F(vent > 0.5 ? "plisse" : m > 0.4 ? "haut" : s > 0.4 ? "normal" : "bas", s > 0.4 ? "inquiet" : "triste", m > 0.5 ? "pince" : "triste")));
   }
@@ -244,7 +244,7 @@ function s5(c: Ctx): ActeurM[] {
   const rI = regarde(ENZO5, RY5, 1, [INES5[0], 2.2, 0], 1), rJ = regarde([ENZO5[0], -0.3, ENZO5[2]], RY5, 1, jc, 1);
   const kj = p === "s5p1" ? v3 : p === "s5p2" ? k01(T, e.pan, e.pan + 0.3) : fen(T, e.c("s5p3") - 1, e.c("s5p3") - 0.5, 90, 91);
   const fr = p === "s5p3" ? k01(T, t2(d, 4, 19) - 0.1, t2(d, 4, 19) + 0.1) : 0;
-  pz = { ...pz, tete: [mel(rI[0], rJ[0] - 0.1, kj), mel(rI[1], rJ[1], kj) - 0.04 * fr, 0.05 * Math.sin(T * 1.6) * (1 - kj)], torse: 0.06 + 0.1 * fr, bg: [-0.9, 0.08, -0.95], bd: mixM([-0.9, 0.08, -0.95], [-1.15, 0.2, -1.5], fr) };
+  pz = { ...pz, tete: [mel(rI[0], rJ[0] - 0.1, kj), mel(rI[1], rJ[1], kj) - 0.04 * fr, 0.05 * Math.sin(T * 1.6) * (1 - kj)], torse: 0.06 + 0.1 * fr, bg: [-0.9, 0.08, -0.95], bd: [-0.9, 0.08, -0.95] };
   A.push(enzo(c, ENZO5, RY5, pz, p === "s5p1" ? (v3 > 0.5 ? F("grand", "haut", "ferme") : F("joie", "doux", "sourire", [0, 0], ["joues"])) : F(fr > 0.4 ? "plisse" : "grand", fr > 0.4 ? "colere" : "inquiet", pe ? "rire" : "pince"), { posture: "assis" }, pe));
   // Inès : tendre, puis désolée
   let pa = assisSur(T, ASSISE(0.95), 0.95, 2);
@@ -254,10 +254,10 @@ function s5(c: Ctx): ActeurM[] {
   // Jean-Claude sur SA chaise
   const M = tr(null, [0, 1.13, -1.08], undefined, 1.0), sort = p === "s5p1" ? k01(T, e.trois, e.trois + 0.12) : 1, reb = p === "s5p1" ? sursaut(T, e.trois + 0.1, 20, 0.12) : 0;
   const vol = fen(T, e.frite - 0.16, e.frite + 0.02, e.frite + 0.1, e.frite + 0.34), a = T > e.frite + 0.04 && T < e.avale + 0.1;
-  A.push(acteur("jc", [0, -6, -1.08], 0, 0.01, debout(0), LE_VENDEUR, F("ferme", "plat", "ferme"), { figurant: true, etat: { enLair: true }, plus: (L) => {
+  A.push(acteur("jc", [0, -40, -40], 0, 0.01, debout(0), LE_VENDEUR, F("ferme", "plat", "ferme"), { figurant: true, etat: { enLair: true }, plus: (L) => {
     let v = vie(T, 8, {}, 0.12);
-    const cible: V3 = p === "s5p1" ? [ENZO5[0], 2.2, 0.2] : p === "s5p2" ? [-1.9, 2.4, 1.5] : teteDe([ENZO5[0], -0.3, ENZO5[2]]);
-    v = { ...vers(M, cible, v, 1 - vol), paupiere: p === "s5p2" && T > e.avale ? 0.52 : 0.4, colere: 0.45, tasse: 1 - sort, etire: [-0.36 * vol, mel(-0.34, 0, sort) + 0.08 * reb - 0.56 * vol, 0.5 * vol], bec: a ? 0.25 + (T > e.avale - 0.5 ? 0.25 * Math.max(0, Math.sin(T * 24)) : 0) : vol * 0.8, gonfle: 0.2 + 0.6 * k01(T, e.avale, e.avale + 0.2) };
+    const cible: V3 = p === "s5p1" ? [-0.7, 2.3, 4] : p === "s5p2" ? [-1.9, 2.4, 1.5] : teteDe([ENZO5[0], -0.3, ENZO5[2]]);
+    v = { ...vers(M, cible, v, 1 - vol), paupiere: p === "s5p2" && T > e.avale ? 0.52 : 0.4, colere: 0.45, tasse: 1 - sort, etire: [-0.36 * vol, mel(-0.34, p === "s5p1" ? 0.16 : 0, sort) + 0.08 * reb - 0.56 * vol, 0.5 * vol], bec: a ? 0.25 + (T > e.avale - 0.5 ? 0.25 * Math.max(0, Math.sin(T * 24)) : 0) : vol * 0.8, gonfle: 0.2 + 0.6 * k01(T, e.avale, e.avale + 0.2) };
     if (vol > 0.02) { v.lacet = mel(v.lacet, -0.5, vol); v.tangage = mel(v.tangage, 0.75, vol); }
     if (p === "s5p3") v.roulis = 0.3 * fr;
     oiseau(L, M, JC_TABLE, v);
@@ -265,7 +265,7 @@ function s5(c: Ctx): ActeurM[] {
   } }));
   // les autres tables
   for (const [i, x, z, s] of [[5, -4.4, -2.9, -1], [9, -4.4, -2.9, 1], [12, 4.5, -2.7, -1], [16, 4.5, -2.7, 1]]) { const q = PASSANTS[i], y = -s * PI / 2; A.push(passant(`t${i}`, i, [x + s * 1.42, 0, z], y, T, { pose: { ...assisSur(T, ASSISE(), q.ech, i), tete: [0.3 * Math.sin(T * 1.3 + i), 0.05, 0] }, v: p === "s5p3" || p === "s5p2" ? (Mq, v) => vers(Mq, teteDe(ENZO5), v, k01(T, e.frite, e.frite + 0.3)) : undefined })); }
-  A.push(marcheur("serveur", 21, [[-8, 3.6], [9, 3.0]], e.c("s5p1") - 1.2, 1.9, T));
+  A.push(marcheur("serveur", 21, [[-8, -4.15], [9, -4.15]], e.c("s5p1") - 3.3, 1.9, T));
   return p === "s5p1" ? A : A.filter((x) => x.id !== "serveur");
 }
 /** Repère du bout du bec (même chaîne que `oiseau`). */
@@ -282,7 +282,7 @@ function s6(c: Ctx): ActeurM[] {
   if (p === "s6p1") {
     const a = e.c("s6p1"), s = k01(T, a + 1.5, a + 1.85);
     let po = assisSur(T, ASSISE(), 1, 0);
-    po = { ...po, torse: 0.34 - 0.1 * s, bg: [-0.95, -0.22, -1.75], bd: [-0.95, -0.22, -1.75], tete: [mel(-0.1, mel(0.75, 0.1, k01(T, e.refus + 0.75, e.refus + 1.0)), k01(T, a + 0.45, a + 0.75)), mel(0.2, 0.02, k01(T, a + 0.4, a + 0.7)) + 0.2 * k01(T, e.refus + 0.9, e.refus + 1.2), 0] };
+    po = { ...po, torse: 0.32 - 0.1 * s, bg: [-0.62, 0.02, -0.75], bd: [-0.95, -0.22, -1.75], tete: [mel(-0.1, mel(0.75, 0.1, k01(T, e.refus + 0.75, e.refus + 1.0)), k01(T, a + 0.45, a + 0.75)), mel(0.2, 0.02, k01(T, a + 0.4, a + 0.7)) + 0.2 * k01(T, e.refus + 0.9, e.refus + 1.2), 0] };
     A.push(enzo(c, BANC6, PI / 2, po, F(T > a + 0.5 && T < e.refus + 0.7 ? "normal" : "bas", "triste", "triste", [0, 0], ["cernes"])));
     A.push(marcheur("m1", 13, [[-2.0, 8.5], [-2.0, -14]], a - 1.7, 3.4, T));
     return A;

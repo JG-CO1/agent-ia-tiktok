@@ -26,7 +26,7 @@ export const PLACES: Record<string, Place[]> = {
   rome: rondes({ r0: 8.8, rangs: 8, h: 0.55, nuit: 0.18, g: 5 }),
   "rome-podium": rondes({ r0: 8.8, rangs: 8, h: 0.55, nuit: 0.18, g: 5 }),
   miami: [
-    ...droites({ c: [0, 0, -7.8], ry: 0, rangs: 9, parRang: 16, h: 0.3, nuit: 0.55, g: 1 }), ...droites({ c: [0, 0, 9.0], ry: PI, rangs: 7, parRang: 16, h: 0.3, nuit: 0.55, g: 900, allee: 1.9 }),
+    ...droites({ c: [0, 0, -7.8], ry: 0, rangs: 9, parRang: 16, h: 0.3, nuit: 0.55, g: 1 }), ...droites({ c: [0, 0, 9.0], ry: PI, rangs: 7, parRang: 16, h: 0.3, nuit: 0.55, g: 900, allee: 3.3 }),
     ...droites({ c: [-7.6, 0, 0], ry: PI / 2, rangs: 9, parRang: 14, h: 0.3, nuit: 0.55, g: 1900 }), ...droites({ c: [7.6, 0, 0], ry: -PI / 2, rangs: 9, parRang: 14, h: 0.3, nuit: 0.55, g: 2900 }),
   ],
   atlanta: [

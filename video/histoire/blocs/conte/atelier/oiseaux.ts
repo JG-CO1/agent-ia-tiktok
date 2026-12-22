@@ -230,7 +230,7 @@ function accessoires(L: ListeO, s: StyleOiseau, B: M4, H: M4, M: M4, g: number, 
       break;
     case "serviette":
       D([0, 0.3, zp + 0.025], [0.42, 0.36, 0.04], "#FFFFFF", B, [-0.1, 0, 0], "tissu");
-      for (const [x, y] of [[-0.12, 0.38], [0.02, 0.26], [0.14, 0.38], [-0.08, 0.18], [0.13, 0.2]]) D([x, y, zp + 0.045], [0.07, 0.07, 0.012], c, B, [-0.1, 0, 0], "tissu");
+      for (const [x, y] of [[-0.12, 0.38], [0.02, 0.26], [0.14, 0.38], [-0.08, 0.18], [0.13, 0.2]]) D([x, y, zp + 0.045], [0.07, 0.07, 0.012], "#E8384A", B, [-0.1, 0, 0], "tissu");
       for (const q of [-1, 1]) D([q * 0.2, 0.49, 0.2], [0.09, 0.08, 0.34], "#FFFFFF", B, undefined, "tissu");
       break;
     case "echarpe":

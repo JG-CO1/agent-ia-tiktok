@@ -49,17 +49,17 @@ const PL: Record<Seg, [string, Fn]> = {
   // ---------------------------------------------------------------- 2 La règle
   s2p1: ["« C'est la règle n°20 » : le panneau, puis la caméra glisse sur un voisin qui jure que « ça va »… et se fend en direct", (c) => {
     const e = E(N(c)), k = lisse((c.T - e.c.s2p1 - 1.15) / 1.3);
-    return vue("or", mv([-1.1, 2.75, 3.7], [0.15, 2.05, 4.5], k), mv([PANNEAU[0], 2.75, PANNEAU[2]], [0.4, 1.75, -0.35], k), mel(48, 50, k), mel(0.46, 0.44, k), c.T < e.c.s2p1 + 1.6 ? NET : {});
+    return vue("or", mv([-1.35, 2.75, 3.1], [0.35, 2.05, 4.6], k), mv([PANNEAU[0], 2.75, PANNEAU[2]], [0.42, 1.75, -0.2], k), mel(48, 50, k), mel(0.46, 0.44, k), c.T < e.c.s2p1 + 1.6 ? NET : {});
   }],
   s2p2: ["« Sinon, tu craques. Genre, en vrai » : son doigt de porcelaine se détache, rebondit, il le ramasse poliment", (c) => trv(c, "or", [0.2, 1.55, 4.5], [0.25, 1.4, 4.1], [0.72, 1.28, -0.3], [0.72, 1.2, -0.2], 49, 0.46)],
   // ---------------------------------------------------------------- 3 Personne va bien
-  s3p1: ["« La boulangère, elle a l'oreille au scotch » : l'oreille glisse, elle la rattrape, un coup de scotch, sourire", (c) => trv(c, "dedans", [1.35, 2.35, 2.2], [1.1, 2.4, 1.0], [0.05, 1.95, -2.0], [0.2, 2.25, -2.0], [46, 38], 0.42, { ouverture: 0.0007, flou: 0.0055 })],
+  s3p1: ["« La boulangère, elle a l'oreille au scotch » : l'oreille glisse, elle la rattrape, un coup de scotch, sourire", (c) => trv(c, "dedans", [1.35, 2.35, 2.2], [1.1, 2.4, 1.0], [-0.05, 1.95, -2.0], [0.02, 2.22, -2.0], [46, 40], 0.42, { ouverture: 0.0007, flou: 0.0055 })],
   s3p2: ["« Mon prof de maths, il tient avec des agrafes » : clac sur la joue, clac sur le front, devant ses équations", (c) => trv(c, "dedans", [-0.35, 2.35, 2.6], [-0.7, 2.45, 1.0], [-0.5, 2.25, -2.75], [-0.62, 2.4, -2.75], [47, 41], 0.42)],
-  s3p3: ["« Personne va bien, ici » (contrechamp) : toute la classe fissurée lève le pouce ; Noé au milieu", (c) => trv(c, "dedans", [0.45, 2.5, -3.55], [0.25, 2.35, -3.1], [0, 1.3, 1.6], [0, 1.35, 1.6], 52, 0.45)],
+  s3p3: ["« Personne va bien, ici » (contrechamp) : toute la classe fissurée lève le pouce ; Noé au milieu", (c) => trv(c, "dedans", [0.45, 2.5, -3.55], [0.25, 2.35, -3.1], [0, 1.3, 1.6], [0, 1.35, 1.6], 58, 0.44)],
   // ---------------------------------------------------------------- 4 Sami
   s4p1: ["« Sauf mon grand frère, Sami » : il arrive, impeccable ; Noé l'inspecte à la loupe, rien", (c) => trv(c, "jour", [0.45, 1.9, 6.4], [0.4, 2.0, 5.2], [0.05, 1.75, -1.0], [0.2, 1.7, -0.1], 50, 0.44)],
   s4p2: ["SAMI : « Ça va, frérot. T'inquiète. » (gros plan) : clin d'œil, pouce de cuir", (c) => { const h: V3 = [-0.42, 2.42, -0.35]; return trv(c, "jour", add(h, [1.25, -0.05, 3.45]), add(h, [1.15, -0.05, 3.15]), add(h, [-0.05, -0.12, 0.1]), add(h, [-0.05, -0.1, 0.1]), 37, 0.42, GP); }],
-  s4p3: ["« Il dit ça tous les jours. J'le trouvais trop fort » : Sami fait voler les crêpes, Noé applaudit", (c) => trv(c, "dedans", [0.75, 2.2, 5.9], [0.55, 2.2, 5.3], [0.15, 1.75, -0.7], [0.15, 1.75, -0.7], 51, 0.46)],
+  s4p3: ["« Il dit ça tous les jours. J'le trouvais trop fort » : Sami fait voler les crêpes, Noé applaudit", (c) => trv(c, "dedans", [0.7, 2.25, 6.2], [0.5, 2.25, 5.6], [0.12, 1.85, -0.7], [0.12, 1.85, -0.7], 52, 0.47)],
   // ---------------------------------------------------------------- 5 Les gants
   s5p1: ["« Par contre, il garde ses gants. Tout l'temps » (gros plan) : il resserre le cuir noir", (c) => trv(c, "jour", [0.75, 2.05, 2.55], [0.6, 1.95, 2.2], [-0.52, 1.72, 0.3], [-0.52, 1.68, 0.3], 40, 0.46, GP)],
   s5p2: ["« Même en plein été » : bermuda, pieds dans la pataugeoire… et gants de cuir ; la glace de Noé fond", (c) => trv(c, "jour", [0.5, 2.1, 5.3], [0.45, 2.05, 5.0], [0.02, 1.35, -0.1], [0.02, 1.35, -0.1], 50, 0.46)],
