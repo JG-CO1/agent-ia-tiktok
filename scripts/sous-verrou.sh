@@ -6,10 +6,14 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export TRAVAIL='export TMPDIR=$(mktemp -d /tmp/planche-XXXXXX); RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 npx tsx scripts/histoire.ts "$@"; r=$?; rm -rf "$TMPDIR"; exit $r'
+# le cache Webpack grossit sans fin (19 Go en une journée) : on le vide au-delà de 6 Go, il se refait tout seul
+[ "$(du -sm node_modules/.cache/webpack 2>/dev/null | cut -f1 || echo 0)" -gt 6000 ] 2>/dev/null && rm -rf node_modules/.cache/webpack
 libre() { flock -n /tmp/rendu.lock true 2>/dev/null; } # aucun rendu complet en cours
+# les Shorts passent devant les longues (ils sont livrés d'abord)
+case "${2:-}" in sportif-*|vie-*) PAUSE=5 ;; *) PAUSE=0.4 ;; esac
 while :; do
   # code 75 = verrou occupé (flock -E), à ne pas confondre avec un échec du rendu
   flock -n -E 75 /tmp/planche.lock sh -c "$TRAVAIL" _ "$@"; r=$?; [ $r -ne 75 ] && exit $r
   if libre; then flock -n -E 75 /tmp/planche2.lock sh -c "$TRAVAIL" _ "$@"; r=$?; [ $r -ne 75 ] && exit $r; fi
-  sleep 2
+  sleep $PAUSE
 done

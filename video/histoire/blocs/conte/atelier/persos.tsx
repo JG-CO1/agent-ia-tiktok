@@ -12,7 +12,7 @@ import { bx, cy, pq, sp, type Fam, type ListeO } from "./dessin";
 
 export { F } from "../rires/histoire";
 export type { Face } from "../rires/histoire";
-export type Coupe = "court" | "degrade" | "carre" | "petard" | "long" | "chignon" | "queue" | "couettes" | "tresses" | "afro" | "boucles" | "couronne" | "chauve" | "meche";
+export type Coupe = "court" | "degrade" | "carre" | "petard" | "long" | "chignon" | "queue" | "couettes" | "tresses" | "afro" | "boucles" | "couronne" | /** crâne lisse, côtés et nuque rasés court */ "tonsure" | "chauve" | "meche";
 export type Tenue = "tshirt" | "hoodie" | "pull" | "chemise" | "costume" | "veste" | "manteau" | "robe" | "salopette" | "tablier" | "maillot" | "blouse" | "pyjama" | /** torse nu, short large, chaussures montantes */ "boxe" | /** peignoir de boxeur */ "peignoir";
 export type Acc = "lunettes" | "casquette" | "bonnet" | "echarpe" | "sac" | "casque" | "chapeau" | "beret" | "toque" | "boucles" | "noeud" | "cravate" | "montre" | "bandeau" | /** gants de boxe (couleur c3) */ "gants" | /** ruban et médaille d'or */ "medaille";
 export type Style = {
@@ -51,6 +51,11 @@ function cheveux(L: ListeO, H: M4, st: Style): void {
       sp(L, [0, 0.78, -0.02], [0.8, 0.26, 0.8], st.peau, "peau", undefined, H);
       B([0, 0.42, -0.43], [0.86, 0.38, 0.12]);
       for (const s of [-1, 1]) sp(L, [s * 0.46, 0.5, -0.06], [0.2, 0.34, 0.44], c, "laine", undefined, H);
+      return;
+    case "tonsure":
+      sp(L, [0, 0.78, -0.02], [0.8, 0.22, 0.8], st.peau, "peau", undefined, H);
+      B([0, 0.46, -0.412], [0.83, 0.4, 0.04], undefined, d);
+      for (const s of [-1, 1]) { B([s * 0.411, 0.5, -0.2], [0.03, 0.3, 0.42], undefined, d); B([s * 0.411, 0.44, 0.03], [0.026, 0.16, 0.1], undefined, d); }
       return;
     case "degrade":
       B([0, 0.87, -0.02], [0.84, 0.16, 0.86]);

@@ -22,16 +22,16 @@ export const ZZ = {
   /** 15-19 ans, Cannes : maillot rouge, short blanc */ cannes: { ...z, coupe: "court", tenue: "tshirt", haut: "#C8262E", bas: "#F6F4EE", pied: "#1E1E22", c2: "#F6F4EE", court: true } as Style,
   /** Cannes, au vestiaire : tee-shirt gris mouillé, short */ vestiaire: { ...z, coupe: "court", tenue: "tshirt", haut: "#A8ACB2", bas: "#2A3448", pied: "#F2EEE4", c2: "#8E9298", court: true } as Style,
   /** 20-24 ans, Bordeaux : marine et blanc, début de tonsure */ bordeaux: { ...z, coupe: "degrade", tenue: "tshirt", haut: "#1E2A52", bas: "#1E2A52", pied: "#16161A", c2: "#F6F4EE", court: true } as Style,
-  /** équipe de France : bleu, short blanc, chaussettes rouges (couleurs seules) */ bleus: { ...z, coupe: "couronne", tenue: "tshirt", haut: "#2448B0", bas: "#F6F4EE", pied: "#16161A", c2: "#D8323A", court: true } as Style,
+  /** équipe de France : bleu, short blanc, chaussettes rouges (couleurs seules) */ bleus: { ...z, coupe: "tonsure", tenue: "tshirt", haut: "#2448B0", bas: "#F6F4EE", pied: "#16161A", c2: "#D8323A", court: true } as Style,
   /** les Bleus en 1994 : encore des cheveux */ bleus94: { ...z, coupe: "degrade", tenue: "tshirt", haut: "#2448B0", bas: "#F6F4EE", pied: "#16161A", c2: "#D8323A", court: true } as Style,
-  /** Turin : rayures noires et blanches (dessinées par `joueur`) */ turin: { ...z, coupe: "couronne", tenue: "tshirt", haut: "#F6F4EE", bas: "#F6F4EE", pied: "#16161A", c2: "#16161A", court: true } as Style,
-  /** Turin, le soir dans la rue : veste de ville */ soir: { ...z, coupe: "couronne", tenue: "veste", haut: "#3A3E4A", bas: "#2A3448", pied: "#F2EEE4", c2: "#5A5E6A" } as Style,
-  /** Madrid : tout en blanc */ madrid: { ...z, coupe: "couronne", tenue: "tshirt", haut: "#FBFBF8", bas: "#F4F4F0", pied: "#16161A", c2: "#C8CCD4", court: true } as Style,
+  /** Turin : rayures noires et blanches (dessinées par `joueur`) */ turin: { ...z, coupe: "tonsure", tenue: "tshirt", haut: "#F6F4EE", bas: "#F6F4EE", pied: "#16161A", c2: "#16161A", court: true } as Style,
+  /** Turin, le soir dans la rue : veste de ville */ soir: { ...z, coupe: "tonsure", tenue: "veste", haut: "#3A3E4A", bas: "#2A3448", pied: "#F2EEE4", c2: "#5A5E6A" } as Style,
+  /** Madrid : tout en blanc */ madrid: { ...z, coupe: "tonsure", tenue: "tshirt", haut: "#FBFBF8", bas: "#F4F4F0", pied: "#16161A", c2: "#C8CCD4", court: true } as Style,
   /** l'élève entraîneur : pull gris, jean */ eleve: { ...z, coupe: "chauve", tenue: "pull", haut: "#7A8290", bas: "#2E4468", pied: "#3A2A20", c2: "#626A78" } as Style,
   /** l'entraîneur : costume bleu nuit, chemise blanche */ coach: { ...z, coupe: "chauve", tenue: "costume", haut: "#1E2A48", bas: "#1E2A48", pied: "#16161A", c2: "#FFFFFF", c3: "#1A2038", acc: ["cravate"] } as Style,
 };
 export const ECH = { bebe: 0.36, enfant: 0.68, ado: 0.82, jeune: 0.96, adulte: 1.02 };
-/** Tonsure en couronne, crâne lisse : `ZZ.*` avec `coupe: "couronne"` la dessine déjà. Barbe de trois jours de l'entraîneur : `barbe3(L, sq)`. */
+/** Tonsure en couronne, crâne lisse : `ZZ.*` avec `coupe: "tonsure"` la dessine déjà. Barbe de trois jours de l'entraîneur : `barbe3(L, sq)`. */
 export const barbe3 = (L: ListeO, sq: ActeurM["sq"], c = "#8A7A6C"): void => { bx(L, [0, 0.08, 0.02], [0.79, 0.16, 0.79], c, "mat", undefined, sq.tete, undefined, false); for (const s of [-1, 1]) bx(L, [s * 0.385, 0.22, 0.1], [0.04, 0.2, 0.42], c, "mat", undefined, sq.tete, undefined, false); };
 export const GENS = {
   papa: { peau: "#D8A67C", iris: "#4A3626", poil: "#4A3E36", coupe: "court", tenue: "pull", haut: "#5E6E52", bas: "#4A4438", pied: "#3A2A20", c2: "#4E5C44" } as Style,
@@ -178,6 +178,15 @@ export function plongeon(T: number, t0: number, p: V3, ry: number, cote: 1 | -1,
 export const glissade = (T: number, g = 0): Pose => ({ y: -0.47, torse: -0.22, tete: [0, -0.32, 0], bg: [-2.3 + 0.08 * Math.sin(T * 6 + g), 0.75, -0.2], bd: [-2.3 - 0.08 * Math.sin(T * 6 + g), 0.75, -0.2], jg: [0.05, 0.1, 1.6], jd: [0.05, 0.1, 1.6], pg: 1.2, pd: 1.2 });
 /** Mains sur la coupe : `M` = repère de la coupe ; à poser au-dessus de la tête. Renvoie la pose avec les deux mains collées aux anses. */
 export function tientCoupe(p: V3, ry: number, ech: number, pose: Pose, coupe: V3, demi = 0.3): Pose { const sq = squelette(p, ry, pose, ech), c = Math.cos(ry), s = Math.sin(ry); return { ...pose, bg: brasVers(sq, "g", [coupe[0] + c * demi, coupe[1], coupe[2] - s * demi]).m, bd: brasVers(sq, "d", [coupe[0] - c * demi, coupe[1], coupe[2] + s * demi]).m }; }
+/**
+ * Coupe brandie au-dessus du front, à portée réelle des mains (les bras ne montent pas plus haut que le crâne : ne jamais la poser plus haut, elle flotterait).
+ * `k` 0..1 = levée (de la poitrine jusqu'en haut). Renvoie la pose et le repère à donner à `coupe(L, M, …)`. Hauteur à cadrer : ≈ 3,7 u.
+ */
+export function leveCoupe(p: V3, ry: number, ech: number, pose: Pose, k = 1, e = 1): { pose: Pose; M: M4 } {
+  const y = p[1] + ech * (1.35 + 1.22 * k), z = ech * (0.86 - 0.28 * k), c = Math.cos(ry), s = Math.sin(ry), b: V3 = [p[0] + s * z, y, p[2] + c * z], d = 0.21 * e + 0.12 * ech;
+  const sq = squelette(p, ry, pose, ech), main = (q: 1 | -1): V3 => [b[0] + q * c * d, y - 0.04 * ech, b[2] - q * s * d];
+  return { pose: { ...pose, bg: brasVers(sq, "g", main(1)).m, bd: brasVers(sq, "d", main(-1)).m }, M: tr(null, b, [0, ry, 0]) };
+}
 export const regard = regarde;
 
 // ------------------------------------------------------------------ Le terrain

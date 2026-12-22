@@ -59,7 +59,7 @@ export const CANARD: StyleOiseau = { espece: "canard", corps: "#FBFAF4", aile: "
 export const POUSSIN: StyleOiseau = { espece: "poussin", corps: "#FFD84A", aile: "#FFE27A", barre: "#F2B82E", cou: "#FFD84A", poitrine: "#FFE27A", iris: "#3A2A1E", bec: "#FF9A2E", patte: "#FF9A2E", t: 0.62 };
 
 /** Hauteur du dessus du crâne (repère de la tête) selon la coupe : les pattes s'y posent exactement. */
-const HAUT: Record<Coupe, number> = { court: 0.94, degrade: 0.995, carre: 0.94, petard: 1.16, long: 0.94, chignon: 0.94, queue: 0.94, couettes: 0.94, tresses: 0.94, afro: 1.25, boucles: 1.07, couronne: 0.905, chauve: 0.8, meche: 0.95 };
+const HAUT: Record<Coupe, number> = { court: 0.94, degrade: 0.995, carre: 0.94, petard: 1.16, long: 0.94, chignon: 0.94, queue: 0.94, couettes: 0.94, tresses: 0.94, afro: 1.25, boucles: 1.07, couronne: 0.905, tonsure: 0.905, chauve: 0.8, meche: 0.95 };
 export function surTete(sq: { tete: M4 }, coupe: Coupe, o: { t?: number; acc?: Acc[]; ry?: number; dx?: number; dz?: number; dy?: number; rz?: number } = {}): M4 {
   const a = o.acc ?? [];
   const h = a.includes("chapeau") ? 1.35 : a.includes("toque") ? 1.45 : a.includes("bonnet") ? 1.36 : a.includes("beret") ? 1.08 : a.includes("casquette") ? 1.06 : a.includes("casque") ? 1.015 : HAUT[coupe];
