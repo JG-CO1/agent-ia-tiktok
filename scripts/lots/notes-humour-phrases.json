@@ -1,0 +1,27 @@
+{
+ "lettre": "C",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Margot, héroïne et narratrice (« Audrey »), Gontran le boulanger (« Raphael »), tatie Huguette (« Grandma Clo »), Steeve (« Maxime ») : deux voix féminines distinctes. Durée 88,0 s. Compteur humour : 6, inchangé.",
+  "- **Structure** : 9 scènes, 53 plans, 198 mots prononcés, 3 gros plans (les cœurs dans les yeux, « l'assassin, c'est », le hurlement). La question finale n'est volontairement pas terminée.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun film, livre ou lieu réel, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Point-de-Suspension, petite ville originale où rien n'est fini : enseignes « BOULANGE », « CINÉM », « PHARMA », « DOCTE », « ÉPICE », affiche « LE RETOUR DU », pont coupé en deux, banc en forme de virgule, fontaine en trois points.",
+  "",
+  "**Personnages.** Margot (salopette rouge, bandeau turquoise à pois), Gontran (toque, grosse moustache, baguette), tatie Huguette (robe jaune, lunettes roses, maniques), Steeve (chemise à fleurs, bouquet), le violoniste, les passants.",
+  "",
+  "**Indice filé.** À chaque phrase que Margot termine, un élément du décor disparaît derrière elle dans un petit « pouf » : l'arbre, le lampadaire, la statue, le coiffeur, la maison violette, le clocher, le banc, la fontaine, la pharmacie, la piscine, les immeubles, le cinéma, le docteur. Rien ne revient avant la fin, sauf dans le flash-back.",
+  "",
+  "**Son commun.** Musique de marque originale, version rapide, gain 0,30. 35 bruitages synthétisés en local (`video/public/sfx/phrases/`), 171 sons placés sur les mots et les gestes : poufs, bulles qui tombent, plouf, ressort, explosion du four, violon, grillons du champ vide, retour de la ville."
+ ],
+ "scenes": [
+  {"son": "gros « SPLASH » à 2,83 s, canard de bain qui couine.", "transition": "ouverture directe sur « Attention au… », puis la chute.", "cle_titre": "Accroche (0–3 s)", "cle": "« Attention au… — Au quoi ? » SPLASH : le concept est compris en trois secondes."},
+  {"son": "gouttes, trois petits poufs dans le dos de Margot.", "transition": "Margot trempée face à nous ; l'arbre, le lampadaire et la statue s'effacent derrière elle."},
+  {"son": "bulle « … » qui tombe, croc à 16,32 s, ressort, cheveux qui triplent.", "transition": "devant la BOULANGE ; pouf, plus de coiffeur.", "cle_titre": "Gag", "cle": "« Ne la mangez jamais avec… Bonne journée ! » : la baguette fait tripler ses cheveux."},
+  {"son": "porte du four, explosion à 24,96 s, suie, poufs.", "transition": "la cuisine-terrasse d'Huguette, puis plus de maison ni de clocher."},
+  {"son": "violon, pétales, bulle qui tombe, poufs du violoniste, de la fontaine et de la pharmacie.", "transition": "la déclaration jamais finie de Steeve."},
+  {"son": "page tournée, planches du pont, tapes du docteur.", "transition": "quatre exemples en rafale : l'affiche, le panneau, le roman, le docteur."},
+  {"son": "poufs sur « Sujet ! Verbe ! Complément ! POINT ! », hurlement à 59,66 s, rafale de disparitions.", "transition": "le craquage : la ville s'évapore mot après mot."},
+  {"son": "silence, pouf à 65,97 s, grillons, meuh, petits rappels des poufs dans le flash-back.", "transition": "travelling arrière : plus de ville, un champ et quatre personnes.", "cle_titre": "Twist (S8)", "cle": "« À chaque phrase finie, un bâtiment disparaît » : c'est Margot qui effaçait la ville depuis le début."},
+  {"son": "applaudissements, pops des bâtiments qui reviennent, bouchon sur la dernière phrase.", "transition": "la ville repousse à chaque phrase coupée ; Margot se bouche la bouche, clin d'œil.", "cle_titre": "Fin", "cle": "la question reste en suspens : « Et toi, la phrase que tu ne finis jamais, c'est… »"}
+ ]
+}
