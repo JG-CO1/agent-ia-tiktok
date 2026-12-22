@@ -1,0 +1,27 @@
+{
+ "lettre": "C",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Norbert, héros et narrateur (« Maxime »), Jacky (« Raphael »), Brigitte (« Clara Dupont »), Clémence (« Adina ») : deux voix féminines distinctes. Durée 83,2 s. Compteur humour : 6, inchangé.",
+  "- **Structure** : 9 scènes, 56 plans, 211 mots prononcés, 5 gros plans (l'œil, la tartine en l'air, « tu… bus », le papier dedans, les deux mains).",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucune chaîne ni compétition réelle, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Direct-les-Bains, petite ville balnéaire originale : façades roses, vertes et jaunes, volets, banderoles « ALLEZ NORBERT », pupitre « EN DIRECT ». Habillage de direct sportif inventé : tableau de score (NORBERT 0–1 TARTINE), pastille DIRECT / HORS ANTENNE, bandeau RALENTI.",
+  "",
+  "**Personnages.** Norbert (pyjama rayé puis polo orange, chaussettes dépareillées), Jacky (veste rouge, cravate jaune, moustache), Brigitte (veste violette, casque blond), Clémence (robe verte à pois, arrosoir), les voisins aux fenêtres, un chien.",
+  "",
+  "**Gag filé.** Le ralenti : la tartine en S3, puis la marche ratée de Jacky en S9, commentée cette fois par Norbert et Clémence.",
+  "",
+  "**Son commun.** Musique de marque originale, version rapide, gain 0,30. 39 bruitages synthétisés en local (`video/public/sfx/commentateurs/`), 139 sons placés sur les mots et les gestes : foule et ola (sans mots), grille-pain, chute de tartine, portes du bus, sueur, sifflet, confettis, sting."
+ ],
+ "scenes": [
+  {"son": "œil qui s'ouvre (petit « pop »), coup de sifflet, foule qui gronde.", "transition": "ouverture directe sur l'œil, puis les commentateurs au pied du lit.", "cle_titre": "Accroche (0–3 s)", "cle": "« ET IL OUVRE UN ŒIL ! » : un réveil commenté comme une finale."},
+  {"son": "acclamations de la rue (sans mots), claquement de l'habillage.", "transition": "les voisins à leurs fenêtres trouvent ça normal, Norbert non."},
+  {"son": "ressort du grille-pain, silence, « splotch » à 16,2 s, puis le même bruit étiré au ralenti.", "transition": "la tartine tombe, le score passe à 0–1, ralenti de la chute.", "cle_titre": "Gag", "cle": "Norbert contre sa tartine : 0–1, côté beurre."},
+  {"son": "pas de course, portes du bus qui claquent à 26,6 s, moteur qui s'éloigne.", "transition": "travelling de course, puis Norbert face aux commentateurs."},
+  {"son": "bourdonnement du néon, chasse d'eau.", "transition": "les deux têtes surgissent au-dessus de la porte."},
+  {"son": "gouttes de sueur, arrosoir, feuillage, « boulette » soulignée par la foule.", "transition": "la rue de Clémence ; les commentateurs sortent du buisson."},
+  {"son": "« STOP » et coupure nette, micros posés, pas qui s'éloignent, papier dans la poubelle à 59 s, puis un vrai silence.", "transition": "la pastille passe en HORS ANTENNE ; Norbert seul après son lancer de dix mètres."},
+  {"son": "larsen puis sting à 61,7 s, couvercle de poubelle qui saute à 67 s, confettis.", "transition": "Clémence debout sur le muret, un micro à la main ; puis la poubelle s'ouvre.", "cle_titre": "Twist (S8)", "cle": "Clémence aussi est commentatrice."},
+  {"son": "marche ratée à 76 s, coussin, ralenti, ola finale et fondu de la musique.", "transition": "Norbert et Clémence commentent la chute de Jacky ; plan large final.", "cle_titre": "Fin", "cle": "la question est la dernière chose prononcée : « quel moment de ta vie mérite un ralenti ? »"}
+ ]
+}

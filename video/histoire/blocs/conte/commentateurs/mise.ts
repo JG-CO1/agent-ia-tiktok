@@ -1,5 +1,6 @@
-/** « Commentateurs sportifs » (lot 33 C) — préparation (SQUELETTE à remplacer par l'agent de monde). */
+/** « Commentateurs sportifs » (humour, lot 33 C) — préparation : instants RÉELS des mots, répliques, instants des gags. */
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import { preparerConte } from "../lib";
+import { completer, type DonneesE } from "./histoire";
 
-export const preparer = (r: RecitBlocs, m: Minutage) => preparerConte(r, m, { habitants: () => [], evenements: () => ({}) });
+export const preparer = (r: RecitBlocs, m: Minutage): DonneesE => completer(preparerConte(r, m, { habitants: () => [], evenements: () => ({}) }), r, m);

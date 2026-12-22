@@ -19,7 +19,14 @@ def b() -> None:
               recadrage=(0.5, 0.476, 1.05), vignette=(0.3, 0.7, 0.5), etal=(1.12, 1.25, 1.0))
 
 
-TOUT = {"B": b}
+def c() -> None:
+    # Norbert en pyjama, yeux exorbités, sa tartine à la main, deux micros tendus ; Jacky le commentateur hurle derrière lui.
+    fabriquer(f"{S}/humour-commentateurs/miniature-brut-1.png", f"{O}/video_C_commentateurs/miniature.jpg",
+              "TOUTE MA VIE", y=412, taille=168, couleur=JAUNE, coupe=["TOUTE", "MA VIE"],
+              recadrage=(0.5, 0.476, 1.05), vignette=(0.3, 0.7, 0.5), etal=(1.12, 1.25, 1.0))
+
+
+TOUT = {"B": b, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):
