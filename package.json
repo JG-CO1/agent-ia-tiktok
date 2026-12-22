@@ -1,0 +1,30 @@
+{
+ "name": "gros-ecart",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "voix": "python3 tools/voix.py",
+  "son": "python3 tools/son.py",
+  "rendu": "bash tools/rendu.sh",
+  "controle": "python3 tools/controle.py",
+  "types": "tsc --noEmit",
+  "studio": "remotion studio"
+ },
+ "dependencies": {
+  "@react-three/fiber": "9.8.2",
+  "@remotion/cli": "4.0.551",
+  "@remotion/fonts": "^4.0.551",
+  "@remotion/three": "4.0.551",
+  "circle-flags": "2.8.3",
+  "react": "19.3.1",
+  "react-dom": "19.3.1",
+  "remotion": "4.0.551",
+  "three": "0.188.0"
+ },
+ "devDependencies": {
+  "@fontsource/big-shoulders-display": "5.3.1",
+  "@types/react": "19.3.0",
+  "@types/three": "0.188.0",
+  "typescript": "5.9.3"
+ }
+}

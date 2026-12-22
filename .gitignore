@@ -1,0 +1,6 @@
+node_modules/
+modeles/
+.paquet*/
+sorties/
+public/ep*/
+livraison/

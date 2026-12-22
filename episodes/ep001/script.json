@@ -1,0 +1,17 @@
+{"id":"ep001","voix":5,"vitesse":1.12,"debut":0.12,"fin":1.1,"segments":[
+{"id":"hook","t":"[1900.|Mille neuf cents.] La France et l'Argentine : même richesse. À un dollar près.","apres":0.12},
+{"id":"question","t":"Y'en a un des deux qui va se faire exploser.","apres":0.25},
+{"id":"regle","t":"On compare ce que chaque pays produit, par habitant. Le petit rouge, c'est nous.","apres":0.25},
+{"id":"argentine","t":"Au début, l'Argentine cartonne. Elle vend sa viande et son blé au monde entier. Et elle passe devant.","apres":0.25},
+{"id":"guerre","t":"[1945.|Mille neuf cent quarante-cinq.] La France sort de la guerre en miettes. L'Argentine est loin devant.","apres":0.2},
+{"id":"monstre","t":"Et là, un monstre débarque.","apres":0.55},
+{"id":"qatar","t":"Le Qatar. Avant [1950,|mille neuf cent cinquante,] on n'a même pas ses chiffres. Mais avec le pétrole, il produit trois fois plus par habitant que l'Amérique.","apres":0.25},
+{"id":"france","t":"Nous, pendant ce temps, on construit. Des voitures, des trains, des avions. En [25|vingt-cinq] ans, on fait fois deux et demi.","apres":0.2},
+{"id":"cale","t":"Et l'Argentine ? Elle cale. Crise, dette, inflation. Et ça recommence.","apres":0.25},
+{"id":"chute","t":"Années [80 :|quatre-vingt :] le pétrole s'effondre. Le Qatar tombe. Et la France le double !","apres":0.2},
+{"id":"gaz","t":"Sauf que le Qatar avait un truc sous la mer. Du gaz. Énormément de gaz.","apres":0.7},
+{"id":"explose","t":"Quatre fois la France.","apres":0.35},
+{"id":"coree","t":"Mais regarde qui arrive derrière. La Corée du Sud. En [1950,|mille neuf cent cinquante,] elle produisait huit fois moins que nous. En [2018,|deux mille dix-huit,] elle nous colle.","apres":0.3},
+{"id":"bilan","t":"Et l'Argentine ? À la moitié de la France.","apres":0.35},
+{"id":"boucle","t":"Alors dans cent ans, c'est qui, la prochaine Argentine ?","apres":0}
+]}

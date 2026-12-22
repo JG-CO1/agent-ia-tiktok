@@ -1,0 +1,51 @@
+# Gros Écart : studio vidéo
+
+Chaîne faceless de comparaisons en 3D (TikTok, YouTube Shorts, Instagram). Slogan : « On compare tout. En 3D. »
+Propriétaire : Gabriel, non technique. Lui parler en français simple et court. Il publie lui-même.
+Cette branche `gros-ecart` est indépendante du reste du dépôt : ne jamais la fusionner, ne jamais toucher aux autres branches.
+
+## Règles non négociables
+1. **Zéro chiffre inventé.** Chaque chiffre dit ou affiché vient de `episodes/<id>/data.json` (source, adresse, date, unité). Une recherche web = 2 sources concordantes.
+2. **Durée 65 à 80 s** (jamais sous 62), 1080x1920, 30 i/s.
+3. **Jamais deux vidéos qui se ressemblent** : YouTube coupe la monétisation des chaînes faites au même moule. Par rapport aux 5 derniers épisodes (`journal.csv`), changer au moins 3 éléments : monde 3D, mouvement de caméra, structure du récit, palette du décor, type de comparaison. Chaque vidéo explique le **pourquoi**.
+4. **0 €** : voix Supertonic locale, son en synthèse, 3D en code. Pas d'ElevenLabs ni de Higgsfield sans accord de Gabriel.
+5. Aucun logo, marque, personnage protégé, visage réel, musique connue. Aucune moquerie d'un peuple.
+6. Ne jamais dire « c'est prêt » sans `controle.py` au vert ET la planche regardée.
+
+## Le hook (les gens partent trop tôt, c'est le point faible connu)
+- Image 1 : déjà belle, déjà une tension, comprise sans le son. Aucun logo, aucune intro.
+- 0-2 s : un fait qui choque, 7 mots à l'écran maximum. 2-6 s : une question dont la réponse arrive à la fin.
+- Écrire 10 hooks aux mécaniques différentes, garder le meilleur. Interdits : « Arrête de scroller », « Tu ne vas pas y croire », « Salut », « Aujourd'hui on va voir ».
+- Du nouveau toutes les 3 à 5 s. Coupe de musique juste avant le grand moment. La dernière phrase relance la première (boucle), et le décor revient à l'image 1.
+
+## Le langage
+Un pote de 20 ans, malin et drôle. Tutoiement, phrases de 12 mots maximum, « y'en a », « c'est pas ». Une expression jeune toutes les 10 s maximum. Pas de « wesh », pas de gros mots, pas de mème périmé. Écrire les nombres comme on les dit.
+
+## La marque
+Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/police.woff2`. Mascotte : `PetitRouge`, présent dans chaque vidéo, il réagit (regard, bouche, sourcils, sursaut).
+
+## Fabriquer un épisode
+0. `bash tools/installe.sh` (session neuve).
+1. Sujet : premier « à faire » de `sujets.md`. Numéro : dernier de `journal.csv` + 1.
+2. `episodes/<id>/data.json`, puis `script.json` (voir ep001). `[1945.|Mille neuf cent quarante-cinq.]` = affiché | prononcé. Voix : alterner 5 (homme) et 1 (femme). Vitesse vers 1.12.
+3. `python3 tools/voix.py <id>` : donne la durée et cale chaque mot. Réécrire si hors 65-80 s.
+4. `src/<id>/Scene.tsx` : **nouveau décor**, avec les briques de `src/lib` (ajouter les nouvelles briques utiles dans `src/lib`). Tout se cale sur la voix avec `deb/fin/mot`. Déclarer dans `src/Root.tsx`. `npm run types`.
+5. `bash tools/images.sh <id> essai1 "0 60 …"` : 16 à 24 images, les REGARDER, corriger. Mettre une image par moment fort et par coupe.
+6. `episodes/<id>/son.json` puis `python3 tools/son.py <id>` puis `python3 tools/controle.py <id> --son`.
+7. `bash tools/rendu.sh <id> v1` en arrière-plan (8 à 20 min). Reprend tout seul après une coupure.
+8. `src/<id>/Mini.tsx` + `bash tools/miniature.sh <id>` : **une seule** miniature 1080x1920, moins de 2 Mo, 2 à 4 mots énormes, rien d'important dans les 12 % du haut ni les 20 % du bas.
+9. `python3 tools/controle.py <id>` + regarder 12 images tirées de la vraie vidéo.
+10. `episodes/<id>/bio.txt` : titre (100 caractères maximum), description (accroche, question, source, « Voix de synthèse »), 5 hashtags, commentaire à épingler.
+11. Ligne dans `journal.csv`, sujet coché dans `sujets.md`, commit et push sur `gros-ecart` seulement.
+
+## Pièges déjà réglés
+- Couleurs : pour juger une image tirée de la vidéo, l'extraire en PNG (en JPG, ffmpeg fausse le jaune).
+- Deux étiquettes voisines se chevauchent vite : écarter avec le 2e argument de `lab()`.
+- Le rendu complet prend environ 8 minutes. Pour corriger un passage : nouveau dossier `v2`, y copier les morceaux bons, relancer `rendu.sh <id> v2`.
+- Animation : uniquement `useCurrentFrame()`. Jamais `useFrame`, CSS animé ou `Math.random` (utiliser `random("graine")`).
+- `flat` sur `ThreeCanvas`, sinon le jaune devient terne. Sol = `shadowMaterial` sur fond CSS : les deux couleurs restent identiques.
+- Texte lié à un objet : `projette()`, jamais une position fixe.
+- En vertical, tout ce qui est large déborde : mettre en profondeur, reculer la caméra.
+- Haut de l'image : source à 168, année de 210 à 480. Étiquettes sous 620. Sous-titres à 1330. Garder les visages entre 620 et 1300.
+- `sourcil` positif = triste, négatif = décidé.
+- Ne pas effacer les anciens essais : utiliser un nouveau nom (`essai2`, `v2`).
