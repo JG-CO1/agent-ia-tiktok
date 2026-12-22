@@ -1,0 +1,618 @@
+{
+ "titre": "Dans ma ville, deux commentateurs sportifs commentent toute ma vie… 🎙️😂",
+ "duree_s": 83.18,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 211,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le réveil",
+   "debut_s": 0,
+   "fin_s": 5.91,
+   "texte": "ET IL OUVRE UN ŒIL ! Le premier œil est ouvert, Brigitte ! Quel réveil, Jacky ! Quel réveil !",
+   "repliques": [
+    {
+     "qui": "jacky",
+     "texte": "ET IL OUVRE UN ŒIL ! Le premier œil est ouvert, Brigitte !",
+     "debut_s": 0.09,
+     "fin_s": 3.33
+    },
+    {
+     "qui": "brigitte",
+     "texte": "Quel réveil, Jacky ! Quel réveil !",
+     "debut_s": 3.11,
+     "fin_s": 5.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "s0p1",
+     "debut_s": 0,
+     "duree_s": 1.34,
+     "image": "« ET IL OUVRE UN ŒIL ! » TRÈS gros plan : l'œil de Norbert s'ouvre, minuscule (gros plan)"
+    },
+    {
+     "id": "s0p2",
+     "debut_s": 1.34,
+     "duree_s": 1.71,
+     "image": "« Le premier œil est ouvert, Brigitte ! » Contrechamp : au pied du lit, la table EN DIRECT ; Jacky hurle, Brigitte note"
+    },
+    {
+     "id": "s0p3",
+     "debut_s": 3.05,
+     "duree_s": 1.55,
+     "image": "« Quel réveil, Jacky ! » Brigitte, l'index levé, admirative"
+    },
+    {
+     "id": "s0p4",
+     "debut_s": 4.6,
+     "duree_s": 1.25,
+     "image": "« Quel réveil. » Norbert, assis dans son lit, blasé, remonte la couette ; les commentateurs de dos"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Sauf moi",
+   "debut_s": 5.91,
+   "fin_s": 11.39,
+   "texte": "Dans ma ville, deux commentateurs sportifs commentent toute ma vie. Tout le monde trouve ça normal. Sauf moi.",
+   "repliques": [
+    {
+     "qui": "norbert",
+     "texte": "Dans ma ville, deux commentateurs sportifs commentent toute ma vie. Tout le monde trouve ça normal. Sauf moi.",
+     "debut_s": 5.91,
+     "fin_s": 11.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 5.85,
+     "duree_s": 2.07,
+     "image": "« Dans ma ville, deux commentateurs sportifs… » La rue-stade pastel ; Norbert en pyjama, la table le suit en triporteur"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 7.92,
+     "duree_s": 1.24,
+     "image": "« …commentent toute ma vie. » Norbert marche, Jacky et Brigitte hurlent dans son dos"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 9.16,
+     "duree_s": 1.37,
+     "image": "« Tout le monde trouve ça normal. » La OLA aux fenêtres et sur le trottoir, le chien et sa corne de brume"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 10.52,
+     "duree_s": 0.8,
+     "image": "« Sauf moi. » Norbert, en pied, bras croisés"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La tartine",
+   "debut_s": 11.39,
+   "fin_s": 23.56,
+   "texte": "Norbert s'approche du grille-pain… il tend la main… OH NON ! LA TARTINE ! Côté beurre, Jacky. Côté beurre. C'est terrible. C'est une tartine ! On revoit ça au ralenti.",
+   "repliques": [
+    {
+     "qui": "jacky",
+     "texte": "Norbert s'approche du grille-pain… il tend la main… OH NON ! LA TARTINE !",
+     "debut_s": 11.39,
+     "fin_s": 15.91
+    },
+    {
+     "qui": "brigitte",
+     "texte": "Côté beurre, Jacky. Côté beurre. C'est terrible.",
+     "debut_s": 15.91,
+     "fin_s": 20.08
+    },
+    {
+     "qui": "norbert",
+     "texte": "C'est une tartine !",
+     "debut_s": 19.91,
+     "fin_s": 21.36
+    },
+    {
+     "qui": "brigitte",
+     "texte": "On revoit ça au ralenti.",
+     "debut_s": 21.18,
+     "fin_s": 23.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 11.33,
+     "duree_s": 1.86,
+     "image": "« Norbert s'approche du grille-pain… » La cuisine : la table est SUR LE FRIGO ; murmure de golf"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 13.18,
+     "duree_s": 1.04,
+     "image": "« Il tend la main… » Vers la tartine beurrée, avec amour"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 14.22,
+     "duree_s": 0.68,
+     "image": "« OH NON ! » La tartine lui échappe : il jongle (gros plan)"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 14.9,
+     "duree_s": 0.96,
+     "image": "(suite) « LA TARTINE ! » Elle tombe au ralenti ; Jacky debout sur la table, sur le frigo"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 15.85,
+     "duree_s": 0.86,
+     "image": "« Côté beurre ! » SPLOTCH, au ras du sol"
+    },
+    {
+     "id": "s2p6",
+     "debut_s": 16.71,
+     "duree_s": 2.36,
+     "image": "« Jacky… Côté beurre. » Les deux commentateurs, effondrés sur leur frigo"
+    },
+    {
+     "id": "s2p7",
+     "debut_s": 19.07,
+     "duree_s": 0.78,
+     "image": "« C'est terrible. » Norbert, les bras ballants, devant sa tartine"
+    },
+    {
+     "id": "s2p8",
+     "debut_s": 19.85,
+     "duree_s": 1.28,
+     "image": "« C'est une tartine ! » Norbert, outré, vu depuis le frigo"
+    },
+    {
+     "id": "s2p9",
+     "debut_s": 21.12,
+     "duree_s": 2.38,
+     "image": "« On revoit ça au ralenti. » RALENTI : la chute repasse, flèche de tactique à la craie"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le bus",
+   "debut_s": 23.56,
+   "fin_s": 33.79,
+   "texte": "Il court ! Le bus est là ! Dix mètres ! Cinq mètres ! ET LE BUS DÉMARRE ! Quatorzième défaite de suite contre le bus. Vous pouviez lui dire d'attendre ! On reste neutres, Norbert.",
+   "repliques": [
+    {
+     "qui": "jacky",
+     "texte": "Il court ! Le bus est là ! Dix mètres ! Cinq mètres ! ET LE BUS DÉMARRE !",
+     "debut_s": 23.56,
+     "fin_s": 27.87
+    },
+    {
+     "qui": "brigitte",
+     "texte": "Quatorzième défaite de suite contre le bus.",
+     "debut_s": 27.74,
+     "fin_s": 30.4
+    },
+    {
+     "qui": "norbert",
+     "texte": "Vous pouviez lui dire d'attendre !",
+     "debut_s": 30.23,
+     "fin_s": 32.04
+    },
+    {
+     "qui": "jacky",
+     "texte": "On reste neutres, Norbert.",
+     "debut_s": 31.91,
+     "fin_s": 33.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 23.5,
+     "duree_s": 1.62,
+     "image": "« Il court ! Le bus est là ! » Norbert sprinte vers nous, une chaussette verte, une rose"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 25.12,
+     "duree_s": 1.43,
+     "image": "« Dix mètres ! Cinq mètres ! » De dos : le bus portes ouvertes, la table sur le toit de l'abribus"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 26.54,
+     "duree_s": 1.13,
+     "image": "« ET LE BUS DÉMARRE ! » Portes fermées au nez, le bus file, Norbert ventre à terre"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 27.68,
+     "duree_s": 2.49,
+     "image": "« Quatorzième défaite de suite contre le bus. » Norbert plié en deux, les commentateurs sur leur toit"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 30.17,
+     "duree_s": 1.68,
+     "image": "« Vous pouviez lui dire d'attendre ! » Norbert, furieux, le poing vers le toit"
+    },
+    {
+     "id": "s3p6",
+     "debut_s": 31.85,
+     "duree_s": 1.88,
+     "image": "« On reste neutres, Norbert. » Contre-plongée : Jacky, mains en l'air, sourire pincé"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le vestiaire",
+   "debut_s": 33.79,
+   "fin_s": 38.14,
+   "texte": "Ah non. Pas aux toilettes ! Ambiance tendue dans le vestiaire.",
+   "repliques": [
+    {
+     "qui": "norbert",
+     "texte": "Ah non. Pas aux toilettes !",
+     "debut_s": 33.79,
+     "fin_s": 36.1
+    },
+    {
+     "qui": "jacky",
+     "texte": "Ambiance tendue dans le vestiaire.",
+     "debut_s": 35.97,
+     "fin_s": 38.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 33.73,
+     "duree_s": 0.86,
+     "image": "« Ah non. » Les deux têtes surgissent au-dessus de la porte des toilettes"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 34.59,
+     "duree_s": 1.32,
+     "image": "« Pas aux toilettes ! » Norbert se dandine, genoux serrés"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 35.91,
+     "duree_s": 2.17,
+     "image": "« Ambiance tendue dans le vestiaire. » Jacky chuchote, micro contre la moustache"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Clémence",
+   "debut_s": 38.14,
+   "fin_s": 49.34,
+   "texte": "Et ce soir, enfin, je parle à Clémence. Il transpire, Jacky. Des deux bras, Brigitte ! Bonjour. Je… tu… bus. OH LA BOULETTE !",
+   "repliques": [
+    {
+     "qui": "norbert",
+     "texte": "Et ce soir, enfin, je parle à Clémence.",
+     "debut_s": 38.14,
+     "fin_s": 41.09
+    },
+    {
+     "qui": "brigitte",
+     "texte": "Il transpire, Jacky.",
+     "debut_s": 40.96,
+     "fin_s": 43.05
+    },
+    {
+     "qui": "jacky",
+     "texte": "Des deux bras, Brigitte !",
+     "debut_s": 42.83,
+     "fin_s": 44.64
+    },
+    {
+     "qui": "norbert",
+     "texte": "Bonjour. Je… tu… bus.",
+     "debut_s": 44.51,
+     "fin_s": 47.75
+    },
+    {
+     "qui": "jacky",
+     "texte": "OH LA BOULETTE !",
+     "debut_s": 47.65,
+     "fin_s": 49.38
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 38.08,
+     "duree_s": 0.96,
+     "image": "« Et ce soir, enfin… » Lumière dorée : Norbert, transi, s'approche de Clémence"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 39.04,
+     "duree_s": 1.86,
+     "image": "« …je parle à Clémence. » Elle arrose ses fleurs, se retourne ; des cœurs dans les yeux de Norbert"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 40.9,
+     "duree_s": 1.88,
+     "image": "« Il transpire ! » La table surgit du BUISSON"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 42.77,
+     "duree_s": 1.68,
+     "image": "« Des deux bras ! » Fontaines de sueur, Clémence curieuse"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 44.45,
+     "duree_s": 1.82,
+     "image": "« Bonjour, je… » Norbert et Clémence, face à face"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 46.27,
+     "duree_s": 1.31,
+     "image": "« …tu… bus. » Le visage de Norbert, perdu (gros plan)"
+    },
+    {
+     "id": "s5p7",
+     "debut_s": 47.59,
+     "duree_s": 1.7,
+     "image": "« OH LA BOULETTE ! » Jacky explose, Brigitte se cache le visage, le public se prend la tête"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le craquage",
+   "debut_s": 49.34,
+   "fin_s": 61.7,
+   "texte": "STOP ! Laissez-moi rater ma vie tranquille ! Alors ils ont posé leurs micros. Et ils sont partis. Et là, j'ai lancé un papier dans la poubelle. De dix mètres. Dedans. Et personne n'a crié.",
+   "repliques": [
+    {
+     "qui": "norbert",
+     "texte": "STOP ! Laissez-moi rater ma vie tranquille !",
+     "debut_s": 49.34,
+     "fin_s": 52.08
+    },
+    {
+     "qui": "norbert",
+     "texte": "Alors ils ont posé leurs micros. Et ils sont partis.",
+     "debut_s": 52.4,
+     "fin_s": 55.49
+    },
+    {
+     "qui": "norbert",
+     "texte": "Et là, j'ai lancé un papier dans la poubelle. De dix mètres. Dedans. Et personne n'a crié.",
+     "debut_s": 55.72,
+     "fin_s": 61.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 49.28,
+     "duree_s": 1.21,
+     "image": "« STOP ! » Norbert, bras en croix : tout se fige, même les gouttes"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 50.5,
+     "duree_s": 1.84,
+     "image": "« Laissez-moi rater ma vie tranquille ! » Contre-plongée, il gesticule"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 52.34,
+     "duree_s": 1.93,
+     "image": "« Alors, ils ont posé leurs micros. » Les deux, tête basse, posent leurs micros"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 54.27,
+     "duree_s": 1.39,
+     "image": "« Et ils sont partis. » Dos voûtés, ils emportent la table ; les micros restent par terre"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 55.66,
+     "duree_s": 0.71,
+     "image": "« Et là, j'ai… » Norbert seul dans la rue vide, un papier à la main"
+    },
+    {
+     "id": "s6p6",
+     "debut_s": 56.37,
+     "duree_s": 1.57,
+     "image": "« …lancé un papier dans la poubelle. » Vu de derrière la poubelle : la longue parabole"
+    },
+    {
+     "id": "s6p7",
+     "debut_s": 57.94,
+     "duree_s": 0.9,
+     "image": "« De dix mètres. » On suit le papier en l'air"
+    },
+    {
+     "id": "s6p8",
+     "debut_s": 58.85,
+     "duree_s": 0.6,
+     "image": "« Dedans. » Le papier tombe pile dans la poubelle ; le couvercle se referme tout seul (gros plan)"
+    },
+    {
+     "id": "s6p9",
+     "debut_s": 59.44,
+     "duree_s": 2.2,
+     "image": "(suite) « Et personne n'a crié. » Norbert, bras levés puis ballants ; la rue vide, une feuille roule"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le but",
+   "debut_s": 61.7,
+   "fin_s": 72.12,
+   "texte": "ET IL LA MET DEDANS ! DE DIX MÈTRES ! QUEL HOMME ! Clémence ? Toi aussi ? ELLE LUI PREND LA MAIN, BRIGITTE ! On ne l'avait pas vu venir, Jacky ! Je pleure !",
+   "repliques": [
+    {
+     "qui": "clemence",
+     "texte": "ET IL LA MET DEDANS ! DE DIX MÈTRES ! QUEL HOMME !",
+     "debut_s": 61.7,
+     "fin_s": 65.51
+    },
+    {
+     "qui": "norbert",
+     "texte": "Clémence ? Toi aussi ?",
+     "debut_s": 65.5,
+     "fin_s": 67.16
+    },
+    {
+     "qui": "jacky",
+     "texte": "ELLE LUI PREND LA MAIN, BRIGITTE !",
+     "debut_s": 67.03,
+     "fin_s": 68.91
+    },
+    {
+     "qui": "brigitte",
+     "texte": "On ne l'avait pas vu venir, Jacky ! Je pleure !",
+     "debut_s": 68.69,
+     "fin_s": 72.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 61.64,
+     "duree_s": 1.5,
+     "image": "« ET IL LA MET DEDANS ! » Clémence, debout sur son muret, hurle dans un micro"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 63.14,
+     "duree_s": 1.29,
+     "image": "« DE DIX MÈTRES ! » Clémence en pied, contre-plongée"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 64.43,
+     "duree_s": 1.01,
+     "image": "« QUEL HOMME ! » Norbert, bouche bée"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 65.44,
+     "duree_s": 1.54,
+     "image": "« Clémence ? Toi aussi ? » Elle a sauté du muret, tout sourire"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 66.97,
+     "duree_s": 0.64,
+     "image": "« ELLE LUI PREND… » La POUBELLE explose : Jacky et Brigitte jaillissent, couverts d'épluchures"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 67.61,
+     "duree_s": 1.02,
+     "image": "(suite) « …LA MAIN ! BRIGITTE ! » Les deux mains (gros plan)"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 68.63,
+     "duree_s": 2.17,
+     "image": "« On ne l'avait pas vu venir, Jacky ! » Confettis, toute la rue en fête"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 70.8,
+     "duree_s": 1.26,
+     "image": "« Je pleure ! » Brigitte en larmes dans la poubelle, à côté de Jacky"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "À deux",
+   "debut_s": 72.12,
+   "fin_s": 82.35,
+   "texte": "Depuis, on commente à deux. Et Jacky descend l'escalier… OH, LA MARCHE ! On revoit ça au ralenti. Et toi, quel moment de ta vie mérite un ralenti ?",
+   "repliques": [
+    {
+     "qui": "norbert",
+     "texte": "Depuis, on commente à deux. Et Jacky descend l'escalier… OH, LA MARCHE !",
+     "debut_s": 72.12,
+     "fin_s": 77.07
+    },
+    {
+     "qui": "clemence",
+     "texte": "On revoit ça au ralenti.",
+     "debut_s": 77.12,
+     "fin_s": 79.07
+    },
+    {
+     "qui": "norbert",
+     "texte": "Et toi, quel moment de ta vie mérite un ralenti ?",
+     "debut_s": 79.28,
+     "fin_s": 82.09
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 72.06,
+     "duree_s": 1.54,
+     "image": "« Depuis, on commente à deux. » Vestes assorties, à LEUR table EN DIRECT"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 73.6,
+     "duree_s": 1.75,
+     "image": "« Et Jacky descend l'escalier… » Il salue le public, tapis rouge, tribunes"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 75.35,
+     "duree_s": 1.71,
+     "image": "« OH ! LA MARCHE ! » Il rate la marche : vrille complète, atterrissage dans le coussin rose"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 77.06,
+     "duree_s": 2.16,
+     "image": "« On revoit ça au ralenti. » RALENTI : la vrille, flèche à la craie"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 79.22,
+     "duree_s": 1.93,
+     "image": "« Et toi, quel moment de ta vie… » Norbert te montre du doigt, Clémence sourit"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 81.15,
+     "duree_s": 2,
+     "image": "« …mérite un ralenti ? » Toute la ville : tribunes, escalier, confettis"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, quel moment de ta vie mérite un ralenti ?"
+}

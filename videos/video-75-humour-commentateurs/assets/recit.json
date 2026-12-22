@@ -1,0 +1,298 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "commentateurs",
+  "episode": "humour-commentateurs",
+  "id": "humour-commentateurs",
+  "titre": "DANS MA VILLE, DEUX COMMENTATEURS SPORTIFS COMMENTENT TOUTE MA VIE…",
+  "publication": {
+    "titre": "Dans ma ville, deux commentateurs sportifs commentent toute ma vie… 🎙️😂",
+    "bio": [
+      "Dans ma ville, deux commentateurs sportifs commentent toute ma vie : mon réveil, ma tartine, mon bus… en direct 🎙️",
+      "Jacky hurle, Brigitte analyse au ralenti, et moi je veux juste prendre mon petit-déjeuner 😂"
+    ],
+    "question": "Et toi, quel moment de ta vie mérite un ralenti ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Sketch",
+      "#Absurde",
+      "#Commentateur",
+      "#SaufMoi"
+    ]
+  },
+  "twist": "Dans la ville de DIRECT-LES-BAINS, deux commentateurs sportifs, Jacky et Brigitte, suivent Norbert partout et commentent sa vie comme une finale : l'ouverture d'un œil, la tartine qui tombe côté beurre (revue au ralenti), le bus raté pour la quatorzième fois (« On reste neutres »), les toilettes (« ambiance tendue dans le vestiaire »). Devant Clémence, la voisine, il perd ses mots et ils commentent sa sueur. Il craque : « Laissez-moi rater ma vie tranquille ! » Ils posent leurs micros et s'en vont. Silence. Norbert lance un papier dans une poubelle à dix mètres : il marque, et personne ne crie. Puis une voix hurle « ET IL LA MET DEDANS ! » : c'est Clémence, micro en main ; elle aussi est commentatrice. Jacky et Brigitte jaillissent de la poubelle. Fin : Norbert et Clémence commentent la vie de Jacky, qui rate une marche. Aucun humour d'autorité.",
+  "cloture": "Et toi, quel moment de ta vie mérite un ralenti ?",
+  "queue": 1.3,
+  "mots_jaunes": [
+    "tartine",
+    "bus",
+    "Clémence",
+    "ralenti",
+    "poubelle"
+  ],
+  "mots_rouges": [
+    "STOP",
+    "DEDANS",
+    "DÉMARRE",
+    "BOULETTE",
+    "MARCHE"
+  ],
+  "voix_persos": {
+    "norbert": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.1,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "jacky": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.15,
+      "stabilite": 0.3,
+      "style": 0.75
+    },
+    "brigitte": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.65
+    },
+    "clemence": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.1,
+      "stabilite": 0.35,
+      "style": 0.65
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.12,
+  "habillage": {
+    "accroche": {
+      "haut": "DANS MA VILLE, ON COMMENTE",
+      "regle": "TOUTE MA VIE EN DIRECT…",
+      "rouge": [
+        "DIRECT…"
+      ],
+      "jusqua": {
+        "scene": 2,
+        "mot": 0
+      }
+    },
+    "lieu": {
+      "nom": "DIRECT-LES-BAINS",
+      "sous_titre": "ici, votre vie passe en direct"
+    },
+    "sous_titres": "groupes",
+    "punch": true,
+    "mots_geants": [
+      "TARTINE",
+      "STOP",
+      "DEDANS"
+    ],
+    "effets": [],
+    "jours": []
+  },
+  "scenes": [
+    {
+      "titre": "Le réveil",
+      "texte": "ET IL OUVRE UN ŒIL ! Le premier œil est ouvert, Brigitte ! Quel réveil, Jacky ! Quel réveil !",
+      "repliques": [
+        {
+          "qui": "jacky",
+          "texte": "ET IL OUVRE UN ŒIL ! Le premier œil est ouvert, Brigitte !",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "brigitte",
+          "texte": "Quel réveil, Jacky ! Quel réveil !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Sauf moi",
+      "texte": "Dans ma ville, deux commentateurs sportifs commentent toute ma vie. Tout le monde trouve ça normal. Sauf moi.",
+      "repliques": [
+        {
+          "qui": "norbert",
+          "texte": "Dans ma ville, deux commentateurs sportifs commentent toute ma vie. Tout le monde trouve ça normal. Sauf moi.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La tartine",
+      "texte": "Norbert s'approche du grille-pain… il tend la main… OH NON ! LA TARTINE ! Côté beurre, Jacky. Côté beurre. C'est terrible. C'est une tartine ! On revoit ça au ralenti.",
+      "repliques": [
+        {
+          "qui": "jacky",
+          "texte": "Norbert s'approche du grille-pain… il tend la main… OH NON ! LA TARTINE !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "brigitte",
+          "texte": "Côté beurre, Jacky. Côté beurre. C'est terrible.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "norbert",
+          "texte": "C'est une tartine !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "brigitte",
+          "texte": "On revoit ça au ralenti.",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Le bus",
+      "texte": "Il court ! Le bus est là ! Dix mètres ! Cinq mètres ! ET LE BUS DÉMARRE ! Quatorzième défaite de suite contre le bus. Vous pouviez lui dire d'attendre ! On reste neutres, Norbert.",
+      "repliques": [
+        {
+          "qui": "jacky",
+          "texte": "Il court ! Le bus est là ! Dix mètres ! Cinq mètres ! ET LE BUS DÉMARRE !",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "brigitte",
+          "texte": "Quatorzième défaite de suite contre le bus.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "norbert",
+          "texte": "Vous pouviez lui dire d'attendre !",
+          "pause_avant": 0.15
+        },
+        {
+          "qui": "jacky",
+          "texte": "On reste neutres, Norbert.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le vestiaire",
+      "texte": "Ah non. Pas aux toilettes ! Ambiance tendue dans le vestiaire.",
+      "repliques": [
+        {
+          "qui": "norbert",
+          "texte": "Ah non. Pas aux toilettes !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "jacky",
+          "texte": "Ambiance tendue dans le vestiaire.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Clémence",
+      "texte": "Et ce soir, enfin, je parle à Clémence. Il transpire, Jacky. Des deux bras, Brigitte ! Bonjour. Je… tu… bus. OH LA BOULETTE !",
+      "repliques": [
+        {
+          "qui": "norbert",
+          "texte": "Et ce soir, enfin, je parle à Clémence.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "brigitte",
+          "texte": "Il transpire, Jacky.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "jacky",
+          "texte": "Des deux bras, Brigitte !",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "norbert",
+          "texte": "Bonjour. Je… tu… bus.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "jacky",
+          "texte": "OH LA BOULETTE !",
+          "pause_avant": 0.15
+        }
+      ]
+    },
+    {
+      "titre": "Le craquage",
+      "texte": "STOP ! Laissez-moi rater ma vie tranquille ! Alors ils ont posé leurs micros. Et ils sont partis. Et là, j'ai lancé un papier dans la poubelle. De dix mètres. Dedans. Et personne n'a crié.",
+      "repliques": [
+        {
+          "qui": "norbert",
+          "texte": "STOP ! Laissez-moi rater ma vie tranquille !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "norbert",
+          "texte": "Alors ils ont posé leurs micros. Et ils sont partis.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "norbert",
+          "texte": "Et là, j'ai lancé un papier dans la poubelle. De dix mètres. Dedans. Et personne n'a crié.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le but",
+      "texte": "ET IL LA MET DEDANS ! DE DIX MÈTRES ! QUEL HOMME ! Clémence ? Toi aussi ? ELLE LUI PREND LA MAIN, BRIGITTE ! On ne l'avait pas vu venir, Jacky ! Je pleure !",
+      "repliques": [
+        {
+          "qui": "clemence",
+          "texte": "ET IL LA MET DEDANS ! DE DIX MÈTRES ! QUEL HOMME !",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "norbert",
+          "texte": "Clémence ? Toi aussi ?",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "jacky",
+          "texte": "ELLE LUI PREND LA MAIN, BRIGITTE !",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "brigitte",
+          "texte": "On ne l'avait pas vu venir, Jacky ! Je pleure !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "À deux",
+      "texte": "Depuis, on commente à deux. Et Jacky descend l'escalier… OH, LA MARCHE ! On revoit ça au ralenti. Et toi, quel moment de ta vie mérite un ralenti ?",
+      "repliques": [
+        {
+          "qui": "norbert",
+          "texte": "Depuis, on commente à deux. Et Jacky descend l'escalier… OH, LA MARCHE !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "clemence",
+          "texte": "On revoit ça au ralenti.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "norbert",
+          "texte": "Et toi, quel moment de ta vie mérite un ralenti ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}
