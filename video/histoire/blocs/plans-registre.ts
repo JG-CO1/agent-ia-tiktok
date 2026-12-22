@@ -92,6 +92,7 @@ import { PLANS_CAVA } from "./conte/cava/plans";
 import { PLANS_PIGEON } from "./conte/pigeon/plans";
 import { PLANS as PLANS_ALI } from "./conte/ali/plans";
 import { PLANS as PLANS_CURIE } from "./conte/curie/plans";
+import { PLANS as PLANS_EINSTEIN } from "./conte/einstein/plans";
 import { PLANS as PLANS_ZIDANE } from "./conte/zidane/plans";
 import { PLANS_PHRASES } from "./conte/phrases/plans";
 
@@ -190,6 +191,7 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "pigeon") return PLANS_PIGEON;
   if (nom === "ali") return PLANS_ALI;
   if (nom === "curie") return PLANS_CURIE;
+  if (nom === "einstein") return PLANS_EINSTEIN;
   if (nom === "zidane") return PLANS_ZIDANE;
   if (nom === "phrases") return PLANS_PHRASES;
   throw new Error(`Mise en scène inconnue : « ${nom} » (connues : enchante, train, doudou, hopital, ecole, toise, hotel, photo, statue, village, reggae, minuit, ville, somnambules, ange, brouillard, motsecret, telephone, messages, prenomunique, interditsortir, hamburgerinterdit, villeinterdite, mursilence, prenomargent, monstreporte, objetstrouves, masques, prenomvivant, bruitsphonk, statuecraque, dansemiroir, bebeshorloge, faimmemoire, immeuble, jereviens, inventeur, rococo)`);
