@@ -1,0 +1,28 @@
+{
+ "lettre": "B",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Sacha, narrateur (voix de garçon « Ecto - Leo »), Basile (voix d'homme grave « Zion Aquila »). Durée 76,9 s. Compteur de règles : 18.",
+  "- **Structure** : 10 scènes, 47 plans, 238 mots prononcés, 3 gros plans seulement (l'étoile gravée, le bleu sous la peinture, la chaise neuve). Appel d'abonnement parlé en S10 (« Deviens habitant de la ville : abonne-toi. Règle n°19, demain. ») juste avant la question finale.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Bourg enneigé original en blocs : façades jaunes, crème et rouges aux grandes baies, à chaque table une chaise bleue vide, boîtes aux lettres où les prénoms s'écrivent tout seuls en doré ; l'atelier-cuisine de Basile, ses horloges et son poêle. Panneau « RÈGLE N°18 : UNE CHAISE VIDE À CHAQUE TABLE », affiche « RÈGLE N°19 » à la fin.",
+  "",
+  "**Personnages.** Sacha (boucles brunes, sweat vert), Basile (barbe grise, chemise bleue à carreaux, crayon sur l'oreille), le voyageur Élio, la boulangère et le facteur, une famille, des élèves ; Sacha à trois ans en combinaison jaune, Basile plus jeune.",
+  "",
+  "**Objet central.** La chaise marron à l'étoile gravée : gros plan en S4, elle tombe en S6 et sa peinture éclatée laisse voir le bleu ; une troisième chaise bleue arrive en S9.",
+  "",
+  "**Son commun.** Musique de marque originale, version mélancolique, gain 0,30. 31 bruitages synthétisés en local (`video/public/sfx/chaise/`), 97 sons placés sur les mots et les gestes : pas dans la neige, chaises tirées, horloges de l'atelier, poêle, pinceau, chute de la chaise, sting."
+ ],
+ "scenes": [
+  {"son": "pas dans la neige, chaise tirée, acclamation de la famille (sans mots), tintement doré quand le prénom s'écrit vers 7,1 s.", "transition": "ouverture directe sur la rue et ses chaises bleues, coupe franche à l'intérieur de la maison.", "cle_titre": "Accroche (0–3 s)", "cle": "une rue enneigée où, derrière chaque baie, une chaise bleue reste vide ; un voyageur s'approche."},
+  {"son": "lacet serré, grelots, un déclic de cadre photo à chaque Noël (13,5 à 15,9 s).", "transition": "coupes franches ; les dix Noëls défilent dans le même cadre."},
+  {"son": "pinceau sur le bois, bond du distrait (whoosh), battement de cœur sur « sauf chez nous ».", "transition": "travelling le long des baies, puis arrêt sur la seule table sans chaise bleue."},
+  {"son": "tic-tac des horloges, poêle, tournevis de Basile, battement de cœur sur « elle est prise ».", "transition": "plans larges de l'atelier, gros plan de l'étoile gravée.", "cle_titre": "Objet", "cle": "la chaise marron de Sacha et son étoile gravée."},
+  {"son": "cloche de l'école, moqueries (souffles, sans mots), poing sur la table.", "transition": "la cour grise, puis la cuisine le soir à travers la baie."},
+  {"son": "chaise qui claque au sol à 42,4 s, éclat de peinture ; les horloges s'arrêtent, silence tendu jusqu'à 46 s.", "transition": "chute au ralenti, Sacha s'agenouille, gros plan sur l'éclat.", "cle_titre": "Twist (S6)", "cle": "sous la peinture marron, la chaise est bleue : la chaise vide, c'était la sienne (sting à 46,05 s)."},
+  {"son": "grattement du bois, vent de neige, petits pas d'enfant, louche qui tombe dans la marmite, tintement doré à 56,5 s.", "transition": "de la cuisine au souvenir enneigé, dix ans plus tôt ; « SACHA » s'écrit sous « BASILE »."},
+  {"son": "pinceau sur le bois, froissement de l'accolade, musique au plein niveau sous la voix.", "transition": "la nuit du souvenir, Basile qui repeint, puis retour au présent."},
+  {"son": "chaise posée, pinceau, tintement léger sur « Bleue ».", "transition": "matin clair, gros plan de la chaise neuve, rires partagés."},
+  {"son": "grelots, whoosh vers l'affiche, carillon final, fondu de la musique.", "transition": "devant la maison au crépuscule, affiche de la règle suivante, puis la caméra s'élève au-dessus de la rue.", "cle_titre": "Fin", "cle": "la question est la dernière chose prononcée : « qui aurait le droit de s'asseoir à ta table ? »"}
+ ]
+}

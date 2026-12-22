@@ -15,8 +15,7 @@ rendre() { # rendre <id> <nombre_d_images>
     local b=$((a + 300 < n ? a + 300 : n)) f; f=$(printf "%s/t-%05d.mp4" "$d" "$a")
     [ -s "$f" ] && continue
     flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 RENDER_RANGE=$a,$((b - 1)) RENDER_SORTIE="$f" \
-      npx tsx scripts/histoire.ts rendu "$id"
-    rm -rf /tmp/remotion-webpack-bundle-*
+      sh -c 'npx tsx scripts/histoire.ts rendu "$1"; r=$?; rm -rf /tmp/remotion-webpack-bundle-*; exit $r' _ "$id" # nettoyage SOUS le verrou
   done
   [ -s "$d/audio.m4a" ] || flock /tmp/rendu.lock env NODE_USE_ENV_PROXY=1 RENDER_AUDIO_SEUL="$d/audio.m4a" \
     npx tsx scripts/histoire.ts rendu "$id"
