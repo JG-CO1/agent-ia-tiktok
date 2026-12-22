@@ -127,7 +127,7 @@ export const texTourb = (v = 0): THREE.CanvasTexture =>
     c.beginPath(); c.arc(256, 256, 254, 0, PI * 2); c.clip();
     if (v === 0) {
       const g = c.createRadialGradient(256, 256, 10, 256, 256, 256);
-      g.addColorStop(0, "#FFF6C8"); g.addColorStop(0.35, "#FFC94A"); g.addColorStop(0.75, "#F09018"); g.addColorStop(1, "#A84E08");
+      g.addColorStop(0, "#FFD27A"); g.addColorStop(0.4, "#F2A234"); g.addColorStop(0.78, "#C46A14"); g.addColorStop(1, "#6E3206");
       c.fillStyle = g; c.fillRect(0, 0, 512, 512);
     }
     c.lineCap = "round";

@@ -32,18 +32,17 @@ export function bulles(L: ListeO, T: number, c: V3, s: V3, n: number, e = 0.12, 
 /** Image 0 : la mousse gicle par le joint du hublot, en éventail, et s'entasse au pied. */
 export function giclee(L: ListeO, T: number, e: EtatTreize): void {
   const M = baseTreize(e);
-  for (let j = 0; j < 9; j++) {
-    const a = [0.35, 1.25, 1.9, 2.75, 3.5, 4.2, 4.9, 5.6, -0.25][j], f = 0.75 + 0.25 * Math.sin(T * 8 + j * 2);
-    const o = pt(M, [Math.cos(a) * 0.7, HUB[1] + Math.sin(a) * 0.7, 0.86]);
-    for (let i = 0; i < 17; i++) {
-      const u = (i / 17 + T * 2.3 + alea(j)) % 1, v = (1.7 + 0.9 * alea(j * 3)) * f, w = (alea(i * 3 + j) - 0.5) * 0.6;
-      const x = o[0] + Math.cos(a + w * 0.4) * v * u * 0.75, y = o[1] + Math.sin(a + w * 0.4) * v * u * 0.75 + 0.7 * u - 2.1 * u * u, z = o[2] + (0.5 + 0.9 * alea(i * 5 + j)) * u * 1.1;
-      if (y < 0.05) continue;
-      const q = (0.09 + 0.15 * u + 0.09 * alea(i * 7 + j)) * (u < 0.1 ? u * 10 : 1) * (1 - 0.35 * u);
-      sp(L, [x, y, z], [q, q, q], i % 4 === 0 ? "#FFD98A" : BLANC[i % 4], i % 4 === 0 ? "lum" : "mat", undefined, null, 1.1);
-    }
+  for (let i = 0; i < 300; i++) {
+    const per = 0.55 + 0.3 * alea(i * 3), n = Math.floor(T / per + alea(i)), u = (T / per + alea(i)) % 1, g = i * 7 + n * 131;
+    // le joint fuit surtout en haut et sur les côtés, en éventails serrés
+    const j = Math.floor(alea(g) * 7), a = [0.3, 0.95, 1.6, 2.3, 2.95, 3.8, 5.6][j] + (alea(g + 1) - 0.5) * 0.42, v = 1.5 + 2.0 * alea(g + 2) ** 1.5;
+    const o = pt(M, [Math.cos(a) * 0.72, HUB[1] + Math.sin(a) * 0.72, 0.9]), w = u * per * 1.35;
+    const p: V3 = [o[0] + Math.cos(a) * v * w, o[1] + Math.sin(a) * v * w + 0.9 * w - 3.6 * w * w, o[2] + (0.1 + 0.9 * alea(g + 3)) * w];
+    if (p[1] < 0.05) continue;
+    const q = (0.05 + 0.15 * alea(g + 4) ** 1.6) * lisse(borne(u / 0.12)) * (1 - 0.5 * u);
+    sp(L, p, [q, q * (1.1 + 0.5 * alea(g + 5)), q], i % 5 === 0 ? "#FFD98A" : BLANC[i % 4], "mat", [0, 0, a]);
   }
-  for (let i = 0; i < 11; i++) { const a = -0.2 + (i / 10) * (PI + 0.4); grappe(L, [Math.cos(a) * (1.35 + 0.35 * alea(i)), 0, -5.45 + Math.sin(a) * (0.55 + 0.5 * alea(i * 3))], 0.36 + 0.24 * alea(i * 5) + 0.03 * Math.sin(T * 6 + i), i * 7, 7, 1); }
+  for (let i = 0; i < 15; i++) { const a = -0.2 + (i / 14) * (PI + 0.4); grappe(L, [Math.cos(a) * (1.3 + 0.3 * alea(i)), 0, -5.45 + Math.sin(a) * (0.4 + 0.45 * alea(i * 3))], 0.26 + 0.2 * alea(i * 5) + 0.02 * Math.sin(T * 6 + i), i * 7, 12, 1); }
 }
 /** Suintement discret avant l'explosion : trois bulles et un filet de mousse au joint. */
 export function suinte(L: ListeO, T: number, e: EtatTreize): void {
@@ -157,3 +156,11 @@ export function parapluie(L: ListeO, p: V3, c: string, T: number): void {
   for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * PI; bx(L, [0, 1.12, 0.5], [0.66, 0.035, 1.02], i % 2 ? c : "#F2EAD8", "tissu", [0.36, 0, 0], tr(M, [0, 0, 0], [0, a, 0]), undefined, false); }
 }
 export { fen };
+/** Ronds et éclats de pluie sur la rue mouillée. */
+export function ronds(L: ListeO, T: number): void {
+  for (let i = 0; i < 60; i++) {
+    const k = T * 2.6 + alea(i) * 7, u = k - Math.floor(k), g = Math.floor(k) * 13 + i, x = (alea(g) - 0.5) * 11, z = 8 + 7 * alea(g * 3), y = z > 10.3 ? -0.13 : 0;
+    cy(L, [x, y, z], [0.5 * u + 0.04, 0.006, (0.5 * u + 0.04) * 0.9], "#BFD4F0", "verre", undefined, null, undefined, false);
+    for (let q = 0; q < 3; q++) { const a = q * 2.1 + i, r = 0.16 * u; sp(L, [x + Math.sin(a) * r, y + 0.7 * u * (1 - u), z + Math.cos(a) * r], [0.022, 0.04, 0.022], "#DCE8F6", "lisse"); }
+  }
+}

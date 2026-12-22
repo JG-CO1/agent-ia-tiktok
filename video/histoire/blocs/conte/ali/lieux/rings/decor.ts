@@ -76,7 +76,7 @@ function rome(podium: boolean): ListeO {
 }
 
 // ------------------------------------------------------------------ Miami
-export const CLOCHE: V3 = [4.24, 1.15, -0.6];
+export const CLOCHE: V3 = [4.24, 1.15, -0.9];
 export const AFFICHE: V3 = [8.6, 3.0, -8.6];
 function miami(): ListeO {
   const L = liste();
@@ -105,7 +105,7 @@ function miami(): ListeO {
   for (const s of [-1, 1]) for (const y of [-1.42, 1.42]) bx(L, [AFFICHE[0] + 0.05 + s * 0.71, AFFICHE[1] + y, AFFICHE[2] - 0.05 + s * 0.71], [0.24, 0.1, 0.02], "#D8CFA8", "papier", [0, -PI / 4, s * y > 0 ? 0.6 : -0.6], null, undefined, false);
   poutre(L, [AFFICHE[0] - 0.1, 5.0, AFFICHE[2] + 0.1], [AFFICHE[0] - 0.7, 5.15, AFFICHE[2] + 0.7], 0.07, 0.07, "#B8863A", "metal"); cy(L, [AFFICHE[0] - 0.72, 5.0, AFFICHE[2] + 0.72], [0.62, 0.3, 0.62], "#2E5A48", "tole", undefined, null, undefined, false); sp(L, [AFFICHE[0] - 0.72, 4.84, AFFICHE[2] + 0.72], [0.24, 0.2, 0.24], "#FFE2A0", "lum", undefined, null, 2.4);
   // chaises du premier rang, côté caméra ; porte du fond, palmiers en pot de l'entrée
-  for (const x of [-2.4, -0.8, 0.8, 2.4]) chaise(L, repere([x, 0, 7.3], PI), 0.46, "#4A3626");
+  for (const x of [-2.85, -0.95, 0.95, 2.85]) chaise(L, repere([x, 0, 7.3], PI), 0.46, "#4A3626");
   bx(L, [-12, 1.9, -18.7], [2.6, 3.8, 0.1], "#3A2E22", "sans", undefined, null, undefined, false); bx(L, [-12, 4.2, -18.7], [1.6, 0.5, 0.1], "#7FE0A0", "lum", undefined, null, 0.8, false);
   return L;
 }

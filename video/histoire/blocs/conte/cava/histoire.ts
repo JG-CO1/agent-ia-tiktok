@@ -77,8 +77,8 @@ export const NB: V3 = [1.32, 0, 0.95]; // derrière son bras
 /** Parc, scène 11. */
 export const NOE11: V3 = [0.28, 0, -0.6];
 export const SAMI11: V3 = [-0.95, 0, -2.0];
-export const NOE12: V3 = [0.68, 0, 0.1];
-export const SAMI12: V3 = [-0.72, 0, -0.1];
+export const NOE12: V3 = [0.84, 0, 0.22];
+export const SAMI12: V3 = [-0.8, 0, -0.1];
 
 const J = new WeakMap<Donnees, Record<"sami4" | "noe6" | "noe10" | "noe11" | "sami11" | "blancs", Trajet>>();
 export function trajets(d: Donnees) {
@@ -112,7 +112,7 @@ export { lire };
 /** Joue de Noé : elle se fend par à-coups dès l'image 0 ; la vérité la referme ; il reste un fil d'or. */
 export function joueNoe(d: Donnees, T: number): { av: number; soude: number; reste: number; lum: number } {
   const e = E(d);
-  const av = lire([[0, 0.4], [0.16, 0.5], [0.34, 0.52], [0.5, 0.66], [0.8, 0.69], [0.98, 0.84], [1.5, 0.86], [e.sursaut + 0.1, 0.88], [e.sursaut + 0.4, 1]], T);
+  const av = lire([[0, 0.54], [0.12, 0.66], [0.32, 0.69], [0.46, 0.8], [0.8, 0.82], [0.98, 0.92], [1.5, 0.93], [e.sursaut + 0.1, 0.94], [e.sursaut + 0.4, 1]], T);
   const soude = borne((T - e.or0) / (e.or1 - e.or0));
   return { av, soude, reste: T > e.c.s9p1 ? 0.5 : mel(1, 0.62, k01(T, e.or1, e.or1 + 0.5)), lum: T < e.c.s2p1 ? 2.7 : 2.2 };
 }

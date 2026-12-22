@@ -328,7 +328,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "s5p2": {
       const p = add(TRANSAT, [0.05, 0, 0.18]), ry = 0.25, q: Pose = { ...assisSur(T, ASSISE(1.05), ECH.sami, 1), torse: -0.18, tete: [0.02, 0.05, 0.06], bg: [-0.35, 0.5, -1.7], bd: [-1.35, 0.1, -1.15 + 0.12 * Math.sin(T * 12)] };
-      const pn: V3 = [0.86, 0, 0.15], rn = -0.5;
+      const pn: V3 = [0.98, 0, 0.2], rn = -0.5;
       let qn = tient(T, pn, rn, ECH.noe, { tete: [-0.55, -0.05, 0.05], bg: [-2.35, 0.2, -2.0 + 0.15 * Math.sin(T * 8)] }, 2);
       qn = saisir(pn, rn, ECH.noe, qn, { d: loc(pn, rn, ECH.noe, [-0.3, 1.62, 0.66]) }, 1);
       return [sami(d, T, p, ry, q, F("joie", "doux", "sourire", [0, 0], ["sueur"]), { style: SAMI_ETE, pli: [0.6, 1], o: { posture: "assis" }, tenu: (L, sq) => pouce(L, sq.coudeD, -1, "", true) }), noe(d, T, pn, rn, qn, F("grand", "haut", "o", [-0.7, 0], ["sueur"]), { pliD: 0.9, tenu: (L, sq) => glace(L, tr(sq.coudeD, [0, -0.54, 0.24], [1.75, 0, 0]), k01(T, e.c.s5p2, e.c.s5p3)) })];
@@ -338,7 +338,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       let q: Pose = { ...assisSur(T, ASSISE(1.02), ECH.sami, 1), tete: mv2([0.1 - 0.75 * k01(T, e.fourchette + 0.5, e.fourchette + 0.8), 0.12 - 0.1 * bouche, 0], [-0.95, -0.12, 0.14], st) };
       const assiette: V3 = [-0.5, 1.42, -1.25], sq = squelette(p, ry, q, ECH.sami);
       q = saisir(p, ry, ECH.sami, q, { d: mv(assiette, pt(sq.tete, [-0.24, 0.02, 0.86]), bouche), g: [-0.72, 1.36, -2.0] }, 1);
-      q.bg = mixM(q.bg, [-1.0, 0.75, -2.1], st); q.bd = mixM(q.bd, [-1.5, 0.35, -1.55], st);
+      q.bg = mixM(q.bg, [-1.0, 0.75, -2.1], st); q.bd = mixM(q.bd, [-0.35, 0.62, -1.3], st);
       const pn = add(CH_NOE, [-0.2, 0, 0]), rn = -PI / 2 + 0.1, qn: Pose = { ...assisSur(T, ASSISE(1.02), ECH.noe, 2), tete: [0.05, -0.12, 0.08], bg: [-1.05, -0.1, -0.9], bd: [-1.05, -0.1, -0.9] };
       return [sami(d, T, p, ry, q, F(st > 0.5 ? "joie" : "normal", "doux", st > 0.5 ? "sourire" : bouche > 0.6 ? "o" : "doux"), { pli: [0.5, 0.95], o: { posture: "assis" }, tenu: (L, s2) => fourchette(L, tr(s2.coudeD, [0, -0.52, 0.18], [0.1, 0, 0]), T) }), noe(d, T, pn, rn, qn, vis(T, 1, F("normal", "haut", "doux", [0, -0.3])), { o: { posture: "assis" } })];
     }
@@ -415,7 +415,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const rn = -0.12, rs = 0.22, g = s === "s12p2", parN = g ? dit(d, T, 11, 8, 15) : 0, mt = k01(T, e.montre21 - 0.25, e.montre21 + 0.05), coucou = fen(T, e.c.s12p1 + 0.1, e.c.s12p1 + 0.35, e.montre21 - 0.4, e.montre21 - 0.15);
       let qn = tient(T, NOE12, rn, ECH.noe, { tete: g ? [0.12, -0.02 + 0.03 * parN, 0.07 * k01(T, e.c.s12p2 + 0.7, e.c.s12p2 + 1.1)] : [mel(0.05, -0.1, mt), mel(0, -0.2, mt), 0.05], bg: mixM([-0.12, 0.12, -0.3], [-2.2, 0.35, -1.2 + 0.3 * Math.sin(T * 12)], coucou), bd: [-0.12, 0.1, -0.3] }, 1);
       if (!g) qn = { ...qn, bg: mixM(qn.bg, [-2.75, 0.02, -0.2], mt) };
-      const qs = tient(T, SAMI12, rs, ECH.sami, { tete: g ? [0.55, 0.12, 0.05] : [mel(0.2, 0.05, mt), mel(0.02, -0.14, mt), -0.05], bg: [-0.12, 0.42, -0.5], bd: mixM([-0.1, 0.12, -0.3], [-2.7, 0.1, -0.3], mt * (g ? 0 : 1)) }, 3);
+      const qs = tient(T, SAMI12, rs, ECH.sami, { tete: g ? [0.55, 0.12, 0.05] : [mel(0.2, 0.05, mt), mel(0.02, -0.14, mt), -0.05], bg: [-0.12, 0.08, -0.35], bd: mixM([-0.1, 0.12, -0.3], [-2.7, 0.1, -0.3], mt * (g ? 0 : 1)) }, 3);
       return [noe(d, T, NOE12, rn, qn, vis(T, 1, F("normal", g ? "haut" : "doux", g ? "doux" : "sourire", [0, 0])), { ouv: parN, gants: g ? undefined : undefined }), sami2(T, SAMI12, rs, qs, vis(T, 2, F("joie", "doux", "sourire", [0.2, 0.2], ["joues"])))];
     }
   }
@@ -438,6 +438,9 @@ function explosion(d: Donnees, T: number): ActeurM[] {
     const sq = squelette(N0.p, N0.ry, qn, ECH.noe);
     qn = saisir(N0.p, N0.ry, ECH.noe, qn, { g: pt(sq.tete, [-0.2, 0.62, 0.72]), d: pt(sq.tete, [-0.42, 0.05, 0.78]) }, abri);
   }
+  // élan : les bras s'ouvrent grand avant de se refermer (ils ne traversent jamais l'autre)
+  const ou1 = k01(T, e.court + 0.22, e.court + 0.52), ou2 = k01(T, e.court + 0.38, e.court + 0.66);
+  if (ou1 > 0) { qn = { ...qn, bg: mixM(qn.bg, [-1.5, 0.95, -0.35], ou1), bd: mixM(qn.bd, [-1.5, 0.95, -0.35], ou1) }; qs = { ...qs, bg: mixM(qs.bg, [-0.9, 1.0, -0.4], ou2), bd: mixM(qs.bd, [-0.9, 1.0, -0.4], ou2) }; }
   const vS = squelette(S, ry, qs, ECH.sami), vN = squelette(N0.p, N0.ry, qn, ECH.noe);
   if (et > 0) { // l'étreinte : bras de Noé autour du cou, bras de Sami dans son dos, têtes côte à côte
     qn = { ...saisir(N0.p, N0.ry, ECH.noe, qn, { g: pt(vS.torse, [-0.3, 0.9, -0.42]), d: pt(vS.torse, [0.42, 0.62, -0.4]) }, et), tete: [mel(0, 0.25, et), mel(0, 0.12, et), mel(0, 0.2, et)], torse: 0.03 + 0.09 * et + san * 0.5 };
@@ -484,7 +487,7 @@ function fourchette(L: ListeO, M: M4, T: number): void {
 /** Main qui tient la poêle (monde). */
 export function mainPoele(d: Donnees, T: number): V3 {
   const e = E(d), c = (t0: number) => fen(T, t0 - 0.25, t0 - 0.08, t0 - 0.02, t0 + 0.14) * -0.18 + fen(T, t0 - 0.02, t0 + 0.05, t0 + 0.12, t0 + 0.35) * 0.28;
-  return add(loc([-0.55, 0, 0.1], 0.42, ECH.sami, [-0.42, 1.36, 0.72]), [0, c(e.crepe1) + c(e.crepe2), 0]);
+  return add(loc([-0.55, 0, 0.1], 0.42, ECH.sami, [-0.28, 1.36, 0.74]), [0, c(e.crepe1) + c(e.crepe2), 0]);
 }
 /** Loupe droite, verre face à la direction `ry`. */
 const vise2 = (p: V3, ry: number): M4 => tr(null, p, [0, ry, 0.18]);

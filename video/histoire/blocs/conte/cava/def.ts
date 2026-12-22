@@ -40,7 +40,7 @@ export function etatCrepe(d: Donnees, T: number): { p: V3; r: V3; vol: boolean }
   const e = E(d), base = (t: number): V3 => { const m = mainPoele(d, t); return [m[0] + 0.34, m[1] + 0.1, m[2] + 0.62]; };
   for (const [t0, h, n] of [[e.crepe1, 1.75, 1], [e.crepe2, 2.0, 1.5]] as const) {
     const D = 0.82 + 0.1 * (h - 1.15), u = (T - t0) / D;
-    if (u > 0 && u < 1) { const a = base(t0), b = base(t0 + D); return { p: [mel(a[0], b[0], u), mel(a[1], b[1], u) + 4 * h * u * (1 - u), mel(a[2], b[2], u)], r: [u * 2 * PI * n, 0.3, 0.15 * Math.sin(u * 9)], vol: true }; }
+    if (u > 0 && u < 1) { const a = base(t0), b = base(t0 + D); return { p: [mel(a[0], b[0], u) + 1.05 * Math.sin(PI * u) ** 0.6, mel(a[1], b[1], u) + 4 * h * u * (1 - u), mel(a[2], b[2], u)], r: [u * 2 * PI * n, 0.3, 0.15 * Math.sin(u * 9)], vol: true }; }
   }
   return { p: base(T), r: [0, 0.3, 0], vol: false };
 }
@@ -98,7 +98,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (ou === "rue") poussiere(L, T, { c: [0, 2.4, -1], s: [6, 4, 6] }, 36, "#FFE0A8", 1.3);
   if (ou === "boulangerie") { poussiere(L, T, { c: [0, 2.4, -1], s: [6, 3.6, 4] }, 50, "#FFF0D0", 1.2); vapeur(L, [1.6, 1.3, -1.0], T, cam.pos, { n: 3 }); vapeur(L, [-1.35, 1.7, -0.95], T + 3, cam.pos, { n: 3 }); rai(L, [4.0, 3.4, -0.3], [0.8, 0.4, -0.2], 1.5, cam.pos, 0.2); }
   if (ou === "classe") { poussiere(L, T, { c: [-1, 2.6, 0], s: [6, 4, 7] }, 60, "#FFF4DC", 1.2); rai(L, [-4.4, 3.6, -1.2], [-0.6, 0.2, 0.4], 1.6, cam.pos, 0.18); rai(L, [-4.4, 3.6, 3.4], [-0.6, 0.2, 4.6], 1.6, cam.pos, 0.18); }
-  if (ou === "cuisine-jour") { poussiere(L, T, { c: [-1, 2.4, -1], s: [6, 4, 5] }, 50, "#FFF0D0", 1.2); rai(L, [-2.05, 3.6, -4.1], [-0.6, 0.6, -0.6], 1.4, cam.pos, 0.16); vapeur(L, [0, 2.1, -3.85], T, cam.pos, { n: 4 }); }
+  if (ou === "cuisine-jour") { poussiere(L, T, { c: [-1, 2.4, -1], s: [6, 4, 5] }, 50, "#FFF0D0", 1.2); rai(L, [-2.05, 3.6, -4.1], [-0.6, 0.6, -0.6], 1.4, cam.pos, 0.08); vapeur(L, [0, 2.1, -3.85], T, cam.pos, { n: 4 }); }
   if (ou === "cuisine") { poussiere(L, T, { c: [0, 2.2, -1], s: [5, 3, 4] }, 40, "#FFD898", 1.1); if (T < e.boum) vapeur(L, [0, 2.1, -3.85], T, cam.pos, { n: 4 }); }
   if (ou === "parc") { feuilles(L, T, { c: [0, 3, -4], s: [9, 6, 10] }, 14, ["#FFFFFF", "#FFD8E4", "#F2E8A0"], 0.45); poussiere(L, T, { c: [0, 2, -2], s: [6, 3, 6] }, 40, "#FFF8D8", 1.3); papillon(L, T); }
   switch (s) {

@@ -8,7 +8,7 @@ import { cut, type Donnees } from "../../../atelier/temps";
 import { PI, alea, borne, fen, k01, mel, pt, tr, type V3 } from "../../../fleurs/poses";
 import { photos } from "../../commun";
 import { bornes, passage } from "../../temps";
-import { poseVelo, velo } from "../louisville/velo";
+import { poseVelo, velo } from "./velo";
 import { SOL, cordesSouples, gantDe, pliDos, type Frappe } from "./boxe";
 import { CORDES, LAMPES, LAMPES_USA, RANGS, TRIB, banderole, ceintureSur, decor, fumee, moucherons, poussiere, proches, projo, tableau, tribunes, ventilos, type Vue } from "./decor";
 import { FINAL, K, OUV, coupsManille, gensBase, gensManille, gensSpinks, listeCorde, tKO, tauFin, tauOuv } from "./scene";

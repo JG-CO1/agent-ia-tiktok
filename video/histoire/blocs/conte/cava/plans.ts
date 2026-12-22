@@ -42,7 +42,7 @@ type Fn = (c: CtxGen) => EtatA;
 const PL: Record<Seg, [string, Fn]> = {
   // ---------------------------------------------------------------- 1 La joue
   s1p1: ["IMAGE 0 — « J'ai dit “ça va” » (accroche) : très gros plan de Noé, la fissure dorée lui traverse DÉJÀ la joue, un tesson tombe, son œil le suit, sa main monte ; derrière, le copain attend", (c) => {
-    const h: V3 = [0.37, 1.98, 0.02];
+    const h: V3 = [0.25, 1.98, 0.02];
     return trv(c, "or", add(h, [0.62, 0.02, 2.95]), add(h, [0.6, 0.0, 2.72]), h, h, 38, 0.445, GP, { texte: c.T < 1.42 ? 1 : 1 - (c.T - 1.42) / 0.1 });
   }],
   s1p2: ["« Et ma joue s'est fissurée » : Noé regarde l'or au bout de ses doigts ; derrière lui, Adam sursaute, main sur la bouche", (c) => trv(c, "or", [1.5, 1.95, 4.7], [1.3, 1.9, 4.2], [-0.3, 1.5, -0.6], [-0.3, 1.5, -0.6], 46, 0.42)],

@@ -112,7 +112,7 @@ function boulangerie(): ListeO {
 }
 
 // ------------------------------------------------------------------ La classe
-export const ELEVES: V3[] = [[0, 0, 1.25], [-1.28, 0, 1.25], [1.28, 0, 1.25], [-0.81, 0, 3.3], [0.81, 0, 3.3], [2.45, 0, 3.3], [-2.45, 0, 3.3]];
+export const ELEVES: V3[] = [[0, 0, 1.25], [-1.44, 0, 1.25], [1.44, 0, 1.25], [-0.81, 0, 3.3], [0.81, 0, 3.3], [2.45, 0, 3.3], [-2.45, 0, 3.3]];
 function classe(): ListeO {
   const L = liste();
   sol(L, 0, 1, 11, 13, "#B8844E");
@@ -161,7 +161,7 @@ function cuisine(nuit: boolean): ListeO {
   mur(L, [4.8, -4.3], [4.8, 6.9], PLAFOND, { c: "#DDB483", soubassement: { h: 1.4, c: "#5E8078", k: "bois" }, ouv: [{ d: 4.4, l: 1.7, h: 3.5 }] });
   mur(L, [4.8, 6.9], [-4.8, 6.9], PLAFOND, { c: "#E0BC8C", k: "sans", soubassement: { h: 1.4, c: "#5E8078", k: "sans" } });
   // fenêtre au-dessus de l'évier : la nuit (étoiles, fenêtres d'en face) ou le matin
-  fenetre(L, [-2.05, 2.9, -4.3], 0, 2.3, 1.9, { dehors: nuit ? "#16244E" : "#CFE6FF", lum: nuit ? 0.9 : 1.6, rideau: "#C8503A" });
+  fenetre(L, [-2.05, 2.9, -4.3], 0, 2.3, 1.9, { dehors: nuit ? "#16244E" : "#9CC4E4", lum: nuit ? 0.9 : 0.62, rideau: "#C8503A" });
   if (nuit) {
     for (let i = 0; i < 12; i++) bx(L, [-3.05 + alea(i * 3) * 2.0, 2.75 + alea(i * 5) * 1.0, -4.37], [0.025, 0.025, 0.01], "#FFFFFF", "lum", undefined, null, 1.4, F);
     cy(L, [-1.35, 3.5, -4.37], [0.3, 0.012, 0.3], "#FFF4D0", "lum", [PI / 2, 0, 0], null, 1.5, F);

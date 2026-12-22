@@ -4,12 +4,12 @@ import { bx, cy, liste, pq, sp, type ListeO } from "../atelier/dessin";
 import { acteur, personnage, F, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { ECLAIRAGES, type DefMonde, type Eclairage, type Lampe } from "../atelier/Scene";
 import { cut, dit, t, type Donnees } from "../atelier/temps";
-import { impacts, pluie, poussiere, rai, vapeur } from "../atelier/decors";
+import { devant, pluie, poussiere, rai, vapeur } from "../atelier/decors";
 import { G, PI, borne, centreTete, debout, fen, k01, lisse, mel, mixM, mixP, pt, sursaut, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
 import { assisSur, flechit, jambeVers, mainDe, melAngle, plante, regarde, respire, saisir, squelette, suit, trajet } from "../physique/mouvement";
-import { BANC0, CLIENT, CLIENT2, E, H, PAPI_CLIENT, PAPI_COURT, PAPI_SOIR, ZOE_HONTE, ZOE_VESTE, etatChaine, inonde, lieuDe, pas, projetee, saut0, treizeA, vecu } from "./histoire";
+import { BANC0, CLIENT, E, H, PAPI_CLIENT, PAPI_COURT, PAPI_SOIR, ZOE_HONTE, ZOE_VESTE, etatChaine, inonde, lieuDe, pas, projetee, saut0, treizeA, vecu } from "./histoire";
 import { BANC, FACE, POCHE, T13, TROPHEE, X, baseTreize, cadenas, chaine, cle, croix, fixe, lanieres, miroir, panier, pend, poignee, pull, tabouret, tas, texHaloDe, treize, veste } from "./monde";
-import { NEONS, bulles, explosion, gerbe, giclee, goutte, gresille, mur2mousse, neons, parapluie, restes, suinte } from "./effets";
+import { NEONS, bulles, explosion, gerbe, giclee, goutte, gresille, mur2mousse, neons, parapluie, restes, ronds, suinte } from "./effets";
 import { RATIO_ZOE, texOmbre, texZoe } from "./toile";
 
 // ------------------------------------------------------------------ Apparences
@@ -18,7 +18,7 @@ const ZOE: Style = { peau: "#F2CBA6", poil: "#5A3622", coupe: "couettes", tenue:
 const ZOE_R: Style = { ...ZOE, tenue: "pull", haut: "#D0212B", c2: "#A8161F", bras: false, mhaut: "laine" };
 const PAPI: Style = { peau: "#EFC4A2", poil: "#F6F2EA", coupe: "couronne", tenue: "tablier", haut: "#B04A3A", bas: "#4A4652", pied: "#5A3824", c2: "#2F62A6", iris: "#4A6E9A", acc: ["lunettes"], carrure: 1.06 };
 const CLI: Style = { peau: "#8A5A3C", poil: "#1E1614", coupe: "degrade", tenue: "veste", haut: "#5E7A4A", bas: "#3A3E4C", pied: "#E8E0D0", c2: "#E8E2D4", iris: "#3A2418" };
-const TP = ["rides", "moustache"] as Face["traits"];
+const TP = ["rides"] as Face["traits"];
 const p_ = (yeux: Parameters<typeof F>[0], sour: Parameters<typeof F>[1], bou: Parameters<typeof F>[2], reg: [number, number] = [0, 0], larmes: 0 | 1 | 2 = 0) => F(yeux, sour, bou, reg, TP, larmes);
 const z_ = (yeux: Parameters<typeof F>[0], sour: Parameters<typeof F>[1], bou: Parameters<typeof F>[2], reg: [number, number] = [0, 0], tr_: Face["traits"] = ["joues", "taches"], larmes: 0 | 1 | 2 = 0) => F(yeux, sour, bou, reg, tr_, larmes);
 type Sq = ReturnType<typeof squelette>;
@@ -31,6 +31,8 @@ const attributsPapi = (L: ListeO, sq: Sq, T: number): void => {
     bx(L, [0, -0.12, 0], [0.412, 0.035, 0.422], "#F0D9B8", "tissu", undefined, k, undefined, false);
     for (const x of [-0.12, 0.12]) { bx(L, [x, -0.14, 0], [0.035, 0.545, 0.452], "#F0D9B8", "tissu", undefined, b, undefined, false); bx(L, [x, -0.15, 0], [0.035, 0.385, 0.42], "#F0D9B8", "tissu", undefined, k, undefined, false); }
   }
+  // belle moustache blanche
+  for (const s of [-1, 1]) { bx(L, [s * 0.11, 0.222, 0.44], [0.22, 0.1, 0.1], "#FBF8F0", "laine", [0, 0, s * -0.12], sq.tete, undefined, false); bx(L, [s * 0.24, 0.192, 0.425], [0.12, 0.085, 0.08], "#EEE9DE", "laine", [0, 0, s * -0.5], sq.tete, undefined, false); }
   const B = tr(sq.bassin, [0.5, 0.02, 0.2], [0.1 * Math.sin(T * 5), 0, 0.06 * Math.sin(T * 6)]);
   for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * PI; bx(L, [0.02, -0.1 + Math.cos(a) * 0.09, Math.sin(a) * 0.09], [0.025, 0.045, 0.075], "#C8CDD2", "metal", [a, 0, 0], B, undefined, false); }
   for (let i = 0; i < 4; i++) { const K = tr(B, [0.02, -0.18, 0], [-0.45 + 0.3 * i, 0, 0.05 * i]); bx(L, [0, -0.13, 0], [0.025, 0.22, 0.045], i % 2 ? "#D8B44A" : "#B8BEC4", "metal", undefined, K, undefined, false); bx(L, [0, -0.02, 0], [0.03, 0.08, 0.09], i % 2 ? "#D8B44A" : "#B8BEC4", "metal", undefined, K, undefined, false); }
@@ -56,37 +58,40 @@ const papi = (p: V3, ry: number, pose: Pose, face: Face, o: Partial<ActeurM> & {
 
 // ------------------------------------------------------------------ Placements
 /** Papi arc-bouté (image 0) : ses mains tirent les deux brins de la chaîne. */
-const P0: V3 = [1.6, 0, -4.9], RY0 = -1.22;
+const P0: V3 = [1.42, 0, -4.86], RY0 = -1.5;
 export const mains0 = (T: number): { g: V3; d: V3; q: number } => {
   const q = saut0(T) / 0.3; // la machine saute : elle le tire, il reprend
-  return { g: [1.06 - 0.1 * q, 1.62 + 0.16 * q, -4.72], d: [1.12 - 0.1 * q, 1.2 + 0.14 * q, -5.02], q };
+  return { g: [0.98 - 0.07 * q, 1.62 + 0.1 * q, -4.72], d: [0.72 - 0.07 * q, 1.48 + 0.12 * q, -4.94], q };
 };
-export const SIEGE_P: V3 = [0, 0, -3.86], HS = 0.55;
-const SIEGE2_P: V3 = [0.84, 0, -3.8], SIEGE2_Z: V3 = [-0.84, 0, -3.8];
+export const SIEGE_P: V3 = [0, 0, -2.9], HS = 0.55;
+const SIEGE2_P: V3 = [0.8, 0, -3.1], SIEGE2_Z: V3 = [-0.8, 0, -3.1];
 const PM: V3 = [1.34, 0, -4.76], RYM = -1.08;
 export const PULL_M = (T: number, k: number): M4 => tr(null, [0, 1.66 + 0.02 * Math.sin(T * 2.2), -3.7], [0.02 + 0.04 * Math.sin(T * 2.6) * k, 0, 0.02 * Math.sin(T * 1.9)]);
-/** Le panier : dans les bras du client, posé, dans les bras de papi. */
+/** Le panier : dans les bras du client, posé ; la machine tremble et le pousse vers papi, qui le reprend. */
+const ZP = -6.02;
 export function panierM(d: Donnees, T: number): M4 {
   const e = E(d), c = suit(CLIENT(d), T, 1.02), haut = treizeA(d, T);
-  const porteC = tr(null, [c.p[0] + Math.sin(c.ry) * 0.72, 1.3 + 0.05 * Math.sin(T * 9) * (c.enMarche ? 1 : 0), c.p[2] + Math.cos(c.ry) * 0.72], [0, c.ry, 0]);
-  const pose = tr(baseTreize(haut), [0.44, 2.33, 0.52], [0, PI, 0]);
-  const pa = papiClient(d, T), porteP = tr(null, [pa.p[0] + Math.sin(pa.ry) * 0.74, 1.42, pa.p[2] + Math.cos(pa.ry) * 0.74], [0, pa.ry, 0]);
+  const porteC = tr(null, [c.p[0] + Math.sin(c.ry) * 0.78, 1.42 + 0.05 * Math.sin(T * 9) * (c.enMarche ? 1 : 0), c.p[2] + Math.cos(c.ry) * 0.78], [0, c.ry, 0]);
+  const g = k01(T, e.pose + 0.35, e.prend - 0.05), tremble = fen(T, e.pose + 0.25, e.pose + 0.4, e.prend - 0.1, e.prend + 0.1);
+  const pose = tr(baseTreize(haut), [mel(-0.62, 0.62, g), 2.33 + 0.05 * tremble * Math.abs(Math.sin(T * 41)), ZP - T13.z], [0, PI / 2 + 0.12 * tremble * Math.sin(T * 37), 0.05 * tremble * Math.sin(T * 33)]);
+  const pa = papiClient(d, T), porteP = tr(null, [pa.p[0] + Math.sin(pa.ry) * 0.76, 1.42, pa.p[2] + Math.cos(pa.ry) * 0.76], [0, pa.ry + PI, 0]);
   const mil = (A: M4, B: M4, k: number, arc: number): M4 => {
-    const a = pt(A, [0, 0, 0]), b = pt(B, [0, 0, 0]), ra = Math.atan2(A.elements[8], A.elements[10]), rb = Math.atan2(B.elements[8], B.elements[10]);
     // on monte d'abord, on avance ensuite (et l'inverse pour redescendre)
+    const a = pt(A, [0, 0, 0]), b = pt(B, [0, 0, 0]), ra = Math.atan2(A.elements[8], A.elements[10]), rb = Math.atan2(B.elements[8], B.elements[10]);
     const up = b[1] > a[1], s = lisse(borne(up ? (k - 0.35) / 0.65 : k / 0.75)), h = lisse(borne(up ? k / 0.7 : (k - 0.25) / 0.75));
     return tr(null, [mel(a[0], b[0], s), mel(a[1], b[1], h) + arc * Math.sin(PI * k), mel(a[2], b[2], s)], [0, melAngle(ra, rb, s), 0]);
   };
-  if (T < e.pose) return mil(porteC, pose, borne((T - (e.pose - 0.5)) / 0.5), 0.42);
+  if (T < e.pose) return mil(porteC, pose, borne((T - (e.pose - 0.5)) / 0.5), 0.12);
   if (T < e.leve) return pose;
-  return mil(pose, porteP, borne((T - e.leve) / 0.55), 0.26);
+  return mil(pose, porteP, borne((T - e.leve) / 0.6), 0.12);
 }
-const anses = (M: M4): { g: V3; d: V3 } => ({ g: pt(M, [-0.5, 0.34, -0.06]), d: pt(M, [0.5, 0.34, -0.06]) });
-/** Papi vient reprendre le panier puis se tourne vers le client. */
+/** Les deux petits côtés du panier : main gauche puis droite du porteur. `inverse` = le porteur d'en face. */
+const anses = (M: M4, inverse = false): { g: V3; d: V3 } => { const a = pt(M, [0.5, 0.2, 0]), b = pt(M, [-0.5, 0.2, 0]); return inverse ? { g: b, d: a } : { g: a, d: b }; };
+/** Papi arrive de l'autre côté de la machine et reprend le panier contre lui. */
 export function papiClient(d: Donnees, T: number): { p: V3; ry: number; pose: Pose } {
-  const e = E(d), m = suit(PAPI_CLIENT(d), T, 1), k = k01(T, e.leve + 0.2, e.leve + 0.75);
+  const e = E(d), m = suit(PAPI_CLIENT(d), T, 1), k = k01(T, e.leve + 0.1, e.leve + 0.7);
   if (T < e.leve) return m;
-  const ry = melAngle(PI, -1.12, k), p: V3 = [mel(0.92, 1.05, k), 0, mel(-4.92, -4.5, k)];
+  const p: V3 = [mel(1.56, 1.86, k), 0, ZP], ry = -PI / 2 + 0.35 * k;
   return { p, ry, pose: plante(p, ry, 1, debout(T, 1)) };
 }
 /** La clé, de la poche au visage de Zoé. */
@@ -101,18 +106,18 @@ function acteurs(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), k = H.k(d, T), [a0] = H.bornes(d, pl), u = T - a0;
   switch (pl) {
     case "saute": {
-      const m = mains0(T), pose0: Pose = { ...debout(T, 1), torse: -0.3 + 0.16 * m.q, tete: [-0.1, 0.12 + 0.1 * m.q, 0.05 * Math.sin(T * 17)], y: -0.12 };
+      const m = mains0(T), pose0: Pose = { ...debout(T, 1), torse: -0.34 + 0.16 * m.q, tete: [0.78, 0.04 + 0.1 * m.q, 0.05 * Math.sin(T * 17)], y: -0.14 };
       const P: V3 = [P0[0] - 0.05 * m.q, 0, P0[2]];
       let pose = plante(P, RY0, 1, pose0, 0.3);
       const sq = squelette(P, RY0, pose);
-      pose = { ...pose, jg: jambeVers(sq, "g", [P[0] + 0.42, 0, P[2] + 0.42]), jd: jambeVers(sq, "d", [P[0] - 0.22, 0, P[2] - 0.12]) };
+      pose = { ...pose, jg: jambeVers(sq, "g", [P[0] - 0.34, 0, P[2] + 0.3]), jd: jambeVers(sq, "d", [P[0] + 0.3, 0, P[2] - 0.22]) };
       pose = saisir(P, RY0, 1, pose, m);
-      const s = 0.06 * Math.max(0, sursaut(T % 0.92, 0.05)), pz: V3 = [-1.86, 0, -5.1];
-      const zp = flechit(pz, 0.92, EZ, { ...respire(debout(T, 2), T, 0, 0.7), torse: -0.12 - s, bg: [-1.55, 0.35, -1.5 + 0.1 * Math.sin(T * 14)], bd: G.bouche(), tete: regarde(pz, 0.92, EZ, [0, 1.3 + saut0(T), -5.3], 0.75) }, 0.07 + s);
-      return [papi(P, RY0, pose, p_(m.q > 0.55 ? "grand" : "plisse", "colere", "force", [0.2, 0.1]), { etat: { saisit: ["treize"] } }), zoe(pz, 0.92, zp, z_("grand", "haut", "o", [0.4, 0]))];
+      const s = 0.06 * Math.max(0, sursaut(T % 0.92, 0.05)), pz: V3 = [-1.44, 0, -5.2];
+      const zp = flechit(pz, 0.45, EZ, { ...respire(debout(T, 2), T, 0, 0.7), torse: -0.12 - s, bg: [-1.5, 0.3, -1.6 + 0.1 * Math.sin(T * 14)], bd: G.bouche(), tete: [0.18 + 0.05 * Math.sin(T * 9), 0.04, 0.04 * Math.sin(T * 13)] }, 0.07 + s);
+      return [papi(P, RY0, pose, p_(m.q > 0.55 ? "grand" : "plisse", "colere", "force", [-0.3, 0.1]), { etat: { saisit: ["treize"] } }), zoe(pz, 0.45, zp, z_("grand", "haut", "o", [0.5, 0]))];
     }
     case "zoeOr": {
-      const p: V3 = [0.1, 0, -3.72], j = k01(T, t(d, 0, 14) - 0.12, t(d, 0, 14) + 0.12);
+      const p: V3 = [0.1, 0, -3.3], j = k01(T, t(d, 0, 14) - 0.12, t(d, 0, 14) + 0.12);
       const pose = flechit(p, PI, EZ, { ...respire(debout(T, 2), T, 0, 0.6), torse: 0.06 - 0.1 * (1 - k01(T, a0, a0 + 0.3)), bg: mixM([-1.25, 0.25, -1.9], [-0.9, 0.2, -1.9], j), bd: [-0.5, 0.2, -1.2], tete: [mel(0.05, -0.1, j), mel(0.06, -0.02, j) + 0.03 * Math.sin(T * 13) * (1 - j) + 0.09 * fen(T, t(d, 0, 15) - 0.05, t(d, 0, 15) + 0.1, t(d, 0, 15) + 0.16, t(d, 0, 15) + 0.36), 0.05 * j] }, 0.05);
       return [zoe(p, PI, pose, cligne(T, 1, z_("grand", "haut", j > 0.5 ? "ferme" : "o", j > 0.5 ? [0, 0] : [0.2, 0.4])))];
     }
@@ -123,36 +128,34 @@ function acteurs(d: Donnees, T: number): ActeurM[] {
       return [papi(p, 0, { ...pose, tete: [0.1 * g, 0.2, 0] }, p_("bas", "doux", "sourire")), acteur("passant", w.p, w.ry, 0.98, { ...w.pose, bd: G.parapluie() }, { ...CLI, haut: "#3A4A7A", tenue: "manteau", coupe: "court" }, F("normal", "plat", "ferme"), { figurant: true })];
     }
     case "douze": {
-      const p: V3 = [2.52, 0, -1.6], ry = 1.15, w = Math.sin(T * 7);
-      const pose = saisir(p, ry, 1, respire(debout(T, 1), T), { d: [3.12, 1.92, -1.45 + 0.28 * w] });
+      const p: V3 = [2.36, 0, -2.0], ry = -0.35, w = Math.sin(T * 8);
+      const pose = saisir(p, ry, 1, respire(debout(T, 1), T), { g: [3.16, 1.93, -1.75 + 0.22 * w] });
       const pz: V3 = [-1.25, 0, BANC.z + 0.12], q = Math.max(0, Math.sin(T * 9)) * 0.12;
       const zp = assisSur(T, ASSISE(), EZ, 2, { bg: [-0.5, 0.2, -0.4], bd: [-1.5 + q, 0.15 - 0.5 * k, -0.2] });
-      return [papi(p, ry, { ...pose, tete: [-0.35, 0.12, 0.05 * w] }, p_("joie", "doux", "sourire")), zoe(pz, 0.12, { ...zp, tete: [-0.5 + 1.1 * k, -0.02, 0.06], jg: [zp.jg[0], 0.05, (zp.jg[2] ?? 0) - 0.25 * Math.sin(T * 6)], jd: [zp.jd[0], 0.05, (zp.jd[2] ?? 0) + 0.25 * Math.sin(T * 6)], pg: 0.2, pd: 0.2 }, z_("normal", "haut", "doux", [mel(-0.6, 0.6, k), 0]), { posture: "assis" })];
+      return [papi(p, ry, { ...pose, bd: G.hanche(), tete: [0.1, 0.04, 0.05 * w] }, p_("joie", "doux", "sourire")), zoe(pz, 0.12, { ...zp, tete: [-0.5 + 1.1 * k, -0.02, 0.06], jg: [zp.jg[0], 0.05, (zp.jg[2] ?? 0) - 0.25 * Math.sin(T * 6)], jd: [zp.jd[0], 0.05, (zp.jd[2] ?? 0) + 0.25 * Math.sin(T * 6)], pg: 0.2, pd: 0.2 }, z_("normal", "haut", "doux", [mel(-0.6, 0.6, k), 0]), { posture: "assis" })];
     }
     case "treize": return [];
     case "client": {
-      const c = T < e.recule - 0.14 ? suit(CLIENT(d), T, 1.02) : suit(CLIENT2(d), T, 1.02), M = panierM(d, T), an = anses(M);
-      const tient = T < e.pose + 0.12 ? 1 : 1 - k01(T, e.pose + 0.12, e.pose + 0.4);
+      const c = suit(CLIENT(d), T, 1.02), M = panierM(d, T), an = anses(M), haut: Mb = [-1.35, 0.15, -1.1];
+      const tient = 1 - k01(T, e.pose + 0.1, e.pose + 0.38), pa = papiClient(d, T), kp = k01(T, e.prend - 0.16, e.prend + 0.1), sur = k01(T, e.pose - 0.35, e.pose - 0.1) * (1 - k01(T, e.pose + 0.15, e.pose + 0.6)), st = k01(T, e.leve, e.leve + 0.3);
       let pc = respire(c.pose, T, 3);
-      const haut: Mb = [-1.45, 0.25, -1.35];
-      if (T > e.pose - 0.6 && T < e.recule + 0.5) { const r = 1 - k01(T, e.recule + 0.1, e.recule + 0.5); pc = { ...pc, bg: mixM(pc.bg, haut, r), bd: mixM(pc.bd, haut, r) }; }
-      // le panier du client est tenu par ses deux anses (à gauche de l'objet = sa droite)
-      if (tient > 0.01) pc = saisir(c.p, c.ry, 1.02, { ...pc, torse: (pc.torse ?? 0) + 0.16 * fen(T, e.pose - 0.3, e.pose, e.pose + 0.1, e.pose + 0.4) }, T < e.pose - 0.25 ? { g: an.d, d: an.g } : { g: an.d, d: an.g }, tient);
-      else pc = { ...pc, bg: mixM(pc.bg, G.quoi(), k01(T, e.leve, e.leve + 0.3)), bd: mixM(pc.bd, G.quoi(), k01(T, e.leve + 0.05, e.leve + 0.35)) };
-      const pa = papiClient(d, T), kp = k01(T, e.prend - 0.12, e.prend + 0.14);
-      pc = { ...pc, tete: T > e.recule ? regarde(c.p, c.ry, 1.02, [pa.p[0], 2.35, pa.p[2]], 0.8) : [0, T < e.pose ? -0.05 : 0.1, 0] };
+      if (!c.enMarche) pc = { ...pc, torse: 0.3 * sur - 0.08 * st, bg: mixM(mixM(pc.bg, haut, tient > 0 ? 1 : 0), G.quoi(), st), bd: mixM(mixM(pc.bd, haut, tient > 0 ? 1 : 0), G.quoi(), st) };
+      if (tient > 0.01) pc = saisir(c.p, c.ry, 1.02, pc, an, tient);
+      // les visages restent tournés vers nous (trois quarts)
+      pc = { ...pc, tete: c.enMarche ? [-0.4, 0, 0] : [-0.52, T < e.prend - 0.4 ? 0.06 : -0.03, 0.03 * Math.sin(T * 20) * fen(T, e.pose + 0.4, e.pose + 0.5, e.prend - 0.2, e.prend)] };
       let pp = respire(pa.pose, T, 1);
-      { const r = k01(T, e.prend - 0.55, e.prend - 0.2); pp = { ...pp, bg: mixM(pp.bg, haut, r), bd: mixM(pp.bd, haut, r) }; }
-      if (kp > 0) pp = saisir(pa.p, pa.ry, 1, { ...pp, torse: 0.22 * fen(T, e.prend - 0.12, e.prend + 0.12, e.leve + 0.15, e.leve + 0.5) }, { g: an.d, d: an.g }, kp);
-      pp = { ...pp, tete: T < e.leve + 0.3 ? regarde(pa.p, pa.ry, 1, [0.4, 2.5, -5.9], 0.8) : regarde(pa.p, pa.ry, 1, [c.p[0], 2.3, c.p[2]], 0.9) };
+      { const q = k01(T, e.prend - 0.5, e.prend - 0.2); pp = { ...pp, bg: mixM(pp.bg, haut, q), bd: mixM(pp.bd, haut, q) }; }
+      if (kp > 0) pp = saisir(pa.p, pa.ry, 1, { ...pp, torse: 0.3 * fen(T, e.prend - 0.2, e.prend + 0.05, e.leve + 0.1, e.leve + 0.5) }, anses(M, true), kp);
+      pp = { ...pp, tete: [0.5, 0.06 - 0.04 * st, 0] };
+      const surpris = T > e.pose + 0.4;
       return [
-        acteur("client", c.p, c.ry, 1.02, pc, CLI, cligne(T, 2, F(T > e.leve ? "grand" : "normal", T > e.leve ? "haut" : "plat", T > e.leve ? "o" : "sourire", [0, 0])), { etat: { glisse: T > e.recule - 0.16 && T < e.recule + 0.35 } }),
-        papi(pa.p, pa.ry, pp, p_("normal", T < e.prend ? "inquiet" : "plat", "ferme", [0, 0]), { etat: { glisse: T > e.leve + 0.15 } }),
+        acteur("client", c.p, c.ry, 1.02, pc, CLI, cligne(T, 2, F(surpris ? "grand" : "normal", surpris ? "haut" : "plat", surpris ? "o" : "sourire", [0.3, 0]))),
+        papi(pa.p, pa.ry, pp, p_("normal", T < e.leve ? "inquiet" : "plat", "ferme", [-0.3, 0]), { etat: { glisse: T > e.leve } }),
       ];
     }
     case "pasSurElle": {
-      const pa = papiClient(d, T), an = anses(panierM(d, T)), v = fen(T, t(d, 2, 19), t(d, 2, 19) + 0.15, t(d, 2, 21) + 0.3, t(d, 2, 21) + 0.7);
-      const pose = saisir(pa.p, pa.ry, 1, respire(pa.pose, T, 1), { g: an.d, d: an.g });
+      const pa = papiClient(d, T), an = anses(panierM(d, T), true), v = fen(T, t(d, 2, 19), t(d, 2, 19) + 0.15, t(d, 2, 21) + 0.3, t(d, 2, 21) + 0.7);
+      const pose = saisir(pa.p, pa.ry, 1, respire(pa.pose, T, 1), an);
       return [papi(pa.p, pa.ry, { ...pose, torse: 0.03 + 0.05 * v, tete: [0.12 - 0.1 * Math.sin(u * 5) * fen(u, 0.1, 0.3, 0.9, 1.2), 0.03 + 0.05 * v, 0.03] }, cligne(T, 0.4, p_("normal", v > 0.4 ? "triste" : "plat", "ferme", [0, 0])), { ouv: dit(d, T, 2, 19, 21) })];
     }
     case "zoeDoute": {
@@ -163,9 +166,9 @@ function acteurs(d: Donnees, T: number): ActeurM[] {
     case "soir": {
       const m = suit(PAPI_SOIR(d), T, 1), s = k01(T, t(d, 4, 7) + 0.0, t(d, 4, 8) + 0.55);
       if (s <= 0) return [papi(m.p, m.ry, m.pose, p_("normal", "doux", "doux"))];
-      const p: V3 = [mel(0.02, SIEGE_P[0], s), 0, mel(-4.68, SIEGE_P[2], s)];
+      const p: V3 = [mel(0.02, SIEGE_P[0], s), 0, mel(-3.72, SIEGE_P[2], s)];
       const A = assisSur(T, HS, 1, 0), pose = mixP(plante(p, PI, 1, debout(T, 1)), A, s);
-      return [papi(p, PI, { ...pose, torse: (pose.torse ?? 0) + 0.35 * Math.sin(PI * s), pg: 0, pd: 0, jg: jambeVers(squelette(p, PI, { ...pose, torse: 0 }), "g", [-0.23, 0, -4.5]), jd: jambeVers(squelette(p, PI, { ...pose, torse: 0 }), "d", [0.23, 0, -4.5]) }, p_("normal", "doux", "doux"), { posture: s > 0.96 ? "assis" : "debout", etat: { glisse: true, saisit: ["tabouret"] } })];
+      return [papi(p, PI, { ...pose, torse: (pose.torse ?? 0) + 0.35 * Math.sin(PI * s), pg: 0, pd: 0, jg: jambeVers(squelette(p, PI, { ...pose, torse: 0 }), "g", [-0.23, 0, -3.54]), jd: jambeVers(squelette(p, PI, { ...pose, torse: 0 }), "d", [0.23, 0, -3.54]) }, p_("normal", "doux", "doux"), { posture: s > 0.96 ? "assis" : "debout", etat: { glisse: true, saisit: ["tabouret"] } })];
     }
     case "raconte": case "epie": {
       const g = (h: number) => 0.5 + 0.5 * Math.sin(T * 2.9 + h), v = pl === "raconte";
@@ -248,7 +251,7 @@ function acteurs(d: Donnees, T: number): ActeurM[] {
       const monte = pl === "pull" ? 0.5 * (1 - k01(T, a0, a0 + 0.55)) : 0;
       pose = saisir(p, 0, EZ, pose, { g: pt(M, [0.56, -0.04 - monte, -0.06]), d: pt(M, [-0.56, -0.04 - monte, -0.06]) });
       const v = pl === "pull" ? z_(T > t(d, 10, 2) ? "grand" : "normal", "haut", T > t(d, 10, 2) ? "o" : "ferme", [0, 0.8]) : z_(k > 0.55 ? "grand" : "bas", k > 0.55 ? "triste" : "haut", k > 0.55 ? "doux" : "o", [k > 0.55 ? -0.7 : 0, k > 0.55 ? 0 : 0.7], ["joues", "taches"], k > 0.4 ? 1 : 0);
-      const pp: V3 = [1.62, 0, -4.36], app = k01(T, t(d, 10, 7), t(d, 10, 10));
+      const pp: V3 = [1.12, 0, -4.95], app = k01(T, t(d, 10, 7), t(d, 10, 10));
       const q = plante(pp, -1.05, 1, { ...respire(debout(T, 1), T, 0, 0.3), torse: 0.06 + 0.06 * app, bg: G.bouche(), tete: regarde(pp, -1.05, 1, [0.2, 1.3, -3.7], 0.9) });
       return [zoe(p, 0, { ...pose, tete: [tr_ ? mel(0, -0.38, k01(T, a0 + 1.2, a0 + 1.6)) : 0, tr_ ? mel(0.26, 0.02, k01(T, a0 + 1.1, a0 + 1.5)) : 0.22, 0.04 * Math.sin(T * 2)] }, cligne(T, 2, v), { etat: { saisit: ["pull"] } }), papi(pp, -1.05, tr_ ? { ...q, bg: mixM(G.bouche(), [-1.1, -0.2, -0.5], app) } : q, p_("grand", "triste", "o", [0, 0.2], 1))];
     }
@@ -269,7 +272,7 @@ function acteurs(d: Donnees, T: number): ActeurM[] {
     case "enfile": {
       const p: V3 = [-0.42, 0, -3.9], a = k01(T, e.manches - 0.1, e.manches + 0.35), b = k01(T, e.bouche - 0.1, e.bouche + 0.3), h = k01(T, t(d, 12, 3) - 0.05, t(d, 12, 3) + 0.35);
       const pose = plante(p, 0.18, EZ, { ...respire(debout(T, 2), T), bg: mixM([-0.2, 0.2, -0.3], [-1.12, 0.32, -0.62 + 0.1 * Math.sin(T * 5)], a), bd: mixM([-0.2, 0.2, -0.3], [-1.0, 0.4, -0.55 - 0.1 * Math.sin(T * 5)], a), torse: 0.04, tete: [mel(0.4 * Math.sin(u * 3), 0.55, h), mel(0.32, -0.06, h), 0.05] });
-      const pp: V3 = [1.18, 0, -4.25];
+      const pp: V3 = [1.02, 0, -4.3];
       const q = plante(pp, -1.0, 1, { ...respire(debout(T, 1), T, 0, 0.35), torse: 0.03, bg: mixM([-0.5, 0.1, -0.8], G.bouche(), b), bd: mixM([-0.4, 0.1, -0.7], [-0.75, -0.3, -1.6], b), tete: regarde(pp, -1.0, 1, [-0.42, 1.7, -3.9], 0.85) });
       return [zoe(p, 0.18, pose, cligne(T, 1, z_(h > 0.5 ? "joie" : "grand", h > 0.5 ? "doux" : "haut", h > 0.5 ? "sourire" : "o", [0, h > 0.5 ? 0 : 0.7])), {}, ZOE_R), papi(pp, -1.0, q, p_("grand", "triste", b > 0.5 ? "ferme" : "o", [0, 0.1], 2))];
     }
@@ -315,13 +318,14 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   treize(L, e);
   const c = etatChaine(d, T), M = baseTreize(e);
   if (c === "tendue") {
-    const m = pl === "saute" ? mains0(T) : { g: [1.3, 1.7, -4.6] as V3, d: [1.35, 1.25, -4.9] as V3 }, w = (p: V3) => pt(M, p), z = T13.D / 2 + 0.1;
-    // deux brins ceinturent la machine et se rejoignent dans les mains de papi
-    const vib = 0.02 * Math.sin(T * 60);
-    chaine(L, [w([-1.12, 1.98, -0.75]), w([-1.12, 1.9, z]), w([-0.2, 1.62 + vib, z + 0.06]), w([0.98, 1.6, z + 0.02]), m.g, [m.g[0] + 0.42, m.g[1] - 0.05, m.g[2] + 0.12]]);
-    chaine(L, [w([-1.12, 0.62, -0.75]), w([-1.12, 0.66, z]), w([-0.1, 0.92 - vib, z + 0.06]), w([0.98, 1.08, z + 0.02]), m.d]);
-    chaine(L, pend([m.g[0] + 0.42, m.g[1] - 0.05, m.g[2] + 0.12], [m.d[0] + 0.16, m.d[1] - 0.1, m.d[2] + 0.1], 0.42, 6));
-    cadenas(L, tr(null, [m.d[0] + 0.1, m.d[1] - 0.34, m.d[2] + 0.16], [0.1, 0.5, 0.35 + 0.3 * Math.sin(T * 13)], 0.95), 1);
+    // quatre brins se rejoignent au cadenas, devant le hublot ; papi tire le quatrième
+    const m = mains0(T), w = (p: V3) => pt(M, p), z = T13.D / 2 + 0.14, vib = 0.025 * Math.sin(T * 60), K = w([0.02 + vib * 0.5, 1.2 + vib, z + 0.2]);
+    chaine(L, [w([-1.12, 1.86, -0.75]), w([-1.12, 1.82, z]), w([-0.98, 1.78, z + 0.02]), K]);
+    chaine(L, [w([-1.12, 0.56, -0.75]), w([-1.12, 0.58, z]), w([-0.98, 0.6, z + 0.02]), K]);
+    chaine(L, [w([1.12, 0.56, -0.75]), w([1.12, 0.58, z]), w([0.98, 0.6, z + 0.02]), K]);
+    if (pl === "saute") { chaine(L, [K, m.d, m.g, [m.g[0] + 0.12, m.g[1] - 0.1, m.g[2] + 0.12]]); chaine(L, pend([m.g[0] + 0.12, m.g[1] - 0.1, m.g[2] + 0.12], [m.g[0] + 0.16, 0.9 + 0.08 * Math.sin(T * 12), m.g[2] + 0.2 + 0.06 * Math.sin(T * 9)], 0.03, 5)); }
+    else chaine(L, [w([1.12, 1.86, -0.75]), w([1.12, 1.82, z]), w([0.98, 1.78, z + 0.02]), K]);
+    cadenas(L, tr(M, [0.02, 1.0 + vib, z + 0.27], [0, 0, 0.22 * Math.sin(T * 21)], 1.35), 0.35);
   } else if (c === "croix") {
     const clic = pl === "clic", o = clic ? k01(T, ev.clic, ev.clic + 0.07) : 0, chute = clic ? k01(T, ev.clic + 0.06, ev.clic + 0.55) : 0;
     const [A, B, K] = croix(e, 0.05 + 0.45 * chute);
@@ -355,13 +359,19 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = treizeA(d, T), ev = E(d);
   // pluie sur la rue, vue de partout par la vitrine
-  if (pl === "facade") { pluie(L, T, { c: [0, 4, 10.6], s: [13, 9, 7.4] }, 420, "#CFE0F4", 0.12, 15); impacts(L, T, { c: [0, -0.02, 10.5], s: [12, 0, 6.5] }, 70, "#DCE8F6"); }
+  if (pl === "facade") { pluie(L, T, { c: [0, 4, 10.6], s: [13, 9, 7.4] }, 420, "#CFE0F4", 0.12, 15); ronds(L, T); }
   else pluie(L, T, { c: [0.4, 3.2, 8.6], s: [9, 7, 2.6] }, 130, "#BCD0EA", 0.12, 14);
   const jour = pl === "douze" || pl === "treize" || pl === "client" || pl === "pasSurElle" || pl === "zoeDoute" || pl === "facade" ? 1 : pl === "trophee" ? 0.55 : pl === "saute" || pl === "zoeOr" ? 0.4 : 0;
   if (ou !== "dehors") neons(L, T, jour);
   else neons(L, T, 1);
-  if (pl === "saute" || pl === "zoeOr") { giclee(L, T, e); bulles(L, T, [0, 2.0, -4.6], [4.4, 3.4, 2.2], 26, 0.16, 0.6); vapeur(L, [0.3, 2.4, -5.6], T, cam.pos, { n: 5, h: 1.8, r: 0.6, force: 0.12, vite: 0.8 }); }
-  else if (T < ev.boum) suinte(L, T, e);
+  if (pl === "zoeOr") {
+    // la chaîne tendue, floue, au premier plan ; quelques flocons de mousse qui passent
+    const v = 0.012 * Math.sin(T * 50);
+    chaine(L, [devant(cam, -1.25, -0.42 + v, 1.0), devant(cam, 1.25, -0.98 - v, 0.95)]); chaine(L, [devant(cam, 0.72, 1.12, 1.15), devant(cam, 1.2, 0.05 + v, 1.05)]);
+    for (let i = 0; i < 26; i++) { const u = (i / 26 + T * 0.55) % 1, q = 0.04 + 0.07 * ((i * 7) % 5) / 5; sp(L, devant(cam, -1.3 + 2.6 * ((i * 0.618) % 1) + 0.2 * Math.sin(T * 2 + i), -1.1 + 2.4 * u, 1.3 + 0.9 * ((i * 0.37) % 1)), [q, q, q], "#FFF4DC", "mat"); }
+  }
+  if (pl === "saute") { giclee(L, T, e); bulles(L, T, [0, 2.0, -4.6], [4.4, 3.4, 2.2], 26, 0.16, 0.6); vapeur(L, [0.3, 2.4, -5.6], T, cam.pos, { n: 5, h: 1.8, r: 0.6, force: 0.12, vite: 0.8 }); }
+  else if (T < ev.boum && pl !== "zoeOr") suinte(L, T, e);
   if (pl === "facade") { const w = suit(PASSANT(H.bornes(d, "facade")[0]), T, 0.98, () => -0.02), m = pt(mainDe(squelette(w.p, w.ry, { ...w.pose, bd: G.parapluie() }, 0.98), "d"), [0, 0, 0]); parapluie(L, m, "#D8503E", T); }
   if (pl === "veste" && T > ev.cle - 0.05) { const s = fen(T, ev.cle, ev.cle + 0.3, ev.cle + 0.9, ev.cle + 1.2); pq(L, [3.6, 2.02, 3.86], [0.9, 0.9], texHaloDe("255,214,110"), { alpha: true, additif: true, brut: 0.7, opac: Math.round(0.5 * s * 10) / 10, r: [0, Math.atan2(cam.pos[0] - 3.6, cam.pos[2] - 3.86), 0] }); }
   if (pl === "clic") { const s = Math.exp(-Math.max(0, T - ev.clic) / 0.1) * (T >= ev.clic ? 1 : 0); for (let i = 0; i < 12; i++) { const a = i * 0.53 + 0.2, r = 0.12 + (T - ev.clic) * 2.4; if (s > 0.05) bx(L, [0.06 + Math.cos(a) * r, 1.1 + Math.sin(a) * r, -5.05], [0.14 * s, 0.018, 0.018], "#FFE9A0", "lum", [0, 0, a], null, 1.8, false); } }
@@ -402,7 +412,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
 const M_ = (e: ReturnType<typeof treizeA>) => baseTreize(e);
 
 // ------------------------------------------------------------------ Lumières
-const LX = (e: number, z = 0.95): Lampe => ({ p: [0, T13.y + 0.25, FACE + z], c: "#FFAE3C", i: 13 * e, dd: 9 });
+const LX = (e: number, z = 0.95): Lampe => ({ p: [0, T13.y + 0.25, FACE + z], c: "#FFB04A", i: 4.6 * e, dd: 8 });
 const FENETRE: Lampe = { p: [1.4, 3.0, 5.9], c: "#8FB4FF", i: 9, dd: 11 };
 const RESERVE: Lampe = { p: [X + 0.9, 2.9, 4.8], c: "#FFC076", i: 10, dd: 7 };
 function lumiere(d: Donnees, T: number): Eclairage {
@@ -410,12 +420,12 @@ function lumiere(d: Donnees, T: number): Eclairage {
   const N = (on: number): Lampe[] => NEONS.map((p, i) => ({ p: [p[0], p[1] - 0.35, p[2]], c: "#DDF4FF", i: 13 * on * (i === 1 ? gresille(T) : 1), dd: 9 }));
   const dir: V3 = [0.35, 0.9, 0.55];
   switch (pl) {
-    case "facade": return { ...ECLAIRAGES.nuit, envI: 0.34, hemi: ["#6A80C0", "#3A3A5A", 0.75], lampes: [{ p: [-5.0, 4.6, 10.4], c: "#FFC070", i: 24, dd: 12 }, { p: [5.6, 4.6, 10.4], c: "#FFC070", i: 24, dd: 12 }, { p: [0.6, 4.0, 8.6], c: "#8FE8F4", i: 14, dd: 8 }, { p: [1.0, 3.2, 4.4], c: "#EAFBFF", i: 16, dd: 8 }, { p: [1.6, 4.8, 17.4], c: "#FFC070", i: 18, dd: 10 }] };
+    case "facade": return { ...ECLAIRAGES.nuit, envI: 0.34, hemi: ["#6A80C0", "#3A3A5A", 0.75], lampes: [{ p: [-5.0, 4.6, 10.4], c: "#FFC070", i: 24, dd: 12 }, { p: [5.6, 4.6, 10.4], c: "#FFC070", i: 24, dd: 12 }, { p: [0.6, 4.2, 9.2], c: "#8FE8F4", i: 6, dd: 8 }, { p: [0.6, 3.6, 3.2], c: "#FFF0D0", i: 26, dd: 10 }, { p: [1.6, 4.8, 17.4], c: "#FFC070", i: 18, dd: 10 }] };
     case "saute": case "zoeOr": return { ...n, envI: 0.26, hemi: ["#7E8CC0", "#5A4038", 0.6], soleil: { dir, c: "#AFC4F4", i: 0.75, ombre: 0.6 }, appoint: ["#FFD8A8", 0.2], lampes: [LX(1.25 * e.lux, pl === "saute" ? 1.3 : 0.7), { p: [0, 3.95, -2.2], c: "#CFE8FF", i: 6, dd: 9 }, FENETRE, { p: [-1.9, 0.9, -4.4], c: "#FFB850", i: 3.4 * e.lux, dd: 4 }] };
     case "douze": case "treize": case "client": case "pasSurElle": case "zoeDoute":
       return { ...n, envI: 0.32, hemi: ["#D8ECF4", "#6A6A62", 0.72], soleil: { dir, c: "#EAF6FF", i: 1.05, ombre: 0.55 }, appoint: ["#FFF2E2", 0.2], lampes: [...N(1), LX(0.95 * e.lux), RESERVE] };
     case "soir": case "raconte": case "epie":
-      return { ...n, envI: 0.2, hemi: ["#5C70B4", "#3A3038", 0.5], soleil: { dir: [0.3, 0.8, 0.7], c: "#8FA8F0", i: 0.55, ombre: 0.6 }, appoint: [pl === "soir" ? "#A8BCF0" : "#FFD0A0", 0.14], lampes: [LX(1.35 * e.lux, 0.8), FENETRE, { ...RESERVE, i: 6 }, { p: [2.2, 2.0, 0.2], c: "#FFB044", i: pl === "epie" ? 7 : 0, dd: 6 }, { p: [0, 3.7, -6.9], c: "#FFC070", i: 2.2, dd: 3 }] };
+      return { ...n, envI: 0.2, hemi: ["#5C70B4", "#3A3038", 0.5], soleil: { dir: [0.3, 0.8, 0.7], c: "#8FA8F0", i: 0.55, ombre: 0.6 }, appoint: [pl === "soir" ? "#A8BCF0" : "#FFD0A0", 0.14], lampes: [LX(1.35 * e.lux, 0.8), FENETRE, { ...RESERVE, i: 6 }, { p: [2.2, 2.0, 0.2], c: "#FFB044", i: pl === "epie" ? 7 : 0, dd: 6 }, { p: [0.2, 4.1, -5.9], c: "#FFC070", i: 1.6, dd: 3 }] };
     case "veste": return { ...n, envI: 0.24, hemi: ["#7484BE", "#4A3E3E", 0.6], soleil: { dir, c: "#A8BCF4", i: 0.6, ombre: 0.6 }, appoint: ["#FFE0C0", 0.2], lampes: [{ ...RESERVE, i: 16, p: [X - 0.6, 3.2, 4.9], dd: 7 }, FENETRE, LX(e.lux)] };
     case "clic": case "tire": case "vague": {
       const b = Math.exp(-Math.max(0, vecu(d, T)) / 0.6) * (T >= E(d).boum ? 1 : 0);
@@ -445,11 +455,12 @@ export const DEF: DefMonde<Donnees> & { prises: (d: Donnees, T: number) => Array
   effets,
   lumiere,
   accroche: ["ELLE TOURNE", "DEPUIS 3 ANS"],
+  yAccroche: 0.165,
   jaune: [1],
   prises: (d, T) => {
     const pl = H.seg(d, T);
     if (pl === "saute") { const m = mains0(T); return [{ id: "papi", cote: "g", p: m.g, objet: "chaîne" }, { id: "papi", cote: "d", p: m.d, objet: "chaîne" }]; }
-    if (pl === "pasSurElle") { const an = anses(panierM(d, T)); return [{ id: "papi", cote: "g", p: an.d, objet: "panier" }, { id: "papi", cote: "d", p: an.g, objet: "panier" }]; }
+    if (pl === "pasSurElle") { const an = anses(panierM(d, T), true); return [{ id: "papi", cote: "g", p: an.g, objet: "panier" }, { id: "papi", cote: "d", p: an.d, objet: "panier" }]; }
     return [];
   },
 };

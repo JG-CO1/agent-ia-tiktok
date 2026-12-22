@@ -40,21 +40,26 @@ export function gant(L: ListeO, M0: M4, s: number, o: { t?: number; pli?: number
 /** Main en tessons tenus par du scotch : la lumière passe entre les morceaux. `tombe` 0..1 : le bout d'un doigt lâche. */
 export function mainMorceaux(L: ListeO, M: M4, s: number, peau: string, o: { lum?: number; pli?: number; sansBout?: boolean; T?: number; ouvre?: number } = {}): void {
   const lum = (o.lum ?? 2.2) * (0.86 + 0.14 * Math.sin((o.T ?? 0) * 4.6)), pli = o.pli ?? 0.12, por = nuance(peau, 1.03);
-  morceaux(L, M, [0, -0.43, 0.01], [0.37, 0.21, 0.38], { c: por, n: [4, 2], jeu: 0.021, lum, g: 3, ouvre: o.ouvre });
-  morceaux(L, tr(M, [-s * 0.165, -0.4, 0.23], [0.3, 0, 0]), [0, 0, 0], [0.14, 0.17, 0.15], { c: por, n: [1, 2], jeu: 0.018, lum, g: 9 });
+  const S2 = "#DDBE84"; // ruban beige, bien plus foncé que la peau
+  morceaux(L, M, [0, -0.41, 0.01], [0.36, 0.22, 0.38], { c: por, n: [3, 2], jeu: 0.02, lum, g: 3, ouvre: o.ouvre });
+  // pouce écarté, deux phalanges
+  const P = tr(M, [-s * 0.1, -0.36, 0.22], [-0.85, 0, -s * 0.2]);
+  bx(L, [0, -0.1, 0], [0.07, 0.2, 0.06], "#FFB83C", "lum", undefined, P, lum, F);
+  morceaux(L, P, [0, -0.045, 0], [0.125, 0.12, 0.115], { c: por, n: [1, 1], jeu: 0.016, lum, g: 9 });
+  morceaux(L, tr(P, [0, -0.125, 0], [0.3, 0, 0]), [0, -0.055, 0], [0.115, 0.11, 0.105], { c: por, n: [1, 1], jeu: 0.016, lum, g: 11 });
+  // quatre doigts en éventail : un tesson par phalange, la lumière entre les phalanges
   for (let i = 0; i < 4; i++) {
-    const A = tr(M, [0, -0.525, -0.132 + i * 0.094], [0.05 * (i - 1.5), 0, -s * pli * (0.8 + 0.15 * i)]);
-    bx(L, [0, -0.07, 0], [0.09, 0.19, 0.045], "#FFB83C", "lum", undefined, A, lum, F);
-    morceaux(L, A, [0, -0.062, 0], [0.19, 0.095, 0.084], { c: por, n: [2, 1], jeu: 0.016, lum, g: 20 + i * 5, ouvre: o.ouvre });
+    const A = tr(M, [0, -0.525, -0.147 + i * 0.105], [0.15 * (1.5 - i), 0, -s * pli * (0.8 + 0.15 * i)]), l = [0.92, 1.06, 1.12, 1.0][i];
+    bx(L, [0, -0.09, 0], [0.09, 0.2 * l, 0.045], "#FFB83C", "lum", undefined, A, lum, F);
+    morceaux(L, A, [0, -0.068 * l, 0], [0.15, 0.118 * l, 0.083], { c: por, n: [1, 1], jeu: 0.016, lum, g: 20 + i * 5, ouvre: o.ouvre });
     if (i === 1 && o.sansBout) continue;
-    const B = tr(A, [0, -0.128, 0], [0.12 * (i % 2 ? 1 : -1), 0, -s * pli * 1.1]);
-    morceaux(L, B, [0, -0.052, 0], [0.175, 0.1, 0.08], { c: por, n: [2, 1], jeu: 0.016, lum, g: 40 + i * 5, ouvre: o.ouvre });
-    if (i !== 2) bande(L, A, [0, -0.115, 0], [0.19, 0.1, 0.086], [-0.2, 0.01 * (i - 1)], [0.32, 0.012], 0.052, { haut: -0.006 });
+    const B = tr(A, [0, -0.142 * l, 0], [0.05 * (i % 2 ? 1 : -1), 0, -s * pli * 1.1]);
+    morceaux(L, B, [0, -0.06 * l, 0], [0.14, 0.112 * l, 0.079], { c: por, n: [1, 1], jeu: 0.016, lum, g: 40 + i * 5, ouvre: o.ouvre });
+    if (i === 0 || i === 3) bande(L, A, [0, -0.13 * l, 0], [0.15, 0.1, 0.083], [-0.24, 0.006], [0.24, -0.008], 0.058, { c: S2, mat: true });
   }
-  // scotch : deux tours en travers de la paume, un sur le poignet
-  bande(L, M, [0, -0.43, 0.01], [0.37, 0.21, 0.38], [-0.52, -0.05], [0.66, 0.055], 0.075);
-  bande(L, M, [0, -0.43, 0.01], [0.37, 0.21, 0.38], [-0.7, 0.05], [0.3, -0.06], 0.06, { haut: 0.008 });
-  bande(L, M, [0, -0.3, 0], [0.36, 0.1, 0.37], [-0.6, -0.01], [0.82, 0.015], 0.085);
+  // deux vraies bandes de scotch : une en travers de la paume, une autour du poignet
+  bande(L, M, [0, -0.41, 0.01], [0.36, 0.22, 0.38], [-0.6, -0.055], [0.66, 0.05], 0.088, { c: S2, mat: true, haut: 0.012 });
+  bande(L, M, [0, -0.275, 0], [0.36, 0.1, 0.37], [-0.66, -0.01], [0.82, 0.012], 0.08, { c: S2, mat: true, haut: 0.004 });
 }
 /** Bout de doigt en porcelaine (l'objet qui tombe). */
 export function boutDoigt(L: ListeO, p: V3, r: V3, peau: string, e = 1, lum = 2.4): void {

@@ -183,10 +183,11 @@ export function surface(sq: Sq, zone: NomZone, uv: P2, h = 0, nu = false): V3 {
 }
 
 // ------------------------------------------------------------------ Réparations de fortune
-export type OptBande = { /** décollement au-dessus de la surface */ haut?: number; c?: string };
+export type OptBande = { /** décollement au-dessus de la surface */ haut?: number; c?: string; /** ruban bien visible (beige mat sous le film) */ mat?: boolean };
 /** Bande de scotch autour d'un bloc quelconque (centre `c`, taille `s`, repère `M`), de a à z en coordonnées de surface. */
 export function bande(L: ListeO, M: M4, c0: V3, s0: V3, a: P2, z: P2, w: number, o: OptBande = {}): void {
   const b: Bloc = { os: "tete", c: c0, s: s0 }, h = 0.014 + (o.haut ?? 0), c = o.c ?? "#F0DDA0", d: P2 = [z[0] - a[0], z[1] - a[1]], l = Math.hypot(...d) || 1;
+  if (o.mat) trait(L, M, b, a, z, { w, h, ep: 0.006, c, k: "papier", plus: 0 });
   for (let i = 0; i < 2; i++) trait(L, M, b, a, z, { w: w * (1 - 0.04 * i), h: h + i * 0.004, ep: 0.004, c, k: "verre", plus: 0 });
   // bords un peu plus denses, bouts coupés en dents de scie
   const nrm: P2 = [-d[1] / l, d[0] / l];

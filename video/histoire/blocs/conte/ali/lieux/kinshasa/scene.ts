@@ -40,23 +40,25 @@ const CORDE_X = -3.4;
 function aliCordes(T: number, face: Face, o: Partial<Boxe> = {}): Boxe {
   return { id: "ali", ech: E_ALI, style: ST.ali, face, pos: () => [CORDE_X, SOL, 0.03 * Math.sin(T * 0.9)], ry: () => PI / 2, rx: -0.27, torse: 0.07, roulis: 0.045 * Math.sin(T * 1.9), y: -0.17, regard: [-1.7, SOL + 2.75, 0], garde: 1, recul: 0.26, avance: 0.1, large: 0.3, cordes: true, souffle: 0.3, ...o };
 }
-function foremanFrappe(T: number, face: Face, o: Partial<Boxe> = {}): Boxe {
-  return { id: "foreman", ech: E_FOR, style: ST.foreman, face, pos: (x) => [-1.5 + 0.05 * Math.sin(x * 1.3), SOL, 0.1 * Math.sin(x * 0.8)], ry: () => -PI / 2, torse: 0.2, y: -0.15, regard: [-3.6, SOL + 2.35, 0], garde: 0.62, avance: 0.28, souffle: 0.5, ...o };
+/** Pour un direct il recule d'un demi-pas (bras tendu), pour un crochet il colle. */
+const recule = (x: number, F1: Frappe[]) => F1.reduce((s, c) => Math.max(s, c.de === "foreman" && c.genre === "direct" ? fen(x, c.t - 0.55, c.t - 0.22, c.t + 0.12, c.t + 0.5) : 0), 0);
+function foremanFrappe(T: number, face: Face, F1: Frappe[] = [], o: Partial<Boxe> = {}): Boxe {
+  return { id: "foreman", ech: E_FOR, style: ST.foreman, face, pos: (x) => [-1.5 + 0.46 * recule(x, F1) + 0.05 * Math.sin(x * 1.3), SOL, 0.1 * Math.sin(x * 0.8)], ry: () => -PI / 2, torse: 0.2, y: -0.15, regard: [-3.6, SOL + 2.35, 0], garde: 0.62, avance: 0.28, souffle: 0.5, ...o };
 }
 type C = [number, "g" | "d", Frappe["genre"], Frappe["but"], number, number?];
 const coups = (l: C[]): Frappe[] => l.map(([q, cote, genre, but, force, aller]) => ({ t: q, de: "foreman", cote, genre, but, force, aller: aller ?? (genre === "crochet" ? 0.19 : 0.16) }));
 /** Ouverture : le premier coup part au ralenti. Temps du combat = temps de la vidéo après 1,35 s. */
 export const OUV: Frappe[] = [
-  { t: 0.95, de: "foreman", cote: "g", genre: "crochet", but: "gants", force: 1.35, aller: 0.24, dec: [0, 0.02, 0.05], tient: 0.08 },
+  { t: 0.95, de: "foreman", cote: "g", genre: "direct", but: "gants", force: 1.35, aller: 0.24, dec: [0, 0.02, 0.05], tient: 0.08 },
   ...coups([[1.72, "d", "crochet", "flanc", 1], [2.38, "g", "crochet", "gants", 1.25], [2.86, "d", "crochet", "flanc", 1.1], [3.2, "g", "direct", "gants", 0.8], [3.86, "d", "direct", "glisse", 0.7], [4.92, "d", "direct", "gants", 1.2, 0.2], [5.55, "g", "crochet", "gants", 1.2], [6.1, "d", "crochet", "flanc", 1], [6.95, "g", "crochet", "flanc", 1.2], [7.5, "d", "crochet", "gants", 1.4, 0.22], [8.25, "g", "direct", "gants", 1], [8.75, "d", "crochet", "flanc", 1.1], [9.5, "g", "crochet", "gants", 1.2], [10.0, "d", "crochet", "flanc", 1.1], [10.55, "g", "direct", "gants", 1.1], [11.05, "d", "crochet", "gants", 1.2], [11.85, "g", "direct", "glisse", 0.8], [12.5, "d", "direct", "glisse", 0.7], [15.95, "g", "crochet", "gants", 1.1], [16.5, "d", "crochet", "flanc", 1.1]]),
 ];
-export const tauOuv = (T: number): number => temps([[0, 0.79], [0.72, 0.865], [0.93, 0.945], [1.08, 1.0], [1.35, 1.35]], T);
+export const tauOuv = (T: number): number => temps([[0, 0.70], [0.72, 0.84], [0.93, 0.945], [1.08, 1.0], [1.35, 1.35]], T);
 function ouverture(d: Donnees, T: number): ActeurM[] {
   const { w0, o } = K(d), u = tauOuv(T);
   const visage = T < o(6) ? CALME : T < o(7) ? { ...MALIN, regard: [0.4, 0] as [number, number] } : T < o(28) ? CALME : T < w0(34) ? { ...CALME, bouche: "doux" as const } : T < o(41) ? PIEGE : CALME;
   const ouvre = fen(T, w0(33), w0(35), o(41), o(41) + 0.1);
   const a = aliCordes(u, cil(T + 0.7, visage), { garde: T < 1.5 ? 0.98 : mel(1.02, 0.72, ouvre), tete: [0.05 * Math.sin(u * 1.3), -0.04 * ouvre, 0.09 * ouvre] });
-  return duo(u, a, foremanFrappe(u, FORCE), OUV);
+  return duo(u, a, foremanFrappe(u, FORCE, OUV), OUV);
 }
 
 // ------------------------------------------------------------------ Kinshasa, chapitre 5
@@ -72,7 +74,7 @@ const sousCordes = (d: Donnees, T: number, F1 = listeCorde(d)): ActeurM[] => {
   const visage = T < c(101) ? CALME : { ...(T > w(106) ? MALIN : CALME), regard: [0.5 * Math.sin(T * 3.4), 0] as [number, number] };
   const fat = k01(T, w(92), w(112));
   const a = aliCordes(T, cil(T, visage, 1), { garde: T < c(101) ? 1.12 : T < c(111) ? 1 : 1.05 });
-  return duo(T, a, foremanFrappe(T, { ...(fat > 0.5 ? CRI : FORCE), traits: fat > 0.3 ? ["sueur"] : [] }, { souffle: mel(0.4, 1, fat), torse: mel(0.2, 0.32, fat), garde: mel(0.62, 0.35, fat) }), F1);
+  return duo(T, a, foremanFrappe(T, { ...(fat > 0.5 ? CRI : FORCE), traits: fat > 0.3 ? ["sueur"] : [] }, F1, { souffle: mel(0.4, 1, fat), torse: mel(0.2, 0.32, fat), garde: mel(0.62, 0.35, fat) }), F1);
 };
 /** Il danse, puis recule tout seul jusque dans les cordes. */
 function reculade(d: Donnees, T: number): ActeurM[] {
@@ -82,7 +84,7 @@ function reculade(d: Donnees, T: number): ActeurM[] {
   const k = k01(T, tb - 0.12, tb + 0.28), z = T > tb ? Math.exp(-(T - tb) / 0.3) * Math.sin((T - tb) * 13) : 0, ferme = k01(T, w(71), w(73) + 0.1);
   const face = T < w(65) ? F("normal", "plat", "pince") : MALIN;
   const a: Boxe = { ...aliCordes(T, cil(T, face)), pos: pa, ry: (x) => PI / 2 + 0.25 * Math.sin((x - t0) * 2.6) * (1 - k01(x, tr0, tb)), rx: -0.27 * k - 0.07 * z, torse: mel(0.16, 0.07, k), regard: [pf(T)[0], SOL + 2.75, pf(T)[2]], garde: mel(0.45, 1.25, ferme), recul: 0.26 * k, avance: mel(0.24, 0.1, k), danse: 1 - k01(T, tr0, tb), cycle: mel(0.42, 0.42, k) };
-  const f: Boxe = foremanFrappe(T, FORCE, { pos: pf, regard: teteDe(seul(T, a)), cycle: 0.5, garde: 0.7 });
+  const f: Boxe = foremanFrappe(T, FORCE, [], { pos: pf, regard: teteDe(seul(T, a)), cycle: 0.5, garde: 0.7 });
   return duo(T, a, f, []);
 }
 // ---- Huitième round
@@ -102,7 +104,7 @@ function final(d: Donnees, T: number): ActeurM[] {
   const ryA = (x: number) => mel(PI / 2, RY8, k01(x, sort, fin)), z = k01(T, sort - 0.05, sort + 0.4), esq = fen(T, w(113) - 0.1, w(113) + 0.25, w(113) + 0.5, sort + 0.15);
   const arme = k01(T, k.droite + 0.7, k.droite + 1.3) * (1 - k01(T, k.sol + 0.2, k.sol + 1.2));
   const a: Boxe = { ...aliCordes(u, T < sort ? MALIN : F("normal", "colere", "pince")), pos: pa, ry: ryA, rx: -0.27 * (1 - z) - 0.06 * esq, torse: mel(0.07, 0.2, z), roulis: -0.3 * esq, regard: T < k.part ? [pf(u)[0], SOL + 2.7, pf(u)[2]] : [F8[0] + 1.4, SOL + mel(2.4, 0.7, k01(T, k.part, k.sol)), F8[2] - 0.3], garde: mel(1.05, 0.72, z), recul: 0.26 * (1 - z), avance: mel(0.1, 0.27, z), cycle: 0.4, danse: 0.6 * z * (1 - k01(T, k.droite, k.droite + 0.2)), gants: arme > 0 ? { d: [mel(-0.36, -0.62, arme), mel(-0.02, 0.12, arme), mel(0.6, 0.12, arme)] } : undefined };
-  const f: Boxe = foremanFrappe(u, { ...(T > k.droite - 0.02 ? F("ferme", "haut", "o") : T > w(119) + 0.18 ? F("grand", "haut", "pince") : CRI), traits: ["sueur"] }, { pos: pf, ry: (x) => ryA(x) - PI, regard: undefined, torse: mel(0.32, 0.1, z), souffle: 0.9, garde: mel(0.5, 0.3, k01(T, w(119), w(121))), tete: [0, 0.12, 0], cycle: 0.44 });
+  const f: Boxe = foremanFrappe(u, { ...(T > k.droite - 0.02 ? F("ferme", "haut", "o") : T > w(119) + 0.18 ? F("grand", "haut", "pince") : CRI), traits: ["sueur"] }, [], { pos: pf, ry: (x) => ryA(x) - PI, regard: undefined, torse: mel(0.32, 0.1, z), souffle: 0.9, garde: mel(0.5, 0.3, k01(T, w(119), w(121))), tete: [0, 0.12, 0], cycle: 0.44 });
   const [xa, xf] = duo(u, a, f, F1);
   if (T < k.part) return [xa, xf];
   // la chute : on repart exactement de la pose qu'il avait

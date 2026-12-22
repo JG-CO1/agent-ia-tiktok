@@ -74,8 +74,10 @@ export function treize(L: ListeO, e: EtatTreize): void {
   cy(L, [0, T13.y, -0.66], [1.34, 0.04, 1.34], dore > 0.1 ? "#FFC25A" : "#262A30", dore > 0.1 ? "lum" : "metal", [PI / 2, 0, 0], M, 0.55 * dore, false);
   const face = (zz: number, d: number, tex: THREE.Texture, o: object, a = e.tour) => pq(L, [0, 0, 0], [d, d], tex, { M: tr(M, [0, T13.y, zz], [0, 0, a]), ...o });
   if (e.plein === "eau") {
-    face(z - 0.12, 1.3, texTourb(0), { alpha: true, brut: 0.35 + 0.95 * e.lux });
-    for (let i = 0; i < 12; i++) { const a = e.tour * 1.15 + i * 2.4, r = 0.18 + 0.4 * alea(i); sp(L, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.1], [0.13 + 0.1 * alea(i * 3), 0.13 + 0.08 * alea(i * 5), 0.06], "#FFF4D0", "lum", undefined, M, 0.5 + 0.55 * e.lux); }
+    face(z - 0.5, 1.3, texTourb(0), { alpha: true, brut: 0.4 + 0.2 * e.lux });
+    const linge: Array<[Habit, string, number]> = [["tshirt", "#D8483A", 0.62], ["chaussette", "#3E8FD0", 0.95], ["serviette", "#4FA878", 0.52], ["chaussette", "#8A5AC0", 0.9]];
+    linge.forEach(([k, c, q], i) => { const a = e.tour + i * (PI / 2) + 0.25 * Math.sin(e.tour * 0.7 + i), r = 0.34 + 0.05 * Math.sin(e.tour * 1.3 + i * 2); habit(L, tr(M, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.3 + 0.03 * i], [0.25 * Math.sin(e.tour + i), 0.2, a - PI / 2]), k, c, q * 0.72); });
+    for (let i = 0; i < 26; i++) { const a = e.tour * (1.1 + 0.05 * (i % 3)) + i * 2.4, r = 0.16 + 0.42 * Math.sqrt(alea(i)), q = 0.07 + 0.11 * alea(i * 3); sp(L, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.14 + 0.05 * alea(i * 7)], [q, q, q * 0.6], i % 4 ? "#FFF3DA" : "#FFD98A", "mat", undefined, M); }
   } else if (e.plein === "chemise") {
     // une chemise à carreaux monte, retombe, remonte
     const a = -e.tour * 1.0 + 1.2, r = 0.27, C = tr(M, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.42], [0.2, 0.25, a + 0.6]);
@@ -93,7 +95,7 @@ export function treize(L: ListeO, e: EtatTreize): void {
   if (e.vitre) { cy(L, [0.74, 0, 0.0], [1.12, 0.05, 1.12], "#FFF0D0", "verre", [PI / 2, 0, 0], P, undefined, false); bx(L, [0.52, 0.26, 0.05], [0.34, 0.07, 0.01], "#FFFFFF", "verre", [0, 0, 0.7], P, undefined, false); }
   else for (let i = 0; i < 9; i++) { const a = i * 0.72 + 0.3; bx(L, [0.74 + Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0], [0.12 + 0.1 * alea(i), 0.1, 0.02], "#DFF2F8", "verre", [0, 0, a + 0.7], P, undefined, false); }
   // halo doré autour du hublot
-  if (e.lux > 0.03) pq(L, [0, T13.y, z + 0.3], [3.4, 3.4], texHaloDe(OR), { M, alpha: true, additif: true, brut: 0.75, opac: Math.round(Math.min(1, 0.42 * e.lux) * 20) / 20 });
+  if (e.lux > 0.03) pq(L, [0, T13.y, z + 0.07], [3.0, 3.0], texHaloDe(OR), { M, alpha: true, additif: true, brut: 0.6, opac: Math.round(Math.min(1, 0.2 * e.lux) * 40) / 40 });
 }
 
 // ------------------------------------------------------------------ Chaîne, cadenas, clé
@@ -301,7 +303,7 @@ function rue(L: ListeO, mouille: boolean): void {
 /** Étage et enseigne : seulement pour les plans vus de la rue (sinon ils couperaient la lumière de la salle). */
 function etage(L: ListeO): void {
   bx(L, [0, 4.05, 7.02], [9.5, 1.3, 0.22], "#143A40", "bois", undefined, null, undefined, false);
-  pq(L, [0, 4.07, 7.15], [4.7, 4.7 * RATIO_ENS], texLaverie(), { brut: 1.25 });
+  pq(L, [0, 4.07, 7.15], [4.7, 4.7 * RATIO_ENS], texLaverie(), { brut: 0.62 });
   bx(L, [0, 6.6, 6.6], [9.5, 3.9, 0.6], "#B47A5A", "brique", undefined, null, undefined, false);
   bx(L, [0, 4.78, 7.05], [9.7, 0.18, 0.5], "#D8CFBC", "pierre", undefined, null, undefined, false);
   for (const [x, on] of [[-2.6, 1], [0.1, 0], [2.7, 0]]) {
