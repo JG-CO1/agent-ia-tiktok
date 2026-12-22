@@ -17,3 +17,4 @@ video/public/histoires/
 # TTS local (Piper) : environnement Python et modèle de voix, reconstruits par scripts/installer-tts-local.sh
 .venv-piper/
 models/
+__pycache__/
