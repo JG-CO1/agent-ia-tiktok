@@ -1,0 +1,48 @@
+Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne
+
+Durée : 76.4 s · Narration à la 1re personne : 220 mots · 1080×1920, 30 i/s
+
+NARRATION — TEXTE INTÉGRAL
+
+Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne. Et il est interdit de la suivre. Moi, j'y patine tous les soirs, après la fermeture. Et chaque matin, à côté de ma trace, il y en a une autre. Deux lignes fines, très serrées. Aucun patin ne fait ça. Avant, je patinais avec ma petite sœur, Lou. Toujours main dans la main. L'hiver dernier, on est tombées. Moi, je me suis relevée. Depuis, Lou est en fauteuil. Et quand je parle de la patinoire, elle ferme sa porte. Je croyais qu'elle m'en voulait. Alors hier soir, j'ai désobéi. J'ai suivi les deux lignes. Elles prenaient tous mes virages. Par endroits, elles tombaient. Et elles repartaient. Au bout de la piste, la lumière s'est éteinte. Et j'ai entendu des lames. Tout près. Quelqu'un tournait dans le noir. Assis. Sur une chaise de cuisine, avec des lames de patins vissées aux pieds. Tu devais pas me voir avant que je sache tourner. Lou. Toutes les nuits, le gardien lui ouvrait. L'interdiction, c'était pour garder son secret. Elle ne m'en voulait pas. Elle essayait de me rattraper. Alors je lui ai repris la main. Et ce matin, sur la glace, il y avait deux traces, côte à côte. Et toi, tu aurais suivi la deuxième trace ?
+
+SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)
+
+Scène 1 — La trace (0:00.0 → 0:07.3, 7.3 s, 23 mots)
+  [0:00.2] NARRATRICE : Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne. Et il est interdit de la suivre.
+
+Scène 2 — Deux lignes (0:07.3 → 0:17.9, 10.5 s, 33 mots)
+  [0:07.3] NARRATRICE : Moi, j'y patine tous les soirs, après la fermeture. Et chaque matin, à côté de ma trace, il y en a une autre. Deux lignes fines, très serrées. Aucun patin ne fait ça.
+
+Scène 3 — Lou (0:17.9 → 0:26.5, 8.6 s, 23 mots)
+  [0:17.9] NARRATRICE : Avant, je patinais avec ma petite sœur, Lou. Toujours main dans la main. L'hiver dernier, on est tombées. Moi, je me suis relevée.
+
+Scène 4 — Le fauteuil (0:26.5 → 0:33.5, 7.0 s, 21 mots)
+  [0:26.5] NARRATRICE : Depuis, Lou est en fauteuil. Et quand je parle de la patinoire, elle ferme sa porte. Je croyais qu'elle m'en voulait.
+
+Scène 5 — J'ai suivi (0:33.5 → 0:42.5, 9.0 s, 22 mots)
+  [0:33.5] NARRATRICE : Alors hier soir, j'ai désobéi. J'ai suivi les deux lignes. Elles prenaient tous mes virages. Par endroits, elles tombaient. Et elles repartaient.
+
+Scène 6 — Les lames (0:42.5 → 0:48.4, 5.8 s, 16 mots)
+  [0:42.5] NARRATRICE : Au bout de la piste, la lumière s'est éteinte. Et j'ai entendu des lames. Tout près.
+
+Scène 7 — La chaise (0:48.4 → 0:57.8, 9.4 s, 29 mots)
+  [0:48.4] NARRATRICE : Quelqu'un tournait dans le noir. Assis. Sur une chaise de cuisine, avec des lames de patins vissées aux pieds.
+  [0:55.3] LOU : Tu devais pas me voir avant que je sache tourner.
+
+Scène 8 — Rattraper (0:57.8 → 1:06.7, 8.9 s, 24 mots)
+  [0:57.8] NARRATRICE : Lou. Toutes les nuits, le gardien lui ouvrait. L'interdiction, c'était pour garder son secret. Elle ne m'en voulait pas. Elle essayait de me rattraper.
+
+Scène 9 — Côte à côte (1:06.7 → 1:15.4, 8.7 s, 29 mots)
+  [1:06.7] NARRATRICE : Alors je lui ai repris la main. Et ce matin, sur la glace, il y avait deux traces, côte à côte.
+  [1:12.6] NARRATRICE : Et toi, tu aurais suivi la deuxième trace ?
+
+RETOURNEMENT FINAL
+
+Dans une patinoire, si l'on patine seule, une deuxième trace apparaît pendant la nuit à côté de la sienne, et le gardien interdit de la suivre. Jade (15 ans, narratrice) y patine seule chaque soir ; au matin, deux lignes fines, très serrées, longent sa trace : aucun patin ne fait ça. Avant, elle patinait main dans la main avec sa petite sœur Lou (10 ans) ; l'hiver dernier elles sont tombées et Lou est en fauteuil depuis ; Jade croit que Lou lui en veut. Un soir elle suit les deux lignes, qui font tous ses virages, tombent par endroits et repartent. Au bout, dans le noir, des lames : Lou, assise sur une CHAISE DE CUISINE JAUNE aux pieds de laquelle sont vissées des lames de patins, se pousse avec deux bâtons. Toutes les nuits le gardien lui ouvrait, et l'interdiction servait à garder son secret : elle s'entraînait dans les traces de sa sœur pour la rattraper. Elles patinent à nouveau main dans la main ; au matin, deux traces côte à côte. Fin lumineuse, pas de mère au centre, aucune pitié : Lou est l'héroïne.
+
+QUESTION FINALE
+
+Et toi, tu aurais suivi la deuxième trace ?
+
+SOUS-TITRES : incrustés, gros, blanc à contour noir épais, 2 lignes au maximum, mots-clés colorés en jaune ou en rouge, centrés à 70 % de la hauteur ; les 20 % du bas restent libres pour l'interface TikTok / Shorts. Fichier séparé : sous_titres.srt.

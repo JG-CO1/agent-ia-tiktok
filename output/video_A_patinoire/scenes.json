@@ -1,0 +1,414 @@
+{
+ "titre": "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne",
+ "duree_s": 76.37,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 220,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La trace",
+   "debut_s": 0,
+   "fin_s": 7.32,
+   "texte": "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne. Et il est interdit de la suivre.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Dans cette patinoire, si tu patines seule, une deuxième trace apparaît à côté de la tienne. Et il est interdit de la suivre.",
+     "debut_s": 0.15,
+     "fin_s": 7.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.66,
+     "image": "ACCROCHE : plongée oblique ; Jade patine seule et, juste derrière elle, une deuxième trace se grave toute seule"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.66,
+     "duree_s": 2.53,
+     "image": "La deuxième trace vient jusqu'à nous dans la glace ; Jade s'arrête et se retourne : personne"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 5.19,
+     "duree_s": 2.08,
+     "image": "« Interdit de suivre la deuxième trace » : la pancarte, le gardien qui fait non"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Deux lignes",
+   "debut_s": 7.32,
+   "fin_s": 17.86,
+   "texte": "Moi, j'y patine tous les soirs, après la fermeture. Et chaque matin, à côté de ma trace, il y en a une autre. Deux lignes fines, très serrées. Aucun patin ne fait ça.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Moi, j'y patine tous les soirs, après la fermeture. Et chaque matin, à côté de ma trace, il y en a une autre. Deux lignes fines, très serrées. Aucun patin ne fait ça.",
+     "debut_s": 7.32,
+     "fin_s": 17.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 7.26,
+     "duree_s": 2,
+     "image": "« Moi, c'est Jade. » Une arabesque, écharpe au vent, sous les guirlandes"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 9.26,
+     "duree_s": 1.32,
+     "image": "Après la fermeture : la grande salle vide, les gradins, une seule petite silhouette rouge qui tourne"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.58,
+     "duree_s": 3.32,
+     "image": "Au matin, vue d'en haut : sa trace… et une autre, juste à côté, tout le long"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 13.9,
+     "duree_s": 2.15,
+     "image": "GROS PLAN : deux lignes très fines, serrées l'une contre l'autre ; les doigts de Jade s'approchent"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 16.06,
+     "duree_s": 1.75,
+     "image": "Jade accroupie dans la glace rose du matin : « Aucun patin ne fait ça »"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Lou",
+   "debut_s": 17.86,
+   "fin_s": 26.48,
+   "texte": "Avant, je patinais avec ma petite sœur, Lou. Toujours main dans la main. L'hiver dernier, on est tombées. Moi, je me suis relevée.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Avant, je patinais avec ma petite sœur, Lou. Toujours main dans la main. L'hiver dernier, on est tombées. Moi, je me suis relevée.",
+     "debut_s": 17.86,
+     "fin_s": 26.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 17.8,
+     "duree_s": 2.42,
+     "image": "LE SOUVENIR, doré : Jade et la petite Lou patinent vers nous, main dans la main"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 20.22,
+     "duree_s": 2.34,
+     "image": "« Toujours main dans la main » : elles rient, de trois quarts"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 22.56,
+     "duree_s": 2.04,
+     "image": "Les mains se lâchent : elles glissent, assises, dans une gerbe de glace"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 24.59,
+     "duree_s": 1.83,
+     "image": "« Moi, je me suis relevée. » Jade debout tend la main ; Lou reste assise sur la glace"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le fauteuil",
+   "debut_s": 26.48,
+   "fin_s": 33.52,
+   "texte": "Depuis, Lou est en fauteuil. Et quand je parle de la patinoire, elle ferme sa porte. Je croyais qu'elle m'en voulait.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Depuis, Lou est en fauteuil. Et quand je parle de la patinoire, elle ferme sa porte. Je croyais qu'elle m'en voulait.",
+     "debut_s": 26.48,
+     "fin_s": 33.37
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 26.42,
+     "duree_s": 2.19,
+     "image": "Le couloir de la maison : Lou dans son fauteuil violet, anorak turquoise, bonnet aux deux pompons"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 28.61,
+     "duree_s": 3.17,
+     "image": "Jade tend une paire de patins ; Lou détourne la tête et ferme la porte de sa chambre"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 31.78,
+     "duree_s": 1.68,
+     "image": "« Je croyais qu'elle m'en voulait » : Jade assise contre la porte fermée, un filet de lumière sous elle"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "J'ai suivi",
+   "debut_s": 33.52,
+   "fin_s": 42.52,
+   "texte": "Alors hier soir, j'ai désobéi. J'ai suivi les deux lignes. Elles prenaient tous mes virages. Par endroits, elles tombaient. Et elles repartaient.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors hier soir, j'ai désobéi. J'ai suivi les deux lignes. Elles prenaient tous mes virages. Par endroits, elles tombaient. Et elles repartaient.",
+     "debut_s": 33.52,
+     "fin_s": 42.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 33.46,
+     "duree_s": 2.45,
+     "image": "Hier soir : Jade passe devant la pancarte et entre sur la glace"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 35.91,
+     "duree_s": 1.55,
+     "image": "Elle suit les deux lignes, de dos, dans les virages"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 37.46,
+     "duree_s": 1.74,
+     "image": "Vue d'en haut : les deux lignes tournent exactement comme sa trace, virage après virage"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 39.2,
+     "duree_s": 1.7,
+     "image": "Une étoile de glace éclatée : ici, les deux lignes sont tombées. Jade s'arrête"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 40.89,
+     "duree_s": 1.57,
+     "image": "« Et elles repartaient » : elle reprend la poursuite, face à nous"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Les lames",
+   "debut_s": 42.52,
+   "fin_s": 48.35,
+   "texte": "Au bout de la piste, la lumière s'est éteinte. Et j'ai entendu des lames. Tout près.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Au bout de la piste, la lumière s'est éteinte. Et j'ai entendu des lames. Tout près.",
+     "debut_s": 42.52,
+     "fin_s": 47.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 42.46,
+     "duree_s": 2.83,
+     "image": "Au bout de la piste : les guirlandes s'éteignent rangée par rangée, du fond jusqu'à elle"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 45.29,
+     "duree_s": 1.47,
+     "image": "Dans le clair de lune, Jade figée tourne la tête : un bruit de lames, quelque part"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 46.76,
+     "duree_s": 1.53,
+     "image": "GROS PLAN : ses yeux grands ouverts cherchent dans le noir. Tout près."
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La chaise",
+   "debut_s": 48.35,
+   "fin_s": 57.77,
+   "texte": "Quelqu'un tournait dans le noir. Assis. Sur une chaise de cuisine, avec des lames de patins vissées aux pieds. Tu devais pas me voir avant que je sache tourner.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Quelqu'un tournait dans le noir. Assis. Sur une chaise de cuisine, avec des lames de patins vissées aux pieds.",
+     "debut_s": 48.35,
+     "fin_s": 54.93
+    },
+    {
+     "qui": "lou",
+     "texte": "Tu devais pas me voir avant que je sache tourner.",
+     "debut_s": 55.28,
+     "fin_s": 57.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 48.29,
+     "duree_s": 1.89,
+     "image": "Quelqu'un tourne dans le noir : une petite silhouette assise traverse le rayon de lune"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 50.18,
+     "duree_s": 0.98,
+     "image": "La silhouette de profil devant les baies bleues : elle est… assise"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 51.16,
+     "duree_s": 1.47,
+     "image": "Sur une chaise de cuisine jaune, qui file sur la glace, de trois quarts dos"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 52.63,
+     "duree_s": 1.51,
+     "image": "GROS PLAN : quatre lames de patin vissées aux pieds de la chaise"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 54.14,
+     "duree_s": 1.08,
+     "image": "Elle freine dans une gerbe de glace ; la lumière s'allume : LOU (STING)"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 55.22,
+     "duree_s": 2.49,
+     "image": "« Tu tournais trop vite. J'ai dû apprendre à tourner toute seule. »"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Rattraper",
+   "debut_s": 57.77,
+   "fin_s": 66.69,
+   "texte": "Lou. Toutes les nuits, le gardien lui ouvrait. L'interdiction, c'était pour garder son secret. Elle ne m'en voulait pas. Elle essayait de me rattraper.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Lou. Toutes les nuits, le gardien lui ouvrait. L'interdiction, c'était pour garder son secret. Elle ne m'en voulait pas. Elle essayait de me rattraper.",
+     "debut_s": 57.77,
+     "fin_s": 66.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 57.71,
+     "duree_s": 1.66,
+     "image": "Jade a rejoint sa petite sœur : « C'était Lou. »"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 59.37,
+     "duree_s": 1.58,
+     "image": "Les nuits d'avant : le gardien ouvre la porte à Lou dans son fauteuil ; la chaise jaune l'attend"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 60.95,
+     "duree_s": 1.36,
+     "image": "Le gardien plante la pancarte, un doigt sur les lèvres : le secret"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 62.31,
+     "duree_s": 1.4,
+     "image": "Lou tombée sur la glace à côté de la chaise renversée : elle rit et remonte"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 63.71,
+     "duree_s": 1.21,
+     "image": "« Elle ne m'en voulait pas » : les deux sœurs, les yeux qui brillent"
+    },
+    {
+     "id": "s8p6",
+     "debut_s": 64.91,
+     "duree_s": 1.72,
+     "image": "« Elle apprenait à me rattraper » : d'en haut, Lou suit la trace de Jade et grave les deux lignes"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Côte à côte",
+   "debut_s": 66.69,
+   "fin_s": 75.36,
+   "texte": "Alors je lui ai repris la main. Et ce matin, sur la glace, il y avait deux traces, côte à côte. Et toi, tu aurais suivi la deuxième trace ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Alors je lui ai repris la main. Et ce matin, sur la glace, il y avait deux traces, côte à côte.",
+     "debut_s": 66.69,
+     "fin_s": 72.44
+    },
+    {
+     "qui": "narratrice",
+     "texte": "Et toi, tu aurais suivi la deuxième trace ?",
+     "debut_s": 72.6,
+     "fin_s": 75.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 66.63,
+     "duree_s": 1.89,
+     "image": "La main de Jade retrouve la moufle rouge de Lou"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 68.52,
+     "duree_s": 1.62,
+     "image": "Au matin : elles patinent ensemble dans la lumière rose et dorée"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 70.14,
+     "duree_s": 2.4,
+     "image": "Vue d'en haut : deux traces, côte à côte, sur toute la glace"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 72.54,
+     "duree_s": 3.82,
+     "image": "Le gardien a arrêté sa surfaceuse et regarde les deux sœurs : oserais-tu suivre la deuxième trace ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu aurais suivi la deuxième trace ?"
+}

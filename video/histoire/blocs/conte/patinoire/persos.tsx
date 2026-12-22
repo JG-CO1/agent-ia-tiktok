@@ -86,7 +86,7 @@ export function assombrir(L: Liste, k: number): void {
   const nuit = new THREE.Color("#070C18");
   for (const l of [L.b, L.c]) for (const b of l) b.c = `#${new THREE.Color(b.c).lerp(nuit, Math.min(1, k) * 0.96).getHexString()}`;
   // le visage : dans l'ombre (aucune plaque)
-  if (k > 0.35) L.p.length = 0;
+  if (k > 0.7) L.p.length = 0;
 }
 
 /** Le personnage, ajouté à la liste `S`. */

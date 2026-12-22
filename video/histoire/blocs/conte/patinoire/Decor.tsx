@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { AmbianceCine, EnvCine, SoleilCine } from "../../cinema";
 import type { EtatConte } from "../lib";
 import { DIR, decorMaison, decorSalle, effets, objetsVivants } from "./decors";
-import { C_, acteurs, acteursMini, ambiance, porteLou, projecteur, rangee, rayonLune, traces, tracesMini, type Amb, type DonneesP, type Trace } from "./histoire";
+import { C_, acteurs, acteursMini, ambiance, cut, porteLou, projecteur, rangee, rayonLune, traces, tracesMini, type Amb, type DonneesP, type Trace } from "./histoire";
 import { DEMI, FOV_MINI, GLACE, LOU7, MX, RANGEES, SALLE, en, type V3 } from "./monde";
 import { Dessin, liste } from "./objets";
 import { figure } from "./persos";
@@ -56,7 +56,15 @@ const Lumieres: React.FC<{ d: DonneesP; T: number; cam: V3; look: V3; mini: bool
   // appoint : à ≈ 3,4 u du sujet, côté caméra, un peu au-dessus
   const r = Math.min(dl * 0.55, 3.6);
   const u: V3 = [(cam[0] - look[0]) / dl, (cam[1] - look[1]) / dl, (cam[2] - look[2]) / dl];
-  const app: V3 = [look[0] + u[0] * r, Math.max(1.8, look[1] + u[1] * r + 0.9), look[2] + u[2] * r];
+  let app: V3 = [look[0] + u[0] * r, Math.max(1.8, look[1] + u[1] * r + 0.9), look[2] + u[2] * r];
+  // S5, premier plan : Jade marche vers la caméra et traverserait l'appoint ; il recule donc devant elle
+  const j5 = !mini && T >= cut(d, 4, 0) - 1e-6 && T < cut(d, 4, 5) - 1e-6 ? acteurs(d, T).find((x) => x.role === "jade") : undefined;
+  if (j5) {
+    const v: V3 = [cam[0] - j5.p[0], 0, cam[2] - j5.p[2]];
+    const n = Math.hypot(v[0], v[2]) || 1;
+    const q = Math.min(3.4, n * 0.6);
+    app = [j5.p[0] + (v[0] / n) * q, 2.6, j5.p[2] + (v[2] / n) * q];
+  }
   const kApp = dl > 18 ? 0 : 1;
   const nh = Math.hypot(u[0], u[2]) || 1;
   const lisP: V3 = mini ? [look[0] - 8, look[1] + 1, look[2] - 2] : [look[0] - (u[0] / nh) * 9 + 3, look[1] + 11, look[2] - (u[2] / nh) * 9];
