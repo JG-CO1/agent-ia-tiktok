@@ -1,5 +1,5 @@
 """Contrôles réels d'un Short livré : python3 scripts/lots/controler.py <lot> <id> [dossier_planches]
-Mesure le MP4 de output/ (ffprobe, décodage complet, noir, figé, silence, loudness, synchro voix/mixage, coupes face au découpage),
+Mesure le MP4 de output/ (ffprobe, décodage complet, noir, figé, silence, loudness, synchro voix/mixage, coupes face au découpage, physique 3D),
 affiche les résultats en JSON et écrit deux planches (24 images réparties ; 1 image au milieu de chaque plan) à relire à l'œil."""
 import json, math, re, subprocess, sys
 from pathlib import Path
@@ -43,6 +43,11 @@ R["images_flash"] = [q[0] for q in flashs(lire(F), coupes_prevues(id_))]  # doit
 R["coupes_hors_plan"] = [c for c in coupes if not any(abs(c - q[1]) < 0.1 for q in plans)]
 R["plan_le_plus_long"] = max(plans, key=lambda q: q[2])
 
+# Physique (obligatoire depuis le lot 35, docs/PHYSIQUE-3D.md) : une alerte grave interdit la livraison.
+g = run("npx", "tsx", "scripts/controle-physique.ts", id_)
+R["physique"] = next((l for l in g.stdout.splitlines() if "grave(s)" in l), "détecteur muet : " + g.stderr[-200:])
+R["physique_ok"] = g.returncode == 0
+
 def planche(ts, nom, col):
     im = [int(round(t * 30)) for t in ts]
     run("ffmpeg", "-v", "error", "-y", "-i", F, "-vf", "select='" + "+".join(f"eq(n,{k})" for k in im) + f"',scale=270:-2,tile={col}x{math.ceil(len(im) / col)}:padding=4", "-frames:v", "1", "-fps_mode", "passthrough", "-q:v", "3", str(D / nom))
@@ -51,3 +56,5 @@ d = min_["duree"]
 R["planches"] = [planche([0.2 + k * (d - 0.5) / 23 for k in range(24)], f"{id_}-24.jpg", 8)]
 R["planches"] += [planche([q[1] + q[2] * 0.75 for q in plans[k:k + 24]], f"{id_}-plans-{k // 24 + 1}.jpg", 8) for k in range(0, len(plans), 24)]
 print(json.dumps(R, ensure_ascii=False, indent=1))
+if int(lot) >= 35 and not R["physique_ok"]:
+    sys.exit("CONTRÔLE REFUSÉ : alerte physique grave")

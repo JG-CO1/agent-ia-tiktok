@@ -1,0 +1,105 @@
+{
+ "id": "atelier-demo",
+ "monde": "atelierdemo",
+ "images": 1845,
+ "personnages_images": 3870,
+ "graves": 0,
+ "moyennes": 0,
+ "legeres": 7,
+ "seuils": {
+  "gens": 0.15,
+  "contactVoulu": 0.32,
+  "solide": 0.15,
+  "main": 0.17,
+  "solBas": 0.12,
+  "solHaut": 0.16,
+  "siege": 0.16,
+  "patinage": 0.6,
+  "saut": 0.7,
+  "prise": 0.16,
+  "dureeGrave": 3
+ },
+ "alertes": [
+  {
+   "plan": "s1p3",
+   "scene": 1,
+   "debut": 3.73,
+   "fin": 4.67,
+   "mot": "huit",
+   "type": "membre dans un solide",
+   "personnages": "leo",
+   "max": 0.21,
+   "gravite": "léger",
+   "detail": "avantG / table (3.4, 1.1, 0.2)"
+  },
+  {
+   "plan": "s1p4",
+   "scene": 1,
+   "debut": 4.67,
+   "fin": 6,
+   "mot": "neuf",
+   "type": "membre dans un solide",
+   "personnages": "leo",
+   "max": 0.2,
+   "gravite": "léger",
+   "detail": "avantG / table (3.4, 1.1, 0.2)"
+  },
+  {
+   "plan": "s1p4",
+   "scene": 1,
+   "debut": 6,
+   "fin": 6.03,
+   "mot": "douze",
+   "type": "téléportation",
+   "personnages": "leo",
+   "max": 9.11,
+   "gravite": "léger"
+  },
+  {
+   "plan": "s1p4",
+   "scene": 1,
+   "debut": 6,
+   "fin": 6.17,
+   "mot": "douze",
+   "type": "patinage",
+   "personnages": "leo",
+   "max": 0.99,
+   "gravite": "léger",
+   "detail": "18.2 u/s"
+  },
+  {
+   "plan": "s1p4",
+   "scene": 1,
+   "debut": 6,
+   "fin": 6.03,
+   "mot": "douze",
+   "type": "téléportation",
+   "personnages": "papi",
+   "max": 7.43,
+   "gravite": "léger"
+  },
+  {
+   "plan": "s1p4",
+   "scene": 1,
+   "debut": 6,
+   "fin": 6.03,
+   "mot": "douze",
+   "type": "volte-face instantanée",
+   "personnages": "papi",
+   "max": 0.75,
+   "gravite": "léger"
+  },
+  {
+   "plan": "s1p4",
+   "scene": 1,
+   "debut": 6,
+   "fin": 6.17,
+   "mot": "douze",
+   "type": "patinage",
+   "personnages": "papi",
+   "max": 0.94,
+   "gravite": "léger",
+   "detail": "14.9 u/s"
+  }
+ ]
+}

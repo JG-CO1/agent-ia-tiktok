@@ -102,8 +102,8 @@ export function poseMarche(phase: number, ampleur = 1): Pose {
     y: Math.abs(Math.cos(phase)) * 0.05 * ampleur - 0.02,
     torse: 0.06 * ampleur,
     tete: [0, 0],
-    jambeG: mb(-s * a, 0, Math.max(0, -Math.cos(phase)) * 0.55 * ampleur),
-    jambeD: mb(s * a, 0, Math.max(0, Math.cos(phase)) * 0.55 * ampleur),
+    jambeG: mb(-s * a, 0, Math.max(0, Math.cos(phase)) * 0.55 * ampleur),
+    jambeD: mb(s * a, 0, Math.max(0, -Math.cos(phase)) * 0.55 * ampleur),
     brasG: mb(s * a * 0.9, 0.04, -0.18 * ampleur),
     brasD: mb(-s * a * 0.9, 0.04, -0.18 * ampleur),
   };

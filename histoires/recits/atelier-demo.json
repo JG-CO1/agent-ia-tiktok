@@ -1,0 +1,31 @@
+{
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "decalage_mots": -0.13,
+ "format": "blocs",
+ "sous_titres_y": 1344,
+ "rendu": "cinema",
+ "mise_en_scene": "atelierdemo",
+ "episode": "atelier-demo",
+ "id": "atelier-demo",
+ "titre": "Démonstration de l'atelier (jamais publiée)",
+ "queue": 1.0,
+ "mots_jaunes": [],
+ "mots_rouges": [],
+ "scenes": [
+  {
+   "texte": "un deux trois quatre cinq six sept huit neuf dix onze douze"
+  },
+  {
+   "texte": "un deux trois quatre cinq six sept huit"
+  }
+ ],
+ "cloture": "fin",
+ "twist": "—",
+ "publication": {
+  "titre": "démo",
+  "description": "",
+  "hashtags": []
+ }
+}

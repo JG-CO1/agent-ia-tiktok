@@ -247,6 +247,8 @@ import { preparer as preparerCommentateurs } from "./conte/commentateurs/mise";
 import { MondePhare, cielPhare } from "./conte/phare/Decor";
 import { sonsPhare } from "./conte/phare/sons";
 import { preparer as preparerPhare } from "./conte/phare/mise";
+import { DEMO } from "./conte/atelierdemo/Decor";
+import { preparerAtelier } from "./conte/atelier/temps";
 import { MondeRires, cielRires } from "./conte/rires/Decor";
 import { sonsRires } from "./conte/rires/sons";
 import { preparer as preparerRires } from "./conte/rires/mise";
@@ -342,6 +344,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   chaise: { Monde: MondeChaise, ciel: cielChaise, sons: sonsChaise, preparer: preparerChaise },
   commentateurs: { Monde: MondeCommentateurs, ciel: cielCommentateurs, sons: sonsCommentateurs, preparer: preparerCommentateurs },
   phare: { Monde: MondePhare, ciel: cielPhare, sons: sonsPhare, preparer: preparerPhare },
+  atelierdemo: { ...DEMO, sons: () => [], preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

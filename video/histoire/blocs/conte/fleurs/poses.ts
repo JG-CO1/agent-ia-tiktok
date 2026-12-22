@@ -8,7 +8,7 @@ import * as THREE from "three";
 
 export type V3 = [number, number, number];
 export type Mb = [number, number?, number?];
-export type Pose = { y?: number; torse?: number; roulis?: number; tete?: [number, number, number?]; bg: Mb; bd: Mb; jg: Mb; jd: Mb };
+export type Pose = { y?: number; torse?: number; roulis?: number; tete?: [number, number, number?]; bg: Mb; bd: Mb; jg: Mb; jd: Mb; /** pieds (mondes « physique ») : tangage absolu, 0 = semelle à plat, > 0 = pointe vers le bas ; absent = dans l'axe du tibia */ pg?: number; pd?: number };
 export const HANCHE = 0.95;
 export const PI = Math.PI;
 export type M4 = THREE.Matrix4;
@@ -28,7 +28,7 @@ export const pt = (M: M4, p: V3): V3 => {
   return [v.x, v.y, v.z];
 };
 
-export type Sq = { racine: M4; bassin: M4; torse: M4; tete: M4; brasG: M4; coudeG: M4; brasD: M4; coudeD: M4; jambeG: M4; genouG: M4; jambeD: M4; genouD: M4 };
+export type Sq = { racine: M4; bassin: M4; torse: M4; tete: M4; brasG: M4; coudeG: M4; brasD: M4; coudeD: M4; jambeG: M4; genouG: M4; jambeD: M4; genouD: M4; /** pieds articulés à la cheville (mondes « physique ») */ piedG?: M4; piedD?: M4 };
 /** Squelette d'un personnage posé en `p` (pieds), tourné de `ry`, basculé de `rx` autour des pieds (> 0 : vers l'avant). */
 export function squelette(p: V3, ry: number, pose: Pose, ech = 1, rx = 0): Sq {
   const racine = tr(null, p, [rx, ry, 0], ech, "YXZ");
@@ -94,8 +94,8 @@ export function marche(phase: number, amp = 1): Pose {
     y: Math.abs(Math.cos(phase)) * 0.06 * amp - 0.02,
     torse: 0.05 * amp * amp,
     tete: [0, 0, 0],
-    jg: [-s * a, 0, Math.max(0, -Math.cos(phase)) * 0.6 * amp],
-    jd: [s * a, 0, Math.max(0, Math.cos(phase)) * 0.6 * amp],
+    jg: [-s * a, 0, Math.max(0, Math.cos(phase)) * 0.6 * amp],
+    jd: [s * a, 0, Math.max(0, -Math.cos(phase)) * 0.6 * amp],
     bg: [s * a * 0.9, 0.05, -0.25 * amp],
     bd: [-s * a * 0.9, 0.05, -0.25 * amp],
   };

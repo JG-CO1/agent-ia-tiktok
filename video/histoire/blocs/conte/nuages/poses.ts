@@ -94,8 +94,8 @@ export function marche(phase: number, amp = 1): Pose {
     y: Math.abs(Math.cos(phase)) * 0.06 * amp - 0.02,
     torse: 0.05 * amp * amp,
     tete: [0, 0, 0],
-    jg: [-s * a, 0, Math.max(0, -Math.cos(phase)) * 0.6 * amp],
-    jd: [s * a, 0, Math.max(0, Math.cos(phase)) * 0.6 * amp],
+    jg: [-s * a, 0, Math.max(0, Math.cos(phase)) * 0.6 * amp],
+    jd: [s * a, 0, Math.max(0, -Math.cos(phase)) * 0.6 * amp],
     bg: [s * a * 0.9, 0.05, -0.25 * amp],
     bd: [-s * a * 0.9, 0.05, -0.25 * amp],
   };
