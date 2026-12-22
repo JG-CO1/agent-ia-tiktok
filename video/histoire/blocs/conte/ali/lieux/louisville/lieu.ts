@@ -16,7 +16,7 @@ import { COULOIR, GALA, PUBLIC_GALA, chambre, classe, conseil, couloir, fontaine
 import { LYCEE_X, POTEAU, PORTE_SALLE, SALLE_X, SALLE_Z, TROTTOIR, rue } from "./decor-rue";
 import { PLACE_VELO, PORTE, RINGLET, arene, reflet, refletSalle, sac, salle, vitres } from "./decor-salle";
 import { PUBLIC_DEFILE, RESTO, TABLES, centre, defile, hall, mosaique, newyork, restaurant } from "./decor-ville";
-import { DIPLOME, FRAPPES, M1, M2, M6, SAC1, SAC2, acteurs, champion, coupsGala, corbillard, marcheNY, poingLeve, reve, reveFin, veloRue, voitureDefile, zCorb, zCouloir } from "./gens";
+import { DIPLOME, FRAPPES, M1, M2, M6, X_FOULE, SAC1, SAC2, acteurs, champion, coupsGala, corbillard, marcheNY, poingLeve, reve, reveFin, veloRue, voitureDefile, zCorb, zCouloir } from "./gens";
 import { PI, bouquet, bx, cy, k01, pq0, pt, sp, tr, tube, voiture, type ListeO, type V3 } from "./outils";
 import { texBuee, texOmbre, texPoing } from "./toile";
 import { chaine, poseVelo, velo } from "./velo";
@@ -44,7 +44,7 @@ export function ou(d: Donnees, T: number): string {
 const fixe = (o: string): ListeO => o.startsWith("rue") ? rue(o) : ({ chambre, fontaines, salle, gala, classe, couloir, conseil, newyork, defile, restaurant, centre, musee: hall } as Record<string, (x: string) => ListeO>)[o](o);
 
 /** Kiosque à journaux derrière lequel le petit grandit. */
-export const KIOSQUE: V3 = [-0.55, TROTTOIR, -0.85];
+export const KIOSQUE: V3 = [-0.05, TROTTOIR, -0.62];
 /** Ouverture de la porte du bout du couloir 0..1. */
 const finCouloir = (d: Donnees, T: number) => (T < cut(d, 1, 224) ? 0 : k01(T, cut(d, 1, 229) - 0.05, cut(d, 1, 229) + 1.0));
 /** Allumage de la mosaïque 0..1. */
@@ -56,8 +56,8 @@ function mobile(d: Donnees, T: number, o: string): ListeO {
   const L = liste(), P = passage(d, T);
   if (o === "rue") {
     if (P === "separation") { // kiosque
-      const [x, y, z] = KIOSQUE; bx(L, [x, y + 1.35, z], [1.7, 2.7, 0.95], "#2E6A5A", "bois", undefined, null, undefined, "kiosque"); bx(L, [x, y + 2.86, z], [2.1, 0.3, 1.35], "#24544A", "bois", undefined, null, undefined, false); for (let i = 0; i < 9; i++) bx(L, [x - 0.98 + i * 0.245, y + 2.55, z + 0.78], [0.245, 0.34, 0.06], i % 2 ? "#F2EAD6" : "#C8443A", "tissu", [0.35, 0, 0], null, undefined, false);
-      for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) { bx(L, [x - 0.6 + i * 0.4, y + 0.75 + k * 0.6, z + 0.49], [0.33, 0.46, 0.02], ["#F4EEDC", "#EDE2C4", "#F2EEE4"][(i + k) % 3], "papier", [-0.08, 0, 0], null, undefined, false); bx(L, [x - 0.6 + i * 0.4, y + 0.86 + k * 0.6, z + 0.507], [0.24, 0.14, 0.01], ["#4A6A8A", "#A8443A", "#6A7A4A", "#C8923A"][(i * 2 + k) % 4], "papier", [-0.08, 0, 0], null, undefined, false); for (let r = 0; r < 3; r++) bx(L, [x - 0.6 + i * 0.4, y + 0.72 - r * 0.045 + k * 0.6, z + 0.512], [0.24, 0.015, 0.01], "#8A8478", "papier", [-0.08, 0, 0], null, undefined, false); }
+      const [x, y, z] = KIOSQUE; bx(L, [x, y + 1.35, z], [1.7, 2.7, 0.8], "#2E6A5A", "bois", undefined, null, undefined, "kiosque"); bx(L, [x, y + 2.86, z], [2.1, 0.3, 1.35], "#24544A", "bois", undefined, null, undefined, false); for (let i = 0; i < 9; i++) bx(L, [x - 0.98 + i * 0.245, y + 2.55, z + 0.78], [0.245, 0.34, 0.06], i % 2 ? "#F2EAD6" : "#C8443A", "tissu", [0.35, 0, 0], null, undefined, false);
+      for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) { bx(L, [x - 0.6 + i * 0.4, y + 0.75 + k * 0.6, z + 0.42], [0.33, 0.46, 0.02], ["#F4EEDC", "#EDE2C4", "#F2EEE4"][(i + k) % 3], "papier", [-0.08, 0, 0], null, undefined, false); bx(L, [x - 0.6 + i * 0.4, y + 0.86 + k * 0.6, z + 0.437], [0.24, 0.14, 0.01], ["#4A6A8A", "#A8443A", "#6A7A4A", "#C8923A"][(i * 2 + k) % 4], "papier", [-0.08, 0, 0], null, undefined, false); for (let r = 0; r < 3; r++) bx(L, [x - 0.6 + i * 0.4, y + 0.72 - r * 0.045 + k * 0.6, z + 0.442], [0.24, 0.015, 0.01], "#8A8478", "papier", [-0.08, 0, 0], null, undefined, false); }
     }
     const V = veloRue(d, T); if (V) velo(L, V.M, { roue: V.roue, ped: V.ped, guidon: V.guidon, vent: V.vent, T });
     if (P === "velo" && T >= cut(d, 1, 62)) { chaine(L, POTEAU, k01(T, M1(d, 65) - 0.06, M1(d, 65) + 0.4), 0.24); }
@@ -90,7 +90,7 @@ function mobile(d: Donnees, T: number, o: string): ListeO {
   }
   if (o === "defile") { const v = voitureDefile(d, T); voiture(L, repere(v), { c: "#F2EEE2", decap: true, toit: "#B8323A", roue: v[2] / 0.52 }); const M = repere(v); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) sp(L, pt(M, [s * 1.36, 1.2 + 0.05 * (i % 2), -2.9 + i * 0.66]), [0.22, 0.2, 0.22], ["#D8283A", "#FFFFFF", "#F2C23C"][i % 3], "tissu"); }
   if (o === "restaurant") {
-    const a = cut(d, 2, 202), k = k01(T, a - 0.7, a - 0.1) * (1 - k01(T, a + 1.9, a + 2.6)); porte(L, [RESTO.porte.x0 + RESTO.porte.l - 0.03, 0, RESTO.zv], PI, 1.5 * k, { l: RESTO.porte.l - 0.06, h: 3.5, c: "#2E4A44", vitre: true });
+    const a = cut(d, 2, 202), k = k01(T, a - 0.7, a - 0.1) * (1 - k01(T, a + 1.9, a + 2.6)); porte(L, [RESTO.porte.x0 + RESTO.porte.l - 0.03, 0, RESTO.zv], PI, 1.8 * k, { l: RESTO.porte.l - 0.06, h: 3.5, c: "#2E4A44", vitre: true });
     bx(L, [-1.9, 2.6, RESTO.zv], [7.4, 2.9, 0.03], "#C8DCE4", "verre", undefined, null, undefined, "vitrine"); for (const x of [-3.75, -0.05]) bx(L, [x, 2.6, RESTO.zv], [0.1, 2.9, 0.16], "#2E4A44", "bois", undefined, null, undefined, false);
   }
   if (o === "centre") { const k = k01(T, cut(d, 6, 138) + 0.25, cut(d, 6, 138) + 1.5); for (const s of [-1, 1]) { const x = 2.0 + s * (0.98 + 1.8 * k); bx(L, [x, 2.1, -1.8], [1.9, 4.2, 0.06], "#CFE6EE", "verre", undefined, null, undefined, "porte vitree"); for (const e of [-0.92, 0.92]) bx(L, [x + e, 2.1, -1.8], [0.09, 4.2, 0.1], "#E8ECF0", "metal", undefined, null, undefined, false); bx(L, [x, 2.1, -1.74], [1.8, 0.12, 0.05], "#B87A4A", "metal", undefined, null, undefined, false); } }
@@ -105,7 +105,7 @@ const halo = (L: ListeO, p: V3, s: [number, number], op: number, cam: Vue, br = 
 function fouleCortege(L: ListeO, d: Donnees, T: number): void {
   const c = (k: number) => cut(d, 6, k), x0 = T >= c(218) ? SALLE_X - 3 : T >= c(215) ? LYCEE_X : 0, serre = T >= c(197) && T < c(207), haute = T >= c(186) && T < c(197);
   const n = haute ? 62 : 44, r = haute ? 4 : 3;
-  foule(L, T, { c: [x0, TROTTOIR, serre ? -1.75 : -0.55], ry: 0, rangs: serre ? 2 : T >= c(218) ? 1 : r - 1, parRang: n, marche: 0, energie: 0.55, g: 30, nuit: 0.1, pas: 0.92 });
+  if (T < c(225)) foule(L, T, { c: [x0, TROTTOIR, serre ? -1.75 : -0.55], ry: 0, rangs: serre ? 2 : T >= c(218) ? 1 : r - 1, parRang: n, marche: 0, energie: 0.55, g: 30, nuit: 0.1, pas: 0.92 });
   foule(L, T, { c: [x0, TROTTOIR, 10.6], ry: PI, rangs: r, parRang: n, marche: 0, energie: 0.55, g: 730, nuit: 0.1, pas: 0.92 });
 }
 function rose(L: ListeO, p: V3, r: V3, c: string, e = 1): void { const M = tr(null, p, r, e); tube(L, pt(M, [0, -0.28, 0]), pt(M, [0, 0.0, 0]), 0.022 * e, "#3E7A3A"); bx(L, [0.05, -0.12, 0], [0.1, 0.02, 0.05], "#4E8E3E", "mat", [0, 0, 0.5], M, undefined, false); sp(L, [0, 0.03, 0], [0.14, 0.13, 0.14], c, "tissu", undefined, M); sp(L, [0, 0.07, 0], [0.09, 0.08, 0.09], c, "tissu", undefined, M); }
@@ -144,7 +144,7 @@ function effets(d: Donnees, T: number, cam0: { pos: V3; look: V3; fov: number },
     case "salle": effetsSalle(L, d, T, cam, P); break;
     case "gala": {
       const g = M1(d, 175), joie = k01(T, g - 0.05, g + 0.3);
-      for (const p of PUBLIC_GALA) if ((p.c[2] - cam.pos[2]) * (p.c[2] > 5 ? 1 : 0) < 1.2 || cam.pos[2] < 5) foule(L, T, { ...p, energie: Math.min(1, (p.energie ?? 0.4) + 0.6 * joie + 0.25 * fen(T, M1(d, 157), M1(d, 158), M1(d, 163), M1(d, 164))) });
+      for (const p of PUBLIC_GALA) if (p.c[2] < 5 || cam.pos[2] < 6.4) foule(L, T, { ...p, energie: Math.min(1, (p.energie ?? 0.4) + 0.6 * joie + 0.25 * fen(T, M1(d, 157), M1(d, 158), M1(d, 163), M1(d, 164))) });
       rampe(L, [0, 0, 0], 7.0, 1, 2.6); photos(L, T, { c: [0, 2, -7], s: [16, 2, 2] }, 2);
       for (const s of [-1, 1]) for (let i = 0; i < 2; i++) rai(L, [-1.6 + i * 3.2, 6.7, s * 2.1], [-0.8 + i * 1.6, 0.8, s * 0.6], 1.5, cam.pos, 0.2); vapeur(L, [0, 3.6, -4], T, cam.pos, { n: 6, h: 2.6, r: 3.2, force: 0.12, vite: 0.05 });
       const A = acteurs(d, T); for (const c of coupsGala(d)) if (!c.rate && T >= c.t && T < c.t + 0.8) { const G = acteurs(d, c.t).find((a) => a.id === c.de); if (G) impact(L, T, c.t, point(G, c.cote === "g" ? "gantG" : "gantD"), G.ry, 0.8 * (c.force ?? 0.8)); } void A;
@@ -193,7 +193,7 @@ function effetsCortege(L: ListeO, d: Donnees, T: number, cam: Vue): void {
     rose(L, [mel(x0, x1, u), y, mel(z0, z1, u)], [T * 4 * lent + i, i, T * 3 * lent + i * 2], ROSES[g % 4], 1.35);
   }
   if (T >= c(197) && T < c(202)) for (let i = 0; i < 7; i++) { // les fleurs du premier rang partent des mains
-    const t0 = jet(d, i), u = (T - t0) / 2.1; if (u < 0 || u > 1) continue; const e = [1, 0.62, 0.97, 1.03, 0.94, 0.7, 1][i], X = -4.6 + i * 1.55;
+    const t0 = jet(d, i), u = (T - t0) / 2.1; if (u < 0 || u > 1) continue; const e = [1, 0.62, 0.97, 1.03, 0.94, 0.7, 1][i], X = X_FOULE(i);
     for (let r = 0; r < 5; r++) rose(L, [X - 0.3 + (r - 2) * 0.16 + (0.5 + 0.35 * (r - 2)) * u, 0.14 + 2.7 * e + (2.2 + 0.25 * r) * u * 1.5 - 4.0 * u * u, 0.4 + 5.2 * u * (0.9 + 0.05 * r)], [u * 6 + r, r * 2, u * 5], ROSES[(i + r) % 4], 1.4);
   }
   feuilles(L, T, { c: [(cam.look[0] + cam.pos[0]) / 2, 4.4, (cam.look[2] + cam.pos[2]) / 2], s: [20, 9, 16] }, 130, ROSES, 0.75);
@@ -247,7 +247,7 @@ function lumiere(d: Donnees, T: number, o: string): Eclairage {
     case "defile": return { ...E.jour, soleil: { dir: [0.25, 0.8, 0.55], c: "#FFF0D0", i: 2.6, ombre: 0.7, zone: 22 } };
     case "restaurant": { const de = T >= cut(d, 2, 232), nu = T >= cut(d, 2, 224); return { ...E.nuit, ciel: { ...E.nuit.ciel, zen: "#1E2A4A", mil: "#3A4A70", hor: "#6A7490", nuit: 0, nuages: 0.8 }, envI: 0.26, hemi: de ? ["#7A92C8", "#3A3440", 0.62] : ["#FFDDB0", "#6A4A3A", nu ? 0.5 : 0.62], soleil: { dir: [0.28, 0.85, de ? 0.62 : 0.5], c: de ? "#9AB4F0" : "#FFDCA8", i: de ? 0.75 : nu ? 1.1 : 1.5, ombre: 0.7, zone: 12 }, appoint: de ? ["#FFD8B0", 0.1] : ["#FFE4C8", 0.16], lampes: [{ p: [-3.6, 3.2, 0.5], c: "#FFC070", i: 15, dd: 9 }, { p: [0.9, 3.2, 1.7], c: "#FFC878", i: de ? 26 : 15, dd: 9 }, { p: [4.6, 3.2, -0.7], c: "#FFC070", i: 13, dd: 9 }, { p: [-0.9, 3.4, -3.0], c: "#FFD090", i: 12, dd: 7 }, { p: [-1.6, 3.4, RESTO.zv + 1.0], c: "#FFB868", i: de ? 14 : 0, dd: 8 }, { p: [6.4, 5.2, 9.6], c: "#FFD08A", i: de ? 26 : 6, dd: 11 }] }; }
     case "centre": return { ...E.jour, ciel: { ...E.jour.ciel, zen: "#5A9ADC", mil: "#B8D8EE", hor: "#FFE8C4", sol: [0.7, 0.2, 0.5], nuages: 0.45 }, soleil: { dir: [0.5, 0.52, 0.72], c: "#FFE4B4", i: 2.5, ombre: 0.68 }, hemi: ["#D8E8FA", "#D0C0A0", 0.85], lampes: [{ p: [2, 3.0, -0.8], c: "#FFE0A8", i: 14, dd: 7 }] };
-    case "musee": { const k = allume(d, T); return { ...E.interieurNuit, ciel: { ...E.interieurNuit.ciel, zen: "#20283E", mil: "#2A3450", hor: "#3A4664", nuit: 0, nuages: 0 }, envI: 0.34, hemi: ["#C8D4F4", "#4A4454", 0.55], soleil: { dir: [-0.8, 0.62, 0.4], c: "#FFEBC8", i: 1.5, ombre: 0.66, zone: 14 }, appoint: ["#FFF0E0", 0.14], lampes: [{ p: [-6.4, 4.4, 5.0], c: "#FFE2B0", i: 16, dd: 8 }, { p: [-2.6, 4.4, 6.8], c: "#FFE2B0", i: 11, dd: 7 }, { p: [0, 5.4, -4.4], c: "#FFC25A", i: 70 * k, dd: 18 }, { p: [2.6, 4.6, 4.8], c: "#E8ECFF", i: 13, dd: 10 }, { p: [0, 1.6, -4.6], c: "#FFC25A", i: 20 * k, dd: 9 }] }; }
+    case "musee": { const k = allume(d, T); return { ...E.interieurNuit, ciel: { ...E.interieurNuit.ciel, zen: "#20283E", mil: "#2A3450", hor: "#3A4664", nuit: 0, nuages: 0 }, envI: 0.34, hemi: ["#C8D4F4", "#4A4454", 0.55], soleil: { dir: [-0.8, 0.62, 0.4], c: "#FFEBC8", i: 1.5, ombre: 0.66, zone: 14 }, appoint: ["#FFF0E0", 0.14], lampes: [{ p: [-6.4, 4.4, 5.0], c: "#FFE2B0", i: 16, dd: 8 }, { p: [-3.4, 4.4, 6.6], c: "#FFE2B0", i: 11, dd: 7 }, { p: [0, 5.4, -4.4], c: "#FFC25A", i: 70 * k, dd: 18 }, { p: [2.6, 4.6, 4.8], c: "#E8ECFF", i: 13, dd: 10 }, { p: [0, 1.6, -4.6], c: "#FFC25A", i: 20 * k, dd: 9 }] }; }
     case "rue16": { const s = T >= cut(d, 6, 218); return { ...E.jour, ciel: { ...E.jour.ciel, hor: s ? "#FFE2B0" : "#F2EFE0", nuages: 0.5 }, hemi: ["#D8E6F4", "#C8B89A", 0.85], soleil: { dir: s ? [-0.5, 0.52, 0.7] : [-0.35, 0.78, 0.58], c: s ? "#FFDCA0" : "#FFEFD0", i: 2.4, ombre: 0.66 }, lampes: s ? [{ p: [PORTE_SALLE.x, 2.2, SALLE_Z + 1.4], c: "#FFC468", i: 10, dd: 7 }] : undefined }; }
   }
   return E.jour;

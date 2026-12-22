@@ -147,6 +147,8 @@ export function coupsDe(d: Donnees, s: Seg): Coup[] {
 }
 
 // ------------------------------------------------------------------ Mise en scène
+/** Applaudir à hauteur de poitrine : les visages restent dégagés. */
+const bravo = (k: number): Mb => [-0.92, -0.42 + 0.26 * k, -1.05];
 const DUR = F("plisse", "colere", "pince", [0, 0]), CALME = F("normal", "plat", "ferme"), MALICE = F("normal", "doux", "sourire"), JOIE = F("joie", "haut", "rire", [0, 0], ["joues"]), CRI = F("ferme", "haut", "rire", [0, 0], ["joues"]);
 const LISTON = F("plisse", "colere", "ferme"), POLONAIS = F("normal", "colere", "ferme", [0, 0], ["rides"]);
 function joue(d: Donnees, T: number): Jeu {
@@ -191,14 +193,14 @@ function joue(d: Donnees, T: number): Jeu {
       const m = k.medaille + 0.12, mis = T > m, p: V3 = [0, 1.55, 0], pen = k01(T, a - 0.3, a + 0.25) * (1 - k01(T, m + 0.02, m + 0.36)), vi = k01(T, k.or - 0.1, k.or + 0.22);
       const v = T > k.or ? Math.sin(T * 7) * 0.07 : 0, q0: Pose = { ...debout(T, 1), y: -0.02, torse: 0.62 * pen - 0.05 * vi, tete: [0, 0.18 * pen - 0.25 * vi, 0], bg: mixM([0.1, 0.12, -0.25], [-2.75 + v, 0.35, -0.2], vi), bd: mixM([0.1, 0.12, -0.25], [-2.75 - v, 0.35, -0.2], vi) };
       const champ = acteur(ali, p, 0, E1, plante(p, 0, E1, q0), mis ? PODIUM_OR : PODIUM, T > m - 0.15 ? JOIE : F("bas", "doux", "sourire"), { ouv: 0, etat: { touche: ["officiel"] } });
-      const cou = pt(champ.sq.tete, [0, 0.02, 0]), po: V3 = [0.0, 0.2, 1.72], haut = k01(T, a - 0.4, a + 0.15), lache = k01(T, m + 0.04, m + 0.4);
-      const cible = (x: number): V3 => [cou[0] + x, mel(cou[1] + 0.75 * (1 - k01(T, a + 0.2, m)), 2.6, lache), mel(cou[2] + 0.5, 1.0, lache)];
+      const cou = pt(champ.sq.tete, [0, 0.02, 0]), po: V3 = [-0.92, 0.2, 1.5], ro = vers(po, [0, 0, 0.55]), haut = k01(T, a - 0.4, a + 0.15), lache = k01(T, m + 0.04, m + 0.4);
+      const cible = (x: number): V3 => [mel(cou[0] + x, -0.45 + x, lache), mel(cou[1] + 0.75 * (1 - k01(T, a + 0.2, m)), 2.6, lache), mel(cou[2] + 0.42, 1.3, lache)];
       let qo: Pose = { ...debout(T, 3), y: -0.01, torse: 0.02, tete: [0, -0.35, 0] };
-      qo = saisir(po, PI, 1, qo, { g: cible(-0.42), d: cible(0.42) }, haut * (1 - 0.75 * lache));
+      qo = saisir(po, ro, 1, qo, { g: cible(-0.42), d: cible(0.42) }, haut * (1 - 0.75 * lache));
       const cl = 0.5 + 0.5 * Math.sin(T * 17);
-      return J(champ, acteur("officiel", po, PI, 1, plante(po, PI, 1, qo), OFFICIEL, F("joie", "haut", "sourire"), { etat: { touche: [ali] } }),
-        pose(T, "polonais", POLO, F("normal", "doux", "doux", [0.3, -0.2], ["rides"]), [-2.0, 1.15, 0], { ech: 1.07, ry: 0.25, bg: G.clap(cl), bd: G.clap(cl), regard: [0, 4.0, 0.5] }),
-        pose(T, "trois", TROIS, F("joie", "haut", "sourire"), [2.0, 0.85, 0], { ry: -0.25, bg: G.clap(1 - cl), bd: G.clap(1 - cl), regard: [0, 3.8, 0.5] }));
+      return J(champ, acteur("officiel", po, ro, 1, plante(po, ro, 1, qo), OFFICIEL, F("joie", "haut", "sourire"), { etat: { touche: [ali] } }),
+        pose(T, "polonais", POLO, F("normal", "doux", "doux", [0.3, -0.2], ["rides"]), [-2.0, 1.15, 0], { ech: 1.07, ry: 0.25, bg: bravo(cl), bd: bravo(cl), regard: [0, 4.0, 0.5] }),
+        pose(T, "trois", TROIS, F("joie", "haut", "sourire"), [2.0, 0.85, 0], { ry: -0.25, bg: bravo(1 - cl), bd: bravo(1 - cl), regard: [0, 3.8, 0.5] }));
     }
     // ================================================================= MIAMI 1964
     case "MIA-01": return J(pose(T, ali, T_CASSIUS, CALME, [2.5, S, 2.3], { ech: E1, ry: PI + PI / 4, bg: [-0.5, 0.05, -1.2 + 0.2 * Math.sin(T * 6)], bd: [-0.5, 0.05, -1.2 - 0.2 * Math.sin(T * 6)] }), pose(T, "liston", T_LISTON, LISTON, [-2.5, S, -2.3], { ech: 1.08, ry: PI / 4 }),
@@ -219,15 +221,15 @@ function joue(d: Donnees, T: number): Jeu {
       return J(acteur("liston", p, ry, E, appuis(p, ry, E, saisir(p, ry, E, q0, { g: loc(p, ry, [x, 1.56, 0.72], E), d: loc(p, ry, [-x, 1.56, 0.72], E) })), LUI.liston, LISTON, { etat: { glisse: true } }));
     }
     case "MIA-05": {
-      const non = (g: number) => 0.34 * Math.sin(T * 5.2 + g), h = 0.46, L2: V3 = [0.2, S, 0.9], ry = 0.1 * Math.sin((T - a) * 0.8);
+      const non = (g: number) => 0.34 * Math.sin(T * 5.2 + g), h = 0.46, L2: V3 = [0.8, S, 3.15], ry = 0.1 * Math.sin((T - a) * 0.8);
       const spec = (i: number, x: number, tete: [number, number, number], face: Face, bg?: Mb, bd?: Mb) => { const q = assisSur(T, h, 1, i, { bg, bd }); q.tete = tete; q.torse = 0.05 + (i === 1 ? 0.06 : 0); return acteur(`fan${i}`, [x, 0, 7.3], PI, 1, q, FAN[i], face, { posture: "assis" }); };
       const t0 = a + 0.4, dit = k01(T, t0, t0 + 0.35);
       const m = k.imbattable, qq = k01(T, m - 0.45, m - 0.15) * (1 - k01(T, m - 0.15, m)), x = 0.26 + 0.45 * qq;
       const q0: Pose = respire({ ...debout(T, 1), y: -0.04, torse: 0.06, tete: [ry, 0.14, 0] }, T, 0, 0.3);
       return J(acteur("liston", L2, ry, 1.08, appuis(L2, ry, 1.08, saisir(L2, ry, 1.08, q0, { g: loc(L2, ry, [x, 1.55, 0.7], 1.08), d: loc(L2, ry, [-x, 1.55, 0.7], 1.08) })), LUI.liston, LISTON, { etat: { glisse: true } }),
-        spec(0, -0.95, [mel(0, -1.05, dit), 0.05, 0.08 * dit], F("normal", "haut", "ferme"), [-0.85, 0.04, -0.75], mixM([-0.85, 0.04, -0.75], [-1.2, 0.2, -1.5], fen(T, t0 + 0.3, t0 + 0.7, t0 + 1.7, t0 + 2.1))),
-        spec(1, 0.95, [mel(0.1, 0.75, dit) + non(0) * k01(T, t0 + 0.8, t0 + 1.1), 0.12, 0], F("plisse", "inquiet", "pince"), mixM([-0.85, 0.04, -0.75], [-0.85, 0.12, -1.3], fen(T, t0 + 0.9, t0 + 1.3, t0 + 2.2, t0 + 2.6)), undefined),
-        spec(2, 2.85, [mel(0, 0.55, k01(T, a + 1.2, a + 1.6)), -0.05, 0], F("grand", "haut", "o")));
+        spec(0, -2.85, [mel(0, -1.05, dit), 0.05, 0.08 * dit], F("normal", "haut", "ferme"), [-0.85, 0.04, -0.75], mixM([-0.85, 0.04, -0.75], [-1.2, 0.2, -1.5], fen(T, t0 + 0.3, t0 + 0.7, t0 + 1.7, t0 + 2.1))),
+        spec(1, -0.95, [mel(0.1, 0.75, dit) + non(0) * k01(T, t0 + 0.8, t0 + 1.1), 0.12, 0], F("plisse", "inquiet", "pince"), mixM([-0.85, 0.04, -0.75], [-0.85, 0.12, -1.3], fen(T, t0 + 0.9, t0 + 1.3, t0 + 2.2, t0 + 2.6)), undefined),
+        spec(2, 0.95, [mel(0, 0.55, k01(T, a + 1.2, a + 1.6)), -0.05, 0], F("grand", "haut", "o")));
     }
     case "MIA-06": {
       const p: V3 = [1.5 + 0.25 * Math.sin((T - a) * 2.6), S, 1.5 - 0.25 * Math.sin((T - a) * 2.6)];
@@ -273,7 +275,7 @@ function joue(d: Donnees, T: number): Jeu {
       let q: Pose = { ...debout(T, 2), y: -0.01, tete: regarde(p, PI - 0.1, e, [0.1, S + 2.6, 0.6]) };
       q = plante(p, PI - 0.1, e, saisir(p, PI - 0.1, e, respire(q, T), { d: guidon }));
       return J(brandit(T, ali, ALI.miami, JOIE, [0.1, S, 0.5], 0, E1, 0), acteur("enfant", p, PI - 0.1, e, q, ALI.enfant, F("grand", "haut", "sourire")),
-        pose(T, "coin1", COIN_R, JOIE, [2.0, S, -0.2], { ry: -0.6, bg: G.clap(0.5 + 0.5 * Math.sin(T * 15)), bd: G.clap(0.5 + 0.5 * Math.sin(T * 15)), regard: [0, S + 2.5, 0.5] }), arbitre(T, [-2.0, S, -0.5], [0, S + 2, 0.5]));
+        pose(T, "coin1", COIN_R, JOIE, [2.0, S, -0.2], { ry: -0.6, bg: bravo(0.5 + 0.5 * Math.sin(T * 15)), bd: bravo(0.5 + 0.5 * Math.sin(T * 15)), regard: [0, S + 2.5, 0.5] }), arbitre(T, [-2.0, S, -0.5], [0, S + 2, 0.5]));
     }
     // ================================================================= ATLANTA 1970
     case "ATL-01": return J(arbitre(T, [1.6, S, -1.2], [0, S + 2, -8]), pose(T, "autre", LUI.autre, CALME, [-2.4, S, -2.2], { ech: 1.02, ry: PI - 0.4, regard: [0, S + 2, -8], bg: [-0.5, 0.05, -1.2], bd: [-0.5, 0.05, -1.2] }), pose(T, "coin1", COIN_N, CALME, [-3.1, S, -0.7], { ry: PI, regard: [0, S + 2, -8], figurant: true }));
@@ -288,7 +290,7 @@ function joue(d: Donnees, T: number): Jeu {
     case "ATL-04": {
       const up = k01(T, k.gagneA - 0.28, k.gagneA + 0.06);
       return J(brasLeve(T, 0.3 + 0.7 * up, { id: ali, style: ALI.adulte, face: up > 0.6 ? JOIE : F("normal", "doux", "sourire", [0, 0], SUEUR), p: [0.3, S, 0.4], ry: -0.1, ech: E2, gauche: [mel(-0.5, -2.7, up), 0.3, -0.3] }),
-        pose(T, "autre", LUI.autre, F("normal", "doux", "ferme", [0, 0], SUEUR), [2.35, S, 0.0], { ry: -0.6, ech: 1.02, regard: [0.3, S + 2.6, 0.4], bg: G.clap(0.5 + 0.5 * Math.sin(T * 12)), bd: G.clap(0.5 + 0.5 * Math.sin(T * 12)) }));
+        pose(T, "autre", LUI.autre, F("normal", "doux", "ferme", [0, 0], SUEUR), [2.35, S, 0.0], { ry: -0.6, ech: 1.02, regard: [0.3, S + 2.6, 0.4], bg: bravo(0.5 + 0.5 * Math.sin(T * 12)), bd: bravo(0.5 + 0.5 * Math.sin(T * 12)) }));
     }
     // ================================================================= NEW YORK 1971
     case "NYC-01": return J(pose(T, ali, { ...T_ALI, haut: "#B8242C", c2: "#F8F6F0" }, CALME, [-2.3, S, 1.7], { ech: E2, ry: 1.9, bg: [-0.6, 0, -1.4], bd: [-0.6, 0, -1.4] }), pose(T, "frazier", T_FRAZIER, CALME, [2.3, S, -1.7], { ry: -1.2, ech: 1, bg: [-0.6, 0, -1.4], bd: [-0.6, 0, -1.4] }), arbitre(T, [0, S, -0.6], [0, S + 1, 6]),
@@ -299,7 +301,7 @@ function joue(d: Donnees, T: number): Jeu {
       return J(al, plie(fr, 0, 0.05 + hoche), arbitre(T, [0, S, -1.75], [0, S + 2.4, 2], { ry: 0 }));
     }
     case "NYC-03": case "NYC-04": {
-      const w = (s === "NYC-03" ? -0.9 : 0.75) + 0.3 * (T - a), D = duel([0, S, 0], w, ecartCombat(T, C, 2.5, 2.16)), fat = s === "NYC-03" ? 0.1 : 0.75;
+      const w = (s === "NYC-03" ? -0.9 : 0.75) + 0.3 * (T - a), D = duel([0, S, 0], w, ecartCombat(T, C, 2.55, s === "NYC-03" ? 2.16 : 2.34)), fat = s === "NYC-03" ? 0.1 : 0.75;
       return J(boxeur(T, { id: ali, p: D.p1, ry: D.ry1, ech: E2, style: ALI.rouge, face: mine(T, C, ali, F("plisse", "colere", "pince", [0, 0], SUEUR)), jeu: s === "NYC-03" ? "danse" : "pesant", fatigue: fat }, C), boxeur(T, { id: "frazier", p: D.p2, ry: D.ry2, ech: 1, style: LUI.frazier, face: mine(T, C, "frazier", F("plisse", "colere", "pince", [0, 0], SUEUR)), jeu: "pesant", fatigue: fat }, C),
         arbitre(T, loc(O, s === "NYC-03" ? -2.1 : 2.6, [0, 0, 3.0]), [0, S + 2, 0]));
     }

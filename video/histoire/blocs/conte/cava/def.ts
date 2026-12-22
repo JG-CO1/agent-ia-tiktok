@@ -105,7 +105,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     case "s1p1": case "s1p2": {
       const q = tesson(d, T);
       if (q) { const M = tr(null, q, [T * 2.6 + 0.5, 0.4 + T * 1.2, T * 3.1]); bx(L, [0, 0, 0], [0.13, 0.1, 0.022], "#F4CBA8", "lisse", undefined, M, undefined, false); bx(L, [0.045, 0.05, 0], [0.07, 0.05, 0.022], "#F4CBA8", "lisse", [0, 0, 0.6], M, undefined, false); bx(L, [0, -0.048, 0], [0.128, 0.014, 0.018], "#FFC050", "lum", undefined, M, 3, false); }
-      if (noe) for (const [t0, uv] of [[-0.12, [0.31, 0.0]], [0.42, [0.24, -0.12]], [0.9, [0.18, -0.26]], [e.sursaut + 0.32, [0.42, -0.24]]] as Array<[number, [number, number]]>) saute(L, T, t0, surface(sqDe(d, T, "noe")!, "joueG", uv, 0.03), [0.35, 0.3, 0.7], 11, 0.05);
+      if (noe) for (const [t0, uv] of [[-0.3, [0.24, -0.16]], [0.42, [0.24, -0.12]], [0.9, [0.18, -0.26]], [e.sursaut + 0.32, [0.42, -0.24]]] as Array<[number, [number, number]]>) saute(L, T, t0, surface(sqDe(d, T, "noe")!, "joueG", uv, 0.03), [0.35, 0.3, 0.7], 11, 0.05);
       break;
     }
     case "s2p1": case "s2p2": {

@@ -89,7 +89,7 @@ export function panierM(d: Donnees, T: number): M4 {
 function clientM(d: Donnees, T: number): ReturnType<typeof suit> {
   const e = E(d), m = suit(CLIENT(d), T, 1.02), k = k01(T, e.pose - 0.85, e.pose - 0.4);
   if (k <= 0) return m;
-  const ry = melAngle(0.75, PI / 2, k);
+  const ry = melAngle(0.55, PI / 2, k);
   return { ...m, ry, pose: plante(m.p, ry, 1.02, debout(T, 3)) };
 }
 /** Les deux petits côtés du panier : main gauche puis droite du porteur. `inverse` = le porteur d'en face. */

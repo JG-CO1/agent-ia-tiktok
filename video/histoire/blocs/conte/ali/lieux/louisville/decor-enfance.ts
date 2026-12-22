@@ -1,11 +1,11 @@
 /** Décors intérieurs et publics de l'enfance : la chambre de la naissance, le mur aux deux fontaines, le gala amateur de 1954, la classe, le couloir du lycée, le conseil de classe. PUR. */
-import { ASSISE, affiche, arbre, banc, cadre, chaise, commode, etagere, fenetre, lit, mur, pileLivres, plante, radiateur, repere, sol, table, tapis, tasse } from "../../../atelier/decors";
+import { ASSISE, affiche, arbre, banc, cadre, chaise, commode, etagere, fenetre, lampadaire, lit, maison, mur, pileLivres, plante, radiateur, repere, sol, table, tapis, tasse } from "../../../atelier/decors";
 import { liste, pq } from "../../../atelier/dessin";
 import { memoLieu } from "../../../atelier/Scene";
 import { texPanneau } from "../../../atelier/toile";
 import { gradins, ring } from "../../commun";
 import { texAfficheBoxe, texBlancs, texBulletin, texDiplome, texEnseigne, texJour, texNoirs, texTableau } from "./toile";
-import { PI, bx, cy, nuance, pt, sp, tr, tube, type ListeO, type M4, type V3 } from "./outils";
+import { PI, bx, cy, nuance, pt, sp, tr, tube, type ListeO, type M4, type V3, voiture } from "./outils";
 
 // ------------------------------------------------------------------ La chambre (janvier 1942)
 export const EPHEMERIDE: V3 = [-2.55, 1.34, 1.35];
@@ -22,7 +22,7 @@ export const chambre = memoLieu(() => {
   tapis(L, [-0.4, 0, 0.3], [4.2, 3.0], "#8A3A3A", "#E8D0A0", 0.05);
   // commode au premier plan, éphéméride, lampe à pétrole, biberon
   commode(L, repere([-2.75, 0, 1.5], 0.5), [1.7, 1.3, 0.8], "#8A5A34", 3);
-  const E = tr(null, [EPHEMERIDE[0], EPHEMERIDE[1] + 0.42, EPHEMERIDE[2]], [-0.12, -0.35, 0]); bx(L, [0, 0, -0.05], [0.72, 0.9, 0.07], "#5A3A22", "bois", undefined, E, undefined, false); pq(L, [0, 0.02, 0.0], [0.6, 0.73], texJour(), { M: E, rug: 0.9 }); bx(L, [0, 0.0, -0.16], [0.1, 0.8, 0.05], "#5A3A22", "bois", [-0.3, 0, 0], E, undefined, false);
+  const E = tr(null, [EPHEMERIDE[0], EPHEMERIDE[1] + 0.42, EPHEMERIDE[2]], [-0.12, 0.06, 0]); bx(L, [0, 0, -0.05], [0.72, 0.9, 0.07], "#5A3A22", "bois", undefined, E, undefined, false); pq(L, [0, 0.02, 0.0], [0.6, 0.73], texJour(), { M: E, rug: 0.9 }); bx(L, [0, 0.0, -0.16], [0.1, 0.8, 0.05], "#5A3A22", "bois", [-0.3, 0, 0], E, undefined, false);
   const l: V3 = [-3.3, 1.3, 1.75]; cy(L, [l[0], l[1] + 0.12, l[2]], [0.3, 0.24, 0.3], "#B8863A", "metal", undefined, null, undefined, false); cy(L, [l[0], l[1] + 0.45, l[2]], [0.2, 0.44, 0.2], "#FFE2A0", "lum", undefined, null, 1.5, false);
   // berceau, poupée de chiffon, photo de famille
   const B = repere([0.75, 0, -2.85], 0.08); for (const x of [-0.62, 0.62]) bx(L, [x, 0.62, 0], [0.09, 1.24, 0.8], "#A8743E", "bois", undefined, B, undefined, "berceau"); bx(L, [0, 0.5, 0], [1.2, 0.12, 0.78], "#A8743E", "bois", undefined, B, undefined, "berceau"); for (const z of [-0.36, 0.36]) { bx(L, [0, 1.12, z], [1.26, 0.08, 0.07], "#A8743E", "bois", undefined, B, undefined, false); for (let i = 0; i < 7; i++) bx(L, [-0.48 + i * 0.16, 0.8, z], [0.05, 0.6, 0.05], "#B8844A", "bois", undefined, B, undefined, false); } bx(L, [0, 0.62, 0], [1.1, 0.16, 0.7], "#F6F0E2", "tissu", undefined, B, undefined, false); for (const x of [-0.62, 0.62]) bx(L, [x, 0.05, 0], [0.08, 0.08, 1.1], "#8A5A34", "bois", undefined, B, undefined, false);
@@ -52,6 +52,9 @@ export const fontaines = memoLieu(() => {
   tube(L, [0, 7.1, -2.74], [0, 0, -2.74], 0.24, "#6E7A74", "tole"); for (const y of [1.2, 3.4, 5.6]) cy(L, [0, y, -2.74], [0.34, 0.14, 0.34], "#5A645E", "metal", undefined, null, undefined, false);
   // marquise à droite : elle garde ce côté dans l'ombre
   bx(L, [7.1, 6.1, -0.9], [13.8, 0.22, 4.0], "#7A6A58", "tole", [0.06, 0, 0], null, undefined, false); for (const x of [3.4, 8.4, 13.4]) tube(L, [x, 6.0, 0.9], [x, 7.0, -2.8], 0.07, "#4A4A4E", "metal");
+  // en face, de l'autre côté de la rue : maisons, arbres, voiture, réverbère
+  for (const [x, c, i] of [[-15, "#C8B8A0", 0], [-3.5, "#A8BCC4", 1], [8, "#D8B8A0", 2], [19, "#B8C4A8", 3]] as Array<[number, string, number]>) maison(L, repere([x, -0.1, 21], PI), { l: 8.6, h: 4.8 + (i % 2), p: 7, c, toit: i % 2 ? "#5A6470" : "#7A4A3E", k: "bois", volets: i % 2 ? "#F2EEE4" : "#5A6A7A", etages: 1 }); sol(L, 0, 24, 80, 16, "#7EA858", "herbe", -0.1);
+  for (const [x, g] of [[-9, 1], [2.6, 2], [13.6, 3]]) arbre(L, [x, -0.1, 18.4], 6.8, 0, { g }); voiture(L, repere([-6.5, -0.14, 15], PI / 2), { c: "#5A8A7A", toit: "#F2EAD8" }); lampadaire(L, [6.4, 0, 9.4], 0, 0, 5.4);
   // banc, corbeille, réverbère, haie côté gauche ; journaux et caisse côté droit
   banc(L, repere([-5.3, 0, -1.9]), 1.9); for (const x of [-10.4, -4.1]) { cy(L, [x, 0.36, -2.2], [0.8, 0.72, 0.8], "#C86A3E", "beton", undefined, null, undefined, "bac"); for (let i = 0; i < 9; i++) sp(L, [x + 0.28 * Math.sin(i * 2.4), 0.86 + 0.12 * (i % 3), -2.2 + 0.28 * Math.cos(i * 2.4)], [0.4, 0.36, 0.4], i % 3 ? "#4E8E3E" : "#E86A7A", "herbe"); }
   bx(L, [5.5, 0.4, -2.3], [1.0, 0.8, 0.8], "#9A744A", "bois", [0, 0.2, 0], null, undefined, "caisse"); bx(L, [4.4, 0.012, 0.6], [0.6, 0.012, 0.44], "#DAD4C4", "papier", [0, 0.6, 0], null, undefined, false);

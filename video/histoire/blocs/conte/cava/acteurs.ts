@@ -338,7 +338,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       let q: Pose = { ...assisSur(T, ASSISE(1.02), ECH.sami, 1), tete: mv2([0.1 - 0.75 * k01(T, e.fourchette + 0.5, e.fourchette + 0.8), 0.12 - 0.1 * bouche, 0], [-0.95, -0.12, 0.14], st) };
       const assiette: V3 = [-0.5, 1.42, -1.25], sq = squelette(p, ry, q, ECH.sami);
       q = saisir(p, ry, ECH.sami, q, { d: mv(assiette, pt(sq.tete, [-0.24, 0.02, 0.86]), bouche), g: [-0.72, 1.36, -2.0] }, 1);
-      q.bg = mixM(q.bg, [-1.0, 0.75, -2.1], st); q.bd = mixM(q.bd, [-0.35, 0.62, -1.3], st);
+      q.bg = mixM(q.bg, [-1.0, 0.75, -2.1], st);
       const pn = add(CH_NOE, [-0.2, 0, 0]), rn = -PI / 2 + 0.1, qn: Pose = { ...assisSur(T, ASSISE(1.02), ECH.noe, 2), tete: [0.05, -0.12, 0.08], bg: [-1.05, -0.1, -0.9], bd: [-1.05, -0.1, -0.9] };
       return [sami(d, T, p, ry, q, F(st > 0.5 ? "joie" : "normal", "doux", st > 0.5 ? "sourire" : bouche > 0.6 ? "o" : "doux"), { pli: [0.5, 0.95], o: { posture: "assis" }, tenu: (L, s2) => fourchette(L, tr(s2.coudeD, [0, -0.52, 0.18], [0.1, 0, 0]), T) }), noe(d, T, pn, rn, qn, vis(T, 1, F("normal", "haut", "doux", [0, -0.3])), { o: { posture: "assis" } })];
     }

@@ -20,7 +20,7 @@ export const CH_PERE: V3 = [0, 0, -2.74];
 export const LAMPE: V3 = [0, 3.75, -1.3];
 export const PLAFOND = 6.2;
 export const PANNEAU: V3 = [-1.45, 0, -2.4];
-export const PANNEAU2: V3 = [0.05, 0, -1.55];
+export const PANNEAU2: V3 = [0.24, 0, -1.55];
 const F = false as const;
 
 // ------------------------------------------------------------------ La rue
@@ -68,7 +68,7 @@ function rue(): ListeO {
 /** Panneau de la règle (mobile : il change le lendemain). */
 export function panneau(L: ListeO, n: 20 | 21): void {
   if (n === 20) pancarte(L, PANNEAU, 0.12, [2.1, 2.1 * RATIO_REGLE], texRegle20(), 2.75);
-  else pancarte(L, PANNEAU2, 0, [1.9, 1.9 * RATIO_REGLE], texRegle21(), 3.55);
+  else pancarte(L, PANNEAU2, 0, [1.9, 1.9 * RATIO_REGLE], texRegle21(), 3.78);
 }
 
 // ------------------------------------------------------------------ La boulangerie

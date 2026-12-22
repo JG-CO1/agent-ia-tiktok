@@ -22,6 +22,8 @@ const PUBLIC: Record<string, Omit<SpecPublic, "energie">> = {
   newyork: { teintes: ["#3A4A8A", "#7A3A5A", "#8A8AA0", "#B8A888", "#2E3050", "#A8443A", "#4A6A7A", "#5A4A7A", "#C87A3A"], chapeau: 0.12, costume: 0.35, k: 0.85, pres: 12, loin: 17 },
 };
 PUBLIC["rome-podium"] = PUBLIC.rome;
+/** Miami vu depuis le fond de la salle : l'allée centrale est libre devant la caméra. */
+const DEGAGE = PLACES.miami.filter((q) => !(q.p[2] > 8 && Math.abs(q.p[0]) < 3.4));
 /** Humeur du public, 0 (silence) à 1 (délire). */
 function humeur(d: Donnees, T: number, s: Seg): number {
   const k = K(d);
@@ -72,7 +74,7 @@ export const LIEU: LieuAtelier = {
   },
   effets: (d, T, cam, ou) => {
     const L = liste(), s = H.seg(d, T), k = K(d), j = jeu(d, T), lent = s === "NYC-05" || s === "NYC-06" ? tau(d, T) : T, a = deb(d, s), C = cam as Cam3;
-    publicB(L, lent, PLACES[ou], C, { ...PUBLIC[ou], energie: humeur(d, T, s), garde: s === "MIA-01" ? 1.5 : s === "MIA-18" || s === "NYC-08" ? 2.6 : 2.3 });
+    publicB(L, lent, ou === "miami" && C.pos[2] > 8 ? DEGAGE : PLACES[ou], C, { ...PUBLIC[ou], energie: humeur(d, T, s), garde: s === "MIA-01" ? 1.5 : s === "MIA-18" || s === "NYC-08" ? 2.6 : 2.3 });
     // sueur au contact des coups
     for (const c of j.coups) if (!c.rate && c.vers !== "x" && c.vers !== "vide") { const v = qui(j, c.vers), e = qui(j, c.de); if (v.id === c.vers) impact(L, j.u, c.t, c.genre === "corps" ? point(v, "torse") : point(v, "tete"), Math.atan2(v.p[0] - e.p[0], v.p[2] - e.p[2]), c.genre === "corps" ? 0.4 : 0.6 + 0.7 * (c.force ?? 0.7)); }
     if (ou === "rome" || ou === "rome-podium") {
@@ -95,17 +97,20 @@ export const LIEU: LieuAtelier = {
     }
     if (ou === "miami") {
       const joie = s === "MIA-16" || s === "MIA-17" || s === "MIA-18", grave = s === "MIA-13" || s === "MIA-14" || s === "MIA-15";
-      if (s !== "MIA-11") cone(L, [0, 9.15, 0], 0.7, 13.5, C.pos, grave ? 0.26 : 0.42);
+      if (s !== "MIA-11") {
+        const h = Math.hypot(C.pos[0], C.pos[2]), fx = C.look[0] - C.pos[0], fz = C.look[2] - C.pos[2], fl = Math.hypot(fx, fz) || 1, q = h > 11 ? 0 : Math.max(0, fl + 2.6 - (-(C.pos[0] * fx + C.pos[2] * fz) / fl));
+        cone(L, [(fx / fl) * q, 9.15, (fz / fl) * q], 0.7, 13.5, C.pos, h > 11 ? 0.42 : grave ? 0.2 : 0.28);
+      }
       fumee(L, T, C.pos, [0, 5.4, 0], [22, 5.5, 20], s === "MIA-11" ? 0 : 13, grave ? 0.2 : 0.3, 4.4); fumee(L, T + 40, C.pos, [0, 2.6, 0], [26, 2.4, 24], s === "MIA-11" ? 0 : 8, 0.14, 4);
       // braises de cigarettes dans le noir
       PLACES.miami.forEach((q, i) => { if (i % 13 === 0) { const b = 0.5 + 0.5 * Math.sin(T * 1.3 + i); if (Math.hypot(q.p[0] - C.pos[0], q.p[2] - C.pos[2]) > 3) sp(L, [q.p[0] + Math.sin(q.ry) * 0.42 + 0.1, q.p[1] + 1.14, q.p[2] + Math.cos(q.ry) * 0.42], [0.06, 0.06, 0.06], "#FF7A2E", "lum", undefined, null, 0.7 + 1.5 * b); } });
       cloche(L, CLOCHE, T, [k.cloche1, k.cloche7], PI / 2);
       if (grave) { seau(L, [-1.95, S, -2.3], T); bouteille(L, [-2.35, S, -1.95]); if (s === "MIA-14") for (let i = 0; i < 3; i++) { const u = (T * 0.9 + i * 0.37) % 1; sp(L, [-2.4 + 0.1 * i, S + 0.8 - 0.8 * u * u, -2.3], [0.045, 0.06, 0.045], "#CFE8F8", "lisse"); } }
-      if (s === "MIA-11") k.rounds.forEach((r, i) => { const fin = i < 2 ? k.rounds[i + 1] : 1e9; if (T >= r - 0.06 && T < fin - 0.06) { const u = T - r + 0.06, e = 2.7 * (1 + 0.5 * Math.exp(-u / 0.07)); pq(L, [0, S + 0.02, 0], [e, e], texLumiere(String(i + 1)), { r: [-PI / 2, 0, 0], alpha: true, brut: 1.15 }); } });
+      if (s === "MIA-11") k.rounds.forEach((r, i) => { const fin = i < 2 ? k.rounds[i + 1] : 1e9; if (T >= r - 0.06 && T < fin - 0.06) { const u = T - r + 0.06, e = 3.5 * (1 + 0.5 * Math.exp(-u / 0.07)); pq(L, [0, S + 0.02, 0], [e, e], texLumiere(String(i + 1)), { r: [-PI / 2, 0, 0], alpha: true, brut: 1.15 }); } });
       if (s === "MIA-12") panneau(L, [0.75, 0, 4.75], PI + 0.16, [1.25, 1.37], texRound("7"), S + 2.75, { lum: 0.9 });
       if (s === "MIA-07") {
         // un spectateur passe devant l'affiche
-        const u = mel(-2.3, 2.1, (T - a) / 1.7), p = devant(C, u, -0.62, 1.9, 16 / 9), M = tr(null, p, [0, Math.atan2(C.pos[0] - p[0], C.pos[2] - p[2]) + PI / 2, 0], 0.62);
+        const u = mel(-1.1, 2.6, (T - a) / 0.95), p = devant(C, u, -0.75, 2.3, 16 / 9), M = tr(null, p, [0, Math.atan2(C.pos[0] - p[0], C.pos[2] - p[2]) + PI / 2, 0], 0.62);
         bx(L, [0, -0.75, 0], [0.7, 1.4, 1.0], "#14161C", "tissu", undefined, M, undefined, false); bx(L, [0, 0.36, 0], [0.8, 0.8, 0.8], "#3A2A20", "peau", undefined, M, undefined, false); bx(L, [0, 0.78, 0], [1.3, 0.08, 1.3], "#181410", "tissu", undefined, M, undefined, false); bx(L, [0, 1.0, 0], [0.86, 0.42, 0.86], "#181410", "tissu", undefined, M, undefined, false);
       }
       if (joie) {
@@ -146,8 +151,8 @@ export const LIEU: LieuAtelier = {
     if (ou === "miami") {
       const grave = s === "MIA-13" || s === "MIA-14" || s === "MIA-15", joie = s === "MIA-16" || s === "MIA-17" || s === "MIA-18" ? 1 : 0;
       return {
-        ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#04060A", mil: "#070A12", hor: "#0B101A", nuages: 0, nuit: 0, halo: 0 }, envI: 0.35, hemi: grave ? ["#5A7AA8", "#1A1A26", 0.42] : ["#5A6A8A", "#2A221A", 0.42 + 0.35 * joie],
-        soleil: { dir: [0.16, 1, 0.24], c: grave ? "#E4EEFF" : "#FFE8C2", i: grave ? 1.35 : 1.7 + 0.3 * joie, ombre: 0.8, zone: 10 }, appoint: [grave ? "#C8DAFF" : "#FFE2C4", 0.17],
+        ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#04060A", mil: "#070A12", hor: "#0B101A", nuages: 0, nuit: 0, halo: 0 }, envI: 0.35, hemi: grave ? ["#7A96C4", "#2A2A3A", 0.62] : ["#8A94AC", "#4A3A2C", 0.66 + 0.25 * joie],
+        soleil: { dir: [0.16, 1, 0.24], c: grave ? "#E4EEFF" : "#FFE8C2", i: grave ? 1.35 : 1.7 + 0.3 * joie, ombre: 0.8, zone: 10 }, appoint: [grave ? "#D2E0FF" : "#FFE2C4", 0.36],
         lampes: [{ p: [0, 8.4, 0], c: grave ? "#DCE8FF" : "#FFE6BC", i: grave ? 46 : 74, dd: 17 }, { p: [AFFICHE[0] - 0.95, 4.5, AFFICHE[2] + 0.95], c: "#FFD9A0", i: 9, dd: 7 }, { p: [-9, 4, 9], c: "#3A6AB0", i: 26 + 60 * joie, dd: 18 }, { p: [9, 4, 8], c: "#B0563A", i: 20 + 60 * joie, dd: 18 }],
       };
     }

@@ -20,13 +20,13 @@ export function texAffiche(): THREE.CanvasTexture {
     for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8; c.beginPath(); c.moveTo(w / 2, 520); c.lineTo(w / 2 + Math.cos(a) * 900, 520 + Math.sin(a) * 900); c.lineTo(w / 2 + Math.cos(a + 0.19) * 900, 520 + Math.sin(a + 0.19) * 900); c.fill(); }
     c.fillStyle = "#8E1E22"; c.fillRect(0, 0, w, 150);
     ecrire(c, "BOXE", w / 2, 82, w * 0.8, 128, "#FBEFD0");
-    ecrire(c, "TITRE MONDIAL DES LOURDS", w / 2, 190, w * 0.86, 46, "#2A1614");
-    silhouette(c, 196, 560, 1.75, 1, "#4A2E22", "#8E1E22", "#F4EEDC");
-    silhouette(c, 528, 560, 1.6, -1, "#7A4A30", "#C8262E", "#FFFFFF");
-    ecrire(c, "LISTON", 196, 742, 310, 74, "#1C1210"); ecrire(c, "CLAY", 534, 742, 260, 74, "#1C1210");
-    ecrire(c, "–", w / 2 + 4, 740, 60, 70, "#1C1210");
-    c.fillStyle = "#1E1412"; c.fillRect(0, 800, w, 180);
-    ecrire(c, "25 FÉVRIER 1964", w / 2, 856, w * 0.88, 82, "#FFD86A"); ecrire(c, "MIAMI", w / 2, 932, w * 0.7, 72, "#FBEFD0");
+    c.fillStyle = "#1E1412"; c.fillRect(0, 150, w, 178);
+    ecrire(c, "25 FÉVRIER 1964", w / 2, 206, w * 0.9, 84, "#FFD86A"); ecrire(c, "MIAMI", w / 2, 284, w * 0.7, 70, "#FBEFD0");
+    silhouette(c, 196, 640, 1.62, 1, "#4A2E22", "#8E1E22", "#F4EEDC");
+    silhouette(c, 528, 640, 1.5, -1, "#7A4A30", "#C8262E", "#FFFFFF");
+    ecrire(c, "LISTON", 196, 826, 310, 78, "#1C1210"); ecrire(c, "CLAY", 534, 826, 260, 78, "#1C1210"); ecrire(c, "–", w / 2 + 4, 824, 60, 70, "#1C1210");
+    c.fillStyle = "#8E1E22"; c.fillRect(0, 884, w, 96);
+    ecrire(c, "TITRE MONDIAL DES LOURDS", w / 2, 934, w * 0.86, 48, "#FBEFD0");
     user(c, w, h, 41, 0.8);
   });
 }

@@ -40,7 +40,7 @@ export const poingLeve = (d: Donnees, T: number) => mel(0.25, 1, k01(T, M1(d, 14
 
 function naissance(d: Donnees, T: number): ActeurM[] {
   if (T < cut(d, 1, 4)) { // janvier : le père fait les cent pas sur la véranda
-    const m = suit(trajet([[2.9, -5.5], [-1.2, -5.5]], cut(d, 1, 0) - 0.2, 1.75), T, 1, () => VERANDA, { g: 1 });
+    const m = suit(trajet([[2.9, -5.85], [-1.2, -5.85]], cut(d, 1, 0) - 0.2, 1.75), T, 1, () => VERANDA, { g: 1 });
     return [acteur("pere", m.p, m.ry, 1, m.pose, { ...QUI.pere, tenue: "manteau", haut: "#5A4A3E", c2: "#3E332B", acc: ["chapeau"], c3: "#3A2E26" }, F("normal", "inquiet", "ferme"))];
   }
   const pm: V3 = [-0.95, 0, -1.46], b: V3 = BEBE, h = poingLeve(d, T), ombre = T > cut(d, 1, 18), reg: V3 = [b[0] - 0.4, b[1] + 0.2, b[2] + 0.1];
@@ -54,7 +54,7 @@ function naissance(d: Donnees, T: number): ActeurM[] {
 
 function separation(d: Donnees, T: number): ActeurM[] {
   if (T < cut(d, 1, 34)) { // il grandit : tout petit derrière le kiosque, plus grand quand il en ressort
-    const j = trajet([[-5.4, -2.0], [5.0, -2.0]], cut(d, 1, 27) - 0.35, 4.3), petit = T < j.t0 + 0.32 + (5.4 - 0.45 - 0.7) / 4.3, e = petit ? 0.44 : 0.62;
+    const j = trajet([[-5.4, -2.15], [5.0, -2.15]], cut(d, 1, 27) - 0.35, 4.3), petit = T < j.t0 + 0.32 + (5.4 - 0.45 - 0.7) / 4.3, e = petit ? 0.44 : 0.62;
     const m = suit(j, T, e, () => S, { haut: { bg: [-0.2 + 0.2 * Math.sin(T * 7), 1.25 + 0.2 * Math.sin(T * 7), -0.1], bd: [-0.2 - 0.2 * Math.sin(T * 7), 1.25 - 0.2 * Math.sin(T * 7), -0.1] } });
     return [acteur(petit ? "tout-petit" : "ali", m.p, m.ry, e, m.pose, petit ? QUI.petit : ALI.enfant, F("joie", "haut", "rire", [0, 0], ["joues"])),
       tient("mere", [2.6, VERANDA, -5.4], -0.35, 0.97, QUI.mere, F("joie", "doux", "sourire", [0, 0], ["cils"]), T, { regard: m.p, bg: [-2.5 + 0.25 * Math.sin(T * 8), 0.3, -0.3] })];
@@ -127,7 +127,7 @@ function policier(d: Donnees, T: number): ActeurM[] {
   // la porte de la salle s'ouvre
   const m = suit(trajet([[21.0, -0.7], [21.25, -2.55]], ouvre + 0.35, 1.7, { ry0: PI - 0.1, ryFin: PI }), T, EN, () => S), pj: V3 = [23.15, S, SALLE_Z + 1.35], r = -2.35;
   return [acteur("ali", m.p, m.ry, EN, { ...m.pose, tete: [0.1, -0.16, 0] }, ALI.enfant, F("grand", "haut", "o")),
-    acteur("joe", pj, r, 1, plante(pj, r, 1, { ...debout(T, 4), torse: 0.08, tete: regarde(pj, r, 1, [m.p[0], 1.6, m.p[2]], 1), bd: G.hanche(), bg: mixM([-0.2, 0.1, -0.3], [-1.15, 0.35, -0.3], k01(T, ouvre - 0.1, ouvre + 0.35)) }), QUI.policier, F("joie", "doux", "sourire"))];
+    acteur("joe", pj, r, 1, plante(pj, r, 1, { ...debout(T, 4), torse: 0.08, tete: regarde(pj, r, 1, [m.p[0], 1.6, m.p[2]], 1), bd: G.hanche(), bg: mixM([-0.2, 0.1, -0.3], [-1.15, 0.35, -0.3], k01(T, ouvre - 0.1, ouvre + 0.35)) }), QUI.policier, F("joie", "doux", "sourire"), { etat: { saisit: ["porte"] } })];
 }
 /** Les gamins de la salle : sac, corde à sauter, mini-ring, pattes d'ours. */
 export const FRAPPES = (T: number, g: number, pas = 0.62) => { const n = Math.floor(T / pas + g), u = T / pas + g - n; return { n, u, k: Math.max(0, Math.sin(PI * Math.min(1, u * 1.9))) * (u < 0.53 ? 1 : 0) }; };
@@ -212,7 +212,7 @@ function ecole(d: Donnees, T: number): ActeurM[] {
     const z = zCouloir(d, T), p: V3 = [0.25 * Math.sin((T - 81) * 3), 0, z], ali = boxeur(T, { id: "ali", p, ry: 0.1 * Math.sin(T * 3), ech: JE, style: QUI.lyceen, face: F("plisse", "haut", "sourire"), garde: 0.5 }, COUPS_COULOIR(d));
     const a = cut(d, 1, 186), E: ActeurM[] = [ali];
     const st = (id: string, q: V3, ry: number, g: number, o: Parameters<typeof tient>[7] = {}) => E.push(tient(id, q, ry, 0.94, eleve(g), F("grand", "haut", "sourire"), T, { regard: [p[0], 2.1, p[2]], g, ...o }));
-    st("fille1", [-1.82, 0, -7.4], PI / 2 - 0.2, 3, { bg: G.croise(), bd: G.croise(), plus: (L, sq) => bx(L, [0, 0.55, 0.42], [0.62, 0.5, 0.18], "#8A3A3A", "papier", undefined, sq.torse, undefined, false) }); st("gars1", [1.85, 0, -5.2], -PI / 2 + 0.2, 2, { torse: -0.06 - 0.08 * k01(T, a + 1, a + 1.4), bg: [-0.9 * k01(T, a + 1, a + 1.3), 0.3, -0.7] }); st("fille2", [-1.85, 0, -3.0], PI / 2 + 0.3, 4); st("gars2", [1.85, 0, -9.8], -PI / 2 - 0.3, 5); st("gars3", [1.8, 0, -1.4], -PI / 2 - 0.5, 0, { bd: [-2.5 + 0.2 * Math.sin(T * 9), 0.2, -0.3] });
+    st("fille1", [-1.82, 0, -7.4], PI / 2 - 0.2, 3, { bg: G.croise(), bd: G.croise(), plus: (L, sq) => bx(L, [0, 0.55, 0.42], [0.62, 0.5, 0.18], "#8A3A3A", "papier", undefined, sq.torse, undefined, false) }); st("gars1", [1.7, 0, -5.2], -PI / 2 + 0.2, 2, { torse: -0.02 - 0.05 * k01(T, a + 1, a + 1.4), bg: [-0.9 * k01(T, a + 1, a + 1.3), 0.3, -0.7] }); st("fille2", [-1.85, 0, -3.0], PI / 2 + 0.3, 4); st("gars2", [1.85, 0, -9.8], -PI / 2 - 0.3, 5); st("gars3", [1.8, 0, -1.4], -PI / 2 - 0.5, 0, { bd: [-2.5 + 0.2 * Math.sin(T * 9), 0.2, -0.3] });
     return E;
   }
   if (T < cut(d, 1, 224)) return leConseil(d, T);
@@ -221,7 +221,7 @@ function ecole(d: Donnees, T: number): ActeurM[] {
   if (T < b) { const co: Coup[] = [0, 1, 2, 3].map((i) => ({ t: a + 0.3 + i * 0.3, de: "ali", vers: "ombre", cote: i % 2 ? "d" : "g", genre: i === 2 ? "crochet" : "direct", rate: true, force: 0.8 })); return [boxeur(T, { id: "ali", p: [0.2 * Math.sin(T * 2.6), 0, -9.5 - 2.5 * (T - a)], ry: PI + 0.12 * Math.sin(T * 2.6), ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co), ...temoins(T, -9.5 - 2.5 * (T - a))]; }
   const j = trajet([[0, -13.5], [0, -27.6]], b - 0.3, 5.6), saut = M1(d, 230), m = suit(j, T, JE), B = bond(T, saut + 0.05, 0.95), air = B.enLair, kk = k01(T, saut - 0.02, saut + 0.15) * (1 - k01(T, B.t1 + 0.4, B.t1 + 0.8));
   const ps: Pose = air ? { ...m.pose, jg: [-0.9, 0.05, 1.3], jd: [0.4, 0.05, 0.7], pg: 0.3, pd: 0.5 } : m.pose;
-  return [acteur("ali", [m.p[0], m.p[1] + B.y, m.p[2]], m.ry, JE, { ...ps, bd: mixM(ps.bd, [-2.85, 0.12, -0.1], kk), bg: mixM(ps.bg, [-0.7, 0.1, -1.8], kk) }, QUI.lyceen, F("joie", "haut", "rire"), { etat: { enLair: T > saut - 0.05 && T < B.t1 + 0.1 } })];
+  return [acteur("ali", [m.p[0], m.p[1] + B.y, m.p[2]], m.ry, JE, { ...ps, bd: mixM(ps.bd, [-2.85, 0.12, -0.1], kk), bg: mixM(ps.bg, [-0.7, 0.1, -1.8], kk) }, QUI.lyceen, F("joie", "haut", "rire"), { etat: { enLair: T > saut - 0.05 && T < B.t1 + 0.1, glisse: T >= B.t1 && T < B.t1 + 0.6 } })];
 }
 const temoins = (T: number, z: number): ActeurM[] => [tient("fille2", [-1.85, 0, -7.0], PI / 2 + 0.5, 0.94, eleve(4), F("joie", "haut", "sourire"), T, { regard: [0, 2, z], g: 1, bg: G.croise(), bd: G.croise() }), tient("gars2", [1.85, 0, -9.0], -PI / 2 - 0.5, 0.94, eleve(2), F("joie", "haut", "sourire"), T, { regard: [0, 2, z], g: 4, bg: [-2.4 + 0.25 * Math.sin(T * 8), 0.3, -0.3] })];
 export const DIPLOME = (d: Donnees, T: number): { x: number; z: number; r: number } => { const a = k01(T, M1(d, 204) - 0.15, M1(d, 204) + 0.35), b = k01(T, M1(d, 215) - 0.05, M1(d, 215) + 0.55); return { x: mel(mel(0.75, 2.0, a), -1.95, b), z: mel(mel(0.2, 0.28, a), 0.18, b), r: 0.05 + 0.12 * a - 0.35 * b * (1 - 0.7 * b) }; };
@@ -239,9 +239,9 @@ function leConseil(d: Donnees, T: number): ActeurM[] {
     const b = { ...debout(T, 2), torse: 0.04 + 0.3 * pose0, tete: regarde(p, s, 1, dir ? [3.4, 1.9 - 0.2 * pose0, -0.3] : [D.x, 1.2, D.z], 1), bg: G.croise(), bd: G.croise() } as Pose;
     L.push(acteur("directeur", p, s, 1.0, plante(p, s, 1.0, saisir(p, s, 1.0, b, { g: [-2.62, 1.36, -0.42], d: [-2.62, 1.36, 0.5] }, pose0)), QUI.directeur, leve > 0.5 ? F("normal", "colere", "ferme", [0.1, 0]) : F("normal", "inquiet", "ferme"), { ouv: parle ? bavarde(T, M1(d, 214), M1(d, 217) + 0.3) : 0, etat: { saisit: ["table"] } }));
   } else { // il le regarde par la vitre de la porte
-    const p: V3 = [2.05, 0, -2.75], s = 1.95; L.push(tient("directeur", p, s, 1, QUI.directeur, T > M1(d, 221) ? F("joie", "doux", "sourire") : F("normal", "doux", "doux"), T, { regard: [4.4, 2.3, -5.6], bg: G.hanche(), bd: [-0.1, 0.08, -0.2] }));
+    const p: V3 = [3.5, 0, -3.15], s = PI - 0.1; L.push(tient("directeur", p, s, 1, QUI.directeur, T > M1(d, 221) ? F("joie", "doux", "sourire") : F("normal", "doux", "doux"), T, { regard: [3.6, 2.4, -6.4], bg: G.hanche(), bd: [-0.1, 0.08, -0.2] }));
     const co: Coup[] = [0, 1, 2, 3, 4, 5].map((i) => ({ t: cut(d, 1, 218) + 0.15 + i * 0.27, de: "ali", vers: "ombre", cote: i % 2 ? "d" : "g", genre: i % 3 === 2 ? "crochet" : "direct", rate: true, force: 0.8 }));
-    L.push(boxeur(T, { id: "ali", p: [4.55 + 0.2 * Math.sin(T * 3), 0, -5.9], ry: -0.9, ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co));
+    L.push(boxeur(T, { id: "ali", p: [4.15 + 0.15 * Math.sin(T * 3), 0, -5.5], ry: -2.1, ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co));
   }
   return L;
 }
@@ -251,7 +251,7 @@ const MED: Style = ALI.medaille;
 export const marcheNY = (d: Donnees, T: number) => (T < cut(d, 2, 186) ? suit(trajet([[-8.4, -12], [-8.4, 10]], cut(d, 2, 180) - 1.2, 2.3), T, JE, () => 0.16, { amp: 0.8 }) : suit(trajet([[-8.4, -8.4], [-8.4, 10]], cut(d, 2, 186) - 1.0, 2.2), T, JE, () => 0.16, { amp: 0.9 }));
 function newYork(d: Donnees, T: number): ActeurM[] {
   const m = marcheNY(d, T), a = cut(d, 2, 180), u = Math.sin((T - a) * 1.3), L: ActeurM[] = [acteur("ali", m.p, m.ry, JE, { ...m.pose, tete: [0.3 * u, -0.1, 0] }, MED, F("joie", "haut", "sourire", [0, 0], ["joues"]))];
-  const P: Array<[number, number, number, number]> = [[-10.6, 7, -1, 2.0], [-10.7, 1.5, -1, 1.9], [-10.5, -10, 1, 2.0], [-10.6, -17, 1, 1.8], [-6.35, 12, -1, 2.1], [-6.4, -18, 1, 1.9], [8.6, 4, -1, 2.1], [10.4, -14, 1, 2.0], [9.4, -6, 1, 1.9], [-6.45, -5.5, -1, 1.9]];
+  const P: Array<[number, number, number, number]> = [[-10.0, 7, -1, 2.0], [-9.95, 2.2, -1, 1.8], [-11.25, -8, 1, 1.9], [-11.25, -14, 1, 1.8], [-7.3, 13, -1, 2.1], [-11.25, -21, 1, 1.8], [8.6, 4, -1, 2.1], [10.4, -14, 1, 2.0], [9.4, -6, 1, 1.9], [-7.1, -9.5, -1, 1.9]];
   P.forEach(([x, z, s, v], i) => { const q = suit(trajet([[x, z], [x, z + s * 24]], a - 1.5, v), T, 0.94 + 0.03 * (i % 4), () => 0.16, { g: i, regard: Math.abs(z + s * v * (T - a) - m.p[2]) < 6 && x < 0 ? [m.p[0], 1.9, m.p[2]] : undefined }); L.push(acteur(`passant${i}`, q.p, q.ry, 0.94 + 0.03 * (i % 4), q.pose, passant(i * 3 + 5), F("normal", "haut", i % 2 ? "sourire" : "doux"), { figurant: true })); });
   return L;
 }
@@ -259,7 +259,7 @@ export const voitureDefile = (d: Donnees, T: number): V3 => [0, 0, -5.2 + 1.5 * 
 function leDefile(d: Donnees, T: number): ActeurM[] {
   const v = voitureDefile(d, T), pa: V3 = [0, 1.06, v[2] - 1.86], w = Math.sin(T * 6), a = pose("ali", pa, 0, JE, 0.5, MED, F("joie", "haut", "rire", [0, 0], ["joues"]), T);
   const pc: V3 = [0.6, 0.7, v[2] - 0.15], c = pose("chauffeur", pc, 0, 0.98, 0.46, { ...passant(9), peau: "#8A5838", tenue: "costume", haut: "#3A3A44", acc: ["chapeau"], coupe: "court" }, F("joie", "doux", "sourire"), T);
-  return [acteur("ali", pa, 0, JE, { ...a.pose, torse: 0.0, tete: [0.35 * Math.sin(T * 1.6), -0.12, 0], bg: [-2.75 + 0.12 * w, 0.34, -0.25], bd: [-2.65 - 0.2 * w, 0.4 + 0.12 * w, -0.3] }, MED, a.face, { posture: "assis", ouv: crie(T, 1), etat: { enLair: true, glisse: true, saisit: ["arriere de la voiture"] } }), acteur("chauffeur", pc, 0, 0.98, saisir(pc, 0, 0.98, c.pose, { g: [pc[0] + 0.24, 1.75, pc[2] + 0.72], d: [pc[0] - 0.24, 1.75, pc[2] + 0.72] }), c.style, c.face, { posture: "assis", etat: { enLair: true, glisse: true } })];
+  return [acteur("ali", pa, 0, JE, { ...a.pose, torse: 0.0, tete: [0.35 * Math.sin(T * 1.6), -0.12, 0], bg: [-2.75 + 0.12 * w, 0.34, -0.25], bd: [-2.65 - 0.2 * w, 0.4 + 0.12 * w, -0.3] }, MED, a.face, { posture: "assis", ouv: crie(T, 1), etat: { enLair: true, glisse: true, saisit: ["arriere de la voiture"] } }), acteur("chauffeur", pc, 0, 0.98, saisir(pc, 0, 0.98, c.pose, { g: [pc[0] + 0.24, 1.75, pc[2] + 0.72], d: [pc[0] - 0.24, 1.75, pc[2] + 0.72] }), c.style, c.face, { posture: "assis", figurant: true, etat: { enLair: true, glisse: true, saisit: ["voiture"] } })];
 }
 export const ENTREE: V3 = [2.85, 0, 2.55], SERVEUR: V3 = [2.95, 0, 0.72], DEHORS: V3 = [-1.9, 0, 6.75];
 function leRestaurant(d: Donnees, T: number): ActeurM[] {
@@ -292,19 +292,19 @@ function leRestaurant(d: Donnees, T: number): ActeurM[] {
 // ------------------------------------------------------------------ 2005 : le centre
 function leCentre(d: Donnees, T: number): ActeurM[] {
   const a = cut(d, 6, 130), b = cut(d, 6, 138), v = cut(d, 6, 145), u = cut(d, 6, 153), w = cut(d, 6, 161), J: Style[] = [QUI.fille, QUI.gars, QUI.ado, passant(3, false), passant(8, false), passant(17, false), passant(23, false)];
-  if (T < b) return [[-7.5, 13, 0.3, 11.5], [-9.4, 14.6, 0.3, 11.5], [-6.2, 15.6, 1.4, 9.5], [10.6, 10.8, 3.4, 5.5], [12.4, 9.6, 4.2, 4.0], [3.2, 16.2, 2.2, 6.2]].map(([x, z, x1, z1], i) => { const e = i < 3 ? 0.86 : 1, m = suit(trajet([[x, z], [x1, Math.min(z1, z - 3)]] as P2[], a - 0.8 + 0.1 * i, i < 3 ? 2.7 : 2.0), T, e); return acteur(`v${i}`, m.p, m.ry, e, { ...m.pose, tete: [0, -0.1, 0] }, J[i], F("joie", "haut", "sourire"), { figurant: i > 2 }); });
+  if (T < b) return [[-7.5, 13, 0.0, 10.5], [-9.4, 14.8, -1.2, 11.9], [-5.4, 16.0, 1.9, 11.5], [10.6, 10.8, 3.4, 5.5], [12.4, 9.6, 4.2, 4.0], [3.2, 16.2, 2.2, 6.2]].map(([x, z, x1, z1], i) => { const e = i < 3 ? 0.86 : 1, m = suit(trajet([[x, z], [x1, Math.min(z1, z - 3)]] as P2[], a - 0.8 + 0.1 * i, i < 3 ? 2.7 : 2.0), T, e); return acteur(`v${i}`, m.p, m.ry, e, { ...m.pose, tete: [0, -0.1, 0] }, J[i], F("joie", "haut", "sourire"), { figurant: i > 2 }); });
   if (T < v) { // il ouvre son centre, dignement, à côté de sa femme
     const p: V3 = [2.0, 0, 0.35], f: V3 = [3.5, 0, 0.45], k = k01(T, b + 0.35, b + 0.7), tr0 = 0.012 * Math.sin(T * 17), L: ActeurM[] = [
       acteur("ali", p, 0, 1.02, plante(p, 0, 1.02, { ...debout(T, 1), torse: 0.05, tete: [0.08, 0.02 - 0.06 * k, 0], bg: [-0.12, 0.1, -0.2], bd: [-0.85 + tr0, -0.05 + tr0, -1.15 + tr0] }), ALI.age, F("normal", "doux", "sourire", [0, 0], ["rides"]), { etat: { touche: ["femme"] } }),
-      acteur("femme", f, -0.35, 0.95, plante(f, -0.35, 0.95, saisir(f, -0.35, 0.95, { ...debout(T, 3), tete: [-0.5, 0, 0] }, { d: [2.78, 1.62, 0.5] })), { peau: "#A9714A", poil: "#2A1E1A", coupe: "carre", tenue: "veste", haut: "#F2EAD8", bas: "#F2EAD8", pied: "#8A6A4A", c2: "#E8DCC4", jupe: "#F2EAD8" }, F("joie", "doux", "sourire", [0, 0], ["cils"]), { etat: { touche: ["ali"] } })];
-    [[-1.0, 0.9, 0.7], [-2.5, 0.3, 0.8], [-2.2, 2.2, 0.8], [5.6, 0.7, -0.8], [6.9, 1.9, -0.9]].forEach(([x, z, r], i) => { const c = Math.sin(T * 13 + i) * 0.1; L.push(tient(`v${i}`, [x, 0, z], r, i < 3 ? 0.84 : 1, J[i], F("joie", "haut", "rire", [0, 0], ["joues"]), T, { regard: [p[0], 2.2, p[2]], bg: [-1.25, -0.42 + c, -0.85], bd: [-1.25, -0.42 + c, -0.85], ouv: crie(T, i) })); });
+      acteur("femme", f, -0.35, 0.95, plante(f, -0.35, 0.95, saisir(f, -0.35, 0.95, { ...debout(T, 3), tete: [-0.5, 0, 0] }, { d: [2.9, 1.62, 0.52] })), { peau: "#A9714A", poil: "#2A1E1A", coupe: "carre", tenue: "veste", haut: "#F2EAD8", bas: "#F2EAD8", pied: "#8A6A4A", c2: "#E8DCC4", jupe: "#F2EAD8" }, F("joie", "doux", "sourire", [0, 0], ["cils"]), { etat: { touche: ["ali"] } })];
+    [[-1.0, 0.9, 0.7], [-2.5, 0.3, 0.8], [-2.2, 2.2, 0.8], [5.2, 1.5, -0.9], [6.9, 1.9, -0.9]].forEach(([x, z, r], i) => { const c = Math.sin(T * 13 + i) * 0.1; L.push(tient(`v${i}`, [x, 0, z], r, i < 3 ? 0.84 : 1, J[i], F("joie", "haut", "rire", [0, 0], ["joues"]), T, { regard: [p[0], 2.2, p[2]], bg: [-1.25, -0.42 + c, -0.85], bd: [-1.25, -0.42 + c, -0.85], ouv: crie(T, i) })); });
     return L;
   }
   // le hall : les jeunes entrent, lèvent les yeux, l'une d'eux se met en garde
-  const X = [-0.2, 1.6, -2.0, 3.3], L: ActeurM[] = [], e = [0.8, 0.88, 0.92, 0.84], ST = [QUI.fille, QUI.gars, QUI.ado, passant(29, false)], fin = T >= w;
+  const X = [0.25, 1.75, -1.25, 3.2], L: ActeurM[] = [], e = [0.8, 0.88, 0.92, 0.84], ST = [QUI.fille, QUI.gars, QUI.ado, passant(29, false)], fin = T >= w;
   for (let i = 0; i < 4; i++) {
     const t0 = T < u ? v + 0.1 : u - 0.8, m = suit(trajet([[X[i], 9.8 + 0.7 * (i % 2)], [X[i], i === 0 ? 0.2 : 1.8 + 0.9 * (i % 2)]], T < u ? v - 0.5 + 0.15 * i : u - 1.6 + 0.12 * i, T < u ? 1.6 : 2.1, { ryFin: PI }), T, e[i]); void t0;
-    const p: V3 = fin ? [X[i] * 1.12, 0, i === 0 ? -0.8 : 0.6 + 0.8 * (i % 2)] : m.p, k = fin ? k01(T, M6(d, 163) - 0.1 + (i ? 0.5 : 0), M6(d, 163) + 0.4 + (i ? 0.5 : 0)) : 0, g0 = garde(T, i, 0.5), hv = victoire(T, i);
+    const p: V3 = fin ? [X[i] * 1.2, 0, i === 0 ? -0.8 : 0.6 + 0.8 * (i % 2)] : m.p, k = fin ? k01(T, M6(d, 163) - 0.1 + (i ? 0.5 : 0), M6(d, 163) + 0.4 + (i ? 0.5 : 0)) : 0, g0 = garde(T, i, 0.5), hv = victoire(T, i);
     const ps: Pose = fin ? plante(p, PI, e[i], { ...debout(T, i), tete: [0, -0.32, 0], bg: i === 0 ? mixM(g0.bg, hv.bg, k) : mixM([-0.05, 0.08, -0.1], hv.bg, i === 2 ? k : 0), bd: i === 0 ? mixM(g0.bd, hv.bd, k) : mixM([-0.05, 0.08, -0.1], hv.bd, i === 2 ? k : 0) }) : { ...m.pose, tete: [0.1 * Math.sin(T + i), -0.3 * k01(T, u, u + 0.6), 0] };
     L.push(acteur(`j${i}`, p, fin ? PI : m.ry, e[i], ps, ST[i], T > u + 0.6 ? F("grand", "haut", i % 2 ? "sourire" : "o") : F("joie", "doux", "sourire")));
   }
@@ -323,11 +323,12 @@ export function corbillard(d: Donnees, T: number): number {
   if (T < c(218)) return -47 + 2.4 * (T - c(215));
   return 16.8 + 2.3 * (T - c(218));
 }
+export const X_FOULE = (i: number) => -5.5 + i * 1.95;
 const FACES = [F("ferme", "triste", "triste", [0, 0], [], 1), F("joie", "haut", "rire"), F("normal", "triste", "rire", [0, 0], [], 1), F("ferme", "inquiet", "o"), F("grand", "haut", "rire")];
 function leCortege(d: Donnees, T: number): ActeurM[] {
   const L: ActeurM[] = [], j = cut(d, 6, 197), n = cut(d, 6, 202), m = cut(d, 6, 207), ly = cut(d, 6, 215);
   if (T >= j && T < m) for (let i = 0; i < 7; i++) { // premier rang, trottoir nord, face à la chaussée
-    const jet = T < n, x = -4.6 + i * 1.55, e = [1, 0.62, 0.97, 1.03, 0.94, 0.7, 1][i], p: V3 = [x, S, -0.6 - 0.12 * (i % 2)], st = [passant(31, false), QUI.fille, { ...QUI.mere, tenue: "robe" as const, haut: "#3A3A4A", bas: "#3A3A4A" }, passant(37, false), passant(44, false), QUI.gars, { ...QUI.pere, poil: "#C8C4BC", haut: "#F4F0E8" }][i] as Style, t0 = j + 0.28 + 0.12 * ((i * 3) % 5), q = k01(T, t0 - 0.28, t0 - 0.06) * (1 - k01(T, t0 - 0.04, t0 + 0.12)), l = k01(T, t0 - 0.04, t0 + 0.12), w = Math.sin(T * 7 + i * 1.3);
+    const jet = T < n, x = X_FOULE(i), e = [1, 0.62, 0.97, 1.03, 0.94, 0.7, 1][i], p: V3 = [x, S, -0.6 - 0.12 * (i % 2)], st = [passant(31, false), QUI.fille, { ...QUI.mere, tenue: "robe" as const, haut: "#3A3A4A", bas: "#3A3A4A" }, passant(37, false), passant(44, false), QUI.gars, { ...QUI.pere, poil: "#C8C4BC", haut: "#F4F0E8" }][i] as Style, t0 = j + 0.28 + 0.12 * ((i * 3) % 5), q = k01(T, t0 - 0.28, t0 - 0.06) * (1 - k01(T, t0 - 0.04, t0 + 0.12)), l = k01(T, t0 - 0.04, t0 + 0.12), w = Math.sin(T * 7 + i * 1.3);
     const bd: Mb = jet ? mixM(mixM([-0.6, 0.1, -1.0], [0.5, 0.3, -1.6], q), [-1.9, 0.05, -0.15], l) : i % 3 === 2 ? [-0.75, -0.62, -1.75] : [-2.75 + 0.18 * w, 0.2, -0.25], bg: Mb = jet ? [-0.75, -0.2, -1.4] : i % 3 === 0 ? [-2.75 - 0.18 * w, 0.2, -0.25] : [-0.7, -0.4, -1.6];
     L.push(tient(`foule${i}`, p, 0.06 * (3 - i), e, st, jet ? FACES[(i * 2) % 5] : FACES[(i * 2 + 1) % 5], T, { g: i, regard: [jet ? x + 0.6 : corbillard(d, T) + 2, 1.9, 5], bd, bg, torse: jet ? 0.12 * l : 0.05, ouv: jet ? 0 : crie(T, i), plus: jet ? (Q, sq) => { if (l < 0.3) for (let r = 0; r < 3; r++) { const C = paume(sq, "d", [0.05 * (r - 1), -0.05, 0.05]); const o = pt(C, [0, 0, 0]); tube(Q, o, pt(C, [0.05 * (r - 1), -0.35, 0.1]), 0.02, "#3E7A3A"); sp(Q, pt(C, [0.06 * (r - 1), -0.4, 0.12]), [0.15, 0.15, 0.15], ["#D8283A", "#FFFFFF", "#F2B8C8"][r], "tissu"); } } : undefined }));
   }
@@ -343,7 +344,7 @@ function finale(d: Donnees, T: number): ActeurM[] {
   const G1: Style = QUI.gamin, e = EN, e1 = cut(d, 6, 245);
   if (T < e1) {
     const a = cut(d, 6, 227), m = suit(trajet([[9.4, 2.55], [5.4, 2.6], [2.3, 3.1]], a - 0.1, 1.75), T, e), bike = T >= cut(d, 6, 238);
-    if (bike) return [tient("gamin", [-2.6, 0, 2.6], -1.95, e, { ...G1, acc: undefined }, F("grand", "haut", "doux"), T, { regard: [-5.7, 1, 0.3] })];
+    if (bike) return [tient("gamin", [-4.7, 0, -1.75], -0.42, e, { ...G1, acc: undefined }, F("grand", "haut", "doux"), T, { regard: [-5.7, 1, 0.3] })];
     return [acteur("gamin", m.p, m.ry, e, { ...m.pose, tete: [0.45 * Math.sin((T - a) * 1.5), -0.14, 0] }, { ...G1, acc: undefined }, F("grand", "haut", "o"))];
   }
   const f = M6(d, 259), p = FACE_NOUS, r0 = -0.05, leve = k01(T, M6(d, 246), M6(d, 248) + 0.1), g0 = garde(T, 1, 0.55), gd = k01(T, M6(d, 250), M6(d, 252)), v = k01(T, f + 4.6, f + 5.5) * (1 - k01(T, f + 8.3, f + 9.4)), s = victoire(T, 2);

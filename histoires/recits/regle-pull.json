@@ -1,0 +1,247 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "pull",
+  "episode": "regle-pull",
+  "id": "regle-pull",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE REVENDRE UN CADEAU… RÈGLE N°23",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de revendre un cadeau… Règle n°23",
+    "bio": [
+      "J'ai vendu mon pull cinq euros. Il est revenu à pied, dans la neige.",
+      "Dans ma ville, un cadeau, ça s'revend pas… et celui-là, il avait une bonne raison d'revenir."
+    ],
+    "question": "Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+    "rappel": "Règle n°24 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle23",
+      "#InThisTown",
+      "#Cadeau",
+      "#Papa",
+      "#Noel"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai vendu mon pull cinq euros. Il est revenu à pied.",
+      "gardee": true
+    },
+    {
+      "texte": "Y'a un grille-pain qui marche tout seul dans ma rue."
+    },
+    {
+      "texte": "Mon pull a pris l'bus. J'ai retrouvé l'ticket."
+    },
+    {
+      "texte": "Toc toc toc. J'ouvre. C'est un pull."
+    },
+    {
+      "texte": "Ses manches traînaient par terre. J'ai compris trop tard pourquoi."
+    }
+  ],
+  "twist": "Règle n°23 : on ne revend pas un cadeau, sinon il rentre chez toi, à pied. Lou (12 ans, narratrice) a vendu cinq euros le pull de son papa : moche, avec des manches beaucoup trop longues. Papa l'a tricoté sur son bateau, il ne rentre qu'au printemps. Le pull revient dans la neige. Elle le revend à l'autre bout du pays : trois jours après, toc toc toc, il est trempé, un trou au coude, un ticket de bus dans la manche. « Mais pourquoi tu reviens ? T'es même pas à ma taille ! » Alors il lève ses manches, et il les passe autour d'elle : elles font pile le tour. Elles étaient pas ratées. C'était la taille des bras de papa. Depuis, tous les soirs à huit heures, il la serre : l'heure où papa rentrait. Papa ; pas de mère.",
+  "cloture": "Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "pull",
+    "pied",
+    "cadeau",
+    "manches",
+    "bras",
+    "papa",
+    "tour",
+    "ticket",
+    "serre"
+  ],
+  "mots_rouges": [
+    "cinq",
+    "moche",
+    "trempé",
+    "trou",
+    "ratées",
+    "interdit"
+  ],
+  "voix_persos": {
+    "lou": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.07,
+      "stabilite": 0.38,
+      "style": 0.5
+    },
+    "papa": {
+      "voice_id": "DbbNuBL7lf62XwY7arQb",
+      "vitesse": 0.98,
+      "stabilite": 0.42,
+      "style": 0.42
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.02,
+  "prononciation": {
+    "n°23": "numéro-vingt-trois",
+    "n°24": "numéro-vingt-quatre"
+  },
+  "scenes": [
+    {
+      "titre": "À pied",
+      "texte": "J'ai vendu mon pull cinq euros. Il est revenu à pied.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "J'ai vendu mon pull cinq euros. Il est revenu à pied.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°23",
+      "texte": "C'est la règle n°23, dans ma ville. Un cadeau, tu l'revends pas. Sinon, il rentre chez toi. Tout seul. Hier, dans ma rue, y'avait un grille-pain qui marchait dans la neige. Il boudait.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "C'est la règle n°23, dans ma ville. Un cadeau, tu l'revends pas. Sinon, il rentre chez toi. Tout seul. Hier, dans ma rue, y'avait un grille-pain qui marchait dans la neige. Il boudait.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Il était moche",
+      "texte": "Mais moi, ce pull, j'en voulais plus. Il était moche. Mais moche, frère ! Et les manches, elles traînaient par terre.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Mais moi, ce pull, j'en voulais plus. Il était moche. Mais moche, frère ! Et les manches, elles traînaient par terre.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Sur son bateau",
+      "texte": "C'est papa qui l'a tricoté. Sur son bateau. Il rentre qu'au printemps.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "C'est papa qui l'a tricoté. Sur son bateau. Il rentre qu'au printemps.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Plus loin",
+      "texte": "Alors j'l'ai vendu plus loin. À une dame, à l'autre bout du pays. J'me suis dit : là, c'est bon.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Alors j'l'ai vendu plus loin. À une dame, à l'autre bout du pays. J'me suis dit : là, c'est bon.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Toc toc toc",
+      "texte": "Trois jours après. Toc. Toc. Toc.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Trois jours après. Toc. Toc. Toc.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le ticket de bus",
+      "texte": "Il était trempé. Il avait un trou au coude. Et dans sa manche, y'avait un ticket d'bus.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Il était trempé. Il avait un trou au coude. Et dans sa manche, y'avait un ticket d'bus.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Pourquoi tu reviens",
+      "texte": "Mais pourquoi tu reviens ?! T'es même pas à ma taille !",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Mais pourquoi tu reviens ?! T'es même pas à ma taille !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Les manches",
+      "texte": "Et là… il a levé ses manches. Ses manches beaucoup trop longues. Et il les a passées autour de moi.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Et là… il a levé ses manches. Ses manches beaucoup trop longues. Et il les a passées autour de moi.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Pile le tour",
+      "texte": "Elles faisaient pile le tour.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Elles faisaient pile le tour.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Ses bras",
+      "texte": "Elles étaient pas ratées, les manches. C'était la taille des bras d'papa.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Elles étaient pas ratées, les manches. C'était la taille des bras d'papa.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Il serre assez fort",
+      "texte": "Alors, ma grande… il serre assez fort ?",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "Alors, ma grande… il serre assez fort ?",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Huit heures",
+      "texte": "Depuis, tous les soirs, à huit heures, il m'serre. Pile à l'heure où papa rentrait.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Depuis, tous les soirs, à huit heures, il m'serre. Pile à l'heure où papa rentrait.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°24. Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°24. Et toi, c'est quoi l'cadeau moche que t'as gardé ?",
+          "pause_avant": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -112,7 +112,7 @@ export { lire };
 /** Joue de Noé : elle se fend par à-coups dès l'image 0 ; la vérité la referme ; il reste un fil d'or. */
 export function joueNoe(d: Donnees, T: number): { av: number; soude: number; reste: number; lum: number } {
   const e = E(d);
-  const av = lire([[0, 0.54], [0.12, 0.66], [0.32, 0.69], [0.46, 0.8], [0.8, 0.82], [0.98, 0.92], [1.5, 0.93], [e.sursaut + 0.1, 0.94], [e.sursaut + 0.4, 1]], T);
+  const av = lire([[0, 0.74], [0.14, 0.81], [0.36, 0.83], [0.48, 0.9], [0.8, 0.91], [0.98, 0.97], [1.5, 0.98], [e.sursaut + 0.1, 0.94], [e.sursaut + 0.4, 1]], T);
   const soude = borne((T - e.or0) / (e.or1 - e.or0));
   return { av, soude, reste: T > e.c.s9p1 ? 0.5 : mel(1, 0.62, k01(T, e.or1, e.or1 + 0.5)), lum: T < e.c.s2p1 ? 2.7 : 2.2 };
 }

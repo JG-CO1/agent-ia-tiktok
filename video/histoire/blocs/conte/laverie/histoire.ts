@@ -55,7 +55,7 @@ export function projetee(tau: number): { p: V3; vol: number; k: number } {
 
 // ------------------------------------------------------------------ Trajets
 export const PAPI_CLIENT = (d: Donnees) => trajet([[2.0, -2.2], [2.4, -4.6], [2.25, -5.75], [1.8, -6.02]], E(d).prend - 1.9, 2.4, { ryFin: -PI / 2, arrivee: E(d).prend - 0.12 });
-export const CLIENT = (d: Donnees) => trajet([[-1.6, -2.6], [-2.4, -4.7], [-2.2, -5.75], [-1.8, -6.02]], E(d).pose - 3.4, 2.2, { ryFin: 0.75, arrivee: E(d).pose - 1.3 });
+export const CLIENT = (d: Donnees) => trajet([[-1.6, -2.6], [-2.4, -4.7], [-2.3, -5.75], [-1.88, -6.02]], E(d).pose - 3.4, 2.2, { ryFin: 0.55, arrivee: E(d).pose - 1.3 });
 export const PAPI_SOIR = (d: Donnees) => trajet([[1.7, -0.7], [1.3, -3.1], [0.02, -3.72]], t(d, 4, 0) - 0.5, 2.5, { ryFin: PI, arrivee: t(d, 4, 7) - 0.25 });
 export const ZOE_VESTE = (d: Donnees) => trajet([[2.0, 1.8], [2.35, 2.9], [3.42, 3.2]], cut(d, 5, 0) - 0.35, 1.9, { ryFin: PI / 2, arrivee: t(d, 5, 1) + 0.25 });
 export const PAPI_COURT = (d: Donnees) => trajet([[4.95, 4.8], [3.5, 4.35], [2.1, 3.35], [1.82, 1.15]], E(d).rideau - 0.2, 5, { ryFin: PI, arrivee: E(d).arret });

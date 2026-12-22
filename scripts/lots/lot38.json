@@ -1,0 +1,9 @@
+{
+ "lot": 38,
+ "regle": 23,
+ "videos": {
+  "cabine-jumeau": {"n": "88", "dossier": "video_A_cabine", "fichier": "VIDEO_A_CABINE_JUMEAU.mp4", "lettre": "A", "debutTitre": "J'étais tout seul", "rappel": "Règle n°24 de la ville demain sur la chaîne.", "motsMin": 190},
+  "regle-pull": {"n": "89", "dossier": "video_B_regle_23", "fichier": "VIDEO_B_REGLE_23.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°24 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 200, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°24."},
+  "humour-compliments": {"n": "90", "dossier": "video_C_compliments", "fichier": "VIDEO_C_COMPLIMENTS.mp4", "lettre": "C", "debutTitre": "Dans ma ville, ", "rappel": "", "motsMin": 160}
+ }
+}
