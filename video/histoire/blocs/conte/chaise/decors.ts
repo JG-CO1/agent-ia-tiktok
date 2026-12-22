@@ -471,9 +471,9 @@ export function anime(d: DonneesC, T: number, cam: V3, look: V3, sc: Scene, mini
     cy(L, [x, y + 0.41, z], [0.37, 0.03, 0.37], c, "lisse");
     bx(L, [x + 0.19, y + 0.3, z + 0.08], [0.06, 0.2, 0.06], c, "lisse");
   };
-  if (nuitPeinture(d, T) && T + 0.02 >= e.repeintP) pot(25.3, -6.75, "#8E5528");
+  if (nuitPeinture(d, T) && T + 1e-6 >= e.repeintP) pot(25.3, -6.75, "#8E5528");
   if (per === "clair") pot(24.95, -6.5, "#1668F2");
-  if (per === "matin" && T > e.s3 - 0.1 && T + 0.02 < e.ilYP) pot(-0.1, 1.75, "#1668F2", Y_RUE);
+  if (per === "matin" && T > e.s3 - 0.1 && T + 1e-6 < e.ilYP) pot(-0.1, 1.75, "#1668F2", Y_RUE);
   // Noël chez le facteur : sapin, photos de chaque année, bûche
   const mf = MAISONS[FACT];
   if (per === "noel" || T > e.s3) {

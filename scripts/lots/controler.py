@@ -4,6 +4,7 @@ affiche les résultats en JSON et écrit deux planches (24 images réparties ; 1
 import json, math, re, subprocess, sys
 from pathlib import Path
 import numpy as np
+from flashs import coupes as coupes_prevues, flashs, lire
 
 lot, id_ = sys.argv[1], sys.argv[2]
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,7 @@ plans = [(g[0], float(g[1]), float(g[2])) for g in re.findall(r"^(s\d+p\d+)\s+([
 coupes = [float(x) for x in re.findall(r"lavfi\.scd\.time: ([\d.]+)", e)]
 R["plans"] = len(plans)
 R["coupes_vues"] = f"{sum(any(abs(c - q[1]) < 0.1 for c in coupes) for q in plans[1:])}/{len(plans) - 1}"
+R["images_flash"] = [q[0] for q in flashs(lire(F), coupes_prevues(id_))]  # doit être vide, sinon flashs.py --reparer
 R["coupes_hors_plan"] = [c for c in coupes if not any(abs(c - q[1]) < 0.1 for q in plans)]
 R["plan_le_plus_long"] = max(plans, key=lambda q: q[2])
 

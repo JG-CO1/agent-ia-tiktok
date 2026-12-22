@@ -67,7 +67,7 @@ export const E = (d: DonneesC): Ev => {
 export type Periode = "matin" | "noel" | "cuisine" | "ecole" | "soir" | "souvenir" | "clair" | "crepuscule";
 export function periode(d: DonneesC, T: number): Periode {
   const e = E(d);
-  const x = T + 0.02;
+  const x = T + 1e-6;
   if (x < e.noelP) return "matin";
   if (x < e.s3) return "noel";
   if (x < e.s4) return "matin";
@@ -80,7 +80,7 @@ export function periode(d: DonneesC, T: number): Periode {
   return "crepuscule";
 }
 /** S8 : la nuit du souvenir où Basile repeint la chaise (l'enfant dort). */
-export const nuitPeinture = (d: DonneesC, T: number) => T + 0.02 >= E(d).s8 && T + 0.02 < E(d).pourP8;
+export const nuitPeinture = (d: DonneesC, T: number) => T + 1e-6 >= E(d).s8 && T + 1e-6 < E(d).pourP8;
 /** Noël affiché (0 à 9) : le premier reste un instant, puis ils défilent. */
 export function noel(d: DonneesC, T: number): number {
   const e = E(d);
@@ -132,7 +132,7 @@ export function chute(d: DonneesC, T: number): ChaiseS {
   // petit rebond après le choc
   const reb = v > 0 && v < 0.5 ? 0.16 * Math.abs(Math.sin((v / 0.25) * PI)) * Math.exp(-v / 0.16) : 0;
   const ry = mel(CS.ry, -PI + 0.42, lisse(u));
-  return { id: "sacha", p: [CS.x + 0.55 * rec, 0.02 * u, CS.z - 0.15 * rec], ry, rx: a + reb, c: "marron", etoile: true, eclat: T < e.choc ? 0 : T + 0.02 < e.bleuP ? -1 : T < e.s7 ? 1 : mel(1, 3, k01(T, e.s7 + 0.1, e.assisP - 0.1)) };
+  return { id: "sacha", p: [CS.x + 0.55 * rec, 0.02 * u, CS.z - 0.15 * rec], ry, rx: a + reb, c: "marron", etoile: true, eclat: T < e.choc ? 0 : T + 1e-6 < e.bleuP ? -1 : T < e.s7 ? 1 : mel(1, 3, k01(T, e.s7 + 0.1, e.assisP - 0.1)) };
 }
 /** L'éclat de peinture qui vole (ralenti), rebondit et se pose : position, rotation, ou null. */
 export function eclatVol(d: DonneesC, T: number): { p: V3; r: V3 } | null {
@@ -255,7 +255,7 @@ function souvenirScene(d: DonneesC, sc: Scene, T: number): void {
     // l'enfant dort dans le fauteuil ; Basile le regarde (S8a), puis repeint la chaise bleue en marron (S8b)
     const dort: Act = act("petit", "petit", [FAUTEUIL.x, 0.28, FAUTEUIL.z + 0.1], FAUTEUIL.ry, ECH.petit, { ...surChaise(T * 0.7, 0.4, ECH.petit), torse: -0.12, roulis: -0.1, tete: [0.1, 0.2, 0.35] }, F("ferme", "doux", "doux", [0, 0], ["joues"]), { ferme: true, bonnet: false });
     sc.acts.push(dort);
-    if (T + 0.02 < e.repeintP) {
+    if (T + 1e-6 < e.repeintP) {
       const c = CHAISE_NUIT;
       sc.chaises.push({ id: "sacha", p: vS(c), ry: c.ry, c: "bleu", etoile: true, lueur: 0.6 });
       sc.acts.push(basile([23.3, 0, -12.1], -0.6, { ...tete(debout(T), -0.6, 0.2), bg: [0.05, 0.1, -0.25], bd: [-0.1, 0.08, -0.25] }, FB({ yeux: "bas", sourcils: "doux", bouche: "doux" }), { jeune: true }));
@@ -292,7 +292,7 @@ function soirScene(d: DonneesC, sc: Scene, T: number): void {
   const e = E(d);
   rue(d, sc, T);
   sc.chaises.push({ id: "basile", p: vS(CB), ry: CB.ry, c: "marron" });
-  if (T + 0.02 >= e.pourP8) {
+  if (T + 1e-6 >= e.pourP8) {
     // présent : assis par terre, côte à côte, devant la chaise ; la main sur l'épaule
     const m = k01(T, e.pourP8 + 0.35, e.pourP8 + 0.95);
     sc.chaises.push({ id: "sacha", p: vS(CHAISE_SOL), ry: CHAISE_SOL.ry, c: "marron", etoile: true, eclat: 4 });
@@ -301,7 +301,7 @@ function soirScene(d: DonneesC, sc: Scene, T: number): void {
     sc.acts.push(sacha(SOL_S, -0.12, { ...tete(parTerre(T, 2), -0.6, -0.12), roulis: 0.1 * m }, FS({ yeux: m > 0.6 ? "joie" : "grand", sourcils: "triste", bouche: m > 0.5 ? "sourire" : "doux", regard: [-0.4, -0.2], traits: ["taches", "larmes"] })));
     return;
   }
-  if (T + 0.02 >= e.assisP) {
+  if (T + 1e-6 >= e.assisP) {
     // Basile vient s'asseoir par terre à côté de Sacha
     const k = k01(T, e.assisP + 0.15, e.assisP + 1.1);
     sc.chaises.push({ id: "sacha", p: vS(CHAISE_SOL), ry: CHAISE_SOL.ry, c: "marron", etoile: true, eclat: 4 });
@@ -323,7 +323,7 @@ function soirScene(d: DonneesC, sc: Scene, T: number): void {
   const pB: V3 = [mel(CB.x, 24.15, lb), 0, mel(CB.z, -7.9, lb)];
   const blesse = k01(T, e.crie, e.crie + 0.5);
   sc.acts.push(
-    T + 0.02 >= e.bleuP
+    T + 1e-6 >= e.bleuP
       ? basile([24.6, 0, -7.9], vers([24.6, 0, -7.9], [26.6, 0, -8.6]), tete(bras(debout(T), H.bouche()), 0, 0.3), FB({ yeux: "bas", sourcils: "triste", bouche: "triste", traits: ["rides", "larme"] }))
       : basile(pB, mel(CB.ry, 1.7, lb), mixP({ ...assisB, tete: [0.1, mel(0.25, 0.02, blesse), 0], bg: [-0.95, -0.15, -0.6], bd: [-0.95, -0.15, -0.6] }, tete(debout(T), 0, 0.2), lb), FB({ yeux: T > e.choc ? "grand" : blesse > 0.5 ? "normal" : "bas", sourcils: blesse > 0.4 ? "triste" : "plat", bouche: T > e.choc && T < e.dessousP ? "o" : blesse > 0.4 ? "triste" : "ferme", regard: [0.2, 0] })),
   );
@@ -334,8 +334,8 @@ function soirScene(d: DonneesC, sc: Scene, T: number): void {
   const pDeb: V3 = [CS.x - 0.02, 0, CS.z - 0.05];
   const pGen: V3 = [27.6, 0, -8.95];
   const tourne = k01(T, e.choc, e.choc + 0.45);
-  const grat = T + 0.02 >= e.s7;
-  if (T + 0.02 < e.dessousP) {
+  const grat = T + 1e-6 >= e.s7;
+  if (T + 1e-6 < e.dessousP) {
     const pose = mixP(pencheS, { ...debout(T), torse: 0.1 * (1 - tourne), bg: mixP(debout(T), bras(debout(T), undefined, [-0.6, 0.7, -0.4]), 1).bg, bd: [-0.5, 0.75, -0.5], tete: [0, 0.32 * tourne, 0] }, debS);
     sc.acts.push(sacha([mel(CS.x, pDeb[0], debS), 0, mel(CS.z, pDeb[2], debS)], mel(CS.ry, 0.35, tourne), pose, T < e.choc ? FS({ yeux: "plisse", sourcils: "colere", bouche: "grimace", traits: ["taches", "rougeur", "larme"] }) : FS({ yeux: "grand", sourcils: "haut", bouche: "o", regard: [0.2, 0.5], traits: ["taches", "larme"] }), { ouv: parle as 0 | 1 | 2 }));
   } else {
@@ -353,7 +353,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
   const sc: Scene = { acts: [], chaises: [] };
   if (mini) return miniature();
   const per = periode(d, T);
-  if (per === "matin" && T < e.s2 - 0.02) {
+  if (per === "matin" && T < e.s2 - 1e-6) {
     // S1 : le voyageur
     rue(d, sc, T, [VOY]);
     chaisesBasile(sc);
@@ -373,7 +373,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
     sc.acts.push(promeneur("pr1", "habF", 5, [17, 2.6], [4, 2.6], T, 22, 0.05, 0.96), promeneur("pr2", "hab", 8, [-26, 4.2], [-9, 4.2], T, 26, 0.2, 0.97));
     return sc;
   }
-  if (per === "matin" && T < e.s3 - 0.02) {
+  if (per === "matin" && T < e.s3 - 1e-6) {
     // S2 : tout le monde fait attention ; la boulangère s'assoit chez le facteur
     rue(d, sc, T, [FACT]);
     chaisesBasile(sc);
@@ -381,7 +381,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
     const b = bleueDe(FACT);
     const c = CHAISE_PLACE;
     sc.chaises.push({ id: "place", p: vS(c), ry: c.ry, c: "bleu", lueur: 0.8 });
-    if (T + 0.02 < e.boulP) {
+    if (T + 1e-6 < e.boulP) {
       // la place : on contourne la chaise bleue sur la pointe des pieds
       const w1 = trajet([[37.3, -4.0, e.s2 - 0.5], [37.1, -1.9, e.s2 + 0.8], [36.6, -0.7, e.s2 + 1.9]], T);
       const w2 = trajet([[32.2, -1.6, e.s2 - 0.7], [34.2, -1.3, e.s2 + 1.9]], T);
@@ -426,7 +426,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
     rue(d, sc, T);
     chaisesBasile(sc);
     const [c1, c2] = PEINTES;
-    const long = T + 0.02 >= e.ilYP; // travelling le long des baies : plus personne ne peint au milieu de la rue
+    const long = T + 1e-6 >= e.ilYP; // travelling le long des baies : plus personne ne peint au milieu de la rue
     if (!long) {
       const y1 = solY(c1.x, c1.z);
       const k1 = k01(T, e.s3 - 0.2, e.pourP3 + 0.3);
@@ -442,7 +442,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
       const base = mixP(mixP(allure(va, T), { ...surChaise(T, 0.72, 0.98), torse: 0.35 }, des), { ...debout(T), bg: [-2.6, 0.6, -0.4], bd: [-2.6, 0.6, -0.4], tete: [-0.5, 0.1, 0] }, sau);
       sc.acts.push(act("distrait", "hab", [va.p[0] + 0.35 * us, y1 + 1.3 * us * (1 - us) * 1.6, va.p[2] + 0.3 * us], va.vit > 0.1 ? va.ry : c2.ry + 0.1, 0.98, base, sau > 0.3 ? F("grand", "haut", "o", [-0.4, 0.3], ["sueur"]) : F("ferme", "doux", "sourire"), { v: 2, ouv: sau > 0.3 ? 2 : 0 }));
     }
-    if (T + 0.02 >= e.saufP) {
+    if (T + 1e-6 >= e.saufP) {
       const kk = k01(T, e.saufP + 0.15, e.saufP + 0.5);
       sc.acts.push(sacha([25.3, 0, -3.3], -0.15, { ...tete(debout(T), 0, 0), bg: mixP(debout(T), bras(debout(T), undefined, H.quoi()), kk).bg, bd: mixP(debout(T), bras(debout(T), H.quoi()), kk).bd }, FS({ sourcils: "inquiet", bouche: "pince" })));
       sc.acts.push(aEtabli(T));
@@ -452,7 +452,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
   if (per === "cuisine") {
     rue(d, sc, T);
     chaisesBasile(sc);
-    if (T + 0.02 < e.tableP) {
+    if (T + 1e-6 < e.tableP) {
       sc.acts.push(aEtabli(T));
       // Sacha met la table
       const w = trajet([[27.4, -8.2, e.s4 - 0.3], [25.35, -8.35, e.s4 + 1.0], [25.3, -8.4, e.s4 + 1.1]], T);
@@ -460,7 +460,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
       sc.acts.push(sacha(w.p, w.vit > 0.05 ? w.ry + 0.35 : -1.9 + 0.7 * k01(T, e.s4 + 1.3, e.s4 + 1.7), pose, FS({ bouche: "sourire", regard: [-0.3, 0] })));
       return sc;
     }
-    if (T + 0.02 < e.elleP) {
+    if (T + 1e-6 < e.elleP) {
       // les deux chaises : chacun rejoint la sienne ; Sacha passe la main sur le dossier
       const wb = trajet([[21.4, -8.0, e.tableP - 0.4], [21.3, -9.1, e.tableP + 0.9], [22.0, -9.0, e.tableP + 1.35]], T);
       const kb = k01(T, e.sienneP - 0.35, e.sienneP + 0.15);
@@ -482,7 +482,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
     // moqueries sans un mot ; Sacha encaisse, puis s'en va
     chaisesBasile(sc);
     rue(d, sc, T);
-    const part = T + 0.02 >= e.croireP;
+    const part = T + 1e-6 >= e.croireP;
     const w = trajet([[COUR[0] - 1.0, COUR[2], e.croireP - 0.1], [COUR[0] - 5.4, COUR[2] + 0.6, e.hierP + 0.2]], T);
     sc.acts.push(sacha(part ? w.p : [COUR[0] - 1, 0, COUR[2]], part ? w.ry : -PI / 2 + 0.15, part ? tete(allure(w, T), 0, 0.38) : tete(bras(debout(T), [0.1, 0.12, -0.5], [0.1, 0.12, -0.5]), 0.2 * Math.sin(T * 1.2), 0.22), FS({ yeux: "bas", sourcils: "triste", bouche: "triste" }), { mainG: "sac" }));
     const el: Array<[number, number, number]> = [[47.2, -1.5, 0], [48.0, 0.0, 1], [47.4, 2.0, 2], [49.0, 1.2, 3]];
@@ -503,7 +503,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
   }
   if (per === "clair") {
     rue(d, sc, T);
-    if (T + 0.02 < e.peinteP) {
+    if (T + 1e-6 < e.peinteP) {
       chaisesBasile(sc, { eclat: 2 });
       sc.chaises.push({ id: "c3", p: vS(C3), ry: C3.ry, c: "bleu", lueur: 1 });
       sc.acts.push(basile([22.7, 0, -8.0], 0.4, tete(bras(debout(T), H.hanche(), H.hanche()), 0.35, 0.12), FB({ yeux: "joie", sourcils: "doux", bouche: "sourire" }), { bleuNez: true }));
@@ -523,7 +523,7 @@ export function scene(d: DonneesC, T: number, mini = false): Scene {
   rue(d, sc, T);
   chaisesBasile(sc, { eclat: 2 });
   sc.chaises.push({ id: "c3", p: vS(C3), ry: C3.ry, c: "bleu", lueur: 1 });
-  if (T + 0.02 < e.r19P) {
+  if (T + 1e-6 < e.r19P) {
     const s = Math.sin(T * 9);
     sc.acts.push(basile([22.6, 0, -2.6], 0.05, bras(debout(T), H.salue(s)), FB({ yeux: "joie", sourcils: "doux", bouche: "sourire" })));
     sc.acts.push(sacha([24.7, 0, -2.4], -0.1, bras(debout(T, 1), H.salue(-s), H.leve(0.2)), FS({ yeux: "joie", bouche: "rire", traits: ["taches", "joues"] })));
@@ -548,7 +548,7 @@ function miniature(): Scene {
 export function boite(d: DonneesC, T: number, i: number): { noms: string[]; k: number } {
   const e = E(d);
   if (i < 0) {
-    if (periode(d, T) === "souvenir") return { noms: BAS.noms, k: T + 0.02 >= e.s8 ? 1 : k01(T, e.nom7 - 0.25, e.nom7 + 0.45) };
+    if (periode(d, T) === "souvenir") return { noms: BAS.noms, k: T + 1e-6 >= e.s8 ? 1 : k01(T, e.nom7 - 0.25, e.nom7 + 0.45) };
     return { noms: BAS.noms, k: 1 };
   }
   const m = MAISONS[i];

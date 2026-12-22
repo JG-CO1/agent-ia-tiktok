@@ -48,7 +48,7 @@ export type Ev = ReturnType<typeof evenements>;
 export function evenements(d: Mw, fin: number) {
   const T = (s: number, k: number) => t(d, s, k);
   const F = (s: number, k: number) => tf(d, s, k);
-  const cuts = Array.from({ length: 9 }, (_, s) => T(s, 0) - AVANCE - 0.005);
+  const cuts = Array.from({ length: 9 }, (_, s) => T(s, 0) - AVANCE - 1e-6);
   const claque = F(3, 15) + 0.34;
   const pouf8 = F(7, 8) + 0.44;
   return {
