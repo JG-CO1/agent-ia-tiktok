@@ -20,7 +20,7 @@ import { decouper, dureeBlocs, motsAffiches, type RecitBlocs } from "../video/hi
 import { plansDe } from "../video/histoire/blocs/plans-registre";
 
 type Scene = { texte: string; rythme?: number; titre?: string; decor?: string; personnages?: string; balle?: string; son?: string };
-type Spec = { id: string; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
+type Spec = { id: string; voix_id?: string; voix_seule?: boolean; tts?: "piper"; piper?: Record<string, number>; scenes: Scene[]; format?: string; mise_en_scene?: string; episode?: string; prononciation?: Record<string, string>; cloture?: string; titre?: string; duree_min?: number; queue?: number; acceleration?: number; voix?: { stabilite?: number; similarite?: number; style?: number; vitesse?: number } };
 const [cmd, id, arg, arg2] = process.argv.slice(2);
 if (!cmd || !id) throw new Error("Usage : tsx scripts/histoire.ts <voix|rendu|image|plans|planche|sous-titres|storyboard> <id> [sec|quoi] [nom]");
 const spec: Spec = JSON.parse(fs.readFileSync(path.resolve("histoires/recits", `${id}.json`), "utf8"));
@@ -123,7 +123,7 @@ async function voix() {
   const parles = spec.scenes.map((s) => dit(s.texte));
   const texte = parles.join(" ");
   const brut = path.join(outDir, "voix-brute.mp3");
-  const al = await synthesize(texte, brut, { voiceId: process.env.HISTOIRES_VOICE_ID || resolveVoiceId(), model: chaine().voix.modele, timestamps: true, reglages: spec.voix });
+  const al = await synthesize(texte, brut, { voiceId: spec.voix_id || process.env.HISTOIRES_VOICE_ID || resolveVoiceId(), model: chaine().voix.modele, timestamps: true, reglages: spec.voix });
   if (!al) throw new Error("Pas de minutage renvoyé par ElevenLabs");
   const traite = path.join(outDir, "voix.mp3");
   await processVoice(brut, traite);

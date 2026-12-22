@@ -1,0 +1,116 @@
+{
+ "id": "vox-001-1",
+ "serie": "Vox",
+ "titre": "L'appel de 3 h 17",
+ "voix_seule": true,
+ "voix_id": "WeAAwKYcS06VmXw086yZ",
+ "fabrication": "locale",
+ "voix": {
+  "stabilite": 0.5,
+  "similarite": 0.8,
+  "style": 0.3,
+  "vitesse": 0.96
+ },
+ "scenes": [
+  {
+   "titre": "1a",
+   "texte": "Il y a un bruit que je ne supporte plus. Trois coups, sur du métal."
+  },
+  {
+   "titre": "1b",
+   "texte": "Toc. Toc. Toc."
+  },
+  {
+   "titre": "1c",
+   "texte": "Pendant six ans, ce bruit m'a réveillée presque toutes les nuits, à la même heure. Trois heures dix-sept."
+  },
+  {
+   "titre": "1d",
+   "texte": "Je m'appelle Claire. À l'époque, j'ai vingt-neuf ans, et je travaille de nuit dans un centre d'appels d'urgence."
+  },
+  {
+   "titre": "1e",
+   "texte": "Quand vous composez le cent douze, c'est quelqu'un comme moi qui décroche. Une lampe, un casque, deux écrans."
+  },
+  {
+   "titre": "1f",
+   "texte": "On nous apprend une règle dès le premier jour: d'abord l'adresse. Toujours l'adresse. Parce que si la ligne coupe, il nous reste au moins un endroit où chercher."
+  },
+  {
+   "titre": "1g",
+   "texte": "Cette nuit-là, il pleut depuis deux jours. Le téléphone sonne sans arrêt. Des caves inondées, des arbres tombés, des gens qui ont peur."
+  },
+  {
+   "titre": "1h",
+   "texte": "Et puis, à trois heures dix-sept, je décroche. «Urgences, je vous écoute.» Personne ne répond. J'entends de l'eau. Beaucoup d'eau. Et derrière l'eau, un homme qui respire."
+  },
+  {
+   "titre": "1i",
+   "texte": "Il dit une seule phrase. «Je suis dans ma voiture… et je ne sais pas où je suis.»"
+  },
+  {
+   "titre": "2a",
+   "texte": "Il s'appelle Marc. Il rentrait du travail, et il a pris une petite route pour éviter un barrage."
+  },
+  {
+   "titre": "2b",
+   "texte": "On croit qu'il faut une vague énorme pour emporter une voiture. C'est faux. Trente centimètres d'eau suffisent."
+  },
+  {
+   "titre": "2c",
+   "texte": "La sienne a glissé comme un jouet, jusque dans un champ. Les portes ne s'ouvrent plus. Dehors, tout est noir."
+  },
+  {
+   "titre": "2d",
+   "texte": "Alors je fais mon travail. Je lui demande ce qu'il voit. Rien. Ce qu'il a vu avant. Un pont. Un panneau qu'il n'a pas eu le temps de lire. Peut-être un château d'eau."
+  },
+  {
+   "titre": "2e",
+   "texte": "Sur ma carte, il y a quarante kilomètres de rivière, et neuf ponts. J'en barre un. Puis deux. Puis cinq."
+  },
+  {
+   "titre": "2f",
+   "texte": "Les pompiers partent, mais la zone est immense. Et la voix de Marc devient de plus en plus faible, parce que son téléphone prend l'eau."
+  },
+  {
+   "titre": "2g",
+   "texte": "Alors je lui donne un code. «Marc, si vous ne pouvez plus parler, tapez trois fois sur le toit. Comme ça, je saurai que vous êtes là.»"
+  },
+  {
+   "titre": "2h",
+   "texte": "Et il tape. Toc. Toc. Toc. Je réponds: je suis là. Toc. Toc. Toc. Je suis là."
+  },
+  {
+   "titre": "2i",
+   "texte": "À trois heures vingt-huit, j'attends les trois coups. Ils ne viennent pas."
+  },
+  {
+   "titre": "3a",
+   "texte": "Onze minutes. C'est la durée exacte de l'appel. Et puis, la ligne coupe."
+  },
+  {
+   "titre": "3b",
+   "texte": "Je rappelle. Messagerie. Je rappelle encore. Messagerie."
+  },
+  {
+   "titre": "3c",
+   "texte": "Mais quand un appel se termine, un autre attend déjà. À trois heures vingt-neuf, une dame a de l'eau dans sa cuisine. Et moi, je dois lui répondre calmement, comme si rien ne s'était passé."
+  },
+  {
+   "titre": "3d",
+   "texte": "À sept heures, je rends mon casque. Je demande à mon chef: et l'homme dans la voiture? Il regarde son écran. Il me dit: «On n'a pas de retour.»"
+  },
+  {
+   "titre": "3e",
+   "texte": "Pas de retour. Ça ne veut pas dire qu'il est mort. Ça ne veut pas dire qu'il est vivant. Ça veut dire que l'histoire s'arrête là, et que personne ne me donnera la fin."
+  },
+  {
+   "titre": "3f",
+   "texte": "Je rentre chez moi, je ferme les yeux, et je refais l'appel. J'aurais dû lui demander d'où il venait. J'aurais dû penser au château d'eau plus tôt. J'aurais dû. J'aurais dû. J'aurais dû."
+  },
+  {
+   "titre": "3g",
+   "texte": "Cette nuit-là, je me réveille d'un coup. Je regarde l'heure. Trois heures dix-sept. Et dans le mur, j'entends trois coups."
+  }
+ ]
+}

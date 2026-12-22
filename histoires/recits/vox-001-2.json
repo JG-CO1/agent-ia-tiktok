@@ -1,0 +1,112 @@
+{
+ "id": "vox-001-2",
+ "serie": "Vox",
+ "titre": "L'appel de 3 h 17",
+ "voix_seule": true,
+ "voix_id": "WeAAwKYcS06VmXw086yZ",
+ "fabrication": "locale",
+ "voix": {
+  "stabilite": 0.5,
+  "similarite": 0.8,
+  "style": 0.3,
+  "vitesse": 0.96
+ },
+ "scenes": [
+  {
+   "titre": "4a",
+   "texte": "C'était le radiateur. Juste un radiateur qui chauffe. Mais mon corps, lui, n'était pas au courant."
+  },
+  {
+   "titre": "4b",
+   "texte": "On imagine qu'un traumatisme, c'est un mauvais souvenir. En réalité, ça ressemble plutôt à une alarme qui reste bloquée."
+  },
+  {
+   "titre": "4c",
+   "texte": "Dans le cerveau, une petite zone, l'amygdale, repère le danger. Une autre, l'hippocampe, range les souvenirs: c'était où, c'était quand, c'est terminé."
+  },
+  {
+   "titre": "4d",
+   "texte": "Quand la peur est trop forte, le rangement se fait mal. Le bruit revient, mais sans sa date. Et le corps croit que c'est maintenant."
+  },
+  {
+   "titre": "4e",
+   "texte": "Un marteau sur un chantier: maintenant. Une cuillère contre une casserole: maintenant. Un voisin qui frappe à la porte: maintenant."
+  },
+  {
+   "titre": "4f",
+   "texte": "J'ai arrêté de conduire sous la pluie. Puis j'ai arrêté de conduire. J'ai quitté la nuit, puis le centre, puis mes amis, petit à petit, sans dispute. Je disais que j'étais fatiguée."
+  },
+  {
+   "titre": "4g",
+   "texte": "Et quand on me demandait ce qui m'était arrivé, j'avais honte. Parce qu'à moi, justement, il ne m'était rien arrivé. C'était lui, dans la voiture. Moi, j'étais assise, au sec."
+  },
+  {
+   "titre": "4h",
+   "texte": "Ça a duré six ans. Jusqu'au matin où j'ai reçu une lettre."
+  },
+  {
+   "titre": "5a",
+   "texte": "Cette lettre avait mis trois mois à me trouver. Elle était passée par trois services. Sur l'enveloppe, il n'y avait pas mon nom. Juste: «À la dame de trois heures dix-sept.»"
+  },
+  {
+   "titre": "5b",
+   "texte": "Je l'ai laissée fermée pendant quatre jours, sur la table de la cuisine. Et puis, je l'ai ouverte."
+  },
+  {
+   "titre": "5c",
+   "texte": "«Madame, vous m'aviez demandé de taper trois fois. Quand l'eau est montée, mon téléphone est tombé. Vous ne m'entendiez plus. Mais moi, je continuais.»"
+  },
+  {
+   "titre": "5d",
+   "texte": "«J'ai tapé pendant deux heures. Vers cinq heures et demie, deux pompiers ont coupé le moteur de leur bateau, près du sixième pont. Et dans le silence, ils ont entendu trois coups.»"
+  },
+  {
+   "titre": "5e",
+   "texte": "J'ai relu cette phrase je ne sais pas combien de fois. Le sixième pont. Cette nuit-là, sur ma carte, j'en avais barré cinq. C'est pour ça qu'ils cherchaient là."
+  },
+  {
+   "titre": "5f",
+   "texte": "Le bruit qui me réveillait depuis six ans, ce bruit que je prenais pour la fin de l'histoire… c'était le bruit qui l'avait sauvé."
+  },
+  {
+   "titre": "5g",
+   "texte": "En bas de la page, il y avait un numéro de téléphone. Et une dernière ligne: «Si un jour vous voulez bien, je vous dois une réponse.»"
+  },
+  {
+   "titre": "6a",
+   "texte": "J'aimerais vous dire que tout s'est réparé ce jour-là. Mais connaître la fin, ça n'éteint pas l'alarme d'un seul coup."
+  },
+  {
+   "titre": "6b",
+   "texte": "Alors j'ai fait ce que je n'avais jamais osé faire: j'en ai parlé. À une amie, d'abord. Puis à une psychologue."
+  },
+  {
+   "titre": "6c",
+   "texte": "Avec elle, j'ai repris la nuit entière, minute par minute, dans l'ordre. Jusqu'à ce que le bruit retrouve sa date. C'était en novembre. C'était cette nuit-là. C'est terminé."
+  },
+  {
+   "titre": "6d",
+   "texte": "J'ai compris aussi qu'on peut être blessé par ce qu'on entend. Même assis. Même au sec."
+  },
+  {
+   "titre": "6e",
+   "texte": "Et un dimanche, j'ai repris ma voiture. Il pleuvait un peu. J'ai suivi la rivière, et j'ai compté les ponts. Au sixième, je me suis garée."
+  },
+  {
+   "titre": "6f",
+   "texte": "Marc était là, avec un parapluie beaucoup trop petit. On n'a pas su quoi se dire. Alors il s'est approché de ma voiture, et doucement, sur le toit, il a tapé trois fois."
+  },
+  {
+   "titre": "6g",
+   "texte": "Toc. Toc. Toc. Et pour la première fois depuis six ans, j'ai pu répondre. «Je suis là.»"
+  },
+  {
+   "titre": "6h",
+   "texte": "Aujourd'hui, il m'arrive encore de me réveiller la nuit. Je regarde l'heure. Et je me rendors."
+  },
+  {
+   "titre": "6i",
+   "texte": "Cette histoire est une fiction. Mais ce qu'elle raconte, beaucoup de gens le vivent. Si un bruit, une odeur ou une date vous ramène en arrière, ne restez pas seul avec ça. Parlez-en à quelqu'un."
+  }
+ ]
+}
