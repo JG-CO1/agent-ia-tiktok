@@ -53,7 +53,26 @@ def defile(d=1,v=1):
     y=np.zeros(int((d+.1)*sr));n=int(d*22)
     for k in range(n): b=tic(.5+.5*k/n);i=int(d*k/n*sr);y[i:i+len(b)]+=b
     return v*y
-S=dict(whoosh=whoosh,impact=impact,pop=popp,ding=ding,montee=montee,descente=descente,grondement=grondement,debris=debris,tic=tic,bulles=bulles,defile=defile)
+def carre(n,d): t=t_(d);f=midi(n);return np.sign(np.sin(2*np.pi*f*t))
+def cloche(n,v=1): d=.34;x=.6*carre(n,d)+.45*carre(n+7.02,d);return v*bande(x,350,5200)*(np.exp(-15*t_(d))+.35*np.exp(-5*t_(d)))*np.minimum(1,t_(d)/.002)*.6
+def huit(n,d,g=1.0):
+    t=t_(d);f=midi(n)*(1+1.6*np.exp(-38*t));x=np.sin(2*np.pi*np.cumsum(f)/sr);return np.tanh(x*4.2)*np.exp(-2.1*t)*np.minimum(1,(d-t)/.03)*.8*g
+def scie(ns,d):
+    t=t_(d);y=sum(((midi(n)*q*t)%1)*2-1 for n in ns for q in(.994,.9985,1.0025,1.007));return bas(y/len(ns)/3,4200)*np.minimum(1,t/.008)*np.exp(-3.2*t)
+def splat(v=1): t=t_(.4);return v*(bas(rg.standard_normal(len(t)),900)*np.exp(-16*t)*2.2+np.sin(2*np.pi*(150*t-140*t*t))*np.exp(-13*t)+bande(rg.standard_normal(len(t)),1500,5000)*np.exp(-42*t)*.7)
+def boum(v=1):
+    t=t_(2.2);return v*(1.5*np.sin(2*np.pi*(29*t+120*(1-np.exp(-11*t))/11))*np.exp(-2.1*t)+np.tanh(3*bas(rg.standard_normal(len(t)),1800))*np.exp(-7*t)*.8+bas(rg.standard_normal(len(t)),300)*np.exp(-2.4*t)*1.6)
+def rembobine(d=.7,v=1): t=t_(d);f=300+1500*(t/d)**2;p=2*np.pi*np.cumsum(f*(1+.35*np.sign(np.sin(2*np.pi*26*t))))/sr;return v*(np.sin(p)*.35+bande(rg.standard_normal(len(t)),1500,8000)*.5*np.sign(np.sin(2*np.pi*31*t)))*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.03)
+def plouf(v=1): t=t_(1.5);x=bande(rg.standard_normal(len(t)),250,3800);y=v*(x*np.exp(-5*t)*1.3+bas(rg.standard_normal(len(t)),500)*np.exp(-9*t)*2);b=bulles(1.1,.7);y[int(.2*sr):int(.2*sr)+len(b)][:len(y)-int(.2*sr)]+=b[:len(y)-int(.2*sr)];return y
+def tonnerre(v=1): t=t_(2.4);x=rg.standard_normal(len(t));return v*(bas(x,240)*3*np.exp(-1.7*t)*(1+.7*np.sin(2*np.pi*7*t)*np.exp(-t))+bande(x,800,6000)*np.exp(-20*t)*1.3)
+def gel(d=1.1,v=1):
+    t=t_(d);y=bande(rg.standard_normal(len(t)),3500,14000)*np.minimum(1,t/.05)*np.exp(-2.5*t)*.7
+    for _ in range(16): b=pluck(rg.integers(90,106),.4,.25);i=int(rg.uniform(0,d*.8)*sr);y[i:i+len(b)][:len(y)-i]+=b[:max(0,len(y)-i)]
+    return v*y
+def corne(v=1): t=t_(1.6);return v*bas(sum(np.sign(np.sin(2*np.pi*f*t))*g for f,g in((92,.5),(116,.35),(138,.25))),700)*np.minimum(1,t/.12)*np.minimum(1,(1.6-t)/.3)*.8
+def foule(d=2.5,v=1): t=t_(d);x=rg.standard_normal(len(t));return v*(bande(x,500,1400)+.7*bande(x,1800,3200))*np.minimum(1,t/.25)*np.minimum(1,(d-t)/.6)*(1+.3*np.sin(2*np.pi*3.1*t))*.7
+def moteur(d=1.2,v=1): t=t_(d);f=70+80*np.sin(np.pi*t/d);p=2*np.pi*np.cumsum(f)/sr;return v*bas(np.sign(np.sin(p))+.5*np.sign(np.sin(1.5*p)),1100)*np.sin(np.pi*t/d)**1.5*.6
+S=dict(boum=boum,splat=splat,rembobine=rembobine,plouf=plouf,tonnerre=tonnerre,gel=gel,corne=corne,foule=foule,moteur=moteur,whoosh=whoosh,impact=impact,pop=popp,ding=ding,montee=montee,descente=descente,grondement=grondement,debris=debris,tic=tic,bulles=bulles,defile=defile)
 def pose(b,x,t):
     i=int(t*sr);
     if i<0: x=x[-i:];i=0
@@ -77,6 +96,10 @@ for i in range(n4*4):
     if 'b' in c and pas in (0,3,6,8,11,14): pose(mel,basse(acc[0]-24+tr+(12 if pas in(6,14) else 0),b*.42)*.34,t)
     if 'k' in c and pas in (0,4,8,12): pose(bat,kick()*.62,t)
     if 'c' in c and pas in (4,12): pose(bat,clap()*.5,t)
+    if 'p' in c and pas in P.get('cloche',{}).get('pas',[]): k=P['cloche'];j=k['pas'].index(pas);pose(mel,cloche(k['notes'][((i//16)%len(k['notes']))][j]+tr,.34),t)
+    if 'd' in c and pas in (0,3,6,10,12): pose(mel,huit(acc[0]-24+tr+(0 if pas<10 else 0),b*(.72 if pas in(0,6,12) else .7))*.5,t)
+    if 's' in c and pas in (0,6,12): pose(mel,scie([x+12+tr for x in acc],.32)*.34,t)
+    if 'x' in c: pose(bat,hat()*(.75 if pas%4==2 else .4),t);(pas in(13,15) and pose(bat,hat()*.5,t+b/8))
     if 'h' in c and pas%2==0: pose(bat,hat(1 if pas%8==6 else 0)*(.8 if pas%4 else .5),t)
 for a,c,z in zones:  # coupe nette en fin de zone
     j=int(c*sr);k=int(.03*sr)
