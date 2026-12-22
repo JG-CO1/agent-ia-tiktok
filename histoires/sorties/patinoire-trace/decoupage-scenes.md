@@ -48,7 +48,7 @@
 | s2p4 | 13,90 s | 2,15 s | GROS PLAN : deux lignes très fines, serrées l'une contre l'autre ; les doigts de Jade s'approchent |
 | s2p5 | 16,06 s | 1,75 s | Jade accroupie dans la glace rose du matin : « Aucun patin ne fait ça » |
 
-- **Son** : rires d'enfant (sans mots), chute sur la glace, musique étouffée.
+- **Son** : glissades à deux, chute sur la glace.
 - **Transition** : souvenir doré ; les mains se lâchent à 23,6 s.
 
 ## Scène 4 — Le fauteuil · 26,48 → 33,52 s (7,0 s) · 21 mots
