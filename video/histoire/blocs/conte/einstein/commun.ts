@@ -3,13 +3,13 @@
  * la BOUSSOLE (la même, du cadeau de papa à la dernière image) et le RAYON DE LUMIÈRE (or très pâle, toujours pareil).
  * Personnages en blocs stylisés, aucune ressemblance recherchée. Échelle : adulte 1 (≈ 2,9 u), 5 ans 0,58, 16 ans 0,9. PUR (textures : toile.ts).
  */
-import { acteur, personnage, type ActeurM, type Face, type Style } from "../atelier/persos";
+import { acteur, F, personnage, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { PI, alea, borne, pt, tr, type M4, type Pose, type V3 } from "../fleurs/poses";
 import { barbe, femme, jupeLongue, point } from "../curie/commun";
 import { texCadran, texHorloge } from "./toile";
 
-export { acteur, personnage, barbe, femme, jupeLongue, point };
+export { acteur, F, personnage, barbe, femme, jupeLongue, point };
 export type { ActeurM, Face };
 /** Couleur de SA lumière, partout dans le film : or très pâle, cœur blanc. */
 export const RAYON = "#FFE9A8", RAYON2 = "#FFC95A";
