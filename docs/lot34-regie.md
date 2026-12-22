@@ -139,7 +139,7 @@ bruitages (synth-<nom>), pas des stems.
 ## NOUVEAU — IMAGE BRUTE DE LA MINIATURE (UNE SEULE par vidéo)
 Toi, tu fournis UNE IMAGE BRUTE (sans texte) ; le chef de projet pose le texte.
 - Fichier : `histoires/sorties/<id>/mini-1.json` au format de `npx tsx scripts/histoire.ts miniature <id> <fichier.json>`
-  (`{"nom": "1", "t": …, "cam": {"pos": […], "look": […], "fov": …}, "vignette": …}`), rendu une fois (sous `flock`) en
+  (`{"nom": "1", "t": …, "cam": {"pos": […], "look": […], "fov": …}, "vignette": …}`), rendu une fois (par `scripts/sous-verrou.sh`) en
   `histoires/sorties/<id>/miniature-brut-1.png`, que tu OUVRES et corriges.
 - UN seul gros visage / buste expressif en plan SERRÉ qui remplit au moins 60 % du cadre, regard lisible, éclairage dramatique, fond
   simple mais reconnaissable, ET l'élément de curiosité visible sans révéler le twist. Tu peux forcer l'expression et la pose pour l'image.
