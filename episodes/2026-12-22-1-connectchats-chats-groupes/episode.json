@@ -197,7 +197,7 @@
     ],
     "commentaire_epingle": "Quel groupe tu aimerais résumer en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 123,
@@ -207,9 +207,16 @@
     "youtube": {
       "id": "nLMWsP1Xhok",
       "url": "https://youtube.com/shorts/nLMWsP1Xhok",
-      "statut": "programme",
-      "verifie_le": "2026-12-19T13:40:50.142Z",
-      "programme_pour": "2026-12-22T07:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-22T07:15:00Z",
+      "verifie_le": "2026-12-22T07:15:13.513Z"
+    },
+    "instagram": {
+      "conteneur": "18183190159415126",
+      "media_id": "17963376333292810",
+      "permalien": "https://www.instagram.com/reel/DhPfmSTh-ty/",
+      "statut": "publie",
+      "verifie_le": "2026-12-22T07:16:07.181Z"
     }
   },
   "journal": [
@@ -297,6 +304,11 @@
       "date": "2026-12-19T13:40:50.142Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-22T09:00:00+01:00"
+    },
+    {
+      "date": "2026-12-22T07:16:07.181Z",
+      "etape": "publication",
+      "message": "Instagram : Reel publié https://www.instagram.com/reel/DhPfmSTh-ty/"
     }
   ]
 }

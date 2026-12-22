@@ -2632,6 +2632,27 @@
         "permalien": "https://www.instagram.com/reel/DhN_cC-uWOg/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-22-1-connectchats-chats-groupes",
+      "date": "2026-12-22T09:00:00+01:00",
+      "titre": "Retrouve la décision noyée dans ton groupe de discussion",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "ConnectChats : demander à ton assistant ce que tu as raté dans tes groupes de discussion",
+      "sources": [
+        "https://github.com/ConnectChats/ConnectChats"
+      ],
+      "youtube": {
+        "id": "nLMWsP1Xhok",
+        "url": "https://youtube.com/shorts/nLMWsP1Xhok",
+        "statut": "public"
+      },
+      "instagram": {
+        "media_id": "17963376333292810",
+        "permalien": "https://www.instagram.com/reel/DhPfmSTh-ty/",
+        "statut": "publie"
+      }
     }
   ]
 }

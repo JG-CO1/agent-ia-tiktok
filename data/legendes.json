@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-20-1-emil-kowalski-skills-animations-ui",
-      "titre": "Ce skill audite toutes les animations de ton appli",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-20T07:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Un skill qui audite toutes les animations de ton appli et rend des plans classés par priorité. Le skill de revue suit les règles d'Emil Kowalski. Tu l'essaies sur quelle appli ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #emilkowalski #apprendresurtiktok",
-      "commentaire_epingle": "Quelle animation de ton appli mérite un audit ?"
-    },
-    {
       "id": "2026-12-20-2-shopify-ventes-csv-service",
       "titre": "Pourquoi les ventes baissent ? Claude analyse l'export Shopify",
       "format": "business",
