@@ -28,7 +28,7 @@ export type Plan = (typeof DECOUPE)[number][0];
 const calc = (d: Donnees) => {
   const pose = t(d, 2, 11) + 0.02, prend = t(d, 2, 14) + 0.12, clic = t(d, 5, 11) + 0.02, tire = t(d, 5, 14);
   return {
-    /** panier posé sur la treize, repris par papi */ pose, prend, leve: prend + 0.28,
+    /** panier posé sur la treize, repris par papi */ pose, prend, leve: prend + 0.18,
     /** la main dans la poche, la clé sort */ poche: t(d, 5, 4) - 0.2, cle: t(d, 5, 7) - 0.12,
     clic, tire, boum: tire + 0.42,
     /** papi traverse le rideau, s'arrête net */ rideau: cut(d, 7, 0) + 0.02, arret: cut(d, 7, 0) + 1.3,
@@ -71,14 +71,14 @@ export function pas(j: ReturnType<typeof trajet>, ech = 1): number[] {
 // ------------------------------------------------------------------ La treize
 /** Sauts de la première image : la machine bondit, retombe, repart. */
 export const PERIODE = 0.46;
-export const saut0 = (T: number): number => 0.3 * Math.max(0, Math.sin(((T + 0.14) / PERIODE) * PI)) ** 1.0 * (0.8 + 0.2 * Math.sin(T * 2.7));
+export const saut0 = (T: number): number => 0.22 * Math.max(0, Math.sin(((T + 0.14) / PERIODE) * PI)) ** 1.0 * (0.8 + 0.2 * Math.sin(T * 2.7));
 export function treizeA(d: Donnees, T: number): EtatTreize {
   const e = E(d), pl = H.seg(d, T);
   const r: EtatTreize = { dx: 0, saut: 0, roulis: 0, tangage: 0, porte: 0, vitre: true, tour: -T * 5.2, lux: 1, plein: "eau", rouge: 0 };
   const vib = (a: number) => { r.dx = a * Math.sin(T * 47); r.roulis = a * 0.35 * Math.sin(T * 39 + 1); r.saut = a * 0.5 * Math.abs(Math.sin(T * 31)); };
   if (pl === "saute" || pl === "zoeOr") {
     r.saut = saut0(T); r.roulis = 0.075 * Math.sin((T / PERIODE) * PI + 0.6); r.dx = 0.03 * Math.sin(T * 21); r.tangage = 0.03 * Math.sin(T * 13);
-    r.lux = 1.15 + 0.2 * Math.sin(T * 9) + 0.1 * Math.sin(T * 23); r.tour = -T * 9;
+    r.lux = (pl === "saute" ? 1.75 : 1.15) + 0.2 * Math.sin(T * 9) + 0.1 * Math.sin(T * 23); r.tour = -T * 9;
   } else if (T < e.clic) {
     vib(pl === "client" ? 0.012 + 0.02 * fen(T, e.pose, e.pose + 0.1, e.prend, e.prend + 0.3) : pl === "treize" ? 0.013 : 0.006);
     r.lux = (pl === "soir" || pl === "raconte" || pl === "epie" ? 1.05 : 0.8) + 0.08 * Math.sin(T * 2.1);

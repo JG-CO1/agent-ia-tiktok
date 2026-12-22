@@ -1,0 +1,9 @@
+{
+ "lot": 39,
+ "regle": 24,
+ "videos": {
+  "metro-petit-dej": {"n": "91", "dossier": "video_A_metro", "fichier": "VIDEO_A_METRO_PETIT_DEJ.mp4", "lettre": "A", "debutTitre": "Avec papa", "rappel": "Règle n°25 de la ville demain sur la chaîne.", "motsMin": 190},
+  "regle-lits": {"n": "92", "dossier": "video_B_regle_24", "fichier": "VIDEO_B_REGLE_24.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°25 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 190, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°25."},
+  "humour-hoquet": {"n": "93", "dossier": "video_C_hoquet", "fichier": "VIDEO_C_HOQUET.mp4", "lettre": "C", "debutTitre": "À chaque hoquet", "rappel": "", "motsMin": 140}
+ }
+}

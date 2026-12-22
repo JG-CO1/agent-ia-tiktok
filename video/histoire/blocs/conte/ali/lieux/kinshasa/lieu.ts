@@ -9,6 +9,7 @@ import { PI, alea, borne, fen, k01, mel, pt, tr, type V3 } from "../../../fleurs
 import { photos } from "../../commun";
 import { bornes, passage } from "../../temps";
 import { poseVelo, velo } from "./velo";
+import { ganter } from "./gants";
 import { SOL, cordesSouples, gantDe, pliDos, type Frappe } from "./boxe";
 import { CORDES, LAMPES, LAMPES_USA, RANGS, TRIB, banderole, ceintureSur, decor, fumee, moucherons, poussiere, proches, projo, tableau, tribunes, ventilos, type Vue } from "./decor";
 import { FINAL, K, OUV, coupsManille, gensBase, gensManille, gensSpinks, listeCorde, souvenir, tKO, tauFin, tauOuv } from "./scene";
@@ -87,21 +88,8 @@ function choc(L: ListeO, T: number, t0: number, c: V3, ax: V3, cam: Vue): void {
   }
 }
 
-export const LIEU: LieuAtelier = {
-  id: "kinshasa",
-  ou: ouA,
-  acteurs: gens,
-  fixe: (ou) => decor(ou),
-  mobile: (d, T1, ou) => {
-    const L = liste(), T = souvenir(d, T1);
-    if (ou === "ceintures") return L;
-    if (ou !== "base") { cordesSouples(L, T, [], ou === "manille" ? CORDES.man : CORDES.usa, 0.05); return L; }
-    const { c, o } = K(d), ali = gensBase(d, T).find((a) => a.id === "ali"), corde = (T < o(45) || (T > c(59) && T < c(119))) && ali;
-    cordesSouples(L, T, corde ? [pliDos(ali!)] : [], CORDES.kin, T < o(45) ? vibre(tauOuv(T), OUV) : vibre(T, listeCorde(d)) + (T > tKO(d).sol ? 1.6 * Math.exp(-(T - tKO(d).sol) / 0.4) : 0));
-    return L;
-  },
-  effets: (d, T1, cam0, ou) => {
-    const T = souvenir(d, T1), L = liste(), cam = cam0 as Vue, { c, o, w } = K(d), en = ferveur(d, T);
+function effets(d: Donnees, T1: number, cam: Vue, ou: string): ListeO {
+    const T = souvenir(d, T1), L = liste(), { c, o, w } = K(d), en = ferveur(d, T);
     if (ou === "ceintures") {
       const n = T < c(226) ? 2 : 3, t3 = w(234) - 0.1;
       for (let i = 0; i < n; i++) { const k = i < 2 ? 1 : k01(T, t3 - 0.55, t3 + 0.35); ceintureSur(L, i, k, T); projo(L, [CX[i], 7.2, 0.9], T < c(226) ? 1 : [k01(T, w(226), w(226) + 0.1), k01(T, w(230), w(230) + 0.1), k01(T, t3 - 0.6, t3 - 0.4)][i], cam, { l: 3.4, h: 6.4, force: 0.34, e: 0.8 }); }
@@ -150,8 +138,10 @@ export const LIEU: LieuAtelier = {
     if (T < o(41) + 1) coupsVisibles(L, tauOuv(T), OUV, (t) => gensBase(d, t < 1.3 ? 0.94 : t), cam);
     else if (T >= c(37) && T < c(45)) { // les poings qui s'écrasent
       const t0 = w(41) + 0.1, f = gensBase(d, t0)[0], g = gantDe(f, "g"), h = gantDe(f, "d"), p: V3 = [(g[0] + h[0]) / 2, (g[1] + h[1]) / 2, (g[2] + h[2]) / 2];
-      onde(L, T - t0, p, cam, 1.7, 0.7); for (const s of [-1, 1]) sueur(L, (T - t0) * 0.8, p, [s * 0.5, 0.5, 0.4], 0.9, 900 + s * 60, 9, 0.6);
-      if (T > t0) for (let i = 0; i < 9; i++) { const u = T - t0, a = (i / 9) * 2 * PI, r = 0.35 + 1.5 * (1 - Math.exp(-u * 3)), q: V3 = [p[0] + Math.cos(a) * r * 0.8, p[1] + Math.sin(a) * r, p[2] + Math.cos(a) * r * 0.6], e = 0.7 + u; if (u < 1.1) L.p.push({ m: tr(null, q, [0, Math.atan2(cam.pos[0] - q[0], cam.pos[2] - q[2]), 0], [e, e, 1]), tex: texHalo(), alpha: true, opac: Math.round(0.14 * (1 - u / 1.1) * 20) / 20, brut: 0.6 }); }
+      const bas: V3 = [p[0], p[1] - 0.12, p[2]];
+      onde(L, T - t0, bas, cam, 0.9, 0.6); for (const s of [-1, 1]) sueur(L, (T - t0) * 0.8, bas, [s * 0.9, -0.1, 0.4], 0.8, 900 + s * 60, 8, 0.5);
+      // la vapeur reste SOUS les gants, jamais devant les yeux
+      if (T > t0) for (let i = 0; i < 9; i++) { const u = T - t0, a = PI + (i / 8) * PI, r = 0.3 + 0.75 * (1 - Math.exp(-u * 3)), q: V3 = [p[0] + Math.cos(a) * r * 0.8, p[1] - 0.38 + Math.sin(a) * r * 0.55, p[2] + Math.cos(a) * r * 0.6], e = 0.5 + 0.35 * u; if (u < 1.1) L.p.push({ m: tr(null, q, [0, Math.atan2(cam.pos[0] - q[0], cam.pos[2] - q[2]), 0], [e, e, 1]), tex: texHalo(), alpha: true, opac: Math.round(0.14 * (1 - u / 1.1) * 20) / 20, brut: 0.6 }); }
     } else if (T >= c(74) && T < c(113)) coupsVisibles(L, T, listeCorde(d), (t) => gensBase(d, Math.min(t, c(111) - 0.02)), cam);
     else if (T >= c(113) && T < c(129)) {
       const k = tKO(d), u = tauFin(d, T), F1 = FINAL(d);
@@ -166,16 +156,35 @@ export const LIEU: LieuAtelier = {
       for (let i = 0; i < 90; i++) { const v = 0.6 + 0.6 * alea(i), y = SOL + 0.04 + ((alea(i * 3) * 8 + 80 - (T - c(137)) * v * 1.7) % 8); bx(L, [(alea(i * 5) - 0.5) * 10 + 0.35 * Math.sin(T * 2.2 + i), y, (alea(i * 7) - 0.5) * 8 - 0.3], [0.14, 0.1, 0.012], P[i % 4], "sans", [T * 3.3 + i, T * 2.1 + i * 2, i], null, undefined, false); }
     }
     return L;
+  }
+export const LIEU: LieuAtelier = {
+  id: "kinshasa",
+  ou: ouA,
+  acteurs: (d, T) => gens(d, T).map(ganter),
+  fixe: (ou) => decor(ou),
+  mobile: (d, T1, ou) => {
+    const L = liste(), T = souvenir(d, T1);
+    if (ou === "ceintures") return L;
+    if (ou !== "base") { cordesSouples(L, T, [], ou === "manille" ? CORDES.man : CORDES.usa, 0.05); return L; }
+    const { c, o } = K(d), ali = gensBase(d, T).find((a) => a.id === "ali"), corde = (T < o(45) || (T > c(59) && T < c(119))) && ali;
+    cordesSouples(L, T, corde ? [pliDos(ali!)] : [], CORDES.kin, T < o(45) ? vibre(tauOuv(T), OUV) : vibre(T, listeCorde(d)) + (T > tKO(d).sol ? 1.6 * Math.exp(-(T - tKO(d).sol) / 0.4) : 0));
+    return L;
+  },
+  effets: (d, T1, cam0, ou) => {
+    const L = effets(d, T1, cam0 as Vue, ou), p = cam0.pos;
+    // rien de minuscule collé à l'objectif : une goutte ou une poussière à moins de 1,5 u deviendrait une boule
+    L.s = L.s.filter((x) => { const m = x.m.elements; return Math.hypot(m[0], m[1], m[2]) > 0.3 || Math.hypot(m[12] - p[0], m[13] - p[1], m[14] - p[2]) > 1.5; });
+    return L;
   },
   lumiere: (d, T1, ou): Eclairage => {
     const T = souvenir(d, T1), { c, w } = K(d), N = ECLAIRAGES.nuit;
     if (ou === "ceintures") {
       const t3 = w(234) - 0.1, q = T < c(226) ? [1, 1, 0.05] : [k01(T, w(226), w(226) + 0.12), k01(T, w(230), w(230) + 0.12), k01(T, t3 - 0.6, t3 - 0.3)];
-      return { ...N, envI: 0.35, hemi: ["#6A5A7A", "#2A1A20", 0.32], soleil: { dir: [0.2, 0.7, 0.8], c: "#FFE8C0", i: 0.35, ombre: 0.7, zone: 8 }, appoint: ["#FFE0C0", 0.05], lampes: q.map((k, i) => ({ p: [CX[i], 5.4, 2.6] as V3, c: "#FFE6B4", i: 40 * k, dd: 14 })) };
+      return { ...N, envI: 0.35, hemi: ["#7A6A8A", "#3A2430", 0.5], soleil: { dir: [0.2, 0.7, 0.8], c: "#FFE8C0", i: 0.35, ombre: 0.7, zone: 8 }, appoint: ["#FFE0C0", 0.05], lampes: q.map((k, i) => ({ p: [CX[i], 5.4, 2.6] as V3, c: "#FFE6B4", i: 40 * k, dd: 14 })) };
     }
     if (ou === "manille") {
       const s = T > c(190) ? k01(T, w(192), w(203)) : 0;
-      return { ciel: { ...N.ciel, zen: "#3A2A14", mil: "#6A4E22", hor: "#8A6A30", nuit: 0, nuages: 0 }, envI: 0.25, hemi: ["#E8B868", "#6A4A26", mel(0.62, 0.34, s)], soleil: { dir: [0.25, 1, 0.45], c: "#FFD48A", i: mel(1.75, 1.05, s), ombre: 0.75, zone: 11 }, appoint: ["#FFDCA0", mel(0.2, 0.12, s)], lampes: [{ p: [0, 7.4, 2.4], c: "#FFC868", i: mel(22, 10, s), dd: 18 }, { p: [0, 7.4, -2.6], c: "#FFB850", i: 20, dd: 18 }, { p: [-6, 4.6, -5], c: "#FF9A40", i: 16, dd: 14 }] };
+      return { ciel: { ...N.ciel, zen: "#3A2A14", mil: "#6A4E22", hor: "#8A6A30", nuit: 0, nuages: 0 }, envI: 0.25, hemi: ["#E8B868", "#6A4A26", mel(0.62, 0.34, s)], soleil: { dir: [0.25, 1, 0.45], c: "#FFD48A", i: mel(1.75, 1.2, s), ombre: 0.75, zone: 11 }, appoint: ["#FFDCA0", mel(0.24, 0.26, s)], lampes: [{ p: [0, 7.4, 2.4], c: "#FFC868", i: mel(22, 10, s), dd: 18 }, { p: [0, 7.4, -2.6], c: "#FFB850", i: 20, dd: 18 }, { p: [-6, 4.6, -5], c: "#FF9A40", i: 16, dd: 14 }] };
     }
     if (ou === "spinks") {
       const f = T < c(219);

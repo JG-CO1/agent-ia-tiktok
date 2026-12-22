@@ -1,0 +1,233 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "metro",
+  "episode": "metro-petit-dej",
+  "id": "metro-petit-dej",
+  "titre": "AVEC PAPA, ON PREND L'PETIT DÉJ ENSEMBLE… DEUX SECONDES PAR JOUR",
+  "publication": {
+    "titre": "Avec papa, on prend l'petit déj ensemble… deux secondes par jour",
+    "bio": [
+      "Avec papa, on prend l'petit déj ensemble. Deux secondes par jour, à travers la vitre du métro.",
+      "Et puis un matin, sur l'quai… y'avait plus personne."
+    ],
+    "question": "Et toi, tu prendrais l'petit déj avec qui, là, maintenant ?",
+    "rappel": "Règle n°25 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papa",
+      "#Metro",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Avec papa, on prend l'petit déj ensemble. Deux secondes par jour.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon père m'attend tous les matins. Dans une station qui existe plus."
+    },
+    {
+      "texte": "Le métro roulait. Et sur l'quai, y'avait mon père. Avec son bol."
+    },
+    {
+      "texte": "J'ai dit santé à mon père, à soixante à l'heure."
+    },
+    {
+      "texte": "Y'a une station fermée depuis quarante ans. Mon père y mange."
+    }
+  ],
+  "twist": "Jade (12 ans, narratrice) ne croise jamais son papa : il répare les tunnels du métro la nuit, et le jour il dort. Elle laisse un mot sur le frigo : « Tu m'manques, au p'tit déj. » Le lendemain, dans le métro, on passe devant une station fermée depuis quarante ans, toujours noire. Et là : une lampe, une table, et papa, avec son bol. Il lui fait santé. Deux secondes. Après, c'est tous les matins, avec nappe, moustache de lait, et tout le wagon qui lève son café. Un lundi, plus rien. Mardi, rien. Et le mercredi, le métro freine et s'arrête à la station qui n'existe pas. « Ici votre conducteur. Cinq minutes d'arrêt. C'est pour un p'tit déj. » C'était papa : il avait passé son diplôme de conducteur en cachette. Il travaille le jour, maintenant. Et le soir… il est là. Papa ; pas de mère.",
+  "cloture": "Et toi, tu prendrais l'petit déj avec qui, là, maintenant ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "papa",
+    "père",
+    "deux",
+    "lampe",
+    "table",
+    "bol",
+    "santé",
+    "conducteur",
+    "déj",
+    "là"
+  ],
+  "mots_rouges": [
+    "jamais",
+    "noire",
+    "Noir",
+    "rien",
+    "freine",
+    "fermée"
+  ],
+  "voix_persos": {
+    "jade": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.07,
+      "stabilite": 0.38,
+      "style": 0.5
+    },
+    "papa": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.45
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.07,
+  "scenes": [
+    {
+      "titre": "Deux secondes",
+      "texte": "Avec papa, on prend l'petit déj ensemble. Deux secondes par jour.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Avec papa, on prend l'petit déj ensemble. Deux secondes par jour.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "On s'croise jamais",
+      "texte": "Papa, il bosse la nuit, dans l'métro. Quand j'me lève, il est pas rentré. Et quand j'rentre, il dort. On habite ensemble… et on s'croise jamais.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Papa, il bosse la nuit, dans l'métro. Quand j'me lève, il est pas rentré. Et quand j'rentre, il dort. On habite ensemble… et on s'croise jamais.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le mot",
+      "texte": "Alors un soir, j'ai laissé un mot sur l'frigo. Tu m'manques, au petit déj.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Alors un soir, j'ai laissé un mot sur l'frigo. Tu m'manques, au petit déj.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La station noire",
+      "texte": "Le lendemain, j'suis dans l'métro. Y'a une station où on s'arrête jamais. Fermée depuis quarante ans. Toute noire.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Le lendemain, j'suis dans l'métro. Y'a une station où on s'arrête jamais. Fermée depuis quarante ans. Toute noire.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Avec son bol",
+      "texte": "Sauf que là… y'avait une lampe. Une table. Et mon père. Avec son bol.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Sauf que là… y'avait une lampe. Une table. Et mon père. Avec son bol.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Santé",
+      "texte": "Il m'a fait santé. Et pfiou. Fini.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Il m'a fait santé. Et pfiou. Fini.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tous les matins",
+      "texte": "J'te jure, après, c'était tous les matins. Moi, mon chocolat. Lui, son café. Un jour, il a mis une nappe. Un jour, une moustache de lait. À la fin, c'est tout l'wagon qui faisait santé !",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "J'te jure, après, c'était tous les matins. Moi, mon chocolat. Lui, son café. Un jour, il a mis une nappe. Un jour, une moustache de lait. À la fin, c'est tout l'wagon qui faisait santé !",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Plus rien",
+      "texte": "Et puis un lundi… plus rien. Noir. Et l'mardi, pareil. Et moi, j'étais là, avec mon chocolat.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Et puis un lundi… plus rien. Noir. Et l'mardi, pareil. Et moi, j'étais là, avec mon chocolat.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le métro freine",
+      "texte": "Et l'mercredi… l'métro, il freine. Il s'arrête. À la station qui existe pas.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Et l'mercredi… l'métro, il freine. Il s'arrête. À la station qui existe pas.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Votre conducteur",
+      "texte": "Mesdames et messieurs, ici votre conducteur. Cinq minutes d'arrêt. C'est pour un petit déj.",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "Mesdames et messieurs, ici votre conducteur. Cinq minutes d'arrêt. C'est pour un petit déj.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "C'était lui",
+      "texte": "C'était lui ! Il avait passé son diplôme en cachette. Maintenant, il conduit l'jour. Et c'est lui qui m'emmène à l'école.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "C'était lui ! Il avait passé son diplôme en cachette. Maintenant, il conduit l'jour. Et c'est lui qui m'emmène à l'école.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Il est là",
+      "texte": "Et l'soir… il est là.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Et l'soir… il est là.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, tu prendrais l'petit déj avec qui, là, maintenant ?",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Et toi, tu prendrais l'petit déj avec qui, là, maintenant ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

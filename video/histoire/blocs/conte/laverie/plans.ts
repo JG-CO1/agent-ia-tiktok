@@ -28,15 +28,15 @@ const E0 = (k: number) => 1 - (1 - k) ** 2.4;
 export const PLANS_LAVERIE: PlanGen[] = [
   // 0 — l'impossible est déjà en train d'arriver
   P("saute", "La treize saute, papi tire sur la chaîne", 0, 0, (c) => {
-    const s = secousse(c.T, 0.03 + 0.04 * (1 - saut0(c.T) / 0.3)), k = E0(c.p);
-    return v(tr3([mel(0.0, 0.1, k), 1.4, mel(-0.1, -0.35, k)], s), [0.05, 1.3, -5.3], 61, OR, { sy: 0.47, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), flou: 0.0025 });
+    const s = secousse(c.T, 0.03 + 0.03 * (1 - saut0(c.T) / 0.22)), k = E0(c.p);
+    return v(tr3([mel(-0.1, 0.02, k), 1.75, mel(-1.2, -1.45, k)], s), [0.06, 1.3, -5.4], 60, { ...OR, expo: 1.2 }, { sy: 0.63, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), flou: 0.0025 });
   }),
   // 1 — gros plan : Zoé éclairée d'or
   P("zoeOr", "Zoé, stupéfaite, éclairée d'or", 0, 8, (c) => v(tr3([mel(-0.3, -0.12, lisse(c.p)), 1.88, mel(-5.3, -5.22, c.p)], secousse(c.T, 0.012)), [0.1, 1.97, -3.35], 46, OR, { gros: true, sy: 0.42, sx: 0.47 })),
   // 2 — la laverie vue de la rue, sous la pluie
   P("facade", "La façade sous la pluie", 1, 0, (c) => v([mel(-1.2, -0.5, lisse(c.p)), mel(1.6, 1.8, c.p), mel(17.2, 16.2, c.p)], [0.12, 3.0, 7.1], 50, NUIT, { sy: 0.4, flou: 0.0025 })),
   // 3 — les douze
-  P("douze", "Douze machines normales", 1, 6, (c) => v([mel(0.45, 0.1, lisse(c.p)), mel(2.8, 2.55, c.p), mel(6.25, 5.3, lisse(c.p))], [0.05, 1.4, -5.6], 66, NEON, { sy: 0.4, flou: 0.002, focus: 8 })),
+  P("douze", "Douze machines normales", 1, 6, (c) => v([mel(-1.75, -1.35, lisse(c.p)), mel(2.1, 1.9, c.p), mel(1.6, 0.9, lisse(c.p))], [mel(1.15, 1.1, c.p), 1.72, -3.9], 66, NEON, { sy: 0.43, flou: 0.0022, focus: 4.6 })),
   // 4 — la treize : travelling jusqu'au cadenas
   P("treize", "Et la treize", 1, 10, (c) => {
     const q = lisse(Math.min(1, c.p * 1.12)), pos = mel3([0.75, 1.9, -0.7], [0.42, 1.5, -3.75], q), s = mel3([0, 1.75, -5.6], [0.0, 1.32, -5.4], q);
@@ -44,9 +44,9 @@ export const PLANS_LAVERIE: PlanGen[] = [
   }),
   // 5 — le client pose son panier, papi le retire
   P("client", "Le panier sur la treize", 2, 5, (c) => {
-    // la caméra suit le panier : du client vers papi
-    const e = E(D(c)), a = lisse((c.T - e.pose + 0.9) / 0.9), b = lisse((c.T - e.pose - 0.35) / (e.prend - e.pose - 0.2)), x = mel(mel(-1.45, -0.95, a), 0.95, b);
-    return v([mel(x, 0, 0.35), 1.55, mel(-1.05, -1.35, a)], [x, 2.2, -6.0], 57, NEON, { sy: 0.4, flou: 0.0035 });
+    // la caméra reste devant la machine et suit le panier du regard : visage du client, puis visage de papi
+    const e = E(D(c)), b = lisse((c.T - e.pose - 0.35) / (e.prend - e.pose - 0.2)), x = mel(-1.05, 1.2, b);
+    return v([mel(0.15, -0.1, b), 1.6, -1.35], [x, 2.15, -6.0], 55, NEON, { sy: 0.4, flou: 0.0035 });
   }),
   // 6 — gros plan : « Pas sur elle. »
   P("pasSurElle", "« Pas sur elle. »", 2, 19, (c) => v([mel(1.02, 1.12, c.p), 2.28, mel(-3.42, -3.5, c.p)], [1.92, 2.34, -5.42], 46, NEON, { gros: true, sy: 0.4, sx: 0.5 })),

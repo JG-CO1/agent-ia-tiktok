@@ -70,7 +70,7 @@ export const FOULE1: Array<{ p: V3; i: number }> = [
   ...[-112, -75, -38, 0, 38, 75].map((a, i) => ({ p: polaire(2.95 + 0.12 * (i % 2), a), i })),
   ...[-84, -60, -30, -9, 16, 40, 63, 90].map((a, i) => ({ p: polaire(5.05 + 0.25 * (i % 2), a), i: i + 6 })),
   ...[-16, 4, 24].map((a, i) => ({ p: polaire(7.4, a), i: i + 14 })),
-  ...([[4.3, 0, 2.4], [3.5, 0, 4.1], [5.5, 0, 4.4], [4.7, 0, 0.5]] as V3[]).map((p, i) => ({ p, i: i + 17 })),
+  ...([[4.3, 0, 2.4], [3.5, 0, 4.1], [5.5, 0, 4.4], [6.3, 0, 1.3]] as V3[]).map((p, i) => ({ p, i: i + 17 })),
 ];
 /** scène 2 : piétons dans leurs couloirs (x, z0, sens, vitesse, numéro du passant) */
 export const COULOIRS: Array<[number, number, 1 | -1, number, number]> = [

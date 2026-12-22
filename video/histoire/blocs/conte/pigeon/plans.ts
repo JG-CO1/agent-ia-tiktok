@@ -81,7 +81,7 @@ export const PLANS_PIGEON: PlanGen[] = [
   }),
   P("s6p5", "« Trois CENTS ?! … Vas-y, donne. »", 5, 23, (c) => {
     const e = E(N(c)), k = k01(c.T, e.donne - 0.75, e.donne - 0.2);
-    return v(m3([-0.75, 2.5, 1.5], [-0.95, 2.65, 2.9], k), m3([ENZO6[0] + 0.05, 2.35, ENZO6[2] + 0.2], [-0.3, 2.2, ENZO6[2] + 0.3], k), mel(44, 48, k), 0.5, 0.4, { flou: mel(0.85, 0.35, k) });
+    return v(m3([-0.75, 2.5, 1.5], [-1.22, 2.6, 2.8], k), m3([ENZO6[0] + 0.05, 2.35, ENZO6[2] + 0.2], [-0.38, 2.2, ENZO6[2] + 0.3], k), mel(44, 48, k), 0.5, 0.4, { flou: mel(0.85, 0.35, k) });
   }),
   // 7. LE ROI DE LA RUE
   P("s7p1", "la marche triomphale au ralenti", 6, 0, (c) => {
@@ -90,7 +90,7 @@ export const PLANS_PIGEON: PlanGen[] = [
   }),
   P("s7p2", "Inès sourit… COIN !", 6, 10, (c) => {
     const d = N(c), e = E(d), q = PT(d), k = k01(c.T, e.fouet, e.fouet + 0.2), s = secousse(c.T, 0.05 * fen(c.T, e.coin, e.coin + 0.03, e.coin + 0.2, e.coin + 0.45));
-    const A = viser([0.7, 2.75, 3.9], [INES7[0], 2.85, INES7[2]], 46, 0.5, 0.32), B = viser(plusV(m3([0.5, 3.75, q[2] + 3.1], [0.35, 3.8, q[2] + 2.55], k01(c.T, e.coin, e.coin + 0.08)), s), [q[0], 4.2, q[2] + 0.25], 42, 0.5, 0.45);
+    const A = viser([1.42, 2.9, 4.4], [INES7[0], 3.05, INES7[2]], 46, 0.5, 0.33), B = viser(plusV(m3([0.5, 3.75, q[2] + 3.1], [0.35, 3.8, q[2] + 2.55], k01(c.T, e.coin, e.coin + 0.08)), s), [q[0], 4.2, q[2] + 0.25], 43, 0.5, 0.5);
     return vue(melCam(A, B, k), m3([INES7[0], 2.6, INES7[2]], [q[0], 4.2, q[2] + 0.3], k), { flou: 0.9 });
   }),
   P("s7p3", "« Pourquoi il a fait COIN ? »", 6, 13, (c) => { const q = PT(N(c)); return v([q[0] - 0.6 + 0.2 * c.p, 2.6, q[2] + 4.5 - 0.4 * c.p], [q[0], 2.95, q[2]], 44, 0.5, 0.38, { flou: 0.7 }); }),
@@ -106,7 +106,7 @@ export const PLANS_PIGEON: PlanGen[] = [
   }),
   // 9. SEUL SUR LA PLACE
   P("s9p1", "il compte sur ses doigts", 8, 0, (c) => { const q = PT(N(c)); return v([q[0] - 0.75 + 0.2 * c.p, 2.7, q[2] + 5.7 - 0.5 * lisse(c.p)], [q[0], 2.6, q[2]], 45, 0.38, 0.46, { flou: 0.22 }); }),
-  P("s9p2", "« …c'est moi. »", 8, 7, (c) => { const q = PT(N(c)); return v(m3([q[0] + 0.35, 2.6, q[2] + 4.3], [q[0] + 0.05, 2.5, q[2] + 2.5], lisse(c.p)), [q[0], mel(2.85, 2.5, lisse(c.p)), q[2]], 43, 0.5, mel(0.34, 0.37, lisse(c.p)), { flou: 0.85 }); }),
+  P("s9p2", "« …c'est moi. »", 8, 7, (c) => { const q = PT(N(c)), k = k01(c.T, E(N(c)).moi - 0.62, E(N(c)).moi + 0.06); return v(m3([q[0] + 0.4 - 0.1 * c.p, 2.7, q[2] + 5.3], [q[0] + 0.05, 2.5, q[2] + 2.75 - 0.25 * c.p], k), [q[0], mel(3.05, 2.5, k), q[2]], 43, 0.5, mel(0.34, 0.37, k), { flou: 0.85 }); }),
   // 10. UN ÉTAGE AU-DESSUS
   P("s10p1", "« Il est beau, hein ? » La caméra monte…", 9, 0, (c) => {
     const e = E(N(c)), [, b] = H.bornes(N(c), "s10p1"), k = lisse(k01(c.T, e.grue, b - 0.12));

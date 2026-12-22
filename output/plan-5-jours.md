@@ -12,6 +12,6 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | voix faites, décors à faire | |
 | 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés et outils de foot 3D faits, décors à faire | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
 | 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | voix faites, décors à faire | |
-| 8 | Longue Albert Einstein | à faire | |
-| 9 | Lot 39 (règle n°24) | à faire | |
+| 8 | Longue Albert Einstein (9 min 44) | voix et 51 faits vérifiés, décors à faire | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
+| 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, décors à faire | |
 | suite | Léonard de Vinci, Mozart, Usain Bolt, Serena Williams, Walt Disney, Pelé, Federer, Kobe Bryant… un lot entre chaque | à faire | |

@@ -1,0 +1,269 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "hoquet",
+  "episode": "humour-hoquet",
+  "id": "humour-hoquet",
+  "titre": "À CHAQUE HOQUET, TOUTE MA FAMILLE S'MET EN PAUSE 😂",
+  "publication": {
+    "titre": "À chaque hoquet, toute ma famille s'met en pause 😂",
+    "bio": [
+      "À chaque fois qu'j'ai l'hoquet, frérot, tout l'monde s'met en pause. Même la sauce.",
+      "Et là, l'hoquet s'est arrêté… mais eux, ils sont toujours bloqués."
+    ],
+    "question": "Et toi, t'appuierais sur quelle touche ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Hoquet",
+      "#Famille",
+      "#Pause",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai eu l'hoquet. Tout l'monde s'est mis en pause.",
+      "gardee": true
+    },
+    {
+      "texte": "Mamie est bloquée depuis dix minutes. C'est d'ma faute."
+    },
+    {
+      "texte": "J'ai fait dé-manger sa purée à ma grand-mère."
+    },
+    {
+      "texte": "Mon hoquet, il a une touche avance rapide."
+    },
+    {
+      "texte": "R'garde la sauce. Elle bouge plus. Dans l'air."
+    }
+  ],
+  "twist": "Déjeuner de famille. Noé (12 ans, héros) a le hoquet, et à chaque « hic », tout le monde se met en pause, sauf lui : il a dormi sur la télécommande. La sauce de mamie reste en l'air. Hic : lecture. Hic : retour arrière, mamie dé-mange sa purée. Tonton commence l'histoire de sa mobylette : hic, avance rapide. Mamie demande « Bon, qui veut d'la… », Zoé lui fait peur : BOUH ! Hic : pause. Et le hoquet… est passé. Plus de hoquet, donc plus de lecture. Il tente tout. Rien. Alors il s'assoit à côté de mamie, et il la regarde vraiment, pour la première fois. Elle sourit tout le temps, en fait. Hic. « …sauce ? » « Moi, mamie. J'en veux plein. » Fin en boucle : un dernier hic rembobine jusqu'à la première image. Aucune autorité, aucun groupe visé, aucune marque.",
+  "cloture": "Et toi, t'appuierais sur quelle touche ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "hoquet",
+    "pause",
+    "sauce",
+    "mamie",
+    "lecture",
+    "sourit",
+    "télécommande",
+    "plein",
+    "touche"
+  ],
+  "mots_rouges": [
+    "Hic",
+    "HIC",
+    "BOUH",
+    "bloquée",
+    "mobylette",
+    "Rien",
+    "Wesh",
+    "arrière"
+  ],
+  "voix_persos": {
+    "noe": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.62
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.08,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "tonton": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.62
+    },
+    "zoe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.14,
+      "stabilite": 0.3,
+      "style": 0.65
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "En pause",
+      "texte": "J'ai eu l'hoquet. Tout l'monde s'est mis en pause.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "J'ai eu l'hoquet. Tout l'monde s'est mis en pause.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Même la sauce",
+      "texte": "J'te jure ! R'garde mamie. Bloquée. Même la sauce, elle attend.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "J'te jure ! R'garde mamie. Bloquée. Même la sauce, elle attend.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La télécommande",
+      "texte": "J'crois qu'j'ai dormi sur la télécommande. Bouge pas. Hic ! Tiens, mon grand. Mange.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "J'crois qu'j'ai dormi sur la télécommande. Bouge pas. Hic !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "mamie",
+          "texte": "Tiens, mon grand. Mange.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Retour arrière",
+      "texte": "Hic ! Oh non. Retour arrière. Mamie, elle vient d'dé-manger sa purée. J'oublierai jamais.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "Hic ! Oh non. Retour arrière. Mamie, elle vient d'dé-manger sa purée. J'oublierai jamais.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La mobylette",
+      "texte": "Alors moi, en quatre-vingt-dix-huit, j'avais une mobylette… Pas la mobylette. Allez, l'hoquet. Allez, allez… Hic ! Et voilà ! Avance rapide. Merci, l'sang.",
+      "repliques": [
+        {
+          "qui": "tonton",
+          "texte": "Alors moi, en quatre-vingt-dix-huit, j'avais une mobylette…",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "noe",
+          "texte": "Pas la mobylette. Allez, l'hoquet. Allez, allez… Hic !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "tonton",
+          "texte": "Et voilà !",
+          "pause_avant": 1.1
+        },
+        {
+          "qui": "noe",
+          "texte": "Avance rapide. Merci, l'sang.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Bouh",
+      "texte": "Bon. Qui veut d'la… BOUH ! Hic !",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Bon. Qui veut d'la…",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "zoe",
+          "texte": "BOUH !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "noe",
+          "texte": "Hic !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "C'est passé",
+      "texte": "Elle m'a fait peur. C'est passé. J'ai plus l'hoquet. Attends. J'ai plus l'hoquet. Et eux… ils sont en pause.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "Elle m'a fait peur. C'est passé. J'ai plus l'hoquet.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "noe",
+          "texte": "Attends. J'ai plus l'hoquet. Et eux… ils sont en pause.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Rien",
+      "texte": "Wesh ! J'ai bu la tête en bas. J'ai couru autour d'la table. J'ai r'tenu ma respiration. Rien !",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "Wesh ! J'ai bu la tête en bas. J'ai couru autour d'la table. J'ai r'tenu ma respiration. Rien !",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Mamie",
+      "texte": "Alors j'me suis assis à côté d'mamie. Franchement… j'l'avais jamais r'gardée aussi longtemps. Elle sourit tout l'temps, en fait.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "Alors j'me suis assis à côté d'mamie. Franchement… j'l'avais jamais r'gardée aussi longtemps. Elle sourit tout l'temps, en fait.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Sauce",
+      "texte": "Hic. …sauce ? Moi, mamie. J'en veux plein.",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "Hic.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "mamie",
+          "texte": "…sauce ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "noe",
+          "texte": "Moi, mamie. J'en veux plein.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, t'appuierais sur quelle touche ?",
+      "repliques": [
+        {
+          "qui": "noe",
+          "texte": "Et toi, t'appuierais sur quelle touche ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

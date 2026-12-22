@@ -1,0 +1,264 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "lits",
+  "episode": "regle-lits",
+  "id": "regle-lits",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE S'COUCHER FÂCHÉ… RÈGLE N°24",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de s'coucher fâché… Règle n°24",
+    "bio": [
+      "J'me suis couché fâché. Et mon lit s'est envolé, avec moi dessus.",
+      "Il redescend que si tu fais la paix… et là-haut, y'avait quelqu'un qui m'attendait."
+    ],
+    "question": "Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+    "rappel": "Règle n°25 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle24",
+      "#InThisTown",
+      "#GrandFrere",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'me suis couché fâché. Mon lit s'est envolé.",
+      "gardee": true
+    },
+    {
+      "texte": "Madame Colette dort dans l'ciel depuis mardi. Par fierté."
+    },
+    {
+      "texte": "Y'a un lit qui vient d'passer au-dessus d'chez moi."
+    },
+    {
+      "texte": "La nuit, dans ma rue, ça crie pardon depuis les nuages."
+    },
+    {
+      "texte": "J'ai croisé mon frère. À trois mille mètres. En pyjama."
+    }
+  ],
+  "twist": "Règle n°24 : on ne se couche jamais fâché, sinon le lit décolle, et il ne redescend que si on fait la paix. La nuit, le ciel est plein de lits : le voisin crie pardon pour les raviolis et redescend ; madame Colette est là-haut depuis mardi, elle s'excusera pas. Ilyes (11 ans, narrateur) est fâché contre son grand frère, parti travailler loin sans lui dire au revoir. Son lit monte au-dessus des nuages. Et là-haut, il y a un autre lit : son frère, en pyjama, de la neige plein les cheveux. Il dort là toutes les nuits depuis trois semaines, il l'attendait. « J't'ai pas dit au revoir… parce que j'aurais chialé devant toi. » Ils collent les deux lits, comme quand ils étaient petits, et ils redescendent tout doucement. Grand frère ; pas de mère.",
+  "cloture": "Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "lit",
+    "envolé",
+    "paix",
+    "frère",
+    "pardon",
+    "pyjama",
+    "attendait",
+    "collé",
+    "doucement",
+    "nuages"
+  ],
+  "mots_rouges": [
+    "fâché",
+    "interdit",
+    "PAS",
+    "décolle",
+    "chialé",
+    "semaines"
+  ],
+  "voix_persos": {
+    "ilyes": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.5
+    },
+    "nassim": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "voisin": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "colette": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.1,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.02,
+  "prononciation": {
+    "n°24": "numéro-vingt-quatre",
+    "n°25": "numéro-vingt-cinq"
+  },
+  "scenes": [
+    {
+      "titre": "Envolé",
+      "texte": "J'me suis couché fâché. Mon lit s'est envolé.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "J'me suis couché fâché. Mon lit s'est envolé.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°24",
+      "texte": "C'est la règle n°24, dans ma ville. Tu t'couches jamais fâché. Sinon, ton lit, il décolle. Et il r'descend que si tu fais la paix.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "C'est la règle n°24, dans ma ville. Tu t'couches jamais fâché. Sinon, ton lit, il décolle. Et il r'descend que si tu fais la paix.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Les raviolis",
+      "texte": "La nuit, ça plane de partout, j'te jure. Y'a mon voisin. Pardon pour les raviolis, chérie ! Et hop. Il r'descend.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "La nuit, ça plane de partout, j'te jure. Y'a mon voisin.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "voisin",
+          "texte": "Pardon pour les raviolis, chérie !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "ilyes",
+          "texte": "Et hop. Il r'descend.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Depuis mardi",
+      "texte": "Et y'a madame Colette. Elle, elle est là-haut depuis mardi. J'm'excuserai PAS !",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Et y'a madame Colette. Elle, elle est là-haut depuis mardi.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "colette",
+          "texte": "J'm'excuserai PAS !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Sans dire au revoir",
+      "texte": "Moi, c'est mon grand frère. Il est parti bosser loin. Sans m'dire au revoir. J'lui parle plus depuis trois semaines.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Moi, c'est mon grand frère. Il est parti bosser loin. Sans m'dire au revoir. J'lui parle plus depuis trois semaines.",
+          "pause_avant": 0.55
+        }
+      ]
+    },
+    {
+      "titre": "Ça monte",
+      "texte": "Alors l'lit, il monte. Au-dessus des toits. Au-dessus des nuages. Ça caille. Et j'dis rien, hein. C'est pas à moi d'm'excuser !",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Alors l'lit, il monte. Au-dessus des toits. Au-dessus des nuages. Ça caille. Et j'dis rien, hein. C'est pas à moi d'm'excuser !",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Un autre lit",
+      "texte": "Et là-haut… y'avait un autre lit.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Et là-haut… y'avait un autre lit.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "C'était lui",
+      "texte": "C'était lui. En pyjama. Avec d'la neige plein les cheveux.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "C'était lui. En pyjama. Avec d'la neige plein les cheveux.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Trois semaines",
+      "texte": "T'en as mis, du temps. Ça fait trois semaines que j'dors là.",
+      "repliques": [
+        {
+          "qui": "nassim",
+          "texte": "T'en as mis, du temps. Ça fait trois semaines que j'dors là.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Il m'attendait",
+      "texte": "Il m'attendait. Toutes les nuits.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Il m'attendait. Toutes les nuits.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Au revoir",
+      "texte": "J't'ai pas dit au revoir… parce que j'aurais chialé devant toi.",
+      "repliques": [
+        {
+          "qui": "nassim",
+          "texte": "J't'ai pas dit au revoir… parce que j'aurais chialé devant toi.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "On a collé les lits",
+      "texte": "On a rien dit. On a collé les lits. Comme quand on était p'tits. Et on est r'descendus. Tout doucement.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "On a rien dit. On a collé les lits. Comme quand on était p'tits. Et on est r'descendus. Tout doucement.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°25. Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°25. Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

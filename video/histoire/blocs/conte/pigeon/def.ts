@@ -92,7 +92,7 @@ export const DEF: DefMonde<Donnees> = {
       const co = T >= e.coin ? sursaut(T, e.coin, 24, 0.09) : 0;
       if (T >= e.coin - 0.01 && T < e.coin + 0.95 && p === "s7p2") {
         const u = (T - e.coin) / 0.14, k = u < 1 ? 1.25 * lisse(u) : 1 + 0.25 * co, fin = 1 - k01(T, e.coin + 0.8, e.coin + 0.95);
-        L.p.push({ m: repereEcran(cam, 2, 0.5, 0.165, 0.8 * k * fin + 0.001, 1024 / 560), tex: texCoin(), brut: 1, alpha: true, dessus: true });
+        L.p.push({ m: repereEcran(cam, 2, 0.5, 0.15, 0.7 * k * fin + 0.001, 1024 / 560), tex: texCoin(), brut: 1, alpha: true, dessus: true });
       }
       if (p === "s8p3") {
         const V = perches(d), P8 = PT(d);

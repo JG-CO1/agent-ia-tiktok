@@ -4,7 +4,8 @@ import { cut, t, type Donnees } from "../../../atelier/temps";
 import { bx, cy, pq, type ListeO } from "../../../atelier/dessin";
 import { PI, borne, debout, fen, k01, mel, mixM, pt, tr, type Mb, type Pose, type V3 } from "../../../fleurs/poses";
 import { assisSur, brasVers, mixP, plante, respire, squelette, suit, trajet, regarde } from "../../../physique/mouvement";
-import { ALI, LUI, ceinture } from "../../commun";
+import { ALI, LUI } from "../../commun";
+import { ceinture } from "./gants";
 import { SOL, chuteLente, duo, mel3, seul, teteDe, temps, type Boxe, type Frappe } from "./boxe";
 import { ALT, FRA } from "./decor";
 import { texRound } from "./toile";
@@ -287,10 +288,10 @@ export function gensSpinks(d: Donnees, T: number): ActeurM[] {
     const ap = Math.abs(Math.sin(T * 9)) * 0.22, s = seul(T, { id: "spinks", ech: 1.0, style: ST.spinks, face: F("normal", "doux", "doux", [0, 0], ["sueur"]), pos: () => [1.95, SOL, -0.2], ry: () => -0.75, torse: 0.08, y: -0.05, avance: 0.06, souffle: 0.8, regard: [-1.2, SOL + 2.4, 0.1], gants: { g: [0.24 + ap, -0.3, 0.72], d: [-0.24 - ap, -0.3, 0.72] } });
     return [a, s, acteur("arbitre", pr, -0.05, 1, qr, ST.arbitre, F("normal", "haut", "sourire"), { etat: { touche: ["ali"] } })];
   }
-  // champion pour la troisième fois : une ceinture à la taille, une sur chaque épaule
+  // champion pour la troisième fois : une ceinture à la taille, une brandie dans chaque poing
   const k = k01(T, c(236) + 0.2, w(239)), r = 0.05 * Math.sin(T * 4.4), l = k01(T, w(240) + 0.4, w(240) + 1.6);
-  return [seul(T, { id: "ali", ech: E_ALI, style: ST.ali, face: l > 0.5 ? F("ferme", "doux", "sourire") : cil(T, F("normal", "haut", "sourire")), pos: () => [0, SOL, 0.2], ry: () => 0, torse: -0.03, y: -0.02, avance: 0.08, large: 0.3, souffle: 0.5, tete: [0, mel(0.02, -0.16, l), 0], gants: { g: [mel(0.8, 0.74, k), mel(-0.72, 0.82 + r, k), mel(0.4, 0.14, k)], d: [mel(-0.8, -0.74, k), mel(-0.72, 0.82 + r, k), mel(0.4, 0.14, k)] },
-    plus: (L, sq) => { ceinture(L, tr(sq.torse, [0, 0.12, 0.37]), 0.95); for (const s of [-1, 1]) { const M = tr(sq.torse, [s * 0.34, 0.68, 0.36], [-0.08, 0, s * 1.35]); ceinture(L, M, 0.8); } } })];
+  return [seul(T, { id: "ali", ech: E_ALI, style: ST.ali, face: l > 0.5 ? F("ferme", "doux", "sourire") : cil(T, F("normal", "haut", "sourire")), pos: () => [0, SOL, 0.2], ry: () => 0, torse: -0.03, y: -0.02, avance: 0.08, large: 0.3, souffle: 0.5, tete: [0, mel(0.02, -0.16, l), 0], gants: { g: [mel(0.82, 1.02, k), mel(-0.72, 0.72 + r, k), mel(0.4, 0.16, k)], d: [mel(-0.82, -1.02, k), mel(-0.72, 0.72 + r, k), mel(0.4, 0.16, k)] },
+    plus: (L, sq) => { ceinture(L, tr(sq.torse, [0, 0.12, 0.37]), 0.95); for (const [q, s] of [[sq.coudeG, 1], [sq.coudeD, -1]] as const) { const G = pt(q, [0, -0.52, 0.03]); ceinture(L, tr(null, [G[0] + s * 0.04, G[1] + 0.04, G[2] + 0.36], [-0.1, s * 0.12, s * (0.16 + 0.05 * Math.sin(T * 4.4 + s))]), 0.86); } } })];
 }
 /** Instants utiles aux effets et aux sons. */
 export { borne, plante, regarde };

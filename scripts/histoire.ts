@@ -332,7 +332,7 @@ async function rendu() {
       const fr = choisis.length === 1 ? [0.02, 0.2, 0.4, 0.6, 0.8, 0.98] : choisis.length <= 4 ? [0.04, 0.35, 0.65, 0.96] : [0.05, 0.5, 0.95];
       for (const p of choisis) for (const f of fr) instants.push({ t: p.debut + (p.fin - p.debut) * f, nom: p.def.id });
     }
-    const tmp = path.join(outDir, "planche-tmp");
+    const tmp = path.join(outDir, `planche-tmp-${process.pid}`); // un dossier par lancement : deux planches de la même vidéo peuvent tourner ensemble
     fs.rmSync(tmp, { recursive: true, force: true });
     fs.mkdirSync(tmp, { recursive: true });
     const echelle = Number(process.env.ECHELLE ?? 0.3);

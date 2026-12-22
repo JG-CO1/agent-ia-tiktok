@@ -4,7 +4,8 @@ import { banc, chaise, nuance, poussiere } from "../../../atelier/decors";
 import { memoLieu } from "../../../atelier/Scene";
 import { texHalo } from "../../../atelier/toile";
 import { PI, alea, borne, tr, type M4, type V3 } from "../../../fleurs/poses";
-import { ceinture, ring, tabouret } from "../../commun";
+import { ring, tabouret } from "../../commun";
+import { ceinture } from "./gants";
 import { SOL } from "./boxe";
 import { texBanderole, texFaisceau, texFumee, texPlaque, texTableau, texTribune, type Public } from "./toile";
 

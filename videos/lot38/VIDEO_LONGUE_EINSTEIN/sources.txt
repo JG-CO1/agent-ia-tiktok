@@ -1,0 +1,345 @@
+SOURCES — ALBERT EINSTEIN (vidéo longue, vies racontées en blocs n°8)
+==============================================================================
+
+Pages ouvertes et archivées le 2026-12-22. Chaque extrait a été comparé mot pour mot au texte de la page (scripts/sportifs/verif_sources.py).
+Aucune citation ni aucun dialogue inventés. Images : personnages en blocs, scènes reconstituées.
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Adolescent, il imagine qu'il court après un rayon de lumière
+    Source [qi] : What Was Albert Einstein's IQ? (Biography.com, mise à jour le 12/06/2020)
+    URL : https://www.biography.com/scientists/a1332649016/albert-einstein-iq
+    Extrait exact : « Einstein’s famous teenage thought experiment, in which he visually imagined chasing after a light beam »
+
+[00:08] Le GPS repose sur la relativité
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Today, the theories of relativity underpin the accuracy of GPS technology, among other phenomena. »
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « Non-scientists rely on relativity every day, as satellite navigation systems use it to pinpoint travel coordinates. »
+
+[00:13] Ses parents s'inquiètent et le font examiner
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « His parents worried that there was something wrong with him early on and even had him examined by doctors. »
+
+CHAPITRE 1 : LA BOUSSOLE
+------------------------------------------------------------------------------
+[00:21] Naissance le 14 mars 1879 à Ulm
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Albert Einstein was born on March 14, 1879, in Ulm, Württemberg, Germany. »
+
+[00:30] Il ne parle vraiment qu'après deux ans
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « He didn't really start using words until after he was two years old »
+
+[00:35] Des pauses étranges ; la domestique le trouvait bête
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « even after he started speaking, he often took unnatural pauses »
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « many biographies on Einstein include the family maid's opinion of young Einstein. She thought he was "a dope." »
+    Remarque : Style indirect : « pour elle, ce petit, il est un peu bête ».
+
+[00:43] À cinq ans, la boussole offerte par son père
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « A gift of a compass from his father when he was five years old led to a lifetime fascination with magnetic fields. »
+
+[01:02] Violon à six ans, à la demande de sa mère ; Mozart
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « At the age of 6, he took up the violin at his mother's request. Einstein was quickly won over by classical music, especially the works of Wolfgang Mozart. »
+
+[01:08] Il était bon élève, surtout en maths et en sciences ; il n'aimait pas la façon d'enseigner
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « Despite some claims, he actually did well in his classes, especially math and science. Einstein, however, didn't like the way he was taught. »
+
+[01:21] Son oncle Jakob et l'algèbre ; Max Talmud, étudiant, et ses livres
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « His uncle, Jakob Einstein, introduced him to algebra. »
+    Source [fac] : 5 Fascinating Facts About Albert Einstein (Biography.com, mise à jour le 11/06/2020)
+    URL : https://www.biography.com/scientists/a44402736/albert-einstein-facts
+    Extrait exact : « Talmud visited the Einstein home for dinner weekly for a time and brought books for young Einstein to read. »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « a children’s science text that inspired Einstein to dream about the nature of light »
+
+[01:31] Contrat perdu, famille à Milan, lui reste à Munich
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Hermann relocated the family to Milan, Italy, in the mid-1890s after his business lost out on a major contract. Einstein was left at a relative’s boarding house in Munich to complete his schooling »
+
+[01:41] Le certificat médical et le départ (« allegedly »)
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein allegedly withdrew from classes, using a doctor’s note to excuse himself and claim nervous exhaustion. »
+    Remarque : La page dit « allegedly » : la vidéo dit « on raconte ».
+
+[01:47] Ses parents inquiets pour son avenir
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « his parents understood Einstein’s perspective but were concerned about his future prospects as a school dropout »
+
+CHAPITRE 2 : LE BUREAU
+------------------------------------------------------------------------------
+[01:54] Zurich : excellentes notes en maths et physique, mais il doit finir le lycée
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « specifically due to his superb mathematics and physics scores on the entrance exam. He was still required to complete his pre-university education first »
+
+[02:16] Mileva Maric, étudiante en physique ; lettres scientifiques ; mariage le 6 janvier 1903
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein met Maric, a Serbian physics student. »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « correspondence via letters in which he expressed many of his scientific ideas »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein married Mileva Maric on January 6, 1903. »
+
+[02:23] Des professeurs froissés ; pas de poste universitaire
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein faced major challenges in terms of finding academic positions, having alienated some professors over not attending class more regularly in lieu of studying independently. »
+
+[02:35] 1902 : employé au bureau suisse des brevets
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein eventually found steady work in 1902 after receiving a referral for a clerk position in a Swiss patent office. »
+
+[02:48] 1905 : quatre articles, l'« année miracle »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « In 1905—seen by many as a “miracle year” for the theorist—Einstein had four papers published in the Annalen der Physik, one of the best-known physics journals of the era. »
+    Remarque : Âge calculé (né le 14 mars 1879).
+
+[03:00] L'espace et le temps sont liés
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « The theory explains that space and time are actually connected »
+
+[03:07] E = mc² : beaucoup d'énergie dans un peu de matière
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « This equation suggested that tiny particles of matter could be converted into huge amounts of energy »
+
+CHAPITRE 3 : L'ÉCLIPSE
+------------------------------------------------------------------------------
+[03:46] La gravité est une courbure de l'espace-temps, et la lumière la suit
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « gravity—as explained by relativity—is a curving or warping of space-time caused by concentrations of mass and energy. According to Einstein, this affects the motion of anything that passed nearby, including light. »
+    Remarque : Le drap et la bille : image pédagogique habituelle, pas une expérience d'Einstein.
+
+[03:47] Novembre 1915 : relativité générale, sommet de ses recherches
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « By November 1915, Einstein completed the general theory of relativity »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein considered this theory the culmination of his life research. »
+
+[04:13] Il demande une expérience dès 1911 et cherche lui-même l'argent
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « he asked researchers to carry out an eclipse experiment as early as 1911. He even raised his own money to fund it. »
+
+[04:18] 1914 : l'expédition de Freundlich annulée par la guerre
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « He found a volunteer in German astronomer Erwin Freundlich in 1914, but the expedition was scrapped following the assassination of Archduke Franz Ferdinand and the outbreak of World War I. »
+
+[04:26] 29 mai 1919 : l'île de Principe et Sobral, au Brésil
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « launched expeditions to chart stars during the total solar eclipse on May 29, 1919 »
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « Eddington traveled to the island of Principe, off the African coast, while Dyson sent two members of his staff to Sobral, Brazil »
+
+[04:39] Un peu plus de cinq minutes ; plaques de verre
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « had more than 5 minutes to examine the sky. The stars’ positions were recorded on glass plates »
+
+[04:46] Septembre 1919 : le télégramme ; il avait raison
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « Einstein found out in September 1919 via telegram the results of the experiment had proven him correct. »
+    Remarque : La page précise que les plaques d'un des télescopes, floues, ont été écartées.
+
+[04:53] Pas surpris, selon un témoin
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « physicist Ilse Rosenthal-Schneider was allegedly with Einstein when he received the message and surprised by his lack of enthusiasm for the findings »
+    Remarque : Attribué (« d'après quelqu'un qui était là »).
+
+CHAPITRE 4 : LA STAR
+------------------------------------------------------------------------------
+[04:58] 6 novembre 1919, à Londres, devant un portrait de Newton
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « Eddington presented the results at a Royal Society meeting in London on November 6, 1919—in front of a picture of Sir Isaac Newton, whose ideas of gravity Einstein had revolutionized—and they were published the following day. »
+
+[05:09] Le Times de Londres : « revolution in science » ; popularité immédiate
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « The Times of London called the findings a “revolution in science,” and Einstein’s popularity skyrocketed. »
+
+[05:20] Tournées, files d'attente, une femme s'évanouit (selon le magazine Discover)
+    Source [ecl] : Albert Einstein, General Relativity, and the 1919 Solar Eclipse (Biography.com, publiée le 05/04/2024)
+    URL : https://www.biography.com/scientists/albert-einstein-solar-eclipse-proved-theory-of-relativity
+    Extrait exact : « He soon embarked on lecture tours across the United States, United Kingdom, France, and Japan, with crowds lining up to see him. According to Discover magazine, one woman even fainted upon meeting Einstein. »
+
+[05:27] Nobel de physique 1921, pour l'effet photoélectrique et pas pour la relativité ; il en parle quand même
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « In 1921, Einstein won the Nobel Prize in Physics for his explanation of the photoelectric effect, since his ideas on relativity were still considered questionable. »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « during his acceptance speech, he still opted to speak about relativity »
+
+[05:43] Le réfrigérateur Einstein-Szilard
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « Their research led to the creation of a refrigerator pump that required no moving parts, resulting in what is most commonly called the Einstein refrigerator »
+
+[05:56] La constante cosmologique, puis l'expansion de l'univers (Hubble)
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein did make one mistake when developing his general theory, which naturally predicted the universe is either expanding or contracting. Einstein didn’t believe this prediction initially »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « he factored in a “cosmological constant” to his equation »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « astronomer Edwin Hubble deduced that we indeed inhabit an expanding universe »
+
+CHAPITRE 5 : LA LETTRE
+------------------------------------------------------------------------------
+[06:33] Les Juifs exclus de l'université ; Einstein visé
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Jewish citizens were barred from university work and other official jobs, and Einstein himself was targeted to be killed. »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « influenced other scientists to label Einstein’s work “Jewish physics.” »
+
+[06:40] 1933 : Princeton, jusqu'à la fin de sa vie
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « In 1933, Einstein took on a position at the Institute for Advanced Study in Princeton, New Jersey, where he would spend the rest of his life. »
+
+[06:48] 1939 : la visite de Szilard, l'uranium et la crainte d'une bombe nazie
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « In 1939, Szilard visited his old friend Einstein, stunning the fellow physicist by describing the nuclear chain reaction concept. »
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « Szilard became deeply concerned about idea of Hitler obtaining an atomic bomb first »
+
+[07:04] Pacifiste ; lettre du 2 août 1939 au président Roosevelt
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « A pacifist who despised war »
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « sent a letter dated August 2, 1939, urging Roosevelt about the possibility that Nazi Germany could develop an atomic bomb »
+
+[07:17] Écarté du projet Manhattan : habilitation refusée
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « the U.S. Army Intelligence office denied Einstein a security clearance to participate in the project »
+
+[07:19] 1945 : Hiroshima et Nagasaki, sans qu'il soit au courant
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « had no prior knowledge of plans to use the atomic bombings at Hiroshima and Nagasaki in 1945 »
+
+[07:30] 1954 : dans une lettre à Linus Pauling, la « grande erreur » de sa vie
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « In 1954, one year before his death, Einstein discussed the matter in a letter to his friend, chemist Linus Pauling. »
+    Source [bom] : Albert Einstein Regretted His Role in the Atomic Bomb’s Creation (Biography.com, mise à jour le 07/01/2024)
+    URL : https://www.biography.com/scientists/a44402742/albert-einstein-role-in-the-atomic-bomb
+    Extrait exact : « he nevertheless described his letter to Roosevelt as the “one great mistake in my life.” »
+    Remarque : Dit au style indirect.
+
+[07:36] Le comité d'urgence des savants de l'atome
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein became a major player in efforts to curtail usage of the A-bomb. The following year, he and Szilard founded the Emergency Committee of Atomic Scientists »
+
+[07:44] 1946 : le racisme est une maladie (université Lincoln)
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « campaigned for civil rights, calling racism a “disease” in a 1946 Lincoln University speech »
+
+CHAPITRE 6 : LA LANGUE
+------------------------------------------------------------------------------
+[07:55] Pas de chaussettes : le gros orteil fait des trous
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « he stopped wearing them because he was annoyed by his big toe pushing through the material and creating a hole »
+
+[08:05] Dix heures de sommeil, siestes, cuillère (« is said to »)
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « claiming he needed 10 hours of sleep per day to function well »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « He is said to have held objects like a spoon or pencil in his hand while falling asleep. »
+    Remarque : Annoncé « on raconte ».
+
+[08:16] La photo de la langue, le soir de ses 72 ans
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « sticking out his tongue while leaving his 72nd birthday party on March 14, 1951 »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Tired from doing so all night, he refused and rebelliously stuck his tongue out at the crowd for a moment before turning away. »
+
+[08:35] Il commande des tirages pour ses amis
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein was amused by the picture and ordered several prints to give to his friends. »
+
+[08:40] La théorie du champ unifié
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « an all-embracing paradigm meant to unify the varied laws of physics »
+
+[08:44] Il refuse l'opération
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « He was taken to the hospital for treatment but refused surgery, believing that he had lived his life and was content to accept his fate. »
+
+[08:52] Mort le 18 avril 1955 ; derniers mots en allemand, que l'infirmière ne comprend pas (BBC)
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein died on April 18, 1955, at age 76 »
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « Einstein muttered a few words in German at the moment of his death. However, the nurse on duty didn’t speak German so their translation was lost forever. »
+
+[09:04] 2018 : l'étoile S2 et le trou noir confirment la théorie
+    Source [bio] : Albert Einstein: Biography, Physicist, Nobel Prize Winner (Biography.com, mise à jour le 20/07/2023)
+    URL : https://www.biography.com/scientists/albert-einstein
+    Extrait exact : « in 2018, a team of scientists confirmed one aspect of Einstein’s general theory of relativity: that the light from a star passing close to a black hole would be stretched to longer wavelengths »
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- Non raconté (aucune polémique) : la vie privée (Lieserl, le divorce de 1919, le second mariage), la proposition de présider Israël en 1952, l'étude de son cerveau après sa mort.
+- À savoir : la page « bio » rappelle que ses carnets de voyage des années 1920 contiennent des remarques méprisantes sur des peuples rencontrés ; la vidéo ne le présente donc pas comme un modèle parfait, elle cite seulement sa prise de position de 1946 contre le racisme.
+- Aucune citation présentée comme exacte : les propos sont tous dits au style indirect, ou annoncés « on raconte » quand la source elle-même est prudente.
+- Les sites nobelprize.org, ias.edu, britannica.com et wikipedia.org n'étaient pas accessibles depuis la machine de production : les faits reposent sur cinq pages de Biography.com.
+- La photo de la langue n'est ni montrée ni imitée à l'identique (droits du photographe) : la scène est rejouée en blocs, sous un autre angle.
+- Les bombes de 1945 et les persécutions ne sont jamais montrées : lumière, silence, objets.
