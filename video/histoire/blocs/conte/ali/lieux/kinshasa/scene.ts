@@ -31,7 +31,7 @@ export const ST = {
 };
 /** Battement de paupières. */
 const cil = (T: number, f: Face, g = 0): Face => ((T + g * 1.37) % 3.1 < 0.11 ? { ...f, yeux: "ferme" } : f);
-const CALME = F("plisse", "plat", "pince"), MALIN = F("plisse", "haut", "doux"), PIEGE = F("plisse", "haut", "sourire");
+const CALME = F("plisse", "plat", "ferme"), MALIN = F("plisse", "haut", "doux"), PIEGE = F("plisse", "haut", "sourire");
 const FORCE = F("plisse", "colere", "pince"), CRI = F("plisse", "colere", "force");
 export const E_ALI = 1.02, E_FOR = 1.1, E_FRA = 0.99;
 
@@ -50,7 +50,7 @@ const coups = (l: C[]): Frappe[] => l.map(([q, cote, genre, but, force, aller]) 
 /** Ouverture : le premier coup part au ralenti. Temps du combat = temps de la vidéo après 1,35 s. */
 export const OUV: Frappe[] = [
   { t: 0.95, de: "foreman", cote: "g", genre: "direct", but: "gants", force: 1.35, aller: 0.24, dec: [0, 0.02, 0.05], tient: 0.08 },
-  ...coups([[1.72, "d", "crochet", "flanc", 1], [2.38, "g", "crochet", "gants", 1.25], [2.86, "d", "crochet", "flanc", 1.1], [3.2, "g", "direct", "gants", 0.8], [3.86, "d", "direct", "glisse", 0.7], [5.0, "d", "direct", "gants", 1.2, 0.2], [5.75, "d", "crochet", "gants", 1.1], [6.95, "g", "crochet", "flanc", 1.2], [7.5, "d", "crochet", "gants", 1.4, 0.22], [8.25, "g", "direct", "gants", 1], [8.75, "d", "crochet", "flanc", 1.1], [9.5, "g", "crochet", "gants", 1.2], [10.0, "d", "crochet", "flanc", 1.1], [10.55, "g", "direct", "gants", 1.1], [11.05, "d", "crochet", "gants", 1.2], [11.85, "g", "direct", "glisse", 0.8], [12.5, "d", "direct", "glisse", 0.7], [15.95, "g", "crochet", "gants", 1.1], [16.5, "d", "crochet", "flanc", 1.1]]),
+  ...coups([[1.72, "d", "crochet", "flanc", 1], [2.38, "g", "crochet", "gants", 1.25], [2.86, "d", "crochet", "flanc", 1.1], [3.2, "g", "direct", "gants", 0.8], [3.86, "d", "direct", "glisse", 0.7], [5.0, "g", "direct", "gants", 1.2, 0.2], [5.75, "g", "crochet", "gants", 1.1], [6.95, "g", "crochet", "flanc", 1.2], [7.5, "d", "crochet", "gants", 1.4, 0.22], [8.25, "g", "direct", "gants", 1], [8.75, "d", "crochet", "flanc", 1.1], [9.5, "g", "crochet", "gants", 1.2], [10.0, "d", "crochet", "flanc", 1.1], [10.55, "g", "direct", "gants", 1.1], [11.05, "d", "crochet", "gants", 1.2], [11.85, "g", "direct", "glisse", 0.8], [12.5, "d", "direct", "glisse", 0.7], [15.95, "g", "crochet", "gants", 1.1], [16.5, "d", "crochet", "flanc", 1.1]]),
 ];
 export const tauOuv = (T: number): number => temps([[0, 0.70], [0.72, 0.84], [0.93, 0.945], [1.08, 1.0], [1.35, 1.35]], T);
 function ouverture(d: Donnees, T: number): ActeurM[] {
@@ -125,7 +125,7 @@ function apres(d: Donnees, T: number): ActeurM[] {
     const pa: V3 = [1.75, SOL, 0.55], b = Math.sin((T - c(129)) * 5.2), po = plante(pa, PI - 0.2, 1, { ...debout(T), torse: 0.62, y: -0.2, tete: [0, 0.1, 0], bd: [-1.9 - 0.75 * Math.max(0, b), 0.12, -0.15], bg: [-0.3, 0.35, -0.5] }, 0.3);
     g.push(acteur("arbitre", pa, PI - 0.2, 1, po, ST.arbitre, F("grand", "plat", "o"), { ouv: b > 0.2 ? 2 : 0, etat: { recule: true } }));
     const l = k01(T, w(131), w(136));
-    g.push(seul(T, { id: "ali", ech: E_ALI, style: ST.ali, face: cil(T, l > 0.5 ? F("ferme", "doux", "doux") : F("normal", "plat", "pince")), pos: () => [-1.55, SOL, 0.35], ry: () => 0.35, torse: 0.06 - 0.12 * l, y: -0.04, tete: [0, -0.34 * l, 0], garde: mel(0.25, 0.0, l), souffle: 0.95, avance: 0.1, large: 0.27 }));
+    g.push(seul(T, { id: "ali", ech: E_ALI, style: ST.ali, face: cil(T, l > 0.5 ? F("ferme", "doux", "doux") : F("plisse", "doux", "ferme")), pos: () => [-1.55, SOL, 0.35], ry: () => 0.35, torse: 0.06 - 0.12 * l, y: -0.04, tete: [0, -0.34 * l, 0], garde: mel(0.25, 0.0, l), souffle: 0.95, avance: 0.1, large: 0.27 }));
     return g;
   }
   // couronne : la ceinture passe au-dessus de la tête, bras tendus
@@ -156,7 +156,7 @@ function foremanPose(d: Donnees, T: number): ActeurM {
 const arbitreA = (T: number, p: V3, ry: number, o: { regard?: V3; bg?: Mb; bd?: Mb; ouv?: number } = {}): ActeurM => { const q = plante(p, ry, 1, { ...debout(T, 3), ...(o.bg ? { bg: o.bg } : {}), ...(o.bd ? { bd: o.bd } : {}) }); if (o.regard) q.tete = regarde(p, ry, 1, o.regard); return acteur("arbitre", p, ry, 1, q, ST.arbitre, cil(T, F("normal", "plat", "pince"), 4), { ouv: o.ouv ?? 0, etat: { recule: true } }); };
 /** Entrée d'Ali dans l'allée, peignoir blanc, un soigneur devant. */
 function entree(d: Donnees, T: number): ActeurM[] {
-  const { c } = K(d), t0 = c(13) - 1.5, j = trajet([[3.15, 16.4], [3.2, 6.6]], t0, 2.05), j2 = trajet([[2.6, 14.2], [2.7, 5.2]], t0 - 0.1, 2.05);
+  const { c } = K(d), t0 = c(10) - 1.5, j = trajet([[3.15, 16.4], [3.2, 6.6]], t0, 2.05), j2 = trajet([[2.6, 14.2], [2.7, 5.2]], t0 - 0.1, 2.05);
   const a = suit(j, T, E_ALI, () => 0, { haut: { bg: [-0.75, 0.2, -1.3], bd: [-0.7, 0.2, -1.35] }, regard: [2, 3, 0] }), b = suit(j2, T, 0.98, () => 0, { amp: 0.8 });
   return [acteur("ali", a.p, a.ry, E_ALI, a.pose, ST.robe, F("normal", "plat", "pince")), acteur("coin1", b.p, b.ry, 0.98, b.pose, ST.coin, F("normal", "plat", "pince"))];
 }
@@ -185,19 +185,23 @@ function faceAFace(T: number): ActeurM[] {
 export const PORTEUR: V3 = [2.35, 0, 5.75];
 function porteur(T: number, n: string): ActeurM {
   const ry = 0.32, b = 0.05 * Math.sin(T * 3), sq = squelette(PORTEUR, ry, { ...debout(T), y: 0 }, 0.96), mi: V3 = pt(sq.torse, [0, 1.86, 0.34]);
-  const pose = plante(PORTEUR, ry, 0.96, debout(T)), M = tr(null, [mi[0], mi[1] + 0.42, mi[2]], [0.02, ry + 0.06 * Math.sin(T * 2.2), b]);
-  pose.bg = brasVers(sq, "g", pt(M, [0.56, -0.5, -0.02])).m; pose.bd = brasVers(sq, "d", pt(M, [-0.56, -0.5, -0.02])).m;
+  const pose = plante(PORTEUR, ry, 0.96, debout(T)), M = tr(null, [mi[0], mi[1] + 0.68, mi[2]], [0.02, ry + 0.06 * Math.sin(T * 2.2), b]);
+  pose.bg = brasVers(sq, "g", pt(M, [0.6, -0.62, -0.02])).m; pose.bd = brasVers(sq, "d", pt(M, [-0.6, -0.62, -0.02])).m;
   return acteur("porteur", PORTEUR, ry, 0.96, pose, { peau: "#6A4430", poil: "#15100E", coupe: "court", tenue: "chemise", haut: "#E4DCC8", bas: "#2E3440", pied: "#1A1A1E", c2: "#FFFFFF", c3: "#B8242C", acc: ["noeud"] } as Style, F("normal", "haut", "pince"), { figurant: true, plus: (L) => { bx(L, [0, 0, -0.03], [1.5, 1.25, 0.05], "#D8D0BC", "papier", undefined, M, undefined, false); pq(L, [0, 0, 0.003], [1.46, 1.217], texRound(n), { M, rug: 0.95 }); } });
 }
 
-export function gensBase(d: Donnees, T: number): ActeurM[] {
-  const { c, o } = K(d);
+/** « Tu te souviens du tout début ? » : on revoit le premier coup de la vidéo. Rend le temps de l'ouverture pendant ces mots, sinon T. */
+export const souvenir = (d: Donnees, T: number): number => { const { c } = K(d); return T >= c(13) && T < c(20) ? T - c(13) + 0.12 : T; };
+export function gensBase(d: Donnees, T0: number): ActeurM[] {
+  const { c, o } = K(d), T = souvenir(d, T0);
   if (T < 100) return T < o(45) ? ouverture(d, T) : [];
-  if (T < c(6)) return [foremanPose(d, T - 0), arbitreA(T, [-0.9, SOL, 0.6], PI / 2)];
-  if (T < c(13)) return fete(T);
-  if (T < c(24)) return [...entree(d, T), foremanPose(d, T), arbitreA(T, [-1.2, SOL, -0.4], 0.6)];
+  if (T < c(6)) return [foremanPose(d, T), arbitreA(T, [-0.9, SOL, 0.6], PI / 2)];
+  if (T < c(10)) return fete(T);
+  if (T < c(13)) return [...entree(d, T), foremanPose(d, T), arbitreA(T, [-1.2, SOL, -0.4], 0.6)];
+  const robe = (): ActeurM => seul(T, { id: "ali", ech: E_ALI, style: ST.robe, face: cil(T + 0.9, F("plisse", "plat", "ferme", [0.35, 0])), pos: () => [-2.3, SOL, 1.4], ry: () => 0.75, torse: 0.05, y: -0.03, tete: [0.12 * Math.sin(T * 1.6), 0.03, 0.03 * Math.sin(T * 2.2)], garde: 0.35, souffle: 0.35, avance: 0.1 });
+  if (T < c(24)) return [robe(), foremanPose(d, T), arbitreA(T, [-0.9, SOL, -2.4], 0.3, { regard: [1.1, SOL + 2.8, -0.9] })];
   if (T < c(45)) return [foremanPose(d, T)];
-  if (T < c(50)) return [seul(T, { id: "ali", ech: E_ALI, style: ST.robe, face: cil(T + 0.9, F("plisse", "plat", "pince", [0.35, 0])), pos: () => [-2.3, SOL, 1.4], ry: () => 0.75, torse: 0.05, y: -0.03, tete: [0.12 * Math.sin(T * 1.6), 0.03, 0.03 * Math.sin(T * 2.2)], garde: 0.35, souffle: 0.35, avance: 0.1 }), { ...foremanPose(d, c(24) + 0.2), p: [1.1, SOL, -0.9] as V3 }];
+  if (T < c(50)) return [robe(), foremanPose(d, c(24) + 0.2)];
   if (T < c(59)) return faceAFace(T);
   if (T < c(74)) return reculade(d, T);
   if (T < c(111)) return sousCordes(d, T);

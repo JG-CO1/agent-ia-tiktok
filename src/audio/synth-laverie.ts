@@ -85,13 +85,17 @@ function bulleS(f: number, dur = 0.07) { return osc(dur, (t) => f * (1 + 1.1 * (
 function explosion() {
   const b = buf(3.4);
   ajouter(b, osc(1.1, (t) => 34 + 88 * expo(t, 0.05), (t) => att(t, 0.001) * expo(t, 0.34) * 1.25), 0);
-  ajouter(b, bruit(0.4, 4800, () => 5200, (t) => att(t, 0.0008) * expo(t, 0.07)), 0, 1.3);
+  ajouter(b, bruit(0.4, 4800, () => 3600, (t) => att(t, 0.0008) * expo(t, 0.07)), 0, 0.8);
   ajouter(b, bande(2.6, 4801, (t) => 420 + 2300 * expo(t, 0.35), 0.6, (t) => lisse(t / 0.03) * expo(t, 0.62)), 0.01, 1.15);
   ajouter(b, bruit(2.8, 4802, (t) => 300 + 900 * expo(t, 0.5), (t) => lisse(t / 0.08) * expo(t, 0.9)), 0.02, 1.1);
   ajouter(b, aigu(3.0, 4803, (t) => lisse(t / 0.2) * expo(Math.max(0, t - 0.2), 0.85) * 0.12), 0.1);
   ajouter(b, cloche(96, 1.6, TOLE, 0.4, { frappe: 0.8, brillance: 2400 }), 0, 0.5);
   const r = rng(4804);
   for (let i = 0; i < 90; i++) ajouter(b, bulleS(300 + 1300 * r() ** 2, 0.03 + 0.06 * r()), 0.25 + 2.6 * r() ** 1.4, 0.2 * (1 - 0.6 * r()));
+  // compression douce : le corps de la vague reste présent après l'attaque
+  let c = 0;
+  for (const x of b) c = Math.max(c, Math.abs(x));
+  for (let i = 0; i < b.length; i++) b[i] = Math.tanh((b[i] / c) * 4.5);
   return fondu(salle(b, 0.3, 0.84, 0.5), 0.0008, 0.6);
 }
 /** La vague au ralenti : nappe d'eau grave, étouffée, qui passe. */

@@ -11,7 +11,7 @@ import { bornes, passage } from "../../temps";
 import { poseVelo, velo } from "./velo";
 import { SOL, cordesSouples, gantDe, pliDos, type Frappe } from "./boxe";
 import { CORDES, LAMPES, LAMPES_USA, RANGS, TRIB, banderole, ceintureSur, decor, fumee, moucherons, poussiere, proches, projo, tableau, tribunes, ventilos, type Vue } from "./decor";
-import { FINAL, K, OUV, coupsManille, gensBase, gensManille, gensSpinks, listeCorde, tKO, tauFin, tauOuv } from "./scene";
+import { FINAL, K, OUV, coupsManille, gensBase, gensManille, gensSpinks, listeCorde, souvenir, tKO, tauFin, tauOuv } from "./scene";
 
 const ouA = (d: Donnees, T: number): string => {
   const p = passage(d, T);
@@ -31,8 +31,7 @@ function ferveur(d: Donnees, T: number): number {
   if (T < 100) return 0.55 * nuit(d, T) + 0.15 * fen(T, 1, 1.4, 3, 4) * nuit(d, T) * (T < o(41) ? 1 : 1);
   if (p === "manille") return T < c(170) ? 0.6 : T < c(187) ? 0.15 : T < c(190) ? 0.7 : 0.12;
   if (p === "spinks") return T < c(219) ? 0.45 : 0.95;
-  if (T < c(13)) return 0.85;
-  if (T < c(24)) return 0.95;
+  if (T < c(24)) return 0.9;
   if (T < c(111)) return 0.6;
   return mel(0.65, 1.15, k01(T, k.sol - 1.1, k.sol + 0.1));
 }
@@ -46,7 +45,7 @@ function sueur(L: ListeO, u: number, p: V3, n: V3, force: number, g: number, nb 
   for (let i = 0; i < nb * force; i++) {
     const a = alea(g + i * 3) * 2 * PI, b = alea(g + i * 7), v = (1.4 + 3.8 * b) * force, o = 0.35 + 0.9 * alea(g + i * 5), e = (0.018 + 0.036 * alea(g + i * 11)) * e0 * (1 - 0.6 * u);
     const x = p[0] + (n[0] * 1.1 + Math.cos(a) * o * 0.7) * v * u, y = p[1] + (0.35 + n[1] + Math.sin(a) * o * 0.8) * v * u - 5.5 * u * u, z = p[2] + (n[2] * 1.1 + Math.sin(a * 1.7) * o * 0.7) * v * u;
-    if (y > SOL + 0.02) sp(L, [x, y, z], [e, e * 1.35, e], "#DCEFFF", i % 3 ? "lisse" : "lum", undefined, null, 0.85);
+    if (y > SOL + 0.02) sp(L, [x, y, z], [e, e * 1.35, e], "#EAF4FF", "lum", undefined, null, i % 3 ? 0.62 : 1);
   }
 }
 /** Souffle court autour du point d'impact (anneau pâle). */
@@ -75,7 +74,7 @@ function choc(L: ListeO, T: number, t0: number, c: V3, ax: V3, cam: Vue): void {
       const x = -3.7 + e * (i + 0.5), z = -3.7 + e * (j + 0.5), dx = x - c[0], dz = z - c[2], s = borne(dx * ax[0] + dz * ax[2], -1.3, 1.3), r = Math.hypot(dx - s * ax[0], dz - s * ax[2]);
       if (r < 0.62) continue;
       const w = r - 0.62 - u * 6.5, y = 0.2 * Math.exp(-u / 0.42) * Math.exp(-r * 0.22) * Math.exp(-w * w * 3.2);
-      if (y > 0.012) bx(L, [x, SOL + y / 2, z], [e * 0.97, y + 0.02, e * 0.97], (i + j) % 2 ? "#B4AF9E" : "#BDB8A7", "tissu", undefined, null, undefined, false);
+      if (y > 0.012) bx(L, [x, SOL + y / 2, z], [e * 1.01, y + 0.02, e * 1.01], (i + j) % 2 ? "#B4AF9E" : "#BDB8A7", "tissu", undefined, null, undefined, false);
     }
   }
   for (let i = 0; i < 90; i++) {
@@ -93,16 +92,16 @@ export const LIEU: LieuAtelier = {
   ou: ouA,
   acteurs: gens,
   fixe: (ou) => decor(ou),
-  mobile: (d, T, ou) => {
-    const L = liste();
+  mobile: (d, T1, ou) => {
+    const L = liste(), T = souvenir(d, T1);
     if (ou === "ceintures") return L;
     if (ou !== "base") { cordesSouples(L, T, [], ou === "manille" ? CORDES.man : CORDES.usa, 0.05); return L; }
     const { c, o } = K(d), ali = gensBase(d, T).find((a) => a.id === "ali"), corde = (T < o(45) || (T > c(59) && T < c(119))) && ali;
     cordesSouples(L, T, corde ? [pliDos(ali!)] : [], CORDES.kin, T < o(45) ? vibre(tauOuv(T), OUV) : vibre(T, listeCorde(d)) + (T > tKO(d).sol ? 1.6 * Math.exp(-(T - tKO(d).sol) / 0.4) : 0));
     return L;
   },
-  effets: (d, T, cam0, ou) => {
-    const L = liste(), cam = cam0 as Vue, { c, o, w } = K(d), en = ferveur(d, T);
+  effets: (d, T1, cam0, ou) => {
+    const T = souvenir(d, T1), L = liste(), cam = cam0 as Vue, { c, o, w } = K(d), en = ferveur(d, T);
     if (ou === "ceintures") {
       const n = T < c(226) ? 2 : 3, t3 = w(234) - 0.1;
       for (let i = 0; i < n; i++) { const k = i < 2 ? 1 : k01(T, t3 - 0.55, t3 + 0.35); ceintureSur(L, i, k, T); projo(L, [CX[i], 7.2, 0.9], T < c(226) ? 1 : [k01(T, w(226), w(226) + 0.1), k01(T, w(230), w(230) + 0.1), k01(T, t3 - 0.6, t3 - 0.4)][i], cam, { l: 3.4, h: 6.4, force: 0.34, e: 0.8 }); }
@@ -132,7 +131,7 @@ export const LIEU: LieuAtelier = {
     // ---------------------------------------------------------------- stade de Kinshasa
     const lamp = eteint(d, T), n = nuit(d, T), bike = T < 100 && T >= o(45);
     tribunes(L, T, TRIB.kin, en, mel(0.05, T < c(13) && T > 100 ? 0.62 : 0.46, n));
-    if (!bike) proches(L, T, "kin", RANGS.kin, en, cam, { lum: mel(0.12, 1, n), vide: T > c(6) && T < c(13) ? (x, z) => x < -4.4 && x > -12.8 && z > 1.5 && z < 11.7 : undefined });
+    if (!bike) proches(L, T, "kin", RANGS.kin, en, cam, { lum: mel(0.12, 1, n), vide: T > c(6) && T < c(10) ? (x, z) => x < -4.4 && x > -12.8 && z > 1.5 && z < 11.7 : undefined });
     LAMPES.forEach((p, i) => { projo(L, p, lamp[i], cam, { l: 3.1, h: 7.6, force: 0.2 }); if (lamp[i] > 0.1) moucherons(L, T, [p[0], p[1] - 0.6, p[2]], 9, 0.9, i * 40, cam); });
     // la lune
     const lu: V3 = [-46, 47, -100]; sp(L, lu, [9, 9, 9], "#FFF3D8", "lum", undefined, null, 1.25); L.p.push({ m: tr(null, lu, [0, Math.atan2(cam.pos[0] - lu[0], cam.pos[2] - lu[2]), 0], [38, 38, 1]), tex: texHalo(), additif: true, alpha: true, opac: 0.35, brut: 0.8 });
@@ -142,7 +141,7 @@ export const LIEU: LieuAtelier = {
       // le vélo rouge, seul sous un projecteur, au milieu du ring
       const k = k01(T, w0v(d) - 0.12, w0v(d) + 0.05);
       velo(L, poseVelo([0.1, SOL + 0.012, 0.1], 0.95, 0.05), { guidon: 0.32, bequille: true, T, roue: 0.5 + 2.2 * (1 - Math.exp(-(T - o(45)) * 0.7)) });
-      projo(L, [0.2, 8.6, 0.2], k, cam, { l: 4.6, h: 7.6, force: 0.5, e: 1.2, c: "#FFF4DC" });
+      projo(L, [0.2, 8.6, 0.2], k, cam, { l: 4.2, h: 7.6, force: 0.9, e: 1.2, c: "#FFF4DC" });
       if (k > 0.1) { moucherons(L, T, [0.2, 7.2, 0.2], 12, 1.0, 7, cam); poussiere(L, T, { c: [0.2, 4.2, 0.2], s: [3, 5.5, 3] }, 46, "#FFF0D0", 1.3); }
       return L;
     }
@@ -151,8 +150,8 @@ export const LIEU: LieuAtelier = {
     if (T < o(41) + 1) coupsVisibles(L, tauOuv(T), OUV, (t) => gensBase(d, t < 1.3 ? 0.94 : t), cam);
     else if (T >= c(37) && T < c(45)) { // les poings qui s'écrasent
       const t0 = w(41) + 0.1, f = gensBase(d, t0)[0], g = gantDe(f, "g"), h = gantDe(f, "d"), p: V3 = [(g[0] + h[0]) / 2, (g[1] + h[1]) / 2, (g[2] + h[2]) / 2];
-      onde(L, T - t0, p, cam, 1.7, 0.7); for (const s of [-1, 1]) sueur(L, (T - t0) * 0.8, p, [s * 0.5, 0.5, 0.4], 0.9, 900 + s * 60, 30, 0.8);
-      if (T > t0) for (let i = 0; i < 9; i++) { const u = T - t0, a = (i / 9) * 2 * PI, r = 0.35 + 1.5 * (1 - Math.exp(-u * 3)), q: V3 = [p[0] + Math.cos(a) * r * 0.8, p[1] + Math.sin(a) * r, p[2] + Math.cos(a) * r * 0.6], e = 0.7 + u; if (u < 1.1) L.p.push({ m: tr(null, q, [0, Math.atan2(cam.pos[0] - q[0], cam.pos[2] - q[2]), 0], [e, e, 1]), tex: texHalo(), alpha: true, opac: Math.round(0.26 * (1 - u / 1.1) * 20) / 20, brut: 0.8 }); }
+      onde(L, T - t0, p, cam, 1.7, 0.7); for (const s of [-1, 1]) sueur(L, (T - t0) * 0.8, p, [s * 0.5, 0.5, 0.4], 0.9, 900 + s * 60, 9, 0.6);
+      if (T > t0) for (let i = 0; i < 9; i++) { const u = T - t0, a = (i / 9) * 2 * PI, r = 0.35 + 1.5 * (1 - Math.exp(-u * 3)), q: V3 = [p[0] + Math.cos(a) * r * 0.8, p[1] + Math.sin(a) * r, p[2] + Math.cos(a) * r * 0.6], e = 0.7 + u; if (u < 1.1) L.p.push({ m: tr(null, q, [0, Math.atan2(cam.pos[0] - q[0], cam.pos[2] - q[2]), 0], [e, e, 1]), tex: texHalo(), alpha: true, opac: Math.round(0.14 * (1 - u / 1.1) * 20) / 20, brut: 0.6 }); }
     } else if (T >= c(74) && T < c(113)) coupsVisibles(L, T, listeCorde(d), (t) => gensBase(d, Math.min(t, c(111) - 0.02)), cam);
     else if (T >= c(113) && T < c(129)) {
       const k = tKO(d), u = tauFin(d, T), F1 = FINAL(d);
@@ -168,8 +167,8 @@ export const LIEU: LieuAtelier = {
     }
     return L;
   },
-  lumiere: (d, T, ou): Eclairage => {
-    const { c, w } = K(d), N = ECLAIRAGES.nuit;
+  lumiere: (d, T1, ou): Eclairage => {
+    const T = souvenir(d, T1), { c, w } = K(d), N = ECLAIRAGES.nuit;
     if (ou === "ceintures") {
       const t3 = w(234) - 0.1, q = T < c(226) ? [1, 1, 0.05] : [k01(T, w(226), w(226) + 0.12), k01(T, w(230), w(230) + 0.12), k01(T, t3 - 0.6, t3 - 0.3)];
       return { ...N, envI: 0.35, hemi: ["#6A5A7A", "#2A1A20", 0.32], soleil: { dir: [0.2, 0.7, 0.8], c: "#FFE8C0", i: 0.35, ombre: 0.7, zone: 8 }, appoint: ["#FFE0C0", 0.05], lampes: q.map((k, i) => ({ p: [CX[i], 5.4, 2.6] as V3, c: "#FFE6B4", i: 40 * k, dd: 14 })) };
@@ -184,11 +183,11 @@ export const LIEU: LieuAtelier = {
     }
     const n = nuit(d, T), v = T < 100 && T > K(d).o(45) - 0.2 ? k01(T, w0v(d) - 0.12, w0v(d) + 0.05) : 0;
     return {
-      ciel: { ...N.ciel, zen: "#05071A", mil: "#12163A", hor: "#3A2C44", nuages: 0.25, sol: [-0.42, 0.42, -0.9], solC: "#C8C4E8", halo: 0.12, nuit: 0.8 }, envI: 0.28,
-      hemi: ["#8088C0", "#5E4630", mel(0.1, 0.5, n)],
-      soleil: { dir: [0.28, 1, 0.42], c: v ? "#FFF2D8" : "#FFE8C6", i: mel(0.12 + 1.5 * v, 1.95, n), ombre: 0.78, zone: 10 },
-      appoint: ["#FFE4C6", mel(0.03, 0.19, n)],
-      lampes: [{ p: [0, 7.6, 2.4], c: "#FFE2B4", i: 18 * n, dd: 18 }, { p: [0.2, 7, 0.4], c: "#FFF0D0", i: 34 * v, dd: 12 }, { p: [-7.5, 5.6, -5.5], c: "#8FB4FF", i: 42 * n, dd: 17 }, { p: [7, 5, -6], c: "#FFA858", i: 34 * n, dd: 16 }],
+      ciel: { ...N.ciel, zen: "#05071A", mil: "#12163A", hor: "#3A2C44", nuages: 0.25, sol: [-0.42, 0.42, -0.9], solC: "#C8C4E8", halo: 0.12, nuit: 0.8 }, envI: T >= c(30) && T < c(37) ? 0.6 : 0.3,
+      hemi: ["#8C90C4", "#6A4E34", mel(0.1, 0.62, n)],
+      soleil: { dir: [0.28, 1, 0.42], c: v ? "#FFF2D8" : "#FFE8C6", i: mel(0.12 + 2.3 * v, 1.95, n), ombre: 0.78, zone: 10 },
+      appoint: ["#FFE4C6", mel(0.03 + 0.05 * v, 0.3, n)],
+      lampes: [{ p: [0, 7.6, 2.4], c: "#FFE2B4", i: (T >= c(137) && T < 361.5 ? 9 : 18) * n, dd: 18 }, v ? { p: [0.2, 7, 0.6], c: "#FFF0D0", i: 90 * v, dd: 14 } : T >= c(6) && T < c(10) ? { p: [-8.6, 5.6, 5.4], c: "#FFD9A0", i: 46, dd: 14 } : T >= c(30) && T < c(37) ? { p: [-1.2, 3.9, 1.6], c: "#FFEBC4", i: 12, dd: 9 } : { p: [0, 9, 0], c: "#FFFFFF", i: 0, dd: 1 }, { p: [-5.0, 6.6, -4.1], c: "#8FB4FF", i: 34 * n, dd: 17 }, { p: [5.0, 6.2, -4.3], c: "#FFA858", i: 28 * n, dd: 16 }],
     };
   },
 };

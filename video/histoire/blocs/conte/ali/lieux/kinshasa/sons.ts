@@ -49,14 +49,16 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("allume", cut(d, 0, 45) + 0.06, 0.4, { duck: 0.2 }); S("velo", vel + 0.3, 0.4, { duck: 0.2 });
 
   // ================================================================ KINSHASA
-  amb("amb-stade", [[K0, 0], [K0 + 0.5, 0.52], [c(3), 0.62], [c(13), 0.6], [c(24), 0.42], [c(45), 0.36], [c(59), 0.5], [c(74), 0.55], [c(101), 0.4], [c(111), 0.42], [c(113), 0.62], [ko.droite, 0.7], [ko.droite + 0.12, 0.12], [ko.sol - 0.05, 0.1], [ko.sol + 0.15, 0.85], [c(129), 0.7], [c(129) + 1.2, 0.5], [c(137), 0.85], [K1 - 0.4, 0.7], [K1, 0]]);
+  amb("amb-stade", [[K0, 0], [K0 + 0.5, 0.52], [c(3), 0.62], [c(13) - 0.02, 0.6], [c(13) + 0.06, 0.2], [c(20) - 0.05, 0.3], [c(20) + 0.05, 0.62], [c(24), 0.42], [c(45), 0.36], [c(59), 0.5], [c(74), 0.55], [c(101), 0.4], [c(111), 0.42], [c(113), 0.62], [ko.droite, 0.7], [ko.droite + 0.12, 0.12], [ko.sol - 0.05, 0.1], [ko.sol + 0.15, 0.85], [c(129), 0.7], [c(129) + 1.2, 0.5], [c(137), 0.85], [K1 - 0.4, 0.7], [K1, 0]]);
   amb("amb-nuit", [[K0, 0], [K0 + 0.4, 0.3], [c(6), 0.16], [c(24), 0.12], [c(59), 0]]);
   S("banderole", c(3) + 0.05, 0.3); S("clameur", K0 + 0.4, 0.2);
   // tambours : au moment où les mains tombent (sin(13 T), voir `fete`)
-  for (const [n, ph, v] of [["tambour-1", 0, 0.24], ["tambour-2", 2, 0.19]] as const) for (let i = 0; i < 40; i++) { const t = (Math.ceil((13 * c(6) + ph) / Math.PI) + i) * (Math.PI / 13) - ph / 13; if (t > c(6) + 0.02 && t < c(13) - 0.1) S(n, t, i % 2 ? v : v * 0.7, { duck: 0.45 }); }
-  S("clameur", c(6) + 0.1, 0.22); S("robe", c(13) + 0.1, 0.26); S("clameur", c(13) + 0.05, 0.26);
-  for (let i = 0; i < 6; i++) S(i % 2 ? "marche-1" : "marche-2", c(13) + 0.16 + i * 0.37, 0.2);
-  for (let i = 0; i < 3; i++) S("flash", c(13) + 0.35 + i * 0.6, 0.18);
+  for (const [n, ph, v] of [["tambour-1", 0, 0.24], ["tambour-2", 2, 0.19]] as const) for (let i = 0; i < 40; i++) { const t = (Math.ceil((13 * c(6) + ph) / Math.PI) + i) * (Math.PI / 13) - ph / 13; if (t > c(6) + 0.02 && t < c(10) - 0.05) S(n, t, i % 2 ? v : v * 0.7, { duck: 0.45 }); }
+  S("clameur", c(6) + 0.1, 0.22, { duree: 1.6 }); S("robe", c(10) + 0.1, 0.26); S("clameur", c(10) + 0.02, 0.28, { duree: 1.6 });
+  for (let i = 0; i < 4; i++) S(i % 2 ? "marche-1" : "marche-2", c(10) + 0.12 + i * 0.37, 0.22);
+  for (let i = 0; i < 2; i++) S("flash", c(10) + 0.3 + i * 0.6, 0.18);
+  // « Tu te souviens du tout début ? » : le premier gant, en écho
+  S("flash", c(13), 0.2); S("aspire", c(13) + 0.02, 0.4, { duree: 0.8 }); S("masse", c(13) + 0.81, 0.52, { duck: 0.2, duree: 1.3 }); S("corde", c(13) + 0.88, 0.24); S("cloche", c(20) - 0.02, 0.26, { duree: 1.6 }); S("clameur", c(20), 0.26, { duree: 1.6 });
   S("pas-1", c(24) + 0.1, 0.4); S("pas-2", c(24) + 0.95, 0.36); S("retenue", c(24) + 0.05, 0.2); S("ceinture", c(30) + 0.05, 0.36); S("souffle", c(33) - 0.1, 0.2);
   S("rate", w(41) - 0.32, 0.3); S("poings", w(41) + 0.09, 0.66, { duck: 0.15 }); S("robe", c(45) + 0.15, 0.24); S("coeur", c(45) + 0.35, 0.2);
   S("clameur", c(50) + 0.05, 0.2); S("souffle", c(50) + 0.5, 0.2);

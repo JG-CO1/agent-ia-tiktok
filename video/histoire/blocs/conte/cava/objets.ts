@@ -41,7 +41,7 @@ export function gant(L: ListeO, M0: M4, s: number, o: { t?: number; pli?: number
 export function mainMorceaux(L: ListeO, M0: M4, s: number, peau: string, o: { lum?: number; pli?: number; sansBout?: boolean; T?: number; ouvre?: number } = {}): void {
   const lum = (o.lum ?? 2.2) * (0.86 + 0.14 * Math.sin((o.T ?? 0) * 4.6)), pli = o.pli ?? 0.12, por = nuance(peau, 1.03);
   const S2 = "#F4D08A", M = tr(M0, [0, 0, 0], [0, -0.5, 0]); // ruban beige clair ; le poignet tourne : on voit la main de face, doigts en éventail
-  morceaux(L, M, [0, -0.415, 0.005], [0.25, 0.24, 0.41], { c: por, n: [3, 2], jeu: 0.02, lum, g: 3, ouvre: o.ouvre });
+  morceaux(L, M, [0, -0.415, 0.005], [0.41, 0.24, 0.43], { c: por, n: [3, 2], jeu: 0.02, lum, g: 3, ouvre: o.ouvre });
   // pouce écarté, deux phalanges
   const P = tr(M, [-s * 0.04, -0.36, 0.225], [-0.95, 0, -s * 0.12]);
   bx(L, [0, -0.1, 0], [0.07, 0.2, 0.06], "#FFB83C", "lum", undefined, P, lum, F);
@@ -58,9 +58,9 @@ export function mainMorceaux(L: ListeO, M0: M4, s: number, peau: string, o: { lu
     if (i === 0 || i === 3) bande(L, A, [0, -0.13 * l, 0], [0.125, 0.1, 0.086], [-0.2, 0.006], [0.2, -0.008], 0.062, { c: S2, mat: true });
   }
   // deux vraies bandes de scotch : une en travers de la paume, une autour du poignet
-  bande(L, M, [0, -0.415, 0.005], [0.25, 0.24, 0.41], [-0.56, 0.07], [0.56, 0.07], 0.085, { c: S2, mat: true, haut: 0.004 });
-  bande(L, M, [0, -0.415, 0.005], [0.25, 0.24, 0.41], [-0.52, -0.09], [-0.14, 0.05], 0.075, { c: S2, mat: true, haut: 0.014 });
-  bande(L, M, [0, -0.275, 0], [0.36, 0.1, 0.37], [-0.66, -0.01], [0.82, 0.012], 0.08, { c: S2, mat: true, haut: 0.004 });
+  bande(L, M, [0, -0.415, 0.005], [0.41, 0.24, 0.43], [-0.64, 0.05], [0.64, 0.05], 0.085, { c: S2, mat: true, haut: 0.004 });
+  bande(L, M, [0, -0.415, 0.005], [0.41, 0.24, 0.43], [-0.61, -0.085], [-0.23, 0.045], 0.075, { c: S2, mat: true, haut: 0.014 });
+  bande(L, M0, [0, -0.27, 0], [0.41, 0.1, 0.41], [-0.8, -0.01], [0.8, 0.012], 0.08, { c: S2, mat: true, haut: 0.004 });
 }
 /** Bout de doigt en porcelaine (l'objet qui tombe). */
 export function boutDoigt(L: ListeO, p: V3, r: V3, peau: string, e = 1, lum = 2.4): void {

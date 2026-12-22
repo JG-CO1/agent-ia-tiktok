@@ -251,7 +251,7 @@ const MED: Style = ALI.medaille;
 export const marcheNY = (d: Donnees, T: number) => (T < cut(d, 2, 186) ? suit(trajet([[-8.4, -12], [-8.4, 10]], cut(d, 2, 180) - 1.2, 2.3), T, JE, () => 0.16, { amp: 0.8 }) : suit(trajet([[-8.4, -8.4], [-8.4, 10]], cut(d, 2, 186) - 1.0, 2.2), T, JE, () => 0.16, { amp: 0.9 }));
 function newYork(d: Donnees, T: number): ActeurM[] {
   const m = marcheNY(d, T), a = cut(d, 2, 180), u = Math.sin((T - a) * 1.3), L: ActeurM[] = [acteur("ali", m.p, m.ry, JE, { ...m.pose, tete: [0.3 * u, -0.1, 0] }, MED, F("joie", "haut", "sourire", [0, 0], ["joues"]))];
-  const P: Array<[number, number, number, number]> = [[-10.0, 7, -1, 2.0], [-9.95, 2.2, -1, 1.8], [-11.25, -8, 1, 1.9], [-11.25, -14, 1, 1.8], [-7.3, 13, -1, 2.1], [-11.25, -21, 1, 1.8], [8.6, 4, -1, 2.1], [10.4, -14, 1, 2.0], [9.4, -6, 1, 1.9], [-7.1, -9.5, -1, 1.9]];
+  const P: Array<[number, number, number, number]> = [[-10.3, 7, -1, 2.0], [-10.35, 2.2, -1, 1.8], [-11.35, -9, 1, 1.6], [-11.4, -17, 1, 1.5], [-7.3, 13, -1, 2.1], [-11.35, -23, 1, 1.5], [8.6, 4, -1, 2.1], [10.4, -14, 1, 2.0], [9.4, -6, 1, 1.9], [-7.0, -9.5, -1, 1.9]];
   P.forEach(([x, z, s, v], i) => { const q = suit(trajet([[x, z], [x, z + s * 24]], a - 1.5, v), T, 0.94 + 0.03 * (i % 4), () => 0.16, { g: i, regard: Math.abs(z + s * v * (T - a) - m.p[2]) < 6 && x < 0 ? [m.p[0], 1.9, m.p[2]] : undefined }); L.push(acteur(`passant${i}`, q.p, q.ry, 0.94 + 0.03 * (i % 4), q.pose, passant(i * 3 + 5), F("normal", "haut", i % 2 ? "sourire" : "doux"), { figurant: true })); });
   return L;
 }

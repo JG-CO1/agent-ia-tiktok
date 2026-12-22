@@ -10,7 +10,7 @@ export const COUPE = [
   // Atlanta 1970
   ["ATL-01", 4, 130], ["ATL-02", 4, 135], ["ATL-03", 4, 141], ["ATL-04", 4, 146],
   // New York 1971
-  ["NYC-01", 4, 149], ["NYC-02", 4, 157], ["NYC-03", 4, 164], ["NYC-04", 4, 171], ["NYC-05", 4, 175], ["NYC-06", 4, 182], ["NYC-07", 4, 188], ["NYC-08", 4, 192], ["NYC-09", 4, 200], ["NYC-10", 4, 206],
+  ["NYC-01", 4, 149], ["NYC-02", 4, 157], ["NYC-03", 4, 164], ["NYC-04", 4, 171], ["NYC-05", 4, 175], ["NYC-06", 4, 182], ["NYC-07", 4, 188], ["NYC-08", 4, 192], ["NYC-09", 4, 196], ["NYC-10", 4, 200], ["NYC-11", 4, 206],
 ] as const satisfies ReadonlyArray<readonly [string, number, number]>;
 export type Seg = (typeof COUPE)[number][0];
 export const H = horloge(COUPE);

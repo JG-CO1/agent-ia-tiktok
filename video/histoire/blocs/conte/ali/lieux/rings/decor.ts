@@ -140,7 +140,7 @@ function atlanta(): ListeO {
   pq(L, [0, 10.35, -7.22], [8.4, 1.5], texBanderole("26 OCTOBRE 1970", "#F6EBD2", "#8E1E22", 0.18, "ATLANTA"), { rug: 0.85 });
   bx(L, [0, 5, -14.4], [15.6, 11, 0.3], "#2A1E22", "sans", undefined, null, undefined, false);
   // deux lustres
-  for (const z of [-3.2, 6.6]) { tube(L, [0, 11.4, z], [0, 9.9, z], 0.07, OR, "metal"); cy(L, [0, 9.8, z], [2.2, 0.12, 2.2], OR, "metal", undefined, null, undefined, false); cy(L, [0, 10.15, z], [1.1, 0.1, 1.1], OR, "metal", undefined, null, undefined, false); for (let i = 0; i < 10; i++) sp(L, [Math.sin(i * 0.628) * 1.05, 10.0, z + Math.cos(i * 0.628) * 1.05], [0.17, 0.24, 0.17], "#FFE0A0", "lum", undefined, null, 2.1); }
+  for (const z of [2.2, 9.0]) { tube(L, [0, 11.4, z], [0, 9.9, z], 0.07, OR, "metal"); cy(L, [0, 9.8, z], [2.2, 0.12, 2.2], OR, "metal", undefined, null, undefined, false); cy(L, [0, 10.15, z], [1.1, 0.1, 1.1], OR, "metal", undefined, null, undefined, false); for (let i = 0; i < 10; i++) sp(L, [Math.sin(i * 0.628) * 1.05, 10.0, z + Math.cos(i * 0.628) * 1.05], [0.17, 0.24, 0.17], "#FFE0A0", "lum", undefined, null, 2.1); }
   return L;
 }
 

@@ -115,10 +115,10 @@ export function rayon(L: ListeO, a: V3, b: V3, l: number, cam: V3, force = 0.3):
   L.p.push({ m: new THREE.Matrix4().makeBasis(X.clone().multiplyScalar(l), Y.clone().multiplyScalar(d), Z.clone()).setPosition(m[0], m[1], m[2]), tex: texRai(), alpha: true, additif: true, opac: Math.round(force * 40) / 40, brut: 1 });
 }
 /** Nappes de fumée qui dérivent lentement dans une zone. */
-export function fumee(L: ListeO, T: number, cam: V3, c: V3, s: V3, n = 12, force = 0.3, e = 5): void {
+export function fumee(L: ListeO, T: number, cam: V3, c: V3, s: V3, n = 12, force = 0.3, e = 5, dMin = 2.4): void {
   for (let i = 0; i < n; i++) {
     const u = (alea(i * 3) + T * 0.012 * (0.6 + alea(i))) % 1, p: V3 = [c[0] + (u - 0.5) * s[0], c[1] + (alea(i * 5) - 0.5) * s[1] + 0.2 * Math.sin(T * 0.4 + i), c[2] + (alea(i * 7) - 0.5) * s[2]];
-    if (Math.hypot(p[0] - cam[0], p[2] - cam[2]) < 2.4) continue;
+    if (Math.hypot(p[0] - cam[0], p[2] - cam[2]) < dMin) continue;
     const q = e * (0.6 + 0.8 * alea(i * 11));
     L.p.push({ m: tr(null, p, [0, vers(cam, p), 0.25 * Math.sin(T * 0.13 + i)], [q * 1.7, q, 1]), tex: texFumee(i % 4), alpha: true, opac: Math.round(force * Math.sin(PI * u) * 40) / 40, brut: 0.75 });
   }
@@ -196,4 +196,16 @@ export function seau(L: ListeO, p: V3, T: number): void {
 }
 export function bouteille(L: ListeO, p: V3): void {
   cy(L, [p[0], p[1] + 0.2, p[2]], [0.17, 0.4, 0.17], "#CFE4EA", "lisse", undefined, null, undefined, false); cy(L, [p[0], p[1] + 0.47, p[2]], [0.07, 0.16, 0.07], "#F4F0E6", "tissu", undefined, null, undefined, false);
+}
+/**
+ * Gants de boxe LISSES : une boule nette, un pouce, une couture, une manchette blanche. À dessiner à la place de l'accessoire « gants » du moteur, dont la
+ * boîte intérieure perce la sphère aux coins (pointes) et dont le relief de cuir bosselle la boule.
+ */
+export function gantsLisses(L: ListeO, coudes: { coudeG: M4; coudeD: M4 }, c: string): void {
+  for (const [k, s] of [[coudes.coudeG, 1], [coudes.coudeD, -1]] as Array<[M4, number]>) {
+    sp(L, [0, -0.53, 0.03], [0.55, 0.52, 0.59], c, "lisse", undefined, k);
+    sp(L, [-s * 0.215, -0.43, 0.17], [0.19, 0.33, 0.23], teinte(c, 1.1), "lisse", [0.35, 0, s * 0.12], k);
+    cy(L, [0, -0.53, 0.03], [0.558, 0.014, 0.598], teinte(c, 0.62), "lisse", [0.12, 0, 0], k, undefined, false);
+    bx(L, [0, -0.29, 0], [0.43, 0.19, 0.44], "#F4F0E8", "mat", undefined, k, undefined, false); bx(L, [0, -0.29, 0], [0.44, 0.05, 0.45], c, "lisse", undefined, k, undefined, false);
+  }
 }

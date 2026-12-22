@@ -20,7 +20,7 @@ export const CH_PERE: V3 = [0, 0, -2.74];
 export const LAMPE: V3 = [0, 3.75, -1.3];
 export const PLAFOND = 6.2;
 export const PANNEAU: V3 = [-1.45, 0, -2.4];
-export const PANNEAU2: V3 = [0.24, 0, -1.55];
+export const PANNEAU2: V3 = [0.33, 0, -1.55];
 const F = false as const;
 
 // ------------------------------------------------------------------ La rue

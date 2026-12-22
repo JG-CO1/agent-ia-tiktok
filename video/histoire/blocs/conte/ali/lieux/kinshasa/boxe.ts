@@ -184,7 +184,7 @@ export function chuteLente(T: number, t0: number, t1: number, p: V3, ry: number,
   const u = borne((T - t0) / (t1 - t0)), v = T - t1, k = u ** 2.1, reb = v > 0 ? Math.exp(-v / 0.13) * Math.abs(Math.sin(v * 15)) : 0;
   const rx = -(PI / 2) * k + 0.1 * reb;
   const pli = Math.sin(PI * borne(u / 0.86)) * 0.9;
-  const vol: Pose = { y: -0.16 * pli, torse: 0.12 + 0.1 * pli, roulis: 0.06, tete: [0.3, 0.1 - 0.35 * pli, 0.16], bg: [-0.55, 0.95, -0.4], bd: [-0.7, 0.95, -0.6], jg: [-0.62 * pli, 0.1, 0.95 * pli], jd: [-0.3 * pli, 0.12, 0.6 * pli] };
+  const vol: Pose = { y: -0.16 * pli, torse: 0.12 + 0.1 * pli, roulis: 0.06, tete: [0.3, 0.1 - 0.35 * pli, 0.16], bg: [-0.15, 1.05, -0.35], bd: [-0.4, 1.05, -0.5], jg: [-0.62 * pli, 0.1, 0.95 * pli], jd: [-0.3 * pli, 0.12, 0.6 * pli] };
   const sol: Pose = { y: 0, torse: 0.02, roulis: 0, tete: [0.42, 0.3, 0.05], bg: [-0.1, 1.2, -0.35], bd: [-0.12, 1.0, -0.55], jg: [-0.1, 0.16, 0.2], jd: [-0.5, 0.12, 0.95] };
   let pose = mixP(dep, vol, k01(u, 0, 0.45));
   pose = mixP(pose, sol, k01(T, t1 - 0.1, t1 + 0.16));

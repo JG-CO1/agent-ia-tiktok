@@ -4,7 +4,7 @@ import { feuilles, poussiere, repere } from "../atelier/decors";
 import { bx, cy, liste, pq, repereEcran, sp, type ListeO } from "../atelier/dessin";
 import type { DefMonde } from "../atelier/Scene";
 import { CANARD, PIGEONS, REPOS, acoup, battement, envol, oiseau, plume, plumes, plumesQuiTombent, surTete, vers, vie, type VieOiseau } from "../atelier/oiseaux";
-import { PT, acteurs, becDe, perches } from "./acteurs";
+import { PT, acteurs, perches } from "./acteurs";
 import { BANC6, CAISSE, E, ENZO2, H, lieuDe, tLent, type Donnees } from "./histoire";
 import { decor, lumiere } from "./lieux";
 import { texCV, texCoin, texTorchon } from "./toile";
@@ -12,23 +12,22 @@ import { texCV, texCoin, texTorchon } from "./toile";
 type Cam = { pos: V3; look: V3; fov: number };
 const SIX = { ...PIGEONS[0], acc: ["cravate" as const], c3: "#D0303E", t: 1.1 };
 
-/** Bureau, après « Ouh… c'est chaud » : le pigeon en cravate tamponne le CV. */
+/** Bureau, après « Ouh… c'est chaud » : le pigeon en cravate, debout SUR le gros tampon, saute à pieds joints sur le CV sans quitter Enzo des yeux. */
 function bureauVivant(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), p = H.seg(d, T);
   if (p !== "s4p4") return;
-  const u = T - e.tampon, leve = fen(T, e.tampon - 0.55, e.tampon - 0.2, e.tampon - 0.1, e.tampon), tape = u > -0.02 && u < 0.16 ? 1 : 0;
-  const C = tr(null, [-0.16, 1.175, 0.16], [-PI / 2, 0, 0.12]);
+  const u = T - e.tampon, C = tr(null, [-0.1, 1.175, -0.2], [-PI / 2, 0, 0.1]);
   bx(L, [0, 0, 0], [0.62, 0.84, 0.014], "#FFFFFF", "papier", undefined, C, undefined, false); pq(L, [0, 0, 0.01], [0.61, 0.83], texCV(u >= 0), { M: C });
-  const M = tr(null, [0.36, 1.165, -0.34], [0, 0.0, 0], 1.0), v0 = vie(T, 4, {}, 0.1);
-  const bas = k01(T, e.tampon - 0.1, e.tampon) * (1 - k01(T, e.tampon + 0.12, e.tampon + 0.3));
-  const v: VieOiseau = { ...v0, lacet: mel(-0.35, -0.95, Math.max(bas, leve)), tangage: mel(0.1 - 0.35 * leve, 0.82, bas), etire: [-0.34 * bas - 0.1 * leve, 0.12 * leve - 0.3 * bas, 0.22 * bas], paupiere: 0.42, colere: 0.4, bec: 0.45, corps: [-0.35, 0.22 * bas, 0], avance: 0 };
-  if (T > e.tampon + 0.34) { const k = k01(T, e.tampon + 0.34, e.tampon + 0.44); v.lacet = mel(v.lacet, -0.2, k); v.tangage = mel(v.tangage, -0.05, k); v.gonfle = 0.8 * k; }
+  const P0: V3 = [0.56, 1.19, -0.3], P1: V3 = [-0.115, 1.19, -0.06], va = k01(T, e.tampon - 0.4, e.tampon), re = k01(T, e.tampon + 0.32, e.tampon + 0.56), k = va * (1 - re);
+  const air = va < 1 ? Math.sin(PI * va ** 1.35) : Math.sin(PI * re), pl = fen(T, e.tampon - 0.64, e.tampon - 0.46, e.tampon - 0.4, e.tampon - 0.34) + 1.2 * fen(T, e.tampon - 0.01, e.tampon + 0.02, e.tampon + 0.05, e.tampon + 0.2);
+  const N = tr(null, [mel(P0[0], P1[0], k), P0[1] + 0.5 * air, mel(P0[2], P1[2], k)], [0, -0.4 + 0.2 * k, 0.16 * air * (va < 1 ? 1 : -1)]);
+  // le tampon : semelle rouge, manche en bois ; les pattes sont posées sur la boule du manche
+  bx(L, [0, 0.01, 0], [0.5, 0.03, 0.22], "#D0202E", "mat", undefined, N, undefined, false); bx(L, [0, 0.075, 0], [0.52, 0.11, 0.24], "#2A2A34", "mat", undefined, N, undefined, false);
+  cy(L, [0, 0.2, 0], [0.12, 0.16, 0.12], "#A8622E", "bois", undefined, N, undefined, false); sp(L, [0, 0.31, 0], [0.42, 0.12, 0.34], "#C27A3E", "bois", undefined, N);
+  const M = tr(N, [0, 0.36, 0], [0, -0.05, 0], 0.7);
+  const v: VieOiseau = { ...vers(M, [-0.85, 2.9, 2.1], vie(T, 4, {}, 0.1), 1), paupiere: 0.42, colere: 0.42, tasse: 0.55 * pl, aileG: 0.55 * air, aileD: 0.55 * air, bat: air > 0.05 ? battement(T, 9, 0) : 0, gonfle: 0.8 * k01(T, e.tampon + 0.05, e.tampon + 0.2) };
   oiseau(L, M, SIX, v);
-  // le tampon, tenu dans le bec
-  const B = becDe(M, v, SIX.t ?? 1), q = pt(B, [0, 0, 0.02]), z = Math.max(1.19, q[1] - 0.3);
-  const N = tr(null, [q[0], z, q[2]], [0, 0, 0.12 * leve]);
-  cy(L, [0, 0.26, 0], [0.1, 0.3, 0.1], "#A8622E", "bois", undefined, N, undefined, false); sp(L, [0, 0.42, 0], [0.17, 0.15, 0.17], "#A8622E", "bois", undefined, N); bx(L, [0, 0.07, 0], [0.42, 0.13, 0.24], "#2A2A34", "mat", undefined, N, undefined, false); bx(L, [0, 0.01, 0], [0.4, 0.03, 0.22], "#D0202E", "mat", undefined, N, undefined, false);
-  if (tape) for (let i = 0; i < 9; i++) { const a = (i * 2 * PI) / 9, r = 0.3 + 2.2 * Math.max(0, u); bx(L, [q[0] + Math.sin(a) * r, 1.24, q[2] + Math.cos(a) * r], [0.03, 0.03, 0.16], "#FFFFFF", "lum", [0, a, 0], null, 1.2, false); }
+  if (u > -0.02 && u < 0.18) for (let i = 0; i < 11; i++) { const a = (i * 2 * PI) / 11, r = 0.34 + 2.4 * Math.max(0, u); bx(L, [P1[0] + Math.sin(a) * r, 1.24, P1[2] + Math.cos(a) * r], [0.035, 0.035, 0.18], "#FFFFFF", "lum", [0, a, 0], null, 1.2, false); }
 }
 /** Table du dîner : bouquet, assiettes, frites, verres. */
 function couvert(L: ListeO, d: Donnees, T: number): void {

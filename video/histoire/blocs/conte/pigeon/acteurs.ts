@@ -231,7 +231,7 @@ function s4(c: Ctx): ActeurM[] {
   let pz = assisSur(T, ASSISE(), 1, 0);
   pz = { ...pz, tete: p === "s4p3" ? [0.35 * gene * Math.sin((T - t2(d, 3, 17)) * 2.6), mel(-0.08, 0.02, gene), 0] : regarde([ENZO4[0], ENZO4[1] - 0.3, ENZO4[2]], PI, 1, p === "s4p2" ? [0, 2.7, PATRON[2]] : p === "s4p4" ? [0, 1.3, 0.1] : [0, 2.2, PATRON[2]], 1), torse: mel(-0.02, 0.08, gene) };
   A.push(enzo(c, ENZO4, PI, pz, p === "s4p1" ? F("joie", "haut", "sourire", [0, 0], ["joues"]) : p === "s4p3" ? F(gene > 0.5 ? "bas" : "normal", "inquiet", pe ? "o" : gene > 0.5 ? "pince" : "doux", [0, 0], gene > 0.4 ? ["sueur"] : []) : F("grand", "inquiet", "pince"), { posture: "assis" }, pe));
-  return A;
+  return p === "s4p4" ? A.filter((x) => x.id !== "enzo") : A; // la caméra est à sa place
 }
 
 /** Scène 5 : dîner à trois. */

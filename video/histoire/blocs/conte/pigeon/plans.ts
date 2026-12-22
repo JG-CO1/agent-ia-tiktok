@@ -59,7 +59,8 @@ export const PLANS_PIGEON: PlanGen[] = [
   P("s4p3", "« J'ai pas d'pigeon. » Silence.", 3, 15, (c) => v(m3([0.5, 2.3, -0.95], [0.3, 2.25, -0.6], c.p), [ENZO4[0], 2.15, ENZO4[2]], 45, 0.5, 0.38, { flou: 0.95 })),
   P("s4p4", "le tampon", 3, 18, (c) => {
     const e = E(N(c)), s = secousse(c.T, 0.035 * fen(c.T, e.tampon - 0.01, e.tampon, e.tampon + 0.08, e.tampon + 0.24));
-    return v(plusV(m3([-0.5, 3.05, 1.2], [-0.42, 2.95, 1.05], lisse(c.p)), s), [0.1, 1.85, -0.75], 54, 0.5, 0.42, { flou: 0.45 });
+    const k = k01(c.T, e.tampon + 0.3, e.tampon + 0.62), A = viser(plusV(m3([-0.92, 2.95, 2.2], [-0.8, 2.88, 2.0], c.p), s), [0.02, 2.0, -0.12], 56, 0.52, 0.37), B = viser([-0.62, 2.75, 1.15], [0.0, 1.3, -0.15], 50, 0.46, 0.46);
+    return vue(melCam(A, B, k), [mel(0.1, 0, k), mel(2.1, 1.2, k), -0.15], { flou: 0.6 });
   }),
   // 5. LE DÎNER
   P("s5p1", "« Tous les trois. »", 4, 0, (c) => v(m3([0.35, 2.6, 7.3], [0, 2.45, 5.9], lisse(c.p)), [0, 1.95, -0.2], 47, 0.5, 0.45, { flou: 0.3 })),
@@ -68,14 +69,14 @@ export const PLANS_PIGEON: PlanGen[] = [
     const A = viser([-2.35, 2.55, 0.85], [INES5[0], 2.05, 0], 36, 0.52, 0.42), B = viser(m3([-0.95, 2.75, 1.75], [-0.8, 2.55, 1.15], z), m3([-0.12, 1.75, -0.75], [-0.02, 1.95, -0.9], z), 42, 0.5, 0.45);
     return vue(melCam(A, B, k), m3([INES5[0], 2.05, 0], [0, 1.9, -0.9], k), { flou: 0.85 });
   }),
-  P("s5p3", "« C'est QUI, Jean-Claude ? »", 4, 18, (c) => v(m3([1.75, 2.35, -1.5], [1.45, 2.3, -1.38], c.p), [ENZO5[0], 2.1, ENZO5[2]], 36, 0.44, 0.42, { flou: 0.8 })),
+  P("s5p3", "« C'est QUI, Jean-Claude ? »", 4, 18, (c) => v(m3([1.66, 2.4, -1.36], [1.45, 2.34, -1.27], c.p), [ENZO5[0], 2.1, ENZO5[2]], 37, 0.36, 0.41, { flou: 0.8 })),
   // 6. LE MEC DERRIÈRE LE MARCHÉ
   P("s6p1", "même le pigeon du banc dit non", 5, 0, (c) => v(m3([0.4, 2.15, 1.6], [-0.3, 2.05, 1.8], lisse(c.p)), [BANC6[0] + 0.3, 1.72, 2.5], 38, 0.5, 0.44, { flou: 0.5 })),
   P("s6p2", "la ruelle", 5, 5, (c) => v(m3([-0.45, 2.5, 5.6], [-0.55, 2.35, 4.9], lisse(c.p)), [-0.5, 1.95, -2.5], 46, 0.44, 0.45, { flou: 0.25 })),
   P("s6p3", "le manteau s'ouvre", 5, 13, (c) => v(m3([0.55, 2.6, -3.7], [0.5, 2.45, -3.2], lisse(c.p)), [VEND[0], 1.95, VEND[2]], 46, 0.5, 0.46, { flou: 0.45 })),
   P("s6p4", "« Première classe. » Un bec orange…", 5, 16, (c) => {
     const e = E(N(c)), k = k01(c.T, e.prix - 0.34, e.prix - 0.04);
-    const A = viser(m3([0.75, 2.1, -2.5], [0.85, 2.05, -2.15], c.p), [CAISSE[0] - 0.1, 1.85, CAISSE[2] - 0.15], 40, 0.5, 0.42), B = viser([-0.45, 2.5, -1.55], [VEND[0], 2.42, VEND[2]], 42, 0.5, 0.38);
+    const A = viser(m3([0.45, 2.35, -3.35], [0.6, 2.25, -2.95], c.p), [CAISSE[0] - 0.1, 1.9, CAISSE[2] - 0.12], 42, 0.5, 0.365), B = viser([-0.45, 2.5, -1.55], [VEND[0], 2.42, VEND[2]], 42, 0.5, 0.38);
     return vue(melCam(A, B, k), m3([CAISSE[0], 1.75, CAISSE[2] - 0.2], [VEND[0], 2.4, VEND[2]], k), { flou: 0.75 });
   }),
   P("s6p5", "« Trois CENTS ?! … Vas-y, donne. »", 5, 23, (c) => {

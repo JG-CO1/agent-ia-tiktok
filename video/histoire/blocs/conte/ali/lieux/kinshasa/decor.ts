@@ -77,8 +77,8 @@ export const RANGS = { kin: anneau(8.2, 6, 23, 1, [-4.9, -1.5]), man: anneau(7.6
 /** Projecteur suspendu avec faisceau et moucherons ; `on` 0..1. */
 export function projo(L: ListeO, p: V3, on: number, cam: Vue, o: { c?: string; l?: number; h?: number; force?: number; e?: number } = {}): void {
   const e = o.e ?? 1, c = o.c ?? "#FFF0CE";
-  cy(L, [p[0], p[1], p[2]], [0.78 * e, 0.46 * e, 0.78 * e], "#22242C", "metal", undefined, null, undefined, false);
-  cy(L, [p[0], p[1] + 0.32 * e, p[2]], [0.36 * e, 0.3 * e, 0.36 * e], "#1A1C22", "metal", undefined, null, undefined, false);
+  cy(L, [p[0], p[1], p[2]], [0.78 * e, 0.46 * e, 0.78 * e], "#22242C", "sans", undefined, null, undefined, false);
+  cy(L, [p[0], p[1] + 0.32 * e, p[2]], [0.36 * e, 0.3 * e, 0.36 * e], "#1A1C22", "sans", undefined, null, undefined, false);
   cy(L, [p[0], p[1] - 0.24 * e, p[2]], [0.66 * e, 0.03, 0.66 * e], on > 0.03 ? c : "#4A4640", on > 0.03 ? "lum" : "lisse", undefined, null, 0.4 + 2.2 * on, false);
   if (on < 0.05) return;
   const h = o.h ?? 6, l = o.l ?? 2.6, f = q5((o.force ?? 0.3) * on);
@@ -134,13 +134,13 @@ function kinshasa(L: ListeO): void {
   // franges de la jupe, logos absents : simple bande dorée
   for (const [x, z, l, p] of [[0, 4.42, 8.9, 0.05], [0, -4.42, 8.9, 0.05], [4.42, 0, 0.05, 8.9], [-4.42, 0, 0.05, 8.9]]) bx(L, [x, SOL - 0.3, z], [l, 0.12, p], "#D8A83A", "tissu", undefined, null, undefined, false);
   // toit de tôle sur quatre poteaux peints, charpente et câbles
-  for (const p of POT) { cy(L, [p[0], TOIT / 2, p[2]], [0.34, TOIT, 0.34], "#C8CCC8", "metal", undefined, null, undefined, "poteau du toit"); bx(L, [p[0], 0.5, p[2]], [0.9, 1, 0.9], "#6A6254", "beton", undefined, null, undefined, "socle"); }
+  for (const p of POT) { cy(L, [p[0], TOIT / 2, p[2]], [0.34, TOIT, 0.34], "#A8ACA8", "lisse", undefined, null, undefined, "poteau du toit"); bx(L, [p[0], 0.5, p[2]], [0.9, 1, 0.9], "#6A6254", "beton", undefined, null, undefined, "socle"); }
   for (let i = 0; i < 15; i++) for (const s of [-1, 1]) bx(L, [-7.9 + i * 1.13, TOIT + 0.75 - 0.0, s * 3.75], [1.12, 0.07, 7.9], i % 2 ? "#8A9290" : "#9AA2A0", "sans", [s * 0.17, 0, 0], null, undefined, false);
-  for (const z of [-6.4, 0, 6.4]) { bx(L, [0, TOIT + (z ? 0 : 1.2), z], [15.4, 0.22, 0.2], "#5A5E60", "sans", undefined, null, undefined, false); if (z) for (let i = 0; i < 8; i++) tube(L, [-7 + i * 1.75, TOIT, z], [-6.1 + i * 1.75, TOIT + 0.6, z], 0.07, "#5A5E60"); }
+  for (const z of [-6.4, 0, 6.4]) { bx(L, [0, TOIT + (z ? 0 : 1.2), z], [15.4, 0.22, 0.2], "#5A5E60", "sans", undefined, null, undefined, false); if (z) for (let i = 0; i < 8; i++) tube(L, [-7 + i * 1.75, TOIT, z], [-6.1 + i * 1.75, TOIT + 0.6, z], 0.07, "#5A5E60", "sans"); }
   for (const x of [-7, -3.5, 0, 3.5, 7]) { bx(L, [x, TOIT, 0], [0.18, 0.2, 12.8], "#5A5E60", "sans", undefined, null, undefined, false); }
-  for (const z of [-2.1, 2.1]) { bx(L, [0, 9.55, z], [7.4, 0.12, 0.12], "#2A2C34", "metal", undefined, null, undefined, false); for (const x of [-3.4, 3.4]) tube(L, [x, 9.55, z], [x, TOIT, z], 0.05, "#1A1C22"); cable(L, [-7, TOIT, z], [-3, 9.6, z], 0.7, 0.05, "#15151A"); }
+  for (const z of [-2.1, 2.1]) { bx(L, [0, 9.55, z], [7.4, 0.12, 0.12], "#2A2C34", "sans", undefined, null, undefined, false); for (const x of [-3.4, 3.4]) tube(L, [x, 9.55, z], [x, TOIT, z], 0.05, "#1A1C22", "sans"); cable(L, [-7, TOIT, z], [-3, 9.6, z], 0.7, 0.05, "#15151A"); }
   // haut-parleurs et câbles qui pendent
-  for (const s of [-1, 1]) { bx(L, [s * 5.4, 9.3, 0], [0.9, 1.5, 0.8], "#1C1C22", "cuir", [0.25, 0, s * 0.2], null, undefined, false); cy(L, [s * 5.0, 9.05, 0.32], [0.6, 0.06, 0.6], "#3A3C44", "metal", [1.3, 0, 0], null, undefined, false); }
+  for (const s of [-1, 1]) { bx(L, [s * 5.4, 9.3, 0], [0.9, 1.5, 0.8], "#1C1C22", "sans", [0.25, 0, s * 0.2], null, undefined, false); cy(L, [s * 5.0, 9.05, 0.32], [0.6, 0.06, 0.6], "#3A3C44", "metal", [1.3, 0, 0], null, undefined, false); }
   structure(L, TRIB.kin, "#4A4038");
   // presse au bord du ring
   for (const [x, z, r] of [[-2.7, -6.1, 0], [0.4, -6.1, 0], [3.3, -6.1, 0], [-0.2, 6.1, PI], [-6.3, -2.3, PI / 2], [-6.3, 2.6, PI / 2], [6.3, -2.2, -PI / 2], [6.3, 1.4, -PI / 2]]) presse(L, [x, 0, z], r, x * 7 + z);
@@ -211,7 +211,7 @@ function usa(L: ListeO): void {
   structure(L, TRIB.usa, "#2A2C3A");
   for (const [x, z, r] of [[-2.7, -6.1, 0], [0.4, -6.1, 0], [3.3, -6.1, 0], [-6.3, -2.3, PI / 2], [-6.3, 2.6, PI / 2], [6.3, -2.2, -PI / 2], [6.3, 1.4, -PI / 2]]) presse(L, [x, 0, z], r, x * 3 + z * 5 + 9);
   for (const [x, z] of [[-4, -4], [4, -4], [-4, 4], [4, 4]]) tube(L, [x, 11, z], [x * 1.6, 30, z * 1.6], 0.06, "#15151C");
-  for (const s of [-1, 1]) { for (const y of [10.7, 11.5]) { bx(L, [0, y, s * 4], [9.4, 0.14, 0.14], "#3A3C48", "metal", undefined, null, undefined, false); bx(L, [s * 4, y, 0], [0.14, 0.14, 9.4], "#3A3C48", "metal", undefined, null, undefined, false); } for (let i = 0; i < 9; i++) { tube(L, [-4.4 + i, 10.7, s * 4], [-3.9 + i, 11.5, s * 4], 0.07, "#3A3C48", "metal"); tube(L, [s * 4, 10.7, -4.4 + i], [s * 4, 11.5, -3.9 + i], 0.07, "#3A3C48", "metal"); } }
+  for (const s of [-1, 1]) { for (const y of [10.7, 11.5]) { bx(L, [0, y, s * 4], [9.4, 0.14, 0.14], "#3A3C48", "sans", undefined, null, undefined, false); bx(L, [s * 4, y, 0], [0.14, 0.14, 9.4], "#3A3C48", "sans", undefined, null, undefined, false); } for (let i = 0; i < 9; i++) { tube(L, [-4.4 + i, 10.7, s * 4], [-3.9 + i, 11.5, s * 4], 0.07, "#3A3C48", "sans"); tube(L, [s * 4, 10.7, -4.4 + i], [s * 4, 11.5, -3.9 + i], 0.07, "#3A3C48", "sans"); } }
 }
 export const LAMPES_USA: V3[] = [[-3.4, 10.4, -4], [-1.1, 10.4, -4], [1.1, 10.4, -4], [3.4, 10.4, -4], [-3.4, 10.4, 4], [-1.1, 10.4, 4], [1.1, 10.4, 4], [3.4, 10.4, 4]];
 

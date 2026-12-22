@@ -32,7 +32,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   amb("amb-miami", [[M0, 0], [M0 + 0.4, 0.5], [a("MIA-02"), 0.32], [a("MIA-05"), 0.42], [a("MIA-09"), 0.5], [k.cloche7 - 0.2, 0.42], [k.cloche7 + 0.9, 0.04], [k.fini - 0.1, 0.02], [k.fini + 0.3, 0.5], [M1 - 0.5, 0.4], [M1, 0]]);
   amb("amb-silence", [[k.cloche7 + 0.1, 0], [k.cloche7 + 0.9, 0.17], [k.fini - 0.2, 0.17], [k.fini, 0]]);
   amb("amb-atlanta", [[A0, 0], [A0 + 0.35, 0.5], [k.rouvre - 0.35, 0.3], [k.rouvre, 0.5], [N0 - 0.05, 0.5], [N0 + 0.12, 0]]);
-  amb("amb-newyork", [[N0 - 0.05, 0], [N0 + 0.35, 0.62], [a("NYC-03"), 0.7], [k.crochet, 0.6], [k.gauche + 0.12, 0.16], [k.tapis, 0.3], [k.seReleve + 0.4, 0.72], [a("NYC-09"), 0.42], [N1 - 0.6, 0.32], [N1, 0]]);
+  amb("amb-newyork", [[N0 - 0.05, 0], [N0 + 0.35, 0.62], [a("NYC-03"), 0.7], [k.crochet, 0.6], [k.gauche + 0.12, 0.16], [k.tapis, 0.3], [k.seReleve + 0.4, 0.72], [a("NYC-10"), 0.42], [N1 - 0.6, 0.32], [N1, 0]]);
 
   // ------------------------------------------------------------------ Tous les coups portés (et ratés), au contact exact
   const lourds = new Set(["polonais", "liston", "frazier"]);
@@ -94,8 +94,8 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   [0.1, 0.32, 0.5, 0.77, 1.1, 1.42].forEach((x) => S("flash", k.tapis + x, 0.16));
   // il se relève : l'arbitre compte de la main (paume dans l'air : simple souffle), ses semelles reprennent
   S("pas", k.seReleve + 0.6, 0.34); S("pas", k.seReleve + 0.98, 0.38); S("bravos", k.seReleve + 0.7, 0.24, { duree: 2.6 });
-  S("carton", k.victoire - 0.86, 0.3); S("carton", k.victoire - 0.68, 0.3); S("carton", k.victoire - 0.5, 0.3);
+  S("papier", a("NYC-08") + 0.05, 0.22); [0.3, 0.45, 0.6].forEach((x) => S("carton", a("NYC-08") + x + 0.12, 0.32));
   S("clameur", k.aFrazier - 0.15, 0.36, { duree: 2.6 }); [0.05, 0.22, 0.45].forEach((x) => S("flash", k.aFrazier + x, 0.16));
-  S("ampoule", a("NYC-09") + 0.75, 0.3); S("ampoule", k.voila - 0.02, 0.4); S("souffle", a("NYC-10") + 0.15, 0.24, { duree: Math.max(0.6, N1 - a("NYC-10") - 0.2) });
+  S("ampoule", a("NYC-10") + 0.75, 0.3); S("ampoule", k.voila - 0.02, 0.4); S("souffle", a("NYC-11") + 0.15, 0.24, { duree: Math.max(0.6, N1 - a("NYC-11") - 0.2) });
   return valides(c.sons).filter((x) => [[R0, R1], [M0, M1], [A0, N1]].some(([u, v]) => x.t >= u - 0.6 && x.t <= v + 0.1));
 }

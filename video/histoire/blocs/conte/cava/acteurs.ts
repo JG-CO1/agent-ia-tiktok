@@ -434,7 +434,7 @@ function explosion(d: Donnees, T: number): ActeurM[] {
   let N0: { p: V3; ry: number; pose: Pose } = cours ? { p: m.p, ry: m.ry, pose: m.pose } : rec;
   let qn: Pose = { ...N0.pose };
   if (!cours) {
-    qn.torse = -0.16 * abri + 0.04; qn.tete = [mel(regarde(NB, rb, ECH.noe, teteA(S, ECH.sami), 1)[0], -0.35, abri), 0.16 * abri, 0.1 * abri];
+    qn.torse = -0.16 * abri + 0.04; qn.tete = [mel(regarde(NB, rb, ECH.noe, teteA(S, ECH.sami), 1)[0], 0.55, abri), 0.16 * abri, 0.1 * abri];
     const sq = squelette(N0.p, N0.ry, qn, ECH.noe);
     qn = saisir(N0.p, N0.ry, ECH.noe, qn, { g: pt(sq.tete, [-0.2, 0.62, 0.72]), d: pt(sq.tete, [-0.42, 0.05, 0.78]) }, abri);
   }
