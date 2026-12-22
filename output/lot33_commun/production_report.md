@@ -38,6 +38,7 @@ Volume : A −16,5 LUFS, B −16,6 LUFS, C −16,7 LUFS ; crêtes entre −3,8 e
 - **Images-flash** : B avait été livrée avec dix images isolées montrant déjà le plan suivant. Mon premier contrôle ne les voyait pas. Elles sont réparées, la cause est corrigée dans le code et un contrôle dédié (`scripts/lots/flashs.py`) s'applique maintenant à chaque vidéo. C en avait six, réparées avant livraison ; A aucune.
 - **A, visage effacé par la lumière** : à « j'ai désobéi », Jade traversait la lampe d'appoint et son visage disparaissait dans un halo pendant une demi-seconde. Les mesures ne le signalaient pas : vu à la revue des images. La lampe recule maintenant devant elle et le passage a été refait.
 - **A, visage de Lou en retard** : quand elle sort de l'ombre, sa tête restait sans visage pendant quelques images. Corrigé et refait.
+- **A, luminosité au recollage** : au premier recollage, deux tranches étaient devenues un peu plus ternes que le reste (changement de plage de luminosité). Refait dans le bon format ; `rendu-lot.sh` corrigé.
 - **Redémarrage de la machine** pendant les rendus : seule la tranche en cours a été perdue.
 
 ## Limites connues (acceptées)
