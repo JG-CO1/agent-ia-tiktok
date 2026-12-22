@@ -12,6 +12,13 @@ S = "histoires/sorties"
 O = "output"
 
 
+def a() -> None:
+    # Jade, bouche ouverte, regarde sur la glace deux lignes lumineuses que personne ne devrait tracer ; Lou et la chaise non montrées.
+    fabriquer(f"{S}/patinoire-trace/miniature-brut-1.png", f"{O}/video_A_patinoire/miniature.jpg",
+              "QUI ME SUIT ?", y=1335, taille=230, couleur=JAUNE, coupe=["QUI ME", "SUIT ?"],
+              recadrage=(0.52, 0.5, 1.0), vignette=(0.25, 0.75, 0.45), etal=(1.15, 1.35, 1.12))
+
+
 def b() -> None:
     # Sacha en larmes derrière sa chaise marron ; sous la peinture éclatée, du bleu (la révélation n'est pas expliquée).
     fabriquer(f"{S}/regle-chaise/miniature-brut-1.png", f"{O}/video_B_regle_18/miniature.jpg",
@@ -26,7 +33,7 @@ def c() -> None:
               recadrage=(0.5, 0.476, 1.05), vignette=(0.3, 0.7, 0.5), etal=(1.12, 1.25, 1.0))
 
 
-TOUT = {"B": b, "C": c}
+TOUT = {"A": a, "B": b, "C": c}
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(TOUT)):

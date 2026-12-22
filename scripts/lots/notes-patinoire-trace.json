@@ -1,0 +1,27 @@
+{
+ "lettre": "A",
+ "entete": [
+  "- **Minutage** : vraies voix ElevenLabs (`minutage.json`). Jade, narratrice (« Adina »), Lou, sa petite sœur (« Jeanne », voix rendue plus enfantine). Durée 76,4 s.",
+  "- **Structure** : 9 scènes, 39 plans, 220 mots prononcés, 3 gros plans seulement (les deux lignes, les yeux de Jade, les lames sous la chaise). Avant 54,6 s, Lou n'est qu'une silhouette. Pas d'appel d'abonnement parlé.",
+  "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma ». Monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant.",
+  "",
+  "**Décor commun.** Patinoire de village originale en blocs : grande halle de bois aux guirlandes dorées, verrière sur une forêt de sapins enneigés, glace bleue qui reflète tout, balustrade rouge et blanche, gradins, pancarte « INTERDIT DE SUIVRE LA DEUXIÈME TRACE », couloir et porte de la chambre de Lou.",
+  "",
+  "**Personnages.** Jade (pull framboise, écharpe crème, longue queue-de-cheval noire), Lou (doudoune turquoise, bonnet jaune à deux étoiles, moufles rouges), le gardien (gilet vert, moustache, trousseau de clés).",
+  "",
+  "**Objet central.** La chaise de cuisine jaune aux lames de patins vissées : devinée dans l'ombre en S7, révélée avec Lou, puis patinant à côté de Jade en S9. Les deux traces sont dessinées sur la glace pendant toute la vidéo (bleu clair pour Lou, blanc pour Jade).",
+  "",
+  "**Son commun.** Musique de marque originale, version mélancolique, gain 0,30. 31 bruitages synthétisés en local (`video/public/sfx/patinoire/`), placés sur les mots et les gestes : lames sur la glace, halle vide, porte, chute, rangées de lumière qui s'éteignent, battement de cœur, sting."
+ ],
+ "scenes": [
+  {"son": "lames sur la glace, crissement de la deuxième trace qui se grave toute seule.", "transition": "ouverture directe sur la trace, puis Jade se retourne : personne.", "cle_titre": "Accroche (0–3 s)", "cle": "deux lignes lumineuses se gravent derrière une patineuse seule."},
+  {"son": "halle vide, patinage régulier, souffle.", "transition": "du soir au petit matin, vue d'en haut des deux traces, gros plan des lignes."},
+  {"son": "rires d'enfant (sans mots), chute sur la glace, musique étouffée.", "transition": "souvenir doré ; les mains se lâchent à 23,6 s."},
+  {"son": "roues du fauteuil, porte qui se ferme de 30,6 à 31,3 s.", "transition": "le couloir bleu, la porte de Lou, Jade seule devant."},
+  {"son": "lames, craquement de l'étoile de glace à 40,2 s.", "transition": "Jade passe la pancarte et suit les deux lignes, vues d'en haut puis de face."},
+  {"son": "rangées de lumière qui claquent une à une dès 43,6 s, battement de cœur, coussin de silence de 45,4 à 49,1 s.", "transition": "le noir gagne la piste ; gros plan des yeux de Jade."},
+  {"son": "lames toutes proches dans le noir, freinage à 54,56 s, sting à 54,64 s.", "transition": "silhouette sous la lune, chaise jaune, lames, puis la lumière tombe sur Lou.", "cle_titre": "Twist (S7)", "cle": "c'est Lou qui grave la deuxième trace, assise sur une chaise de cuisine montée sur des lames."},
+  {"son": "clés du gardien, portes de la halle, petite chute, lames.", "transition": "les nuits d'entraînement de Lou, le gardien complice, puis retour aux deux sœurs."},
+  {"son": "deux patinages ensemble, surfaceuse, musique qui s'ouvre puis fondu.", "transition": "les mains se retrouvent, matin rose, deux traces côte à côte vues d'en haut, plan large final.", "cle_titre": "Fin", "cle": "la question est la dernière chose prononcée : « tu aurais suivi la deuxième trace ? »"}
+ ]
+}

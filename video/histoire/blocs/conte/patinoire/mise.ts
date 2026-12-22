@@ -1,5 +1,6 @@
-/** « Dans cette patinoire… » (lot 33 A) — préparation (SQUELETTE à remplacer par l'agent de monde). */
+/** « Dans cette patinoire… » (patinoire, lot 33 A) — préparation des données (mots réels, répliques). */
 import type { Minutage, RecitBlocs } from "../../decoupage";
 import { preparerConte } from "../lib";
+import { completer } from "./histoire";
 
-export const preparer = (r: RecitBlocs, m: Minutage) => preparerConte(r, m, { habitants: () => [], evenements: () => ({}) });
+export const preparer = (r: RecitBlocs, m: Minutage) => completer(preparerConte(r, m, { habitants: () => [], evenements: () => ({}) }), r, m);
