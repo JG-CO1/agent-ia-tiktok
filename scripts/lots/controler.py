@@ -1,0 +1,51 @@
+"""Contrôles réels d'un Short livré : python3 scripts/lots/controler.py <lot> <id> [dossier_planches]
+Mesure le MP4 de output/ (ffprobe, décodage complet, noir, figé, silence, loudness, synchro voix/mixage, coupes face au découpage),
+affiche les résultats en JSON et écrit deux planches (24 images réparties ; 1 image au milieu de chaque plan) à relire à l'œil."""
+import json, math, re, subprocess, sys
+from pathlib import Path
+import numpy as np
+
+lot, id_ = sys.argv[1], sys.argv[2]
+D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
+v = json.load(open(f"scripts/lots/lot{lot}.json"))["videos"][id_]
+F = f"output/{v['dossier']}/{v['fichier']}"
+min_ = json.load(open(f"histoires/sorties/{id_}/minutage.json"))
+R = {"fichier": F, "Mo": round(Path(F).stat().st_size / 1e6, 1)}
+run = lambda *a: subprocess.run(a, capture_output=True, text=True)
+
+p = json.loads(run("ffprobe", "-v", "error", "-count_packets", "-show_entries", "stream=codec_name,width,height,r_frame_rate,nb_read_packets,duration,sample_rate,channels", "-of", "json", F).stdout)["streams"]
+R["flux"] = p
+R["images_attendues"] = math.ceil(round(min_["duree"] * 30, 3))
+e = run("ffmpeg", "-hide_banner", "-nostats", "-i", F, "-vf", "blackdetect=d=0.3:pix_th=0.08,freezedetect=n=-60dB:d=1.5,scdet=t=6:s=0", "-af", "silencedetect=n=-45dB:d=1.2,ebur128=peak=true", "-f", "null", "-").stderr
+R["erreurs"] = [l for l in e.splitlines() if re.search(r"error|invalid|corrupt", l, re.I)]
+R["noir"] = re.findall(r"black_start:\S+ black_end:\S+", e)
+R["fige"] = re.findall(r"freeze_(?:start|end): \S+", e)
+R["silence"] = re.findall(r"silence_(?:start|end): [\d.]+", e)
+f = e[e.rfind("Summary:"):]
+R["loudness"] = {k: re.search(r, f).group(1) for k, r in {"I": r"I:\s+(-?[\d.]+)", "LRA": r"LRA:\s+(-?[\d.]+)", "crete": r"Peak:\s+(-?[\d.]+)"}.items()}
+
+son = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(float)
+a, b = son(f"video/public/histoires/{id_}.mp3"), son(F)
+R["synchro"] = []
+for t in (3, min_["duree"] / 2, min_["duree"] - 9):
+    i, n, m = int(t * 16000), 64000, 1600
+    x = a[i:i + n]; y = b[i - m:i + n + m]
+    c = np.correlate(y, x, "valid"); k = int(np.argmax(c))
+    z = y[k:k + len(x)]
+    R["synchro"].append({"t": round(t, 1), "decalage_ms": round((k - m) / 16, 1), "corr": round(float(c[k] / (np.linalg.norm(x) * np.linalg.norm(z) + 1e-9)), 2)})
+
+plans = [(g[0], float(g[1]), float(g[2])) for g in re.findall(r"^(s\d+p\d+)\s+([\d.]+) s\s+([\d.]+) s", run("npx", "tsx", "scripts/histoire.ts", "plans", id_).stdout, re.M)]
+coupes = [float(x) for x in re.findall(r"lavfi\.scd\.time: ([\d.]+)", e)]
+R["plans"] = len(plans)
+R["coupes_vues"] = f"{sum(any(abs(c - q[1]) < 0.1 for c in coupes) for q in plans[1:])}/{len(plans) - 1}"
+R["coupes_hors_plan"] = [c for c in coupes if not any(abs(c - q[1]) < 0.1 for q in plans)]
+R["plan_le_plus_long"] = max(plans, key=lambda q: q[2])
+
+def planche(ts, nom, col):
+    im = [int(round(t * 30)) for t in ts]
+    run("ffmpeg", "-v", "error", "-y", "-i", F, "-vf", "select='" + "+".join(f"eq(n,{k})" for k in im) + f"',scale=270:-2,tile={col}x{math.ceil(len(im) / col)}:padding=4", "-frames:v", "1", "-fps_mode", "passthrough", "-q:v", "3", str(D / nom))
+    return str(D / nom)
+d = min_["duree"]
+R["planches"] = [planche([0.2 + k * (d - 0.5) / 23 for k in range(24)], f"{id_}-24.jpg", 8)]
+R["planches"] += [planche([q[1] + q[2] * 0.75 for q in plans[k:k + 24]], f"{id_}-plans-{k // 24 + 1}.jpg", 8) for k in range(0, len(plans), 24)]
+print(json.dumps(R, ensure_ascii=False, indent=1))

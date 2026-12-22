@@ -1,0 +1,492 @@
+{
+ "titre": "Règle n°18 de la ville : garde une chaise vide… qui s'y assoit devient de ta famille",
+ "duree_s": 76.95,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 238,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La règle",
+   "debut_s": 0,
+   "fin_s": 8.23,
+   "texte": "Règle n°18 de la ville : garde toujours une chaise vide à ta table. Si quelqu'un s'y assoit, il devient de ta famille. Pour toujours.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Règle n°18 de la ville : garde toujours une chaise vide à ta table. Si quelqu'un s'y assoit, il devient de ta famille. Pour toujours.",
+     "debut_s": 0.15,
+     "fin_s": 8.17
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.28,
+     "image": "« Règle numéro dix-huit de la ville » (accroche) : la rue du bourg et ses grandes baies ; à chaque table, une chaise BLEUE vide ; un voyageur arrive"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.28,
+     "duree_s": 2.19,
+     "image": "« garde toujours une chaise vide à ta table » : à travers la baie, la famille à table ; le voyageur entre et va vers la chaise bleue"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 4.47,
+     "duree_s": 1.21,
+     "image": "« Si quelqu'un s'y assoit » : il s'assoit ; toute la famille se fige"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 5.68,
+     "duree_s": 1.36,
+     "image": "« il devient de ta famille » : tout le monde se lève et l'acclame"
+    },
+    {
+     "id": "s1p5",
+     "debut_s": 7.04,
+     "duree_s": 1.13,
+     "image": "« Pour toujours » : sur la boîte aux lettres, son prénom s'écrit tout seul, en doré"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le lacet",
+   "debut_s": 8.23,
+   "fin_s": 16,
+   "texte": "Alors tout le monde fait attention. La boulangère s'est assise chez le facteur, juste pour refaire son lacet. Ils fêtent Noël ensemble depuis dix ans.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Alors tout le monde fait attention. La boulangère s'est assise chez le facteur, juste pour refaire son lacet. Ils fêtent Noël ensemble depuis dix ans.",
+     "debut_s": 8.23,
+     "fin_s": 15.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 8.17,
+     "duree_s": 1.66,
+     "image": "« Alors tout le monde fait attention » : sur la place, on contourne une chaise bleue sur la pointe des pieds ; panneau RÈGLE N°18"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 9.83,
+     "duree_s": 2.04,
+     "image": "« La boulangère s'est assise chez le facteur » : elle entre et s'installe sur la chaise bleue"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 11.87,
+     "duree_s": 1.62,
+     "image": "« juste pour refaire son lacet » : penchée sur sa chaussure ; le facteur, debout, bouche bée"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 13.49,
+     "duree_s": 1.02,
+     "image": "« Ils fêtent Noël ensemble » : même table, sapin, pulls assortis"
+    },
+    {
+     "id": "s2p5",
+     "debut_s": 14.51,
+     "duree_s": 1.43,
+     "image": "« depuis dix ans » : dix Noëls défilent, un pull différent à chaque fois, les photos s'accumulent au mur"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La chaise bleue",
+   "debut_s": 16,
+   "fin_s": 21.63,
+   "texte": "Cette chaise, on la peint en bleu, pour ne pas se tromper. Il y en a une dans chaque maison. Sauf chez nous.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Cette chaise, on la peint en bleu, pour ne pas se tromper. Il y en a une dans chaque maison. Sauf chez nous.",
+     "debut_s": 16,
+     "fin_s": 21.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 15.94,
+     "duree_s": 1.66,
+     "image": "« Cette chaise, on la peint en bleu » : dans la rue, une habitante et un enfant peignent une chaise"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 17.6,
+     "duree_s": 1.06,
+     "image": "« pour ne pas se tromper » : un distrait va s'asseoir, voit le bleu et bondit en arrière"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 18.66,
+     "duree_s": 1.74,
+     "image": "« Il y en a une dans chaque maison » : on longe les baies ; à chaque table, une chaise bleue vide"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 20.39,
+     "duree_s": 1.18,
+     "image": "« Sauf chez nous » : Sacha, dehors, les bras ballants ; derrière lui, une table et deux chaises marron, pas de bleu"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Elle est prise",
+   "debut_s": 21.63,
+   "fin_s": 32.81,
+   "texte": "Moi, je vis avec mon oncle, Basile. Il répare tout, et il parle peu. À table, deux chaises marron. La sienne, et la mienne. Elle est où, notre chaise vide ? Elle est prise.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Moi, je vis avec mon oncle, Basile. Il répare tout, et il parle peu. À table, deux chaises marron. La sienne, et la mienne.",
+     "debut_s": 21.63,
+     "fin_s": 29.42
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Elle est où, notre chaise vide ?",
+     "debut_s": 29.44,
+     "fin_s": 31.11
+    },
+    {
+     "qui": "basile",
+     "texte": "Elle est prise.",
+     "debut_s": 31.36,
+     "fin_s": 32.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 21.57,
+     "duree_s": 2.3,
+     "image": "« Moi, je vis avec mon oncle, Basile » : l'atelier-cuisine ; Basile à l'établi, Sacha met la table"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 23.88,
+     "duree_s": 2.11,
+     "image": "« Il répare tout, et il parle peu » : Basile visse une horloge"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 25.99,
+     "duree_s": 1.7,
+     "image": "« À table, deux chaises marron » : chacun rejoint la sienne"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 27.69,
+     "duree_s": 1.69,
+     "image": "« La sienne, et la mienne » (gros plan) : la mise au point va au dossier de Sacha, une étoile gravée dans le bois"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 29.38,
+     "duree_s": 1.92,
+     "image": "« Elle est où, notre chaise vide ? » : attablé, Sacha interroge Basile, qui bricole"
+    },
+    {
+     "id": "s4p6",
+     "debut_s": 31.3,
+     "duree_s": 1.45,
+     "image": "« Elle est prise » : Basile répond sans lever les yeux, les mains arrêtées"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La dispute",
+   "debut_s": 32.81,
+   "fin_s": 40.63,
+   "texte": "À l'école, on disait que Basile ne voulait de personne. J'ai fini par le croire. Hier soir, j'ai crié : même moi, tu ne me voulais pas !",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "À l'école, on disait que Basile ne voulait de personne. J'ai fini par le croire. Hier soir, j'ai crié : même moi, tu ne me voulais pas !",
+     "debut_s": 32.81,
+     "fin_s": 40.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 32.75,
+     "duree_s": 3.02,
+     "image": "« À l'école, on disait que Basile ne voulait de personne » : la cour enneigée ; un groupe ricane, Sacha baisse les yeux"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 35.77,
+     "duree_s": 1.43,
+     "image": "« J'ai fini par le croire » : il s'éloigne seul vers nous, le groupe flou derrière"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 37.21,
+     "duree_s": 1.43,
+     "image": "« Hier soir, j'ai crié » : par la baie éclairée, Sacha tape du poing sur la table"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 38.64,
+     "duree_s": 1.93,
+     "image": "« même moi, tu ne me voulais pas ! » : Sacha crie, penché sur la table ; Basile, les mains arrêtées, ne bouge plus"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "L'éclat",
+   "debut_s": 40.63,
+   "fin_s": 47.14,
+   "texte": "Je me suis levé si vite que ma chaise est tombée. Un éclat de peinture a sauté. Et dessous… c'était bleu.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Je me suis levé si vite que ma chaise est tombée. Un éclat de peinture a sauté. Et dessous… c'était bleu.",
+     "debut_s": 40.63,
+     "fin_s": 46.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 40.57,
+     "duree_s": 1.13,
+     "image": "« Je me suis levé si vite » : il bondit ; la chaise recule et se cabre"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 41.71,
+     "duree_s": 1.13,
+     "image": "« que ma chaise est tombée » : elle bascule vers nous, au ralenti, et claque sur le plancher"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 42.84,
+     "duree_s": 1.58,
+     "image": "« Un éclat de peinture a sauté » : l'éclat vole, tourne, rebondit et se pose ; derrière, la chaise couchée"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 44.42,
+     "duree_s": 1.09,
+     "image": "« Et dessous… » : silence. Sacha s'agenouille près de la chaise ; Basile s'est figé ; les horloges se sont arrêtées"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 45.52,
+     "duree_s": 1.57,
+     "image": "« c'était BLEU » (gros plan) : sous la peinture marron écaillée, un bleu vif"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Bleue",
+   "debut_s": 47.14,
+   "fin_s": 57.71,
+   "texte": "La chaise vide, c'était la mienne. J'étais assis dessus depuis toujours. T'avais trois ans. Il neigeait. T'es entré, tu t'es assis, et tu m'as demandé ce qu'on mangeait.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "La chaise vide, c'était la mienne. J'étais assis dessus depuis toujours.",
+     "debut_s": 47.14,
+     "fin_s": 51.16
+    },
+    {
+     "qui": "basile",
+     "texte": "T'avais trois ans. Il neigeait. T'es entré, tu t'es assis, et tu m'as demandé ce qu'on mangeait.",
+     "debut_s": 51.41,
+     "fin_s": 57.46
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 47.08,
+     "duree_s": 2.04,
+     "image": "« La chaise vide, c'était la mienne » : Sacha gratte ; le bleu s'étend"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 49.12,
+     "duree_s": 2.23,
+     "image": "« J'étais assis dessus depuis toujours » : la chaise redressée derrière eux, le bleu bien visible ; Basile vient s'asseoir par terre à côté de lui"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 51.35,
+     "duree_s": 1.28,
+     "image": "« T'avais trois ans » : Basile parle enfin ; Sacha l'écoute"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 52.63,
+     "duree_s": 0.98,
+     "image": "« Il neigeait » : la rue sous la neige, dix ans plus tôt ; un tout petit enfant marche vers une porte ouverte et lumineuse"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 53.61,
+     "duree_s": 0.98,
+     "image": "« T'es entré » : l'enfant sur le seuil, la neige derrière lui"
+    },
+    {
+     "id": "s7p6",
+     "debut_s": 54.59,
+     "duree_s": 1.02,
+     "image": "« tu t'es assis » : il grimpe sur la chaise bleue ; Basile, louche à la main, stupéfait"
+    },
+    {
+     "id": "s7p7",
+     "debut_s": 55.61,
+     "duree_s": 0.91,
+     "image": "« et tu m'as demandé… » : les pieds ballants, il lève les yeux vers le géant à la louche"
+    },
+    {
+     "id": "s7p8",
+     "debut_s": 56.52,
+     "duree_s": 1.13,
+     "image": "« …ce qu'on mangeait » : dehors, sur la boîte aux lettres, « SACHA » s'écrit tout seul sous « BASILE »"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Un invité",
+   "debut_s": 57.71,
+   "fin_s": 63.09,
+   "texte": "Basile n'était pas mon oncle. Il avait repeint ma chaise en marron, pour que je ne me sente jamais un invité.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Basile n'était pas mon oncle. Il avait repeint ma chaise en marron, pour que je ne me sente jamais un invité.",
+     "debut_s": 57.71,
+     "fin_s": 62.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 57.65,
+     "duree_s": 1.62,
+     "image": "« Basile n'était pas mon oncle » : cette nuit-là, l'enfant dort dans le fauteuil ; Basile le regarde"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 59.27,
+     "duree_s": 1.62,
+     "image": "« Il avait repeint ma chaise en marron » : à genoux, il recouvre le bleu"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 60.89,
+     "duree_s": 2.13,
+     "image": "« pour que je ne me sente jamais un invité » : assis par terre, il passe un bras autour des épaules de Sacha"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La troisième",
+   "debut_s": 63.09,
+   "fin_s": 67.94,
+   "texte": "Ce matin, il y a une troisième chaise à table. Bleue. On l'a peinte tous les deux.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ce matin, il y a une troisième chaise à table. Bleue. On l'a peinte tous les deux.",
+     "debut_s": 63.09,
+     "fin_s": 67.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 63.03,
+     "duree_s": 2.64,
+     "image": "« Ce matin, il y a une troisième chaise à table » : matin clair, trois chaises autour de la table"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 65.67,
+     "duree_s": 0.87,
+     "image": "« Bleue » (gros plan) : la chaise neuve"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 66.54,
+     "duree_s": 1.34,
+     "image": "« On l'a peinte tous les deux » : de la peinture bleue sur le nez, ils rient"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Demain",
+   "debut_s": 67.94,
+   "fin_s": 75.91,
+   "texte": "Deviens habitant de la ville : abonne-toi. Règle n°19, demain. Et toi, qui aurait le droit de s'asseoir à ta table ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Deviens habitant de la ville : abonne-toi. Règle n°19, demain.",
+     "debut_s": 67.94,
+     "fin_s": 73.01
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Et toi, qui aurait le droit de s'asseoir à ta table ?",
+     "debut_s": 73.07,
+     "fin_s": 75.65
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 67.88,
+     "duree_s": 2.64,
+     "image": "« Deviens habitant de la ville : abonne-toi » : la rue illuminée au crépuscule ; Basile et Sacha saluent devant la maison"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 70.52,
+     "duree_s": 2.49,
+     "image": "« Règle n°19, demain » : l'affiche « RÈGLE N°19 / DEMAIN / ? » sur la place"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 73.01,
+     "duree_s": 1.06,
+     "image": "« Et toi » : par la baie, ils dînent ; devant nous, la chaise bleue, vide"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 74.06,
+     "duree_s": 2.84,
+     "image": "« qui aurait le droit de s'asseoir à ta table ? » : la caméra s'élève au-dessus de la rue aux baies allumées, sous les guirlandes"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui aurait le droit de s'asseoir à ta table ?",
+ "appel_abonnement": "Deviens habitant de la ville : abonne-toi. Règle n°19, demain."
+}

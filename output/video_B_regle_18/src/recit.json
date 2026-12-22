@@ -1,0 +1,204 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "chaise",
+  "episode": "regle-chaise",
+  "id": "regle-chaise",
+  "titre": "RÈGLE N°18 DE LA VILLE : GARDE UNE CHAISE VIDE… QUI S'Y ASSOIT DEVIENT DE TA FAMILLE",
+  "publication": {
+    "titre": "Règle n°18 de la ville : garde une chaise vide… qui s'y assoit devient de ta famille",
+    "bio": [
+      "Dans ma ville, chaque maison garde une chaise vide à table : si quelqu'un s'y assoit, il devient de ta famille pour toujours.",
+      "Chez mon oncle et moi, il n'y en avait pas… jusqu'au soir où la mienne est tombée."
+    ],
+    "question": "Et toi, qui aurait le droit de s'asseoir à ta table ?",
+    "rappel": "Règle n°19 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle18",
+      "#InThisTown",
+      "#Storytime",
+      "#Oncle",
+      "#Famille"
+    ]
+  },
+  "twist": "Règle n°18 : chaque maison garde une chaise vide, peinte en bleu, à sa table ; si quelqu'un s'y assoit, il devient de la famille pour toujours (la boulangère s'est assise trente secondes chez le facteur pour refaire son lacet : ils fêtent Noël ensemble depuis dix ans). Chez Sacha (13 ans, narrateur) et son oncle Basile, bricoleur qui parle peu, il n'y a que deux chaises marron. « Elle est où, notre chaise vide ? — Elle est prise. » À l'école on dit que Basile ne veut de personne. Un soir, dispute ; Sacha se lève si vite que sa chaise tombe ; un éclat de peinture marron saute : dessous, du BLEU. C'était elle, la chaise vide, et il est assis dessus depuis toujours. Basile n'est pas son oncle : Sacha avait trois ans, il neigeait, la porte était ouverte, il s'est assis et a demandé ce qu'on mangeait. Basile avait repeint la chaise en marron pour qu'il ne se sente jamais un invité. Fin : une troisième chaise, bleue, peinte ensemble. Pas de mère au centre.",
+  "cloture": "Et toi, qui aurait le droit de s'asseoir à ta table ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "chaise",
+    "bleu",
+    "bleue",
+    "Bleue",
+    "Basile",
+    "famille",
+    "oncle"
+  ],
+  "mots_rouges": [
+    "vide",
+    "prise",
+    "crié",
+    "tombée",
+    "toujours"
+  ],
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.06,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "basile": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.0,
+      "stabilite": 0.5,
+      "style": 0.35
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.06,
+  "prononciation": {
+    "n°18": "numéro-dix-huit",
+    "n°19": "numéro-dix-neuf"
+  },
+  "scenes": [
+    {
+      "titre": "La règle",
+      "texte": "Règle n°18 de la ville : garde toujours une chaise vide à ta table. Si quelqu'un s'y assoit, il devient de ta famille. Pour toujours.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Règle n°18 de la ville : garde toujours une chaise vide à ta table. Si quelqu'un s'y assoit, il devient de ta famille. Pour toujours.",
+          "pause_avant": 0.15,
+          "dit": "Règle numéro-dix-huit de la ville : garde toujours une chaise vide à ta table. Si quelqu'un s'y assoit, il devient de ta famille. Pour toujours."
+        }
+      ]
+    },
+    {
+      "titre": "Le lacet",
+      "texte": "Alors tout le monde fait attention. La boulangère s'est assise chez le facteur, juste pour refaire son lacet. Ils fêtent Noël ensemble depuis dix ans.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Alors tout le monde fait attention. La boulangère s'est assise chez le facteur, juste pour refaire son lacet. Ils fêtent Noël ensemble depuis dix ans.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La chaise bleue",
+      "texte": "Cette chaise, on la peint en bleu, pour ne pas se tromper. Il y en a une dans chaque maison. Sauf chez nous.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Cette chaise, on la peint en bleu, pour ne pas se tromper. Il y en a une dans chaque maison. Sauf chez nous.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Elle est prise",
+      "texte": "Moi, je vis avec mon oncle, Basile. Il répare tout, et il parle peu. À table, deux chaises marron. La sienne, et la mienne. Elle est où, notre chaise vide ? Elle est prise.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Moi, je vis avec mon oncle, Basile. Il répare tout, et il parle peu. À table, deux chaises marron. La sienne, et la mienne.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Elle est où, notre chaise vide ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "basile",
+          "texte": "Elle est prise.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La dispute",
+      "texte": "À l'école, on disait que Basile ne voulait de personne. J'ai fini par le croire. Hier soir, j'ai crié : même moi, tu ne me voulais pas !",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "À l'école, on disait que Basile ne voulait de personne. J'ai fini par le croire. Hier soir, j'ai crié : même moi, tu ne me voulais pas !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "L'éclat",
+      "texte": "Je me suis levé si vite que ma chaise est tombée. Un éclat de peinture a sauté. Et dessous… c'était bleu.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Je me suis levé si vite que ma chaise est tombée. Un éclat de peinture a sauté. Et dessous… c'était bleu.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Bleue",
+      "texte": "La chaise vide, c'était la mienne. J'étais assis dessus depuis toujours. T'avais trois ans. Il neigeait. T'es entré, tu t'es assis, et tu m'as demandé ce qu'on mangeait.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "La chaise vide, c'était la mienne. J'étais assis dessus depuis toujours.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "basile",
+          "texte": "T'avais trois ans. Il neigeait. T'es entré, tu t'es assis, et tu m'as demandé ce qu'on mangeait.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Un invité",
+      "texte": "Basile n'était pas mon oncle. Il avait repeint ma chaise en marron, pour que je ne me sente jamais un invité.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Basile n'était pas mon oncle. Il avait repeint ma chaise en marron, pour que je ne me sente jamais un invité.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La troisième",
+      "texte": "Ce matin, il y a une troisième chaise à table. Bleue. On l'a peinte tous les deux.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Ce matin, il y a une troisième chaise à table. Bleue. On l'a peinte tous les deux.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Demain",
+      "texte": "Deviens habitant de la ville : abonne-toi. Règle n°19, demain. Et toi, qui aurait le droit de s'asseoir à ta table ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Deviens habitant de la ville : abonne-toi. Règle n°19, demain.",
+          "pause_avant": 0.5,
+          "dit": "Deviens habitant de la ville : abonne-toi. Règle numéro-dix-neuf, demain."
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Et toi, qui aurait le droit de s'asseoir à ta table ?",
+          "pause_avant": 0.4
+        }
+      ]
+    }
+  ]
+}

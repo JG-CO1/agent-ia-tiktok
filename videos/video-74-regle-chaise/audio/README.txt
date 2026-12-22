@@ -1,0 +1,3 @@
+Voix : ElevenLabs, une voix par personnage (narrateur, basile ; identifiants dans assets/recit.json, champ voix_persos).
+Sons et nappes : synthétisés par programmation (src/audio/synth-*.ts), aucune source externe.
+Utilisés : chaise/acclamation, chaise/accolade, chaise/bourg, chaise/carillon, chaise/chaise-tiree, chaise/choc-chaise, chaise/cloche-ecole, chaise/coeur, chaise/cour, chaise/eclat, chaise/grattement, chaise/grelots, chaise/horloges, chaise/lacet, chaise/marmite, chaise/montee, chaise/moqueries, chaise/nom-dore, chaise/pas-bois, chaise/pas-neige, chaise/petits-pas, chaise/photo, chaise/pinceau, chaise/poele, chaise/poing, chaise/porte, chaise/souvenir, chaise/sting, chaise/vent-neige, chaise/vis, chaise/whoosh, conte/carillon, conte/coeur
