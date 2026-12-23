@@ -100,8 +100,8 @@ function file(c: Ctx, places = FILE, vers: V3 = [0, 2.4, 0.3]): ActeurM[] {
 /** le panier perdu : il décolle, tourne, retombe derrière la file et y reste ; les articles s'éparpillent */
 export function panierPerdu(L: ListeO, d: Donnees, T: number): void {
   const u = T - envol(d); if (u < 0) return; const P = FILE.find((x) => x.i === 3)!.p, a = 1 - Math.exp(-u * 2.2), x0 = P[0] - 0.6, z0 = P[2] + 0.34, rot = 1 - Math.exp(-u * 2.6);
-  panier(L, tr(null, [x0 - 0.35 * a, vol(u, 1.14, 6.9, 0.32), z0 + 0.1 * a], [0, 0.3 + 2.2 * rot, (PI * 3.5) * rot]), false);
-  [["#2E8AE8", 6.2, -0.75], ["#FFD21E", 7.6, 0.05], ["#2EB85A", 5.6, -0.2], ["#FF5AA0", 7.1, -0.55]].forEach(([co, v, dx], i) => bx(L, [x0 + (dx as number) * a, vol(u - 0.015 * i, 1.1, v as number, 0.11), z0 + (0.1 + 0.2 * alea(i * 7)) * a], [0.22, 0.22, 0.26], co as string, "papier", [PI * (i % 2 ? 4 : 2) * rot, alea(i) * 3 * rot, PI * 2 * rot], null, undefined, false));
+  panier(L, tr(null, [x0 + 0.35 * a, vol(u, 1.14, 7.3, 0.32), z0 + 0.1 * a], [0, 0.3 + 2.2 * rot, (PI * 3.5) * rot]), false);
+  [["#2E8AE8", 6.6, -0.15], ["#FFD21E", 8.0, 0.75], ["#2EB85A", 6.0, 0.55], ["#FF5AA0", 7.5, 0.1]].forEach(([co, v, dx], i) => bx(L, [x0 + (dx as number) * a, vol(u - 0.015 * i, 1.1, v as number, 0.11), z0 + (0.1 + 0.2 * alea(i * 7)) * a], [0.22, 0.22, 0.26], co as string, "papier", [PI * (i % 2 ? 4 : 2) * rot, alea(i) * 3 * rot, PI * 2 * rot], null, undefined, false));
 }
 /** le ticket de caisse sans fin : de la main au comptoir, puis jusqu'au sol, côté caméra */
 export const ticketPts = (h: V3, x = 0.74): V3[] => [[h[0], h[1] + 0.12, h[2] + 0.1], [mel(h[0], x, 0.7), mel(h[1], 1.33, 0.72), mel(h[2], -0.2, 0.7) + 0.05], [x + 0.02, 1.335, 0.05], [x + 0.03, 1.335, 0.5], [x + 0.05, 0.75, 0.56], [x + 0.06, 0.1, 0.62], [x + 0.08, 0.03, 1.1], [x + 0.12, 0.03, 1.95]];

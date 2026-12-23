@@ -65,17 +65,17 @@ export const papa = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: Op
 /** Papa assis sur son tabouret près de la table `c` ; `k` : bol levé 0..1. */
 export const papaA = (c: V3): V3 => add(c, PAPA_D);
 export const TABOURET = 0.46;
-function papaTable(T: number, c: V3, k: number, face: Face, o: { tete?: [number, number, number?]; bol?: Haut; ry?: number; boit?: number; torse?: number; q?: OptP; danse?: number } = {}): ActeurM {
+function papaTable(T: number, c: V3, k: number, face: Face, o: { tete?: [number, number, number?]; bol?: Haut; ry?: number; boit?: number; torse?: number; q?: OptP; danse?: number; haut?: V3 } = {}): ActeurM {
   const p = papaA(c), ry = o.ry ?? PI, w = o.danse ?? 0;
   let po = assisSur(T, TABOURET, ECH.papa, 2); po = { ...po, torse: (po.torse ?? 0) + (o.torse ?? 0) - 0.04 * k, roulis: 0.13 * w * Math.sin(T * 7.5), tete: o.tete ?? [0.08, -0.03, 0.03 * Math.sin(T * 1.2)] };
-  const cible = mv(mv(REPOS, HAUT, k), BOIT, o.boit ?? 0), g: V3 = mv([0.42, 0.24, 0.62], [0.95, 0.9 + 0.35 * Math.sin(T * 7.5), 0.35], w);
+  const cible = mv(mv(REPOS, o.haut ?? HAUT, k), BOIT, o.boit ?? 0), g: V3 = mv([0.42, 0.24, 0.62], [0.95, 0.9 + 0.35 * Math.sin(T * 7.5), 0.35], w);
   po = bras(p, ry, ECH.papa, po, { d: cible, g });
   return papa(T, p, ry, po, face, { ...o.q, o: { posture: "assis", ...o.q?.o }, tenu: (L, sq, t0) => { dansMain(L, sq, "d", ECH.papa, ry, (l, M) => bol(l, M, { ebreche: true, plein: "#3A2014" }), { dy: -0.1, av: 0.24, inc: -0.7 * (o.boit ?? 0), e: 1.06 }); o.q?.tenu?.(L, sq, t0); } });
 }
 /** Jade debout à sa fenêtre ; `k` : tasse levée ; `front` : front contre la vitre. */
-function jadeF(T: number, k: number, face: Face, o: { p?: V3; ry?: number; tete?: [number, number, number?]; boit?: number; main?: V3; torse?: number; roulis?: number; q?: Opt; inc?: number; glisse?: boolean } = {}): ActeurM {
+function jadeF(T: number, k: number, face: Face, o: { p?: V3; ry?: number; tete?: [number, number, number?]; boit?: number; main?: V3; torse?: number; roulis?: number; q?: Opt; inc?: number; haut?: V3 } = {}): ActeurM {
   const p = o.p ?? JADE_F, ry = o.ry ?? 0; let po = tient(T, p, ry, ECH.jade, { tete: o.tete ?? [0, 0, 0], torse: o.torse ?? 0.02, roulis: o.roulis ?? 0 }, 0);
-  po = bras(p, ry, ECH.jade, po, { d: mv(mv(REPOS, HAUT, k), BOIT, o.boit ?? 0), g: o.main });
+  po = bras(p, ry, ECH.jade, po, { d: mv(mv(REPOS, o.haut ?? HAUT, k), BOIT, o.boit ?? 0), g: o.main });
   return jade(T, p, ry, po, face, { ...o.q, tenu: (L, sq, t0) => { dansMain(L, sq, "d", ECH.jade, ry, (l, M) => gobelet(l, M, "etoile"), { inc: (o.inc ?? 0) - 0.75 * (o.boit ?? 0), e: 1.12 }); o.q?.tenu?.(L, sq, t0); } });
 }
 
@@ -153,8 +153,8 @@ export function gens(d: Donnees, T: number): ActeurM[] {
   switch (s) {
     case "trinque": {
       const k = 0.94 + 0.06 * Math.sin(T * 3), file = Math.max(0, T - e.file);
-      A.push(jadeF(T, k, F("grand", "haut", "rire", [0, -0.1]), { p: [rameX(d, T), 0, 1.5], tete: [0.12 - 0.5 * borne(file), 0.02, 0.05], q: { ouv: 1, o: { etat: roule } } }));
-      A.push(papaTable(T, TAB.pres, 0.86, F("joie", "doux", "sourire"), { tete: [0.2 + 0.5 * k01(T, e.file, e.file + 0.4), -0.12, 0] }));
+      A.push(jadeF(T, k, F("grand", "haut", "rire", [0, -0.1]), { p: [rameX(d, T), 0, 1.5], haut: [-0.7, 1.66, 0.42], tete: [0.12 - 0.5 * borne(file), 0.02, 0.05], q: { ouv: 1, o: { etat: roule } } }));
+      A.push(papaTable(T, TAB.pres, 1, F("joie", "doux", "sourire"), { haut: [-0.34, 1.06 + 0.05 * sursaut(T, e.tinte, 9, 0.2), 0.68], tete: [0.2 + 0.5 * k01(T, e.file, e.file + 0.4), -0.12, 0] }));
       A.push(passager(T, "mamie", { ...BANC_A.mamie, p: [-1.22 + rameX(d, T), 0, -1.66], face: DOUX }), passager(T, "journal", { ...BANC_A.journal, p: [1.22 + rameX(d, T), 0, -1.66] }));
       break;
     }

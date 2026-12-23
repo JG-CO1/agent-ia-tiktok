@@ -11,7 +11,7 @@ import { cageot, cite, goeland, lune, murOmbres, vieCite } from "./decor-cite";
 import { LAINE, VITRE, chambre, hall, piece, quai } from "./decor-int";
 import { sillon, stage } from "./decor-stage";
 import { ATELIER, FRATRIE, PODIUM, REPOS_LUNE, SCHEMA, TABOURET, craieEn, glisseQuai, traceEn, TABLEAU, balle6, boule, chute, coupsPieds, jeu, six, zJ } from "./jeu";
-import { PI, alea, borne, cy, k01, linge, mel, nuance, tr, tube, type V3 } from "./outils";
+import { PI, alea, borne, cy, dist, k01, linge, mel, nuance, tr, tube, type V3 } from "./outils";
 import { texCarnet, texMontagne, texSchema, texTableau } from "./toile";
 
 const fixe = memoLieu((ou) => {
@@ -38,6 +38,10 @@ function phrase(L: ListeO, d: Donnees, T: number, k: number, cam: { pos: V3 }): 
   void cam;
   for (let i = 0; i < 46; i++) { const u = (alea(i * 3) + T * 0.5) % 1, w = alea(i * 7) * k, q = balle6(d, a + (b - a) * w); sp(L, [q[0] + 0.9 * (alea(i) - 0.5), 0.3 + 1.5 * u, q[2] + 0.9 * (alea(i * 5) - 0.5)], [0.07 * (1 - u), 0.07 * (1 - u), 0.07 * (1 - u)], "#FFE9A0", "lum", undefined, null, 2); }
 }
+/** Poussière dans la lumière, sans aucun grain collé à l'objectif. */
+function grains(L: ListeO, T: number, cam: V3, z: Parameters<typeof poussiere>[2], n: number, c: string, lum: number): void {
+  const G = liste(); poussiere(G, T, z, n, c, lum); for (const g of G.b) { const e = g.m.elements; if (dist([e[12], e[13], e[14]], cam) > 2.4) L.b.push(g); }
+}
 const HERBE = ["#5E9A3E", "#6CA84E", "#6A4A2A", "#4E7E34"];
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T), j = jeu(d, T), k = K(d), u = T - deb(d, s);
@@ -45,13 +49,13 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   j.plus?.(L);
   if (ou === "cite" || ou === "nuit") vieCite(L, T, ou === "nuit");
   if (s === "OUV-01") { const A = chute(d, k.apex); lune(L, [A[0] + 3.4, A[1] - 7.4, A[2] + 15], [A[0] + 0.5, A[1] + 0.6, A[2]], 9, 84); }
-  if (s === "OUV-02") { lune(L, [0.9, 0.5, 8.6], REPOS_LUNE, 8, 74); for (const t0 of [k.chute, k.chute + 0.945]) if (T > t0) { const p = chute(d, t0 + 0.001); eclats(L, T, t0, [p[0], 0.06, p[2]], { n: 22, v: 1.6, c: ["#C8BCA4", "#9A917F"], k: "beton", e: 0.07, dir: [0, 0.9, 0] }); } poussiere(L, T, { c: [-1, 1.4, 3], s: [7, 2.6, 5] }, 40, "#FFD8A0", 1.0); }
+  if (s === "OUV-02") { lune(L, [0.9, 0.5, 8.6], REPOS_LUNE, 8, 74); for (const t0 of [k.chute, k.chute + 0.945]) if (T > t0) { const p = chute(d, t0 + 0.001); eclats(L, T, t0, [p[0], 0.06, p[2]], { n: 22, v: 1.6, c: ["#C8BCA4", "#9A917F"], k: "beton", e: 0.07, dir: [0, 0.9, 0] }); } grains(L, T, cam.pos, { c: [-1, 1.4, 3], s: [7, 2.6, 5] }, 40, "#FFD8A0", 1.0); }
   if (s === "BEB-01") { // draps au premier plan : la caméra passe au-dessus et découvre la mer
     linge(L, T, [-9, 7.0, 10.8], [9.6, 7.2, 10.0], [{ l: 2.3, h: 2.0, c: "#FBF8F0" }, { l: 1.1, h: 1.4, c: "#D86A5A", chemise: true }, { l: 2.3, h: 1.9, c: "#F2D27A" }, { l: 0.9, h: 1.2, c: "#FBF8F0", chemise: true }, { l: 2.2, h: 2.0, c: "#8CC0D8" }, { l: 1.0, h: 1.3, c: "#F4F0E6" }, { l: 1.1, h: 1.4, c: "#7FA07A", chemise: true }], 1.25, 2);
     for (let i = 0; i < 3; i++) goeland(L, [2 + i * 2.6 + u * 2.4, 11.4 + i * 0.9 + 0.3 * Math.sin(T * 2 + i), -4 - i * 3 - u * 1.4], 1.9, T, i, 1.3);
   }
   if (s === "BEB-03") { const c: V3 = [-2.05, 1.88, 2.5], ry = Math.atan2(cam.pos[0] - c[0], cam.pos[2] - c[2]) - 0.12; cadre(L, c, ry, [1.0, 0.68], texMontagne(), "#6A3E22"); bx(L, [c[0] - 0.12 * Math.sin(ry), 1.6, c[2] - 0.16 * Math.cos(ry)], [0.08, 0.5, 0.3], "#6A3E22", "bois", [0.35, ry, 0], null, undefined, false); }
-  if (ou === "chambre") { poussiere(L, T, { c: [1.4, 2.2, 0], s: [6, 2.8, 5] }, 60, "#FFF0C8", 1.1); rai(L, [4.8, 3.4, -0.6], [0.4, 0.8, 0.4], 0.9, cam.pos, 0.2); for (const [x, z] of [[0, 0]]) void x, void z; if (s === "BEB-04") coupsPieds(L, d, T); void LAINE; }
+  if (ou === "chambre") { grains(L, T, cam.pos, { c: [1.4, 2.2, 0], s: [6, 2.8, 5] }, 60, "#FFF0C8", 1.1); rai(L, [4.8, 3.4, -0.6], [0.4, 0.8, 0.4], 0.9, cam.pos, 0.2); for (const [x, z] of [[0, 0]]) void x, void z; if (s === "BEB-04") coupsPieds(L, d, T); void LAINE; }
   if (s === "GES-03") craieAuSol(L, d, T);
   if (s === "GES-04") {
     const { i } = prise(d, T), n = PRISES[i]; if (n === "pluie") { pluie(L, T, { c: [0, 4, -0.6], s: [17, 9, 9] }, 260); impacts(L, T, { c: [0, 0.02, 2], s: [11, 0, 7] }, 60); } if (n === "nuit") { const v = cam.pos; vapeur(L, [0.4, 1.7, 2.2], T, v, { n: 3, h: 0.5, r: 0.2, force: 0.2 }); }
@@ -65,7 +69,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "COU-04") for (let i = 0; i < 26; i++) { const f = (alea(i * 3) + T * 0.13) % 1; bx(L, [PODIUM[0] - 2.4 + 4.8 * alea(i * 5) + 0.3 * Math.sin(T + i), 4.6 - 3.4 * f, PODIUM[2] - 1.8 + 2.4 * alea(i * 7)], [0.13, 0.02, 0.09], C[i % 5], "papier", [T * 2 + i, i, T * 1.4], null, undefined, false); }
     if (s === "COU-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 1.95, PODIUM[2] + 0.9], cam.pos, T - k.compter);
   }
-  if (ou === "mur") poussiere(L, T, { c: [0, 2.6, 0], s: [12, 4, 5] }, 60, "#FFD8A0", 1.2);
+  if (ou === "mur") grains(L, T, cam.pos, { c: [0, 2.6, 0], s: [12, 4, 5] }, 60, "#FFD8A0", 1.2);
   if (s === "STA-03" || s === "STA-04" || s === "DRI-04") pq(L, [0, -90, 0], [0.1, 0.1], texCarnet());
   if (s === "STA-01") eclats(L, T, deb(d, s) + 0.42, [4.9, 0.05, -3.4], { n: 14, v: 1.3, c: HERBE, k: "herbe", e: 0.09 });
   if (s === "STA-05" && T > k.costaud) eclats(L, T, k.costaud + 0.12, [3.3, 0.05, -0.4], { n: 26, v: 2.2, c: HERBE, k: "herbe", e: 0.12 });
@@ -75,7 +79,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "DRI-05") phrase(L, d, T, k01(T, deb(d, s) - 0.35, k.phrase + 0.75), cam);
     if (s === "DRI-03") traine(L, d, T);
   }
-  if (ou === "piece") { poussiere(L, T, { c: [-1.4, 2.2, 0], s: [6, 3, 5] }, 60, "#FFE8B8", 1.2); rai(L, [-4.8, 3.6, -0.2], [0.2, 1.0, -0.4], 0.9, cam.pos, 0.25); if (T > k.coupeSac - 0.3 && T < k.coupeSac + 0.6) etincelle(L, [0.66, 1.6, -0.5], cam.pos, T - k.coupeSac); }
+  if (ou === "piece") { grains(L, T, cam.pos, { c: [-1.4, 2.2, 0], s: [6, 3, 5] }, 60, "#FFE8B8", 1.2); rai(L, [-4.8, 3.6, -0.2], [0.2, 1.0, -0.4], 0.9, cam.pos, 0.25); if (T > k.coupeSac - 0.3 && T < k.coupeSac + 0.6) etincelle(L, [0.66, 1.6, -0.5], cam.pos, T - k.coupeSac); }
   if (ou === "quai") { const g = glisseQuai(d, T); for (let i = 0; i < 5; i++) { const x = -0.62 + i * 1.5 + (i % 2) * 0.24 + g * 1.4; if (Math.abs(x) < VITRE.l / 2 - 0.42 && Math.abs(x - 0.12) > 0.66) bx(L, [x, VITRE.y, 0.005], [i % 2 ? 0.07 : 0.17, VITRE.h - 0.16, 0.012], "#FFFFFF", "verre", [0, 0, -0.32], null, undefined, false); } vapeur(L, [-4.4 + 3 * u * 0.3, 0.2, 1.4], T, cam.pos, { n: 6, h: 2.4, r: 1.6, force: 0.22 }); }
   return L;
 }

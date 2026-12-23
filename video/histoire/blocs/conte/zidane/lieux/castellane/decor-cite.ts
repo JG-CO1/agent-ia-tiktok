@@ -88,7 +88,7 @@ export function cite(L: ListeO, nuit: boolean): void {
   for (let i = 0; i < 5; i++) { const x = -12 + i * 5; bx(L, [x, 0.75, 11.4], [4.9, 1.5, 0.5], ["#D8A25A", "#6E9AB4", "#E8DCC4", "#C8705A", "#7FA07A"][i], "platre", undefined, null, undefined, "muret"); bx(L, [x, 1.55, 11.4], [5, 0.14, 0.66], "#D8CDB8", "beton", undefined, null, undefined, false); }
   pq(L, [-2, 0.78, 11.14], [4.6, 1.2], texFrise(), { r: [0, PI, 0], rug: 0.95 });
   banc(L, tr(null, [-14.6, 0, -1], [0, PI / 2, 0]), 2.8); banc(L, tr(null, [-14.6, 0, 4.4], [0, PI / 2, 0]), 2.8);
-  pin(L, [15.6, 0, 5.4], 9, 0, 1); pin(L, [-17.8, 0, 8.6], 8, 0, 3); pin(L, [13.4, 0, 14.8], 8.4, 0, 5); arbre(L, [-6, 0, 16], 6.4, 0, { g: 2, c: "#6E9A56" }); arbre(L, [4.6, 0, 17], 5.6, 0, { g: 4, c: "#5E8E4A" }); pin(L, [23.6, 0, -15], 8.4, 0, 7);
+  pin(L, [18.4, 0, 10.4], 9, 0, 1); pin(L, [-17.8, 0, 8.6], 8, 0, 3); pin(L, [13.4, 0, 14.8], 8.4, 0, 5); arbre(L, [-6, 0, 16], 6.4, 0, { g: 2, c: "#6E9A56" }); arbre(L, [4.6, 0, 17], 5.6, 0, { g: 4, c: "#5E8E4A" }); pin(L, [23.6, 0, -15], 8.4, 0, 7);
   lampadaire(L, [13.6, 0, -6.6], -PI / 2, nuit ? 1 : 0); lampadaire(L, [-13.6, 0, 9.6], PI / 2, nuit ? 1 : 0);
   touffes(L, 0, -9.4, 22, 0.8, 34, 0, "#8A9A54"); touffes(L, 14.6, 0, 2, 12, 26, 0, "#8A9A54", 0, 40); touffes(L, -4, 13.4, 24, 2, 40, 0, "#7E9450", 0, 80);
   voiture(L, tr(null, [-19.4, 0, -4.4], [0, 0.04, 0]), "#C8504A"); voiture(L, tr(null, [21.4, 0, -9.4], [0, PI / 2 + 0.05, 0]), "#5E92B4"); voiture(L, tr(null, [20.6, 0, 8.6], [0, 0.1, 0]), "#E8C86A");

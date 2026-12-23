@@ -22,7 +22,7 @@ def mesurer(f, id_, longue=False):
     t = np.sort(np.array([float(q.strip(",")) for q in pts.split() if q.strip(",") not in ("", "N/A")]))
     pas = np.diff(t)
     d, cs = ecarts(f, longue), [round(c * 30) for c in coupes(id_)]
-    pres = {k + j for k in cs for j in (-2, -1, 0, 1, 2)}
+    pres = {k + j for k in cs for j in range(-7, 8)}  # une coupe voisine fausserait la comparaison
     # passages presque immobiles : l'image bouge de moins de 0,06 niveau en moyenne
     calme, meilleur, ou = 0, 0, 0
     for i in range(1, len(d)):
@@ -32,7 +32,8 @@ def mesurer(f, id_, longue=False):
     sauts = []
     for i in range(6, len(d) - 6):
         v = np.r_[d[i - 5:i - 1], d[i + 2:i + 6]]
-        if i not in pres and d[i] > 9 and d[i] > 6 * (np.median(v) + 0.4): sauts.append(round(i / 30, 2))
+        # une seule image très différente, calme avant ET après : saut. Un effet rapide (éclat, secousse, passage devant l'objectif) garde des voisines agitées.
+        if i not in pres and d[i] > 6 and d[i] > 3 * (v.max() + 0.4): sauts.append(round(i / 30, 2))
     return {"images": len(d), "pas_ms": [round(float(pas.min()) * 1000, 2), round(float(pas.max()) * 1000, 2)], "immobile_s": round(meilleur / 30, 2), "immobile_fin": round(ou / 30, 2),
             "coupes": len(cs), "coupes_sans_mouvement": morts, "sauts": sauts}
 

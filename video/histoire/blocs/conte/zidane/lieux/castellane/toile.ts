@@ -39,12 +39,12 @@ export function pointeSchema(u: number): [number, number] { const x = Math.min(T
 /** Schéma du geste à la craie, posé au sol, fond transparent. `k` 0..20 : avancement de la flèche. */
 export const texSchema = (k: number): THREE.CanvasTexture => texture(`cas-sch|${k}`, 1024, 768, (c) => {
   c.clearRect(0, 0, 1024, 768);
-  const semelle = (x: number, y: number, a: number, coul: string, g: number) => { const P = [...arc(0, -36, 24, 34, Math.PI, 2 * Math.PI, 10), ...arc(0, 40, 19, 24, 0, Math.PI, 8), [-24, -36] as [number, number]].map(([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)] as [number, number]); craie(c, P, 8, coul, g); };
+  const semelle = (x: number, y: number, a: number, coul: string, g: number) => { const P = [...arc(0, -36, 24, 34, Math.PI, 2 * Math.PI, 10), ...arc(0, 40, 19, 24, 0, Math.PI, 8), [-24, -36] as [number, number]].map(([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)] as [number, number]); craie(c, P, 14, coul, g); };
   semelle(270, 560, 0.1, "#F4F2EA", 1); semelle(370, 590, -0.1, "#F4F2EA", 2);
-  craie(c, arc(320, 400, 44, 44, 0, 6.5, 20), 10, "#FFFFFF", 5); craie(c, arc(320, 400, 16, 16, 0, 6.5, 12), 8, "#FFFFFF", 6);
+  craie(c, arc(320, 400, 44, 44, 0, 6.5, 20), 16, "#FFFFFF", 5); craie(c, arc(320, 400, 16, 16, 0, 6.5, 12), 12, "#FFFFFF", 6);
   // la boucle : le tour sur soi, puis la fuite du ballon
-  const Q = TRACE, n = Math.round((Q.length * Math.min(20, k)) / 20); if (n > 1) craie(c, Q.slice(0, n), 13, "#FFD23A", 9);
-  if (k >= 20) { const [x, y] = Q[Q.length - 1]; craie(c, [[x - 52, y + 2], [x + 6, y - 8], [x - 22, y + 48]], 13, "#FFD23A", 15); }
+  const Q = TRACE, n = Math.round((Q.length * Math.min(20, k)) / 20); if (n > 1) craie(c, Q.slice(0, n), 24, "#FFD23A", 9);
+  if (k >= 20) { const [x, y] = Q[Q.length - 1]; craie(c, [[x - 52, y + 2], [x + 6, y - 8], [x - 22, y + 48]], 24, "#FFD23A", 15); }
   semelle(700, 560, 0.5, "#A8E0FF", 21); semelle(790, 610, 0.3, "#A8E0FF", 22);
 });
 /** Frises géométriques peintes : losanges, triangles, chevrons (poterie et tapis). */

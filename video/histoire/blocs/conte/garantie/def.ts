@@ -48,8 +48,8 @@ export const DEF: DefMonde<Donnees> = {
     }
     // le panier que la cliente a lancé en l'air reste par terre toute la soirée
     if (ou === "retours") panierPerdu(L, d, T);
-    // panneau de couloir, à gauche de la caisse (il n'entre que dans les deux plans serrés sur la vendeuse)
-    if (p === "s2p1" || p === "s5p3") { const X = -2.35, Y = 4.02, Z = -2.6, b = 0.03 * Math.sin(T * 1.3), M = tr(null, [X, Y + 0.45, Z], [0.02 * Math.sin(T * 1.7), 0, b]); for (const s of [-1, 1]) tube(L, pt(M, [s * 0.9, 0, 0]), [X + s * 0.9, 6.6, Z], 0.04, "#8A92A4", "metal"); bx(L, [0, -0.45, 0], [2.5, 0.92, 0.1], "#FFD21E", "lisse", undefined, M, undefined, N); pq(L, [0, -0.45, 0.056], [2.4, 0.84], texPanneau({ lignes: ["RETOUR", "DES MARIS →"], fond: "#FFD21E", encre: "#1A1C24", bord: "#1A1C24", ratio: 0.35, neuf: true }), { M }); }
+    // panneau de couloir, à gauche de la caisse (il n'entre que dans ce plan serré sur la vendeuse)
+    if (p === "s2p1") { const X = -2.98, Y = 3.86, Z = -2.6, b = 0.03 * Math.sin(T * 1.3), M = tr(null, [X, Y + 0.45, Z], [0.02 * Math.sin(T * 1.7), 0, b]); for (const s of [-1, 1]) tube(L, pt(M, [s * 0.7, -0.1, 0]), [X + s * 0.7, 6.6, Z], 0.04, "#8A92A4", "metal"); bx(L, [0, -0.45, 0], [1.86, 0.7, 0.1], "#FFD21E", "lisse", undefined, M, undefined, N); pq(L, [0, -0.45, 0.056], [1.78, 0.62], texPanneau({ lignes: ["RETOUR", "DES MARIS →"], fond: "#FFD21E", encre: "#1A1C24", bord: "#1A1C24", ratio: 0.35, neuf: true }), { M }); }
     if (p === "s2p1") { const v = de(d, T, "vendeuse"); if (v) { const b = pt(v.sq.tete, [0, 0.15, 0.6]); choc(L, b, cam, T, e.c("s2p1") + 0.02, 0.24, "#FF8AC0", 10); eclats(L, T, e.c("s2p1"), b, { n: 12, v: 1.8, c: ["#FF8AC0", "#FFB0D8"], k: "lisse", e: 0.08 }); } }
     if (p === "s2p2") { choc(L, [0.74, HC + 0.06, -0.1], cam, T, e.plaque, 0.4, "#FFFFFF", 12); eclats(L, T, e.plaque, [0.74, HC + 0.05, -0.1], { n: 14, v: 1.6, c: ["#FFFFFF", "#E8E4DA"], k: "papier", e: 0.09, sol: HC }); }
     if (p === "s3p2") {

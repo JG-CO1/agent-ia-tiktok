@@ -1,7 +1,7 @@
 /**
  * Bruitages du Short « On paye tout en compliments » (compliments) : 100 % synthétisés (déterministes, aucun échantillon externe, AUCUN mot,
  * aucune imitation d'un son existant).
- *   CRÂNE : brille, couine, mouche, patine, chute-mouche ; MACHINE : faux, gyro, tic, avale, vrai, caisse, cliquette ; FOULE : hoquet, extase, applaus ;
+ *   CRÂNE : brille, couine, mouche, patine, chute-mouche ; MACHINE : faux, gyro, tic, avale, vrai, caisse, cliquette ; FOULE : hoquet, extase, hourra, applaus ;
  *   COMPTOIR : baguette-vol, croque, toc, fermoir, mite, goutte, degonde, piece-sort, piece-roule, piece-tombe ;
  *   ROSE : talon-a/b, paillettes, coude, sanglot, jets, roulettes, lunettes, klaxon, caddie ; KÉVIN : tampon, roucoule, ronfle, carton, soupir ;
  *   LOYER : papier, porte, sting, oreille-a/b, flatte, miroir ; VÉRITÉ : clochette, pas-a/b, pose, chiffon, larme ;
@@ -49,6 +49,8 @@ const cliquette = () => fait(0.6, (b) => { const r = rng(62500); for (let k = 0;
 // ------------------------------------------------------------------ La foule
 const hoquet = () => fait(0.8, (b) => { const r = rng(63000); for (let k = 0; k < 6; k++) { const d = 0.32 + 0.14 * r(), f = k % 2 ? 330 + 140 * r() : 170 + 60 * r(); ajouter(b, voyelle(d, (t) => f * (1 + 0.5 * lisse(t / d)), (t) => (t / d) ** 1.2 * lisse((d - t) / 0.03), A), 0.05 * r(), 0.6); ajouter(b, bande(d, 63010 + k, (t) => 1400 + 2600 * (t / d), 1.3, (t) => (t / d) ** 1.4 * lisse((d - t) / 0.03) * 0.5), 0.05 * r()); } }, { h: 0.3, a: 0.01 });
 const extase = () => fait(1.5, (b) => { const r = rng(63100); for (let k = 0; k < 8; k++) { const d = 0.9 + 0.35 * r(), f = k % 3 ? 290 + 150 * r() : 140 + 50 * r(); ajouter(b, voyelle(d, (t) => f * (1.25 - 0.35 * lisse(t / d) + 0.012 * Math.sin(TAU * 5.5 * t + k)), (t) => bosse(t, d, 0.9), k % 2 ? A : OU), 0.12 * r(), 0.6); } }, { h: 0.35, a: 0.02, r: 0.4 });
+/** « Wouhou ! » : dix voix qui montent, chacune avec son petit retard. */
+const hourra = () => fait(1.5, (b) => { const r = rng(63150); for (let k = 0; k < 10; k++) { const d = 0.55 + 0.35 * r(), f = k % 3 ? 300 + 170 * r() : 150 + 60 * r(); ajouter(b, voyelle(d, (t) => f * (0.85 + 0.6 * lisse(t / (d * 0.55)) - 0.2 * lisse((t - d * 0.6) / (d * 0.4))), (t) => lisse(t / 0.05) * lisse((d - t) / (d * 0.45)), k % 2 ? A : OU), 0.045 * k + 0.06 * r(), 0.6); } }, { h: 0.33, a: 0.02, r: 0.35 });
 const applaus = () => fait(1.3, (b) => { const r = rng(63200); for (let k = 0; k < 30; k++) ajouter(b, bande(0.05, 63201 + k, () => 800 + 1400 * r(), 1.1, (t) => att(t, 0.001) * expo(t, 0.011)), 1.15 * (k / 30) + 0.03 * r(), 0.45 + 0.5 * r()); }, { h: 0.28, r: 0.3 });
 
 // ------------------------------------------------------------------ Le comptoir
@@ -144,7 +146,7 @@ export function genererCompliments(dir: string) {
   w("fournil", fournil()); w("rue", rueS()); w("palier", palierS()); w("mie", mie());
   w("brille", brille()); w("couine-a", couine(1150, 61050)); w("couine-b", couine(1420, 61060)); w("mouche", mouche(0.9)); w("patine", patine()); w("chute-mouche", chuteMouche());
   w("faux", faux()); w("gyro", gyro()); w("tic", tic(1500)); w("avale", avale()); w("vrai", vrai()); w("caisse", caisse()); w("cliquette", cliquette());
-  w("hoquet", hoquet()); w("extase", extase()); w("applaus", applaus());
+  w("hoquet", hoquet()); w("extase", extase()); w("hourra", hourra()); w("applaus", applaus());
   w("whoosh", whoosh(0.5, 64000)); w("croque", croque(0.35, 18, 64010)); w("toc-a", toc(410)); w("toc-b", toc(330)); w("fermoir", fermoir()); w("mite", mite()); w("goutte", goutte()); w("degonde", degonde()); w("piece-sort", pieceSort()); w("piece-roule", pieceRoule(1.4)); w("piece-tombe", pieceTombe());
   w("talon-a", talon(1250)); w("talon-b", talon(1080)); w("paillettes", paillettes()); w("sanglot", sanglot()); w("jets", jets()); w("roulettes", roulettes()); w("lunettes", lunettes()); w("klaxon", klaxon()); w("caddie", caddie());
   w("tampon", tampon()); w("roucoule", roucoule()); w("ronfle", ronfle()); w("carton", carton()); w("soupir", soupir());

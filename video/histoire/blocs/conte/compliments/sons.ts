@@ -54,20 +54,20 @@ export function sonsCompliments(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<
   // ---------------------------------------------------------------- 2 FAUX ! puis la règle du monde
   J("faux", e.faux - 0.01, 0.42, { duck: 0.35 }); J("gyro", e.faux + 0.1, 0.2); J("hoquet", e.faux + 0.35, 0.22); J("toc-b", t(d, 1, 4) - 0.02, 0.3);
   J("hoquet", q.s2p2 - 0.05, 0.2); J("whoosh", q.s2p2 + 0.12, 0.12); J("tic", t(d, 1, 12) + 0.05, 0.14);
-  J("avale", e.vrai - 0.42, 0.28); J("vrai", e.vrai - 0.01, 0.36); J("caisse", e.vrai + 0.14, 0.26); J("whoosh", e.donne - 0.4, 0.26); J("croque", e.donne - 0.02, 0.36); J("extase", e.donne + 0.05, 0.14);
+  J("avale", e.vrai - 0.42, 0.28); J("vrai", e.vrai - 0.01, 0.36); J("caisse", e.vrai + 0.14, 0.26); J("whoosh", e.donne - 0.4, 0.26); J("croque", e.donne - 0.02, 0.36); J("hourra", e.vrai + 0.12, 0.17); J("applaus", e.donne + 0.1, 0.13);
   J("pose", q.s2p4 + 0.2, 0.16); J("fermoir", e.mite - 0.14, 0.38); J("mite", e.mite + 0.05, 0.3); J("triste", e.mite + 0.28, 0.24);
   // ---------------------------------------------------------------- 3 Deux compliments. Des vrais.
   J("toc-a", q.s3p1 + 0.25, 0.22); J("croque", q.s3p1 + 0.55, 0.2); J("tic", t(d, 2, 3) - 0.02, 0.24); J("tic", t(d, 2, 3) + 0.16, 0.24); J("sting", e.vrais + 0.32, 0.24);
-  J("goutte", q.s3p2 + 0.35, 0.2); J("pizz", q.s3p2 + 0.75, 0.2); J("goutte", q.s3p2 + 1.3, 0.18); J("pizz", q.s3p2 + 1.55, 0.2); J("whoosh", e.montre - 0.05, 0.2); J("degonde", e.degonde - 0.02, 0.4, { duck: 0.3 });
+  J("goutte", q.s3p2 + 0.35, 0.2); J("pizz", q.s3p2 + 0.75, 0.2); J("goutte", q.s3p2 + 1.3, 0.18); J("pizz", q.s3p2 + 1.55, 0.2); J("whoosh", e.montre - 0.05, 0.2); J("degonde", e.degonde - 0.02, 0.4, { duck: 0.3 }); J("hoquet", e.degonde + 0.16, 0.18);
   J("cliquette", q.s3p3 - 0.1, 0.22, { duree: 0.4 }); J("piece-sort", e.piece - 0.1, 0.34); J("piece-roule", e.piece + 0.14, 0.32, { duree: Math.max(0.3, e.bord - e.piece - 0.12), duck: 0.35 }); J("piece-tombe", e.bord + 0.2, 0.34);
   // ---------------------------------------------------------------- 4 Mamie Rose
   J("clochette", q.s4p1 - 0.1, 0.26); [0.12, 0.42, 0.72, 1.02].forEach((x, k) => J(k % 2 ? "talon-b" : "talon-a", q.s4p1 + x, 0.3 - 0.03 * k)); J("paillettes", q.s4p1 + 0.3, 0.22);
-  J("applaus", q.s4p1 + 0.75, 0.14); J("toc-b", e.accoude + 0.02, 0.24); J("extase", t(d, 3, 6), 0.16); J("paillettes", t(d, 3, 10) + 0.4, 0.2); J("vrai", t(d, 3, 10) + 0.55, 0.22); J("caisse", t(d, 3, 10) + 0.8, 0.18);
+  J("applaus", q.s4p1 + 0.55, 0.16); J("toc-b", e.accoude + 0.02, 0.24); J("extase", t(d, 3, 6), 0.16); J("paillettes", t(d, 3, 10) + 0.4, 0.2); J("vrai", t(d, 3, 10) + 0.55, 0.22); J("caisse", t(d, 3, 10) + 0.8, 0.18);
   J("sanglot", e.pleure - 0.05, 0.22); J("jets", e.pleure + 0.05, 0.32); J("jets", e.pleure + 0.95, 0.24, { duree: 0.9 });
   J("roulettes", e.pousse + 0.05, 0.34); J("lunettes", e.lunettes + 0.14, 0.38, { duck: 0.35 });
-  J("caddie", q.s4p4 - 0.05, 0.28); J("klaxon", q.s4p4 + 0.12, 0.28); J("caddie", q.s4p4 + 1.35, 0.2); J("paillettes", e.milliard - 0.1, 0.24); J("caisse", e.milliard + 0.3, 0.22);
+  J("caddie", q.s4p4 - 0.05, 0.28); J("klaxon", q.s4p4 + 0.12, 0.28); J("caddie", q.s4p4 + 1.35, 0.2); J("paillettes", e.milliard - 0.1, 0.24); J("caisse", e.milliard + 0.3, 0.22); J("applaus", q.s4p4 + 0.45, 0.15); J("applaus", q.s4p4 + 1.6, 0.13); J("hourra", e.milliard + 0.06, 0.2);
   // ---------------------------------------------------------------- 5 Kévin critique tout
-  J("sting", q.s5p1 + 0.1, 0.2); J("tampon", e.colle1 - 0.02, 0.38); J("roucoule", e.colle1 + 0.28, 0.32); J("soupir", t(d, 4, 6) + 0.35, 0.18);
+  J("sting", q.s5p1 + 0.1, 0.2); J("soupir", q.s5p1 + 0.75, 0.16); [0.35, 0.85, 1.35].forEach((x, k) => J(k % 2 ? "pas-b" : "pas-a", q.s5p1 + x, 0.1 - 0.02 * k)); J("tampon", e.colle1 - 0.02, 0.38); J("roucoule", e.colle1 + 0.28, 0.32); J("soupir", t(d, 4, 6) + 0.35, 0.18);
   J("carton", q.s5p2 + 0.02, 0.28); J("ronfle", e.dort + 0.35, 0.28); J("carton", q.s5p3 + 0.05, 0.2); J("tampon", e.colle2 - 0.02, 0.38); J("triste", t(d, 4, 18) + 0.35, 0.22);
   // ---------------------------------------------------------------- 6 Le loyer
   J("papier", q.s6p1 + 0.05, 0.3); J("goutte", q.s6p1 + 1.0, 0.16); J("papier", t(d, 5, 5), 0.18); J("porte", e.ouvre - 0.03, 0.42, { duck: 0.35 });
@@ -80,7 +80,7 @@ export function sonsCompliments(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<
   J("larme", e.larme + 0.1, 0.4, { duck: 0.35 }); J("tic", e.larme + 0.45, 0.14);
   // ---------------------------------------------------------------- 8 VRAI, l'avalanche
   J("cliquette", e.tremble - 0.02, 0.18); J("tremble", e.boum - 0.21 - duree("tremble"), 0.36, { duck: 0.35 }); J("montee", e.boum - 0.21 - duree("montee"), 0.28, { duck: 0.35 });
-  J("boum", e.boum - 0.01, 0.72, { duck: 0.1 }); J("bond", e.saut - 0.02, 0.36, { duck: 0.2 }); J("avalanche", e.vague - 0.12, 0.5, { duck: 0.45 }); J("croque", e.surf - 0.12, 0.34);
+  J("boum", e.boum - 0.01, 0.72, { duck: 0.1 }); J("bond", e.saut - 0.02, 0.36, { duck: 0.2 }); J("hoquet", e.boum + 0.3, 0.2); J("hourra", e.surf + 0.12, 0.16); J("avalanche", e.vague - 0.12, 0.5, { duck: 0.45 }); J("croque", e.surf - 0.12, 0.34);
   J("glisse", e.surf + 0.05, 0.3); [0.42, 0.62, 1.0].forEach((x, k) => J("croque", e.surf + x, 0.24 - 0.03 * k)); J("sel", e.surf + 0.5, 0.3, { duck: 0.4 });
   // ---------------------------------------------------------------- 9 La monnaie
   J("retombe", e.finVague - 0.05, 0.36); J("pop", e.tete - 0.03, 0.36); J("piece-sort", e.tete + 0.42, 0.26); J("croissant", e.finVague + 0.95, 0.22);
@@ -88,6 +88,6 @@ export function sonsCompliments(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<
   // ---------------------------------------------------------------- 10 Pas d'poche assez grande
   J("coeur", e.serre - 0.02, 0.32); J("battement", e.serre + 0.45, 0.32); J("battement", e.serre + 1.2, 0.3); J("paillettes", e.grande + 0.15, 0.22); J("extase", e.grande + 0.3, 0.12);
   // ---------------------------------------------------------------- 11 Et toi ?
-  J("whoosh", q.s11p1 - 0.05, 0.16); J("brille", e.toi - 0.05, 0.2); J("whoosh", e.pluie - 0.4, 0.16); J("croissant", e.pluie - 0.02, 0.32); J("croissant", t(d, 10, 10) + 0.12, 0.14); J("fin", fin - 1.2, 0.3);
+  J("whoosh", q.s11p1 - 0.05, 0.16); J("brille", e.toi - 0.05, 0.2); J("whoosh", e.pluie - 0.4, 0.16); J("croissant", e.pluie - 0.02, 0.32); J("applaus", e.pluie + 0.22, 0.11); J("croissant", t(d, 10, 10) + 0.12, 0.14); J("fin", fin - 1.2, 0.3);
   return valides(c.sons);
 }

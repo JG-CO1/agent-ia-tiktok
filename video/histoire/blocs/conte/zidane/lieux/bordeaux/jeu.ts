@@ -161,15 +161,17 @@ function gensVestiaire(d: Donnees, T: number): ActeurM[] {
   const px = 0.1 * Math.sin(T * 4.4); A.push(acteur("pousse1", [-4.5 + px, 0, 5.2], 0.9, E, pose0(T, [-4.5 + px, 0, 5.2], 0.9, E, 1, { y: -0.06, torse: 0.22, roulis: -0.12, bg: [-0.9, 0.3, -0.9], bd: [-1.35, -0.05, -0.4] }), coeq(1, 0), F("normal", "colere", "rire"), { figurant: true, ouv: 1, etat: { touche: ["pousse2"], glisse: true } }));
   A.push(acteur("pousse2", [-3.05 + px, 0, 6.05], -1.9, E, pose0(T, [-3.05 + px, 0, 6.05], -1.9, E, 2, { y: -0.06, torse: 0.2, roulis: 0.12, bg: [-1.35, -0.05, -0.4], bd: [-0.9, 0.3, -0.9] }), coeq(3, 0), F("plisse", "colere", "rire"), { figurant: true, ouv: 1, etat: { touche: ["pousse1"], glisse: true } }));
   // Rolland Courbis, bras croisés dans l'encadrement ; la serviette lui tombe sur l'épaule, il ne la sent même pas
-  const by = j.b[1], ferme = T > w(59) + 0.35; A.push(acteur("courbis", COACH, -PI / 2, E * 1.02, pose0(T, COACH, -PI / 2, E * 1.02, 5, { bg: [-0.78, -0.5, -1.62], bd: [-0.92, -0.42, -1.72], tete: [0.1, 0.18 - 0.12 * (by - 1.1), 0] }), GENS.courbis, ferme ? F("grand", "haut", "doux", [0, 0.25 - 0.3 * (by - 1.1)], ["rides"]) : F("normal", "haut", "ferme", [0, 0.25 - 0.3 * (by - 1.1)], ["rides"])));
+  const by = j.b[1], ferme = T > w(59) + 0.35; const WC = local(COACH, -PI / 2); A.push(acteur("courbis", COACH, -PI / 2, E * 1.02, saisir(COACH, -PI / 2, E * 1.02, pose0(T, COACH, -PI / 2, E * 1.02, 5, { tete: [0.1, 0.18 - 0.12 * (by - 1.1), 0] }), { g: WC(-0.26, 1.5, 0.6), d: WC(0.26, 1.38, 0.5) }), GENS.courbis, ferme ? F("grand", "haut", "doux", [0, 0.25 - 0.3 * (by - 1.1)], ["rides"]) : F("normal", "haut", "ferme", [0, 0.25 - 0.3 * (by - 1.1)], ["rides"])));
   return A;
 }
-export const jongleBalle = (T: number): Balle => { const j = jongle(T, [0, 0, 0], 0, "talon", PER, 1.05, E); return { p: j.b, rot: j.rot }; };
+/** Cap de Zidane la nuit : de trois quarts, pour qu'on voie le ballon passer dans son dos. */
+export const RYN = -0.32;
+export const jongleBalle = (T: number, ry = 0): Balle => { const j = jongle(T, [0, 0, 0], ry, "talon", PER, 1.05, E); return { p: j.b, rot: j.rot }; };
 export const COACH2: V3 = [7.15, 0, 4.3];
 function gensNuit(d: Donnees, T: number): ActeurM[] {
-  const O: V3 = [0, 0, 0], j = jongle(T, O, 0, "talon", PER, 1.05, E), ry = -PI / 2 - 0.12, base: Pose = { ...assisSur(T, 0.5, E, 2), torse: 0.42, tete: [-0.62, 0.02, 0.12] }, sq = squelette(COACH2, ry, base, E), g = pt(sq.tete, [0.2, -0.06, 0.34]), dd = pt(sq.tete, [-0.2, -0.06, 0.34]), by = j.b[1];
+  const O: V3 = [0, 0, 0], j = jongle(T, O, RYN, "talon", PER, 1.05, E), ry = -PI / 2 - 0.12, base: Pose = { ...assisSur(T, 0.5, E, 2), torse: 0.42, tete: [-0.62, 0.02, 0.12] }, sq = squelette(COACH2, ry, base, E), g = pt(sq.tete, [0.2, -0.06, 0.34]), dd = pt(sq.tete, [-0.2, -0.06, 0.34]), by = j.b[1];
   void d;
-  return [zz(O, 0, { ...j.pose, torse: 0.14, tete: [-0.3, 0.02, 0], bg: [-0.12, 0.42, -0.35], bd: [-0.2, 0.5, -0.4] }, F("normal", "plat", "doux")),
+  return [zz(O, RYN, { ...j.pose, torse: 0.14, tete: [-0.3, 0.02, 0], bg: [-0.12, 0.42, -0.35], bd: [-0.2, 0.5, -0.4] }, F("normal", "plat", "doux")),
     acteur("courbis", COACH2, ry, E, saisir(COACH2, ry, E, base, { g, d: dd }), GENS.courbis, F("grand", "haut", "doux", [0, 0.15 - 0.3 * (by - 1.1)], ["rides"]), { posture: "assis" })];
 }
 
@@ -182,7 +184,7 @@ function zBanc(d: Donnees, T: number): ActeurM {
   let pose: Pose = assisSur(T, BANC.h, E, 1);
   if (T < c(73)) tete = [-0.1 * lacet, mel(-0.05, 0.1, lacet), 0];
   else if (T < c(80)) { tete = [0.55 * Math.sin((T - c(73)) * 1.7 + 0.2) - 0.1, -0.12, 0]; face = F("grand", "haut", "pince", [0, -0.2], ["sueur"]); }
-  else if (T < c(97)) { const k = k01(T, c(88) - 0.95, c(88) - 0.5); ry = PI / 2 + 0.55 * (1 - k); tete = [mel(1.12, 0.05, k), -0.12, 0]; face = F("joie", "haut", "sourire", [0, 0], ["joues"]); }
+  else if (T < c(97)) { const k = k01(T, c(88) - 0.95, c(88) - 0.5); ry = PI / 2 + 0.55 * (1 - k); tete = [mel(1.12, 0.05, k), -0.12, 0]; face = F("grand", "haut", "sourire", [0, 0], ["joues"]); }
   else if (T < c(104)) tete = [0, -0.1, 0]; else { face = T > leve ? F("grand", "haut", "sourire") : F("grand", "haut", "o", [0, -0.3]); tete = [0, mel(-0.42, -0.02, k01(T, leve, leve + 0.45)), 0]; }
   const sq0 = squelette(p, ry, { ...pose, torse: 0.05 + 0.85 * lacet }, E), pied = W(0.24, 0, 0.62);
   pose = { ...pose, torse: 0.05 + 0.85 * lacet, tete: [tete[0], tete[1] - 0.75 * lacet, 0], jg: jambeVers(sq0, "g", [pied[0], genou, pied[2]]), pg: genou * 4 };
@@ -198,7 +200,7 @@ function banquette(d: Donnees, T: number, avecZ = true): ActeurM[] {
 const JX = -25.7;
 function jacquet(d: Donnees, T: number): ActeurM {
   const { c, main, leve } = cles(d);
-  if (T < c(104)) { const m = suit(trajet([[JX, 1.4], [JX, 6.2]], c(97) - 1.2, 2.1, { ry0: 0, ryFin: -PI / 2 }), T, E, plat, { amp: 0.6, haut: { bg: G.croise(), bd: [-1.5, -0.5, -2.1], torse: 0.12 } }), k = k01(T, c(104) - 0.95, c(104) - 0.55); return acteur("jacquet", m.p, m.ry, E, { ...m.pose, bg: mixP(m.pose, { ...m.pose, bg: [-0.2, 0.1, -0.2] }, k).bg, bd: mixP(m.pose, { ...m.pose, bd: [-1.2, 0.05, -0.35] }, k).bd, tete: [0, mel(0.12, 0.06, k), 0] }, GENS.jacquet, k > 0.5 ? F("normal", "colere", "ferme", [0, 0.15], ["sueur", "rides"]) : F("plisse", "inquiet", "pince", [0, 0.1], ["sueur", "rides"])); }
+  if (T < c(104)) { const m = suit(trajet([[JX, 1.4], [JX, 6.2]], c(97) - 1.2, 2.1, { ry0: 0, ryFin: -PI / 2 }), T, E, plat, { amp: 0.6, haut: { bg: [0.5, -0.22, -0.5], bd: [0.5, -0.22, -0.5], torse: 0.12 } }), k = k01(T, c(104) - 0.95, c(104) - 0.55); return acteur("jacquet", m.p, m.ry, E, { ...m.pose, bg: mixP(m.pose, { ...m.pose, bg: [-0.2, 0.1, -0.2] }, k).bg, bd: mixP(m.pose, { ...m.pose, bd: [-1.2, 0.05, -0.35] }, k).bd, tete: [0, mel(0.12, 0.06, k), 0] }, GENS.jacquet, k > 0.5 ? F("normal", "colere", "ferme", [0, 0.15], ["sueur", "rides"]) : F("plisse", "inquiet", "pince", [0, 0.1], ["sueur", "rides"])); }
   const p: V3 = [ZB[0] + 1.12, 0, ZB[2] - 1.2], ry = -0.75, z = zBanc(d, T).sq, ep = pt(z.torse, [0.42, 1.06, 0.12]), k = k01(T, main - 0.3, main) * (1 - k01(T, leve + 0.62, leve + 0.9)), tape = 0.12 * Math.max(0, Math.sin((T - main) * 14)) * (T > main && T < main + 0.45 ? 1 : 0);
   return acteur("jacquet", p, ry, E, saisir(p, ry, E, pose0(T, p, ry, E, 2, { torse: 0.16, tete: [0, mel(0.3, 0.05, k01(T, leve, leve + 0.45)), 0] }), { d: [ep[0], ep[1] + 0.1 + tape, ep[2]] }, k), GENS.jacquet, F("normal", "haut", "sourire", [0, 0.1], ["rides"]), { etat: { touche: ["zidane"] } });
 }
@@ -384,6 +386,6 @@ export function gensBx(d: Donnees, T: number): ActeurM[] {
 }
 export function ballesBx(d: Donnees, T: number): Balle[] {
   const { c } = cles(d), un = (b: Balle | null) => (b ? [b] : []);
-  if (T < c(21)) return un(gens92(d, T).b); if (T < c(31)) return []; if (T < c(70)) return [jongleBalle(T)]; if (T < c(141)) return un(balle94(d, T)); if (T < c(176)) return un(gensEuro(d, T).b); if (T >= c(186) && T < c(190)) return balles3(d, T); return [];
+  if (T < c(21)) return un(gens92(d, T).b); if (T < c(31)) return []; if (T < c(70)) return [jongleBalle(T, T < c(60) ? 0 : RYN)]; if (T < c(141)) return un(balle94(d, T)); if (T < c(176)) return un(gensEuro(d, T).b); if (T >= c(186) && T < c(190)) return balles3(d, T); return [];
 }
 void acteur; void plante; void alea; void lisse;

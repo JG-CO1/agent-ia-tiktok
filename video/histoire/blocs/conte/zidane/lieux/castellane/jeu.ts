@@ -46,7 +46,7 @@ const BB = 0.44, LAYETTE: Style = { peau: ZZ.enfant.peau, iris: ZZ.enfant.iris, 
 export const TETE_BB: V3 = [0, LIT_B.mat + 0.24, -0.72];
 /** Coups de pied dans la pelote suspendue. */
 export const coupsBB = (d: Donnees): number[] => { const k = K(d); return [k.gigote - 0.35, k.gigote + 0.4, k.zinedine + 0.05, k.zinedine + 0.95, k.parents - 0.55, k.parents + 0.9, k.parents + 1.9, k.lui + 0.15, k.lui + 0.8, k.dernier + 0.15]; };
-export const laine = (d: Donnees, T: number): V3 => { let x = 0.05 * Math.sin(T * 1.7), z = 0; for (const t of coupsBB(d)) if (T > t && T < t + 2) { const u = T - t; z += 0.4 * Math.exp(-u / 0.55) * Math.sin(u * 7.2); x += 0.12 * Math.exp(-u / 0.6) * Math.sin(u * 5); } return [LAINE[0] + x, LAINE[1] + 0.35 * (x * x + z * z), LAINE[2] + z]; };
+export const laine = (d: Donnees, T: number): V3 => { let x = 0.05 * Math.sin(T * 1.7), z = 0; for (const t of coupsBB(d)) if (T > t && T < t + 2) { const u = T - t; z += 0.4 * Math.exp(-u / 0.55) * Math.sin(u * 7.2); x += 0.12 * Math.exp(-u / 0.6) * Math.sin(u * 5); } const h = 0.5 * k01(T, deb(d, "BEB-04") - 0.01, deb(d, "BEB-04")); return [LAINE[0] + x, LAINE[1] + h + 0.35 * (x * x + z * z), LAINE[2] + z * (1 - h) + h * 0.2]; };
 function bebe(d: Donnees, T: number, o: { face?: ReturnType<typeof F>; tete?: [number, number, number] } = {}): ActeurM {
   let kg = 0, kd = 0; coupsBB(d).forEach((t, i) => { const q = k01(T, t - 0.14, t) * (1 - k01(T, t + 0.06, t + 0.34)); if (i % 2) kg = Math.max(kg, q); else kd = Math.max(kd, q); });
   const a = 0.25 * Math.sin(T * 5.1), b = 0.25 * Math.cos(T * 4.3), jambe = (k: number, r: number): [number, number, number] => [mel(-1.2 + r * 0.6, -1.12, k), 0.3 - 0.25 * k, mel(1.55 + r * 0.5, 0.12, k)];
@@ -59,7 +59,7 @@ export function coupsPieds(L: ListeO, d: Donnees, T: number): void {
   const c = coupsBB(d); for (const s of [-1, 1]) { let k = 0; c.forEach((t, i) => { if ((i % 2 ? 1 : -1) === s) k = Math.max(k, k01(T, t - 0.14, t) * (1 - k01(T, t + 0.06, t + 0.34))); }); const M = tr(null, [s * 0.24, 1.06, 0.42], [0.3 + 0.5 * k + 0.12 * Math.sin(T * 5 + s), 0, s * -0.16]), h = 0.26 + 0.16 * k; bx(L, [0, h * 0.4, 0], [0.18, h, 0.18], LAYETTE.haut, "laine", undefined, M, undefined, false); bx(L, [0, h * 0.95, -0.05], [0.2, 0.13, 0.32], "#F2C84A", "laine", undefined, M, undefined, false); bx(L, [0, h * 0.95 + 0.07, -0.05], [0.21, 0.03, 0.33], "#F8F0DC", "laine", undefined, M, undefined, false); }
 }
 /** Hauteur du petit marchepied de chacun : les plus petits montent dessus pour voir. */
-export const TABOURET = [0, 0, 0.26, 0.4];
+export const TABOURET = [0.2, 0.26, 0.42, 0.56];
 export const FRATRIE: Array<{ st: Style; e: number; x: number; z: number; ry: number }> = [
   { st: { ...COPAINS[3], peau: "#DCA880", poil: "#2A1E18", haut: "#3A7AA8", bas: "#2A3448", coupe: "court" }, e: 0.88, x: -1.08, z: 2.15, ry: PI - 0.2 },
   { st: { ...COPAINS[5], peau: "#E2B48C", poil: "#3A2620", haut: "#D86A5A", bas: "#5A4634", coupe: "tresses", court: false }, e: 0.84, x: 1.08, z: 2.15, ry: PI + 0.2 },
@@ -69,7 +69,7 @@ export const FRATRIE: Array<{ st: Style; e: number; x: number; z: number; ry: nu
 function berceau(d: Donnees, T: number): Jeu {
   const s = H.seg(d, T), k = K(d), A: ActeurM[] = [], lp = laine(d, T);
   if (s === "BEB-04") {
-    FRATRIE.forEach((f, i) => { const t0 = k.cinq - 0.18 + i * 0.24, m = k01(T, t0, t0 + 0.24), reb = 0.05 * Math.sin(PI * k01(T, t0 + 0.2, t0 + 0.45)); const y = -0.62 * (1 - m) + reb; A.push(tient(T, `fr${i}`, f.st, F(cligne(T, i) ? "ferme" : i % 2 ? "joie" : "grand", "haut", i % 2 ? "rire" : "sourire", [0, 0.3], ["joues"]), [f.x, TABOURET[i], f.z], f.ry, { ech: f.e, y, torse: 0.14, regard: [0, 1.62, -0.2], g: i * 2, ...(i < 2 ? { [i ? "mg" : "md"]: [i ? 0.6 : -0.6, LIT_B.haut + 0.08, 1.34] as V3, [i ? "kg" : "kd"]: m } : { bg: [-0.4, 0.2, -0.9] as [number, number, number], bd: [-0.4, 0.2, -0.9] as [number, number, number] }), ouv: i % 2 ? 1 : 0, touche: ["bebe", "fr0", "fr1", "fr2", "fr3"] })); });
+    FRATRIE.forEach((f, i) => { const t0 = k.cinq - 0.18 + i * 0.24, m = k01(T, t0, t0 + 0.24), reb = 0.05 * Math.sin(PI * k01(T, t0 + 0.2, t0 + 0.45)); const y = -0.62 * (1 - m) + reb; A.push(tient(T, `fr${i}`, f.st, F(cligne(T, i) ? "ferme" : i % 2 ? "joie" : "grand", "haut", i % 2 ? "rire" : "sourire", [0, 0.3], ["joues"]), [f.x, TABOURET[i], f.z], f.ry, { ech: f.e, y, torse: 0.14, regard: [0, 1.75, -0.3], g: i * 2, ...(i < 2 ? { [i ? "mg" : "md"]: [i ? 0.6 : -0.6, LIT_B.haut + 0.06, 1.4] as V3, [i ? "kg" : "kd"]: m } : { bg: [-0.4, 0.2, -0.9] as [number, number, number], bd: [-0.4, 0.2, -0.9] as [number, number, number] }), ouv: i % 2 ? 1 : 0, touche: ["bebe", "fr0", "fr1", "fr2", "fr3"] })); });
   } else {
     A.push(bebe(d, T));
     const pen = 0.2 + 0.05 * Math.sin(T * 1.1), vb: V3 = [0, 1.35, -0.5];

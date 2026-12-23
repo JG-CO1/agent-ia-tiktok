@@ -147,8 +147,8 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   // le gag du mur : un peigne tout neuf, à vendre, chez un chauve
   if (p === "s1p1") { bx(L, [-2.14, 3.68, ZMUR + 0.16], [1.3, 0.5, 0.07], "#8A1E30", "bois", undefined, null, undefined, false); pq(L, [-2.14, 3.68, ZMUR + 0.2], [1.24, 0.419], texPlaque("PEIGNE À VENDRE", "#FFF4DC", "#8A1E30", 0.338)); peigne(L, tr(null, [-2.14, 3.2, ZMUR + 0.2], [0, 0, 0.1 + 0.03 * Math.sin(T * 2.4)])); }
   if (p.startsWith("s1p")) { for (const y of [0.08, 0.24, 0.4]) bx(L, [LINA1[0], y, LINA1[2]], [0.92, 0.12, 0.82], y > 0.3 ? "#D8A060" : "#C08A4A", "bois", [0, 0.3, 0], null, undefined, "cageot"); }
-  if (ou === "palier") { // applique allumée, à droite de la porte
-    cy(L, [1.32, 2.92, -0.78], [0.2, 0.34, 0.12], "#C8963A", "metal", undefined, null, undefined, false); cy(L, [1.32, 3.02, -0.62], [0.12, 0.2, 0.12], "#C8963A", "metal", undefined, null, undefined, false); sp(L, [1.32, 3.26, -0.62], [0.3, 0.34, 0.3], "#FFE2A8", "lum", undefined, null, 1.25); }
+  if (ou === "palier") { // applique allumée, à gauche de la porte
+    cy(L, [-1.1, 2.82, -0.78], [0.2, 0.34, 0.12], "#C8963A", "metal", undefined, null, undefined, false); cy(L, [-1.1, 2.92, -0.62], [0.12, 0.2, 0.12], "#C8963A", "metal", undefined, null, undefined, false); sp(L, [-1.1, 3.14, -0.62], [0.26, 0.3, 0.26], "#FFE2A8", "lum", undefined, null, 1.25); }
   if (ou === "palier") { const o = p === "s6p1" ? k01(T, e.ouvre, e.ouvre + 0.42) : 1; porte(L, [-0.78, 0, -1.0], 0, 1.95 * o, { l: 1.56, h: 3.24, c: "#0E7A6A", numero: undefined }); }
   if (ou === "rue") {
     for (let i = 0; i < 7; i++) { const x = -30 + i * 10.5 + 1.6 * Math.sin(T * 0.22 + i), yy = 20 + 7 * alea(i * 3), g = 1 + 0.6 * alea(i * 5); for (let k = 0; k < 6; k++) so(L, [x + (k - 2.5) * 1.9 * g, yy + 0.9 * g * Math.sin((PI * (k + 0.5)) / 6) + 0.5 * alea(i + k * 3), -66 + 2 * alea(k)], [3.4 * g, (1.7 + 1.1 * Math.sin((PI * (k + 0.5)) / 6)) * g, 2.4], "#FFFFFF", "sans"); }

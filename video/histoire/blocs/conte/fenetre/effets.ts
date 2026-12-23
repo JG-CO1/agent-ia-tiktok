@@ -126,9 +126,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (ou === "place-jour") {
     neige(L, T, { c: [0, 6, 0], s: [20, 14, 18] }, 90, 0.8);
-    const D = 0.95, u = (T - e.paquet + D) / D, x = 4.49, z = -4.5; // un paquet de neige glisse de sa manche
+    const D = 0.95, u = (T - e.paquet + D) / D, x = 3.7, z = -4.5; // un paquet de neige glisse de sa manche
     for (let i = 0; i < 9; i++) { const v = borne(u - 0.05 * alea(i * 3)), y = mel(9.75, 0.28, v * v), q: V3 = [x + (alea(i * 5) - 0.5) * 1.1, y + 0.3 * alea(i * 7), z + (alea(i * 9) - 0.5) * 0.9], r = 0.5 + 0.4 * alea(i * 11); if (T < e.paquet) sp(L, q, [r, r * (0.7 + 0.5 * v), r], "#F6FAFF", "neige"); }
-    if (T >= e.paquet) { const k = 1 - Math.exp(-(T - e.paquet) / 0.07); for (let i = 0; i < 9; i++) sp(L, [x + (alea(i * 5) - 0.5) * (1.1 + 1.6 * k), 0.12, z + (alea(i * 9) - 0.5) * (0.9 + 1.4 * k)], [0.9, 0.5 - 0.12 * k, 0.9], "#F6FAFF", "neige"); eclats(L, T, e.paquet, [x, 0.35, z], { n: 70, v: 4.2, e: 0.24, k: "neige", c: ["#FFFFFF", "#E8F0FF"], sol: 0, plat: false, dir: [0, 0.9, 0.25] }); vapeur(L, [x, 0.3, z + 0.5], T, cam.pos, { n: 6, h: 1.6, r: 1.2, force: 0.5 * Math.exp(-(T - e.paquet) / 0.5), vite: 0.9 }); }
+    if (T >= e.paquet) { const k = 1 - Math.exp(-(T - e.paquet) / 0.07); for (let i = 0; i < 9; i++) sp(L, [x + (alea(i * 5) - 0.5) * (1.1 + 1.6 * k), 0.12, z + (alea(i * 9) - 0.5) * (0.9 + 1.4 * k)], [0.9, 0.5 - 0.12 * k, 0.9], "#F6FAFF", "neige"); eclats(L, T, e.paquet, [x, 0.35, z], { n: 80, v: 5.2, e: 0.28, k: "neige", c: ["#FFFFFF", "#E8F0FF"], sol: 0, plat: false, dir: [0, 0.9, 0.25] }); vapeur(L, [x, 0.3, z + 0.5], T, cam.pos, { n: 6, h: 1.6, r: 1.2, force: 0.5 * Math.exp(-(T - e.paquet) / 0.5), vite: 0.9 }); }
   }
   if (ou === "place-nuit") {
     neige(L, T, { c: [0, 7, 0], s: [22, 16, 20] }, 200, 0.9); sapinNoel(L, [5.0, 0, -9.5], 9.5, T, 1);

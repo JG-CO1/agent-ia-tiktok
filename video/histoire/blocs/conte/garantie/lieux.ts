@@ -75,8 +75,8 @@ function rayonS(): ListeO {
   for (let i = 0; i < 17; i++) { const h = 0.9 + 0.7 * alea(i * 3), x = -6.4 + i * 0.8; bx(L, [x, YB + 3.48 + h / 2, -0.1], [0.72, h, 0.8], COUL[i % 7], "papier", undefined, null, undefined, N); bx(L, [x, YB + 3.48 + h * 0.55, 0.305], [0.44, h * 0.4, 0.012], "#FFFFFF", "papier", undefined, null, undefined, N); }
   // l'allée d'en face (vue de l'intérieur de la boîte)
   bx(L, [0, 3.4, 8.9], [18, 7, 0.2], "#7ACCF0", "platre", undefined, null, undefined, "mur"); for (const x of [-4.6, 0, 4.6]) gondole(L, [x, 0, 8.2], PI, 4.3, 4.1, 30 + x);
-  for (const x of [-1.2, 1.2]) tube(L, [0.5 + x, 4.2, 6.9], [0.5 + x, PLAF, 6.9], 0.04, "#8A92A4", "metal");
-  bx(L, [0.5, 3.86, 6.9], [2.9, 0.8, 0.08], "#FFD21E", "lisse", undefined, null, undefined, N); pq(L, [0.5, 3.86, 6.85], [2.8, 0.72], texPanneau({ lignes: ["NE PAS NOURRIR"], fond: "#FFD21E", encre: "#1A1C24", bord: "#1A1C24", ratio: 0.257, neuf: true }), { r: [0, PI, 0] });
+  for (const x of [-1.2, 1.2]) tube(L, [-0.5 + 0.7 * x, 4.1, 6.9], [-0.5 + 0.7 * x, PLAF, 6.9], 0.04, "#8A92A4", "metal");
+  bx(L, [-0.5, 3.86, 6.9], [2.2, 0.6, 0.08], "#FFD21E", "lisse", undefined, null, undefined, N); pq(L, [-0.5, 3.86, 6.85], [2.12, 0.545], texPanneau({ lignes: ["NE PAS NOURRIR"], fond: "#FFD21E", encre: "#1A1C24", bord: "#1A1C24", ratio: 0.257, neuf: true }), { r: [0, PI, 0] });
   guirlande(L, [-6, 5.9, 6.4], [6, 5.8, 6.4], 0.9, 22, 0);
   for (const s of [-1, 1]) { bx(L, [s * 8.6, 3.4, 3.5], [0.2, 7, 13], "#8AD4F4", "platre", undefined, null, undefined, "mur"); }
   // une main tendue de panier et des cartons au bout du rayon

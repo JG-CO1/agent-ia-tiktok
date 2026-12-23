@@ -125,5 +125,5 @@ export const PLANS_CABINE: PlanGen[] = [
     const x = viser(p, s, 42, 0.5, 0.42); return { ...w, cam: { pos: mel3(w.cam.pos as V3, x.pos as V3, z), look: mel3(w.cam.look as V3, x.look as V3, z), fov: mel(60, 42, z) }, cine: { ...w.cine, focus: mel(2.2, 0.84, z) } } as EtatA;
   }),
   // 31 — et toi ?
-  P("question", "Et toi, il habite où, celui qui te manque ?", 13, 0, (c) => { const k = lisse(Math.min(1, c.p * 1.15)); return v([mel(-6.8, -5.3, k), mel(1.8, 1.92, k), mel(0.5, 0, k)], [-0.35, mel(1.95, 1.9, k), 0], 43, { ...GARE, ...DORE, expo: 1.06 }, { sy: 0.41, flou: 0.003 }); }),
+  P("question", "Et toi, il habite où, celui qui te manque ?", 13, 0, (c) => { const k = lisse(Math.min(1, c.p * 1.15)); return v([mel(-7.0, -5.65, k), mel(1.8, 1.92, k), mel(0.5, 0, k)], [-0.35, mel(1.95, 1.9, k), 0], 43, { ...GARE, ...DORE, expo: 1.06 }, { sy: 0.43, flou: 0.003 }); }),
 ];
