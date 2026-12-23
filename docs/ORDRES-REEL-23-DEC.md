@@ -19,3 +19,12 @@ Un seul Short TEST, non publiable, vertical 1080x1920, 20 à 30 s, une seule sc�
 - Dossier : output/test-reel/ (VIDEO_TEST_REEL.mp4, controles.md, 2 images de contrôle). Ne pas le mélanger aux lots.
 - Priorité basse : le rendre sans retarder le lot 36 ni la longue Ali (si la machine est surchargée, le faire entre deux lots). Voix : ElevenLabs si le quota le permet, sinon une voix locale suffit pour ce test (jamais pour un lot publiable).
 - Pousser sur la branche et l'écrire dans output/plan-5-jours.md (ligne « Test reel »). L'agent de suivi l'enverra à Gabriel.
+
+## CORRECTION DE GABRIEL (23 décembre 2026, après le lot 36) : PERSONNAGES ENTIERS DANS LE CADRE
+Gabriel aime les zooms et les gros plans, mais à chaque fois des personnages ne rentrent pas entièrement dans l'image. C'est refusé. Cette correction PRIME sur « un gros plan ou plan serré sur trois » (ordre e) et sur le point (h) ci-dessus ; elle s'applique à tous les lots non rendus, aux longues et à la vidéo test.
+- Règle de cadrage : dans la majorité des plans (au moins 2 plans sur 3), le ou les personnages qui parlent ou agissent sont VUS EN ENTIER, de la tête aux pieds, avec de l'air autour (marge d'au moins 5 % de chaque côté). Plan moyen ou plan d'ensemble par défaut.
+- Gros plan (visage) : au plus 1 plan sur 4, court (1,5 s maximum), jamais le seul plan d'une scène, et seulement sur un moment fort (émotion, retournement). Pas de personnage coupé par le bord sauf si c'est voulu et que le visage reste entier.
+- Zooms et mouvements de caméra : gardés. Un zoom avant doit partir d'un plan où les personnages sont entiers ; un zoom ou un travelling ne doit jamais couper un personnage qui parle. Au repos d'un plan, tous les personnages importants sont entiers dans le cadre.
+- Plusieurs personnages dans une scène : cadrer pour les contenir tous (reculer la caméra), sinon alterner deux plans.
+- Contrôle automatique à ajouter à `controler.py` : pour chaque plan, projeter dans l'image la boîte englobante de chaque personnage important (tête, pieds, mains, accessoire porté) et signaler tout personnage dépassant le cadre de sécurité (marge 3 % à gauche et à droite, 12 % en haut, 20 % en bas pour l'interface) pendant plus de 0,5 s. Alerte grave si le visage d'un personnage qui parle est coupé. Reporter dans controles.md : nombre de plans larges / moyens / gros plans, et la liste des plans fautifs. Objectif : zéro alerte grave avant livraison.
+- Miniatures : le visage en gros plan reste permis (60 % du cadre), mais rien de coupé sur les yeux, le front ou la bouche.
