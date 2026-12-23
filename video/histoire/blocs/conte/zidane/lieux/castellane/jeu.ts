@@ -30,7 +30,7 @@ export function chute(d: Donnees, T: number): V3 {
 }
 function ouverture(d: Donnees, T: number): Jeu {
   const k = K(d), b = chute(d, T), rot: V3 = [(b[2] * 2.4), 0, -b[0] * 1.6];
-  if (T < deb(d, "OUV-02")) return { A: [], b, rot, e: EB };
+  if (T < deb(d, "LUN-02")) return { A: [], b, rot, e: EB };
   // le petit arrive de la gauche, s'arrête derrière le ballon, pose la semelle
   const P: V3 = [REPOS[0] + 0.16, 0, REPOS[2] - 0.5], q = piste([[-7.4, 0.4], [-5, 0.9], [-2.6, 1.5], [P[0], P[2]]]), v = 2.7, t1 = k.semelle - 0.24, u = t1 - T, s = q.l - (u > 0.4 ? v * (u - 0.2) : u > 0 ? (v * u * u) / 0.8 : 0), kf = k01(T, t1 - 0.05, k.semelle + 0.04);
   if (u > 0) { const c = court(q, s, 2.4, ZE), ry = melAngle(c.ry, 0, k01(T, t1 - 0.5, t1)); const c2 = court(q, s, 2.4, ZE, { ry }); return { A: [acteur("zz", c2.p, ry, ZE, c2.pose, ZZ.enfant, DOUX)], b, rot, e: EB }; }
@@ -211,7 +211,7 @@ function naissance(L: ListeO, M: ReturnType<typeof tr>, k: number, a: number, e:
 }
 function trophee(d: Donnees, T: number): Jeu {
   const s = H.seg(d, T), k = K(d);
-  if (s === "COU-01") {
+  if (s === "CDC-01") {
     const u = borne((T - k.alu) / (k.anse - k.alu + 0.25)), a = k01(T, k.anse, k.brille), P: V3 = [0, 0, ATELIER[2] - 0.86], w = T * 11, sr = 0.03 * Math.sin(w) * (T < k.brille ? 1 : 0), fierte = k01(T, k.brille - 0.05, k.brille + 0.15), y = ATELIER[1] + 0.34 + 0.12 * u;
     const pose: Pose = { y: -0.47, torse: 0.2, tete: [0.12, mel(0.2, 0.0, fierte), 0], bg: [-0.8, 0.1, -0.6], bd: [-0.8, 0.1, -0.6], jg: [0.05, 0.12, 1.6], jd: [0.05, 0.12, 1.6], pg: 1.2, pd: 1.2 }, m = 0.235 + 0.1 * fierte;
     return { A: [acteur("zz", P, 0.12, ZE, saisir(P, 0.12, ZE, pose, { g: [m + sr, y + sr, ATELIER[2] - 0.02 + 0.06 * Math.sin(w * 0.5)], d: [-m + sr, y - sr, ATELIER[2] - 0.02 - 0.06 * Math.sin(w * 0.5)] }), ZZ.enfant, fierte > 0.4 ? RAVI : F(cligne(T, 1) ? "ferme" : "bas", "plat", "langue", [0, 0.6], ["joues"]), { posture: "genoux" }), cop(T, 1, [-1.9, 0, 2.3], 1.0, { regard: ATELIER, y: -0.25, torse: 0.4, face: DOUX, bg: [-0.5, 0.05, -0.9], bd: [-0.5, 0.05, -0.9] }), cop(T, 3, [-1.05, 0, 0.75], 0.4, { regard: ATELIER, y: -0.12, torse: 0.35, face: BABA })], plus: (L) => {
@@ -219,12 +219,12 @@ function trophee(d: Donnees, T: number): Jeu {
       cy(L, [0.42, 0.56, 3.24], [0.17, 0.52, 0.17], "#D8DEE4", "metal", [0, 0.4, PI / 2], null, undefined, false); bx(L, [0.42, 0.485, 3.12], [0.44, 0.02, 0.3], "#DCE2E8", "metal", [0.05, 0.4, 0], null, undefined, false); // rouleau d'alu
     } };
   }
-  if (s === "COU-02") { // le tableau : dernière étoile
+  if (s === "CDC-02") { // le tableau : dernière étoile
     const Pc: V3 = [5.3, 0, -8.2], pointe: V3 = [TABLEAU[0] + 0.64 + 0.1 * Math.sin(T * 9), 1.06 + 0.09 * Math.cos(T * 9), TABLEAU[2] + 0.12], Pz: V3 = [1.42, 0, -7.9];
     return { A: [tient(T, "cop7", styleC(7), DOUX, Pc, PI + 0.8, { ech: CE[7], regard: pointe, md: pointe, g: 3 }), tient(T, "zz", ZZ.enfant, RAVI, Pz, 0.5, { ech: ZE, regard: [3.4, 1.6, -4], mg: [2.2, 1.55, -8.55], bd: [-0.3, 0.35, -1.6] }), cop(T, 6, [0.2, 0, -8.3], 0.75, { regard: [3.6, 2, -9], face: BABA })], plus: (L) => bx(L, [pointe[0], pointe[1] + 0.02, pointe[2] - 0.07], [0.06, 0.06, 0.16], "#FFF6E0", "mat", undefined, null, undefined, false) };
   }
   // le podium de cagettes ; puis il la serre contre lui
-  const X = PODIUM[0], Z = PODIUM[2], P: V3 = [X, 0.92, Z], gros = s === "COU-04", bas = gros ? k01(T, k.retiens - 0.42, k.retiens + 0.3) : 0, haut = k01(T, k.leveC - 0.25, k.leveC + 0.12), saute = 0.05 * Math.abs(Math.sin(T * 9)) * haut * (1 - bas);
+  const X = PODIUM[0], Z = PODIUM[2], P: V3 = [X, 0.92, Z], gros = s === "CDC-04", bas = gros ? k01(T, k.retiens - 0.42, k.retiens + 0.3) : 0, haut = k01(T, k.leveC - 0.25, k.leveC + 0.12), saute = 0.05 * Math.abs(Math.sin(T * 9)) * haut * (1 - bas);
   const base: Pose = { ...debout(T), y: -0.03, torse: -0.04 * haut * (1 - bas), roulis: -0.05 * bas, tete: [0.4 * bas, mel(-0.22 * haut, 0.12, bas), -0.1 * bas] }, pose = plante(P, 0, ZE, respire(base, T, 0, 0.2)), lc = leveCoupe(P, 0, ZE, pose, haut, EC), e = lc.M.elements;
   const C: V3 = m3([e[12], e[13] + saute, e[14]], [X + 0.42, 1.5 + 0.02 * Math.sin(T * 1.7), Z + 0.5], bas), M = tr(null, C, [0, 1.25 * bas, -0.1 * bas]), serre = saisir(P, 0, ZE, pose, { g: [C[0] + 0.2, C[1] + 0.2, C[2] + 0.05], d: [C[0] - 0.12, C[1] + 0.12, C[2] + 0.2] }), T2 = mixP(lc.pose, serre, bas);
   const A: ActeurM[] = [acteur("zz", P, 0, ZE, { ...pose, bg: T2.bg, bd: T2.bd }, ZZ.enfant, gros && bas > 0.5 ? F(T > k.compter + 0.3 ? "joie" : cligne(T, 1) ? "ferme" : "normal", "doux", "sourire", [0.35, 0.2], ["joues"]) : RAVI, { ouv: gros ? 0 : 1, etat: { touche: ["cop2", "cop5"] } })];
@@ -339,11 +339,11 @@ function train(d: Donnees, T: number): Jeu {
 // ------------------------------------------------------------------
 function calcul(d: Donnees, T: number): Jeu {
   const s = H.seg(d, T), f = s.slice(0, 3);
-  if (f === "OUV") return ouverture(d, T);
+  if (f === "LUN") return ouverture(d, T);
   if (s === "BEB-01" || f === "RUE") return rue(d, T);
   if (f === "BEB") return berceau(d, T);
   if (f === "GES") return geste(d, T);
-  if (f === "COU") return trophee(d, T);
+  if (f === "CDC") return trophee(d, T);
   if (f === "STA" || f === "DRI") return stage(d, T);
   return s === "SAC-01" ? depart(d, T) : train(d, T);
 }

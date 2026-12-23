@@ -81,7 +81,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 18 — RE. TOUR. NE. TOI. : une photo par syllabe
   P("syllabes", "RE. TOUR. NE. TOI.", 6, 11, (c) => {
     const n = nSyl(D(c), c.T), q = 0.05 * Math.min(1, (c.T - E(D(c)).syl[n]) / 0.6);
-    const K: Array<[V3, V3, number]> = [[[0.2, 1.85, 5.3 - q], [0.27, 1.4, -0.3], 52], [[0.3, 1.85, 4.75 - q], [0.32, 1.4, -0.3], 51], [[0.45, 1.85, 4.6 - q], [0.34, 1.4, -0.3], 50], [[0.55, 1.8, 4.4 - q], [0.36, 1.4, -0.3], 50]];
+    const K: Array<[V3, V3, number]> = [[[0.05, 1.85, 5.0 - q], [0.12, 1.4, -0.3], 52], [[0.2, 1.85, 4.8 - q], [0.27, 1.4, -0.3], 51], [[0.34, 1.85, 4.7 - q], [0.24, 1.4, -0.3], 50], [[0.44, 1.8, 4.55 - q], [0.23, 1.4, -0.3], 50]];
     const [p, s, fov] = K[n]; return v(p, s, fov, { ...BLANC, vignette: 0.12, expo: 1.16 }, { sy: 0.47, flou: 0.0018 });
   }),
   // 19 — « Retourne-toi ? »
@@ -100,7 +100,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 23 — la cabine s'emballe
   P("depuis", "La cabine s'emballe", 10, 0, (c) => v(plus([0.03, 1.9, mel(4.0, 4.5, lisse(c.p))], secousse(c.T, 0.05)), [0, 1.86, 0.2], 52, ecl(DORE, flash(D(c), c.T) * 0.6), { sy: 0.41, flou: 0.0018 })),
   // 24 — des centaines de bandes s'envolent dans la gare
-  P("fou", "Le tourbillon de photos dans la gare", 10, 4, (c) => v(plus([mel(-12.4, -11.5, lisse(c.p)), mel(1.5, 1.8, lisse(c.p)), mel(1.0, 0.6, lisse(c.p))], secousse(c.T, 0.03)), [-2.0, mel(2.5, 3.0, lisse(c.p)), 0], 60, { ...GARE, expo: 1.06, bloom: 0.14 }, { sy: 0.5, flou: 0.0012, focus: 7 })),
+  P("fou", "Le tourbillon de photos dans la gare", 10, 4, (c) => v(plus([mel(-12.8, -12.3, lisse(c.p)), mel(1.5, 1.8, lisse(c.p)), mel(0.9, 0.6, lisse(c.p))], secousse(c.T, 0.03)), [-2.0, mel(2.5, 3.0, lisse(c.p)), 0], 60, { ...GARE, expo: 1.06, bloom: 0.14 }, { sy: 0.5, flou: 0.0012, focus: 7 })),
   // 25 — caché derrière : la cabine en coupe
   P("cache", "Caché derrière", 10, 8, (c) => v([mel(5.7, 5.3, lisse(c.p)), 2.35, mel(3.95, 3.65, lisse(c.p))], [0.18, 1.5, -0.6], 46, ecl(DORE, flash(D(c), c.T)), { sy: 0.45, flou: 0.002 })),
   // 26 — huit cents bornes de train
@@ -109,7 +109,7 @@ export const PLANS_CABINE: PlanGen[] = [
   P("tabouret", "Un bout de tabouret", 10, 15, (c) => v([mel(0.35, 0.1, lisse(c.p)), mel(1.6, 1.85, lisse(c.p)), mel(3.9, 3.55, lisse(c.p))], [0, mel(1.7, 1.84, lisse(c.p)), 0.25], 47, DORE, { sy: 0.41, flou: 0.0035 })),
   // 28 — dehors : papa. Et maman.
   P("dehors", "Dehors, papa. Et maman.", 11, 0, (c) => {
-    const e = E(D(c)), k = lisse((c.T - e.papa + 0.6) / 0.95), a = lisse((c.T - e.papa + 0.45) / 0.55), b = lisse((c.T - e.maman + 0.35) / 0.44), [Pa, Ma] = PARENTS;
+    const e = E(D(c)), k = lisse((c.T - e.papa + 0.6) / 0.95), a = lisse((c.T - e.papa + 0.45) / 0.55), b = lisse((c.T - e.maman + 0.45) / 0.5), [Pa, Ma] = PARENTS;
     const s = mel3(mel3([-5.6, 1.6, 0], [Pa[0], 1.35, Pa[2] - 0.25], a), [Ma[0], 1.35, Ma[2] + 0.25], b);
     return v([mel(1.05, -1.35, k), mel(1.85, 1.95, k), mel(0, -0.25 + 0.5 * b, k)], s, mel(66, 52, a), GARE, { sy: mel(0.44, 0.47, a), flou: 0.003 });
   }),
@@ -123,7 +123,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 30 — on était quatre
   P("quatre", "On était quatre", 12, 0, (c) => {
     const e = E(D(c)), x0 = e.sort4 - 0.28;
-    if (c.T < x0) return v([0.02, 1.9, mel(5.7, 5.2, lisse(c.t / 1.5))], [0, 1.55, 0], 50, ecl(DORE, flash(D(c), c.T)), { sy: 0.46, flou: 0.0014 });
+    if (c.T < x0) return v([0.02, mel(2.35, 2.5, lisse(c.t / 1.5)), mel(5.6, 5.1, lisse(c.t / 1.5))], [0, 1.6, 0], 50, ecl(DORE, flash(D(c), c.T)), { sy: 0.46, flou: 0.0014 });
     // la bande tombe devant eux, puis on entre dans la photo où ils sont quatre
     const z = lisse((c.T - e.quatre4 + 0.75) / 0.8), [p, s] = devantPhoto(1, 0, 0.84, FENTE4), x = viser(p, s, 42, 0.5, 0.42), k = lisse((c.T - x0) / 1.4), P0 = plus(CAM4.pos as V3, [0, 0, 0.3 * (1 - k)]);
     return { cam: { pos: mel3(P0, x.pos as V3, z), look: mel3(CAM4.look as V3, x.look as V3, z), fov: mel(CAM4.fov, 42, z) }, texte: 0, cine: { ouverture: 0.0004, flou: 0.0014, ...DORE, focus: mel(2.3, 0.84, z) } } as EtatA;

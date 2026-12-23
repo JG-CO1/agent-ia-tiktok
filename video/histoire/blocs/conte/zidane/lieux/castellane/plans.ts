@@ -13,11 +13,11 @@ const D = (c: CtxGen) => c.data as Donnees;
 const tete = (c: CtxGen, id: string): V3 => point(qui(jeu(D(c), c.T), id), "tete");
 type Cine = NonNullable<EtatA["cine"]>;
 const FAM: Record<string, Cine> = {
-  OUV: { bloom: 0.42, seuil: 1.2, chaud: 0.0, sat: 1.12, vignette: 0.32, contraste: 1.08, ombres: [0.94, 0.97, 1.12] },
+  LUN: { bloom: 0.42, seuil: 1.2, chaud: 0.0, sat: 1.12, vignette: 0.32, contraste: 1.08, ombres: [0.94, 0.97, 1.12] },
   BEB: { bloom: 0.3, seuil: 1.35, chaud: 0.05, sat: 1.1, vignette: 0.24, contraste: 1.05 },
   RUE: { bloom: 0.26, seuil: 1.4, chaud: 0.04, sat: 1.12, vignette: 0.22, contraste: 1.07 },
   GES: { bloom: 0.26, seuil: 1.4, chaud: 0.04, sat: 1.12, vignette: 0.22, contraste: 1.07 },
-  COU: { bloom: 0.34, seuil: 1.3, chaud: 0.05, sat: 1.12, vignette: 0.26, contraste: 1.07 },
+  CDC: { bloom: 0.34, seuil: 1.3, chaud: 0.05, sat: 1.12, vignette: 0.26, contraste: 1.07 },
   STA: { bloom: 0.26, seuil: 1.4, chaud: 0.02, sat: 1.12, vignette: 0.22, contraste: 1.07 },
   DRI: { bloom: 0.32, seuil: 1.32, chaud: 0.02, sat: 1.14, vignette: 0.24, contraste: 1.08 },
   SAC: { bloom: 0.32, seuil: 1.32, chaud: 0.05, sat: 1.1, vignette: 0.28, contraste: 1.06 },
@@ -25,12 +25,12 @@ const FAM: Record<string, Cine> = {
 const GROS = { ouverture: 0.001, flou: 0.0092 }, MOYEN = { ouverture: 0.00042, flou: 0.0056 }, NET = { ouverture: 0.00012, flou: 0.0018 };
 const JOUR: EtatA["brouillard"] = ["#CFE2EE", 70, 420], DORE: EtatA["brouillard"] = ["#F4D8B0", 60, 340], NUIT: EtatA["brouillard"] = ["#1E2A52", 60, 420], PRE: EtatA["brouillard"] = ["#CFE0E4", 60, 300];
 type R = { cam: Cam; cine?: EtatA["cine"]; fx?: EtatA["fx"]; b?: EtatA["brouillard"] };
-const pl = (id: Seg, titre: string, f: (c: CtxGen, p: number, T: number) => R): PlanLong => { const [, s, k] = COUPE.find((x) => x[0] === id)!; return PL("castellane", id, titre, s, k, (c) => { const r = f(c, lisse(c.p), c.T), g = id.slice(0, 3); return { cam: r.cam, fx: r.fx, brouillard: r.b ?? (g === "OUV" ? NUIT : g === "STA" || g === "DRI" ? PRE : JOUR), cine: { ...FAM[g], ...r.cine } } as EtatA; }); };
+const pl = (id: Seg, titre: string, f: (c: CtxGen, p: number, T: number) => R): PlanLong => { const [, s, k] = COUPE.find((x) => x[0] === id)!; return PL("castellane", id, titre, s, k, (c) => { const r = f(c, lisse(c.p), c.T), g = id.slice(0, 3); return { cam: r.cam, fx: r.fx, brouillard: r.b ?? (g === "LUN" ? NUIT : g === "STA" || g === "DRI" ? PRE : JOUR), cine: { ...FAM[g], ...r.cine } } as EtatA; }); };
 
 export const PLANS: PlanLong[] = [
   // ------------------------------------------------------------------ L'ouverture
-  pl("OUV-01", "Un ballon passe devant la Lune et tombe le long de l'immeuble", (c, p, T) => { const b = chute(D(c), T), q = lisse(Math.min(1, c.p / 0.75)); return { cam: vise([b[0] + mel(3.4, 2.4, q), b[1] + mel(-6.4, 1.5, q), b[2] + mel(12.6, 7.2, q)], b, mel(46, 54, q), 0.5, mel(0.42, 0.5, q)), cine: { ...NET, focus: 22 } }; }),
-  pl("OUV-02", "Rebond, semelle, et tout l'immeuble au-dessus de lui", (c, _p, T) => {
+  pl("LUN-01", "Un ballon passe devant la Lune et tombe le long de l'immeuble", (c, p, T) => { const b = chute(D(c), T), q = lisse(Math.min(1, c.p / 0.75)); return { cam: vise([b[0] + mel(3.4, 2.4, q), b[1] + mel(-6.4, 1.5, q), b[2] + mel(12.6, 7.2, q)], b, mel(46, 54, q), 0.5, mel(0.42, 0.5, q)), cine: { ...NET, focus: 22 } }; }),
+  pl("LUN-02", "Rebond, semelle, et tout l'immeuble au-dessus de lui", (c, _p, T) => {
     const d = D(c), k = K(d), b = chute(d, T);
     if (T < k.leve) { const q = k01(T, k.chute, k.leve); return { cam: secoue(vise([0.55 - 0.3 * q, 0.34, 6.4 - 0.7 * q], m3(b, [-1, 0.55, 2.3], 0.45 + 0.55 * q), 40, 0.5, 0.56), T, [k.chute, k.chute + 0.945], 0.05), cine: { ...MOYEN, focus: 4.4 } }; }
     const q = lisse((T - k.leve) / 2.4); return { cam: vise([mel(1.5, 0.9, q), mel(0.42, 0.7, q), mel(7.4, 8.8, q)], [mel(-0.4, 0.4, q), 5.7, -6], 61, 0.5, 0.5), cine: { ...NET, focus: 7 } };
@@ -55,10 +55,10 @@ export const PLANS: PlanLong[] = [
   pl("GES-07", "La folie des copains", (_c, p) => { const a = mel(-0.42, 0.34, p); return { cam: vise([2.3 + 4.9 * Math.sin(a), mel(0.5, 0.75, p), 0.7 + 4.9 * Math.cos(a)], [2.3, 1.5, 0.2], 48, 0.5, 0.5), cine: { ...MOYEN, ouverture: 0.00026, focus: 4.9 } }; }),
   pl("GES-08", "Son ombre est déjà celle d'un grand joueur", (_c, p) => ({ cam: vise([mel(1.6, 0.3, p), mel(1.3, 1.8, p), mel(8.6, 7.8, p)], [-0.5, 3.35, -2.2], 50, 0.5, 0.48), cine: { ...NET, focus: 9 }, b: DORE })),
   // ------------------------------------------------------------------ La coupe des copains
-  pl("COU-01", "Une boîte de conserve, du papier alu", (_c, p) => ({ cam: vise([mel(2.1, 1.35, p), mel(1.5, 1.3, p), mel(5.0, 4.6, p)], [mel(-0.1, 0.0, p), 1.02, 2.72], 34, 0.5, 0.48), cine: { ...GROS, ouverture: 0.0008, focus: mel(2.9, 1.95, p) } })),
-  pl("COU-02", "Le tableau de la Coupe du monde des copains", (_c, p) => ({ cam: vise([mel(3.5, 3.2, p), 1.55, mel(-3.6, -4.1, p)], [3.42, 1.62, -8.6], 43, 0.5, 0.5), cine: { ...NET, focus: 5 } })),
-  pl("COU-03", "Le podium de cagettes", (c, p, T) => ({ cam: secoue(vise([mel(8.8, 9.9, p), mel(0.6, 0.75, p), mel(3.6, 2.4, p)], [10.5, 2.2, -2.6], 48, 0.5, 0.5), T, [K(D(c)).leveC], 0.04), b: DORE, cine: { ...MOYEN, ouverture: 0.00026, focus: 5.6 } })),
-  pl("COU-04", "Retiens bien cette coupe", (_c, p) => ({ cam: vise([mel(11.35, 10.9, p), mel(2.75, 2.62, p), mel(0.3, -0.25, p)], [10.55, mel(2.45, 2.08, k01(p, 0, 0.45)), -2.6], mel(47, 38, k01(p, 0, 0.5)), 0.5, 0.48), b: DORE, cine: { ...GROS, focus: mel(2.4, 1.75, p) } })),
+  pl("CDC-01", "Une boîte de conserve, du papier alu", (_c, p) => ({ cam: vise([mel(2.1, 1.35, p), mel(1.5, 1.3, p), mel(5.0, 4.6, p)], [mel(-0.1, 0.0, p), 1.02, 2.72], 34, 0.5, 0.48), cine: { ...GROS, ouverture: 0.0008, focus: mel(2.9, 1.95, p) } })),
+  pl("CDC-02", "Le tableau de la Coupe du monde des copains", (_c, p) => ({ cam: vise([mel(3.5, 3.2, p), 1.55, mel(-3.6, -4.1, p)], [3.42, 1.62, -8.6], 43, 0.5, 0.5), cine: { ...NET, focus: 5 } })),
+  pl("CDC-03", "Le podium de cagettes", (c, p, T) => ({ cam: secoue(vise([mel(8.8, 9.9, p), mel(0.6, 0.75, p), mel(3.6, 2.4, p)], [10.5, 2.2, -2.6], 48, 0.5, 0.5), T, [K(D(c)).leveC], 0.04), b: DORE, cine: { ...MOYEN, ouverture: 0.00026, focus: 5.6 } })),
+  pl("CDC-04", "Retiens bien cette coupe", (_c, p) => ({ cam: vise([mel(11.35, 10.9, p), mel(2.75, 2.62, p), mel(0.3, -0.25, p)], [10.55, mel(2.45, 2.08, k01(p, 0, 0.45)), -2.6], mel(47, 38, k01(p, 0, 0.5)), 0.5, 0.48), b: DORE, cine: { ...GROS, focus: mel(2.4, 1.75, p) } })),
   // ------------------------------------------------------------------ Le stage
   pl("STA-01", "Même semelle, même ballon : il a quatorze ans", (c, p, T) => { const k = K(D(c)), r = k01(T, k.quatorze - 0.55, k.quatorze + 0.15), z = tete(c, "zz"); return { cam: vise([mel(6.0, 5.95, r), mel(0.3, 1.7, r), mel(-0.9, -0.75, r) - 0.25 * p], m3([4.95, 0.5, -3.4], [z[0], z[1] - 0.25, z[2]], r), mel(38, 36, r), 0.5, 0.48), cine: { ...GROS, ouverture: 0.0007, focus: mel(2.8, 3.2, r) } }; }),
   pl("STA-02", "Cinq grands gaillards, et lui", (_c, p) => ({ cam: vise([mel(9.0, 5.9, p), mel(2.5, 1.75, p), mel(1.3, 0.4, p)], [mel(7.6, 5.4, p), mel(2.15, 1.72, p), -4], 42, 0.5, 0.5), cine: { ...MOYEN, focus: mel(5.4, 4.3, p) } })),

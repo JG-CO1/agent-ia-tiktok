@@ -80,6 +80,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (ou === "voie" || ou === "train") return L;
   if (ou === "coupe") { // la gare autour de la cabine ouverte : sol qui continue, mur clair au loin
     bx(L, [CX + 2.1, -0.02, -0.45], [4.3, 0.06, 9], "#59626E", "carrelage", undefined, null, undefined, false);
+    bx(L, [0, -0.045, 3.6], [2.9, 0.084, 4.4], "#59626E", "carrelage", undefined, null, undefined, false);
     bx(L, [-5.2, -0.06, -0.45], [7.7, 0.06, 12], "#CFC6B6", "carrelage", undefined, null, undefined, false); bx(L, [-6, 2.5, -0.45], [0.2, 5, 14], "#D9C8AC", "pierre", undefined, null, undefined, false);
   }
   if (ou === "face" || ou === "vitre" || ou === "dos") // le sol continue des deux côtés : la caméra recule pour montrer les corps entiers
@@ -102,13 +103,13 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 }
 
 // ------------------------------------------------------------------ La fente de l'image 0
-export const CAM0 = viser([-0.1, 1.8, 4.6], [0, 1.45, 0.3], 50, 0.66, 0.47) as Cam;
+export const CAM0 = viser([-0.1, 1.8, 4.6], [0, 1.45, 0.3], 50, 0.64, 0.45) as Cam;
 export const FENTE: V3 = devant(CAM0, -0.63, 0.7, 2.0);
 const RYF = Math.atan2(CAM0.pos[0] - FENTE[0], CAM0.pos[2] - FENTE[2]);
 type Fente = { p: V3; ry: number };
 export const FENTE0: Fente = { p: FENTE, ry: RYF };
 /** « On était quatre » : même cadre que l'image 0, plus large (ils sont quatre derrière la bande). */
-export const CAM4 = viser([-0.5, 1.9, 5.3], [0, 1.6, 0], 50, 0.62, 0.45) as Cam;
+export const CAM4 = viser([-0.5, 2.5, 5.2], [0, 1.6, 0], 50, 0.62, 0.45) as Cam;
 const F4: V3 = devant(CAM4, -0.6, 0.72, 1.9);
 export const FENTE4: Fente = { p: F4, ry: Math.atan2(CAM4.pos[0] - F4[0], CAM4.pos[2] - F4[2]) };
 /** Repère de la bande qui sort de la fente (`k` 0..1 sortie). */
@@ -167,10 +168,12 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (pl === "fou") for (let i = 0; i < NB_VOL; i++) { const v = volBande(i, T - e.boum + 0.7); if (v.vu && loin(v.p, cam.pos, 1.3)) vole(L, i, tr(null, v.p, v.r), 1.05); }
   /** Distance au regard de la caméra (rien ne passe devant le sujet). */
+  /** une bande proche de l'objectif, sur le trajet vers les corps de la famille (rien ne passe devant un visage) */
+  const devantFamille = (p: V3): boolean => { const x = -6.1 - cam.pos[0], k = (p[0] - cam.pos[0]) / x; if (k <= 0.02 || k > 1) return false; const z = cam.pos[2] + (p[2] - cam.pos[2]) / k, y = cam.pos[1] + (p[1] - cam.pos[1]) / k, m = 0.62 + 0.4 / k * 0.6; return y < 2.9 + 0.35 / k && y > -0.3 && Math.abs(Math.abs(z) - (T >= e.endroit - 0.08 ? 0.72 : 1.75)) < m; };
   const axe = (p: V3): number => { const u: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]], l = Math.hypot(...u), w: V3 = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]], k = (w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) / l; return Math.hypot(w[0] - (u[0] / l) * k, w[1] - (u[1] / l) * k, w[2] - (u[2] / l) * k) / Math.max(1, k * 0.28); };
   const pluie = (n: number, ce: V3, s: V3, ech = 0.8, m = 1.4, v?: number, evite?: (p: V3) => boolean) => { for (let i = 0; i < n; i++) { const q = pluieBande(i, T, ce, s, v); if (loin(q.p, cam.pos, m) && !evite?.(q.p)) vole(L, i, tr(null, q.p, q.r), ech); } };
   if (pl === "tabouret") pluie(16, [0, 2.1, -0.2], [2.3, 2.6, 1.4], 0.5, 1.3, 0.8, (p) => Math.abs(p[0]) < 1.0 && p[1] < 2.55 && p[2] < 0.75);
-  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => axe(p) < 0.75 || (Math.abs(Math.abs(p[2]) - 1.75) < 0.72 && p[1] < 3.3 && p[0] > -6.9));
+  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => axe(p) < 0.75 || (Math.abs(Math.abs(p[2]) - (T >= e.endroit - 0.08 ? 0.72 : 1.75)) < 0.9 && p[1] < 3.4 && p[0] > -6.9) || devantFamille(p));
   if (pl === "question") pluie(16, [-3.2, 3.2, 0], [2.6, 6.4, 5.4], 0.7, 1.2, 0.55, (p) => Math.abs(p[2]) < 1.15);
   if (pl === "quatre" && T < e.flash4) pluie(5, [0, 2.6, 0.9], [2.2, 1.8, 0.4], 0.45, 1.0, 0.6, (p) => p[1] < 2.7);
   // maquette : miettes de gâteau au moment où la maison se fend ; train jouet sur la voie

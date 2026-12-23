@@ -2669,7 +2669,8 @@
       "texte": "gros",
       "debut": 143.97309278350514,
       "fin": 144.1380412371134,
-      "scene": 2
+      "scene": 2,
+      "muet": true
     },
     {
       "texte": "!",
@@ -4943,13 +4944,15 @@
       "texte": "j'te",
       "debut": 259.210206185567,
       "fin": 259.4163917525773,
-      "scene": 3
+      "scene": 3,
+      "muet": true
     },
     {
       "texte": "jure.",
       "debut": 259.5401030927835,
       "fin": 259.9937113402062,
-      "scene": 3
+      "scene": 3,
+      "muet": true
     },
     {
       "texte": "Parce",
@@ -8039,7 +8042,8 @@
       "texte": "gros.",
       "debut": 414.5916494845361,
       "fin": 415.00402061855675,
-      "scene": 5
+      "scene": 5,
+      "muet": true
     },
     {
       "texte": "C'est",

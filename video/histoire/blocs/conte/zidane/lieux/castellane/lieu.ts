@@ -23,9 +23,9 @@ const fixe = memoLieu((ou) => {
 function mobile(d: Donnees, T: number): ListeO {
   const L = liste(), s = H.seg(d, T);
   if (s === "BEB-04") FRATRIE.forEach((f, i) => { const h = TABOURET[i]; if (h) bx(L, [f.x, h / 2, f.z], [0.9, h, 0.8], "#8A5A34", "bois", [0, f.ry, 0], null, undefined, "marchepied"); });
-  if (s === "COU-01") bx(L, [0, 0.23, ATELIER[2]], [0.9, 0.44, 0.62], "#8A6A3E", "bois", undefined, null, undefined, "établi");
-  if (s === "COU-02") { const [x, y, z] = TABLEAU; bx(L, [x, y, z - 0.06], [3.7, 2.4, 0.14], "#8A5A34", "bois", undefined, null, undefined, "tableau"); for (const k of [-1, 1]) { bx(L, [x + k * 1.6, y * 0.5 - 0.1, z - 0.08], [0.16, y + 0.1, 0.16], "#7A4E2C", "bois", undefined, null, undefined, "pied de tableau"); bx(L, [x + k * 1.6, 0.08, z + 0.02], [0.18, 0.16, 1.0], "#7A4E2C", "bois", undefined, null, undefined, "pied de tableau"); } bx(L, [x, y - 1.18, z + 0.08], [3.4, 0.07, 0.2], "#A8743E", "bois", undefined, null, undefined, false); }
-  if (s === "COU-03" || s === "COU-04") { const [x, , z] = PODIUM; cageot(L, tr(null, [x, 0, z]), "#D8B47A", "podium"); cageot(L, tr(null, [x, 0.46, z]), "#CFA766", "podium"); cageot(L, tr(null, [x - 1.2, 0, z], [0, 0.03, 0]), "#C89E5E", "podium"); cageot(L, tr(null, [x + 1.2, 0, z], [0, -0.03, 0]), "#D8B47A", "podium"); }
+  if (s === "CDC-01") bx(L, [0, 0.23, ATELIER[2]], [0.9, 0.44, 0.62], "#8A6A3E", "bois", undefined, null, undefined, "établi");
+  if (s === "CDC-02") { const [x, y, z] = TABLEAU; bx(L, [x, y, z - 0.06], [3.7, 2.4, 0.14], "#8A5A34", "bois", undefined, null, undefined, "tableau"); for (const k of [-1, 1]) { bx(L, [x + k * 1.6, y * 0.5 - 0.1, z - 0.08], [0.16, y + 0.1, 0.16], "#7A4E2C", "bois", undefined, null, undefined, "pied de tableau"); bx(L, [x + k * 1.6, 0.08, z + 0.02], [0.18, 0.16, 1.0], "#7A4E2C", "bois", undefined, null, undefined, "pied de tableau"); } bx(L, [x, y - 1.18, z + 0.08], [3.4, 0.07, 0.2], "#A8743E", "bois", undefined, null, undefined, false); }
+  if (s === "CDC-03" || s === "CDC-04") { const [x, , z] = PODIUM; cageot(L, tr(null, [x, 0, z]), "#D8B47A", "podium"); cageot(L, tr(null, [x, 0.46, z]), "#CFA766", "podium"); cageot(L, tr(null, [x - 1.2, 0, z], [0, 0.03, 0]), "#C89E5E", "podium"); cageot(L, tr(null, [x + 1.2, 0, z], [0, -0.03, 0]), "#D8B47A", "podium"); }
   return L;
 }
 
@@ -48,8 +48,8 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (j.b) { if (ou === "stage") ballon(L, j.b, j.rot, j.e ?? 1); else boule(L, j.b, j.rot ?? [0, 0, 0], j.e); }
   j.plus?.(L);
   if (ou === "cite" || ou === "nuit") vieCite(L, T, ou === "nuit");
-  if (s === "OUV-01") { const A = chute(d, k.apex); lune(L, [A[0] + 3.4, A[1] - 7.4, A[2] + 15], [A[0] + 0.5, A[1] + 0.6, A[2]], 9, 84); }
-  if (s === "OUV-02") { lune(L, [0.9, 0.5, 8.6], REPOS_LUNE, 8, 74); for (const t0 of [k.chute, k.chute + 0.945]) if (T > t0) { const p = chute(d, t0 + 0.001); eclats(L, T, t0, [p[0], 0.06, p[2]], { n: 22, v: 1.6, c: ["#C8BCA4", "#9A917F"], k: "beton", e: 0.07, dir: [0, 0.9, 0] }); } grains(L, T, cam.pos, { c: [-1, 1.4, 3], s: [7, 2.6, 5] }, 40, "#FFD8A0", 1.0); }
+  if (s === "LUN-01") { const A = chute(d, k.apex); lune(L, [A[0] + 3.4, A[1] - 7.4, A[2] + 15], [A[0] + 0.5, A[1] + 0.6, A[2]], 9, 84); }
+  if (s === "LUN-02") { lune(L, [0.9, 0.5, 8.6], REPOS_LUNE, 8, 74); for (const t0 of [k.chute, k.chute + 0.945]) if (T > t0) { const p = chute(d, t0 + 0.001); eclats(L, T, t0, [p[0], 0.06, p[2]], { n: 22, v: 1.6, c: ["#C8BCA4", "#9A917F"], k: "beton", e: 0.07, dir: [0, 0.9, 0] }); } grains(L, T, cam.pos, { c: [-1, 1.4, 3], s: [7, 2.6, 5] }, 40, "#FFD8A0", 1.0); }
   if (s === "BEB-01") { // draps au premier plan : la caméra passe au-dessus et découvre la mer
     linge(L, T, [-9, 7.0, 10.8], [9.6, 7.2, 10.0], [{ l: 2.3, h: 2.0, c: "#FBF8F0" }, { l: 1.1, h: 1.4, c: "#D86A5A", chemise: true }, { l: 2.3, h: 1.9, c: "#F2D27A" }, { l: 0.9, h: 1.2, c: "#FBF8F0", chemise: true }, { l: 2.2, h: 2.0, c: "#8CC0D8" }, { l: 1.0, h: 1.3, c: "#F4F0E6" }, { l: 1.1, h: 1.4, c: "#7FA07A", chemise: true }], 1.25, 2);
     for (let i = 0; i < 3; i++) goeland(L, [2 + i * 2.6 + u * 2.4, 11.4 + i * 0.9 + 0.3 * Math.sin(T * 2 + i), -4 - i * 3 - u * 1.4], 1.9, T, i, 1.3);
@@ -62,12 +62,12 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (n !== "pluie") eclats(L, T, prise(d, T).t0 + 0.08, [-0.1, 0.05, 2.3], { n: 14, v: 1.4, c: ["#D8CCB4", "#B8AC94"], k: "beton", e: 0.08, g: i * 40 });
   }
   if (s === "GES-07") eclats(L, T, k.folie + 0.18, [2.3, 0.05, 0.6], { n: 30, v: 1.6, c: ["#D8CCB4", "#B8AC94"], k: "beton", e: 0.07, dir: [0, 0.6, 0] });
-  if (s === "COU-02") pq(L, [TABLEAU[0], TABLEAU[1], TABLEAU[2] + 0.02], [3.4, 2.1], texTableau(borne(u / 1.05)), { rug: 0.95 });
-  if (s === "COU-01" && T > k.brille - 0.05) etincelle(L, [0.13, ATELIER[1] + 0.62, ATELIER[2] + 0.2], cam.pos, T - k.brille);
-  if (s === "COU-03" || s === "COU-04") { // papiers découpés lancés en l'air
-    const C = ["#F2C83A", "#F4F0E6", "#D84A3A", "#4E8EC0", "#6AA858"], t0 = s === "COU-03" ? k.leveC : k.leveC; for (const x of [-3, 3]) eclats(L, T, t0 + (x > 0 ? 0.08 : 0), [PODIUM[0] + x, 2.4, PODIUM[2]], { n: 70, v: 4.2, dir: [-x * 0.2, 1.5, 0.3], c: C, k: "papier", e: 0.17, g: x * 50 + 200, temps: 0.62 });
-    if (s === "COU-04") for (let i = 0; i < 26; i++) { const f = (alea(i * 3) + T * 0.13) % 1; bx(L, [PODIUM[0] - 2.4 + 4.8 * alea(i * 5) + 0.3 * Math.sin(T + i), 4.6 - 3.4 * f, PODIUM[2] - 1.8 + 2.4 * alea(i * 7)], [0.13, 0.02, 0.09], C[i % 5], "papier", [T * 2 + i, i, T * 1.4], null, undefined, false); }
-    if (s === "COU-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 2.2, PODIUM[2] + 0.9], cam.pos, T - k.compter);
+  if (s === "CDC-02") pq(L, [TABLEAU[0], TABLEAU[1], TABLEAU[2] + 0.02], [3.4, 2.1], texTableau(borne(u / 1.05)), { rug: 0.95 });
+  if (s === "CDC-01" && T > k.brille - 0.05) etincelle(L, [0.13, ATELIER[1] + 0.62, ATELIER[2] + 0.2], cam.pos, T - k.brille);
+  if (s === "CDC-03" || s === "CDC-04") { // papiers découpés lancés en l'air
+    const C = ["#F2C83A", "#F4F0E6", "#D84A3A", "#4E8EC0", "#6AA858"], t0 = s === "CDC-03" ? k.leveC : k.leveC; for (const x of [-3, 3]) eclats(L, T, t0 + (x > 0 ? 0.08 : 0), [PODIUM[0] + x, 2.4, PODIUM[2]], { n: 70, v: 4.2, dir: [-x * 0.2, 1.5, 0.3], c: C, k: "papier", e: 0.17, g: x * 50 + 200, temps: 0.62 });
+    if (s === "CDC-04") for (let i = 0; i < 26; i++) { const f = (alea(i * 3) + T * 0.13) % 1; bx(L, [PODIUM[0] - 2.4 + 4.8 * alea(i * 5) + 0.3 * Math.sin(T + i), 4.6 - 3.4 * f, PODIUM[2] - 1.8 + 2.4 * alea(i * 7)], [0.13, 0.02, 0.09], C[i % 5], "papier", [T * 2 + i, i, T * 1.4], null, undefined, false); }
+    if (s === "CDC-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 2.2, PODIUM[2] + 0.9], cam.pos, T - k.compter);
   }
   if (ou === "mur") grains(L, T, cam.pos, { c: [0, 2.6, 0], s: [12, 4, 5] }, 60, "#FFD8A0", 1.2);
   if (s === "STA-03" || s === "STA-04" || s === "DRI-04") pq(L, [0, -90, 0], [0.1, 0.1], texCarnet());
@@ -118,7 +118,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "stage") return avec(E.jour, { hemi: ["#D4E8FF", "#A8B47A", 0.85], soleil: { dir: s === "DRI-05" ? [-0.55, 0.62, 0.4] : s.startsWith("STA-03") || s === "STA-04" || s === "DRI-04" ? [0.7, 0.72, 0.4] : [0.62, 0.72, 0.62], c: "#FFF0CE", i: s === "DRI-05" ? 1.9 : 2.7, ombre: 0.72, zone: s === "DRI-05" ? 34 : undefined } });
   if (ou === "piece") return avec(E.interieur, { hemi: ["#F4F0F0", "#A88A6A", 0.7], soleil: { dir: [-0.75, 0.62, 0.42], c: "#FFDCA4", i: 2.0, ombre: 0.66 }, lampes: [{ p: [-3.6, 3.4, 0.6], c: "#FFE0B0", i: 7, dd: 11 }, { p: [3.2, 3.4, -3.6], c: "#FFE8C8", i: 3, dd: 6 }] });
   if (ou === "quai") return avec(E.jour, { hemi: ["#D8E4F4", "#B8A88C", 0.9], soleil: { dir: [0.45, 0.62, 0.8], c: "#FFEAC4", i: 2.2, ombre: 0.62 }, lampes: [{ p: [0.6, 4.0, -0.7], c: "#FFE4B8", i: 4, dd: 6 }, { p: [-0.9, 3.4, -0.5], c: "#FFE4B8", i: 2, dd: 5 }] });
-  if (s.startsWith("COU-03") || s === "COU-04") return DORE;
+  if (s.startsWith("CDC-03") || s === "CDC-04") return DORE;
   if (s === "GES-01") return avec(SUD, { soleil: { dir: [0.55, 0.75, -0.6], c: "#FFEFCB", i: 2.7, ombre: 0.72 } });
   return SUD;
 }

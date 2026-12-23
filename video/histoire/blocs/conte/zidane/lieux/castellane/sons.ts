@@ -15,7 +15,7 @@ type Nom = keyof typeof DUREES;
 const src = (n: Nom) => `sfx/zidane-castellane/${n}.wav`;
 
 export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[], data: unknown): Son[] {
-  const d = data as Donnees, c = chef(m, d), k = K(d), a = (s: Seg) => deb(d, s), A0 = a("OUV-01"), A1 = fin(d, "SAC-02");
+  const d = data as Donnees, c = chef(m, d), k = K(d), a = (s: Seg) => deb(d, s), A0 = a("LUN-01"), A1 = fin(d, "SAC-02");
   const S = (n: Nom, t: number, vol: number, o: { duck?: number; duree?: number; fade?: number } = {}) => {
     const dur = Math.min(o.duree ?? DUREES[n], DUREES[n], A1 + 0.25 - t); if (dur < 0.06) return;
     c.hit(src(n), t, Math.min(vol, 0.68), { duck: o.duck ?? 0.35, duree: dur, fade: Math.max(o.fade ?? 0, dur < DUREES[n] - 0.02 ? Math.min(0.3, dur * 0.4) : 0) });
@@ -27,12 +27,12 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   const marche = (s: [Nom, Nom], t: number, n: number, p: number, vol: number) => { for (let i = 0; i < n; i++) S(s[i % 2], t + i * p, vol * (0.88 + 0.12 * ((i * 7) % 3))); };
 
   pose("amb-nuit", A0, a("BEB-01"), 0.6, 0.1); pose("amb-cite", a("BEB-01") - 0.05, a("BEB-02"), 0.62); pose("amb-chambre", a("BEB-02") - 0.05, a("RUE-01"), 0.5); pose("amb-cite", a("RUE-01") - 0.05, a("RUE-02"), 0.6); pose("amb-hall", a("RUE-02") - 0.05, a("RUE-03"), 0.52);
-  pose("amb-cite", a("RUE-03") - 0.05, a("GES-08"), 0.5); pose("amb-cite", a("GES-08") - 0.05, a("COU-01"), 0.3); pose("amb-cite", a("COU-01") - 0.05, a("STA-01"), 0.52); pose("amb-stage", a("STA-01") - 0.05, a("SAC-01"), 0.6); pose("amb-chambre", a("SAC-01") - 0.05, a("SAC-02"), 0.45); pose("amb-gare", a("SAC-02") - 0.05, A1, 0.6);
+  pose("amb-cite", a("RUE-03") - 0.05, a("GES-08"), 0.5); pose("amb-cite", a("GES-08") - 0.05, a("CDC-01"), 0.3); pose("amb-cite", a("CDC-01") - 0.05, a("STA-01"), 0.52); pose("amb-stage", a("STA-01") - 0.05, a("SAC-01"), 0.6); pose("amb-chambre", a("SAC-01") - 0.05, a("SAC-02"), 0.45); pose("amb-gare", a("SAC-02") - 0.05, A1, 0.6);
 
   // ------------------------------------------------------------------ l'ouverture
-  S("siffle", k.chute - 1.62, 0.5, { duck: 0.2, duree: 1.6 }); S("linge", A0 + 0.7, 0.2); S("volet", A0 + 0.35, 0.16); S("chat", a("OUV-02") + 0.75, 0.16);
-  S("rebond-fort", k.chute, 0.68, { duck: 0.1 }); S("rebond", k.chute + 0.945, 0.58, { duck: 0.15 }); marche(["pas", "pas-2"], a("OUV-02") + 0.12, 5, 0.26, 0.42); S("semelle", k.semelle - 0.02, 0.64, { duck: 0.12 }); S("caresse", k.semelle + 0.3, 0.26);
-  S("lampadaire", a("OUV-02") + 1.9, 0.2); S("souffle", k.leve - 0.12, 0.34); S("promesse", k.leve - 0.05, 0.42, { fade: 0.8 }); S("linge", k.leve + 0.35, 0.16);
+  S("siffle", k.chute - 1.62, 0.5, { duck: 0.2, duree: 1.6 }); S("linge", A0 + 0.7, 0.2); S("volet", A0 + 0.35, 0.16); S("chat", a("LUN-02") + 0.75, 0.16);
+  S("rebond-fort", k.chute, 0.68, { duck: 0.1 }); S("rebond", k.chute + 0.945, 0.58, { duck: 0.15 }); marche(["pas", "pas-2"], a("LUN-02") + 0.12, 5, 0.26, 0.42); S("semelle", k.semelle - 0.02, 0.64, { duck: 0.12 }); S("caresse", k.semelle + 0.3, 0.26);
+  S("lampadaire", a("LUN-02") + 1.9, 0.2); S("souffle", k.leve - 0.12, 0.34); S("promesse", k.leve - 0.05, 0.42, { fade: 0.8 }); S("linge", k.leve + 0.35, 0.16);
   // ------------------------------------------------------------------ Marseille, le bébé
   S("linge-claque", a("BEB-01") + 0.05, 0.42); S("linge", a("BEB-01") + 0.3, 0.42); S("linge-claque", a("BEB-01") + 1.15, 0.26); S("goeland", a("BEB-01") + 0.55, 0.3); S("goeland-2", a("BEB-01") + 2.1, 0.22, { duree: 1.3 }); S("mer", a("BEB-01") + 1.3, 0.46, { duree: 2.1, fade: 0.4 }); S("velo", a("BEB-01") + 1.75, 0.2); [0.2, 1.35, 2.5].forEach((x, i) => S(i % 2 ? "rebond-3" : "rebond-2", a("BEB-01") + x, 0.24));
   coupsBB(d).forEach((t, i) => { const fort = t < a("BEB-03") || t > a("BEB-04"); if (t < a("BEB-04")) S("pelote", t - 0.01, fort ? 0.56 : 0.28, { duck: 0.18 }); else S("tissu", t - 0.05, 0.26, { duree: 0.3 }); S("grelot", t + 0.02, fort ? 0.3 : 0.16, { duree: 0.5 }); if (i % 3 === 1) S("gazouille", t + 0.16, 0.24); });
@@ -58,8 +58,8 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   // ------------------------------------------------------------------ la coupe des copains
   S("boite", k.alu + 0.06, 0.5, { duck: 0.2 }); S("alu", k.alu + 0.42, 0.52, { duck: 0.22 }); S("alu-2", k.alu + 1.15, 0.5, { duck: 0.22 }); S("alu", k.alu + 1.55, 0.36); S("anse", k.anse - 0.05, 0.5, { duck: 0.2 }); S("anse", k.anse + 0.16, 0.42); S("brille", k.brille - 0.05, 0.42);
   for (let i = 0; i < 6; i++) S("craie-point", k.tableau + 0.05 + i * 0.19 + (i % 2) * 0.03, 0.46, { duck: 0.22 }); S("pas", k.tableau + 0.25, 0.22); S("tissu", k.tableau + 0.6, 0.2); S("malice", k.tableau + 1.18, 0.22);
-  S("cagette", a("COU-03") + 0.04, 0.44); S("serre", k.leveC - 0.24, 0.36); S("joie", k.leveC - 0.04, 0.6, { duck: 0.22 }); S("papiers", k.leveC, 0.46, { fade: 0.6 }); S("souffle", k.leveC - 0.1, 0.4); S("bravos", k.leveC + 0.15, 0.36, { fade: 0.5 }); S("saute", k.leveC + 0.3, 0.38); S("saute", k.leveC + 0.75, 0.32); S("goeland-2", k.leveC + 0.5, 0.16);
-  S("serre", k.retiens + 0.1, 0.44, { duck: 0.22 }); S("promesse", k.retiens - 0.1, 0.42, { fade: 0.7 }); S("brille", k.compter - 0.05, 0.4); S("papiers", a("COU-04") + 0.2, 0.26, { duree: 1.5, fade: 0.5 }); S("coeur", k.compter + 0.05, 0.3);
+  S("cagette", a("CDC-03") + 0.04, 0.44); S("serre", k.leveC - 0.24, 0.36); S("joie", k.leveC - 0.04, 0.6, { duck: 0.22 }); S("papiers", k.leveC, 0.46, { fade: 0.6 }); S("souffle", k.leveC - 0.1, 0.4); S("bravos", k.leveC + 0.15, 0.36, { fade: 0.5 }); S("saute", k.leveC + 0.3, 0.38); S("saute", k.leveC + 0.75, 0.32); S("goeland-2", k.leveC + 0.5, 0.16);
+  S("serre", k.retiens + 0.1, 0.44, { duck: 0.22 }); S("promesse", k.retiens - 0.1, 0.42, { fade: 0.7 }); S("brille", k.compter - 0.05, 0.4); S("papiers", a("CDC-04") + 0.2, 0.26, { duree: 1.5, fade: 0.5 }); S("coeur", k.compter + 0.05, 0.3);
   // ------------------------------------------------------------------ le stage
   S("herbe", a("STA-01") + 0.02, 0.34); S("touche", a("STA-01") + 0.16, 0.3); S("semelle", a("STA-01") + 0.41, 0.62, { duck: 0.12 }); S("souffle", k.quatorze - 0.5, 0.36); S("sifflet", a("STA-01") + 0.72, 0.26); S("pas-herbe", k.quatorze + 0.3, 0.26);
   S("souffle", a("STA-02") + 0.02, 0.3); [0.1, 0.5, 0.95].forEach((x, i) => S(i % 2 ? "pas-herbe" : "pas-herbe-2", a("STA-02") + x, 0.38)); S("tissu", a("STA-02") + 0.66, 0.24); S("tic", a("STA-02") + 0.8, 0.2);

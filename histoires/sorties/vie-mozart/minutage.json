@@ -2861,7 +2861,8 @@
       "texte": "frère.",
       "debut": 160.1380412371134,
       "fin": 160.71536082474228,
-      "scene": 2
+      "scene": 2,
+      "muet": true
     },
     {
       "texte": "Des",
@@ -4301,7 +4302,8 @@
       "texte": "gros",
       "debut": 242.30298969072166,
       "fin": 242.59164948453608,
-      "scene": 3
+      "scene": 3,
+      "muet": true
     },
     {
       "texte": "!",

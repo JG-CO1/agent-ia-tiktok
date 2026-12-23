@@ -5387,7 +5387,8 @@
       "texte": "gros…",
       "debut": 290.36484536082475,
       "fin": 291.0658762886598,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "il",
@@ -5843,13 +5844,15 @@
       "texte": "J'te",
       "debut": 311.64319587628864,
       "fin": 311.8493814432989,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "jure.",
       "debut": 312.0143298969072,
       "fin": 312.3442268041237,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "Moi",
@@ -7505,13 +7508,15 @@
       "texte": "le",
       "debut": 397.0246391752577,
       "fin": 397.1071134020618,
-      "scene": 5
+      "scene": 5,
+      "muet": true
     },
     {
       "texte": "sang.",
       "debut": 397.2720618556701,
       "fin": 397.7669072164948,
-      "scene": 5
+      "scene": 5,
+      "muet": true
     },
     {
       "texte": "2017.",
