@@ -55,7 +55,7 @@ export function projetee(tau: number): { p: V3; vol: number; k: number } {
 
 // ------------------------------------------------------------------ Trajets
 export const PAPI_CLIENT = (d: Donnees) => trajet([[2.0, -2.2], [2.4, -4.6], [2.25, -5.75], [1.8, -6.02]], E(d).prend - 1.9, 2.4, { ryFin: -PI / 2, arrivee: E(d).prend - 0.12 });
-export const CLIENT = (d: Donnees) => trajet([[-1.6, -2.6], [-2.4, -4.7], [-2.3, -5.75], [-1.88, -6.02]], E(d).pose - 3.4, 2.2, { ryFin: 0.55, arrivee: E(d).pose - 1.3 });
+export const CLIENT = (d: Donnees) => trajet([[-1.6, -2.6], [-2.4, -4.7], [-2.4, -5.75], [-2.08, -6.0]], E(d).pose - 3.4, 2.2, { ryFin: 0.55, arrivee: E(d).pose - 1.3 });
 export const PAPI_SOIR = (d: Donnees) => trajet([[1.7, -0.7], [1.3, -3.1], [0.02, -3.72]], t(d, 4, 0) - 0.5, 2.5, { ryFin: PI, arrivee: t(d, 4, 7) - 0.25 });
 export const ZOE_VESTE = (d: Donnees) => trajet([[2.0, 1.8], [2.35, 2.9], [3.42, 3.2]], cut(d, 5, 0) - 0.35, 1.9, { ryFin: PI / 2, arrivee: t(d, 5, 1) + 0.25 });
 export const PAPI_COURT = (d: Donnees) => trajet([[4.95, 4.8], [3.5, 4.35], [2.1, 3.35], [1.82, 1.15]], E(d).rideau - 0.2, 5, { ryFin: PI, arrivee: E(d).arret });
@@ -77,7 +77,7 @@ export function treizeA(d: Donnees, T: number): EtatTreize {
   const vib = (a: number) => { r.dx = a * Math.sin(T * 47); r.roulis = a * 0.35 * Math.sin(T * 39 + 1); r.saut = a * 0.5 * Math.abs(Math.sin(T * 31)); };
   if (pl === "saute" || pl === "zoeOr") {
     r.saut = saut0(T); r.roulis = 0.075 * Math.sin((T / PERIODE) * PI + 0.6); r.dx = 0.03 * Math.sin(T * 21); r.tangage = 0.03 * Math.sin(T * 13);
-    r.lux = (pl === "saute" ? 1.75 : 1.15) + 0.2 * Math.sin(T * 9) + 0.1 * Math.sin(T * 23); r.tour = -T * 9;
+    r.lux = (pl === "saute" ? 1.75 : 1.15) + 0.2 * Math.sin(T * 9) + 0.1 * Math.sin(T * 23); r.tour = -T * 9; r.gros13 = pl === "saute";
   } else if (T < e.clic) {
     vib(pl === "client" ? 0.012 + 0.02 * fen(T, e.pose, e.pose + 0.1, e.prend, e.prend + 0.3) : pl === "treize" ? 0.013 : 0.006);
     r.lux = (pl === "soir" || pl === "raconte" || pl === "epie" ? 1.05 : 0.8) + 0.08 * Math.sin(T * 2.1);
@@ -92,6 +92,7 @@ export function treizeA(d: Donnees, T: number): EtatTreize {
     r.lux = 1.6 * (1 - k01(u, 1.4, 3.6)); r.tour = -e.boum * 5.2 - 9 - 3 * (1 - Math.exp(-tau));
     r.plein = u < 0.7 ? "eau" : T >= cut(d, 9, 0) && T < cut(d, 10, 0) ? "pull" : "vide";
     r.rouge = k01(T, e.rouge - 0.75, e.rouge + 0.1);
+    if (pl === "immense") r.porte = 2.95; // rabattu contre la façade : Zoé se tient à côté
     if (pl === "honte" || pl === "fond") r.porte = 1.95 - 0.2 * k01(T, e.porteM, e.porteM + 0.6);
     if (T > cut(d, 11, 0)) r.lux = pl === "ombre" ? 0.4 + 0.75 * k01(T, cut(d, 11, 14) - 0.1, cut(d, 11, 14) + 0.5) : pl === "immense" ? 0.35 * k01(T, e.immense, e.immense + 0.8) : 0.5;
     r.appui = pl === "bouton" ? 0.35 * fen(T, e.caresse, e.caresse + 0.3, e.caresse + 0.7, e.caresse + 1) : 0;

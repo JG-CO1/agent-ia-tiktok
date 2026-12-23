@@ -30,7 +30,7 @@ const CREME = "#E9DBBB", CHROME = "#C4CAD0", ACIER = "#8E969E";
 export type EtatTreize = {
   /** secousse : décalage et roulis */ dx: number; saut: number; roulis: number; tangage: number;
   /** ouverture du hublot (rad) */ porte: number; vitre: boolean; /** angle du tambour */ tour: number;
-  /** lumière dorée 0..1,4 */ lux: number; plein: "eau" | "vide" | "pull" | "chemise"; /** éclat rouge au fond 0..1 */ rouge: number; /** bouton enfoncé */ appui?: number;
+  /** lumière dorée 0..1,4 */ lux: number; plein: "eau" | "vide" | "pull" | "chemise"; /** éclat rouge au fond 0..1 */ rouge: number; /** bouton enfoncé */ appui?: number; /** première image : le « 13 » peint en plus grand */ gros13?: boolean;
 };
 export const baseTreize = (e: EtatTreize): M4 => tr(null, [e.dx, e.saut, T13.z], [e.tangage, 0, e.roulis]);
 /** Charnière du hublot (repère de la machine). */
@@ -54,8 +54,10 @@ export function treize(L: ListeO, e: EtatTreize): void {
     bx(L, [0.7, 0, 0.04], [0.1, 0.19, 0.1], CHROME, "metal", undefined, R, undefined, false);
   }
   // bandeau : 13 peint, bouton rond usé, voyant
-  B([-0.7, 2.05, z + 0.02], [0.6, 0.34, 0.03], nuance(CREME, 1.06), false); B([0.7, 2.05, z + 0.02], [0.6, 0.36, 0.03], nuance(CREME, 0.86), false);
-  pq(L, [-0.7, 2.05, z + 0.04], [0.52, 0.39], tex13(), { M, alpha: true, rug: 0.5 });
+  if (e.gros13) B([-0.66, 2.06, z + 0.045], [0.74, 0.5, 0.05], nuance(CREME, 1.08), false);
+  else B([-0.7, 2.05, z + 0.02], [0.6, 0.34, 0.03], nuance(CREME, 1.06), false);
+  B([0.7, 2.05, z + 0.02], [0.6, 0.36, 0.03], nuance(CREME, 0.86), false);
+  pq(L, e.gros13 ? [-0.66, 2.06, z + 0.08] : [-0.7, 2.05, z + 0.04], e.gros13 ? [0.72, 0.54] : [0.52, 0.39], tex13(), { M, alpha: true, rug: 0.5 });
   const q = e.appui ?? 0;
   cy(L, [0.68, 2.05, z + 0.05], [0.44, 0.06, 0.44], "#A8843E", "metal", [PI / 2, 0, 0], M, undefined, false);
   cy(L, [0.68, 2.05, z + 0.1 - 0.03 * q], [0.36, 0.1, 0.36], "#E8D9B4", "lisse", [PI / 2, 0, 0], M, undefined, false);

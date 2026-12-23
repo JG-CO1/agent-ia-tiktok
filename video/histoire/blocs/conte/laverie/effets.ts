@@ -38,7 +38,8 @@ export function giclee(L: ListeO, T: number, e: EtatTreize): void {
     const j = Math.floor(alea(g) * 7), a = [0.3, 0.95, 1.6, 2.3, 2.95, 3.8, 5.6][j] + (alea(g + 1) - 0.5) * 0.42, v = 1.5 + 2.0 * alea(g + 2) ** 1.5;
     const o = pt(M, [Math.cos(a) * 0.72, HUB[1] + Math.sin(a) * 0.72, 0.9]), w = u * per * 1.35;
     const p: V3 = [o[0] + Math.cos(a) * v * w, o[1] + Math.sin(a) * v * w + 0.9 * w - 3.6 * w * w, o[2] + (0.1 + 0.9 * alea(g + 3)) * w];
-    if (p[1] < 0.05) continue;
+    // le « 13 » peint reste dégagé
+    if (p[1] < 0.05 || (Math.abs(p[0] - e.dx + 0.66) < 0.52 && Math.abs(p[1] - e.saut - 2.06) < 0.42)) continue;
     const q = (0.06 + 0.19 * alea(g + 4) ** 1.5) * lisse(borne(u / 0.12)) * (1 - 0.5 * u);
     sp(L, p, [q, q * (1.1 + 0.5 * alea(g + 5)), q], i % 5 === 0 ? "#FFD98A" : BLANC[i % 4], "mat", [0, 0, a]);
   }

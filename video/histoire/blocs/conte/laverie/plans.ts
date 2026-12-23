@@ -29,7 +29,7 @@ export const PLANS_LAVERIE: PlanGen[] = [
   // 0 — l'impossible est déjà en train d'arriver
   P("saute", "La treize saute, papi tire sur la chaîne", 0, 0, (c) => {
     const s = secousse(c.T, 0.03 + 0.03 * (1 - saut0(c.T) / 0.22)), k = E0(c.p);
-    return v(tr3([mel(-0.1, 0.02, k), 1.75, mel(-1.2, -1.45, k)], s), [0.06, 1.3, -5.4], 60, { ...OR, expo: 1.2 }, { sy: 0.655, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), flou: 0.0025 });
+    return v(tr3([mel(-0.1, 0.02, k), 1.75, mel(-1.2, -1.45, k)], s), [0.06, 1.3, -5.4], 62, { ...OR, expo: 1.2 }, { sy: 0.69, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), flou: 0.0025 });
   }),
   // 1 — gros plan : Zoé éclairée d'or
   P("zoeOr", "Zoé, stupéfaite, éclairée d'or", 0, 8, (c) => v(tr3([mel(-0.3, -0.12, lisse(c.p)), 1.88, mel(-5.3, -5.22, c.p)], secousse(c.T, 0.012)), [0.1, 1.97, -3.35], 46, OR, { gros: true, sy: 0.42, sx: 0.47 })),
@@ -53,7 +53,7 @@ export const PLANS_LAVERIE: PlanGen[] = [
   // 7 — gros plan : Zoé n'est pas convaincue
   P("zoeDoute", "Genre… c'est quelqu'un ?", 3, 0, (c) => v([mel(-0.42, -0.48, lisse(c.p)), 2.0, mel(-4.98, -4.9, c.p)], [-1.46, 1.99, -3.24], 48, NEON, { gros: true, sy: 0.41, sx: 0.5 })),
   // 8 — le soir
-  P("soir", "Papi s'assoit devant elle", 4, 0, (c) => v([mel(-3.95, -3.6, lisse(c.p)), 2.3, mel(-2.35, -2.6, lisse(c.p))], [0.1, 1.72, -4.0], 60, NUIT, { sy: 0.44, flou: 0.003 })),
+  P("soir", "Papi s'assoit devant elle", 4, 0, (c) => v([mel(-3.95, -3.5, lisse(c.p)), 2.2, mel(-2.6, -3.7, lisse(c.p))], mel3([1.45, 1.8, -1.9], [0.0, 1.75, -3.4], lisse(Math.min(1, c.p * 1.5))), 54, NUIT, { sy: 0.44, flou: 0.003 })),
   // 9 — gros plan : il lui raconte sa journée
   P("raconte", "Il lui raconte sa journée", 4, 10, (c) => v([mel(0.86, 0.68, c.p), 1.86, -5.3], [0.0, 2.12, -3.06], 43, NUIT, { gros: true, sy: 0.39, flou: 0.0075 })),
   // 10 — Zoé l'épie derrière une rangée
@@ -62,7 +62,7 @@ export const PLANS_LAVERIE: PlanGen[] = [
   P("veste", "La clé dans la veste", 5, 0, (c) => {
     // la caméra est du côté de la porte : elle guette vers nous, puis lève la clé
     const e = E(D(c)), z = lisse((c.T - e.cle + 0.5) / 0.9);
-    return v(mel3([3.45, 2.05, 6.0], [3.42, 2.02, 5.28], z), mel3([3.62, 1.86, 3.2], [3.56, 1.98, 3.3], z), mel(47, 46, z), NUIT, { sy: 0.4, sx: mel(0.5, 0.45, z), flou: mel(0.004, 0.007, z) });
+    return v(mel3([3.45, 2.05, 6.0], [3.42, 2.02, 5.28], z), mel3([3.62, 1.86, 3.2], [3.56, 1.98, 3.3], z), mel(47, 52, z), NUIT, { sy: 0.4, sx: mel(0.5, 0.27, z), flou: mel(0.004, 0.007, z) });
   }),
   // 12 — gros plan : Clic.
   P("clic", "Clic.", 5, 10, (c) => v([mel(-0.42, -0.36, c.p), 1.16, mel(-3.72, -3.82, c.p)], [0.07, 1.02, -5.1], 37, OR, { gros: true, sy: 0.4, flou: 0.006 })),
@@ -102,7 +102,7 @@ export const PLANS_LAVERIE: PlanGen[] = [
   // 25 — « mais il est immense ! »
   P("immense", "Mais il est immense !", 11, 0, (c) => {
     const o = lisse((c.T - E(D(c)).immense + 0.15) / 0.45);
-    return v([mel(0.05, 0.2, o), mel(2.0, 1.75, o), mel(-1.75, 0.1, o)], [mel(0.42, 0.24, o), mel(2.2, 2.05, o), -4.45], mel(43, 55, o), DOUX, { sy: 0.4, flou: 0.0042 });
+    return v([mel(0.05, 0.08, o), mel(2.0, 1.75, o), mel(-1.75, 0.35, o)], [mel(0.42, 0.08, o), mel(2.2, 2.05, o), -4.45], mel(43, 65, o), DOUX, { sy: 0.4, flou: 0.0042 });
   }),
   // 26 — l'ombre de mamie
   P("ombre", "Et elle rigolait", 11, 14, (c) => {
@@ -121,8 +121,8 @@ export const PLANS_LAVERIE: PlanGen[] = [
   // 30 — côte à côte devant elle
   P("ensemble", "Il lui raconte toujours sa journée. Et moi aussi", 13, 12, (c) => {
     const d = D(c), a = lisse((c.T - t(d, 13, 15) + 0.6) / 1.9), z = lisse((c.T - t(d, 13, 21) + 0.5) / 0.8);
-    const an = mel(0.12, 2.36, a), r = mel(4.8, 2.85, a), pos: V3 = [mel(Math.sin(an) * r, 0.3, z), mel(2.25, 1.95, a), mel(-3.1 + Math.cos(an) * r, -5.28, z)];
-    return v(pos, mel3([mel(0, 0.2, a), mel(1.9, 1.97, a), mel(-4.4, -3.17, a)], [-0.88, 1.87, -3.17], z), mel(mel(52, 62, a), 41, z), DOUX, { sy: 0.4, flou: mel(0.0035, 0.007, z) });
+    const an = mel(2.12, 2.36, a), r = mel(3.45, 2.85, a), pos: V3 = [mel(Math.sin(an) * r, 0.3, z), mel(2.25, 1.95, a), mel(-3.1 + Math.cos(an) * r, -5.28, z)];
+    return v(pos, mel3([mel(0.35, 0.2, a), mel(1.9, 1.97, a), mel(-3.12, -3.17, a)], [-0.88, 1.87, -3.17], z), mel(62, 41, z), DOUX, { sy: 0.4, flou: mel(0.0035, 0.007, z) });
   }),
   // 31 — « Et toi ? »
   P("fin", "Et toi ?", 14, 0, (c) => v([mel(-0.12, -0.26, lisse(c.p)), 1.95, mel(-0.7, -0.98, lisse(c.p))], [-0.5, 1.98, -3.05], 47, DOUX, { sy: 0.4, sx: 0.38, flou: 0.005 })),
