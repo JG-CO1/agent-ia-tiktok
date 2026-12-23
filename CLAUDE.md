@@ -8,7 +8,7 @@ Cette branche `gros-ecart` est indépendante du reste du dépôt : ne jamais la 
 1. **Zéro chiffre inventé.** Chaque chiffre dit ou affiché vient de `episodes/<id>/data.json` (source, adresse, date, unité). Une recherche web = 2 sources concordantes.
 2. **Durée 65 à 80 s** (jamais sous 62), 1080x1920, 30 i/s.
 3. **Jamais deux vidéos qui se ressemblent** : YouTube coupe la monétisation des chaînes faites au même moule. Par rapport aux 5 derniers épisodes (`journal.csv`), changer au moins 3 éléments : monde 3D, mouvement de caméra, structure du récit, palette du décor, type de comparaison. Chaque vidéo explique le **pourquoi**.
-4. **0 €** : voix Supertonic locale, son en synthèse, 3D en code. Pas d'ElevenLabs ni de Higgsfield sans accord de Gabriel.
+4. **Voix ElevenLabs** (accord de Gabriel, 23 déc. 2026 ; la voix locale est REFUSÉE) : `leo` et `adina`, une vidéo sur deux. Environ 1 200 crédits par vidéo, pris sur l'abonnement partagé avec ses autres chaînes : une seule prise par épisode. Son en synthèse, 3D en code, rien d'autre de payant sans accord.
 5. Aucun logo, marque, personnage protégé, visage réel, musique connue. Aucune moquerie d'un peuple.
 6. Ne jamais dire « c'est prêt » sans `controle.py` au vert ET la planche regardée.
 
@@ -36,8 +36,8 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 ## Fabriquer un épisode
 0. `bash tools/installe.sh` (session neuve).
 1. Sujet : premier « à faire » de `sujets.md`. Numéro : dernier de `journal.csv` + 1.
-2. `episodes/<id>/data.json`, puis `script.json` (voir ep001). `[1945.|Mille neuf cent quarante-cinq.]` = affiché | prononcé. Voix : alterner 5 (homme) et 1 (femme). Vitesse vers 1.12.
-3. `python3 tools/voix.py <id>` : donne la durée et cale chaque mot. Réécrire si hors 65-80 s.
+2. `episodes/<id>/data.json`, puis `script.json` (voir ep001). `[1945.|Mille neuf cent quarante-cinq.]` = affiché | prononcé. Alterner Léo (homme) et Adina (femme).
+3. Voix : `python3 tools/voix-demande.py <id> leo` (GitHub fabrique l'audio en 1 min, la clé reste chez GitHub), puis `python3 tools/voix-importe.py <id>` : donne la durée et cale chaque mot (`gap=0.06` pour rallonger un peu). Compter environ 1 150 à 1 250 lettres pour 62 à 72 s. `tools/voix.py` (voix locale gratuite) ne sert qu'aux brouillons. Si les crédits manquent, le dire à Gabriel au lieu de livrer la voix locale.
 4. `src/<id>/Scene.tsx` : **nouveau décor**, avec les briques de `src/lib` (ajouter les nouvelles briques utiles dans `src/lib`). Tout se cale sur la voix avec `deb/fin/mot`. Déclarer dans `src/Root.tsx`. `npm run types`.
 5. `. tools/navigateur.sh; export NAV; node tools/images.mjs <id> essai1 auto 0.33` (2 images par plan, un seul navigateur, 1 à 3 min) ou une liste d'images `"0 60 …"` ; `python3 tools/mots.py <id>` avant. Les REGARDER, corriger. Mettre une image par moment fort et par coupe.
 6. `episodes/<id>/son.json` puis `python3 tools/son.py <id>` puis `python3 tools/controle.py <id> --son`.

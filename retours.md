@@ -13,5 +13,5 @@
 ## 23 déc. 2026, 11 h 42
 « on a un pb dans la voix stp faut changer » (après les vidéos 1 et 2, voix locales Supertonic 5 et 1).
 - La voix locale est REFUSÉE. Rendus arrêtés : image, son, miniatures et bios des 5 vidéos sont prêts, il ne manque que la nouvelle voix, puis `voix.json` à recaler, `son.py` et `rendu.sh <id> v2`.
-- Proposé : ElevenLabs (son abonnement, comme In This Town et Vox) ou une autre voix gratuite parmi 8 envoyées. Attendre sa réponse avant d'utiliser sa clé.
+- Proposé : ElevenLabs (son abonnement, comme In This Town et Vox) ou une autre voix gratuite parmi 8 envoyées. Réponse à 13 h 02 : « Nan vois avec elevenlabs » → accord. Voix choisies : Léo et Adina (Étienne n'est plus dans son compte). Crédits après les 5 vidéos : environ 5 000 sur 121 000.
 
