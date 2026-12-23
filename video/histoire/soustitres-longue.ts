@@ -44,8 +44,27 @@ function enLignes(mots: MotSt[]): MotSt[][] {
   return [mots.slice(0, meilleur), mots.slice(meilleur)];
 }
 
+/**
+ * Retire les mots coupés de la voix après coup (`muet`, scripts/lots/muet.py) et recoud la ponctuation :
+ * « Quarante mètres, [gros] ! » → « Quarante mètres ! » ; « Un opéra, [frère.] » → « Un opéra. » ; « une blague. [J'te jure] ! » → « une blague. »
+ */
+export function sansMuets(mots: Mot[]): Mot[] {
+  const out: Mot[] = [];
+  for (let i = 0; i < mots.length; i++) {
+    if (!mots[i].muet) { out.push(mots[i]); continue; }
+    while (mots[i + 1]?.muet) i++;
+    let signe = /[.!?]$/.exec(mots[i].texte)?.[0] ?? "";
+    const suivant = mots[i + 1];
+    if (!signe && suivant && /^[!?.]+$/.test(suivant.texte)) { signe = suivant.texte; i++; }
+    const prec = out[out.length - 1];
+    if (!signe || !prec || /[.!?…]$/.test(prec.texte)) continue;
+    out[out.length - 1] = { ...prec, texte: prec.texte.replace(/[,;:]$/, "") + (signe === "." ? "." : `\u00a0${signe}`) };
+  }
+  return out;
+}
+
 export function construirePhrases(mots: Mot[], cles?: string[]): Phrase[] {
-  mots = mots.filter((m) => !m.muet); // mots retirés de la voix (scripts/lots/muet.py)
+  mots = sansMuets(mots);
   const estClePerso = cles ? new Set(cles.map(norm)) : null;
   const out: Phrase[] = [];
   let cur: MotSt[] = [];
@@ -79,7 +98,7 @@ export function construirePhrases(mots: Mot[], cles?: string[]): Phrase[] {
  * à chaque changement de scène, à chaque silence, et ne dépasse jamais `carMax` caractères. Un mot clé reste seul pour prendre toute la place.
  */
 export function construireGroupes(mots: Mot[], cles?: string[], carMax = 15): Phrase[] {
-  mots = mots.filter((m) => !m.muet); // mots retirés de la voix (scripts/lots/muet.py)
+  mots = sansMuets(mots);
   const estClePerso = cles ? new Set(cles.map(norm)) : null;
   // 1) ponctuation isolée et guillemets rattachés à leur mot
   type M = MotSt & { scene: number };

@@ -58,7 +58,7 @@ export const texDiplome = (tampon: boolean, g = 0): THREE.CanvasTexture => textu
 export const texDate = (): THREE.CanvasTexture => texture("bnc-date", 1536, 640, (c) => {
   const G = c.createLinearGradient(0, 0, 1536, 640); G.addColorStop(0, "#16307E"); G.addColorStop(1, "#2A54C8"); c.fillStyle = G; c.fillRect(0, 0, 1536, 640);
   c.fillStyle = "rgba(255,255,255,0.06)"; for (let i = 0; i < 7; i++) { c.save(); c.translate(i * 260, 320); c.rotate(0.4); c.fillRect(0, -600, 90, 1200); c.restore(); }
-  ecrire(c, "28 JUILLET", 768, 220, 1300, 220, "#FFFFFF"); ecrire(c, "2026", 768, 456, 900, 230, "#FFD84A");
+  ecrire(c, "28 JUILLET", 545, 170, 880, 190, "#FFFFFF"); ecrire(c, "2026", 1235, 170, 440, 190, "#FFD84A"); // sur une ligne, en haut : la tête de celui qui parle ne la cache jamais
 });
 /** Photo de famille sans visage reconnaissable : quatre petits blocs devant un immeuble. */
 export const texPhoto = (g = 0): THREE.CanvasTexture => texture(`bnc-photo|${g}`, 512, 384, (c) => {
