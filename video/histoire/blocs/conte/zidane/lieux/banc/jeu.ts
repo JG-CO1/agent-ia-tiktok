@@ -282,7 +282,7 @@ export const VEST: V3 = [0, 0.24, -2.25];
 function presse(d: Donnees, T: number, s: string): Jeu {
   const a = deb(d, s as "SEL-01"), P = VEST;
   if (s === "SEL-01") {
-    const j = trajet([[-4.6, -2.9], [-1.0, -2.8], [P[0], P[2]]], a - 0.45, 2.6, { ryFin: 0 }), q = suit(j, T, E, () => 0.24, {}), z = coach(acteur("zz", q.p, q.ry, E, { ...q.pose, tete: [-0.55 * (1 - k01(T, j.t1 - 0.4, j.t1)), 0.02, 0], bd: [0.05, 0.03, -0.3], bg: [0.05, 0.03, -0.3] }, COACH, doux(T))); return { A: [z, ...photographes(T)], zz: z };
+    const j = trajet([[-4.6, -2.9], [-1.0, -2.8], [P[0], P[2]]], a - 1.3, 2.6, { ryFin: 0 }), q = suit(j, T, E, () => 0.24, {}), z = coach(acteur("zz", q.p, q.ry, E, { ...q.pose, tete: [-0.55 * (1 - k01(T, j.t1 - 0.4, j.t1)), 0.02, 0], bd: [0.05, 0.03, -0.3], bg: [0.05, 0.03, -0.3] }, COACH, doux(T))); return { A: [z, ...photographes(T)], zz: z };
   }
   const m = (x: number): V3 => [P[0] + x, 1.82, PULTE[2] - 0.2];
   if (s === "SEL-03") { const z = coach(zz(T, COACH, F(cligne(T, 7) ? "ferme" : "normal", "doux", "sourire", [0.1, 0], [], 0), P, 0, { tete: [0.1 * Math.sin((T - a) * 1.4), -0.03, 0.02], mg: m(0.5), md: m(-0.5), fort: 0.2 })); return { A: [z, ...photographes(T, 6)], zz: z }; }

@@ -26,7 +26,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "vestiaire") { const co = T >= c(56); return { ...ECLAIRAGES.interieur, envI: 0.36, hemi: ["#FFF2DC", "#8A7A68", 0.8], soleil: { dir: co ? [-0.75, 0.75, 0.3] : [-0.4, 0.85, 0.6], c: "#FFE9C8", i: 1.7, ombre: 0.62, zone: 9 }, appoint: ["#FFF0E0", 0.18], lampes: [{ p: [-3.6, 5.2, -3], c: "#FFEFD0", i: 9, dd: 10 }, { p: [3.6, 5.2, 2.6], c: "#FFEFD0", i: 9, dd: 10 }] }; }
   if (ou === "vestnuit") { // toute la nuit en deux secondes : la lune tourne, puis le petit matin
     const k = k01(T, c(60) + 0.1, c(70) - 0.1), a = mel(0.75, -0.7, k), m = k01(T, c(66) + 0.1, c(70) - 0.2); const mc = (x: string, y: string) => mixC(x, y, m);
-    return { ...ECLAIRAGES.interieurNuit, envI: mel(0.2, 0.34, m), hemi: [mc("#7E90D8", "#FFD8C0"), mc("#3A3648", "#8A6A5A"), mel(0.55, 0.75, m)], soleil: { dir: [-0.72, 0.62, a], c: mc("#B8C8FF", "#FFC08A"), i: mel(1.7, 2.3, m), ombre: 0.82, zone: 10 }, appoint: [mc("#C8D4FF", "#FFE0C8"), 0.18], lampes: [{ p: [10.2, 4.0, 1.5], c: "#FFD8A0", i: 6 * (1 - 0.6 * m), dd: 8 }] };
+    return { ...ECLAIRAGES.interieurNuit, envI: mel(0.2, 0.34, m), hemi: [mc("#7E90D8", "#FFD8C0"), mc("#3A3648", "#8A6A5A"), mel(0.55, 0.75, m)], soleil: { dir: [-0.72, 0.62, a], c: mc("#B8C8FF", "#FFC08A"), i: mel(1.7, 2.3, m), ombre: 0.82, zone: 10 }, appoint: [mc("#C8D4FF", "#FFE0C8"), 0.18], lampes: [{ p: [10.2, 4.0, 1.5], c: "#FFD8A0", i: 6 * (1 - 0.6 * m), dd: 8 }, { p: [5.5, 3.0, 5.0], c: "#FFE0B4", i: 2.6 * (1 - 0.5 * m), dd: 5.5 }] };
   }
   if (ou === "rue") return avec(ECLAIRAGES.jour, T < c(214) ? [0.45, 0.8, 0.65] : [-0.35, 0.85, 0.6], { i: 2.3 });
   if (ou === "cabine") return { ...ECLAIRAGES.nuit, envI: 0.3, hemi: ["#7A8CD0", "#5A4A40", 0.62], soleil: { dir: [0.35, 0.8, 0.75], c: "#C8D4FF", i: 0.8, ombre: 0.5 }, appoint: ["#FFE8D0", 0.2], lampes: [{ p: [CABINE[0] + 0.1, 3.5, CABINE[2] + 0.45], c: "#FFE2B0", i: 7, dd: 7 }, { p: [CABINE[0] + 0.5, 2.6, CABINE[2] + 2.4], c: "#FFE8D0", i: 3.2, dd: 5 }, { p: [8.8, 5.2, 1.6], c: "#FFC878", i: 28, dd: 16 }, { p: [-7.4, 5.2, 1.6], c: "#FFC878", i: 28, dd: 16 }] };
@@ -126,7 +126,13 @@ function effetsStade(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): vo
   // la finale : la coupe qui passe, portée par des manches rouges ; puis le sacre des autres
   if (ou === "finale" && T < c(197)) {
     const p = coupePasse(d, T), M = tr(null, p, [0, PI / 2, 0.02 * Math.sin(T * 6)]); coupe(L, M, "argent", 0.62);
-    for (const s of [-1, 1]) { const a: V3 = [p[0] + 0.02, p[1] + 0.03, p[2] + s * 0.24], b: V3 = [p[0] + 0.3, p[1] - 1.35, p[2] + s * 0.5], A = tr(null, mel3(a, b, 0.55), [0, 0, 0]); void A; bx(L, [a[0], a[1], a[2] + s * 0.02], [0.2, 0.26, 0.16], "#E8B48C", "peau", undefined, null, undefined, N); tube(L, [a[0] + 0.04, a[1] - 0.06, a[2] + s * 0.04], mel3(a, b, 0.5), 0.24, "#E8B48C", "peau"); tube(L, mel3(a, b, 0.42), b, 0.34, "#C8262E", "tissu"); }
+    // deux mains qui tiennent le socle : paume dessous, quatre doigts repliés sur le côté, pouce devant ; manches rouges
+    for (const s of [-1, 1]) {
+      const h: V3 = [p[0] + 0.01, p[1] - 0.075, p[2] + s * 0.17], b: V3 = [p[0] + 0.32, p[1] - 1.35, p[2] + s * 0.5], P = "#E8B48C"; bx(L, h, [0.27, 0.14, 0.19], P, "peau", [0, 0, 0], null, undefined, N);
+      for (let i = 0; i < 4; i++) bx(L, [h[0] - 0.1 + i * 0.067, h[1] + 0.1, p[2] + s * 0.175], [0.056, 0.17, 0.07], nuance(P, 1 - 0.03 * (i % 2)), "peau", undefined, null, undefined, N);
+      bx(L, [h[0] + 0.145, h[1] + 0.075, p[2] + s * 0.1], [0.06, 0.07, 0.15], nuance(P, 0.98), "peau", [s * 0.2, 0, 0], null, undefined, N);
+      const m = mel3(h, b, 0.12), n = mel3(h, b, 0.17); tube(L, h, m, 0.15, P, "peau"); tube(L, m, n, 0.25, "#F6F4EE", "tissu"); tube(L, n, b, 0.27, "#C8262E", "tissu");
+    }
     for (let i = 0; i < 7; i++) { const u = (T * 1.6 + i * 0.37) % 1, a = i * 2.3; sp(L, [p[0] - 0.05, p[1] + 0.1 + 0.4 * alea(i * 3), p[2] + 0.22 * Math.sin(a)], [0.035, 0.035, 0.035], "#FFFFFF", "lum", undefined, null, 2.4 * Math.sin(PI * u)); }
     confettis(L, T, c(192) - 5, [8, 5, 0], [14, 10, 26], 90, ["#C8262E", "#F6F4EE"]);
   }

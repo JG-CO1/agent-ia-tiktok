@@ -19,6 +19,8 @@ const de = (c: CtxGen, id = "zidane", T = c.T) => gensBx(D(c), T).find((a) => a.
 const tete = (c: CtxGen, id = "zidane", T = c.T): V3 => point(de(c, id, T), "tete");
 /** Avancée 0..1 du dernier plan, dont la fin est le chapitre suivant. */
 const jusqua = (c: CtxGen, fin: number) => Math.min(1, Math.max(0, c.t / Math.max(0.1, fin - (c.T - c.t))));
+/** Même cadre, mais visée courte : la lumière d'appoint grandit avec la distance de visée et brûle ce qui est près de l'objectif (un filet, par exemple). */
+const court = <C extends { pos: V3; look: V3 }>(cam: C, d: number): C => { const l = Math.hypot(...cam.look.map((v, i) => v - cam.pos[i])) || 1; return { ...cam, look: mel3(cam.pos, cam.look, d / l) }; };
 /** Le tableau d'affichage : même axe, trois valeurs de cadre. */
 const tableau = (c: CtxGen, x: number, z: number, fov: number, t0: number) => { const cam = secoue(vise([x, TAB.y + 2.3 + 0.2 * c.p, TAB.z + z - 0.7 * c.p], [x * 0.12, TAB.y + 2.35, TAB.z - 0.6], fov, 0.5, 0.45), c.T, [t0], 0.05); return { cam, cine: { focus: z - 0.6, ouverture: 0.0004 } }; };
 
@@ -28,7 +30,7 @@ const ECRITS: PlanLong[] = [
   PL(L, "BDX-02", "Les gens commencent à comprendre", 3, 5, (c) => { const k = lisse(c.p); return { cam: vise([mel(20.4, 22.2, k), mel(1.9, 2.3, k), mel(-0.1, 0.45, k)], [31.6, mel(1.75, 2.7, lisse(k01(c.p, 0.35, 1))), 0.42], mel(36, 26, lisse(k01(c.p, 0.3, 1))), 0.5, 0.46), cine: { focus: mel(11.2, 9.4, k), ouverture: 0.0003 } }; }),
   PL(L, "BDX-03", "La roulette, vue du ciel", 3, 12, (c) => { const k = lisse(c.p); return { cam: vise([mel(1.9, 0.5, k), mel(7.6, 7.0, k), mel(14.0, 14.6, k)], [-0.05, 0.75, mel(8.7, 9.9, k)], 40, 0.5, 0.48), cine: { focus: 8.4, ouverture: 0.0002 } }; }),
   PL(L, "BDX-04", "Le coup franc, au millimètre", 3, 14, (c) => { const q = Q(c), k = lisse(k01(c.T, q.cf + 0.04, q.cfN + 0.12)); return { cam: secoue(vise(mel3([6.1, 1.0, 14.9 + 0.5 * c.t], [6.7 - 2.5 * k ** 4, 3.7, 33.9 + 0.4 * c.p], k), mel3([3.0, 1.6, 30], [2.9, 2.1, 40.5], k), mel(46, 50, k), 0.5, 0.48), c.T, [q.cfN], 0.08), cine: { focus: mel(5, 7, k), ouverture: 0.0003 } }; }),
-  PL(L, "BDX-06", "Les buts", 3, 19, (c) => { const q = Q(c), k = lisse(c.p); return { cam: secoue(vise([mel(-2.6, -2.2, k), 1.7, mel(45.2, 44.6, k)], [mel(-1.0, -1.3, k), 1.9, 32], mel(42, 37, k), 0.5, 0.46), c.T, [q.voN], 0.12), cine: { focus: 7, ouverture: 0.00006 } }; }),
+  PL(L, "BDX-06", "Les buts", 3, 19, (c) => { const q = Q(c), k = lisse(c.p); return { cam: secoue(court(vise([mel(-2.6, -2.2, k), 1.7, mel(45.2, 44.6, k)], [mel(-0.5, 0.3, k), 1.9, 32], mel(42, 37, k), 0.5, 0.46), 3), c.T, [q.voN], 0.05), cine: { focus: 7, ouverture: 0.00006 } }; }),
 
   // ================================================================ LE TALON
   PL(L, "TAL-01", "Devant les caméras : personne", 3, 21, (c) => { const k = lisse(c.p); return { cam: vise([mel(2.7, 2.1, k), mel(4.3, 3.5, k), mel(7.6, 7.3, k)], [mel(-0.2, 0.1, k), mel(1.0, 1.2, k), mel(-0.6, -1.4, k)], mel(54, 50, k), 0.5, 0.47), cine: { focus: mel(9.0, 9.4, k), ouverture: 0.0002 } }; }),
@@ -77,7 +79,7 @@ const ECRITS: PlanLong[] = [
   // ================================================================ MILAN, MUNICH
   PL(L, "MIL-01", "Le grand Milan", 3, 176, (c) => { const m = de(c, "mi1").p; return { cam: vise([mel(0.5, -0.4, c.p), 0.75, m[2] - mel(5.2, 4.9, c.p)], [0, 1.95, m[2]], 50, 0.5, 0.48), cine: { focus: 5, ouverture: 0.0004 } }; }),
   PL(L, "MIL-02", "Deux-zéro", 3, 181, (c) => tableau(c, 1.0, 8.9, 42, Q(c).milan2)),
-  PL(L, "MIL-03", "Au retour : un, deux, trois", 3, 186, (c) => { const q = Q(c), k = lisse(k01(c.T, q.trois[2] + 0.08, q.trois[2] + 0.85)); return { cam: secoue(vise([mel(1.7, 1.3, c.p), mel(1.9, 2.2, c.p), mel(45.7, 45.2, c.p)], mel3([0.2, 1.85, 34], [1.6, 1.95, 28], k), mel(54, 36, k), 0.5, 0.47), c.T, q.trois, 0.12), cine: { focus: mel(12, 17, k), ouverture: 0.0002 } }; }),
+  PL(L, "MIL-03", "Au retour : un, deux, trois", 3, 186, (c) => { const q = Q(c), k = lisse(k01(c.T, q.trois[2] + 0.08, q.trois[2] + 0.85)); return { cam: secoue(court(vise([mel(1.7, 1.3, c.p), mel(1.9, 2.2, c.p), mel(45.7, 45.2, c.p)], mel3([0.2, 1.85, 34], [1.6, 1.95, 28], k), mel(54, 36, k), 0.5, 0.47), 6), c.T, q.trois, 0.06), cine: { focus: mel(12, 17, k), ouverture: 0.0002 } }; }),
   PL(L, "MUN-01", "La coupe passe devant lui", 3, 192, (c) => { const z = mel(1.15, -0.9, lisse(c.p)); return { cam: vise([24.7, 2.42, z], [FA[0], 2.2, mel(0.35, -0.25, lisse(c.p))], 42, 0.5, 0.46), cine: { focus: 4.7, ouverture: 0.0004 } }; }),
   PL(L, "MUN-02", "Contre Munich", 3, 197, (c) => { const k = lisse(c.p); return { cam: vise([FB[0] + mel(1.5, 1.15, k), mel(2.5, 2.35, k), FB[2] + mel(3.7, 3.3, k)], [mel(SACRE[0] + 0.1, SACRE[0], k), 2.35, SACRE[2]], 42, 0.5, 0.46), cine: { focus: 9.8, ouverture: 0.0003 } }; }),
   PL(L, "MUN-03", "Tout le monde a vu", 3, 201, (c) => { const h = tete(c), k = lisse(c.p); return { cam: vise([h[0] - mel(2.1, 2.9, k), h[1] - mel(0.45, 0.2, k), h[2] + mel(2.3, 3.5, k)], [h[0] + mel(0.5, 1.15, k), h[1] - 0.12, h[2]], mel(42, 45, k), 0.5, 0.46), cine: { focus: mel(3.1, 4.6, k), ouverture: 0.0004 } }; }),

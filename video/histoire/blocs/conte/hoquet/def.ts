@@ -74,10 +74,10 @@ function symbole(L: ListeO, c: Ctx, cam: Cam): void {
 function deluge(L: ListeO, c: Ctx, cam: Cam): void {
   const { m, e, p } = c, u = m - e.mEff; if (u <= -1.1) return;
   if (p === "s10p2") { // ça gonfle : la marmite et la saucière débordent
-    const k = borne((u + 0.95) / 0.95), h = 0.62 * k * k; const R = 0.3 + 0.36 * k, o: V3 = [MARMITE[0], Y + 0.47, MARMITE[2]];
+    const k = borne((u + 0.95) / 0.95), h = 0.62 * k * k; const R = 0.3 + 0.27 * k, H = 0.62 * h + 0.04, o: V3 = [MARMITE[0], Y + 0.47, MARMITE[2]];
     if (k > 0.05) {
-      sp(L, o, [2 * R, 2 * h + 0.08, 2 * R], SAUCE, "lisse"); // un seul dôme qui monte comme un soufflé, bosselé de grosses bulles
-      for (let i = 0; i < 26; i++) { const a = i * 2.4, f = Math.sqrt((i + 0.5) / 26), b = (alea(i * 3) + m * 0.9) % 1, t = (0.16 + 0.16 * alea(i * 5)) * (0.5 + 0.5 * Math.sin(PI * b)) * (0.6 + 0.5 * k); sp(L, [o[0] + Math.sin(a) * R * f * 0.95, o[1] + (h + 0.04) * Math.sqrt(1 - f * f * 0.92) - 0.02, o[2] + Math.cos(a) * R * f * 0.95], [t * 1.25, t, t * 1.25], i % 4 ? SAUCE : SAUCE_CLAIR, "lisse"); }
+      sp(L, [o[0], o[1] + 0.4 * h, o[2]], [2 * R, 2 * H, 2 * R], SAUCE, "lisse"); // un seul dôme qui monte comme un soufflé, bosselé de grosses bulles
+      for (let i = 0; i < 26; i++) { const a = i * 2.4, f = Math.sqrt((i + 0.5) / 26), b = (alea(i * 3) + m * 0.9) % 1, t = (0.16 + 0.16 * alea(i * 5)) * (0.5 + 0.5 * Math.sin(PI * b)) * (0.6 + 0.5 * k); sp(L, [o[0] + Math.sin(a) * R * f * 0.95, o[1] + 0.4 * h + H * Math.sqrt(1 - f * f * 0.92) - 0.02, o[2] + Math.cos(a) * R * f * 0.95], [t * 1.25, t, t * 1.25], i % 4 ? SAUCE : SAUCE_CLAIR, "lisse"); }
       for (let i = 0; i < 12; i++) { const a = i * 0.524 + 0.2, l = 0.5 * k * (0.5 + 0.5 * alea(i * 7)); if (l > 0.06) sp(L, [o[0] + Math.sin(a) * 0.4, o[1] + 0.02 - l * 0.45, o[2] + Math.cos(a) * 0.4], [0.17, l, 0.12], SAUCE, "lisse", [0, a, 0]); }
     } if (k > 0.3) flaque(L, [MARMITE[0], Y + 0.005, MARMITE[2]], 0.95 * (k - 0.3) + 0.3, 5);
     return;
@@ -89,8 +89,8 @@ function deluge(L: ListeO, c: Ctx, cam: Cam): void {
     // pluie de sauce sur toute la salle
     const f = k01(u, 0.12, 0.45); for (let i = 0; i < 150; i++) { const g = 900 + i * 2.3, v = (alea(g) + u * (0.9 + 0.4 * alea(g * 7))) % 1, q: V3 = [(alea(g * 3) - 0.5) * 6.4, 4.7 - 4.4 * v, -5 + 9.5 * alea(g * 5)]; if (alea(g * 11) > f || Math.hypot(q[0] - cam.pos[0], q[1] - cam.pos[1], q[2] - cam.pos[2]) < 1.1) continue; const r = 0.06 + 0.07 * alea(g * 13); sp(L, q, [r, r * 1.9, r], i % 4 ? SAUCE : SAUCE_CLAIR, "lisse"); }
     // les dernières images : trois grosses gouttes s'écrasent sur l'objectif, en bas
-    [[0.14, 0.86, 0.3, 0.82], [0.8, 0.92, 0.36, 0.94], [0.48, 0.97, 0.42, 1.04]].forEach(([x, y, r, t0], i) => { const k = k01(u, t0, t0 + 0.05); if (k > 0) { const M = repereEcran(cam, 0.5, x, y, r * k, 1), o = pt(M, [0, 0, 0]), R = Math.hypot(...([0, 1, 2].map((j) => M.elements[j]) as V3)); sp(L, o, [R, R * 0.92, R * 0.14], SAUCE_CLAIR, "lisse"); // une goutte ronde, deux coulures et un reflet
-      for (const [x2, l, w] of [[-0.2, 0.75, 0.3], [0.17, 1.0, 0.24]] as Array<[number, number, number]>) sp(L, pt(M, [x2, -0.3 - 0.35 * l * borne((u - t0) / 0.3), 0]), [R * w, R * l, R * 0.12], SAUCE_CLAIR, "lisse"); sp(L, pt(M, [-0.2, 0.22, 0.08]), [R * 0.24, R * 0.15, R * 0.06], "#FFE2B8", "lisse"); void o; } });
+    [[0.14, 0.86, 0.3, 0.82], [0.8, 0.92, 0.36, 0.94], [0.48, 0.97, 0.42, 1.04]].forEach(([x, y, r, t0], i) => { const k = k01(u, t0, t0 + 0.05); if (k > 0) { const M = repereEcran(cam, 0.5, x, y, r * k, 1), o = pt(M, [0, 0, 0]), R = Math.hypot(...([0, 1, 2].map((j) => M.elements[j]) as V3)); sp(L, o, [R * 0.92, R * 1.02, R * 0.14], SAUCE_CLAIR, "lisse"); sp(L, pt(M, [-0.2, 0.24, 0.07]), [R * 0.22, R * 0.14, R * 0.05], "#FFE2B8", "lisse"); // une goutte ronde, son reflet, trois éclats autour
+      for (const [a, q, w] of [[0.7 + i, 0.72, 0.2], [2.3 + i, 0.66, 0.13], [1.5 + i, 0.86, 0.1]] as V3[]) sp(L, pt(M, [q * Math.cos(a), q * Math.sin(a), 0]), [R * w, R * w, R * 0.06], SAUCE_CLAIR, "lisse"); void o; } });
     return;
   }
   // après la vague : tout goutte encore

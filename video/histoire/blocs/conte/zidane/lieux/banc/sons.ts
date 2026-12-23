@@ -82,7 +82,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("tinte", a("REA-07") + 0.3, 0.26); S("chute", k.pied - 0.86, 0.26, { duck: 0.25 }); S("amorti", k.pied, 0.62, { duck: 0.12 }); S("semelle", k.pied + 0.34, 0.42); S("oh", a("REA-07") + 0.1, 0.24, { duck: 0.25, duree: 1.0 }); S("but", k.pied + 0.4, 0.4, { duck: 0.3, duree: 1.1 }); S("tinte", k.pied + 0.05, 0.28); S("brille", k.pied + 0.06, 0.22);
   // ------------------------------------------------------------------ Juillet 2026
   plage("amb-presse", "SEL-01", "SEL-01", 0.66);
-  flashs(a("SEL-01"), fin(d, "SEL-01")).forEach((t, i) => S(i % 2 ? "flash-2" : "flash", t, 0.44)); S("tissu", a("SEL-01") + 0.4, 0.14); suite("pas-bois", "pas-bois-2", a("SEL-01") + 0.15, 0.37, 4, 0.3); S("micro", a("SEL-01") + 1.82, 0.4);
+  flashs(a("SEL-01"), fin(d, "SEL-01")).forEach((t, i) => S(i % 2 ? "flash-2" : "flash", t, 0.44)); S("tissu", a("SEL-01") + 0.4, 0.14); suite("pas-bois", "pas-bois-2", a("SEL-01") + 0.1, 0.34, 3, 0.3); S("micro", a("SEL-01") + 1.35, 0.4); S("tissu", a("SEL-01") + 1.0, 0.16);
   plage("amb-rue", "SEL-02", "SEL-02", 0.6); S("elan", k.journaux - 0.44, 0.4); S("journaux", k.journaux, 0.62, { duck: 0.1 }); S("feuilles", k.journaux + 0.08, 0.42); S("pas-bois-2", a("SEL-02") + 0.12, 0.2); S("pas-bois", a("SEL-02") + 0.5, 0.18); S("page", k.journaux + 0.36, 0.26);
   plage("amb-presse", "SEL-03", "SEL-04", 0.5, 0.72);
   S("micro", a("SEL-03") + 0.06, 0.3); flashs(a("SEL-03"), fin(d, "SEL-04")).forEach((t, i) => S(i % 2 ? "flash-2" : "flash", t, t < a("SEL-04") ? 0.3 : 0.44)); S("feuilles", a("SEL-03") + 0.3, 0.2); S("souffle", a("SEL-03") + 0.4, 0.22); S("tissu", a("SEL-03") + 0.95, 0.16);
