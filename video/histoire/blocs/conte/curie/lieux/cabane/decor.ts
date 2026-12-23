@@ -68,7 +68,7 @@ export const HX = 8, HZ = 5.5, HM = 4.0, HF = 6.7;
 /** Chaudrons (centre au sol), établi, petite table, balance, coupelle du jour J, électromètre, caisse, seaux. */
 export const C1: V3 = [1.4, 0, -0.4], C2: V3 = [4.3, 0, -2.3], C3: V3 = [-1.0, 0, 0.9];
 export const ETABLI = { p: [-3.4, 0, -3.0] as V3, s: [4.7, 1.2, 1.1] as V3 }, PT = { p: [-4.7, 0, 1.6] as V3, s: [2.4, 1.16, 1.2] as V3 };
-export const BAL: V3 = [-5.0, 1.2, -2.95], COUPE1: V3 = [-1.9, 1.2, -2.95], ELEC: V3 = [-4.15, 1.2, -2.95], LAMPE: V3 = [-1.4, 1.2, -3.2];
+export const BAL: V3 = [-5.0, 1.2, -2.95], COUPE1: V3 = [-1.9, 1.2, -2.95], ELEC: V3 = [-4.15, 1.2, -2.95], LAMPE: V3 = [-1.2, 1.2, -2.7];
 export const CAISSE = { p: [2.9, 0, 1.9] as V3, s: [1.0, 0.48, 0.9] as V3 }, CAISSE2 = { p: [3.95, 0, 1.15] as V3, s: [0.7, 0.66, 0.6] as V3 };
 export const SEAUX: V3[] = [[-2.7, 0, 3.3], [0.5, 0, 3.7], [5.9, 0, -0.9]];
 export const PORTE = { x: HX, z0: 0.1, z1: 1.9, h: 3.2 };
@@ -153,7 +153,7 @@ function hangar(L: ListeO): void {
   rayons(L);
   // établi et ses instruments
   table(L, repere(ETABLI.p), ETABLI.s, "#8A6844", "bois", "etabli");
-  balance(L, tr(null, BAL)); fiole(L, tr(null, [-3.64, 1.2, -3.34]), "#D8B870", 0.6, 1.1); fiole(L, tr(null, [-4.62, 1.2, -3.36]), "#A8C8B8", 0.4, 0.9); fiole(L, tr(null, [-5.6, 1.2, -3.25]), "#C89A8A", 0.5, 1);
+  balance(L, tr(null, BAL)); fiole(L, tr(null, [-3.64, 1.2, -3.34]), "#D8B870", 0.6, 1.1); fiole(L, tr(null, [-5.3, 1.2, -3.4]), "#A8C8B8", 0.4, 0.9); fiole(L, tr(null, [-5.6, 1.2, -3.25]), "#C89A8A", 0.5, 1);
   bx(L, [-3.4, 0.5, -3.0], [4.2, 0.08, 0.9], "#6E5236", "bois", undefined, null, undefined, "etabli"); for (let i = 0; i < 5; i++) pechblende(L, [-5.0 + i * 0.8, 0.5, -2.95 + 0.1 * (i % 2)], 0.42, 60 + i);
   // petite table : les cailloux sont dans objets.ts (gag des patates)
   table(L, repere(PT.p), PT.s, "#9A7850", "bois", "table");

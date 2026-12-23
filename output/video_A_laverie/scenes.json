@@ -1,0 +1,468 @@
+{
+ "titre": "Mon papi a enchaîné une machine à laver… et elle tourne depuis trois ans",
+ "duree_s": 83.31,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 231,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La chaîne",
+   "debut_s": 0,
+   "fin_s": 5.29,
+   "texte": "Mon papi a enchaîné une machine à laver. Et elle tourne depuis trois ans. J'te jure.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Mon papi a enchaîné une machine à laver. Et elle tourne depuis trois ans. J'te jure.",
+     "debut_s": 0.09,
+     "fin_s": 5.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "saute",
+     "debut_s": 0,
+     "duree_s": 2.47,
+     "image": "La treize saute, papi tire sur la chaîne"
+    },
+    {
+     "id": "zoeOr",
+     "debut_s": 2.47,
+     "duree_s": 2.75,
+     "image": "Zoé, stupéfaite, éclairée d'or"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "La treize",
+   "debut_s": 5.29,
+   "fin_s": 10.06,
+   "texte": "Il tient la laverie du quartier. Y'a douze machines normales. Et y'a la treize.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Il tient la laverie du quartier. Y'a douze machines normales. Et y'a la treize.",
+     "debut_s": 5.29,
+     "fin_s": 10.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "facade",
+     "debut_s": 5.23,
+     "duree_s": 1.7,
+     "image": "La façade sous la pluie"
+    },
+    {
+     "id": "douze",
+     "debut_s": 6.93,
+     "duree_s": 1.56,
+     "image": "Douze machines normales"
+    },
+    {
+     "id": "treize",
+     "debut_s": 8.48,
+     "duree_s": 3.64,
+     "image": "Et la treize"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Pas sur elle",
+   "debut_s": 10.06,
+   "fin_s": 17.37,
+   "texte": "La treize, personne la touche. Une fois, un client a posé son panier dessus. Papi a juste dit : Pas sur elle.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "La treize, personne la touche. Une fois, un client a posé son panier dessus. Papi a juste dit :",
+     "debut_s": 10.06,
+     "fin_s": 16.03
+    },
+    {
+     "qui": "papi",
+     "texte": "Pas sur elle.",
+     "debut_s": 15.99,
+     "fin_s": 17.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "client",
+     "debut_s": 12.12,
+     "duree_s": 3.81,
+     "image": "Le panier sur la treize"
+    },
+    {
+     "id": "pasSurElle",
+     "debut_s": 15.93,
+     "duree_s": 1.38,
+     "image": "« Pas sur elle. »"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Quelqu'un",
+   "debut_s": 17.37,
+   "fin_s": 20.69,
+   "texte": "Sur « elle ». Genre… c'est quelqu'un, quoi.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Sur « elle ». Genre… c'est quelqu'un, quoi.",
+     "debut_s": 17.37,
+     "fin_s": 20.58
+    }
+   ],
+   "plans": [
+    {
+     "id": "zoeDoute",
+     "debut_s": 17.31,
+     "duree_s": 3.33,
+     "image": "Genre… c'est quelqu'un ?"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le soir",
+   "debut_s": 20.69,
+   "fin_s": 27.56,
+   "texte": "Et le soir, quand y'a plus personne, il s'assoit devant, et il lui raconte sa journée. Franchement, ça m'faisait flipper.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Et le soir, quand y'a plus personne, il s'assoit devant, et il lui raconte sa journée. Franchement, ça m'faisait flipper.",
+     "debut_s": 20.69,
+     "fin_s": 27.44
+    }
+   ],
+   "plans": [
+    {
+     "id": "soir",
+     "debut_s": 20.63,
+     "duree_s": 3.01,
+     "image": "Papi s'assoit devant elle"
+    },
+    {
+     "id": "raconte",
+     "debut_s": 23.64,
+     "duree_s": 1.45,
+     "image": "Il lui raconte sa journée"
+    },
+    {
+     "id": "epie",
+     "debut_s": 25.09,
+     "duree_s": 2.41,
+     "image": "Zoé l'épie"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La clé",
+   "debut_s": 27.56,
+   "fin_s": 33.17,
+   "texte": "Hier, j'en pouvais plus. J'ai chopé la clé dans sa veste. Clic. Et j'ai tiré.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Hier, j'en pouvais plus. J'ai chopé la clé dans sa veste. Clic. Et j'ai tiré.",
+     "debut_s": 27.56,
+     "fin_s": 32.68
+    }
+   ],
+   "plans": [
+    {
+     "id": "veste",
+     "debut_s": 27.5,
+     "duree_s": 3.04,
+     "image": "La clé dans la veste"
+    },
+    {
+     "id": "clic",
+     "debut_s": 30.54,
+     "duree_s": 1.06,
+     "image": "Clic."
+    },
+    {
+     "id": "tire",
+     "debut_s": 31.61,
+     "duree_s": 1.5,
+     "image": "Elle tire, et tout explose"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La vague",
+   "debut_s": 33.17,
+   "fin_s": 36.41,
+   "texte": "Frère… tout est sorti d'un coup.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Frère… tout est sorti d'un coup.",
+     "debut_s": 33.17,
+     "fin_s": 36.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "vague",
+     "debut_s": 33.11,
+     "duree_s": 3.24,
+     "image": "Tout est sorti d'un coup"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le silence",
+   "debut_s": 36.41,
+   "fin_s": 42.53,
+   "texte": "Papi est arrivé en courant. Il m'a même pas engueulée. Il regardait la machine. Y'avait plus un bruit.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Papi est arrivé en courant. Il m'a même pas engueulée. Il regardait la machine. Y'avait plus un bruit.",
+     "debut_s": 36.41,
+     "fin_s": 42.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "accourt",
+     "debut_s": 36.35,
+     "duree_s": 1.66,
+     "image": "Papi arrive en courant"
+    },
+    {
+     "id": "regard",
+     "debut_s": 38.01,
+     "duree_s": 2.83,
+     "image": "Il regardait la machine"
+    },
+    {
+     "id": "silence",
+     "debut_s": 40.85,
+     "duree_s": 1.63,
+     "image": "Plus un bruit"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le bouton",
+   "debut_s": 42.53,
+   "fin_s": 49.74,
+   "texte": "C'est ta mamie qui l'a lancée. Le matin où elle est partie. C'est le dernier bouton qu'elle a touché. J'ai jamais pu l'arrêter.",
+   "repliques": [
+    {
+     "qui": "papi",
+     "texte": "C'est ta mamie qui l'a lancée. Le matin où elle est partie. C'est le dernier bouton qu'elle a touché. J'ai jamais pu l'arrêter.",
+     "debut_s": 42.53,
+     "fin_s": 49.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "mamie",
+     "debut_s": 42.47,
+     "duree_s": 3.33,
+     "image": "C'est ta mamie qui l'a lancée"
+    },
+    {
+     "id": "bouton",
+     "debut_s": 45.8,
+     "duree_s": 1.91,
+     "image": "Le dernier bouton qu'elle a touché"
+    },
+    {
+     "id": "larmes",
+     "debut_s": 47.71,
+     "duree_s": 1.96,
+     "image": "J'ai jamais pu l'arrêter"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le truc rouge",
+   "debut_s": 49.74,
+   "fin_s": 55.19,
+   "texte": "J'me suis sentie trop bête. J'voulais tout refermer. Et là, au fond, j'ai vu un truc rouge.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "J'me suis sentie trop bête. J'voulais tout refermer. Et là, au fond, j'ai vu un truc rouge.",
+     "debut_s": 49.74,
+     "fin_s": 55.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "honte",
+     "debut_s": 49.68,
+     "duree_s": 2.97,
+     "image": "Trop bête"
+    },
+    {
+     "id": "fond",
+     "debut_s": 52.65,
+     "duree_s": 2.48,
+     "image": "Un truc rouge, au fond"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Le pull",
+   "debut_s": 55.19,
+   "fin_s": 59.95,
+   "texte": "Un pull. Avec mon prénom dessus. Trois ans d'machine, et même pas un trou.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Un pull. Avec mon prénom dessus. Trois ans d'machine, et même pas un trou.",
+     "debut_s": 55.19,
+     "fin_s": 59.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "pull",
+     "debut_s": 55.13,
+     "duree_s": 2.19,
+     "image": "Un pull, avec mon prénom"
+    },
+    {
+     "id": "trou",
+     "debut_s": 57.32,
+     "duree_s": 2.57,
+     "image": "Même pas un trou"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Trop grand",
+   "debut_s": 59.95,
+   "fin_s": 67.63,
+   "texte": "Elle l'avait tricoté beaucoup trop grand. J'lui disais : mais il est immense ! Et elle rigolait. T'inquiète. Elle va grandir.",
+   "repliques": [
+    {
+     "qui": "papi",
+     "texte": "Elle l'avait tricoté beaucoup trop grand. J'lui disais : mais il est immense ! Et elle rigolait. T'inquiète. Elle va grandir.",
+     "debut_s": 59.95,
+     "fin_s": 67.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "immense",
+     "debut_s": 59.89,
+     "duree_s": 4.27,
+     "image": "Mais il est immense !"
+    },
+    {
+     "id": "ombre",
+     "debut_s": 64.16,
+     "duree_s": 3.41,
+     "image": "Et elle rigolait"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Pile",
+   "debut_s": 67.63,
+   "fin_s": 71.15,
+   "texte": "J'l'ai enfilé, tout trempé. Il me va pile.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "J'l'ai enfilé, tout trempé. Il me va pile.",
+     "debut_s": 67.63,
+     "fin_s": 70.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "enfile",
+     "debut_s": 67.57,
+     "duree_s": 1.91,
+     "image": "Je l'ai enfilé, tout trempé"
+    },
+    {
+     "id": "calin",
+     "debut_s": 69.48,
+     "duree_s": 1.61,
+     "image": "Le câlin"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Sans chaîne",
+   "debut_s": 71.15,
+   "fin_s": 79.31,
+   "texte": "La treize, elle a plus d'chaîne, maintenant. Papi y lave ses chemises. Mais le soir… il lui raconte toujours sa journée. Et moi aussi.",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "La treize, elle a plus d'chaîne, maintenant. Papi y lave ses chemises. Mais le soir… il lui raconte toujours sa journée. Et moi aussi.",
+     "debut_s": 71.15,
+     "fin_s": 79.11
+    }
+   ],
+   "plans": [
+    {
+     "id": "trophee",
+     "debut_s": 71.09,
+     "duree_s": 3.61,
+     "image": "Plus de chaîne"
+    },
+    {
+     "id": "ensemble",
+     "debut_s": 74.7,
+     "duree_s": 4.55,
+     "image": "Il lui raconte toujours sa journée. Et moi aussi"
+    }
+   ]
+  },
+  {
+   "numero": 15,
+   "titre": "La question",
+   "debut_s": 79.31,
+   "fin_s": 82.29,
+   "texte": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?",
+   "repliques": [
+    {
+     "qui": "zoe",
+     "texte": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?",
+     "debut_s": 79.31,
+     "fin_s": 82.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "fin",
+     "debut_s": 79.25,
+     "duree_s": 4.04,
+     "image": "Et toi ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?"
+}

@@ -79,7 +79,7 @@ export const Statue: React.FC<{ q: PoseS; T: number }> = ({ q, T }) => {
   const eclat = M("eclat", () => new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.6, 1.8) }));
   const or = M("or", () => new THREE.MeshStandardMaterial({ color: "#C9A35A", roughness: 0.4, metalness: 0.6, emissive: "#FFB040", emissiveIntensity: 0 })) as THREE.MeshStandardMaterial;
   iris.emissiveIntensity = 0.22 + 0.35 * (q.lueur ?? 0);
-  or.emissiveIntensity = 0.12 + 1.9 * (q.lueur ?? 0);
+  or.emissiveIntensity = 0.12 + 0.75 * (q.lueur ?? 0);
   (MAIN() as MatS).reg.uOr.value = 0.32 * (q.lueur ?? 0);
   const orbite = (c: 1 | -1) => tr(r.tete, [c * OEIL[0], OEIL[1], OEIL[2]]);
   const reflet = (c: 1 | -1): M4 => { const d: V3 = [-0.3, 0.32, 0.9], l = Math.hypot(...d); return tr(orbite(c), [(d[0] / l) * R_OEIL, (d[1] / l) * R_OEIL, (d[2] / l) * R_OEIL], [0, 0, 0], 0.052); };

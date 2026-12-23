@@ -201,7 +201,7 @@ function infini(): ListeO {
 function marcel(miroir = false): ListeO {
   const L = liste();
   sol(L, 0, 2.6, 13, 8, "#8E5A36", "parquet"); tapis(L, [0.1, 0, 2.5], [2.3, 3.2], "#3E5A8A", "#D8B470");
-  mur(L, [6, 5.2], [-6, 5.2], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", cadre: "#6A4024", ouv: [{ d: 4.75, l: 1.6, h: 3.4 }], soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); if (!miroir) mur(L, [-5.2, 0], [6, 0], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); mur(L, [-5.2, 5.2], [-5.2, 0], 5, { c: "#B8945A", k: "papier" }); mur(L, [6, 0], [6, 5.2], 5, { c: "#B8945A", k: "papier" });
+  mur(L, [6, 5.2], [-6, 5.2], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", cadre: "#6A4024", ouv: [{ d: 4.6, l: 1.9, h: 3.4 }], soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); if (!miroir) mur(L, [-5.2, 0], [6, 0], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); mur(L, [-5.2, 5.2], [-5.2, 0], 5, { c: "#B8945A", k: "papier" }); mur(L, [6, 0], [6, 5.2], 5, { c: "#B8945A", k: "papier" });
   bx(L, [0.45, 1.6, 9.2], [9, 6, 0.1], "#F2C88A", "lum", undefined, null, 0.7, false); sol(L, 0.45, 7.2, 9, 4, "#C8A47A", "carrelage");
   // meuble d'entrée où grimpe le chaton, patères, chapeau, pendule, photos
   bx(L, [-1.25, 0.68, 0.6], [1.5, 1.24, 0.66], "#6A3E22", "bois", undefined, null, undefined, "meuble"); bx(L, [-1.25, 1.33, 0.6], [1.62, 0.07, 0.76], "#8A5630", "bois", undefined, null, undefined, "meuble");

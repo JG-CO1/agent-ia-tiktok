@@ -1,0 +1,258 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "laverie",
+  "episode": "laverie-treize",
+  "id": "laverie-treize",
+  "titre": "MON PAPI A ENCHAÎNÉ UNE MACHINE À LAVER… ET ELLE TOURNE DEPUIS TROIS ANS",
+  "publication": {
+    "titre": "Mon papi a enchaîné une machine à laver… et elle tourne depuis trois ans",
+    "bio": [
+      "Mon papi a enchaîné une machine à laver, et elle tourne depuis trois ans sans s'arrêter.",
+      "Hier soir j'ai chopé la clé, j'ai ouvert… et j'ai compris pourquoi il lui parlait tous les soirs."
+    ],
+    "question": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?",
+    "rappel": "Règle n°21 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papi",
+      "#Mamie",
+      "#Laverie",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon papi a enchaîné une machine à laver.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai ouvert la machine interdite. Elle tournait depuis trois ans."
+    },
+    {
+      "texte": "T'as déjà vu une machine à laver avec un cadenas ?"
+    },
+    {
+      "texte": "Si tu touches à la machine treize, mon papi pleure."
+    },
+    {
+      "texte": "Frère, mon papi parle à une machine à laver."
+    }
+  ],
+  "twist": "Papi tient la laverie du quartier : douze machines normales, et la TREIZE, enchaînée, qui tourne depuis trois ans et à qui il raconte sa journée. Zoé (13 ans, narratrice) vole la clé et ouvre : un raz-de-marée de mousse et de gouttes, puis le silence. C'est mamie qui l'avait lancée le matin où elle est partie : le dernier bouton qu'elle a touché ; il n'a jamais pu l'arrêter. Au fond du tambour : un PULL ROUGE tricoté pour Zoé, « beaucoup trop grand », avec son prénom. « T'inquiète. Elle va grandir. » Zoé l'enfile trempé : il lui va pile. La treize n'a plus de chaîne, mais papi lui raconte toujours sa journée, et Zoé aussi. Grand-parents, pas de mère.",
+  "cloture": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "papi",
+    "machine",
+    "treize",
+    "pull",
+    "mamie",
+    "rouge",
+    "pile",
+    "grandir"
+  ],
+  "mots_rouges": [
+    "enchaîné",
+    "cadenas",
+    "personne",
+    "flipper",
+    "partie",
+    "arrêter"
+  ],
+  "voix_persos": {
+    "zoe": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.08,
+      "stabilite": 0.4,
+      "style": 0.45
+    },
+    "papi": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.0,
+      "stabilite": 0.42,
+      "style": 0.4
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.13,
+  "scenes": [
+    {
+      "titre": "La chaîne",
+      "texte": "Mon papi a enchaîné une machine à laver. Et elle tourne depuis trois ans. J'te jure.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Mon papi a enchaîné une machine à laver. Et elle tourne depuis trois ans. J'te jure.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "La treize",
+      "texte": "Il tient la laverie du quartier. Y'a douze machines normales. Et y'a la treize.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Il tient la laverie du quartier. Y'a douze machines normales. Et y'a la treize.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Pas sur elle",
+      "texte": "La treize, personne la touche. Une fois, un client a posé son panier dessus. Papi a juste dit : Pas sur elle.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "La treize, personne la touche. Une fois, un client a posé son panier dessus. Papi a juste dit :",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "papi",
+          "texte": "Pas sur elle.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Quelqu'un",
+      "texte": "Sur « elle ». Genre… c'est quelqu'un, quoi.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Sur « elle ». Genre… c'est quelqu'un, quoi.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le soir",
+      "texte": "Et le soir, quand y'a plus personne, il s'assoit devant, et il lui raconte sa journée. Franchement, ça m'faisait flipper.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Et le soir, quand y'a plus personne, il s'assoit devant, et il lui raconte sa journée. Franchement, ça m'faisait flipper.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La clé",
+      "texte": "Hier, j'en pouvais plus. J'ai chopé la clé dans sa veste. Clic. Et j'ai tiré.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Hier, j'en pouvais plus. J'ai chopé la clé dans sa veste. Clic. Et j'ai tiré.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La vague",
+      "texte": "Frère… tout est sorti d'un coup.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Frère… tout est sorti d'un coup.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le silence",
+      "texte": "Papi est arrivé en courant. Il m'a même pas engueulée. Il regardait la machine. Y'avait plus un bruit.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Papi est arrivé en courant. Il m'a même pas engueulée. Il regardait la machine. Y'avait plus un bruit.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le bouton",
+      "texte": "C'est ta mamie qui l'a lancée. Le matin où elle est partie. C'est le dernier bouton qu'elle a touché. J'ai jamais pu l'arrêter.",
+      "repliques": [
+        {
+          "qui": "papi",
+          "texte": "C'est ta mamie qui l'a lancée. Le matin où elle est partie. C'est le dernier bouton qu'elle a touché. J'ai jamais pu l'arrêter.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le truc rouge",
+      "texte": "J'me suis sentie trop bête. J'voulais tout refermer. Et là, au fond, j'ai vu un truc rouge.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "J'me suis sentie trop bête. J'voulais tout refermer. Et là, au fond, j'ai vu un truc rouge.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le pull",
+      "texte": "Un pull. Avec mon prénom dessus. Trois ans d'machine, et même pas un trou.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Un pull. Avec mon prénom dessus. Trois ans d'machine, et même pas un trou.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Trop grand",
+      "texte": "Elle l'avait tricoté beaucoup trop grand. J'lui disais : mais il est immense ! Et elle rigolait. T'inquiète. Elle va grandir.",
+      "repliques": [
+        {
+          "qui": "papi",
+          "texte": "Elle l'avait tricoté beaucoup trop grand. J'lui disais : mais il est immense ! Et elle rigolait. T'inquiète. Elle va grandir.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Pile",
+      "texte": "J'l'ai enfilé, tout trempé. Il me va pile.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "J'l'ai enfilé, tout trempé. Il me va pile.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Sans chaîne",
+      "texte": "La treize, elle a plus d'chaîne, maintenant. Papi y lave ses chemises. Mais le soir… il lui raconte toujours sa journée. Et moi aussi.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "La treize, elle a plus d'chaîne, maintenant. Papi y lave ses chemises. Mais le soir… il lui raconte toujours sa journée. Et moi aussi.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Et toi, c'est quoi l'objet que t'as jamais pu jeter ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

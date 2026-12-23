@@ -19,7 +19,7 @@ export const texTicket = (n = 0): THREE.CanvasTexture =>
   });
 /** Encre du tampon, sur le front. */
 export const texTampon = (): THREE.CanvasTexture =>
-  texture("ga-tam", 640, 260, (c) => { c.clearRect(0, 0, 640, 260); c.strokeStyle = "#D0142A"; c.lineWidth = 20; rr(c, 16, 16, 608, 228, 30); c.stroke(); ecrire(c, "HORS", 320, 80, 540, 104, "#D0142A"); ecrire(c, "GARANTIE", 320, 176, 560, 112, "#D0142A"); c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(0,0,0,${0.25 + 0.4 * al(i)})`; c.beginPath(); c.arc(640 * al(i * 3), 260 * al(i * 7), 2 + 5 * al(i * 5), 0, 7); c.fill(); } c.globalCompositeOperation = "source-over"; });
+  texture("ga-tam", 640, 260, (c) => { c.clearRect(0, 0, 640, 260); c.strokeStyle = "#D0142A"; c.lineWidth = 20; rr(c, 16, 16, 608, 228, 30); c.stroke(); ecrire(c, "HORS", 320, 80, 540, 104, "#D0142A"); ecrire(c, "GARANTIE", 320, 176, 560, 112, "#D0142A"); c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(0,0,0,${0.25 + 0.4 * al(i)})`; c.beginPath(); c.arc(640 * al(i * 3), 260 * al(i * 7), 2 + 5 * al(i * 5), 0, 7); c.fill(); } c.globalCompositeOperation = "destination-over"; c.fillStyle = "#FFF3DC"; rr(c, 6, 6, 628, 248, 36); c.fill(); c.globalCompositeOperation = "source-over"; });
 /** Grosse étiquette de promotion en éclat. */
 export const texPromo = (txt: string, fond = "#FFD91E", encre = "#D0142A"): THREE.CanvasTexture =>
   texture(`ga-pro|${txt}|${fond}`, 768, 480, (c) => {

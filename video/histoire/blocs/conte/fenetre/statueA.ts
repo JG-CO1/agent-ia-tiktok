@@ -115,7 +115,7 @@ export function statueA(d: Donnees, T: number): PoseS | null {
     case "part": { const k = k01(T, e.statue - 0.75, e.statue + 0.35); return k <= 0 ? null : oeilFenetre(T, FEN_MA, [0.1, 1.9, 2.6], { flotte: [-1.7 * (1 - k), 0.5 * (1 - k), 0], grand: 0.1, sourire: 0.8, paup: 0.16 + 0.12 * k01(T, e.statue + 0.2, e.statue + 0.8), lueur: 0.6 }); }
     case "regarde": {
       const k = k01(T, e.sourit, e.sourit + 0.8), q: PoseS = { ...REPOS, p: [1.7, -2.6, MAMIE.z + 0.2], ry: PI / 2 - 0.3, lean: 0.6, tete: [0, 0, 0.06 * k], paup: 0.2 + 0.12 * k + 0.7 * cligne(T, e.dedans + 0.25, 0.45), sourire: 0.15 + 0.85 * k, lueur: 0.45 + 0.3 * k, mg: { ...brasOuverts(1, 0.1), p: [1.5, 0.9, 2.0] }, md: { ...brasOuverts(-1, 0.1), p: [-1.5, 0.9, 2.0] } };
-      return vie(T, regardeS(q, [FAC - 0.4, 2.4, MAMIE.z + 0.6], 0.55, 1));
+      return vie(T, regardeS(q, [FAC - 0.4, 2.4, MAMIE.z + 0.6], 0.3, 1));
     }
     case "abonne": { const u = T - e.c.abonne, q: PoseS = { ...REPOS, p: [SOCLE[0], H_SOCLE, SOCLE[2] + 0.1], mg: brasOuverts(1, mel(0.5, 0.95, k01(u, 0, 1.4))), md: brasOuverts(-1, mel(0.5, 0.95, k01(u, 0, 1.4))), paup: 0.14 + 0.7 * cligne(u, 1.9, 0.45), sourire: 0.95, lueur: 0.9 }; return vie(T, regardeS(q, [0.4, 1.8, 7], 0.6)); }
     default: return null;

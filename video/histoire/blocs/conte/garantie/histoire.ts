@@ -102,7 +102,7 @@ export const K9: V3 = [1.75, 0, 3.3];
 // ------------------------------------------------------------------ Chambre : tête du lit vers −z
 export const LIT_H = 0.72;
 export const PARF8: V3 = [0.02, 0, 1.75];
-export const PARF8B: V3 = [1.75, 0, -0.9];
+export const PARF8B: V3 = [1.74, 0, -1.75];
 export const MERE8: V3 = [0, 0, -2.0];
 // ------------------------------------------------------------------ Caddie (avant vers +z local)
 export const FOND = 0.66;

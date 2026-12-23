@@ -37,7 +37,7 @@ const postureDe = (p: Pose): ActeurM["posture"] => ((p.jg?.[0] ?? 0) < -0.95 && 
 const cil = (T: number, g: number) => (T * 0.34 + g * 0.37) % 1 < 0.035;
 const vis = (T: number, g: number, f: Face): Face => (cil(T, g) && f.yeux !== "ferme" && f.yeux !== "joie" ? { ...f, yeux: "ferme" } : f);
 /** Téléphone dans la main droite, écran vers le visage. */
-const telephone = (L: ListeO, sq: SqP): void => { const M = tr(paume(sq, "d", [0.02, -0.08, 0.12]), [0, 0, 0], [-0.55, 0, 0]); bx(L, [0, 0, 0], [0.34, 0.62, 0.05], "#23262E", "lisse", undefined, M, undefined, false); bx(L, [0, 0, -0.03], [0.29, 0.55, 0.012], "#BFE4FF", "lum", undefined, M, 1.5, false); pq(L, [0, 0, 0.03], [0.29, 0.55], texTel(), { M, brut: 1.2 }); };
+const telephone = (L: ListeO, sq: SqP): void => { const M = tr(paume(sq, "d", [0.02, -0.08, 0.12]), [0, 0, 0], [-0.55, 0, 0]); bx(L, [0, 0, 0], [0.34, 0.62, 0.05], "#23262E", "lisse", undefined, M, undefined, false); bx(L, [0, 0, -0.03], [0.29, 0.55, 0.012], "#BFE4FF", "lum", undefined, M, 0.6, false); pq(L, [0, 0, 0.03], [0.29, 0.55], texTel(), { M, brut: 1.2 }); };
 type OptN = { ouv?: number; pliG?: number; pliD?: number; tel?: boolean; bottes?: boolean; neige?: number; etat?: ActeurM["etat"]; rx?: number; plus?: (L: ListeO, sq: SqP, T: number) => void };
 const etoile = (L: ListeO, M: ReturnType<typeof tr>, p: V3, e: number, r = 0) => { for (const a of [0, PI / 4]) bx(L, p, [e, e, 0.016], "#FFE48A", "mat", [0, r, a], M, undefined, false); };
 /** Nino, 12 ans : pyjama bleu à étoiles jaunes, bottes de pluie jaunes trop grandes dehors, chaussettes dedans. */
@@ -83,7 +83,7 @@ function auLit(d: Donnees, T: number, tourne: number, face: Face, tel = true, ou
 const J = {
   suit: (d: Donnees) => trajet([[-1.7, -6.5], [-1.35, -1.2], [-1.05, 3.9]], E(d).c.suit - 0.5, 4.2, { ryFin: 0.12, arrivee: E(d).ouais - 0.12 }),
   maisons: (d: Donnees) => trajet([[-2.7, -37], [-3.0, -28], [-3.0, -20]], E(d).c.maisons - 0.3, 4.6),
-  courant: (d: Donnees) => trajet([[5.0, 5.15], [3.4, 4.75], [CHAISE_N[0] + 0.1, CHAISE_N[2] + 0.98]], E(d).c.courant - 0.2, 4, { ryFin: -PI / 2 - 0.2, arrivee: E(d).assis - 0.4 }),
+  courant: (d: Donnees) => trajet([[5.5, 5.15], [3.7, 5.12], [CHAISE_N[0] + 0.1, CHAISE_N[2] + 0.98]], E(d).c.courant + 0.19, 4, { ryFin: -PI / 2 - 0.2, arrivee: E(d).assis - 0.4 }),
 };
 /** Assis en face de mamie, sur la chaise au coussin orange. */
 const N_ASSIS: V3 = [CHAISE_N[0] - 0.02, 0, CHAISE_N[2]], H_CH = 0.62;
@@ -132,7 +132,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     }
     case "verre": { // elle a l'habitude : elle rattrape le verre d'un doigt, sans le regarder
       const k = k01(T, e.vibre + 0.35, e.vibre + 0.75), v = [0, 1, 2].map((i) => glisseVerre(d, T)[i]) as V3;
-      return [mamieTable(T, [mel(-0.1, 0.02, k), mel(0.12, -0.02, k01(T, e.vibre + 0.05, e.vibre + 0.35)) + 0.012 * Math.sin(T * 50) * tremble(d, T), 0], F("grand", "inquiet", k > 0.6 ? "pince" : "o", [mel(0.5, -0.1, k), mel(0.5, -0.4, k)]), { ry: -0.4, g: mv([-0.34, TABLE[1] + 0.12, 2.35], [v[0] - 0.32, v[1] + 0.18, v[2] - 0.02], k), pliG: mel(0.25, 0.1, k) })];
+      return [mamieTable(T, [mel(-0.1, 0.02, k), mel(0.12, -0.02, k01(T, e.vibre + 0.05, e.vibre + 0.35)) + 0.012 * Math.sin(T * 50) * tremble(d, T), 0], F("grand", "inquiet", k > 0.6 ? "pince" : "o", [mel(0.5, -0.1, k), mel(0.5, -0.4, k)]), { ry: -0.4, g: mv([-0.34, TABLE[1] + 0.17, 2.35], [v[0] - 0.32, v[1] + 0.18, v[2] - 0.02], k), pliG: mel(0.25, 0.1, k) })];
     }
     case "traces": {
       const a = k01(T, e.assied, e.assied + 0.35), debt: V3 = [0.1, FOND_TRACE, 1.9], b = bond(T, e.assied - 0.05, 0.12), ry = 0.1, ech = ECH.nino, bain = k01(T, e.bain, e.bain + 0.3), regB = fen(T, e.c.traces + 0.3, e.c.traces + 0.6, e.assied - 0.2, e.assied);
@@ -142,7 +142,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     }
     case "place": { // trois passants, pas un regard
       const R: ActeurM[] = [], pr = (i: number, x0: number, x1: number, z: number, st: Style, ech: number, tel: boolean, dt = 0) => { const m = suit(trajet([[x0, z], [x1, z + 0.1]], e.c.place - 1 + dt, 1.9), T, ech, undefined, { g: i }), po = tel ? saisir(m.p, m.ry, ech, { ...m.pose, tete: [0, 0.4, 0] }, { d: loc(m.p, m.ry, ech, [-0.1, 1.6, 0.55]) }) : { ...m.pose, tete: [i % 2 ? -0.5 : 0.35, 0.05, 0] as [number, number, number] }; R.push(autre(`pas${i}`, st, ech, m.p, m.ry, po, tel ? F("bas", "plat", "ferme") : vis(T, i, F("normal", "plat", "ferme", [0.2, 0.1])), { figurant: true }, tel ? telephone : undefined)); };
-      pr(0, -5.2, 6, 3.2, VOIS[4], 0.97, true); pr(1, 5.4, -6, 1.6, VOIS[6], 1.02, false, 0.1); pr(2, -7.6, 5, 0.1, VOIS[5], 0.72, true, 0.2);
+      pr(0, -5.2, 6, 3.4, VOIS[4], 0.97, true); pr(1, 5.4, -6, 1.6, VOIS[6], 1.02, false, 0.1); pr(2, -7.6, 5, 0.1, VOIS[5], 0.72, true, 0.2);
       return R;
     }
     case "suit": {
@@ -151,8 +151,8 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       return [nino(T, m.p, m.ry, pose, q > 0.4 ? F("normal", "haut", "pince", [0.05, 0]) : F("grand", "haut", "sourire", [0.6, -0.5]), { bottes: true, neige: 0.7 })];
     }
     case "maisons": { const m = suit(J.maisons(d), T, ECH.nino, undefined, { amp: 1.1 }); return [nino(T, m.p, m.ry, { ...m.pose, tete: [0.35, -0.4, 0] }, F("grand", "haut", "sourire", [0.5, -0.5]), { bottes: true, neige: 0.7 })]; }
-    case "rene": { const p: V3 = [-2.0, 0, RENE.z + 4.4], ry = -1.75; return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [0.35, -0.4, 0] }, 0.3), F("grand", "haut", "o", [0.2, -0.5]), { bottes: true, neige: 0.8 })]; }
-    case "boulanger": { const p: V3 = [-1.3, 0, BOUL.z + 4.6], ry = -1.7; return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [0.4, -0.4, 0], bg: [-0.4, 0.4, -1.3], bd: [-0.4, 0.4, -1.3] }, 0.9), F("grand", "haut", "sourire", [0.4, -0.5]), { bottes: true, neige: 0.9 })]; }
+    case "rene": { const p: V3 = [-2.0, 0, RENE.z + 4.4], ry = -1.2; return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [0.35, -0.4, 0] }, 0.3), F("grand", "haut", "o", [0.2, -0.5]), { bottes: true, neige: 0.8 })]; }
+    case "boulanger": { const p: V3 = [-1.3, 0, BOUL.z + 4.6], ry = -1.15; return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [0.4, -0.4, 0], bg: [-0.4, 0.4, -1.3], bd: [-0.4, 0.4, -1.3] }, 0.9), F("grand", "haut", "sourire", [0.4, -0.5]), { bottes: true, neige: 0.9 })]; }
     case "lampe": {
       const p: V3 = [0, 0, -0.12], k = k01(T, e.or + 0.02, e.or + 0.5), h = k01(T, e.or + 0.25, e.or + 0.85), base = { ...assisSur(T, ASSISE(0.98), ECH.rene, 0.2), torse: mel(0.2, 0.02, h), tete: [mel(0.05, -0.12, h), mel(0.46, -0.3, h), mel(0.06, 0, h)] as [number, number, number] };
       const po = saisir(p, 0, ECH.rene, base, { g: [-0.0 + 0.5, 1.28, 0.62], d: [-0.46, 1.28, 0.6] }, 1);
@@ -163,7 +163,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [mel(Math.max(t0[0], -0.8), 0.3, k), mel(-0.05, 0.02, k), 0], bg: [-0.5, 0.15, -1.4], bd: [-0.5, 0.15, -1.4] }, 0.3, 0.25), k > 0.5 ? F("grand", "inquiet", "o", [0.15, 0]) : F("grand", "doux", "ferme", [-0.5, -0.1]), { bottes: true, neige: 1 })];
     }
     case "chez": {
-      const p: V3 = [2.5, 0, 25.6], k = k01(T, e.sauf + 0.12, e.sauf + 0.75), ry = 0.25 + 0.95 * k, po = tient(T, p, ry, ECH.nino, { tete: [mel(0.0, 0.3, k), mel(0.05, -0.36, k), 0], bg: [-0.2, 0.18, -0.35], bd: [-0.2, 0.18, -0.35] }, 0.4, 0.15);
+      const p: V3 = [2.5, 0, 25.6], k = k01(T, e.sauf + 0.12, e.sauf + 0.75), ry = 0.2 + 0.36 * k, po = tient(T, p, ry, ECH.nino, { tete: [mel(0.0, 0.3, k), mel(0.05, -0.36, k), 0], bg: [-0.2, 0.18, -0.35], bd: [-0.2, 0.18, -0.35] }, 0.4, 0.15);
       return [nino(T, p, ry, po, k < 0.25 ? F("normal", "inquiet", "pince", [-0.6 * k01(T, e.sauf, e.sauf + 0.12), 0]) : F("grand", "triste", "o", [0.5, -0.5]), { bottes: true, neige: 1 })];
     }
     case "dehors": case "assiettes": {
@@ -171,7 +171,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const po = saisir(p, 0, ECH.nino, tient(T, p, 0, ECH.nino, { torse: 0.02, tete: [mel(-0.5, -0.12, a), 0.08, 0] }, 0.3), { g: [p[0] + 0.52, 2.2, -0.24], d: [p[0] - 0.52, 2.2, -0.24] }, a);
       if (s === "dehors" ? a > 0.02 : true) R.push(nino(T, p, 0, po, s === "assiettes" || vu > 0.5 ? F("grand", "triste", "ferme", [-0.4, 0.3], [], 1) : F("grand", "haut", "ferme", [-0.3, 0.1]), { pliG: 0.02, pliD: 0.02, neige: 1, etat: { touche: PROCHES, enLair: a < 1 } }));
       if (s === "dehors") { const so = fen(T, e.c.dehors + 0.9, e.c.dehors + 1.3, e.c.dehors + 1.9, e.c.dehors + 2.4); R.push(mamieTable(T, [-0.52, 0.16 + 0.16 * so, 0.04], vis(T, 3, F("normal", "triste", "ferme", [0.4, 0.2])), { ry: -0.42, torse: 0.03 + 0.05 * so })); }
-      else { const k = fen(T, e.c.assiettes + 0.25, e.c.assiettes + 0.7, e.c.assiettes + 1.3, e.c.assiettes + 1.7), q: V3 = [TABLE[0] + 0.3, TABLE[1] + 0.16, TABLE[2] - 0.1]; R.push(mamieTable(T, [0.0, 0.3, 0.05], F("bas", "triste", "doux", [0, 0.4]), { torse: 0.22 * k, g: mv([-0.3, TABLE[1] + 0.12, 2.3], [q[0] - 0.3, q[1] + 0.02, q[2] - 0.1], k) })); }
+      else { const k = fen(T, e.c.assiettes + 0.25, e.c.assiettes + 0.7, e.c.assiettes + 1.3, e.c.assiettes + 1.7), q: V3 = [TABLE[0] + 0.3, TABLE[1] + 0.16, TABLE[2] - 0.1]; R.push(mamieTable(T, [-0.72, 0.1 + 0.06 * k, 0.06], F("normal", "triste", "doux", [-0.35, 0.45]), { torse: 0.22 * k, g: mv([-0.3, TABLE[1] + 0.12, 2.3], [q[0] - 0.3, q[1] + 0.02, q[2] - 0.1], k) })); }
       return R;
     }
     case "seule": {
@@ -180,7 +180,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     }
     case "courant": {
       const m = suit(J.courant(d), T, ECH.nino, undefined, { amp: 1.2 }), a = k01(T, e.assis - 0.3, e.assis + 0.06), sur = Math.max(0, sursaut(T, e.ouvre + 0.12, 9, 0.18)), vN = regarde(MP, M_RY, ECH.mamie, [m.p[0], 1.7, m.p[2]], 1), oh = k01(T, e.ouvre + 0.1, e.ouvre + 0.35), R: ActeurM[] = [];
-      if (a <= 0) R.push(nino(T, m.p, m.ry, { ...m.pose, tete: [-0.1, 0, 0] }, F("grand", "inquiet", "o", [0, 0]), { neige: 1 }));
+      if (a <= 0) R.push(nino(T, m.p, m.ry, { ...m.pose, tete: [0.55, -0.02, 0] }, F("grand", "inquiet", "o", [0.1, 0]), { neige: 1 }));
       else { const p0 = m.p, p = mv(p0, N_ASSIS, a), ry = mel(-PI / 2 - 0.2, -PI / 2, a), po = mixP(tient(T, p0, m.ry, ECH.nino), surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { torse: 0.05 }), 0.3, 0.66), a), sf = k01(T, e.assis + 0.2, e.assis + 0.5); R.push(nino(T, [p[0], 0.16 * Math.sin(PI * a), p[2]], ry, { ...po, tete: [0.42 * a, 0.02, 0], torse: (po.torse ?? 0) + 0.05 * Math.sin(T * 9) * a }, sf > 0.5 ? F("normal", "triste", "doux", [0.1, 0]) : F("grand", "inquiet", "o", [0, 0]), { neige: 1, etat: { enLair: a < 1, touche: PROCHES } })); }
       R.push(mamieTable(T, [mel(0.0, mel(vN[0], -0.42, a), oh), mel(0.28, -0.02, oh) - 0.12 * sur, 0], oh < 0.5 ? F("bas", "triste", "ferme", [0, 0.4]) : a > 0.7 ? F("normal", "inquiet", "doux", [0, 0]) : F("grand", "haut", "o", [0.2, 0]), { torse: -0.1 * sur, d: mv([-0.62, TABLE[1] + 0.12, 2.86], loc(MP, M_RY, ECH.mamie, [-0.12, 1.42, 0.4]), oh * (1 - 0.8 * a)), pliD: 0.1 }));
       return R;
@@ -203,9 +203,9 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "abonne": { // ceux qui mangeaient seuls : ensemble, au pied de la statue
       const z = 9.6, R: ActeurM[] = [], P = (id: string, st: Style, ech: number, x: number, dz: number, ry: number, f: Face, haut: Haut): void => { const p: V3 = [x, 0, z + dz]; R.push(autre(id, st, ech, p, ry, tient(T, p, ry, ech, haut, x), vis(T, x, f), { etat: { touche: PROCHES } })); };
       const lv = (g: number): number => -2.55 + 0.16 * Math.sin(T * 6 + g);
-      P("rene", RENE_S, ECH.rene, -1.5, -0.9, 0.3, F("joie", "doux", "sourire", [0, 0], RI(["rides", "moustache"])), { bd: [lv(2), 0.2, -0.2], tete: [0.1, -0.08, 0] });
-      P("dame", DAME_S, ECH.dame, 1.62, -0.7, -0.3, F("joie", "doux", "sourire", [0, 0], RI(["cils", "joues"])), { bg: [lv(1), 0.2, -0.2], tete: [-0.1, -0.05, 0] });
-      P("boul", BOUL_S, ECH.boul, 0.32, -1.7, -0.05, F("joie", "doux", "rire", [0, 0], RI(["joues"])), {});
+      P("rene", RENE_S, ECH.rene, -1.2, -1.25, 0.3, F("joie", "doux", "sourire", [0, 0], RI(["rides", "moustache"])), { bd: [lv(2), 0.2, -0.2], tete: [0.1, -0.08, 0] });
+      P("dame", DAME_S, ECH.dame, 1.42, -1.0, -0.3, F("joie", "doux", "sourire", [0, 0], RI(["cils", "joues"])), { bg: [lv(1), 0.2, -0.2], tete: [-0.1, -0.05, 0] });
+      P("boul", BOUL_S, ECH.boul, 0.12, -2.0, -0.05, F("joie", "doux", "rire", [0, 0], RI(["joues"])), {});
       { const p: V3 = [-0.5, 0, z - 0.1]; R.push(mamie(T, p, 0.12, tient(T, p, 0.12, ECH.mamie, { tete: [0.12, -0.04, 0] }, 0.6), F("joie", "doux", "sourire", [0, 0]), { etat: { touche: PROCHES } })); }
       { const p: V3 = [0.55, 0, z + 0.5], b = bond(T, e.c.abonne + 0.5, 0.24), q: V3 = [p[0], b.y, p[2]]; R.push(nino(T, q, -0.05, b.enLair ? { ...tient(T, q, -0.05, ECH.nino), bg: [-2.8, 0.1, -0.1] } : plante(q, -0.05, ECH.nino, { ...tient(T, q, -0.05, ECH.nino), y: -0.015 - b.plie, bg: [mel(-0.4, -2.75, k01(T, e.c.abonne + 0.4, e.c.abonne + 0.6)), 0.1, -0.3], bd: [-0.3, 0.15, -0.5] }), F("joie", "haut", "rire", [0, 0]), { bottes: true, neige: 0.6, etat: { enLair: b.enLair, touche: PROCHES } })); }
       return R;

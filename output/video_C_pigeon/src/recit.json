@@ -1,0 +1,296 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "pigeon",
+  "episode": "humour-pigeon",
+  "id": "humour-pigeon",
+  "titre": "DANS MA VILLE, TOUT LE MONDE A UN PIGEON SUR LA TÊTE… SAUF MOI 🐦😂",
+  "publication": {
+    "titre": "Dans ma ville, tout le monde a un pigeon sur la tête… sauf moi 🐦😂",
+    "bio": [
+      "Dans ma ville, tout le monde a un pigeon sur la tête, et c'est lui qui décide de tout.",
+      "Moi, j'en ai pas. Alors j'en ai acheté un, trois cents balles… et il a fait « coin »."
+    ],
+    "question": "Et toi, frérot, c'est quoi ta pire arnaque ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Pigeon",
+      "#Arnaque",
+      "#Frerot",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Wesh… pourquoi vous avez tous un pigeon sur la tête ?!",
+      "gardee": true
+    },
+    {
+      "texte": "Frérot, ton pigeon, il me regarde mal."
+    },
+    {
+      "texte": "J'me suis fait larguer par un pigeon. J'te jure."
+    },
+    {
+      "texte": "J'suis le seul d'la ville sans pigeon. C'est chaud."
+    },
+    {
+      "texte": "La boulangère, elle demande à son pigeon avant d'me servir."
+    }
+  ],
+  "twist": "Tout le monde a un pigeon sur la tête depuis la naissance, et c'est le pigeon qui décide de TOUT. Enzo (héros masculin) n'a que des cheveux. La boulangère demande à son pigeon : « Il dit qu't'as une tête à biscottes. » Le patron : « Ton pigeon, il a quel diplôme ? » Inès : « Jean-Claude, il te sent pas. » Enzo achète un « pigeon d'luxe, première main, jamais posé » à trois cents balles : il devient quelqu'un… et l'oiseau fait COIN. C'est un canard ; panique, tous les pigeons s'envolent dans une explosion de plumes. « Trois cents balles pour un canard… donc le pigeon, c'est moi. » Dernière image : Enzo perché sur la tête d'un géant : « Rou. » Aucun humour d'autorité, aucune moquerie d'un groupe.",
+  "cloture": "Et toi, frérot, c'est quoi ta pire arnaque ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "pigeon",
+    "TOUT",
+    "Inès",
+    "canard",
+    "CANARD",
+    "coin",
+    "luxe"
+  ],
+  "mots_rouges": [
+    "non",
+    "chaud",
+    "Trois",
+    "cents",
+    "balles",
+    "arnaque"
+  ],
+  "voix_persos": {
+    "enzo": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.62
+    },
+    "ines": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "boulangere": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "patron": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.12,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "vendeur": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.12,
+      "stabilite": 0.35,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.1,
+  "scenes": [
+    {
+      "titre": "Le pigeon",
+      "texte": "Wesh… pourquoi vous avez tous un pigeon sur la tête ?! Bah… pourquoi toi, t'en as PAS ?",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Wesh… pourquoi vous avez tous un pigeon sur la tête ?!",
+          "pause_avant": 0.05
+        },
+        {
+          "qui": "ines",
+          "texte": "Bah… pourquoi toi, t'en as PAS ?",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Que des cheveux",
+      "texte": "Dans ma ville, tout le monde a un pigeon sur la tête. Et c'est lui qui décide de TOUT. Moi, j'ai rien. J'ai juste des ch'veux.",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Dans ma ville, tout le monde a un pigeon sur la tête. Et c'est lui qui décide de TOUT. Moi, j'ai rien. J'ai juste des ch'veux.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La baguette",
+      "texte": "Une baguette, s'te plaît ! Attends, j'lui demande… Ah. Il dit non. Comment ça, il dit NON ?! Il dit qu't'as une tête à biscottes.",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Une baguette, s'te plaît !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "boulangere",
+          "texte": "Attends, j'lui demande… Ah. Il dit non.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "enzo",
+          "texte": "Comment ça, il dit NON ?!",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "boulangere",
+          "texte": "Il dit qu't'as une tête à biscottes.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Le diplôme",
+      "texte": "Ton CV, il est lourd, frérot. Par contre, ton pigeon… il a quel diplôme ? J'ai pas d'pigeon. Ouh là. C'est chaud, ça.",
+      "repliques": [
+        {
+          "qui": "patron",
+          "texte": "Ton CV, il est lourd, frérot. Par contre, ton pigeon… il a quel diplôme ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "enzo",
+          "texte": "J'ai pas d'pigeon.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "patron",
+          "texte": "Ouh là. C'est chaud, ça.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Jean-Claude",
+      "texte": "Et avec Inès, on était bien. Tous les trois. T'es trop mignon. Mais Jean-Claude, il te sent pas. C'est QUI, Jean-Claude ?!",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Et avec Inès, on était bien. Tous les trois.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "ines",
+          "texte": "T'es trop mignon. Mais Jean-Claude, il te sent pas.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "enzo",
+          "texte": "C'est QUI, Jean-Claude ?!",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Première main",
+      "texte": "J'en pouvais plus, le sang. J'suis allé voir un mec, derrière le marché. Frérot. Pigeon d'luxe. Première main. Jamais posé. Trois cents balles. Trois CENTS ?! … Vas-y, donne.",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "J'en pouvais plus, le sang. J'suis allé voir un mec, derrière le marché.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "vendeur",
+          "texte": "Frérot. Pigeon d'luxe. Première main. Jamais posé. Trois cents balles.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "enzo",
+          "texte": "Trois CENTS ?! … Vas-y, donne.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Quelqu'un",
+      "texte": "Et là, j'te jure, j'étais quelqu'un. Les gens m'disaient bonjour. Inès m'a souri. Pourquoi il fait coin ?",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Et là, j'te jure, j'étais quelqu'un. Les gens m'disaient bonjour. Inès m'a souri.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "enzo",
+          "texte": "Pourquoi il fait coin ?",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Le canard",
+      "texte": "Gros… c'est un canard. Un QUOI ?! UN CANARD !",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Gros… c'est un canard.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "enzo",
+          "texte": "Un QUOI ?!",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "ines",
+          "texte": "UN CANARD !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Le pigeon, c'est moi",
+      "texte": "Attends. Trois cents balles, pour un canard. Donc le pigeon… c'est moi.",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Attends. Trois cents balles, pour un canard. Donc le pigeon… c'est moi.",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Rou",
+      "texte": "Il est beau, hein ? Trois cents balles. Rou… rou.",
+      "repliques": [
+        {
+          "qui": "vendeur",
+          "texte": "Il est beau, hein ? Trois cents balles.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "enzo",
+          "texte": "Rou… rou.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, frérot, c'est quoi ta pire arnaque ?",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Et toi, frérot, c'est quoi ta pire arnaque ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

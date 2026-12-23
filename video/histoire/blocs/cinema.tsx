@@ -48,9 +48,14 @@ export type ReglageCine = {
   /** vignette (0 à 1) et grain (0 = aucun) */
   vignette?: number;
   grain?: number;
+  /** personnages « flous » (8 au plus) : tout ce qui se trouve dans le cylindre vertical devient flou, bords compris, le reste de l'image reste net */
+  flous?: ZoneFloue[];
 };
 
-export const DEFAUT: Required<Omit<ReglageCine, "focus">> = {
+/** Cylindre vertical du monde : centre (x, z), rayon r, hauteurs y0 → y1 ; force 0 (net) à 1 (silhouette à peine lisible, ≈ 3 % de l'image). */
+export type ZoneFloue = { x: number; z: number; r: number; y0: number; y1: number; force: number };
+
+export const DEFAUT: Required<Omit<ReglageCine, "focus" | "flous">> = {
   ouverture: 0.00026,
   flou: 0.0042,
   bloom: 0.3,
@@ -187,6 +192,89 @@ const ReparationShader = {
   `,
 };
 
+const ZONES = 8;
+/** Personnages flous : la profondeur de l'image donne la position de chaque pixel dans le monde ; ceux qui tombent dans une zone sont étalés sur un
+ *  disque, et le décor reste net derrière. Un pixel loin de toute zone (cadre à l'écran) n'est jamais modifié. */
+class FlousCorps extends ShaderPass {
+  needsDepthTexture = true;
+  constructor() {
+    super({
+      uniforms: {
+        tDiffuse: { value: null },
+        tDepth: { value: null },
+        inverse: { value: new THREE.Matrix4() },
+        nb: { value: 0 },
+        aspect: { value: 9 / 16 },
+        zones: { value: Array.from({ length: ZONES }, () => new THREE.Vector4()) },
+        hauts: { value: Array.from({ length: ZONES }, () => new THREE.Vector4()) },
+        cadres: { value: Array.from({ length: ZONES }, () => new THREE.Vector4()) },
+      },
+      vertexShader: EN_PLEIN,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tDiffuse, tDepth;
+        uniform mat4 inverse;
+        uniform int nb;
+        uniform float aspect;
+        uniform vec4 zones[${ZONES}], hauts[${ZONES}], cadres[${ZONES}];
+        varying vec2 vUv;
+        bool dedans(vec2 uv, vec4 z, vec4 h) {
+          vec4 m = inverse * vec4(uv * 2.0 - 1.0, texture2D(tDepth, uv).x * 2.0 - 1.0, 1.0);
+          vec3 q = m.xyz / m.w;
+          return length(q.xz - z.xy) < z.z && q.y > h.x && q.y < h.y;
+        }
+        void main() {
+          vec4 px = texture2D(tDiffuse, vUv);
+          for (int i = 0; i < ${ZONES}; i++) {
+            if (i >= nb) break;
+            vec4 c = cadres[i];
+            if (vUv.x < c.x || vUv.y < c.y || vUv.x > c.z || vUv.y > c.w) continue;
+            float rayon = 0.03 * zones[i].w;
+            vec3 corps = vec3(0.0), fond = vec3(0.0);
+            float nc = 0.0, nf = 0.0;
+            for (int k = 0; k < 40; k++) {
+              float t = float(k) + 0.5, d = sqrt(t / 40.0) * rayon, a = t * 2.3999632;
+              vec2 uv = clamp(vUv + vec2(cos(a) * d, sin(a) * d * aspect), 0.001, 0.999);
+              vec3 v = texture2D(tDiffuse, uv).rgb;
+              if (dedans(uv, zones[i], hauts[i])) { corps += v; nc += 1.0; } else { fond += v; nf += 1.0; }
+            }
+            if (nc < 0.5) continue;
+            vec3 derriere = dedans(vUv, zones[i], hauts[i]) ? (nf > 0.5 ? fond / nf : corps / nc) : px.rgb;
+            px.rgb = mix(derriere, corps / nc, smoothstep(0.0, 1.0, nc / 40.0));
+          }
+          gl_FragColor = px;
+        }
+      `,
+    });
+  }
+  setDepthTexture(d: THREE.Texture) {
+    this.uniforms.tDepth.value = d;
+  }
+  /** zones de l'image courante ; `cam` est déjà placée */
+  regler(l: ZoneFloue[], cam: THREE.PerspectiveCamera, aspect: number) {
+    const u = this.uniforms as Record<string, { value: unknown }>, vues = l.filter((z) => z.force > 0.01).slice(0, ZONES);
+    this.enabled = vues.length > 0;
+    u.nb.value = vues.length;
+    u.aspect.value = aspect;
+    if (!this.enabled) return;
+    cam.updateMatrixWorld();
+    (u.inverse.value as THREE.Matrix4).copy(cam.matrixWorld).multiply(cam.projectionMatrixInverse);
+    const v = new THREE.Vector3();
+    vues.forEach((z, i) => {
+      (u.zones.value as THREE.Vector4[])[i].set(z.x, z.z, z.r, z.force);
+      (u.hauts.value as THREE.Vector4[])[i].set(z.y0, z.y1, 0, 0);
+      let [a, b, c, d] = [1, 1, 0, 0], derriere = false;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (const y of [z.y0, z.y1]) {
+        v.set(z.x + sx * z.r, y, z.z + sz * z.r).applyMatrix4(cam.matrixWorldInverse);
+        if (v.z > -cam.near) derriere = true;
+        v.applyMatrix4(cam.projectionMatrix);
+        a = Math.min(a, v.x * 0.5 + 0.5), b = Math.min(b, v.y * 0.5 + 0.5), c = Math.max(c, v.x * 0.5 + 0.5), d = Math.max(d, v.y * 0.5 + 0.5);
+      }
+      const m = 0.03 * z.force;
+      (u.cadres.value as THREE.Vector4[])[i].set(...(derriere ? [0, 0, 1, 1] : [a - m, b - m, c + m, d + m]) as [number, number, number, number]);
+    });
+  }
+}
+
 /** Étalonnage en lumière linéaire (avant le tone mapping du moteur) : exposition, température, saturation,
  *  contraste autour du gris moyen, teintes séparées ombres / hautes lumières, vignette, grain fonction de l'image. */
 const EtalonnageShader = {
@@ -233,7 +321,7 @@ const EtalonnageShader = {
 };
 
 /**
- * Chaîne d'effets du mode cinéma, à placer DANS le canvas. Ordre (lumière linéaire) : occlusion ambiante → réparation des pixels invalides → bloom →
+ * Chaîne d'effets du mode cinéma, à placer DANS le canvas. Ordre (lumière linéaire) : occlusion ambiante → réparation des pixels invalides → personnages flous (rares) → bloom →
  * profondeur de champ → étalonnage ; le moteur applique ensuite le tone mapping et la conversion sRVB.
  */
 export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Cam; frame: number }> = ({ r, base, cam, frame }) => {
@@ -248,9 +336,11 @@ export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Ca
     const flou = new FlouCine(scene, camera, { focus: 6, aperture: DEFAUT.ouverture, maxblur: DEFAUT.flou });
     const reparation = new ShaderPass(ReparationShader);
     (reparation.uniforms.pas.value as THREE.Vector2).set(1 / Math.max(1, t.x), 1 / Math.max(1, t.y));
+    const corps = new FlousCorps();
+    corps.enabled = false;
     const etalonnage = new ShaderPass(EtalonnageShader);
-    (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([ao, reparation, bloom, flou, etalonnage]);
-    return { ao, reparation, bloom, flou, etalonnage };
+    (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([ao, reparation, corps, bloom, flou, etalonnage]);
+    return { ao, reparation, corps, bloom, flou, etalonnage };
   }, [gl, scene, camera]);
 
   useEffect(
@@ -258,6 +348,7 @@ export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Ca
       (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([]);
       p.ao.dispose();
       p.reparation.dispose();
+      p.corps.dispose();
       p.bloom.dispose();
       p.flou.dispose();
       p.etalonnage.dispose();
@@ -292,6 +383,7 @@ export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Ca
     e.image.value = frame % 240;
     const t = gl.getDrawingBufferSize(new THREE.Vector2());
     e.aspect.value = t.x / Math.max(1, t.y);
+    p.corps.regler(r?.flous ?? [], camera, t.x / Math.max(1, t.y));
   });
   return null;
 };

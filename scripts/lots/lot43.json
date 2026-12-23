@@ -1,0 +1,9 @@
+{
+ "lot": 43,
+ "regle": 28,
+ "videos": {
+  "coiffeur-papi": {"n": "103", "dossier": "video_A_coiffeur", "fichier": "VIDEO_A_COIFFEUR_PAPI.mp4", "lettre": "A", "debutTitre": "Mon grand-père va chez le coiffeur", "rappel": "Règle n°29 de la ville demain sur la chaîne.", "motsMin": 190},
+  "regle-floue": {"n": "104", "dossier": "video_B_regle_28", "fichier": "VIDEO_B_REGLE_28.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°29 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 185, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°29."},
+  "humour-negocie": {"n": "105", "dossier": "video_C_negocie", "fichier": "VIDEO_C_NEGOCIE.mp4", "lettre": "C", "debutTitre": "Dans ma ville, on négocie TOUT", "rappel": "", "motsMin": 150}
+ }
+}

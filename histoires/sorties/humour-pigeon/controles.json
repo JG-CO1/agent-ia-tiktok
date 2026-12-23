@@ -1,0 +1,80 @@
+{
+ "fichier": "output/video_C_pigeon/VIDEO_C_PIGEON.mp4",
+ "Mo": 97.3,
+ "flux": [
+  {
+   "codec_name": "h264",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "30/1",
+   "duration": "78.133333",
+   "nb_read_packets": "2344",
+   "side_data_list": [
+    {}
+   ]
+  },
+  {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "duration": "78.144000",
+   "nb_read_packets": "3664"
+  }
+ ],
+ "images_attendues": 2344,
+ "erreurs": [],
+ "noir": [],
+ "fige": [],
+ "silence": [],
+ "loudness": {
+  "I": "-16.6",
+  "LRA": "4.2",
+  "crete": "-3.1"
+ },
+ "synchro": [
+  {
+   "t": 3,
+   "decalage_ms": 5.0,
+   "corr": 0.96
+  },
+  {
+   "t": 39.1,
+   "decalage_ms": 5.0,
+   "corr": 0.94
+  },
+  {
+   "t": 69.1,
+   "decalage_ms": 5.0,
+   "corr": 0.9
+  }
+ ],
+ "plans": 32,
+ "coupes_vues": "31/31",
+ "images_flash": [],
+ "coupes_hors_plan": [
+  16.3333,
+  16.5667,
+  25.2333,
+  25.2667,
+  29.9667,
+  34.8667,
+  35.1667,
+  46.7,
+  46.7333,
+  55.2333,
+  55.4
+ ],
+ "plan_le_plus_long": [
+  "s7p1",
+  50.18,
+  4.07
+ ],
+ "physique": "humour-pigeon (pigeon) : 2344 images, 0 grave(s), 14 moyenne(s), 50 légère(s)",
+ "physique_ok": true,
+ "planches": [
+  "/tmp/controles/humour-pigeon-24.jpg",
+  "/tmp/controles/humour-pigeon-plans-1.jpg",
+  "/tmp/controles/humour-pigeon-plans-2.jpg"
+ ]
+}

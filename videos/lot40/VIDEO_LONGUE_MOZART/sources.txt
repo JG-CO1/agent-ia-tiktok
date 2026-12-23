@@ -1,0 +1,329 @@
+MOZART : SOURCES DE LA VIDÉO LONGUE
+==============================================================================
+
+Pages ouvertes et archivées le 22/12/2026. Chaque extrait a été comparé mot pour mot au texte de la page (scripts/sportifs/verif_sources.py).
+
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Le Miserere entendu une fois et recopié de mémoire, à treize ou quatorze ans
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart heard Gregorio Allegri’s Miserere performed once in the Sistine Chapel. He wrote out the entire score from memory »
+
+[00:07] Première composition à cinq ans
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « an early composition at age five »
+
+[00:09] Le Requiem, jamais terminé
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « the unfinished Requiem »
+
+CHAPITRE 1 : NANNERL
+------------------------------------------------------------------------------
+[00:22] Naissance le 27 janvier 1756 à Salzbourg
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Born on January 27, 1756, in Salzburg, Austria »
+
+[00:32] Léopold, compositeur et violoniste à la cour de Salzbourg
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Leopold was a successful composer, violinist, and assistant concert master at the Salzburg court. »
+
+[00:36] Sa sœur Maria Anna, dite Nannerl
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « His only sister was Maria Anna (nicknamed “Nannerl”). »
+
+[00:44] Nannerl apprend le clavier à sept ans ; Wolfgang, trois ans, regarde puis l'imite
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Leopold started Nannerl on keyboard when she was seven, as three-year old Wolfgang looked on. Mimicking her playing, Wolfgang quickly began to show a strong understanding of chords, tonality, and tempo. »
+
+[00:55] Des leçons amusantes, mais exigeantes
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « He made the lessons fun, but also insisted on a strong work ethic and perfection. »
+
+[01:05] Clavecin, violon, puis piano, orgue et alto
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « demonstrating outstanding ability on harpsichord and the violin. He would soon go on to play the piano, organ and viola. »
+
+[01:10] La tournée des deux enfants : Munich, puis Paris, Londres, La Haye, Zurich
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « In 1762, Mozart’s father took Nannerl, now age eleven, and Wolfgang, age six to the court of Bavaria in Munich »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « The siblings traveled to the courts of Paris, London, The Hague, and Zurich performing as child prodigies. »
+
+[01:22] Jean-Chrétien Bach, le plus jeune fils de Bach
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « his meeting with Johann Christian Bach (Johann Sebastian Bach's youngest son) in London who had a strong influence on Mozart »
+
+[01:33] Voyages pénibles, invitations et paiements à attendre, maladies graves
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « The trips were long and often arduous, traveling in primitive conditions and waiting for invitations and reimbursements from the nobility. Frequently, Mozart and other members of his family fell seriously ill »
+
+CHAPITRE 2 : UNE SEULE FOIS
+------------------------------------------------------------------------------
+[01:46] Décembre 1769 : départ pour l'Italie, sans Nannerl
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « In December 1769, Mozart, then age 13, and his father departed from Salzburg for Italy, leaving his mother and sister at home. »
+
+[01:59] Nannerl n'a plus le droit de jouer en public
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « She was nearing marriageable age and according to the custom of the time, she was no longer permitted to show her artistic talent in public. »
+
+[02:13] Rome, chapelle Sixtine : le Miserere, écrit de mémoire puis vérifié
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « He wrote out the entire score from memory, returning only to correct a few minor errors. »
+
+[02:32] Un opéra pour Milan, puis deux autres
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « During this time Mozart also wrote a new opera, Mitridate, re di Ponto for the court of Milan. »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart wrote two other operas, Ascanio in Alba (1771) and Lucio Silla (1772) »
+
+[02:45] Retour d'Italie en mars 1773
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart and his father returned from their last stay in Italy in March 1773. »
+
+CHAPITRE 3 : VIRÉ
+------------------------------------------------------------------------------
+[02:55] Le nouvel archevêque et le petit salaire
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « the new archbishop appointed young Mozart as assistant concertmaster with a small salary »
+
+[03:04] Cinq concertos pour violon, les seuls de sa vie
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « He developed a passion for violin concertos producing what came to be the only five he wrote. »
+
+[03:10] Il étouffe à Salzbourg et se plaint
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « the confining environment of Salzburg »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « the young genius’s complaining and immature attitude »
+
+[03:13] 1777 : il part avec sa mère, son père n'a pas la permission
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « In August 1777, Mozart set out on a trip to find more prosperous employment. The archbishop wouldn’t give Leopold permission to travel, so Anna Maria accompanied Wolfgang on his quest to the cities of Mannheim, Paris and Munich. »
+
+[03:25] Des promesses qui n'aboutissent pas, des affaires mises en gage
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « There were several employment positions that initially proved promising, but all eventually fell through. He began to run out of funds and had to pawn several valuable personal items to pay traveling and living expenses. »
+
+[03:35] Mort de sa mère le 3 juillet 1778
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « his mother fell ill and died on July 3, 1778 »
+
+[03:43] Organiste de la cour, à Salzbourg ; des messes ; un opéra pour Munich
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « a better post for his son as court organist in Salzburg »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart produced a series of church works, including the Coronation Mass. He also composed another opera for Munich, Idomeneo in 1781. »
+
+[03:50] Vienne, mars 1781 : logé avec les domestiques, interdit de jouer devant l'empereur
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « He was treated as a mere servant, quartered with the help, and forbidden from performing before the Emperor for a fee equal to half his yearly salary in Salzburg. »
+
+[04:06] La dispute, la démission refusée, puis le renvoi
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « A quarrel ensued and Mozart offered to resign his post. The Archbishop refused at first, but then relented with an abrupt dismissal and physical removal from the Archbishop’s presence. »
+
+CHAPITRE 4 : LA FOLIE DE VIENNE
+------------------------------------------------------------------------------
+[04:26] Musicien à son compte : élèves, partitions, concerts
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart decided to settle in Vienna as a freelance performer and composer »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « taking on pupils, writing music for publication, and playing in several concerts »
+
+[04:34] L'Enlèvement au sérail, succès immédiat en Europe
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « The opera Die Entführung enjoyed immediate and continuing success and bolstered Mozart’s name and talent throughout Europe. »
+
+[04:46] Il nie tout projet de mariage, puis demande la bénédiction de son père
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « young Mozart quickly wrote his father denying any idea of marriage. But by December, he was asking for his father’s blessings. »
+
+[04:53] Mariage avec Constance le 4 août 1782 ; le père finit par accepter
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « The couple was finally married on August 4, 1782. In the meantime, Leopold did finally consent to the marriage. »
+
+[04:58] L'amitié avec Haydn, les concerts improvisés, les six quatuors
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart met Joseph Haydn and the two composers became admiring friends. When Haydn visited Vienna, they sometimes performed impromptu concerts with string quartets. Between 1782 and 1785 Mozart wrote six quartets dedicated to Haydn. »
+
+[05:07] Six enfants, deux qui grandissent
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Constanze and Mozart had six children, though only two survived infancy »
+
+[05:13] 1784 : vingt-deux concerts en cinq semaines
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « During one five-week period, he appeared in 22 concerts »
+
+[05:18] Des salles inattendues
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart booked himself in unconventional venues such as large rooms in apartment buildings and ballrooms of expensive restaurants »
+
+[05:28] Le catalogue de ses œuvres
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart also began to keep a catalog of his own music, perhaps indicating an awareness of his place in musical history »
+
+[05:36] Immeuble chic, école chère, domestiques
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « They lived in one of the more exclusive apartment buildings of Vienna, sent their son, Karl Thomas, to an expensive boarding school, kept servants »
+
+[05:42] Vivre comme les nobles
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart associated himself with aristocratic Europeans and felt he should live like one. »
+
+CHAPITRE 5 : PLUS UN ROND
+------------------------------------------------------------------------------
+[05:54] Lorenzo Da Ponte, Les Noces de Figaro (1786), Vienne puis Prague
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart met the librettist Lorenzo Da Ponte, a Venetian composer and poet »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « It received a successful premiere in Vienna in 1786 and was even more warmly received in Prague later that year. »
+
+[06:07] Don Giovanni (1787), et le noble méchant des deux opéras
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Don Giovanni which premiered in 1787 to high acclaim in Prague »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Both compositions feature the wicked nobleman »
+
+[06:16] Un poste à mi-temps, mal payé, pour écrire des danses
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « In December 1787, Emperor Joseph II appointed Mozart as his "chamber composer," »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « It was a part-time appointment with low pay, but it required Mozart only to compose dances for the annual balls. »
+
+[06:32] La guerre, moins de concerts, le déménagement, les emprunts
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « He was performing less and his income shrank. Austria was at war »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart moved his family from central Vienna to the suburb of Alsergrund »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart began to borrow money from friends, though he was almost always able to promptly repay when a commission or concert came his way. »
+
+[06:43] Leipzig, Berlin, Francfort, sans succès
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart ventured long distances from Vienna to Leipzig, Berlin, and Frankfurt, and other German cities hoping to revive his once great success and the family’s financial situation but did neither »
+
+[06:49] Les « pensées noires »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « experiencing in his own words "black thoughts" »
+    Remarque : Aucun diagnostic n'est repris dans la vidéo.
+
+[06:52] Les trois dernières symphonies
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « During this time he wrote his last three symphonies »
+
+CHAPITRE 6 : LE MORCEAU PAS FINI
+------------------------------------------------------------------------------
+[07:06] 1791 : La Flûte enchantée, le concerto pour clarinette, le Requiem inachevé
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « the opera The Magic Flute, the final piano concerto in B-flat, the Clarinet Concerto in A major, and the unfinished Requiem to name a few -- were written during this time »
+
+[07:11] Des mécènes de Hongrie et d'Amsterdam ; des dettes remboursées
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « wealthy patrons in Hungary and Amsterdam pledged annuities in return for occasional compositions. From this turn of fortune, he was able to pay off many of his debts. »
+
+[07:22] 18 novembre 1791 : dernière apparition ; alité le 20
+    Source [mort] : How Did Mozart Die? Evidence and Theories (Biography.com, 2026)
+    URL : https://www.biography.com/musicians/a71218472/how-did-mozart-die-evidence-and-theories
+    Extrait exact : « on November 18—marking his last public appearance »
+    Source [mort] : How Did Mozart Die? Evidence and Theories (Biography.com, 2026)
+    URL : https://www.biography.com/musicians/a71218472/how-did-mozart-die-evidence-and-theories
+    Extrait exact : « By November 20, however, Mozart was bedridden »
+
+[07:28] Constance et sa sœur Sophie le soignent ; il ne pense qu'au Requiem
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Constanze and her sister Sophie came to his side to help nurse him back to health, but Mozart was mentally preoccupied with finishing Requiem »
+
+[07:36] Mort le 5 décembre 1791, à trente-cinq ans
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Mozart died on December 5, 1791, at age 35. »
+
+[07:48] Salieri n'a pas empoisonné Mozart : aucune preuve
+    Source [mort] : How Did Mozart Die? Evidence and Theories (Biography.com, 2026)
+    URL : https://www.biography.com/musicians/a71218472/how-did-mozart-die-evidence-and-theories
+    Extrait exact : « no evidence whatever on medical grounds that [Mozart] was poisoned by his rival Salieri, by the Freemasons, or anyone else »
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « Both admired each other’s work and at one point even collaborated on a cantata »
+
+[07:58] La tombe commune : l'usage de l'époque, sauf pour les nobles
+    Source [mort] : How Did Mozart Die? Evidence and Theories (Biography.com, 2026)
+    URL : https://www.biography.com/musicians/a71218472/how-did-mozart-die-evidence-and-theories
+    Extrait exact : « This was customary at the time, as only aristocrats and nobility were given public mourning and interred in marked graves. »
+
+[08:02] Des concerts en sa mémoire, pleins
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « his memorial services and concerts in Vienna and Prague were well attended »
+
+[08:09] Son influence sur Beethoven
+    Source [bio] : Wolfgang Mozart (Biography.com, page consultée le 22/12/2026)
+    URL : https://www.biography.com/musicians/wolfgang-mozart
+    Extrait exact : « His work influenced many composers that followed -- most notably Ludwig van Beethoven. »
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- Aucune citation ni aucun dialogue attribués à une personne réelle : les paroles et les lettres sont rapportées au style indirect.
+- La rumeur sur Salieri est citée uniquement pour être démentie, avec la source médicale.
+- La cause de sa mort est discutée par les historiens : la vidéo ne donne aucune cause.
+- « Ce qu'elle aurait pu faire, on le saura jamais » est une phrase de narration, pas un fait attribué à Nannerl.
+- Personnages en blocs stylisés, aucun visage réaliste, aucune photo, aucun tableau reproduit ; la musique de Mozart n'est pas utilisée comme extrait enregistré.

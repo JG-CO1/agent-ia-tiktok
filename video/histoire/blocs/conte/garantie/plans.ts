@@ -29,7 +29,7 @@ export const PLANS_GARANTIE: PlanGen[] = [
   P("s2p3", "« Un REMBOURSEMENT ?! »", 1, 8, (c) => v(m3([-0.4, 2.7, 3.55], [-0.2, 2.62, 2.95], k01(c.T, H.bornes(N(c), "s2p3")[0], t(N(c), 1, 9) + 0.1)), teteA(c, "theo", 0.05), 47, 0.5, 0.42, { flou: 0.85 })),
   // 3. LA LISTE DES DÉFAUTS
   P("s3p1", "« Il a quoi, comme problème ? » : elle prend des notes", 2, 0, (c) => v(m3([0.1, 2.5, 5.5], [-0.05, 2.45, 5.0], lisse(c.p)), [-0.6, 2.38, 0.8], 48, 0.5, 0.42, { flou: 0.35 })),
-  P("s3p2", "« Il range rien. » : le sac vidé, la chaussette", 2, 6, (c) => { const e = E(N(c)), k = k01(c.T, e.chaussette - 0.25, e.chaussette + 0.15); return v(m3(m3([0.95, 2.85, 4.5], [0.9, 2.8, 4.2], c.p), [0.62, 2.55, 4.1], k), m3([0.72, 2.1, -0.3], [0.62, 2.25, -0.4], k), 49, 0.5, 0.42, { flou: 0.25 }); }),
+  P("s3p2", "« Il range rien. » : le sac vidé, la chaussette", 2, 6, (c) => { const e = E(N(c)), k = k01(c.T, e.chaussette - 0.25, e.chaussette + 0.15); return v(m3(m3([0.95, 2.85, 4.5], [0.9, 2.8, 4.2], c.p), [0.62, 2.55, 4.1], k), m3([0.74, 2.1, -0.3], [0.74, 2.2, -0.4], k), 50, 0.5, 0.42, { flou: 0.25 }); }),
   P("s3p3", "« Il s'allume pas avant midi. » : clic, clic… clic", 2, 11, (c) => v(m3([0.35, 2.62, 3.75], [0.2, 2.6, 3.3], lisse(c.p)), [0.0, 2.6, 0.45], 47, 0.5, 0.43, { flou: 0.6 })),
   P("s3p4", "« C'est FAUX ! » debout sur le comptoir ; « treize heures », très fier", 2, 17, (c) => { const e = E(N(c)), k = k01(c.T, e.fier - 0.1, e.fier + 0.45), a = viser(m3([0.35, 2.15, 6.3], [0.25, 2.1, 5.8], c.p), [0.0, 3.15, 0.1], 54, 0.5, 0.41), b = viser(m3([0.35, 3.15, 3.5], [0.2, 3.2, 2.9], k01(c.T, e.fier, e.c("s4p1"))), [0, HC + 2.05, 0.1], 47, 0.5, 0.42); return vue(melCam(a, b, k), [0, 3.3, 0.1], { flou: mel(0.2, 0.8, k) }); }),
   // 4. IL MORD
@@ -54,16 +54,16 @@ export const PLANS_GARANTIE: PlanGen[] = [
   P("s8p1", "noir complet, deux yeux ouverts au pied du lit", 7, 0, (c) => v(m3([0.05, 2.35, -2.75], [0.02, 2.28, -2.0], lisse(c.p)), [0.02, 2.05, 1.75], 46, 0.5, 0.42, { flou: 0.1 })),
   P("s8p2", "la lampe : vapeur partout, plantes repassées, tout au carré", 7, 5, (c) => v(m3([0.02, 2.36, -2.3], [-0.05, 2.45, -2.75], lisse(c.p)), [0.0, 2.05, 1.75], 53, 0.5, 0.42, { flou: 0.05, fx: { flash: ["#FFF2D8", 0.5 * fen(c.T, E(N(c)).lampe - 0.02, E(N(c)).lampe, E(N(c)).lampe + 0.03, E(N(c)).lampe + 0.16)] } })),
   P("s8p3", "« AAAH ! » : tout vibre… jusqu'à la rue", 7, 9, (c) => {
-    const e = E(N(c)), T = c.T; if (T >= e.dehors) { const s = secousse(T, 0.12); return v(plusV([1.2, 3.1, 14.2 - 1.2 * k01(T, e.dehors, e.c("s9p1"))], s), [0, 3.7, 0.5], 50, 0.5, 0.45, { flou: 0 }); }
-    const s = secousse(T, 0.06 * k01(T, e.cri - 0.02, e.cri + 0.1)); return v(plusV(m3([0.55, 2.5, 3.3], [0.35, 2.4, 2.3], k01(T, e.cri - 0.1, e.dehors)), s), [0.35, 2.2, -1.9], 51, 0.44, 0.42, { flou: 0.15 });
+    const e = E(N(c)), T = c.T; if (T >= e.dehors) { const s = secousse(T, 0.12); return v(plusV([0.6, 3.1, 14.4 - 1.2 * k01(T, e.dehors, e.c("s9p1"))], s), [0, 3.7, 0.5], 50, 0.5, 0.45, { flou: 0 }); }
+    const s = secousse(T, 0.06 * k01(T, e.cri - 0.02, e.cri + 0.1)); return v(plusV(m3([0.7, 2.45, 3.5], [0.6, 2.4, 2.75], k01(T, e.cri - 0.1, e.dehors)), s), [0.58, 2.25, -1.9], 51, 0.5, 0.42, { flou: 0.15 });
   }),
   // 9. LE RETOUR
-  P("s9p1", "« Rendez-moi l'mien ! » : le caddie dérape", 8, 0, (c) => { const e = E(N(c)), s = secousse(c.T, 0.05 * fen(c.T, e.freine - 0.05, e.freine + 0.02, e.freine + 0.15, e.freine + 0.35)); return v(plusV(m3([0.0, 2.85, 2.5], [0.05, 2.7, 1.75], lisse(c.p)), s), m3([-0.2, 1.95, -4.4], [0.0, 2.05, -2.7], k01(c.T, e.freine - 0.5, e.freine + 0.1)), 53, 0.5, 0.44, { flou: 0.2 }); }),
-  P("s9p2", "« T'as craqué, hein ? »", 8, 5, (c) => v(m3([0.55, 2.42, 3.35], [0.42, 2.44, 2.95], lisse(c.p)), [0, YB + 2.04, 0.1], 46, 0.5, 0.42, { flou: 0.85 })),
+  P("s9p1", "« Rendez-moi l'mien ! » : le caddie dérape", 8, 0, (c) => { const e = E(N(c)), s = secousse(c.T, 0.05 * fen(c.T, e.freine - 0.05, e.freine + 0.02, e.freine + 0.15, e.freine + 0.35)); return v(plusV(m3([0.05, 2.85, 2.5], [0.05, 2.72, 2.0], lisse(c.p)), s), m3([-0.12, 1.95, -4.4], [0.0, 2.05, -2.7], k01(c.T, e.freine - 0.5, e.freine + 0.1)), 53, 0.5, 0.44, { flou: 0.2 }); }),
+  P("s9p2", "« T'as craqué, hein ? »", 8, 5, (c) => v(m3([0.5, 2.5, 4.25], [0.35, 2.5, 3.75], lisse(c.p)), [0, YB + 2.04, 0.1], 46, 0.5, 0.49, { flou: 0.6 })),
   P("s9p3", "« Tais-toi, et monte dans l'caddie. »", 8, 9, (c) => v(m3([0.3, 2.45, 5.6], [0.4, 2.4, 6.2], lisse(c.p)), [0.22, 2.1, 1.7], 48, 0.48, 0.42, { flou: 0.35 })),
   // 10. LE PIRE
   P("s10p1", "« Et l'pire, frérot… »", 9, 0, (c) => v(m3([0.35, 2.25, 6.0], [0.22, 2.22, 5.45], lisse(c.p)), teteA(c, "theo", 0.05), 45, 0.5, 0.42, { flou: 0.75, vig: 0.18 })),
-  P("s10p2", "« elle a utilisé un bon d'réduc. » : bip", 9, 3, (c) => { const e = E(N(c)), k = k01(c.T, e.reduc - 0.2, e.reduc + 0.2), a = viser(m3([0.15, 2.5, 7.4], [0.05, 2.5, 6.9], c.p), [0.0, 2.35, 1.9], 48, 0.5, 0.43), b = viser([0.12, 2.3, 5.3], [0.0, 2.1, 2.6], 46, 0.5, 0.42); return vue(melCam(a, b, k), m3([0, 2.4, 1.9], [0, 2.1, 2.6], k), { flou: mel(0.25, 0.7, k) }); }),
+  P("s10p2", "« elle a utilisé un bon d'réduc. » : bip", 9, 3, (c) => { const e = E(N(c)), k = k01(c.T, e.reduc - 0.2, e.reduc + 0.2), a = viser(m3([0.15, 2.5, 7.4], [0.05, 2.55, 7.0], c.p), [0.0, 2.4, 1.9], 49, 0.5, 0.45), b = viser([0.12, 2.3, 5.3], [0.0, 2.1, 2.6], 46, 0.5, 0.42); return vue(melCam(a, b, k), m3([0, 2.4, 1.9], [0, 2.1, 2.6], k), { flou: mel(0.25, 0.7, k) }); }),
   // 11. LA QUESTION
   P("s11p1", "« Et toi, tes parents, ils t'auraient gardé ? » : l'autre glisse derrière", 10, 0, (c) => { const e = E(N(c)), z = zFin(ctx(N(c), c.T)), k = k01(c.T, e.surgit - 0.1, e.surgit + 0.6); return v([mel(0.1, 0.0, k), mel(2.62, 2.75, k), z + mel(3.35, 4.3, k)], [0, mel(2.14, 2.2, k), z - 0.1], 46, 0.5, mel(0.42, 0.44, k), { flou: mel(0.7, 0.3, k) }); }),
 ];

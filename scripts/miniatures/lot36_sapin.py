@@ -12,7 +12,7 @@ D, S = "histoires/sorties/humour-sapin", "output/video_C_sapin"
 
 if __name__ == "__main__":
     # 1 : Kenza exaspérée, l'étoile sur la tête. 2 : Kenza furieuse, le chat perché sur elle.
-    fabriquer(f"{D}/miniature-brut-1.png", f"{S}/miniature.jpg", "SAPIN HUMAIN", y=345, taille=215, couleur=JAUNE,
+    fabriquer(f"{D}/miniature-brut-1.png", f"{S}/miniature.jpg", "LE SAPIN ?!", y=345, taille=215, couleur=JAUNE,
               recadrage=(0.53, 0.5, 1.0), vignette=(0.25, 0.75, 0.6), etal=(1.08, 0.98, 1.24))
     fabriquer(f"{D}/miniature-brut-2.png", f"{S}/miniature_b.jpg", "DESCENDS !", y=360, taille=205, couleur=BLANC,
               recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.6), etal=(1.08, 0.98, 1.24))

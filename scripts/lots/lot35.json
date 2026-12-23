@@ -50,8 +50,13 @@
    ]
   },
   "humour-pigeon": {
-   "corrections": [],
-   "limites": []
+   "corrections": [
+    "la planche des 32 plans a été relue : pigeons, visages et mots restent lisibles"
+   ],
+   "limites": [
+    "quatorze contacts moyens relevés dans la foule de la place et entre pattes et cheveux, courts et sans effet visible",
+    "les coupes repérées en plus sont des coups de zoom et l'explosion de plumes, voulus"
+   ]
   },
   "lot": [
    "Laverie et règle n°20 : MP4 réencodés en deux passes pour passer sous la limite de 100 Mo de GitHub, sans toucher au son"

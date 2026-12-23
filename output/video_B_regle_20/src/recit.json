@@ -1,0 +1,246 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "cava",
+  "episode": "regle-cava",
+  "id": "regle-cava",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE DIRE « ÇA VA » SI C'EST FAUX… RÈGLE N°20",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de dire « ça va » si c'est faux… Règle n°20",
+    "bio": [
+      "Dans ma ville, si tu dis « ça va » alors que c'est faux, tu te fissures pour de vrai.",
+      "Mon grand frère, lui, n'a jamais une fissure… et un jour, j'ai tiré sur son gant."
+    ],
+    "question": "Et toi, ça va ? Pour de vrai ?",
+    "rappel": "Règle n°21 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle20",
+      "#InThisTown",
+      "#Storytime",
+      "#GrandFrere",
+      "#CaVa"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai dit « ça va ». Et ma joue s'est fissurée.",
+      "gardee": true
+    },
+    {
+      "texte": "Ici, si tu mens en disant « ça va », tu te casses."
+    },
+    {
+      "texte": "T'as déjà vu quelqu'un s'casser comme une assiette ?"
+    },
+    {
+      "texte": "Mon prof de maths tient avec des agrafes. J'te jure."
+    },
+    {
+      "texte": "Frère, y'a de la lumière qui sort de ma joue."
+    }
+  ],
+  "twist": "Règle n°20 : on ne dit pas « ça va » si c'est faux, sinon on se FISSURE comme de la porcelaine. La boulangère a l'oreille au scotch, le prof de maths tient avec des agrafes. Seul Sami, le grand frère de Noé (12 ans, narrateur), n'a aucune fissure : « Ça va, frérot. T'inquiète. » Mais il garde toujours ses GANTS. Noé tire dessus : dessous, du scotch et des morceaux. « Depuis qu'papa est plus là. Fallait bien qu'y'en ait un qui dise que ça va. » Noé dit la vérité et sa joue se referme ; Sami aussi, et toute la coque explose en mille morceaux : dessous, il est entier, et il pleure. Noé porte les gants, trop grands : « Mais ça va. » Et sa joue ne dit rien. Pas de mère.",
+  "cloture": "Et toi, ça va ? Pour de vrai ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "Sami",
+    "frère",
+    "frérot",
+    "vérité",
+    "refermée",
+    "Entier",
+    "gants",
+    "gant"
+  ],
+  "mots_rouges": [
+    "fissurée",
+    "craques",
+    "scotch",
+    "agrafes",
+    "cassé",
+    "morceaux",
+    "pété",
+    "fissure"
+  ],
+  "voix_persos": {
+    "narrateur": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.06,
+      "stabilite": 0.42,
+      "style": 0.42
+    },
+    "sami": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.02,
+      "stabilite": 0.38,
+      "style": 0.5
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.11,
+  "prononciation": {
+    "n°20": "numéro-vingt",
+    "n°21": "numéro-vingt-et-un"
+  },
+  "scenes": [
+    {
+      "titre": "La joue",
+      "texte": "J'ai dit « ça va ». Et ma joue s'est fissurée.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "J'ai dit « ça va ». Et ma joue s'est fissurée.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°20",
+      "texte": "C'est la règle n°20, dans ma ville. Tu dis pas « ça va » si c'est pas vrai. Sinon, tu craques. Genre, en vrai.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "C'est la règle n°20, dans ma ville. Tu dis pas « ça va » si c'est pas vrai. Sinon, tu craques. Genre, en vrai.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Scotch et agrafes",
+      "texte": "La boulangère, elle a l'oreille au scotch. Mon prof de maths, il tient avec des agrafes. Franchement, personne va bien, ici.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "La boulangère, elle a l'oreille au scotch. Mon prof de maths, il tient avec des agrafes. Franchement, personne va bien, ici.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Sami",
+      "texte": "Sauf mon grand frère, Sami. Lui, pas une fissure. Ça va, frérot. T'inquiète. Il dit ça tous les jours. J'le trouvais trop fort.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Sauf mon grand frère, Sami. Lui, pas une fissure.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "sami",
+          "texte": "Ça va, frérot. T'inquiète.",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "narrateur",
+          "texte": "Il dit ça tous les jours. J'le trouvais trop fort.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Les gants",
+      "texte": "Par contre, il garde ses gants. Tout l'temps. Même en plein été. Même pour manger. Il me dit qu'c'est un style.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Par contre, il garde ses gants. Tout l'temps. Même en plein été. Même pour manger. Il me dit qu'c'est un style.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le scotch",
+      "texte": "Mardi, pour rigoler, j'ai tiré sur un gant. Et dessous… y'avait du scotch. Que du scotch, et des morceaux.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Mardi, pour rigoler, j'ai tiré sur un gant. Et dessous… y'avait du scotch. Que du scotch, et des morceaux.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Depuis quand",
+      "texte": "Sa main, son bras, son cou. Il était cassé de partout. Depuis quand ? Depuis qu'papa est plus là. Fallait bien qu'y'en ait un qui dise que ça va.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Sa main, son bras, son cou. Il était cassé de partout. Depuis quand ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "sami",
+          "texte": "Depuis qu'papa est plus là. Fallait bien qu'y'en ait un qui dise que ça va.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La vérité",
+      "texte": "J'savais pas quoi faire. Alors j'ai dit la vérité. Moi, ça va pas, Sami. Il me manque trop. Et ma joue… elle s'est refermée.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "J'savais pas quoi faire. Alors j'ai dit la vérité. Moi, ça va pas, Sami. Il me manque trop. Et ma joue… elle s'est refermée.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Moi non plus",
+      "texte": "Il m'a regardé. Il tremblait. Moi non plus, frérot. Ça va pas du tout.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Il m'a regardé. Il tremblait.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "sami",
+          "texte": "Moi non plus, frérot. Ça va pas du tout.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Mille morceaux",
+      "texte": "Et là, tout a pété. Mille morceaux, dans toute la cuisine. Et dessous, y'avait mon frère. Entier. Qui pleurait.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Et là, tout a pété. Mille morceaux, dans toute la cuisine. Et dessous, y'avait mon frère. Entier. Qui pleurait.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Trop grands",
+      "texte": "Ses gants, c'est moi qui les ai, maintenant. Ils sont trois fois trop grands. Mais ça va. Et ma joue, elle a rien dit.",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Ses gants, c'est moi qui les ai, maintenant. Ils sont trois fois trop grands. Mais ça va. Et ma joue, elle a rien dit.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°21. Et toi, ça va ? Pour de vrai ?",
+      "repliques": [
+        {
+          "qui": "narrateur",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°21. Et toi, ça va ? Pour de vrai ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

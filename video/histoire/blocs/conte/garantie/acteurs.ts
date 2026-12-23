@@ -6,7 +6,7 @@ import { F, acteur, type ActeurM, type Face, type Style } from "../atelier/perso
 import { bx, sp, tube, type ListeO } from "../atelier/dessin";
 import { C7, E, ECH, FILE, FOND, H, HC, K10, K9, LIT_H, M1, M10, M3, M6, M9, MERE8, P6, PARF8, PARF8B, PT0, PT1, SOCLE, T1, T7, T9, TAPIS, V1, V10, V3P, YB, PAS, dit, lieuDe, t, type Donnees, type Plan } from "./histoire";
 import { ADO1, ADO2, ADO3, CLIENTE, CLIENTS, MERE, MERE_MATIN, MERE_NUIT, PARFAIT, THEO, VENDEUSE } from "./styles";
-import { bande, coupon, fer, gant, lambeau, loupe, marque, noeud, paquet, plate, poignet, rayon, scanner, semelle, sourire, tampon, telephone, type SqP } from "./objets";
+import { bande, coupon, fer, gant, hurle, lambeau, loupe, marque, noeud, paquet, plate, poignet, rayon, scanner, semelle, sourire, tampon, telephone, type SqP } from "./objets";
 
 export type Ctx = { d: Donnees; T: number; e: ReturnType<typeof E>; p: Plan };
 const m3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
@@ -128,17 +128,17 @@ function s3(c: Ctx): ActeurM[] {
   // la vendeuse
   if (p === "s3p3") {
     const n = pt(th.sq.tete, [-0.06, 0.31, 0.5]), a = Math.max(fen(T, e.clic1 - 0.16, e.clic1, e.clic1 + 0.08, e.clic1 + 0.2), fen(T, e.clic2 - 0.13, e.clic2, e.clic2 + 0.08, e.clic2 + 0.2), fen(T, e.clic3 - 0.16, e.clic3, e.clic3 + 0.14, e.clic3 + 0.5));
-    const q = saisir(V3P, 0.72, ECH.vendeuse, tient(T, V3P, 0.72, ECH.vendeuse, { torse: 0.06, bd: G.hanche(), tete: [0.15, 0.06, 0.12] }, 3), { g: m3([n[0] - 0.62, n[1] - 0.24, n[2] + 0.24], [n[0] - 0.21, n[1] + 0.02, n[2] + 0.08], a) });
+    const q = saisir(V3P, 0.72, ECH.vendeuse, tient(T, V3P, 0.72, ECH.vendeuse, { torse: 0.06, bd: G.hanche(), tete: [0.15, 0.06, 0.12] }, 3), { g: m3([n[0] - 0.66, n[1] - 0.72, n[2] + 0.2], [n[0] - 0.2, n[1] - 0.16, n[2] + 0.12], a) });
     A.push(vendeuse(c, V3P, 0.72, q, F("plisse", a > 0.6 ? "haut" : "plat", "pince", [0.5, 0.1]), 0, { etat: { touche: [MOI], saisit: ["marchepied"] }, plus: (L, sq) => { const s = sq as SqP; bx(L, [0.02, -0.6, 0.02], [0.1, 0.24, 0.1], VENDEUSE.peau, "peau", undefined, s.coudeG, undefined, false); } }));
   } else {
     const ec = 0.04 * Math.sin(T * 19) * (p === "s3p1" && !pv ? 1 : 0.4), q = saisir(V1, 0.42, ECH.vendeuse, tient(T, V1, 0.42, ECH.vendeuse, { torse: 0.04, tete: [p === "s3p1" ? 0.02 : 0.5, pv ? 0.0 : 0.2, 0.08] }, 3), { g: [V1[0] + 0.42, 1.55, V1[2] + 0.62], d: [V1[0] + 0.1 + ec, 1.72, V1[2] + 0.78] });
     A.push(vendeuse(c, V1, 0.42, q, F("plisse", "plat", "ferme", [p === "s3p1" ? 0.1 : 0.5, pv ? 0 : 0.5]), pv, { plus: (L, sq) => { const h = main(sq as SqP, "g"), m = main(sq as SqP, "d"); clip(L, tr(null, [h[0] - 0.24, h[1] + 0.12, h[2] + 0.08], [-0.95, 0.42, 0], 0.9, "YXZ")); tube(L, [m[0], m[1] + 0.2, m[2] - 0.02], [m[0] + 0.05, m[1] - 0.14, m[2] + 0.02], 0.045, "#FFD23A", "lisse"); } }));
   }
   // la mère vide le sac, pince la chaussette
-  const s = p === "s3p2" ? k01(T, e.chaussette - 0.12, e.chaussette + 0.08) : 0, sec = fen(T, e.vide - 0.05, e.vide, e.chaussette - 0.3, e.chaussette - 0.15), PM = p === "s3p3" ? M3 : M1;
+  const s = p === "s3p2" ? k01(T, e.chaussette - 0.12, e.chaussette + 0.08) : 0, sec = fen(T, e.vide - 0.05, e.vide, e.chaussette - 0.3, e.chaussette - 0.15), PM: V3 = p === "s3p3" ? M3 : p === "s3p2" ? [1.36, 0, -1.0] : M1;
   let q: Pose;
   if (p === "s3p2") {
-    const y = 2.42 + 0.09 * sec * Math.sin(T * 34), hg: V3 = m3([1.46, y, -0.42], [1.5, 1.6, -0.5], s), hd: V3 = m3([0.92, y, -0.42], [0.72, 2.28, -0.36], s);
+    const y = 2.12 + 0.08 * sec * Math.sin(T * 34), hg: V3 = m3([1.2, y, -0.36], [1.86, 1.7, -0.5], s), hd: V3 = m3([0.68, y, -0.36], [0.8, 2.3, -0.36], s);
     q = saisir(PM, -0.1, ECH.mere, tient(T, PM, -0.1, ECH.mere, { torse: 0.02, tete: [0.1 * s, 0.02, -0.18 * s] }, 1), { g: hg, d: hd });
     A.push(mere(c, PM, -0.1, q, F(s > 0.5 ? "plisse" : "grand", s > 0.5 ? "colere" : "haut", s > 0.5 ? "triste" : "ferme", [s > 0.5 ? -0.5 : 0, 0]), pm, { plus: (L, sq) => { const a = main(sq as SqP, "d"), b = main(sq as SqP, "g"); if (s < 0.5) sacDos(L, tr(null, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.1, a[2] + 0.12], [0.12, 0, 0.1 * sec * Math.sin(T * 29)])); else { sacDos(L, tr(null, [b[0] + 0.1, b[1] - 0.5, b[2] + 0.05], [0, 0, PI])); chaussette(L, tr(null, [a[0], a[1] - 0.04, a[2] + 0.16], [0, -0.7, 0.16 * Math.sin(T * 6)]), 1.5); } } }));
   } else {
@@ -179,7 +179,7 @@ function s5(c: Ctx): ActeurM[] {
     const q = saisir(P, 0.62, ECH.vendeuse, tient(T, P, 0.62, ECH.vendeuse, { torse: mel(0.34, 0.12, non), bd: [-0.7, 0.1, -1.7], tete: [mel(0.35, -0.2, non) + 0.12 * non * Math.sin((T - t(d, 4, 2)) * 9), mel(0.3, 0.02, non), 0.05] }, 3), { g: [pi[0] - 0.24, pi[1] - 0.04, pi[2] + 0.06] });
     A.push(vendeuse(c, P, 0.62, q, F("plisse", non > 0.5 ? "haut" : "plat", non > 0.5 ? "triste" : "ferme", [non > 0.5 ? 0 : 0.6, non > 0.5 ? 0 : 0.6]), pv, { etat: { touche: [MOI] } }));
   } else if (p === "s5p2") {
-    const fr = pt(th.sq.tete, [0, 0.69, 0.42]), a = k01(T, e.tampon - 0.14, e.tampon), r = k01(T, e.tampon + 0.12, e.tampon + 0.42), haut: V3 = [fr[0] - 0.62, fr[1] + 0.12, fr[2] + 0.42], h = m3(m3(haut, [fr[0] - 0.05, fr[1] + 0.02, fr[2] + 0.32], a), [-0.72, 1.95, 1.7], r);
+    const fr = pt(th.sq.tete, [0, 0.76, 0.49]), a = k01(T, e.tampon - 0.14, e.tampon), r = k01(T, e.tampon + 0.12, e.tampon + 0.42), haut: V3 = [fr[0] - 0.62, fr[1] + 0.12, fr[2] + 0.42], h = m3(m3(haut, [fr[0] - 0.05, fr[1] + 0.02, fr[2] + 0.32], a), [-0.72, 1.95, 1.7], r);
     const q = saisir(V3P, 0.55, ECH.vendeuse, tient(T, V3P, 0.55, ECH.vendeuse, { torse: 0.05 + 0.1 * a * (1 - r), bd: G.hanche(), tete: [mel(0.2, -0.12, r), 0.02, 0.1] }, 3), { g: h });
     A.push(vendeuse(c, V3P, 0.55, q, F("plisse", "plat", "ferme", [mel(0.4, 0, r), 0]), pv, { etat: { touche: [MOI], saisit: ["marchepied"] }, plus: (L, sq) => { const m = main(sq as SqP, "g"), M = r > 0.4 ? tr(null, [m[0], m[1] - 0.1, m[2] + 0.05]) : vise(m, m3(fr, [fr[0], fr[1] + 0.2, fr[2]], 1 - a)).multiply(tr(null, [0, 0, 0], [-PI / 2, 0, 0])); tampon(L, M); } }));
   } else {
@@ -248,8 +248,8 @@ function s8(c: Ctx): ActeurM[] {
     return [parfait(P, PI, q, dit(d, T, 7, 5, 8), { plus: (L, sq) => { const a = main(sq as SqP, "g"), b = main(sq as SqP, "d"); plate(L, tr(null, [a[0] - 0.02, a[1] + 0.3, a[2] - 0.12], [0, PI, 0.08 * w]), 0.78, 2, "#E8304A"); fer(L, tr(null, [b[0], b[1] - 0.24, b[2] - 0.1], [-0.25, PI + 0.5, 0])); } })];
   }
   const k = k01(T, e.cri - 0.03, e.cri + 0.12), tb = 0.02 * Math.sin(T * 70) * k, P = MERE8, q: Pose = { y: LIT_H / ECH.mere + 0.21 - 0.95, torse: -0.12 + 0.16 * k + tb, tete: [tb, -0.05 - 0.05 * k, tb * 2], jg: [-1.52, 0.08, 0.02], jd: [-1.52, 0.08, 0.02], bg: [-2.15 + tb * 3, 0.62, -1.75], bd: [-2.15 - tb * 3, 0.62, -1.75] };
-  const A = [mere(c, P, 0, q, F("grand", "inquiet", "o"), T > e.cri - 0.02 ? 2 : 1, { st: MERE_NUIT, posture: "assis", etat: { saisit: ["lit", "tete de lit"] }, plus: (L, sq) => lunettes(L, tr(sq.tete, [0, 0.46 + 0.05 * Math.abs(Math.sin(T * 47)) * k, 0.45 + 0.03 * k], [0, 0, 0.16 * Math.sin(T * 53) * k])) })];
-  const b = saisir(PARF8B, -0.12, ECH.parfait, raide(T, PARF8B, -0.12, { tete: [-0.1, -0.03, 0.08] }), { d: [PARF8B[0] - 0.72, 1.5, PARF8B[2] + 0.5] });
+  const A = [mere(c, P, 0, q, F("grand", "inquiet", "o"), T > e.cri - 0.02 ? 2 : 1, { st: MERE_NUIT, posture: "assis", etat: { saisit: ["lit", "tete de lit"] }, plus: (L, sq) => { hurle(L, sq as SqP, k * (0.92 + 0.08 * Math.sin(T * 44))); lunettes(L, tr(sq.tete, [0, 0.46 + 0.05 * Math.abs(Math.sin(T * 47)) * k, 0.45 + 0.03 * k], [0, 0, 0.16 * Math.sin(T * 53) * k])); } })];
+  const b = saisir(PARF8B, -0.12, ECH.parfait, raide(T, PARF8B, -0.12, { roulis: 0.26, tete: [-0.12, -0.03, -0.06] }), { d: [PARF8B[0] - 0.62, 1.42, PARF8B[2] + 0.62] });
   A.push(parfait(PARF8B, -0.12, b, 0, { plus: (L, sq) => { const m = main(sq as SqP, "d"); fer(L, tr(null, [m[0], m[1] - 0.24, m[2] + 0.12], [-0.2, 0.3, 0])); } }));
   return A;
 }
@@ -262,7 +262,7 @@ const memoT = new WeakMap<Donnees, ReturnType<typeof trajet>>();
 const course = (d: Donnees) => memoT.get(d) ?? (memoT.set(d, trajet([[-0.62, -11.5], [-0.62, -3.1]], E(d).c("s9p1") - 0.75, 6, { ry0: 0, ryFin: 0, arrivee: E(d).freine + 0.12 })), memoT.get(d)!);
 export function caddieDe(c: Ctx): Caddie | null {
   const { d, T, e, p } = c;
-  if (p === "s9p1") { const m = suit(course(d), T, ECH.mere), z = m.p[2] + 0.62, r = mel(0.28, 1.02, k01(T, e.freine - 0.28, e.freine + 0.16)) + 0.12 * sursaut(T, e.freine + 0.16, 12, 0.16) * (T > e.freine + 0.16 ? 1 : 0), M = tr(null, [m.p[0], 0, z], [0, r, 0]); return { K: pt(M, [0, 0, 1.12]), ry: r, roue: m.p[2] * 7.6 }; }
+  if (p === "s9p1") { const m = suit(course(d), T, ECH.mere), z = m.p[2] + 0.62, r = mel(0.78, 1.1, k01(T, e.freine - 0.28, e.freine + 0.16)) + 0.12 * sursaut(T, e.freine + 0.16, 12, 0.16) * (T > e.freine + 0.16 ? 1 : 0), M = tr(null, [m.p[0], 0, z], [0, r, 0]); return { K: pt(M, [0, 0, 1.12]), ry: r, roue: m.p[2] * 7.6 }; }
   if (p === "s9p3") return { K: K9, ry: -0.75, roue: 0 };
   if (p === "s10p1" || p === "s10p2") return { K: K10, ry: 0, roue: 0 };
   if (p === "s11p1") return { K: [0, 0, zFin(c)], ry: 0.03 * Math.sin(T * 2.1), roue: zFin(c) * 7.6 };
@@ -278,7 +278,7 @@ function s9(c: Ctx): ActeurM[] {
     const cd = caddieDe(c)!, M = tr(null, cd.K, [0, cd.ry, 0]), m = suit(course(d), T, ECH.mere), v = k01(T, e.vite - 0.08, e.vite + 0.1);
     let q = saisir(m.p, m.ry, ECH.mere, { ...m.pose, tete: [0.02, -0.02, 0.05 * Math.sin(T * 9)] }, { d: pt(M, [-0.42, 1.76, -1.16]), g: pt(M, [0.3, 1.76, -1.16]) });
     if (!m.enMarche) q = { ...respire(q, T, 1, 0.8), jg: q.jg, jd: q.jd, bg: mixM(q.bg, [-2.35 + 0.35 * Math.sin(T * 16), 0.3, -0.5], v) };
-    const pf = pt(M, [0, FOND, 0.08]), pen = 0.2 * sursaut(T, e.freine, 9, 0.22) * (T > e.freine - 0.02 ? 1 : 0);
+    const pf = pt(M, [0, FOND, 0.08]), pen = -0.2 * sursaut(T, e.freine, 9, 0.22) * (T > e.freine - 0.02 ? 1 : 0);
     return [mere(c, m.p, m.ry, q, F("grand", "colere", "force"), pm, { st: MERE_MATIN, etat: { touche: ["parfait"], recule: true } }), parfait(pf, cd.ry * 0.35, { ...raide(T, pf, cd.ry * 0.35), roulis: pen }, 0, { etat: { glisse: true, saisit: ["caddie"], touche: ["mere"] } })];
   }
   if (p === "s9p2") {
@@ -300,9 +300,9 @@ function s10(c: Ctx): ActeurM[] {
   const th = enCaddie(c, K10, 0, b ? { tete: [-0.05, mel(-0.22 * leve, 0.02, red), 0.08 * red], torse: -0.06 } : { torse: 0.02, tete: [0.04 * w, 0.02, 0.06], bd: [-0.75, 0.35, -1.6 + 0.12 * w] }, b ? (red > 0.5 ? F("normal", "plat", "pince") : F("haut", "inquiet", "triste", [0, -0.6])) : F("grand", "triste", "triste"), pt0, { fixe: true, nb: 0.3 * w });
   A.push(th);
   // la mère brandit le bon
-  const hc: V3 = m3([M10[0] - 0.28, 1.5, M10[2] + 0.5], [M10[0] - 0.3, 2.86, M10[2] + 0.28], leve), PM = M10, qm = saisir(PM, -0.15, ECH.mere, tient(T, PM, -0.15, ECH.mere, { torse: 0.02, tete: [-0.1, -0.02, -0.08 + 0.04 * w], bg: G.hanche() }, 1), { d: hc });
-  A.push(mere(c, PM, -0.15, qm, F("joie", "haut", "sourire"), 0, { st: MERE_MATIN, etat: { saisit: ["comptoir"] }, plus: (L, sq) => { if (leve > 0.02) { const m = main(sq as SqP, "d"); coupon(L, tr(null, [m[0] - 0.34, m[1] + 0.12, m[2] + 0.16], [0, -0.05, 0.05 + 0.04 * w]), 1.12); } } }));
-  const cb = tr(null, [hc[0] - 0.34, hc[1] - 0.05, hc[2] + 0.2]);
+  const hc: V3 = m3([M10[0] - 0.28, 1.5, M10[2] + 0.5], [M10[0] - 0.44, 2.66, M10[2] + 0.2], leve), PM = M10, qm = saisir(PM, -0.15, ECH.mere, tient(T, PM, -0.15, ECH.mere, { torse: 0.02, tete: [-0.1, -0.02, -0.08 + 0.04 * w], bg: G.hanche() }, 1), { d: hc });
+  A.push(mere(c, PM, -0.15, qm, F("joie", "haut", "sourire"), 0, { st: MERE_MATIN, etat: { saisit: ["comptoir"] }, plus: (L, sq) => { if (leve > 0.02) { const m = main(sq as SqP, "d"); coupon(L, tr(null, [m[0] - 0.3, m[1] + 0.42 * leve, m[2] + 0.2], [0, -0.05, 0.05 + 0.04 * w]), 1.25); } } }));
+  const cb = tr(null, [hc[0] - 0.42, hc[1] + 0.3, hc[2] + 0.24]);
   A.push(b ? scanne(c, V10, 0.45, "g", [V10[0] + 0.62, 2.3, V10[2] + 0.55], cb, on, 0.8, { bd: G.hanche(), tete: [0.15, -0.08, 0.1] }, F("plisse", "plat", "ferme", [0.4, -0.2])) : vendeuse(c, V10, 0.4, tient(T, V10, 0.4, ECH.vendeuse, { bg: G.hanche(), bd: [-0.7, 0.12, -1.75], tete: [0.05, 0.03, 0.1] }, 3), F("plisse", "plat", "ferme", [0.3, 0.2])));
   return A;
 }

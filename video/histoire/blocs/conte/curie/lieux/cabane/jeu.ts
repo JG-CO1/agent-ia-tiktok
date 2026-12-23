@@ -128,7 +128,7 @@ function joue(d: Donnees, T: number): Jeu {
       return J(ostwald(T, F(T > k.ecurie - 0.05 ? "joie" : "normal", "haut", par ? "rire" : "sourire", [0, 0]), { ry: -0.72, tete: [0.12 * Math.sin(T * 3.1), -0.02 + 0.04 * g, 0], bd: [-0.95 - 0.16 * g, 0.42, -0.95], bg: [-0.2, 0.14, -0.35 + 0.1 * g], ouv: par }));
     }
     case "CAB-6": return J(ostwald(T, F("grand", "haut", T > k.patates ? "rire" : "o", [0, 0.3]), { p: [-4.5, 0, 0.36], ry: 0.06, torse: 0.1, tete: [0.0, 0.2, 0.02], bg: [0.1, 0.12, -0.5], bd: [0.1, 0.12, -0.5], ouv: T > k.patates ? 1 : 0 }));
-    case "CAB-7": { const q = SEAUX[0], u7 = 0.12 * Math.sin((T - k.fuit) * 7) * fen(T, k.fuit - 0.1, k.fuit, k.fuit + 0.4, k.fuit + 0.6); return J(marie(T, F("normal", "inquiet", "pince", [-0.1, 0.35]), [q[0] - 0.3, 0, q[2] - 1.25], { ry: 0.2, torse: 0.56, tete: [0.0, 0.02 + u7, 0.1], bg: [-0.62, 0.06, -0.5], bd: [-0.62, 0.06, -0.5] })); }
+    case "CAB-7": { const q = SEAUX[0], u7 = 0.12 * Math.sin((T - k.fuit) * 7) * fen(T, k.fuit - 0.1, k.fuit, k.fuit + 0.4, k.fuit + 0.6); return J(marie(T, F("normal", "inquiet", "pince", [-0.1, 0.35]), [q[0] + 0.15, 0, q[2] - 1.25], { ry: 0.02, torse: 0.66, tete: [-0.25, 0.02 + u7, 0.1], bg: [-0.62, 0.06, -0.5], bd: [-0.62, 0.06, -0.5] })); }
     case "CAB-8": {
       const sau = k01(T, k.partout - 0.1, k.partout + 0.18), M: V3 = [-4.6, 0, 0.42], t = pt(tr(null, [0, 0, 0]), [0, 0, 0]); void t;
       return J(marie(T, F("grand", "inquiet", "o", [0, 0.2]), M, { ry: 0.1, torse: 0.4, tete: [0.42, -0.18 + 0.05 * Math.sin(T * 7), 0], g: [-4.28, 1.27, 1.32], d: [-4.98, 1.27, 1.26], fort: 0.3 }),
@@ -138,7 +138,7 @@ function joue(d: Donnees, T: number): Jeu {
     case "CHA-1": { const e = k01(T, k.passe + 0.05, k.journees + 0.35); return J(remue(T, { ry: 0, entre: e, face: F("normal", "plat", "ferme"), tete: [mel(0.12, 0.3, e), 0.06, 0] })); }
     case "CHA-2": return J(remue(T, { ry: 0.35, face: F("bas", "plat", "ferme", [0.1, 0.2], ["sueur"] as Face["traits"]), tete: [0.24, 0.12, 0] }));
     case "CHA-3": {
-      const p: V3 = [1.65, 0, 2.1], rr = 0.35 * Math.sin(u * 1.5), m: V3 = loc(p, 0.1, [0.02, 1.46, 0.74]);
+      const p: V3 = [1.65, 0, 2.1], rr = 0.35 * Math.sin(u * 1.5), m: V3 = loc(p, 0.1, [0.02, 1.49, 0.76]);
       return J(marie(T, F("bas", "doux", "ferme", [0, 0.25]), p, { ry: 0.1, torse: 0.1, tete: [0.05, 0.22, 0.05], g: [m[0] + 0.16, m[1] - 0.06, m[2]], d: [m[0] - 0.16, m[1] - 0.06, m[2]], plus: (L, sq) => { const g = pt(mainDe(sq, "g"), [0, -0.02, 0.05]), h = pt(mainDe(sq, "d"), [0, -0.02, 0.05]); caillou(L, [(g[0] + h[0]) / 2, (g[1] + h[1]) / 2 + 0.17, (g[2] + h[2]) / 2 + 0.03], 0.42, 0.4 + rr); } }));
     }
     case "CHA-4": return J(remue(T, { ry: 0, face: F("normal", "plat", "force"), tete: [0.22, 0.02, 0] }));
@@ -161,14 +161,14 @@ function joue(d: Donnees, T: number): Jeu {
       const M: V3 = [-2.5, 0, -4.18], f = loc(M, 0.25, [0.66, 2.3, 0.72]), t = 0.12 * Math.sin(u * 1.6);
       return J(marie(T, F("plisse", "haut", "pince", [0.1, 0]), M, { ry: 0.25, torse: 0.1, tete: [0.2, -0.06, 0.08 + t * 0.3], g: [f[0], f[1], f[2]], bd: [-0.55, 0.0, -0.9], plus: (L, sq) => fiole(L, tr(null, pt(mainDe(sq, "g"), [0, -0.05, 0.08]), [0, 0, t]), "#C89A4A", 0.45, 0.95) }));
     }
-    case "POL-2": { const M: V3 = [-2.2, 0, -4.1], e = k01(T, a + 0.1, k.paye - 0.9), x = mel(-2.72, -2.3, e), y = 1.36 + 0.02 * Math.sin(T * 23) * (e < 1 ? 1 : 0); return J(marie(T, F("bas", "doux", "ferme", [0, 0.3]), M, { ry: -0.05, torse: 0.3, tete: [mel(-0.2, 0.3, k01(T, k.paye - 0.25, k.paye)), 0.12, 0], d: [x, y, -3.27 + 0.02 * Math.cos(T * 19)], bg: [-0.75, 0.1, -1.0], plus: plume })); }
+    case "POL-2": { const M: V3 = [-2.2, 0, -4.1], e = k01(T, a + 0.1, k.paye - 0.9), x = mel(-3.3, -2.92, e), y = 1.36 + 0.02 * Math.sin(T * 23) * (e < 1 ? 1 : 0); return J(marie(T, F("bas", "doux", "ferme", [0, 0.3]), M, { ry: -0.05, torse: 0.3, tete: [mel(-0.2, 0.3, k01(T, k.paye - 0.25, k.paye)), 0.12, 0], d: [x, y, -3.2 + 0.02 * Math.cos(T * 19)], bg: [-0.75, 0.1, -1.0], plus: plume })); }
     case "POL-3": {
       const e = k01(T, a, a + 0.7), c: V3 = [COUPE1[0], 1.45, COUPE1[2]];
       return J(marie(T, F("grand", "haut", e > 0.6 ? "sourire" : "o", [0.1, 0.1]), [-2.86, 0, -4.16], { ry: 0.55, torse: mel(0.2, 0.36, e), tete: [0.12, 0.05, 0.05], bg: [-0.1, 0.02, -0.5], bd: [-0.5, 0, -1.2], plus: (L, sq) => reflets(L, sq, e, "#FFE9B0") }), pierre(T, F("grand", "haut", e > 0.7 ? "sourire" : "o", [-0.1, 0.1]), [-0.94, 0, -4.16], { ry: -0.55, torse: mel(0.16, 0.34, e), tete: [-0.12, 0.05, -0.05], bg: [-0.5, 0, -1.1], bd: [-0.1, 0.02, -0.5], regard: undefined, plus: (L, sq) => reflets(L, sq, e, "#FFE9B0") })); void c;
     }
     case "POL-4": {
-      const p: V3 = [-2.45, 0, -4.18], e = k01(T, k.appelle + 0.1, k.polonium + 0.42), g = loc(p, 0.12, [0.34, 1.37, 0.8]), h = loc(p, 0.12, [mel(-0.1, 0.44, e), 1.34 + 0.02 * Math.sin(T * 21), 0.9]);
-      return J(marie(T, F("bas", "doux", e > 0.85 ? "sourire" : "langue", [0.05, 0.3]), p, { ry: 0.12, torse: 0.14, tete: [0.08, 0.2, 0.08], g, d: h, plus: (L, sq) => { const q = pt(mainDe(sq, "g"), [0, -0.12, 0.1]); fiole(L, tr(null, q, [0, 0.12, 0]), "#C89A4A", 0.7, 1.15); pq(L, [q[0] + 0.02, q[1] + 0.162, q[2] + 0.202], [0.6, 0.224], texFiole("Polonium", borne((T - k.appelle - 0.1) / (k.polonium + 0.42 - k.appelle - 0.1))), { r: [0, 0.12, 0], rug: 0.9 }); plume(L, sq); } }));
+      const p: V3 = [-2.45, 0, -4.18], e = k01(T, k.appelle + 0.1, k.polonium + 0.42), g = loc(p, 0.12, [0.3, 1.39, 0.78]), h = loc(p, 0.12, [mel(-0.22, 0.2, e), 1.36 + 0.02 * Math.sin(T * 21), 0.9]);
+      return J(marie(T, F("bas", "doux", e > 0.85 ? "sourire" : "langue", [0.05, 0.3]), p, { ry: 0.12, torse: 0.14, tete: [0.08, 0.2, 0.08], g, d: h, plus: (L, sq) => { const q = pt(mainDe(sq, "g"), [0, -0.12, 0.1]); fiole(L, tr(null, [q[0] - 0.36, q[1] + 0.27, q[2] + 0.06], [0, 0.12, -PI / 2]), "#C89A4A", 0.7, 1.35); pq(L, [q[0] - 0.06, q[1] + 0.27, q[2] + 0.3], [0.68, 0.254], texFiole("Polonium", borne((T - k.appelle - 0.1) / (k.polonium + 0.42 - k.appelle - 0.1))), { r: [0, 0.12, 0], rug: 0.9 }); plume(L, sq); } }));
     }
     case "POL-5": {
       const p: V3 = [-2.1, 0, -4.1], e = k01(T, k.pays - 0.15, k.pays + 0.35), w = (T - a) * 3.1, h: V3 = [-2.2 + 0.32 * Math.cos(w), 1.37, -3.18 + 0.2 * Math.sin(w * 1.3)];
@@ -193,11 +193,11 @@ function joue(d: Donnees, T: number): Jeu {
       pers(T, "savant1", SAVANT(1), SERIEUX, [-5.55, 0, -0.9], { ry: PI - 0.5, figurant: true }), pers(T, "savant2", SAVANT(3), SERIEUX, [0.55, 0, -1.9], { ry: PI + 0.9, figurant: true })); }
     case "POU-2": { const e = k01(T, a + 0.12, a + 0.55); return J(marie(T, F(e > 0.5 ? "grand" : "bas", "haut", e > 0.6 ? "sourire" : "doux", [0.1, 0.2]), [-2.86, 0, -4.16], { ry: 0.5, torse: 0.26, tete: [0.1, 0.08, 0.05], g: [mel(COUPE1[0], -2.5, e), mel(1.6, 1.42, e) + 0.32 * Math.sin(PI * e), -3.12], bd: [-0.5, 0, -1.1], plus: (L, sq) => { const h = pt(mainDe(sq, "g"), [0, -0.04, 0.05]); cy(L, [h[0], h[1] - 0.1, h[2]], [0.4, 0.05, 0.4], "#C8963C", "metal", [0, 0, 0.5 * e], null, undefined, false); sp(L, [h[0], h[1] - 0.05, h[2]], [0.09, 0.09, 0.09], "#8A6420", "metal"); reflets(L, sq, e); } }),
       pierre(T, F("grand", "haut", e > 0.6 ? "rire" : "o", [-0.1, 0.2]), [-0.94, 0, -4.16], { ry: -0.55, torse: 0.28, tete: [-0.1, 0.08, -0.05], bg: [-0.5, 0, -1.1], bd: [-0.5, 0, -1.1], plus: (L, sq) => reflets(L, sq, e) })); }
-    case "POU-3": return J(pierre(T, F("plisse", "haut", "pince", [0, 0.3]), [-4.2, 0, -4.2], { ry: -0.25, torse: 0.2, tete: [-0.12, 0.12, 0], bg: [-0.4, 0, -0.9], bd: [-0.4, 0, -0.9] }));
+    case "POU-3": return J(pierre(T, F("plisse", "haut", "pince", [0, 0.3]), [-3.72, 0, -4.2], { ry: -0.42, torse: 0.2, tete: [-0.15, 0.12, 0], bg: [-0.4, 0, -0.9], bd: [-0.4, 0, -0.9] }));
     case "POU-4": return J(marie(T, F("bas", "doux", "sourire", [0, 0.3]), [2.35, 0, 4.7], { ry: -0.72, torse: 0.16, tete: [-0.1, 0.24, 0], bg: [-0.45, -0.1, -0.9], bd: [-0.45, -0.1, -0.9] }));
     case "POU-5": {
       const n = k01(T, k.eteint, k.eteint + 0.3), t = k01(T, k.eteint + 0.25, k.eteint + 0.9);
-      return J(marie(T, F("grand", "haut", n > 0.5 ? "rire" : "doux", [0, -0.1]), [-2.55, 0, -1.5], { ry: 0.6, tete: [mel(0.4, -0.75, t), mel(0, -0.16, t), 0], bg: mixM([-0.3, 0.1, -0.5], [-0.95, 0.4, -1.3], t), bd: mixM([-0.3, 0.1, -0.5], [-0.95, 0.4, -1.3], t), ouv: 0 }), pierre(T, F("normal", "doux", "sourire", [0, 0]), [-0.55, 0, -2.55], { ry: -1.2, tete: [mel(-0.2, 0.55, t), mel(0.1, -0.14, t), 0], d: [-1.22, 1.68, -3.02], kd: 1 - k01(T, k.eteint + 0.25, k.eteint + 0.6), bg: [-0.2, 0.08, -0.3] }));
+      return J(marie(T, F("grand", "haut", n > 0.5 ? "rire" : "doux", [0, -0.1]), [-2.55, 0, -1.5], { ry: 0.6, tete: [mel(0.4, -0.75, t), mel(0, -0.16, t), 0], bg: mixM([-0.3, 0.1, -0.5], [-0.95, 0.4, -1.3], t), bd: mixM([-0.3, 0.1, -0.5], [-0.95, 0.4, -1.3], t), ouv: 0 }), pierre(T, F("normal", "doux", "sourire", [0, 0]), [-0.55, 0, -2.55], { ry: -1.2, tete: [mel(-0.2, 0.55, t), mel(0.1, -0.14, t), 0], d: [-1.14, 1.62, -2.62], kd: 1 - k01(T, k.eteint + 0.25, k.eteint + 0.6), bg: [-0.2, 0.08, -0.3] }));
     }
     case "POU-6": return J(marie(T, F("grand", "haut", T > k.noir - 0.1 ? "rire" : "o", [0.1, -0.1]), [-2.7, 0, -1.45], { ry: PI - 0.12, tete: [0.1 * Math.sin(u * 1.2), -0.14, 0.05], bg: [-1.5, -0.42, -1.75], bd: [-1.5, -0.42, -1.75], ouv: 0, plus: (L, sq) => reflets(L, sq, 1.15) }), pierre(T, F("grand", "haut", "sourire", [-0.1, -0.1]), [-1.3, 0, -1.05], { ry: PI + 0.25, tete: [-0.12, -0.1, -0.05], plus: (L, sq) => reflets(L, sq, 1) }));
     case "POU-7": {
@@ -242,7 +242,7 @@ function poche(d: Donnees, T: number, s: Seg): ActeurM[] {
     // pan du veston ouvert, doublure claire, poche de gilet et tube qui dépasse
     const V = tr(sq.torse, [0.5, 0.45, 0.27], [0, -1.25 * ou, 0]); bx(L, [-0.02, 0, 0.02], [0.44, 0.84, 0.05], "#5E4C38", "tissu", undefined, V, undefined, false); bx(L, [-0.02, 0, -0.012], [0.4, 0.8, 0.03], "#8A2E36", "tissu", undefined, V, undefined, false);
     bx(L, [0.24, 0.45, 0.265], [0.42, 0.82, 0.03], "#C8BCA4", "tissu", undefined, sq.torse, undefined, false); bx(L, [0.25, 0.36, 0.3], [0.27, 0.22, 0.05], "#A89A7C", "tissu", undefined, sq.torse, undefined, false); bx(L, [0.25, 0.475, 0.31], [0.29, 0.035, 0.06], "#8E8064", "tissu", undefined, sq.torse, undefined, false);
-    if (ou > 0.3) tubeRadium(L, tr(sq.torse, [0.25, 0.58, 0.31], [0, 0, 0.12 + PI]), t, k01(ou, 0.3, 0.7), 0.66);
+    if (ou > 0.3) tubeRadium(L, tr(sq.torse, [0.25, 0.66, 0.31], [0, 0, 0.12]), t, k01(ou, 0.3, 0.7), 0.66);
   } }, st);
   if (s === "POC-1") return [pi]; // gros plan : les curieux sont hors champ
   return [pi, ...[0, 1, 2, 3].map((i) => curieux(T, i, pench))];

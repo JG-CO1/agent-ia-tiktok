@@ -1,0 +1,77 @@
+{
+ "fichier": "output/video_A_laverie/VIDEO_A_LAVERIE_TREIZE.mp4",
+ "Mo": 90.6,
+ "flux": [
+  {
+   "codec_name": "h264",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "30/1",
+   "duration": "83.300000",
+   "nb_read_packets": "2499",
+   "side_data_list": [
+    {}
+   ]
+  },
+  {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "duration": "83.306000",
+   "nb_read_packets": "3906"
+  }
+ ],
+ "images_attendues": 2499,
+ "erreurs": [],
+ "noir": [],
+ "fige": [],
+ "silence": [],
+ "loudness": {
+  "I": "-16.5",
+  "LRA": "3.4",
+  "crete": "-3.7"
+ },
+ "synchro": [
+  {
+   "t": 3,
+   "decalage_ms": 5.0,
+   "corr": 0.96
+  },
+  {
+   "t": 41.6,
+   "decalage_ms": 5.0,
+   "corr": 0.99
+  },
+  {
+   "t": 74.3,
+   "decalage_ms": 5.0,
+   "corr": 0.94
+  }
+ ],
+ "plans": 32,
+ "coupes_vues": "31/31",
+ "images_flash": [
+  478
+ ],
+ "coupes_hors_plan": [
+  30.1667,
+  31.2667,
+  31.3,
+  32.5,
+  32.5333,
+  46.0667
+ ],
+ "plan_le_plus_long": [
+  "ensemble",
+  74.7,
+  4.55
+ ],
+ "physique": "laverie-treize (laverie) : 2499 images, 0 grave(s), 0 moyenne(s), 3 légère(s)",
+ "physique_ok": true,
+ "planches": [
+  "/tmp/controles/laverie-treize-24.jpg",
+  "/tmp/controles/laverie-treize-plans-1.jpg",
+  "/tmp/controles/laverie-treize-plans-2.jpg"
+ ]
+}

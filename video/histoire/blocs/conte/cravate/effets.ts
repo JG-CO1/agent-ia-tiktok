@@ -71,7 +71,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d);
   if (ou === "chambre" && ["chaise", "joues", "perds", "laisse", "question"].includes(pl)) { const c = pl === "chaise" ? chaiseJade(d, T) : { p: [JADE_A[0], 0, JADE_A[2] - 0.12] as V3, ry: 0 }; chaise(L, repere(c.p, c.ry), 0.62, "#B8783E", "bois", "#E8B84A"); }
   if (ou === "infini") { CH_I(L, [INF_A[0] - 0.1, 0, INF_A[2] - 0.06], RY_I); CH_I(L, [INF_M[0] + 0.1, 0, INF_M[2] - 0.06], -RY_I); table(L, repere([0, 0, -0.35]), [1.5, 1.18, 1.1], "#9A5E34", "bois", "table"); }
-  if (ou === "marcel" || ou === "depart") { const k = pl === "vu" ? k01(T, e.partir + 0.3, e.partir + 0.75) : 0; porte(L, [-0.35, 0, 5.2], 0, -1.45 * k, { c: "#8A3A32", l: 1.6 }); }
+  if (ou === "marcel" || ou === "depart") { const k = pl === "vu" ? k01(T, e.partir + 0.3, e.partir + 0.75) : 0; porte(L, [-0.5, 0, 5.2], 0, -1.75 * k, { c: "#8A3A32", l: 1.9 }); }
   return L;
 }
 

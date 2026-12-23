@@ -33,7 +33,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("glisse", a("LET-3") + 0.02, 0.3, { duree: 0.4 }); S("tissu", k.tampon - 0.34, 0.2, { duree: 0.3 }); S("tampon", k.tampon - 0.01, 0.66, { duck: 0.12 }); S("feuille", k.tampon + 0.75, 0.24);
   S("page", a("LET-4") + 0.02, 0.24); k.lignes.forEach(([x, y], i) => S(i % 2 ? "plume-2" : "plume", x, 0.46, { duree: y - x + 0.08, duck: 0.2 })); S("encrier", k.lignes[1][0] - 0.3, 0.18);
   // la ligne vide : la goutte, puis plus rien
-  S("goutte", k.goutte + 0.17, 0.62, { duck: 0.1 }); S("tissu", k.goutte + 0.62, 0.16);
+  S("goutte", k.goutte + 0.17, 0.62, { duck: 0.1 });
   S("fige", k.attends - 0.02, 0.6, { duck: 0.15, duree: 1.1, fade: 0.4 });
   S("bouillon", a("ABS-3"), 0.5, { duree: 1.6 }); S("fonte", a("ABS-3") + 0.28, 0.4); S("fonte", a("ABS-3") + 1.12, 0.3);
   for (let i = 0; i < 6; i++) S("craie", k.mot + 0.05 + i * 0.17, 0.46 + 0.04 * (i % 2), { duck: 0.2 }); S("vide", k.pasSonNom - 0.35, 0.46, { duck: 0.25 });

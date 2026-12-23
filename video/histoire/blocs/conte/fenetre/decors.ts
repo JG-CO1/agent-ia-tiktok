@@ -127,7 +127,7 @@ function solRue(L: ListeO): void {
 const rue = memo(() => {
   const L = liste(); solRue(L); VITRES.length = 0;
   MAISONS.forEach((q, i) => { const g = i * 3 + 2; VITRES.push(...maisonV(L, repMaison(q.id), { p: 7, c: CM[(i * 7) % 10], volets: CV[(i * 5) % 6], porte: CP[i % 5], k: i % 4 === 1 ? "bois" : i % 5 === 2 ? "brique" : "platre", g, ...q })); });
-  for (const [x, z] of [[-5.6, -26.6], [5.6, -17], [5.7, 1.2], [-5.7, 12], [5.6, 22.4]] as Array<[number, number]>) lampadaire(L, [x, 0, z], x < 0 ? PI / 2 : -PI / 2, 1, 5.2);
+  for (const [x, z] of [[-5.6, -26.6], [5.6, -17], [5.7, 1.2], [-5.7, 12], [5.6, 25.6]] as Array<[number, number]>) lampadaire(L, [x, 0, z], x < 0 ? PI / 2 : -PI / 2, 1, 5.2);
   // derrière la rue : église, collines, sapins
   for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1; bx(L, [s * (22 + 5 * alea(i)), 2.6, 26 - i * 5.4], [8.5, 5.4 + 2 * alea(i * 3), 7], CM[(i * 3) % 10], "platre", undefined, null, undefined, F); bx(L, [s * (22 + 5 * alea(i)), 6.4 + alea(i * 3), 26 - i * 5.4], [6.6, 2.2, 7.4], NEIGE, "neige", [0, 0, PI / 4], null, undefined, F); }
   bx(L, [-3, 7, -72], [6, 14, 6], "#8E9CC0", "pierre", undefined, null, undefined, F); for (let i = 0; i < 6; i++) bx(L, [-3, 14.6 + i * 1.5, -72], [5.6 * (1 - i / 6.2), 1.55, 5.6 * (1 - i / 6.2)], i % 2 ? "#5A6A98" : NEIGE2, "neige", undefined, null, undefined, F); bx(L, [-3, 11, -68.9], [1.4, 2.4, 0.1], "#FFC868", "lum", undefined, null, 1.3, F);

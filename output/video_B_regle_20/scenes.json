@@ -1,0 +1,436 @@
+{
+ "titre": "Dans ma ville, il est interdit de dire « ça va » si c'est faux… Règle n°20",
+ "duree_s": 79.74,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 239,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La joue",
+   "debut_s": 0,
+   "fin_s": 3.27,
+   "texte": "J'ai dit « ça va ». Et ma joue s'est fissurée.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "J'ai dit « ça va ». Et ma joue s'est fissurée.",
+     "debut_s": 0.1,
+     "fin_s": 3.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.69,
+     "image": "IMAGE 0 — « J'ai dit “ça va” » (accroche) : très gros plan de Noé, la fissure dorée lui traverse DÉJÀ la joue, un tesson tombe, son œil le suit, sa main monte ; derrière, le copain attend"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.69,
+     "duree_s": 1.51,
+     "image": "« Et ma joue s'est fissurée » : Noé regarde l'or au bout de ses doigts ; derrière lui, Adam sursaute, main sur la bouche"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°20",
+   "debut_s": 3.27,
+   "fin_s": 9.56,
+   "texte": "C'est la règle n°20, dans ma ville. Tu dis pas « ça va » si c'est pas vrai. Sinon, tu craques. Genre, en vrai.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "C'est la règle n°20, dans ma ville. Tu dis pas « ça va » si c'est pas vrai. Sinon, tu craques. Genre, en vrai.",
+     "debut_s": 3.27,
+     "fin_s": 9.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.21,
+     "duree_s": 3.82,
+     "image": "« C'est la règle n°20 » : le panneau, puis la caméra glisse sur un voisin qui jure que « ça va »… et se fend en direct"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 7.03,
+     "duree_s": 2.48,
+     "image": "« Sinon, tu craques. Genre, en vrai » : son doigt de porcelaine se détache, rebondit, il le ramasse poliment"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Scotch et agrafes",
+   "debut_s": 9.56,
+   "fin_s": 16.12,
+   "texte": "La boulangère, elle a l'oreille au scotch. Mon prof de maths, il tient avec des agrafes. Franchement, personne va bien, ici.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "La boulangère, elle a l'oreille au scotch. Mon prof de maths, il tient avec des agrafes. Franchement, personne va bien, ici.",
+     "debut_s": 9.56,
+     "fin_s": 16.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 9.5,
+     "duree_s": 2.09,
+     "image": "« La boulangère, elle a l'oreille au scotch » : l'oreille glisse, elle la rattrape, un coup de scotch, sourire"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 11.59,
+     "duree_s": 2.31,
+     "image": "« Mon prof de maths, il tient avec des agrafes » : clac sur la joue, clac sur le front, devant ses équations"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 13.9,
+     "duree_s": 2.16,
+     "image": "« Personne va bien, ici » (contrechamp) : toute la classe fissurée lève le pouce ; Noé au milieu"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Sami",
+   "debut_s": 16.12,
+   "fin_s": 24.33,
+   "texte": "Sauf mon grand frère, Sami. Lui, pas une fissure. Ça va, frérot. T'inquiète. Il dit ça tous les jours. J'le trouvais trop fort.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Sauf mon grand frère, Sami. Lui, pas une fissure.",
+     "debut_s": 16.12,
+     "fin_s": 19.39
+    },
+    {
+     "qui": "sami",
+     "texte": "Ça va, frérot. T'inquiète.",
+     "debut_s": 19.37,
+     "fin_s": 21.34
+    },
+    {
+     "qui": "narrateur",
+     "texte": "Il dit ça tous les jours. J'le trouvais trop fort.",
+     "debut_s": 21.3,
+     "fin_s": 24.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 16.06,
+     "duree_s": 3.25,
+     "image": "« Sauf mon grand frère, Sami » : il arrive, impeccable ; Noé l'inspecte à la loupe, rien"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.31,
+     "duree_s": 1.93,
+     "image": "SAMI : « Ça va, frérot. T'inquiète. » (gros plan) : clin d'œil, pouce de cuir"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 21.24,
+     "duree_s": 3.03,
+     "image": "« Il dit ça tous les jours. J'le trouvais trop fort » : Sami fait voler les crêpes, Noé applaudit"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Les gants",
+   "debut_s": 24.33,
+   "fin_s": 30.19,
+   "texte": "Par contre, il garde ses gants. Tout l'temps. Même en plein été. Même pour manger. Il me dit qu'c'est un style.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Par contre, il garde ses gants. Tout l'temps. Même en plein été. Même pour manger. Il me dit qu'c'est un style.",
+     "debut_s": 24.33,
+     "fin_s": 30.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 24.27,
+     "duree_s": 2.34,
+     "image": "« Par contre, il garde ses gants. Tout l'temps » (gros plan) : il resserre le cuir noir"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 26.61,
+     "duree_s": 1.01,
+     "image": "« Même en plein été » : bermuda, pieds dans la pataugeoire… et gants de cuir ; la glace de Noé fond"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 27.62,
+     "duree_s": 2.5,
+     "image": "« Même pour manger. Il me dit qu'c'est un style » : la fourchette en gants, puis la pose"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le scotch",
+   "debut_s": 30.19,
+   "fin_s": 36.85,
+   "texte": "Mardi, pour rigoler, j'ai tiré sur un gant. Et dessous… y'avait du scotch. Que du scotch, et des morceaux.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Mardi, pour rigoler, j'ai tiré sur un gant. Et dessous… y'avait du scotch. Que du scotch, et des morceaux.",
+     "debut_s": 30.19,
+     "fin_s": 36.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 30.13,
+     "duree_s": 2.52,
+     "image": "« Mardi, pour rigoler, j'ai tiré sur un gant » : la cuisine, le soir ; Noé tire, tire… le gant cède, il part en arrière"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 32.65,
+     "duree_s": 2.92,
+     "image": "« Et dessous… y'avait du scotch » (gros plan) : une main en morceaux, la lumière passe entre les tessons"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 35.57,
+     "duree_s": 1.23,
+     "image": "« …et des morceaux » : le rire de Noé s'éteint, le gant vide dans les mains"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Depuis quand",
+   "debut_s": 36.85,
+   "fin_s": 45.93,
+   "texte": "Sa main, son bras, son cou. Il était cassé de partout. Depuis quand ? Depuis qu'papa est plus là. Fallait bien qu'y'en ait un qui dise que ça va.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Sa main, son bras, son cou. Il était cassé de partout. Depuis quand ?",
+     "debut_s": 36.85,
+     "fin_s": 41.85
+    },
+    {
+     "qui": "sami",
+     "texte": "Depuis qu'papa est plus là. Fallait bien qu'y'en ait un qui dise que ça va.",
+     "debut_s": 42.15,
+     "fin_s": 45.7
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 36.79,
+     "duree_s": 4.11,
+     "image": "« Sa main, son bras, son cou. Il était cassé de partout » : la caméra suit la fissure, de la main au visage"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 40.9,
+     "duree_s": 1.19,
+     "image": "NOÉ : « Depuis quand ? » : par-dessus l'épaule de Sami"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 42.09,
+     "duree_s": 1.51,
+     "image": "SAMI : « Depuis qu'papa est plus là » (gros plan) : la chaise vide, la veste d'homme sur le dossier"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 43.6,
+     "duree_s": 2.27,
+     "image": "SAMI : « Fallait bien qu'y'en ait un qui dise que ça va » : il ne quitte pas la chaise des yeux"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "La vérité",
+   "debut_s": 45.93,
+   "fin_s": 53.59,
+   "texte": "J'savais pas quoi faire. Alors j'ai dit la vérité. Moi, ça va pas, Sami. Il me manque trop. Et ma joue… elle s'est refermée.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "J'savais pas quoi faire. Alors j'ai dit la vérité. Moi, ça va pas, Sami. Il me manque trop. Et ma joue… elle s'est refermée.",
+     "debut_s": 45.93,
+     "fin_s": 53.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 45.87,
+     "duree_s": 2.67,
+     "image": "« J'savais pas quoi faire. Alors j'ai dit la vérité » : les deux frères, la chaise entre eux ; Noé fait un pas"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 48.54,
+     "duree_s": 2.67,
+     "image": "NOÉ : « Moi, ça va pas, Sami. Il me manque trop. » : il lève les yeux vers lui"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 51.21,
+     "duree_s": 2.32,
+     "image": "« Et ma joue… elle s'est refermée » (très gros plan) : l'or court dans la fissure et la soude"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Moi non plus",
+   "debut_s": 53.59,
+   "fin_s": 58.83,
+   "texte": "Il m'a regardé. Il tremblait. Moi non plus, frérot. Ça va pas du tout.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Il m'a regardé. Il tremblait.",
+     "debut_s": 53.59,
+     "fin_s": 55.99
+    },
+    {
+     "qui": "sami",
+     "texte": "Moi non plus, frérot. Ça va pas du tout.",
+     "debut_s": 56.22,
+     "fin_s": 58.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 53.53,
+     "duree_s": 2.63,
+     "image": "« Il m'a regardé. Il tremblait » : Sami baisse les yeux sur lui, la lumière bat sous le sweat"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 56.16,
+     "duree_s": 2.61,
+     "image": "SAMI : « Moi non plus, frérot. Ça va pas du tout. » (gros plan) : les fissures s'illuminent"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Mille morceaux",
+   "debut_s": 58.83,
+   "fin_s": 66.67,
+   "texte": "Et là, tout a pété. Mille morceaux, dans toute la cuisine. Et dessous, y'avait mon frère. Entier. Qui pleurait.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Et là, tout a pété. Mille morceaux, dans toute la cuisine. Et dessous, y'avait mon frère. Entier. Qui pleurait.",
+     "debut_s": 58.83,
+     "fin_s": 66.35
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 58.77,
+     "duree_s": 2.59,
+     "image": "« Et là, tout a pété » : la coque de porcelaine explose, plus de mille éclats blancs et dorés vers nous, au ralenti"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 61.37,
+     "duree_s": 1.23,
+     "image": "« Mille morceaux, dans toute la cuisine » : Noé derrière son bras, les éclats tournent, la lampe balance"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 62.59,
+     "duree_s": 4.02,
+     "image": "« Et dessous, y'avait mon frère. Entier. Qui pleurait » : Sami intact, mains nues, tombe à genoux ; Noé court, ils se serrent"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Trop grands",
+   "debut_s": 66.67,
+   "fin_s": 72.67,
+   "texte": "Ses gants, c'est moi qui les ai, maintenant. Ils sont trois fois trop grands. Mais ça va. Et ma joue, elle a rien dit.",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Ses gants, c'est moi qui les ai, maintenant. Ils sont trois fois trop grands. Mais ça va. Et ma joue, elle a rien dit.",
+     "debut_s": 66.67,
+     "fin_s": 72.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 66.61,
+     "duree_s": 3.46,
+     "image": "« Ses gants, c'est moi qui les ai, maintenant » : Noé et ses gants géants ; Sami, mains nues, éclate de rire"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 70.07,
+     "duree_s": 2.54,
+     "image": "« Mais ça va. Et ma joue, elle a rien dit » (gros plan) : il touche sa joue, rien ; il sourit"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Et toi",
+   "debut_s": 72.67,
+   "fin_s": 78.72,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°21. Et toi, ça va ? Pour de vrai ?",
+   "repliques": [
+    {
+     "qui": "narrateur",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°21. Et toi, ça va ? Pour de vrai ?",
+     "debut_s": 72.67,
+     "fin_s": 78.46
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 72.61,
+     "duree_s": 3.57,
+     "image": "« Abonne-toi, et t'es d'la ville. Demain, règle n°21 » : les deux frères au pied du panneau du lendemain"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 76.18,
+     "duree_s": 3.54,
+     "image": "« Et toi, ça va ? Pour de vrai ? » (gros plan) : Noé nous regarde ; une petite fente dorée court dans le coin de l'image"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ça va ? Pour de vrai ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°21."
+}

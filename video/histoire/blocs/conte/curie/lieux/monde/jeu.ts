@@ -47,7 +47,7 @@ function academie(d: Donnees, T: number, s: Seg): Jeu {
     const S = savant(i + 1), p: V3 = [x, 0, ACA.rang], g = i * 1.9, w = Math.sin(T * (5.2 + 0.8 * alea(i)) + g), chef = s === "ACA-03" && i === 2, par = chef ? dit(d, T, 5, 16, 25) : agite > 0.5 ? bavarde(T, k.vrille - 0.7 + 0.1 * alea(i), k.vrille + 3, i) : 0;
     const type = i % 4, haut = agite * (0.75 + 0.25 * w), z = 2.32, y = 1.3;
     let o: Opt = { ech: S.ech, g, regard: chef ? [-2.4, 2.3, -1.2] : s === "ACA-02" && type === 1 ? [x + 1.5, 2.1, 3.2] : s === "ACA-02" && type === 3 ? [x - 1.5, 2.1, 3.2] : s === "ACA-05" || s === "ACA-06" ? [ACA.tubes[0], 1.9, 1.2] : cible, ouv: par, plus: poilu(i + 1), torse: 0.06 + 0.05 * agite * w };
-    if (chef) { const u = Math.sin(T * 6.1) * 0.5 + 0.5, h = k01(T, k.disent - 0.3, k.disent); o = { ...o, md: [x + 0.92, mel(1.35, 2.42 + 0.1 * u, h), mel(2.3, 2.86, h)], mg: [x - 0.42, y, z], torse: 0.12, tete: [-0.34 + 0.04 * u, 0.0, 0.05 * Math.sin(T * 5)] }; }
+    if (chef) { const u = Math.sin(T * 6.1) * 0.5 + 0.5, h = k01(T, k.disent - 0.3, k.disent); o = { ...o, md: [x + 0.86, mel(1.35, 2.42 + 0.1 * u, h), mel(2.3, 2.86, h)], mg: [x - 0.42, y, z], torse: 0.12, tete: [-0.34 + 0.04 * u, 0.0, 0.05 * Math.sin(T * 5)] }; }
     else if (type === 0) o = { ...o, mg: [x - 0.42, mel(y, 2.5, haut), mel(z, 2.7, haut)], md: [x + 0.45, y, z] };
     else if (type === 1) o = { ...o, mg: [x - 0.4, mel(y, 1.95, haut), mel(z, 2.4, haut)], md: [x + 0.36, mel(y, 1.8, haut), mel(z, 2.45, haut)] };
     else if (type === 2) o = { ...o, md: [x + 0.4, mel(y, 1.6 + 0.12 * w, agite), z], mg: [x - 0.4, y, z] };
@@ -75,6 +75,7 @@ function solvay(d: Donnees, T: number, s: Seg): Jeu {
       A.push(assis(T, "marie", MARIE.noire, (leve > 0.3 ? (f: Face) => f : cil)(leve > 0.5 ? (sou ? F("normal", "haut", "doux", [0, 0], ["joues"]) : FX.digne) : F(ein || cause ? "normal" : "bas", "plat", "ferme"), T, 5), p, mel(-0.12, 0, leve), ASSISE(), { femme: true, ech: E, ouv: par, regard: ein ? [pap[0] - 0.7, 1.9, 0.2] : m3l([pap[0] - 0.05, 1.2, pap[2] + 0.2], [x + 0.3, 2.35, 4], leve), roulis: 0, torse: mel(0.16, 0.06, leve), md: [pap[0] + 0.18, 1.27, pap[2] + 0.1], mg: [x + 0.36, 1.27, -0.12], touche: ["sol5", "sol7"] }));
       return;
     }
+    if (s === "EIN-01" && (i === 4 || i === 5)) return; // sous le cadre, juste devant l'objectif
     const S = savant(i + 21), vo = i === SOLV.marie - 1, par = cause && i % 2 ? bavarde(T, deb(d, s) + 0.2 * i, deb(d, s) + 3, i) : 0, w = Math.sin(T * 3.2 + i * 2);
     A.push(assis(T, `sol${i}`, S.style, F("normal", i % 3 === 0 ? "haut" : "plat", cause && i % 2 ? "sourire" : "ferme", undefined, vieux(i + 21)), p, vo ? 0.14 : 0, ASSISE(), { ech: S.ech, g: i, ouv: vo && !pose ? bavarde(T, deb(d, s) + 1.2, deb(d, s) + 2.4, 2) : par, regard: vo ? [pap[0] - 0.1, 1.35, 0.75] : pose ? obj : ein ? (i % 2 ? [x + 1.2, 2, 0.8] : [x - 0.8, 2, 1.2]) : [x + (i % 2 ? 1.5 : -1.5), 2.0, 1.1], torse: vo ? 0.18 : 0.06, plus: poilu(i + 21), mg: vo ? [pap[0] - 0.12, 1.27, pap[2] + 0.02] : [x + 0.4, cause && i % 4 === 1 ? 1.62 + 0.12 * w : 1.27, 0.0], md: [x - 0.38, cause && i % 4 === 2 ? 1.7 + 0.12 * w : 1.27, 0.0], touche: [i === SOLV.marie + 1 ? "marie" : `sol${i - 1}`, i === SOLV.marie - 1 ? "marie" : `sol${i + 1}`] }));
   });
@@ -88,7 +89,7 @@ function solvay(d: Donnees, T: number, s: Seg): Jeu {
       A.push(tient(T, "einstein", GENS.einstein, cil(face, T, 2), [x, p[1], p[2]], ry, { ech: 1.02, g: 2, y: mel(-0.34, 0, monte), tete: s === "EIN-02" ? [vm - ry - 0.12, 0.13, 0.05 * bee] : s === "EIN-01" ? [0.12 * (1 - lui), -0.02, 0.06 * Math.sin(T * 2)] : pose ? [0.05, 0, 0] : undefined, torse: 0.03, plus: (L, sq) => barbe(L, sq as Parameters<typeof barbe>[1], GENS.einstein.poil, "moustache"), mg: ein ? loc([x, p[1], p[2]], ry, [0.36, 1.62, 0.62]) : undefined, md: ein ? loc([x, p[1], p[2]], ry, [-0.02, 1.52, 0.66]) : undefined, touche: ["dea4", "dea6"] }));
       return;
     }
-    const S = savant(i + 33); A.push(tient(T, `dea${i}`, S.style, F("normal", i % 2 ? "plat" : "haut", "ferme", undefined, vieux(i + 33)), p, 0, { ech: S.ech, g: i * 2, regard: pose ? obj : ein ? (i < SOLV.einstein ? [x + 1.0, 2.7, 0.6] : mt) : [x + (i % 2 ? 1.4 : -1.4), 2.7, -0.7], ouv: cause && i % 3 === 0 ? bavarde(T, deb(d, s), deb(d, s) + 3, i) : 0, touche: [`dea${i - 1}`, `dea${i + 1}`, "einstein"], mg: i % 3 === 1 ? [x + 0.26, p[1] + 1.52, p[2] + 0.46] : undefined, md: i % 4 === 2 ? [x - 0.24, p[1] + 1.4, p[2] + 0.46] : undefined, plus: poilu(i + 33) }));
+    const S = savant(i + 33); A.push(tient(T, `dea${i}`, S.style, F("normal", i % 2 ? "plat" : "haut", "ferme", undefined, vieux(i + 33)), p, 0, { ech: S.ech, g: i * 2, regard: pose ? obj : ein ? [x + (i < SOLV.einstein ? 1.0 : -1.0), 2.72, 0.7] : [x + (i % 2 ? 1.4 : -1.4), 2.7, -0.7], ouv: cause && i % 3 === 0 ? bavarde(T, deb(d, s), deb(d, s) + 3, i) : 0, touche: [`dea${i - 1}`, `dea${i + 1}`, "einstein"], mg: i % 3 === 1 ? [x + 0.26, p[1] + 1.52, p[2] + 0.46] : undefined, md: i % 4 === 2 ? [x - 0.24, p[1] + 1.4, p[2] + 0.46] : undefined, plus: poilu(i + 33) }));
   });
   SOLV.X2.forEach((x, i) => { const S = savant(i + 47); A.push(tient(T, `deb${i}`, S.style, F("normal", i % 2 ? "haut" : "plat", "ferme", undefined, vieux(i + 47)), [x, SOLV.m2, SOLV.z2], 0, { ech: S.ech, g: i * 3, figurant: true, touche: [`deb${i - 1}`, `deb${i + 1}`], regard: pose ? obj : [x + (i % 2 ? -1.4 : 1.4), 3.1, -1.8], plus: poilu(i + 47) })); });
   // le photographe
@@ -147,7 +148,7 @@ export const couvertureM = (o: number): V3 => { const a = PI * o; return [LAB.ca
 function labo(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d), p = LAB.marie;
   if (s === "GUE-02") {
-    const o = cahierK(d, T), c = couvertureM(o), a = k01(T, k.met, k.pause - 0.2), b = k01(T, k.pause + 0.4, k.pause + 0.8), m = m3l([p[0] - 0.55, LAB.y + 0.06, 0.05], [c[0] - 0.02, c[1] + 0.03, c[2] - 0.12], a);
+    const o = cahierK(d, T), c = couvertureM(o), a = k01(T, k.met, k.pause - 0.2), b = k01(T, k.pause + 0.4, k.pause + 0.8), h = k01(T, k.pause + 0.28, k.pause + 0.52), m = m3l([p[0] - 0.55, LAB.y + 0.06, 0.05], [mel(c[0] - 0.02, p[0] - 0.42, h), mel(c[1] + 0.03, LAB.y + 0.08, h), mel(c[2] - 0.12, 0.02, h)], a);
     return J([tient(T, "marie", MARIE.labo, cil(b > 0.4 ? F("normal", "triste", "pince") : F("bas", "triste", "ferme"), T, 3), p, 0, { femme: true, ech: E, tete: [mel(-0.08, 0.05, b), mel(0.3, 0.06, b), 0], torse: 0.08, md: m, mg: [p[0] + 0.62, LAB.y + 0.07, 0.12] })]);
   }
   if (s === "VOI-01") {

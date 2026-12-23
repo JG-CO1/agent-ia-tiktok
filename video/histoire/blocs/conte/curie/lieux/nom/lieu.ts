@@ -95,7 +95,7 @@ function nomOr(L: ListeO, d: Donnees, T: number, k: KK): void {
     const g = i * N_OR + j, X = (i - (N_OR - 1) / 2) * PAS_OR * 1.12, Z = NOM_Z + (j - (N_OR - 1) / 2) * PAS_OR, r = Math.hypot(X * 0.55, (Z - NOM_Z) * 1.2), f = lisse((t * 9 - r) / 1.4); if (f < 0.02) continue;
     const w = 0.5 + 0.5 * Math.sin(X * 0.75 - t * 5.5 + Z * 0.5), pres = Math.hypot(X - PLACE_OR[0], Z - PLACE_OR[2]) < 1.1 ? 0 : 1, h = pres * f * (0.12 + 0.62 * w * lisse(t / 0.8)) * (1 + 3.2 * k01(-Z, 0.1, 2.0) * lisse((t - 0.6) / 0.8)), m = monte(alea(g * 3)); const a = alea(g * 7) * 2 * PI, R = R_MED * Math.sqrt(alea(g * 11)), but: V3 = [MEDAILLE[0] + Math.cos(a) * R, MEDAILLE[1] + Math.sin(a) * R, MEDAILLE[2] - 0.1 + 0.25 * alea(g)];
     if (m > 0.985 && fini > 0.9) continue; const p0: V3 = [X, h / 2, Z], q = m3(p0, but, m), arc = Math.sin(PI * m); const e2 = mel(PAS_OR * 1.0, 0.36, m);
-    B(L, [q[0] + arc * 1.6 * Math.cos(a), q[1] + arc * (1.2 + 1.6 * alea(g * 5)), q[2] + arc * 1.4 * Math.sin(a)], [e2, mel(Math.max(0.04, h), 0.36, m), mel(PAS_OR, 0.36, m)], w > 0.72 ? "#FFE08A" : g % 3 ? "#EDB43C" : "#D8962A", "metal", [m * 3 * alea(g), m * 4 * alea(g * 2), 0]);
+    B(L, [q[0] + arc * 1.6 * Math.cos(a), q[1] + arc * (1.2 + 1.6 * alea(g * 5)), q[2] + arc * 1.4 * Math.sin(a)], [e2, mel(Math.max(0.04, h), 0.36, m), mel(PAS_OR, 0.36, m)], w > 0.72 ? "#FFE489" : g % 3 ? "#FFCB3E" : "#F2AE24", "lisse", [m * 3 * alea(g), m * 4 * alea(g * 2), 0]);
   }
   if (fini > 0) medailleOr(L, tr(null, MEDAILLE, [0.04 * Math.sin(T), 0.22 * Math.sin((T - k.medaille) * 1.2), 0]), (R_MED * 2.5) * (0.7 + 0.3 * fini) * (1 + 0.05 * Math.exp(-Math.max(0, T - k.medaille) * 5)));
   if (fini > 0.5) for (let i = 0; i < 26; i++) { const a = i * 2.4, v = (T * 0.5 + alea(i)) % 1; sp(L, [MEDAILLE[0] + Math.cos(a) * (4.8 + 2.6 * v), MEDAILLE[1] + Math.sin(a) * (4.8 + 2.6 * v), MEDAILLE[2] + 0.4], [0.12 * (1 - v), 0.12 * (1 - v), 0.12 * (1 - v)], "#FFDF90", "lum", undefined, null, 1.5); }
@@ -113,7 +113,7 @@ function stockholm(L: ListeO, T: number, k: KK, cam: Cam3): void {
 function maison(L: ListeO, d: Donnees, T: number, s: Seg, k: KK, cam: Cam3): void {
   const g = s.slice(0, 3);
   if (g === "COM") {
-    lampePetrole(L, [-1.66, 1.18, 0.0], T, 0.45, "#E8D8B0", 0.9); encrier(L, [-0.1, 1.18, 0.15]);
+    lampePetrole(L, [-1.66, 1.18, 0.0], T, 0.3, "#E8D8B0", 0.9); encrier(L, [-0.1, 1.18, 0.15]);
     if (s === "COM-1") { cahier(L, tr(null, [0.62, 1.18, -0.42]), 1, 0.86); tasse(L, [1.5, 1.18, 0.1]); vapeur(L, [1.5, 1.4, 0.1], T, cam.pos, { n: 3, h: 0.6, r: 0.16, force: 0.16 }); }
     else { const p = feuilleComite(d, T); feuille(L, aPlat(p, s === "COM-3" ? 0.0 : 0.06), [0.72, 0.96], texComite(s === "COM-2" ? k01(T, k.ecritP, fin(d, "COM-2") - 0.15) : 1)); cahier(L, tr(null, [1.3, 1.18, 0.32], [0, 0.3, 0]), 0, 0.86); B(L, [-1.28, 1.19, -0.42], [0.6, 0.012, 0.8], "#D4E0EA", "papier", [0, 0.24, 0]); }
     poussiere(L, T, { c: [-2.4, 2.4, -1.6], s: [3, 2.4, 2.6] }, 24);

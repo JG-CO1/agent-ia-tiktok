@@ -1,0 +1,478 @@
+{
+ "titre": "Dans ma ville, tout le monde a un pigeon sur la tête… sauf moi 🐦😂",
+ "duree_s": 78.14,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 189,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le pigeon",
+   "debut_s": 0,
+   "fin_s": 5.59,
+   "texte": "Wesh… pourquoi vous avez tous un pigeon sur la tête ?! Bah… pourquoi toi, t'en as PAS ?",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Wesh… pourquoi vous avez tous un pigeon sur la tête ?!",
+     "debut_s": 0.05,
+     "fin_s": 3.27
+    },
+    {
+     "qui": "ines",
+     "texte": "Bah… pourquoi toi, t'en as PAS ?",
+     "debut_s": 3.28,
+     "fin_s": 5.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 3.22,
+     "image": "la foule et tous les pigeons se tournent vers Enzo"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 3.22,
+     "duree_s": 2.31,
+     "image": "Inès le regarde de haut en bas, Jean-Claude aussi"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Que des cheveux",
+   "debut_s": 5.59,
+   "fin_s": 12.41,
+   "texte": "Dans ma ville, tout le monde a un pigeon sur la tête. Et c'est lui qui décide de TOUT. Moi, j'ai rien. J'ai juste des ch'veux.",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Dans ma ville, tout le monde a un pigeon sur la tête. Et c'est lui qui décide de TOUT. Moi, j'ai rien. J'ai juste des ch'veux.",
+     "debut_s": 5.59,
+     "fin_s": 12.45
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 5.53,
+     "duree_s": 2.69,
+     "image": "le bébé et son poussin, puis toute la rue"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 8.22,
+     "duree_s": 1.75,
+     "image": "son pigeon tourne la tête : il change de trottoir"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 9.96,
+     "duree_s": 2.38,
+     "image": "Enzo touche ses cheveux, courant d'air"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La baguette",
+   "debut_s": 12.41,
+   "fin_s": 21.4,
+   "texte": "Une baguette, s'te plaît ! Attends, j'lui demande… Ah. Il dit non. Comment ça, il dit NON ?! Il dit qu't'as une tête à biscottes.",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Une baguette, s'te plaît !",
+     "debut_s": 12.41,
+     "fin_s": 14.03
+    },
+    {
+     "qui": "boulangere",
+     "texte": "Attends, j'lui demande… Ah. Il dit non.",
+     "debut_s": 13.97,
+     "fin_s": 17.41
+    },
+    {
+     "qui": "enzo",
+     "texte": "Comment ça, il dit NON ?!",
+     "debut_s": 17.42,
+     "fin_s": 19.4
+    },
+    {
+     "qui": "boulangere",
+     "texte": "Il dit qu't'as une tête à biscottes.",
+     "debut_s": 19.32,
+     "fin_s": 21.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 12.35,
+     "duree_s": 1.56,
+     "image": "« Une baguette ! »"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 13.91,
+     "duree_s": 3.45,
+     "image": "messe basse, puis « Il dit non. »"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 17.36,
+     "duree_s": 1.9,
+     "image": "« Ton pigeon, il dit NON ?! »"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 19.26,
+     "duree_s": 2.08,
+     "image": "les biscottes"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le diplôme",
+   "debut_s": 21.4,
+   "fin_s": 30.47,
+   "texte": "Ton CV, il est lourd, frérot. Par contre, ton pigeon… il a quel diplôme ? J'ai pas d'pigeon. Ouh là. C'est chaud, ça.",
+   "repliques": [
+    {
+     "qui": "patron",
+     "texte": "Ton CV, il est lourd, frérot. Par contre, ton pigeon… il a quel diplôme ?",
+     "debut_s": 21.4,
+     "fin_s": 26.58
+    },
+    {
+     "qui": "enzo",
+     "texte": "J'ai pas d'pigeon.",
+     "debut_s": 26.54,
+     "fin_s": 28.02
+    },
+    {
+     "qui": "patron",
+     "texte": "Ouh là. C'est chaud, ça.",
+     "debut_s": 28.14,
+     "fin_s": 30.42
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 21.34,
+     "duree_s": 2.33,
+     "image": "« Ton CV, il est lourd. »"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 23.66,
+     "duree_s": 2.82,
+     "image": "« Par contre… ton pigeon ? »"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 26.48,
+     "duree_s": 1.6,
+     "image": "« J'ai pas d'pigeon. » Silence."
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 28.08,
+     "duree_s": 2.33,
+     "image": "le tampon"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Jean-Claude",
+   "debut_s": 30.47,
+   "fin_s": 38.83,
+   "texte": "Et avec Inès, on était bien. Tous les trois. T'es trop mignon. Mais Jean-Claude, il te sent pas. C'est QUI, Jean-Claude ?!",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Et avec Inès, on était bien. Tous les trois.",
+     "debut_s": 30.47,
+     "fin_s": 33.4
+    },
+    {
+     "qui": "ines",
+     "texte": "T'es trop mignon. Mais Jean-Claude, il te sent pas.",
+     "debut_s": 33.36,
+     "fin_s": 36.95
+    },
+    {
+     "qui": "enzo",
+     "texte": "C'est QUI, Jean-Claude ?!",
+     "debut_s": 36.91,
+     "fin_s": 38.6
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 30.41,
+     "duree_s": 2.89,
+     "image": "« Tous les trois. »"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 33.3,
+     "duree_s": 3.55,
+     "image": "Inès, puis Jean-Claude qui vole une frite"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 36.85,
+     "duree_s": 1.93,
+     "image": "« C'est QUI, Jean-Claude ? »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Première main",
+   "debut_s": 38.83,
+   "fin_s": 50.24,
+   "texte": "J'en pouvais plus, le sang. J'suis allé voir un mec, derrière le marché. Frérot. Pigeon d'luxe. Première main. Jamais posé. Trois cents balles. Trois CENTS ?! … Vas-y, donne.",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "J'en pouvais plus, le sang. J'suis allé voir un mec, derrière le marché.",
+     "debut_s": 38.83,
+     "fin_s": 43.29
+    },
+    {
+     "qui": "vendeur",
+     "texte": "Frérot. Pigeon d'luxe. Première main. Jamais posé. Trois cents balles.",
+     "debut_s": 43.25,
+     "fin_s": 47.93
+    },
+    {
+     "qui": "enzo",
+     "texte": "Trois CENTS ?! … Vas-y, donne.",
+     "debut_s": 47.84,
+     "fin_s": 50.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 38.77,
+     "duree_s": 2.18,
+     "image": "même le pigeon du banc dit non"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 40.96,
+     "duree_s": 2.24,
+     "image": "la ruelle"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 43.19,
+     "duree_s": 1.89,
+     "image": "le manteau s'ouvre"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 45.08,
+     "duree_s": 2.7,
+     "image": "« Première classe. » Un bec orange…"
+    },
+    {
+     "id": "s6p5",
+     "debut_s": 47.78,
+     "duree_s": 2.4,
+     "image": "« Trois CENTS ?! … Vas-y, donne. »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Quelqu'un",
+   "debut_s": 50.24,
+   "fin_s": 58.08,
+   "texte": "Et là, j'te jure, j'étais quelqu'un. Les gens m'disaient bonjour. Inès m'a souri. Pourquoi il fait coin ?",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Et là, j'te jure, j'étais quelqu'un. Les gens m'disaient bonjour. Inès m'a souri.",
+     "debut_s": 50.24,
+     "fin_s": 55.72
+    },
+    {
+     "qui": "enzo",
+     "texte": "Pourquoi il fait coin ?",
+     "debut_s": 56.41,
+     "fin_s": 57.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 50.18,
+     "duree_s": 4.07,
+     "image": "la marche triomphale au ralenti"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 54.26,
+     "duree_s": 2.09,
+     "image": "Inès sourit… COIN !"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 56.35,
+     "duree_s": 1.67,
+     "image": "« Pourquoi il a fait COIN ? »"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le canard",
+   "debut_s": 58.08,
+   "fin_s": 63.88,
+   "texte": "Gros… c'est un canard. Un QUOI ?! UN CANARD !",
+   "repliques": [
+    {
+     "qui": "ines",
+     "texte": "Gros… c'est un canard.",
+     "debut_s": 58.08,
+     "fin_s": 60.5
+    },
+    {
+     "qui": "enzo",
+     "texte": "Un QUOI ?!",
+     "debut_s": 60.37,
+     "fin_s": 61.55
+    },
+    {
+     "qui": "ines",
+     "texte": "UN CANARD !",
+     "debut_s": 61.5,
+     "fin_s": 62.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 58.02,
+     "duree_s": 2.29,
+     "image": "« Gros… c'est un canard. »"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 60.31,
+     "duree_s": 1.13,
+     "image": "« Un QUOI ?! »"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 61.44,
+     "duree_s": 2.38,
+     "image": "« UN CANARD !! » Envol général"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le pigeon, c'est moi",
+   "debut_s": 63.88,
+   "fin_s": 69.61,
+   "texte": "Attends. Trois cents balles, pour un canard. Donc le pigeon… c'est moi.",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Attends. Trois cents balles, pour un canard. Donc le pigeon… c'est moi.",
+     "debut_s": 63.88,
+     "fin_s": 69.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 63.82,
+     "duree_s": 3.13,
+     "image": "il compte sur ses doigts"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 66.95,
+     "duree_s": 2.6,
+     "image": "« …c'est moi. »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Rou",
+   "debut_s": 69.61,
+   "fin_s": 74.21,
+   "texte": "Il est beau, hein ? Trois cents balles. Rou… rou.",
+   "repliques": [
+    {
+     "qui": "vendeur",
+     "texte": "Il est beau, hein ? Trois cents balles.",
+     "debut_s": 69.61,
+     "fin_s": 71.95
+    },
+    {
+     "qui": "enzo",
+     "texte": "Rou… rou.",
+     "debut_s": 72.01,
+     "fin_s": 74.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 69.55,
+     "duree_s": 2.4,
+     "image": "« Il est beau, hein ? » La caméra monte…"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 71.95,
+     "duree_s": 2.2,
+     "image": "« Rou… rou. »"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La question",
+   "debut_s": 74.21,
+   "fin_s": 77.11,
+   "texte": "Et toi, frérot, c'est quoi ta pire arnaque ?",
+   "repliques": [
+    {
+     "qui": "enzo",
+     "texte": "Et toi, frérot, c'est quoi ta pire arnaque ?",
+     "debut_s": 74.21,
+     "fin_s": 76.85
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 74.15,
+     "duree_s": 3.96,
+     "image": "un canard sur SA tête : regard caméra"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, frérot, c'est quoi ta pire arnaque ?"
+}

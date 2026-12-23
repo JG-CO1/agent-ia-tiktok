@@ -1,0 +1,72 @@
+{
+ "fichier": "output/video_B_regle_20/VIDEO_B_REGLE_20.mp4",
+ "Mo": 91.0,
+ "flux": [
+  {
+   "codec_name": "h264",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "30/1",
+   "duration": "79.733333",
+   "nb_read_packets": "2392",
+   "side_data_list": [
+    {}
+   ]
+  },
+  {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "duration": "79.744000",
+   "nb_read_packets": "3739"
+  }
+ ],
+ "images_attendues": 2392,
+ "erreurs": [],
+ "noir": [],
+ "fige": [],
+ "silence": [],
+ "loudness": {
+  "I": "-16.8",
+  "LRA": "3.9",
+  "crete": "-2.9"
+ },
+ "synchro": [
+  {
+   "t": 3,
+   "decalage_ms": 5.0,
+   "corr": 0.96
+  },
+  {
+   "t": 39.9,
+   "decalage_ms": 5.0,
+   "corr": 0.94
+  },
+  {
+   "t": 70.7,
+   "decalage_ms": 5.0,
+   "corr": 0.95
+  }
+ ],
+ "plans": 32,
+ "coupes_vues": "31/31",
+ "images_flash": [],
+ "coupes_hors_plan": [
+  50.9667,
+  59.6333,
+  59.6667
+ ],
+ "plan_le_plus_long": [
+  "s7p1",
+  36.79,
+  4.11
+ ],
+ "physique": "regle-cava (cava) : 2392 images, 0 grave(s), 0 moyenne(s), 0 légère(s)",
+ "physique_ok": true,
+ "planches": [
+  "/tmp/controles/regle-cava-24.jpg",
+  "/tmp/controles/regle-cava-plans-1.jpg",
+  "/tmp/controles/regle-cava-plans-2.jpg"
+ ]
+}

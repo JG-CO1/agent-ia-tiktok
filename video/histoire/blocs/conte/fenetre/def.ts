@@ -5,7 +5,7 @@ import { ECLAIRAGES, type DefMonde, type Eclairage, type Lampe } from "../atelie
 import { texPanneau } from "../atelier/toile";
 import { PI, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { gens, sqDe } from "./acteurs";
-import { SOCLE, fixe } from "./decors";
+import { SOCLE, avenue, fixe } from "./decors";
 import { effets } from "./effets";
 import { BOUL, DAME, E, FAC, FEN_CH, FEN_MA, MAMIE, MUR_X, RENE, TABLE, seg, type Donnees, type Plan } from "./histoire";
 
@@ -27,7 +27,13 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (s === "abonne") panneau(L, [-3.1, 0, 3.6], 0.24, texPanneau({ titre: "RÈGLE N°23", lignes: ["DEMAIN"], fond: "#FFF6E0", encre: "#23303E", bord: "#1F5A4C", ratio: 0.7, neuf: true }), 2.1, 1.47, 3.0);
   if (ou === "manger") {
     const a = s === "courant" ? 1.75 * k01(T, e.ouvre - 0.1, e.ouvre + 0.1) + 0.06 * Math.exp(-Math.max(0, T - e.ouvre) / 0.2) * Math.sin(T * 30) * (T > e.ouvre ? 1 : 0) : 0;
-    porte(L, [MUR_X, 0, 5.95], PI / 2, -a, { l: 1.6, h: 3.16, c: "#2F7A62" });
+    porte(L, [MUR_X, 0, 4.35], -PI / 2, -a, { l: 1.6, h: 3.16, c: "#2F7A62" });
+    if (s === "seule" || s === "question") {
+      bx(L, [0, 2.7, 8.3], [9.2, 5.4, 0.2], "#D9A56C", "platre", undefined, null, undefined, "mur"); bx(L, [0, 0.6, 8.17], [8.8, 1.2, 0.06], "#4E7A68", "bois", undefined, null, undefined, F);
+      for (const [x, y, l, h, c] of [[-2.2, 2.9, 1.1, 0.85, "#5E86B0"], [-0.7, 3.2, 0.7, 0.9, "#C8574A"], [1.9, 2.95, 1.3, 1.0, "#6E9A6A"]] as Array<[number, number, number, number, string]>) { bx(L, [x, y, 8.15], [l, h, 0.08], "#B8863A", "bois", undefined, null, undefined, F); bx(L, [x, y, 8.1], [l - 0.18, h - 0.18, 0.04], c, "papier", undefined, null, undefined, F); }
+      bx(L, [0.6, 1.0, 7.85], [2.0, 2.0, 0.5], "#7A4A2C", "bois", undefined, null, undefined, "armoire"); for (let i = 0; i < 7; i++) bx(L, [-0.2 + 0.26 * i, 2.2, 7.85], [0.16, 0.42, 0.3], ["#C8574A", "#3E7C8C", "#D8A04A", "#6E9A6A"][i % 4], "papier", undefined, null, undefined, F);
+    }
+    bx(L, [0, 4.72, 3.1], [9.0, 0.16, 6.2], "#8A5E3C", "sans", undefined, null, undefined, F); for (let i = 0; i < 4; i++) bx(L, [0, 4.58, 0.7 + 1.6 * i], [8.8, 0.18, 0.2], "#6E4628", "sans", undefined, null, undefined, F);
     if (s === "dehors" || s === "assiettes") bx(L, [0.1, 0.33, -0.82], [1.5, 0.34, 0.95], "#8A5A36", "bois", undefined, null, undefined, "caisse");
     if (s === "mamie") bx(L, [0.42, 0.31, 1.28], [0.62, 0.62, 0.5], "#8A5230", "bois", undefined, null, undefined, "tabouret");
     if (s === "question") bx(L, [-0.46, 0.18, 0.86], [0.95, 0.36, 0.8], "#8A5230", "bois", undefined, null, undefined, "tabouret");
@@ -44,7 +50,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const e = E(d), s = seg(d, T), tete = (id: string): V3 => { const q = sqDe(d, T, id); return q ? pt(q.tete, [0, 0.4, 0]) : [0, 2, 0]; };
   if (ou === "chambre") {
     const Lp: Lampe[] = [{ p: [2.3, 1.7, 2.7], c: "#FFBE78", i: 5.5, dd: 7 }], n = tete("nino"), geant = ["oeil", "pupille", "elle", "chut", "leve"].includes(s);
-    if (s !== "chut") Lp.push({ p: [n[0] + 0.12, n[1] - 0.42, n[2] + 0.85], c: "#9CCBFF", i: s === "tel" || s === "leve" ? 1.5 : 1.15, dd: 3.4 });
+    if (s !== "chut") Lp.push({ p: [n[0] + 0.1, n[1] - 0.2, n[2] + 1.25], c: "#9CCBFF", i: s === "tel" || s === "leve" ? 0.6 : 0.95, dd: 3.4 });
     if (geant) Lp.push({ p: [-1.5, FEN_CH + 1.0, -0.42], c: "#A9C4FF", i: s === "leve" ? 2.6 : s === "elle" || s === "chut" ? 5 : 2.4, dd: 7 }, { p: [1.25, FEN_CH - 0.9, -0.42], c: "#FFC890", i: s === "elle" || s === "chut" ? 3.4 : 1.6, dd: 6 });
     if (s === "leve") Lp.push({ p: [n[0] + 0.9, n[1] + 0.75, n[2] + 0.3], c: "#FFB85C", i: 1.7 * k01(T, e.yeux + 0.1, e.yeux + 0.5), dd: 3.4 });
     if (s === "oeil" || s === "pupille" || s === "elle") Lp.push({ p: [-1.6, 3.0, 2.4], c: "#9AB8FF", i: 2.4, dd: 5 });
@@ -52,7 +58,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     return { ...IN, ciel: CIEL, hemi: ["#7E94DC", "#4E4458", s === "tel" ? 0.5 : 0.56], envI: 0.22, soleil: { dir: [0.35, 0.75, 0.95], c: "#A9BCF6", i: 0.62, ombre: 0.45, zone: 12 }, appoint: ["#C4D4FF", 0.1], lampes: Lp };
   }
   if (ou === "manger") {
-    const [tx, th, tz] = TABLE, dehors = s === "seule" || s === "question", chaud = s === "part" ? k01(T, e.part + 0.2, e.part + 1.5) : s === "question" ? 1 : s === "deranger" ? 0.45 : 0, vac = 1 + 0.06 * Math.sin(T * 9) * Math.sin(T * 5.3), Lp: Lampe[] = [{ p: [tx, th + 1.05, tz - 0.15], c: "#FFB65E", i: (s === "mamie" ? 3 : 4.2) * vac * (1 + 0.5 * chaud), dd: 7.5 }];
+    const [tx, th, tz] = TABLE, dehors = s === "seule" || s === "question", chaud = s === "part" ? k01(T, e.part + 0.2, e.part + 1.5) : s === "question" ? 1 : s === "deranger" ? 0.45 : 0, vac = 1 + 0.06 * Math.sin(T * 9) * Math.sin(T * 5.3), Lp: Lampe[] = [{ p: [tx, th + 1.15, tz + 0.1], c: "#FFB65E", i: (s === "mamie" ? 2.4 : 2.7) * vac * (1 + 0.5 * chaud), dd: 7.5 }];
     Lp.push({ p: [0.2, 4.1, 3.3], c: "#FFD6A0", i: mel(s === "mamie" ? 9 : 4.6, 11, chaud), dd: 11 }, { p: [3.1, 2.6, 1.7], c: "#FFB878", i: 2.4, dd: 5 });
     if (s === "dehors" || s === "assiettes") Lp.push({ p: [-0.7, FEN_MA + 0.7, -1.5], c: "#A9C0FF", i: 2.6, dd: 4.5 });
     if (s === "seule") Lp.push({ p: [-0.7, 2.7, 1.2], c: "#FFCB8E", i: 3.6, dd: 5 });
@@ -67,11 +73,11 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "matin") return { ...Jo, ciel: { ...Jo.ciel, zen: "#5C86C8", mil: "#E8A8B0", hor: "#FFD9A8", sol: [-0.7, 0.22, -0.55], solC: "#FFC890", halo: 0.5, disque: 0, nuages: 0.4 }, hemi: ["#E4D4EE", "#B8A8C4", 0.72], envI: 0.4, soleil: { dir: [-0.75, 0.42, 0.45], c: "#FFC79A", i: 2.3, ombre: 0.78, zone: 15 }, appoint: ["#FFE6D4", 0.13] };
   if (ou === "place-jour") return { ...Jo, ciel: { ...Jo.ciel, zen: "#7E98B8", mil: "#B4C6DA", hor: "#DCE6F0", nuages: 0.8 }, hemi: ["#D4E0F4", "#A8B4C8", 0.8], envI: 0.42, soleil: { dir: [-0.5, 0.65, 0.7], c: "#F4F0EA", i: 1.5, ombre: 0.62, zone: 17 }, appoint: ["#FFF2E6", 0.12] };
   if (ou === "place-nuit") return { ...NUIT, soleil: { ...NUIT.soleil, dir: [-0.4, 0.7, 0.75], zone: 18 }, appoint: ["#FFE0C0", 0.16], lampes: [{ p: [0, 5.4, 3.4], c: "#FFCC8A", i: 26, dd: 18 }, { p: [4.0, 5, -5.5], c: OR, i: 20, dd: 15 }, { p: [-5.2, 4.6, -1.8], c: OR, i: 13, dd: 11 }, { p: [0.4, 9, 0.5], c: "#FFD8A4", i: 22, dd: 16 }, { p: [0.2, 2.4, 12.4], c: "#FFDCB4", i: 8, dd: 8 }] };
-  if (ou === "haut") { const k = k01(T, e.onde, e.onde + 1.6); return { ...NUIT, hemi: ["#7C94E4", "#46528C", 0.62], soleil: { dir: [-0.5, 0.8, 0.45], c: "#A8BCFF", i: 1.0, ombre: 0.6, zone: 46 }, lampes: [{ p: [6, 6, -12], c: OR, i: 60 * k, dd: 26 }, { p: [-6, 6, -36], c: OR, i: 60 * k, dd: 26 }, { p: [3, 13, 2], c: "#FFD090", i: 60 * k, dd: 24 }] }; }
+  if (ou === "haut") { const k = k01(T, e.onde, e.onde + 1.6); return { ...NUIT, hemi: ["#7C94E4", "#46528C", 0.62], soleil: { dir: [-0.5, 0.8, 0.45], c: "#A8BCFF", i: 1.0, ombre: 0.6, zone: 46 }, lampes: [0.12, 0.27, 0.41, 0.54, 0.65].map((q): Lampe => { const a = avenue(q), t0 = e.onde + 1.75 * q; return { p: [a.p[0], 4.2, a.p[1]], c: OR, i: 34 * k01(T, t0, t0 + 0.3), dd: 18 }; }).concat([{ p: [avenue(0.8).p[0] + 2, 17, avenue(0.8).p[1] + 7], c: mel(0, 1, k) > 0.5 ? "#FFD8A4" : "#C4D4FF", i: 60, dd: 22 }]) }; }
   // la rue
   const Lp: Lampe[] = [];
   const reverb = (x: number, z: number, i = 11) => Lp.push({ p: RV(x, z), c: OR, i, dd: 13 });
-  if (s === "regle") { reverb(-4.6, 12); reverb(4.6, 22.4, 12); reverb(4.6, 1.2); Lp.push({ p: [-0.4, 3.6, 24.2], c: "#FFDCB0", i: 6, dd: 7 }); }
+  if (s === "regle") { reverb(-4.6, 12); reverb(4.6, 25.6, 8); reverb(4.6, 1.2); Lp.push({ p: [-0.4, 3.6, 24.2], c: "#FFDCB0", i: 6, dd: 7 }); }
   if (s === "boum") { reverb(-3.6, 12, 14); reverb(4.6, 1.2, 15); Lp.push({ p: [2.6, 1.6, 7.6], c: "#A9C0FF", i: 10, dd: 13 }, { p: [-3, 5, -3], c: "#8CA8FF", i: 14, dd: 14 }); }
   if (s === "suit") { const n = tete("nino"); reverb(4.6, 1.2, 15); reverb(-4.6, 12, 14); Lp.push({ p: [n[0] - 0.9, n[1] + 0.8, n[2] + 1.7], c: "#FFD2A0", i: 3.6, dd: 6 }, { p: [4.2, 3, 9], c: "#A9C0FF", i: 10, dd: 12 }); }
   if (s === "maisons") { reverb(-4.6, -26.6, 16); reverb(4.6, -17, 18); Lp.push({ p: [1.6, 11.6, -16.5], c: "#C4D4FF", i: 34, dd: 20 }, { p: [-2, 8.6, -20.6], c: "#FFCF94", i: 22, dd: 14 }); }
@@ -79,7 +85,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (s === "dame") { const k = k01(T, e.mD + 0.15, e.mD + 0.5); Lp.push({ p: [FAC - 1.4, 12.2, DAME.z + 0.4], c: OR, i: 15 * k + 1, dd: 9 }, { p: [2.6, 13.4, DAME.z + 4.4], c: "#C8D6FF", i: 32, dd: 16 }, { p: [4.8, 9.4, DAME.z + 2], c: "#FFCF98", i: 13, dd: 12 }); reverb(4.6, 1.2, 12); }
   if (s === "boulanger") { const k = k01(T, e.mB + 0.15, e.mB + 0.5); Lp.push({ p: [-FAC + 1.7, 2.2, BOUL.z], c: OR, i: 18 * k + 1, dd: 11 }, { p: [-1.8, 12.4, BOUL.z + 4], c: "#C8D6FF", i: 32, dd: 18 }, { p: [0.4, 2.8, BOUL.z + 7.0], c: "#FFD2A0", i: 4.5, dd: 6 }); reverb(-4.7, 12, 13); reverb(4.6, 1.2, 9); }
   if (s === "capte") { const n = tete("nino"); Lp.push({ p: [n[0] - 1.5, n[1] + 0.1, n[2] - 0.5], c: OR, i: 5.5, dd: 6 }, { p: [n[0] + 0.7, n[1] + 0.8, n[2] + 2.0], c: "#FFD6B0", i: 3.2, dd: 6 }, { p: [-FAC + 1.6, 2.2, BOUL.z], c: OR, i: 18, dd: 11 }); reverb(4.6, 1.2, 12); }
-  if (s === "chez") { const n = tete("nino"); Lp.push({ p: [n[0] - 0.7, n[1] + 0.7, n[2] + 1.6], c: "#FFD2A4", i: 3.6, dd: 5.5 }, { p: [FAC - 1.6, 2.2, MAMIE.z + 0.4], c: OR, i: 9, dd: 9 }, { p: [1.0, 12.5, MAMIE.z + 6.5], c: "#C4D4FF", i: 44, dd: 20 }, { p: [5.4, 8.6, MAMIE.z + 3.4], c: "#FFCF98", i: 10, dd: 9 }); reverb(4.6, 22.4, 11); }
+  if (s === "chez") { const n = tete("nino"); Lp.push({ p: [n[0] - 0.7, n[1] + 0.7, n[2] + 1.6], c: "#FFD2A4", i: 3.6, dd: 5.5 }, { p: [FAC - 1.6, 2.2, MAMIE.z + 0.4], c: OR, i: 9, dd: 9 }, { p: [1.0, 12.5, MAMIE.z + 6.5], c: "#C4D4FF", i: 44, dd: 20 }, { p: [5.4, 8.6, MAMIE.z + 3.4], c: "#FFCF98", i: 10, dd: 9 }); reverb(4.6, 25.6, 3); }
   if (s === "regarde") Lp.push({ p: [FAC - 1.5, 2.6, MAMIE.z + 1.4], c: "#FFBE68", i: 17, dd: 12 }, { p: [6.8, 6.6, MAMIE.z + 3.2], c: "#FFD6A0", i: 11, dd: 9 }, { p: [1.2, 10.6, MAMIE.z - 2.6], c: "#9AB8FF", i: 26, dd: 15 });
   return { ...NUIT, lampes: Lp };
 }

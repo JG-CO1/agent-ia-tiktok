@@ -41,7 +41,7 @@ const JOUR: Eclairage = { ...C.gris, envI: 0.4, hemi: ["#E2EAF0", "#A08A6C", 0.9
 const MATIN: Eclairage = { ...C.jour, envI: 0.4, hemi: ["#FFE8C8", "#9A7E5C", 0.8], soleil: { dir: [-0.55, 0.62, 0.5], c: "#FFDCA0", i: 2.3, ombre: 0.6 }, appoint: ["#FFEFD8", 0.24] };
 const PLUIE: Eclairage = { ...C.gris, envI: 0.34, hemi: ["#A8BACC", "#5E5A58", 0.8], soleil: { dir: [0.2, 0.9, 0.4], c: "#C8D8E8", i: 0.9, ombre: 0.4 }, appoint: ["#E8F0FF", 0.26] };
 const NEIGE: Eclairage = { ...C.gris, envI: 0.5, hemi: ["#E4F0FF", "#9AA0AC", 0.95], soleil: { dir: [0.2, 0.9, 0.4], c: "#EAF2FF", i: 1.2, ombre: 0.4 }, appoint: ["#F2F6FF", 0.24] };
-const SOIR: Eclairage = { ...C.soir, envI: 0.26, hemi: ["#A88A98", "#4A3A38", 0.55], soleil: { dir: [-0.6, 0.55, 0.5], c: "#FFA468", i: 1.3, ombre: 0.6 }, appoint: ["#FFD9C0", 0.22] };
+const SOIR: Eclairage = { ...C.soir, envI: 0.26, hemi: ["#C0B4C8", "#6A5650", 0.8], soleil: { dir: [-0.6, 0.55, 0.5], c: "#FFBE8C", i: 1.25, ombre: 0.5 }, appoint: ["#FFE6D4", 0.24] };
 const NUITH: Eclairage = { ...C.nuit, envI: 0.14, hemi: ["#5468AC", "#2A2632", 0.42], soleil: { dir: [0.4, 0.85, 0.4], c: "#8EA4F0", i: 0.5, ombre: 0.55 }, appoint: ["#C8D2FF", 0.05] };
 const COUR: Eclairage = { ...C.gris, envI: 0.5, hemi: ["#D4DEE8", "#8E8A84", 1.0], soleil: { dir: [0.5, 0.75, 0.6], c: "#F0EEE6", i: 1.5, ombre: 0.5 }, appoint: ["#FFF6EA", 0.12] };
 const COURSOIR: Eclairage = { ...C.nuit, ciel: { ...C.soir.ciel, zen: "#1E2650", mil: "#4A4678", hor: "#A86A72", halo: 0.2, disque: 0 }, envI: 0.24, hemi: ["#7A7EB4", "#3A3440", 0.5], soleil: { dir: [-0.5, 0.5, 0.4], c: "#B88AA8", i: 0.6, ombre: 0.5 }, appoint: ["#D8D0F0", 0.08] };
@@ -55,9 +55,9 @@ function eclairage(d: Donnees, T: number): Eclairage {
     const p = pouls(d, T, s), om = ombre(d, T, s), lune = la([2.6, 3.3, -1.9], "#7C96F0", 2.6, 8);
     if (s === "OUV-4") return { ...CHAMBRE, lampes: [vert([1.75, 1.85, 0.7], 1.7, 6), la([-0.5, 3.0, -0.4], "#6E88F0", 3.2, 7), lune] };
     if (s === "OUV-5" || s === "OUV-6") { const w = k01(T, a, b); return { ...CHAMBRE, envI: 0.34, lampes: [la([mel(2.2, 4.0, w), 2.8, -0.5], "#FFE2A0", s === "OUV-5" ? 3.6 : 2.6, 7), vert([4.3, 2.2, -1.0], s === "OUV-5" ? 0.4 : 1.5, 5), lune] }; }
-    if (s === "VEI-1") { const g = qui(jeu(d, T), "marie"), li = T > k.lit + 0.06, q: V3 = li ? POINT : pt(tenuTube(g.sq, "pose"), [0, -0.14, 0]); return { ...CHAMBRE, hemi: ["#5468B4", "#241E2A", 0.42], lampes: [vert([q[0] + 0.25, q[1] + 0.25, q[2] + 0.15], 1.7), la([0.2, 3.1, 1.6], "#7C90F0", 3.4, 7), lune, vert([-0.9, 2.4, -0.2], 1.0, 4)] }; }
+    if (s === "VEI-1") { const g = qui(jeu(d, T), "marie"), li = T > k.lit + 0.06, q: V3 = li ? POINT : pt(tenuTube(g.sq, "pose"), [0, -0.14, 0]); return { ...CHAMBRE, hemi: ["#5468B4", "#241E2A", 0.42], lampes: [vert([q[0] + 0.6, q[1] + 0.35, q[2] + 0.1], 2.5), la([0.2, 3.1, 1.6], "#7C90F0", 3.4, 7), lune, vert([-0.9, 2.4, -0.2], 1.0, 4)] }; }
     if (s === "VEI-3") { const f = 1 - 0.92 * k01(T, a + 0.05, a + 0.75); return { ...CHAMBRE, envI: 0.1 * f, hemi: ["#4A5EA8", "#1A1826", 0.3 * f], soleil: { ...CHAMBRE.soleil, i: 0.34 * f }, appoint: ["#8FA6E8", 0.03 * f], lampes: [vert([POINT[0] + 0.1, POINT[1] + 0.1, POINT[2] + 0.25], mel(0.5, 1, f)), { ...lune, i: 2.6 * f }] }; }
-    return { ...CHAMBRE, lampes: [la([POINT[0] + 0.5, POINT[1] + 0.42, POINT[2] + 0.06], "#9CFFD4", 1.75 * p, 7), vert([POINT[0], POINT[1] + 0.1, POINT[2] + 0.02], 0.1 * p, 2), vert([-0.75, 2.45, -0.35], mel(0.55, 2.0, om) * p, 4), lune, la([0.3, 2.7, -1.5], "#6A86F0", 1.3, 4)] };
+    return { ...CHAMBRE, lampes: [la([POINT[0] + 0.42, POINT[1] + 0.38, POINT[2] + 0.04], "#7DFFC2", 2.7 * p, 7), vert([POINT[0], POINT[1] + 0.1, POINT[2] + 0.02], 0.14 * p, 2), vert([-0.75, 2.45, -0.35], mel(0.55, 2.0, om) * p, 4), lune, la([0.3, 2.7, -1.5], "#6A86F0", 1.3, 4)] };
   }
   const ou = ouDe(d, T);
   if (ou === "cour") {
@@ -70,16 +70,16 @@ function eclairage(d: Donnees, T: number): Eclairage {
   if (h === "matin") return { ...MATIN, lampes: [poele, la([-1.4, 3.4, 2.8], "#FFE0B0", 6, 10)] };
   if (h === "pluie") return { ...PLUIE, lampes: [poele, la([1.0, 0.5, -0.2], "#FF9A4A", 1.4, 4), la([-2.4, 3.4, 2.6], "#C8DCF4", 6, 10)] };
   if (h === "neige") return { ...NEIGE, lampes: [poele, la([1.4, 0.4, -0.2], "#FF9A4A", 1.4, 4)] };
-  if (s === "CHA-7") return { ...NUITH, lampes: [la([CAISSE2.p[0] + 0.05, 1.42, CAISSE2.p[2] + 0.35], "#FFB45A", 5.5, 9), poele, la([0.6, 3.4, 0.4], "#7E98F0", 6, 9), la([C1[0], 0.4, C1[2] + 0.4], "#FF8A3A", 1.6, 4)] };
-  if (s === "RET-2" || s === "RET-3") return { ...SOIR, lampes: [poele, la([C1[0] + 0.2, 0.5, C1[2] + 0.5], "#FF9A4A", 2.4, 5), la([-1.6, 3.2, 2.4], "#FFC090", 5, 9), la([3.4, 3.4, -2.6], "#8A9AE8", 5, 8)] };
+  if (s === "CHA-7") return { ...NUITH, lampes: [la([CAISSE2.p[0] + 0.05, 1.42, CAISSE2.p[2] + 0.35], "#FFB45A", 5.5, 9), poele, la([0.6, 3.4, 0.4], "#7E98F0", 6, 9), la([3.9, 2.3, 3.7], "#FFC48A", 4.2, 7), la([C1[0], 0.4, C1[2] + 0.4], "#FF8A3A", 1.6, 4)] };
+  if (s === "RET-2" || s === "RET-3") return { ...SOIR, lampes: [poele, la([C1[0] + 0.2, 0.5, C1[2] + 0.5], "#FF9A4A", 2.4, 5), la([-1.6, 3.2, 2.4], "#FFD2AC", 6, 10), la([3.4, 3.4, -2.6], "#8A9AE8", 5, 8)] };
   if (s === "POL-2" || s === "POL-3") { const e = k01(T, k.paye - 0.05, k.paye + 0.12), v = 1 + 0.12 * Math.sin(T * 11); return { ...JOUR, hemi: ["#E2EAF0", "#A08A6C", mel(0.92, 0.5, e)], soleil: { ...JOUR.soleil, i: mel(1.9, 0.8, e) }, appoint: ["#FFF4E6", mel(0.24, 0.12, e)], lampes: [la([COUPE_HAUT[0], COUPE_HAUT[1] + 0.25, COUPE_HAUT[2] + 0.3], "#FFE2A0", 3.2 * e * v, 7), la([-4.4, 3.4, -0.6], "#FFE8C8", mel(6, 2, e), 9), poele] }; }
   if (s === "POL-7") return { ...SOIR, hemi: ["#7A6E90", "#3A3034", 0.42], soleil: { ...SOIR.soleil, i: 0.6 }, appoint: ["#D8CCE8", 0.07], lampes: [vert([COUPE_HAUT[0] - 0.05, COUPE_HAUT[1] + 0.3, COUPE_HAUT[2] + 0.1], 1.5 * k01(T, k.radium - 0.3, k.radium + 0.1)), la([-4.6, 3.0, -1.4], "#FFB478", 4, 8), poele] };
   if (s === "POU-2" || s === "POU-3") { const e = s === "POU-3" ? 1 : k01(T, a + 0.15, a + 0.55), p: V3 = s === "POU-3" ? [BAL[0] - 0.4, BAL[1] + 0.75, BAL[2] + 0.35] : [COUPE_HAUT[0], COUPE_HAUT[1] + 0.3, COUPE_HAUT[2] + 0.28]; return { ...JOUR, hemi: ["#C2D0DC", "#8A7860", mel(0.7, 0.42, e)], soleil: { ...JOUR.soleil, i: mel(1.4, 0.7, e) }, appoint: ["#FFF4E6", mel(0.18, 0.1, e)], lampes: [vert(p, 2.2 * e), la([-4.6, 3.4, -0.8], "#FFE8C8", 4, 9), poele] }; }
   if (h === "nuit") {
     const on = s === "POU-5" ? 1 - k01(T, k.eteint, k.eteint + 0.12) : 0, l = lueurs(d, T, s), v = 1 + 0.05 * Math.sin(T * 2.1);
     if (s === "POU-6") return { ...NUITH, appoint: ["#A8F0D8", 0.05], lampes: [vert([-2.0, 2.0, -3.0], 3.0 * v), vert([-4.4, 2.6, -3.4], 3.4 * v), la([0.6, 3.6, 2.6], "#7E98F0", 8, 9), la([-5.4, 3.0, 1.4], "#7E98F0", 6, 8)] };
-    if (s === "POU-7") { const q = coupeTenue(qui(jeu(d, T), "marie").sq); return { ...NUITH, appoint: ["#A8E8D8", 0.05], lampes: [vert([q[0], q[1] + 0.32, q[2] + 0.35], 1.5 * v), ...RAYONS.slice(1, 4).map((r) => vert([r.x, 2.0, -4.3], 4.5 * v, 6)), la([1.4, 3.6, 4.2], "#7E98F0", 4, 8)] }; }
-    return { ...NUITH, hemi: ["#5468AC", "#2A2632", mel(0.36, 0.55, on)], lampes: [la([LAMPE[0] + 0.1, LAMPE[1] + 0.75, LAMPE[2] + 0.45], "#FFB45A", 15 * on, 12), ...RAYONS.map((r) => vert([r.x, 2.1, -4.2], 7.5 * l * v, 8)), la([1.2, 3.4, 1.6], "#8EA8FF", mel(5, 3, on), 9)] };
+    if (s === "POU-7") { const q = coupeTenue(qui(jeu(d, T), "marie").sq); return { ...NUITH, appoint: ["#A8E8D8", 0.05], lampes: [vert([q[0], q[1] + 0.36, q[2] + 0.45], 1.3 * v), ...RAYONS.slice(1, 4).map((r) => vert([r.x, 2.0, -4.3], 4.5 * v, 6)), la([1.4, 3.6, 4.2], "#7E98F0", 4, 8)] }; }
+    return { ...NUITH, hemi: ["#5468AC", "#2A2632", mel(0.36, 0.55, on)], lampes: [la([-0.4, 4.0, 0.9], "#FFB866", 24 * on, 15), la([LAMPE[0] - 0.3, LAMPE[1] + 0.8, LAMPE[2] - 0.5], "#FFB45A", 3 * on, 6), ...RAYONS.map((r) => vert([r.x, 2.1, -4.2], 7.5 * l * v, 8)), la([0.6, 3.6, 2.2], "#A8D8F0", mel(10, 3, on), 10)] };
   }
   return { ...JOUR, lampes: [poele, la([-3.6, 3.5, -0.4], "#FFE8C8", 7, 10), la([3.6, 3.4, 3.4], "#E8F0FF", 6, 10), la([PORTE.x + 1.2, 2.4, 1.0], "#F4F6FF", 7, 8)] };
 }
@@ -103,13 +103,13 @@ type CamE = { pos: V3; look: V3; fov: number };
 const LARGE = 16 / 9;
 function chambreE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   const k = K(d), p = pouls(d, T, s), pose = !(s === "OUV-4" || (s === "VEI-1" && T < k.lit + 0.06));
-  if (pose) { tubeRadium(L, tr(null, TUBE), T, 0.62 * Math.min(1.35, p), 0.8); if (s !== "OUV-5") poudre(L, T, [POINT[0], POINT[1] + 0.05, POINT[2]], 7, 0.16, 0.55); }
+  if (pose) { tubeRadium(L, tr(null, TUBE), T, 0.8 * Math.min(1.35, p), 0.8); if (s !== "OUV-5") poudre(L, T, [POINT[0], POINT[1] + 0.05, POINT[2]], 7, 0.16, 0.55); }
   if (s === "OUV-3" || s === "VEI-2") { const o = ombre(d, T, s); if (o > 0.02) pq(L, [-1.57, mel(1.9, 2.75, o) + 0.02 * Math.sin(T * 5.2), mel(-0.85, -0.55, o)], [mel(1.3, 4.2, o), mel(1.3, 4.0, o)], texOmbre(), { r: [0, PI / 2, 0], alpha: true, opac: Math.round(0.82 * Math.min(1, o * 3) * 20) / 20, brut: 0.03 }); }
   if (s === "OUV-4" || s === "VEI-1") { bx(L, [LIT.x - 0.05, 0.86, LIT.z + 0.75], [LIT.l + 0.06, 0.16, 2.5], "#48648F", "laine", undefined, null, undefined, false); for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) bx(L, [LIT.x - 0.8 + i * 0.38, 0.945, LIT.z - 0.24 + j * 0.4], [0.35, 0.03, 0.37], ["#3F5A86", "#7A8FB4", "#53709C", "#C8B890"][(i * 2 + j * 3) % 4], "laine", undefined, null, undefined, false); bx(L, [LIT.x - 0.05, 0.9, LIT.z - 0.55], [LIT.l + 0.08, 0.18, 0.3], "#EFE8D8", "tissu", undefined, null, undefined, false); }
   const Y = H_COMMODE + 0.015;
   if (s === "OUV-5") for (const x of [-0.42, 0.42]) { ecrin(L, [COMMODE[0] + x, Y, COMMODE[2] + 0.02], -x * 0.35); medailleOr(L, tr(null, [COMMODE[0] + x, Y + 0.36, COMMODE[2] + 0.12], [-0.2, -x * 0.35, 0]), 0.76); }
   if (s === "OUV-6") { ecrin(L, [COMMODE[0] - 0.55, Y, COMMODE[2] - 0.02], 0.2); medailleOr(L, tr(null, [COMMODE[0] - 0.55, Y + 0.36, COMMODE[2] + 0.08], [-0.2, 0.2, 0]), 0.76); etiquette(L, [COMMODE[0] + 0.36, Y + 0.135, COMMODE[2] + 0.2], -0.12, 1.02); }
-  if (s === "OUV-7") etiquette(L, [1.8, 1.06 + 0.09, -0.2], 0.95, 0.62);
+  if (s === "OUV-7") etiquette(L, [1.86, 1.06 + 0.09, -0.28], 1.36, 0.62);
   if (s === "OUV-7") poussiere(L, T, { c: [1.6, 2.6, 0.2], s: [3, 2, 2] }, 14, LUEUR, 0.5);
   void cam;
 }
@@ -136,7 +136,7 @@ function hangarE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   if (s !== "POL-2" && s !== "POL-5") cahier(L, tr(null, [-2.75, 1.2, -3.2], [0, 0.1, 0]), 0, 0.8);
   // vapeur des chaudrons (du côté opposé au visage)
   const fo = s[0] === "C" && s[1] === "H" ? 0.34 : 0.2;
-  if (s !== "CHA-3" && s !== "POU-6") { vapeur(L, [C1[0] + 0.3, 1.0, C1[2] + (s === "CHA-2" ? -0.2 : 0.1)], T, cam.pos, { n: 6, h: 1.5, r: 0.8, force: s === "CHA-2" ? 0.12 : fo * (s === "RET-3" ? 0.6 : 0.85) }); vapeur(L, [C2[0], 1.0, C2[2]], T + 2, cam.pos, { n: 6, h: 2.4, r: 1.1, force: fo }); vapeur(L, [C3[0], 1.0, C3[2]], T + 5, cam.pos, { n: 5, h: 1.8, r: 0.8, force: fo * 0.7 }); }
+  if (s !== "CHA-3" && s !== "POU-6") { vapeur(L, [C1[0] + 0.3, 1.0, C1[2] + (s === "CHA-2" ? -0.2 : 0.1)], T, cam.pos, { n: 6, h: 1.5, r: 0.8, force: s === "CHA-2" ? 0.12 : fo * (s === "RET-3" ? 0.6 : 0.85) }); vapeur(L, [C2[0], 1.0, C2[2]], T + 2, cam.pos, { n: 6, h: 2.4, r: 1.1, force: fo }); if (s !== "POU-5") vapeur(L, [C3[0], 1.0, C3[2]], T + 5, cam.pos, { n: 5, h: 1.8, r: 0.8, force: fo * 0.7 }); }
   // fuites
   if (h !== "neige" && !(s[1] + s[2] === "OL") && !(s[1] + s[2] === "OU")) SEAUX.forEach((p, i) => fuite(L, T, p, h === "pluie" ? 0.34 : s === "CAB-7" ? 0.62 : 0.8 + 0.2 * i, s === "CAB-7" && i === 0 ? -(k.fuit - 0.92) % 0.62 + 0.62 : i * 0.37));
   if (s === "CAB-8" || s === "RET-3") papiers(L, T, s, a, cam);
@@ -148,7 +148,7 @@ function hangarE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   // premier plan flou : un sac, une barre d'outils
   if (s === "CHA-1") { const q = devant(cam, -0.86, -0.78, 1.9, LARGE); bx(L, q, [0.62, 0.5, 0.4], "#9A7C52", "laine", [0.1, 0.5, 0.2], null, undefined, false); }
   if (s === "POL-2") {
-    const M = tr(null, [-2.75, 1.2, -3.2]); cahier(L, M, 1, 1.0); pq(L, [0.33, 0.106, 0], [0.62, 0.86], texPage("1898", (T - a - 0.1) / Math.max(0.2, k.paye - 1.0 - a)), { M, r: [-PI / 2, 0, 0], rug: 0.95 }); pq(L, [-0.33, 0.118, 0], [0.62, 0.86], texPage("", 1), { M, r: [-PI / 2, 0, 0], rug: 0.95 });
+    const M = tr(null, [-2.75, 1.2, -3.2]); cahier(L, M, 1, 1.0); pq(L, [0.33, 0.106, 0], [0.62, 0.86], texPage("1898", 1), { M, r: [-PI / 2, 0, 0], rug: 0.95 }); pq(L, [-0.33, 0.118, 0], [0.62, 0.86], texPage("", (T - a + 0.3) / Math.max(0.2, k.paye - 0.7 - a)), { M, r: [-PI / 2, 0, 0], rug: 0.95 });
   }
   if (s === "POL-2" || s === "POL-3") etincelle(L, T, k.paye - 0.05, COUPE_HAUT, s === "POL-2" ? 0.75 : 0.95);
   if (s === "POL-5") { const g = k01(T, a - 0.2, k.pologne + 0.5); bx(L, [-2.2, 1.207, -3.14], [1.06, 0.012, 1.06], "#D8C8A0", "papier", [0, 0.03, 0], null, undefined, false); pq(L, [-2.2, 1.218, -3.14], [1.02, 1.02], texPologne(mel(0.35, 1, g)), { r: [-PI / 2, 0, -0.03], rug: 0.95 }); }
@@ -186,7 +186,7 @@ function reserveE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   if (s === "CHA-9") {
     eclats(L, T, k.tonnes2, [0, 6.2, -4.2], { n: 60, v: 5, dir: [0, 0.35, 0.5], c: ["#8A6E50", "#6A5038", "#A88A5E"], k: "bois", e: 0.26, sol: 0, plat: false }); for (let i = 0; i < 5; i++) vapeur(L, [-5 + i * 2.5, 0.2, 0.6], T * 0.9 + i, cam.pos, { n: 4, h: 1.6, r: 1.3, force: 0.13 * k01(T, a, a + 0.6) });
   }
-  if (s === "POU-4") { coupelle(L, tr(null, [TABLE3[0], 1.2, TABLE3[2]]), 1.3); luisant(L, [TABLE3[0] + 0.01, 1.355, TABLE3[2] + 0.02], 0.045, 1, 2); poudre(L, T, [TABLE3[0], 1.36, TABLE3[2]], 5, 0.1, 0.45); cahier(L, tr(null, [TABLE3[0] - 0.52, 1.2, TABLE3[2] - 0.12], [0, 0.2, 0]), 0, 0.5); }
+  if (s === "POU-4") { coupelle(L, tr(null, [TABLE3[0], 1.2, TABLE3[2]]), 1.3); luisant(L, [TABLE3[0] + 0.01, 1.36, TABLE3[2] + 0.02], 0.06, 1, 2); poudre(L, T, [TABLE3[0], 1.36, TABLE3[2]], 5, 0.1, 0.45); cahier(L, tr(null, [TABLE3[0] - 0.52, 1.2, TABLE3[2] - 0.12], [0, 0.2, 0]), 0, 0.5); }
 }
 function courE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   vapeur(L, [-4.4, 6.8, -4.0], T, cam.pos, { n: 7, h: 3.2, r: 1.5, force: 0.4 });

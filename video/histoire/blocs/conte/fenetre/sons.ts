@@ -63,9 +63,9 @@ export function sonsFenetre(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   H("pouf", e.secoue + 0.38, 0.2);
   // ---------------------------------------------------------------- 3 Boum
   H("verre-tremble", q.verre + 0.05, 0.36, { duck: 0.35 });
-  H("verre-glisse", q.verre + 0.42, 0.34, { duck: 0.4 });
+  H("verre-glisse", e.vibre - 0.2, 0.34, { duck: 0.4 });
   H("couvert", q.verre + 0.7, 0.14);
-  H("verre-arret", e.rate !== undefined ? q.verre + 1.36 : q.verre + 1.36, 0.3);
+  H("verre-arret", e.vibre + 0.72, 0.3);
   H("pas-1", e.boums[0] - 0.05, 0.42, { duck: 0.25 });
   H("pas-2", e.boums[1] - 0.05, 0.52, { duck: 0.25 });
   H("robe", e.boums[1] + 0.25, 0.22);
