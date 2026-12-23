@@ -27,4 +27,5 @@ Remarque : au relevé du 22 décembre, la statue (règle n°3) était à 59 431 
 ## Avancement
 - **L1** : texte écrit, mise en scène écrite (`docs/longue-mer-regie.md`, six lieux), minutage estimé (`scripts/longue/estimer.py`) ; restent la voix (environ 3 700 crédits), les décors et le rendu.
 - **L2** : texte écrit (`histoires/recits/longue-cimetiere.json`), mise en scène écrite (`docs/longue-cimetiere-regie.md`, cinq lieux), minutage estimé ; restent la voix (environ 3 200 crédits), les décors et le rendu.
-- **L3 à L5** : à écrire.
+- **L3** : texte écrit (`histoires/recits/longue-bakoutoubo.json`, environ 9 min 30) ; la voix dit « Bakoutoubo » elle-même, sans le son de tendance (risque de réclamation de droits sur une vidéo longue) ; restent la mise en scène, la voix (environ 3 650 crédits), les décors et le rendu.
+- **L4 et L5** : à écrire.

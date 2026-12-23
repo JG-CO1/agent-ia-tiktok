@@ -97,7 +97,7 @@ export const PORTE: V3 = [0, 0, -1.0], S2B: V3 = [0.02, 0, 0.25];
 export const jSort = (d: Donnees): Trajet => trajet([[0, -2.3], [S2B[0], S2B[2]]], E(d).ouvre + 0.02, 0, { ry0: 0, ryFin: 0.05, arrivee: E(d).ouvre + 0.98 });
 /** la rue : il marche vers nous, la ville autour */
 export const jVille = (d: Donnees): Trajet => trajet([[-0.8, -3.4], [-0.72, 1.6]], E(d).c("s2p3") - 1.2, 1.7, { ry0: 0 });
-export const SERRE1: V3 = [1.0, 0, -1.7], SERRE2: V3 = [2.3, 0, -1.7];
+export const SERRE1: V3 = [1.08, 0, -1.72], SERRE2: V3 = [2.42, 0, -1.72];
 /** salon */
 export const TATA: V3 = [-0.88, 0, -0.14], S3: V3 = [0.86, 0, 0.16];
 /** classe */
