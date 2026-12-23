@@ -1,0 +1,25 @@
+# Longues de hits (ordre de Gabriel du 24 décembre 2026)
+
+Le format sportif et personnalités est arrêté (Ronaldo : 109 vues). Les vidéos longues reprennent désormais **nos meilleurs Shorts en version longue**.
+La production des lots continue sans changement ; une longue de hit entre chaque lot.
+
+## Règles
+1. **Aucune nouvelle longue sportif ou personnalité.** Muhammad Ali, Marie Curie et Zinédine Zidane passent en basse priorité : rendus seulement si le quota le permet, **après la première longue de hit**. Rien n'est supprimé (récits, voix, décors, sources).
+2. **Format** : 8 à 10 min, 16:9 1920x1080, 30 i/s, H.264 + AAC.
+3. **Même histoire, même univers, mêmes personnages, même narrateur et même voix que le Short.** Le retournement ne change pas : il est montré en entier et plus fort. On ajoute de la matière : scènes, personnages secondaires, détails du lieu, bruitages, musique « Numbers ».
+4. **Six chapitres** : le décor et les règles de la ville ; la vie d'avant ; l'engrenage ; l'enquête ou l'escalade ; le moment vrai ; l'après et la question finale. Humour : gags qui montent, craquage du héros, chute drôle.
+5. **Ouverture à froid** de 10 à 15 s sur le moment le plus fort, avant le titre ; mouvement dès 0,0 s ; première phrase choc de 12 mots au plus.
+6. Toutes les autres règles restent : personnages entiers, langage familier dosé, enseignes lisibles, ciel et profondeur de champ, physique sans alerte grave, voix ElevenLabs (jamais `--local`), voix féminines pour les personnages féminins, bruitages riches, aucun logo ni élément Roblox, FiveM ou GTA. Ce sont des fictions : rien d'inventé sur de vraies personnes.
+7. **Livrables** dans `videos/<lot>/VIDEO_LONGUE_<NOM>/` : `video_finale.mp4`, `script.txt`, `storyboard.txt`, `miniature.jpg` et `miniature_b.jpg` (1280x720, 2 à 4 mots) et leurs versions verticales 1080x1920, `publication.txt` (titre de 100 caractères au plus, du style « Dans ma ville, il est interdit de… l'histoire complète », description avec chapitres horodatés, 5 hashtags, renvoi vers le Short d'origine, 6 instants de coupe), `controles.md`. Commit et push dès que c'est fini et contrôlé.
+
+## Ordre
+| N° | Short d'origine | Vues annoncées par Gabriel (24 déc.) | Récit d'origine |
+|---|---|---|---|
+| L1 | Interdit de tourner le dos à la mer | 72 966 | `plage-dos-mer` |
+| L2 | Le cimetière où les morts refusent leur enterrement | 40 227 | `cimetiere-cloches` |
+| L3 | Tout le monde s'appelle Bakoutoubo… sauf moi | 40 735 | `humour-bakoutoubo-son` |
+| L4 | Les masques qui changent | 36 k | `masques` |
+| L5 | Tout ce qu'on trouve devient à soi | 25 k | `objets-trouves` |
+| suite | la statue, le mur qui cachait maman, les règles les plus vues, puis les hits des lots récents | | `regle-statue`, `mur-silence`… |
+
+Remarque : au relevé du 22 décembre, la statue (règle n°3) était à 59 431 vues, soit la deuxième vidéo de la chaîne.
