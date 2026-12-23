@@ -1,1 +1,16 @@
-{"n":1798066129,"liste":true}
+{
+ "n": 1798066439,
+ "voix": [
+  {
+   "id": "liens001",
+   "voix_id": "jsScnYkNNda9Q1NES5nn",
+   "texte": "Cet ascenseur va tomber. Et toi, t'es dedans.\n\nAvant ça, cinq étages. Cinq duels. Et une seule question : qui est devant ?\n\nUn point par bonne réponse. Je te parie que tu fais pas cinq sur cinq.\n\nEt le dernier étage, il est verrouillé. Tu vas vite comprendre pourquoi.\n\nPremier étage. Usain Bolt, contre un chat. Au sprint, qui est devant ? Vite, choisis !\n\nT'avais dit le chat ? Un point pour toi.\n\nDeuxième étage. Chaque année, qui tue le plus d'humains : l'humain, ou le moustique ?\n\nC'était le moustique. Si t'as dit nous, zéro.\n\nTroisième étage. Un milliard de secondes, ça fait combien ? Trois mois, trois ans, ou trente et un ans ?\n\nTrente et un ans. Avoue, t'avais dit trois.\n\nQuatrième étage. Le Qatar, contre la France. En mille neuf cent quatre-vingt-dix, qui est le plus riche, par habitant ?\n\nLe piège, c'était la date. En quatre-vingt-dix, c'était encore la France.\n\nDernier étage. Attends… Pourquoi la porte, elle s'ouvre pas ?\n\nOh non. Il descend !\n\nDernière question, pendant que tu tombes. Tu poses l'Everest au fond de la mer. Il dépasse, ou pas ?\n\nIl dépasse pas. Et il reste deux kilomètres d'eau au-dessus.\n\nAlors, t'as combien ? Zéro ou un, même le chat te bat. Trois, t'es chaud. Cinq sur cinq, t'as triché.\n\nMets ton score en commentaire. Et envoie ça à celui qui se croit plus malin que toi.\n\nMoi, je remonte. La prochaine fois, l'ascenseur, il monte. Et là-haut, c'est pire.",
+   "reglages": {
+    "stability": 0.36,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "speed": 1.12
+   }
+  }
+ ]
+}

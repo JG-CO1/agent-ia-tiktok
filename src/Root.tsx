@@ -12,6 +12,7 @@ const Racine:React.FC=()=><>
   <Composition id="ep003" component={Film003} width={1080} height={1920} fps={30} durationInFrames={Math.round(D003*30)} defaultProps={{}}/>
   <Composition id="ep004" component={Film004} width={1080} height={1920} fps={30} durationInFrames={Math.round(D004*30)} defaultProps={{}}/>
   <Composition id="ep005" component={Film005} width={1080} height={1920} fps={30} durationInFrames={Math.round(D005*30)} defaultProps={{}}/>
+  {([["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005]] as [string,React.FC<{t0?:number}>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{}}/>)}
   <Still id="mini-ep002" component={Mini002} width={1080} height={1920}/>
   <Still id="mini-ep003" component={Mini003} width={1080} height={1920}/>
   <Still id="mini-ep004" component={Mini004} width={1080} height={1920}/>
