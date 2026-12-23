@@ -24,8 +24,8 @@ export const ENT = { z0: -0.93, z1: 0.93, bas: 1.02, haut: 2.72 };
 export const CACHE: V3 = [0.6, 0, -1.46];
 /** Taille des jumeaux, du père, de la mère. */
 export const EJ = 0.8, EP = 1.02, EM = 0.95;
-/** Fente à monnaie (sur le panneau de la vitre, à droite de Léo). */
-export const MONNAIE: V3 = [-0.8, 1.42, ZV - 0.13];
+/** Fente du monnayeur (dessus d'un petit boîtier, à la droite de Léo) ; `MONNAIE_V` : celui du panneau de la vitre. */
+export const MONNAIE: V3 = [-0.52, 1.46, 0.56], MONNAIE_V: V3 = [-0.8, 1.42, ZV - 0.13];
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {
@@ -53,7 +53,7 @@ const memo = new WeakMap<Donnees, ReturnType<typeof calc>>();
 export const E = (d: Donnees) => { let e = memo.get(d); if (!e) memo.set(d, (e = calc(d))); return e; };
 
 /** Flash de la cabine 0..1 : montée d'une image, traîne de 0,25 s. */
-const eclair = (T: number, t0: number, q = 0.24) => (T < t0 - 0.02 || T > t0 + q * 3 ? 0 : T < t0 ? 1 : Math.exp(-(T - t0) / (q * 0.42)));
+const eclair = (T: number, t0: number, q = 0.24) => (T < t0 - 0.02 || T > t0 + q * 3 ? 0 : T < t0 ? 1 : Math.exp(-Math.max(0, T - t0 - 0.03) / (q * 0.24)));
 export function flash(d: Donnees, T: number): number {
   const e = E(d), pl = H.seg(d, T);
   let k = 0;

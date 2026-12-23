@@ -20,7 +20,7 @@ export function planche(d: Donnees, T: number): M4 {
 }
 /** Le carton de Kévin, emporté en bas à droite de l'image. */
 export function radeau(d: Donnees, T: number): { p: V3; ry: number; rz: number } {
-  const e = E(d), s = borne((T - e.surf) / 1.45, -0.4, 1.2), x = mel(1.25, 0.45, s), z = mel(1.8, 2.7, s);
+  const e = E(d), s = borne((T - e.surf) / 1.45, -0.4, 1.2), x = mel(0.95, 0.15, s), z = mel(1.8, 2.7, s);
   return { p: [x, hautVague(d, T, x, z) - 0.5 + 0.05 * Math.sin(T * 7), z], ry: mel(-0.45, -0.1, s), rz: 0.08 * Math.sin(T * 5.2) };
 }
 const NP = 620, NF = 330;
@@ -33,6 +33,8 @@ function ecarte(q: V3, cam: V3, tetes: V3[], r = 0.72): V3 {
   }
   return p;
 }
+/** un pain qui vole passerait-il quand même devant un visage ? */
+const cache = (q: V3, cam: V3, tetes: V3[], r: number): boolean => tetes.some((t) => { const v: V3 = [t[0] - cam[0], t[1] - cam[1], t[2] - cam[2]], k = ((q[0] - cam[0]) * v[0] + (q[1] - cam[1]) * v[1] + (q[2] - cam[2]) * v[2]) / (v[0] ** 2 + v[1] ** 2 + v[2] ** 2); return k > 0.05 && k < 1.04 && Math.hypot(q[0] - cam[0] - v[0] * k, q[1] - cam[1] - v[1] * k, q[2] - cam[2] - v[2] * k) < r * (0.45 + 0.55 * k); });
 export function vague(L: ListeO, d: Donnees, T: number, cam: V3, tetes: V3[]): void {
   const e = E(d), F = front(d, T), loin = (q: V3, r = 1.7) => Math.hypot(q[0] - cam[0], q[1] - cam[1], q[2] - cam[2]) > r;
   // masse : colonnes de croûte sous les pains, bien en arrière du front
@@ -54,7 +56,7 @@ export function vague(L: ListeO, d: Donnees, T: number, cam: V3, tetes: V3[]): v
   for (let i = 0; i < 95; i++) {
     const g = 900 + i * 2.7, t0 = e.boum + 0.05 + 1.15 * alea(g), u = T - t0; if (u < 0 || u > 1.5) continue;
     const s0: V3 = i % 3 ? [-3.6 + 7.2 * alea(g * 3), 2.3, Math.min(3.0, front(d, t0) - 0.7)] : [MACHINE[0], 2.4, 0], vx = (alea(g * 5) - 0.5) * 5.5, vy = 3.2 + 3.6 * alea(g * 7), vz = 1.4 + 3.6 * alea(g * 11);
-    const q = ecarte([s0[0] + vx * u, s0[1] + vy * u - 5.6 * u * u, s0[2] + vz * u], cam, tetes, 0.85); if (q[1] < 1.3 || q[2] > ZVITRE - 0.4 || Math.abs(q[0]) > 4.5 || !loin(q, 1.9)) continue;
+    const q = ecarte([s0[0] + vx * u, s0[1] + vy * u - 5.6 * u * u, s0[2] + vz * u], cam, tetes, 0.85); if (q[1] < 1.3 || q[2] > ZVITRE - 0.4 || Math.abs(q[0]) > 4.5 || !loin(q, 1.9) || cache(q, cam, tetes, 0.84)) continue;
     pain(L, tr(null, q, [g + u * 9, g * 2 + u * 5, u * 7], 1.1), i + 50);
   }
 }

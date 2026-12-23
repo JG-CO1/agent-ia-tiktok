@@ -21,5 +21,6 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 14 | Longue Usain Bolt | voix, 38 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com et Guinness World Records |
 | 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites, décors à faire | |
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
-| 17 | Longue Serena Williams, puis lot 44 | à faire | quota de voix ElevenLabs presque vide jusqu'à la recharge de mi-janvier (environ 3 000 caractères restants après Mozart et Bolt) |
+| 17 | Longue Serena Williams | récit écrit, 37 faits vérifiés dans des pages ouvertes ; voix à faire | retour de 2026 lu dans des extraits de recherche seulement, à confirmer sur une page entière ; quota de voix ElevenLabs presque vide jusqu'à la recharge de mi-janvier (environ 3 000 caractères restants après Mozart et Bolt) |
+| 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | récits et régie écrits ; voix à faire après la recharge de mi-janvier | |
 | suite | Walt Disney, Pelé, Federer, Kobe Bryant… un lot entre chaque | à faire | |

@@ -43,7 +43,7 @@ export const jade = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: O 
 };
 const albert = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: O & { non?: boolean; age?: number } = {}): ActeurM => {
   const { non, age, plus, ...r } = o, a = age ?? 5, st: Style = a >= 5 ? VIEUX : { ...VIEUX, poil: CHEV_A[a], coupe: a < 2 ? "meche" : a < 4 ? "court" : "couronne", haut: ["#F2EAD8", "#D8E2EE", "#F2EAD8", "#EDE0C8", "#F2EAD8"][a], bas: ["#4A5A7A", "#6A5A44", "#4A4A54", "#5A5248", "#6A6258"][a] };
-  return acteur("albert", p, ry, EA, pose, st, cligne({ ...face, traits: [...(face.traits ?? []), "moustache", ...(a >= 3 ? ["rides" as const] : []), ...(a >= 4 ? ["lunettes" as const] : [])] }, T, 0.41, non), { ...r, plus: (L, sq, tt) => { cardigan(L, sq, a >= 5 ? "#B4583A" : ["#3E8A6A", "#D8963A", "#8A4A6A", "#4A6A9A", "#B4583A"][a]); plus?.(L, sq, tt); } });
+  return acteur("albert", p, ry, EA, pose, st, cligne({ ...face, traits: [...(face.traits ?? []), "moustache", ...(a >= 3 ? ["rides" as const] : []), ...(a >= 4 ? ["lunettes" as const] : [])] }, T, 0.41, non), { ...r, plus: (L, sq, tt) => { cardigan(L, sq, a >= 5 ? "#B4583A" : ["#3E8A6A", "#D8963A", "#8A4A6A", "#4A6A9A", "#B4583A"][a]); for (const s of [-1, 1]) { bx(L, [s * 0.1, 0.242, 0.43], [0.2, 0.085, 0.08], st.poil, "laine", [0, 0, s * -0.2], sq.tete, undefined, false); bx(L, [s * 0.215, 0.212, 0.425], [0.1, 0.06, 0.07], nuance(st.poil, 0.94), "laine", [0, 0, s * -0.5], sq.tete, undefined, false); } plus?.(L, sq, tt); } });
 };
 const CHEV_A = ["#6A3E22", "#5E3A26", "#7A6250", "#A89C90", "#DCD8D2"], CHEV_M = ["#1E1814", "#2A221E", "#5A524C", "#8E8882", "#C4C0BA"];
 const marcel = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: O & { age?: number; cr?: boolean; non?: boolean } = {}): ActeurM => {
@@ -166,7 +166,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "dame": {
       // la dame a rejoint Jade ; elle tient la photo des deux amis
-      const p: V3 = [0.45, 0, 4.75], ry = PI - 0.3, pj: V3 = [1.62, 0, 5.0], rj = PI + 0.55, h = 0.05 * k01(T, e.photo, e.photo + 0.4), cp = loc(p, ry, [0.12, 1.42 + h, 0.7]);
+      const p: V3 = [0.74, 0, 4.7], ry = PI - 0.2, pj: V3 = [1.86, 0, 5.0], rj = PI + 0.55, h = 0.05 * k01(T, e.photo, e.photo + 0.4), cp = loc(p, ry, [0.12, 1.42 + h, 0.7]);
       const ps = saisir(p, ry, ED, deb(p, ry, ED, T, 1, { torse: 0.04, tete: [mel(-0.32, -0.12, k01(T, e.photo, e.photo + 0.4)), 0.12, -0.06] }), { g: loc(cp, ry, [0.4, -0.12, 0.0]), d: loc(cp, ry, [-0.4, -0.12, 0.0]) });
       const pj1 = deb(pj, rj, EJ, T, 0, { torse: 0.06, tete: [0.12, 0.2, 0.06], bg: [-0.2, 0.1, -0.5], bd: [-0.3, 0.1, -0.6] });
       return [dame(p, ry, ps, F("normal", "triste", "doux", [-0.2, 0.1]), T, { ouv: dit(d, T, 6, 0, 4), plus: (L) => { const M = tr(null, cp, [-0.3, ry, 0], 1, "YXZ"); bx(L, [0, 0, -0.02], [0.86, 0.7, 0.05], "#8A5A34", "bois", undefined, M, undefined, false); pq(L, [0, 0, 0.012], [0.74, 0.58], texPhoto(0), { M }); }, etat: { touche: ["jade"] } }),

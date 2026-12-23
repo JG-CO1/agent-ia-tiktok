@@ -1,0 +1,296 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "gps",
+  "episode": "humour-gps",
+  "id": "humour-gps",
+  "titre": "TOUT LE MONDE A UN GPS POUR SA VIE… LE MIEN SE MOQUE DE MOI 😂",
+  "publication": {
+    "titre": "Tout le monde a un GPS pour sa vie… le mien se moque de moi 😂",
+    "bio": [
+      "Ici, y'a une voix qui t'dit quoi faire dans la vie. La mienne, elle en peut plus.",
+      "« Vous êtes arrivée. » Mais où, Madame ? OÙ ?"
+    ],
+    "question": "Et toi, frérot, ton GPS, il te dirait quoi, là, tout d'suite ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#GPS",
+      "#Drole",
+      "#Wesh",
+      "#Ado"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "« Dans trois mètres, vous allez dire une bêtise. »",
+      "gardee": true
+    },
+    {
+      "texte": "Mon GPS vient d'soupirer."
+    },
+    {
+      "texte": "Mon GPS m'a dit : bon courage."
+    },
+    {
+      "texte": "J'ai pas d'GPS pour la route. J'en ai un pour ma vie."
+    },
+    {
+      "texte": "« Faites demi-tour. » J'étais aux toilettes."
+    }
+  ],
+  "twist": "Dans la ville de Kenza (héroïne, 15 ans), chacun a un GPS pour sa vie : une grande flèche bleue au sol et une voix calme qui dit quoi faire. Pour les autres c'est parfait : Kévin a réussi son oral, trouvé vingt euros et adopté un chiot avant midi. Le sien est à bout. « Dans trois mètres, vous allez dire une bêtise. » Elle la dit. « Recalcul. » Devant Mamie : « Goûtez. Dites que c'est bon. — C'est… spécial ! — Recalcul. » Elle décide de désobéir pour prouver qu'elle peut : elle prend à gauche, à gauche, encore à gauche. Elle atterrit dans une fontaine. « Vous l'avez cherché. » Alors elle coupe le GPS. Silence total. Elle marche toute seule, elle se perd… et elle tombe sur un tout petit concert de rue, une terrasse, un gars qui se perd aussi. Meilleure journée de sa vie. Elle rallume : « Où étiez-vous ?! J'étais morte d'inquiétude ! » Le GPS est vexé, puis touché : « Tournez… où vous voulez. » Chute : c'est la voix de Mamie, dans un micro, depuis son salon. Aucune moquerie envers quelqu'un, aucun humour d'autorité.",
+  "cloture": "Et toi, frérot, ton GPS, il t'dirait quoi, là, tout d'suite ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "GPS",
+    "flèche",
+    "Mamie",
+    "mamie",
+    "fontaine",
+    "gauche",
+    "perdue"
+  ],
+  "mots_rouges": [
+    "Recalcul",
+    "bêtise",
+    "demi-tour",
+    "éteint",
+    "spécial",
+    "inquiétude"
+  ],
+  "voix_persos": {
+    "kenza": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "gps": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.04,
+      "stabilite": 0.5,
+      "style": 0.35
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.04,
+      "stabilite": 0.34,
+      "style": 0.66
+    },
+    "kevin": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.62
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Trois mètres",
+      "texte": "Dans trois mètres, vous allez dire une bêtise. Même pas vrai ! Wesh, il a grossi ton chien ! Vous êtes arrivée.",
+      "repliques": [
+        {
+          "qui": "gps",
+          "texte": "Dans trois mètres, vous allez dire une bêtise.",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "kenza",
+          "texte": "Même pas vrai ! Wesh, il a grossi ton chien !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "gps",
+          "texte": "Vous êtes arrivée.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Un GPS",
+      "texte": "Dans ma ville, tout l'monde a un GPS. Pas pour la route, frérot. Pour la VIE.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Dans ma ville, tout l'monde a un GPS. Pas pour la route, frérot. Pour la VIE.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Kévin",
+      "texte": "R'garde Kévin. Il écoute le sien. Avant midi, il a trouvé vingt euros, un chiot, et l'amour. Merci, GPS !",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "R'garde Kévin. Il écoute le sien. Avant midi, il a trouvé vingt euros, un chiot, et l'amour.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "kevin",
+          "texte": "Merci, GPS !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Le mien",
+      "texte": "Le mien ? Il en peut plus d'moi. Ne répondez pas à ce message. Ne répondez pas. Elle a répondu.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Le mien ? Il en peut plus d'moi.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "gps",
+          "texte": "Ne répondez pas à ce message. Ne répondez pas. Elle a répondu.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Mamie",
+      "texte": "Goûtez la soupe. Dites : c'est bon. C'est… spécial ! Recalcul. SPÉCIAL ?!",
+      "repliques": [
+        {
+          "qui": "gps",
+          "texte": "Goûtez la soupe. Dites : c'est bon.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "kenza",
+          "texte": "C'est… spécial !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "gps",
+          "texte": "Recalcul.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "mamie",
+          "texte": "SPÉCIAL ?!",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Demi-tour",
+      "texte": "Faites demi-tour dès que possible. Non, gros ! J'fais c'que j'veux ! J'prends à gauche !",
+      "repliques": [
+        {
+          "qui": "gps",
+          "texte": "Faites demi-tour dès que possible.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "kenza",
+          "texte": "Non, gros ! J'fais c'que j'veux ! J'prends à gauche !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La fontaine",
+      "texte": "À gauche, c'est la fontaine. J'étais trempée, chef. Je l'avais dit.",
+      "repliques": [
+        {
+          "qui": "gps",
+          "texte": "À gauche, c'est la fontaine.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "kenza",
+          "texte": "J'étais trempée, chef.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "gps",
+          "texte": "Je l'avais dit.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Éteint",
+      "texte": "Alors j'l'ai éteint. Direct. Et là… plus rien. Plus d'flèche.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Alors j'l'ai éteint. Direct. Et là… plus rien. Plus d'flèche.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Perdue",
+      "texte": "J'me suis perdue, mais perdue ! J'ai trouvé un p'tit concert, la meilleure crêpe d'ma vie, et une fille perdue comme moi.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "J'me suis perdue, mais perdue ! J'ai trouvé un p'tit concert, la meilleure crêpe d'ma vie, et une fille perdue comme moi.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Elle rallume",
+      "texte": "Le soir, j'le rallume. OÙ ÉTIEZ-VOUS ?! J'étais morte d'inquiétude !",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Le soir, j'le rallume.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "gps",
+          "texte": "OÙ ÉTIEZ-VOUS ?! J'étais morte d'inquiétude !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Où vous voulez",
+      "texte": "Demain… tournez où vous voulez. Attends. C'est quoi, c'bruit d'soupe, derrière ? Euh… recalcul !",
+      "repliques": [
+        {
+          "qui": "gps",
+          "texte": "Demain… tournez où vous voulez.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "kenza",
+          "texte": "Attends. C'est quoi, c'bruit d'soupe, derrière ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "mamie",
+          "texte": "Euh… recalcul !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, frérot, ton GPS, il t'dirait quoi, là, tout d'suite ?",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Et toi, frérot, ton GPS, il t'dirait quoi, là, tout d'suite ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

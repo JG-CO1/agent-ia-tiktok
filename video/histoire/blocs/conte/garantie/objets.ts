@@ -138,3 +138,15 @@ export function voiture(L: ListeO, M: M4, c: string, nom: string | false = "voit
 }
 /** Paquet cadeau rapporté, tenu à deux mains (repère : centre). */
 export function paquet(L: ListeO, M: M4, s: V3, c: string, r: string): void { bx(L, [0, 0, 0], s, c, "papier", undefined, M, undefined, N); bx(L, [0, 0, 0], [0.12, s[1] + 0.02, s[2] + 0.02], r, "lisse", undefined, M, undefined, N); bx(L, [0, 0, 0], [s[0] + 0.02, 0.12, s[2] + 0.02], r, "lisse", undefined, M, undefined, N); noeud(L, tr(M, [0, s[1] / 2, 0]), 0.5, r); }
+
+/** Quatre doigts repliés au bout de la main (repère du coude) : avec le pouce, une main se lit toujours comme une main, jamais comme un doigt seul. `ouverte` : doigts tendus. */
+export function doigts(L: ListeO, C: M4, peau: string, ouverte = false): void {
+  for (let i = 0; i < 4; i++) bx(L, [-0.123 + i * 0.082, ouverte ? -0.58 + (i === 0 || i === 3 ? 0.025 : 0) : -0.525, ouverte ? 0.0 : 0.03], ouverte ? [0.07, 0.17, 0.12] : [0.07, 0.09, 0.27], peau, "peau", undefined, C, undefined, N);
+}
+/** Main qui montre : poing fermé, index à l'horizontale au bord du poing, tendu vers +z de `M`, trois doigts repliés dessous, pouce couché. */
+export function indexPointe(L: ListeO, M: M4, peau: string): void {
+  bx(L, [0, 0, 0], [0.33, 0.37, 0.34], peau, "peau", undefined, M, undefined, N);
+  bx(L, [0, 0.125, 0.31], [0.11, 0.105, 0.34], peau, "peau", undefined, M, undefined, N);
+  for (let i = 0; i < 3; i++) bx(L, [0, 0.015 - i * 0.088, 0.185], [0.35, 0.074, 0.13], peau, "peau", undefined, M, undefined, N);
+  bx(L, [0.17, 0.09, 0.08], [0.08, 0.1, 0.24], peau, "peau", [0.35, 0, 0], M, undefined, N);
+}

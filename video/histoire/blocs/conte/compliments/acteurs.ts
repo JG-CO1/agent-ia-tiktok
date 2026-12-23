@@ -5,7 +5,7 @@ import { F, acteur, type ActeurM, type Face, type Style } from "../atelier/perso
 import { bx, sp, type ListeO } from "../atelier/dessin";
 import { CARTON5, CLIENTS, D1, D2, D9, E, ECH, H, H_C, KEVIN5, LINA1, LINA10, LINA11, LINA2, LINA3, LINA6, LINA6A, PAYEUR, POTELET, PROPRIO6, ROSE11, ROSE4, ROSE4B, XFOUR, Y_TR, bavarde, cap, dit, jFour, jLimo, type Donnees, type Plan } from "./histoire";
 import { ADO, CHAUFFEUR, DAME, DEDE, KEVIN, LINA, LIVREUR, MONSIEUR, PROPRIO, ROSE, TRAITS } from "./styles";
-import { LIMO, baguette, compliment, crane, croissant, etole, note, papillon, piece, porteCompliments, sac, saliere, type SqP } from "./objets";
+import { LIMO, baguette, compliment, compteDeux, crane, croissant, doigts, indexPointe, etole, note, papillon, piece, porteCompliments, sac, saliere, type SqP } from "./objets";
 import { hautTas } from "./lieux";
 import { planche, radeau } from "./vague";
 
@@ -16,25 +16,26 @@ const EC: Record<Id, number> = { ...ECH, monsieur: 0.98, ado: 0.88, dame: 0.94, 
 const cligne = (T: number, g: number) => { const c = T / (2.7 + alea(g)) + alea(g * 3); return (c - Math.floor(c)) * 2.7 < 0.12; };
 const m3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 export const teteDe = (p: V3, ech = 1): V3 => [p[0], p[1] + 2.35 * ech, p[2]];
-type O = Partial<ActeurM> & { /** jamais de clignement (accroche, question finale, miniature) */ fixe?: boolean; rx?: number };
+type O = Partial<ActeurM> & { /** mains qui reçoivent leurs quatre doigts (aucune quand la main montre ou compte) */ mains?: "gd" | "g" | "d" | ""; /** jamais de clignement (accroche, question finale, miniature) */ fixe?: boolean; rx?: number };
 /** Un personnage : pieds plantés, traits propres, clignements ; Dédé garde son crâne, Rose son étole. */
 function gens(c: Ctx, id: Id, p: V3, ry: number, pose: Pose, face: Face, o: O = {}): ActeurM {
-  const { fixe, ...r } = o, T = c.T, g = id.length * 2.3 + id.charCodeAt(1), f: Face = { ...face, traits: [...TRAITS[id], ...(face.traits ?? [])] };
+  const { fixe, mains = o.figurant ? "" : "gd", ...r } = o, T = c.T, g = id.length * 2.3 + id.charCodeAt(1), f: Face = { ...face, traits: [...TRAITS[id], ...(face.traits ?? [])] };
   const y = !fixe && cligne(T, g) && !["joie", "ferme"].includes(f.yeux) ? { ...f, yeux: "ferme" as const } : f;
-  return acteur(id, p, ry, EC[id], pose, ST[id], y, { ...r, plus: (L, sq, t) => { if (id === "dede") crane(L, sq); if (id === "rose") etole(L, sq, t); r.plus?.(L, sq, t); } });
+  return acteur(id, p, ry, EC[id], pose, ST[id], y, { ...r, plus: (L, sq, t) => { const pe = ST[id].peau; if (mains.includes("g")) doigts(L, sq.coudeG, pe); if (mains.includes("d")) doigts(L, sq.coudeD, pe); if (id === "dede") crane(L, sq); if (id === "rose") etole(L, sq, t); r.plus?.(L, sq, t); } });
 }
 const pied = (id: Id, p: V3, ry: number, pose: Pose, plie = 0): Pose => (plie ? flechit(p, ry, EC[id], pose, plie) : plante(p, ry, EC[id], pose));
-/** index tendu au bout de la main */
-const index = (L: ListeO, sq: SqP, cote: "g" | "d", c: string, n = 1): void => { const M = cote === "g" ? sq.coudeG : sq.coudeD; for (let i = 0; i < n; i++) bx(L, [n > 1 ? (i - 0.5) * 0.17 : 0, -0.65, 0.02], [0.11, 0.34, 0.12], c, "peau", [0, 0, n > 1 ? (i - 0.5) * -0.35 : 0], M, undefined, false); };
+/** la main montre `cible` : index au bord du poing, jamais dressé */
+const montre = (L: ListeO, sq: SqP, cote: "g" | "d", cible: V3, peau: string, ech: number): void => { const p = main(sq, cote), x = cible[0] - p[0], y = cible[1] - p[1], z = cible[2] - p[2]; indexPointe(L, tr(null, p, [-Math.atan2(y, Math.hypot(x, z)), Math.atan2(x, z), 0], ech, "YXZ"), peau); };
 const main = (sq: SqP, cote: "g" | "d"): V3 => pt(cote === "g" ? sq.coudeG : sq.coudeD, [0, -0.5, 0]);
 const h = (T: number, f: number, g = 0) => Math.sin(T * f + g);
 
 /** Les clients de la file : même place, une humeur chacun. */
-function file(c: Ctx, places: V3[], cible: V3, humeur: (i: number) => { f: Face; ouv?: number; b?: Partial<Pose> }, ids: Id[] = ["dame", "monsieur", "ado", "livreur"]): ActeurM[] {
-  return places.map((q, i) => { const id = ids[i], ry = cap(q, cible) * 0.9 + (Math.abs(cap(q, cible)) > 2 ? cap(q, cible) * 0.1 : 0), m = humeur(i), b = respire(debout(c.T, i), c.T, i); return gens(c, id, q, ry, pied(id, q, ry, { ...b, ...m.b, tete: regarde(q, ry, EC[id], cible, 1) }), m.f, { ouv: m.ouv, figurant: true }); });
+function file(c: Ctx, places: V3[], cible: V3, humeur: (i: number) => { f: Face; ouv?: number; b?: Partial<Pose> }, ids: Id[] = ["dame", "monsieur", "ado", "livreur"], corps: V3 = cible): ActeurM[] {
+  return places.map((q, i) => { const id = ids[i], ry = cap(q, corps), m = humeur(i), b = respire(debout(c.T, i), c.T, i); return gens(c, id, q, ry, pied(id, q, ry, { ...b, ...m.b, tete: regarde(q, ry, EC[id], cible, 1) }), m.f, { ouv: m.ouv, figurant: true }); });
 }
 
 // ------------------------------------------------------------------ Scène 1 : le faux compliment
+const CRANE1: V3 = [-0.62, 3.3, -0.85];
 function s1(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, pl = dit(d, T, 0, 0, 4), pl2 = dit(d, T, 0, 5, 8), A: ActeurM[] = [];
   const rd = -0.28, b = respire(debout(T, 3), T, 3); let po: Pose = { ...b, torse: 0.13, tete: [0.14, 0.2, 0.02 * h(T, 2)] };
@@ -45,7 +46,7 @@ function s1(c: Ctx): ActeurM[] {
   // Lina, au bout du comptoir, penchée au-dessus, doigt tendu vers des cheveux qui n'existent pas
   const rl = 0.98, H1: V3 = [-1.36 + 0.03 * h(T, 7), 2.66 + 0.03 * h(T, 9), -0.86]; let q: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.24, roulis: -0.05, tete: [p === "s1p2" && T > e.c("s1p2") + 0.3 ? -0.5 : -0.22, -0.16, 0.08] };
   q = saisir(LINA1, rl, ECH.lina, plante(LINA1, rl, ECH.lina, q), { g: H1, d: [-1.55, 1.27, 0.12] }, 1);
-  A.push(gens(c, "lina", LINA1, rl, q, p === "s1p1" ? F("grand", "haut", "force", [0.6, -0.5]) : F("plisse", "plat", "pince", [-0.3, 0]), { ouv: pl || pl2, fixe: true, plus: (L, sq) => index(L, sq, "g", LINA.peau) }));
+  A.push(gens(c, "lina", LINA1, rl, q, p === "s1p1" ? F("grand", "haut", "force", [0.6, -0.5]) : F("plisse", "plat", "pince", [-0.3, 0]), { ouv: pl || pl2, fixe: true, mains: "d", plus: (L, sq) => montre(L, sq, "g", CRANE1, LINA.peau, ECH.lina) }));
   return A;
 }
 // ------------------------------------------------------------------ Scène 2 : FAUX ! puis la règle du monde
@@ -55,9 +56,9 @@ function s2(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, A: ActeurM[] = [];
   if (p === "s2p1") {
     const pa = dit(d, T, 1, 0, 6), v = k01(T, e.faux + 0.25, e.faux + 0.6), s = h(T, 27) * 0.02 * fen(T, e.faux, e.faux + 0.1, e.faux + 0.5, e.faux + 0.9); let po: Pose = { ...respire(debout(T, 3), T, 3, 0.7), torse: 0.02 + 0.08 * v, tete: [mel(0, 0.32, v), -0.05 + 0.08 * v, 0.06 * h(T, 11) + s] };
-    const bg: V3 = m3([0.95, 2.95 + 0.06 * h(T, 13), -0.85], [0.52, 2.18 + 0.04 * h(T, 12), -0.42], v), bd: V3 = m3([-1.15, 2.95 + 0.06 * h(T, 13, 1), -0.85], [-1.02, 1.5, -0.62], v);
+    const bg: V3 = m3([0.95, 2.95 + 0.06 * h(T, 13), -0.85], [0.86, 3.0 + 0.04 * h(T, 12), -0.55], v), bd: V3 = m3([-1.15, 2.95 + 0.06 * h(T, 13, 1), -0.85], [-1.02, 1.5, -0.62], v);
     po = saisir(D2, 0.06, ECH.dede, plante(D2, 0.06, ECH.dede, po), { g: bg, d: bd }, 1);
-    A.push(gens(c, "dede", D2, 0.06, po, F("grand", "colere", "force"), { ouv: pa, fixe: true, plus: (L, sq) => { if (v > 0.5) index(L, sq, "g", DEDE.peau); } }));
+    A.push(gens(c, "dede", D2, 0.06, po, F("grand", "colere", "force"), { ouv: pa, fixe: true, mains: v > 0.5 ? "d" : "gd", plus: (L, sq) => { if (v > 0.5) montre(L, sq, "g", [1.12, 2.3, 0.0], DEDE.peau, ECH.dede); } }));
     A.push(gens(c, "lina", [-1.95, 0, 1.3], 2.3, pied("lina", [-1.95, 0, 1.3], 2.3, { ...debout(T, 1), bg: G.bouche(), bd: G.bouche() }), F("grand", "inquiet", "o")));
     return A;
   }
@@ -77,7 +78,7 @@ function s2(c: Ctx): ActeurM[] {
     return A;
   }
   const pl = dit(d, T, 1, 18, 22), ouvre = k01(T, e.mite - 0.12, e.mite + 0.12), reg = k01(T, e.mite - 0.45, e.mite - 0.2) * (1 - k01(T, e.mite + 0.32, e.mite + 0.55));
-  let po: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.07, tete: [0.05 * h(T, 2), mel(-0.06, 0.34, reg), 0.1 * (1 - reg)] };
+  let po: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.07, tete: [0.05 * h(T, 2), mel(-0.06, 0.16, reg), 0.1 * (1 - reg)] };
   po = saisir(LINA2, PI, ECH.lina, plante(LINA2, PI, ECH.lina, po), { g: [BOURSE[0] - 0.2 - 0.02 * ouvre, BOURSE[1] - 0.02, BOURSE[2] + 0.06], d: [BOURSE[0] + 0.2 + 0.02 * ouvre, BOURSE[1] - 0.02, BOURSE[2] + 0.06] }, 1);
   A.push(gens(c, "lina", LINA2, PI, po, reg > 0.5 ? F("bas", "inquiet", "pince") : T > e.mite ? F("normal", "triste", "triste") : F("normal", "inquiet", "pince"), { ouv: pl, plus: (L) => porteCompliments(L, tr(null, BOURSE, [0.12, 0, 0], 0.8), ouvre) }));
   A.push(...file(c, [[-1.35, 0, 3.5], [1.35, 0, 3.7], [0.3, 0, 5.3]], [0.5, 2.0, 0], (i) => ({ f: F("joie", "haut", "sourire"), b: i === 1 ? { bg: G.hanche() } : {} }), ["ado", "dame", "monsieur"]));
@@ -88,8 +89,8 @@ function s2(c: Ctx): ActeurM[] {
 export function pieceA(d: Donnees, T: number): { p: V3; tour: number } {
   const e = E(d), u = T - e.piece, r = 0.08; if (u < 0) return { p: [0.76, H_C + 0.2, 0.36], tour: 0 };
   if (u < 0.14) return { p: [0.76 - 0.4 * u, H_C + r + 0.16 * (1 - (u / 0.14) ** 2), 0.38], tour: u * 4 };
-  const k = borne((T - e.piece - 0.14) / (e.bord - e.piece - 0.14)), s = 1 - (1 - k) ** 1.7, x = mel(0.7, -1.78, s), z = 0.38 - 0.16 * Math.sin(PI * s) + 0.05 * Math.sin(s * 14), v = T - e.bord;
-  return { p: v > 0 ? [x - 0.7 * v, H_C + r - 6 * v * v, z] : [x, H_C + r, z], tour: (0.7 - x) / r };
+  const k = borne((T - e.piece - 0.14) / (e.bord - e.piece - 0.14)), s = 1 - (1 - k) ** 1.35, x = mel(0.7, -0.78, s), z = 0.36 - 0.2 * Math.sin(PI * s) + 0.18 * s ** 4, v = T - e.bord;
+  return { p: v > 0 ? [x - 0.4 * v, H_C + r - 6 * v * v, z + 0.4 * v] : [x, H_C + r, z], tour: (0.7 - x) / r };
 }
 function s3(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, A: ActeurM[] = [];
@@ -97,15 +98,15 @@ function s3(c: Ctx): ActeurM[] {
     const pa = dit(d, T, 2, 0, 6), v = k01(T, e.vrais - 0.25, e.vrais), w = fen(T, e.vrais, e.vrais + 0.1, e.vrais + 0.55, e.vrais + 0.7); let po: Pose = { ...respire(debout(T, 3), T, 3), torse: -0.02 + 0.07 * v, tete: [0.03 + 0.08 * h(T, 1.7), 0.1, 0.05 * h(T, 2.2)] };
     const bg: V3 = m3(m3([0.95, 1.75, -0.62], [0.88, 2.72, -0.66], k01(T, t3(d) - 0.25, t3(d))), [0.62 + 0.16 * w * h(T, 19), 2.55, -0.4], v);
     po = saisir(D2, 0.05, ECH.dede, plante(D2, 0.05, ECH.dede, po), { g: bg, d: [-0.9, 1.72 + 0.03 * h(T, 3), -0.6] }, 1);
-    A.push(gens(c, "dede", D2, 0.05, po, F(v > 0.5 ? "grand" : "plisse", v > 0.5 ? "colere" : "haut", "ferme"), { ouv: pa, plus: (L, sq) => { index(L, sq, "g", DEDE.peau, v > 0.5 ? 1 : 2); const m = main(sq, "d"); baguette(L, tr(null, [m[0], m[1] + 0.42, m[2] + 0.1], [PI / 2 - 0.1, 0, 0.04 * h(T, 3)], 1.35), 2); } }));
+    A.push(gens(c, "dede", D2, 0.05, po, F(v > 0.5 ? "grand" : "plisse", v > 0.5 ? "colere" : "haut", "ferme"), { ouv: pa, mains: "d", plus: (L, sq) => { if (v > 0.5) montre(L, sq, "g", [1.5, 1.75, 1.7], DEDE.peau, ECH.dede); else compteDeux(L, tr(null, main(sq, "g"), [0, -0.12, 0.04 * h(T, 4)], ECH.dede), DEDE.peau, -1); const m = main(sq, "d"); baguette(L, tr(null, [m[0], m[1] + 0.42, m[2] + 0.1], [PI / 2 - 0.1, 0, 0.04 * h(T, 3)], 1.35), 2); } }));
     A.push(gens(c, "lina", [1.55, 0, 1.65], cap([1.55, 0, 1.65], D2), pied("lina", [1.55, 0, 1.65], cap([1.55, 0, 1.65], D2), debout(T, 1)), F("grand", "inquiet", "pince")));
     return A;
   }
   if (p === "s3p2") {
     const pl = dit(d, T, 2, 7, 12), m = k01(T, e.montre, e.montre + 0.2), hes = 1 - m; let po: Pose = { ...respire(debout(T, 1), T, 1, 0.5 * hes), torse: 0.05, tete: [0.06 + 0.32 * hes * h(T, 3.1) + 0.12 * m, -0.1, 0.12 * m - 0.05 * hes * h(T, 2)] };
     po.bg = mixM(G.croise(), G.tete(0.05 * h(T, 8)), 1 - 0.0); po = saisir(LINA3, PI, ECH.lina, plante(LINA3, PI, ECH.lina, po), { d: m3([-0.3, 1.4 + 0.04 * h(T, 9), 0.98], [0.32, 1.86 + 0.03 * h(T, 10), 1.78], m) }, 1);
-    A.push(gens(c, "lina", LINA3, PI, po, m > 0.5 ? F("grand", "haut", "force", [0.1, 0], ["sueur"]) : F("grand", "inquiet", "pince", [0.8 * Math.sin(T * 5.2), -0.4], ["sueur"]), { ouv: pl, plus: (L, sq) => { if (m > 0.6) index(L, sq, "d", LINA.peau); } }));
-    A.push(...file(c, [[-1.75, 0, 3.9], [-0.7, 0, 5.4]], T > e.montre + 0.15 ? [3.45, 2, 8] : teteDe(LINA3, 0.75), () => ({ f: F("grand", "haut", "o") }), ["ado", "dame"]));
+    A.push(gens(c, "lina", LINA3, PI, po, m > 0.5 ? F("grand", "haut", "force", [0.1, 0], ["sueur"]) : F("grand", "inquiet", "pince", [0.8 * Math.sin(T * 5.2), -0.4], ["sueur"]), { ouv: pl, mains: m > 0.6 ? "g" : "gd", plus: (L, sq) => { if (m > 0.6) montre(L, sq, "d", [3.45, 2.1, 8], LINA.peau, ECH.lina); } }));
+    A.push(...file(c, [[-1.75, 0, 3.9], [-0.7, 0, 5.4]], T > e.montre + 0.15 ? [3.45, 2, 8] : teteDe(LINA3, 0.75), () => ({ f: F("grand", "haut", "o") }), ["ado", "dame"], LINA3));
     return A;
   }
   const pa = dit(d, T, 2, 13, 16), q = pieceA(d, T).p; let po: Pose = { ...respire(debout(T, 3), T, 3), bg: G.croise(), bd: G.croise(), torse: 0.05 };
@@ -187,10 +188,10 @@ function s6(c: Ctx): ActeurM[] {
     const r = 0.14, k = k01(T, e.ouvre + 0.02, e.ouvre + 0.2), tr1 = h(T, 31) * 0.012 * k; let po: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.05 + tr1, tete: [mel(0.06, 0.62, k), mel(0.0, -0.1, k), 0.06 * h(T, 2.1)] };
     po = saisir(LINA6A, r, ECH.lina, plante(LINA6A, r, ECH.lina, po), { d: pt(papierM(T), [0.1, -0.47, -0.03]), g: [LINA6A[0] + 0.3, 1.2 + 0.03 * h(T, 6), LINA6A[2] + 0.48] }, 1);
     A.push(gens(c, "lina", LINA6A, r, po, k > 0.5 ? F("grand", "haut", "force", [0.8, 0], ["sueur"]) : F("normal", "inquiet", "triste", [0, 0], ["sueur"]), { ouv: pl }));
-    A.push(gens(c, "proprio", [0.02, 0, -2.75], 0, pied("proprio", [0.02, 0, -2.75], 0, { ...respire(debout(T, 6), T, 6), bg: G.hanche(), bd: G.hanche(), tete: [0, -0.2, 0] }), F("plisse", "haut", "ferme")));
+    A.push(gens(c, "proprio", [0.12, 0, -2.75], 0, pied("proprio", [0.12, 0, -2.75], 0, { ...respire(debout(T, 6), T, 6), bg: G.hanche(), bd: G.hanche(), tete: [0, -0.2, 0] }), F("plisse", "haut", "ferme")));
     return A;
   }
-  const mir = p === "s6p5" ? 1 : 0, zP = p === "s6p3" ? -2.0 : p === "s6p5" ? -0.98 : PROPRIO6[2], P: V3 = [PROPRIO6[0], 0, zP];
+  const mir = p === "s6p5" ? 1 : 0, zP = p === "s6p3" ? -2.0 : PROPRIO6[2], P: V3 = [PROPRIO6[0], 0, zP];
   const o1 = p === "s6p4" ? k01(T, e.oreille1, e.oreille1 + 0.45) : mir, o2 = p === "s6p4" ? k01(T, e.oreille2, e.oreille2 + 0.45) : 0, fl = p === "s6p4" ? k01(T, e.oreille2 + 0.5, e.oreille2 + 1.0) : mir;
   const te = teteDe(P, ECH.proprio), tape = 0.02 * h(T, 13); let po: Pose = { ...respire(debout(T, 6), T, 6), bg: G.hanche(), bd: G.hanche(), torse: -0.05 + 0.03 * o1, tete: [mir ? 0.34 : 0.06 * h(T, 1.4) * (1 - o1) - 0.16 * o1 * (1 - o2) + 0.0, mel(-0.24, 0.02, Math.max(o1, o2)), 0.13 * o1 * (1 - o2) - 0.05 * o2 + 0.07 * fl * h(T, 2.4)] };
   po = saisir(P, 0, ECH.proprio, plante(P, 0, ECH.proprio, po), mir ? { d: [te[0] - 0.6, te[1] + tape, te[2] + 0.1] } : { d: [te[0] - 0.6, te[1] + 0.02 + tape, te[2] + 0.12] }, o1);
@@ -217,7 +218,7 @@ function dedeEcoute(c: Ctx, o: { leve?: number; pleure?: number; frotte?: number
 function s7(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, A: ActeurM[] = [];
   if (p === "s7p1") {
-    const j = trajet([[2.85, 6.6], [1.5, 4.0], [LINA2[0], LINA2[2]]], e.entre, 2.7, { ryFin: PI, ry0: -2.6 }), m = suit(j, T, ECH.lina, undefined, { amp: 0.6, g: 1 }), k = k01(T, e.pose - 0.35, e.pose), l = k01(T, e.pose + 0.15, e.pose + 0.5);
+    const j = trajet([[3.45, 7.05], [1.9, 4.3], [LINA2[0], LINA2[2]]], e.entre, 2.7, { ryFin: PI, ry0: -2.6 }), m = suit(j, T, ECH.lina, undefined, { amp: 0.6, g: 1 }), k = k01(T, e.pose - 0.35, e.pose), l = k01(T, e.pose + 0.15, e.pose + 0.5);
     let po: Pose = { ...m.pose, torse: (m.pose.torse ?? 0) + 0.07, tete: [0, mel(0.24, -0.06, l), 0.04 * h(T, 1.7)] }; po = saisir(m.p, m.ry, ECH.lina, po, { d: [LINA2[0] + 0.24, H_C + 0.34, 0.36], g: [LINA2[0] - 0.36, H_C + 0.14, 0.5] }, m.enMarche ? 0 : k);
     A.push(gens(c, "lina", m.p, m.ry, po, l > 0.5 ? F("normal", "inquiet", "ferme") : F("bas", "triste", "ferme")));
     A.push(...file(c, [[-1.9, 0, 4.6]], [0, 2, 0], () => ({ f: F("normal", "doux", "ferme") }), ["dame"]));
@@ -254,7 +255,7 @@ function s9(c: Ctx): ActeurM[] {
   if (p === "s9p1") {
     const pa = dit(d, T, 8, 0, 3) as number, M = planche(d, T); A.push(surfe(c, pt(M, [PONT, H_C + 0.01, 0]), 0.75));
     // Dédé, à mi-corps dans la vague, derrière : « Attends ! »
-    const dp: V3 = [0.75, 0.75, -0.95]; let po: Pose = { ...debout(T, 3), tete: [0.12, -0.1, 0.12 * h(T, 6)], bg: [-2.75 + 0.2 * h(T, 11), 0.35, -0.3], bd: [-2.75 + 0.2 * h(T, 11, 2), 0.35, -0.3] }; A.push(gens(c, "dede", dp, -0.12, po, F("grand", "haut", "rire"), { ouv: pa, fixe: true, etat: { enLair: true, glisse: true } }));
+    const dp: V3 = [0.8, 1.3, -0.95]; let po: Pose = { ...debout(T, 3), tete: [0.12, -0.1, 0.12 * h(T, 6)], bg: [-2.75 + 0.2 * h(T, 11), 0.35, -0.3], bd: [-2.75 + 0.2 * h(T, 11, 2), 0.35, -0.3] }; A.push(gens(c, "dede", dp, -0.12, po, F("grand", "haut", "rire"), { ouv: pa, fixe: true, etat: { enLair: true, glisse: true } }));
     // Kévin, dans son carton : ça manque de sel
     const r = radeau(d, T), N = tr(null, r.p, [0, r.ry, r.rz]), kp = pt(N, [0, 0.07, 0.0]), pose = assisSur(T, 0.2, ECH.kevin, 1), secoue = 0.09 * h(T, 26); let k: Pose = { ...pose, tete: [-r.ry * 0.7 - 0.1, 0.02, 0.06], torse: 0.02 };
     k = saisir(kp, r.ry, ECH.kevin, k, { g: pt(N, [0.3, 1.02, 0.5]), d: pt(N, [-1.12, 1.62 + secoue, 0.42]) }, 1);
@@ -264,26 +265,26 @@ function s9(c: Ctx): ActeurM[] {
   // seule la tête dépasse ; une main rend la monnaie
   const pa = dit(d, T, 8, 4, 11), s = p === "s9p2" ? k01(T, e.tete - 0.04, e.tete + 0.3) : 1, m = p === "s9p2" ? k01(T, e.tete + 0.12, e.tete + 0.5) : 0;
   let po: Pose = { ...respire(debout(0, 3), T, 3), torse: 0.02, tete: p === "s9p2" ? [0.05 * h(T, 14) * (1 - s), mel(0.3, -0.04, s), 0.1 * h(T, 16) * (1 - s)] : [0.02, 0.02, 0.05 + 0.02 * h(T, 1.4)] };
-  po = flechit(D9, 0.03, ECH.dede, po, 0.42); po = saisir(D9, 0.03, ECH.dede, po, { d: [D9[0] - 0.62, 2.3 + 0.03 * h(T, 5), D9[2] + 0.55] }, m);
+  po = flechit(D9, 0.03, ECH.dede, po, 0.42); po = saisir(D9, 0.03, ECH.dede, po, { d: [D9[0] - 0.8, 2.28 + 0.03 * h(T, 5), D9[2] + 0.62] }, m);
   A.push(gens(c, "dede", D9, 0.03, po, p === "s9p2" ? F("grand", "haut", "doux") : F("normal", "doux", "doux", [0, 0.1]), { ouv: pa, fixe: true, plus: (L, sq) => { if (m > 0.05) { const q = main(sq, "d"); piece(L, tr(null, [q[0], q[1] + 0.2, q[2] + 0.1], [0, 0.2, 0]), 0.12); } } }));
   return A;
 }
 // ------------------------------------------------------------------ Scènes 10 et 11
 /** le compliment qui brille entre ses mains */
-export const COEUR: V3 = [LINA10[0], 1.5, LINA10[2] - 0.5];
+export const COEUR: V3 = [LINA10[0], 1.52, LINA10[2] - 0.66];
 const coiffe = (L: ListeO, sq: SqP, q: V3, r: V3, e = 1.0): void => croissant(L, tr(sq.tete, q, r, e), 4);
 function s10(c: Ctx): ActeurM[] {
   const { d, T, e } = c, pl = dit(d, T, 9, 0, 5), k = k01(T, e.serre - 0.1, e.serre + 0.4), r = k01(T, e.grande + 0.2, e.grande + 0.5), w = 0.02 * h(T, 4); let po: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.03 - 0.04 * k, tete: [0.1 * h(T, 1.8), mel(0.12, -0.08, k), 0.12 * h(T, 1.8)] };
-  po = saisir(LINA10, PI, ECH.lina, plante(LINA10, PI, ECH.lina, po), { g: m3([-0.36, 1.45, 0.9], [COEUR[0] - 0.13, COEUR[1] - 0.05 + w, COEUR[2] - 0.07], k), d: m3([0.36, 1.45, 0.9], [COEUR[0] + 0.13, COEUR[1] - 0.05 + w, COEUR[2] - 0.07], k) }, 1);
+  po = saisir(LINA10, PI, ECH.lina, plante(LINA10, PI, ECH.lina, po), { g: m3([-0.36, 1.45, 0.9], [COEUR[0] - 0.2, COEUR[1] - 0.3 + w, COEUR[2] + 0.08], k), d: m3([0.36, 1.45, 0.9], [COEUR[0] + 0.2, COEUR[1] - 0.3 + w, COEUR[2] + 0.08], k) }, 1);
   return [gens(c, "lina", LINA10, PI, po, r > 0.5 ? F("joie", "haut", "rire", [0, 0], ["joues"]) : F("grand", "haut", "sourire", [0, 0], ["joues"]), { ouv: pl, fixe: true, plus: (L, sq) => coiffe(L, sq, [0.24, 0.99, 0.06], [0.2, 0.5, -0.25]) })];
 }
 function s11(c: Ctx): ActeurM[] {
   const { d, T, e } = c, pl = dit(d, T, 10, 0, 10), k = fen(T, e.toi - 0.15, e.toi + 0.08, e.toi + 0.7, e.toi + 1.05), fin = k01(T, e.fin - 1.55, e.fin - 1.25), A: ActeurM[] = [];
-  let po: Pose = { ...respire(debout(T, 3), T, 3), torse: 0.12, tete: [0.03 * h(T, 1.3), 0.06, 0.05 * h(T, 1.7)] }; A.push(gens(c, "dede", D9, 0, pied("dede", D9, 0, po), F("normal", "doux", "sourire", [0, 0]), { fixe: true, plus: (L, sq) => coiffe(L, sq, [-0.16, 1.53, 0.1], [0.12, -0.4, 0.18], 1.15) }));
-  let q: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.06 + 0.03 * fin, tete: [0.03, -0.05, 0.08 * h(T, 1.9)] }; q = saisir(LINA11, 0.16, ECH.lina, plante(LINA11, 0.16, ECH.lina, q), { d: m3([LINA11[0] - 0.5, 1.45, LINA11[2] + 0.35], [LINA11[0] - 0.42, 1.62, LINA11[2] + 0.62], k), g: [LINA11[0] + 0.24, 1.42, LINA11[2] + 0.42] }, 1);
-  A.push(gens(c, "lina", LINA11, 0.16, q, F("grand", "haut", "sourire", [0, 0], ["joues"]), { ouv: pl, fixe: true, plus: (L, sq) => { coiffe(L, sq, [0.24, 0.99, 0.06], [0.2, 0.5, -0.25]); if (k > 0.5) index(L, sq, "d", LINA.peau); } }));
+  let po: Pose = { ...respire(debout(T, 3), T, 3), torse: 0.12, tete: [0.03 * h(T, 1.3), 0.06, 0.05 * h(T, 1.7)] }; const tb = e.pluie, u = T - tb, cho = u > 0 ? Math.exp(-u * 5) * Math.abs(Math.sin(u * 13)) : 0; po.tete = [(po.tete?.[0] ?? 0) + 0.16 * cho, po.tete?.[1] ?? 0, po.tete?.[2] ?? 0]; A.push(gens(c, "dede", D9, 0, pied("dede", D9, 0, po), F(u > 0 && u < 0.5 ? "grand" : "normal", u > 0 && u < 0.5 ? "haut" : "doux", "sourire", [0, 0]), { fixe: true, plus: (L, sq) => { const y = u > 0 ? 0 : 5.2 * u * u; if (u > -0.75) coiffe(L, sq, [-0.16, 1.53 + y + 0.12 * cho, 0.1], [0.12 + 2.5 * Math.min(0, u), -0.4, 0.18], 1.15); } }));
+  let q: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.06 + 0.03 * fin, tete: [0.03, -0.05, 0.08 * h(T, 1.9)] }; q = saisir(LINA11, 0.16, ECH.lina, plante(LINA11, 0.16, ECH.lina, q), { d: m3([LINA11[0] - 0.5, 1.45, LINA11[2] + 0.35], [LINA11[0] - 0.3, 1.46, LINA11[2] + 0.66], k), g: [LINA11[0] + 0.24, 1.42, LINA11[2] + 0.42] }, 1);
+  A.push(gens(c, "lina", LINA11, 0.16, q, F("grand", "haut", "sourire", [0, 0], ["joues"]), { ouv: pl, fixe: true, plus: (L, sq) => { coiffe(L, sq, [0.24, 0.99, 0.06], [0.2, 0.5, -0.25]); if (k > 0.5) montre(L, sq, "d", [0.2, 2.25, 5.4], LINA.peau, ECH.lina); }, mains: k > 0.5 ? "g" : "gd" }));
   let r: Pose = { ...respire(debout(T, 2), T, 2), torse: 0.04, tete: [0.02, -0.05, -0.1 + 0.05 * h(T, 1.5)] }; r = saisir(ROSE11, -0.18, ECH.rose, plante(ROSE11, -0.18, ECH.rose, r), { d: [ROSE11[0] - 0.22, 1.55, ROSE11[2] + 0.44], g: [ROSE11[0] + 0.46, 1.5, ROSE11[2] + 0.4] }, 1);
-  A.push(gens(c, "rose", ROSE11, -0.18, r, F(fin > 0.5 ? "normal" : "plisse", "haut", "sourire"), { fixe: true, plus: (L, sq) => { papillon(L, sq, false); coiffe(L, sq, [-0.2, 1.1, 0.12], [0.25, -0.5, 0.2]); } }));
+  A.push(gens(c, "rose", ROSE11, -0.18, r, F(fin > 0.5 ? "normal" : "plisse", "haut", "sourire"), { fixe: true, plus: (L, sq) => { papillon(L, sq, false, -0.09 * fen(T, e.pluie + 0.25, e.pluie + 0.45, e.pluie + 1.1, e.pluie + 1.35), 0.02); coiffe(L, sq, [-0.2, 1.1, 0.12], [0.25, -0.5, 0.2]); } }));
   return A;
 }
 

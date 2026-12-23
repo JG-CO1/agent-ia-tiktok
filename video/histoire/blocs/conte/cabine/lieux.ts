@@ -2,7 +2,7 @@
 import { PI, alea, tr, type M4, type V3 } from "../fleurs/poses";
 import { ASSISE, affiche, banc, cadre, carton, nuance, repere, sol } from "../atelier/decors";
 import { bx, cable, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
-import { CX, ENT, HC, MONNAIE, SIEGE, ZF, ZR, ZV } from "./histoire";
+import { CX, ENT, HC, MONNAIE_V, SIEGE, ZF, ZR, ZV } from "./histoire";
 import { texBande, texDeparts, texFeuille, texHorloge, texTexte } from "./toile";
 
 export type Lieu = "face" | "vitre" | "dos" | "coupe" | "gare" | "gareApres" | "voie" | "maquette" | "train";
@@ -61,7 +61,7 @@ function panneau(L: ListeO): void {
   for (const x of [-0.72, 0.72]) bx(L, [x, 2.15, z - 0.03], [0.2, 1.3, 0.06], "#FFF4E2", "lum", undefined, null, 0.95, F);
   for (let i = 0; i < 4; i++) pq(L, [0.36 - i * 0.24, 2.66, z - 0.012], [0.18, 0.2], texTexte(`n${i}`, 128, 142, "#F4EAD2", [[String(i + 1), 1, "#1E3A5A"]], { bord: "#1E3A5A" }), { r: [0, PI, 0] });
   // monnayeur
-  const [mx, my] = MONNAIE;
+  const [mx, my] = MONNAIE_V;
   bx(L, [mx, my - 0.06, z - 0.05], [0.44, 0.72, 0.12], "#2F3B4C", "tole", undefined, null, undefined, "monnayeur");
   bx(L, [mx, my, z - 0.115], [0.24, 0.24, 0.03], INOX, "metal", undefined, null, undefined, F);
   bx(L, [mx, my, z - 0.135], [0.034, 0.15, 0.014], "#0A0C12", "mat", undefined, null, undefined, F);

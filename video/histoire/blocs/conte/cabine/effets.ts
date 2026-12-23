@@ -5,8 +5,8 @@ import { canape, devant, eclats, lampadaireSalon, nuance, plante, poussiere } fr
 import { bx, cy, liste, pq, repereEcran, sp, tube, type ListeO } from "../atelier/dessin";
 import { texture } from "../atelier/toile";
 import type { Donnees } from "../atelier/temps";
-import { bande, nSyl, piece, pieceA, tenueLecture } from "./acteurs";
-import { CX, E, ENT, H, HAUT_R, BAS_R, H_BANDE, NB_VOL, ZR, ecart, flash, fremit, photoY, pluieBande, volBande, type Plan } from "./histoire";
+import { bande, nSyl, piece, pieceA } from "./acteurs";
+import { CX, E, ENT, H, MONNAIE, HAUT_R, BAS_R, H_BANDE, NB_VOL, ZR, ecart, flash, fremit, photoY, pluieBande, volBande, type Plan } from "./histoire";
 import { feuilleObjet } from "./lieux";
 import { BANDES, texBande, texBlanc, texCadre, texHaloDe, texOmbre, texPaysage, texPhoto, texTexte, type Bande } from "./toile";
 
@@ -48,7 +48,8 @@ function moitie(L: ListeO, s: -1 | 1, dx: number, T: number, chute: number): voi
   B([1.85, 0.16, -2.59], [3.7, 0.32, 0.06], "#FBF4E4", "bois");
   // toit à deux pentes, tuiles, bandeau crème
   B([1.86, 4.66, -0.95], [4.35, 0.2, 4.1], "#C4452F", "tole", [0, 0, -0.4], "toit"); for (let i = 0; i < 8; i++) B([0.3 + i * 0.5, 5.4 - i * 0.212, -0.95], [0.09, 0.09, 4.14], "#A63522", "tole", [0, 0, -0.4]);
-  B([1.85, 3.86, 0.86], [3.9, 0.2, 0.12], "#FBF4E4", "bois");
+  // pignon : le mur du fond monte jusqu'au toit
+  B([0.36, 4.5, -2.74], [0.72, 1.5, 0.1], "#EFDDB8", "platre"); B([1.9, 3.77, -2.76], [3.35, 1.7, 0.1], "#EFDDB8", "platre", [0, 0, -0.4]);
   // la tranche : génoise, crème, confiture
   for (const [q, c] of [[0, "#F6D79A"], [1, "#FFF6E6"], [2, "#E2576B"], [3, "#FFF6E6"], [4, "#F6D79A"]] as Array<[number, string]>) { B([0.03, 1.9, -2.78 + q * 0.045], [0.07, 3.8, 0.05], c, "mat"); B([0.03, -0.17 + q * 0.04, -0.9], [0.08, 0.042, 3.52], c, "mat"); }
   // remorque
@@ -77,7 +78,11 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d), c = e.c(pl);
   if (ou === "maquette") { const k = ecart(d, T), ch = k01(T, e.fend, e.fend + 0.4); moitie(L, -1, k.g, T, ch); moitie(L, 1, k.d, T, ch); return L; }
   if (ou === "voie" || ou === "train") return L;
-  if (pl === "quatre") { bx(L, [0, 0.125, -0.82], [2.3, 0.25, 0.62], "#2F6F7E", "lisse", undefined, null, undefined, "valise"); bx(L, [0, 0.125, -0.5], [0.4, 0.06, 0.05], "#F2E2CC", "cuir", undefined, null, undefined, F); }
+  if (pl === "euros") { // le monnayeur sur pied
+    const [x, y, z] = MONNAIE; bx(L, [x, y - 0.17, z], [0.4, 0.34, 0.2], "#B4BECB", "metal", undefined, null, undefined, "monnayeur"); cy(L, [x, (y - 0.34) / 2, z], [0.12, y - 0.34, 0.12], "#5A6678", "metal", undefined, null, undefined, "monnayeur"); bx(L, [x, y + 0.004, z], [0.3, 0.02, 0.07], "#12161D", "mat", undefined, null, undefined, F);
+    pq(L, [x, y - 0.17, z + 0.102], [0.32, 0.24], texTexte("mon", 256, 192, "#FFD23A", [["2 €", 1, "#C0202A"]], { bord: "#C0202A" }), { rug: 0.7 });
+  }
+  if (pl === "quatre") { bx(L, [0, 0.18, -0.82], [2.3, 0.36, 0.62], "#2F6F7E", "lisse", undefined, null, undefined, "valise"); bx(L, [0, 0.18, -0.5], [0.4, 0.06, 0.05], "#F2E2CC", "cuir", undefined, null, undefined, F); }
   if (ou !== "dos") {
     let trou: [number, number] | null = GAP[pl] ?? null;
     if (pl === "pousse") { const k = 1 - (1 - k01(T, e.ouvre, e.ouvre + 0.16)) ** 2; trou = T < e.fesse ? [mel(0.3, -0.36, k), mel(0.3, 0.94, k)] : [0.62, 1.06]; }
@@ -109,7 +114,12 @@ function fente(L: ListeO, k: Bande, sortie: number, dos = false): void {
 const VK: Bande[] = ["s0", "s1", "s2", "s3", "s4", "s5"];
 function vole(L: ListeO, i: number, M: M4, e: number): void {
   const Q = tr(M, [0, 0, 0], undefined, e);
-  bx(L, [0, 0, 0], [0.3, 1.14, 0.016], "#FBF8F0", "papier", undefined, Q, undefined, F);
+  bx(L, [0, 0, 0], [0.3, 1.14, 0.016], "#F4EFE4", "papier", undefined, Q, undefined, F);
+  // photos en petits blocs sur les faces sans dessin : jamais une feuille vide
+  for (const f of i % 5 < 1 ? [] : i % 5 < 3 ? [-1] : [-1, 1]) for (let j = 0; j < 4; j++) {
+    const y = 0.41 - j * 0.274; bx(L, [0, y, f * 0.008], [0.25, 0.25, 0.014], "#C22A34", "mat", undefined, Q, undefined, F);
+    for (const s of [-1, 1]) { bx(L, [s * 0.056, y - 0.02, f * 0.013], [0.09, 0.1, 0.016], "#F1C9A0", "mat", undefined, Q, undefined, F); bx(L, [s * 0.056, y + 0.052, f * 0.014], [0.1, 0.05, 0.018], s < 0 ? "#2FAE50" : "#FFC61A", "mat", undefined, Q, undefined, F); bx(L, [s * 0.056, y - 0.098, f * 0.013], [0.11, 0.05, 0.016], s < 0 ? "#2E6FD6" : "#F07F1E", "mat", undefined, Q, undefined, F); }
+  }
   if (i % 5 < 3) pq(L, [0, 0, 0.01], [0.3, 1.14], texBande(VK[i % 6]), { M: Q, rug: 0.5 });
   if (i % 5 < 1) pq(L, [0, 0, -0.01], [0.3, 1.14], texBande(VK[(i + 3) % 6]), { M: Q, r: [0, PI, 0], rug: 0.5 });
 }
@@ -118,19 +128,18 @@ const loin = (p: V3, c: V3, m: number) => Math.hypot(p[0] - c[0], p[1] - c[1], p
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d), c = e.c(pl), fl = flash(d, T);
   const interieur = ou === "face" || ou === "vitre" || ou === "coupe" || ou === "dos";
-  if (interieur && pl !== "deux" && pl !== "coucou") poussiere(L, T, { c: [0, 1.9, 0.2], s: [2.2, 2.2, 2.0] }, 22, "#FFF4E0", 0.9);
+  if (interieur && pl !== "deux" && pl !== "coucou") poussiere(L, T, { c: [0, 2.0, -0.62], s: [2.3, 2.2, 0.5] }, 16, "#FFF4E0", 0.9);
   if (pl === "fente") fente(L, "deux", mel(0.5, 1, 1 - (1 - borne((T - 0.02) / 0.85)) ** 2.2));
   if (pl === "deux") fente(L, "deux", 1);
   if (pl === "bande" && T < e.attrape) fente(L, "retourne", mel(0.04, 1, lisse(borne((T - e.sortB) / 1.15))), true);
   if (pl === "quatre" && T > e.sort4 - 0.3) fente(L, "quatre", mel(0, 1, 1 - (1 - borne((T - e.sort4 + 0.25) / 1.1)) ** 2));
-  if (pl === "coucou") { const q = tenueLecture(T, 2.06, "coucou", 0.06, 0.9, 0.7); bande(L, q.M, q.k); }
   if (pl === "euros") { const M = pieceA(d, T); if (M) piece(L, M); }
   if (pl === "syllabes") { L.p.push({ m: repereEcran(cam, 0.35, 0.5, 0.5, 1.0, 9 / 16), tex: texCadre(), brut: 1, alpha: true, dessus: true }); const n = nSyl(d, T), s = e.syl[n], w = Math.exp(-(T - s) * 16); if (w > 0.06) L.p.push({ m: repereEcran(cam, 0.3, 0.5, 0.5, 1.1, 9 / 16), tex: texBlanc(), brut: 1, alpha: true, opac: Math.round(w * 8) / 10, dessus: true }); }
   // l'ombre d'un deuxième bonnet sur le rideau, le temps du flash
   if (pl === "flash1" || pl === "flashs") for (const [i, x] of (pl === "flash1" ? [e.flash1] : e.quatre).entries()) { const k = fen(T, x, x + 0.03, x + 0.26, x + 0.46); if (k > 0.05) pq(L, [[0.72, -0.62, 0.66, 0.4][i], 1.72 + 0.03 * i, ZR + 0.17], [[1.05, -1.05, 1.15, 1.35][i], [1.6, 1.6, 1.75, 2.05][i]], texOmbre(i !== 1), { alpha: true, brut: 1, opac: Math.round(k * 9) / 10 }); }
   // flash : halo de l'objectif et voile blanc
   if (fl > 0.05) {
-    const v = pl === "avant" || pl === "fou" ? 0.0 : pl === "depuis" ? 0.34 : 0.8;
+    const v = pl === "avant" || pl === "fou" ? 0.0 : pl === "depuis" ? 0.3 : 0.72;
     if (v > 0) L.p.push({ m: repereEcran(cam, 0.3, 0.5, 0.5, 1.1, 9 / 16), tex: texBlanc(), brut: 1, alpha: true, opac: Math.round(fl * v * 10) / 10, dessus: true });
     if (ou === "gare" || ou === "gareApres") { const n: V3 = [cam.pos[0] - (-CX - 0.3), 0, cam.pos[2]], ry = Math.atan2(n[0], n[2]); pq(L, [-CX - 0.35, pl === "avant" ? 0.75 : 1.9, 0], [pl === "fou" ? 7 : 3.4, pl === "fou" ? 7 : 2.4], texHaloDe("255,246,226"), { r: [0, ry, 0], brut: 0.9, additif: true, opac: Math.round(fl * 8) / 10 }); }
   }
@@ -150,7 +159,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (ou === "maquette" && T > e.fend) { eclats(L, T, e.fend, [0, 2.4, -1.0], { n: 34, v: 3.2, dir: [0, 0.6, 0.8], c: ["#F6D79A", "#FFF6E6", "#E2576B"], e: 0.13, sol: 0.05, g: 9 }); }
   if (ou === "voie") {
     const k = k01(T, e.panneau, e.panneau + 0.16), b = 1 + 0.12 * Math.sin((T - e.panneau) * 22) * Math.exp(-Math.max(0, T - e.panneau) * 6), y = mel(6.5, 0, k);
-    for (const x of [-0.42, 1.92]) cy(L, [x, 1.6 * b + y, -8], [0.16, 3.2, 0.16], "#8C96A2", "metal", undefined, null, undefined, F);
+    for (const x of [-0.42, 1.92]) cy(L, [x, 1.6 * b + y, -8.14], [0.16, 3.2, 0.16], "#8C96A2", "metal", undefined, null, undefined, F);
     const M = tr(null, [0.75, 3.05 * b + y, -8], [0, 0, 0.02 * (b - 1) * 8]);
     bx(L, [0, 0, 0], [3.0, 1.06, 0.14], "#1F5AA8", "tole", undefined, M, undefined, F); pq(L, [0, 0, 0.075], [2.92, 0.98], texTexte("800", 1024, 344, "#1F5AA8", [["800 KM", 1, "#FFFFFF"]], { bord: "#FFFFFF" }), { M, rug: 0.5 });
   }

@@ -47,11 +47,11 @@ function academie(d: Donnees, T: number, s: Seg): Jeu {
     const S = savant(i + 1), p: V3 = [x, 0, ACA.rang], g = i * 1.9, w = Math.sin(T * (5.2 + 0.8 * alea(i)) + g), chef = s === "ACA-03" && i === 2, par = chef ? dit(d, T, 5, 16, 25) : agite > 0.5 ? bavarde(T, k.vrille - 0.7 + 0.1 * alea(i), k.vrille + 3, i) : 0;
     const type = i % 4, haut = agite * (0.75 + 0.25 * w), z = 2.32, y = 1.3;
     let o: Opt = { ech: S.ech, g, regard: chef ? [-2.4, 2.3, -1.2] : s === "ACA-02" && type === 1 ? [x + 1.5, 2.1, 3.2] : s === "ACA-02" && type === 3 ? [x - 1.5, 2.1, 3.2] : s === "ACA-05" || s === "ACA-06" ? [ACA.tubes[0], 1.9, 1.2] : cible, ouv: par, plus: poilu(i + 1), torse: 0.06 + 0.05 * agite * w };
-    if (chef) { const u = Math.sin(T * 6.1) * 0.5 + 0.5, h = k01(T, k.disent - 0.3, k.disent); o = { ...o, md: [x + 0.86, mel(1.35, 2.42 + 0.1 * u, h), mel(2.3, 2.86, h)], mg: [x - 0.42, y, z], torse: 0.12, tete: [-0.34 + 0.04 * u, 0.0, 0.05 * Math.sin(T * 5)] }; }
+    if (chef) { const u = Math.sin(T * 6.1) * 0.5 + 0.5, h = k01(T, k.disent - 0.3, k.disent); o = { ...o, md: [x + 0.74, mel(1.35, 1.98 + 0.1 * u, h), mel(2.3, 2.8, h)], mg: [x - 0.42, y, z], torse: 0.12, tete: [-0.34 + 0.04 * u, 0.0, 0.05 * Math.sin(T * 5)] }; }
     else if (type === 0) o = { ...o, mg: [x - 0.42, mel(y, 2.5, haut), mel(z, 2.7, haut)], md: [x + 0.45, y, z] };
     else if (type === 1) o = { ...o, mg: [x - 0.4, mel(y, 1.95, haut), mel(z, 2.4, haut)], md: [x + 0.36, mel(y, 1.8, haut), mel(z, 2.45, haut)] };
     else if (type === 2) o = { ...o, md: [x + 0.4, mel(y, 1.6 + 0.12 * w, agite), z], mg: [x - 0.4, y, z] };
-    else o = { ...o, md: [x + 0.55, mel(y, 2.4, haut), mel(z, 2.6, haut)], mg: [x - 0.42, y, z] };
+    else o = { ...o, md: [x + 0.55, mel(y, 2.4, haut), mel(z, 2.6, haut)], mg: [x - (s === "ACA-03" ? 0.12 : 0.42), y, z] };
     const f = chef ? F("plisse", "colere", "force", undefined, vieux(i + 1)) : agite > 0.4 ? F(i % 3 ? "normal" : "grand", i % 2 ? "colere" : "haut", par ? "force" : "triste", undefined, vieux(i + 1)) : F("normal", i % 2 ? "plat" : "inquiet", "ferme", undefined, vieux(i + 1));
     A.push(assis(T, `aca${i}`, S.style, f, p, PI, ASSISE(), { ...o, touche: [`aca${i - 1}`, `aca${i + 1}`] }));
   });

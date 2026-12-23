@@ -11,12 +11,12 @@ import { croix, melC, mv, norme, plus, sca, type SqP } from "./outils";
 
 // ------------------------------------------------------------------ Mesures et couleurs
 /** Longueur d'une manche ; nombre de segments ; hauteur du corps (ourlet → base du col). */
-export const LM = 1.8, K = 12, HP = 1.06;
-const NR = 15, NC = 40, NM = 24, CM = 12;
+export const LM = 1.95, K = 12, HP = 1.3;
+const NR = 18, NC = 38, NM = 24, CM = 12;
 export const LAINE = { moutarde: "#E3A51E", vert: "#2C8A55", rose: "#EE5E9C", brun: "#6E4022", fonce: "#4A2A18" };
-const A0 = 0.57, B0 = 0.33;
+const A0 = 0.53, B0 = 0.32;
 /** Demi-largeur et demi-profondeur du corps selon la hauteur (0 = ourlet, 1 = base du col). */
-const PROF: Array<[number, number, number]> = [[0, 0.5, 0.29], [0.09, 0.515, 0.3], [0.16, 0.575, 0.345], [0.6, 0.58, 0.345], [0.78, 0.565, 0.31], [0.88, 0.5, 0.28], [0.95, 0.37, 0.255], [1, 0.27, 0.235]];
+const PROF: Array<[number, number, number]> = [[0, 0.445, 0.27], [0.08, 0.455, 0.275], [0.15, 0.515, 0.325], [0.55, 0.52, 0.33], [0.76, 0.545, 0.305], [0.87, 0.5, 0.265], [0.945, 0.33, 0.235], [1, 0.225, 0.205]];
 const prof = (v: number): [number, number] => {
   let i = 1;
   while (i < PROF.length - 1 && PROF[i][0] < v) i++;
@@ -43,16 +43,17 @@ const RENNE = [
   "....cccc.....",
   ".....cc......",
 ];
+const bande = (r: number): string => (r < 2 ? LAINE.vert : r === 2 ? LAINE.rose : r === 3 ? LAINE.vert : r <= 10 ? LAINE.moutarde : r === 11 ? LAINE.rose : r <= 14 ? LAINE.vert : r === 15 ? LAINE.rose : LAINE.moutarde);
 const maille = (r: number, c: number): string => {
   if (r < 2) return LAINE.vert;
   const x = c > NC / 2 ? c - NC : c;
-  if (Math.abs(x) <= 6 && r >= 3 && r <= 13) {
-    const q = RENNE[13 - r]?.[x + 6];
+  if (Math.abs(x) <= 6 && r >= 4 && r <= 14) {
+    const q = RENNE[14 - r]?.[x + 6];
     if (q === "b") return LAINE.brun;
-    if (q === "f") return LAINE.fonce;
+    if (q === "f") return "#F6E3BC";
     if (q === "c") return "#E9C9A0";
   }
-  return r === 2 ? LAINE.rose : r <= 9 ? LAINE.moutarde : r <= 11 ? LAINE.vert : r === 12 ? LAINE.rose : LAINE.vert;
+  return bande(r);
 };
 const BANDES = [LAINE.vert, LAINE.vert, LAINE.vert, LAINE.rose, LAINE.rose, LAINE.moutarde, LAINE.moutarde, LAINE.moutarde, LAINE.moutarde, LAINE.vert, LAINE.vert, LAINE.rose];
 const manchon = (cote: 1 | -1, i: number): string => (i >= NM - 3 ? (cote > 0 ? LAINE.rose : LAINE.moutarde) : BANDES[(i + (cote > 0 ? 0 : 5)) % BANDES.length]);
@@ -97,7 +98,7 @@ export const traine = (dir: V3, T = 0, o: { amp?: number; w?: number; ecart?: nu
   const amp = o.amp ?? 0.25, w = o.w ?? 5, d: V3[] = [];
   for (let i = 0; i < K; i++) {
     const u = i / (K - 1), s = amp * Math.sin(T * w - i * 0.75 + (c > 0 ? 0 : 1.9)) * lisse(u * 1.6);
-    const bas = i === 0 ? 0.75 : i < 5 ? 1 : 0.42, tire = (o.tire ?? 0.35) * lisse(u * 2.4) + (i >= 5 ? 0.75 : 0);
+    const bas = i === 0 ? 0.75 : i < 6 ? 1 : 0.42, tire = (o.tire ?? 0.35) * lisse(u * 2.4) + (i >= 6 ? 0.75 : 0);
     d.push(norme([X[0] * (i === 0 ? 0.75 : 0.06 + (o.ecart ?? 0) * (1 - u)) + h[0] * tire + lat[0] * s, -bas, X[2] * (i === 0 ? 0.75 : 0.06 + (o.ecart ?? 0) * (1 - u)) + h[2] * tire + lat[2] * s]));
   }
   return { d, l: LM };
@@ -204,16 +205,16 @@ const NOIR = "#040305";
 const neg = (v: V3): V3 => [-v[0], -v[1], -v[2]];
 export function dessinePull(L: ListeO, e: Pull): Forme {
   const F = geo(e), mo = e.mouille ?? 0, or = e.or ?? 0, T = e.T ?? 0, fini = e.fini ?? 1;
-  const teinte = (c: string, i: number): string => { const q = nuance(c, 0.93 + 0.035 * Math.floor(alea(i) * 5)); return mo ? melC(q, melC(nuance(c, 0.42), "#1E2A44", 0.32), mo) : q; };
+  const teinte = (c: string, i: number): string => { const q = nuance(c, 0.93 + 0.035 * Math.floor(alea(i) * 5)); return mo ? melC(q, melC(nuance(c, 0.66), "#1E2A44", 0.2), mo) : q; };
   const v = (c: V3, X: V3, Y: V3, Z: V3, w: number, h: number, coul: string, i: number, ep = 0.052) => {
     const dore = or > 0 && alea(i * 7 + 3) < or;
-    for (const s of [-1, 1]) boite(L, c, X, Y, Z, [w * 0.47, h * 1.3, ep], dore ? "#FFC453" : coul, dore ? "lum" : "laine", -s * 0.44, s * w * 0.25, dore ? 1.0 + 0.55 * Math.sin(T * 5 + i * 0.7) * or : undefined);
+    for (const s of [-1, 1]) boite(L, c, X, Y, Z, [w * 0.47, h * 1.3, ep], dore ? "#FFC453" : coul, dore ? "lum" : "laine", -s * 0.44, s * w * 0.25, dore ? 0.95 + 0.5 * Math.sin(T * 5 + i * 0.7) * or : undefined);
   };
   // corps : fourreau sombre, puis les mailles
   const nr = e.sansCorps ? 0 : Math.max(2, Math.round(NR * fini));
   for (let r = 0; r < nr; r++) {
     const vv = (r + 0.5) / NR, q = F.axe(vv), [A, B] = prof(vv), g = e.gonfle ?? 1;
-    cylindre(L, q.p, q.X, q.U, q.Z, [2 * (A * g - 0.018), (F.H / NR) * 1.5, 2 * (B * g - 0.018)], teinte(nuance(r < 2 ? LAINE.vert : r === 2 || r === 12 ? LAINE.rose : r <= 9 ? LAINE.moutarde : LAINE.vert, 0.62), r), "laine", "~pull");
+    cylindre(L, q.p, q.X, q.U, q.Z, [2 * (A * g - 0.018), (F.H / NR) * 1.5, 2 * (B * g - 0.018)], teinte(nuance(bande(r), 0.62), r), "laine", "~pull");
     for (let c = 0; c < NC; c++) {
       const a = ANG[c], R = F.corps(vv, a), w = (2 * PI * Math.sqrt((A * A + B * B) / 2) * g) / NC, h = F.H / NR, i = r * 57 + c * 3 + 11;
       if (r < 2) boite(L, R.p, R.t, R.u, R.n, [w * (c % 2 ? 0.62 : 0.86), h * 1.12, c % 2 ? 0.03 : 0.085], teinte(c % 2 ? nuance(LAINE.vert, 0.72) : LAINE.vert, i), "laine");
@@ -228,11 +229,11 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
       cylindre(L, plus(plus(plus(R.p, R.n, 0.03), R.t, dx * d), R.u, dy * d), R.t, R.n, neg(R.u), [d * 0.46, 0.035, d * 0.46], "#17120F", "lisse", false);
       boite(L, plus(plus(plus(R.p, R.n, 0.052), R.t, dx * d + 0.018), R.u, dy * d + 0.02), R.t, R.u, R.n, [0.022, 0.022, 0.012], "#FFFFFF", "mat");
     };
-    oeil(-2.1, 8.6, 0.17, 0.2, -0.05); oeil(1.7, 8.9, 0.125, -0.22, 0.16);
-    const N = F.corps(5.4 / NR, 0.03, 0.075);
+    oeil(-2.0, 9.5, 0.17, 0.2, -0.05); oeil(1.7, 9.8, 0.125, -0.22, 0.16);
+    const N = F.corps(6.4 / NR, 0.03, 0.075);
     sp(L, N.p, [0.17, 0.16, 0.16], mo ? "#8E1D22" : "#E2262C", "laine");
     for (let i = 0; i < 9; i++) { const a = i * 0.7; sp(L, plus(plus(plus(N.p, N.t, Math.cos(a) * 0.05), N.u, Math.sin(a) * 0.05), N.n, 0.05), [0.06, 0.06, 0.06], mo ? "#7E181E" : i % 2 ? "#F2484A" : "#C81E26", "laine"); }
-    for (let i = 0; i < 5; i++) { const R = F.corps((4.0 - 0.18 * Math.sin((i / 4) * PI) + 0.12 * i) / NR, -0.13 + i * 0.075, 0.035); boite(L, R.p, R.t, R.u, R.n, [0.05, 0.018, 0.02], "#2A1610", "mat", 0.3 - i * 0.05); }
+    for (let i = 0; i < 5; i++) { const R = F.corps((4.9 - 0.18 * Math.sin((i / 4) * PI) + 0.12 * i) / NR, -0.13 + i * 0.075, 0.035); boite(L, R.p, R.t, R.u, R.n, [0.05, 0.018, 0.02], "#2A1610", "mat", 0.3 - i * 0.05); }
     // brins ratés qui dépassent
     for (let i = 0; i < 5; i++) { const R = F.corps(0.18 + 0.13 * i, 1.2 + i * 2.1, 0.03), b = plus(plus(R.p, R.n, 0.07), R.u, -0.05), c2 = plus(plus(R.p, R.t, 0.05), R.u, -0.09); tube(L, R.p, b, 0.02, [LAINE.rose, LAINE.moutarde, LAINE.vert][i % 3], "laine"); tube(L, b, c2, 0.02, [LAINE.rose, LAINE.moutarde, LAINE.vert][i % 3], "laine"); }
   }
@@ -241,16 +242,16 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
     const C = F.col, h = 0.25 * (e.colH ?? 1), n = 20;
     if (!e.porte) {
       const o = pt(C, [0, h * 0.32, 0]), X = dirDe(C, [1, 0, 0]), U = dirDe(C, [0, 1, 0]), Z = dirDe(C, [0, 0, 1]);
-      cylindre(L, o, X, U, Z, [0.52, h * 0.5, 0.45], NOIR, "lum", false, 1);
+      cylindre(L, o, X, U, Z, [0.42, h * 0.5, 0.39], NOIR, "lum", false, 1);
     }
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * 2 * PI + 0.05, s = Math.sin(a), c = Math.cos(a), dehors = dirDe(C, norme([s / 0.29, 0, c / 0.25])), U = dirDe(C, [0, 1, 0]), t = norme(croix(U, dehors)), cote = i % 2;
-      const P = (r: number, y: number): V3 => pt(C, [s * 0.285 * r, y, c * 0.25 * r]);
+      const a = (i / n) * 2 * PI + 0.05, s = Math.sin(a), c = Math.cos(a), dehors = dirDe(C, norme([s / 0.24, 0, c / 0.215])), U = dirDe(C, [0, 1, 0]), t = norme(croix(U, dehors)), cote = i % 2;
+      const P = (r: number, y: number): V3 => pt(C, [s * 0.238 * r, y, c * 0.215 * r]);
       const penche = norme(plus(U, dehors, 0.16));
       const n2 = norme(croix(t, penche));
-      boite(L, P(1.02, h * 0.46), t, penche, n2, [0.088, h * 1.02, cote ? 0.05 : 0.085], teinte(cote ? nuance(LAINE.rose, 0.7) : LAINE.rose, 900 + i), "laine");
-      boite(L, P(1.13, h * 0.98), t, U, dehors, [0.098, 0.085, 0.13], teinte(cote ? nuance(LAINE.rose, 0.82) : nuance(LAINE.rose, 1.06), 940 + i), "laine"); // bord roulé
-      if (!e.porte) boite(L, P(0.93, h * 0.44), t, penche, n2, [0.092, h * 0.9, 0.03], NOIR, "lum", 0, 0, 1); // la paroi intérieure, dans le noir
+      boite(L, P(1.02, h * 0.46), t, penche, n2, [0.076, h * 1.02, cote ? 0.045 : 0.075], teinte(cote ? nuance(LAINE.rose, 0.7) : LAINE.rose, 900 + i), "laine");
+      boite(L, P(1.13, h * 0.98), t, U, dehors, [0.084, 0.08, 0.115], teinte(cote ? nuance(LAINE.rose, 0.82) : nuance(LAINE.rose, 1.06), 940 + i), "laine"); // bord roulé
+      if (!e.porte) boite(L, P(0.93, h * 0.44), t, penche, n2, [0.08, h * 0.9, 0.03], NOIR, "lum", 0, 0, 1); // la paroi intérieure, dans le noir
     }
   }
   // manches
@@ -258,7 +259,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
     if (sans) continue;
     const pas = Math.hypot(R[8].p[0] - R[7].p[0], R[8].p[1] - R[7].p[1], R[8].p[2] - R[7].p[2]) || 0.07;
     sp(L, R[0].p, [0.4, 0.38, 0.38], teinte(nuance(LAINE.vert, 0.66), 5), "laine");
-    const dehors: V3 = norme(plus([0, 0.25, 0], dirDe(F.M, [cote, 0, 0.25])));
+    const dehors: V3 = norme(plus([0, 0.25, 0], dirDe(F.M, [cote, 0, 0.85])));
     for (let i = 0; i < NM; i++) {
       const a = R[i], b = R[i + 1], m = mv(a.p, b.p, 0.5), coul = manchon(cote, i), cotes = i >= NM - 3, ra = (a.ra + b.ra) / 2, rb = (a.rb + b.rb) / 2;
       if (i < NM - 1) cylindre(L, m, a.x, a.t, croix(a.x, a.t), [2 * (ra - 0.016), pas * 1.55, 2 * (rb - 0.016)], teinte(nuance(coul, 0.6), i * 5), "laine", "~manche");
@@ -289,15 +290,15 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
 
 // ------------------------------------------------------------------ Attitudes toutes faites
 /** Manches qui pendent le long du corps et reposent par terre, un peu devant lui (repos humble). */
-export const REPOS: Fab = chemin([[0.62, 0.66, 0.02], [0.66, 0.36, 0.06], [0.68, 0.12, 0.16], [0.72, 0.08, 0.5], [0.66, 0.08, 0.85]]);
+export const REPOS: Fab = chemin([[0.64, 0.86, 0.02], [0.7, 0.5, 0.05], [0.73, 0.16, 0.14], [0.8, 0.08, 0.5], [0.74, 0.08, 0.9]]);
 /** Les deux bouts joints devant lui, col baissé : il s'excuse. */
-export const JOINTES: Fab = chemin([[0.66, 0.62, 0.1], [0.62, 0.34, 0.34], [0.4, 0.34, 0.56], [0.1, 0.44, 0.6], [0.07, 0.2, 0.62], [0.09, -0.1, 0.62]]);
+export const JOINTES: Fab = chemin([[0.66, 0.82, 0.08], [0.68, 0.5, 0.3], [0.44, 0.44, 0.54], [0.1, 0.54, 0.6], [0.07, 0.25, 0.62], [0.09, -0.1, 0.62]]);
 /** Bras au ciel. */
-export const LEVEES: Fab = chemin([[0.72, 1.15, 0.05], [0.86, 1.6, 0.1], [0.84, 2.1, 0.12], [0.7, 2.6, 0.12]]);
+export const LEVEES: Fab = chemin([[0.7, 1.4, 0.05], [0.86, 1.85, 0.1], [0.86, 2.4, 0.12], [0.72, 2.95, 0.12]]);
 /** Grand ouvertes, prêtes à serrer. */
-export const OUVERTES: Fab = chemin([[0.75, 1.02, 0.1], [1.15, 1.18, 0.3], [1.55, 1.3, 0.55], [1.8, 1.32, 0.9]]);
+export const OUVERTES: Fab = chemin([[0.75, 1.22, 0.1], [1.15, 1.36, 0.3], [1.55, 1.48, 0.55], [1.85, 1.5, 0.95]]);
 /** Vexé : poings sur les hanches. */
-export const HANCHES: Fab = chemin([[0.8, 0.8, -0.02], [1.02, 0.6, 0.02], [0.92, 0.4, 0.14], [0.6, 0.38, 0.26], [0.5, 0.2, 0.36], [0.52, -0.1, 0.4]]);
+export const HANCHES: Fab = chemin([[0.8, 1.0, -0.02], [1.06, 0.8, 0.02], [0.92, 0.56, 0.14], [0.6, 0.52, 0.26], [0.5, 0.25, 0.36], [0.52, -0.1, 0.4]]);
 /** Les manches font le tour de quelqu'un placé `z` devant (repère du corps) et se rejoignent EXACTEMENT dans son dos quand k = 1. `y0`, `y1` : hauteur devant, derrière. */
 export const etreinte = (k: number, o: { z?: number; y0?: number; y1?: number; serre?: number } = {}): Fab => {
   const z = o.z ?? 0.68, y0 = o.y0 ?? 0.95, y1 = o.y1 ?? 0.86, w = 1 + 0.42 * (1 - k) - 0.05 * (o.serre ?? 0), b = 0.4 + 0.3 * (1 - k) - 0.03 * (o.serre ?? 0);
@@ -312,7 +313,7 @@ export function dandine(s: number, v: number): Pick<Pull, "roulis" | "haut" | "t
 /** Le pull porté par quelqu'un : le corps suit le buste, les manches suivent les bras puis tombent bien plus bas que les mains. */
 export function porte(sq: SqP, ech: number, sol: number, o: Partial<Pull> & { suite?: (c: "g" | "d", main: V3) => V3[] } = {}): Pull {
   const { suite, ...r } = o;
-  const M = tr(sq.torse, [0, -0.42, 0.0], [0, 0, 0], 1 / ech);
+  const M = tr(sq.torse, [0, -0.66, 0.0], [0, 0, 0], 1.02 / ech);
   const bras = (c: "g" | "d"): Fab => {
     const cou = c === "g" ? sq.coudeG : sq.coudeD, B = c === "g" ? sq.brasG : sq.brasD, main = pt(cou, [0, -0.52, 0]);
     return versMonde([pt(B, [0, -0.2, 0]), pt(cou, [0, 0, 0]), pt(cou, [0, -0.25, 0]), main, ...(suite?.(c, main) ?? [[main[0], main[1] - 0.35, main[2]], [main[0], main[1] - 0.8, main[2]]] as V3[])]);

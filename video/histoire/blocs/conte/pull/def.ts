@@ -5,7 +5,7 @@
 import { table } from "../atelier/decors";
 import { bx, cy, liste, sp, tube, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type DefMonde, type Eclairage, type Lampe } from "../atelier/Scene";
-import { fen, k01, mel, pt, sursaut, tr, type V3 } from "../fleurs/poses";
+import { fen, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { TEL_C, gens, porteDe, pullDe, sqDe } from "./acteurs";
 import { B_FOND, B_H, E_MUR, HUBLOT, LAMPES, REVEIL, fixe, grandPanneau, porteEntree, porteRue, sapin, surRoute } from "./decors";
 import { GP_F, effets } from "./effets";
@@ -44,8 +44,9 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
     case "grillepain": case "boude": {
       const j = GP_J(d), q = DEC.map((x) => trotte(j, T - x)), g = fen(T, e.pouf - 0.35, e.pouf, e.pouf + 0.06, e.pouf + 0.3), b = s === "boude" ? k01(T, e.c.boude + 0.1, e.c.boude + 0.5) : 0.6;
       const stop = s === "boude" ? k01(T, e.pouf - 0.5, e.pouf - 0.15) : 0; void stop;
-      grillePain(L, q[0].p, q[0].ry, { s: q[0].s, v: q[0].v, toast: 0.42 + 0.14 * sursaut(k01(T, e.pouf, e.pouf + 0.3)), boude: 0.55 + 0.45 * b, gonfle: g, neige: 0.9, regard: s === "boude" ? [mel(0, -0.9, k01(T, e.pouf - 0.1, e.pouf + 0.15)), mel(0, 0.5, k01(T, e.pouf - 0.1, e.pouf + 0.15)), 0] : [0.5, -0.4, 0], T });
-      trottinette(L, q[1].p, q[1].ry, q[1].s, 0.8, T); reveilMarche(L, q[2].p, q[2].ry, q[2].s, T);
+      grillePain(L, q[0].p, q[0].ry, { s: q[0].s, v: q[0].v, toast: 0.42 + 0.14 * k01(T, e.pouf, e.pouf + 0.1), boude: 0.55 + 0.45 * b, gonfle: g, neige: 0.9, regard: s === "boude" ? [mel(0, -0.9, k01(T, e.pouf - 0.1, e.pouf + 0.15)), mel(0, 0.5, k01(T, e.pouf - 0.1, e.pouf + 0.15)), 0] : [0.5, -0.4, 0], T });
+      const cote = (i: number, x: number): V3 => [q[i].p[0] + Math.cos(q[i].ry) * x, 0, q[i].p[2] - Math.sin(q[i].ry) * x];
+      trottinette(L, cote(1, -0.72), q[1].ry, q[1].s, 0.8, T); reveilMarche(L, cote(2, 0.95), q[2].ry, q[2].s, T);
       break;
     }
     case "miroir": for (const id of ["lou", "reflet"]) { const sq = sqDe(d, T, id); if (sq) dessinePull(L, porteDe(d, T, sq)); } break;
@@ -60,7 +61,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
     case "carte": {
       const u = k01((T - e.roule) / (e.livre - e.roule), 0, 1), q = surRoute(0.03 + 0.93 * u), h = 0.07 * Math.abs(Math.sin(T * 13)), M = tr(null, [q.p[0], q.p[1] + 0.1 + h, q.p[2]], [0, q.ry, 0.05 * Math.sin(T * 13)], 0.62, "YXZ");
       if (T < e.livre) { colis(L, M, [0.98, 0.62, 0.78], 1, 1, false); for (const x of [-0.52, 0.52]) for (const z of [-0.26, 0.26]) cy(L, [x, 0.02, z], [0.24, 0.09, 0.24], "#2A2E36", "lisse", [T * 14, 0, Math.PI / 2], M, undefined, false); bx(L, [0, 0.66, 0], [0.2, 0.05, 0.9], "#EE5E9C", "tissu", undefined, M, undefined, false); }
-      else { const sq = sqDe(d, T, "dame"); if (sq) { const a = pt(sq.coudeG, [0, -0.5, 0]), b = pt(sq.coudeD, [0, -0.5, 0]); colis(L, tr(null, [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 0.05, (a[2] + b[2]) / 2 + 0.1], [0, 0.12, 0], 0.55), [0.98, 0.62, 0.78], 1, 1, false); } }
+      else { const sq = sqDe(d, T, "dame"); if (sq) { const a = pt(sq.coudeG, [0, -0.5, 0]), b = pt(sq.coudeD, [0, -0.5, 0]); colis(L, tr(null, [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 0.14, (a[2] + b[2]) / 2 + 0.12], [0, 0.12, 0], 0.55), [0.98, 0.62, 0.78], 1, 1, false); } }
       break;
     }
     case "ticket": if (pl) { const M = bout(pl, "d"), k = k01(T, e.tic - 0.55, e.tic); ticket(L, tr(null, add(ptM(M), [-0.0, 0.03 + 0.15 * k, 0.1 + 0.05 * k]), [-0.22, 0.04, 0.05 + 0.02 * Math.sin(T * 23)], 0.98)); } break;
@@ -110,9 +111,9 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "entree") {
     const o = s === "toc2" ? 0 : k01(T, e.ouvre - 0.1, e.ouvre + 0.35), m = magie(d, T), hug = s === "autour" || s === "tour" || s === "comprend" || s === "papa" ? 1 : 0, Lp: Lampe[] = [];
     Lp.push({ p: [0, 3.5, 0.9], c: "#FFDCA8", i: mel(7.5, 3.6, m), dd: 9 }, { p: [0.4, 3.1, E_MUR - 1.2], c: "#B4C8FF", i: 7 * o, dd: 9 }, { p: [-1.7, 1.9, 0.7], c: "#FFCC90", i: mel(2.8, 2, m), dd: 6 });
-    Lp.push({ p: [0.12, mel(1.6, 1.9, hug), mel(-0.2, -0.75, hug)], c: "#FFBE58", i: 7.5 * m + (T > e.pile ? 1.6 : 0), dd: 7 });
+    Lp.push({ p: [0.12, mel(1.6, 3.3, hug), mel(-0.2, -0.95, hug)], c: "#FFBE58", i: 7.5 * m + (T > e.pile ? 1.6 : 0), dd: 7 });
     if (s === "trempe" || s === "trou" || s === "ticket") Lp.push({ p: [1.3, 2.0, 1.4], c: "#FFE2BC", i: 4.6, dd: 7 });
-    else if (hug) Lp.push({ p: [-1.2, 1.9, -2.2], c: "#FFD2A0", i: 3.2, dd: 6 }); else Lp.push({ p: [0.5, 2.2, -1.0], c: "#FFDCB8", i: 3, dd: 5 });
+    else if (hug) Lp.push(s === "comprend" || s === "papa" ? { p: [1.9, 2.5, 0.3], c: "#FFD8AC", i: 5.5, dd: 6 } : { p: [0.7, 3.2, -2.3], c: "#FFD8AC", i: 4.5, dd: 6 }); else Lp.push({ p: [0.5, 2.2, -1.0], c: "#FFDCB8", i: 3, dd: 5 });
     return { ...ECLAIRAGES.interieurNuit, ciel: NUIT.ciel, hemi: ["#C0A894", "#54463E", mel(0.62, 0.5, m)], envI: 0.24, soleil: { dir: [0.5, 0.75, 0.62], c: "#D8D4F0", i: 0.6, ombre: 0.6 }, appoint: ["#FFE2C4", 0.14], lampes: Lp };
   }
   // la chambre, le soir : lampe de chevet, guirlande, écran du téléphone

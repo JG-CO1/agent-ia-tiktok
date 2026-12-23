@@ -5,7 +5,7 @@
 import { devant, eclats, gouttes, neige, poussiere, rai, vapeur } from "../atelier/decors";
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { texHalo, texHaloChaud } from "../atelier/toile";
-import { PI, alea, borne, fen, k01, lisse, mel, pt, sursaut, tr, type V3 } from "../fleurs/poses";
+import { PI, alea, borne, fen, k01, lisse, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { gens, pullDe, sqDe, toc } from "./acteurs";
 import { C_FOND, E_MUR, GUIRL, GUIRL_CH, HUBLOT, REVEIL, X_G, pointG } from "./decors";
 import { CALIN_CH, E, GP_J, LOU_G, PORTE_X, PULL_E, RETOUR, SEUIL, VENDEUR, magie, seg, souvenir, surT, trotte, type Donnees } from "./histoire";
@@ -27,14 +27,14 @@ function buee(L: ListeO, T: number, sq: SqP | null, cam: V3, g = 0): void {
 const devantVisage = (q: V3, h: V3, c: V3): boolean => {
   const D = dist(h, c), u: V3 = [(h[0] - c[0]) / D, (h[1] - c[1]) / D, (h[2] - c[2]) / D], a = (q[0] - c[0]) * u[0] + (q[1] - c[1]) * u[1] + (q[2] - c[2]) * u[2];
   if (a < 0.1 || a > D + 0.3) return false;
-  const k = D / a; return dist([c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k, c[2] + (q[2] - c[2]) * k], h) < 0.8;
+  const k = D / a; return dist([c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k, c[2] + (q[2] - c[2]) * k], h) < 0.95;
 };
 type Boite = { x0: number; x1: number; z0: number; z1: number };
 /** Flocons : jamais collés à l'objectif, jamais dans une maison. */
 function flocons(L: ListeO, T: number, cam: Cam, n: number, v: number, tetes: V3[], hors: Boite[] = [], s: V3 = [11, 9, 15]): void {
   const m = mv(cam.pos, cam.look, 0.6), S = liste();
   neige(S, T, { c: [m[0], m[1] + 0.6, m[2] - 2], s }, n, v);
-  for (const b of S.b) { const e = b.m.elements, q: V3 = [e[12], e[13], e[14]]; if (q[1] > 0.02 && dist(q, cam.pos) > 1.3 && !hors.some((h) => q[0] > h.x0 && q[0] < h.x1 && q[2] > h.z0 && q[2] < h.z1) && !tetes.some((h) => devantVisage(q, h, cam.pos))) L.b.push(b); }
+  for (const b of S.b) { const e = b.m.elements, q: V3 = [e[12], e[13], e[14]]; if (q[1] > 0.02 && dist(q, cam.pos) > 2.3 && !hors.some((h) => q[0] > h.x0 && q[0] < h.x1 && q[2] > h.z0 && q[2] < h.z1) && !tetes.some((h) => devantVisage(q, h, cam.pos))) L.b.push(b); }
 }
 const MAISON: Boite = { x0: 0.1, x1: 6.8, z0: -6, z1: 0.05 };
 const COUL = ["#FFC24A", "#FFE9A8", "#7AD8C0", "#FF9ACB", "#8AB8FF"];
@@ -46,7 +46,7 @@ function traces(L: ListeO, T: number, s1 = parcouru(RETOUR, T)): void {
   const c = "#A9BEE2", c2 = "#C2D2EC";
   for (let i = 0; i < 90; i++) { const s = s1 - 0.12 - i * 0.36; if (s < 0) break; const n = Math.round((s1 - s) / 0.36), q = surT(RETOUR, s), k = Math.floor(s / 0.36) % 2 ? 1 : -1; void n; bx(L, [q.x + Math.cos(q.cap) * 0.2 * k, 0.016, q.z - Math.sin(q.cap) * 0.2 * k], [0.3, 0.012, 0.22], c, "neige", [0, q.cap, 0], null, undefined, false); }
   const pas = 0.24;
-  for (const k of [-1, 1]) { let a: V3 | null = null; for (let i = 0; i < 100; i++) { const s = s1 - 0.95 - i * pas; if (s < 0) break; const q = surT(RETOUR, s), w = 0.7 * k + 0.13 * Math.sin(s * 2.6 + k), p: V3 = [q.x + Math.cos(q.cap) * w, 0.0, q.z - Math.sin(q.cap) * w]; if (a) { const m = mv(a, p, 0.5), l = dist(a, p), r = Math.atan2(p[0] - a[0], p[2] - a[2]); bx(L, [m[0], 0.017, m[2]], [0.24, 0.014, l * 1.06], c, "neige", [0, r, 0], null, undefined, false); for (const e of [-1, 1]) bx(L, [m[0] + Math.cos(r) * 0.16 * e, 0.03, m[2] - Math.sin(r) * 0.16 * e], [0.09, 0.05, l * 1.06], c2, "neige", [0, r, 0], null, undefined, false); } a = p; } }
+  for (const k of [-1, 1]) { let a: V3 | null = null; for (let i = 0; i < 100; i++) { const s = s1 - 0.95 - i * pas; if (s < 0) break; const q = surT(RETOUR, s), w = 0.98 * k + 0.13 * Math.sin(s * 2.6 + k), p: V3 = [q.x + Math.cos(q.cap) * w, 0.0, q.z - Math.sin(q.cap) * w]; if (a) { const m = mv(a, p, 0.5), l = dist(a, p), r = Math.atan2(p[0] - a[0], p[2] - a[2]); bx(L, [m[0], 0.017, m[2]], [0.24, 0.014, l * 1.06], c, "neige", [0, r, 0], null, undefined, false); for (const e of [-1, 1]) bx(L, [m[0] + Math.cos(r) * 0.16 * e, 0.03, m[2] - Math.sin(r) * 0.16 * e], [0.09, 0.05, l * 1.06], c2, "neige", [0, r, 0], null, undefined, false); } a = p; } }
 }
 /** Traces d'un objet qui trottine derrière lui. */
 function petites(L: ListeO, p: V3, ry: number, n: number, e: number, l: number): void { for (let i = 1; i < n; i++) { const k = i % 2 ? 1 : -1; bx(L, [p[0] - Math.sin(ry) * i * 0.3 + Math.cos(ry) * e * k, 0.015, p[2] - Math.cos(ry) * i * 0.3 - Math.sin(ry) * e * k], [l, 0.012, l * 1.3], "#A9BEE2", "neige", [0, ry, 0], null, undefined, false); } }
@@ -69,19 +69,19 @@ function spirale(L: ListeO, d: Donnees, T: number, cam: Cam, tetes: V3[]): void 
   const e = E(d), k = magie(d, T);
   if (k < 0.01) return;
   const c: V3 = [PULL_E[0], 0, mel(PULL_E[2], (PULL_E[2] + LOU_G[2]) / 2 - 0.02, k01(T, e.leve, e.passe))], serre = k01(T, e.passe, e.pile), nait = k01(T, e.leve - 0.15, e.haut + 0.5), tour = 1.5 * (T - e.leve) + 0.9 * serre * (T - e.passe);
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < Math.round(3 + 9 * k); i++) {
     const r0 = mel(0.95 + 1.15 * alea(i * 3), 0.92 + 0.42 * alea(i * 3), serre), y0 = 0.15 + 0.35 * alea(i * 5), h = (1.9 + 1.7 * alea(i * 7)) * nait, tours = 1.3 + 1.0 * alea(i * 11), ph = i * 2.4, s = i % 5 === 4 ? -1 : 1, n = 46, vu = borne(nait * 1.3 - 0.3 * alea(i * 13));
     let a: V3 | null = null;
     for (let j = 0; j <= n * vu; j++) {
       const u = j / n, an = ph + s * (tour * (0.8 + 0.4 * alea(i)) + u * tours * 2 * PI), r = r0 * (0.72 + 0.42 * Math.sin(u * PI)) + 0.1 * Math.sin(u * 9 + T * 1.6 + i), p: V3 = [c[0] + Math.cos(an) * r, y0 + u * h + 0.06 * Math.sin(an * 2 + i), c[2] + Math.sin(an) * r];
-      if (a && dist(p, cam.pos) > 0.95 && !tetes.some((q) => devantVisage(p, q, cam.pos))) { const g = Math.sin(PI * borne(u * 1.06)); tube(L, a, p, 0.016 + 0.026 * g, FILS[i % 6], "lum", (0.75 + 1.5 * fen((u * 2 + T * 0.55 + i * 0.37) % 1, 0, 0.12, 0.16, 0.34)) * k); }
+      if (a && dist(p, cam.pos) > 1.75 && !tetes.some((q) => devantVisage(p, q, cam.pos))) { const g = Math.sin(PI * borne(u * 1.06)); tube(L, a, p, (0.016 + 0.024 * g) * (0.4 + 0.6 * k), FILS[i % 6], "lum", 0.95 + 1.3 * fen((u * 2 + T * 0.55 + i * 0.37) % 1, 0, 0.12, 0.16, 0.34) * k); }
       a = p;
     }
   }
   // mailles en V qui flottent, poussière d'or
   for (let i = 0; i < 74; i++) {
     const r = mel(0.8 + 1.9 * alea(i * 3), 0.85 + 0.75 * alea(i * 3), serre), an = i * 2.4 + tour * (0.35 + 0.5 * alea(i * 5)), y = 0.2 + ((alea(i * 7) * 3.6 + 0.16 * (T - e.leve)) % 3.6), p: V3 = [c[0] + Math.cos(an) * r, y, c[2] + Math.sin(an) * r];
-    if (dist(p, cam.pos) < 1.0 || tetes.some((q) => devantVisage(p, q, cam.pos))) continue;
+    if (dist(p, cam.pos) < 1.7 || tetes.some((q) => devantVisage(p, q, cam.pos))) continue;
     if (i % 3) { const q = 0.02 + 0.03 * alea(i); sp(L, p, [q, q, q], "#FFE2A0", "lum", undefined, null, 2.2 * k); }
     else for (const s of [-1, 1]) bx(L, [p[0], p[1], p[2]], [0.04, 0.12, 0.03], [LAINE.moutarde, LAINE.rose, LAINE.vert][i % 9 / 3 | 0], "lum", [0, an + T, s * 0.45], tr(null, [0, 0, 0]), 1.0 + 0.5 * k, false);
   }
@@ -93,7 +93,7 @@ function neigeDedans(L: ListeO, d: Donnees, T: number, cam: Cam, tetes: V3[], k:
   for (let i = 0; i < 190; i++) {
     const z0 = E_MUR - 3.2 + 6.4 * alea(i * 3), dedans = z0 > E_MUR, x = (dedans ? 2.1 : 3.6) * (alea(i * 5) - 0.5) * 2 + 0.2 * Math.sin(v * 0.9 + i), u = (alea(i * 7) + (v * 0.8 * (0.7 + 0.6 * alea(i))) / 4) % 1, y = 4 - 4 * u, p: V3 = [x, y, z0];
     if (dedans && (alea(i * 11) > k * (1.15 - (z0 - E_MUR) / 4.4))) continue;
-    if (y < 0.05 || dist(p, cam.pos) < 1.0 || tetes.some((q) => devantVisage(p, q, cam.pos))) continue;
+    if (y < 0.05 || dist(p, cam.pos) < 1.9 || tetes.some((q) => devantVisage(p, q, cam.pos))) continue;
     const q = 0.035 + 0.035 * alea(i * 9); bx(L, p, [q, q, q], or > 0.3 && dedans ? "#FFF0CE" : "#FFFFFF", "lum", [i + v * 0.4, i, 0], null, 0.95 + 0.7 * or * (dedans ? 1 : 0), false);
   }
 }
@@ -101,7 +101,7 @@ function neigeDedans(L: ListeO, d: Donnees, T: number, cam: Cam, tetes: V3[], k:
 function mer(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), h = HUBLOT, y0 = h[1] - 0.25 + 0.42 * Math.sin(T * 1.7), i = 0.16 * Math.sin(T * 1.7 + 0.8);
   for (let k = 0; k < 4; k++) { const z = h[2] - 0.5 - k * 0.75, w = 0.32 * Math.sin(T * (1.7 + 0.3 * k) + k * 1.4); for (let j = -4; j < 5; j++) { const x = h[0] + j * 0.5, y = y0 + w + 0.16 * Math.sin(j * 0.9 + T * 2 + k * 2) + k * 0.12; bx(L, [x, y - 1.4, z], [0.54, 2.8, 0.6], ["#1F5E86", "#1A4E78", "#163F6A", "#12335A"][k], "lisse", [0, 0, i], null, undefined, false); bx(L, [x, y + 0.02, z + 0.05], [0.54, 0.1, 0.56], "#CFE8F4", "neige", [0, 0, i], null, undefined, false); } }
-  const u = T - e.vague; if (u > 0 && u < 1.1) for (let j = 0; j < 34; j++) { const a = alea(j * 3) * 2 * PI, r = 0.75 * Math.sqrt(alea(j * 5)), q = 0.06 + 0.13 * alea(j * 7); sp(L, [h[0] + Math.cos(a) * r, h[1] + Math.sin(a) * r + 0.5 * sursaut(borne(u * 2)) * alea(j) - 1.2 * u * u * alea(j * 9), h[2] - 0.12], [q, q * 1.3, 0.05], "#DFF2FA", "lisse"); }
+  const u = T - e.vague; if (u > 0 && u < 1.1) for (let j = 0; j < 34; j++) { const a = alea(j * 3) * 2 * PI, r = 0.75 * Math.sqrt(alea(j * 5)), q = 0.06 + 0.13 * alea(j * 7); sp(L, [h[0] + Math.cos(a) * r, h[1] + Math.sin(a) * r + 0.5 * borne(u * 2) * alea(j) - 1.2 * u * u * alea(j * 9), h[2] - 0.12], [q, q * 1.3, 0.05], "#DFF2FA", "lisse"); }
   for (let j = 0; j < 40; j++) { const v = (alea(j * 7) + T * 2.2) % 1; bx(L, [h[0] + (alea(j * 3) - 0.5) * 2.4 - 0.5 * v, h[1] + 1.4 - 2.8 * v, h[2] - 0.35 - 1.6 * alea(j)], [0.012, 0.26, 0.012], "#CFE4F4", "lum", [0, 0, -0.2], null, 0.6, false); }
 }
 /** Une page du calendrier se détache et tombe en tournoyant. */
@@ -131,7 +131,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "retour": case "pied": traces(L, T); plaque(L, [PORTE_X, 1.8, 0.35], cam.pos, 3.4, 4.2, 0.3, { additif: true, chaud: true }); bx(L, [PORTE_X - 0.1, 0.02, 1.4], [1.5, 0.01, 1.9], "#FFE2B0", "neige", [0, 0.1, 0], null, undefined, false); break;
     case "panneau": branche(L, cam, 0.02, 0.97); break;
     case "cadeau": {
-      const u = T - e.peluche; if (u > -0.5 && u < 0.7) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.4 + 0.9 * borne(u + 0.2), q = 0.07 * (1 - borne(u)); bx(L, [-1.3 + Math.cos(a) * r, 0.1 + 0.4 * borne(u + 0.2) * alea(i) - 0.5 * Math.max(0, u) ** 2, -1.3 + Math.sin(a) * r * 0.6], [q, q, q], "#F4F8FF", "neige", [i, i, 0], null, undefined, false); }
+      const u = T - e.peluche; if (u > -0.5 && u < 0.7) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.4 + 0.9 * borne(u + 0.2), q = 0.07 * (1 - borne(u)); bx(L, [-1.35 + Math.cos(a) * r, 0.1 + 0.4 * borne(u + 0.2) * alea(i) - 0.5 * Math.max(0, u) ** 2, -0.65 + Math.sin(a) * r * 0.6], [q, q, q], "#F4F8FF", "neige", [i, i, 0], null, undefined, false); }
       void VENDEUR; break;
     }
     case "boude": { const q = trotte(GP_J(d), T), u = T - e.pouf; petites(L, q.p, q.ry, 26, 0.3, 0.16); if (u > 0 && u < 0.9) for (const x of [-1, 1]) for (let i = 0; i < 4; i++) { const k = borne(u / 0.8 - i * 0.05); if (k > 0) plaque(L, add(q.p, [x * (0.3 + 0.5 * k) + 0.05 * i, 1.35 + 0.8 * k + 0.1 * i, -0.05]), cam.pos, 0.25 + 0.55 * k, 0.22 + 0.5 * k, 0.5 * Math.sin(PI * k)); } break; }
@@ -151,7 +151,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "carte": for (let i = 0; i < 9; i++) { const x = ((alea(i * 3) * 12 + T * 0.35) % 12) - 6, z = -1.5 - 9 * alea(i * 7), y = 2.0 + 0.7 * alea(i * 5); if (z > -2.4 && Math.abs(x) < 2.0) continue; for (let j = 0; j < 4; j++) sp(L, [x + (j - 1.5) * 0.3, y + 0.08 * Math.sin(j * 2 + i), z], [0.5, 0.28 + 0.08 * (j % 2), 0.36], "#FFFFFF", "neige"); } flocons(L, T, cam, 60, 0.6, tetes, [{ x0: -20, x1: 20, z0: -40, z1: -5 }], [7, 5, 8]); break;
     case "bon": calendrier(L, d, T); poussiere(L, T, { c: [0, 2, -1], s: [5, 3, 3] }, 30); break;
     case "toc1": case "toc3": {
-      const j = s === "toc1" ? 0 : 2, p: V3 = [PORTE_X + 0.02, 1.62, 0.12]; gouttes(L, T, e.toc[j], p, { n: 26, v: 1.5, dir: [0, 0.4, 1], c: "#D8EAFB", e: 0.05, sol: SEUIL, g: j * 40, duree: 0.05 });
+      const j = s === "toc1" ? 0 : 2, p: V3 = [PORTE_X + 0.02, 1.62, 0.14]; gouttes(L, T, e.toc[j], p, { n: 26, v: 1.5, dir: [0, 0.4, 1], c: "#D8EAFB", e: 0.05, sol: SEUIL, g: j * 40, duree: 0.05 });
       if (pl) goutte(L, T, [ptM(bout(pl, "g", 0.75)), ptM(bout(pl, "g", 0.55)), add(pl.p, [0.3, 0.6, -0.3]), add(pl.p, [-0.4, 0.7, -0.3])], SEUIL); void toc; break;
     }
     case "toc2": vapeur(L, [0.15, 1.45, 1.75], T, cam.pos, { n: 4, h: 0.6, r: 0.16, force: 0.3 }); poussiere(L, T, { c: [0, 1.8, 0], s: [3, 3, 4] }, 18, "#FFE2B4", 1); break;

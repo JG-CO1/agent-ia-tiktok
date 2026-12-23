@@ -27,7 +27,7 @@ export function crane(L: ListeO, sq: SqP): void {
 export const surCrane = (sq: SqP, a: number, b: number, e = 0): V3 => pt(sq.tete, [CRANE_C[0] + (CRANE_R[0] + e) * Math.cos(b) * Math.sin(a), CRANE_C[1] + (CRANE_R[1] + e) * Math.sin(b), CRANE_C[2] + (CRANE_R[2] + e) * Math.cos(b) * Math.cos(a)]);
 export function mouche(L: ListeO, M: M4, T: number): void {
   sp(L, [0, 0.05, -0.03], [0.075, 0.07, 0.12], "#22242E", "lisse", undefined, M); sp(L, [0, 0.06, 0.05], [0.07, 0.065, 0.06], "#2E3240", "lisse", undefined, M);
-  for (const s of [-1, 1]) { sp(L, [s * 0.028, 0.075, 0.068], [0.042, 0.046, 0.034], "#D8322E", "lisse", undefined, M); const w = 0.5 + 0.5 * Math.sin(T * 70 + s); bx(L, [s * 0.07, 0.1 + 0.03 * w, -0.05], [0.1, 0.006, 0.15], "#DCEEF6", "lisse", [0, s * 0.5, s * (0.3 + 0.6 * w)], M, undefined, false); for (let i = 0; i < 3; i++) tube(L, pt(M, [s * 0.03, 0.03, -0.03 + i * 0.035]), pt(M, [s * (0.085 + 0.02 * Math.sin(T * 40 + i * 2)), 0, -0.05 + i * 0.05]), 0.009, "#22242E"); }
+  for (const s of [-1, 1]) { sp(L, [s * 0.028, 0.075, 0.068], [0.042, 0.046, 0.034], "#D8322E", "lisse", undefined, M); const w = 0.5 + 0.5 * Math.sin(T * 70 + s); bx(L, [s * 0.07, 0.1 + 0.03 * w, -0.05], [0.085, 0.006, 0.12], "#EAF8FF", "verre", [0, s * 0.5, s * (0.3 + 0.6 * w)], M, undefined, false); for (let i = 0; i < 3; i++) tube(L, pt(M, [s * 0.03, 0.03, -0.03 + i * 0.035]), pt(M, [s * (0.085 + 0.02 * Math.sin(T * 40 + i * 2)), 0, -0.05 + i * 0.05]), 0.009, "#22242E"); }
 }
 
 // ------------------------------------------------------------------ La machine à vérifier les compliments
@@ -73,7 +73,7 @@ export function pain(L: ListeO, M: M4, g: number, fin = true): void { const x = 
 
 // ------------------------------------------------------------------ Accessoires
 /** Cœur lumineux : un compliment, un vrai. */
-export function compliment(L: ListeO, M: M4, r: number, lum = 1.4, c = "#FFD23A"): void { for (const s of [-1, 1]) so(L, [s * r * 0.44, r * 0.3, 0], [r * 1.12, r * 1.12, r * 0.7], c, "lum", undefined, M, lum); bx(L, [0, -r * 0.13, 0], [r * 1.03, r * 1.03, r * 0.62], c, "lum", [0, 0, PI / 4], M, lum, false); }
+export function compliment(L: ListeO, M: M4, r: number, lum = 1.4, c = "#FF3F6E"): void { for (const s of [-1, 1]) so(L, [s * r * 0.44, r * 0.3, 0], [r * 1.12, r * 1.12, r * 0.7], c, "lum", undefined, M, lum); bx(L, [0, -r * 0.13, 0], [r * 1.03, r * 1.03, r * 0.62], c, "lum", [0, 0, PI / 4], M, lum, false); }
 /** Porte-compliments à fermoir : ouvert de `o` (0..1), vide. */
 export function porteCompliments(L: ListeO, M: M4, o: number): void {
   for (const s of [-1, 1]) { const N = tr(M, [0, 0, 0], [s * 0.55 * o, 0, 0]); sp(L, [0, 0.14, s * 0.045], [0.52, 0.36, 0.13], "#E0486A", "cuir", undefined, N); bx(L, [0, 0.3, s * 0.03], [0.46, 0.05, 0.05], "#F2C84A", "metal", undefined, N, undefined, false); sp(L, [s * 0.05, 0.36, s * 0.03], [0.09, 0.09, 0.09], "#F2C84A", "metal", undefined, N); }
@@ -153,11 +153,24 @@ export function cartonKevin(L: ListeO, M: M4, nu = false): void {
   { const N = tr(M, [0, h, p / 2], [-0.42, 0, 0]); bx(L, [0, 0, 0.3], [l - 0.04, 0.04, 0.6], c, "papier", undefined, N, undefined, false); bx(L, [0, 0.024, 0.3], [0.16, 0.006, 0.6], "#E6C890", "lisse", undefined, N, undefined, false); }
   bx(L, [0, h + 0.034, 0], [0.18, 0.008, p], "#E6C890", "lisse", undefined, M, undefined, false);
   // paillasson, coussin
+  bx(L, [0, 0.19, 0.12], [0.96, 0.26, 0.62], "#C8485A", "tissu", undefined, M, undefined, "coussin");
   if (!nu) { bx(L, [0, 0.03, p / 2 + 0.62], [1.1, 0.06, 0.6], "#7A5230", "laine", undefined, M, undefined, false); pq(L, [0, 0.064, p / 2 + 0.62], [1.0, 0.5], texEtiquette("BOF", "#8A5E38", "#2A1A10", 0.5, false), { M, r: [-PI / 2, 0, 0], rug: 0.95 }); }
 }
 export function boiteLettres(L: ListeO, M: M4): void {
   cy(L, [0, 0.62, 0], [0.09, 1.24, 0.09], "#8A5A34", "bois", undefined, M, undefined, "poteau"); bx(L, [0, 1.42, 0], [0.62, 0.42, 0.4], "#D0A068", "papier", undefined, M, undefined, "boite"); bx(L, [0, 1.655, 0], [0.68, 0.05, 0.46], "#B98448", "papier", [0.1, 0, 0], M, undefined, false);
   bx(L, [0, 1.53, 0.205], [0.4, 0.035, 0.01], "#1E1610", "mat", undefined, M, undefined, false); pq(L, [0, 1.37, 0.206], [0.52, 0.2], texEtiquette("KÉVIN", "#FFFDF0", "#22202A", 0.385), { M }); bx(L, [0.13, 1.6, 0.2], [0.24, 0.16, 0.012], "#FFFFFF", "papier", [0.2, 0, 0.2], M, undefined, false);
+}
+/** Quatre doigts repliés au bout de la main (repère du coude) : avec le pouce, une main se lit toujours comme une main, jamais comme un doigt seul. */
+export function doigts(L: ListeO, C: M4, peau: string): void { for (let i = 0; i < 4; i++) bx(L, [-0.123 + i * 0.082, -0.525, 0.03], [0.07, 0.09, 0.27], peau, "peau", undefined, C, undefined, false); }
+/** Main qui MONTRE : poing fermé, index à l'horizontale au BORD du poing (côté pouce), tendu vers +z de `M`, trois doigts repliés dessous, pouce couché. */
+export function indexPointe(L: ListeO, M: M4, peau: string): void {
+  bx(L, [0, 0, 0], [0.33, 0.37, 0.34], peau, "peau", undefined, M, undefined, false); bx(L, [0, 0.125, 0.31], [0.11, 0.105, 0.36], peau, "peau", undefined, M, undefined, false);
+  for (let i = 0; i < 3; i++) bx(L, [0, 0.015 - i * 0.088, 0.185], [0.35, 0.074, 0.13], peau, "peau", undefined, M, undefined, false); bx(L, [0.17, 0.09, 0.08], [0.08, 0.1, 0.24], peau, "peau", [0.35, 0, 0], M, undefined, false);
+}
+/** Main qui COMPTE deux : paume vers +z, index et majeur écartés, annulaire et auriculaire repliés, pouce couché dessus (+x = côté du pouce si `s` = 1). */
+export function compteDeux(L: ListeO, M: M4, peau: string, s: 1 | -1 = 1): void {
+  bx(L, [0, 0, 0], [0.38, 0.34, 0.26], peau, "peau", undefined, M, undefined, false); for (const k of [0, 1]) bx(L, [s * (0.125 - k * 0.11), 0.31, 0], [0.095, 0.36, 0.11], peau, "peau", [0, 0, s * (k ? 0.17 : -0.2)], M, undefined, false);
+  for (const k of [0, 1]) bx(L, [s * (-0.055 - k * 0.095), 0.1, 0.13], [0.085, 0.17, 0.12], peau, "peau", undefined, M, undefined, false); bx(L, [s * 0.02, -0.04, 0.16], [0.27, 0.09, 0.1], peau, "peau", [0, 0, s * -0.25], M, undefined, false);
 }
 export function saliere(L: ListeO, M: M4): void { cy(L, [0, 0, 0], [0.17, 0.3, 0.17], "#EAF4FA", "verre", undefined, M, undefined, false); cy(L, [0, -0.04, 0], [0.14, 0.19, 0.14], "#FFFFFF", "mat", undefined, M, undefined, false); cy(L, [0, 0.18, 0], [0.19, 0.08, 0.19], "#C8D0D8", "metal", undefined, M, undefined, false); }
 export { texEnseigne, JAUNE };

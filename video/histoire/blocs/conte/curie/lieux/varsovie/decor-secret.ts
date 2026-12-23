@@ -42,7 +42,7 @@ export function volante(L: ListeO): void {
   // guéridon aux bougies, chaises, livres empilés, commode, bibliothèque, divan
   cy(L, [0.95, 0.82, -0.35], [1.15, 0.08, 1.15], "#7A5030", "bois", undefined, null, undefined, "guéridon"); cy(L, [0.95, 0.4, -0.35], [0.16, 0.8, 0.16], "#6A4428", "bois", undefined, null, undefined, "guéridon"); C(L, [0.95, 0.04, -0.35], [0.7, 0.08, 0.7], "#6A4428", "bois");
   VOL.places.forEach(([x, z, ry, h]) => { if (h > 0) chaise(L, repere([x, 0, z], ry), h, "#7E5232"); }); commode(L, repere([2.55, 0, -3.45]), [1.5, 1.45, 0.7], "#5E3C26"); etagere(L, repere([0.65, 0, -3.62]), [1.5, 3.3, 0.5], 17, "#5A3A24", 4); table(L, repere([-1.15, 0, -3.42]), [0.9, 1.3, 0.6], "#6A4428");
-  commode(L, tr(null, [-5.35, 0, -2.2], [0, PI / 2, 0]), [1.5, 1.45, 0.7], "#5E3C26"); pileLivres(L, [-5.3, 1.45, -1.75], 5, 4); pileLivres(L, [-1.35, 0, 0.35], 4, 1); pileLivres(L, [3.1, 0, -0.5], 3, 3); livreFerme(L, repere([1.25, 0.86, -0.6], 0.5), [0.42, 0.12, 0.56], "#3E4E7E"); tapis(L, [-0.4, 0, -0.6], [6.4, 3.6], "#6E2E34", "#C08A4A"); cadre(L, [2.6, 3.4, -3.72], 0, [0.8, 1.0], texPage(1), "#8A6A3A");
+  commode(L, tr(null, [-5.35, 0, -2.2], [0, PI / 2, 0]), [1.5, 1.45, 0.7], "#5E3C26"); pileLivres(L, [-5.3, 1.45, -1.75], 5, 4); pileLivres(L, [-1.35, 0, 0.35], 4, 1); pileLivres(L, [3.1, 0, -0.5], 3, 3); livreFerme(L, repere([1.25, 0.86, -0.6], 0.5), [0.42, 0.12, 0.56], "#3E4E7E"); tapis(L, [-0.4, 0, -0.6], [6.4, 3.6], "#6E2E34", "#C08A4A"); cadre(L, [-0.85, 3.2, -3.72], 0, [0.8, 1.0], texPage(1), "#8A6A3A");
 }
 /** Tableau (se remplit, puis les formules s'en détachent), bougies. `on(i)` = flamme de la bougie i. */
 export function vieVolante(L: ListeO, T: number, k: number, v: number, on: (i: number) => number): void {

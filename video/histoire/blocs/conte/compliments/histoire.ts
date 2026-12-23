@@ -57,7 +57,7 @@ function calcul(d: Donnees) {
     /** la machine tremble ; silence ; VRAI explose ; la vague (plan large) ; elle saute sur le comptoir ; surf */
     tremble: t(d, 7, 0) + 0.25, gros: t(d, 7, 3) + 0.38, boum: surf - 1.12, vague: surf - 0.74, saut: surf - 0.72, surf,
     finVague: c("s9p2"), tete: t(d, 8, 4), nulle: t(d, 8, 8), lina: t(d, 8, 11),
-    serre: c("s10p1") + 0.1, grande: t(d, 9, 5), toi: t(d, 10, 1),
+    serre: c("s10p1") + 0.1, grande: t(d, 9, 5), toi: t(d, 10, 1), /** le croissant qui tombe sur le crâne de Dédé */ pluie: t(d, 10, 1) + 0.95,
     fin: d.fin,
   };
 }
@@ -79,10 +79,10 @@ export const LINA3: V3 = [-0.55, 0, 1.45];
 export const CLIENTS: V3[] = [[-0.85, 0, 3.3], [1.2, 0, 3.4], [-0.2, 0, 4.9], [2.0, 0, 4.9]];
 export const PAYEUR: V3 = [0.2, 0, 1.55];
 export const ROSE4: V3 = [0.12, 0, 1.55];
-export const ROSE4B: V3 = [0.78, 0, 3.75];
+export const ROSE4B: V3 = [0.88, 0, 3.75];
 /** le four à roulettes : sa place contre le mur, puis devant le comptoir (plan « prenez l'four ») */
 export const FOUR0: V3 = [-3.4, 0, -3.35];
-export const XFOUR = -0.62;
+export const XFOUR = -0.72;
 /** Dédé derrière le four : le four roule 1,25 u devant lui */
 export const jFour = (d: Donnees): Trajet => trajet([[XFOUR, 0.92], [XFOUR, 1.95]], E(d).pousse, 0.85, { ryFin: 0 });
 // ------------------------------------------------------------------ La rue (elle file vers −z)
@@ -93,7 +93,7 @@ export const POTELET: V3 = [-2.62, Y_TR, 0.62];
 export const jLimo = (d: Donnees): Trajet => trajet([[0.62, -3.6], [0.62, -0.7]], E(d).c("s4p4") - 0.45, 0.85, { ryFin: 0 });
 export const CARTON5: V3 = [-3.75, Y_TR, 0.2];
 // ------------------------------------------------------------------ Le palier : la porte de la propriétaire est dans le mur z = −1
-export const PROPRIO6: V3 = [0, 0, -0.95];
+export const PROPRIO6: V3 = [0, 0, -0.55];
 export const LINA6: V3 = [0.02, 0, 1.25];
 export const LINA6A: V3 = [-0.72, 0, 1.15];
 // ------------------------------------------------------------------ Après l'avalanche

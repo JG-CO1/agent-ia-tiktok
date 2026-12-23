@@ -8,14 +8,14 @@ import type { LieuAtelier } from "../../../atelier/longue";
 import { ECLAIRAGES, memoLieu, type Eclairage, type Lampe } from "../../../atelier/Scene";
 import type { Donnees } from "../../../atelier/temps";
 import { texHalo, texHaloChaud } from "../../../atelier/toile";
-import { LUEUR, cahier, lampeRadium, medailleOr, poudre, tubeRadium } from "../../commun";
+import { LUEUR, cahier, lampeRadium, poudre, tubeRadium } from "../../commun";
 import { texJournal, texLettre, texNom } from "../../toile";
 import { FIN, H, K, deb, ouDe, type Ou, type Seg } from "./coupe";
 import { ACA, B, BUR, C, DECOR_A, EIN, SOLV, battant } from "./decor-a";
 import { COF, DECOR_B, GAL, HOP, LAB, STO, ecranHop, paysage, porteCoffre } from "./decor-b";
 import { DECOR_C, DEP, LUM, ROUTE_V, VP, defile, fenetresAllumees, lueurs } from "./decor-c";
 import { CAISSE, CHEF, LAMPE_F, allumage, avance, cahierK, cahot, depliage, doigts, jeu, lampeF, phareA, plumeE, qui } from "./jeu";
-import { PI, alea, borne, brasSeul, etiquette, fen, k01, lampePetrole, lisse, m3, mel, plume, pq, pt, sp, tr, tube, type M4, type V3 } from "./outils";
+import { PI, alea, borne, brasSeul, etiquette, fen, k01, lampePetrole, lisse, m3, medailleOr, mel, plume, pq, pt, sp, tr, tube, type M4, type V3 } from "./outils";
 import { texCarte, texCroquis, texNotes, texOs, texTelegramme } from "./toile";
 import { equipement, voiture } from "./voiture";
 

@@ -1,0 +1,257 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "radio",
+  "episode": "radio-messages",
+  "id": "radio-messages",
+  "titre": "LA RADIO LIT LES MESSAGES QUE T'AS ÉCRITS… ET EFFACÉS 📻",
+  "publication": {
+    "titre": "La radio lit les messages que t'as écrits… et effacés 📻",
+    "bio": [
+      "Cette nuit, la radio a dit mon prénom. Et elle a lu un message que j'ai jamais envoyé.",
+      "T'as déjà écrit un truc à quelqu'un, et t'as tout effacé ? Ben c'est pas perdu."
+    ],
+    "question": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?",
+    "rappel": "Règle n°30 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Radio",
+      "#Frere",
+      "#Message",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "La radio vient d'lire mon message. J'l'avais effacé.",
+      "gardee": true
+    },
+    {
+      "texte": "La radio a dit mon prénom. À trois heures du matin."
+    },
+    {
+      "texte": "T'as effacé ton message ? Elle, elle l'a gardé."
+    },
+    {
+      "texte": "Y'a une radio qui lit c'que t'oses pas envoyer."
+    },
+    {
+      "texte": "Trois cent douze messages. Aucun envoyé. Tous pour moi."
+    }
+  ],
+  "twist": "Trois heures du matin. Ilyes (14 ans, narrateur) écrit à son grand frère, parti de la maison après une dispute idiote il y a un an. Il écrit, il efface. Et la vieille radio de la cuisine s'allume toute seule : une voix de femme lit son message, mot pour mot. Le signal vient de la vieille station, là-haut sur la colline. Dedans, une animatrice aux cheveux blancs et des étagères jusqu'au plafond : tous les messages que les gens ont écrits puis effacés arrivent ici, en petites bandes de papier. « Faut bien que quelqu'un les lise. » Elle lui donne une boîte à son prénom : trois cent douze messages. De son frère. Effacés, tous. « Tu m'manques, le p'tit. » « J'sais plus pourquoi on s'est engueulés. » Alors Ilyes prend le micro. Et cette fois, il n'efface pas. Au loin, dans la vallée, une voiture s'arrête, fait demi-tour. Fin joyeuse : le frère à la porte, en pyjama, la radio à la main. Aucun mort.",
+  "cloture": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "radio",
+    "message",
+    "messages",
+    "frère",
+    "colline",
+    "boîte",
+    "micro",
+    "prénom"
+  ],
+  "mots_rouges": [
+    "effacé",
+    "effacés",
+    "effacer",
+    "jamais",
+    "Trois",
+    "peur",
+    "rien"
+  ],
+  "voix_persos": {
+    "ilyes": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "animatrice": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.02,
+      "stabilite": 0.42,
+      "style": 0.5
+    },
+    "frere": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.04,
+      "stabilite": 0.38,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "La radio",
+      "texte": "La radio vient d'lire mon message. J'l'avais effacé.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "La radio vient d'lire mon message. J'l'avais effacé.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Trois heures",
+      "texte": "J'te jure. Trois heures du mat. J'écrivais à mon grand frère. Tu m'manques. Et j'ai tout effacé. Trop la honte.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "J'te jure. Trois heures du mat. J'écrivais à mon grand frère. Tu m'manques. Et j'ai tout effacé. Trop la honte.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Elle s'allume",
+      "texte": "Et là, la vieille radio d'la cuisine, elle s'allume toute seule. Un message d'Ilyes, pour son frère : tu m'manques.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Et là, la vieille radio d'la cuisine, elle s'allume toute seule.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "animatrice",
+          "texte": "Un message d'Ilyes, pour son frère : tu m'manques.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La colline",
+      "texte": "Ça v'nait d'là-haut. La vieille station, sur la colline. Alors j'ai pris mon vélo.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Ça v'nait d'là-haut. La vieille station, sur la colline. Alors j'ai pris mon vélo.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Les étagères",
+      "texte": "Dedans, frère… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque. Tout c'que les gens écrivent, et qu'ils effacent, ça arrive ici. Faut bien qu'quelqu'un l'lise.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Dedans, frère… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "animatrice",
+          "texte": "Tout c'que les gens écrivent, et qu'ils effacent, ça arrive ici. Faut bien qu'quelqu'un l'lise.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Un an",
+      "texte": "Avec mon frère, on s'parle plus d'puis un an. J'sais même plus pourquoi. Et lui, il m'a jamais écrit. Rien.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Avec mon frère, on s'parle plus d'puis un an. J'sais même plus pourquoi. Et lui, il m'a jamais écrit. Rien.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "La boîte",
+      "texte": "Rien ? T'es sûr ? Elle a posé une boîte devant moi. Y'avait mon prénom dessus.",
+      "repliques": [
+        {
+          "qui": "animatrice",
+          "texte": "Rien ? T'es sûr ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "ilyes",
+          "texte": "Elle a posé une boîte devant moi. Y'avait mon prénom dessus.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Trois cent douze",
+      "texte": "Trois cent douze messages. Tous de lui. Tous effacés.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Trois cent douze messages. Tous de lui. Tous effacés.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Sa voix",
+      "texte": "Joyeux anniv, le p'tit. J'suis passé d'vant la maison. J'ai pas osé. Tu m'manques.",
+      "repliques": [
+        {
+          "qui": "frere",
+          "texte": "Joyeux anniv, le p'tit.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "frere",
+          "texte": "J'suis passé d'vant la maison. J'ai pas osé.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "frere",
+          "texte": "Tu m'manques.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le micro",
+      "texte": "Il avait écrit les mêmes mots qu'moi. Exactement les mêmes. Alors j'ai pris l'micro. Et là, j'ai rien effacé.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Il avait écrit les mêmes mots qu'moi. Exactement les mêmes.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "ilyes",
+          "texte": "Alors j'ai pris l'micro. Et là, j'ai rien effacé.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le demi-tour",
+      "texte": "En bas, dans la vallée, y'a une voiture qui s'est arrêtée. Et elle a fait demi-tour.",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "En bas, dans la vallée, y'a une voiture qui s'est arrêtée. Et elle a fait demi-tour.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?",
+      "repliques": [
+        {
+          "qui": "ilyes",
+          "texte": "Et toi, c'est quoi l'message que t'as jamais osé envoyer ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

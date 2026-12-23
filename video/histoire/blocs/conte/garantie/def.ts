@@ -7,7 +7,7 @@ import type { DefMonde } from "../atelier/Scene";
 import { P8, acteurs, chaussette } from "./acteurs";
 import { E, H, HC, K10, LIT_H, PARF8, TAPIS, YB, lieuDe, type Donnees } from "./histoire";
 import { CADRES8, REVEIL, decor, lumiere, mobile } from "./lieux";
-import { buee, etiquette } from "./objets";
+import { buee, etiquette, paquet } from "./objets";
 import { texBandeau, texCoeur, texHeure, texLueur, texPromo, texTing } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
@@ -52,10 +52,10 @@ export const DEF: DefMonde<Donnees> = {
       bazar(L, T, e.vide);
       if (T > e.chaussette - 0.1) { const m = de(d, T, "mere"); if (m) { const h = pt((m.sq as unknown as { coudeD: M4 }).coudeD, [0, -0.5, 0]); for (let i = 0; i < 5; i++) { const u = (T * 0.9 + i / 5) % 1, x = h[0] - 0.05 + 0.18 * Math.sin(T * 4 + i * 2), y = h[1] - 0.5 + 0.9 * u, M = face([x, y, h[2] + 0.25], cam); for (let k = 0; k < 4; k++) bx(L, [0.06 * Math.sin(k * 1.9 + T * 8), k * 0.075, 0], [0.05, 0.09, 0.012], "#9AE03A", "lum", [0, 0, 0.6 * Math.cos(k * 1.9 + T * 8)], M, 0.9 * Math.sin(PI * u), N); } } }
     }
-    if (p === "s3p3") { const th = de(d, T, "theo"); if (th) { const n = pt(th.sq.tete, [0, 0.31, 0.5]); for (const c of [e.clic1, e.clic2, e.clic3]) choc(L, n, cam, T, c, 0.17, "#FFFFFF", 8); if (T < e.clic3) for (let i = 0; i < 3; i++) { const u = (T * 0.55 + i / 3) % 1, h = pt(th.sq.tete, [0.42, 0.7, 0.2]), M = tr(face([h[0] + 0.3 * u, h[1] + 0.8 * u, h[2]], cam), [0, 0, 0], [0, 0, 0.2 * Math.sin(T * 3 + i)], 0.35 + 0.5 * u); for (const [x, y, w, a] of [[0, 0.16, 0.32, 0], [0, 0, 0.42, 0.85], [0, -0.16, 0.32, 0]]) bx(L, [x, y, 0], [w, 0.07, 0.02], "#5AC8FF", "lum", [0, 0, a], M, 1.1 * Math.sin(PI * u), N); } } }
+    if (p === "s3p3") { const th = de(d, T, "theo"); if (th) { const n = pt(th.sq.tete, [0, 0.31, 0.5]); for (const c of [e.clic1, e.clic2, e.clic3]) choc(L, n, cam, T, c, 0.1, "#FFFFFF", 7); if (T < e.clic3) for (let i = 0; i < 3; i++) { const u = (T * 0.55 + i / 3) % 1, h = pt(th.sq.tete, [0.42, 0.7, 0.2]), M = tr(face([h[0] + 0.3 * u, h[1] + 0.8 * u, h[2]], cam), [0, 0, 0], [0, 0, 0.2 * Math.sin(T * 3 + i)], 0.35 + 0.5 * u); for (const [x, y, w, a] of [[0, 0.16, 0.32, 0], [0, 0, 0.42, 0.85], [0, -0.16, 0.32, 0]]) bx(L, [x, y, 0], [w, 0.07, 0.02], "#5AC8FF", "lum", [0, 0, a], M, 1.1 * Math.sin(PI * u), N); } } }
     if (p === "s4p2" && T > e.croque) { const th = de(d, e.croque + 0.02, "theo"); if (th) { const b = pt(th.sq.tete, [-0.1, 0.14, 0.55]); choc(L, b, cam, T, e.croque, 0.3, "#FFFFFF", 11); eclats(L, T, e.croque, b, { n: 16, v: 2.4, c: ["#C8842E", "#96601E", "#F4F0E8"], k: "cuir", e: 0.09, sol: HC }); } }
     if (p === "s5p2") { const th = de(d, e.tampon, "theo"); if (th) { const f = pt(th.sq.tete, [0, 0.69, 0.5]); choc(L, f, cam, T, e.tampon, 0.42, "#F01E36", 12); gouttes(L, T, e.tampon, f, { n: 12, v: 2.2, c: "#D0142A", e: 0.06, duree: 0.03 }); } }
-    if (p === "s5p3" && T > e.bouton) choc(L, [-0.98, 1.9, 1.75], cam, T, e.bouton, 0.32, "#FFD21E", 10);
+    if (p === "s5p3" && T > e.bouton) choc(L, [-0.98, 1.73, 1.75], cam, T, e.bouton, 0.32, "#FFD21E", 10);
     if (p === "s5p4" || p === "s6p1") {
       // halo de vitrine : anneaux, rais, étincelles qui le suivent
       const a = de(d, T, "parfait"); if (a) { const z = a.p[2] - 0.9, M = tr(null, [TAPIS.x, 2.5, z]); pq(L, [0, 0, 0], [6.2, 6.6], texHalo(), { M, alpha: true, additif: true, opac: 0.85, brut: 1.1 }); for (let i = 0; i < 12; i++) { const g = (i / 12) * 2 * PI + T * 0.35; pq(L, [Math.cos(g) * 1.7, Math.sin(g) * 1.7, -0.1], [0.34, 3.2], texHalo(), { M, r: [0, 0, g - PI / 2], alpha: true, additif: true, opac: 0.5, brut: 1 }); } for (let i = 0; i < 16; i++) { const u = (alea(i) + T * 0.7) % 1, g = alea(i * 3) * 2 * PI; ting(L, [TAPIS.x + 1.25 * Math.cos(g), 1.2 + 2.6 * alea(i * 7), a.p[2] + 0.35 * Math.sin(g)], cam, Math.sin(PI * u), 0.24, u * 2, "#FFF6C8"); } }
@@ -68,6 +68,9 @@ export const DEF: DefMonde<Donnees> = {
     if (ou === "noir" || ou === "chambre") nuit(L, d, T, cam, ou, p);
     if (ou === "dehors") { cri(L, d, T, cam); }
     if (p === "s9p1") {
+      // sur le comptoir : la sonnette et le grille-pain rendu, pour que le bas de l'image ne soit pas vide
+      cy(L, [-0.36, HC + 0.03, -0.2], [0.3, 0.05, 0.3], "#2A2C3A", "lisse", undefined, null, undefined, N); sp(L, [-0.36, HC + 0.08, -0.2], [0.27, 0.2, 0.27], "#FFC82E", "metal"); sp(L, [-0.36, HC + 0.2, -0.2], [0.07, 0.07, 0.07], "#FFC82E", "metal");
+      paquet(L, tr(null, [0.42, HC + 0.12, -0.16], [0, 0.35, 0]), [0.46, 0.24, 0.36], "#7A3FD0", "#FFD21E");
       // traces de gomme et fumée au dérapage
       const u = T - e.freine; if (u > -0.3) { for (let i = 0; i < 16; i++) { const k = i / 15; if (k > borne((u + 0.3) / 0.45)) break; for (const s of [-0.5, 0.5]) bx(L, [-0.62 + s + 0.9 * k * k, 0.012, -5.2 + 3.4 * k], [0.13, 0.01, 0.26], "#2A2428", "sans", [0, 0.5 * k, 0], null, undefined, N); } for (let i = 0; i < 14; i++) { const v = u + 0.12 - i * 0.02, g = i * 2.3; if (v < 0 || v > 0.9) continue; pq(L, [-0.2 + 1.5 * alea(g) * (0.5 + v), 0.2 + 0.7 * v * alea(g * 3), -2.2 + 1.2 * (alea(g * 5) - 0.5)], [0.9 * (0.4 + v), 0.8 * (0.4 + v)], texHalo(), { alpha: true, opac: op(0.7 * (1 - v / 0.9)), brut: 0.95 }); } eclats(L, T, e.freine - 0.05, [0.3, 0.12, -1.9], { n: 14, v: 2.6, c: ["#FFD85A", "#FFFFFF"], k: "lum", e: 0.05 }); }
     }
@@ -84,7 +87,7 @@ function rayonFx(L: ListeO, d: Donnees, T: number, cam: Cam, p: string): void {
   if (p === "s7p2" && T > e.eti1 - 0.18) { const u = T - e.eti1, y = 3.0 + 2.2 * (u < 0 ? (u / 0.18) ** 2 : 0) - 0.0, b = 0.5 * Math.exp(-Math.max(0, u) / 0.35) * Math.sin(u * 13); etiquette(L, [0.62, y, 0.82], 0, [0.72, 0.42], texBandeau("ADO", "14 ANS", "#D0142A"), b, 0.22); }
   if (p === "s7p1") return;
   const k = matin || p === "s7p4" || p === "s7p3" ? 1 : k01(T, e.eti2 - 0.12, e.eti2), v = p === "s7p2" && T > e.eti2 ? 1 + 0.2 * sursaut(T, e.eti2, 26, 0.1) : 1;
-  if (k > 0.02 && p !== "s7p3") { const s = mel(2.4, 1, k) * v; pq(L, [0, YB + (p === "s7p4" ? 3.62 : 3.12), mel(2.6, 0.84, k)], [2.05 * s, 1.28 * s], texPromo(matin ? "−90 %" : "−70 %"), { alpha: true, r: [0, 0, -0.07 + 0.05 * Math.sin(T * 3)], opac: op(k * 1.4), rug: 0.7 }); }
+  if (k > 0.02 && p !== "s7p3") { const s = mel(2.4, 1, k) * v; pq(L, [0, YB + (p === "s7p4" ? 3.62 : 3.12), mel(2.6, 0.84, k)], [2.05 * s * (matin ? 0.8 : 1), 1.28 * s * (matin ? 0.8 : 1)], texPromo(matin ? "−90 %" : "−70 %"), { alpha: true, r: [0, 0, -0.07 + 0.05 * Math.sin(T * 3)], opac: op(k * 1.4), rug: 0.7 }); }
   if (p === "s7p2") { choc(L, [0, YB + 3.12, 0.95], cam, T, e.eti2, 1.25, "#FFD21E", 16); choc(L, [0.62, 2.75, 0.95], cam, T, e.eti1, 0.4, "#FFFFFF", 9); }
   if (p === "s7p3") {
     for (const a of [0, 0.2, 0.42]) { const u = (T - e.toc - a) / 0.35; if (u > 0 && u < 1) { const r = 0.1 + 0.4 * u; for (let i = 0; i < 18; i++) { const g = (i / 18) * 2 * PI, h = ((i + 1) / 18) * 2 * PI; tube(L, [-0.3 + r * Math.cos(g), 1.86 + r * Math.sin(g), 0.66], [-0.32 + r * Math.cos(h), 1.86 + r * Math.sin(h), 0.66], 0.022 * (1 - u) + 0.004, "#FFFFFF", "lum", 1.3); } } }
@@ -107,8 +110,8 @@ function nuit(L: ListeO, d: Donnees, T: number, cam: Cam, ou: string, p: string)
   if (p === "s8p2") {
     bx(L, [REVEIL[0], REVEIL[1], REVEIL[2] + 0.12], [0.86, 0.44, 0.22], "#3A3044", "lisse", undefined, null, undefined, N); bx(L, [REVEIL[0], REVEIL[1] - 0.72, REVEIL[2] + 0.16], [0.7, 1.0, 0.5], "#8A4A2A", "bois", undefined, null, undefined, N); pq(L, [REVEIL[0], REVEIL[1], REVEIL[2]], [0.74, 0.34], texHeure("3:00"), { r: [0, PI, 0], brut: 1.3 });
     // la vapeur envahit tout, du fer jusqu'à l'objectif
-    const u = T - e.lampe, k = 1 - 0.55 * k01(u, 0.5, 1.2);
-    for (let i = 0; i < 34; i++) { const g = i * 2.7, v = (alea(g) + T * 0.42) % 1, s = i % 2 ? 1 : -1, r = 0.9 + 1.7 * v, q: V3 = [PARF8[0] + s * (1.0 + 1.7 * alea(g * 3)) + 0.3 * Math.sin(T + g), 0.2 + 3.9 * v, mel(3.4, -0.6, alea(g * 5))]; pq(L, [0, 0, 0], [r, r], texHalo(), { M: face(q, cam), alpha: true, opac: op(0.5 * k * Math.sin(PI * v)), brut: 1.0 }); }
+    const u = T - e.lampe, k = 1 - 0.6 * k01(u, 0.45, 1.1);
+    for (let i = 0; i < 34; i++) { const g = i * 2.7, v = (alea(g) + T * 0.42) % 1, s = i % 2 ? 1 : -1, r = 0.9 + 1.7 * v, q: V3 = [PARF8[0] + s * (1.0 + 1.7 * alea(g * 3)) + 0.3 * Math.sin(T + g), 0.2 + 3.9 * v, mel(3.4, -0.6, alea(g * 5))]; pq(L, [0, 0, 0], [r, r], texHalo(), { M: face(q, cam), alpha: true, opac: op(0.9 * k * Math.sin(PI * v)), brut: 1.0 }); }
     vapeur(L, [PARF8[0] + 0.72, 1.55, PARF8[2] - 0.75], T, cam.pos, { n: 9, h: 1.7, r: 0.62, force: 0.55, vite: 1.1 });
     return;
   }

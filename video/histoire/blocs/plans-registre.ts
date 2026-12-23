@@ -98,6 +98,7 @@ import { PLANS_COMPLIMENTS } from "./conte/compliments/plans";
 import { PLANS_GARANTIE } from "./conte/garantie/plans";
 import { PLANS_CAVA } from "./conte/cava/plans";
 import { PLANS_PIGEON } from "./conte/pigeon/plans";
+import { PLANS_PULL } from "./conte/pull/plans";
 import { PLANS as PLANS_ALI } from "./conte/ali/plans";
 import { PLANS as PLANS_CURIE } from "./conte/curie/plans";
 import { PLANS as PLANS_EINSTEIN } from "./conte/einstein/plans";
@@ -208,6 +209,7 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "garantie") return PLANS_GARANTIE;
   if (nom === "cava") return PLANS_CAVA;
   if (nom === "pigeon") return PLANS_PIGEON;
+  if (nom === "pull") return PLANS_PULL;
   if (nom === "ali") return PLANS_ALI;
   if (nom === "curie") return PLANS_CURIE;
   if (nom === "einstein") return PLANS_EINSTEIN;

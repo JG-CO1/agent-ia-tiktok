@@ -49,7 +49,6 @@ function boutique(o: "jour" | "vague" | "pleine"): ListeO {
   affiche(L, [-XMUR + 0.17, 2.75, 3.1], PI / 2, [1.5, 1.0], texPanneau({ lignes: ["LES GROS MOTS", "NE SONT PAS", "ACCEPTÉS"], fond: "#FFF6DE", encre: "#C8283A", bord: "#C8283A", ratio: 0.66, neuf: true }), 0.02);
   affiche(L, [XMUR - 0.17, 2.7, 2.6], -PI / 2, [1.2, 1.5], texArdoise(), 0);
   // mur du fond : enseigne, étagères, pains
-  bx(L, [0.55, 4.3, ZMUR + 0.2], [4.5, 0.84, 0.1], "#8A1E30", "bois", undefined, null, undefined, false); pq(L, [0.55, 4.3, ZMUR + 0.26], [4.3, 0.74], texEnseigne("CHEZ DÉDÉ", "#C8283A", "#FFF4DC", 0.172), {});
   for (let r = 0; r < 3; r++) {
     const y = 1.5 + r * 0.8; bx(L, [1.0, y, ZMUR + 0.42], [5.9, 0.09, 0.58], "#B8743C", "bois", undefined, null, undefined, false); bx(L, [1.0, y - 0.02, ZMUR + 0.73], [5.9, 0.13, 0.04], "#D89A58", "bois", undefined, null, undefined, false);
     if (o === "vague" || o === "pleine") { for (let k = 0; k < 6; k++) pain(L, tr(null, [-1.6 + k * 1.0 + 0.4 * alea(k + r), y + 0.13, ZMUR + 0.42], [0, alea(k * 3 + r) * 3, 0]), k + r * 7); continue; }
@@ -110,7 +109,7 @@ function palier(): ListeO {
   for (let i = 0; i < 9; i++) cy(L, [-2.9 + i * 0.34, 0.62, 4.1], [0.07, 1.2, 0.07], "#4A2A34", "metal", undefined, null, undefined, i % 4 ? false : "rampe"); bx(L, [-1.55, 1.24, 4.1], [3.0, 0.1, 0.16], "#8A4A2A", "bois", undefined, null, undefined, "rampe");
   plante(L, [2.75, 0, 0.05], 1.9, 0, "#3E8A9A", 3); plante(L, [2.7, 0, 4.4], 1.6, 0, "#E8786A", 1);
   bx(L, [0, 0.03, -0.35], [1.4, 0.06, 0.7], "#0E8A78", "laine", undefined, null, undefined, false); bx(L, [0, 0.062, -0.35], [1.2, 0.01, 0.5], "#F2C84A", "laine", undefined, null, undefined, false);
-  cadre(L, [-2.2, 2.95, -0.83], 0, [1.0, 0.72], texPanneau({ lignes: ["LA FLATTERIE", "EST ACCEPTÉE"], fond: "#FFF6DE", encre: "#0E6A5C", bord: "#0E8A78", ratio: 0.72, neuf: true }), "#C8963A");
+  cadre(L, [-1.8, 2.98, -0.83], 0, [0.94, 0.68], texPanneau({ lignes: ["LA FLATTERIE", "EST ACCEPTÉE"], fond: "#FFF6DE", encre: "#0E6A5C", bord: "#0E8A78", ratio: 0.72, neuf: true }), "#C8963A");
   // l'appartement derrière la porte : rose, chargé, un grand miroir doré
   sol(L, 0, -3.4, 5.2, 4.8, "#A8603A", "parquet"); mur(L, [-2.6, -5.6], [2.6, -5.6], 4.6, { c: "#E87A9A" }); mur(L, [2.6, -5.6], [2.6, -1.2], 4.6, { c: "#E87A9A" }); mur(L, [-2.6, -1.2], [-2.6, -5.6], 4.6, { c: "#E87A9A" });
   cy(L, [0.35, 2.5, -5.38], [1.7, 0.08, 2.1], "#E8B83A", "metal", [PI / 2, 0, 0], null, undefined, false); cy(L, [0.35, 2.5, -5.33], [1.45, 0.08, 1.85], "#D8ECF4", "lisse", [PI / 2, 0, 0], null, undefined, false); for (let i = 0; i < 12; i++) sp(L, [0.35 + 0.86 * Math.cos(i * 0.5236), 2.5 + 1.06 * Math.sin(i * 0.5236), -5.33], [0.18, 0.18, 0.1], "#F2CC5A", "metal");
@@ -135,11 +134,13 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), p = H.seg(d, T), e = E(d);
   if (ou === "boutique" || ou === "vague" || ou === "pleine") {
     const tr0 = p === "s8p1" ? k01(T, e.tremble, e.boum) : p === "s9p1" ? 1 : p === "s9p2" ? 0.5 : 0;
-    suspend.forEach((q, i) => !(p.startsWith("s1p") && i === 0) && !(ou === "vague" && i === 1) && suspension(L, q, PLAFOND, ["#E8283A", "#FFC81E", "#E8283A"][i], 1, (0.02 + 0.16 * tr0) * Math.sin(T * (2.2 + 4 * tr0) + i)));
+    suspend.forEach((q, i) => !(p.startsWith("s1p") && i === 0) && !((p === "s2p1" || p === "s7p2" || p === "s8p1") && i === 1) && !(ou !== "boutique" && i === 1) && suspension(L, q, PLAFOND, ["#E8283A", "#FFC81E", "#E8283A"][i], 1, (0.02 + 0.16 * tr0) * Math.sin(T * (2.2 + 4 * tr0) + i)));
+    // enseigne : absente de l'accroche (le titre jaune se lit sur un mur uni)
+    if (!p.startsWith("s1p")) { bx(L, [0.55, 4.3, ZMUR + 0.2], [3.3, 0.7, 0.1], "#8A1E30", "bois", undefined, null, undefined, false); pq(L, [0.55, 4.3, ZMUR + 0.26], [3.14, 0.6], texEnseigne("CHEZ DÉDÉ", "#C8283A", "#FFF4DC", 0.19), {}); }
     if (ou === "boutique") { const f = fourA(d, T); four(L, tr(null, f.p, [0, f.ry, 0]), T); }
     // la porte : dégondée depuis « t'as une belle porte »
     const u = Math.max(0, T - e.degonde), a = 0.17 * (1 - Math.exp(-u / 0.1) * Math.cos(u * 17)), entre = p === "s4p1" ? 1 - k01(T, e.c("s4p1") + 0.35, e.c("s4p1") + 0.9) : p === "s7p1" ? 1 - k01(T, e.entre + 0.5, e.entre + 1.1) : 0;
-    const M = tr(null, [PORTE[0] - 0.8, 0.02 + (u > 0 ? 0.0 : 0), PORTE[2]], [0, 1.25 * entre, u > 0 ? -a : 0], 1, "YXZ");
+    const M = tr(null, [PORTE[0] - 0.8, 0.02 + (u > 0 ? 0.0 : 0), PORTE[2]], [0, (p === "s7p1" ? -1.35 : 1.25) * entre, u > 0 ? -a : 0], 1, "YXZ");
     bx(L, [0.8, 1.62, 0], [1.54, 3.2, 0.12], "#C8485A", "bois", undefined, M, undefined, "porte"); bx(L, [0.8, 2.2, -0.07], [1.05, 1.6, 0.03], "#CFEBFA", "lisse", undefined, M, undefined, false); for (const y of [2.2]) bx(L, [0.8, y, -0.09], [0.06, 1.6, 0.03], "#C8485A", "bois", undefined, M, undefined, false); bx(L, [0.8, 0.72, -0.075], [1.05, 0.86, 0.04], "#D86A76", "bois", undefined, M, undefined, false); sp(L, [1.38, 1.5, -0.14], [0.15, 0.15, 0.15], "#F2C84A", "metal", undefined, M);
     for (let i = 0; i < 5; i++) bx(L, [0.35 + i * 0.22, 0.4 + 0.5 * alea(i), -0.1], [0.03, 0.34, 0.01], "#A83A4A", "bois", [0, 0, 0.5 * (alea(i * 3) - 0.5)], M, undefined, false); // vieille peinture rayée
   }
@@ -161,7 +162,7 @@ export function pigeonNote(L: ListeO, T: number, p: V3, ry: number, colle: numbe
 export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const p = H.seg(d, T), e = E(d);
   if (ou === "rue") {
-    if (p === "s5p2" || p === "s5p3") return { ...ECLAIRAGES.soir, hemi: ["#FFD8C0", "#B07A6A", 1.0], soleil: { dir: [0.75, 0.55, 0.6], c: "#FFC890", i: 2.0, ombre: 0.55 }, appoint: ["#FFE4CC", 0.26] };
+    if (p === "s5p2" || p === "s5p3") return { ...ECLAIRAGES.soir, hemi: ["#FFF0E4", "#C09A8C", 1.0], soleil: { dir: [0.75, 0.55, 0.6], c: "#FFE2BC", i: 1.85, ombre: 0.5 }, appoint: ["#FFE4CC", 0.26] };
     return { ...ECLAIRAGES.jour, hemi: ["#DCEBFF", "#D8B48E", 1.0], soleil: { dir: p === "s4p4" ? [0.35, 0.85, 0.65] : [0.6, 0.85, 0.6], c: "#FFF0D0", i: 2.0, ombre: 0.55 }, appoint: ["#FFF4E6", 0.18] };
   }
   if (ou === "palier") {
@@ -174,7 +175,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (p === "s2p1" || p === "s2p2") { const g = Math.max(0, Math.sin(T * 9)) ** 2, k = p === "s2p1" ? k01(T, e.faux, e.faux + 0.06) : 1 - k01(T, e.c("s2p2") + 0.9, e.c("s2p2") + 1.5); return { ...base, hemi: ["#FFE0CC", "#C87A6A", mel(0.92, 0.72, k)], lampes: [...base.lampes!.slice(0, 2), { p: p === "s2p1" ? [0.9, 3.0, 1.2] : [0.9, 2.7, 1.9], c: "#FF2A20", i: (3 + 15 * g) * k, dd: 9 }, { p: [-1.9, 3.2, p === "s2p1" ? -2.0 : 3.0], c: "#FF2A20", i: (2 + 11 * (1 - g)) * k, dd: 8 }] }; }
   if (p.startsWith("s7")) { const k = p === "s7p1" ? k01(T, e.c("s7p1") + 1.0, e.fc("s7p1")) : 1; return { ...base, envI: 0.3, hemi: ["#FFDCB4", "#B0705A", mel(0.92, 0.74, k)], soleil: { ...base.soleil, dir: p === "s7p2" || p === "s7p5" ? [0.55, 0.62, 0.7] : [0.6, 0.6, -0.55], c: "#FFC888", i: mel(1.4, 1.55, k), ombre: 0.55 }, appoint: ["#FFE6CC", 0.24], lampes: base.lampes!.map((l) => ({ ...l, i: 6.5 - 3.4 * k, c: "#FFCE90" })) }; }
   if (p === "s8p1") { const b = T > e.boum ? Math.exp(-(T - e.boum) / 0.35) : 0, a = k01(T, e.tremble, e.boum) * (T < e.boum ? 1 : 0); return { ...base, lampes: [...base.lampes!, { p: [1.0, 3.2, 1.4], c: "#4AFF7A", i: 34 * b + 5 * a * (0.5 + 0.5 * Math.sin(T * 40)), dd: 13 }] }; }
-  if (p === "s10p1") return { ...base, hemi: ["#FFE4C0", "#C88A5A", 0.84], lampes: [...base.lampes!, { p: [0.0, 1.7, 0.75], c: "#FFD060", i: 5.5 * k01(T, e.serre, e.serre + 0.5), dd: 5 }] };
+  if (p === "s10p1") return { ...base, hemi: ["#FFE4C0", "#C88A5A", 0.84], lampes: [...base.lampes!, { p: [0.0, 1.55, 0.7], c: "#FF8A8A", i: 1.3 * k01(T, e.serre, e.serre + 0.5), dd: 5 }] };
   if (p === "s11p1" || p === "s9p3") return { ...base, hemi: ["#FFE8C8", "#D8986A", 0.95], soleil: { ...base.soleil, c: "#FFE4B4", i: 1.6 } };
   return base;
 }

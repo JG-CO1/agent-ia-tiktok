@@ -1,0 +1,250 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "retourne",
+  "episode": "regle-retourne",
+  "id": "regle-retourne",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE SE RETOURNER QUAND ON PART… RÈGLE N°29",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de se retourner quand on part… Règle n°29",
+    "bio": [
+      "Ma grande sœur est partie ce matin. Et elle est encore là. Elle a six ans.",
+      "Elle s'est juste retournée. Une seconde. Et y'a un bout d'elle qu'est resté."
+    ],
+    "question": "Et toi, quand tu pars, tu t'retournes ?",
+    "rappel": "Règle n°30 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle29",
+      "#InThisTown",
+      "#GrandeSoeur",
+      "#Partir",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ma grande sœur est partie ce matin. Elle est encore là. Elle a six ans.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai deux sœurs. C'est la même."
+    },
+    {
+      "texte": "Elle s'est retournée une seconde. Regarde c'qui est resté."
+    },
+    {
+      "texte": "Ma sœur a dix-huit ans. Et six ans. En même temps."
+    },
+    {
+      "texte": "Si tu t'retournes en partant, y'a un bout d'toi qui reste."
+    }
+  ],
+  "twist": "Règle n°29 : quand tu pars, tu te retournes pas. Sinon il y a un bout de toi qui reste. Ce matin, la grande sœur de Lila (11 ans, narratrice) est partie faire ses études, valise à la main. Au portail, elle s'est retournée une seconde. Et sur le perron, il y a elle, à six ans, salopette rouge, deux dents en moins. Pour Lila, c'est le rêve : la petite joue avec elle toute la journée, elles refont la cabane. Mais au téléphone, sa vraie sœur a une voix toute plate : elle rit plus, elle dessine plus, elle sait plus sa chanson. Il lui manque quelqu'un. Lila comprend : si elle garde la petite, elle abîme la grande. Alors elle fait le truc le plus dur du monde : elle prend le train avec elle, trois heures, main dans la main, et elle la rend. Les deux se regardent, la petite saute dans les bras de la grande, et disparaît dedans. Et la grande éclate de rire. Au moment de repartir, c'est Lila qui doit pas se retourner. Elle marche droit, elle pleure, elle sourit. Aucune maman dans l'histoire, aucun mort.",
+  "cloture": "Et toi, quand tu pars, tu t'retournes ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "sœur",
+    "petite",
+    "cabane",
+    "train",
+    "valise",
+    "bout",
+    "rire"
+  ],
+  "mots_rouges": [
+    "six",
+    "interdit",
+    "reste",
+    "plate",
+    "rendre",
+    "retourne",
+    "retourner"
+  ],
+  "voix_persos": {
+    "lila": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "soeur": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.04,
+      "stabilite": 0.38,
+      "style": 0.5
+    },
+    "petite": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.64
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.04,
+  "prononciation": {
+    "n°29": "numéro-vingt-neuf",
+    "n°30": "numéro-trente"
+  },
+  "scenes": [
+    {
+      "titre": "Encore là",
+      "texte": "Ma grande sœur est partie ce matin. Elle est encore là. Elle a six ans.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Ma grande sœur est partie ce matin. Elle est encore là. Elle a six ans.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°29",
+      "texte": "C'est la règle n°29, dans ma ville. Quand tu pars, tu t'retournes pas. Sinon… y'a un bout d'toi qui reste.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "C'est la règle n°29, dans ma ville. Quand tu pars, tu t'retournes pas. Sinon… y'a un bout d'toi qui reste.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le portail",
+      "texte": "Elle partait faire ses études. La valise, le portail, tout. Et elle s'est r'tournée. Une seconde.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Elle partait faire ses études. La valise, le portail, tout. Et elle s'est r'tournée. Une seconde.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le perron",
+      "texte": "Et sur l'perron, y'avait elle. En p'tite. Avec deux dents en moins. On joue ?",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et sur l'perron, y'avait elle. En p'tite. Avec deux dents en moins.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "petite",
+          "texte": "On joue ?",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le rêve",
+      "texte": "Franchement ? C'était trop bien. On a r'fait la cabane. On a mangé des crêpes par terre. J'avais ma sœur pour moi toute seule.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Franchement ? C'était trop bien. On a r'fait la cabane. On a mangé des crêpes par terre. J'avais ma sœur pour moi toute seule.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le téléphone",
+      "texte": "Et l'soir, l'autre m'a appelée. La grande. Ouais… ça va. J'sais pas. J'ai plus envie d'rien.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et l'soir, l'autre m'a appelée. La grande.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "soeur",
+          "texte": "Ouais… ça va. J'sais pas. J'ai plus envie d'rien.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Il lui manque",
+      "texte": "Elle rigolait plus. Elle dessinait plus. Sa chanson, celle qu'elle chante tout l'temps ? Oubliée.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Elle rigolait plus. Elle dessinait plus. Sa chanson, celle qu'elle chante tout l'temps ? Oubliée.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Moi",
+      "texte": "Parce que tout ça, c'est moi qui l'avais. Là. À la maison.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Parce que tout ça, c'est moi qui l'avais. Là. À la maison.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le train",
+      "texte": "Alors j'ai pris l'train. Trois heures. Avec sa p'tite main dans la mienne. J'voulais pas la rendre.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Alors j'ai pris l'train. Trois heures. Avec sa p'tite main dans la mienne. J'voulais pas la rendre.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Les deux",
+      "texte": "C'est moi, ça ? Elle lui a sauté dans les bras. Et y'en avait plus qu'une. Et elle a éclaté d'rire.",
+      "repliques": [
+        {
+          "qui": "petite",
+          "texte": "C'est moi, ça ?",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "lila",
+          "texte": "Elle lui a sauté dans les bras. Et y'en avait plus qu'une. Et elle a éclaté d'rire.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Tout droit",
+      "texte": "Et après, c'était à moi d'partir. Et j'me suis pas r'tournée. Allez, file ! Et regarde devant !",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et après, c'était à moi d'partir. Et j'me suis pas r'tournée.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "soeur",
+          "texte": "Allez, file ! Et regarde devant !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°30. Et toi, quand tu pars, tu t'retournes ?",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°30. Et toi, quand tu pars, tu t'retournes ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ Moteur : composition `Longue` (mise en scène `sportif` ; LeBron : ensemble `leb
 | 9 | Léonard de Vinci | voix et sources faites | `videos/lot39/VIDEO_LONGUE_LEONARD/` |
 | 10 | Mozart | voix, sources et régie faites | `videos/lot40/VIDEO_LONGUE_MOZART/` |
 | 11 | Usain Bolt | voix, sources et régie faites | `videos/lot41/VIDEO_LONGUE_BOLT/` |
-| 12 | Serena Williams | à faire | |
+| 12 | Serena Williams | récit écrit, 37 faits vérifiés, voix après la recharge ElevenLabs de mi-janvier | `videos/lot42/VIDEO_LONGUE_SERENA/` |
 | 13 | Walt Disney | à faire | |
 | 14 | Pelé | à faire | |
 | 15 | Roger Federer | à faire | |

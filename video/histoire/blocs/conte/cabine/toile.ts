@@ -127,6 +127,14 @@ export function texBande(k: Bande): THREE.CanvasTexture {
   });
 }
 
+/** Le « 2 » de la pièce : fond transparent, rond d'or. */
+export const texDeux = (): THREE.CanvasTexture => texture("cab-deux", 128, 128, (c) => { c.clearRect(0, 0, 128, 128); c.fillStyle = "#EDC24A"; c.beginPath(); c.arc(64, 64, 60, 0, 6.3); c.fill(); ecrire(c, "2", 64, 68, 90, 96, "#7A500C"); });
+/** Dos de la bande : papier photo gris-mauve, petits appareils imprimés en filigrane (jamais une plaque blanche). */
+export const texDos = (): THREE.CanvasTexture => texture("cab-dos", 220, 838, (c) => {
+  c.fillStyle = "#878DA4"; c.fillRect(0, 0, 220, 838); c.fillStyle = "#737A93";
+  for (let j = 0; j < 12; j++) for (let i = 0; i < 3; i++) { const x = 36 + i * 74 + (j % 2 ? 0 : -18), y = 40 + j * 70; c.fillRect(x - 17, y - 10, 34, 24); c.fillRect(x - 7, y - 16, 14, 8); c.fillStyle = "#878DA4"; c.beginPath(); c.arc(x, y + 2, 7, 0, 6.3); c.fill(); c.fillStyle = "#737A93"; }
+  c.strokeStyle = "#737A93"; c.lineWidth = 6; c.strokeRect(6, 6, 208, 826);
+});
 // ------------------------------------------------------------------ Feuilles, panneaux
 /** Feuille de cahier et gros feutre noir. Rapport 0,62. */
 export const texFeuille = (s: string): THREE.CanvasTexture => texture(`cab-feuille|${s}`, 768, 476, (c) => {

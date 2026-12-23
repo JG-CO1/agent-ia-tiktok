@@ -51,7 +51,7 @@ const calc = (d: Donnees) => {
     yeux: t(d, 10, 2) + 0.1, larme: t(d, 10, 3) + 0.2,
     /** fondu doré vers papa, puis retour au pull */ fondu: c.papa, retour: t(d, 10, 11) + 0.62,
     parle0: t(d, 11, 0), parle1: f(d, 11, 6),
-    huit: t(d, 12, 5) + 0.02, ouvreBras: t(d, 12, 6) - 0.1, court: c.serre - 0.1, contact: t(d, 12, 8) + 0.34, ferme: t(d, 12, 9) + 0.2,
+    huit: t(d, 12, 4) - 0.05, ouvreBras: t(d, 12, 5) - 0.12, court: c.serre - 0.1, contact: t(d, 12, 8) + 0.34, ferme: t(d, 12, 9) + 0.2,
     abonne: t(d, 13, 0), demain: t(d, 13, 5), signe: t(d, 13, 9) - 0.1, toast: t(d, 13, 13) + 0.1, fin: t(d, 13, 17),
   };
 };
@@ -74,12 +74,12 @@ export function trotte(j: Trajet, T: number, y = 0): { p: V3; ry: number; s: num
 /** Le pull revient à pied : du bout de la rue jusque devant la maison. */
 export const RETOUR = trajet([[-2.3, -40], [-1.7, -10], [-1.0, -2.6], [0.12, 1.0], [0.3, 4.4]], -60, 0.78, { arrivee: 4.9 });
 /** La peluche vendue rentre chez le vendeur. */
-export const PELUCHE = (d: Donnees) => trajet([[-3.0, -9.5], [-2.0, -5.2], [-1.3, -1.45]], E(d).c.cadeau - 1.2, 2, { arrivee: E(d).peluche });
-export const VENDEUR: V3 = [-0.35, 0, 0.35];
+export const PELUCHE = (d: Donnees) => trajet([[-3.0, -9.5], [-2.0, -5.2], [-1.35, -0.75]], E(d).c.cadeau - 1.2, 2, { arrivee: E(d).peluche });
+export const VENDEUR: V3 = [0.2, 0, 0.65];
 export const GP_J = (d: Donnees) => trajet([[-1.9, -9.8], [-1.5, -5], [-0.55, -1.0], [0.1, 3.4]], E(d).c.grillepain - 1.6, 1.9, { arrivee: E(d).c.boude + 2.6 });
 /** Lou traverse sa chambre dans le pull. */
 export const TRAVERSE = (d: Donnees) => trajet([[-1.1, -1.9], [-0.35, 0.6], [0.1, 2.9]], E(d).c.traine - 0.7, 1.5, { arrivee: E(d).trebuche + 1.6 });
-export const COURSE = (d: Donnees) => trajet([[-1.9, 3.4], [-0.6, 1.5], [CALIN_CH[0], CALIN_CH[2] + 0.6]], E(d).court, 3.6, { ryFin: Math.PI, arrivee: E(d).contact });
+export const COURSE = (d: Donnees) => trajet([[-0.35, 1.3], [CALIN_CH[0], CALIN_CH[2] + 0.6]], E(d).court, 3.6, { ryFin: Math.PI, arrivee: E(d).contact });
 
 // ------------------------------------------------------------------ Positions
 /** Devant la maison : milieu de la porte, seuil. */

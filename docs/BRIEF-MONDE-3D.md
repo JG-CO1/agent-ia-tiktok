@@ -34,6 +34,7 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 - Un bras, un dos ou un accessoire flou au premier plan : un quart de l'image au plus. Le même premier plan (branche, guirlande) ne revient pas dans deux plans et ne cache jamais un panneau à lire.
 - Bouche en gros plan sous y = 1230 : elle touche le sous-titre. Remonter le visage.
 - Un objet important (tirelire, clé, pièce) se voit en entier, avec la main qui le tient.
+- **Jamais un doigt seul dressé au milieu d'un poing** : ça se lit comme un geste grossier (vidéo pour toute la famille). Pour montrer du doigt : index au BORD du poing (côté pouce), pointé VERS quelque chose, trois doigts repliés visibles, pouce couché. Modèle : `indexPointe` dans `conte/garantie/objets.ts`.
 - Un bloc plus fin que son chanfrein ressort en épine blanche (doigts, tranches) : chanfrein ≤ un tiers du plus petit côté.
 - Une lampe allumée ou un objet lumineux à moins d'un tiers d'image d'un visage le brûle : la décaler, ou baisser son intensité. Un mot à lire (panneau, étiquette, plaque) reste entier, hors de la bande des sous-titres, avec de l'air autour.
 - `cine.contraste` et `cine.sat` sont des MULTIPLICATEURS autour de 1 (0,08 = brouillard gris).

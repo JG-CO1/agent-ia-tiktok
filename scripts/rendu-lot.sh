@@ -41,7 +41,8 @@ rendre() { # rendre <id> <nombre_d_images>
   echo "$id : $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 \
     "histoires/sorties/$id/$id.mp4") images (attendu $n)"
   npx tsx scripts/assembler-videos.ts "$id"
-  npx tsx scripts/sortie-lot.ts "$id"
+  # les textes (découpage, fiches) arrivent après le contrôle : leur absence ne doit pas arrêter les vidéos suivantes
+  npx tsx scripts/sortie-lot.ts "$id" || echo "sortie-lot de $id : à relancer après le découpage"
 }
 
 # Nombre d'images = arrondi supérieur de (durée du minutage × 30).

@@ -93,7 +93,8 @@ export const TEL_L = 0.5, TEL_H = 0.92;
 export function telephone(L: ListeO, M: M4, T: number): void {
   const l = TEL_L, h = TEL_H, e = 0.045, B = (p: V3, s: V3, c: string, k: Parameters<typeof bx>[4] = "lisse", r?: V3, lum?: number) => bx(L, p, s, c, k, r, M, lum, F);
   for (const x of [-1, 1]) B([x * (l / 2 + e / 2), 0, 0], [e, h + 2 * e, 0.06], "#15171D"); for (const y of [-1, 1]) B([0, y * (h / 2 + e / 2), 0], [l + 2 * e, e, 0.06], "#15171D"); B([0, h / 2 + e * 0.5, 0.032], [0.09, 0.012, 0.01], "#3A3F4A");
-  // mini-cabine
+  // coque noire, mini-cabine
+  for (const x of [-1, 1]) B([x * (l / 2 + 0.078), 0, -0.21], [0.012, h + 0.22, 0.44], "#15171D"); for (const y of [-1, 1]) B([0, y * (h / 2 + 0.105), -0.21], [l + 0.17, 0.012, 0.44], "#15171D");
   B([0, 0, -0.4], [l + 0.3, h + 0.2, 0.02], "#B9C9BF", "tole"); B([0, -0.3, -0.385], [l + 0.3, 0.42, 0.02], "#A8683A", "bois"); for (const x of [-1, 1]) B([x * (l / 2 + 0.06), 0, -0.2], [0.02, h + 0.2, 0.4], "#A9BBB0", "tole"); B([0, h / 2 + 0.06, -0.2], [l + 0.12, 0.02, 0.4], "#8E9C94", "tole"); B([0, -h / 2 - 0.05, -0.2], [l + 0.12, 0.02, 0.4], "#6A4426", "bois");
   const q: V3 = [-0.155, 0.27, -0.385]; cy(L, q, [0.2, 0.02, 0.2], "#4A78B8", "lum", [PI / 2, 0, 0], M, 0.9, F); bx(L, [q[0], q[1] - 0.045 + 0.02 * Math.sin(T * 1.6), q[2] + 0.012], [0.15, 0.07, 0.01], "#1E4A7E", "lum", [0, 0, 0.12 * Math.sin(T * 1.1)], M, 0.9, F);
   for (let i = 0; i < 16; i++) { const a = (i / 16) * 2 * PI; bx(L, [q[0] + Math.cos(a) * 0.115, q[1] + Math.sin(a) * 0.115, q[2] + 0.015], [0.05, 0.04, 0.025], "#D8A840", "metal", [0, 0, a], M, undefined, F); }

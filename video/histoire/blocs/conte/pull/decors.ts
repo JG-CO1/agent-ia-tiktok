@@ -136,18 +136,18 @@ export const E_X = 2.6, E_MUR = -2.4, E_H = 4.6, E_LARG = 1.7, E_HAUT = 3.6;
 export const CHARN: V3 = [-E_LARG / 2, 0.02, E_MUR + 0.08];
 const BLEU = "#6FA0AC", BLEU2 = "#F1EADB";
 function entree(matin: boolean): ListeO {
-  const L = liste(), c = matin ? "#7DB0BA" : BLEU, sb = { h: 1.2, c: BLEU2, k: "bois" as Fam };
-  sol(L, 0, 2.2, 2 * E_X, 9.2, "#A8703C", "parquet");
-  mur(L, [-E_X, E_MUR], [E_X, E_MUR], E_H, { c, soubassement: sb, ouv: [{ d: E_X - E_LARG / 2, l: E_LARG, h: E_HAUT }], cadre: "#F6F0E2" });
-  mur(L, [-E_X, 6.6], [-E_X, E_MUR], E_H, { c, soubassement: sb }); mur(L, [E_X, E_MUR], [E_X, 6.6], E_H, { c, soubassement: sb }); mur(L, [E_X, 6.6], [-E_X, 6.6], E_H, { c, soubassement: sb });
-  bx(L, [0, E_H + 0.1, 2.2], [2 * E_X, 0.2, 9.2], "#F2EBDB", "platre", undefined, null, undefined, "plafond");
+  const L = liste(), XD = matin ? 5.2 : E_X, c = matin ? "#7DB0BA" : BLEU, sb = { h: 1.2, c: BLEU2, k: "bois" as Fam };
+  sol(L, (XD - E_X) / 2, 2.2, E_X + XD, 9.2, "#A8703C", "parquet");
+  mur(L, [-E_X, E_MUR], [XD, E_MUR], E_H, { c, soubassement: sb, ouv: [{ d: E_X - E_LARG / 2, l: E_LARG, h: E_HAUT }], cadre: "#F6F0E2" });
+  mur(L, [-E_X, 6.6], [-E_X, E_MUR], E_H, { c, soubassement: sb }); mur(L, [XD, E_MUR], [XD, 6.6], E_H, { c, soubassement: sb }); mur(L, [XD, 6.6], [-E_X, 6.6], E_H, { c, soubassement: sb });
+  bx(L, [(XD - E_X) / 2, E_H + 0.1, 2.2], [E_X + XD, 0.2, 9.2], "#F2EBDB", "platre", undefined, null, undefined, "plafond");
   tapis(L, [0.1, 0, -1.35], [1.8, 1.05], "#7A5636", "#A87E4E");
   // patères : le ciré jaune et la casquette de papa, l'écharpe et le manteau de Lou, bottes
-  bx(L, [E_X - 0.24, 2.85, -0.6], [0.1, 0.22, 2.4], "#7A5232", "bois", undefined, null, undefined, F); for (let i = 0; i < 4; i++) sp(L, [E_X - 0.34, 2.83, -1.5 + i * 0.6], [0.12, 0.12, 0.12], "#D8B44A", "metal");
-  bx(L, [E_X - 0.4, 2.02, -1.45], [0.32, 1.5, 0.74], "#F2C22E", "cuir", undefined, null, undefined, "~cire"); for (const z of [-1.94, -0.96]) bx(L, [E_X - 0.4, 2.1, z], [0.28, 1.0, 0.26], "#E4B424", "cuir", [0.05, 0, 0], null, undefined, F); sp(L, [E_X - 0.44, 3.0, -1.45], [0.56, 0.3, 0.6], "#F2C22E", "cuir");
-  bx(L, [E_X - 0.4, 2.2, 0.25], [0.26, 1.15, 0.6], "#D8573A", "tissu", undefined, null, undefined, "~manteau"); bx(L, [E_X - 0.36, 2.25, -0.3], [0.13, 1.3, 0.24], "#F4EBD6", "laine", undefined, null, undefined, F);
-  for (const z of [-1.7, -1.32]) { bx(L, [E_X - 0.6, 0.08, z], [0.66, 0.14, 0.28], "#E4B424", "cuir", undefined, null, undefined, F); bx(L, [E_X - 0.45, 0.42, z], [0.32, 0.62, 0.28], "#F2C22E", "cuir", undefined, null, undefined, F); }
-  for (const z of [0.1, 0.42]) { bx(L, [E_X - 0.6, 0.07, z], [0.46, 0.12, 0.2], "#C8402E", "cuir", undefined, null, undefined, F); bx(L, [E_X - 0.48, 0.28, z], [0.22, 0.36, 0.2], "#D8573A", "cuir", undefined, null, undefined, F); }
+  bx(L, [XD - 0.24, 2.85, -0.6], [0.1, 0.22, 2.4], "#7A5232", "bois", undefined, null, undefined, F); for (let i = 0; i < 4; i++) sp(L, [XD - 0.34, 2.83, -1.5 + i * 0.6], [0.12, 0.12, 0.12], "#D8B44A", "metal");
+  bx(L, [XD - 0.4, 2.02, -1.45], [0.32, 1.5, 0.74], "#F2C22E", "cuir", undefined, null, undefined, "~cire"); for (const z of [-1.94, -0.96]) bx(L, [XD - 0.4, 2.1, z], [0.28, 1.0, 0.26], "#E4B424", "cuir", [0.05, 0, 0], null, undefined, F); sp(L, [XD - 0.44, 3.0, -1.45], [0.56, 0.3, 0.6], "#F2C22E", "cuir");
+  bx(L, [XD - 0.4, 2.2, 0.25], [0.26, 1.15, 0.6], "#D8573A", "tissu", undefined, null, undefined, "~manteau"); bx(L, [XD - 0.36, 2.25, -0.3], [0.13, 1.3, 0.24], "#F4EBD6", "laine", undefined, null, undefined, F);
+  for (const z of [-1.7, -1.32]) { bx(L, [XD - 0.6, 0.08, z], [0.66, 0.14, 0.28], "#E4B424", "cuir", undefined, null, undefined, F); bx(L, [XD - 0.45, 0.42, z], [0.32, 0.62, 0.28], "#F2C22E", "cuir", undefined, null, undefined, F); }
+  for (const z of [0.1, 0.42]) { bx(L, [XD - 0.6, 0.07, z], [0.46, 0.12, 0.2], "#C8402E", "cuir", undefined, null, undefined, F); bx(L, [XD - 0.48, 0.28, z], [0.22, 0.36, 0.2], "#D8573A", "cuir", undefined, null, undefined, F); }
   // console, lampe allumée, photo, bol à clés, radiateur
   commode(L, repere([-E_X + 0.46, 0, 0.2], PI / 2), [1.7, 1.12, 0.62], "#8A5E36", 2);
   cy(L, [-E_X + 0.5, 1.32, 0.72], [0.18, 0.36, 0.18], "#E8DCC4", "lisse", undefined, null, undefined, F); cy(L, [-E_X + 0.5, 1.72, 0.72], [0.56, 0.46, 0.56], "#FFD9A0", "lum", undefined, null, matin ? 0.8 : 1.35, F);
@@ -157,7 +157,7 @@ function entree(matin: boolean): ListeO {
   plantePot(L, [-1.95, 0, 2.3], 1.9, 0, "#C86A3E", 4);
   tube(L, [0, E_H, 0.8], [0, 4.0, 0.8], 0.04, "#2A2A2A"); sp(L, [0, 3.86, 0.8], [0.6, 0.42, 0.6], "#FFE8BE", "lum", undefined, null, matin ? 0.9 : 1.1);
   // l'escalier, derrière nous
-  for (let i = 0; i < 7; i++) bx(L, [E_X - 0.7, 0.17 + i * 0.34, 2.6 + i * 0.46], [1.35, 0.34, 0.48], "#9A6A3A", "bois", undefined, null, undefined, "marche");
+  for (let i = 0; i < 7; i++) bx(L, [XD - 0.7, 0.17 + i * 0.34, 2.6 + i * 0.46], [1.35, 0.34, 0.48], "#9A6A3A", "bois", undefined, null, undefined, "marche");
   fenetre(L, [-0.9, 2.7, 6.42], PI, 1.7, 1.9, { dehors: matin ? "#FFE2B0" : "#33457E", lum: matin ? 1.3 : 0.9, rideau: "#D8573A" });
   // dehors
   const amb: Amb = matin ? "jour" : "nuit";

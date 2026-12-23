@@ -142,7 +142,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       if (k > 0.02) {
         bx(L, [x, 0.52, 1.95], [0.5, 0.08, 0.5], "#F2ECE0", "tissu", [0, 0.1, 0], null, undefined, false); bx(L, [x, 0.53, 1.1], [0.46, 0.1, 0.4], "#7A8AA8", "tissu", [0, -0.1, 0], null, undefined, false);
         const g = patate(d, T)[0], pa = g.q.g[1], K = monde(P_TIROIR, RY_TIROIR, EC, [pa[0], pa[1] - 0.1, pa[2] + 0.06]); if (T > e.sortCravate - 0.12) cravate(L, null, K, { e: 0.8, l: 0.72, sol: 0.52, bal: [0.05, 0.12 * Math.sin((T - e.sortCravate) * 5) * Math.exp(-(T - e.sortCravate) * 1.2)] }); else cravate(L, tr(null, [x + 0.2, 0.58, 1.5], [0, -PI / 2, 0]), [0, 0, 0], { e: 0.8, l: 0.6, plaque: PI / 2, bal: [0, 0] });
-        lueur(L, cam, [x, 0.75, 1.55], 2.4, "255,206,110", 0.6 * k); poussiere(L, T, { c: [x, 1.2, 1.55], s: [0.9, 1.3, 1.3] }, 46, "#FFE29A", 1.7);
+        lueur(L, cam, [x + 0.15, 0.42, 1.5], 1.9, "255,206,110", 0.3 * k); poussiere(L, T, { c: [x, 1.2, 1.55], s: [0.9, 1.3, 1.3] }, 46, "#FFE29A", 1.3);
       }
       if (pl === "revenu") poussiere(L, T, { c: [0.3, 1.6, 2.6], s: [3, 2.6, 3] }, 40, "#B8CCF2", 0.9); else poussiere(L, T, { c: [0.3, 1.6, 2.6], s: [3, 2.6, 3] }, 30, "#FFE0A0", 1.1); break;
     }

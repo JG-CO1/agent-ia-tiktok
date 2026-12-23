@@ -28,7 +28,7 @@ function reflet(L: ListeO, d: Donnees, T: number, cam: Cam): void {
 /** La mouche se pose, perd l'adhérence, patine en rond et glisse jusqu'à l'oreille. */
 function laMouche(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), a = de(d, T, "dede"); if (!a || T < e.mouche - 0.2) return; const sq = a.sq as SqP, u = borne((T - e.mouche) / (e.tombe - e.mouche));
-  const ou = (w: number): V3 => { const r = 0.12 + 0.62 * w * w, an = -1.1 + 8.6 * w ** 1.25; return vers(surCrane(sq, 0.1 + r * Math.sin(an) * 1.05, 0.92 - 0.55 * w + 0.42 * r * Math.cos(an), 0.012), cam.pos, 0.2); };
+  const ou = (w: number): V3 => { const r = 0.06 + 0.16 * w, an = -1.1 + 9.4 * w ** 1.2, g = k01(w, 0.6, 1); return vers(surCrane(sq, -0.3 + 0.55 * w + 0.85 * g * g + r * Math.sin(an) * 1.3, 1.12 - 0.72 * g ** 1.6 + 0.5 * r * Math.cos(an), 0.012), cam.pos, 0.2); };
   for (let i = 0; i < 26; i++) { const w = u - 0.012 * i; if (w > 0 && u < 1) sp(L, ou(w), [0.026, 0.026, 0.026], "#FFFFFF", "lum", undefined, null, 0.95 * (1 - i / 26)); }
   const q = ou(u), v = T - e.tombe, p: V3 = v > 0 ? [q[0] + 0.5 * v, q[1] + 0.35 * v - 5 * v * v, q[2] + 0.2 * v] : q; mouche(L, tr(face(p, cam), [0, 0, 0], [0.7, T * 16 * Math.sin(PI * Math.min(1, u * 1.1)) * 0.5, 0.35 * Math.sin(T * 31)], 1.75), T);
 }
@@ -48,13 +48,13 @@ export const DEF: DefMonde<Donnees> = {
       poussiere(L, T, { c: [0, 2.4, 1.6], s: [5, 3.4, 4] }, 18, "#FFE8B0", 0.8); return L;
     }
     // la machine : toujours là, sauf dans la vague où elle roule avec le comptoir
-    const tremble = p === "s2p1" ? 0.5 * fen(T, e.faux, e.faux + 0.1, e.faux + 1.2, e.faux + 1.7) : p === "s2p3" ? 0.4 * fen(T, e.vrai, e.vrai + 0.05, e.vrai + 0.3, e.vrai + 0.5) : p === "s8p1" && T < e.boum ? 1.7 * k01(T, e.tremble, e.boum - 0.25) ** 1.5 : 0;
-    const v: 0 | 1 | 2 = p === "s2p1" ? (T > e.faux && (T - e.faux) % 0.5 < 0.36 ? 2 : 0) : p === "s2p2" ? (T < e.c("s2p2") + 1.2 ? 2 : 0) : p === "s2p3" ? (T > e.vrai ? 1 : 0) : p === "s3p3" ? 2 : p === "s4p1" || p === "s4p2" || p === "s4p3" ? 1 : p === "s7p5" ? (T > e.larme + 0.45 ? 1 : 0) : p === "s8p1" ? (T > e.boum || (T > e.tremble && Math.sin(T * (18 + 22 * k01(T, e.tremble, e.boum))) > -0.1) ? 1 : 0) : 0;
+    const tremble = p === "s2p1" ? 0.5 * fen(T, e.faux, e.faux + 0.1, e.faux + 1.2, e.faux + 1.7) : p === "s2p3" ? 0.4 * fen(T, e.vrai, e.vrai + 0.05, e.vrai + 0.3, e.vrai + 0.5) : p === "s8p1" && T < e.boum - 0.2 ? 1.7 * k01(T, e.tremble, e.boum - 0.25) ** 1.5 : 0;
+    const v: 0 | 1 | 2 = p === "s2p1" ? (T > e.faux ? 2 : 0) : p === "s2p2" ? (T < e.c("s2p2") + 1.2 ? 2 : 0) : p === "s2p3" ? (T > e.vrai ? 1 : 0) : p === "s3p3" ? 2 : p === "s4p1" || p === "s4p2" || p === "s4p3" ? 1 : p === "s7p5" ? (T > e.larme + 0.45 ? 1 : 0) : p === "s8p1" ? (T > e.boum || (T > e.tremble && T < e.boum - 0.2 && Math.sin(T * (18 + 22 * k01(T, e.tremble, e.boum))) > -0.1) ? 1 : 0) : 0;
     const n = p < "s2p3" && p[0] === "s" && !p.startsWith("s1") ? "000 214" : p === "s4p1" || p === "s4p2" || p === "s4p3" ? String(214 + Math.floor(785 * k01(T, e.c("s4p1") + 1.4, e.c("s4p2") + 0.6))).padStart(6, "0").replace(/^(...)/, "$1 ") : p === "s8p1" ? `${100 + Math.floor((T * 6131) % 899)} ${100 + Math.floor((T * 9377) % 899)}` : "000 215";
     if (ou === "boutique") machine(L, tr(null, MACHINE), { v, T, n, tremble, sans: p === "s3p3" });
     if (ou === "boutique" && v === 2) halo(L, [MACHINE[0] + 0.3, H_C + 1.4, 0.05], cam, 0.75, 0.35 + 0.3 * Math.sin(T * 18));
     if (ou === "boutique" && v === 1) halo(L, [MACHINE[0] - 0.3, H_C + 1.4, 0.05], cam, 0.75, 0.55);
-    if (ou !== "vague" && p !== "s1p2") poussiere(L, T, { c: [0.3, 2.6, 1.6], s: [7, 3.4, 6] }, 26, "#FFEBC0", 0.85);
+    if (ou !== "vague" && p !== "s1p2") poussiere(L, T, { c: [0.3, 2.6, cam.pos[2] < 0 ? 4.4 : 0.2], s: [7, 3.4, cam.pos[2] < 0 ? 5 : 4] }, 26, "#FFEBC0", 0.85);
     if (ou === "boutique" && p !== "s4p3") for (const s of [0, 1.7]) vapeur(L, [-3.4 + 0.3 * s, 2.0, -3.1], T + s, cam.pos, { n: 3, h: 0.8, r: 0.3, force: 0.16 });
     if (p === "s1p1" || p === "s1p2") reflet(L, d, T, cam);
     if (p === "s1p2") laMouche(L, d, T, cam);
@@ -64,7 +64,7 @@ export const DEF: DefMonde<Donnees> = {
       if (T > e.vrai) eclats(L, T, e.vrai, [MACHINE[0] - 0.3, H_C + 1.45, 0], { n: 16, v: 1.7, c: ["#6AFF8A", "#FFFFFF", "#B8FFC8"], k: "lum", e: 0.05, sol: H_C, plat: false });
       const w = borne((T - e.donne + 0.42) / 0.42); if (T < e.donne && w > 0) baguette(L, tr(null, [mel(-2.4, 0.36, w), mel(1.9, 1.82, w) + 0.7 * Math.sin(PI * w), mel(-0.6, 0.82, w)], [0, PI / 2 + 0.4 * (1 - w), 0.1 + 9 * (1 - w)]), 3);
     }
-    if (p === "s2p4" && T > e.mite) { const u = T - e.mite; mite(L, [0.02 - 0.44 * Math.min(1, u * 2.2) + 0.05 * Math.sin(u * 11), 1.42 + 0.95 * u, 0.86], T, 0.8); }
+    if (p === "s2p4" && T > e.mite) { const u = T - e.mite; mite(L, [0.02 - 0.42 * Math.min(1, u * 3.4) + 0.05 * Math.sin(u * 11), 1.42 + 0.95 * u, 0.86], T, 0.8); }
     if (p === "s3p2" && T > e.degonde) { eclats(L, T, e.degonde, [2.75, 3.1, 7.75], { n: 12, v: 1.6, c: ["#C8A040", "#A83A4A"], k: "metal", e: 0.08 }); for (const s of [0, 1]) vapeur(L, [3.4 + 0.5 * s, 0.1, 7.6], (T - e.degonde) * 1.2, cam.pos, { n: 3, h: 0.7, r: 0.6, force: 0.3 * Math.exp(-(T - e.degonde) / 0.5) }); }
     if (p === "s3p3") { const q = pieceA(d, T); if (T > e.piece - 0.04) piece(L, tr(null, q.p, [0, 0, q.tour], 1), 0.08); }
     if (p === "s4p2") jets(L, d, T, e.pleure, cam); if (p === "s4p3") jets(L, d, T, e.c("s4p3") - 1, cam);
@@ -77,7 +77,7 @@ export const DEF: DefMonde<Donnees> = {
     }
     if (p === "s8p1") {
       const a = de(d, T, "dede"); if (a && T < e.vague) sp(L, [0.22, 0.1, 0.42], [0.05, 0.07, 0.04], "#8AD4FA", "lisse", undefined, a.sq.tete);
-      if (T < e.boum) for (let i = 0; i < 12; i++) { const k = k01(T, e.tremble, e.boum), u = (T * 3 + i / 12) % 1, an = i * 2.4; if (k > 0.2) bx(L, [MACHINE[0] + (0.6 + 0.4 * u) * Math.cos(an), H_C + 0.9 + (0.6 + 0.4 * u) * Math.sin(an), 0.1], [0.16 * k, 0.03, 0.03], "#8AFFA0", "lum", [0, 0, an], null, 1.8 * (1 - u) * k, false); }
+      if (T < e.boum) for (let i = 0; T < e.boum - 0.2 && i < 12; i++) { const k = k01(T, e.tremble, e.boum), u = (T * 3 + i / 12) % 1, an = i * 2.4; if (k > 0.2) bx(L, [MACHINE[0] + (0.6 + 0.4 * u) * Math.cos(an), H_C + 0.9 + (0.6 + 0.4 * u) * Math.sin(an), 0.1], [0.16 * k, 0.03, 0.03], "#8AFFA0", "lum", [0, 0, an], null, 1.8 * (1 - u) * k, false); }
       else { for (const [g, n0, vv] of [[0, 60, 6.5], [200, 50, 4]]) eclats(L, T, e.boum, [MACHINE[0], H_C + 1.05, 0.1], { n: n0, v: vv, g, c: ["#4AFF7A", "#FFFFFF", "#A8FFBC", "#FFE46A"], k: "lum", e: 0.09, sol: -2, plat: false }); halo(L, [MACHINE[0], H_C + 1.05, 0.3], cam, 2.4, 0.95 * Math.exp(-(T - e.boum) / 0.3)); }
     }
     if (ou === "vague") { const M = planche(d, T); comptoir(L, M); machine(L, tr(M, [MACHINE[0] - 0.6 + 0.25, H_C, 0]), { v: 1, T, n: "999 999", tremble: 1.2 }); vague(L, d, T, cam.pos, acteurs(d, T).map((a) => pt(a.sq.tete, [0, 0.45, 0]))); if (p === "s9p1") { const r = radeau(d, T); cartonKevin(L, tr(null, r.p, [0, r.ry, r.rz]), true); } }
@@ -86,7 +86,7 @@ export const DEF: DefMonde<Donnees> = {
       // les derniers pains qui glissent et retombent
       const t0 = e.finVague; for (let i = 0; i < 24; i++) { const g = i * 5.1, u = T - t0 - 1.6 * alea(g), x = -2.6 + 5.2 * alea(g * 3), z = -2.4 + 1.6 * alea(g * 5), y1 = hautTas(x, z); if (u < 0 || Math.abs(x - D9[0]) < 0.75) continue; const y = Math.max(y1 + 0.02, 5 - 7 * u * u), po = y <= y1 + 0.03; pain(L, tr(null, [x, y, z], po ? [0.2, g, 0.1] : [g + u * 6, g, u * 4]), i); }
       if (p === "s9p2" || p === "s9p3") { const a = de(d, T, "dede"); if (a) for (const [q, r, g] of [[[-0.2, 1.52, 0.08], [0.1, 1.2, 0.12], 2]] as Array<[V3, V3, number]>) baguette(L, tr(a.sq.tete, q, r, 0.95), g); }
-      if (p === "s10p1") { const k = k01(T, e.serre, e.serre + 0.35), b = 1 + 0.12 * Math.sin(T * 7), M = face(COEUR, cam); compliment(L, tr(M, [0, 0.02, 0], [0, 0, 0.06 * Math.sin(T * 3)]), 0.17 * k * b, 1.55); halo(L, vers(COEUR, cam.pos, 0.22), cam, 0.62 * k * b, 0.7 * k); for (let i = 0; i < 22; i++) { const u = (alea(i) + T * 0.55) % 1, an = i * 2.4 + T; sp(L, [COEUR[0] + (0.1 + 0.55 * u) * Math.cos(an), COEUR[1] + 0.1 + 0.9 * u, COEUR[2] + 0.05 + 0.2 * Math.sin(an)], [0.026, 0.026, 0.026], "#FFE07A", "lum", undefined, null, 1.8 * Math.sin(PI * u) * k); } }
+      if (p === "s10p1") { const k = k01(T, e.serre, e.serre + 0.35), b = 1 + 0.12 * Math.sin(T * 7), M = face(COEUR, cam); compliment(L, tr(M, [0, 0.02, 0], [0, 0, 0.06 * Math.sin(T * 3)]), 0.23 * k * b, 0.62, "#F21E50"); halo(L, vers(COEUR, cam.pos, -0.3), cam, 0.55 * k * b, 0.22 * k); for (let i = 0; i < 26; i++) { const u = (alea(i) + T * 0.55) % 1, s = i % 2 ? 1 : -1; sp(L, [COEUR[0] + s * (0.12 + 0.42 * Math.min(1, u * 3) + 0.14 * alea(i * 3) + 0.03 * Math.sin(T * 5 + i)), COEUR[1] + 0.02 + 0.95 * u, COEUR[2] + 0.05 + 0.2 * alea(i * 7)], [0.026, 0.026, 0.026], "#FFE07A", "lum", undefined, null, 1.8 * Math.sin(PI * u) * k); } }
     }
     return L;
   },

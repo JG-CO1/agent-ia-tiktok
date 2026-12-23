@@ -1,8 +1,7 @@
 /** Lieu « monde » — décors 2 : la scène de Stockholm, la galerie des médailles, le labo de 1914, le train, le coffre de Bordeaux, la salle du chirurgien. PUR. */
 import { ASSISE, chaise, etagere, fenetre, mur, porte, repere, sol, table } from "../../../atelier/decors";
-import { medailleOr } from "../../commun";
 import { B, C, colonne, lustre, panneau, papiers } from "./decor-a";
-import { PI, alea, bx, encrier, etiquette, liste, livres, nuance, pq, sp, tabouretBois, tr, tube, type Fam, type ListeO, type M4, type V3 } from "./outils";
+import { PI, alea, bx, encrier, etiquette, liste, livres, medailleOr, nuance, pq, sp, tabouretBois, tr, tube, type Fam, type ListeO, type M4, type V3 } from "./outils";
 import { texAnnee, texCampagne, texEtiq, texPlaque, texTableau } from "./toile";
 import { texNom } from "../../toile";
 

@@ -10,6 +10,12 @@ import { jupeLongue } from "../../commun";
 export { F, G, PI, acteur, alea, borne, bx, cy, debout, fen, k01, lisse, liste, mel, nuance, paume, pq, pt, sp, tr, tube };
 export type { ActeurM, Fam, Face, ListeO, M4, Mb, Pose, Style, V3 };
 
+/** Médaille en or laqué (même dessin que `medailleOr` du commun, dont le métal brossé se lit comme du bois en gros plan). */
+export function medailleOr(L: ListeO, M: M4, e = 1): void {
+  cy(L, [0, 0, 0], [0.8 * e, 0.08 * e, 0.8 * e], "#D99A22", "lisse", [PI / 2, 0, 0], M, undefined, false);
+  cy(L, [0, 0, 0.03 * e], [0.66 * e, 0.06 * e, 0.66 * e], "#FFC63A", "lisse", [PI / 2, 0, 0], M, undefined, false);
+  for (let i = 0; i < 4; i++) bx(L, [0, 0, 0.07 * e], [0.42 * e, 0.06 * e, 0.03 * e], "#FFF0B8", "lisse", [0, 0, (i * PI) / 4], M, undefined, false);
+}
 export const EM = 0.97, EP = 1.04;
 export const vers = (a: V3, b: V3) => Math.atan2(b[0] - a[0], b[2] - a[2]);
 export const m3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];

@@ -10,8 +10,8 @@ export TRAVAIL='export TMPDIR=$(mktemp -d /tmp/planche-XXXXXX); RENDER_CONCURREN
 # le cache Webpack grossit sans fin (19 Go en une journée) : on le vide au-delà de 6 Go, il se refait tout seul
 [ "$(du -sm node_modules/.cache/webpack 2>/dev/null | cut -f1 || echo 0)" -gt 6000 ] 2>/dev/null && rm -rf node_modules/.cache/webpack
 libre() { flock -n /tmp/rendu.lock true 2>/dev/null || [ "$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -gt 3500 ]; } # aucun rendu complet en cours, ou assez de mémoire
-# les Shorts passent devant les longues (ils sont livrés d'abord)
-case "${2:-}" in sportif-*|vie-*) PAUSE=5 ;; *) PAUSE=0.4 ;; esac
+# ordre de livraison : ce qui sort en premier interroge le verrou plus souvent (à changer quand un lot est livré)
+case "${2:-}" in chat-cravate|regle-fenetre|humour-garantie|sportif-ali|vie-curie) PAUSE=0.4 ;; *) PAUSE=6 ;; esac
 while :; do
   # code 75 = verrou occupé (flock -E), à ne pas confondre avec un échec du rendu
   flock -n -E 75 /tmp/planche.lock sh -c "$TRAVAIL" _ "$@"; r=$?; [ $r -ne 75 ] && exit $r
