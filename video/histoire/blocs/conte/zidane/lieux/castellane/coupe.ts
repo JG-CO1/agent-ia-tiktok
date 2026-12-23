@@ -30,13 +30,14 @@ export const prise = (d: Donnees, T: number): { i: number; u: number; t0: number
   const a = deb(d, "GES-04"), b = fin(d, "GES-04"), n = PRISES.length, x = Math.min(n - 1e-4, Math.max(0, ((T - a) / (b - a)) * n)), i = Math.floor(x);
   return { i, u: x - i, t0: a + ((b - a) * i) / n };
 };
-export type Ou = "nuit" | "cite" | "chambre" | "mur" | "stage" | "piece" | "quai";
+export type Ou = "nuit" | "cite" | "chambre" | "hall" | "mur" | "stage" | "piece" | "quai";
 export const ouDe = (d: Donnees, T: number): Ou => {
   const s = H.seg(d, T);
   if (s.startsWith("OUV")) return "nuit";
   if (s === "GES-04") return PRISES[prise(d, T).i] === "nuit" ? "nuit" : "cite";
   if (s === "GES-08") return "mur";
   if (s === "BEB-01") return "cite";
+  if (s === "RUE-02") return "hall";
   if (s.startsWith("BEB")) return "chambre";
   if (s.startsWith("STA") || s.startsWith("DRI")) return "stage";
   return s === "SAC-01" ? "piece" : s === "SAC-02" ? "quai" : "cite";
@@ -56,7 +57,7 @@ function calcul(d: Donnees) {
     // coupe
     alu: D("COU-01"), anse: m(122), brille: m(124), tableau: D("COU-02"), leveC: m(133), retiens: m(138), compter: m(142) - 0.1,
     // stage
-    quatorze: m(149), stage: m(155), regarde: m(166) - 0.1, jean: m(169), costaud: m(180) - 0.05, rapide: m(184), dribbler: m(191) - 0.05,
+    quatorze: m(149), stage: m(155), regarde: m(166) - 0.1, sappelle: m(168) - 0.05, jean: m(169), costaud: m(180) - 0.05, rapide: m(184), dribbler: m(191) - 0.05,
     // les six : le quatrième passe entre « Trois » et « Cinq »
     six: [m(193) - 0.02, m(194), m(195), (m(195) + m(196)) / 2 + 0.03, m(196) + 0.06, m(197)] as const,
     fin6: D("DRI-04"), crayon: D("DRI-04") + 0.3, phrase: m(204), ballon: m(208),

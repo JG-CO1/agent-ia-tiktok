@@ -7,7 +7,7 @@ import { PI, alea, borne, fen, k01, mel, tr, type V3 } from "../../../fleurs/pos
 import { texScore } from "../../toile";
 import { ballon, but, photos } from "../../commun";
 import { cone, fixe, halo, vie } from "./decor";
-import { C1, C2, TROIS, balle98, coupeReve, coupes98, choc3, filet98, gens98, micro98, ou98, podium, uFin1, uFin2, uOuv, balleCoin } from "./jeu";
+import { C1, C2, TROIS, balle98, coupeReve, coupes98, choc3, mainCarton, microTendu, filet98, gens98, ou98, podium, uFin1, uFin2, uOuv, balleCoin } from "./jeu";
 import { K, dist3 } from "./outils";
 import { ballonFilet, confettis, ecranGeant, gerbe, haloFront, haloPied, public98, rampes, vague, type SpecPublic, type Vue } from "./stade";
 import { texGrandEcran } from "./toile";
@@ -25,7 +25,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "ruelle") return { ...ECLAIRAGES.nuit, envI: 0.3, hemi: ["#7A88C8", "#5A4638", 0.72], soleil: { dir: [0.45, 0.8, 0.75], c: "#C8D0FF", i: 0.95, ombre: 0.55 }, appoint: ["#FFD9B0", 0.2], lampes: [{ p: [1, 5.0, -4.2], c: "#FFC878", i: 34, dd: 18 }, { p: [9.2, 5.0, 5.4], c: "#FFC878", i: 30, dd: 16 }, { p: [-5, 2.6, -6.0], c: "#FFB868", i: 9, dd: 9 }, { p: [2.2, 4.6, 6.4], c: "#FFE0B8", i: 16, dd: 14 }] };
   if (ou === "rue98") return avec(ECLAIRAGES.jour, [0.45, 0.85, 0.7], { i: 2.4 });
   if (ou === "rue98nuit") return { ...ECLAIRAGES.nuit, envI: 0.3, hemi: ["#8498E0", "#6A5648", 0.85], soleil: { dir: [0.3, 0.8, 0.8], c: "#D0DCFF", i: 1.1, ombre: 0.5 }, appoint: ["#FFE0C0", 0.2], lampes: [{ p: [4, 5, -9], c: "#FFC878", i: 34, dd: 20 }, { p: [-4, 5, 3], c: "#FFC878", i: 34, dd: 20 }, { p: [0, 5, -3], c: "#8AB8FF", i: 24, dd: 18 }] };
-  if (ou === "tunnel") return { ...SOIR, envI: 0.34, hemi: ["#C0D0FF", "#6A7288", 0.85], soleil: { dir: [0.35, 0.6, 0.9], c: "#FFF4E2", i: T < c(105) ? 1.5 : 2.0, ombre: 0.5 }, lampes: [{ p: [0, 3.6, -5.2], c: "#E8F0FF", i: 9, dd: 12 }, { p: [0, 3.6, -9.6], c: "#D8E6FF", i: 9, dd: 12 }], appoint: ["#FFF2E4", 0.2] };
+  if (ou === "tunnel") return { ...SOIR, envI: 0.34, hemi: ["#C0D0FF", "#6A7288", 0.85], soleil: { dir: [0.35, 0.6, 0.9], c: "#FFF4E2", i: T < c(105) ? 1.4 : 1.55, ombre: 0.5 }, lampes: [{ p: [0, 3.6, -5.2], c: "#E8F0FF", i: 5, dd: 12 }, { p: [0, 3.6, -9.6], c: "#D8E6FF", i: 8, dd: 12 }], appoint: ["#FFF2E4", 0.2] };
   if (ou === "scene") return { ...ECLAIRAGES.interieurNuit, envI: 0.3, hemi: ["#A8A0E0", "#5A3A3A", 0.7], soleil: { dir: [0.3, 0.8, 0.75], c: "#FFF0D8", i: 1.7, ombre: 0.6 }, appoint: ["#FFE8D0", 0.18], lampes: [{ p: [-2.2, 5.4, -2.6], c: "#FFD890", i: 22, dd: 12 }] };
   if (ou === "jour") return avec(ECLAIRAGES.jour, T < c(87) ? [0.4, 0.85, 0.7] : [-0.4, 0.7, 0.75], { i: 2.4 });
   if (ou === "euro") return avec(SOIR, [0.35, 0.85, 0.65]);
@@ -88,7 +88,7 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   if (!STADES.has(ou)) {
     vie(L, T, cam, ou);
     if (ou === "tunnel" && z && T >= c(179)) haloFront(L, z.sq, k01(T, w(180) - 0.15, w(180) + 0.25));
-    if (ou === "tunnel" && T >= c(172) && T < c(179)) micro98(L, tr(null, [0.04, 1.62, -6.0], [0, 0, 0]), "#2E6AC8");
+    if (ou === "tunnel" && T >= c(172) && T < c(179)) { const o1 = 0.02 * Math.sin(T * 3); microTendu(L, [-1.9, 1.15, -4.5], [-0.66, 1.66 + o1, -6.05], "#3E5A5A", "#E4B48E", "#E8B83A"); microTendu(L, [1.9, 1.05, -4.55], [0.68, 1.6 - o1, -6.0], "#5A4A3A", "#A06A44", "#D8323A"); microTendu(L, [0.35, 0.35, -4.5], [0.06, 1.36 + o1, -5.95], "#2E3A5A", "#F0C8A4", "#2E6AC8"); }
     if (ou === "scene") photos(L, T, { c: [0, 1.6, 8], s: [18, 1.4, 3] }, 7);
     if (ou === "rue98nuit") confettis(L, T, c(216) - 4, [0, 4.5, -2], [12, 9, 14], 170);
   } else {
@@ -109,6 +109,7 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
     if (T >= c(194) && T < c(204)) { const h = choc3(d); if (T > h.t) gerbe(L, T - h.t, [TROIS.net.x, TROIS.net.y, 41.9], [0, 0.4, -0.3], 1.1, 90, 50); }
     // l'herbe qui vole sous la frappe du corner
     if (T >= c(140) && T < c(144)) { const u = uFin1(d, T); if (u > 0 && u < 0.6) for (let i = 0; i < 14; i++) { const v = 1 + 2 * alea(i * 3), y = 0.05 + v * u - 5 * u * u; if (y > 0) bx(L, [C1.coin[0] + (0.4 + alea(i)) * v * u, y, C1.coin[2] + (alea(i * 5) - 0.6) * v * u], [0.05, 0.05, 0.1], i % 2 ? "#5EA84E" : "#6E4A30", "sans", [u * 8 + i, i, 0], null, undefined, false); } }
+    if (T >= c(105) && T < c(113)) mainCarton(L, d, T);
     if (tri && T >= c(40)) confettis(L, T, c(40) - 3, [0, 4.5, -7], [15, 9, 7], 150, ["#16161A", "#F6F4EE"]);
     if (ou === "stade" && T >= c(201)) confettis(L, T, T < c(204) ? c(201) : c(204) - 5, T < c(204) ? [0, 14, -30] : [0, 5, -6], T < c(204) ? [40, 22, 40] : [17, 11, 11], T < c(204) ? 220 : 210);
     if (ou === "euro" && T >= c(268)) confettis(L, T, c(268) - 5, [0, 5, -6], [17, 11, 11], 200, ["#2448B0", "#F6F4EE", "#D8323A", "#E8ECF2"]);
@@ -122,8 +123,8 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   coupes98(L, d, T);
   const b = balle98(d, T); if (b && dist3(b.p, cam.pos) > 0.5) ballon(L, b.p, b.rot);
   // rien de minuscule collé à l'objectif
-  L.s = L.s.filter((x) => { const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.3) return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 1.1 && e / l < 0.03; });
-  L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > 1.0; });
+  L.s = L.s.filter((x) => { const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.3 || x.k === "laine") return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 1.1 && e / l < 0.03; });
+  L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > (x.k === "sans" ? 2.4 : 0.9); });
   void cone; void borne;
   return L;
 }

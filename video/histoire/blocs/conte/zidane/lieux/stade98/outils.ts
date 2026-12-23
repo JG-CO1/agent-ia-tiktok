@@ -42,7 +42,7 @@ export type Tete = { p: V3; ry: number; pose: Pose; /** centre du ballon au cont
  * `P` = pieds au sol sous le point de contact, `elan` = départ de la course (point au sol), `h` = hauteur du saut. Tout est fonction du temps de jeu `u`.
  */
 export function monteTete(u: number, t0: number, P: V3, ry: number, h: number, ech: number, elan: [number, number] | null, derive = 1.2, v = 4.4): Tete {
-  const d = 2 * Math.sqrt((2 * h) / 26), a = t0 - d / 2, dir: V3 = [Math.sin(ry), 0, Math.cos(ry)], k = borne(u - t0, -d / 2, d / 2) * derive;
+  const d = 2 * Math.sqrt((2 * h) / 26), a = t0 - d / 2, dir: V3 = [Math.sin(ry), 0, Math.cos(ry)], x = borne(u - t0, -d / 2, d / 2), k = (x > 0 ? 0.3 * x : x) * derive;
   const s = saut(u, t0, P, ry, h, ech), p: V3 = [s.p[0] + dir[0] * k, s.p[1], s.p[2] + dir[2] * k];
   if (elan && u < a - 0.24) {
     const but: [number, number] = [P[0] - (dir[0] * derive * d) / 2, P[2] - (dir[2] * derive * d) / 2], l = Math.hypot(but[0] - elan[0], but[1] - elan[1]);

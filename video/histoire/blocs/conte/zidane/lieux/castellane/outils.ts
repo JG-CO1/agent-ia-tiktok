@@ -39,6 +39,14 @@ export function sur(q: Piste, s: number): { x: number; z: number; ry: number } {
 }
 /** Distance le long d'une piste où passe le plus près le point (x, z). */
 export function abscisse(q: Piste, x: number, z: number): number { let m = 1e9, r = 0; for (let i = 0; i < q.s.length; i++) { const e = Math.hypot(q.x[i] - x, q.z[i] - z); if (e < m) { m = e; r = q.s[i]; } } return r; }
+/** Distance le long d'une piste qui avance toujours vers +z, à la cote `z` (prolongée aux deux bouts). */
+export function sZ(q: Piste, z: number): number { let i = 1; const n = q.z.length - 1; while (i < n && q.z[i] < z) i++; return q.s[i - 1] + ((q.s[i] - q.s[i - 1]) * (z - q.z[i - 1])) / Math.max(1e-6, q.z[i] - q.z[i - 1]); }
+/** Semelle posée sur le ballon (centre `b`, rayon `r`), l'autre pied planté. */
+export function surBallon(p: V3, ry: number, ech: number, pose: Pose, cote: "g" | "d", b: V3, r: number, k = 1): Pose {
+  const q = plante(p, ry, ech, pose), sq = squelette(p, ry, q, ech), P = cote === "g" ? q.jg : q.jd, sol = [p[0] + Math.cos(ry) * 0.23 * ech * (cote === "g" ? 1 : -1), p[1], p[2] - Math.sin(ry) * 0.23 * ech * (cote === "g" ? 1 : -1)] as V3;
+  void P; const C: V3 = [mel(sol[0], b[0], k), mel(sol[1], b[1] + r - 0.01, k) + 0.12 * Math.sin(PI * k), mel(sol[2], b[2], k)], J = jambeVers(sq, cote, C);
+  return cote === "g" ? { ...q, jg: J, pg: -0.12 * k } : { ...q, jd: J, pd: -0.12 * k };
+}
 /** Cap lissé (moyenne sur ± e). */
 export const cap = (q: Piste, s: number, e = 0.6): number => { const a = sur(q, s - e), b = sur(q, s + e); return Math.atan2(b.x - a.x, b.z - a.z); };
 /** Course : chaque pied reste VRAIMENT posé pendant l'appui, puis repasse devant, talon haut. `s` = distance parcourue, `v` = vitesse (u/s). */
@@ -69,9 +77,9 @@ export function tient(T: number, id: string, style: Style, face: Face, p: V3, ry
   return acteur(id, p, ry, e, mains(p, ry, e, q, o), style, face, { ouv: o.ouv ?? 0, figurant: o.figurant, plus: o.plus, posture: o.posture, etat: { touche: o.touche, enLair: o.enLair } });
 }
 /** Assis par terre, jambes devant, mains posées derrière. */
-export function parTerre(T: number, g = 0): Pose { const r = 0.02 * Math.sin(T * 2 + g); return { y: -0.72, torse: -0.24 + r, tete: [0, 0.16, 0], jg: [-1.5, 0.2, 0.1], jd: [-1.36, 0.16, 0.5], pg: -1.0, pd: -0.7, bg: [0.55, 0.42, -0.15], bd: [0.55, 0.42, -0.15] }; }
+export function parTerre(T: number, g = 0): Pose { const r = 0.02 * Math.sin(T * 2 + g); return { y: -0.68, torse: -0.24 + r, tete: [0, 0.16, 0], jg: [-1.56, 0.2, 0.08], jd: [-1.8, 0.16, 0.6], pg: -1.0, pd: -0.8, bg: [0.55, 0.42, -0.15], bd: [0.55, 0.42, -0.15] }; }
 /** Tacle glissé : une jambe tendue, l'autre pliée, buste en arrière. */
-export const TACLE: Pose = { y: -0.7, torse: -0.5, tete: [0, 0.35, 0], jg: [-1.62, 0.02, 0.05], jd: [-0.95, 0.25, 1.75], pg: -0.9, pd: 0.4, bg: [0.7, 0.7, -0.2], bd: [-0.3, 1.1, -0.4] };
+export const TACLE: Pose = { y: -0.67, torse: -0.5, tete: [0, 0.35, 0], jg: [-1.6, 0.02, 0.04], jd: [-2.0, 0.34, 1.5], pg: -0.9, pd: 0.2, bg: [0.7, 0.7, -0.2], bd: [-0.3, 1.1, -0.4] };
 /** Défenseur prêt : jambes fléchies, bras écartés. */
 export const pret = (T: number, g = 0): Pose => ({ ...debout(T, g), y: -0.16 + 0.03 * Math.sin(T * 9 + g), torse: 0.28, tete: [0, 0.12, 0], bg: [-0.35, 0.65, -0.7], bd: [-0.35, 0.65, -0.7] });
 /** Petit saut de joie répété : hauteur, flexion, en l'air. */
@@ -81,10 +89,10 @@ export function sautille(T: number, k: number, h = 0.4, per = 0.6): { y: number;
   return { y: 0, plie: 0.17 * Math.sin((PI * (u - v)) / (1 - v)), enLair: false };
 }
 /** Gosse qui saute de joie, bras en l'air. */
-export function joie(T: number, id: string, style: Style, p: V3, ry: number, e: number, g: number, o: { h?: number; regard?: V3; figurant?: boolean; bras?: 0 | 1 | 2; touche?: string[] } = {}): ActeurM {
+export function joie(T: number, id: string, style: Style, p: V3, ry: number, e: number, g: number, o: { h?: number; regard?: V3; figurant?: boolean; bras?: -1 | 0 | 1 | 2; touche?: string[] } = {}): ActeurM {
   const s = sautille(T, alea(g) * 0.6, o.h ?? 0.4, 0.52 + 0.12 * alea(g * 3)), r = 0.12 * Math.sin(T * 8 + g), q: V3 = [p[0], p[1] + s.y * e, p[2]];
   const up: Mb = [-2.75 + r, 0.32, -0.2], bas: Mb = [-0.9 + r, 0.5, -1.5], b = o.bras ?? 2;
-  const pose: Pose = { ...debout(T, g), y: -0.02 - s.plie, torse: 0.02, tete: o.regard ? regarde(p, ry, e, o.regard) : [0, -0.12, 0], bg: b ? up : bas, bd: b === 2 ? up : bas, ...(s.enLair ? { jg: [-0.25, 0.1, 0.7], jd: [0.05, 0.1, 0.55], pg: 0.5, pd: 0.5 } : {}) };
+  const pose: Pose = { ...debout(T, g), y: -0.02 - s.plie, torse: 0.02, tete: o.regard ? regarde(p, ry, e, o.regard) : [0, -0.12, 0], bg: b > 0 ? up : bas, bd: b === 2 || b < 0 ? up : bas, ...(s.enLair ? { jg: [-0.25, 0.1, 0.7], jd: [0.05, 0.1, 0.55], pg: 0.5, pd: 0.5 } : {}) };
   return acteur(id, q, ry, e, s.enLair ? pose : plante(q, ry, e, pose), style, F("joie", "haut", "rire", [0, 0], ["joues"]), { ouv: 1 + (Math.sin(T * 11 + g) > 0 ? 1 : 0), figurant: o.figurant, etat: { enLair: s.enLair, touche: o.touche } });
 }
 /** Tourne la tête sans toucher au corps. */

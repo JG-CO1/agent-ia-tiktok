@@ -1,0 +1,483 @@
+{
+ "titre": "Cette année, le sapin de Noël… c'est MOI 🎄😂",
+ "duree_s": 75.35,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 167,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le sapin",
+   "debut_s": 0,
+   "fin_s": 3.97,
+   "texte": "J'te jure que c'est vrai. Cette année, l'sapin… c'est moi.",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "J'te jure que c'est vrai. Cette année, l'sapin… c'est moi.",
+     "debut_s": 0.05,
+     "fin_s": 3.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 2.12,
+     "image": "Kenza-sapin clignote, la famille est en extase"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 2.12,
+     "duree_s": 1.79,
+     "image": "« c'est moi »"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le tirage",
+   "debut_s": 3.97,
+   "fin_s": 12.57,
+   "texte": "Chez moi, on achète pas d'sapin. On tire au sort. Et j'te jure, mamie, elle triche. Et c'est… Kenza ! Encore !",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Chez moi, on achète pas d'sapin. On tire au sort. Et j'te jure, mamie, elle triche.",
+     "debut_s": 3.97,
+     "fin_s": 9.42
+    },
+    {
+     "qui": "mamie",
+     "texte": "Et c'est… Kenza ! Encore !",
+     "debut_s": 9.38,
+     "fin_s": 12.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.91,
+     "duree_s": 2.9,
+     "image": "le cercle de famille autour du chapeau"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 6.81,
+     "duree_s": 2.51,
+     "image": "tous les papiers disent KENZA ; mamie, innocente"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 9.32,
+     "duree_s": 2.18,
+     "image": "« Et c'est… KENZA ! »"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 11.5,
+     "duree_s": 1.01,
+     "image": "« Encore ! » : trois ans de photos"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Tu clignotes",
+   "debut_s": 12.57,
+   "fin_s": 21.04,
+   "texte": "Alors. Tu bouges pas. Tu parles pas. Et tu clignotes. J'clignote COMMENT ?! Ah. OK.",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Alors. Tu bouges pas. Tu parles pas. Et tu clignotes.",
+     "debut_s": 12.57,
+     "fin_s": 16.92
+    },
+    {
+     "qui": "kenza",
+     "texte": "J'clignote COMMENT ?!",
+     "debut_s": 16.83,
+     "fin_s": 18.61
+    },
+    {
+     "qui": "kenza",
+     "texte": "Ah. OK.",
+     "debut_s": 19.2,
+     "fin_s": 20.98
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 12.51,
+     "duree_s": 3.01,
+     "image": "mamie passe Kenza en revue"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 15.52,
+     "duree_s": 1.26,
+     "image": "« Et tu clignotes » : la fiche"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 16.77,
+     "duree_s": 2.37,
+     "image": "« J'clignote COMMENT ?! » : la prise"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 19.14,
+     "duree_s": 1.83,
+     "image": "« Ah. OK. » : elle cligne avec la guirlande"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le chat",
+   "debut_s": 21.04,
+   "fin_s": 26.27,
+   "texte": "Au bout d'cinq minutes, l'chat, il m'grimpe dessus. Wesh ! Descends, gros ! Tu griffes !",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Au bout d'cinq minutes, l'chat, il m'grimpe dessus. Wesh ! Descends, gros ! Tu griffes !",
+     "debut_s": 21.04,
+     "fin_s": 26.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 20.98,
+     "duree_s": 2.64,
+     "image": "le chat vise le sapin, bondit, grimpe"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 23.62,
+     "duree_s": 2.6,
+     "image": "« Descends, gros ! » : il a pris la place de l'étoile"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "L'arrosoir",
+   "debut_s": 26.27,
+   "fin_s": 30.29,
+   "texte": "Ouvre la bouche. Pourquoi ? Faut arroser l'sapin.",
+   "repliques": [
+    {
+     "qui": "yanis",
+     "texte": "Ouvre la bouche.",
+     "debut_s": 26.27,
+     "fin_s": 27.47
+    },
+    {
+     "qui": "kenza",
+     "texte": "Pourquoi ?",
+     "debut_s": 27.52,
+     "fin_s": 28.57
+    },
+    {
+     "qui": "yanis",
+     "texte": "Faut arroser l'sapin.",
+     "debut_s": 28.48,
+     "fin_s": 30.12
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 26.21,
+     "duree_s": 2.21,
+     "image": "Yanis, son tabouret, son arrosoir"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 28.42,
+     "duree_s": 1.81,
+     "image": "joues gonflées… et petit jet"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Les cadeaux",
+   "debut_s": 30.29,
+   "fin_s": 41.72,
+   "texte": "Après, ils ont posé les cadeaux à mes pieds. Y'en avait plein, le sang ! Y'en a un pour moi ? T'es l'sapin. Les sapins, ça a pas d'cadeau. C'est chaud…",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Après, ils ont posé les cadeaux à mes pieds. Y'en avait plein, le sang !",
+     "debut_s": 30.29,
+     "fin_s": 35.08
+    },
+    {
+     "qui": "kenza",
+     "texte": "Y'en a un pour moi ?",
+     "debut_s": 35.04,
+     "fin_s": 36.24
+    },
+    {
+     "qui": "yanis",
+     "texte": "T'es l'sapin. Les sapins, ça a pas d'cadeau.",
+     "debut_s": 36.43,
+     "fin_s": 39.75
+    },
+    {
+     "qui": "kenza",
+     "texte": "C'est chaud…",
+     "debut_s": 39.76,
+     "fin_s": 41.32
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 30.23,
+     "duree_s": 2.5,
+     "image": "les cadeaux tombent à ses pieds"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 32.73,
+     "duree_s": 3.64,
+     "image": "toutes les étiquettes… puis elle, pleine d'espoir"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 36.37,
+     "duree_s": 3.33,
+     "image": "« T'es l'sapin » : le chat, lui, a son cadeau"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 39.7,
+     "duree_s": 1.96,
+     "image": "« C'est chaud… » : une ampoule meurt"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Elle penche",
+   "debut_s": 41.72,
+   "fin_s": 46.33,
+   "texte": "Elle penche, non ? On coupe un peu, en bas ? TU TOUCHES PAS À MES PIEDS !",
+   "repliques": [
+    {
+     "qui": "tonton",
+     "texte": "Elle penche, non ? On coupe un peu, en bas ?",
+     "debut_s": 41.72,
+     "fin_s": 44.46
+    },
+    {
+     "qui": "kenza",
+     "texte": "TU TOUCHES PAS À MES PIEDS !",
+     "debut_s": 44.37,
+     "fin_s": 46.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 41.66,
+     "duree_s": 2.65,
+     "image": "tonton cligne d'un œil, puis sort la scie"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 44.31,
+     "duree_s": 1.95,
+     "image": "les deux pieds sur le bord du pot"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Le nez",
+   "debut_s": 46.33,
+   "fin_s": 57.47,
+   "texte": "Minuit moins une. Tout l'monde me regarde. C'est beau. Et là… j'ai l'nez qui gratte. Oh non. Oh non non non…",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Minuit moins une. Tout l'monde me regarde. C'est beau. Et là… j'ai l'nez qui gratte.",
+     "debut_s": 46.33,
+     "fin_s": 52.73
+    },
+    {
+     "qui": "kenza",
+     "texte": "Oh non. Oh non non non…",
+     "debut_s": 52.7,
+     "fin_s": 55.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 46.27,
+     "duree_s": 1.39,
+     "image": "minuit moins une"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 47.66,
+     "duree_s": 2.5,
+     "image": "la famille émerveillée, vue par-dessus son épaule"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 50.16,
+     "duree_s": 2.48,
+     "image": "le nez, la queue du chat"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 52.64,
+     "duree_s": 1.47,
+     "image": "« Oh non… » : la famille recule"
+    },
+    {
+     "id": "s8p5",
+     "debut_s": 54.1,
+     "duree_s": 3.3,
+     "image": "l'inspiration, le silence… ATCHOUM !"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Atchoum",
+   "debut_s": 57.47,
+   "fin_s": 62.75,
+   "texte": "Bon. L'année prochaine… on prend un vrai. Ah, parce qu'on PEUT ?!",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Bon. L'année prochaine… on prend un vrai.",
+     "debut_s": 57.47,
+     "fin_s": 61.01
+    },
+    {
+     "qui": "kenza",
+     "texte": "Ah, parce qu'on PEUT ?!",
+     "debut_s": 60.97,
+     "fin_s": 62.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 57.41,
+     "duree_s": 2.28,
+     "image": "mamie, imperturbable"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 59.68,
+     "duree_s": 3.01,
+     "image": "« on prend un vrai » — « Ah, on PEUT ?! »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le 6 janvier",
+   "debut_s": 62.75,
+   "fin_s": 68.05,
+   "texte": "Mais l'pire, frérot, c'est pas Noël. L'pire… c'est l'six janvier.",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Mais l'pire, frérot, c'est pas Noël. L'pire… c'est l'six janvier.",
+     "debut_s": 62.75,
+     "fin_s": 67.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 62.69,
+     "duree_s": 2.61,
+     "image": "« l'pire, frérot »"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 65.3,
+     "duree_s": 2.7,
+     "image": "les feuilles s'envolent : 6 JANVIER… le trottoir"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Le trottoir",
+   "debut_s": 68.05,
+   "fin_s": 71.55,
+   "texte": "Toi aussi ? Tous les ans, gros. Tous les ans.",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Toi aussi ?",
+     "debut_s": 68.05,
+     "fin_s": 69.1
+    },
+    {
+     "qui": "voisin",
+     "texte": "Tous les ans, gros. Tous les ans.",
+     "debut_s": 69.11,
+     "fin_s": 71.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 67.99,
+     "duree_s": 2.12,
+     "image": "le voisin, pareil"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 70.11,
+     "duree_s": 1.38,
+     "image": "toute la rue est bordée de sapins humains"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 71.55,
+   "fin_s": 74.32,
+   "texte": "Et chez toi, c'est qui l'sapin, cette année ?",
+   "repliques": [
+    {
+     "qui": "kenza",
+     "texte": "Et chez toi, c'est qui l'sapin, cette année ?",
+     "debut_s": 71.55,
+     "fin_s": 74.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 71.49,
+     "duree_s": 3.84,
+     "image": "« C'est qui l'sapin, chez toi ? » : une boule tombe"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et chez toi, c'est qui l'sapin, cette année ?"
+}

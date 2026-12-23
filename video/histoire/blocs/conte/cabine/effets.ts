@@ -138,7 +138,7 @@ const loin = (p: V3, c: V3, m: number) => Math.hypot(p[0] - c[0], p[1] - c[1], p
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d), c = e.c(pl), fl = flash(d, T);
   const interieur = ou === "face" || ou === "vitre" || ou === "coupe" || ou === "dos";
-  if (interieur && !["deux", "coucou", "pousse", "syllabes", "cache", "sous"].includes(pl)) poussiere(L, T, { c: [0, 2.0, -0.62], s: [2.3, 2.2, 0.5] }, 16, "#FFF4E0", 0.9);
+  if (interieur && !["deux", "coucou", "rideau", "pousse", "syllabes", "cache", "sous"].includes(pl)) poussiere(L, T, { c: [0, 2.0, -0.62], s: [2.3, 2.2, 0.5] }, 16, "#FFF4E0", 0.9);
   if (pl === "fente") fente(L, "deux", mel(0.5, 1, 1 - (1 - borne((T - 0.02) / 0.85)) ** 2.2));
   if (pl === "deux") fente(L, "deux", 1);
   if (pl === "bande" && T < e.attrape) fente(L, "retourne", mel(0.04, 1, lisse(borne((T - e.sortB) / 1.15))), true);

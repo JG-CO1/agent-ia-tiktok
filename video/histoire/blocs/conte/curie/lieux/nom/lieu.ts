@@ -113,7 +113,7 @@ function stockholm(L: ListeO, T: number, k: KK, cam: Cam3): void {
 function maison(L: ListeO, d: Donnees, T: number, s: Seg, k: KK, cam: Cam3): void {
   const g = s.slice(0, 3);
   if (g === "COM") {
-    lampePetrole(L, [-1.66, 1.18, 0.0], T, 0.3, "#E8D8B0", 0.9); encrier(L, [-0.1, 1.18, 0.15]);
+    lampePetrole(L, [-1.66, 1.18, 0.0], T, 0.22, "#E8D8B0", 0.9); encrier(L, [-0.1, 1.18, 0.15]);
     if (s === "COM-1") { cahier(L, tr(null, [0.62, 1.18, -0.42]), 1, 0.86); tasse(L, [1.5, 1.18, 0.1]); vapeur(L, [1.5, 1.4, 0.1], T, cam.pos, { n: 3, h: 0.6, r: 0.16, force: 0.16 }); }
     else { const p = feuilleComite(d, T); feuille(L, aPlat(p, s === "COM-3" ? 0.0 : 0.06), [0.72, 0.96], texComite(s === "COM-2" ? k01(T, k.ecritP, fin(d, "COM-2") - 0.15) : 1)); cahier(L, tr(null, [1.3, 1.18, 0.32], [0, 0.3, 0]), 0, 0.86); B(L, [-1.28, 1.19, -0.42], [0.6, 0.012, 0.8], "#D4E0EA", "papier", [0, 0.24, 0]); }
     poussiere(L, T, { c: [-2.4, 2.4, -1.6], s: [3, 2.4, 2.6] }, 24);
@@ -182,7 +182,7 @@ function rue(L: ListeO, d: Donnees, T: number, s: Seg, k: KK, cam: Cam3): void {
 
 // ------------------------------------------------------------------ La Sorbonne
 function amphi(L: ListeO, d: Donnees, T: number, s: Seg, cam: Cam3): void {
-  const de = s === "AMP-2" ? 1 : 0; RANGS.forEach((q, i) => { if ((de || s === "AMP-5") && Math.hypot(q.x - cam.pos[0], q.z - cam.pos[2]) < (de ? 2.2 : 1.6)) return; if (s === "AMP-5" && Math.abs(q.x) < 1.7) return; spectateur(L, tr(null, [q.x, q.y + 0.45, q.z + 0.16], [0, PI + 0.12 * Math.sign(q.x) * Math.min(1, Math.abs(q.x) / 5) + (de ? 0.35 * k01(q.z, 12, 3) : 0), 0]), i, T, { femme: i % 9 === 4, chapeau: false, n: 1.12 }); });
+  const de = s === "AMP-2" ? 1 : 0; RANGS.forEach((q, i) => { if ((de || s === "AMP-5") && Math.hypot(q.x - cam.pos[0], q.z - cam.pos[2]) < 2.2) return; if (s === "AMP-5" && Math.abs(q.x) < 1.7) return; spectateur(L, tr(null, [q.x, q.y + 0.45, q.z + 0.16], [0, PI + 0.12 * Math.sign(q.x) * Math.min(1, Math.abs(q.x) / 5) + (de ? 0.35 * k01(q.z, 12, 3) : 0), 0]), i, T, { femme: i % 9 === 4, chapeau: false, n: 1.12 }); });
   // le couloir de lumière, de la porte jusqu'à la chaire
   pq(L, [-4.0, 0.02, -2.4], [2.5, 9.4], texTapisLumiere(), { r: [-PI / 2, 0, PI / 2], alpha: true, brut: 0.5, additif: true });
   poussiere(L, T, { c: [0, 3.2, 0.6], s: [12, 4.4, 5] }, 56, "#FFEFC8", 1.0); rai(L, [8.2, 6.8, -0.1], [2.6, 1.2, -1.2], 1.6, cam.pos, 0.12); void PORTE_AMPHI; void CHAIRE;
@@ -217,12 +217,12 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
       const g = s.slice(0, 3);
       if (s === "BRE-1") return { ...NU, hemi: ["#A8C4D0", "#5A4A48", 0.72], soleil: { dir: [0.2, 0.7, -0.75], c: "#C8D8F0", i: 0.75, ombre: 0.45 }, appoint: ["#FFE0C0", 0.5], lampes: [lampeRadium([TUBE[0], TUBE[1] - 0.05, TUBE[2] + 0.2], T, 1.5), LP([0, 3.6, 0.6], "#FFD0A0", 2.4, 8), LP([-3.4, 2.4, 0.4], "#A8BCF0", 1.8, 7)] };
       if (g === "SEU") return { ...IN, ciel: { ...E.gris.ciel }, envI: 0.4, hemi: ["#D0DCEC", "#8A7C74", 0.82], soleil: { dir: [-0.6, 0.72, 0.6], c: "#E4ECFA", i: 1.15, ombre: 0.5 }, appoint: ["#F4EEEA", 0.36], lampes: [LP([-3.0, 2.9, -2.8], "#C8DAF6", 3, 7), ...(s === "SEU-1" ? [LP([1.9, 2.7, -1.6], "#FFE2C4", 1.4, 4.5)] : [LP(s === "SEU-2" ? [1.68, 2.2, 0.1] : [2.3, 2.7, 0.9], "#FFD0A0", s === "SEU-2" ? 1.3 : 1.1, 5)])] };
-      return { ...IN, hemi: ["#FFECD2", "#A8805A", 0.85], soleil: { dir: [-0.6, 0.75, 0.68], c: "#FFE4BC", i: 1.6, ombre: 0.5 }, appoint: ["#FFECD8", 0.36], lampes: [LP([-3.0, 2.9, -2.8], "#DCE8FF", 2.8, 7), LP(g === "COM" ? [-1.4, 2.0, 0.4] : [1.6, 3.4, 0.6], "#FFC47E", 2.2, 7)] };
+      return { ...IN, hemi: ["#FFECD2", "#A8805A", 0.85], soleil: { dir: [-0.6, 0.75, 0.68], c: "#FFE4BC", i: 1.6, ombre: 0.5 }, appoint: ["#FFECD8", 0.36], lampes: [LP([-3.0, 2.9, -2.8], "#DCE8FF", 2.8, 7), LP(g === "COM" ? [-0.8, 3.3, 1.4] : [1.6, 3.4, 0.6], "#FFC47E", 2.2, 7)] };
     }
     case "chambre": return { ...IN, hemi: ["#FFEAD6", "#B08A70", 0.88], soleil: { dir: [-0.55, 0.75, 0.7], c: "#FFE2B8", i: 1.55, ombre: 0.45 }, appoint: ["#FFECD8", 0.34], lampes: [LP([-3.0, 2.7, -2.6], "#FFE4B4", 2.8, 7), LP([2.6, 3.3, 1.4], "#FFD2A4", 1.8, 7)] };
     case "rue": return { ...E.gris, ciel: { ...E.gris.ciel, zen: "#5A6C84", mil: "#8E9EB2", hor: "#C4CCD4" }, envI: 0.62, hemi: ["#C4D4EA", "#7A7E8C", 1.0], soleil: { dir: [0.35, 0.8, 0.6], c: "#DCE6F6", i: 0.95, ombre: 0.4, zone: s === "RUE-1" ? 22 : 11 }, appoint: ["#F2ECE8", s === "RUE-2" ? 0.42 : 0.24], lampes: s === "RUE-1" || s === "RUE-2" ? [LP([-5.0, 4.4, -3.2], "#FFC878", 5, 10), LP([5.0, 4.4, -9.3], "#FFC878", 5, 10), LP([-5.6, 2.4, -1.0], "#FFC078", 2, 7), LP([5.2, 2.4, -4.6], "#FFC078", 2, 7)] : s === "RUE-5" ? [LP([-5.0, 4.4, -3.2], "#FFC878", 5, 11), LP([4.6, 2.6, 0.4], "#FFC078", 1.6, 8)] : [LP([-5.0, 4.4, -3.2], "#FFC878", 4, 11)] };
     case "couloir": return { ...IN, hemi: ["#FFF2E0", "#A89070", 0.9], soleil: { dir: [-0.35, 0.72, 0.8], c: "#FFEBCC", i: 1.45, ombre: 0.45 }, appoint: ["#FFF0E0", 0.36], lampes: [LP([0, 2.6, 1.0], "#FFD89A", 3, 7), LP([4.6, 3.8, 1.2], "#FFE0AC", 2, 6)] };
-    default: { const seul = s === "AMP-2" ? 0.62 : 0.72; return { ...IN, hemi: ["#FFEED8", "#9A7C60", seul], soleil: { dir: [0.8, 0.72, 0.5], c: "#FFEAC4", i: 1.5, ombre: 0.55, zone: 13 }, appoint: ["#FFEEDC", s === "AMP-5" ? 0.2 : 0.36], lampes: [LP([0.4, 4.6, 0.4], "#FFE4B4", s === "AMP-5" ? 5 : 4, 8), LP([-7.2, 2.4, -2.3], "#FFDCA0", 4, 7), LP([-4, 6.4, 4.4], "#FFDCA8", s === "AMP-5" ? 1.6 : 3.4, 11), LP([4, 6.4, 4.4], "#FFDCA8", s === "AMP-5" ? 1.6 : 3.4, 11)] }; }
+    default: { const seul = s === "AMP-2" ? 0.62 : 0.72; return { ...IN, hemi: ["#FFEED8", "#9A7C60", seul], soleil: { dir: [0.8, 0.72, 0.5], c: "#FFEAC4", i: 1.5, ombre: 0.55, zone: 13 }, appoint: ["#FFEEDC", s === "AMP-5" ? 0.035 : 0.36], lampes: [...(s === "AMP-5" ? [LP([0, 3.7, 2.4], "#FFEEDC", 4.5, 6)] : []), LP([0.4, 4.6, 0.4], "#FFE4B4", s === "AMP-5" ? 5 : 4, 8), LP([-7.2, 2.4, -2.3], "#FFDCA0", 4, 7), LP([-4, 6.4, 4.4], "#FFDCA8", s === "AMP-5" ? 1.6 : 3.4, 11), LP([4, 6.4, 4.4], "#FFDCA8", s === "AMP-5" ? 1.6 : 3.4, 11)] }; }
   }
 }
 const memo = new Map<string, ListeO>();

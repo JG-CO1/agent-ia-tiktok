@@ -173,7 +173,7 @@ function s5(c: Ctx): ActeurM[] {
   }
   const sp0 = dansCarton(0, 0, 0.16), dort = p === "s5p2" ? k01(T, e.dort - 0.1, e.dort + 0.25) : 0, pk = dit(d, T, 4, 14, 18), assis = assisSur(T, 0.2, ECH.kevin, 1), P5: V3 = [sp0[0], Y_TR + 0.07, sp0[2]];
   let po: Pose = croise(P5, RY_C, ECH.kevin, { ...assis, torse: 0.03 + 0.03 * dort * h(T, 1.9), tete: p === "s5p2" ? [-0.12, 0.2 * dort + 0.03 * h(T, 1.9) * dort, 0.24 * dort] : [-0.16, 0.0, 0.06 * h(T, 2)] }, 0.95, T);
-  if (p === "s5p3") { const k = k01(T, e.colle2 - 0.1, e.colle2 + 0.25) * (1 - k01(T, e.colle2 + 1.0, e.colle2 + 1.35)); po = saisir(P5, RY_C, ECH.kevin, po, { d: dansCarton(-0.8, 1.72, 0.78) }, k); }
+  if (p === "s5p3") { const k = k01(T, e.colle2 - 0.1, e.colle2 + 0.25) * (1 - k01(T, e.colle2 + 1.0, e.colle2 + 1.35)); po = saisir(P5, RY_C, ECH.kevin, po, { d: dansCarton(-0.6, 1.72, 0.78) }, k); }
   A.push(gens(c, "kevin", P5, RY_C, po, dort > 0.5 ? F("ferme", "colere", "triste") : F("plisse", "plat", "triste", p === "s5p3" ? [0.0, 0] : [0, 0]), { ouv: pk, posture: "assis", etat: { saisit: ["carton"] }, fixe: true, plus: (L, sq) => { if (p === "s5p3" && T > e.colle2 - 0.12 && T < e.colle2 + 0.24) { const m = main(sq, "d"); note(L, tr(null, [m[0], m[1], m[2] + 0.16], [0, RY_C, 0]), "2/10", 0.85); } } }));
   return A;
 }
@@ -271,7 +271,7 @@ function s9(c: Ctx): ActeurM[] {
 }
 // ------------------------------------------------------------------ Scènes 10 et 11
 /** le compliment qui brille entre ses mains */
-export const COEUR: V3 = [LINA10[0], 1.52, LINA10[2] - 0.66];
+export const COEUR: V3 = [LINA10[0], 1.46, LINA10[2] - 0.66];
 const coiffe = (L: ListeO, sq: SqP, q: V3, r: V3, e = 1.0): void => croissant(L, tr(sq.tete, q, r, e), 4);
 function s10(c: Ctx): ActeurM[] {
   const { d, T, e } = c, pl = dit(d, T, 9, 0, 5), k = k01(T, e.serre - 0.1, e.serre + 0.4), r = k01(T, e.grande + 0.2, e.grande + 0.5), w = 0.02 * h(T, 4); let po: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.03 - 0.04 * k, tete: [0.1 * h(T, 1.8), mel(0.12, -0.08, k), 0.12 * h(T, 1.8)] };

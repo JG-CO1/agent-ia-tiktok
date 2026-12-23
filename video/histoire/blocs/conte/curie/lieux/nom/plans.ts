@@ -34,7 +34,7 @@ const vers = (pos: V3, q: V3, fov: number, sx: number, sy: number, cine: Record<
 export const PLANS: PlanLong[] = [
   // ---------------------------------------------------------------- 1903, la lettre
   pl("LET-1", "1903. Un salon tout doré : six savants de l'Académie écrivent ensemble", (c) => vers([mel(2.7, 1.5, c.p), mel(3.4, 3.0, c.p), mel(6.5, 5.5, c.p)], [0.35, 1.95, -1.0], 50, 0.52, 0.5, NET)),
-  pl("LET-2", "Au ras de la table : les visages penchés, les plumes qui courent", (c) => vers([mel(-2.2, 0.7, c.p), 2.02, 2.5], [mel(-1.6, 0.5, c.p), 1.98, -1.3], 38, 0.5, 0.42, MOYEN)),
+  pl("LET-2", "Au ras de la table : les visages penchés, les plumes qui courent", (c) => vers([mel(-1.05, 0.75, c.p), 2.02, 2.5], [mel(-0.75, 0.55, c.p), 1.98, -1.3], 38, 0.5, 0.42, MOYEN)),
   pl("LET-3", "L'enveloppe pour la Suède : le cachet de la poste tombe", (c) => vers([mel(0.5, 0.15, c.p), mel(3.3, 2.9, c.p), mel(2.9, 2.5, c.p)], [0.12, 0, 0.06], 42, 0.5, 0.5, { ouverture: 0.0005, flou: 0.006 })),
   pl("LET-4", "La plume descend la lettre : la radioactivité, Pierre Curie, Henri Becquerel", (c, T) => { const k = K(N(c)), z = (i: number) => surLettre(0, LETTRE.y[i])[1], u = mel(mel(z(0), z(1), k01(T, k.lignes[1][0] - 0.5, k.lignes[1][0] + 0.2)), z(2), k01(T, k.lignes[2][0] - 0.5, k.lignes[2][0] + 0.2)), q: V3 = [-0.12, 0.05, u]; return vers([-0.5, 2.65 - 0.15 * c.p, u + 1.75], q, 42, 0.5, 0.48, { ouverture: 0.0006, flou: 0.006 }); }),
   // ---------------------------------------------------------------- la ligne vide
@@ -59,7 +59,7 @@ export const PLANS: PlanLong[] = [
   pl("BRE-1", "Tout le monde tend la main vers le tube qui brille", (c) => vers([mel(0.62, 0.3, c.p), mel(2.2, 2.08, c.p), mel(-2.85, -2.55, c.p)], [0, 1.95, 1.0], 50, 0.5, 0.47, { ouverture: 0.0005, flou: 0.006 }, [TUBE[0], TUBE[1], TUBE[2] + 1])),
   pl("BRE-2", "D'un côté les billets, qui montent ; de l'autre la feuille du brevet", (c) => vers([mel(-0.35, 0.2, c.p), mel(2.95, 2.7, c.p), mel(3.7, 3.3, c.p)], [0, 1.72, -0.5], 44, 0.5, 0.52, MOYEN, [0, 2, -1.1])),
   pl("BRE-3", "Ils se regardent, et ils disent non", (c) => vers([mel(0.2, 0.0, c.p), 2.3, mel(1.75, 1.5, c.p)], [0.02, 2.06, -1.4], 40, 0.5, 0.45, GROS)),
-  pl("BRE-4", "Leur méthode, ils la donnent : des mains de partout prennent les feuilles", (c) => vers([mel(-0.5, 0.2, c.p), mel(4.7, 4.5, c.p), mel(3.5, 3.1, c.p)], [0, 1.4, -0.35], 46, 0.5, 0.5, NET)),
+  pl("BRE-4", "Leur méthode, ils la donnent : des mains de partout prennent les feuilles", (c) => vers([mel(-0.5, 0.2, c.p), mel(4.7, 4.5, c.p), mel(3.5, 3.1, c.p)], [0, 1.4, -0.35], 47, 0.5, 0.58, NET)),
   pl("BRE-5", "Trois pièces dans la bourse, un tas de cailloux à payer", (c) => vers([mel(0.55, 0.25, c.p), mel(2.2, 2.05, c.p), mel(2.6, 2.3, c.p)], [0.02, 1.72, -0.8], 44, 0.5, 0.5, MOYEN, [0, 2.1, -1.3])),
   // ---------------------------------------------------------------- Ève
   pl("EVE-1", "1904 : toute la famille autour du berceau", (c) => vers([mel(1.5, 0.9, c.p), mel(2.7, 2.45, c.p), mel(5.2, 4.7, c.p)], [BERCEAU[0] - 0.05, 1.55, BERCEAU[2] - 0.4], 38, 0.52, 0.47, MOYEN)),
@@ -79,5 +79,5 @@ export const PLANS: PlanLong[] = [
   pl("AMP-2", "Elle entre. Seule dans la lumière, devant les gradins combles", (c) => { const t = tete(c); return vers([mel(4.6, 4.2, c.p), mel(2.6, 2.4, c.p), mel(-3.1, -2.9, c.p)], [mel(t[0], -2, 0.15), t[1] - 0.2, t[2] + 1.6], 46, 0.5, 0.45, NET, t); }),
   pl("AMP-3", "Elle pose son cahier là où il avait posé le sien", (c) => { const t = tete(c), q: V3 = m3(t, [CAHIER[0], CAHIER[1] + 0.1, CAHIER[2]], 0.55); return vers([mel(0.75, 0.5, c.p), 2.5, mel(1.15, 0.9, c.p)], q, 44, 0.5, 0.47, MOYEN, m3(t, CAHIER, 0.6)); }),
   pl("AMP-4", "Elle lève la tête, et elle commence", (c) => sur(c, "marie", [mel(-0.75, -0.5, c.p), 2.15, mel(1.0, 0.7, c.p)], 32, 0.5, 0.43, GROS)),
-  pl("AMP-5", "Première femme professeure à la Sorbonne : seule au tableau, au bout de l'allée", (c) => { const t = tete(c), p: V3 = [mel(0.2, 0.0, c.p), mel(3.0, 4.0, c.p), mel(6.2, 9.8, c.p)]; return vers(p, [0, 2.3, t[2]], mel(37, 41, c.p), 0.5, 0.52, { ouverture: 0.0006, flou: 0.0065 }, t); }),
+  pl("AMP-5", "Première femme professeure à la Sorbonne : seule au tableau, au bout de l'allée", (c) => { const t = tete(c), p: V3 = [mel(0.2, 0.0, c.p), mel(3.0, 3.9, c.p), mel(6.2, 9.2, c.p)]; return vers(p, [0, 2.3, t[2]], mel(37, 41, c.p), 0.5, 0.52, { ouverture: 0.0006, flou: 0.0065 }, t); }),
 ];

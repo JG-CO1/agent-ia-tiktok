@@ -54,7 +54,7 @@ export function cuvette(L: ListeO, o: SpecCuvette = {}): void {
       if (k) for (let j = -1; j <= 1; j++) bx(L, [j * p.l(e.o) * 0.3, 16, 0.19], [p.l(e.o) * 0.22, 0.8, 0.05], "#FFDFA0", "lum", undefined, F, 0.5 + 0.5 * alea(i * 3 + j), N);
     });
     // toit : deux couronnes, poutre et rampe de lampes au bord intérieur, haubans
-    for (const [a, c, y] of [[5, 20, 30.2], [20, 36.5, 31.6]] as const) bx(L, [0, 0, 0], [p.l((a + c) / 2) + 0.5, 0.5, c - a + 0.3], nuance(t, a > 6 ? 0.94 : 1), "sans", [0.09, 0, 0], sur(p, (a + c) / 2, y), undefined, N);
+    for (const [a, c, y] of [[5, 20, 30.2], [20, 36.5, 31.6]] as const) bx(L, [0, 0, 0], [p.l(c) + 0.1, 0.5, c - a + 0.3], nuance(t, a > 6 ? 0.94 : 1), "sans", [0.09, 0, 0], sur(p, (a + c) / 2, y), undefined, N);
     bx(L, [0, 0, 0], [p.l(5) + 0.12, 1.3, 0.5], "#9AA4B8", "sans", undefined, sur(p, 5, 29.2), undefined, N);
     for (const s of [-0.3, 0, 0.3]) bx(L, [s * p.l(5), 0, 0], [p.l(5) * 0.2, 0.5, 0.6], "#FFF8E4", "lum", [0.5, 0, 0], sur(p, 4.6, 28.5), 3, N);
     if (i % 2 === 0) { const m = sur(p, 28, 0).elements; cy(L, [m[12], 38, m[14]], [0.5, 14, 0.5], "#C8D0DC", "sans", undefined, null, undefined, N); const q = sur(p, 6, 0).elements; tube(L, [m[12], 44.6, m[14]], [q[12], 30.4, q[14]], 0.12, "#C8D0DC", "sans"); }
@@ -166,11 +166,22 @@ function anneau(L: ListeO, M: M4, a: number, b: number, k: number, plan: "face" 
 export function haloFront(L: ListeO, sq: ActeurM["sq"], k: number): void {
   if (k < 0.03) return;
   const M = tr((sq as Sq).tete, [0, 0.68, 0.425]);
-  anneau(L, M, 0.35, 0.115, k, "face"); L.p.push({ m: tr(M, [0, 0.01, 0.012], undefined, [1.25, 0.62, 1]), tex: texHaloChaud(), additif: true, alpha: true, opac: q5(0.34 * k), brut: 0.8 });
+  anneau(L, M, 0.34, 0.11, k, "face", 0.013); L.p.push({ m: tr(M, [0, 0.01, 0.012], undefined, [1.25, 0.62, 1]), tex: texHaloChaud(), additif: true, alpha: true, opac: q5(0.34 * k), brut: 0.8 });
 }
 /** Halo du PIED GAUCHE : même anneau, autour de la chaussure, et sa lueur. */
 export function haloPied(L: ListeO, sq: ActeurM["sq"], cam: Vue, k: number): void {
   if (k < 0.03) return;
   const M = tr((sq as Sq).piedG, [0, -0.05, 0.07]), e = M.elements, p: V3 = [e[12], e[13], e[14]];
-  anneau(L, M, 0.4, 0.54, k, "sol", 0.02); L.p.push({ m: tr(null, p, [0, Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]), 0], [2.1, 1.2, 1]), tex: texHaloChaud(), additif: true, alpha: true, opac: q5(0.4 * k), brut: 0.8 });
+  anneau(L, M, 0.4, 0.54, k, "sol", 0.016); L.p.push({ m: tr(null, p, [0, Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]), 0], [2.1, 1.2, 1]), tex: texHaloChaud(), additif: true, alpha: true, opac: q5(0.4 * k), brut: 0.8 });
+}
+/** Coupe en tronçons (≤ `max` u) et épaissit (≥ `ep`, sommet inchangé) les boîtes trop longues et trop fines : lignes, bandes de tonte (elles noircissent des pixels quand elles traversent le plan de la caméra). */
+export function tronconne(L: ListeO, max = 6, ep = 0.05): ListeO {
+  const b: ListeO["b"] = [];
+  for (const q of L.b) {
+    const e = q.m.elements, t = [0, 4, 8].map((i) => Math.hypot(e[i], e[i + 1], e[i + 2])), lo = Math.max(...t), fin = Math.min(...t), a = t.indexOf(lo) * 4, f = t.indexOf(fin) * 4;
+    if (fin >= ep || lo / fin < 100) { b.push(q); continue; }
+    const n = Math.max(1, Math.ceil(lo / max)), k = ep / fin, bas = f === 4 ? (ep - fin) / 2 : 0;
+    for (let i = 0; i < n; i++) { const m = q.m.clone(), g = m.elements, u = (i + 0.5) / n - 0.5; for (let j = 0; j < 3; j++) { g[12 + j] = e[12 + j] + e[a + j] * u - (e[f + j] / fin) * bas; g[a + j] = (e[a + j] / n) * (1 + 0.004 / (lo / n)); g[f + j] = e[f + j] * k; } b.push({ ...q, m }); }
+  }
+  L.b = b; return L;
 }

@@ -5,7 +5,7 @@ import { memoLieu } from "../../../atelier/Scene";
 import { texHalo, texHaloChaud } from "../../../atelier/toile";
 import { PI, alea, tr, type M4, type V3 } from "../../../fleurs/poses";
 import { but, pelouse } from "../../commun";
-import { cuvette, type Vue } from "./stade";
+import { cuvette, type Vue, tronconne } from "./stade";
 import { HABITS, PEAUX, texAffiche, texArdoise, texEnseigne, texFaisceau, texHorloge, texPublic, texTele } from "./toile";
 
 const N = false as const;
@@ -43,7 +43,7 @@ function cote(L: ListeO): void {
   for (let i = 0; i < 9; i++) sp(L, [-80 + i * 20, b - 4, -98], [34, 22 + 14 * alea(i * 3), 20], i % 2 ? "#7A92A4" : "#6E869A", "sans");
 }
 // ------------------------------------------------------------------ Turin : le centre d'entraînement (mur de briques, deux affiches, terrain)
-export const AFF = { g: [-1.95, 2.95, -5.62] as V3, d: [1.95, 2.95, -5.62] as V3 };
+export const AFF = { g: [-2.75, 3.05, -5.62] as V3, d: [2.75, 3.05, -5.62] as V3 };
 function centre(L: ListeO): void {
   bx(L, [0, -0.15, 16], [90, 0.3, 74], "#549642", "herbe", undefined, null, undefined, "sol"); for (let i = 0; i < 9; i++) bande(L, -40, 40, 2 + i * 6, 3, "#5EA24A", 0.004);
   bande(L, -20, 20, -3.4, 4.4, "#C8B088", 0.012);
@@ -57,7 +57,7 @@ function centre(L: ListeO): void {
   for (let i = 0; i < 7; i++) { cy(L, [3 + i * 1.7, 0.2, 6 + (i % 2) * 0.5], [0.42, 0.4, 0.42], "#F28A2A", "lisse", undefined, null, undefined, N); cy(L, [3 + i * 1.7, 0.44, 6 + (i % 2) * 0.5], [0.2, 0.2, 0.2], "#F6F4EE", "lisse", undefined, null, undefined, N); }
 }
 // ------------------------------------------------------------------ La placette, la nuit
-export const RUELLE = { lampe: [1.0, 0, -5.4] as V3, porte: [-4.95, 0, -7] as V3, horloge: [-0.4, 5.6, -6.55] as V3 };
+export const RUELLE = { lampe: [1.0, 0, -5.4] as V3, porte: [-4.95, 0, -7] as V3, horloge: [-2.15, 5.7, -6.55] as V3 };
 const LAMPES_R: V3[] = [[1.0, 5.25, -4.35], [9.35, 5.25, 5.4]];
 function ruelle(L: ListeO): void {
   bx(L, [0, -0.15, 3], [44, 0.3, 40], "#8A8076", "pave", undefined, null, undefined, "sol");
@@ -68,7 +68,7 @@ function ruelle(L: ListeO): void {
   bx(L, [-5.6, 2, -9.45], [8.4, 3.6, 0.06], "#FFC878", "lum", undefined, null, 0.85, N);
   for (const x of [-8.0, -2.7]) { bx(L, [x, 1.0, -8.7], [1.1, 0.1, 0.9], "#F6F0E4", "tissu", undefined, null, undefined, N); bx(L, [x, 0.5, -8.7], [0.2, 0.9, 0.2], "#6A4A2A", "bois", undefined, null, undefined, N); cy(L, [x - 0.2, 1.2, -8.7], [0.12, 0.3, 0.12], "#3E7A4A", "verre", undefined, null, undefined, N); for (const s of [-1, 1]) buste(L, [x + s * 0.85, 0.4, -8.8], -s * 1.1, 40 + x * 3 + s, 0, 0, 0.85, 0.9, ["#5A6A8A", "#A85A4A", "#E8DCC0"]); }
   for (let i = 0; i < 9; i++) { bx(L, [-9.4 + i * 0.96, 3.95, -6.25], [0.98, 0.07, 1.6], i % 2 ? "#F4EEDC" : "#B8323A", "tissu", [0.42, 0, 0], null, undefined, N); bx(L, [-9.4 + i * 0.96, 3.52, -5.53], [0.98, 0.3, 0.06], i % 2 ? "#F4EEDC" : "#B8323A", "tissu", undefined, null, undefined, N); }
-  pq(L, [-5.6, 5.3, -6.82], [5.4, 1.16], texEnseigne("RISTORANTE", "#3A2018", "#FFE0A0"), { brut: 1.1 });
+  pq(L, [-6.3, 5.4, -6.82], [5.4, 1.16], texEnseigne("RISTORANTE", "#3A2018", "#FFE0A0"), { brut: 1.1 });
   bx(L, [-2.6, 0.75, -5.6], [0.9, 1.4, 0.1], "#6A4A2A", "bois", [-0.16, 0.3, 0], null, undefined, "ardoise"); pq(L, [-2.585, 0.8, -5.53], [0.76, 1.1], texArdoise(), { r: [-0.16, 0.3, 0] });
   table(L, repere([-9.0, 0, -4.6]), [1.3, 1.1, 1.0], "#E8DCC0"); chaise(L, repere([-9.0, 0, -3.4], PI), 0.5, "#7A4A2A"); cy(L, [-9.2, 1.24, -4.6], [0.1, 0.26, 0.1], "#8A1E2A", "verre", undefined, null, undefined, N);
   // l'immeuble d'à côté, les deux maisons de profil, la rue au fond
@@ -131,7 +131,7 @@ const FIXES = memoLieu((ou) => {
     pelouse(L); but(L, 0, -40, -1);
     cuvette(L, ou === "vide" ? { sieges: "#2E4E92", bandes: ["#5A6A8E", "#7A8AAE"], lumBande: 0.2, beton: "#9AA4BC" } : ou === "jour" ? { bandes: ["#16161A", "#F2F0EA"], lumBande: 0.6, beton: "#A8A8AA" } : ou === "euro" ? { bandes: ["#E87A2A", "#2E6AC8", "#F2F0EA"], beton: "#8E96AA" } : { exterieur: true });
   }
-  return L;
+  return tronconne(L);
 });
 export const fixe = (ou: string): ListeO => FIXES(ou);
 

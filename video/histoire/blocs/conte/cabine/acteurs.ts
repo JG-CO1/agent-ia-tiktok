@@ -78,9 +78,9 @@ export function bande(L: ListeO, M: M4, k: Bande): void {
 export type Tenue = { M: M4; e: number; k: Bande; mains: { g?: V3; d?: V3 } };
 const surBande = (M: M4, x: number, y: number, z: number): V3 => pt(M, [x, y, z]);
 /** La bande dans la main de Léo : à côté de son visage, face imprimée tournée vers nous (`f` 0 = dos blanc, 1 = photos). */
-export function tenueVisage(T: number, f: number, k: Bande, e = 0.74): Tenue {
-  const M = tr(null, [0.62 + 0.004 * Math.sin(T * 1.9), 2.3 + 0.006 * Math.sin(T * 2.3), 0.62], [-0.04, PI * (1 - lisse(f)) - 0.12, -0.05], e);
-  return { M, e, k, mains: { g: surBande(M, 0.02, -H_BANDE - 0.03, -0.02) } };
+export function tenueVisage(T: number, f: number, k: Bande, e = 0.74, y = 2.3): Tenue {
+  const M = tr(null, [0.62 + 0.004 * Math.sin(T * 1.9), y + 0.006 * Math.sin(T * 2.3), 0.62], [-0.04, PI * (1 - lisse(f)) - 0.12, -0.05], e);
+  return { M, e, k, mains: { g: surBande(M, 0.02, -H_BANDE - 0.13, -0.02) } };
 }
 /** La bande tenue devant lui, photos vers son visage. `h` : hauteur du bord haut. */
 export function tenueLecture(T: number, h: number, k: Bande, pen = 0.42, z = 0.84, e = 0.66): Tenue {
@@ -196,7 +196,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "euros": {
       // vu depuis la machine : la pièce, le monnayeur, et son visage derrière
       const k = k01(T, e.piece, e.piece + 0.32), re = k01(T, e.piece + 0.42, e.piece + 0.75), M = MONNAIE;
-      const cible: V3 = [M[0] - 0.02, mel(M[1] + 0.38 - 0.1 * k, M[1] + 0.42, re), M[2] - 0.05 - 0.1 * re];
+      const cible: V3 = [M[0] - 0.03, mel(M[1] + 0.27 - 0.03 * k, M[1] + 0.42, re), M[2] - 0.2 - 0.02 * re];
       return [leo(S0, 0, saisir(S0, 0, EJ, assis(T, 0, { torse: 0.1, tete: [mel(-0.3, 0.02, re), 0.06 - 0.06 * re, 0.05] }), { d: cible, g: [0.3, 0.95, 0.4] }), F("normal", re > 0.5 ? "haut" : "doux", re > 0.5 ? "sourire" : "pince", [mel(-0.8, 0, re), mel(0.3, 0, re)], ["joues"]), T, { posture: "assis", non: true, etat: { saisit: ["monnayeur", "tabouret"] } })];
     }
     case "flash1": case "coucou": {
@@ -233,7 +233,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
         enzo(pe, -0.1, pz, fe, Tf, { non: true, plus: (L) => feuilleObjet(L, q.M, SYL[n], q.l), etat: { apparait: ap, saisit: ["tabouret"], touche: ["leo"] } })];
     }
     case "retourne": {
-      const q = tenueVisage(T, 1, "retourne", 0.78), g = k01(T, e.ose + 0.25, e.ose + 0.75);
+      const q = tenueVisage(T, 1, "retourne", 0.78, 2.44), g = k01(T, e.ose + 0.25, e.ose + 0.75);
       return [leo(S0, 0, saisir(S0, 0, EJ, assis(T, 0, { torse: 0.08, tete: [0.0 - 0.05 * g, 0.02, -0.03 + 0.006 * Math.sin(T * 31)] }), q.mains), F("grand", "inquiet", "force", [-0.9 * g, 0], ["sueur"]), T, { posture: "assis", non: true, plus: tient(q), etat: { saisit: ["tabouret"] } })];
     }
     case "rideau": {

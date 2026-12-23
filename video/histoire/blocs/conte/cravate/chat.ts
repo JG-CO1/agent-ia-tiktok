@@ -113,9 +113,9 @@ function tronc(B: V3, C: V3): { M: M4; l: number } {
   return { M: new THREE.Matrix4().makeBasis(Va, Vb, Vc).setPosition((B[0] + C[0]) / 2, (B[1] + C[1]) / 2, (B[2] + C[2]) / 2), l };
 }
 /** Cravate bleue à pois : nœud en `K`, chaîne qui pend (balancée), pointe ; `sol` = hauteur où elle traîne ; `M` = repère. `l` = longueur. */
-export function cravate(L: ListeO, M: M4 | null, K: V3, o: { bal?: [number, number]; l?: number; e?: number; sol?: number; T?: number; plaque?: number } = {}): V3[] {
+export function cravate(L: ListeO, M: M4 | null, K: V3, o: { bal?: [number, number]; l?: number; e?: number; sol?: number; T?: number; plaque?: number; avant?: boolean } = {}): V3[] {
   const e = o.e ?? 1, n = 5, l = ((o.l ?? 0.74) * e) / n, W = [0.115, 0.15, 0.185, 0.215, 0.235].map((x) => x * e), [bz, bxx] = o.bal ?? [0, 0], P: V3[] = [[K[0], K[1] - 0.04 * e, K[2] + 0.02 * e]];
-  for (let i = 0; i < n; i++) { const a = P[i], k = (i + 1) / n, az = bz * k + (o.plaque ?? 0), ax = bxx * k; let q: V3 = [a[0] + Math.sin(ax) * l, a[1] - Math.cos(az) * Math.cos(ax) * l, a[2] + Math.sin(az) * l]; if (o.sol !== undefined && q[1] < o.sol + 0.03) q = [q[0], o.sol + 0.03, q[2] - Math.sqrt(Math.max(0, l * l - (a[1] - o.sol - 0.03) ** 2)) * 0.9]; P.push(q); }
+  for (let i = 0; i < n; i++) { const a = P[i], k = (i + 1) / n, az = bz * k + (o.plaque ?? 0), ax = bxx * k; let q: V3 = [a[0] + Math.sin(ax) * l, a[1] - Math.cos(az) * Math.cos(ax) * l, a[2] + Math.sin(az) * l]; if (o.sol !== undefined && q[1] < o.sol + 0.03) q = [q[0], o.sol + 0.03, q[2] + (o.avant ? 1 : -1) * Math.sqrt(Math.max(0, l * l - (a[1] - o.sol - 0.03) ** 2)) * 0.9]; P.push(q); }
   const pois = (R: M4, w: number, h: number, g: number, z: number) => { const nx = w > 0.17 * e ? 3 : 2; for (let y = 0; y < 2; y++) for (let x = 0; x < nx - (y % 2 && nx > 2 ? 1 : 0); x++) { const u = nx - (y % 2 && nx > 2 ? 1 : 0); sp(L, [((x - (u - 1) / 2) * w * 0.86) / nx + (nx === 2 ? (y + g) % 2 ? 0.018 : -0.018 : 0) * e, (y ? 0.25 : -0.25) * h, z], [0.04 * e, 0.04 * e, 0.016 * e], "#FFFFFF", "mat", undefined, R); } };
   for (let i = 0; i < n; i++) {
     const a = P[i], b = P[i + 1];

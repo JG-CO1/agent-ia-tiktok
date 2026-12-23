@@ -80,7 +80,7 @@ export function cite(L: ListeO, nuit: boolean): void {
   for (const s of [-1, 1]) { W(0, s * 7.7, 23, 0.12); W(s * 11.5, 0, 0.12, 15.4); } W(0, 0, 0.12, 15.4); for (let i = 0; i < 26; i++) { const a = (i / 26) * 2 * PI; if (i % 5 !== 3) bx(L, [2.6 * Math.sin(a), 0.008, 2.6 * Math.cos(a)], [0.6, 0.016, 0.1], "#E4DECE", "mat", [0, a, 0], null, undefined, false); }
   // les façades
   immeuble(L, tr(null, [BARRE.x0 + (BARRE.nx * CELL.l) / 2, 0, BARRE.z]), BARRE.nx, BARRE.ny, { c: "#E6D4B2", nuit, g: 1, fin: true, hall: 5 });
-  immeuble(L, tr(null, [27, 0, -27]), 4, 10, { c: "#DCC8A8", nuit, g: 5 });
+  immeuble(L, tr(null, [34, 0, -25], [0, -0.22, 0]), 4, 10, { c: "#DCC8A8", nuit, g: 5 });
   immeuble(L, tr(null, [-33, 0, 10], [0, PI / 2, 0]), 6, 6, { c: "#D8CDB8", nuit, g: 9 });
   immeuble(L, tr(null, [36, 0, 16], [0, -PI / 2, 0]), 6, 5, { c: "#E4D0AC", nuit, g: 13 });
   immeuble(L, tr(null, [-10, 0, 40], [0, PI, 0]), 6, 4, { c: "#DCC8A8", nuit, g: 17 });
@@ -88,12 +88,12 @@ export function cite(L: ListeO, nuit: boolean): void {
   for (let i = 0; i < 5; i++) { const x = -12 + i * 5; bx(L, [x, 0.75, 11.4], [4.9, 1.5, 0.5], ["#D8A25A", "#6E9AB4", "#E8DCC4", "#C8705A", "#7FA07A"][i], "platre", undefined, null, undefined, "muret"); bx(L, [x, 1.55, 11.4], [5, 0.14, 0.66], "#D8CDB8", "beton", undefined, null, undefined, false); }
   pq(L, [-2, 0.78, 11.14], [4.6, 1.2], texFrise(), { r: [0, PI, 0], rug: 0.95 });
   banc(L, tr(null, [-14.6, 0, -1], [0, PI / 2, 0]), 2.8); banc(L, tr(null, [-14.6, 0, 4.4], [0, PI / 2, 0]), 2.8);
-  pin(L, [15.6, 0, 5.4], 9, 0, 1); pin(L, [-17.8, 0, 8.6], 8, 0, 3); pin(L, [13.4, 0, 14.8], 8.4, 0, 5); arbre(L, [-6, 0, 16], 6.4, 0, { g: 2, c: "#6E9A56" }); arbre(L, [4.6, 0, 17], 5.6, 0, { g: 4, c: "#5E8E4A" }); pin(L, [11.8, 0, -17], 9.4, 0, 7);
+  pin(L, [15.6, 0, 5.4], 9, 0, 1); pin(L, [-17.8, 0, 8.6], 8, 0, 3); pin(L, [13.4, 0, 14.8], 8.4, 0, 5); arbre(L, [-6, 0, 16], 6.4, 0, { g: 2, c: "#6E9A56" }); arbre(L, [4.6, 0, 17], 5.6, 0, { g: 4, c: "#5E8E4A" }); pin(L, [23.6, 0, -15], 8.4, 0, 7);
   lampadaire(L, [13.6, 0, -6.6], -PI / 2, nuit ? 1 : 0); lampadaire(L, [-13.6, 0, 9.6], PI / 2, nuit ? 1 : 0);
   touffes(L, 0, -9.4, 22, 0.8, 34, 0, "#8A9A54"); touffes(L, 14.6, 0, 2, 12, 26, 0, "#8A9A54", 0, 40); touffes(L, -4, 13.4, 24, 2, 40, 0, "#7E9450", 0, 80);
-  voiture(L, tr(null, [-19.4, 0, -4.4], [0, 0.04, 0]), "#C8504A"); voiture(L, tr(null, [18.8, 0, -8.6], [0, PI / 2 + 0.05, 0]), "#5E92B4"); voiture(L, tr(null, [20.6, 0, 8.6], [0, 0.1, 0]), "#E8C86A");
+  voiture(L, tr(null, [-19.4, 0, -4.4], [0, 0.04, 0]), "#C8504A"); voiture(L, tr(null, [21.4, 0, -9.4], [0, PI / 2 + 0.05, 0]), "#5E92B4"); voiture(L, tr(null, [20.6, 0, 8.6], [0, 0.1, 0]), "#E8C86A");
   // vélo appuyé, cageots, ballons crevés, tuyau, bassine
-  velo(L, poseVelo([12.7, 0, 1.6], 0.1, -0.13), { bequille: true }, true);
+  velo(L, poseVelo([12.9, 0, 5.4], 0.1, -0.13), { bequille: true }, true);
   for (const [x, y, z, r] of [[-11.2, 0.22, -9.6, 0.1], [-10.2, 0.22, -9.8, -0.2], [-10.7, 0.66, -9.7, 0.3]] as const) cageot(L, tr(null, [x, y - 0.22, z], [0, r, 0]));
   cy(L, [-7.6, 0.2, -10.4], [1.1, 0.4, 1.1], "#5E9AC8", "tole", undefined, null, undefined, "bassine");
 }
@@ -128,7 +128,7 @@ export function goeland(L: ListeO, p: V3, cap: number, T: number, g = 0, e = 1):
 /** La grosse Lune, au bout du regard `de` → `par`. */
 export function lune(L: ListeO, de: V3, par: V3, k = 9, r = 46): void {
   const d: V3 = [par[0] - de[0], par[1] - de[1], par[2] - de[2]], p: V3 = [de[0] + d[0] * k, de[1] + d[1] * k, de[2] + d[2] * k];
-  pq(L, p, [r, r], texLune(), { r: [-Math.atan2(d[1], Math.hypot(d[0], d[2])), Math.atan2(-d[0], -d[2]), 0], alpha: true, brut: 1.25 });
+  L.p.push({ m: tr(null, p, [Math.atan2(d[1], Math.hypot(d[0], d[2])), Math.atan2(-d[0], -d[2]), 0], [r, r, 1], "YXZ"), tex: texLune(), alpha: true, brut: 1.25 });
 }
 
 // ------------------------------------------------------------------ Le mur aux ombres

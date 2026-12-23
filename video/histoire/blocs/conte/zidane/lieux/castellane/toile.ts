@@ -32,16 +32,19 @@ export const texTableau = (k = 1): THREE.CanvasTexture => texture(`cas-tab|${Mat
   const etoile = (x: number, y: number, r: number, u: number, g: number) => { const P: Array<[number, number]> = Array.from({ length: 6 }, (_, i) => { const a = -Math.PI / 2 + (i * 4 * Math.PI) / 5; return [x + r * Math.cos(a), y + r * Math.sin(a)]; }); const n = Math.max(1, Math.round(u * 5)); if (u > 0.05) craie(c, P.slice(0, n + 1), 9, "#FFD968", g); };
   etoile(400, 690, 42, 1, 61); etoile(880, 690, 42, k, 71);
 });
-/** Schéma du geste à la craie, posé au sol, fond transparent. `k` 0..10 : avancement de la flèche. */
+/** La boucle du geste, en pixels du canevas 1024 × 768 : un tour sur soi, puis la fuite. */
+const TRACE: Array<[number, number]> = [...arc(520, 400, 165, 150, Math.PI, Math.PI * 2.95, 40), ...Array.from({ length: 16 }, (_, i) => [365 + (i + 1) * 31, 420 - 170 * Math.sin((i + 1) * 0.12) - i * 6] as [number, number])];
+/** Pointe de la craie à l'avancement `u` 0..1, en fractions de la plaque (−0,5..0,5 ; y vers le haut). */
+export function pointeSchema(u: number): [number, number] { const x = Math.min(TRACE.length - 1.001, Math.max(0, u * TRACE.length - 1)), i = Math.floor(x), f = x - i, a = TRACE[i], b = TRACE[i + 1]; return [(a[0] + (b[0] - a[0]) * f) / 1024 - 0.5, 0.5 - (a[1] + (b[1] - a[1]) * f) / 768]; }
+/** Schéma du geste à la craie, posé au sol, fond transparent. `k` 0..20 : avancement de la flèche. */
 export const texSchema = (k: number): THREE.CanvasTexture => texture(`cas-sch|${k}`, 1024, 768, (c) => {
   c.clearRect(0, 0, 1024, 768);
   const semelle = (x: number, y: number, a: number, coul: string, g: number) => { const P = [...arc(0, -36, 24, 34, Math.PI, 2 * Math.PI, 10), ...arc(0, 40, 19, 24, 0, Math.PI, 8), [-24, -36] as [number, number]].map(([u, v]) => [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)] as [number, number]); craie(c, P, 8, coul, g); };
   semelle(270, 560, 0.1, "#F4F2EA", 1); semelle(370, 590, -0.1, "#F4F2EA", 2);
   craie(c, arc(320, 400, 44, 44, 0, 6.5, 20), 10, "#FFFFFF", 5); craie(c, arc(320, 400, 16, 16, 0, 6.5, 12), 8, "#FFFFFF", 6);
   // la boucle : le tour sur soi, puis la fuite du ballon
-  const Q: Array<[number, number]> = [...arc(520, 400, 165, 150, Math.PI, Math.PI * 2.95, 40), ...Array.from({ length: 16 }, (_, i) => [365 + (i + 1) * 31, 420 - 170 * Math.sin((i + 1) * 0.12) - i * 6] as [number, number])];
-  const n = Math.round((Q.length * Math.min(10, k)) / 10); if (n > 1) craie(c, Q.slice(0, n), 13, "#FFD23A", 9);
-  if (k >= 10) { const [x, y] = Q[Q.length - 1]; craie(c, [[x - 52, y + 2], [x + 6, y - 8], [x - 22, y + 48]], 13, "#FFD23A", 15); }
+  const Q = TRACE, n = Math.round((Q.length * Math.min(20, k)) / 20); if (n > 1) craie(c, Q.slice(0, n), 13, "#FFD23A", 9);
+  if (k >= 20) { const [x, y] = Q[Q.length - 1]; craie(c, [[x - 52, y + 2], [x + 6, y - 8], [x - 22, y + 48]], 13, "#FFD23A", 15); }
   semelle(700, 560, 0.5, "#A8E0FF", 21); semelle(790, 610, 0.3, "#A8E0FF", 22);
 });
 /** Frises géométriques peintes : losanges, triangles, chevrons (poterie et tapis). */

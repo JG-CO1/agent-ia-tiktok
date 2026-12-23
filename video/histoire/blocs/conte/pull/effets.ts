@@ -74,7 +74,7 @@ function spirale(L: ListeO, d: Donnees, T: number, cam: Cam, tetes: V3[]): void 
     let a: V3 | null = null;
     for (let j = 0; j <= n * vu; j++) {
       const u = j / n, an = ph + s * (tour * (0.8 + 0.4 * alea(i)) + u * tours * 2 * PI), r = r0 * (0.72 + 0.42 * Math.sin(u * PI)) + 0.1 * Math.sin(u * 9 + T * 1.6 + i), p: V3 = [c[0] + Math.cos(an) * r, y0 + u * h + 0.06 * Math.sin(an * 2 + i), c[2] + Math.sin(an) * r];
-      if (a && dist(p, cam.pos) > 1.75 && !tetes.some((q) => devantVisage(p, q, cam.pos))) { const g = Math.sin(PI * borne(u * 1.06)); tube(L, a, p, (0.016 + 0.024 * g) * (0.4 + 0.6 * k), FILS[i % 6], "lum", 0.95 + 1.3 * fen((u * 2 + T * 0.55 + i * 0.37) % 1, 0, 0.12, 0.16, 0.34) * k); }
+      if (a && dist(p, cam.pos) > 2.3 && !tetes.some((q) => devantVisage(p, q, cam.pos))) { const g = Math.sin(PI * borne(u * 1.06)); tube(L, a, p, (0.016 + 0.024 * g) * (0.4 + 0.6 * k), FILS[i % 6], "lum", 0.78 + 0.5 * fen((u * 2 + T * 0.55 + i * 0.37) % 1, 0, 0.12, 0.16, 0.34) * k); }
       a = p;
     }
   }
@@ -85,7 +85,7 @@ function spirale(L: ListeO, d: Donnees, T: number, cam: Cam, tetes: V3[]): void 
     if (i % 3) { const q = 0.02 + 0.03 * alea(i); sp(L, p, [q, q, q], "#FFE2A0", "lum", undefined, null, 2.2 * k); }
     else for (const s of [-1, 1]) bx(L, [p[0], p[1], p[2]], [0.04, 0.12, 0.03], [LAINE.moutarde, LAINE.rose, LAINE.vert][i % 9 / 3 | 0], "lum", [0, an + T, s * 0.45], tr(null, [0, 0, 0]), 1.0 + 0.5 * k, false);
   }
-  plaque(L, [c[0], 1.4, c[2]], cam.pos, 5.2, 4.6, 0.34 * k, { additif: true, chaud: true }); plaque(L, [c[0], 0.08, c[2]], cam.pos, 3.6, 1.2, 0.3 * k, { additif: true, chaud: true });
+  plaque(L, [c[0], 1.4, c[2]], cam.pos, 5.2, 4.6, mel(0.26, 0.1, serre) * k, { additif: true, chaud: true }); plaque(L, [c[0], 0.08, c[2]], cam.pos, 3.6, 1.2, 0.22 * k, { additif: true, chaud: true });
 }
 /** La neige entre par la porte et reste suspendue. */
 function neigeDedans(L: ListeO, d: Donnees, T: number, cam: Cam, tetes: V3[], k: number): void {
@@ -105,7 +105,7 @@ function mer(L: ListeO, d: Donnees, T: number): void {
   for (let j = 0; j < 40; j++) { const v = (alea(j * 7) + T * 2.2) % 1; bx(L, [h[0] + (alea(j * 3) - 0.5) * 2.4 - 0.5 * v, h[1] + 1.4 - 2.8 * v, h[2] - 0.35 - 1.6 * alea(j)], [0.012, 0.26, 0.012], "#CFE4F4", "lum", [0, 0, -0.2], null, 0.6, false); }
 }
 /** Une page du calendrier se détache et tombe en tournoyant. */
-export const CAL: V3 = [-0.02, 2.62, C_FOND + 0.19];
+export const CAL: V3 = [-0.17, 2.62, C_FOND + 0.19];
 function calendrier(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), n = e.pages.filter((x) => T > x).length;
   bx(L, [CAL[0], CAL[1], CAL[2]], [0.7, 0.82, 0.05], "#8A5E36", "bois", undefined, null, undefined, false); pq(L, [CAL[0], CAL[1], CAL[2] + 0.035], [0.62, 0.74], texJour(9 + n), { rug: 0.85 }); for (const x of [-0.2, 0.2]) bx(L, [CAL[0] + x, CAL[1] + 0.4, CAL[2] + 0.03], [0.05, 0.12, 0.05], "#D8DEE6", "metal", undefined, null, undefined, false);
@@ -128,7 +128,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (s !== "boude") A.forEach((a, i) => buee(L, T, a.sq as SqP, cam.pos, i * 0.3));
   }
   switch (s) {
-    case "retour": case "pied": traces(L, T); plaque(L, [PORTE_X, 1.8, 0.35], cam.pos, 3.4, 4.2, 0.3, { additif: true, chaud: true }); bx(L, [PORTE_X - 0.1, 0.02, 1.4], [1.5, 0.01, 1.9], "#FFE2B0", "neige", [0, 0.1, 0], null, undefined, false); break;
+    case "retour": case "pied": traces(L, T); plaque(L, [PORTE_X, 1.8, 0.35], cam.pos, 3.4, 4.2, 0.3, { additif: true, chaud: true }); break;
     case "panneau": branche(L, cam, 0.02, 0.97); break;
     case "cadeau": {
       const u = T - e.peluche; if (u > -0.5 && u < 0.7) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.4 + 0.9 * borne(u + 0.2), q = 0.07 * (1 - borne(u)); bx(L, [-1.35 + Math.cos(a) * r, 0.1 + 0.4 * borne(u + 0.2) * alea(i) - 0.5 * Math.max(0, u) ** 2, -0.65 + Math.sin(a) * r * 0.6], [q, q, q], "#F4F8FF", "neige", [i, i, 0], null, undefined, false); }
@@ -154,13 +154,13 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       const j = s === "toc1" ? 0 : 2, p: V3 = [PORTE_X + 0.02, 1.62, 0.14]; gouttes(L, T, e.toc[j], p, { n: 26, v: 1.5, dir: [0, 0.4, 1], c: "#D8EAFB", e: 0.05, sol: SEUIL, g: j * 40, duree: 0.05 });
       if (pl) goutte(L, T, [ptM(bout(pl, "g", 0.75)), ptM(bout(pl, "g", 0.55)), add(pl.p, [0.3, 0.6, -0.3]), add(pl.p, [-0.4, 0.7, -0.3])], SEUIL); void toc; break;
     }
-    case "toc2": vapeur(L, [0.15, 1.45, 1.75], T, cam.pos, { n: 4, h: 0.6, r: 0.16, force: 0.3 }); poussiere(L, T, { c: [0, 1.8, 0], s: [3, 3, 4] }, 18, "#FFE2B4", 1); break;
+    case "toc2": vapeur(L, [0.15, 1.42, 1.85], T, cam.pos, { n: 3, h: 0.16, r: 0.1, force: 0.2 }); poussiere(L, T, { c: [0, 1.8, 0], s: [3, 3, 4] }, 18, "#FFE2B4", 1); break;
     case "trempe": case "trou": case "ticket": case "pourquoi": case "taille": case "leve": case "autour": case "tour": case "comprend": case "papa": {
       if (s === "papa" && souvenir(d, T)) { rai(L, [1.0, 4.2, E_MUR - 1.5], [0, 0.2, 0.4], 1.0, cam.pos, 0.3); poussiere(L, T, { c: [0, 1.8, -0.5], s: [4, 3, 4] }, 60, "#FFE9B8", 1.7); break; }
       const k = k01(T, e.souffle, e.haut + 0.4);
       neigeDedans(L, d, T, cam, tetes, Math.max(0.1, k));
       if (T < e.leve + 0.6 && pl) { const v = 1 - k01(T, e.leve, e.leve + 0.6); if (v > 0.1) goutte(L, T, [ptM(bout(pl, "g", 0.4)), ptM(bout(pl, "d", 0.45)), add(pl.p, [0.25, 0.2, 0.3]), add(pl.p, [-0.3, 0.2, 0.3]), add(pl.p, [0.45, 0.25, 0.1])], 0.02); flaque(L, T, pl.p); }
-      if (T > e.souffle) spirale(L, d, T, cam, s === "tour" ? [] : tetes);
+      if (T > e.souffle) spirale(L, d, T, cam, tetes);
       if (T > e.pile) for (const j of [0, 0.22]) etincelles(L, T, e.pile + j, pl ? ptM(bout(pl, "g")) : LOU_G, 26, 1.5, ["#FFE9A8", "#FFC44E", "#FF9ACB"], 0.9);
       if (s === "ticket" && pl) plaque(L, ptM(bout(pl, "d")), cam.pos, 0.9, 0.8, 0.16, { additif: true, chaud: true });
       if (s === "pourquoi") buee(L, T * 2.4, sq("lou"), cam.pos);

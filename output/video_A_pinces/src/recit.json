@@ -1,0 +1,258 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "pinces",
+  "episode": "pinces-gaston",
+  "id": "pinces-gaston",
+  "titre": "MON PETIT FRÈRE EST COINCÉ DANS UNE MACHINE À PINCES… ET IL VEUT PAS SORTIR",
+  "publication": {
+    "titre": "Mon petit frère est coincé dans une machine à pinces… et il veut PAS sortir",
+    "bio": [
+      "Mon p'tit frère s'est glissé dans une machine à pinces, le soir du 24 décembre, et il voulait pas sortir.",
+      "Il cherchait un truc, tout au fond… et quand j'ai vu c'que c'était, j'ai plus su quoi dire."
+    ],
+    "question": "Et toi, il s'appelait comment, ton doudou ?",
+    "rappel": "Règle n°22 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#PetitFrere",
+      "#Doudou",
+      "#Noel",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon p'tit frère est dans la machine à pinces. Dedans.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai joué une pièce pour récupérer mon p'tit frère."
+    },
+    {
+      "texte": "T'as déjà essayé d'attraper ton frère avec une pince ?"
+    },
+    {
+      "texte": "Il a vidé sa tirelire pour un éléphant à une oreille."
+    },
+    {
+      "texte": "J'ai quitté mon p'tit frère des yeux dix secondes. Dix."
+    }
+  ],
+  "twist": "Fête foraine, soir du 24 décembre, sous la neige. Lenny (14 ans, narrateur) regarde son téléphone au lieu de surveiller Malo (6 ans) : le petit s'est glissé DANS la machine à pinces, au milieu des peluches. Il ne pleure pas : « Chut. » Il creuse. Le forain : « Ça fait trois soirs qu'il joue. Toujours pour le même. » Quarante-deux pièces, toute sa tirelire. Il reste une pièce à Lenny : il joue pour attraper son frère avec la pince. La pince le soulève par la capuche… et la vitre explose, avalanche de peluches. Malo sort avec un vieil éléphant à une oreille : GASTON, le doudou que Lenny avait vendu deux euros à la brocante « pour faire le grand ». « Parce que tu dors plus. J't'entends, la nuit. Avec Gaston, tu dormais. » Lenny éteint son téléphone, met Gaston au milieu, et dort. Petit frère ; aucun parent en scène.",
+  "cloture": "Et toi, il s'appelait comment, ton doudou ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "frère",
+    "Gaston",
+    "doudou",
+    "éléphant",
+    "dormais",
+    "dormi",
+    "pièce",
+    "tirelire"
+  ],
+  "mots_rouges": [
+    "Dedans",
+    "pété",
+    "brocante",
+    "Deux",
+    "euros",
+    "dors"
+  ],
+  "voix_persos": {
+    "lenny": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.07,
+      "stabilite": 0.4,
+      "style": 0.45
+    },
+    "malo": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.0,
+      "stabilite": 0.45,
+      "style": 0.35
+    },
+    "forain": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.02,
+      "stabilite": 0.42,
+      "style": 0.4
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.11,
+  "scenes": [
+    {
+      "titre": "Dedans",
+      "texte": "Mon p'tit frère est dans la machine à pinces. Dedans. Avec les peluches.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Mon p'tit frère est dans la machine à pinces. Dedans. Avec les peluches.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Le téléphone",
+      "texte": "On était à la fête foraine, hier soir. J'devais l'surveiller. Franchement… j'étais sur mon téléphone.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "On était à la fête foraine, hier soir. J'devais l'surveiller. Franchement… j'étais sur mon téléphone.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Chut",
+      "texte": "J'me retourne, et il est derrière la vitre. Il pleure pas. Il tape pas. Il m'fait juste : Chut.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "J'me retourne, et il est derrière la vitre. Il pleure pas. Il tape pas. Il m'fait juste :",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "malo",
+          "texte": "Chut.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Il cherche",
+      "texte": "Et il s'remet à creuser. Genre… il cherche un truc.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Et il s'remet à creuser. Genre… il cherche un truc.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Trois soirs",
+      "texte": "Ça fait trois soirs qu'il vient, ton frère. Il joue toujours pour le même. Il l'a jamais eu.",
+      "repliques": [
+        {
+          "qui": "forain",
+          "texte": "Ça fait trois soirs qu'il vient, ton frère. Il joue toujours pour le même. Il l'a jamais eu.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La tirelire",
+      "texte": "Quarante-deux pièces. Toute sa tirelire. Et moi, j'avais rien vu.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Quarante-deux pièces. Toute sa tirelire. Et moi, j'avais rien vu.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La dernière pièce",
+      "texte": "Moi, il m'restait une pièce. Une seule. Alors j'ai joué. Pour attraper mon frère.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Moi, il m'restait une pièce. Une seule. Alors j'ai joué. Pour attraper mon frère.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La pince",
+      "texte": "La pince descend… Elle le chope par la capuche… Elle monte… Allez, allez, allez…",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "La pince descend… Elle le chope par la capuche… Elle monte… Allez, allez, allez…",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "L'avalanche",
+      "texte": "Et là, tout a pété.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Et là, tout a pété.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Gaston",
+      "texte": "Y'avait des peluches partout. Et au milieu, y'avait lui, avec un vieil éléphant tout gris. Une seule oreille. Frère… c'était Gaston.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Y'avait des peluches partout. Et au milieu, y'avait lui, avec un vieil éléphant tout gris. Une seule oreille. Frère… c'était Gaston.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Deux euros",
+      "texte": "Gaston, c'était mon doudou. J'l'avais vendu à la brocante, cet été. Deux euros. J'voulais faire le grand.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Gaston, c'était mon doudou. J'l'avais vendu à la brocante, cet été. Deux euros. J'voulais faire le grand.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tu dors plus",
+      "texte": "J'lui dis : mais pourquoi t'as fait ça ? Parce que tu dors plus. J't'entends, la nuit. Avec Gaston, tu dormais.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "J'lui dis : mais pourquoi t'as fait ça ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "malo",
+          "texte": "Parce que tu dors plus. J't'entends, la nuit. Avec Gaston, tu dormais.",
+          "pause_avant": 0.55
+        }
+      ]
+    },
+    {
+      "titre": "Au milieu",
+      "texte": "J'ai rien dit. J'l'ai serré trop fort. Et le soir, j'ai éteint mon téléphone. On a mis Gaston au milieu. Et j'ai dormi. Comme un bébé.",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "J'ai rien dit. J'l'ai serré trop fort. Et le soir, j'ai éteint mon téléphone. On a mis Gaston au milieu. Et j'ai dormi. Comme un bébé.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, il s'appelait comment, ton doudou ?",
+      "repliques": [
+        {
+          "qui": "lenny",
+          "texte": "Et toi, il s'appelait comment, ton doudou ?",
+          "pause_avant": 0.55
+        }
+      ]
+    }
+  ]
+}

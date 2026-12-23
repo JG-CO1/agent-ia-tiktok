@@ -5,12 +5,13 @@ import { texFootballeur, texFrise, texMontagne, texPanne } from "./toile";
 
 // ------------------------------------------------------------------ Chambre du berceau : le bébé est en (0, matelas, 0), tête vers −z
 export const LIT_B = { mat: 1.0, haut: 1.62, l: 1.7, p: 2.5 };
-export const LAINE: V3 = [0.02, 1.62, 0.62];
+export const LAINE: V3 = [0.0, 1.68, 0.24];
 export function chambre(L: ListeO): void {
   sol(L, 0, 0, 13, 11, "#B8824E", "parquet"); tapis(L, [0, 0, 0.9], [5.4, 4.2], "#9A3A2E", "#E8C88A");
   mur(L, [-5.2, -3.4], [5.2, -3.4], 4.8, { c: "#F0D8AC", soubassement: { h: 1.3, c: "#C88A5A", k: "platre" } });
-  mur(L, [5.2, -3.4], [5.2, 5], 4.8, { c: "#EED4A4", soubassement: { h: 1.3, c: "#C88A5A", k: "platre" }, ouv: [{ d: 1.6, l: 2.4, h: 2.4, y: 1.5 }] });
-  mur(L, [-5.2, 5], [-5.2, -3.4], 4.8, { c: "#EED4A4", soubassement: { h: 1.3, c: "#C88A5A", k: "platre" } });
+  mur(L, [5.2, -3.4], [5.2, 5.6], 4.8, { c: "#EED4A4", soubassement: { h: 1.3, c: "#C88A5A", k: "platre" }, ouv: [{ d: 1.6, l: 2.4, h: 2.4, y: 1.5 }] });
+  mur(L, [5.2, 5.6], [-5.2, 5.6], 4.8, { c: "#EED4A4", soubassement: { h: 1.3, c: "#C88A5A", k: "platre" }, ouv: [{ d: 6.6, l: 1.7, h: 3.4 }] }); bx(L, [-2.2, 1.7, 5.75], [1.8, 3.4, 0.1], "#7A4A2A", "bois", undefined, null, undefined, false);
+  mur(L, [-5.2, 5.6], [-5.2, -3.4], 4.8, { c: "#EED4A4", soubassement: { h: 1.3, c: "#C88A5A", k: "platre" } });
   bx(L, [0, 4.95, 0], [13, 0.3, 11], "#F6E8CC", "platre", undefined, null, undefined, false);
   fenetre(L, [5.2, 2.7, -0.6], -PI / 2, 2.3, 2.3, { dehors: "#CFE8FA", lum: 1.5, rideau: "#F4E8D0" });
   // tenture aux motifs berbères, photo des montagnes, poteries
@@ -30,7 +31,7 @@ export function chambre(L: ListeO): void {
 
 // ------------------------------------------------------------------ Hall de l'immeuble : ascenseur en z = −2,6, escalier à droite
 export function hall(L: ListeO): void {
-  sol(L, 0, 1, 13, 10, "#C8B490", "carrelage"); mur(L, [-5.6, -2.8], [5.6, -2.8], 4.4, { c: "#E8DCC0", soubassement: { h: 1.5, c: "#4E8A8A", k: "carrelage" } }); mur(L, [-5.6, 6], [-5.6, -2.8], 4.4, { c: "#E4D6B6", soubassement: { h: 1.5, c: "#4E8A8A", k: "carrelage" } });
+  sol(L, 0, 1, 13, 10, "#C8B490", "carrelage"); mur(L, [-5.6, -2.8], [6.4, -2.8], 4.4, { c: "#E8DCC0", soubassement: { h: 1.5, c: "#4E8A8A", k: "carrelage" } }); mur(L, [6.4, -2.8], [6.4, 6], 4.4, { c: "#E4D6B6", soubassement: { h: 1.5, c: "#4E8A8A", k: "carrelage" } }); mur(L, [-5.6, 6], [-5.6, -2.8], 4.4, { c: "#E4D6B6", soubassement: { h: 1.5, c: "#4E8A8A", k: "carrelage" } });
   bx(L, [0, 4.5, 1], [13, 0.3, 10], "#EFE4CC", "platre", undefined, null, undefined, false);
   // ascenseur : cadre, deux battants, hublot, bouton éteint, écriteau
   bx(L, [-1.4, 1.75, -2.6], [2.5, 3.5, 0.2], "#5A626E", "metal", undefined, null, undefined, "ascenseur"); for (const s of [-1, 1]) bx(L, [-1.4 + s * 0.53, 1.62, -2.47], [1.02, 3.1, 0.08], "#B85A44", "tole", undefined, null, undefined, false);
@@ -44,11 +45,11 @@ export function hall(L: ListeO): void {
 }
 
 // ------------------------------------------------------------------ La chambre du départ : le lit en (0, 0, 0), le sac posé dessus
-export const LIT_S = 0.95;
+export const LIT_S = 0.78;
 export function piece(L: ListeO): void {
   sol(L, 0, 0.6, 13, 11, "#B07A48", "parquet"); tapis(L, [0.6, 0, 2.4], [4.4, 2.4], "#2E5AA8", "#E8D8B0");
   mur(L, [-5.2, -3], [5.2, -3], 4.6, { c: "#BFD4DC", soubassement: { h: 1.2, c: "#7E9CA8", k: "platre" }, ouv: [{ d: 7.6, l: 1.7, h: 3.4 }] });
-  mur(L, [-5.2, 5.4], [-5.2, -3], 4.6, { c: "#B8CED8", soubassement: { h: 1.2, c: "#7E9CA8", k: "platre" }, ouv: [{ d: 4.4, l: 2.4, h: 2.4, y: 1.5 }] });
+  mur(L, [5.2, -3], [5.2, 5.4], 4.6, { c: "#B8CED8", soubassement: { h: 1.2, c: "#7E9CA8", k: "platre" } }); mur(L, [-5.2, 5.4], [-5.2, -3], 4.6, { c: "#B8CED8", soubassement: { h: 1.2, c: "#7E9CA8", k: "platre" }, ouv: [{ d: 4.4, l: 2.4, h: 2.4, y: 1.5 }] });
   fenetre(L, [-5.2, 2.7, -0.2], PI / 2, 2.3, 2.3, { dehors: "#FFE6B8", lum: 1.6, rideau: "#E8B04A" });
   bx(L, [3.25, 1.8, -4.7], [4, 4.4, 0.2], "#E8CFA0", "platre", undefined, null, undefined, "mur"); bx(L, [3.2, -0.15, -4], [4, 0.3, 2.6], "#B07A48", "parquet", undefined, null, undefined, "sol");
   lit(L, repere([0, 0, 0], PI / 2), [2.4, 5.0], "#8A5A34", "#F6F0E2", "#C8504A", LIT_S);

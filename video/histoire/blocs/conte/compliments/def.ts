@@ -62,7 +62,7 @@ export const DEF: DefMonde<Donnees> = {
       // le compliment : un petit cœur part de la poitrine du client vers le pavillon ; puis la baguette arrive en vol
       const u = borne((T - e.paye) / (e.vrai - e.paye)); if (T > e.paye && u < 1) { const q: V3 = [mel(0.36, 0.44, u), mel(1.72, 1.92, u) + 0.12 * Math.sin(PI * u), mel(0.9, 0.52, u)]; compliment(L, tr(face(q, cam), [0, 0, 0], [0, 0, 0.2 * Math.sin(T * 9)]), 0.13 * (1 - 0.35 * u), 1.4); }
       if (T > e.vrai) eclats(L, T, e.vrai, [MACHINE[0] - 0.3, H_C + 1.45, 0], { n: 16, v: 1.7, c: ["#6AFF8A", "#FFFFFF", "#B8FFC8"], k: "lum", e: 0.05, sol: H_C, plat: false });
-      const w = borne((T - e.donne + 0.42) / 0.42); if (T < e.donne && w > 0) baguette(L, tr(null, [mel(-2.4, 0.36, w), mel(1.9, 1.82, w) + 0.7 * Math.sin(PI * w), mel(-0.6, 0.82, w)], [0, PI / 2 + 0.4 * (1 - w), 0.1 + 9 * (1 - w)]), 3);
+      const w = borne((T - e.donne + 0.42) / 0.42); if (T < e.donne && w > 0) baguette(L, tr(null, [mel(-2.4, 0.36, w), mel(1.4, 1.82, w) + 0.08 * Math.sin(PI * w), mel(-0.6, 0.82, w)], [0, PI / 2 + 0.4 * (1 - w), 0.1 + 9 * (1 - w)]), 3);
     }
     if (p === "s2p4" && T > e.mite) { const u = T - e.mite; mite(L, [0.02 - 0.42 * Math.min(1, u * 3.4) + 0.05 * Math.sin(u * 11), 1.42 + 0.95 * u, 0.86], T, 0.8); }
     if (p === "s3p2" && T > e.degonde) { eclats(L, T, e.degonde, [2.75, 3.1, 7.75], { n: 12, v: 1.6, c: ["#C8A040", "#A83A4A"], k: "metal", e: 0.08 }); for (const s of [0, 1]) vapeur(L, [3.4 + 0.5 * s, 0.1, 7.6], (T - e.degonde) * 1.2, cam.pos, { n: 3, h: 0.7, r: 0.6, force: 0.3 * Math.exp(-(T - e.degonde) / 0.5) }); }
@@ -77,8 +77,8 @@ export const DEF: DefMonde<Donnees> = {
     }
     if (p === "s8p1") {
       const a = de(d, T, "dede"); if (a && T < e.vague) sp(L, [0.22, 0.1, 0.42], [0.05, 0.07, 0.04], "#8AD4FA", "lisse", undefined, a.sq.tete);
-      if (T < e.boum) for (let i = 0; T < e.boum - 0.2 && i < 12; i++) { const k = k01(T, e.tremble, e.boum), u = (T * 3 + i / 12) % 1, an = i * 2.4; if (k > 0.2) bx(L, [MACHINE[0] + (0.6 + 0.4 * u) * Math.cos(an), H_C + 0.9 + (0.6 + 0.4 * u) * Math.sin(an), 0.1], [0.16 * k, 0.03, 0.03], "#8AFFA0", "lum", [0, 0, an], null, 1.8 * (1 - u) * k, false); }
-      else { for (const [g, n0, vv] of [[0, 60, 6.5], [200, 50, 4]]) eclats(L, T, e.boum, [MACHINE[0], H_C + 1.05, 0.1], { n: n0, v: vv, g, c: ["#4AFF7A", "#FFFFFF", "#A8FFBC", "#FFE46A"], k: "lum", e: 0.09, sol: -2, plat: false }); halo(L, [MACHINE[0], H_C + 1.05, 0.3], cam, 2.4, 0.95 * Math.exp(-(T - e.boum) / 0.3)); }
+      if (T < e.boum) for (let i = 0; T < e.boum - 0.2 && i < 12; i++) { const k = k01(T, e.tremble, e.boum), u = (T * 3 + i / 12) % 1, an = i * 2.4; if (k > 0.2) bx(L, [MACHINE[0] + (0.6 + 0.4 * u) * Math.cos(an), H_C + 0.9 + (0.6 + 0.4 * u) * Math.sin(an), 0.1], [0.18 * k * (1 - u) + 0.01, 0.035 * (1 - u) + 0.004, 0.03], "#8AFFA0", "lum", [0, 0, an], null, 1.5, false); }
+      else { for (const [g, n0, vv] of [[0, 60, 6.5], [200, 50, 4]]) eclats(L, T, e.boum, [MACHINE[0], H_C + 1.05, 0.1], { n: n0, v: vv, g, c: ["#4AFF7A", "#FFFFFF", "#A8FFBC", "#FFE46A"], k: "lum", e: 0.09, sol: -2, plat: false }); halo(L, [MACHINE[0], H_C + 1.05, 0.3], cam, 1.5, 0.45 * Math.exp(-(T - e.boum) / 0.09)); }
     }
     if (ou === "vague") { const M = planche(d, T); comptoir(L, M); machine(L, tr(M, [MACHINE[0] - 0.6 + 0.25, H_C, 0]), { v: 1, T, n: "999 999", tremble: 1.2 }); vague(L, d, T, cam.pos, acteurs(d, T).map((a) => pt(a.sq.tete, [0, 0.45, 0]))); if (p === "s9p1") { const r = radeau(d, T); cartonKevin(L, tr(null, r.p, [0, r.ry, r.rz]), true); } }
     if (ou === "pleine") {
@@ -86,7 +86,7 @@ export const DEF: DefMonde<Donnees> = {
       // les derniers pains qui glissent et retombent
       const t0 = e.finVague; for (let i = 0; i < 24; i++) { const g = i * 5.1, u = T - t0 - 1.6 * alea(g), x = -2.6 + 5.2 * alea(g * 3), z = -2.4 + 1.6 * alea(g * 5), y1 = hautTas(x, z); if (u < 0 || Math.abs(x - D9[0]) < 0.75) continue; const y = Math.max(y1 + 0.02, 5 - 7 * u * u), po = y <= y1 + 0.03; pain(L, tr(null, [x, y, z], po ? [0.2, g, 0.1] : [g + u * 6, g, u * 4]), i); }
       if (p === "s9p2" || p === "s9p3") { const a = de(d, T, "dede"); if (a) for (const [q, r, g] of [[[-0.2, 1.52, 0.08], [0.1, 1.2, 0.12], 2]] as Array<[V3, V3, number]>) baguette(L, tr(a.sq.tete, q, r, 0.95), g); }
-      if (p === "s10p1") { const k = k01(T, e.serre, e.serre + 0.35), b = 1 + 0.12 * Math.sin(T * 7), M = face(COEUR, cam); compliment(L, tr(M, [0, 0.02, 0], [0, 0, 0.06 * Math.sin(T * 3)]), 0.23 * k * b, 0.62, "#F21E50"); halo(L, vers(COEUR, cam.pos, -0.3), cam, 0.55 * k * b, 0.22 * k); for (let i = 0; i < 26; i++) { const u = (alea(i) + T * 0.55) % 1, s = i % 2 ? 1 : -1; sp(L, [COEUR[0] + s * (0.12 + 0.42 * Math.min(1, u * 3) + 0.14 * alea(i * 3) + 0.03 * Math.sin(T * 5 + i)), COEUR[1] + 0.02 + 0.95 * u, COEUR[2] + 0.05 + 0.2 * alea(i * 7)], [0.026, 0.026, 0.026], "#FFE07A", "lum", undefined, null, 1.8 * Math.sin(PI * u) * k); } }
+      if (p === "s10p1") { const k = k01(T, e.serre, e.serre + 0.35), b = 1 + 0.12 * Math.sin(T * 7), M = face(COEUR, cam); compliment(L, tr(M, [0, 0.02, 0], [0, 0, 0.06 * Math.sin(T * 3)]), 0.19 * k * b, 0.62, "#F21E50"); sp(L, pt(M, [-0.1 * k * b, 0.125 * k * b, 0.085]), [0.085 * k, 0.055 * k, 0.03], "#FFD0DC", "lum", [0, 0, 0.6], null, 0.9); halo(L, vers(COEUR, cam.pos, -0.3), cam, 0.55 * k * b, 0.22 * k); for (let i = 0; i < 26; i++) { const u = (alea(i) + T * 0.55) % 1, s = i % 2 ? 1 : -1; sp(L, [COEUR[0] + s * (0.12 + 0.42 * Math.min(1, u * 3) + 0.14 * alea(i * 3) + 0.03 * Math.sin(T * 5 + i)), COEUR[1] + 0.02 + 0.95 * u, COEUR[2] + 0.05 + 0.2 * alea(i * 7)], new Array(3).fill(0.004 + 0.026 * Math.sin(PI * u) * k) as V3, "#FFE07A", "lum", undefined, null, 1.5); } }
     }
     return L;
   },
@@ -97,10 +97,10 @@ function effetsRue(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), p = H.seg(d, T);
   if (p === "s4p4") {
     const m = limoA(d, T); limousine(L, tr(null, m.p), T, m.s / 0.28);
-    for (let i = 0; i < 26; i++) { const g = i * 3.3, u = (alea(g) + T * 0.8) % 1, q: V3 = [m.p[0] + (alea(g * 3) - 0.5) * 1.6, 1.3 + 1.1 * alea(g * 5), m.p[2] + LIMO.l * (alea(g * 7) - 0.5)]; bx(L, q, [0.05, 0.05, 0.05], "#FFF6C0", "lum", [T * 3, g, 0], null, 2 * Math.sin(PI * u), false); }
+    for (let i = 0; i < 26; i++) { const g = i * 3.3, u = (alea(g) + T * 0.8) % 1, q: V3 = [m.p[0] + (alea(g * 3) - 0.5) * 1.6, 1.3 + 1.1 * alea(g * 5), m.p[2] + LIMO.l * (alea(g * 7) - 0.5)]; bx(L, q, new Array(3).fill(0.005 + 0.05 * Math.sin(PI * u)) as V3, "#FFF6C0", "lum", [T * 3, g, 0], null, 1.6, false); }
   }
   if (p === "s5p1") pigeonNote(L, T, [POTELET[0], Y_TR + 1.25, POTELET[2]], 0.75, k01(T, e.colle1 - 0.02, e.colle1 + 0.02));
   if (p === "s5p2") { pigeonNote(L, T, [-1.95, Y_TR, 1.9], 0.4, 1); for (let i = 0; i < 3; i++) { const u = (T * 0.55 + i / 3) % 1, k = k01(T, e.dort, e.dort + 0.3), o = dansCarton(0.35 + 0.3 * u, 2.0 + 0.9 * u, 1.0); vapeur(L, o, T + i, cam.pos, { n: 1, h: 0.1, r: 0.2 * u + 0.1, force: 0.35 * k * Math.sin(PI * u) }); } }
-  if (p === "s5p3" && T >= e.colle2 + 0.24) note(L, tr(null, dansCarton(-0.975, 1.72, 0.93), [0, RY_C, 0.06]), "2/10", 0.85);
+  if (p === "s5p3" && T >= e.colle2 + 0.24) note(L, tr(null, dansCarton(-0.74, 1.72, 0.95), [0, RY_C, 0.06]), "2/10", 0.85);
 }
 export { gouttes, ZMUR, ZVITRE };

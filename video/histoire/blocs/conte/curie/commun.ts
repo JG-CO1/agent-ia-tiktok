@@ -103,7 +103,9 @@ export function poudre(L: ListeO, T: number, p: V3, n = 14, r = 0.5, k = 1): voi
 export function medailleOr(L: ListeO, M: M4, e = 1): void {
   cy(L, [0, 0, 0], [0.8 * e, 0.08 * e, 0.8 * e], "#E8B23A", "metal", [PI / 2, 0, 0], M, undefined, false);
   cy(L, [0, 0, 0.03 * e], [0.66 * e, 0.06 * e, 0.66 * e], "#FFD870", "metal", [PI / 2, 0, 0], M, undefined, false);
-  for (let i = 0; i < 4; i++) bx(L, [0, 0, 0.07 * e], [0.42 * e, 0.06 * e, 0.03 * e], "#FFF0B8", "metal", [0, 0, (i * PI) / 4], M, undefined, false);
+  // Couronne de laurier : deux branches de feuilles qui montent de chaque côté, nouées en bas.
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { const u = -PI / 2 + s * (0.3 + i * 0.42), r = 0.235 * e; bx(L, [Math.cos(u) * r, Math.sin(u) * r, 0.07 * e], [0.13 * e, 0.055 * e, 0.03 * e], "#FFF0B8", "metal", [0, 0, u + PI / 2 + s * 0.45], M, undefined, false); }
+  bx(L, [0, -0.235 * e, 0.075 * e], [0.07 * e, 0.07 * e, 0.03 * e], "#FFF0B8", "metal", [0, 0, PI / 4], M, undefined, false);
 }
 /** Cahier de laboratoire à couverture noire. `ouvert` 0..1. `M` = centre du dos, posé à plat (y = épaisseur). */
 export function cahier(L: ListeO, M: M4, ouvert = 0, e = 1, c = "#2A2A30"): void {

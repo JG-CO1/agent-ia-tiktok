@@ -1,0 +1,296 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "sapin",
+  "episode": "humour-sapin",
+  "id": "humour-sapin",
+  "titre": "CETTE ANNÉE, LE SAPIN DE NOËL… C'EST MOI 🎄😂",
+  "publication": {
+    "titre": "Cette année, le sapin de Noël… c'est MOI 🎄😂",
+    "bio": [
+      "Chez moi, on achète pas d'sapin. On tire au sort. Et cette année, frérot, l'sapin… c'est moi.",
+      "Dans un pot, avec une étoile sur la tête, et mamie qui veut que j'clignote. J'te jure."
+    ],
+    "question": "Et chez toi, c'est qui l'sapin, cette année ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Noel",
+      "#Sapin",
+      "#Famille",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'te jure que c'est vrai. Cette année, l'sapin, c'est moi.",
+      "gardee": true
+    },
+    {
+      "texte": "Frérot, mamie veut que j'clignote."
+    },
+    {
+      "texte": "Wesh, pourquoi vous m'arrosez ?!"
+    },
+    {
+      "texte": "J'suis dans un pot depuis lundi. Et le chat m'grimpe dessus."
+    },
+    {
+      "texte": "Gros, mon tonton veut m'couper les pieds."
+    }
+  ],
+  "twist": "Chez Kenza (héroïne), on n'achète pas de sapin : on tire au sort. Tous les papiers disent KENZA (mamie triche). Elle est plantée dans un pot, étoile sur la tête, guirlande branchée : « Tu bouges pas. Tu parles pas. Et tu clignotes. » Le chat grimpe, son frère l'arrose, « les sapins, ça a pas d'cadeau », tonton trouve qu'elle penche et sort la scie. À minuit moins une, elle éternue : toutes les boules partent en explosion au ralenti. Silence. Mamie : « L'année prochaine, on prend un vrai. » « AH, PARCE QU'ON PEUT ?! » Puis le pire : le 6 janvier. Kenza est sur le trottoir, dans son pot, à côté des autres sapins humains : « Toi aussi ? — Tous les ans, gros. » Humour de famille ; aucune autorité, aucun groupe visé.",
+  "cloture": "Et chez toi, c'est qui l'sapin, cette année ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "sapin",
+    "moi",
+    "clignotes",
+    "vrai",
+    "sort",
+    "étoile"
+  ],
+  "mots_rouges": [
+    "triche",
+    "arroser",
+    "PIEDS",
+    "pire",
+    "janvier",
+    "chaud"
+  ],
+  "voix_persos": {
+    "kenza": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.65
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.1,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "yanis": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.6
+    },
+    "tonton": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 1.1,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "voisin": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.08,
+      "stabilite": 0.35,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.09,
+  "scenes": [
+    {
+      "titre": "Le sapin",
+      "texte": "J'te jure que c'est vrai. Cette année, l'sapin… c'est moi.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "J'te jure que c'est vrai. Cette année, l'sapin… c'est moi.",
+          "pause_avant": 0.05
+        }
+      ]
+    },
+    {
+      "titre": "Le tirage",
+      "texte": "Chez moi, on achète pas d'sapin. On tire au sort. Et j'te jure, mamie, elle triche. Et c'est… Kenza ! Encore !",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Chez moi, on achète pas d'sapin. On tire au sort. Et j'te jure, mamie, elle triche.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "mamie",
+          "texte": "Et c'est… Kenza ! Encore !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Tu clignotes",
+      "texte": "Alors. Tu bouges pas. Tu parles pas. Et tu clignotes. J'clignote COMMENT ?! Ah. OK.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Alors. Tu bouges pas. Tu parles pas. Et tu clignotes.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "kenza",
+          "texte": "J'clignote COMMENT ?!",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "kenza",
+          "texte": "Ah. OK.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le chat",
+      "texte": "Au bout d'cinq minutes, l'chat, il m'grimpe dessus. Wesh ! Descends, gros ! Tu griffes !",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Au bout d'cinq minutes, l'chat, il m'grimpe dessus. Wesh ! Descends, gros ! Tu griffes !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "L'arrosoir",
+      "texte": "Ouvre la bouche. Pourquoi ? Faut arroser l'sapin.",
+      "repliques": [
+        {
+          "qui": "yanis",
+          "texte": "Ouvre la bouche.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "kenza",
+          "texte": "Pourquoi ?",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "yanis",
+          "texte": "Faut arroser l'sapin.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Les cadeaux",
+      "texte": "Après, ils ont posé les cadeaux à mes pieds. Y'en avait plein, le sang ! Y'en a un pour moi ? T'es l'sapin. Les sapins, ça a pas d'cadeau. C'est chaud…",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Après, ils ont posé les cadeaux à mes pieds. Y'en avait plein, le sang !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "kenza",
+          "texte": "Y'en a un pour moi ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "yanis",
+          "texte": "T'es l'sapin. Les sapins, ça a pas d'cadeau.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "kenza",
+          "texte": "C'est chaud…",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Elle penche",
+      "texte": "Elle penche, non ? On coupe un peu, en bas ? TU TOUCHES PAS À MES PIEDS !",
+      "repliques": [
+        {
+          "qui": "tonton",
+          "texte": "Elle penche, non ? On coupe un peu, en bas ?",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "kenza",
+          "texte": "TU TOUCHES PAS À MES PIEDS !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Le nez",
+      "texte": "Minuit moins une. Tout l'monde me regarde. C'est beau. Et là… j'ai l'nez qui gratte. Oh non. Oh non non non…",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Minuit moins une. Tout l'monde me regarde. C'est beau. Et là… j'ai l'nez qui gratte.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "kenza",
+          "texte": "Oh non. Oh non non non…",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Atchoum",
+      "texte": "Bon. L'année prochaine… on prend un vrai. Ah, parce qu'on PEUT ?!",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Bon. L'année prochaine… on prend un vrai.",
+          "pause_avant": 2.4
+        },
+        {
+          "qui": "kenza",
+          "texte": "Ah, parce qu'on PEUT ?!",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le 6 janvier",
+      "texte": "Mais l'pire, frérot, c'est pas Noël. L'pire… c'est l'six janvier.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Mais l'pire, frérot, c'est pas Noël. L'pire… c'est l'six janvier.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le trottoir",
+      "texte": "Toi aussi ? Tous les ans, gros. Tous les ans.",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Toi aussi ?",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "voisin",
+          "texte": "Tous les ans, gros. Tous les ans.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et chez toi, c'est qui l'sapin, cette année ?",
+      "repliques": [
+        {
+          "qui": "kenza",
+          "texte": "Et chez toi, c'est qui l'sapin, cette année ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

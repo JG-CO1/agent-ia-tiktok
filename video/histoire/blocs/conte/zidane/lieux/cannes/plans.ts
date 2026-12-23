@@ -1,2 +1,61 @@
-import type { PlanLong } from "../../../atelier/longue";
-export const PLANS: PlanLong[] = [];
+/** Lieu « cannes » — les plans du chapitre 2 (89,1 → 160 s). Caméra, mise au point, étalonnage. Un gros plan ou plan serré sur trois au moins. */
+import type { Cam } from "../../../../maths";
+import type { CtxGen } from "../../../../types";
+import { PL, vise, type PlanLong } from "../../../atelier/longue";
+import type { Donnees } from "../../../atelier/temps";
+import { point } from "../../commun";
+import { COUPE, K, type Seg } from "./coupe";
+import { BANC, CUIS } from "./decor";
+import { jeu } from "./jeu";
+import { dist, k01, lisse, m3, mel, secoue, sur, type V3 } from "./outils";
+import { P1, P3, PB, balleB, s1, s3, sB } from "./trajets";
+
+const D = (c: CtxGen) => c.data as Donnees;
+const BX = BANC[0];
+const tete = (c: CtxGen, id = "yazid", T = c.T): V3 => { const a = jeu(D(c), T).find((x) => x.id === id); return a ? point(a, "tete") : [0, 2, 0]; };
+type Cine = Record<string, unknown>;
+const TON = { bloom: 0.24, seuil: 1.35, chaud: 0.05, sat: 1.1, vignette: 0.26 };
+const GROS = { ...TON, ouverture: 0.0011, flou: 0.0095 }, MOYEN = { ...TON, ouverture: 0.0004, flou: 0.0055 }, NET = { ...TON, ouverture: 0.0001, flou: 0.0016 };
+const vue = (p: V3, s: V3, fov: number, sx: number, sy: number, cine: Cine, net?: V3): { cam: Cam; cine: Cine } => ({ cam: vise(p, s, fov, sx, sy), cine: { ...cine, focus: dist(p, net ?? s) } });
+const choc = (q: { cam: Cam; cine: Cine }, T: number, t: number[], a = 0.05): { cam: Cam; cine: Cine } => ({ ...q, cam: secoue(q.cam, T, t, a) });
+
+const VUES: Record<Seg, [string, (c: CtxGen, k: ReturnType<typeof K>, u: number) => object]> = {
+  "ARR-1": ["Il arrive, valise à la main", (c, _k, u) => { const h = tete(c); return vue([mel(4.6, 3.9, u), mel(1.15, 1.75, u), mel(3.2, 2.4, u)], [h[0] + 0.2, h[1] - 0.45, h[2] - 0.5], 46, 0.5, 0.46, { ...NET, flou: 0.003 }, h); }],
+  "ARR-2": ["Là-bas, c'est Yazid", (c, _k, u) => { const h = tete(c); return vue([mel(2.75, 2.35, u), mel(2.15, 2.2, u), mel(-1.35, -1.6, u)], [mel(0.42, 0.3, u), 2.02, mel(-3.7, -3.45, u)], 36, 0.5, 0.46, { ...GROS, ouverture: 0.0007 }, h); }],
+  "FRI-1": ["La chambre d'accueil", (c, _k, u) => { const h = tete(c); return vue([mel(-2.72, -2.6, u), mel(1.5, 1.62, u), mel(2.2, 1.95, u)], [mel(-1.55, -1.45, u), 1.62, 0.3], 47, 0.5, 0.47, { ...MOYEN }, h); }],
+  "FRI-2": ["Le plat géant", (c, k, u) => choc(vue([mel(-2.3, -1.75, u), mel(2.1, 2.0, u), mel(3.0, 2.6, u)], [mel(0.75, 0.55, u), 1.6, -0.9], 47, 0.5, 0.48, { ...MOYEN, ouverture: 0.0002 }, tete(c)), c.T, [k.plat], 0.05)],
+  "FRI-3": ["Derrière la montagne de frites", (c, _k, u) => { const h = tete(c); return vue([mel(2.05, 1.95, u), mel(1.62, 1.78, u), mel(1.9, 1.75, u)], [h[0] + 0.32, mel(1.62, 1.68, u), h[2] + 0.4], 33, 0.5, 0.44, { ...MOYEN }, h); }],
+  "FRI-4": ["Une par une", (_c, _k, u) => vue([mel(0.34, 0.2, u), mel(2.62, 2.5, u), mel(1.22, 1.12, u)], [CUIS.pain[0] + 0.16, 1.47, CUIS.pain[2] - 0.2], 44, 0.5, 0.47, { ...MOYEN }, [CUIS.pain[0], 1.25, CUIS.pain[2]])],
+  "FRI-5": ["L'énorme bouchée", (c, k, u) => { const h = tete(c); return choc(vue([mel(-0.75, -0.62, u), mel(1.75, 1.8, u), mel(1.35, 1.12, u)], [h[0] + 0.05, mel(1.72, 1.78, u), h[2] + 0.2], 40, 0.48, 0.45, { ...GROS, ouverture: 0.0007 }, [h[0], h[1], h[2] + 0.4]), c.T, [k.jure - 0.1], 0.035); }],
+  "FRI-6": ["Tous les jeunes hébergés", (_c, _k, u) => { const v = lisse(u), x = mel(-1.9, 1.35, v); return vue([x + 0.2, mel(2.05, 2.15, v), mel(1.5, 1.75, v)], [mel(-2.0, 2.3, v), mel(2.12, 2.2, v), -2.1], 46, 0.5, 0.46, { ...NET }); }],
+  "FRI-7": ["Le seul qui a gardé contact", (c, _k, u) => { const h = tete(c, "mere"); return vue([mel(2.55, 2.75, u), mel(1.95, 2.0, u), mel(2.35, 1.95, u)], [mel(3.35, 3.05, u), 1.82, -0.85], 43, 0.5, 0.46, { ...MOYEN }, h); }],
+  "FRI-8": ["Le seul", (c, _k, u) => { const h = tete(c, "mere"); return vue([mel(3.0, 3.02, u), 2.12, mel(1.35, 1.12, u)], [h[0] + 0.08, h[1] - 0.06, h[2]], 33, 0.5, 0.45, { ...GROS }, [h[0], h[1], h[2] + 0.38]); }],
+  "SUS-1": ["Sur le terrain", (c, _k, u) => { const s = s1(D(c), c.T), q = sur(P1, s + 4.3), h = tete(c); return vue([q.x + mel(1.2, 0.5, u), mel(0.42, 0.62, u), q.z], [mel(h[0], q.x, 0.18), 1.32, h[2]], 48, 0.5, 0.47, { ...MOYEN, ouverture: 0.0003 }, h); }],
+  "SUS-2": ["Les autres te mettent des coups", (c, k, u) => { const h = tete(c), g = k01(c.T, k.choc, k.choc + 0.6); return choc(vue([mel(-1.9, -1.55, u), mel(0.75, 0.6, g), mel(6.6, 6.9, u)], [mel(h[0] + 0.35, 0.2, g), mel(1.3, 0.85, g), h[2]], mel(46, 42, g), 0.5, 0.48, { ...MOYEN, ouverture: 0.0003 }, h), c.T, [k.choc, k.choc + 0.5], 0.12); }],
+  "SUS-3": ["Et lui, il les rend", (c, k, u) => { const h = tete(c); return choc(vue([mel(-0.35, -0.6, u), mel(1.15, 1.4, u), 6.35], [mel(0.15, h[0] * 0.75 + 0.2, u), mel(h[1], 1.75, 0.4), h[2]], 42, 0.48, 0.45, { ...GROS, ouverture: 0.0007 }, h), c.T, [k.rend + 0.42], 0.09); }],
+  "SUS-3B": ["Le carton", (c, k, u) => choc(vue([mel(-0.75, -0.6, u), 1.12, mel(3.1, 2.75, u)], [-0.12, 2.42, 0.1], 44, 0.5, 0.46, { ...MOYEN }, tete(c, "arbitre")), c.T, [k.susp[0] - 0.42], 0.05)],
+  "SUS-4": ["Suspendu (soleil)", (_c, _k, u) => vue([BX + mel(4.5, 4.3, u), 1.65, 1.35], [BX, 1.3, -0.12], 40, 0.5, 0.48, { ...MOYEN })],
+  "SUS-5": ["Suspendu (pluie)", (_c, _k, u) => vue([BX + mel(9.3, 9.0, u), 2.1, 2.5], [BX, 1.35, -0.1], 40, 0.5, 0.49, { ...NET, sat: 0.85 })],
+  "SUS-6": ["Encore suspendu (neige)", (_c, _k, u) => vue([BX + mel(18, 19.4, u), mel(3.3, 3.6, u), 4.8], [BX, 1.4, 0], 40, 0.5, 0.52, { ...NET, sat: 0.9 })],
+  "LAC-1": ["Guy Lacombe arrive", (c, _k, u) => { const h = tete(c); return vue([BX + mel(3.1, 2.9, u), mel(1.55, 1.7, u), mel(3.3, 3.05, u)], [BX + 0.55, 1.72, mel(-0.2, -0.1, u)], 45, 0.5, 0.46, { ...MOYEN }, h); }],
+  "LAC-2": ["Deux dos et le terrain", (_c, _k, u) => vue([BX - mel(3.3, 2.9, u), mel(2.15, 2.0, u), mel(0.5, 0.2, u)], [BX + 0.2, 1.62, 0.05], 48, 0.5, 0.47, { ...MOYEN, ouverture: 0.0002 })],
+  "LAC-3": ["Toute ta carrière : le banc s'allonge", (c, k) => { const g = k01(c.T, k.stretch - 0.05, k.stretch + 1.9), h = tete(c, "lacombe"); return vue(m3([BX + 2.5, 1.85, 1.35], [BX + 3.6, 3.5, 5.6], g), m3([h[0], h[1] - 0.18, h[2] + 0.25], [BX - 0.6, 1.0, -7.5], g), mel(40, 54, g), 0.5, mel(0.44, 0.52, g), { ...(g > 0.3 ? NET : MOYEN) }, h); }],
+  "LAC-4": ["À chaque fois", (c, _k, u) => { const h = tete(c); return vue([BX + mel(1.95, 1.78, u), mel(1.62, 1.7, u), mel(2.3, 2.15, u)], [h[0] + 0.05, h[1] - 0.1, h[2] - 0.12], 38, 0.47, 0.45, { ...GROS, ouverture: 0.0008 }, h); }],
+  "LAC-5": ["Sur la touche, à regarder les autres", (_c, _k, u) => { const v = lisse(u); return vue([BX + mel(13.5, 5.6, v), mel(1.0, 1.7, v), mel(2.6, 1.0, v)], [BX, mel(1.35, 1.6, v), 0], mel(48, 42, v), 0.5, 0.47, { ...NET, ouverture: 0.0002 }); }],
+  "LAC-6": ["Si t'as besoin de te défouler", (c, _k, u) => { const h = tete(c, "lacombe"); return vue([BX + mel(2.0, 1.85, u), 1.98, mel(1.25, 1.05, u)], [h[0] + 0.1, h[1] - 0.16, h[2] + 0.1], 40, 0.53, 0.45, { ...GROS, ouverture: 0.0007 }, h); }],
+  "LAC-7": ["Bah nettoie le vestiaire", (c, k, u) => choc(vue([BX + mel(3.75, 3.5, u), mel(1.15, 1.3, u), mel(1.7, 1.55, u)], [BX + 0.35, 1.35, 0.12], 44, 0.5, 0.48, { ...MOYEN }, tete(c)), c.T, [k.seau], 0.07)],
+  "SEA-1": ["Dès le lendemain", (c, _k, u) => vue([mel(-1.5, -1.15, u), mel(0.42, 0.6, u), mel(2.95, 2.75, u)], [2.7, 1.35, 0.7], 50, 0.5, 0.47, { ...MOYEN, ouverture: 0.00015 }, tete(c))],
+  "SEA-2": ["Un seau, une éponge", (c, k, u) => { const h = tete(c), f = k01(c.T, k.eponge, k.frotte + 0.1); return vue([mel(-0.62, 0.35, f), mel(0.92, 0.66, f), mel(3.35, 2.95, f)], [mel(-0.36, 0.08, f), mel(1.08, 0.82, f), 0.75], mel(42, 41, u), 0.5, 0.5, { ...MOYEN }, h); }],
+  "SEA-3": ["Il recommence", (c, _k, u) => vue([mel(1.2, 0.95, u), mel(2.75, 2.45, u), mel(4.15, 3.75, u)], [mel(0.35, 0.15, u), 0.72, 0.55], 42, 0.5, 0.48, { ...MOYEN, ouverture: 0.0002 }, tete(c))],
+  "SEA-4": ["Toutes ses années à Cannes", (c, _k, u) => vue([mel(-0.1, 0.0, u), 1.98, mel(4.15, 3.95, u)], [-0.32, 1.98, 0.6], 40, 0.5, 0.45, { ...MOYEN, ouverture: 0.0002 }, tete(c))],
+  "SEA-5": ["Le miroir : ce qu'il deviendra", (_c, _k, u) => { const v = lisse(u); return vue([mel(-2.35, -2.75, v), mel(2.1, 2.2, v), mel(-0.75, -0.55, v)], [-6.0, mel(2.12, 2.16, v), mel(0.62, 0.46, v)], mel(50, 42, v), 0.5, 0.47, { ...MOYEN, ouverture: 0.00012, bloom: 0.34, seuil: 1.2 }); }],
+  "SEA-6": ["Il lave le vestiaire", (c, _k, u) => { const h = tete(c); return vue([mel(-0.55, -0.45, u), mel(0.6, 0.66, u), mel(2.75, 2.6, u)], [h[0] + 0.02, h[1] - 0.18, h[2]], 38, 0.5, 0.45, { ...GROS, ouverture: 0.0007 }, h); }],
+  "DEB-1": ["Le carrelage brille, il jongle", (c, _k, u) => vue([mel(1.5, 1.2, u), mel(0.62, 0.7, u), mel(4.3, 4.0, u)], [0, 1.38, 0.2], 44, 0.5, 0.48, { ...MOYEN, ouverture: 0.0002, bloom: 0.34 }, tete(c))],
+  "DEB-2": ["1989 : le tunnel", (c, _k, u) => { const h = tete(c); return vue([mel(-0.35, -0.2, u), mel(1.75, 1.85, u), h[2] + mel(3.6, 3.0, u)], [mel(0.12, 0.25, u), 1.95, h[2]], 47, 0.5, 0.46, { ...MOYEN, ouverture: 0.00025 }, h); }],
+  "DEB-3": ["Premier match en première division", (c, _k, u) => { const h = tete(c), q = sur(P3, s3(D(c), c.T)), a = mel(1.05, -0.35, lisse(u)), r = mel(3.3, 3.9, u); return vue([q.x + r * Math.cos(a), mel(0.75, 1.25, u), q.z + r * Math.sin(a) + 0.6], [h[0], mel(1.8, 1.75, u), h[2]], 48, 0.5, 0.47, { ...MOYEN, ouverture: 0.0003 }, h); }],
+  "DEB-4": ["Contre Nantes", (_c, _k, u) => vue([mel(0.7, 0.45, u), 0.85, mel(4.7, 4.3, u)], [0, 1.95, 0], 46, 0.5, 0.45, { ...NET })],
+  "NAN-1": ["Et son premier but ?", (c, _k, u) => { const h = tete(c), b = balleB(D(c), c.T).p, q = sur(PB, sB(D(c), c.T) + 4.2); return vue([q.x - mel(1.35, 0.8, u), mel(0.4, 0.5, u), q.z], [mel(h[0], b[0], 0.3), 1.3, h[2]], 48, 0.5, 0.47, { ...MOYEN, ouverture: 0.0003 }, h); }],
+  "NAN-2": ["Contre Nantes aussi", (c, k, u) => choc(vue([mel(-1.9, -1.4, u), mel(1.7, 1.9, u), 45.4], [mel(0.9, 0.95, u), 1.75, 39], 47, 0.5, 0.47, { ...NET }), c.T, [k.filet], 0.1)],
+  "NAN-3": ["Les pauvres", (c, _k, u) => { const h = tete(c, "gardien"); return vue([mel(0.75, 0.6, u), mel(2.0, 2.06, u), mel(42.0, 41.75, u)], [h[0] - 0.12, 1.98, h[2]], 45, 0.54, 0.45, { ...MOYEN, ouverture: 0.0006 }, h); }],
+};
+export const PLANS: PlanLong[] = COUPE.map(([id, sc, mot]) => { const [titre, f] = VUES[id]; return PL("cannes", id, titre, sc, mot, (c) => f(c, K(D(c)), c.p) as never); });

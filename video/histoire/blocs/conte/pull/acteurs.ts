@@ -12,7 +12,7 @@ import {
   CALIN_CH, COURSE, E, ECH, LIT_H, LOU_E, LOU_G, PAPA_C, PORTE_X, PULL_E, RETOUR, SEUIL, TRAVERSE, VENDEUR, dit, magie, seg, souvenir, t, trotte, type Donnees,
 } from "./histoire";
 import { add, doigts, loc, mv, pas, tient, vers, type SqP } from "./outils";
-import { HANCHES, JOINTES, LEVEES, LM, OUVERTES, REPOS, bout, chemin, dandine, etreinte, geo, jusqua, melF, porte, ptM, traine, vague, versMonde, type Fab, type Pull } from "./pull";
+import { HANCHES, JOINTES, LARGES, LEVEES, LM, OUVERTES, REPOS, bout, chemin, dandine, etreinte, geo, jusqua, melF, porte, ptM, traine, vague, versMonde, type Fab, type Pull } from "./pull";
 import { DAME_P } from "./decors";
 
 type Haut = Partial<Pose>;
@@ -143,15 +143,15 @@ function calculePull(d: Donnees, T: number): Pull | null {
     return { ...base, tangage: -sur, col: [mel(0.45, 1.5, k), -0.1 * (1 - k), 0.12 * k], flexion: mel(0.08, 0.5, k), haut: mel(1.02, 0.86, k), gonfle: mel(1, 0.95, k), g: melF(JOINTES, REPOS, k01(T, e.baisse, e.lache + 0.3), 0.4), d: melF(tendu, REPOS, k01(T, e.baisse - 0.1, e.lache + 0.3), 0.5) };
   }
   const or = magie(d, T), sec = k01(T, e.leve - 0.1, e.leve + 1.5);
-  const chaud: Pull = { ...base, mouille: 0.95 * (1 - sec), or: 0.5 * or, trou: "trou" };
+  const chaud: Pull = { ...base, mouille: 0.95 * (1 - sec), or: s === "comprend" || s === "papa" ? 0 : 0.5 * or, trou: "trou" };
   if (s === "leve") {
     const k = borne((T - e.leve) / (e.haut - e.leve)), i = k01(T, e.souffle, e.leve + 0.2);
     return { ...chaud, col: [mel(1.5, 0.12, lisse(k * 0.8 + 0.25 * i)), -0.3 * i, 0.1 * (1 - i)], flexion: mel(0.5, -0.12, k01(T, e.souffle, e.haut)), haut: mel(0.86, 1.12, k01(T, e.souffle, e.haut)), gonfle: mel(0.95, 1.06, k), g: vague(melF(REPOS, LEVEES, k, 0.7), T, 0.1 * k, 1.8), d: vague(melF(REPOS, LEVEES, k, 0.7), T, 0.1 * k, 1.8, 2) };
   }
   if (s === "autour" || s === "tour" || s === "comprend" || s === "papa") {
     const a = k01(T, e.passe, e.serre - 0.1), b = k01(T, e.passe + 0.6, e.serre + 0.1) * 0.55 + 0.45 * k01(T, e.serre, e.pile), se = 0.5 + 0.5 * Math.sin((T - e.pile) * 1.7), serre = T > e.pile ? 0.3 + 0.7 * se : 0;
-    const h = etreinte(b, { ...HUG, serre }), f = melF(vague(LEVEES, T, 0.1, 1.8), h, a, 0.25);
-    return { ...chaud, trou: "trou", col: [mel(0.12, 0.62, a), -0.2 * a, 0.5 * a], flexion: mel(-0.12, 0.2, a), haut: mel(1.12, 0.84, a) + 0.012 * se, gonfle: 1.05, g: f, d: f };
+    const h = etreinte(b, { ...HUG, serre }), a1 = k01(T, e.passe, e.passe + 0.75), a2 = k01(T, e.passe + 0.6, e.serre), a3 = k01(T, e.serre - 0.45, e.serre + 0.15), f = melF(melF(vague(LEVEES, T, 0.1, 1.8), LARGES, a1, 0.25), h, a2, 0.2);
+    return { ...chaud, trou: "trou", vrille: true, col: [mel(0.12, 0.62, a3), -0.2 * a3, 0.5 * a3], flexion: mel(-0.12, 0.2, a3), haut: mel(1.12, 0.84, a) + 0.012 * se, gonfle: 1.05, g: f, d: f };
   }
   const lit: Pull = { p: CALIN_CH, ry: 0, g: REPOS, d: REPOS, sol: CALIN_CH[1] - 0.02, trou: "piece", T, haut: resp(T, 0.016, 1.8), col: [0.55, 0, 0] };
   if (s === "visio") { const m = jusqua([[0.62, 0.7, 0.22], [0.76, 0.45, 0.5], [0.62, 0.36, 0.76], [0.31, 0.42, 0.9]]), v = 0.02 * Math.sin(T * 2.1); return { ...lit, col: [0.82 + v, 0.1, 0.06], flexion: 0.12, g: m, d: m }; }
@@ -204,8 +204,9 @@ export function louCalin(d: Donnees, T: number): ActeurM {
   let q = mixP(v, genoux({ torse: 0.02 }), k);
   const pl = pullDe(d, T), Fo = pl ? geo(pl) : null;
   if (Fo) { const g = add(Fo.epG, [-0.06, -0.24, 0.3]), dr = add(Fo.epD, [0.06, -0.3, 0.3]); q = saisir(p, ry, ECH.lou, q, { g: dr, d: g }, m); }
-  const cote = k01(T, e.serre - 0.2, e.pile + 0.5);
-  q = { ...q, torse: (q.torse ?? 0) + 0.12 * m + rsp, tete: [mel(-0.12 * k01(T, e.genoux + 0.4, e.genoux + 1.0), -1.08, cote), mel(-0.35 * (1 - m), 0.05, cote), mel(0, 0.1, cote)] };
+  const cote = k01(T, e.serre - 0.9, e.serre + 0.1);
+  // elle regarde la manche se lever, puis pose la joue : son visage reste tourné vers nous
+  q = { ...q, torse: (q.torse ?? 0) + 0.12 * m + rsp, tete: [mel(-1.0, -1.2, cote), mel(-0.34 * (1 - m), 0.05, cote), mel(0, 0.1, cote)] };
   const yeuxF = s === "comprend" ? T < e.yeux : s === "papa" ? true : T > e.serre - 0.15;
   const face: Face = s === "autour" && T < e.passe ? F("grand", "haut", "o", [0, 0.6]) : yeuxF ? F("ferme", s === "papa" ? "doux" : "triste", s === "papa" ? "doux" : "triste", [0, 0], ["joues"], s === "papa" ? 2 : 1) : s === "comprend" ? F("grand", "triste", T < e.larme ? "o" : "triste", [0.0, 0.1], ["joues"], T < e.larme ? 1 : 2) : F("grand", "triste", "o", [0, 0.3], ["joues"], 1);
   return lou(T, p, ry, q, face, { o: { posture: k > 0.15 ? "genoux" : "debout", etat: { saisit: ["pull"], recule: true, apparait: s === "papa" && T < e.retour + 0.1 } }, pli: [0.55, 0.55] });
@@ -345,7 +346,7 @@ function calcule(d: Donnees, T: number): ActeurM[] {
       let pose = q.pose;
       if (T > e.contact - 0.35) { pose = mixP(q.pose, { ...q.pose, bg: [-1.5, 0.35, -0.3], bd: [-1.5, 0.35, -0.3] }, k01(T, e.contact - 0.35, e.contact - 0.05)); if (T > j.t1 + 0.24) pose = tient(T, at, q.ry, ECH.lou, { bg: pose.bg, bd: pose.bd }); }
       if (pl && T > e.contact - 0.15) { const Fo = geo(pl); pose = saisir(at, q.ry, ECH.lou, pose, { g: add(Fo.epD, [0.02, -0.62, 0.26]), d: add(Fo.epG, [-0.04, -0.4, 0.28]) }, a); }
-      pose = { ...pose, torse: (pose.torse ?? 0) + 0.1 * a + r, tete: [mel(0, 1.42, cote), mel(-0.12, 0.04, cote), -0.1 * cote] };
+      pose = { ...pose, torse: (pose.torse ?? 0) + 0.1 * a + r, tete: [mel(0, 1.66, cote), mel(-0.12, 0.04, cote), -0.1 * cote] };
       A.push(lou(T, at, q.ry, pose, T < e.contact ? F("joie", "haut", "rire", [0, 0.3], ["joues"]) : F("ferme", "doux", "doux", [0, 0], ["joues"], T > t(d, 12, 13) ? 1 : 0), { ouv: T < e.contact - 0.1 ? 1 : 0, o: { etat: { saisit: ["lit"] } } }));
       break;
     }

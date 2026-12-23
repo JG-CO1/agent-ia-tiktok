@@ -117,7 +117,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     }
     case "rue": {
       const vert = pl === "tranquille" || (pl === "bouton" && T > e.vert) || pl === "tilleuls" || pl === "deux";
-      for (const [p, ry] of [[POTEAU, PI], [[-1.5, TROTTOIR, -3.95], 0]] as Array<[V3, number]>) { const M = repere(p, ry); pq(L, [0, 3.0, 0.275], [0.42, 0.84], texPieton(vert), { M, brut: 1.25 }); const q = pt(M, [0, vert ? 2.8 : 3.2, 0.34]); lueur(L, cam, q, 1.5, vert ? "70,255,150" : "255,80,60", 0.5); }
+      for (const [p, ry] of [[POTEAU, PI], [[-1.5, TROTTOIR, -3.95], 0]] as Array<[V3, number]>) { const M = repere(p, ry); pq(L, [0, 3.0, 0.275], [0.42, 0.84], texPieton(vert), { M, brut: 1.25 }); const q0 = pt(M, [0, vert ? 2.8 : 3.2, 0.34]), ec = [0, 1, 2].map((i) => cam.pos[i] - q0[i]), nq = Math.hypot(ec[0], ec[1], ec[2]) || 1, q = q0.map((x, i) => x + (ec[i] / nq) * 0.7) as V3; lueur(L, cam, q, 1.4, vert ? "70,255,150" : "255,80,60", 0.5); }
       const cl = pl === "bouton" ? fen(T, e.appuie - 0.01, e.appuie + 0.03, e.vert + 0.1, e.vert + 0.4) : 0; lueur(L, cam, [1.98, 1.22, 4.4], 0.7, "255,190,90", cl);
       for (const x of [-14.5, -7.2, 7.4]) lueur(L, cam, [x, 5.0, 4.6], 2.6, "255,214,150", 0.4); for (const x of [-9.5, 6.4]) lueur(L, cam, [x, 5.0, -4.6], 2.6, "255,214,150", 0.4);
       const jt = pl === "reveillon" ? CHAT_RUE(d) : pl === "bonhomme" ? CHAT_PASSE(d) : pl === "tranquille" ? CHAT_TRAVERSE(d) : pl === "deux" ? DEUX_CHAT(d) : null;
@@ -141,7 +141,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       bx(L, [x + 0.34, 0.62, 1.55], [0.06, 0.38, 1.58], "#9A5E34", "bois", undefined, null, undefined, false); bx(L, [x, 0.46, 1.55], [0.66, 0.05, 1.5], "#8A5230", "bois", undefined, null, undefined, false); for (const z of [0.8, 2.3]) bx(L, [x, 0.6, z], [0.66, 0.3, 0.05], "#8A5230", "bois", undefined, null, undefined, false); for (const z of [1.2, 1.9]) boule(L, [x + 0.4, 0.62, z], 0.09, "#D8B44A", "metal");
       if (k > 0.02) {
         bx(L, [x, 0.52, 1.95], [0.5, 0.08, 0.5], "#F2ECE0", "tissu", [0, 0.1, 0], null, undefined, false); bx(L, [x, 0.53, 1.1], [0.46, 0.1, 0.4], "#7A8AA8", "tissu", [0, -0.1, 0], null, undefined, false);
-        const g = patate(d, T)[0], pa = g.q.g[1], K = monde(P_TIROIR, RY_TIROIR, EC, [pa[0], pa[1] - 0.1, pa[2] + 0.06]); if (T > e.sortCravate - 0.12) cravate(L, tr(null, K, [0, RY_TIROIR - 0.25, 0]), [0, 0, 0], { e: 0.8, l: 0.72, sol: 0.52 - K[1], bal: [0.05, 0.12 * Math.sin((T - e.sortCravate) * 5) * Math.exp(-(T - e.sortCravate) * 1.2)] }); else cravate(L, tr(null, [x + 0.2, 0.58, 1.5], [0, -PI / 2, 0]), [0, 0, 0], { e: 0.8, l: 0.6, plaque: PI / 2, bal: [0, 0] });
+        const g = patate(d, T)[0], pa = g.q.g[1], K = monde(P_TIROIR, RY_TIROIR, EC, [pa[0], pa[1] - 0.1, pa[2] + 0.06]); if (T > e.sortCravate - 0.12) cravate(L, tr(null, K, [0, RY_TIROIR - 0.25, 0]), [0, 0, 0], { e: 0.8, l: 0.72, sol: 0.52 - K[1], avant: true, bal: [0.05, 0.12 * Math.sin((T - e.sortCravate) * 5) * Math.exp(-(T - e.sortCravate) * 1.2)] }); else cravate(L, tr(null, [x + 0.2, 0.58, 1.5], [0, -PI / 2, 0]), [0, 0, 0], { e: 0.8, l: 0.6, plaque: PI / 2, bal: [0, 0] });
         lueur(L, cam, [x + 0.15, 0.42, 1.5], 1.9, "255,206,110", 0.3 * k); poussiere(L, T, { c: [x, 1.2, 1.55], s: [0.9, 1.3, 1.3] }, 46, "#FFE29A", 1.3);
       }
       if (pl === "revenu") poussiere(L, T, { c: [0.3, 1.6, 2.6], s: [3, 2.6, 3] }, 40, "#B8CCF2", 0.9); else poussiere(L, T, { c: [0.3, 1.6, 2.6], s: [3, 2.6, 3] }, 30, "#FFE0A0", 1.1); break;

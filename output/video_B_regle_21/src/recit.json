@@ -1,0 +1,263 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "promis",
+  "episode": "regle-promis",
+  "id": "regle-promis",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE DIRE « PROMIS » POUR RIEN… RÈGLE N°21",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de dire « promis » pour rien… Règle n°21",
+    "bio": [
+      "Dans ma ville, quand tu dis « promis », t'as une corde au poignet… et elle tire jusqu'à c'que tu l'fasses.",
+      "La mienne, elle tire depuis trois ans. Hier soir, elle a lâché. Et j'ai cru qu'c'était fini."
+    ],
+    "question": "Et toi, c'est quoi la promesse que t'attends encore ?",
+    "rappel": "Règle n°22 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle21",
+      "#InThisTown",
+      "#Storytime",
+      "#Papa",
+      "#Noel"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai juste dit « promis ». Et la corde m'a embarquée.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon père est au bout d'une corde. Depuis trois ans."
+    },
+    {
+      "texte": "T'as déjà traversé la ville sur les fesses ?"
+    },
+    {
+      "texte": "Ici, tes promesses te traînent par terre. Pour de vrai."
+    },
+    {
+      "texte": "Mon coiffeur a promis à tout l'monde. Il peut plus bouger."
+    }
+  ],
+  "twist": "Règle n°21 : une promesse, ça s'attache. Tu dis « promis », un fil rouge te prend le poignet et te tire jusqu'à ce que tu le fasses. Lina (13 ans, narratrice) traverse la ville sur les fesses pour une copine ; le coiffeur, qui promet à tout le monde, est coincé au milieu de deux cents fils. Et il y a son vieux fil, celui de papa : « J'reviens pour Noël. Promis. » Ça fait trois ans qu'il tire vers la montagne. Tout le monde lui dit de couper : « S'il tire, c'est qu'il est au bout. » Le 24 au soir elle tire à son tour, et toute la ville avec elle… et d'un coup le fil devient tout mou. « C'est fini, ma grande. » Puis le fil glisse sous la porte, comme si on l'enroulait : papa est là, une énorme pelote rouge dans les bras : il s'était perdu, il a suivi le fil. « Un fil qui s'détend, c'est pas quelqu'un qui lâche. C'est quelqu'un qui s'rapproche. » Papa ; pas de mère.",
+  "cloture": "Et toi, c'est quoi la promesse que t'attends encore ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "promis",
+    "Promis",
+    "fil",
+    "papa",
+    "tire",
+    "Noël",
+    "rapproche",
+    "suivi"
+  ],
+  "mots_rouges": [
+    "corde",
+    "coupe",
+    "fini",
+    "mou",
+    "lâche",
+    "rien",
+    "trois"
+  ],
+  "voix_persos": {
+    "narratrice": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.07,
+      "stabilite": 0.38,
+      "style": 0.5
+    },
+    "papa": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 0.98,
+      "stabilite": 0.42,
+      "style": 0.4
+    },
+    "coiffeur": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.1,
+      "stabilite": 0.35,
+      "style": 0.6
+    },
+    "voisin": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 0.98,
+      "stabilite": 0.45,
+      "style": 0.35
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.12,
+  "prononciation": {
+    "n°21": "numéro-vingt-et-un",
+    "n°22": "numéro-vingt-deux"
+  },
+  "scenes": [
+    {
+      "titre": "Embarquée",
+      "texte": "J'ai juste dit « promis ». Et la corde m'a embarquée.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "J'ai juste dit « promis ». Et la corde m'a embarquée.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°21",
+      "texte": "C'est la règle n°21, dans ma ville. Une promesse, ça s'attache. Et ça tire, jusqu'à c'que tu l'fasses.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "C'est la règle n°21, dans ma ville. Une promesse, ça s'attache. Et ça tire, jusqu'à c'que tu l'fasses.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "En chaussettes",
+      "texte": "J'avais promis à ma copine d'passer la voir. J'y suis allée en chaussettes. Et sur les fesses.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "J'avais promis à ma copine d'passer la voir. J'y suis allée en chaussettes. Et sur les fesses.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le coiffeur",
+      "texte": "Notre coiffeur, il promet à tout l'monde. Il peut plus bouger, l'pauvre. J'te prends mardi ! Promis ! … Ah, mince.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Notre coiffeur, il promet à tout l'monde. Il peut plus bouger, l'pauvre.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "coiffeur",
+          "texte": "J'te prends mardi ! Promis ! … Ah, mince.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Le vieux fil",
+      "texte": "Et y'a mon fil à moi. Le plus vieux. Il est à mon père. J'reviens pour Noël. Promis.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Et y'a mon fil à moi. Le plus vieux. Il est à mon père.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "papa",
+          "texte": "J'reviens pour Noël. Promis.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Trois ans",
+      "texte": "C'était y'a trois ans. Et ça tire toujours. Même la nuit. Même quand j'dors.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "C'était y'a trois ans. Et ça tire toujours. Même la nuit. Même quand j'dors.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Coupe",
+      "texte": "Tout l'monde me dit : coupe. Moi, j'dis non. S'il tire, c'est qu'il est au bout.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Tout l'monde me dit : coupe. Moi, j'dis non. S'il tire, c'est qu'il est au bout.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Toute la ville",
+      "texte": "Mais hier soir, j'en pouvais plus. J'ai attrapé l'fil, et c'est moi qu'ai tiré. Et le coiffeur est venu. Et la voisine. Et toute la ville !",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Mais hier soir, j'en pouvais plus. J'ai attrapé l'fil, et c'est moi qu'ai tiré. Et le coiffeur est venu. Et la voisine. Et toute la ville !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tout mou",
+      "texte": "Et d'un coup… plus rien. Le fil était par terre. Tout mou. C'est fini, ma grande.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Et d'un coup… plus rien. Le fil était par terre. Tout mou.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "voisin",
+          "texte": "C'est fini, ma grande.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Sous la porte",
+      "texte": "J'suis rentrée. J'ai même pas allumé. Et là, j'ai vu l'fil bouger. Il glissait sous la porte. Comme si quelqu'un l'enroulait.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "J'suis rentrée. J'ai même pas allumé. Et là, j'ai vu l'fil bouger. Il glissait sous la porte. Comme si quelqu'un l'enroulait.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "La pelote",
+      "texte": "J'suis en retard, ma puce. J'm'étais perdu. Alors… j'ai suivi l'fil.",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "J'suis en retard, ma puce. J'm'étais perdu. Alors… j'ai suivi l'fil.",
+          "pause_avant": 1.3
+        }
+      ]
+    },
+    {
+      "titre": "Se rapproche",
+      "texte": "En fait, un fil qui s'détend, c'est pas quelqu'un qui lâche. C'est quelqu'un qui s'rapproche.",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "En fait, un fil qui s'détend, c'est pas quelqu'un qui lâche. C'est quelqu'un qui s'rapproche.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°22. Et toi, c'est quoi la promesse que t'attends encore ?",
+      "repliques": [
+        {
+          "qui": "narratrice",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°22. Et toi, c'est quoi la promesse que t'attends encore ?",
+          "pause_avant": 0.55
+        }
+      ]
+    }
+  ]
+}

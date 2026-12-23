@@ -35,7 +35,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 0 — l'impossible est déjà là : deux garçons sur la photo, un seul sur le tabouret
   P("fente", "Deux sur la photo, un seul sur le tabouret", 0, 0, (c) => { const k = vif(c.p); return { cam: { ...CAM0, pos: plus(CAM0.pos as V3, [0.03 * (1 - k), 0, 0.12 * (1 - k)]) }, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), cine: { focus: 1.75, ouverture: 0.0002, flou: 0.0012, ...BLANC } } as EtatA; }),
   // 1 — très gros plan sur la photo : de Léo à l'autre
-  P("deux", "Sur la photo, on est deux", 0, 5, (c) => { const k = lisse((c.p - 0.25) / 0.6), [p, s] = devantPhoto(1, mel(-0.045, 0.05, k), mel(0.8, 0.62, k)); return v(p, s, 40, BLANC, { sy: 0.4, flou: 0.004 }); }),
+  P("deux", "Sur la photo, on est deux", 0, 5, (c) => { const k = lisse((c.p - 0.25) / 0.6), [p, s] = devantPhoto(1, mel(-0.03, 0.01, k), mel(0.84, 0.76, k)); return v(p, s, 40, BLANC, { sy: 0.4, flou: 0.004 }); }),
   // 2 — Léo nous montre la bande, puis on plonge dedans
   P("jure", "J'te jure", 1, 0, (c) => {
     const e = E(D(c)), q = tenueVisage(c.T, 1, "deux"), k = lisse((c.T - e.approche) / 0.85), ph = pt(q.M, [mel(0, 0.05, k), photoY(1), 0]);

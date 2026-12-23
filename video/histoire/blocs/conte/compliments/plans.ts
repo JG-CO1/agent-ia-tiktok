@@ -59,8 +59,8 @@ export const PLANS_COMPLIMENTS: PlanGen[] = [
   // 8. L'AVALANCHE
   P("s8p1", "« Oh là là là… » : la machine tremble, VRAI explose, la vague déferle", 7, 0, (c) => {
     const e = E(N(c)), T = c.T;
-    if (T < e.gros) return v(m3([0.6, 2.6, 3.7], [0.62, 2.55, 3.3], k01(T, e.c("s8p1"), e.gros)), [0.55, 2.5, -0.5], 57, 0.5, 0.42, { flou: 0.35 });
-    if (T < e.vague) { const k = k01(T, e.gros, e.boum), s = secousse(T, 0.05 * k + 0.06 * (T > e.boum ? 1 : 0)); return v(plusV(m3([0.75, 2.2, 2.6], [0.95, 2.2, 1.9], k), s), [MACHINE[0], H_C + 1.0, 0], 46, 0.5, 0.42, { flou: 0.4, fx: { flash: ["#C8FFD0", 0.55 * fen(T, e.boum - 0.01, e.boum, e.boum + 0.03, e.boum + 0.09)] } }); }
+    if (T < e.gros) return v(m3([0.6, 2.6, 3.7], [0.62, 2.55, 3.3], k01(T, e.c("s8p1"), e.gros)), [0.62, 2.5, -0.5], 61, 0.5, 0.42, { flou: 0.35 });
+    if (T < e.vague) { const k = k01(T, e.gros, e.boum), s = secousse(T, 0.05 * k + 0.06 * (T > e.boum ? 1 : 0)); return v(plusV(m3([0.75, 2.2, 2.6], [0.95, 2.2, 1.9], k), s), [MACHINE[0], H_C + 1.0, 0], 46, 0.5, 0.42, { flou: 0.4, fx: { flash: ["#C8FFD0", 0.42 * fen(T, e.boum - 0.01, e.boum, e.boum + 0.03, e.boum + 0.09)] } }); }
     const k = k01(T, e.vague, e.surf), s = secousse(T, 0.05); return v(plusV(m3([0.0, 3.15, 5.9], [0.0, 3.1, 6.25], k), s), [-0.3, 2.6, 0], 54, 0.5, 0.42, { flou: 0.1 });
   }),
   // 9. LA MONNAIE

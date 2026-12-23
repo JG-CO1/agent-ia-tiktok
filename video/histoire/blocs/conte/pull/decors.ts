@@ -82,7 +82,7 @@ export const pointG = (g: [number, number], u: number): V3 => [mel(X_G, 0.45, u)
 function rue(amb: Amb): ListeO {
   const L = liste();
   bx(L, [0, -0.3, -20], [150, 0.6, 130], NEIGE, "neige", undefined, null, undefined, "sol");
-  bx(L, [-2.0, 0.006, -24], [3.0, 0.012, 62], NEIGE2, "neige", undefined, null, undefined, F); for (const x of [-3.0, -1.35]) bx(L, [x, 0.014, -24], [0.22, 0.012, 62], "#BCCEE8", "neige", undefined, null, undefined, F);
+  for (let i = 0; i < 13; i++) { const zt = 7 - (i + 0.5) * (62 / 13); bx(L, [-2.0, -0.018, zt], [3.0, 0.06, 62 / 13 + 0.01], NEIGE2, "neige", undefined, null, undefined, F); for (const x of [-3.0, -1.35]) bx(L, [x, -0.01, zt], [0.22, 0.06, 62 / 13 + 0.01], "#BCCEE8", "neige", undefined, null, undefined, F); } // tronçons courts : une bande de 62 u trop fine noircit des pixels
   // bourrelets de neige le long des murs
   for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, z = 6 - i * 1.05; if (s > 0 && z > -8.5) continue; bx(L, [s < 0 ? X_G + 0.55 + 0.3 * alea(i) : -0.1 + 0.3 * alea(i), 0.12, z], [0.9 + 0.6 * alea(i * 3), 0.4 + 0.3 * alea(i * 7), 1.7], NEIGE, "neige", [0.05, i, 0.06], null, undefined, F); }
   for (const [x, z, a, b, c] of [[2.9, 0.75, 1.6, 0.42, 0.8], [4.6, 0.9, 2.2, 0.55, 0.9], [0.0, 0.35, 0.5, 0.26, 0.5], [6.4, 1.4, 1.8, 0.5, 1.4]]) bx(L, [x, b / 2 - 0.05, z], [a, b, c], NEIGE, "neige", [0.04, x, 0.03], null, undefined, F);
@@ -135,8 +135,9 @@ export function porteRue(L: ListeO, a: number, tremble = 0): M4 {
 export const E_X = 2.6, E_MUR = -2.4, E_H = 4.6, E_LARG = 1.7, E_HAUT = 3.6;
 export const CHARN: V3 = [-E_LARG / 2, 0.02, E_MUR + 0.08];
 const BLEU = "#6FA0AC", BLEU2 = "#F1EADB";
-function entree(matin: boolean): ListeO {
-  const L = liste(), XD = matin ? 5.2 : E_X, c = matin ? "#7DB0BA" : BLEU, sb = { h: 1.2, c: BLEU2, k: "bois" as Fam };
+/** `large` : le mur de droite recule (hors champ) pour filmer l'étreinte de côté. */
+function entree(matin: boolean, large = matin): ListeO {
+  const L = liste(), XD = large ? 5.2 : E_X, c = matin ? "#7DB0BA" : BLEU, sb = { h: 1.2, c: BLEU2, k: "bois" as Fam };
   sol(L, (XD - E_X) / 2, 2.2, E_X + XD, 9.2, "#A8703C", "parquet");
   mur(L, [-E_X, E_MUR], [XD, E_MUR], E_H, { c, soubassement: sb, ouv: [{ d: E_X - E_LARG / 2, l: E_LARG, h: E_HAUT }], cadre: "#F6F0E2" });
   mur(L, [-E_X, 6.6], [-E_X, E_MUR], E_H, { c, soubassement: sb }); mur(L, [XD, E_MUR], [XD, 6.6], E_H, { c, soubassement: sb }); mur(L, [XD, 6.6], [-E_X, 6.6], E_H, { c, soubassement: sb });
@@ -277,5 +278,5 @@ function carte(): ListeO {
   for (const [i, k] of [[9.3, 13], [2.2, 8], [9.0, 6.4]]) { const P = caseP(i, k); mini(P[0], relief(Math.round(i), Math.round(k)) - 0.05, P[2], "#E6C98E", "#8A4A3E", 0.42, i); }
   return L;
 }
-export const fixe = memoLieu((ou) => (ou === "rue-jour" ? rue("jour") : ou === "rue-soir" ? rue("soir") : ou === "rue-nuit" ? rue("nuit") : ou === "entree" ? entree(false) : ou === "entree-matin" ? entree(true) : ou === "chambre-jour" ? chambre(false, false) : ou === "chambre-miroir" ? chambre(true, false) : ou === "chambre-soir" ? chambre(false, true) : ou === "cabine" ? cabine() : ou === "carte" ? carte() : liste()));
+export const fixe = memoLieu((ou) => (ou === "rue-jour" ? rue("jour") : ou === "rue-soir" ? rue("soir") : ou === "rue-nuit" ? rue("nuit") : ou === "entree" ? entree(false) : ou === "entree-large" ? entree(false, true) : ou === "entree-matin" ? entree(true) : ou === "chambre-jour" ? chambre(false, false) : ou === "chambre-miroir" ? chambre(true, false) : ou === "chambre-soir" ? chambre(false, true) : ou === "cabine" ? cabine() : ou === "carte" ? carte() : liste()));
 void cable;

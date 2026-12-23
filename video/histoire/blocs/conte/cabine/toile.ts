@@ -104,8 +104,8 @@ const NEUTRE = F("normal", "doux", "doux"), RIRE = F("joie", "haut", "rire"), LA
 const duo = (cle: string, a: Partial<Buste>, b: Partial<Buste>, chaud = false): Photo => ({ cle, chaud, gens: [{ q: "enzo", x: 0.72, y: 0.47, s: 0.35, f: NEUTRE, ...b }, { q: "leo", x: 0.29, y: 0.52, s: 0.37, f: NEUTRE, ...a }] });
 export type Bande = "deux" | "coucou" | "retourne" | "quatre" | "s0" | "s1" | "s2" | "s3" | "s4" | "s5";
 const p4 = (cle: string, f: Face[], r: number): Photo => ({ cle, gens: [
-  { q: "papa", x: 0.25, y: 0.3, s: 0.32, r: 0.1 + r, f: f[0], ouv: 1 }, { q: "maman", x: 0.75, y: 0.31, s: 0.31, r: -0.1 + r, f: f[1], ouv: 1 },
-  { q: "leo", x: 0.28, y: 0.72, s: 0.34, r: 0.08 - r, f: f[2], ouv: 1 }, { q: "enzo", x: 0.72, y: 0.71, s: 0.34, r: -0.08 - r, f: f[3], ouv: 1 }] });
+  { q: "papa", x: 0.2, y: 0.25, s: 0.31, r: 0.1 + r, f: f[0], ouv: 1 }, { q: "maman", x: 0.8, y: 0.26, s: 0.3, r: -0.1 + r, f: f[1], ouv: 1 },
+  { q: "leo", x: 0.35, y: 0.77, s: 0.3, r: 0.06 - r, f: f[2], ouv: 1 }, { q: "enzo", x: 0.67, y: 0.77, s: 0.3, r: -0.06 - r, f: f[3], ouv: 1 }] });
 export const BANDES: Record<Bande, Photo[]> = {
   deux: [duo("d0", {}, {}), duo("d1", { f: SOUR, r: 0.06 }, { f: SOUR, r: -0.06 }), duo("d2", { f: LANGUE, r: -0.08 }, { f: LANGUE, r: 0.08 }), duo("d3", { f: OH }, { f: OH })],
   coucou: [duo("d0", {}, {}), duo("c1", { x: 0.25, f: NEUTRE }, { x: 0.66, y: 0.5, f: F("joie", "haut", "rire"), ouv: 1, main: [1, 0.05] }), duo("c2", { x: 0.24, f: SOUR }, { x: 0.64, y: 0.48, f: SOUR, main: [1, 0.3] }), duo("c3", { x: 0.25, f: OH }, { x: 0.66, f: LANGUE, main: [1, -0.05] })],

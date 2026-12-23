@@ -1,0 +1,447 @@
+{
+ "titre": "Dans ma ville, il est interdit de dire « promis » pour rien… Règle n°21",
+ "duree_s": 79.34,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 215,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Embarquée",
+   "debut_s": 0,
+   "fin_s": 3.92,
+   "texte": "J'ai juste dit « promis ». Et la corde m'a embarquée.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'ai juste dit « promis ». Et la corde m'a embarquée.",
+     "debut_s": 0.09,
+     "fin_s": 3.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "traine",
+     "debut_s": 0,
+     "duree_s": 2,
+     "image": "IMAGE 0 — « J'ai dit “promis” » (accroche) : Lina assise par terre, TIRÉE à toute vitesse vers nous par la corde rouge, gerbes de neige, bouche ouverte ; elle nous rattrape et passe sous la caméra"
+    },
+    {
+     "id": "embarquee",
+     "debut_s": 2,
+     "duree_s": 1.87,
+     "image": "« Et la corde m'a embarquée » (gros plan de profil) : son bras tendu, ses joues qui vibrent, les façades qui filent"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°21",
+   "debut_s": 3.92,
+   "fin_s": 10.81,
+   "texte": "C'est la règle n°21, dans ma ville. Une promesse, ça s'attache. Et ça tire, jusqu'à c'que tu l'fasses.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "C'est la règle n°21, dans ma ville. Une promesse, ça s'attache. Et ça tire, jusqu'à c'que tu l'fasses.",
+     "debut_s": 3.92,
+     "fin_s": 10.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "panneau",
+     "debut_s": 3.86,
+     "duree_s": 2.57,
+     "image": "« C'est la règle n°21, dans ma ville » : le panneau, la rue en pente, la montagne ; Lina traverse l'image, les voisins ne s'étonnent même plus"
+    },
+    {
+     "id": "noeud",
+     "debut_s": 6.43,
+     "duree_s": 1.79,
+     "image": "« Une promesse, ça s'attache » (gros plan) : un fil jaillit du poignet du petit, fait trois tours au poignet du grand, et serre"
+    },
+    {
+     "id": "tirent",
+     "debut_s": 8.22,
+     "duree_s": 2.53,
+     "image": "« Et ça tire. Jusqu'à c'que tu l'fasses » : un monsieur décroche de son lampadaire et file sur les talons jusqu'au petit au ballon ; fait : le fil éclate en étincelles"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "En chaussettes",
+   "debut_s": 10.81,
+   "fin_s": 15.62,
+   "texte": "J'avais promis à ma copine d'passer la voir. J'y suis allée en chaussettes. Et sur les fesses.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'avais promis à ma copine d'passer la voir. J'y suis allée en chaussettes. Et sur les fesses.",
+     "debut_s": 10.81,
+     "fin_s": 15.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "promet",
+     "debut_s": 10.75,
+     "duree_s": 2.14,
+     "image": "« J'avais promis à ma copine d'passer la voir » : le fil entre par la porte, lui saisit le poignet, et l'arrache à son téléphone"
+    },
+    {
+     "id": "chaussettes",
+     "debut_s": 12.89,
+     "duree_s": 1.36,
+     "image": "« J'y suis allée en chaussettes » (gros plan) : deux chaussettes dépareillées en guise de skis, la neige gicle"
+    },
+    {
+     "id": "sonne",
+     "debut_s": 14.25,
+     "duree_s": 1.31,
+     "image": "« Et sur les fesses » : elle arrive chez sa copine et sonne avec le front ; la porte s'ouvre, le toit se vide"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le coiffeur",
+   "debut_s": 15.62,
+   "fin_s": 22.89,
+   "texte": "Notre coiffeur, il promet à tout l'monde. Il peut plus bouger, l'pauvre. J'te prends mardi ! Promis ! … Ah, mince.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Notre coiffeur, il promet à tout l'monde. Il peut plus bouger, l'pauvre.",
+     "debut_s": 15.62,
+     "fin_s": 19.71
+    },
+    {
+     "qui": "coiffeur",
+     "texte": "J'te prends mardi ! Promis ! … Ah, mince.",
+     "debut_s": 19.63,
+     "fin_s": 22.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "salon",
+     "debut_s": 15.56,
+     "duree_s": 4.01,
+     "image": "« Notre coiffeur, il promet à tout l'monde. Il peut plus bouger » : suspendu au milieu de deux cents fils tendus, comme dans une toile, les ciseaux à dix centimètres d'une mèche"
+    },
+    {
+     "id": "mardi",
+     "debut_s": 19.57,
+     "duree_s": 3.26,
+     "image": "LE COIFFEUR (gros plan) : « J'te prends mardi ! Promis ! … Ah, mince. » : un nouveau fil claque à sa dernière main libre"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le vieux fil",
+   "debut_s": 22.89,
+   "fin_s": 28.69,
+   "texte": "Et y'a mon fil à moi. Le plus vieux. Il est à mon père. J'reviens pour Noël. Promis.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Et y'a mon fil à moi. Le plus vieux. Il est à mon père.",
+     "debut_s": 22.89,
+     "fin_s": 26.34
+    },
+    {
+     "qui": "papa",
+     "texte": "J'reviens pour Noël. Promis.",
+     "debut_s": 26.39,
+     "fin_s": 28.48
+    }
+   ],
+   "plans": [
+    {
+     "id": "vieux",
+     "debut_s": 22.83,
+     "duree_s": 2.29,
+     "image": "« Et y'a mon fil à moi. Le tout vieux » (gros plan) : à son autre poignet, un fil usé, raccommodé, tendu tout droit vers la montagne"
+    },
+    {
+     "id": "depart",
+     "debut_s": 25.11,
+     "duree_s": 3.52,
+     "image": "« Il part de mon père » puis LE PAPA : « J'reviens pour Noël. Promis. » : valise, à genoux, front contre front ; le fil se noue aux deux poignets"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Trois ans",
+   "debut_s": 28.69,
+   "fin_s": 33.41,
+   "texte": "C'était y'a trois ans. Et ça tire toujours. Même la nuit. Même quand j'dors.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "C'était y'a trois ans. Et ça tire toujours. Même la nuit. Même quand j'dors.",
+     "debut_s": 28.69,
+     "fin_s": 33.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "saisons",
+     "debut_s": 28.63,
+     "duree_s": 2.64,
+     "image": "« C'était y'a trois ans. Et ça tire toujours » : la même marche, quatre saisons, elle grandit ; on étend le linge sur le fil, un oiseau s'y pose"
+    },
+    {
+     "id": "dort",
+     "debut_s": 31.27,
+     "duree_s": 2.07,
+     "image": "« Même la nuit. Même quand j'dors » : elle dort, le bras levé tout droit ; le fil sort par la fenêtre et file vers la montagne, sous les étoiles"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Coupe",
+   "debut_s": 33.41,
+   "fin_s": 38.14,
+   "texte": "Tout l'monde me dit : coupe. Moi, j'dis non. S'il tire, c'est qu'il est au bout.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Tout l'monde me dit : coupe. Moi, j'dis non. S'il tire, c'est qu'il est au bout.",
+     "debut_s": 33.41,
+     "fin_s": 38
+    }
+   ],
+   "plans": [
+    {
+     "id": "coupe",
+     "debut_s": 33.35,
+     "duree_s": 1.64,
+     "image": "« Tout l'monde me dit : “Coupe.” » : un, deux, trois habitants, des ciseaux de plus en plus grands"
+    },
+    {
+     "id": "non",
+     "debut_s": 34.99,
+     "duree_s": 3.09,
+     "image": "« Moi j'dis non. S'il tire, c'est qu'y'a quelqu'un au bout » (gros plan) : elle serre le fil contre elle et regarde la montagne"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Toute la ville",
+   "debut_s": 38.14,
+   "fin_s": 46.6,
+   "texte": "Mais hier soir, j'en pouvais plus. J'ai attrapé l'fil, et c'est moi qu'ai tiré. Et le coiffeur est venu. Et la voisine. Et toute la ville !",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Mais hier soir, j'en pouvais plus. J'ai attrapé l'fil, et c'est moi qu'ai tiré. Et le coiffeur est venu. Et la voisine. Et toute la ville !",
+     "debut_s": 38.14,
+     "fin_s": 46.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "attrape",
+     "debut_s": 38.08,
+     "duree_s": 3.14,
+     "image": "« Mais l'24 au soir, j'en pouvais plus. J'ai attrapé l'fil » : la nuit, les larmes ; elle le saisit à deux mains"
+    },
+    {
+     "id": "renfort",
+     "debut_s": 41.22,
+     "duree_s": 3.32,
+     "image": "« Et c'est moi qu'ai tiré. Et l'coiffeur est venu. Et la voisine » : les talons dans la neige, vu de face, la file se forme derrière elle"
+    },
+    {
+     "id": "ville",
+     "debut_s": 44.54,
+     "duree_s": 2,
+     "image": "EFFET — « Et toute la ville » : la rue entière tire, le fil brille et vibre jusqu'à la montagne, la neige tombe des toits, les guirlandes s'allument une à une"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Tout mou",
+   "debut_s": 46.6,
+   "fin_s": 53.33,
+   "texte": "Et d'un coup… plus rien. Le fil était par terre. Tout mou. C'est fini, ma grande.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Et d'un coup… plus rien. Le fil était par terre. Tout mou.",
+     "debut_s": 46.6,
+     "fin_s": 50.91
+    },
+    {
+     "qui": "voisin",
+     "texte": "C'est fini, ma grande.",
+     "debut_s": 51.14,
+     "fin_s": 53.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "lache",
+     "debut_s": 46.54,
+     "duree_s": 2,
+     "image": "EFFET — « Et d'un coup… plus rien » : le fil lâche, toute la file part à la renverse, en dominos, au ralenti, dans un nuage de neige"
+    },
+    {
+     "id": "mou",
+     "debut_s": 48.54,
+     "duree_s": 2.54,
+     "image": "« Le fil, il est par terre. Tout mou » (gros plan) : il pend de son poignet, il fait des boucles dans la neige"
+    },
+    {
+     "id": "fini",
+     "debut_s": 51.08,
+     "duree_s": 2.2,
+     "image": "LE VIEUX VOISIN : « C'est fini, ma grande. » : sa main sur l'épaule de Lina ; derrière, la ville baisse la tête"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Sous la porte",
+   "debut_s": 53.33,
+   "fin_s": 61.53,
+   "texte": "J'suis rentrée. J'ai même pas allumé. Et là, j'ai vu l'fil bouger. Il glissait sous la porte. Comme si quelqu'un l'enroulait.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "J'suis rentrée. J'ai même pas allumé. Et là, j'ai vu l'fil bouger. Il glissait sous la porte. Comme si quelqu'un l'enroulait.",
+     "debut_s": 53.33,
+     "fin_s": 60.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "rentre",
+     "debut_s": 53.27,
+     "duree_s": 2.36,
+     "image": "« J'suis rentrée. J'ai même pas allumé » : l'entrée sombre, elle rentre, la porte se referme, sa main retombe à côté de l'interrupteur"
+    },
+    {
+     "id": "bouge",
+     "debut_s": 55.63,
+     "duree_s": 1.86,
+     "image": "« Et là, j'ai vu l'fil bouger » (gros plan) : assise par terre, elle relève la tête ; devant elle, une boucle a frémi"
+    },
+    {
+     "id": "glisse",
+     "debut_s": 57.49,
+     "duree_s": 2.11,
+     "image": "« Il glissait, tout seul, sous la porte. Comme si quelqu'un… » (ras du sol) : les boucles se déroulent et filent dans la lumière, de plus en plus vite ; deux pieds s'arrêtent derrière"
+    },
+    {
+     "id": "retient",
+     "debut_s": 59.6,
+     "duree_s": 1.88,
+     "image": "« …l'enroulait » (gros plan) : elle retient son souffle ; le loquet tourne, la lumière balaie son visage"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La pelote",
+   "debut_s": 61.53,
+   "fin_s": 66.39,
+   "texte": "J'suis en retard, ma puce. J'm'étais perdu. Alors… j'ai suivi l'fil.",
+   "repliques": [
+    {
+     "qui": "papa",
+     "texte": "J'suis en retard, ma puce. J'm'étais perdu. Alors… j'ai suivi l'fil.",
+     "debut_s": 61.53,
+     "fin_s": 65.98
+    }
+   ],
+   "plans": [
+    {
+     "id": "pelote",
+     "debut_s": 61.47,
+     "duree_s": 2.29,
+     "image": "LE PAPA : « J'suis en retard, ma puce. » : couvert de neige, à contre-jour, une ÉNORME pelote rouge dans les bras"
+    },
+    {
+     "id": "perdu",
+     "debut_s": 63.76,
+     "duree_s": 2.57,
+     "image": "LE PAPA (gros plan) : « J'm'étais perdu. Alors… j'ai suivi l'fil. » : les larmes, le givre dans la barbe, au-dessus de la pelote"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Se rapproche",
+   "debut_s": 66.39,
+   "fin_s": 71.52,
+   "texte": "En fait, un fil qui s'détend, c'est pas quelqu'un qui lâche. C'est quelqu'un qui s'rapproche.",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "En fait, un fil qui s'détend, c'est pas quelqu'un qui lâche. C'est quelqu'un qui s'rapproche.",
+     "debut_s": 66.39,
+     "fin_s": 71.34
+    }
+   ],
+   "plans": [
+    {
+     "id": "calin",
+     "debut_s": 66.33,
+     "duree_s": 3.33,
+     "image": "« En fait, quand l'fil s'détend, c'est pas qu'on t'lâche » : elle court, il ouvre les bras, la pelote roule"
+    },
+    {
+     "id": "poignets",
+     "debut_s": 69.66,
+     "duree_s": 1.8,
+     "image": "« C'est qu'quelqu'un s'rapproche » (gros plan) : les deux poignets, le fil n'a plus que quelques centimètres"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 71.52,
+   "fin_s": 78.31,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°22. Et toi, c'est quoi la promesse que t'attends encore ?",
+   "repliques": [
+    {
+     "qui": "narratrice",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°22. Et toi, c'est quoi la promesse que t'attends encore ?",
+     "debut_s": 71.52,
+     "fin_s": 78.04
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 71.46,
+     "duree_s": 4.04,
+     "image": "« Abonne-toi, et t'es d'la ville. Demain, règle n°22 » : le papa et Lina au pied du panneau du lendemain, la ville en fête"
+    },
+    {
+     "id": "question",
+     "debut_s": 75.5,
+     "duree_s": 3.81,
+     "image": "« Et toi, y'a une promesse qui t'attend encore ? » (gros plan) : Lina nous regarde ; un fil rouge, tout près de nous, se tend"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi la promesse que t'attends encore ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°22."
+}

@@ -126,10 +126,10 @@ export function feu(L: ListeO, p: V3, ry: number): M4 {
 }
 function rue(): ListeO {
   const L = liste();
-  sol(L, 0, 0, 90, 90, "#5A6480", "pave", -0.0); bx(L, [0, 0.004, 0], [90, 0.012, 5.6], "#6A7492", "beton", undefined, null, undefined, false);
+  sol(L, 0, 0, 90, 90, "#5A6480", "pave", -0.0); for (let i = 0; i < 15; i++) bx(L, [-42 + i * 6, -0.02, 0], [6, 0.06, 5.6], "#6A7492", "beton", undefined, null, undefined, false);
   for (const [z, w] of [[8.4, 10.1], [-9.4, 12.1]] as Array<[number, number]>) bx(L, [0, TROTTOIR / 2, z], [90, TROTTOIR, w], "#C4D0E8", "neige", undefined, null, undefined, false);
   for (const z of [3.38, -3.38]) bx(L, [0, TROTTOIR / 2 - 0.004, z], [90, TROTTOIR, 0.22], "#9AA4BC", "beton", undefined, null, undefined, false); for (const z of [2.7, -2.7]) for (let i = 0; i < 34; i++) { const x = -33 + i * 2 + alea(i); if (Math.abs(x - 0.5) > 2) bx(L, [x, 0.08, z + 0.3 * alea(i * 3) * Math.sign(z)], [1.7, 0.16 + 0.2 * alea(i * 5), 0.7], "#D8E2F6", "neige", [0, alea(i * 7), 0], null, undefined, false); }
-  for (let i = 0; i < 7; i++) bx(L, [0.5, 0.016, -2.75 + i * 0.92], [3.2, 0.02, 0.5], "#F2F6FF", "beton", undefined, null, undefined, false);
+  for (let i = 0; i < 7; i++) bx(L, [0.5, -0.004, -2.75 + i * 0.92], [3.2, 0.06, 0.5], "#F2F6FF", "beton", undefined, null, undefined, false);
   // vitrines derrière le trottoir de départ
   boutique(L, -22.6, 9.6, 1, "JOUETS", "#C85A3A"); boutique(L, -16.2, 9.6, 2, "LIBRAIRIE", "#3E7A8A"); boutique(L, -9.8, 9.6, 0, "BOULANGERIE", "#D88A3A"); boutique(L, -3.4, 9.6, 1, "JOUETS", "#B8484A"); boutique(L, 3.0, 9.6, 2, "LIBRAIRIE", "#3E6A9A"); boutique(L, 9.4, 9.6, 0, "PÂTISSERIE", "#9A4A7A");
   // lampadaires, sapins, voitures, banc
@@ -172,7 +172,7 @@ function accueil(): ListeO {
 }
 function etage(passe: boolean, loin = false): ListeO {
   const L = liste();
-  if (loin) sol(L, 0, 2.4, 8.2, 12.2, "#B07A48", "parquet"); else sol(L, 0, -0.1, 8.2, 7.2, "#B07A48", "parquet"); if (!loin) sol(L, 0, 5.3, 24, 3.4, "#D8C49A", "carrelage"); bx(L, [0, 0.012, 5.2], [24, 0.02, 1.7], "#7A3A3E", "laine", undefined, null, undefined, false); bx(L, [0, 0.016, 5.2], [24, 0.02, 1.4], "#A84E4A", "laine", undefined, null, undefined, false);
+  if (loin) sol(L, 0, 2.4, 8.2, 12.2, "#B07A48", "parquet"); else sol(L, 0, -0.1, 8.2, 7.2, "#B07A48", "parquet"); if (!loin) sol(L, 0, 5.3, 24, 3.4, "#D8C49A", "carrelage"); for (const x of [-9, -3, 3, 9]) { bx(L, [x, -0.008, 5.2], [6, 0.06, 1.7], "#7A3A3E", "laine", undefined, null, undefined, false); bx(L, [x, -0.004, 5.2], [6, 0.06, 1.4], "#A84E4A", "laine", undefined, null, undefined, false); }
   const p1 = passe ? "#D8A868" : "#86AE92", p2 = passe ? "#C89858" : "#7AA286";
   mur(L, [-4, -3.6], [4, -3.6], loin ? 7 : 5, { c: p1, k: "papier", plinthe: "#F2EAD8", cadre: "#F6F0E2", ouv: [{ d: 2.7, l: 2.6, h: 2.3, y: 1.35 }] }); mur(L, [-4, 3.5], [-4, -3.6], loin ? 7 : 5, { c: p2, k: "papier", plinthe: "#F2EAD8" }); mur(L, [4, -3.6], [4, 3.5], loin ? 7 : 5, { c: p2, k: "papier", plinthe: "#F2EAD8" });
   if (!loin) mur(L, [-12, 3.55], [12, 3.55], 5, { c: "#E8C890", k: "platre", ep: 0.24, plinthe: "#8A5A34", cadre: "#8A5A34", ouv: [{ d: 12.3, l: 1.7, h: 3.3 }] }); mur(L, [12, 7.05], [-12, 7.05], 5, { c: "#E8C890", k: "platre", plinthe: "#8A5A34", soubassement: { h: 1.2, c: "#5A8A7A", k: "bois" } });

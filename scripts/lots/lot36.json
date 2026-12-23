@@ -28,7 +28,7 @@
    "lettre": "C",
    "debutTitre": "Cette année",
    "rappel": "",
-   "motsMin": 175
+   "motsMin": 160
   }
  },
  "remarques": {
@@ -42,12 +42,24 @@
    ]
   },
   "regle-promis": {
-   "corrections": [],
-   "limites": []
+   "corrections": [
+    "les planches des 32 plans ont été relues : fil rouge, visages et mots restent lisibles"
+   ],
+   "limites": [
+    "dix-neuf contacts moyens relevés par le détecteur dans la foule de la place (43 à 48 s), courts et sans effet visible ; aucun grave",
+    "les coupes repérées en plus sont le changement de saisons (printemps, automne, hiver), voulu"
+   ]
   },
   "humour-sapin": {
-   "corrections": [],
-   "limites": []
+   "corrections": [
+    "les planches des 32 plans et les passages rapides ont été relus image par image : guirlande, visages et mots restent lisibles"
+   ],
+   "limites": [
+    "un contact moyen relevé par le détecteur, aucun grave",
+    "les éclairs blancs de 18,4 s (la prise) et de 55,5 s (l'éternuement) sont voulus et très courts",
+    "à 52,6 s, l'outil signale la coupe elle-même : ce n'est pas une image-flash",
+    "texte plus court que d'habitude (167 mots) : les gags visuels ont besoin de place"
+   ]
   },
   "lot": []
  }

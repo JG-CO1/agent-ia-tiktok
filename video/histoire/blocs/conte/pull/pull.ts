@@ -122,7 +122,7 @@ export type Pull = {
   roulis?: number; tangage?: number; /** dos rond (+ vers l'avant) */ flexion?: number; cote?: number; /** étirement en hauteur (0,5 = affaissé) */ haut?: number; gonfle?: number;
   /** col : [penché vers l'avant, lacet, roulis] ; 0,55 = neutre, 1,2 = triste */ col?: V3; colH?: number;
   g: Fab; d: Fab; /** hauteur du sol sous les manches */ sol?: number;
-  mouille?: number; neige?: number; trou?: "trou" | "piece"; /** laine qui s'illumine 0..1 */ or?: number; T?: number;
+  mouille?: number; neige?: number; trou?: "trou" | "piece"; /** manche vrillée : le trou regarde le sol */ vrille?: boolean; /** laine qui s'illumine 0..1 */ or?: number; T?: number;
   /** porté par quelqu'un : pas de trou noir, la tête passe */ porte?: boolean; /** partie tricotée 0..1 depuis l'ourlet */ fini?: number; sansCol?: boolean; sansG?: boolean; sansD?: boolean; /** une manche toute seule */ sansCorps?: boolean;
 };
 type Rep = { p: V3; t: V3; n: V3; u: V3 };
@@ -205,10 +205,10 @@ const NOIR = "#040305";
 const neg = (v: V3): V3 => [-v[0], -v[1], -v[2]];
 export function dessinePull(L: ListeO, e: Pull): Forme {
   const n0 = [L.b.length, L.c.length, L.s.length], F = geo(e), mo = e.mouille ?? 0, or = e.or ?? 0, T = e.T ?? 0, fini = e.fini ?? 1;
-  const teinte = (c: string, i: number): string => { const q = nuance(c, 0.93 + 0.035 * Math.floor(alea(i) * 5)); return mo ? melC(q, melC(nuance(c, 0.66), "#1E2A44", 0.2), mo) : q; };
+  const teinte = (c: string, i: number): string => { const q = nuance(c, 0.93 + 0.035 * Math.floor(alea(i) * 5)); return mo ? melC(q, melC(nuance(c, 0.84), "#24304C", 0.1), mo) : q; };
   const v = (c: V3, X: V3, Y: V3, Z: V3, w: number, h: number, coul: string, i: number, ep = 0.052) => {
     const dore = or > 0 && alea(i * 7 + 3) < or;
-    for (const s of [-1, 1]) boite(L, c, X, Y, Z, [w * 0.47, h * 1.3, ep], dore ? "#FFC453" : coul, dore ? "lum" : "laine", -s * 0.44, s * w * 0.25, dore ? 0.95 + 0.5 * Math.sin(T * 5 + i * 0.7) * or : undefined);
+    for (const s of [-1, 1]) boite(L, c, X, Y, Z, [w * 0.47, h * 1.3, ep], dore ? melC("#FFC453", "#FFE9A6", 0.5 + 0.5 * Math.sin(T * 5 + i * 0.7)) : coul, "laine", -s * 0.44, s * w * 0.25);
   };
   // corps : fourreau sombre, puis les mailles
   const nr = e.sansCorps ? 0 : Math.max(2, Math.round(NR * fini));
@@ -266,7 +266,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
       const w = (2 * PI * Math.sqrt((ra * ra + rb * rb) / 2)) / CM, Zb = croix(a.x, a.t);
       for (let c = 0; c < CM; c++) {
         const an = (c / CM) * 2 * PI, s = Math.sin(an), co = Math.cos(an), nn = norme(plus(plus([0, 0, 0], a.x, s / ra), Zb, co / rb)), q = plus(plus(m, a.x, s * ra), Zb, co * rb), t = norme(croix(a.t, nn)), id = 2000 + (cote > 0 ? 0 : 700) + i * 23 + c;
-        if (e.trou === "trou" && cote > 0 && i >= 10 && i <= 13 && sca(nn, dehors) > (i === 10 || i === 13 ? 0.86 : 0.62)) { boite(L, plus(q, nn, -0.004), t, a.t, nn, [w * 1.15, pas * 1.25, 0.03], NOIR, "lum", 0, 0, 1); continue; }
+        if (e.trou === "trou" && cote > 0 && i >= 10 && i <= 13 && (e.vrille ? -nn[1] : sca(nn, dehors)) > (i === 10 || i === 13 ? 0.86 : 0.62)) { boite(L, plus(q, nn, -0.004), t, a.t, nn, [w * 1.15, pas * 1.25, 0.03], NOIR, "lum", 0, 0, 1); continue; }
         if (cotes) boite(L, q, t, a.t, nn, [w * (c % 2 ? 0.7 : 0.9), pas * 1.1, c % 2 ? 0.035 : 0.075], teinte(c % 2 ? nuance(coul, 0.74) : coul, id), "laine");
         else v(q, neg(t), neg(a.t), nn, w, pas, teinte(coul, id), id, 0.05);
       }
@@ -279,7 +279,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
       for (let c = 0; c < 24; c++) { const an = (c / 24) * 2 * PI, s = Math.sin(an), co = Math.cos(an), k = norme(plus(plus([0, 0, 0], a.x, s / a.ra), Zb, co / a.rb)); if (sca(k, dehors) > meilleur) { meilleur = sca(k, dehors); nn = k; q = plus(plus(a.p, a.x, s * a.ra), Zb, co * a.rb); } }
       const t = norme(croix(a.t, nn));
       if (e.trou === "piece") { boite(L, plus(q, nn, 0.03), t, a.t, nn, [0.23, 0.25, 0.04], "#D83A3A", "tissu", 0.12); for (let i = 0; i < 8; i++) { const h = i % 2 ? 1 : -1, j = Math.floor(i / 2); const cc = j < 2 ? plus(plus(q, t, h * 0.115), a.t, (j - 0.5) * 0.13) : plus(plus(q, a.t, h * 0.125), t, (j - 2.5) * 0.12); boite(L, plus(cc, nn, 0.055), t, a.t, nn, [0.06, 0.018, 0.015], "#FFF6E0", "mat", j < 2 ? 0.12 : PI / 2 + 0.12); } }
-      else for (let i = 0; i < 9; i++) { const an = i * 0.72, r0 = 0.13, b = plus(plus(q, t, Math.cos(an) * r0), a.t, Math.sin(an) * r0 * 1.15), c2 = plus(plus(plus(b, nn, 0.05 + 0.04 * alea(i)), t, -Math.cos(an) * (0.05 + 0.05 * alea(i * 3))), [0, -1, 0], 0.03 + 0.07 * alea(i * 5)); tube(L, plus(b, nn, 0.02), c2, 0.022, teinte(manchon(1, 10 + (i % 4)), i), "laine"); }
+      else if (!e.vrille) for (let i = 0; i < 9; i++) { const an = i * 0.72, r0 = 0.13, b = plus(plus(q, t, Math.cos(an) * r0), a.t, Math.sin(an) * r0 * 1.15), c2 = plus(plus(plus(b, nn, 0.05 + 0.04 * alea(i)), t, -Math.cos(an) * (0.05 + 0.05 * alea(i * 3))), [0, -1, 0], 0.03 + 0.07 * alea(i * 5)); tube(L, plus(b, nn, 0.02), c2, 0.022, teinte(manchon(1, 10 + (i % 4)), i), "laine"); }
     }
   }
   // neige accrochée
@@ -299,6 +299,8 @@ export const JOINTES: Fab = chemin([[0.66, 0.82, 0.08], [0.68, 0.5, 0.3], [0.44,
 export const LEVEES: Fab = chemin([[0.7, 1.4, 0.05], [0.86, 1.85, 0.1], [0.86, 2.4, 0.12], [0.72, 2.95, 0.12]]);
 /** Grand ouvertes, prêtes à serrer. */
 export const OUVERTES: Fab = chemin([[0.75, 1.22, 0.1], [1.15, 1.36, 0.3], [1.55, 1.48, 0.55], [1.85, 1.5, 0.95]]);
+/** Tombées au large, à hauteur de taille, avant de se refermer : elles ne passent jamais devant un visage. */
+export const LARGES: Fab = chemin([[0.74, 1.1, 0.06], [1.12, 1.0, 0.1], [1.5, 0.93, 0.16], [1.8, 0.88, 0.26]]);
 /** Vexé : poings sur les hanches. */
 export const HANCHES: Fab = chemin([[0.8, 1.0, -0.02], [1.06, 0.8, 0.02], [0.92, 0.56, 0.14], [0.6, 0.52, 0.26], [0.5, 0.25, 0.36], [0.52, -0.1, 0.4]]);
 /** Les manches font le tour de quelqu'un placé `z` devant (repère du corps) et se rejoignent EXACTEMENT dans son dos quand k = 1. `y0`, `y1` : hauteur devant, derrière. */
