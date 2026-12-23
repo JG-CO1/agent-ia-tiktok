@@ -31,7 +31,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s1p2", "« Tout l'monde s'est mis en pause. » : la caméra tourne autour du monde figé", 0, 3, (c) => { const k = lisse(c.p); return v(cercle([0.1, 0, -1.5], mel(4.5, 5.3, k), mel(0.2, -0.16, k), mel(3.4, 2.95, k)), [0.05, 2.1, -1.6], 54, 0.5, 0.45, { flou: 0 }); }),
   // 2. MAMIE BLOQUÉE
   P("s2p1", "« J'te jure ! R'garde mamie. Bloquée. »", 1, 0, (c) => { const k = lisse(c.p); return v(m3([-0.75, 2.35, 2.2], [-1.15, 2.3, 1.75], k), [-1.46, 2.08, -2.1], 50, 0.5, 0.42, { flou: 0.45 }); }),
-  P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => { const k = lisse(c.p); return v(m3([-0.5, 2.18, 0.9], [-0.42, 2.12, 0.62], k), m3([-0.36, 2.04, -1.55], [-0.42, 1.98, -1.45], k), 48, 0.5, 0.42, { flou: 0.75 }); }),
+  P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => { const k = lisse(c.p); return v(m3([0.2, 2.2, 1.45], [0.14, 2.14, 1.1], k), m3([-0.3, 2.0, -1.5], [-0.32, 1.96, -1.5], k), 50, 0.5, 0.42, { flou: 0.75 }); }),
   // 3. LA TÉLÉCOMMANDE
   P("s3p1", "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue", 2, 0, (c) => { const k = lisse(c.p); return v(m3([-1.3, 2.3, 1.3], [-1.6, 2.22, 0.9], k), [-2.42, 2.02, -1.8], 48, 0.5, 0.42, { flou: 0.6 }); }),
   P("s3p2", "« Bouge pas. » Hic : tout retombe d'un coup", 2, 6, (c) => { const e = E(N(c)), k = lisse(c.p); return v(plusV(cercle([0.05, 0, -0.9], mel(5.0, 4.6, k), mel(0.12, -0.04, k), mel(3.0, 2.85, k)), choc(c.T, e.h1 + 0.09, 0.05)), [0.02, 2.0, -1.2], 54, 0.5, 0.43, { flou: 0 }); }),

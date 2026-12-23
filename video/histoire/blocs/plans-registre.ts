@@ -1,5 +1,7 @@
 /** Plans (mise en scène caméra + actions) de chaque mise en scène : module sans React, utilisable par les scripts. */
 import type { PlanGen } from "./types";
+import { recadrer } from "./cadrage";
+import { CADRAGES } from "./cadrages";
 import { PLANS as PLANS_MINUIT } from "./minuit/plans";
 import { episodeDe } from "./ville/episodes/registre";
 import { PLANS as PLANS_SOMNAMBULES } from "./conte/somnambules/plans";
@@ -114,7 +116,12 @@ import { PLANS as PLANS_ZIDANE } from "./conte/zidane/plans";
 import { PLANS_PHRASES } from "./conte/phrases/plans";
 
 /** `miseEnScene` : « minuit » ou « ville » ; `episode` : nom de l'épisode de la ville (par défaut l'identifiant du récit). */
+/** Plans d'un récit, caméra recadrée (cadrages/<id>.json, écrit par scripts/recadrer.ts : personnages entiers dans l'image). */
 export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
+  return recadrer(plansBruts(miseEnScene, episode), episode ? CADRAGES[episode] : undefined);
+}
+/** Plans tels qu'écrits dans le monde. */
+export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   const nom = miseEnScene ?? "minuit";
   if (nom === "minuit") return PLANS_MINUIT as unknown as PlanGen[];
   if (nom === "ville") return episodeDe(episode).plans;

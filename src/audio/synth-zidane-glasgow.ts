@@ -15,7 +15,7 @@ function lieu(b: Float32Array, humide: number, decay = 0.8, queue = 0.5): Float3
 function osc(sec: number, f: (t: number) => number, amp: (t: number) => number, forme: (p: number) => number = Math.sin): Float32Array { const b = buf(sec); let p = 0; for (let i = 0; i < b.length; i++) { const t = i / SR; p += (TAU * f(t)) / SR; b[i] = forme(p) * amp(t); } return b; }
 const tourne = (d: Float32Array, s: Float32Array, a: number, g = 1): void => { const n = d.length, o = Math.round(a * SR); for (let i = 0; i < s.length; i++) d[(((o + i) % n) + n) % n] += s[i] * g; };
 const blanc = (g: number): Float32Array => { const b = new Float32Array(N8), r = rng(g); for (let i = 0; i < N8; i++) b[i] = r() * 2 - 1; return b; };
-const tic = (f: number, d: number, g: number, sec = 0.02): Float32Array => { const b = buf(d); ajouter(b, osc(d, (t) => f * (1 + 0.7 * expo(t, 0.008)), (t) => att(t, 0.001) * expo(t, d * 0.22)), 0); ajouter(b, bande(Math.min(d, 0.06), g, () => f * 5, 1, (t) => expo(t, sec * 0.5) * 0.5), 0); return b; };
+const tic = (f: number, d: number, g: number, sec = 0.02): Float32Array => { const b = buf(d); ajouter(b, osc(d, (t) => f * (1 + 0.7 * expo(t, 0.008)), (t) => att(t, 0.001) * expo(t, d * 0.22)), 0); ajouter(b, bande(Math.min(d, 0.06), g, () => Math.min(5200, f * 5), 1, (t) => expo(t, sec * 0.5) * 0.5), 0); return b; };
 
 // ------------------------------------------------------------------ Pied, ballon, filet, eau
 function coup(o: { f: number; cuir: number; corps: number; g: number; dur?: number; grave?: number; eau?: number; rev?: number }): Float32Array {

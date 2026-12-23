@@ -215,7 +215,7 @@ function gosse(c: Ctx, q: V3, ry: number, pose: Pose, face: Face, o: Partial<Act
   } });
 }
 /** Ce que Noé touche : le ruban suspendu. */
-export const TOUCHE: V3 = [-0.42, 1.92, -1.12];
+export const TOUCHE: V3 = [-0.5, 1.74, -1.08];
 function noe(c: Ctx): ActeurM {
   const { d, T, e, p } = c, a = e.c(p), z = e.fc(p), n = ECH.noe, A0 = (g = 0): Pose => assisSur(T, S_NOE, n, g), as: Partial<ActeurM> = { posture: "assis", etat: { saisit: PIECES, touche: ["mamie", "zoe"] } }, s = (f: number, g = 0) => Math.sin(T * f + g);
   const assis = (po: Partial<Pose>, f: Face, ouv = 0, x: Ex = {}, o: Partial<ActeurM> = {}, fixe = false) => gosse(c, NOE0, 0, { ...A0(), ...po }, f, { ...as, ouv, ...o }, x, fixe);
@@ -235,8 +235,8 @@ function noe(c: Ctx): ActeurM {
       return gosse(c, q, ry, plante(q, ry, n, po), F("grand", b > 0.5 ? "haut" : "inquiet", "pince", [w > 0.5 ? 0.6 : 0, 0]), { ouv: dit(d, T, 1, 0, 5), etat: { touche: ["mamie"], saisit: PIECES } });
     }
     case "s2p2": {
-      const k = k01(T, a + 0.05, e.touche), po = saisir(NOE0, 0, n, { ...A0(), torse: 0.05, roulis: 0.02, tete: [-0.32, mel(0.05, -0.12, k), 0.1] }, { d: [TOUCHE[0] - mel(0.62, 0.28, k), TOUCHE[1] - 0.06, TOUCHE[2] + 0.03] }, 1);
-      return gosse(c, NOE0, 0, po, F("grand", "haut", "pince", [-0.7, 0.1]), { ...as, ouv: dit(d, T, 1, 6, 10) }, { index: [TOUCHE[0] + 0.3, TOUCHE[1] - 0.02, TOUCHE[2] + 0.02] }, true);
+      const k = k01(T, a + 0.05, e.touche), po = saisir(NOE0, 0, n, { ...A0(), torse: 0.05, roulis: 0.02, tete: [-0.32, mel(0.05, -0.12, k), 0.1] }, { d: [TOUCHE[0] - mel(0.72, 0.5, k), TOUCHE[1] - 0.06, TOUCHE[2]] }, 1);
+      return gosse(c, NOE0, 0, po, F("grand", "haut", "pince", [-0.7, 0.1]), { ...as, ouv: dit(d, T, 1, 6, 10) }, { index: [TOUCHE[0] + 0.3, TOUCHE[1] - 0.02, TOUCHE[2]] }, true);
     }
     case "s3p1": {
       const k = k01(T, e.telec - 0.35, e.telec + 0.02), q: V3 = [-2.3, 0, -1.95], ry = 0.42, po = saisir(q, ry, n, { ...respire(debout(T), T), tete: [-0.08 + 0.1 * s(2), mel(0.08, -0.02, k), 0.1 * s(2.6)], bg: mixM([-0.2, 0.15, -0.6], [-0.85, 0.5, -1.2], k), torse: 0.03 }, { d: m3([-2.7, 1.1, -1.5], [-2.62, 1.68, -1.28], k) }, 1);
