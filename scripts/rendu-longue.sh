@@ -9,8 +9,11 @@ exec 9>/tmp/rendu.lock; flock 9   # un seul rendu complet à la fois
 bash scripts/figer-code.sh "$D/code"
 export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
 [ -s "$RENDER_PAQUET/index.html" ] || rm -rf "$RENDER_PAQUET"
-(cd "$D/code" && npx tsx scripts/longue/rendre.ts "$ID" --tranches "${TRANCHE:-450}")
-xargs -r -P "${RENDER_PARALLELE:-2}" -a "$SEG/tr/manquantes.txt" -I{} sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$2" --plage "$3"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$D/code" "$ID" {}
+for passe in 1 2 3; do # une tranche qui échoue (page fermée, délai) est refaite
+  (cd "$D/code" && npx tsx scripts/longue/rendre.ts "$ID" --tranches "${TRANCHE:-450}")
+  xargs -r -P "${RENDER_PARALLELE:-3}" -a "$SEG/tr/manquantes.txt" -I{} sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$2" --plage "$3"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$D/code" "$ID" {} && break
+  [ $passe -lt 3 ] || { echo "ÉCHEC : des tranches de $ID manquent"; exit 1; }
+done
 exec 9>&-
 # recollage : le nombre d'images de chaque tranche est vérifié
 rm -f "$SEG"/tr/liste-*.txt

@@ -29,7 +29,7 @@ async function main() {
   const paquet = process.env.RENDER_PAQUET ? path.resolve(process.env.RENDER_PAQUET) : null;
   const serveUrl = paquet && fs.existsSync(path.join(paquet, "index.html")) ? paquet
     : await empaqueter(spec.mise_en_scene, paquet);
-  const composition = await selectComposition({ serveUrl, id: "Longue", inputProps: props, browserExecutable, chromiumOptions });
+  const composition = await selectComposition({ serveUrl, id: "Longue", inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000 });
   const total = composition.durationInFrames;
   const debuts = minutage.scenes.map((s, i) => (i === 0 ? 0 : Math.round(s.debut * composition.fps)));
   const iT = process.argv.indexOf("--tranches"), iP = process.argv.indexOf("--plage");
@@ -53,7 +53,7 @@ async function main() {
   }
   if (iP >= 0) {
     const [a, b, out] = process.argv[iP + 1].split(","), t0 = Date.now();
-    await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, crf: 17, pixelFormat: "yuv420p", concurrency: 1, frameRange: [Number(a), Number(b)], muted: true });
+    await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 17, pixelFormat: "yuv420p", concurrency: 1, frameRange: [Number(a), Number(b)], muted: true });
     console.log(`tranche ${a}→${b} rendue en ${((Date.now() - t0) / 1000).toFixed(0)} s (${new Date().toISOString().slice(11, 19)})`);
     return;
   }
@@ -67,7 +67,7 @@ async function main() {
     const t0 = Date.now();
     let dernier = -1;
     await renderMedia({
-      composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, crf: 17, pixelFormat: "yuv420p", concurrency: 1,
+      composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 17, pixelFormat: "yuv420p", concurrency: 1,
       frameRange: [a, b], muted: true,
       onProgress: ({ renderedFrames }) => { const p = Math.floor((100 * renderedFrames) / (b - a + 1) / 25); if (p !== dernier) { dernier = p; console.log(`  segment ${i}: ${renderedFrames}/${b - a + 1}`); } },
     });

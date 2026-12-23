@@ -322,7 +322,7 @@ async function rendu() {
   const serveUrl = paquet && fs.existsSync(path.join(paquet, "index.html")) ? paquet
     : await empaqueter(spec.mise_en_scene, paquet);
   if (process.env.RENDER_PAQUET_SEUL) { console.log("paquet ->", serveUrl); return; }
-  const composition = await selectComposition({ serveUrl, id: ({ cadre: "Cadre", duel: "Duel", blocs: "Blocs", stick: "Stick", longue: "Longue" } as Record<string, string>)[(spec as { format?: string }).format ?? ""] ?? "Histoire", inputProps: props, browserExecutable, chromiumOptions });
+  const composition = await selectComposition({ serveUrl, id: ({ cadre: "Cadre", duel: "Duel", blocs: "Blocs", stick: "Stick", longue: "Longue" } as Record<string, string>)[(spec as { format?: string }).format ?? ""] ?? "Histoire", inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000 });
   if (cmd === "planche") {
     // Planche contact : plusieurs images réduites, rangées dans l'ordre, pour contrôler les cadrages d'un coup d'œil.
     const plans = plansBlocs(minutage);
@@ -346,7 +346,7 @@ async function rendu() {
     const navigateur = await openBrowser("chrome", { browserExecutable, chromiumOptions });
     for (const i of instants) {
       const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(i.t * composition.fps)));
-      await renderStill({ composition, serveUrl, output: path.join(tmp, `${String(n++).padStart(3, "0")}.jpeg`), frame, inputProps: props, browserExecutable, chromiumOptions, scale: echelle, imageFormat: "jpeg", jpegQuality: 88, puppeteerInstance: navigateur });
+      await renderStill({ composition, serveUrl, output: path.join(tmp, `${String(n++).padStart(3, "0")}.jpeg`), frame, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, scale: echelle, imageFormat: "jpeg", jpegQuality: 88, puppeteerInstance: navigateur });
     }
     await navigateur.close({ silent: true });
     console.log(`${instants.length} images en ${((Date.now() - debutPlanche) / 1000).toFixed(0)} s`);
@@ -370,13 +370,13 @@ async function rendu() {
     const cfg = JSON.parse(fs.readFileSync(path.resolve(arg), "utf8")) as { nom: string; t: number; cam: unknown; brouillard?: unknown; vignette?: number; ciel?: string };
     const out = path.join(outDir, `miniature-brut-${cfg.nom}.png`);
     const propsMini = { ...props, miniature: { t: cfg.t, cam: cfg.cam, brouillard: cfg.brouillard, vignette: cfg.vignette, ciel: cfg.ciel } };
-    await renderStill({ composition: { ...composition, props: propsMini }, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: propsMini, browserExecutable, chromiumOptions });
+    await renderStill({ composition: { ...composition, props: propsMini }, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: propsMini, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000 });
     console.log("miniature brute ->", out);
     return;
   }
   if (cmd === "image") {
     const out = path.join(outDir, `image-${arg}s.png`);
-    await renderStill({ composition, serveUrl, output: out, frame: Math.round(Number(arg) * composition.fps), inputProps: props, browserExecutable, chromiumOptions });
+    await renderStill({ composition, serveUrl, output: out, frame: Math.round(Number(arg) * composition.fps), inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000 });
     console.log("image ->", out);
     return;
   }
@@ -388,11 +388,11 @@ async function rendu() {
   // RENDER_AUDIO_SEUL=chemin.m4a : ne rend que la piste son (correction du mixage sans re-rendre l'image ; remuxer ensuite avec -c:v copy)
   if (process.env.RENDER_AUDIO_SEUL) {
     const outA = path.resolve(process.env.RENDER_AUDIO_SEUL);
-    await renderMedia({ composition, serveUrl, codec: "aac", outputLocation: outA, inputProps: props, browserExecutable, chromiumOptions, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}) });
+    await renderMedia({ composition, serveUrl, codec: "aac", outputLocation: outA, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}) });
     console.log("piste son ->", outA);
     return;
   }
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, crf: 20, pixelFormat: "yuv420p", ...chrono, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
+  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 20, pixelFormat: "yuv420p", ...chrono, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
   console.log("vidéo ->", out, minutage.voix ? "(avec voix)" : "(aperçu muet)");
 }
 
