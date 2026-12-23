@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rendu complet d'un lot (à partir du 33), puis assemblage et livraison dans output/.
 # Usage : scripts/rendu-lot.sh <lot> [id …]   (sans id : toutes les vidéos de scripts/lots/lot<N>.json, dans l'ordre)
-# Méthode réellement utilisée : rendu PAR TRANCHES de 300 images (un seul rendu à la fois, concurrence 1),
+# Méthode réellement utilisée : rendu PAR TRANCHES de 300 images (un seul rendu à la fois, deux tranches en même temps, même paquet, concurrence 1),
 # piste son rendue à part, recollage de l'IMAGE SEULE des tranches puis ajout du son.
 # (Recoller les tranches avec leurs pistes son vides faisait perdre des images : ne pas le faire.)
 set -euo pipefail
@@ -12,14 +12,17 @@ TMP=${TMP_RENDU:-/tmp/lot$LOT-tranches}
 rendre() { # rendre <id> <nombre_d_images>
   local id=$1 n=$2 d=$TMP/$1; mkdir -p "$d/vseul"
   bash scripts/figer-code.sh "$d/code" # toutes les tranches partent du même code, même si d'autres mondes sont en travaux (pour repartir du code neuf : effacer "$d")
-  for ((a = 0; a < n; a += 300)); do
-    local b=$((a + 300 < n ? a + 300 : n)) f; f=$(printf "%s/t-%05d.mp4" "$d" "$a")
-    [ -s "$f" ] && continue
-    flock /tmp/rendu.lock env RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1 RENDER_RANGE=$a,$((b - 1)) RENDER_SORTIE="$f" \
-      sh -c 'cd "$2"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/histoire.ts rendu "$1"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$id" "$d/code" # dossier temporaire privé, effacé sous le verrou
-  done
-  [ -s "$d/audio.m4a" ] || flock /tmp/rendu.lock env NODE_USE_ENV_PROXY=1 RENDER_AUDIO_SEUL="$d/audio.m4a" \
-    sh -c 'cd "$2"; npx tsx scripts/histoire.ts rendu "$1"' _ "$id" "$d/code"
+  # Un seul rendu complet à la fois (verrou tenu du début à la fin) ; ses tranches avancent par deux : un rendu n'occupe qu'un cœur sur quatre.
+  exec 9>/tmp/rendu.lock; flock 9
+  export RENDER_PAQUET="$d/paquet" RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1
+  [ -s "$RENDER_PAQUET/index.html" ] || { rm -rf "$RENDER_PAQUET"; (cd "$d/code" && RENDER_PAQUET_SEUL=1 npx tsx scripts/histoire.ts rendu "$id"); }
+  # une tranche = « début fin fichier » ; la piste son est une tranche comme une autre (fin = son)
+  { [ -s "$d/audio.m4a" ] || echo "0 son $d/audio.m4a"
+    for ((a = 0; a < n; a += 300)); do f=$(printf "%s/t-%05d.mp4" "$d" "$a"); [ -s "$f" ] || echo "$a $((a + 300 < n ? a + 299 : n - 1)) $f"; done
+  } | xargs -r -P "${RENDER_PARALLELE:-2}" -L 1 sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX)
+    if [ "$4" = son ]; then RENDER_AUDIO_SEUL="$5" npx tsx scripts/histoire.ts rendu "$2"; else RENDER_RANGE="$3,$4" RENDER_SORTIE="$5" npx tsx scripts/histoire.ts rendu "$2"; fi
+    r=$?; rm -rf "$TMPDIR"; echo "tranche $3 finie (code $r) $(date -u +%H:%M:%S)"; exit $r' _ "$d/code" "$id"
+  exec 9>&-
   # frameRange de Remotion est INCLUSIF : chaque tranche fait exactement b - a images (fin exclusive ci-dessus).
   # Une tranche au mauvais compte est réencodée à m images, sinon simple copie de l'image.
   for f in "$d"/t-*.mp4; do
