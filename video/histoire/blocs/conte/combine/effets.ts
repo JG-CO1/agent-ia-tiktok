@@ -130,7 +130,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     }
     if (T > e.trois && ["trois", "temps", "calin"].includes(s)) {
       // la vague : un souffle d'air, puis des éclats de couleur qui retombent au ralenti
-      const w = (T - e.trois - 0.3) / 0.7; if (w > 0 && w < 1) for (let i = 0; i < 26; i++) { const a = (i / 26) * PI * 2, r = 0.6 + 7 * w; sp(L, [r * Math.cos(a), 0.15, 0.8 + r * Math.sin(a)], [0.5 * (1 - w), 0.22 * (1 - w), 0.5 * (1 - w)], "#FFFFFF", "neige"); }
+      const w = (T - e.trois - 0.3) / 0.7; if (w > 0 && w < 1) for (let i = 0; i < 54; i++) { const a = (i / 54) * PI * 2 + 0.3 * alea(i), r = (0.6 + 7 * w) * (0.82 + 0.3 * alea(i * 3)), q = (0.1 + 0.16 * alea(i * 7)) * (1 - w); sp(L, [r * Math.cos(a), 0.08 + 0.9 * alea(i * 5) * w * (1 - w), 0.8 + r * Math.sin(a)], [q, q * 0.7, q], "#FFFFFF", "neige"); }
       for (let i = 0; i < 110; i++) { const u0 = T - e.trois - 0.5 - 0.4 * alea(i * 3); if (u0 < 0) continue; const x = -5 + 10 * alea(i * 5), z = 3.5 - 17 * alea(i * 7), y = 4.6 + 3.8 * (1 - Math.exp(-u0 / 0.5)) - 0.75 * u0 - 0.16 * u0 * u0 + 1.4 * alea(i); if (y < 0.05) continue; bx(L, [x + 0.3 * Math.sin(T * 1.7 + i), y, z], [0.13, 0.13, 0.03], COULS[i % 8], "mat", [T * 2.2 + i, i, T * 1.7], null, undefined, false); }
     }
     if (["regle", "coup", "temps", "calin", "bon"].includes(s)) neige(L, T, { c: [cam.look[0], 3.2, cam.look[2] + 1], s: [9, 6.5, 11] }, 46, 0.7);

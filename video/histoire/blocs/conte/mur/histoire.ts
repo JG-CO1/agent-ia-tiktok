@@ -74,8 +74,8 @@ export function J(d: Donnees): Record<string, Trajet> {
       traces: trajet([[-0.2, -1.5], [0.7, -2.6], [2.5, -3.2], [2.3, -4.6]], e.c.traces - 0.4, 1.5, { ry0: PI }),
       terre: trajet([[1.0, -3.2], [-0.2, -2.9], [-2.6, -3.7], [ADAM_L[0], ADAM_L[2]]], e.c.terre - 1.15, 4.6, { ry0: PI, ryFin: RY_AL }),
       jogger: trajet([[4.4, 1.35], [-7, 1.35]], e.c.vu - 0.55, 3.4),
-      dame: trajet([[-2.4, 2.7], [6, 2.7]], e.c.vu - 0.7, 1.5),
-      voisin: trajet([[2.6, 3.9], [-6, 3.9]], e.c.vu - 0.7, 1.3),
+      dame: trajet([[-2.4, 3.05], [6, 3.05]], e.c.vu - 0.7, 1.5),
+      voisin: trajet([[2.6, 4.3], [-6, 4.3]], e.c.vu - 0.7, 1.3),
     }));
   }
   return r;

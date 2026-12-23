@@ -13,6 +13,7 @@ import R_regle_fenetre from "./regle-fenetre.json";
 import R_regle_lits from "./regle-lits.json";
 import R_regle_mer from "./regle-mer.json";
 import R_regle_pull from "./regle-pull.json";
+import R_regle_telephone from "./regle-telephone.json";
 import R_sportif_ali from "./sportif-ali.json";
 import R_sportif_zidane from "./sportif-zidane.json";
 import R_test_reel from "./test-reel.json";
@@ -32,6 +33,7 @@ export const CADRAGES: Record<string, Reglages | undefined> = {
   "regle-lits": R_regle_lits as Reglages,
   "regle-mer": R_regle_mer as Reglages,
   "regle-pull": R_regle_pull as Reglages,
+  "regle-telephone": R_regle_telephone as Reglages,
   "sportif-ali": R_sportif_ali as Reglages,
   "sportif-zidane": R_sportif_zidane as Reglages,
   "test-reel": R_test_reel as Reglages,

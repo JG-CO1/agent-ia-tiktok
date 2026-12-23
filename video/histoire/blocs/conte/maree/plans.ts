@@ -24,8 +24,8 @@ const m3 = (a: V3, b: V3, k: number) => mel3(a, b, k);
 export const PLANS_MAREE: PlanGen[] = [
   // 0 — la mer est à la porte ; Lila cache un coquillage derrière son dos
   P("sonne", "La mer a sonné chez moi", 0, 0, (c) => { const z = 1 - Math.exp(-c.T / 0.32); return v(plus([mel(0.1, -0.35, z), mel(2.4, 2.0, z), mel(-4.6, -6.3, z)], secousse(c.T, 0.006 * (1 - z))), [mel(0.05, 0.24, z), mel(2.35, 1.95, z), mel(0.4, -0.4, z)], mel(50, 52, z), DEDANS, { sy: 0.45, flou: 0.002, focus: 5.4, texte: c.T < 0.92 ? 1 : 0 }); }),
-  // 1 — dehors : une goutte étirée comme un doigt sur la cloche
-  P("doigt", "Une goutte sur la cloche", 0, 4, (c) => v([mel(-6.6, -5.9, lisse(c.p)), mel(2.2, 2.5, lisse(c.p)), mel(5.0, 4.4, lisse(c.p))], [-0.25, 2.3, 0.9], 46, JOUR, { sy: 0.42, flou: 0.003 })),
+  // 1 — sous le linteau : une goutte étirée comme un doigt sur la cloche
+  P("doigt", "Une goutte sur la cloche", 0, 4, (c) => v([mel(0.35, 0.1, lisse(c.p)), mel(2.3, 2.5, lisse(c.p)), mel(-1.9, -1.55, lisse(c.p))], [-0.34, 3.02, 0.6], 60, DEDANS, { sy: 0.44, flou: 0.003 })),
   // 2 — elle voulait son coquillage : elle se penche d'un côté, Lila se tourne de l'autre
   P("voulait", "Elle voulait son coquillage", 0, 7, (c) => v([mel(0.7, -0.5, lisse(c.p)), mel(2.75, 2.95, lisse(c.p)), mel(-6.1, -5.8, lisse(c.p))], [0.0, 1.85, -0.4], 52, DEDANS, { sy: 0.45, flou: 0.0022, focus: 4.4 })),
   // 3 — le panneau
@@ -83,12 +83,12 @@ export const PLANS_MAREE: PlanGen[] = [
   // 29 — plus petite qu'au téléphone
   P("petite", "Plus petite qu'au téléphone", 10, 0, (c) => v([mel(1.1, 0.7, lisse(c.p)), mel(1.9, 1.85, lisse(c.p)), mel(10.2, 9.6, lisse(c.p))], [0.35, 1.95, 1.7], 40, JOUR, { sy: 0.44, flou: 0.003 })),
   // 30 — mais elle serre super fort
-  P("serre", "Elle serre super fort", 10, 6, (c) => v([mel(-3.9, -3.3, lisse(c.p)), mel(1.8, 1.9, lisse(c.p)), mel(7.7, 7.0, lisse(c.p))], [0.6, 1.95, 1.7], 42, JOUR, { sy: 0.45, flou: 0.0028 })),
+  P("serre", "Elle serre super fort", 10, 6, (c) => v([mel(2.9, 2.1, lisse(c.p)), mel(1.55, 1.75, lisse(c.p)), mel(7.2, 6.9, lisse(c.p))], [0.45, 2.0, 1.7], 50, JOUR, { sy: 0.45, flou: 0.0028 })),
   // 31 — abonne-toi, t'es d'la ville
   P("abonne", "T'es d'la ville", 11, 0, (c) => v([mel(-0.7, 0.0, lisse(c.p)), mel(2.1, 2.0, lisse(c.p)), mel(10.6, 9.9, lisse(c.p))], [0.12, 1.85, 1.6], 42, JOUR, { sy: 0.42, flou: 0.0024 })),
   // 32 — demain, règle n°26
   P("demain", "Demain, règle n°26", 11, 5, (c) => v([mel(1.6, 1.1, lisse(c.p)), mel(2.0, 1.95, lisse(c.p)), mel(11.6, 10.9, lisse(c.p))], [0.2, 1.9, 2.0], 42, JOUR, { sy: 0.43, flou: 0.0026 })),
   // 33 — et toi ? (des gâteaux pour tout le monde)
-  P("question", "Tu lui demanderais de te ramener qui ?", 11, 8, (c) => { const k = lisse(borne(c.t / 4.2)); return v(m3([1.0, 2.05, 10.4], [-0.1, 1.95, 9.2], k), [0.15, 1.85, 1.9], 42, JOUR, { sy: 0.42, flou: 0.0028 }); }),
+  P("question", "Tu lui demanderais de te ramener qui ?", 11, 8, (c) => { const k = lisse(borne(c.t / 4.2)); return v(m3([-2.5, 1.6, 9.3], [-0.9, 1.85, 9.0], k), [0.15, 1.85, 1.9], 42, JOUR, { sy: 0.42, flou: 0.0028 }); }),
 ];
 void solVille;

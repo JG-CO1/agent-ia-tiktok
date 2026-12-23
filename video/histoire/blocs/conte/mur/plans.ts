@@ -79,7 +79,7 @@ export const PLANS_MUR: PlanGen[] = [
   P("pas", "Le ballon est resté dans l'herbe, entre eux deux", 9, 17, (c) => { const k = lisse(c.p); return v([mel(-0.25, -0.1, k), mel(1.35, 1.55, k), mel(-1.5, -0.95, k)], [-0.1, 1.15, -7.1], 58, { ...MATIN, chaud: 0 }, { sy: 0.43, flou: 0.002 }); }),
   P("boum", "Le mur explose brique par brique ; derrière, le jardin en fête", 10, 0, (c) => {
     const e = E(D(c)), u = c.T - e.boum, k = lisse((u - 0.45) / 1.3), s = u > 0 ? secousse(c.T, 0.05 * Math.exp(-u / 0.35)) : ([0, 0, 0] as V3), r = vif(u / 0.35) * 0.5 * (u > 0 ? 1 : 0);
-    return v(plus([mel(0.95, 0.35, k), mel(1.45, 1.7, k), mel(13.2 - 0.3 * lisse(c.t / 1.0) + r, 12.3, k)], s), [mel(-0.45, -0.1, k), mel(2.5, 1.9, k), mel(0, -3, k)], mel(52, 46, k), { ...FETE, expo: 1.06 * (1 + 0.16 * Math.max(0, u > 0 ? Math.exp(-u / 0.2) : 0)) }, { sy: 0.46, flou: 0.0014 });
+    return v(plus([mel(0.95, 0.35, k), mel(1.45, 1.7, k), mel(13.2 - 0.3 * lisse(c.t / 1.0) + r, 12.3, k)], s), [mel(-0.5, -0.45, k), mel(2.5, 1.9, k), mel(0, -3, k)], mel(52, 46, k), { ...FETE, expo: 1.06 * (1 + 0.16 * Math.max(0, u > 0 ? Math.exp(-u / 0.2) : 0)) }, { sy: 0.46, flou: 0.0014 });
   }),
   P("allez", "« Allez, tire ! »", 10, 4, (c) => { const k = lisse(c.p); return v([mel(0.75, 0.5, k), mel(1.2, 1.3, k), mel(-0.7, -1.2, k)], [0.05, 1.45, -6.2], 46, FETE, { sy: 0.45 }); }),
   P("chat", "« Même mon chat, il tire plus fort ! »", 10, 7, (c) => { const k = lisse(c.p); return v([mel(-1.1, -0.8, k), mel(0.8, 1.0, k), mel(-0.9, -1.4, k)], [mel(0.45, 0.4, k), 2.0, -7.0], 50, FETE, { sy: 0.44, flou: 0.0026 }); }),
