@@ -234,7 +234,7 @@
     ],
     "commentaire_epingle": "Quel petit site tu auditerais en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 127,
@@ -244,9 +244,9 @@
     "youtube": {
       "id": "BrjSKnauauw",
       "url": "https://youtube.com/shorts/BrjSKnauauw",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-23T13:15:00Z",
-      "verifie_le": "2026-12-20T13:41:39.369Z"
+      "verifie_le": "2026-12-23T14:01:15.680Z"
     },
     "instagram": {
       "conteneur": "18183561961415126",
@@ -351,6 +351,11 @@
       "date": "2026-12-23T13:15:41.043Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-23T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhStjZtKscf/"
+    },
+    {
+      "date": "2026-12-23T14:01:15.680Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }

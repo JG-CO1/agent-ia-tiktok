@@ -203,3 +203,7 @@
 {"date":"2026-12-23T13:52:11.951Z","niveau":"ok","etape":"stats","message":"106 épisode(s) suivis"}
 {"date":"2026-12-23T13:52:12.818Z","niveau":"ok","etape":"rapport","message":"data/rapports/2026-12-23.md (39 vidéo(s))"}
 {"date":"2026-12-23T13:52:13.275Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
+{"date":"2026-12-23T14:01:14.584Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-23T14:01:19.581Z","niveau":"ok","etape":"publication","message":"2026-12-23-2-seo-skills-search-console-service : "}
+{"date":"2026-12-23T14:01:19.589Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-23T14:01:20.027Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}
