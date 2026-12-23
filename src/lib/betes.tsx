@@ -5,7 +5,7 @@ import * as THREE from "three";
 import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import {V3} from "./marque";
 const k=(s:string,f=1)=>new THREE.Color(s).multiplyScalar(f);let G:Record<string,THREE.BufferGeometry>|null=null;
-const geo=()=>G??(G={cube:new RoundedBoxGeometry(1,1,1,6,0.22),sph:new THREE.SphereGeometry(1,28,20),cone:new THREE.ConeGeometry(1,1,14),cyl:new THREE.CylinderGeometry(1,1,1,16),caps:new THREE.CapsuleGeometry(0.5,1,10,24)});
+const geo=()=>G??(G={cube:new RoundedBoxGeometry(1,1,1,6,0.22),sph:new THREE.SphereGeometry(1,28,20),cone:new THREE.ConeGeometry(1,1,14),cyl:new THREE.CylinderGeometry(1,1,1,32),caps:new THREE.CapsuleGeometry(0.5,1,10,24)});
 type Mp={g:string;p?:V3;s?:V3|number;r?:V3;c:string;e?:string;ei?:number;ro?:number;me?:number;ba?:number;op?:number};
 /** Une pièce. `ba` = lumineuse à cette force. */
 export const P:React.FC<Mp>=({g,p=[0,0,0],s=1,r=[0,0,0],c,e,ei=0,ro=0.55,me=0.05,ba,op})=><mesh geometry={geo()[g]} position={p} scale={s} rotation={r} castShadow={!ba} receiveShadow={!ba}>{ba?<meshBasicMaterial color={k(c,ba)} transparent={op!==undefined} opacity={op??1} depthWrite={op===undefined}/>:<meshStandardMaterial color={c} emissive={e??c} emissiveIntensity={ei} roughness={ro} metalness={me} transparent={op!==undefined} opacity={op??1} depthWrite={op===undefined}/>}</mesh>;

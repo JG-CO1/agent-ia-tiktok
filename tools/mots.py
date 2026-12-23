@@ -7,7 +7,7 @@ for g in json.load(open(R/f'episodes/{ep}/script.json'))['segments']:
     o=[]
     for m in re.finditer(r"\[([^|\]]+)\|([^\]]+)\]|(\S+)",g['t']): o.append((m.group(1) or m.group(3)).lower())
     S[g['id']]=o
-I=open(R/f'src/{ep}/index.tsx').read();P=dict(re.findall(r'(p[A-Z]),"(\w+)"\]',I));C=''.join(open(f).read() for f in (R/f'src/{ep}').glob('*.tsx'))
+I=open(R/f'src/{ep}/index.tsx').read();P=dict(re.findall(r'(p[A-Z]\d?),"(\w+)"\]',I));C=''.join(open(f).read() for f in (R/f'src/{ep}').glob('*.tsx'))
 ko=0
 for p,s in P.items():
     b=re.search(r'export const '+p+r'=(.*?)(?=\nexport const |\nconst |\n/\*\*|\Z)',C,re.S).group(1)

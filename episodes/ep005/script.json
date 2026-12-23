@@ -41,6 +41,11 @@
    "apres": 0.25
   },
   {
+   "id": "baleine",
+   "t": "[2992|Deux mille neuf cent quatre-vingt-douze] mètres. Une baleine est descendue jusque-là. Sans bouteille. En retenant sa respiration !",
+   "apres": 0.2
+  },
+  {
    "id": "titanic",
    "t": "[3800|Trois mille huit cents] mètres. Le Titanic. Et t'es même pas à la moitié.",
    "apres": 0.2
@@ -57,8 +62,13 @@
   },
   {
    "id": "mariannes",
-   "t": "[10 935|Dix mille neuf cent trente-cinq] mètres. La fosse des Mariannes. Mille fois la pression de la surface.",
-   "apres": 0.3
+   "t": "[10 935|Dix mille neuf cent trente-cinq] mètres. La fosse des Mariannes. Deux degrés. Zéro lumière. Et mille fois la pression de la surface.",
+   "apres": 0.2
+  },
+  {
+   "id": "gobelet",
+   "t": "Un gobelet en polystyrène, ici, il finit gros comme un dé à coudre.",
+   "apres": 0.25
   },
   {
    "id": "sac",
