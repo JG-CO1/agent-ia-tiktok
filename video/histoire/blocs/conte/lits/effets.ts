@@ -42,7 +42,8 @@ function flocons(L: ListeO, T: number, cam: Cam, n: number, tetes: V3[], o: { v?
 /** Buée devant une bouche ; `f` = force (le grand froid fait de gros nuages). */
 function buee(L: ListeO, d: Donnees, T: number, id: string, cam: V3, f = 1, g = 0): void {
   const sq = sqDe(d, T, id); if (!sq) return;
-  for (let i = 0; i < 4; i++) { const u = (T * 0.52 + g + i * 0.08) % 1; if (u > 0.6) continue; const k = u / 0.6, p = pt(sq.tete, [0.1 + 0.05 * i + 0.25 * k, 0.12 + 0.06 * k - 0.1 * k * f, 0.55 + 0.55 * k * f]); plaque(L, p, cam, (0.16 + 0.42 * k) * f, (0.13 + 0.3 * k) * f, 0.34 * Math.sin(PI * k), { brut: 0.95, pres: 0.5 }); }
+  for (let i = 0; i < 4; i++) { const u = (T * 0.52 + g + i * 0.08) % 1; if (u > 0.6) continue; const k = u / 0.6, b = pt(sq.tete, [0.1 + 0.05 * i, 0.02, 0.55]), v: V3 = [cam[0] - b[0], 0, cam[2] - b[2]], n = Math.hypot(v[0], v[2]) || 1, p: V3 = [b[0] + (0.3 * k * f * v[2]) / n + (0.3 * k * f * v[0]) / n, b[1] - 0.3 * k * f, b[2] + (0.3 * k * f * v[2]) / n - (0.3 * k * f * v[0]) / n]; // elle part de côté et vers le bas : jamais devant les yeux
+    plaque(L, p, cam, (0.16 + 0.42 * k) * f, (0.13 + 0.3 * k) * f, 0.34 * Math.sin(PI * k), { brut: 0.95, pres: 0.5 }); }
 }
 const PALETTE: Array<[string, string]> = [["#E05A6A", "#F28A94"], ["#5AA85A", "#8AD08A"], ["#7A5AC8", "#A48AE4"], ["#E8B03A", "#FFD878"], ["#3A9AC8", "#7AC8EA"], ["#E0E4F0", "#B8C4E4"], ["#D86AB0", "#F4A0D4"]];
 /** Le ciel plein de lits : semés au-dessus de la ville, chacun sa lampe. */
@@ -79,7 +80,13 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   switch (s) {
     case "envol": case "vertige": {
       flocons(L, T, cam, 110, T0, { v: [0.4, -0.8, -11] });
-      if (s === "envol") { const t = T - 0.42; if (t > 0) { const sq = sqDe(d, 0.42, "ilyes")!, p0 = pt(sq.piedD, [0, 0, 0]), p: V3 = [p0[0] + 1.25 * t + 0.2 * Math.sin(t * 9), p0[1] + 0.9 * t - 0.5 * t * t, p0[2] + (T - 0.42) * 12.5 - 1.5 * t * t]; if (dist(p, C) > 0.9) { const M = tr(null, p, [t * 7, t * 5, t * 6], 0.72); chaussette(L, M, "#FFF2D8", "#FF8420"); } } essaim(L, T, C, 12, { c: [0, 34, -120], s: [110, 26, 60] }, 600); }
+      if (s === "envol") {
+        // il vient de crever un toit de neige : paquets et poudre ; son oreiller s'arrache et passe au ras de l'objectif
+        const b = B.ilyes!.p, k = T + 0.12;
+        for (let i = 0; i < 46; i++) { const a = alea(i * 3) * 2 * PI, r = (0.9 + 4.6 * alea(i * 5)) * (1 - Math.exp(-k * 3.4)), v = 1 - k / (0.75 + 0.7 * alea(i * 11)), q: V3 = [r * Math.cos(a) * 1.25, 20.2 + r * Math.sin(a) * 0.75 + 1.2 * k - 3.6 * k * k, b[2] - 0.6 - 7.5 * T * (0.35 + 0.4 * alea(i * 7)) + 2.6 * alea(i * 13)]; if (v <= 0 || T0.some((h) => devantVisage(q, h, C)) || dist(q, C) < 1.3) continue; const z = (0.12 + 0.24 * alea(i * 9)) * Math.min(1, v * 2); bx(L, q, [z, z * 0.8, z], i % 4 ? "#F4F8FF" : "#DCE8FF", "neige", [i, T * 6 + i, i * 2], null, undefined, false); }
+        for (let i = 0; i < 9; i++) { const a = i * 0.7, r = 1.5 + 4.2 * (1 - Math.exp(-k * 3)); plaque(L, [r * Math.cos(a), 20 + 0.6 * r * Math.sin(a), b[2] - 2.6 - 5 * T], C, 1.8 + 3.4 * k, 1.5 + 2.8 * k, 0.55 * Math.max(0, 1 - k / 0.9), { brut: 0.9 }); }
+        { const p: V3 = [0.55 + 2.7 * T + 0.6 * T * T, 21.9 + 2.6 * T - 1.6 * T * T, b[2] - 0.9 + 5.4 * T]; if (T < 0.95 && !T0.some((h) => devantVisage(p, h, C)) && dist(p, C) > 1.1) { const M = tr(null, p, [T * 5, 0.4 + T * 3, 0.5 + T * 6]); bx(L, [0, 0, 0], [1.0, 0.24, 0.6], "#FFF4E0", "tissu", undefined, M, undefined, false); sp(L, [0, 0, 0], [1.02, 0.42, 0.56], "#FFF4E0", "tissu", undefined, M); } }
+        const t = T - 0.42; if (t > 0) { const sq = sqDe(d, 0.42, "ilyes")!, p0 = pt(sq.piedD, [0, 0, 0]), p: V3 = [p0[0] + 1.25 * t + 0.2 * Math.sin(t * 9), p0[1] + 0.9 * t - 0.5 * t * t, p0[2] + (T - 0.42) * 12.5 - 1.5 * t * t]; if (dist(p, C) > 0.9) { const M = tr(null, p, [t * 7, t * 5, t * 6], 0.72); chaussette(L, M, "#FFF2D8", "#FF8420"); } } essaim(L, T, C, 12, { c: [0, 34, -120], s: [110, 26, 60] }, 600); }
       break;
     }
     case "panneau": { flocons(L, T, cam, 90, T0); essaim(L, T, C, 14, { c: [0, 26, -85], s: [90, 22, 70] }, 300); etincelles(L, T, e.frole, [4.7, 13.4, 0.3], 26, 2.6, 0.7, ["#F4F8FF", "#FFFFFF"]); break; }

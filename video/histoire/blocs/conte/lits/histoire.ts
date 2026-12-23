@@ -82,7 +82,10 @@ export function ecart(d: Donnees, T: number): number {
 export function lits(d: Donnees, T: number): Partial<Record<"ilyes" | "nassim" | "voisin" | "colette" | "soeurs", EtatLit>> {
   const e = E(d), s = seg(d, T), u = T - e.c[s], k = H.k(d, T);
   switch (s) {
-    case "envol": return { ilyes: vole(T, [0.3 * Math.sin(T * 1.6), 20.5, -30 + 12.5 * T], 0.05 * Math.sin(T * 1.9), { f: 1.7, amp: 0.75, tg: 0.1, rl: 0.1 * Math.sin(T * 2.3 + 0.8), pattes: "nage", lampe: 1 }) };
+    case "envol": { // image 0 : il jaillit d'un paquet de neige, couché sur le flanc, et se redresse d'un coup de reins
+      const j = Math.exp(-T / 0.26);
+      return { ilyes: vole(T, [0.3 * Math.sin(T * 1.6) - 0.75 * j, 20.5 - 1.15 * j, -30 + 12.5 * T], 0.05 * Math.sin(T * 1.9) + 0.42 * j, { f: 1.7, amp: 0.8, tg: 0.1 - 0.3 * j, rl: 0.1 * Math.sin(T * 2.3 + 0.8) * (1 - j) + 0.62 * j, pattes: "nage", lampe: 1 }) };
+    }
     case "vertige": return { ilyes: vole(T, [0.6 * Math.sin(T * 1.6), 25 - 2.5 * k, -30 + 12.5 * T], 0.16 * Math.sin(T * 1.9), { f: 1.7, amp: 0.8, tg: 0.05, rl: 0.2 * Math.sin(T * 2.4), pattes: "nage", lampe: 1 }) };
     case "panneau": { const z = (T - e.frole) * 13.5; return { ilyes: vole(T, [2.35 - 0.5 * Math.sin(borne((T - e.frole) / 0.6, -1, 1) * 1.5), 13.6, z], 0.06, { f: 1.6, amp: 0.65, tg: 0.04, rl: -0.16 * Math.exp(-(((T - e.frole) / 0.3) ** 2)), pattes: "nage", lampe: 1 }) }; }
     case "fache": { const q = k01(T, e.tremble, e.tremble + 0.5); return { ilyes: { p: [PLACE_I[0] + q * 0.012 * Math.sin(T * 47), 0.05 * q * Math.abs(Math.sin(T * 23)), PLACE_I[2]], ry: PI, tg: 0.012 * q * Math.sin(T * 41), rl: 0.012 * q * Math.sin(T * 37), aile: 0.16 * q, amp: 0.9, f: 3, pattes: "sol", lampe: 1 } }; }

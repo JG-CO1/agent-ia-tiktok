@@ -1,6 +1,8 @@
 /** Lieu « glasgow » — les plans : ouverture (scène 0, mots 35 à 48) et chapitre 5 (scène 5). Chaque plan démarre sur un mot. */
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
+import { recadrer } from "../../../../cadrage";
 import type { CtxGen } from "../../../../types";
+import { CADRES } from "./cadres";
 import type { Donnees } from "../../../atelier/temps";
 import { R, point } from "../../commun";
 import { BALLE_OR, CAFE, CORPS_OR, MEUBLE, NICHE, SCENE, SOCLE } from "./decor";
@@ -17,7 +19,7 @@ const bal = (c: CtxGen, T = c.T): V3 => balleG(D(c), T)!.p;
 const av = (c: CtxGen, a: number, b: number) => borne((c.T - a) / Math.max(0.05, b - a));
 const B0 = CONTACT.b;
 
-export const PLANS: PlanLong[] = [
+const ECRITS: PlanLong[] = [
   // ================================================================ OUVERTURE : la volée, vue de sous le ballon
   PL(L, "OUV-G1", "Sous le ballon qui tombe", 0, 35, (c) => { const k = lisse(c.p), b = bal(c), h = tete(c); return { cam: vise([mel(2.3, 1.95, k), mel(0.22, 0.36, k), mel(29.7, 29.2, k)], [mel(h[0], b[0], 0.42), mel(h[1], b[1], 0.46), mel(h[2], b[2], 0.5)], mel(62, 56, k), 0.5, 0.45), cine: { focus: 3.8, ouverture: 0.0003 } }; }),
   PL(L, "OUV-G2", "La chaussure monte", 0, 43, (c) => { const k = lisse(c.p), b = bal(c); return { cam: vise([b[0] + mel(-0.5, -0.7, k), b[1] + mel(2.3, 1.9, k), b[2] + mel(1.7, 1.6, k)], [mel(0.95, 0.85, k), mel(1.9, 1.4, k), 26.0], mel(54, 50, k), 0.5, 0.5), cine: { focus: mel(4.4, 3.2, k), ouverture: 0.0004 } }; }),
@@ -43,7 +45,7 @@ export const PLANS: PlanLong[] = [
   PL(L, "GLA-01", "15 mai 2002, Glasgow", 5, 77, (c) => { const k = lisse(k01(c.p, -0.12, 1.02)); return { cam: vise(courbe([[-150, 74, -168], [-88, 60, -118], [-30, 44, -62], [-5, 23, 5]], k), courbe([[30, 8, 10], [10, 6, 0], [0, 6, 14], [0, 16.5, 57]], k), mel(50, 54, k), 0.5, 0.5), cine: { focus: mel(200, 70, k), ouverture: 0.00004 } }; }),
   PL(L, "GLA-02", "On y est", 5, 83, (c) => { const cam = secoue(vise([FLAQUE[0] + mel(1.5, 1.25, c.p), 0.26, FLAQUE[2] + mel(2.9, 2.7, c.p)], [FLAQUE[0] - 0.05, 0.5, FLAQUE[2] + 0.1], 40, 0.5, 0.5), c.T, [plouf(D(c))], 0.05, 0.12); return { cam, cine: flou(cam, FLAQUE, { ouverture: 0.0007 }) }; }),
   PL(L, "GLA-03", "La finale", 5, 86, (c) => { const cam = vise([mel(0.65, 0.2, c.p), mel(1.35, 1.6, c.p), -8 + mel(4.7, 4.0, c.p)], [0, mel(2.0, 1.95, c.p), -8], 44, 0.5, 0.48); return { cam, cine: flou(cam, [0, 1.7, -8], { ouverture: 0.0006, flou: 0.007 }) }; }),
-  PL(L, "GLA-04", "Blancs contre rouges", 5, 88, (c) => { const x = mel(-6.2, 5.8, 0.5 * c.p + 0.5 * lisse(c.p)); return { cam: vise([x - 0.9, 2.25, RANG.z + 3.7], [x + 0.35, 2.12, RANG.z], 46, 0.5, 0.46), cine: { focus: 3.8, ouverture: 0.0006 } }; }),
+  PL(L, "GLA-04", "Blancs contre rouges", 5, 88, (c) => { const x = mel(-5.0, 4.6, 0.5 * c.p + 0.5 * lisse(c.p)); return { cam: vise([x - 1.6, 1.05, RANG.z + 7.4], [x + 0.3, 1.55, RANG.z], 40, 0.5, 0.47), cine: { focus: 7.4, ouverture: 0.0004 } }; }),
   PL(L, "GLA-05", "Un partout", 5, 92, (c) => ({ cam: vise([mel(4.2, 3.6, c.p), 0.7, 17], [mel(0.6, 0.3, c.p), 16.6, 57], 46, 0.5, 0.45), cine: { focus: 44, ouverture: 0.00012 } })),
   PL(L, "GLA-06", "La montre de l'arbitre", 5, 94, (c) => { const W = montre(D(c), c.T).W, k = lisse(k01(c.p, 0.1, 0.9)), cam = vise([ARB[0] + mel(1.7, 1.1, k), mel(2.6, 2.45, k), ARB[2] + mel(3.3, 2.75, k)], [mel(ARB[0] + 0.12, W[0], 0.35 * k), mel(2.02, 2.0, k), ARB[2] + 0.4], mel(44, 38, k), 0.5, 0.48); return { cam, cine: flou(cam, W, { ouverture: 0.0006, flou: 0.008 }) }; }),
   PL(L, "GLA-07", "Sur la gauche, Roberto Carlos", 5, 104, (c) => { const p = de(c, "carlos").p, k = lisse(c.p); return { cam: vise([mel(21.6, 21.0, k), mel(0.55, 0.9, k), p[2] + mel(5.6, 4.6, k)], [p[0] - 0.7, 1.5, p[2] + 0.3], mel(47, 44, k), 0.5, 0.49), cine: { focus: 5.6, ouverture: 0.0005 } }; }),
@@ -78,8 +80,8 @@ export const PLANS: PlanLong[] = [
   PL(L, "CAS-05", "C'est fini", 5, 169, (c) => ({ cam: vise([mel(0.95, 0.55, c.p), mel(0.55, 0.75, c.p), FINI[2] + mel(4.6, 3.9, c.p)], [0, 1.75, FINI[2]], 48, 0.5, 0.5), cine: { focus: 4.3, ouverture: 0.0004 } })),
 
   // ================================================================ LA COUPE
-  PL(L, "COU-01", "La vitre a disparu", 5, 172, (c) => { const b = tBris(D(c)), k = lisse(c.p); return { cam: secoue(vise([mel(1.2, 0.75, k), mel(1.95, 2.85, k), POD[2] + mel(4.6, 3.8, k)], [mel(0.05, 0, k), mel(1.9, 2.08, k), POD[2] - 0.4], mel(46, 42, k), 0.5, 0.48), c.T, [b], 0.03, 0.12), cine: { focus: 4.2, ouverture: 0.0004 } }; }),
-  PL(L, "COU-02", "Dans ses mains", 5, 179, (c) => { const h = tete(c), k = lisse(c.p), a = mel(0.42, 0.2, k), r = mel(3.5, 2.55, k), s: V3 = [h[0] - mel(0.2, 0.24, k), h[1] - mel(0.3, 0.16, k), h[2] + 0.2], cam = vise([s[0] + Math.sin(a) * r, h[1] + mel(-0.2, -0.05, k), s[2] + Math.cos(a) * r], s, 40, 0.5, 0.46); return { cam, cine: flou(cam, plus(h, [0, 0, 0.42]), { ouverture: 0.0008, flou: 0.009 }) }; }),
+  PL(L, "GLA-08", "La vitre a disparu", 5, 172, (c) => { const b = tBris(D(c)), k = lisse(c.p); return { cam: secoue(vise([mel(1.2, 0.75, k), mel(1.95, 2.85, k), POD[2] + mel(4.6, 3.8, k)], [mel(0.05, 0, k), mel(1.9, 2.08, k), POD[2] - 0.4], mel(46, 42, k), 0.5, 0.48), c.T, [b], 0.03, 0.12), cine: { focus: 4.2, ouverture: 0.0004 } }; }),
+  PL(L, "GLA-09", "Dans ses mains", 5, 179, (c) => { const h = tete(c), k = lisse(c.p), a = mel(0.42, 0.2, k), r = mel(3.5, 2.55, k), s: V3 = [h[0] - mel(0.2, 0.24, k), h[1] - mel(0.3, 0.16, k), h[2] + 0.2], cam = vise([s[0] + Math.sin(a) * r, h[1] + mel(-0.2, -0.05, k), s[2] + Math.cos(a) * r], s, 40, 0.5, 0.46); return { cam, cine: flou(cam, plus(h, [0, 0, 0.42]), { ouverture: 0.0008, flou: 0.009 }) }; }),
 
   // ================================================================ 2020 : LE PLUS BEAU BUT
   PL(L, "BEA-01", "En 2020, le magazine", 5, 190, (c) => { const k = lisse(c.p); return { cam: vise([mel(0.35, 0.02, k), mel(4.45, 4.05, k), mel(1.62, 1.42, k)], [mel(0.12, -0.06, k), CAFE, mel(0.72, 0.8, k)], mel(42, 39, k), 0.5, 0.46), cine: { focus: mel(3.4, 2.9, k), ouverture: 0.0004 } }; }),
@@ -94,4 +96,6 @@ export const PLANS: PlanLong[] = [
   PL(L, "MEI-02", "Meilleur joueur du monde", 5, 228, (c) => { const k = lisse(c.p); return { cam: vise([mel(0.7, 0.35, k), SCENE + mel(1.7, 1.55, k), mel(1.6, 1.75, k)], [mel(0, -0.1, k), SCENE + mel(1.9, 2.25, k), -2.2], mel(44, 50, k), 0.5, 0.47), cine: { focus: 3.9, ouverture: 0.0004 } }; }),
   PL(L, "MEI-03", "Pour la troisième fois", 5, 233, (c) => { const k = lisse(k01(c.p, 0.1, 0.95)); return { cam: vise(mel3([1.7, 2.45, 2.7], [0.35, 2.4, 3.3], k), mel3([1.05, 1.78, -0.7], [0.45, 1.82, -0.7], k), mel(46, 45, k), 0.5, 0.47), cine: { focus: mel(3.7, 4.4, k), ouverture: 0.0004 } }; }),
 ];
+/** Plans livrés : caméra recadrée (cadres.ts). */
+export const PLANS = recadrer(ECRITS, CADRES) as PlanLong[];
 void R; void APP; void NICHE; void MEUBLE; void SOCLE; void PILE; void SEAU; void TROIS_X; void MAG; void coupeMains; void gensScene;

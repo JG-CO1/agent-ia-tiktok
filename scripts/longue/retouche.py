@@ -1,5 +1,6 @@
 """Retouche d'une vidéo longue déjà rendue : ne refait que les plans dont la caméra a changé (cadrages/<id>.json), puis recolle le tout.
   python3 scripts/longue/retouche.py plages <id> <dossier>            -> <dossier>/plages.txt (« début,fin,fichier », tranches de 300 images au plus)
+  python3 scripts/longue/retouche.py temoin <id> <dossier> <ancienne video muette>   -> arrêt si le premier morceau refait est identique à l'ancienne vidéo
   python3 scripts/longue/retouche.py recoller <id> <dossier> <ancienne video muette> -> histoires/sorties/<id>/video-muette.mp4 (image par image, x264 crf 12)
 Un cadrage serré d'origine gardé en fin de plan (« gros ») n'a pas changé : ses images viennent de l'ancienne vidéo. Coupes aux changements de plan : aucun raccord visible."""
 import json, os, subprocess, sys
@@ -44,6 +45,16 @@ if sys.argv[1] == "plages":
     json.dump(L, open(f"{dos}/plages.json", "w"))
     open(f"{dos}/plages.txt", "w").write("".join(f"{a},{b},{dos}/p-{a:06d}.mp4\n" for a, b in L if not (os.path.exists(f"{dos}/p-{a:06d}.mp4") and compte(f"{dos}/p-{a:06d}.mp4") == b - a + 1)))
     print(len(L), "morceaux,", sum(b - a + 1 for a, b in L), "images,", len(open(f"{dos}/plages.txt").readlines()), "à rendre")
+elif sys.argv[1] == "temoin":
+    # un seul morceau rendu : il DOIT différer de l'ancienne vidéo, sinon le recadrage n'arrive pas jusqu'au rendu (deux heures perdues le 23 décembre)
+    import numpy as np
+    ancien, L = sys.argv[4], json.load(open(f"{dos}/plages.json"))
+    a, b = min((p for p in L if os.path.exists(f"{dos}/p-{p[0]:06d}.mp4")), key=lambda p: p[1] - p[0])
+    m = (b - a) // 2
+    im = lambda f, n: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n / 30:.4f}", "-i", f, "-frames:v", "1", "-vf", "scale=320:180", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout, dtype=np.uint8).astype(int)
+    e = abs(im(f"{dos}/p-{a:06d}.mp4", m) - im(ancien, a + m)).mean()
+    print(f"témoin : morceau {a}, écart moyen {e:.1f} avec l'ancienne vidéo")
+    sys.exit(0 if e >= 4 else "ÉCHEC : l'image refaite est la même que l'ancienne, le recadrage n'est pas appliqué")
 else:
     ancien, L = sys.argv[4], json.load(open(f"{dos}/plages.json"))
     total = compte(ancien)

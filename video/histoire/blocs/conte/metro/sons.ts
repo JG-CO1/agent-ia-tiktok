@@ -62,7 +62,7 @@ export function sonsMetro(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGe
   J("coeur-bas", q.fermee + 0.35, 0.18); J("horloge", t(d, 3, 11) + 0.1, 0.08, { duree: 0.5 }); J("passage", q.fermee + 1.65, 0.4, { duck: 0.5 }); J("papier", q.fermee + 2.75, 0.12); J("papier", q.fermee + 3.05, 0.1);
   J("coeur-bas", q.noire + 0.55, 0.22); J("lueur", e.lueur - 0.1, 0.36, { duck: 0.6 }); J("coeur", e.voit + 0.1, 0.3); J("coeur", e.voit + 0.85, 0.26, { duree: 0.4 });
   // ---------------------------------------------------------------- 5 Une lampe. Une table. Et mon père. Santé.
-  J("image-1", q.lampe - 0.01, 0.38, { duck: 0.62, duree: 1.4 }); J("image-2", q.table - 0.01, 0.38, { duck: 0.62, duree: 1.6 }); J("image-3", q.pere - 0.01, 0.4, { duck: 0.62 });
+  J("image-1", q.lampe - 0.01, 0.38, { duck: 0.62, duree: 1.4 }); J("image-2", e.table, 0.38, { duck: 0.62, duree: 1.6 }); J("image-3", q.pere - 0.01, 0.4, { duck: 0.62 });
   J("tissu", e.leve - 0.02, 0.16); J("sante", e.sante - 0.02, 0.4, { duck: 0.65 }); J("pfiou", e.pfiou - 0.2, 0.4, { duck: 0.55 }); J("noir", e.fini - 0.05, 0.24); J("coeur", e.fini + 0.3, 0.24);
   // ---------------------------------------------------------------- 6 Tous les matins
   J("passage", q.matins - 0.1, 0.22, { duree: 1.7 }); J("motif", q.matins + 0.2, 0.28); J("tinte", q.duo - 0.42, 0.24);

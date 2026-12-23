@@ -17,7 +17,7 @@ type Amb = "nuit" | "chambre" | "or" | "lune" | "doree" | "matin";
 const G: Record<Amb, ReglageCine> = {
   nuit: { chaud: 0.02, sat: 1.16, contraste: 1.07, bloom: 0.58, seuil: 1.08, vignette: 0.32, expo: 1.34, lumieres: [1.08, 1.0, 0.92], ombres: [0.88, 0.93, 1.18], grain: 0.022 },
   chambre: { chaud: 0.02, sat: 1.13, contraste: 1.06, bloom: 0.5, seuil: 1.1, vignette: 0.34, expo: 1.3, lumieres: [1.07, 1.0, 0.94], ombres: [0.9, 0.94, 1.14], grain: 0.022 },
-  or: { chaud: 0.06, sat: 1.14, contraste: 1.04, bloom: 0.6, seuil: 1.06, vignette: 0.42, expo: 1.24, lumieres: [1.08, 1.0, 0.9], ombres: [1.0, 0.94, 1.02], grain: 0.028 },
+  or: { chaud: 0.04, sat: 1.14, contraste: 1.06, bloom: 0.42, seuil: 1.14, vignette: 0.42, expo: 1.1, lumieres: [1.08, 1.0, 0.9], ombres: [1.0, 0.94, 1.02], grain: 0.028 },
   lune: { chaud: 0.0, sat: 1.13, contraste: 1.07, bloom: 0.5, seuil: 1.1, vignette: 0.32, expo: 1.3, lumieres: [1.05, 1.0, 0.95], ombres: [0.88, 0.94, 1.17], grain: 0.02 },
   doree: { chaud: 0.05, sat: 1.16, contraste: 1.05, bloom: 0.62, seuil: 1.08, vignette: 0.28, expo: 1.3, lumieres: [1.08, 1.01, 0.92], ombres: [0.93, 0.92, 1.12], grain: 0.02 },
   matin: { chaud: 0.03, sat: 1.12, contraste: 1.05, bloom: 0.34, seuil: 1.18, vignette: 0.24, expo: 1.02, lumieres: [1.05, 1.0, 0.95], ombres: [0.95, 0.96, 1.08], grain: 0.016 },
@@ -47,8 +47,9 @@ type Fn = (c: CtxGen) => EtatA;
 const PL: Record<Plan, [string, Fn]> = {
   // ---------------------------------------------------------------- 1 L'envol
   envol: ["IMAGE 0 — « J'me suis couché fâché » (accroche) : Ilyes à plat ventre, cramponné à son lit qui fonce vers nous au-dessus des toits, la couette bat comme des ailes, la rue minuscule dessous", (c) => {
-    const d = N(c), T = c.T, b = base(d, T, "ilyes"), k = lisse(T / 1.7), pos = add([b[0] * 0.6, 20.5, b[2]], add([mel(0.45, -0.25, k), mel(2.75, 3.1, k), mel(3.5, 4.5, k)], vib(T, 0.015)));
-    return vue("nuit", pos, add([b[0] * 0.8, 20.5, b[2]], [0, 1.78, 1.1]), 58, 0.47, FOND, { texte: T < 1.45 ? 1 : Math.max(0, 1 - (T - 1.45) / 0.1) });
+    // le lit et lui sont ENTIERS dès l'image 0 ; la caméra recule d'un coup (0,7 s) puis glisse
+    const d = N(c), T = c.T, b = base(d, T, "ilyes"), k = 1 - Math.exp(-T / 0.24), g = lisse(T / 1.8), z = -30 + 12.5 * T, pos = add([0, 20.5, z], add([mel(2.5, -0.35, k) - 0.5 * g, mel(1.6, 3.5, k) + 0.3 * g, mel(5.0, 7.0, k) + 0.7 * g], vib(T, 0.02)));
+    return vue("nuit", pos, add([b[0] * 0.5, 20.5, z], [mel(-0.25, 0, k), mel(0.75, 1.25, k), 0.6]), 58, 0.5, FOND, { texte: T < 1.45 ? 1 : Math.max(0, 1 - (T - 1.45) / 0.1), foyer: teteDe(d, T, "ilyes") });
   }],
   vertige: ["« Mon lit, il s'est envolé » (plongée) : à pic au-dessus de lui, il hurle vers nous, la ville entière tourne tout en bas", (c) => {
     const d = N(c), T = c.T, b = base(d, T, "ilyes"), k = lisse(c.p);
@@ -83,7 +84,7 @@ const PL: Record<Plan, [string, Fn]> = {
   cheveux: ["« Avec d'la neige plein les ch'veux » (gros plan) : une vraie petite montagne sur la tête, un sourire qui tremble ; le sommet glisse", (c) => { const d = N(c), h = teteDe(d, c.T, "nassim"), k = lisse(c.p); return vue("lune", add(h, mv([-0.55, -0.12, 4.0], [-0.4, -0.1, 3.5], k)), add(h, [0.05, 0.28, 0]), 42, 0.42, GP); }],
   temps: ["NASSIM (gros plan) : « T'en as mis, du temps. Ça fait trois s'maines qu'j'dors là. » : sur la planche du lit, vingt et un petits traits gravés", (c) => { const d = N(c), e = E(d), k = lisse(c.p), m = k01(c.T, e.traits - 0.75, e.traits + 0.15); return vue("lune", add([0, 4.2, -3], mv(mv([0.0, 2.45, 5.6], [-0.05, 2.3, 5.2], k), [-0.35, 1.95, 6.3], m)), add([0, 4.2, -3], mv([0.28, 2.25, 1.0], [0.02, 1.72, 1.2], m)), 42, mel(0.4, 0.45, m), GP, { foyer: add([0, 4.2, -3], mv([0.4, 2.3, 1.0], [0.1, 1.4, 1.55], m)) }); }],
   // ---------------------------------------------------------------- 9 Il attendait
-  attendait: ["« Il m'attendait. Toutes les nuits » : un seul mouvement, trois nuits ; la lune change de place, la neige monte, les traits aussi", (c) => { const d = N(c), e = E(d), k = lisse(c.p), fl = 0.92 * Math.max(...[e.nuit2, e.nuit3].map((x) => Math.exp(-Math.abs(c.T - x) / 0.07))); return vue("lune", add([0, 4.2, -3], mv([0.9, 2.75, 8.6], [0.0, 2.65, 6.4], k)), add([0, 4.2, -3], [0.15, 1.65, 0.9]), 46, 0.45, DOUX, { fx: fl > 0.02 ? { flash: ["#0A1238", fl] } : undefined }); }],
+  attendait: ["« Il m'attendait. Toutes les nuits » : un seul mouvement, trois nuits ; la lune change de place, la neige monte, les traits aussi", (c) => { const d = N(c), e = E(d), k = lisse(c.p), fl = 0.6 * Math.max(...[e.nuit2, e.nuit3].map((x) => Math.exp(-Math.abs(c.T - x) / 0.07))); return vue("lune", add([0, 4.2, -3], mv([0.9, 2.75, 8.6], [0.0, 2.65, 6.4], k)), add([0, 4.2, -3], [0.15, 1.65, 0.9]), 46, 0.45, DOUX, { fx: fl > 0.02 ? { flash: ["#0A1238", fl] } : undefined }); }],
   // ---------------------------------------------------------------- 10 J't'ai pas dit au r'voir
   revoir: ["NASSIM : « J't'ai pas dit au r'voir… » : les deux lits côte à côte, la lune entre eux deux", (c) => { const k = lisse(c.p); return vue("lune", mv([0.3, 6.7, 7.7], [0.08, 6.55, 6.9], k), [-0.04, 6.05, 0.2], 47, 0.44, MOY); }],
   chiale: ["NASSIM (très gros plan, face à face) : « …parc'que j'aurais chialé devant toi. » : une larme roule, gèle, et tombe comme une étoile", (c) => { const d = N(c), e = E(d), a = teteDe(d, c.T, "ilyes"), b = teteDe(d, c.T, "nassim"), m = mv(a, b, 0.52), k = lisse(c.p), l = larme(d, c.T), chute = l && l.k > 0 ? Math.min(0.55, l.k * 0.9) : 0; void e; return vue("lune", add(m, mv([0.06, 0.1, 5.3], [0.08, 0.05, 4.6], k)), add(m, [mel(0, 0.1, k), -0.14 - 0.35 * chute, 0]), 44, 0.42, GP); }],
