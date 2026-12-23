@@ -25,7 +25,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
-| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | textes et direction écrits ; voix en cours d'enregistrement (A faite, B et C à suivre) ; décors à faire | |
+| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites, décors à faire | |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, priorité basse |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
@@ -43,8 +43,9 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 ## Crédits ElevenLabs et ordre de reprise des voix (24 décembre 2026)
 
 - **Coût réel mesuré** sur l'historique du compte : environ 0,44 crédit par signe avec le modèle des vidéos (et non 1 pour 1). Un lot de trois Shorts coûte environ 1 400 crédits, une longue de 9 minutes environ 3 700.
-- **Restant** : environ 2 133 crédits à 23 h 08 (UTC) le 23 décembre, voix du lot 45 en cours (environ 950 encore à dépenser). Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
+- **Restant** : environ 1 174 crédits le 23 décembre à 23 h 15 (UTC), après les trois voix du lot 45 (1 400 crédits, un seul passage). Trop peu pour un lot complet de plus. Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
 - D'autres outils du compte utilisent les mêmes crédits (réponses vocales du live d'Ecto, autres vidéos) : le solde peut baisser sans qu'une voix soit faite ici.
+- **Voix déjà faites** : tous les lots jusqu'au 45, et les longues Muhammad Ali, Zidane et Marie Curie.
 - **Attendent la recharge** : le lot 46 et les suivants, puis les longues de hits L1 à L5.
 - **Ordre de reprise** quand Gabriel annonce la recharge : 1) les Shorts les plus proches de leur date, un lot complet à la fois, A puis B puis C ; 2) les longues de hits, dans l'ordre L1, L2, L3, L4, L5.
 - Un seul passage par voix, pas d'essai, et jamais de voix locale pour une vidéo publiable.
