@@ -72,12 +72,12 @@ export const ZMUR = -4.2, ZVITRE = 8.0, XMUR = 4.7, PLAFOND = 5.0;
 /** porte de la boutique (dans la vitrine) */
 export const PORTE: V3 = [3.45, 0, ZVITRE];
 export const D1: V3 = [-0.55, 0, -1.2];
-export const LINA1: V3 = [-2.3, 0, -0.62];
+export const LINA1: V3 = [-2.08, 0.46, -0.3]; // debout sur un cageot, au bout du comptoir
 export const D2: V3 = [-0.12, 0, -1.2];
 export const LINA2: V3 = [0.02, 0, 1.45];
 export const LINA3: V3 = [-0.55, 0, 1.45];
-export const CLIENTS: V3[] = [[-1.15, 0, 3.25], [0.95, 0, 3.35], [-0.12, 0, 4.7], [2.0, 0, 4.9]];
-export const PAYEUR: V3 = [1.0, 0, 1.5];
+export const CLIENTS: V3[] = [[-0.85, 0, 3.3], [1.2, 0, 3.4], [-0.2, 0, 4.9], [2.0, 0, 4.9]];
+export const PAYEUR: V3 = [0.2, 0, 1.55];
 export const ROSE4: V3 = [0.12, 0, 1.55];
 export const ROSE4B: V3 = [0.78, 0, 3.75];
 /** le four à roulettes : sa place contre le mur, puis devant le comptoir (plan « prenez l'four ») */

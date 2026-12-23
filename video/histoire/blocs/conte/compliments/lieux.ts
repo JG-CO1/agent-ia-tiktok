@@ -6,7 +6,7 @@ import { ECLAIRAGES, type Eclairage } from "../atelier/Scene";
 import { texPanneau } from "../atelier/toile";
 import { parcouru } from "../physique/mouvement";
 import { PIGEONS, oiseau, vie } from "../atelier/oiseaux";
-import { CARTON5, COMPTOIR, D9, E, FOUR0, H, H_C, PLAFOND, PORTE, POTELET, XFOUR, XMUR, Y_TR, jFour, ZMUR, ZVITRE, type Donnees, type Lieu } from "./histoire";
+import { CARTON5, COMPTOIR, D9, E, FOUR0, H, H_C, LINA1, PLAFOND, PORTE, POTELET, XFOUR, XMUR, Y_TR, jFour, ZMUR, ZVITRE, type Donnees, type Lieu } from "./histoire";
 import { baguette, boiteLettres, brioche, cartonKevin, chouquette, croissant, etiquettePrix, four, note, pain, so } from "./objets";
 import { texArdoise, texEnseigne, texPalier, texRayures, texRue } from "./toile";
 
@@ -36,6 +36,7 @@ function boutique(o: "jour" | "vague" | "pleine"): ListeO {
   for (let i = 0; i < 9; i++) for (let j = 0; j < 12; j++) if ((i + j) % 2) bx(L, [-XMUR + 0.52 + i * 1.045, 0.004, ZMUR + 0.52 + j * 1.02], [1.03, 0.012, 1.0], "#E89078", "carrelage", undefined, null, undefined, false);
   const S = { h: 1.35, c: "#F8E8C8", k: "carrelage" as const };
   mur(L, [-XMUR, ZMUR], [XMUR, ZMUR], PLAFOND, { c: MENTHE, soubassement: S }); mur(L, [XMUR, ZMUR], [XMUR, ZVITRE], PLAFOND, { c: MENTHE, soubassement: S }); mur(L, [-XMUR, ZVITRE], [-XMUR, ZMUR], PLAFOND, { c: MENTHE, soubassement: S });
+  bx(L, [0, PLAFOND + 0.07, (ZMUR + ZVITRE) / 2], [2 * XMUR + 0.4, 0.14, ZVITRE - ZMUR + 0.4], "#FBF0DA", "sans", undefined, null, undefined, false); for (let i = 0; i < 4; i++) bx(L, [0, PLAFOND - 0.09, -2.6 + i * 2.9], [2 * XMUR, 0.2, 0.26], "#C8854A", "sans", undefined, null, undefined, false);
   // façade vue de l'intérieur : grande vitrine et porte
   mur(L, [-XMUR, ZVITRE], [XMUR, ZVITRE], PLAFOND, { c: "#F0D8B0", cadre: "#C8485A", ouv: [{ d: 0.55, l: 6.3, h: 2.95, y: 0.85 }, { d: XMUR + PORTE[0] - 0.8, l: 1.6, h: 3.3 }] });
   for (const x of [-2.05, 0.05]) bx(L, [x, 2.32, ZVITRE], [0.1, 2.95, 0.16], "#C8485A", "bois", undefined, null, undefined, false);
@@ -104,6 +105,7 @@ function palier(): ListeO {
   mur(L, [3.6, -1], [3.6, 5.4], 4.6, { c: P, soubassement: S }); mur(L, [-3.6, 5.4], [-3.6, -1], 4.6, { c: P, soubassement: S });
   mur(L, [-3.6, 5.4], [3.6, 5.4], 4.6, { c: P, soubassement: S, cadre: "#F8ECD0", ouv: [{ d: 2.3, l: 2.2, h: 2.1, y: 1.6 }] });
   pq(L, [0, 3.0, 9.5], [17, 10.6], texRue(), { r: [0, PI, 0], brut: 0.98 }); bx(L, [0, 2.65, 5.4], [0.08, 2.1, 0.12], "#F8ECD0", "bois", undefined, null, undefined, false);
+  bx(L, [0, 4.67, 2.2], [7.4, 0.14, 6.6], "#FBF0DA", "sans", undefined, null, undefined, false); bx(L, [0, 4.67, -3.4], [5.4, 0.14, 4.6], "#FBE0E4", "sans", undefined, null, undefined, false);
   // rampe d'escalier, vélo suspendu… et courrier en retard
   for (let i = 0; i < 9; i++) cy(L, [-2.9 + i * 0.34, 0.62, 4.1], [0.07, 1.2, 0.07], "#4A2A34", "metal", undefined, null, undefined, i % 4 ? false : "rampe"); bx(L, [-1.55, 1.24, 4.1], [3.0, 0.1, 0.16], "#8A4A2A", "bois", undefined, null, undefined, "rampe");
   plante(L, [2.75, 0, 0.05], 1.9, 0, "#3E8A9A", 3); plante(L, [2.7, 0, 4.4], 1.6, 0, "#E8786A", 1);
@@ -133,7 +135,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), p = H.seg(d, T), e = E(d);
   if (ou === "boutique" || ou === "vague" || ou === "pleine") {
     const tr0 = p === "s8p1" ? k01(T, e.tremble, e.boum) : p === "s9p1" ? 1 : p === "s9p2" ? 0.5 : 0;
-    suspend.forEach((q, i) => suspension(L, q, PLAFOND, ["#E8283A", "#FFC81E", "#E8283A"][i], 1, (0.02 + 0.16 * tr0) * Math.sin(T * (2.2 + 4 * tr0) + i)));
+    suspend.forEach((q, i) => !(p.startsWith("s1p") && i === 0) && !(ou === "vague" && i === 1) && suspension(L, q, PLAFOND, ["#E8283A", "#FFC81E", "#E8283A"][i], 1, (0.02 + 0.16 * tr0) * Math.sin(T * (2.2 + 4 * tr0) + i)));
     if (ou === "boutique") { const f = fourA(d, T); four(L, tr(null, f.p, [0, f.ry, 0]), T); }
     // la porte : dégondée depuis « t'as une belle porte »
     const u = Math.max(0, T - e.degonde), a = 0.17 * (1 - Math.exp(-u / 0.1) * Math.cos(u * 17)), entre = p === "s4p1" ? 1 - k01(T, e.c("s4p1") + 0.35, e.c("s4p1") + 0.9) : p === "s7p1" ? 1 - k01(T, e.entre + 0.5, e.entre + 1.1) : 0;
@@ -141,6 +143,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     bx(L, [0.8, 1.62, 0], [1.54, 3.2, 0.12], "#C8485A", "bois", undefined, M, undefined, "porte"); bx(L, [0.8, 2.2, -0.07], [1.05, 1.6, 0.03], "#CFEBFA", "lisse", undefined, M, undefined, false); for (const y of [2.2]) bx(L, [0.8, y, -0.09], [0.06, 1.6, 0.03], "#C8485A", "bois", undefined, M, undefined, false); bx(L, [0.8, 0.72, -0.075], [1.05, 0.86, 0.04], "#D86A76", "bois", undefined, M, undefined, false); sp(L, [1.38, 1.5, -0.14], [0.15, 0.15, 0.15], "#F2C84A", "metal", undefined, M);
     for (let i = 0; i < 5; i++) bx(L, [0.35 + i * 0.22, 0.4 + 0.5 * alea(i), -0.1], [0.03, 0.34, 0.01], "#A83A4A", "bois", [0, 0, 0.5 * (alea(i * 3) - 0.5)], M, undefined, false); // vieille peinture rayée
   }
+  if (p.startsWith("s1p")) { for (const y of [0.08, 0.24, 0.4]) bx(L, [LINA1[0], y, LINA1[2]], [0.92, 0.12, 0.82], y > 0.3 ? "#D8A060" : "#C08A4A", "bois", [0, 0.3, 0], null, undefined, "cageot"); }
   if (ou === "palier") { const o = p === "s6p1" ? k01(T, e.ouvre, e.ouvre + 0.42) : 1; porte(L, [-0.78, 0, -1.0], 0, 1.95 * o, { l: 1.56, h: 3.24, c: "#0E7A6A", numero: undefined }); }
   if (ou === "rue") {
     if (p === "s5p1") { cy(L, [POTELET[0], Y_TR + 0.6, POTELET[2]], [0.3, 1.2, 0.3], "#C8283A", "metal", undefined, null, undefined, "potelet"); cy(L, [POTELET[0], Y_TR + 1.0, POTELET[2]], [0.32, 0.16, 0.32], "#FFF4DC", "lisse", undefined, null, undefined, false); cy(L, [POTELET[0], Y_TR + 1.22, POTELET[2]], [0.36, 0.06, 0.36], "#C8283A", "metal", undefined, null, undefined, false); }

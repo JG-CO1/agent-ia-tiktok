@@ -252,6 +252,8 @@ import { LAVERIE } from "./conte/laverie/Decor";
 import { sonsLaverie } from "./conte/laverie/sons";
 import { PINCES } from "./conte/pinces/Decor";
 import { sonsPinces } from "./conte/pinces/sons";
+import { CABINE } from "./conte/cabine/Decor";
+import { sonsCabine } from "./conte/cabine/sons";
 import { CRAVATE } from "./conte/cravate/Decor";
 import { sonsCravate } from "./conte/cravate/sons";
 import { PROMIS } from "./conte/promis/Decor";
@@ -260,6 +262,8 @@ import { FENETRE } from "./conte/fenetre/Decor";
 import { sonsFenetre } from "./conte/fenetre/sons";
 import { SAPIN } from "./conte/sapin/Decor";
 import { sonsSapin } from "./conte/sapin/sons";
+import { COMPLIMENTS } from "./conte/compliments/Decor";
+import { sonsCompliments } from "./conte/compliments/sons";
 import { GARANTIE } from "./conte/garantie/Decor";
 import { sonsGarantie } from "./conte/garantie/sons";
 import { CAVA } from "./conte/cava/Decor";
@@ -365,10 +369,12 @@ export const SCENES: Record<string, MiseEnScene> = {
   atelierdemo: { ...DEMO, sons: () => [], preparer: preparerAtelier },
   laverie: { ...LAVERIE, sons: sonsLaverie, preparer: preparerAtelier },
   pinces: { ...PINCES, sons: sonsPinces, preparer: preparerAtelier },
+  cabine: { ...CABINE, sons: sonsCabine, preparer: preparerAtelier },
   cravate: { ...CRAVATE, sons: sonsCravate, preparer: preparerAtelier },
   promis: { ...PROMIS, sons: sonsPromis, preparer: preparerAtelier },
   fenetre: { ...FENETRE, sons: sonsFenetre, preparer: preparerAtelier },
   sapin: { ...SAPIN, sons: sonsSapin, preparer: preparerAtelier },
+  compliments: { ...COMPLIMENTS, sons: sonsCompliments, preparer: preparerAtelier },
   garantie: { ...GARANTIE, sons: sonsGarantie, preparer: preparerAtelier },
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },

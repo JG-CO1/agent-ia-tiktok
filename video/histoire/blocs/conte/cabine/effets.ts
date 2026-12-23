@@ -1,0 +1,165 @@
+/** « Cabine » — ce qui bouge : rideaux (souples), maison qui se fend, bande qui sort de la fente, flashs, ombre, tourbillon de photos, paysage du train. PUR. */
+import { viser } from "../cam";
+import { PI, alea, borne, fen, k01, lisse, mel, tr, type M4, type V3 } from "../fleurs/poses";
+import { canape, devant, eclats, lampadaireSalon, nuance, plante, poussiere } from "../atelier/decors";
+import { bx, cy, liste, pq, repereEcran, sp, tube, type ListeO } from "../atelier/dessin";
+import { texture } from "../atelier/toile";
+import type { Donnees } from "../atelier/temps";
+import { bande, nSyl, piece, pieceA, tenueLecture } from "./acteurs";
+import { CX, E, ENT, H, HAUT_R, BAS_R, H_BANDE, NB_VOL, ZR, ecart, flash, fremit, photoY, pluieBande, volBande, type Plan } from "./histoire";
+import { feuilleObjet } from "./lieux";
+import { BANDES, texBande, texBlanc, texCadre, texHaloDe, texOmbre, texPaysage, texPhoto, texTexte, type Bande } from "./toile";
+
+type Cam = { pos: V3; look: V3; fov: number };
+const F = false as const;
+
+// ------------------------------------------------------------------ Rideaux
+/** Le rideau rouge du fond : une seule nappe de plis ronds qui se recouvrent. `trou` : ouverture [x0, x1]. */
+function rideauRouge(L: ListeO, T: number, trou: [number, number] | null, fr: number, vent = 0): void {
+  const n = 25, h = HAUT_R - BAS_R, mi = trou ? (trou[0] + trou[1]) / 2 : 0;
+  for (let i = 0; i < n; i++) {
+    const x0 = mel(-CX + 0.07, CX - 0.07, i / (n - 1));
+    let x = x0;
+    if (trou) x = x0 < mi ? mel(-CX + 0.07, Math.max(-CX + 0.09, trou[0]), (x0 + CX - 0.07) / Math.max(0.01, mi + CX - 0.07)) : mel(Math.min(CX - 0.09, trou[1]), CX - 0.07, (x0 - mi) / Math.max(0.01, CX - 0.07 - mi));
+    const b = Math.exp(-(((x0 - 0.6) / 0.42) ** 2)), pli = i % 2 ? 0.035 : -0.035, on = 0.012 * Math.sin(T * 1.2 + i * 0.7);
+    const z = ZR + pli + on + b * fr * (0.05 + 0.055 * Math.sin(T * 17 + i * 0.5)) + vent * 0.12 * Math.sin(T * 13 + i * 0.6);
+    cy(L, [x + 0.01 * Math.sin(T * 0.9 + i), BAS_R + h / 2, z], [0.2, h, 0.2], i % 2 ? "#C9262F" : "#A81C26", "tissu", [(b * fr * 0.05 + vent * 0.06) * Math.sin(T * 15 + i * 0.4), 0, 0], null, undefined, "~rideau");
+    cy(L, [x, 3.06, ZR], [0.05, 0.14, 0.05], "#B9C2CC", "metal", undefined, null, undefined, F);
+  }
+}
+/** Le petit rideau d'entrée, moutarde ; `leve` 0..1 : remonté ; `vent` : soufflé vers le hall. */
+function rideauEntree(L: ListeO, T: number, leve: number, vent = 0, coude = 0): void {
+  const n = 17, y1 = ENT.haut - 0.02, y0 = mel(ENT.bas, y1 - 0.3, leve), h = y1 - y0;
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), z = mel(ENT.z0 + 0.08, ENT.z1 - 0.08, u), a = -(vent * (0.75 + 0.25 * Math.sin(T * 19 + i * 0.8)) + 0.03 * Math.sin(T * 1.5 + i * 0.7) * (1 - leve) + coude * Math.exp(-(((u - 0.62) / 0.16) ** 2)));
+    cy(L, [-CX - 0.02 + Math.sin(a) * h * 0.5 + (i % 2 ? 0.03 : -0.03), y1 - Math.cos(a) * h * 0.5, z], [0.17 + 0.07 * leve, h, 0.17], i % 2 ? "#EDAE34" : "#CF8E20", "tissu", [0, 0, -a], null, undefined, "~rideau");
+  }
+}
+const GAP: Partial<Record<Plan, [number, number]>> = { rideau: [-0.42, 0.58], syllabes: [0.08, 1.1] };
+
+// ------------------------------------------------------------------ La maison qui se fend comme un gâteau
+const demi = (k: 0 | 1) => texture(`cab-demi|${k}`, 320, 640, (c) => { c.fillStyle = "#FBF8F0"; c.fillRect(0, 0, 320, 640); c.drawImage(texPhoto(BANDES.quatre[3]).image as CanvasImageSource, k ? -320 : 0, 0, 640, 640); });
+const papier = (): ReturnType<typeof texture> => texture("cab-papier", 256, 256, (c) => { c.fillStyle = "#F3E3C2"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#EACB97"; for (let i = 0; i < 4; i++) c.fillRect(i * 64, 0, 26, 256); c.fillStyle = "#D88A6A"; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(i * 64 + 45, j * 64 + (i % 2 ? 16 : 48), 6, 0, 6.3); c.fill(); } });
+function moitie(L: ListeO, s: -1 | 1, dx: number, T: number, chute: number): void {
+  const M = tr(null, [s * dx, 0, 0], [0, 0, 0]), B = (p: V3, t: V3, c: string, k: Parameters<typeof bx>[4] = "mat", r?: V3, nom: string | false = F, lum?: number) => bx(L, [p[0] * s, p[1], p[2]], t, c, k, r ? [r[0], r[1] * s, r[2] * s] : undefined, M, lum, nom);
+  B([1.85, -0.09, -0.9], [3.7, 0.18, 3.5], "#B87A46", "parquet", undefined, "sol");
+  B([1.85, 1.9, -2.7], [3.7, 3.8, 0.16], "#F3E3C2", "platre", undefined, "mur"); B([3.76, 1.9, -0.95], [0.16, 3.8, 3.5], "#EFDDB8", "platre", undefined, "mur");
+  for (let i = 0; i < 2; i++) pq(L, [s * (0.925 + i * 1.85), 2.05, -2.61], [1.85, 3.5], papier(), { M });
+  B([1.85, 0.16, -2.59], [3.7, 0.32, 0.06], "#FBF4E4", "bois");
+  // toit à deux pentes, tuiles, bandeau crème
+  B([1.86, 4.66, -0.95], [4.35, 0.2, 4.1], "#C4452F", "tole", [0, 0, -0.4], "toit"); for (let i = 0; i < 8; i++) B([0.3 + i * 0.5, 5.4 - i * 0.212, -0.95], [0.09, 0.09, 4.14], "#A63522", "tole", [0, 0, -0.4]);
+  B([1.85, 3.86, 0.86], [3.9, 0.2, 0.12], "#FBF4E4", "bois");
+  // la tranche : génoise, crème, confiture
+  for (const [q, c] of [[0, "#F6D79A"], [1, "#FFF6E6"], [2, "#E2576B"], [3, "#FFF6E6"], [4, "#F6D79A"]] as Array<[number, string]>) { B([0.03, 1.9, -2.78 + q * 0.045], [0.07, 3.8, 0.05], c, "mat"); B([0.03, -0.17 + q * 0.04, -0.9], [0.08, 0.042, 3.52], c, "mat"); }
+  // remorque
+  B([1.85, -0.27, -0.9], [3.5, 0.16, 3.0], "#4A5262", "tole");
+  for (const x of [0.8, 2.9]) for (const z of [0.5, -2.2]) { cy(L, [s * x, -0.42, z], [0.56, 0.24, 0.56], "#1E2026", "mat", [PI / 2, 0, 0], M, undefined, F); cy(L, [s * x, -0.42, z + 0.13], [0.26, 0.03, 0.26], "#C6CCD6", "metal", [PI / 2, 0, 0], M, undefined, F); bx(L, [s * x, -0.42, z + 0.145], [0.06, 0.24, 0.02], "#8C96A2", "metal", [0, 0, -(s * dx) / 0.28], M, undefined, F); }
+  B([4.2, -0.3, -0.9], [1.2, 0.12, 0.16], "#8C96A2", "metal");
+  // fenêtre, tapis coupé, photo de famille déchirée
+  B([2.55, 2.35, -2.6], [1.0, 1.15, 0.05], "#A9D4F0", "lum", undefined, F, 0.9); for (const x of [2.03, 2.55, 3.07]) B([x, 2.35, -2.56], [0.07, 1.25, 0.08], "#FBF4E4", "bois"); for (const y of [1.76, 2.35, 2.94]) B([2.55, y, -2.56], [1.1, 0.07, 0.08], "#FBF4E4", "bois");
+  B([0.62, 0.012, -0.05], [1.24, 0.03, 1.5], "#3C8F96", "laine"); B([0.62, 0.02, 0.62], [1.24, 0.03, 0.1], "#F2E2CC", "laine"); B([0.62, 0.02, -0.72], [1.24, 0.03, 0.1], "#F2E2CC", "laine");
+  const a = -s * 0.16 * chute;
+  bx(L, [s * 0.41, 2.5, -2.56], [0.84, 1.34, 0.07], "#7A4A28", "bois", [0, 0, a], M, undefined, F); pq(L, [s * 0.39, 2.5, -2.518], [0.7, 1.16], demi(s < 0 ? 0 : 1), { M, r: [0, 0, a] });
+  if (s < 0) { canape(L, tr(M, [-2.36, 0, -1.72]), 2.3, "#5A6FB4", 0.5, ["#E8B04A", "#D86A5A"]); lampadaireSalon(L, [-3.35 - dx, 0, -2.0], 1, "#F2D8A8"); }
+  else {
+    const X = 2.45; B([X, 0.42, -1.75], [1.5, 0.84, 0.62], "#8A5A34", "bois", undefined, "télé"); for (const x of [-0.36, 0.36]) B([X + x, 0.42, -1.43], [0.62, 0.6, 0.03], "#A8703E", "bois");
+    B([X, 1.42, -1.75], [1.36, 1.06, 0.5], "#D8602E", "lisse", undefined, "télé"); B([X - 0.13, 1.42, -1.49], [0.98, 0.84, 0.04], "#1A2030", "lisse"); B([X - 0.13, 1.42, -1.465], [0.9, 0.76, 0.02], "#9CC8E8", "lum", undefined, F, 0.9);
+    for (let i = 0; i < 26; i++) { const g = Math.floor(T * 15) * 31 + i; B([X - 0.13 + 0.82 * (alea(g) - 0.5), 1.42 + 0.68 * (alea(g * 3) - 0.5), -1.45], [0.05 + 0.16 * alea(g * 5), 0.025, 0.01], i % 2 ? "#F4FAFF" : "#2A3A52", i % 2 ? "lum" : "mat", undefined, F, 1.05); }
+    for (const y of [1.65, 1.4]) cy(L, [X + 0.53, y, -1.47], [0.15, 0.05, 0.15], "#F2E2CC", "lisse", [PI / 2, 0, 0], M, undefined, F);
+    for (const k of [-1, 1]) tube(L, [X + dx, 1.94, -1.75], [X + dx + k * 0.34, 2.62, -1.8], 0.035, "#8C96A2", "metal");
+    plante(L, [3.35 + dx, 0, -0.4], 1.7, T, "#3C8F96");
+  }
+  void nuance;
+}
+
+/** Tout ce qui bouge et compte pour la physique (rideaux souples, moitiés de maison). */
+export function mobile(d: Donnees, T: number, ou: string): ListeO {
+  const L = liste(), pl = H.seg(d, T), e = E(d), c = e.c(pl);
+  if (ou === "maquette") { const k = ecart(d, T), ch = k01(T, e.fend, e.fend + 0.4); moitie(L, -1, k.g, T, ch); moitie(L, 1, k.d, T, ch); return L; }
+  if (ou === "voie" || ou === "train") return L;
+  if (pl === "quatre") { bx(L, [0, 0.125, -0.82], [2.3, 0.25, 0.62], "#2F6F7E", "lisse", undefined, null, undefined, "valise"); bx(L, [0, 0.125, -0.5], [0.4, 0.06, 0.05], "#F2E2CC", "cuir", undefined, null, undefined, F); }
+  if (ou !== "dos") {
+    let trou: [number, number] | null = GAP[pl] ?? null;
+    if (pl === "pousse") { const k = 1 - (1 - k01(T, e.ouvre, e.ouvre + 0.16)) ** 2; trou = T < e.fesse ? [mel(0.3, -0.36, k), mel(0.3, 0.94, k)] : [0.62, 1.06]; }
+    if (pl === "depuis") trou = [0.62, 1.06];
+    if (pl === "cache") { const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.08) * (1 - k01(T, e.cacheFlash + 0.2, e.cacheFlash + 0.45)); trou = [mel(1.24, 0.32, k), 1.5]; }
+    rideauRouge(L, T, trou, fremit(d, T), pl === "depuis" ? 1 : pl === "fou" ? 0.8 : 0);
+  }
+  const leve = pl === "dehors" ? k01(T, e.leve, e.leve + 0.6) : pl === "memeGare" || pl === "question" ? 1 : pl === "fou" ? 0.35 : 0;
+  rideauEntree(L, T, leve, pl === "fou" ? 0.95 * k01(T, c - 0.1, c + 0.15) : 0, pl === "avant" ? 0.16 * fen(T, c + 0.5, c + 0.7, c + 0.95, c + 1.3) + 0.14 * fen(T, c + 1.6, c + 1.75, c + 1.95, c + 2.3) : 0);
+  return L;
+}
+
+// ------------------------------------------------------------------ La fente de l'image 0
+export const CAM0 = viser([-0.12, 1.8, 2.72], [0, 1.9, 0.32], 62, 0.715, 0.4) as Cam;
+export const FENTE: V3 = devant(CAM0, -0.5, 0.64, 1.25);
+const RYF = Math.atan2(CAM0.pos[0] - FENTE[0], CAM0.pos[2] - FENTE[2]);
+/** Repère de la bande qui sort de la fente (`k` 0..1 sortie). */
+export const bandeFente = (k: number): M4 => tr(null, [FENTE[0], FENTE[1] + (1 - k) * H_BANDE, FENTE[2]], [0, RYF, 0]);
+/** Point du monde au centre de la photo i (bande sortie). */
+export const photoFente = (i: number, x = 0): V3 => [FENTE[0] + Math.cos(RYF) * x, FENTE[1] + photoY(i), FENTE[2] - Math.sin(RYF) * x];
+function fente(L: ListeO, k: Bande, sortie: number, dos = false): void {
+  const M = bandeFente(sortie), Q = tr(null, FENTE, [0, RYF, 0]);
+  bande(L, dos ? tr(M, [0, 0, 0], [0, PI, 0]) : M, k);
+  bx(L, [0, 0.72, 0], [0.52, 1.36, 0.2], "#3A4A5C", "tole", undefined, Q, undefined, F); bx(L, [0, 0.045, 0.02], [0.46, 0.09, 0.24], "#C6CED8", "metal", undefined, Q, undefined, F);
+  for (const x of [-0.21, 0.21]) sp(L, [x, 0.14, 0.11], [0.05, 0.05, 0.02], "#C6CED8", "metal", undefined, Q);
+  sp(L, [0, 0.15, 0.11], [0.07, 0.07, 0.03], "#7CF08A", "lum", undefined, Q, 1.3);
+}
+/** Une bande qui vole (papier + photos). */
+const VK: Bande[] = ["s0", "s1", "s2", "s3", "s4", "s5"];
+function vole(L: ListeO, i: number, M: M4, e: number): void {
+  const Q = tr(M, [0, 0, 0], undefined, e);
+  bx(L, [0, 0, 0], [0.3, 1.14, 0.016], "#FBF8F0", "papier", undefined, Q, undefined, F);
+  if (i % 5 < 3) pq(L, [0, 0, 0.01], [0.3, 1.14], texBande(VK[i % 6]), { M: Q, rug: 0.5 });
+  if (i % 5 < 1) pq(L, [0, 0, -0.01], [0.3, 1.14], texBande(VK[(i + 3) % 6]), { M: Q, r: [0, PI, 0], rug: 0.5 });
+}
+const loin = (p: V3, c: V3, m: number) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) > m;
+
+export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
+  const L = liste(), pl = H.seg(d, T), e = E(d), c = e.c(pl), fl = flash(d, T);
+  const interieur = ou === "face" || ou === "vitre" || ou === "coupe" || ou === "dos";
+  if (interieur && pl !== "deux" && pl !== "coucou") poussiere(L, T, { c: [0, 1.9, 0.2], s: [2.2, 2.2, 2.0] }, 22, "#FFF4E0", 0.9);
+  if (pl === "fente") fente(L, "deux", mel(0.5, 1, 1 - (1 - borne((T - 0.02) / 0.85)) ** 2.2));
+  if (pl === "deux") fente(L, "deux", 1);
+  if (pl === "bande" && T < e.attrape) fente(L, "retourne", mel(0.04, 1, lisse(borne((T - e.sortB) / 1.15))), true);
+  if (pl === "quatre" && T > e.sort4 - 0.3) fente(L, "quatre", mel(0, 1, 1 - (1 - borne((T - e.sort4 + 0.25) / 1.1)) ** 2));
+  if (pl === "coucou") { const q = tenueLecture(T, 2.06, "coucou", 0.06, 0.9, 0.7); bande(L, q.M, q.k); }
+  if (pl === "euros") { const M = pieceA(d, T); if (M) piece(L, M); }
+  if (pl === "syllabes") { L.p.push({ m: repereEcran(cam, 0.35, 0.5, 0.5, 1.0, 9 / 16), tex: texCadre(), brut: 1, alpha: true, dessus: true }); const n = nSyl(d, T), s = e.syl[n], w = Math.exp(-(T - s) * 16); if (w > 0.06) L.p.push({ m: repereEcran(cam, 0.3, 0.5, 0.5, 1.1, 9 / 16), tex: texBlanc(), brut: 1, alpha: true, opac: Math.round(w * 8) / 10, dessus: true }); }
+  // l'ombre d'un deuxième bonnet sur le rideau, le temps du flash
+  if (pl === "flash1" || pl === "flashs") for (const [i, x] of (pl === "flash1" ? [e.flash1] : e.quatre).entries()) { const k = fen(T, x, x + 0.03, x + 0.26, x + 0.46); if (k > 0.05) pq(L, [[0.72, -0.62, 0.66, 0.4][i], 1.72 + 0.03 * i, ZR + 0.17], [[1.05, -1.05, 1.15, 1.35][i], [1.6, 1.6, 1.75, 2.05][i]], texOmbre(i !== 1), { alpha: true, brut: 1, opac: Math.round(k * 9) / 10 }); }
+  // flash : halo de l'objectif et voile blanc
+  if (fl > 0.05) {
+    const v = pl === "avant" || pl === "fou" ? 0.0 : pl === "depuis" ? 0.34 : 0.8;
+    if (v > 0) L.p.push({ m: repereEcran(cam, 0.3, 0.5, 0.5, 1.1, 9 / 16), tex: texBlanc(), brut: 1, alpha: true, opac: Math.round(fl * v * 10) / 10, dessus: true });
+    if (ou === "gare" || ou === "gareApres") { const n: V3 = [cam.pos[0] - (-CX - 0.3), 0, cam.pos[2]], ry = Math.atan2(n[0], n[2]); pq(L, [-CX - 0.35, pl === "avant" ? 0.75 : 1.9, 0], [pl === "fou" ? 7 : 3.4, pl === "fou" ? 7 : 2.4], texHaloDe("255,246,226"), { r: [0, ry, 0], brut: 0.9, additif: true, opac: Math.round(fl * 8) / 10 }); }
+  }
+  // l'emballement
+  if (pl === "depuis") for (let i = 0; i < 70; i++) {
+    const u = T - e.boum - 0.012 * i; if (u <= 0) continue;
+    const a = (alea(i * 3) - 0.5) * 2.2, q: V3 = [0.84 + (Math.sin(a) * 1.7 - 0.9) * u * 1.6, 1.5 + (0.6 + 1.6 * alea(i * 5)) * u * 1.9 - 1.2 * u * u, 1.25 - (0.6 + 1.5 * alea(i * 7)) * u * 1.5];
+    if (Math.abs(q[0]) < CX && q[1] < 3.2 && q[1] > 0.1 && loin(q, cam.pos, 0.75) && !(Math.abs(q[0]) < 0.95 && q[2] < 0.75 && q[1] < 2.6)) vole(L, i, tr(null, q, [u * 5 * (alea(i) - 0.3), i + u * 4, u * 4 * (alea(i * 9) - 0.5)]), 0.62);
+  }
+  if (pl === "fou") for (let i = 0; i < NB_VOL; i++) { const v = volBande(i, T - e.boum + 0.7); if (v.vu && loin(v.p, cam.pos, 1.3)) vole(L, i, tr(null, v.p, v.r), 1.05); }
+  const pluie = (n: number, ce: V3, s: V3, ech = 0.8, m = 1.4, v?: number, evite?: (p: V3) => boolean) => { for (let i = 0; i < n; i++) { const q = pluieBande(i, T, ce, s, v); if (loin(q.p, cam.pos, m) && !evite?.(q.p)) vole(L, i, tr(null, q.p, q.r), ech); } };
+  if (pl === "tabouret") pluie(16, [0, 2.1, -0.2], [2.3, 2.6, 1.4], 0.5, 1.3, 0.8, (p) => Math.abs(p[0]) < 1.0 && p[1] < 2.55 && p[2] < 0.75);
+  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => Math.abs(Math.abs(p[2]) - 1.75) < 0.72 && p[1] < 3.3 && p[0] > -6.9);
+  if (pl === "question") pluie(16, [-3.2, 3.2, 0], [2.6, 6.4, 5.4], 0.7, 1.2, 0.55, (p) => Math.abs(p[2]) < 1.15);
+  if (pl === "quatre" && T < e.flash4) pluie(5, [0, 2.6, 0.9], [2.2, 1.8, 0.4], 0.45, 1.0, 0.6, (p) => p[1] < 2.7);
+  // maquette : miettes de gâteau au moment où la maison se fend ; train jouet sur la voie
+  if (ou === "maquette" && T > e.fend) { eclats(L, T, e.fend, [0, 2.4, -1.0], { n: 34, v: 3.2, dir: [0, 0.6, 0.8], c: ["#F6D79A", "#FFF6E6", "#E2576B"], e: 0.13, sol: 0.05, g: 9 }); }
+  if (ou === "voie") {
+    const k = k01(T, e.panneau, e.panneau + 0.16), b = 1 + 0.12 * Math.sin((T - e.panneau) * 22) * Math.exp(-Math.max(0, T - e.panneau) * 6), y = mel(6.5, 0, k);
+    for (const x of [-0.42, 1.92]) cy(L, [x, 1.6 * b + y, -8], [0.16, 3.2, 0.16], "#8C96A2", "metal", undefined, null, undefined, F);
+    const M = tr(null, [0.75, 3.05 * b + y, -8], [0, 0, 0.02 * (b - 1) * 8]);
+    bx(L, [0, 0, 0], [3.0, 1.06, 0.14], "#1F5AA8", "tole", undefined, M, undefined, F); pq(L, [0, 0, 0.075], [2.92, 0.98], texTexte("800", 1024, 344, "#1F5AA8", [["800 KM", 1, "#FFFFFF"]], { bord: "#FFFFFF" }), { M, rug: 0.5 });
+  }
+  if (ou === "train") {
+    const v = 4.6, w = 9, o = (T * v) % w;
+    for (let i = -1; i < 3; i++) pq(L, [-9 + i * w - o + w, 2.05, -3.2], [w + 0.01, 4.5], texPaysage(), { brut: 0.92 });
+    for (let i = 0; i < 2; i++) { const x = 6 - ((T * 15 + i * 9) % 18); bx(L, [x, 2, -2.3], [0.16, 4, 0.16], "#6A5A4A", "bois", undefined, null, undefined, F); }
+    ([["RE", 0.98, -0.62, 0.2], ["TOUR", 1.14, -0.42, -0.25], ["NE", 1.2, -0.12, 0.1]] as Array<[string, number, number, number]>).forEach(([s, x, z, a], i) => feuilleObjet(L, tr(null, [x, 1.02 + 0.008 * i, z], [-PI / 2, 0, PI / 2 + a]), s, 0.5));
+    feuilleObjet(L, tr(null, [0.84, 1.05, 0.12], [-PI / 2, 0, PI / 2 + 0.06]), "TOI", 0.62);
+  }
+  return L;
+}

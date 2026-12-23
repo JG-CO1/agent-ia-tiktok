@@ -55,7 +55,9 @@ export function bande(L: ListeO, P: V3[], w: number, uv = 0): void {
   }
 }
 /** Tampon encreur : manche tenu, semelle vers −y local. */
-export function tampon(L: ListeO, M: M4): void {
+/** Tampon à long manche : la main reste à côté du visage, la semelle encrée est à `l` de la main. */
+export function tampon(L: ListeO, M0: M4, l = 0.62): void {
+  const M = tr(M0, [0, 0.34 - l, 0]); cy(L, [0, (l - 0.34) / 2, 0], [0.1, l - 0.2, 0.1], "#8A5A34", "bois", undefined, M, undefined, N); sp(L, [0, l - 0.24, 0], [0.2, 0.2, 0.2], "#B8301E", "lisse", undefined, M);
   sp(L, [0, 0.12, 0], [0.24, 0.24, 0.24], "#B8301E", "lisse", undefined, M); cy(L, [0, -0.06, 0], [0.13, 0.3, 0.13], "#B8301E", "lisse", undefined, M, undefined, N); bx(L, [0, -0.24, 0], [0.6, 0.14, 0.3], "#3A2A24", "bois", undefined, M, undefined, N); bx(L, [0, -0.32, 0], [0.58, 0.04, 0.27], "#D0142A", "mat", undefined, M, undefined, N);
 }
 /** Tampon « hors garantie » : une étiquette collée en plein front, PAR-DESSUS la frange (sinon les mèches cachent « HORS »). */
@@ -83,7 +85,7 @@ export function loupe(L: ListeO, M: M4, regard: [number, number], ferme: boolean
 export const sourire = (L: ListeO, sq: SqP, ouv: number, rx = 0, ry = 0, brut?: number): void => { pq(L, [0, 0.4, 0.4085], [0.79, 0.79], texParfait(ouv, rx, ry), { M: sq.tete, rug: 0.5, brut }); };
 /** Bon de réduction tenu (repère centré, face +z). */
 /** Bouche grande ouverte d'un vrai hurlement (par-dessus la bouche dessinée). `k` 0..1 = ouverture. */
-export function hurle(L: ListeO, sq: SqP, k: number): void { if (k < 0.05) return; const h = 0.4 * k; sp(L, [0, 0.2 - 0.02 * k, 0.4], [0.46 + 0.06 * k, h, 0.07], "#5A0E1E", "mat", undefined, sq.tete); bx(L, [0, 0.2 + 0.32 * h, 0.428], [0.32, 0.07 * k + 0.01, 0.03], "#FFFFFF", "lisse", undefined, sq.tete, undefined, N); sp(L, [0, 0.18 - 0.27 * h, 0.425], [0.28, 0.32 * h, 0.05], "#F0607A", "lisse", undefined, sq.tete); }
+export function hurle(L: ListeO, sq: SqP, k: number): void { if (k < 0.05) return; const h = 0.3 * k; sp(L, [0, 0.16, 0.4], [0.46 + 0.06 * k, h, 0.07], "#5A0E1E", "mat", undefined, sq.tete); bx(L, [0, 0.16 + 0.33 * h, 0.428], [0.32, 0.07 * k + 0.01, 0.03], "#FFFFFF", "lisse", undefined, sq.tete, undefined, N); sp(L, [0, 0.16 - 0.27 * h, 0.425], [0.28, 0.32 * h, 0.05], "#F0607A", "lisse", undefined, sq.tete); }
 export const coupon = (L: ListeO, M: M4, e = 1): void => { bx(L, [0, 0, -0.012], [1.0 * e, 0.56 * e, 0.012], "#FFF6D8", "papier", undefined, M, undefined, N); pq(L, [0, 0, 0], [1.0 * e, 0.56 * e], texCoupon(), { M, rug: 0.9 }); };
 
 // ------------------------------------------------------------------ Caddie : avant vers +z local, panier de z = −0,85 à 1,0

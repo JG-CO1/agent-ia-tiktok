@@ -1,0 +1,30 @@
+{
+ "nom": "Wolfgang Amadeus Mozart",
+ "numero": 10,
+ "lot": 40,
+ "voix": "Voix ElevenLabs « Sarah » (femme), lecture ralentie.",
+ "accroche": [
+  "Il entend un morceau une seule fois, et il le recopie en entier, de tête. Mais y'a quelqu'un dont on te parle jamais : sa sœur.",
+  "Le petit de Salzbourg, la chapelle à Rome, le patron qui le met dehors, la folie de Vienne et le morceau jamais fini : la vie de Mozart, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes étapes : Salzbourg → la tournée des palais → l'Italie → le patron → Vienne → Prague → le Requiem.",
+ "question": "Et toi, c'est qui, chez toi, le talent que personne écoute ? Dis-le en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 22/12/2026 (Biography.com) ; chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "une fondation, un musée ou une institution musicale",
+ "hashtags": [
+  "#Mozart",
+  "#Musique",
+  "#Biographie",
+  "#Histoire",
+  "#Nannerl"
+ ],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt.",
+  "Aucun extrait d'une œuvre de Mozart : musique originale de la chaîne et bruitages."
+ ]
+}

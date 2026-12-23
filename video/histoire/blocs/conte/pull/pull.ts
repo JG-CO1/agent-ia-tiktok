@@ -81,6 +81,8 @@ const lisseP = (P: V3[]): V3[] => { // courbe douce par les points de contrôle
 const cr = (a: V3, b: V3, c: V3, d: V3, t: number): V3 => [0, 1, 2].map((i) => 0.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t * t * t)) as V3;
 /** Manche qui passe par des points du repère du corps (x en miroir selon le côté). */
 export const chemin = (pts: V3[], l = LM): Fab => (ep, M, c) => ({ d: echant(lisseP([ep, ...pts.map((p) => pt(M, [p[0] * c, p[1], p[2]]))]), l), l });
+/** Idem, mais la manche s'arrête exactement au dernier point (la laine se tasse ou se détend un peu). */
+export const jusqua = (pts: V3[]): Fab => (ep, M, c) => versMonde(pts.map((p) => pt(M, [p[0] * c, p[1], p[2]])), true)(ep, M, c);
 /** Manche qui passe par des points du MONDE ; `ajuste` : elle s'arrête exactement au dernier point. */
 export const versMonde = (pts: V3[], ajuste = false, l = LM): Fab => (ep) => {
   const P = lisseP([ep, ...pts]);
@@ -120,7 +122,7 @@ export type Pull = {
   /** col : [penché vers l'avant, lacet, roulis] ; 0,55 = neutre, 1,2 = triste */ col?: V3; colH?: number;
   g: Fab; d: Fab; /** hauteur du sol sous les manches */ sol?: number;
   mouille?: number; neige?: number; trou?: "trou" | "piece"; /** laine qui s'illumine 0..1 */ or?: number; T?: number;
-  /** porté par quelqu'un : pas de trou noir, la tête passe */ porte?: boolean; /** partie tricotée 0..1 depuis l'ourlet */ fini?: number; sansCol?: boolean; sansG?: boolean; sansD?: boolean;
+  /** porté par quelqu'un : pas de trou noir, la tête passe */ porte?: boolean; /** partie tricotée 0..1 depuis l'ourlet */ fini?: number; sansCol?: boolean; sansG?: boolean; sansD?: boolean; /** une manche toute seule */ sansCorps?: boolean;
 };
 type Rep = { p: V3; t: V3; n: V3; u: V3 };
 type Anneau = { p: V3; t: V3; /** axe épais */ x: V3; /** axe mince */ n: V3; ra: number; rb: number };
@@ -208,7 +210,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
     for (const s of [-1, 1]) boite(L, c, X, Y, Z, [w * 0.47, h * 1.3, ep], dore ? "#FFC453" : coul, dore ? "lum" : "laine", -s * 0.44, s * w * 0.25, dore ? 1.0 + 0.55 * Math.sin(T * 5 + i * 0.7) * or : undefined);
   };
   // corps : fourreau sombre, puis les mailles
-  const nr = Math.max(2, Math.round(NR * fini));
+  const nr = e.sansCorps ? 0 : Math.max(2, Math.round(NR * fini));
   for (let r = 0; r < nr; r++) {
     const vv = (r + 0.5) / NR, q = F.axe(vv), [A, B] = prof(vv), g = e.gonfle ?? 1;
     cylindre(L, q.p, q.X, q.U, q.Z, [2 * (A * g - 0.018), (F.H / NR) * 1.5, 2 * (B * g - 0.018)], teinte(nuance(r < 2 ? LAINE.vert : r === 2 || r === 12 ? LAINE.rose : r <= 9 ? LAINE.moutarde : LAINE.vert, 0.62), r), "laine", "~pull");
@@ -218,7 +220,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
       else v(R.p, R.t, R.u, R.n, w, h, teinte(maille(r, c), i), i);
     }
   }
-  if (fini > 0.95) {
+  if (fini > 0.95 && !e.sansCorps) {
     // le renne : deux yeux de feutre de tailles différentes, qui louchent ; pompon de nez de travers ; bouche cousue
     const oeil = (cc: number, r: number, d: number, dx: number, dy: number) => {
       const R = F.corps((r + 0.5) / NR, (cc / NC) * 2 * PI * 0.86, 0.04);
@@ -234,7 +236,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
     // brins ratés qui dépassent
     for (let i = 0; i < 5; i++) { const R = F.corps(0.18 + 0.13 * i, 1.2 + i * 2.1, 0.03), b = plus(plus(R.p, R.n, 0.07), R.u, -0.05), c2 = plus(plus(R.p, R.t, 0.05), R.u, -0.09); tube(L, R.p, b, 0.02, [LAINE.rose, LAINE.moutarde, LAINE.vert][i % 3], "laine"); tube(L, b, c2, 0.02, [LAINE.rose, LAINE.moutarde, LAINE.vert][i % 3], "laine"); }
   }
-  if (!e.sansCol && fini > 0.95) {
+  if (!e.sansCol && !e.sansCorps && fini > 0.95) {
     // col roulé : un entonnoir de côtes, creux, NOIR dedans
     const C = F.col, h = 0.25 * (e.colH ?? 1), n = 20;
     if (!e.porte) {
@@ -280,7 +282,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
     }
   }
   // neige accrochée
-  if (e.neige) for (let i = 0; i < 16; i++) { const a = alea(i * 3) * 2 * PI, vv = i < 11 ? 0.82 + 0.12 * alea(i) : 0.12 + 0.5 * alea(i), R = F.corps(vv, a, 0.02); sp(L, R.p, [0.2 * e.neige * (0.5 + alea(i * 7)), 0.09 * e.neige + 0.02, 0.17 * e.neige], "#F4F8FF", "neige"); }
+  if (e.neige && !e.sansCorps) for (let i = 0; i < 16; i++) { const a = alea(i * 3) * 2 * PI, vv = i < 11 ? 0.82 + 0.12 * alea(i) : 0.12 + 0.5 * alea(i), R = F.corps(vv, a, 0.02); sp(L, R.p, [0.2 * e.neige * (0.5 + alea(i * 7)), 0.09 * e.neige + 0.02, 0.17 * e.neige], "#F4F8FF", "neige"); }
   if (e.neige) for (const R of [F.G, F.D]) for (let i = 0; i < 6; i++) { const a = R[2 + i * 3]; sp(L, plus(a.p, [0, a.rb * 0.95, 0]), [0.15 * e.neige, 0.07 * e.neige, 0.15 * e.neige], "#F4F8FF", "neige"); }
   return F;
 }
@@ -296,6 +298,12 @@ export const LEVEES: Fab = chemin([[0.72, 1.15, 0.05], [0.86, 1.6, 0.1], [0.84, 
 export const OUVERTES: Fab = chemin([[0.75, 1.02, 0.1], [1.15, 1.18, 0.3], [1.55, 1.3, 0.55], [1.8, 1.32, 0.9]]);
 /** Vexé : poings sur les hanches. */
 export const HANCHES: Fab = chemin([[0.8, 0.8, -0.02], [1.02, 0.6, 0.02], [0.92, 0.4, 0.14], [0.6, 0.38, 0.26], [0.5, 0.2, 0.36], [0.52, -0.1, 0.4]]);
+/** Les manches font le tour de quelqu'un placé `z` devant (repère du corps) et se rejoignent EXACTEMENT dans son dos quand k = 1. `y0`, `y1` : hauteur devant, derrière. */
+export const etreinte = (k: number, o: { z?: number; y0?: number; y1?: number; serre?: number } = {}): Fab => {
+  const z = o.z ?? 0.68, y0 = o.y0 ?? 0.95, y1 = o.y1 ?? 0.86, w = 1 + 0.42 * (1 - k) - 0.05 * (o.serre ?? 0), b = 0.4 + 0.3 * (1 - k) - 0.03 * (o.serre ?? 0);
+  const P: V3[] = [[0.62 * w, mel(y0, y1, 0.1) + 0.03, z * 0.32], [0.87 * w, mel(y0, y1, 0.45), z * 0.86], [0.74 * w, mel(y0, y1, 0.75), z + b * 0.62], [0.37 * w + 0.3 * (1 - k), mel(y0, y1, 0.95), z + b * 0.98], [0.035 + 0.62 * (1 - k), y1, z + b]];
+  return jusqua(P);
+};
 /** Démarche sur le bas des côtes : à partir de la distance parcourue `s`. */
 export function dandine(s: number, v: number): Pick<Pull, "roulis" | "haut" | "tangage" | "flexion" | "cote"> & { lacet: number; col: V3 } {
   const f = (s / 0.36) * PI, k = borne(v / 0.6);

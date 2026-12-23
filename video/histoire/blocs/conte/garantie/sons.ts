@@ -76,7 +76,7 @@ export function sonsGarantie(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Pla
   J("loupe", q.s7p3 + 0.05, 0.3); [0, 0.2, 0.42].forEach((x, k) => J(k % 2 ? "toc-b" : "toc-a", e.toc + x, 0.34 - 0.03 * k)); J("sting", e.crie - 0.42, 0.18, { duree: 0.4 });
   J("tambourine", e.crie + 0.02, 0.3, { duck: 0.4 }); J("coupure", e.nuit - 0.01, 0.42, { duck: 0.3 });
   // ---------------------------------------------------------------- 8 Trois heures du matin : le silence, deux yeux, la montée… rien… la lampe
-  J("yeux", e.yeux, 0.36); J("couette", e.yeux + 0.5, 0.14); [0, 0.36, 0.72].forEach((x, k) => J("reveil", e.reveil - 0.02 + x, 0.3 - 0.04 * k)); J("montee", e.lampe - 0.14 - duree("montee"), 0.28, { duck: 0.4 });
+  J("reveil", e.nuit + 0.24, 0.32); J("reveil", e.nuit + 0.74, 0.26); J("yeux", e.yeux, 0.36); J("couette", e.yeux + 0.5, 0.14); [0, 0.36, 0.72].forEach((x, k) => J("reveil", e.reveil - 0.02 + x, 0.3 - 0.04 * k)); J("montee", e.lampe - 0.14 - duree("montee"), 0.28, { duck: 0.4 });
   J("lampe", e.lampe - 0.01, 0.42, { duck: 0.35 }); J("vapeur", e.lampe + 0.02, 0.42, { duck: 0.38 }); J("crepe", e.montre + 0.04, 0.32); J("pschit", e.montre + 0.55, 0.26);
   J("couette", e.cri - 0.12, 0.26); J("tremble", e.cri + 0.02, 0.44, { duck: 0.28, duree: e.dehors - e.cri + 0.1 }); J("neige", e.dehors + 0.03, 0.4, { duck: 0.35 }); J("chat", e.dehors + 0.12, 0.3, { duck: 0.35 });
   // ---------------------------------------------------------------- 9 Le retour en courant

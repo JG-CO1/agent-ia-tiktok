@@ -156,6 +156,9 @@ export function sonsFenetre(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   H("whoosh", q.abonne - 0.12, 0.16);
   H("cloches", q.abonne + 0.05, 0.2, { duck: 0.45 });
   H("guirlande", q.abonne + 0.5, 0.18);
+  H("robe", q.abonne + 0.2, 0.18); // elle ouvre les bras
+  H("paupiere", q.abonne + 1.85, 0.2); // elle cligne
+  H("or-2", q.abonne + 2.55, 0.2, { duree: 1.6 });
   H("pose", e.demande - 0.05, 0.26);
   H("carillon", q.question - 0.02, 0.24, { duree: 3.2 });
   H("braise", q.question + 0.4, 0.16);

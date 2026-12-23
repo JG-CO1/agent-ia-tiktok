@@ -39,12 +39,14 @@ const secoue = (T: number, t0: number, a: number, tau = 0.35): V3 => { if (T < t
 const visage = (d: Donnees, T: number, p: V3 = [0, 0, 0.9]): V3 => { const q = statueA(d, T); return q ? surTete(rig(q), p) : [0, 12, 0]; };
 
 type Fn = (c: CtxGen) => EtatA;
+/** Un instant entre deux images (la vidéo tombe toujours sur un trentième de seconde) : seule l'image brute de miniature en demande un ; elle se rend sans l'accroche. */
+const horsGrille = (T: number) => Math.abs(T * 30 - Math.round(T * 30)) > 0.2;
 /** Le cadrage commun à l'image 0 (chambre) et à « dehors » (salle à manger) : la fenêtre en haut, quelqu'un tout seul en bas. */
 const MIROIR = { pos: [0.12, 1.85, 6.5] as V3, fov: 45 };
 const PL: Record<Plan, [string, Fn]> = {
   // ---------------------------------------------------------------- 1 L'œil
   oeil: ["IMAGE 0 — « J'ai regardé par la fenêtre » (accroche) : la fenêtre de la chambre est remplie par un ŒIL DE PIERRE géant ; il cherche, puis se pose sur Nino, minuscule, son téléphone à la main", (c) => {
-    const k = lisse(c.p); return vue("bleu", add(MIROIR.pos, [0, 0, -0.35 * k]), [-0.08, FEN_CH, 0], MIROIR.fov, 0.335, { ouverture: 0.0003, flou: 0.0028 }, { texte: c.T < 1.38 ? 1 : Math.max(0, 1 - (c.T - 1.38) / 0.1) });
+    const k = lisse(c.p); return vue("bleu", add(MIROIR.pos, [0, 0, -0.35 * k]), [-0.08, FEN_CH, 0], MIROIR.fov, 0.335, { ouverture: 0.0003, flou: 0.0028 }, { texte: horsGrille(c.T) ? 0 : c.T < 1.38 ? 1 : Math.max(0, 1 - (c.T - 1.38) / 0.1) });
   }],
   pupille: ["« Et y'avait un œil » (gros plan) : la pupille se resserre, la paupière de pierre cligne, Nino n'ose plus bouger", (c) => { const k = lisse(c.p); return vue("bleu", mv([0.7, 2.9, 3.9], [0.55, 3.0, 3.4], k), mv([0.12, 3.14, 0], [0.14, 3.2, 0], k), 40, 0.44, { ouverture: 0.0006, flou: 0.004 }, { foyer: [0.05, 3.3, -0.6] }); }],
   // ---------------------------------------------------------------- 2 La règle
@@ -85,7 +87,7 @@ const PL: Record<Plan, [string, Fn]> = {
   deranger: ["MAMIE (gros plan) : « J'voulais pas t'déranger, mon grand. » : les yeux qui brillent, elle pose sa main sur la sienne", (c) => { const h = tete(N(c), c.T, "mamie"), k = lisse(c.p); return vue("dedans", mv([1.7, 2.35, 5.0], [1.35, 2.25, 4.6], k), [h[0] + 0.26, h[1] - 0.24, h[2]], 38, 0.41, GP); }],
   // ---------------------------------------------------------------- 12 Regarde dedans
   part: ["« En fait la règle, c'est pas “regarde pas dehors” » : une part de bûche, un rire, la lumière monte ; derrière la vitre, l'œil de pierre est revenu, tout doux", (c) => trv(c, "or", [0.2, 2.35, 10.4], [0.15, 2.35, 9.7], [0.1, 1.95, 2.4], [0.1, 2.0, 2.2], 44, 0.46, { ouverture: 0.0002, flou: 0.002, expo: 1.12 })],
-  regarde: ["« C'est : regarde DEDANS » (gros plan) : penchée vers la fenêtre dorée, la statue sourit", (c) => { const f = visage(N(c), c.T, [0, -0.05, 0.9]), k = lisse(c.p); return vue("or", mv([7.6, 5.6, 22.6], [7.5, 5.7, 21.9], k), add(f, [0, -0.1, 0]), 40, 0.42, { ouverture: 0.0004, flou: 0.004 }); }],
+  regarde: ["« C'est : regarde DEDANS » (gros plan) : penchée vers la fenêtre dorée, la statue sourit", (c) => { const f = visage(N(c), c.T, [0, -0.05, 0.9]), k = lisse(c.p); return vue("or", mv([7.4, 5.0, 24.2], [7.2, 5.1, 23.6], k), add(f, [0.35, 0.1, 0]), 42, 0.4, { ouverture: 0.0004, flou: 0.004 }); }],
   // ---------------------------------------------------------------- 13 Et toi ?
   abonne: ["« Abonne-toi, et t'es d'la ville. Demain, règle n°23 » : la statue, bras ouverts sur la place ; à ses pieds, ceux qui mangeaient seuls sont ensemble", (c) => trv(c, "or", [0.25, 0.42, 14.6], [0.15, 0.42, 14.3], [0.0, 6.2, -3], [0.0, 6.2, -3], 60, 0.46, NET)],
   question: ["« Et toi, tu connais quelqu'un qui mange tout seul, ce soir ? » : à la fenêtre, vus de dehors, Nino et mamie nous regardent", (c) => { const k = lisse(c.p); return vue("or", mv([0.3, 2.45, -4.6], [0.08, 2.4, -3.9], k), [0.02, 2.28, 0.5], 42, 0.42, { ouverture: 0.0003, flou: 0.0025, expo: 1.2 }); }],

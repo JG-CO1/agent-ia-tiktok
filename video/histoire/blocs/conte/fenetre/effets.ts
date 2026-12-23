@@ -92,7 +92,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (ou === "chambre") {
     neige(L, T, { c: [0, 1.5, -4.2], s: [9, 11, 6] }, 90, 0.9);
-    if (s === "oeil" || s === "pupille" || s === "elle") for (let i = 0; i < 26; i++) { const u = (alea(i * 3) + T * 0.22) % 1; bx(L, [-1.0 + 2.0 * alea(i * 5) + 0.1 * Math.sin(T + i), 4.4 - 2.6 * u, 0.3 + 1.2 * alea(i * 7)], [0.03, 0.03, 0.03], "#DCEBFF", "lum", [i, i, 0], null, 0.9, F); } // poussière de neige qui passe par les joints
+    if (s === "oeil" || s === "pupille" || s === "elle") for (let i = 0; i < 26; i++) { const u = (alea(i * 3) + T * 0.22) % 1; bx(L, [-1.0 + 2.0 * alea(i * 5) + 0.1 * Math.sin(T + i), 4.4 - 2.6 * u, 0.3 + 1.2 * alea(i * 7)], [0.013, 0.013, 0.013], "#B8CCF0", "lum", [i, i, 0], null, 0.9, F); } // poussière de neige qui passe par les joints
     if (s === "chut" || s === "elle") { const u = (T - e.c.elle) * 0.8; pq(L, [0.05, 3.0, -0.5], [2.4, 1.8], texHalo(), { alpha: true, opac: Math.round(0.24 * (0.6 + 0.4 * Math.sin(u * 3)) * 20) / 20, brut: 0.8 }); }
     const k = s === "tel" ? 1 : 0; if (k) for (const [x, y, z] of [[2.3, 0.98, 2.2]]) verreEau(L, [x, y - 0.12, z], 0.8, 0.6 - 0.02 * tremble(d, T));
   }
@@ -118,7 +118,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     tube(L, [0.05, 4.4, 0.5], [0.05, y + 0.3, 0.5], 0.04, "#22201E"); cy(L, [0.05, y + 0.12, 0.5], [0.5, 0.26, 0.5], "#C8743A", "tole", undefined, null, undefined, F); cy(L, [0.05, y - 0.04, 0.5], [0.95, 0.12, 0.95], "#C8743A", "tole", undefined, null, undefined, F); sp(L, [0.05, y - 0.1, 0.5], [0.34, 0.3, 0.34], "#FFE0A0", k > 0.03 ? "lum" : "lisse", undefined, null, 0.4 + 2.4 * k);
     if (k > 0.03) pq(L, [0.05, y - 0.1, 0.56], [3.2, 3.2], texHaloChaud(), { additif: true, opac: Math.round(0.4 * Math.min(1, k) * 20) / 20 });
     vapeur(L, [0, 1.3, 0.72], T, cam.pos, { n: 4, h: 0.7, r: 0.3, force: 0.22 });
-    for (let i = 0; i < 30; i++) { const w = T - e.or + 0.4 - 0.5 * alea(i); if (w > 0) bx(L, [(alea(i * 3) - 0.5) * 3.4, 4.3 - 1.1 * w - 0.4 * w * w, -1 + 2.4 * alea(i * 7)], [0.04, 0.04, 0.04], "#FFE6B0", "lum", [i, w, 0], null, 0.8, F); } // la poussière du plafond
+    for (let i = 0; i < 30; i++) { const w = T - e.or + 0.4 - 0.5 * alea(i); if (w > 0) bx(L, [(alea(i * 3) - 0.5) * 3.4, 4.3 - 1.1 * w - 0.4 * w * w, -1 + 2.4 * alea(i * 7)], [0.016, 0.016, 0.016], "#FFE6B0", "lum", [i, w, 0], null, 0.8, F); } // la poussière du plafond
     for (let i = 0; i < 12; i++) { const u = i / 12, a = i * 2.4, r = 1.3 * 0.27 * (1 - u * 0.88) + 0.04; sp(L, [-1.0 + Math.cos(a) * r, 1.3 * (0.2 + 0.76 * u), -1.95 + Math.sin(a) * r], [0.09, 0.09, 0.09], FEUX[i % 5], "lum", undefined, null, 0.2 + 1.7 * k); }
   }
   if (ou === "place-jour") neige(L, T, { c: [0, 6, 0], s: [20, 14, 18] }, 90, 0.8);

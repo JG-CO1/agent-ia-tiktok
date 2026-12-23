@@ -5,7 +5,7 @@ import { bx, cable, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dess
 import { CX, ENT, HC, MONNAIE, SIEGE, ZF, ZR, ZV } from "./histoire";
 import { texBande, texDeparts, texFeuille, texHorloge, texTexte } from "./toile";
 
-export type Lieu = "face" | "vitre" | "coupe" | "gare" | "gareApres" | "voie" | "maquette" | "train";
+export type Lieu = "face" | "vitre" | "dos" | "coupe" | "gare" | "gareApres" | "voie" | "maquette" | "train";
 const MURINT = "#D3E0E6", CAB = "#17808C", CAB2 = "#F4EAD2", INOX = "#B9C2CC";
 export const FOND = "#BDB0E2";
 
@@ -14,12 +14,12 @@ export function tabouret(L: ListeO): void {
   cy(L, [0, 0.05, 0], [0.78, 0.09, 0.78], "#5A626E", "metal", undefined, null, undefined, false);
   cy(L, [0, 0.3, 0], [0.13, 0.5, 0.13], INOX, "metal", undefined, null, undefined, false);
   for (let i = 0; i < 8; i++) cy(L, [0, 0.13 + i * 0.048, 0], [0.18, 0.018, 0.18], "#8C96A2", "metal", [0.1, 0, 0], null, undefined, false);
-  cy(L, [0, SIEGE - 0.13, 0], [0.62, 0.05, 0.62], "#5A626E", "metal", undefined, null, undefined, false);
-  cy(L, [0, SIEGE - 0.055, 0], [1.06, 0.11, 1.06], "#2B3648", "cuir", undefined, null, undefined, "tabouret");
-  cy(L, [0, SIEGE - 0.07, 0], [1.09, 0.03, 1.09], INOX, "metal", undefined, null, undefined, false);
+  cy(L, [0, SIEGE - 0.13, 0], [0.74, 0.05, 0.74], "#5A626E", "metal", undefined, null, undefined, false);
+  cy(L, [0, SIEGE - 0.055, 0], [1.2, 0.11, 1.2], "#2B3648", "cuir", undefined, null, undefined, "tabouret");
+  cy(L, [0, SIEGE - 0.07, 0], [1.23, 0.03, 1.23], INOX, "metal", undefined, null, undefined, false);
 }
 /** La cabine. `avant` : panneau de la vitre ; `droite` : paroi +x (ôtée pour la coupe) ; `dehors` : habillage extérieur et enseigne. */
-function cabine(L: ListeO, o: { avant?: boolean; droite?: boolean; dehors?: boolean }): void {
+function cabine(L: ListeO, o: { avant?: boolean; droite?: boolean; fond?: boolean; dehors?: boolean }): void {
   const zc = (ZF + ZV) / 2, lz = ZV - ZF, F = false as const;
   bx(L, [0, -0.03, zc], [2 * CX, 0.084, lz], "#59626E", "carrelage", undefined, null, undefined, "sol");
   // parois : intérieur clair, bas en tôle, plinthe
@@ -37,7 +37,7 @@ function cabine(L: ListeO, o: { avant?: boolean; droite?: boolean; dehors?: bool
   }
   for (const z of [ENT.z0, ENT.z1]) bx(L, [-CX - 0.05, HC / 2, z], [0.18, HC, 0.07], INOX, "metal", undefined, null, undefined, F);
   tube(L, [-CX - 0.02, ENT.haut, ENT.z0], [-CX - 0.02, ENT.haut, ENT.z1], 0.05, INOX, "metal");
-  bx(L, [0, HC / 2, ZF - 0.05], [2 * CX, HC, 0.1], MURINT, "tole", undefined, null, undefined, "paroi");
+  if (o.fond !== false) bx(L, [0, HC / 2, ZF - 0.05], [2 * CX, HC, 0.1], MURINT, "tole", undefined, null, undefined, "paroi");
   // tringle du rideau rouge, plafond et dalle lumineuse
   tube(L, [-CX, 3.06, ZR], [CX, 3.06, ZR], 0.06, INOX, "metal");
   bx(L, [0, HC + 0.05, zc], [2 * CX + 0.2, 0.1, lz], "#C2CED6", "tole", undefined, null, undefined, F);
@@ -186,10 +186,11 @@ export function jonchee(L: ListeO, c: V3, l: number, p: number, n: number, evite
 function voie(L: ListeO): void {
   const F = false as const;
   bx(L, [0, -0.2, -20], [60, 0.4, 70], FOND, "mat", undefined, null, undefined, "sol");
-  bx(L, [0.75, 0.03, -12], [1.7, 0.06, 26], "#8E8598", "beton", undefined, null, undefined, F);
-  for (let i = 0; i < 40; i++) bx(L, [0.75, 0.075, 0.6 - i * 0.64], [1.5, 0.07, 0.24], "#7A5238", "bois", undefined, null, undefined, F);
-  for (const x of [0.3, 1.2]) bx(L, [x, 0.15, -12], [0.09, 0.1, 26], "#C8D0DA", "metal", undefined, null, undefined, F);
-  for (let i = 0; i < 12; i++) { const z = -1.6 - i * 1.9; bx(L, [1.95, 0.22, z], [0.26, 0.44, 0.16], "#FBF6EA", "mat", undefined, null, undefined, F); bx(L, [1.95, 0.46, z], [0.26, 0.1, 0.16], "#D8303A", "mat", undefined, null, undefined, F); }
+  bx(L, [0.75, 0.03, -5.6], [1.7, 0.06, 13.4], "#8E8598", "beton", undefined, null, undefined, F);
+  for (let i = 0; i < 20; i++) bx(L, [0.75, 0.075, 0.6 - i * 0.64], [1.5, 0.07, 0.24], "#7A5238", "bois", undefined, null, undefined, F);
+  for (const x of [0.3, 1.2]) bx(L, [x, 0.15, -5.6], [0.09, 0.1, 13.4], "#C8D0DA", "metal", undefined, null, undefined, F);
+  for (let i = 0; i < 6; i++) { const z = -1.6 - i * 1.9; bx(L, [1.95, 0.22, z], [0.26, 0.44, 0.16], "#FBF6EA", "mat", undefined, null, undefined, F); bx(L, [1.95, 0.46, z], [0.26, 0.1, 0.16], "#D8303A", "mat", undefined, null, undefined, F); }
+  bx(L, [0.75, 0.42, -12.35], [1.5, 0.3, 0.2], "#D8303A", "mat", undefined, null, undefined, F); for (const x of [0.2, 1.3]) bx(L, [x, 0.25, -12.4], [0.14, 0.5, 0.2], "#4A5262", "metal", undefined, null, undefined, F);
   for (let i = 0; i < 11; i++) { const s = i % 2 ? 1 : -1, x = s > 0 ? 3 + 1.8 * alea(i) : -2.7 - 2 * alea(i), z = -3 - i * 1.9, h = 1.3 + alea(i * 3); cy(L, [x, h * 0.2, z], [0.16, h * 0.4, 0.16], "#7A5238", "bois", undefined, null, undefined, F); sp(L, [x, h * 0.72, z], [h * 0.72, h * 0.86, h * 0.72], ["#5AAE6A", "#4C9A5E", "#74C07A"][i % 3], "herbe"); }
 }
 function train(L: ListeO): void {
@@ -229,6 +230,7 @@ export function fixe(ou: string): ListeO {
   const L = liste();
   if (ou === "face") cabine(L, {});
   else if (ou === "vitre") cabine(L, { avant: true });
+  else if (ou === "dos") cabine(L, { avant: true, fond: false });
   else if (ou === "coupe") cabine(L, { droite: false });
   else if (ou === "gare" || ou === "gareApres") { hall(L); cabine(L, { avant: true, dehors: true }); if (ou === "gareApres") jonchee(L, [-6, 0, 0], 11, 11, 110, (x, z) => x > -1.6 && Math.abs(z) < 2.6); }
   else if (ou === "voie") voie(L);

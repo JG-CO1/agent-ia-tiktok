@@ -14,6 +14,10 @@ import { PLANS as PLANS_EINSTEIN } from "../einstein/plans";
 import { Monde as MondeEinstein, ciel as cielEinstein } from "../einstein/Decor";
 import { PLANS as PLANS_LEONARD } from "../leonard/plans";
 import { Monde as MondeLeonard, ciel as cielLeonard } from "../leonard/Decor";
+import { PLANS as PLANS_MOZART } from "../mozart/plans";
+import { Monde as MondeMozart, ciel as cielMozart } from "../mozart/Decor";
+import { PLANS as PLANS_BOLT } from "../bolt/plans";
+import { Monde as MondeBolt, ciel as cielBolt } from "../bolt/Decor";
 
 type MondeLong = { PLANS: PlanLong[]; lieuDe: (id: string) => Pick<Lieu, "Monde" | "ciel">; preparer: (r: RecitBlocs, m: Minutage) => Donnees };
 const monde = (PLANS: PlanLong[], Monde: unknown, ciel: unknown): MondeLong => ({ PLANS, lieuDe: () => ({ Monde, ciel }) as Pick<Lieu, "Monde" | "ciel">, preparer: preparerAtelier });
@@ -23,4 +27,6 @@ export const MONDES_LONGS: Record<string, MondeLong> = {
   zidane: monde(PLANS_ZIDANE, MondeZidane, cielZidane),
   einstein: monde(PLANS_EINSTEIN, MondeEinstein, cielEinstein),
   leonard: monde(PLANS_LEONARD, MondeLeonard, cielLeonard),
+  mozart: monde(PLANS_MOZART, MondeMozart, cielMozart),
+  bolt: monde(PLANS_BOLT, MondeBolt, cielBolt),
 };

@@ -141,8 +141,14 @@ export function limousine(L: ListeO, M: M4, T: number, tour: number): void {
 // ------------------------------------------------------------------ Le carton de Kévin (ouvert vers +z local)
 export const BOITE = { l: 1.95, h: 2.5, p: 1.75, e: 0.06 };
 export function cartonKevin(L: ListeO, M: M4, nu = false): void {
-  const { l, h, p, e } = BOITE, c = "#CE9C62", d = "#B98448", nom = nu ? false : "carton";
-  bx(L, [0, e / 2, 0], [l, e, p], d, "papier", undefined, M, undefined, false); bx(L, [0, h, 0], [l, e, p], c, "papier", undefined, M, undefined, nom); bx(L, [0, h / 2, -p / 2], [l, h, e], d, "papier", undefined, M, undefined, nom);
+  const { l, p, e } = BOITE, h = nu ? 1.12 : BOITE.h, c = "#CE9C62", d = "#B98448", nom = nu ? false : "carton";
+  bx(L, [0, e / 2, 0], [l, e, p], d, "papier", undefined, M, undefined, false); bx(L, [0, h / 2, -p / 2], [l, h, e], d, "papier", undefined, M, undefined, nom);
+  if (nu) { // emporté par la vague : la boîte, retournée en barque, rabats au vent
+    bx(L, [0, h / 2, p / 2], [l, h, e], c, "papier", undefined, M, undefined, false); pq(L, [0, h * 0.5, p / 2 + 0.035], [1.3, 0.5], texEtiquette("BOF", "#CE9C62", "#5A3010", 0.385, false), { M });
+    for (const s of [-1, 1]) { bx(L, [s * l / 2, h / 2, 0], [e, h, p], c, "papier", undefined, M, undefined, false); bx(L, [0, 0, 0.18], [l - 0.06, 0.035, 0.36], c, "papier", undefined, tr(M, [0, h, s * p / 2], [0.5, s > 0 ? 0 : PI, 0]), undefined, false); }
+    return;
+  }
+  bx(L, [0, h, 0], [l, e, p], c, "papier", undefined, M, undefined, nom);
   for (const s of [-1, 1]) { bx(L, [s * l / 2, h / 2, 0], [e, h, p], c, "papier", undefined, M, undefined, nom); const N = tr(M, [s * l / 2, h / 2, p / 2], [0, s * -0.62, 0]); bx(L, [s * 0.4, 0, 0], [0.8, h - 0.06, 0.04], c, "papier", undefined, N, undefined, false); if (s > 0) pq(L, [0.4, 0.28, 0.03], [0.62, 0.62], texFausseFenetre(), { M: N, alpha: true }); else { bx(L, [-0.4, 0.45, 0.026], [0.5, 0.07, 0.006], "#E6C890", "lisse", undefined, N, undefined, false); pq(L, [-0.4, 0.12, 0.028], [0.42, 0.3], texEtiquette("7 BIS", "#CE9C62", "#2A2030", 0.7), { M: N }); } }
   { const N = tr(M, [0, h, p / 2], [-0.42, 0, 0]); bx(L, [0, 0, 0.3], [l - 0.04, 0.04, 0.6], c, "papier", undefined, N, undefined, false); bx(L, [0, 0.024, 0.3], [0.16, 0.006, 0.6], "#E6C890", "lisse", undefined, N, undefined, false); }
   bx(L, [0, h + 0.034, 0], [0.18, 0.008, p], "#E6C890", "lisse", undefined, M, undefined, false);

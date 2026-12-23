@@ -40,7 +40,7 @@ function pluieJournaux(L: ListeO, T: number, n: number, v = 2.4, large = 4.4): v
 }
 const tasDeJournaux = (L: ListeO, n: number): void => { for (let i = 0; i < n; i++) journal(L, tr(null, [(i % 2 ? 1 : -1) * (0.35 + 0.75 * alea(i * 3)), BUR.y + 0.03 + 0.02 * i, 0.42 + 0.14 * (alea(i * 5) - 0.5)], [-PI / 2 + 0.03, 0, 0.8 * (alea(i * 7) - 0.5)]), i, 0.8); };
 /** Le télégramme : il descend en se balançant et se pose sur les journaux. */
-export function telegrammeM(d: Donnees, T: number): M4 { const k = K(d), t0 = deb(d, "NOB-01"), t1 = k.tombe + 0.14, u = borne((T - t0) / (t1 - t0)), o = (1 - u) * Math.sin(u * 13), r = T > t1 ? 0.05 * Math.exp(-(T - t1) * 6) * Math.sin((T - t1) * 30) : 0; return tr(null, [0.05 + 1.0 * o, mel(4.5, BUR.y + 0.42, u) + r, mel(0.2, 0.62, u)], [mel(-0.1, -0.72, lisse(u)) + 0.5 * o, 0.3 * o, 0.45 * o]); }
+export function telegrammeM(d: Donnees, T: number): M4 { const k = K(d), t0 = deb(d, "NOB-01"), t1 = k.tombe + 0.14, u = borne((T - t0) / (t1 - t0)), o = 0.4 * (1 - u) * Math.sin(u * 13), cote = 1.75 * Math.sqrt(1 - u * u), /* il arrive par le côté : jamais devant le visage */ r = T > t1 ? 0.05 * Math.exp(-(T - t1) * 6) * Math.sin((T - t1) * 30) : 0; return tr(null, [0.05 + cote + o, mel(4.5, BUR.y + 0.42, u) + r, mel(0.2, 0.62, u)], [mel(-0.1, -0.72, lisse(u)) + 0.5 * o, 0.3 * o, 0.45 * o]); }
 /** Chapeau d'homme, posé. */
 const chapeau = (L: ListeO, p: V3): void => { C(L, [p[0], p[1] + 0.03, p[2]], [0.98, 0.05, 0.92], "#2E2A2C", "laine"); C(L, [p[0], p[1] + 0.2, p[2]], [0.62, 0.32, 0.58], "#34302F", "laine"); C(L, [p[0], p[1] + 0.1, p[2]], [0.65, 0.1, 0.61], "#1E1A1C", "tissu"); };
 /** Caissette de plomb. `o` = ouverture du couvercle 0..1. */

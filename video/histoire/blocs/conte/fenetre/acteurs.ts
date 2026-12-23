@@ -163,7 +163,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [mel(Math.max(t0[0], -0.8), 0.3, k), mel(-0.05, 0.02, k), 0], bg: [-0.5, 0.15, -1.4], bd: [-0.5, 0.15, -1.4] }, 0.3, 0.25), k > 0.5 ? F("grand", "inquiet", "o", [0.15, 0]) : F("grand", "doux", "ferme", [-0.5, -0.1]), { bottes: true, neige: 1 })];
     }
     case "chez": {
-      const p: V3 = [2.5, 0, 25.6], k = k01(T, e.sauf + 0.12, e.sauf + 0.75), ry = 0.2 + 0.36 * k, po = tient(T, p, ry, ECH.nino, { tete: [mel(0.0, 0.3, k), mel(0.05, -0.36, k), 0], bg: [-0.2, 0.18, -0.35], bd: [-0.2, 0.18, -0.35] }, 0.4, 0.15);
+      const p: V3 = [2.5, 0, 25.6], k = k01(T, e.sauf + 0.12, e.sauf + 0.75), ry = 0.2 + 0.2 * k, po = tient(T, p, ry, ECH.nino, { tete: [mel(0.0, 0.3, k), mel(0.05, -0.36, k), 0], bg: [-0.2, 0.18, -0.35], bd: [-0.2, 0.18, -0.35] }, 0.4, 0.15);
       return [nino(T, p, ry, po, k < 0.25 ? F("normal", "inquiet", "pince", [-0.6 * k01(T, e.sauf, e.sauf + 0.12), 0]) : F("grand", "triste", "o", [0.5, -0.5]), { bottes: true, neige: 1 })];
     }
     case "dehors": case "assiettes": {
@@ -176,7 +176,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     }
     case "seule": {
       const k = k01(T, e.voit + 0.35, e.voit + 1.1), so = fen(T, e.voit - 0.6, e.voit - 0.2, e.voit + 0.4, e.voit + 0.9);
-      return [mamieTable(T, [mel(0.62, 0.16, k), mel(0.12, 0.2, k) + 0.12 * so, -0.04], vis(T, 3, F(so > 0.6 ? "bas" : "normal", "triste", "doux", [mel(-0.2, 0.3, k), 0.25])), { ry: 0.22, torse: 0.04 + 0.05 * so })];
+      return [mamieTable(T, [mel(0.62, 0.16, k), mel(0.12, 0.2, k) + 0.12 * so, -0.04], vis(T, 3, F(so > 0.6 ? "bas" : "grand", "triste", "triste", [mel(-0.2, 0.3, k), 0.2])), { ry: 0.22, torse: 0.04 + 0.05 * so })];
     }
     case "courant": {
       const m = suit(J.courant(d), T, ECH.nino, undefined, { amp: 1.2 }), a = k01(T, e.assis - 0.3, e.assis + 0.06), sur = Math.max(0, sursaut(T, e.ouvre + 0.12, 9, 0.18)), vN = regarde(MP, M_RY, ECH.mamie, [m.p[0], 1.7, m.p[2]], 1), oh = k01(T, e.ouvre + 0.1, e.ouvre + 0.35), R: ActeurM[] = [];
@@ -214,7 +214,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const pn: V3 = [-0.46, 0.36, 0.78], pm: V3 = [0.5, 0, 1.02], u = T - e.c.question, o = dit(d, T, 12, 8, 18), dg = fen(T, e.demande + 0.05, e.demande + 0.4, e.demande + 1.3, e.demande + 1.8), vm = k01(u, 2.2, 2.6), fin = k01(T, d.fin - 1.7, d.fin - 1.2);
       const po = saisir(pn, PI, ECH.nino, tient(T, pn, PI, ECH.nino, { tete: [-0.1, 0.02 + 0.03 * Math.sin(u * 4), 0.05 * Math.sin(u * 1.3)] }, 0.2), { d: mv([pn[0] - 0.02, 1.56, 0.42], [pn[0] + 0.06, 1.95, 0.34], dg) }, 1);
       return [
-        nino(T, pn, PI, po, F(fin > 0.5 ? "joie" : "normal", dg > 0.3 ? "haut" : "doux", "sourire", [0, 0]), { ouv: o, neige: 0.3, pliD: [0.02 + 0.5 * (1 - dg), 0.7, 0.8, 0.8] as never }),
+        nino(T, pn, PI, po, F(fin > 0.5 ? "grand" : "normal", dg > 0.3 ? "haut" : "doux", "sourire", [0, 0]), { ouv: o, neige: 0.3, pliD: [0.02 + 0.5 * (1 - dg), 0.7, 0.8, 0.8] as never }),
         mamie(T, pm, PI, saisir(pm, PI, ECH.mamie, tient(T, pm, PI, ECH.mamie, { tete: [mel(0.62, 0.08, vm), 0.06 * (1 - vm), -0.05] }, 0.9), { d: [pn[0] + 0.28, 1.62, 0.98] }, 1), vis(T, 5, F("normal", "doux", "sourire", [0, 0])), { etat: { touche: PROCHES } }),
       ];
     }

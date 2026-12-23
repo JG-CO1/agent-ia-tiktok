@@ -16,8 +16,8 @@ Moteur : composition `Longue` (mise en scène `sportif` ; LeBron : ensemble `leb
 | 7 | Zinédine Zidane | voix et sources faites | `videos/lot37/VIDEO_LONGUE_ZIDANE/` |
 | 8 | Albert Einstein | voix et sources faites | `videos/lot38/VIDEO_LONGUE_EINSTEIN/` |
 | 9 | Léonard de Vinci | voix et sources faites | `videos/lot39/VIDEO_LONGUE_LEONARD/` |
-| 10 | Mozart | récit écrit | `videos/lot40/VIDEO_LONGUE_MOZART/` |
-| 11 | Usain Bolt | à faire | |
+| 10 | Mozart | voix, sources et régie faites | `videos/lot40/VIDEO_LONGUE_MOZART/` |
+| 11 | Usain Bolt | voix, sources et régie faites | `videos/lot41/VIDEO_LONGUE_BOLT/` |
 | 12 | Serena Williams | à faire | |
 | 13 | Walt Disney | à faire | |
 | 14 | Pelé | à faire | |

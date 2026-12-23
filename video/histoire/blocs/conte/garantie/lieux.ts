@@ -81,7 +81,7 @@ function rayonS(): ListeO {
   return L;
 }
 // ------------------------------------------------------------------ La chambre, rangée au carré
-export const REVEIL: V3 = [-1.28, 1.42, 3.35];
+export const REVEIL: V3 = [-0.86, 1.36, 3.3];
 const CADRES: Array<[number, number, string]> = [[-2.3, 3.55, "#FFB0C8"], [-1.35, 3.55, "#8AD0F0"], [1.35, 3.55, "#FFD88A"], [2.3, 3.55, "#A8E0B0"]];
 function chambre(): ListeO {
   const L = liste();

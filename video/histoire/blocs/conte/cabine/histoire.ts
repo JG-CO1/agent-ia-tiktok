@@ -19,9 +19,9 @@ export type Plan = (typeof DECOUPE)[number][0];
 // ------------------------------------------------------------------ La cabine
 export const CX = 1.3, ZR = -1.0, ZF = -2.3, ZV = 1.4, HC = 3.3, SIEGE = 0.62, BAS_R = 0.62, HAUT_R = 3.02;
 /** Entrée (côté −x) : ouverture en z, rideau court. */
-export const ENT = { z0: -0.86, z1: 0.86, bas: 1.02, haut: 2.72 };
+export const ENT = { z0: -0.93, z1: 0.93, bas: 1.02, haut: 2.72 };
 /** Cachette d'Enzo derrière le rideau. */
-export const CACHE: V3 = [0.6, 0, -1.62];
+export const CACHE: V3 = [0.6, 0, -1.46];
 /** Taille des jumeaux, du père, de la mère. */
 export const EJ = 0.8, EP = 1.02, EM = 0.95;
 /** Fente à monnaie (sur le panneau de la vitre, à droite de Léo). */
@@ -43,7 +43,7 @@ const calc = (d: Donnees) => {
     derniere: t(d, 5, 4) - 0.1, serre: t(d, 5, 5) + 0.35,
     quatre, sortB: c("bande") + 0.1, attrape: t(d, 6, 4) - 0.1, syl,
     ose: t(d, 7, 0) + 0.25, tourne: t(d, 8, 0) - 0.05, sous: t(d, 8, 6), chaussures: t(d, 8, 10) - 0.1, miennes: t(d, 8, 12) - 0.2,
-    ouvre: c("pousse") + 0.02, fesse: cut(d, 9, 1), calin: f(d, 9, 4) + 0.12, boum,
+    ouvre: c("pousse") + 0.02, fesse: cut(d, 9, 1), calin: f(d, 9, 4) - 0.14, boum,
     rafale: Array.from({ length: 13 }, (_, i) => boum + i * 0.17),
     cacheFlash: t(d, 10, 9) + 0.05, leve: c("dehors") + 0.12, papa: t(d, 11, 3), maman: t(d, 11, 5), endroit: t(d, 11, 10),
     flash4: t(d, 12, 4) - 0.05, sort4: t(d, 12, 6), quatre4: t(d, 12, 11), regard: t(d, 13, 1),

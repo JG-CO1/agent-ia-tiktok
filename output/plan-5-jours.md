@@ -16,9 +16,9 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, décors à faire | |
 | 10 | Longue Léonard de Vinci (8 min 38) | voix, 52 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com (autres sites bloqués par le réseau) |
 | 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | voix faites, décors à faire | |
-| 12 | Longue Mozart | récit et 53 faits vérifiés, voix en cours | sources Biography.com |
+| 12 | Longue Mozart | voix, 53 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com |
 | 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix et régie faites, décors à faire | |
-| 14 | Longue Usain Bolt | récit et 38 faits vérifiés, voix en cours | sources Biography.com et Guinness World Records |
+| 14 | Longue Usain Bolt | voix, 38 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com et Guinness World Records |
 | 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites, décors à faire | |
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
 | 17 | Longue Serena Williams, puis lot 44 | à faire | quota de voix ElevenLabs presque vide jusqu'à la recharge de mi-janvier (environ 3 000 caractères restants après Mozart et Bolt) |

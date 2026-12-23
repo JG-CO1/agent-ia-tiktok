@@ -1,0 +1,252 @@
+USAIN BOLT : SOURCES DE LA VIDÉO LONGUE
+==============================================================================
+
+Pages ouvertes et archivées le 22/12/2026. Chaque extrait a été comparé mot pour mot au texte de la page (scripts/sportifs/verif_sources.py).
+
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Pékin 2008 : record du monde, lacet défait, il ralentit avant la ligne
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « he also visibly slowed down to celebrate before he finished (and his shoelace was untied) »
+
+[00:10] Dernière course : il franchit la ligne avec l'aide de ses coéquipiers
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « he collapsed from a hamstring injury and had to cross the finish line with the help of his teammates »
+
+CHAPITRE 1 : LA RUE
+------------------------------------------------------------------------------
+[00:22] Naissance le 21 août 1986 à Trelawny ; parents, frère et sœur
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Bolt was born on 21 August 1986 in Trelawny, Jamaica, and grew up with his parents, Wellesley and Jennifer Bolt, his brother Sadiki and his sister Sherine. »
+
+[00:37] Cricket et foot dans la rue avec son frère, fan de Manchester United
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Bolt spent his time playing cricket and football in the street with his brother and became a huge Manchester United fan »
+
+[00:50] Le plus rapide de l'école à douze ans
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « By the age of twelve, Bolt had become the school's fastest runner over the 100 metres distance. »
+
+[01:01] Son entraîneur de cricket le pousse vers l'athlétisme
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « eventually his cricket coach urged him to try track and field events »
+
+[01:13] Pablo McNeil, ancien sprinteur olympique
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « under the tutelage of Pablo McNeil, a former Olympic sprint athlete »
+
+[01:19] 2001 : médaille d'argent du 200 m aux championnats des lycées
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « he won his first high school championship medal in 2001, taking the silver in the 200-meter race »
+    Remarque : Il a quatorze ans jusqu'au 21 août 2001 ; la page parle de ses débuts « as early as age 14 ».
+
+CHAPITRE 2 : QUINZE ANS
+------------------------------------------------------------------------------
+[01:32] Kingston 2002 : champion du monde junior du 200 m à quinze ans, le plus jeune de l'histoire
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « At the age of 15, Bolt took his first shot at success on the world stage at the 2002 World Junior Championships in Kingston, Jamaica, where he won the 200-meter dash, making him the youngest world-junior gold medalist ever. »
+
+[01:53] Le surnom « Lightning Bolt »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « a young man soon to be known as "Lightning Bolt." »
+
+[02:02] 2004 : professionnel ; premier junior sous les vingt secondes (19,93)
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Bolt turned professional in 2004 »
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « he became the first junior sprinter to run the 200 metres in under twenty seconds, taking the world junior record outright with a time of 19.93 »
+
+[02:12] Il refuse de partir s'entraîner en Amérique
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « He was often pressured to move to America to unlock his full potential but knocked back continuous demands and remained at his home in Jamaica. »
+
+[02:23] Athènes 2004 : blessé à l'arrière de la cuisse, éliminé au premier tour
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « Despite a nagging hamstring injury, Bolt was chosen for the Jamaican Olympic squad for the 2004 Athens Olympics. He was eliminated in the first round of the 200 meters, though, again hampered by injury. »
+
+CHAPITRE 3 : « IL EST FAINÉANT »
+------------------------------------------------------------------------------
+[02:41] 2005-2006 : dans les cinq meilleurs du monde, jamais une saison complète
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « Bolt reached the world Top 5 rankings in 2005 and 2006. Unfortunately, injuries continued to plague the 6'5" sprinter, preventing him from completing a full professional season. »
+    Remarque : 6 pieds 5 pouces = 1,956 m.
+
+[02:53] On l'accuse d'être fainéant et trop tranquille
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Bolt has been accused of being lazy and taking a too relaxed stance towards his training, diet and performance »
+
+[03:02] Glen Mills, nouvel entraîneur ; il doute pour le 100 m
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « a new coach, Glen Mills »
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Bolt yearned to run in the 100 metres but Mills was sceptical, believing that Bolt was better suited for middle distances. »
+
+[03:27] 2007 : record national du 200 m, vieux de plus de trente ans
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « In 2007, Bolt broke the national 200-meter record held for over 30 years by Donald Quarrie »
+
+[03:33] Osaka 2007 : deux médailles d'argent, puis il se met au travail
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « earned two silver medals at the World Championships in Osaka, Japan. These medals boosted Bolt's desire to run, and he took a more serious stance toward his career. »
+
+[03:47] Premier 100 m en Crète : 10,03 et la victoire
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « entered to run the 100 metres event at the 23rd Vardinoyiannia meeting in Rethymno, Crete »
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « In his debut tournament run, he set a personal best of 10.03, winning the gold medal »
+    Remarque : La page donne pour cette course un âge (18 ans) qui ne colle pas avec ses propres dates : la vidéo ne donne donc aucun âge ici.
+
+[03:53] Les genoux de Bolt, vus par Tyson Gay
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Tyson Gay, who was ran alongside 6 ft 5 in Bolt in 2007 in New York, told the press that it felt like "his knees were going past his face". »
+    Remarque : Rapporté au style indirect, sans citation : l'image est celle du visage, la voix dit « tête ».
+
+[04:01] 31 mai 2008, New York : 9,72, sa cinquième course sur la distance
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « in only his fifth competitive senior run, on 31 May 2008 he ran a time of 9.72 seconds at the Reebok Grand Prix held in the Icahn Stadium in New York City »
+
+CHAPITRE 4 : LE LACET
+------------------------------------------------------------------------------
+[04:28] Une foulée plus longue d'environ vingt centimètres
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « his stride is about 20 cm longer than his shorter competitors »
+
+[04:44] 9,69, sans vent favorable, en ralentissant, lacet défait
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « he broke the world record, winning in 9.69 seconds. Not only was the record set without a favorable wind, but he also visibly slowed down to celebrate before he finished (and his shoelace was untied) »
+
+[04:59] Pékin : trois médailles d'or, trois records du monde
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « He went on to win three gold medals and break three world records in Beijing. »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « becoming the first man in Olympic history to win both the 100- and 200-meter races in record times »
+
+[05:07] Les nuggets de poulet de Pékin
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « Not bad for a runner who once confessed that chicken nuggets were behind his success in breaking the world record in Beijing. »
+
+CHAPITRE 5 : LA FOUDRE
+------------------------------------------------------------------------------
+[05:19] Berlin, 16 août 2009, un an après jour pour jour : 9,58, onze centièmes de mieux
+    Source [100] : Fastest run 100 metres (male) (Guinness World Records, fiche du record, sans date)
+    URL : https://www.guinnessworldrecords.com/world-records/fastest-run-100-metres-(male)
+    Extrait exact : « On 16 August 2009, Usain Bolt (Jamaica) won the 100 m final of the World Athletics Championships in Berlin, Germany, in a time of 9.58 seconds. He broke his previous record of 9.69 seconds, set at the Beijing Olympics exactly one year previously, by 11 hundredths of a second. »
+
+[05:31] La plus grosse amélioration depuis le chronométrage électronique
+    Source [gwr] : Olympic Legends: Usain Bolt - The fastest man on the planet (Guinness World Records, publiée le 05/08/2016)
+    URL : https://www.guinnessworldrecords.com/news/2016/8/olympic-legends-usain-bolt-fastest-man-on-the-planet-438787
+    Extrait exact : « this was the largest ever margin of improvement in the 100 metres since the beginning of electronic timing »
+
+[05:35] Pointe à 44,72 km/h
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « notching a top speed of 27.8 miles per hour (44.72 kilometers per hour) between meters 60 and 80 »
+
+[05:44] 200 m de Berlin : 19,19, record du monde
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « He holds the world records in races for 100 meters, at 9.58 seconds, and 200 meters, at 19.19 seconds, both of which he set at the 2009 Berlin World Athletics Championships. »
+
+[05:48] Titre mondial du 100 m perdu en 2011, repris le 11 août 2013, avec la foudre
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « Bolt took back the 100-meter world title on August 11, 2013, after having lost the title in 2011. »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « his winning image still caused a stir, with lightning striking just as he crossed the finish line »
+
+[05:54] Londres 2012 : devant Yohan Blake en 9,63, record olympique, puis le 200 m
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « beating rival Yohan Blake, who won silver in the event. Bolt ran the race in 9.63 seconds, a new Olympic record. »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « In training, [Yohan Blake] always works hard and pushes me. »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « claiming his second consecutive gold medal in that race as well »
+
+[06:18] Rio 2016 : trois titres de suite sur 100 m, une première
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « he won gold in the 100-meter race, making him the the first athlete to win three successive titles in the event »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « taking gold in the 200 meters in 19.78 seconds »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « Bolt led the Jamaican team to gold, crossing the finish line in 37.27 seconds »
+
+[06:26] Neuf médailles d'or, puis une retirée à cause d'un coéquipier : huit
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « with a total of nine gold medals earned in the 100-meter, 200-meter and 4x100-meter relay races »
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « in January 2017, the International Olympic Committee stripped Bolt of one of these medals, for the 2008 4x100-meter relay, because his teammate Nesta Carter was found guilty of a doping violation »
+    Remarque : Le coéquipier n'est pas nommé dans la vidéo.
+
+CHAPITRE 6 : LA DERNIÈRE LIGNE
+------------------------------------------------------------------------------
+[06:49] Mondiaux 2017 : troisième du 100 m
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « He finished third in the men's 100 meters, taking home the bronze medal »
+
+[06:59] Dernier relais : il tombe, blessé, et finit avec ses coéquipiers
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « In the 4x100-meter relay, which many believed would be Bolt's final race, he collapsed from a hamstring injury and had to cross the finish line with the help of his teammates »
+
+[07:26] Le football en Australie, deux buts en match de préparation, pas de contrat
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « Bolt began training with the Central Coast Mariners of the Australian A-League in summer 2018 and scored two goals in a preseason match in October, but left shortly afterward when he was unable to agree to contract terms with the club. »
+
+[07:34] Une petite fille, en 2020
+    Source [bio] : Usain Bolt: Biography, Olympic Gold Medalist, Fastest Man Alive (Biography.com, publiée le 28/11/2023)
+    URL : https://www.biography.com/athletes/usain-bolt
+    Extrait exact : « In May 2020, it was revealed that Bennett had given birth to a daughter. »
+
+[07:37] 9,58 : toujours le record du monde
+    Source [100] : Fastest run 100 metres (male) (Guinness World Records, fiche du record, sans date)
+    URL : https://www.guinnessworldrecords.com/world-records/fastest-run-100-metres-(male)
+    Extrait exact : « On 16 August 2009, Usain Bolt (Jamaica) won the 100 m final of the World Athletics Championships in Berlin, Germany, in a time of 9.58 seconds. »
+    Remarque : Fiche du record consultée le 22/12/2026 : Usain Bolt en est toujours le détenteur.
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- Aucune citation ni aucun dialogue attribués à une personne réelle : les paroles rapportées le sont au style indirect.
+- Le coéquipier dopé n'est pas nommé, l'affaire est dite en une phrase, sans polémique, parce qu'elle explique le passage de neuf à huit médailles.
+- Les distances et les vitesses sont données dans nos unités ; conversions notées en remarque.
+- Personnages en blocs stylisés, aucun visage réaliste, aucun logo, aucun écusson, aucune photo, aucun extrait de retransmission.

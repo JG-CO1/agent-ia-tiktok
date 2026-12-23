@@ -16,6 +16,8 @@ import { PLANS as PLANS_CURIE, LIEUX_IDS_CURIE } from "../../video/histoire/bloc
 import { PLANS as PLANS_ZIDANE, LIEUX_IDS_ZIDANE } from "../../video/histoire/blocs/conte/zidane/plans";
 import { PLANS as PLANS_EINSTEIN, LIEUX_IDS_EINSTEIN } from "../../video/histoire/blocs/conte/einstein/plans";
 import { PLANS as PLANS_LEONARD, LIEUX_IDS_LEONARD } from "../../video/histoire/blocs/conte/leonard/plans";
+import { PLANS as PLANS_MOZART, LIEUX_IDS_MOZART } from "../../video/histoire/blocs/conte/mozart/plans";
+import { PLANS as PLANS_BOLT, LIEUX_IDS_BOLT } from "../../video/histoire/blocs/conte/bolt/plans";
 import { preparerAtelier } from "../../video/histoire/blocs/conte/atelier/temps";
 
 const id = process.argv[2] ?? "longue-dimanche";
@@ -25,7 +27,7 @@ const lebron = spec.mise_en_scene === "lebron";
 const messi = spec.mise_en_scene === "messi";
 const ronaldo = spec.mise_en_scene === "ronaldo";
 /** Longues du nouveau moteur (atelier) : une ligne par vidéo. */
-const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI }, curie: { PLANS: PLANS_CURIE, LIEUX: LIEUX_IDS_CURIE }, zidane: { PLANS: PLANS_ZIDANE, LIEUX: LIEUX_IDS_ZIDANE }, einstein: { PLANS: PLANS_EINSTEIN, LIEUX: LIEUX_IDS_EINSTEIN }, leonard: { PLANS: PLANS_LEONARD, LIEUX: LIEUX_IDS_LEONARD } };
+const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI }, curie: { PLANS: PLANS_CURIE, LIEUX: LIEUX_IDS_CURIE }, zidane: { PLANS: PLANS_ZIDANE, LIEUX: LIEUX_IDS_ZIDANE }, einstein: { PLANS: PLANS_EINSTEIN, LIEUX: LIEUX_IDS_EINSTEIN }, leonard: { PLANS: PLANS_LEONARD, LIEUX: LIEUX_IDS_LEONARD }, mozart: { PLANS: PLANS_MOZART, LIEUX: LIEUX_IDS_MOZART }, bolt: { PLANS: PLANS_BOLT, LIEUX: LIEUX_IDS_BOLT } };
 const atelier = ATELIER[spec.mise_en_scene];
 const PLANS = atelier ? atelier.PLANS : ronaldo ? PLANS_RONALDO : messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
 const BASE = atelier ? spec.mise_en_scene : ronaldo ? "ronaldo" : messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";

@@ -59,7 +59,7 @@ export const DEF: DefMonde<Donnees> = {
     if (p === "s5p4" || p === "s6p1") {
       // halo de vitrine : anneaux, rais, étincelles qui le suivent
       const a = de(d, T, "parfait"); if (a) { const z = a.p[2] - 0.9, M = tr(null, [TAPIS.x, 2.5, z]); pq(L, [0, 0, 0], [6.2, 6.6], texHalo(), { M, alpha: true, additif: true, opac: 0.85, brut: 1.1 }); for (let i = 0; i < 12; i++) { const g = (i / 12) * 2 * PI + T * 0.35; pq(L, [Math.cos(g) * 1.7, Math.sin(g) * 1.7, -0.1], [0.34, 3.2], texHalo(), { M, r: [0, 0, g - PI / 2], alpha: true, additif: true, opac: 0.5, brut: 1 }); } for (let i = 0; i < 16; i++) { const u = (alea(i) + T * 0.7) % 1, g = alea(i * 3) * 2 * PI; ting(L, [TAPIS.x + 1.25 * Math.cos(g), 1.2 + 2.6 * alea(i * 7), a.p[2] + 0.35 * Math.sin(g)], cam, Math.sin(PI * u), 0.24, u * 2, "#FFF6C8"); } }
-      if (p === "s6p1") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.ting - 0.08, e.ting + 0.05, e.ting + 0.2, e.ting + 0.42), 0.62, (T - e.ting) * 2.5); }
+      if (p === "s6p1") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.ting - 0.08, e.ting + 0.05, e.ting + 0.2, e.ting + 0.42), 0.46, (T - e.ting) * 2.5); }
     }
     if (ou === "parking") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.c("s6p2") + 0.5, e.c("s6p2") + 0.62, e.c("s6p2") + 0.72, e.c("s6p2") + 0.95), 0.5, T * 2); [0, 2, 4].forEach((i) => ting(L, [-3.5 + 1.75 * i, 3.1, -5.5], cam, fen((T * 0.9 + i * 0.21) % 1, 0, 0.2, 0.3, 0.6), 0.8, T)); neige(L, T, { c: [0, 4, -4], s: [14, 8, 12] }, 40, 0.8); }
     if (p === "s6p3") for (let i = 0; i < 9; i++) { const u = (T * 0.55 + i / 9) % 1, x = 0.35 + 1.0 * (alea(i * 3) - 0.5) + 0.12 * Math.sin(T * 3 + i), M = tr(face([x, 2.5 + 1.5 * u, -1.35 + 0.4 * alea(i)], cam), [0, 0, 0], [0, 0, 0.3 * Math.sin(T * 2 + i)]); pq(L, [0, 0, 0], [0.34 * Math.sin(PI * u) + 0.02, 0.34 * Math.sin(PI * u) + 0.02], texCoeur(), { M, alpha: true, brut: 1.1 }); }
@@ -84,30 +84,31 @@ function rayonFx(L: ListeO, d: Donnees, T: number, cam: Cam, p: string): void {
   if (p === "s7p2" && T > e.eti1 - 0.18) { const u = T - e.eti1, y = 3.0 + 2.2 * (u < 0 ? (u / 0.18) ** 2 : 0) - 0.0, b = 0.5 * Math.exp(-Math.max(0, u) / 0.35) * Math.sin(u * 13); etiquette(L, [0.62, y, 0.82], 0, [0.72, 0.42], texBandeau("ADO", "14 ANS", "#D0142A"), b, 0.22); }
   if (p === "s7p1") return;
   const k = matin || p === "s7p4" || p === "s7p3" ? 1 : k01(T, e.eti2 - 0.12, e.eti2), v = p === "s7p2" && T > e.eti2 ? 1 + 0.2 * sursaut(T, e.eti2, 26, 0.1) : 1;
-  if (k > 0.02 && p !== "s7p3") { const s = mel(2.4, 1, k) * v; pq(L, [0, YB + 3.12, mel(2.6, 0.84, k)], [2.05 * s, 1.28 * s], texPromo(matin ? "−90 %" : "−70 %"), { alpha: true, r: [0, 0, -0.07 + 0.05 * Math.sin(T * 3)], opac: op(k * 1.4), rug: 0.7 }); }
+  if (k > 0.02 && p !== "s7p3") { const s = mel(2.4, 1, k) * v; pq(L, [0, YB + (p === "s7p4" ? 3.62 : 3.12), mel(2.6, 0.84, k)], [2.05 * s, 1.28 * s], texPromo(matin ? "−90 %" : "−70 %"), { alpha: true, r: [0, 0, -0.07 + 0.05 * Math.sin(T * 3)], opac: op(k * 1.4), rug: 0.7 }); }
   if (p === "s7p2") { choc(L, [0, YB + 3.12, 0.95], cam, T, e.eti2, 1.25, "#FFD21E", 16); choc(L, [0.62, 2.75, 0.95], cam, T, e.eti1, 0.4, "#FFFFFF", 9); }
   if (p === "s7p3") {
-    for (const a of [0, 0.2, 0.42]) { const u = (T - e.toc - a) / 0.35; if (u > 0 && u < 1) { const r = 0.1 + 0.4 * u; for (let i = 0; i < 18; i++) { const g = (i / 18) * 2 * PI, h = ((i + 1) / 18) * 2 * PI; tube(L, [-0.32 + r * Math.cos(g), 1.86 + r * Math.sin(g), 0.66], [-0.32 + r * Math.cos(h), 1.86 + r * Math.sin(h), 0.66], 0.022 * (1 - u) + 0.004, "#FFFFFF", "lum", 1.3); } } }
+    for (const a of [0, 0.2, 0.42]) { const u = (T - e.toc - a) / 0.35; if (u > 0 && u < 1) { const r = 0.1 + 0.4 * u; for (let i = 0; i < 18; i++) { const g = (i / 18) * 2 * PI, h = ((i + 1) / 18) * 2 * PI; tube(L, [-0.3 + r * Math.cos(g), 1.86 + r * Math.sin(g), 0.66], [-0.32 + r * Math.cos(h), 1.86 + r * Math.sin(h), 0.66], 0.022 * (1 - u) + 0.004, "#FFFFFF", "lum", 1.3); } } }
     // la rayure… sur la vitre
     tube(L, [0.5, 1.5, 0.665], [0.72, 1.86, 0.665], 0.012, "#FFFFFF", "lum", 0.9); tube(L, [0.6, 1.5, 0.665], [0.76, 1.74, 0.665], 0.008, "#FFFFFF", "lum", 0.8);
   }
-  if (p === "s7p4") { const c = k01(T, e.crie, e.crie + 0.25); buee(L, [0.03, 2.12, 0.7], 0.85 + 0.12 * Math.sin(T * 16), 0.5 * c); for (const s of [-1, 1]) choc(L, [s * 0.5, 1.85, 0.72], cam, T, e.crie + (s > 0 ? 0.12 : 0.36), 0.22, "#FFFFFF", 7); choc(L, [0, 2.3, 0.74], cam, T, e.crie + 0.02, 0.85, "#FFD21E", 16); }
+  if (p === "s7p4") { const c = k01(T, e.crie, e.crie + 0.25); buee(L, [0.03, 1.98, 0.7], 0.8 + 0.12 * Math.sin(T * 16), 0.26 * c); for (const s of [-1, 1]) choc(L, [s * 0.5, 1.85, 0.72], cam, T, e.crie + (s > 0 ? 0.12 : 0.36), 0.22, "#FFFFFF", 7); choc(L, [0, 2.3, 0.74], cam, T, e.crie + 0.02, 0.85, "#FFD21E", 16); }
 }
 /** Trois heures du matin : deux yeux dans le noir, puis la lampe, la vapeur, le cri. */
 function nuit(L: ListeO, d: Donnees, T: number, cam: Cam, ou: string, p: string): void {
   const e = E(d);
   if (ou === "noir") {
+    // le réveil s'allume seul : l'écran n'est jamais vide plus d'un quart de seconde
+    if (p === "s8p2" || T > e.nuit + 0.25) { pq(L, REVEIL, [0.72, 0.33], texHeure("3:00"), { r: [0, PI, 0], brut: 1.3 }); pq(L, [REVEIL[0], REVEIL[1], REVEIL[2] - 0.02], [1.5, 1.0], texHalo(), { r: [0, PI, 0], alpha: true, additif: true, opac: 0.14, brut: 0.8 }); }
     if (p.startsWith("s7")) return;
     const a = P8(T), k = p === "s8p1" ? k01(T, e.yeux, e.yeux + 0.14) : 1, s = p === "s8p2" || T > e.yeux + 0.62;
     if (k > 0.04) pq(L, [0, 0.4 + (1 - k) * 0.06, 0.43], [0.86, 0.86 * k], texLueur(s), { M: a.sq.tete, alpha: true, brut: 1.25 });
-    if (p === "s8p2" || T > e.reveil) { pq(L, REVEIL, [0.72, 0.33], texHeure("3:00"), { r: [0, PI, 0], brut: 1.3 }); pq(L, [REVEIL[0], REVEIL[1], REVEIL[2] - 0.02], [1.5, 1.0], texHalo(), { r: [0, PI, 0], alpha: true, additif: true, opac: 0.14, brut: 0.8 }); }
     return;
   }
   if (p === "s8p2") {
     bx(L, [REVEIL[0], REVEIL[1], REVEIL[2] + 0.12], [0.86, 0.44, 0.22], "#3A3044", "lisse", undefined, null, undefined, N); bx(L, [REVEIL[0], REVEIL[1] - 0.72, REVEIL[2] + 0.16], [0.7, 1.0, 0.5], "#8A4A2A", "bois", undefined, null, undefined, N); pq(L, [REVEIL[0], REVEIL[1], REVEIL[2]], [0.74, 0.34], texHeure("3:00"), { r: [0, PI, 0], brut: 1.3 });
     // la vapeur envahit tout, du fer jusqu'à l'objectif
     const u = T - e.lampe, k = 1 - 0.55 * k01(u, 0.5, 1.2);
-    for (let i = 0; i < 34; i++) { const g = i * 2.7, v = (alea(g) + T * 0.42) % 1, s = i % 2 ? 1 : -1, r = 0.9 + 1.7 * v, q: V3 = [PARF8[0] + s * (1.0 + 1.7 * alea(g * 3)) + 0.3 * Math.sin(T + g), 0.2 + 3.9 * v, mel(3.4, -0.6, alea(g * 5))]; pq(L, [0, 0, 0], [r, r], texHalo(), { M: face(q, cam), alpha: true, opac: op(0.34 * k * Math.sin(PI * v)), brut: 1.0 }); }
+    for (let i = 0; i < 34; i++) { const g = i * 2.7, v = (alea(g) + T * 0.42) % 1, s = i % 2 ? 1 : -1, r = 0.9 + 1.7 * v, q: V3 = [PARF8[0] + s * (1.0 + 1.7 * alea(g * 3)) + 0.3 * Math.sin(T + g), 0.2 + 3.9 * v, mel(3.4, -0.6, alea(g * 5))]; pq(L, [0, 0, 0], [r, r], texHalo(), { M: face(q, cam), alpha: true, opac: op(0.5 * k * Math.sin(PI * v)), brut: 1.0 }); }
     vapeur(L, [PARF8[0] + 0.72, 1.55, PARF8[2] - 0.75], T, cam.pos, { n: 9, h: 1.7, r: 0.62, force: 0.55, vite: 1.1 });
     return;
   }

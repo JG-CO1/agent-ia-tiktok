@@ -42,13 +42,13 @@ export const PLANS_GARANTIE: PlanGen[] = [
   P("s5p4", "« …prêter celui-là. » : le modèle parfait glisse hors du rideau", 4, 14, (c) => { const q = surTapis(ctx(N(c), c.T)); return v(m3([TAPIS.x - 0.5, 1.9, 7.8], [TAPIS.x - 0.15, 2.2, 7.3], lisse(c.p)), [TAPIS.x, 2.35, q[2]], 50, 0.5, 0.44, { flou: 0.2 }); }),
   // 6. LE MODÈLE PARFAIT
   P("s6p1", "« Bonjour, mère. » : ting", 5, 0, (c) => v(m3([TAPIS.x + 0.35, 2.9, PT1 + 2.55], [TAPIS.x + 0.2, 2.88, PT1 + 2.1], lisse(c.p)), [TAPIS.x, 2.84, PT1], 45, 0.5, 0.42, { flou: 0.9 })),
-  P("s6p2", "« J'ai rangé votre parking. »", 5, 2, (c) => v(m3([0.55, 2.35, 7.6], [0.35, 2.5, 8.2], lisse(c.p)), [0.1, 2.05, 0.2], 50, 0.5, 0.45, { flou: 0.1 })),
+  P("s6p2", "« J'ai rangé votre parking. »", 5, 2, (c) => v(m3([0.55, 2.2, 6.7], [0.35, 2.4, 7.4], lisse(c.p)), [0.16, 2.1, 0.2], 50, 0.5, 0.49, { flou: 0.1 })),
   P("s6p3", "« Oh, il est BIEN, lui ! » : elle fond", 5, 6, (c) => v(m3([0.2, 2.62, 2.45], [0.1, 2.55, 2.0], lisse(c.p)), [-0.02, 2.24, -1.9], 47, 0.5, 0.42, { flou: 0.5 })),
-  P("s6p4", "« C'est QUI, ce fayot ?! »", 5, 12, (c) => v(m3([0.5, 2.7, 5.0], [0.6, 2.68, 4.45], lisse(c.p)), [0.6, 2.62, 0.6], 47, 0.5, 0.42, { flou: 0.5 })),
+  P("s6p4", "« C'est QUI, ce fayot ?! »", 5, 12, (c) => v(m3([0.7, 2.7, 5.75], [0.76, 2.68, 5.3], lisse(c.p)), [0.76, 2.56, 0.6], 50, 0.5, 0.42, { flou: 0.5 })),
   // 7. EN RAYON
   P("s7p1", "« ils m'ont mis en rayon » : derrière la vitre", 6, 0, (c) => v(m3([-0.45, 2.5, 4.35], [-0.2, 2.48, 3.75], lisse(c.p)), [0, YB + 2.0, 0.1], 47, 0.5, 0.42, { flou: 0.5 })),
   P("s7p2", "« Avec une étiquette. Moins soixante-dix pour cent ! »", 6, 8, (c) => { const e = E(N(c)), k = k01(c.T, e.eti2 - 0.25, e.eti2 + 0.1), s = secousse(c.T, 0.06 * fen(c.T, e.eti2 - 0.01, e.eti2, e.eti2 + 0.12, e.eti2 + 0.3)), a = viser(m3([-2.7, 2.7, 7.0], [-1.9, 2.7, 7.1], c.p), [0.05, 2.45, 0.2], 54, 0.5, 0.45), b = viser(plusV(m3([-0.5, 2.55, 5.4], [-0.15, 2.6, 4.7], k01(c.T, e.eti2, e.c("s7p3"))), s), [0, 2.72, 0.3], 51, 0.5, 0.42); return vue(melCam(a, b, k), [0, 2.4, 0.3], { flou: mel(0.1, 0.35, k) }); }),
-  P("s7p3", "la cliente et sa loupe, vues de l'intérieur de la boîte", 6, 18, (c) => v(m3([0.3, 2.3, -0.42], [0.22, 2.24, -0.3], lisse(c.p)), [0.08, 1.98, 1.7], 56, 0.5, 0.42, { flou: 0.45 })),
+  P("s7p3", "la cliente et sa loupe, vues de l'intérieur de la boîte", 6, 18, (c) => v(m3([0.3, 2.3, -0.42], [0.22, 2.24, -0.3], lisse(c.p)), [-0.02, 1.98, 1.7], 57, 0.5, 0.42, { flou: 0.45 })),
   P("s7p4", "« J'SUIS PAS RAYÉ, MADAME ! »… et le noir", 6, 25, (c) => { const T = c.T, d = N(c); if (lieuDe(d, T) === "noir") return v([0.05, 2.35, -2.75], [0.02, 2.05, 1.75], 46, 0.5, 0.42, { flou: 0.1 }); const e = E(d), s = secousse(T, 0.03 * fen(T, e.crie, e.crie + 0.05, e.crie + 1.4, e.crie + 1.7)); return v(plusV(m3([0.25, 2.5, 3.1], [0.08, 2.46, 2.65], lisse(c.p)), s), [0, YB + 2.03, 0.15], 47, 0.5, 0.42, { flou: 0.8 }); }),
   // 8. TROIS HEURES DU MATIN
   P("s8p1", "noir complet, deux yeux ouverts au pied du lit", 7, 0, (c) => v(m3([0.05, 2.35, -2.75], [0.02, 2.28, -2.0], lisse(c.p)), [0.02, 2.05, 1.75], 46, 0.5, 0.42, { flou: 0.1 })),
