@@ -10,3 +10,8 @@
 - Elles sont datées dans `journal.csv` du 23 au 27 décembre (une par jour), donc la tâche de 10 h 12 s'arrête toute seule jusqu'au 27.
 - **Le 28 : demander les chiffres d'abord** (vues, % regardé en moyenne, endroit où les gens partent), puis faire l'ep006 sur le modèle du sujet qui a le mieux marché. Repères : plus de 70 % regardé = on continue pareil ; moins de 50 % = on change le format, pas seulement le sujet.
 
+## 23 déc. 2026, 11 h 42
+« on a un pb dans la voix stp faut changer » (après les vidéos 1 et 2, voix locales Supertonic 5 et 1).
+- La voix locale est REFUSÉE. Rendus arrêtés : image, son, miniatures et bios des 5 vidéos sont prêts, il ne manque que la nouvelle voix, puis `voix.json` à recaler, `son.py` et `rendu.sh <id> v2`.
+- Proposé : ElevenLabs (son abonnement, comme In This Town et Vox) ou une autre voix gratuite parmi 8 envoyées. Attendre sa réponse avant d'utiliser sa clé.
+
