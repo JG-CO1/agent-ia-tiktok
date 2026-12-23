@@ -1,0 +1,3 @@
+{
+  "lien": "https://accounts.google.com/o/oauth2/v2/auth?client_id=995968707454-sorjeag8cef60vgcp6os77k25cpqpaom.apps.googleusercontent.com&redirect_uri=http%3A%2F%2F127.0.0.1%3A8765&response_type=code&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fyoutube.upload+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fyoutube.readonly&access_type=offline&prompt=consent+select_account&state=abf9a06b58fab3644f734987"
+}
