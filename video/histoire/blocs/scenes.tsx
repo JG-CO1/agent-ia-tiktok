@@ -256,6 +256,8 @@ import { CABINE } from "./conte/cabine/Decor";
 import { sonsCabine } from "./conte/cabine/sons";
 import { CRAVATE } from "./conte/cravate/Decor";
 import { sonsCravate } from "./conte/cravate/sons";
+import { OBJETS } from "./conte/objets/Decor";
+import { sonsObjets } from "./conte/objets/sons";
 import { MAREE } from "./conte/maree/Decor";
 import { sonsMaree } from "./conte/maree/sons";
 import { MUR } from "./conte/mur/Decor";
@@ -264,6 +266,8 @@ import { PROMIS } from "./conte/promis/Decor";
 import { sonsPromis } from "./conte/promis/sons";
 import { LITS } from "./conte/lits/Decor";
 import { sonsLits } from "./conte/lits/sons";
+import { COMBINE } from "./conte/combine/Decor";
+import { sonsCombine } from "./conte/combine/sons";
 import { FENETRE } from "./conte/fenetre/Decor";
 import { sonsFenetre } from "./conte/fenetre/sons";
 import { METRO } from "./conte/metro/Decor";
@@ -284,6 +288,8 @@ import { PIGEON } from "./conte/pigeon/Decor";
 import { sonsPigeon } from "./conte/pigeon/sons";
 import { PULL } from "./conte/pull/Decor";
 import { sonsPull } from "./conte/pull/sons";
+import { PLANETARIUM } from "./conte/planetarium/Decor";
+import { sonsPlanetarium } from "./conte/planetarium/sons";
 import { preparerAtelier } from "./conte/atelier/temps";
 import { MondeRires, cielRires } from "./conte/rires/Decor";
 import { sonsRires } from "./conte/rires/sons";
@@ -385,10 +391,12 @@ export const SCENES: Record<string, MiseEnScene> = {
   pinces: { ...PINCES, sons: sonsPinces, preparer: preparerAtelier },
   cabine: { ...CABINE, sons: sonsCabine, preparer: preparerAtelier },
   cravate: { ...CRAVATE, sons: sonsCravate, preparer: preparerAtelier },
+  objets: { ...OBJETS, sons: sonsObjets, preparer: preparerAtelier },
   maree: { ...MAREE, sons: sonsMaree, preparer: preparerAtelier },
   mur: { ...MUR, sons: sonsMur, preparer: preparerAtelier },
   promis: { ...PROMIS, sons: sonsPromis, preparer: preparerAtelier },
   lits: { ...LITS, sons: sonsLits, preparer: preparerAtelier },
+  combine: { ...COMBINE, sons: sonsCombine, preparer: preparerAtelier },
   fenetre: { ...FENETRE, sons: sonsFenetre, preparer: preparerAtelier },
   metro: { ...METRO, sons: sonsMetro, preparer: preparerAtelier },
   sapin: { ...SAPIN, sons: sonsSapin, preparer: preparerAtelier },
@@ -399,6 +407,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
   pull: { ...PULL, sons: sonsPull, preparer: preparerAtelier },
+  planetarium: { ...PLANETARIUM, sons: sonsPlanetarium, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

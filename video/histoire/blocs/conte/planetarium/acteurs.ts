@@ -99,7 +99,7 @@ const PEUR = (o: Partial<Face> = {}): Face => ({ ...F("grand", "inquiet", "trist
 
 // ------------------------------------------------------------------ Maya au pied de l'échelle
 const auPied = (T: number, tete: V3 = [0, -0.55, 0], g = 0): Pose => saisir(MAYA_SOL, RYC, EM, deb(MAYA_SOL, RYC, EM, T, g, { torse: -0.04, tete }), { g: surEchelle(1.42, 0.5, 0.06), d: surEchelle(1.62, -0.5, 0.06) }, 1);
-export const P_ALLUME: V3 = pol(6.9, 166), RY_ALLUME = -0.3, P_ECOUTE: V3 = pol(6.9, 158);
+export const P_ALLUME: V3 = pol(6.9, 171), RY_ALLUME = -0.3, P_ECOUTE: V3 = pol(6.9, 158);
 /** Maya, téléphone levé. `k` 0..1 : bras levé. */
 function mayaTel(d: Donnees, T: number, face: Face, tete: V3, k: number): ActeurM {
   const e = E(d), on = k01(T, e.ecran, e.ecran + 0.14), bas: Mb = [-1.05, -0.18, -1.35], haut: Mb = [-2.92 + 0.03 * Math.sin(T * 1.9), 0.06, -0.14];
@@ -108,8 +108,8 @@ function mayaTel(d: Donnees, T: number, face: Face, tete: V3, k: number): Acteur
 
 // ------------------------------------------------------------------ Sur la planche, devant la porte
 const YP = PLANCHE.y;
-export const M_SAUF: V3 = [-0.78, YP, -15.02], G_SAUF: V3 = [0.86, YP, -14.96];
-export const marcheRangee = (d: Donnees) => { const e = E(d); return trajet([[-4.05, -15.02], [-2.42, -15.02]], e.c("toucher") + 0.1, 1, { ry0: PI / 2 - 0.25, ryFin: 0.95, arrivee: e.touche[2] - 0.05 }); };
+export const M_SAUF: V3 = [-0.98, YP, -15.02], G_SAUF: V3 = [0.86, YP, -14.96];
+export const marcheRangee = (d: Donnees) => { const e = E(d); return trajet([[-4.12, -15.0], [-2.5, -15.0]], e.c("toucher") + 0.1, 1, { ry0: PI / 2 - 0.25, ryFin: 0.95, arrivee: e.touche[2] - 0.05 }); };
 
 export function acteurs(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl), u = T - c, A: ActeurM[] = [];
@@ -131,8 +131,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "recule": {
-      const h = 6.6 + 1.5 * u - 0.1 * Math.cos(u * 6), g = grimpe(h, T, EG, [0.32, -0.12, 0]);
-      A.push(mamie(g.p, RYC, g.pose, F("normal", "haut", "sourire", [0.3, -0.3]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(h + 2.6, 0, 0.05), plus: (L, sq) => { for (const s of [-1, 1]) tube(L, pt(sq.torse, [s * 0.3, 0.9, -0.3]), pt(sq.torse, [s * 0.3, 0.2, -0.36]), 0.05, "#8A5230", "cuir"); etoile(L, tr(sq.torse, [0, 0.62, -0.6], [0.06, PI, 0.1]), 0.86, 0.26, "#FFC638", "#FFF1B4", 0.9); } }));
+      const h = 6.6 + 1.5 * u - 0.1 * Math.cos(u * 6), g = grimpe(h, T, EG, [0.12, 0.04, 0.05]);
+      A.push(mamie(g.p, RYC, g.pose, F("normal", "haut", "sourire", [0.1, 0.1]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(h + 2.6, 0, 0.05), plus: (L, sq) => { for (const s of [-1, 1]) tube(L, pt(sq.torse, [s * 0.3, 0.9, -0.3]), pt(sq.torse, [s * 0.3, 0.2, -0.36]), 0.05, "#8A5230", "cuir"); etoile(L, tr(sq.torse, [0, 0.62, -0.6], [0.06, PI, 0.1]), 0.86, 0.26, "#FFC638", "#FFF1B4", 0.9); } }));
       A.push(maya(MAYA_SOL, RYC, auPied(T, [0.1, -0.5, 0]), F("haut", "haut", "sourire", [0, -0.6]), T, { lampe: true }));
       break;
     }
@@ -147,18 +147,18 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "trois": {
       const pg = pol(5.7, 164), ry = -0.32, k = k01(u, 0.0, 0.35), mt = k01(T, e.onde - 0.7, e.onde - 0.25);
       A.push(mamie(pg, ry, deb(pg, ry, EG, T, 0, { torse: -0.05, tete: [mel(0.05, 0.1, mt), mel(0.0, -0.42, mt), 0.05], bd: mixM([0.2, 0.5, -1.4], [0.28, 0.62, -1.5], k), bg: mixM([0.28, 0.62, -1.5], [-2.35 + 0.05 * Math.sin(T * 5), 0.55, -0.35], mt) }), mt > 0.5 ? F("haut", "haut", "rire", [0, -0.5]) : F("normal", "haut", "sourire", [0, 0]), T, { cordeA: false }));
-      const pm = pol(6.1, 178), rm = -0.05; A.push(maya(pm, rm, deb(pm, rm, EM, T, 1, { torse: -0.03, tete: [mel(0.55, 0.15, mt), mel(-0.05, -0.5, mt), 0], bg: [-0.5, 0.05, -1.7], bd: [0.1, 0.1, -0.2] }), mt > 0.5 ? F("grand", "haut", "o", [0, -0.6]) : F("normal", "doux", "sourire", [0.6, -0.1]), T, { lampe: true, plus: (L, sq) => { const M = tr(sq.coudeG, [0.0, -0.62, 0.1], [0.4, 0, 0]); cy(L, [0, 0, 0], [0.34, 0.4, 0.34], "#2EA8A0", "tole", undefined, M, undefined, N); for (let i = 0; i < 5; i++) sp(L, [Math.cos(i * 1.26) * 0.09, 0.22, Math.sin(i * 1.26) * 0.09], [0.13, 0.15, 0.13], ["#FFE9A8", "#CFE2FF"][i % 2], "lisse", undefined, M); } }));
+      const pm = pol(6.1, 182.4), rm = 0.02; A.push(maya(pm, rm, deb(pm, rm, EM, T, 1, { torse: -0.03, tete: [mel(0.55, 0.15, mt), mel(-0.05, -0.5, mt), 0], bg: [-0.5, 0.05, -1.7], bd: [0.1, 0.1, -0.2] }), mt > 0.5 ? F("grand", "haut", "o", [0, -0.6]) : F("normal", "doux", "sourire", [0.6, -0.1]), T, { lampe: true, plus: (L, sq) => { const M = tr(sq.coudeG, [0.0, -0.62, 0.1], [0.4, 0, 0]); cy(L, [0, 0, 0], [0.34, 0.4, 0.34], "#2EA8A0", "tole", undefined, M, undefined, N); for (let i = 0; i < 5; i++) sp(L, [Math.cos(i * 1.26) * 0.09, 0.22, Math.sin(i * 1.26) * 0.09], [0.13, 0.15, 0.13], ["#FFE9A8", "#CFE2FF"][i % 2], "lisse", undefined, M); } }));
       break;
     }
     case "grille": {
       const mont = Math.max(0, T - e.clip - 0.35);
       if (T < e.clip - 0.12) {
         const pg = pol(8.0, 141), ry = RYC; A.push(mamie(pg, ry, deb(pg, ry, EG, T, 0, { torse: -0.06, tete: [0.0, -0.5, 0.04], bg: mixM([-0.2, 0.1, -0.3], [-2.5, 0.2, -0.3], k01(T, e.tzz + 0.05, e.tzz + 0.35)), bd: [0.28, 0.62, -1.5] }), F("haut", "colere", "pince", [0, -0.7]), T, { cordeA: false }));
-        const pm = pol(8.1, 153); A.push(maya(pm, RYC + 0.1, deb(pm, RYC + 0.1, EM, T, 1, { tete: [0, -0.5, 0], bg: [-0.4, 0.1, -0.4] }), F("grand", "haut", "o", [0, -0.7]), T, { lampe: true }));
+        const pm = pol(6.95, 158); A.push(maya(pm, -0.92, deb(pm, -0.92, EM, T, 1, { tete: [0.3, -0.5, 0], bg: [-0.4, 0.1, -0.4] }), F("grand", "haut", "o", [0, -0.7]), T, { lampe: true }));
       } else {
-        const g = grimpe(0.42 + 1.35 * mont + 0.5 * k01(T, e.clip, e.clip + 0.35), T, EG, [0.45, -0.18, 0.05]);
-        A.push(mamie(g.p, RYC, g.pose, F("joie", "haut", "sourire", [0, 0]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(3.4 + 1.35 * mont, 0, 0.05) }));
-        const pm = pol(7.7, 154), rm = RYC + 0.25; A.push(maya(pm, rm, deb(pm, rm, EM, T, 1, { torse: -0.05, tete: [0.45, -0.32, 0], bg: [-0.2, 0.1, -0.3], bd: [-2.5 + 0.16 * Math.sin(T * 11), 0.12, -0.9] }), F("haut", "haut", "rire", [0.4, -0.5]), T, { lampe: true }));
+        const g = grimpe(0.42 + 1.35 * mont + 0.5 * k01(T, e.clip, e.clip + 0.35), T, EG, [-0.4, -0.05, 0.05]);
+        A.push(mamie(g.p, RYC, g.pose, F("joie", "haut", "sourire", [-0.3, 0]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(3.4 + 1.35 * mont, 0, 0.05) }));
+        const pm = pol(6.95, 158), rm = -0.92, mo = k01(T, e.clip + 0.1, e.clip + 0.5); A.push(maya(pm, rm, deb(pm, rm, EM, T, 1, { torse: -0.05, tete: [mel(-0.1, 0.05, mo), -0.06 - 0.1 * mo, 0.08 * mo], bd: [0.28, 0.6, -1.5], bg: mixM([-0.2, 0.1, -0.3], [-2.05 + 0.1 * Math.sin(T * 5), 0.62, -0.35], mo) }), F("normal", "haut", mo > 0.5 ? "rire" : "sourire", [0.1, -0.1]), T, { lampe: true }));
       }
       break;
     }
@@ -187,9 +187,9 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "sauf": case "pasCelle": {
       const arr = k01(T, e.arrete - 0.18, e.arrete + 0.12), k = k01(T, e.doigt, e.doigt + 1.0), tre = 0.012 * Math.sin(T * 6), retour = k01(T, e.arrete + 0.25, e.arrete + 0.75);
-      const ryM = 1.02, doigt: V3 = [mel(-0.44, PETITE[0] - 0.5, k) - 0.06 * arr + tre, mel(3.0, PETITE[1] - 0.12, k) - 0.42 * retour, mel(-15.2, PETITE[2] + 0.14, k) + 0.12 * retour];
+      const ryM = 1.02, doigt: V3 = [mel(-0.66, PETITE[0] - 0.47, k) - 0.06 * arr + tre, mel(3.0, PETITE[1] - 0.12, k) - 0.42 * retour, mel(-15.2, PETITE[2] + 0.14, k) + 0.12 * retour];
       const pm = saisir(M_SAUF, ryM, EM, deb(M_SAUF, ryM, EM, T, 0, { torse: 0.05 * k * (1 - arr), tete: [mel(0.35, 0.12, arr), mel(-0.12, -0.06, arr), 0.05 * arr], bd: [0.05, 0.1, -0.25] }), { g: doigt }, 1);
-      A.push(maya(M_SAUF, ryM, pm, arr > 0.5 ? F("grand", "haut", retour > 0.5 ? "ferme" : "o", [0.5, -0.1]) : F(k > 0.4 ? "grand" : "normal", "haut", k > 0.4 ? "o" : "sourire", [0.6, -0.1]), T, { lampe: true, etat: { touche: ["mamie"] }, plus: (L, sq) => { if (retour < 0.6) indexPointe(L, tr(sq.coudeG, [0, -0.46, 0], [PI / 2, 0, PI / 2]), MAYA.peau); reflets(L, sq, 0.9, T, "#FFD86A", 1); } }));
+      A.push(maya(M_SAUF, ryM, pm, arr > 0.5 ? F("grand", "haut", retour > 0.5 ? "ferme" : "o", [0.5, -0.1]) : F(k > 0.4 ? "grand" : "normal", "haut", k > 0.4 ? "o" : "sourire", [0.6, -0.1]), T, { lampe: true, etat: { touche: ["mamie"] }, plus: (L, sq) => { if (k < 0.45) indexPointe(L, tr(sq.coudeG, [0, -0.46, 0], [PI / 2, 0, PI / 2]), MAYA.peau); reflets(L, sq, 0.9, T, "#FFD86A", 1); } }));
       // mamie : sa main vient se poser sur le poignet de la petite, sans un geste brusque
       if (pl === "sauf") break;
       const vient = k01(T, e.arrete - 0.42, e.arrete), ryG = -0.98, but: V3 = [doigt[0] + 0.14, doigt[1] - 0.1, doigt[2] + 0.12], look = fen(T, e.regard - 0.12, e.regard + 0.08, e.regard + 0.5, e.regard + 0.75);
@@ -211,10 +211,10 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "enHaut": {
-      const s = k01(T, e.clac + 0.1, e.clac + 0.32), PH = surPlateau(1.5, -0.35), a = astre(d, T, 1), rond = T * 5, B = prise(a, -1, -0.7);
+      const s = k01(T, e.clac + 0.1, e.clac + 0.32), PH = PN, a = astre(d, T, 1), rond = T * 5, B = prise(a, -1, -0.7);
       A.push(...publicProche(d, T));
       if (T < e.coup - 0.12) { const calme = saisir(PH, RYC, EG, deb(PH, RYC, EG, T, 0, { torse: -0.08, tete: [0.1, -0.3, 0], bg: [0.1, 0.35, -0.4] }), { d: [B[0] + 0.1 * Math.cos(rond), B[1] + 0.08 * Math.sin(rond), B[2]] }, 1), eff = deb(PH, RYC, EG, T, 0, { y: -0.28, torse: 0.2, tete: [0, 0.1, 0], bg: [-1.2, 0.7, -0.5], bd: [-1.2, 0.7, -0.5] }, 0.6); A.push(mamie(PH, RYC, mixP(calme, eff, s), s > 0.3 ? PEUR({ bouche: "o" }) : F("haut", "haut", "sourire", [0, -0.5]), T, { tremble: s })); }
-      else A.push(mamie(PN, RYN, agrippee(T, { bas: 0.26 }), PEUR(), T, { tremble: 1 }));
+      else A.push(mamie(PN, RYN, agrippee(T, { bas: 0.26 }), PEUR(), T, { tremble: 1, etat: { apparait: T < e.coup } })); // coupe dans le plan (contrechamp) : elle s'est retournée vers le mât entre les deux images
       A.push(maya(MAYA_SOL, RYC, auPied(T, [0.3 * Math.sin(T * 1.6) * s, -0.45, 0]), s > 0.3 ? F("grand", "inquiet", "o", [0, -0.5]) : F("haut", "haut", "sourire", [0, -0.5]), T));
       break;
     }
@@ -257,8 +257,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "morte": {
-      const k = k01(T, e.meurt + 0.25, e.meurt + 0.7), p = P_ALLUME; A.push(...publicProche(d, T)); // elle regarde la porte ; l'étoile s'éteint ; elle se retourne vers le haut
-      const ry = mel(-2.35, -0.5, k); A.push(maya(p, ry, deb(p, ry, EM, T, 0, { tete: [mel(0.55, 0.3, k), mel(-0.12, -0.34, k), 0], bg: mixM([-0.1, 0.1, -0.2], [-1.4, -0.35, -2.1], k), bd: [-0.1, 0.1, -0.2] }), F("grand", "inquiet", k > 0.3 ? "o" : "ferme", [0.2, -0.3]), T, { non: true }));
+      const k = k01(T, e.meurt + 0.25, e.meurt + 0.75), p: V3 = [1.05, 0, -14.1]; A.push(...publicProche(d, T)); // elle regarde la porte ; l'étoile s'éteint ; elle se retourne vers le haut
+      const ry = mel(-1.75, -1.05, k); A.push(maya(p, ry, deb(p, ry, EM, T, 0, { tete: [mel(-0.6, 0.12, k), mel(-0.46, -0.26, k), 0], bg: mixM([-0.1, 0.1, -0.2], [-1.4, -0.35, -2.1], k), bd: [-0.1, 0.1, -0.2] }), F("grand", "inquiet", k > 0.3 ? "o" : "ferme", [0.2, -0.3]), T, { non: true }));
       break;
     }
     case "allume": case "point": case "gamin": {
@@ -284,14 +284,14 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const p: V3 = [0.78, 0, -15.0], ry = 1.35, k = k01(T, e.pile - 0.32, e.pile), re = k01(T, e.pile + 0.08, e.pile + 0.42), m: V3 = [mel(1.32, 1.5, k), mel(1.55, 1.98, k), mel(-15.35, -15.66, k)];
       const po = saisir(p, ry, EM, deb(p, ry, EM, T, 0, { torse: 0.04, tete: [mel(0.35, 0.3, re), mel(0.02, -0.42, re), 0], bd: mixM([-1.0, 0.0, -1.0], [0.1, 0.2, -0.4], re) }), { g: m }, 1 - 0.0 * re);
       A.push(maya(p, ry, po, re > 0.5 ? F("haut", "haut", "rire", [0.3, -0.6]) : F("normal", "plat", "langue", [0.5, 0]), T, { harnais: true, lampe: true, plus: (L, sq) => { if (k < 0.98) pile(L, tr(sq.coudeG, [0, -0.68, 0.05], [0, 0, 0])); } }));
-      const pg: V3 = [-1.0, 0, -14.4], rg = 1.18; A.push(mamie(pg, rg, deb(pg, rg, EG, T, 1, { tete: [mel(0.12, 0.5, re), mel(0.05, -0.32, re), 0], bg: [-0.95, -0.1, -1.1], bd: mixM([-0.9, -0.2, -1.2], [-1.35, -0.42, -1.75], re) }), re > 0.5 ? F("haut", "haut", "sourire", [0.4, -0.5]) : F("normal", "doux", "sourire", [0.3, 0.1]), T, { sansHarnais: true, plus: (L, sq) => pile(L, tr(sq.coudeG, [0, -0.62, 0.06], [0.2, 0, 0.3]), true) }));
+      const pg: V3 = [-0.72, 0, -14.5], rg = 1.18; A.push(mamie(pg, rg, deb(pg, rg, EG, T, 1, { tete: [mel(0.12, 0.5, re), mel(0.05, -0.32, re), 0], bg: [-0.95, -0.1, -1.1], bd: mixM([-0.9, -0.2, -1.2], [-1.35, -0.42, -1.75], re) }), re > 0.5 ? F("haut", "haut", "sourire", [0.4, -0.5]) : F("normal", "doux", "sourire", [0.3, 0.1]), T, { sansHarnais: true, plus: (L, sq) => pile(L, tr(sq.coudeG, [0, -0.62, 0.06], [0.2, 0, 0.3]), true) }));
       break;
     }
     case "deuxieme": {
-      const q = marcheEsc(5), p: V3 = [q[0], q[1], q[2] - 0.12], ry = 1.22, tour = T * 7, v = k01(T, e.visse2 - 0.3, e.visse2), l = k01(T, e.allume2 + 0.12, e.allume2 + 0.5), a: V3 = [DEUX[0] - 0.14 + 0.05 * Math.cos(tour) * (1 - l), DEUX[1] - 0.12 + 0.04 * Math.sin(tour) * (1 - l), DEUX[2] + 0.1];
-      const po = saisir(p, ry, EM, deb(p, ry, EM, T, 0, { torse: 0.03 - 0.06 * l, tete: [mel(0.42, 0.1, l), mel(-0.22, -0.05, l), 0.06 * Math.sin(tour * 0.5) * (1 - l)], bd: mixM([-0.4, 0.1, -0.5], [-0.5, 0.9, -0.4], l), bg: [-1.2, 0.1, -0.6] }), { g: a }, v * (1 - 0.85 * l));
-      A.push(maya(p, ry, po, l > 0.4 ? F("joie", "haut", "rire", [0, 0]) : F("haut", "haut", "langue", [0.4, -0.4]), T, { harnais: true, lampe: true, non: true, etat: { saisit: ["marche"] }, plus: (L, sq) => reflets(L, sq, 0.8, T, "#FFD86A", 2) }));
-      const pg: V3 = [-1.18, 0, -14.42], rg = 1.32; A.push(mamie(pg, rg, saisir(pg, rg, EG, deb(pg, rg, EG, T, 1, { torse: 0.04, tete: [0.1 + 0.08 * Math.sin(T * 2), -0.42, 0] }), { g: [q[0] - 0.56, 1.32, -14.55], d: [q[0] - 0.56, 1.05, -14.2] }, 1), F("haut", l > 0.4 ? "haut" : "doux", l > 0.4 ? "rire" : "sourire", [0.2, -0.6]), T, { sansHarnais: true, plus: (L, sq) => reflets(L, sq, 0.7, T, "#FFD86A", 1) }));
+      const q = marcheEsc(5), p: V3 = [q[0], q[1], q[2] - 0.12], ry = -1.18, tour = T * 7, v = k01(T, e.visse2 - 0.3, e.visse2), l = k01(T, e.allume2 + 0.12, e.allume2 + 0.5), a: V3 = [DEUX[0] + 0.16 + 0.05 * Math.cos(tour) * (1 - l), DEUX[1] - 0.12 + 0.04 * Math.sin(tour) * (1 - l), DEUX[2] + 0.1];
+      const po = saisir(p, ry, EM, deb(p, ry, EM, T, 0, { torse: 0.03 - 0.06 * l, tete: [mel(-0.2, 0.15, l), mel(-0.2, -0.05, l), 0.06 * Math.sin(tour * 0.5) * (1 - l)], bg: mixM([-0.4, 0.1, -0.5], [-0.5, 0.9, -0.4], l), bd: [-1.2, 0.1, -0.6] }), { d: a }, v * (1 - 0.85 * l));
+      A.push(maya(p, ry, po, l > 0.4 ? F("joie", "haut", "rire", [0, 0]) : F("haut", "haut", "langue", [-0.5, -0.4]), T, { harnais: true, lampe: true, non: true, etat: { saisit: ["marche"] }, plus: (L, sq) => reflets(L, sq, 0.8, T, "#FFD86A", 2) }));
+      const pg: V3 = [2.46, 0, -14.42], rg = -1.22; A.push(mamie(pg, rg, saisir(pg, rg, EG, deb(pg, rg, EG, T, 1, { torse: 0.04, tete: [0.12 + 0.08 * Math.sin(T * 2), -0.4, 0] }), { d: [q[0] + 0.58, 1.36, -14.62], g: [q[0] + 0.58, 1.05, -14.22] }, 1), F("haut", l > 0.4 ? "haut" : "doux", l > 0.4 ? "rire" : "sourire", [-0.1, -0.6]), T, { sansHarnais: true, plus: (L, sq) => reflets(L, sq, 0.7, T, "#FFD86A", 1) }));
       break;
     }
     case "question": {

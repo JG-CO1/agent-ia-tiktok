@@ -40,9 +40,9 @@ export const texCarton = (): THREE.CanvasTexture => texPanneau({ lignes: ["MEILL
 export const texIci = (): THREE.CanvasTexture => texPanneau({ lignes: ["ICI, ON", "RENVOIE TOUT"], fond: "#8A5A34", encre: "#FFF2D0", bord: "#5E3A20", ratio: 0.33, police: MAIN });
 /** Une branche d'étoile en tissu bleu, avec ses points de couture (pointe en haut). */
 export const texBranche = (): THREE.CanvasTexture => texture("mur|branche", 256, 256, (c) => {
-  c.clearRect(0, 0, 256, 256); const p: Array<[number, number]> = [[128, 6], [172, 128], [128, 246], [84, 128]];
+  c.clearRect(0, 0, 256, 256); const p: Array<[number, number]> = [[128, 4], [186, 177], [128, 252], [70, 177]];
   c.fillStyle = "#2B62D8"; c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill();
-  c.strokeStyle = "#FFFFFF"; c.lineWidth = 7; c.setLineDash([16, 12]); c.beginPath(); c.moveTo(94, 124); c.lineTo(128, 32); c.lineTo(162, 124); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = "#FFFFFF"; c.lineWidth = 8; c.setLineDash([18, 13]); c.beginPath(); c.moveTo(88, 170); c.lineTo(128, 44); c.lineTo(168, 170); c.stroke(); c.setLineDash([]);
 });
 /** Contour dentelé d'un vieux tirage : centre transparent. */
 export const texPhoto = (): THREE.CanvasTexture => texture("mur|photo", 720, 1280, (c) => {

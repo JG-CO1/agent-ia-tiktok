@@ -3,7 +3,9 @@ import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import type { CtxGen } from "../../../../types";
 import { cut, type Donnees } from "../../../atelier/temps";
 import { k01, lisse, mel, type V3 } from "../../../fleurs/poses";
+import { recadrer } from "../../../../cadrage";
 import { point } from "../../commun";
+import { CADRES } from "./cadres";
 import { ACCOLADE, CARTE, DUO, MEC, OR_P, PODIUM, POSE_BALLE, REVE, TOUCHES, choc3, coupeReve, deuxCoupes, gens98 } from "./jeu";
 import { K, courbe, flou, mel3, secoue } from "./outils";
 import { RUELLE, solCote } from "./decor";
@@ -15,7 +17,7 @@ const tete = (c: CtxGen, id = "zidane", T = c.T): V3 => point(de(c, id, T), "tet
 /** Avancée 0..1 du plan avec une fin connue (le mot où l'histoire part ailleurs), même si le lieu suivant n'a pas encore ses plans. */
 const jusqua = (c: CtxGen, fin: number) => Math.min(1, Math.max(0, c.t / Math.max(0.1, fin - (c.T - c.t))));
 
-export const PLANS: PlanLong[] = [
+const ECRITS: PlanLong[] = [
   // ================================================================ OUVERTURE
   PL(L, "OUV-01", "La tête suspendue", 0, 0, (c) => { const k = lisse(c.p), h = tete(c), a = mel(0.42, 0.2, k), r = mel(3.0, 2.35, k), cam = vise([h[0] + Math.sin(a) * r, h[1] + mel(-0.35, -0.05, k), h[2] + Math.cos(a) * r], [h[0] - 0.44, h[1] + 0.03, h[2] + 0.3], 41, 0.5, 0.45); return { cam, cine: flou(cam, [h[0], h[1], h[2] + 0.35], { ouverture: 0.0013, flou: 0.011 }) }; }),
   PL(L, "OUV-02", "Le pied gauche", 0, 8, (c) => { const p = POSE_BALLE, k = lisse(c.p), s: V3 = [p[0] + 0.24, 0.55, p[2] + 0.45], cam = vise([p[0] + mel(1.9, 1.35, k), mel(0.42, 0.55, k), p[2] + mel(2.5, 2.1, k)], s, 38, 0.5, 0.47); return { cam, cine: flou(cam, s) }; }),
@@ -84,3 +86,6 @@ export const PLANS: PlanLong[] = [
   PL(L, "OR-02", "2000, rebelote", 4, 260, (c) => { const z = de(c, "zidane"), k = lisse(c.p); return { cam: vise([z.p[0] + mel(0.7, 1.7, k), mel(1.2, 1.5, k), z.p[2] + mel(5.2, 4.7, k)], [z.p[0] + 0.35, 2.05, z.p[2]], 46, 0.5, 0.5), cine: { focus: 5.2, ouverture: 0.0003 } }; }),
   PL(L, "OR-03", "Championne d'Europe", 4, 268, (c) => { const k = lisse(jusqua(c, cut(D(c), 5, 0))); return { cam: vise(mel3([1.9, 2.0, -2.0], [-1.0, 2.6, -1.2], k), [0, 3.45, PODIUM[2]], mel(46, 48, k), 0.5, 0.48), cine: { focus: 6.6, ouverture: 0.0003 } }; }),
 ];
+
+/** Plans livrés : caméra recadrée (cadres.ts). */
+export const PLANS = recadrer(ECRITS, CADRES) as PlanLong[];

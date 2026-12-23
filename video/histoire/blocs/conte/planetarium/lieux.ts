@@ -152,7 +152,7 @@ function salle(): ListeO {
   const L = liste();
   bx(L, [0, -0.15, 0], [40, 0.3, 40], COUL.tapis, "tissu", undefined, null, undefined, "sol");
   // tapis des allées, filets dorés, constellation tissée autour du projecteur
-  for (const [i, a] of [0, 140, 180, 270].entries()) { const M = tr(null, pol(10.6, a), [0, (a * PI) / 180, 0]); bx(L, [0, 0.006 + i * 0.001, 0], [2.1, 0.02, 11.4], "#3C4DA8", "tissu", undefined, M, undefined, N); for (const c of [-1, 1]) { bx(L, [c * 1.02, 0.014, 0], [0.07, 0.02, 11.4], COUL.allee, "tissu", undefined, M, undefined, N); for (let k = 0; k < 5; k++) bx(L, [c * 1.12, 0.05, -4.2 + k * 1.9], [0.12, 0.08, 0.12], COUL.laiton, "metal", undefined, M, undefined, N); } }
+  for (const [i, a] of [0, 140, 180, 270].entries()) { const M = tr(null, pol(10.6, a), [0, (a * PI) / 180, 0]); for (const z of [-2.85, 2.85]) bx(L, [0, -0.014 + i * 0.001, z], [2.1, 0.06, 5.7], "#3C4DA8", "tissu", undefined, M, undefined, N); for (const c of [-1, 1]) { for (const z of [-2.85, 2.85]) bx(L, [c * 1.02, -0.006, z], [0.07, 0.06, 5.7], COUL.allee, "tissu", undefined, M, undefined, N); for (let k = 0; k < 5; k++) bx(L, [c * 1.12, 0.05, -4.2 + k * 1.9], [0.12, 0.08, 0.12], COUL.laiton, "metal", undefined, M, undefined, N); } }
   cy(L, [0, 0.004, 0], [10.4, 0.02, 10.4], "#303C8C", "tissu", undefined, null, undefined, N); cy(L, [0, 0.01, 0], [9.9, 0.02, 9.9], "#28337A", "tissu", undefined, null, undefined, N);
   for (let i = 0; i < 26; i++) { const p = pol(2.4 + 2.3 * alea(i), i * 137.5); bx(L, [p[0], 0.024, p[2]], [0.13, 0.012, 0.13], COUL.allee, "tissu", [0, 0.78, 0], null, undefined, N); }
   // rotonde
@@ -228,7 +228,7 @@ export function echafaudage(L: ListeO): void {
   for (const x of [x0 + 0.35, x1 - 0.35]) { for (const s of [-1, 1]) { poutre(L, [x, 0, z + s * 0.72], [x, y - 0.12, z + s * 0.24], 0.62, 0.08, "#E8E2D4", "tole", [1, 0, 0], N); } for (const q of [0.4, 0.8, 1.2]) bx(L, [x, q, z + 0.72 - 0.4 * q], [0.6, 0.06, 0.26], "#C8302E", "lisse", undefined, null, undefined, N); }
 }
 /** Escabeau à marches face à la porte (le lendemain). `p` = au pied, il monte vers −z. */
-export const ESC = { z0: -13.85, pas: 0.36, prof: 0.27, n: 5, x: 0.05, l: 1.0 };
+export const ESC = { z0: -13.85, pas: 0.38, prof: 0.27, n: 5, x: 1.24, l: 1.0 };
 export const marcheEsc = (n: number): V3 => [ESC.x, ESC.pas * n, ESC.z0 - ESC.prof * n];
 export function escabeau(L: ListeO): void {
   for (let n = 1; n <= ESC.n; n++) { const q = marcheEsc(n); bx(L, [q[0], q[1] - 0.05, q[2] - (n === ESC.n ? 0.12 : 0)], [ESC.l, 0.1, n === ESC.n ? 0.62 : 0.36], n === ESC.n ? "#C8302E" : "#D9A05A", "bois", undefined, null, undefined, "marche"); }

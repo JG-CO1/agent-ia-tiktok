@@ -20,7 +20,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (["toucher", "sauf", "pasCelle", "photo"].includes(pl)) { echafaudage(L); const o = pl === "photo" ? 1 - k01(T, e.c("photo") + 0.2, e.ferme) : 1; caisse(L, tr(null, [1.86, PLANCHE.y, -15.0], [0, -0.42, 0], 1.3), o); }
   if (["devisse", "pop", "recule", "tourne", "trois", "grille", "age", "sandwich"].includes(pl)) { const p = pol(9.3, 181.5); travaux(L, [p[0], 0, p[2]], -0.1); const q = pol(8.7, 130.5); caisse(L, tr(null, q, [0, -1.0, 0]), 0); }
   if (pl === "lendemain") { bx(L, [-2.6, 0, 0], [0.01, 0.01, 0.01], COUL.bois, "bois", undefined, null, undefined, N); caisse(L, tr(null, [0.1, 0, -13.7], [0, 0.35, 0]), 0); }
-  if (pl === "deuxieme") { escabeau(L); caisse(L, tr(null, [1.75, 0, -14.3], [0, -0.5, 0]), 0); }
+  if (pl === "deuxieme") { escabeau(L); caisse(L, tr(null, [-0.75, 0, -14.1], [0, 0.4, 0]), 0); }
   if (pl === "papi") { bx(L, [0.78, 0.31, -14.18], [1.0, 0.62, 0.8], "#B4743E", "bois", [0, -0.3, 0], null, undefined, "caissette"); for (const y of [0.16, 0.46]) bx(L, [0.78, y, -14.18], [1.04, 0.06, 0.84], "#8A5230", "bois", [0, -0.3, 0], null, undefined, N); }
   return L;
 }
@@ -53,18 +53,20 @@ function brasPapi(L: ListeO, d: Donnees, T: number): void {
 export function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d), amb = ambiance(d, T), A = allume(d, T), mr = maree(d, T); if (ou === "chambre") return L;
   // le ciel : une seule liste d'instances, chacune à son rythme (jamais de clignotement franc)
+  const dessus = pl === "enBas"; // la caméra passe au-dessus du dôme : ce qui serait entre elle et la salle ne se dessine pas
   for (const a of AMPOULES) {
+    if (dessus && a.p[1] > 10) continue;
     const dx = a.p[0] - cam.pos[0], dy = a.p[1] - cam.pos[1], dz = a.p[2] - cam.pos[2]; if (dx * dx + dy * dy + dz * dz < (a.g === 2 ? 26 : a.g === 1 ? 14 : 8) || Math.hypot(a.p[0] - LOGE[0], a.p[2] - LOGE[2]) < 1.15) continue;
     const vie = 0.86 + 0.14 * Math.sin(T * a.v + a.ph);
     if (A > 0.02) L.b.push({ m: a.m, c: a.c, k: "lum", lum: a.lum * vie * (0.2 + 0.8 * Math.min(1, A)) * (1 + onde(d, T, a.p)) * (A > 1 ? 1.15 : 1), nom: N });
     else L.b.push({ m: a.m, c: "#7F96D6", k: "lum", lum: (a.g === 2 ? 0.34 : 0.2) + mr * (a.g === 2 ? 1.5 : 0.75) * vie, nom: N });
   }
   // l'étoile énorme, son culot et sa douille
-  const S = astre(d, T, luxAstre(d, T)); if (S.vis) {
+  const S = astre(d, T, luxAstre(d, T)); if (S.vis && !dessus) {
     const M = tr(null, S.p, [0, S.ry, S.rz], 1, "YXZ"); if (S.lum > 0.12) etoile(L, M, S.R, 0.36, "#FFC02E", "#FFEFB0", Math.max(0.42, S.lum)); else etoile(L, M, S.R, 0.36, "#D9C894", "#EFE3BC", 1, "lisse");
     culot(L, tr(M, [0, S.R * 1.02 + 0.08, 0]), 0.32, 0.34);
   }
-  { const y = plafond(LOGE[0], LOGE[2]); cy(L, [LOGE[0], y - 0.02, LOGE[2]], [0.66, 0.2, 0.66], COUL.laiton, "metal", undefined, null, undefined, N); cy(L, [LOGE[0], y - 0.14, LOGE[2]], [0.44, 0.12, 0.44], "#3A3E50", "metal", undefined, null, undefined, N); }
+  if (!dessus) { const y = plafond(LOGE[0], LOGE[2]); cy(L, [LOGE[0], y - 0.02, LOGE[2]], [0.66, 0.2, 0.66], COUL.laiton, "metal", undefined, null, undefined, N); cy(L, [LOGE[0], y - 0.14, LOGE[2]], [0.44, 0.12, 0.44], "#3A3E50", "metal", undefined, null, undefined, N); }
   // la petite, au-dessus de la porte, la seconde, et les ampoules basses que Maya caresse
   petite(L, PETITE, luxPetite(d, T), pl === "papi" ? 0.5 * Math.sin((T - e.c("papi")) * 6.2) * (1 - k01(T, e.eclaire - 0.1, e.eclaire + 0.1)) : 0);
   if (pl === "deuxieme" || pl === "question") { const v = pl === "question" ? 1 : k01(T, e.c("deuxieme") - 0.2, e.visse2); petite(L, [DEUX[0], DEUX[1] - 0.3 * (1 - v), DEUX[2] + 0.22 * (1 - v)], luxDeux(d, T), pl === "deuxieme" ? (T - e.allume2) * 5 * (T < e.allume2 ? 1 : 0) : 0); tube(L, [DEUX[0], 3.36, -16.18], [DEUX[0], 3.56, DEUX[2] - 0.14], 0.05, COUL.laiton, "metal"); tube(L, [DEUX[0], 3.56, DEUX[2] - 0.14], [DEUX[0], DEUX[1] - 0.08, DEUX[2] - 0.05], 0.05, COUL.laiton, "metal"); }

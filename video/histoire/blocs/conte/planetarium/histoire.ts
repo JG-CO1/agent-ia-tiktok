@@ -46,13 +46,13 @@ export const PT = surPlateau(1.75);
 // ------------------------------------------------------------------ La porte et la petite étoile
 export const ZP = -16.5;
 /** La petite étoile dorée, un peu décollée du ciel ; la seconde, le lendemain, à sa droite pour nous. */
-export const PETITE: V3 = [0, 3.78, -15.72], DEUX: V3 = [0.62, 3.86, -15.74];
+export const PETITE: V3 = [0, 3.78, -15.72], DEUX: V3 = [0.54, 3.8, -15.72];
 /** Boîte à pile, vissée au montant de la porte. */
 export const BOITE: V3 = [1.72, 1.95, -16.02];
 /** Planche entre deux escabeaux, devant la porte. */
 export const PLANCHE = { y: 1.75, z: -14.95, x0: -4.5, x1: 2.15, l: 0.95 };
 /** Ampoules du bas du ciel, à portée de main : Maya les touche l'une après l'autre. */
-export const RANGEE: V3[] = [[-3.35, 3.72, -15.62], [-2.62, 3.62, -15.68], [-1.86, 3.74, -15.7]];
+export const RANGEE: V3[] = [[-3.35, 3.54, -15.62], [-2.62, 3.46, -15.66], [-1.86, 3.56, -15.68]];
 
 // ------------------------------------------------------------------ Tailles
 export const EM = 0.8, EG = 0.86, EB = 0.56, EA = 0.76;

@@ -17,8 +17,7 @@ const B = (L: ListeO, M: M4 | null, p: V3, s: V3, c: string, k: Fam = "mat", r?:
 const PENTA: V3[] = (() => { const f = (1 + Math.sqrt(5)) / 2, P: V3[] = []; for (const a of [-1, 1]) for (const b of [-f, f]) P.push([0, a, b], [a, b, 0], [b, 0, a]); return P.map((q) => { const l = Math.hypot(...q); return [q[0] / l, q[1] / l, q[2] / l] as V3; }); })();
 /** Étoile de tissu cousue sur la face +z du ballon (rayon 0,3) : cinq branches couchées sur la sphère, points de couture blancs. */
 function etoile(L: ListeO, M: M4): void {
-  for (let i = 0; i < 5; i++) { const Q = tr(tr(M, [0, 0, 0], [0, 0, (i * 2 * PI) / 5]), [0, 0, 0], [-0.4, 0, 0]); pq(L, [0, 0, R + 0.012], [0.25, 0.25], texBranche(), { M: Q, alpha: true, rug: 0.9 }); B(L, Q, [0, -0.012, R - 0.003], [0.1, 0.13, 0.02], C.etoile, "tissu"); B(L, Q, [0, 0.055, R - 0.006], [0.045, 0.07, 0.02], C.etoile, "tissu"); }
-  sp(L, [0, 0, R * 0.5], [0.33, 0.33, 0.325], C.etoile, "tissu", undefined, M);
+  for (let i = 0; i < 5; i++) { const Q = tr(tr(M, [0, 0, 0], [0, 0, (i * 2 * PI) / 5]), [0, 0, 0], [-0.4, 0, 0]); pq(L, [0, 0, R + 0.012 + 0.0008 * i], [0.25, 0.25], texBranche(), { M: Q, alpha: true, rug: 0.9 }); }
 }
 /** Le ballon usé : blanc, pastilles orange, une couture sombre ; crevé, il s'étale. */
 export function ballonA(L: ListeO, b: Balle, e = 1): void {
@@ -84,7 +83,7 @@ export function plancheIci(L: ListeO, p: V3 = [-1.02, BUT.h + 0.52, BUT.z + 0.06
   for (const s of [-1, 1]) B(L, null, [p[0] + s * 0.8, p[1] - 0.4, p[2] - 0.04], [0.1, 0.9, 0.06], "#5E3A20", "bois");
 }
 /** Camion de déménagement vu de l'arrière, qui s'en va ; un bras à la fenêtre. `M` : sol, +z = l'avant. */
-export function camion(L: ListeO, M: M4, a: number, signe: number, T: number): void {
+export function camion(L: ListeO, M: M4, a: number, signe: number): void {
   const or = C.orange, cr = "#FFF4E0";
   bx(L, [0, 2.15, -0.6], [2.7, 3.2, 4.4], cr, "tole", undefined, M, undefined, "camion"); B(L, M, [0, 1.1, -0.6], [2.74, 0.5, 4.44], or, "tole"); B(L, M, [0, 0.62, 0.4], [2.3, 0.35, 6.4], "#3A3C44", "metal");
   pq(L, [0, 2.45, -2.815], [2.3, 2.0], texCamion(), { M, r: [0, PI, 0], rug: 0.5 });
@@ -92,10 +91,9 @@ export function camion(L: ListeO, M: M4, a: number, signe: number, T: number): v
   bx(L, [0, 1.6, 2.5], [2.3, 2.0, 1.6], or, "tole", undefined, M, undefined, "camion"); for (const s of [-1, 1]) { B(L, M, [s * 1.16, 2.05, 2.55], [0.05, 0.75, 1.0], "#20303E", "lisse"); B(L, M, [s * 1.45, 2.1, 3.2], [0.5, 0.42, 0.1], "#2A2C34", "lisse"); }
   for (const s of [-1, 1]) for (const z of [-1.9, 2.4]) { const W = tr(M, [s * 1.12, 0.5, z], [a, 0, 0]); cy(L, [0, 0, 0], [1.0, 0.36, 1.0], "#23242A", "mat", [0, 0, PI / 2], W, undefined, N); cy(L, [0, 0, 0], [0.5, 0.38, 0.5], "#C9CED6", "metal", [0, 0, PI / 2], W, undefined, N); for (let i = 0; i < 4; i++) B(L, W, [s * 0.19, 0.17 * Math.cos(i * 1.57), 0.17 * Math.sin(i * 1.57)], [0.04, 0.07, 0.07], "#4A4E58", "metal"); }
   // le bras du copain : manche orange vif, la main fait au revoir
-  const A = tr(M, [-1.12, 1.85, 2.5], [0, 0, -1.05 + 0.1 * signe]), F = tr(A, [0, 0.72, 0], [0, 0, -0.35 * 0 + 0.62 + 0.5 * signe]);
+  const A = tr(M, [-1.12, 1.95, 2.5], [0, 0, 1.0 - 0.1 * signe]), F = tr(A, [0, 0.72, 0], [0, 0, -0.75 - 0.5 * signe]);
   B(L, A, [0, 0.36, 0], [0.32, 0.78, 0.32], "#E8482E", "tissu"); B(L, F, [0, 0.3, 0], [0.29, 0.66, 0.29], "#E8482E", "tissu"); B(L, F, [0, 0.76, 0], [0.32, 0.3, 0.18], "#A8683E", "peau");
   for (let i = 0; i < 4; i++) B(L, F, [-0.115 + 0.077 * i, 1.0, 0], [0.066, 0.24, 0.1], "#A8683E", "peau", [0, 0, (1.5 - i) * 0.07]);
-  void T;
 }
 /** Main qui compte à la française : 1 = pouce, 2 = pouce et index, 3 = et le majeur. `M` : poignet, doigts vers −y local, paume vers −z. */
 export function compte(L: ListeO, M: M4, n: number, cote: 1 | -1, peau: string): void {

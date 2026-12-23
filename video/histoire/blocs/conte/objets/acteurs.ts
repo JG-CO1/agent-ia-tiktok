@@ -60,7 +60,7 @@ function cuisine(c: Ctx): ActeurM[] {
   }
   if (p === "s2p1") {
     // elle nous prend à témoin, la main devant la bouche, sans quitter le frigo des yeux
-    const P: V3 = [0.98, 0, 1.55], ry = -0.12, k = k01(T, 3.72, 3.95), mot = k01(T, 4.5, 4.72), co = fen(T, 3.0, 3.12, 3.5, 3.75);
+    const P: V3 = [0.64, 0, 1.55], ry = -0.08, k = k01(T, 3.72, 3.95), mot = k01(T, 4.5, 4.72), co = fen(T, 3.0, 3.12, 3.5, 3.75);
     const q = pieds(P, ry, { ...b, torse: 0.1 * mot, tete: [mel(0, 0.08, k) - 0.55 * co, 0.02 - 0.1 * co, 0.09 * h(T, 5) * mot], bd: [mel(-0.1, -1.35, k) + 0.14 * h(T, 9) * k, mel(0.1, 0.55, k), mel(-0.3, -1.05, k)], bg: [mel(-0.2, -1.72, mot), mel(0.08, -0.32, mot), mel(-0.4, -2.2, mot)] });
     return [nour(c, P, ry, q, F(co > 0.5 ? "grand" : mot > 0.5 ? "grand" : "normal", mot > 0.5 ? "haut" : "inquiet", "o", [co > 0.5 ? -0.8 : 0, 0], ["sueur"]), { fixe: true })];
   }
@@ -85,23 +85,23 @@ function dehors(c: Ctx): ActeurM[] {
 }
 
 // ------------------------------------------------------------------ 3. Le canapé
-export const NOUR4: V3 = [-0.12, 0, CANAPE1[2] + 0.36], NOUR4B: V3 = [-1.45, 0, 0.75];
+export const NOUR4: V3 = [-0.12, 0, CANAPE1[2] + 0.46], NOUR4B: V3 = [-1.32, 0, 0.75];
 function canape1(c: Ctx): ActeurM[] {
   const { T, e, p } = c;
   if (p === "s4p1" || p === "s4p2") {
     const pris = k01(T, e.c("s4p1") + 0.22, e.c("s4p1") + 0.42), res = p === "s4p2" ? k01(T, e.ressort, e.ressort + 0.12) : 0, saut = fen(T, e.ressort, e.ressort + 0.12, e.ressort + 0.22, e.ressort + 0.5), P: V3 = [NOUR4[0] - 0.5 * res, NOUR4[1] + 0.3 * saut, NOUR4[2] + 0.02 * res];
     const a = assisSur(T, HS, EN, 1), q: Pose = { ...a, torse: mel(-0.52, 0.1, pris) - 0.1 * saut, roulis: 0.14 * res, tete: [mel(0.1, 0, pris) + 0.7 * h(T, 6.2) * pris * (1 - res) * (p === "s4p1" ? 1 : 0.2) + 1.05 * res, mel(0.4, 0.28, pris) - 0.1 * res, 0.05 * h(T, 3)], bg: mixB([-0.55, -0.12, -1.15], [-0.5 - 1.9 * res, 0.08 + 0.3 * res, -0.7], pris), bd: mixB([-0.55, -0.12, -1.15], [-0.45 - 1.4 * res, 0.08 + 0.3 * res, -0.7], pris) };
-    return [nour(c, P, 0, q, pris < 0.5 ? F("bas", "plat", "langue", [0, 0.6], ["cernes"]) : res > 0.4 ? F("grand", "haut", "o", [0.8, 0.2], ["sueur"]) : F("grand", "inquiet", "pince", [0.6 * h(T, 6.2), 0.8], ["joues"]), { etat: { enLair: saut > 0.02, touche: ["canape"] } })];
+    return [nour(c, P, 0, q, pris < 0.5 ? F("bas", "plat", "langue", [0, 0.6], ["cernes"]) : res > 0.4 ? F("grand", "haut", "o", [0.8, 0.2], ["sueur"]) : F("grand", "inquiet", "pince", [0.6 * h(T, 6.2), 0.8], ["joues"]), { posture: "assis", etat: { enLair: res > 0 && T < e.ressort + 0.55, touche: ["canape"] } })];
   }
   // debout, au garde-à-vous, toute confuse : elle s'incline
   const k = k01(T, e.leve - 0.06, e.leve + 0.3), P = NOUR4B, cib = loc(CANAPE1, 0, [0, 1.2, -0.5]), ry = 0.62, inc = fen(T, e.leve + 0.78, e.leve + 0.98, e.leve + 1.14, e.leve + 1.34), b = respire(debout(T, 1), T, 1);
-  const q = pieds(P, ry, { ...b, torse: mel(-0.1, 0.06, k) + 0.3 * inc, tete: [...regarde(P, ry, EN, cib, 0.5)] as [number, number, number], bg: [-1.35, -0.5, -1.35], bd: [-1.35, -0.5, -1.35] }, 0.03 * inc); q.tete = [q.tete![0], q.tete![1] - 0.2 * inc, 0];
+  const q = pieds(P, ry, { ...b, torse: mel(-0.1, 0.06, k) + 0.3 * inc, tete: [...regarde(P, ry, EN, cib, 0.5)] as [number, number, number], bg: [-0.85, -0.5, -1.35], bd: [-0.85, -0.5, -1.35] }, 0.03 * inc); q.tete = [q.tete![0], q.tete![1] - 0.2 * inc, 0];
   return [nour(c, P, ry, q, F(inc > 0.5 ? "ferme" : "normal", "triste", "pince", [0.4, 0], ["joues", "sueur"]))];
 }
 const mixB = (a: Mb, b: Mb, k: number): Mb => [mel(a[0], b[0], k), mel(a[1] ?? 0, b[1] ?? 0, k), mel(a[2] ?? 0, b[2] ?? 0, k)];
 
 // ------------------------------------------------------------------ 4. L'interrogatoire ; 5. le concert
-export const H_TAB = 0.5, SCENE6: V3 = [0, 0, 0.55], NOUR6: V3 = [1.02, 0, 0.35];
+export const H_TAB = 0.5, SCENE6: V3 = [0, 0, 0.55], NOUR6: V3 = [0.95, 0, 0.35];
 function bain(c: Ctx): ActeurM[] {
   const { T, e, p } = c;
   if (p === "s6p1") {
@@ -121,7 +121,7 @@ function bain(c: Ctx): ActeurM[] {
   if (p === "s5p4") { const t = tr(null, P, [0, ry, 0], EN); const hq = k01(T, e.capuche - 0.05, e.capuche + 0.12), pos = k01(T, e.capuche + 0.62, e.capuche + 0.95); q = { ...q, torse: 0.08 + 0.12 * pos, tete: [tr0[0] * 0.8, 0.34 * pos, 0] }; q = saisir(P, ry, EN, q, { g: pt(t, [0.5, mel(2.05, 1.5, 1 - cap_), 0.1]) }, hq * (1 - pos)); q = saisir(P, ry, EN, q, { d: pt(t, [0.12, 1.3, 0.5]) }, pos); if (pos > 0) q = saisir(P, ry, EN, q, { g: pt(t, [0.05, 1.12, 0.52]) }, pos); }
   if (rec > 0) q = { ...q, bg: [mel(-0.8, -0.35, rec), 0.55 * rec, -0.4], bd: [mel(-0.8, -0.35, rec), 0.55 * rec, -0.4] };
   const f = p === "s5p1" ? F("grand", "inquiet", "pince", [-0.7, -0.2], ["sueur"]) : p === "s5p2" ? F("grand", rec > 0.5 ? "haut" : "inquiet", rec > 0.5 ? "force" : "pince", [-0.6, -0.4], ["sueur"]) : p === "s5p3" ? F("normal", "inquiet", "pince", [0.7, 0.1], ["sueur"]) : F(T > e.capuche + 0.9 ? "ferme" : "bas", "triste", "triste", [-0.4, 0.5]);
-  return [nour(c, P, ry, q, f, { capuche: cap_, fixe: p === "s5p2", etat: { touche: ["~tabouret"] } })];
+  return [nour(c, P, ry, q, f, { posture: "assis", capuche: cap_, fixe: p === "s5p2", etat: { touche: ["~tabouret"] } })];
 }
 
 // ------------------------------------------------------------------ 6. Le lit
@@ -150,24 +150,24 @@ function reunion(c: Ctx): ActeurM[] {
   }
   if (p === "s8p4") {
     // elle s'assoit… et se fige à dix centimètres du coussin
-    const k = k01(T, e.assied, e.fige - 0.1), g = T > e.fige ? 1 : 0, sorti = k01(T, e.saute, e.saute + 0.2), P = CNOUR, a = assisSur(T, HS * EC2, EN, 1), r = fris(T, g * 0.8), hau = 0.23 + 0.5 * (1 - k) ;
-    const q0 = plante(P, RC2, EN, { ...b, y: mel(-0.02, (a.y ?? 0) + 0.2, k), torse: mel(0.02, 0.34, k), tete: [mel(0, 0.62, g), mel(0.05, -0.32, g), 0], bg: [mel(-0.3, 0.35, k), 0.25 + 0.25 * g, mel(-0.3, -0.55, k)], bd: [mel(-0.3, 0.35, k), 0.25 + 0.25 * g, mel(-0.3, -0.55, k)] }); void hau;
-    const q: Pose = { ...q0, roulis: r, y: (q0.y ?? 0) + 0.12 * sorti };
-    return [nour(c, P, RC2, plante(P, RC2, EN, q), g ? F("grand", "haut", sorti > 0.5 ? "force" : "pince", [0.7, -0.3], ["sueur"]) : F("normal", "inquiet", "pince", [0.3, 0.2]), { fixe: true, etat: { touche: ["canape"] } })];
+    const k = k01(T, e.assied, e.fige - 0.1), g = T > e.fige ? 1 : 0, sorti = k01(T, e.saute, e.saute + 0.2), P = m3(loc(CANAPE2, RC2, [0.05, 0, 0.92]), CNOUR, k), a = assisSur(T, HS * EC2 + 0.17 + 0.07 * sorti, EN, 1), r = fris(T, g * 0.8);
+    // les pieds restent au sol, le bassin recule au-dessus du coussin… et n'y arrive jamais
+    const q0 = mixP(plante(P, RC2, EN, b), { ...a, torse: 0.3, bg: [-0.75, 0.02 + 0.06 * g, -1.0], bd: [-0.75, 0.02 + 0.06 * g, -1.0] }, k), q: Pose = { ...q0, roulis: r, tete: [mel(0, 0.62, g), mel(0.05, -0.32, g), 0] };
+    return [nour(c, P, RC2, q, g ? F("grand", "haut", sorti > 0.5 ? "force" : "pince", [0.7, -0.3], ["sueur"]) : F("normal", "inquiet", "pince", [0.3, 0.2]), { posture: "assis", fixe: true, etat: { enLair: true, glisse: true, touche: ["canape"] } })];
   }
   if (p === "s9p1" || p === "s9p2" || p === "s10p1") {
     // sur la chaise, toute petite
     const a = assisSur(T, 0.5, EN, 1), hon = p === "s9p2" ? k01(T, e.pieds - 0.2, e.pieds + 0.35) : 0, dit_ = p === "s10p1", l = regarde(CHAISE, RN9, EN, tf, 0.5), k = dit_ ? k01(T, e.c("s10p1") + 0.1, e.c("s10p1") + 0.5) : 0, g = dit_ ? k01(T, e.c("s10p1") + 1.0, e.c("s10p1") + 1.25) : 0;
     const q: Pose = { ...a, torse: 0.08 + 0.18 * hon, tete: dit_ ? [mel(0.15, -RN9 * 0.85, k), mel(0.35, 0.02, k), 0.05 * h(T, 3)] : [mel(l[0], 0.02, hon), mel(l[1], 0.5, hon), 0], bg: [mel(-0.85, -0.9, g), 0.02 + 0.4 * g, mel(-0.75, -1.15, g)], bd: [mel(-0.85, -0.9, g), 0.02 + 0.4 * g, mel(-0.75, -1.15, g)] };
-    return [nour(c, CHAISE, RN9, q, dit_ ? F("normal", g > 0.5 ? "haut" : "triste", "doux", [0, 0], ["joues"]) : hon > 0.5 ? F("bas", "triste", "triste", [0, 0.7], ["joues"]) : F("grand", "inquiet", "pince", [0.6, -0.5]), { etat: { touche: ["chaise"] } })];
+    return [nour(c, CHAISE, RN9, q, dit_ ? F("normal", g > 0.5 ? "haut" : "triste", "doux", [0, 0], ["joues"]) : hon > 0.5 ? F("bas", "triste", "triste", [0, 0.7], ["joues"]) : F("grand", "inquiet", "pince", [0.6, -0.5]), { posture: "assis", etat: { touche: ["chaise"] } })];
   }
   if (p === "s10p2") {
     const P = NOUR10B, ry = 0.5, k = k01(T, e.c("s10p2") + 0.05, e.c("s10p2") + 0.35), q = pieds(P, ry, { ...b, torse: 0.08, tete: [0.1, -0.26, 0.14 * k], bg: [-0.4, 0.2, -0.8], bd: [-0.9, -0.3, -1.6] });
-    return [nour(c, P, ry, saisir(P, ry, EN, q, { g: loc(FRIGO2, RF2, [-0.45, 1.62, 0.92]) }, k), F("joie", "doux", "doux", [0, -0.3], ["joues"]))];
+    return [nour(c, P, ry, saisir(P, ry, EN, q, { g: loc(FRIGO2, RF2, [-0.45, 1.62, 1.12]) }, k), F("joie", "doux", "doux", [0, -0.3], ["joues"]))];
   }
   if (p === "s10p3") {
     const a = assisSur(T, HS * EC2, EN, 1), t = tr(null, CNOUR, [0, RC2, 0], EN), pat = Math.abs(h(T, 9)), q: Pose = { ...a, torse: -0.16, tete: [0.25 * h(T, 2.4), 0.04, 0.16], bg: [-0.5, 0.5, -0.7], bd: [-0.5, 0.5, -0.7] };
-    return [nour(c, CNOUR, RC2, saisir(CNOUR, RC2, EN, q, { g: pt(t, [0.92, 0.72 + 0.1 * pat, 0.1]), d: pt(t, [-0.92, 0.72 + 0.1 * pat, 0.1]) }, 1), F("joie", "doux", "doux", [0, 0], ["joues"]), { etat: { touche: ["canape", "~assise"] } })];
+    return [nour(c, CNOUR, RC2, saisir(CNOUR, RC2, EN, q, { g: pt(t, [0.92, 0.72 + 0.1 * pat, 0.1]), d: pt(t, [-0.92, 0.72 + 0.1 * pat, 0.1]) }, 1), F("joie", "doux", "doux", [0, 0], ["joues"]), { posture: "assis", etat: { touche: ["canape", "~assise"] } })];
   }
   if (p === "s10p4") {
     const P = NOUR10D, ry = -0.12, t = tr(null, P, [0, ry, 0], EN), k = k01(T, e.micro - 0.12, e.micro + 0.15), q = pieds(P, ry, { ...b, torse: -0.04, tete: [mel(-0.28, -0.16, k), mel(0.02, 0.03, k), 0.1], bg: [-0.5, 0.35 + 0.1 * k, -1.2], bd: [-1.2, 0, -1.4] });
@@ -179,7 +179,7 @@ function reunion(c: Ctx): ActeurM[] {
     return [nour(c, P, ry, saisir(P, ry, EN, q, { d: pt(tr(null, P, [0, ry, 0], EN), [-0.12, 2.12, 0.62]) }, fen(T, e.goutte + 0.1, e.goutte + 0.3, e.goutte + 0.7, e.goutte + 0.95)), ec > 0.3 ? F("ferme", "haut", "pince") : k > 0.4 ? F("grand", "triste", "doux", [0.6, -0.6]) : F("normal", "inquiet", "pince", [0, -0.7]))];
   }
   if (p === "s11p3") {
-    const k = k01(T, e.craque + 0.12, e.craque + 0.9), P = m3(NOUR11, [-0.95, 0, 1.0], k), ry = 0.42, q = pieds(P, ry, { ...debout(T, 1), torse: -0.2 - 0.05 * h(T, 13), roulis: 0.08 * h(T, 7), tete: [0.35, -0.12, 0.1 * h(T, 9)], bg: [-2.5 + 0.3 * h(T, 14), 0.5, -0.5], bd: [-2.3 + 0.3 * h(T, 14, 2), 0.6, -0.5] }, 0.12);
+    const k = k01(T, e.craque + 0.02, e.craque + 0.7), P = m3([-0.62, 0, 1.0], [-1.0, 0, 1.05], k), ry = 0.42, q = pieds(P, ry, { ...debout(T, 1), torse: -0.2 - 0.05 * h(T, 13), roulis: 0.08 * h(T, 7), tete: [0.35, -0.12, 0.1 * h(T, 9)], bg: [-2.5 + 0.3 * h(T, 14), 0.5, -0.5], bd: [-2.3 + 0.3 * h(T, 14, 2), 0.6, -0.5] }, 0.12);
     return [nour(c, P, ry, q, F(h(T, 9) > 0.6 ? "ferme" : "grand", "haut", "force", [0.6, -0.4]), { etat: { glisse: true }, fixe: true })];
   }
   // le dernier yaourt : trempée, la cuillère sort de la poche… et reste en l'air

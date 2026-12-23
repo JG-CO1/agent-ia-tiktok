@@ -6,7 +6,7 @@ import { PI, alea, borne, fen, k01, mel, tr, type V3 } from "../fleurs/poses";
 import { chat } from "../sapin/objets";
 import { boutJeune, cibleArret } from "./acteurs";
 import { BANC, BUT, E, EP, FENTE, GANTS0, HM, LAMPE, balle, chaise, lampe, matChaise, seg, type Balle, type Donnees } from "./histoire";
-import { cartons } from "./lieux";
+import { PANNEAU, SCORE, cartons, panneau } from "./lieux";
 import { C, ballonA, camion, fauteuil, gant, oeilFente } from "./objets";
 import { texMarques, texPhoto, texScore } from "./toile";
 
@@ -15,13 +15,13 @@ const N = false as const;
 const RUES = ["rue", "rueNeige", "crete", "tout"];
 
 /** Le camion : il démarre et s'éloigne dans l'impasse. */
-export const camionP = (d: Donnees, T: number): { p: V3; ry: number; roue: number } => { const u = T - E(d).c.pote, x = 1.2 * u + 0.75 * u * u; return { p: [2.35 + 0.42 * x, 0, 13.0 + 0.86 * x], ry: 0.46, roue: x / 0.5 }; };
+export const camionP = (d: Donnees, T: number): { p: V3; ry: number; roue: number } => { const u = T - E(d).c.pote, x = 0.9 * u + 0.4 * u * u; return { p: [2.7 + 0.42 * x, 0, 13.6 + 0.86 * x], ry: 0.44, roue: x / 0.5 }; };
 // ------------------------------------------------------------------ Solides qui bougent
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), c = chaise(d, T);
   if (RUES.includes(ou)) lampadaire(L, LAMPE, PI / 2, lampe(d, T), 5.6);
   if (c && ou !== "photoNB" && ou !== "photoC") fauteuil(L, matChaise(c), c.roue);
-  if (s === "pote") { const q = camionP(d, T); camion(L, tr(null, q.p, [0, q.ry, 0]), q.roue, Math.sin(T * 8), T); cartons(L); }
+  if (s === "pote") { const q = camionP(d, T); camion(L, tr(null, q.p, [0, q.ry, 0]), q.roue, Math.sin(T * 8)); cartons(L); }
   return L;
 }
 
@@ -56,12 +56,13 @@ export function briques(L: ListeO, d: Donnees, T: number, cam: Cam): void {
     bx(L, [x, y, z], [b.s[0] * e, b.s[1], b.s[2] * (i % 2 ? 0.55 : 0.8)], b.c, "beton", pose ? [0, b.r[1] * 1.7, 0] : [b.r[0] * u, b.r[1] * u, b.r[2] * u], null, undefined, N);
   }
   const u = T - t0;
-  if (u < 0) { pq(L, [0, 2.8, EP + 0.02], [14, 5.6], texMarques(), { alpha: true, rug: 0.95 }); pq(L, [3.55, 4.05, EP + 0.03], [1.75, 1.1], texScore(), { alpha: true, rug: 0.95, r: [0, 0, 0.04] }); for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1, w = 0.2 + 0.2 * alea(i * 3.1); bx(L, [s * (4.2 + 2.8 * alea(i * 1.3)), 5.9 - 3.4 * alea(i * 2.7) ** 1.6, EP + 0.08], [w, w * 0.9, 0.09], nuance("#3E7A34", 0.7 + 0.6 * alea(i * 5.3)), "herbe", [0, 0, alea(i * 9) * 1.5], null, undefined, N); } return; }
+  if (u < 0) { pq(L, [0, 2.8, EP + 0.02], [14, 5.6], texMarques(), { alpha: true, rug: 0.95 }); panneau(L, tr(null, [PANNEAU[0], PANNEAU[1], EP + 0.1], [0, 0, -0.04])); pq(L, [SCORE[0], SCORE[1], EP + 0.03], [1.75, 1.1], texScore(), { alpha: true, rug: 0.95, r: [0, 0, 0.04] }); for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1, w = 0.2 + 0.2 * alea(i * 3.1); bx(L, [s * (4.2 + 2.8 * alea(i * 1.3)), 5.9 - 3.4 * alea(i * 2.7) ** 1.6, EP + 0.08], [w, w * 0.9, 0.09], nuance("#3E7A34", 0.7 + 0.6 * alea(i * 5.3)), "herbe", [0, 0, alea(i * 9) * 1.5], null, undefined, N); } return; }
+  { const w = ralenti(u - 0.1); panneau(L, tr(null, [PANNEAU[0] - 1.6 * w, Math.max(0.1, PANNEAU[1] + 4.6 * w - 5.5 * w * w), EP + 0.1 + 3.4 * w], [1.3 * w, 0.8 * w, -0.04 + 1.7 * w])); }
   // éclats de crépi, de lierre et de craie
   eclats(L, T, t0, [0.25, 2.6, 0.5], { n: 90, v: 7, dir: [0, 0.5, 0.9], c: ["#F2D8A8", "#C2684A", "#5E9A46", "#FFF6E0"], k: "mat", e: 0.2, temps: 0.42, plat: false });
   // poussière dorée : grosses bouffées qui s'ouvrent puis s'éclaircissent
   for (let i = 0; i < 30; i++) {
-    const q = borne((u - 0.02 * (i % 6)) / (1.25 + 0.6 * alea(i))), a = alea(i * 3) * 2 * PI, r = 0.7 + 3.6 * alea(i * 7), x = 0.25 + Math.cos(a) * r * (0.5 + 0.8 * q), y = Math.max(0.4, 2.3 + Math.sin(a) * r * (0.45 + 0.4 * q)), z = 0.4 + 2.6 * q * alea(i * 11), e = (1.2 + 3.0 * q) * (0.7 + 0.6 * alea(i * 13)), o = 0.62 * k01(u, 0, 0.1) * (1 - q) ** 1.3;
+    const q = borne((u - 0.02 * (i % 6)) / (1.25 + 0.6 * alea(i))), a = alea(i * 3) * 2 * PI, r = 0.7 + 3.6 * alea(i * 7), x = 0.25 + Math.cos(a) * r * (0.5 + 0.8 * q), y = Math.max(0.4, 2.3 + Math.sin(a) * r * (0.45 + 0.4 * q)), z = 0.4 + 2.6 * q * alea(i * 11), e = (1.2 + 3.0 * q) * (0.7 + 0.6 * alea(i * 13)), o = 0.85 * k01(u, 0, 0.1) * (1 - q) ** 1.2;
     if (o < 0.03) continue;
     L.p.push({ m: tr(null, [x, y, z], [0, Math.atan2(cam.pos[0] - x, cam.pos[2] - z), 0], [e, e, 1]), tex: texHaloChaud(), alpha: true, opac: Math.round(o * 20) / 20, brut: 0.95 });
   }
@@ -77,7 +78,7 @@ function balleArret(d: Donnees, T: number): Balle | null {
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), e = E(d), s = seg(d, T), b = s === "arrete" ? balleArret(d, T) : balle(d, T);
   if (b && !(s === "arrete" && T >= e.arret)) ballonA(L, b);
-  if (s === "affiche1") for (const c of [1, -1] as const) { const Q = tr(null, [0.1 + c * 1.15, 5.75, -0.75], [PI, 0, -c * 0.26]); gant(L, tr(Q, [0, 0, 0], undefined, 3.1), c, 0.9); bx(L, [0, 1.1, 0], [0.85, 2.0, 0.6], C.survetR, "tissu", undefined, Q, undefined, N); }
+  if (s === "affiche1") for (const c of [1, -1] as const) { const Q = tr(null, [-0.1 + c * 1.5, 5.75, -0.75], [PI, 0, -c * 0.26]); gant(L, tr(Q, [0, 0, 0], undefined, 3.1), c, 0.9); bx(L, [0, 1.1, 0], [0.85, 2.0, 0.6], C.survetR, "tissu", undefined, Q, undefined, N); }
   if (s === "affiche2") { bx(L, [FENTE[0], FENTE[1], EP + 0.02], [0.92, 0.4, 0.05], "#120E10", "mat", undefined, null, undefined, N); for (const c of [-1, 1]) bx(L, [FENTE[0] + 0.1 * c, FENTE[1] + 0.235 * c, EP + 0.04], [0.98, 0.09, 0.09], "#8E3E2A", "beton", [0, 0, 0.03], null, undefined, N); oeilFente(L, tr(null, [FENTE[0], FENTE[1], EP + 0.06], undefined, 1.75), 1, -0.6); }
   if (s === "crete") { // deux gants sortent de l'ombre ; ils viennent de renvoyer
     const k = k01(T, 0.05, 0.7), v = Math.sin(T * 9) * 0.05;

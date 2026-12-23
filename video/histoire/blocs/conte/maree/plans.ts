@@ -23,7 +23,7 @@ const m3 = (a: V3, b: V3, k: number) => mel3(a, b, k);
 
 export const PLANS_MAREE: PlanGen[] = [
   // 0 — la mer est à la porte ; Lila cache un coquillage derrière son dos
-  P("sonne", "La mer a sonné chez moi", 0, 0, (c) => { const z = 1 - Math.exp(-c.T / 0.32); return v(plus([mel(0.1, -0.35, z), mel(2.4, 2.0, z), mel(-4.6, -6.3, z)], secousse(c.T, 0.006 * (1 - z))), [mel(0.05, 0.02, z), mel(2.35, 1.95, z), mel(0.4, -0.4, z)], mel(50, 52, z), DEDANS, { sy: 0.45, flou: 0.002, focus: 5.4, texte: c.T < 0.92 ? 1 : 0 }); }),
+  P("sonne", "La mer a sonné chez moi", 0, 0, (c) => { const z = 1 - Math.exp(-c.T / 0.32); return v(plus([mel(0.1, -0.35, z), mel(2.4, 2.0, z), mel(-4.6, -6.3, z)], secousse(c.T, 0.006 * (1 - z))), [mel(0.05, 0.24, z), mel(2.35, 1.95, z), mel(0.4, -0.4, z)], mel(50, 52, z), DEDANS, { sy: 0.45, flou: 0.002, focus: 5.4, texte: c.T < 0.92 ? 1 : 0 }); }),
   // 1 — dehors : une goutte étirée comme un doigt sur la cloche
   P("doigt", "Une goutte sur la cloche", 0, 4, (c) => v([mel(-6.6, -5.9, lisse(c.p)), mel(2.2, 2.5, lisse(c.p)), mel(5.0, 4.4, lisse(c.p))], [-0.25, 2.3, 0.9], 46, JOUR, { sy: 0.42, flou: 0.003 })),
   // 2 — elle voulait son coquillage : elle se penche d'un côté, Lila se tourne de l'autre
@@ -45,7 +45,7 @@ export const PLANS_MAREE: PlanGen[] = [
   // 10 — la mer fait la queue
   P("queue", "Elle fait la queue", 3, 8, (c) => v([mel(-5.6, -5.2, lisse(c.p)), mel(2.2, 2.3, lisse(c.p)), mel(7.0, 6.7, lisse(c.p))], [1.0, 1.95, 0.95], 50, PAIN, { sy: 0.44, flou: 0.0022 })),
   // 11 — un client regarde le poisson, le poisson regarde le client
-  P("monde", "Le client et le poisson", 3, 15, (c) => v([mel(0.7, 0.9, lisse(c.p)), 2.35, mel(6.4, 6.0, lisse(c.p))], [1.28, 2.25, 0.95], 44, PAIN, { sy: 0.4, flou: 0.004 })),
+  P("monde", "Le client et le poisson", 3, 15, (c) => v([mel(0.7, 0.9, lisse(c.p)), 2.35, mel(6.4, 6.0, lisse(c.p))], [1.32, 2.2, 0.95], 44, PAIN, { sy: 0.4, flou: 0.004 })),
   // 12 — moi j'avais pris un coquillage
   P("pris", "J'avais pris un coquillage", 4, 0, (c) => v([mel(-0.5, -0.1, lisse(c.p)), mel(1.95, 2.0, lisse(c.p)), mel(-6.4, -6.0, lisse(c.p))], [0.12, 1.85, -1.0], 48, DEDANS, { sy: 0.45, flou: 0.0024, focus: 4.4 })),
   // 13 — ma mamie au téléphone
@@ -57,13 +57,13 @@ export const PLANS_MAREE: PlanGen[] = [
   // 16 — tiens. pardon.
   P("rends", "Tiens. Pardon.", 5, 0, (c) => v([mel(-0.9, -0.3, lisse(c.p)), mel(2.0, 1.95, lisse(c.p)), mel(11.4, 10.6, lisse(c.p))], [0.12, 1.95, 1.75], 40, JOUR, { sy: 0.45, flou: 0.003 })),
   // 17 — mais elle part pas
-  P("part", "Elle part pas", 5, 5, (c) => v([mel(-4.0, -3.5, lisse(c.p)), mel(2.1, 2.0, lisse(c.p)), mel(8.0, 7.5, lisse(c.p))], [0.12, 1.95, 1.75], 46, JOUR, { sy: 0.45, flou: 0.0024 })),
+  P("part", "Elle part pas", 5, 5, (c) => v([mel(-4.0, -3.5, lisse(c.p)), mel(2.1, 2.0, lisse(c.p)), mel(8.0, 7.5, lisse(c.p))], [-0.12, 1.95, 1.75], 46, JOUR, { sy: 0.45, flou: 0.0024 })),
   // 18 — elle goutte (large, le malaise)
   P("goutte", "Elle goutte", 5, 11, (c) => v([0.35, 1.75, mel(13.6, 13.0, lisse(c.p))], [0.12, 1.75, 1.75], 42, JOUR, { sy: 0.46, flou: 0.002 })),
   // 19 — la bouteille
   P("bouteille", "Elle m'tend une bouteille", 6, 0, (c) => v([mel(-6.4, -5.8, lisse(c.p)), mel(2.5, 2.35, lisse(c.p)), mel(3.6, 3.3, lisse(c.p))], [0.35, 2.0, 1.75], 42, JOUR, { sy: 0.44, flou: 0.003 })),
   // 20 — la lettre
-  P("ecriture", "C'est mon écriture", 6, 9, (c) => v(devantLila([mel(0.1, 0.02, lisse(c.p)), mel(2.75, 2.6, lisse(c.p)), mel(0.94, 0.96, lisse(c.p))]), devantLila([0, 1.2, 1.04]), 56, JOUR, { gros: true, sy: 0.42, flou: 0.003 })),
+  P("ecriture", "C'est mon écriture", 6, 9, (c) => v(devantLila([mel(0.05, 0.0, lisse(c.p)), mel(2.78, 2.62, lisse(c.p)), mel(0.68, 0.7, lisse(c.p))]), devantLila([0, 1.2, 1.1]), 54, JOUR, { gros: true, sy: 0.42, flou: 0.003 })),
   // 21 — de quand j'avais six ans
   P("sixans", "J'avais six ans", 6, 12, (c) => v([mel(2.4, 1.9, lisse(c.p)), mel(1.75, 1.8, lisse(c.p)), mel(7.3, 6.7, lisse(c.p))], [-0.85, 1.6, 1.8], 40, JOUR, { sy: 0.42, flou: 0.0035 })),
   // 22 — la jetée : l'immensité

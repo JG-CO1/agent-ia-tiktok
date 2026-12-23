@@ -54,9 +54,9 @@ export function sonsObjets(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   J("clayette", q("s2p1") + 0.5, 0.2); J("glacons-1", t(d, 1, 4) + 0.2, 0.2); J("tape-pied", t(d, 1, 4) + 0.5, 0.18);
   J("ouvre", e.ouvre, 0.34); J("grince-2", e.ouvre + 0.05, 0.2); J("clayette", t(d, 1, 9), 0.18); J("glacons-2", q("s2p3") + 0.02, 0.16); J("citron", e.tourne - 0.02, 0.36); J("sting", t(d, 1, 15) + 0.35, 0.22, { duree: 0.7 });
   // ---------------------------------------------------------------- 3 En ville, les objets parlent
-  pas(J_RUE(d), q("s3p1"), q("s3p3")).forEach((x, k) => J(`pas-${1 + (k % 2)}`, x - 0.01, 0.2));
+  pas(J_RUE(d)).filter((x) => x > q("s3p1") && x < q("s3p3")).forEach((x, k) => J(`pas-${1 + (k % 2)}`, x - 0.01, 0.2));
   J("metal", e.cancan - 0.05, 0.24); J("chuchote", e.cancan + 0.25, 0.32); J("chuchote", e.cancan + 1.1, 0.2, { duree: 0.7 }); J("fige", q("s3p3") - 0.35, 0.3);
-  J("yeux", q("s3p3") + 0.12, 0.28); pas(J_COULOIR(d), q("s3p3"), q("s4p1")).forEach((x, k) => J(`chausson-${1 + (k % 2)}`, x - 0.01, 0.24)); J("choc", t(d, 2, 17) + 0.05, 0.26); J("chuchote", q("s4p1") - 0.75, 0.16, { duree: 0.6 });
+  J("yeux", q("s3p3") + 0.12, 0.28); pas(J_COULOIR(d)).filter((x) => x > q("s3p3") && x < q("s4p1")).forEach((x, k) => J(`chausson-${1 + (k % 2)}`, x - 0.01, 0.24)); J("choc", t(d, 2, 17) + 0.05, 0.26); J("chuchote", q("s4p1") - 0.75, 0.16, { duree: 0.6 });
   // ---------------------------------------------------------------- 4 Le canapé
   J("affaisse", q("s4p1") + 0.02, 0.36); J("hoquet", q("s4p1") + 0.5, 0.18); J("grince-3", q("s4p2") - 0.3, 0.18); J("ressort", e.ressort, 0.4, { duck: 0.4 }); J("miettes", e.ressort + 0.1, 0.32);
   J("affaisse", e.leve, 0.18, { duree: 0.5 }); J("pouf", e.pouf, 0.36); J("miettes", e.pouf + 0.2, 0.26);
@@ -74,7 +74,7 @@ export function sonsObjets(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   // ---------------------------------------------------------------- 9 Douze ans qu'on bosse
   J("glacons-1", t(d, 8, 0), 0.18); J("goutte", t(d, 8, 5), 0.18); J("tremble", t(d, 8, 7) + 0.05, 0.16); J("grince-1", t(d, 8, 9) - 0.15, 0.18); J("tictac", t(d, 8, 11) + 0.45, 0.24); J("chausson-1", e.pieds, 0.2); J("bouilloire", t(d, 8, 11) + 0.6, 0.12);
   // ---------------------------------------------------------------- 10 Merci
-  J("chaise", q("s10p2") - 0.35, 0.24); J("tapote", e.m1 - 0.02, 0.28); J("coeur", e.m1 + 0.3, 0.26); J("tapote", e.m2 - 0.02, 0.26); J("affaisse", e.m2 + 0.15, 0.2); J("coeur", e.m2 + 0.35, 0.22); J("poils", e.m3 + 0.1, 0.24); J("larsen", e.micro + 0.3, 0.12); J("public", e.micro + 0.5, 0.2); J("fond", e.micro + 0.65, 0.26);
+  J("grince-2", q("s10p1") + 0.3, 0.14); J("capuche", q("s10p1") + 1.0, 0.16);  J("chaise", q("s10p2") - 0.35, 0.24); J("tapote", e.m1 - 0.02, 0.28); J("coeur", e.m1 + 0.3, 0.26); J("tapote", e.m2 - 0.02, 0.26); J("affaisse", e.m2 + 0.15, 0.2); J("coeur", e.m2 + 0.35, 0.22); J("poils", e.m3 + 0.1, 0.24); J("larsen", e.micro + 0.3, 0.12); J("public", e.micro + 0.5, 0.2); J("fond", e.micro + 0.65, 0.26);
   // ---------------------------------------------------------------- 11 C'est l'dégivrage !
   J("goutte", e.goutte, 0.36, { duck: 0.35 }); J("filet", e.pleure + 0.3, 0.24); J("renifle", e.pleure + 0.75, 0.24); J("tremble", e.nie - 0.05, 0.34); J("montee", e.craque - 0.26 - duree("montee"), 0.3, { duck: 0.35 });
   J("craque", e.craque - 0.01, 0.6, { duck: 0.15 }); J("cascade", e.craque + 0.12, 0.42, { duck: 0.4 }); J("grele", e.craque + 0.25, 0.3); J("pois", e.craque + 0.5, 0.26); J("parapluie", e.craque + 0.75, 0.28); J("glacons-2", e.craque + 1.2, 0.2);

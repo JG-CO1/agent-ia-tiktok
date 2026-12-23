@@ -75,7 +75,7 @@ function note(L: ListeO, p: V3, e: number, c: string, k: number): void { if (k <
 /** La station réveillée : néons en cascade, ampoules, horloge qui repart, poussière d'or. */
 function fete(L: ListeO, d: Donnees, T: number, c: V3, s: Plan): void {
   const e = E(d), vx = vague(d, T), u = eveil(d, T);
-  NEONS.forEach((x, i) => { const a = (vx - x) / 17, on = a < 0 ? 0 : a > 0.32 ? 1 : (Math.floor(a * 30) + i) % 3 === 0 ? 0.25 : 1; neon(L, x, s === "question" ? on * 0.35 : on); if (a > 0 && a < 0.5) halo(L, [x, 5.4, 5.7], c, 2.2, 0.5 * (1 - a / 0.5), "255,240,205"); });
+  NEONS.forEach((x, i) => { const a = (vx - x) / 17, on = a < 0 ? 0 : a > 0.32 ? 1 : (Math.floor(a * 30) + i) % 3 === 0 ? 0.25 : 1; neon(L, x, s === "question" ? on * 0.35 : s === "reveil" ? on * 0.65 : on); if (a > 0 && a < 0.5) halo(L, [x, 5.4, 5.7], c, 2.2, 0.5 * (1 - a / 0.5), "255,240,205"); });
   guirlandes(L, T, vx);
   const mn = s === "reveil" ? HORLOGE_0 + 260 * lisse(borne((T - e.reveil - 0.55) / 2.0)) : HORLOGE_0 + 260 + Math.floor(T - e.reveil) * 1.0; aiguilles(L, mn);
   if (s === "reveil") { // l'or s'envole avec la vague

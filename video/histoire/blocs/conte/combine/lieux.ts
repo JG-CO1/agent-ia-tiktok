@@ -1,7 +1,7 @@
 /** « Règle n°26 » (combine) — les lieux : la cuisine de papa, les vignettes, la rue pleine de fils, l'entrée, les deux cuisines. Hiver clair, neige sur les toits. PUR. */
 import { arbre, banc, cadre, chaise, commode, fenetre, lampadaire, lit as litM, maison, mur, nuance, radiateur, repere, sol, suspension, table, tasse } from "../atelier/decors";
 import { bx, cy, liste, pq, sp, tube, type Fam, type ListeO } from "../atelier/dessin";
-import { texHalo } from "../atelier/toile";
+import { texHaloChaud } from "../atelier/toile";
 import { PI, alea, tr, type M4, type V3 } from "../fleurs/poses";
 import { COULS, CUIS, REGLE_P, RUE } from "./histoire";
 import { socle } from "./objets";
@@ -71,7 +71,7 @@ export function douche(): ListeO {
 }
 export function repas(): ListeO {
   const L = liste(); piece(L, "#F0C878", "platre", "#B87A48", "parquet", "#C08A52");
-  table(L, repere([0, 0, 0.42]), [2.3, 1.18, 1.0], "#C8864A"); chaise(L, repere([0, 0, -0.92]), 0.46, "#8A5630"); fenetre(L, [-1.9, 3.1, -1.82], 0, 1.3, 1.6, { dehors: "#CFE8FA", lum: 0.95, rideau: "#D8443A" }); commode(L, repere([2.2, 0, -1.4]), [1.3, 1.4, 0.8], "#8A5630"); cadre(L, [0.75, 3.75, -1.83], 0, [0.8, 0.7], texCalendrier("11"), "#8A5630");
+  table(L, repere([0, 0, 0.42]), [2.3, 1.18, 1.0], "#C8864A"); chaise(L, repere([0, 0, -0.7]), 0.46, "#8A5630"); fenetre(L, [-1.9, 3.1, -1.82], 0, 1.3, 1.6, { dehors: "#CFE8FA", lum: 0.95, rideau: "#D8443A" }); commode(L, repere([2.2, 0, -1.4]), [1.3, 1.4, 0.8], "#8A5630"); cadre(L, [0.75, 3.75, -1.83], 0, [0.8, 0.7], texCalendrier("11"), "#8A5630");
   tasse(L, [2.0, 1.4, -1.3], "#2F7FE0"); cy(L, [2.5, 1.68, -1.35], [0.3, 0.56, 0.3], "#5AA0A8", "beton", undefined, null, undefined, F); for (let i = 0; i < 3; i++) sp(L, [2.4 + 0.12 * i, 2.1 + 0.06 * (i % 2), -1.35], [0.2, 0.2, 0.2], ["#F06AA8", "#FF8A2A", "#F4F0E6"][i], "laine");
   return L;
 }
@@ -101,7 +101,7 @@ export function rue(nuit = false, chez = true): ListeO {
   sol(L, 0, -20, 11.4, 76, "#B8AFA6", "pave"); for (const s of [-1, 1]) { bx(L, [s * 4.65, 0.006, -20], [1.9, 0.02, 76], "#D6D0C8", "pierre", undefined, null, undefined, F); bx(L, [s * 3.68, 0.012, -20], [0.14, 0.03, 76], "#8E8880", "pierre", undefined, null, undefined, F); for (let i = 0; i < 26; i++) sp(L, [s * (5.15 + 0.3 * alea(i * 3 + s)), 0, 14 - i * 2.8], [1.1 + 0.9 * alea(i), 0.34 + 0.4 * alea(i * 7), 2.6], i % 3 ? NG : "#FFFFFF", "neige"); }
   for (const q of MAISONS) { if (q.x > 0 && q.z === BOUL_Z) continue; const M = repere([q.x, 0, q.z], q.x < 0 ? PI / 2 : -PI / 2); maison(L, M, { l: q.l, h: q.h, p: 6, c: q.c, toit: q.toit, volets: q.v, porte: q.x > 0 && q.z === CHEZ_PAPA[2] ? "#2F8E8A" : nuance(q.v, 0.8), lum: (i) => (nuit ? alea(q.g * 7 + i) : 0) }); neigeToit(L, M, q.l, q.h, 6); for (let i = 0; i < 9; i++) cy(L, [-q.l / 2 + 0.5 + i * 0.78, q.h - 0.16 - 0.12 * alea(i + q.g), 0.36], [0.06, 0.24 + 0.24 * alea(i * 3 + q.g), 0.06], "#EAF6FF", "verre", undefined, M, undefined, F); }
   if (chez) boulangerie(L);
-  for (const [x, z] of [[-3.75, 5], [3.75, -1.5], [-3.75, -9.4], [3.75, -17], [-3.75, -25], [3.75, -33]]) { lampadaire(L, [x, 0, z], x < 0 ? PI / 2 : -PI / 2, nuit ? 1 : 0.5, 5.4); sp(L, [x, 5.55, z], [0.5, 0.22, 0.5], NG, "neige"); if (nuit) L.p.push({ m: tr(null, [x * 0.76, 0.05, z], [-PI / 2, 0, 0], [7, 7, 1]), tex: texHalo("#FFD890"), alpha: true, additif: true, opac: 0.5, brut: 1 }); }
+  for (const [x, z] of [[-3.75, 5], [3.75, -1.5], [-3.75, -9.4], [3.75, -17], [-3.75, -25], [3.75, -33]]) { lampadaire(L, [x, 0, z], x < 0 ? PI / 2 : -PI / 2, nuit ? 1 : 0.5, 5.4); sp(L, [x, 5.55, z], [0.5, 0.22, 0.5], NG, "neige"); if (nuit) L.p.push({ m: tr(null, [x * 0.76, 0.05, z], [-PI / 2, 0, 0], [7, 7, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: 0.5, brut: 1 }); }
   for (const [x, z, g] of [[4.3, 5.4, 1], [-4.3, -16.6, 2], [4.3, -25, 3], [-4.3, -33, 4]]) { arbre(L, [x, 0, z], 5.4, 0, { nu: true, g, tronc: "#6A5040" }); for (let i = 0; i < 6; i++) sp(L, [x + 0.7 * Math.sin(i * 2.1 + g), 2.7 + 0.42 * i, z + 0.7 * Math.cos(i * 2.1 + g)], [0.7, 0.3, 0.7], "#FFFFFF", "neige"); }
   banc(L, repere([-4.75, 0, -5.6], PI / 2), 2.2, "#A86A3E"); bx(L, [-4.8, 0.52, -5.2], [0.7, 0.14, 0.9], NG, "neige", undefined, null, undefined, F);
   // le bout de la rue : clocher, colline, sapins

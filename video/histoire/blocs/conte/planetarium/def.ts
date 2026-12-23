@@ -22,7 +22,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (m > 0 || pl === "gamin") { const on = k01(T, e.sien, e.sien + 0.15), g = GAMIN.p; L.push({ p: [g[0] - 0.55, 2.0, g[2] + 1.05], c: BLANC, i: 6 * on, dd: 6 }); }
     if (m > 0.02) { L.push({ p: [PN[0] + 1.7, HP - 0.9, PN[2] - 1.9], c: BLANC, i: 15 * m, dd: 9 }, { p: [PN[0] - 2.6, HP - 1.5, PN[2] - 1.4], c: "#BFD4FF", i: 12 * m, dd: 9 }, { p: pol(6.5, 200, 4.5), c: BLANC, i: 60 * m, dd: 16 }, { p: pol(8, 40, 5), c: BLANC, i: 60 * m, dd: 16 }); }
     if (PERCHE.includes(pl)) L.push({ p: [PN[0] + 2.6, HP + 2.7, PN[2] - 0.6], c: BLEU, i: 7, dd: 8 }, { p: [PN[0] - 1.6, HP + 2.6, PN[2] + 2.2], c: "#7FA0FF", i: 9, dd: 8 });
-    if (pl === "entendue" || pl === "morte") { const q = pol(5.9, 158); L.push({ p: [q[0], 2.7, q[2]], c: BLEU, i: 6, dd: 7 }); }
+    if (pl === "entendue" || pl === "morte") { const q = pl === "morte" ? ([-1.0, 0, -12.6] as V3) : pol(5.9, 158); L.push({ p: [q[0], 2.7, q[2]], c: BLEU, i: 6, dd: 7 }); }
     if (pl === "morte") L.push({ p: [PETITE[0], PETITE[1] - 0.1, PETITE[2] + 0.9], c: "#FFB850", i: 9 * luxPetite(d, T), dd: 8 });
     const f = mel(0.62, 1.05, m);
     return { ...n, ciel: CIEL_NOIR, envI: mel(0.24, 0.5, m), hemi: [mel(0, 1, m) > 0.5 ? "#8FA8F4" : "#7391F0", m > 0.3 ? "#C4D6FF" : "#28305F", f + 0.5 * (1 - clac)], soleil: { dir: [-0.55, 0.75, 0.75], c: "#8FACFF", i: 0.75, ombre: 0.55, zone: 14 }, appoint: [m > 0.3 ? "#E4EEFF" : "#A9C0FF", mel(0.12, 0.2, m)], lampes: L };

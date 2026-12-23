@@ -17,7 +17,7 @@ export const DECOUPE = [
   ["s3p1", 2, 0], ["s3p2", 2, 7], ["s3p3", 2, 11],
   ["s4p1", 3, 0], ["s4p2", 3, 6], ["s4p3", 3, 10],
   ["s5p1", 4, 0], ["s5p2", 4, 6], ["s5p3", 4, 14], ["s5p4", 4, 17],
-  ["s6p1", 5, 0], ["s6p2", 5, 2],
+  ["s6p1", 5, 0], ["s6p2", 5, 3],
   ["s7p1", 6, 0], ["s7p2", 6, 4],
   ["s8p1", 7, 0], ["s8p2", 7, 3], ["s8p3", 7, 10], ["s8p4", 7, 12],
   ["s9p1", 8, 0], ["s9p2", 8, 8],
@@ -77,7 +77,7 @@ export const EN = 0.82;
 export const FRIGO1: V3 = [-0.72, 0, -0.75], RF1 = 0.35;
 /** Rue et couloir : elle marche vers nous. */
 export const J_RUE = (d: Donnees): Trajet => trajet([[0.05, -5.8], [0.0, -0.5]], E(d).c("s3p1") - 0.6, 1.3, { ryFin: 0 });
-export const J_COULOIR = (d: Donnees): Trajet => trajet([[-0.62, -5.5], [-0.5, -0.6]], E(d).c("s3p3") - 0.5, 1.7, { ryFin: 0 });
+export const J_COULOIR = (d: Donnees): Trajet => trajet([[-0.5, -5.5], [-0.42, -0.6]], E(d).c("s3p3") - 0.5, 1.7, { ryFin: 0 });
 /** Salon de jour. */
 export const CANAPE1: V3 = [0, 0, -0.9], HS = 0.5;
 /** Salle de bains : la machine au fond, le panier à linge (la chaussette), le tabouret (Nour). */

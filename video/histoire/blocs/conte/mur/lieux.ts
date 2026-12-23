@@ -46,12 +46,15 @@ function pan(L: ListeO, x0: number, x1: number, neige = false): void {
   const m = Math.round((x1 - x0) / 0.9), q = (x1 - x0) / m;
   for (let i = 0; i < m; i++) { const x = x0 + q * (i + 0.5); bx(L, [x, HM - 0.04, 0], [q - 0.03, 0.2, EP * 2 + 0.22], nuance("#C9B9A2", 0.92 + 0.16 * alea(i * 3)), "pierre", [0, 0, 0.012 * (alea(i) - 0.5)], null, undefined, "mur"); if (neige) sp(L, [x, HM + 0.1, 0], [q * 1.25, 0.34, EP * 2 + 0.34], "#FFFFFF", "neige"); }
 }
+/** Le panneau du mur et la marque à la craie : au-dessus du but dessiné, lisibles dans tous les plans du mur. */
+export const PANNEAU: V3 = [-1.3, 4.42, 0], SCORE: V3 = [1.35, 4.4, 0];
+export function panneau(L: ListeO, M: M4): void { bx(L, [0, 0, 0], [2.0, 1.34, 0.07], "#D8D4CA", "tole", undefined, M, undefined, N); pq(L, [0, 0, 0.042], [1.92, 1.28], texInterdit(), { M, rug: 0.5 }); }
 function murRue(L: ListeO, neige = false): void {
   pan(L, -10, 10, neige);
   for (const [x, y, l, h] of LEZARDE) { B(L, [x, y, EP + 0.03], [l, h, 0.06], "#DCC6A2", "platre"); for (let i = 0; i < 7; i++) B(L, [x + (alea(i + x) - 0.5) * l, y + (i % 2 ? 0.5 : -0.5) * h, EP + 0.03], [0.4 + 0.4 * alea(i), 0.26, 0.055], "#DCC6A2", "platre", [0, 0, 0.5 * (alea(i * 3) - 0.5)]); }
   pq(L, [0, 2.8, EP + 0.075], [14, 5.6], texMarques(), { alpha: true, rug: 0.95 });
-  pq(L, [3.55, 4.05, EP + 0.085], [1.75, 1.1], texScore(), { alpha: true, rug: 0.95, r: [0, 0, 0.04] });
-  B(L, [-3.75, 4.3, EP + 0.1], [2.0, 1.34, 0.07], "#D8D4CA", "tole", [0, 0, -0.04]); pq(L, [-3.75, 4.3, EP + 0.142], [1.92, 1.28], texInterdit(), { rug: 0.5, r: [0, 0, -0.04] });
+  pq(L, [SCORE[0], SCORE[1], EP + 0.085], [1.75, 1.1], texScore(), { alpha: true, rug: 0.95, r: [0, 0, 0.04] });
+  panneau(L, tr(null, [PANNEAU[0], PANNEAU[1], EP + 0.1], [0, 0, -0.04]));
   lierre(L, 6.2, 10, HM - 0.1, 150, EP + 0.09, 3, neige); lierre(L, -10, -7.4, HM - 0.1, 90, EP + 0.09, 8, neige); lierre(L, 3.6, 7, HM, 46, EP + 0.1, 21, neige);
   // la fente entre deux briques
   B(L, [FENTE[0], FENTE[1], EP + 0.005], [0.62, 0.3, 0.05], "#5E2E22", "mat"); B(L, [FENTE[0], FENTE[1], EP + 0.02], [0.5, 0.22, 0.05], "#0A080A", "sans");

@@ -51,7 +51,7 @@ export function foule(L: ListeO, d: Donnees, T: number): void { for (const s of 
 /** Place d'un personnage assis dans un fauteuil incliné. */
 export const assisA = (s: Siege, T: number, ech: number, torse = INCL * 0.86, bras?: { bg?: Mb; bd?: Mb }): Pose => ({ ...assisSur(T, HS + 0.02, ech, s.i, bras), torse });
 export const placeA = (s: Siege, ech: number, av = 0.02): V3 => [s.p[0] + Math.sin(s.ry) * (av + 0.14 * (ech - 0.8)), 0, s.p[2] + Math.cos(s.ry) * (av + 0.14 * (ech - 0.8))];
-const LEVE: Mb = [-2.72, 0.04, -0.16];
+const LEVE: Mb = [-2.72, -0.04, -0.16];
 /** Le public proche : de vrais personnages. */
 export function publicProche(d: Donnees, T: number, sauf: number[] = []): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), R: ActeurM[] = [];
@@ -62,7 +62,7 @@ export function publicProche(d: Donnees, T: number, sauf: number[] = []): Acteur
     // le petit garçon regarde Maya, puis nous montre sa lumière ; à la fin il lui fait coucou, téléphone à la main
     const coucou = gosse && pl === "tousLa" ? k01(T, e.coucou - 0.5, e.coucou - 0.1) : 0, vers = gosse && pl === "gamin" ? 1 - k01(T, e.sien - 0.05, e.sien + 0.5) : 0;
     const lac = 0.5 * (alea(s.i * 5) - 0.5) * (1 - pr) + pr * (1 - lv) * 0.6 * Math.sin(T * (1.2 + alea(s.i)) + s.i * 2) + (gosse ? 0 : lv * 0.24 * (alea(s.i * 11) - 0.5)) + vers * 0.7;
-    const leve = mixM(LEVE, [-2.5 + 0.12 * Math.sin(T * 9), 0.32 + 0.28 * Math.sin(T * 9), -0.2], coucou), dr = s.i % 2 === 0 || gosse, B: Mb = mixM([-0.75, 0.06, -0.55], leve, lv), A: Mb = [-0.75, 0.06, -0.55];
+    const leve = mixM(LEVE, [-2.5 + 0.12 * Math.sin(T * 9), 0.32 + 0.28 * Math.sin(T * 9), -0.2], coucou), dr = s.i % 2 === 0 || gosse, B: Mb = mixM([-0.75, -0.1, -0.55], leve, lv), A: Mb = [-0.75, -0.1, -0.55];
     const pose = { ...assisA(s, T, ech, mel(INCL * 0.86, gosse ? -0.1 : -0.16, Math.max(pr, coucou)) + vie * 0.3, dr ? { bd: B, bg: A } : { bg: B, bd: A }), tete: [lac, mel(-0.16, -0.36, lv) + 0.24 * pr * (1 - lv) + vie, 0.04 * Math.sin(s.i)] as V3 };
     const tq = (T * 0.33 + alea(s.i * 9)) % 1 < 0.03;
     const f: Face = tq ? F("ferme", "doux", "doux") : coucou > 0.4 ? F("joie", "haut", "rire", [0, 0], ["joues"]) : lv > 0.5 ? F(gosse || alea(s.i * 3) > 0.4 ? "haut" : "normal", "haut", "sourire", [0, -0.3], ["joues"]) : pr > 0.4 ? F("grand", "inquiet", alea(s.i * 3) > 0.5 ? "o" : "triste", [Math.sin(T * 2 + s.i) * 0.6, 0]) : F("haut", "haut", alea(s.i * 3) > 0.45 ? "o" : "sourire", [0, -0.5], ["joues"]);

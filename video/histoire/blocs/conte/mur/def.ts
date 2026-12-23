@@ -34,11 +34,11 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (s === "affiche2") L.push({ p: [1.0, 2.6, 2.6], c: "#FFD6A4", i: 10, dd: 7 });
     if (s === "normal") L.push({ p: [1.6, 2.6, 3.0], c: "#FFD6A4", i: 7, dd: 7 });
     if (s === "trois" || s === "rien") L.push({ p: [-1.7, 3.4, 10.2], c: "#FFD9A8", i: 8 * (0.45 + 0.55 * on), dd: 8 });
-    return { ...S, ciel: ciel(S, n > 0.5 ? "#1E2A62" : "#34408A", n > 0.5 ? "#5A5AA4" : "#A8709E", n > 0.5 ? "#D88A86" : "#FFAE7A", [-0.85, 0.14, 0.3], "#FF9A60", { nuages: 0.5, halo: 0.35 }), envI: 0.42, hemi: [n > 0.5 ? "#8E96D8" : "#BCA4D0", "#4E4460", mel(0.78, 0.7, n)], soleil: { dir: [-0.75, 0.42, 0.3], c: n > 0.5 ? "#9AA6F0" : "#FF9C6C", i: mel(1.7, 1.0, n), ombre: 0.62 }, appoint: ["#FFDCC0", 0.22], lampes: L };
+    return { ...S, ciel: ciel(S, n > 0.5 ? "#1E2A62" : "#34408A", n > 0.5 ? "#5A5AA4" : "#A8709E", n > 0.5 ? "#D88A86" : "#FFAE7A", [-0.85, 0.14, 0.3], "#FF9A60", { nuages: 0.5, halo: 0.35 }), envI: 0.42, hemi: [n > 0.5 ? "#8E96D8" : "#BCA4D0", "#4E4460", mel(0.8, 0.86, n)], soleil: { dir: [-0.75, 0.42, 0.3], c: n > 0.5 ? "#9AA6F0" : "#FF9C6C", i: mel(1.7, 1.0, n), ombre: 0.62 }, appoint: ["#FFDCC0", 0.22], lampes: L };
   }
   // l'or du soir, dans la rue
   const crete = ou === "crete";
   if (ou === "tout") return { ...J, ciel: ciel(J, "#6A96D0", "#B8D0E8", "#FFE8C8", [-0.6, 0.4, 0.3], "#FFE2B4"), envI: 0.46, hemi: ["#E2EAF8", "#A89C78", 0.88], soleil: { dir: [-0.7, 0.62, 0.3], c: "#FFE2B0", i: 2.3, ombre: 0.68, zone: 24 }, appoint: ["#FFF0DC", 0.14] };
-  return { ...S, ciel: ciel(S, "#4E5CB4", "#F2946A", "#FFD088", [-0.85, 0.2, 0.3], "#FFB868", { nuages: 0.55, halo: 0.5 }), envI: 0.46, hemi: ["#FFD0B4", "#7A5A5A", 0.8], soleil: { dir: crete ? [-0.75, 0.62, 0.32] : [-0.72, 0.5, 0.34], c: "#FFC080", i: 2.4, ombre: 0.66, zone: crete ? 22 : undefined }, appoint: ["#FFE4CC", crete ? 0.1 : 0.2], lampes: L };
+  return { ...S, ciel: ciel(S, "#4E5CB4", "#F2946A", "#FFD088", [-0.85, 0.2, 0.3], "#FFB868", { nuages: 0.55, halo: 0.5 }), envI: 0.46, hemi: ["#FFD0B4", "#7A5A5A", 0.8], soleil: { dir: crete ? [-0.75, 0.62, 0.32] : [-0.72, 0.5, 0.34], c: "#FFC080", i: crete ? 1.95 : 2.4, ombre: 0.66, zone: crete ? 22 : undefined }, appoint: ["#FFE4CC", crete ? 0.1 : 0.2], lampes: L };
 }
 export const DEF: DefMonde<Donnees> = { acteurs, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile, effets, lumiere, accroche: ["QUI RENVOIE ?"], jaune: [0], yAccroche: 0.1 };

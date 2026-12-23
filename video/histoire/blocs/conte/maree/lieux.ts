@@ -102,9 +102,9 @@ function plageSeule(): ListeO {
 export const YEAU = 1.0;
 function voisin(): ListeO {
   const L = liste(), X = 4.3, Z = 3.6, H = 5.0;
-  sol(L, 0, 0, 2 * X, 2 * Z, "#C08A50", "parquet"); const M = { c: "#8FB0A6", k: "papier" as Fam, plinthe: "#F2EAD8" };
+  sol(L, 0, 4.2, 2 * X, 2 * Z + 8.4, "#C08A50", "parquet"); const M = { c: "#8FB0A6", k: "papier" as Fam, plinthe: "#F2EAD8" };
   bx(L, [0, H + 0.1, 0.4], [2 * X + 0.3, 0.2, 2 * Z + 1.2], "#E6E2D2", "platre", undefined, null, undefined, F);
-  mur(L, [X, -Z], [-X, -Z], H, { ...M, cadre: "#FFF6E4", ouv: [{ d: 1.1, l: 2.0, h: 2.3, y: 1.65 }] }); mur(L, [X, Z], [X, -Z], H, M); mur(L, [-X, -Z], [-X, Z], H, M);
+  mur(L, [X, -Z], [-X, -Z], H, { ...M, cadre: "#FFF6E4", ouv: [{ d: 1.1, l: 2.0, h: 2.3, y: 1.65 }] }); mur(L, [X, Z + 8.4], [X, -Z], H, M); mur(L, [-X, -Z], [-X, Z + 8.4], H, M);
   bx(L, [2.2, 2.8, -Z - 0.1], [2.0, 2.3, 0.02], "#BFE0F2", "lum", undefined, null, 0.95, F); for (const x of [1.2, 2.2, 3.2]) bx(L, [x, 2.8, -Z], [0.09, 2.3, 0.12], "#FFF6E4", "bois", undefined, null, undefined, F); bx(L, [2.2, 2.9, -Z], [2.0, 0.09, 0.12], "#FFF6E4", "bois", undefined, null, undefined, F);
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [2.2 + s * (1.2 + i * 0.17), 2.7, -Z + 0.3 + 0.05 * (i % 2)], [0.2, 3.0, 0.1], i % 2 ? "#D88A3A" : "#E89A48", "tissu", undefined, null, undefined, F);
   // le panneau du voisin, fier de son parquet

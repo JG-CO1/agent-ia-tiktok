@@ -40,6 +40,7 @@ function rendre(DEF: any, d: any, plans: any[], T: number, mini?: Mini): { image
   if (mini?.cam) e.cam = mini.cam;
   const cam = new THREE.PerspectiveCamera(e.cam.fov, W / H, 0.1, 950); cam.position.set(...(e.cam.pos as N3)); cam.lookAt(...(e.cam.look as N3)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   const ou = DEF.lieu(d, T), lu = DEF.lumiere(d, T, ou), acts = DEF.acteurs(d, T) as any[];
+  if (process.env.CAMERA) { const r = (v: number[]) => v.map((x) => Math.round(x * 100) / 100).join(", "); console.log(`${pl.def.id} ${T} cam [${r(e.cam.pos)}] vers [${r(e.cam.look)}] ouverture ${e.cam.fov.toFixed(1)} ; têtes ${acts.filter((x) => !x.figurant).map((x) => `${x.id} [${r([12, 13, 14].map((k) => x.sq.tete.elements[k]))}]`).join(" ")}`); } // CAMERA=1 : la caméra et les têtes, pour régler une miniature
   const G = liste();
   for (const x of acts) {
     if (x.figurant && Math.hypot(x.p[0] - e.cam.pos[0], x.p[2] - e.cam.pos[2]) < 1.8) continue;

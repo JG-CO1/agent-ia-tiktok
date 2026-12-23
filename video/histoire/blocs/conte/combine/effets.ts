@@ -1,14 +1,13 @@
 /** « Règle n°26 » (combine) — les fils (jaune surtout), l'EFFET (tous les fils de la ville sautent en tire-bouchons), et ce qui vit autour : soupe, douche, saisons, souvenirs. PUR. */
 import { eclats, gouttes, neige, nuance, poussiere, rai, vapeur } from "../atelier/decors";
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
-import { texHalo } from "../atelier/toile";
-import { PI, alea, borne, fen, k01, lisse, mel, pt, sursaut, tr, type V3 } from "../fleurs/poses";
-import { mainDe } from "../physique/mouvement";
+import { texHaloChaud } from "../atelier/toile";
+import { PI, alea, borne, k01, lisse, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { BAS_FILS, CHIEN_P, CORDE, H_FIL, acteurs, chienA, doigt, phaseCorde, sqDe, telDe } from "./acteurs";
 import { BOUL, FEMME, MARI, POTE, TEL } from "./gens";
-import { COULS, CUIS, E, H, JAUNE, seg, type Donnees, type Plan } from "./histoire";
+import { COULS, CUIS, E, JAUNE, seg, type Donnees, type Plan } from "./histoire";
 import { CHEZ_PAPA, FEN_D } from "./lieux";
-import { add, courbe, dist, fil, filBarbe, helice, mv, pend, sortie } from "./objets";
+import { add, combine, courbe, dist, fil, filBarbe, helice, mv, pend, sortie } from "./objets";
 import { texDuo, texSaison } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
@@ -32,8 +31,8 @@ function saute(L: ListeO, P: V3[], c: string, u: number, g: number, r0 = 0.09): 
 const depart = (d: Donnees, z: number, g: number) => E(d).trois + 0.42 + 0.018 * Math.abs(z - 0.5) + 0.05 * alea(g * 13);
 const DEVANT_VIDE: Partial<Record<Plan, [number, number]>> = { regle: [-4.6, 9], raccroche: [-14.4, -1], oublie: [-14.4, -1], bon: [1.4, 9], ensemble: [1.4, 9], trois: [1.4, 9], calin: [1.4, 9] };
 function filsRue(L: ListeO, d: Donnees, T: number, nuit = false): void {
-  const s = seg(d, T), v = DEVANT_VIDE[s], lum = nuit ? undefined : undefined;
-  for (const q of CABLES) { if (s === "allo" && q.g % 3) continue; if (v && q.a[2] > v[0] && q.a[2] < v[1] && !(s === "calin")) continue; const P = pend(q.a, q.b, q.creux, 9, T, 0.12, q.g), u = T - depart(d, q.a[2], q.g); if (u > 0) saute(L, P, q.c, u, q.g); else fil(L, P, { r: 0.085, pas: 0.17, c: nuit ? nuance(q.c, 0.62) : q.c, lum }); }
+  const s = seg(d, T), v = DEVANT_VIDE[s];
+  for (const q of CABLES) { if (s === "allo" && q.g % 3) continue; if (v && q.a[2] > v[0] && q.a[2] < v[1] && !(s === "calin")) continue; const P = pend(q.a, q.b, q.creux, 9, T, 0.12, q.g), u = T - depart(d, q.a[2], q.g); if (u > 0) saute(L, P, q.c, u, q.g); else fil(L, P, { r: 0.085, pas: 0.17, c: nuit ? nuance(q.c, 0.62) : q.c }); }
   const uj = T - depart(d, -1, 77); if (uj > 0) for (let i = 0; i < 4; i++) saute(L, JAUNE_RUE.slice(i * 20, i * 20 + 14), JAUNE, uj - 0.08 * i > 0 ? uj - 0.08 * i : 0, 40 + i, 0.1); else if (!(s === "raccroche" || s === "oublie")) fil(L, JAUNE_RUE, { r: 0.1, pas: 0.18 });
   else fil(L, JAUNE_RUE.slice(40), { r: 0.1, pas: 0.18 });
 }
@@ -52,7 +51,7 @@ function filCuisine(L: ListeO, d: Donnees, T: number): void {
 
 // ------------------------------------------------------------------ Petites scènes
 /** Bol de soupe : là où le micro du combiné vient tremper. */
-export function bol(d: Donnees): V3 { const e = E(d), t = telDe(d, e.trempe + 0.02, "papa"); if (!t) return [0.4, 1.18, 0.5]; const p = pt(t.M, [0, -0.42, 0.02]); return [p[0], 1.18, p[2]]; }
+export function bol(d: Donnees): V3 { const e = E(d), t = telDe(d, e.trempe + 0.02, "papa"); if (!t) return [0.4, 1.18, 0.5]; const p = pt(t.M, [0, -0.42, 0.02]); return [p[0] - 0.06, 1.18, Math.max(0.3, p[2] + 0.12)]; }
 /** Ce que voit la fenêtre des deux frères : les saisons passent, en fondu. */
 function saisons(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), x = (T - e.c.gueule) * 1.28, i = Math.floor(x), u = lisse(borne((x - i - 0.45) / 0.55)); for (const s of [-1, 1]) { const p: V3 = [s * FEN_D[0], FEN_D[1], FEN_D[2]]; pq(L, p, [1.25, 1.35], texSaison((((i % 4) + 4) % 4) as 0 | 1 | 2 | 3), { brut: 0.86 }); if (u > 0.02) pq(L, add(p, [0, 0, 0.006]), [1.25, 1.35], texSaison(((i + 1) % 4) as 0 | 1 | 2 | 3), { brut: 0.86, alpha: true, opac: Math.round(u * 12) / 12 });
@@ -62,7 +61,7 @@ function saisons(L: ListeO, d: Donnees, T: number): void {
 }
 /** Bulle de souvenir au-dessus du pote : lui et le boulanger ; le boulanger s'efface, puis la bulle se vide. */
 function souvenir(L: ListeO, d: Donnees, T: number, cam: Cam): void {
-  const e = E(d), h = sqDe(d, T, "pote"); if (!h) return; const t = pt(h.tete, [0, 0.95, 0]), a = k01(T, e.nez + 0.12, e.nez + 0.42), k = k01(T, e.vide - 0.45, e.vide + 0.45), f = 1 - k01(T, e.vide + 0.75, e.vide + 1.0); if (a * f < 0.02) return; const ry = Math.atan2(cam.pos[0] - t[0], cam.pos[2] - t[2]), q = a * f * (1 + 0.03 * Math.sin(T * 5)), C: V3 = [t[0] - 0.15, t[1] + 1.12, t[2] + 0.02], M = tr(null, C, [0, ry, 0.02 * Math.sin(T * 2)], q);
+  const e = E(d), h = sqDe(d, T, "pote"); if (!h) return; const t = pt(h.tete, [0, 0.95, 0]), a = k01(T, e.nez + 0.12, e.nez + 0.42), k = k01(T, e.vide - 0.45, e.vide + 0.45), f = 1 - k01(T, e.vide + 0.75, e.vide + 1.0); if (a * f < 0.02) return; const ry = Math.atan2(cam.pos[0] - t[0], cam.pos[2] - t[2]), q = a * f * (1 + 0.03 * Math.sin(T * 5)), C: V3 = [t[0] - 0.15, t[1] + 1.05, t[2] - 0.42], M = tr(null, C, [0, ry, 0.02 * Math.sin(T * 2)], q * 0.94);
   sp(L, [0, 0, -0.12], [2.1, 1.75, 0.16], "#FFFFFF", "sans", undefined, M); for (const [x, y, r] of [[-0.86, 0.3, 0.7], [0.86, 0.3, 0.7], [-0.7, -0.44, 0.66], [0.72, -0.42, 0.66], [0, 0.66, 0.8], [0, -0.62, 0.72]] as Array<[number, number, number]>) sp(L, [x, y, -0.12], [r, r, 0.14], "#FFFFFF", "sans", undefined, M);
   pq(L, [0, 0, 0.0], [1.42, 1.2], texDuo("boul", { peau: BOUL.peau, poil: BOUL.poil, haut: "#FFFFFF", toque: true }, { peau: POTE.peau, poil: POTE.poil, haut: POTE.haut }, "#FFE0B0", k), { M, brut: 1 }); for (const [i, r] of [[0, 0.24], [1, 0.15]] as Array<[number, number]>) sp(L, mv(add(t, [0, 0.02, 0]), C, 0.24 - 0.13 * i), [r * q, r * q, r * q], "#FFFFFF", "sans");
 }
@@ -72,8 +71,18 @@ export function photoCouple(L: ListeO, d: Donnees, T: number): void {
   const e = E(d), k = k01(T, e.oublie, e.oublie + 1.0), [x, y, z] = PHOTO; for (const s of [-1, 1]) bx(L, [x + s * 0.95, y / 2 + 0.3, z - 0.1], [0.16, y + 1.2, 0.14], "#6A4A30", "bois", undefined, null, undefined, "poteau"); bx(L, [x, y, z - 0.04], [2.5, 2.16, 0.12], "#D8A83A", "bois", undefined, null, undefined, false); bx(L, [x, y, z + 0.01], [2.3, 1.98, 0.06], "#FFF8EA", "papier", undefined, null, undefined, false);
   pq(L, [x, y, z + 0.05], [2.16, 1.85], texDuo("couple", { peau: MARI.peau, poil: MARI.poil, haut: MARI.haut }, { peau: FEMME.peau, poil: FEMME.poil, haut: FEMME.haut, long: true }, "#BFE4F6", k, "NOUS DEUX"), { brut: 0.95 }); bx(L, [x, y + 1.2, z], [2.7, 0.24, 0.5], "#FFFFFF", "neige", undefined, null, undefined, false);
 }
-function halo(L: ListeO, p: V3, r: number, cam: Cam, o: number, c = "#FFD890"): void { L.p.push({ m: tr(null, p, [0, Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]), 0], [r, r, 1]), tex: texHalo(c), alpha: true, additif: true, opac: Math.round(o * 20) / 20, brut: 1 }); }
+function halo(L: ListeO, p: V3, r: number, cam: Cam, o: number): void { L.p.push({ m: tr(null, p, [0, Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]), 0], [r, r, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: Math.round(o * 20) / 20, brut: 1 }); }
 
+/** Petit plateau de la miniature 2, loin sous la ville (aucun plan ne le voit) : dans le noir, un combiné énorme, et quelqu'un dans l'écouteur. */
+export const OEIL: V3 = [0, -60, 0];
+function oeil(L: ListeO, T: number): void {
+  const [x, y, z] = OEIL, k = 5, M = tr(null, [x + 0.95, y - 1.55, z], [0, -0.06, 0.55], k), F = false as const; bx(L, [x, y, z - 5], [40, 40, 0.4], "#060918", "sans", undefined, null, undefined, F); combine(L, M, JAUNE);
+  const C = tr(M, [0, 0.36, 0.1], [0, 0, -0.55]); cy(L, [0, 0, 0.012], [0.25, 0.02, 0.25], "#120A08", "mat", [PI / 2, 0, 0], C, undefined, F); sp(L, [0, 0.0, 0.01], [0.2, 0.18, 0.09], "#FFFDF6", "lisse", undefined, C); sp(L, [0.0, -0.004, 0.047], [0.094, 0.1, 0.03], "#7A4422", "lisse", undefined, C); sp(L, [0.0, -0.004, 0.058], [0.056, 0.062, 0.02], "#140C0A", "lisse", undefined, C); sp(L, [-0.018, 0.02, 0.067], [0.02, 0.02, 0.01], "#FFFFFF", "sans", undefined, C);
+  for (const s of [1]) { bx(L, [0, s * 0.092, 0.034], [0.22, 0.05, 0.07], "#C89068", "peau", [0.35, 0, 0.12], C, undefined, F); bx(L, [0, 0.122, 0.06], [0.17, 0.028, 0.03], "#2A1A14", "laine", [0, 0, 0.2], C, undefined, F); }
+  // quatre doigts qui s'accrochent au bord de l'écouteur
+  for (let i = 0; i < 4; i++) { const q = tr(C, [-0.072 + 0.048 * i, -0.118 - 0.012 * Math.abs(i - 1.5), 0.03]); bx(L, [0, 0.012, 0.012], [0.042, 0.075, 0.045], "#D8A078", "peau", [-0.3, 0, 0], q, undefined, F); bx(L, [0, -0.042, 0.018], [0.041, 0.055, 0.042], "#D09870", "peau", [0.35, 0, 0], q, undefined, F); }
+  const o = pt(M, [0, -0.45, -0.04]); fil(L, courbe([o, [o[0] - 0.5, o[1] - 0.7, z + 0.5], [x - 0.2, y - 3.0, z + 0.9], [x - 1.6, y - 2.1, z + 0.2], [x - 3.2, y - 2.6, z - 0.4]], 8), { r: 0.26, pas: 0.36 }); void T;
+}
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), e = E(d), s = seg(d, T), u = T - e.c[s], P = (id: string) => sqDe(d, T, id);
   if (ou.startsWith("cuisine")) {
@@ -108,7 +117,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (ou.startsWith("rue")) {
     const nuit = ou === "rue-nuit"; filsRue(L, d, T, nuit); filsGens(L, d, T);
-    if (s === "allo") { const v = lisse(borne((T - e.file + 0.1) / (e.c.coupe - e.file + 0.1))); for (let i = 0; i < 9; i++) { const j = Math.floor(borne(v * 1.02 - i * 0.012) * (JAUNE_RUE.length - 1) * 1), p = JAUNE_RUE[j], r = 0.34 - 0.03 * i; sp(L, p, [r, r, r], "#FFF0B0", "lum", undefined, null, 1.7); if (i < 3) halo(L, p, 2.4 - 0.5 * i, cam, 0.7); } neige(L, T, { c: [cam.pos[0], cam.pos[1], cam.pos[2] - 6], s: [9, 7, 9] }, 70, 0.7); }
+    if (s === "allo") { const v = lisse(borne((T - e.file + 0.1) / (e.c.coupe - e.file + 0.1))); for (let i = 0; i < 9; i++) { const j = Math.floor(borne(v * 1.02 - i * 0.012) * (JAUNE_RUE.length - 1) * 1), p = JAUNE_RUE[j], r = 0.34 - 0.03 * i; sp(L, p, [r, r, r], "#FFF0B0", "lum", undefined, null, 1.7); if (i < 3) halo(L, p, 2.4 - 0.5 * i, cam, 0.7); } if (cam.pos[1] > -20) neige(L, T, { c: [cam.pos[0], cam.pos[1], cam.pos[2] - 6], s: [9, 7, 9] }, 70, 0.7); oeil(L, T); }
     if (s === "nez" || s === "bonjour") { const a = telDe(d, T, "boulanger"), b = telDe(d, T, "pote"); if (a && b && s === "nez") { const p = sortie(a.M), q = sortie(b.M); fil(L, courbe([p, [3.0, 0.9, -9.2], [2.75, 0.32 + 0.04 * Math.sin(T * 3), -7.9], [2.9, 0.8, -7.0], q], 9), { r: 0.06, pas: 0.09, c: "#37B45A" }); souvenir(L, d, T, cam); } if (s === "nez") for (let i = 0; i < 4; i++) { const w = (T - e.nez) / 0.4; if (w > 0 && w < 1) bx(L, [CAISSE_P[0], 1.65 + 0.3 * w, CAISSE_P[2] + (i - 1.5) * 0.22 * (1 + w)], [0.05, 0.24 * (1 - w), 0.05], "#FFF2C0", "sans", [0.4 * (i - 1.5), 0, 0], null, undefined, false); } }
     if (s === "raccroche" || s === "oublie") { const a = telDe(d, T, "mari"), b = telDe(d, T, "femme"); if (a && b) { const p = sortie(a.M), q = sortie(b.M), f = 0.03 * Math.sin(T * 2.2); fil(L, courbe([p, [1.3, 0.75, -11.5], [0.6, 0.22 + f, -11.1], [-0.8, 0.2 + f, -11.1], [-1.45, 0.8, -11.6], q], 9), { r: 0.058, pas: 0.085, c: "#E8413A" }); } }
     if (s === "pieds") {
@@ -129,7 +138,6 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (s === "abonne" || s === "question") vapeur(L, [0, 1.75, 0.95], T, cam.pos, { n: 8, h: 1.5, r: 0.6, force: 0.26 });
   if (s === "question") { const t = telDe(d, T, "bilal"); if (t) { const o = sortie(t.M); fil(L, courbe([o, add(o, [-0.25, -0.3, 0.05]), [-0.2, 0.75 + 0.03 * Math.sin(T * 2.3), 3.3], [0.75, 0.3, 3.7], [1.6, 0.1, 4.6]], 8), { r: 0.06, pas: 0.088, c: "#E8413A" }); } }
   if (s === "jamais") { const t = telDe(d, T, "papa"), k = k01(T, e.ecoute, e.ecoute + 0.3); if (t && k > 0.02) for (let i = 0; i < 3; i++) { const w = (T * 0.75 + i / 3) % 1, r = 0.16 + 0.34 * w; for (let j = 0; j < 5; j++) { const a = -0.75 + 0.375 * j; sp(L, pt(t.M, [0.0, 0.42 + r * Math.cos(a), -0.05 + r * Math.sin(a)]), [0.05 * (1 - w) * k, 0.05 * (1 - w) * k, 0.05 * (1 - w) * k], "#FFFFFF", "sans"); } } }
-  void mainDe; void fen; void sursaut; void H;
   return L;
 }
 export const CAISSE_P: V3 = [2.95, 0, -9.85];

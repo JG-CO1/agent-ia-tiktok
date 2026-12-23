@@ -73,9 +73,9 @@ export function J(d: Donnees): Record<string, Trajet> {
       compte: trajet([[0, 5.2], [0.05, 7.4]], e.c.compte - 0.1, 2.0, { ry0: 0, ryFin: 0 }),
       traces: trajet([[-0.2, -1.5], [0.7, -2.6], [2.5, -3.2], [2.3, -4.6]], e.c.traces - 0.4, 1.5, { ry0: PI }),
       terre: trajet([[1.0, -3.2], [-0.2, -2.9], [-2.6, -3.7], [ADAM_L[0], ADAM_L[2]]], e.c.terre - 1.15, 4.6, { ry0: PI, ryFin: RY_AL }),
-      jogger: trajet([[4.4, 1.4], [-7, 1.4]], e.c.vu - 0.55, 3.4),
-      dame: trajet([[-3.6, 2.5], [6, 2.5]], e.c.vu - 0.7, 1.5),
-      voisin: trajet([[2.6, 3.6], [-6, 3.6]], e.c.vu - 0.7, 1.3),
+      jogger: trajet([[4.4, 1.35], [-7, 1.35]], e.c.vu - 0.55, 3.4),
+      dame: trajet([[-2.4, 2.7], [6, 2.7]], e.c.vu - 0.7, 1.5),
+      voisin: trajet([[2.6, 3.9], [-6, 3.9]], e.c.vu - 0.7, 1.3),
     }));
   }
   return r;
@@ -108,7 +108,7 @@ export function balle(d: Donnees, T: number): Balle | null {
   const pied = auPied(TIR, PI);
   switch (s) {
     case "crete": { // en plein vol vers nous, puis il frôle l'objectif et tombe du côté de la rue
-      const k = borne(T / 0.5) ** 1.35, q = lisse(borne((T - 0.46) / 0.4)), a = devant(camCrete(T), mel(-0.18, 0.04, k) + 3.8 * q, mel(0.02, 0.02, k) - 0.6 * q, mel(2.15, 0.76, k));
+      const k = borne(T / 0.5) ** 1.35, q = lisse(borne((T - 0.46) / 0.4)), a = devant(camCrete(T), mel(-0.18, 0.04, k) + 3.8 * q, mel(0.02, 0.02, k) - 0.6 * q, mel(2.15, 0.72, k));
       return { p: a, rot: tourne(T, 10) };
     }
     case "personne": { const a: V3 = [0.6, 9.2, -0.9], b: V3 = [0.8, R, 2.6], t1 = e.c.personne + 0.62; if (T < t1) return { p: vol(T, e.c.personne - 0.25, t1, a, b, 1.3), rot: tourne(T) }; const m = auVentre(PL.personne, PI); return { p: vol(T, t1, t1 + 0.42, b, m, 0.45), rot: tourne(T, 5) }; }
