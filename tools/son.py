@@ -8,7 +8,7 @@ V=json.load(open(R/f'episodes/{ep}/voix.json'));P=json.load(open(R/f'episodes/{e
 seg={s['id']:s for s in V['segments']}
 def T(e):
     """'hook' début, 'hook$' fin, 'hook:mot' mot, avec +0.2 / -0.1 en option"""
-    import re;m=re.match(r"^([\w]+)(\$|:[^+\-]+)?([+\-][\d.]+)?$",str(e))
+    import re;m=re.match(r"^(\w+)(\$|:.+?)?([+\-]\d*\.\d+)?$",str(e))
     if isinstance(e,(int,float)): return float(e)
     if m.group(1)=='FIN': b=D
     else:

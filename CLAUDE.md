@@ -12,6 +12,15 @@ Cette branche `gros-ecart` est indépendante du reste du dépôt : ne jamais la 
 5. Aucun logo, marque, personnage protégé, visage réel, musique connue. Aucune moquerie d'un peuple.
 6. Ne jamais dire « c'est prêt » sans `controle.py` au vert ET la planche regardée.
 
+## Le niveau exigé par Gabriel (22 déc. 2026)
+La première version de l'épisode 1 (`src/ep001/Scene.tsx` : fond jaune plat, deux cubes immobiles) a été REFUSÉE : « on se fait chier », « à dormir debout ». Ne jamais refaire ça. Le modèle, c'est la version « cinéma » : `src/ep001/Duel.tsx`, `debut.tsx`, `suite.tsx`.
+- **Une action violente dans la première demi-seconde** (chute, explosion, choc), déjà en cours à l'image 1.
+- **Un plan toutes les 1,5 à 3 secondes**, caméra toujours en mouvement, un effet fort par plan.
+- **Deux personnages qui s'affrontent** (`src/lib/perso.tsx` : bras, jambes, visage), jamais des graphiques qui montent.
+- **Décor complet** : ciel, ville ou paysage en profondeur, sol qui reflète, brume, particules, lumières contrastées (`src/lib/cine.tsx`, caméra dans `src/lib/plan.tsx`).
+- Couleurs qui changent d'un acte à l'autre. Musique rapide, bruitage sur chaque choc, silence avant le plus gros.
+- Une seule histoire par vidéo, avec un retournement. Pas de liste, pas de cours.
+
 ## Le hook (les gens partent trop tôt, c'est le point faible connu)
 - Image 1 : déjà belle, déjà une tension, comprise sans le son. Aucun logo, aucune intro.
 - 0-2 s : un fait qui choque, 7 mots à l'écran maximum. 2-6 s : une question dont la réponse arrive à la fin.
@@ -41,8 +50,10 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 ## Pièges déjà réglés
 - Couleurs : pour juger une image tirée de la vidéo, l'extraire en PNG (en JPG, ffmpeg fausse le jaune).
 - Deux étiquettes voisines se chevauchent vite : écarter avec le 2e argument de `lab()`.
-- Le rendu complet prend environ 8 minutes. Pour corriger un passage : nouveau dossier `v2`, y copier les morceaux bons, relancer `rendu.sh <id> v2`.
-- Animation : uniquement `useCurrentFrame()`. Jamais `useFrame`, CSS animé ou `Math.random` (utiliser `random("graine")`).
+- Le rendu « cinéma » prend environ 30 minutes (0,8 s par image) : le lancer en arrière-plan.
+- Lumière : si l'image devient blanche ou toute jaune, baisser les `Halo`, `pointLight` et `bloom` avant tout le reste.
+- Texte 3D : 4 chiffres = hauteur 1,3 à 2 maximum, sinon il est coupé en vertical. Pour corriger un passage : nouveau dossier `v2`, y copier les morceaux bons, relancer `rendu.sh <id> v2`.
+- Animation : tout se calcule à partir du temps `t` de `useCurrentFrame()`. `useFrame` seulement pour dessiner (voir `cine.tsx`), jamais pour animer. Pas de CSS animé ou `Math.random` (utiliser `random("graine")`).
 - `flat` sur `ThreeCanvas`, sinon le jaune devient terne. Sol = `shadowMaterial` sur fond CSS : les deux couleurs restent identiques.
 - Texte lié à un objet : `projette()`, jamais une position fixe.
 - En vertical, tout ce qui est large déborde : mettre en profondeur, reculer la caméra.
