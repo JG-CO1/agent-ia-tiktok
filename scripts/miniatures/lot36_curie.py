@@ -12,7 +12,7 @@ D, S = "histoires/sorties/vie-curie", "videos/lot36/VIDEO_LONGUE_CURIE"
 
 if __name__ == "__main__":
     # 1 : Marie fâchée, une étiquette vide dans les mains (son nom oublié sur la lettre du Nobel). 2 : elle dort à côté d'un tube qui brille.
-    fabriquer_large(f"{D}/miniature-brut-etiquette.png", f"{S}/miniature.jpg", "SON NOM ? OUBLIÉ", x=640, y=125, taille=150, couleur=JAUNE, etal=(1.1, 1.12, 1.04))
+    fabriquer_large(f"{D}/miniature-brut-etiquette.png", f"{S}/miniature.jpg", "SON NOM ? OUBLIÉ", x=640, y=88, taille=135, couleur=JAUNE, etal=(1.1, 1.12, 1.04))
     fabriquer_large(f"{D}/miniature-brut-dort.png", f"{S}/miniature_b.jpg", "ELLE DORT AVEC ÇA", x=640, y=125, taille=140, couleur=BLANC, etal=(1.08, 1.12, 1.14))
     fabriquer(f"{D}/miniature-brut-etiquette-v.png", f"{S}/miniature_verticale.jpg", "SON NOM ? OUBLIÉ", y=420, taille=210, couleur=JAUNE, coupe=["SON NOM ?", "OUBLIÉ"], etal=(1.1, 1.12, 1.04))
     fabriquer(f"{D}/miniature-brut-dort-v.png", f"{S}/miniature_verticale_b.jpg", "ELLE DORT AVEC ÇA", y=420, taille=210, couleur=BLANC, coupe=["ELLE DORT", "AVEC ÇA"], etal=(1.08, 1.12, 1.14))

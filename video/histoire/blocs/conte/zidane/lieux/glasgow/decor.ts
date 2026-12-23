@@ -2,12 +2,14 @@
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../../../atelier/dessin";
 import { mur, nuance, plante, repere, table } from "../../../atelier/decors";
 import { memoLieu } from "../../../atelier/Scene";
+import { F, acteur, personnage } from "../../../atelier/persos";
 import { texHalo, texHaloChaud } from "../../../atelier/toile";
-import { ballonOr, coupe } from "../../commun";
+import { ECH, EQ, ZZ, ballonOr, coupe, maillot } from "../../commun";
 import { tronconne } from "../stade98/stade";
 import { butG, cuvetteG, flaques, pelouseG, ville } from "./stade";
 import { texAn, texBlanc, texGrand, texIris, texPage, texPlaque } from "./toile";
 import { PI, alea, balle, tr, type M4, type V3 } from "./outils";
+import { contact, corpsVolee } from "./volee";
 
 const N = false as const;
 /** Spot rond au plafond et sa lueur au sol. */
@@ -105,6 +107,11 @@ function cafe(L: ListeO): void {
   for (const [x, z] of [[-6.4, -2.4], [6.6, -2.8]] as const) { cy(L, [x, 1.1, z], [2.2, 0.12, 2.2], "#8A5230", "bois", undefined, null, undefined, N); cy(L, [x, 0.55, z], [0.2, 1.1, 0.2], "#2E2A30", "metal", undefined, null, undefined, N); }
   for (const x of [-3.4, 0.6, 4.2]) { tube(L, [x, 6.4, -3.2], [x, 4.9, -3.2], 0.06, "#2E2A30"); sp(L, [x, 4.6, -3.2], [0.8, 0.62, 0.8], "#FFD890", "lum", undefined, null, 1.6); cy(L, [x, 4.92, -3.2], [0.5, 0.2, 0.5], "#C8963E", "metal", undefined, null, undefined, N); }
   plante(L, [-8.6, 0, -4.4], 3.2, 0, "#C86A3E", 3); plante(L, [8.8, 0, -4.4], 2.8, 0, "#C86A3E", 8);
+  // de l'autre côté (derrière le lecteur) : comptoir, étagères, ardoise, guirlande
+  mur(L, [11, 8.4], [-11, 8.4], 6.4, { c: "#C8704A", k: "platre", plinthe: "#E8DCC4", corniche: "#E8DCC4" }); bx(L, [2.6, 0.75, 6.6], [7.4, 1.5, 1.0], "#6A3E24", "bois", undefined, null, undefined, "comptoir"); bx(L, [2.6, 1.54, 6.6], [7.7, 0.12, 1.2], "#E8DCC4", "pierre", undefined, null, undefined, N); for (let i = 0; i < 7; i++) bx(L, [-0.6 + i * 1.06, 0.78, 6.08], [0.94, 1.1, 0.05], "#7E4C2E", "bois", undefined, null, undefined, N);
+  for (const y of [2.9, 4.1]) { bx(L, [2.6, y, 8.0], [7, 0.1, 0.6], "#6A3E24", "bois", undefined, null, undefined, N); for (let i = 0; i < 14; i++) cy(L, [-0.6 + i * 0.49, y + 0.3, 7.96], [0.24, 0.5 + 0.3 * alea(i * 3 + y), 0.24], ["#3E8A6A", "#E8B84A", "#F2ECE0", "#8A3A5A", "#4E7AA8"][Math.floor(alea(i * 5 + y) * 5)], "lisse", undefined, null, undefined, N); }
+  bx(L, [-5.2, 3.2, 8.16], [3.4, 2.4, 0.12], "#C8963E", "bois", undefined, null, undefined, N); bx(L, [-5.2, 3.2, 8.08], [3.1, 2.1, 0.06], "#22302E", "mat", undefined, null, undefined, N); for (let i = 0; i < 5; i++) bx(L, [-5.2 + 0.2 * (i % 2), 3.9 - i * 0.36, 8.03], [2.2 - 0.3 * (i % 3), 0.09, 0.03], "#E8E4DA", "mat", undefined, null, undefined, N);
+  for (let i = 0; i < 17; i++) sp(L, [-9 + i * 1.12, 5.5 - 0.35 * Math.sin((i % 4) * 0.785), 7.4], [0.24, 0.24, 0.24], "#FFD890", "lum", undefined, null, 2.2); cy(L, [5.2, 2.1, 6.6], [0.9, 1.0, 0.7], "#C8CCD4", "metal", undefined, null, undefined, N); bx(L, [5.2, 2.7, 6.6], [1.1, 0.2, 0.8], "#C8463A", "lisse", undefined, null, undefined, N);
 }
 /** Le magazine. `M` = centre du dos, à plat (y = haut), le bas de la page vers +z. `k` 0 = fermé (couverture dessus), 1 = ouvert sur la page « ? ». `plat` = épaisseur. */
 export function magazine(L: ListeO, M: M4, k: number, couv: Parameters<typeof pq>[3], e = 1): void {
@@ -129,6 +136,18 @@ function statue(L: ListeO): void {
   for (const [r, s] of [[0, 1.82], [PI, -1.82]] as const) pq(L, [0, 0.98, s], [3.6, 0.56], texPlaque(["LE PLUS BEAU BUT"]), { r: [0, r, 0] });
   for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * PI + 0.3, x = Math.sin(a) * 13, z = Math.cos(a) * 13; cy(L, [x, 4.4, z], [1.5, 8.8, 1.5], i % 2 ? "#4A447E" : "#544C8A", "pierre", undefined, null, undefined, N); cy(L, [x, 0.3, z], [2.0, 0.6, 2.0], "#C8963E", "metal", undefined, null, undefined, N); cy(L, [x, 8.7, z], [2.0, 0.6, 2.0], "#C8963E", "metal", undefined, null, undefined, N); cy(L, [x, 0.66, z], [1.7, 0.08, 1.7], "#FFD890", "lum", undefined, null, 1.6, N); const b = a + PI / 10; bx(L, [Math.sin(b) * 15.4, 4.4, Math.cos(b) * 15.4], [8.6, 9, 0.4], "#26204A", "platre", [0, b, 0], null, undefined, N); bx(L, [Math.sin(b) * 15.0, 4.0, Math.cos(b) * 15.0], [3.4, 6, 0.2], i % 2 ? "#7E1C2C" : "#6A1826", "tissu", [0, b, 0], null, undefined, N); }
   for (let i = 0; i < 16; i++) { const a = (i / 16) * 2 * PI; cy(L, [Math.sin(a) * 5, 0.5, Math.cos(a) * 5], [0.14, 1.0, 0.14], "#C8963E", "metal", undefined, null, undefined, N); sp(L, [Math.sin(a) * 5, 1.06, Math.cos(a) * 5], [0.24, 0.24, 0.24], "#E8B84A", "metal"); const b = a + PI / 16; bx(L, [Math.sin(b) * 4.9, 0.78, Math.cos(b) * 4.9], [1.92, 0.1, 0.1], "#8A2030", "tissu", [0, b, 0], null, undefined, N); }
+}
+
+/** La volée figée en or : le même corps qu'au contact, recouvert de métal. `S_APP` = pied d'appui, `S_CAP` = orientation. */
+export const S_APP: V3 = [-0.42, SOCLE, 0.1], S_CAP = -0.35;
+export const CORPS_OR = corpsVolee(0, { app: S_APP, cap: S_CAP, cible: contact(corpsVolee(0, { app: S_APP, cap: S_CAP })).b }), BALLE_OR = contact(CORPS_OR);
+function statueOr(L: ListeO): void {
+  const G = liste(), a = acteur("statue", CORPS_OR.p, CORPS_OR.ry, ECH.adulte, CORPS_OR.pose, ZZ.madrid, F("plisse", "colere", "force")); a.sq = CORPS_OR.sq; personnage(G, a, 0); maillot(G, a.sq, EQ.madrid);
+  const or = (c: string): string => { const n = parseInt(c.slice(1), 16), v = (0.3 * ((n >> 16) & 255) + 0.6 * ((n >> 8) & 255) + 0.1 * (n & 255)) / 255; return v > 0.8 ? "#F0C452" : v > 0.5 ? "#E8B63E" : v > 0.25 ? "#D29C2C" : "#B07E1E"; };
+  for (const q of ["b", "c", "s"] as const) for (const x of G[q]) L[q].push({ ...x, c: or(x.c), k: "metal", lum: undefined, nom: N });
+  const H = a.sq.tete; bx(L, [0, 0.4, 0], [0.79, 0.79, 0.79], "#E8B63E", "metal", undefined, H, undefined, N); for (const s of [-1, 1]) { sp(L, [s * 0.17, 0.43, 0.385], [0.17, 0.17, 0.08], "#F6D878", "metal", undefined, H); sp(L, [s * 0.17, 0.42, 0.42], [0.07, 0.08, 0.04], "#7A5410", "metal", undefined, H); bx(L, [s * 0.18, 0.57, 0.41], [0.24, 0.06, 0.06], "#A87418", "metal", [0, 0, s * 0.28], H, undefined, N); } bx(L, [0, 0.17, 0.4], [0.24, 0.06, 0.04], "#8A6010", "metal", undefined, H, undefined, N); bx(L, [0, 0.31, 0.42], [0.1, 0.14, 0.08], "#E0AC34", "metal", undefined, H, undefined, N);
+  pq(L, [0, 0.58, -0.285], [0.62, 0.62], texAn("5", "#8A6010", "rgba(255,230,150,0.6)"), { r: [0, PI, 0], M: a.sq.torse, alpha: true });
+  balle(L, BALLE_OR.b, [0.9, 0.4, 0.3], { c: "#F0C452", c2: "#A87418", metal: true });
 }
 
 // ------------------------------------------------------------------ La scène de 2003 (plancher en y = 0.8)
@@ -157,7 +176,7 @@ function etagereDecor(L: ListeO): void {
 
 const FIXES = memoLieu((ou) => {
   const L = liste();
-  if (ou === "vitrine") galerie(L); else if (ou === "bureau") bureau(L); else if (ou === "tresor") tresor(L); else if (ou === "oeil") oeil(L); else if (ou === "cafe") cafe(L); else if (ou === "statue") statue(L); else if (ou === "scene") scene(L); else if (ou === "etagere") etagereDecor(L);
+  if (ou === "vitrine") galerie(L); else if (ou === "bureau") bureau(L); else if (ou === "tresor") tresor(L); else if (ou === "oeil") oeil(L); else if (ou === "cafe") cafe(L); else if (ou === "statue") { statue(L); statueOr(L); } else if (ou === "scene") scene(L); else if (ou === "etagere") etagereDecor(L);
   else { const j = ou === "madrid"; pelouseG(L, j ? { a: "#5EB04E", b: "#52A244" } : {}); butG(L, 0, -1); cuvetteG(L, j ? "jour" : "nuit"); if (!j) flaques(L, [[2.6, 24.6, 1.5], [-1.9, 24.4, 1.1], [18.6, 20.6, 1.6], [21.4, 25.0, 1.3], [-3.6, 29.4, 1.2], [5.6, 27.6, 1.0], [-6, -3.2, 1.6], [3.1, -5.2, 1.4], [0.6, 3.1, 1.3]]); if (ou === "ville") ville(L); }
   return tronconne(L);
 });

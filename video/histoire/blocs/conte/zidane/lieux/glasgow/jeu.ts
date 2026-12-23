@@ -178,7 +178,7 @@ export function cloche(d: Donnees, T: number): Balle {
   const { c } = K(d), t0 = tCloche(d), w = Math.max(0, T - t0), f = 0.16 * Math.sin(w * 8.5) * borne(w * 3);
   if (T < c(116)) return { p: [BC[0] - 1.9 * w + f, BC[1] + 15.5 * w - 0.8 * w * w, BC[2] + 0.2 * w], rot: [w * 13, w * 5, f * 4] };
   if (T < c(119)) { const k = (T - c(116)) / (c(119) - c(116)); return { p: [mel(13.2, 11.4, k) + f, mel(8.6, 17.4, k), 27.2], rot: [w * 11, w * 5, f * 4] }; }
-  const k = (T - c(119)) / (c(122) - c(119)); return { p: [mel(9.6, 7.6, k) + f, mel(18.4, 45, lisse(k * 0.5 + 0.25) * 2 - 0.3125 > 0 ? k : k), 27], rot: [w * 9, w * 4, f * 4] };
+  const k = (T - c(119)) / (c(122) - c(119)); return { p: [mel(9.6, 7.6, k) + f, mel(18.4, 45, k), 27], rot: [w * 9, w * 4, f * 4] };
 }
 function gensCloche(d: Donnees, T: number): ActeurM[] {
   const { c } = K(d);
@@ -293,7 +293,7 @@ export function coupeMains(d: Donnees, T: number): { a: ActeurM; M: M4 } {
     return { a: zz(p, 0, pose, F("grand", "inquiet", k > 0.7 ? "sourire" : "o", [0, 0.3], ["sueur"]), { ouv: k > 0.7 ? 0 : 0.35 }), M };
   }
   const p: V3 = [0, 0, -5], ry = 0, r = 0.03 * Math.sin(T * 1.5), e = 1.3, b = pose0(T, p, ry, E, 0, { torse: 0.1 + r * 0.6, roulis: r, tete: [0, 0.4 + 0.02 * Math.sin(T * 1.5 + 1), r] }), sq = squelette(p, ry, b, E), f = pt(sq.tete, [0, 0.62, 0.405]), M = tr(null, [f[0], f[1] - 0.86 * e, f[2] + 0.27 * e + 0.005], [-0.06, ry, r]), h = (s: number): V3 => pt(M, [s * 0.44 * e, 0.66 * e, 0]);
-  return { a: zz(p, ry, saisir(p, ry, E, b, { g: h(1), d: h(-1) }), F("ferme", "doux", "sourire", [0, 0], ["sueur", "larmes"].slice(0, 1))), M };
+  return { a: zz(p, ry, saisir(p, ry, E, b, { g: h(1), d: h(-1) }), F("ferme", "doux", "sourire", [0, 0], ["sueur"], 1)), M };
 }
 function gensCoupe(d: Donnees, T: number): ActeurM[] {
   const { c } = K(d), A = [coupeMains(d, T).a]; if (T < c(179)) return A;
