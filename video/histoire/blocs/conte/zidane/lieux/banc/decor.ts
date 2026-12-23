@@ -14,13 +14,13 @@ export function bancTouche(L: ListeO, c: string, clair = "#E8ECF2", fond = true)
   bx(L, [0, HB - 0.07, 0.0], [6.5, 0.14, 0.74], nuance(c, 0.8), "lisse", undefined, M, undefined, "banc");
   for (let i = 0; i < 7; i++) { const x = (i - 3) * 0.92; bx(L, [x, HB - 0.005, 0.02], [0.84, 0.03, 0.66], c, "cuir", undefined, M, undefined, N); bx(L, [x, HB + 0.56, -0.46], [0.82, 1.06, 0.12], c, "cuir", [-0.1, 0, 0], M, undefined, "dossier"); bx(L, [x, HB + 0.56, -0.53], [0.86, 1.1, 0.06], nuance(c, 0.6), "lisse", [-0.1, 0, 0], M, undefined, N); }
   for (const x of [-2.7, 0, 2.7]) bx(L, [x, (HB - 0.12) / 2, -0.05], [0.14, HB - 0.12, 0.6], "#8A92A2", "metal", undefined, M, undefined, "pied de banc");
-  for (const x of [-3.62, 3.62]) { // joues et montants de l'abri
+  if (fond) for (const x of [-3.62, 3.62]) { // joues et montants de l'abri (à l'aube : un simple banc, rien entre eux et le ciel)
     bx(L, [x, 1.75, -0.35], [0.05, 3.4, 1.4], "#CFE4F2", "verre", undefined, M, undefined, "joue de l'abri");
     for (const [z, h] of [[-1.05, 3.4], [0.36, 3.42]] as const) bx(L, [x, h / 2, z], [0.12, h, 0.12], clair, "metal", undefined, M, undefined, "montant");
   }
   if (fond) bx(L, [0, 1.75, -1.06], [7.2, 3.4, 0.05], "#CFE4F2", "verre", undefined, M, undefined, "fond de l'abri");
-  for (const [y, z, r] of [[3.52, -0.72, -0.34], [3.72, 0.02, 0.02], [3.6, 0.72, 0.36]] as const) bx(L, [0, y, z], [7.36, 0.05, 0.78], "#CFE4F2", "verre", [r, 0, 0], M, undefined, N);
-  for (const [y, z] of [[3.42, -1.06], [3.64, 0.36], [3.46, 1.06]] as const) bx(L, [0, y, z], [7.4, 0.09, 0.09], clair, "metal", undefined, M, undefined, N);
+  if (fond) for (const [y, z, r] of [[3.52, -0.72, -0.34], [3.72, 0.02, 0.02], [3.6, 0.72, 0.36]] as const) bx(L, [0, y, z], [7.36, 0.05, 0.78], "#CFE4F2", "verre", [r, 0, 0], M, undefined, N);
+  if (fond) for (const [y, z] of [[3.42, -1.06], [3.64, 0.36], [3.46, 1.06]] as const) bx(L, [0, y, z], [7.4, 0.09, 0.09], clair, "metal", undefined, M, undefined, N);
   bx(L, [0, 0.02, -0.1], [7.4, 0.06, 2.0], "#B8C0CC", "beton", undefined, M, undefined, N);
 }
 function stade(L: ListeO, q: "madrid" | "berlin" | "aube"): void {

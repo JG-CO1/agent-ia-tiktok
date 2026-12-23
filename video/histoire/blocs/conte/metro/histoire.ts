@@ -58,7 +58,7 @@ export const QUAI = 2.74, FOND = 10.6, LONG = 17;
 /** Jade à sa fenêtre. */
 export const JADE_F: V3 = [0, 0, 1.5];
 /** La petite table de papa : tout près le jour de l'image 0, plus loin la première fois. */
-export const TAB: Record<string, V3> = { pres: [0.72, 0, 3.4], loin: [0.62, 0, 5.7], mid: [0.62, 0, 4.9] };
+export const TAB: Record<string, V3> = { pres: [0.72, 0, 3.4], loin: [0.62, 0, 5.7], mid: [0.62, 0, 4.9], /** le jour où tout le wagon trinque */ wag: [0.12, 0, 3.4] };
 /** Où il est assis, par rapport au centre de sa table (il regarde la voie). */
 export const PAPA_D: V3 = [-1.08, 0, 0.3];
 /** Grande table du réveil. */
@@ -82,7 +82,7 @@ export function gare(d: Donnees, T: number): number | null {
   if (s === "lampe" || s === "table") return 0.25;
   if (s === "arret") return T < e.stop ? 1.7 * ((e.stop - T) / (e.stop - e.c.arret)) ** 2 : 0;
   if (s === "pere") return mel(0.25, -0.15, k) - 9 * Math.max(0, T - e.pfiou + 0.45) ** 2;
-  if (s === "matins") { const u = 1 - 2 * borne(k * 1.02); return 8.5 * Math.sign(u) * Math.abs(u) ** 2.2 + 0.25 * u; }
+  if (s === "matins") { const u = 1 - 2 * borne(k * 1.02); return 8.5 * Math.sign(u) * Math.abs(u) ** 3.6 + 0.3 * u + 0.75; }
   if (s === "wagon" || s === "lundi") return mel(0.3, -0.3, k);
   if (s === "voix") return 0;
   return null;

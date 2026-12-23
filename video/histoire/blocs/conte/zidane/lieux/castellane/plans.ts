@@ -56,7 +56,7 @@ export const PLANS: PlanLong[] = [
   pl("GES-08", "Son ombre est déjà celle d'un grand joueur", (_c, p) => ({ cam: vise([mel(1.6, 0.3, p), mel(1.3, 1.8, p), mel(8.6, 7.8, p)], [-0.5, 3.35, -2.2], 50, 0.5, 0.48), cine: { ...NET, focus: 9 }, b: DORE })),
   // ------------------------------------------------------------------ La coupe des copains
   pl("COU-01", "Une boîte de conserve, du papier alu", (_c, p) => ({ cam: vise([mel(2.1, 1.35, p), mel(1.5, 1.3, p), mel(5.0, 4.6, p)], [mel(-0.1, 0.0, p), 1.02, 2.72], 34, 0.5, 0.48), cine: { ...GROS, ouverture: 0.0008, focus: mel(2.9, 1.95, p) } })),
-  pl("COU-02", "Le tableau de la Coupe du monde des copains", (_c, p) => ({ cam: vise([mel(4.1, 3.7, p), 1.55, mel(-3.7, -4.3, p)], [3.5, 1.62, -8.6], 42, 0.5, 0.5), cine: { ...NET, focus: 5 } })),
+  pl("COU-02", "Le tableau de la Coupe du monde des copains", (_c, p) => ({ cam: vise([mel(3.5, 3.2, p), 1.55, mel(-3.6, -4.1, p)], [3.42, 1.62, -8.6], 43, 0.5, 0.5), cine: { ...NET, focus: 5 } })),
   pl("COU-03", "Le podium de cagettes", (c, p, T) => ({ cam: secoue(vise([mel(8.8, 9.9, p), mel(0.6, 0.75, p), mel(3.6, 2.4, p)], [10.5, 2.2, -2.6], 48, 0.5, 0.5), T, [K(D(c)).leveC], 0.04), b: DORE, cine: { ...MOYEN, ouverture: 0.00026, focus: 5.6 } })),
   pl("COU-04", "Retiens bien cette coupe", (_c, p) => ({ cam: vise([mel(11.35, 10.9, p), mel(2.75, 2.62, p), mel(0.3, -0.25, p)], [10.55, mel(2.45, 2.08, k01(p, 0, 0.45)), -2.6], mel(47, 38, k01(p, 0, 0.5)), 0.5, 0.48), b: DORE, cine: { ...GROS, focus: mel(2.4, 1.75, p) } })),
   // ------------------------------------------------------------------ Le stage

@@ -27,7 +27,7 @@ function calcul(d: Donnees) {
   const deluge = f(d, 5, 1) - 0.12;
   return {
     c, fc,
-    /** la laisse passe dans la main de Lina */ laisse: t(d, 1, 2) - 0.05,
+    /** la laisse passe dans la main de Lina */ laisse: c("s2p2") + 0.55,
     /** « t'es p'tit, toi » : il se fige */ ptit: t(d, 2, 8), fige: t(d, 2, 9) + 0.12,
     /** la lèvre du bas avance ; il passe au gris */ levre: t(d, 3, 2) - 0.08, gris: t(d, 3, 4),
     /** première tête qui tourne (puis une tous les dixièmes de seconde) */ tourne: t(d, 4, 1),
@@ -51,20 +51,17 @@ export const ECH = { lina: 0.8, loueur: 1.0, fleuriste: 0.95, papi: 0.94, dame: 
 export const Z_PENTE = -9, PENTE = 0.13;
 export const hSol = (z: number): number => (z < Z_PENTE ? (Z_PENTE - z) * PENTE : 0);
 export const L0: V3 = [0, 0, 0];
-/** l'étal du loueur, tourné vers le milieu de la rue ; le loueur devant */
-export const ETAL: V3 = [3.35, 0, -2.0], RY_ETAL = -0.72;
-export const LOUEUR: V3 = [2.3, 0, -0.85];
-export const LINA2: V3 = [0.92, 0, 0.42];
-export const LINA3: V3 = [-0.42, 0, 0.35];
-export const LINA5: V3 = [-0.1, 0, 0.85];
+/** l'étal du loueur (tourné vers le milieu de la rue) ; le loueur devant */
+export const ETAL: V3 = [2.75, 0, -2.3], RY_ETAL = -0.55;
+export const LOUEUR: V3 = [2.1, 0, -1.23];
+export const LINA2: V3 = [0.66, 0, -1.2], LINA3: V3 = [-0.42, 0, 0.35], LINA5: V3 = [0.25, 0, 0.85];
 /** les six occupés */
-export const BANC: V3 = [-1.85, 0, -2.5], RY_BANC = 0.3;
-export const NOE: V3 = [0.95, 0, -2.15], ZOE: V3 = [1.42, 0, -3.25];
-export const DAME: V3 = [-1.2, 0, -4.5];
-export const LIVREUR: V3 = [0.22, 0, -4.7];
-export const ETAL_F: V3 = [1.95, 0, -5.35], FLEURISTE: V3 = [1.75, 0, -6.35];
+export const BANC: V3 = [-1.85, 0, -3.3], RY_BANC = 0.35;
+export const NOE: V3 = [-1.84, 0, -1.5], ZOE: V3 = [-1.08, 0, -2.2], BILLES: V3 = [-1.3, 0, -1.05];
+export const DAME: V3 = [0.9, 0, -4.3], LIVREUR: V3 = [-0.95, 0, -5.2];
+export const ETAL_F: V3 = [2.15, 0, -5.5], FLEURISTE: V3 = [2.1, 0, -6.55];
 /** Lina s'en va fièrement, le nuage au bout de la laisse */
-export const jLina = (d: Donnees): Trajet => trajet([[1.0, -1.35], [0.1, 0.35], [-0.12, 1.15]], E(d).c("s3p1") - 0.35, 1.45, { ryFin: 0 });
+export const jLina = (d: Donnees): Trajet => trajet([[0.72, -1.05], [0.1, 0.3], [-0.12, 1.15]], E(d).c("s3p1") - 0.35, 1.45, { ryFin: 0 });
 export const cap = (a: V3, b: V3): number => Math.atan2(b[0] - a[0], b[2] - a[2]);
 /** soleil : direction (du monde vers lui) */
 export const SOLEIL: V3 = [-0.16, 0.27, -0.95];

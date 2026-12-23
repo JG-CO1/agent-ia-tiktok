@@ -56,7 +56,7 @@ void main() {
   c *= 1.0 - 0.45 * smoothstep(0.86, 1.0, r);
   // paupières (couleur du nuage) et cils
   float haut = mix(-1.1, 1.12, uOuv) - 0.18 * p.x * p.x, bas = mix(-1.2, 0.25, uJoie) + 0.55 * uJoie * (1.0 - p.x * p.x) - 0.35 * uJoie; float ferme = max(smoothstep(-0.01, 0.01, p.y - haut), smoothstep(0.01, -0.01, p.y - bas));
-  c = mix(c, uPaup * (0.86 + 0.16 * vL.z), ferme); float cil = max(smoothstep(0.075, 0.03, abs(p.y - haut)) * step(-0.95, haut) * step(haut, 1.0), smoothstep(0.07, 0.03, abs(p.y - bas)) * step(-1.0, bas)); c = mix(c, vec3(0.03, 0.02, 0.07), cil * step(r, 0.985));
+  c = mix(c, uPaup * mix(0.62, 0.96, smoothstep(-1.1, 0.7, p.y)) * mix(vec3(0.9, 0.94, 1.04), vec3(1.0), smoothstep(-0.6, 0.6, p.y)) * (1.0 - 0.22 * smoothstep(0.72, 1.0, r)), ferme); float cil = max(smoothstep(0.075, 0.03, abs(p.y - haut)) * step(-0.95, haut) * step(haut, 1.0), smoothstep(0.07, 0.03, abs(p.y - bas)) * step(-1.0, bas)); c = mix(c, vec3(0.03, 0.02, 0.07), cil * step(r, 0.985));
   gl_FragColor = vec4(c * uJour, 1.0);
 }`;
 const matOeil = () => new THREE.ShaderMaterial({ uniforms: { uOuv: { value: 1 }, uJoie: { value: 0 }, uReg: { value: new THREE.Vector2() }, uPup: { value: 1 }, uEau: { value: 0 }, uT: { value: 0 }, uPaup: { value: new THREE.Color() }, uJour: { value: 1 } }, vertexShader: `varying vec3 vL; varying vec3 vNo; varying vec3 vVi; void main() { vL = position; vec4 v = modelViewMatrix * vec4(position, 1.0); vVi = -v.xyz; vNo = normalMatrix * normal; gl_Position = projectionMatrix * v; }`, fragmentShader: FS_OEIL });

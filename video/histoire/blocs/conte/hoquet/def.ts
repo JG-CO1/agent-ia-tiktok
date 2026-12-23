@@ -18,7 +18,7 @@ const Y = TABLE.y;
 const oublie = liste();
 export function bec(c: Ctx, m: number): { p: V3; t0: number; t1: number; sol: number } | null {
   const un = m < 20;
-  const b: V3 = un ? [-0.62, 2.34, -1.12] : [-0.6, 2.06, 0.42], h: V3 = un ? [-0.7, 2.12, -1.76] : [-1.12, 1.9, 0.08], pen = un ? 0.8 * k01(m, W.penche, W.verse) * (1 - k01(m, W.finVerse - 0.1, W.finVerse + 0.3)) : 0.85 * k01(m, c.e.verse2 - 0.35, c.e.verse2);
+  const b: V3 = un ? [-0.6, 2.58, -1.1] : [-0.6, 1.92, 0.72], h: V3 = un ? [-0.58, 2.34, -1.74] : [-0.98, 1.68, 0.36], pen = un ? 0.8 * k01(m, W.penche, W.verse) * (1 - k01(m, W.finVerse - 0.1, W.finVerse + 0.3)) : 0.85 * k01(m, c.e.verse2 - 0.35, c.e.verse2);
   oublie.b.length = oublie.c.length = oublie.s.length = 0;
   return { p: louche(oublie, vers(h, b), pen, 0, un ? 1 : -1), t0: un ? W.verse : c.e.verse2, t1: un ? W.finVerse : c.e.mEff + 0.1, sol: Y + 0.07 };
 }
@@ -34,9 +34,9 @@ const E_BOL = 0.85;
 function leChat(L: ListeO, c: Ctx): void {
   const { m, e } = c, a: V3 = [TONTON_S[0] - 0.1, 0.5, TONTON_S[2]], b: V3 = [SALADIER[0], Y + 0.3, SALADIER[2]], u = (m - W.saut) / (W.salade - W.saut);
   if (u <= 0) { saladier(L, tr(null, SALADIER, undefined, E_BOL)); chat(L, tr(null, a, [0, -PI / 2 + 0.5, 0], 0.64), { tete: [0.25 * Math.sin(m * 0.9), 0.05 + 0.1 * k01(m, 8.6, 9.1), 0], q: m * 3, oeil: 0.2, regard: [-0.4, 0] }, CHAT); return; }
-  if (u < 1) { saladier(L, tr(null, SALADIER, undefined, E_BOL)); const h = 4 * u * (1 - u), p: V3 = [mel(a[0], b[0], u), mel(a[1], b[1], u) + 0.6 * h, mel(a[2], b[2], u) - 0.3 * h]; chat(L, tr(null, p, [-0.55 + 1.0 * u, -0.8, 0.1], 0.64, "YXZ"), { pose: "vol", oeil: 0, bouche: 0.6, q: m * 6, tete: [0.45, -0.15, 0] }, CHAT); return; }
+  if (u < 1) { saladier(L, tr(null, SALADIER, undefined, E_BOL)); const h = 4 * u * (1 - u), p: V3 = [mel(a[0], b[0], u), mel(a[1], b[1], u) + 0.6 * h, mel(a[2], b[2], u) - 0.3 * h]; chat(L, tr(null, p, [-0.55 + 1.0 * u, -0.8, 0.1], 0.6, "YXZ"), { pose: "vol", oeil: 0, bouche: 0.6, q: m * 6, tete: [0.45, -0.15, 0] }, CHAT); return; }
   // dans la salade ; pendant la vague, le saladier devient un bateau
-  const v = m - e.mEff, sec = Math.exp(-(m - W.salade) / 0.16) * Math.sin((m - W.salade) * 22) * (m < 13 ? 1 : 0), zb = v > 0 && c.p !== "s11p1" ? Math.max(SALADIER[2], Math.min(3.05, crete(v) - 0.32)) : SALADIER[2], hv = v > 0 && c.p !== "s11p1" ? Math.max(0, hauteurVague(SALADIER[0], zb, v) - 0.12) : 0;
+  const v = m - e.mEff, sec = Math.exp(-(m - W.salade) / 0.16) * Math.sin((m - W.salade) * 22) * (m < 13 ? 1 : 0), zb = v > 0 && c.p === "s11p1" ? mel(3.0, SALADIER[2], k01(c.T, e.h6, e.h6 + 0.32)) : v > 0 ? Math.max(SALADIER[2], Math.min(3.05, crete(v) - 0.32)) : SALADIER[2], hv = v > 0 && c.p !== "s11p1" ? Math.max(0, hauteurVague(SALADIER[0], zb, v) - 0.12) : 0;
   const M = tr(null, [SALADIER[0], Y + hv, zb], [hv > 0.05 ? 0.14 * Math.sin(m * 9) - 0.1 : 0.05 * sec, 0.15, hv > 0.05 ? 0.16 * Math.sin(m * 7) : 0.07 * sec], E_BOL); saladier(L, M);
   const bouh = fen(m, e.bouh + 0.03, e.bouh + 0.15, e.p2 + 0.6, e.p2 + 1.2), N = tr(M, [0, 0.32 + 0.05 * sec, 0], [0, 0.05, 0], 0.74 * (1 + 0.06 * sec));
   chat(L, N, { tete: [0.3 * Math.sin(m * 0.8) * (1 - bouh), 0.03 - 0.1 * bouh, 0.04 * Math.sin(m)], q: m * 2, oeil: bouh > 0.5 || v > 0 ? 0 : 0.42, bouche: bouh * 0.5, queueBas: true }, CHAT); feuille(L, [0.03, 1.13, 0.1], [0.15, 0.3, 0.2], 0.95, SALADE, N);
@@ -53,7 +53,7 @@ function service(L: ListeO, c: Ctx): void {
   // saucière entre mamie et la place libre ; elle déborde
   const n = borne((m - e.verse2 - 0.3) / 2.2), S: V3 = [-0.86, Y, 0.56]; sp(L, [S[0], S[1] + 0.13, S[2]], [0.34, 0.24, 0.52], "#F2EADB", "lisse"); bx(L, [S[0], S[1] + 0.03, S[2]], [0.3, 0.05, 0.38], "#5A86C0", "lisse", undefined, null, undefined, false); sp(L, [S[0], S[1] + 0.2, S[2]], [0.28, 0.06 + 0.12 * n, 0.44], SAUCE, "lisse"); if (n > 0.5) flaque(L, [S[0], S[1] + 0.005, S[2]], 0.75 * (n - 0.5), 3);
   marmite(L, MARMITE, borne((m - e.mEff + 1.0) / 1.0), m); pq(L, [MARMITE[0], MARMITE[1] + 0.24, MARMITE[2] + 0.376], [0.56, 0.262], texIllimitee(), { alpha: true, rug: 0.5 });
-  if (m > 5 && (m < 7.6 || (m > 13.4 && m < e.bon + 0.2))) louche(L, vers([MARMITE[0] - 0.42, Y + 0.95, MARMITE[2] + 0.02], [MARMITE[0] - 0.02, Y + 0.44, MARMITE[2]]), 0, 0.1);
+  if (m > 5 && (m < 7.6 || (m > 13.4 && m < e.bon + 0.2))) louche(L, vers([MARMITE[0] - 0.56, Y + 0.74, MARMITE[2] - 0.12], [MARMITE[0] + 0.08, Y + 0.44, MARMITE[2] + 0.02]), 0, 0.1);
   void T;
 }
 function bruitVideo(L: ListeO, c: Ctx, cam: Cam): void {

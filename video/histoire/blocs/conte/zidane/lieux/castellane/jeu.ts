@@ -220,7 +220,7 @@ function trophee(d: Donnees, T: number): Jeu {
     } };
   }
   if (s === "COU-02") { // le tableau : dernière étoile
-    const Pc: V3 = [5.02, 0, -8.2], pointe: V3 = [TABLEAU[0] + 0.64 + 0.1 * Math.sin(T * 9), 1.06 + 0.09 * Math.cos(T * 9), TABLEAU[2] + 0.12], Pz: V3 = [1.5, 0, -7.9];
+    const Pc: V3 = [5.3, 0, -8.2], pointe: V3 = [TABLEAU[0] + 0.64 + 0.1 * Math.sin(T * 9), 1.06 + 0.09 * Math.cos(T * 9), TABLEAU[2] + 0.12], Pz: V3 = [1.42, 0, -7.9];
     return { A: [tient(T, "cop7", styleC(7), DOUX, Pc, PI + 0.8, { ech: CE[7], regard: pointe, md: pointe, g: 3 }), tient(T, "zz", ZZ.enfant, RAVI, Pz, 0.5, { ech: ZE, regard: [3.4, 1.6, -4], mg: [2.2, 1.55, -8.55], bd: [-0.3, 0.35, -1.6] }), cop(T, 6, [0.2, 0, -8.3], 0.75, { regard: [3.6, 2, -9], face: BABA })], plus: (L) => bx(L, [pointe[0], pointe[1] + 0.02, pointe[2] - 0.07], [0.06, 0.06, 0.16], "#FFF6E0", "mat", undefined, null, undefined, false) };
   }
   // le podium de cagettes ; puis il la serre contre lui

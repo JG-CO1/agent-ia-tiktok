@@ -276,7 +276,7 @@ function calcule(d: Donnees, T: number): ActeurM[] {
         for (let i = 0; i < 3; i++) billet(L, tr(sq.coudeG, [-0.12 - 0.02 * i, -0.62, 0.12 + 0.02 * i], [-1.7, 0.1 * i, 0.3 - 0.28 * i]), 0.12, 0.85); billet(L, tr(sq.coudeD, [0.08, -0.62, 0.14], [-1.7, 0.1, -0.2 + 0.1 * c]), 0.15, 0.85);
       } }));
       const ps = trotte(PELUCHE(d), T).p, c0: V3 = [ps[0], 1.5, ps[2]];
-      A.push(habitant(T, "h1", 0, [-1.05, 0, -4.3], -0.5, "pelle", e.peluche - 1.35, c0, e.peluche + 0.08), habitant(T, "h2", 1, [-2.2, 0, -8.7], 0.1, "paquet", e.peluche - 1.95, c0, e.peluche + 0.2), habitant(T, "h3", 2, [-3.35, 0, -8.0], 0.35, "tasse", e.peluche - 2.4, c0, e.peluche + 0.27), habitant(T, "h4", 3, [-0.9, 0, -7.4], -0.25, "guirlande", e.peluche - 2.2, c0, e.peluche + 0.14));
+      A.push(habitant(T, "h1", 0, [-0.85, 0, -4.4], -0.5, "pelle", e.peluche - 1.35, c0, e.peluche + 0.08), habitant(T, "h2", 1, [-2.0, 0, -9.6], 0.1, "paquet", e.peluche - 1.95, c0, e.peluche + 0.2), habitant(T, "h3", 2, [-3.55, 0, -7.7], 0.35, "tasse", e.peluche - 2.4, c0, e.peluche + 0.27), habitant(T, "h4", 3, [-0.9, 0, -7.4], -0.25, "guirlande", e.peluche - 2.2, c0, e.peluche + 0.14));
       A.push(passant("pa1", 1, T, [[-3.0, -26], [-2.8, -11]], e.c.cadeau - 1.2, 2.0, 2));
       break;
     }
@@ -287,8 +287,8 @@ function calcule(d: Donnees, T: number): ActeurM[] {
         for (let i = 0; i < 10; i++) bx(L, [(i % 2 ? 1 : -1) * 0.29, 0.26 - 0.12 * Math.floor(i / 2), 0.062], [0.44, i < 2 ? 0.07 : 0.03, 0.01], "#4A4E58", "papier", [0, (i % 2 ? 1 : -1) * 0.22, 0], M, undefined, false);
       } }));
       const g = trotte(GP_J(d), T).p, c0: V3 = [g[0], 0.9, g[2]], g0 = e.c.grillepain;
-      A.push(habitant(T, "h1", 0, [0.45, 0, -7.5], -0.45, "pelle", g0 + 0.25, c0, g0 + 1.15), habitant(T, "h2", 1, [-0.55, 0, -10.4], -0.15, "paquet", g0 + 0.12, c0, g0 + 1.3), habitant(T, "h4", 3, [1.5, 0, -8.8], -0.4, "guirlande", g0 + 0.45, c0, g0 + 1.4), habitant(T, "h3", 2, [-1.35, 0, -12.3], 0.0, "tasse", g0 + 0.2, c0, g0 + 1.22));
-      A.push(passant("pa1", 1, T, [[-2.3, -11], [-2.2, -22]], e.c.grillepain - 0.8, 1.8, 2));
+      A.push(habitant(T, "h1", 0, [0.45, 0, -7.5], -0.45, "pelle", g0 + 0.25, c0, g0 + 1.15), habitant(T, "h2", 1, [-0.55, 0, -10.4], -0.15, "paquet", g0 + 0.12, c0, g0 + 1.3), habitant(T, "h4", 3, [1.5, 0, -8.8], -0.4, "guirlande", g0 + 0.45, c0, g0 + 1.4), habitant(T, "h3", 2, [-0.75, 0, -12.7], 0.0, "tasse", g0 + 0.2, c0, g0 + 1.22));
+      A.push(passant("pa1", 1, T, [[-2.0, -13.4], [-2.0, -24]], e.c.grillepain - 0.8, 1.8, 2));
       break;
     }
     case "boude": break;
@@ -394,7 +394,7 @@ function calcule(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "abonne": case "question": {
-      { const c0: V3 = [0.4, 1.8, -0.6], a0 = e.abonne + 0.1; A.push(habitant(T, "h1", 0, [-1.35, 0, -4.6], 0.15, "salue", a0, c0, e.toast + 0.12), habitant(T, "h2", 1, [-0.45, 0, -5.9], 0.1, "paquet", a0 + 0.2, c0, e.toast + 0.2), habitant(T, "h4", 3, [-2.2, 0, -7.0], 0.2, "salue", a0 + 0.12, c0, e.toast + 0.26), habitant(T, "h5", 4, [-1.2, 0, -8.3], 0.1, "tasse", a0 + 0.3, c0, e.toast + 0.16)); }
+      { const c0: V3 = [0.4, 1.8, -0.6], a0 = e.abonne + 0.1; A.push(habitant(T, "h1", 0, [-1.35, 0, -4.6], 0.15, "salue", a0, c0, e.toast + 0.12), habitant(T, "h2", 1, [-0.8, 0, -6.0], 0.1, "paquet", a0 + 0.2, c0, e.toast + 0.2), habitant(T, "h4", 3, [-2.2, 0, -7.0], 0.2, "salue", a0 + 0.12, c0, e.toast + 0.26), habitant(T, "h5", 4, [-1.2, 0, -8.3], 0.1, "tasse", a0 + 0.3, c0, e.toast + 0.16)); }
       const p = LOU_F, pl = pullDe(d, T)!, m = ptM(bout(pl, "g")), k = s === "question" ? 1 : k01(T, e.abonne + 0.2, e.abonne + 0.7), y = Math.sin(T * 6.4), re = s === "question" ? k01(T, e.signe - 0.1, e.signe + 0.3) * (1 - k01(T, e.signe + 1.1, e.signe + 1.5)) : 0;
       const p0 = tient(T, p, -0.1, ECH.lou, { bg: s === "question" ? [0.02, 0.1, -0.15] : mixM([0, 0.1, -0.1], [-2.5 + 0.12 * y, 0.35, -0.4], k), roulis: 0.02 * y * (s === "question" ? 0 : 1), tete: [mel(0, -0.75, re), -0.04, 0.05] }, 2);
       const pose = s === "question" ? saisir(p, -0.1, ECH.lou, p0, { d: m }) : { ...p0, bd: [-0.4, 0.14, -0.7] as Pose["bd"] };

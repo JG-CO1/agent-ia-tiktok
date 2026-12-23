@@ -67,7 +67,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (s === "COU-03" || s === "COU-04") { // papiers découpés lancés en l'air
     const C = ["#F2C83A", "#F4F0E6", "#D84A3A", "#4E8EC0", "#6AA858"], t0 = s === "COU-03" ? k.leveC : k.leveC; for (const x of [-3, 3]) eclats(L, T, t0 + (x > 0 ? 0.08 : 0), [PODIUM[0] + x, 2.4, PODIUM[2]], { n: 70, v: 4.2, dir: [-x * 0.2, 1.5, 0.3], c: C, k: "papier", e: 0.17, g: x * 50 + 200, temps: 0.62 });
     if (s === "COU-04") for (let i = 0; i < 26; i++) { const f = (alea(i * 3) + T * 0.13) % 1; bx(L, [PODIUM[0] - 2.4 + 4.8 * alea(i * 5) + 0.3 * Math.sin(T + i), 4.6 - 3.4 * f, PODIUM[2] - 1.8 + 2.4 * alea(i * 7)], [0.13, 0.02, 0.09], C[i % 5], "papier", [T * 2 + i, i, T * 1.4], null, undefined, false); }
-    if (s === "COU-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 1.95, PODIUM[2] + 0.9], cam.pos, T - k.compter);
+    if (s === "COU-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 2.2, PODIUM[2] + 0.9], cam.pos, T - k.compter);
   }
   if (ou === "mur") grains(L, T, cam.pos, { c: [0, 2.6, 0], s: [12, 4, 5] }, 60, "#FFD8A0", 1.2);
   if (s === "STA-03" || s === "STA-04" || s === "DRI-04") pq(L, [0, -90, 0], [0.1, 0.1], texCarnet());
@@ -88,7 +88,7 @@ function traine(L: ListeO, d: Donnees, T: number): void { let p = balle6(d, T); 
 /** Éclat de lumière à quatre branches qui s'ouvre et s'éteint. */
 function etincelle(L: ListeO, p: V3, cam: V3, u: number): void {
   const k = Math.sin(PI * borne((u + 0.06) / 0.62)); if (k < 0.02) return; const M = tr(null, p, [0, Math.atan2(cam[0] - p[0], cam[2] - p[2]), 0.2 + u * 0.5]);
-  for (const [w, h] of [[0.95, 0.09], [0.09, 0.95], [0.5, 0.5]] as const) L.p.push({ m: tr(M, [0, 0, 0.12], undefined, [w * k * 1.1, h * k * 1.1, 1]), tex: texHalo(), alpha: true, additif: true, opac: 0.95, brut: 1.8 });
+  for (const [w, h] of [[0.7, 0.045], [0.045, 0.7], [0.16, 0.16]] as const) L.p.push({ m: tr(M, [0, 0, 0.12], undefined, [w * k * 1.1, h * k * 1.1, 1]), tex: texHalo(), alpha: true, additif: true, opac: 0.75, brut: 1.3 });
 }
 /** La craie trace la fuite du ballon sur le béton ; la boucle est déjà dessinée. */
 function craieAuSol(L: ListeO, d: Donnees, T: number): void {

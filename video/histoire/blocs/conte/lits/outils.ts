@@ -1,4 +1,5 @@
 /** « Règle n°24 » (lits) — petits outils : vecteurs, mémoire, corps posé SUR un lit qui vole (squelette calculé dans le repère du lit). PUR. */
+import * as THREE from "three";
 import { nuance } from "../atelier/decors";
 import { bx, sp, type ListeO } from "../atelier/dessin";
 import { acteur, type ActeurM, type Face, type Style } from "../atelier/persos";
@@ -13,12 +14,26 @@ export const dist = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] 
 /** Place d'un corps dans le repère d'un lit : pieds, lacet, bascule. */
 export type Loc = { p: V3; ry?: number; rx?: number };
 export const emporte = (M: M4, sq: SqP): SqP => Object.fromEntries(Object.entries(sq).map(([k, m]) => [k, (m as M4).clone().premultiply(M)])) as unknown as SqP;
-export type OptA = Partial<ActeurM> & { mains?: { g?: V3; d?: V3 }; kMains?: number };
+/** Avant-bras dirigés vers un point du repère du BUSTE (le coude du squelette ne plie que vers l'avant : bras croisés, mains jointes). */
+export type AvB = { g?: V3; d?: V3; k?: number; /** les coudes rentrent vers le ventre */ r?: number };
+export type OptA = Partial<ActeurM> & { mains?: { g?: V3; d?: V3 }; kMains?: number; av?: AvB };
+export const CR = (k = 1): AvB => ({ g: [-0.5, 0.52, 0.5], d: [0.5, 0.72, 0.66], k, r: 0.2 });
+export const FR = (k = 1): AvB => ({ g: [-0.5, 0.68, 0.48], d: [0.5, 0.86, 0.62], k, r: 0.2 });
+export const PRIE = (k = 1): AvB => ({ g: [0.1, 0.82, 0.86], d: [-0.1, 0.82, 0.86], k });
+function dirige(sq: SqP, a: AvB): SqP {
+  const r = { ...sq }, inv = sq.torse.clone().invert(), k = a.k ?? 1; if (k < 0.01) return sq;
+  for (const [n, c] of [["coudeG", a.g], ["coudeD", a.d]] as Array<["coudeG" | "coudeD", V3 | undefined]>) {
+    if (!c) continue; const m = inv.clone().multiply(sq[n]), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); m.decompose(p, q, s); p.x -= Math.sign(p.x) * (a.r ?? 0) * k;
+    const y = p.clone().sub(new THREE.Vector3(...c)).normalize(), z = new THREE.Vector3(0, 0.55, 1); z.addScaledVector(y, -z.dot(y)).normalize(); const x = new THREE.Vector3().crossVectors(y, z);
+    q.slerp(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), k); r[n] = sq.torse.clone().multiply(new THREE.Matrix4().compose(p, q, s));
+  }
+  return r;
+}
 /** Personnage posé sur (ou accroché à) un lit de repère `M` et de lacet `ryL`. Les points de `mains` sont dans le repère du lit. */
 export function sur(id: string, M: M4, ryL: number, loc: Loc, ech: number, pose: Pose, style: Style, face: Face, o: OptA = {}): ActeurM {
-  const { mains, kMains, ...r } = o, ry = loc.ry ?? 0, rx = loc.rx ?? 0;
+  const { mains, kMains, av, ...r } = o, ry = loc.ry ?? 0, rx = loc.rx ?? 0;
   const q = mains ? saisir(loc.p, ry, ech, pose, mains, kMains ?? 1, rx) : pose;
-  return acteur(id, pt(M, loc.p), ryL + ry, ech, q, style, face, { posture: "assis", ...r, sq: emporte(M, squelette(loc.p, ry, q, ech, rx)), etat: { enLair: true, saisit: ["montant", "panneau-lit", "barreau", "longeron"], ...(r.etat ?? {}) } });
+  return acteur(id, pt(M, loc.p), ryL + ry, ech, q, style, face, { posture: "assis", ...r, sq: emporte(M, av ? dirige(squelette(loc.p, ry, q, ech, rx), av) : squelette(loc.p, ry, q, ech, rx)), etat: { enLair: true, saisit: ["montant", "panneau-lit", "barreau", "longeron"], ...(r.etat ?? {}) } });
 }
 /** Assis sur une assise à `h` (repère du lit, pieds de la pose à y = 0), jambes pendantes. */
 export const assisBord = (T: number, h: number, ech: number, haut: Partial<Pose> = {}, g = 0): Pose => {
@@ -33,9 +48,9 @@ export const allonge = (T: number, h: number, ech: number, haut: Partial<Pose> =
 export const ventre = (lev: number, tete: V3 = [0, 0, 0], haut: Partial<Pose> = {}): Pose => ({ y: 0, torse: -lev, tete: [tete[0], -(PI / 2 - lev) * 0.86 + tete[1], tete[2]], jg: [0.05, 0.03, 0.1], jd: [0.05, 0.03, 0.1], bg: [-1.2, 0.2, -0.8], bd: [-1.2, 0.2, -0.8], ...haut });
 /** Couché sur le dos, tête un peu relevée par l'oreiller. */
 export const dos = (T: number, haut: Partial<Pose> = {}, g = 0): Pose => { const r = Math.sin(T * 1.5 + g) * 0.02; return { y: 0, torse: 0.1 + r, tete: [0, 0.12, 0], jg: [0, 0.03, 0.02], jd: [0, 0.03, 0.02], bg: [0.02, 0.05, -0.1], bd: [0.02, 0.05, -0.1], ...haut }; };
-export const CROISE: { bg: Mb; bd: Mb } = { bg: [-0.86, -0.52, -1.72], bd: [-0.98, -0.5, -1.62] };
+export const CROISE: { bg: Mb; bd: Mb } = { bg: [-0.72, -0.2, -1.4], bd: [-0.92, -0.2, -1.4] };
 /** Bras serrés contre soi (froid). */
-export const SERRE: { bg: Mb; bd: Mb } = { bg: [-0.7, -0.62, -2.05], bd: [-0.82, -0.6, -1.95] };
+export const SERRE: { bg: Mb; bd: Mb } = { bg: [-0.82, -0.22, -1.6], bd: [-1.02, -0.22, -1.6] };
 
 // ------------------------------------------------------------------ Le pyjama à fusées : même tissu pour les deux frères
 /** Petite fusée cousue, à plat sur une face de tissu (repère `M`, centre `p`, taille `e`, penchée de `a`). */

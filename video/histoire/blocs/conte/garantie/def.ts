@@ -107,7 +107,7 @@ function nuit(L: ListeO, d: Donnees, T: number, cam: Cam, ou: string, p: string)
   const e = E(d);
   if (ou === "noir") {
     // le réveil s'allume seul : l'écran n'est jamais vide plus d'un quart de seconde
-    if (p === "s8p2" || T > e.nuit + 0.25) { pq(L, REVEIL, [0.72, 0.33], texHeure("3:00"), { r: [0, PI, 0], brut: 1.3 }); pq(L, [REVEIL[0], REVEIL[1], REVEIL[2] - 0.02], [1.5, 1.0], texHalo(), { r: [0, PI, 0], alpha: true, additif: true, opac: 0.14, brut: 0.8 }); }
+    if (p === "s8p2" || T > e.nuit + 0.25) { pq(L, REVEIL, [0.72, 0.33], texHeure("3:00"), { r: [0, PI, 0], brut: 1.05 + 0.4 * (0.5 + 0.5 * Math.cos((T - e.nuit) * PI * 2)) ** 2 }); pq(L, [REVEIL[0], REVEIL[1], REVEIL[2] - 0.02], [1.5, 1.0], texHalo(), { r: [0, PI, 0], alpha: true, additif: true, opac: 0.07 + 0.17 * (0.5 + 0.5 * Math.cos((T - e.nuit) * PI * 2)) ** 2, brut: 0.8 }); }
     if (p.startsWith("s7")) return;
     const a = P8(T), k = p === "s8p1" ? k01(T, e.yeux, e.yeux + 0.14) : 1, s = p === "s8p2" || T > e.yeux + 0.62;
     if (k > 0.04) pq(L, [0, 0.4 + (1 - k) * 0.06, 0.43], [0.86, 0.86 * k], texLueur(s), { M: a.sq.tete, alpha: true, brut: 1.25 });

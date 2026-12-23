@@ -75,8 +75,8 @@ export const LUNE: V3 = [6, 92, -400];
 export function ecart(d: Donnees, T: number): number {
   const e = E(d), s = seg(d, T);
   if (s === "revoir") return 0.62 + 0.05 * Math.sin(T * 1.3);
-  if (s === "chiale") return mel(0.3, 0.2, k01(T, e.c.chiale, e.c.colle));
-  if (s === "colle") return mel(mel(0.28, 0.72, k01(T, e.c.colle + 0.05, e.c.colle + 0.75)), 0, borne((T - e.choc + 0.3) / 0.3) ** 2);
+  if (s === "chiale") return mel(0.42, 0.34, k01(T, e.c.chiale, e.c.colle));
+  if (s === "colle") return mel(mel(0.36, 0.72, k01(T, e.c.colle + 0.05, e.c.colle + 0.75)), 0, borne((T - e.choc + 0.3) / 0.3) ** 2);
   return 0;
 }
 export function lits(d: Donnees, T: number): Partial<Record<"ilyes" | "nassim" | "voisin" | "colette" | "soeurs", EtatLit>> {
@@ -91,7 +91,7 @@ export function lits(d: Donnees, T: number): Partial<Record<"ilyes" | "nassim" |
       return { ilyes: { p: [PLACE_I[0] + 0.7 * k01(T, e.leve, e.dehors) + tr * 0.02 * Math.sin(T * 51), y + 0.05 * Math.sin(T * 9) * a, PLACE_I[2] - 1.1 * k01(T, e.dehors - 0.1, e.c.pleinciel + 0.35)], ry: PI, tg: -0.34 * k01(T, e.leve, e.leve + 0.3) * (1 - 0.7 * k01(T, e.deploie, e.dehors)), rl: 0.05 * Math.sin(T * 5) * a, aile: a, amp: 0.8, f: 2.2, dihedre: 0.1, pattes: T < e.leve + 0.05 ? "sol" : T < e.deploie + 0.2 ? "cabre" : "nage", lampe: 1 } };
     }
     case "pleinciel": return { ilyes: vole(T, [0, 27, 2 * u], 0.1, { f: 0.9, amp: 0.6, pattes: "pend", lampe: 1 }) };
-    case "plane": return { soeurs: vole(T, [0.05, 26, 0.7 * u], PI + 0.12, { f: 1.0, amp: 0.5, g: 1.2, lampe: 1 }), ilyes: vole(T, [4.6 - 3.0 * u, 29.6 + 0.2 * u, -8.5], -PI / 2 + 0.75, { f: 1.1, amp: 0.6, pattes: "nage", lampe: 1 }) };
+    case "plane": return { soeurs: vole(T, [0.05, 26, 0.7 * u], PI + 0.12, { f: 1.0, amp: 0.5, g: 1.2, lampe: 1 }), ilyes: vole(T, [4.6 - 3.0 * u, 31.0 + 0.2 * u, -8.5], -PI / 2 + 0.75, { f: 1.1, amp: 0.6, pattes: "nage", lampe: 1 }) };
     case "voisin": case "pardon": return { voisin: vole(T, [RUE_V[0], 24, RUE_V[2]], PI, { f: 0.8, amp: 0.45, lampe: 1 }) };
     case "hop": {
       const q = borne((T - e.tombe) / (e.touche - e.tombe)), v = q * q * (1.0 + 0.0 * q), y = mel(17.5, 0, borne(v * 1.0)), ap = T - e.touche;
@@ -106,7 +106,7 @@ export function lits(d: Donnees, T: number): Partial<Record<"ilyes" | "nassim" |
     case "nuages": { const y = -7 + 11 * lisse((T - e.perce + 0.35) / 0.75) - 0.7 * k01(T, e.perce + 0.4, e.perce + 1.0); return { ilyes: vole(T, [0, y, 1.5 * u], 0.12, { f: 1.4, amp: 0.95, tg: -0.75 * (1 - k01(T, e.perce, e.perce + 0.75)), pattes: T < e.perce + 0.5 ? "nage" : "pend", lampe: 1 }) }; }
     case "caille": return { ilyes: vole(T, [0, 4, 0], PI + 0.18, { f: 0.8, amp: 0.35, dihedre: 0.35, pattes: "mou", givre: 1, lampe: 1 }) };
     case "moi": return { ilyes: vole(T, [0, 4 + 0.95 * k01(T, e.cran, e.cran + 0.17) + 0.14 * sursaut(T, e.cran + 0.15, 15, 0.22) * (T > e.cran + 0.15 ? 1 : 0), 0], PI + 0.12, { f: 0.7, amp: 0.45, dihedre: -0.6 * Math.exp(-(((T - e.cran - 0.12) / 0.13) ** 2)), pattes: T > e.cran - 0.12 && T < e.cran + 0.45 ? "saute" : "mou", givre: 0.8, lampe: 1 }) };
-    case "autre": return { ilyes: vole(T, [2.0, 4.2, 0], PI + 0.3, { f: 0.6, amp: 0.35, pattes: "mou", givre: 0.8, lampe: 1 }), nassim: vole(T, [-3.6, 11.5, -74], PI, { f: 0.5, amp: 0.45, g: 2, neige: 1, lampe: 1 }) };
+    case "autre": return { ilyes: vole(T, [2.0, 4.2, 0], PI + 0.3, { f: 0.6, amp: 0.35, pattes: "mou", givre: 0.8, lampe: 1 }), nassim: vole(T, [0.7, 15.2, -52], PI, { f: 0.5, amp: 0.45, g: 2, neige: 1, lampe: 1 }) };
     case "lui": return { nassim: vole(T, [0, 4.2, -3], PI, { f: 0.5, amp: 0.35, g: 2, pattes: "mou", neige: 1, lampe: 1, traits: 21 }) };
     case "cheveux": return { nassim: vole(T, [0, 4.2, -3], PI, { f: 0.5, amp: 0.35, g: 2, pattes: "mou", neige: 1, lampe: 1, traits: 21 }) };
     case "temps": return { nassim: vole(T, [0, 4.2, -3], PI, { f: 0.5, amp: 0.3, g: 2, pattes: "mou", neige: 0.8, lampe: 1, traits: 21 }) };

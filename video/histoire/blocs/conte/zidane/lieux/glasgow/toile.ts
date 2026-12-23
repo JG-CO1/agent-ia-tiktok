@@ -86,8 +86,10 @@ export const texPage = (g: number, quest = false): THREE.CanvasTexture => textur
 });
 /** Drap de pluie sur une vitre. */
 export const texBuee = (): THREE.CanvasTexture => texture("gla-buee", 512, 512, (c) => { c.clearRect(0, 0, 512, 512); const G = c.createRadialGradient(256, 256, 10, 256, 256, 250); G.addColorStop(0, "rgba(235,242,255,0.75)"); G.addColorStop(0.55, "rgba(225,234,252,0.4)"); G.addColorStop(1, "rgba(220,230,250,0)"); c.fillStyle = G; c.fillRect(0, 0, 512, 512); });
+/** Reflets d'une vitre propre : deux bandes en biais, presque rien ailleurs (le visage derrière reste net). */
+export const texReflet = (): THREE.CanvasTexture => texture("gla-reflet", 512, 512, (c) => { c.clearRect(0, 0, 512, 512); c.fillStyle = "rgba(215,230,255,0.05)"; c.fillRect(0, 0, 512, 512); for (const [x, l, a] of [[60, 34, 0.26], [112, 12, 0.2], [400, 46, 0.2], [462, 12, 0.16]] as const) { c.fillStyle = `rgba(240,246,255,${a})`; c.beginPath(); c.moveTo(x + 90, 0); c.lineTo(x + 90 + l, 0); c.lineTo(x - 90 + l, 512); c.lineTo(x - 90, 512); c.fill(); } c.strokeStyle = "rgba(240,246,255,0.5)"; c.lineWidth = 6; c.strokeRect(3, 3, 506, 506); });
 /** Contrat posé sur la table : lignes grises, signature. */
-export const texContrat = (k: number): THREE.CanvasTexture => texture(`gla-contrat|${Math.round(k * 10)}`, 700, 900, (c) => {
+export const texContrat = (k: number): THREE.CanvasTexture => texture(`gla-contrat|${Math.round(k * 20)}`, 700, 900, (c) => {
   c.fillStyle = "#FBF8F0"; c.fillRect(0, 0, 700, 900); ecrire(c, "CONTRAT", 350, 90, 420, 90, "#26304E"); c.fillStyle = "rgba(50,46,60,0.4)"; for (let y = 180; y < 620; y += 34) c.fillRect(70, y, 560 - ((y * 13) % 120), 12);
   ecrire(c, "2001", 170, 690, 200, 70, "#26304E", undefined, MAIN); c.strokeStyle = "#1E3AA8"; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); const n = Math.round(60 * k); for (let i = 0; i <= n; i++) { const u = i / 60; c.lineTo(330 + 300 * u, 780 + 46 * Math.sin(u * 17) * (1 - 0.6 * u)); } c.stroke();
 });

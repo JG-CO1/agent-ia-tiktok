@@ -11,8 +11,8 @@ import { CHAT_ACCUEIL, CHAT_COULOIR, CHAT_RUE, CHAT_TRAVERSE, DEUX_CHAT, E, EC, 
 import { marcheChat } from "./chat";
 import { texSigne } from "./toile";
 
-type Geste = "bras" | "salut" | "bouche" | "applaudit";
-type Porte = "cadeau" | "canne" | /** petit tableau du score, brandi quand le roi tombe */ "ardoise";
+type Geste = "bras" | /** un seul poing levé */ "poing" | "salut" | "bouche" | "applaudit";
+type Porte = "cadeau" | "canne" | /** rien dans la main droite : il salue de la gauche */ "gauche";
 type Temoin = { id: string; p: V3; ry: number; s: Style; ech: number; geste: Geste; /** retard de la réaction */ dec: number; tient?: Porte };
 const loc = (p: V3, ry: number, v: V3): V3 => [p[0] + v[0] * Math.cos(ry) + v[2] * Math.sin(ry), p[1] + v[1], p[2] - v[0] * Math.sin(ry) + v[2] * Math.cos(ry)];
 
@@ -31,24 +31,26 @@ const AGES_S: Style[] = [
 ];
 const paquetTenu = (L: ListeO, sq: ActeurM["sq"], c: string): void => { const M = sq.torse.clone().multiply(tr(null, [0, 0.42, 0.62])); bx(L, [0, 0, 0], [0.5, 0.42, 0.42], c, "papier", undefined, M, undefined, false); bx(L, [0, 0, 0], [0.1, 0.44, 0.44], "#FFE2A0", "tissu", undefined, M, undefined, false); bx(L, [0, 0, 0], [0.52, 0.44, 0.1], "#FFE2A0", "tissu", undefined, M, undefined, false); for (const s of [-1, 1]) bx(L, [s * 0.09, 0.27, 0], [0.17, 0.11, 0.08], "#FFE2A0", "tissu", [0, 0, s * 0.5], M, undefined, false); };
 
+/** L'ardoise du score, pendue à la fenêtre ; elle se balance quand la partie se décide. */
+const ardoise = (L: ListeO, T: number, x: number, y: number, fil: number, fort: number): void => { const u = Math.max(0, T - fort), M = tr(null, [x, y + 0.36 + fil, -3.2], [0, 0, 0.035 * Math.sin(T * 1.9) + (T > fort ? 0.09 * Math.exp(-u * 1.6) * Math.sin(u * 9) : 0)]); for (const c of [-1, 1]) bx(L, [c * 0.34, -fil / 2, 0], [0.03, fil, 0.03], "#8A5430", "bois", undefined, M, undefined, false); bx(L, [0, -fil - 0.36, -0.02], [1.04, 0.72, 0.06], "#8A5430", "bois", undefined, M, undefined, false); pq(L, [0, -fil - 0.36, 0.022], [0.94, 0.62], texSigne(["PATATE 9", "JADE 0"], "#24443A", "#FFFFFF", 0.94 / 0.62, true), { M, lum: 0.25 }); };
 /** Un témoin : occupé, puis il tourne la tête vers `cible` (dès `vu`), et réagit à `fort`. */
-function temoin(q: Temoin, T: number, cible: V3, vu: number, fort: number, i: number, haut = 0): ActeurM {
+function temoin(q: Temoin, T: number, cible: V3, vu: number, fort: number, i: number, plus?: (L: ListeO) => void): ActeurM {
   const { p, ry, ech } = q, a = k01(T, vu + q.dec, vu + q.dec + 0.38), b = k01(T, fort + q.dec, fort + q.dec + 0.34), fin = T - fort - q.dec, g = i * 1.7;
   const r = regarde(p, ry, ech, cible, 1, 1.05), busy: [number, number, number] = [0.18 * Math.sin(T * 0.9 + g), 0.1 + 0.05 * Math.sin(T * 1.4 + g), 0];
   const tete: [number, number, number] = [mel(busy[0], r[0], a), mel(busy[1], r[1] - 0.04 * b, a) + 0.05 * Math.sin(T * 5 + g) * b, 0.07 * Math.sin(T * 1.3 + g) + 0.05 * b];
-  const tient2 = q.tient === "cadeau", base = plante(p, ry, ech, respire({ ...debout(T, g), torse: 0.05 + 0.03 * Math.sin(T * 1.1 + g) - 0.09 * b, tete, ...(tient2 ? { bg: [-0.62, 0.02, -0.95], bd: [-0.62, 0.02, -0.95] } : q.tient === "canne" ? { bd: [-0.42, 0.12, -0.42], bg: [-0.1, 0.1, -0.35] } : { bg: [-0.2, 0.1, -0.5], bd: [-0.25, 0.1, -0.6] }) } as Pose, T, g, b * 0.5));
-  const onde = Math.sin(fin * 11 + g), main = q.tient === "canne" ? "g" : "d";
+  const tient2 = q.tient === "cadeau", base = plante(p, ry, ech, respire({ ...debout(T, g), torse: 0.05 + 0.03 * Math.sin(T * 1.1 + g) - 0.09 * b, tete, ...(tient2 ? { bg: [-0.62, 0.02, -0.95], bd: [-0.62, 0.02, -0.95] } : q.tient === "canne" ? { bd: [-0.42, 0.12, -0.42], bg: [-0.1, 0.1, -0.35] } : q.tient === "gauche" ? { bg: [-0.2, 0.1, -0.5], bd: [-0.04, 0.05, -0.16] } : { bg: [-0.2, 0.1, -0.5], bd: [-0.25, 0.1, -0.6] }) } as Pose, T, g, b * 0.5));
+  const onde = Math.sin(fin * 11 + g), main = q.tient ? "g" : "d";
   let pose: Pose = base;
-  if (q.geste === "bras") pose = mixP(base, { ...base, bg: [-2.7 + 0.12 * onde, 0.34, -0.3], ...(q.tient === "canne" ? {} : { bd: [-2.7 - 0.12 * onde, 0.34, -0.3] as Pose["bd"] }) }, b);
+  if (q.geste === "bras" && !q.tient) pose = mixP(base, { ...base, bg: [-2.7 + 0.12 * onde, 0.34, -0.3], bd: [-2.7 - 0.12 * onde, 0.34, -0.3] }, b);
+  else if (q.geste === "poing" || q.geste === "bras") pose = { ...base, [main === "g" ? "bg" : "bd"]: mixM(main === "g" ? base.bg : base.bd, [-2.75 + 0.14 * onde, 0.22, -0.35], b) };
   else if (q.geste === "salut") pose = { ...base, [main === "g" ? "bg" : "bd"]: mixM(main === "g" ? base.bg : base.bd, [-2.35, 0.3 + 0.2 * onde, -0.6], b) };
   else if (q.geste === "bouche" && !tient2) pose = saisir(p, ry, ech, base, { [main]: loc(p, ry, [(main === "g" ? 1 : -1) * 0.12, 1.6 * ech, 0.56 * ech]) }, b);
   else if (q.geste === "applaudit") { const e = 0.09 + 0.09 * Math.abs(Math.sin(fin * 10 + g)); pose = saisir(p, ry, ech, base, { g: loc(p, ry, [e, 1.42 * ech, 0.62 * ech]), d: loc(p, ry, [-e, 1.42 * ech, 0.62 * ech]) }, b); }
-  if (q.tient === "ardoise") { const h = mel(0.98, mel(1.9, 2.0, haut), b), z = mel(0.44, 0.3, b); pose = saisir(p, ry, ech, { ...base, torse: 0.02 }, { g: loc(p, ry, [0.3, h + 0.02 * Math.sin(T * 6), z]), d: loc(p, ry, [-0.3, h - 0.02 * Math.sin(T * 6), z]) }); }
   const joie = q.geste !== "bouche", f: Face = b > 0.4 ? F(joie ? "joie" : "grand", "haut", joie ? "rire" : "o", [0, 0]) : F(a > 0.5 ? "grand" : "normal", a > 0.5 ? "haut" : "doux", a > 0.5 ? "doux" : "sourire", [0, a > 0.5 ? 0.1 : 0.2]);
   const cl = f.yeux !== "joie" && (T * 0.29 + g) % 1 < 0.035;
   return acteur(q.id, p, ry, ech, pose, q.s, cl ? { ...f, yeux: "ferme" } : f, { figurant: true, ouv: b > 0.4 ? 1 : 0, plus: (L, sq) => {
+    plus?.(L);
     if (tient2) paquetTenu(L, sq, i % 2 ? "#D8483E" : "#3E78B8");
-    if (q.tient === "ardoise") { const a = pt(mainDe(sq, "g"), [0, 0, 0]), c = pt(mainDe(sq, "d"), [0, 0, 0]), M = tr(null, [(a[0] + c[0]) / 2 + 0.1 * Math.sin(ry), (a[1] + c[1]) / 2 + 0.17, (a[2] + c[2]) / 2 + 0.1 * Math.cos(ry)], [-0.06, ry, Math.atan2(a[1] - c[1], 0.7)], 1, "YXZ"); bx(L, [0, 0, -0.025], [0.74, 0.54, 0.05], "#8A5430", "bois", undefined, M, undefined, false); pq(L, [0, 0, 0.012], [0.66, 0.46], texSigne(["PATATE 9", "JADE 0"], "#24443A", "#FFFFFF", 0.66 / 0.46, true), { M }); }
     if (q.tient === "canne") { const m = pt(mainDe(sq, "d"), [0, -0.05, 0.06]); tube(L, [m[0], m[1] + 0.05, m[2]], [m[0], p[1] + 0.02, m[2]], 0.06, "#8A5430", "bois"); bx(L, [m[0], m[1] + 0.06, m[2]], [0.09, 0.08, 0.26], "#6A3E22", "bois", [0, ry, 0], null, undefined, false); }
   } });
 }
@@ -58,26 +60,26 @@ const R = TROTTOIR;
 /** Réveillon : ils flânent devant les vitrines ; le chat vient de passer. */
 const VITRINES: Temoin[] = [
   { id: "vitrine0", p: [-14.2, R, 6.75], ry: 0.6, s: RUE_S[0], ech: 0.98, geste: "bouche", dec: 0.0 }, { id: "vitrine1", p: [-15.9, R, 6.9], ry: 0.2, s: RUE_S[1], ech: 1, geste: "bras", dec: 0.14, tient: "cadeau" },
-  { id: "vitrine2", p: [-13.9, R, 4.0], ry: 0.7, s: RUE_S[3], ech: 1.0, geste: "salut", dec: 0.08, tient: "canne" }, { id: "vitrine3", p: [-16.6, R, 4.2], ry: 0.9, s: RUE_S[2], ech: 0.8, geste: "bras", dec: 0.2 },
+  { id: "vitrine2", p: [-13.6, R, 3.66], ry: 0.35, s: RUE_S[3], ech: 1.0, geste: "salut", dec: 0.08, tient: "gauche" }, { id: "vitrine3", p: [-16.6, R, 4.2], ry: 0.9, s: RUE_S[2], ech: 0.8, geste: "bras", dec: 0.2 },
 ];
 /** Au feu : ils flânent, puis le voient appuyer. */
 const AU_FEU: Temoin[] = [{ id: "feu0", p: [0.98, R, 7.6], ry: PI + 0.7, s: RUE_S[0], ech: 0.98, geste: "bouche", dec: 0.02 }];
-/** Rattroupés derrière lui, sur le bord du trottoir, pendant qu'il traverse. */
+/** Attroupés derrière lui, sur le bord du trottoir, pendant qu'il traverse. */
 const BORD: Temoin[] = [
-  { id: "bord0", p: [-0.3, R, 6.35], ry: PI - 0.1, s: RUE_S[1], ech: 1, geste: "bras", dec: 0.0, tient: "cadeau" }, { id: "bord1", p: [0.8, R, 6.0], ry: PI, s: RUE_S[2], ech: 0.84, geste: "bras", dec: 0.12 },
-  { id: "bord2", p: [1.95, R, 6.45], ry: PI + 0.15, s: RUE_S[3], ech: 1.02, geste: "salut", dec: 0.2, tient: "canne" },
+  { id: "bord0", p: [-0.3, R, 6.55], ry: PI - 0.1, s: RUE_S[1], ech: 1, geste: "bras", dec: 0.0, tient: "cadeau" }, { id: "bord1", p: [1.05, R, 5.75], ry: PI, s: RUE_S[2], ech: 0.84, geste: "bras", dec: 0.12 },
+  { id: "bord2", p: [2.3, R, 6.55], ry: PI + 0.15, s: RUE_S[3], ech: 1.02, geste: "salut", dec: 0.2 },
 ];
 const ACCUEIL_G: Temoin[] = [{ id: "pens0", p: [-1.5, 0, -1.95], ry: 0.3, s: AGES_S[1], ech: 0.94, geste: "salut", dec: 0.1, tient: "canne" }];
 const COULOIR_G: Temoin[] = [
-  { id: "pens1", p: [-7.0, 0, 4.46], ry: 0.95, s: AGES_S[0], ech: 0.92, geste: "salut", dec: 0.0 }, { id: "pens3", p: [-10.7, 0, 5.75], ry: 1.5, s: AGES_S[3], ech: 0.96, geste: "salut", dec: 0.2, tient: "canne" },
+  { id: "pens1", p: [-6.4, 0, 4.4], ry: 0.95, s: AGES_S[0], ech: 0.92, geste: "salut", dec: 0.0 }, { id: "pens3", p: [-11.1, 0, 5.95], ry: 1.5, s: AGES_S[3], ech: 0.96, geste: "salut", dec: 0.2, tient: "canne" },
 ];
 /** Autour de la table, à la fin : plus personne n'est seul. */
 const TABLE_G: Temoin[] = [
-  { id: "pens4", p: [-0.98, 0, -2.86], ry: 0.3, s: AGES_S[1], ech: 0.98, geste: "bras", dec: 0.1 }, { id: "pens5", p: [0.64, 0, -2.76], ry: -0.18, s: AGES_S[2], ech: 0.74, geste: "bras", dec: 0.02, tient: "ardoise" },
-  { id: "pens6", p: [1.74, 0, -2.32], ry: -0.7, s: AGES_S[0], ech: 0.8, geste: "bras", dec: 0.18 },
+  { id: "pens4", p: [-1.2, 0, -2.8], ry: 0.3, s: AGES_S[1], ech: 0.98, geste: "poing", dec: 0.1 }, { id: "pens5", p: [0.56, 0, -2.84], ry: -0.18, s: AGES_S[2], ech: 0.84, geste: "applaudit", dec: 0.02 },
+  { id: "pens6", p: [1.9, 0, -2.1], ry: -0.75, s: AGES_S[0], ech: 0.8, geste: "applaudit", dec: 0.18 },
 ];
 const SALUENT: Temoin[] = [
-  { id: "salut0", p: [-11.2, R, 4.7], ry: 1.4, s: RUE_S[0], ech: 0.98, geste: "salut", dec: 0.05 }, { id: "salut1", p: [-12.8, R, 5.6], ry: 1.5, s: RUE_S[1], ech: 1.02, geste: "bras", dec: 0.25 }, { id: "salut2", p: [-13.0, R, 4.45], ry: 1.4, s: RUE_S[2], ech: 0.8, geste: "bras", dec: 0.15 },
+  { id: "salut0", p: [-11.2, R, 4.7], ry: 1.4, s: RUE_S[0], ech: 0.98, geste: "salut", dec: 0.05 }, { id: "salut1", p: [-12.9, R, 5.8], ry: 1.5, s: RUE_S[1], ech: 1.02, geste: "bras", dec: 0.25 }, { id: "salut2", p: [-13.7, R, 4.35], ry: 1.4, s: RUE_S[2], ech: 0.8, geste: "bras", dec: 0.15 },
 ];
 /** Instant où un trajet dépasse l'abscisse `x`. */
 const passe = (j: Parameters<typeof parcouru>[0], x: number): number => { for (let T = j.t0; T < j.t1; T += 1 / 30) if (marcheChat(j, T, EC).p[0] >= x) return T; return j.t1; };
@@ -94,9 +96,8 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "accueil": return ACCUEIL_G.map((q, i) => temoin(q, T, tete(CHAT_ACCUEIL(d), T), e.c("accueil") + 0.1, e.salue + 0.15, i));
     case "couloir": { const j = CHAT_COULOIR(d); return COULOIR_G.map((q, i) => { const x = e.c("couloir") + 0.05; return temoin(q, T, tete(j, T), x - 0.6, x + 0.1, i); }); }
     case "deux": { const c = tete(DEUX_CHAT(d), T); return SALUENT.map((q, i) => temoin(q, T, c, e.c("deux") - 0.4, e.c("deux") + 0.25, i)); }
-    case "perds": return TABLE_G.map((q, i) => temoin(q.tient ? q : { ...q, geste: "bouche" }, T, [TBL.x, YP, TBL.z], e.c("perds") - 1, q.tient ? e.c("perds") + 0.12 : e.tombe + 0.12, i));
-    case "laisse": return TABLE_G.map((q, i) => temoin(q, T, [TBL.x, YP + 0.2, TBL.z], e.c("laisse") - 1, q.tient === "ardoise" ? e.c("laisse") - 1 : e.bras + 0.06, i, k01(T, e.bras, e.bras + 0.3)));
-    case "question": return TABLE_G.map((q, i) => temoin(q, T, [TBL.x, YP + 0.2, TBL.z], e.c("question") - 1, 1e9, i));
+    case "perds": return TABLE_G.slice(0, 1).map((q, i) => temoin({ ...q, geste: "bouche" }, T, [TBL.x, YP, TBL.z], e.c("perds") - 1, e.tombe + 0.12, i, (L) => ardoise(L, T, 0.8, 2.3, 1.1, e.tombe)));
+    case "laisse": return TABLE_G.filter((q) => q.id !== "pens6" || T >= e.gagne - 0.04).map((q, i) => temoin(q, T, [TBL.x, YP + 0.2, TBL.z], e.c("laisse") - 1, e.bras + 0.06, i, i ? undefined : (L) => ardoise(L, T, 0.66, 2.94, 0.42, e.bras)));
     default: return [];
   }
 }

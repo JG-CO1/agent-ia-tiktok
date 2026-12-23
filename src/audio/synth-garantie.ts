@@ -47,6 +47,8 @@ const tas = (g: number, n: number) => fait(0.95, (b) => { const r = rng(g); for 
 /** la chaussette : une note de cuivre qui tourne de l'œil */
 const puanteur = () => fait(0.95, (b) => { ajouter(b, passeBas(osc(0.85, (t) => 150 * 2 ** (-0.55 * lisse(t / 0.8)) * (1 + 0.05 * Math.sin(TAU * 7 * t)), (t) => att(t, 0.03) * lisse((0.85 - t) / 0.35) * (0.75 + 0.25 * Math.sin(TAU * 21 * t)), glotte), (t) => 500 + 1300 * bosse(t, 0.85)), 0, 1.1); ajouter(b, bande(0.6, 62200, () => 420, 2, (t) => bosse(t, 0.6) * 0.3 * (0.5 + 0.5 * Math.sin(TAU * 13 * t))), 0.1); });
 const bouton = (f: number) => fait(0.22, (b) => { ajouter(b, cloche(f, 0.12, BOIS, 0.012, { frappe: 0.8, brillance: 5000 }), 0, 1); ajouter(b, cloche(f * 0.74, 0.12, BOIS, 0.014, { frappe: 0.7, brillance: 4200 }), 0.06, 0.7); ajouter(b, choc(150, 0.35, 62300), 0); });
+/** le panier retombe : plastique creux qui rebondit deux fois, articles qui roulent */
+const panierS = () => fait(1.3, (b) => { [[0, 1], [0.3, 0.55], [0.46, 0.3]].forEach(([a, v], k) => { ajouter(b, choc(170, v, 62500 + k, 1700), a); ajouter(b, cloche(520 - 40 * k, 0.2, BOIS, 0.03, { frappe: 0.7, brillance: 2600 }), a, v); }); ajouter(b, tas(62520, 7), 0.12, 0.6); });
 /** l'ado s'allume : petit ventilateur, puis trois notes qui montent */
 const allume = () => fait(1.1, (b) => { ajouter(b, osc(0.5, (t) => 90 + 420 * lisse(t / 0.45), (t) => att(t, 0.05) * lisse((0.5 - t) / 0.1) * 0.35, gorge), 0); [72, 76, 79, 84].forEach((m, k) => { ajouter(b, cloche(midi(m), 0.6, PARTIELS_CHAUDE, 0.16, { frappe: 0.15 }), 0.14 + 0.09 * k, 0.55); ajouter(b, marimba(m - 12, 0.5, 1), 0.14 + 0.09 * k, 0.45); }); }, { h: 0.3, r: 0.4 });
 const saute = () => fait(0.5, (b) => { ajouter(b, osc(0.18, (t) => 240 + 1500 * t, (t) => bosse(t, 0.18, 0.8) * 0.6, gorge), 0); ajouter(b, choc(92, 1.1, 62400, 900), 0.16); ajouter(b, choc(105, 0.7, 62401, 900), 0.23); });
@@ -137,7 +139,7 @@ function parkingB() { const v = vent(8, 68300, 430), g = vent(8, 68301, 170), ou
 export function genererGarantie(dir: string) {
   const w = (n: string, b: Float32Array) => ecrireSfx(dir, n, b, 0.7); // crête ≈ −3 dBFS
   w("magasin", magasin()); w("rayon", rayonB()); w("nuit", nuitB()); w("parking", parkingB());
-  w("bip", bip(1980, 0.12)); w("bip-grave", bip(660, 0.26)); w("bip-bon", bip(2350, 0.2)); w("bulle", bulleS()); w("eclate", eclate()); w("deroule", deroule()); w("claque", claque()); w("file-oh", fileS(1.3, 61250, 0.3)); w("file-hum", fileS(1.1, 61280, -0.12)); w("stylo", stylo()); w("sonnette", sonnette()); w("tiroir", tiroir());
+  w("bip", bip(1980, 0.12)); w("bip-grave", bip(660, 0.26)); w("bip-bon", bip(2350, 0.2)); w("bulle", bulleS()); w("eclate", eclate()); w("deroule", deroule()); w("claque", claque()); w("file-oh", fileS(1.3, 61250, 0.3)); w("file-hum", fileS(1.1, 61280, -0.12)); w("foule-a", fileS(0.6, 61262, 0.6)); w("foule-b", fileS(0.85, 61274, 0.45)); w("panier", panierS()); w("declic", bouton(2600)); w("stylo", stylo()); w("sonnette", sonnette()); w("tiroir", tiroir());
   w("sac", sac()); w("tas-a", tas(62100, 9)); w("tas-b", tas(62134, 8)); w("puanteur", puanteur()); w("bouton-a", bouton(1500)); w("bouton-b", bouton(1700)); w("allume", allume()); w("saute", saute()); w("fier", fier());
   w("grogne", grogne()); w("croc", croc()); w("dechire", dechire()); w("gant", gantS());
   w("basket", basket()); w("tampon", tampon()); w("gros-bouton", grosBouton()); w("lanieres", lanieres()); w("choeur", choeur()); w("ting", ting(93)); w("ting-b", ting(98)); w("tole", tole()); w("klaxon", klaxon()); w("coeurs", coeurs());

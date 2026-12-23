@@ -24,7 +24,7 @@ function gens(): Gens[] {
   return (places = G);
 }
 /** `energie(x, z)` : ferveur 0..1,2 à chaque place ; `lum` 0..1,1. `coeur` : place(x, z, y) → couleur du carton levé, ou rien. */
-export function publicBlanc(L: ListeO, T: number, cam: Vue, en: (x: number, z: number) => number, lum = 0.95): void {
+export function publicBlanc(L: ListeO, T: number, cam: Vue, en: (x: number, z: number) => number, lum = 0.95, sauf?: (x: number, z: number) => boolean): void {
   PIECES.forEach((p, i) => ETAGES.forEach((e, k) => {
     const pen = Math.atan2(e.p, e.h), xm = p.x + p.nx * (e.o + e.p / 2), zm = p.z + p.nz * (e.o + e.p / 2), E = en(xm, zm), v = E > 0.14 + 0.62 * alea(i * 3 + k * 11), t = Math.floor(T * 3.4 + alea(i + k * 7) * 5) % 2;
     const M = sur(p, e.o + e.p / 2, e.y + e.h / 2 + 0.12 + 0.16 * Math.max(0, E) * Math.sin(T * 7 + i * 1.9 + k));
@@ -33,7 +33,7 @@ export function publicBlanc(L: ListeO, T: number, cam: Vue, en: (x: number, z: n
   const f: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]], lf = Math.hypot(...f) || 1, N0: V3 = [f[0] / lf, f[1] / lf, f[2] / lf], cosM = Math.cos(Math.min(1.45, Math.atan(Math.tan((cam.fov * PI) / 360) * 2.04) + 0.1));
   for (const g of gens()) {
     const vx = g.x - cam.pos[0], vy = g.y + 1 - cam.pos[1], vz = g.z - cam.pos[2], d = Math.hypot(vx, vy, vz), av = (vx * N0[0] + vy * N0[1] + vz * N0[2]) / (d || 1);
-    if (d < 2.2 || (av < cosM && d > 5) || av < 0) continue;
+    if (d < 2.2 || (av < cosM && d > 5) || av < 0 || sauf?.(g.x, g.z)) continue;
     const dos = Math.sin(g.ry) * vx + Math.cos(g.ry) * vz > 0; // on le voit de dos
     const E = en(g.x, g.z), s = Math.max(0, Math.sin(T * (5 + 3 * g.b) + g.q)), y = g.y + borne(E, 0, 1.2) ** 2 * 0.36 * s, nu = lum * (0.98 - 0.02 * (g.q % 5)), leve = borne((E * 0.95 - 0.12 - g.v) * 5), N = tr(null, [g.x, y, g.z], [0.05 * E * Math.sin(T * 2 + g.q), g.ry, 0.04 * Math.sin(T * 1.7 + g.q)], 0.92 + 0.14 * g.a);
     const ha = nuance(g.h, nu), pe = nuance(g.p, nu), Bx = (p: V3, z: V3, c: string, r?: V3, M: M4 = N) => bx(L, p, z, c, "sans", r, M, undefined, false);
@@ -47,7 +47,7 @@ export function publicBlanc(L: ListeO, T: number, cam: Vue, en: (x: number, z: n
 }
 // ------------------------------------------------------------------ Le tifo : un cœur d'or, un 5 dedans, en cartons qui se retournent
 const CINQ = ["11111", "10000", "11110", "00001", "00001", "10001", "01110"];
-const NX = 27, NY = 21, PAS = 0.74;
+const NX = 27, NY = 21, PAS = 0.565;
 function couleur(i: number, j: number): string {
   const x = (i - (NX - 1) / 2) / ((NX - 1) / 2), y = (j - (NY - 1) / 2) / ((NY - 1) / 2), X = x * 1.32, Y = y * 1.24 + 0.12, h = (X * X + Y * Y - 1) ** 3 - X * X * Y * Y * Y;
   const u = Math.floor((i - 9.5) / 1.6), v = Math.floor((NY - 1 - j - 5) / 1.6);

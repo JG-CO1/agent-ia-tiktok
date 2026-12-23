@@ -162,7 +162,7 @@ const BOUFFEES: Bouffee[] = (() => {
   zone(-36, 36, -48, 34, 6.2, 1000); zone(-110, 110, -130, 34, 15, 20000, (x, z) => Math.abs(x) < 38 && z > -50); zone(-260, 260, -330, -118, 32, 40000);
   return R;
 })();
-const TON = ["#B4C6FA", "#C2D1FF", "#A6B9F2"], LOIN = ["#93A6E6", "#8297DE"], OR = ["#FFC24E", "#FFD67E", "#FFAE3A"];
+const TON = ["#B4C6FA", "#C2D1FF", "#A6B9F2"], LOIN = ["#93A6E6", "#8297DE"], OR = ["#F6C88C", "#FFE2B4", "#DDBCD6"];
 /** La mer de nuages : elle respire, s'écarte (`trou`), et l'onde d'or (`r`) la traverse. */
 export function nuages(L: ListeO, T: number, trou = 0, r = 0, dy = 0): void {
   for (const b of BOUFFEES) {

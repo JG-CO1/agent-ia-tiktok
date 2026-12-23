@@ -33,7 +33,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (s === "abonne") panneau(L, [-3.1, 0, 3.6], 0.24, texPanneau({ titre: "RÈGLE N°23", lignes: ["DEMAIN"], fond: "#FFF6E0", encre: "#23303E", bord: "#1F5A4C", ratio: 0.7, neuf: true }), 2.1, 1.47, 3.0);
   if (s === "volets") ecriteau(L, [0, 6.74, 0.32], 0, 0.012 * Math.sin(T * 2.1) + (T > e.secoue ? 0.05 * Math.exp(-(T - e.secoue) / 0.4) * Math.sin(T * 38) : 0), texEcriteau("volets", ["FERMEZ VOS VOLETS"], 0.185, "#23407E", "#FFF3D6", "#E8C46A"), 3.7, 0.685);
   if (s === "place") ecriteau(L, [-1.25, 3.55, 4.75], 0.1, -0.02, texEcriteau("dort", ["ELLE DORT", "LE JOUR"], 0.5, "#F4E6C4", "#3A2A20", "#A8432F"), 2.1, 1.05, 0);
-  if (s === "traces") ecriteau(L, [-1.36, 0.95, -0.7], 0.2, 0.04, texEcriteau("bain", ["BAIGNADE", "INTERDITE"], 0.5, "#FFFFFF", "#C22F2A", "#C22F2A"), 1.36, 0.68, FOND_TRACE);
+  if (s === "traces") ecriteau(L, [-1.22, 0.95, -0.7], 0.2, 0.04, texEcriteau("bain", ["BAIGNADE", "INTERDITE"], 0.5, "#FFFFFF", "#C22F2A", "#C22F2A"), 1.36, 0.68, FOND_TRACE);
   if (s === "place") { // le bonhomme de neige de l'enfant
     const x = 1.72, z = -2.0; for (const [y, r] of [[0.42, 0.95], [1.05, 0.68]] as Array<[number, number]>) cy(L, [x, y, z], [r, r * 0.86, r], "#F4F8FF", "neige", undefined, null, undefined, "bonhomme"); sp(L, [x, 0.42, z], [1.05, 0.9, 1.05], "#F4F8FF", "neige"); sp(L, [x, 1.08, z], [0.76, 0.7, 0.76], "#F4F8FF", "neige"); sp(L, [x, 1.58, z], [0.52, 0.5, 0.52], "#F4F8FF", "neige"); bx(L, [x + 0.06, 1.58, z + 0.34], [0.07, 0.07, 0.3], "#E8863A", "mat", [0, 0.2, 0], null, undefined, F); for (const q of [-0.09, 0.13]) sp(L, [x + q, 1.67, z + 0.24], [0.06, 0.06, 0.05], "#23262E", "lisse");
   }

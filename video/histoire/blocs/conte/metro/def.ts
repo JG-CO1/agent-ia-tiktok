@@ -30,7 +30,7 @@ function fixe(ou: string): ListeO {
 }
 /** La poussette du bébé. */
 function poussette(L: ListeO): void {
-  const M = tr(null, POUSSETTE, [0, 0.35, 0]), T = "#3E9AA8"; bx(L, [0, 0.5, 0], [0.62, 0.12, 0.6], T, "tissu", undefined, M, undefined, N); bx(L, [0, 0.8, -0.32], [0.62, 0.6, 0.12], T, "tissu", [-0.2, 0, 0], M, undefined, N); for (const s of [-1, 1]) bx(L, [s * 0.33, 0.66, 0], [0.06, 0.28, 0.6], "#2E7A86", "tissu", undefined, M, undefined, N);
+  const M = tr(null, POUSSETTE, [0, 0.35, 0]), T = "#3E9AA8"; bx(L, [0, 0.5, 0], [0.62, 0.12, 0.6], T, "tissu", undefined, M, undefined, "~poussette"); bx(L, [0, 0.8, -0.32], [0.62, 0.6, 0.12], T, "tissu", [-0.2, 0, 0], M, undefined, N); for (const s of [-1, 1]) bx(L, [s * 0.33, 0.66, 0], [0.06, 0.28, 0.6], "#2E7A86", "tissu", undefined, M, undefined, N);
   for (let i = 0; i < 4; i++) bx(L, [0, 1.12 + 0.05 * i - 0.04 * i * i, -0.36 + 0.17 * i], [0.68, 0.07, 0.22], i % 2 ? "#F4EFE4" : T, "tissu", [0.5 - 0.35 * i, 0, 0], M, undefined, N); for (const s of [-1, 1]) { for (const z of [-0.3, 0.32]) cy(L, [s * 0.3, 0.13, z], [0.26, 0.08, 0.26], "#2A2E38", "mat", [0, 0, PI / 2], M, undefined, N); tube(L, pt(M, [s * 0.3, 0.15, 0.3]), pt(M, [s * 0.3, 1.0, -0.62]), 0.05, "#C4CBD6", "metal"); } bx(L, [0, 1.02, -0.64], [0.66, 0.07, 0.07], "#2A2E38", "cuir", undefined, M, undefined, N);
 }
 /** Ce qu'il y a sur la petite table selon le jour. */
@@ -41,7 +41,7 @@ function tableDe(s: Plan, d: Donnees, T: number): SpecTable & { c: V3 } | null {
   if (s === "matins" || s === "cafe") return { c: TAB.mid, lampe: 1, nappe: null, fleurs: s === "matins" };
   if (s === "nappe") return { c: TAB.mid, lampe: undefined, nappe: "#D8362E", leve: 1 - k01(T, e.nappe, e.posee) };
   if (s === "moustache") return { c: TAB.mid, lampe: 1, nappe: "#D8362E", livre: true };
-  if (s === "wagon") return { c: TAB.pres, lampe: 1, nappe: "#D8362E", livre: true, fleurs: true };
+  if (s === "wagon") return { c: TAB.wag, lampe: 1, nappe: "#D8362E", livre: true };
   return null;
 }
 function mobile(d: Donnees, T: number, ou: string): ListeO {
@@ -63,32 +63,31 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   }
   if (ou === "appart") {
     const c = e.clac, matin = s === "leve" && T < e.soir;
-    const bas = s === "leve" ? (matin ? 0 : 1.35 * fen(T, e.soir - 0.4, e.soir - 0.1, 90, 91)) : 1.45 * fen(T, c - 1.15, c - 0.75, c - 0.2, c), haut = s === "leve" ? 0 : 1.45 * fen(T, c - 1.3, c - 0.9, c - 0.2, c); portesAppart(L, bas, haut);
+    const bas = s === "leve" ? (T < e.soir ? 0 : 1.35 * fen(T, e.soir + 0.02, e.soir + 0.32, 90, 91)) : 1.45 * fen(T, c - 1.3, c - 0.95, c - 0.2, c), haut = s === "leve" ? 1.45 * fen(T, e.sort + 0.35, e.sort + 0.7, e.soir + 0.2, e.soir + 0.6) : 1.45 * fen(T, c - 1.3, c - 0.9, c - 0.2, c); portesAppart(L, bas, haut);
     if (s === "leve" && !matin) { bx(L, [0.72, 1.06, -1.35], [2.0, 0.44, 1.42], "#4A6AA8", "tissu", undefined, null, undefined, N); bx(L, [1.66, 1.07, -1.35], [0.22, 0.46, 1.44], "#E8ECF2", "tissu", undefined, null, undefined, N); giletPatere(L); }
-    if (s === "leve" && T < e.debout + 0.02) { bx(L, [1.0, 4.05 + 1.0, -1.35], [1.75, 0.38, 1.4], "#F2A03A", "tissu", undefined, null, undefined, N); bx(L, [1.82, 4.05 + 1.0, -1.35], [0.2, 0.4, 1.42], "#FFF3DC", "tissu", undefined, null, undefined, N); }
+    if (s === "leve") { const r = k01(T, e.debout - 0.05, e.debout + 0.4), l = mel(1.75, 0.5, r); bx(L, [0.12 + l / 2, 4.05 + 1.0 - 0.06 * r, -1.35], [l, 0.38 - 0.12 * r, 1.4], "#F2A03A", "tissu", undefined, null, undefined, N); bx(L, [0.12 + l, 4.05 + 1.0 - 0.06 * r, -1.35], [0.2, 0.4 - 0.1 * r, 1.42], "#FFF3DC", "tissu", undefined, null, undefined, N); }
     void PORTE_AP;
   }
   if (ou === "cuisine") {
     dehors(L, 0); ampoule(L, s === "lit" ? 0 : 1);
     if (s === "mot" || s === "lit") motFrigo(L, s === "mot" ? k01(T, e.aimant - 0.14, e.aimant) : 1, T, s === "mot" ? fen(T, e.aimant, e.aimant + 0.05, e.aimant + 0.2, e.aimant + 0.8) : 0.5);
-    if (s === "bols") { const y = H_TC + 0.015; bol(L, tr(null, [-1.72, y, TABLE_C[2] + 0.2], [0, 0.6, 0], 1.08), { ebreche: true, plein: "#4A2A18" }); bolEtoile(L, [-0.48, y, TABLE_C[2] + 0.22]); casquettePosee(L, [-2.02, y, TABLE_C[2] - 0.28]); cy(L, [-1.1, y + 0.02, TABLE_C[2] - 0.1], [0.6, 0.04, 0.6], "#F4EFE4", "lisse", undefined, null, undefined, N); for (let i = 0; i < 3; i++) bx(L, [-1.18 + 0.09 * i, y + 0.1 + 0.03 * i, TABLE_C[2] - 0.12 + 0.05 * i], [0.34, 0.09, 0.3], "#D89A4A", "mat", [0, 0.4 * i, 0.12], null, undefined, N); motFrigo(L, 1, T, 0.4); }
+    if (s === "bols") { const y = H_TC + 0.015; bol(L, tr(null, [-1.42, y, TABLE_C[2] + 0.24], [0, 0.6, 0], 1.08), { ebreche: true, plein: "#4A2A18" }); bolEtoile(L, [-0.8, y, TABLE_C[2] + 0.24]); casquettePosee(L, [-2.02, y, TABLE_C[2] - 0.28]); cy(L, [-1.1, y + 0.02, TABLE_C[2] - 0.38], [0.6, 0.04, 0.6], "#F4EFE4", "lisse", undefined, null, undefined, N); for (let i = 0; i < 3; i++) bx(L, [-1.18 + 0.09 * i, y + 0.1 + 0.03 * i, TABLE_C[2] - 0.12 + 0.05 * i], [0.34, 0.09, 0.3], "#D89A4A", "mat", [0, 0.4 * i, 0.12], null, undefined, N); motFrigo(L, 1, T, 0.4); }
   }
   if (ou === "roue") roue(L, chemin(d, T));
   if (ou === "cabine") tableauBord(L, T, s === "rails" ? 1 : k01(T, e.c.cabine + 0.3, e.c.cabine + 0.9));
-  if (s === "question") { chaise(L, repere([-0.72, 0, 8.55], -0.12), undefined, "#C8604A", "bois", "#FFD84A"); void al; }
+  if (s === "question") { const M = repere([8.6, 0, 5.98], PI / 2 + 0.1); chaise(L, M, undefined, "#C8604A", "bois", "#FFD84A"); pq(L, [0, 1.34, -0.37], [0.86, 0.47], texEnseigne("toi"), { M, rug: 0.8 }); pq(L, [0, 1.34, -0.52], [0.86, 0.47], texEnseigne("toi"), { M, r: [0, PI, 0], rug: 0.8 }); void al; }
   // enseignes qui racontent : FERMÉ → OUVERT, CHEZ PAPA, SANS ARRÊT → ARRÊT SURPRISE, POUR TOI
-  if (ou === "fete" || ou === "quai") enseigne(L, 0, tourne(d, T), ou === "quai" ? 0.62 : 1, T);
-  else if (g !== null) enseigne(L, g, 0, 0.5, T);
-  if (t0 && s !== "nappe" && s !== "wagon") { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "part") pancartePapa(L, add(c, [0.5, 2.42, -0.45]), 0.56); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
+  if (ou === "fete") enseigne(L, [-3.5, 4.05, 5.7], -PI / 2, tourne(d, T), 1, T); else if (s === "fermee") enseigne(L, [1.6, 4.05, 4.6], -PI / 2, 0, 0.72, T); else if (s === "arret") enseigne(L, [(g ?? 0) + PORTE, 3.5, 5.4], PI, 0, 0.8, T);
+  if (t0 && !["nappe", "wagon", "lampe", "table", "pere"].includes(s)) { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "part") pancartePapa(L, add(c, [0.4, 2.3, -0.45]), 0.5); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
   if (ou === "rame" || ou === "fete" || s === "trinque") bandeaux(L, ou === "fete" || s === "voix" || (s === "arret" && T > e.stop + 0.25) ? "surprise" : "sans", ou === "quai" ? rameX(d, T) : 0, s === "arret" && T > e.stop + 0.05 && T < e.stop + 0.4 && Math.floor(T * 20) % 2 === 0);
   void HP; void H; void vague; void penche; void sp; void gobelet;
   return L;
 }
 /** L'enseigne émaillée pendue à la voûte : un côté FERMÉ, l'autre OUVERT ; une chaîne a lâché tant que la station dort. */
-function enseigne(L: ListeO, dx: number, a: number, k: number, T: number): void {
-  const p: V3 = [dx + 1.6, 4.05, 5.6], w = a > 3 ? 0 : 0.1 * (1 - a / PI), M = tr(null, p, [0, -PI / 2 + a, 0.0]), Q = tr(M, [0, 0, 0], [0, 0, w + 0.012 * Math.sin(T * 1.3)]);
-  bx(L, [0, 0, 0], [2.5, 0.96, 0.1], k > 0.9 ? "#7A5A2A" : "#3E3222", "tole", undefined, Q, undefined, N); for (const [r, q] of [[0, "ferme"], [PI, "ouvert"]] as const) pq(L, [0, 0, r ? -0.056 : 0.056], [2.42, 0.9], texEnseigne(q, k), { r: [0, r, 0], M: Q, rug: 0.35 });
-  for (const s of [-1, 1]) { const h = pt(Q, [s * 1.05, 0.48, 0]); tube(L, h, [p[0], 6.7, p[2] + (s > 0 ? 1.05 : -1.05) * Math.cos(-PI / 2 + a) * 0 + (h[2] - p[2])], 0.05, "#5A5A56", "metal"); }
+function enseigne(L: ListeO, p: V3, r0: number, a: number, k: number, T: number): void {
+  const w = a > 3 ? 0 : 0.1 * (1 - a / PI), M = tr(null, p, [0, r0 + a, 0.0]), Q = tr(M, [0, 0, 0], [0, 0, w + 0.012 * Math.sin(T * 1.3)]);
+  bx(L, [0, 0, 0], [2.5, 0.96, 0.1], k > 0.9 ? "#7A5A2A" : "#3E3222", "tole", undefined, Q, undefined, N); for (const [r, q] of [[0, "ferme"], [PI, "ouvert"]] as const) pq(L, [0, 0, r ? -0.056 : 0.056], [2.42, 0.9], texEnseigne(a > 3.1 && a < 3.2 ? "ouvert" : q, k), { r: [0, r, 0], M: Q, rug: 0.35 });
+  for (const s of [-1, 1]) { const h = pt(Q, [s * 1.05, 0.48, 0]); tube(L, h, [h[0], 6.7, h[2]], 0.05, "#5A5A56", "metal"); }
 }
 /** Le carton de papa au bout d'un manche : CHEZ PAPA (des deux côtés). */
 function pancartePapa(L: ListeO, p: V3, e: number): void {
@@ -151,7 +150,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   // la station qui se réveille
   const u = s === "reveil" ? k01(T, e.reveil, e.reveil + 1.5) : 1, vx = Math.min(12, vague(d, T)), v = s === "reveil" && T > e.reveil && T < e.reveil + 1.7 ? 1 : 0, Lp: Lampe[] = [];
   if (s === "reveil") Lp.push({ p: [Math.max(-14, vx - 1), 4.4, 5.4], c: "#FFE8C0", i: 26 * v, dd: 15 }, { p: [-9, 4.2, 5.2], c: "#FFD9A0", i: 16 * k01(T, e.reveil, e.reveil + 0.3), dd: 13 }, { p: [-1.5, 4.2, 5.4], c: "#FFD9A0", i: 16 * k01(T, e.reveil + 0.4, e.reveil + 0.75), dd: 13 }, { p: [6, 4.2, 5.4], c: "#FFD9A0", i: 16 * k01(T, e.reveil + 0.85, e.reveil + 1.2), dd: 13 }, { p: [0, 3.0, 1.4], c: "#FFEBCB", i: 7, dd: 7 }, { p: [-3.6, 2.6, 2.6], c: "#FFEBCB", i: 7, dd: 8 });
-  else if (s === "question") Lp.push({ p: [-1.6, 3.2, 9.4], c: "#FFE2B8", i: 9, dd: 9 }, { p: [1.6, 3.6, 7.0], c: "#FFD9A0", i: 11, dd: 10 }, { p: [-4.5, 4.0, 5.6], c: "#FFD9A0", i: 13, dd: 11 }, { p: [4, 4.0, 5.2], c: "#FFD9A0", i: 13, dd: 11 });
+  else if (s === "question") Lp.push({ p: [11.0, 3.5, 8.2], c: "#FFE2B8", i: 9, dd: 8 }, { p: [7.4, 3.9, 5.6], c: "#FFD9A0", i: 12, dd: 10 }, { p: [2.4, 4.0, 5.8], c: "#FFD9A0", i: 13, dd: 11 }, { p: [-3.4, 4.0, 5.6], c: "#FFD9A0", i: 13, dd: 11 });
   else Lp.push({ p: [8.4, 3.4, 5.6], c: "#FFE0B0", i: 12, dd: 10 }, { p: [11.6, 3.2, 5.2], c: "#FFD9A0", i: 9, dd: 9 }, { p: [5, 4.0, 5.6], c: "#FFD9A0", i: 12, dd: 10 }, { p: [10.65, 3.2, 1.0], c: "#FFEBCB", i: 6, dd: 5 });
   return { ...In, ciel: { ...Nu.ciel, ...NOIR }, hemi: [u > 0.5 ? "#FFEFD4" : "#8AA0D8", u > 0.5 ? "#A88A66" : "#3E4058", mel(0.3, 0.86, u)], envI: mel(0.1, 0.34, u), soleil: { dir: [-0.35, 0.9, 0.4], c: "#FFEAC8", i: mel(0.15, 1.5, u), ombre: 0.62 }, appoint: ["#FFF0DC", mel(0.03, 0.09, u)], lampes: Lp };
   void borne;

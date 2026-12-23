@@ -17,7 +17,7 @@ export const DOUBLE: StyleLit = { w: 3.0, l: 3.2, bois: "#5A3426", clair: "#8A54
 export const BALDAQUIN: StyleLit = { w: 1.9, l: 3.2, bois: "#7A5A8A", clair: "#A88ABA", drap: "#FBF0F4", c1: "#E8769A", c2: "#F6B4C6", c3: "#B8486E", tete: "baldaquin", oreiller: ["#FFF6FA"], boule: "#F0C860" };
 export const matLit = (e: EtatLit): M4 => tr(tr(null, [e.p[0], e.p[1] + 0.6, e.p[2]], [e.tg ?? 0, e.ry, e.rl ?? 0], 1, "YXZ"), [0, -0.6, 0]);
 /** Ampoule de la lampe de chevet pincée au montant. */
-export const ampoule = (s: StyleLit): V3 => s.tete === "baldaquin" ? [0, 2.75, 0.5] : [s.w / 2 - 0.02, 2.02, s.l / 2 - 0.22];
+export const ampoule = (s: StyleLit): V3 => s.tete === "baldaquin" ? [-0.82, 2.55, 0.75] : [s.w / 2 - 0.02, 2.02, s.l / 2 - 0.22];
 
 function angles(m: Pattes, T: number, sx: number, sz: number, g: number): [number, number, number, number] { // hanche, genou, écart, longueur
   const i = (sx > 0 ? 1 : 0) + (sz > 0 ? 2 : 0), w = Math.sin(T * 3.1 + i * 1.7 + g);

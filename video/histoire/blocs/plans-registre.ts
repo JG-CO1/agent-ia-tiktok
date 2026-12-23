@@ -97,6 +97,7 @@ import { PLANS_FENETRE } from "./conte/fenetre/plans";
 import { PLANS_METRO } from "./conte/metro/plans";
 import { PLANS_SAPIN } from "./conte/sapin/plans";
 import { PLANS_COMPLIMENTS } from "./conte/compliments/plans";
+import { PLANS_NUAGELOUE } from "./conte/nuageloue/plans";
 import { PLANS_GARANTIE } from "./conte/garantie/plans";
 import { PLANS_HOQUET } from "./conte/hoquet/plans";
 import { PLANS_CAVA } from "./conte/cava/plans";
@@ -212,6 +213,7 @@ export function plansDe(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "metro") return PLANS_METRO;
   if (nom === "sapin") return PLANS_SAPIN;
   if (nom === "compliments") return PLANS_COMPLIMENTS;
+  if (nom === "nuageloue") return PLANS_NUAGELOUE;
   if (nom === "garantie") return PLANS_GARANTIE;
   if (nom === "hoquet") return PLANS_HOQUET;
   if (nom === "cava") return PLANS_CAVA;

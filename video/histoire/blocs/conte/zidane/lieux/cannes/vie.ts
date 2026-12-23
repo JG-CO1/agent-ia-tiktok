@@ -98,7 +98,7 @@ const FX: Record<Ou, (L: ListeO, d: Donnees, T: number, s: Seg, cam: { pos: V3; 
   },
   vestiaire: (L, d, T, s, cam) => vest(L, d, T, s, cam.pos),
   miroir: (L, d, T, _s, cam) => { vest(L, d, T, "SEA-5", cam.pos); miroir(L, d, T); },
-  tunnel: (L, d, T) => { const u = k01(T, deb(d, "DEB-2") + 0.4, deb(d, "DEB-2") + 2.3); poussiere(L, T, { c: [0, 1.9, -2], s: [4, 3.2, 12] }, 110, "#FFF2D8", 1.3 + u); for (let i = 0; i < 5; i++) { const x = -1.6 + i * 0.8; rai(L, [x, 3.4, 5], [x * 0.8, 0.2, -5], 0.5, [0, 2, 6], 0.08 + 0.12 * u); } },
+  tunnel: (L, d, T) => { const u = k01(T, deb(d, "DEB-2") + 0.4, deb(d, "DEB-2") + 2.3); poussiere(L, T, { c: [0, 1.9, -2], s: [4, 3.2, 12] }, 110, "#FFF2D8", 1.3 + u); for (let i = 0; i < 5; i++) { const x = -1.6 + i * 0.8; rai(L, [x, 3.4, 5], [x * 0.8, 0.2, -5], 0.5, [0, 2, 6], 0.035 + 0.045 * u); } },
   stade: (L, d, T, s) => {
     const T0 = ["#C8323A", "#F2F0EA", "#C8323A", "#F2C832", "#3E8A5A", "#4A4A54", "#2E4FA8"], gros = s === "DEB-3";
     tribunes(L, T, { teintes: T0, energie: s === "NAN-2" || s === "NAN-3" ? 0.95 : 0.5, nuit: 0.15, cotes: gros ? ["fond", "gauche", "dos"] : s === "NAN-2" ? ["dos", "gauche", "droite"] : s === "NAN-1" ? ["fond"] : ["dos", "gauche"], rangs: gros ? 4 : 5 });
@@ -123,7 +123,7 @@ function meteo(L: ListeO, T: number, s: Seg, cam: V3): void {
 }
 /** Le vestiaire : boue, traces, mousse, vapeur, étiquette, calendrier. */
 function vest(L: ListeO, d: Donnees, T: number, s: Seg, cam: V3): void {
-  const k = K(d); pq(L, [0.5, 2.03, -V.z + 0.035], [1.02, 0.34], texBande("YAZID"), { rug: 0.9, r: [0, 0, -0.03] }); B(L, [0.5, 2.03, -V.z + 0.02], [1.08, 0.4, 0.03], "#B07A46", "bois");
+  const k = K(d); pq(L, [0.5, 2.03, -V.z + 0.06], [1.02, 0.34], texBande("YAZID"), { rug: 0.9, r: [0, 0, -0.03] }); B(L, [0.5, 2.03, -V.z + 0.02], [1.08, 0.4, 0.03], "#B07A46", "bois");
   if (s === "ARR-2") { poussiere(L, T, { c: [0, 2, -2], s: [8, 3, 4] }, 60, "#FFF0D0", 1.1); boue(L, () => 0.6, 26); return; }
   if (s !== "DEB-1") { poussiere(L, T, { c: [2.4, 1.8, 0.4], s: [7, 3.2, 6] }, 90, "#FFD8A0", 1.5); vapeur(L, [-4.6, 0.6, -3], T, cam, { n: 5, h: 2.4, r: 1.0, force: 0.16 }); }
   if (s === "SEA-1") { boue(L, () => 1, 150); murs(L, 1); for (let i = 0; i < 22; i++) trace(L, 4.6 - i * 0.44 + 0.3 * alea(i), 1.9 * Math.sin(i * 1.9), -1.2 + 0.8 * alea(i * 3)); linge(L); }
@@ -174,8 +174,8 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     case "cuisine": return { ...interieur, hemi: ["#FFF2DC", "#B8946A", 0.8], soleil: { dir: [0.35, 0.7, -0.6], c: "#FFE8C0", i: 1.5, ombre: 0.6 }, appoint: ["#FFF0DE", 0.2], lampes: [l([0.1, 3.0, 0.4], "#FFDCA8", 5, 9), l([-1.6, 2.7, 1.9], "#FFEEDC", 6, 9), l([2.6, 2.7, 1.2], "#FFE0B8", 5, 9)] };
     case "salon": return { ...interieur, hemi: ["#FFF0D8", "#A8845E", 0.72], soleil: { dir: [0.85, 0.42, 0.35], c: "#FFD8A0", i: 1.9, ombre: 0.6 }, appoint: ["#FFEBD4", 0.2], lampes: [l([2.6, 2.9, 1.4], "#FFE8CC", 6, 9), l([-2, 2.9, 1.2], "#FFE4C0", 6, 10), l([5.2, 2.6, 0.6], "#FFD090", 5, 8)] };
     case "terrain":
-      if (s === "SUS-5") return { ...gris, hemi: ["#A8BCD4", "#6E7A84", 0.85], soleil: { dir: [0.4, 0.9, 0.3], c: "#D0DCEC", i: 0.8, ombre: 0.4 } };
-      if (s === "SUS-6") return { ...nuit, ciel: { ...soir.ciel, zen: "#3E4A78", mil: "#7A86B0", hor: "#C0C4DC", disque: 0 }, hemi: ["#9AAAD8", "#6E7494", 0.95], soleil: { dir: [0.5, 0.6, 0.4], c: "#C8D4FF", i: 1.1, ombre: 0.5 }, appoint: ["#E0E4FF", 0.2], envI: 0.4, lampes: [l([BX + 2.4, 3.6, 1.2], "#FFD8A0", 18, 12)] };
+      if (s === "SUS-5") return { ...gris, hemi: ["#A8BCD4", "#6E7A84", 0.85], soleil: { dir: [0.85, 0.5, 0.3], c: "#DCE6F4", i: 1.25, ombre: 0.35 }, appoint: ["#FFF0E0", 0.34], lampes: [l([BX + 2.6, 2.3, 1.1], "#FFE6CC", 9, 9)] };
+      if (s === "SUS-6") return { ...nuit, ciel: { ...soir.ciel, zen: "#3E4A78", mil: "#7A86B0", hor: "#C0C4DC", disque: 0 }, hemi: ["#9AAAD8", "#6E7494", 0.95], soleil: { dir: [0.5, 0.6, 0.4], c: "#C8D4FF", i: 1.4, ombre: 0.45 }, appoint: ["#FFECD8", 0.3], envI: 0.45, lampes: [l([BX + 2.6, 2.5, 1.0], "#FFD8A0", 22, 11)] };
       return { ...jour, soleil: { dir: s.startsWith("LAC") ? [0.55, 0.62, 0.55] : [0.45, 0.8, 0.55], c: "#FFEFD0", i: 2.5, ombre: 0.72 }, appoint: ["#FFF4E6", 0.17] };
     case "vestiaire": {
       if (s === "ARR-2") return { ...interieur, hemi: ["#EEF4F2", "#9AA09A", 0.7], soleil: { dir: [0.85, 0.5, 0.25], c: "#FFE8C4", i: 1.6, ombre: 0.6 }, appoint: ["#FFF2E6", 0.2], lampes: [l([1.6, 3.4, -1.4], "#FFF4E4", 8, 10), l([-3, 3.6, -1], "#F0F6FF", 7, 10)] };
@@ -184,7 +184,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
       return { ...interieur, hemi: ["#C4C8D8", "#6E6250", p], soleil: { dir: [0.9, 0.36, 0.3], c: "#FFB46A", i: 2.6, ombre: 0.75 }, appoint: ["#FFE4C8", 0.2], lampes: [l([5.4, 2.6, 1.6], "#FFAE62", 26, 12), l([3.8, 3.4, -2.4], "#FFC080", 12, 11), l(s === "SEA-1" ? [0.6, 2.4, 2.9] : s === "SEA-4" ? [-1.4, 2.9, 2.6] : [-1.5, 2.5, 2.9], "#FFE0C0", s === "SEA-4" ? 7 : 8, 9), l([-4.2, 3.4, -1.4], "#8AA8D8", 6, 9)] };
     }
     case "miroir": return { ...jour, ciel: { ...jour.ciel, zen: "#2E62C8" }, hemi: ["#B8C4DC", "#7A6A58", 0.5], envI: 0.4, soleil: { dir: [-0.15, 0.85, 0.35], c: "#FFF4DC", i: 2.6, ombre: 0.7 }, appoint: ["#FFE8D0", 0.12], lampes: [l([-5.0, 2.9, -1.5], "#FFF4E4", 5.5 * k01(T, deb(d, "SEA-5") + 0.2, deb(d, "SEA-5") + 1.0) + 1.5, 6), l([-3.4, 3.2, 1.8], "#FFB068", 8, 9), l([-8.0, 3.6, 2.2], "#FFFFFF", 14, 9), l([4, 3, 0], "#FFA858", 10, 12)] };
-    case "tunnel": { const u = k01(T, deb(d, "DEB-2") + 0.3, deb(d, "DEB-2") + 2.2); return { ...interieur, hemi: ["#D8E0EC", "#8A8480", 0.5 + 0.2 * u], soleil: { dir: [0.1, 0.35, 1], c: "#FFF2D8", i: 1.5 + 1.5 * u, ombre: 0.5 }, appoint: ["#FFF0E0", 0.18], lampes: [l([0, 3.3, -8.4], "#FFF0D8", 9, 9), l([0, 3.3, -2.8], "#FFF0D8", 8, 9), l([0.2, 2.6, 5.4], "#FFFFFF", 14 + 30 * u, 16)] }; }
+    case "tunnel": { const u = k01(T, deb(d, "DEB-2") + 0.3, deb(d, "DEB-2") + 2.2); return { ...interieur, hemi: ["#D8E0EC", "#8A8480", 0.44 + 0.08 * u], soleil: { dir: [0.35, 0.45, 0.85], c: "#FFF2D8", i: 1.2 + 0.7 * u, ombre: 0.5 }, appoint: ["#FFF0E0", 0.14], lampes: [l([0, 3.3, -8.4], "#FFF0D8", 9, 9), l([0, 3.3, -2.8], "#FFF0D8", 8, 9), l([0.2, 2.6, 5.4], "#FFFFFF", 6 + 9 * u, 14)] }; }
     default: return { ...jour, ciel: { ...jour.ciel, nuages: 0.2 }, soleil: { dir: s === "NAN-3" ? [0.5, 0.75, 0.75] : s === "NAN-2" ? [0.4, 0.75, 0.6] : [0.5, 0.8, 0.5], c: "#FFF0D2", i: 2.5, ombre: 0.7 }, appoint: ["#FFF6EA", 0.17] };
   }
 }

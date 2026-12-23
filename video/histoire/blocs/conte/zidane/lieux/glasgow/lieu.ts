@@ -9,7 +9,7 @@ import { ballonOr, coupe, eponge, seau } from "../../commun";
 import { texScore } from "../../toile";
 import { haloPied } from "../stade98/stade";
 import { AN97, BALLE_OR, CAFE, CORPS_OR, MEUBLE, NICHE, SCENE, fixe, magazine, vitrine } from "./decor";
-import { CONTRAT, FLAQUE, MAG, MAINS, PELOUSES, PHOTOS, PILE, POD, SEAU, TROIS_X, TROIS_Z, arrets, balleG, billet, cadran, chezLui, coupeMains, enVolee, gensG, gensScene, liasses, mag, micros, montre, ouG, plouf, signe, tBris, tCloche, uVol, vitre } from "./jeu";
+import { CONTRAT, FLAQUE, MAG, MAINS, PELOUSES, PHOTOS, PILE, POD, SEAU, OR3, TROIS_X, TROIS_Z, arrets, balleG, billet, cadran, chezLui, coupeMains, enVolee, gensG, gensScene, liasses, mag, micros, montre, ouG, plouf, signe, tBris, tCloche, uVol, vitre } from "./jeu";
 import { K, PI, alea, averse, balle, borne, confettis, couronne, dist3, fen, gerbe, halo, k01, mel, pt, q5, ricochets, tr, type V3, type Vue } from "./outils";
 import { ballonFilet, butG, ecran, lune, nuages, publicG, rampes, vague, type Choc, type SpecPublic } from "./stade";
 import { texBillet, texBuee, texContrat, texCouv, texGrand, texPlaque } from "./toile";
@@ -76,9 +76,9 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
     const t0 = T < c(18) ? w(15) - 0.1 : w(20) - 0.12; if (T > t0 && T >= c(13) && T < c(23)) for (let i = 0; i < 34; i++) { const u = T - t0 - 0.02 * i; if (u < 0 || u > 0.9) continue; const Z = vitre(d, t0 + 0.02 * i).z; sp(L, [(alea(i * 3) - 0.5) * 2.4, 0.1 + 0.8 * u * alea(i), Z + 0.9 + 1.2 * u], [0.09 * (1 + u), 0.07, 0.09], "#C8A888", "sans"); }
   } else if (ou === "tresor") {
     poussiere(L, T, { c: [0, 2.6, 1.6], s: [9, 3.4, 2.6] }, 60, "#FFE8B8", 1.0); const h = w(76) + 0.03; halo(L, [0, NICHE.y + 1.1, -0.5], cam, 2.6, T < c(71) ? 0.35 : 0.0, texHaloChaud());
-    if (T > h) for (let i = 0; i < 40; i++) { const u = T - h, a = (i / 40) * 2 * PI, v = 0.5 + 0.7 * alea(i * 3), r = 0.18 + v * (1 - Math.exp(-3 * u)) * 0.5; sp(L, [0.3 + Math.cos(a) * r, NICHE.y + 0.05 + 0.22 * u * alea(i * 5), 0.06 + Math.sin(a) * r * 0.8], [0.024, 0.024, 0.024], "#FFE8B0", "lum", undefined, null, 1.3 * Math.exp(-u / 0.6)); }
+    if (T > h) for (let i = 0; i < 40; i++) { const u = T - h, a = (i / 40) * 2 * PI, v = 0.5 + 0.7 * alea(i * 3), r = 0.18 + v * (1 - Math.exp(-3 * u)) * 0.5; sp(L, [0.6 + Math.cos(a) * r, NICHE.y + 0.05 + 0.22 * u * alea(i * 5), 0.06 + Math.sin(a) * r * 0.8], [0.024, 0.024, 0.024], "#FFE8B0", "lum", undefined, null, 1.3 * Math.exp(-u / 0.6)); }
   } else if (ou === "oeil") pupille(L, d, T, cam);
-  else if (ou === "cafe") { vapeur(L, [1.42, CAFE + 0.5, 0.05], T, cam.pos, { n: 6, h: 1.1, r: 0.5, force: 0.35 }); poussiere(L, T, { c: [0, 2.4, 0.5], s: [6, 2.6, 5] }, 50, "#FFE8C0", 1.0); }
+  else if (ou === "cafe") { vapeur(L, [1.28, CAFE + 0.5, -0.98], T, cam.pos, { n: 6, h: 1.1, r: 0.5, force: 0.35 }); poussiere(L, T, { c: [0, 2.4, 0.5], s: [6, 2.6, 5] }, 50, "#FFE8C0", 1.0); }
   else if (ou === "statue") {
     poussiere(L, T, { c: [0, 3.2, 0], s: [8, 5, 8] }, 90, "#FFE0A0", 1.2); const b = BALLE_OR.b, k = ((T * 0.7) % 1), e = T - c(214);
     for (let i = 0; i < 9; i++) { const a = i * 2.4, u = (T * 0.9 + alea(i)) % 1; halo(L, [CORPS_OR.p[0] + Math.sin(a) * 0.8, 2.2 + 2.0 * alea(i * 3), CORPS_OR.p[2] + Math.cos(a) * 0.5], cam, 0.55, 0.8 * Math.sin(PI * u) ** 3); }
@@ -98,7 +98,7 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   const b = balleG(d, T); if (b && dist3(b.p, cam.pos) > 0.42) balle(L, b.p, b.rot, { ecrase: b.ecrase, axe: b.axe });
   // rien de minuscule collé à l'objectif
   L.s = L.s.filter((x) => { const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.3 || ou === "oeil") return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 0.8 && e / l < 0.045; });
-  L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > (x.k === "sans" ? 2.2 : 0.8); });
+  L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > (x.k === "sans" || x.k === "papier" ? 2.4 : 0.8); });
   void o; void w0; void bx; void CONTRAT; void nuance; void ricoB;
   return L;
 }
@@ -118,11 +118,11 @@ function pupille(L: ListeO, d: Donnees, T: number, cam: Vue): void {
 }
 /** Le troisième ballon doré, le seau, l'éponge, la mousse. */
 function chez(L: ListeO, d: Donnees, T: number): void {
-  const { c } = K(d), r = chezLui(d, T), a = c(233); ballonOr(L, tr(null, [TROIS_X[0], MEUBLE, TROIS_Z], [0, 0.15, 0]), 1.05); ballonOr(L, tr(null, [TROIS_X[1], MEUBLE, TROIS_Z], [0, 0.15, 0]), 1.05); ballonOr(L, r.M3, 1.05);
+  const { c } = K(d), r = chezLui(d, T), a = c(233); ballonOr(L, tr(null, [TROIS_X[0], MEUBLE, TROIS_Z], [0, 0.15, 0]), OR3); ballonOr(L, tr(null, [TROIS_X[1], MEUBLE, TROIS_Z], [0, 0.15, 0]), OR3); ballonOr(L, r.M3, OR3);
   [["1998", 0], ["2000", 1], ["2003", 2]].forEach(([t, i]) => { const x = TROIS_X[i as number]; bx(L, [x, MEUBLE + 0.13, 0.24], [0.72, 0.26, 0.05], "#C8963E", "metal", [-0.2, 0, 0], null, undefined, false); pq(L, [x, MEUBLE + 0.135, 0.272], [0.68, 0.22], texPlaque([t as string]), { r: [-0.2, 0, 0] }); });
   seau(L, SEAU, T, 1.1); const e = r.eponge; if (e) eponge(L, tr(null, e, [0.1, 0.2, 0]), 1.1); else eponge(L, tr(null, [SEAU[0] + 0.1, MEUBLE + 0.78, SEAU[2] + 0.05], [0.3, 0.4, 0.2]), 1.1);
-  if (T > a + 1.9) for (let i = 0; i < 26; i++) { const g = alea(i * 3), k = k01(T, a + 1.9 + 0.8 * alea(i * 7), a + 2.2 + 0.8 * alea(i * 7)), an = i * 2.4, R1 = 0.34, th = 0.2 + 1.0 * g; sp(L, [TROIS_X[1] + R1 * Math.sin(th) * Math.cos(an), MEUBLE + 0.525 + R1 * Math.cos(th), TROIS_Z + R1 * Math.sin(th) * Math.sin(an)], [0.13 * k, 0.1 * k, 0.13 * k], "#FFFFFF", "lisse"); }
-  if (T > a + 1.9) for (let i = 0; i < 12; i++) { const u = ((T - a) * (0.35 + 0.2 * alea(i)) + alea(i * 5)) % 1; sp(L, [TROIS_X[1] - 0.5 + 1.1 * alea(i * 3) + 0.1 * Math.sin(u * 7 + i), MEUBLE + 0.9 + 1.3 * u, TROIS_Z + 0.35 + 0.3 * alea(i * 9)], [0.09 + 0.07 * alea(i), 0.09 + 0.07 * alea(i), 0.09 + 0.07 * alea(i)], "#DCEEFF", "verre"); }
+  if (T > a + 1.9) for (let i = 0; i < 26; i++) { const g = alea(i * 3), k = k01(T, a + 1.9 + 0.8 * alea(i * 7), a + 2.2 + 0.8 * alea(i * 7)), an = i * 2.4, R1 = 0.34 * OR3, th = 0.2 + 1.0 * g; sp(L, [TROIS_X[1] + R1 * Math.sin(th) * Math.cos(an), MEUBLE + 0.5 * OR3 + R1 * Math.cos(th), TROIS_Z + R1 * Math.sin(th) * Math.sin(an)], [0.13 * k, 0.1 * k, 0.13 * k], "#FFFFFF", "lisse"); }
+  if (T > a + 1.9) for (let i = 0; i < 12; i++) { const u = ((T - a) * (0.35 + 0.2 * alea(i)) + alea(i * 5)) % 1; sp(L, [TROIS_X[1] - 0.5 + 1.1 * alea(i * 3) + 0.1 * Math.sin(u * 7 + i), MEUBLE + 0.75 + 1.3 * u, TROIS_Z + 0.35 + 0.3 * alea(i * 9)], [0.09 + 0.07 * alea(i), 0.09 + 0.07 * alea(i), 0.09 + 0.07 * alea(i)], "#DCEEFF", "verre"); }
   if (e && T > a + 1.2 && T < a + 2.1) for (let i = 0; i < 8; i++) { const u = (T * 1.6 + i / 8) % 1, y = e[1] - 0.15 - 2.6 * u * u; if (y > MEUBLE + 0.02) sp(L, [e[0] + 0.2 * (alea(i) - 0.5), y, e[2] + 0.1], [0.04, 0.06, 0.04], "#DCEEFF", "lisse"); }
 }
 /** Madrid : flashs, la pile de billets, le billet qui voltige. */
@@ -153,7 +153,7 @@ function effetsMatch(L: ListeO, d: Donnees, T: number, cam: Vue, z?: ReturnType<
   if (T >= c(83) && T < c(86)) { const p = plouf(d); gerbe(L, T - p, [FLAQUE[0], 0.08, FLAQUE[2] + 0.1], [0, 0.7, 0.35], 1.0, 30, 90, 1.5, 0.9); gerbe(L, T - p, [FLAQUE[0], 0.06, FLAQUE[2]], [0.5, 0.3, 0.1], 0.8, 90, 50, 1.2, 0.8); }
   if (T >= c(86) && T < c(88)) { socle(L, [0, 0, -8]); const M = tr(null, [0, 1.12, -8]); coupe(L, M, "argent", 1.35); halo(L, [0, 1.95, -8.2], cam, 2.6, 0.35); for (let i = 0; i < 16; i++) { const v = (T * 1.8 + alea(i)) % 1; sp(L, [0.4 * (alea(i * 3) - 0.5) * 2, 2.2 + 0.4 * v - 0.6 * v * v, -8 + 0.6 * (alea(i * 5) - 0.5)], [0.04, 0.05, 0.04], "#FFFFFF", "lum", undefined, null, 1 - v); } }
   if (T >= c(94) && T < c(104)) cadran(L, montre(d, T).W, cam.pos, T);
-  if (T >= c(104) && T < c(114)) { const t0 = tCloche(d), b0 = balleG(d, t0)!.p; gerbe(L, T - t0, b0, [-0.2, 1.1, 0.3], 1.15, 200, 90, 1.3, 1.0); if (T > t0 && T < t0 + 0.14) halo(L, b0, cam, 1.6 + 8 * (T - t0), 0.7 * (1 - (T - t0) / 0.14)); if (T < t0) for (let i = 0; i < 20; i++) { const v = (T * 3 + alea(i)) % 1, b = balleG(d, T - 0.25 * v)!.p; sp(L, [b[0] + 0.5 * (alea(i * 3) - 0.5), 0.05 + 1.0 * v * (1 - v) * alea(i * 5), b[2] - 0.3], [0.05, 0.06, 0.05], "#CFE4FF", "lum", undefined, null, 0.8 * (1 - v)); } }
+  if (T >= c(104) && T < c(114)) { const t0 = tCloche(d), b0 = balleG(d, t0)!.p; gerbe(L, T - t0, b0, [-0.2, 1.1, 0.3], 1.15, 200, 90, 1.3, 1.0); if (T > t0 && T < t0 + 0.14) halo(L, b0, cam, 1.6 + 8 * (T - t0), 0.7 * (1 - (T - t0) / 0.14)); if (T < t0) for (let i = 0; i < 20; i++) { const v = (T * 3 + alea(i)) % 1, q = balleG(d, T - 0.25 * v); if (!q) continue; const b = q.p; sp(L, [b[0] + 0.5 * (alea(i * 3) - 0.5), 0.05 + 1.0 * v * (1 - v) * alea(i * 5), b[2] - 0.3], [0.05, 0.06, 0.05], "#CFE4FF", "lum", undefined, null, 0.8 * (1 - v)); } }
   if (T >= c(116) && T < c(125) && z === undefined) void 0;
   if (T >= c(116) && T < c(122)) { const b = balleG(d, T)!.p; for (let i = 0; i < 18; i++) { const v = (T * 2.2 + alea(i)) % 1; sp(L, [b[0] + (0.3 + 0.5 * v) * Math.sin(i * 2.4 + T * 9), b[1] - 1.6 * v, b[2] + (0.3 + 0.5 * v) * Math.cos(i * 2.4 + T * 9)], [0.05, 0.07, 0.05], "#E4F0FF", "lum", undefined, null, 1.1 * (1 - v)); } halo(L, b, cam, 1.7, 0.18); }
   if (T >= c(162) && T < c(169)) { const S = arrets(d); for (const [s, H, n] of [[S.s1, MAINS.a, [-0.7, 0.4, -0.5]], [S.s2, MAINS.b, [0.5, 0.8, -0.3]], [S.s3, balleG(d, Math.min(S.s3, c(169) - 0.01))?.p ?? [0, 4, 37], [0, 0.6, -0.4]]] as Array<[number, V3, V3]>) if (T >= s && T < s + 0.8 && ((T < c(164) && s === S.s1) || (T >= c(164) && T < c(166) && s === S.s2) || (T >= c(166) && s === S.s3))) { gerbe(L, (T - s) * 0.8, H, n, 1.25, 500, 90, 1.25, 0.8); if (T < s + 0.12) halo(L, H, cam, 1.6 + 9 * (T - s), 0.8 * (1 - (T - s) / 0.12)); } }
@@ -163,7 +163,7 @@ function effetsMatch(L: ListeO, d: Donnees, T: number, cam: Vue, z?: ReturnType<
   if (T >= c(172) && T < c(190)) {
     const g = coupeMains(d, T), b = tBris(d);
     if (T < c(179)) { vitrine(L, POD, 0, { vitre: T < b ? ["avant", "gauche", "droite"] : [] }); if (T >= b) for (let i = 0; i < 190; i++) { const q = T - b, X = (alea(i * 3) - 0.5) * 1.8, Y = 1.05 + 1.95 * alea(i * 5), f = i % 3, y = Y + 0.5 * q * alea(i * 7) - 7 * q * q * (0.4 + 0.6 * alea(i * 11)); if (y < 0.04) continue; const e = 0.03 + 0.05 * alea(i * 13), p: V3 = f === 0 ? [X, y, POD[2] + 0.95 + 1.4 * q * alea(i)] : [(f === 1 ? 1 : -1) * (0.95 + 1.2 * q * alea(i)), y, POD[2] + X]; sp(L, p, [e, e * 1.35, e], "#E8F4FF", "lum", undefined, null, i % 4 ? 0.8 : 1.4); } if (T >= b && T < b + 0.16) halo(L, [0, 2.1, POD[2] + 0.9], cam, 3.4, 0.7 * (1 - (T - b) / 0.16)); }
-    else { coupe(L, g.M, "argent", 1.3); confettis(L, T, c(179) - 4, [0, 4, -5.6], [9, 8, 5], 130, ["#E8ECF4", "#FFFFFF", "#C8D0E0", "#A8B4D8"], 1.3); const m = g.M.elements; halo(L, [m[12] + 0.2, m[13] + 1.0, m[14] + 0.3], cam, 1.4, 0.35 + 0.15 * Math.sin(T * 3)); }
+    else { coupe(L, g.M, "argent", 1.06); confettis(L, T, c(179) - 4, [0, 4, -5.6], [9, 8, 5], 130, ["#E8ECF4", "#FFFFFF", "#C8D0E0", "#A8B4D8"], 1.3); const m = g.M.elements; halo(L, [m[12] + 0.2, m[13] + 1.0, m[14] + 0.3], cam, 1.4, 0.35 + 0.15 * Math.sin(T * 3)); }
   }
   if (T >= c(220) && T < c(223) && z) haloPied(L, z.sq, cam, k01(T, c(220) - 0.2, c(220) + 0.15));
   void w; void w0;

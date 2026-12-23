@@ -262,10 +262,14 @@ import { LITS } from "./conte/lits/Decor";
 import { sonsLits } from "./conte/lits/sons";
 import { FENETRE } from "./conte/fenetre/Decor";
 import { sonsFenetre } from "./conte/fenetre/sons";
+import { METRO } from "./conte/metro/Decor";
+import { sonsMetro } from "./conte/metro/sons";
 import { SAPIN } from "./conte/sapin/Decor";
 import { sonsSapin } from "./conte/sapin/sons";
 import { COMPLIMENTS } from "./conte/compliments/Decor";
 import { sonsCompliments } from "./conte/compliments/sons";
+import { NUAGELOUE } from "./conte/nuageloue/Decor";
+import { sonsNuageloue } from "./conte/nuageloue/sons";
 import { GARANTIE } from "./conte/garantie/Decor";
 import { sonsGarantie } from "./conte/garantie/sons";
 import { HOQUET } from "./conte/hoquet/Decor";
@@ -380,8 +384,10 @@ export const SCENES: Record<string, MiseEnScene> = {
   promis: { ...PROMIS, sons: sonsPromis, preparer: preparerAtelier },
   lits: { ...LITS, sons: sonsLits, preparer: preparerAtelier },
   fenetre: { ...FENETRE, sons: sonsFenetre, preparer: preparerAtelier },
+  metro: { ...METRO, sons: sonsMetro, preparer: preparerAtelier },
   sapin: { ...SAPIN, sons: sonsSapin, preparer: preparerAtelier },
   compliments: { ...COMPLIMENTS, sons: sonsCompliments, preparer: preparerAtelier },
+  nuageloue: { ...NUAGELOUE, sons: sonsNuageloue, preparer: preparerAtelier },
   garantie: { ...GARANTIE, sons: sonsGarantie, preparer: preparerAtelier },
   hoquet: { ...HOQUET, sons: sonsHoquet, preparer: preparerAtelier },
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },

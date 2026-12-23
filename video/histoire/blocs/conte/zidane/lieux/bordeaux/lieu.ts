@@ -53,7 +53,7 @@ function ferveur(d: Donnees, T: number): SpecPublic["energie"] {
   if (T < c(201)) return 0.25; return (x: number, z: number) => { const u = T - q.vu - 0.02 - Math.hypot(x - 31, z - zFin(d, q.vu)) / 60; return 0.18 + 0.82 * k01(u, 0.1, 0.5) * (0.55 + 0.45 * alea(Math.round(x * 7 + z * 13))); };
 }
 function tribune(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): void {
-  const q = cles(d), { c } = q, zs = T >= c(5) && T < c(12) ? [31.6, -1.15, 2.05] : ou === "bleus" && T < c(109) ? [-31.6, 4.55, 7.85] : ou === "finale" && T >= c(201) ? [31.6, zFin(d, q.vu) - 4.1, zFin(d, q.vu) - 0.9] : null;
+  const q = cles(d), { c } = q, zs = T >= c(5) && T < c(12) ? [31.6, -1.45, 2.35] : ou === "bleus" && T < c(109) ? [-31.6, 4.2, 8.2] : ou === "finale" && T >= c(201) ? [31.6, zFin(d, q.vu) - 4.8, zFin(d, q.vu) - 0.9] : null;
   publicBx(L, T, cam, {
     gens: AMB[ou].gens, energie: ferveur(d, T), lum: LUM[ou], coul: ou === "bleus" ? ["#2448B0", "#F6F4EE", "#D8323A"] : undefined,
     sauf: zs ? (x, z) => Math.abs(x - zs[0]) < 0.75 && z > zs[1] - 0.95 && z < zs[2] + 0.95 : undefined,
@@ -108,14 +108,14 @@ function effetsStade(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): vo
   if (gens.some((a) => a.id === "bonhomme")) { const s = score(d, T); tableauNoms(L, s.a, s.b); plaque(L, s.na, crochet("a")); plaque(L, s.nb, crochet("b", ou === "milan" ? 0.05 * Math.exp(-Math.max(0, T - q.milan2)) * Math.sin(T * 14) : 0)); const m = plaqueEnMain(d, T); if (m) plaque(L, m.n, m.M); }
   // 1992
   if (T >= c(12) && T < c(14)) { trainee(L, (t) => rouletteA(t, q.roul).b.p, T, 16, 0.03, "#FFFFFF", 0.09, 1.0); herbe(L, T - q.roul, [0, 0, 8.6], 0.4, 0.2, 3); herbe(L, T - q.roul - 0.35, [0, 0, 9.6], -0.4, 0.2, 9); }
-  if (T >= c(14) && T < c(19)) { herbe(L, T - q.cf, [3.4, 0, 20], -0.1, -0.3, 1); if (T > q.cf + 0.05) trainee(L, (t) => ballesBx(d, Math.max(t, c(14)))[0].p, Math.min(T, q.cfN), 20, 0.022, "#FFFFFF", 0.08, T > q.cfN + 0.35 ? 0 : 0.8); }
+  if (T >= c(14) && T < c(19)) { herbe(L, T - q.cf, [3.4, 0, 20], -0.1, -0.3, 1); if (T > q.cf + 0.05) trainee(L, (t) => ballesBx(d, Math.max(t, c(14)))[0].p, Math.min(T, q.cfN), 20, 0.022, "#FFFFFF", 0.08, 0.8 * (1 - k01(T, q.cfN, q.cfN + 0.16))); }
   // 1994 : la tête, le pied gauche
+  if (ou === "bleus" && T >= c(116) && T < c(126) && !(T >= c(120) && T < c(123))) confettis(L, T, c(116) - 4, T < c(120) ? [CHR[0], 5, CHR[2] - 7] : [FACE94[0], 5, FACE94[2] - 7], [16, 10, 8], 110, ["#2448B0", "#F6F4EE", "#D8323A"]);
+  if (ou === "bleus" && T >= c(116) && T < c(120)) chrono(L, d, T);
   if (z && ou === "bleus") {
     if (T >= c(126) && T < c(130)) { haloFront(L, z.sq, k01(T, w(127) - 0.1, q.tete - 0.1)); const b = ballesBx(d, q.tete - 1e-3)[0].p; gerbe(L, T - q.tete, [b[0] - 0.1, b[1], b[2] - 0.3], [0.2, 0.3, 0.5], 0.9, 40, 46, 1.1); souffle(L, T - q.tete, b, cam); }
     if (T >= c(130) && T < c(136)) { haloPied(L, z.sq, cam, k01(T, w(133) - 0.1, w(133) + 0.25)); const b = ballesBx(d, q.gauche - 1e-3)[0].p; herbe(L, T - q.gauche, [b[0], 0, b[2]], -0.1, 0.4, 5); souffle(L, T - q.gauche, b, cam, 1.3); }
     if (T >= c(136) && T < c(141)) { haloFront(L, z.sq, k01(T, w(138) - 0.2, w(138) + 0.1)); haloPied(L, z.sq, cam, k01(T, w(139) - 0.2, w(139) + 0.1)); confettis(L, T, c(136) - 4, [ASSIS94[0], 4.5, ASSIS94[2] - 6], [16, 9, 8], 90, ["#2448B0", "#F6F4EE", "#D8323A"]); }
-    if (T >= c(116) && T < c(126) && !(T >= c(120) && T < c(123))) confettis(L, T, c(116) - 4, T < c(120) ? [-14, 5, 2] : [FACE94[0], 5, FACE94[2] - 7], [16, 10, 8], 110, ["#2448B0", "#F6F4EE", "#D8323A"]);
-    if (T >= c(116) && T < c(120)) chrono(L, d, T);
   }
   // 40 m : la distance se dessine dans l'herbe, jusqu'au but
   if (ou === "euro" && T >= c(153) && T < c(160)) { const k = k01(T, w(155) - 0.15, w(158) + 0.1), n = 26; for (let i = 0; i < n; i++) if (i / n < k) bx(L, [mel(LP[0] + 0.3, 0.4, i / n), 0.05, mel(LP[2] + 2, 39.4, (i + 0.5) / n)], [0.34, 0.06, 1.25], "#FFD84A", "lum", undefined, null, 1.3, N); const m = k01(T, w(156) - 0.05, w(156) + 0.25); if (m > 0.02) pq(L, [3.4, 1.9 * m, -1.5], [6.6, 2.75 * m], texMot("40 m"), { r: [0, PI, 0], alpha: true, brut: 1.25 }); }
@@ -126,7 +126,7 @@ function effetsStade(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): vo
   // la finale : la coupe qui passe, portée par des manches rouges ; puis le sacre des autres
   if (ou === "finale" && T < c(197)) {
     const p = coupePasse(d, T), M = tr(null, p, [0, PI / 2, 0.02 * Math.sin(T * 6)]); coupe(L, M, "argent", 0.62);
-    for (const s of [-1, 1]) { const a: V3 = [p[0] + 0.02, p[1] + 0.03, p[2] + s * 0.24], b: V3 = [p[0] + 1.1, p[1] - 0.95, p[2] + s * 0.66], A = tr(null, mel3(a, b, 0.55), [0, 0, 0]); void A; bx(L, [a[0], a[1], a[2] + s * 0.02], [0.2, 0.26, 0.16], "#E8B48C", "peau", undefined, null, undefined, N); tube(L, [a[0] + 0.04, a[1] - 0.06, a[2] + s * 0.04], mel3(a, b, 0.5), 0.24, "#E8B48C", "peau"); tube(L, mel3(a, b, 0.42), b, 0.34, "#C8262E", "tissu"); }
+    for (const s of [-1, 1]) { const a: V3 = [p[0] + 0.02, p[1] + 0.03, p[2] + s * 0.24], b: V3 = [p[0] + 0.3, p[1] - 1.35, p[2] + s * 0.5], A = tr(null, mel3(a, b, 0.55), [0, 0, 0]); void A; bx(L, [a[0], a[1], a[2] + s * 0.02], [0.2, 0.26, 0.16], "#E8B48C", "peau", undefined, null, undefined, N); tube(L, [a[0] + 0.04, a[1] - 0.06, a[2] + s * 0.04], mel3(a, b, 0.5), 0.24, "#E8B48C", "peau"); tube(L, mel3(a, b, 0.42), b, 0.34, "#C8262E", "tissu"); }
     for (let i = 0; i < 7; i++) { const u = (T * 1.6 + i * 0.37) % 1, a = i * 2.3; sp(L, [p[0] - 0.05, p[1] + 0.1 + 0.4 * alea(i * 3), p[2] + 0.22 * Math.sin(a)], [0.035, 0.035, 0.035], "#FFFFFF", "lum", undefined, null, 2.4 * Math.sin(PI * u)); }
     confettis(L, T, c(192) - 5, [8, 5, 0], [14, 10, 26], 90, ["#C8262E", "#F6F4EE"]);
   }
@@ -151,7 +151,7 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   }
   for (const b of ballesBx(d, T)) if (dist3(b.p, cam.pos) > 0.52) ballon(L, b.p, b.rot);
   // rien de minuscule collé à l'objectif
-  L.s = L.s.filter((x) => { const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.35) return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 0.9 && e / l < 0.05; });
+  L.s = L.s.filter((x) => { if (x.k !== "lum" && x.k !== "verre" && x.k !== "sans") return true; const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.35) return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 0.9 && e / l < 0.05; });
   L.b = L.b.filter((x) => { if (x.k !== "sans") return true; const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.35) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > 1.8; });
   void fen; void COACH; void EMI; void R;
   return L;

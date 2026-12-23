@@ -103,7 +103,7 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 29 — moi, je perds tout le temps
   P("perds", "Moi, je perds tout le temps", 10, 6, (c) => v(m3([-0.02, 2.25, 1.6], [-0.06, 2.2, 1.35], lisse(c.p)), [-0.2, 1.78, -1.7], 50, MAISON, { sx: 0.4, sy: 0.43, flou: 0.0024 })),
   // 30 — et lui, il laisse gagner Albert
-  P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], lisse(c.p)), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.4, 3.0, 5.7], [-0.3, 2.95, 6.3], k), [-0.24, 1.85, -1.0], 55, MAISON, { sy: 0.45, flou: 0.0012 }); }),
+  P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], lisse(c.p)), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.35, 3.8, 5.1], [-0.28, 4.0, 5.6], k), [-0.22, 1.75, -1.2], 55, MAISON, { sy: 0.46, flou: 0.0012 }); }),
   // 31 — la question : il nous regarde
   P("question", "Et toi, ton animal ?", 11, 0, (c) => { const h = tch(c), k = lisse(c.p); return v([mel(0.5, 0.52, k), mel(2.1, 2.06, k), mel(2.0, 1.66, k)], [h[0] + 0.1, h[1], h[2]], 43, TENDRE, { sy: 0.42, gros: true, flou: 0.0055 }); }),
 ];

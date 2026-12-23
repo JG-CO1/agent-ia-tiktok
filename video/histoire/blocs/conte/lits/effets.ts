@@ -69,7 +69,7 @@ export function larme(d: Donnees, T: number): { p: V3; k: number; gel: number } 
   const tc = Math.max(e.larme + 0.8, e.gele); if (T < tc) return { p: j, k: 0, gel: k01(T, tc - 0.3, tc) }; const sq0 = sqDe(d, tc - 0.001, "nassim")!, p0 = pt(sq0.tete, [0.27, 0.06, 0.44]), q = T - tc; return { p: [p0[0] + 0.05 * q, p0[1] - 0.9 * q - 3.2 * q * q, p0[2] + 0.35 * q], k: q, gel: 1 };
 }
 /** Le fil à linge de madame Colette, sa cheminée. Positions monde. */
-export const CHEM: V3 = [COL_P[0] - 2.35, 0, COL_P[2] - 0.6];
+export const CHEM: V3 = [COL_P[0] - 2.5, 0, COL_P[2] - 2.4];
 
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), C = cam.pos, B = lits(d, T), A = acteurs(d, T), T0 = A.map((a) => pt(a.sq.tete, [0, 0.4, 0]) as V3), u = T - e.c[s];
@@ -93,6 +93,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "voisin": case "pardon": { flocons(L, T, cam, s === "pardon" ? 34 : 60, T0); essaim(L, T, C, 16, { c: [24, 30, -72], s: [70, 26, 60] }, 200); plat(L, matLit(B.voisin!)); break; }
     case "hop": {
       flocons(L, T, cam, 90, T0); const p = B.voisin!.p; plat(L, matLit(B.voisin!)); const k = T - e.touche;
+      // aux fenêtres : ils se penchent, puis lèvent les bras, l'un après l'autre
+      let nf = 0; for (const v of vitres()) { const g = v.p[0] < 24; if (nf > 4 || v.p[1] < 3 || Math.abs(Math.abs(v.p[0] - 24) - 3.88) > 0.2 || v.p[2] > -11 || v.p[2] < -27 || (v.g + (g ? 0 : 1)) % 3) continue; aLaFenetre(L, v.p, g ? 1 : -1, T, nf, k01(T, e.tombe + 0.1 * nf, e.tombe + 0.3 + 0.1 * nf), k01(T, e.touche + 0.3 + 0.13 * nf, e.touche + 0.55 + 0.13 * nf)); nf++; }
       if (k > 0) { for (let i = 0; i < 26; i++) { const a = (i / 26) * 2 * PI, r = 1.7 + 5.2 * (1 - Math.exp(-k * 3.2)) * (0.7 + 0.5 * alea(i)); plaque(L, [p[0] + r * Math.cos(a), 0.4 + 0.9 * alea(i * 3) * (1 - Math.exp(-k * 4)), p[2] + r * Math.sin(a)], C, 1.4 + 2.4 * k, 1.0 + 1.6 * k, 0.5 * (1 - k / 1.3), { brut: 0.9 }); } eclats(L, T, e.touche, [p[0], 0.2, p[2]], { n: 90, v: 5.2, c: ["#F4F8FF", "#DCE8FF"], k: "neige", e: 0.16, plat: false, sol: 0.05, dir: [0, 0.7, 0.2], g: 900 }); for (let i = 0; i < 9; i++) { const g = Math.min(k * 1.2, 1), a = i * 0.7; void g; ravioli(L, tr(null, raviPos(p, i, k, a), [k < 0.5 ? k * 9 + i : 0.1, a, 0]), 0.24); } }
       else for (let i = 0; i < 12; i++) { const x = p[0] + (alea(i * 3) - 0.5) * 4.4, z = p[2] + (alea(i * 7) - 0.5) * 3.4, y = p[1] + 2.2 + 3 * alea(i); if (T > e.tombe + 0.1) tube(L, [x, y, z], [x, y + 2.4 + 2 * alea(i * 5), z], 0.05, "#DCE8FF", "lum", 0.75); }
       break;
@@ -100,9 +102,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "colette": case "pas": {
       flocons(L, T, cam, s === "pas" ? 30 : 60, T0); essaim(L, T, C, 12, { c: [-24, 26, -80], s: [80, 24, 60] }, 260); const M = matLit(B.colette!), sq = sqDe(d, T, "colette")!;
       // le pigeon la juge
-      const pp = tr(M, [-0.97, 3.62 - 0.1 - 2.31 + 0.0, -1.62], [0, 0.3, 0], 0.62); void pp; const Mp = tr(M, [0.2, 0.96, -1.6], [0, 0.0, 0], 0.62), pe = s === "pas" ? k01(T, e.pas, e.pas + 0.1) * (1 - k01(T, e.pas + 0.5, e.pas + 0.8)) : 0; oiseau(L, Mp, PIGEONS[2], vers(Mp, pt(sq.tete, [0, 0.4, 0.3]), vie(T, 3, { gonfle: pe, bat: pe, aileG: pe, aileD: pe, colere: 0.5 })));
+      const Mp = tr(M, [-0.5, HC + 0.42, -0.95], [0, 0.3, 0], 0.54), pe = s === "pas" ? k01(T, e.pas, e.pas + 0.1) * (1 - k01(T, e.pas + 0.5, e.pas + 0.8)) : 0; oiseau(L, Mp, PIGEONS[2], vers(Mp, pt(sq.tete, [0, 0.4, 0.3]), vie(T, 3, { gonfle: pe, bat: 0.4 * pe, aileG: 0.45 * pe, aileD: 0.45 * pe, colere: 0.5 })));
       // l'étendoir : un fil du baldaquin à la cheminée
-      const a = pt(M, [1.05, 2.5, 0.9]), b: V3 = [CHEM[0] + 0.55, COL_P[1] + 2.3, CHEM[2] + 0.4], n = 9, P = Array.from({ length: n + 1 }, (_, i): V3 => { const q = i / n; return [mel(a[0], b[0], q), mel(a[1], b[1], q) - 0.34 * 4 * q * (1 - q), mel(a[2], b[2], q)]; }); for (let i = 0; i < n; i++) tube(L, P[i], P[i + 1], 0.045, "#F2ECE0");
+      const a = pt(M, [1.32, 2.55, -1.5]), b: V3 = [CHEM[0] + 0.55, COL_P[1] + 2.3, CHEM[2] + 0.4], n = 9, P = Array.from({ length: n + 1 }, (_, i): V3 => { const q = i / n; return [mel(a[0], b[0], q), mel(a[1], b[1], q) - 0.34 * 4 * q * (1 - q), mel(a[2], b[2], q)]; }); for (let i = 0; i < n; i++) tube(L, P[i], P[i + 1], 0.045, "#F2ECE0");
       [["#E8769A", 2], ["#FFF6EA", 3], ["#8AC4C8", 5], ["#8AC4C8", 6], ["#F0C860", 7]].forEach(([c, i], k) => { const p = P[i as number], v = 0.14 * Math.sin(T * 2.6 + k); bx(L, [p[0], p[1] - 0.24, p[2]], [0.17, 0.46, 0.09], c as string, "laine", [v, 0, v], null, undefined, false); bx(L, [p[0] + 0.05, p[1] - 0.46, p[2] + 0.06], [0.17, 0.14, 0.26], c as string, "laine", [v, 0, v], null, undefined, false); bx(L, [p[0], p[1] + 0.02, p[2]], [0.05, 0.13, 0.07], "#D8A04A", "bois", undefined, null, undefined, false); });
       const ts = tasseA(sq); for (let i = 0; i < 3; i++) { const q = (T * 0.5 + i / 3) % 1; plaque(L, [ts[0] + 0.06 * Math.sin(q * 6 + i) + 0.1, ts[1] + 0.3 + 0.6 * q, ts[2] + 0.1], C, 0.2 + 0.22 * q, 0.24 + 0.24 * q, 0.34 * Math.sin(PI * q), { brut: 0.95 }); }
       for (let i = 0; i < 4; i++) { const q = (T * 0.25 + i / 4) % 1; plaque(L, [CHEM[0] - 0.6 * q, COL_P[1] + 3.0 + 3.2 * q, CHEM[2] - 0.4], C, 0.8 + 2 * q, 0.8 + 1.8 * q, 0.36 * Math.sin(PI * q), { brut: 0.6 }); }
@@ -117,7 +119,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       break;
     }
     case "semaines": {
-      flocons(L, T, cam, 40, T0); essaim(L, T, C, 9, { c: [0, 32, -90], s: [70, 20, 50] }, 420); const v = T > e.sonne && T < e.sonne + 1.5 ? 0.012 * Math.sin(T * 130) * (Math.sin((T - e.sonne) * 9) > -0.4 ? 1 : 0) : 0, on = k01(T, e.sonne - 0.03, e.sonne + 0.05), M = tr(matLit(B.ilyes!), [-0.52 + v, HC + 0.46, 0.42], [0.28, PI - 0.16, 0.05]);
+      flocons(L, T, cam, 40, T0); essaim(L, T, C, 9, { c: [0, 32, -90], s: [70, 20, 50] }, 420); const v = T > e.sonne && T < e.sonne + 1.5 ? 0.012 * Math.sin(T * 130) * (Math.sin((T - e.sonne) * 9) > -0.4 ? 1 : 0) : 0, on = k01(T, e.sonne - 0.03, e.sonne + 0.05), M = tr(matLit(B.ilyes!), [-0.68 + v, HC + 0.86, -0.5], [0.16, PI + 0.14, 0.05]); bx(L, [-0.68, HC + 0.24, -0.38], [0.86, 0.4, 0.5], "#FFF4E0", "tissu", [0.1, 0.14, 0], matLit(B.ilyes!), undefined, false); bx(L, [-0.68, HC + 0.24, -0.38], [0.9, 0.1, 0.54], "#FF9A3A", "tissu", [0.1, 0.14, 0], matLit(B.ilyes!), undefined, false);
       bx(L, [0, 0, 0], [0.5, 0.92, 0.07], "#1A1E2C", "lisse", undefined, M, undefined, false); if (on > 0.5) pq(L, [0, 0, 0.042], [0.44, 0.44 * RATIO_TEL], texTel(), { M, brut: 0.95 }); else bx(L, [0, 0, 0.03], [0.44, 0.83, 0.02], "#0C1226", "lisse", undefined, M, undefined, false); if (on > 0) plaque(L, pt(M, [0, 0, 0.12]), C, 1.7, 2.0, 0.22 * on, { additif: true, brut: 0.8 }); break;
     }
     case "monte": flocons(L, T, cam, 110, T0, { v: [0.3, -7.5, -2.5] }); essaim(L, T, C, 16, { c: [0, 24, -70], s: [90, 26, 60] }, 480); break;
@@ -152,6 +154,13 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   void fen; void devant; void sursaut; void RUE_V;
   return L;
+}
+/** Quelqu'un à sa fenêtre : buste, tête, bras. `v` = il se penche, `b` = bras levés. */
+function aLaFenetre(L: ListeO, p: V3, dx: 1 | -1, T: number, i: number, v: number, b: number): void {
+  const M = tr(null, [p[0] + dx * (0.05 + 0.42 * v), p[1] - 0.62, p[2]], [0.22 * v, dx * (PI / 2 - 0.5 * v), 0], 0.86, "YXZ"), c = ["#E8769A", "#5AA88A", "#E8B040", "#6A8AD8", "#C8604A"][i % 5], pe = ["#F2C6A4", "#8A5A3C", "#D89A6A", "#F4D0B8", "#C88A5E"][i % 5], po = ["#3A2218", "#1E1612", "#C86A2E", "#CFC8DA", "#241612"][i % 5];
+  bx(L, [0, 0.42, 0], [0.92, 0.84, 0.5], c, "tissu", undefined, M, undefined, false); const H = tr(M, [0, 0.86, 0.04], [0.1 * Math.sin(T * 5 + i) * b, dx * -0.45 * v, 0.1 * Math.sin(T * 4 + i) * b], undefined, "YXZ"); bx(L, [0, 0.36, 0], [0.74, 0.7, 0.7], pe, "peau", undefined, H, undefined, false); bx(L, [0, 0.72, -0.04], [0.82, 0.24, 0.82], po, "mat", undefined, H, undefined, false); bx(L, [0, 0.42, -0.34], [0.82, 0.56, 0.16], po, "mat", undefined, H, undefined, false);
+  for (const s of [-1, 1]) { bx(L, [s * 0.17, 0.42, 0.355], [0.11, 0.15, 0.03], "#1A1410", "lum", undefined, H, 1, false); const A = tr(M, [s * 0.54, 0.74, 0.02], [-1.0 * (1 - b), 0, s * b * (2.6 + 0.25 * Math.sin(T * 9 + i + s))]); bx(L, [0, -0.36, 0], [0.24, 0.78, 0.26], c, "tissu", undefined, A, undefined, false); bx(L, [0, -0.8, 0], [0.22, 0.2, 0.24], pe, "peau", undefined, A, undefined, false); }
+  bx(L, [0, 0.16, 0.355], [0.16 + 0.1 * b, 0.05 + 0.1 * Math.max(v * (1 - b), b * 0.8), 0.03], "#6A2020", "lum", undefined, H, 1, false);
 }
 const PLX = -0.86;
 /** Cristaux de glace en suspension dans l'air très froid. */

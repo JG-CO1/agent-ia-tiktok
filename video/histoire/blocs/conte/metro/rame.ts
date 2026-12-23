@@ -60,7 +60,7 @@ export function battants(L: ListeO, x: number, s: 1 | -1, o = 0, M: M4 | null = 
 }
 /** Porte de la cabine de conduite (côté quai) : battant vitré qui s'ouvre vers le quai. `o` 0..1. */
 export function porteCabine(L: ListeO, o: number): void {
-  const M = tr(null, [CAB_X - 0.72, 0, 2.31], [0, -1.62 * o, 0]);
+  const M = tr(null, [CAB_X + 0.72, 0, 2.31], [0, PI + 1.62 * o, 0]);
   bx(L, [0.72, 0.62, 0], [1.42, 1.2, 0.12], C.corail, "tole", undefined, M, undefined, "porte"); bx(L, [0.72, 3.08, 0], [1.42, 0.4, 0.12], C.corail, "tole", undefined, M, undefined, "porte"); for (const u of [0.1, 1.34]) bx(L, [u, 2.05, 0], [0.2, 1.7, 0.12], C.corail, "tole", undefined, M, undefined, "porte");
   bx(L, [0.72, 2.05, 0], [1.1, 1.7, 0.05], "#BFE0EA", "verre", undefined, M, undefined, N); bx(L, [1.24, 1.42, 0.12], [0.08, 0.36, 0.1], C.acier, "metal", undefined, M, undefined, N); bx(L, [0.72, 0.62, 0.075], [1.1, 0.86, 0.04], C.corailF, "tole", undefined, M, undefined, N);
 }

@@ -97,6 +97,22 @@ function rue() { const v = vent(8, 211200, 460), m = murmure(8, 211201, 10), out
 function retraite() { const v = vent(8, 211300, 280), m = murmure(8, 211301, 5), out = new Float32Array(v.length); for (let i = 0; i < out.length; i++) out[i] = v[i] * 0.4 + (m[i] ?? 0) * 0.16 + 0.018 * Math.sin((TAU * 120 * i) / SR); for (let k = 0; k < 8; k++) dansBoucle(out, tic(1500, 211310), k, 0.3); return periodique(out, (y) => passeBas(passeHaut(y, 60), () => 2400)); }
 function infini() { const v = vent(8, 211400, 380), out = new Float32Array(v.length), A = [mf(45), mf(52), mf(57), mf(64), mf(69)]; for (let i = 0; i < out.length; i++) { const t = i / SR; let s = v[i] * 0.4; A.forEach((f, k) => { const q = Math.round(f * 8) / 8; s += 0.055 * Math.sin(TAU * q * t) * (0.6 + 0.4 * Math.sin(TAU * (0.125 * (1 + (k % 3))) * t + k)); }); out[i] = s; } return periodique(out, (y) => passeBas(passeHaut(y, 70), () => 3200)); }
 
+// ------------------------------------------------------------------ Les témoins (jamais un mot)
+/** Une voix sans parole : source glottique, deux formants, un peu de souffle. */
+function voixO(dur: number, f0: (t: number) => number, F1: number, F2: number, env: (t: number) => number, g: number) {
+  const src = osc(dur, (t) => f0(t) * (1 + 0.012 * Math.sin(TAU * 5.3 * t + g)), env, (ph) => scie(ph) * 0.5), a = filtreBande(src, F1, 5), b = filtreBande(src, F2, 7), out = buf(dur);
+  for (let i = 0; i < out.length; i++) out[i] = a[i] + b[i] * 0.4; ajouter(out, bande(dur, 211900 + g, () => F2, 1.4, (t) => env(t) * 0.07), 0); return out;
+}
+/** Petit « oh » de trottoir, puis d'accueil : quatre voix étonnées, pas ensemble. */
+function oh(n: number, base: number, g: number) { const r = rng(g), b = buf(0.95); for (let v = 0; v < n; v++) { const f = base * (0.8 + 0.9 * r()), d = 0.42 + 0.22 * r(); ajouter(b, voixO(d, (t) => f * (1 + 0.2 * Math.sin((Math.PI * Math.min(1, t / d)) * 0.9)), 430 + 90 * r(), 820 + 120 * r(), (t) => cloc(t, d) ** 0.8, g + v), 0.05 * v + 0.05 * r(), 0.7); } return fondu(salle(b, 0.2, 0.76, 0.25), 0.01, 0.15); }
+/** Rire retenu : cinq petites bouffées qui descendent. */
+function gloussement() { const b = buf(0.9); for (const [d0, f, g] of [[0, 205, 1], [0.09, 290, 2]] as Array<[number, number, number]>) for (let k = 0; k < 5; k++) ajouter(b, voixO(0.085, (t) => f * (1.1 - 0.045 * k - 0.6 * t), 560, 1250, (t) => cloc(t, 0.085) * (1 - 0.13 * k), 211950 + 10 * g + k), d0 + k * (0.128 + 0.008 * g), 0.8); return fondu(salle(b, 0.16, 0.74, 0.2), 0.004, 0.12); }
+/** Trois paires de mains qui applaudissent dans un petit salon. */
+function applaudit() { const b = buf(1.7), r = rng(211980); for (let v = 0; v < 3; v++) { const pas0 = 0.17 + 0.03 * v, ton = 950 + 330 * v; for (let k = 0; k < 9; k++) { const x = 0.04 * v + k * pas0 + 0.014 * r(); if (x < 1.5) ajouter(b, bande(0.07, 211990 + v * 20 + k, () => ton * (0.92 + 0.16 * r()), 0.9, (t) => expo(t, 0.011) * (0.65 + 0.35 * r()) * (1 - 0.45 * (x / 1.5))), x, 0.8); } } return fondu(salle(b, 0.26, 0.77, 0.3), 0.001, 0.2); }
+/** Une canne sur le sol, deux fois. */
+function canne() { const b = buf(0.5); for (const [x, v] of [[0, 1], [0.24, 0.6]]) { ajouter(b, cloche(310, 0.12, BOIS, 1), x, 0.5 * v); ajouter(b, bande(0.05, 212050, () => 1500, 1, (t) => expo(t, 0.006)), x, 0.5 * v); } return fondu(salle(b, 0.16, 0.74, 0.12), 0.001, 0.06); }
+
+
 export function genererCravate(dir: string) {
   const w = (n: string, b: Float32Array) => ecrireSfx(dir, n, b, 0.7); // crête ≈ −3 dBFS
   w("maison", maison()); w("rue", rue()); w("retraite", retraite()); w("infini", infini());
@@ -106,5 +122,6 @@ export function genererCravate(dir: string) {
   w("carillon", carillon()); w("tic", tic(2600, 211620)); w("porte", porteB()); w("grille", grille()); w("bouton", bouton()); w("bip", bip(780)); w("vert", vert()); w("glisse-porte", glissePorte()); w("sonnette", sonnette()); w("grelots", grelots()); w("neige-pouf", neigePouf());
   w("pion-glisse", pionGlisse()); w("pion-pose", pionPose()); for (let i = 0; i < 5; i++) w(`coup-${i + 1}`, coup(i)); w("roi-tombe", roiTombe()); w("prend", prend());
   w("pas-1", pas(105, 211700)); w("pas-2", pas(118, 211710)); w("pas-n-1", pasNeige(211720, 1)); w("pas-n-2", pasNeige(211760, 1)); w("chaise", chaiseB()); w("assise", assise()); w("photo", photo()); w("souffle", souffle()); w("hoquet", hoquet()); w("renifle", renifle()); w("coeur", coeur()); w("tape", tape());
+  w("oh-1", oh(4, 150, 212100)); w("oh-2", oh(2, 135, 212140)); w("rire", gloussement()); w("applaudit", applaudit()); w("canne", canne());
   w("montee", montee()); w("flash", flash()); w("saisons", saisons()); w("vide", vide()); w("tiroir", tiroir()); w("or", or()); w("motif", motif()); w("motif-court", motif(true));
 }

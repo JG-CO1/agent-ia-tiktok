@@ -23,7 +23,7 @@ export const caseF = (i: number): V3 => [CUIS.pain[0] - 0.38 + i * 0.095, CUIS.h
 export const poseF = (d: Donnees, i: number): number => K(d).range + (i - 4) * 0.27;
 /** Frite tenue : du plat vers la case. Renvoie l'indice en cours (ou −1) et la position. */
 export function friteTenue(d: Donnees, T: number): { i: number; p: V3 } {
-  for (let i = 5; i < 9; i++) { const t1 = poseF(d, i), t0 = t1 - 0.27; if (T >= t0 && T < t1) { const u = (T - t0) / 0.27, a: V3 = [CUIS.plat[0] - 0.6, CUIS.h + 0.42, CUIS.pain[2] + 0.12], b = caseF(i), v = lisse(u); return { i, p: [mel(a[0], b[0], v), mel(a[1], b[1] + 0.05, v) + 0.32 * Math.sin(PI * v), mel(a[2], b[2], v)] }; } }
+  for (let i = 5; i < 9; i++) { const t1 = poseF(d, i), t0 = t1 - 0.27; if (T >= t0 && T < t1) { const u = (T - t0) / 0.27, a: V3 = [CUIS.plat[0] - 0.52, CUIS.h + 0.36, CUIS.pain[2] + 0.2], b = caseF(i), v = lisse(u); return { i, p: [mel(a[0], b[0], v), mel(a[1], b[1] + 0.05, v) + 0.1 * Math.sin(PI * v), mel(a[2], b[2], v)] }; } }
   return { i: -1, p: caseF(8) };
 }
 

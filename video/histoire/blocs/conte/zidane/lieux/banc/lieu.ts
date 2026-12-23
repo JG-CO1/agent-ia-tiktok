@@ -4,12 +4,12 @@ import { ECLAIRAGES, memoLieu, type Eclairage } from "../../../atelier/Scene";
 import { ASSISE, chaise, eclats, gouttes, impacts, pluie, porte, poussiere, rai, repere, table, tasse, vapeur } from "../../../atelier/decors";
 import type { LieuAtelier } from "../../../atelier/longue";
 import type { Donnees } from "../../../atelier/temps";
-import { EQ, ballon, but, carton, coupe, eponge, photos, seau, texUneZ } from "./emprunts";
+import { EQ, ballon, but, coupe, eponge, photos, seau, texUneZ } from "./emprunts";
 import { confettis, gerbe, haloFront, haloPied, public98, rampes, vague } from "../stade98/stade";
 import { H, K, deb, ouDe, type Ou } from "./coupe";
 import { HBUR, PORTE_C, PORTE_S, PUPITRE, SOULIERS, construit, tableEcole } from "./decor";
 import { publicBlanc, tifo } from "./foule";
-import { BLEU, CHOC_T, CX, CZ, EC, ENV, EPONGE, HTAB, NC, RANGS, SEAU, TAB, VEST, bleuDe, coupes, cupA, eclair, enveloppe, jeu, levee, objets, plot, plots, soulier, tableHaut } from "./jeu";
+import { BLEU, CHOC_T, CX, CZ, EC, ENV, EPONGE, HTAB, NC, PH4, RANGS, SEAU, TAB, VEST, bleuDe, coupes, cupA, eclair, enveloppe, jeu, levee, objets, plot, plots, soulier, tableHaut } from "./jeu";
 import { B, BANC, PI, RB, alea, borne, brasSeul, dist, etincelle, fen, halo, k01, lisse, m3, mel, nuance, tr, tube, type V3, type Vue } from "./outils";
 import { texBande, texCahier, texDiplome } from "./toile";
 
@@ -17,7 +17,7 @@ const fixe = memoLieu((ou) => construit(ou as Ou));
 const N = false as const;
 // ------------------------------------------------------------------ Objets solides propres à un plan
 /** Ouverture de la porte du couloir : elle se ferme sur les chaussures, puis se rouvre. */
-const porteC = (d: Donnees, T: number): number => { const s = H.seg(d, T); return s === "ROU-04" ? 1 : s === "ROU-05" ? 1 - 0.985 * k01(T, deb(d, s) + 0.02, deb(d, s) + 0.72) : 0.015 + 0.985 * k01(T, K(d).porte, K(d).porte + 0.5); };
+const porteC = (d: Donnees, T: number): number => { const s = H.seg(d, T); return s === "ROU-04" ? 1 : s === "ROU-05" ? 1 - 0.985 * k01(T, deb(d, s) + 0.02, deb(d, s) + 0.72) : 0.015 + 0.985 * k01(T, K(d).porte, K(d).porte + 0.22); };
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T), k = K(d);
   if (ou === "couloir") porte(L, [-0.84, 0, -13], 0, 1.62 * porteC(d, T), { l: 1.68, h: 3.26, c: "#3E5684", k: "lisse" });
@@ -33,8 +33,10 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
 }
 
 // ------------------------------------------------------------------ Ce qui ne pèse rien
+/** Où se lève le carton : droit devant l'objectif, sur le ciel noir. */
+export const CARTON: V3 = [0, 4.65, -2.9];
 const HERBE = ["#5E9A3E", "#6CA84E", "#4E7E34"];
-const ombreSol = (L: ListeO, p: V3, k: number, e = 1.5): void => { if (k > 0.03) cy(L, [p[0], 0.012, p[2]], [e * (0.35 + 0.65 * k), 0.02, e * (0.35 + 0.65 * k)], "#1E3A1E", "sans", undefined, null, undefined, N); };
+const ombreSol = (L: ListeO, p: V3, k: number, e = 1.5, c = "#1E3A1E"): void => { if (k > 0.03) cy(L, [p[0], 0.012, p[2]], [e * (0.35 + 0.65 * k), 0.02, e * (0.35 + 0.65 * k)], "#1E3A1E", "sans", undefined, null, undefined, N); };
 function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T), k = K(d), a = deb(d, s), u = T - a, j = jeu(d, T);
   if (j.b) { if (j.vieux) ballon(L, j.b, j.rot, j.e ?? 1, "#E8DCC0", "#6A5038"); else ballon(L, j.b, j.rot, j.e ?? 1); }
@@ -64,18 +66,18 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
 function madrid(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number): void {
   const k = K(d), adieu = s.startsWith("ADI");
   const E: (x: number, z: number) => number = s === "ADI-01" ? vague(T, deb(d, s) + 0.1, 9, -48, 0.5, 1.2, 0.95, 40) : s === "ADI-02" ? () => 0.95 : s === "ADI-03" ? vague(T, k.vague, 14, -48, 0.35, 1.2, 1.0, 34) : s === "ADI-04" ? () => 0.62 : s === "ADI-05" ? () => 0.7 : adieu ? vague(T, k.tete + 0.42, 0, 44, 0.75, 1.2, 1.15, 70) : (x, z) => { const t = [k.c1, k.c2, k.c3, k.pied + 0.4].filter((q) => T > q); const b = s === "REA-03" ? 0.4 : 0.7; return t.length ? vague(T, t[t.length - 1], BANC[0], 0, b, 1.2, 1.0, 60)(x, z) : b; };
-  publicBlanc(L, T, cam, E, adieu ? 0.95 : s === "REA-04" ? 0.92 : 0.62); rampes(L, cam, adieu ? 0.5 : 1); but(L, T, 40, 1, s === "ADI-06" || s === "ADI-07" || s === "ADI-05" ? CHOC_T(d) : undefined);
+  publicBlanc(L, T, cam, E, adieu ? 0.95 : s === "REA-04" ? 0.92 : 0.62, s === "ADI-03" ? (x, z) => z < -51.2 && Math.abs(x) < 8 : undefined); rampes(L, cam, adieu ? 0.5 : 1); but(L, T, 40, 1, s === "ADI-06" || s === "ADI-07" || s === "ADI-05" ? CHOC_T(d) : undefined);
   if (s === "ADI-04") tifo(L, T, k.tifo, 0.96);
   if (adieu) photos(L, T, { c: [0, 14, s === "ADI-05" || s === "ADI-04" ? 60 : -58], s: [60, 18, 1] }, 9);
   if (s === "ADI-01" || s === "ADI-02") confettis(L, T, deb(d, "ADI-01") - 4, [8, 6, -43], [26, 12, 5], 170, ["#FBFBF8", "#E8C860", "#F2F3F6"]);
   if (s === "ADI-03") confettis(L, T, deb(d, "ADI-01") - 4, [0, 9, -34], [50, 18, 14], 200, ["#FBFBF8", "#E8C860", "#F2F3F6"], 1.5);
-  if (s === "ADI-06" || s === "ADI-07") { const q = jeu(d, k.tete).b!; gerbe(L, T - k.tete, q, [0, 0.3, 0.8], 0.9, 3, 46, 1.2); eclats(L, T, k.tete + 0.36, [-0.6, 0.05, 33.4], { n: 22, v: 1.8, c: HERBE, k: "herbe", e: 0.1 }); if (T > k.tete - 0.02) etincelle(L, q, cam.pos, T - k.tete, 1.3); }
+  if (s === "ADI-06" || s === "ADI-07") { const q = jeu(d, k.tete).b!; gerbe(L, T - k.tete, q, [0, 0.35, 1], 0.5, 3, 20, 0.9); eclats(L, T, k.tete + 0.36, [-0.6, 0.05, 33.4], { n: 22, v: 1.8, c: HERBE, k: "herbe", e: 0.1 }); if (T > k.tete - 0.02) etincelle(L, q, cam.pos, T - k.tete, 1.3); }
   if (s === "ADI-07") confettis(L, T, k.tete + 0.1, [0, 8, 27], [30, 14, 4], 150, ["#FBFBF8", "#E8C860", "#F2F3F6"], 2.4);
   if (adieu) return;
   // les trois coupes
   const z = jeu(d, T).zz, C = coupes(d, T, z ? z.sq : null), p = B(-0.4, 0, 3.4), t = s === "REA-03" ? k.c1 : s === "REA-04" ? k.c2 : k.c3;
   for (const c of C) { coupe(L, c.M, "argent", EC); if (c.vole) { for (let i = 1; i < 7; i++) tube(L, [c.p[0] + 0.12 * (i % 3 - 1), c.p[1] + 0.6 + i * 0.5, c.p[2] + 0.1 * (i % 2)], [c.p[0] + 0.12 * (i % 3 - 1), c.p[1] + 1.05 + i * 0.5, c.p[2] + 0.1 * (i % 2)], 0.035, "#E8F0FF", "lum", 1.1 - 0.14 * i); halo(L, [c.p[0], c.p[1] + 0.4, c.p[2]], cam, 2.6, 0.45, false); } }
-  if (s === "REA-03" || s === "REA-04" || s === "REA-05") { ombreSol(L, p, k01(T, t - 0.9, t) * (1 - k01(T, t, t + 0.15))); const n = C[s === "REA-03" ? 0 : s === "REA-04" ? 1 : 2]; if (n && !n.vole) { etincelle(L, [n.p[0] - 0.3, n.p[1] + 0.2, n.p[2]], cam.pos, T - t, 1.5); eclats(L, T, t, [p[0], 2.2, p[2]], { n: 34, v: 3.4, dir: [-0.3, 0.7, 0], c: ["#F2F4F8", "#E8C860", "#C8D4E8"], k: "papier", e: 0.12, g: s.charCodeAt(5) * 9 }); } }
+  if (s === "REA-03" || s === "REA-04" || s === "REA-05") { ombreSol(L, p, k01(T, t - 0.9, t) * (1 - k01(T, t, t + 0.15))); const n = C[s === "REA-03" ? 0 : s === "REA-04" ? 1 : 2]; if (n && !n.vole) { etincelle(L, [n.p[0] - 0.3, n.p[1] - 0.1, n.p[2]], cam.pos, T - t, 0.95); eclats(L, T, t, [p[0] + 0.35, 1.05, p[2]], { n: 26, v: 2.8, dir: [-0.5, 0.1, 0], c: ["#F2F4F8", "#E8C860", "#C8D4E8"], k: "papier", e: 0.12, g: s.charCodeAt(5) * 9 }); } }
   if (T > k.c1) confettis(L, T, k.c1, B(0, 6, -4.6), [5, 12, 40], 220, ["#FBFBF8", "#E8C860", "#D8E0F0"], 2.0);
   if (s === "REA-06" || s === "REA-07") { const i = Math.floor(u / 0.42), c = C[i % 3]; if (c) etincelle(L, [c.p[0] - 0.25, c.p[1] + 0.25, c.p[2] + 0.1], cam.pos, u - i * 0.42, 0.9); }
   if (s === "REA-07") { ombreSol(L, jeu(d, T).b!, k01(T, k.pied - 0.7, k.pied), 0.8); eclats(L, T, k.pied + 0.28, [jeu(d, k.pied + 0.4).b![0], 0.04, jeu(d, k.pied + 0.4).b![2]], { n: 14, v: 1.2, c: HERBE, k: "herbe", e: 0.08 }); }
@@ -88,8 +90,9 @@ function berlin(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number
   if (s === "PEN-02" || s === "PEN-03") { eclats(L, T, k.louche, [0, 0.05, 31.1], { n: 20, v: 1.9, dir: [0, 0.8, 0.7], c: HERBE, k: "herbe", e: 0.09 }); if (s === "PEN-03") { etincelle(L, [0.95, 3.84, 39.86], cam.pos, T - k.barre, 1.2); for (let i = 0; i < 16; i++) { const v = T - k.barre; if (v > 0 && v < 0.7) sp(L, [0.95 + (alea(i) - 0.5) * 2.4, 3.85 - 4.5 * v * v + 0.8 * v * alea(i * 3), 39.9 + (alea(i * 5) - 0.5) * 0.7 * v], [0.05, 0.05, 0.05], "#F4F8FF", "lum", undefined, null, 1); } eclats(L, T, k.ligne, [0.9, 0.05, 40.85], { n: 18, v: 1.4, c: ["#F4F6F0", "#6CA84E"], k: "herbe", e: 0.08 }); } }
   if (s === "ROU-01" || s === "ROU-03") for (let i = 0; i < 34; i++) { const x = ((alea(i * 3) * 24 + T * 1.7 * (0.6 + 0.7 * alea(i))) % 24) - 12, z = (s === "ROU-01" ? 3 : 4) - 8 * alea(i * 7), y = 0.05 + 0.5 * Math.max(0, Math.sin(T * 1.9 + i * 2)) * alea(i * 5); bx(L, [x, y, z], [0.18, 0.02, 0.12], ["#2448B0", "#F2F0EA", "#D8323A"][i % 3], "papier", [T * 2.4 + i, i, T + i], null, undefined, N); }
   if (s === "ROU-02") { // rien d'autre qu'un bras et un carton, sur le ciel noir
-    const q = lisse(u / 0.34), M = brasSeul(L, [0.62, mel(3.2, 4.75, q), -2.5], [0.12, mel(4.2, 6.02, q), -3], { haut: "#2A2A30", peau: "#D8A67C", nu: true }, [0.2, 0.1, 1], 1); const C = tr(M, [0, -0.16, 0.06], [PI, 0, 0]); carton(L, tr(C, [0, 0, 0], undefined, 1.75)); carton(L, tr(C, [0, 0, 0.001], undefined, 1.74), "#E8262E");
-    halo(L, [0.0, 6.4, -3.6], cam, 5.4, 0.2 * q);
+    const q = lisse(u / 0.34), c = Math.cos(0.873), n = Math.sin(0.873), haut = mel(-1.7, 0, q), P = (x: number, y: number, z: number): V3 => [x, CARTON[1] + y * c + z * n * -1, CARTON[2] + y * n + z * c]; // repère face à l'objectif : y = haut de l'image, z = vers nous
+    brasSeul(L, P(0.42, haut - 1.55, -0.05), P(0.04, haut - 0.42, 0), { haut: "#8A94AC", peau: "#D8A67C", nu: true }, [0, -n, c], 1); const C = tr(null, P(0, haut + 0.16, -0.02), [0.873, 0, 0.1 + 0.03 * Math.sin(T * 5)]); bx(L, [0, 0, 0], [0.78, 1.08, 0.035], "#E8262E", "papier", undefined, C, undefined, N); bx(L, [0, 0, 0.0195], [0.7, 1.0, 0.004], "#F2343C", "papier", undefined, C, undefined, N);
+    halo(L, P(0, 0.2, -0.8), cam, 5.4, 0.16 * q);
   }
 }
 function salon(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number): void {
@@ -112,10 +115,10 @@ function classe(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number
   const k = K(d), h = tableHaut(d, T), y = 0.81 + h.y; rai(L, [-6, 3.6, 0.4], [-1.2, 0.3, 0.9], 1.0, cam.pos, 0.22); poussiere(L, T, { c: [-1.6, 2.2, 1.4], s: [7, 3, 6] }, 60, "#FFF0C8", 1.2);
   const M = tr(null, [PUPITRE[0], y, PUPITRE[2]], [0.02, 0, h.rz]);
   if (s === "COU-06") {
-    const P: V3[] = [[-0.52, 0.02, -0.02], [0.52, 0.03, 0.02], [0, 0.045, 0.04]], R0 = [0.16, -0.14, 0.03];
+    const P: V3[] = [[0.66, 0.02, 0.0], [0, 0.045, 0.05], [-0.66, 0.03, 0.02]], R0 = [-0.14, 0.03, 0.15];
     P.forEach((p, i) => pq(L, p, [0.94, 0.69], texDiplome(T > k.tampons[i], i), { M, r: [-PI / 2, 0, R0[i]], rug: 0.9 })); for (const [i, p] of P.entries()) bx(L, [p[0], p[1] - 0.012, p[2]], [0.95, 0.012, 0.7], "#E8E0C8", "papier", [0, R0[i], 0], M, undefined, N);
-    const w = (i: number): V3 => [P[i][0] + 0.22, 1.08, PUPITRE[2] + P[i][2] + 0.14], t = k.tampons, i = T < (t[0] + t[1]) / 2 ? 0 : T < (t[1] + t[2]) / 2 ? 1 : 2, q = Math.min(1, Math.abs(T - t[i]) / 0.17), prec = i ? w(i - 1) : w(0), g = i ? k01(T, (t[i - 1] + t[i]) / 2 - 0.02, t[i] - 0.05) : 1, c = m3(i ? m3(prec, w(i), 0.5) : prec, w(i), g), m: V3 = [c[0], c[1] + 0.22 + 0.62 * lisse(q), c[2]];
-    brasSeul(L, [m[0] + 0.75, m[1] + 0.85, m[2] + 0.95], m, { haut: "#7A5A8A", peau: "#C08A60", k: "laine" }, [-0.7, 0.2, 0.3], 0.85); cy(L, [m[0], m[1] - 0.05, m[2]], [0.11, 0.28, 0.11], "#8A4A2A", "bois", undefined, null, undefined, N); cy(L, [m[0], m[1] - 0.18, m[2]], [0.24, 0.08, 0.24], "#2A2420", "lisse", undefined, null, undefined, N);
+    const w = (i: number): V3 => [P[i][0] + 0.2, 1.08, PUPITRE[2] + P[i][2] + 0.16], t = k.tampons, i = T < (t[0] + t[1]) / 2 ? 0 : T < (t[1] + t[2]) / 2 ? 1 : 2, q = Math.min(1, Math.abs(T - t[i]) / 0.17), prec = i ? w(i - 1) : w(0), g = i ? k01(T, (t[i - 1] + t[i]) / 2 - 0.02, t[i] - 0.05) : 1, c = m3(i ? m3(prec, w(i), 0.5) : prec, w(i), g), fuite = k01(T, t[2] + 0.12, t[2] + 0.42), m: V3 = [c[0] + 2.6 * fuite, c[1] + 0.22 + 0.5 * lisse(q) + 0.4 * fuite, c[2]];
+    brasSeul(L, [m[0] + 0.95, m[1] + 0.42, m[2] - 0.12], m, { haut: "#7A5A8A", peau: "#C08A60", k: "laine" }, [-0.2, 0.2, 1], 0.7); cy(L, [m[0], m[1] - 0.05, m[2]], [0.11, 0.28, 0.11], "#8A4A2A", "bois", undefined, null, undefined, N); cy(L, [m[0], m[1] - 0.18, m[2]], [0.24, 0.08, 0.24], "#2A2420", "lisse", undefined, null, undefined, N);
     t.forEach((q2, n) => { if (T > q2) etincelle(L, [w(n)[0], 1.12, w(n)[2]], cam.pos, T - q2, 0.7); }); return;
   }
   // le cahier, le crayon, la règle ; la trousse trop large déborde
@@ -138,8 +141,8 @@ function herbe(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number)
   gouttes(L, T, deb(d, s) + 0.62, [0.6, 1.9, 1.4], { n: 14, v: 2.2, dir: [0.4, 0.5, 0.5], e: 0.06 }); void u;
 }
 function presse(L: ListeO, d: Donnees, T: number, cam: Vue, s: string): void {
-  const n = s === "SEL-03" ? 6 : 9, fort = s === "SEL-04" ? 1.25 : 1;
-  for (let i = 0; i < n; i++) { const f = eclair(T, i) || (s === "SEL-04" ? eclair(T + 0.31, i + 9) : 0), p = RANGS[i]; if (f > 0) { const q: V3 = [p[0], 2.72 - (i % 3 === 1 ? 0.3 : 0), p[2] - 0.72]; halo(L, q, cam, 3.4 * fort * (0.6 + 0.4 * f), 0.85 * f, false, 1.4); } }
+  const quatre = s === "SEL-04", RG = quatre ? PH4 : RANGS, n = s === "SEL-03" ? 6 : RG.length, fort = s === "SEL-04" ? 1.25 : 1;
+  for (let i = 0; i < n; i++) { const f = eclair(T, i) || (s === "SEL-04" ? eclair(T + 0.31, i + 9) : 0), p = RG[i]; if (f > 0) { const q: V3 = [p[0] + (quatre ? (p[0] < 2 ? 0.45 : -0.45) : 0), 2.72 - ((quatre ? i < 2 : i % 3 === 1) ? 0.32 : 0), p[2] - (quatre ? 0.6 : 0.72)]; halo(L, q, cam, 3.4 * fort * (0.6 + 0.4 * f), 0.85 * f, false, 1.4); } }
   poussiere(L, T, { c: [0, 3, 0], s: [10, 3, 6] }, 40, "#DCE6FF", 1.1); if (s === "SEL-04") confettis(L, T, deb(d, s) + 0.3, [0, 5.2, 1.0], [11, 4, 5], 90, ["#2448B0", "#F6F4EE", "#D8323A"], 2.0);
   for (const x of [-6, -2, 2, 6]) halo(L, [x, 5.5, 2.1], cam, 1.9, 0.5);
 }
@@ -147,7 +150,7 @@ function rue(L: ListeO, d: Donnees, T: number): void { // « la nouvelle tombe �
   const t0 = K(d).journaux, u = T - t0, y = u < 0 ? 13 * u * u + -u * 1.5 : 0, q = u > 0 ? Math.exp(-u / 0.09) * Math.cos(u * 26) : 0, M = tr(null, [0, y, 0], [u < 0 ? 0.35 * u : 0, 0.22 + (u < 0 ? u * 0.8 : 0), u < 0 ? -0.4 * u : 0], [1, 1 - 0.16 * q, 1]);
   for (let i = 0; i < 11; i++) bx(L, [0.02 * Math.sin(i * 3), 0.05 + i * 0.085, 0.015 * Math.cos(i * 5)], [1.72, 0.08, 2.28], i % 2 ? "#EFE8D4" : "#E2D9C0", "papier", [0, 0.015 * Math.sin(i * 7), 0], M, undefined, N);
   pq(L, [0, 0.985, 0], [1.66, 2.21], texUneZ(["SÉLEC-", "TIONNEUR !"], "28 JUILLET 2026"), { M, r: [-PI / 2, 0, 0], rug: 0.9 }); bx(L, [0, 0.99, 0.72], [1.76, 0.03, 0.06], "#C8A24A", "tissu", undefined, M, undefined, N); for (const x of [-1, 1]) bx(L, [x * 0.87, 0.5, 0.72], [0.03, 0.98, 0.06], "#C8A24A", "tissu", undefined, M, undefined, N);
-  ombreSol(L, [0, 0, 0], u < 0 ? k01(T, t0 - 0.6, t0) : 0, 2.2); eclats(L, T, t0, [0, 0.08, 0], { n: 46, v: 2.7, dir: [0, 0.35, 0], c: ["#C8BCA4", "#A89C8A", "#E0D8C4"], k: "beton", e: 0.09 });
+  ombreSol(L, [0, 0, 0], u < 0 ? k01(T, t0 - 0.6, t0) : 0, 2.2, "#6E665A"); eclats(L, T, t0, [0, 0.08, 0], { n: 46, v: 2.7, dir: [0, 0.35, 0], c: ["#C8BCA4", "#A89C8A", "#E0D8C4"], k: "beton", e: 0.09 });
   if (u > 0) for (let i = 0; i < 5; i++) { const a = i * 1.3 + 0.4, r = 1.3 + 2.2 * (1 - Math.exp(-u * 2.6)); bx(L, [r * Math.sin(a), Math.max(0.03, 0.5 + 1.9 * u - 3.1 * u * u - 0.2 * i * u), r * Math.cos(a)], [0.8, 0.02, 1.1], i % 2 ? "#F4EEDC" : "#E8E0CA", "papier", [u * 3 + i, a, u * 2], null, undefined, N); }
 }
 function aube(L: ListeO, d: Donnees, T: number, cam: Vue, s: string): void {

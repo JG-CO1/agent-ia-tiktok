@@ -41,7 +41,7 @@ export function pelouseG(L: ListeO, o: { a?: string; b?: string } = {}): void {
   for (const x of [-1, 1]) for (const z of [-1, 1]) { cy(L, [x * l, 1.25, z * p], [0.08, 2.5, 0.08], "#F6F4EE", "lisse", undefined, null, undefined, N); bx(L, [x * l - x * 0.42, 2.2, z * p], [0.8, 0.55, 0.05], "#F2C23A", "tissu", [0, 0.3 * z, 0], null, undefined, N); }
 }
 /** Flaques fines dans l'herbe : elles brillent sous les projecteurs. */
-export function flaques(L: ListeO, P: Array<[number, number, number]>): void { for (const [x, z, d] of P) { cy(L, [x, -0.012, z], [d, 0.05, d * 0.62], "#5E86A8", "lisse", [0, x * 3, 0], null, undefined, N); cy(L, [x + d * 0.28, -0.013, z + d * 0.16], [d * 0.6, 0.05, d * 0.42], "#6E96B8", "lisse", undefined, null, undefined, N); } }
+export function flaques(L: ListeO, P: Array<[number, number, number]>): void { for (const [x, z, d] of P) { cy(L, [x, -0.012, z], [d, 0.05, d * 0.62], "#4A8A8E", "lisse", [0, x * 3, 0], null, undefined, N); cy(L, [x + d * 0.16, -0.013, z + d * 0.1], [d * 0.74, 0.05, d * 0.52], "#4A8A8E", "lisse", undefined, null, undefined, N); } }
 
 /** Structure fixe : marches, murets, talus, toit, rampes, cadre des écrans, bancs. */
 export function cuvetteG(L: ListeO, am: Ambiance): void {

@@ -4,7 +4,7 @@ import { COPAINS, ECH, EQ, GENS, R, ZZ, ballon, barbe3, coupe, eponge, frappe, j
 import { ballonFilet, type Choc } from "../stade98/stade";
 import { H, K, deb, fin } from "./coupe";
 import { BUREAU, CANAPE, GRADIN, HBUR, PLACES, PULTE, PUPITRE, SOULIERS } from "./decor";
-import { B, BANC, F, HB, PI, RB, acteur, alea, assisA, avecPlus, borne, brasVers, bx, cligne, cy, debout, fen, jambeVers, joie, k01, lisse, loc, m3, mainDe, mainOuverte, mel, mixP, plante, pt, regarde, sp, squelette, suit, tient, tourne, tr, trajet, tube, va, vers, type ActeurM, type Face, type ListeO, type Pose, type Style, type V3 } from "./outils";
+import { B, BANC, F, HB, PI, RB, acteur, alea, assisA, avecPlus, borne, brasVers, bx, cligne, cy, debout, fen, jambeVers, joie, k01, lisse, loc, m3, mainDe, mainOuverte, mel, mixP, pivote, plante, pt, regarde, sp, squelette, suit, tient, tourne, tr, trajet, tube, va, vers, type ActeurM, type Face, type ListeO, type Pose, type Style, type V3 } from "./outils";
 
 export const E = ECH.adulte, EK = ECH.enfant;
 export const RB2 = 0.87; // le ballon du quartier, un peu plus petit
@@ -46,7 +46,7 @@ function monteTete(u: number, t0: number, P: V3, ry: number, h: number, ech: num
   }
   return { p, ry, pose: s.enLair ? s.pose : plante(p, ry, ech, s.pose), front: s.front, enLair: s.enLair };
 }
-export const CHOC_T = (d: Donnees): Choc => ({ t: K(d).tete + 0.46, x: -2.1, y: 1.35, force: 1 });
+export const CHOC_T = (d: Donnees): Choc => ({ t: K(d).tete + 0.46, x: -1.6, y: 1.35, force: 1 });
 function tete(d: Donnees, T: number, s: string): Jeu {
   const k = K(d), t0 = k.tete, q = monteTete(T, t0, PT, 0, HT, E, [-0.2, 26.6], DER, 4.6), c = CHOC_T(d), A: ActeurM[] = [];
   let z: ActeurM;
@@ -56,9 +56,9 @@ function tete(d: Donnees, T: number, s: string): Jeu {
     z = avecPlus(z, (L, sq) => { mainOuverte(L, sq.coudeG, ZZ.madrid.peau); mainOuverte(L, sq.coudeD, ZZ.madrid.peau); });
   } else z = joueur("zz", q.p, q.ry, q.pose, EQ.madrid, { n: 5, style: ZZ.madrid, face: T > t0 - 0.05 && T < t0 + 0.1 ? F("ferme", "colere", "pince") : F("grand", "haut", "ferme", [0, 0.5]), etat: { enLair: q.enLair } });
   A.push(z);
-  const df = saut(T, t0 + 0.12, [2.0, 0, 34.6], 2.6, 0.55, 1), g1 = plongeon(T, t0 + 0.12, [1.0, 0, 39.1], PI, -1, 2.6, 0.8, E);
-  A.push(joueur("def1", df.p, 2.6, df.enLair ? df.pose : plante(df.p, 2.6, 1, df.pose), EQ.jaune, { g: 3, ech: 1, n: 4, face: F("grand", "inquiet", "o"), etat: { enLair: df.enLair } }));
-  A.push(tient(T, "def2", tenueDe(EQ.jaune, 8), F("grand", "inquiet", "o"), [-3.9, 0, 32.4], 0.8, { ech: 0.98, regard: q.front, plus: (L, sq) => maillot(L, sq, EQ.jaune, 6) }));
+  const df = saut(T, t0 + 0.12, [-2.9, 0, 35.7], 1.9, 0.55, 1), g1 = plongeon(T, t0 + 0.12, [1.0, 0, 39.1], PI, -1, 2.6, 0.8, E);
+  A.push(joueur("def1", df.p, 1.9, df.enLair ? df.pose : plante(df.p, 1.9, 1, df.pose), EQ.jaune, { g: 3, ech: 1, n: 4, face: F("grand", "inquiet", "o"), etat: { enLair: df.enLair } }));
+  A.push(tient(T, "def2", tenueDe(EQ.jaune, 8), F("grand", "inquiet", "o"), [3.6, 0, 28.2], -0.5, { ech: 0.98, regard: q.front, plus: (L, sq) => maillot(L, sq, EQ.jaune, 6) }));
   A.push(joueur("gard", g1.p, g1.ry, g1.pose, EQ.gardienGris, { g: 5, rx: g1.rx, posture: g1.posture, face: F("grand", "inquiet", "o"), etat: { enLair: true } }));
   // l'ailier qui centre
   const ta = deb(d, "ADI-05") + 0.16, pa: V3 = [-20.4, 0, 29.6], ra = 1.35, pb = pointFrappe(pa, ra, "g", 1);
@@ -81,7 +81,7 @@ function adieux(d: Donnees, T: number, s: string): Jeu {
     return { A: [z, ...[1, 2].map((i) => tient(T, `eq${i}`, tenueDe(EQ.madrid, i * 5), doux(T, i), [8.2 + (i === 1 ? 3.0 : -2.8), 0, -27 - i], 0, { figurant: true, bg: [-1.3, -0.3 + 0.2 * Math.sin(T * 14), -0.9], bd: [-1.3, -0.3 + 0.2 * Math.sin(T * 14), -0.9], plus: M }))], zz: z };
   }
   if (s === "ADI-03") { const z = zz(T, ZZ.madrid, doux(T), [0, 0, -30], PI, { bg: [-2.5, 0.55, -0.2], bd: [-2.5, 0.55 + 0.1 * Math.sin(T * 6), -0.2], plus: M }); return { A: [z], zz: z }; }
-  if (s === "ADI-04") { const p: V3 = [2.8, 0, 19.5], h = k01(T, k.tifo + 0.9, k.tifo + 1.5), z = zz(T, ZZ.madrid, doux(T), p, 0.06, { tete: [-0.03, -0.3 * k01(T, k.tifo, k.tifo + 0.8), 0], md: loc(p, 0, [0.12, 1.64, 0.42]), kd: h, plus: M }); return { A: [z], zz: z }; }
+  if (s === "ADI-04") { const p: V3 = [2.25, 0, 19.5], h = k01(T, k.tifo + 0.9, k.tifo + 1.5), z = zz(T, ZZ.madrid, doux(T), p, 0.06, { tete: [-0.03, -0.3 * k01(T, k.tifo, k.tifo + 0.8), 0], md: loc(p, 0, [0.12, 1.64, 0.42]), kd: h, plus: M }); return { A: [z], zz: z }; }
   return tete(d, T, s);
 }
 
@@ -119,28 +119,30 @@ function rouge(d: Donnees, T: number, s: string): Jeu {
     const b = k01(T, k.arret, k.arret + 0.8), q = va(T, "zz", FRS, calme(T), [[0.5, 9.4], [0.25, 5.2]], a - 0.9, 2.1, { ryFin: PI, plus: P }), z = acteur("zz", q.p, q.ry, E, { ...q.pose, tete: [0.1 * b, 0.05 + 0.5 * b, 0], torse: (q.pose.torse ?? 0) + 0.07 * b }, FRS, calme(T), { plus: P }); return { A: [z], zz: z };
   }
   if (s === "ROU-03") {
-    const A: ActeurM[] = []; for (let i = 0; i < 6; i++) { const x = -3.35 + i * 1.34, b = k01(T, k.baisse + 0.09 * i, k.baisse + 0.5 + 0.09 * i), id = `f${i}`; A.push(tient(T, id, tenueDe(FR, i * 7 + 2), F("ferme", "triste", "ferme"), [x, 0, 2 + 0.12 * Math.sin(i * 2)], 0, { ech: [1, 1.04, 0.97, 1.03, 0.98, 1.01][i], touche: [`f${i - 1}`, `f${i + 1}`], torse: 0.02 + 0.14 * b, tete: [0.1 * Math.sin(i * 3), mel(-0.05, 0.55, b), 0], bg: i < 5 ? [0.1, 1.42, -0.35] : [0, 0.08, -0.1], bd: i > 0 ? [0.1, 1.42, -0.35] : [0, 0.08, -0.1], plus: (L, sq) => { maillot(L, sq, FR); bandes(L, sq); } })); }
+    const A: ActeurM[] = []; for (let i = 0; i < 6; i++) { const x = -4.5 + i * 1.8, tend = i % 2 === 0, b = k01(T, k.baisse + 0.09 * i, k.baisse + 0.5 + 0.09 * i), id = `f${i}`; A.push(tient(T, id, tenueDe(FR, i * 7 + 2), F("ferme", "triste", "ferme"), [x, 0, 2 + 0.12 * Math.sin(i * 2)], 0, { ech: [1, 1.04, 0.97, 1.03, 0.98, 1.01][i], touche: [`f${i - 1}`, `f${i + 1}`], torse: 0.02 + 0.14 * b, tete: [0.1 * Math.sin(i * 3), mel(-0.05, 0.55, b), 0], bg: tend && i < 5 ? [0.6, 1.76, -0.1] : [-0.3, 0.02, -0.3], bd: tend && i > 0 ? [0.6, 1.76, -0.1] : [-0.3, 0.02, -0.3], plus: (L, sq) => { maillot(L, sq, FR); bandes(L, sq); } })); }
     return { A, b: [1.35, R, -2.5], rot: [0.4, 0.3, 0] };
   }
-  if (s === "ROU-04") { const z = va(T, "zz", { ...FRS, pied: "#F4F0E8", semelle: "#D8D4CC" }, calme(T), [[0.3, -4.6], [0.1, -12.4]], a - 0.6, 2.3, { haut: { tete: [0, 0.42, 0], torse: 0.1, bg: [0.02, 0.06, -0.12] }, plus: (L, sq) => { P(L, sq); const h = mainDe(sq, "d"), m = h.elements; for (const x of [-1, 1]) soulier(L, tr(null, [m[12] + 0.09 * x, m[13] - 0.34, m[14] + 0.05 * x], [1.35, PI + 0.2 * x, 0], 0.92)); } }); return { A: [z], zz: z }; }
+  if (s === "ROU-04") { const z = va(T, "zz", { ...FRS, pied: "#F4F0E8", semelle: "#D8D4CC" }, calme(T), [[0.3, -4.6], [0.1, -12.4]], a - 0.6, 2.3, { haut: { tete: [0, 0.42, 0], torse: 0.1, bg: [0.02, 0.06, -0.12] }, plus: (L, sq) => { P(L, sq); const h = mainDe(sq, "d"), m = h.elements; for (const x of [-1, 1]) { const P: V3 = [m[12] + 0.05 + 0.13 * x, m[13] - 0.36 - 0.05 * x, m[14] + 0.12 * x]; tube(L, [m[12], m[13] - 0.05, m[14]], P, 0.03, "#F6F4EE", "tissu"); soulier(L, tr(tr(null, P, [0, PI / 2 + 0.25 * x, 0]), [0, -0.34, 0], [1.25, 0, 0], 0.86)); } } }); return { A: [z], zz: z }; }
   return { A: [] };
 }
-/** Une chaussure à crampons, lacets défaits. `M` : semelle posée à y = 0, pointe vers +z. */
+/** Une chaussure à crampons, lacets défaits, aucun signe de marque. `M` : semelle posée à y = 0, pointe vers +z. */
 export function soulier(L: ListeO, M: ReturnType<typeof tr>): void {
-  bx(L, [0, 0.075, 0], [0.4, 0.05, 0.86], "#E8E2D4", "lisse", undefined, M, undefined, false); for (const [x, z] of [[-0.12, 0.3], [0.12, 0.3], [-0.12, 0.05], [0.12, 0.05], [-0.1, -0.32], [0.1, -0.32]]) cy(L, [x, 0.027, z], [0.08, 0.055, 0.08], "#C8A24A", "metal", undefined, M, undefined, false);
-  bx(L, [0, 0.19, -0.1], [0.38, 0.2, 0.62], "#D8B45A", "cuir", undefined, M, undefined, false); bx(L, [0, 0.16, 0.28], [0.36, 0.14, 0.26], "#D8B45A", "cuir", [0.16, 0, 0], M, undefined, false); bx(L, [0, 0.33, -0.24], [0.36, 0.16, 0.32], "#C8A24A", "cuir", undefined, M, undefined, false); bx(L, [0, 0.415, -0.24], [0.26, 0.02, 0.22], "#2A2420", "tissu", undefined, M, undefined, false);
-  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [s * 0.195, 0.19, -0.02 - i * 0.12], [0.012, 0.13, 0.045], "#F6F2E8", "lisse", [0.35, 0, 0], M, undefined, false);
-  for (let i = 0; i < 4; i++) bx(L, [0, 0.3 - i * 0.012, 0.02 + i * 0.07], [0.2, 0.025, 0.035], "#F6F4EE", "tissu", [0.1, 0.2 * (i % 2 ? 1 : -1), 0], M, undefined, false);
-  const A = pt(M, [0.05, 0.31, 0.02]), Bb = pt(M, [0.24, 0.12, 0.06]), C = pt(M, [0.3, 0.03, 0.24]); tube(L, A, Bb, 0.03, "#F6F4EE", "tissu"); tube(L, Bb, C, 0.03, "#F6F4EE", "tissu");
+  const Bx = (p: V3, z: V3, c: string, k: Parameters<typeof bx>[4], r?: V3) => bx(L, p, z, c, k, r, M, undefined, false), OR = "#D8B45A", OM = "#B08E3E";
+  Bx([0, 0.075, -0.04], [0.36, 0.05, 0.78], "#F2EEE4", "lisse"); Bx([0, 0.09, 0.4], [0.28, 0.045, 0.2], "#F2EEE4", "lisse", [-0.25, 0, 0]);
+  for (const [x, z] of [[-0.11, 0.32], [0.11, 0.32], [-0.13, 0.1], [0.13, 0.1], [-0.1, -0.34], [0.1, -0.34]]) cy(L, [x, 0.027, z], [0.075, 0.055, 0.075], "#3A3630", "lisse", undefined, M, undefined, false);
+  sp(L, [0, 0.13, 0.3], [0.35, 0.2, 0.5], OR, "cuir", undefined, M); Bx([0, 0.17, 0.02], [0.345, 0.15, 0.42], OR, "cuir", [0.12, 0, 0]); Bx([0, 0.2, -0.27], [0.35, 0.22, 0.32], OR, "cuir"); Bx([0, 0.35, -0.38], [0.29, 0.16, 0.1], OM, "cuir", [-0.12, 0, 0]);
+  for (const m of [-1, 1]) Bx([m * 0.15, 0.335, -0.22], [0.045, 0.09, 0.3], OM, "cuir", [0.1, 0, 0]); Bx([0, 0.3, -0.22], [0.25, 0.02, 0.28], "#241E1A", "tissu"); Bx([0, 0.35, -0.03], [0.2, 0.2, 0.04], OM, "cuir", [0.5, 0, 0]);
+  for (let i = 0; i < 4; i++) for (const m of [-1, 1]) Bx([m * 0.045, 0.285 - i * 0.02, 0.0 + i * 0.075], [0.17, 0.022, 0.03], "#F6F4EE", "tissu", [0.15, m * 0.45, 0]);
+  const A = pt(M, [0.05, 0.31, 0.0]), Bb = pt(M, [0.23, 0.12, 0.05]), C = pt(M, [0.3, 0.03, 0.24]), D = pt(M, [-0.05, 0.31, 0.0]), E1 = pt(M, [-0.24, 0.1, 0.0]), F1 = pt(M, [-0.34, 0.03, -0.1]); for (const [p, q] of [[A, Bb], [Bb, C], [D, E1], [E1, F1]] as const) tube(L, p, q, 0.028, "#F6F4EE", "tissu");
 }
 
 // ------------------------------------------------------------------ La suite : couloir, salon, classe
 export const levee = (d: Donnees, T: number) => k01(T, K(d).chaussures + 0.12, K(d).chaussures + 0.7);
 function reprise(d: Donnees, T: number): Jeu {
-  const k = K(d), a = deb(d, "COU-01"), P1: V3 = [0.12, 0, -12.5], t1 = a + 0.86, m = va(T, "zz", PULL, doux(T), [[-0.1, -15.2], [0.12, -12.5]], a - 0.25, 2.9, { ryFin: 0.62, arrivee: t1 });
+  const k = K(d), a = deb(d, "COU-01"), P1: V3 = [0.02, 0, -12.15], t1 = a + 0.92, m = va(T, "zz", PULL, doux(T), [[0.03, -16.6], [0.02, -12.15]], a - 0.36, 3.4, { ryFin: 0.55, arrivee: t1, haut: { bg: [-0.4, -0.12, -0.8], bd: [-0.4, -0.12, -0.8] } });
   if (T < t1) return { A: [m], zz: m };
   const c = k01(T, t1 - 0.02, t1 + 0.4), l = levee(d, T), y = -0.55 * c * (1 - 0.6 * l), ch: V3 = [mel(SOULIERS[0] - 0.02, 0.72, l), mel(0.42, 1.35, l), mel(SOULIERS[2], -11.75, l)];
-  const z = zz(T, PULL, F("normal", "doux", l > 0.4 ? "sourire" : "ferme", [0.3, -0.4 + 0.4 * l]), P1, 0.62, { y, torse: 0.62 * c * (1 - 0.7 * l), tete: [0.1, 0.18 - 0.2 * l, 0], mg: ch, kg: k01(T, t1 + 0.05, k.chaussures) });
+  const z = zz(T, PULL, F("normal", "doux", l > 0.4 ? "sourire" : "ferme", [0.3, -0.4 + 0.4 * l]), P1, 0.55, { y, torse: 0.62 * c * (1 - 0.7 * l), tete: [0.1, 0.18 - 0.2 * l, 0], mg: ch, kg: k01(T, t1 + 0.05, k.chaussures) });
   return { A: [z], zz: z };
 }
 /** Le petit ballon qui roule sous le pied, au pied du canapé. */
@@ -164,27 +166,27 @@ function cours(d: Donnees, T: number, s: string): Jeu {
   const k = K(d), a = deb(d, s as "COU-04");
   if (s === "COU-04") { const u = T - a, z = eleve(d, T, { face: F(u < 0.9 ? "grand" : cligne(T) ? "ferme" : "normal", u < 0.9 ? "haut" : "doux", u < 0.9 ? "pince" : "sourire", [u < 0.9 ? 0 : 0.3, u < 0.9 ? -0.5 : 0.1], ["joues"]), tete: [0.18 * Math.sin(u * 2.2), u < 0.9 ? 0.26 : 0.02, 0], torse: 0.1 + 0.05 * Math.exp(-u) * Math.sin(u * 9) }); return { A: [z, ...eleves(T, 1)], zz: z }; }
   if (s === "COU-05") { const l = k01(T, k.leve - 0.12, k.leve + 0.22), w = 0.1 * Math.sin((T - k.leve) * 10) * l, z = eleve(d, T, { face: F(cligne(T, 5) ? "ferme" : "grand", "haut", "sourire", [0, 0.25], ["joues"]), tete: [0.05, mel(0.3, -0.1, l), 0.05], mains: 1, bd: [mel(-0.8, -2.72, l), 0.2 + w, mel(-1.2, -0.42, l)], ouverte: l > 0.35, torse: 0.06 - 0.06 * l }); return { A: [z, ...eleves(T, 0)], zz: z }; }
-  if (s === "COU-06") { const z = eleve(d, T, { face: doux(T), tete: [0, 0.4, 0], torse: 0.2, mg: [0.72, 1.02, 0.86], md: [-0.72, 1.02, 0.86] }); return { A: [z], zz: z }; }
+  if (s === "COU-06") { const z = eleve(d, T, { face: F("joie", "haut", "rire", [0, 0], ["joues"]), tete: [0.12 * Math.sin((T - a) * 5), -0.12, 0.05], torse: -0.12, mg: [0.78, 0.98, 0.62], md: [-0.78, 0.98, 0.62] }); return { A: [z], zz: z }; }
   // ---- Guy Lacombe
   const seauMain = (L: ListeO, sq: ActeurM["sq"], T2: number, c: "g" | "d") => { const m = mainDe(sq, c).elements; seau(L, [m[12], m[13] - 0.83, m[14]], T2, 0.88); };
   if (s === "LAC-01") {
     const n = k01(T, k.ouvre + 0.25, k.ouvre + 0.75), z = eleve(d, T, { face: F(T > k.ouvre + 0.3 ? "grand" : "normal", T > k.ouvre + 0.3 ? "haut" : "plat", T > k.ouvre + 0.6 ? "o" : "ferme", [0.7 * n, 0.1]), tete: [mel(0.0, 0.42, n), mel(0.34, 0.02, n), 0], torse: 0.12 });
-    const l = va(T, "lacombe", L2, F("normal", "doux", "sourire"), [[3.25, -7.6], [3.05, -4.0]], k.ouvre + 0.35, 2.1, { ech: 1, haut: { bd: [0.02, 0.12, -0.08] }, plus: (L, sq, T2) => { seauMain(L, sq, T2, "d"); eponge(L, mainDe(sq, "g")); } }); return { A: [z, l, ...eleves(T, 2)], zz: z };
+    const l = va(T, "lacombe", L2, F("normal", "doux", "sourire"), [[3.4, -7.8], [3.4, -5.4], [3.25, -4.0]], k.ouvre + 0.42, 2.2, { ech: 1, haut: { bd: [0.02, 0.0, -0.08], bg: [0.15, 0.0, -0.3] }, plus: (L, sq, T2) => { seauMain(L, sq, T2, "d"); eponge(L, mainDe(sq, "g")); } }); return { A: [z, l, ...eleves(T, 2)], zz: z };
   }
   if (s === "LAC-02") { const l = va(T, "lacombe", L2, F(cligne(T, 6) ? "ferme" : "normal", "haut", "sourire", [-0.2, 0], ["joues"]), [[3.0, -4.6], [2.0, 0.4]], a - 0.9, 1.7, { ech: 1, haut: { bd: [-0.25, 0.14, -1.25], bg: [-0.5, 0.1, -1.5], tete: [-0.12, 0.0, 0.05] }, plus: (L, sq, T2) => { seauMain(L, sq, T2, "d"); eponge(L, mainDe(sq, "g")); } }); return { A: [l, ...eleves(T, 2)], zz: l }; }
   if (s === "LAC-03") {
     const o = objets(d, T), z = eleve(d, T, { face: F("grand", "haut", T > k.eponge ? "rire" : "o"), tete: [0.05, -0.05, 0], mains: 2 }), e = k01(T, k.eponge + 0.3, k.eponge + 0.7);
-    const l = tient(T, "lacombe", L2, F(cligne(T, 6) ? "ferme" : e > 0.5 ? "joie" : "normal", "haut", "sourire", [0, -0.2], ["joues"]), [0.72, 0, 4.98], PI, { ech: 1, torse: 0.2 - 0.12 * e, regard: e > 0.3 ? [0, 1.9, 0.2] : o.seau, mg: [o.seau[0], o.seau[1] + 0.8, o.seau[2]], md: [o.ep[0], o.ep[1] + 0.12, o.ep[2]], kg: 1 - k01(T, k.seau + 0.55, k.seau + 0.95) * 0.0, kd: 1 });
+    const l = tient(T, "lacombe", L2, F(cligne(T, 6) ? "ferme" : e > 0.5 ? "joie" : "normal", "haut", "sourire", [0, -0.2], ["joues"]), [0.78, 0, 4.98], PI, { ech: 1, torse: 0.14 - 0.08 * e, tete: [mel(0.5, 0.08, e), mel(0.16, -0.06, e), mel(0, 0.05, e)], mg: [o.seau[0], o.seau[1] + 0.8, o.seau[2]], md: [o.ep[0], o.ep[1] + 0.12, o.ep[2]], kg: 1 - k01(T, k.seau + 0.55, k.seau + 0.95) * 0.0, kd: 1 });
     return { A: [z, l], zz: l };
   }
-  const h = k01(T, a + 0.1, a + 0.5), l = tient(T, "lacombe", L2, F(cligne(T, 6) ? "ferme" : "joie", "doux", "sourire", [-0.6, -0.4], ["joues"]), [1.62, 0, 0.35], -0.25, { ech: 1, regard: [0.1, 2.1, 0.5], torse: 0.12, md: [0.62, 1.62, 0.24], kd: h, touche: ["zz"], bg: [-0.1, 0.1, -0.3] });
-  const z = eleve(d, T, { face: F(cligne(T, 9) ? "ferme" : "joie", "haut", "rire", [0.5, 0.3], ["joues"]), regard: [1.6, 2.5, 0.75], torse: 0.0, touche: ["lacombe"], ry: 0.1 }); return { A: [z, l, ...eleves(T, 1)], zz: z };
+  const h = k01(T, a + 0.1, a + 0.5), l = tient(T, "lacombe", L2, F(cligne(T, 6) ? "ferme" : "normal", "haut", "sourire", [-0.35, -0.2], ["joues"]), [1.5, 0, -0.2], -0.12, { ech: 1, tete: [-0.34 + 0.05 * Math.sin(T * 2), 0.12, 0.05], torse: 0.2, md: [0.66, 1.66, 0.12], kd: h, touche: ["zz"], bg: [-0.1, 0.1, -0.3] });
+  const z = eleve(d, T, { face: F(cligne(T, 9) ? "ferme" : "normal", "haut", "rire", [0.35, 0.25], ["joues"]), tete: [0.34 + 0.05 * Math.sin(T * 1.8), -0.16, -0.06], torse: 0.0, touche: ["lacombe"], ry: 0.06 }); return { A: [z, l, ...eleves(T, 1)], zz: z };
 }
 /** Seau et éponge que Lacombe pose sur le bureau. */
-export const SEAU: V3 = [0.12, HBUR, BUREAU[2] + 0.12], EPONGE: V3 = [1.32, HBUR + 0.08, BUREAU[2] + 0.12];
+export const SEAU: V3 = [-0.12, HBUR, BUREAU[2] + 0.12], EPONGE: V3 = [1.32, HBUR + 0.08, BUREAU[2] + 0.12];
 export function objets(d: Donnees, T: number): { seau: V3; ep: V3; e: number } {
   const k = K(d), u = k01(T, k.seau - 0.42, k.seau), v = k01(T, k.eponge - 0.26, k.eponge), s = T > k.eponge ? Math.exp(-(T - k.eponge) / 0.13) * Math.cos((T - k.eponge) * 22) : 0, chute = u * u;
-  return { seau: [SEAU[0], SEAU[1] + 0.5 * (1 - chute), SEAU[2] + 0.12 * (1 - chute)], ep: [EPONGE[0], EPONGE[1] + 0.52 * (1 - v * v), EPONGE[2] + 0.1 * (1 - v)], e: 1 - 0.45 * s };
+  return { seau: [SEAU[0], SEAU[1] + 0.34 * (1 - chute), SEAU[2] + 0.12 * (1 - chute)], ep: [EPONGE[0], EPONGE[1] + 0.52 * (1 - v * v), EPONGE[2] + 0.1 * (1 - v)], e: 1 - 0.45 * s };
 }
 
 // ------------------------------------------------------------------ De zéro : plots, ballons, réserve
@@ -196,14 +198,14 @@ function zero(d: Donnees, T: number, s: string): Jeu {
   const a = deb(d, s as "ZER-01");
   if (s === "ZER-01") { const z = MARCHE_P(d, T); return { A: [z], zz: z }; }
   if (s === "ZER-02") {
-    const z = va(T, "zz", ADJOINT, F("normal", "haut", "pince", [0.2, 0], ["joues", "sueur"]), [[-4.6, 0.6], [1.6, 0.6]], a - 0.6, 2.5, { haut: { torse: 0.34, tete: [0.34, -0.22, 0], bg: [-0.75, 0.1, -2.25], bd: [-0.75, 0.1, -2.25] }, plus: (L, sq) => { chasuble(L, sq); filetBallons(L, sq, T); } });
-    const c = va(T, "chef", { ...ELEVES[1], coupe: "couronne", tenue: "hoodie", haut: "#8A93A4", bas: "#3A4458", c2: "#F2F0EA" }, calme(T, [0, 0], 8), [[-1.2, 0.2], [5.0, 0.2]], a - 0.6, 2.5, { figurant: true, g: 0.4, haut: { bd: [-0.7, 0.1, -1.5] }, plus: (L, sq) => { const h = mainDe(sq, "d"); bx(L, [0, 0, 0.16], [0.44, 0.04, 0.56], "#F6F2E6", "papier", [0.3, 0, 0], h, undefined, false); } });
+    const z = va(T, "zz", ADJOINT, F("normal", "haut", "pince", [0.2, 0], ["joues", "sueur"]), [[-4.6, 0.6], [1.6, 0.6]], a - 0.6, 2.5, { haut: { torse: 0.34, tete: [0.5, -0.22, 0], bg: [-0.75, 0.1, -2.25], bd: [-0.75, 0.1, -2.25] }, plus: (L, sq) => { chasuble(L, sq); filetBallons(L, sq, T); } });
+    const c = va(T, "chef", { ...ELEVES[1], coupe: "couronne", tenue: "hoodie", haut: "#8A93A4", bas: "#3A4458", c2: "#F2F0EA" }, calme(T, [0, 0], 8), [[-2.3, -1.5], [3.9, -1.5]], a - 0.6, 2.5, { figurant: true, g: 0.4, haut: { bd: [-0.7, 0.1, -1.5] }, plus: (L, sq) => { const h = mainDe(sq, "d"); bx(L, [0, 0, 0.16], [0.44, 0.04, 0.56], "#F6F2E6", "papier", [0.3, 0, 0], h, undefined, false); } });
     return { A: [z, c], zz: z };
   }
   // la réserve, sous la pluie : douze spectateurs
   const g = k01(T, a + 0.25, a + 0.7) * (1 - k01(T, a + 1.25, a + 1.6)), z = zz(T, { ...ADJOINT, haut: "#22304E" }, F(cligne(T, 4) ? "ferme" : "normal", "colere", "pince", [0.3, 0], ["sueur"]), [-0.3, 0, 0.6], 0.12, { torse: 0.08, tete: [mel(-0.1, 0.42, g), 0.02, 0], bd: [-0.55, 0.5, -1.5], bg: [mel(-0.2, -1.45, g), mel(0.1, 0.35, g), mel(-0.1, -0.15, g)], plus: (L, sq) => { if (g > 0.4) mainOuverte(L, sq.coudeG, ADJOINT.peau); } });
   const A: ActeurM[] = [z];
-  for (let i = 0; i < 12; i++) { const r = Math.floor(i / 4), x = GRADIN[0] - 2.9 + (i % 4) * 1.75 + 0.4 * (r % 2) + 0.3 * (alea(i * 3) - 0.5); A.push(tient(T, `sp${i}`, { ...ELEVES[i % 4], tenue: "manteau", haut: ["#C8923A", "#3A6A9A", "#8A3E4E", "#4E7A5E", "#6A5A8A", "#B85A3A"][i % 6], c2: "#E8E0D0", poil: i % 5 === 2 ? "#C8C4BC" : ELEVES[i % 4].poil }, F("normal", "doux", i % 3 ? "ferme" : "sourire"), [x, 0.6 + 0.54 * r, GRADIN[2] - r * 1.0 + 0.05], 0, { ech: 0.96 + 0.08 * alea(i), figurant: true, g: i, regard: [2, 1, 3], bd: i % 2 ? [-0.62, 0.12, -1.9] : [-1.0, -0.4 + 0.12 * Math.sin(T * 9 + i), -1.3], bg: i % 2 ? undefined : [-1.0, -0.4 + 0.12 * Math.sin(T * 9 + i), -1.3], plus: i % 2 ? (L, sq) => parapluie(L, pt(mainDe(sq, "d"), [0, 0, 0.05]), ["#D8323A", "#F2C83A", "#3A7AA8", "#3E8A5A", "#7A4A9A", "#E87A3A"][(i >> 1) % 6]) : undefined })); }
+  for (let i = 0; i < 12; i++) { const r = Math.floor(i / 4), x = GRADIN[0] - 2.9 + (i % 4) * 1.82 + 0.3 * (r % 2) + 0.08 * (alea(i * 3) - 0.5); A.push(tient(T, `sp${i}`, { ...ELEVES[i % 4], tenue: "manteau", haut: ["#C8923A", "#3A6A9A", "#8A3E4E", "#4E7A5E", "#6A5A8A", "#B85A3A"][i % 6], c2: "#E8E0D0", poil: i % 5 === 2 ? "#C8C4BC" : ELEVES[i % 4].poil }, F("normal", "doux", i % 3 ? "ferme" : "sourire"), [x, 0.6 + 0.54 * r, GRADIN[2] - r * 1.0 + 0.05], 0, { ech: 0.96 + 0.08 * alea(i), figurant: true, g: i, regard: [2, 1, 3], bd: i % 2 ? [-0.5, 0.05, -2.0] : [-0.62, -0.34 + 0.1 * Math.sin(T * 9 + i), -1.95], bg: i % 2 ? undefined : [-0.62, -0.34 + 0.1 * Math.sin(T * 9 + i), -1.95], plus: i % 2 ? (L, sq) => parapluie(L, pt(mainDe(sq, "d"), [0, 0, 0.05]), ["#D8323A", "#F2C83A", "#3A7AA8", "#3E8A5A", "#7A4A9A", "#E87A3A"][(i >> 1) % 6]) : undefined })); }
   for (const [i, x0, z0] of [[0, -9, -2.6], [1, -11.4, -1.9]] as const) A.push(va(T, `res${i}`, tenueDe(EQ.madrid, i * 9 + 4), F("normal", "colere", "o"), [[x0, z0], [x0 + 24, z0]], a - 0.8, 5.6, { figurant: true, g: i, plus: (L, sq) => maillot(L, sq, EQ.madrid, 14 + i * 3) }));
   return { A, zz: z };
 }
@@ -226,7 +228,7 @@ export type CoupeVol = { M: ReturnType<typeof tr>; p: V3; vole: boolean };
 export function coupes(d: Donnees, T: number, sq: ActeurM["sq"] | null): CoupeVol[] {
   const k = K(d), s = H.seg(d, T), n = s === "REA-03" ? 1 : s === "REA-04" ? 2 : 3, t = [k.c1, k.c2, k.c3], O: CoupeVol[] = [], p0 = B(...LC);
   // repos : la première et la deuxième au creux des bras, la dernière entre les mains (repère du buste)
-  const repos = (i: number): V3 => (s === "REA-03" ? [0, 0.34, 0.86] : i === 0 ? [0.68, 0.3, 0.5] : i === 1 ? [-0.68, 0.3, 0.5] : [0, 0.2, 0.92]), pen: V3[] = [[0.06, 0, -0.16], [0.06, 0, 0.16], [0.1, 0.2, 0]];
+  const repos = (i: number): V3 => (s === "REA-03" ? [0, 0.04, 0.9] : i === 0 ? [0.68, 0.3, 0.5] : i === 1 ? [-0.68, 0.3, 0.5] : [0, 0.2, 0.92]), pen: V3[] = [[0.06, 0, -0.16], [0.06, 0, 0.16], [0.1, 0.2, 0]];
   for (let i = 0; i < n; i++) {
     const u = t[i] - T;
     if (u > 0) { if (u > 1.5) continue; const r = repos(i), y = 0.95 * E + r[1] * E, q = loc(p0, RB, [r[0] * E, y + u * (7.5 + 4 * u), r[2] * E]); O.push({ M: tr(null, q, [0.5 * u * 3, RB + u * 5, 0.8 * u]), p: q, vole: true }); }
@@ -241,9 +243,10 @@ function madrid(d: Donnees, T: number, s: string): Jeu {
   const p = B(...LC), W = (x: number, y: number, z: number): V3 => loc(p, RB, [x * E, y * E, z * E]);
   const plie = (t: number, f: number) => (T < t ? 0 : f * Math.exp(-(T - t) / 0.16) * Math.sin(Math.min(PI / 2, (T - t) * 26)));
   if (s === "REA-03") {
-    const arr = a + 0.72; // il fait les cent pas, s'arrête, lève les yeux
-    if (T < arr) { const z = coach(va(T, "zz", COACH, calme(T, [0, -0.2]), [[BANC[0] - 2.7, -2.9], [p[0], p[2]]], a - 0.55, 2.2, { ryFin: RB, arrivee: arr, haut: { bd: [-0.7, -0.3, -1.95], bg: [0.1, 0.1, -0.5], tete: [0, 0.25, 0] } })); return { A: [z], zz: z }; }
-    const l = k01(T, arr, arr + 0.3), h = k01(T, arr + 0.12, k.c1), z = coach(zz(T, COACH, T < k.c1 ? F("grand", "haut", "o", [0, 0.7]) : F(T > k.c1 + 0.5 ? "joie" : "grand", "haut", "sourire", [0, -0.3], ["joues"]), p, RB, { y: -plie(k.c1, 0.3), torse: 0.02 - 0.08 * l * (T < k.c1 ? 1 : 0), tete: [0, T < k.c1 ? -0.5 * l : mel(-0.5, 0.16, k01(T, k.c1, k.c1 + 0.2)), 0], mg: W(0.33, 1.72 - plie(k.c1, 0.3), 0.86), md: W(-0.33, 1.72 - plie(k.c1, 0.3), 0.86), kg: h, kd: h })); return { A: [z], zz: z };
+    const arr = a + 0.46, tour = a + 0.86; // il fait les cent pas, s'arrête, lève les yeux
+    if (T < arr) { const z = coach(va(T, "zz", COACH, calme(T, [0, -0.2]), [[p[0], -3.0], [p[0], p[2]]], a - 0.75, 2.2, { arrivee: arr, haut: { bd: [-0.7, -0.3, -1.95], bg: [0.1, 0.1, -0.5], tete: [0, 0.25, 0] } })); return { A: [z], zz: z }; }
+    if (T < tour) { const v = pivote(T, arr, tour, p, 0, RB, E, { ...debout(T, 2), y: -0.02, bd: [mel(-0.7, 0, k01(T, arr, tour)), mel(-0.3, 0.08, k01(T, arr, tour)), mel(-1.95, -0.1, k01(T, arr, tour))], tete: [0, mel(0.25, 0, k01(T, arr, tour)), 0] }), z = coach(acteur("zz", p, v.ry, E, v.pose, COACH, F("normal", "haut", "ferme"))); return { A: [z], zz: z }; }
+    const l = k01(T, tour, tour + 0.2), h = k01(T, tour + 0.05, k.c1), z = coach(zz(T, COACH, T < k.c1 ? F("grand", "haut", "o", [0, 0.7]) : F(T > k.c1 + 0.5 ? "joie" : "grand", "haut", "sourire", [0, -0.3], ["joues"]), p, RB, { y: -plie(k.c1, 0.3), torse: 0.02 - 0.08 * l * (T < k.c1 ? 1 : 0), tete: [0, T < k.c1 ? -0.5 * l : mel(-0.5, 0.16, k01(T, k.c1, k.c1 + 0.2)), 0], mg: W(0.33, mel(1.72, 1.42, k01(T, k.c1, k.c1 + 0.12)) - plie(k.c1, 0.3), 0.86), md: W(-0.33, mel(1.72, 1.42, k01(T, k.c1, k.c1 + 0.12)) - plie(k.c1, 0.3), 0.86), kg: h, kd: h })); return { A: [z], zz: z };
   }
   // deux, puis trois coupes au creux des bras
   const n = s === "REA-04" ? k.c2 : k.c3, av = T < n && s !== "REA-06" && s !== "REA-07", ch = s === "REA-04" ? plie(k.c2, 0.32) : s === "REA-05" ? plie(k.c3, 0.42) : 0, tq = s === "REA-05" ? k01(T, k.c3 - 0.55, k.c3 - 0.05) : s === "REA-04" ? 0 : 1, leve = k01(T, a + 0.1, a + 0.4);
@@ -268,20 +271,22 @@ export function balleCiel(d: Donnees, T: number): { b: V3; rot: V3 } { const k =
 const appareil = (L: ListeO, sq: ActeurM["sq"], T: number, g: number): void => { const M = tr(sq.tete, [0, 0.42, 0.56]); bx(L, [0, 0, 0], [0.52, 0.36, 0.2], "#1E2028", "lisse", undefined, M, undefined, false); cy(L, [0, 0, 0.24], [0.28, 0.34, 0.28], "#2A2E38", "lisse", [PI / 2, 0, 0], M, undefined, false); cy(L, [0, 0, 0.42], [0.2, 0.02, 0.2], "#7AA8D8", "lisse", [PI / 2, 0, 0], M, undefined, false); const f = eclair(T, g); bx(L, [0.1, 0.27, 0.04], [0.24, 0.16, 0.14], f > 0 ? "#FFFFFF" : "#C8CCD4", f > 0 ? "lum" : "lisse", undefined, M, 1 + 5 * f, false); };
 /** Éclair du flash du photographe `g` : 0..1 (bref, irrégulier). */
 export const eclair = (T: number, g: number): number => { const x = T * (1.7 + 0.5 * alea(g)) + alea(g * 7) * 5, u = x - Math.floor(x); return u < 0.14 ? 1 - u / 0.14 : 0; };
-export const RANGS: V3[] = [[-3.6, 0, 2.6], [-2.1, 0, 2.2], [-0.65, 0, 2.75], [0.9, 0, 2.3], [2.4, 0, 2.7], [3.9, 0, 2.2], [-2.8, 0, 4.5], [1.7, 0, 4.4], [3.3, 0, 4.6]];
-const photographes = (T: number, n = 9): ActeurM[] => RANGS.slice(0, n).map((p, i) => tient(T, `ph${i}`, PHOTOGRAPHES[i % 5], F("normal", "plat", "ferme"), p, PI, { ech: 0.94 + 0.1 * alea(i * 3), figurant: true, g: i, y: i % 3 === 1 ? -0.3 : 0, tete: [0, 0.0, 0], bg: [-1.62, -0.32, -1.42], bd: [-1.62, -0.32, -1.42], plus: (L, sq, T2) => appareil(L, sq, T2, i) }));
-export const VEST: V3 = [0, 0.24, -2.1];
+export const RANGS: V3[] = [[-4.6, 0, 2.3], [-3.0, 0, 1.9], [-1.55, 0, 2.5], [1.75, 0, 2.3], [3.3, 0, 1.9], [4.9, 0, 2.4], [-3.7, 0, 4.0], [2.5, 0, 4.1], [4.1, 0, 4.3]];
+const photographes = (T: number, n = 9): ActeurM[] => RANGS.slice(0, n).map((p, i) => tient(T, `ph${i}`, PHOTOGRAPHES[i % 5], F("normal", "plat", "ferme"), p, PI, { ech: 0.94 + 0.1 * alea(i * 3), figurant: true, g: i, y: i % 3 === 1 ? -0.3 : 0, tete: [0, 0.0, 0], bg: [-1.62, -0.24, -1.42], bd: [-1.62, -0.24, -1.42], plus: (L, sq, T2) => appareil(L, sq, T2, i) }));
+export const VEST: V3 = [0, 0.24, -2.25];
 function presse(d: Donnees, T: number, s: string): Jeu {
   const a = deb(d, s as "SEL-01"), P = VEST;
   if (s === "SEL-01") {
-    const j = trajet([[-4.4, -2.5], [P[0], P[2]]], a - 0.3, 2.4, { ryFin: 0 }), q = suit(j, T, E, () => 0.24, {}), z = coach(acteur("zz", q.p, q.ry, E, { ...q.pose, tete: [0.35 * (1 - k01(T, j.t1 - 0.4, j.t1)) * -1 + 0, 0.02, 0] }, COACH, doux(T))); return { A: [z, ...photographes(T)], zz: z };
+    const j = trajet([[-4.6, -2.9], [-1.0, -2.8], [P[0], P[2]]], a - 0.45, 2.6, { ryFin: 0 }), q = suit(j, T, E, () => 0.24, {}), z = coach(acteur("zz", q.p, q.ry, E, { ...q.pose, tete: [-0.55 * (1 - k01(T, j.t1 - 0.4, j.t1)), 0.02, 0], bd: [0.05, 0.03, -0.3], bg: [0.05, 0.03, -0.3] }, COACH, doux(T))); return { A: [z, ...photographes(T)], zz: z };
   }
   const m = (x: number): V3 => [P[0] + x, 1.82, PULTE[2] - 0.2];
   if (s === "SEL-03") { const z = coach(zz(T, COACH, F(cligne(T, 7) ? "ferme" : "normal", "doux", "sourire", [0.1, 0], [], 0), P, 0, { tete: [0.1 * Math.sin((T - a) * 1.4), -0.03, 0.02], mg: m(0.5), md: m(-0.5), fort: 0.2 })); return { A: [z, ...photographes(T, 6)], zz: z }; }
-  // il lève un maillot bleu, sans rien dessus ; les flashs explosent
-  const u = k01(T, a + 0.05, a + 0.55), y = mel(1.7, 2.92, u), z0 = mel(P[2] + 0.62, P[2] + 0.5, u), z = coach(zz(T, COACH, F("joie", "haut", "sourire", [0, 0.2], ["joues"]), P, 0, { tete: [0.1, -0.08, 0], mg: [P[0] + 0.46, y, z0], md: [P[0] - 0.46, y, z0], plus: (L) => maillotLeve(L, [P[0], y, z0 + 0.06], T) })); return { A: [z, ...photographes(T)], zz: z };
+  // devant la scène, il présente un maillot bleu, sans rien dessus ; les flashs explosent
+  const p: V3 = [2.0, 0, 0.0], u = k01(T, a + 0.02, a + 0.5), o = 0.05 * Math.sin(T * 5), y = mel(1.05, 1.98, u), z0 = p[2] + mel(0.8, 0.72, u), z = coach(zz(T, COACH, F(cligne(T, 7) ? "ferme" : u > 0.6 ? "joie" : "normal", "haut", "sourire", [0, 0], ["joues"]), p, 0, { tete: [-0.08 + 0.1 * Math.sin((T - a) * 1.6), -0.06, 0.03], mg: [p[0] + 0.5, y + o, z0], md: [p[0] - 0.5, y - o, z0], plus: (L) => maillotLeve(L, [p[0], y - 0.04, z0 + 0.1], T, o) }));
+  return { A: [z, ...PH4.map((q, i) => tient(T, `ph${i}`, PHOTOGRAPHES[(i + 1) % 5], F("normal", "plat", "ferme"), q, vers(q, p), { ech: 0.98, figurant: true, g: i, y: i > 1 ? 0 : -0.35, tete: [0, 0, 0], bg: [-1.62, -0.24, -1.42], bd: [-1.62, -0.24, -1.42], plus: (L, sq, T2) => appareil(L, sq, T2, i) }))], zz: z };
 }
-function maillotLeve(L: ListeO, p: V3, T: number): void { const o = 0.05 * Math.sin(T * 7), M = tr(null, p, [o, 0, 0.02 * Math.sin(T * 5)]); bx(L, [0, -0.52, 0], [0.92, 1.12, 0.09], BLEU, "tissu", undefined, M, undefined, false); for (const s of [-1, 1]) { bx(L, [s * 0.56, -0.2, 0], [0.32, 0.42, 0.08], BLEU, "tissu", [0, 0, s * 0.35], M, undefined, false); bx(L, [s * 0.63, -0.39, 0], [0.32, 0.07, 0.09], "#D8323A", "tissu", [0, 0, s * 0.35], M, undefined, false); } bx(L, [0, 0.02, 0], [0.34, 0.07, 0.11], "#F6F4EE", "tissu", undefined, M, undefined, false); }
+export const PH4: V3[] = [[0.45, 0, 2.2], [3.85, 0, 1.9], [-1.5, 0, 2.6], [5.4, 0, 2.6]];
+function maillotLeve(L: ListeO, p: V3, T: number, inc: number): void { const o = 0.05 * Math.sin(T * 7), M = tr(null, p, [o, 0, inc * 0.9], 1.08); bx(L, [0, -0.52, 0], [0.92, 1.12, 0.09], BLEU, "tissu", undefined, M, undefined, false); for (const s of [-1, 1]) { bx(L, [s * 0.56, -0.2, 0], [0.32, 0.42, 0.08], BLEU, "tissu", [0, 0, s * 0.35], M, undefined, false); bx(L, [s * 0.63, -0.39, 0], [0.32, 0.07, 0.09], "#D8323A", "tissu", [0, 0, s * 0.35], M, undefined, false); } bx(L, [0, 0.02, 0], [0.34, 0.07, 0.11], "#F6F4EE", "tissu", undefined, M, undefined, false); }
 
 /** Les propositions : trois enveloppes repoussées main ouverte, la bleue gardée. Position au plateau (x, z). */
 export const TAB: V3 = [0, 0, 1.75], HTAB = 1.2;
@@ -292,7 +297,7 @@ export function enveloppe(d: Donnees, T: number, i: number): { p: V3; ry: number
   const t0 = k.lettres[i], e = k01(T, i ? t0 - 0.4 : a - 0.3, t0 - 0.06), r = k01(T, t0 + 0.04, t0 + 0.36); return e <= 0 || r >= 1 ? null : { p: r > 0 ? m3(C, S[i], r) : m3(D[i], C, e), ry: [0.3, -0.3, 0.1][i] * (1 - e) + [0.5, -0.5, 0.2][i] * r };
 }
 function lettres(d: Donnees, T: number): Jeu {
-  const k = K(d), y = HTAB + 0.1, n = k.lettres.findIndex((t) => T < t + 0.4), i = n < 0 ? 3 : n, q = i < 3 ? enveloppe(d, T, i) : null, main = i === 1 ? "g" : "d", t0 = i < 3 ? k.lettres[i] : 0, app = i < 3 ? k01(T, t0 - 0.14, t0 + 0.02) * (1 - k01(T, t0 + 0.26, t0 + 0.4)) : 0, fini = k01(T, k.bleue - 0.05, k.bleue + 0.3);
+  const k = K(d), y = HTAB + 0.15, n = k.lettres.findIndex((t) => T < t + 0.4), i = n < 0 ? 3 : n, q = i < 3 ? enveloppe(d, T, i) : null, main = i === 1 ? "g" : "d", t0 = i < 3 ? k.lettres[i] : 0, app = i < 3 ? k01(T, t0 - 0.14, t0 + 0.02) * (1 - k01(T, t0 + 0.26, t0 + 0.4)) : 0, fini = k01(T, k.bleue - 0.05, k.bleue + 0.3);
   const cx = q ? borne(q.p[0], -0.95, 0.95) : 0, cz = q ? Math.min(q.p[2], 1.86) - 0.16 : 1.4, RG: V3 = [0.62, y, 1.3], RD: V3 = [-0.62, y, 1.3], but: V3 = [cx, y + 0.02, cz];
   const z = coach(assisA(T, "zz", { ...COACH, acc: [], haut: "#3A4660", bas: "#2A3448" }, fini > 0.5 ? F(cligne(T, 4) ? "ferme" : "normal", "doux", "sourire", [0, -0.3], ["joues"]) : F("normal", "haut", "pince", [q ? borne(q.p[0] * 0.5, -0.6, 0.6) : 0, -0.5]), [0, 0, 0.58], 0, HB, { ech: E, torse: 0.08, tete: [fini > 0.5 ? 0 : (q ? borne(q.p[0] * 0.22, -0.4, 0.4) : 0) + 0.12 * Math.sin((T - t0) * 11) * app, 0.16, 0], mg: fini > 0 ? m3(RG, [0.26, y, 1.42], fini) : main === "g" ? m3(RG, but, app) : RG, md: fini > 0 ? m3(RD, [-0.26, y, 1.42], fini) : main === "d" ? m3(RD, but, app) : RD, plus: (L, sq) => { if (app > 0.4 && fini <= 0) mainOuverte(L, main === "g" ? sq.coudeG : sq.coudeD, COACH.peau); } }));
   return { A: [z], zz: z };
@@ -306,7 +311,7 @@ const EA = 0.8;
 export type Pose3 = { M: ReturnType<typeof tr>; p: V3 };
 /** S'asseoir pieds plantés : debout devant le banc (k = 0) → assis (k = 1). */
 function sassoit(T: number, x: number, k: number, face: Face, o: { torse?: number; tete?: [number, number, number?]; regard?: V3; mg?: V3; md?: V3; kg?: number; kd?: number; bg?: Pose["bg"]; bd?: Pose["bd"]; plus?: ActeurM["plus"]; touche?: string[] } = {}): ActeurM {
-  const zp = 0.66, zs = 0.1, p = B(x, 0, mel(zp, zs, k)), hip = HB / E + 0.21 - 0.95, sit = assisA(T, "zz", COSTUME, face, p, RB, HB, { ech: E }), b = 0.5 * Math.sin(PI * k);
+  const zp = 0.74, zs = 0.12, p = B(x, 0, mel(zp, zs, k)), hip = HB / E + 0.21 - 0.95, sit = assisA(T, "zz", COSTUME, face, p, RB, HB, { ech: E }), b = 0.5 * Math.sin(PI * k);
   let q: Pose = { ...debout(T, 2), y: mel(-0.012, hip, k), torse: 0.02 + b + (o.torse ?? 0) * k, tete: o.tete ?? [0, 0.04 - 0.3 * b, 0], bg: o.bg ?? (mixP(debout(T, 2), sit.pose, k).bg), bd: o.bd ?? (mixP(debout(T, 2), sit.pose, k).bd) };
   const sq = squelette(p, RB, q, E); q = { ...q, jg: jambeVers(sq, "g", B(x + 0.23, 0, zp + 0.02)), jd: jambeVers(sq, "d", B(x - 0.23, 0, zp + 0.02)), pg: 0, pd: 0 };
   if (o.regard) q.tete = regarde([p[0], (q.y ?? 0) * E, p[2]], RB, E, o.regard).map((v, i) => (i === 1 ? v - (q.torse ?? 0) * 0.8 : v)) as [number, number, number];
@@ -324,16 +329,16 @@ const SURC = (x: number, y: number, z: number, ry = 0, rx = 0): Pose3 => { const
 export function cupA(d: Donnees, T: number): Pose3 | null {
   const k = K(d), s = H.seg(d, T);
   if (s === "SEL-06") return SURC(...CUP0, 0.2);
-  if (s === "GAM-01") { const u = k01(T, k.prend + 0.12, k.prend + 0.75); return SURC(mel(CUP0[0], XH + 0.02, u), mel(CUP0[1], 1.06, u) + 0.1 * Math.sin(PI * u), mel(CUP0[2], 0.72, u), 0.2 - 0.2 * u); }
-  if (s === "GAM-02") return SURC(XH + 0.02, 1.06, 0.72);
-  if (s === "GAM-03") return SURC(XH + 0.02, 1.04, 0.72);
+  if (s === "GAM-01") { const u = k01(T, k.prend + 0.12, k.prend + 0.75); return SURC(mel(CUP0[0], XH + 0.02, u), mel(CUP0[1], 0.88, u) + 0.1 * Math.sin(PI * u), mel(CUP0[2], 0.72, u), 0.2 - 0.2 * u); }
+  if (s === "GAM-02") return SURC(XH + 0.02, 0.88, 0.72);
+  if (s === "GAM-03") return SURC(XH - 0.1, 0.86, 0.72);
   if (s === "QUE-01") return SURC(0.75, 0, 1.5, 0.3);
   if (s === "QUE-02") return T < k.q2 ? SURC(-1.75, 0, 2.75, 0.25) : T < k.q3 ? SURC(0.02, 0.74, 0.62, 0.1) : SURC(0.02, 0.74, 0.62, 0.1);
   return null;
 }
 const TXT = (v: V3, dx: number, dy: number, dz: number): V3 => [v[0] - dz, v[1] + dy, v[2] + dx]; // décalage dans le repère du banc
 export const NC = 7;
-export const CX = [-4.6, -3.0, -1.35, 0.35, 2.0, 3.6, 5.2], CZ = [8.6, 9.3, 9.8, 10, 9.8, 9.3, 8.6];
+export const CX = [-6.0, -4.7, -1.0, 0.35, 1.7, 3.0, 4.4], CZ = [7.6, 7.0, 7.3, 6.7, 7.2, 6.8, 7.5];
 /** Bleu du maillot du copain `i` : 0 → 1. */
 export const bleuDe = (d: Donnees, T: number, i: number): number => k01(T, K(d).choisit - 0.25 + i * 0.11, K(d).choisit - 0.1 + i * 0.11);
 const HP2: V3 = [-1.35, 0, 2.7], KP: V3 = [2.55, 0, 2.3], RH = 0.62, RK = -1.22; // l'échange pied gauche → tête
@@ -348,7 +353,7 @@ function echange(d: Donnees, T: number): Jeu {
   const bl = T < k.pied2 ? kb : T < k.front ? vol(T, k.pied2, k.front, kb, front, 1.5).p : vol(T, k.front, k.retour, front, fin2, 0.55).p, regardB: V3 = bl, cam = B(0.4, 1.5, 8);
   const tK = regarde(pk, ryk, EK, m3(regardB, cam, 0.35)), kid = acteur("petit", pk, ryk, EK, { ...pose, tete: [borne(tK[0], -0.2, 1.1), borne(tK[1], -0.45, 0.4), 0] }, PETIT, T > k.front ? F("joie", "haut", "rire", [0, 0], ["joues"]) : F("grand", "haut", "sourire", [0, 0.3], ["joues"]), { ouv: 1 });
   const ph2 = poseH(T), h = coach(acteur("zz", ph, ryh, E, ph2, COSTUME, T > k.front - 0.1 && T < k.front + 0.08 ? F("ferme", "colere", "pince") : T > k.front ? F("joie", "haut", "sourire", [0.3, 0], ["joues"]) : F("normal", "haut", "sourire", [0.4, 0.5]), {}));
-  const A = [h, kid]; for (let i = 0; i < 5; i++) { const x = [-2.75, -1.84, 0.0, 0.92, 2.76][i], y = T > k.retour - 0.1 || (T > k.front && i % 2 === 0); A.push(assisA(T, `co${i}`, copain(i + 1, 1), F(y ? "joie" : "grand", "haut", y ? "rire" : "sourire", [0, 0], ["joues"]), B(x, 0, 0.0), RB, HB, { ech: ECHC[i], figurant: true, g: i * 2, regard: bl, ouv: y ? 1 : 0, bg: y ? [-2.5 + 0.2 * Math.sin(T * 12 + i), 0.3, -0.2] : [-0.8, 0.05, -0.8], bd: y ? [-2.5 - 0.2 * Math.sin(T * 12 + i), 0.3, -0.2] : [-0.8, 0.05, -0.8] })); }
+  const A = [h, kid]; for (let i = 0; i < 5; i++) { const x = [-2.95, -0.72, 0.46, 1.64, 2.85][i], y = T > k.retour - 0.1 || (T > k.front && i % 2 === 0); A.push(assisA(T, `co${i}`, copain(i + 1, 1), F(y ? "joie" : "grand", "haut", y ? "rire" : "sourire", [0, 0], ["joues"]), B(x, 0, 0.0), RB, HB, { ech: ECHC[i], figurant: true, g: i * 2, regard: bl, ouv: y ? 1 : 0, bg: y ? [-2.6 + 0.2 * Math.sin(T * 12 + i), 0.06, -0.2] : [-0.8, 0.05, -0.8], bd: y ? [-2.6 - 0.2 * Math.sin(T * 12 + i), 0.06, -0.2] : [-0.8, 0.05, -0.8] })); }
   return { A, b: bl, rot: [(T - k.pied2) * 5, 0.3, 0], e: RB2, vieux: true, zz: h, pt: kid, front: fen(T, m2(d) - 0.1, m2(d) + 0.3, k.front + 0.4, k.front + 0.9), pied: fen(T, k.pied2 - 0.32, k.pied2 - 0.05, k.pied2 + 0.6, k.pied2 + 1.0) };
 }
 const m2 = (d: Donnees): number => K(d).pied2 + 0.35;
@@ -364,17 +369,17 @@ function question(d: Donnees, T: number): Jeu {
     const kid = acteur("petit", pk, RB, EK, { ...b0, jg: avant > 0 && avant < 1 ? jambeVers(sq, "g", m3(B(0.98, 0.12, 2.7), B(0.98, 2 * R * RB2, 3.06), avant)) : jg, pg: avant > 0 ? -0.08 : b0.pg }, PETIT, F(cligne(T, 3) ? "ferme" : "normal", q1 ? "haut" : "doux", "sourire", [0, 0], ["joues"]), { etat: { touche: ["zz"] }, plus: (L, s2) => { if (t1 > 0.5) mainOuverte(L, s2.coudeG, PETIT.peau); } }); void fd;
     const h = coach(tient(T, "zz", COSTUME, F(cligne(T, 8) ? "ferme" : "normal", "doux", "sourire", [0, 0], []), ph, RB, { ech: E, y: -0.5, torse: 0.22, ecart: 0.3, regard: cam, mg: B(0.5, 1.33, 2.6), bd: [-0.75, 0.12, -0.9], md: B(-0.86, 0.94, 3.05), touche: ["petit"], posture: "genoux" })); return { A: [h, kid, ...toro(d, T, true)], b, rot, e: RB2, vieux: true, zz: h, pt: kid };
   }
-  const ap = T < k.q2 + 0.05 || (T >= k.q3 && T < k.q3 + 0.05), u = T - k.q2, g3 = T >= k.q3, x0 = -0.62, x1 = 0.66;
+  const ap = T < k.q2 + 0.05 || (T >= k.q3 && T < k.q3 + 0.05), u = T - k.q2, g3 = T >= k.q3, x0 = -0.64, x1 = 0.8;
   if (!g3) { // de nouveau sur le banc, l'un à côté de l'autre, le même geste
     const penche = (t: number) => k01(t, k.q2 + 0.15, k.q2 + 0.75) * (1 - k01(t, k.q2 + 1.95, k.q2 + 2.5)), pH = penche(T), pK = penche(T - 0.42), rg = k01(T, k.q2 + 2.3, k.q2 + 2.8), bras = k01(T, k.q2 + 2.75, k.q2 + 3.35), rt = Math.sin(T * 0.5) * 0.04; void u;
-    const G = (x: number): V3 => B(x + 0.26, 0.98, 0.66), h = sassoit(T, x0, 1, F(cligne(T, 8) ? "ferme" : rg > 0.5 ? "joie" : "normal", "doux", "sourire", [0.5 * rg, -0.2 * rg], []), { torse: 0.3 * pH, tete: [mel(rt, 0.72, rg), mel(-0.06 - 0.24 * pH, 0.2, rg), 0], bg: undefined, mg: bras > 0 ? m3(G(x0), B(0.92, 1.42, -0.06), bras) : G(x0), md: B(x0 - 0.26, 0.98, 0.66), touche: ["petit"] });
+    const G = (x: number): V3 => B(x + 0.26, 0.98, 0.66), h = sassoit(T, x0, 1, F(cligne(T, 8) ? "ferme" : rg > 0.5 ? "joie" : "normal", "doux", "sourire", [0.5 * rg, -0.2 * rg], []), { torse: 0.3 * pH, tete: [mel(rt, 0.72, rg), mel(-0.06 - 0.24 * pH, 0.2, rg), 0], bg: undefined, mg: bras > 0 ? m3(G(x0), B(0.24, 1.3, -0.12), bras) : G(x0), md: B(x0 - 0.26, 0.98, 0.66), touche: ["petit"] });
     const kid = petitAssis(T, x1, F(cligne(T, 3) ? "ferme" : rg > 0.6 ? "joie" : "normal", "doux", "sourire", [-0.5 * rg, 0.3 * rg], ["joues"]), { torse: 0.3 * pK, tete: [mel(rt, -0.72, rg), mel(-0.06 - 0.22 * pK, -0.24, rg), 0], mg: B(x1 + 0.2, 0.84, 0.42), md: B(x1 - 0.2, 0.84, 0.42), touche: ["zz"], apparait: ap }); return { A: [{ ...h, etat: { ...h.etat, apparait: ap } }, kid], zz: h, pt: kid };
   }
-  const r2 = k01(T, k.q3 + 1.9, k.q3 + 2.5) * (1 - k01(T, k.q3 + 3.4, k.q3 + 3.9)), h = sassoit(T, x0, 1, doux(T), { tete: [0.7 * r2, mel(-0.04, 0.2, r2), 0], mg: B(0.92, 1.42, -0.06), md: B(x0 - 0.26, 0.98, 0.66), touche: ["petit"] }), kid = petitAssis(T, x1, doux(T, 3), { tete: [-0.7 * r2, mel(-0.05, -0.24, r2), 0.1 * r2], mg: B(x1 + 0.2, 0.84, 0.42), md: B(x1 - 0.2, 0.84, 0.42), touche: ["zz"], apparait: ap });
+  const r2 = k01(T, k.q3 + 1.9, k.q3 + 2.5) * (1 - k01(T, k.q3 + 3.4, k.q3 + 3.9)), h = sassoit(T, x0, 1, doux(T), { tete: [0.7 * r2, mel(-0.04, 0.2, r2), 0], mg: B(0.24, 1.3, -0.12), md: B(x0 - 0.26, 0.98, 0.66), touche: ["petit"] }), kid = petitAssis(T, x1, doux(T, 3), { tete: [-0.7 * r2, mel(-0.05, -0.24, r2), 0.1 * r2], mg: B(x1 + 0.2, 0.84, 0.42), md: B(x1 - 0.2, 0.84, 0.42), touche: ["zz"], apparait: ap });
   return { A: [{ ...h, etat: { ...h.etat, apparait: ap } }, kid, ...toro(d, T, false)], zz: h, pt: kid, plus: (L) => { const q = toroBalle(d, T); BAL(L, q.b, q.rot); } };
 }
 // les copains en bleu, qui se passent le ballon sur la pelouse
-const TO: Array<[number, number]> = [[-5.2, 13.5], [-2.2, 11.2], [1.6, 11.4], [4.9, 13.2], [2.8, 17.0], [-2.9, 17.2]], ORD = [0, 2, 4, 1, 3, 5], PER = 0.86;
+const TO: Array<[number, number]> = [[-6.4, 12.4], [-5.0, 16.8], [0.1, 17.6], [4.6, 16.6], [6.2, 12.4], [0.7, 10.6]], ORD = [0, 1, 2, 3, 4, 5], PER = 0.86;
 const toroPt = (i: number): V3 => B(TO[i][0], 0, TO[i][1]);
 const toroRy = (i: number): number => vers(toroPt(i), B(-0.2, 0, 14.2));
 const toroBalle = (_d: Donnees, T: number): { b: V3; rot: V3; de: number; vers: number; t0: number } => { const n = Math.floor(T / PER), i = ORD[n % 6], j = ORD[(n + 1) % 6], t0 = n * PER, a = pointFrappe(toroPt(i), toroRy(i), "d", ECHC[i]), b = pointFrappe(toroPt(j), toroRy(j), "d", ECHC[j]); a[1] = b[1] = R * RB2; const v = vol(T, t0, t0 + PER * 0.86, a, b, 0.5); return { b: v.p, rot: v.rot, de: i, vers: j, t0 }; };
@@ -382,8 +387,9 @@ const toro = (d: Donnees, T: number, fige: boolean): ActeurM[] => TO.map((_, i) 
 function aube(d: Donnees, T: number, s: string): Jeu {
   const k = K(d);
   if (s === "SEL-06") { // il arrive seul, s'assoit
-    const a = deb(d, s), t1 = k.assis - 0.05, p0 = B(XH, 0, 0.66);
-    if (T < t1) { const z = coach(va(T, "zz", COSTUME, calme(T, [0.2, 0]), [[B(0, 0, 2.6)[0], -6.0], [B(0, 0, 1.5)[0], XH - 0.9], [p0[0], p0[2]]], a - 0.5, 2.6, { ryFin: RB, arrivee: t1, haut: { tete: [-0.3, 0.02, 0] } })); return { A: [z], zz: z }; }
+    const a = deb(d, s), t1 = k.assis - 0.62, t2 = k.assis - 0.05, p0 = B(XH, 0, 0.74), marche = { tete: [-0.3, 0.02, 0] as [number, number, number] };
+    if (T < t1) { const z = coach(va(T, "zz", COSTUME, calme(T, [0.2, 0]), [[B(0, 0, 2.2)[0], -5.4], [B(0, 0, 1.2)[0], XH - 1.6], [p0[0], p0[2]]], a - 0.75, 2.4, { ryFin: 0.0, arrivee: t1, haut: marche })); return { A: [z], zz: z }; }
+    if (T < t2) { const v = pivote(T, t1, t2, p0, 0, RB, E, { ...debout(T, 2), y: -0.012, tete: [mel(-0.3, 0, k01(T, t1, t2)), 0.02, 0] }), z = coach(acteur("zz", p0, v.ry, E, v.pose, COSTUME, calme(T))); return { A: [z], zz: z }; }
     const q = k01(T, k.assis, k.assis + 0.62), z = sassoit(T, XH, q, F(cligne(T, 2) ? "ferme" : "normal", "doux", q > 0.9 ? "sourire" : "ferme", [0, 0.1]), { tete: q > 0.95 ? [0.02, -0.04, 0] : undefined }); return { A: [z], zz: z };
   }
   if (s === "GAM-01") { const c = cupA(d, T)!, r = k01(T, k.prend - 0.35, k.prend + 0.05), u = k01(T, k.prend + 0.3, k.prend + 0.75), z = sassoit(T, XH, 1, F("normal", "doux", u > 0.5 ? "sourire" : "ferme", [0.5 * (1 - u), -0.6], [], 1), { torse: 0.1, tete: [mel(0.75, 0.05, u), mel(0.42, 0.34, u), 0], mg: TXT(c.p, 0.2, 0.34, 0.02), kg: r, md: m3(B(XH - 0.26, 0.98, 0.62), TXT(c.p, -0.2, 0.34, 0.02), u) }); return { A: [z], zz: z }; }
@@ -392,9 +398,9 @@ function aube(d: Donnees, T: number, s: string): Jeu {
     const kid = petitAssis(T, 2.3, F(cligne(T, 3) ? "ferme" : "normal", "haut", "sourire", [-0.5 * rk, 0.2 * rk], ["joues"]), { tete: [mel(0.1, -0.84, rk), mel(-0.05, -0.16, rk), 0], mg: B(2.52, 0.76, 0.42), md: B(2.06, 0.76, 0.42) }); return { A: [z, kid], zz: z, pt: kid };
   }
   if (s === "GAM-03") { // les copains entrent, leurs maillots deviennent bleus l'un après l'autre
-    const a = deb(d, s), l = k01(T, k.choisit - 0.7, k.choisit - 0.2), z = sassoit(T, XH, 1, doux(T), { torse: 0.02, tete: [0.12, -0.02, 0], mg: TXT(cupA(d, T)!.p, 0.2, 0.34, 0.02), bd: [mel(-0.7, -1.42, l), mel(0.05, 0.2 - 0.5 * k01(T, k.choisit - 0.2, k.choisit + 0.7), l), mel(-0.9, -0.12, l)], plus: (L, sq) => { if (l > 0.4) mainOuverte(L, sq.coudeD, COSTUME.peau); } });
-    const kid = petitAssis(T, 1.35, F("joie", "haut", "rire", [0, 0], ["joues"]), { tete: [-0.1, -0.04, 0], bg: [-2.4 + 0.25 * Math.sin(T * 9), 0.35, -0.2], mg: undefined, bd: [-0.8, 0.05, -0.8] }), A = [z, kid]; void a;
-    for (let i = 0; i < NC; i++) { const g = i < 3 ? -1 : i > 3 ? 1 : i % 2 ? 1 : -1, x0 = g * (13 + 1.2 * Math.abs(i - 3)), arr = k.entre + 1.7 + 0.1 * Math.abs(i - 3), p1 = B(CX[i], 0, CZ[i]), p00 = B(x0, 0, CZ[i] + 3), b = bleuDe(d, T, i), st = copain(i, b), e = ECHC[i]; if (T < arr) A.push(va(T, `co${i}`, st, F("joie", "haut", "rire", [0, 0], ["joues"]), [[p00[0], p00[2]], [p1[0], p1[2]]], k.entre - 0.55, 6, { ech: e, ryFin: PI / 2, arrivee: arr, ouv: 1, amp: 1.2, g: i * 0.3 })); else A.push(b > 0.3 ? joie(T, `co${i}`, st, p1, PI / 2, e, i * 3 + 1, { h: 0.35 }) : tient(T, `co${i}`, st, F("joie", "haut", "sourire", [0, 0], ["joues"]), p1, PI / 2, { ech: e, g: i, fort: 0.5 })); }
+    const a = deb(d, s), l = k01(T, k.choisit - 0.7, k.choisit - 0.2), z = sassoit(T, XH, 1, doux(T), { torse: 0.02, tete: [0.12, -0.02, 0], md: TXT(cupA(d, T)!.p, -0.2, 0.34, 0.02), bg: [mel(-0.7, -1.5, l), mel(0.05, -0.25 + 0.65 * k01(T, k.choisit - 0.25, k.choisit + 0.6), l), mel(-0.9, -0.1, l)], plus: (L, sq) => { if (l > 0.4) mainOuverte(L, sq.coudeG, COSTUME.peau); } });
+    const kid = petitAssis(T, 2.1, F("joie", "haut", "rire", [0, 0], ["joues"]), { tete: [-0.1, -0.04, 0], bg: [-2.4 + 0.25 * Math.sin(T * 9), 0.35, -0.2], mg: undefined, bd: [-0.8, 0.05, -0.8] }), A = [z, kid]; void a;
+    for (let i = 0; i < NC; i++) { const x0 = CX[i] * 1.35 + (i - 3) * 0.35, arr = k.entre + 1.5 + 0.09 * ((i * 3) % 7), p1 = B(CX[i], 0, CZ[i]), p00 = B(x0, 0, CZ[i] + 12), b = bleuDe(d, T, i), st = copain(i, b), e = ECHC[i]; if (T < arr) A.push(va(T, `co${i}`, st, F("joie", "haut", "rire", [0, 0], ["joues"]), [[p00[0], p00[2]], [p1[0], p1[2]]], k.entre - 0.55, 6, { ech: e, ryFin: PI / 2, arrivee: arr, ouv: 1, amp: 1.2, g: i * 0.3 })); else A.push(b > 0.3 ? joie(T, `co${i}`, st, p1, PI / 2, e, i * 3 + 1, { h: 0.35 }) : tient(T, `co${i}`, st, F("joie", "haut", "sourire", [0, 0], ["joues"]), p1, PI / 2, { ech: e, g: i, fort: 0.5 })); }
     return { A, zz: z, pt: kid };
   }
   return s === "QUE-01" ? echange(d, T) : question(d, T);

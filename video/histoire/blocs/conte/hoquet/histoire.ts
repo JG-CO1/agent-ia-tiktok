@@ -35,7 +35,7 @@ export const W = {
   /** mamie pique la purée, la met en bouche, a fini de mâcher (vu à l'envers) */ pique: 1.85, bouche: 2.85, avale: 3.9,
   /** elle se lève, arrive derrière Noé */ leve: 4.9, servir: 7.2,
   /** la louche se penche ; le chat décolle ; les pois partent ; la sauce tombe */ penche: 9.3, saut: 9.22, pois: 9.5, verse: 9.7,
-  /** la sauce touche l'assiette, le chat la salade */ plouf: 10.09, salade: 10.26, finVerse: 10.95,
+  /** la sauce touche l'assiette, le chat la salade */ plouf: 10.09, salade: 10.46, finVerse: 10.95,
   /** l'avance rapide arrive ici : assiettes vides, soleil couchant */ apres: 27,
   /** Zoé sous la nappe */ cache: 28.4,
 } as const;
@@ -114,20 +114,20 @@ export const TABLE = { x: 1.15, z0: -1.15, z1: 3.35, y: 1.2 };
 export const NOE0: V3 = [0, 0, -1.75];
 export const S_NOE = 0.6, S_ADU = 0.44, S_ZOE = 0.66;
 export const MAMIE_S: V3 = [-1.56, 0, -0.25];
-export const NOE_S: V3 = [-1.56, 0, 1.27];
+export const NOE_S: V3 = [-1.56, 0, 1.12];
 export const PAPI_S: V3 = [-1.56, 0, 2.8];
 export const TONTON_S: V3 = [1.56, 0, -0.25];
 export const ZOE_S: V3 = [1.56, 0, 1.27];
 export const VIDE_S: V3 = [1.56, 0, 2.8];
 /** debout, autour du bout de table */
 export const MAM0: V3 = [-1.0, 0, -2.42];
-export const TON0: V3 = [1.22, 0, -2.4];
-export const ZOE_B: V3 = [-1.26, 0, -1.95];
+export const TON0: V3 = [1.36, 0, -2.68];
+export const ZOE_B: V3 = [-1.38, 0, -1.98];
 /** assiettes */
-export const ASSIETTES: V3[] = [[0, TABLE.y, -0.72], [-0.76, TABLE.y, -0.25], [-0.76, TABLE.y, 1.27], [-0.76, TABLE.y, 2.8], [0.8, TABLE.y, 0.6], [0.76, TABLE.y, 1.27], [0.76, TABLE.y, 2.8]];
+export const ASSIETTES: V3[] = [[0, TABLE.y, -0.72], [-0.76, TABLE.y, -0.25], [-0.76, TABLE.y, 1.12], [-0.76, TABLE.y, 2.8], [0.8, TABLE.y, 0.6], [0.76, TABLE.y, 1.27], [0.76, TABLE.y, 2.8]];
 export const SALADIER: V3 = [0.5, TABLE.y, -0.2];
 export const MARMITE: V3 = [-0.14, TABLE.y, 0.44];
-export const LUSTRE: V3 = [0, 3.62, 0.9];
+export const LUSTRE: V3 = [0, 3.8, 0.9];
 export const PLAFOND = 5.0;
 export const PIECE = { x: 4.6, z0: -8.4, z1: 10.2 };
 /** papi dort de trois quarts, sa pancarte sur le ventre */

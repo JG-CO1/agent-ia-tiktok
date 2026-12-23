@@ -64,7 +64,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "arret": case "voix": poussiere(L, T, { c: [3.6, 1.8, 4.6], s: [5, 3, 4] }, 40, "#C8D4F4", 0.8); if (s === "arret") for (let i = 0; i < 6; i++) { const u = (T - e.ouvre) * 0.8 - 0.08 * i; if (u > 0 && u < 1) pq(L, [2.8 + 0.32 * i, 0.4 + 0.3 * u, 2.9 - 0.9 * u], [1.0 + 1.2 * u, 0.8 + 0.8 * u], texBuee(), { r: [0, vers([3.6, 0, 2.6], c), 0], alpha: true, opac: op(0.55 * (1 - u)), brut: 0.6 }); } aiguilles(L, HORLOGE_0); break;
     case "reveil": case "lui": case "question": fete(L, d, T, c, s); break;
     case "rails": devantRails(L, X, (e.jour - T) * 13 + 1.5); break;
-    case "bols": for (const x of [-1.75, -0.45]) vapeur(L, [x + 0.05, H_TC + 0.42, TABLE_C[2] + 0.2], T, c, { n: 4, h: 0.75, r: 0.2, force: 0.26 }); break;
+    case "bols": for (const x of [-1.42, -0.8]) vapeur(L, [x, H_TC + 0.42, TABLE_C[2] + 0.24], T, c, { n: 4, h: 0.75, r: 0.2, force: 0.26 }); break;
     default: break;
   }
   return L;
@@ -78,8 +78,8 @@ function fete(L: ListeO, d: Donnees, T: number, c: V3, s: Plan): void {
   const mn = s === "reveil" ? HORLOGE_0 + 260 * lisse(borne((T - e.reveil - 0.55) / 2.0)) : HORLOGE_0 + 260 + Math.floor(T - e.reveil) * 1.0; aiguilles(L, mn);
   if (s === "reveil") { // l'or s'envole avec la vague
     for (let i = 0; i < 120; i++) { const x = -12 + 24 * alea(i * 3), a = (vx - x) / 17; if (a < 0) continue; const z = 3.2 + 6.6 * alea(i * 7), y = 0.15 + (1.2 + 3.4 * alea(i * 11)) * (1 - Math.exp(-a * 1.4)) + 0.12 * Math.sin(T * 2 + i), q = 0.03 + 0.045 * alea(i * 13); if (Math.hypot(x - c[0], y - c[1], z - c[2]) < 1.6) continue; bx(L, [x + 0.3 * Math.sin(T + i), y, z], [q, q, q], i % 3 ? "#FFD873" : "#FFF2C0", "lum", [T * 2 + i, i, T], null, 1.7, N); }
-  } else poussiere(L, T, { c: [mel(c[0], s === "question" ? -1 : 8, 0.7), 2.6, 5.4], s: [9, 4, 6] }, 60, "#FFE09A", 1.5);
-  if (s === "question") { const q = sqDe(d, T, "jade")!, m = mv(main(q, "g"), main(q, "d"), 0.5); vapeur(L, [m[0] + 0.1, m[1] + 0.3, m[2] + 0.2], T, c, { n: 4, h: 0.6, r: 0.18, force: 0.26 }); }
+  } else poussiere(L, T, { c: [mel(c[0], s === "question" ? 6 : 8, 0.7), 2.6, 5.4], s: [9, 4, 6] }, 60, "#FFE09A", 1.5);
+  if (s === "question") { const q = sqDe(d, T, "jade")!, m = mv(main(q, "g"), main(q, "d"), 0.5); vapeur(L, [m[0] + 0.2, m[1] + 0.3, m[2]], T, c, { n: 4, h: 0.6, r: 0.18, force: 0.26 }); }
   for (let i = 0; i < 5; i++) vapeur(L, [BANQ.x0 + 1.4 + i * 3.1, BANQ.h + 0.4, BANQ.z], T + i, c, { n: 2, h: 0.7, r: 0.2, force: 0.16 * u });
 }
 void cleM; void bol; void VIT;

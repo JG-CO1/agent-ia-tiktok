@@ -53,8 +53,8 @@ const QUI: Record<Seg, (d: Donnees, T: number) => ActeurM[]> = {
   "FRI-3": (d, T) => [...table(d, T, { regard: T < K(d).mercredi ? [CUIS.plat[0], 1.75, 0.4] : [2.2, 1.95, 1.9], f: Z(T, T < K(d).mercredi ? "grand" : "joie", "haut", "sourire"), leve: 0.05 }), mere(d, T)],
   "FRI-4": (d, T) => {
     const k = K(d), fr = friteTenue(d, T), fini = k01(T, k.pain - 0.62, k.pain - 0.42), ferme = k01(T, k.pain - 0.34, k.pain - 0.04), pain = CUIS.pain;
-    const mg: V3 = fini > 0 ? m3([fr.p[0] + 0.02, fr.p[1] + 0.2, fr.p[2]], [pain[0] + 0.42, mel(1.72, 1.38, ferme), pain[2] - 0.05], fini) : [fr.p[0] + 0.02, fr.p[1] + 0.17, fr.p[2] - 0.02], md: V3 = m3([pain[0] - 0.56, 1.27, pain[2] - 0.05], [pain[0] - 0.42, mel(1.72, 1.38, ferme), pain[2] - 0.05], fini);
-    return [assied(T, "yazid", { ...PULL, tenue: "tshirt" }, Z(T, "bas", "plat", "pince"), [0, 0, -1.13], 0, ASSISE(0.96), { ech: E.q, torse: 0.2, tete: [-0.08, 0.36, 0], mg, md }), mere(d, T)];
+    const mg: V3 = fini > 0 ? m3([fr.p[0] + 0.02, fr.p[1] + 0.14, fr.p[2]], [pain[0] + 0.5, mel(1.5, 1.38, ferme), pain[2] - 0.02], fini) : [fr.p[0] + 0.12, fr.p[1] + 0.12, fr.p[2] + 0.02], md: V3 = m3([pain[0] - 0.56, 1.27, pain[2] - 0.05], [pain[0] - 0.5, mel(1.5, 1.38, ferme), pain[2] - 0.02], fini);
+    return [assied(T, "yazid", { ...PULL, tenue: "tshirt" }, Z(T, "bas", "plat", "pince"), [0, 0, -1.13], 0, ASSISE(0.96), { ech: E.q, torse: 0.1, tete: [-0.12, 0.3, 0], mg, md }), mere(d, T)];
   },
   "FRI-5": (d, T) => {
     const k = K(d), a = deb(d, "FRI-5"), m = croque(d, T), mord = T < k.jure - 0.1, mache = Math.sin((T - k.jure) * 15);
@@ -64,12 +64,12 @@ const QUI: Record<Seg, (d: Donnees, T: number) => ActeurM[]> = {
   "FRI-7": (d, T) => auTel(d, T), "FRI-8": (d, T) => auTel(d, T),
   "SUS-1": (d, T) => {
     const a = court(P1, s1(d, T), 5.6, E.q, { tete: [0, 0.16, 0] }), b = balle1(d, T).p, j = (i: number, p: V3, e: Equipe) => { const o = PRET(T, i); return joueur(`adv${i}`, p, vers(p, a.p), tient(T, "x", ZZ.cannes, F("normal", "plat", "ferme"), p, vers(p, a.p), { ...o, ech: 0.95 }).pose, e, { g: i, ech: 0.95, face: F("plisse", "colere", "ferme") }); };
-    void b; return [va("yazid", a, E.q, ZZ.cannes, Z(T, "normal", "plat", "ferme")), j(1, [-2.5, 0, -6.6], EQ.gardienGris), j(2, [2.7, 0, -2.2], EQ.gardienGris), ...match(d, T, "SUS-1", 15, 4, -12)];
+    void b; return [va("yazid", a, E.q, ZZ.cannes, Z(T, "normal", "plat", "ferme")), j(1, [-3.6, 0, -7.4], EQ.gardienGris), j(2, [3.9, 0, -2.6], EQ.gardienGris), ...match(d, T, "SUS-1", 15, 4, -12)];
   },
   "SUS-2": (d, T) => {
     const k = K(d), D = deb(d, "SUS-2"), u = T - k.choc, q = piste([[0, Z2 - 2], [0, 14]]), s = 2 + V2 * (Math.min(T, k.choc) - D) + (u > 0 ? 1.7 * (1 - Math.exp(-2.6 * u)) : 0), a = court(q, s, V2, E.q, { tete: [0, 0.12, 0] });
-    const c = k01(u, 0, 0.5), vole: Pose = { y: -0.05, torse: -0.34, tete: [0, mel(-0.6, -1.0, k01(u, 0.5, 0.8)), 0], bg: [-2.35, 0.45, -0.5], bd: [-2.35, 0.45, -0.5], jg: [0.35, 0.1, 0.5], jd: [0.1, 0.12, 0.9], pg: 1, pd: 1 };
-    const y = u > 0 ? acteur("yazid", [0, 0.27 * c + 0.4 * Math.sin(PI * borne(u / 0.5)), a.p[2]], 0, E.q, mixP(a.pose, vole, k01(u, 0, 0.22)), ZZ.cannes, F(u > 0.45 ? "ferme" : "grand", "inquiet", u > 0.45 ? "pince" : "o"), { rx: 1.45 * c * c * (3 - 2 * c), posture: c > 0.6 ? "couche" : undefined, etat: { enLair: true, touche: ["tacle"], glisse: true } }) : va("yazid", a, E.q, ZZ.cannes, Z(T, "normal", "plat", T > k.trop ? "sourire" : "ferme"), { etat: { touche: ["tacle"] } });
+    const c = k01(u, 0, 0.5), app = k01(u, 0.26, 0.5), bras: V3 = [mel(-2.35, -2.08, app), mel(0.45, 0.34, app), mel(-0.5, -0.12, app)], vole: Pose = { y: -0.05, torse: mel(-0.34, -0.26, app), tete: [0, mel(-0.6, -1.0, k01(u, 0.5, 0.8)), 0], bg: bras, bd: bras, jg: [0.35, 0.1, 0.5], jd: [0.1, 0.12, 0.9], pg: 1, pd: 1 };
+    const y = u > 0 ? acteur("yazid", [0, 0.21 * c + 0.4 * Math.sin(PI * borne(u / 0.5)), a.p[2]], 0, E.q, mixP(a.pose, vole, k01(u, 0, 0.22)), ZZ.cannes, F(u > 0.45 ? "ferme" : "grand", "inquiet", u > 0.45 ? "pince" : "o"), { rx: 1.45 * c * c * (3 - 2 * c), posture: c > 0.6 ? "couche" : undefined, etat: { enLair: true, touche: ["tacle"], glisse: true } }) : va("yazid", a, E.q, ZZ.cannes, Z(T, "normal", "plat", T > k.trop ? "sourire" : "ferme"), { etat: { touche: ["tacle"] } });
     const zc = Z2 + V2 * (k.choc - D), t1 = k.choc - 0.42, qd = piste([[8.4, zc - 4.6], [5.4, zc - 1.4], [2.9, zc + 0.35]]), av = court(qd, Math.max(0.1, qd.l - 5.4 * (t1 - T)), 5.4, 0.97), g = k01(T, t1 - 0.05, t1 + 0.18), x = mel(2.9, 1.42, 1 - Math.exp(-4.2 * Math.max(0, T - t1)));
     const def = T < t1 ? joueur("tacle", av.p, av.ry, av.pose, EQ.gardienGris, { g: 1, ech: 0.97, face: F("plisse", "colere", "ferme") }) : joueur("tacle", [x, 0, zc + 0.35], mel(av.ry, -PI / 2, g), mixP(court(qd, qd.l, 5.4, 0.97).pose, TACLE, g), EQ.gardienGris, { g: 1, ech: 0.97, face: F("plisse", "colere", "ferme"), etat: { enLair: true, glisse: true, touche: ["yazid"] } });
     return [y, def, ...match(d, T, "SUS-2", 14, 4, -20)];
