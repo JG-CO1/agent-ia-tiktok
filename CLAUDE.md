@@ -58,6 +58,16 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 - Plusieurs rendus : `bash tools/file.sh "ep003 v1" "ep004 v1"` les enchaîne.
 - Miniatures : `src/lib/affiche.tsx` + `src/minis/index.tsx` (grand visage en haut, 2 à 4 mots au milieu, victime en bas).
 
+## Rythme voulu (24 déc. 2026)
+« Je veux 2 shorts par jour et des vidéos longues à la demande », longues de 5 à 10 minutes. Une longue seulement quand il la demande. Crédits de voix : lire le reste avec `{"n":…,"liste":true}` dans `voix/demande.json` (compter 1,1 crédit par lettre ; remise à zéro le 14 janvier 2027).
+
+## Vidéo longue (16:9, 1920x1080, 5 à 10 min)
+- Modèle : `longue001`, « L'ascenseur aux 5 duels » : quiz, 5 étages, chrono de 3 s, score sur 5, dernier étage verrouillé montré dès le début.
+- Les scènes s'adaptent toutes seules au format large (`film.tsx`, `ecran.tsx`, `Duel.tsx` : `width>height`). Un épisode vertical rendu en `<id>-large` est donc réutilisable tel quel.
+- Fabriquer : passages `episodes/liensNNN` (voix, `pause.py` pour les temps de réponse, `son.py`), `episodes/longueNNN/plan.json`, `python3 tools/longue.py longueNNN` (son, voix.json, montage.json), `src/longueNNN/index.tsx`, `controle.py longueNNN --son`, `rendu.sh longueNNN v1` (environ 3 h 30 pour 7 min).
+- 5 épisodes réutilisés = 1 550 crédits de voix ; une longue toute neuve = 8 000 à 9 000. Ne pas réutiliser deux fois les mêmes épisodes.
+- Miniature 1920x1080, texte à droite, rien en bas à droite. Bio avec chapitres.
+
 ## Ranger sur le Mac de Gabriel (demande du 23 déc. 2026, à CHAQUE vidéo)
 Dossier `/Users/gabrielturgot/Movies/Qui Est Devant/NN Sujet court/` avec `Video.mp4`, `Miniature.jpg`, `Titre et bio.txt`. Envoyer d'abord la vidéo avec SendUserFile, puis `device_commit_files` : la vidéo par son `file_uuid`, la miniature et le texte par `/mnt/user-data/outputs/`. Vérifier avec `device_list_dir`. `device_bash` est lent, inutile ici. Noms de dossiers : lettres, chiffres, espaces seulement.
 
