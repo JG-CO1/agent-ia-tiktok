@@ -1,0 +1,94 @@
+{
+ "id": "ep004",
+ "voix": 1,
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "terrifie",
+   "t": "Lui, il te terrifie. Et pourtant, il est ridicule !",
+   "apres": 0.12
+  },
+  {
+   "id": "six",
+   "t": "Le requin tue six personnes par an. Dans le monde entier.",
+   "apres": 0.15
+  },
+  {
+   "id": "vrai",
+   "t": "Le vrai monstre, il pèse deux milligrammes. Et cette nuit, il est dans ta chambre.",
+   "apres": 0.2
+  },
+  {
+   "id": "lion",
+   "t": "Avant lui, y'a du monde. Le lion ? [200|Deux cents] morts par an. Roi de la jungle, mon œil.",
+   "apres": 0.15
+  },
+  {
+   "id": "hippo",
+   "t": "L'hippopotame : à peu près [500.|cinq cents.] Il a l'air mignon. Il l'est pas.",
+   "apres": 0.12
+  },
+  {
+   "id": "croco",
+   "t": "Le crocodile : [1000.|mille.] Lui, au moins, il fait pas semblant.",
+   "apres": 0.15
+  },
+  {
+   "id": "chien",
+   "t": "Le chien. Ouais, le chien ! [59 000,|Cinquante-neuf mille,] à cause de la rage.",
+   "apres": 0.15
+  },
+  {
+   "id": "serpent",
+   "t": "Le serpent : environ [100 000.|cent mille.] Et là, tu te dis que c'est lui, le boss.",
+   "apres": 0.7
+  },
+  {
+   "id": "bzz",
+   "t": "Non. Le boss, c'est lui. Le moustique.",
+   "apres": 0.2
+  },
+  {
+   "id": "morts",
+   "t": "Plus de [600 000|six cent mille] morts par an. Rien qu'avec le paludisme.",
+   "apres": 0.35
+  },
+  {
+   "id": "enfants",
+   "t": "Et la plupart ont moins de cinq ans.",
+   "apres": 0.6
+  },
+  {
+   "id": "minutes",
+   "t": "Le requin, six morts par an. Le moustique, six morts… toutes les cinq minutes.",
+   "apres": 0.2
+  },
+  {
+   "id": "video",
+   "t": "En moyenne, il a déjà tué quelqu'un depuis le début de cette vidéo.",
+   "apres": 0.3
+  },
+  {
+   "id": "nous",
+   "t": "Et devine qui est deuxième, juste derrière lui… Nous. Plus de [400 000|quatre cent mille] meurtres par an.",
+   "apres": 0.25
+  },
+  {
+   "id": "femelle",
+   "t": "Et il t'en veut même pas. C'est la femelle qui pique, juste pour nourrir ses œufs. Le tueur, c'est le parasite qu'elle transporte.",
+   "apres": 0.2
+  },
+  {
+   "id": "filet",
+   "t": "Ce qui l'arrête ? Une simple moustiquaire, à quelques euros.",
+   "apres": 0.2
+  },
+  {
+   "id": "fin",
+   "t": "Alors la prochaine fois que t'as peur dans l'eau… regarde plutôt derrière toi.",
+   "apres": 0
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "ep002",
+ "voix": 1,
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "insecte",
+   "t": "T'es millionnaire ? Bravo. T'es un insecte.",
+   "apres": 0.15
+  },
+  {
+   "id": "lui",
+   "t": "Lui, il a un milliard. Et l'écart, personne l'imagine.",
+   "apres": 0.15
+  },
+  {
+   "id": "jours",
+   "t": "Un million de secondes, c'est [11|onze] jours.",
+   "apres": 0.1
+  },
+  {
+   "id": "ans",
+   "t": "Un milliard de secondes ? [31|Trente et un] ans !",
+   "apres": 0.2
+  },
+  {
+   "id": "metre",
+   "t": "En billets de [100,|cent,] un million, ça fait un mètre de haut.",
+   "apres": 0.1
+  },
+  {
+   "id": "tours",
+   "t": "Un milliard, ça fait un kilomètre. Trois tours Eiffel, l'une sur l'autre.",
+   "apres": 0.2
+  },
+  {
+   "id": "maisons",
+   "t": "Une maison à [250 000 ?|deux cent cinquante mille ?] Toi, t'en achètes quatre. Lui, quatre mille. Une ville entière.",
+   "apres": 0.15
+  },
+  {
+   "id": "mammouth",
+   "t": "Avec deux mille euros par mois, faut bosser [42|quarante-deux] ans pour un million. Et pour un milliard ? [42 000|Quarante-deux mille] ans. Fallait commencer avec les mammouths !",
+   "apres": 0.2
+  },
+  {
+   "id": "claque",
+   "t": "Allez, on claque [1000|mille] euros par jour. Toi, t'es à sec en deux ans et neuf mois.",
+   "apres": 0.15
+  },
+  {
+   "id": "rome",
+   "t": "Lui ? Il lui faut [2700|deux mille sept cents] ans. Il aurait dû commencer [700|sept cents] ans avant Jésus-Christ !",
+   "apres": 0.2
+  },
+  {
+   "id": "triche",
+   "t": "Et encore, j'ai triché. Parce que son argent, il bosse à sa place.",
+   "apres": 0.12
+  },
+  {
+   "id": "place",
+   "t": "À trois pour cent par an, ça lui fait [82 000|quatre-vingt-deux mille] euros. Par jour !",
+   "apres": 0.15
+  },
+  {
+   "id": "ruine",
+   "t": "Il en claque [1000,|mille,] il en gagne [82 000.|quatre-vingt-deux mille.] Il peut même plus être ruiné.",
+   "apres": 0.15
+  },
+  {
+   "id": "dort",
+   "t": "Ton million ? Il le regagne en douze jours. En dormant.",
+   "apres": 0.2
+  },
+  {
+   "id": "vole",
+   "t": "Le pire, c'est que si tu lui voles un million, il lui en reste [999.|neuf cent quatre-vingt-dix-neuf.] Il le sent même pas.",
+   "apres": 0.2
+  },
+  {
+   "id": "leve",
+   "t": "Alors la prochaine fois que tu te crois riche… lève la tête.",
+   "apres": 0
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "ep003",
+ "voix": 5,
+ "vitesse": 1.15,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "chat",
+   "t": "Ton chat est plus rapide qu'Usain Bolt !",
+   "apres": 0.1
+  },
+  {
+   "id": "debut",
+   "t": "Et ton chat, il va se faire humilier aussi.",
+   "apres": 0.15
+  },
+  {
+   "id": "bolt",
+   "t": "Bolt, [44|quarante-quatre] kilomètres heure. Aucun humain n'a jamais fait mieux. Ton chat ? [48.|Quarante-huit.]",
+   "apres": 0.15
+  },
+  {
+   "id": "marche",
+   "t": "Et toi, à pied ? Six. Quand t'es pressé.",
+   "apres": 0.15
+  },
+  {
+   "id": "levrier",
+   "t": "Le lévrier : [70.|soixante-dix.] Il voit même plus le chat.",
+   "apres": 0.12
+  },
+  {
+   "id": "guepard",
+   "t": "Le guépard : [110.|cent dix.] Le temps de dire son nom, il est parti.",
+   "apres": 0.2
+  },
+  {
+   "id": "ciel",
+   "t": "Et là, le ciel s'ouvre. Le faucon pèlerin, en piqué. [389 !|Trois cent quatre-vingt-neuf !] Plus vite qu'une Formule 1 en course.",
+   "apres": 0.2
+  },
+  {
+   "id": "machines",
+   "t": "Les animaux, c'est fini. Place aux machines. L'avion de ligne : [900.|neuf cents.]",
+   "apres": 0.12
+  },
+  {
+   "id": "station",
+   "t": "La station spatiale : [28 000.|vingt-huit mille.] Le tour de la Terre en une heure et demie.",
+   "apres": 0.15
+  },
+  {
+   "id": "apollo",
+   "t": "L'humain le plus rapide de l'histoire ? Les trois astronautes d'Apollo 10 : [39 900.|trente-neuf mille neuf cents.] Eux, ils ont battu ton chat.",
+   "apres": 0.2
+  },
+  {
+   "id": "sonde",
+   "t": "Et le truc le plus rapide jamais construit, il a frôlé le Soleil. [692 000|Six cent quatre-vingt-douze mille] kilomètres heure ! Paris New York, en trente secondes.",
+   "apres": 0.5
+  },
+  {
+   "id": "lumiere",
+   "t": "Et puis y'a elle. La lumière. Plus d'un milliard de kilomètres heure.",
+   "apres": 0.15
+  },
+  {
+   "id": "terre",
+   "t": "Sept fois le tour de la Terre… en une seconde.",
+   "apres": 0.15
+  },
+  {
+   "id": "arret",
+   "t": "À côté, notre sonde, elle est à l'arrêt.",
+   "apres": 0.2
+  },
+  {
+   "id": "toi",
+   "t": "Et toi, pendant ce temps-là… tu cours toujours derrière ton chat.",
+   "apres": 0
+  }
+ ]
+}

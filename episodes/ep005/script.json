@@ -1,0 +1,79 @@
+{
+ "id": "ep005",
+ "voix": 5,
+ "vitesse": 1.12,
+ "debut": 0.1,
+ "fin": 0.5,
+ "segments": [
+  {
+   "id": "ongle",
+   "t": "Ici, t'as une tonne sur chaque ongle !",
+   "apres": 0.12
+  },
+  {
+   "id": "fond",
+   "t": "Bienvenue au fond de la mer. Le vrai fond. Allez, on rembobine.",
+   "apres": 0.2
+  },
+  {
+   "id": "dix",
+   "t": "Dix mètres. La pression a déjà doublé. Tes poumons font la moitié de leur taille.",
+   "apres": 0.15
+  },
+  {
+   "id": "soleil",
+   "t": "[200|Deux cents] mètres. Le soleil lâche l'affaire.",
+   "apres": 0.15
+  },
+  {
+   "id": "eiffel",
+   "t": "[332|Trois cent trente-deux] mètres : le record du monde en plongée. La tour Eiffel, sous l'eau.",
+   "apres": 0.2
+  },
+  {
+   "id": "noir",
+   "t": "[1000|Mille] mètres. Noir total. Et dans le noir, y'a des trucs qui brillent.",
+   "apres": 0.15
+  },
+  {
+   "id": "manger",
+   "t": "C'est pas pour faire joli. C'est pour te manger !",
+   "apres": 0.25
+  },
+  {
+   "id": "titanic",
+   "t": "[3800|Trois mille huit cents] mètres. Le Titanic. Et t'es même pas à la moitié.",
+   "apres": 0.2
+  },
+  {
+   "id": "poisson",
+   "t": "[8300|Huit mille trois cents] mètres. Le dernier poisson. Plus bas, même lui, il craque.",
+   "apres": 0.2
+  },
+  {
+   "id": "everest",
+   "t": "Tu pourrais poser l'Everest ici, il dépasserait même pas.",
+   "apres": 0.2
+  },
+  {
+   "id": "mariannes",
+   "t": "[10 935|Dix mille neuf cent trente-cinq] mètres. La fosse des Mariannes. Mille fois la pression de la surface.",
+   "apres": 0.3
+  },
+  {
+   "id": "sac",
+   "t": "Et tu sais ce qu'on a trouvé, tout en bas ? Un sac plastique.",
+   "apres": 0.35
+  },
+  {
+   "id": "qui",
+   "t": "Quasi personne n'y est jamais allé. Nos poubelles, si.",
+   "apres": 0.25
+  },
+  {
+   "id": "remonte",
+   "t": "Bon. Qui vient te chercher ?",
+   "apres": 0
+  }
+ ]
+}
