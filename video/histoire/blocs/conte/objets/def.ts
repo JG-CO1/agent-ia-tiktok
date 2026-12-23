@@ -34,7 +34,9 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   return { ...n, envI: 0.25, hemi: ["#A8B4F0", "#6A4A4E", mel(0.5, dl ? 0.72 : 0.62, al)], soleil: { dir: [0.25, 0.75, 0.85], c: dl ? "#E0F0FF" : "#D4D8FF", i: mel(0.55, dl ? 1.15 : 0.95, al), ombre: 0.5 }, appoint: ["#FFE8D4", p === "s8p2" ? 0.15 : 0.2], lampes: [{ p: [-0.75, dl ? 4.0 : 3.0, dl ? 0.3 : -0.3], c: "#FFDCA0", i: 5.5 * al, dd: 6 }, { p: [-2.4, 3.2, 1.6], c: "#FFC078", i: 5.5, dd: 6 }, { p: [2.4, 3.3, 1.8], c: "#FFCF98", i: 5.5, dd: 6 }, { p: pt(B, p === "s11p3" ? [0, 1.6, 1.7] : [0.5, 2.3, 2.9]), c: FR, i: !dl ? 0 : p === "s11p3" ? 4 + 4 * fl : 2.4, dd: 5 }, { p: [0.1, 0.9, 6.4], c: "#7AB8F0", i: p === "s8p2" ? 3 : 1.5, dd: 5 }] };
 }
 export const DEF: DefMonde<Donnees> & { prises: (d: Donnees, T: number) => Array<{ id: string; cote: "g" | "d"; p: V3; objet: string }> } = {
-  acteurs, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile, effets, lumiere,
+  acteurs, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile, lumiere,
+  // miniatures (champ en « ,07 ») : pas d'accroche incrustée, la place du titre reste libre
+  effets: (d, T, cam, ou) => { DEF.yAccroche = Math.abs((cam.fov % 1) - 0.07) < 1e-6 ? 4 : 0.125; return effets(d, T, cam, ou); },
   sujets: (d, T) => vivants(d, T).filter((v) => v.sujet).map((v) => ({ id: v.id, parle: bouche(d, T, v.id) > 0 || aLaParole(d, T, v.id), boites: boitesMonde(v) })),
   accroche: ["ENCORE TOI ?!"], jaune: [0], yAccroche: 0.125, prises: () => [],
 };

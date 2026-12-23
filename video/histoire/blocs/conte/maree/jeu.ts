@@ -113,8 +113,8 @@ export function coquilleA(d: Donnees, T: number): Obj {
 export function bouteilleA(d: Donnees, T: number): Obj | null {
   const e = E(d), pl = H.seg(d, T);
   if (pl === "bouteille") {
-    const C: Corps = { p: RENDS, ry: RM, h: 4.3, l: 1.12, ep: 0.56, penche: 0.12, boucle: 0.55 }, k = k01(T, e.monte - 0.2, e.tend + 0.05), q = dedans(C, T, 0.5 * Math.cos(k * 7), mel(0.05, 0.46, k), 0.2), s = k01(T, e.tend, e.tend + 0.45), f = k01(T, e.saisit, e.saisit + 0.3), m = devantLila([0, 1.62, mel(1.0, 0.7, f)]);
-    return { p: [mel(q[0], m[0], s), mel(q[1], m[1], s), mel(q[2], m[2], s)], r: [0, 0.4 * (1 - s) + RL * s, mel(T * 5, 1.5, s)], e: 0.62 };
+    const C: Corps = { p: RENDS, ry: RM, h: 4.3, l: 1.12, ep: 0.56, penche: 0.12, boucle: 0.55 }, k = k01(T, e.monte - 0.2, e.tend + 0.05), q = dedans(C, T, 0.5 * Math.cos(k * 7), mel(0.05, 0.46, k), 0.2), s = k01(T, e.tend, e.tend + 0.45), f = k01(T, e.saisit, e.saisit + 0.3), m = devantLila([0, 1.84, mel(1.12, 0.94, f)]);
+    return { p: [mel(q[0], m[0], s), mel(q[1], m[1], s), mel(q[2], m[2], s)], r: [0, 0.4 * (1 - s) + RL * s, mel(T * 5, 0.16 + 0.05 * Math.sin(T * 3), s)], e: 0.78 };
   }
   if (pl === "jetee") return null; // dans la main de la petite, puis en l'air : voir effets
   return null;

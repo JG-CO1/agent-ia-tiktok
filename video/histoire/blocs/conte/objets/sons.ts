@@ -49,7 +49,7 @@ export function sonsObjets(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
 
   // ---------------------------------------------------------------- 1 ENCORE TOI ?!
   J("ouvre", 0, 0.4); J("hoquet", 0.16, 0.28); J("cuillere", e.lache + 0.26, 0.34); J("grince-1", 0.62, 0.2); J("claque", porteT, 0.46, { duck: 0.35 }); J("glacons-1", porteT + 0.12, 0.2);
-  J("choc", q("s1p2") - 0.02, 0.24); J("craie", e.baton - 0.05, 0.4); J("tape-pied", t(d, 0, 8) + 0.12, 0.24); J("tape-pied", t(d, 0, 8) + 0.34, 0.24); J("glacons-2", t(d, 0, 8) + 0.3, 0.16);
+  J("choc", q("s1p2") - 0.02, 0.24); J("ferme-doux", q("s1p2") + 0.13, 0.34); J("craie", e.baton - 0.05, 0.4); J("tape-pied", t(d, 0, 8) + 0.12, 0.24); J("tape-pied", t(d, 0, 8) + 0.34, 0.24); J("glacons-2", t(d, 0, 8) + 0.3, 0.16);
   // ---------------------------------------------------------------- 2 Mon frigo m'parle. Y'a rien là-d'dans.
   J("clayette", q("s2p1") + 0.5, 0.2); J("glacons-1", t(d, 1, 4) + 0.2, 0.2); J("tape-pied", t(d, 1, 4) + 0.5, 0.18);
   J("ouvre", e.ouvre, 0.34); J("grince-2", e.ouvre + 0.05, 0.2); J("clayette", t(d, 1, 9), 0.18); J("glacons-2", q("s2p3") + 0.02, 0.16); J("citron", e.tourne - 0.02, 0.36); J("sting", t(d, 1, 15) + 0.35, 0.22, { duree: 0.7 });

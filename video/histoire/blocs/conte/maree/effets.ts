@@ -96,7 +96,7 @@ export function vie(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     }
     case "rends": case "part": case "goutte": { const q = coquilleA(d, T); coquillage(L, q.p, q.e, q.r); if (pl === "rends") gouttes(L, T, e.prend + 0.1, q.p, { n: 14, v: 1.6, dir: [0.3, 0.8, 0], e: 0.08, sol: 0, c: "#BDF0F0", g: 30 });
       if (pl === "goutte" && C) { const G: Array<[number, number]> = [[0.35, 0.985], [-0.5, 0.985], [0.05, 0.985], [0.6, 0.985]]; e.plocs.forEach((t0, i) => { const p = versMonde(C, t0 - 0.35, G[i][0] * C.l, G[i][1], 0); ploc(L, T, t0, [p[0], p[1] - 0.12, p[2]], 0.02, 0.17); }); flaque(L, [0.35, 0.022, 1.95], 0.62 + 0.12 * u, 3); } break; }
-    case "bouteille": { const b = bouteilleA(d, T)!; bouteille(L, b.p, b.r, b.e); const k = T - e.tend; if (k > 0) gouttes(L, T, e.tend + 0.1, b.p, { n: 16, v: 1.8, dir: [0, 0.7, -0.4], e: 0.09, sol: 0, c: "#BDF0F0", g: 60 }); break; }
+    case "bouteille": { const b = bouteilleA(d, T)!; bouteille(L, b.p, b.r, b.e, true); const k = T - e.tend; if (k > 0) gouttes(L, T, e.tend + 0.1, b.p, { n: 16, v: 1.8, dir: [0, 0.7, -0.4], e: 0.09, sol: 0, c: "#BDF0F0", g: 60 }); break; }
     case "ecriture": case "sixans": bouteille(L, [-0.55, 0.17, 2.55], [0, 0.7, PI / 2], 0.5); break;
     case "jetee": case "pousser": lancee(L, d, T); break;
     case "poussee": case "derriere": case "fauteuil": grandeOuverture(L, d, T); break;

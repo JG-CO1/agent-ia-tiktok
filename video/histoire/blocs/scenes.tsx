@@ -282,6 +282,8 @@ import { GARANTIE } from "./conte/garantie/Decor";
 import { sonsGarantie } from "./conte/garantie/sons";
 import { HOQUET } from "./conte/hoquet/Decor";
 import { sonsHoquet } from "./conte/hoquet/sons";
+import { SOUSTITRES } from "./conte/soustitres/Decor";
+import { sonsSoustitres } from "./conte/soustitres/sons";
 import { CAVA } from "./conte/cava/Decor";
 import { sonsCava } from "./conte/cava/sons";
 import { PIGEON } from "./conte/pigeon/Decor";
@@ -404,6 +406,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   nuageloue: { ...NUAGELOUE, sons: sonsNuageloue, preparer: preparerAtelier },
   garantie: { ...GARANTIE, sons: sonsGarantie, preparer: preparerAtelier },
   hoquet: { ...HOQUET, sons: sonsHoquet, preparer: preparerAtelier },
+  soustitres: { ...SOUSTITRES, sons: sonsSoustitres, preparer: preparerAtelier },
   cava: { ...CAVA, sons: sonsCava, preparer: preparerAtelier },
   pigeon: { ...PIGEON, sons: sonsPigeon, preparer: preparerAtelier },
   pull: { ...PULL, sons: sonsPull, preparer: preparerAtelier },

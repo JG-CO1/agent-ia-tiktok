@@ -127,7 +127,7 @@ function boulangerie(): ListeO {
   // vitrine sur la rue
   bx(L, [X - 2.25, 2.5, -Z - 0.5], [3.4, 2.7, 0.05], "#CFE4EE", "lum", undefined, null, 0.8, F); for (let i = 0; i < 3; i++) bx(L, [X - 3.4 + i * 1.15, 1.9 + 0.3 * (i % 2), -Z - 0.4], [1.0, 1.5 + 0.6 * (i % 2), 0.06], ["#D98A78", "#7FAFC0", "#E8B45E"][i], "lum", undefined, null, 0.5, F); for (const x of [0.75, 2.25, 3.75]) bx(L, [X - x, 2.5, -Z], [0.1, 2.6, 0.16], "#7A4228", "bois", undefined, null, undefined, F);
   // enseigne, afficheur de tickets
-  bx(L, [-1.62, 4.36, -Z + 0.24], [2.7, 1.16, 0.14], "#7A2E22", "bois", undefined, null, undefined, F); pq(L, [-1.62, 4.36, -Z + 0.32], [2.54, 1.02], texEnseigne("AU PAIN|SALÉ", "#8E3426", "#FFE9BC", 1024, 412), { rug: 0.7, lum: 0.12 });
+  bx(L, [-1.34, 4.36, -Z + 0.24], [2.7, 1.16, 0.14], "#7A2E22", "bois", undefined, null, undefined, F); pq(L, [-1.34, 4.36, -Z + 0.32], [2.54, 1.02], texEnseigne("AU PAIN|SALÉ", "#8E3426", "#FFE9BC", 1024, 412), { rug: 0.7, lum: 0.12 });
   // étagères à pain
   for (let k = 0; k < 3; k++) { bx(L, [-2.7, 1.75 + k * 0.78, -Z + 0.42], [4.2, 0.08, 0.6], "#8A5A34", "bois", undefined, null, undefined, "etagere"); for (let i = 0; i < 9; i++) { const x = -4.5 + i * 0.45; if (k === 1) cy(L, [x, 1.79 + k * 0.78 + 0.34, -Z + 0.42], [0.17, 0.78, 0.17], ["#D8963E", "#C88430"][i % 2], "beton", [0.16, 0, 0.1 * Math.sin(i)], null, undefined, F); else boule(L, [x, 1.79 + k * 0.78 + 0.13, -Z + 0.44], [0.42, 0.3, 0.42], ["#D8963E", "#B87430", "#E0A650"][(i + k) % 3], "beton"); } }
   // comptoir vitré

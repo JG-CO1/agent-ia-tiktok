@@ -85,9 +85,10 @@ export function autre(id: string, st: Style, ech: number, p: V3, ry: number, pos
 export const infirmiere = (p: V3, ry: number, T: number): ActeurM => autre("infirmiere", INFIRMIERE, 0.96, p, ry, deb(p, ry, 0.96, T, 1.1, { tete: [0.35, 0.05, 0.08], bg: [-0.75, -0.3, -1.55], bd: [-0.75, -0.3, -1.6] }), F("joie", "doux", "sourire", [0, 0], ["joues"]), T, { figurant: true });
 /** Le nouveau-né dans les bras : lange jaune, petit bonnet rouge ; il agite une main. */
 export function bebe(L: ListeO, M: M4, T: number): void {
-  const B = (p: V3, s: V3, c: string, k: Parameters<typeof bx>[4] = "laine", r?: V3) => bx(L, p, s, c, k, r, M, undefined, N); sp(L, [-0.1, 0, 0], [0.92, 0.42, 0.44], "#F8E2A0", "laine", undefined, M); B([0.02, 0.02, 0.04], [0.5, 0.36, 0.38], "#F8E2A0"); B([-0.1, 0.03, 0.2], [0.08, 0.3, 0.09], "#F0C860", "laine", [0, 0, 0.5]);
-  B([0.4, 0.07, 0.03], [0.3, 0.3, 0.3], "#C89468", "peau"); B([0.545, 0.1, 0.0], [0.09, 0.34, 0.34], "#D8302A"); sp(L, [0.64, 0.12, 0], [0.13, 0.13, 0.13], "#FFFFFF", "laine", undefined, M);
-  for (const s of [-1, 1]) B([0.42, 0.075 + s * 0.07, 0.186], [0.02, 0.07, 0.01], "#2A1A14", "mat"); sp(L, [0.32, 0.075, 0.19], [0.045 + 0.02 * Math.sin(T * 6), 0.09, 0.02], "#8A2E2A", "mat", undefined, M); B([0.2, 0.26 + 0.03 * Math.sin(T * 7), 0.18], [0.09, 0.2, 0.09], "#C89468", "peau", [0.3, 0, 0.35 * Math.sin(T * 7)]);
+  // la tête est du côté des x négatifs (sur le bras gauche de papa) : on retourne les positions, jamais le repère (un repère en miroir se dessine tout noir)
+  const B = (p: V3, s: V3, c: string, k: Parameters<typeof bx>[4] = "laine", r?: V3) => bx(L, [-p[0], p[1], p[2]], s, c, k, r && [r[0], -r[1], -r[2]], M, undefined, N); sp(L, [0.1, 0, 0], [0.92, 0.42, 0.44], "#F8E2A0", "laine", undefined, M); B([0.02, 0.02, 0.04], [0.5, 0.36, 0.38], "#F8E2A0"); B([-0.1, 0.03, 0.2], [0.08, 0.3, 0.09], "#F0C860", "laine", [0, 0, 0.5]);
+  B([0.4, 0.07, 0.03], [0.3, 0.3, 0.3], "#C89468", "peau"); B([0.545, 0.1, 0.0], [0.09, 0.34, 0.34], "#D8302A"); sp(L, [-0.64, 0.12, 0], [0.13, 0.13, 0.13], "#FFFFFF", "laine", undefined, M);
+  for (const s of [-1, 1]) B([0.42, 0.075 + s * 0.07, 0.186], [0.02, 0.07, 0.01], "#2A1A14", "mat"); sp(L, [-0.32, 0.075, 0.19], [0.045 + 0.02 * Math.sin(T * 6), 0.09, 0.02], "#8A2E2A", "mat", undefined, M); B([0.2, 0.26 + 0.03 * Math.sin(T * 7), 0.18], [0.09, 0.2, 0.09], "#C89468", "peau", [0.3, 0, 0.35 * Math.sin(T * 7)]);
 }
 
 // ------------------------------------------------------------------ Habitants

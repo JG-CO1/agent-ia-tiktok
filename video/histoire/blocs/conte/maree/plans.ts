@@ -61,7 +61,7 @@ export const PLANS_MAREE: PlanGen[] = [
   // 18 — elle goutte (large, le malaise)
   P("goutte", "Elle goutte", 5, 11, (c) => v([0.35, 1.75, mel(13.6, 13.0, lisse(c.p))], [0.12, 1.75, 1.75], 42, JOUR, { sy: 0.46, flou: 0.002 })),
   // 19 — la bouteille
-  P("bouteille", "Elle m'tend une bouteille", 6, 0, (c) => v([mel(-6.4, -5.8, lisse(c.p)), mel(2.5, 2.35, lisse(c.p)), mel(3.6, 3.3, lisse(c.p))], [0.35, 2.0, 1.75], 42, JOUR, { sy: 0.44, flou: 0.003 })),
+  P("bouteille", "Elle m'tend une bouteille", 6, 0, (c) => v([mel(-5.7, -5.1, lisse(c.p)), mel(2.45, 2.3, lisse(c.p)), mel(5.5, 5.2, lisse(c.p))], [0.3, 2.0, 1.75], 42, JOUR, { sy: 0.44, flou: 0.003 })),
   // 20 — la lettre
   P("ecriture", "C'est mon écriture", 6, 9, (c) => v(devantLila([mel(0.05, 0.0, lisse(c.p)), mel(2.78, 2.62, lisse(c.p)), mel(0.68, 0.7, lisse(c.p))]), devantLila([0, 1.2, 1.1]), 54, JOUR, { gros: true, sy: 0.42, flou: 0.003 })),
   // 21 — de quand j'avais six ans

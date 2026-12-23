@@ -6,6 +6,7 @@ import R_humour_compliments from "./humour-compliments.json";
 import R_humour_garantie from "./humour-garantie.json";
 import R_humour_hoquet from "./humour-hoquet.json";
 import R_humour_objets from "./humour-objets.json";
+import R_humour_soustitres from "./humour-soustitres.json";
 import R_metro_petit_dej from "./metro-petit-dej.json";
 import R_mur_ballon from "./mur-ballon.json";
 import R_planetarium_mamie from "./planetarium-mamie.json";
@@ -26,6 +27,7 @@ export const CADRAGES: Record<string, Reglages | undefined> = {
   "humour-garantie": R_humour_garantie as Reglages,
   "humour-hoquet": R_humour_hoquet as Reglages,
   "humour-objets": R_humour_objets as Reglages,
+  "humour-soustitres": R_humour_soustitres as Reglages,
   "metro-petit-dej": R_metro_petit_dej as Reglages,
   "mur-ballon": R_mur_ballon as Reglages,
   "planetarium-mamie": R_planetarium_mamie as Reglages,

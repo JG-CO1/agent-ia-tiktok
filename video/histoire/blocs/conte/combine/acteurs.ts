@@ -80,7 +80,7 @@ function plan(d: Donnees, T: number): ActeurM[] {
     }
     case "ne": {
       const p: V3 = [0.2, 0, -0.1], w = S(T, 2.7), po = deb(p, -0.05, P, T, 0, { roulis: 0.07 * w, torse: 0.02, tete: [-0.42, 0.28, 0.1 + 0.04 * w] }), M0 = berceuse(T, p);
-      const q = saisir(p, -0.05, P, po, { d: pt(M0, [0.12, -0.12, 0.2]) }); add_(frere("papa", p, -0.05, q, Fc("bas", "doux", "sourire", [-0.3, 0.5], ["joues"]), T, { tel: "main", jeune: true, barbe: 0.012, plante: 0, toile: false, plus: (L) => bebe(L, M0, T) }), infirmiere([1.95, 0, -0.75], -0.35, T)); return R;
+      const q = saisir(p, -0.05, P, po, { d: pt(M0, [-0.12, -0.12, 0.2]) }); add_(frere("papa", p, -0.05, q, Fc("bas", "doux", "sourire", [-0.3, 0.5], ["joues"]), T, { tel: "main", jeune: true, barbe: 0.012, plante: 0, toile: false, plus: (L) => bebe(L, M0, T) }), infirmiere([1.95, 0, -0.75], -0.35, T)); return R;
     }
     case "regle": {
       const j = trajet([[-1.6, -7.6], [-0.95, -2.5]], e.c.regle - 1.1, 2.3, { ryFin: 0.35 }), m = suit(j, T, B, undefined, { g: 1 }), h = k01(T, j.t1 - 0.1, j.t1 + 0.3), po = h > 0 ? { ...m.pose, tete: [mel(0, 0.1, h), -0.1 * h, 0.06 * h] as V3, bg: [mel(m.pose.bg[0], -1.95, h), 0.35 * h, mel(m.pose.bg[2] ?? 0, -0.2, h)] as Pose["bg"] } : m.pose; add_(bilal(m.p, m.ry, po, Fc("normal", h > 0.5 ? "haut" : "doux", h > 0.5 ? "pince" : "ferme"), T));
@@ -166,7 +166,7 @@ function plan(d: Donnees, T: number): ActeurM[] {
       const j = trajet([[2.0, 3.4], [1.28, -0.7]], e.c.sonne + 0.35, 3.6, { arrivee: e.c.la - 0.12, ryFin: -2.2 }), m = suit(j, T, B, undefined, { g: 1, amp: 1.3 }), la = s === "la", o = la ? k01(T, e.ouvre, e.ouvre + 0.42) : 0;
       if (!la) { const js = sursaut(T, e.sonne, 14, 0.2) * (T > e.sonne ? 1 : 0); add_(bilal(m.p, m.ry, { ...m.pose, tete: [m.enMarche ? 0 : -0.6, -0.12 - 0.08 * js, 0] }, Fc("grand", "haut", "o"), T, { ou: "maison" })); }
       else { const q: V3 = [1.28, 0, -0.7], ry = mel(-2.2, -0.68, o), po = deb(q, ry, B, T, 1, { tete: [mel(0, -0.3, k01(T, e.ouvert - 0.2, e.ouvert + 0.2)), -0.08, 0.06], torse: -0.04 }); add_(bilal(q, ry, saisir(q, ry, B, po, { d: [mel(0.62, 1.2, o), 1.3, mel(-1.2, 0.0, o)] }, 1 - k01(T, e.ouvre + 0.45, e.ouvre + 0.8)), Fc("grand", "haut", "sourire", [-0.3, 0], ["joues"]), T, { ou: "maison", etat: { recule: true, saisit: ["porte", "cadre"] } })); }
-      const p: V3 = [-1.36, 0, 1.0], js = T > e.sonne ? sursaut(T, e.sonne, 13, 0.25) : 0, tt = k01(T, e.sonne, e.sonne + 0.35), ryp = la ? mel(0.55, 0.95, k01(T, e.ouvre, e.ouvre + 0.6)) : 0.55, cho = la ? k01(T, e.ouvert - 0.1, e.ouvert + 0.3) : 0; let pp = deb(p, ryp, P, T, 0, { torse: -0.04 * js - 0.06 * cho, tete: [la ? 0.2 : mel(-0.2, 0.62, tt), 0.02 - 0.06 * js, 0], bd: [-0.85, 0.05, -1.05], bg: [-0.25, 0.1, -0.4] });
+      const p: V3 = [-1.36, 0, 1.0], js = T > e.sonne ? sursaut(T, e.sonne, 13, 0.25) : 0, tt = k01(T, e.sonne, e.sonne + 0.35), ryp = la ? mel(0.55, 0.95, k01(T, e.ouvre, e.ouvre + 0.6)) : 0.55, cho = la ? k01(T, e.ouvert - 0.1, e.ouvert + 0.3) : 0; let pp = deb(p, ryp, P, T, 0, { torse: -0.04 * js - 0.06 * cho, tete: [la ? 0.2 : mel(-0.2, 0.62, tt), 0.02 - 0.06 * js, 0], bd: [-0.5, 0.2, -0.95], bg: [-0.25, 0.1, -0.4] });
       add_(frere("papa", p, ryp, pp, Fc(cho > 0.4 ? "grand" : "normal", "haut", cho > 0.4 ? "o" : "ferme", [0.3, 0]), T, { toile: false, plus: (L, sq) => { cuillere(L, mainDe(sq, "d")); tablier(L, sq); } }));
       if (la) { const t: V3 = [0.05, 0, -3.25], a = k01(T, e.tel - 0.1, e.tel + 0.3); add_(frere("tonton", t, -0.02, deb(t, -0.02, P, T, 0, { torse: 0.02, tete: [-0.12 * a, 0.04 + 0.04 * a, 0.06 * a], bg: [0.02, 0.1, -0.06], bd: [-0.1, 0.12, -0.25] }), Fc("normal", "triste", a > 0.5 ? "pince" : "ferme", [-0.2, 0], ["joues"]), T, { plus: (L, sq) => neigeEpaules(L, sq.torse, sq.tete) })); }
       return R;
@@ -202,7 +202,7 @@ function plan(d: Donnees, T: number): ActeurM[] {
 /** Le combiné rouge que Bilal nous tend. */
 export const offert = (T: number, h: number): M4 => axes(null, [mel(-0.5, -0.44, h), mel(1.0, 1.16, h) + 0.02 * S(T, 2.3), mel(2.95, 3.2, h)], [0.55, 0.85, 0.0], [0.15, -0.1, 1]);
 /** Bébé bercé dans le bras droit. */
-export const berceuse = (T: number, p: V3): M4 => tr(null, [p[0] - 0.2, 1.62 + 0.03 * S(T, 2.7), p[2] + 0.52], [-0.35, 0.12, PI - 0.0 + 0.2 + 0.05 * S(T, 2.7)], [1, -1, 1]);
+export const berceuse = (T: number, p: V3): M4 => tr(null, [p[0] - 0.2, 1.62 + 0.03 * S(T, 2.7), p[2] + 0.52], [-0.35, 0.12, 0.2 + 0.05 * S(T, 2.7)]);
 /** Le doigt de Bilal, où s'enroule le fil. */
 export const doigt = (T: number, q: V3, ry: number): V3 => { const v: V3 = [-0.12 + 0.05 * S(T, 2.6), 1.3 + 0.05 * S(T, 5.2), 0.5]; return [q[0] + v[0] * Math.cos(ry) + v[2] * Math.sin(ry), v[1], q[2] - v[0] * Math.sin(ry) + v[2] * Math.cos(ry)]; };
 /** Socles posés sur un tabouret, devant chacun des deux frères (cuisines dos à dos). */
@@ -217,7 +217,7 @@ const N = false as const;
 type Sq = ReturnType<typeof squelette>;
 function moustache(L: ListeO, sq: Sq): void { for (const s of [-1, 1]) { bx(L, [s * 0.14, 0.225, 0.44], [0.28, 0.11, 0.08], "#A8602E", "laine", [0, 0, -s * 0.2], sq.tete, undefined, N); sp(L, [s * 0.29, 0.21, 0.43], [0.12, 0.12, 0.09], "#B8703A", "laine", undefined, sq.tete); } }
 function tablier(L: ListeO, sq: Sq): void { bx(L, [0, 0.36, 0.28], [0.7, 0.72, 0.03], "#F6EFDC", "tissu", undefined, sq.torse, undefined, N); bx(L, [0, -0.28, 0.27], [0.8, 0.56, 0.04], "#F6EFDC", "tissu", undefined, sq.bassin, undefined, N); bx(L, [0, 0.12, 0], [0.97, 0.07, 0.56], "#D8443A", "tissu", undefined, sq.torse, undefined, N); sp(L, [0.16, 0.3, 0.3], [0.16, 0.13, 0.02], "#D8442A", "mat", undefined, sq.torse); }
-function cuillere(L: ListeO, m: M4): void { bx(L, [0, 0.06, 0.3], [0.06, 0.06, 0.7], "#B8804A", "bois", [-0.35, 0, 0], m, undefined, N); sp(L, [0, 0.21, 0.68], [0.2, 0.08, 0.26], "#C89058", "bois", [-0.35, 0, 0], m); }
+function cuillere(L: ListeO, m: M4): void { bx(L, [0, -0.2, 0.12], [0.06, 0.7, 0.06], "#B8804A", "bois", [-0.25, 0, 0], m, undefined, N); sp(L, [0, -0.56, 0.21], [0.2, 0.26, 0.08], "#C89058", "bois", [-0.25, 0, 0], m); }
 function fourchette(L: ListeO, m: M4, pleine: boolean): void { bx(L, [0, 0.02, 0.16], [0.04, 0.04, 0.42], "#D8E0E4", "metal", [-0.2, 0, 0], m, undefined, N); for (const x of [-0.05, 0, 0.05]) bx(L, [x, 0.08, 0.42], [0.022, 0.03, 0.16], "#D8E0E4", "metal", [-0.2, 0, 0], m, undefined, N); if (pleine) for (let i = 0; i < 3; i++) cy(L, [0, 0.09, 0.36 + i * 0.045], [0.13, 0.03, 0.13], i % 2 ? "#FFD24A" : "#F0B82E", "lisse", [PI / 2 + 0.3, 0, 0], m, undefined, N); }
 function neigeEpaules(L: ListeO, torse: M4, tete: M4): void { for (const s of [-1, 1]) sp(L, [s * 0.66, 1.02, 0], [0.42, 0.12, 0.42], "#FFFFFF", "neige", undefined, torse); sp(L, [0, 0.95, 0], [0.8, 0.12, 0.8], "#FFFFFF", "neige", undefined, tete); }
 
