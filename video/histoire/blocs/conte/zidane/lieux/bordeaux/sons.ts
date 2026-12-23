@@ -80,7 +80,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("marche", c(176) + 0.02, 0.46); S("marche", c(176) + 0.16, 0.36); S("vent-long", c(176), 0.24, { duree: 1.3 }); S("coeur", w(178), 0.34); S("coeur", w(180) - 0.2, 0.32); S("oh", w(178) + 0.2, 0.24);
   S("racle", c(181) + 0.02, 0.32); S("plaque", q.milan2 - 0.01, 0.6); S("crochet", q.milan2 + 0.06, 0.34); S("soupir", q.milan2 + 0.1, 0.44); S("grince", w(184), 0.18); S("soupir-seul", w(185), 0.24); S("vent-long", w(184), 0.14, { duree: 1 });
   q.trois.forEach((t, i) => { S(`frappe-${i + 1}` as Nom, t - 0.43, 0.56); S("filet", t - 0.01, 0.6); S("vent-ballon", t - 0.38, 0.26); }); S("clameur-longue", q.trois[2] + 0.02, 0.56, { duree: 1.8 }); S("course", c(186), 0.26); S("oh", q.trois[0], 0.2);
-  S("plaque", q.trois3 - 0.01, 0.56); S("banc", q.trois3 + 0.5, 0.28); S("confettis", c(190) + 0.05, 0.3); S("rire-1", q.trois3 + 0.25, 0.28); S("bravos", q.trois3 + 0.1, 0.34);
+  S("saut", q.trois3 + 0.3, 0.28); S("confettis", c(190) + 0.05, 0.3); S("rire-1", q.trois3 + 0.25, 0.28); S("bravos", q.trois3 + 0.1, 0.34);
 
   // ================================================================ LA FINALE
   amb("amb-europe", [[c(192) - 0.05, 0], [c(192) + 0.1, 0.24], [c(197), 0.4], [c(201) - 0.1, 0.36], [c(201) + 0.3, 0.14], [q.vu, 0.16], [q.vu + 0.4, 0.55], [c(211) - 0.1, 0.4], [c(211) + 0.05, 0]]);

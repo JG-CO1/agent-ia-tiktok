@@ -32,10 +32,10 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "cabine") return { ...ECLAIRAGES.nuit, envI: 0.3, hemi: ["#7A8CD0", "#5A4A40", 0.62], soleil: { dir: [0.35, 0.8, 0.75], c: "#C8D4FF", i: 0.8, ombre: 0.5 }, appoint: ["#FFE8D0", 0.2], lampes: [{ p: [CABINE[0] + 0.1, 3.5, CABINE[2] + 0.45], c: "#FFE2B0", i: 7, dd: 7 }, { p: [CABINE[0] + 0.5, 2.6, CABINE[2] + 2.4], c: "#FFE8D0", i: 3.2, dd: 5 }, { p: [8.8, 5.2, 1.6], c: "#FFC878", i: 28, dd: 16 }, { p: [-7.4, 5.2, 1.6], c: "#FFC878", i: 28, dd: 16 }] };
   if (ou === "bleus") {
     if (T < c(88)) return avec(NUIT, [0.8, 0.75, 0.15]); if (T < c(97)) return tablo(NUIT); if (T < c(104)) return avec(NUIT, [-0.8, 0.75, 0.2]); if (T < c(116)) return avec(NUIT, [0.8, 0.75, 0.3]);
-    if (T >= c(120) && T < c(123)) return tablo(NUIT); return avec(NUIT, [T < c(130) ? -0.3 : 0.35, 0.85, 0.62]);
+    if (T >= c(120) && T < c(126)) return tablo(NUIT); return avec(NUIT, [T < c(130) ? -0.3 : 0.35, 0.85, 0.62]);
   }
   if (ou === "euro") { if (T < c(145)) { const k = k01(T, lampes - 0.2, lampes + 0.6); return { ...NUIT, ciel: { ...NUIT.ciel, zen: "#1E2A66", mil: "#6A5A9E", hor: "#F2A878", nuit: 0.25 }, soleil: { ...NUIT.soleil, i: 0.9 + k } }; } if (T < c(149)) return avec(NUIT, [0.35, 0.85, 0.6]); if (T < c(153)) return avec(NUIT, [-0.3, 0.8, -0.75]); if (T < c(160)) return avec(NUIT, [-0.45, 0.8, 0.5]); return avec(NUIT, T < c(164) ? [0.35, 0.85, 0.4] : [0.3, 0.85, 0.1]); }
-  if (ou === "milan") return T < c(181) ? avec(NUIT, [0.3, 0.75, -0.75]) : T < c(186) || T >= c(190) ? tablo(NUIT) : avec(NUIT, [0.3, 0.85, 0.65]);
+  if (ou === "milan") return T < c(181) ? avec(NUIT, [0.3, 0.75, -0.75]) : T < c(186) ? tablo(NUIT) : avec(NUIT, [0.3, 0.85, 0.65]);
   if (ou === "finale") return T < c(197) ? avec(NUIT, [0.85, 0.7, 0.3], { i: 2.1 }) : T < c(201) ? avec(NUIT, [0.3, 0.8, 0.6]) : avec(NUIT, [-0.55, 0.8, 0.6], { i: 2.1 });
   return NUIT;
 }
@@ -49,7 +49,7 @@ function ferveur(d: Donnees, T: number): SpecPublic["energie"] {
   if (T < c(5)) return 0.45; if (T < c(12)) return onde(T, q.passe + 0.45, 31, 1, 0.2, 1.1, 0.85, 14); if (T < c(14)) return 0.8; if (T < c(19)) return onde(T, q.cfN, 4, 42, 0.35, 1.2, 1.05); if (T < c(21)) return onde(T, q.voN, 1, 42, 0.6, 1.2, 1.1);
   if (T < c(80)) return 0.6; if (T < c(88)) return 0.85; if (T < c(109)) return 0.16; if (T < c(116)) return 0.5; if (T < c(126)) return 1.15; if (T < c(130)) return onde(T, q.teteN, 2.7, 42, 0.4, 1.2, 1.1); if (T < c(136)) return onde(T, q.gaucheN, -3, 42, 0.5, 1.2, 1.15); if (T < c(141)) return 1.1;
   if (T < c(153)) return 0.8; if (T < c(164)) return 0.4; if (T < c(176)) return T < q.filet + 0.16 ? mel(0.4, 0.05, k01(T, q.tir, q.tir + 0.6)) : onde(T, q.filet + 0.16, 0, 42, 0.05, 1.2, 1.2, 120);
-  if (T < c(181)) return 0.3; if (T < c(186)) return 0.12; if (T < c(190)) return onde(T, q.trois[0], 0, 42, 0.5, 1.2, 1.2); if (T < c(192)) return 1.2;
+  if (T < c(181)) return 0.3; if (T < c(186)) return 0.12; if (T < c(192)) return onde(T, q.trois[0], 0, 42, 0.5, 1.2, 1.2);
   if (T < c(201)) return 0.25; return (x: number, z: number) => { const u = T - q.vu - 0.02 - Math.hypot(x - 31, z - zFin(d, q.vu)) / 60; return 0.18 + 0.82 * k01(u, 0.1, 0.5) * (0.55 + 0.45 * alea(Math.round(x * 7 + z * 13))); };
 }
 function tribune(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): void {
@@ -98,7 +98,7 @@ function chrono(L: ListeO, d: Donnees, T: number): void {
 const herbe = (L: ListeO, u: number, p: V3, dx: number, dz: number, g = 0): void => { if (u <= 0 || u > 0.7) return; for (let i = 0; i < 16; i++) { const v = 1 + 2.2 * alea(g + i * 3), y = 0.05 + v * u - 5 * u * u; if (y > 0) bx(L, [p[0] + (dx * 1.6 + (alea(g + i) - 0.5) * 1.6) * v * u, y, p[2] + (dz * 1.6 + (alea(g + i * 5) - 0.5) * 1.6) * v * u], [0.06, 0.05, 0.1], i % 3 ? "#5EA84E" : "#6E4A30", "sans", [u * 8 + i, i, 0], null, undefined, N); } };
 const souffle = (L: ListeO, u: number, p: V3, cam: Vue, e = 1.6): void => { if (u >= 0 && u < 0.2) halo(L, p, cam, e * (0.5 + 4 * u), 0.7 * (1 - u / 0.2), false); };
 /** Traînée fine derrière un ballon. */
-function trainee(L: ListeO, f: (T: number) => V3, T: number, n: number, dt: number, c = "#FFFFFF", ep = 0.07, lum = 0.9): void { for (let i = 1; i < n; i++) { const a = f(T - i * dt), b = f(T - (i + 1) * dt), l = dist3(a, b); if (l < 0.02 || l > 5) continue; tube(L, a, b, ep * (1 - i / n) + 0.012, c, "lum", lum * (1 - i / n)); } }
+function trainee(L: ListeO, f: (T: number) => V3, T: number, n: number, dt: number, c = "#FFFFFF", ep = 0.07, lum = 0.9, cam?: Vue): void { if (lum < 0.04) return; const e = ep * Math.min(1, lum * 1.6); for (let i = 1; i < n; i++) { const a = f(T - i * dt), b = f(T - (i + 1) * dt), l = dist3(a, b), pres = cam ? Math.min(1, dist3(a, cam.pos) / 11) : 1; if (l < 0.02 || l > 5 || pres < 0.24) continue; tube(L, a, b, e * pres * (1 - i / n) + 0.012, c, "lum", lum * (1 - i / n)); } }
 
 function effetsStade(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): void {
   const q = cles(d), { c, w } = q, gens = gensBx(d, T), z = gens.find((a) => a.id === "zidane");
@@ -108,9 +108,9 @@ function effetsStade(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): vo
   if (gens.some((a) => a.id === "bonhomme")) { const s = score(d, T); tableauNoms(L, s.a, s.b); plaque(L, s.na, crochet("a")); plaque(L, s.nb, crochet("b", ou === "milan" ? 0.05 * Math.exp(-Math.max(0, T - q.milan2)) * Math.sin(T * 14) : 0)); const m = plaqueEnMain(d, T); if (m) plaque(L, m.n, m.M); }
   // 1992
   if (T >= c(12) && T < c(14)) { trainee(L, (t) => rouletteA(t, q.roul).b.p, T, 16, 0.03, "#FFFFFF", 0.09, 1.0); herbe(L, T - q.roul, [0, 0, 8.6], 0.4, 0.2, 3); herbe(L, T - q.roul - 0.35, [0, 0, 9.6], -0.4, 0.2, 9); }
-  if (T >= c(14) && T < c(19)) { herbe(L, T - q.cf, [3.4, 0, 20], -0.1, -0.3, 1); if (T > q.cf + 0.05) trainee(L, (t) => ballesBx(d, Math.max(t, c(14)))[0].p, Math.min(T, q.cfN), 20, 0.022, "#FFFFFF", 0.08, 0.8 * (1 - k01(T, q.cfN, q.cfN + 0.16))); }
+  if (T >= c(14) && T < c(19)) { herbe(L, T - q.cf, [3.4, 0, 20], -0.1, -0.3, 1); if (T > q.cf + 0.05) trainee(L, (t) => ballesBx(d, Math.max(t, c(14)))[0].p, Math.min(T, q.cfN), 20, 0.022, "#FFFFFF", 0.08, 0.8 * (1 - k01(T, q.cfN, q.cfN + 0.16)), cam); }
   // 1994 : la tête, le pied gauche
-  if (ou === "bleus" && T >= c(116) && T < c(126) && !(T >= c(120) && T < c(123))) confettis(L, T, c(116) - 4, T < c(120) ? [CHR[0], 5, CHR[2] - 7] : [FACE94[0], 5, FACE94[2] - 7], [16, 10, 8], 110, ["#2448B0", "#F6F4EE", "#D8323A"]);
+  if (ou === "bleus" && T >= c(116) && T < c(120)) confettis(L, T, c(116) - 4, [CHR[0], 5, CHR[2] - 7], [16, 10, 8], 110, ["#2448B0", "#F6F4EE", "#D8323A"]);
   if (ou === "bleus" && T >= c(116) && T < c(120)) chrono(L, d, T);
   if (z && ou === "bleus") {
     if (T >= c(126) && T < c(130)) { haloFront(L, z.sq, k01(T, w(127) - 0.1, q.tete - 0.1)); const b = ballesBx(d, q.tete - 1e-3)[0].p; gerbe(L, T - q.tete, [b[0] - 0.1, b[1], b[2] - 0.3], [0.2, 0.3, 0.5], 0.9, 40, 46, 1.1); souffle(L, T - q.tete, b, cam); }
@@ -118,10 +118,10 @@ function effetsStade(L: ListeO, d: Donnees, T: number, cam: Vue, ou: string): vo
     if (T >= c(136) && T < c(141)) { haloFront(L, z.sq, k01(T, w(138) - 0.2, w(138) + 0.1)); haloPied(L, z.sq, cam, k01(T, w(139) - 0.2, w(139) + 0.1)); confettis(L, T, c(136) - 4, [ASSIS94[0], 4.5, ASSIS94[2] - 6], [16, 9, 8], 90, ["#2448B0", "#F6F4EE", "#D8323A"]); }
   }
   // 40 m : la distance se dessine dans l'herbe, jusqu'au but
-  if (ou === "euro" && T >= c(153) && T < c(160)) { const k = k01(T, w(155) - 0.15, w(158) + 0.1), n = 26; for (let i = 0; i < n; i++) if (i / n < k) bx(L, [mel(LP[0] + 0.3, 0.4, i / n), 0.05, mel(LP[2] + 2, 39.4, (i + 0.5) / n)], [0.34, 0.06, 1.25], "#FFD84A", "lum", undefined, null, 1.3, N); const m = k01(T, w(156) - 0.05, w(156) + 0.25); if (m > 0.02) pq(L, [3.4, 1.9 * m, -1.5], [6.6, 2.75 * m], texMot("40 m"), { r: [0, PI, 0], alpha: true, brut: 1.25 }); }
-  if (ou === "euro" && T >= c(164)) { if (z) haloPied(L, z.sq, cam, k01(T, c(164) + 0.1, q.tir - 0.2) * (1 - k01(T, q.tir + 0.35, q.tir + 0.6))); const b = balleLob(d, q.tir - 1e-3).p; herbe(L, T - q.tir, [b[0], 0, b[2]], 0, 0.3, 7); souffle(L, T - q.tir, b, cam, 1.4); if (T > q.tir + 0.08 && T < q.filet) trainee(L, (t) => balleLob(d, Math.max(q.tir, t)).p, T, 26, 0.03, "#FFF2C8", 0.08, 1.1); if (T >= q.filet) gerbe(L, T - q.filet, [0.7, 0.8, 41.9], [0, 0.6, -0.2], 1.0, 90, 40, 1.0); }
-  if (ou === "milan" && T >= c(186) && T < c(190)) q.trois.forEach((t, i) => gerbe(L, T - t, [[-3.1, 0.3, 3.2][i], [1.3, 2.7, 1.2][i], 41.6], [0, 0.3, -0.3], 1, i * 90, 26, 1));
-  if (ou === "milan" && T >= c(190)) confettis(L, T, c(190) - 3, [0, 20.5, -55.5], [13, 9, 4], 80, ["#1E2A52", "#F6F4EE", "#E8C04A"]);
+  if (ou === "euro" && T >= c(153) && T < c(164)) { const k = k01(T, w(155) - 0.15, w(158) + 0.1), n = 26; for (let i = 0; i < n; i++) if (i / n < k) bx(L, [mel(LP[0] + 0.3, 0.4, i / n), 0.05, mel(LP[2] + 2, 39.4, (i + 0.5) / n)], [0.34, 0.06, 1.25], "#FFD84A", "lum", undefined, null, 1.3, N); const m = k01(T, w(156) - 0.05, w(156) + 0.25); if (m > 0.02) pq(L, [3.4, 1.9 * m, -1.5], [6.6, 2.75 * m], texMot("40 m"), { r: [0, PI, 0], alpha: true, brut: 1.25 }); }
+  if (ou === "euro" && T >= c(164)) { if (z) haloPied(L, z.sq, cam, k01(T, c(164) + 0.1, q.tir - 0.2) * (1 - k01(T, q.tir + 0.35, q.tir + 0.6))); const b = balleLob(d, q.tir - 1e-3).p; herbe(L, T - q.tir, [b[0], 0, b[2]], 0, 0.3, 7); souffle(L, T - q.tir, b, cam, 1.4); if (T > q.tir + 0.08 && T < q.filet) trainee(L, (t) => balleLob(d, Math.max(q.tir, t)).p, T, 26, 0.03, "#FFF2C8", 0.085, 1.1, cam); if (T >= q.filet) gerbe(L, T - q.filet, [0.7, 0.8, 41.9], [0, 0.6, -0.2], 1.0, 90, 40, 1.0); }
+  if (ou === "milan" && T >= c(186) && T < c(192)) q.trois.forEach((t, i) => gerbe(L, T - t, [[-3.1, 0.3, 3.2][i], [1.3, 2.7, 1.2][i], 41.6], [0, 0.3, -0.3], 1, i * 90, 26, 1));
+  if (ou === "milan" && T >= c(190)) confettis(L, T, q.trois[2], [0.5, 6.5, 31], [15, 9, 7], 120, ["#1E2A52", "#F6F4EE", "#E8C04A"]);
   if (ou === "milan" && T < c(181)) vapeur(L, [0, 0.1, 12], T, cam.pos, { n: 9, h: 3.2, r: 5.5, force: 0.3 });
   // la finale : la coupe qui passe, portée par des manches rouges ; puis le sacre des autres
   if (ou === "finale" && T < c(197)) {

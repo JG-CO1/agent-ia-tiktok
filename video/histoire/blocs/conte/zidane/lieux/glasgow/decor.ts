@@ -123,9 +123,9 @@ export function magazine(L: ListeO, M: M4, k: number, couv: Parameters<typeof pq
   // la couverture, puis des pages qui la suivent : charnière sur l'axe z
   for (let i = 0; i < 4; i++) {
     const ai = PI * Math.min(1, Math.max(0, k * 1.5 - i * 0.16)) - 0.012 * i, G = tr(M, [0, 0.066 * e + 0.004 * (4 - i), 0], [0, 0, ai], undefined);
-    if (i && k < 0.02) continue; bx(L, [l / 2, 0, 0], [l, 0.012, h], i ? "#F4F0E4" : "#16305E", "papier", undefined, G, undefined, N);
-    if (!i) pq(L, [l / 2, 0.012, 0], [l, h], couv, { r: [-PI / 2, 0, 0], M: G }); else pq(L, [l / 2, 0.012, 0], [l * 0.98, h * 0.98], texPage(i + 1), { r: [-PI / 2, 0, 0], M: G });
-    pq(L, [l / 2, -0.012, 0], [l * 0.98, h * 0.98], texPage(i + 6), { r: [PI / 2, 0, 0], M: G });
+    if (i && k < 0.02) continue; const ep = i ? 0.005 : 0.028; if (!i) bx(L, [l / 2, 0.024, 0], [l, 0.05, h], "#16305E", "papier", undefined, G, undefined, N);
+    if (!i) pq(L, [l / 2, 0.052, 0], [l, h], couv, { r: [-PI / 2, 0, 0], M: G }); else pq(L, [l / 2, ep, 0], [l * 0.98, h * 0.98], texPage(i + 1), { r: [-PI / 2, 0, 0], M: G });
+    pq(L, [l / 2, i ? -ep : -0.004, 0], [l * 0.98, h * 0.98], texPage(i + 6), { r: [PI / 2, 0, 0], M: G });
   }
   void a;
 }

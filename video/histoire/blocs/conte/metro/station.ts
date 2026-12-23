@@ -104,7 +104,7 @@ export function lampe(L: ListeO, q: V3, on = 1): void {
   for (let i = 0; i < 5; i++) { const r = 0.74 - i * 0.075; cy(L, [p[0], p[1] + 0.6 + i * 0.085, p[2]], [r, 0.09, r], on > 0.05 ? "#FFC46A" : "#C8B48A", on > 0.05 ? "lum" : "tissu", undefined, M0, (1.5 - 0.13 * i) * (0.4 + 0.6 * on), N); }
   cy(L, [p[0], p[1] + 0.555, p[2]], [0.76, 0.03, 0.76], "#E8504A", "tissu", undefined, M0, undefined, N);
 }
-export type SpecTable = { nappe?: string | null; livre?: boolean; fleurs?: boolean; lampe?: number; leve?: number; croissants?: boolean };
+export type SpecTable = { nappe?: string | null; livre?: boolean; fleurs?: boolean; lampe?: number; /** lampe décalée */ lx?: number; leve?: number; croissants?: boolean };
 export const H_TAB = 1.06;
 /** La petite table pliante, son tabouret, ce qu'il y a dessus. Centre `c` (au sol) ; `leve` 0..1 : la nappe vole encore. */
 export function petiteTable(L: ListeO, c: V3, o: SpecTable = {}, assise: V3 | null = null): void {
@@ -115,7 +115,7 @@ export function petiteTable(L: ListeO, c: V3, o: SpecTable = {}, assise: V3 | nu
     pq(L, [0, 0, 0], [1.62, 1.22], tx, { r: [-PI / 2, 0, 0], M: V, rug: 0.95 }); if (u > 0.02) pq(L, [0, -0.012, 0], [1.62, 1.22], tx, { r: [PI / 2, 0, 0], M: V, rug: 0.95 });
     for (const s of [-1, 1]) { pq(L, [0, -0.235, s * 0.61], [1.62, 0.48], tv, { r: [s * 0.9 * u, s > 0 ? 0 : PI, 0], M: V, rug: 0.95 }); pq(L, [s * 0.81, -0.235, 0], [1.22, 0.48], tl, { r: [0, (s * PI) / 2, 0], M: V, rug: 0.95 }); }
   }
-  const y = h + 0.03; if (o.lampe !== undefined) lampe(L, [c[0] + LAMPE_D[0], y, c[2] + LAMPE_D[2]], o.lampe);
+  const y = h + 0.03; if (o.lampe !== undefined) lampe(L, [c[0] + LAMPE_D[0] + (o.lx ?? 0), y, c[2] + LAMPE_D[2]], o.lampe);
   if (o.livre) livre(L, tr(null, [c[0] - 0.36, y + 0.06, c[2] - 0.2], [0, PI + 0.25, 0])); if (o.croissants) { cy(L, [c[0] - 0.05, y + 0.02, c[2] - 0.28], [0.5, 0.04, 0.5], "#F4EFE4", "lisse", undefined, null, undefined, N); croissant(L, [c[0] - 0.05, y + 0.04, c[2] - 0.34], 0.3); }
   if (o.fleurs) bouquet(L, [c[0] - 0.12, y, c[2] + 0.22]);
   if (assise) { const [x, , z] = assise; cy(L, [x, 0.4, z], [0.8, 0.12, 0.8], "#C8503E", "cuir", undefined, null, undefined, "tabouret"); for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.78; tube(L, [x + Math.sin(a) * 0.34, 0, z + Math.cos(a) * 0.34], [x + Math.sin(a) * 0.2, 0.36, z + Math.cos(a) * 0.2], 0.07, "#8A93A2", "metal"); } }

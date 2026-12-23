@@ -98,7 +98,7 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   const b = balleG(d, T); if (b && dist3(b.p, cam.pos) > 0.42) balle(L, b.p, b.rot, { ecrase: b.ecrase, axe: b.axe });
   // rien de minuscule collé à l'objectif
   L.s = L.s.filter((x) => { const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.3 || ou === "oeil") return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 0.8 && e / l < 0.045; });
-  L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > (x.k === "sans" || x.k === "papier" ? 2.4 : 0.8); });
+  L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > (x.k === "metal" ? 0.8 : 2.4); });
   void o; void w0; void bx; void CONTRAT; void nuance; void ricoB;
   return L;
 }

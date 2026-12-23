@@ -85,8 +85,8 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "hop": {
       const l = q(B.voisin!), ap = k01(T, e.touche + 0.25, e.touche + 0.5), se = T > e.touche ? 0.12 * sursaut(T, e.touche, 16, 0.2) : 0;
       const p = (g: number, x: number): Pose => tailleur(T, HC, x, { torse: 0.1 + se, tete: [g * mel(0.15, 0.3, ap), -0.05 - se, g * 0.1], bg: g > 0 ? [-0.55, 0.02, -1.0] : LEVE(ap, T), bd: g > 0 ? LEVE(ap, T + 1) : [-0.55, 0.02, -1.0] }, g);
-      return [S("voisin", l, [0.54, 0, 0.1], 0.28, ECH.voisin, p(1, ECH.voisin), S_VOISIN, ap > 0.5 ? F("joie", "haut", "rire", [0, 0], ["moustache", "joues"]) : F("grand", "inquiet", "o", [0, 0], ["moustache"]), { ouv: ap > 0.5 ? 0 : 2, plus: nus("#F0C4A0"), etat: { touche: ["femme"] } }),
-        S("femme", l, [-0.54, 0, 0.1], -0.28, ECH.femme, p(-1, ECH.femme), S_FEMME, ap > 0.5 ? F("joie", "haut", "rire", [0, 0], ["joues", "cils"]) : F("grand", "haut", "o", [0, 0], ["cils"]), { ouv: ap > 0.5 ? 0 : 1, plus: nus("#9A5E3E"), etat: { touche: ["voisin"] } }), ...passants(T, e.tombe, e.touche)];
+      return [S("voisin", l, [0.76, 0, -0.08], 0.34, ECH.voisin, p(1, ECH.voisin), S_VOISIN, ap > 0.5 ? F("joie", "haut", "rire", [0, 0], ["moustache", "joues"]) : F("grand", "inquiet", "o", [0, 0], ["moustache"]), { ouv: ap > 0.5 ? 0 : 2, plus: nus("#F0C4A0"), etat: { touche: ["femme"] } }),
+        S("femme", l, [-0.74, 0, 0.26], -0.4, ECH.femme, p(-1, ECH.femme), S_FEMME, ap > 0.5 ? F("joie", "haut", "rire", [0, 0], ["joues", "cils"]) : F("grand", "haut", "o", [0, 0], ["cils"]), { ouv: ap > 0.5 ? 0 : 1, plus: nus("#9A5E3E"), etat: { touche: ["voisin"] } }), ...passants(T, e.tombe, e.touche)];
     }
     case "colette": case "pas": return [colette(d, T, q(B.colette!), s)];
     case "frere": {

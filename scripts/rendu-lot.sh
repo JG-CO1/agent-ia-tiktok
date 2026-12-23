@@ -8,6 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # tout le rendu (navigateur, encodeur, lanceur) passe avant les contrôles : mesuré le 23 décembre, 40 → 70 images par minute quand la machine est chargée
 renice -n -8 -p $$ >/dev/null 2>&1 || true
+bash scripts/priorite-rendu.sh $$ & # Chromium remet à 0 le fil qui dessine : on le remonte tant que ce script vit
 # le noyau regroupe sinon les processus par session et ignore les priorités : le rendu n'aurait pas plus de temps qu'une planche
 echo 0 2>/dev/null > /proc/sys/kernel/sched_autogroup_enabled || true
 LOT=$1; shift

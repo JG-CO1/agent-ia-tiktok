@@ -120,8 +120,8 @@ export const TONTON_S: V3 = [1.56, 0, -0.25];
 export const ZOE_S: V3 = [1.56, 0, 1.27];
 export const VIDE_S: V3 = [1.56, 0, 2.8];
 /** debout, autour du bout de table */
-export const MAM0: V3 = [-1.0, 0, -2.42];
-export const TON0: V3 = [1.36, 0, -2.68];
+export const MAM0: V3 = [-0.95, 0, -2.44];
+export const TON0: V3 = [1.46, 0, -2.74];
 export const ZOE_B: V3 = [-1.38, 0, -1.98];
 /** assiettes */
 export const ASSIETTES: V3[] = [[0, TABLE.y, -0.72], [-0.76, TABLE.y, -0.25], [-0.76, TABLE.y, 1.12], [-0.76, TABLE.y, 2.8], [0.8, TABLE.y, 0.6], [0.76, TABLE.y, 1.27], [0.76, TABLE.y, 2.8]];

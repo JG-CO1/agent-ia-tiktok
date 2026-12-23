@@ -18,7 +18,7 @@ const Y = TABLE.y;
 const oublie = liste();
 export function bec(c: Ctx, m: number): { p: V3; t0: number; t1: number; sol: number } | null {
   const un = m < 20;
-  const b: V3 = un ? [-0.6, 2.58, -1.1] : [-0.6, 1.92, 0.72], h: V3 = un ? [-0.58, 2.34, -1.74] : [-0.98, 1.68, 0.36], pen = un ? 0.8 * k01(m, W.penche, W.verse) * (1 - k01(m, W.finVerse - 0.1, W.finVerse + 0.3)) : 0.85 * k01(m, c.e.verse2 - 0.35, c.e.verse2);
+  const b: V3 = un ? [-0.6, 2.76, -1.1] : [-0.6, 1.92, 0.72], h: V3 = un ? [-0.56, 2.5, -1.74] : [-0.98, 1.68, 0.36], pen = un ? 0.8 * k01(m, W.penche, W.verse) * (1 - k01(m, W.finVerse - 0.1, W.finVerse + 0.3)) : 0.85 * k01(m, c.e.verse2 - 0.35, c.e.verse2);
   oublie.b.length = oublie.c.length = oublie.s.length = 0;
   return { p: louche(oublie, vers(h, b), pen, 0, un ? 1 : -1), t0: un ? W.verse : c.e.verse2, t1: un ? W.finVerse : c.e.mEff + 0.1, sol: Y + 0.07 };
 }

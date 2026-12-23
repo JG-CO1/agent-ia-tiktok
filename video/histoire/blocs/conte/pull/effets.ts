@@ -120,9 +120,19 @@ function branche(L: ListeO, cam: Cam, u: number, v: number, s = 1): void {
   for (let i = 0; i < 7; i++) { const p = devant(cam, u + 0.035 * i * s, v + 0.012 * i, 1.0 + 0.03 * i); sp(L, p, [0.12, 0.075, 0.1], i % 2 ? "#F4F8FF" : "#2F6B4A", i % 2 ? "neige" : "herbe"); }
 }
 
+/** De gros nuages en blocs, très loin derrière les toits : ils dérivent lentement (le ciel n'est jamais vide). */
+const CIEL: V3[] = [[-25, 27, -74], [-9, 36, -80], [7, 25, -76], [21, 33, -78], [-39, 37, -82], [36, 25, -74], [-2, 47, -84]];
+function nuages(L: ListeO, T: number, c: [string, string]): void {
+  CIEL.forEach((n, i) => {
+    const x = n[0] + T * (0.22 + 0.06 * (i % 3)), g = 0.8 + 0.35 * alea(i * 5);
+    for (let j = 0; j < 6; j++) { const u = j / 5 - 0.5, h = (1 - 2.6 * u * u) * (0.8 + 0.4 * alea(i * 7 + j)); bx(L, [x + u * 11 * g, n[1] + 0.9 * h * g, n[2] + 1.6 * alea(i + j * 3)], [3.6 * g, 2.6 * h * g + 0.6, 2.6 * g], c[j % 3 === 1 ? 1 : 0], "neige", undefined, null, undefined, false); }
+    bx(L, [x, n[1] - 0.35 * g, n[2] + 0.6], [10.5 * g, 1.1 * g, 3.2 * g], c[1], "neige", undefined, null, undefined, false);
+  });
+}
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), A = gens(d, T), tetes = A.map((a) => pt(a.sq.tete, [0, 0.4, 0.1])), sq = (id: string) => sqDe(d, T, id), pl = pullDe(d, T);
   if (ou.startsWith("rue")) {
+    nuages(L, T, ou === "rue-jour" ? ["#FFFFFF", "#DCE8F6"] : ou === "rue-soir" ? ["#FFD0BE", "#C893B0"] : ["#7688C4", "#50609C"]);
     if (ou !== "rue-jour") guirlandes(L, T, 1, cam.pos);
     flocons(L, T, cam, s === "boude" ? 60 : 130, 1.0, tetes, [MAISON]);
     if (s !== "boude") A.forEach((a, i) => buee(L, T, a.sq as SqP, cam.pos, i * 0.3));

@@ -134,7 +134,7 @@ export const cabine = memo(() => {
 });
 /** Le mot du frigo, gardé contre le pare-brise ; la manette. */
 export function tableauBord(L: ListeO, T: number, k: number): void {
-  const M = tr(null, [0.02, 1.6, PUPITRE_Z - 0.55], [-0.2, 0, 0.06 + 0.02 * Math.sin(T * 7)], 0.82); pq(L, [0, 0, 0.012], [0.5, 0.5], texMot(), { M, rug: 0.9 }); pq(L, [0, 0, -0.012], [0.5, 0.5], texMot(), { M, r: [0, PI, 0], rug: 0.9 });
+  const M = tr(null, [0.02, 1.7, PUPITRE_Z - 0.55], [-0.2, 0, 0.06 + 0.02 * Math.sin(T * 7)], 0.82); pq(L, [0, 0, 0.012], [0.5, 0.5], texMot(), { M, rug: 0.9 }); pq(L, [0, 0, -0.012], [0.5, 0.5], texMot(), { M, r: [0, PI, 0], rug: 0.9 });
   for (let i = 0; i < 5; i++) { const w = (i / 5) * 2 * PI; bx(L, [Math.sin(w) * 0.05, 0.2 + Math.cos(w) * 0.05, 0.03], [0.05, 0.09, 0.04], "#FFC21A", "lisse", [0, 0, -w], M, undefined, N); }
   const A = tr(null, [-1.55, 1.24, PUPITRE_Z + 0.05], [mel(0.35, -0.35, k), 0, 0]); cy(L, [0, 0.18, 0], [0.08, 0.36, 0.08], "#C4CBD6", "metal", undefined, A, undefined, N); sp(L, [0, 0.4, 0], [0.2, 0.2, 0.2], "#1C2434", "lisse", undefined, A);
 }

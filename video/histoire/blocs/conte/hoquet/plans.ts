@@ -42,7 +42,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s4p3", "« J'oublierai jamais. » : entre ses doigts", 3, 12, (c) => { const k = lisse(c.p); return v(m3([0.25, 2.05, 0.95], [0.1, 2.05, 0.55], k), teteA(c, "noe", -0.04, H.bornes(N(c), "s4p3")[0] + 0.5), 45, 0.5, 0.42, { flou: 0.9 }); }),
   // 5. LA MOBYLETTE
   P("s5p1", "« Alors moi, en quatre-vingt-dix-huit… » : tonton guidonne", 4, 0, (c) => { const k = lisse(c.p); return v(m3([-0.1, 2.45, 1.5], [0.3, 2.45, 1.2], k), m3([0.98, 2.42, -2.3], [1.08, 2.44, -2.3], k), 50, 0.5, 0.41, { flou: 0.35 }); }),
-  P("s5p2", "« …j'avais une mobylette… » : toute la table s'effondre", 4, 4, (c) => { const k = lisse(c.p); return v(m3([-1.0, 2.4, 7.1], [-0.82, 2.34, 6.6], k), [-0.86, 1.72, 0.5], 51, 0.5, 0.46, { flou: 0.05 }); }),
+  P("s5p2", "« …j'avais une mobylette… » : toute la table s'effondre", 4, 4, (c) => { const k = lisse(c.p); return v(m3([-0.3, 2.45, 8.2], [-0.24, 2.36, 7.6], k), [-0.52, 1.72, 0.5], 49, 0.5, 0.46, { flou: 0.05 }); }),
   P("s5p3", "« Pas la mobylette. »", 4, 7, (c) => { const k = lisse(c.p); return v(m3([0.4, 2.02, 0.95], [0.18, 2.0, 0.55], k), teteA(c, "noe", 0, H.bornes(N(c), "s5p3")[0] + 0.5), 45, 0.5, 0.42, { flou: 0.85 }); }),
   P("s5p4", "« Allez, l'hoquet. Allez, allez… » : il avale de l'air", 4, 10, (c) => { const k = lisse(c.p), q = teteA(c, "noe", 0, H.bornes(N(c), "s5p4")[0] + 0.3); return v(m3([-0.6, 2.12, 1.75], [-0.35, 2.2, 1.35], k), [q[0] + 0.15, q[1], q[2]], 48, 0.48, 0.42, { flou: 0.4 }); }),
   P("s5p5", "Hic : avance rapide ; le soleil traverse la fenêtre, « Et voilà ! »", 4, 14, (c) => { const k = lisse(c.p), e = E(N(c)); return v(plusV(m3([-0.75, 2.75, 3.6], [-0.1, 2.65, 2.75], k), secousse(c.T, 0.012 * (c.T > e.h3 && c.T < e.voila ? 1 : 0))), m3([0.68, 2.3, -2.1], [0.8, 2.38, -2.2], k), 54, 0.5, 0.42, { flou: 0.05 }); }),
@@ -64,7 +64,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s9p2", "« Franchement… j'l'avais jamais r'gardée aussi longtemps. » : le pouce enlève la farine", 8, 7, (c) => { const k = lisse(c.p); return v(m3([0.62, 2.12, -1.22], [0.4, 2.08, -1.08], k), m3([-1.3, 1.98, -0.2], [-1.3, 1.98, -0.2], k), 45, 0.5, 0.42, { flou: 0.9, vig: 0.22 }); }),
   P("s9p3", "« Elle sourit tout l'temps, en fait. »", 8, 13, (c) => { const k = lisse(c.p), q = teteA(c, "noe", 0, H.bornes(N(c), "s9p3")[0] + 0.5); return v(m3([0.8, 2.12, 2.05], [0.5, 2.08, 1.82], k), q, 44, 0.5, 0.42, { flou: 0.9, vig: 0.22 }); }),
   // 10. LA SAUCE
-  P("s10p1", "un tout petit hic… « …sauce ? »", 9, 0, (c) => { const k = lisse(c.p); return v(m3([2.95, 2.6, 1.5], [2.7, 2.55, 1.45], k), m3([-1.4, 1.94, 0.36], [-1.4, 1.94, 0.38], k), 47, 0.5, 0.42, { flou: 0.4, vig: 0.16 }); }),
+  P("s10p1", "un tout petit hic… « …sauce ? »", 9, 0, (c) => { const k = lisse(c.p); return v(m3([2.6, 2.85, 2.25], [2.35, 2.78, 2.1], k), m3([-1.4, 1.94, 0.36], [-1.4, 1.94, 0.38], k), 47, 0.5, 0.42, { flou: 0.4, vig: 0.16 }); }),
   P("s10p2", "« Moi, mamie. » : il tend son assiette", 9, 3, (c) => { const k = lisse(c.p); return v(m3([0.95, 2.3, 2.2], [0.72, 2.25, 1.95], k), m3([-1.35, 1.92, 0.95], [-1.3, 1.92, 0.9], k), 47, 0.5, 0.41, { flou: 0.65 }); }),
   P("s10p3", "« J'en veux plein. » : la vague de sauce", 9, 5, (c) => { const e = E(N(c)), k = lisse(c.p); return v(plusV(m3([0.15, 3.2, 6.6], [0.3, 3.65, 7.6], k), secousse(c.T, 0.035 * k01(c.T, e.eff, e.eff + 0.1))), [0, 1.85, 0.3], 55, 0.5, 0.42, { flou: 0 }); }),
   // 11. ET TOI ?

@@ -41,7 +41,7 @@ function tableDe(s: Plan, d: Donnees, T: number): SpecTable & { c: V3 } | null {
   if (s === "matins" || s === "cafe") return { c: TAB.mid, lampe: 1, nappe: null, fleurs: s === "matins" };
   if (s === "nappe") return { c: TAB.mid, lampe: undefined, nappe: "#D8362E", leve: 1 - k01(T, e.nappe, e.posee) };
   if (s === "moustache") return { c: TAB.mid, lampe: 1, nappe: "#D8362E", livre: true };
-  if (s === "wagon") return { c: TAB.wag, lampe: 1, nappe: "#D8362E", livre: true };
+  if (s === "wagon") return { c: TAB.wag, lampe: 1, lx: 0.3, nappe: "#D8362E", livre: true };
   return null;
 }
 function mobile(d: Donnees, T: number, ou: string): ListeO {

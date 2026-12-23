@@ -7,7 +7,7 @@ export const COUPE = [
   // l'été : le penalty, puis le carton
   ["PEN-01", 6, 37], ["PEN-02", 6, 48], ["PEN-03", 6, 54], ["ROU-01", 6, 57], ["ROU-02", 6, 64], ["ROU-03", 6, 68], ["ROU-04", 6, 75], ["ROU-05", 6, 79],
   // l'histoire ne s'arrête pas là
-  ["COU-01", 6, 81], ["COU-02", 6, 87], ["COU-03", 6, 94], ["COU-04", 6, 96], ["COU-05", 6, 104], ["COU-06", 6, 109],
+  ["COU-01", 6, 81], ["COU-02", 6, 87], ["COU-03", 6, 94], ["COU-04", 6, 97], ["COU-05", 6, 104], ["COU-06", 6, 109],
   // Guy Lacombe, trente ans après
   ["LAC-01", 6, 113], ["LAC-02", 6, 121], ["LAC-03", 6, 123], ["LAC-04", 6, 131],
   // de zéro

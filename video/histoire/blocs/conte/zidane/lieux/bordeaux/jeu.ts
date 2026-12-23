@@ -63,7 +63,7 @@ export function rouletteA(T: number, t0: number): { a: ActeurM; b: Balle } {
 }
 /** Grande fente : une jambe jetée devant (tacle manqué). */
 function fente(T: number, p: V3, ry: number, k: number, cible: V3, bras = 0.8): Pose {
-  const W = local(p, ry), base: Pose = { ...debout(T), y: -0.19 * k, torse: 0.3 * k, bg: [-0.5, bras, -0.3], bd: [0.4, bras, -0.3], tete: regarde(p, ry, E, cible, 1, 1.15) }, sq = squelette(p, ry, base, E);
+  const W = local(p, ry), base: Pose = { ...debout(T), y: -0.13 * k, torse: 0.3 * k, bg: [-0.5, bras, -0.3], bd: [0.4, bras, -0.3], tete: regarde(p, ry, E, cible, 1, 1.15) }, sq = squelette(p, ry, base, E);
   return { ...base, jg: jambeVers(sq, "g", W(0.24, 0, 0.72 * k)), jd: jambeVers(sq, "d", W(-0.26, 0, -0.5 * k)), pg: 0, pd: 0.5 * k };
 }
 export const CF: { b: V3; ry: number; net: { x: number; y: number } } = { b: [3.4, R, 20], ry: 0.3, net: { x: 3.98, y: 3.2 } };
@@ -99,7 +99,7 @@ function gens92(d: Donnees, T: number): { A: ActeurM[]; b: Balle | null } {
   }
   if (T < c(19)) {
     const b = balleCF(d, T), P = cfP; A.push(zz(P, CF.ry, { ...frappe(T, q.cf, P, CF.ry, "d", 0.8, E, pose0(T, P, CF.ry, E)) }, F("normal", "colere", "ferme")));
-    [-0.75, 0.7, 2.15, 3.6].forEach((x, i) => { const p: V3 = [x, 0, 28.4], h = bond(T, q.cf + 0.16, 0.42), w = pose0(T, p, PI, E, i, { y: -0.03 - h.plie, torse: 0.08, bg: [-0.32, -0.3, -0.75], bd: [-0.32, -0.3, -0.75], tete: regarde(p, PI, E, b.p, 1) }); A.push(fig(`mur${i}`, [x, h.y, 28.4], PI, w, EQ.jaune, { g: i * 4 + 1, n: i + 2, face: F(T > q.cf + 0.2 ? "grand" : "plisse", "inquiet", "pince"), etat: { enLair: h.enLair, touche: [`mur${i - 1}`, `mur${i + 1}`] } })); });
+    [-1.32, 0.3, 1.92, 3.54].forEach((x, i) => { const p: V3 = [x, 0, 28.4], h = bond(T, q.cf + 0.16, 0.42), w = pose0(T, p, PI, E, i, { y: -0.03 - h.plie, torse: 0.08, bg: [-0.32, -0.3, -0.75], bd: [-0.32, -0.3, -0.75], tete: regarde(p, PI, E, b.p, 1) }); A.push(fig(`mur${i}`, [x, h.y, 28.4], PI, w, EQ.jaune, { g: i * 4 + 1, n: i + 2, face: F(T > q.cf + 0.2 ? "grand" : "plisse", "inquiet", "pince"), etat: { enLair: h.enLair, touche: [`mur${i - 1}`, `mur${i + 1}`] } })); });
     const g = plongeon(T, q.cf + 0.42, [0.3, 0.05, 39.1], PI, -1, 3.4, 1.0, E); A.push(fig("gardien", g.p, g.ry, g.pose, EQ.gardienVert, { n: 1, g: 17, rx: g.rx, posture: g.posture, face: F("grand", "inquiet", "o"), etat: { enLair: T > q.cf + 0.42 } }));
     return { A, b };
   }
@@ -238,8 +238,8 @@ function gens94(d: Donnees, T: number): ActeurM[] {
     const m = court(T, -16.6, 0.4, PI / 2, 6.0, c(109) + 1.0, 0); A.push(zz(m.p, m.ry, { ...m.pose, tete: [0, -0.02, 0] }, F("normal", "colere", "ferme", [0, 0]), {}, true), ...banquette(d, T, false));
     const a: V3 = [-26.4, 0, 2.4], h = brasLeves(T, a, PI / 2); A.push(acteur("arbitre", a, PI / 2, E, h, GENS.arbitre, F("normal", "plat", "ferme"), { plus: FLECHE })); const j: V3 = [JX - 1, 0, 6.4]; A.push(acteur("jacquet", j, PI / 2, E, pose0(T, j, PI / 2, E, 1, { bg: G.croise(), bd: [-1.5, -0.5, -2.1] }), GENS.jacquet, F("normal", "haut", "ferme", [0, 0], ["rides"]))); return A;
   }
-  if (T >= c(120) && T < c(123)) return [bonhomme(d, T)];
-  if (T < c(120) || (T >= c(123) && T < c(126))) {
+  if (T >= c(120) && T < c(126)) return [bonhomme(d, T)];
+  if (T < c(120)) {
     const pf = T < c(120) ? null : FACE94; if (pf) { const k = k01(T, c(123) + 0.25, c(123) + 0.6); A.push(zz(pf, 0.15, pose0(T, pf, 0.15, E, 1, { bg: [-0.75 * k, 0.12 + 0.42 * k, -0.2 - 1.0 * k], bd: [-0.75 * k, 0.12 + 0.42 * k, -0.2 - 1.0 * k], tete: [-0.16, 0.02 - 0.06 * k, 0.12 * k], y: 0.0 }), F("normal", k > 0.4 ? "haut" : "plat", "sourire", [0, 0], ["sueur"]), {}, true)); }
     const O: V3 = T < c(120) ? [-19, 0, -1.5] : [-1.6, 0, 13], pl = T < c(120) ? [[-3.5, 0], [3.4, 0.2], [-2.3, 2.6], [2.4, 2.9], [5.6, 2.2]] : [[0, 0], [1.6, 0.9], [-1.5, 1.2], [0.4, 2.3], [3.2, 2.2]]; pl.forEach(([x, z], i) => { const h = sautille(T, i * 0.17, 0.5, 0.56), P: V3 = [O[0] + x * 1.1, h.y, O[2] - z], ry = T < c(120) ? -0.1 * x : 0.4 - 0.35 * x; A.push(fig(`joie${i}`, P, ry, pose0(T, P, ry, E, i, { y: -h.plie * 0.5, bg: G.victoire(0.15 * Math.sin(T * 7 + i)), bd: G.victoire(-0.1) }), EQ.bleus, { g: i * 5 + 3, n: [4, 8, 11, 6, 9][i], face: F("joie", "haut", "rire"), ouv: 1.3, etat: { enLair: true } })); }); return A;
   }
@@ -273,11 +273,14 @@ export function plaqueEnMain(d: Donnees, T: number): { n: number; M: M4 } | null
   const s = score(d, T), p = s.porte!; if (T >= p.t) return null; const cote = p.cote === "a" ? -1 : 1, but: V3 = [cote * 2.2, TAB.y + TAB.yc, TAB.z - 0.76], k = k01(T, p.t - 0.55, p.t - 0.04), dep: V3 = [cote * 1.5, TAB.y + 1.35, TAB.z + 0.62];
   const m = mel3(dep, but, k); return { n: p.n, M: tr(null, [m[0], m[1] + 0.12 * Math.sin(PI * k), m[2]], [0, cote * 0.35 * (1 - k), 0.05 * Math.sin(T * 6) * (1 - k)]) };
 }
+const q0 = cles;
 export function bonhomme(d: Donnees, T: number): ActeurM {
-  const s = score(d, T), p = s.porte!, cote = p.cote === "a" ? -1 : 1, joie = (p.cote === "a") as boolean, ap = k01(T, p.t + 0.02, p.t + 0.3), h = joie && T > p.t + 0.12 ? sautille(T - p.t - 0.12, 0, 0.5, 0.55) : { y: 0, plie: 0, enLair: false }, P: V3 = [cote * 0.5, TAB.y + h.y, TAB.z + 0.12], tenu = plaqueEnMain(d, T), ry = cote * mel(0.95, 0.25, ap);
+  const s = score(d, T), p = s.porte!, cote = p.cote === "a" ? -1 : 1, joie = (p.cote === "a") as boolean, ap = k01(T, p.t + 0.02, p.t + 0.3), h = joie && T > p.t + 0.12 && T < p.t + 0.12 + 0.55 ? sautille(T - p.t - 0.12, 0, 0.5, 0.55) : { y: 0, plie: 0, enLair: false }, P: V3 = [cote * 0.5, TAB.y + h.y, TAB.z + 0.12], tenu = plaqueEnMain(d, T), ry = cote * mel(0.95, 0.25, ap);
   let pose = pose0(T, P, ry, E, 2, { y: -0.02 - h.plie * 0.5 });
   if (tenu) { const a = pt(tenu.M, [-cote * 0.95, 0.1, 0.06]), b = pt(tenu.M, [-cote * 0.2, -0.95, 0.08]); pose = saisir(P, ry, E, pose, cote > 0 ? { g: b, d: a } : { g: a, d: b }); } else pose = mixP(pose, joie ? { ...pose, bg: G.victoire(0.1 * Math.sin(T * 8)), bd: G.victoire(-0.1 * Math.sin(T * 8)) } : { ...pose, bg: [-2.35, 0.2, -2.1], bd: [-0.1, 0.12, -0.2], torse: 0.12 }, ap);
-  return acteur("bonhomme", P, ry, E, { ...pose, tete: joie ? [-0.1 * cote, -0.15 * ap, 0] : [0, 0.12 * ap, 0.1 * ap] }, TABLO, joie ? F("joie", "haut", ap > 0.4 ? "rire" : "sourire", [0, 0], ["moustache", "joues"]) : F("normal", "triste", ap > 0.4 ? "triste" : "pince", [0, 0], ["moustache", "rides"]), { ouv: joie ? 1.2 * ap : 0, etat: { enLair: h.enLair, saisit: ["tableau"] } });
+  // « et devine comment » : il se tourne vers nous, paumes ouvertes, l'air de dire « alors ? »
+  const dv = joie ? k01(T, q0(d).c(123) + 0.12, q0(d).c(123) + 0.45) : 0; if (dv > 0) pose = mixP(pose, { ...pose, bg: [-0.8, 0.62, -1.25], bd: [-0.8, 0.62, -1.25] }, dv);
+  return acteur("bonhomme", P, mel(ry, 0.06, dv), E, { ...pose, tete: dv > 0 ? [mel(-0.1 * cote, 0, dv), mel(-0.15, 0.04, dv), 0.16 * dv] : joie ? [-0.1 * cote, -0.15 * ap, 0] : [0, 0.12 * ap, 0.1 * ap] }, TABLO, joie ? F(dv > 0.4 ? "grand" : "joie", "haut", dv > 0.4 ? "sourire" : ap > 0.4 ? "rire" : "sourire", [0, 0], ["moustache", "joues"]) : F("normal", "triste", ap > 0.4 ? "triste" : "pince", [0, 0], ["moustache", "rides"]), { ouv: joie ? 1.2 * ap * (1 - dv) : 0, etat: { enLair: h.enLair, saisit: ["tableau"] } });
 }
 
 // ================================================================== LE LOB DE QUARANTE MÈTRES
@@ -329,7 +332,7 @@ export const MX: V3 = [0, 0, 6];
 function gensMilan(d: Donnees, T: number): ActeurM[] {
   const q = cles(d), { c } = q, A: ActeurM[] = [];
   if (T < c(181)) { [[-3.0, 1.1], [-1.05, 0], [1.05, 0.4], [3.0, 1.4], [-4.9, 2.6], [5.0, 2.9]].forEach(([x, z], i) => { const m = suit(trajet([[x, MX[2] + z + 6], [x, MX[2] + z - 9]], c(176) - 3.4, 2.0), T, E * (i === 1 ? 1.08 : 1.04), plat, { amp: 0.8, g: i }); A.push(joueur(`mi${i}`, m.p, m.ry, { ...m.pose, tete: [0.05 * Math.sin(i * 2), 0.05, 0] }, EQ.milan, { g: i * 3 + 1, n: [3, 6, 5, 8, 4, 9][i], ech: E * (i === 1 ? 1.08 : 1.04), figurant: i > 3, face: F("normal", "colere", "ferme") })); }); return A; }
-  if (T < c(186) || T >= c(190)) return [bonhomme(d, T)];
+  if (T < c(186)) return [bonhomme(d, T)];
   V3P.forEach((p, i) => { const t0 = q.trois[i] - 0.42, joie = k01(T, q.trois[i] + 0.05, q.trois[i] + 0.3), v = victoire(T, i), base = frappe(T, t0, p, RY3[i], COTE3[i], 1.05, E, pose0(T, p, RY3[i], E, i, { y: 0 })), pose = joie > 0 ? mixP(base, { ...pose0(T, p, RY3[i], E, i), bg: v.bg, bd: v.bd, tete: [0, -0.15, 0] }, joie) : base, face = joie > 0.4 ? F("joie", "haut", "rire") : F("normal", "colere", "ferme"); A.push(fig(`bx${i}`, p, RY3[i], pose, EQ.bordeaux, { g: i * 4 + 2, n: 8 + i, face, ouv: 1.2 * joie })); });
   { const pz: V3 = [2.3, 0, 27.2], j = k01(T, q.trois[2] + 0.02, q.trois[2] + 0.3), v = victoire(T, 1), b0 = pose0(T, pz, 0.05, E, 4, { torse: 0.1 }); A.push(zz(pz, 0.05, { ...mixP(b0, { ...b0, bg: v.bg, bd: v.bd }, j), tete: [0, -0.06, 0] }, j > 0.4 ? F("grand", "haut", "rire") : F("normal", "haut", "ferme"), { ouv: 1.2 * j })); }
   const g: V3 = [-1.5, 0, 38.6], vire = T < q.trois[0] ? 0 : T < q.trois[1] ? 1 : T < q.trois[2] ? 0.2 : -1; A.push(fig("gardien", g, PI, pose0(T, g, PI, E, 2, { y: -0.14, torse: 0.22, bg: [-1.6, 0.9, -0.2], bd: [-1.6, 0.9, -0.2], tete: [vire * 0.9, 0, 0] }), EQ.gardienGris, { g: 9, n: 1, face: F("grand", "inquiet", "o"), ouv: 1 })); return A;
@@ -389,6 +392,6 @@ export function gensBx(d: Donnees, T: number): ActeurM[] {
 }
 export function ballesBx(d: Donnees, T: number): Balle[] {
   const { c } = cles(d), un = (b: Balle | null) => (b ? [b] : []);
-  if (T < c(21)) return un(gens92(d, T).b); if (T < c(31)) return []; if (T < c(70)) return [jongleBalle(T, T < c(60) ? 0 : RYN, T < c(52) ? 1.05 : 0.6)]; if (T < c(141)) return un(balle94(d, T)); if (T < c(176)) return un(gensEuro(d, T).b); if (T >= c(186) && T < c(190)) return balles3(d, T); return [];
+  if (T < c(21)) return un(gens92(d, T).b); if (T < c(31)) return []; if (T < c(70)) return [jongleBalle(T, T < c(60) ? 0 : RYN, T < c(52) ? 1.05 : 0.6)]; if (T < c(141)) return un(balle94(d, T)); if (T < c(176)) return un(gensEuro(d, T).b); if (T >= c(186) && T < c(192)) return balles3(d, T); return [];
 }
 void acteur; void plante; void alea; void lisse;
