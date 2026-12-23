@@ -1,5 +1,5 @@
 /** Géométrie du cadrage : où tombent dans l'image les boîtes d'un corps (partagé par controle-cadrage et recadrer). */
-import type { Boite } from "../../video/histoire/blocs/conte/physique/corps";
+import { corpsDe, type Boite } from "../../video/histoire/blocs/conte/physique/corps";
 
 export type V3 = [number, number, number];
 export type Cam = { pos: V3; look: V3; fov: number };
@@ -55,4 +55,15 @@ export const dans = (p: V3, B: Boite, m = 0) => { const o = sub(p, B.c); return 
 export function visibles(pos: V3, B: Boite[], tete: Boite, S: Boite[]): Boite[] {
   const c = B.reduce((a, b) => [a[0] + b.c[0] / B.length, a[1] + b.c[1] / B.length, a[2] + b.c[2] / B.length] as V3, [0, 0, 0] as V3), pres = S.filter((s) => coupe(pos, c, s, 1.6));
   return B.filter((b) => b === tete || !pres.some((s) => Math.max(...s.h) > 0.3 && !dans(pos, s) && !dans(b.c, s) && coupe(pos, b.c, s)));
+}
+
+export type Quelquun = { id: string; p: V3; parle: boolean; corps: Record<string, Boite> };
+/** Tous ceux que le cadre doit respecter : les acteurs (hors figurants), et les `sujets` du monde (chat, statue, objet qui parle : héros sans squelette d'acteur). */
+export function presents(DEF: any, d: unknown, T: number): Quelquun[] {
+  const A = (DEF.acteurs(d, T) as any[]).filter((a) => !a.figurant && !a.etat?.fond && a.p.every(Number.isFinite) && a.p[1] > -60).map((a) => ({ id: a.id as string, p: a.p as V3, parle: (a.ouv ?? 0) > 0, corps: corpsDe(a.sq) as unknown as Record<string, Boite> }));
+  const S = ((DEF.sujets?.(d, T) ?? []) as Array<{ id: string; parle?: boolean; boites: Array<{ c: V3; h: V3 }> }>).map((s) => {
+    const B = s.boites.map((b) => ({ c: b.c, h: b.h, ax: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], r: Math.hypot(...b.h) }) as unknown as Boite);
+    return { id: s.id, p: B[0].c as V3, parle: Boolean(s.parle), corps: Object.fromEntries(B.map((b, i) => [["tete", "bassin"][i] ?? `b${i}`, b])) };
+  });
+  return [...A, ...S];
 }

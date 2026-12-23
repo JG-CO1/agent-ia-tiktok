@@ -70,9 +70,9 @@ export const HC = 1.3;
 export const PC = 0.48;
 export const ECH = { theo: 0.86, mere: 0.98, vendeuse: 0.97, parfait: 0.86, cliente: 0.84 };
 export const T1: V3 = [0, 0, 0.3];
-export const V1: V3 = [-1.38, 0, 1.0];
+export const V1: V3 = [-1.63, 0, 1.10];
 /** la vendeuse se rapproche pour appuyer sur le nez, enlever le téléphone, tamponner */
-export const V3P: V3 = [-1.14, 0.36, 1.16];
+export const V3P: V3 = [-1.39, 0.36, 1.26];
 export const M1: V3 = [1.12, 0, -0.98];
 export const M3: V3 = [0.98, 0, -0.98];
 /** les clients derrière le comptoir : la file, et ceux qui flânent de chaque côté des sangles (`r` = ordre de réaction) */

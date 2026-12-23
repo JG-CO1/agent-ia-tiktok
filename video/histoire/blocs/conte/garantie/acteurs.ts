@@ -120,7 +120,7 @@ function s1(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, b2 = p === "s1p2", par = dit(d, T, 0, 0, 9), w = Math.sin(T * 6.5);
   const th = surC(c, b2 ? { bg: [-0.55, 0.32, -1.5 + 0.12 * w], bd: [-0.55, 0.32, -1.5 - 0.12 * w] } : { bg: [-0.62, 0.52, -1.15 + 0.1 * w], bd: [0.25, 0.2, -0.1] }, { torse: 0.03 + (b2 ? 0.05 : 0), tete: [0.05 * Math.sin(T * 1.9), 0.02 - 0.03 * bip(T, e.bip3), 0.07 * Math.sin(T * 3.3) + (b2 ? 0.08 : 0)] }, F(b2 ? "grand" : "grand", b2 ? "triste" : "haut", b2 ? "triste" : "o"), par, { fixe: true, nb: Math.sin(T * 7) * 0.5 });
   const on = Math.max(bip(T, e.bip1, 0.3), bip(T, e.bip2, 0.24), bip(T, e.bip3, 0.3));
-  const A = [th, scanne(c, V1, 0.62, "g", [-0.52, 2.36, 0.98], front(th), on, 0.62, { bd: G.hanche(), tete: [-0.12, 0.02 + 0.03 * w, 0.1] }, F("plisse", "plat", "ferme", [0.3, 0.1]), 0, { plus: (L, sq) => bulle(L, sq as SqP, b2 ? 0 : k01(T, 0.35, 1.5)) })];
+  const A = [th, scanne(c, V1, 0.62, "g", b2 ? [-0.86, 2.52, 1.12] : [-0.52, 2.36, 0.98], front(th), on, 0.62, { bd: G.hanche(), tete: [-0.12, 0.02 + 0.03 * w, 0.1] }, F("plisse", "plat", "ferme", [0.3, 0.1]), 0, { plus: (L, sq) => bulle(L, sq as SqP, b2 ? 0 : k01(T, 0.35, 1.5)) })];
   const hm: V3 = [0.78, 2.02 + 0.06 * Math.sin(T * 7), -0.42], q = saisir(M1, -0.2, ECH.mere, tient(T, M1, -0.2, ECH.mere, { bg: G.hanche(), tete: [-0.12, 0.02, -0.08 + 0.04 * w] }, 1), { d: hm });
   A.push(mere(c, M1, -0.2, q, F("joie", "haut", "sourire"), 0, { plus: (L, sq) => bande(L, ticketPts(main(sq as SqP, "d")), 0.42) }));
   return [...A, ...file(c)];

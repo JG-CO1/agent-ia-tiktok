@@ -3,10 +3,10 @@ import "./physique/faux-dom";
 import fs from "node:fs";
 import path from "node:path";
 import { appliquer, type Reglage, type Reglages } from "../video/histoire/blocs/cadrage";
-import { boiteDe, corpsDe, type Boite, type Solide } from "../video/histoire/blocs/conte/physique/corps";
+import { boiteDe, type Boite, type Solide } from "../video/histoire/blocs/conte/physique/corps";
 import { decouper, tempsMot } from "../video/histoire/blocs/decoupage";
 import { plansBruts } from "../video/histoire/blocs/plans-registre";
-import { cadre, centre, coupe, dans, dedans, depasse, sub, visibles, type Cam, type Cadre, type V3, type Zone } from "./cadrage/geo";
+import { cadre, centre, coupe, dans, dedans, depasse, presents, sub, visibles, type Cam, type Cadre, type V3, type Zone } from "./cadrage/geo";
 import { mondeDe, preparer } from "./physique/mondes";
 
 const args = process.argv.slice(2), opt = (n: string) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined), id = args[0];
@@ -44,10 +44,9 @@ function ecart(p: V3, a: V3, b: V3): number { const d = sub(b, a), o = sub(p, a)
       const T = pl.debut + 0.02 + ((dur - 0.06) * i) / (n - 1);
       const cam = pl.def.etat({ p: Math.min(1, (T - pl.debut) / dur), t: T - pl.debut, d: dur, T, frame: Math.round(T * 30), mot: (k: number) => tempsMot(recit, minutage, pl.def.scene, k) - pl.debut, data: d }).cam as Cam;
       const gens: G[] = [];
-      for (const a of DEF.acteurs(d, T) as any[]) {
-        if (a.figurant || a.etat?.fond || !a.p.every(Number.isFinite) || a.p[1] < -60) continue;
-        const c = corpsDe(a.sq); gens.push({ id: a.id, B: Object.values(c) as Boite[], V: [], tete: c.tete, bassin: c.bassin, parle: (a.ouv ?? 0) > 0 });
-        if ((a.ouv ?? 0) > 0) voix.add(a.id);
+      for (const a of presents(DEF, d, T)) {
+        gens.push({ id: a.id, B: Object.values(a.corps), V: [], tete: a.corps.tete, bassin: a.corps.bassin, parle: a.parle });
+        if (a.parle) voix.add(a.id);
       }
       const S = (M?.solides(T) ?? []).filter((s) => Math.hypot(...sub(s.c, cam.pos)) - Math.hypot(...s.h) < 30);
       for (const g of gens) g.V = visibles(cam.pos, g.B, g.tete, S);
@@ -81,6 +80,8 @@ function ecart(p: V3, a: V3, b: V3): number { const d = sub(b, a), o = sub(p, a)
       const d0 = Math.hypot(...sub(I[0].gens.find((g) => g.id === pid1)?.bassin.c ?? I[0].cam.look, I[0].cam.pos));
       for (const r of [0, 0.15, 0.3, 0.5, 0.75, 1, 1.4, 1.9, 2.5, 3.3].map((k) => k * Math.max(1.6, Math.min(d0, 6)))) for (const c of [0, -0.6, 0.6, -1.3, 1.3]) for (const h of [0, -0.5, 0.5, -1.1]) {
         const g: Reglage = { r, c: c * (1 + r * 0.25), h, l: 0, t: 0, k: 1 };
+        // ce que coûte déjà ce déplacement : inutile d'aller plus loin s'il ne peut pas gagner
+        if (mieux && Math.min(rang, 3) * 0.25 + Math.abs(c) * 0.12 + Math.abs(h) * 0.1 + (r / Math.max(1.6, Math.min(d0, 6))) * 0.13 >= mieux.cout) continue;
         // place de la caméra : dans l'air, dans la même pièce que la caméra écrite, au-dessus du sol
         const P = I.map((x) => appliquer(x.cam, g).pos);
         if (P.some((p) => p[1] < 0.35 && p[1] < Math.min(...I.map((x) => x.cam.pos[1])) - 0.05)) continue;

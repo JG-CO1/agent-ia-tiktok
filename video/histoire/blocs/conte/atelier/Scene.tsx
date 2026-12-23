@@ -27,6 +27,8 @@ export type DefMonde<D> = {
   /** objets qui bougent et sont SOLIDES (portes, chaises poussées…) */ mobile?: (d: D, T: number, ou: string) => ListeO;
   /** ce qui ne compte pas pour la physique : particules, vapeur, avant-plan flou, effets */ effets?: (d: D, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string) => ListeO;
   lumiere: (d: D, T: number, ou: string) => Eclairage;
+  /** héros qui ne sont pas des acteurs (chat, statue, objet qui parle) : boîtes tête, bassin, puis le reste ; le contrôle de cadrage et le recadreur les gardent entiers dans l'image */
+  sujets?: (d: D, T: number) => Array<{ id: string; parle?: boolean; boites: Array<{ c: V3; h: V3 }> }>;
   /** accroche incrustée (lignes) */ accroche?: string[]; jaune?: number[]; /** hauteur de l'accroche à l'écran (0 = haut) */ yAccroche?: number;
 };
 /** `fixe` calculé une fois par lieu. */

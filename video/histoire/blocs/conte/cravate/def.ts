@@ -6,6 +6,7 @@ import { acteurs, ageA } from "./acteurs";
 import { effets, mobile } from "./effets";
 import { BONHOMME, E, H, YP, type Plan } from "./histoire";
 import { fixe, type Lieu } from "./lieux";
+import { sujets } from "./patate";
 
 const LIEU: Record<Plan, Lieu> = { miroir: "entree", sort: "palier", jure: "palier", refuge: "refuge", rien: "salon", pile: "salon", reveillon: "rue", bonhomme: "rue", bouton: "rue", tranquille: "rue", tilleuls: "rue", accueil: "accueil", couloir: "etage", seul: "chambre", assoit: "chambre", joue: "chambre", retard: "chambre", quoi: "etage", dame: "etage", cinquante: "infini", parti: "infini", chaton: "passe", patate: "chambre", vu: "depart", revenu: "marcel", tiroir: "marcel", chaise: "chambre", joues: "chambre", deux: "rue", perds: "chambre", laisse: "chambre", question: "chambre" };
 export const lieuDe = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)];
@@ -58,7 +59,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   return { ...n, envI: 0.27, hemi: [triste ? "#B8B4DC" : "#FFE0BC", "#6E4A40", fete ? 0.72 : 0.62], soleil: { dir: [0.3, 0.75, 0.8], c: triste ? "#D8D4F0" : "#FFE2C0", i: mel(0.7, 1.05, fete ? 1 : 0), ombre: 0.5 }, appoint: ["#FFE6CE", 0.23], lampes: L };
 }
 export const DEF: DefMonde<Donnees> & { prises: (d: Donnees, T: number) => Array<{ id: string; cote: "g" | "d"; p: V3; objet: string }> } = {
-  acteurs, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile, effets, lumiere,
+  acteurs, sujets, lieu: lieuDe, fixe: (ou) => fixe(ou), mobile, effets, lumiere,
   accroche: ["MON CHAT, SA CRAVATE"], jaune: [0], yAccroche: 0.115,
   prises: (d, T) => { const pl = H.seg(d, T); return pl === "retard" ? [{ id: "albert", cote: "g", p: [-1.0, YP + 0.08, -1.24], objet: "table" }] : pl === "bonhomme" && T > E(d).jaillit + 0.4 ? [{ id: "jade", cote: "d", p: [BONHOMME[0] - 0.3, 1.5, BONHOMME[2] + 0.5], objet: "bonhomme" }] : []; },
 };

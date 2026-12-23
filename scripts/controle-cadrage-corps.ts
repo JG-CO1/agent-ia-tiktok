@@ -6,9 +6,9 @@ import { decouper, dureeBlocs, planCourant, tempsMot } from "../video/histoire/b
 import { plansDe } from "../video/histoire/blocs/plans-registre";
 import { CADRAGES } from "../video/histoire/blocs/cadrages";
 import { retour } from "../video/histoire/blocs/cadrage";
-import { corpsDe, type Boite, type Corps, type Partie } from "../video/histoire/blocs/conte/physique/corps";
+import type { Boite } from "../video/histoire/blocs/conte/physique/corps";
 import { mondeDe, preparer } from "./physique/mondes";
-import { cadre, centre, dedans, depasse, regle, visibles, zoneSure, type Cadre, type Cam, type V3 } from "./cadrage/geo";
+import { cadre, centre, dedans, depasse, presents, regle, visibles, zoneSure, type Cadre, type Cam, type V3 } from "./cadrage/geo";
 
 const args = process.argv.slice(2), opt = (n: string) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined), id = args[0];
 if (!id || id.startsWith("--")) throw new Error("Usage : tsx scripts/controle-cadrage.ts <id> [--debut s] [--fin s] [--tout] [--json f]");
@@ -31,10 +31,9 @@ type Releve = { T: number; cam: Cam; gens: Vu[]; cle?: Vu; genre: "entier" | "co
     const pl = planCourant(plans, T) as any, V = pl.vrai, dd = Math.max(0.2, V.fin - V.debut);
     const cam = V.def.etat({ p: Math.min(1, (T - V.debut) / dd), t: T - V.debut, d: dd, T, frame: Math.round(T * 30), mot: (k: number) => tempsMot(recit, minutage, V.def.scene, k) - V.debut, data: d }).cam as Cam;
     const gens: Vu[] = []; let S: Boite[] | undefined;
-    for (const a of DEF.acteurs(d, T) as any[]) {
-      if ((a.ouv ?? 0) > 0) parole.set(a.id, T);
-      if (a.figurant || a.etat?.fond || !a.p.every(Number.isFinite) || a.p[1] < -60) continue;
-      const c: Corps = corpsDe(a.sq), P = Object.keys(c) as Partie[], n = P.filter((p) => dedans(centre(cam, c[p], ASPECT))).length;
+    for (const a of presents(DEF, d, T)) {
+      if (a.parle) parole.set(a.id, T);
+      const c = a.corps, P = Object.keys(c), n = P.filter((p) => dedans(centre(cam, c[p], ASPECT))).length;
       if (n < 2 && !dedans(centre(cam, c.tete, ASPECT))) continue;
       if (Math.hypot(...([0, 1, 2].map((i) => a.p[i] - cam.pos[i]) as V3)) > (LONG ? 60 : 40)) continue;
       S ??= (M?.solides(T) ?? []).filter((s) => Math.hypot(...([0, 1, 2].map((i) => s.c[i] - cam.pos[i]) as V3)) - Math.hypot(...s.h) < 30);

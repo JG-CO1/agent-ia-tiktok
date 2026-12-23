@@ -1,5 +1,5 @@
 /** « Le chat à la cravate » (cravate) — le jeu de Patate (et du chaton qu'il était) : où il est, sa pose, son regard, à chaque instant. PUR. */
-import { ASSIS, BOULE, DORT, DRESSE, QUATRE, SPHINX, avec, localC, marcheChat, mixC, souffleC, type PoseC, type VieC } from "./chat";
+import { ASSIS, BOULE, DORT, DRESSE, QUATRE, SPHINX, avec, localC, marcheChat, mixC, monde, souffleC, type PoseC, type VieC } from "./chat";
 import { BOUTON, CHAT_ACCUEIL, CHAT_CHAMBRE, CHAT_COULOIR, CHAT_PALIER, CHAT_PASSE, CHAT_RENTRE, CHAT_RUE, CHAT_TRAVERSE, DAME, DEUX_CHAT, E, EC, H, PI, PION, RY_C, SIEGE_C, TROTTOIR, borne, cas, fen, k01, lisse, mel, solRue, type Donnees, type V3 } from "./histoire";
 
 export type Ch = { p: V3; ry: number; e: number; q: PoseC; v: VieC; bebe?: boolean; /** robe des autres chats du refuge */ c?: string };
@@ -138,3 +138,9 @@ export function patate(d: Donnees, T: number): Ch[] {
     }
   }
 }
+
+/** Pour le cadrage : Patate (et le chaton) comptent comme des personnages : tête avec les oreilles, puis bassin, poitrail, pattes. */
+export const sujets = (d: Donnees, T: number) => patate(d, T).filter((q) => !q.c).map((q, i) => {
+  const m = (v: V3) => monde(q.p, q.ry, q.e, v), h = (x: number): V3 => [x * q.e, x * q.e, x * q.e];
+  return { id: q.bebe ? "chaton" : i ? `patate${i}` : "patate", boites: [{ c: m([q.q.tete[0], q.q.tete[1] + 0.1, q.q.tete[2]]), h: h(0.44) }, { c: m(q.q.B), h: h(0.26) }, { c: m(q.q.C), h: h(0.24) }, ...q.q.g.map((g) => ({ c: m([g[0], g[1] + 0.06, g[2]]), h: h(0.08) }))] };
+});
