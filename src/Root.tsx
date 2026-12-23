@@ -5,6 +5,8 @@ import {Film002, D002} from "./ep002";
 import {Film003, D003} from "./ep003";
 import {Film004, D004} from "./ep004";
 import {Film005, D005} from "./ep005";
+import {Liens001, DL1} from "./liens001";
+import {Longue001, DL} from "./longue001";
 import {Mini002, Mini003, Mini004, Mini005} from "./minis";
 const Racine:React.FC=()=><>
   <Composition id="ep001" component={Duel} width={1080} height={1920} fps={30} durationInFrames={Math.round(D2*30)}/><Still id="mini-ep001" component={Mini001} width={1080} height={1920}/>
@@ -12,7 +14,8 @@ const Racine:React.FC=()=><>
   <Composition id="ep003" component={Film003} width={1080} height={1920} fps={30} durationInFrames={Math.round(D003*30)} defaultProps={{}}/>
   <Composition id="ep004" component={Film004} width={1080} height={1920} fps={30} durationInFrames={Math.round(D004*30)} defaultProps={{}}/>
   <Composition id="ep005" component={Film005} width={1080} height={1920} fps={30} durationInFrames={Math.round(D005*30)} defaultProps={{}}/>
-  {([["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005]] as [string,React.FC<{t0?:number}>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{}}/>)}
+  {([["ep001-large",Duel,D2],["ep002-large",Film002,D002],["ep003-large",Film003,D003],["ep004-large",Film004,D004],["ep005-large",Film005,D005],["liens001-large",Liens001,DL1]] as [string,React.FC<any>,number][]).map(([id,F,d])=><Composition key={id} id={id} component={F} width={1920} height={1080} fps={30} durationInFrames={Math.round(d*30)} defaultProps={{}}/>)}
+  <Composition id="longue001" component={Longue001} width={1920} height={1080} fps={30} durationInFrames={DL}/>
   <Still id="mini-ep002" component={Mini002} width={1080} height={1920}/>
   <Still id="mini-ep003" component={Mini003} width={1080} height={1920}/>
   <Still id="mini-ep004" component={Mini004} width={1080} height={1920}/>
