@@ -11,7 +11,7 @@ import { G, PI, alea, borne, fen, k01, lisse, mel, mixM, pt, sursaut, tr, type M
 import { assisSur, jambeVers, mixP, plante, regarde, saisir, squelette, suit, trajet } from "../physique/mouvement";
 import { CH_NOE, CH_SAMI, ELEVES, TRANSAT } from "./decors";
 import {
-  ADAM, BLANC, BLANC_RY, BOUL, CALIN_N, CALIN_RY, CALIN_S_RY, E, ECH, NB, NOE1, NOE11, NOE12, NOE4, NR, NT, NV, PROF, S, SAMI12, SAMI4, S_RY,
+  ADAM, BLANC, BLANC_RY, BOUL, CALIN_N, CALIN_RY, CALIN_S_RY, E, ECH, NB, NOE1, NOE11, NOE12, NOE4, NR, NT, NV, PROF, S, SAMI12, SAMI4, S_RY, T_MINI,
   dit, etatSami, joueNoe, seg, tempsEclats, trajets, type Donnees,
 } from "./histoire";
 import { agrafeuse, boutDoigt, casquette, col, doigts, gant, glace, loupe, mainMorceaux, manche, oreille, poele, rayures } from "./objets";
@@ -84,7 +84,7 @@ function noe(d: Donnees, T: number, p: V3, ry: number, pose: Pose, face: Face, q
   });
 }
 // ------------------------------------------------------------------ Sami
-type OptS = { pli?: [number, number]; mainNue?: boolean; sansBout?: boolean; manche?: number; col?: number; etire?: number; gauche?: "gant" | "nue"; tenu?: (L: ListeO, sq: SqP, T: number) => void; ouv?: number; o?: Partial<ActeurM>; clin?: number; style?: Style };
+type OptS = { pli?: [number, number]; mainNue?: boolean; sansBout?: boolean; manche?: number; col?: number; etire?: number; gauche?: "gant" | "nue"; tenu?: (L: ListeO, sq: SqP, T: number) => void; ouv?: number; o?: Partial<ActeurM>; clin?: number; style?: Style; tw?: number };
 function sami(d: Donnees, T: number, p: V3, ry: number, pose: Pose, face: Face, q: OptS = {}): ActeurM {
   const nu = q.manche !== undefined, st = q.style ?? (nu ? SAMI_NU : SAMI), e = E(d), et = etatSami(d, T);
   return acteur("sami", p, ry, ECH.sami, pose, st, face, {
@@ -93,7 +93,7 @@ function sami(d: Donnees, T: number, p: V3, ry: number, pose: Pose, face: Face, 
       if (nu) { manche(L, sq.coudeG, BORDEAUX, BORD2, 0); manche(L, sq.coudeD, BORDEAUX, BORD2, q.manche!); }
       col(L, sq, BORDEAUX, q.col ?? 0);
       gant(L, sq.coudeG, 1, { pli: q.pli?.[0] ?? 0.35 });
-      if (q.mainNue) mainMorceaux(L, sq.coudeD, -1, st.peau, { lum: mel(1.7, 2.6, borne((et.lum - 2.2) / 3)), T: t, sansBout: q.sansBout, pli: q.pli?.[1] ?? 0.12 });
+      if (q.mainNue) mainMorceaux(L, sq.coudeD, -1, st.peau, { lum: mel(1.7, 2.6, borne((et.lum - 2.2) / 3)), T: t, sansBout: q.sansBout, pli: q.pli?.[1] ?? 0.12, tw: q.tw });
       else gant(L, sq.coudeD, -1, { pli: q.pli?.[1] ?? 0.35, etire: q.etire });
       if (T >= e.c.s7p1) {
         const o = { T: t, lum: et.lum * 0.8, tremble: et.tremble };
@@ -197,8 +197,13 @@ export function sqBoum(d: Donnees): SqP {
 const A_GENOUX: Pose = { y: -0.4, torse: 0.02, tete: [0, 0, 0], bg: [-0.3, 0.1, -0.6], bd: [-0.3, 0.1, -0.6], jg: [-0.62, 0.05, 2.19], jd: [-0.62, 0.05, 2.19] };
 
 // ------------------------------------------------------------------ Les plans
+export const P_MINI: V3 = [0.12, 0, 0.9];
 export function acteurs(d: Donnees, T: number): ActeurM[] {
   const e = E(d), s = seg(d, T), J = trajets(d);
+  if (T >= T_MINI) { // miniature 2 : de face, en larmes, la main scotchée levée près du visage
+    const q: Pose = { ...tient(0, P_MINI, 0.12, ECH.sami, {}, 3), torse: 0.04, tete: [-0.16, 0.08, 0.1], bg: [-0.15, 0.12, -0.35], bd: [-0.62, 0.1, -2.24] };
+    return [sami(d, e.lueur + 0.4, P_MINI, 0.12, q, F("normal", "triste", "triste", [-0.1, 0.2], [], 2), { mainNue: true, sansBout: true, manche: 1, col: 1, pli: [0.45, 0.1], tw: -1.65 })];
+  }
   switch (s) {
     // ================================================================ 1 La joue
     case "s1p1": case "s1p2": {

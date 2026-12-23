@@ -62,7 +62,7 @@ export const PLANS: PlanLong[] = [
   pl("36", "Très loin", 1, 229, (c) => { const k = c.p; return { cam: vise([mel(1.2, 0.35, k), mel(1.0, 1.35, k), mel(-9.9, -19.6, lisse(k))], [0, mel(2.0, 2.35, k), -29], mel(48, 46, k), 0.5, 0.46), cine: { focus: mel(5, 9.5, k), ouverture: 0.0003, bloom: 0.2 } }; }),
 
   // ================================================================ CHAPITRE 2 — la médaille
-  pl("40", "La médaille autour du cou", 2, 180, (c) => { const m = marcheNY(D(c), c.T).p, k = lisse(borne((c.p - 0.3) / 0.6)), pos: V3 = [m[0] + 0.45, mel(1.75, 2.2, k), m[2] + 2.15]; return { cam: vise(pos, [m[0], mel(1.72, 2.4, k), m[2]], 38, 0.46, 0.45), cine: { ...GROS, focus: 1.95 } }; }),
+  pl("40", "La médaille autour du cou", 2, 180, (c) => { const m = marcheNY(D(c), c.T).p, k = lisse(c.p), pos: V3 = [m[0] + mel(0.75, 0.45, k), mel(1.95, 2.1, k), m[2] + mel(2.75, 2.95, k)]; return { cam: vise(pos, [m[0], mel(1.98, 2.1, k), m[2]], 38, 0.46, 0.45), cine: { ...GROS, focus: mel(2.6, 2.7, k) } }; }),
   pl("41", "New York", 2, 186, (c) => { const m = marcheNY(D(c), c.T).p, pos: V3 = [m[0] + mel(2.5, 1.9, c.p), mel(0.75, 0.95, c.p), m[2] + mel(4.9, 4.3, c.p)]; return { cam: vise(pos, [m[0] + 0.1, 2.0, m[2]], 58, 0.32, 0.62), cine: { focus: 5, ouverture: 0.0002 } }; }),
   pl("42", "Le défilé", 2, 196, (c) => { const v = voitureDefile(D(c), c.T); return tr2(c, [-3.5, 1.5, 4.9], [-2.7, 1.75, 5.2], [0, 2.75, v[2] - 1.6], [0, 2.75, v[2] - 1.6], [46, 42], 0.52, 0.45, { ouverture: 0.0004 }); }),
   pl("43", "Il entre au restaurant", 2, 202, (c) => tr2(c, [0.2, 2.3, -1.5], [0.7, 2.2, -0.7], [3.2, 2.1, 4.3], [3.1, 2.1, 3.2], [44, 42], 0.52, 0.45, MOYEN)),

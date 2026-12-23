@@ -47,7 +47,7 @@ function avion(): ListeO {
   const L = liste(), bl = "#F0F2F4", n = 9, pas = 2.5;
   // fuselage : bandeau de hublots (pièces autour des ouvertures), dos rond, ventre, filet de couleur
   for (let i = 0; i <= n; i++) B(L, [(i - n / 2) * pas, 0, 0.0], [pas - 1.0, 1.5, 0.3], bl, "lisse"); B(L, [0, 1.16, 0], [n * pas + 4, 0.86, 0.3], bl, "lisse"); B(L, [0, -1.12, 0], [n * pas + 4, 0.78, 0.3], bl, "lisse");
-  cy(L, [0, 0.9, -1.72], [3.6, n * pas + 4, 3.75], bl, "lisse", [0, 0, PI / 2]); cy(L, [0, -1.2, -1.72], [3.6, n * pas + 4, 3.75], "#C8D0D8", "lisse", [0, 0, PI / 2]); B(L, [0, -0.98, 0.165], [n * pas + 4, 0.2, 0.03], "#D8683A", "lisse"); B(L, [0, -1.22, 0.165], [n * pas + 4, 0.1, 0.03], "#2E5A8A", "lisse");
+  for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const a = ((i + 0.5) / 7) * (PI / 2), y = s * (1.5 + 1.75 * Math.sin(a)), z = -1.72 + 1.75 * Math.cos(a); B(L, [0, y, z], [n * pas + 4, 0.46, 0.12], s > 0 ? bl : "#D2D9E0", "lisse", [-s * a, 0, 0]); } B(L, [0, -0.98, 0.165], [n * pas + 4, 0.2, 0.03], "#D8683A", "lisse"); B(L, [0, -1.22, 0.165], [n * pas + 4, 0.1, 0.03], "#2E5A8A", "lisse");
   for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * pas, M = tr(null, [x, 0, 0.16]);
     for (const s of [-1, 1]) { bx(L, [s * 0.52, 0, 0], [0.13, 1.42, 0.14], "#C2CAD2", "lisse", undefined, M, undefined, false); bx(L, [0, s * 0.71, 0], [1.16, 0.13, 0.14], "#C2CAD2", "lisse", undefined, M, undefined, false); for (const t of [-1, 1]) bx(L, [s * 0.44, t * 0.63, 0], [0.24, 0.12, 0.12], "#C2CAD2", "lisse", [0, 0, -s * t * 0.8], M, undefined, false); }
@@ -85,7 +85,7 @@ export const VASQUE: V3 = [-7.6, 17.2, -9.5];
 export const MECHE: V3 = [-1.05, 3.86, 0.2];
 export const RAMPE = { z0: 3.6, z1: 26, y1: -9 };
 /** Hauteur du sol sur la plateforme et la rampe. */
-export const stadeY = (_x: number, z: number): number => (z <= RAMPE.z0 ? 0 : ((z - RAMPE.z0) / (RAMPE.z1 - RAMPE.z0)) * RAMPE.y1);
+export const stadeY = (_x: number, z: number): number => (z <= RAMPE.z0 ? 0 : ((z - RAMPE.z0) / (RAMPE.z1 - RAMPE.z0)) * RAMPE.y1 + 0.17 * Math.min(1, (z - RAMPE.z0) / 0.5));
 /** Pan de tribune i de l'étage e : repère et largeur. */
 export function pan(e: number, i: number): { M: import("three").Matrix4; l: number; a: number } {
   const a = ((i + 0.5) / STADE.n) * 2 * PI, r = STADE.r[e] + STADE.prof[e] / 2, x = STADE.c[0] + Math.sin(a) * r, z = STADE.c[2] + Math.cos(a) * r;
@@ -101,7 +101,7 @@ function stade(): ListeO {
   // mâts de lumière
   for (let i = 0; i < 8; i++) { const a = ((i + 0.5) / 8) * 2 * PI, x = Math.sin(a) * 71, z = STADE.c[2] + Math.cos(a) * 71; if (Math.cos(a) < -0.9) continue; tube(L, [x, 12, z], [x, 27, z], 0.8, "#5A648A", "sans"); const M = tr(null, [x, 28.4, z], [0.25, a + PI, 0], undefined, "YXZ"); bx(L, [0, 0, 0], [8.4, 4.0, 0.5], "#4A5478", "sans", undefined, M, undefined, false); for (let u = 0; u < 6; u++) for (let v = 0; v < 3; v++) sp(L, pt(M, [-3.4 + u * 1.36, -1.25 + v * 1.25, 0.4]), [0.8, 0.8, 0.8], "#EEF2FF", "lum", undefined, null, 1.55); }
   // écran géant : la date
-  B(L, [0, 22.5, 124], [34, 14, 1.2], "#2A3254", "sans"); pq(L, [0, 22.5, 123.3], [31.6, 12.6], texDate(), { r: [0, PI, 0], brut: 1.25 }); for (const x of [-12, 12]) tube(L, [x, 8, 124], [x, 16, 124], 1, "#3E466A", "sans");
+  B(L, [0, 26, 124], [54, 22, 1.2], "#2A3254", "sans"); pq(L, [0, 26, 123.3], [51, 20.4], texDate(), { r: [0, PI, 0], brut: 1.25 }); for (const x of [-12, 12]) tube(L, [x, 8, 124], [x, 16, 124], 1, "#3E466A", "sans");
   // plateforme : estrade ronde, garde-corps, rampe
   cy(L, [0, -0.3, -1.2], [11.4, 0.6, 11.4], "#D8D4CC", "mat", undefined, null, undefined, "sol"); cy(L, [0, -0.06, -1.2], [11.6, 0.1, 11.6], "#C89A4A", "lisse"); cy(L, [0, 0.004, -1.2], [8.2, 0.012, 8.2], "#B8C0D4", "mat"); cy(L, [0, 0.012, -1.2], [7.7, 0.012, 7.7], "#E0DCD4", "mat"); cy(L, [0, -5, -1.2], [9.6, 9.2, 9.6], "#6A74A0", "mat");
   B(L, [0, -4.5, 14.8], [5.2, 0.3, Math.hypot(22.4, 9)], "#D0CCC4", "mat", [Math.atan2(9, 22.4), 0, 0], "rampe"); for (const s of [-1, 1]) { B(L, [s * 2.6, -4.05, 14.8], [0.2, 0.7, Math.hypot(22.4, 9)], "#C89A4A", "lisse", [Math.atan2(9, 22.4), 0, 0]); for (let i = 0; i < 9; i++) { const z = 4.4 + i * 2.5; sp(L, [s * 2.6, stadeY(0, z) + 0.72, z], [0.26, 0.26, 0.26], "#FFE6B0", "lum", undefined, null, 1.5); } }
@@ -122,7 +122,7 @@ export const ECRIN: V3 = [-14, 1.22, 0];
 export const PLACES_REMISE: Place[] = [...rangs({ c: [0, 0.4, -7.2], ry: 0, rangs: 9, par: 25, h: 0.55, g: 60, nuit: 0.35 }), ...rangs({ c: [-8.2, 0.4, -1], ry: 1.1, rangs: 6, par: 10, h: 0.55, g: 2600, nuit: 0.35, vide: (x) => x < -11 }), ...rangs({ c: [9.4, 0.4, -1], ry: -1.1, rangs: 7, par: 12, h: 0.55, g: 4100, nuit: 0.35 })];
 function remise(): ListeO {
   const L = liste();
-  sol(L, 4, 0, 30, 22, "#C08A50", "parquet"); for (const [x, z, l, p] of [[0, 2.6, 15, 0.1], [0, -4.4, 15, 0.1], [-7.4, -0.9, 0.1, 7], [7.4, -0.9, 0.1, 7]]) B(L, [x, 0.006, z], [l, 0.012, p], "#F2EEE4", "mat"); cy(L, [0, 0.006, -0.6], [5.2, 0.012, 5.2], "#2E5A8A", "mat"); cy(L, [0, 0.01, -0.6], [4.9, 0.012, 4.9], "#D09A60", "mat");
+  sol(L, 0, 0, 42, 24, "#C08A50", "parquet"); for (const [x, z, l, p] of [[0, 2.6, 15, 0.1], [0, -4.4, 15, 0.1], [-7.4, -0.9, 0.1, 7], [7.4, -0.9, 0.1, 7]]) B(L, [x, 0.006, z], [l, 0.012, p], "#F2EEE4", "mat"); cy(L, [0, 0.006, -0.6], [5.2, 0.012, 5.2], "#2E5A8A", "mat"); cy(L, [0, 0.01, -0.6], [4.9, 0.012, 4.9], "#D09A60", "mat");
   B(L, [0, 0.14, -0.9], [5.0, 0.28, 2.6], "#2E4A7A", "tissu", undefined, "estrade"); B(L, [0, 0.285, -0.9], [4.8, 0.02, 2.4], "#3A5A90", "tissu");
   for (let i = 0; i < 9; i++) B(L, [0, 0.2 + i * 0.275, -7.2 - i * 1.05], [27, 0.4 + i * 0.55, 1.05], i % 2 ? "#4A3A44" : "#423440", "sans"); B(L, [0, 6.5, -17.6], [40, 14, 0.4], "#5E3E4A", "sans"); for (let i = 0; i < 9; i++) B(L, [-13 + i * 3.25, 9.0, -17.3], [2.0, 3.6, 0.1], ["#C8963A", "#A83A44", "#3A6A9A"][i % 3], "tissu");
   for (const x of [-6, 0, 6]) { B(L, [x, 10.6, -5], [4.2, 0.3, 0.5], "#2A222A", "sans"); for (let i = 0; i < 4; i++) sp(L, [x - 1.5 + i, 10.36, -4.9], [0.6, 0.4, 0.6], "#FFF0D0", "lum", undefined, null, 1.6); }

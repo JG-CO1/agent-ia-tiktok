@@ -9,9 +9,9 @@ import { ECLAIRAGES, type DefMonde, type Eclairage, type Lampe } from "../atelie
 import type { ActeurM } from "../atelier/persos";
 import { PI, alea, borne, fen, k01, lisse, mel, pt, tr, type V3 } from "../fleurs/poses";
 import type { squelette } from "../physique/mouvement";
-import { acteurs, mainPoele, sqBoum } from "./acteurs";
+import { P_MINI, acteurs, mainPoele, sqBoum } from "./acteurs";
 import { LAMPE, PLAFOND, TABLE, TABLE_S, fixe, panneau, plageDuParc, type Lieu } from "./decors";
-import { BLANC, BLANC_RY, E, ECH, S, balance, etatSami, seg, tempsEclats, type Donnees, type Seg } from "./histoire";
+import { BLANC, BLANC_RY, E, ECH, S, T_MINI, balance, etatSami, seg, tempsEclats, type Donnees, type Seg } from "./histoire";
 import { eclatsDe, papiers } from "./explosion";
 import { boutDoigt, crepe, gant } from "./objets";
 import { loc } from "./acteurs";
@@ -57,6 +57,7 @@ function dinette(L: ListeO, T: number, jour: boolean, s: number): void {
 }
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
+  if (T >= T_MINI) { suspension(L, LAMPE, PLAFOND, "#D8703A", 1, 0); dinette(L, 40, false, 0); return L; }
   if (ou === "rue" && T < e.c.s3p1) panneau(L, 20);
   if (s === "s12p1") panneau(L, 21);
   if (s === "s5p2") plageDuParc(L, T);
@@ -95,6 +96,11 @@ export function tesson(d: Donnees, T: number): V3 | null {
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
   const noe = sqDe(d, T, "noe"), sa = sqDe(d, T, "sami");
+  if (T >= T_MINI) { // poussière d'or autour de la main
+    poussiere(L, 40, { c: [0, 2.2, -1], s: [5, 3, 4] }, 40, "#FFD898", 1.1);
+    if (sa) for (let i = 0; i < 16; i++) { const p = pt(sa.coudeD, [0.7 * (alea(i) - 0.5), -0.2 - 0.9 * alea(i * 3), 0.7 * (alea(i * 5) - 0.5)]), k = 0.014 + 0.012 * alea(i * 7); sp(L, p, [k, k, k], "#FFD070", "lum", undefined, null, 2.2); }
+    return L;
+  }
   if (ou === "rue") poussiere(L, T, { c: [0, 2.4, -1], s: [6, 4, 6] }, 36, "#FFE0A8", 1.3);
   if (ou === "boulangerie") { poussiere(L, T, { c: [0, 2.4, -1], s: [6, 3.6, 4] }, 50, "#FFF0D0", 1.2); vapeur(L, [1.6, 1.3, -1.0], T, cam.pos, { n: 3 }); vapeur(L, [-1.35, 1.7, -0.95], T + 3, cam.pos, { n: 3 }); rai(L, [4.0, 3.4, -0.3], [0.8, 0.4, -0.2], 1.5, cam.pos, 0.2); }
   if (ou === "classe") { poussiere(L, T, { c: [-1, 2.6, 0], s: [6, 4, 7] }, 60, "#FFF4DC", 1.2); rai(L, [-4.4, 3.6, -1.2], [-0.6, 0.2, 0.4], 1.6, cam.pos, 0.18); rai(L, [-4.4, 3.6, 3.4], [-0.6, 0.2, 4.6], 1.6, cam.pos, 0.18); }
@@ -177,7 +183,10 @@ function fenteObjectif(L: ListeO, cam: { pos: V3; look: V3; fov: number }, k: nu
 
 // ------------------------------------------------------------------ Lumière
 const JAUNE = "#FFB850";
+/** Miniature 2 : l'or des fissures éclaire le visage par en bas, un appoint chaud de face, la lampe de la cuisine en contre-jour. */
+const LUM_MINI: Eclairage = { ...ECLAIRAGES.interieurNuit, hemi: ["#B0A2C4", "#6A4C3E", 0.85], envI: 0.3, appoint: ["#FFDCB8", 0.3], lampes: [{ p: [P_MINI[0] - 0.45, 2.0, P_MINI[2] + 1.35], c: JAUNE, i: 1.1, dd: 3.4 }, { p: [1.6, 3.5, 5.4], c: "#FFD6AC", i: 17, dd: 13 }, { p: [LAMPE[0], 3.2, LAMPE[2]], c: "#FFC47A", i: 9, dd: 10 }] };
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
+  if (T >= T_MINI) return LUM_MINI;
   const e = E(d), s = seg(d, T), Lp: Lampe[] = [];
   const noe = sqDe(d, T, "noe"), sa = sqDe(d, T, "sami");
   const joue = (i: number) => { if (noe) Lp.push({ p: surface(noe, "joueG", [0.42, -0.12], 0.42), c: JAUNE, i, dd: 3.2 }); };
@@ -199,7 +208,8 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   // la cuisine, le soir : la lampe au-dessus de la table, la nuit bleue à la fenêtre, et l'or qui sort des corps
   const bal = balance(d, T), la: V3 = [LAMPE[0] + Math.sin(bal) * (PLAFOND - LAMPE[1]), PLAFOND - Math.cos(bal) * (PLAFOND - LAMPE[1]) - 0.55, LAMPE[2] + 0.25];
   const et = etatSami(d, T), boum = T >= e.boum, sm = tempsEclats(T - e.boum), triste = k01(T, e.c.s6p3, e.c.s7p1) * (1 - k01(T, e.or0, e.or1)), apres = k01(T, e.c.s10p3, e.court + 1);
-  Lp.push({ p: la, c: "#FFC47A", i: mel(11, 7.5, triste) + 3 * apres, dd: 11 });
+  const reflet = s === "s6p2" ? 0.12 : s === "s7p1" ? mel(0.12, 1, k01(T, e.col - 0.1, e.col + 0.5)) : 1; // gros plan de la main : la suspension se reflétait dans la porcelaine
+  Lp.push({ p: la, c: "#FFC47A", i: (mel(11, 7.5, triste) + 3 * apres) * reflet, dd: 11 });
   Lp.push({ p: [0.6, 3.4, 4.4], c: "#FFD2A0", i: mel(9, 6.5, triste) + 5 * apres, dd: 11 }); // plafonnier du couloir : on lit toujours les visages
   if (noe && T < e.or1 + 0.6 && T > e.c.s6p3) joue(0.4 + (s === "s8p3" ? 0.3 * fen(T, e.or0, e.or0 + 0.3, e.or1, e.or1 + 0.5) : 0));
   if (sa && !boum) {
@@ -207,13 +217,12 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (T > e.col) Lp.push({ p: pt(sa.tete, [-0.3, 0.05, 0.85]), c: JAUNE, i: 0.35 * et.visage * et.lum / 2.2, dd: 3.2 });
     if (T > e.tremble) Lp.push({ p: pt(sa.torse, [0, 0.6, 1.0]), c: "#FFC060", i: 0.4 * (et.lum - 1.8), dd: 6 });
   }
-  { const q = (t: number) => Math.abs(T - t) < 0.02; if (q(34.2)) Lp.splice(2, 9); if (q(34.4)) Lp.splice(1, 1); if (q(34.6)) Lp.splice(0, 1); } // TEST
   if (boum) Lp.push({ p: [S[0] + 1.0, 2.5, S[2] + 2.1], c: "#FFD894", i: 70 * Math.exp(-sm / 0.08) + 4 * Math.exp(-sm / 0.7) + 1.6, dd: 14 });
   return { ...ECLAIRAGES.interieurNuit, hemi: [triste > 0.5 ? "#8A8CC8" : "#A294B8", "#5A4238", mel(0.62, 0.56, triste) + 0.12 * apres], envI: 0.24, appoint: ["#FFDCB8", 0.17], lampes: Lp };
 }
 
 export const DEF: DefMonde<Donnees> = {
-  lieu: (d, T) => LIEU[seg(d, T)],
+  lieu: (d, T) => (T >= T_MINI ? "cuisine" : LIEU[seg(d, T)]),
   fixe: (ou) => fixe(ou),
   acteurs: gens,
   mobile,

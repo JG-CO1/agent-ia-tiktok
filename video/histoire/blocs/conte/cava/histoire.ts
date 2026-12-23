@@ -23,6 +23,8 @@ export const DECOUPE = [
   ["s12p1", 11, 0], ["s12p2", 11, 8],
 ] as const;
 export const H = horloge(DECOUPE);
+/** Instant conventionnel, HORS de la vidéo (79,7 s) : la pose de la miniature 2 (Sami de face, sa main en morceaux près du visage). */
+export const T_MINI = 200;
 export type Seg = (typeof DECOUPE)[number][0];
 export const seg = (d: Donnees, T: number): Seg => H.seg(d, T);
 

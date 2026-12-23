@@ -19,6 +19,8 @@ export type Jeu = { acts: ActeurM[]; coups: Coup[] };
 /** Garde les pieds et le corps d'une pose, remplace les bras par des points du monde. */
 const mains = (a: ActeurM, c: { g?: V3; d?: V3 }, k = 1): ActeurM => { const p = saisir(a.p, a.ry, a.ech, a.pose, c, k); return { ...a, pose: p, sq: squelette(a.p, a.ry, p, a.ech, 0) }; };
 
+/** Mains posées sur les genoux (assis). */
+const genoux = (a: ActeurM): ActeurM => mains(a, { g: pt(a.sq.genouG, [0.02, 0.24, 0.02]), d: pt(a.sq.genouD, [-0.02, 0.24, 0.02]) });
 // ------------------------------------------------------------------ 1967
 export const RANG = Array.from({ length: 9 }, (_, i) => -7.2 + i * 1.8);
 export const FACE_ALI: V3 = [0, 0, 0];
@@ -31,7 +33,7 @@ function armee(d: Donnees, T: number, s: Seg): Jeu {
     for (const c of [-1, 1] as const) {
       const id = c < 0 ? "flicG" : "flicD", j = trajet([[c * 7.6, -2.3], [c * 1.66, -1.05]], k.tombe[0] - 0.5, 3, { ryFin: -c * (PI / 2) + c * 0.55, arrivee: k.arrete + 0.02 }), m = suit(j, T, 1.02, undefined, { amp: 0.9, g: c });
       let q = acteur(id, m.p, m.ry, 1.02, m.pose, c < 0 ? QUI.policier : QUI.policier2, CALME, { etat: { touche: ["ali"] } });
-      if (ar > 0) q = mains(q, c < 0 ? { g: [-0.7, 1.62, -0.82] } : { d: [0.7, 1.62, -0.82] }, ar);
+      if (ar > 0) q = mains(q, c < 0 ? { g: [-0.86, 1.6, -0.78] } : { d: [0.86, 1.6, -0.78] }, ar);
       A.push(q);
     }
     return { acts: A, coups: [] };
@@ -86,12 +88,12 @@ function tribunal(d: Donnees, T: number, s: Seg): Jeu {
   const flex = u > 0 ? Math.exp(-u / 0.2) : 0;
   const a = tient("ali", [-0.35, 0, 1.5], PI, E, ALI.costume, s === "PER-04" ? F("normal", u > 0 ? "triste" : "plat", "ferme") : F("normal", lib > 0.4 ? "doux" : "plat", lib > 0.4 ? "doux" : "ferme", [0.3 * (1 - lib), 0]), T, { torse: 0.03 + 0.04 * flex, tete: s === "PER-04" ? [0, 0.06 + 0.12 * flex + 0.16 * k01(T, k.cinq, k.prison), 0] : [mel(-0.42, 0.12, lib), mel(0.1, -0.12, lib), 0], g: 1 });
   let v = tient("avocat", [1.45, 0, 1.55], PI + 0.12, 1.0, QUI.avocat, F("normal", "inquiet", "ferme"), T, { g: 3, regard: s === "PER-04" ? [0.9, 3.4, -6.5] : [0.5, 2.6, -5], bg: [-0.7, -0.1, -1.1], bd: [-0.7, -0.1, -1.1] });
-  if (s === "PER-05") v = mains(v, { g: pt(feuilleM(d, T), [-0.36, -0.3, -0.06]), d: pt(feuilleM(d, T), [0.36, -0.3, -0.06]) }, 1);
+  if (s === "PER-05") v = mains(v, { g: pt(feuilleM(d, T), [-0.42, -0.1, -0.06]), d: pt(feuilleM(d, T), [0.42, -0.1, -0.06]) }, 1);
   A.push(j, a, v, tient("garde", [-2.5, 0, 2.9], PI + 0.25, 1.02, QUI.policier, CALME, T, { g: 5, bg: [0.15, 0.3, -0.9], bd: [0.15, 0.3, -0.9] }));
   return { acts: A, coups: [] };
 }
 /** Feuille « APPEL » levée par l'avocat : face vers le juge (−z). */
-export function feuilleM(d: Donnees, T: number): M4 { const k = K(d), a = k01(T, k.fait - 0.75, k.fait - 0.1); return tr(null, [1.36, mel(1.35, 1.78, a), 0.86], [mel(0.9, 0.1, a), PI + 0.1, 0.02 * Math.sin(T * 5)]); }
+export function feuilleM(d: Donnees, T: number): M4 { const k = K(d), a = k01(T, k.fait - 0.75, k.fait - 0.1); return tr(null, [1.5, mel(1.2, 1.5, a), 0.86], [mel(0.9, 0.16, a), PI + 0.1, 0.02 * Math.sin(T * 5)]); }
 
 // ------------------------------------------------------------------ La porte
 /** Angle des battants (rad) : grand ouverts, puis ils claquent. */
@@ -102,7 +104,7 @@ function laPorte(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d);
   if (s === "POR-03") {
     const h = ASSISE(1), v = saison(d, T);
-    return { acts: [assis("ali", [BANCP[0] + 0.35, 0.03, BANCP[2] + 0.1], 0.1, E, h, SPORT, F(v > 1.5 ? "normal" : "bas", v > 1.5 ? "plat" : "triste", "ferme", [0, v > 1.5 ? 0 : 0.35]), T, { bg: [-0.75, -0.2, -0.9], bd: [-0.75, -0.2, -0.9], torse: 0.16, tete: [0.1 - 0.1 * v, 0.2 - 0.12 * v, 0.03] })], coups: [] };
+    return { acts: [genoux(assis("ali", [BANCP[0] + 0.35, 0.03, BANCP[2] + 0.1], 0.1, E, h, SPORT, F(v > 1.5 ? "normal" : "bas", v > 1.5 ? "plat" : "triste", "ferme", [0, v > 1.5 ? 0 : 0.35]), T, { torse: 0.16, tete: [0.1 - 0.1 * v, 0.2 - 0.12 * v, 0.03] }))], coups: [] };
   }
   if (s === "POR-04") {
     const t0 = deb(d, s), C: Coup[] = ([[0.35, "g", "direct"], [0.62, "d", "direct"], [1.05, "g", "crochet"], [1.42, "g", "direct"], [1.66, "d", "uppercut"]] as const).map(([t, cote, genre]) => ({ t: t0 + t, de: "ali", vers: "vide", cote, genre, force: 1, rate: true }));
@@ -121,8 +123,8 @@ export const phaseCorde = (d: Donnees, T: number): number => 2 * PI * FCORDE * (
 export const balSac = (d: Donnees, T: number): number => { let v = 0; for (const t0 of K(d).frappe) if (T > t0) v += 0.2 * Math.exp(-(T - t0) / 0.75) * Math.sin((T - t0) * 5.2); return v; };
 /** Adversaires de Chicago : l'un après l'autre. */
 export function coupsChi(d: Donnees, s: Seg): Coup[] {
-  const a = deb(d, s), x = K(d).change;
-  const C: Array<[number, string, string, "g" | "d", Coup["genre"], boolean, number]> = s === "CHI-03" ? [[a + 0.34, "ali", "adv", "g", "direct", false, 0.6], [a + 0.78, "adv", "ali", "d", "crochet", true, 0.8]] : [[a + 0.26, "ali", "adv", "d", "direct", false, 0.8], [x + 0.42, "ali", "adv2", "g", "crochet", false, 0.9], [x + 0.72, "ali", "adv2", "d", "direct", false, 0.7]];
+  const a = deb(d, s);
+  const C: Array<[number, string, string, "g" | "d", Coup["genre"], boolean, number]> = s === "CHI-03" ? [[a + 0.34, "ali", "adv", "g", "direct", false, 0.6], [a + 0.78, "adv", "ali", "d", "crochet", true, 0.8]] : [[a + 0.3, "ali", "adv", "g", "direct", false, 0.6], [a + 0.62, "ali", "adv", "d", "direct", false, 0.9], [a + 1.12, "adv", "ali", "g", "crochet", true, 0.8]];
   return C.map(([t, de, vers, cote, genre, rate, force]) => ({ t, de, vers, cote, genre, rate, force }));
 }
 function chicago(d: Donnees, T: number, s: Seg): Jeu {
@@ -136,10 +138,10 @@ function chicago(d: Donnees, T: number, s: Seg): Jeu {
     const ph = phaseCorde(d, T), y = Math.max(0, Math.cos(ph)) ** 1.4 * 0.17, r = 0.06 * Math.sin(ph), a = tient("ali", [-1.35, y, 1.7], 0.3, E, CHANDAIL, F("normal", "plat", "o", [0, 0], ["sueur"]), T, { bg: [-0.32 + r, 0.42, -0.75], bd: [-0.32 - r, 0.42, -0.75], y: -0.05 * (1 - y / 0.17), tete: [0.05 * Math.sin(T * 2), -0.02, 0], etat: { enLair: true }, plus: bandes });
     return { acts: [a, ...file(d, T, 2).slice(0, 2)], coups: [] };
   }
-  const C = coupsChi(d, s), apres = s === "CHI-04" && T >= k.change, adv = s === "CHI-03" ? 0 : apres ? 2 : 1, id = apres ? "adv2" : "adv", ent = apres ? 1 - k01(T, k.change, k.change + 0.25) : 0;
-  const a0 = -0.5 + 0.5 * (T - deb(d, s)) + (apres ? 0.7 : 0), D = duel([RINGC[0], RCHI.h, RINGC[2]], a0, ecartCombat(T, C) * 1.04 + 0.5 * ent), st = voisin(adv);
+  const C = coupsChi(d, s), adv = s === "CHI-03" ? 0 : 1, id = "adv", u = T - deb(d, s);
+  const a0 = s === "CHI-03" ? -1.15 - 0.3 * u : -1.36 - 0.2 * u, D = duel([RINGC[0], RCHI.h, RINGC[2]], a0, ecartCombat(T, C) * 1.04), st = voisin(adv);
   const ali = ganter(boxeur(T, { id: "ali", p: D.p1, ry: D.ry1, ech: E, style: { ...CHANDAIL, acc: ["gants"], c3: "#A82028" }, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), garde: 0.55 }, C));
-  const v = ganter(boxeur(T, { id, p: D.p2, ry: D.ry2, ech: [1.0, 1.0, 1.04][adv], style: st, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), jeu: adv === 2 ? "pesant" : "danse", garde: 0.7 }, C));
+  const v = ganter(boxeur(T, { id, p: D.p2, ry: D.ry2, ech: 1.0, style: st, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), jeu: "danse", garde: 0.7 }, C));
   return { acts: [ali, v, ...file(d, T, adv + 1)], coups: C };
 }
 /** Ceux qui attendent leur tour, le long du ring. */
@@ -149,6 +151,8 @@ function file(_d: Donnees, T: number, debut: number): ActeurM[] {
 
 // ------------------------------------------------------------------ La Cour suprême
 export const PERRON: V3 = [-1.1, COUR.y, 1.9];
+/** Face à la feuille géante, de côté : on voit son visage et ce qu'il regarde. */
+export const COTE: V3 = [-2.7, COUR.y, 2.0];
 function cour(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d);
   if (s === "COU-01" || s === "COU-02") {
@@ -163,36 +167,36 @@ function cour(d: Donnees, T: number, s: Seg): Jeu {
     return { acts: [a], coups: C };
   }
   const f = k01(T, k.annule - 0.05, k.annule + 0.25);
-  return { acts: [tient("ali", PERRON, PI + (s === "COU-04" ? 0.75 : 0.1), E, ALI.costume, F(f > 0.4 ? "grand" : "normal", f > 0.4 ? "haut" : "inquiet", f > 0.4 ? "o" : "ferme"), T, { tete: [0, -0.42, 0], torse: 0.02 - 0.05 * f, bg: [-0.1 - 0.4 * f, 0.12 + 0.2 * f, -0.3], bd: [-0.1 - 0.4 * f, 0.12 + 0.2 * f, -0.3] })], coups: [] };
+  return { acts: [tient("ali", COTE, 1.95, E, ALI.costume, F(f > 0.4 ? "grand" : "normal", f > 0.4 ? "haut" : "inquiet", f > 0.4 ? "o" : "ferme"), T, { tete: [0.3 - 0.35 * f, -0.38, 0], torse: 0.02 - 0.05 * f, bg: [-0.1 - 0.4 * f, 0.12 + 0.2 * f, -0.3], bd: [-0.1 - 0.4 * f, 0.12 + 0.2 * f, -0.3] })], coups: [] };
 }
 
 // ------------------------------------------------------------------ 1981 : les gants au clou
 export const PCLOU: V3 = [CLOU[0] + 0.12, CLOU[1], CLOU[2]];
 /** Point d'accroche des gants (main, puis clou) et balancement. */
 export function gantsEtat(d: Donnees, T: number): { p: V3; bal: number; k: number } {
-  const t0 = K(d).raccroche, k = k01(T, t0 - 0.95, t0 - 0.05), p = m3([-0.72, 1.62, -1.02], [PCLOU[0] + 0.02, PCLOU[1] + 0.1 * Math.sin(PI * Math.min(1, k * 1.05)), PCLOU[2]], k), u = Math.max(0, T - t0);
+  const t0 = K(d).raccroche, k = k01(T, t0 - 0.95, t0 - 0.05), p = m3([-0.78, 1.72, -0.72], [PCLOU[0] + 0.02, PCLOU[1] + 0.1 * Math.sin(PI * Math.min(1, k * 1.05)), PCLOU[2]], k), u = Math.max(0, T - t0);
   return { p, bal: 0.05 * Math.sin(T * 3) * (1 - k) + (u > 0 ? 0.24 * Math.exp(-u / 1.7) * Math.sin(u * 4.4) : 0) + 0.02 * Math.sin(T * 1.3), k };
 }
 function vestiaire(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d), g = gantsEtat(d, T);
-  if (s === "VES-02") return { acts: [assis("ali", [3.75, 0, -2.12], -0.55, E, ASSISE(1.02), NU, F("normal", "doux", "doux"), T, { regard: [-0.6, 2.3, 0.4], bg: [-0.75, -0.16, -0.95], bd: [-0.75, -0.16, -0.95], torse: 0.1 })], coups: [] };
+  if (s === "VES-02") return { acts: [genoux(assis("ali", [3.75, 0, -2.12], -0.55, E, ASSISE(1.02), NU, F("normal", "doux", "doux"), T, { regard: [-0.6, 2.3, 0.4], torse: 0.1 }))], coups: [] };
   const lache = 1 - k01(T, k.raccroche + 0.22, k.raccroche + 0.95);
-  let a = tient("ali", [-0.42, 0, -0.98], -PI / 2 + 0.32, E, NU, F("normal", T > k.raccroche + 0.3 ? "doux" : "plat", T > k.raccroche + 0.5 ? "doux" : "ferme"), T, { regard: m3([g.p[0], g.p[1] - 0.2, g.p[2]], [-1.2, 2.2, -1.2], 1 - lache), torse: 0.03 });
-  a = mains(a, { d: [g.p[0] + 0.06, g.p[1] - 0.02, g.p[2] + 0.02] }, T < k.raccroche ? 1 : lache);
-  if (T < k.raccroche - 0.55) a = mains(a, { g: [g.p[0] - 0.05, g.p[1] - 0.45, g.p[2] + 0.42] }, 1 - k01(T, k.raccroche - 1.0, k.raccroche - 0.55));
+  let a = tient("ali", [-0.22, 0, -0.72], -0.86, E, NU, F("normal", T > k.raccroche + 0.3 ? "doux" : "plat", T > k.raccroche + 0.5 ? "doux" : "ferme"), T, { tete: [mel(-0.5, -0.12, 1 - lache) , mel(-0.16, 0.04, 1 - lache), 0], torse: 0.03, bg: [-0.12, 0.08, -0.35] });
+  a = mains(a, { d: m3([-0.62, 1.0, -0.98], [g.p[0] + 0.07, g.p[1] - 0.02, g.p[2] + 0.02], T < k.raccroche ? 1 : lache) });
+  if (T < k.raccroche - 0.55) a = mains(a, { g: [g.p[0] + 0.1, g.p[1] - 0.5, g.p[2] + 0.46] }, 1 - k01(T, k.raccroche - 1.0, k.raccroche - 0.55));
   return { acts: [a], coups: [] };
 }
 
 // ------------------------------------------------------------------ 1984 : la main posée
 /** Tremblement fin de la main droite : il s'apaise quand l'autre main se pose dessus. */
 export const tremble = (d: Donnees, T: number): number => 1 - 0.8 * k01(T, K(d).pose - 0.05, K(d).pose + 0.5);
-export const MAIN_D: V3 = [-0.3, NAPPE.y + 0.13, NAPPE.z - 0.42];
+export const MAIN_D: V3 = [0.08, NAPPE.y + 0.14, NAPPE.z - 0.74];
 function tableAnnonce(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d), par = s === "VES-03" ? bavarde(T, k.annonce[0] - 0.05, k.annonce[1], 1) : 0, q = tremble(d, T), po = k01(T, k.pose - 0.45, k.pose + 0.08);
   const leve = k01(T, k.cacher - 0.1, k.cacher + 0.55), bas = s === "VES-04" ? fen(T, k.baisse - 0.35, k.baisse + 0.05, k.baisse + 0.75, k.baisse + 1.25) : s === "VES-05" ? 1 : s === "VES-06" ? 1 - leve : 0;
   const face: Face = s === "VES-06" && leve > 0.5 ? F("normal", "doux", T > k.non2 - 0.1 ? "sourire" : "doux") : bas > 0.5 ? F("bas", "doux", "ferme", [0, 0.4]) : F("normal", "plat", par ? "doux" : "ferme");
-  let a = assis("ali", [0, 0, -0.78], 0, E, ASSISE(1.02), ALI.age, face, T, { ouv: par, torse: 0.08 - 0.05 * leve, tete: [0.03 * Math.sin(T * 0.9), mel(0.0, 0.34, bas) - 0.06 * (s === "VES-06" ? leve : 0), 0] });
-  const dr: V3 = [MAIN_D[0] + 0.016 * q * Math.sin(T * 29), MAIN_D[1] + 0.012 * q * Math.sin(T * 31 + 1), MAIN_D[2] + 0.01 * q * Math.cos(T * 27)], ga = m3([0.62, NAPPE.y + 0.13, NAPPE.z - 0.36], [MAIN_D[0] + 0.06, MAIN_D[1] + 0.24, MAIN_D[2] + 0.02], s === "VES-06" ? 1 : s === "VES-05" ? po : 0);
+  let a = assis("ali", [0, 0, -0.78], 0, E, ASSISE(1.02), ALI.age, face, T, { ouv: par, torse: s === "VES-05" ? -0.03 : 0.08 - 0.05 * leve, tete: [0.03 * Math.sin(T * 0.9), mel(0.0, s === "VES-05" ? 0.12 : 0.34, bas) - 0.06 * (s === "VES-06" ? leve : 0), 0] });
+  const dr: V3 = [MAIN_D[0] + 0.016 * q * Math.sin(T * 29), MAIN_D[1] + 0.012 * q * Math.sin(T * 31 + 1), MAIN_D[2] + 0.01 * q * Math.cos(T * 27)], ga = m3([0.6, NAPPE.y + 0.14, NAPPE.z - 0.55], [MAIN_D[0] - 0.14, MAIN_D[1] + 0.25, MAIN_D[2] + 0.03], s === "VES-06" ? 1 : s === "VES-05" ? po : 0);
   ga[1] += 0.16 * Math.sin(PI * (s === "VES-05" ? po : 0));
   a = mains(a, { d: dr, g: ga }); return { acts: [a], coups: [] };
 }
@@ -201,7 +205,7 @@ function tableAnnonce(d: Donnees, T: number, s: Seg): Jeu {
 export const frappes = (d: Donnees): number[] => { const a = deb(d, "ENF-02"), L: number[] = []; for (let i = 0; i < 7; i++) L.push(a + 0.32 + i * 0.38); return L; };
 function hopital(d: Donnees, T: number): Jeu {
   const C: Coup[] = frappes(d).map((t, i) => ({ t, de: "petit", vers: "ali", cote: i % 2 ? "d" : "g", genre: "direct", force: 0.5, rate: true })), rec = C.reduce((q, c) => q + (T > c.t ? Math.exp(-(T - c.t) / 0.1) : 0), 0);
-  const kp: V3 = [0.98, 0, 0.42], kr = -PI / 2 - 0.12, e = 0.6;
+  const kp: V3 = [0.98, 0, 0.04], kr = -PI / 2 + 0.32, e = 0.6;
   const petit = ganter(boxeur(T, { id: "petit", p: kp, ry: kr, ech: e, style: ENFANTS[0], face: F("joie", "haut", "rire", [0, 0], ["joues"]), ouv: 2, garde: 0.5 }, C.map((c) => ({ ...c }))));
   let a = assis("ali", [TABOURET[0], 0, TABOURET[2]], 1.12, E, 0.5, ALI.age, F(rec > 0.35 ? "joie" : "grand", "haut", rec > 0.35 ? "rire" : "o", [0.2, 0.2], ["joues"]), T, { ouv: rec > 0.35 ? 2 : 1, torse: 0.1 - 0.12 * Math.min(1, rec), tete: [0.12, 0.2 - 0.18 * Math.min(1, rec), 0.06 * Math.sin(T * 5)], etat: { touche: ["petit"] } });
   a = mains(a, { g: [0.16 - 0.05 * rec, 1.3, -0.02], d: [0.12 - 0.05 * rec, 1.3, 0.52] });
@@ -243,15 +247,15 @@ function stade(d: Donnees, T: number, s: Seg): Jeu {
 export const pose3 = (d: Donnees, T: number): number => k01(T, K(d).medaille + 0.55, K(d).une - 0.25);
 function remise(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d);
-  if (s === "VAS-10") return { acts: [tient("ali", [ECRIN[0] + 0.95, 0, -2.15], -0.28, E, ALI.age, F("bas", "doux", "ferme", [-0.1, 0.45]), T, { tete: [-0.12, 0.42, 0], torse: 0.08 })], coups: [] };
+  if (s === "VAS-10") return { acts: [tient("ali", [ECRIN[0] + 2.45, 0, -1.5], -0.62, E, ALI.age, F("bas", "doux", "ferme", [-0.1, 0.45]), T, { tete: [-0.12, 0.42, 0], torse: 0.08 })], coups: [] };
   const q = pose3(d, T), p: V3 = [-0.5, 0.29, -0.8], inc = fen(T, k.medaille + 0.1, k.medaille + 0.5, k.une - 0.45, k.une);
   const a = tient("ali", p, 0.22, E, ALI.flamme, q > 0.8 ? F("joie", "haut", "sourire", [0, 0], ["joues"]) : F("bas", "doux", "doux", [0, 0.2]), T, { tete: [0.06, 0.3 * inc - 0.06 * q, 0], torse: 0.04 + 0.14 * inc, etat: { touche: ["officiel"] }, bg: [-0.3 + 0.03 * Math.sin(T * 28), 0.08, -0.5], plus: q > 0.86 ? (L, sq) => rubanPorte(L, sq.torse, 1.08) : undefined });
-  const R = rubanM(a, q); let o = tient("officiel", [1.12, 0.29, -0.28], -PI / 2 - 0.3, 1.02, QUI.officiel, F("normal", "doux", "sourire", [0, -0.1], ["joues"]), T, { regard: [p[0], 2.6, p[2]], etat: { touche: ["ali"] }, bg: [-0.5, 0.05, -0.6], bd: [-0.5, 0.05, -0.6] });
-  o = mains(o, { g: pt(R, [0.36, 0.02, -0.04]), d: pt(R, [0.36, 0.02, 0.4]) }, 1 - k01(T, k.une - 0.15, k.une + 0.35));
+  const R = rubanM(a, q); let o = tient("officiel", [1.16, 0.29, -0.72], -PI / 2 + 0.42, 1.02, QUI.officiel, F("normal", "doux", "sourire", [0, -0.1], ["joues"]), T, { regard: [p[0], 2.6, p[2]], etat: { touche: ["ali"] }, bg: [-0.5, 0.05, -0.6], bd: [-0.5, 0.05, -0.6] });
+  const rel = k01(T, k.une - 0.42, k.une + 0.12), arc = 0.34 * Math.sin(PI * rel), hd = m3(pt(R, [0.36, 0.02, -0.04]), [0.8, 1.5, -0.68], rel), hg = m3(pt(R, [0.36, 0.02, 0.4]), [0.84, 1.5, -0.28], rel); hd[1] += arc; hg[1] += arc; o = mains(o, { d: hd, g: hg });
   return { acts: [a, o], coups: [] };
 }
 /** Repère du ruban en train de passer : suit la tête puis se pose sur les épaules. */
-export function rubanM(a: ActeurM, q: number): M4 { const t = point(a, "tete"), h = mel(0.62, -0.46, lisse(q)); return tr(null, [t[0], t[1] + h, t[2] + 0.02], [0, a.ry, 0]); }
+export function rubanM(a: ActeurM, q: number): M4 { const t = point(a, "tete"), h = mel(0.86, -0.46, lisse(q)); return tr(null, [t[0], t[1] + h, t[2] + 0.02], [0, a.ry, 0]); }
 
 // ------------------------------------------------------------------ 1998
 export const PUPITRE: V3 = [-1.15, 0.25, -0.9];

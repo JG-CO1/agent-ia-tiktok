@@ -244,7 +244,7 @@ function leConseil(d: Donnees, T: number): ActeurM[] {
   } else { // il le regarde par la vitre de la porte
     const p: V3 = [3.5, 0, -3.15], s = PI - 0.1; L.push(tient("directeur", p, s, 1, QUI.directeur, T > M1(d, 221) ? F("joie", "doux", "sourire") : F("normal", "doux", "doux"), T, { regard: [3.6, 2.4, -6.4], bg: G.hanche(), bd: [-0.1, 0.08, -0.2] }));
     const co: Coup[] = [0, 1, 2, 3, 4, 5].map((i) => ({ t: cut(d, 1, 218) + 0.15 + i * 0.27, de: "ali", vers: "ombre", cote: i % 2 ? "d" : "g", genre: i % 3 === 2 ? "crochet" : "direct", rate: true, force: 0.8 }));
-    L.push(boxeur(T, { id: "ali", p: [4.15 + 0.15 * Math.sin(T * 3), 0, -5.5], ry: -2.1, ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co));
+    L.push(boxeur(T, { id: "ali", p: [4.98 + 0.1 * Math.sin(T * 3), 0, -5.15], ry: 2.75, ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co));
   }
   return L;
 }

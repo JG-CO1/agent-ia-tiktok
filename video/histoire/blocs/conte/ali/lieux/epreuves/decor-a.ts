@@ -166,7 +166,7 @@ function colonne(L: ListeO, x: number, z: number, h: number, c: string): void {
 }
 function cour(): ListeO {
   const L = liste(), c = "#D8D2C6", H = 9.0;
-  B(L, [0, -0.15, 19], [70, 0.3, 24], "#B8B2A6", "pave", undefined, "sol"); B(L, [0, COUR.y / 2, -3.4], [44, COUR.y, 13.2], "#C8C2B4", "pierre", undefined, "perron");
+  B(L, [0, -0.15, 29], [90, 0.3, 44], "#B8B2A6", "pave", undefined, "sol"); B(L, [0, COUR.y / 2, -3.4], [44, COUR.y, 13.2], "#C8C2B4", "pierre", undefined, "perron");
   for (let i = 0; i < 8; i++) B(L, [0, (COUR.y - 0.3 * (i + 1)) / 2 + 0.0, 3.2 + 0.375 + i * 0.75], [30, Math.max(0.02, COUR.y - 0.3 * (i + 1)), 0.75], i % 2 ? "#D0CABC" : "#C6C0B2", "pierre", undefined, "marche");
   for (const s of [-1, 1]) { B(L, [s * 16.4, 1.7, 6.0], [2.6, 3.4, 7.4], "#CCC6B8", "pierre", undefined, "muret"); B(L, [s * 16.4, 3.5, 6.0], [3.0, 0.3, 7.8], "#DCD6CA", "pierre"); cy(L, [s * 16.4, 4.4, 8.2], [1.1, 1.5, 1.1], "#3E5E54", "lisse"); sp(L, [s * 16.4, 5.4, 8.2], [1.5, 1.2, 1.5], "#4E8A54", "herbe"); }
   for (const x of [4.2, 8.0, 11.8, 15.6]) for (const s of [-1, 1]) colonne(L, s * x, -1.6, H, c);
@@ -177,6 +177,11 @@ function cour(): ListeO {
   // arbres au loin, pelouses
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = s * (22 + i * 3.4), z = -4 + 5 * alea(i * 3 + s); tube(L, [x, 0, z], [x, 3.4, z], 0.5, "#5A4030", "bois"); for (let k = 0; k < 5; k++) sp(L, [x + 1.5 * Math.sin(k * 2.2), 4.6 + 0.8 * Math.cos(k * 1.7), z + 1.3 * Math.cos(k * 2.2)], [2.9, 2.5, 2.9], k % 2 ? "#4E8248" : "#5E9654", "herbe"); }
   for (const s of [-1, 1]) B(L, [s * 26, 0.02, 14], [20, 0.1, 16], "#6A9A54", "herbe");
+  // de l'autre côté de l'esplanade : bassin, allées d'arbres, longs bâtiments clairs, réverbères
+  cy(L, [0, 0.3, 24], [9, 0.6, 9], "#C8C2B4", "mat"); cy(L, [0, 0.52, 24], [8.2, 0.2, 8.2], "#8AB4CC", "lisse"); cy(L, [0, 1.2, 24], [1.0, 1.6, 1.0], "#D8D2C6", "mat"); cy(L, [0, 2.0, 24], [3.0, 0.26, 3.0], "#D8D2C6", "mat");
+  for (let i = 0; i < 12; i++) { const x = -27.5 + i * 5, z = 34 + 2 * alea(i * 3); if (Math.abs(x) < 3) continue; tube(L, [x, 0, z], [x, 3.6, z], 0.5, "#5A4030", "bois"); for (let k = 0; k < 6; k++) sp(L, [x + 1.6 * Math.sin(k * 2.2), 4.9 + 1.0 * Math.cos(k * 1.7), z + 1.4 * Math.cos(k * 2.2)], [3.2, 2.9, 3.2], k % 2 ? "#4E8248" : "#5E9654", "herbe"); }
+  for (const [x, w, h] of [[-26, 24, 9], [0, 22, 11], [26, 24, 9]] as const) { B(L, [x, h / 2, 48], [w, h, 6], "#CFC8BA", "pierre"); B(L, [x, h + 0.3, 47.8], [w + 1, 0.7, 7], "#DCD6CA", "mat"); for (let i = 0; i < 8; i++) for (let k = 0; k < 2; k++) B(L, [x - w / 2 + (w / 8) * (i + 0.5), 2.8 + k * 3.8, 44.95], [w / 16, 2.3, 0.1], "#6A7A8A", "lisse"); }
+  for (const x of [-11, 11]) { tube(L, [x, 0, 15.5], [x, 4.6, 15.5], 0.16, "#2E3A3A", "tole"); sp(L, [x, 4.95, 15.5], [0.7, 0.8, 0.7], "#F6EED8", "mat"); }
   return L;
 }
 export const DECOR_A = { armee, vitrine, bureau, tribunal, porte: laPorte, chicago, cour };

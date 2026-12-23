@@ -10,7 +10,7 @@ import { P, lisse, mel, viser, type V3 } from "../cam";
 import { pt } from "../fleurs/poses";
 import { sqDe } from "./def";
 import { PANNEAU, PANNEAU2 } from "./decors";
-import { DECOUPE, E, H, N, S, tempsEclats, type Donnees, type Seg } from "./histoire";
+import { DECOUPE, E, H, N, S, T_MINI, tempsEclats, type Donnees, type Seg } from "./histoire";
 
 type Amb = "or" | "jour" | "dedans" | "nuit" | "bleu" | "aube";
 const G: Record<Amb, ReglageCine> = {
@@ -100,7 +100,7 @@ const PL: Record<Seg, [string, Fn]> = {
   s11p2: ["« Mais ça va. Et ma joue, elle a rien dit » (gros plan) : il touche sa joue, rien ; il sourit", (c) => { const h = tete(N(c), c.T, "noe"); return trv(c, "aube", add(h, [0.75, 0.06, 3.35]), add(h, [0.65, 0.04, 3.0]), add(h, [0.12, -0.12, 0]), add(h, [0.12, -0.1, 0]), 38, 0.42, GP); }],
   // ---------------------------------------------------------------- 12 Et toi ?
   s12p1: ["« Abonne-toi, et t'es d'la ville. Demain, règle n°21 » : les deux frères au pied du panneau du lendemain", (c) => trv(c, "aube", [0.05, 1.7, 7.4], [0.05, 1.75, 6.9], [0.05, 2.55, -0.4], [0.05, 2.55, -0.4], 47, 0.345, NET)],
-  s12p2: ["« Et toi, ça va ? Pour de vrai ? » (gros plan) : Noé nous regarde ; une petite fente dorée court dans le coin de l'image", (c) => { const h: V3 = [0.84, 1.96, 0.26]; return trv(c, "aube", add(h, [-0.3, 0.02, 3.3]), add(h, [-0.22, 0.0, 2.75]), add(h, [-0.02, -0.08, 0]), add(h, [-0.02, -0.05, 0]), 38, 0.42, GP); }],
+  s12p2: ["« Et toi, ça va ? Pour de vrai ? » (gros plan) : Noé nous regarde ; une petite fente dorée court dans le coin de l'image", (c) => { if (c.T >= T_MINI) return vue("nuit", [-0.05, 2.35, 5.4], [-0.1, 2.47, 1.4], 39, 0.5, { bloom: 0.45, ouverture: 0.0004, flou: 0.004 }); const h: V3 = [0.84, 1.96, 0.26]; return trv(c, "aube", add(h, [-0.3, 0.02, 3.3]), add(h, [-0.22, 0.0, 2.75]), add(h, [-0.02, -0.08, 0]), add(h, [-0.02, -0.05, 0]), 38, 0.42, GP); }],
 };
 export const PLANS_CAVA: PlanGen[] = DECOUPE.map(([id, s, m]) => P(id, PL[id][0], s, m, PL[id][1]));
 export { H };

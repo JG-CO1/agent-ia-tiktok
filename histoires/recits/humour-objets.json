@@ -1,0 +1,304 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "objets",
+  "episode": "humour-objets",
+  "id": "humour-objets",
+  "titre": "DANS MA VILLE, LES OBJETS PARLENT… ET LES MIENS, ILS ONT LA RAGE 😂",
+  "publication": {
+    "titre": "Dans ma ville, les objets parlent… et les miens, ils ont la rage 😂",
+    "bio": [
+      "Mon frigo m'a parlé, frérot. Il m'a dit : encore toi ?!",
+      "Et là, y'a tous mes objets qui m'attendent dans l'salon. J'suis morte."
+    ],
+    "question": "Et toi, il t'dirait quoi, ton frigo ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Frigo",
+      "#Maison",
+      "#Drole",
+      "#Wesh"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Encore toi ?! Ça fait six fois qu'tu m'ouvres !",
+      "gardee": true
+    },
+    {
+      "texte": "Mon canapé vient d'me demander d'me lever. Poliment."
+    },
+    {
+      "texte": "Ma chaussette cherche sa sœur. Et elle m'accuse."
+    },
+    {
+      "texte": "Ma brosse à cheveux m'a dit : j'suis pas un micro."
+    },
+    {
+      "texte": "Mes meubles ont fait une réunion. Sur moi."
+    }
+  ],
+  "twist": "Dans la ville, les objets se mettent à parler, et ceux de Nour (13 ans, héroïne) ont des choses à dire. Le frigo : « Encore toi ?! Y'a rien d'nouveau là-d'dans. Y'a un citron. » Le canapé ne sent plus ses ressorts. La chaussette cherche sa sœur, perdue dans la machine. La brosse n'est pas un micro. Le réveil voudrait dormir, lui aussi. Le soir, réunion au salon : douze ans qu'ils bossent, et jamais un merci. Alors Nour dit merci, à chacun, pour de vrai. Le frigo fond en larmes : « C'est rien… c'est l'dégivrage. » Il lui offre son dernier yaourt. Et le yaourt : « Pardon ?! » Aucune autorité, aucun groupe visé, aucune marque.",
+  "cloture": "Et toi, il t'dirait quoi, ton frigo ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "frigo",
+    "Merci",
+    "canapé",
+    "brosse",
+    "merci",
+    "yaourt",
+    "dégivrage",
+    "citron"
+  ],
+  "mots_rouges": [
+    "Encore",
+    "DEUX",
+    "DEBOUT",
+    "PAS",
+    "rage",
+    "Wesh",
+    "Pardon",
+    "réunion",
+    "jamais"
+  ],
+  "voix_persos": {
+    "nour": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.13,
+      "stabilite": 0.31,
+      "style": 0.62
+    },
+    "frigo": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.08,
+      "stabilite": 0.34,
+      "style": 0.62
+    },
+    "canape": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.02,
+      "stabilite": 0.42,
+      "style": 0.5
+    },
+    "chaussette": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.15,
+      "stabilite": 0.28,
+      "style": 0.7
+    },
+    "brosse": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.12,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "reveil": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.15,
+      "stabilite": 0.28,
+      "style": 0.7
+    },
+    "yaourt": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.15,
+      "stabilite": 0.34,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.08,
+  "scenes": [
+    {
+      "titre": "Encore toi",
+      "texte": "Encore toi ?! Ça fait six fois qu'tu m'ouvres !",
+      "repliques": [
+        {
+          "qui": "frigo",
+          "texte": "Encore toi ?! Ça fait six fois qu'tu m'ouvres !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Un citron",
+      "texte": "Wesh… mon frigo, il m'parle ?! Y'a rien d'nouveau, là-d'dans. Y'a un citron. Il t'aime pas.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Wesh… mon frigo, il m'parle ?!",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "frigo",
+          "texte": "Y'a rien d'nouveau, là-d'dans. Y'a un citron. Il t'aime pas.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "La rage",
+      "texte": "J'te jure, d'puis c'matin, dans ma ville, les objets, ils parlent. Et les miens… ils ont la rage.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "J'te jure, d'puis c'matin, dans ma ville, les objets, ils parlent. Et les miens… ils ont la rage.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le canapé",
+      "texte": "T'es assise sur moi depuis samedi. J'sens plus mes ressorts. Pardon, chef.",
+      "repliques": [
+        {
+          "qui": "canape",
+          "texte": "T'es assise sur moi depuis samedi. J'sens plus mes ressorts.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nour",
+          "texte": "Pardon, chef.",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La chaussette",
+      "texte": "Elle est où, ma sœur ? On était deux ! On était DEUX ! Dans la machine… J'suis désolée.",
+      "repliques": [
+        {
+          "qui": "chaussette",
+          "texte": "Elle est où, ma sœur ? On était deux ! On était DEUX !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "nour",
+          "texte": "Dans la machine… J'suis désolée.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La brosse",
+      "texte": "Et moi, j'suis PAS un micro.",
+      "repliques": [
+        {
+          "qui": "brosse",
+          "texte": "Et moi, j'suis PAS un micro.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le réveil",
+      "texte": "DEBOUT ! Cinq minutes… Et moi, j'dors quand ?!",
+      "repliques": [
+        {
+          "qui": "reveil",
+          "texte": "DEBOUT !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "nour",
+          "texte": "Cinq minutes…",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "reveil",
+          "texte": "Et moi, j'dors quand ?!",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "La réunion",
+      "texte": "Et c'soir, j'rentre. Ils ont fait une réunion. Dans l'salon. Sur moi. Assieds-toi. Pas sur lui.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Et c'soir, j'rentre. Ils ont fait une réunion. Dans l'salon. Sur moi.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "frigo",
+          "texte": "Assieds-toi. Pas sur lui.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Jamais merci",
+      "texte": "Douze ans qu'on bosse pour toi, ma grande. T'as jamais dit merci.",
+      "repliques": [
+        {
+          "qui": "frigo",
+          "texte": "Douze ans qu'on bosse pour toi, ma grande. T'as jamais dit merci.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Merci",
+      "texte": "Franchement… il avait raison. Merci, l'frigo. Merci, l'canapé. Merci, la brosse. T'étais un bon micro.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Franchement… il avait raison. Merci, l'frigo. Merci, l'canapé. Merci, la brosse. T'étais un bon micro.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le dégivrage",
+      "texte": "Attends… tu pleures ? Mais non. C'est l'dégivrage.",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Attends… tu pleures ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "frigo",
+          "texte": "Mais non. C'est l'dégivrage.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le yaourt",
+      "texte": "Allez. Prends l'dernier yaourt. Cadeau. Pardon ?!",
+      "repliques": [
+        {
+          "qui": "frigo",
+          "texte": "Allez. Prends l'dernier yaourt. Cadeau.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "yaourt",
+          "texte": "Pardon ?!",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, il t'dirait quoi, ton frigo ?",
+      "repliques": [
+        {
+          "qui": "nour",
+          "texte": "Et toi, il t'dirait quoi, ton frigo ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

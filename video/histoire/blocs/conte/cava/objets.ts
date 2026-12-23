@@ -38,9 +38,9 @@ export function gant(L: ListeO, M0: M4, s: number, o: { t?: number; pli?: number
   bx(L, [-s * 0.18, -0.42 - e * 0.4, 0.25], [0.16, 0.2, 0.15], c, "cuir", [0.35, 0, 0], M, undefined, F);
 }
 /** Main en tessons tenus par du scotch : la lumière passe entre les morceaux. `tombe` 0..1 : le bout d'un doigt lâche. */
-export function mainMorceaux(L: ListeO, M0: M4, s: number, peau: string, o: { lum?: number; pli?: number; sansBout?: boolean; T?: number; ouvre?: number } = {}): void {
+export function mainMorceaux(L: ListeO, M0: M4, s: number, peau: string, o: { lum?: number; pli?: number; sansBout?: boolean; T?: number; ouvre?: number; /** torsion du poignet */ tw?: number } = {}): void {
   const lum = (o.lum ?? 2.2) * (0.86 + 0.14 * Math.sin((o.T ?? 0) * 4.6)), pli = o.pli ?? 0.12, por = nuance(peau, 1.03);
-  const S2 = "#F4D08A", M = tr(M0, [0, 0, 0], [0, -0.5, 0]); // ruban beige clair ; le poignet tourne : on voit la main de face, doigts en éventail
+  const S2 = "#F4D08A", M = tr(M0, [0, 0, 0], [0, o.tw ?? -0.5, 0]); // ruban beige clair ; le poignet tourne : on voit la main de face, doigts en éventail
   morceaux(L, M, [0, -0.415, 0.005], [0.41, 0.24, 0.43], { c: por, n: [3, 2], jeu: 0.02, lum, g: 3, ouvre: o.ouvre });
   // pouce écarté, deux phalanges
   const P = tr(M, [-s * 0.04, -0.36, 0.225], [-0.95, 0, -s * 0.12]);

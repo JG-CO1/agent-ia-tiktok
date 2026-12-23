@@ -41,7 +41,7 @@ function calcul(d: Donnees) {
     // la porte : les lampes du ring s'éteignent, trois ans passent, la porte se ferme
     eteint: [m(74), m(75) + 0.05, m(76) + 0.02, m(77)], pages: [m(80), m(81), m(82)], ans: [m(83), m(85) + 0.2, m(89) + 0.35], bouge: m(103) + 0.1, ferme: m(107), claque: m(109) + 0.06,
     // Chicago
-    frappe: [m(110) + 0.12, m(112), m(113) + 0.05], change: m(126) + 0.12,
+    frappe: [m(110) + 0.12, m(112), m(113) + 0.05],
     // la Cour suprême
     leve: m(221), annule: m(230) - 0.02, fini: m(234), boxer: m(237), partout: m(238),
     // 1981

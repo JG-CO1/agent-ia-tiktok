@@ -1,0 +1,9 @@
+{
+ "lot": 40,
+ "regle": 25,
+ "videos": {
+  "mur-ballon": {"n": "94", "dossier": "video_A_mur", "fichier": "VIDEO_A_MUR_BALLON.mp4", "lettre": "A", "debutTitre": "Derrière ce mur", "rappel": "Règle n°26 de la ville demain sur la chaîne.", "motsMin": 180},
+  "regle-mer": {"n": "95", "dossier": "video_B_regle_25", "fichier": "VIDEO_B_REGLE_25.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°26 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 190, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°26."},
+  "humour-objets": {"n": "96", "dossier": "video_C_objets", "fichier": "VIDEO_C_OBJETS.mp4", "lettre": "C", "debutTitre": "Dans ma ville, les objets", "rappel": "", "motsMin": 140}
+ }
+}
