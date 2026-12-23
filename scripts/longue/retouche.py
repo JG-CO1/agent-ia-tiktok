@@ -13,8 +13,9 @@ def plages(ident):
     m = json.load(open(f"histoires/sorties/{ident}/cadrage.json"))
     out = []
     for l in m["lignes"]:
-        if l["plan"].endswith("+") or l["plan"] not in c:
-            continue
+        g = c.get(l["plan"])
+        if l["plan"].endswith("+") or not g or (g["k"] == 1 and not any(g[x] for x in "rchlt")):
+            continue  # pas de réglage, ou cadre d'origine gardé à la main : l'ancienne image est la bonne
         a, b = max(0, round(l["debut"] * 30) - 1), round(l["fin"] * 30) + 1
         if out and a - out[-1][1] < 45:
             out[-1][1] = b

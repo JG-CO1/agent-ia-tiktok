@@ -52,6 +52,9 @@ export function sonsLits(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
 
   // ---------------------------------------------------------------- 1 Il vole
   H("envol", 0, 0.42, { duck: 0.3 });
+  H("atterrit", 0, 0.26); // image 0 : il crève un paquet de neige
+  H("oreiller", 0.06, 0.3); // son oreiller s'arrache et passe au ras de l'objectif
+  H("neige-glisse", 0.12, 0.2);
   bat(0.5, q.panneau, 1.7, 0.3);
   H("pattes", 0.3, 0.2);
   H("whoosh", 0.42, 0.16); // la chaussette s'envole

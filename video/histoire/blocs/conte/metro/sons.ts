@@ -46,7 +46,7 @@ export function sonsMetro(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGe
   boucle("fete", 0.5, fenetres([[e.reveil + 0.9, q.cabine, 0.4], [q.question, fin, 0.42]], fin));
 
   // ---------------------------------------------------------------- 1 Deux bols se touchent à travers la vitre
-  J("passage", 0, 0.24, { duree: 1.0 }); J("tinte", e.tinte - 0.01, 0.42, { duck: 0.65 }); J("tissu", 0.75, 0.1); J("poignees", 1.0, 0.1);
+  J("passage", 0, 0.32, { duree: 1.0 }); J("poignees", 0, 0.16); J("tinte", e.tinte - 0.01, 0.42, { duck: 0.65 }); J("tissu", 0.75, 0.1); J("poignees", 1.0, 0.1);
   J("pfiou", e.file - 0.12, 0.38, { duck: 0.55 }); J("coeur-bas", e.seul + 0.1, 0.2); J("pose", q.nuit - 0.42, 0.22);
   // ---------------------------------------------------------------- 2 La nuit, la maison
   e.cle.forEach((x, k) => J(`cle-${1 + k}`, x - 0.36, 0.24 + 0.02 * k)); J("etincelle", e.cle[1] + 0.1, 0.24); J("etincelle", e.cle[2] + 0.06, 0.14);
@@ -55,7 +55,7 @@ export function sonsMetro(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGe
   J("whoosh", q.croise - 0.18, 0.12); J("pas-1", q.croise + 0.35, 0.15); J("pas-2", q.croise + 0.7, 0.15); J("pas-1", q.croise + 1.05, 0.15); J("pas-2", q.croise + 1.4, 0.14);
   J("porte-1", e.clac - 1.2, 0.2); J("porte-2", e.clac - 1.05, 0.2); J("clac", e.clac - 0.01, 0.42, { duck: 0.65 });
   // ---------------------------------------------------------------- 3 Le mot
-  J("papier", q.mot + 0.2, 0.16); J("tissu", q.mot + 0.6, 0.1); J("papier", e.aimant - 0.6, 0.18); J("aimant", e.aimant - 0.01, 0.42, { duck: 0.65 });
+  J("papier", q.mot + 0.2, 0.16); J("tissu", q.mot + 0.6, 0.1); J("papier", e.aimant - 0.6, 0.18); J("whoosh", e.aimant - 0.62, 0.12); J("aimant", e.aimant - 0.01, 0.42, { duck: 0.65 });
   J("clic", q.lit + 0.1, 0.3); J("coeur", e.arret + 0.15, 0.24); J("whoosh", e.visage - 0.1, 0.12); J("tissu", e.visage + 0.4, 0.12); J("coeur", e.visage + 0.6, 0.18);
   // ---------------------------------------------------------------- 4 La station qui n'existe pas
   J("pschitt", q.rame - 0.1, 0.16, { duree: 0.8 }); J("poignees", q.rame + 0.25, 0.18); J("secousse", q.rame + 0.95, 0.18);
@@ -67,7 +67,7 @@ export function sonsMetro(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGe
   // ---------------------------------------------------------------- 6 Tous les matins
   J("passage", q.matins - 0.1, 0.22, { duree: 1.7 }); J("motif", q.matins + 0.2, 0.28); J("tinte", q.duo - 0.42, 0.24);
   J("gorgee", q.duo + 0.55, 0.26); J("gorgee", q.cafe + 0.4, 0.26); J("pose", q.nappe - 0.2, 0.2);
-  J("nappe", e.nappe - 0.05, 0.36, { duck: 0.6 }); J("livre", e.posee + 0.02, 0.26); J("tissu", e.posee + 0.2, 0.1); J("plop", e.moust + 0.04, 0.32); J("gorgee", q.moustache + 0.1, 0.2); J("plop", e.moust + 0.5, 0.18);
+  J("nappe", e.nappe - 0.05, 0.36, { duck: 0.6 }); J("livre", e.posee + 0.02, 0.26); J("tissu", e.posee + 0.2, 0.1); J("plop", e.moust + 0.04, 0.32); J("whoosh", e.moust - 0.12, 0.1); J("gorgee", q.moustache + 0.1, 0.2); J("plop", e.moust + 0.5, 0.18);
   J("passage", q.wagon - 0.05, 0.18, { duree: 1.6 }); [0, 0.13, 0.26, 0.38].forEach((x, k) => J(`gobelet-${1 + (k % 3)}`, e.tous + x, 0.16)); J("hourra", e.hourra - 0.02, 0.4, { duck: 0.62 }); J("poignees", e.hourra + 0.3, 0.16); J("secousse", e.hourra + 0.05, 0.14);
   // ---------------------------------------------------------------- 7 Plus rien
   J("coeur-bas", q.lundi + 0.4, 0.2); J("noir", e.noir - 0.03, 0.4, { duck: 0.62 }); [0.12, 0.34, 0.5, 0.72, 0.95].forEach((x, k) => J(`gobelet-${1 + (k % 3)}`, e.baisse + 0.28 + x, 0.24 - 0.02 * k));

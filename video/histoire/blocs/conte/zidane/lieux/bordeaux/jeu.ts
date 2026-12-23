@@ -120,11 +120,11 @@ function gensPresse(d: Donnees, T: number): ActeurM[] {
     const fatigue = i === 0 ? k01(T, c(28) + 0.1, c(28) + 0.5) : 0;
     A.push(acteur(`cam${i}`, q, ry, E, { ...pose, ...(i === 2 && leve > 0.02 ? { bg: [mel(-0.6, -2.5, leve), 0.25, mel(-0.8, -2.0, leve)] as [number, number, number] } : {}) }, [reporter("#5A6A4A", "#3A2A20", "court", "#EBC09A", { acc: ["casquette"], c3: "#3A4A3A" }), reporter("#3E5A7A", "#8A5E34", "queue", "#F0C8A4", { tenue: "hoodie" }), reporter("#8A4A3A", "#17110F", "afro", "#8A5A3E", { tenue: "chemise" })][i], fatigue > 0.4 ? F("ferme", "triste", "o") : leve > 0.5 ? F("normal", "haut", "pince") : F("normal", "plat", "ferme"), { ouv: fatigue * 1.5 }));
   });
-  // la journaliste au carnet regarde sa montre ; le photographe soulève la nappe : personne dessous non plus
+  // la journaliste au carnet regarde sa montre ; le photographe soulève la nappe : personne dessous non plus ; puis il file chercher ailleurs
   const j: V3 = [-4.9, 0, 0.4], jr = 2.5, m = k01(T, c(21) + 0.35, c(21) + 0.8), bj = pose0(T, j, jr, E, 3, { tete: [mel(-0.1, 0.2, m), mel(0, 0.42, m), 0], bg: [mel(-0.5, -1.15, m), mel(0.05, -0.55, m), mel(-0.9, -1.5, m)], bd: [-0.45, 0.05, -1.3] });
   A.push(acteur("journaliste", j, jr, E * 0.96, bj, reporter("#C89A3A", "#2A1E18", "chignon", "#D8A070", { acc: ["lunettes", "montre"], bas: "#2A2E3A" }), F("normal", m > 0.5 ? "haut" : "plat", "pince"), { plus: (L, sq) => { const M = paume(sq, "d", [0, -0.04, 0.12], [0.5, 0, 0]); bx(L, [0, 0, 0], [0.42, 0.04, 0.56], "#F2EEE2", "papier", undefined, M, undefined, false); bx(L, [0, 0.03, -0.24], [0.42, 0.05, 0.08], "#C8323A", "lisse", undefined, M, undefined, false); } }));
   const ph: V3 = [3.35, 0, -0.75], pr = -2.2, bp: Pose = { ...debout(T), y: -0.27 * b, torse: 0.46 * b, tete: [-0.1, 0.35 * b, 0.25 * b], jg: [0], jd: [0], bg: [-0.5, 0.1, -0.6], bd: [-0.5, 0.1, -0.6] }, W = local(ph, pr), sp0 = squelette(ph, pr, bp, E), bp2: Pose = { ...bp, jg: jambeVers(sp0, "g", W(0.25, 0, 0.25 * b)), jd: jambeVers(sp0, "d", W(-0.25, 0.09 * b, -0.35 * b)), pg: 0, pd: 0.4 * b };
-  A.push(acteur("photographe", ph, pr, E, saisir(ph, pr, E, bp2, { d: [2.36, mel(1.3, 0.75, b), -1.36] }, k01(T, w(24), w(25))), reporter("#6A5A8A", "#6E4A2C", "boucles", "#F0C8A4", { tenue: "pull" }), F("grand", "haut", "o"), { ouv: 0.4, plus: (L, sq) => { const M = tr(sq.torse, [0, 0.35, 0.36]); bx(L, [0, 0, 0], [0.42, 0.28, 0.2], "#22242C", "lisse", undefined, M, undefined, false); cy(L, [0, 0, 0.16], [0.24, 0.2, 0.24], "#3A3E4A", "lisse", [PI / 2, 0, 0], M, undefined, false); } }));
+  if (T < c(28)) A.push(acteur("photographe", ph, pr, E, saisir(ph, pr, E, bp2, { d: [2.36, mel(1.3, 0.75, b), -1.36] }, k01(T, w(24), w(25))), reporter("#6A5A8A", "#6E4A2C", "boucles", "#F0C8A4", { tenue: "pull" }), F("grand", "haut", "pince"), { plus: (L, sq) => { const M = tr(sq.torse, [0, 0.35, 0.36]); bx(L, [0, 0, 0], [0.42, 0.28, 0.2], "#22242C", "lisse", undefined, M, undefined, false); cy(L, [0, 0, 0.16], [0.24, 0.2, 0.24], "#3A3E4A", "lisse", [PI / 2, 0, 0], M, undefined, false); } }));
   return A;
 }
 
@@ -392,6 +392,6 @@ export function gensBx(d: Donnees, T: number): ActeurM[] {
 }
 export function ballesBx(d: Donnees, T: number): Balle[] {
   const { c } = cles(d), un = (b: Balle | null) => (b ? [b] : []);
-  if (T < c(21)) return un(gens92(d, T).b); if (T < c(31)) return []; if (T < c(70)) return [jongleBalle(T, T < c(60) ? 0 : RYN, T < c(52) ? 1.05 : 0.6)]; if (T < c(141)) return un(balle94(d, T)); if (T < c(176)) return un(gensEuro(d, T).b); if (T >= c(186) && T < c(192)) return balles3(d, T); return [];
+  if (T < c(21)) return un(gens92(d, T).b); if (T < c(31)) return []; if (T < c(70)) return [jongleBalle(T, T < c(60) ? 0 : RYN, T < c(52) || T >= c(60) ? 1.05 : 0.8)]; if (T < c(141)) return un(balle94(d, T)); if (T < c(176)) return un(gensEuro(d, T).b); if (T >= c(186) && T < c(192)) return balles3(d, T); return [];
 }
 void acteur; void plante; void alea; void lisse;

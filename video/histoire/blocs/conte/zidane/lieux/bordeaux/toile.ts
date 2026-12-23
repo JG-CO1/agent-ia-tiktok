@@ -34,7 +34,7 @@ export const texGradin = (q: Public, n: number, r: number, pose: 0 | 1 | 2, g = 
 /** Tableau d'affichage : les deux noms et le tiret ; les chiffres sont des volets à part (`texChiffre`). */
 export const texNoms = (a: string, b: string): THREE.CanvasTexture => texture(`bx-noms|${a}|${b}`, 1024, 384, (c) => {
   c.fillStyle = "#12203A"; c.fillRect(0, 0, 1024, 384); c.strokeStyle = "#E8E4D4"; c.lineWidth = 12; rr(c, 14, 14, 996, 356, 18); c.stroke();
-  ecrire(c, a, 262, 84, 430, 92, "#FFFFFF"); ecrire(c, b, 762, 84, 430, 92, "#FFFFFF"); ecrire(c, "-", 512, 236, 90, 170, "#FFD84A");
+  ecrire(c, a, 236, 84, 372, 84, "#FFFFFF"); ecrire(c, b, 792, 84, 372, 84, "#FFFFFF"); ecrire(c, "-", 512, 236, 90, 170, "#FFD84A");
   c.fillStyle = "#0A1426"; rr(c, 152, 138, 220, 218, 14); c.fill(); rr(c, 652, 138, 220, 218, 14); c.fill();
 });
 export const texChiffre = (n: number): THREE.CanvasTexture => texture(`bx-chif|${n}`, 256, 256, (c) => { c.fillStyle = "#0A1426"; c.fillRect(0, 0, 256, 256); ecrire(c, String(n), 128, 140, 230, 250, "#FFD84A"); c.fillStyle = "rgba(0,0,0,0.35)"; c.fillRect(0, 125, 256, 6); });
