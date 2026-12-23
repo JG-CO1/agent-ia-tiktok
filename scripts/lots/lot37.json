@@ -9,7 +9,31 @@
    "lettre": "A",
    "debutTitre": "Tous les soirs",
    "rappel": "Règle n°23 de la ville demain sur la chaîne.",
-   "motsMin": 188
+   "motsMin": 188,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "dans le miroir, un gros chat roux debout noue sa cravate ; derrière lui, Jade passe la tête par la porte, bouche ouverte",
+      "mouvement": "le miroir, bousculé, bascule et se remet droit ; les pattes tirent sur la cravate ; Jade surgit",
+      "son": "tissu tiré à 0,0 s, grelots, nœud qui se serre",
+      "bandeau": "MON CHAT, SA CRAVATE"
+     },
+     {
+      "image": "un chat en cravate appuie sur le bouton du feu rouge, la nuit",
+      "mouvement": "la patte se lève, le bouton s'enfonce, les voitures pilent",
+      "son": "clic du bouton, freins",
+      "bandeau": "IL ATTEND AU FEU"
+     },
+     {
+      "image": "une patte rousse avance un pion face à un vieux monsieur",
+      "mouvement": "la caméra recule et découvre le chat assis à table",
+      "son": "pion posé sur le bois",
+      "bandeau": "QUI JOUE ?"
+     }
+    ],
+    "pourquoi": "la première image montre à la fois l'impossible et quelqu'un qui n'y croit pas ; elle se comprend sans le son. Les deux autres dévoilaient la suite de l'histoire."
+   }
   },
   "regle-fenetre": {
    "n": "86",
@@ -19,7 +43,31 @@
    "debutTitre": "Dans ma ville, il est interdit de",
    "rappel": "Règle n°23 demain : abonne-toi pour devenir habitant de la ville.",
    "motsMin": 210,
-   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°23."
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°23.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un œil de pierre géant remplit la fenêtre derrière un garçon en pyjama",
+      "mouvement": "l'œil finit de glisser dans la fenêtre et se pose sur lui, la caméra avance, Nino se retourne",
+      "son": "pierre qui frotte à 0,0 s, souffle, sursaut",
+      "bandeau": "ELLE ME REGARDE"
+     },
+     {
+      "image": "un pied de pierre se pose au milieu de la rue enneigée",
+      "mouvement": "la neige saute, les guirlandes tremblent",
+      "son": "grand boum",
+      "bandeau": "ELLE MARCHE"
+     },
+     {
+      "image": "Nino assis dans une trace de pas grande comme une baignoire",
+      "mouvement": "la caméra monte et découvre la forme du pied",
+      "son": "vent, neige qui craque",
+      "bandeau": "QUI EST PASSÉ ?"
+     }
+    ],
+    "pourquoi": "l'œil est la question la plus forte (à qui est-il ?) et la réponse n'arrive qu'au plan du visage, vingt secondes plus tard."
+   }
   },
   "humour-garantie": {
    "n": "87",
@@ -28,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "Ma mère m'a ramené",
    "rappel": "",
-   "motsMin": 155
+   "motsMin": 155,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un ado assis sur le comptoir, un nœud cadeau sur la tête, scanné comme un article",
+      "mouvement": "bip rouge sur le front, la caméra recule d'un coup et découvre la vendeuse, puis la mère et son ticket",
+      "son": "bip de caisse à 0,0 s, ticket, bulle de chewing-gum",
+      "bandeau": "celui de la vidéo"
+     },
+     {
+      "image": "un ado dans une boîte à fenêtre, au rayon des promos",
+      "mouvement": "il tape à la vitre, une cliente approche sa loupe",
+      "son": "coups sur le plastique",
+      "bandeau": "MOINS 70 %"
+     },
+     {
+      "image": "un ado mord le gant d'une vendeuse blasée",
+      "mouvement": "la main recule, le gant s'étire",
+      "son": "grognement, claquement",
+      "bandeau": "IL MORD"
+     }
+    ],
+    "pourquoi": "le scanner sur le front raconte le gag en une seconde, sans texte ; le mouvement de recul ajoute un deuxième gag (la mère tend le ticket)."
+   }
   }
  }
 }

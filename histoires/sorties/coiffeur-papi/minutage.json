@@ -383,7 +383,8 @@
       "texte": "frère…",
       "debut": 21.60333333333333,
       "fin": 22.44142857142857,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "la",

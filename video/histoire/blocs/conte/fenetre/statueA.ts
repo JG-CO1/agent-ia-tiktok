@@ -75,7 +75,7 @@ export function statueA(d: Donnees, T: number): PoseS | null {
   switch (s) {
     case "oeil": case "pupille": {
       const k = k01(T, 0.12, e.trouve), nino: V3 = [-0.6, 2.42, 1.7];
-      return oeilFenetre(T, FEN_CH, s === "oeil" ? nino : v(nino, [0.4, 2.8, 4.2], k01(T, e.c.pupille + 0.5, e.c.pupille + 0.85)), { regard: [0.34 * (1 - k), -0.2 * (1 - k)], grand: 0.45 + 0.4 * k01(T, e.c.pupille + 0.2, e.c.pupille + 0.5), paup: 0.04 + 0.75 * cligne(T, e.c.pupille + 1.15, 0.45), z: -1.5 + 0.12 * k01(T, 0, 3) });
+      return oeilFenetre(T, FEN_CH, s === "oeil" ? nino : v(nino, [0.4, 2.8, 4.2], k01(T, e.c.pupille + 0.5, e.c.pupille + 0.85)), { regard: [0.34 * (1 - k), -0.2 * (1 - k)], grand: 0.45 + 0.4 * k01(T, e.c.pupille + 0.2, e.c.pupille + 0.5), paup: 0.04 + 0.75 * cligne(T, e.c.pupille + 1.15, 0.45), z: -1.5 + 0.12 * k01(T, 0, 3), flotte: [0.95 * (1 - k01(T, -0.12, 0.55)), -0.55 * (1 - k01(T, -0.12, 0.55)), 0] }); // image 0 : l'œil est déjà là, il finit de glisser dans la fenêtre
     }
     case "leve": { const k = k01(T, e.ombre, e.ombre + 0.9); return oeilFenetre(T, FEN_CH, [-0.5, 2.1, 1.7], { flotte: [1.6 * (1 - k), -1.9 * (1 - k), 0], grand: 0.35 }); }
     case "elle": {

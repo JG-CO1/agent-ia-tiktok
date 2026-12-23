@@ -102,8 +102,8 @@ function roles(d: Donnees, T: number): ActeurM[] {
   switch (pl) {
     case "miroir": {
       // la tête qui dépasse de la porte du salon, bouche ouverte
-      const p: V3 = [-0.92, 0, 5.12], ry = PI - 0.18, k = k01(T, e.serre - 0.1, e.serre + 0.12);
-      const ps = saisir(p, ry, EJ, flechit(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.14 + 0.03 * k, roulis: 0.0, tete: [0.02 * Math.sin(T * 3), 0.0 - 0.06 * k, 0.12] }), 0.17), { d: [-0.56, 1.3, 4.92] });
+      const p: V3 = [-0.92, 0, 5.12], ry = PI - 0.18, k = k01(T, e.serre - 0.1, e.serre + 0.12), sort = 1 - k01(T, 0.02, 0.42); // elle passe la tête par la porte dès l'image 0
+      const ps = saisir(p, ry, EJ, flechit(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.14 + 0.03 * k + 0.1 * sort, roulis: -0.2 * sort, tete: [0.02 * Math.sin(T * 3), 0.0 - 0.06 * k, 0.12] }), 0.17), { d: [-0.56, 1.3, 4.92] });
       return [jade(p, ry, ps, F("grand", "haut", "o", [0.1, 0.2]), T, { dedans: true, ouv: 2, non: true, etat: { saisit: ["porte"] } })];
     }
     case "sort": {

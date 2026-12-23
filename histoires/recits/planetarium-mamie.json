@@ -99,11 +99,11 @@
     },
     {
       "titre": "Trois mille",
-      "texte": "J'te jure. Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
+      "texte": "Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "J'te jure. Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
+          "texte": "Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
           "pause_avant": 0.4
         }
       ]

@@ -281,13 +281,15 @@
       "texte": "j'te",
       "debut": 16.393809523809523,
       "fin": 16.584285714285716,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "jure",
       "debut": 16.736666666666668,
       "fin": 17.117619047619048,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "!",

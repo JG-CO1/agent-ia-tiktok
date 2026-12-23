@@ -41,13 +41,15 @@
       "texte": "J'te",
       "debut": 2.8509523809523807,
       "fin": 3.0795238095238098,
-      "scene": 1
+      "scene": 1,
+      "muet": true
     },
     {
       "texte": "jure.",
       "debut": 3.2319047619047616,
       "fin": 3.765238095238095,
-      "scene": 1
+      "scene": 1,
+      "muet": true
     },
     {
       "texte": "Elle",

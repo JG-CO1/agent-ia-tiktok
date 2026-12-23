@@ -26,6 +26,9 @@ else: # depuis le lot 35 : tout vient des données réelles (récit, minutage, b
         "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma », monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant."],
         "scenes": [{"son": ", ".join(q) + "." if q else "musique et ambiance de la scène d'avant.", "transition": "coupe franche."} for q in son["scenes"]]}
 L = [f"# Découpage scène par scène — « {r['publication']['titre']} » ({NOTES['lettre']})", ""] + NOTES["entete"] + [""]
+ouv = next((l["videos"][id_].get("ouvertures") for l in (json.load(open(g)) for g in glob.glob("scripts/lots/lot*.json")) if id_ in l["videos"]), None)
+if ouv: # trois idées pour les 3 premières secondes (correction de Gabriel du 23 décembre 2026)
+    L += ["## L'ouverture : trois idées pour les 3 premières secondes", "", "| Idée | Image | Mouvement | Son | Bandeau |", "|---|---|---|---|---|"] + [f"| {i + 1}{' (gardée)' if i == ouv['gardee'] - 1 else ''} | {o['image']} | {o['mouvement']} | {o['son']} | {o['bandeau']} |" for i, o in enumerate(ouv["idees"])] + ["", f"**Pourquoi ce choix** : {ouv['pourquoi']}", ""]
 k = 0
 for i, s in enumerate(r["scenes"]):
     sc = m["scenes"][i]

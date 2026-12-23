@@ -59,13 +59,15 @@
       "texte": "Wesh",
       "debut": 3.481111111111111,
       "fin": 3.9255555555555555,
-      "scene": 1
+      "scene": 1,
+      "muet": true
     },
     {
       "texte": "!",
       "debut": 4.147777777777778,
       "fin": 4.197777777777778,
-      "scene": 1
+      "scene": 1,
+      "muet": true
     },
     {
       "texte": "C'est",
@@ -179,7 +181,8 @@
       "texte": "frérot…",
       "debut": 9.459814814814813,
       "fin": 10.397777777777778,
-      "scene": 1
+      "scene": 1,
+      "muet": true
     },
     {
       "texte": "j'suis",
@@ -605,13 +608,15 @@
       "texte": "le",
       "debut": 38.04592592592592,
       "fin": 38.12,
-      "scene": 5
+      "scene": 5,
+      "muet": true
     },
     {
       "texte": "sang,",
       "debut": 38.194074074074074,
       "fin": 38.71259259259259,
-      "scene": 5
+      "scene": 5,
+      "muet": true
     },
     {
       "texte": "j'avais",

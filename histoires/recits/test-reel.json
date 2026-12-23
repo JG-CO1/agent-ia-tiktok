@@ -122,11 +122,11 @@
     },
     {
       "titre": "La rue",
-      "texte": "Toute la rue s'est r'tournée. Nan nan nan, t'es ÉNORME, j'te jure !",
+      "texte": "Toute la rue s'est r'tournée. Nan nan nan, t'es ÉNORME !",
       "repliques": [
         {
           "qui": "lina",
-          "texte": "Toute la rue s'est r'tournée. Nan nan nan, t'es ÉNORME, j'te jure !",
+          "texte": "Toute la rue s'est r'tournée. Nan nan nan, t'es ÉNORME !",
           "pause_avant": 0.4
         }
       ]

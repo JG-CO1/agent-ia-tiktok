@@ -48,7 +48,7 @@ const MIROIR = { pos: [0.12, 1.85, 6.5] as V3, fov: 45 };
 const PL: Record<Plan, [string, Fn]> = {
   // ---------------------------------------------------------------- 1 L'œil
   oeil: ["IMAGE 0 — « J'ai regardé par la fenêtre » (accroche) : la fenêtre de la chambre est remplie par un ŒIL DE PIERRE géant ; il cherche, puis se pose sur Nino, minuscule, son téléphone à la main", (c) => {
-    const k = lisse(c.p); return vue("bleu", [0.0, 1.85, 5.55 - 0.3 * k], [-0.2, FEN_CH, 0], MIROIR.fov, 0.3, { ouverture: 0.0003, flou: 0.0028 }, { texte: horsGrille(c.T) ? 0 : c.T < 1.38 ? 1 : Math.max(0, 1 - (c.T - 1.38) / 0.1) });
+    const k = lisse(c.p), a = 1 - lisse(c.T / 0.6); return vue("bleu", add([0.55 * a, 1.85 + 0.12 * a, 5.55 + 0.75 * a - 0.3 * k], secoue(c.T, 0, 0.05, 0.25)), [-0.2 + 0.1 * a, FEN_CH, 0], MIROIR.fov, 0.3, { ouverture: 0.0003, flou: 0.0028 }, { texte: horsGrille(c.T) ? 0 : c.T < 1.38 ? 1 : Math.max(0, 1 - (c.T - 1.38) / 0.1) });
   }],
   pupille: ["« Et y'avait un œil » (gros plan) : la pupille se resserre, la paupière de pierre cligne, Nino n'ose plus bouger", (c) => { const k = lisse(c.p); return vue("bleu", mv([0.7, 2.9, 3.9], [0.55, 3.0, 3.4], k), mv([0.12, 3.14, 0], [0.14, 3.2, 0], k), 40, 0.44, { ouverture: 0.0006, flou: 0.004 }, { foyer: [0.05, 3.3, -0.6] }); }],
   // ---------------------------------------------------------------- 2 La règle

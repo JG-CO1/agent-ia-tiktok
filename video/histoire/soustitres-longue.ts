@@ -45,6 +45,7 @@ function enLignes(mots: MotSt[]): MotSt[][] {
 }
 
 export function construirePhrases(mots: Mot[], cles?: string[]): Phrase[] {
+  mots = mots.filter((m) => !m.muet); // mots retirés de la voix (scripts/lots/muet.py)
   const estClePerso = cles ? new Set(cles.map(norm)) : null;
   const out: Phrase[] = [];
   let cur: MotSt[] = [];
@@ -78,6 +79,7 @@ export function construirePhrases(mots: Mot[], cles?: string[]): Phrase[] {
  * à chaque changement de scène, à chaque silence, et ne dépasse jamais `carMax` caractères. Un mot clé reste seul pour prendre toute la place.
  */
 export function construireGroupes(mots: Mot[], cles?: string[], carMax = 15): Phrase[] {
+  mots = mots.filter((m) => !m.muet); // mots retirés de la voix (scripts/lots/muet.py)
   const estClePerso = cles ? new Set(cles.map(norm)) : null;
   // 1) ponctuation isolée et guillemets rattachés à leur mot
   type M = MotSt & { scene: number };

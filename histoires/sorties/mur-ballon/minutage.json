@@ -1067,13 +1067,15 @@
       "texte": "C'est",
       "debut": 74.0604761904762,
       "fin": 74.28904761904762,
-      "scene": 10
+      "scene": 10,
+      "muet": true
     },
     {
       "texte": "chaud.",
       "debut": 74.3652380952381,
       "fin": 74.89857142857143,
-      "scene": 10
+      "scene": 10,
+      "muet": true
     },
     {
       "texte": "Et",

@@ -3,7 +3,7 @@ Maximum : 4 en humour (jamais deux dans une phrase, jamais le même mot plus de 
 import json, re, sys
 from collections import Counter
 
-MOTS = r"frérots?|wesh|le sang|chef|gros(?=\s*[,.!?…])|(?:^|, |! )gros\b|mecs?|j'te jure|je te jure|c'est chaud|t'es sérieu(?:x|se)|genre(?=[,…])|grave(?=\s*[,.!?…])|la vie d'ma mère|wallah|ouf|kiffer?|relou|chelou|cramé|boloss|daron(?:ne)?s?|frangin(?:e)?|(?:^|, )frère(?=\s*[,.!?…])"
+MOTS = r"frérots?|wesh|le sang|chef|(?<!plus )gros(?=\s*[,.!?…])|(?:^|, |! )gros\b|mecs?|j'te jure|je te jure|c'est chaud|t'es sérieu(?:x|se)|genre(?=[,…])|(?<!très )(?<!super )(?<!c'est )(?<!plus )grave(?=\s*[,.!?…])|la vie d'ma mère|wallah|ouf|kiffer?|relou|chelou|cramé|boloss|daron(?:ne)?s?|frangin(?:e)?|(?:^|, )frère(?=\s*[,.!?…])"
 
 
 def compter(ident):

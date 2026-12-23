@@ -203,7 +203,7 @@
     },
     {
       "titre": "Plus de mur",
-      "texte": "Maintenant, y'a plus d'mur. Allez, tire ! Même mon chat, il tire plus fort ! Elle arrête tout. C'est chaud.",
+      "texte": "Maintenant, y'a plus d'mur. Allez, tire ! Même mon chat, il tire plus fort ! Elle arrête tout.",
       "repliques": [
         {
           "qui": "adam",
@@ -217,7 +217,7 @@
         },
         {
           "qui": "adam",
-          "texte": "Elle arrête tout. C'est chaud.",
+          "texte": "Elle arrête tout.",
           "pause_avant": 0.35
         }
       ]

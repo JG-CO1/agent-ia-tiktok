@@ -3,7 +3,7 @@
  * avec la vraie voix, chaque plan démarre exactement quand son mot-repère est prononcé.
  * Module sans dépendance (utilisable par le rendu et par les scripts de contrôle).
  */
-export type Mot = { texte: string; debut: number; fin: number; scene: number };
+export type Mot = { texte: string; debut: number; fin: number; scene: number; /** mot retiré de la voix après coup (scripts/lots/muet.py) : repère gardé, jamais affiché */ muet?: boolean };
 export type Minutage = { duree: number; mots: Mot[]; scenes: Array<{ debut: number; fin: number }>; voix: string | null; musique?: string | null; /** durée minimale de la vidéo (61,5 s par défaut ; 0 pour un format court) */ dureeMin?: number };
 export type RecitBlocs = { id: string; titre: string; scenes: Array<{ texte: string }>; cloture: string; format?: string; mise_en_scene?: string; episode?: string; /** Bouton like animé (désactivé par défaut) : true, ou { t?, duree? } — voir video/histoire/BoutonLike.tsx */ bouton_like?: boolean | { t?: number; duree?: number }; /** Ordonnée (px, canevas 1080×1920) du centre des sous-titres ; défaut 1018 (≈ 53 %). */ sous_titres_y?: number; /** Animation S'ABONNER / cloche / J'AIME calée sur la phrase parlée « Abonne-toi… demain » (voir AppelAbonne.tsx). */ appel_abonne?: boolean; /** Mots mis en évidence dans les sous-titres (comparés sans accents ni ponctuation) : jaune / rouge, légèrement plus gros au moment où ils apparaissent. */ mots_jaunes?: string[]; mots_rouges?: string[]; /** « cinema » : vraies lumières, ombres, occlusion ambiante, bloom, profondeur de champ, étalonnage (voir cinema.tsx) ; `cinema` = réglages d'image par défaut du récit. */ rendu?: "cinema"; cinema?: Record<string, unknown> };
 
@@ -61,6 +61,7 @@ export type MotAffiche = { texte: string; debut: number; fin: number };
 export function motsAffiches(mots: Mot[]): MotAffiche[] {
   const out: MotAffiche[] = [];
   for (const m of mots) {
+    if (m.muet) continue;
     const brut = m.texte.replace(/[«»"“”]/g, "").trim();
     if (!brut) continue;
     if (/^[?!:;.,…]+$/.test(brut)) {

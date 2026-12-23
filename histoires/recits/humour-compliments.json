@@ -122,16 +122,16 @@
     },
     {
       "titre": "Faux billet",
-      "texte": "Wesh ! C'est un FAUX, ça ! Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi, frérot… j'suis nulle.",
+      "texte": "C'est un FAUX, ça ! Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi… j'suis nulle.",
       "repliques": [
         {
           "qui": "boulanger",
-          "texte": "Wesh ! C'est un FAUX, ça !",
+          "texte": "C'est un FAUX, ça !",
           "pause_avant": 0.25
         },
         {
           "qui": "lina",
-          "texte": "Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi, frérot… j'suis nulle.",
+          "texte": "Dans ma ville, y'a pas d'argent. On paye tout en compliments. Et moi… j'suis nulle.",
           "pause_avant": 0.35
         }
       ]
@@ -196,11 +196,11 @@
     },
     {
       "titre": "Le loyer",
-      "texte": "Et moi, le sang, j'avais l'loyer à payer. J't'écoute. Vous avez… deux oreilles. Bien symétriques. T'as jusqu'à demain.",
+      "texte": "Et moi, j'avais l'loyer à payer. J't'écoute. Vous avez… deux oreilles. Bien symétriques. T'as jusqu'à demain.",
       "repliques": [
         {
           "qui": "lina",
-          "texte": "Et moi, le sang, j'avais l'loyer à payer.",
+          "texte": "Et moi, j'avais l'loyer à payer.",
           "pause_avant": 0.4
         },
         {

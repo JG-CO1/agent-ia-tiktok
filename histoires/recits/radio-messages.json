@@ -142,11 +142,11 @@
     },
     {
       "titre": "Les étagères",
-      "texte": "Dedans, frère… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque. Tout c'que les gens écrivent, et qu'ils effacent, ça arrive ici. Faut bien qu'quelqu'un l'lise.",
+      "texte": "Dedans… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque. Tout c'que les gens écrivent, et qu'ils effacent, ça arrive ici. Faut bien qu'quelqu'un l'lise.",
       "repliques": [
         {
           "qui": "ilyes",
-          "texte": "Dedans, frère… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque.",
+          "texte": "Dedans… y'avait des boîtes jusqu'au plafond. Et une dame, avec un casque.",
           "pause_avant": 0.5
         },
         {

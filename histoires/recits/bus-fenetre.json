@@ -165,11 +165,11 @@
     },
     {
       "titre": "Couru",
-      "texte": "Frère. J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
+      "texte": "J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
       "repliques": [
         {
           "qui": "ilyan",
-          "texte": "Frère. J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
+          "texte": "J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
           "pause_avant": 0.9
         }
       ]

@@ -4,6 +4,18 @@ Les remarques (corrections, limites acceptées) viennent de scripts/lots/lot<N>.
 import json, sys
 from pathlib import Path
 from fluidite import phrase as phrase_fluidite
+from ouverture import phrase as phrase_ouverture
+
+
+def phrase_cadrage(c):
+    larges = c["avec_personnage"] - c["gros_plans"] - c["coupes"]
+    t = f"{c['entiers']} plans sur {c['avec_personnage']} avec les personnages entiers ({round(100 * c['entiers'] / max(1, c['avec_personnage']))} %, il en faut 67) ; {larges} plans larges ou moyens, {c['coupes']} plans resserrés, {c['gros_plans']} gros plans ; {c['graves']} alerte grave"
+    return t + ("" if not c["fautifs"] else " ; à noter : " + ", ".join(f"{l['plan']} à {str(l['debut']).replace('.', ',')} s ({' ; '.join(l['quoi'])})" for l in c["fautifs"]))
+
+
+def phrase_familier(f):
+    return f"familier : {f['n']} / {f['max']}" + (f" ({', '.join(f['mots'])})" if f["mots"] else "")
+
 
 lot, date = sys.argv[1], sys.argv[2]
 L = json.load(open(f"scripts/lots/lot{lot}.json"))
@@ -27,6 +39,7 @@ for i, c in L["videos"].items():
          f"| Images-flash | {rien(R['images_flash'], 'aucune')} |",
          *([f"| Fluidité | {phrase_fluidite(R['fluidite'])} |"] if R.get("fluidite") else []),
          f"| Physique 3D | {R['physique'].strip()} |",
+         *([f"| Personnages entiers dans le cadre | {phrase_cadrage(R['cadrage'])} |", f"| Ouverture | {phrase_ouverture(R['ouverture'])} |", f"| Langage | {phrase_familier(R['familier'])} |"] if R.get("cadrage") else []),
          "| Revue visuelle | 24 images réparties et une image de chaque plan, regardées |", ""]
     if rem.get("corrections"): T += ["**Corrections faites avant la livraison.**", ""] + [f"- {q}" for q in rem["corrections"]] + [""]
     if rem.get("limites"): T += ["**Défauts mineurs acceptés.**", ""] + [f"- {q}" for q in rem["limites"]] + [""]

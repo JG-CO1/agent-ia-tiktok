@@ -5,7 +5,9 @@ import json, math, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 from flashs import coupes as coupes_prevues, flashs, lire
+from familier import compter as compter_familier
 from fluidite import mesurer as mesurer_fluidite
+from ouverture import mesurer as mesurer_ouverture
 
 lot, id_ = sys.argv[1], sys.argv[2]
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
@@ -50,6 +52,14 @@ g = run("npx", "tsx", "scripts/controle-physique.ts", id_)
 R["physique"] = next((l for l in g.stdout.splitlines() if "grave(s)" in l), "détecteur muet : " + g.stderr[-200:])
 R["physique_ok"] = g.returncode == 0
 
+# Personnages entiers, ouverture, langage (corrections de Gabriel du 23 décembre 2026)
+run("npx", "tsx", "scripts/controle-cadrage.ts", id_)
+C = json.load(open(f"histoires/sorties/{id_}/cadrage.json"))
+R["cadrage"] = {**{k: C[k] for k in ("plans", "avec_personnage", "entiers", "coupes", "gros_plans", "graves", "moyennes", "legeres", "objectif_atteint")},
+                "fautifs": [{k: l[k] for k in ("plan", "debut", "gravite", "quoi")} for l in C["lignes"] if l["gravite"] in ("grave", "moyen")]}
+R["ouverture"] = mesurer_ouverture(F, id_, str(D / f"{id_}-ouverture.jpg"))
+R["familier"] = compter_familier(id_)
+
 def planche(ts, nom, col):
     im = [int(round(t * 30)) for t in ts]
     run("ffmpeg", "-v", "error", "-y", "-i", F, "-vf", "select='" + "+".join(f"eq(n,{k})" for k in im) + f"',scale=270:-2,tile={col}x{math.ceil(len(im) / col)}:padding=4", "-frames:v", "1", "-fps_mode", "passthrough", "-q:v", "3", str(D / nom))
@@ -59,5 +69,6 @@ R["planches"] = [planche([0.2 + k * (d - 0.5) / 23 for k in range(24)], f"{id_}-
 R["planches"] += [planche([q[1] + q[2] * 0.75 for q in plans[k:k + 24]], f"{id_}-plans-{k // 24 + 1}.jpg", 8) for k in range(0, len(plans), 24)]
 print(json.dumps(R, ensure_ascii=False, indent=1))
 json.dump(R, open(f"histoires/sorties/{id_}/controles.json", "w"), ensure_ascii=False, indent=1)  # repris par fiches.py
-if int(lot) >= 35 and not R["physique_ok"]:
-    sys.exit("CONTRÔLE REFUSÉ : alerte physique grave")
+refus = (["alerte physique grave"] if int(lot) >= 35 and not R["physique_ok"] else []) + (["cadrage : " + str(R["cadrage"]["graves"]) + " alerte(s) grave(s), " + str(R["cadrage"]["entiers"]) + " plans entiers sur " + str(R["cadrage"]["avec_personnage"])] if int(lot) >= 37 and not R["cadrage"]["objectif_atteint"] else [])
+if refus:
+    sys.exit("CONTRÔLE REFUSÉ : " + " ; ".join(refus))

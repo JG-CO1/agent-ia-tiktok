@@ -21,7 +21,7 @@ export function teteA(c: { data: unknown; T: number }, id: string, dy = 0): V3 {
 
 export const PLANS_GARANTIE: PlanGen[] = [
   // 1. À RENDRE
-  P("s1p1", "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket", 0, 0, (c) => v(m3([0.1, 3.36, 3.62], [-0.16, 2.78, 6.4], lisse(c.p)), m3([0.02, 2.86, 0.3], [-0.19, 2.68, 0.3], lisse(c.p)), mel(55, 50, lisse(c.p)), 0.5, mel(0.55, 0.43, lisse(c.p)), { flou: 0.25, texte: 1 - k01(c.T, 1.32, 1.5) })),
+  P("s1p1", "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket", 0, 0, (c) => { const k = 0.82 * lisse(c.T / 0.85) + 0.18 * lisse(c.p); return v(m3([0.1, 3.36, 3.62], [-0.16, 2.78, 6.4], k), m3([0.02, 2.86, 0.3], [-0.19, 2.68, 0.3], k), mel(55, 50, k), 0.5, mel(0.55, 0.43, k), { flou: 0.25, texte: 1 - k01(c.T, 1.32, 1.5) }); }),
   P("s1p2", "« …d'me rendre au magasin » : bip en plein front", 0, 6, (c) => v(m3([0.3, 2.78, 3.0], [0.18, 2.78, 2.7], lisse(c.p)), [-0.02, 2.74, 0.35], 46, 0.5, 0.42, { flou: 0.85 })),
   // 2. ÉCHANGE OU REMBOURSEMENT
   P("s2p1", "la vendeuse, blasée, éclate sa bulle : « C'est pour un échange ? »", 1, 0, (c) => v(m3([-0.35, 2.42, 4.55], [-0.45, 2.4, 4.15], lisse(c.p)), [-1.2, 2.26, 1.0], 46, 0.56, 0.42, { flou: 0.6 })),

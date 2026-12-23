@@ -30,7 +30,8 @@ const tact = (c: { data: unknown; T: number }, id: string): V3 => { const a = ac
 
 export const PLANS_CRAVATE: PlanGen[] = [
   // 0 — l'objectif EST le miroir : le chat, debout, serre son nœud ; derrière lui, la tête de Jade
-  P("miroir", "Le chat noue sa cravate au miroir", 0, 0, (c) => { const k = lisse(c.p); return v(plus([mel(-0.02, 0.0, k), 1.45, mel(0.06, 0.2, k)], secousse(c.T, 0.003)), [0, 1.1, 2.3], mel(47, 48, k), MAISON, { sx: 0.43, sy: 0.475, flou: 0.0022, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18) }); }),
+  P("miroir", "Le chat noue sa cravate au miroir", 0, 0, (c) => { // dès l'image 0 : le miroir, bousculé d'un coup de patte, bascule et se remet droit pendant que la caméra recule ; puis elle revient lentement sur le nœud
+    const k = lisse(c.p), z = lisse(c.T / 0.6), b = Math.exp(-c.T / 0.2) * Math.cos(c.T * 10); return v(plus([mel(-0.02, 0.0, k) + 0.04 * b, 1.45 - 0.16 * b, mel(0.5, 0.0, z) + 0.26 * lisse((c.T - 0.7) / 1.5)], secousse(c.T, 0.003)), [-0.1 * b, 1.1 + 0.26 * b, 2.3], mel(47, 48, k), MAISON, { sx: 0.43, sy: 0.475, flou: 0.0022, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18) }); }),
   // 1 — il sort, la queue en l'air
   P("sort", "Et il sort", 0, 8, (c) => { const h = tch(c); return v([mel(-1.05, -0.8, lisse(c.p)), mel(0.62, 0.7, lisse(c.p)), mel(4.2, 4.85, lisse(c.p))], [mel(0.14, 0.32, lisse(c.p)), 1.15, h[2] - 0.4], 50, MAISON, { sy: 0.42, flou: 0.0028 }); }),
   // 2 — gros plan : Jade n'en revient pas

@@ -209,7 +209,8 @@
       "texte": "frérot.",
       "debut": 11.174761904761901,
       "fin": 11.78428571428571,
-      "scene": 1
+      "scene": 1,
+      "muet": true
     },
     {
       "texte": "Pour",

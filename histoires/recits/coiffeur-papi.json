@@ -137,11 +137,11 @@
     },
     {
       "titre": "Dans le vide",
-      "texte": "Et là, frère… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse. Et sur les côtés, on dégage ? Comme d'habitude !",
+      "texte": "Et là… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse. Et sur les côtés, on dégage ? Comme d'habitude !",
       "repliques": [
         {
           "qui": "nour",
-          "texte": "Et là, frère… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse.",
+          "texte": "Et là… la coiffeuse, elle coupait. Dans l'vide. Super sérieuse.",
           "pause_avant": 0.5
         },
         {

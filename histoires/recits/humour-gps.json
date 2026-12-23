@@ -118,11 +118,11 @@
     },
     {
       "titre": "Un GPS",
-      "texte": "Dans ma ville, tout l'monde a un GPS. Pas pour la route, frérot. Pour la VIE.",
+      "texte": "Dans ma ville, tout l'monde a un GPS. Pas pour la route. Pour la VIE.",
       "repliques": [
         {
           "qui": "kenza",
-          "texte": "Dans ma ville, tout l'monde a un GPS. Pas pour la route, frérot. Pour la VIE.",
+          "texte": "Dans ma ville, tout l'monde a un GPS. Pas pour la route. Pour la VIE.",
           "pause_avant": 0.45
         }
       ]

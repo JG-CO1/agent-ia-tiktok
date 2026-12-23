@@ -90,6 +90,12 @@ o, er = phys.communicate()
 R["physique"] = next((l for l in o.splitlines() if "grave(s)" in l), "détecteur muet : " + er[-200:])
 if phys.returncode: KO.append("alerte physique grave")
 
+# personnages entiers dans le cadre (correction de Gabriel du 23 décembre 2026)
+run("npx", "tsx", "scripts/controle-cadrage.ts", ID)
+C = json.load(open(f"histoires/sorties/{ID}/cadrage.json"))
+R["cadrage"] = {**{k: C[k] for k in ("plans", "avec_personnage", "entiers", "coupes", "gros_plans", "graves", "moyennes", "legeres", "objectif_atteint")}, "fautifs": [{k: l[k] for k in ("plan", "debut", "gravite", "quoi")} for l in C["lignes"] if l["gravite"] in ("grave", "moyen")]}
+if not C["objectif_atteint"]: KO.append("personnages coupés par le cadre")
+
 pub = (OUT / "publication.txt").read_text(encoding="utf-8") if (OUT / "publication.txt").exists() else ""
 R["livrables"] = {"chapitres": len(re.findall(r"^\d\d:\d\d \S", pub, re.M)), "coupes": len(re.findall(r"^Coupe \d", pub, re.M)), "script": (OUT / "script.txt").exists(), "sources": (OUT / "sources.txt").exists(), "miniatures": {}}
 for f, t in {"miniature.jpg": "1280,720", "miniature_b.jpg": "1280,720", "miniature_verticale.jpg": "1080,1920", "miniature_verticale_b.jpg": "1080,1920"}.items():

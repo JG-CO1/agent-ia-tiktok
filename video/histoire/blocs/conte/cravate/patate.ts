@@ -40,7 +40,7 @@ export function patate(d: Donnees, T: number): Ch[] {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl);
   switch (pl) {
     case "miroir": {
-      const s = Math.sin(T * 8.5), k = k01(T, e.serre - 0.16, e.serre), a = k01(T, e.serre + 0.35, e.serre + 0.75), tire = (1 - k) * 0.05 * s;
+      const s = Math.sin(T * 8.5), k = k01(T, e.serre - 0.16, e.serre), a = k01(T, e.serre + 0.35, e.serre + 0.75), tire = (1 - k) * mel(0.13, 0.05, k01(T, 0.35, 0.8)) * s;
       const K: V3 = [0, mel(1.0, 1.12, k) + 0.4 * tire, 0.38];
       const nou = avec(DRESSE, { K, d: [-0.075, K[1] + 0.01 + tire, 0.5], g: [0.08, mel(K[1] - 0.24, K[1] - 0.32, k) - tire, 0.5], tete: [0.012 * s * (1 - k), 1.48 + 0.02 * k, 0.12], rt: [0.05 * s * (1 - k), mel(0.12, -0.1, k), 0.03 * s * (1 - k)], q: { A: 0.2 } });
       const fier = avec(DRESSE, { K, g: [0.17, 0.9, 0.44], d: [-0.075, K[1] - 0.02, 0.5], tete: [0, 1.5, 0.1], rt: [0.16 * Math.sin((T - e.serre) * 2.6), -0.1, 0.06] });
