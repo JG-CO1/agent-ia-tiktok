@@ -57,7 +57,7 @@ function dinette(L: ListeO, T: number, jour: boolean, s: number): void {
 }
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
-  if (estMini(T)) { dinette(L, 40, false, 0); return L; }
+  if (estMini(T)) { dinette(L, 40, false, 0); bx(L, [0, PLAFOND + 0.1, 0], [16, 0.2, 9], "#8A6A5C", "mat", undefined, null, undefined, false); return L; } // plafond : le ciel dépassait du mur dans ce cadre
   if (ou === "rue" && T < e.c.s3p1) panneau(L, 20);
   if (s === "s12p1") panneau(L, 21);
   if (s === "s5p2") plageDuParc(L, T);

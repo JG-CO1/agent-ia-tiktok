@@ -18,7 +18,7 @@ def a() -> None:
     # 1 : Zoé, bouche ouverte, derrière la chaîne, bulles autour. 2 : la machine n°13 enchaînée, seule.
     fabriquer(f"{S}/laverie-treize/miniature-brut-1.png", f"{d}/miniature.jpg", "N'OUVRE PAS !", y=375, taille=235, couleur=JAUNE, coupe=["N'OUVRE", "PAS !"],
               recadrage=(0.47, 0.5, 1.0), vignette=(0.3, 0.7, 0.5), etal=(1.12, 1.25, 1.12))
-    fabriquer(f"{S}/laverie-treize/miniature-brut-3.png", f"{d}/miniature_b.jpg", "3 ANS NON-STOP", y=1440, taille=150, couleur=JAUNE,
+    fabriquer(f"{S}/laverie-treize/miniature-brut-3.png", f"{d}/miniature_b.jpg", "3 ANS NON-STOP", y=1370, taille=170, couleur=JAUNE, coupe=["3 ANS", "NON-STOP"],
               recadrage=(0.5, 0.6, 1.16), vignette=(0.3, 0.7, 0.5), etal=(1.12, 1.3, 1.05))
 
 
@@ -28,7 +28,7 @@ def b() -> None:
     fabriquer(f"{S}/regle-cava/miniature-brut-1.png", f"{d}/miniature.jpg", "ÇA VA ?", y=380, taille=300, couleur=JAUNE,
               recadrage=(0.5, 0.52, 1.0), vignette=(0.3, 0.7, 0.55), etal=(1.12, 1.25, 1.05))
     fabriquer(f"{S}/regle-cava/miniature-brut-2.png", f"{d}/miniature_b.jpg", "IL A MENTI", y=370, taille=260, couleur=BLANC,
-              recadrage=(0.5, 0.5, 1.0), vignette=(0.3, 0.7, 0.55), etal=(1.12, 1.25, 1.25))
+              recadrage=(0.5, 0.5, 1.0), vignette=(0.3, 0.7, 0.55), etal=(1.12, 1.2, 0.98))
 
 
 def c() -> None:
@@ -36,8 +36,8 @@ def c() -> None:
     # 1 : Enzo, révolté, deux pigeons qui le jugent derrière lui. 2 : le canard, très fier, posé sur sa tête.
     fabriquer(f"{S}/humour-pigeon/miniature-brut-1.png", f"{d}/miniature.jpg", "SAUF MOI !", y=350, taille=260, couleur=JAUNE,
               recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.1, 1.2, 1.05))
-    fabriquer(f"{S}/humour-pigeon/miniature-brut-2.png", f"{d}/miniature_b.jpg", "C'EST QUOI ÇA ?!", y=400, taille=260, couleur=JAUNE, coupe=["C'EST QUOI", "ÇA ?!"],
-              recadrage=(0.485, 0.62, 1.3), vignette=(0.25, 0.75, 0.55), etal=(1.1, 1.2, 1.05))
+    fabriquer(f"{S}/humour-pigeon/miniature-brut-2.png", f"{d}/miniature_b.jpg", "C'EST QUOI ÇA ?!", y=390, taille=260, couleur=JAUNE, coupe=["C'EST QUOI", "ÇA ?!"],
+              recadrage=(0.5, 0.56, 1.1), vignette=(0.25, 0.75, 0.55), etal=(1.1, 1.2, 1.05))
 
 
 TOUT = {"A": a, "B": b, "C": c}

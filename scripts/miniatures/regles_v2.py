@@ -61,7 +61,8 @@ def fabriquer(
         im, bb = L.texte(base, lignes, y, t, remplissage=couleur, contour=(0, 0, 0), epaisseur_contour=0.14, interligne=1.02)
         if bb[0] >= L.MARGE + 10 and bb[2] <= L.W - L.MARGE - 10 and bb[1] >= HAUT_INTERDIT and bb[3] <= BAS_INTERDIT:
             break
-        t = int(t * 0.96)
+        # la boîte grandit comme la taille : on saute tout de suite à la bonne largeur (au lieu de redessiner dix fois)
+        t = int(min(t * 0.96, t * (L.W - 2 * L.MARGE - 24) / max(1, bb[2] - bb[0]))) if bb[2] - bb[0] > L.W - 2 * L.MARGE - 20 else int(t * 0.96)
         assert t >= 110, f"{sortie} : texte trop petit pour tenir dans la zone sûre"
     zone_sure(bb, sortie)
     im = L.bruit_film(im, force=2.5)

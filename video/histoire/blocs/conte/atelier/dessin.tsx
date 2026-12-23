@@ -184,6 +184,28 @@ void matiere(inout vec3 col) {
   col *= v;
 }
 `;
+/** Une lumière éteinte ou hors de portée ne coûte plus rien : three l'ajoute (nulle) à chaque pixel, ici la boucle est sautée. Même image. */
+{
+  const C = THREE.ShaderChunk as unknown as Record<string, string>;
+  const appel = "\t\tRE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );";
+  if (!C.lights_fragment_begin.includes("saut <")) C.lights_fragment_begin = C.lights_fragment_begin.replace(appel, `\t\tfor ( int saut = 0; saut < 1 && directLight.visible; saut ++ ) {\n${appel}\n\t\t}`);
+}
+/** Passe de profondeur (invisible) dessinée avant les couleurs : chaque pixel n'est ensuite peint qu'une fois, au lieu d'une fois par objet empilé. Même image. */
+const avants = new Map<string, THREE.Material>();
+function prepasse(k: Exclude<Fam, "lum">, cube: boolean): THREE.Material {
+  const cle = `${k}|${cube}`;
+  let m = avants.get(cle);
+  if (m) return m;
+  const s = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 0.5, polygonOffsetUnits: 2, fog: false });
+  if (cube) s.defines = { ...(s.defines ?? {}), CUBE_ROND: "" };
+  s.onBeforeCompile = (sh) => {
+    sh.uniforms.uR = { value: REG[k].r ?? 0.03 };
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", SOMMET_TETE).replace("#include <begin_vertex>", SOMMET_POS);
+  };
+  s.customProgramCacheKey = () => `prepasse-${cube ? "c" : "s"}`;
+  avants.set(cle, (m = s));
+  return m;
+}
 const mats = new Map<string, THREE.Material>();
 function materiau(k: Fam, cube: boolean): THREE.Material {
   const cle = `${k}|${cube}`;
@@ -237,7 +259,19 @@ const Lot: React.FC<{ l: Bt[]; k: Fam; geo: THREE.BufferGeometry }> = ({ l, k, g
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }, [mesh, l, k]);
   useEffect(() => () => void mesh.dispose(), [mesh]);
-  return <primitive object={mesh} />;
+  const avant = useMemo(() => {
+    if (k === "lum" || k === "verre") return null;
+    const m = new THREE.InstancedMesh(geo, prepasse(k, geo === CUBE), 1);
+    m.instanceMatrix = mesh.instanceMatrix; // les mêmes positions, partagées
+    m.frustumCulled = false;
+    m.renderOrder = -50;
+    m.userData.horsProfondeur = true;
+    return m;
+  }, [mesh, k, geo]);
+  useLayoutEffect(() => {
+    if (avant) avant.count = l.length;
+  });
+  return avant ? <><primitive object={avant} /><primitive object={mesh} /></> : <primitive object={mesh} />;
 };
 const Formes: React.FC<{ l: Bt[]; geo: THREE.BufferGeometry }> = ({ l, geo }) => {
   const lots = useMemo(() => {

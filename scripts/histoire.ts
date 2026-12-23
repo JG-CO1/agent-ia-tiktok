@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { bundle } from "@remotion/bundler";
+import { empaqueter } from "./paquet";
 import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { synthesize, resolveVoiceId } from "../src/voice/voice";
 import { chaine } from "../src/lib/config";
@@ -320,7 +320,7 @@ async function rendu() {
   // RENDER_PAQUET : dossier du paquet Webpack partagé par toutes les tranches d'un même rendu (fait une seule fois) ; RENDER_PAQUET_SEUL : le préparer et s'arrêter
   const paquet = process.env.RENDER_PAQUET ? path.resolve(process.env.RENDER_PAQUET) : null;
   const serveUrl = paquet && fs.existsSync(path.join(paquet, "index.html")) ? paquet
-    : await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public"), symlinkPublicDir: true, ...(paquet ? { outDir: paquet } : {}) });
+    : await empaqueter(spec.mise_en_scene, paquet);
   if (process.env.RENDER_PAQUET_SEUL) { console.log("paquet ->", serveUrl); return; }
   const composition = await selectComposition({ serveUrl, id: ({ cadre: "Cadre", duel: "Duel", blocs: "Blocs", stick: "Stick", longue: "Longue" } as Record<string, string>)[(spec as { format?: string }).format ?? ""] ?? "Histoire", inputProps: props, browserExecutable, chromiumOptions });
   if (cmd === "planche") {

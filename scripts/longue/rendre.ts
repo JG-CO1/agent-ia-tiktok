@@ -8,8 +8,8 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { empaqueter } from "../paquet";
 
 const id = process.argv[2] ?? "longue-dimanche";
 const refaire = process.argv.includes("--refaire");
@@ -28,7 +28,7 @@ async function main() {
   // RENDER_PAQUET : paquet Webpack partagé par toutes les tranches (fait une seule fois), comme dans scripts/histoire.ts
   const paquet = process.env.RENDER_PAQUET ? path.resolve(process.env.RENDER_PAQUET) : null;
   const serveUrl = paquet && fs.existsSync(path.join(paquet, "index.html")) ? paquet
-    : await bundle({ entryPoint: path.resolve("video/index.ts"), publicDir: path.resolve("video/public"), symlinkPublicDir: true, ...(paquet ? { outDir: paquet } : {}) });
+    : await empaqueter(spec.mise_en_scene, paquet);
   const composition = await selectComposition({ serveUrl, id: "Longue", inputProps: props, browserExecutable, chromiumOptions });
   const total = composition.durationInFrames;
   const debuts = minutage.scenes.map((s, i) => (i === 0 ? 0 : Math.round(s.debut * composition.fps)));
