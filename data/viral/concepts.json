@@ -538,5 +538,333 @@
     ],
     "cree_le": "2026-12-21",
     "statut": "propose"
+  },
+  "sauf-moi-fete-a": {
+    "id": "sauf-moi-fete-a",
+    "source_cle": "nom:virlo-in-this-town-except-me",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, tout le monde réveillonne dehors… sauf moi, j'attends un coup à la porte",
+    "accroche": "Dans ma ville, le soir du réveillon, personne n'a le droit de rester chez soi. Sauf moi.",
+    "deroulement": [
+      "La ville entière sort en file, les maisons s'éteignent une par une.",
+      "Le maire vient me chercher ; je garde une seule lampe allumée pour mon père.",
+      "À minuit, on frappe trois coups, et la fête dehors s'arrête net."
+    ],
+    "chute": "C'est mon père : la règle de sortir avait été écrite pour que personne ne lui ouvre.",
+    "question_finale": "Tu aurais ouvert la porte ?",
+    "mecanisme_viral": "Tout le monde sauf moi plus parent disparu, notre mécanisme le mieux classé, au moment du réveillon.",
+    "sons_suggeres": [
+      {
+        "description": "Fête étouffée dehors puis trois coups, composition originale"
+      }
+    ],
+    "montage": [
+      "Une maison s'éteint à chaque coup rythmé",
+      "Silence complet avant les trois coups"
+    ],
+    "ne_pas_reprendre": [
+      "l'audio et les paroles de la tendance",
+      "le diaporama entre amis",
+      "titre et personnages de VieiraBloxBr"
+    ],
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/sauf-moi-fete-a.md"
+  },
+  "sauf-moi-fete-b": {
+    "id": "sauf-moi-fete-b",
+    "source_cle": "nom:virlo-in-this-town-except-me",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : à minuit tout le monde oublie l'année… sauf celui qui tient la photo",
+    "accroche": "Règle de la ville : à minuit, le 31, tout le monde oublie l'année qui vient de passer.",
+    "deroulement": [
+      "Chacun brûle ses souvenirs de l'année avant la fête.",
+      "Je cache une photo dans ma chaussure.",
+      "Au matin, je suis le seul à reconnaître la femme qui pleure sur la place."
+    ],
+    "chute": "C'est ma mère : sur la photo, elle me tient, et elle vient de m'oublier.",
+    "question_finale": "Quel souvenir tu cacherais avant minuit ?",
+    "mecanisme_viral": "Exception solitaire, objet souvenir et parent, calés sur le Nouvel An.",
+    "sons_suggeres": [
+      {
+        "description": "Compte à rebours original puis silence"
+      }
+    ],
+    "montage": [
+      "Compte à rebours à l'écran",
+      "La foule se fige à zéro, seul le héros bouge"
+    ],
+    "ne_pas_reprendre": [
+      "l'audio « In this town »",
+      "dialogues et noms des vidéos sources"
+    ],
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "objet_souvenir",
+      "parent_present"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "propose"
+  },
+  "sauf-moi-fete-c": {
+    "id": "sauf-moi-fete-c",
+    "source_cle": "nom:virlo-in-this-town-except-me",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, tout le monde part en soirée… sauf moi et mon grille-pain",
+    "accroche": "Dans cette ville, tout le monde sort ce soir. Moi, mon grille-pain a dit non.",
+    "deroulement": [
+      "La ville défile en tenue de fête.",
+      "Je tente de sortir, le grille-pain éjecte une tartine devant la porte.",
+      "La foule revient, attirée par l'odeur."
+    ],
+    "chute": "La soirée a lieu dans ma cuisine et le grille-pain fait payer l'entrée.",
+    "question_finale": "Quel objet t'empêche de sortir ?",
+    "mecanisme_viral": "Exception absurde, escalade et chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Bruitage de grille-pain répété en rythme, original"
+      }
+    ],
+    "montage": [
+      "Un éjecté de tartine par temps fort",
+      "Zoom sur le grille-pain"
+    ],
+    "ne_pas_reprendre": [
+      "l'audio et les comptes « Huss »",
+      "le modèle CapCut de la tendance"
+    ],
+    "mecanismes": [
+      "tout_le_monde_sauf_moi",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "propose"
+  },
+  "tete-prix-a": {
+    "id": "tete-prix-a",
+    "source_cle": "yt:POrWYa7gojg",
+    "variante": "A",
+    "format": "histoire_A",
+    "titre": "Dans ma ville, chacun vaut un prix affiché… celui de ma mère vient de tomber à zéro",
+    "accroche": "Dans ma ville, chacun a son prix affiché au-dessus de la tête.",
+    "deroulement": [
+      "Les voisins se saluent en regardant le chiffre avant le visage.",
+      "Le prix de ma mère baisse chaque nuit, le mien monte.",
+      "Je la surprends à me transférer sa valeur pendant que je dors."
+    ],
+    "chute": "À zéro, la ville ne la voit plus : je suis le seul à lui parler encore.",
+    "question_finale": "Tu donnerais ta valeur à qui ?",
+    "mecanisme_viral": "Valeur affichée que chacun s'applique, puis sacrifice d'un parent.",
+    "sons_suggeres": [
+      {
+        "description": "Tintement de compteur qui ralentit, original"
+      }
+    ],
+    "montage": [
+      "Chiffres flottants au-dessus des têtes",
+      "Le chiffre de la mère en gros plan à chaque nuit"
+    ],
+    "ne_pas_reprendre": [
+      "titre et personnages de SoyGelo",
+      "son déroulement et sa chute"
+    ],
+    "mecanismes": [
+      "valeur_affichee",
+      "parent_disparu",
+      "retournement_personnel"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/tete-prix-a.md"
+  },
+  "tete-prix-b": {
+    "id": "tete-prix-b",
+    "source_cle": "yt:POrWYa7gojg",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : on paie avec sa voix… et j'entends celle de papa à la caisse",
+    "accroche": "Règle de la ville : ici, tout se paie avec des mots de sa propre voix.",
+    "deroulement": [
+      "Les riches bavardent, les pauvres se taisent.",
+      "J'économise pour m'offrir un vélo.",
+      "La caissière me rend la monnaie avec la voix de mon père."
+    ],
+    "chute": "Il a tout dépensé, jusqu'à son dernier mot, pour payer ma naissance.",
+    "question_finale": "Combien de mots te reste-t-il ?",
+    "mecanisme_viral": "Prix personnel et voix retrouvée, notre deuxième mécanisme le plus fort.",
+    "sons_suggeres": [
+      {
+        "description": "Caisse enregistreuse et voix filtrée, originales"
+      }
+    ],
+    "montage": [
+      "Compteur de mots à l'écran",
+      "Silence à la monnaie rendue"
+    ],
+    "ne_pas_reprendre": [
+      "le prix sur la tête de la source",
+      "titre de SoyGelo"
+    ],
+    "mecanismes": [
+      "valeur_affichee",
+      "voix_retrouvee",
+      "parent_disparu"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "propose"
+  },
+  "tete-prix-c": {
+    "id": "tete-prix-c",
+    "source_cle": "yt:POrWYa7gojg",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, ta tête a un prix… la mienne est en promo, 2 pour 1",
+    "accroche": "Dans cette ville, ta tête a un prix, et moi je suis en promotion.",
+    "deroulement": [
+      "Je découvre une étiquette rouge au-dessus de moi.",
+      "Je tente tout pour valoir plus : costume, moustache, piédestal.",
+      "Le prix baisse à chaque essai."
+    ],
+    "chute": "Une mamie m'achète à moitié prix, avec un bon de réduction, pour porter ses courses.",
+    "question_finale": "Tu serais à combien ?",
+    "mecanisme_viral": "Absurde en une phrase, escalade d'essais ratés et chute visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Bip de caisse comique, original"
+      }
+    ],
+    "montage": [
+      "Étiquette qui change à chaque cut",
+      "Zoom sur le bon de réduction"
+    ],
+    "ne_pas_reprendre": [
+      "ton et histoire de la vidéo source",
+      "titre de SoyGelo"
+    ],
+    "mecanismes": [
+      "valeur_affichee",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "propose"
+  },
+  "obsession-a": {
+    "id": "obsession-a",
+    "source_cle": "nom:meme-doomsday-interview",
+    "variante": "A",
+    "format": "humour_C",
+    "titre": "Dans cette ville, je suis le seul passionné par les bouchons… « et alors ? »",
+    "accroche": "Dans cette ville, personne n'aime les bouchons. Moi, j'en ai onze mille.",
+    "deroulement": [
+      "Je présente fièrement un bouchon bleu à la boulangère, qui s'en moque.",
+      "Je le montre au maire, à un chien, à une statue : même indifférence.",
+      "La rivière déborde et la ville cherche de quoi boucher la brèche."
+    ],
+    "chute": "La ville me supplie, et c'est moi qui réponds : « bof ».",
+    "question_finale": "C'est quoi ta passion que personne comprend ?",
+    "mecanisme_viral": "Passion contre indifférence, puis renversement des rôles.",
+    "sons_suggeres": [
+      {
+        "description": "Fanfare coupée net à chaque refus, originale"
+      }
+    ],
+    "montage": [
+      "Coupure sèche sur chaque indifférence",
+      "Plan large de la brèche"
+    ],
+    "ne_pas_reprendre": [
+      "l'audio, les répliques et les personnes de l'interview",
+      "toute référence au film ou à Marvel"
+    ],
+    "mecanismes": [
+      "obsession_solitaire",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "selectionne",
+    "fiche": "data/viral/fiches/obsession-a.md"
+  },
+  "obsession-b": {
+    "id": "obsession-b",
+    "source_cle": "nom:meme-doomsday-interview",
+    "variante": "B",
+    "format": "regle_B",
+    "titre": "Règle de la ville : chacun doit aimer une seule chose… moi, c'est une porte fermée",
+    "accroche": "Règle de la ville : chacun choisit une seule chose à aimer, pour toute sa vie.",
+    "deroulement": [
+      "Mes camarades choisissent des vélos et des gâteaux.",
+      "Je choisis la porte close de notre cave, et tout le monde rit.",
+      "Une nuit, la porte répond avec le prénom que seule ma mère utilisait."
+    ],
+    "chute": "Ma mère avait choisi la même porte avant moi, et elle est restée de l'autre côté.",
+    "question_finale": "Tu choisirais quoi, si c'était pour toujours ?",
+    "mecanisme_viral": "Obsession moquée qui devient enjeu familial.",
+    "sons_suggeres": [
+      {
+        "description": "Drone grave de la sonothèque"
+      }
+    ],
+    "montage": [
+      "Rires coupés net",
+      "Lent travelling vers la porte"
+    ],
+    "ne_pas_reprendre": [
+      "la réplique du mème",
+      "toute référence au film"
+    ],
+    "mecanismes": [
+      "obsession_solitaire",
+      "parent_disparu",
+      "voix_retrouvee"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "propose"
+  },
+  "obsession-c": {
+    "id": "obsession-c",
+    "source_cle": "nom:meme-doomsday-interview",
+    "variante": "C",
+    "format": "humour_C",
+    "titre": "Dans cette ville, le facteur ne parle QUE de son nouveau tampon",
+    "accroche": "Dans cette ville, le facteur a reçu un nouveau tampon, et c'est devenu notre problème.",
+    "deroulement": [
+      "Il tamponne les lettres, puis les portes.",
+      "Il tamponne les fronts des passants.",
+      "La ville fuit, il tamponne les bus au passage."
+    ],
+    "chute": "Il se tamponne lui-même « retour à l'envoyeur » et la poste le remporte.",
+    "question_finale": "Il te tamponnerait quoi ?",
+    "mecanisme_viral": "Obsession en escalade avec chute purement visuelle.",
+    "sons_suggeres": [
+      {
+        "description": "Coup de tampon de plus en plus fort, original"
+      }
+    ],
+    "montage": [
+      "Cut à chaque coup de tampon",
+      "Accélération puis arrêt net"
+    ],
+    "ne_pas_reprendre": [
+      "l'audio et le dialogue du mème",
+      "toute référence au film"
+    ],
+    "mecanismes": [
+      "obsession_solitaire",
+      "gag_escalade",
+      "humour_absurde"
+    ],
+    "cree_le": "2026-12-23",
+    "statut": "propose"
   }
 }

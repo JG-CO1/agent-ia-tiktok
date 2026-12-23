@@ -1,0 +1,413 @@
+{
+  "elements": [
+    {
+      "cle": "nom:virlo-in-this-town-except-me",
+      "type": "tendance",
+      "univers": "humour",
+      "titre": "In this town… everybody… except me and my bros (audio TikTok, Virlo)",
+      "url": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and",
+      "plateforme": "web",
+      "langue": "en",
+      "releves": [
+        { "date": "2026-12-23", "source": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and", "vues": 8800000, "createurs_7j": 229 }
+      ],
+      "analyse": {
+        "sujet": "Audio « In this town » : tout le monde fait une chose, sauf moi et mes potes, en diaporama de photos.",
+        "accroche": "mécanisme : « dans cette ville, tout le monde… sauf moi », porté par un audio original.",
+        "deroulement": "Selon Virlo : série de photos ou vidéos de soi et de ses amis sur l'audio, souvent avec un modèle CapCut et des comptes « Huss » numérotés.",
+        "moment_fort": "Les comptes « Huss » rythment l'apparition de chaque image (description Virlo).",
+        "chute": "Non décrite par la source.",
+        "mecanisme_psychologique": "Appartenance par exception : se ranger avec ses amis contre toute la ville, et se reconnaître.",
+        "raisons_succes": [
+          "Hypothèse : le modèle CapCut rend la participation presque gratuite.",
+          "Hypothèse : « sauf moi » invite à identifier ses amis et à partager."
+        ],
+        "potentiel_roblox": "Fort : « tout le monde sauf moi » est déjà un de nos mécanismes, ici porté par une vague d'audio en début de cycle.",
+        "faits": [
+          "Page Virlo lue le 2026-12-23 : 229 créateurs sur 7 jours (0 la semaine précédente), 296 vidéos analysées, 8,8 M de vues, statut « fresh ».",
+          "Exemple le plus vu affiché : @nayyspamm22, 1,3 M de vues.",
+          "Audio original attribué par Virlo à hhezekiah."
+        ],
+        "indisponible": [
+          "Vidéos TikTok non ouvertes : montage et contenu connus seulement par la description Virlo.",
+          "Chiffres Virlo non vérifiables indépendamment."
+        ],
+        "mecanismes": ["tout_le_monde_sauf_moi", "audio_tendance"]
+      },
+      "notes": {
+        "dynamique": { "note": 8, "pourquoi": "229 créateurs sur 7 jours contre 0 avant (Virlo, un seul relevé, vitesse non mesurée)." },
+        "retention": { "note": 6, "pourquoi": "Exception claire dès la première seconde, mais aucun exemple visionné." },
+        "partage": { "note": 8, "pourquoi": "Format « moi et mes potes » qui pousse à envoyer à ses amis (hypothèse)." },
+        "compatibilite": { "note": 9, "pourquoi": "Même grammaire que « tout le monde sauf moi », déjà ×3 chez nous." },
+        "production": { "note": 8, "pourquoi": "Une foule, un personnage à part : simple en rendu local." },
+        "originalite": { "note": 6, "pourquoi": "Nous avons déjà plusieurs « sauf moi » : il faut un enjeu neuf." },
+        "timing": { "note": 9, "pourquoi": "Statut « fresh » au 23 décembre, à quelques jours du réveillon." }
+      },
+      "etiquettes": ["in_this_town", "tiktok"]
+    },
+    {
+      "cle": "nom:virlo-in-this-town-roblox-story",
+      "type": "tendance",
+      "univers": "roblox",
+      "titre": "In This Town Roblox Story (Virlo)",
+      "url": "https://virlo.ai/trends/in-this-town-roblox-story",
+      "plateforme": "web",
+      "langue": "en",
+      "releves": [
+        { "date": "2026-12-23", "source": "https://virlo.ai/trends/in-this-town-roblox-story", "vues": 978000, "createurs_7j": 61 }
+      ],
+      "resume": "Récits à règle bizarre sur images Roblox, ouverture « In this town / In this world ». 260 vidéos analysées, 61 créateurs sur 7 jours, environ 978 K vues ; exemple le plus vu à 129 K (page lue le 2026-12-23). Notre format : la concurrence y entre.",
+      "etiquettes": ["in_this_town", "concurrence"]
+    },
+    {
+      "cle": "yt:5qlyNIsMCVg",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "Nesta cidade, todo mundo vai pro baile🎉🍾",
+      "url": "https://www.youtube.com/shorts/5qlyNIsMCVg",
+      "plateforme": "youtube",
+      "createur": "VieiraBloxBr",
+      "date_publication": "2026-12-21",
+      "langue": "pt",
+      "releves": [
+        { "date": "2026-12-23T12:38:10.876Z", "source": "https://www.youtube.com/shorts/5qlyNIsMCVg", "vues": 4793884, "likes": 75603, "commentaires": 1159 }
+      ],
+      "analyse": {
+        "sujet": "Ville où tout le monde va à la fête (d'après le titre).",
+        "accroche": "mécanisme : règle collective festive annoncée par le titre.",
+        "deroulement": "Contenu non lu : seuls le titre et les compteurs sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Fête collective : le spectateur cherche qui n'y va pas et pourquoi.",
+        "raisons_succes": ["Hypothèse : thème des fêtes de fin d'année, lisible sans traduction grâce aux emojis."],
+        "potentiel_roblox": "La fête de tous contre un seul absent donne un enjeu personnel immédiat.",
+        "faits": ["4 793 884 vues le 2026-12-23 contre 2 706 613 le 2026-12-22 (API YouTube).", "Durée 87 s (étiquette de collecte)."],
+        "indisponible": ["Déroulement, chute et montage non lus."],
+        "mecanismes": ["regle_collective", "fete_collective"]
+      }
+    },
+    {
+      "cle": "yt:POrWYa7gojg",
+      "type": "video",
+      "univers": "roblox",
+      "titre": "EN ESTE PUEBLO, TU CABEZA TIENE PRECIO!!!",
+      "url": "https://www.youtube.com/shorts/POrWYa7gojg",
+      "plateforme": "youtube",
+      "createur": "SoyGelo",
+      "date_publication": "2026-12-19",
+      "langue": "es",
+      "releves": [
+        { "date": "2026-12-23T12:38:10.876Z", "source": "https://www.youtube.com/shorts/POrWYa7gojg", "vues": 8893686, "likes": 172858, "commentaires": 724 }
+      ],
+      "analyse": {
+        "sujet": "Ville où la tête de chacun a un prix (d'après le titre).",
+        "accroche": "mécanisme : valeur chiffrée attachée à chaque personne, adressée au spectateur (« ta tête »).",
+        "deroulement": "Contenu non lu : seuls le titre et les compteurs sont connus.",
+        "moment_fort": "Non observé.",
+        "chute": "Non observée.",
+        "mecanisme_psychologique": "Comparaison sociale : chacun veut savoir combien il vaudrait et qui vaut plus.",
+        "raisons_succes": ["Hypothèse : le titre s'adresse au spectateur et appelle la comparaison.", "Hypothèse : un nombre visible crée une échelle qu'on suit jusqu'au bout."],
+        "potentiel_roblox": "Très compatible : un nombre au-dessus des têtes et un proche dont la valeur change.",
+        "faits": ["8 893 686 vues et 172 858 j'aime le 2026-12-23 ; 8 122 490 vues le 2026-12-22 (API YouTube).", "Durée 136 s (étiquette de collecte)."],
+        "indisponible": ["Déroulement, chute et montage non lus."],
+        "mecanismes": ["valeur_affichee", "regle_bizarre"]
+      },
+      "notes": {
+        "dynamique": { "note": 8, "pourquoi": "+771 196 vues entre les relevés du 22 et du 23 décembre, 8,9 M au total." },
+        "retention": { "note": 7, "pourquoi": "Une échelle de prix donne une raison de rester ; contenu non lu." },
+        "partage": { "note": 7, "pourquoi": "« Quel serait ton prix » se discute entre amis (hypothèse)." },
+        "compatibilite": { "note": 9, "pourquoi": "Règle de ville, narrateur et retournement sur un proche." },
+        "production": { "note": 8, "pourquoi": "Des nombres flottants sur nos personnages : très simple." },
+        "originalite": { "note": 7, "pourquoi": "Mécanisme pas encore utilisé dans nos concepts." },
+        "timing": { "note": 8, "pourquoi": "Publiée il y a 4 jours et encore en hausse." }
+      }
+    },
+    {
+      "cle": "nom:meme-doomsday-interview",
+      "type": "meme",
+      "univers": "meme",
+      "titre": "Doomsday movie interview meme (Virlo)",
+      "url": "https://virlo.ai/trends/doomsday-movie-interview-meme",
+      "plateforme": "web",
+      "langue": "en",
+      "releves": [
+        { "date": "2026-12-23", "source": "https://virlo.ai/trends/doomsday-movie-interview-meme", "vues": 219900000, "createurs_7j": 456 }
+      ],
+      "analyse": {
+        "sujet": "Lip-sync d'un extrait d'interview de film, pour montrer qu'on est obsédé par une chose dont les autres se moquent.",
+        "accroche": "mécanisme : enthousiasme répété pour un seul mot, suivi d'un « pas vraiment » de l'autre.",
+        "deroulement": "Selon Virlo et les résultats de recherche : le créateur mime les deux répliques en montrant son obsession.",
+        "moment_fort": "La réponse indifférente qui casse l'enthousiasme.",
+        "chute": "Refus sec face à la passion affichée.",
+        "mecanisme_psychologique": "Décalage entre passion et indifférence, dans lequel chacun reconnaît sa propre manie.",
+        "raisons_succes": ["Hypothèse : la structure s'applique à n'importe quelle passion.", "Hypothèse : la sortie récente du film porte l'audio."],
+        "potentiel_roblox": "Bon pour l'humour : un habitant obsédé par un objet que personne ne veut, sans rien reprendre du film.",
+        "faits": ["Page Virlo lue le 2026-12-23 : 456 créateurs sur 7 jours (203 la semaine précédente), 912 vidéos, 219,9 M de vues, statut « rising »."],
+        "indisponible": ["Vidéos TikTok non ouvertes.", "Origine exacte de l'extrait non confirmée par une source primaire.", "Page Know Your Meme bloquée (403)."],
+        "mecanismes": ["obsession_solitaire", "humour_absurde"]
+      },
+      "notes": {
+        "dynamique": { "note": 9, "pourquoi": "456 créateurs sur 7 jours contre 203 la semaine précédente (Virlo)." },
+        "retention": { "note": 6, "pourquoi": "Format très court, à étirer en escalade pour 60 secondes." },
+        "partage": { "note": 6, "pourquoi": "On l'envoie à l'ami qui a la même manie (hypothèse)." },
+        "compatibilite": { "note": 6, "pourquoi": "Adaptable en humour, mais l'extrait de film est hors de notre univers." },
+        "production": { "note": 8, "pourquoi": "Deux personnages et un objet suffisent." },
+        "originalite": { "note": 6, "pourquoi": "Il faut un objet et une chute à nous, sans la réplique." },
+        "timing": { "note": 8, "pourquoi": "Encore en hausse mais lié à l'actualité d'un film, donc court." }
+      }
+    },
+    {
+      "cle": "nom:son-in-this-town-hhezekiah",
+      "type": "son",
+      "univers": "son",
+      "titre": "Audio original « In this town » (hhezekiah, TikTok)",
+      "url": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and",
+      "plateforme": "web",
+      "releves": [{ "date": "2026-12-23", "source": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and", "createurs_7j": 229 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "« Tout le monde… sauf moi » avec des comptes rythmés. Paroles à écouter avant usage (le titre Virlo contient « easy », sens possiblement grivois).",
+      "videos_exemples": ["https://www.tiktok.com/@nayyspamm22/photo/7720387955331730701"],
+      "usage_autorise": "À choisir dans la bibliothèque TikTok au moment de poster ; pour YouTube, rythme original avec src/audio. Aucun téléchargement."
+    },
+    {
+      "cle": "nom:son-mularula67-us",
+      "type": "son",
+      "univers": "son",
+      "titre": "Original audio — .mularula67 (TikTok US)",
+      "url": "https://tokchart.com/trending/US",
+      "plateforme": "web",
+      "pays": "US",
+      "releves": [{ "date": "2026-12-23", "source": "https://tokchart.com/trending/US", "utilisations": 416000, "utilisations_jour": 38600 }],
+      "categorie_son": "musique_tendance",
+      "contexte_usage": "Plus forte hausse quotidienne du top 10 US ; contenu non écouté.",
+      "usage_autorise": "Écouter dans l'appli TikTok avant de le choisir ; ne pas télécharger."
+    },
+    {
+      "cle": "nom:son-brenda-lee-rockin-us",
+      "type": "son",
+      "univers": "son",
+      "titre": "Rockin' Around The Christmas Tree — Brenda Lee (TikTok US)",
+      "url": "https://tokchart.com/trending/US",
+      "plateforme": "web",
+      "pays": "US",
+      "releves": [{ "date": "2026-12-23", "source": "https://tokchart.com/trending/US", "utilisations": 5000000, "utilisations_jour": 28315 }],
+      "categorie_son": "musique_tendance",
+      "contexte_usage": "Fête de Noël : contraste avec un héros seul à l'écart. Valable jusqu'au 25 décembre environ.",
+      "usage_autorise": "Musique protégée : uniquement via la bibliothèque TikTok au moment de poster ; jamais dans le fichier rendu ni sur YouTube."
+    },
+    {
+      "cle": "nom:son-alpha-fr",
+      "type": "son",
+      "univers": "son",
+      "titre": "Son original — Alpha🦊🇫🇷 (TikTok FR)",
+      "url": "https://tokchart.com/trending/FR",
+      "plateforme": "web",
+      "pays": "FR",
+      "releves": [{ "date": "2026-12-23", "source": "https://tokchart.com/trending/FR", "utilisations": 447000, "utilisations_jour": 9600 }],
+      "categorie_son": "meme_audio",
+      "contexte_usage": "Troisième du top FR ; contenu non écouté, usage à déterminer.",
+      "usage_autorise": "Écouter dans l'appli TikTok avant de le choisir ; ne pas télécharger."
+    },
+    {
+      "cle": "nom:montage-comptes-rythmes-diaporama",
+      "type": "montage",
+      "univers": "montage",
+      "titre": "Diaporama calé sur des comptes rythmés numérotés",
+      "url": "https://virlo.ai/trends/in-this-town-everybodys-easy-except-me-and",
+      "plateforme": "web",
+      "resume": "D'après la description Virlo (vidéos non visionnées) : une image par compte sonore numéroté. Chez nous : un habitant par coup, le héros en dernier."
+    },
+    {
+      "cle": "nom:montage-exception-activite-banale",
+      "type": "montage",
+      "univers": "montage",
+      "titre": "Contraste « la ville fait la fête » / activité banale, ponctué d'un son",
+      "url": "https://virlo.ai/trends/in-this-town-everybody-goes-out-partying-except",
+      "plateforme": "web",
+      "resume": "D'après la description Virlo (vidéos non visionnées) : lip-sync sur l'audio en montrant une activité banale, souvent fini par un bruitage en chute. Cette variante est en plateau (11 créateurs sur 7 jours)."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "sauf-moi-fete-a",
+      "source_cle": "nom:virlo-in-this-town-except-me",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, tout le monde réveillonne dehors… sauf moi, j'attends un coup à la porte",
+      "accroche": "Dans ma ville, le soir du réveillon, personne n'a le droit de rester chez soi. Sauf moi.",
+      "deroulement": [
+        "La ville entière sort en file, les maisons s'éteignent une par une.",
+        "Le maire vient me chercher ; je garde une seule lampe allumée pour mon père.",
+        "À minuit, on frappe trois coups, et la fête dehors s'arrête net."
+      ],
+      "chute": "C'est mon père : la règle de sortir avait été écrite pour que personne ne lui ouvre.",
+      "question_finale": "Tu aurais ouvert la porte ?",
+      "mecanisme_viral": "Tout le monde sauf moi plus parent disparu, notre mécanisme le mieux classé, au moment du réveillon.",
+      "sons_suggeres": [{ "description": "Fête étouffée dehors puis trois coups, composition originale" }],
+      "montage": ["Une maison s'éteint à chaque coup rythmé", "Silence complet avant les trois coups"],
+      "ne_pas_reprendre": ["l'audio et les paroles de la tendance", "le diaporama entre amis", "titre et personnages de VieiraBloxBr"],
+      "mecanismes": ["tout_le_monde_sauf_moi", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "sauf-moi-fete-b",
+      "source_cle": "nom:virlo-in-this-town-except-me",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : à minuit tout le monde oublie l'année… sauf celui qui tient la photo",
+      "accroche": "Règle de la ville : à minuit, le 31, tout le monde oublie l'année qui vient de passer.",
+      "deroulement": [
+        "Chacun brûle ses souvenirs de l'année avant la fête.",
+        "Je cache une photo dans ma chaussure.",
+        "Au matin, je suis le seul à reconnaître la femme qui pleure sur la place."
+      ],
+      "chute": "C'est ma mère : sur la photo, elle me tient, et elle vient de m'oublier.",
+      "question_finale": "Quel souvenir tu cacherais avant minuit ?",
+      "mecanisme_viral": "Exception solitaire, objet souvenir et parent, calés sur le Nouvel An.",
+      "sons_suggeres": [{ "description": "Compte à rebours original puis silence" }],
+      "montage": ["Compte à rebours à l'écran", "La foule se fige à zéro, seul le héros bouge"],
+      "ne_pas_reprendre": ["l'audio « In this town »", "dialogues et noms des vidéos sources"],
+      "mecanismes": ["tout_le_monde_sauf_moi", "objet_souvenir", "parent_present"]
+    },
+    {
+      "id": "sauf-moi-fete-c",
+      "source_cle": "nom:virlo-in-this-town-except-me",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, tout le monde part en soirée… sauf moi et mon grille-pain",
+      "accroche": "Dans cette ville, tout le monde sort ce soir. Moi, mon grille-pain a dit non.",
+      "deroulement": [
+        "La ville défile en tenue de fête.",
+        "Je tente de sortir, le grille-pain éjecte une tartine devant la porte.",
+        "La foule revient, attirée par l'odeur."
+      ],
+      "chute": "La soirée a lieu dans ma cuisine et le grille-pain fait payer l'entrée.",
+      "question_finale": "Quel objet t'empêche de sortir ?",
+      "mecanisme_viral": "Exception absurde, escalade et chute visuelle.",
+      "sons_suggeres": [{ "description": "Bruitage de grille-pain répété en rythme, original" }],
+      "montage": ["Un éjecté de tartine par temps fort", "Zoom sur le grille-pain"],
+      "ne_pas_reprendre": ["l'audio et les comptes « Huss »", "le modèle CapCut de la tendance"],
+      "mecanismes": ["tout_le_monde_sauf_moi", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "tete-prix-a",
+      "source_cle": "yt:POrWYa7gojg",
+      "variante": "A",
+      "format": "histoire_A",
+      "titre": "Dans ma ville, chacun vaut un prix affiché… celui de ma mère vient de tomber à zéro",
+      "accroche": "Dans ma ville, chacun a son prix affiché au-dessus de la tête.",
+      "deroulement": [
+        "Les voisins se saluent en regardant le chiffre avant le visage.",
+        "Le prix de ma mère baisse chaque nuit, le mien monte.",
+        "Je la surprends à me transférer sa valeur pendant que je dors."
+      ],
+      "chute": "À zéro, la ville ne la voit plus : je suis le seul à lui parler encore.",
+      "question_finale": "Tu donnerais ta valeur à qui ?",
+      "mecanisme_viral": "Valeur affichée que chacun s'applique, puis sacrifice d'un parent.",
+      "sons_suggeres": [{ "description": "Tintement de compteur qui ralentit, original" }],
+      "montage": ["Chiffres flottants au-dessus des têtes", "Le chiffre de la mère en gros plan à chaque nuit"],
+      "ne_pas_reprendre": ["titre et personnages de SoyGelo", "son déroulement et sa chute"],
+      "mecanismes": ["valeur_affichee", "parent_disparu", "retournement_personnel"]
+    },
+    {
+      "id": "tete-prix-b",
+      "source_cle": "yt:POrWYa7gojg",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : on paie avec sa voix… et j'entends celle de papa à la caisse",
+      "accroche": "Règle de la ville : ici, tout se paie avec des mots de sa propre voix.",
+      "deroulement": [
+        "Les riches bavardent, les pauvres se taisent.",
+        "J'économise pour m'offrir un vélo.",
+        "La caissière me rend la monnaie avec la voix de mon père."
+      ],
+      "chute": "Il a tout dépensé, jusqu'à son dernier mot, pour payer ma naissance.",
+      "question_finale": "Combien de mots te reste-t-il ?",
+      "mecanisme_viral": "Prix personnel et voix retrouvée, notre deuxième mécanisme le plus fort.",
+      "sons_suggeres": [{ "description": "Caisse enregistreuse et voix filtrée, originales" }],
+      "montage": ["Compteur de mots à l'écran", "Silence à la monnaie rendue"],
+      "ne_pas_reprendre": ["le prix sur la tête de la source", "titre de SoyGelo"],
+      "mecanismes": ["valeur_affichee", "voix_retrouvee", "parent_disparu"]
+    },
+    {
+      "id": "tete-prix-c",
+      "source_cle": "yt:POrWYa7gojg",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, ta tête a un prix… la mienne est en promo, 2 pour 1",
+      "accroche": "Dans cette ville, ta tête a un prix, et moi je suis en promotion.",
+      "deroulement": [
+        "Je découvre une étiquette rouge au-dessus de moi.",
+        "Je tente tout pour valoir plus : costume, moustache, piédestal.",
+        "Le prix baisse à chaque essai."
+      ],
+      "chute": "Une mamie m'achète à moitié prix, avec un bon de réduction, pour porter ses courses.",
+      "question_finale": "Tu serais à combien ?",
+      "mecanisme_viral": "Absurde en une phrase, escalade d'essais ratés et chute visuelle.",
+      "sons_suggeres": [{ "description": "Bip de caisse comique, original" }],
+      "montage": ["Étiquette qui change à chaque cut", "Zoom sur le bon de réduction"],
+      "ne_pas_reprendre": ["ton et histoire de la vidéo source", "titre de SoyGelo"],
+      "mecanismes": ["valeur_affichee", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "obsession-a",
+      "source_cle": "nom:meme-doomsday-interview",
+      "variante": "A",
+      "format": "humour_C",
+      "titre": "Dans cette ville, je suis le seul passionné par les bouchons… « et alors ? »",
+      "accroche": "Dans cette ville, personne n'aime les bouchons. Moi, j'en ai onze mille.",
+      "deroulement": [
+        "Je présente fièrement un bouchon bleu à la boulangère, qui s'en moque.",
+        "Je le montre au maire, à un chien, à une statue : même indifférence.",
+        "La rivière déborde et la ville cherche de quoi boucher la brèche."
+      ],
+      "chute": "La ville me supplie, et c'est moi qui réponds : « bof ».",
+      "question_finale": "C'est quoi ta passion que personne comprend ?",
+      "mecanisme_viral": "Passion contre indifférence, puis renversement des rôles.",
+      "sons_suggeres": [{ "description": "Fanfare coupée net à chaque refus, originale" }],
+      "montage": ["Coupure sèche sur chaque indifférence", "Plan large de la brèche"],
+      "ne_pas_reprendre": ["l'audio, les répliques et les personnes de l'interview", "toute référence au film ou à Marvel"],
+      "mecanismes": ["obsession_solitaire", "gag_escalade", "humour_absurde"]
+    },
+    {
+      "id": "obsession-b",
+      "source_cle": "nom:meme-doomsday-interview",
+      "variante": "B",
+      "format": "regle_B",
+      "titre": "Règle de la ville : chacun doit aimer une seule chose… moi, c'est une porte fermée",
+      "accroche": "Règle de la ville : chacun choisit une seule chose à aimer, pour toute sa vie.",
+      "deroulement": [
+        "Mes camarades choisissent des vélos et des gâteaux.",
+        "Je choisis la porte close de notre cave, et tout le monde rit.",
+        "Une nuit, la porte répond avec le prénom que seule ma mère utilisait."
+      ],
+      "chute": "Ma mère avait choisi la même porte avant moi, et elle est restée de l'autre côté.",
+      "question_finale": "Tu choisirais quoi, si c'était pour toujours ?",
+      "mecanisme_viral": "Obsession moquée qui devient enjeu familial.",
+      "sons_suggeres": [{ "description": "Drone grave de la sonothèque" }],
+      "montage": ["Rires coupés net", "Lent travelling vers la porte"],
+      "ne_pas_reprendre": ["la réplique du mème", "toute référence au film"],
+      "mecanismes": ["obsession_solitaire", "parent_disparu", "voix_retrouvee"]
+    },
+    {
+      "id": "obsession-c",
+      "source_cle": "nom:meme-doomsday-interview",
+      "variante": "C",
+      "format": "humour_C",
+      "titre": "Dans cette ville, le facteur ne parle QUE de son nouveau tampon",
+      "accroche": "Dans cette ville, le facteur a reçu un nouveau tampon, et c'est devenu notre problème.",
+      "deroulement": [
+        "Il tamponne les lettres, puis les portes.",
+        "Il tamponne les fronts des passants.",
+        "La ville fuit, il tamponne les bus au passage."
+      ],
+      "chute": "Il se tamponne lui-même « retour à l'envoyeur » et la poste le remporte.",
+      "question_finale": "Il te tamponnerait quoi ?",
+      "mecanisme_viral": "Obsession en escalade avec chute purement visuelle.",
+      "sons_suggeres": [{ "description": "Coup de tampon de plus en plus fort, original" }],
+      "montage": ["Cut à chaque coup de tampon", "Accélération puis arrêt net"],
+      "ne_pas_reprendre": ["l'audio et le dialogue du mème", "toute référence au film"],
+      "mecanismes": ["obsession_solitaire", "gag_escalade", "humour_absurde"]
+    }
+  ],
+  "performances": []
+}
