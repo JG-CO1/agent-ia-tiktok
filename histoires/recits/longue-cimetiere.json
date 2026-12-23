@@ -1,0 +1,312 @@
+{
+ "mise_en_scene": "longuecimetiere",
+ "rendu": "cinema",
+ "sous_titres": "mots",
+ "episode": "longue-cimetiere",
+ "id": "longue-cimetiere",
+ "format": "longue",
+ "titre": "Dans ce cimetière, les morts peuvent refuser leur enterrement… l'histoire complète",
+ "carton_titre": [
+  "LE CIMETIÈRE DES CLOCHES",
+  "l'histoire complète"
+ ],
+ "cloture": "",
+ "contenu_ia": true,
+ "fabrication": "locale",
+ "duree_min": 0,
+ "queue": 10.0,
+ "decalage_mots": -0.13,
+ "voix_multi": true,
+ "short_origine": "cimetiere-cloches",
+ "premieres_phrases": [
+  "La terre vient de recracher les fleurs de maman.",
+  "La cloche sonne. Et personne y touche.",
+  "Ma mère a refusé son propre enterrement. Trois fois.",
+  "Cette tombe est minuscule. Et elle a ma date de naissance.",
+  "Il a creusé trois fois. La terre s'est refermée trois fois."
+ ],
+ "voix_persos": {
+  "moi": {
+   "voice_id": "3Tp5mYhT9wrfnry9pzvV"
+  },
+  "armand": {
+   "voice_id": "t2969wgUwHbBoVCZNHRU"
+  },
+  "maman": {
+   "voice_id": "McVZB9hVxVSk3Equu8EH"
+  },
+  "dame": {
+   "voice_id": "EMuO6fFLrXKOryHzij6K"
+  }
+ },
+ "mots_jaunes": [
+  "cloche",
+  "cloches",
+  "terre",
+  "maman",
+  "mère",
+  "frère",
+  "tombe",
+  "berceuse",
+  "douze",
+  "mars",
+  "moufles",
+  "gâteau",
+  "part",
+  "parts",
+  "suite",
+  "nom",
+  "notes"
+ ],
+ "mots_rouges": [
+  "refuse",
+  "refuser",
+  "refusé",
+  "recracher",
+  "jamais"
+ ],
+ "scenes": [
+  {
+   "titre": "Ouverture",
+   "texte": "La terre vient de recracher les fleurs de maman. Pour la troisième fois. Personne y touche. La cloche sonne toute seule. Et le fossoyeur enlève sa casquette, et il me dit : ta mère refuse. Parce que dans ce cimetière, les morts peuvent refuser leur enterrement.",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "La terre vient de recracher les fleurs de maman. Pour la troisième fois. Personne y touche. La cloche sonne toute seule. Et le fossoyeur enlève sa casquette, et il me dit : ta mère refuse. Parce que dans ce cimetière, les morts peuvent refuser leur enterrement.",
+     "pause_avant": 0.2
+    }
+   ]
+  },
+  {
+   "titre": "Chapitre 1 : Le cimetière des cloches",
+   "texte": "Chez nous, le cimetière, il est en haut de la colline. Et sur chaque tombe, y'a une petite cloche. Quand quelqu'un meurt, on l'enterre comme partout. Si la cloche se tait, c'est qu'il est parti tranquille. Mais si elle sonne, la terre remonte. Toute seule. Et faut attendre. Celui qui s'occupe de tout ça, c'est monsieur Armand. Le vieux fossoyeur. Un mort qui refuse, c'est un mort qui a encore quelque chose à dire. Alors on cherche quoi. Le boulanger, par exemple. Sa cloche a sonné trois jours. Trois jours ! Jusqu'à ce que sa femme retrouve la recette de sa brioche, cachée dans un sabot. Et puis plus rien. Madame Rose, elle, c'était pour une cocotte. Elle l'avait prêtée à sa voisine. La voisine a rendu la cocotte, et la cloche s'est arrêtée dans la seconde. Et y'a eu le vieux Lucien. Lui, c'était plus dur. Il fallait que son frère lui dise pardon. Son frère a mis deux semaines à monter la colline. Et puis y'a la dame du banc. Elle, ça fait un an. Tous les jours, elle vient s'asseoir devant la tombe de son mari, et tous les jours, la cloche sonne. Elle a tout essayé. Elle sait toujours pas ce qu'il veut lui dire. Y'a qu'une seule règle, dans ce cimetière. On arrête jamais une cloche avec la main. Jamais. Une cloche, ça s'écoute.",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "Chez nous, le cimetière, il est en haut de la colline. Et sur chaque tombe, y'a une petite cloche. Quand quelqu'un meurt, on l'enterre comme partout. Si la cloche se tait, c'est qu'il est parti tranquille. Mais si elle sonne, la terre remonte. Toute seule. Et faut attendre. Celui qui s'occupe de tout ça, c'est monsieur Armand. Le vieux fossoyeur.",
+     "pause_avant": 4.4
+    },
+    {
+     "qui": "armand",
+     "texte": "Un mort qui refuse, c'est un mort qui a encore quelque chose à dire.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "moi",
+     "texte": "Alors on cherche quoi. Le boulanger, par exemple. Sa cloche a sonné trois jours. Trois jours ! Jusqu'à ce que sa femme retrouve la recette de sa brioche, cachée dans un sabot. Et puis plus rien. Madame Rose, elle, c'était pour une cocotte. Elle l'avait prêtée à sa voisine. La voisine a rendu la cocotte, et la cloche s'est arrêtée dans la seconde. Et y'a eu le vieux Lucien. Lui, c'était plus dur. Il fallait que son frère lui dise pardon. Son frère a mis deux semaines à monter la colline.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "moi",
+     "texte": "Et puis y'a la dame du banc. Elle, ça fait un an. Tous les jours, elle vient s'asseoir devant la tombe de son mari, et tous les jours, la cloche sonne. Elle a tout essayé. Elle sait toujours pas ce qu'il veut lui dire.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "moi",
+     "texte": "Y'a qu'une seule règle, dans ce cimetière. On arrête jamais une cloche avec la main. Jamais. Une cloche, ça s'écoute.",
+     "pause_avant": 0.6
+    }
+   ]
+  },
+  {
+   "titre": "Chapitre 2 : Une part de trop",
+   "texte": "Ma mère, elle connaissait la colline par cœur. On vivait tous les deux, dans la petite maison juste en dessous. Elle riait fort. Elle chantait tout le temps. Et elle faisait tout en trop. Quand elle me tricotait des moufles, elle en faisait deux paires. Pareilles. Je lui disais : mais maman, j'ai que deux mains ! Et elle répondait : C'est au cas où. À mon anniversaire, le douze mars, elle faisait un gâteau au citron. On était deux. Elle coupait trois parts. Toujours. Et la troisième, elle restait sur la table, avec une petite cuillère à côté. Je demandais : c'est pour qui ? Elle disait que c'était pour la faim de demain. Et le lendemain, la part était plus là. Le soir, elle me chantait une berceuse. Quatre notes qui montent. Et puis elle s'arrêtait. Tout le temps au même endroit. Je lui disais : y'a pas une suite ? Si. Mais la suite, elle est pas pour toi. Et tous les dimanches, elle sortait prendre l'air. Toute seule. Elle revenait avec de la terre sous ses chaussures, et les yeux un peu rouges. C'est le vent, elle disait. Moi, j'ai jamais posé de question. Franchement… on les pose jamais, les questions.",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "Ma mère, elle connaissait la colline par cœur. On vivait tous les deux, dans la petite maison juste en dessous. Elle riait fort. Elle chantait tout le temps. Et elle faisait tout en trop.",
+     "pause_avant": 1.4
+    },
+    {
+     "qui": "moi",
+     "texte": "Quand elle me tricotait des moufles, elle en faisait deux paires. Pareilles. Je lui disais : mais maman, j'ai que deux mains ! Et elle répondait :",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "maman",
+     "texte": "C'est au cas où.",
+     "pause_avant": 0.3
+    },
+    {
+     "qui": "moi",
+     "texte": "À mon anniversaire, le douze mars, elle faisait un gâteau au citron. On était deux. Elle coupait trois parts. Toujours. Et la troisième, elle restait sur la table, avec une petite cuillère à côté. Je demandais : c'est pour qui ? Elle disait que c'était pour la faim de demain. Et le lendemain, la part était plus là.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "moi",
+     "texte": "Le soir, elle me chantait une berceuse. Quatre notes qui montent. Et puis elle s'arrêtait. Tout le temps au même endroit. Je lui disais : y'a pas une suite ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "maman",
+     "texte": "Si. Mais la suite, elle est pas pour toi.",
+     "pause_avant": 0.4
+    },
+    {
+     "qui": "moi",
+     "texte": "Et tous les dimanches, elle sortait prendre l'air. Toute seule. Elle revenait avec de la terre sous ses chaussures, et les yeux un peu rouges. C'est le vent, elle disait. Moi, j'ai jamais posé de question. Franchement… on les pose jamais, les questions.",
+     "pause_avant": 0.5
+    }
+   ]
+  },
+  {
+   "titre": "Chapitre 3 : Elle refuse",
+   "texte": "Et puis maman est tombée malade. Et un mardi, on est montés sur la colline. Tout le village était là. Il faisait beau. Le cercueil est descendu, tout doucement. Monsieur Armand a remis la terre. J'ai posé les fleurs. Et là… sa cloche a sonné. Un coup. Et la terre est remontée d'un coup, jusqu'à recracher les fleurs. Personne a crié. Ici, on a l'habitude. Monsieur Armand a repris sa pelle. Il a creusé. La terre s'est refermée. Il a creusé encore. Elle s'est refermée encore. Trois fois. Elle a quelque chose à te dire, mon garçon. Cherche. Alors j'ai cherché. J'ai rapporté son livre à la bibliothèque. Il avait onze ans de retard. La cloche a sonné. J'ai avoué, pour le vase bleu. C'était pas le chat. C'était moi. La cloche a sonné. J'ai retourné toute la maison. J'ai lu ses lettres, ses listes de courses, même les étiquettes de ses confitures. J'ai dit pardon pour tout. J'ai dit merci pour tout. Je lui ai dit que je l'aimais. Et la cloche, elle sonnait toujours. Le soir, tout le monde est redescendu. Pas moi. Je me suis assis par terre, à côté d'elle. Et je lui ai dit : maman, je comprends pas.",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "Et puis maman est tombée malade. Et un mardi, on est montés sur la colline. Tout le village était là. Il faisait beau. Le cercueil est descendu, tout doucement. Monsieur Armand a remis la terre. J'ai posé les fleurs. Et là… sa cloche a sonné.",
+     "pause_avant": 1.6
+    },
+    {
+     "qui": "moi",
+     "texte": "Un coup. Et la terre est remontée d'un coup, jusqu'à recracher les fleurs. Personne a crié. Ici, on a l'habitude. Monsieur Armand a repris sa pelle. Il a creusé. La terre s'est refermée. Il a creusé encore. Elle s'est refermée encore. Trois fois.",
+     "pause_avant": 0.9
+    },
+    {
+     "qui": "armand",
+     "texte": "Elle a quelque chose à te dire, mon garçon. Cherche.",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "moi",
+     "texte": "Alors j'ai cherché. J'ai rapporté son livre à la bibliothèque. Il avait onze ans de retard. La cloche a sonné. J'ai avoué, pour le vase bleu. C'était pas le chat. C'était moi. La cloche a sonné. J'ai retourné toute la maison. J'ai lu ses lettres, ses listes de courses, même les étiquettes de ses confitures. J'ai dit pardon pour tout. J'ai dit merci pour tout. Je lui ai dit que je l'aimais. Et la cloche, elle sonnait toujours.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "moi",
+     "texte": "Le soir, tout le monde est redescendu. Pas moi. Je me suis assis par terre, à côté d'elle. Et je lui ai dit : maman, je comprends pas.",
+     "pause_avant": 0.8
+    }
+   ]
+  },
+  {
+   "titre": "Chapitre 4 : La deuxième cloche",
+   "texte": "Il était minuit. Y'avait du brouillard partout, au ras des tombes. Et la cloche de maman s'est remise à sonner. Mais doucement, cette fois. Quatre notes. Quatre notes qui montent. Je les connaissais, ces notes. C'était la berceuse. Et là… une autre cloche a répondu. Tout au fond. Contre le mur, là où personne va jamais. Et elle jouait pas la même chose. Elle jouait la suite. J'ai pris ma lampe, et je l'ai suivie. J'ai passé la grande allée. J'ai passé la dame du banc, elle dormait. J'ai passé la chapelle. Et derrière la chapelle, y'a un endroit que j'avais jamais vu. Un petit carré d'herbe. Bien coupée. Et au milieu, une tombe. Minuscule. Sans nom. Quelqu'un s'en occupait. Y'avait des fleurs fraîches. Les mêmes que dans notre cuisine. Y'avait une petite cuillère. Et posées sur la pierre, bien rangées, y'avait des moufles. Des toutes petites. Des moyennes. Des plus grandes. Une paire par hiver. Exactement les miennes. J'ai enlevé la mousse avec mon doigt. Pas de nom. Juste une date. Le douze mars. Et l'année, c'était la mienne.",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "Il était minuit. Y'avait du brouillard partout, au ras des tombes. Et la cloche de maman s'est remise à sonner. Mais doucement, cette fois. Quatre notes. Quatre notes qui montent. Je les connaissais, ces notes. C'était la berceuse.",
+     "pause_avant": 1.6
+    },
+    {
+     "qui": "moi",
+     "texte": "Et là… une autre cloche a répondu.",
+     "pause_avant": 1.4
+    },
+    {
+     "qui": "moi",
+     "texte": "Tout au fond. Contre le mur, là où personne va jamais. Et elle jouait pas la même chose. Elle jouait la suite.",
+     "pause_avant": 1.0
+    },
+    {
+     "qui": "moi",
+     "texte": "J'ai pris ma lampe, et je l'ai suivie. J'ai passé la grande allée. J'ai passé la dame du banc, elle dormait. J'ai passé la chapelle. Et derrière la chapelle, y'a un endroit que j'avais jamais vu. Un petit carré d'herbe. Bien coupée. Et au milieu, une tombe. Minuscule. Sans nom.",
+     "pause_avant": 0.8
+    },
+    {
+     "qui": "moi",
+     "texte": "Quelqu'un s'en occupait. Y'avait des fleurs fraîches. Les mêmes que dans notre cuisine. Y'avait une petite cuillère. Et posées sur la pierre, bien rangées, y'avait des moufles. Des toutes petites. Des moyennes. Des plus grandes. Une paire par hiver. Exactement les miennes.",
+     "pause_avant": 0.9
+    },
+    {
+     "qui": "moi",
+     "texte": "J'ai enlevé la mousse avec mon doigt. Pas de nom. Juste une date. Le douze mars. Et l'année, c'était la mienne.",
+     "pause_avant": 0.9
+    }
+   ]
+  },
+  {
+   "titre": "Chapitre 5 : Le douze mars",
+   "texte": "J'ai entendu des pas derrière moi. C'était monsieur Armand, avec sa lanterne. Il a vu la tombe. Il a vu ma lampe sur la date. Et il a baissé les yeux. Ce jour-là, ta mère a eu deux enfants. Un seul a respiré. Un frère. J'avais un frère. On était arrivés ensemble, le même jour. Et moi, je l'avais jamais su. J'étais pas en colère. J'étais juste… à moitié. Comme si on venait de me dire où était l'autre moitié. J'ai demandé : pourquoi elle m'a rien dit ? Elle a essayé. Chaque année, à ton anniversaire. Mais t'étais si content, avec ton gâteau. Elle osait pas. La part de trop. Les moufles. La suite de la chanson. Elle me l'avait dit cent fois, en fait. C'est moi qui avais pas entendu. Tous les dimanches, elle venait ici. Elle lui racontait ta semaine. Tes notes, tes bêtises, ta dent cassée. Lui, il te connaît, tu sais. Y'a que toi qui le connais pas. Les deux cloches sonnaient de plus en plus fort. Une devant la chapelle. Une derrière. Comme deux personnes qui s'appellent dans le noir. Alors je me suis mis entre les deux. J'ai pris ma respiration. Et j'ai dit, à voix haute, pour la première fois de ma vie : J'ai un frère. Et les deux cloches se sont tues. En même temps.",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "J'ai entendu des pas derrière moi. C'était monsieur Armand, avec sa lanterne. Il a vu la tombe. Il a vu ma lampe sur la date. Et il a baissé les yeux.",
+     "pause_avant": 1.4
+    },
+    {
+     "qui": "armand",
+     "texte": "Ce jour-là, ta mère a eu deux enfants. Un seul a respiré.",
+     "pause_avant": 0.9
+    },
+    {
+     "qui": "moi",
+     "texte": "Un frère. J'avais un frère. On était arrivés ensemble, le même jour. Et moi, je l'avais jamais su. J'étais pas en colère. J'étais juste… à moitié. Comme si on venait de me dire où était l'autre moitié. J'ai demandé : pourquoi elle m'a rien dit ?",
+     "pause_avant": 1.6
+    },
+    {
+     "qui": "armand",
+     "texte": "Elle a essayé. Chaque année, à ton anniversaire. Mais t'étais si content, avec ton gâteau. Elle osait pas.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "moi",
+     "texte": "La part de trop. Les moufles. La suite de la chanson. Elle me l'avait dit cent fois, en fait. C'est moi qui avais pas entendu.",
+     "pause_avant": 0.8
+    },
+    {
+     "qui": "armand",
+     "texte": "Tous les dimanches, elle venait ici. Elle lui racontait ta semaine. Tes notes, tes bêtises, ta dent cassée. Lui, il te connaît, tu sais. Y'a que toi qui le connais pas.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "moi",
+     "texte": "Les deux cloches sonnaient de plus en plus fort. Une devant la chapelle. Une derrière. Comme deux personnes qui s'appellent dans le noir. Alors je me suis mis entre les deux. J'ai pris ma respiration. Et j'ai dit, à voix haute, pour la première fois de ma vie :",
+     "pause_avant": 0.9
+    },
+    {
+     "qui": "moi",
+     "texte": "J'ai un frère.",
+     "pause_avant": 0.9
+    },
+    {
+     "qui": "moi",
+     "texte": "Et les deux cloches se sont tues. En même temps.",
+     "pause_avant": 1.6
+    }
+   ]
+  },
+  {
+   "titre": "Chapitre 6 : Présentés",
+   "texte": "Au matin, tout le village est remonté. Le soleil arrivait à peine. Et la terre s'est refermée sur maman. Toute seule. Tout doucement. Comme une couverture. Elle avait pas refusé son enterrement. Elle avait refusé de partir sans nous présenter. La dame du banc avait tout vu. Elle m'a pris la main. Et puis elle s'est tournée vers la tombe de son mari. Et elle a posé la seule question qu'elle avait jamais osé poser. Qui tu voulais me présenter ? Sa cloche s'est arrêtée. Un an. Un an qu'elle cherchait ce qu'il voulait dire. Et il fallait juste demander qui. Aujourd'hui, mon frère a un nom. C'est moi qui l'ai choisi. Il est gravé sur la pierre, juste au-dessus de la date. Je vais le voir tous les dimanches. Je lui raconte ma semaine. Je reviens avec de la terre sous mes chaussures. Et quand on me demande, je dis pas que c'est le vent. Le douze mars, je fais un gâteau au citron. Je suis tout seul à table, et je coupe trois parts. Y'en a pas une de trop. Et l'hiver, quand la neige tombe sur la colline, des fois, je chante la berceuse. En entier. La suite aussi. Y'a peut-être quelque chose qu'on a jamais osé te dire, chez toi. Et ça fait peut-être des années qu'on te le dit autrement. Et toi, tu aurais voulu savoir ?",
+   "repliques": [
+    {
+     "qui": "moi",
+     "texte": "Au matin, tout le village est remonté. Le soleil arrivait à peine. Et la terre s'est refermée sur maman. Toute seule. Tout doucement. Comme une couverture. Elle avait pas refusé son enterrement. Elle avait refusé de partir sans nous présenter.",
+     "pause_avant": 1.6
+    },
+    {
+     "qui": "moi",
+     "texte": "La dame du banc avait tout vu. Elle m'a pris la main. Et puis elle s'est tournée vers la tombe de son mari. Et elle a posé la seule question qu'elle avait jamais osé poser.",
+     "pause_avant": 0.8
+    },
+    {
+     "qui": "dame",
+     "texte": "Qui tu voulais me présenter ?",
+     "pause_avant": 0.5
+    },
+    {
+     "qui": "moi",
+     "texte": "Sa cloche s'est arrêtée. Un an. Un an qu'elle cherchait ce qu'il voulait dire. Et il fallait juste demander qui.",
+     "pause_avant": 0.8
+    },
+    {
+     "qui": "moi",
+     "texte": "Aujourd'hui, mon frère a un nom. C'est moi qui l'ai choisi. Il est gravé sur la pierre, juste au-dessus de la date. Je vais le voir tous les dimanches. Je lui raconte ma semaine. Je reviens avec de la terre sous mes chaussures. Et quand on me demande, je dis pas que c'est le vent.",
+     "pause_avant": 0.8
+    },
+    {
+     "qui": "moi",
+     "texte": "Le douze mars, je fais un gâteau au citron. Je suis tout seul à table, et je coupe trois parts. Y'en a pas une de trop. Et l'hiver, quand la neige tombe sur la colline, des fois, je chante la berceuse. En entier. La suite aussi.",
+     "pause_avant": 0.7
+    },
+    {
+     "qui": "moi",
+     "texte": "Y'a peut-être quelque chose qu'on a jamais osé te dire, chez toi. Et ça fait peut-être des années qu'on te le dit autrement. Et toi, tu aurais voulu savoir ?",
+     "pause_avant": 0.8
+    }
+   ]
+  }
+ ]
+}

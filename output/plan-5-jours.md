@@ -34,7 +34,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | N° | Version longue de | Statut | Problèmes |
 |---|---|---|---|
 | L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres) ; décor à suivre | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
-| L2 | Le cimetière où les morts refusent leur enterrement | à écrire | voix : quota ElevenLabs |
+| L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, environ 8 min 10, 6 chapitres) ; décor à suivre | voix : environ 3 200 crédits ElevenLabs, en attente de recharge |
 | L3 | Bakoutoubo | à écrire | voix : quota ElevenLabs |
 | L4 | Les masques qui changent | à écrire | voix : quota ElevenLabs |
 | L5 | Tout ce qu'on trouve devient à soi | à écrire | voix : quota ElevenLabs |
