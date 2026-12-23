@@ -195,7 +195,7 @@ function combat(d: Donnees, T: number): ActeurM[] {
   const vu: V3 | undefined = T >= cut(d, 1, 157) && T < cut(d, 1, 164) ? [D.p2[0] - (sD * (D.p2[2] - D.p1[2]) * 1.0) / lD, 2.25, D.p2[2] + (sD * (D.p2[0] - D.p1[0]) * 1.0) / lD] : undefined;
   const jug = T >= cut(d, 1, 164), z = jug ? -1.0 : 0;
   const at = (p: V3): V3 => [p[0], p[1], p[2] + z], pr: V3 = [1.0, h, jug ? -2.1 : -1.95];
-  return [...juges, boxeur(T, { id: "ali", p: at(D.p1), ry: D.ry1, ech: EN, style: ALI.enfantBoxe, face: F("plisse", "colere", "pince", [0, 0], ["sueur"]), regard: vu }, co), boxeur(T, { id: "rival", p: at(D.p2), ry: D.ry2, ech: EN, style: QUI.rival, face: F("plisse", "plat", "pince", [0, 0], ["sueur"]), jeu: "pesant" }, co), tient("arbitre", pr, -0.3, 1, QUI.arbitre, F("normal", "plat", "ferme"), T, { regard: [0, 2, 0], torse: 0.2, bg: [-0.5, 0.3, -0.5], bd: [-0.5, 0.3, -0.5] })];
+  return [...juges, boxeur(T, { id: "ali", p: at(D.p1), ry: D.ry1, ech: EN, style: ALI.enfantBoxe, face: F("plisse", "colere", "pince", [0, 0], ["sueur"]), regard: vu, garde: vu ? 0.02 : undefined }, co), boxeur(T, { id: "rival", p: at(D.p2), ry: D.ry2, ech: EN, style: QUI.rival, face: F("plisse", "plat", "pince", [0, 0], ["sueur"]), jeu: "pesant" }, co), tient("arbitre", pr, -0.3, 1, QUI.arbitre, F("normal", "plat", "ferme"), T, { regard: [0, 2, 0], torse: 0.2, bg: [-0.5, 0.3, -0.5], bd: [-0.5, 0.3, -0.5] })];
 }
 
 // ------------------------------------------------------------------ L'école
@@ -210,7 +210,7 @@ function ecole(d: Donnees, T: number): ActeurM[] {
     const tc: V3 = [12.2, 4.6, 0.2], q: Pose = { ...base.pose, tete: [regarde([p[0], -0.5, p[2]], PI, e, tc)[0], -0.2 + 0.03 * Math.sin(T * 1.3), 0.14] };
     L.push(acteur("ali", p, PI, e, saisir(p, PI, e, q, { d: [p[0] + 0.3, 1.46, p[2] - 0.52], g: [p[0] - 0.36, 1.2, p[2] - 0.72] }), QUI.lyceen, F("haut", "doux", "sourire", [-0.35, -0.3], ["joues"]), { posture: "assis", etat: { saisit: ["pupitre"], touche: ["prof"] } }));
     PUPITRES.forEach((v, i) => { if (i === 2) return; const u = k01(T, M1(d, 180) + 0.1 * i, M1(d, 180) + 0.3 + 0.1 * i); const b = pose(`eleve${i}`, v, PI, e, hs, eleve(i), F(u > 0.5 ? "joie" : "bas", "doux", u > 0.5 ? "sourire" : "ferme"), T, { g: i, tete: u > 0.05 ? undefined : [0, 0.3, 0], regard: u > 0.05 ? [p[0], 1.8, p[2]] : undefined, figurant: true, etat: { saisit: ["pupitre"] } }); L.push(acteur(b.id, v, PI, e, saisir(v, PI, e, b.pose, { d: [v[0] + 0.3, 1.22, v[2] - 0.8], g: [v[0] - 0.36, 1.22, v[2] - 0.75] }), b.style, b.face, { posture: "assis", figurant: true, etat: { saisit: ["pupitre"] } })); });
-    L.push(tient("prof", pp, PI / 2 + 0.1, 0.98, QUI.prof, F("plisse", "colere", "pince"), T, { regard: [p[0], 1.7, p[2]], bg: G.croise(), bd: [-0.8, -0.5, -1.85], torse: 0.06, etat: { touche: ["ali"] } }));
+    L.push(tient("prof", pp, 2.25, 0.98, QUI.prof, F("plisse", "colere", "pince"), T, { regard: [p[0] - 0.2, 1.7, p[2] - 0.9], bg: G.hanche(), bd: G.hanche(), torse: 0.06, etat: { touche: ["ali"] } }));
     return L;
   }
   if (T < cut(d, 1, 195)) {

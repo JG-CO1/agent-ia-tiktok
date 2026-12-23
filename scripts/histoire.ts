@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { empaqueter } from "./paquet";
-import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderFrames, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import { synthesize, resolveVoiceId } from "../src/voice/voice";
 import { chaine } from "../src/lib/config";
 import { processVoice } from "../src/voice/voice";
@@ -342,13 +342,23 @@ async function rendu() {
     const echelle = Number(process.env.ECHELLE ?? 0.3);
     let n = 0;
     const debutPlanche = Date.now();
+    const images = instants.map((i) => Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(i.t * composition.fps))));
+    const format = (spec as { format?: string }).format;
+    // Une seule page pour toute la planche (image n° i = instant i, voir video/histoire/Planche.tsx), et 3D calculée à la définition utile : PLANCHE_LENTE=1 pour l'ancienne méthode
+    const rapide = !process.env.PLANCHE_LENTE && (format === "blocs" || format === "longue");
+    if (rapide) {
+      const p = { ...props, instants: images, dpr: Number(process.env.DPR ?? Math.min(1, echelle * 1.25)) };
+      await renderFrames({ composition: { ...composition, durationInFrames: Math.max(composition.durationInFrames, images.length), props: p }, frameRange: [0, images.length - 1], serveUrl, inputProps: p, outputDir: tmp, imageSequencePattern: "[frame].[ext]", imageFormat: "jpeg", jpegQuality: 88, scale: echelle, concurrency: 1, muted: true, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, onStart: () => undefined, onFrameUpdate: () => undefined });
+      for (const f of fs.readdirSync(tmp)) { const k = /^0*(\d+)\.jpe?g$/.exec(f); if (k) fs.renameSync(path.join(tmp, f), path.join(tmp, `p${k[1].padStart(3, "0")}.tmp`)); }
+      for (const f of fs.readdirSync(tmp)) if (f.endsWith(".tmp")) fs.renameSync(path.join(tmp, f), path.join(tmp, `${f.slice(1, 4)}.jpeg`));
+      n = images.length;
+    }
     // un seul navigateur pour toutes les images : le relancer à chaque fois coûtait plusieurs secondes par image
-    const navigateur = await openBrowser("chrome", { browserExecutable, chromiumOptions });
-    for (const i of instants) {
-      const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(i.t * composition.fps)));
+    const navigateur = rapide ? null : await openBrowser("chrome", { browserExecutable, chromiumOptions });
+    if (navigateur) for (const frame of images) {
       await renderStill({ composition, serveUrl, output: path.join(tmp, `${String(n++).padStart(3, "0")}.jpeg`), frame, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, scale: echelle, imageFormat: "jpeg", jpegQuality: 88, puppeteerInstance: navigateur });
     }
-    await navigateur.close({ silent: true });
+    await navigateur?.close({ silent: true });
     console.log(`${instants.length} images en ${((Date.now() - debutPlanche) / 1000).toFixed(0)} s`);
     // 12 images par page (6 colonnes × 2 rangées) : assez grand pour juger chaque cadrage
     const parPage = Number(process.env.PAR_PAGE ?? 12);

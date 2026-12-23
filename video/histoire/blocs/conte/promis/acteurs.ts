@@ -415,7 +415,7 @@ function calc(d: Donnees, T: number): ActeurM[] {
     }
     case "pelote": case "perdu": {
       A.push(papaPelote(d, T));
-      const p: V3 = [0.95, 0, 0.6], ry = PI + 0.35, deb = k01(T, e.c.pelote + 0.3, e.c.pelote + 1.1);
+      const p: V3 = [2.05, 0, 1.2], ry = PI + 0.6, deb = k01(T, e.c.pelote + 0.3, e.c.pelote + 1.1);
       let pose = mixP(aGenoux(T, 0.05, { torse: 0.15 }), plante(p, ry, ECH.lina, { ...tient(T, p, ry, ECH.lina), torse: 0.05 }), deb);
       pose = { ...pose, tete: [0.1, -0.12, 0], bd: [-1.7, -0.35, -1.9] };
       if (s === "pelote") A.push(lina(T, p, ry, ECH.lina, pose, F("grand", "haut", "o"), { neige: 0.3, o: { posture: deb > 0.8 ? "debout" : "genoux", etat: { enLair: true } } }));
@@ -427,11 +427,11 @@ function calc(d: Donnees, T: number): ActeurM[] {
       let b = tient(T, pp, rp, ECH.papa, { torse: mel(0.02, 0.05, serre) - ch, roulis: berce, tete: [mel(-0.15, 0.5, serre), mel(0.14, 0.22, serre), mel(0, 0.04, serre)], bg: [-1.3, 0.62, -0.25], bd: [-1.3, 0.62, -0.25] }, 2);
       if (c > 0) b = saisir(pp, rp, ECH.papa, b, { g: [fin[0] - 0.3, 1.02, fin[2] + 0.3], d: [fin[0] - 0.34, 1.3, fin[2] - 0.22] }, c);
       A.push(papa(T, pp, rp, b, T < e.contact ? F("normal", "haut", "sourire", [0, 0.2], ["joues"], 1) : F("ferme", "triste", "sourire", [0, 0], ["joues"], 2), { givre: 1, pliG: 0.4, pliD: 0.4, o: { etat: { touche: ["lina"], saisit: ["tapis"] } } }));
-      const j = trajet([[-1.75, 1.75], [-0.85, 0.35], [fin[0], fin[2]]], e.court, 5.2, { ryFin: PI / 2, arrivee: e.contact - 0.02 }), m = suit(j, T, ECH.lina, () => 0, { amp: 0.8 });
+      const j = trajet([[-1.95, 0.55], [-0.95, 0.12], [fin[0], fin[2]]], e.court, 5.2, { ryFin: PI / 2, arrivee: e.contact - 0.02 }), m = suit(j, T, ECH.lina, () => 0, { amp: 0.8 });
       let q: Pose = { ...m.pose };
       const ba = k01(T, e.contact - 0.35, e.contact - 0.02), ouvert: [number, number, number] = [-1.45, 0.55, -0.2];
       q.bg = mixM(q.bg, ouvert, ba); q.bd = mixM(q.bd, ouvert, ba);
-      q = { ...q, torse: mel(q.torse ?? 0, 0.1, c), roulis: berce, tete: [mel(-0.35, -1.02, serre), mel(0, 0.05, serre), mel(0, -0.06, serre)] };
+      q = { ...q, torse: mel(q.torse ?? 0, 0.1, c), roulis: berce, tete: [mel(-0.85, -1.02, serre), mel(0, 0.05, serre), mel(0, -0.06, serre)] };
       if (c > 0) q = saisir(m.p, m.ry, ECH.lina, q, { g: [pp[0] - 0.12, 1.2, pp[2] - 0.56], d: [pp[0] - 0.16, 1.16, pp[2] + 0.56] }, c);
       A.push(lina(T, m.p, m.ry, ECH.lina, q, T < e.contact - 0.1 ? F("grand", "triste", "rire", [0, 0], ["joues"], 2) : F(T > e.contact + 1.5 ? "ferme" : "normal", "triste", "sourire", [0, 0], ["joues"], 2), { pliG: 0.3, pliD: 0.3, o: { etat: { touche: ["papa"], enLair: false } } }));
       break;

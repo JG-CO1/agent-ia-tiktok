@@ -167,12 +167,14 @@ function rue(amb: Ambiance): ListeO {
   for (const [x, z, h] of [[-3.3, 9.4, 3.2], [3.3, -9.2, 3.4], [-3.3, -8.6, 2.9], [3.2, -15.5, 3.3], [-3.3, -20.5, 3.4], [3.3, 16.5, 3.2]] as V3[]) sapin(L, [x, solRue(0, z), z], h, { g: x + z, neige: hiver });
   if (hiver) bonhomme(L, [3.05, solRue(0, -0.9), -0.9], -0.9);
   // guirlandes de fanions en papier (beau temps) : rien ; en hiver, les câbles des guirlandes (ampoules dans les effets)
-  if (hiver) for (const G2 of GUIRLANDES) for (let i = 0; i < 12; i++) tube(L, pointG(G2, i / 12), pointG(G2, (i + 1) / 12), 0.035, "#2A3A34", "mat");
+  if (hiver) for (const G2 of GUIRLANDES.filter((_, i) => tendue(amb, i))) for (let i = 0; i < 12; i++) tube(L, pointG(G2, i / 12), pointG(G2, (i + 1) / 12), 0.035, "#2A3A34", "mat");
   montagne(L, amb);
   return L;
 }
 /** Guirlandes tendues d'une façade à l'autre : [z gauche, z droite, hauteur au-dessus de la rue]. */
 export const GUIRLANDES: V3[] = [[13.5, 12.4, 5.0], [7.6, 8.6, 4.9], [1.2, 0.4, 5.1], [-5.2, -6.4, 5.0], [-11.4, -10.2, 5.1], [-17, -18.2, 5.0], [-24, -23, 5.1], [-31, -32, 5.0]];
+/** Le soir de la fête, celle qui passerait devant le panneau du lendemain n'est pas tendue. */
+export const tendue = (amb: string, i: number): boolean => amb !== "fete" || i !== 2;
 export const pointG = (g: V3, u: number): V3 => { const z = mel(g[0], g[1], u); return [mel(-FACADE, FACADE, u), solRue(0, z) + g[2] - 1.05 * 4 * u * (1 - u) * 0.8, z]; };
 function bonhomme(L: ListeO, p: V3, ry: number): void {
   const M = repere(p, ry);

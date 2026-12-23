@@ -33,7 +33,7 @@ ensureFonts();
  */
 export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string>; /** titre plein écran après l'ouverture à froid : [nom, sous-titre] */ carton_titre?: string[] };
 export type MiniatureLongue = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
-export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue };
+export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue; /** définition réduite des planches de contrôle */ dpr?: number };
 
 /** Ensembles de mises en scène 16:9 : « longue » (10 règles…) et « sportif » (La vie de… racontée façon blocs). Choisi par `spec.mise_en_scene`. */
 const ENSEMBLES = {
@@ -125,7 +125,7 @@ const CartonTitre: React.FC<{ lignes: string[]; minutage: Minutage; t: number }>
   );
 };
 
-export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => {
+export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature, dpr }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = miniature ? miniature.t : frame / fps;
@@ -163,7 +163,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature }) => 
 
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
-      <ThreeCanvas flat={!cine} shadows={cine ? "percentage" : false} width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.1, far: 950 }} gl={cine ? ({ antialias: true, outputBufferType: THREE.HalfFloatType } as never) : { antialias: true }} style={{ background: ciel }}>
+      <ThreeCanvas {...(dpr ? { dpr } : {})} flat={!cine} shadows={cine ? "percentage" : false} width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.1, far: 950 }} gl={cine ? ({ antialias: true, outputBufferType: THREE.HalfFloatType } as never) : { antialias: true }} style={{ background: ciel }}>
         <color attach="background" args={[ciel]} />
         {etat.brouillard && <fog attach="fog" args={[etat.brouillard[0], etat.brouillard[1], etat.brouillard[2]]} />}
         <ReglageCamera cam={etat.cam} />

@@ -46,7 +46,7 @@ function calcul(d: Donnees) {
   const nuit = f(d, 6, 28) + 0.22;
   return {
     c, fc,
-    /** bips du scanner */ bip1: 0.06, bip2: 0.86, bip3: t(d, 0, 8) - 0.05,
+    /** bips du scanner */ bip1: -0.04, bip2: 0.86, bip3: t(d, 0, 8) - 0.05,
     bulle: c("s2p1") + 0.3, plaque: t(d, 1, 7) - 0.04, penche: t(d, 1, 9) - 0.12,
     vide: c("s3p2") + 0.18, chaussette: t(d, 2, 9) - 0.02, clic1: t(d, 2, 13) - 0.02, clic2: t(d, 2, 14) + 0.12, clic3: t(d, 2, 16) - 0.02, debout: t(d, 2, 17), fier: t(d, 2, 20),
     grogne: t(d, 3, 4) - 0.1, croque: c("s4p2") + 0.16,
@@ -62,39 +62,45 @@ function calcul(d: Donnees) {
 }
 
 // ------------------------------------------------------------------ Places du magasin
-/** dessus du comptoir */
+/** dessus du comptoir, demi-profondeur */
 export const HC = 1.3;
+export const PC = 0.48;
 export const ECH = { theo: 0.86, mere: 0.98, vendeuse: 0.97, parfait: 0.86, cliente: 0.84 };
 export const T1: V3 = [0, 0, 0.3];
-/** Théo retourné vers les clients (jambes de l'autre côté) */
-export const T2: V3 = [0, 0, -0.3];
-export const V1: V3 = [-1.42, 0, 0.98];
-/** la vendeuse se rapproche pour appuyer sur le nez et tamponner */
-export const V3P: V3 = [-1.16, 0, 1.12];
-export const M1: V3 = [1.12, 0, -1.05];
+export const V1: V3 = [-1.38, 0, 1.0];
+/** la vendeuse se rapproche pour appuyer sur le nez, enlever le téléphone, tamponner */
+export const V3P: V3 = [-1.14, 0.36, 1.16];
+export const M1: V3 = [1.12, 0, -0.98];
+export const M3: V3 = [0.98, 0, -0.98];
 /** file d'attente, vers −z */
 export const FILE: Array<{ p: V3; i: number }> = [
-  { p: [-0.28, 0, -2.9], i: 0 }, { p: [-0.68, 0, -4.3], i: 1 }, { p: [-1.1, 0, -5.75], i: 2 }, { p: [-1.5, 0, -7.2], i: 3 }, { p: [-1.95, 0, -8.6], i: 4 }, { p: [-2.4, 0, -10.0], i: 5 },
+  { p: [-0.35, 0, -3.1], i: 0 }, { p: [-0.75, 0, -4.5], i: 1 }, { p: [-1.15, 0, -5.9], i: 2 }, { p: [-1.6, 0, -7.3], i: 3 }, { p: [-2.05, 0, -8.7], i: 4 }, { p: [-2.5, 0, -10.0], i: 5 },
 ];
-export const TAPIS = { x: 1.8, y: 0.8, z0: 0.6, z1: 6.5 };
-export const M6: V3 = [1.0, 0, -2.1];
-export const P6: V3 = [-0.92, 0, -2.1];
-export const SOCLE: V3 = [0.95, 0.56, 1.1];
+/** tapis roulant : sort du rideau de lanières (z0) et avance vers la caméra */
+export const TAPIS = { x: 5.0, y: 0.8, z0: -3.2, z1: 4.4 };
+export const PT0 = -4.3, PT1 = 2.3;
+export const M6: V3 = [0.62, 0, -1.75];
+export const P6: V3 = [-0.78, 0, -2.2];
+export const SOCLE: V3 = [1.3, 0.5, 1.0];
+/** caddie à la caisse */
+export const K10: V3 = [0, 0, 2.75];
+export const M10: V3 = [0.98, 0, 1.3];
+export const V10: V3 = [-1.2, 0, 1.5];
 // ------------------------------------------------------------------ Rayon
 /** plancher des boîtes du bas, pas entre deux boîtes */
 export const YB = 0.4;
 export const PAS = 2.2;
 export const BOITE: V3 = [1.96, 2.95, 1.3];
 export const T7: V3 = [0, YB, 0.02];
-export const C7: V3 = [0.05, 0, 1.78];
-export const C7B: V3 = [1.3, 0, 1.75];
-export const M9A: V3 = [1.42, 0, 1.75];
-export const T9: V3 = [-0.12, 0, 1.75];
-export const M9: V3 = [0.98, 0, 1.72];
+export const C7: V3 = [0.12, 0, 1.72];
+export const T9: V3 = [-0.42, 0, 1.75];
+export const M9: V3 = [0.66, 0, 1.62];
+export const K9: V3 = [1.75, 0, 3.3];
 // ------------------------------------------------------------------ Chambre : tête du lit vers −z
 export const LIT_H = 0.72;
-export const PARF8: V3 = [0.02, 0, 1.45];
-export const PARF8B: V3 = [1.6, 0, -0.75];
+export const PARF8: V3 = [0.02, 0, 1.75];
+export const PARF8B: V3 = [1.75, 0, -0.9];
+export const MERE8: V3 = [0, 0, -2.0];
 // ------------------------------------------------------------------ Caddie (avant vers +z local)
 export const FOND = 0.66;
 export const cap = (a: V3, b: V3): number => Math.atan2(b[0] - a[0], b[2] - a[2]);

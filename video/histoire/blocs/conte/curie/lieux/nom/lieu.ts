@@ -200,7 +200,7 @@ const effets = (d: Donnees, T: number, cam: Cam3, ou: string): ListeO => {
   return L;
 };
 /** Sièges de la pièce des Curie : vrais appuis pour le détecteur. */
-const mobile = (d: Donnees, T: number, ou: string): ListeO => { const L = liste(), s = H.seg(d, T); if (ou === "maison" && s.startsWith("COM")) tabouretBois(L, [0.92, 0, -1.42], 0.46, 0.2); if (ou === "maison" && s.startsWith("SEU")) for (const x of [-0.92, 0.92]) tabouretBois(L, [x, 0, -1.42], 0.46, x); return L; };
+const mobile = (d: Donnees, T: number, ou: string): ListeO => { const L = liste(), s = H.seg(d, T); if (ou === "maison" && s.startsWith("COM")) tabouretBois(L, [1.02, 0, -1.42], 0.46, 0.2); if (ou === "maison" && s.startsWith("SEU")) for (const x of [-0.92, 0.92]) tabouretBois(L, [x, 0, -1.42], 0.46, x); return L; };
 
 // ------------------------------------------------------------------ Lumières
 const LP = (p: V3, c: string, i: number, dd = 9): Lampe => ({ p, c, i, dd });

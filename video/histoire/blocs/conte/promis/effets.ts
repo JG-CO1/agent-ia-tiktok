@@ -7,7 +7,7 @@ import { bx, cy, liste, sp, tube, type ListeO } from "../atelier/dessin";
 import { texHalo, texHaloChaud } from "../atelier/toile";
 import { PI, alea, borne, fen, k01, lisse, mel, pt, sursaut, tr, type V3 } from "../fleurs/poses";
 import { FOULE, R_PEL, gens, pelote, saison, sqDe } from "./acteurs";
-import { COL, E_MUR, FACADE, FAUTEUIL, GUIRLANDES, LINA_Z, PASSE, S_AVANT, S_FOND, S_H, S_X, pointG, sapin, solRue } from "./decors";
+import { COL, E_MUR, FACADE, FAUTEUIL, GUIRLANDES, LINA_Z, PASSE, S_AVANT, S_FOND, S_H, S_X, pointG, sapin, solRue, tendue } from "./decors";
 import { ROUGE, boucles, corde, melFil, pasEgaux, pend, tendu } from "./fil";
 import { DEVANT, DIR_FIL, E, FILE_X, LINA_F, filFile, glissade, seg, t, vecu, versCol, type Donnees, type Plan } from "./histoire";
 import { add, dist, mv, poignet, type SqP } from "./outils";
@@ -63,8 +63,9 @@ function gerbe(L: ListeO, d: Donnees, T: number, cam: V3, plan: Plan, depuis = -
 }
 const COUL = ["#FFC24A", "#FFE9A8", "#7AD8C0", "#FF9ACB", "#8AB8FF"];
 /** Ampoules des guirlandes ; `on(i)` = éclat 0..1 de la guirlande i. */
-function guirlandes(L: ListeO, on: (i: number) => number, T: number, cam: V3): void {
+function guirlandes(L: ListeO, on: (i: number) => number, T: number, cam: V3, ou: string): void {
   GUIRLANDES.forEach((g, i) => {
+    if (!tendue(ou, i)) return;
     const k = on(i);
     for (let j = 0; j <= 14; j++) {
       const p = pointG(g, j / 14), q: V3 = [p[0], p[1] - 0.12, p[2]];
@@ -175,7 +176,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const rue = ["jour", "gris", "or", "nuit", "fete"].includes(ou);
   if (rue) {
     const vil = (i: number) => (s === "ville" || s === "lache" ? k01(T, e.c.ville + 0.1 + 0.12 * i, e.c.ville + 0.3 + 0.12 * i) * (T > e.rupture ? 0.55 + 0.45 * Math.exp(-(T - e.rupture) * 6) : 1) : s === "mou" || s === "fini" ? 0.3 : s === "attrape" ? 0.34 : s === "renfort" ? 0.45 : ou === "fete" ? 1 : 0);
-    guirlandes(L, vil, T, C); if (ou === "nuit" || ou === "fete") sapinsLumineux(L, T, (i) => Math.max(ou === "fete" ? 1 : 0.35, vil(i)));
+    guirlandes(L, vil, T, C, ou); if (ou === "nuit" || ou === "fete") sapinsLumineux(L, T, (i) => Math.max(ou === "fete" ? 1 : 0.35, vil(i)));
     flocons(L, T, cam, s === "mou" || s === "fini" ? 130 : ou === "or" ? 40 : 90, s === "mou" || s === "fini" ? 0.55 : 1.1, tetes);
   }
   if (ou === "nuit") lueur(L, C, 1, s === "fini" || s === "mou" ? mv([COL[0] + 3, COL[1] - 3, COL[2] + 20], [COL[0] + 7, COL[1] - 14, COL[2] + 34], k01(T, e.c.mou, e.c.rentre)) : COL, T);

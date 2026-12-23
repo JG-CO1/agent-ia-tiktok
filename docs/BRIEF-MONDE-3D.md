@@ -48,3 +48,5 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 
 ## Rapport final (court)
 Nombre de plans, résultat du détecteur, planches regardées, ce qui reste imparfait. Dis franchement ce qui n'est pas vérifié.
+
+> **Planches rapides (23 déc., 02 h 02)** : toute la planche se calcule dans une seule page, à la définition utile : quatre fois plus vite, mêmes images. Regroupe 12 à 24 instants par planche. `PLANCHE_LENTE=1` garde l'ancienne méthode.

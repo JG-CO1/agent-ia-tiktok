@@ -73,7 +73,7 @@ function foyer(): ListeO {
 }
 
 // ------------------------------------------------------------------ La colline : les deux femmes, la voiture, face aux lumières
-export const COL = { voiture: [2.7, 0, -3.4] as V3, ry: -0.42 };
+export const COL = { voiture: [3.7, 0, -5.2] as V3, ry: -0.42 };
 function colline(): ListeO {
   const L = liste(); sol(L, 0, -20, 160, 70, "#4A5444", "herbe"); for (let i = 0; i < 90; i++) { const x = (alea(i * 3) - 0.5) * 22, z = -12 + 14.5 * alea(i * 7), h = 0.12 + 0.24 * alea(i); if (Math.abs(x) < 1.8 && z > -0.5) continue; for (let k = 0; k < 3; k++) B(L, [x + 0.05 * k, h / 2, z], [0.045, h, 0.03], nuance("#5E7050", 0.8 + 0.5 * alea(i + k)), "herbe", [0, i, 0.25 * (k - 1)]); }
   voiture(L, repere(COL.voiture, COL.ry), { boue: 1, phares: 0.55 }); arbreNu(L, [-6.4, 0, -7], 8, 3, "#3A3634"); arbreNu(L, [9.5, 0, -11], 9, 7, "#3A3634"); for (let i = 0; i < 9; i++) sp(L, [-70 + i * 18, -3, -52 - 10 * alea(i)], [34, 15 + 8 * alea(i * 3), 16], i % 2 ? "#2C3856" : "#33405F", "sans"); for (let i = 0; i < 12; i++) { const x = -9 + i * 0.95; B(L, [x, 0.55, -6.2], [0.12, 1.1, 0.12], "#5A4A38", "bois"); } for (const y of [0.45, 0.9]) B(L, [-3.8, y, -6.2], [10.6, 0.08, 0.06], "#5A4A38", "bois");

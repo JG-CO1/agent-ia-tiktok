@@ -86,7 +86,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (s === "bouge" || s === "glisse") Lp.push({ p: [1.0, 1.9, 0.6], c: "#A8BCFF", i: 1.9, dd: 6 });
     if (apres) Lp.push({ p: [1.2, 2.7, 1.8], c: "#FFD2A0", i: 6.5, dd: 9 }, { p: [-1.8, 2.4, 0.9], c: "#FFC48A", i: 2.6, dd: 6 });
     if (li && s !== "calin") Lp.push({ p: pt(li.coudeG, [0.5, -0.4, 0.4]), c: "#FF4A4A", i: 0.35, dd: 2.4 });
-    if (s === "pelote" || s === "perdu" || s === "retient") { const p = pelote(d, T).c; Lp.push({ p: [p[0], p[1] + 0.3, p[2] + 1.7], c: "#FF7A5A", i: 0.6 * o, dd: 3.4 }); }
+    if (s === "pelote" || s === "perdu" || s === "retient") { const p = pelote(d, T).c; Lp.push({ p: [p[0] - 0.5, p[1] + 0.5, p[2] + 2.0], c: "#FFB48A", i: (s === "retient" ? 0.6 : 2.4) * o, dd: 4.5 }); }
     return { ...ECLAIRAGES.interieurNuit, ciel: NUIT.ciel, hemi: ["#7E8ECC", "#4A4450", mel(0.46, 0.62, Math.max(o * 0.6, apres))], envI: 0.2, soleil: { dir: [0.5, 0.7, 0.6], c: "#A8B8F0", i: 0.4, ombre: 0.6 }, appoint: [apres || s === "pelote" || s === "perdu" ? "#FFDDB8" : "#C8D2FF", apres ? 0.17 : 0.12], lampes: Lp };
   }
   // la rue, la nuit : lampadaires, guirlandes, et le fil qui éclaire vraiment

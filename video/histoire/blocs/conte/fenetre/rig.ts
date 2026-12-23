@@ -20,7 +20,7 @@ export type PoseS = {
   /** pieds : semelle (repère racine, sans échelle), tangage, lacet */ pg?: V3; pd?: V3; tg?: number; td?: number; rg?: number; rd?: number;
   mg?: MainS; md?: MainS;
   /** regard [lacet, tangage] ; paupières 0 ouvertes, 1 fermées ; grands yeux 0..1 */ oeil?: [number, number]; paup?: number; grand?: number;
-  sourire?: number; moue?: number; neige?: number;
+  sourire?: number; moue?: number; /** or du médaillon, des yeux et des mains 0..1 */ lueur?: number;
   /** n'afficher que la tête et les épaules (gros plan derrière une vitre) */ buste?: boolean;
 };
 export type BrasR = { epaule: M4; coude: M4; main: M4 };
@@ -127,7 +127,7 @@ export function mixS(a: PoseS, b: PoseS, k0: number): PoseS {
     const X = x ?? brasOuverts(c, 0.12), Y = y ?? brasOuverts(c, 0.12), da = X.doigts ?? [0.2, 0.2, 0.2, 0.2, 0.2], db = Y.doigts ?? da;
     return { p: v(X.p, Y.p), dir: v(X.dir, Y.dir), paume: v(X.paume, Y.paume), pole: v(X.pole ?? [c * 0.3, -0.6, -1], Y.pole ?? [c * 0.3, -0.6, -1]), doigts: da.map((q, i) => n(q, db[i])), monde: X.monde };
   };
-  return { ...a, p: v(a.p, b.p), ry: melAngle(a.ry, b.ry, k), ech: n(a.ech, b.ech), b: v(a.b, b.b), lean: n(a.lean, b.lean), roulis: n(a.roulis, b.roulis), tors: n(a.tors, b.tors), tete: v(a.tete, b.tete), pg: v(a.pg ?? [0.62, 0, 0], b.pg ?? [0.62, 0, 0]), pd: v(a.pd ?? [-0.62, 0, 0], b.pd ?? [-0.62, 0, 0]), tg: n(a.tg, b.tg), td: n(a.td, b.td), mg: m(a.mg, b.mg, 1), md: m(a.md, b.md, -1), oeil: [n(a.oeil?.[0], b.oeil?.[0]), n(a.oeil?.[1], b.oeil?.[1])], paup: n(a.paup, b.paup), grand: n(a.grand, b.grand), sourire: n(a.sourire, b.sourire), moue: n(a.moue, b.moue) };
+  return { ...a, p: v(a.p, b.p), ry: melAngle(a.ry, b.ry, k), ech: n(a.ech, b.ech), b: v(a.b, b.b), lean: n(a.lean, b.lean), roulis: n(a.roulis, b.roulis), tors: n(a.tors, b.tors), tete: v(a.tete, b.tete), pg: v(a.pg ?? [0.62, 0, 0], b.pg ?? [0.62, 0, 0]), pd: v(a.pd ?? [-0.62, 0, 0], b.pd ?? [-0.62, 0, 0]), tg: n(a.tg, b.tg), td: n(a.td, b.td), mg: m(a.mg, b.mg, 1), md: m(a.md, b.md, -1), oeil: [n(a.oeil?.[0], b.oeil?.[0]), n(a.oeil?.[1], b.oeil?.[1])], paup: n(a.paup, b.paup), grand: n(a.grand, b.grand), sourire: n(a.sourire, b.sourire), moue: n(a.moue, b.moue), lueur: n(a.lueur, b.lueur) };
 }
 /** Main donnée dans le monde ramenée au repère du torse (pour mélanger deux gestes). */
 export function mainTorse(q: PoseS, m: MainS): MainS {

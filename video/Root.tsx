@@ -9,6 +9,7 @@ import { Histoire, type HistoireProps } from "./histoire/Histoire";
 import { Blocs, type BlocsProps } from "./histoire/Blocs";
 import { Longue, type LongueProps } from "./histoire/Longue";
 import { Stick, type StickProps } from "./histoire/Stick";
+import { avecInstants } from "./histoire/Planche";
 import { dureeBlocs } from "./histoire/blocs/decoupage";
 import { Cadre, type CadreProps } from "./histoire/Cadre";
 import { Duel, type DuelProps } from "./histoire/Duel";
@@ -22,6 +23,7 @@ import { estimatedVoice } from "../src/core/demo";
 import { EpisodeSchema } from "../src/schema/episode";
 import demo from "./demo/episode-demo.json";
 
+const BlocsPlanche = avecInstants(Blocs), LonguePlanche = avecInstants(Longue);
 const demoEpisode = EpisodeSchema.parse(demo);
 const demoTimeline: Timeline = buildTimeline(demoEpisode, estimatedVoice(demoEpisode), {
   channel: { nom: "Studio Fantôme", handle: "Studio Fantôme", promesse: "1 astuce Claude par jour" },
@@ -65,7 +67,7 @@ export const Root: React.FC = () => {
       />
       <Composition
         id="Blocs"
-        component={Blocs}
+        component={BlocsPlanche}
         fps={30}
         width={1080}
         height={1920}
@@ -75,7 +77,7 @@ export const Root: React.FC = () => {
       />
       <Composition
         id="Longue"
-        component={Longue}
+        component={LonguePlanche}
         fps={30}
         width={1920}
         height={1080}

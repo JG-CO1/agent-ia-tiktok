@@ -31,9 +31,19 @@ const TON = {
 };
 const TONS: Partial<Record<Seg, keyof typeof TON>> = { "CAB-1": "cour", "CHA-5": "pluie", "CHA-6": "neige", "CHA-7": "nuit", "POL-7": "soir", "RET-2": "soir", "RET-3": "soir", "POU-5": "nuit", "POU-6": "nuit", "POU-7": "nuit", "POC-1": "nuit", "POC-2": "nuit" };
 type R = { cam: Cam; cine?: Cine; fx?: EtatA["fx"] };
+/** Recul de la caméra (× distance ; 3e valeur : on élargit l'objectif au lieu de reculer, quand un mur est derrière) et descente de l'image (part de hauteur), plan par plan : les têtes restent entières. */
+const CADRE: Partial<Record<Seg, [number, number, 1?]>> = {
+  "OUV-4": [1.26, 0.04], "CAB-2": [1.12, 0.06], "CAB-3": [1.08, 0], "CAB-6": [1.3, 0.1], "CHA-3": [1.3, 0.1], "CHA-7": [1.12, 0.04, 1], "CHA-8": [1.34, 0.08], "POL-4": [1.3, 0.06], "POL-7": [1.42, 0.12],
+  "RET-1": [1.14, 0.05, 1], "RET-2": [1.16, 0.03], "RET-3": [1.06, 0], "POU-3": [1.5, 0.19], "POU-7": [1.32, 0.1], "POC-1": [1.3, 0.09], "POC-2": [1.15, 0, 1], "VEI-1": [1.18, 0.12], "POU-6": [1.04, 0], "POU-2": [1.05, 0.01],
+};
+const ajuste = (c: Cam, q?: [number, number, 1?]): Cam => {
+  if (!q) return c;
+  const L = c.look as V3, p = q[2] ? (c.pos as V3) : plus(L, m([0, 0, 0], [c.pos[0] - L[0], c.pos[1] - L[1], c.pos[2] - L[2]], q[0])), fov = q[2] ? (Math.atan(Math.tan((c.fov * Math.PI) / 360) * q[0]) * 360) / Math.PI : c.fov;
+  return { ...c, pos: p, fov, look: plus(L, [0, q[1] * 2 * Math.tan((fov * Math.PI) / 360) * dist(p, L), 0]) };
+};
 const pl = (id: Seg, titre: string, f: (c: CtxGen, k: number) => R): PlanLong => {
   const [, s, w] = COUPE.find((x) => x[0] === id)!, q = TON[TONS[id] ?? (id[0] === "O" || id[0] === "V" ? "chambre" : "jour")] as { cine: Cine; brouillard?: EtatA["brouillard"] };
-  return PL("cabane", id, titre, s, w, (c) => { const r = f(c, lisse(c.p)); return { cam: r.cam, fx: r.fx, brouillard: q.brouillard, cine: { ...q.cine, ...r.cine } } as EtatA; });
+  return PL("cabane", id, titre, s, w, (c) => { const r = f(c, lisse(c.p)), z = CADRE[id]; return { cam: ajuste(r.cam, z), fx: r.fx, brouillard: q.brouillard, cine: { ...q.cine, ...r.cine, ...(z && r.cine?.focus ? { focus: r.cine.focus * (z[2] ? 1 : z[0]) } : {}) } } as EtatA; });
 };
 /** Visée simple : de `p` vers `s`, mise au point sur `s` (ou `net`). */
 const vue = (p: V3, s: V3, fov: number, sx: number, sy: number, cine: Cine, net?: V3): R => ({ cam: vise(p, s, fov, sx, sy), cine: { ...cine, focus: dist(p, net ?? s) } });
@@ -63,7 +73,7 @@ export const PLANS: PlanLong[] = [
   // ================================================================= Les chaudrons
   pl("CHA-1", "Une barre de fer aussi grande qu'elle", (c, k) => ({ cam: vise(m([3.6, 1.35, 3.3], [2.9, 1.5, 2.7], k), m([0.9, 1.75, -1.1], [0.85, 1.7, -1.1], k), 44, 0.46, 0.46), cine: { ...MOYEN, focus: 4.6 } })),
   pl("CHA-2", "Gros plan : la pâte noire bout", (c, k) => { const s: V3 = [C1[0], 0.98, C1[2]], p = m([C1[0] + 0.85, 2.25, C1[2] + 1.45], [C1[0] + 0.55, 2.1, C1[2] + 1.3], k); return vue(p, s, 44, 0.52, 0.56, { ouverture: 0.0006, flou: 0.006 }); }),
-  pl("CHA-3", "La pechblende dans ses mains", (c, k) => { const s = tete(c, "marie"), p = m([3.55, 2.05, 5.2], [3.3, 2.0, 4.95], k); return vue(p, [s[0], s[1] - 0.34, s[2]], 38, 0.47, 0.44, { ouverture: 0.0005, flou: 0.005 }, [s[0], 1.8, s[2] + 0.5]); }),
+  pl("CHA-3", "La pechblende dans ses mains", (c, k) => { const s = tete(c, "marie"), p = m([2.2, 2.05, 4.3], [1.95, 2.0, 4.05], k); return vue(p, [s[0], s[1] - 0.34, s[2]], 38, 0.47, 0.44, { ouverture: 0.0005, flou: 0.005 }, [s[0], 1.8, s[2] + 0.5]); }),
   pl("CHA-4", "Le matin : elle remue", (c, k) => ({ cam: vise(m([1.55, 1.55, 3.2], [1.4, 1.65, 2.9], k), [0.85, 1.85, -1.2], 40, 0.47, 0.42), cine: { ...MOYEN, focus: 4.1 } })),
   pl("CHA-5", "Sous la pluie : elle remue", (c, k) => { const s = tete(c, "marie"), p = m([-0.1, 2.45, 2.05], [-0.2, 2.35, 1.75], k); return vue(p, [s[0], s[1] - 0.12, s[2]], 36, 0.56, 0.42, MOYEN); }),
   pl("CHA-6", "Sous la neige : des journées entières", (c, k) => ({ cam: vise(m([4.9, 3.5, 4.7], [3.9, 3.1, 4.1], k), m([0.9, 1.4, -0.9], [0.7, 1.55, -1.0], k), 42, 0.5, 0.48), cine: NET })),
@@ -73,7 +83,7 @@ export const PLANS: PlanLong[] = [
 
   // ================================================================= 1898
   pl("POL-1", "Gros plan : elle cherche ce que personne n'a vu", (c, k) => { const s = tete(c, "marie"), p = m([-1.75, 2.35, -1.75], [-1.95, 2.35, -1.95], k); return vue(p, [s[0] + 0.12, s[1] - 0.02, s[2]], 38, 0.52, 0.43, GROS, [s[0], s[1], s[2] + 0.4]); }),
-  pl("POL-2", "Le cahier : 1898. Et une étincelle", (c) => { const w = k01(c.T, K(D(c)).paye - 0.75, K(D(c)).paye + 0.1), p = m([-2.2, 2.55, -1.95], [-1.98, 2.3, -1.5], w); return vue(p, m([-2.4, 1.34, -3.2], [-2.0, 1.62, -3.2], w), mel(38, 42, w), 0.5, mel(0.5, 0.56, w), { ouverture: 0.0004, flou: 0.004 }, m([-2.4, 1.3, -3.2], [COUPE1[0], 1.4, COUPE1[2]], w)); }),
+  pl("POL-2", "Le cahier : 1898. Et une étincelle", (c) => { const w = k01(c.T, K(D(c)).paye - 0.75, K(D(c)).paye + 0.1), p = m([-2.2, 2.6, -1.85], [-1.95, 2.35, -1.0], w); return vue(p, m([-2.4, 1.34, -3.2], [-2.0, 1.75, -3.2], w), mel(40, 44, w), 0.5, mel(0.5, 0.56, w), { ouverture: 0.0004, flou: 0.004 }, m([-2.4, 1.3, -3.2], [COUPE1[0], 1.4, COUPE1[2]], w)); }),
   pl("POL-3", "Un élément tout neuf : deux visages au-dessus de l'étincelle", (c, k) => { const p = m([-1.9, 1.75, -0.7], [-1.9, 1.8, -0.95], k); return vue(p, [-1.9, 1.98, -3.5], 38, 0.5, 0.46, { ouverture: 0.0003, flou: 0.004 }, [-1.9, 2.1, -3.55]); }),
   pl("POL-4", "Elle écrit son nom : polonium", (c, k) => { const s = tete(c, "marie"), p = m([-2.0, 2.15, -1.7], [-2.15, 2.12, -1.85], k); return vue(p, [s[0] + 0.05, s[1] - 0.36, s[2]], 40, 0.5, 0.44, { ouverture: 0.0003, flou: 0.003 }, [s[0], 1.8, s[2] + 0.6]); }),
   pl("POL-5", "La Pologne au crayon, puis son visage", (c) => { const w = k01(c.T, K(D(c)).pays - 0.4, K(D(c)).pays + 0.25), s = tete(c, "marie"), p = m([-1.95, 2.95, -2.15], [-1.75, 2.35, -1.75], w); return vue(p, m([-2.1, 1.25, -3.22], [s[0], s[1] - 0.22, s[2]], w), mel(42, 38, w), 0.5, mel(0.5, 0.42, w), { ouverture: 0.0003, flou: 0.004 }, m([-2.1, 1.25, -3.2], s, w)); }),
@@ -92,7 +102,7 @@ export const PLANS: PlanLong[] = [
   pl("POU-4", "Toute la montagne… pour un grain", (c) => { const w = lisse(k01(c.T, K(D(c)).caillou + 0.05, K(D(c)).poussiere + 0.05)), q: V3 = [TABLE3[0], 1.36, TABLE3[2]], p = m([-0.6, 3.6, 10.0], [q[0] + 0.1, 1.88, q[2] + 1.05], w); return vue(p, m([0.4, 2.9, -1], q, w), mel(48, 34, w), 0.5, mel(0.46, 0.5, w), { ouverture: mel(0.0001, 0.0011, w), flou: mel(0.0016, 0.01, w) }, m([0, 2.6, 0], q, w)); }),
   pl("POU-5", "La lampe s'éteint : le hangar entier s'illumine", (c, k) => ({ cam: vise(m([0.9, 2.3, 3.6], [0.4, 2.5, 4.4], k), m([-1.9, 2.1, -3.6], [-1.7, 2.2, -3.8], k), mel(48, 54, k), 0.5, 0.46), cine: { ...NET, bloom: 0.42 } })),
   pl("POU-6", "Gros plan : les reflets dans leurs yeux", (c, k) => { const p = m([-2.15, 2.25, -3.75], [-2.2, 2.3, -3.45], k); return vue(p, [-2.12, 2.28, -1.3], 38, 0.5, 0.43, MOYEN, [-2.4, 2.3, -1.6]); }),
-  pl("POU-7", "Elle chauffe toute seule : ses mains autour", (c, k) => { const s = tete(c, "marie"), p = m([3.2, 2.12, 5.3], [3.1, 2.08, 5.0], k); return vue(p, [s[0], s[1] - 0.32, s[2]], 36, 0.47, 0.44, { ouverture: 0.0005, flou: 0.006 }, [s[0], s[1] - 0.2, s[2] + 0.4]); }),
+  pl("POU-7", "Elle chauffe toute seule : ses mains autour", (c, k) => { const s = tete(c, "marie"), p = m([1.85, 2.12, 4.4], [1.75, 2.08, 4.1], k); return vue(p, [s[0], s[1] - 0.32, s[2]], 36, 0.47, 0.44, { ouverture: 0.0005, flou: 0.006 }, [s[0], s[1] - 0.2, s[2] + 0.4]); }),
 
   // ================================================================= La poche, puis la veilleuse du début
   pl("POC-1", "Gros plan : la poche de Pierre luit", (c, k) => { const q = pocheLum(qui(jeu(D(c), c.T), "pierre").sq), p = m([0.75, 2.0, 5.15], [0.62, 2.0, 4.9], k); return vue(p, [q[0] - 0.12, q[1] + 0.42, q[2] - 0.2], 36, 0.5, 0.47, MOYEN, q); }),

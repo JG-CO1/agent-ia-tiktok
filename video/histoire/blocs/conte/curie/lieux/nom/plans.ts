@@ -33,7 +33,7 @@ const vers = (pos: V3, q: V3, fov: number, sx: number, sy: number, cine: Record<
 
 export const PLANS: PlanLong[] = [
   // ---------------------------------------------------------------- 1903, la lettre
-  pl("LET-1", "1903. Un salon tout doré : six savants de l'Académie écrivent ensemble", (c) => vers([mel(3.0, 1.7, c.p), mel(3.5, 3.1, c.p), mel(7.4, 6.2, c.p)], [0, 1.95, -1.0], 44, 0.52, 0.5, NET)),
+  pl("LET-1", "1903. Un salon tout doré : six savants de l'Académie écrivent ensemble", (c) => vers([mel(2.7, 1.5, c.p), mel(3.4, 3.0, c.p), mel(6.5, 5.5, c.p)], [0, 1.95, -1.0], 50, 0.52, 0.5, NET)),
   pl("LET-2", "Au ras de la table : les visages penchés, les plumes qui courent", (c) => vers([mel(-2.3, 0.5, c.p), 1.98, 1.75], [mel(-1.7, 0.3, c.p), 1.98, -1.3], 40, 0.5, 0.42, MOYEN)),
   pl("LET-3", "L'enveloppe pour la Suède : le cachet de la poste tombe", (c) => vers([mel(0.5, 0.15, c.p), mel(3.3, 2.9, c.p), mel(2.9, 2.5, c.p)], [0.12, 0, 0.06], 42, 0.5, 0.5, { ouverture: 0.0005, flou: 0.006 })),
   pl("LET-4", "La plume descend la lettre : la radioactivité, Pierre Curie, Henri Becquerel", (c, T) => { const k = K(N(c)), z = (i: number) => surLettre(0, LETTRE.y[i])[1], u = mel(mel(z(0), z(1), k01(T, k.lignes[1][0] - 0.5, k.lignes[1][0] + 0.2)), z(2), k01(T, k.lignes[2][0] - 0.5, k.lignes[2][0] + 0.2)), q: V3 = [-0.12, 0.05, u]; return vers([-0.5, 2.65 - 0.15 * c.p, u + 1.75], q, 42, 0.5, 0.48, { ouverture: 0.0006, flou: 0.006 }); }),

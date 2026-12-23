@@ -45,7 +45,7 @@ function salle(L: ListeO, genre: "aimants" | "labo"): void {
   table(L, repere([4.9, 0, 1.6], -PI / 2), [3.0, 1.18, 1.1], BOIS, "bois", "paillasse de droite"); livres(L, [4.9, 1.18, 0.6], 6, 7); balance(L, [4.85, 1.18, 1.5], -0.05); eprouvettes(L, [4.6, 1.18, 2.5], 5, 2); flacon(L, [5.15, 1.18, 2.2], 0.6, 1);
   if (A) {
     table(L, repere(ETABLI), [3.6, 1.18, 1.2], BOIS, "bois", "etabli"); livres(L, [-4.6, 1.18, -3.0], 5, 3); lampePetrole(L, [-1.7, 1.18, -3.05], 0, 0); flacon(L, [-4.1, 1.18, -3.1], 0.5, 3); balance(L, [-2.2, 1.18, -3.15], 0.05, 0.8);
-    const [gx, , gz] = GUERIDON; bx(L, [gx, 0.96, gz], [0.98, 0.08, 0.62], "#8A5A34", "bois", undefined, null, undefined, "gueridon"); cy(L, [gx, 0.48, gz], [0.14, 0.92, 0.14], "#7A4E2E", "bois", undefined, null, undefined, false); for (let i = 0; i < 3; i++) { const a = (i * 2 * PI) / 3 + 0.5; tube(L, [gx, 0.2, gz], [gx + Math.cos(a) * 0.3, 0, gz + Math.sin(a) * 0.3], 0.09, "#7A4E2E", "bois"); }
+    const [gx, , gz] = GUERIDON; bx(L, [gx, 0.84, gz], [0.98, 0.08, 0.62], "#8A5A34", "bois", undefined, null, undefined, "gueridon"); cy(L, [gx, 0.42, gz], [0.14, 0.8, 0.14], "#7A4E2E", "bois", undefined, null, undefined, false); for (let i = 0; i < 3; i++) { const a = (i * 2 * PI) / 3 + 0.5; tube(L, [gx, 0.2, gz], [gx + Math.cos(a) * 0.3, 0, gz + Math.sin(a) * 0.3], 0.09, "#7A4E2E", "bois"); }
     return;
   }
   // labo : la grande paillasse et son appareil, le bureau de Pierre

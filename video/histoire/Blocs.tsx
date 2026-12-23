@@ -25,7 +25,7 @@ ensureFonts();
 export type BlocsSpec = RecitBlocs & { prononciation?: Record<string, string>; /** habillage « ville à règle » (histoires/style-montage-inspiration.md) */ habillage?: HabillageSpec };
 /** Mode miniature : image fixe propre (sans sous-titres, sans son) à l'instant `t`, avec une caméra recomposée à la main. */
 export type MiniatureSpec = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
-export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec };
+export type BlocsProps = { spec: BlocsSpec; minutage: Minutage; miniature?: MiniatureSpec; /** définition réduite des planches de contrôle */ dpr?: number };
 
 const DISPLAY = "Inter Display, Inter, sans-serif";
 
@@ -101,7 +101,7 @@ const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string; 
   );
 };
 
-export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
+export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = miniature ? miniature.t : frame / fps;
@@ -195,7 +195,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature }) => {
 
   return (
     <AbsoluteFill style={{ background: ciel, overflow: "hidden" }}>
-      <ThreeCanvas flat={!cine} shadows={cine ? "percentage" : false} width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.12, far: 950 }} gl={cine ? ({ antialias: true, outputBufferType: THREE.HalfFloatType } as never) : { antialias: true }} style={{ background: ciel }}>
+      <ThreeCanvas {...(dpr ? { dpr } : {})} flat={!cine} shadows={cine ? "percentage" : false} width={width} height={height} camera={{ fov: etat.cam.fov, position: etat.cam.pos, near: 0.12, far: 950 }} gl={cine ? ({ antialias: true, outputBufferType: THREE.HalfFloatType } as never) : { antialias: true }} style={{ background: ciel }}>
         <color attach="background" args={[ciel]} />
         {etat.brouillard && <fog attach="fog" args={[etat.brouillard[0], etat.brouillard[1], etat.brouillard[2]]} />}
         <ReglageCamera cam={etat.cam} />

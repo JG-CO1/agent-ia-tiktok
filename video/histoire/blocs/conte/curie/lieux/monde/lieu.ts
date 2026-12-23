@@ -86,8 +86,8 @@ function mobile(d: Donnees, T: number, ou: Ou): ListeO {
 }
 
 // ------------------------------------------------------------------ Effets (rien de solide)
-function effets(d: Donnees, T: number, cam: V3, ou: Ou): ListeO {
-  const L = liste(), s = H.seg(d, T) as Seg, k = K(d); void cam;
+function effets(d: Donnees, T: number, ou: Ou): ListeO {
+  const L = liste(), s = H.seg(d, T) as Seg, k = K(d);
   switch (ou) {
     case "academie": poussiere(L, T, { c: [0, 3.4, -4], s: [9, 5, 7] }, 34, "#FFE4B0", 0.8); if (s === "ACA-02") eclats(L, T, k.vrille - 0.2, [0.4, 1.9, 2.0], { n: 16, v: 5.2, dir: [0, 1, -0.3], c: ["#F4ECD6", "#EFE4C8"], k: "papier", e: 0.5, sol: 0, temps: 0.75, plat: true }); break;
     case "solvay": poussiere(L, T, { c: [0, 3.6, 0], s: [14, 5, 6] }, 30, "#FFE4B0", 0.7); if (s === "SOL-02" || s === "SOL-03") for (let i = 0; i < 7; i++) { const t = T - k.piece - 0.05 * i; if (t < 0 || t > 2.6) continue; const o = Math.round(0.34 * Math.exp(-t * 1.5) * 20) / 20; if (o > 0.04) pq(L, [-4.1 + 0.3 * Math.sin(i * 2), 3.5 + 0.8 * t + 0.1 * i, 6.3], [0.8 + 1.1 * t, 0.8 + 1.1 * t], texHalo(), { alpha: true, opac: o, brut: 0.7 }); } break;
@@ -141,7 +141,7 @@ export const LIEU: LieuAtelier = {
   acteurs: (d, T) => jeu(d, T).acts,
   fixe: memoLieu((ou) => (DECOR[ou as Ou] ?? DECOR.academie)()),
   mobile: (d, T, ou) => mobile(d, T, ou as Ou),
-  effets: (d, T, cam, ou) => effets(d, T, cam as V3, ou as Ou),
+  effets: (d, T, _cam, ou) => effets(d, T, ou as Ou),
   lumiere: (d, T, ou) => lumiere(d, T, ou as Ou),
 };
 void FIN; void LUEUR; void LUM;

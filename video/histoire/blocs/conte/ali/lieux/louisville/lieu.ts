@@ -153,9 +153,9 @@ function effets(d: Donnees, T: number, cam0: { pos: V3; look: V3; fov: number },
       if (T > g) { eclats(L, T, g, [-1.3, 4.6, -0.4], { n: 150, v: 5, dir: [0.1, 0.7, 0.35], c: FETE, k: "papier", e: 0.17, sol: GALA.h, temps: 0.42 }); }
       break;
     }
-    case "classe": { poussiere(L, T, { c: [2.6, 2.4, 0.8], s: [6, 3.4, 6] }, 80, "#FFF0C8", 1.15); for (const z of [-0.8, 4.2]) rai(L, [5.7, 3.8, z], [1.6, 0.2, z - 0.6], 1.6, cam.pos, 0.22);
-      const k = k01(T, cut(d, 1, 182) - 0.02, cut(d, 1, 182) + 0.22), y = 3.5 + 0.05 * Math.sin(T * 3); // le nuage de rêve, derrière lui : une paire de gants
-      if (k > 0.02) { for (const [x, dy, e] of [[-0.75, -0.05, 0.8], [-0.3, 0.3, 1.0], [0.3, 0.32, 1.05], [0.8, 0.0, 0.85], [0.35, -0.35, 0.8], [-0.3, -0.35, 0.8], [0, 0, 1.2]]) sp(L, [REVE_X + x * k, y + dy * k, 2.7], [e * k, e * 0.86 * k, 0.6 * k], "#FFFFFF", "lum", undefined, null, 1.0); for (const [x, dy, e] of [[-0.25, -0.95, 0.26], [-0.4, -1.25, 0.16]]) sp(L, [REVE_X + x, y + dy, 2.3], [e * k, e * k, e * k], "#FFFFFF", "lum", undefined, null, 1.0); gantsPendus(L, [REVE_X, y + 0.62, 2.28], 0.12 * Math.sin(T * 5), "#D8222C", 0.95 * k); }
+    case "classe": { poussiere(L, T, { c: [2.6, 2.4, 0.8], s: [6, 3.4, 6] }, 80, "#FFF0C8", 1.15); for (const z of [-0.8, 4.2]) rai(L, [5.7, 3.8, z], [1.6, 0.2, z - 0.6], 1.6, cam.pos, z < 0 ? 0.03 : 0.16); // celui de devant croise la caméra : à peine visible, sinon il voile les visages
+      const k = k01(T, cut(d, 1, 182) - 0.02, cut(d, 1, 182) + 0.22), y = 2.86 + 0.04 * Math.sin(T * 3), E = 0.72; // le nuage de rêve, derrière lui : une paire de gants
+      if (k > 0.02) { for (const [x, dy, e] of [[-0.75, -0.05, 0.8], [-0.3, 0.3, 1.0], [0.3, 0.32, 1.05], [0.8, 0.0, 0.85], [0.35, -0.35, 0.8], [-0.3, -0.35, 0.8], [0, 0, 1.2]]) sp(L, [REVE_X + x * k * E, y + dy * k * E, 2.7], [e * k * E, e * 0.86 * k * E, 0.5 * k], "#FFFFFF", "lum", undefined, null, 1.0); for (const [x, dy, e] of [[-0.25, -0.95, 0.26], [-0.4, -1.25, 0.16]]) sp(L, [REVE_X + x * E, y + dy * E, 2.3], [e * k * E, e * k * E, e * k * E], "#FFFFFF", "lum", undefined, null, 1.0); gantsPendus(L, [REVE_X, y + 0.42, 2.32], 0.12 * Math.sin(T * 5), "#D8222C", 0.62 * k); }
       break; }
     case "couloir": {
       const z = zCouloir(d, T), k = finCouloir(d, T); poussiere(L, T, { c: [0, 2.4, k > 0 ? -20 : z + 1], s: [5, 4, 14] }, 70, k > 0.1 ? "#FFE0A0" : "#FFF0D0", k > 0.1 ? 1.7 : 1.0);

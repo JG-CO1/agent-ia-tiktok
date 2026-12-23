@@ -36,7 +36,7 @@ export function papiers(L: ListeO, p: V3, n: number, e: number, g = 0, tex = tru
 
 // ------------------------------------------------------------------ L'Académie : la grande porte (−z), l'immense table (+z), les savants tournés vers la porte
 export const ACA = { porte: -8, l: 1.72, h: 5.2, table: { z: 1.55, p: 1.9, l: 15.4, y: 1.18 }, rang: 3.2, urne: [-0.55, 1.18, 1.3] as V3, tubes: [0.92, 1.18, 1.18] as V3, ecart: 0.62 };
-export const SAV_X = Array.from({ length: 9 }, (_, i) => -6.2 + i * 1.55);
+export const SAV_X = Array.from({ length: 9 }, (_, i) => -6.48 + i * 1.62);
 function academie(): ListeO {
   const L = liste(), mu = "#6E7F78", S = { h: 1.9, c: BOISF, k: "bois" as Fam };
   sol(L, 0, 0, 22, 18, "#7A5232", "parquet"); sol(L, 0, -11, 8, 6, "#C8B898", "carrelage"); B(L, [0, 0.012, -3.4], [3.0, 0.02, 9.2], "#7A2430", "laine"); for (const s of [-1, 1]) B(L, [s * 1.36, 0.02, -3.4], [0.1, 0.02, 9.2], OR, "laine");
@@ -71,7 +71,7 @@ export function battant(L: ListeO, s: 1 | -1, a: number): void {
 }
 
 // ------------------------------------------------------------------ Bruxelles : le salon d'hôtel du congrès
-export const SOLV = { table: { z: 0.55, p: 1.5, l: 13.2, y: 1.18 }, assis: -0.98, m1: 0.35, z1: -2.55, m2: 0.8, z2: -4.05, X0: Array.from({ length: 8 }, (_, i) => -5.25 + i * 1.5), X1: Array.from({ length: 9 }, (_, i) => -6 + i * 1.5), X2: Array.from({ length: 7 }, (_, i) => -4.6 + i * 1.53), marie: 6, einstein: 5, chevalet: [-7.6, 0, 3.4] as V3, papier: [3.15, 1.2, 0.12] as V3 };
+export const SOLV = { table: { z: 0.55, p: 1.5, l: 13.2, y: 1.18 }, assis: -0.98, m1: 0.35, z1: -2.55, m2: 0.8, z2: -4.05, X0: Array.from({ length: 8 }, (_, i) => -5.775 + i * 1.65), X1: Array.from({ length: 9 }, (_, i) => -6.48 + i * 1.62), X2: Array.from({ length: 7 }, (_, i) => -4.86 + i * 1.62), marie: 6, einstein: 5, chevalet: [-7.6, 0, 3.4] as V3, papier: [3.5, 1.2, 0.12] as V3 };
 function solvay(): ListeO {
   const L = liste(), mu = "#A88A62", pan = "#6A4630";
   sol(L, 0, 0, 24, 20, "#8A5E3A", "parquet"); tapis(L, [0, 0, 2.6], [17, 9], "#7A2A34", "#8E3A40"); for (let i = 0; i < 9; i++) B(L, [-6.4 + i * 1.6, 0.05, 3.4], [0.7, 0.012, 0.7], "#C89A5A", "laine", [0, PI / 4, 0]);
