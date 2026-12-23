@@ -1,0 +1,34 @@
+name: Publication Qui Est Devant
+# Publie sur la chaîne YouTube « Qui Est Devant ? » seulement (accord de Gabriel le 23 déc. 2026). Accès séparé de la chaîne Roblox.
+on:
+  push:
+    branches: [gros-ecart]
+    paths: ["youtube/demande.json"]
+permissions:
+  contents: write
+concurrency:
+  group: publication-qui-est-devant
+  cancel-in-progress: false
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gros-ecart
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ vars.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/youtube.mjs
+      - name: Ranger
+        if: always()
+        run: |
+          git config user.name "gros-ecart" && git config user.email "gros-ecart@users.noreply.github.com"
+          git add youtube && (git diff --cached --quiet || git commit -qm "YouTube Qui Est Devant : état") && git pull -q --rebase origin gros-ecart && git push -q origin HEAD:gros-ecart
