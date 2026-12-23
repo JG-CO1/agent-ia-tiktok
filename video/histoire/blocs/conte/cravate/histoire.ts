@@ -71,7 +71,7 @@ export const CHAT_COULOIR = (d: Donnees) => trajet([[-6.8, 5.1], [2.2, 5.15]], E
 export const CHAT_CHAMBRE = (d: Donnees) => trajet([[2.3, 2.9], [1.75, 0.55]], E(d).c("assoit") - 0.95, 1.9);
 /** Jade, restée sur le trottoir, avance vers l'enseigne. */
 export const JADE_TIL = (d: Donnees) => trajet([[-9.8, -5.3], [-5.0, -5.5]], E(d).c("tilleuls") - 1.4, 1.75);
-export const MARCEL_PART = (d: Donnees) => trajet([[0.05, 1.95], [0.45, 2.8], [0.45, 5.7]], E(d).partir, 2.4, { ry0: 0.44 });
+export const MARCEL_PART = (d: Donnees) => trajet([[0.05, 2.6], [0.42, 3.4], [0.42, 6.0]], E(d).partir, 2.1, { ry0: 0.44 });
 export const DEUX_CHAT = (d: Donnees) => trajet([[-7.2, 4.45], [-2.6, 4.45]], E(d).c("deux") - 0.7, 1.75);
 export const DEUX_JADE = (d: Donnees) => trajet([[-7.3, 5.6], [-2.7, 5.6]], E(d).c("deux") - 0.7, 1.75);
 

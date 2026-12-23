@@ -1,17 +1,17 @@
 /** « Le chat à la cravate » (cravate) — ce qui bouge : Patate, les pièces, la chaise de Jade, la porte de Marcel (solides) ; neige, buée, saisons, lueurs, cadre du miroir (sans physique). PUR. */
 import * as THREE from "three";
-import { PI, alea, borne, fen, k01, lisse, mel, pt, tr, type M4, type V3 } from "../fleurs/poses";
-import { chaise, feuilles, neige, porte, poussiere, rai, repere, table, vapeur } from "../atelier/decors";
+import { PI, alea, borne, fen, k01, mel, pt, tr, type M4, type V3 } from "../fleurs/poses";
+import { chaise, feuilles, neige, porte, poussiere as poudre, rai, repere, table } from "../atelier/decors";
 import { bx, cy, liste, pq, type ListeO } from "../atelier/dessin";
 import type { Donnees } from "../atelier/temps";
 import { JADE_A } from "./histoire";
 import { INF_A, INF_M, RY_I, ageA } from "./acteurs";
-import { chat, cravate, localC, monde } from "./chat";
+import { chat, cravate, monde } from "./chat";
 import { BONHOMME, CASE, DAME, DEUX_CHAT, CHAT_PASSE, CHAT_RUE, CHAT_TRAVERSE, E, EC, H, PARTIE, PARTIE_FIN, PION, POTEAU, TBL, TROTTOIR, YP, cas, type Piece } from "./histoire";
 import { boule } from "./lieux";
-import { P_CANAPE, P_REFUGE, P_TIROIR, RY_TIROIR, coupDame, coupPion, patate } from "./patate";
+import { P_CANAPE, P_TIROIR, RY_TIROIR, coupDame, coupPion, patate } from "./patate";
 import { empreintes } from "./chat";
-import { HAUT, piece } from "./pieces";
+import { piece } from "./pieces";
 import { texHaloDe, texPendule, texPieton, texPlateau, texReflets } from "./toile";
 
 export type Cam = { pos: V3; look: V3; fov: number };
@@ -25,18 +25,18 @@ function ecran(cam: Cam, d: number): { M: M4; h: number } {
   return { M: new THREE.Matrix4().makeBasis(r, u, f.clone().negate()).setPosition(cam.pos[0] + f.x * d, cam.pos[1] + f.y * d, cam.pos[2] + f.z * d), h };
 }
 /** Le cadre doré du miroir, tout contre l'objectif, sa guirlande et ses reflets. */
-function cadreMiroir(L: ListeO, cam: Cam, T: number): void {
+function cadreMiroir(L: ListeO, cam: Cam, T: number, fete = true): void {
   const { M, h } = ecran(cam, 0.6), w = (h * 9) / 16, e = 0.05 * h;
   for (const s of [-1, 1]) { bx(L, [s * (w / 2 - e * 0.18), 0, 0], [e, h * 1.1, e * 0.7], "#C8963E", "metal", undefined, M, undefined, false); bx(L, [s * (w / 2 - e * 0.68), 0, 0.004], [e * 0.24, h * 1.1, e * 0.4], "#8A5E22", "metal", undefined, M, undefined, false); }
   bx(L, [0, -h / 2 + e * 0.2, 0], [w, e, e * 0.7], "#C8963E", "metal", undefined, M, undefined, false); bx(L, [0, h / 2 - e * 0.1, 0], [w, e * 0.9, e * 0.7], "#C8963E", "metal", undefined, M, undefined, false);
-  for (let i = 0; i < 13; i++) for (const s of [-1, 1]) boule(L, [s * (w / 2 - e * (0.5 + 0.18 * Math.sin(i * 1.9))), h * (-0.46 + i * 0.077), 0.012], [0.017 * h, 0.022 * h, 0.017 * h], GUI[(i + (s > 0 ? 2 : 0)) % 6], "lum", M, 1.2 + 0.7 * (Math.floor(T * 2.4 + i * 0.5) % 2));
+  if (fete) for (let i = 0; i < 13; i++) for (const s of [-1, 1]) boule(L, [s * (w / 2 - e * (0.5 + 0.18 * Math.sin(i * 1.9))), h * (-0.46 + i * 0.077), 0.012], [0.017 * h, 0.022 * h, 0.017 * h], GUI[(i + (s > 0 ? 2 : 0)) % 6], "lum", M, 1.2 + 0.7 * (Math.floor(T * 2.4 + i * 0.5) % 2));
   pq(L, [0, 0, -0.01], [w, h], texReflets(), { M, alpha: true, brut: 0.6 });
 }
 /** Neige là où regarde la caméra. */
 function flocons(L: ListeO, T: number, cam: Cam, n = 170, v = 0.95, dedans?: (p: V3) => boolean): void {
   const f: V3 = [cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]], l = Math.hypot(f[0], f[2]) || 1, S = liste();
   neige(S, T, { c: [cam.pos[0] + (f[0] / l) * 7, 3.6, cam.pos[2] + (f[2] / l) * 7], s: [14, 8, 14] }, n, v);
-  for (const b of [...S.b, ...S.s]) { const e = b.m.elements; if (Math.hypot(e[12] - cam.pos[0], e[13] - cam.pos[1], e[14] - cam.pos[2]) > 1.3 && !dedans?.([e[12], e[13], e[14]])) L.b.push(b); }
+  for (const b of [...S.b, ...S.s]) { const e = b.m.elements; if (Math.hypot(e[12] - cam.pos[0], e[13] - cam.pos[1], e[14] - cam.pos[2]) > 2.4 && !dedans?.([e[12], e[13], e[14]])) L.b.push(b); }
 }
 const buee = (L: ListeO, p: V3, T: number, cam: Cam, g: number): void => { const u = (T * 0.55 + g) % 1; if (u < 0.6) lueur(L, cam, [p[0], p[1] + 0.12 * u, p[2]], 0.14 + 0.5 * u, "210,225,255", 0.34 * (1 - u / 0.6) * borne(u * 8)); };
 
@@ -69,9 +69,9 @@ const CH_I = (L: ListeO, p: V3, ry: number): void => chaise(L, repere(p, ry), 0.
 export function chaiseJade(d: Donnees, T: number): { p: V3; ry: number } { const e = E(d), k = k01(T, e.chaise - 0.1, e.poseCh - 0.12); return { p: [mel(0.55, JADE_A[0], k), 0.05 * Math.sin(PI * k), mel(-2.78, JADE_A[2] - 0.12, k)], ry: mel(0.5, 0, k) }; }
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), pl = H.seg(d, T), e = E(d);
-  if (ou === "etage" && ["chaise", "joues", "perds", "laisse", "question"].includes(pl)) { const c = pl === "chaise" ? chaiseJade(d, T) : { p: [JADE_A[0], 0, JADE_A[2] - 0.12] as V3, ry: 0 }; chaise(L, repere(c.p, c.ry), 0.62, "#B8783E", "bois", "#E8B84A"); }
+  if (ou === "chambre" && ["chaise", "joues", "perds", "laisse", "question"].includes(pl)) { const c = pl === "chaise" ? chaiseJade(d, T) : { p: [JADE_A[0], 0, JADE_A[2] - 0.12] as V3, ry: 0 }; chaise(L, repere(c.p, c.ry), 0.62, "#B8783E", "bois", "#E8B84A"); }
   if (ou === "infini") { CH_I(L, [INF_A[0] - 0.1, 0, INF_A[2] - 0.06], RY_I); CH_I(L, [INF_M[0] + 0.1, 0, INF_M[2] - 0.06], -RY_I); table(L, repere([0, 0, -0.35]), [1.5, 1.18, 1.1], "#9A5E34", "bois", "table"); }
-  if (ou === "marcel") { const k = pl === "vu" ? k01(T, e.partir + 0.3, e.partir + 0.75) : 0; porte(L, [-0.35, 0, 5.2], 0, -1.45 * k, { c: "#8A3A32", l: 1.6 }); }
+  if (ou === "marcel" || ou === "depart") { const k = pl === "vu" ? k01(T, e.partir + 0.3, e.partir + 0.75) : 0; porte(L, [-0.35, 0, 5.2], 0, -1.45 * k, { c: "#8A3A32", l: 1.6 }); }
   return L;
 }
 
@@ -88,7 +88,7 @@ function infini(L: ListeO, d: Donnees, T: number, cam: Cam, pl: string): void {
   const s = SAISONS[a].quoi, z = { c: [0, 3.6, -1.5] as V3, s: [15, 8, 13] as V3 };
   // les saisons tournent autour d'eux
   const w = T * 0.9, tourne = (S: ListeO) => { const R = tr(null, [0, 0, -0.5], [0, w, 0]).multiply(tr(null, [0, 0, 0.5])); for (const b of [...S.b, ...S.s]) { b.m.premultiply(R); const q = b.m.elements; if (Math.hypot(q[12] - cam.pos[0], q[13] - cam.pos[1], q[14] - cam.pos[2]) > 1.6) L.b.push(b); } };
-  const S = liste(); if (s === "feuilles") feuilles(S, T, z, 90, ["#E8893A", "#C8542E", "#F2B84A", "#A83A2A"], 1.2); else if (s === "petales") feuilles(S, T, z, 90, ["#FFC2DA", "#FFE2EE", "#FF9AC4", "#FFFFFF"], 0.8); else if (s === "neige") neige(S, T, z, pl === "parti" ? 260 : 220, pl === "parti" ? 0.7 : 1.2); else poussiere(S, T, z, 110, "#FFE08A", 1.5);
+  const S = liste(); if (s === "feuilles") feuilles(S, T, z, 90, ["#E8893A", "#C8542E", "#F2B84A", "#A83A2A"], 1.2); else if (s === "petales") feuilles(S, T, z, 90, ["#FFC2DA", "#FFE2EE", "#FF9AC4", "#FFFFFF"], 0.8); else if (s === "neige") neige(S, T, z, pl === "parti" ? 260 : 220, pl === "parti" ? 0.7 : 1.2); else poudre(S, T, z, 110, "#FFE08A", 1.5);
   tourne(S);
   if (s === "soleil") lueur(L, cam, [6, 9, -24], 17, "255,214,120", 1.0);
   if (pl === "parti") lueur(L, cam, [INF_M[0], 1.5, INF_M[2]], 2.6, "255,205,130", 0.28);
@@ -96,22 +96,23 @@ function infini(L: ListeO, d: Donnees, T: number, cam: Cam, pl: string): void {
 }
 
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
-  const L = liste(), pl = H.seg(d, T), e = E(d), c = e.c(pl);
+  const L = liste(), pl = H.seg(d, T), e = E(d);
+  /** poussière fine, jamais devant le sujet */
+  const poussiere = (l: ListeO, t0: number, z: Parameters<typeof poudre>[2], n = 30, co?: string, lum?: number): void => { const S = liste(), dm = Math.hypot(cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]); poudre(S, t0, z, n, co, lum); for (const b of [...S.b, ...S.s]) { const q = b.m.elements; if (Math.hypot(q[12] - cam.pos[0], q[13] - cam.pos[1], q[14] - cam.pos[2]) < Math.max(1.6, dm * 1.05)) continue; b.m.multiply(new THREE.Matrix4().makeScale(0.5, 0.5, 0.5)); l.b.push(b); } };
   for (const q of patate(d, T)) chat(L, q.p, q.ry, q.e, q.q, { ...q.v, c: q.c ?? q.v.c }, T, q.bebe);
   switch (ou) {
     case "entree": cadreMiroir(L, cam, T); poussiere(L, T, { c: [0, 2, 3], s: [3, 3, 3] }, 26); break;
     case "palier": poussiere(L, T, { c: [0, 2, 1.5], s: [4, 3, 3] }, 24); break;
-    case "refuge": cravate(L, tr(null, [0.1 + 0.42, 1.5, -0.36], [0, 0.1, 0]), [0, 0, 0], { plaque: 1.75, bal: [-1.85, 0.03 * Math.sin(T)], e: 0.86, l: 0.72 }); poussiere(L, T, { c: [0, 2, 1], s: [5, 3, 3] }, 20, "#FFFFFF", 0.8); void P_REFUGE; break;
+    case "refuge": cravate(L, tr(null, [0.72, 1.5, -0.36], [0, 0.1, 0]), [0, 0, 0], { plaque: 1.75, bal: [-1.85, 0.03 * Math.sin(T)], e: 0.86, l: 0.72 }); poussiere(L, T, { c: [0, 2, 1], s: [5, 3, 3] }, 20, "#FFFFFF", 0.8); break;
     case "salon": {
-      const six = T >= e.six, M = tr(null, [0.35, 3.35, -1.2]), b = pl === "pile" ? Math.sin((T - e.six) * 34) * 0.05 * Math.exp(-Math.max(0, T - e.six) * 3) * (six ? 1 : 0) : 0, N = M.clone().multiply(tr(null, [0, 0, 0], [0, 0, b]));
-      cy(L, [0, 0, 0], [1.24, 0.14, 1.24], "#B8432E", "lisse", [PI / 2, 0, 0], N, undefined, false); L.p.push({ m: N.clone().multiply(tr(null, [0, 0, 0.075], undefined, [1.0, 1.0, 1])), tex: texPendule(pl === "pile" ? (six ? 6 : 5) : 3, pl === "pile" ? (six ? 0 : 59) : 20), rug: 0.6 });
-      for (const s of [-1, 1]) boule(L, [s * 0.4, 0.66, 0], [0.42, 0.34, 0.3], "#D8A83E", "metal", N); boule(L, [Math.sin(T * 40) * (six && T < e.six + 0.9 && pl === "pile" ? 0.12 : 0), 0.72, 0.02], 0.14, "#3A2A20", "metal", N);
+      const six = T >= e.six, M = tr(null, [0.42, 2.72, -1.2], undefined, 0.92), b = pl === "pile" ? Math.sin((T - e.six) * 34) * 0.05 * Math.exp(-Math.max(0, T - e.six) * 3) * (six ? 1 : 0) : 0, N = M.clone().multiply(tr(null, [0, 0, 0], [0, 0, b]));
+      if (pl === "pile") { cy(L, [0, 0, 0], [1.24, 0.14, 1.24], "#B8432E", "lisse", [PI / 2, 0, 0], N, undefined, false); L.p.push({ m: N.clone().multiply(tr(null, [0, 0, 0.075], undefined, [1.17, 1.17, 1])), alpha: true, tex: texPendule(six ? 6 : 5, six ? 0 : 59), rug: 0.6 });
+      for (const s of [-1, 1]) boule(L, [s * 0.4, 0.66, 0], [0.42, 0.34, 0.3], "#D8A83E", "metal", N); boule(L, [Math.sin(T * 40) * (six && T < e.six + 0.9 && pl === "pile" ? 0.12 : 0), 0.72, 0.02], 0.14, "#3A2A20", "metal", N); }
       if (pl === "pile" && T >= e.cravate) {
         const k = k01(T, e.cravate + 0.12, e.tire + 0.26), g = patate(d, T)[0], K = monde(P_CANAPE, 0.1, EC, [g.q.g[0][0], g.q.g[0][1] + 0.05, g.q.g[0][2] + 0.12]);
         if (k > 0.05) cravate(L, tr(null, [0, 0, 0]), K, { e: 0.8, l: 0.74, bal: [0.1, mel(0.9, 0, k) + 0.5 * Math.sin((T - e.tire) * 11) * Math.exp(-Math.max(0, T - e.tire - 0.2) * 3.4) * k] });
       }
       if (pl === "pile") bx(L, [0.62, 0.68, 0.34], [0.56, 0.36, 0.5], "#E8604A", "laine", [0.1 - 0.35 * fen(T, e.tire - 0.1, e.tire + 0.1, e.tire + 0.35, e.tire + 0.6), -0.3, 0.12], null, undefined, false);
-      if (pl === "rien" && T < e.mange) { const u = ((T - c) * 0.8) % 1; void u; }
       poussiere(L, T, { c: [0, 2, 2], s: [5, 3, 3] }, 24); break;
     }
     case "rue": {
@@ -125,7 +126,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       if (pl === "bonhomme") for (let i = 0; i < 12; i++) { const u = T - e.jaillit - 0.05; if (u > 0 && u < 0.9) bx(L, [BONHOMME[0] + (alea(i) - 0.3) * 1.0 + (alea(i * 3) - 0.5) * u, TROTTOIR + 2.0 + alea(i * 5) * 0.6 + 1.2 * u - 4.5 * u * u, BONHOMME[2] + 0.2 - 0.6 * u * alea(i * 7)], [0.07, 0.07, 0.07], "#F6F9FF", "neige", [u * 5, i, 0], null, undefined, false); }
       flocons(L, T, cam, pl === "deux" ? 90 : 190, 0.95, (p) => p[2] < -9.9 || p[2] > 9.4 || (Math.abs(p[0]) < 2.1 && p[2] < -8 && p[1] < 4)); break;
     }
-    case "accueil": case "etage": case "passe": {
+    case "accueil": case "etage": case "chambre": case "passe": {
       if (ou !== "accueil") {
         if (pl !== "couloir") jeu(L, d, T, pl);
         lueur(L, cam, [-3.3, 2.65, -1.4], 2.2, "255,214,140", 0.35);
@@ -134,7 +135,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       poussiere(L, T, { c: [0, 2, 0], s: [6, 3, 5] }, 30); break;
     }
     case "infini": infini(L, d, T, cam, pl); break;
-    case "marcel": {
+    case "marcel": case "depart": {
+      if (ou === "depart") cadreMiroir(L, cam, T, false);
       const k = pl === "tiroir" ? k01(T, e.tiroir - 0.35, e.tiroir + 0.2) : 0, x = -3.28 + 0.4 * k;
       bx(L, [x + 0.34, 0.62, 1.55], [0.06, 0.38, 1.58], "#9A5E34", "bois", undefined, null, undefined, false); bx(L, [x, 0.46, 1.55], [0.66, 0.05, 1.5], "#8A5230", "bois", undefined, null, undefined, false); for (const z of [0.8, 2.3]) bx(L, [x, 0.6, z], [0.66, 0.3, 0.05], "#8A5230", "bois", undefined, null, undefined, false); for (const z of [1.2, 1.9]) boule(L, [x + 0.4, 0.62, z], 0.09, "#D8B44A", "metal");
       if (k > 0.02) {
@@ -147,4 +149,3 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   return L;
 }
-void localC; void lisse; void vapeur; void HAUT; void E;

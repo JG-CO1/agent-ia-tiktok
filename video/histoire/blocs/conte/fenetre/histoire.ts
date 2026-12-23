@@ -59,7 +59,7 @@ export const RUE_CH = -7.2;
 /** Chambre : lit sous la fenêtre. */
 export const LIT_CH: V3 = [-0.1, 0.82, 0.98], ASSIS_CH: V3 = [-0.62, 0, 1.75];
 /** Salle à manger : table en long, mamie à gauche, la chaise vide à droite, la porte dans le mur de droite. */
-export const TABLE: V3 = [0.1, 1.14, 2.55], MAMIE_P: V3 = [-1.62, 0, 2.55], CHAISE_N: V3 = [1.82, 0, 2.55], PORTE_MA = 4.35, MUR_X = 4.4;
+export const TABLE: V3 = [0.1, 1.14, 2.55], MAMIE_P: V3 = [-1.2, 0, 2.55], CHAISE_N: V3 = [1.42, 0, 2.55], PORTE_MA = 4.35, MUR_X = 4.4;
 /** La rue de Noël : façades en x = ± FAC, l'axe est z ; la statue marche au milieu. */
 export const FAC = 8.4;
 export const RENE = { z: -14, h: 4.3, l: 7 }, DAME = { z: -4, h: 13.8, l: 6.4 }, BOUL = { z: 6, h: 5.4, l: 8.6 }, MAMIE = { z: 17, h: 9.4, l: 7.6 };

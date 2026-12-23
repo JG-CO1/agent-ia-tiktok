@@ -9,7 +9,7 @@ type Bx = (p: V3, s: V3, c: string, k?: Fam, r?: V3, nom?: string | false, lum?:
 const poser = (L: ListeO, M: M4 | null = null): Bx => (p, s, c, k = "mat", r, nom = false, lum) => bx(L, p, s, c, k, r, M, lum, nom);
 
 // ================================================================== Le laboratoire. Bureau au milieu, elle est assise derrière (face à +z), fenêtre au fond à droite
-export const BUREAU: V3 = [-0.4, 1.18, 0], SIEGE_L: V3 = [-0.4, 0, -1.06], FENETRE: V3 = [2.1, 2.65, -3.4], CROCHET: V3 = [-0.62, 3.2, -3.3], CAHIER_L: V3 = [-0.5, 1.18, -0.22];
+export const BUREAU: V3 = [-0.4, 1.18, 0], SIEGE_L: V3 = [-0.4, 0, -1.06], FENETRE: V3 = [2.1, 2.65, -3.4], CROCHET: V3 = [-0.84, 3.2, -3.3], CAHIER_L: V3 = [-0.5, 1.18, -0.22];
 export function labo(): ListeO {
   const L = liste(), B = poser(L);
   sol(L, 0, 1.2, 13, 10, "#A07A52", "parquet"); B([0, 5.3, 1.2], [13, 0.2, 10], "#D8CDB8", "platre");
@@ -20,7 +20,7 @@ export function labo(): ListeO {
   B([FENETRE[0], 1.3, -3.2], [2.5, 0.1, 0.5], "#EDE4D2", "bois"); radiateur(L, repere([FENETRE[0], 0, -3.18]), 1.9, 0.9); tube(L, [FENETRE[0] - 1.6, 4.32, -3.16], [FENETRE[0] + 1.6, 4.32, -3.16], 0.07, "#B08A3E", "metal");
   // patère de bois et crochets, calendrier, portrait
   B([CROCHET[0] + 0.2, CROCHET[1] + 0.06, -3.32], [1.5, 0.2, 0.08], "#7A5232", "bois"); for (const x of [0, 0.7]) { tube(L, [CROCHET[0] + x, CROCHET[1] + 0.04, -3.28], [CROCHET[0] + x, CROCHET[1] + 0.02, -3.08], 0.06, "#C8983E", "metal"); sp(L, [CROCHET[0] + x, CROCHET[1] + 0.05, -3.06], [0.09, 0.09, 0.09], "#C8983E", "metal"); }
-  B([0.52, 2.42, -3.325], [0.62, 0.78, 0.05], "#7A5232", "bois"); cadre(L, [-2.0, 2.75, -3.34], 0, [0.62, 0.78], texPortrait(), "#5A3A22");
+  B([0.36, 2.42, -3.325], [0.62, 0.78, 0.05], "#7A5232", "bois"); cadre(L, [-2.0, 2.75, -3.34], 0, [0.62, 0.78], texPortrait(), "#5A3A22");
   // paillasse de droite : électromètre de laiton, balance ; étagère de flacons à gauche
   table(L, repere([4.55, 0, -1.4], -PI / 2), [3.4, 1.25, 1.2], "#8A5E38"); const E: V3 = [4.5, 1.25, -1.8]; cy(L, [E[0], 1.32, E[2]], [0.7, 0.14, 0.7], "#5A3A22", "bois", undefined, null, undefined, false); cy(L, [E[0], 1.7, E[2]], [0.46, 0.62, 0.46], "#D0A04A", "metal", undefined, null, undefined, false); cy(L, [E[0], 2.05, E[2]], [0.54, 0.08, 0.54], "#E0B45A", "metal", undefined, null, undefined, false); tube(L, [E[0], 2.05, E[2]], [E[0], 2.6, E[2]], 0.08, "#D0A04A", "metal"); sp(L, [E[0], 2.66, E[2]], [0.16, 0.16, 0.16], "#E0B45A", "metal"); for (let i = 0; i < 3; i++) cy(L, [4.4 + 0.1 * i, 1.25 + 0.2, -0.9 + i * 0.4], [0.3, 0.4 + 0.08 * i, 0.3], "#DCE8EE", "verre", undefined, null, undefined, false);
   etagere(L, repere([-4.0, 0, -3.05]), [2.5, 4.0, 0.6], 11, "#7A5232", 4, 0.62); for (let i = 0; i < 9; i++) { const y = 0.1 + (i % 3) * 0.98 + 0.98, x = -4.9 + alea(i) * 1.8; cy(L, [x, y + 0.2, -2.78], [0.2, 0.36, 0.2], ["#C88A5A", "#8A9AC8", "#E8D8A8", "#B05A4A"][i % 4], "lisse", undefined, null, undefined, false); cy(L, [x, y + 0.42, -2.78], [0.1, 0.1, 0.1], "#8A5E36", "bois", undefined, null, undefined, false); }
@@ -37,7 +37,7 @@ export function laboMobile(L: ListeO, T: number, jour: number, vent: number): vo
   for (let i = 0; i < 5; i++) B([F0[0] - 1.9 + i * 0.95, 1.2 + 0.5 * alea(i * 3), -4.2], [0.9, 1.3 + 0.5 * alea(i), 0.1], jour ? ["#B8A4A0", "#C8B0A2"][i % 2] : ["#3A3E66", "#454670"][i % 2], "sans"); if (!jour) for (let i = 0; i < 5; i++) B([F0[0] - 1.8 + i * 0.9, 1.6 + 0.2 * alea(i), -4.13], [0.12, 0.16, 0.02], "#FFD890", "lum", undefined, false, 1.1);
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const u = i / 4, a = vent * (0.5 + 0.5 * Math.sin(T * 1.3 + s)) * (0.25 + 0.55 * u) + 0.03 * Math.sin(T * 1.7 + i); const M = tr(null, [F0[0] + s * (1.42 - i * 0.15), 4.28, -3.12 + 0.05 * (i % 2)], [-a * 0.42, 0, s * a * 0.12]); bx(L, [0, -1.0, 0], [0.18, 2.0, 0.07], i % 2 ? "#E8DCC4" : "#F4EAD4", "tissu", undefined, M, undefined, false); const N = tr(M, [0, -2.0, 0], [-a * 0.5 - 0.1 * vent * Math.sin(T * 2.6 + i * 0.7), 0, 0]); bx(L, [0, -0.62, 0], [0.18, 1.28, 0.07], i % 2 ? "#E8DCC4" : "#F4EAD4", "tissu", undefined, N, undefined, false); }
   cy(L, [0.86, 1.74, -0.02], [0.34, 0.08, 0.34], jour ? "#D8D0BC" : "#FFE0A0", jour ? "lisse" : "lum", undefined, null, 1.5, false); cy(L, [0.86, 1.86, -0.02], [0.67, 0.11, 0.67], "#FFE6B8", jour ? "verre" : "lum", undefined, null, 0.72, false);
-  if (jour) pq(L, [0.52, 2.42, -3.295], [0.5, 0.625], texCalendrier(), { rug: 0.9 }); else B([0.52, 2.42, -3.295], [0.5, 0.625, 0.01], "#EFE6D0", "papier");
+  if (jour) pq(L, [0.36, 2.42, -3.295], [0.5, 0.625], texCalendrier(), { rug: 0.9 }); else B([0.36, 2.42, -3.295], [0.5, 0.625, 0.01], "#EFE6D0", "papier");
 }
 /** Cahier ouvert à plat, pages lisibles depuis la chaise (elle regarde vers +z). */
 export function cahierOuvert(L: ListeO, p: V3, g: Parameters<typeof pq>[3], gauche?: Parameters<typeof pq>[3], e = 1): void {
@@ -69,7 +69,7 @@ export const plumePosee = (L: ListeO, p: V3, ry: number): void => plume(L, tr(nu
 
 // ================================================================== Stockholm, décembre 1935 : grande salle bleu et or. Scène à z < -4,4 (y = 0,9)
 export const SCENE = { y: 0.9, z: -5.7 }, RANG0 = -1.2, VIDE: V3 = [1.35, 0, RANG0];
-export const PLACES: V3[] = []; for (let r = 0; r < 3; r++) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) if (r || s < 0 || i) PLACES.push([s * (1.35 + i * 1.88), 0, RANG0 + r * 1.85]);
+export const PLACES: V3[] = []; for (let r = 0; r < 2; r++) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) if (s < 0 || i) PLACES.push([s * (1.35 + i * 1.88), 0, RANG0 + r * 1.85]);
 export function stockholm(): ListeO {
   const L = liste(), B = poser(L), y = SCENE.y;
   sol(L, 0, 2, 26, 26, "#B08A5C", "parquet"); B([0, 0.012, 1.6], [1.7, 0.02, 12], "#8A2E38", "laine"); for (const s of [-1, 1]) B([s * 0.78, 0.016, 1.6], [0.06, 0.02, 12], "#D8A848", "laine");
@@ -170,16 +170,24 @@ export function archives(): ListeO {
   for (const x of [-2.2, 2.2]) { B([x, 4.5, 0.2], [1.8, 0.12, 0.5], "#E8ECF0", "tole"); B([x, 4.42, 0.2], [1.6, 0.05, 0.36], "#FFF6E0", "lum", undefined, false, 1.3); }
   // la boîte de plomb (vide au milieu), le compteur (cadran nu)
   const [x, y, z] = BOITE, c = "#747C84"; for (const s of [-1, 1]) { B([x + s * 0.66, y + 0.27, z], [0.13, 0.54, 1.06], c, "tole", undefined, "boite"); B([x, y + 0.27, z + s * 0.47], [1.2, 0.54, 0.13], c, "tole", undefined, "boite"); for (const q of [-0.4, 0.4]) sp(L, [x + q, y + 0.3, z + s * 0.545], [0.07, 0.07, 0.04], "#A2AAB2", "metal"); } B([x, y + 0.05, z], [1.2, 0.1, 0.86], "#59616A", "tole");
-  const [u, v, w] = COMPTEUR; B([u, v + 0.3, w], [0.86, 0.6, 0.5], "#C8863A", "tole", undefined, "compteur"); B([u, v + 0.62, w], [0.7, 0.05, 0.12], "#2A2E34", "mat"); B([u, v + 0.36, w + 0.255], [0.66, 0.38, 0.03], "#F4EEDC", "papier"); for (let i = 0; i < 9; i++) { const a = 1.0 - i * 0.25; B([u + Math.sin(-a) * 0.27, v + 0.23 + Math.cos(a) * 0.24, w + 0.275], [0.016, i % 2 ? 0.04 : 0.07, 0.006], i > 5 ? "#C83A34" : "#2A2E34", "mat", [0, 0, a]); } for (const s of [-1, 1]) cy(L, [u + s * 0.26, v + 0.1, w + 0.27], [0.12, 0.06, 0.12], "#2A2E34", "lisse", [PI / 2, 0, 0], null, undefined, false);
   B([-1.78, 1.24, 0.3], [0.5, 0.12, 0.66], "#9AB4C8", "papier"); B([1.72, 1.23, -0.3], [0.2, 0.1, 0.5], "#F0EADA", "papier");
   return L;
 }
 /** Couvercle, cahier dans la boîte, aiguille du compteur. `k` 0..1 = couvercle levé ; `aig` 0..1. */
 export const couvercleM = (k: number): M4 => tr(null, [BOITE[0], BOITE[1] + 0.61 + 0.62 * k, BOITE[2] - 0.34 * k], [-1.12 * k, 0, 0]);
+/** Le compteur : caisse, cadran nu, aiguille (0..1), voyant. `M` = repère du pied. */
+function compteurObjet(L: ListeO, M: M4, T: number, aig: number): void {
+  const B = poser(L, M);
+  B([0, 0.3, 0], [0.86, 0.6, 0.5], "#C8863A", "tole", undefined, "compteur"); B([0, 0.62, 0], [0.7, 0.05, 0.12], "#2A2E34", "mat"); B([0, 0.36, 0.255], [0.66, 0.38, 0.03], "#F4EEDC", "papier"); for (let i = 0; i < 9; i++) { const a = 1.0 - i * 0.25; B([Math.sin(-a) * 0.27, 0.23 + Math.cos(a) * 0.24, 0.275], [0.016, i % 2 ? 0.04 : 0.07, 0.006], i > 5 ? "#C83A34" : "#2A2E34", "mat", [0, 0, a]); } for (const s of [-1, 1]) cy(L, [s * 0.26, 0.1, 0.27], [0.12, 0.06, 0.12], "#2A2E34", "lisse", [PI / 2, 0, 0], M, undefined, false);
+  const a = 1.0 - 1.95 * aig; bx(L, [Math.sin(-a) * 0.12, 0.23 + Math.cos(a) * 0.12, 0.283], [0.022, 0.29, 0.01], "#C8262A", "mat", [0, 0, a], M, undefined, false); cy(L, [0, 0.23, 0.285], [0.06, 0.02, 0.06], "#2A2E34", "lisse", [PI / 2, 0, 0], M, undefined, false);
+  sp(L, [-0.3, 0.66, 0], [0.09, 0.09, 0.09], aig > 0.5 && (T * 9) % 1 < 0.5 ? "#FFB04A" : "#8A4A2A", aig > 0.5 ? "lum" : "lisse", undefined, M, 1.4);
+}
+/** Compteur couché sur sa cale, cadran vers nous (plan des pages ouvertes). */
+export const COMPTEUR_C: V3 = [0.68, 1.36, 0.24];
 export function archivesMobile(L: ListeO, T: number, k: number, aig: number, pose: boolean, ouvert: boolean): void {
-  const M = pose ? tr(null, [-1.72, 1.5, -0.42], [0.28, 0.3, PI / 2]) : couvercleM(k); if (!pose) { bx(L, [0, 0, 0], [1.46, 0.14, 1.08], "#7E868E", "tole", undefined, M, undefined, false); bx(L, [0, -0.09, 0], [1.16, 0.06, 0.78], "#666E76", "tole", undefined, M, undefined, false); bx(L, [0, 0.075, 0], [1.2, 0.02, 0.8], "#8A929A", "tole", undefined, M, undefined, false); }
-  const [x, y, z] = BOITE; if (!ouvert) { cahier(L, tr(null, [x - 0.38, y + 0.11, z], [0, 0, 0], 0.86), 0, 1, "#2A2A30"); etiquette(L, tr(null, [x - 0.09, y + 0.235, z - 0.08], [-PI / 2, 0, 0]), 0.5, texNom("Marie Curie")); }
-  else cahierOuvert(L, [-0.5, 1.2, 0.16], texCarnet(1), texCarnet(0), 1.3);
-  const [u, v, w] = COMPTEUR, a = 1.0 - 1.95 * aig; bx(L, [u + Math.sin(-a) * 0.12, v + 0.23 + Math.cos(a) * 0.12, w + 0.283], [0.018, 0.27, 0.008], "#C83A34", "mat", [0, 0, a], null, undefined, false); sp(L, [u - 0.3, v + 0.66, w], [0.09, 0.09, 0.09], aig > 0.5 && (T * 9) % 1 < 0.5 ? "#FFB04A" : "#8A4A2A", aig > 0.5 ? "lum" : "lisse", undefined, null, 1.4);
+  if (!pose) { const M = couvercleM(k); bx(L, [0, 0, 0], [1.46, 0.14, 1.08], "#7E868E", "tole", undefined, M, undefined, false); bx(L, [0, -0.09, 0], [1.16, 0.06, 0.78], "#666E76", "tole", undefined, M, undefined, false); bx(L, [0, 0.075, 0], [1.2, 0.02, 0.8], "#8A929A", "tole", undefined, M, undefined, false); }
+  const [x, y, z] = BOITE;
+  if (!ouvert) { cahier(L, tr(null, [x - 0.38, y + 0.11, z], [0, 0, 0], 0.86), 0, 1, "#2A2A30"); etiquette(L, tr(null, [x - 0.09, y + 0.235, z - 0.08], [-PI / 2, 0, 0]), 0.5, texNom("Marie Curie")); compteurObjet(L, tr(null, COMPTEUR), T, aig); }
+  else { cahierOuvert(L, [x, y + 0.1, z + 0.02], texCarnet(1), texCarnet(0), 0.98); bx(L, [COMPTEUR_C[0], 1.25, COMPTEUR_C[2] + 0.12], [0.7, 0.13, 0.36], "#2A2E34", "mat", undefined, null, undefined, false); compteurObjet(L, tr(null, COMPTEUR_C, [-0.72, -0.16, 0]), T, aig); }
 }
 export { k01 };

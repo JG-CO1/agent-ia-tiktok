@@ -12,8 +12,8 @@ import { texPologne, texTableau } from "./toile";
 
 // ------------------------------------------------------------------ Chambre
 /** Lit : bord droit à x = 0,95. Table de nuit, tube posé dessus (centre du tube). */
-export const LIT = { x: 0, z: 0.05, l: 1.9, p: 4.0, h: 0.76 }, NUITEE = { p: [1.5, 0, -0.62] as V3, s: [0.95, 1.06, 0.95] as V3 };
-export const TUBE: V3 = [1.16, 1.43, -0.36];
+export const LIT = { x: 0, z: 0.05, l: 1.9, p: 4.0, h: 0.76 }, NUITEE = { p: [1.55, 0, -0.46] as V3, s: [0.95, 1.06, 0.95] as V3 };
+export const TUBE: V3 = [1.36, 1.51, -0.2];
 /** Commode sous la fenêtre (les deux médailles). */
 export const COMMODE: V3 = [3.2, 0, -2.2], H_COMMODE = 1.2;
 function chambre(L: ListeO): void {
@@ -47,8 +47,8 @@ function chambre(L: ListeO): void {
   for (const a of [-1, 1]) for (const b of [-1, 1]) bx(L, [a * 0.37, 0.07, b * 0.37], [0.09, 0.14, 0.09], "#4A3020", "bois", undefined, N, undefined, false);
   // un livre sous le tube, un verre d'eau, un ruban, une montre de gousset
   bx(L, [TUBE[0] + 0.05, 1.095, TUBE[2] - 0.02], [0.44, 0.07, 0.36], "#7A2E30", "cuir", [0, 0.2, 0], null, undefined, false); bx(L, [TUBE[0] + 0.05, 1.1, TUBE[2] - 0.0], [0.42, 0.05, 0.36], "#EFE6CE", "papier", [0, 0.2, 0], null, undefined, false);
-  bx(L, [TUBE[0], 1.17, TUBE[2]], [0.26, 0.09, 0.2], "#A8743E", "bois", undefined, null, undefined, false);
-  cy(L, [1.72, 1.2, -0.86], [0.17, 0.28, 0.17], "#CFE6F0", "verre", undefined, null, undefined, false);
+  bx(L, [TUBE[0] + 0.02, 1.17, TUBE[2]], [0.36, 0.08, 0.3], "#3E5A7A", "cuir", [0, -0.25, 0], null, undefined, false); bx(L, [TUBE[0], 1.25, TUBE[2]], [0.24, 0.09, 0.2], "#A8743E", "bois", undefined, null, undefined, false);
+  cy(L, [1.8, 1.2, -0.76], [0.17, 0.28, 0.17], "#CFE6F0", "verre", undefined, null, undefined, false);
   // commode, broc, cuvette, miroir
   commode(L, repere(COMMODE), [1.9, H_COMMODE, 0.76], "#5E4028", 3);
   cy(L, [4.25, 1.3, -1.35], [0.5, 0.16, 0.5], "#D8DCE4", "lisse", undefined, null, undefined, false); cy(L, [4.25, 1.45, -1.35], [0.24, 0.4, 0.24], "#E8ECF2", "lisse", undefined, null, undefined, false); sp(L, [4.25, 1.34, -1.35], [0.32, 0.3, 0.32], "#E8ECF2", "lisse");
@@ -153,7 +153,7 @@ function hangar(L: ListeO): void {
   rayons(L);
   // établi et ses instruments
   table(L, repere(ETABLI.p), ETABLI.s, "#8A6844", "bois", "etabli");
-  balance(L, tr(null, BAL)); fiole(L, tr(null, [-3.4, 1.2, -3.3]), "#D8B870", 0.6, 1.1); fiole(L, tr(null, [-3.05, 1.2, -3.35]), "#A8C8B8", 0.4, 0.9); fiole(L, tr(null, [-5.6, 1.2, -3.25]), "#C89A8A", 0.5, 1);
+  balance(L, tr(null, BAL)); fiole(L, tr(null, [-3.64, 1.2, -3.34]), "#D8B870", 0.6, 1.1); fiole(L, tr(null, [-4.62, 1.2, -3.36]), "#A8C8B8", 0.4, 0.9); fiole(L, tr(null, [-5.6, 1.2, -3.25]), "#C89A8A", 0.5, 1);
   bx(L, [-3.4, 0.5, -3.0], [4.2, 0.08, 0.9], "#6E5236", "bois", undefined, null, undefined, "etabli"); for (let i = 0; i < 5; i++) pechblende(L, [-5.0 + i * 0.8, 0.5, -2.95 + 0.1 * (i % 2)], 0.42, 60 + i);
   // petite table : les cailloux sont dans objets.ts (gag des patates)
   table(L, repere(PT.p), PT.s, "#9A7850", "bois", "table");

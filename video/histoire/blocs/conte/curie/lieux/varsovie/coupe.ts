@@ -28,7 +28,7 @@ export const OU = Object.fromEntries([
 function calcul(d: Donnees) {
   const m = (k: number) => t(d, 1, k);
   return {
-    nom: m(9), nomFin: m(10) + 0.75, tetes: [m(13), m(15), m(16), m(17) + 0.12] as number[],
+    nom: m(9), nomFin: m(10) + 0.4, tetes: [m(13), m(15), m(16), m(17) + 0.12] as number[],
     curieuse: m(32), tout: m(34),
     mere: m(45), tuberculose: m(48), soeur: m(51), typhus: m(56), lacher: m(65), accroche: m(68),
     doigt: m(71), forte: m(74),

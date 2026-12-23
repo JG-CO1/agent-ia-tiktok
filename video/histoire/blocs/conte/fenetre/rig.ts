@@ -8,7 +8,7 @@ import { borne, k01, lisse, mel, pt, tr, type M4, type V3 } from "../fleurs/pose
 import { melAngle } from "../physique/mouvement";
 
 export const HB = 7.0, CUISSE = 3.45, TIBIA = 3.25, CHEV = 0.34;
-export const EPAULE: V3 = [1.5, 3.3, 0], BRAS = 2.65, AVANT = 2.45, COU: V3 = [0, 3.95, 0.02], TETE: V3 = [0, 1.72, 0.12];
+export const EPAULE: V3 = [1.5, 3.3, 0], BRAS = 2.65, AVANT = 2.45, COU: V3 = [0, 3.95, 0.02], TETE: V3 = [0, 1.94, 0.12];
 /** Œil : centre dans le repère de la tête, rayon du globe. */
 export const OEIL: V3 = [0.53, 0.12, 0.8], R_OEIL = 0.46;
 

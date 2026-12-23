@@ -149,9 +149,9 @@ export const geoManche = (l: number) => memo(`man-${l}`, () => {
 const courbe = (pts: Array<[number, number]>, y: number) => { let i = 1; while (i < pts.length - 1 && pts[i][0] < y) i++; const [a, b] = [pts[i - 1], pts[i]]; return mel(a[1], b[1], lisse(borne((y - a[0]) / (b[0] - a[0])))); };
 export const geoCorsage = () => memo("corsage", () => {
   const nu = 90, nv = 56, P = new Float32Array((nu + 1) * (nv + 1) * 3), C = new Float32Array((nu + 1) * (nv + 1));
-  const X: Array<[number, number]> = [[-0.4, 1.38], [0.4, 1.3], [1.15, 1.06], [2.1, 1.3], [2.9, 1.5], [3.35, 1.42], [3.7, 0.86], [3.95, 0.56], [4.6, 0.5]], Z: Array<[number, number]> = [[-0.4, 1.12], [0.4, 1.02], [1.15, 0.82], [2.1, 1.0], [2.9, 0.98], [3.35, 0.82], [3.7, 0.66], [3.95, 0.55], [4.6, 0.5]];
+  const X: Array<[number, number]> = [[-0.4, 1.38], [0.4, 1.3], [1.15, 1.06], [2.1, 1.3], [2.9, 1.5], [3.35, 1.42], [3.7, 0.86], [3.95, 0.58], [4.95, 0.5]], Z: Array<[number, number]> = [[-0.4, 1.12], [0.4, 1.02], [1.15, 0.82], [2.1, 1.0], [2.9, 0.98], [3.35, 0.82], [3.7, 0.66], [3.95, 0.57], [4.95, 0.5]];
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
-    const y = mel(-0.4, 4.6, j / nv), a = (i / nu) * 2 * PI, s = Math.sin(a), c = Math.cos(a), tissu = y < 3.6 ? 1 : 0;
+    const y = mel(-0.4, 4.95, j / nv), a = (i / nu) * 2 * PI, s = Math.sin(a), c = Math.cos(a), tissu = y < 3.6 ? 1 : 0;
     // drapé : plis en V de l'épaule vers la ceinture, resserrés à la taille
     const f = Math.abs(Math.sin(y > 1.15 ? 6.5 * Math.abs(s) * (1 + 0.25 * (y - 1.15)) + 2.6 * (y - 1.15) : a * 7)), am = 0.075 * tissu * (1 - Math.exp(-(((y - 1.15) / 0.25) ** 2)));
     const bu = c > 0 ? 0.2 * Math.exp(-(((Math.abs(s) - 0.42) / 0.3) ** 2) - ((y - 2.25) / 0.5) ** 2) : 0, r = -am * (1 - f) ** 1.3, q = j * (nu + 1) + i;

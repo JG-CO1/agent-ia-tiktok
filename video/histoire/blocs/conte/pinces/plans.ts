@@ -107,5 +107,5 @@ export const PLANS_PINCES: PlanGen[] = [
   // 30 — vus de haut, Gaston au milieu
   P("milieu", "Gaston au milieu", 12, 14, (c) => v([mel(1.5, 1.25, lisse(c.p)), mel(4.1, 3.8, lisse(c.p)), -1.5], [-0.75, 0.9, -1.6], 46, DOUX, { sy: 0.4, flou: 0.0015 })),
   // 31 — la question, par la fenêtre
-  P("question", "La question", 13, 0, (c) => { const k = lisse(Math.min(1, (c.T - t(D(c), 13, 0) + 0.2) / 3.3)); return v(mel3([-0.5, 2.15, 3.6], [0.05, 2.4, 7.7], k), mel3([-0.5, 1.3, -1.4], [-0.1, 1.95, 3.0], k), mel(42, 50, k), { ...DOUX, expo: 1.5 }, { sy: 0.42, flou: 0.0018, focus: mel(6.2, 6.6, k) }); }),
+  P("question", "La question", 13, 0, (c) => { const k = lisse(Math.min(1, (c.T - t(D(c), 13, 0) + 0.2) / 3.3)); return v(mel3([0.8, 2.95, 2.5], [1.9, 3.2, 7.7], k), mel3([-0.85, 1.15, -1.55], [-0.7, 1.3, -1.6], k), mel(41, 40, k), { ...DOUX, expo: 1.42 }, { sy: 0.42, flou: 0.0018, focus: mel(4.8, 9.8, k) }); }),
 ];

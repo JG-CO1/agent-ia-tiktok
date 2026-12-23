@@ -34,7 +34,7 @@ function academie(d: Donnees, T0: number, s: Seg): ActeurM[] {
     const f: Face = fige ? (i === 1 ? F("joie", "haut", "rire") : i === 2 ? F("plisse", "plat", "sourire", [0.4, 0]) : F("bas", "plat", "ferme", [0, 0.6])) : leve ? F("normal", i % 2 ? "haut" : "plat", i % 3 ? "sourire" : "pince", [i < 2 ? 0.6 : -0.6, 0]) : F("bas", i % 2 ? "plat" : "haut", i % 3 === 1 ? "sourire" : "pince", [0, 0.7]);
     return assis(T, `savant${i}`, st, f, p, ry, S, {
       md, mg: loc(p, ry, [0.4, 1.29, 0.66]), g: i * 2.1, tete: [lt + (leve ? (i < 2 ? 0.3 : -0.3) : 0.04 * Math.sin(T + i)), leve || fige ? 0.02 : 0.24, 0.03 * Math.sin(T * 0.8 + i)], torse: 0.09,
-      plus: (L, sq) => { barbe(L, sq, st.coupe === "chauve" ? "#A8A094" : st.poil, b); plume(L, ecrit ? plumeEnMain(m, ry, 1.215, 1.15) : tr(null, [md[0], md[1] - 0.12, md[2] + 0.1], [-0.3, 0, -0.5], 1.15), ["#8A3A2E", "#22242C", "#7A5A2A", "#2E4468"][i % 4]); },
+      plus: (L, sq) => { barbe(L, sq, st.coupe === "chauve" ? "#A8A094" : st.poil, b); plume(L, ecrit ? plumeEnMain(m, ry, 1.215, 0.92) : tr(null, [md[0], md[1] - 0.12, md[2] + 0.1], [-0.3, 0, -0.5], 0.92), ["#8A3A2E", "#22242C", "#7A5A2A", "#2E4468"][i % 4]); },
     });
   });
 }
@@ -50,8 +50,8 @@ export function barre(T: number): [V3, V3, V3, V3] {
 function papier(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d);
   if (s === "ABS-3") { const [bas, R, G, haut] = barre(T); return [tient(T, "marie", MARIE.labo, F("plisse", "colere", "force"), [0, 0, 0], 0.08, { femme: true, ech: EM, mg: G, md: R, torse: 0.16 + 0.05 * Math.sin(T * 3.6), roulis: 0.05 * Math.cos(T * 3.6), tete: [-0.24, 0.1, 0.03], fort: 0.5, plus: (L) => tube(L, bas, haut, 0.085, "#5A5C64", "metal") })]; }
-  if (s === "ABS-4") { const e = k01(T, k.mot + 0.1, k.mot + 1.0), md: V3 = [mel(2.2, 1.95, e), mel(2.35, 2.5, e), -0.72]; return [tient(T, "marie", MARIE.labo, T > k.mot + 0.9 ? F("joie", "haut", "sourire") : F("normal", "doux", "doux", [-0.6, 0]), [2.95, 0, -0.35], -0.3, { femme: true, ech: EM, md, tete: [mel(-0.35, 0.18, k01(T, k.mot + 0.7, k.mot + 1.1)), 0, 0.03], torse: 0.03, plus: (L) => C(L, [md[0] - 0.05, md[1] + 0.03, md[2] - 0.05], [0.07, 0.26, 0.07], "#FFFFFF", "mat", [0.9, 0, 0.5]) })]; }
-  const c: V3 = [0, 1.5, 0.66], o = 0.02 * Math.sin(T * 2.3);
+  if (s === "ABS-4") { const e = k01(T, k.mot + 0.1, k.mot + 1.0), md: V3 = [mel(2.2, 2.5, e), mel(2.45, 2.2, e), -0.72]; return [tient(T, "marie", MARIE.labo, T > k.mot + 0.9 ? F("joie", "haut", "sourire") : F("normal", "doux", "doux", [-0.6, 0]), [2.95, 0, -0.35], -0.3, { femme: true, ech: EM, md, tete: [mel(-0.35, 0.18, k01(T, k.mot + 0.7, k.mot + 1.1)), 0, 0.03], torse: 0.03, plus: (L) => C(L, [md[0] - 0.05, md[1] + 0.03, md[2] - 0.05], [0.07, 0.26, 0.07], "#FFFFFF", "mat", [0.9, 0, 0.5]) })]; }
+  const c: V3 = [0, 1.55, 0.66], o = 0.02 * Math.sin(T * 2.3);
   return [tient(T, "marie", NOIRE, F("grand", "colere", "pince", [0, 0.1]), [0, 0, 0], 0, { femme: true, ech: EM, mg: [0.56, c[1] + o, 0.6], md: [-0.56, c[1] + o, 0.6], tete: [0.05 * Math.sin((T - k.pasSonNom) * 7) * k01(T, k.pasSonNom - 0.4, k.pasSonNom), 0.03, 0.05], plus: (L) => etiquette(L, tr(null, [c[0], c[1] + o, 0.78], [-0.12, 0, 0.02]), 1.36, texNom("Marie Curie", 0, { vide: true })) })];
 }
 
@@ -119,7 +119,7 @@ function brevet(d: Donnees, T: number, s: Seg): ActeurM[] {
     return A;
   }
   // BRE-5 : la bourse retournée au-dessus de la table
-  const v = k01(T, k.peine - 0.5, k.peine - 0.05), sec2 = 0.05 * Math.sin(T * 26) * fen(T, k.peine, k.peine + 0.1, k.payer + 0.1, k.payer + 0.3), br: V3 = [-0.6, mel(1.55, 1.92, v) + sec2, -0.62], sou = k01(T, k.payer + 0.15, k.payer + 0.45);
+  const v = k01(T, k.peine - 0.5, k.peine - 0.05), sec2 = 0.05 * Math.sin(T * 26) * fen(T, k.peine, k.peine + 0.1, k.payer + 0.1, k.payer + 0.3), br: V3 = [-0.42, mel(1.42, 1.6, v) + sec2, -0.5], sou = k01(T, k.payer + 0.15, k.payer + 0.45);
   A.push(tient(T, "pierre", GENS.pierre, sou > 0.5 ? F("normal", "haut", "sourire", [0.7, 0]) : F("bas", "inquiet", "o", [0.2, 0.6]), pp, 0, { ech: EP, mg: br, md: [-1.32, 1.27, -0.74], tete: [mel(0.12, 0.46, sou), mel(0.2, 0.0, sou), 0.05 * sou], torse: 0.1, plus: (L, sq, t) => { barbeP(L, sq, t); const M = tr(null, [br[0] + 0.02, br[1] - 0.1, br[2] + 0.2], [0, 0, mel(0, PI, v)]); sp(L, [0, -0.08, 0], [0.3, 0.32, 0.22], "#8A5A34", "cuir", undefined, M); C(L, [0, 0.09, 0], [0.13, 0.07, 0.13], "#D8B45A", "cuir", undefined, M); C(L, [0, 0.16, 0], [0.22, 0.08, 0.16], "#7A4E2C", "cuir", undefined, M); } }));
   A.push(tient(T, "marie", NOIRE, sou > 0.5 ? F("joie", "doux", "sourire", [-0.6, 0]) : F("bas", "inquiet", "pince", [-0.4, 0.6]), pm, 0, { femme: true, ech: EM, md: [0.58, 1.27, -0.68], mg: [1.34, 1.27, -0.7], tete: [mel(-0.24, -0.44, sou), mel(0.22, 0.02, sou), -0.04 * sou], torse: 0.12 }));
   return A;
@@ -135,8 +135,8 @@ function eve(d: Donnees, T: number, s: Seg): ActeurM[] {
   return [
     bebe,
     tient(T, "irene", IRENE, s === "EVE-2" && T > k.eve - 0.2 ? F("joie", "haut", "rire", [0.7, 0.3], ["joues"]) : F("grand", "haut", "sourire", [0.7, 0.5], ["joues"]), pi, 0.72, { femme: true, ech: ei, torse: 0.22, md: loc(pi, 0.72, [-0.2, 1.02, 0.5]), mg: [x - 0.72, 1.06 + b * 0.6, z + 0.28], tete: [-0.12, 0.12, 0.08], touche: ["eve"] }),
-    tient(T, "marie", NOIRE, cligne(T, 5) ? F("ferme", "doux", "sourire") : F("bas", "doux", "sourire", [-0.2, 0.6]), [x + 0.86, 0, z - 1.42], -0.18, { femme: true, ech: EM, torse: 0.2, md: [x + 0.42, 1.12, z - 0.72], mg: [x + 1.12, 1.14, z - 0.78], tete: [-0.16, 0.26, 0] }),
-    tient(T, "pierre", GENS.pierre, F("joie", "doux", "sourire", [0.3, 0.3]), [x - 0.86, 0, z - 1.6], 0.16, { ech: EP, tete: [0.12, 0.28, -0.04], torse: 0.1, mg: [x - 0.42, 1.14, z - 0.84], bd: [-0.25, 0.1, -0.35], plus: barbeP }),
+    ...(s === "EVE-2" ? [] : [tient(T, "marie", NOIRE, cligne(T, 5) ? F("ferme", "doux", "sourire") : F("bas", "doux", "sourire", [-0.2, 0.6]), [x + 0.86, 0, z - 1.42], -0.18, { femme: true, ech: EM, torse: 0.2, md: [x + 0.42, 1.12, z - 0.72], mg: [x + 1.12, 1.14, z - 0.78], tete: [-0.16, 0.26, 0] }),
+    tient(T, "pierre", GENS.pierre, F("joie", "doux", "sourire", [0.3, 0.3]), [x - 0.86, 0, z - 1.6], 0.16, { ech: EP, tete: [0.12, 0.28, -0.04], torse: 0.1, mg: [x - 0.42, 1.14, z - 0.84], bd: [-0.25, 0.1, -0.35], plus: barbeP })]),
   ];
 }
 
@@ -162,9 +162,9 @@ function rue(d: Donnees, T: number, s: Seg): ActeurM[] {
     A.push(acteur("pierre", m.p, m.ry, EP, { ...m.pose, tete: [0.08 * Math.sin(T * 0.8), 0.16, 0] }, PIERRE_RUE, cligne(T, 1) ? F("ferme", "plat", "ferme") : F("normal", "inquiet", "ferme", [0.2, 0.5]), { plus: avecPara("#23252F", barbeP) }));
   }
   PASSANTS.forEach(([x, z, v, u, fem], i) => {
-    if (s === "RUE-2" && (i === 0 || i === 4)) return;
+    if ((s === "RUE-2" && i === 0) || i > 3) return;
     const l = s === "RUE-5", ech = fem ? 0.96 : 1.02, st: Style = { ...(fem ? GENS.maman : SV), peau: FOULE.peau[i % 4], poil: FOULE.poil[i % 6], haut: ["#6A4A5E", "#4A4E5E", "#5E4E40", "#4E5E7A", "#54484A", "#7A4E44"][i], bas: ["#5A3E50", "#3A3A44", "#4A3E34", "#42506A", "#3A3638", "#6A443C"][i], c2: "#D8D0C0", c3: "#2A2A32", tenue: "manteau", acc: fem ? [] : ["chapeau"] };
-    if (l) { if (i > 3) return; const zz = -13.5 - i * 2.6, p: V3 = [x, 0.1, zz], b = plante(p, 0, ech, { ...debout(T, i), ...tenirPara }); A.push(acteur(`passant${i}`, p, 0, ech, b, st, F("grand", "inquiet", "o"), { figurant: true, plus: avecPara(["#5A2E3A", "#2A2C36", "#33405A", "#6A4A34"][i], fem ? (L, sq, t) => jupeLongue(L, sq, t, st.bas) : undefined) })); return; }
+    if (l) { const zz = -17 - i * 2.6, p: V3 = [x, 0.1, zz], b = plante(p, 0, ech, { ...debout(T, i), ...tenirPara }); A.push(acteur(`passant${i}`, p, 0, ech, b, st, F("grand", "inquiet", "o"), { figurant: true, plus: avecPara(["#5A2E3A", "#2A2C36", "#33405A", "#6A4A34"][i], fem ? (L, sq, t) => jupeLongue(L, sq, t, st.bas) : undefined) })); return; }
     const m = suit(trajet([[x, z], [x, z + v * 16]], a0 - 1.5, u), T, ech, solRue, { haut: tenirPara });
     A.push(acteur(`passant${i}`, m.p, m.ry, ech, m.pose, st, F("normal", "plat", "ferme"), { figurant: true, plus: avecPara(["#5A2E3A", "#2A2C36", "#33405A", "#6A4A34", "#2A2C36", "#4A2E52"][i], fem ? (L, sq, t) => jupeLongue(L, sq, t, st.bas) : undefined) }));
   });
@@ -184,7 +184,7 @@ function seule(d: Donnees, T: number, s: Seg): ActeurM[] {
 }
 
 // ------------------------------------------------------------------ L'amphi
-export const DEVANT_PORTE: V3 = [3.95, 0, 1.12];
+export const DEVANT_PORTE: V3 = [4.3, 0, 1.12];
 /** Décalage de l'étiquette « Marie Curie » (0 = en place). */
 export const glisseNom = (d: Donnees, T: number): number => 1.32 * (1 - k01(T, K(d).poste + 0.75, K(d).sorbonne + 0.05));
 export const MARCHE = (d: Donnees) => trajet([[-8.0, -2.3], [-0.2, -2.22]], K(d).entre - 0.75, 2.5, { ryFin: 0.2 });
@@ -192,9 +192,7 @@ export const CAHIER: V3 = [0, HAUT_CHAIRE, CHAIRE[2] - 0.12];
 function sorbonne(d: Donnees, T: number, s: Seg): ActeurM[] {
   const k = K(d), face = (u: number): Face => (u > 0.5 ? F("normal", "doux", "ferme", [0, 0]) : F("bas", "triste", "ferme", [0, 0.6]));
   if (s === "AMP-1") {
-    const g = glisseNom(d, T), pr = k01(T, k.poste + 0.2, k.poste + 0.7), md: V3 = [CADRE[0] + CADRE_L / 2 + 0.05 + Math.min(g, 0.34), CADRE[1] - 0.04, 0.5], A = [tient(T, "marie", NOIRE, g < 0.05 ? F("normal", "doux", "doux", [-0.5, 0]) : F("normal", "triste", "ferme", [-0.7, 0]), DEVANT_PORTE, -0.62, { femme: true, ech: EM, md, kd: pr, tete: [mel(-0.3, -0.12, k01(T, k.sorbonne, k.sorbonne + 0.4)), 0.02, 0], mg: loc(DEVANT_PORTE, -0.62, [0.42, 1.32, 0.5]), plus: (L) => cahier(L, tr(null, loc(DEVANT_PORTE, -0.62, [0.22, 1.36, 0.6]), [PI / 2 - 0.2, -0.62, 0.1], 0.8, "YXZ"), 0, 0.9, "#3A3440") })];
-    // deux étudiants au fond du couloir
-    [[-5.4, 1.9, 0.9], [-7.0, 2.6, 1.3]].forEach(([x, z, r], i) => A.push(tient(T, `etudiant${i}`, { ...SV, poil: ["#3A2E24", "#B8763A"][i], haut: ["#4E5A70", "#6A5244"][i], coupe: "degrade", acc: ["cravate"] }, F("normal", "haut", "ferme", [0.5, 0]), [x, 0, z], r, { figurant: true, tete: [0, 0, 0] })));
+    const g = glisseNom(d, T), pr = k01(T, k.poste + 0.2, k.poste + 0.7) * (1 - k01(T, k.sorbonne + 0.05, k.sorbonne + 0.4)), md: V3 = [CADRE[0] + CADRE_L / 2 + 0.05 + Math.min(g, 0.34), CADRE[1] - 0.04, 0.5], A = [tient(T, "marie", NOIRE, g < 0.05 ? F("normal", "doux", "doux", [-0.5, 0]) : F("normal", "triste", "ferme", [-0.7, 0]), DEVANT_PORTE, -0.62, { femme: true, ech: EM, md, kd: pr, tete: [mel(-0.3, -0.12, k01(T, k.sorbonne, k.sorbonne + 0.4)), 0.02, 0], mg: loc(DEVANT_PORTE, -0.62, [0.42, 1.32, 0.5]), plus: (L) => cahier(L, tr(null, loc(DEVANT_PORTE, -0.62, [0.22, 1.36, 0.6]), [PI / 2 - 0.2, -0.62, 0.1], 0.8, "YXZ"), 0, 0.9, "#3A3440") })];
     return A;
   }
   if (s === "AMP-2") { const m = suit(MARCHE(d), T, EM, () => 0, { amp: 0.5, haut: { bg: [-0.5, 0.05, -1.35] } }); return [femme("marie", m.p, m.ry, EM, { ...m.pose, tete: [0.1, 0.04, 0] }, NOIRE, F("normal", "doux", "ferme", [0.2, 0]), { plus: (L, sq) => { const e = mainDe(sq, "g").elements; cahier(L, tr(null, [e[12] + 0.06, e[13] - 0.16, e[14] - 0.34], [0, m.ry - PI / 2, PI / 2 - 0.1]), 0, 0.86, "#3A3440"); } })]; }

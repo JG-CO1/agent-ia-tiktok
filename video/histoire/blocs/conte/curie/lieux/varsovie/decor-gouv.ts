@@ -19,7 +19,7 @@ export function salon(L: ListeO): void {
 }
 
 // ------------------------------------------------------------------ La petite chambre sous le toit
-export const MANSARDE = { h: 1.08, bureau: [0, 0, 0] as V3, assise: 0.46, calendrier: [2.15, 2.75, -2.72] as V3, rebord: 1.62, fenetre: [-0.55, 2.75, -2.8] as V3 };
+export const MANSARDE = { h: 1.08, bureau: [0, 0, 0] as V3, assise: 0.46, /** devant le parement du mur (z = −2,65), sinon les dernières feuilles s'y noient */ calendrier: [2.15, 2.75, -2.59] as V3, rebord: 1.62, fenetre: [-0.55, 2.75, -2.8] as V3 };
 export function mansarde(L: ListeO): void {
   piece(L, { w: 4.2, d: 2.8, h: 4.6, c: "#8A7A7E", sol: "#6E4E38", soub: { h: 1.0, c: "#54423E", k: "bois" }, fond: [{ d: 2.45, l: 2.4, h: 2.2, y: MANSARDE.rebord }], plafond: "#5E4E48" });
   // pan de toit à gauche, poutres
@@ -45,6 +45,11 @@ export function calendrier(L: ListeO, pages: number, T: number, an: boolean, k: 
   const [x, y, z] = MANSARDE.calendrier; B(L, [x, y, z], [0.98, 1.32, 0.06], "#5A3A26", "bois"); B(L, [x, y - 0.02, z + 0.04], [0.86, 1.14, 0.03 + 0.006 * pages], "#EFE6CE", "papier"); const zp = z + 0.062 + 0.004 * pages;
   pq(L, [x, y - 0.02, zp], [0.84, 1.12], an ? texCalendrier("", "1891") : texCalendrier(["JANVIER", "MARS", "JUIN", "AOÛT", "OCTOBRE"][pages % 5], String(3 + ((pages * 7) % 26))), { rug: 0.9 });
   if (k > 0 && k < 1) { const u = k * k, M = tr(null, [x - 0.5 * u - 0.9 * k * u, y + 0.56 + 0.3 * Math.sin(PI * k) - 0.7 * u * k, zp + 0.05 + 1.2 * k], [-0.3 - 1.5 * k, -0.5 * k, 0.9 * u]); pq(L, [0, -0.56, 0], [0.84, 1.12], texCalendrier(["JUIN", "AOÛT", "OCTOBRE", "JANVIER", "MARS"][pages % 5], String(4 + ((pages * 11) % 25))), { M, rug: 0.9 }); B(L, [0, -0.56, -0.008], [0.84, 1.12, 0.006], "#EFE6CE", "papier", undefined, M); }
+}
+/** La dernière feuille, déjà arrachée, glisse le long du mur sous le calendrier : « 1891 » se lit dès la première image. `t` = secondes depuis le début du plan. */
+export function feuilleQuiTombe(L: ListeO, t: number): void {
+  if (t < 0 || t > 1.4) return; const [x, y, z] = MANSARDE.calendrier, M = tr(null, [x - 0.12 - 0.5 * t + 0.1 * Math.sin(t * 7), y - 1.02 - 0.5 * t - 1.5 * t * t, z + 0.22 + 0.4 * t], [-0.35 - 0.9 * t, 0.3 * Math.sin(t * 5), 0.22 + 0.8 * t]);
+  pq(L, [0, 0, 0.006], [0.84, 1.12], texCalendrier("OCTOBRE", "23"), { M, rug: 0.9 }); B(L, [0, 0, -0.002], [0.84, 1.12, 0.006], "#EFE6CE", "papier", undefined, M);
 }
 /** Feuilles arrachées qui tourbillonnent (les années passent). */
 export function pagesVolantes(L: ListeO, t: number, n: number): void {

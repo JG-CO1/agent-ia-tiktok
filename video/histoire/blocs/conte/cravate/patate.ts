@@ -1,5 +1,5 @@
 /** « Le chat à la cravate » (cravate) — le jeu de Patate (et du chaton qu'il était) : où il est, sa pose, son regard, à chaque instant. PUR. */
-import { ASSIS, DORT, DRESSE, QUATRE, SPHINX, avec, localC, marcheChat, mixC, souffleC, type PoseC, type VieC } from "./chat";
+import { ASSIS, BOULE, DORT, DRESSE, QUATRE, SPHINX, avec, localC, marcheChat, mixC, souffleC, type PoseC, type VieC } from "./chat";
 import { BOUTON, CHAT_ACCUEIL, CHAT_CHAMBRE, CHAT_COULOIR, CHAT_PALIER, CHAT_PASSE, CHAT_RENTRE, CHAT_RUE, CHAT_TRAVERSE, DAME, DEUX_CHAT, E, EC, H, PI, PION, RY_C, SIEGE_C, TROTTOIR, borne, cas, fen, k01, lisse, mel, solRue, type Donnees, type V3 } from "./histoire";
 
 export type Ch = { p: V3; ry: number; e: number; q: PoseC; v: VieC; bebe?: boolean; /** robe des autres chats du refuge */ c?: string };
@@ -13,7 +13,7 @@ export const P_MIROIR: V3 = [0, 0, 2.55], P_REFUGE: V3 = [0.1, 1.42, -0.62], P_C
 export const P_ATTEND: V3 = [0.1, 0, 2.3], P_TIROIR: V3 = [-2.2, 0, 1.55], RY_TIROIR = -PI / 2;
 /** Chaton sous la chaise de Marcel. */
 export const P_CHATON: V3 = [0.93, 0, -0.42], EB = 0.42;
-export const P_CHATON_M: V3 = [-1.05, 1.36, 0.62];
+export const P_CHATON_M: V3 = [-0.62, 1.36, 0.62];
 
 /** Assis à la table : la patte gauche ou droite va jusqu'au point `m` (monde), `k` 0..1. */
 export function aTable(T: number, m: V3 | null, k: number, tete?: V3, g = 0): PoseC {
@@ -61,9 +61,9 @@ export function patate(d: Donnees, T: number): Ch[] {
       ];
     }
     case "rien": {
-      if (T < e.mange) return [{ p: P_CANAPE, ry: 0.55, e: EC, q: souffleC(DORT, T, 2.2), v: { cravate: false, paup: 1, ph: 0.4 * T, sol: 0 } }];
+      if (T < e.mange) return [{ p: [P_CANAPE[0] + 0.1, P_CANAPE[1], P_CANAPE[2] + 0.02], ry: PI / 2 - 0.25, e: EC, q: souffleC(BOULE, T, 2.4), v: { cravate: false, paup: 1, ph: 0.4 * T, sol: 0 } }];
       if (T < e.rien) {
-        const s = 0.5 + 0.5 * Math.sin(T * 15), q: PoseC = { ...QUATRE, C: [0, 0.5, 0.36], tete: [0, 0.42 + 0.03 * s, 0.82], rt: [0, 0.62 + 0.08 * s, 0], g: [[0.19, 0, 0.36], [-0.19, 0, 0.36], QUATRE.g[2], QUATRE.g[3]], q: { ...QUATRE.q, a0: 0.5, da: 0.02, b: 0.2, A: 0.2 } };
+        const s = 0.5 + 0.5 * Math.sin(T * 15), q: PoseC = { ...QUATRE, C: [0, 0.5, 0.36], tete: [0, 0.46 + 0.03 * s, 0.8], rt: [0, 0.42 + 0.08 * s, 0], g: [[0.19, 0, 0.36], [-0.19, 0, 0.36], QUATRE.g[2], QUATRE.g[3]], q: { ...QUATRE.q, a0: 0.5, da: 0.02, b: 0.2, A: 0.2 } };
         return [{ p: P_GAMELLE, ry: -0.75, e: EC, q, v: { cravate: false, paup: 0.62, pup: 0.4, bouche: s, reg: [0, 0.5] } }];
       }
       return [{ p: [P_CANAPE[0], P_CANAPE[1], P_CANAPE[2] + 0.1], ry: 0.08, e: EC, q: souffleC({ ...ASSIS, rt: [0.05, 0, 0.1 * k01(T, e.rien + 0.3, e.rien + 0.6)] }, T), v: vie(T, { cravate: false, paup: 0.5, pup: 0.25, sour: -0.1 }, 0.1, true) }];

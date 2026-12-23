@@ -403,7 +403,7 @@ async function rendu() {
     console.log("piste son ->", outA);
     return;
   }
-  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 20, pixelFormat: "yuv420p", ...chrono, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
+  await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 22, pixelFormat: "yuv420p", ...chrono, ...(process.env.RENDER_CONCURRENCY ? { concurrency: Number(process.env.RENDER_CONCURRENCY) } : {}), ...(process.env.RENDER_RANGE ? { frameRange: process.env.RENDER_RANGE.split(",").map(Number) as [number, number] } : {}) });
   console.log("vidéo ->", out, minutage.voix ? "(avec voix)" : "(aperçu muet)");
 }
 

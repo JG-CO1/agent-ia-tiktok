@@ -1,7 +1,7 @@
 /** Lieu « lumiere » : qui est là, plan par plan (acteurs), et où sont les objets que leurs mains tiennent. PUR. */
 import type { Donnees } from "../../../atelier/temps";
 import { suit, trajet } from "../../../physique/mouvement";
-import { FOULE, GENS, MARIE, femme, jupeLongue, medailleOr } from "../../commun";
+import { FOULE, GENS, MARIE, femme, jupeLongue, medailleOr, tubeRadium } from "../../commun";
 import { TUBE_V, RAMBARDE } from "./decor-a";
 import { BOITE, CAHIER_L, PLACES, SCENE, SIEGE_L, VIDE, couvercleM, pocheLuit } from "./decor-b";
 import { MARIA_Z, TABLEAUX, Y } from "./decor-c";
@@ -43,21 +43,21 @@ const chaine = (d: Donnees, T: number): ActeurM[] => { const P = tubeChaine(d, T
 /** Petits pansements de toile et crevasses sur une main (repère du coude). */
 function pansements(L: ListeO, M: M4, s: number): void {
   const B = (p: V3, t: V3, c: string, r?: V3) => bx(L, p, t, c, "tissu", r, M, undefined, false);
-  for (let i = 0; i < 3; i++) for (const q of [-1, 1]) B([(-0.08 + i * 0.08), -0.475, q * 0.012 + 0.01], [0.012, 0.1, 0.335], "#CFA688");
-  B([s * 0.115, -0.462, 0.01], [0.082, 0.075, 0.345], "#F4ECD8"); B([-s * 0.04, -0.48, 0.01], [0.082, 0.05, 0.345], "#EDE3CC"); B([-s * 0.13, -0.405, 0.2], [0.122, 0.06, 0.145], "#F4ECD8", [0.3, 0, 0]);
+  for (let i = 0; i < 3; i++) for (const q of [-1, 1]) B([(-0.08 + i * 0.08), -0.475, q * 0.012 + 0.01], [0.008, 0.094, 0.334], "#DDB696");
+  B([s * 0.118, -0.466, 0.07], [0.09, 0.112, 0.226], "#F4ECD8"); B([-s * 0.04, -0.47, 0.115], [0.086, 0.108, 0.136], "#E9DEC6"); for (const z of [0.0, 0.06, 0.12]) B([s * 0.118, -0.466, z + 0.02], [0.093, 0.115, 0.008], "#D6CAB0"); B([-s * 0.13, -0.405, 0.2], [0.122, 0.06, 0.145], "#F4ECD8", [0.3, 0, 0]);
   for (const [x, y] of [[0.05, -0.39], [-0.1, -0.42], [0.0, -0.36]]) for (const z of [0.178, -0.158]) B([x, y, z], [0.055, 0.012, 0.006], "#B0705A", [0, 0, 0.5 * (x > 0 ? 1 : -1)]);
 }
 const trembl = (T: number, k: number): V3 => [0.013 * k * Math.sin(T * 47) + 0.008 * k * Math.sin(T * 31), 0.012 * k * Math.sin(T * 53 + 1), 0.012 * k * Math.sin(T * 43 + 2)];
 /** Ligne écrite 0..1 et pointe de la plume. */
 export const ecrit = (d: Donnees, T: number): number => k01(T, deb(d, "MAI-1") + 0.1, K(d).calme + 0.1) * 0.86;
-export function pointe(d: Donnees, T: number): V3 { const q = ecrit(d, T), k = 1 - 0.7 * k01(T, K(d).calme, K(d).calme + 0.4), v = trembl(T, k); return [CAHIER_L[0] - 0.285 + (0.42 - 0.81 * q) * 0.55 + v[0], CAHIER_L[1] + 0.082 + Math.max(0, v[1]), CAHIER_L[2] + 0.034 + v[2]]; }
+export function pointe(d: Donnees, T: number): V3 { const q = ecrit(d, T), k = 1 - 0.7 * k01(T, K(d).calme, K(d).calme + 0.4), v = trembl(T, k); return [CAHIER_L[0] + 0.285 + (0.42 - 0.81 * q) * 0.55 + v[0], CAHIER_L[1] + 0.082 + Math.max(0, v[1]), CAHIER_L[2] + 0.034 + v[2]]; }
 /** La plume part de la pointe vers la main. */
 const PLUME_R: V3 = [-0.42, 0, 0.34];
 function bureau(d: Donnees, T: number): ActeurM {
   const k = K(d), M2 = T >= deb(d, "MAI-2"), P = pointe(d, T), c = k01(T, k.calme, k.calme + 0.38), S: V3 = [SIEGE_L[0], 0, SIEGE_L[2] + 0.06];
-  const D: V3 = [P[0] - 0.1, P[1] + 0.235, P[2] - 0.13], G: V3 = [mel(-0.02, D[0] + 0.2, c), mel(1.375, D[1] + 0.12, c) + 0.1 * Math.sin(PI * c), mel(-0.34, D[2] - 0.02, c)];
+  const D: V3 = [P[0] - 0.1, P[1] + 0.235, P[2] - 0.13], G: V3 = [mel(0.3, D[0] + 0.25, c), mel(1.38, D[1] + 0.07, c) + 0.1 * Math.sin(PI * c), mel(-0.42, D[2] + 0.03, c)];
   const cl = k01(T, k.ferme, k.ferme + 0.25), sq0 = (L: ListeO, sq: Sq) => { pansements(L, sq.coudeG, 1); pansements(L, sq.coudeD, -1); };
-  if (!M2) return assis(T, "marie", BLOUSE, V.lasse, S, 0, 0.46, { femme: true, ech: EM_, tete: [0.12, 0.42, 0], torse: 0.12, md: D, mg: G, plus: sq0 });
+  if (!M2) return assis(T, "marie", BLOUSE, V.lasse, S, 0, 0.46, { femme: true, ech: EM_, tete: [0.12, 0.3, 0], torse: 0.02, md: D, mg: G, plus: sq0 });
   return assis(T, "marie", BLOUSE, cl > 0.5 ? V.dort : V.lasse, S, 0, 0.46, { femme: true, ech: EM_, tete: [0.24 + 0.05 * cl, 0.1 + 0.22 * k01(T, k.ferme, k.ferme + 1.1), 0.05 * cl], torse: 0.06 + 0.07 * k01(T, k.ferme, k.ferme + 1.2), md: [-0.62, 1.33, -0.36], mg: [-0.3, 1.38, -0.34], plus: sq0 });
 }
 /** Debout à la fenêtre : la poche luit, elle ne regarde pas. */
@@ -65,9 +65,10 @@ const pocheM = (sq: Sq): M4 => tr(sq.torse, [0.24, 0.63, 0.29]);
 function fenetreM(d: Donnees, T: number, s: Seg): ActeurM {
   const k = K(d), J = trajet([[2.95, -2.3], [1.95, -1.62]], deb(d, "MAI-3") - 0.35, 0.95, { ryFin: -0.4 }), m = suit(J, T, EM_, () => 0, { amp: 0.15, haut: { tete: [mel(-0.1, 0.12, k01(T, J.t1, J.t1 + 0.8)), 0.06, 0] } }), M3 = s === "MAI-3", u = M3 ? 1 : k01(T, k.ajoute - 0.05, k.ajoute + 0.45);
   const q = squelette(m.p, m.ry, m.pose, EM_), po = pocheM(q), base = { g: loc(m.p, m.ry, [0.13, 1.2, 0.5]), d: loc(m.p, m.ry, [-0.1, 1.16, 0.5]) }, tubeH = pt(po, [0.085, 0.24 + 0.3 * (1 - u), 0.17]);
-  const kk = M3 ? 0 : 1 - k01(T, k.ajoute + 0.55, k.ajoute + 1.0), g: V3 = [mel(base.g[0], tubeH[0], kk), mel(base.g[1], tubeH[1], kk), mel(base.g[2], tubeH[2], kk)];
-  const pose = saisir(m.p, m.ry, EM_, respire(m.pose, T, 1, 0.1), { g, d: base.d }, 1);
-  return femme("marie", m.p, m.ry, EM_, pose, BLOUSE, oeil(V.pensive, T, 3), { plus: (L, sq) => { pansements(L, sq.coudeG, 1); pansements(L, sq.coudeD, -1); pocheLuit(L, pocheM(sq as Sq), T, 3, 1, u); }, etat: { touche: ["marie"] } });
+  const kk = M3 ? 0 : k01(T, k.ajoute - 0.62, k.ajoute - 0.08) * (1 - k01(T, k.ajoute + 0.5, k.ajoute + 0.85)), bas: V3 = M3 ? base.g : loc(m.p, m.ry, [0.62, 0.98, 0.42]), g: V3 = [mel(bas[0], tubeH[0], kk), mel(bas[1], tubeH[1], kk), mel(bas[2], tubeH[2], kk)];
+  const dr: V3 = M3 ? base.d : loc(m.p, m.ry, [-0.62, 0.98, 0.42]);
+  const pose = saisir(m.p, m.ry, EM_, respire(m.pose, T, 1, 0.1), { g, d: dr }, 1);
+  return femme("marie", m.p, m.ry, EM_, pose, BLOUSE, oeil(V.pensive, T, 3), { plus: (L, sq) => { pansements(L, sq.coudeG, 1); pansements(L, sq.coudeD, -1); if (M3 || kk > 0.98 || T > k.ajoute + 0.4) pocheLuit(L, pocheM(sq as Sq), T, 3, 1, u); else { pocheLuit(L, pocheM(sq as Sq), T, 2, 1, 1); tubeRadium(L, tr(null, [g[0], g[1] - 0.2, g[2] - 0.05], [0, m.ry, -0.11], 0.6), T, 1); } }, etat: { touche: ["marie"] } });
 }
 
 // ------------------------------------------------------------------ Stockholm
@@ -87,7 +88,7 @@ const visiteurs = (T: number, z: number, y = 0): ActeurM[] => Array.from({ lengt
 const ARCHI: Style = { peau: "#8A5A3E", iris: "#3A2A1E", poil: "#1E1A1A", coupe: "degrade", tenue: "blouse", haut: "#BECAD6", bas: "#2E3A4E", pied: "#1E1E26", c2: "#E8EDF2", acc: ["lunettes"] };
 const gants = (L: ListeO, sq: Sq) => { for (const [M, s] of [[sq.coudeG, 1], [sq.coudeD, -1]] as Array<[M4, number]>) { bx(L, [0, -0.43, 0.01], [0.345, 0.19, 0.355], "#E4E8E8", "tissu", undefined, M, undefined, false); bx(L, [0, -0.32, 0], [0.44, 0.1, 0.45], "#D4DADC", "tissu", undefined, M, undefined, false); bx(L, [-s * 0.13, -0.4, 0.2], [0.13, 0.15, 0.15], "#E4E8E8", "tissu", [0.3, 0, 0], M, undefined, false); } };
 /** Sonde du compteur (bout sensible), tenue de la main gauche. */
-export const sonde = (d: Donnees, T: number): V3 => { const k = k01(T, deb(d, "CAH-2"), K(d).crache); return [mel(0.52, 0.2, k), mel(2.0, 1.95, k) + 0.012 * Math.sin(T * 2), mel(-0.34, -0.12, k)]; };
+export const sonde = (d: Donnees, T: number): V3 => { const k = k01(T, deb(d, "CAH-2"), K(d).crache); return [mel(0.5, 0.2, k), mel(1.86, 1.8, k) + 0.012 * Math.sin(T * 2), mel(-0.34, -0.12, k)]; };
 function archiviste(d: Donnees, T: number, s: Seg): ActeurM {
   const k = K(d);
   if (s === "CAH-1") { const M = couvercleM(0.82 * k01(T, k.couvercle, k.couvercle + 0.95)); return tient(T, "archiviste", ARCHI, F("bas", "plat", "ferme"), [BOITE[0], 0, -1.08], 0, { md: pt(M, [-0.64, 0.02, -0.5]), mg: pt(M, [0.64, 0.02, -0.5]), tete: [0, 0.4, 0], torse: 0.1, plus: gants }); }
@@ -133,17 +134,17 @@ const jouer = (d: Donnees, T: number): ActeurM[] => {
     case "AME-3": return chaine(d, T);
     case "MAI-1": case "MAI-2": return [bureau(d, T)];
     case "MAI-3": case "MAI-4": return [fenetreM(d, T, s)];
-    case "FIL-1": case "FIL-2": return [laureat(T, "frederic", -0.92, F("normal", "haut", "sourire", undefined, ["joues"]), 1.42, [0, 2.4, 4]), laureat(T, "irene", 0.92, F("normal", "doux", s === "FIL-2" ? "sourire" : "doux", undefined, ["joues"]), 1.42, [0.6, 2.6, 4]), ...jury(T), ...(s === "FIL-1" ? salle(T) : [])];
+    case "FIL-1": case "FIL-2": return [laureat(T, "frederic", -0.92, F("normal", "haut", "sourire", undefined, ["joues"]), 1.56, [0, 2.4, 4]), laureat(T, "irene", 0.92, F("normal", "doux", s === "FIL-2" ? "sourire" : "doux", undefined, ["joues"]), 1.56, [0.6, 2.6, 4]), ...jury(T), ...(s === "FIL-1" ? salle(T) : [])];
     case "FIL-3": { const u = k01(T, k.cherche, k.cherche + 0.4), R: V3 = [mel(0.2, VIDE[0], u), mel(2.4, 1.0, u), mel(3.5, VIDE[2], u)]; return [laureat(T, "irene", 0.92, u > 0.5 ? F("normal", "triste", "doux", [0, 0.4], ["joues"], 1) : F("normal", "doux", "doux", undefined, ["joues"]), 1.6, R), ...jury(T).filter((q) => q.p[0] > -3), ...salle(T).filter((q) => q.p[2] < 0 && q.p[0] > 0)]; }
     case "PAN-1": return visiteurs(T, 7.2).slice(0, 5).map((q) => q);
     case "PAN-2": case "PAN-3": return visiteurs(T, -14.6);
     case "CAH-1": case "CAH-2": return [archiviste(d, T, s)];
     case "PET-1": { const u = k01(T, k.seTourne, k.seTourne + 0.6); return [maria(T, MAR1, 1.3, oeil(u > 0.6 ? VM.leve : VM.attend, T, 5), [mel(-0.72, 0.98, u), mel(-0.02, -0.42, u), 0])]; }
-    case "PET-2": { const u = k01(T, k.pousse - 0.32, k.pousse + 0.02), v = k01(T, k.pousse, b); const q = 0.055 * v, p: V3 = [MAR2[0], Y, MAR2[2] - 0.16 * v]; return [maria(T, p, PI, u > 0.4 ? VM.decide : VM.attend, [mel(-1.04, -0.62, u), mel(0.02, -0.04, u), 0], { d: [0.42, Y + 1.36, 0.17 - 1.9 * Math.sin(1.48 * q)], kd: u, torse: 0.03 + 0.12 * v })]; }
+    case "PET-2": { const u = k01(T, k.pousse - 0.32, k.pousse + 0.02), v = k01(T, k.pousse, b); const q = 0.055 * v, p: V3 = [MAR2[0], Y, MAR2[2] - 0.16 * v]; return [maria(T, p, PI, u > 0.4 ? VM.decide : VM.attend, [mel(-1.04, -0.98, u), mel(0.02, -0.04, u), 0], { d: [0.42, Y + 1.36, 0.17 - 1.9 * Math.sin(1.48 * q)], kd: u, torse: 0.03 + 0.12 * v })]; }
     case "PET-3": return T < a + 1.1 ? [maria(T, [0, Y, 0.62], PI, VM.leve, [0, -0.3, 0]), ...enfants(T, k.ouvre)] : enfants(T, k.ouvre);
     case "QUE-1": case "QUE-2": case "QUE-3": case "QUE-4": {
       const g = 1 - k01(T, k.eteint, k.eteint + 3.4), so = s === "QUE-3" || s === "QUE-4", aube = k01(T, k.aube0, k.aube1);
-      return [maria(T, MAR3, 0, oeil(so ? VM.sourit : VM.nous, T, s === "QUE-3" ? 7.3 : 2), [0.03 * Math.sin(T * 0.8), -0.03 + 0.03 * Math.sin(T * 0.6), 0.04 * k01(T, a, a + 1) * (so ? 1 : 0)], { d: [PAUME[0], PAUME[1] - 0.1 * aube, PAUME[2]], plus: (L) => { if (g > 0.02) { const r = 1 + 0.06 * Math.sin(T * 2.3), p: V3 = [PAUME[0], PAUME[1] + 0.12, PAUME[2] + 0.02]; sp(L, p, [0.13 * r * (0.5 + 0.5 * g), 0.13 * r * (0.5 + 0.5 * g), 0.13 * r * (0.5 + 0.5 * g)], "#8CFFD0", "lum", undefined, null, 1.7 * g + 0.2); } } }), ...enfants(T, k.ouvre)];
+      return [maria(T, MAR3, 0, oeil(so ? VM.sourit : VM.nous, T, s === "QUE-3" ? 7.3 : 2), [0.03 * Math.sin(T * 0.8), -0.03 + 0.03 * Math.sin(T * 0.6), 0.04 * k01(T, a, a + 1) * (so ? 1 : 0)], { d: [PAUME[0], PAUME[1] - 0.1 * aube, PAUME[2]], plus: (L) => { if (g > 0.02) { const r = 1 + 0.06 * Math.sin(T * 2.3), p: V3 = [PAUME[0], PAUME[1] + 0.12, PAUME[2] + 0.02]; sp(L, p, [0.13 * r * (0.5 + 0.5 * g), 0.13 * r * (0.5 + 0.5 * g), 0.13 * r * (0.5 + 0.5 * g)], "#8CFFD0", "lum", undefined, null, 0.95 * g + 0.15); } } }), ...enfants(T, k.ouvre)];
     }
     default: return [];
   }

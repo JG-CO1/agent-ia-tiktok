@@ -78,9 +78,8 @@ export function sonsFenetre(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   // ---------------------------------------------------------------- 4 Chez mamie
   H("nappe", q.mamie + 0.02, 0.18);
   H("assiette", e.tend, 0.2);
-  H("course", q.mamie + 0.1, 0.12, { duree: 0.75 });
-  H("tel", e.rate - 0.05, 0.2);
-  H("soupir", e.rate + 0.75, 0.22);
+  H("tel", e.rate - 0.3, 0.16);
+  H("soupir", e.rate + 0.25, 0.28);
   H("tel", q.tel + 0.25, 0.16, { duree: 0.5 });
   H("soupir", q.tel + 1.1, 0.24);
   H("souffle", e.ombre - 0.05, 0.3);

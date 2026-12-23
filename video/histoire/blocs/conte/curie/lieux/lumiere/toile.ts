@@ -16,7 +16,7 @@ const PRIX = ["", "1", "10", "100", "100 0", "100 00", "100 000", "100 000 $"];
 export const texPrix = (n: number): THREE.CanvasTexture => texture(`lumiere-prix|${n}`, 1024, 384, (c) => {
   c.fillStyle = "#F6ECD2"; rr(c, 0, 0, 1024, 384, 34); c.fill(); c.strokeStyle = "#8A2A32"; c.lineWidth = 14; rr(c, 20, 20, 984, 344, 24); c.stroke(); c.lineWidth = 4; rr(c, 40, 40, 944, 304, 16); c.stroke();
   c.strokeStyle = "rgba(80,50,30,0.35)"; c.lineWidth = 6; c.setLineDash([20, 18]); c.beginPath(); c.moveTo(90, 300); c.lineTo(934, 300); c.stroke(); c.setLineDash([]);
-  c.font = `900 208px ${POLICE}`; const x = 512 - c.measureText(PRIX[7]).width / 2; c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = "#2A1A1E"; c.fillText(PRIX[n], x, 182);
+  c.font = `900 164px ${POLICE}`; const x = 512 - c.measureText(PRIX[7]).width / 2; c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = "#2A1A1E"; c.fillText(PRIX[n], x, 182);
   user(c, 1024, 384, 4, 0.4);
 });
 /** Page de cahier : une ligne sage au début, qui se met à trembler. `k` 0..1 = longueur écrite. */

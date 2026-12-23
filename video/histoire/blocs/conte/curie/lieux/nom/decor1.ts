@@ -61,9 +61,9 @@ function stockholm(): ListeO {
   cy(L, [3.9, 2.0, -3.35], [1.5, 4.0, 1.5], "#EEF0EC", "carrelage", undefined, null, undefined, "poêle"); for (const y of [0.2, 1.5, 3.9]) C(L, [3.9, y, -3.35], [1.66, 0.16, 1.66], "#4A6E9A", "lisse"); B(L, [3.9, 0.85, -2.6], [0.62, 0.62, 0.08], "#C89A4A", "metal"); B(L, [3.9, 0.85, -2.55], [0.4, 0.3, 0.05], "#FF9A40", "lum", undefined, null, 1.1); for (let i = 0; i < 8; i++) { const a = -0.9 + i * 0.26; B(L, [3.9 + Math.sin(a) * 0.76, 2.6 + 0.35 * (i % 2), -3.35 + Math.cos(a) * 0.76], [0.16, 0.16, 0.03], "#4A6E9A", "lisse", [0, a, 0.78]); }
   etagere(L, repere([-5.45, 0, -2.4], PI / 2), [3.2, 4.2, 0.7], 5, "#8A6A48", 5); etagere(L, repere([-5.45, 0, 1.4], PI / 2), [3.2, 4.2, 0.7], 11, "#8A6A48", 5); const T = tr(null, [5.8, 2.75, 0.4], [0, -PI / 2, 0]); bx(L, [0, 0, 0.02], [3.5, 2.4, 0.12], "#7A5636", "bois", undefined, T, undefined, false); pq(L, [0, 0, 0.09], [3.3, 2.2], texMaths(), { M: T, rug: 0.9 });
   // le bureau
-  table(L, repere(BUREAU), [3.9, 1.18, 1.8], "#8E6238"); B(L, [0, 0.62, 0.62], [3.4, 0.9, 0.08], "#7E5430", "bois"); for (const x of [-1.1, 0, 1.1]) { B(L, [x, 0.66, 0.68], [0.96, 0.62, 0.04], "#9A6E42", "bois"); } B(L, [0, 1.186, -0.1], [1.9, 0.014, 1.2], "#3E5878", "cuir"); chaise(L, repere([0, 0, -1.5]), 0.46, "#7A5232", "bois", "#4A6E9A"); encrier(L, ENC_M); livres(L, [-1.55, 1.18, -0.3], 5, 2); livres(L, [1.62, 1.18, 0.42], 2, 9);
+  table(L, repere(BUREAU), [3.9, 1.18, 1.8], "#8E6238"); B(L, [0, 0.62, 0.62], [3.4, 0.9, 0.08], "#7E5430", "bois"); for (const x of [-1.1, 0, 1.1]) { B(L, [x, 0.66, 0.68], [0.96, 0.62, 0.04], "#9A6E42", "bois"); } B(L, [0, 1.186, -0.1], [1.9, 0.014, 1.2], "#3E5878", "cuir"); chaise(L, repere([0, 0, -1.5]), 0.46, "#7A5232", "bois", "#4A6E9A"); encrier(L, ENC_M); livres(L, [-1.62, 1.18, -0.6], 5, 2); livres(L, [1.62, 1.18, 0.42], 2, 9);
   // solides de maths en bois clair : un cube, une pyramide, une boule
-  B(L, [-1.62, 1.33, 0.5], [0.3, 0.3, 0.3], "#E2BE84", "bois", [0, 0.5, 0]); sp(L, [-1.22, 1.33, 0.62], [0.3, 0.3, 0.3], "#D8A868", "bois");
+  B(L, [1.72, 1.33, -0.42], [0.28, 0.28, 0.28], "#E2BE84", "bois", [0, 0.5, 0]); sp(L, [1.7, 1.6, -0.42], [0.26, 0.26, 0.26], "#D8A868", "bois");
   return L;
 }
 
@@ -73,7 +73,7 @@ const MURS = "#D9B27C";
 function maison(chambre: boolean): ListeO {
   const L = liste(), c = chambre ? "#A9BCCB" : MURS; sol(L, 0, 1.0, 12, 10.6, "#9A6A42");
   mur(L, [-6, -4], [6, -4], 4.8, { c, ouv: [{ d: 1.9, l: 2.2, h: 2.4, y: 1.3 }], cadre: "#F0E6D0", soubassement: { h: 1.15, c: chambre ? "#EDE6D8" : "#A8784A", k: "bois" } }); mur(L, [-6, 6.2], [-6, -4], 4.8, { c, soubassement: { h: 1.15, c: chambre ? "#EDE6D8" : "#A8784A", k: "bois" } }); mur(L, [6, -4], [6, 6.2], 4.8, { c, soubassement: { h: 1.15, c: chambre ? "#EDE6D8" : "#A8784A", k: "bois" } }); mur(L, [6, 6.2], [-6, 6.2], 4.8, { c, soubassement: { h: 1.15, c: chambre ? "#EDE6D8" : "#A8784A", k: "bois" } });
-  for (let i = 0; i < 9; i++) for (let k = 0; k < 4; k++) if (!(i < 3 && i > 0 && k < 3)) B(L, [-5.3 + i * 1.32 + (k % 2) * 0.66, 1.75 + k * 0.82, -3.84], [0.1, 0.16, 0.012], chambre ? "#C8D6E2" : "#E6C894", "papier", [0, 0, 0.78]);
+  for (let i = 0; i < 17; i++) { const x = -5.7 + i * 0.7; if (x < -4.3 || x > -1.7) B(L, [x, 2.95, -3.885], [0.1, 3.6, 0.012], chambre ? "#BACBD9" : "#E2BE8A", "papier"); }
   fenetre(L, [-3.0, 2.5, -4.02], 0, 2.1, 2.3, { c: "#F0E6D0", rideau: chambre ? "#F2DCC0" : "#8A4A3A" }); for (let i = 0; i < 6; i++) { const h = 4 + 2 * alea(i * 5); B(L, [-9 + i * 2.6, h / 2 - 1, -10], [2.5, h, 2], ["#C8B89A", "#D8C8AA", "#B8A88E"][i % 3], "pierre"); B(L, [-9 + i * 2.6, h - 0.7, -10], [2.6, 0.8, 2.1], "#7E8894", "tole"); for (let k = 0; k < 2; k++) B(L, [-9.5 + i * 2.6 + k, h * 0.45, -8.96], [0.5, 0.9, 0.06], "#6A7686", "lisse"); }
   if (chambre) {
     tapis(L, [0, 0, 0.9], [5.4, 4.0], "#C87A5A", "#F0DCB4"); etagere(L, repere([4.9, 0, -3.45]), [1.9, 2.6, 0.62], 21, "#C89A66", 3, 0.7); // jouets : cheval de bois, cubes, ballon, toupie

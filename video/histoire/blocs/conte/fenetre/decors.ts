@@ -179,7 +179,7 @@ const chambre = memo(() => {
 // ------------------------------------------------------------------ La salle à manger de mamie
 export const H_AS = 1.14;
 export function assiette(L: ListeO, p: V3, c = "#F6F3EA", bord = "#3E7E9E"): void { cy(L, [p[0], p[1] + 0.02, p[2]], [0.62, 0.04, 0.62], bord, "lisse", undefined, null, undefined, F); cy(L, [p[0], p[1] + 0.035, p[2]], [0.56, 0.04, 0.56], c, "lisse", undefined, null, undefined, F); cy(L, [p[0], p[1] + 0.05, p[2]], [0.36, 0.02, 0.36], nuance(c, 0.94), "lisse", undefined, null, undefined, F); }
-export function verreEau(L: ListeO, p: V3, e = 1, niveau = 0.6): void { cy(L, [p[0], p[1] + 0.19 * e, p[2]], [0.25 * e, 0.38 * e, 0.25 * e], "#DCEEFA", "verre", undefined, null, undefined, F); cy(L, [p[0], p[1] + 0.02 + 0.17 * e * niveau, p[2]], [0.215 * e, 0.34 * e * niveau, 0.215 * e], "#8CC6EA", "lisse", undefined, null, undefined, F); }
+export function verreEau(L: ListeO, p: V3, e = 1, niveau = 0.6): void { cy(L, [p[0], p[1] + 0.19 * e, p[2]], [0.25 * e, 0.38 * e, 0.25 * e], "#DCEEFA", "verre", undefined, null, undefined, F); cy(L, [p[0], p[1] + 0.02 + 0.17 * e * niveau, p[2]], [0.215 * e, 0.34 * e * niveau, 0.215 * e], "#C4ECFF", "lum", undefined, null, 0.62, F); for (const a of [-0.7, 0.9, 2.6]) cy(L, [p[0] + Math.sin(a) * 0.122 * e, p[1] + 0.2 * e, p[2] + Math.cos(a) * 0.122 * e], [0.014 * e, 0.34 * e, 0.014 * e], "#FFFFFF", "lum", undefined, null, 1.1, F); cy(L, [p[0], p[1] + 0.02 * e, p[2]], [0.25 * e, 0.035 * e, 0.25 * e], "#EAF8FF", "lum", undefined, null, 0.7, F); for (let i = 0; i < 14; i++) { const a = (i / 14) * 2 * PI; bx(L, [p[0] + Math.cos(a) * 0.122 * e, p[1] + 0.38 * e, p[2] + Math.sin(a) * 0.122 * e], [0.016 * e, 0.014 * e, 0.058 * e], "#FFFFFF", "lum", [0, -a, 0], null, 0.95, F); } }
 const manger = memo(() => {
   const L = liste(), W = MUR_X, D = 8.2, c = "#D9A56C";
   sol(L, 0, D / 2 - 0.1, W * 2, D + 0.2, "#9A6238", "parquet", 0);
@@ -198,13 +198,13 @@ const manger = memo(() => {
   lampadaire(L, [-3.6, 0.16, -9.6], 0.2, 1, 5.2); sapin(L, [3.8, 0.16, -8], 4.4, 3);
   // table dressée pour deux, chaises, suspension, buffet, photo de papi, petit sapin
   const [tx, th, tz] = TABLE;
-  table(L, repere([tx, 0, tz]), [2.75, th, 1.5], "#A8683A"); bx(L, [tx, th + 0.012, tz], [2.86, 0.03, 1.58], "#F4EBDA", "tissu", undefined, null, undefined, F); for (const s of [-1, 1]) { bx(L, [tx, th - 0.13, tz + s * 0.79], [2.86, 0.3, 0.025], "#F4EBDA", "tissu", undefined, null, undefined, F); bx(L, [tx, th - 0.22, tz + s * 0.805], [2.86, 0.06, 0.02], "#C8493A", "tissu", undefined, null, undefined, F); }
-  chaise(L, repere([-1.62, 0, tz], PI / 2), ASSISE(0.94), "#8A5230", "bois", "#C8743A"); chaise(L, repere(CHAISE_N, -PI / 2), 0.62, "#8A5230", "bois", "#C8743A");
+  table(L, repere([tx, 0, tz]), [1.95, th, 1.5], "#A8683A"); bx(L, [tx, th + 0.012, tz], [2.06, 0.03, 1.58], "#F4EBDA", "tissu", undefined, null, undefined, F); for (const s of [-1, 1]) { bx(L, [tx, th - 0.13, tz + s * 0.79], [2.06, 0.3, 0.025], "#F4EBDA", "tissu", undefined, null, undefined, F); bx(L, [tx, th - 0.22, tz + s * 0.805], [2.06, 0.06, 0.02], "#C8493A", "tissu", undefined, null, undefined, F); }
+  chaise(L, repere([-1.2, 0, tz], PI / 2), ASSISE(0.94), "#8A5230", "bois", "#C8743A"); chaise(L, repere(CHAISE_N, -PI / 2), 0.62, "#8A5230", "bois", "#C8743A");
   bx(L, [-3.72, 0.66, 1.2], [1.0, 1.3, 1.9], "#7A4A2C", "bois", undefined, null, undefined, "buffet"); bx(L, [-3.72, 1.34, 1.2], [1.08, 0.08, 2.0], "#8E5A36", "bois", undefined, null, undefined, F); for (const z of [0.76, 1.64]) { bx(L, [-3.2, 0.7, z], [0.04, 0.9, 0.78], "#8E5A36", "bois", undefined, null, undefined, F); sp(L, [-3.16, 0.75, z + (z < 1 ? 0.26 : -0.26)], [0.09, 0.09, 0.09], "#D8B44A", "metal"); }
   cadre(L, [-2.7, 2.75, 0.17], 0, [0.92, 1.15], texPapi(), "#B8863A");
   sapin(L, [3.45, 0, 1.0], 2.9, 2); for (let i = 0; i < 26; i++) { const u = i / 26, a = i * 2.4, r = 2.9 * 0.27 * (1 - u * 0.88) + 0.05; sp(L, [3.45 + Math.cos(a) * r, 2.9 * (0.2 + 0.76 * u), 1.0 + Math.sin(a) * r], [0.13, 0.13, 0.13], ["#FFC24A", "#FF7A5A", "#7AD8C0", "#FFE9A8"][i % 4], i % 2 ? "lum" : "lisse", undefined, null, 1.6); } for (const r of [0, PI / 4]) bx(L, [3.45, 3.0, 1.0], [0.24, 0.24, 0.06], "#FFD84A", "lum", [0, 0, r], null, 1.9, F);
   radiateur(L, repere([-4.1, 0, 5.2], PI / 2)); plantePot(L, [3.7, 0, 7.2], 1.5, 0); tapis(L, [0.1, 0, tz + 0.2], [5.2, 3.6], "#8A3E3A", "#E8C890");
-  pq(L, [tx + 0.92, th + 0.1, tz + 0.44], [0.26, 0.13], texPrenom(), { r: [-0.5, 0, 0], brut: 0.9 });
+  pq(L, [tx + 0.6, th + 0.1, tz + 0.5], [0.26, 0.13], texPrenom(), { r: [-0.5, 0, 0], brut: 0.9 });
   coin(L, [-W + 0.2, 4.5, 0.3], [W - 0.2, 4.5, 0.3], 0.1, "#8E5A36");
   return L;
 });

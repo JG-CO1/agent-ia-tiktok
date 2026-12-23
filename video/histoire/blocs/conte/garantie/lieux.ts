@@ -12,7 +12,7 @@ import { texPromo } from "./toile";
 const N = false as const, PLAF = 6.6;
 const COUL = ["#F01E36", "#FF8A1E", "#FFD21E", "#2EB85A", "#2E8AE8", "#8A4AD8", "#FF5AA0"];
 /** guirlande fatiguée : une ampoule sur trois est morte, elle pend de travers */
-function guirlande(L: ListeO, a: V3, b: V3, creux: number, n = 15, g = 0): void { cable(L, a, b, creux, 0.035, "#2A6A4A", n).forEach((q, i) => { const on = (i + g) % 3 !== 1; sp(L, [q[0], q[1] - 0.1, q[2]], [0.15, 0.2, 0.15], on ? COUL[(i + g) % 7] : "#7A7E88", on ? "lum" : "lisse", [0, 0, 0.3 * Math.sin(i * 3)], null, 1.1); }); }
+function guirlande(L: ListeO, a: V3, b: V3, creux: number, n = 15, g = 0, sauf: (x: number) => boolean = () => false): void { cable(L, a, b, creux, 0.035, "#2A6A4A", n).forEach((q, i) => { if (sauf(q[0])) return; const on = (i + g) % 3 !== 1; sp(L, [q[0], q[1] - 0.1, q[2]], [0.15, 0.2, 0.15], on ? COUL[(i + g) % 7] : "#7A7E88", on ? "lum" : "lisse", [0, 0, 0.3 * Math.sin(i * 3)], null, 1.1); }); }
 /** gondole de produits : boîtes de couleur bien alignées */
 function gondole(L: ListeO, p: V3, ry: number, l: number, h: number, g = 0, n = 4): void {
   const M = repere(p, ry), hh = h / n; bx(L, [0, h / 2, -0.38], [l, h, 0.08], "#E8ECF4", "tole", undefined, M, undefined, "gondole");
@@ -36,8 +36,8 @@ function retours(): ListeO {
   // poteaux et sangles de la file
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const z = -2.7 - i * 2.2, x = -0.55 - 0.32 * i + s * 1.35; cy(L, [x, 0.04, z], [0.5, 0.08, 0.5], "#8A92A4", "metal", undefined, null, undefined, N); cy(L, [x, 0.7, z], [0.1, 1.4, 0.1], "#C8CEDA", "metal", undefined, null, undefined, N); sp(L, [x, 1.44, z], [0.16, 0.16, 0.16], "#C8CEDA", "metal"); if (i < 4) cable(L, [x, 1.3, z], [x - 0.32, 1.3, z - 2.2], 0.14, 0.07, "#2E5AD8", 6); }
   // panneau RETOURS suspendu juste derrière le comptoir
-  for (const x of [-1.2, 1.2]) tube(L, [x, 5.0, -1.9], [x, PLAF, -1.9], 0.05, "#8A92A4", "metal");
-  bx(L, [0, 4.42, -1.9], [3.5, 0.98, 0.14], "#F01E36", "lisse", undefined, null, undefined, N); pq(L, [0, 4.42, -1.82], [3.4, 0.9], texPanneau({ lignes: ["RETOURS"], fond: "#F01E36", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.2647, neuf: true }), { lum: 0.35 });
+  for (const x of [-1.2, 1.2]) tube(L, [x, 4.74, -1.9], [x, PLAF, -1.9], 0.05, "#8A92A4", "metal");
+  bx(L, [0, 4.33, -1.9], [3.2, 0.84, 0.14], "#F01E36", "lisse", undefined, null, undefined, N); pq(L, [0, 4.33, -1.82], [3.1, 0.76], texPanneau({ lignes: ["RETOURS"], fond: "#F01E36", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.245, neuf: true }), { lum: 0.35 });
   // comptoir : plateau blanc, façade rouge et blanche
   bx(L, [0, HC / 2 - 0.04, 0], [5.6, HC - 0.08, 2 * PC - 0.06], "#F6F8FC", "lisse", undefined, null, undefined, "comptoir"); bx(L, [0, HC - 0.05, 0], [5.8, 0.1, 2 * PC], "#FFFFFF", "lisse", undefined, null, undefined, "comptoir");
   for (const s of [-1, 1]) { bx(L, [0, 0.72, s * (PC - 0.02)], [5.6, 0.5, 0.03], "#F01E36", "lisse", undefined, null, undefined, N); bx(L, [0, 0.1, s * (PC - 0.02)], [5.62, 0.2, 0.05], "#2A2C3A", "mat", undefined, null, undefined, N); }
@@ -49,7 +49,7 @@ function retours(): ListeO {
   cy(L, [2.62, HC + 0.12, -0.05], [0.3, 0.24, 0.3], "#E0743A", "beton", undefined, null, undefined, N); cy(L, [2.62, HC + 0.46, -0.05], [0.2, 0.5, 0.2], "#2E9A4A", "mat", undefined, null, undefined, N); cy(L, [2.75, HC + 0.5, -0.05], [0.11, 0.24, 0.11], "#2E9A4A", "mat", undefined, null, undefined, N); noeud(L, tr(null, [2.62, HC + 0.74, -0.05]), 0.32);
   // guirlandes fatiguées ; un bout s'est décroché
   guirlande(L, [-7.6, 5.7, -4.5], [-0.5, 6.2, -5.2], 0.7, 16, 0); guirlande(L, [-0.5, 6.2, -5.2], [7.4, 5.6, -4.5], 0.8, 16, 1); guirlande(L, [-7.6, 5.4, -9.5], [2.6, 6.1, -9.8], 0.9, 20, 2); cable(L, [2.6, 6.1, -9.8], [3.0, 3.4, -9.6], 0.05, 0.035, "#2A6A4A", 6);
-  guirlande(L, [-2.75, 1.02, PC + 0.03], [-0.1, 1.05, PC + 0.03], 0.2, 9, 0); guirlande(L, [-0.1, 1.05, PC + 0.03], [2.75, 1.0, PC + 0.03], 0.24, 9, 1);
+  guirlande(L, [-2.75, 1.02, PC + 0.03], [-0.1, 1.05, PC + 0.03], 0.2, 9, 0); guirlande(L, [-0.1, 1.05, PC + 0.03], [2.75, 1.0, PC + 0.03], 0.24, 9, 1, (x) => x > 0.42 && x < 1.2 /* le ticket de caisse passe là */);
   // portail et tapis roulant (sortie des produits), à droite
   const x = TAPIS.x, z0 = TAPIS.z0 - 0.1; mur(L, [3.5, z0], [8, z0], PLAF, { c: "#7A3FD0", corniche: null, ouv: [{ d: 0.62, l: 1.76, h: 3.35, y: 0.55 }], cadre: "#FFD21E" });
   for (let i = 0; i < 26; i++) { const u = i / 25, q: V3 = u < 0.36 ? [x - 1.0, 0.75 + (u / 0.36) * 3.35, z0 + 0.24] : u < 0.64 ? [x - 1.0 + ((u - 0.36) / 0.28) * 2, 4.1, z0 + 0.24] : [x + 1.0, 4.1 - ((u - 0.64) / 0.36) * 3.35, z0 + 0.24]; sp(L, q, [0.17, 0.17, 0.12], i % 2 ? "#FFF2C0" : "#FFC82E", "lum", undefined, null, 1.5); }

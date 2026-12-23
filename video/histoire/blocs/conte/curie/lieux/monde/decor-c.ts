@@ -45,7 +45,8 @@ function depart(): ListeO {
 // ------------------------------------------------------------------ La route : le décor défile, la voiture reste à l'origine
 export const ROUTE_V = 7.2;
 function route(): ListeO {
-  const L = liste(); sol(L, 0, 0, 420, 420, "#4E4A3E", "herbe", -0.03); B(L, [0, -0.012, 0], [7.4, 0.03, 420], "#5A4A38", "beton"); for (const s of [-1, 1]) B(L, [s * 1.42, 0.008, 0], [0.62, 0.012, 420], "#46382A", "lisse"); for (const s of [-1, 1]) B(L, [s * 4.2, 0.12, 0], [1.2, 0.3, 420], "#4A4636", "herbe");
+  const L = liste(); sol(L, 0, -207, 420, 420, "#4E4A3E", "herbe", -0.03, 4); // tronçons de 15 u, épais (enfoncés) et tous devant la caméra : une lame de 420 u sur 1 cm qui traverse l'objectif donne des pixels invalides (NaN), étalés en noir par le bloom
+  for (let i = 0; i < 9; i++) { const z = -4.6 - i * 15; B(L, [0, -0.247, z], [7.4, 0.5, 15.02], i % 2 ? "#5A4A38" : "#584837", "beton"); for (const s of [-1, 1]) { B(L, [s * 1.42, -0.186, z], [0.62, 0.4, 15.02], "#46382A", "lisse"); B(L, [s * 4.2, 0.02, z], [1.2, 0.5, 15.02], "#4A4636", "herbe"); } }
   for (let i = 0; i < 26; i++) { const a = (i / 26) * 2 * PI, r = 150 + 20 * alea(i); sp(L, [Math.cos(a) * r, -4, Math.sin(a) * r], [64, 26 + 16 * alea(i * 3), 40], i % 2 ? "#2A3450" : "#303A58", "sans", [0, -a, 0]); }
   return L;
 }
@@ -54,7 +55,7 @@ export function defile(L: ListeO, T: number): void {
   const l = 90, s = (i: number, pas: number, d = 0) => { const n = Math.round(l / pas); return ((((i * pas + d - T * ROUTE_V) % (n * pas)) + n * pas) % (n * pas)) - l * 0.62; };
   for (let i = 0; i < 20; i++) { const z = s(i % 10, 9, i < 10 ? 0 : 4.5), x = i < 10 ? -6.4 : 6.6; arbreNu(L, [x + 0.6 * alea(i), 0, z], 7.5 + 2 * alea(i * 3), i, "#4A4038"); }
   for (let i = 0; i < 15; i++) { const z = s(i, 6, 2); C(L, [(alea(i) - 0.5) * 5.6, 0.014, z], [1.0 + alea(i * 3), 0.012, 1.4 + 1.5 * alea(i * 5)], "#6E7C98", "lisse", [0, alea(i) * 3, 0]); }
-  for (let i = 0; i < 30; i++) { const z = s(i, 3); B(L, [-5.0, 0.6, z], [0.12, 1.2, 0.12], "#5A4A38", "bois"); } for (const y of [0.5, 0.95]) B(L, [-5.0, y, -10], [0.05, 0.07, 88], "#5A4A38", "bois"); for (let i = 0; i < 6; i++) { const z = s(i, 15, 6); B(L, [4.5, 0.4, z], [0.4, 0.8, 0.3], "#D8D2C0", "pierre"); B(L, [4.5, 0.7, z], [0.42, 0.24, 0.32], "#B84A3A", "pierre"); }
+  for (let i = 0; i < 30; i++) { const z = s(i, 3); B(L, [-5.0, 0.6, z], [0.12, 1.2, 0.12], "#5A4A38", "bois"); } for (const y of [0.5, 0.95]) for (let i = 0; i < 6; i++) B(L, [-5.0, y, -2 - i * 9], [0.08, 0.1, 9.02], "#5A4A38", "bois"); for (let i = 0; i < 6; i++) { const z = s(i, 15, 6); B(L, [4.5, 0.4, z], [0.4, 0.8, 0.3], "#D8D2C0", "pierre"); B(L, [4.5, 0.7, z], [0.42, 0.24, 0.32], "#B84A3A", "pierre"); }
 }
 export function lueurs(L: ListeO, T: number, z = -138): void { for (let i = 0; i < 7; i++) { const u = (T * 0.42 + alea(i * 3) * 5) % 1, k = Math.exp(-u * 4.2) * (0.6 + 0.4 * alea(i + Math.floor(T * 0.42 + alea(i * 3) * 5))), x = -120 + i * 38 + 10 * alea(i); const o = Math.round((0.12 + 0.5 * k) * 16) / 16; pq(L, [x, 13, z], [64, 34], texHaloChaud(), { alpha: true, additif: true, opac: o, brut: 0.8 }); } }
 
@@ -84,7 +85,7 @@ function colline(): ListeO {
 export const LUM = { rangs: 30, cols: 25, pas: 6.2, prof: 7.4 };
 const maisonXZ = (i: number, k: number): [number, number] => [(i - (LUM.cols - 1) / 2) * LUM.pas * (1 + k * 0.035) + (k % 2 ? 3.1 : 0) + 0.8 * (alea(i * 3 + k) - 0.5), -k * LUM.prof * (1 + k * 0.03)];
 function lumieres(): ListeO {
-  const L = liste(); sol(L, 0, -260, 1400, 620, "#1E2844", "sans", -0.1); const MU = ["#5E6A8A", "#6A6480", "#56627E", "#70687C"], TO = ["#3A4260", "#463C54", "#343E5C"];
+  const L = liste(); sol(L, 0, -260, 1400, 620, "#1E2844", "sans", -0.1, 8); const MU = ["#5E6A8A", "#6A6480", "#56627E", "#70687C"], TO = ["#3A4260", "#463C54", "#343E5C"];
   for (let k = 0; k < LUM.rangs; k++) for (let i = 0; i < LUM.cols; i++) { const [x, z] = maisonXZ(i, k), g = i * 31 + k * 17, h = 3.2 + 2.6 * alea(g), l = 4.2 + 0.8 * alea(g * 3); B(L, [x, h / 2, z], [l, h, 4.2], MU[g % 4], k < 6 ? "platre" : "mat"); for (const s of [-1, 1]) B(L, [x, h + 0.75, z + s * 1.12], [l + 0.4, 0.2, 2.9], TO[g % 3], k < 6 ? "tole" : "mat", [s * 0.62, 0, 0]); if (k < 9) B(L, [x + l * 0.28, h + 1.5, z], [0.6, 1.5, 0.6], "#5A4A54", "brique"); if (k < 5) B(L, [x - l * 0.3, 0.85, z + 2.12], [0.8, 1.7, 0.06], "#3A3040", "bois"); }
   for (let i = 0; i < 15; i++) sp(L, [-560 + i * 80, -14, -470 - 30 * alea(i)], [130, 52 + 30 * alea(i * 3), 60], i % 2 ? "#26325A" : "#2C3962", "sans");
   return L;

@@ -21,12 +21,12 @@ export const texTableauVolant = (k: number, v = 0): THREE.CanvasTexture => {
   const q = Math.round(k * 12) / 12, z = Math.round(v * 6);
   return texture(`curie-var-tab3|${q}|${z}`, 1024, 700, (c) => {
     craie(c, 1024, 700, 5);
-    const F: Array<[string, number, number, number, string]> = [["2 H₂ + O₂ → 2 H₂O", 512, 120, 104, "#F2F0E6"], ["F = m a", 270, 280, 110, "#F2C96A"], ["x² − 5x + 6 = 0", 690, 290, 90, "#F2F0E6"], ["NaCl", 210, 430, 104, "#F2F0E6"], ["v = d / t", 560, 440, 100, "#F2C96A"], ["π r²", 860, 440, 100, "#F2F0E6"]];
-    F.forEach(([s, x, y, t, coul], i) => { if (q * F.length <= i || i < z) return; ecrire(c, s, x, y, 900, t, coul, undefined, MAIN, 700); });
-    c.strokeStyle = "rgba(242,240,230,0.85)"; c.lineWidth = 7; if (q > 0.6 && z < 5) { c.beginPath(); c.arc(300, 590, 62, 0, 2 * PI); c.moveTo(300, 590); c.lineTo(362, 590); c.stroke(); c.strokeRect(560, 530, 180, 110); c.beginPath(); c.moveTo(560, 640); c.lineTo(740, 530); c.stroke(); }
+    const F: Array<[string, number, number, number, string]> = [["2 H₂ + O₂ → 2 H₂O", 512, 125, 104, "#F2F0E6"], ["NaCl", 235, 295, 104, "#F2C96A"], ["v = d / t", 710, 295, 104, "#F2F0E6"], ["x² − 5x + 6 = 0", 512, 455, 96, "#F2F0E6"], ["π r²", 400, 605, 100, "#F2C96A"]], LARG = [860, 300, 440, 720, 220];
+    F.forEach(([s, x, y, t, coul], i) => { if (q * F.length <= i || i < z) return; ecrire(c, s, x, y, LARG[i], t, coul, undefined, MAIN, 700); });
+    c.strokeStyle = "rgba(242,240,230,0.85)"; c.lineWidth = 7; if (q > 0.6 && z < 5) { c.beginPath(); c.arc(640, 605, 58, 0, 2 * PI); c.moveTo(640, 605); c.lineTo(698, 605); c.stroke(); }
   });
 };
-export const FORMULES = ["H₂O", "F = m a", "π r²", "NaCl", "x² + 1", "v = d / t", "CO₂", "a² + b²", "Fe", "O₂", "√2", "E = m g h"];
+export const FORMULES = ["H₂O", "F = m a", "π r²", "NaCl", "(a + b)²", "v = d / t", "CO₂", "a² + b²", "Fe", "O₂", "√2", "H₂SO₄"];
 /** Aile d'oiseau de papier : feuille crème, une formule à l'encre. */
 export const texAile = (i: number): THREE.CanvasTexture => texture(`curie-var-aile|${i % FORMULES.length}`, 256, 160, (c) => { c.fillStyle = "#FFF6DE"; c.fillRect(0, 0, 256, 160); c.strokeStyle = "rgba(90,110,170,0.35)"; c.lineWidth = 3; for (let y = 26; y < 160; y += 27) { c.beginPath(); c.moveTo(0, y); c.lineTo(256, y); c.stroke(); } ecrire(c, FORMULES[i % FORMULES.length], 128, 84, 230, 74, "#1E2A5A", undefined, MAIN, 700); });
 

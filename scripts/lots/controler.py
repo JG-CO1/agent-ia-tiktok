@@ -56,5 +56,6 @@ d = min_["duree"]
 R["planches"] = [planche([0.2 + k * (d - 0.5) / 23 for k in range(24)], f"{id_}-24.jpg", 8)]
 R["planches"] += [planche([q[1] + q[2] * 0.75 for q in plans[k:k + 24]], f"{id_}-plans-{k // 24 + 1}.jpg", 8) for k in range(0, len(plans), 24)]
 print(json.dumps(R, ensure_ascii=False, indent=1))
+json.dump(R, open(f"histoires/sorties/{id_}/controles.json", "w"), ensure_ascii=False, indent=1)  # repris par fiches.py
 if int(lot) >= 35 and not R["physique_ok"]:
     sys.exit("CONTRÔLE REFUSÉ : alerte physique grave")

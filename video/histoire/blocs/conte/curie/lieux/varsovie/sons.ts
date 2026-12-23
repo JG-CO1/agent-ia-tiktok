@@ -54,7 +54,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   [k.physique, k.chimie, k.maths].forEach((t, i) => S("livre-lourd", t - 0.01, 0.5 + 0.03 * i)); S("page", k.maths + 0.35, 0.2);
   S("souffle-froid", a("VAR-33") + 0.1, 0.16, { duree: 1.1 }); S("cire", a("VAR-34") + 0.05, 0.3); S("feuilles", a("VAR-34") + 0.05, 0.4, { duree: a("VAR-35") - a("VAR-34") });
   // ------------------------------------------------------------------ Le départ
-  S("page", k.an - 0.4, 0.4); S("elan", k.an - 0.1, 0.34, { duree: 2.2 }); S("papier", a("VAR-36") + 0.1, 0.18, { duree: 0.4 }); S("scintille", k.tour, 0.16, { duree: 0.9 }); S("nappe", a("VAR-37") + 0.05, 0.22); S("valise-ferme", k.valise - 0.03, 0.54);
+  S("page", a("VAR-35") - 0.02, 0.4); S("elan", k.an - 0.1, 0.34, { duree: 2.2 }); S("papier", a("VAR-36") + 0.1, 0.18, { duree: 0.4 }); S("scintille", k.tour, 0.16, { duree: 0.9 }); S("nappe", a("VAR-37") + 0.05, 0.22); S("valise-ferme", k.valise - 0.03, 0.54);
   S("vapeur", a("VAR-38") + 0.02, 0.36); S("pas-quai", a("VAR-38"), 0.32); S("sifflet-train", k.paris - 0.35, 0.3, { fade: 0.5 }); S("train-part", k.paris + 0.3, 0.26, { fade: 0.4 });
   return valides(c.sons);
 }

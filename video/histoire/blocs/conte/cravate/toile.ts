@@ -1,8 +1,8 @@
 /** « Le chat à la cravate » (cravate) — textures au canevas (aucune image externe, aucune marque) : yeux du chat, échiquier, pendule, photos, enseignes, miroir, vitrines. */
 import type * as THREE from "three";
-import { MAIN, ecrire, rr, texture, user, type Ctx } from "../atelier/toile";
+import { MAIN, POLICE, ecrire, rr, texture, user, type Ctx } from "../atelier/toile";
 
-const PI = Math.PI, SERIF = `Georgia, "Times New Roman", serif`;
+const PI = Math.PI;
 const al = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const ell = (c: Ctx, x: number, y: number, a: number, b: number, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, PI * 2); c.fill(); };
 
@@ -68,14 +68,14 @@ export const texPlateau = (use = true): THREE.CanvasTexture =>
 export const texDamier = (n: number): THREE.CanvasTexture =>
   texture(`cra-damier|${n}`, 512, 512, (c) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { c.fillStyle = (i + j) % 2 ? "#F2DDB4" : "#7E4A2C"; c.fillRect(i * 256, j * 256, 256, 256); c.strokeStyle = (i + j) % 2 ? "rgba(170,120,60,0.2)" : "rgba(40,15,5,0.28)"; c.lineWidth = 3; for (let k = 0; k < 9; k++) { const y = j * 256 + 14 + k * 28; c.beginPath(); c.moveTo(i * 256, y); c.lineTo(i * 256 + 256, y + 8 * (al(k + i * 3) - 0.5)); c.stroke(); } } }, [n, n]);
 
-/** Pendule : heure et minutes. */
+/** Cadran rond de la pendule : heure et minutes, chiffres sans empattement. */
 export const texPendule = (h: number, m: number): THREE.CanvasTexture =>
-  texture(`cra-pend|${h}|${m}`, 512, 512, (c) => {
-    c.fillStyle = "#FFF8E6"; c.fillRect(0, 0, 512, 512); c.translate(256, 256);
-    for (let i = 0; i < 60; i++) { const a = (i / 60) * 2 * PI, g = i % 5 === 0; c.strokeStyle = "#3A2A20"; c.lineWidth = g ? 9 : 3; c.beginPath(); c.moveTo(Math.sin(a) * (g ? 206 : 216), -Math.cos(a) * (g ? 206 : 216)); c.lineTo(Math.sin(a) * 230, -Math.cos(a) * 230); c.stroke(); }
-    for (let i = 1; i <= 12; i++) { const a = (i / 12) * 2 * PI; ecrire(c, String(i), Math.sin(a) * 166, -Math.cos(a) * 166 + 4, 90, 58, i === 6 ? "#C8302A" : "#3A2A20", undefined, SERIF, 700); }
-    const main = (a: number, l: number, w: number, k: string) => { c.save(); c.rotate(a); c.fillStyle = k; rr(c, -w / 2, -l, w, l + 34, w / 2); c.fill(); c.restore(); };
-    main(((h % 12) / 12 + m / 720) * 2 * PI, 116, 21, "#241A18"); main((m / 60) * 2 * PI, 176, 14, "#241A18"); c.fillStyle = "#C8302A"; ell(c, 0, 0, 19, 19); c.setTransform(1, 0, 0, 1, 0, 0);
+  texture(`cra-pend|${h}|${m}`, 640, 640, (c) => {
+    c.clearRect(0, 0, 640, 640); c.translate(320, 320); c.fillStyle = "#7E2418"; ell(c, 0, 0, 316, 316); c.fillStyle = "#FFF6E0"; ell(c, 0, 0, 298, 298);
+    for (let i = 0; i < 60; i++) { const a = (i / 60) * 2 * PI, g = i % 5 === 0; c.strokeStyle = "#33241E"; c.lineCap = "round"; c.lineWidth = g ? 12 : 4; c.beginPath(); c.moveTo(Math.sin(a) * (g ? 258 : 272), -Math.cos(a) * (g ? 258 : 272)); c.lineTo(Math.sin(a) * 282, -Math.cos(a) * 282); c.stroke(); }
+    for (let i = 1; i <= 12; i++) { const a = (i / 12) * 2 * PI; ecrire(c, String(i), Math.sin(a) * 208, -Math.cos(a) * 208 + 4, 110, i === 6 ? 92 : 70, i === 6 ? "#D8341E" : "#33241E", undefined, POLICE, 800); }
+    const main = (a: number, l: number, w: number, k: string) => { c.save(); c.rotate(a); c.fillStyle = k; rr(c, -w / 2, -l, w, l + 40, w / 2); c.fill(); c.restore(); };
+    main(((h % 12) / 12 + m / 720) * 2 * PI, 138, 30, "#241A18"); main((m / 60) * 2 * PI, 220, 20, "#241A18"); c.fillStyle = "#D8341E"; ell(c, 0, 0, 25, 25); c.setTransform(1, 0, 0, 1, 0, 0);
   });
 
 const bonhomme = (c: Ctx, x: number, y: number, e: number, o: { peau: string; poil: string; haut: string; cravate?: boolean; moustache?: string; chauve?: boolean }): void => {
@@ -109,12 +109,12 @@ export const texPhoto = (n: number): THREE.CanvasTexture =>
 export const texTilleuls = (): THREE.CanvasTexture =>
   texture("cra-tilleuls", 1024, 384, (c) => {
     c.fillStyle = "#1E4A3C"; c.fillRect(0, 0, 1024, 384); c.strokeStyle = "#F2D48A"; c.lineWidth = 10; rr(c, 20, 20, 984, 344, 30); c.stroke();
-    ecrire(c, "LES TILLEULS", 512, 158, 850, 150, "#FFE9B0", undefined, SERIF, 700); ecrire(c, "Maison de retraite", 512, 286, 640, 74, "#F6F2E2", undefined, SERIF, 400);
+    ecrire(c, "LES TILLEULS", 512, 158, 850, 150, "#FFE9B0", undefined, POLICE, 800); ecrire(c, "Maison de retraite", 512, 286, 640, 74, "#F6F2E2", undefined, POLICE, 600);
     c.fillStyle = "#8CC46A"; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) ell(c, 512 + s * (380 + i * 26), 286 - i * 10, 20, 12, s * 0.6);
   });
 /** Plaque de porte. */
-export const texPlaque = (n: string): THREE.CanvasTexture => texture(`cra-plaque|${n}`, 256, 200, (c) => { c.fillStyle = "#F6EFD9"; c.fillRect(0, 0, 256, 200); c.strokeStyle = "#B8863A"; c.lineWidth = 14; rr(c, 12, 12, 232, 176, 20); c.stroke(); ecrire(c, n, 128, 106, 190, 136, "#3A2A20", undefined, SERIF, 700); });
-export const texAccueil = (): THREE.CanvasTexture => texture("cra-accueil", 640, 160, (c) => { c.fillStyle = "#8E5630"; c.fillRect(0, 0, 640, 160); ecrire(c, "ACCUEIL", 320, 86, 560, 104, "#FFF2D0", undefined, SERIF, 700); });
+export const texPlaque = (n: string): THREE.CanvasTexture => texture(`cra-plaque|${n}`, 256, 200, (c) => { c.fillStyle = "#F6EFD9"; c.fillRect(0, 0, 256, 200); c.strokeStyle = "#B8863A"; c.lineWidth = 14; rr(c, 12, 12, 232, 176, 20); c.stroke(); ecrire(c, n, 128, 106, 190, 136, "#3A2A20", undefined, POLICE, 800); });
+export const texAccueil = (): THREE.CanvasTexture => texture("cra-accueil", 640, 160, (c) => { c.fillStyle = "#8E5630"; c.fillRect(0, 0, 640, 160); ecrire(c, "ACCUEIL", 320, 86, 560, 104, "#FFF2D0", undefined, POLICE, 800); });
 /** Banderole faite main par les résidents. */
 export const texFetes = (): THREE.CanvasTexture => texture("cra-fetes", 1024, 200, (c) => { c.clearRect(0, 0, 1024, 200); const K = ["#E84A4A", "#F2B83A", "#3AA66A", "#3A86D8"], t = "BONNES FÊTES", w = 80; [...t].forEach((l, i) => { if (l === " ") return; const x = 34 + i * w; c.save(); c.translate(x + w / 2, 104 + 10 * Math.sin(i)); c.rotate(0.07 * Math.sin(i * 2)); c.fillStyle = K[i % 4]; rr(c, -36, -58, 72, 116, 10); c.fill(); ecrire(c, l, 0, 5, 62, 82, "#FFFFFF", undefined, MAIN, 800); c.restore(); }); });
 /** Vitrine chaude et ses étagères (boulangerie, jouets, livres). */
@@ -125,7 +125,7 @@ export const texVitrine = (n: number): THREE.CanvasTexture =>
     for (let r = 0; r < 3; r++) { const y = 170 + r * 150; c.fillStyle = "#6A3E20"; c.fillRect(20, y, 728, 14); for (let i = 0; i < 11; i++) { const x = 50 + i * 63, h = 40 + 60 * al(i * 3 + r * 7 + n); c.fillStyle = K[(i + r) % K.length]; if (n % 3 === 0) ell(c, x + 20, y - h * 0.4, 29, h * 0.42); else if (n % 3 === 1) { if (i % 2) ell(c, x + 20, y - 26, 26, 26); else { rr(c, x, y - h, 46, h, 6); c.fill(); } } else { rr(c, x, y - h - 20, 26 + 22 * al(i + r), h + 20, 3); c.fill(); } } }
     c.strokeStyle = "#3A2216"; c.lineWidth = 18; c.strokeRect(9, 9, 750, 494);
   });
-export const texEnseigne = (t: string, fond: string): THREE.CanvasTexture => texture(`cra-ens|${t}|${fond}`, 1024, 176, (c) => { c.fillStyle = fond; c.fillRect(0, 0, 1024, 176); ecrire(c, t, 512, 94, 900, 116, "#FFF2D0", undefined, SERIF, 700); });
+export const texEnseigne = (t: string, fond: string): THREE.CanvasTexture => texture(`cra-ens|${t}|${fond}`, 1024, 176, (c) => { c.fillStyle = fond; c.fillRect(0, 0, 1024, 176); ecrire(c, t, 512, 94, 900, 116, "#FFF2D0", undefined, POLICE, 800); });
 /** Feu piéton : bonhomme rouge arrêté ou vert qui marche. */
 export const texPieton = (vert: boolean): THREE.CanvasTexture =>
   texture(`cra-pieton|${vert ? 1 : 0}`, 256, 512, (c) => {

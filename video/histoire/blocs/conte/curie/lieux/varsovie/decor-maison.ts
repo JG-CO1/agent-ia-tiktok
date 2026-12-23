@@ -44,8 +44,8 @@ export function bebe(L: ListeO, T: number, k: number): void {
   B(L, [0, 0.46, 0.27], [0.94, 0.16, 0.16], "#EDE8F2", "laine", undefined, M); pq(L, [0, 0, 0.356], [0.76, 0.76], texVisage({ peau: "#F6D8C0", yeux: "ferme", sourcils: "doux", bouche: "doux", traits: ["joues"], poil: "#B98A58" }), { M, rug: 0.62 });
   B(L, [0, 0.9 + r, 0.18], [0.86, 0.22, 1.16], "#5E7CA8", "laine"); B(L, [0, 0.975 + r, 0.24], [0.7, 0.12, 0.94], "#6E8CB8", "laine", [0.02, 0, 0]); B(L, [0, 0.965 + r, -0.32], [0.88, 0.16, 0.2], "#E6DECE", "tissu");
   // l'étiquette cousue, quatre points de fil
-  const E = tr(null, [0, 1.045 + r, 0.14], [-PI / 2 + 0.5, 0, -0.03]); B(L, [0, 0, -0.012], [0.74, 0.21, 0.02], "#E8DDC2", "tissu", undefined, E); pq(L, [0, 0, 0.004], [0.72, 0.18], texNom("Maria Skłodowska", k), { M: E, rug: 0.95 });
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) B(L, [sx * 0.35, sy * 0.088, 0.008], [0.05, 0.012, 0.012], "#A8323A", "mat", [0, 0, sx * sy * 0.7], E);
+  const E = tr(null, [0, 1.13 + r, 0.14], [-PI / 2 + 0.5, 0, -0.02]); B(L, [0, 0, -0.012], [0.88, 0.24, 0.02], "#E8DDC2", "tissu", undefined, E); pq(L, [0, 0, 0.004], [0.86, 0.215], texNom("Maria Skłodowska", k), { M: E, rug: 0.95 });
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) B(L, [sx * 0.42, sy * 0.104, 0.008], [0.05, 0.012, 0.012], "#A8323A", "mat", [0, 0, sx * sy * 0.7], E);
 }
 
 // ------------------------------------------------------------------ 2. Le bureau des parents profs
@@ -123,6 +123,6 @@ export function chambre(L: ListeO): void {
 export function boiteSous(L: ListeO, p: V3, ry = 0): void {
   const M = tr(null, p, [0, ry, 0]), c = "#8A5A34"; B(L, [0, 0.02, 0], [0.62, 0.04, 0.44], c, "bois", undefined, M); for (const s of [-1, 1]) { B(L, [s * 0.3, 0.12, 0], [0.04, 0.22, 0.44], c, "bois", undefined, M); B(L, [0, 0.12, s * 0.21], [0.62, 0.22, 0.04], nuance(c, 1.1), "bois", undefined, M); }
   const N = tr(M, [0, 0.23, -0.22], [-1.9, 0, 0]); B(L, [0, 0.0, 0.22], [0.64, 0.05, 0.46], nuance(c, 1.05), "bois", undefined, N); B(L, [0, 0.13, 0.235], [0.1, 0.1, 0.02], "#C09A4A", "metal", undefined, M);
-  ([[-0.14, 0.05, 0.03, 0.1], [0.06, 0.05, -0.06, 0.3], [0.17, 0.05, 0.08, 0.2], [0.1, 0.075, -0.02, -0.3], [-0.1, 0.05, -0.1, 0]] as Array<[number, number, number, number]>).forEach(([x, y, z, r], i) => C(L, [x, y, z], [0.13, 0.022, 0.13], i % 2 ? "#D8A84A" : "#B8743E", "metal", [r * 0.4, 0, r * 0.3], M));
+  ([[-0.17, 0.07, 0.06, 0.1], [0.03, 0.07, -0.07, 0.3], [0.17, 0.07, 0.07, 0.2], [0.0, 0.1, 0.08, -0.3], [-0.12, 0.09, -0.1, 0]] as Array<[number, number, number, number]>).forEach(([x, y, z, r], i) => C(L, [x, y, z], [0.18, 0.028, 0.18], i % 2 ? "#F0C050" : "#D08A4A", "metal", [r * 0.4, 0, r * 0.3], M));
 }
 export { ASSISE, livreFerme, versLecteur };

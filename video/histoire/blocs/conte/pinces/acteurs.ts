@@ -270,9 +270,9 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "milieu": case "question": {
       // Gaston au milieu : Malo devant, Lenny côté mur
-      const q = pl === "question", dort = q ? 1 : k01(T, e.dort - 0.35, e.dort + 0.25), sf = 0.012 * Math.sin(T * 1.6), pm: V3 = [0.42, LIT.bas + 0.17, -0.92], p: V3 = [1.2, LIT.bas + 0.23, -2.3], z = GAST_LIT[2], rx = -PI / 2 + (q ? 0.17 : 0.12);
-      const pa = saisir(p, PI / 2, EL, couche({ torse: sf, tete: [mel(-0.5, q ? -0.95 : -0.62, dort), 0.03, 0.06], bg: [-0.2, 0.05, -0.5] }), { d: q ? [GAST_ASSIS[0] - 0.16, GAST_ASSIS[1] + 0.2, GAST_ASSIS[2] - 0.14] : [GAST_LIT[0] + 0.86, LIT.bas + 0.66, z - 0.3] }, 1, rx);
-      const pb = saisir(pm, PI / 2, EM, couche({ torse: sf, tete: [mel(0.45, q ? -0.7 : 0.35, dort), 0.02, -0.05], bd: [-0.2, 0.05, -0.6] }), { g: q ? [GAST_ASSIS[0] - 0.26, GAST_ASSIS[1] + 0.12, GAST_ASSIS[2] + 0.2] : [GAST_LIT[0] + 0.6, LIT.bas + 0.6, z + 0.24] }, 1, rx);
+      const q = pl === "question", dort = q ? 1 : k01(T, e.dort - 0.35, e.dort + 0.25), sf = 0.012 * Math.sin(T * 1.6), pm: V3 = q ? MALO_LIT : [0.42, LIT.bas + 0.17, -0.92], p: V3 = q ? LENNY_LIT : [1.2, LIT.bas + 0.23, -2.3], z = GAST_LIT[2], rx = -PI / 2 + (q ? PENTE_LIT : 0.12);
+      const pa = saisir(p, PI / 2, EL, couche({ torse: sf, tete: [mel(-0.5, q ? -1.0 : -0.62, dort), q ? 0.14 : 0.03, 0.06], bg: [-0.2, 0.05, -0.5] }), { d: q ? [GAST_ASSIS[0] + 0.04, GAST_ASSIS[1] + 0.5, GAST_ASSIS[2] - 0.2] : [GAST_LIT[0] + 0.86, LIT.bas + 0.66, z - 0.3] }, 1, rx);
+      const pb = saisir(pm, PI / 2, EM, couche({ torse: sf, tete: [mel(0.45, q ? -0.92 : 0.35, dort), q ? 0.14 : 0.02, -0.05], bd: [-0.2, 0.05, -0.6] }), { ...(q ? { d: [-0.5, LIT.bas + 0.62, -0.8] as V3 } : {}), g: q ? [GAST_ASSIS[0] - 0.2, GAST_ASSIS[1] + 0.26, GAST_ASSIS[2] + 0.2] : [GAST_LIT[0] + 0.6, LIT.bas + 0.6, z + 0.24] }, 1, rx);
       return [lenny(p, PI / 2, pa, dort > 0.5 ? F("ferme", "doux", "doux") : F("normal", "doux", "sourire", [-0.4, 0]), T, { style: LENNY_NUIT, rx, posture: "couche", non: true, etat: { enLair: true, touche: ["malo"], saisit: ["lit"] } }),
         malo(pm, PI / 2, pb, dort > 0.5 ? F("ferme", "doux", "sourire") : F("normal", "doux", "sourire", [0.5, 0]), T, { style: MALO_NUIT, rx, posture: "couche", non: true, etat: { enLair: true, touche: ["lenny"], saisit: ["lit"] } })];
     }
@@ -282,7 +282,9 @@ const mixT = (a: [number, number, number], b: [number, number, number], k: numbe
 /** Place de Gaston dans le lit. */
 export const GAST_LIT: V3 = [-1.0, LIT.bas + 0.14, -1.55];
 /** Dernier plan : assis sur la couette, entre les deux frères endormis, face à nous. */
-export const GAST_ASSIS: V3 = [0.02, LIT.bas + 0.42, -1.6];
+export const GAST_ASSIS: V3 = [-0.38, LIT.bas + 0.27, -1.58], PENTE_LIT = 0.155;
+/** Couchés : les pieds ; la tête tombe au milieu de l'oreiller (x = -1,28). */
+export const MALO_LIT: V3 = [0.19, LIT.bas + 0.18, -0.92], LENNY_LIT: V3 = [0.8, LIT.bas + 0.26, -2.3];
 /** Gaston quitte les bras de Malo pour ceux de Lenny. */
 export function gastonEntre(k: number): M4 {
   const a = loc(PAT[1], -1.25, [0, 0.4, 0.36]), b: V3 = [0.1, 0.62, 4.68];

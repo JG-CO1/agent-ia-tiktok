@@ -146,6 +146,47 @@ class FlouCine extends BokehPass {
   }
 }
 
+const EN_PLEIN = /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `;
+
+/** Répare les pixels invalides (« pas un nombre », infini) avant le bloom : une seule arête mal éclairée donnait une ligne de pointillés
+ *  noirs, et le flou du bloom pouvait l'étaler à toute l'image (image entièrement noire). Un pixel sain n'est jamais modifié. */
+const ReparationShader = {
+  uniforms: { tDiffuse: { value: null as THREE.Texture | null }, pas: { value: new THREE.Vector2(1, 1) } },
+  vertexShader: EN_PLEIN,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform vec2 pas;
+    varying vec2 vUv;
+    bool sain(vec4 c) {
+      return c.r > -1.0 && c.r < 60000.0 && c.g > -1.0 && c.g < 60000.0 && c.b > -1.0 && c.b < 60000.0 && c.a > -1.0 && c.a < 60000.0;
+    }
+    void main() {
+      vec4 px = texture2D(tDiffuse, vUv);
+      if (!sain(px)) {
+        vec4 somme = vec4(0.0);
+        float n = 0.0, rayon = 1.0;
+        for (int k = 0; k < 6; k++) {
+          for (int j = 0; j < 8; j++) {
+            float a = float(j) * 0.7853981;
+            vec4 v = texture2D(tDiffuse, vUv + vec2(cos(a), sin(a)) * rayon * pas);
+            if (sain(v)) { somme += v; n += 1.0; }
+          }
+          if (n > 0.5) break;
+          rayon *= 2.0;
+        }
+        px = n > 0.5 ? somme / n : vec4(0.0, 0.0, 0.0, 1.0);
+      }
+      gl_FragColor = px;
+    }
+  `,
+};
+
 /** Étalonnage en lumière linéaire (avant le tone mapping du moteur) : exposition, température, saturation,
  *  contraste autour du gris moyen, teintes séparées ombres / hautes lumières, vignette, grain fonction de l'image. */
 const EtalonnageShader = {
@@ -162,13 +203,7 @@ const EtalonnageShader = {
     image: { value: 0 },
     aspect: { value: 9 / 16 },
   },
-  vertexShader: /* glsl */ `
-    varying vec2 vUv;
-    void main() {
-      vUv = uv;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-    }
-  `,
+  vertexShader: EN_PLEIN,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse;
     uniform float expo, contraste, sat, chaud, vignette, grain, image, aspect;
@@ -198,7 +233,7 @@ const EtalonnageShader = {
 };
 
 /**
- * Chaîne d'effets du mode cinéma, à placer DANS le canvas. Ordre (lumière linéaire) : occlusion ambiante → bloom →
+ * Chaîne d'effets du mode cinéma, à placer DANS le canvas. Ordre (lumière linéaire) : occlusion ambiante → réparation des pixels invalides → bloom →
  * profondeur de champ → étalonnage ; le moteur applique ensuite le tone mapping et la conversion sRVB.
  */
 export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Cam; frame: number }> = ({ r, base, cam, frame }) => {
@@ -211,15 +246,18 @@ export const PostCinema: React.FC<{ r?: ReglageCine; base?: ReglageCine; cam: Ca
     const ao = new (AOCine as unknown as new (...a: unknown[]) => AOCine)(scene, camera, Math.round(t.x * DEMI_AO), Math.round(t.y * DEMI_AO), undefined, { radius: DEFAUT.rayonAO, distanceExponent: 1, thickness: 1.2, scale: 1.15, samples: 12, screenSpaceRadius: false }, { lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1, rings: 2, samples: 8 });
     const bloom = new UnrealBloomPass(t.clone(), DEFAUT.bloom, 0.6, DEFAUT.seuil);
     const flou = new FlouCine(scene, camera, { focus: 6, aperture: DEFAUT.ouverture, maxblur: DEFAUT.flou });
+    const reparation = new ShaderPass(ReparationShader);
+    (reparation.uniforms.pas.value as THREE.Vector2).set(1 / Math.max(1, t.x), 1 / Math.max(1, t.y));
     const etalonnage = new ShaderPass(EtalonnageShader);
-    (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([ao, bloom, flou, etalonnage]);
-    return { ao, bloom, flou, etalonnage };
+    (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([ao, reparation, bloom, flou, etalonnage]);
+    return { ao, reparation, bloom, flou, etalonnage };
   }, [gl, scene, camera]);
 
   useEffect(
     () => () => {
       (gl as unknown as { setEffects: (e: unknown[]) => void }).setEffects([]);
       p.ao.dispose();
+      p.reparation.dispose();
       p.bloom.dispose();
       p.flou.dispose();
       p.etalonnage.dispose();

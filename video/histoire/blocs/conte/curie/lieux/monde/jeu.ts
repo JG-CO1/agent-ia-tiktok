@@ -37,16 +37,17 @@ function academie(d: Donnees, T: number, s: Seg): Jeu {
   const mp: V3 = s === "ACA-06" ? [0.34, 0, -0.95] : [-0.2, 0, -3.9];
   if (s === "ACA-04" || s === "ACA-06") {
     const q = s === "ACA-06" ? k01(T, k.chose - 0.1, k.chose + 0.35) : 0;
-    A.push(tient(T, "marie", MARIE.noire, cil(s === "ACA-06" ? (q > 0.5 ? F("normal", "plat", "ferme") : F("bas", "triste", "pince")) : F("normal", "plat", "pince", [T > k.rentrer ? 0.3 : 0, 0]), T, 1), mp, 0, { femme: true, ech: E, regard: s === "ACA-06" ? [mel(0.9, 0.7, q), mel(1.6, 2.5, q), 1.6] : undefined, tete: s === "ACA-04" ? [0.1 * k01(T, k.rentrer - 0.3, k.rentrer + 0.2), -0.03, 0] : undefined, mg: [mp[0] + 0.16, 1.32, mp[2] + 0.5], md: [mp[0] - 0.14, 1.3, mp[2] + 0.52] }));
+    A.push(tient(T, "marie", MARIE.noire, cil(s === "ACA-06" ? (q > 0.5 ? F("normal", "plat", "ferme") : F("bas", "triste", "pince")) : F("normal", "plat", "pince", [T > k.rentrer ? 0.3 : 0, 0]), T, 1), mp, 0, { femme: true, ech: E, regard: s === "ACA-06" ? [mel(0.95, 0.45, q), mel(1.6, 2.45, q), 1.6] : undefined, tete: s === "ACA-04" ? [0.1 * k01(T, k.rentrer - 0.3, k.rentrer + 0.2), -0.03, 0] : undefined, mg: [mp[0] + 0.16, 1.32, mp[2] + 0.5], md: [mp[0] - 0.14, 1.3, mp[2] + 0.52] }));
     if (s === "ACA-04") return J(A);
   }
   // les savants assis derrière la table (tournés vers la porte), ceux de derrière debout
   const agite = s === "ACA-02" ? k01(T, k.vrille - 0.75, k.vrille - 0.15) : s === "ACA-03" ? 0.55 : 0.1;
   SAV_X.forEach((x, i) => {
+    if (s === "ACA-06" && i > 1 && i < 7) return; // derrière la caméra
     const S = savant(i + 1), p: V3 = [x, 0, ACA.rang], g = i * 1.9, w = Math.sin(T * (5.2 + 0.8 * alea(i)) + g), chef = s === "ACA-03" && i === 2, par = chef ? dit(d, T, 5, 16, 25) : agite > 0.5 ? bavarde(T, k.vrille - 0.7 + 0.1 * alea(i), k.vrille + 3, i) : 0;
     const type = i % 4, haut = agite * (0.75 + 0.25 * w), z = 2.32, y = 1.3;
     let o: Opt = { ech: S.ech, g, regard: chef ? [-2.4, 2.3, -1.2] : s === "ACA-02" && type === 1 ? [x + 1.5, 2.1, 3.2] : s === "ACA-02" && type === 3 ? [x - 1.5, 2.1, 3.2] : s === "ACA-05" || s === "ACA-06" ? [ACA.tubes[0], 1.9, 1.2] : cible, ouv: par, plus: poilu(i + 1), torse: 0.06 + 0.05 * agite * w };
-    if (chef) { const u = Math.sin(T * 6.1) * 0.5 + 0.5, h = k01(T, k.disent - 0.3, k.disent); o = { ...o, md: [x + 0.5, mel(1.35, 2.35 + 0.1 * u, h), mel(2.3, 2.62, h)], mg: [x - 0.42, y, z], torse: 0.12, tete: [-0.34 + 0.04 * u, 0.0, 0.05 * Math.sin(T * 5)] }; }
+    if (chef) { const u = Math.sin(T * 6.1) * 0.5 + 0.5, h = k01(T, k.disent - 0.3, k.disent); o = { ...o, md: [x + 0.92, mel(1.35, 2.42 + 0.1 * u, h), mel(2.3, 2.86, h)], mg: [x - 0.42, y, z], torse: 0.12, tete: [-0.34 + 0.04 * u, 0.0, 0.05 * Math.sin(T * 5)] }; }
     else if (type === 0) o = { ...o, mg: [x - 0.42, mel(y, 2.5, haut), mel(z, 2.7, haut)], md: [x + 0.45, y, z] };
     else if (type === 1) o = { ...o, mg: [x - 0.4, mel(y, 1.95, haut), mel(z, 2.4, haut)], md: [x + 0.36, mel(y, 1.8, haut), mel(z, 2.45, haut)] };
     else if (type === 2) o = { ...o, md: [x + 0.4, mel(y, 1.6 + 0.12 * w, agite), z], mg: [x - 0.4, y, z] };
@@ -71,7 +72,7 @@ function solvay(d: Donnees, T: number, s: Seg): Jeu {
     const p: V3 = [x, 0, SOLV.assis];
     if (i === SOLV.marie) {
       const leve = s === "SOL-03" ? k01(T, k.femme - 0.15, k.elle + 0.12) : 0, sou = s === "SOL-03" && T > k.elle, par = cause || ein ? bavarde(T, deb(d, s) + 0.3, deb(d, s) + 2.6, 4) : 0;
-      A.push(assis(T, "marie", MARIE.noire, cil(leve > 0.5 ? (sou ? F("normal", "haut", "doux", [0, 0], ["joues"]) : FX.digne) : F(ein || cause ? "normal" : "bas", "plat", "ferme"), T, 5), p, mel(-0.12, 0, leve), ASSISE(), { femme: true, ech: E, ouv: par, regard: ein ? [pap[0] - 0.7, 1.9, 0.2] : m3l([pap[0] - 0.05, 1.2, pap[2] + 0.2], [x + 0.3, 2.35, 4], leve), roulis: 0, torse: mel(0.16, 0.06, leve), md: [pap[0] + 0.18, 1.27, pap[2] + 0.1], mg: [x + 0.36, 1.27, -0.12], touche: ["sol5", "sol7"] }));
+      A.push(assis(T, "marie", MARIE.noire, (leve > 0.3 ? (f: Face) => f : cil)(leve > 0.5 ? (sou ? F("normal", "haut", "doux", [0, 0], ["joues"]) : FX.digne) : F(ein || cause ? "normal" : "bas", "plat", "ferme"), T, 5), p, mel(-0.12, 0, leve), ASSISE(), { femme: true, ech: E, ouv: par, regard: ein ? [pap[0] - 0.7, 1.9, 0.2] : m3l([pap[0] - 0.05, 1.2, pap[2] + 0.2], [x + 0.3, 2.35, 4], leve), roulis: 0, torse: mel(0.16, 0.06, leve), md: [pap[0] + 0.18, 1.27, pap[2] + 0.1], mg: [x + 0.36, 1.27, -0.12], touche: ["sol5", "sol7"] }));
       return;
     }
     const S = savant(i + 21), vo = i === SOLV.marie - 1, par = cause && i % 2 ? bavarde(T, deb(d, s) + 0.2 * i, deb(d, s) + 3, i) : 0, w = Math.sin(T * 3.2 + i * 2);
@@ -98,7 +99,7 @@ const m3l = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1]
 
 // ------------------------------------------------------------------ Les journaux, la lettre, le télégramme
 /** Repère de la lettre tenue à deux mains par Marie. */
-export const lettreM = (T: number): M4 => tr(null, [0.02, 1.74 + 0.015 * Math.sin(T * 1.7), -0.36], [-0.42, 0, 0.02 * Math.sin(T * 1.1)]);
+export const lettreM = (T: number): M4 => tr(null, [0.02, 1.45 + 0.012 * Math.sin(T * 1.7), -0.36], [-1.0, 0, 0.02 * Math.sin(T * 1.1)]);
 function bureau(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d), p: V3 = [0, 0, BUR.z];
   if (s === "JOU-01") {
@@ -107,7 +108,7 @@ function bureau(d: Donnees, T: number, s: Seg): Jeu {
   }
   if (s === "JOU-03") {
     const M = lettreM(T), v = k01(T, k.lis - 0.15, k.lis + 0.35), f = v > 0.5 ? F("normal", "haut", "sourire", [0, 0], ["joues"]) : F("bas", "doux", "doux", [0, 0], ["joues"]);
-    return J([assis(T, "marie", MARIE.noire, cil(f, T, 9), p, 0, ASSISE(), { femme: true, ech: E, tete: [0, mel(0.2, 0.03, v), 0.03], torse: 0.05, mg: pt(M, [0.29, -0.2, 0.0]), md: pt(M, [-0.29, -0.2, 0.0]) })], { lettre: M });
+    return J([assis(T, "marie", MARIE.noire, cil(f, T, 9), p, 0, ASSISE(), { femme: true, ech: E, tete: [0, mel(0.2, 0.03, v), 0.03], torse: 0.05, mg: pt(M, [0.33, 0.08, -0.02]), md: pt(M, [-0.33, 0.08, -0.02]) })], { lettre: M });
   }
   const v = k01(T, k.nouvelle - 0.1, k.nouvelle + 0.25), w = k01(T, k.tombe, k.tombe + 0.3);
   return J([assis(T, "marie", MARIE.noire, w > 0.5 ? F("grand", "haut", "o", [0, 0.15]) : cil(F(v > 0.5 ? "grand" : "normal", v > 0.5 ? "haut" : "plat", "ferme", [0, v > 0.5 ? -0.3 : 0.1]), T, 4), p, 0, ASSISE(), { femme: true, ech: E, tete: [0, mel(mel(0.12, -0.24, v), 0.26, w), 0], torse: 0.06 + 0.05 * w, mg: [mel(0.62, 0.5, w), 1.27, -0.38], md: [-0.62, 1.27, -0.4] })]);

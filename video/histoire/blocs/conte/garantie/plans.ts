@@ -11,7 +11,7 @@ type O = { flou?: number; texte?: number; fx?: EtatA["fx"]; focus?: number; vig?
 /** État complet : `flou` 0 = tout net, 1 = gros plan sur fond doux. */
 function vue(cam: Cam, sujet: V3, o: O = {}): EtatA {
   const f = o.flou ?? 0.3, d = o.focus ?? Math.hypot(cam.pos[0] - sujet[0], cam.pos[1] - sujet[1], cam.pos[2] - sujet[2]);
-  return { cam, texte: o.texte, fx: o.fx, cine: { focus: d, ouverture: mel(0.0002, 0.0016, f), flou: mel(0.003, 0.0105, f), chaud: 0.05, sat: 1.24, contraste: 1.1, bloom: 0.14, seuil: 1.9, vignette: o.vig ?? 0.13, ao: 1.0 } };
+  return { cam, texte: o.texte, fx: o.fx, cine: { focus: d, ouverture: mel(0.0002, 0.0016, f), flou: mel(0.003, 0.0105, f), chaud: 0.05, sat: 1.24, contraste: 1.1, bloom: 0.14, seuil: 1.9, vignette: o.vig ?? 0.13, ao: 0.6, rayonAO: 0.42 } };
 }
 const m3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 const v = (pos: V3, s: V3, fov: number, sx = 0.5, sy = 0.42, o: O = {}): EtatA => vue(viser(pos, s, fov, sx, sy), s, o);
@@ -21,22 +21,22 @@ export function teteA(c: { data: unknown; T: number }, id: string, dy = 0): V3 {
 
 export const PLANS_GARANTIE: PlanGen[] = [
   // 1. À RENDRE
-  P("s1p1", "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket", 0, 0, (c) => v(m3([-0.1, 2.75, 6.3], [-0.06, 2.72, 5.75], lisse(c.p)), [-0.08, 2.68, 0.3], 49, 0.5, 0.43, { flou: 0.25, texte: 1 - k01(c.T, 1.32, 1.5) })),
+  P("s1p1", "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket", 0, 0, (c) => v(m3([-0.2, 2.75, 6.85], [-0.16, 2.72, 6.3], lisse(c.p)), [-0.19, 2.68, 0.3], 50, 0.5, 0.43, { flou: 0.25, texte: 1 - k01(c.T, 1.32, 1.5) })),
   P("s1p2", "« …d'me rendre au magasin » : bip en plein front", 0, 6, (c) => v(m3([0.3, 2.78, 3.0], [0.18, 2.78, 2.7], lisse(c.p)), [-0.02, 2.74, 0.35], 46, 0.5, 0.42, { flou: 0.85 })),
   // 2. ÉCHANGE OU REMBOURSEMENT
-  P("s2p1", "la vendeuse, blasée, éclate sa bulle : « C'est pour un échange ? »", 1, 0, (c) => v(m3([-0.35, 2.42, 4.55], [-0.45, 2.4, 4.15], lisse(c.p)), [-1.2, 2.26, 1.0], 46, 0.5, 0.42, { flou: 0.6 })),
+  P("s2p1", "la vendeuse, blasée, éclate sa bulle : « C'est pour un échange ? »", 1, 0, (c) => v(m3([-0.35, 2.42, 4.55], [-0.45, 2.4, 4.15], lisse(c.p)), [-1.2, 2.26, 1.0], 46, 0.56, 0.42, { flou: 0.6 })),
   P("s2p2", "« Un remboursement. » : le ticket claque sur le comptoir", 1, 6, (c) => { const e = E(N(c)), s = secousse(c.T, 0.03 * fen(c.T, e.plaque - 0.01, e.plaque, e.plaque + 0.08, e.plaque + 0.25)); return v(plusV(m3([1.75, 2.62, 3.7], [1.6, 2.58, 3.3], lisse(c.p)), s), [0.82, 2.2, -0.75], 47, 0.52, 0.41, { flou: 0.4 }); }),
   P("s2p3", "« Un REMBOURSEMENT ?! »", 1, 8, (c) => v(m3([-0.4, 2.7, 3.55], [-0.2, 2.62, 2.95], k01(c.T, H.bornes(N(c), "s2p3")[0], t(N(c), 1, 9) + 0.1)), teteA(c, "theo", 0.05), 47, 0.5, 0.42, { flou: 0.85 })),
   // 3. LA LISTE DES DÉFAUTS
-  P("s3p1", "« Il a quoi, comme problème ? » : elle prend des notes", 2, 0, (c) => v(m3([0.1, 2.5, 5.5], [-0.05, 2.45, 5.0], lisse(c.p)), [-0.72, 2.38, 0.8], 47, 0.5, 0.42, { flou: 0.35 })),
-  P("s3p2", "« Il range rien. » : le sac vidé, la chaussette", 2, 6, (c) => { const e = E(N(c)), k = k01(c.T, e.chaussette - 0.25, e.chaussette + 0.15); return v(m3(m3([0.95, 2.85, 4.5], [0.9, 2.8, 4.2], c.p), [0.55, 2.55, 3.7], k), m3([0.72, 2.1, -0.3], [0.72, 2.25, -0.4], k), 49, 0.5, 0.42, { flou: 0.25 }); }),
+  P("s3p1", "« Il a quoi, comme problème ? » : elle prend des notes", 2, 0, (c) => v(m3([0.1, 2.5, 5.5], [-0.05, 2.45, 5.0], lisse(c.p)), [-0.6, 2.38, 0.8], 48, 0.5, 0.42, { flou: 0.35 })),
+  P("s3p2", "« Il range rien. » : le sac vidé, la chaussette", 2, 6, (c) => { const e = E(N(c)), k = k01(c.T, e.chaussette - 0.25, e.chaussette + 0.15); return v(m3(m3([0.95, 2.85, 4.5], [0.9, 2.8, 4.2], c.p), [0.62, 2.55, 4.1], k), m3([0.72, 2.1, -0.3], [0.62, 2.25, -0.4], k), 49, 0.5, 0.42, { flou: 0.25 }); }),
   P("s3p3", "« Il s'allume pas avant midi. » : clic, clic… clic", 2, 11, (c) => v(m3([0.35, 2.62, 3.75], [0.2, 2.6, 3.3], lisse(c.p)), [0.0, 2.6, 0.45], 47, 0.5, 0.43, { flou: 0.6 })),
   P("s3p4", "« C'est FAUX ! » debout sur le comptoir ; « treize heures », très fier", 2, 17, (c) => { const e = E(N(c)), k = k01(c.T, e.fier - 0.1, e.fier + 0.45), a = viser(m3([0.35, 2.15, 6.3], [0.25, 2.1, 5.8], c.p), [0.0, 3.15, 0.1], 54, 0.5, 0.41), b = viser(m3([0.35, 3.15, 3.5], [0.2, 3.2, 2.9], k01(c.T, e.fier, e.c("s4p1"))), [0, HC + 2.05, 0.1], 47, 0.5, 0.42); return vue(melCam(a, b, k), [0, 3.3, 0.1], { flou: mel(0.2, 0.8, k) }); }),
   // 4. IL MORD
   P("s4p1", "le gant avance vers le téléphone ; Théo grogne", 3, 0, (c) => v(m3([0.05, 2.62, 5.1], [-0.1, 2.58, 4.6], lisse(c.p)), [-0.48, 2.42, 0.8], 46, 0.5, 0.42, { flou: 0.4 })),
-  P("s4p2", "« Il mord. »", 3, 7, (c) => { const e = E(N(c)), s = secousse(c.T, 0.04 * fen(c.T, e.croque - 0.01, e.croque, e.croque + 0.2, e.croque + 0.3)); return v(plusV(m3([0.12, 2.52, 2.75], [0.0, 2.55, 2.95], lisse(c.p)), s), [-0.12, 2.6, 0.45], 47, 0.5, 0.42, { flou: 0.7 }); }),
+  P("s4p2", "« Il mord. »", 3, 7, (c) => { const e = E(N(c)), s = secousse(c.T, 0.04 * fen(c.T, e.croque - 0.01, e.croque, e.croque + 0.2, e.croque + 0.3)); return v(plusV(m3([0.08, 2.52, 3.1], [-0.08, 2.55, 3.45], lisse(c.p)), s), [-0.2, 2.56, 0.45], 47, 0.5, 0.42, { flou: 0.7 }); }),
   // 5. PLUS SOUS GARANTIE
-  P("s5p1", "« Quatorze ans… Ah non. » : l'étiquette est sous la basket", 4, 0, (c) => v(m3([0.12, 2.25, 4.75], [0.05, 2.2, 4.3], lisse(c.p)), [-0.32, 2.16, 0.8], 49, 0.5, 0.425, { flou: 0.2 })),
+  P("s5p1", "« Quatorze ans… Ah non. » : l'étiquette est sous la basket", 4, 0, (c) => v(m3([0.12, 2.25, 4.75], [0.05, 2.2, 4.3], lisse(c.p)), [-0.42, 2.16, 0.8], 50, 0.5, 0.38, { flou: 0.2 })),
   P("s5p2", "tampon en plein front ; « HA ! »", 4, 4, (c) => { const e = E(N(c)), s = secousse(c.T, 0.05 * fen(c.T, e.tampon - 0.01, e.tampon, e.tampon + 0.1, e.tampon + 0.26)), k = k01(c.T, e.ha - 0.15, e.ha + 0.3); return v(plusV(m3([-0.05, 2.8, 3.6], [0.1, 2.75, 4.6], k), s), m3([-0.22, 2.66, 0.55], [0, 2.82, 0.3], k), 47, 0.5, 0.43, { flou: 0.5 }); }),
   P("s5p3", "« Par contre… » : le gros bouton rouge", 4, 11, (c) => v(m3([-0.55, 2.42, 4.15], [-0.75, 2.36, 3.75], lisse(c.p)), [-1.24, 2.18, 1.15], 45, 0.5, 0.42, { flou: 0.75 })),
   P("s5p4", "« …prêter celui-là. » : le modèle parfait glisse hors du rideau", 4, 14, (c) => { const q = surTapis(ctx(N(c), c.T)); return v(m3([TAPIS.x - 0.5, 1.9, 7.8], [TAPIS.x - 0.15, 2.2, 7.3], lisse(c.p)), [TAPIS.x, 2.35, q[2]], 50, 0.5, 0.44, { flou: 0.2 }); }),

@@ -1,0 +1,9 @@
+{
+ "lot": 42,
+ "regle": 27,
+ "videos": {
+  "bus-fenetre": {"n": "100", "dossier": "video_A_bus", "fichier": "VIDEO_A_BUS_FENETRE.mp4", "lettre": "A", "debutTitre": "Tous les soirs, un bus", "rappel": "Règle n°28 de la ville demain sur la chaîne.", "motsMin": 190},
+  "regle-plustard": {"n": "101", "dossier": "video_B_regle_27", "fichier": "VIDEO_B_REGLE_27.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°28 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 185, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°28."},
+  "humour-batterie": {"n": "102", "dossier": "video_C_batterie", "fichier": "VIDEO_C_BATTERIE.mp4", "lettre": "C", "debutTitre": "Dans ma ville, tout le monde a une batterie", "rappel": "", "motsMin": 150}
+ }
+}

@@ -55,13 +55,13 @@ export function sonsCravate(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   // ---------------------------------------------------------------- 2 Un an plus tôt
   J("flash", q("refuge") - 0.55, 0.2); J("grille", q("refuge") + 0.15, 0.28); J("tissu-1", q("refuge") + 1.1, 0.14); J("grille", t(d, 1, 8) - 0.05, 0.12); J("ronron", t(d, 1, 10) - 0.2, 0.2, { duree: 1.6 });
   J("ronron", q("rien") - 0.05, 0.36, { duree: Math.max(0.4, e.mange - q("rien") - 0.05) }); J("croque", e.mange + 0.04, 0.4); J("tic", e.rien + 0.12, 0.26); J("tic", e.rien + 0.62, 0.26); J("tic", e.rien + 1.12, 0.26); J("souffle", e.rien + 0.4, 0.1);
-  J("tic", q("pile") + 0.2, 0.3); J("carillon", e.six - 0.06, 0.34, { duck: 0.45, duree: Math.max(0.8, e.cravate - e.six + 0.5) }); J("eveil", e.six + 0.1, 0.24);
+  J("tic", q("pile") + 0.2, 0.3); J("carillon", e.six - 0.06, 0.28, { duck: 0.45, duree: Math.max(0.8, e.cravate - e.six + 0.5) }); J("eveil", e.six + 0.1, 0.24);
   J("tissu-2", e.cravate + 0.06, 0.24); J("tire", e.tire - 0.06, 0.4, { duck: 0.4 });
   // ---------------------------------------------------------------- 3 Le réveillon
   J("porte", q("reveillon") - 0.55, 0.24); pattes(CHAT_RUE(d), q("reveillon") - 0.05, q("bonhomme"), 0.26, true); marche(pas(JADE_RUE(d), EJ), q("reveillon") + 0.1, q("bonhomme"), 0.2, true); J("grelots", t(d, 2, 2) + 0.1, 0.16);
   J("neige-pouf", e.jaillit, 0.36); J("hoquet", e.jaillit + 0.3, 0.16); pattes(CHAT_PASSE(d), q("bonhomme"), q("bouton"), 0.26, true);
-  for (let x = q("bouton") + 0.15, k = 0; x < e.leve - 0.1; x += 0.5, k++) J("bip", x, 0.17); J("tissu-1", e.leve + 0.02, 0.18); J("patte-n-2", e.leve + 0.2, 0.2); J("bouton", e.appuie - 0.01, 0.42, { duck: 0.35 }); J("vert", e.vert, 0.24); J("hoquet", e.appuie + 0.25, 0.16);
-  pattes(CHAT_TRAVERSE(d), q("tranquille"), q("tilleuls"), 0.3, true);
+  for (let x = q("bouton") + 0.15, k = 0; x < e.leve - 0.1; x += 0.5, k++) J("bip", x, 0.17); J("tissu-1", e.leve + 0.02, 0.18); J("patte-n-2", e.leve + 0.2, 0.2); J("bouton", e.appuie - 0.01, 0.42, { duck: 0.35 }); J("vert", e.vert, 0.16); J("hoquet", e.appuie + 0.25, 0.16);
+  pattes(CHAT_TRAVERSE(d), q("tranquille"), q("tilleuls"), 0.2, true);
   // ---------------------------------------------------------------- 4 Les Tilleuls
   pattes(CHAT_RENTRE(d), q("tilleuls"), q("accueil"), 0.22, true); marche(pas(JADE_TIL(d), EJ), q("tilleuls"), q("accueil"), 0.14, true); J("glisse-porte", t(d, 3, 2) + 0.1, 0.26); J("motif-court", e.enseigne, 0.2);
   J("sonnette", q("accueil") + 0.02, 0.26); pattes(CHAT_ACCUEIL(d), q("accueil"), q("couloir"), 0.26); J("tissu-2", e.salue + 0.05, 0.16);
@@ -73,15 +73,15 @@ export function sonsCravate(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   J("tissu-2", e.leveYeux + 0.05, 0.16); J("hoquet", t(d, 5, 4) - 0.28, 0.24); J("porte", t(d, 5, 5) - 0.02, 0.24, { duree: 0.4 });
   J("pas-1", q("dame") - 0.15, 0.22); J("pas-2", q("dame") + 0.22, 0.18); J("photo", e.photo - 0.05, 0.3); J("tissu-1", e.photo + 0.4, 0.12);
   // ---------------------------------------------------------------- 6 Cinquante ans : montée coupée net, un souffle de silence, puis l'infini
-  J("montee", q("cinquante") - duree("montee") - 0.1, 0.28, { duck: 0.45 }); J("coup-1", q("cinquante") - 0.01, 0.4, { duck: 0.4 }); J("saisons", q("cinquante") + 0.2, 0.26);
-  e.coups.forEach((x, k) => { J(`coup-${k + 1}`, x - 0.01, 0.4 + 0.01 * k, { duck: 0.4 }); J("pion-glisse", x - 0.3, 0.14, { duree: 0.28 }); });
-  J("vide", q("parti") + 0.12, 0.3, { duck: 0.4 }); J("souffle", f(d, 6, 17) + 0.05, 0.18); J("tissu-2", q("parti") + 0.6, 0.12); J("coeur", q("parti") + 1.2, 0.16);
+  J("montee", q("cinquante") - duree("montee") - 0.1, 0.28, { duck: 0.45 }); J("coup-1", q("cinquante") - 0.01, 0.34, { duck: 0.4 }); J("saisons", q("cinquante") + 0.2, 0.16);
+  e.coups.forEach((x, k) => { J(`coup-${k + 1}`, x - 0.01, 0.26 + 0.01 * k, { duck: 0.4 }); J("pion-glisse", x - 0.3, 0.14, { duree: 0.28 }); });
+  J("vide", q("parti") + 0.12, 0.22, { duck: 0.4 }); J("souffle", f(d, 6, 17) + 0.05, 0.18); J("tissu-2", q("parti") + 0.6, 0.12); J("coeur", q("parti") + 1.2, 0.16);
   // ---------------------------------------------------------------- 7 Il avait un chat
   J("flash", q("chaton") - 0.5, 0.22); J("pion-pose", q("chaton") + 0.35, 0.12); J("miaou", e.descend + 0.45, 0.17); J("coeur", e.yeux + 0.15, 0.26); J("coeur", e.yeux + 1.1, 0.24); J("motif-court", f(d, 7, 5) - 0.1, 0.24);
   J("ronron", q("patate") + 0.1, 0.24, { duree: 1.5 }); J("tissu-1", q("patate") + 0.55, 0.12);
   J("flash", q("vu") - 0.5, 0.16); J("tissu-2", q("vu") + 0.12, 0.22); J("tissu-1", q("vu") + 0.42, 0.2); J("serre", t(d, 8, 9) - 0.42, 0.3); marche(pas(MARCEL_PART(d), EM), e.partir, q("revenu"), 0.26); J("porte", e.partir + 0.28, 0.3); J("souffle", t(d, 8, 14), 0.12);
   J("tic", q("revenu") + 0.15, 0.26); J("tic", q("revenu") + 0.65, 0.24); J("tic", q("revenu") + 1.15, 0.22); J("souffle", q("revenu") + 0.95, 0.2); J("tic", q("revenu") + 1.6, 0.18);
-  J("tiroir", e.tiroir - 0.4, 0.36, { duck: 0.35 }); J("or", e.tiroir + 0.12, 0.26); J("tire", e.sortCravate - 0.02, 0.22); J("motif", e.sortCravate + 0.05, 0.34, { duck: 0.42 }); J("patte-1", e.sortCravate - 0.08, 0.2);
+  J("tiroir", e.tiroir - 0.4, 0.36, { duck: 0.35 }); J("or", e.tiroir + 0.12, 0.26); J("tire", e.sortCravate - 0.02, 0.22); J("motif", e.sortCravate + 0.05, 0.26, { duck: 0.42 }); J("patte-1", e.sortCravate - 0.08, 0.2);
   // ---------------------------------------------------------------- 8 Une chaise de plus
   J("renifle", q("chaise") + 0.25, 0.2); J("pas-1", q("chaise") + 0.75, 0.18); J("chaise", e.chaise + 0.02, 0.36); J("assise", e.poseCh + 0.36, 0.32); J("tic", q("chaise") + 0.5, 0.14);
   J("tissu-2", e.leveTete + 0.02, 0.16); J("souffle", e.leveTete + 0.45, 0.12); J("coeur", e.tuJoues - 0.55, 0.18); J("pion-pose", e.tuJoues + 0.35, 0.16); J("tissu-1", f(d, 9, 14) + 0.05, 0.14);

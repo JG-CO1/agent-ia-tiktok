@@ -34,26 +34,26 @@ export function oeilFenetre(T: number, y: number, cible: V3, o: { ech?: number; 
 
 // ------------------------------------------------------------------ La main sur les toits
 export type Cible = "rene" | "dame" | "boul" | "mamie";
-const POSTE: Record<Cible, { p: V3; s: 1 | -1; c: 1 | -1; lean: number; pt: V3; n: V3; dir: V3 }> = (() => {
+const POSTE: Record<Cible, { p: V3; ry: number; s: 1 | -1; c: 1 | -1; lean: number; pt: V3; n: V3; dir: V3 }> = (() => {
   const S = Math.sin(PENTE), C = Math.cos(PENTE), devant = (s: 1 | -1, h: number, u: number, z: number): V3 => [s * (FAC + u), toitY(h, u), z], n = (s: 1 | -1): V3 => [-s * S, C, 0], mont = (s: 1 | -1, z: number): V3 => nor([s * C, S, z]);
   const a = MAMIE.l / 2 + 0.5, dz = 1.75;
   return {
-    rene: { p: [-5.3, 0, RENE.z + 0.6], s: -1, c: -1, lean: 0.42, pt: devant(-1, RENE.h, 1.1, RENE.z - 0.9), n: n(-1), dir: mont(-1, -0.25) },
-    dame: { p: [5.3, 0, DAME.z + 1.2], s: 1, c: 1, lean: -0.02, pt: devant(1, DAME.h, 0.15, DAME.z - 0.1), n: n(1), dir: mont(1, 0.12) },
-    boul: { p: [-5.2, 0, BOUL.z - 0.4], s: -1, c: 1, lean: 0.36, pt: devant(-1, BOUL.h, 1.2, BOUL.z + 1.6), n: n(-1), dir: mont(-1, 0.3) },
-    mamie: { p: [4.75, 0, MAMIE.z + 0.7], s: 1, c: -1, lean: 0.34, pt: [FAC + 1.15, MAMIE.h + 0.32 + (a - dz) * Math.tan(PENTE), MAMIE.z + dz], n: [0, C, S], dir: nor([0.86, 0.32, -0.42]) },
+    rene: { p: [-5.2, 0, RENE.z - 3.6], ry: -0.2, s: -1, c: -1, lean: 0.34, pt: devant(-1, RENE.h, 0.9, RENE.z - 0.4), n: n(-1), dir: mont(-1, -0.25) },
+    dame: { p: [5.3, 0, DAME.z - 3.2], ry: 0.2, s: 1, c: 1, lean: -0.02, pt: devant(1, DAME.h, 0.15, DAME.z - 0.4), n: n(1), dir: mont(1, 0.12) },
+    boul: { p: [-5.1, 0, BOUL.z - 3.8], ry: -0.15, s: -1, c: -1, lean: 0.26, pt: devant(-1, BOUL.h, 0.9, BOUL.z - 0.4), n: n(-1), dir: mont(-1, 0.3) },
+    mamie: { p: [4.4, 0, MAMIE.z - 1.8], ry: 0.25, s: 1, c: 1, lean: 0.22, pt: [FAC + 0.8, MAMIE.h + 0.32 + (a - dz) * Math.tan(PENTE), MAMIE.z + dz], n: [0, C, S], dir: nor([0.8, 0.36, -0.5]) },
   };
 })();
 export const POINT = (q: Cible): V3 => POSTE[q].pt;
 /** Elle est devant la maison ; la main descend et se pose à `t0`, tout doucement. `leve` = hauteur de départ. */
 export function surToit(q: Cible, T: number, t0: number, o: { d?: number; leve?: number; sourire?: number; or?: number } = {}): PoseS {
   const P = POSTE[q], k = lisse(borne((T - t0 + (o.d ?? 1.1)) / (o.d ?? 1.1))) , pousse = fen(T, t0, t0 + 0.25, t0 + 0.4, t0 + 1.1), H = (1 - k) * (o.leve ?? 2.4) - 0.05 * pousse;
-  const base: PoseS = { ...REPOS, p: P.p, ry: P.s * PI / 2, lean: P.lean * (0.75 + 0.25 * k), b: [0, -0.15 - 0.5 * Math.max(0, P.lean), 0], paup: 0.3, sourire: (o.sourire ?? 0.25) * k + 0.15, lueur: (o.or ?? 1) * k01(T, t0 + 0.1, t0 + 0.7) };
+  const base: PoseS = { ...REPOS, p: P.p, ry: P.ry, lean: P.lean * (0.75 + 0.25 * k), b: [0, -0.15 - 0.5 * Math.max(0, P.lean), 0], paup: 0.3, sourire: (o.sourire ?? 0.25) * k + 0.15, lueur: (o.or ?? 1) * k01(T, t0 + 0.1, t0 + 0.7) };
   const but: V3 = [P.pt[0] + P.n[0] * (H + 0.17), P.pt[1] + P.n[1] * (H + 0.17), P.pt[2] + P.n[2] * (H + 0.17)], plis = [0.05, 0.03, 0.02, 0.03, 0.05].map((x, i) => x + (1 - k) * (0.28 + 0.05 * i));
   const m = mainEn(but, P.dir, [-P.n[0], -P.n[1] - 0.25 * (1 - k), -P.n[2]], [0, -0.75, 0], 1, plis, [P.c * 0.8, -0.4, -0.6]);
   const autre = brasOuverts((-P.c) as 1 | -1, 0.2), cc: MainS = { ...autre, p: [autre.p[0], autre.p[1], autre.p[2] + 0.5 * Math.max(0, P.lean)] };
   const g: PoseS = { ...base, mg: P.c > 0 ? m : cc, md: P.c < 0 ? m : cc };
-  return vie(T, regardeS(g, [P.pt[0], P.pt[1] - 0.6, P.pt[2]], 0.75));
+  return vie(T, regardeS(g, [P.pt[0], P.pt[1] - 0.6, P.pt[2]], 0.42));
 }
 
 // ------------------------------------------------------------------ Marches
@@ -61,7 +61,7 @@ export function surToit(q: Cible, T: number, t0: number, o: { d?: number; leve?:
 const delicat = (T: number, a: 1 | -1, k = 0): MainS => { const q = brasOuverts(a, 0.3 + 0.05 * Math.sin(T * 2 + a)); return { ...q, p: [q.p[0], q.p[1] + k, q.p[2] + 0.35 * Math.sin(T * 2.1 + (a > 0 ? 0 : PI))] }; };
 export const PAS: Record<"boum" | "suit" | "maisons" | "repart", (d: Donnees) => Appui[]> = {
   boum: (d) => { const b = E(d).boums, A = appuis([0.5, -7.4], [0.5, 2.2], b[0], (b[2] - b[0]) / 2, 3, -1); return A.map((q) => (q.t < 0 ? q : { ...q, vol: 0.52 })); },
-  suit: (d) => { const e = E(d); return appuis([1.7, -3.6], [1.7, 7.0], e.pied - 0.72, 0.72, 3, -1); },
+  suit: (d) => { const e = E(d); return appuis([1.2, -3.6], [1.2, 7.0], e.pied - 0.72, 0.72, 3, -1); },
   maisons: (d) => { const e = E(d); return appuis([0.4, -33], [0.4, -17.4], e.c.maisons + 0.25, 0.68, 5, 1); },
   repart: (d) => { const e = E(d); return appuis([-0.4, -6.2], [2.8, -11.5], e.repart + 0.45, 0.7, 2, -1); },
 };
@@ -75,7 +75,7 @@ export function statueA(d: Donnees, T: number): PoseS | null {
   switch (s) {
     case "oeil": case "pupille": {
       const k = k01(T, 0.12, e.trouve), nino: V3 = [-0.6, 2.05, 1.7];
-      return oeilFenetre(T, FEN_CH, s === "oeil" ? nino : v(nino, [0.2, 2.6, 4.2], k01(T, e.c.pupille + 0.5, e.c.pupille + 0.85)), { regard: [0.34 * (1 - k), -0.2 * (1 - k)], grand: 0.45 + 0.4 * k01(T, e.c.pupille + 0.2, e.c.pupille + 0.5), paup: 0.04 + 0.75 * cligne(T, e.c.pupille + 1.15, 0.45), z: -1.5 + 0.12 * k01(T, 0, 3) });
+      return oeilFenetre(T, FEN_CH, s === "oeil" ? nino : v(nino, [0.4, 2.8, 4.2], k01(T, e.c.pupille + 0.5, e.c.pupille + 0.85)), { regard: [0.34 * (1 - k), -0.2 * (1 - k)], grand: 0.45 + 0.4 * k01(T, e.c.pupille + 0.2, e.c.pupille + 0.5), paup: 0.04 + 0.75 * cligne(T, e.c.pupille + 1.15, 0.45), z: -1.5 + 0.12 * k01(T, 0, 3) });
     }
     case "leve": { const k = k01(T, e.ombre, e.ombre + 0.9); return oeilFenetre(T, FEN_CH, [-0.5, 2.1, 1.7], { flotte: [1.6 * (1 - k), -1.9 * (1 - k), 0], grand: 0.35 }); }
     case "elle": {
@@ -84,7 +84,7 @@ export function statueA(d: Donnees, T: number): PoseS | null {
     }
     case "chut": {
       const ech = 1.3, k = k01(T, e.doigt, e.doigt + 0.42), q0: PoseS = { ...REPOS, ech, lean: 0.24, sourire: 0.35, moue: 0.75 * k * (1 - k01(T, e.repart, e.repart + 0.3)), paup: 0.12 + 0.8 * cligne(T, e.chut + 0.42, 0.4), grand: 0.15, md: { ...brasOuverts(-1, 0.1), p: [-1.9, 1.4, 1.6] } };
-      const q1 = regardeS(oeilEn(q0, [0.02, FEN_CH - 0.12, -2.75], 0), [0.75, 2.6, 1.0], 0.85), bas = surTete(rig(q1), [0, -0.55, 1.62]);
+      const q1 = regardeS(oeilEn(q0, [0.02, FEN_CH + 0.2, -4.0], 0), [0.75, 2.6, 1.0], 0.85), bas = surTete(rig(q1), [0, -0.55, 1.62]);
       const M1 = mainTorse(q1, mainEn(bas, [0.1, 1, 0.03], [0.86, 0, -0.5], [-0.36, -1.85, 0], ech, [0.75, 0.02, 0.95, 1, 1], [-0.7, -0.8, 0.2])), pose = { ...q1, md: mixMain(q0.md!, M1, k) };
       const part = k01(T, e.repart, e.repart + 1.0), va = k01(T, e.repart + 0.15, e.repart + 1.6);
       if (part <= 0) return vie(T, pose);
@@ -114,8 +114,8 @@ export function statueA(d: Donnees, T: number): PoseS | null {
     case "chez": return surToit("mamie", T, e.c.chez - 0.5, { d: 0.4, sourire: 0.1 });
     case "part": { const k = k01(T, e.statue - 0.75, e.statue + 0.35); return k <= 0 ? null : oeilFenetre(T, FEN_MA, [0.1, 1.9, 2.6], { flotte: [-1.7 * (1 - k), 0.5 * (1 - k), 0], grand: 0.1, sourire: 0.8, paup: 0.16 + 0.12 * k01(T, e.statue + 0.2, e.statue + 0.8), lueur: 0.6 }); }
     case "regarde": {
-      const k = k01(T, e.sourit, e.sourit + 0.8), q: PoseS = { ...REPOS, p: [3.2, -2.6, MAMIE.z + 0.4], ry: PI / 2, lean: 0.62, tete: [0, 0, 0.06 * k], paup: 0.2 + 0.12 * k + 0.7 * cligne(T, e.dedans + 0.25, 0.45), sourire: 0.15 + 0.85 * k, lueur: 0.45 + 0.3 * k, mg: { ...brasOuverts(1, 0.1), p: [1.5, 0.9, 2.0] }, md: { ...brasOuverts(-1, 0.1), p: [-1.5, 0.9, 2.0] } };
-      return vie(T, regardeS(q, [FAC - 0.4, 2.4, MAMIE.z + 0.6], 0.72, 1));
+      const k = k01(T, e.sourit, e.sourit + 0.8), q: PoseS = { ...REPOS, p: [1.7, -2.6, MAMIE.z + 0.2], ry: PI / 2 - 0.3, lean: 0.6, tete: [0, 0, 0.06 * k], paup: 0.2 + 0.12 * k + 0.7 * cligne(T, e.dedans + 0.25, 0.45), sourire: 0.15 + 0.85 * k, lueur: 0.45 + 0.3 * k, mg: { ...brasOuverts(1, 0.1), p: [1.5, 0.9, 2.0] }, md: { ...brasOuverts(-1, 0.1), p: [-1.5, 0.9, 2.0] } };
+      return vie(T, regardeS(q, [FAC - 0.4, 2.4, MAMIE.z + 0.6], 0.55, 1));
     }
     case "abonne": { const u = T - e.c.abonne, q: PoseS = { ...REPOS, p: [SOCLE[0], H_SOCLE, SOCLE[2] + 0.1], mg: brasOuverts(1, mel(0.5, 0.95, k01(u, 0, 1.4))), md: brasOuverts(-1, mel(0.5, 0.95, k01(u, 0, 1.4))), paup: 0.14 + 0.7 * cligne(u, 1.9, 0.45), sourire: 0.95, lueur: 0.9 }; return vie(T, regardeS(q, [0.4, 1.8, 7], 0.6)); }
     default: return null;

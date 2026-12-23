@@ -31,6 +31,8 @@ export const DRESSE: PoseC = { B: [0, 0.53, -0.08], C: [0, 1.04, 0.02], g: [[0.2
 export const SPHINX: PoseC = { B: [0, 0.29, -0.36], C: [0, 0.3, 0.22], g: [[0.17, 0, 0.62], [-0.17, 0, 0.62], [0.34, 0, 0.02], [-0.34, 0, 0.02]], tete: [0, 0.72, 0.52], rt: [0, 0, 0], K: [0, 0.4, 0.6], q: { a0: -0.4, da: 0.02, b: 0.1, y0: 0.9, dy: 0.16, A: 0.06 }, cu: 1.35 };
 /** Il dort, la tête posée sur les pattes. */
 export const DORT: PoseC = { ...SPHINX, C: [0, 0.28, 0.22], tete: [0.03, 0.36, 0.66], rt: [0.25, 0.12, 0.16], K: [0, 0.3, 0.55] };
+/** Roulé en boule, tête et queue du côté de sa droite. */
+export const BOULE: PoseC = { B: [0.05, 0.3, -0.34], C: [-0.08, 0.3, 0.16], g: [[0.1, 0, 0.44], [-0.24, 0, 0.36], [0.3, 0, -0.06], [-0.3, 0, -0.1]], tete: [-0.2, 0.36, 0.44], rt: [-0.95, 0.1, 0.12], K: [-0.1, 0.3, 0.5], q: { a0: -0.4, da: 0.03, b: 0, y0: -1.0, dy: -0.19, A: 0.03 }, cu: 1.45 };
 /** Pattes avant posées sur des points du repère local (nœud, bouton, pion…). */
 export const avec = (p: PoseC, o: { g?: V3; d?: V3; tete?: V3; rt?: V3; C?: V3; K?: V3; q?: Partial<Queue>; B?: V3 }): PoseC => ({ ...p, B: o.B ?? p.B, C: o.C ?? p.C, K: o.K ?? p.K, g: [o.g ?? p.g[0], o.d ?? p.g[1], p.g[2], p.g[3]], tete: o.tete ?? p.tete, rt: o.rt ?? p.rt, q: { ...p.q, ...(o.q ?? {}) } });
 /** Respiration. */
@@ -198,5 +200,3 @@ export function chat(L: ListeO, p: V3, ry: number, e: number, q: PoseC, v: VieC 
   sp(L, [0, -0.092, 0.395], [0.105, 0.075, 0.07], "#E86A78", "lisse", undefined, H); B3(H, [0, -0.15, 0.402], [0.014, 0.07, 0.02], "#7A3A2A", undefined, "mat");
 }
 const D0invPt = (D: M4, M: M4): M4 => D.clone().premultiply(M.clone().invert());
-void cy;
-export { k01 };

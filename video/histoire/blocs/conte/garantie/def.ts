@@ -75,7 +75,7 @@ export const DEF: DefMonde<Donnees> = {
     if (ou === "sortie") { neige(L, T, { c: [0, 4, -2], s: [12, 8, 12] }, 60, 0.9); const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.surgit + 0.6, e.surgit + 0.72, e.surgit + 0.85, e.surgit + 1.05), 0.55, T * 2); const th = de(d, T, "theo"); if (th) vapeur(L, pt(th.sq.tete, [0, 0.05, 0.85]), T, cam.pos, { n: 3, h: 0.22, r: 0.14, force: 0.22 }); }
     return L;
   },
-  lumiere, accroche: ["MA MÈRE ME REND"], jaune: [0], yAccroche: 0.115,
+  lumiere, accroche: ["MA MÈRE ME REND"], jaune: [0], yAccroche: 0.103,
 };
 
 /** étiquettes, vitre, buée, coups sur la glace */

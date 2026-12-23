@@ -168,9 +168,9 @@ const chambre = (haut: boolean): ListeO => {
     for (const x of [1.1, 1.6]) bx(L, [x, 1.4, LIT.zh + 0.16], [0.08, 2.9, 0.08], nuance(B, 0.85), "bois", undefined, null, undefined, "échelle");
     for (let i = 0; i < 5; i++) bx(L, [1.35, 1.0 + i * 0.42, LIT.zh + 0.16], [0.5, 0.08, 0.1], nuance(B, 0.9), "bois", undefined, null, undefined, false);
   }
-  // oreillers du bas
-  bx(L, [-1.32, LIT.bas + 0.09, -1.05], [0.62, 0.22, 0.95], "#FFFFFF", "tissu", [0, 0, 0.12], null, undefined, "~oreiller");
-  bx(L, [-1.32, LIT.bas + 0.1, -2.2], [0.66, 0.24, 1.1], "#CFE0F6", "tissu", [0, 0, 0.12], null, undefined, "~oreiller");
+  // en bas, un seul grand oreiller pour deux, tassé sous les têtes, bombé entre elles
+  bx(L, [-1.28, LIT.bas + 0.05, -1.6], [0.84, 0.24, 2.3], "#F4F1EA", "tissu", undefined, null, undefined, "~oreiller");
+  for (const [z, l] of [[-1.6, 0.62], [-0.56, 0.34], [-2.68, 0.3]]) { sp(L, [-1.28, LIT.bas + 0.1, z], [0.8, 0.34, l], "#F4F1EA", "tissu", undefined, null); L.s[L.s.length - 1].nom = false; }
   if (haut) bx(L, [-1.5, LIT.haut + 0.32, -2.2], [0.28, 0.66, 1.0], "#CFE0F6", "tissu", [0, 0, 0.2], null, undefined, "~oreiller");
   // vie : affiches, étoiles, bureau, jouets, manteau jaune et bottes, guirlande
   affiche(L, [-3.2, 3.2, -3.04], 0, [1.1, 1.46], texAffiche(0)); affiche(L, [3.05, 3.5, -3.04], 0, [1.1, 1.46], texAffiche(1), -0.03);

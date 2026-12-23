@@ -54,10 +54,10 @@ function eclairage(d: Donnees, T: number): Eclairage {
   if (enChambre(s)) {
     const p = pouls(d, T, s), om = ombre(d, T, s), lune = la([2.6, 3.3, -1.9], "#7C96F0", 2.6, 8);
     if (s === "OUV-4") return { ...CHAMBRE, lampes: [vert([1.75, 1.85, 0.7], 1.7, 6), la([-0.5, 3.0, -0.4], "#6E88F0", 3.2, 7), lune] };
-    if (s === "OUV-5" || s === "OUV-6") { const w = k01(T, a, b); return { ...CHAMBRE, envI: 0.34, lampes: [la([mel(2.0, 4.2, w), 2.5, -0.9], "#FFE2A0", s === "OUV-5" ? 4.4 : 2.6, 7), vert([4.1, 1.75, -1.55], s === "OUV-5" ? 0.5 : 2.4, 5), lune] }; }
+    if (s === "OUV-5" || s === "OUV-6") { const w = k01(T, a, b); return { ...CHAMBRE, envI: 0.34, lampes: [la([mel(2.2, 4.0, w), 2.8, -0.5], "#FFE2A0", s === "OUV-5" ? 3.6 : 2.6, 7), vert([4.3, 2.2, -1.0], s === "OUV-5" ? 0.4 : 1.5, 5), lune] }; }
     if (s === "VEI-1") { const g = qui(jeu(d, T), "marie"), li = T > k.lit + 0.06, q: V3 = li ? POINT : pt(tenuTube(g.sq, "pose"), [0, -0.14, 0]); return { ...CHAMBRE, hemi: ["#5468B4", "#241E2A", 0.42], lampes: [vert([q[0] + 0.25, q[1] + 0.25, q[2] + 0.15], 1.7), la([0.2, 3.1, 1.6], "#7C90F0", 3.4, 7), lune, vert([-0.9, 2.4, -0.2], 1.0, 4)] }; }
     if (s === "VEI-3") { const f = 1 - 0.92 * k01(T, a + 0.05, a + 0.75); return { ...CHAMBRE, envI: 0.1 * f, hemi: ["#4A5EA8", "#1A1826", 0.3 * f], soleil: { ...CHAMBRE.soleil, i: 0.34 * f }, appoint: ["#8FA6E8", 0.03 * f], lampes: [vert([POINT[0] + 0.1, POINT[1] + 0.1, POINT[2] + 0.25], mel(0.5, 1, f)), { ...lune, i: 2.6 * f }] }; }
-    return { ...CHAMBRE, lampes: [vert([POINT[0] + 0.02, POINT[1] + 0.12, POINT[2] - 0.02], 0.95 * p), vert([-0.75, 2.45, -0.35], mel(0.55, 2.3, om) * p, 4), lune, la([0.3, 2.7, -1.5], "#6A86F0", 1.3, 4)] };
+    return { ...CHAMBRE, lampes: [la([POINT[0] + 0.5, POINT[1] + 0.42, POINT[2] + 0.06], "#9CFFD4", 1.75 * p, 7), vert([POINT[0], POINT[1] + 0.1, POINT[2] + 0.02], 0.1 * p, 2), vert([-0.75, 2.45, -0.35], mel(0.55, 2.0, om) * p, 4), lune, la([0.3, 2.7, -1.5], "#6A86F0", 1.3, 4)] };
   }
   const ou = ouDe(d, T);
   if (ou === "cour") {
@@ -103,13 +103,13 @@ type CamE = { pos: V3; look: V3; fov: number };
 const LARGE = 16 / 9;
 function chambreE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   const k = K(d), p = pouls(d, T, s), pose = !(s === "OUV-4" || (s === "VEI-1" && T < k.lit + 0.06));
-  if (pose) { tubeRadium(L, tr(null, TUBE), T, Math.min(1.35, p), 0.8); if (s !== "OUV-5") poudre(L, T, [POINT[0], POINT[1] + 0.05, POINT[2]], 7, 0.16, 0.55); }
+  if (pose) { tubeRadium(L, tr(null, TUBE), T, 0.62 * Math.min(1.35, p), 0.8); if (s !== "OUV-5") poudre(L, T, [POINT[0], POINT[1] + 0.05, POINT[2]], 7, 0.16, 0.55); }
   if (s === "OUV-3" || s === "VEI-2") { const o = ombre(d, T, s); if (o > 0.02) pq(L, [-1.57, mel(1.9, 2.75, o) + 0.02 * Math.sin(T * 5.2), mel(-0.85, -0.55, o)], [mel(1.3, 4.2, o), mel(1.3, 4.0, o)], texOmbre(), { r: [0, PI / 2, 0], alpha: true, opac: Math.round(0.82 * Math.min(1, o * 3) * 20) / 20, brut: 0.03 }); }
   if (s === "OUV-4" || s === "VEI-1") { bx(L, [LIT.x - 0.05, 0.86, LIT.z + 0.75], [LIT.l + 0.06, 0.16, 2.5], "#48648F", "laine", undefined, null, undefined, false); for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) bx(L, [LIT.x - 0.8 + i * 0.38, 0.945, LIT.z - 0.24 + j * 0.4], [0.35, 0.03, 0.37], ["#3F5A86", "#7A8FB4", "#53709C", "#C8B890"][(i * 2 + j * 3) % 4], "laine", undefined, null, undefined, false); bx(L, [LIT.x - 0.05, 0.9, LIT.z - 0.55], [LIT.l + 0.08, 0.18, 0.3], "#EFE8D8", "tissu", undefined, null, undefined, false); }
   const Y = H_COMMODE + 0.015;
   if (s === "OUV-5") for (const x of [-0.42, 0.42]) { ecrin(L, [COMMODE[0] + x, Y, COMMODE[2] + 0.02], -x * 0.35); medailleOr(L, tr(null, [COMMODE[0] + x, Y + 0.36, COMMODE[2] + 0.12], [-0.2, -x * 0.35, 0]), 0.76); }
   if (s === "OUV-6") { ecrin(L, [COMMODE[0] - 0.55, Y, COMMODE[2] - 0.02], 0.2); medailleOr(L, tr(null, [COMMODE[0] - 0.55, Y + 0.36, COMMODE[2] + 0.08], [-0.2, 0.2, 0]), 0.76); etiquette(L, [COMMODE[0] + 0.36, Y + 0.135, COMMODE[2] + 0.2], -0.12, 1.02); }
-  if (s === "OUV-7") etiquette(L, [1.58, 1.06 + 0.1, -0.33], 0.95, 0.72);
+  if (s === "OUV-7") etiquette(L, [1.8, 1.06 + 0.09, -0.2], 0.95, 0.62);
   if (s === "OUV-7") poussiere(L, T, { c: [1.6, 2.6, 0.2], s: [3, 2, 2] }, 14, LUEUR, 0.5);
   void cam;
 }
@@ -132,7 +132,7 @@ function hangarE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   // instruments toujours là
   electrometre(L, tr(null, ELEC, [0, 0.12, 0]), s === "POL-6" ? mel(-0.7, 0.75, k01(T, k.deuxieme - 0.85, k.deuxieme - 0.65)) + 0.1 * Math.sin(T * 26) * Math.exp(-Math.max(0, T - k.deuxieme + 0.6) / 0.35) : -0.7 + 0.04 * Math.sin(T * 5));
   const nuitee = s === "CHA-7"; lampePetrole(L, nuitee ? [CAISSE2.p[0], CAISSE2.s[1], CAISSE2.p[2]] : LAMPE, on, T);
-  coupelle(L, tr(null, COUPE1), 1.3);
+  if (s !== "POL-5") coupelle(L, tr(null, COUPE1), 1.3);
   if (s !== "POL-2" && s !== "POL-5") cahier(L, tr(null, [-2.75, 1.2, -3.2], [0, 0.1, 0]), 0, 0.8);
   // vapeur des chaudrons (du côté opposé au visage)
   const fo = s[0] === "C" && s[1] === "H" ? 0.34 : 0.2;
@@ -144,16 +144,16 @@ function hangarE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   if (h === "neige") { neige(L, T, { c: [1.2, 3.1, 0.2], s: [13, 6.2, 9] }, 170, 1.0); for (let i = 0; i < 26; i++) cy(L, [(alea(i * 3) - 0.5) * 13, 0.024, (alea(i * 5) - 0.5) * 9], [0.9 + 1.6 * alea(i * 7), 0.03, 0.7 + 1.1 * alea(i * 11)], "#EEF4FC", "neige", [0, i, 0], null, undefined, false); }
   if (!h) poussiere(L, T, { c: [0, 2.8, 0], s: [13, 4.5, 8] }, 46, "#FFF2D8", 0.7);
   if (h === "matin") poussiere(L, T, { c: [0.5, 2.6, -0.6], s: [8, 4, 5] }, 60, "#FFE0A8", 1.0);
-  if (s === "CAB-5") { const e = fen(T, k.ecurie - 0.12, k.ecurie + 0.12, k.finEcurie + 0.2, k.finEcurie + 0.4); if (e > 0.01) cheval(L, tr(null, [PORTE.x + mel(2.3, 0.25, e), 1.5, 1.0], [0, -PI / 2 - 0.12, 0], 1.1), T); }
+  if (s === "CAB-5") { const e = fen(T, k.ecurie - 0.12, k.ecurie + 0.12, k.finEcurie + 0.2, k.finEcurie + 0.4); if (e > 0.01) cheval(L, tr(null, [PORTE.x + mel(2.3, -0.4, e), 1.5, 1.0], [0, -PI / 2 - 0.12, 0], 1.1), T); }
   // premier plan flou : un sac, une barre d'outils
   if (s === "CHA-1") { const q = devant(cam, -0.86, -0.78, 1.9, LARGE); bx(L, q, [0.62, 0.5, 0.4], "#9A7C52", "laine", [0.1, 0.5, 0.2], null, undefined, false); }
   if (s === "POL-2") {
     const M = tr(null, [-2.75, 1.2, -3.2]); cahier(L, M, 1, 1.0); pq(L, [0.33, 0.106, 0], [0.62, 0.86], texPage("1898", (T - a - 0.1) / Math.max(0.2, k.paye - 1.0 - a)), { M, r: [-PI / 2, 0, 0], rug: 0.95 }); pq(L, [-0.33, 0.118, 0], [0.62, 0.86], texPage("", 1), { M, r: [-PI / 2, 0, 0], rug: 0.95 });
   }
   if (s === "POL-2" || s === "POL-3") etincelle(L, T, k.paye - 0.05, COUPE_HAUT, s === "POL-2" ? 0.75 : 0.95);
-  if (s === "POL-5") { const g = k01(T, a - 0.2, k.pologne + 0.5); bx(L, [-2.1, 1.207, -3.2], [1.12, 0.012, 1.12], "#D8C8A0", "papier", [0, 0.03, 0], null, undefined, false); pq(L, [-2.1, 1.218, -3.2], [1.08, 1.08], texPologne(mel(0.35, 1, g)), { r: [-PI / 2, 0, -0.03], rug: 0.95 }); }
+  if (s === "POL-5") { const g = k01(T, a - 0.2, k.pologne + 0.5); bx(L, [-2.2, 1.207, -3.14], [1.06, 0.012, 1.06], "#D8C8A0", "papier", [0, 0.03, 0], null, undefined, false); pq(L, [-2.2, 1.218, -3.14], [1.02, 1.02], texPologne(mel(0.35, 1, g)), { r: [-PI / 2, 0, -0.03], rug: 0.95 }); }
   if (s === "POL-7") { const e = k01(T, k.radium - 0.3, k.radium + 0.1); luisant(L, [COUPE_HAUT[0], COUPE_HAUT[1] - 0.01, COUPE_HAUT[2]], 0.13, e, 3); poudre(L, T, COUPE_HAUT, 7, 0.16, 0.6 * e); }
-  if (s === "POU-1" || s === "POU-2") { if (s === "POU-1") { cy(L, [COUPE1[0], COUPE1[1] + 0.16, COUPE1[2]], [0.48, 0.05, 0.48], "#C8963C", "metal", undefined, null, undefined, false); sp(L, [COUPE1[0], COUPE1[1] + 0.22, COUPE1[2]], [0.09, 0.09, 0.09], "#8A6420", "metal"); } const A = tr(null, [-3.5, 1.66, -2.86], [-0.16, 0.04, 0]); bx(L, [0, 0, -0.03], [1.14, 0.82, 0.05], "#8A6844", "bois", undefined, A, undefined, false); pq(L, [0, 0, 0.004], [1.02, 0.7], texArdoise("1902"), { M: A, rug: 0.95 }); }
+  if (s === "POU-1" || s === "POU-2") { if (s === "POU-1") { cy(L, [COUPE1[0], COUPE1[1] + 0.16, COUPE1[2]], [0.48, 0.05, 0.48], "#C8963C", "metal", undefined, null, undefined, false); sp(L, [COUPE1[0], COUPE1[1] + 0.22, COUPE1[2]], [0.09, 0.09, 0.09], "#8A6420", "metal"); } const A = tr(null, [-3.2, 1.52, -2.86], [-0.16, 0.02, 0]); bx(L, [0, 0, -0.03], [0.92, 0.66, 0.05], "#8A6844", "bois", undefined, A, undefined, false); pq(L, [0, 0, 0.004], [0.82, 0.563], texArdoise("1902"), { M: A, rug: 0.95 }); }
   if (s === "POU-2") { const e = k01(T, a + 0.15, a + 0.5); luisant(L, [COUPE_HAUT[0], COUPE_HAUT[1] - 0.01, COUPE_HAUT[2]], 0.17, e, 3); poudre(L, T, COUPE_HAUT, 9, 0.18, 0.7 * e); }
   if (s === "POU-3") { const [g, r] = balancier(L, T, a); const q = pt(g, [0.02, 0.045, 0.03]); luisant(L, q, 0.06, 1, 5); poudre(L, T, q, 5, 0.12, 0.5); cy(L, pt(r, [0, 0.05, 0]), [0.07, 0.08, 0.07], "#E0B456", "metal", undefined, null, undefined, false); cy(L, pt(r, [0, 0.1, 0]), [0.035, 0.03, 0.035], "#C8963C", "metal", undefined, null, undefined, false); }
   // le hangar s'illumine
@@ -170,7 +170,7 @@ function balancier(L: ListeO, T: number, a: number) { return balance(L, tr(null,
 /** Papiers emportés par le courant d'air : ils passent derrière et au-dessus des têtes. */
 function papiers(L: ListeO, T: number, s: Seg, a: number, cam: CamE): void {
   const n = s === "CAB-8" ? 15 : 8, X0 = s === "CAB-8" ? -6.4 : 4.6, l = s === "CAB-8" ? 6.6 : -8;
-  for (let i = 0; i < n; i++) { const u = (alea(i * 3) + (T - a) * (0.26 + 0.14 * alea(i))) % 1, z = -2.4 + 2.2 * alea(i * 5); feuille(L, [X0 + l * u, 2.3 + 1.3 * alea(i * 7) + 0.5 * Math.sin(u * 7 + i), z], [T * 3 + i, T * 2.2 + i * 2, 0.6 * Math.sin(T * 4 + i)], 0.9); }
+  for (let i = 0; i < n; i++) { const u = (alea(i * 3) + (T - a) * (0.26 + 0.14 * alea(i))) % 1, z = s === "RET-3" ? -4.4 + 1.6 * alea(i * 5) : -2.4 + 2.2 * alea(i * 5); feuille(L, [X0 + l * u, 2.3 + 1.3 * alea(i * 7) + 0.5 * Math.sin(u * 7 + i), z], [T * 3 + i, T * 2.2 + i * 2, 0.6 * Math.sin(T * 4 + i)], 0.9); }
   if (s === "CAB-8") { const m = qui(jeu(der0, T), "pierre"); void m; const q = devant(cam, 0.72 - 0.5 * (T - a), -0.62 + 0.2 * Math.sin(T * 3), 1.5, LARGE); feuille(L, q, [1.2 + T * 2, T * 1.4, 0.4], 0.62); }
 }
 let der0: Donnees;

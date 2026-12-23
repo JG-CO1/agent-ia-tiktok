@@ -4,7 +4,7 @@ import { devant, neige, nuance, poussiere, vapeur } from "../atelier/decors";
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import type { Donnees } from "../atelier/temps";
 import { BANC, CAISSE, E, FENTE, H, JOY, MZ, PELS, PLANCHER, levee, pinceA, vecu, volPel } from "./histoire";
-import { GAST_ASSIS, GAST_LIT, POSE_G, gastonBras, gastonEntre, gastonTendu, gastonVendu, mainPiece, piece, piedGaston, telephone } from "./acteurs";
+import { GAST_ASSIS, GAST_LIT, LENNY_LIT, MALO_LIT, PENTE_LIT, POSE_G, gastonBras, gastonEntre, gastonTendu, gastonVendu, mainPiece, piece, piedGaston, telephone } from "./acteurs";
 import { LIT, etiquette } from "./lieux";
 import { buee, joystick, lueurs, pince, trappe, vitres } from "./machine";
 import { gaston, peluche, so } from "./peluches";
@@ -76,6 +76,17 @@ function couette(L: ListeO, x0: number, x1: number, z0: number, z1: number, y: n
   bx(L, [x0 + 0.1, y + 0.26 + r, zc], [0.26, 0.12, z1 - z0 + 0.02], "#F6F2E8", "tissu", [0, 0, 0.1], null, undefined, false);
   for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) so(L, [mel(x0 + 0.4, x1 - 0.15, i / 4), y + 0.255, mel(z0 + 0.25, z1 - 0.12, k / 3)], [0.13, 0.02, 0.13], "#F2D06A", "tissu");
 }
+/** Dernier plan : la couette épouse les deux corps couchés, de la poitrine aux pieds, et respire avec eux. */
+function couche2(L: ListeO, T: number): void {
+  const x0 = -0.66, c = "#C8553D", s = Math.sin(PENTE_LIT), r = 0.012 * Math.sin(T * 1.6);
+  bx(L, [0.5, LIT.bas + 0.1, -1.6], [2.24, 0.3, 2.36], c, "tissu", undefined, null, undefined, false);
+  for (const [p, ep, la] of [[MALO_LIT, 0.45, 0.72], [LENNY_LIT, 0.6, 0.94]] as Array<[V3, number, number]>) {
+    const x1 = p[0] + 0.24, xm = (x0 + x1) / 2, y = (x: number) => p[1] + (p[0] - x) * s + 0.02 + r;
+    bx(L, [xm, y(xm), p[2]], [x1 - x0, ep, la], c, "tissu", [0, 0, -PENTE_LIT], null, undefined, false);
+    bx(L, [x0 + 0.08, y(x0 + 0.08) + 0.015, p[2]], [0.2, ep + 0.03, la + 0.03], "#F6F2E8", "tissu", [0, 0, -PENTE_LIT], null, undefined, false);
+    for (let i = 0; i < 4; i++) { const x = mel(x0 + 0.4, x1 - 0.2, i / 3); so(L, [x, y(x) + ep / 2, p[2] + (i % 2 ? 0.16 : -0.16)], [0.13, 0.03, 0.13], "#F2D06A", "tissu"); L.s[L.s.length - 1].nom = false; }
+  }
+}
 const allonge = (p: V3, e: number, rx = -PI / 2 + 0.16): M4 => tr(null, p, [rx, PI / 2, 0], e, "YXZ");
 
 /** Objets solides mobiles : la caisse sur laquelle Malo monte, les autres soirs. */
@@ -115,8 +126,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       gaston(L, allonge([-0.42, LIT.bas + 0.5, -1.5], 0.6));
     } else {
       const q = pl === "question";
-      couette(L, -0.42, 1.62, -2.85, -0.5, LIT.bas + 0.15, "#C8553D", [[-2.3, 1.12], [-0.95, 0.86]], T);
-      gaston(L, q ? tr(null, GAST_ASSIS, [-0.14, 0.06, 0.05], 0.68) : allonge([GAST_LIT[0] + 0.52, GAST_LIT[1] + 0.3, GAST_LIT[2] - 0.02], 0.78));
+      if (q) couche2(L, T);
+      else couette(L, -0.42, 1.62, -2.85, -0.5, LIT.bas + 0.15, "#C8553D", [[-2.3, 1.12], [-0.95, 0.86]], T);
+      gaston(L, q ? tr(null, GAST_ASSIS, [-0.22, 0.3, 0.05], 0.68) : allonge([GAST_LIT[0] + 0.52, GAST_LIT[1] + 0.3, GAST_LIT[2] - 0.02], 0.78));
       telephone(L, [-2.2, 0.83, -0.5], 0.3, 0, -PI / 2 + 0.02);
     }
     const S = liste(); poussiere(S, T, { c: [0, 2.2, 0.4], s: [5, 3, 4] }, 24, "#FFE8C0", 0.8);

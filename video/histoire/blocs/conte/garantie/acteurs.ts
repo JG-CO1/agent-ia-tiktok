@@ -113,13 +113,13 @@ function s3(c: Ctx): ActeurM[] {
     const po = tient(T, P, 0, ECH.theo, { torse: -0.04 - 0.05 * u, tete: [0.04 * h * u, -0.06 - 0.06 * f, 0.1 * f * Math.sin(T * 2.2)], bd: mixM([-2.75 + 0.16 * h * u, 0.14, -0.12], G.hanche(), f), bg: mixM(G.hanche(), [-1.05 + 0.1 * Math.sin(T * 6), 0.12, -1.95], f) }, 0);
     A.push(theo(c, P, 0, po, f > 0.5 ? F(T > t(d, 2, 23) ? "joie" : "plisse", "haut", "sourire") : F("grand", "colere", "o"), pt0, { fixe: true, etat: { saisit: ["comptoir"] }, nb: 0.6 * h * u }));
     A.push(vendeuse(c, V1, 0.75, tient(T, V1, 0.75, ECH.vendeuse, { bg: G.croise(), bd: G.croise(), tete: [0.35, -0.42, 0.06] }, 3), F("plisse", f > 0.5 ? "haut" : "plat", "ferme", [0.3, -0.6])));
-    A.push(mere(c, M1, -0.25, tient(T, M1, -0.25, ECH.mere, { bg: G.hanche(), bd: [-0.5, 0.2, -1.2], tete: [-0.6, -0.4, -0.06] }, 1), F("plisse", "colere", "pince", [-0.3, -0.6])));
+    const MQ: V3 = [1.4, 0, -1.25]; A.push(mere(c, MQ, -0.35, tient(T, MQ, -0.35, ECH.mere, { bg: G.hanche(), bd: [-0.12, 0.05, -0.3], tete: [-0.4, -0.26, -0.06] }, 1), F("plisse", "colere", "pince", [-0.3, -0.6])));
     return [...A, ...file(c, 1)];
   }
   // Théo
   let th: ActeurM;
   if (p === "s3p1") th = surC(c, { bg: G.croise(), bd: G.croise() }, { tete: [-0.35 + 0.1 * Math.sin(T * 2), -0.02, 0.08] }, F("plisse", "colere", "pince", [-0.6, 0]));
-  else if (p === "s3p2") { const k = k01(T, e.vide + 0.1, e.vide + 0.35), r = k01(T, e.chaussette + 0.1, e.chaussette + 0.35); th = surC(c, { bg: [-0.8, 0.05, -0.8], bd: [-0.8, 0.05, -0.8] }, { tete: [mel(0.62 * k, -0.3, r), mel(0.18 * k, -0.22, r), 0] }, F(r > 0.5 ? "haut" : "grand", r > 0.5 ? "haut" : "inquiet", r > 0.5 ? "pince" : "o", r > 0.5 ? [-0.6, -0.4] : [0.6, 0.4])); }
+  else if (p === "s3p2") { const k = k01(T, e.vide + 0.1, e.vide + 0.35), r = k01(T, e.chaussette + 0.1, e.chaussette + 0.35); th = surC(c, { bg: [-0.35, -0.12, -0.95], bd: [-0.8, 0.05, -0.8] }, { roulis: 0.1 * r, tete: [mel(0.62 * k, -0.3, r), mel(0.18 * k, -0.22, r), 0] }, F(r > 0.5 ? "haut" : "grand", r > 0.5 ? "haut" : "inquiet", r > 0.5 ? "pince" : "o", r > 0.5 ? [-0.6, -0.4] : [0.6, 0.4])); }
   else { // éteint : on appuie sur le nez, il s'allume au troisième clic
     const on = k01(T, e.clic3, e.clic3 + 0.08), h = Math.max(sursaut(T, e.clic1, 18, 0.12), sursaut(T, e.clic2, 18, 0.12), 0) * (1 - on);
     th = surC(c, { bg: [-0.35, 0.06, -0.3], bd: [-0.35, 0.06, -0.3] }, { torse: 0.12 * (1 - on) + 0.02, tete: [0.02, mel(0.2, -0.04, on) - 0.1 * h, mel(0.2, 0, on)] }, on > 0.5 ? F("grand", "haut", "o") : F("ferme", "doux", "ferme"), on > 0.5 ? 0 : Math.sin(T * 3.2) > 0.2 ? 1 : 0, { fixe: true, nb: 0.9 * (1 - on) }, 0.15);
@@ -155,7 +155,7 @@ function s4(c: Ctx): ActeurM[] {
   const th = theo(c, T1, 0, po, g > 0.5 ? F(rec > 0.6 ? "plisse" : "plisse", "colere", "force", [b ? -0.1 : -0.5, 0]) : F("bas", "plat", "ferme"), 0, { ...ASSIS, fixe: true, nb: g * Math.sin(T * 31) * 0.4, plus: (L, sq) => { telephone(L, tr(null, [0, 2.06, 1.06], [0.5, 0, 0])); if (cr > 0.5) lambeau(L, sq as SqP, T); } });
   A.push(th);
   // la main gantée approche… et recule, rongée
-  const bo = pt(th.sq.tete, [-0.02, 0.14, 0.52]), av = b ? 0.86 : 0.78 * k01(T, e.c("s4p1") + 0.5, e.grogne + 0.1), cible: V3 = b ? m3(m3([bo[0] - 0.5, bo[1] - 0.14, bo[2] + 0.35], [bo[0] - 0.12, bo[1] - 0.02, bo[2] + 0.06], cr), [bo[0] - 0.8, bo[1] + 0.02, bo[2] + 0.42], rec) : m3([-0.95, 1.7, 1.6], [-0.36, 1.98, 1.2], av);
+  const bo = pt(th.sq.tete, [-0.02, 0.14, 0.52]), av = b ? 0.86 : 0.78 * k01(T, e.c("s4p1") + 0.5, e.grogne + 0.1), cible: V3 = b ? m3(m3([bo[0] - 0.5, bo[1] - 0.14, bo[2] + 0.35], [bo[0] - 0.12, bo[1] - 0.02, bo[2] + 0.06], cr), [bo[0] - 0.66, bo[1] - 0.02, bo[2] + 0.3], rec) : m3([-0.95, 1.7, 1.6], [-0.36, 1.98, 1.2], av);
   const q = saisir(V3P, 0.62, ECH.vendeuse, tient(T, V3P, 0.62, ECH.vendeuse, { torse: b ? 0.1 - 0.2 * rec : 0.05, roulis: b ? 0.06 * rec : 0, bd: G.hanche(), tete: [b ? 0.3 : -0.05 + 0.3 * k01(T, t(d, 3, 6), t(d, 3, 6) + 0.3), 0.04, 0.08] }, 3), { g: cible });
   A.push(vendeuse(c, V3P, 0.62, q, F(rec > 0.3 ? "normal" : "plisse", rec > 0.3 ? "haut" : "plat", rec > 0.3 ? "pince" : "ferme", [b ? 0.5 : 0.2, 0.1]), pv, { etat: { touche: [MOI], saisit: ["marchepied"] }, plus: (L, sq) => gant(L, (sq as SqP).coudeG, 1, cr > 0.5 ? 1 : 0) }));
   A.push(mere(c, M3, -0.2, tient(T, M3, -0.2, ECH.mere, { bg: G.croise(), bd: G.croise(), tete: [-0.15, 0.03, -0.1] }, 1), F(b ? "normal" : "plisse", b ? "haut" : "plat", "ferme", [b ? 0 : -0.4, 0]), pm));

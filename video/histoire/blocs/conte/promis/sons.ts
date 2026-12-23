@@ -47,11 +47,11 @@ export function sonsPromis(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
 
   // ---------------------------------------------------------------- 1 Traînée
   H("claque", 0, 0.4, { duck: 0.3, duree: 0.8 });
-  H("traineau", 0, 0.36, { duck: 0.35 });
+  H("traineau", 0, 0.36, { duck: 0.35, duree: 2.05 });
   H("fil-file", 0.1, 0.24);
   H("gerbe", 0.55, 0.2);
   H("sursaut", q.embarquee - 0.02, 0.24);
-  H("traineau", q.embarquee + 0.35, 0.3, { duck: 0.45, duree: 1.5 });
+  H("traineau", q.embarquee + 0.35, 0.25, { duck: 0.45, duree: 1.5 });
   H("grince-court", q.embarquee + 0.75, 0.18);
   H("whoosh", q.panneau - 0.12, 0.16);
   H("traineau", q.panneau, 0.32, { duree: 1.35 });
@@ -92,7 +92,7 @@ export function sonsPromis(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   H("grince-court", q.vieux + 1.1, 0.12);
   H("valise", q.depart + 0.1, 0.3);
   H("manteau", q.depart + 0.55, 0.2);
-  H("noue", e.noue - 0.44, 0.34, { duck: 0.4 });
+  H("noue", e.noue - 0.44, 0.26, { duck: 0.4 });
   const qs = (q.dort - q.saisons) / 4;
   H("whoosh", q.saisons - 0.1, 0.16); H("craque", q.saisons + 0.15, 0.2);
   H("whoosh", q.saisons + qs - 0.12, 0.14); H("oiseau", q.saisons + qs + 0.05, 0.2); H("drap", q.saisons + qs + 0.1, 0.16, { duree: 0.55 });

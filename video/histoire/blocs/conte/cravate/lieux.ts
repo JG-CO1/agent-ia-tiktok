@@ -6,7 +6,7 @@ import { ALBERT, BONHOMME, BOUTON, POTEAU, RY_A, RY_C, SIEGE_C, TBL, TROTTOIR } 
 import { texAccueil, texDamier, texEnseigne, texFetes, texNuit, texPhoto, texPlaque, texTilleuls, texVitrine } from "./toile";
 import { texPanneau, texture } from "../atelier/toile";
 
-export type Lieu = "entree" | "palier" | "refuge" | "salon" | "rue" | "accueil" | "etage" | "passe" | "infini" | "marcel";
+export type Lieu = "entree" | "palier" | "refuge" | "salon" | "rue" | "accueil" | "etage" | "passe" | "infini" | "marcel" | /** la chambre vue de loin, sans le mur du couloir */ "chambre" | /** l'entrée de Marcel vue depuis son miroir */ "depart";
 const GUI = ["#FFD27A", "#FF7A6A", "#7AE0FF", "#FFE9B0", "#8CF09A", "#FF9AD0"];
 export const boule = (L: ListeO, p: V3, d: number | V3, c: string, k: Parameters<typeof sp>[4] = "lisse", M: M4 | null = null, lum?: number): void => { const n = L.s.length; sp(L, p, typeof d === "number" ? [d, d, d] : d, c, k, undefined, M, lum); for (let i = n; i < L.s.length; i++) L.s[i] = { ...L.s[i], nom: false }; };
 /** Guirlande d'ampoules. */
@@ -65,7 +65,7 @@ function palier(): ListeO {
   for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2) bx(L, [-4 + i, 0.006, 0.65 + j], [1, 0.01, 1], "#8E5A44", "carrelage", undefined, null, undefined, false);
   mur(L, [-6, 0], [6, 0], 5, { c: "#E8C890", k: "platre", plinthe: "#7A4A2A", cadre: "#7A4A2A", ouv: [{ d: 5.26, l: 1.62, h: 3.3 }], soubassement: { h: 1.3, c: "#B8683E", k: "bois" } });
   mur(L, [-1.6, -4.4], [2.0, -4.4], 4.6, { c: "#479892", k: "papier", plinthe: "#F2EAD8" }); mur(L, [-1.5, 0], [-1.5, -4.4], 4.6, { c: "#3E8A86", k: "papier" }); mur(L, [2.0, -4.4], [2.0, 0], 4.6, { c: "#3E8A86", k: "papier" });
-  cadre(L, [0.3, 2.5, -4.2], 0, [1.2, 0.9], texPhoto(3), "#F2D48A"); guirlande(L, [-1.4, 4.0, -4.2], [1.9, 4.0, -4.2], 0.2, 12); sapin(L, [-0.95, 0, -3.4], 2.3, 2);
+  cadre(L, [0.3, 2.5, -4.2], 0, [1.2, 0.9], texPhoto(3), "#F2D48A"); bx(L, [0.2, 4.7, -2.3], [4.2, 0.2, 4.6], "#F6EEDC", "platre", undefined, null, undefined, false); guirlande(L, [-1.4, 4.0, -4.2], [1.9, 4.0, -4.2], 0.2, 12); sapin(L, [-0.95, 0, -3.4], 2.3, 2);
   porte(L, [-0.74, 0, -0.1], 0, 1.75, { c: "#C84A3A" });
   bx(L, [0.06, 0.03, 1.0], [1.5, 0.05, 0.9], "#8A6A3A", "laine", undefined, null, undefined, false); bx(L, [0.06, 0.04, 1.0], [1.3, 0.05, 0.7], "#A8824A", "laine", undefined, null, undefined, false);
   // la voisine : porte verte, couronne ; plante, porte-parapluies, rampe
@@ -85,8 +85,8 @@ function refuge(): ListeO {
   }
   // la porte ouverte de sa cage, son ardoise
   const M = tr(null, [1.1, 0, -0.12], [0, -1.15, 0]); for (let i = 0; i <= 9; i++) cy(L, [i * 0.22, 2.11, 0], [0.032, 1.36, 0.032], bar, "metal", undefined, M, undefined, false); for (const y of [1.44, 2.11, 2.78]) bx(L, [1.0, y, 0], [2.0, 0.045, 0.04], bar, "metal", undefined, M, undefined, false);
-  pq(L, [0.1, 1.12, -0.09], [1.25, 0.42], texPanneau({ lignes: ["PATATE"], fond: "#24443E", encre: "#FFF6E0", bord: "#C89A5A", ratio: 0.336, neuf: true }), {});
-  cy(L, [0.78, 1.5, -0.4], [0.32, 0.12, 0.32], "#3A86D8", "lisse", undefined, null, undefined, false);
+  pq(L, [-0.24, 1.12, -0.09], [1.2, 0.4], texPanneau({ lignes: ["PATATE"], fond: "#24443E", encre: "#FFF6E0", bord: "#C89A5A", ratio: 0.336, neuf: true }), {});
+  cy(L, [-0.66, 1.5, -0.4], [0.32, 0.12, 0.32], "#3A86D8", "lisse", undefined, null, undefined, false);
   suspension(L, [-1.6, 4.3, 1.6], 5.6, "#F2F2EE"); suspension(L, [2.0, 4.3, 1.6], 5.6, "#F2F2EE"); bx(L, [3.0, 0.5, 1.4], [1.2, 1.0, 0.8], "#D8A05A", "papier", [0, 0.3, 0], null, undefined, "carton"); bx(L, [-3.6, 0.35, 1.2], [0.9, 0.7, 0.6], "#E8DCC4", "papier", [0, -0.3, 0], null, undefined, "sac");
   return L;
 }
@@ -152,7 +152,7 @@ function rue(): ListeO {
 function bonhommeNeige(L: ListeO): void {
   const M = repere(BONHOMME, PI - 0.25); for (const [y, r] of [[0.5, 1.24], [1.32, 0.94], [1.98, 0.7]]) { sp(L, [0, y, 0], [r, r * 0.94, r], "#F2F6FF", "neige", undefined, M); }
   boule(L, [0, 1.95, 0.42], [0.1, 0.1, 0.42], "#F08A2A", "mat", M); for (const s of [-1, 1]) boule(L, [s * 0.14, 2.1, 0.32], 0.09, "#1C1E26", "lisse", M); for (let i = 0; i < 5; i++) boule(L, [-0.16 + i * 0.08, 1.8 - 0.03 * Math.sin((i / 4) * PI), 0.31], 0.05, "#1C1E26", "lisse", M); for (const y of [1.15, 1.42]) boule(L, [0, y, 0.46], 0.1, "#1C1E26", "lisse", M);
-  cy(L, [0, 1.68, 0], [0.72, 0.16, 0.72], "#E84A4A", "laine", undefined, M, undefined, false); bx(L, [0.22, 1.4, 0.4], [0.17, 0.5, 0.08], "#E84A4A", "laine", [-0.1, 0, 0.1], M, undefined, false); for (const s of [-1, 1]) tube(L, ...(([[s * 0.4, 1.45, 0], [s * 0.95, 1.8, 0.1]] as V3[]).map((v) => ptM(M, v)) as [V3, V3]), 0.06, "#6A4426", "bois");
+  cy(L, [0, 1.68, 0], [0.72, 0.16, 0.72], "#E84A4A", "laine", undefined, M, undefined, false); bx(L, [0.22, 1.4, 0.4], [0.17, 0.5, 0.08], "#E84A4A", "laine", [-0.1, 0, 0.1], M, undefined, false); for (const s of [-1, 1]) tube(L, ...(([[s * 0.4, 1.32, 0.1], [s * 0.86, 0.98, 0.3]] as V3[]).map((v) => ptM(M, v)) as [V3, V3]), 0.06, "#6A4426", "bois");
   cy(L, [0, 2.34, 0], [0.74, 0.07, 0.74], "#2A2E3E", "tissu", undefined, M, undefined, false); cy(L, [0, 2.54, 0], [0.5, 0.4, 0.5], "#2A2E3E", "tissu", undefined, M, undefined, false); cy(L, [0, 2.42, 0], [0.52, 0.1, 0.52], "#E84A4A", "tissu", undefined, M, undefined, false);
 }
 const ptM = (M: M4, v: V3): V3 => { const e = M.elements; return [e[0] * v[0] + e[4] * v[1] + e[8] * v[2] + e[12], e[1] * v[0] + e[5] * v[1] + e[9] * v[2] + e[13], e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14]]; };
@@ -165,18 +165,18 @@ function accueil(): ListeO {
   bx(L, [0.75, 0.76, -0.95], [3.4, 1.52, 0.74], "#A8643A", "bois", undefined, null, undefined, "comptoir"); bx(L, [0.75, 1.55, -0.95], [3.6, 0.09, 0.9], "#F2DDB4", "bois", undefined, null, undefined, "comptoir"); for (let i = 0; i < 4; i++) bx(L, [-0.52 + i * 0.85, 0.78, -0.57], [0.68, 1.1, 0.04], "#C07A48", "bois", undefined, null, undefined, false); guirlande(L, [-0.95, 1.52, -0.46], [2.45, 1.52, -0.46], 0.1, 16, 0.09);
   sapin(L, [2.05, 1.6, -1.0], 1.0, 1); cy(L, [-0.5, 1.64, -0.9], [0.2, 0.07, 0.2], "#D8B44A", "metal", undefined, null, undefined, false); boule(L, [-0.5, 1.7, -0.9], [0.17, 0.12, 0.17], "#F2D06A", "metal"); tasse(L, [1.62, 1.6, -0.8], "#E8503A"); pileLivres(L, [-0.78, 1.6, -1.1], 2, 3);
   bx(L, [0.75, 2.5, -4.0], [3.0, 1.6, 0.2], "#8A5A34", "bois", undefined, null, undefined, false); for (let r = 0; r < 4; r++) for (let q = 0; q < 8; q++) { bx(L, [-0.56 + q * 0.375, 1.92 + r * 0.38, -3.93], [0.33, 0.33, 0.1], "#5A3420", "bois", undefined, null, undefined, false); if (alea(r * 9 + q) > 0.45) bx(L, [-0.56 + q * 0.375, 1.86 + r * 0.38, -3.87], [0.2, 0.2, 0.02], ["#FFF8E8", "#F2D8A0", "#D8E8F2"][(q + r) % 3], "papier", [0, 0, 0.2 * (alea(q) - 0.5)], null, undefined, false); }
-  pq(L, [0.75, 3.75, -4.04], [2.0, 0.5], texAccueil(), {}); pq(L, [-2.9, 3.6, -4.04], [3.3, 0.64], texFetes(), { alpha: true }); guirlande(L, [-5.9, 4.6, -4.0], [0, 4.6, -4.0], 0.3, 20); guirlande(L, [0, 4.6, -4.0], [5.9, 4.6, -4.0], 0.3, 20);
+  pq(L, [0.75, 4.12, -4.04], [2.4, 0.6], texAccueil(), {}); pq(L, [-2.9, 3.6, -4.04], [3.3, 0.64], texFetes(), { alpha: true }); guirlande(L, [-5.9, 4.6, -4.0], [0, 4.6, -4.0], 0.3, 20); guirlande(L, [0, 4.6, -4.0], [5.9, 4.6, -4.0], 0.3, 20);
   fauteuil(L, repere([-3.35, 0, -3.35], 0.5), 0.46, "#7A5AA8"); plante(L, [-4.7, 0, -3.3], 1.9, 0, "#3E6A9A", 4); suspension(L, [-0.6, 3.6, 0.2], 5, "#E8803A"); suspension(L, [2.2, 3.6, 0.2], 5, "#E8803A"); fenetreNuit(L, [4.1, 2.6, -4.07], 0, 1.7, 2.1, "#F6F0E2", "#4A8A7A"); radiateur(L, repere([4.1, 0, -3.9], 0), 1.7, 1.0); sapin(L, [-1.75, 0, -3.35], 2.6, 3);
   tapis(L, [-1.6, 0, 1.2], [4.6, 1.9], "#8E3A3A", "#D8A05A");
   return L;
 }
-function etage(passe: boolean): ListeO {
+function etage(passe: boolean, loin = false): ListeO {
   const L = liste();
-  sol(L, 0, -0.1, 8.2, 7.2, "#B07A48", "parquet"); sol(L, 0, 5.3, 24, 3.4, "#D8C49A", "carrelage"); bx(L, [0, 0.012, 5.2], [24, 0.02, 1.7], "#7A3A3E", "laine", undefined, null, undefined, false); bx(L, [0, 0.016, 5.2], [24, 0.02, 1.4], "#A84E4A", "laine", undefined, null, undefined, false);
+  if (loin) sol(L, 0, 2.4, 8.2, 12.2, "#B07A48", "parquet"); else sol(L, 0, -0.1, 8.2, 7.2, "#B07A48", "parquet"); if (!loin) sol(L, 0, 5.3, 24, 3.4, "#D8C49A", "carrelage"); bx(L, [0, 0.012, 5.2], [24, 0.02, 1.7], "#7A3A3E", "laine", undefined, null, undefined, false); bx(L, [0, 0.016, 5.2], [24, 0.02, 1.4], "#A84E4A", "laine", undefined, null, undefined, false);
   const p1 = passe ? "#D8A868" : "#86AE92", p2 = passe ? "#C89858" : "#7AA286";
   mur(L, [-4, -3.6], [4, -3.6], 5, { c: p1, k: "papier", plinthe: "#F2EAD8", cadre: "#F6F0E2", ouv: [{ d: 2.7, l: 2.6, h: 2.3, y: 1.35 }] }); mur(L, [-4, 3.5], [-4, -3.6], 5, { c: p2, k: "papier", plinthe: "#F2EAD8" }); mur(L, [4, -3.6], [4, 3.5], 5, { c: p2, k: "papier", plinthe: "#F2EAD8" });
-  mur(L, [-12, 3.55], [12, 3.55], 5, { c: "#E8C890", k: "platre", ep: 0.24, plinthe: "#8A5A34", cadre: "#8A5A34", ouv: [{ d: 12.3, l: 1.7, h: 3.3 }] }); mur(L, [12, 7.05], [-12, 7.05], 5, { c: "#E8C890", k: "platre", plinthe: "#8A5A34", soubassement: { h: 1.2, c: "#5A8A7A", k: "bois" } });
-  porte(L, [2.0, 0, 3.7], PI, -1.72, { c: "#7A4A2A", l: 1.6 });
+  if (!loin) mur(L, [-12, 3.55], [12, 3.55], 5, { c: "#E8C890", k: "platre", ep: 0.24, plinthe: "#8A5A34", cadre: "#8A5A34", ouv: [{ d: 12.3, l: 1.7, h: 3.3 }] }); mur(L, [12, 7.05], [-12, 7.05], 5, { c: "#E8C890", k: "platre", plinthe: "#8A5A34", soubassement: { h: 1.2, c: "#5A8A7A", k: "bois" } });
+  if (!loin) { porte(L, [2.0, 0, 3.7], PI, -1.72, { c: "#7A4A2A", l: 1.6 }); mur(L, [-12, 3.55], [-12, 7.05], 5, { c: "#D8B478", k: "platre", plinthe: "#8A5A34", soubassement: { h: 1.2, c: "#5A8A7A", k: "bois" } }); bx(L, [0, 4.95, 5.3], [24, 0.14, 3.6], "#F6EEDC", "platre", undefined, null, undefined, false); cadre(L, [-11.8, 2.6, 5.3], PI / 2, [1.2, 0.95], texPhoto(3), "#D8B44A"); }
   fenetreNuit(L, [0, 2.5, -3.6], 0, 2.6, 2.3, "#F6F0E2", passe ? "#C8703A" : "#B8483A"); bx(L, [0, 1.3, -3.35], [2.9, 0.1, 0.4], "#F2EAD8", "bois", undefined, null, undefined, "tablette"); radiateur(L, repere([0, 0, -3.4], 0), 2.0, 1.0);
   tapis(L, [-0.2, 0, -0.5], [5.0, 4.0], "#8E3440", "#E0B26A"); fauteuil(L, repere(ALBERT, RY_A), 0.52, "#4A7A5A");
   table(L, repere([TBL.x, 0, TBL.z]), [TBL.l, TBL.h, TBL.p], "#9A5E34", "bois", "table");
@@ -186,32 +186,33 @@ function etage(passe: boolean): ListeO {
   sapin(L, [-1.0, 1.36, -3.32], 0.8, 2); if (!passe) guirlande(L, [-3.9, 4.3, -3.4], [3.9, 4.3, -3.4], 0.35, 24); pileLivres(L, [1.0, 1.36, -3.32], 3, 5);
   table(L, repere([3.3, 0, 0.75]), [0.9, 0.85, 0.7], "#7A4A2C", "bois", "chevet"); tasse(L, [3.2, 0.86, 0.7], "#3E7A8A"); bx(L, [3.45, 1.04, 0.85], [0.4, 0.34, 0.2], "#C86A3E", "bois", [0, -0.5, 0], null, undefined, false);
   if (passe) chaise(L, repere([1.12, 0, -0.95], -1.12), 0.52, "#9A6236", "bois", "#B83A48"); else chaiseChat(L);
+  if (loin) return L;
   // le couloir : rampes, portes numérotées, appliques, guirlandes
   for (const z of [3.8, 6.8]) { const S = z > 5 ? [[-12, 12]] : [[-12, 0.1], [2.2, 12]]; for (const [a, b] of S) { cy(L, [(a + b) / 2, 1.42, z], [0.12, b - a, 0.12], "#B8783E", "bois", [0, 0, PI / 2], null, undefined, "rampe"); for (let x = a + 0.4; x < b; x += 1.6) bx(L, [x, 1.38, z + (z > 5 ? 0.1 : -0.1)], [0.08, 0.1, 0.2], "#D8B44A", "metal", undefined, null, undefined, false); } }
   for (const [x, n] of [[-8.6, "8"], [-5.2, "9"], [-1.8, "10"], [5.2, "14"]] as Array<[number, string]>) { bx(L, [x, 1.65, 6.9], [1.5, 3.3, 0.14], "#7A4A2A", "bois", undefined, null, undefined, "porte"); pq(L, [x, 2.5, 6.81], [0.42, 0.33], texPlaque(n), { M: tr(null, [0, 0, 0]) }); L.p[L.p.length - 1] = { ...L.p[L.p.length - 1], m: tr(null, [x, 2.5, 6.81], [0, PI, 0], [0.42, 0.33, 1]) }; }
   for (const [x, n] of [[-7.0, "11"], [5.4, "13"]] as Array<[number, string]>) { bx(L, [x, 1.65, 3.7], [1.5, 3.3, 0.14], "#7A4A2A", "bois", undefined, null, undefined, "porte"); pq(L, [x, 2.5, 3.79], [0.42, 0.33], texPlaque(n), {}); }
   pq(L, [-0.1, 2.35, 3.69], [0.6, 0.47], texPlaque("12"), {}); for (const x of [-9, -5.4, -2.2, 3.4, 7.2]) { bx(L, [x, 3.3, 3.76], [0.3, 0.44, 0.16], "#FFE2A8", "lum", undefined, null, 1.25, false); } guirlande(L, [-12, 4.5, 3.8], [-4, 4.5, 3.8], 0.35, 20); guirlande(L, [-4, 4.5, 3.8], [4, 4.5, 3.8], 0.35, 20); guirlande(L, [-12, 4.5, 6.8], [-4, 4.5, 6.8], 0.35, 20); guirlande(L, [-4, 4.5, 6.8], [4, 4.5, 6.8], 0.35, 20);
-  chaise(L, repere([-3.6, 0, 6.25], PI - 0.5), 0.46, "#5A7AA8", "tissu"); plante(L, [-6.2, 0, 6.3], 1.5, 0, "#C86A3E", 8); suspension(L, [-6.4, 4.0, 5.3], 5, "#F2D8A0"); suspension(L, [-1.2, 4.0, 5.3], 5, "#F2D8A0");
+  chaise(L, repere([-9.4, 0, 4.4], 0.5), 0.46, "#5A7AA8", "tissu"); plante(L, [-6.2, 0, 6.3], 1.5, 0, "#C86A3E", 8); suspension(L, [-6.4, 4.0, 5.3], 5, "#F2D8A0"); suspension(L, [-1.2, 4.0, 5.3], 5, "#F2D8A0");
   return L;
 }
 function infini(): ListeO {
   const L = liste(); pq(L, [0, 0, 0], [312, 312], texDamier(60), { r: [-PI / 2, 0, 0], rug: 0.35 }); bx(L, [0, -0.3, 0], [312, 0.5, 312], "#7E4A2C", "bois", undefined, null, undefined, "sol"); return L;
 }
-function marcel(): ListeO {
+function marcel(miroir = false): ListeO {
   const L = liste();
   sol(L, 0, 2.6, 13, 8, "#8E5A36", "parquet"); tapis(L, [0.1, 0, 2.5], [2.3, 3.2], "#3E5A8A", "#D8B470");
-  mur(L, [6, 5.2], [-6, 5.2], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", cadre: "#6A4024", ouv: [{ d: 4.75, l: 1.6, h: 3.4 }], soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); mur(L, [-5.2, 0], [6, 0], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); mur(L, [-5.2, 5.2], [-5.2, 0], 5, { c: "#B8945A", k: "papier" }); mur(L, [6, 0], [6, 5.2], 5, { c: "#B8945A", k: "papier" });
+  mur(L, [6, 5.2], [-6, 5.2], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", cadre: "#6A4024", ouv: [{ d: 4.75, l: 1.6, h: 3.4 }], soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); if (!miroir) mur(L, [-5.2, 0], [6, 0], 5, { c: "#C8A46A", k: "papier", plinthe: "#5A3420", soubassement: { h: 1.25, c: "#7A4A2C", k: "bois" } }); mur(L, [-5.2, 5.2], [-5.2, 0], 5, { c: "#B8945A", k: "papier" }); mur(L, [6, 0], [6, 5.2], 5, { c: "#B8945A", k: "papier" });
   bx(L, [0.45, 1.6, 9.2], [9, 6, 0.1], "#F2C88A", "lum", undefined, null, 0.7, false); sol(L, 0.45, 7.2, 9, 4, "#C8A47A", "carrelage");
   // meuble d'entrée où grimpe le chaton, patères, chapeau, pendule, photos
   bx(L, [-1.25, 0.68, 0.6], [1.5, 1.24, 0.66], "#6A3E22", "bois", undefined, null, undefined, "meuble"); bx(L, [-1.25, 1.33, 0.6], [1.62, 0.07, 0.76], "#8A5630", "bois", undefined, null, undefined, "meuble");
   bx(L, [-1.35, 3.0, 5.06], [1.7, 0.14, 0.1], "#6A3E22", "bois", undefined, null, undefined, false); manteau(L, [-1.75, 2.95, 4.98], "#6A5A44", PI); boule(L, [-1.0, 3.12, 4.9], [0.6, 0.2, 0.5], "#4A4038", "tissu"); cy(L, [-1.0, 3.08, 4.9], [0.8, 0.05, 0.7], "#4A4038", "tissu", undefined, null, undefined, false);
-  cadre(L, [2.4, 2.7, 5.06], PI, [1.1, 0.88], texPhoto(1), "#8A5A34"); cadre(L, [3.6, 2.8, 5.06], PI, [0.8, 0.64], texPhoto(3), "#D8B44A"); plante(L, [2.3, 0, 4.4], 1.6, 0, "#C86A3E", 7); cadre(L, [0.05, 2.5, 0.12], 0, [1.5, 2.1], texNuitMiroir(), "#D8B060"); cadre(L, [-1.9, 3.1, 0.12], 0, [0.8, 0.64], texPhoto(2), "#8A5A34"); lampadaireSalon(L, [2.2, 0, 0.8], 1);
+  cadre(L, [2.4, 2.7, 5.06], PI, [1.1, 0.88], texPhoto(1), "#8A5A34"); cadre(L, [3.6, 2.8, 5.06], PI, [0.8, 0.64], texPhoto(3), "#D8B44A"); plante(L, [2.3, 0, 4.4], 1.6, 0, "#C86A3E", 7); if (!miroir) { cadre(L, [0.05, 2.5, 0.12], 0, [1.5, 2.1], texNuitMiroir(), "#D8B060"); cadre(L, [-1.9, 3.1, 0.12], 0, [0.8, 0.64], texPhoto(2), "#8A5A34"); } lampadaireSalon(L, [2.2, 0, 0.8], 1);
   // la commode du tiroir (corps ouvert en haut : le tiroir est dessiné à part)
   bx(L, [-3.3, 0.21, 1.55], [0.72, 0.42, 1.7], "#7A4628", "bois", undefined, null, undefined, "commode"); bx(L, [-3.62, 0.62, 1.55], [0.08, 0.4, 1.7], "#7A4628", "bois", undefined, null, undefined, false); for (const z of [0.72, 2.38]) bx(L, [-3.3, 0.62, z], [0.72, 0.4, 0.06], "#7A4628", "bois", undefined, null, undefined, false);
   bx(L, [-4.6, 1.8, 3.4], [0.7, 3.6, 1.6], "#6A3E22", "bois", undefined, null, undefined, "armoire");
   return L;
 }
 const texNuitMiroir = () => texture("cra-miroir", 256, 384, (c) => { const g = c.createLinearGradient(0, 0, 256, 384); g.addColorStop(0, "#DCE8EC"); g.addColorStop(0.45, "#A8BCC4"); g.addColorStop(0.55, "#C4D4DA"); g.addColorStop(1, "#7A8E98"); c.fillStyle = g; c.fillRect(0, 0, 256, 384); });
-const FAB: Record<Lieu, () => ListeO> = { entree, palier, refuge, salon, rue, accueil, etage: () => etage(false), passe: () => etage(true), infini, marcel };
+const FAB: Record<Lieu, () => ListeO> = { entree, palier, refuge, salon, rue, accueil, etage: () => etage(false), passe: () => etage(true), infini, marcel: () => marcel(), chambre: () => etage(false, true), depart: () => marcel(true) };
 const memo = new Map<string, ListeO>();
 export const fixe = (ou: string): ListeO => { let l = memo.get(ou); if (!l) memo.set(ou, (l = FAB[ou as Lieu]())); return l; };

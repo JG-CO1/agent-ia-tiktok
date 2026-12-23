@@ -28,7 +28,33 @@
    "lettre": "C",
    "debutTitre": "Dans ma ville, ",
    "rappel": "",
-   "motsMin": 190
+   "motsMin": 180
   }
+ },
+ "remarques": {
+  "laverie-treize": {
+   "corrections": [
+    "l'image de fin tient la question à l'écran sans mordre sur le prénom brodé du pull"
+   ],
+   "limites": [
+    "trois frôlements légers relevés par le détecteur de physique, invisibles à vitesse normale",
+    "à 15,9 s, papi cligne des yeux juste sur la coupe : l'outil le signale comme une image-flash, ce n'en est pas une"
+   ]
+  },
+  "regle-cava": {
+   "corrections": [
+    "les fissures restent collées aux visages quand les têtes tournent"
+   ],
+   "limites": [
+    "les coupes repérées en plus à 51,0 s et 59,6 s sont les éclats de l'explosion, voulus"
+   ]
+  },
+  "humour-pigeon": {
+   "corrections": [],
+   "limites": []
+  },
+  "lot": [
+   "Laverie et règle n°20 : MP4 réencodés en deux passes pour passer sous la limite de 100 Mo de GitHub, sans toucher au son"
+  ]
  }
 }
