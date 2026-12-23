@@ -61,7 +61,7 @@ export function sonsHoquet(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   ["hic-1", "hic-2", "hic-3", "hic-2", "hic-mini", "hic-1"].forEach((n, i) => J(n, e.hics[i] - 0.03, [0.34, 0.34, 0.36, 0.38, 0.2, 0.34][i], { duck: 0.6 }));
 
   // ---------------------------------------------------------------- 1 Hic = pause
-  J("mains", 0.02, 0.26); J("miaou-vol", 0.06, 0.14, { duree: 0.5 }); J("whoosh-grand", q.s1p2 - 0.1, 0.18); J("tic-seul", q.s1p2 + 0.55, 0.16); J("tic-seul", q.s1p2 + 1.15, 0.12);
+  J("whoosh-grand", 0.0, 0.26); J("mains", 0.02, 0.26); J("miaou-vol", 0.06, 0.14, { duree: 0.5 }); J("whoosh", q.s1p2 - 0.08, 0.16); J("tic-seul", q.s1p2 + 0.55, 0.16); J("tic-seul", q.s1p2 + 1.15, 0.12);
   // ---------------------------------------------------------------- 2 Mamie bloquée ; le doigt dans la sauce
   J("tissu", e.jure - 0.12, 0.18); for (let k = 0; k < 4; k++) J("tissu", e.regarde + 0.32 + 0.165 * k, 0.15, { duree: 0.2 }); J("toc", e.bloquee + 0.06, 0.2); J("doigt", e.touche - 0.02, 0.36); J("goutte", e.touche + 0.42, 0.24);
   // ---------------------------------------------------------------- 3 La télécommande ; tout retombe

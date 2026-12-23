@@ -1,9 +1,11 @@
-/** Lieu « castellane » : ouverture et chapitre 1. Personnages entiers (réglages : cadrages/sportif-zidane.json), gros plans courts ; caméra toujours en mouvement ; un cadre différent à chaque coupe. */
+/** Lieu « castellane » : ouverture et chapitre 1. Personnages entiers (réglages : cadres.ts), gros plans courts ; caméra toujours en mouvement ; un cadre différent à chaque coupe. */
 import type { CtxGen } from "../../../../types";
 import type { Cam } from "../../../../maths";
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import type { EtatA } from "../../../atelier/Scene";
 import type { Donnees } from "../../../atelier/temps";
+import { recadrer } from "../../../../cadrage";
+import { CADRES } from "./cadres";
 import { point } from "./foot";
 import { COUPE, K, prise, type Seg } from "./coupe";
 import { TABLEAU, chute, jeu, qui, zJ } from "./jeu";
@@ -27,7 +29,7 @@ const JOUR: EtatA["brouillard"] = ["#CFE2EE", 70, 420], DORE: EtatA["brouillard"
 type R = { cam: Cam; cine?: EtatA["cine"]; fx?: EtatA["fx"]; b?: EtatA["brouillard"] };
 const pl = (id: Seg, titre: string, f: (c: CtxGen, p: number, T: number) => R): PlanLong => { const [, s, k] = COUPE.find((x) => x[0] === id)!; return PL("castellane", id, titre, s, k, (c) => { const r = f(c, lisse(c.p), c.T), g = id.slice(0, 3); return { cam: r.cam, fx: r.fx, brouillard: r.b ?? (g === "LUN" ? NUIT : g === "STA" || g === "DRI" ? PRE : JOUR), cine: { ...FAM[g], ...r.cine } } as EtatA; }); };
 
-export const PLANS: PlanLong[] = [
+const ECRITS: PlanLong[] = [
   // ------------------------------------------------------------------ L'ouverture
   pl("LUN-01", "Un ballon passe devant la Lune et tombe le long de l'immeuble", (c, p, T) => { const b = chute(D(c), T), q = lisse(Math.min(1, c.p / 0.75)); return { cam: vise([b[0] + mel(3.4, 2.4, q), b[1] + mel(-6.4, 1.5, q), b[2] + mel(12.6, 7.2, q)], b, mel(46, 54, q), 0.5, mel(0.42, 0.5, q)), cine: { ...NET, focus: 22 } }; }),
   pl("LUN-02", "Rebond, semelle, et tout l'immeuble au-dessus de lui", (c, _p, T) => {
@@ -76,3 +78,5 @@ export const PLANS: PlanLong[] = [
   pl("SAC-02", "Le train part", (_c, p) => ({ cam: vise([mel(1.5, 0.95, p), mel(2.85, 2.95, p), mel(4.4, 3.7, p)], [mel(-0.1, 0.12, p), 2.95, -0.7], 34, 0.5, 0.47), cine: { ...MOYEN, ouverture: 0.0006, focus: mel(5.2, 4.3, p) } })),
 ];
 void TABLEAU;
+/** Plans livrés : caméra recadrée (cadres.ts). */
+export const PLANS = recadrer(ECRITS, CADRES) as PlanLong[];

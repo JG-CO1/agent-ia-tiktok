@@ -49,7 +49,7 @@ export function sonsPull(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   boucle("entree", 0.5, 0.4, fenetres([[q.toc2, q.toc3, 0.18], [q.trempe, e.souffle - 0.15, 0.34], [e.leve + 1.2, q.papa, 0.1]], fin));
 
   // ---------------------------------------------------------------- 1 Il est revenu : ses pas mous, ses manches qui traînent
-  pas(RETOUR, 0, q.panneau - 0.05, 0.36).forEach((x, i) => H(i % 2 ? "pas-laine-2" : "pas-laine", x - 0.02, 0.34, { duck: 0.45 }));
+  pas(RETOUR, q.pied, q.panneau - 0.05, 0.36).forEach((x, i) => H(i % 2 ? "pas-laine-2" : "pas-laine", x - 0.02, 0.34, { duck: 0.45 }));
   H("laine", 0, 0.5, { duck: 0.35 });
   H("etire", 0.42, 0.34, { duck: 0.35 });
   H("laine-molle", 1.12, 0.26);

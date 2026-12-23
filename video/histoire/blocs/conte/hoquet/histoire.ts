@@ -122,7 +122,7 @@ export const VIDE_S: V3 = [1.56, 0, 2.8];
 /** debout, autour du bout de table */
 export const MAM0: V3 = [-0.95, 0, -2.44];
 export const TON0: V3 = [1.46, 0, -2.74];
-export const ZOE_B: V3 = [-1.38, 0, -1.98];
+export const ZOE_B: V3 = [-1.47, 0, -1.98];
 /** assiettes */
 export const ASSIETTES: V3[] = [[0, TABLE.y, -0.72], [-0.76, TABLE.y, -0.25], [-0.76, TABLE.y, 1.12], [-0.76, TABLE.y, 2.8], [0.8, TABLE.y, 0.6], [0.76, TABLE.y, 1.27], [0.76, TABLE.y, 2.8]];
 export const SALADIER: V3 = [0.5, TABLE.y, -0.2];
@@ -131,5 +131,5 @@ export const LUSTRE: V3 = [0, 3.8, 0.9];
 export const PLAFOND = 5.0;
 export const PIECE = { x: 4.6, z0: -8.4, z1: 10.2 };
 /** papi dort de trois quarts, sa pancarte sur le ventre */
-export const RY_PAPI = 0.55;
+export const RY_PAPI = 0.34;
 export const cap = (a: V3, b: V3): number => Math.atan2(b[0] - a[0], b[2] - a[2]);
