@@ -106,6 +106,8 @@ export const rame = memo(() => {
   pq(L, [2.1, 0.034, -0.55], [0.46, 0.58], texJournal(3), { r: [-PI / 2, 0, 0.7] }); bx(L, [-2.5, 0.05, 0.62], [0.16, 0.04, 0.09], "#F6F2E4", "papier", [0, 0.6, 0], null, undefined, N); // journal oublié, ticket
   return L;
 });
+/** La même voiture sans sa paroi du fond (z < 0) : la caméra recule hors de la rame pour voir Jade ENTIÈRE à sa fenêtre (mur amovible, jamais visible à l'image). */
+export const rameOuverte = memo(() => { const L = liste(), S = rame(), o = (q: { m: { elements: ArrayLike<number> } }) => q.m.elements[14] > -1.15 || q.m.elements[13] > 3.2 || q.m.elements[13] < 0.02; for (const k of ["b", "c", "s"] as const) for (const q of S[k]) if (o(q)) L[k].push(q); for (const q of S.p) if (o(q)) L.p.push(q); return L; });
 /** Une poignée : sangle et étrier. `a` = angle le long de la voie. */
 function poignee(L: ListeO, x: number, z: number, a: number, c: string): void {
   const M = tr(null, [x, 3.24, z], [0, 0, a]);

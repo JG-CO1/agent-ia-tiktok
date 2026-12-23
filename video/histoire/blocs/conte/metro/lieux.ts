@@ -115,7 +115,8 @@ export function roue(L: ListeO, x: number): void {
 
 // ------------------------------------------------------------------ La cabine de conduite (l'avant est vers −z, nous sommes derrière ou devant)
 export const PUPITRE_Z = -1.35;
-export const cabine = memo(() => {
+/** `fond` : la cloison du fond ; retirée quand la caméra recule derrière eux (mur amovible). */
+const cabineDe = (fond: boolean): ListeO => {
   const L = liste();
   bx(L, [0, -0.12, 0.6], [4.4, 0.24, 4.6], C.sol, "beton", undefined, null, undefined, "sol");
   for (const s of [-1, 1]) { bx(L, [s * 2.2, 0.62, 0.6], [0.16, 1.24, 4.6], C.mur, "mat", undefined, null, undefined, "paroi"); bx(L, [s * 2.2, 3.6, 0.6], [0.16, 0.7, 4.6], C.mur, "mat", undefined, null, undefined, "paroi"); for (const z of [-1.6, 0.9, 2.8]) bx(L, [s * 2.2, 2.25, z], [0.18, 2.1, 0.26], C.mur, "mat", undefined, null, undefined, "paroi"); }
@@ -126,12 +127,13 @@ export const cabine = memo(() => {
   // montants du pare-brise, visière, plafond
   for (const x of [-2.05, 2.05]) bx(L, [x, 2.5, PUPITRE_Z - 0.75], [0.26, 2.7, 0.2], C.ext, "tole", undefined, null, undefined, N); bx(L, [0, 1.2, PUPITRE_Z - 0.78], [4.2, 0.2, 0.2], C.ext, "tole", undefined, null, undefined, N); bx(L, [0, 3.86, PUPITRE_Z - 0.75], [4.4, 0.36, 0.24], C.ext, "tole", undefined, null, undefined, N);
   bx(L, [0, 4.02, 0.6], [4.4, 0.12, 4.6], "#EDE5D2", "sans", undefined, null, undefined, N); bx(L, [0, 3.93, 0.8], [1.6, 0.05, 0.4], "#FFF1D4", "lum", undefined, null, 1.1, N);
-  bx(L, [0, 2.0, 2.95], [4.4, 4.0, 0.14], C.tealF, "tole", undefined, null, undefined, "cloison"); bx(L, [0.9, 1.9, 2.86], [1.2, 3.2, 0.06], C.corail, "tole", undefined, null, undefined, N); bx(L, [0.9, 2.5, 2.82], [0.8, 1.2, 0.04], "#20304A", "lisse", undefined, null, undefined, N);
+  if (fond) { bx(L, [0, 2.0, 2.95], [4.4, 4.0, 0.14], C.tealF, "tole", undefined, null, undefined, "cloison"); bx(L, [0.9, 1.9, 2.86], [1.2, 3.2, 0.06], C.corail, "tole", undefined, null, undefined, N); bx(L, [0.9, 2.5, 2.82], [0.8, 1.2, 0.04], "#20304A", "lisse", undefined, null, undefined, N); }
   // siège de papa
   bx(L, [-0.72, ASSISE(1.04) - 0.1, 0.35], [0.98, 0.2, 0.9], C.corail, "cuir", undefined, null, undefined, "~siege"); cy(L, [-0.72, 0.17, 0.35], [0.3, 0.36, 0.3], "#4A5260", "metal", undefined, null, undefined, N); bx(L, [-0.72, ASSISE(1.04) + 0.42, 0.86], [0.92, 0.9, 0.16], C.corail, "cuir", [-0.08, 0, 0], null, undefined, "~siege");
   gobelet(L, tr(null, [1.62, 1.3, PUPITRE_Z - 0.2]), "etoile"); thermos(L, tr(null, [1.85, 0, -0.5], undefined, 0.9), true);
   return L;
-});
+};
+export const cabine = memo(() => cabineDe(true)), cabineOuverte = memo(() => cabineDe(false));
 /** Le mot du frigo, gardé contre le pare-brise ; la manette. */
 export function tableauBord(L: ListeO, T: number, k: number): void {
   const M = tr(null, [0.02, 1.7, PUPITRE_Z - 0.55], [-0.2, 0, 0.06 + 0.02 * Math.sin(T * 7)], 0.82); pq(L, [0, 0, 0.012], [0.5, 0.5], texMot(), { M, rug: 0.9 }); pq(L, [0, 0, -0.012], [0.5, 0.5], texMot(), { M, r: [0, PI, 0], rug: 0.9 });

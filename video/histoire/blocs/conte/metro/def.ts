@@ -9,22 +9,24 @@ import { PI, borne, fen, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { POUSSETTE, cleM, gens, sqDe } from "./acteurs";
 import { effets } from "./effets";
 import { E, H, HP, PAPA_D, PORTE, TAB, balance, chemin, gare, penche, portes, rameX, seg, tourne, vague, type Donnees, type Plan } from "./histoire";
-import { ampoule, appart, cabine, cuisine, dehors, H_TC, motFrigo, portesAppart, PORTE_AP, roue, tableauBord, TABLE_C, voie } from "./lieux";
+import { ampoule, appart, cabine, cabineOuverte, cuisine, dehors, H_TC, motFrigo, portesAppart, PORTE_AP, roue, tableauBord, TABLE_C, voie } from "./lieux";
 import { N, add, al, decale } from "./outils";
-import { battants, eclatTunnel, poignees, porteCabine, rame } from "./rame";
+import { battants, eclatTunnel, poignees, porteCabine, rame, rameOuverte } from "./rame";
 import { texEnseigne } from "./toile";
 import { bol, gobelet, lampe, livre, petiteTable, stationFete, stationNoire, thermos, type SpecTable } from "./station";
 
 const LIEU: Record<Plan, string> = {
-  trinque: "quai", part: "quai", nuit: "voie", leve: "appart", croise: "appart", mot: "cuisine", lit: "cuisine", rame: "rame", fermee: "quai", noire: "rame", lampe: "rame", table: "rame", pere: "rame", pfiou: "rame",
-  matins: "rame", duo: "rame", cafe: "quai", nappe: "quai", moustache: "quai", wagon: "rame", lundi: "rame", front: "rame", mercredi: "rame", roue: "roue", arret: "rame", voix: "rame", reveil: "fete", lui: "fete", cabine: "cabine", rails: "cabine", bols: "cuisine", question: "fete",
+  trinque: "quai", vitre: "rameO", part: "quai", nuit: "voie", leve: "appart", croise: "appart", mot: "cuisine", lit: "cuisine", rame: "rame", fermee: "quai", noire: "rameO", lampe: "rame", pere: "rameO", pfiou: "rame",
+  matins: "rameO", duo: "rame", cafe: "quai", nappe: "quai", moustache: "quai", wagon: "rame", lundi: "rame", front: "rame", mercredi: "rame", roue: "roue", arret: "rameO", voix: "rame", reveil: "fete", lui: "fete", cabine: "cabine", rails: "cabineR", bols: "cuisine", question: "fete",
 };
 export const lieu = (d: Donnees, T: number): string => LIEU[seg(d, T)];
+/** « rameO », « cabineR » : la même rame, la même cabine, sans la paroi derrière la caméra. */
+const nu = (ou: string): string => (ou === "rameO" ? "rame" : ou === "cabineR" ? "cabine" : ou);
 
 const cache = new Map<string, ListeO>(), VIDE = liste();
 function fixe(ou: string): ListeO {
   const m = cache.get(ou); if (m) return m; let L: ListeO = VIDE;
-  if (ou === "quai") L = stationNoire(); else if (ou === "rame") L = rame(); else if (ou === "voie") L = voie(); else if (ou === "appart") L = appart(); else if (ou === "cuisine") L = cuisine(); else if (ou === "cabine") L = cabine();
+  if (ou === "quai") L = stationNoire(); else if (ou === "rame") L = rame(); else if (ou === "rameO") L = rameOuverte(); else if (ou === "cabineR") L = cabineOuverte(); else if (ou === "voie") L = voie(); else if (ou === "appart") L = appart(); else if (ou === "cuisine") L = cuisine(); else if (ou === "cabine") L = cabine();
   else if (ou === "fete") { L = liste(); decale(L, rame(), 0); decale(L, stationFete(), 0); }
   cache.set(ou, L); return L;
 }
@@ -36,15 +38,16 @@ function poussette(L: ListeO): void {
 /** Ce qu'il y a sur la petite table selon le jour. */
 function tableDe(s: Plan, d: Donnees, T: number): SpecTable & { c: V3 } | null {
   const e = E(d);
-  if (s === "trinque" || s === "part") return { c: TAB.pres, lampe: 1, nappe: "#3E6EC0", croissants: true };
-  if (s === "lampe" || s === "table" || s === "pere") return { c: TAB.loin, lampe: 1, nappe: null };
+  if (s === "trinque" || s === "vitre" || s === "part") return { c: TAB.pres, lampe: 0.5, nappe: "#3E6EC0", croissants: true };
+  if (s === "lampe" || s === "pere") return { c: TAB.loin, lampe: 1, nappe: null };
   if (s === "matins" || s === "cafe") return { c: TAB.mid, lampe: 1, nappe: null, fleurs: s === "matins" };
   if (s === "nappe") return { c: TAB.mid, lampe: undefined, nappe: "#D8362E", leve: 1 - k01(T, e.nappe, e.posee) };
   if (s === "moustache") return { c: TAB.mid, lampe: 1, nappe: "#D8362E", livre: true };
   if (s === "wagon") return { c: TAB.wag, lampe: 1, lx: 0.3, nappe: "#D8362E", livre: true };
   return null;
 }
-function mobile(d: Donnees, T: number, ou: string): ListeO {
+function mobile(d: Donnees, T: number, ou0: string): ListeO {
+  const ou = nu(ou0);
   const L = liste(), s = seg(d, T), e = E(d), g = gare(d, T);
   if (ou === "rame") {
     battants(L, -PORTE, 1, 0); battants(L, PORTE, 1, portes(d, T)); poignees(L, (i) => balance(d, T, i)); if (["rame", "pfiou", "duo", "mercredi"].includes(s)) poussette(L);
@@ -78,7 +81,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (s === "question") { const M = repere([8.6, 0, 5.98], PI / 2 + 0.1); chaise(L, M, undefined, "#C8604A", "bois", "#FFD84A"); pq(L, [0, 1.34, -0.37], [0.86, 0.47], texEnseigne("toi"), { M, rug: 0.8 }); pq(L, [0, 1.34, -0.52], [0.86, 0.47], texEnseigne("toi"), { M, r: [0, PI, 0], rug: 0.8 }); void al; }
   // enseignes qui racontent : FERMÉ → OUVERT, CHEZ PAPA, SANS ARRÊT → ARRÊT SURPRISE, POUR TOI
   if (ou === "fete") enseigne(L, [-3.5, 4.05, 5.7], -PI / 2, tourne(d, T), 1, T); else if (s === "fermee") enseigne(L, [1.6, 4.05, 4.6], -PI / 2, 0, 0.72, T); else if (s === "arret") enseigne(L, [(g ?? 0) + PORTE, 3.5, 5.4], PI, 0, 0.8, T);
-  if (t0 && !["nappe", "wagon", "lampe", "table", "pere"].includes(s)) { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "part") pancartePapa(L, add(c, [0.4, 2.3, -0.45]), 0.5); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
+  if (t0 && !["nappe", "wagon", "lampe", "pere"].includes(s)) { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "vitre" || s === "part") pancartePapa(L, add(c, [0.4, 2.3, -0.45]), 0.5); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
   if (ou === "rame" || ou === "fete" || s === "trinque") bandeaux(L, ou === "fete" || s === "voix" || (s === "arret" && T > e.stop + 0.25) ? "surprise" : "sans", ou === "quai" ? rameX(d, T) : 0, s === "arret" && T > e.stop + 0.05 && T < e.stop + 0.4 && Math.floor(T * 20) % 2 === 0);
   void HP; void H; void vague; void penche; void sp; void gobelet;
   return L;
@@ -111,10 +114,11 @@ const QUAI: Eclairage = { ...Nu, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#7E94CC"
 const RAME: Eclairage = { ...In, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#FFF3E0", "#9A8E84", 0.62], envI: 0.28, soleil: { dir: [0.25, 1, 0.35], c: "#FFF0D8", i: 1.35, ombre: 0.8 }, appoint: ["#FFF0E0", 0.12] };
 const plaf = (x: number, i = 8): Lampe => ({ p: [x, 3.45, 0], c: "#FFEBCB", i, dd: 9 });
 const deLampe = (c: V3, k = 1): Lampe[] => [{ p: [c[0] + 0.3, 2.3, c[2] - 0.35], c: "#FFB860", i: 8.5 * k, dd: 9 }, { p: [c[0] + 0.1, 1.55, c[2] - 1.0], c: "#FFC47A", i: 2.6 * k, dd: 5 }];
-function lumiere(d: Donnees, T: number, ou: string): Eclairage {
+function lumiere(d: Donnees, T: number, ou0: string): Eclairage {
+  const ou = nu(ou0);
   const e = E(d), s = seg(d, T), X = chemin(d, T), ec = eclatTunnel(X), g = gare(d, T) ?? 0, t0 = tableDe(s, d, T);
   if (ou === "quai") {
-    const Lp: Lampe[] = t0 ? deLampe(t0.c) : [];
+    const Lp: Lampe[] = t0 ? deLampe(t0.c, s === "trinque" ? 0.5 : s === "part" ? 0.7 : 1) : [];
     if (s === "trinque") { const x = rameX(d, T); Lp.push({ p: [x, 3.2, 0.1], c: "#FFEBCB", i: 11, dd: 8 }, { p: [x + 0.5, 2.55, 2.75], c: "#FFE2B8", i: 3.2, dd: 4 }, { p: [x * 1 - 3.5, 2.2, 3.4], c: "#FFD6A0", i: 5, dd: 7 }, { p: [x + 3.5, 2.2, 3.4], c: "#FFD6A0", i: 5, dd: 7 }); return { ...QUAI, hemi: ["#8AA0DC", "#4A4458", 0.5], lampes: Lp }; }
     if (s === "part") { const u = T - e.c.part, p = 1 - k01(T, e.seul - 0.35, e.seul + 0.1), b = ((u * 13) % 3.6) / 3.6; Lp.push({ p: [mel(-3, 3.2, b), 2.3, 2.5], c: "#FFE4B8", i: 9 * p * Math.sin(PI * b), dd: 8 }, { p: [0.4, 2.0, 1.6], c: "#FFCB90", i: 2.2, dd: 5 }); }
     if (s === "cafe" || s === "moustache" || s === "nappe") { const b = ((T * 2.6) % 1); Lp.push({ p: [mel(-3, 3, b), 2.3, 2.6], c: "#FFE4B8", i: 5 * Math.sin(PI * b), dd: 8 }, { p: [-0.6, 2.2, TAB.mid[2] - 2.4], c: "#FFD2A0", i: 4.2, dd: 6 }); }
@@ -124,11 +128,11 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "rame") {
     const out = ["pfiou", "duo", "wagon", "lundi", "front"].includes(s), Lp: Lampe[] = [plaf(0), plaf(-5), plaf(5)], noir = s === "lundi" || s === "front";
     if (out) Lp.push({ p: [0.9, 2.7, 3.3], c: noir ? "#BCD0FF" : "#FFE2BC", i: (noir ? 2.4 : 3.4) + 2.6 * ec * (gare(d, T) === null ? 1 : 0), dd: 5 });
-    if (t0) Lp.push(...deLampe(add(t0.c, [g, 0, 0]), s === "matins" ? 1.15 : 1));
+    if (t0) Lp.push(...deLampe(add(t0.c, [g, 0, 0]), s === "matins" ? 1.15 : s === "vitre" ? 0.5 : 1));
     if (s === "wagon") { Lp.length = 0; Lp.push(plaf(0, 10), { p: [0.6, 2.9, 3.4], c: "#FFCB84", i: 5.5, dd: 7 }, { p: [-2.6, 2.6, 3.4], c: "#FFCB84", i: 4, dd: 6 }, { p: [3.4, 2.6, 3.4], c: "#FFCB84", i: 4, dd: 6 }, ...deLampe(add(TAB.pres, [g, 0, 0]))); }
     if (noir) return { ...RAME, hemi: ["#C8D4F4", "#5E6478", s === "front" ? 0.46 : 0.5], soleil: { ...RAME.soleil, c: "#D8E2FF", i: 0.6 }, lampes: [plaf(0, 5), plaf(-5, 5), plaf(5, 5), Lp[3], { p: [-1.6, 2.2, 3.2], c: "#8AA4F0", i: 2.0, dd: 5 }], appoint: ["#D0DCFF", 0.08] };
     if (s === "arret" || s === "voix") { const lv = s === "voix" ? k01(T, e.reconnait, e.reconnait + 0.4) : 0; return { ...RAME, hemi: ["#D8DCF4", "#5E6478", 0.42], soleil: { ...RAME.soleil, i: 0.9, ombre: 0.8 }, appoint: ["#D8E0FF", 0.07], lampes: [plaf(0, 6), plaf(3.6, 6), { p: [3.6, 2.4, 4.4], c: "#8AA4E8", i: 3.5, dd: 6 }, { p: [4.4, 2.6, 3.3], c: lv > 0.5 ? "#FFD49A" : "#E0E4FF", i: 2.4 + 1.6 * lv, dd: 4 }, { p: [7.5, 3.0, 5.4], c: "#6A84C8", i: 6, dd: 9 }] }; }
-    if (s === "noire" || s === "lampe" || s === "table" || s === "pere") return { ...RAME, hemi: ["#E8E4F0", "#6A6878", s === "noire" ? 0.42 : 0.34], soleil: { ...RAME.soleil, i: 0.45 }, lampes: [plaf(0, s === "noire" ? 5 : 3), ...Lp.slice(3), ...(s === "noire" ? [{ p: [-0.3, 2.3, 1.95] as V3, c: "#FFE2C0", i: 1.6, dd: 3 }] : [])], appoint: ["#E8E0F0", 0.06] };
+    if (s === "noire" || s === "lampe" || s === "pere") return { ...RAME, hemi: ["#E8E4F0", "#6A6878", s === "noire" ? 0.42 : 0.34], soleil: { ...RAME.soleil, i: 0.45 }, lampes: [plaf(0, s === "noire" ? 5 : 3), ...Lp.slice(3), ...(s === "noire" ? [{ p: [-0.3, 2.3, 1.95] as V3, c: "#FFE2C0", i: 1.6, dd: 3 }] : [])], appoint: ["#E8E0F0", 0.06] };
     if (s === "mercredi") return { ...RAME, hemi: ["#F0E8E4", "#7A7480", 0.6 + 0.1 * Math.sin(T * 40) * k01(T, e.secoue, e.secoue + 0.2) * (T < e.stop ? 1 : 0)], lampes: [plaf(0, 7), plaf(-5, 7), plaf(5, 7), { p: [0.9, 2.5, -0.9], c: "#FFE2C4", i: 2.4, dd: 5 }] };
     return { ...RAME, lampes: Lp };
   }
@@ -156,4 +160,4 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   void borne;
 }
 
-export const DEF: DefMonde<Donnees> = { lieu, fixe: (ou) => fixe(ou), acteurs: gens, mobile, effets, lumiere, accroche: ["2 SECONDES", "PAR JOUR"], jaune: [0], yAccroche: 0.13 };
+export const DEF: DefMonde<Donnees> = { lieu, fixe: (ou) => fixe(ou), acteurs: gens, mobile, effets: (d, T, cam, ou) => effets(d, T, cam, nu(ou)), lumiere, accroche: ["2 SECONDES", "PAR JOUR"], jaune: [0], yAccroche: 0.13 };

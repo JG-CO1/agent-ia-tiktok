@@ -78,7 +78,7 @@ function lina(c: Ctx): ActeurM {
   }
   if (p === "s5p2") {
     const k = k01(T, e.enorme - 0.1, e.enorme + 0.35), ry = -0.62, a = 0.1 * h(T, 6), q: Pose = { ...b, bg: mixM([-1.5, 0.3, -0.6], [-1.75 + a, 1.15, -0.15], k), bd: mixM([-1.5, 0.3, -0.6], [-1.75 - a, 1.15, -0.15], k), torse: -0.12 * k, tete: [-0.12, -0.3 * k, 0.05 * h(T, 7)] };
-    return gens(c, "lina", LINA5, ry, S(LINA5, ry, q), T < e.vacille ? F("grand", "haut", "rire", [-0.3, 0.6], ["sueur"]) : F("grand", "inquiet", "force", [-0.3, 0.6], ["sueur"]), { ouv: 0.15 + pl(4) * 1.1 });
+    return gens(c, "lina", LINA5, ry, S(LINA5, ry, q), T < e.vacille ? F("grand", "haut", "rire", [-0.3, 0.6], ["sueur"]) : F("grand", "inquiet", "force", [-0.3, 0.6], ["sueur"]), { ouv: 0.15 + pl(4, 0, 9) * 1.1 });
   }
   if (p === "s6p1") {
     const ry = mel(-0.5, 0.06, k01(T, e.deluge - 0.55, e.deluge - 0.2)), r = k01(T, e.deluge + 0.05, e.deluge + 0.28), av = 1 - r, t2 = k01(T, e.coup - 0.05, e.coup + 0.3), A = HAUT(T * 0.4, 2);

@@ -15,7 +15,7 @@ export type Cam = { pos: V3; look: V3; fov: number };
 const vers = (p: V3, cam: V3): number => Math.atan2(cam[0] - p[0], cam[2] - p[2]);
 const halo = (L: ListeO, p: V3, cam: V3, r: number, k: number, c = "255,214,140"): void => { if (k > 0.03) pq(L, p, [r * 2, r * 2], texRond(c), { r: [0, vers(p, cam), 0], alpha: true, additif: true, opac: op(k), brut: 0.9 }); };
 /** Halo de la lampe de papa. */
-const lampeT = (L: ListeO, c: V3, cam: V3, k = 1): void => halo(L, [c[0] + LAMPE_D[0], H_TAB + 0.6, c[2] + LAMPE_D[2]], cam, 1.0, 0.4 * k);
+const lampeT = (L: ListeO, c: V3, cam: V3, k = 1): void => halo(L, [c[0] + LAMPE_D[0], H_TAB + 0.6, c[2] + LAMPE_D[2]], cam, 1.0, 0.4 * k * Math.min(1, Math.hypot(c[0] - cam[0], c[2] - cam[2]) / 9));
 /** Éclats de lampes du tunnel qui glissent sur la vitre. */
 function glissent(L: ListeO, x: number, z: number, k: number): void { for (let i = -1; i <= 1; i++) { const X = i * 10.8 - (((x % 10.8) + 10.8) % 10.8) + 4; pq(L, [X, 2.75, z], [3.2, 0.3], texRuban("255,220,170"), { alpha: true, additif: true, opac: op(0.5 * k), brut: 0.9 }); pq(L, [X + 3, 1.6, z], [4.2, 0.12], texRuban("160,200,255"), { alpha: true, additif: true, opac: op(0.35 * k), brut: 0.8 }); } }
 
@@ -23,7 +23,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), s: Plan = seg(d, T), e = E(d), c = cam.pos, X = chemin(d, T), v = vitesse(d, T), g = gare(d, T);
   if (ou === "rame" || ou === "roue") {
     const dehors = c[2] > 2.6; // la caméra est du côté du quai
-    if (ou === "rame" && g === null) tunnel(L, X, v, dehors ? [-1] : [1, -1]);
+    if (ou === "rame" && g === null) tunnel(L, X, v, dehors ? [-1] : c[2] < -2.2 ? [1] : [1, -1]);
     if (ou === "rame" && dehors) { reflets(L, true, s === "front" ? 0.18 : 0.26, [0]); if (g === null) glissent(L, X, 2.42, 0.8); }
     if (ou === "rame" && !dehors) { reflets(L, false, 0.16, [0]); if (g === null) glissent(L, X, 2.14, 0.35); }
   }
@@ -45,9 +45,10 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "noire": { // son reflet dans la vitre noire
       const a = gens(d, T).find((q) => q.id === "jade"); if (a) { const R = liste(), p: V3 = [JADE_F[0], 0, 2 * VIT.z - a.p[2]], po = a.pose, w = acteur("reflet", p, PI - a.ry, a.ech, { ...po, roulis: -(po.roulis ?? 0), tete: [-(po.tete?.[0] ?? 0), po.tete?.[1] ?? 0, -(po.tete?.[2] ?? 0)], bg: po.bd, bd: po.bg }, a.style, a.face, {}); const j = jade(T, p, PI - a.ry, w.pose, a.face, { tenu: (l, sq) => { const m = main(sq, "g"); gobelet(l, tr(null, [m[0], m[1] - 0.08, m[2] - 0.16], undefined, 0.86), "etoile"); } }); personnage(R, j, T); const S = sombre(R, 0.62); for (const q of S.p) q.brut = 0.42; for (const k of ["b", "c", "s"] as const) L[k].push(...S[k]); L.p.push(...S.p); }
       const u = k01(T, e.lueur, e.lueur + 0.6), x = mel(-3.2, -0.55, k01(T, e.lueur, e.c.lampe)); halo(L, [x, 1.9, 3.3], c, 1.5, 0.55 * u, "255,190,100"); halo(L, [x, 1.75, 3.25], c, 0.5, 0.9 * u, "255,226,160"); break; } // la lueur d'or arrive derrière son reflet
-    case "lampe": case "table": case "pere": case "matins": case "wagon": {
-      const t0 = s === "matins" ? TAB.mid : s === "wagon" ? TAB.pres : TAB.loin, w = add(t0, [g ?? 0, 0, 0]); lampeT(L, w, c, s === "lampe" ? 0.8 : 1); poussiere(L, T, { c: [w[0], 1.8, w[2]], s: [5, 3, 4] }, 30, "#FFDCA0", 1.0);
+    case "vitre": case "lampe": case "pere": case "matins": case "wagon": {
+      const t0 = s === "matins" ? TAB.mid : s === "wagon" || s === "vitre" ? TAB.pres : TAB.loin, w = add(t0, [g ?? 0, 0, 0]); lampeT(L, w, c, s === "lampe" ? 0.8 : 1); poussiere(L, T, { c: [w[0], 1.8, w[2]], s: [5, 3, 4] }, 30, "#FFDCA0", 1.0);
       if (s === "pere") { const m = main(sqDe(d, T, "papa")!, "d"); eclats(L, T, e.sante, [m[0], m[1] + 0.25, m[2] - 0.2], { n: 12, v: 1.4, c: ["#FFE9A0", "#FFFFFF"], k: "lum", e: 0.045, sol: 0.5 }); if (T > e.pfiou - 0.5) glissent(L, (T - e.pfiou) * 30, 2.12, 1.4 * k01(T, e.pfiou - 0.45, e.pfiou - 0.1)); }
+      if (s === "vitre") { vapeur(L, main(sqDe(d, T, "papa")!, "d", [0, -0.6, 0.2]), T, c, { n: 3, h: 0.5, r: 0.16, force: 0.22 }); if (T > e.file - 0.05) glissent(L, (T - e.file) * 30, 2.12, 1.4 * k01(T, e.file - 0.05, e.file + 0.25)); }
       if (s === "wagon") for (const a of gens(d, T)) if (a.id !== "papa" && a.id !== "bebe") { const m = main(a.sq as never, "d"); eclats(L, T, e.hourra + 0.03 * a.id.length, [m[0], m[1] + 0.2, m[2] + 0.2], { n: 6, v: 1.3, c: ["#FFE9A0", "#FFC23A", "#FFFFFF"], k: "lum", e: 0.04, sol: 0.5 }); }
       if (s === "matins") for (let i = 0; i < 3; i++) { const u = (T * 0.8 + i / 3) % 1; note(L, [w[0] - 1.5 + 0.5 * i + 0.2 * Math.sin(u * 6), 2.2 + 0.9 * u, w[2] - 0.2], 0.7, ["#FFC23A", "#F0614A", "#7AD0F0"][i], 1 - u); }
       aiguilles(L, HORLOGE_0); break;

@@ -24,6 +24,8 @@ import { preparer as preparerRonaldo } from "./blocs/conte/ronaldo/mise";
 import { construireGroupes, construirePhrases, joindre, type Phrase } from "./soustitres-longue";
 import { ContexteCinema, PostCinema, type ReglageCine } from "./blocs/cinema";
 import { MONDES_LONGS } from "./blocs/conte/atelier/mondes-longs";
+import { recadrer } from "./blocs/cadrage";
+import { CADRAGES } from "./blocs/cadrages";
 
 ensureFonts();
 
@@ -147,7 +149,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature, dpr }
   const mes = (spec as { mise_en_scene?: string }).mise_en_scene;
   const long = mes ? MONDES_LONGS[mes] : undefined; // nouveau moteur (depuis Muhammad Ali) : atelier + rendu cinéma
   const ens = long ? long : mes === "sportif" ? ENSEMBLES.sportif : mes === "lebron" ? ENSEMBLES.lebron : mes === "messi" ? ENSEMBLES.messi : mes === "ronaldo" ? ENSEMBLES.ronaldo : ENSEMBLES.longue;
-  const plans = useMemo(() => decouper(spec, minutage, ens.PLANS), [spec, minutage, ens]);
+  const plans = useMemo(() => decouper(spec, minutage, (long ? recadrer(ens.PLANS as never, CADRAGES[spec.id]) : ens.PLANS) as typeof ens.PLANS), [spec, minutage, ens, long]); // la même caméra recadrée que controle-cadrage.ts et croquis.ts
   const data = useMemo(() => ens.preparer(spec, minutage), [spec, minutage, ens]);
   const parMots = spec.sous_titres === "mots";
   const phrases = useMemo(() => (parMots ? construireGroupes(minutage.mots, spec.mots_jaunes) : construirePhrases(minutage.mots, spec.mots_jaunes)), [minutage, spec.mots_jaunes, parMots]);

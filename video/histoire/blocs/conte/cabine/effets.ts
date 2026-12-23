@@ -123,7 +123,7 @@ export const photoFente = (i: number, x = 0, f: Fente = FENTE0): V3 => [f.p[0] +
 function fente(L: ListeO, k: Bande, sortie: number, dos = false, f: Fente = FENTE0): void {
   const M = bandeFente(sortie, f), Q = tr(null, f.p, [0, f.ry, 0]);
   bande(L, dos ? tr(M, [0, 0, 0], [0, PI, 0]) : M, k);
-  bx(L, [0, 0.72, 0], [0.52, 1.36, 0.2], "#3A4A5C", "tole", undefined, Q, undefined, F); bx(L, [0, 0.045, 0.02], [0.46, 0.09, 0.24], "#C6CED8", "metal", undefined, Q, undefined, F);
+  bx(L, [0, 0.72, 0], [0.52, 1.36, 0.2], "#3A4A5C", "tole", undefined, Q, undefined, F); bx(L, [0, 0.045, 0.02], [0.46, 0.09, 0.24], "#8C98A6", "mat", undefined, Q, undefined, F);
   for (const x of [-0.21, 0.21]) sp(L, [x, 0.14, 0.11], [0.05, 0.05, 0.02], "#C6CED8", "metal", undefined, Q);
   sp(L, [0, 0.15, 0.11], [0.07, 0.07, 0.03], "#7CF08A", "lum", undefined, Q, 1.3);
 }

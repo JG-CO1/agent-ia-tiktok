@@ -26,9 +26,19 @@ export function bavarde(T: number, a: number, b: number, g = 0): 0 | 1 | 2 {
   if (T < a || T > b) return 0;
   return ([1, 2, 1, 0, 2, 1] as const)[Math.floor((T - a) * 10 + g * 1.7) % 6];
 }
+/** Mot retiré de la voix après coup (`muet`, scripts/lots/muet.py) : la bouche reste fermée. */
+const memoTus = new WeakMap<Donnees, boolean[][]>();
+function tu(d: Donnees, s: number, k: number): boolean {
+  let m = memoTus.get(d);
+  if (!m) {
+    memoTus.set(d, (m = []));
+    for (const w of d.mots as ReadonlyArray<{ scene: number; muet?: boolean }>) (m[w.scene] ??= []).push(!!w.muet);
+  }
+  return m[s]?.[Math.min(k, (m[s]?.length ?? 1) - 1)] ?? false;
+}
 /** Bouche calée sur les mots de la scène `s`, de `k0` à `k1` : ouverte pendant les mots, fermée entre eux. */
 export function dit(d: Donnees, T: number, s: number, k0: number, k1: number): 0 | 1 | 2 {
-  for (let k = k0; k <= k1; k++) if (T >= t(d, s, k) && T <= f(d, s, k)) return bavarde(T, t(d, s, k), f(d, s, k), k) || 1;
+  for (let k = k0; k <= k1; k++) if (T >= t(d, s, k) && T <= f(d, s, k) && !tu(d, s, k)) return bavarde(T, t(d, s, k), f(d, s, k), k) || 1;
   return 0;
 }
 export function horloge<const D extends ReadonlyArray<readonly [string, number, number]>>(DECOUPE: D) {

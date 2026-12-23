@@ -8,11 +8,11 @@ import { borne, k01, lisse, mel, type V3 } from "../fleurs/poses";
 export { N, cut, dit, f, t, type Donnees };
 
 export const DECOUPE = [
-  ["trinque", 0, 0], ["part", 0, 7],
+  ["trinque", 0, 0], ["vitre", 0, 3], ["part", 0, 7],
   ["nuit", 1, 0], ["leve", 1, 7], ["croise", 1, 19],
   ["mot", 2, 0], ["lit", 2, 9],
   ["rame", 3, 0], ["fermee", 3, 5], ["noire", 3, 16],
-  ["lampe", 4, 4], ["table", 4, 6], ["pere", 4, 8],
+  ["lampe", 4, 4], ["pere", 4, 8],
   ["pfiou", 5, 4],
   ["matins", 6, 0], ["duo", 6, 6], ["cafe", 6, 10], ["nappe", 6, 13], ["moustache", 6, 20], ["wagon", 6, 26],
   ["lundi", 7, 0], ["front", 7, 10],
@@ -37,7 +37,7 @@ const calc = (d: Donnees) => {
     /** les deux portes claquent ensemble */ clac: t(d, 1, 25) + 0.02,
     /** l'aimant claque sur le mot */ aimant: t(d, 2, 8) + 0.1, /** la lampe s'arrête sur le mot ; son visage */ arret: t(d, 2, 10) - 0.1, visage: cut(d, 2, 11) - 0.05,
     /** la lueur arrive ; elle la voit */ lueur: t(d, 4, 2) - 0.15, voit: t(d, 4, 4) - 0.1, 
-    /** il lève son bol ; santé ! */ leve: t(d, 4, 13) - 0.35, sante: t(d, 5, 3) + 0.05, /** la vitre redevient noire */ pfiou: t(d, 5, 5) - 0.08, fini: t(d, 5, 6),
+    /** la table apparaît sous la lampe */ table: t(d, 4, 6) - 0.06, /** il lève son bol ; santé ! */ leve: t(d, 4, 13) - 0.35, sante: t(d, 5, 3) + 0.05, /** la vitre redevient noire */ pfiou: t(d, 5, 5) - 0.08, fini: t(d, 5, 6),
     /** la nappe vole */ nappe: t(d, 6, 17) - 0.1, posee: t(d, 6, 19) + 0.12, moust: t(d, 6, 23), /** tout le wagon */ tous: t(d, 6, 30) - 0.2, hourra: t(d, 6, 34) + 0.02,
     /** le noir revient ; les gobelets retombent un par un */ rien: t(d, 7, 5), noir: t(d, 7, 6), baisse: t(d, 7, 8), /** le front contre la vitre */ front: t(d, 7, 13) - 0.35,
     /** ça freine ; la roue ; l'arrêt */ secoue: t(d, 8, 3) - 0.12, stop: t(d, 8, 6) + 0.12, /** les portes s'ouvrent */ ouvre: t(d, 8, 8) - 0.05,
@@ -58,7 +58,7 @@ export const QUAI = 2.74, FOND = 10.6, LONG = 17;
 /** Jade à sa fenêtre. */
 export const JADE_F: V3 = [0, 0, 1.5];
 /** La petite table de papa : tout près le jour de l'image 0, plus loin la première fois. */
-export const TAB: Record<string, V3> = { pres: [0.72, 0, 3.4], loin: [0.62, 0, 5.7], mid: [0.62, 0, 4.9], /** le jour où tout le wagon trinque */ wag: [0.12, 0, 3.4] };
+export const TAB: Record<string, V3> = { pres: [0.72, 0, 3.4], loin: [0.62, 0, 5.2], mid: [0.62, 0, 4.9], /** le jour où tout le wagon trinque */ wag: [0.12, 0, 3.4] };
 /** Où il est assis, par rapport au centre de sa table (il regarde la voie). */
 export const PAPA_D: V3 = [-1.08, 0, 0.3];
 /** Grande table du réveil. */
@@ -72,14 +72,15 @@ export const CAB_X = 10.65;
 /** Position de la rame le long du quai (plans vus du quai). */
 export function rameX(d: Donnees, T: number): number {
   const e = E(d), s = seg(d, T);
-  if (s === "trinque") { const u = Math.max(0, T - e.file); return 0.28 + 0.1 * T + 5.5 * u * u; }
+  if (s === "trinque" || s === "vitre") { const u = Math.max(0, T - e.file), a = Math.max(0, 1 - T / e.tinte); return 0.28 + 0.1 * T - 1.5 * a ** 1.6 + 13 * u * u; } // la vitre de Jade arrive en vitesse, s'aligne sur papa au moment où les bols tintent, puis file
   if (s === "fermee") { const [a] = H.bornes(d, s); return -46 + 15 * (T - a - 0.15); }
   return 0;
 }
 /** Position de la station vue de la rame (plans dans la rame) ; null = dans le tunnel. */
 export function gare(d: Donnees, T: number): number | null {
   const s = seg(d, T), k = H.k(d, T), e = E(d);
-  if (s === "lampe" || s === "table") return 0.25;
+  if (s === "lampe") return 0.25;
+  if (s === "vitre") return -rameX(d, T);
   if (s === "arret") return T < e.stop ? 1.7 * ((e.stop - T) / (e.stop - e.c.arret)) ** 2 : 0;
   if (s === "pere") return mel(0.25, -0.15, k) - 9 * Math.max(0, T - e.pfiou + 0.45) ** 2;
   if (s === "matins") { const u = 1 - 2 * borne(k * 1.02); return 8.5 * Math.sign(u) * Math.abs(u) ** 3.6 + 0.3 * u + 0.75; }

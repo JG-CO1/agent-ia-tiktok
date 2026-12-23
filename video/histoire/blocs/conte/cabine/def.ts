@@ -29,12 +29,11 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   // intérieur de la cabine : dalle blanche au plafond, réflecteurs côté vitre
   const peur = ["flashs", "bande", "syllabes", "retourne", "rideau", "sous", "piece"].includes(pl);
   const bl = chaud ? "#FFEBCB" : peur ? "#E4EEFF" : "#FFF4E4", L: Lampe[] = [
-    { p: [0, 2.95, 0.55], c: bl, i: chaud ? 4.6 : peur ? 4.4 : 5, dd: 6 },
+    { p: [0.2, 3.1, 1.5], c: bl, i: chaud ? 5.8 : peur ? 5.4 : 6.2, dd: 6 },
     { p: [-0.75, 2.2, 1.7], c: bl, i: chaud ? 6 : peur ? 4 : 5.5, dd: 6 }, { p: [0.8, 2.2, 1.7], c: bl, i: chaud ? 5 : peur ? 2.6 : 4.5, dd: 6 },
     { p: [0.1, 2.0, 2.3], c: "#FFFFFF", i: 34 * fl, dd: 9 },
   ];
   if (["fente", "deux", "quatre"].includes(pl) || (pl === "bande" && T < e.attrape)) L[1] = { p: [0.5, 2.1, 4.8], c: bl, i: 9, dd: 8 }; // jamais une lampe contre la bande de l'image 0
-  if (["fente", "deux", "bande"].includes(pl)) L[0] = { p: [0.3, 3.1, 1.6], c: bl, i: 6.5, dd: 6 }; // pas de lampe collée au pompon quand il se redresse
   if (pl === "quatre") L[1] = { p: [0.9, 2.3, 6.2], c: bl, i: 12, dd: 9 };
   if (pl === "rideau") L.push({ p: [0.5, 2.6, -1.6], c: "#DCE8FF", i: 6, dd: 6 });
   if (pl === "sous") L.push({ p: [1.7, 1.9, 1.5], c: "#FFF2E0", i: 6.5, dd: 6 }, { p: [1.3, 0.7, 0.3], c: "#FFE8D0", i: 1.8, dd: 4 });
