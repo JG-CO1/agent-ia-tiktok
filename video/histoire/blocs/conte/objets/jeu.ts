@@ -4,7 +4,7 @@ import { bx, chaise, cy, liste, nuance, porte, repere, sp, tube, type ListeO } f
 import { CH2, NOUR8, cuillere, mainN, teteN } from "./acteurs";
 import { CANAPE1, CANAPE2, CHAISE, E, EC2, FRIGO1, FRIGO2, H, H_NUIT, H_PANIER, HS, LAMPE, LIT, MACHINE, NUIT, PANIER, PORTE_Z, RC2, RF1, RF2, RN9, TABOURET, bouche, cause, eau, lieuDe, type Donnees, type Lieu, type Plan } from "./histoire";
 import { ARDOISE, BANC, BOITE, FEU, POUBELLE, REVERBERE, H_LIT, tabouret } from "./lieux";
-import { texNote, texPetit } from "./toile";
+import { texArdoise, texNote, texPetit } from "./toile";
 import { pq } from "./outils";
 import { BF, balai, bouilloire, brosse, canape, chaussette, citron, corpsFrigo, frigo, lampe, mixB, plantePot, repereCanape, reveil, yaourt, yeux, type Humeur, type Vivant } from "./vivants";
 export { CH2 };
@@ -26,12 +26,12 @@ export function frigoCuisine(c: C): Vivant {
   }
   if (p === "s2p1") return frigo({ p: FRIGO1, ry: 0.42, pen: 0.03, roulis: 0.02 * h(T, 2), o: 0, lum: 0.3, T, sujet: false, hum: { cible: n, col: 0.6, paup: 0.42 }, tape: 0.5 + 0.5 * h(T, 9), g: BF.croise(1), d: BF.croise(-1) });
   const k = k01(T, e.ouvre, e.ouvre + 0.28), reb = 0.12 * sursaut(T, e.ouvre + 0.28, 16, 0.16);
-  return frigo({ p: FRIGO1, ry: RF1, pen: 0.02, o, porte: 2.2 * k + reb, lum: 1.25 * k + 0.2, T, sujet: p === "s2p2", sansDos: p === "s2p3", hum: { cible: n, col: 0.35, paup: 0.5 }, tape: 0.5 + 0.5 * h(T, 9), g: mixB(BF.hanche(1), BF.vers([0.92, 1.3 + 0.05 * h(T, 6), 0.95], [1.25, 1.4, 0.3], [-1.1, 0, 0.3]), k), d: BF.hanche(-1), dedans: (L, Q) => provisions(L, Q, c, false) });
+  return frigo({ p: FRIGO1, ry: RF1, pen: 0.02, o, porte: 2.2 * k + reb, lum: p === "s2p3" ? 0.5 : 1.25 * k + 0.2, T, sujet: p === "s2p2", sansDos: p === "s2p3", hum: { cible: n, col: 0.35, paup: 0.5 }, tape: 0.5 + 0.5 * h(T, 9), g: mixB(BF.hanche(1), BF.vers([0.92, 1.3 + 0.05 * h(T, 6), 0.95], [1.25, 1.4, 0.3], [-1.1, 0, 0.3]), k), d: BF.hanche(-1), dedans: (L, Q) => provisions(L, Q, c, false) });
 }
 /** L'intérieur : presque rien. Un citron, un yaourt, un oignon. */
 function provisions(L: ListeO, B: M4, c: C, pris: boolean): void {
   const { T, e } = c, k = k01(T, e.tourne, e.tourne + 0.28), C_ = tr(B, [pris ? -0.1 : 0.27, 1.02 + 0.09 * Math.sin(PI * k), 0.12], [0, PI * k + (k > 0.02 && k < 0.98 ? 0.1 * h(T, 40) : 0), 0], 1.15);
-  void pris; citron(L, C_, { cible: c.n, col: 0.7, paup: 0.42 + 0.3 * k }, T);
+  void pris; citron(L, C_, { cible: c.n, col: 0.7, paup: 0.42 + 0.06 * k }, T);
   if (c.p !== "s2p3") { sp(L, [0.44, 1.68, 0.05], [0.26, 0.24, 0.26], "#E8D2B0", "lisse", undefined, B); cy(L, [-0.42, 1.72, 0.0], [0.24, 0.3, 0.24], "#F6E4E6", "lisse", undefined, B, undefined, false); } sp(L, [0.3, 0.45, 0.1], [0.4, 0.3, 0.4], "#5E9A46", "mat", undefined, B);
 }
 
@@ -114,7 +114,7 @@ function regards(c: C): { cible: V3; paup: number; col: number; tourne: number }
   return { cible: n, paup: 0.3, col: p === "s12p1" ? -0.5 : 0.55, tourne: 1 };
 }
 /** Le yaourt, sur la main gauche du frigo (repère du frigo). */
-export const YAO: V3 = [-0.42, 1.42, 1.52];
+export const YAO: V3 = [-0.5, 1.16, 1.55];
 export function frigoReunion(c: C): Vivant {
   const { d, T, e, p, n } = c, o = bouche(d, T, "frigo"), base = { p: FRIGO2, ry: RF2, T, o, lum: 0.35 }, r = regards(c), F_ = flots(c);
   const cou: Humeur = { cible: r.cible, col: r.col, paup: r.paup };
@@ -170,6 +170,8 @@ export const LAMPE_I = (T: number): V3 => [0.42 + 0.16 * h(T, 2.6), 3.45, 0.62];
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), c = ctx(d, T), { e, p } = c, l = ou as Lieu; for (const v of vivants(d, T)) v.dessine(L);
   if (l === "cuisine" && (p === "s1p1" || p === "s1p2") && T > e.lache) { const u = T - e.lache, y = Math.max(0.05, 1.7 - 9 * u * u) + (u > 0.43 ? 0.22 * Math.abs(Math.sin((u - 0.43) * 9)) * Math.exp(-(u - 0.43) * 4) : 0); cuillere(L, tr(null, [0.42 - 0.18 * Math.min(u, 0.9), y, 1.0 + 0.4 * Math.min(u, 0.7)], [u < 0.7 ? u * 14 : 0, 0.7, 0])); }
+  // l'ardoise des visites tombe en place au début du plan (ailleurs, elle serait coupée par le bord du cadre)
+  if (l === "cuisine" && p === "s1p2") { const u = k01(T, e.c("s1p2") - 0.04, e.c("s1p2") + 0.14), y = ARDOISE[1] + 1.5 * (1 - u) * (1 - u) + 0.05 * sursaut(T, e.c("s1p2") + 0.14, 24, 0.1), r = 0.04 * sursaut(T, e.c("s1p2") + 0.14, 18, 0.14); bx(L, [ARDOISE[0], y, ARDOISE[2] - 0.01], [1.34, 1.0, 0.05], "#C88A4A", "bois", [0, 0, r], null, undefined, false); pq(L, [ARDOISE[0], y, ARDOISE[2] + 0.02], [1.22, 0.89], texArdoise(), { r: [0, 0, r], rug: 0.95 }); }
   if (l === "cuisine" && p === "s1p2") { const k = k01(T, e.baton, e.baton + 0.2), a = CRAIE(0), b = CRAIE(k); if (k > 0.02) tube(L, [a[0], a[1], ARDOISE[2] + 0.03], [b[0], b[1], ARDOISE[2] + 0.03], 0.035, "#FFFFFF", "lum", 0.9); if (T < e.baton + 0.5) cy(L, [b[0] + 0.02, b[1] + 0.06, b[2]], [0.06, 0.2, 0.06], "#FBF7EE", "mat", [0.5, 0, -0.4], null, undefined, false); }
   if (l === "rue") rue(L, c);
   if (l === "couloir" || l === "palier") { for (const v of couloir(L, c, l === "palier")) v.dessine(L); }

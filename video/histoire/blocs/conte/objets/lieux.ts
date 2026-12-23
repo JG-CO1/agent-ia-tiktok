@@ -2,7 +2,7 @@
 import { PI, alea, tr, type V3 } from "../fleurs/poses";
 import { arbre, bx, cadre, commode, cy, etagere, fenetre, liste, lit, maison, mur, nuance, pileLivres, porte, pq, radiateur, repere, sol, sp, suspension, tapis, tasse, touffes, tube, type ListeO } from "./outils";
 import { CHAISE, H_NUIT, LIT, MACHINE, NUIT, PORTE_Z, TABOURET, type Lieu } from "./histoire";
-import { texArdoise, texCadre, texHeure, texNote, texNuit, texPapier, texPetit } from "./toile";
+import { texCadre, texHeure, texNote, texNuit, texPapier, texPetit } from "./toile";
 
 const damier = (L: ListeO, x0: number, z0: number, nx: number, nz: number, a: number, c: string): void => { for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if ((i + j) % 2) bx(L, [x0 + (i + 0.5) * a, 0.006, z0 + (j + 0.5) * a], [a, 0.012, a], c, "carrelage", undefined, null, undefined, false); };
 /** Papier peint à motifs posé sur un mur droit (face +z). */
@@ -25,7 +25,7 @@ function cuisine(bac: boolean): ListeO {
   bx(L, [0.55, 3.3, -2.28], [1.3, 0.09, 0.4], "#8A5A34", "bois", undefined, null, undefined, false); for (let i = 0; i < 4; i++) cy(L, [0.1 + i * 0.3, 3.5 + 0.03 * (i % 2), -2.28], [0.22, 0.34, 0.22], ["#7CC4BA", "#F4EEDC", "#E8564A", "#E9B540"][i], "lisse", undefined, null, undefined, false);
   // la niche vide du frigo, et le placard à balais avec l'ardoise
   bx(L, [-1.0, 1.75, -2.4], [1.7, 3.4, 0.04], "#C08A28", "platre", undefined, null, undefined, false); bx(L, [-1.0, 0.02, -2.0], [1.6, 0.02, 0.9], "#9A5A3A", "carrelage", undefined, null, undefined, false);
-  bx(L, [-2.21, 1.9, -1.72], [1.4, 3.8, 1.45], "#3E8F86", "bois", undefined, null, undefined, "placard"); bx(L, [-2.21, 1.9, -0.98], [1.26, 3.6, 0.04], "#4CA398", "bois", undefined, null, undefined, false); sp(L, [-1.71, 1.25, -0.93], [0.12, 0.12, 0.12], "#F2C46A", "metal"); bx(L, [ARDOISE[0], ARDOISE[1], ARDOISE[2] - 0.01], [1.34, 1.0, 0.05], "#C88A4A", "bois", undefined, null, undefined, false); pq(L, [ARDOISE[0], ARDOISE[1], ARDOISE[2] + 0.02], [1.22, 0.89], texArdoise(), { rug: 0.95 });
+  bx(L, [-2.21, 1.9, -1.72], [1.4, 3.8, 1.45], "#3E8F86", "bois", undefined, null, undefined, "placard"); bx(L, [-2.21, 1.9, -0.98], [1.26, 3.6, 0.04], "#4CA398", "bois", undefined, null, undefined, false); sp(L, [-1.71, 1.25, -0.93], [0.12, 0.12, 0.12], "#F2C46A", "metal");
   suspension(L, [2.0, 4.0, 0.9], 5, "#E8564A", 0.4); suspension(L, [2.4, 3.7, -1.5], 5, "#E8564A", 0.6);
   if (bac) { mur(L, [5, 5.4], [-5, 5.4], 5, { c: "#E9B540", k: "platre", plinthe: "#F6EEDC", cadre: "#F6EEDC", ouv: [{ d: 3.0, l: 1.5, h: 3.3 }] }); bx(L, [1.2, 1.7, 7.2], [3.4, 3.8, 0.1], "#F2A85A", "lum", undefined, null, 0.5); cadre(L, [3.0, 2.5, 5.2], PI, [0.9, 1.1], texCadre(1), "#8A5A34"); suspension(L, [2.6, 3.6, 3.6], 5, "#E8564A", 0.8); }
   return L;

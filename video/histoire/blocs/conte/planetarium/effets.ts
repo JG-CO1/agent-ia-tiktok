@@ -2,7 +2,7 @@
 import { alea, borne, fen, k01, mel, tr, type V3 } from "../fleurs/poses";
 import { bx, cable, cy, liste, sp, tube, type ListeO } from "../atelier/dessin";
 import type { Donnees } from "../atelier/temps";
-import { LOGE, P_ALLUME, astre } from "./acteurs";
+import { LOGE, P_ALLUME, astre, lampeTel } from "./acteurs";
 import { DEUX, E, H, PETITE, PI, PLANCHE, RANGEE, RH, allume, ambiance, luxDeux, luxPetite, maree, plafond, pol, type Ambiance } from "./histoire";
 import { AMPOULES, COUL, caisse, culot, echafaudage, escabeau, etoile, travaux } from "./lieux";
 import { foule, points } from "./public";
@@ -94,8 +94,8 @@ export function lueurs(d: Donnees, T: number, cam: V3): Lueur[] {
   const l2 = luxDeux(d, T); if (l2 > 0.05) R.push({ p: [DEUX[0], DEUX[1], DEUX[2] + 0.14], t: 1.5, c: "#FFB83C", k: 0.5 * l2 * pres(DEUX), b: 0.6 });
   if (pl === "grille") { const l = luxGrille(d, T); if (l > 0.05) R.push({ p: GRILLE, t: 2.6, c: "#FFC865", k: 0.35 * l, b: 0.5 }); }
   const ap = APPL[amb]; if (ap > 0.05) for (let k = 2; k < 48; k += 4) { const p = pol(RH - 0.45, k * 7.5, 2.25); R.push({ p, t: 3.0, c: "#FFB870", k: 0.26 * ap * pres(p) }); }
-  if (avecPublic(d, T)) { const e = E(d); const loin = pl === "effet" || pl === "enBas" ? 1 : 0; points(d, T).forEach((q, i) => R.push({ p: [q.p[0], q.p[1] + 0.12, q.p[2]], t: 1.7 + 0.75 * loin, c: ["#D2E5FF", "#FFE7B8", "#BCD6FF"][i % 3], k: (0.55 + 0.6 * loin) * q.k * pres(q.p), b: 1 })); if (T > e.ecran && H.index(d, T) >= H.index(d, e.c("allume") + 0.01)) { const p: V3 = pointMaya(d, T); R.push({ p, t: 2.0, c: "#E4F0FF", k: 0.55 * k01(T, e.ecran, e.ecran + 0.15) * pres(p), b: 1 }); } }
+  if (avecPublic(d, T)) { const e = E(d); const loin = pl === "effet" || pl === "enBas" ? 1 : 0; points(d, T).forEach((q, i) => R.push({ p: [q.p[0], q.p[1] + 0.12, q.p[2]], t: 1.7 + 0.25 * loin, c: ["#D2E5FF", "#FFE7B8", "#BCD6FF"][i % 3], k: (0.55 + 0.45 * loin) * q.k * pres(q.p), b: 1 })); if (T > e.ecran && H.index(d, T) >= H.index(d, e.c("allume") + 0.01)) { const p: V3 = lampeTel(d, T); R.push({ p, t: 1.7, c: "#E4F0FF", k: 0.55 * k01(T, e.ecran, e.ecran + 0.15) * pres(p), b: 1 }); } }
   return R;
 }
-/** Où brille le téléphone de Maya. */
+/** D'où vient la lumière du téléphone de Maya (repère pour la lampe de `def.ts`, pas pour le halo). */
 export function pointMaya(d: Donnees, T: number): V3 { const e = E(d), k = k01(T, e.leve, e.leve + 0.4), p = P_ALLUME; return [p[0] + mel(0.0, -0.44, k), mel(1.35, 2.62, k), p[2] + mel(0.55, -0.3, k)]; }

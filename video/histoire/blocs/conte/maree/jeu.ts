@@ -72,7 +72,7 @@ function poissonDans(d: Donnees, T: number, C: Corps): Poisson | null {
   // cap d'un poisson vu de profil : ±PI/2 par rapport au corps
   const D = C.ry + PI / 2, Gd = C.ry - PI / 2;
   switch (pl) {
-    case "sonne": return P(mel(0.75, -0.3, k01(T, 0, 0.55)), mel(0.24, 0.42, k01(T, 0, 0.5)), Gd + 0.35, { reg: [0.5, -0.1], humeur: "ouf", bouche: 0.6 });
+    case "sonne": return P(mel(0.85, 0.34, k01(T, 0, 0.55)), mel(0.24, 0.4, k01(T, 0, 0.5)), Gd + 0.35, { reg: [0.5, -0.1], humeur: "ouf", bouche: 0.6 });
     case "doigt": return P(-0.1, 0.4, Gd + 0.3, { humeur: "ouf" });
     case "voulait": return P(-0.5 * Math.sin(u * 3.6), 0.46, C.ry - 0.7 * Math.sign(Math.cos(u * 3.6)), { humeur: "ouf", bouche: 0.4 });
     case "regle": return P(0.2 * n, 0.42, D);

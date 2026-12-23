@@ -100,10 +100,14 @@ const PEUR = (o: Partial<Face> = {}): Face => ({ ...F("grand", "inquiet", "trist
 // ------------------------------------------------------------------ Maya au pied de l'échelle
 const auPied = (T: number, tete: V3 = [0, -0.55, 0], g = 0): Pose => saisir(MAYA_SOL, RYC, EM, deb(MAYA_SOL, RYC, EM, T, g, { torse: -0.04, tete }), { g: surEchelle(1.42, 0.5, 0.06), d: surEchelle(1.62, -0.5, 0.06) }, 1);
 export const P_ALLUME: V3 = pol(6.9, 171), RY_ALLUME = -0.3, P_ECOUTE: V3 = pol(6.9, 158);
+const brasTel = (T: number, k: number): Mb => mixM([-1.05, -0.18, -1.35], [-2.92 + 0.03 * Math.sin(T * 1.9), 0.06, -0.14], k);
+const poseTel = (T: number, k: number, tete: V3): Pose => deb(P_ALLUME, RY_ALLUME, EM, T, 0, { tete, bd: brasTel(T, k), bg: [-0.15 - 0.2 * (1 - k), 0.12, -0.3] });
+/** Où brille vraiment la lampe du téléphone de Maya (même squelette que le dessin). */
+export function lampeTel(d: Donnees, T: number): V3 { const e = E(d), sq = squelette(P_ALLUME, RY_ALLUME, EM, poseTel(T, k01(T, e.leve, e.leve + 0.4), [0, 0, 0])); return pt(tr(sq.coudeD, [0, -0.72, 0.07]), [0, -0.2, -0.03]); }
 /** Maya, téléphone levé. `k` 0..1 : bras levé. */
 function mayaTel(d: Donnees, T: number, face: Face, tete: V3, k: number): ActeurM {
-  const e = E(d), on = k01(T, e.ecran, e.ecran + 0.14), bas: Mb = [-1.05, -0.18, -1.35], haut: Mb = [-2.92 + 0.03 * Math.sin(T * 1.9), 0.06, -0.14];
-  return maya(P_ALLUME, RY_ALLUME, deb(P_ALLUME, RY_ALLUME, EM, T, 0, { tete, bd: mixM(bas, haut, k), bg: [-0.15 - 0.2 * (1 - k), 0.12, -0.3] }), face, T, { plus: (L, sq) => { telephone(L, tr(sq.coudeD, [0, -0.72, 0.07], [0, k < 0.5 ? 0 : 0, 0]), on); reflets(L, sq, on * 0.9, T, "#FFFFFF", 2); } });
+  const e = E(d), on = k01(T, e.ecran, e.ecran + 0.14);
+  return maya(P_ALLUME, RY_ALLUME, poseTel(T, k, tete), face, T, { plus: (L, sq) => { telephone(L, tr(sq.coudeD, [0, -0.72, 0.07], [0, k < 0.5 ? 0 : 0, 0]), on); reflets(L, sq, on * 0.9, T, "#FFFFFF", 2); } });
 }
 
 // ------------------------------------------------------------------ Sur la planche, devant la porte

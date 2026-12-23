@@ -73,7 +73,7 @@ const rayonBras = (u: number, r: number) => r * (u < 0.8 ? mel(1.45, 0.62, lisse
 export const NB = 12, NA = 22; // anneau et longueur d'un bras
 export const SOMMETS = (NV + 1) * NU + 2 * (NA + 1) * NB;
 export function indices(): Uint32Array {
-  const I: number[] = [], bande = (o: number, nl: number, nc: number) => { for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) { const a = o + i * nc + j, b = o + i * nc + ((j + 1) % nc), c = a + nc, d = b + nc; I.push(a, c, b, b, c, d); } };
+  const I: number[] = [], bande = (o: number, nl: number, nc: number) => { for (let i = 0; i < nl; i++) for (let j = 0; j < nc; j++) { const a = o + i * nc + j, b = o + i * nc + ((j + 1) % nc), c = a + nc, d = b + nc; I.push(a, b, c, b, d, c); } }; // sens vérifié par le volume signé : la FACE (yeux, eau dense) regarde dehors
   bande(0, NV, NU); for (let k = 0; k < 2; k++) bande((NV + 1) * NU + k * (NA + 1) * NB, NA, NB);
   return Uint32Array.from(I);
 }

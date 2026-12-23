@@ -37,7 +37,7 @@ void main() {
   for (int i = 0; i < 3; i++) if (uClairs[i].w > 0.0) { vec3 o = uClairs[i].xyz - cameraPosition; float t = dot(o, V); float dd = length(o - V * t) / uClairs[i].w; float k = 1.0 - smoothstep(0.45, 1.25, dd); a = mix(a, 0.16, k); c = mix(c, c * 1.12, k); }
   // écume : dentelle, jamais une plaque blanche
   float br = f2(q * 4.2 + vec2(0.0, -uT * 0.35)) * 0.65 + 0.35 * crete(q * 7.5 + uT * 0.2), ec = smoothstep(0.52, 0.86, vSE.y * 0.95 + (br - 0.5) * 1.15 * step(0.02, vSE.y));
-  vec3 mousse = uEcume * (uAmb * 0.62 + uSolC * 0.4 * (0.35 + 0.65 * enroule)) * (0.72 + 0.34 * br); mousse = min(mousse, vec3(0.86, 0.9, 0.93));
+  vec3 mousse = uEcume * (uAmb * 0.84 + uSolC * 0.42 * (0.35 + 0.65 * enroule)) * (0.8 + 0.3 * br); mousse = min(mousse, vec3(0.92, 0.96, 0.98));
   ${corps ? /* glsl */ `// les deux remous : l'eau tourne, un creux sombre, un éclat ; ils s'ouvrent, se plissent, regardent
   if (uVus > 0.01 && dot(vN, vN) > 0.0 && vL.z > 0.0) for (int i = 0; i < 2; i++) {
     float sg = i == 0 ? 1.0 : -1.0; vec2 p = (vL.xy - vec2(uYeux.x * sg, uYeux.y)) / uYeux.z; if (uYeux2.z > 0.5 && i == 1) break;
@@ -76,7 +76,7 @@ export const MerVive: React.FC<{ C: Corps; T: number; lu: Eclairage; ordre?: num
     remplir(C, T, tab(o.g, "position"), tab(o.g, "aL"), tab(o.g, "aSE")); maj(o.g);
     const Y = C.yeux, r = OEIL.r * (Y?.taille ?? 1) * Math.min(1.1, C.l);
     for (const m of [o.dos, o.face]) {
-      eclairer(m, lu, T); const u = m.uniforms; u.uOpac.value = C.opac ?? 0.6; u.uVus.value = Y && m === o.face ? Y.vus ?? 1 : 0;
+      eclairer(m, lu, T); const u = m.uniforms; u.uOpac.value = C.opac ?? 0.7; u.uVus.value = Y && m === o.face ? Y.vus ?? 1 : 0;
       u.uYeux.value.set(Y?.seul ? 0 : (Y?.ec ?? OEIL.ec) * C.l, (Y?.s ?? OEIL.s) * C.h, r, 0); u.uYeux2.value.set(Y?.ouv ?? 1, Y?.tilt ?? 0, Y?.seul ? 1 : 0, 0); u.uReg.value.set(...(Y?.reg ?? [0, 0]));
       for (let i = 0; i < 3; i++) { const k = C.clairs?.[i]; u.uClairs.value[i].set(...(k ? k[0] : [0, 0, 0]), k ? k[1] : 0); }
     }

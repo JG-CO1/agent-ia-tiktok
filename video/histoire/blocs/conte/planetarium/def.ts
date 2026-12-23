@@ -18,7 +18,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (amb === "noir") {
     // noir bleuté : un contre-jour de lune, un filet de face ; puis la marée des téléphones éclaire tout d'en bas
     const m = maree(d, T), tel = pl === "enHaut" || PERCHE.includes(pl) || ["entendue", "morte"].includes(pl) ? 0 : k01(T, e.ecran, e.ecran + 0.15), clac = pl === "enHaut" ? k01(T, e.clac, e.clac + 0.4) : 1;
-    if (tel > 0) { const p = pointMaya(d, T); L.push({ p: [p[0] - 0.75, p[1] + 0.05, p[2] + 1.75], c: BLANC, i: 6.5 * tel, dd: 7 }); }
+    if (tel > 0) { const p = pointMaya(d, T); L.push({ p: [p[0] - 0.75, p[1] + 0.05, p[2] + 1.75], c: BLANC, i: 5 * tel, dd: 7 }); }
     if (m > 0 || pl === "gamin") { const on = k01(T, e.sien, e.sien + 0.15), g = GAMIN.p; L.push({ p: [g[0] - 0.55, 2.0, g[2] + 1.05], c: BLANC, i: 6 * on, dd: 6 }); }
     if (m > 0.02) { L.push({ p: [PN[0] + 1.7, HP - 0.9, PN[2] - 1.9], c: BLANC, i: 15 * m, dd: 9 }, { p: [PN[0] - 2.6, HP - 1.5, PN[2] - 1.4], c: "#BFD4FF", i: 12 * m, dd: 9 }, { p: pol(6.5, 200, 4.5), c: BLANC, i: (pl === "effet" || pl === "enBas" ? 17 : 44) * m, dd: 16 }, { p: pol(8, 40, 5), c: BLANC, i: (pl === "effet" || pl === "enBas" ? 17 : 44) * m, dd: 16 }); }
     if (PERCHE.includes(pl)) L.push({ p: [PN[0] + 2.6, HP + 2.7, PN[2] - 0.6], c: BLEU, i: 7, dd: 8 }, { p: [PN[0] - 1.6, HP + 2.6, PN[2] + 2.2], c: "#7FA0FF", i: 9, dd: 8 });

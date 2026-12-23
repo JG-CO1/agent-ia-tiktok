@@ -108,7 +108,7 @@ function voisin(): ListeO {
   bx(L, [2.2, 2.8, -Z - 0.1], [2.0, 2.3, 0.02], "#BFE0F2", "lum", undefined, null, 0.95, F); for (const x of [1.2, 2.2, 3.2]) bx(L, [x, 2.8, -Z], [0.09, 2.3, 0.12], "#FFF6E4", "bois", undefined, null, undefined, F); bx(L, [2.2, 2.9, -Z], [2.0, 0.09, 0.12], "#FFF6E4", "bois", undefined, null, undefined, F);
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [2.2 + s * (1.2 + i * 0.17), 2.7, -Z + 0.3 + 0.05 * (i % 2)], [0.2, 3.0, 0.1], i % 2 ? "#D88A3A" : "#E89A48", "tissu", undefined, null, undefined, F);
   // le panneau du voisin, fier de son parquet
-  affiche(L, [-0.9, 3.45, -Z + 0.17], 0, [2.2, 0.8], texEnseigne("ATTENTION|PARQUET NEUF", "#FFE27A", "#2A2018", 1024, 372), -0.03);
+  // (il l'avait posé par terre : le panneau « ATTENTION PARQUET NEUF » flotte au premier plan, voir effets.ts)
   cadre(L, [-3.1, 3.5, -Z + 0.17], 0, [0.8, 0.8], texNumero("⚓", "#EAF2F0", "#2E5A7A"), "#5A3A22"); suspension(L, [0.3, 4.1, 0.2], H, "#C8503A", 0.8, 0.12);
   radiateur(L, repere([-X + 0.32, 0, -1.2], PI / 2), 1.6, 1.0); bx(L, [-X + 0.42, 1.1, 1.3], [0.62, 2.2, 1.5], "#7A4A2A", "bois", undefined, null, undefined, "buffet"); bx(L, [-X + 0.42, 2.24, 1.3], [0.7, 0.1, 1.6], "#8A5A34", "bois", undefined, null, undefined, "buffet"); plante(L, [-X + 0.45, 2.28, 1.7], 0.9, 0, "#E8DCC4", 7); tasse(L, [-X + 0.5, 2.29, 0.95], "#D8303A");
   // ligne d'eau sur les murs
@@ -127,7 +127,7 @@ function boulangerie(): ListeO {
   // vitrine sur la rue
   bx(L, [X - 2.25, 2.5, -Z - 0.5], [3.4, 2.7, 0.05], "#CFE4EE", "lum", undefined, null, 0.8, F); for (let i = 0; i < 3; i++) bx(L, [X - 3.4 + i * 1.15, 1.9 + 0.3 * (i % 2), -Z - 0.4], [1.0, 1.5 + 0.6 * (i % 2), 0.06], ["#D98A78", "#7FAFC0", "#E8B45E"][i], "lum", undefined, null, 0.5, F); for (const x of [0.75, 2.25, 3.75]) bx(L, [X - x, 2.5, -Z], [0.1, 2.6, 0.16], "#7A4228", "bois", undefined, null, undefined, F);
   // enseigne, afficheur de tickets
-  bx(L, [-2.7, 4.42, -Z + 0.24], [4.4, 0.98, 0.14], "#7A2E22", "bois", undefined, null, undefined, F); pq(L, [-2.7, 4.42, -Z + 0.32], [4.2, 0.84], texEnseigne("AU PAIN SALÉ", "#8E3426", "#FFE9BC", 1120, 224), { rug: 0.7, lum: 0.12 });
+  bx(L, [-1.62, 4.36, -Z + 0.24], [2.7, 1.16, 0.14], "#7A2E22", "bois", undefined, null, undefined, F); pq(L, [-1.62, 4.36, -Z + 0.32], [2.54, 1.02], texEnseigne("AU PAIN|SALÉ", "#8E3426", "#FFE9BC", 1024, 412), { rug: 0.7, lum: 0.12 });
   // étagères à pain
   for (let k = 0; k < 3; k++) { bx(L, [-2.7, 1.75 + k * 0.78, -Z + 0.42], [4.2, 0.08, 0.6], "#8A5A34", "bois", undefined, null, undefined, "etagere"); for (let i = 0; i < 9; i++) { const x = -4.5 + i * 0.45; if (k === 1) cy(L, [x, 1.79 + k * 0.78 + 0.34, -Z + 0.42], [0.17, 0.78, 0.17], ["#D8963E", "#C88430"][i % 2], "beton", [0.16, 0, 0.1 * Math.sin(i)], null, undefined, F); else boule(L, [x, 1.79 + k * 0.78 + 0.13, -Z + 0.44], [0.42, 0.3, 0.42], ["#D8963E", "#B87430", "#E0A650"][(i + k) % 3], "beton"); } }
   // comptoir vitré

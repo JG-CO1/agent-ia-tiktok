@@ -8,7 +8,7 @@ import { SEAU, bouteilleA, coquilleA, gateauA, merA, poissonA, ressort, type Poi
 import { JETEE, YEAU, algue, boule, coquillage, flaque } from "./lieux";
 import { poissonsDesMurs } from "./flots";
 import { dedans, versMonde, yeuxDe, type Corps } from "./mer";
-import { texNumero, texRegle } from "./toile";
+import { texEnseigne, texNumero, texRegle } from "./toile";
 
 const N = false as const;
 export type Cam = { pos: V3; look: V3; fov: number };
@@ -123,6 +123,10 @@ function chezVoisin(L: ListeO, d: Donnees, T: number): void {
   for (const q of [-1, 1]) { const P = F([-0.75 + q * 0.3, 0.05, 2.75 + q * 0.12], 9.4 + q * 0.12, 0.1); bille(L, [0, 0, 0], [0.24, 0.14, 0.52], "#D8303A", "tissu", P); bille(L, [0, 0.08, 0.1], [0.25, 0.18, 0.3], "#E85A4A", "tissu", P); boule(L, [0, 0.19, 0.2], 0.09, "#F6F0E0", "laine", P); }
   const Ba = F([1.35, 0.1, 3.0], 6.1, 0.1); bx(L, [0, 0, 0], [0.34, 0.16, 0.74], "#F4EFE2", "papier", undefined, Ba, undefined, N); for (const q of [-1, 1]) bx(L, [0, 0.07, q * 0.44], [0.24, 0.14, 0.26], "#F4EFE2", "papier", [q * 0.5, 0, 0], Ba, undefined, N); bx(L, [0, 0.24, 0], [0.07, 0.42, 0.42], "#E6DEC8", "papier", [PI / 4, 0, 0], Ba, undefined, N); for (let i = 0; i < 3; i++) bx(L, [0.175, 0.04 - i * 0.04, 0], [0.012, 0.018, 0.5 - i * 0.08], "#8A8478", "papier", undefined, Ba, undefined, N);
   for (let i = 0; i < 2; i++) { const g = T * 0.55 + i * PI, px = -0.2 + 2.3 * Math.cos(g), pz = 2.0 + 1.5 * Math.sin(g); poisson(L, { p: [px, YEAU + 0.02 + 0.05 * Math.sin(T * 3 + i), pz], ry: Math.atan2(-Math.sin(g) * 2.3, Math.cos(g) * 1.5), rz: 0, e: 0.62, reg: [0, 0], humeur: "calme", bouche: 0 }, T, true, i ? "#F2C23A" : "#FF8A1E"); }
+  { // le panneau du voisin, fier de son parquet, flotte maintenant devant nous
+    const cri = H.seg(d, T) === "parquet", dv = k01(T, e.c(cri ? "parquet" : "baskets"), e.c(cri ? "parquet" : "baskets") + (cri ? 2.3 : 3.4)), Pn = tr(null, [(cri ? -1.12 : 0.42) + 0.06 * Math.sin(T * 0.8), YEAU + 0.18 + 0.03 * Math.sin(T * 1.9), (cri ? 4.7 : 5.45) - 0.55 * dv], [-0.45 + 0.06 * Math.sin(T * 1.5), cri ? -0.24 : 0.05, 0.07 * Math.sin(T * 1.2)]);
+    bx(L, [0, 0, 0], [0.92, 0.46, 0.05], "#E8B82A", "tole", undefined, Pn, undefined, N); pq(L, [0, 0, 0.03], [0.86, 0.4], texEnseigne("ATTENTION|PARQUET NEUF", "#FFE27A", "#2A2018", 1024, 476), { M: Pn, rug: 0.6 });
+  }
   const D = F([0.55, 0.12, 1.95], 8, 0.12); boule(L, [0, 0, 0], [0.36, 0.28, 0.46], "#FFD02A", "lisse", D); boule(L, [0, 0.24, 0.14], 0.26, "#FFD02A", "lisse", D); bx(L, [0, 0.22, 0.3], [0.12, 0.05, 0.1], "#F08A2A", "lisse", undefined, D, undefined, N); for (const q of [-1, 1]) boule(L, [q * 0.08, 0.28, 0.25], 0.045, "#1A0A06", "lisse", D);
 }
 /** La petite lance sa bouteille ; elle retombe et flotte. */
@@ -138,7 +142,7 @@ function grandeOuverture(L: ListeO, d: Donnees, T: number): void {
   if (pl === "poussee") { const f = T - e.fend; if (f > -0.05) { for (const s of [-1, 1]) gouttes(L, T, e.fend, [s * 0.4, 5.2 + solVille(0, 13), 12.2], { n: 70, v: 6.4, dir: [s * 0.9, 0.8, -0.35], e: 0.24, sol: solVille(0, 12), c: "#DDF6F6", duree: 0.5, g: s > 0 ? 500 : 700 }); for (let i = 0; i < 24; i++) { const k = (f * 1.2 + alea(i) * 0.5); if (k < 0 || k > 1) continue; const s = i % 2 ? 1 : -1; boule(L, [s * (0.3 + 3.2 * k), solVille(0, 12) + 0.3 + 1.2 * k * (1 - k) * 3, 12 - 0.8 * alea(i * 3)], 0.3 * (1 - 0.5 * k), "#E6F6F6", "lisse"); } } }
   if (o.w <= 0) return;
   // fond de la mer à nu : sable humide, coquillages, étoiles, algues, une ancre
-  const w = o.w; bx(L, [0, YMER - 0.5, ZMUR + 45], [2 * w + 3, 0.8, 100], "#D8B67E", "sans", undefined, null, undefined, N); for (let i = 0; i < 18; i++) bx(L, [0, YMER - 0.118, ZMUR - 2.2 + i * 5.6], [2.6, 0.06, 5.6], "#E8CC98", "sans", undefined, null, undefined, N);
+  const w = o.w; bx(L, [0, YMER - 0.5, ZMUR + 45], [2 * w + 3, 0.8, 100], "#D8B67E", "sans", undefined, null, undefined, N);
   for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, x = s * (1.8 + (w - 2.6) * alea(i * 3)), z = ZMUR + 1 + 42 * alea(i * 7); if (Math.abs(x) > w - 0.6) continue; if (i % 4 === 0) algue(L, [x, YMER - 0.08, z], 6, i, 0.7, "#2E7A4A"); else if (i % 4 === 1) for (let j = 0; j < 5; j++) bx(L, [x + Math.sin(j * 1.2566) * 0.18, YMER - 0.06, z + Math.cos(j * 1.2566) * 0.18], [0.15, 0.08, 0.36], "#F08A4A", "mat", [0, j * 1.2566, 0], null, undefined, N); else boule(L, [x, YMER - 0.04, z], [0.3 + 0.3 * alea(i), 0.2, 0.3], ["#F2E6D2", "#B8A890", "#E8A584"][i % 3], "mat"); }
   // embruns au pied des murs et à la crête
   for (let i = 0; i < 90; i++) { const s = i % 2 ? 1 : -1, k = (T * (0.8 + 0.5 * alea(i)) + alea(i * 3)) % 1, z = ZMUR + 1 + 40 * alea(i * 7) ** 1.4, haut = i % 3 === 0; boule(L, haut ? [s * (w - 3.4 - 1.2 * k), YMER - 0.7 + 26 * o.haut * 0.9 - 9 * k * k, z] : [s * (w - 0.9 - 1.0 * k), YMER + 0.1 + 2.2 * k * (1 - k), z], (haut ? 0.34 : 0.3) * (1 - 0.4 * k), "#E6F6F6", "lisse"); }

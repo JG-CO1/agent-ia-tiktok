@@ -36,6 +36,17 @@ function filsRue(L: ListeO, d: Donnees, T: number, nuit = false): void {
   const uj = T - depart(d, -1, 77); if (uj > 0) for (let i = 0; i < 4; i++) saute(L, JAUNE_RUE.slice(i * 20, i * 20 + 14), JAUNE, uj - 0.08 * i > 0 ? uj - 0.08 * i : 0, 40 + i, 0.1); else if (!(s === "raccroche" || s === "oublie")) fil(L, JAUNE_RUE, { r: 0.1, pas: 0.18 });
   else fil(L, JAUNE_RUE.slice(40), { r: 0.1, pas: 0.18 });
 }
+/** Fils qui traînent par terre, au premier plan : « Y'a des fils partout ». Ils sautent avec les autres. */
+const AU_SOL: Partial<Record<Plan, V3[][]>> = (() => {
+  const large = (z: number, g: number): V3[] => [-5.3, -3, -1, 1.1, 3.1, 5.3].map((x, i) => [x, 0.09, z + 0.42 * Math.sin(i * 1.7 + g)] as V3), long = (x: number, g: number): V3[] => [-14, -11.4, -9.2, -7, -4.8, -2].map((z, i) => [x + 0.34 * Math.sin(i * 1.9 + g), 0.09, z] as V3);
+  const A = [large(-9.7, 1), large(-8.4, 3), large(-7.3, 5)], B = [long(0.9, 1), long(-0.3, 4), long(-1.4, 2)], C = [large(2.9, 2), large(4.1, 5), large(5.3, 3)]; return { raccroche: A, oublie: A, nez: B, bonjour: B, bon: C, ensemble: C, trois: C, temps: C, calin: C };
+})();
+function filsSol(L: ListeO, d: Donnees, T: number): void {
+  (AU_SOL[seg(d, T)] ?? []).forEach((Q, i) => { const c = COULS[(i * 3 + 2) % 8], P = courbe(Q, 6), u = T - depart(d, Q[2][2], 90 + i); if (u <= 0) return fil(L, P, { r: 0.075, pas: 0.13, c });
+    // au premier plan, ils se cassent en petits ressorts qui rebondissent au ras du sol, bien plus bas que les visages
+    for (let j = 0; j < 3; j++) { const g = i * 3 + j, k = lisse(borne(u / 0.2)), q = P[Math.round((0.33 + 0.17 * j) * (P.length - 1))], w = 0.9 + 0.25 * alea(g * 3), y = 0.2 + 0.62 * Math.abs(Math.sin(PI * (u / w + 0.02))) * Math.exp(-u / 1.8), a = g * 1.3 + u * (0.7 + 0.4 * alea(g)), l = mel(1.5, 0.62, k), X = q[0] + (q[0] > 0 ? 0.3 : -0.3) * (1 - Math.exp(-u / 0.6)); helice(L, [[X - l * Math.cos(a), y, q[2] - l * 0.5 * Math.sin(a)], [X, y + 0.12 * Math.sin(u * 5 + g), q[2]], [X + l * Math.cos(a), y, q[2] + l * 0.5 * Math.sin(a)]], 4.5, mel(0.09, 0.17, k), 0.07, c, g + u * 3, 11); }
+  });
+}
 /** Du combiné de chaque habitant jusqu'aux fils d'en haut. */
 function filsGens(L: ListeO, d: Donnees, T: number): void {
   for (const a of acteurs(d, T)) { const t = TEL.get(a); if (!t || ["papa", "tonton", "bilal", "femme", "mari", "boulanger", "pote"].includes(a.id)) continue; const o = sortie(t.M), g = Number(a.id.replace(/\D/g, "") || 9), h: V3 = [a.p[0] + (a.p[0] > 0 ? 1.7 : -1.7), 4.7, a.p[2] - 0.5], P = courbe([o, [mel(o[0], a.p[0] + Math.sign(a.p[0] || 1) * 0.75, 0.7), 1.05 + 0.05 * Math.sin(T * 2 + g), a.p[2] + 0.25], h], 7), u = T - depart(d, a.p[2], g + 50); if (u > 0) saute(L, P, t.c, u, g + 50); else fil(L, P, { r: 0.06, pas: 0.095, c: t.c }); }
@@ -116,7 +127,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "gueule": case "aucun": { saisons(L, d, T); const a = telDe(d, T, "papa"), b = telDe(d, T, "tonton"); if (a && b) { const p = sortie(a.M), q = sortie(b.M), f = 0.03 * Math.sin(T * 1.6); fil(L, courbe([p, add(p, [0.05, -0.9, 0.3]), [-0.42, 0.42 + f, 1.4], [0, 0.72 + f, 2.34], [0.42, 0.42 + f, 1.4], add(q, [-0.05, -0.9, 0.3]), q], 9), { r: 0.055, pas: 0.082 }); } return L; }
   }
   if (ou.startsWith("rue")) {
-    const nuit = ou === "rue-nuit"; filsRue(L, d, T, nuit); filsGens(L, d, T);
+    const nuit = ou === "rue-nuit"; filsRue(L, d, T, nuit); filsSol(L, d, T); filsGens(L, d, T);
     if (s === "allo") { const v = lisse(borne((T - e.file + 0.1) / (e.c.coupe - e.file + 0.1))); for (let i = 0; i < 9; i++) { const j = Math.floor(borne(v * 1.02 - i * 0.012) * (JAUNE_RUE.length - 1) * 1), p = JAUNE_RUE[j], r = 0.34 - 0.03 * i; sp(L, p, [r, r, r], "#FFF0B0", "lum", undefined, null, 1.7); if (i < 3) halo(L, p, 2.4 - 0.5 * i, cam, 0.7); } if (cam.pos[1] > -20) neige(L, T, { c: [cam.pos[0], cam.pos[1], cam.pos[2] - 6], s: [9, 7, 9] }, 70, 0.7); oeil(L, T); }
     if (s === "nez" || s === "bonjour") { const a = telDe(d, T, "boulanger"), b = telDe(d, T, "pote"); if (a && b && s === "nez") { const p = sortie(a.M), q = sortie(b.M); fil(L, courbe([p, [3.0, 0.9, -9.2], [2.75, 0.32 + 0.04 * Math.sin(T * 3), -7.9], [2.9, 0.8, -7.0], q], 9), { r: 0.06, pas: 0.09, c: "#37B45A" }); souvenir(L, d, T, cam); } if (s === "nez") for (let i = 0; i < 4; i++) { const w = (T - e.nez) / 0.4; if (w > 0 && w < 1) bx(L, [CAISSE_P[0], 1.65 + 0.3 * w, CAISSE_P[2] + (i - 1.5) * 0.22 * (1 + w)], [0.05, 0.24 * (1 - w), 0.05], "#FFF2C0", "sans", [0.4 * (i - 1.5), 0, 0], null, undefined, false); } }
     if (s === "raccroche" || s === "oublie") { const a = telDe(d, T, "mari"), b = telDe(d, T, "femme"); if (a && b) { const p = sortie(a.M), q = sortie(b.M), f = 0.03 * Math.sin(T * 2.2); fil(L, courbe([p, [1.3, 0.75, -11.5], [0.6, 0.22 + f, -11.1], [-0.8, 0.2 + f, -11.1], [-1.45, 0.8, -11.6], q], 9), { r: 0.058, pas: 0.085, c: "#E8413A" }); } }
@@ -126,7 +137,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       const c = chienA(T, e.c.pieds), h: V3 = [CHIEN_P[0], 0.75, CHIEN_P[2]]; helice(L, [[h[0], 0.45, h[2]], [h[0], 1.25, h[2]]], 3 + Math.min(4, u * 1.2), 0.17, 0.09, "#24B8B0", -(T - e.c.pieds) * 3.6, 12); fil(L, [[h[0], 0.8, h[2]], [c.p[0], 0.85, c.p[2]]], { r: 0.06, pas: 0.09, c: "#24B8B0" }); fil(L, courbe([[h[0], 1.2, h[2]], [-3.4, 3.2, h[2] - 0.4], [-5.4, 4.4, h[2] - 0.8]], 6), { r: 0.06, pas: 0.09, c: "#24B8B0" });
     }
     if (["bon", "ensemble", "trois"].includes(s)) {
-      const f = 0.03 * Math.sin(T * 1.9); for (const [id, c] of [["papa", 1], ["tonton", -1]] as Array<[string, number]>) { const t = telDe(d, T, id), h = P(id); if (!t || !h) continue; const saut = T - e.trois - 0.42; let A: V3[]; if (s === "bon" && id === "papa") { A = filBarbe(h.tete, t.M); fil(L, A, { r: 0.05, pas: 0.068 }); A = [A[A.length - 1]]; } else A = [sortie(t.M)]; const o = A[0], Q = courbe(c > 0 ? [o, add(o, [0.3, -0.75, 0.2]), [1.9, 0.15 + f, 0.9], [2.7, 0.12, -0.2], [4.4, 0.6, -0.3], [5.4, 2.4, -0.2]] : [o, add(o, [-0.3, -0.75, 0.2]), [-1.9, 0.15 + f, 0.9], [-2.6, 0.12, -1.2], [-1.2, 0.12, -3.0], [-3.75, 1.6, -4.8], [-3.75, 4.8, -9.4]], 8); if (saut > 0) saute(L, Q, JAUNE, saut, 60 + c, 0.09); else fil(L, Q, { r: 0.065, pas: 0.095 }); }
+      const f = 0.03 * Math.sin(T * 1.9); for (const [id, c] of [["papa", 1], ["tonton", -1]] as Array<[string, number]>) { const t = telDe(d, T, id), h = P(id); if (!t || !h) continue; const saut = T - e.trois - 0.42; let A: V3[]; if (s === "bon" && id === "papa") { A = filBarbe(h.tete, t.M); fil(L, A, { r: 0.05, pas: 0.068 }); A = [A[A.length - 1]]; } else A = [sortie(t.M)]; const o = A[0], Q = courbe(c > 0 ? [o, add(o, [0.3, -0.75, 0.2]), [1.9, 0.15 + f, 0.9], [2.7, 0.12, -0.2], [4.4, 0.6, -0.3], [5.4, 2.4, -0.2]] : [o, add(o, [-0.3, -0.75, 0.2]), [-1.9, 0.15 + f, 0.9], [-2.6, 0.12, -1.2], [-1.2, 0.12, -3.0], [-3.75, 1.6, -4.8], [-3.75, 4.8, -9.4]], 8); if (saut > 0) saute(L, Q.slice(Math.floor(Q.length * 0.5)), JAUNE, saut, 60 + c, 0.09); // il s'envole sur le côté, jamais devant un visage
+      else fil(L, Q, { r: 0.065, pas: 0.095 }); }
     }
     if (T > e.trois && ["trois", "temps", "calin"].includes(s)) {
       // la vague : un souffle d'air, puis des éclats de couleur qui retombent au ralenti
