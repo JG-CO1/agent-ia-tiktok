@@ -24,6 +24,7 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 17 | Longue Serena Williams (9 min 33) | voix, 37 faits vérifiés, outils de tennis 3D et régie faits, décors à faire | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
 | 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | textes et direction écrits | voix : quota ElevenLabs |
+| test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor en cours | rendu entre deux lots, après la longue Ali |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | à faire | voix : quota ElevenLabs |
 
 **Voix ElevenLabs** : toutes les voix sont enregistrées jusqu'au lot 44 et à la longue Serena. Le quota du mois est presque vide ; recharge le 14 janvier 2027. Rien ne sera fait avec une voix locale.

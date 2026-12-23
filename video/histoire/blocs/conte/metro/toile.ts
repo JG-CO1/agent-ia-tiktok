@@ -26,12 +26,12 @@ export const texCarreaux = (k: number, rep: [number, number], g = 0): THREE.Canv
     for (let i = 0; i < 9; i++) { const x = al(g + i * 3) * 700, w = 18 + 50 * al(i * 5 + g); const G = c.createLinearGradient(0, 0, 0, 500); G.addColorStop(0, gris("#6A5230", k, 0.3)); G.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = G; c.fillRect(x, 0, w, 520 * (0.4 + 0.6 * al(i * 9 + g))); }
   }, rep);
 /** Le flanc de la rame lancée à toute vitesse : bandes horizontales, fenêtres étirées en rubans de lumière. */
-export const texFile = (): THREE.CanvasTexture =>
-  texture("metro-file", 1024, 512, (c) => {
+export const texFile = (ph = 0): THREE.CanvasTexture =>
+  texture(`metro-file|${ph % 7}`, 1024, 512, (c) => {
     const b: Array<[number, number, string]> = [[0, 34, "#2A6E6C"], [34, 96, "#F1E9D6"], [96, 116, "#8A7A60"], [116, 300, "#FFE3A8"], [300, 322, "#8A7A60"], [322, 372, "#EFE6D2"], [372, 392, "#E8654C"], [392, 512, "#1C7F7D"]];
     for (const [a, z, k] of b) { c.fillStyle = k; c.fillRect(0, a, 1024, z - a); }
-    for (let i = 0; i < 260; i++) { const y = al(i) * 512, l = 160 + 640 * al(i * 3), x = al(i * 5) * 1024, f = y > 116 && y < 300; c.fillStyle = al(i * 7) > 0.5 ? `rgba(255,${f ? 246 : 255},${f ? 214 : 255},${f ? 0.4 : 0.16})` : `rgba(${f ? "120,60,20" : "10,20,30"},${f ? 0.16 : 0.13})`; for (const d of [0, -1024]) c.fillRect(x + d, y, l, 1 + 7 * al(i * 11)); }
-    for (let i = 0; i < 7; i++) { const x = 60 + i * 150, G = c.createLinearGradient(x, 0, x + 120, 0); G.addColorStop(0, "rgba(60,30,30,0)"); G.addColorStop(0.5, `rgba(${[90, 40, 60, 110][i % 4]},${[50, 70, 40, 60][i % 4]},60,0.5)`); G.addColorStop(1, "rgba(60,30,30,0)"); c.fillStyle = G; c.fillRect(x, 170 + 20 * (i % 3), 120, 130 - 20 * (i % 3)); }
+    for (let i = 0; i < 260; i++) { const y = al(i) * 512, l = 160 + 640 * al(i * 3), x = (al(i * 5) * 1024 + (ph % 7) * 330) % 1024, f = y > 116 && y < 300; c.fillStyle = al(i * 7) > 0.5 ? `rgba(255,${f ? 246 : 255},${f ? 214 : 255},${f ? 0.4 : 0.16})` : `rgba(${f ? "120,60,20" : "10,20,30"},${f ? 0.16 : 0.13})`; for (const d of [0, -1024]) c.fillRect(x + d, y, l, 1 + 7 * al(i * 11)); }
+    for (let i = 0; i < 7; i++) { const x = (60 + i * 150 + (ph % 7) * 330) % 1024, G = c.createLinearGradient(x, 0, x + 120, 0); G.addColorStop(0, "rgba(60,30,30,0)"); G.addColorStop(0.5, `rgba(${[90, 40, 60, 110][i % 4]},${[50, 70, 40, 60][i % 4]},60,0.5)`); G.addColorStop(1, "rgba(60,30,30,0)"); c.fillStyle = G; c.fillRect(x, 170 + 20 * (i % 3), 120, 130 - 20 * (i % 3)); }
   }, [1, 1]);
 /** Ruban de lumière (additif), fondu aux deux bouts. */
 export const texRuban = (rvb = "255,214,150"): THREE.CanvasTexture =>

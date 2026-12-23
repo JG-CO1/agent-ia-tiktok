@@ -39,7 +39,7 @@ function galerie(L: ListeO): void {
   }
 }
 /** Vitrine à roulettes, posée en (x, 0, z), face vers +z ; `roule` = distance parcourue, `dx` = la coupe qui se pousse sur le côté, `verre` = opacité des vitres (0 = plus de vitre). Renvoie la base de la coupe. */
-export const VIT = { l: 1.5, base: 1.02, h: 1.62 };
+export const VIT = { l: 1.9, base: 1.02, h: 2.05 };
 export function vitrine(L: ListeO, p: V3, ry: number, o: { roule?: number; dx?: number; vitre?: Array<"avant" | "arriere" | "gauche" | "droite">; e?: number; nue?: boolean; tremble?: number } = {}): M4 {
   const M = tr(null, p, [0, ry, o.tremble ?? 0]), { l, base, h } = VIT, B = (q: V3, s: V3, c: string, k: Parameters<typeof bx>[4], nom?: string | false, lum?: number) => bx(L, q, s, c, k, undefined, M, lum, nom ?? N);
   B([0, 0.6, 0], [l + 0.06, 0.76, l + 0.06], "#4A2A20", "bois", "vitrine"); B([0, 0.25, 0], [l + 0.16, 0.08, l + 0.16], "#C8963E", "metal"); B([0, base - 0.02, 0], [l + 0.16, 0.08, l + 0.16], "#C8963E", "metal"); B([0, base + 0.05, 0], [l - 0.2, 0.1, l - 0.2], "#8A2040", "tissu");

@@ -18,6 +18,11 @@ export const texRegle = (): THREE.CanvasTexture => texture("lits-regle", 900, Ma
   c.strokeStyle = "#D8261E"; c.lineWidth = 34; c.beginPath(); c.arc(X, Y, 205, 0, 7); c.stroke(); c.beginPath(); c.moveTo(X - 145, Y + 145); c.lineTo(X + 145, Y - 145); c.stroke();
   ecrire(c, "TE COUCHE JAMAIS", w / 2, 786, w * 0.84, 100, "#23264A"); ecrire(c, "FÂCHÉ", w / 2, 906, w * 0.8, 140, "#D8261E");
 });
+/** Petite enseigne de bois peinte à la main : une à quatre mots. `ratio` = hauteur / largeur. */
+export const texEnseigne = (mots: string[], fond: string, encre: string, ratio: number): THREE.CanvasTexture => texture(`lits-ens|${mots.join("|")}|${fond}`, 640, Math.round(640 * ratio), (c) => {
+  const w = 640, h = Math.round(640 * ratio); c.fillStyle = fond; c.fillRect(0, 0, w, h); user(c, w, h, mots.join("").length * 5, 0.5); c.strokeStyle = encre; c.lineWidth = 12; rr(c, 14, 14, w - 28, h - 28, 26); c.stroke();
+  const dy = (h - 44) / mots.length; mots.forEach((m, i) => ecrire(c, m, w / 2, 22 + dy * (i + 0.5), w * 0.86, dy * 0.86, encre));
+});
 export const RATIO_TEL = 1.9;
 export const texTel = (): THREE.CanvasTexture => texture("lits-tel", 420, 798, (c) => {
   const g = c.createLinearGradient(0, 0, 0, 798); g.addColorStop(0, "#1B4B8C"); g.addColorStop(1, "#0F1F4A"); c.fillStyle = g; c.fillRect(0, 0, 420, 798);

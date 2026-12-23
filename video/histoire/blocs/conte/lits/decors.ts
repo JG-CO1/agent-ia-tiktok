@@ -7,7 +7,7 @@ import { bx, cy, liste, pq, sp, tube, type Fam, type ListeO } from "../atelier/d
 import { texHalo, texHaloChaud, texPanneau } from "../atelier/toile";
 import { PI, alea, borne, lisse, mel, pt, tr, type M4, type V3 } from "../fleurs/poses";
 import { LUNE, PLACE_I, PLACE_N } from "./histoire";
-import { RATIO_REGLE, texFusee, texRegle, texToise } from "./toile";
+import { RATIO_REGLE, texEnseigne, texFusee, texRegle, texToise } from "./toile";
 
 const F = false as const;
 export const PAS = 24; // écart entre deux rues
@@ -75,9 +75,16 @@ export function panneauRegle(L: ListeO, a: number, b: number): void {
   bx(L, [0, 2.0, 0], [l + 0.18, h + 0.18, 0.14], "#6A4A30", "bois", undefined, M, undefined, "panneau"); pq(L, [0, 2.0, 0.08], [l, h], texRegle(), { M, brut: 1.0 }); bx(L, [0, 2.0 + h / 2 + 0.2, 0], [l + 0.4, 0.28, 0.5], NG, "neige", [0, 0, 0.02], M, undefined, F);
   for (const s of [-1, 1]) { bx(L, [s * 1.05, 2.0 + h / 2 + 0.5, 0.5], [0.1, 0.1, 1.0], "#2E3440", "metal", undefined, M, undefined, F); bx(L, [s * 1.05, 2.0 + h / 2 + 0.44, 1.0], [0.34, 0.12, 0.26], "#FFE6B0", "lum", undefined, M, 1.5, F); }
 }
+/** Petite enseigne : planche, bord, texte sur la face avant (+z du repère `M`). */
+export function enseigne(L: ListeO, M: M4, mots: string[], l: number, h: number, fond: string, encre: string, bois = "#6A4A30"): void { bx(L, [0, 0, -0.04], [l + 0.12, h + 0.12, 0.08], bois, "bois", undefined, M, undefined, F); pq(L, [0, 0, 0.012], [l, h], texEnseigne(mots, fond, encre, h / l), { M, brut: 0.92 }); }
+/** Vrais nuages au-dessus de la ville : amas de boules, crêtes argentées par la lune, ventres bleus. */
+function cumulus(L: ListeO): void {
+  for (let i = 0; i < 17; i++) { const g = 900 + i * 17, x = -104 + (208 * (i + 0.7 * alea(g))) / 17, z = -84 - 52 * alea(g * 3), y = 39 + 19 * alea(g * 5), n = 6 + Math.floor(5 * alea(g * 7)), e = 5 + 4.5 * alea(g * 11);
+    for (let j = 0; j < n; j++) { const u = (j + 0.5) / n - 0.5, h = 1 - 2.6 * u * u, r = e * (0.75 + 0.5 * alea(g + j * 3)) * (0.55 + 0.6 * h); const p: V3 = [x + u * e * 4.4, y + r * 0.22 + 1.5 * alea(g + j * 5), z + 3 * alea(g + j * 7)]; sp(L, p, [r * 1.5, r * 0.95, r * 1.2], "#5E74C4", "sans"); sp(L, [p[0], p[1] + r * 0.2, p[2] - 0.8], [r * 1.42, r * 0.84, r * 1.14], "#DCE6FF", "sans"); } }
+}
 export type AmbV = "nuit" | "or" | "eteinte";
 export function ville(amb: AmbV): ListeO {
-  const L = liste(); sols(L); clocher(L); for (const q of MAISONS) maisonV(L, q);
+  const L = liste(); sols(L); clocher(L); if (amb !== "eteinte") cumulus(L); for (const q of MAISONS) maisonV(L, q);
   if (amb !== "eteinte") for (const v of vitres()) vitre(L, v, amb === "or" ? 0.75 + 0.5 * alea(v.g * 3) : alea(v.g) > 0.56 ? 0.45 + 0.6 * alea(v.g * 3) : 0);
   for (const p of LAMPES_RUE) { const s = Math.sign(p[0] - PAS * Math.round(p[0] / PAS)); lampadaire(L, p, -s * (PI / 2), 0.9, 5.2); L.p.push({ m: tr(null, [p[0] - s * 1.0, 0.06, p[2]], [-PI / 2, 0, 0], [9, 9, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: 0.55, brut: 1 }); sp(L, [p[0], 5.35, p[2]], [0.5, 0.22, 0.5], NG, "neige"); }
   return L;
@@ -105,6 +112,7 @@ export function chambre(amb: AmbC): ListeO {
   for (let i = 0; i < 16; i++) { const a = alea(i * 3), b = alea(i * 7); if (i % 2) B([-3.53, 2.6 + 2.2 * a, -3.2 + 5.5 * b], [0.03, 0.14, 0.14], "#D8F2A0", "mat", [PI / 4, 0, 0]); else B([-3.3 + 6.6 * b, 5.38, -3.2 + 5 * a], [0.14, 0.03, 0.14], "#D8F2A0", "mat", [0, PI / 4, 0]); }
   B([-3.36, 2.15, 0.4], [0.5, 0.08, 2.6], "#B87A44", "bois", undefined, "etagere"); for (let i = 0; i < 9; i++) B([-3.36, 2.38 + 0.03 * (i % 3), -0.7 + i * 0.13], [0.34, 0.42 + 0.06 * (i % 3), 0.11], ["#C8573E", "#E8B84A", "#3E7C8C", "#6E9A6A", "#8A5AA0"][i % 5], "papier");
   { const M = tr(null, [-3.32, 2.2, 1.15], [0, 0.4, 0]); cy(L, [0, 0.42, 0], [0.26, 0.6, 0.26], "#F4F0E6", "lisse", undefined, M, undefined, F); sp(L, [0, 0.76, 0], [0.26, 0.42, 0.26], "#FF5A3C", "lisse", undefined, M); for (const s of [-1, 1]) B([s * 0.17, 0.2, 0], [0.12, 0.26, 0.05], "#FF5A3C", "lisse", undefined, F, M); }
+  enseigne(L, tr(null, [-2.72, 3.2, MUR_Z + 0.2], [0, 0, -0.035]), ["BASE DES", "FRÈRES"], 1.35, 0.72, "#FFE9A8", "#27357A");
   // mobile de planètes, tapis, jouets
   { const C: V3 = [-2.2, 4.4, 0.6]; tube(L, [C[0], 5.38, C[2]], C, 0.03, "#8A8A92"); for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4, p: V3 = [C[0] + 0.62 * Math.cos(a), 3.75 - 0.18 * (i % 2), C[2] + 0.62 * Math.sin(a)]; tube(L, C, [p[0], C[1] - 0.05, p[2]], 0.03, "#B8863A"); tube(L, [p[0], C[1] - 0.05, p[2]], p, 0.02, "#C8C8D0"); sp(L, p, [0.34 - 0.04 * i, 0.34 - 0.04 * i, 0.34 - 0.04 * i], ["#E8A03A", "#5AA0D8", "#D8604A", "#9AD0A0"][i], "mat"); } }
   B([0, 0.02, 1.7], [3.4, 0.05, 2.0], "#D8604A", "laine"); B([0, 0.032, 1.7], [2.9, 0.05, 1.5], "#F4E2C0", "laine"); B([0, 0.044, 1.7], [2.3, 0.05, 0.9], "#3E7C8C", "laine");

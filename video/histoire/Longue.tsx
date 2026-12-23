@@ -21,7 +21,7 @@ import { preparer as preparerMessi } from "./blocs/conte/messi/mise";
 import { PLANS as PLANS_RONALDO } from "./blocs/conte/ronaldo/plans";
 import { lieuDe as lieuDeRonaldo } from "./blocs/conte/ronaldo/lieux";
 import { preparer as preparerRonaldo } from "./blocs/conte/ronaldo/mise";
-import { construirePhrases, joindre, type Phrase } from "./soustitres-longue";
+import { construireGroupes, construirePhrases, joindre, type Phrase } from "./soustitres-longue";
 import { ContexteCinema, PostCinema, type ReglageCine } from "./blocs/cinema";
 import { MONDES_LONGS } from "./blocs/conte/atelier/mondes-longs";
 
@@ -31,7 +31,7 @@ ensureFonts();
  * Format « longue » : vidéo YouTube 16:9 (1920×1080) — un film d'animation 3D en blocs, narration continue, sous-titres de 1 à 2 lignes calés sur les mots.
  * La mise en scène vit dans video/histoire/blocs/conte/longue/ (un dossier par lieu ; contrat dans contrat.ts).
  */
-export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string>; /** titre plein écran après l'ouverture à froid : [nom, sous-titre] */ carton_titre?: string[] };
+export type LongueSpec = Omit<RecitBlocs, "scenes"> & { scenes: Array<{ texte: string; titre?: string }>; prononciation?: Record<string, string>; /** titre plein écran après l'ouverture à froid : [nom, sous-titre] */ carton_titre?: string[]; /** « mots » : un ou deux mots à la fois, très gros (depuis Marie Curie) ; sinon phrases de 1 ou 2 lignes */ sous_titres?: "mots" | "phrases" };
 export type MiniatureLongue = { t: number; cam?: Cam; brouillard?: [string, number, number]; vignette?: number; ciel?: string };
 export type LongueProps = { spec: LongueSpec; minutage: Minutage; miniature?: MiniatureLongue; /** définition réduite des planches de contrôle */ dpr?: number };
 
@@ -91,6 +91,20 @@ const SousTitre: React.FC<{ p: Phrase; t: number; frame: number; fps: number }> 
   );
 };
 
+/** Sous-titre « mots » : un ou deux mots, capitales, blanc à contour noir épais, mot clé en jaune ; il surgit en trois images, comme dans les Shorts. */
+const SousTitreMots: React.FC<{ p: Phrase; t: number; frame: number; fps: number }> = ({ p, frame, fps }) => {
+  const age = Math.max(0, frame - Math.round(p.debut * fps));
+  const pop = age < 3 ? 0.86 + 0.14 * Math.min(1, (age + 1) / 3) + (age === 2 ? 0.03 : 0) : 1;
+  const mots = p.lignes[0];
+  return (
+    <div style={{ position: "absolute", left: 120, right: 120, bottom: 78, display: "flex", justifyContent: "center" }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 112, lineHeight: 1.1, whiteSpace: "nowrap", letterSpacing: -0.5, color: mots.some((m) => m.cle) ? JAUNE : "#FFFFFF", WebkitTextStroke: "17px #000", paintOrder: "stroke fill", transform: `scale(${pop})` }}>
+        {joindre(mots).replace(/[.,;:]+$/, "").toLocaleUpperCase("fr-FR")}
+      </div>
+    </div>
+  );
+};
+
 /** Plaque de chapitre « RÈGLE N° X » (en haut à gauche, quelques secondes au début de chaque règle). */
 const Plaque: React.FC<{ titre: string; age: number }> = ({ titre, age }) => {
   const m = /^Règle n°(\d+)\s*:\s*(.+)$/i.exec(titre);
@@ -135,7 +149,8 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature, dpr }
   const ens = long ? long : mes === "sportif" ? ENSEMBLES.sportif : mes === "lebron" ? ENSEMBLES.lebron : mes === "messi" ? ENSEMBLES.messi : mes === "ronaldo" ? ENSEMBLES.ronaldo : ENSEMBLES.longue;
   const plans = useMemo(() => decouper(spec, minutage, ens.PLANS), [spec, minutage, ens]);
   const data = useMemo(() => ens.preparer(spec, minutage), [spec, minutage, ens]);
-  const phrases = useMemo(() => construirePhrases(minutage.mots, spec.mots_jaunes), [minutage, spec.mots_jaunes]);
+  const parMots = spec.sous_titres === "mots";
+  const phrases = useMemo(() => (parMots ? construireGroupes(minutage.mots, spec.mots_jaunes) : construirePhrases(minutage.mots, spec.mots_jaunes)), [minutage, spec.mots_jaunes, parMots]);
 
   const plan = planCourant(plans, t);
   const d = Math.max(0.2, plan.fin - plan.debut);
@@ -180,7 +195,7 @@ export const Longue: React.FC<LongueProps> = ({ spec, minutage, miniature, dpr }
 
       {!miniature && spec.carton_titre && plan.def.scene === 0 && <CartonTitre lignes={spec.carton_titre} minutage={minutage} t={t} />}
       {!miniature && plan.def.scene > 0 && sc && <Plaque titre={spec.scenes[plan.def.scene].titre ?? ""} age={ageScene} />}
-      {!miniature && phrase && !(etat.fx?.noir && etat.fx.noir > 0.85) && <SousTitre p={phrase} t={t} frame={frame} fps={fps} />}
+      {!miniature && phrase && !(etat.fx?.noir && etat.fx.noir > 0.85) && (parMots ? <SousTitreMots p={phrase} t={t} frame={frame} fps={fps} /> : <SousTitre p={phrase} t={t} frame={frame} fps={fps} />)}
     </AbsoluteFill>
   );
 };

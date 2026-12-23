@@ -86,7 +86,7 @@ SCENES = [
 ]
 
 R = {
- "mise_en_scene": "leonard", "rendu": "cinema", "episode": "vie-leonard", "id": "vie-leonard", "format": "longue",
+ "mise_en_scene": "leonard", "rendu": "cinema", "sous_titres": "mots", "episode": "vie-leonard", "id": "vie-leonard", "format": "longue",
  "titre": "La Joconde, il l'a jamais rendue 🎨 Léonard de Vinci, sa vie racontée en blocs",
  "carton_titre": ["LÉONARD DE VINCI", "sa vie, racontée en blocs"],
  "cloture": "", "contenu_ia": True, "fabrication": "locale", "duree_min": 0, "queue": 12.0, "ralentir": 0.97, "decalage_mots": -0.13,

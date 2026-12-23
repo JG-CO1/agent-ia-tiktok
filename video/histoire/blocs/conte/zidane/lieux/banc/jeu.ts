@@ -4,7 +4,7 @@ import { COPAINS, ECH, EQ, GENS, R, ZZ, ballon, barbe3, coupe, eponge, frappe, j
 import { ballonFilet, type Choc } from "../stade98/stade";
 import { H, K, deb, fin } from "./coupe";
 import { BUREAU, CANAPE, GRADIN, HBUR, PLACES, PULTE, PUPITRE, SOULIERS } from "./decor";
-import { B, BANC, F, HB, PI, RB, acteur, alea, assisA, avecPlus, borne, bx, cligne, cy, debout, fen, jambeVers, joie, k01, lisse, loc, m3, mainDe, mainOuverte, mel, mixP, plante, pt, regarde, sp, squelette, suit, tient, tourne, tr, trajet, tube, va, vers, type ActeurM, type Face, type ListeO, type Pose, type Style, type V3 } from "./outils";
+import { B, BANC, F, HB, PI, RB, acteur, alea, assisA, avecPlus, borne, brasVers, bx, cligne, cy, debout, fen, jambeVers, joie, k01, lisse, loc, m3, mainDe, mainOuverte, mel, mixP, plante, pt, regarde, sp, squelette, suit, tient, tourne, tr, trajet, tube, va, vers, type ActeurM, type Face, type ListeO, type Pose, type Style, type V3 } from "./outils";
 
 export const E = ECH.adulte, EK = ECH.enfant;
 export const RB2 = 0.87; // le ballon du quartier, un peu plus petit
@@ -81,7 +81,7 @@ function adieux(d: Donnees, T: number, s: string): Jeu {
     return { A: [z, ...[1, 2].map((i) => tient(T, `eq${i}`, tenueDe(EQ.madrid, i * 5), doux(T, i), [8.2 + (i === 1 ? 3.0 : -2.8), 0, -27 - i], 0, { figurant: true, bg: [-1.3, -0.3 + 0.2 * Math.sin(T * 14), -0.9], bd: [-1.3, -0.3 + 0.2 * Math.sin(T * 14), -0.9], plus: M }))], zz: z };
   }
   if (s === "ADI-03") { const z = zz(T, ZZ.madrid, doux(T), [0, 0, -30], PI, { bg: [-2.5, 0.55, -0.2], bd: [-2.5, 0.55 + 0.1 * Math.sin(T * 6), -0.2], plus: M }); return { A: [z], zz: z }; }
-  if (s === "ADI-04") { const p: V3 = [1.6, 0, 19.5], h = k01(T, k.tifo + 0.9, k.tifo + 1.5), z = zz(T, ZZ.madrid, doux(T), p, 0.06, { tete: [-0.03, -0.3 * k01(T, k.tifo, k.tifo + 0.8), 0], md: loc(p, 0, [0.12, 1.64, 0.42]), kd: h, plus: M }); return { A: [z], zz: z }; }
+  if (s === "ADI-04") { const p: V3 = [2.8, 0, 19.5], h = k01(T, k.tifo + 0.9, k.tifo + 1.5), z = zz(T, ZZ.madrid, doux(T), p, 0.06, { tete: [-0.03, -0.3 * k01(T, k.tifo, k.tifo + 0.8), 0], md: loc(p, 0, [0.12, 1.64, 0.42]), kd: h, plus: M }); return { A: [z], zz: z }; }
   return tete(d, T, s);
 }
 
@@ -315,7 +315,6 @@ function sassoit(T: number, x: number, k: number, face: Face, o: { torse?: numbe
   m("g", o.mg, o.kg); m("d", o.md, o.kd);
   return coach(acteur("zz", p, RB, E, q, COSTUME, face, { posture: k > 0.9 ? "assis" : undefined, plus: o.plus, etat: { touche: o.touche } }));
 }
-import { brasVers } from "../../../physique/mouvement";
 const brasDe = (p: V3, q: Pose, c: "g" | "d", v: V3): Pose["bg"] => brasVers(squelette(p, RB, q, E), c, v).m;
 /** L'enfant assis au bout du banc, jambes qui se balancent. */
 const petitAssis = (T: number, x: number, face: Face, o: Parameters<typeof assisA>[7] = {}): ActeurM => assisA(T, "petit", PETIT, face, B(x, 0, 0.02), RB, HB, { ech: EK, ballant: Math.sin(T * 3.6), ...o });
@@ -334,7 +333,7 @@ export function cupA(d: Donnees, T: number): Pose3 | null {
 }
 const TXT = (v: V3, dx: number, dy: number, dz: number): V3 => [v[0] - dz, v[1] + dy, v[2] + dx]; // décalage dans le repère du banc
 export const NC = 7;
-const CX = [-4.6, -3.0, -1.35, 0.35, 2.0, 3.6, 5.2], CZ = [8.6, 9.3, 9.8, 10, 9.8, 9.3, 8.6];
+export const CX = [-4.6, -3.0, -1.35, 0.35, 2.0, 3.6, 5.2], CZ = [8.6, 9.3, 9.8, 10, 9.8, 9.3, 8.6];
 /** Bleu du maillot du copain `i` : 0 → 1. */
 export const bleuDe = (d: Donnees, T: number, i: number): number => k01(T, K(d).choisit - 0.25 + i * 0.11, K(d).choisit - 0.1 + i * 0.11);
 const HP2: V3 = [-1.35, 0, 2.7], KP: V3 = [2.55, 0, 2.3], RH = 0.62, RK = -1.22; // l'échange pied gauche → tête

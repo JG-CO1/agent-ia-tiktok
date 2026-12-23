@@ -74,7 +74,7 @@ SCENES = [
 ]
 
 R = {
- "mise_en_scene": "curie", "rendu": "cinema", "episode": "vie-curie", "id": "vie-curie", "format": "longue",
+ "mise_en_scene": "curie", "rendu": "cinema", "sous_titres": "mots", "episode": "vie-curie", "id": "vie-curie", "format": "longue",
  "titre": "On avait même pas écrit son nom… elle devient Marie Curie ⚛️ Sa vie racontée en blocs",
  "carton_titre": ["MARIE CURIE", "sa vie, racontée en blocs"],
  "cloture": "", "contenu_ia": True, "fabrication": "locale", "duree_min": 0, "queue": 12.0, "ralentir": 0.97, "decalage_mots": -0.13,

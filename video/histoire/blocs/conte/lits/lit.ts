@@ -123,11 +123,12 @@ function baldaquin(L: ListeO, M: M4, s: StyleLit, T: number, g: number): void {
   for (let i = 0; i < 6; i++) bx(L, [-w / 2 + 0.2 + (i * (w - 0.4)) / 5, 2.3, l / 2 + 0.02], [(w - 0.3) / 6 - 0.01, 1.9, 0.05], i % 2 ? s.c2 : "#F9D2DE", "tissu", undefined, M, undefined, F);
 }
 /** Lit lointain : quelques blocs, une petite lampe qui clignote, un dormeur fâché. */
-export function litLoin(L: ListeO, p: V3, ry: number, T: number, i: number, c: [string, string], e = 1): V3 {
+export function litLoin(L: ListeO, p: V3, ry: number, T: number, i: number, c: [string, string], e = 1, /** 0 = bras croisés, 1 = bras levés (la paix est faite) */ joie = 0): V3 {
   const w = 2 * PI * (0.6 + 0.5 * alea(i * 3)), M = tr(null, [p[0], p[1] + 0.25 * Math.sin(T * w + i), p[2]], [0.05 * Math.sin(T * 1.4 + i), ry, 0.06 * Math.sin(T * 1.7 + i * 2)], e, "YXZ"), F = false as const;
   bx(L, [0, 0.72, 0], [1.7, 0.42, 3.1], "#F0E6D8", "sans", undefined, M, undefined, F); bx(L, [0, 1.0, -0.35], [1.75, 0.16, 2.3], c[0], "sans", undefined, M, undefined, F); bx(L, [0, 1.1, 1.58], [1.7, 1.0, 0.14], "#8A5A36", "sans", undefined, M, undefined, F); bx(L, [0, 0.8, -1.58], [1.7, 0.5, 0.14], "#8A5A36", "sans", undefined, M, undefined, F);
   for (const sx of [-1, 1]) { const a = 0.15 + 0.5 * Math.sin(T * w + i), b = 0.45 * Math.sin(T * w + i - 0.8), A = tr(M, [sx * 0.85, 0.98, -0.35], [0, 0, sx * a]); bx(L, [sx * 0.55, 0, 0], [1.14, 0.12, 1.95], c[1], "sans", undefined, A, undefined, F); const Q = tr(A, [sx * 1.1, 0, 0], [0, 0, sx * b]); bx(L, [sx * 0.5, 0, 0], [1.05, 0.1, 1.8], c[0], "sans", undefined, Q, undefined, F); for (const sz of [-1, 1]) bx(L, [sx * 0.75, 0.28, sz * 1.45], [0.16, 0.6, 0.16], "#8A5A36", "sans", [0.3 * Math.sin(T * 3 + i + sz), 0, 0], M, undefined, F); }
   bx(L, [0, 1.35, 0.5], [0.85, 0.75, 0.5], ["#5A8AD8", "#D86A7A", "#E8C060", "#7AB88A"][i % 4], "sans", undefined, M, undefined, F); bx(L, [0, 1.98, 0.5], [0.62, 0.6, 0.6], ["#E8B48C", "#C88A5E", "#8A5A3C", "#F2C8A4"][(i * 3) % 4], "sans", [0, 0.5 * Math.sin(T * 0.9 + i), 0], M, undefined, F); bx(L, [0, 2.3, 0.45], [0.7, 0.2, 0.7], ["#2A1C16", "#8A4A22", "#D8B060", "#5A5A62"][(i * 7) % 4], "sans", undefined, M, undefined, F);
-  const k = 0.55 + 0.45 * Math.sign(Math.sin(T * 3.2 + i * 2.1)) * 0.6; sp(L, [0.8, 1.95, 1.45], [0.34, 0.34, 0.34], "#FFDFA0", "lum", undefined, M, 1.2 + 1.6 * k);
+  const hb = ["#5A8AD8", "#D86A7A", "#E8C060", "#7AB88A"][i % 4]; if (joie < 0.05) bx(L, [0, 1.42, 0.82], [0.95, 0.26, 0.24], hb, "sans", undefined, M, undefined, F); else for (const sx of [-1, 1]) { const A = tr(M, [sx * 0.52, 1.66, 0.5], [0, 0, sx * mel(0.5, 2.6 + 0.25 * Math.sin(T * 9 + i), joie)]); bx(L, [0, -0.42, 0], [0.26, 0.85, 0.28], hb, "sans", undefined, A, undefined, F); }
+  const k = joie > 0.05 ? 1 : 0.55 + 0.45 * Math.sign(Math.sin(T * 3.2 + i * 2.1)) * 0.6; sp(L, [0.8, 1.95, 1.45], [0.34, 0.34, 0.34], "#FFDFA0", "lum", undefined, M, 1.2 + 1.6 * k);
   return pt(M, [0.8, 1.95, 1.45]);
 }

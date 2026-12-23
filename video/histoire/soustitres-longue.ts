@@ -73,4 +73,33 @@ export function construirePhrases(mots: Mot[], cles?: string[]): Phrase[] {
   return out;
 }
 
+/**
+ * Sous-titres « mots » (depuis la longue Marie Curie) : un ou deux mots à la fois, très gros. Un groupe se ferme à chaque ponctuation,
+ * à chaque changement de scène, à chaque silence, et ne dépasse jamais `carMax` caractères. Un mot clé reste seul pour prendre toute la place.
+ */
+export function construireGroupes(mots: Mot[], cles?: string[], carMax = 15): Phrase[] {
+  const estClePerso = cles ? new Set(cles.map(norm)) : null;
+  // 1) ponctuation isolée et guillemets rattachés à leur mot
+  type M = MotSt & { scene: number };
+  const ms: M[] = [];
+  let ouvrant = "";
+  for (const w of mots) {
+    if (/^«$/.test(w.texte)) { ouvrant = "« "; continue; }
+    if (/^[?!:;»….,]+$/.test(w.texte) && ms.length) { const m = ms[ms.length - 1]; m.texte += (/^[….,]/.test(w.texte) ? "" : "\u00a0") + w.texte; m.fin = Math.max(m.fin, w.fin); continue; }
+    ms.push({ texte: ouvrant + w.texte, debut: w.debut, fin: w.fin, scene: w.scene, cle: estClePerso ? estClePerso.has(norm(w.texte)) : estCle(w.texte) });
+    ouvrant = "";
+  }
+  // 2) groupes de un ou deux mots
+  const out: Phrase[] = [];
+  for (let i = 0; i < ms.length; i++) {
+    const a = ms[i], b = ms[i + 1];
+    const deux = b && b.scene === a.scene && !/[.!?…,;:»]$/.test(a.texte) && (a.cle === b.cle || (b.cle && a.texte.length <= 3)) && b.debut - a.fin < 0.25 && longueur([a, b]) <= carMax;
+    const g = deux ? [a, b] : [a];
+    if (deux) i++;
+    out.push({ debut: g[0].debut - 0.02, fin: g[g.length - 1].fin + 0.35, scene: a.scene, lignes: [g.map(({ texte, debut, fin, cle }) => ({ texte, debut, fin, cle }))] });
+  }
+  out.forEach((p, i) => { if (i + 1 < out.length) p.fin = Math.min(p.fin, out[i + 1].debut); });
+  return out;
+}
+
 export const texteDe = (p: Phrase) => p.lignes.map((l) => joindre(l)).join("\n");

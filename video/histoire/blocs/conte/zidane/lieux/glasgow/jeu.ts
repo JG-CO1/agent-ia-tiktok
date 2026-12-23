@@ -217,8 +217,11 @@ export function gensVolee(d: Donnees, T: number, o: { seul?: boolean; sans?: num
 // ================================================================== OH LÀ LÀ
 /** Trois visages, l'un après l'autre : le défenseur, un supporter rouge et sa casquette, celui qui a lancé la cloche. */
 export const OH: Array<{ id: string; p: V3; ry: number }> = [{ id: "oh0", p: [6.0, 0, 30], ry: -2.6 }, { id: "oh1", p: [-6, 0, 24], ry: 0.3 }, { id: "carlos", p: [18.4, 0, 26], ry: -0.7 }];
+/** Un seul plan, trois visages : instants des deux coupes internes. */
+export const ohT = (d: Donnees): [number, number, number] => { const a = K(d).c(150); return [a, a + 0.36, a + 0.7]; };
+export const ohI = (d: Donnees, T: number): 0 | 1 | 2 => { const q = ohT(d); return T < q[1] ? 0 : T < q[2] ? 1 : 2; };
 function gensOh(d: Donnees, T: number): ActeurM[] {
-  const { c } = K(d), i = T < c(151) ? 0 : T < c(152) ? 1 : 2, q = OH[i], t0 = i === 0 ? c(150) : i === 1 ? c(151) : c(152), k = k01(T, t0 - 0.05, t0 + 0.2), tr0 = 0.015 * Math.sin(T * 24) * (1 - k), tete: Partial<Pose> = { bg: [mel(-1.9, -2.35, k), 0.62, -2.0], bd: [mel(-1.9, -2.35, k), 0.62, -2.0], torse: -0.06, tete: [0, -0.06 + tr0, 0] };
+  const i = ohI(d, T), q = OH[i], t0 = ohT(d)[i], k = k01(T, t0 - 0.05, t0 + 0.2), tr0 = 0.015 * Math.sin(T * 24) * (1 - k), tete: Partial<Pose> = { bg: [mel(-1.9, -2.35, k), 0.62, -2.0], bd: [mel(-1.9, -2.35, k), 0.62, -2.0], torse: -0.06, tete: [0, -0.06 + tr0, 0] };
   const b = pose0(T, q.p, q.ry, E, i, i === 1 ? { torse: 0.04, tete: [0, 0.02, 0.1 * k], bg: [-0.3, 0.3, -0.5], bd: [-0.3, 0.3, -0.5] } : tete);
   return [i === 2 ? joueur("carlos", q.p, q.ry, b, EQ.madrid, { n: 3, style: RC, face: F("grand", "haut", "o", [0, 0], ["sueur"]), ouv: 1 + 0.7 * k }) : joueur(q.id, q.p, q.ry, b, EQ.leverkusen, { n: i ? 13 : 6, g: i ? 3 : 5, face: F("grand", i ? "inquiet" : "haut", "o", [0, 0], ["sueur"]), ouv: 0.9 + 0.7 * k })];
 }
@@ -307,7 +310,7 @@ export const MAG: V3 = [-0.12, CAFE + 0.005, 0.92];
 export const mag = (d: Donnees, T: number): { y: number; k: number } => { const { c, w } = K(d), t0 = c(190) + 0.22, u = t0 - T; return { y: u > 0 ? 7 * u * u + 0.6 * u : 0.05 * Math.abs(Math.sin((T - t0) * 22)) * Math.exp(-(T - t0) / 0.07), k: k01(T, w(196) + 0.05, w(199) + 0.35) }; };
 export function gensCafe(d: Donnees, T: number): ActeurM[] {
   const { c, w } = K(d), p: V3 = [0, 0, 2.72], base = assisSur(T, 0.48, E, 0), m = mag(d, T), a = PI * m.k, lache = k01(m.k, 0.62, 0.8), regard = k01(T, c(208) + 0.05, c(208) + 0.35);
-  const bord: V3 = [MAG[0] + 1.42 * Math.cos(Math.min(a, 2.0)), MAG[1] + 0.12 + 1.42 * Math.max(0, Math.sin(a)), MAG[2] + 0.55], repos: V3 = [0.78, CAFE + 0.12, 1.75], dr = mel3(mel3(repos, bord, k01(T, w(194), w(196))), repos, lache), P: Pose = { ...base, torse: mel(0.32, 0.12, regard), tete: [0.16 * regard, mel(0.42, 0.0, regard), 0.14 * regard] };
+  const bord: V3 = [MAG[0] - 0.75 * (1 - m.k) + 1.42 * Math.cos(Math.min(a, 2.0)), MAG[1] + 0.12 + 1.42 * Math.max(0, Math.sin(a)), MAG[2] + 0.55], repos: V3 = [0.78, CAFE + 0.12, 1.75], dr = mel3(mel3(repos, bord, k01(T, w(194), w(196))), repos, lache), P: Pose = { ...base, torse: mel(0.32, 0.12, regard), tete: [0.16 * regard, mel(0.42, 0.0, regard), 0.14 * regard] };
   return [acteur("lecteur", p, PI, E, saisir(p, PI, E, P, { d: dr, g: [-0.78, CAFE + 0.12, 1.75] }), LECTEUR, regard > 0.5 ? F("normal", "haut", "sourire", [0, 0], ["moustache"]) : F("bas", "plat", "ferme", [0, 0.4], ["moustache"]), { posture: "assis" })];
 }
 // ================================================================== LE PIED, APRÈS LE MATCH

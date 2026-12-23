@@ -81,7 +81,7 @@ SCENES = [
 ]
 
 R = {
- "mise_en_scene": "mozart", "rendu": "cinema", "episode": "vie-mozart", "id": "vie-mozart", "format": "longue",
+ "mise_en_scene": "mozart", "rendu": "cinema", "sous_titres": "mots", "episode": "vie-mozart", "id": "vie-mozart", "format": "longue",
  "titre": "Il l'entend une fois, il recopie tout 🎹 Mozart, sa vie racontée en blocs",
  "carton_titre": ["MOZART", "sa vie, racontée en blocs"],
  "cloture": "", "contenu_ia": True, "fabrication": "locale", "duree_min": 0, "queue": 12.0, "ralentir": 0.97, "decalage_mots": -0.13,

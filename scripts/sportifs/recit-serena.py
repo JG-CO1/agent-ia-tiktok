@@ -99,7 +99,7 @@ SCENES = [
 ]
 
 R = {
- "mise_en_scene": "serena", "rendu": "cinema", "episode": "sportif-serena", "id": "sportif-serena", "format": "longue",
+ "mise_en_scene": "serena", "rendu": "cinema", "sous_titres": "mots", "episode": "sportif-serena", "id": "sportif-serena", "format": "longue",
  "titre": "Elle gagne la finale… enceinte 🎾 Serena Williams, sa vie racontée en blocs",
  "carton_titre": ["SERENA WILLIAMS", "sa vie, racontée en blocs"],
  "cloture": "", "contenu_ia": True, "fabrication": "locale", "duree_min": 0, "queue": 12.0, "ralentir": 0.97, "decalage_mots": -0.13,

@@ -64,3 +64,12 @@ Nombre de plans, résultat du détecteur, planches regardées, ce qui reste impa
 > **Deux pièges de plus** : (1) une boîte très longue et très fine (70 u × 0,012) qui traverse le plan de la caméra peut noircir des pixels : tronçons ≤ 6 u, épaisseur ≥ 0,05. (2) La lumière d'appoint suit la distance de visée : caméra qui vise loin avec un visage tout près = visage brûlé ; vise plus court.
 
 **Boîtes trop fines, contrôle commun** : `npx tsx scripts/minces.ts <id> [rapport, 150] [--debut s] [--fin s]` liste celles qui traversent le plan de la caméra. Coupe d'abord les plus longues (plus de 10 u) : tronçons de 5 u, épaisseur 0,06 enfoncée dans le sol.
+
+## Ordres du 23 décembre (reel de comparaison) : pour chaque lot et chaque longue non encore rendus
+Détail et origine : `docs/ORDRES-REEL-23-DEC.md`. À vérifier plan par plan avant le rapport final.
+- **(h) Première image** : gros plan ou plan serré ; l'objet impossible (ou un panneau) ET un visage ; compris sans sous-titre.
+- **(i) Enseignes et petits panneaux** dans le décor, qui racontent le gag ou la règle : au moins **deux par vidéo**, texte original de 1 à 4 mots, lisible en une seconde (haut de l'écran ou côté, jamais sous les sous-titres, jamais coupé), jamais une marque ni un prix réel. Le texte complète la voix, il ne la répète pas.
+- **(j) Extérieurs** : ciel avec nuages, fond flou, lumière dramatique (contre-jour, soleil bas, projecteur). **Intérieurs** : lampes visibles, ombres marquées.
+- **(k) Figurants animés** derrière le héros quand le lieu s'y prête (rue, place, magasin, salle) : 4 à 10, occupés à quelque chose, qui **réagissent au moment fort** (têtes qui tournent, bras levés, recul), chacun avec un petit décalage. Aucune traversée : 0 grave. Une scène intime (nuit, chambre, secret) reste intime : pas de foule qui casse l'émotion ; mets alors la réaction dans un animal, une fenêtre qui s'allume, un objet.
+- **(l) Sous-titres** : le moteur s'en charge (un ou deux mots à la fois). Garde la bande libre : Shorts y ≈ 1230 à 1460 ; longues y ≈ 870 à 1010.
+- **Fluidité** : aucune image figée plus de 1,5 s (la caméra ou un corps bouge toujours un peu), aucun mouvement linéaire (accélération et freinage partout), pas de saut de caméra au milieu d'un plan.

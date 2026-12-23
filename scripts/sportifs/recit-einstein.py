@@ -82,7 +82,7 @@ SCENES = [
 ]
 
 R = {
- "mise_en_scene": "einstein", "rendu": "cinema", "episode": "vie-einstein", "id": "vie-einstein", "format": "longue",
+ "mise_en_scene": "einstein", "rendu": "cinema", "sous_titres": "mots", "episode": "vie-einstein", "id": "vie-einstein", "format": "longue",
  "titre": "Ses parents pensaient qu'il avait un problème 🧭 Albert Einstein, sa vie racontée en blocs",
  "carton_titre": ["ALBERT EINSTEIN", "sa vie, racontée en blocs"],
  "cloture": "", "contenu_ia": True, "fabrication": "locale", "duree_min": 0, "queue": 12.0, "ralentir": 0.97, "decalage_mots": -0.13,

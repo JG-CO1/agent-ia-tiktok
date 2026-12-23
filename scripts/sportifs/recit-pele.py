@@ -108,7 +108,7 @@ SCENES = [
 ]
 
 R = {
- "mise_en_scene": "pele", "rendu": "cinema", "episode": "sportif-pele", "id": "sportif-pele", "format": "longue",
+ "mise_en_scene": "pele", "rendu": "cinema", "sous_titres": "mots", "episode": "sportif-pele", "id": "sportif-pele", "format": "longue",
  "titre": "À 9 ans, il promet la Coupe du monde à son père ⚽ Pelé, sa vie racontée en blocs",
  "carton_titre": ["PELÉ", "sa vie, racontée en blocs"],
  "cloture": "", "contenu_ia": True, "fabrication": "locale", "duree_min": 0, "queue": 12.0, "ralentir": 0.97, "decalage_mots": -0.13,

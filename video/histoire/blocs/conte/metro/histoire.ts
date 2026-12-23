@@ -63,6 +63,8 @@ export const TAB: Record<string, V3> = { pres: [0.62, 0, 3.98], loin: [0.62, 0, 
 export const PAPA_D: V3 = [-1.08, 0, 0.3];
 /** Grande table du réveil. */
 export const BANQ = { x0: -9.6, x1: 7.6, z: 6.35, l: 2.0, h: 1.14 };
+/** L'horloge arrêtée (minutes depuis midi) : sept heures dix. */
+export const HORLOGE_0 = 430;
 /** Porte de la cabine de conduite, au bout de la rame, côté quai. */
 export const CAB_X = 10.65;
 
@@ -77,9 +79,10 @@ export function rameX(d: Donnees, T: number): number {
 /** Position de la station vue de la rame (plans dans la rame) ; null = dans le tunnel. */
 export function gare(d: Donnees, T: number): number | null {
   const s = seg(d, T), k = H.k(d, T), e = E(d);
+  if (s === "lampe") return 0.25;
   if (s === "bol") return mel(0.25, -0.15, k) - 9 * Math.max(0, T - e.pfiou + 0.45) ** 2;
   if (s === "matins") { const u = 1 - 2 * borne(k * 1.02); return 8.5 * Math.sign(u) * Math.abs(u) ** 2.2 + 0.25 * u; }
-  if (s === "wagon") return mel(0.3, -0.3, k);
+  if (s === "wagon" || s === "lundi") return mel(0.3, -0.3, k);
   if (s === "portes" || s === "voix") return 0;
   return null;
 }

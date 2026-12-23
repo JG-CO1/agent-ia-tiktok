@@ -1,0 +1,162 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "nuageloue",
+  "episode": "test-reel",
+  "id": "test-reel",
+  "titre": "TEST : LE NUAGE À LOUER (NON PUBLIABLE)",
+  "publication": {
+    "titre": "TEST : le nuage à louer (non publiable)",
+    "bio": [
+      "J'ai loué un nuage. On m'avait dit de pas l'faire pleurer.",
+      "Il est sensible, en fait."
+    ],
+    "question": "Et toi, tu lui aurais dit quoi ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Test",
+      "#Nuage",
+      "#Humour",
+      "#Blocs",
+      "#Pluie"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai loué un nuage. Il va pleurer.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon nuage fait la tête. J'ai rien dit !"
+    },
+    {
+      "texte": "Cinq minutes d'nuage. Et déjà il pleure."
+    },
+    {
+      "texte": "Y'a un nuage vexé au bout d'ma laisse."
+    },
+    {
+      "texte": "J'ai dit bonjour à un nuage. Grosse erreur."
+    }
+  ],
+  "twist": "Lina (14 ans, héroïne) a loué un petit nuage tenu en laisse, dans une rue de marché au soleil. Le loueur prévient : surtout, ne pas le faire pleurer. Elle lui dit juste « t'es p'tit, toi ». La lèvre du nuage tremble, toute la rue se retourne, et c'est le déluge : une seule averse géante, gouttes rondes, parapluies qui s'ouvrent. Puis le nuage, soulagé, se frotte contre elle. Vidéo d'essai de style, non publiable.",
+  "cloture": "Et toi, tu lui aurais dit quoi ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "nuage",
+    "sensible",
+    "pleurer"
+  ],
+  "mots_rouges": [
+    "pleurer",
+    "déluge",
+    "p'tit"
+  ],
+  "voix_persos": {
+    "lina": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "loueur": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Le nuage",
+      "texte": "J'ai loué un nuage. Il va pleurer.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "J'ai loué un nuage. Il va pleurer.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Le loueur",
+      "texte": "Cinq minutes, un euro. Et surtout, tu l'fais pas pleurer !",
+      "repliques": [
+        {
+          "qui": "loueur",
+          "texte": "Cinq minutes, un euro. Et surtout, tu l'fais pas pleurer !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Bonjour",
+      "texte": "Facile, frérot. J'lui ai juste dit : t'es p'tit, toi !",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Facile, frérot. J'lui ai juste dit : t'es p'tit, toi !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La lèvre",
+      "texte": "Et là… il a fait la lèvre.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Et là… il a fait la lèvre.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La rue",
+      "texte": "Toute la rue s'est r'tournée. Nan nan nan, t'es ÉNORME, j'te jure !",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Toute la rue s'est r'tournée. Nan nan nan, t'es ÉNORME, j'te jure !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le déluge",
+      "texte": "Trop tard.",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Trop tard.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Il est sensible, en fait. Et toi, tu lui aurais dit quoi ?",
+      "repliques": [
+        {
+          "qui": "lina",
+          "texte": "Il est sensible, en fait.",
+          "pause_avant": 2.2
+        },
+        {
+          "qui": "lina",
+          "texte": "Et toi, tu lui aurais dit quoi ?",
+          "pause_avant": 0.35
+        }
+      ]
+    }
+  ]
+}
