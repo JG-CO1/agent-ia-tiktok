@@ -190,7 +190,7 @@
     ],
     "commentaire_epingle": "Quel document tu lui ferais relire en premier ?"
   },
-  "statut": "voix",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -247,6 +247,26 @@
       "date": "2026-12-23T13:22:22.647Z",
       "etape": "voix",
       "message": "elevenlabs eleven_v4 — 25.9 s"
+    },
+    {
+      "date": "2026-12-23T17:16:03.904Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T17:17:02.429Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 26.4 s"
+    },
+    {
+      "date": "2026-12-23T17:29:17.592Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (27.3 s) en 240 s"
+    },
+    {
+      "date": "2026-12-23T17:29:42.984Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

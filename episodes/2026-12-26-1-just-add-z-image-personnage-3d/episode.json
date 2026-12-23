@@ -244,7 +244,7 @@
     ],
     "commentaire_epingle": "Quel personnage tu transformerais en 3D en premier ?"
   },
-  "statut": "rendu",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -336,6 +336,26 @@
       "date": "2026-12-23T13:27:09.976Z",
       "etape": "rendu",
       "message": "Vidéo rendue (26.0 s) en 243 s"
+    },
+    {
+      "date": "2026-12-23T17:16:02.817Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T17:16:29.904Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.9 s"
+    },
+    {
+      "date": "2026-12-23T17:21:12.785Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.8 s) en 232 s"
+    },
+    {
+      "date": "2026-12-23T17:29:22.802Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

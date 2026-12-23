@@ -1,5 +1,5 @@
 # https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
-# consulté le 2026-12-23T13:20:36.957Z via http
+# consulté le 2026-12-23T17:16:03.702Z via http
 
  Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \ Anthropic 
  Skip to main content News Research Policy Commitments 
@@ -177,9 +177,9 @@
  Reports from early testers
  Here’s what some testers told us about Opus 5.6 and Sonnet 5.6:
  Klarna Town Stripe Unity 
- Ramp Box Wakefield SketchPro GitLab Tenable JetBrains Cosmon HubSpot iGent Mozilla Hebbia Carvana Quantium AlphaSense Ode Legora Factory Samaya Diode 
- 01 / 24 
- Klarna Town Stripe Unity Ramp Box Wakefield SketchPro GitLab Tenable JetBrains Cosmon HubSpot iGent Mozilla Hebbia Carvana Quantium AlphaSense Ode Legora Factory Samaya Diode 
+ Ramp Box Wakefield SketchPro GitLab Tenable JetBrains Cosmon HubSpot iGent Mozilla Hebbia Carvana Quantium AlphaSense Ode Legora Factory Samaya Diode Rogo 
+ 01 / 25 
+ Klarna Town Stripe Unity Ramp Box Wakefield SketchPro GitLab Tenable JetBrains Cosmon HubSpot iGent Mozilla Hebbia Carvana Quantium AlphaSense Ode Legora Factory Samaya Diode Rogo 
  I replayed nine past production investigations with Claude Opus 5.6, debugging and root-cause analysis across our purchase-flow systems. Each run was blind. At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims. Every false claim in an investigation costs an engineer time on the wrong lead. It never contradicted a core finding.
  Igor Slutskii
  Director of Engineering
@@ -252,6 +252,9 @@
  We ran a bunch of our PCB design examples through Claude Opus 5.6, and I think it would become our default model across the board pretty easily. The capability ceiling has definitely moved up, especially on layout and routing tasks. For anything higher complexity, this is a huge win.
  Lenny Khazan
  CTO
+ Opus 5.6 just feels more finance-native in its decks. It adds company logos and director headshots, lays out pages logically and fills the slide. Opus 5.5 was already a leader in PowerPoint, but 91% of our blind evals still preferred Opus 5.6. That’s a true testament to the polish finance expects.
+ Georg Meinhardt
+ Applied AI
  Safety
  Below, we discuss the safeguards we’re launching with Claude Opus 5.6 and Claude Sonnet 5.6, and also what we learned about the models’ behavior in our prerelease safety testing.
  Opus 5.6 was also tested by external evaluators, including the UK AI Security Institute, 10a Labs, Frontier Design Group, and METR. Summaries of their findings, along with the full details of our safety testing, are in the Claude Opus 5.6 and Claude Sonnet 5.6 System Card . 2 

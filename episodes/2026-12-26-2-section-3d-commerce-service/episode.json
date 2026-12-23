@@ -217,7 +217,7 @@
     ],
     "commentaire_epingle": "Quel commerce près de chez toi mériterait une section en 3D ?"
   },
-  "statut": "voix",
+  "statut": "qc_ok",
   "diffusion": {},
   "journal": [
     {
@@ -289,6 +289,26 @@
       "date": "2026-12-23T13:22:44.713Z",
       "etape": "voix",
       "message": "elevenlabs eleven_v4 — 24.3 s"
+    },
+    {
+      "date": "2026-12-23T17:16:03.355Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T17:16:47.065Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.3 s"
+    },
+    {
+      "date": "2026-12-23T17:25:08.718Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (25.2 s) en 227 s"
+    },
+    {
+      "date": "2026-12-23T17:29:39.487Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
     }
   ]
 }

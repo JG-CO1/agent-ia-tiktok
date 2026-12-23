@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-23T13:27:09.975Z",
+  "date": "2026-12-23T17:21:12.784Z",
   "fantome_version": "d2d6870cfa8b",
   "signature": "Studio Fantôme",
-  "duree_s": 26.03,
-  "frames": 781,
+  "duree_s": 25.83,
+  "frames": 775,
   "fichier": "video.mp4",
-  "octets": 13373307,
-  "rendu_en_s": 243
+  "octets": 12688448,
+  "rendu_en_s": 232
 }
