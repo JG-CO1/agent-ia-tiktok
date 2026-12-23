@@ -242,7 +242,7 @@
     ],
     "commentaire_epingle": "Quel sujet tu mettrais en vidéo stickman en premier ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 126,
@@ -252,9 +252,9 @@
     "youtube": {
       "id": "gn3MwGPU1-0",
       "url": "https://youtube.com/shorts/gn3MwGPU1-0",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-23T07:15:00Z",
-      "verifie_le": "2026-12-20T13:40:54.580Z"
+      "verifie_le": "2026-12-23T08:00:51.135Z"
     },
     "instagram": {
       "conteneur": "18183500125415126",
@@ -384,6 +384,11 @@
       "date": "2026-12-23T07:16:19.093Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-23T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhSEb9mhgp8/"
+    },
+    {
+      "date": "2026-12-23T08:00:51.135Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
