@@ -18,7 +18,7 @@ import { texPassage, texRegle23, texRegle24, texRepris } from "./toile";
 const LIEU: Record<Plan, string> = {
   retour: "rue-soir", pied: "rue-soir", panneau: "rue-jour", cadeau: "rue-jour", grillepain: "rue-jour", boude: "rue-jour", veux: "chambre-jour", miroir: "chambre-miroir", traine: "chambre-jour",
   bateau: "cabine", mesure: "cabine", vend: "chambre-jour", carte: "carte", bon: "chambre-jour", toc1: "rue-soir", toc2: "entree", toc3: "rue-soir",
-  trempe: "entree", trou: "entree", ticket: "entree", pourquoi: "entree", taille: "entree", leve: "entree", autour: "entree-large", tour: "entree-large", comprend: "entree", papa: "entree",
+  trempe: "entree-large", trou: "entree", ticket: "entree", pourquoi: "entree", taille: "entree-large", leve: "entree-large", autour: "entree-large", tour: "entree-large", comprend: "entree", papa: "entree",
   visio: "chambre-soir", huit: "chambre-soir", serre: "chambre-soir", abonne: "rue-nuit", question: "rue-nuit",
 };
 const lieu = (d: Donnees, T: number): string => { const s = seg(d, T); return s === "papa" && souvenir(d, T) ? "entree-matin" : LIEU[s]; };
@@ -133,7 +133,23 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   return { ...ECLAIRAGES.interieurNuit, ciel: NUIT.ciel, hemi: ["#A8A0C8", "#54464A", 0.62], envI: 0.24, soleil: { dir: [0.4, 0.72, 0.7], c: "#C8CCF4", i: 0.6, ombre: 0.6 }, appoint: ["#FFE0C0", 0.15], lampes: Lp };
 }
 
+/** Pour le cadrage : les héros qui ne sont pas des acteurs (LE PULL, la peluche, le grille-pain) doivent eux aussi rester ENTIERS dans l'image. */
+type Sujet = { id: string; boites: Array<{ c: V3; h: V3 }> };
+const MANCHES: Partial<Record<Plan, number[]>> = { pied: [0.4], trempe: [0.4, 0.75], taille: [0.4, 0.75], trou: [0.5], ticket: [0.5, 1], leve: [0.5, 1], autour: [0.5], tour: [0.6], huit: [0.5, 1], abonne: [0.5, 1], question: [0.5, 1] };
+const SANS_PULL = new Set<Plan>(["vend", "bateau", "mesure", "miroir", "traine", "toc2", "pourquoi"]);
+function sujets(d: Donnees, T: number): Sujet[] {
+  const s = seg(d, T), S: Sujet[] = [], pl = SANS_PULL.has(s) || (s === "papa" && souvenir(d, T)) ? null : pullDe(d, T);
+  if (pl) {
+    const f = geo(pl), c = ptM(f.col), bouts = (MANCHES[s] ?? []).flatMap((u) => (["g", "d"] as const).map((q) => ({ c: ptM(bout(pl, q, u)), h: [0.15, 0.13, 0.15] as V3 })));
+    S.push({ id: "pull", boites: [{ c: [c[0], c[1] + 0.1, c[2]], h: [0.27, 0.2, 0.27] }, { c: f.axe(0.5).p, h: [0.46, 0.42, 0.34] }, { c: f.axe(0.06).p, h: [0.5, 0.1, 0.36] }, ...bouts] });
+  }
+  const pose = (p: V3, b: Array<[number, V3]>): Sujet["boites"] => b.map(([y, h]) => ({ c: [p[0], p[1] + y, p[2]], h }));
+  if (s === "cadeau") S.push({ id: "peluche", boites: pose(trotte(PELUCHE(d), T).p, [[1.75, [0.5, 0.45, 0.4]], [0.85, [0.58, 0.55, 0.46]], [0.15, [0.5, 0.15, 0.4]]]) });
+  if (s === "grillepain" || s === "boude") S.push({ id: "grille-pain", boites: pose(trotte(GP_J(d), T).p, [[1.2, [0.34, 0.24, 0.2]], [0.62, [0.6, 0.4, 0.36]], [0.1, [0.4, 0.1, 0.24]]]) });
+  return S;
+}
+
 export const DEF: DefMonde<Donnees> = {
-  lieu, fixe: (ou) => fixe(ou), acteurs: gens, mobile, effets, lumiere,
+  lieu, fixe: (ou) => fixe(ou), acteurs: gens, sujets, mobile, effets, lumiere,
   accroche: ["IL EST REVENU", "À PIED"], jaune: [1], yAccroche: 0.12,
 };

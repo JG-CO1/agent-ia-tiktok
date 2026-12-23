@@ -93,6 +93,8 @@ R = {
    "lettre", "racisme", "langue", "chaussettes", "cuillère", "téléphone", "question", "miracle", "1879", "1902", "1903", "1905", "1911", "1914", "1915", "1919", "1921", "1931", "1933", "1939", "1945", "1946", "1951", "1955", "2018"],
  "scenes": SCENES,
 }
+_m = Path("histoires/sorties/vie-einstein/minutage.json")
+if _m.exists() and '"muet"' in _m.read_text(): raise SystemExit("récit gardé : des mots ont été retirés de la voix après coup (scripts/lots/muet.py)")
 Path("histoires/recits/vie-einstein.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 n = [len(s["texte"].split()) for s in SCENES]
 print("mots", n, sum(n), "caractères", sum(len(s["texte"]) for s in SCENES), "titre", len(R["titre"]))

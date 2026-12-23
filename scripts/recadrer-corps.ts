@@ -135,7 +135,10 @@ function ecart(p: V3, a: V3, b: V3): number { const d = sub(b, a), o = sub(p, a)
   }
   // un gros plan trop long : entier d'abord, puis le gros plan écrit, 1,4 s (un plan sur cinq au plus)
   if (!args.includes("--sans-gros")) for (const x of attente) if (nbGros + 1 <= (avec + 1) * 0.22) { R[x.id].gros = +Math.min(GROS, x.dur - 0.9).toFixed(2); nbGros++; avec++; }
-  fs.writeFileSync(FIC, JSON.stringify(R, null, 1) + "\n");
+  // --plans : d'autres peuvent avoir réglé d'autres plans pendant ce calcul (longue partagée) ; on relit le fichier et on ne remplace que les siens
+  const frais: Reglages = seuls && fs.existsSync(FIC) ? JSON.parse(fs.readFileSync(FIC, "utf8")) : {};
+  if (seuls) { for (const p of seuls) { delete frais[p]; if (R[p]) frais[p] = R[p]; } }
+  const tmpR = path.join(DOS, `.${id}-${process.pid}`); fs.writeFileSync(tmpR, JSON.stringify(seuls ? frais : R, null, 1) + "\n"); fs.renameSync(tmpR, FIC);
   const L = fs.readdirSync(DOS).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort(), v = (s: string) => `R_${s.replace(/[^a-z0-9]/gi, "_")}`;
   const index = `/** Écrit par scripts/recadrer.ts : ne pas modifier à la main (les réglages sont dans les .json). */\nimport type { Reglages } from "../cadrage";\n${L.map((s) => `import ${v(s)} from "./${s}.json";`).join("\n")}\n\nexport const CADRAGES: Record<string, Reglages | undefined> = {\n${L.map((s) => `  "${s}": ${v(s)} as Reglages,`).join("\n")}\n};\n`;
   const tmp = path.join(DOS, `.index-${process.pid}`); fs.writeFileSync(tmp, index); fs.renameSync(tmp, path.join(DOS, "index.ts"));

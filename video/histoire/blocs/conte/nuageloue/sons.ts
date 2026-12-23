@@ -46,7 +46,8 @@ export function sonsNuageloue(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Pl
   boucle("egoutte", 0.5, fenetres([[q.s7p1 - 0.1, fin + 1, 0.46]], fin));
 
   // ---------------------------------------------------------------- 1 Il va pleurer
-  J("snif-a", 0, 0.36); J("couic-a", 0.34, 0.2); J("sanglot", 0.82, 0.2); J("cuir", 1.2, 0.14);
+  // à 0,0 s : le coup de laisse (cuir, mousqueton) et le reniflement ; puis les bottes qui courent, un petit couinement à chaque à-coup
+  J("cuir", 0, 0.4); J("clic", 0, 0.34); J("snif-a", 0.02, 0.38); [0.05, 0.24, 0.43, 0.62, 0.81, 1.0, 1.2].forEach((x, k) => J(k % 2 ? "pas-b" : "pas-a", x, 0.3 - 0.02 * k)); J("couic-a", 0.5, 0.22); J("cuir", 0.54, 0.24); J("sanglot", 0.86, 0.2); J("couic-b", 1.04, 0.2); J("cuir", 1.06, 0.2);
   J("whoosh", q.s1p2 - 0.1, 0.1); J("plic-c", q.s1p2 + 0.12, 0.2); J("gazou-b", q.s1p2 + 0.42, 0.14); J("snif-b", q.s1p2 + 0.72, 0.26);
   // ---------------------------------------------------------------- 2 Cinq minutes, un euro
   J("clochette", q.s2p1 - 0.05, 0.24); J("helice", q.s2p1 + 0.15, 0.2); J("ravi", q.s2p1 + 0.62, 0.14); J("piece", t(d, 1, 3) - 0.02, 0.36);

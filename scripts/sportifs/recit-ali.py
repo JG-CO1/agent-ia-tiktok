@@ -85,6 +85,8 @@ R = {
    "Foreman", "K.O", "rope-a-dope", "1942", "1954", "1960", "1964", "1967", "1970", "1971", "1974", "1978", "1981", "1984", "1996", "1998", "2005", "2016", "torche", "flamme", "Parkinson", "troisième"],
  "scenes": SCENES,
 }
+_m = Path("histoires/sorties/sportif-ali/minutage.json")
+if _m.exists() and '"muet"' in _m.read_text(): raise SystemExit("récit gardé : des mots ont été retirés de la voix après coup (scripts/lots/muet.py)")
 Path("histoires/recits/sportif-ali.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 n = [len(s["texte"].split()) for s in SCENES]
 print("mots", n, sum(n), "caractères", sum(len(s["texte"]) for s in SCENES))

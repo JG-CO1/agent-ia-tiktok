@@ -5,8 +5,8 @@ import { assisSur, flechit, melAngle, mixP, plante, regarde, respire, saisir, su
 import { ASSISE, carton } from "../atelier/decors";
 import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { F, acteur, type ActeurM, type Face } from "../atelier/persos";
-import { BANC, BILLES, DAME, E, ECH, FLEURISTE, H, L0, LINA2, LINA3, LINA5, LIVREUR, LOUEUR, NOE, RY_BANC, ZOE, cap, dit, jLina, ralenti, type Donnees, type Ev, type Plan } from "./histoire";
-import { REPOS, etiquette, visage, type Appui, type EtatNuage } from "./nuage";
+import { BANC, BILLES, DAME, E, ECH, FLEURISTE, H, J_FUITE, L0, LINA2, LINA3, LINA5, LIVREUR, LOUEUR, LOUEUR_FOND, LOUEUR_RUE, NOE, RY_BANC, ZOE, cap, dit, jLina, ralenti, type Donnees, type Ev, type Plan } from "./histoire";
+import { REPOS, boitesNuage, etiquette, visage, type Appui, type EtatNuage } from "./nuage";
 import { ST, TRAITS, mouille } from "./styles";
 import { texJournal } from "./toile";
 import { bouquet } from "./lieux";
@@ -38,22 +38,29 @@ function doudou(L: ListeO, M: M4): void {
 }
 
 // ------------------------------------------------------------------ Lina
+/** le nuage tire par à-coups : un sanglot, un coup de laisse */
+const secousses = (T: number): number => fen(T % 0.52, 0, 0.09, 0.14, 0.4);
 /** Hauteur du centre de la tête de Lina. */
 export const teteDe = (a: ActeurM): V3 => pt(a.sq.tete, [0, 0.4, 0]);
 const HAUT = (T: number, i: number): Partial<Pose> => ({ bg: [-2.75 + 0.14 * h(T, 9, i), 0.32, -0.3], bd: [-2.75 + 0.14 * h(T, 9, i + 1.7), 0.32, -0.3] });
 function lina(c: Ctx): ActeurM {
   const { d, T, e, p } = c, b = respire(debout(T, 1), T, 1), pl = (s: number, a = 0, z = 40) => dit(d, T, s, a, z);
   const S = (P: V3, ry: number, q: Pose, g?: V3, dr?: V3, plie = 0): Pose => { const po = plie ? flechit(P, ry, ECH.lina, q, plie) : plante(P, ry, ECH.lina, q); return g || dr ? saisir(P, ry, ECH.lina, po, { ...(g ? { g } : {}), ...(dr ? { d: dr } : {}) }, 1) : po; };
-  if (p === "s1p1" || p === "s1p2") {
-    const tr2 = 0.006 * h(T, 31), ry = p === "s1p1" ? 0.1 : 0.2, un = p === "s1p1", q: Pose = { ...b, torse: 0.02, tete: [un ? 0.06 : 0.42, un ? 0.02 : 0.06, -0.1 + 0.01 * h(T, 5)] };
-    const g: V3 = un ? [0.3 + tr2, 1.16, 0.6] : [0.84 + 0.012 * h(T, 13), 1.42 + 0.02 * h(T, 11), 0.62], dr: V3 = un ? [-0.34, 1.0, 0.5] : [0.06 + 0.02 * h(T, 7), 1.32 + 0.08 * k01(T, e.c("s1p2"), e.c("s1p2") + 0.3) + 0.03 * h(T, 9), 0.68];
+  if (p === "s1p1") { // tirée en avant par la laisse, elle court en se penchant en arrière
+    const m = suit(J_FUITE, T, ECH.lina, () => 0, { amp: 1.25 }), k = secousses(T), g: V3 = [m.p[0] + 0.46, 1.4 + 0.04 * h(T, 12) + 0.06 * k, m.p[2] + 0.5 + 0.06 * k];
+    return gens(c, "lina", m.p, m.ry, saisir(m.p, m.ry, ECH.lina, { ...m.pose, torse: -0.1 + 0.05 * k, tete: [0.02 + 0.05 * h(T, 9), 0.2, 0.05 * h(T, 6)] }, { g }, 1), F("grand", "inquiet", "force", [0.5, 0.1], ["sueur"]), { fixe: true, ouv: 0.12 + pl(0) * 0.9 });
+  }
+  if (p === "s1p2") {
+    const tr2 = 0.006 * h(T, 31), ry = 0.2, un = false as boolean, q: Pose = { ...b, torse: 0.02, tete: [un ? 0.06 : 0.42, un ? 0.02 : 0.06, -0.1 + 0.01 * h(T, 5)] };
+    const g: V3 = un ? [0.3 + tr2, 1.16, 0.6] : [0.84 + 0.012 * h(T, 13), 1.42 + 0.02 * h(T, 11), 0.62], dr: V3 = un ? [-0.34, 1.0, 0.5] : [0.0 + 0.02 * h(T, 7), 0.86 + 0.12 * k01(T, e.c("s1p2"), e.c("s1p2") + 0.3) + 0.03 * h(T, 9), 0.7];
     return gens(c, "lina", L0, ry, S(L0, ry, q, g, dr), un ? F("grand", "inquiet", "force", [0.62, 0.02], ["sueur"]) : F("grand", "inquiet", pl(0, 4, 6) > 0.1 ? "o" : "pince", [0.8, 0.1], ["sueur"]), { fixe: un, ouv: pl(0) * (un ? 0.7 : 1), plus: un ? undefined : (L, sq) => { const m = main(sq, "d"); doudou(L, tr(null, [m[0] + 0.02, m[1] + 0.2, m[2] + 0.08], [0.05, 0.25, 0.12 * h(T, 8)], 0.95)); } });
   }
-  if (p === "s2p1" || p === "s2p2") {
+  if (p === "s2p1") { const P: V3 = [-0.05, 0, -1.0], ry = 1.1; return gens(c, "lina", P, ry, S(P, ry, { ...b, tete: regarde(P, ry, ECH.lina, [2.1, 2.3, -1.2], 0.8) }), F("grand", "haut", "sourire", [0.4, 0.2])); } // hors champ : elle attend
+  if (p === "s2p2") {
     const ry = cap(LINA2, LOUEUR) - 0.85, k = k01(T, e.laisse - 0.35, e.laisse), q: Pose = { ...b, tete: regarde(LINA2, ry, ECH.lina, T > e.c("s2p2") + 1.0 ? [1.42, 1.6, -0.3] : [2.1, 2.35, -0.6], 0.8) };
     q.tete![1] += 0.06 * h(T, 7) * fen(T, e.c("s2p2") + 0.3, e.c("s2p2") + 0.5, e.fc("s2p2") - 0.5, e.fc("s2p2")); // elle hoche la tête : facile
     const g: V3 = [mel(0.96, 1.3, k), mel(1.02, 1.3, k), mel(-0.86, -0.82, k)], ap = k01(T, e.laisse + 0.35, e.laisse + 0.8);
-    return gens(c, "lina", LINA2, ry, S(LINA2, ry, q, [mel(g[0], 1.12, ap), mel(g[1], 1.1, ap), mel(g[2], -0.7, ap)]), F("grand", "haut", "sourire", [0.5, p === "s2p2" ? -0.1 : 0.4]));
+    return gens(c, "lina", LINA2, ry, S(LINA2, ry, q, [mel(g[0], 1.12, ap), mel(g[1], 1.1, ap), mel(g[2], -0.7, ap)]), F("grand", "haut", "sourire", [0.5, -0.1]));
   }
   if (p === "s3p1") {
     const m = suit(jLina(d), T, ECH.lina, () => 0, { amp: 1.15 }), g: V3 = [m.p[0] + 0.42 * Math.cos(m.ry) + 0.15, 1.28 + 0.05 * h(T, 11), m.p[2] + 0.28];
@@ -63,7 +70,7 @@ function lina(c: Ctx): ActeurM {
     const ry = 0.42, dos = k01(T, e.fige, e.fige + 0.25), ho = 0.05 * Math.abs(h(T, 7)) * (1 - k01(T, e.ptit, e.fige)), q: Pose = { ...b, torse: mel(0.38, 0.08, dos), tete: [mel(0.3, 0.3, dos), mel(0.0, -0.05, dos), mel(0.14, 0, dos)] };
     const g: V3 = [mel(0.32, 0.02, dos), mel(1.66 - ho, 1.5, dos), mel(0.62, 0.86, dos)];
     const f = T < e.fige ? (T > e.c("s3p2") + 0.55 && T < e.ptit + 0.12 ? F("grand", "haut", "rire", [0.9, -0.1]) : F("joie", "haut", "rire", [0.5, -0.2])) : p === "s3p2" ? F("grand", "haut", "sourire", [0.7, 0]) : F("grand", "inquiet", "pince", [0.7, -0.1], ["sueur"]);
-    return gens(c, "lina", LINA3, ry, S(LINA3, ry, q, g, [-0.62, 1.0, 0.55], 0.1 * (1 - dos)), f, { ouv: pl(2) * 1.1 + pl(3) * 0.5 });
+    return gens(c, "lina", LINA3, ry, S(LINA3, ry, q, g, [-0.74, 0.98, 0.8], 0.1 * (1 - dos)), f, { ouv: pl(2) * 1.1 + pl(3) * 0.5 });
   }
   if (p === "s5p1") {
     const n = fen(T, e.c("s5p1") + 1.45, e.c("s5p1") + 1.55, e.fc("s5p1"), e.fc("s5p1") + 1), q: Pose = { ...b, ...HAUT(T, 0), bg: [-2.72 + 0.1 * h(T, 12), 0.2, -0.42], bd: [-2.72 + 0.1 * h(T, 13, 1), 0.2, -0.42], torse: -0.04, tete: [0.2 * h(T, 17) * n + 0.1 * (1 - n) * h(T, 3), -0.02, 0.05 * h(T, 6)] };
@@ -103,8 +110,8 @@ function loueur(c: Ctx): ActeurM {
     return gens(c, "loueur", LOUEUR, ry, saisir(LOUEUR, ry, 1, plante(LOUEUR, ry, 1, q), { d: [1.4, 1.36, -0.8] }, k), F("grand", "haut", "ferme", [-0.45, -0.3]), { ouv: 0.1 + pl * 1.1, etat: { touche: ["lina"] } });
   }
   // ensuite il reste devant son étal, et prend sa douche comme tout le monde
-  const w = p === "s7p2" || p === "s7p1", r = pluie(c, 0.05), ry = -0.3, q: Pose = { ...b, ...bras(c, 7, r, { bg: [-0.1, 0.4, -1.3], bd: [-0.1, 0.4, -1.3] }), tete: regarde(LOUEUR, ry, 1, w ? [0.2, 1.9, 5] : T > e.tourne + 0.25 ? viseNuage(c) : [0, 1.8, 3], 0.9) };
-  return gens(c, "loueur", LOUEUR, ry, plante(LOUEUR, ry, 1, q), w ? F("normal", "triste", "ferme", [0, 0]) : T > e.tourne + 0.3 ? F("grand", "inquiet", "o") : F("normal", "haut", "sourire"), { figurant: true, trempe: T > e.deluge + 0.3 });
+  const w = p === "s7p2" || p === "s7p1", r = pluie(c, 0.05), ry = -0.3, q: Pose = { ...b, ...bras(c, 7, r, { bg: [-0.1, 0.4, -1.3], bd: [-0.1, 0.4, -1.3] }), tete: regarde(p < "s4p2" ? LOUEUR_FOND : LOUEUR_RUE, ry, 1, w ? [0.2, 1.9, 5] : T > e.tourne + 0.25 ? viseNuage(c) : [0, 1.8, 3], 0.9) };
+  const P = p < "s4p2" ? LOUEUR_FOND : LOUEUR_RUE; return gens(c, "loueur", P, ry, plante(P, ry, 1, q), w ? F("normal", "triste", "ferme", [0, 0]) : T > e.tourne + 0.3 ? F("grand", "inquiet", "o") : F("normal", "haut", "sourire"), { figurant: true, trempe: T > e.deluge + 0.3 });
 }
 
 // ------------------------------------------------------------------ Les six occupés
@@ -119,7 +126,7 @@ function teteT(c: Ctx, p: V3, ry: number, ech: number, avant: V3, i: number): [n
   return [mel(a[0], b[0], k), mel(a[1], b[1], k), 0.05 * h(c.T, 1.5, i * 2)];
 }
 const visageF = (c: Ctx, i: number, occ: Face): Face => { const { T, e, p } = c; if (p[1] === "7") return p === "s7p2" ? F(i % 3 === 1 ? "plisse" : "normal", i % 2 ? "plat" : "triste", i % 2 ? "pince" : "ferme") : F("normal", "triste", "ferme"); if (tour(c, i) < 0.5) return occ; if (p === "s6p1" && T > e.deluge + 0.1) return F(i % 2 ? "plisse" : "grand", "inquiet", i % 2 ? "force" : "o"); return F("grand", p === "s5p1" ? "haut" : "inquiet", p === "s5p1" ? (i % 2 ? "ferme" : "o") : "o"); };
-export const PILE = 3;
+export const PILE = 2;
 function figurants(c: Ctx): ActeurM[] {
   const { T, e, p } = c, A: ActeurM[] = [], w = p[1] === "7", mo = w || (p === "s6p1" && T > e.deluge + 0.3), base = { figurant: true, trempe: mo } as O;
   // 0. le papi au journal (sur son banc)
@@ -132,7 +139,7 @@ function figurants(c: Ctx): ActeurM[] {
     const q: Pose = { ...respire(debout(T, i), T, i), ...bras(c, i, r, { bg: [i === 1 ? -0.55 : -0.7, 0.02, -0.7], bd: [-1.2 + lance, -0.1, -0.5] }), tete: teteT(c, P, ry, ECH[id], [BILLES[0], 0.05, BILLES[2]], i), torse: 0.24 * (1 - lev) };
     A.push(gens(c, id, P, ry, flechit(P, ry, ECH[id], w ? { ...q, bg: [-0.05, 0.12, -0.1], bd: [-0.05, 0.12, -0.1] } : q, mel(0.46, 0.0, lev)), visageF(c, i, F("normal", "colere", "langue", [0, -0.5])), base)); });
   // 3. la dame et son cabas ; son parapluie s'ouvre, puis se retourne
-  { const k = tour(c, 3), r = pluie(c, -0.02), ry = -0.12, q: Pose = { ...respire(debout(T, 3), T, 3), bg: [-0.75 + 0.04 * h(T, 3), 0.05, -1.0], bd: mixM(mixM([-0.95 + 0.14 * h(T, 4.4), -0.35, -0.9], [-0.9, -0.1, -0.9], k), [-1.75, 0.0, -0.85], w ? 0.55 : r), tete: teteT(c, DAME, ry, ECH.dame, [DAME[0] + 0.2, 1.15, DAME[2] + 0.7], 3) };
+  { const k = tour(c, 3), r = pluie(c, -0.02), ry = -0.12, q: Pose = { ...respire(debout(T, 3), T, 3), bg: [-0.75 + 0.04 * h(T, 3), 0.05, -1.0], bd: mixM(mixM([-0.95 + 0.14 * h(T, 4.4), -0.35, -0.9], [-0.9, -0.1, -0.9], k), [-1.75, 0.0, -0.85], w ? 0.55 : r), tete: teteT(c, DAME, ry, ECH.dame, [DAME[0] + 0.2, 1.4, DAME[2] + 1.5], 3) };
     A.push(gens(c, "dame", DAME, ry, plante(DAME, ry, ECH.dame, q), visageF(c, 3, F("bas", "plat", "pince", [0, -0.5])), { ...base, plus: (L, sq) => { cabas(L, main(sq, "g"), ry, T); if (r > 0.02 || w) parapluie(L, main(sq, "d"), k01(T, e.deluge, e.deluge + 0.16), w ? 1 : k01(T, e.deluge + 0.42, e.deluge + 0.62), T, w); else { const m = main(sq, "d"); if (k < 0.5) poireau(L, m, T); } } })); }
   // 4. le livreur et sa pile de cartons (elle penche quand il tourne la tête ; elle s'envole sous l'averse)
   { const r = pluie(c, 0.08), ry = 0.3, q: Pose = { ...respire(debout(T, 4), T, 4), ...bras(c, 4, r, { bg: [-1.0, 0.04, -0.72], bd: [-1.0, 0.04, -0.72] }), torse: -0.07, tete: teteT(c, LIVREUR, ry, 1, [LIVREUR[0] + 0.1, 1.6, LIVREUR[2] + 2], 4) };
@@ -178,8 +185,12 @@ export function nuageA(d: Donnees, T: number): EtatNuage {
 function calculNuage(d: Donnees, T: number): EtatNuage {
   const e = E(d), p = H.seg(d, T) as Plan, N = (o: Partial<EtatNuage> & { c: V3 }): EtatNuage => ({ ...REPOS, T, ...o }), fl = 0.025 * h(T, 2.1), c: Ctx = { d, T, e, p };
   const cl = cligne(T, 3.1) ? 0.08 : 1;
-  if (p === "s1p1" || p === "s1p2") {
-    const un = p === "s1p1", j = un ? joue(lina(c), 1) : null, fr = 0.012 * h(T, 5.2), so = fen(T % 0.9, 0, 0.12, 0.2, 0.45); // petits sanglots
+  if (p === "s1p1") { // devant, au bout de la laisse tendue : il file vers nous en retenant ses larmes
+    const m = suit(J_FUITE, T, ECH.lina), k = secousses(T);
+    return N({ c: [m.p[0] + 1.04 + 0.04 * h(T, 7), 2.06 + 0.08 * h(T, 6.2) + 0.05 * k, m.p[2] + 0.92 + 0.14 * k], e: 0.43 * (1 + 0.04 * k), et: [1 - 0.04 * k, 1 + 0.07 * k, 1 + 0.05 * k], r: [-0.24 + 0.08 * h(T, 5), 0.04 - 0.1 * k, 0.1 * h(T, 6.2, 1)], teinte: 0.12, yeux: 1.03, regard: [-0.2 + 0.25 * h(T, 4), -0.05], pup: 1.16, sour: [0.95, 0.5 + 0.1 * k], bouche: { l: 0.13, c: -0.95, o: 0.05, lev: 0.6 + 0.3 * k, tr: 0.8 }, fronce: 0.4, mouille: 0.68 + 0.05 * h(T, 6), larme: mel(0.55, 0.85, k01(T, 0, 1.5)) * (1 + 0.06 * h(T, 12)), joues: 1, remue: 0.2 + 0.25 * k });
+  }
+  if (p === "s1p2") {
+    const un = false as boolean, j = un ? joue(lina(c), 1) : null, fr = 0.012 * h(T, 5.2), so = fen(T % 0.9, 0, 0.12, 0.2, 0.45); // petits sanglots
     return N({ c: j ? [j.p[0] + 0.375 + 0.012 * so, 1.9 + fr + 0.02 * so, 0.16] : [0.84, 1.9 + fr + 0.02 * so, 0.34], r: [un ? -0.36 : -0.34, -0.06 + 0.03 * so, 0.1 + 0.03 * h(T, 2.6)], e: 0.43 * (1 + 0.025 * so), et: [1 - 0.02 * so, 1 + 0.045 * so, 1], teinte: un ? 0.12 : 0.12 + 0.3 * k01(T, e.c("s1p2") + 0.2, e.fc("s1p2")), yeux: 1.02, regard: [un ? -0.95 : -0.55, un ? 0.05 : 0.0], pup: 1.16, sour: [0.85, 0.45 + 0.1 * so], bouche: { l: 0.11, c: -0.9, o: 0, lev: 0.42 + 0.2 * so, tr: 0.6 }, mouille: 0.62 + 0.05 * h(T, 3), larme: mel(0.72, 1.12, k01(T, 0.1, 2.7)) * (1 + 0.03 * h(T, 9)), joues: 1, remue: 0.08 + 0.2 * so, appuis: j ? [j] : [] });
   }
   if (p === "s2p1") return N({ c: [2.92, 2.06 + fl * 2, -0.72], e: 0.35, r: [-0.35 + 0.18 * h(T, 1.9), 0.12, 0.08 * h(T, 2.3)], yeux: cl, regard: [-0.3, 0.1], joie: 0.25, bouche: { l: 0.15, c: 1, o: 0.35 + 0.15 * h(T, 6), lev: 0, tr: 0 }, joues: 1 });
@@ -200,18 +211,20 @@ function calculNuage(d: Donnees, T: number): EtatNuage {
   }
   if (p === "s6p1") { // immense, bleu orage : il retient… puis tout lâche
     const u = T - e.deluge, r = k01(T, e.deluge - 0.03, e.deluge + 0.12), se = fen(T, e.deluge - 0.4, e.deluge - 0.06, e.deluge - 0.03, e.deluge + 0.06), vide = borne(Math.max(0, u) / 2.4), pl = 0.05 * h(T, 17) * r * (1 - vide);
-    return N({ c: [-0.45 + 0.02 * h(T, 40) * se, 3.85 + 0.1 * se + 0.9 * k01(T, e.deluge, e.deluge + 0.3) + 0.35 * vide, -1.5], e: gros * (1 + 0.03 * h(T, 26) * (1 - r)) * mel(1, 0.8, vide), et: [1 + 0.06 * se + pl, 1 - 0.1 * se - pl, 1], r: [0.05, 0.3 - 0.1 * r, 0.03 * h(T, 23) * (1 - r)], teinte: mel(1.75, 2, r) - 0.3 * vide, yeux: mel(1.03, 0.1, r), regard: [0.1, -0.35], pup: 1.2, sour: [1.1, 0.4 + 0.5 * r], bouche: { l: mel(0.2, 0.27, r), c: -1, o: mel(0.1, 1.05, r), lev: 1, tr: 1 }, fronce: 1, mouille: 0.95, larme: mel(k01(T, e.c("s6p1") - 0.2, e.deluge) * 1.25, 1.1, r), joues: 1, remue: mel(0.5, 0.8, r) });
+    return N({ c: [-0.45 + 0.02 * h(T, 40) * se, 3.85 + 0.1 * se + 0.55 * k01(T, e.deluge, e.deluge + 0.3) + 0.35 * vide, -1.5], e: gros * (1 + 0.03 * h(T, 26) * (1 - r)) * mel(1, 0.8, vide), et: [1 + 0.06 * se + pl, 1 - 0.1 * se - pl, 1], r: [0.05, 0.3 - 0.1 * r, 0.03 * h(T, 23) * (1 - r)], teinte: mel(1.75, 2, r) - 0.3 * vide, yeux: mel(1.03, 0.1, r), regard: [0.1, -0.35], pup: 1.2, sour: [1.1, 0.4 + 0.5 * r], bouche: { l: mel(0.2, 0.27, r), c: -1, o: mel(0.1, 1.05, r), lev: 1, tr: 1 }, fronce: 1, mouille: 0.95, larme: mel(k01(T, e.c("s6p1") - 0.2, e.deluge) * 1.25, 1.1, r), joues: 1, remue: mel(0.5, 0.8, r) });
   }
   const L = lina(c), un = p === "s7p1";
   if (un) { const f = h(T, 3.4), j = joue(L, 1); return N({ c: [j.p[0] + 0.23 - 0.02 * Math.abs(f), 1.84 + 0.05 * f, LINA5[2] + 0.38], e: 0.29, et: [1, 1 + 0.04 * f, 1], r: [-0.34, -0.05, 0.16 + 0.1 * f], teinte: 0, yeux: 0.95, joie: 0.42, regard: [-0.5, 0.3], bouche: { l: 0.14, c: 1, o: 0.15, lev: 0, tr: 0 }, mouille: 0.15, joues: 1.15, appuis: [j] }); }
   const a = fen(T, e.atchoum - 0.5, e.atchoum - 0.12, e.atchoum - 0.02, e.atchoum + 0.05), b = fen(T, e.atchoum, e.atchoum + 0.05, e.atchoum + 0.1, e.atchoum + 0.4), z = sursaut(T, e.atchoum + 0.05, 15, 0.22);
   return N({ c: [LINA5[0] + 0.01, 1.14 + 0.012 * h(T, 2.2) + 0.04 * a - 0.04 * b, 1.36 + 0.06 * b], e: 0.33 * (1 + 0.12 * a - 0.1 * b), et: [1 - 0.06 * a + 0.14 * z, 1 + 0.1 * a - 0.14 * z, 1], r: [0.03 * h(T, 1.3), -0.02 - 0.3 * a + 0.25 * b, 0.04 * h(T, 1.7)], teinte: 0.02, yeux: b > 0.3 || a > 0.75 ? 0.12 : cligne(T, 8.4) ? 0.1 : 1.02, joie: 0.12, regard: [0, 0.02], pup: 1.12, sour: [0.35 + 0.5 * a, 0.35], bouche: a > 0.2 ? { l: 0.1, c: -0.3, o: 0.5 * a, lev: 0.2, tr: 0.5 } : b > 0.2 ? { l: 0.13, c: -0.2, o: 0.9, lev: 0.2, tr: 0 } : { l: 0.14, c: 0.85, o: 0.0, lev: 0, tr: 0 }, mouille: 0.22, joues: 1.1 });
 }
+/** Le nuage est un héros : le contrôle de cadrage le garde entier dans l'image. */
+export const sujets = (d: Donnees, T: number) => [{ id: "nuage", boites: boitesNuage(nuageA(d, T)) }];
 /** La laisse : du collier à la main (corde souple), 24 points. */
 export function laisseA(d: Donnees, T: number): V3[] {
   const e = E(d), p = H.seg(d, T) as Plan, N = nuageA(d, T), V = visage(N), Et = etiquette(N, V), v = new THREE.Vector3(0, -0.02, 0.0).applyMatrix4(Et), a: V3 = [v.x, v.y, v.z], A = acteurs(d, T), L = A.find((x) => x.id === "lina")!, R = A.find((x) => x.id === "loueur")!;
   const mL = main(L.sq, p === "s7p2" || p === "s1p2" ? "d" : "g"), mR = main(R.sq, p === "s2p1" ? "g" : "d"), k = p === "s2p1" ? 0 : p === "s2p2" ? k01(T, e.laisse - 0.12, e.laisse) : 1, b: V3 = [mel(mR[0], mL[0], k), mel(mR[1], mL[1], k) + 0.02, mel(mR[2], mL[2], k) + 0.06];
-  const dist = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), creux = p === "s1p1" ? 0.16 : p === "s5p2" || p === "s6p1" ? 0.1 : borne(0.32 - 0.1 * dist, 0.08, 0.3), P: V3[] = [], n = 24;
+  const dist = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), creux = p === "s1p1" ? 0.05 : p === "s5p2" || p === "s6p1" ? 0.1 : borne(0.32 - 0.1 * dist, 0.08, 0.3), P: V3[] = [], n = 24;
   for (let i = 0; i <= n; i++) { const u = i / n, s = 4 * u * (1 - u) * creux; P.push([mel(a[0], b[0], u) + 0.02 * h(T, 3, u * 5) * s, mel(a[1], b[1], u) - s, mel(a[2], b[2], u) + (p[1] === "1" || p[1] === "7" ? 0.12 * 4 * u * (1 - u) : 0)]); }
   P.push([b[0], b[1] - 0.12, b[2] + 0.02], [b[0] + 0.02, b[1] - 0.24 + 0.01 * h(T, 4), b[2] + 0.03]); return P;
 }

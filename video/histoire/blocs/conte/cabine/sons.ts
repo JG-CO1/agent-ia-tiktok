@@ -47,7 +47,7 @@ export function sonsCabine(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   boucle("pluie", 0.5, 0.45, fenetres([[e.boum + 0.6, q("cache"), 0.3], [q("tabouret"), q("dehors"), 0.12], [q("dehors"), q("quatre"), 0.26], [q("question"), fin, 0.12]], fin));
 
   // ---------------------------------------------------------------- 1 Deux sur la photo
-  H("imprime", 0, 0.3, { duck: 0.45 }); H("tabouret-2", 0.35, 0.16); H("papier-1", 0.86, 0.26); H("sursaut", 1.05, 0.22);
+  H("imprime", 0, 0.3, { duck: 0.45 }); H("tabouret-2", 0.35, 0.16); H("papier-1", 0.86, 0.26); H("sursaut", 0, 0.24); H("tissu", 0.02, 0.2); H("tabouret-1", 0.62, 0.12);
   H("whoosh", q("deux") - 0.14, 0.2); H("frisson", q("deux") + 0.55, 0.24, { duree: 1.9 });
   // ---------------------------------------------------------------- 2 J'te jure
   H("papier-2", q("jure") - 0.02, 0.24); H("feuille", e.montre, 0.28); H("tabouret-1", e.montre + 0.2, 0.12); H("whoosh", e.approche - 0.1, 0.18); H("etoile", t(d, 1, 9) + 0.05, 0.14);

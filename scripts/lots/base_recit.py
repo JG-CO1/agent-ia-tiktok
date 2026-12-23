@@ -1,5 +1,5 @@
 """Fabrique commune des récits de Shorts (lots 36 et suivants) : `recit(...)` écrit histoires/recits/<id>.json, `V(...)` décrit une voix ElevenLabs."""
-import json
+import os, json
 BASE = {"contenu_ia": True, "fabrication": "locale", "duree_min": 0, "decalage_mots": -0.13, "format": "blocs", "sous_titres_y": 1344, "rendu": "cinema", "voix_multi": True}
 
 
@@ -15,6 +15,8 @@ def recit(id_, monde, titre, pub, phrases, twist, jaunes, rouges, voix, scenes, 
     r = {**BASE, "mise_en_scene": monde, "episode": id_, "id": id_, "titre": titre.upper(), "publication": {"titre": titre, **pub},
          "premieres_phrases": phrases, "twist": twist, "cloture": question_finale(sc[-1]["repliques"][-1]["texte"]), "queue": 1.5, "mots_jaunes": jaunes, "mots_rouges": rouges,
          "voix_persos": voix, "appel_abonne": abo, "acceleration": acc, **({"prononciation": pron} if pron else {}), "scenes": sc}
+    m = f"histoires/sorties/{id_}/minutage.json"
+    if os.path.exists(m) and '"muet"' in open(m).read(): return print(id_, ": récit gardé (des mots ont été retirés de la voix après coup, voir muet.py)")
     json.dump(r, open(f"histoires/recits/{id_}.json", "w"), ensure_ascii=False, indent=2)
     print(id_, sum(len(s["texte"].split()) for s in sc), "mots", sum(len(s["texte"]) for s in sc), "caractères", len(sc), "scènes")
 

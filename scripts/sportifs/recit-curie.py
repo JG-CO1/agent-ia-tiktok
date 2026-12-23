@@ -85,6 +85,8 @@ R = {
    "1867", "1891", "1893", "1895", "1897", "1898", "1902", "1903", "1904", "1906", "1911", "1914", "1921", "1934", "1995", "million", "rayons", "tonnes", "secrets", "cachette", "rayonnent"],
  "scenes": SCENES,
 }
+_m = Path("histoires/sorties/vie-curie/minutage.json")
+if _m.exists() and '"muet"' in _m.read_text(): raise SystemExit("récit gardé : des mots ont été retirés de la voix après coup (scripts/lots/muet.py)")
 Path("histoires/recits/vie-curie.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 n = [len(s["texte"].split()) for s in SCENES]
 print("mots", n, sum(n), "caractères", sum(len(s["texte"]) for s in SCENES))

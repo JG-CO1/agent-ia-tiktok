@@ -97,6 +97,8 @@ R = {
    "Voler", "ailes", "oiseaux", "NASA", "sourire", "sfumato", "lion", "fleurs", "lys", "Louvre", "Melzi", "roi", "fini", "finie", "1452", "1478", "1482", "1490", "1495", "1499", "1503", "1505", "1513", "1519", "2000", "2002"],
  "scenes": SCENES,
 }
+_m = Path("histoires/sorties/vie-leonard/minutage.json")
+if _m.exists() and '"muet"' in _m.read_text(): raise SystemExit("récit gardé : des mots ont été retirés de la voix après coup (scripts/lots/muet.py)")
 Path("histoires/recits/vie-leonard.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 n = [len(s["texte"].split()) for s in SCENES]
 print("mots", n, sum(n), "caractères", sum(len(s["texte"]) for s in SCENES), "titre", len(R["titre"]))

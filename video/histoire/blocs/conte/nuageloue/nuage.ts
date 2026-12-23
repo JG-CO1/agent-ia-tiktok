@@ -147,7 +147,7 @@ export function tuyau(P: V3[], r: number | number[], o: { seg?: number; ferme?: 
     if (o.N) u.set(...o.N[i]); u.addScaledVector(t, -u.dot(t)); if (u.lengthSq() < 1e-8) u.set(0.3, 1, 0.2).addScaledVector(t, -t.dot(new THREE.Vector3(0.3, 1, 0.2))); u.normalize(); w.crossVectors(t, u);
     for (let k = 0; k <= seg; k++) { const f = (k / seg) * 2 * Math.PI, j = (i * (seg + 1) + k) * 3, c = Math.cos(f) * (o.plat ?? 1), s = Math.sin(f); v.copy(u).multiplyScalar(c).addScaledVector(w, s).multiplyScalar(R(i)); pos[j] = A[i].x + v.x; pos[j + 1] = A[i].y + v.y; pos[j + 2] = A[i].z + v.z; v.copy(u).multiplyScalar(Math.cos(f) / (o.plat ?? 1)).addScaledVector(w, s).normalize(); nor[j] = v.x; nor[j + 1] = v.y; nor[j + 2] = v.z; }
   }
-  const m = o.ferme ? n : n - 1; for (let i = 0; i < m; i++) for (let k = 0; k < seg; k++) { const a = i * (seg + 1) + k, b = ((i + 1) % n) * (seg + 1) + k; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const m = o.ferme ? n : n - 1; for (let i = 0; i < m; i++) for (let k = 0; k < seg; k++) { const a = i * (seg + 1) + k, b = ((i + 1) % n) * (seg + 1) + k; idx.push(a, a + 1, b, b, a + 1, b + 1); }
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); geo.setIndex(idx); geo.computeBoundingSphere();
   return geo;
 }
@@ -164,6 +164,14 @@ export const GOUTTE = (() => { const pts: THREE.Vector2[] = []; for (let i = 0; 
 const melC = (a: string, b: string, k: number): string => { const A = parseInt(a.slice(1), 16), C = parseInt(b.slice(1), 16), f = (s: number) => Math.round(mel((A >> s) & 255, (C >> s) & 255, k)).toString(16).padStart(2, "0"); return `#${f(16)}${f(8)}${f(0)}`; };
 const TROIS = (a: string, b: string, c: string) => (k: number) => (k < 1 ? melC(a, b, borne(k)) : melC(b, c, borne(k - 1)));
 export const COUL = { clair: TROIS("#FFFFFF", "#C3C7D6", "#5B6B9E"), ombre: TROIS("#BFD0F2", "#868DA8", "#27335F"), joue: TROIS("#FF8FA6", "#E08CA0", "#A86A9A"), levre: TROIS("#FFC2CC", "#EFA3B2", "#B07FA8"), encre: "#33284A" };
+
+/** La place que prend le nuage dans l'image (contrôle de cadrage) : le visage, le menton et son collier, puis tout le corps. */
+export function boitesNuage(E: EtatNuage): Array<{ c: V3; h: V3 }> {
+  boules(E); const M = repereNuage(E), lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9], v = new THREE.Vector3(), ec = [E.et[0] * E.e, E.et[1] * E.e, E.et[2] * E.e];
+  for (let i = 0; i < NB; i++) { v.set(B[i * 4], B[i * 4 + 1], B[i * 4 + 2]).applyMatrix4(M); [v.x, v.y, v.z].forEach((x, k) => { lo[k] = Math.min(lo[k], x - B[i * 4 + 3] * ec[k]); hi[k] = Math.max(hi[k], x + B[i * 4 + 3] * ec[k]); }); }
+  const c = lo.map((x, k) => (x + hi[k]) / 2) as V3, h = lo.map((x, k) => (hi[k] - x) / 2) as V3;
+  return [{ c: [c[0], c[1] + 0.05 * h[1], c[2] + 0.4 * h[2]], h: [0.62 * h[0], 0.55 * h[1], 0.4 * h[2]] }, { c: [c[0], c[1] - 0.8 * h[1], c[2]], h: [0.5 * h[0], 0.2 * h[1], 0.4 * h[2]] }, { c, h: [0.9 * h[0], h[1], 0.8 * h[2]] }];
+}
 
 // ------------------------------------------------------------------ Version « en boules » (croquis)
 import { bx, sp, tube, type ListeO } from "../atelier/dessin";

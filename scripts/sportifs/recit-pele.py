@@ -27,9 +27,9 @@ SCENES = [
   "Bon. Brésil, 1940. Un bébé arrive dans une petite ville. Et l'électricité aussi, elle vient juste d'arriver dans la ville. Alors ses parents, ils l'appellent comme l'inventeur Thomas Edison. Edson. "
   "Et lui, il adore son prénom. Il trouve que ça fait sérieux. "
   "Sauf qu'à l'école, il arrive pas à dire le nom d'un gardien de but. Bilé. Il dit de travers. Et ses potes, ils se moquent, et ils se mettent à l'appeler Pelé. "
-  "Et il déteste ça ! Mais grave ! Un jour, il a même tapé un gars de sa classe à cause de ça. Deux jours d'exclusion. Pour le surnom le plus connu du monde. "
+  "Et il déteste ça ! Un jour, il a même tapé un gars de sa classe à cause de ça. Deux jours d'exclusion. Pour le surnom le plus connu du monde. "
   "Chez lui, y'a pas d'argent. Son père, il est footballeur, mais dans des petits clubs. Ça paye rien. Alors un vrai ballon, t'oublies. Il prend une chaussette, il la remplit de vieux chiffons, et il joue dans la rue. Pieds nus. "
-  "Avec ses copains, ils montent une équipe. Et comme personne a de chaussures, l'équipe, elle s'appelle… les Sans-Chaussures. J'te jure. "
+  "Avec ses copains, ils montent une équipe. Et comme personne a de chaussures, l'équipe, elle s'appelle… les Sans-Chaussures. "
   "Il cire les chaussures des autres. Il vend des cacahuètes devant le cinéma. Tout ça pour s'acheter un ballon. "
   "Et arrive juillet 1950. La Coupe du monde, elle est au Brésil. Dernier match, contre l'Uruguay. Le Brésil, il lui faut juste un match nul. Son père et ses potes, ils sont collés à la radio. Un zéro pour le Brésil ! C'est la fête ! Alors le petit, il sort jouer. Tranquille. "
   "Et quand il rentre… y'a plus un bruit. "
@@ -51,9 +51,9 @@ SCENES = [
   "1958. La Coupe du monde, c'est en Suède. Il a dix-sept ans. Et là, y'a deux problèmes. "
   "Un : son genou. Il s'est blessé juste avant de partir. "
   "Deux : le psychologue de l'équipe. Il a fait passer des tests à tout le monde. Et sur Pelé, il écrit qu'il est trop gamin. Qu'il a pas l'esprit de combat. Qu'il faut pas l'emmener. "
-  "L'entraîneur, il lit ça. Il hoche la tête. Et il lui répond, en gros, qu'il y connaît rien au foot. Si le genou va bien, le petit, il joue. "
+  "L'entraîneur, il lit ça. Il hoche la tête. Et il lui répond, en résumé, qu'il y connaît rien au foot. Si le genou va bien, le petit, il joue. "
   "Et y'a un autre truc dingue. Le Brésil a oublié d'envoyer les numéros des maillots ! Du coup, on les donne au hasard. Le gardien, il se retrouve avec le trois. N'importe quoi. Et le petit remplaçant, il tombe sur… le dix. "
-  "Le numéro dix. Le plus célèbre du monde, aujourd'hui. Au hasard, frère. "
+  "Le numéro dix. Le plus célèbre du monde, aujourd'hui. Au hasard. "
   "Les deux premiers matchs, il est sur le banc. Le troisième, il joue enfin. "
   "Et deux jours… non, attends. Deux jours après, c'est le quart de finale, contre le pays de Galles. Zéro à zéro. Ça passe pas. Et là, il est dos au but. Il contrôle de la poitrine, il se retourne, et boum. Au fond. "
   "Il court dans le filet, il ramasse le ballon. Et il l'embrasse. "
@@ -119,6 +119,8 @@ R = {
    "1940", "1950", "1958", "1959", "1961", "1962", "1966", "1969", "1970", "1974", "1975", "1977", "2022"],
  "scenes": SCENES,
 }
+_m = Path("histoires/sorties/sportif-pele/minutage.json")
+if _m.exists() and '"muet"' in _m.read_text(): raise SystemExit("récit gardé : des mots ont été retirés de la voix après coup (scripts/lots/muet.py)")
 Path("histoires/recits/sportif-pele.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 n = [len(s["texte"].split()) for s in SCENES]
 print("mots", n, sum(n), "caractères", sum(len(s["texte"]) for s in SCENES), "titre", len(R["titre"]))

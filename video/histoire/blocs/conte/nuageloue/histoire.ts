@@ -54,6 +54,10 @@ export const L0: V3 = [0, 0, 0];
 /** l'étal du loueur (tourné vers le milieu de la rue) ; le loueur devant */
 export const ETAL: V3 = [2.75, 0, -2.3], RY_ETAL = -0.55;
 export const LOUEUR: V3 = [2.1, 0, -1.23];
+/** pendant l'accroche et la balade, le loueur range son étal, hors du chemin */
+export const LOUEUR_FOND: V3 = [2.95, 0, -0.95];
+/** au milieu de la rue, il voit tout arriver (scènes 5 à 7) */
+export const LOUEUR_RUE: V3 = [1.5, 0, -2.75];
 export const LINA2: V3 = [0.66, 0, -1.2], LINA3: V3 = [-0.42, 0, 0.35], LINA5: V3 = [0.25, 0, 0.85];
 /** les six occupés */
 export const BANC: V3 = [-1.85, 0, -3.3], RY_BANC = 0.35;
@@ -62,6 +66,8 @@ export const DAME: V3 = [0.9, 0, -4.3], LIVREUR: V3 = [-0.95, 0, -5.2];
 export const ETAL_F: V3 = [2.15, 0, -5.5], FLEURISTE: V3 = [2.1, 0, -6.55];
 /** Lina s'en va fièrement, le nuage au bout de la laisse */
 export const jLina = (d: Donnees): Trajet => trajet([[0.72, -1.05], [0.1, 0.3], [-0.12, 1.15]], E(d).c("s3p1") - 0.35, 1.45, { ryFin: 0 });
+/** Accroche : le nuage, au bord des larmes, tire Lina par la laisse ; elle court derrière, déjà lancée à l'image 0. */
+export const J_FUITE: Trajet = trajet([[0.35, -3.5], [0.1, -1.5], [-0.15, 0.15]], -0.55, 2.5, { ryFin: 0 });
 export const cap = (a: V3, b: V3): number => Math.atan2(b[0] - a[0], b[2] - a[2]);
 /** soleil : direction (du monde vers lui) */
 export const SOLEIL: V3 = [-0.16, 0.27, -0.95];

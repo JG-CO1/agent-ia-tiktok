@@ -89,7 +89,7 @@ export const NuageVif: React.FC<{ E: EtatNuage; laisse?: V3[]; bal?: number }> =
     o.levre.visible = E.bouche.lev > 0.04; if (o.levre.visible) { tuyau(b.levre, b.ep.map((x) => x * e), { seg: 14 }, o.levre.geometry); o.levre.material.color.set(COUL.levre(E.teinte)); }
     o.larme.visible = E.larme > 0.02; if (o.larme.visible) { const p = V.pt(OEIL.x + 0.1, OEIL.y - OEIL.h * 0.86, 0.045), k = E.larme * 0.27 * e; o.larme.matrix.copy(tr(null, p, [0, 0, 0.1 * Math.sin(E.T * 19) * E.larme], [k * (1 + 0.05 * Math.sin(E.T * 23)), k * (1 + 0.09 * Math.sin(E.T * 17)), k])); o.larme.matrixWorldNeedsUpdate = true; }
     const c = collier(E, V); tuyau(c.P, 0.052 * e, { seg: 10, ferme: true, N: c.N, plat: 0.42 }, o.col.geometry);
-    const Et = etiquette(E, V, bal); o.anneau.matrix.copy(Et).multiply(tr(null, [0, -0.06, 0.02])); o.plaque.matrix.copy(Et).multiply(tr(null, [0, -0.25, 0.02])); o.lu.matrix.copy(Et).multiply(tr(null, [0, -0.25, 0.058])); for (const m of [o.anneau, o.plaque, o.lu]) m.matrixWorldNeedsUpdate = true;
+    const Et = etiquette(E, V, bal); o.anneau.matrix.copy(Et).multiply(tr(null, [0, -0.06, 0.02])); o.plaque.matrix.copy(Et).multiply(tr(null, [0, -0.25, 0.02])); o.lu.matrix.copy(Et).multiply(tr(null, [0, -0.25, 0.076])); for (const m of [o.anneau, o.plaque, o.lu]) m.matrixWorldNeedsUpdate = true;
     o.lai.visible = !!laisse; if (laisse) tuyau(laisse, 0.021, { seg: 8 }, o.lai.geometry);
   }, [o, E, laisse, bal]);
   return <primitive object={o.g} />;

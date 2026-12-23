@@ -97,7 +97,7 @@ export const toc = (d: Donnees, T: number): number => { let k = 0; for (const x 
 function calculePull(d: Donnees, T: number): Pull | null {
   const s = seg(d, T), e = E(d);
   if (s === "retour") { // image 0 : il la serre, tout seul, sur le pas de la porte
-    const fort = fen(T, 0.45, 0.6, 0.7, 1.15), se = 0.5 + 0.5 * Math.sin(T * 3.1), m = etreinte(1, { ...HUG, y0: 0.98, y1: 0.84, serre: 0.4 * se + 1.6 * fort });
+    const fort = fen(T, 0.45, 0.6, 0.7, 1.15), se = 0.5 + 0.5 * Math.sin(T * 3.1), m = melF(LARGES, etreinte(1, { ...HUG, y0: 0.98, y1: 0.84, serre: 0.4 * se + 1.6 * fort }), k01(T, -0.42, 0.3), 0.35); // à l'image 0, les manches sont déjà en train de se refermer
     return { p: [PORTE_X - 0.02, SEUIL - 0.02, 0.84], ry: PI, haut: 0.96 + 0.015 * se - 0.03 * fort, flexion: 0.2 + 0.06 * fort, roulis: 0.03 * Math.sin(T * 2.3), col: [-0.35 - 0.12 * fort, 0.1 * Math.sin(T * 1.7), -0.12], g: m, d: m, sol: SEUIL - 0.02, neige: 0.85, T };
   }
   if (s === "pied") {

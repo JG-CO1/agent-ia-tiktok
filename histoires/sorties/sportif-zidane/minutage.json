@@ -1973,13 +1973,15 @@
       "texte": "J'te",
       "debut": 102.70814432989691,
       "fin": 102.90092783505155,
-      "scene": 2
+      "scene": 2,
+      "muet": true
     },
     {
       "texte": "jure.",
       "debut": 102.98340206185567,
       "fin": 103.43701030927835,
-      "scene": 2
+      "scene": 2,
+      "muet": true
     },
     {
       "texte": "Et",
@@ -2867,7 +2869,8 @@
       "texte": "frère…",
       "debut": 145.9937113402062,
       "fin": 146.529793814433,
-      "scene": 2
+      "scene": 2,
+      "muet": true
     },
     {
       "texte": "il",
@@ -4073,7 +4076,8 @@
       "texte": "gros",
       "debut": 212.61226804123712,
       "fin": 212.81845360824744,
-      "scene": 3
+      "scene": 3,
+      "muet": true
     },
     {
       "texte": "!",
@@ -7421,7 +7425,8 @@
       "texte": "frère.",
       "debut": 390.3442268041237,
       "fin": 390.83907216494845,
-      "scene": 5
+      "scene": 5,
+      "muet": true
     },
     {
       "texte": "Le",

@@ -159,7 +159,9 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
   switch (pl) {
     case "fente": case "deux": {
       const f = F("grand", "haut", "o", [-0.6, 0.2]);
-      return [leo(S0, -0.06, assis(T, 0, { torse: 0.1 + 0.05 * k01(T, 0.2, 0.9), tete: [-0.16, 0.05, 0.05] }), f, T, { posture: "assis", non: true, etat: { saisit: ["tabouret"] } })];
+      // image 0 : il est déjà en train de sursauter (les mains montent, le buste recule), puis il se penche vers la bande
+      const u = 1 - (1 - borne((T + 0.12) / 0.55)) ** 2.4, v = k01(T, 0.55, 1.15), h = 0.03 * Math.sin(T * 19);
+      return [leo(S0, -0.06, assis(T, 0, { torse: mel(0.24, -0.1, u) + 0.24 * v, tete: [mel(0.1, -0.2, u) - 0.04 * v, mel(0.2, -0.02, u) + 0.05 * v, 0.05 + h * 0.5], bg: [mel(-0.6, -1.0, u) + 0.12 * v, 0.2, mel(-0.9, -1.75, u) + h], bd: [mel(-0.6, -1.05, u) + 0.12 * v, -0.2, mel(-0.9, -1.7, u) - h] }), f, T, { posture: "assis", non: true, etat: { saisit: ["tabouret"] } })];
     }
     case "jure": {
       const f = k01(T, e.montre, e.montre + 0.32), q = tenueVisage(T, f, "deux"), voit = T > e.approche;
@@ -340,8 +342,10 @@ function maison(d: Donnees, T: number, pl: "separes" | "canape" | "tele"): Acteu
 }
 
 /** Papa à gauche, maman à droite, chacun sa valise, à trois mètres l'un de l'autre. */
+/** « Au même endroit » : papa et maman, enfin côte à côte. */
+const ENSEMBLE: V3[] = [[-6.1, 0, 0.72], [-6.1, 0, -0.72]];
 function parents(d: Donnees, T: number, pl: "dehors" | "memeGare"): ActeurM[] {
-  const e = E(d), [P, M] = PARENTS, r = PI / 2, g = pl === "memeGare" ? 1 : 0;
+  const e = E(d), r = PI / 2, g = pl === "memeGare" ? 1 : 0, pres = g && T >= e.endroit - 0.08, [P, M] = pres ? ENSEMBLE : PARENTS;
   const vP = k01(T, e.papa - 0.25, e.papa + 0.1), vM = k01(T, e.maman - 0.1, e.maman + 0.2), sou = pl === "memeGare" ? k01(T, e.endroit - 0.45, e.endroit) : 0, cou = fen(T, e.endroit - 0.1, e.endroit + 0.2, e.endroit + 0.9, e.endroit + 1.3) * g;
   // corps tournés vers la cabine, un peu l'un vers l'autre
   const rp = r + 0.34 * (0.4 + 0.6 * g), rm = r - 0.34 * (0.4 + 0.6 * g);
@@ -351,7 +355,7 @@ function parents(d: Donnees, T: number, pl: "dehors" | "memeGare"): ActeurM[] {
   const fm = g ? F("normal", sou > 0.5 ? "doux" : "haut", sou > 0.5 ? "sourire" : "o", [-0.8, 0], sou > 0.5 ? ["joues", "cils"] : ["cils"]) : F("grand", "haut", "o", [0, 0], ["cils"]);
   const va = (p: V3, ry: number, c: string, s: number) => (L: ListeO): void => { const b = loc(p, ry, [s * 0.98, 0, -0.5]); valise(L, tr(null, b, [0, ry, 0]), c, "#F2E2CC", 1.0); for (const x of [-0.14, 0.14]) { const q = loc(b, ry, [x, 1.16, -0.1]); bx(L, q, [0.035, 0.3, 0.035], "#B9C2CC", "metal", undefined, null, undefined, false); } const h = loc(b, ry, [0, 1.3, -0.1]); bx(L, h, [0.34, 0.05, 0.05], "#2A2E38", "mat", [0, ry, 0], null, undefined, false); };
   const A = [papa(P, rp, pp, fp, T, { non: true, plus: va(P, rp, "#2F6F7E", 1) }), maman(M, rm, pm, fm, T, { non: true, plus: va(M, rm, "#D89A2E", -1) })];
-  if (g) {
+  if (g && !pres) {
     const a: V3 = [-4.1, 0, 0.51], b: V3 = [-4.1, 0, -0.51], q = -PI / 2;
     A.push(leo(a, q, deb(a, q, EJ, T, 0, { tete: [0.2 * Math.sin(T * 1.4), -0.1, 0.02], bd: [0.1, 0.02, -0.12] }), F("grand", "haut", "sourire"), T, { bonnet: [0, 0.2, 0], etat: { touche: ["enzo"] } }), enzo(b, q, deb(b, q, EJ, T, 1, { tete: [0.2 * Math.sin(T * 1.4 + 2), -0.1, -0.02], bg: [0.1, -0.02, -0.12] }), F("grand", "haut", "sourire"), T, { bonnet: [0, -0.24, 0], etat: { touche: ["leo"] } }));
   }

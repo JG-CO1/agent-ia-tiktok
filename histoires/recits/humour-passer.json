@@ -15,7 +15,7 @@
     "titre": "J'ai un bouton « PASSER » à côté des gens… j'ai fait n'importe quoi 😂",
     "bio": [
       "Ma tante raconte ses vacances. Et là, à côté d'sa tête, y'a un bouton « passer ».",
-      "J'ai tout passé, frérot. Même c'qu'il fallait pas."
+      "J'ai tout passé. Même c'qu'il fallait pas."
     ],
     "question": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
     "rappel": "",
@@ -120,11 +120,11 @@
     },
     {
       "titre": "Comme une pub",
-      "texte": "J'te jure, frérot ! À côté d'sa tête ! Comme sur les pubs ! Passer.",
+      "texte": "J'te jure ! À côté d'sa tête ! Comme sur les pubs ! Passer.",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "J'te jure, frérot ! À côté d'sa tête ! Comme sur les pubs !",
+          "texte": "J'te jure ! À côté d'sa tête ! Comme sur les pubs !",
           "pause_avant": 0.35
         },
         {
@@ -136,7 +136,7 @@
     },
     {
       "titre": "Le dessert",
-      "texte": "…et c'est là qu'on a perdu la tente ! Elle était d'jà au dessert, gros !",
+      "texte": "…et c'est là qu'on a perdu la tente ! Elle était d'jà au dessert !",
       "repliques": [
         {
           "qui": "tante",
@@ -145,7 +145,7 @@
         },
         {
           "qui": "rayan",
-          "texte": "Elle était d'jà au dessert, gros !",
+          "texte": "Elle était d'jà au dessert !",
           "pause_avant": 0.35
         }
       ]

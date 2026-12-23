@@ -35,7 +35,7 @@ function rideauEntree(L: ListeO, T: number, leve: number, vent = 0, coude = 0): 
     cy(L, [-CX - 0.02 + Math.sin(a) * h * 0.5 + (i % 2 ? 0.03 : -0.03), y1 - Math.cos(a) * h * 0.5, z], [0.17 + 0.07 * leve, h, 0.17], i % 2 ? "#EDAE34" : "#CF8E20", "tissu", [0, 0, -a], null, undefined, "~rideau");
   }
 }
-const GAP: Partial<Record<Plan, [number, number]>> = { rideau: [-0.42, 0.58], syllabes: [0.08, 1.1] };
+const GAP: Partial<Record<Plan, [number, number]>> = { rideau: [-0.74, 0.8], syllabes: [0.08, 1.1] };
 
 // ------------------------------------------------------------------ La maison qui se fend comme un gâteau
 const demi = (k: 0 | 1) => texture(`cab-demi|${k}`, 320, 640, (c) => { c.fillStyle = "#FBF8F0"; c.fillRect(0, 0, 320, 640); c.drawImage(texPhoto(BANDES.quatre[3]).image as CanvasImageSource, k ? -320 : 0, 0, 640, 640); });
@@ -82,12 +82,14 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     bx(L, [CX + 2.1, -0.02, -0.45], [4.3, 0.06, 9], "#59626E", "carrelage", undefined, null, undefined, false);
     bx(L, [-5.2, -0.06, -0.45], [7.7, 0.06, 12], "#CFC6B6", "carrelage", undefined, null, undefined, false); bx(L, [-6, 2.5, -0.45], [0.2, 5, 14], "#D9C8AC", "pierre", undefined, null, undefined, false);
   }
+  if (ou === "face" || ou === "vitre" || ou === "dos") // le sol continue des deux côtés : la caméra recule pour montrer les corps entiers
+    for (const [z, l] of ou === "dos" ? [[-7.32, 10]] : [[6.42, 10]]) bx(L, [0, -0.045, z], [9, 0.084, l], "#59626E", "carrelage", undefined, null, undefined, false);
   if (pl === "euros") { // le monnayeur sur pied
     const [x, y, z] = MONNAIE; bx(L, [x, y - 0.17, z], [0.4, 0.34, 0.2], "#B4BECB", "metal", undefined, null, undefined, "monnayeur"); cy(L, [x, (y - 0.34) / 2, z], [0.12, y - 0.34, 0.12], "#5A6678", "metal", undefined, null, undefined, "monnayeur"); bx(L, [x, y + 0.004, z], [0.3, 0.02, 0.07], "#12161D", "mat", undefined, null, undefined, F);
     pq(L, [x, y - 0.17, z + 0.102], [0.32, 0.24], texTexte("mon", 256, 192, "#FFD23A", [["2 €", 1, "#C0202A"]], { bord: "#C0202A" }), { rug: 0.7 });
   }
   if (pl === "quatre") { bx(L, [0, 0.18, -0.82], [2.3, 0.36, 0.62], "#2F6F7E", "lisse", undefined, null, undefined, "valise"); bx(L, [0, 0.18, -0.5], [0.4, 0.06, 0.05], "#F2E2CC", "cuir", undefined, null, undefined, F); }
-  if (ou !== "dos") {
+  if (ou !== "dos" || pl === "rideau") {
     let trou: [number, number] | null = GAP[pl] ?? null;
     if (pl === "pousse") { const k = 1 - (1 - k01(T, e.ouvre, e.ouvre + 0.16)) ** 2; trou = T < e.fesse ? [mel(0.3, -0.36, k), mel(0.3, 0.94, k)] : [0.62, 1.06]; }
     if (pl === "depuis") trou = [0.62, 1.06];
@@ -100,14 +102,14 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 }
 
 // ------------------------------------------------------------------ La fente de l'image 0
-export const CAM0 = viser([-0.12, 1.84, 2.72], [0, 1.94, 0.32], 53, 0.72, 0.42) as Cam;
-export const FENTE: V3 = devant(CAM0, -0.5, 0.64, 1.5);
+export const CAM0 = viser([-0.1, 1.8, 4.6], [0, 1.45, 0.3], 50, 0.66, 0.47) as Cam;
+export const FENTE: V3 = devant(CAM0, -0.63, 0.7, 2.0);
 const RYF = Math.atan2(CAM0.pos[0] - FENTE[0], CAM0.pos[2] - FENTE[2]);
 type Fente = { p: V3; ry: number };
 export const FENTE0: Fente = { p: FENTE, ry: RYF };
 /** « On était quatre » : même cadre que l'image 0, plus large (ils sont quatre derrière la bande). */
-export const CAM4 = viser([-0.16, 1.92, 4.15], [0, 1.95, 0.2], 60, 0.655, 0.39) as Cam;
-const F4: V3 = devant(CAM4, -0.66, 0.62, 1.62);
+export const CAM4 = viser([-0.5, 1.9, 5.3], [0, 1.6, 0], 50, 0.62, 0.45) as Cam;
+const F4: V3 = devant(CAM4, -0.6, 0.72, 1.9);
 export const FENTE4: Fente = { p: F4, ry: Math.atan2(CAM4.pos[0] - F4[0], CAM4.pos[2] - F4[2]) };
 /** Repère de la bande qui sort de la fente (`k` 0..1 sortie). */
 export const bandeFente = (k: number, f: Fente = FENTE0): M4 => tr(null, [f.p[0], f.p[1] + (1 - k) * H_BANDE, f.p[2]], [0, f.ry, 0]);

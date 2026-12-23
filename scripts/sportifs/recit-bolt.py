@@ -113,6 +113,8 @@ R = {
    "1986", "2001", "2002", "2004", "2007", "2008", "2009", "2011", "2012", "2013", "2016", "2017", "2018", "2020"],
  "scenes": SCENES,
 }
+_m = Path("histoires/sorties/sportif-bolt/minutage.json")
+if _m.exists() and '"muet"' in _m.read_text(): raise SystemExit("récit gardé : des mots ont été retirés de la voix après coup (scripts/lots/muet.py)")
 Path("histoires/recits/sportif-bolt.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
 n = [len(s["texte"].split()) for s in SCENES]
 print("mots", n, sum(n), "caractères", sum(len(s["texte"]) for s in SCENES), "titre", len(R["titre"]))

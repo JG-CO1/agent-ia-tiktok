@@ -9,7 +9,7 @@ import { FOND, fixe, type Lieu } from "./lieux";
 
 const LIEU: Partial<Record<Plan, Lieu>> = {
   enzo: "gare", anniv: "gare", avant: "gare", fou: "gare", dehors: "gareApres", memeGare: "gareApres", question: "gareApres",
-  bornes: "voie", separes: "maquette", canape: "maquette", tele: "maquette", fesse: "dos", rideau: "vitre", cache: "coupe", sous: "coupe", train: "train",
+  bornes: "voie", separes: "maquette", canape: "maquette", tele: "maquette", fesse: "dos", rideau: "dos", cache: "coupe", sous: "coupe", train: "train",
 };
 export const lieuDe = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)] ?? "face";
 const CHAUD: Plan[] = ["chacun", "fesse", "avant", "enzo", "tabouret", "quatre", "question"];

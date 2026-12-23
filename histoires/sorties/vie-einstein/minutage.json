@@ -3563,7 +3563,8 @@
       "texte": "frère…",
       "debut": 199.23082474226806,
       "fin": 200.0277319587629,
-      "scene": 2
+      "scene": 2,
+      "muet": true
     },
     {
       "texte": "il",
@@ -5645,7 +5646,8 @@
       "texte": "gros",
       "debut": 326.94216494845364,
       "fin": 327.27206185567013,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "!",
@@ -5951,13 +5953,15 @@
       "texte": "J'te",
       "debut": 342.94216494845364,
       "fin": 343.1071134020619,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "jure.",
       "debut": 343.18958762886604,
       "fin": 343.7256701030928,
-      "scene": 4
+      "scene": 4,
+      "muet": true
     },
     {
       "texte": "Dans",
