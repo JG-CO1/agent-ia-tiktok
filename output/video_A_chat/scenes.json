@@ -1,0 +1,435 @@
+{
+ "titre": "Tous les soirs, mon chat met une cravate et il sort… alors je l'ai suivi",
+ "duree_s": 71.02,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 191,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La cravate",
+   "debut_s": 0,
+   "fin_s": 4.42,
+   "texte": "Tous les soirs, mon chat met une cravate. Et il sort. J'te jure.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Tous les soirs, mon chat met une cravate. Et il sort. J'te jure.",
+     "debut_s": 0.1,
+     "fin_s": 4.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "miroir",
+     "debut_s": 0,
+     "duree_s": 2.33,
+     "image": "Le chat noue sa cravate au miroir"
+    },
+    {
+     "id": "sort",
+     "debut_s": 2.33,
+     "duree_s": 0.88,
+     "image": "Et il sort"
+    },
+    {
+     "id": "jure",
+     "debut_s": 3.21,
+     "duree_s": 1.14,
+     "image": "J'te jure"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Six heures pile",
+   "debut_s": 4.42,
+   "fin_s": 13.58,
+   "texte": "On l'a adopté y'a un an, au refuge. Il s'appelle Patate. Il dort, il mange, il fait rien. Un chat, quoi. Sauf qu'à six heures pile… cravate.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "On l'a adopté y'a un an, au refuge. Il s'appelle Patate. Il dort, il mange, il fait rien. Un chat, quoi. Sauf qu'à six heures pile… cravate.",
+     "debut_s": 4.42,
+     "fin_s": 13.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "refuge",
+     "debut_s": 4.36,
+     "duree_s": 3.35,
+     "image": "Au refuge, il y a un an"
+    },
+    {
+     "id": "rien",
+     "debut_s": 7.7,
+     "duree_s": 3.2,
+     "image": "Il dort, il mange, il fait rien"
+    },
+    {
+     "id": "pile",
+     "debut_s": 10.9,
+     "duree_s": 2.62,
+     "image": "Six heures pile… cravate"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le bouton",
+   "debut_s": 13.58,
+   "fin_s": 21.22,
+   "texte": "Hier, c'était l'réveillon. Et même là, il est sorti. Alors j'l'ai suivi. Il attend au feu. Il appuie sur l'bouton. Tranquille.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Hier, c'était l'réveillon. Et même là, il est sorti. Alors j'l'ai suivi. Il attend au feu. Il appuie sur l'bouton. Tranquille.",
+     "debut_s": 13.58,
+     "fin_s": 21.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "reveillon",
+     "debut_s": 13.52,
+     "duree_s": 3.2,
+     "image": "Le soir du réveillon"
+    },
+    {
+     "id": "bonhomme",
+     "debut_s": 16.72,
+     "duree_s": 1.2,
+     "image": "Alors je l'ai suivi"
+    },
+    {
+     "id": "bouton",
+     "debut_s": 17.92,
+     "duree_s": 2.25,
+     "image": "Il appuie sur le bouton"
+    },
+    {
+     "id": "tranquille",
+     "debut_s": 20.17,
+     "duree_s": 0.98,
+     "image": "Tranquille"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Monsieur Patate",
+   "debut_s": 21.22,
+   "fin_s": 25.82,
+   "texte": "Et il rentre… à la maison d'retraite. Bonsoir, monsieur Patate.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Et il rentre… à la maison d'retraite.",
+     "debut_s": 21.22,
+     "fin_s": 24.07
+    },
+    {
+     "qui": "accueil",
+     "texte": "Bonsoir, monsieur Patate.",
+     "debut_s": 24.03,
+     "fin_s": 25.73
+    }
+   ],
+   "plans": [
+    {
+     "id": "tilleuls",
+     "debut_s": 21.16,
+     "duree_s": 2.82,
+     "image": "À la maison de retraite"
+    },
+    {
+     "id": "accueil",
+     "debut_s": 23.97,
+     "duree_s": 1.79,
+     "image": "Bonsoir, monsieur Patate"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Chambre douze",
+   "debut_s": 25.82,
+   "fin_s": 33.44,
+   "texte": "Chambre douze, y'a un vieux monsieur. Tout seul, devant un jeu d'échecs. Et mon chat, il s'assoit en face. Et il JOUE.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Chambre douze, y'a un vieux monsieur. Tout seul, devant un jeu d'échecs. Et mon chat, il s'assoit en face. Et il JOUE.",
+     "debut_s": 25.82,
+     "fin_s": 33.12
+    }
+   ],
+   "plans": [
+    {
+     "id": "couloir",
+     "debut_s": 25.76,
+     "duree_s": 1.09,
+     "image": "Chambre douze"
+    },
+    {
+     "id": "seul",
+     "debut_s": 26.86,
+     "duree_s": 3.27,
+     "image": "Tout seul devant un jeu d'échecs"
+    },
+    {
+     "id": "assoit",
+     "debut_s": 30.13,
+     "duree_s": 2,
+     "image": "Mon chat s'assoit en face"
+    },
+    {
+     "id": "joue",
+     "debut_s": 32.13,
+     "duree_s": 1.25,
+     "image": "Et il joue"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "En retard",
+   "debut_s": 33.44,
+   "fin_s": 36.4,
+   "texte": "T'es en retard, Marcel. Marcel ?!",
+   "repliques": [
+    {
+     "qui": "albert",
+     "texte": "T'es en retard, Marcel.",
+     "debut_s": 33.44,
+     "fin_s": 35.14
+    },
+    {
+     "qui": "jade",
+     "texte": "Marcel ?!",
+     "debut_s": 35.14,
+     "fin_s": 36.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "retard",
+     "debut_s": 33.38,
+     "duree_s": 1.7,
+     "image": "T'es en retard, Marcel"
+    },
+    {
+     "id": "quoi",
+     "debut_s": 35.08,
+     "duree_s": 1.25,
+     "image": "Marcel ?!"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Cinquante ans",
+   "debut_s": 36.4,
+   "fin_s": 44.12,
+   "texte": "Marcel, c'était son meilleur ami. Ils ont joué ensemble tous les soirs. Pendant cinquante ans. Il est parti l'année dernière.",
+   "repliques": [
+    {
+     "qui": "accueil",
+     "texte": "Marcel, c'était son meilleur ami. Ils ont joué ensemble tous les soirs. Pendant cinquante ans.",
+     "debut_s": 36.4,
+     "fin_s": 41.8
+    },
+    {
+     "qui": "accueil",
+     "texte": "Il est parti l'année dernière.",
+     "debut_s": 41.94,
+     "fin_s": 43.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "dame",
+     "debut_s": 36.34,
+     "duree_s": 2.15,
+     "image": "C'était son meilleur ami"
+    },
+    {
+     "id": "cinquante",
+     "debut_s": 38.48,
+     "duree_s": 3.4,
+     "image": "Tous les soirs, pendant cinquante ans"
+    },
+    {
+     "id": "parti",
+     "debut_s": 41.88,
+     "duree_s": 2.18,
+     "image": "Il est parti l'année dernière"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Il avait un chat",
+   "debut_s": 44.12,
+   "fin_s": 47,
+   "texte": "Et Marcel… il avait un chat.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Et Marcel… il avait un chat.",
+     "debut_s": 44.12,
+     "fin_s": 46.76
+    }
+   ],
+   "plans": [
+    {
+     "id": "chaton",
+     "debut_s": 44.06,
+     "duree_s": 2.87,
+     "image": "Il avait un chat"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Il a continué",
+   "debut_s": 47,
+   "fin_s": 55.54,
+   "texte": "Patate. Toute sa vie, il l'a vu mettre sa cravate, et partir voir son pote. Alors quand Marcel est plus revenu… bah lui, il a continué.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Patate. Toute sa vie, il l'a vu mettre sa cravate, et partir voir son pote. Alors quand Marcel est plus revenu… bah lui, il a continué.",
+     "debut_s": 47,
+     "fin_s": 55.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "patate",
+     "debut_s": 46.94,
+     "duree_s": 1.75,
+     "image": "Patate"
+    },
+    {
+     "id": "vu",
+     "debut_s": 48.68,
+     "duree_s": 2.91,
+     "image": "Il l'a vu mettre sa cravate"
+    },
+    {
+     "id": "revenu",
+     "debut_s": 51.59,
+     "duree_s": 1.89,
+     "image": "Quand Marcel n'est plus revenu"
+    },
+    {
+     "id": "tiroir",
+     "debut_s": 53.48,
+     "duree_s": 2,
+     "image": "Lui, il a continué"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "La chaise",
+   "debut_s": 55.54,
+   "fin_s": 61.43,
+   "texte": "J'savais plus quoi dire. J'ai pris une chaise. Et l'monsieur m'a regardée. Tu joues, toi ?",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "J'savais plus quoi dire. J'ai pris une chaise. Et l'monsieur m'a regardée.",
+     "debut_s": 55.54,
+     "fin_s": 59.64
+    },
+    {
+     "qui": "albert",
+     "texte": "Tu joues, toi ?",
+     "debut_s": 59.78,
+     "fin_s": 61.04
+    }
+   ],
+   "plans": [
+    {
+     "id": "chaise",
+     "debut_s": 55.48,
+     "duree_s": 2.62,
+     "image": "J'ai pris une chaise"
+    },
+    {
+     "id": "joues",
+     "debut_s": 58.1,
+     "duree_s": 3.27,
+     "image": "Tu joues, toi ?"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "À deux",
+   "debut_s": 61.43,
+   "fin_s": 66.88,
+   "texte": "Maintenant, on y va à deux. Moi, j'perds tout l'temps. Et Patate… il l'laisse gagner.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Maintenant, on y va à deux. Moi, j'perds tout l'temps. Et Patate… il l'laisse gagner.",
+     "debut_s": 61.43,
+     "fin_s": 66.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "deux",
+     "debut_s": 61.37,
+     "duree_s": 1.6,
+     "image": "Maintenant on y va à deux"
+    },
+    {
+     "id": "perds",
+     "debut_s": 62.97,
+     "duree_s": 1.31,
+     "image": "Moi, je perds tout le temps"
+    },
+    {
+     "id": "laisse",
+     "debut_s": 64.28,
+     "duree_s": 2.54,
+     "image": "Patate le laisse gagner"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 66.88,
+   "fin_s": 70,
+   "texte": "Et toi, ton animal, il fait quoi quand t'es pas là ?",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Et toi, ton animal, il fait quoi quand t'es pas là ?",
+     "debut_s": 66.88,
+     "fin_s": 69.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 66.82,
+     "duree_s": 4.18,
+     "image": "Et toi, ton animal ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, ton animal, il fait quoi quand t'es pas là ?"
+}
