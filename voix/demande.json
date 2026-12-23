@@ -1,1 +1,27 @@
-{"liste":true,"n":1}
+{
+ "n": 1798027469,
+ "voix": [
+  {
+   "id": "ep001",
+   "voix_id": "jsScnYkNNda9Q1NES5nn",
+   "texte": "Lui, il nous écrase.\n\nQuatre fois plus riche que la France !\n\nEt il est plus petit que l'Île-de-France.\n\nLe pire ? En mille neuf cent quatre-vingt-dix, c'est nous qui l'écrasions.\n\nEt puis il a trouvé un truc. Sous la mer.\n\nMille neuf cent cinquante. Le Qatar, c'est du sable, vingt-cinq mille habitants, et du pétrole.\n\nRésultat : six fois plus riche que nous, par habitant.\n\nMille neuf cent soixante-treize, le prix du pétrole explose. Et lui, il s'envole.\n\nNous, on court derrière. Voitures, trains, avions. On lâche rien.\n\nEt là, années quatre-vingt : le pétrole se casse la figure.\n\nLe Qatar tombe. Tombe. Tombe.\n\nMille neuf cent quatre-vingt-trois : on le double ! C'est plié.\n\nSauf que sous la mer, il a le plus grand gisement de gaz du monde.\n\nProblème : le gaz, ça rentre pas dans un bateau. Pendant vingt-cinq ans, il dort dessus.\n\nAlors il le refroidit. À moins cent soixante-deux degrés ! Le gaz devient liquide, et il prend six cents fois moins de place.\n\nFin mille neuf cent quatre-vingt-seize, le premier bateau part. Et là…\n\nIl nous repasse devant. Et il s'arrête plus !\n\nQuatre fois la France. Il rachète le PSG. Il organise la Coupe du monde.\n\nSauf que le gaz, un jour, y'en aura plus. Et ce jour-là, c'est qui qui écrase l'autre ?",
+   "reglages": {
+    "stability": 0.36,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "speed": 1.12
+   }
+  },
+  {
+   "id": "ep002",
+   "voix_id": "FvmvwvObRqIHojkEGh5N",
+   "texte": "T'es millionnaire ? Bravo. T'es un insecte.\n\nLui, il a un milliard. Et l'écart, personne l'imagine.\n\nUn million de secondes, c'est onze jours.\n\nUn milliard de secondes ? Trente et un ans !\n\nEn billets de cent, un million, ça fait un mètre de haut.\n\nUn milliard, ça fait un kilomètre. Trois tours Eiffel, l'une sur l'autre.\n\nUne maison à deux cent cinquante mille ? Toi, t'en achètes quatre. Lui, quatre mille. Une ville entière.\n\nAvec deux mille euros par mois, faut bosser quarante-deux ans pour un million. Et pour un milliard ? Quarante-deux mille ans. Fallait commencer avec les mammouths !\n\nAllez, on claque mille euros par jour. Toi, t'es à sec en deux ans et neuf mois.\n\nLui ? Il lui faut deux mille sept cents ans. Il aurait dû commencer sept cents ans avant Jésus-Christ !\n\nEt encore, j'ai triché. Parce que son argent, il bosse à sa place.\n\nÀ trois pour cent par an, ça lui fait quatre-vingt-deux mille euros. Par jour !\n\nIl en claque mille, il en gagne quatre-vingt-deux mille. Il peut même plus être ruiné.\n\nTon million ? Il le regagne en douze jours. En dormant.\n\nLe pire, c'est que si tu lui voles un million, il lui en reste neuf cent quatre-vingt-dix-neuf. Il le sent même pas.\n\nAlors la prochaine fois que tu te crois riche… lève la tête.",
+   "reglages": {
+    "stability": 0.36,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "speed": 1.12
+   }
+  }
+ ]
+}
