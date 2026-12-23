@@ -58,6 +58,9 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 - Plusieurs rendus : `bash tools/file.sh "ep003 v1" "ep004 v1"` les enchaîne.
 - Miniatures : `src/lib/affiche.tsx` + `src/minis/index.tsx` (grand visage en haut, 2 à 4 mots au milieu, victime en bas).
 
+## Ranger sur le Mac de Gabriel (demande du 23 déc. 2026, à CHAQUE vidéo)
+Dossier `/Users/gabrielturgot/Movies/Qui Est Devant/NN Sujet court/` avec `Video.mp4`, `Miniature.jpg`, `Titre et bio.txt`. Envoyer d'abord la vidéo avec SendUserFile, puis `device_commit_files` : la vidéo par son `file_uuid`, la miniature et le texte par `/mnt/user-data/outputs/`. Vérifier avec `device_list_dir`. `device_bash` est lent, inutile ici. Noms de dossiers : lettres, chiffres, espaces seulement.
+
 ## Publier sur YouTube (accord du 23 déc. 2026 pour les épisodes 1 et 2 ; demander pour les suivants)
 - Accès séparé de la chaîne Roblox, limité à « envoyer » et « lire » (ni modifier ni supprimer). `tools/youtube.mjs` refuse toute autre chaîne que @quiestdevant.
 - Première fois : `{"action":"lien"}` dans `youtube/demande.json`, Gabriel ouvre `youtube/lien.json`, autorise lui-même, copie l'adresse 127.0.0.1 ; puis `tools/youtube-code.mjs`, commit, push.
