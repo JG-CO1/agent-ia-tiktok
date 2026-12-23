@@ -1,0 +1,248 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "planetarium",
+  "episode": "planetarium-mamie",
+  "id": "planetarium-mamie",
+  "titre": "MA MAMIE DÉVISSE LES ÉTOILES… ET Y'EN A UNE QU'ELLE M'INTERDIT D'TOUCHER",
+  "publication": {
+    "titre": "Ma mamie dévisse les étoiles… et y'en a une qu'elle m'interdit d'toucher",
+    "bio": [
+      "Ma mamie, elle garde la nuit pour tout l'monde. Et y'a une étoile qu'j'ai pas l'droit d'toucher.",
+      "Un samedi, tout l'ciel s'est éteint. Et là, j'ai compris pourquoi."
+    ],
+    "question": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?",
+    "rappel": "Règle n°27 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Mamie",
+      "#Etoiles",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ma mamie, elle dévisse les étoiles.",
+      "gardee": true
+    },
+    {
+      "texte": "Y'a une étoile que personne a l'droit d'toucher."
+    },
+    {
+      "texte": "Le ciel est tombé en panne. Ma mamie était dedans."
+    },
+    {
+      "texte": "Ma mamie garde la nuit. Et elle a peur du noir."
+    },
+    {
+      "texte": "Trois mille étoiles. Et c'est ma mamie qui change les ampoules."
+    }
+  ],
+  "twist": "Maya (13 ans, narratrice) aide sa mamie, qui entretient le ciel du planétarium : trois mille ampoules, et une échelle immense. Quand une étoile grille, mamie grimpe, la dévisse, en remet une. Maya a le droit de toutes les toucher, sauf une : la toute petite, au-dessus de la porte. Un samedi, deux cents personnes dans la salle, mamie tout en haut de l'échelle, et tout s'éteint. Dans le noir, Maya entend sa mamie respirer trop fort. Elle comprend : la petite étoile est sur pile, c'est papi qui l'avait installée, pour que mamie ne soit jamais dans le noir. Mamie garde la nuit pour tout le monde, et elle a peur du noir. Et la pile est morte. Maya allume son téléphone. Un gamin allume le sien. Puis deux cents. Le ciel est en bas. Le lendemain, Maya change la pile, et visse une deuxième petite étoile, juste à côté.",
+  "cloture": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "mamie",
+    "étoiles",
+    "étoile",
+    "ciel",
+    "papi",
+    "téléphone",
+    "lumière",
+    "pile",
+    "Deux"
+  ],
+  "mots_rouges": [
+    "Sauf",
+    "clac",
+    "noir",
+    "peur",
+    "rien",
+    "morte",
+    "éteinte"
+  ],
+  "voix_persos": {
+    "maya": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.52
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Elle dévisse",
+      "texte": "Ma mamie, elle dévisse les étoiles.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Ma mamie, elle dévisse les étoiles.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Trois mille",
+      "texte": "J'te jure. Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "J'te jure. Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Peur de rien",
+      "texte": "Elle a soixante-dix-neuf ans, wesh. Elle a peur de rien.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Elle a soixante-dix-neuf ans, wesh. Elle a peur de rien.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Sauf une",
+      "texte": "Et moi, j'ai l'droit d'toutes les toucher. Sauf une. La toute p'tite, au-dessus d'la porte. Pas celle-là, ma puce.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et moi, j'ai l'droit d'toutes les toucher. Sauf une. La toute p'tite, au-dessus d'la porte.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "mamie",
+          "texte": "Pas celle-là, ma puce.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Samedi",
+      "texte": "J'savais pas pourquoi. Et puis samedi… deux cents personnes dans la salle. Mamie tout en haut. Et là… clac.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "J'savais pas pourquoi. Et puis samedi… deux cents personnes dans la salle. Mamie tout en haut. Et là… clac.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Plus rien",
+      "texte": "Panne de courant. Plus d'ciel. Plus rien.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Panne de courant. Plus d'ciel. Plus rien.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Elle respire",
+      "texte": "Et dans l'noir, j'l'ai entendue. Elle respirait super fort. Maya ? Maya, t'es où ?",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et dans l'noir, j'l'ai entendue. Elle respirait super fort.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "mamie",
+          "texte": "Maya ? Maya, t'es où ?",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La pile",
+      "texte": "La p'tite étoile, d'habitude, elle s'éteint jamais. Elle est sur pile. C'est mon papi qui l'avait mise. Parce que ma mamie… elle a peur du noir. Depuis toujours. Et la pile, elle était morte.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "La p'tite étoile, d'habitude, elle s'éteint jamais. Elle est sur pile. C'est mon papi qui l'avait mise. Parce que ma mamie… elle a peur du noir. Depuis toujours. Et la pile, elle était morte.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Un petit point",
+      "texte": "Alors j'ai allumé mon téléphone. Un p'tit point.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Alors j'ai allumé mon téléphone. Un p'tit point.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Deux cents",
+      "texte": "Et à côté, un gamin, il a allumé l'sien. Et l'autre. Et l'autre. Deux cents.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et à côté, un gamin, il a allumé l'sien. Et l'autre. Et l'autre. Deux cents.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le ciel en bas",
+      "texte": "Elle a r'gardé. Le ciel, il était en bas. Eh ben… vous êtes tous là.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Elle a r'gardé. Le ciel, il était en bas.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "mamie",
+          "texte": "Eh ben… vous êtes tous là.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Une deuxième",
+      "texte": "Le lendemain, j'ai changé la pile. Et j'en ai vissé une deuxième. Juste à côté.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Le lendemain, j'ai changé la pile. Et j'en ai vissé une deuxième. Juste à côté.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

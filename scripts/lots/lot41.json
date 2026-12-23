@@ -1,0 +1,9 @@
+{
+ "lot": 41,
+ "regle": 26,
+ "videos": {
+  "planetarium-mamie": {"n": "97", "dossier": "video_A_planetarium", "fichier": "VIDEO_A_PLANETARIUM_MAMIE.mp4", "lettre": "A", "debutTitre": "Ma mamie dévisse", "rappel": "Règle n°27 de la ville demain sur la chaîne.", "motsMin": 190},
+  "regle-telephone": {"n": "98", "dossier": "video_B_regle_26", "fichier": "VIDEO_B_REGLE_26.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°27 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 185, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°27."},
+  "humour-soustitres": {"n": "99", "dossier": "video_C_soustitres", "fichier": "VIDEO_C_SOUSTITRES.mp4", "lettre": "C", "debutTitre": "J'ai des sous-titres", "rappel": "", "motsMin": 115}
+ }
+}

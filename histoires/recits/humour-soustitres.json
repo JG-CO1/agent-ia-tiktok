@@ -1,0 +1,302 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "soustitres",
+  "episode": "humour-soustitres",
+  "id": "humour-soustitres",
+  "titre": "J'AI DES SOUS-TITRES SOUS LA TÊTE… ET ILS DISENT LA VÉRITÉ 😂",
+  "publication": {
+    "titre": "J'ai des sous-titres sous la tête… et ils disent LA VÉRITÉ 😂",
+    "bio": [
+      "Ce matin, j'me réveille, j'ai des sous-titres. Et ils disent c'que j'pense vraiment.",
+      "Et là, y'a Lise qui arrive. J'suis mort, frérot."
+    ],
+    "question": "Et toi, y'aurait écrit quoi, sous ta tête ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Verite",
+      "#College",
+      "#Drole",
+      "#Wesh"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai des sous-titres. Et ils disent la vérité.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon chat a des sous-titres. Il m'insulte depuis dix ans."
+    },
+    {
+      "texte": "Y'a écrit AU SECOURS sous ma tête. Et elle sait lire."
+    },
+    {
+      "texte": "Ma tante adore mon pull. Son sous-titre, non."
+    },
+    {
+      "texte": "Dans ma ville, on peut plus mentir. C'est écrit d'ssous."
+    }
+  ],
+  "twist": "Sacha (13 ans, héros) se réveille avec des sous-titres sous la tête, et ils disent ce qu'il pense vraiment. Toute la ville en a. La tante adore son pull (« ON DIRAIT UN TAPIS »), le prof jure qu'il n'y a pas de question bête (« SI. CELLE-LÀ. »), la vendeuse trouve que ça lui va super bien (« C'EST À L'ENVERS »), Momo l'attend (« J'SUIS DÉJÀ PARTI »), et même le chat (« C'EST MOI, L'CHEF »). Alors Sacha met une grosse écharpe et se tait. Et là, Lise arrive. L'écharpe tombe : « AU SECOURS, ELLE M'A PARLÉ ». Il jure que c'est une pub (« C'EST PAS UNE PUB »). Et sous Lise, il y a écrit : « MOI AUSSI ».",
+  "cloture": "Et toi, y'aurait écrit quoi, sous ta tête ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "vérité",
+    "sous-titres",
+    "pull",
+    "chat",
+    "écharpe",
+    "Lise",
+    "pub",
+    "pote"
+  ],
+  "mots_rouges": [
+    "Wesh",
+    "TOUTE",
+    "mort",
+    "lire",
+    "tombe",
+    "PAS",
+    "Franchement"
+  ],
+  "voix_persos": {
+    "sacha": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.1,
+      "stabilite": 0.31,
+      "style": 0.62
+    },
+    "tata": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.08,
+      "stabilite": 0.34,
+      "style": 0.65
+    },
+    "prof": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.05,
+      "stabilite": 0.42,
+      "style": 0.5
+    },
+    "vendeuse": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.68
+    },
+    "momo": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.15,
+      "stabilite": 0.32,
+      "style": 0.62
+    },
+    "chat": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 0.95,
+      "stabilite": 0.4,
+      "style": 0.6
+    },
+    "lise": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.03,
+  "scenes": [
+    {
+      "titre": "La vérité",
+      "texte": "J'ai des sous-titres. Et ils disent la vérité !",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "J'ai des sous-titres. Et ils disent la vérité !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Toute la ville",
+      "texte": "Wesh, c'est écrit, là, sous ma tête ! Et c'est pas qu'moi, chef. C'est TOUTE la ville.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Wesh, c'est écrit, là, sous ma tête ! Et c'est pas qu'moi, chef. C'est TOUTE la ville.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Le pull",
+      "texte": "Oh, mais il est magnifique, ton pull ! Tata… j'sais lire.",
+      "repliques": [
+        {
+          "qui": "tata",
+          "texte": "Oh, mais il est magnifique, ton pull !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "sacha",
+          "texte": "Tata… j'sais lire.",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Pas de question bête",
+      "texte": "Y'a pas d'question bête, Sacha. Monsieur, c'est écrit d'ssous.",
+      "repliques": [
+        {
+          "qui": "prof",
+          "texte": "Y'a pas d'question bête, Sacha.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "sacha",
+          "texte": "Monsieur, c'est écrit d'ssous.",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Ça vous va bien",
+      "texte": "Ah, ça vous va super bien ! Ah ouais ? À l'envers ?",
+      "repliques": [
+        {
+          "qui": "vendeuse",
+          "texte": "Ah, ça vous va super bien !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "sacha",
+          "texte": "Ah ouais ? À l'envers ?",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Momo",
+      "texte": "T'inquiète, frérot, j't'attends ! Y'a écrit qu't'es parti, gros.",
+      "repliques": [
+        {
+          "qui": "momo",
+          "texte": "T'inquiète, frérot, j't'attends !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "sacha",
+          "texte": "Y'a écrit qu't'es parti, gros.",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Le chat",
+      "texte": "Même mon chat. Miaou.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Même mon chat.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "chat",
+          "texte": "Miaou.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "L'écharpe",
+      "texte": "Alors j'ai mis une écharpe. J'parle plus. J'pense plus. J'suis tranquille.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Alors j'ai mis une écharpe. J'parle plus. J'pense plus. J'suis tranquille.",
+          "pause_avant": 1.6
+        }
+      ]
+    },
+    {
+      "titre": "Lise",
+      "texte": "Salut, Sacha ! Ça va ? Ouais… tranquille.",
+      "repliques": [
+        {
+          "qui": "lise",
+          "texte": "Salut, Sacha ! Ça va ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "sacha",
+          "texte": "Ouais… tranquille.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Elle tombe",
+      "texte": "Non. Non non non. L'écharpe, elle tombe !",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Non. Non non non. L'écharpe, elle tombe !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La pub",
+      "texte": "C'est… c'est une pub. Ah ouais ?",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "C'est… c'est une pub.",
+          "pause_avant": 1.5
+        },
+        {
+          "qui": "lise",
+          "texte": "Ah ouais ?",
+          "pause_avant": 1.5
+        }
+      ]
+    },
+    {
+      "titre": "Moi aussi",
+      "texte": "Moi, j'm'en fiche, hein. Franchement… la vérité, des fois, c'est pas mal.",
+      "repliques": [
+        {
+          "qui": "lise",
+          "texte": "Moi, j'm'en fiche, hein.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "sacha",
+          "texte": "Franchement… la vérité, des fois, c'est pas mal.",
+          "pause_avant": 2.0
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, y'aurait écrit quoi, sous ta tête ?",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Et toi, y'aurait écrit quoi, sous ta tête ?",
+          "pause_avant": 0.5
+        }
+      ]
+    }
+  ]
+}

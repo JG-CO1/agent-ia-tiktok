@@ -1,0 +1,284 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "combine",
+  "episode": "regle-telephone",
+  "id": "regle-telephone",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE RACCROCHER LE PREMIER… RÈGLE N°26",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de raccrocher le premier… Règle n°26",
+    "bio": [
+      "Mon père est au téléphone depuis onze ans. Il mange avec, il dort avec, et il dit jamais rien.",
+      "Une nuit, j'ai pris l'téléphone. Et à l'autre bout… quelqu'un m'a répondu."
+    ],
+    "question": "Et toi, c'est qui qu'tu devrais rappeler ?",
+    "rappel": "Règle n°27 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle26",
+      "#InThisTown",
+      "#Telephone",
+      "#Frere",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon père est au téléphone depuis onze ans.",
+      "gardee": true
+    },
+    {
+      "texte": "Si tu raccroches le premier, l'autre, il t'oublie."
+    },
+    {
+      "texte": "Onze ans qu'ils s'parlent pas. Et y'en a pas un qui raccroche."
+    },
+    {
+      "texte": "J'ai pris l'téléphone d'mon père. Y'avait quelqu'un, d'dans."
+    },
+    {
+      "texte": "Ici, le premier qui raccroche, il existe plus."
+    }
+  ],
+  "twist": "Règle n°26 : on ne raccroche jamais le premier, sinon l'autre t'oublie. Le boulanger l'a fait : le lendemain, son meilleur pote lui dit « bonjour monsieur ». Du coup, dans la ville, tout le monde garde son téléphone, avec des fils partout. Le père de Bilal (11 ans, narrateur) est au téléphone depuis onze ans, et il ne dit jamais rien. Une nuit, Bilal prend le combiné : au bout, il y a son oncle. Les deux frères se sont fâchés il y a onze ans. Onze ans qu'ils se font la gueule, et onze ans qu'aucun des deux ne raccroche. Bilal dit une seule phrase : « Dimanche, on mange des pâtes. » Dimanche, l'oncle est à la porte, son téléphone à l'oreille. Et ils raccrochent… ensemble. Comme ça, y'a pas de premier.",
+  "cloture": "Et toi, c'est qui qu'tu devrais rappeler ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "père",
+    "téléphone",
+    "frère",
+    "pâtes",
+    "ensemble",
+    "oreille",
+    "tonton",
+    "Dimanche"
+  ],
+  "mots_rouges": [
+    "onze",
+    "Onze",
+    "oublie",
+    "raccrocher",
+    "raccroche",
+    "Personne",
+    "jamais",
+    "premier"
+  ],
+  "voix_persos": {
+    "bilal": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.04,
+      "stabilite": 0.36,
+      "style": 0.52
+    },
+    "papa": {
+      "voice_id": "DbbNuBL7lf62XwY7arQb",
+      "vitesse": 1.02,
+      "stabilite": 0.42,
+      "style": 0.5
+    },
+    "tonton": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.52
+    },
+    "pote": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.08,
+      "stabilite": 0.36,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.04,
+  "prononciation": {
+    "n°26": "numéro-vingt-six",
+    "n°27": "numéro-vingt-sept"
+  },
+  "scenes": [
+    {
+      "titre": "Onze ans",
+      "texte": "Mon père est au téléphone depuis onze ans.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Mon père est au téléphone depuis onze ans.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Il dort avec",
+      "texte": "Onze ans, frère. Il mange avec. Il dort avec. Moi, j'suis né, il était d'jà au téléphone.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Onze ans, frère. Il mange avec. Il dort avec. Moi, j'suis né, il était d'jà au téléphone.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°26",
+      "texte": "C'est la règle n°26, dans ma ville. T'as pas l'droit d'raccrocher le premier. Sinon, l'autre… il t'oublie.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "C'est la règle n°26, dans ma ville. T'as pas l'droit d'raccrocher le premier. Sinon, l'autre… il t'oublie.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Bonjour monsieur",
+      "texte": "Le boulanger, il a raccroché au nez d'son meilleur pote. Le lendemain : Bonjour monsieur. On s'connaît ?",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Le boulanger, il a raccroché au nez d'son meilleur pote. Le lendemain :",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "pote",
+          "texte": "Bonjour monsieur. On s'connaît ?",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Les fils",
+      "texte": "Du coup, ici, personne raccroche. Y'a des fils partout. Faut lever les pieds.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Du coup, ici, personne raccroche. Y'a des fils partout. Faut lever les pieds.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Personne, mange",
+      "texte": "Mais mon père, lui, il parle jamais. Il écoute. J'lui d'mande : c'est qui ? Personne. Mange.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Mais mon père, lui, il parle jamais. Il écoute. J'lui d'mande : c'est qui ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "papa",
+          "texte": "Personne. Mange.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La nuit",
+      "texte": "Alors une nuit, il dormait. J'ai pris l'téléphone. Allô ? … T'es qui, toi ? J'suis son fils. Et toi ? Son frère.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Alors une nuit, il dormait. J'ai pris l'téléphone. Allô ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "tonton",
+          "texte": "… T'es qui, toi ?",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "bilal",
+          "texte": "J'suis son fils. Et toi ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "tonton",
+          "texte": "Son frère.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Onze ans qu'ils boudent",
+      "texte": "J'savais même pas qu'il avait un frère. Ils s'étaient embrouillés. Onze ans qu'ils s'font la gueule. Et onze ans… qu'y'en a pas un qui raccroche.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "J'savais même pas qu'il avait un frère. Ils s'étaient embrouillés. Onze ans qu'ils s'font la gueule. Et onze ans… qu'y'en a pas un qui raccroche.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Des pâtes",
+      "texte": "Alors j'ai dit un truc. Un seul. Dimanche, on mange des pâtes.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Alors j'ai dit un truc. Un seul. Dimanche, on mange des pâtes.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Dimanche",
+      "texte": "Et dimanche, ça a sonné. Il était là. Avec son téléphone. Bon… on raccroche ? Pas l'premier.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Et dimanche, ça a sonné. Il était là. Avec son téléphone.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "tonton",
+          "texte": "Bon… on raccroche ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "papa",
+          "texte": "Pas l'premier.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Ensemble",
+      "texte": "Ben ensemble, alors. Un. Deux. Trois.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Ben ensemble, alors. Un. Deux. Trois.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Pas de premier",
+      "texte": "En même temps. Comme ça, y'a pas d'premier.",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "En même temps. Comme ça, y'a pas d'premier.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°27. Et toi, c'est qui qu'tu devrais rappeler ?",
+      "repliques": [
+        {
+          "qui": "bilal",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°27. Et toi, c'est qui qu'tu devrais rappeler ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}
