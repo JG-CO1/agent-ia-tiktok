@@ -1,0 +1,435 @@
+{
+ "titre": "Dans ma ville, il est interdit de regarder dehors le soir de Noël… Règle n°22",
+ "duree_s": 76.16,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 211,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "L'œil",
+   "debut_s": 0,
+   "fin_s": 3.56,
+   "texte": "J'ai regardé par la fenêtre. Et y'avait un œil.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "J'ai regardé par la fenêtre. Et y'avait un œil.",
+     "debut_s": 0.1,
+     "fin_s": 3.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "oeil",
+     "debut_s": 0,
+     "duree_s": 1.64,
+     "image": "IMAGE 0 — « J'ai regardé par la fenêtre » (accroche) : la fenêtre de la chambre est remplie par un ŒIL DE PIERRE géant ; il cherche, puis se pose sur Nino, minuscule, son téléphone à la main"
+    },
+    {
+     "id": "pupille",
+     "debut_s": 1.64,
+     "duree_s": 1.86,
+     "image": "« Et y'avait un œil » (gros plan) : la pupille se resserre, la paupière de pierre cligne, Nino n'ose plus bouger"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°22",
+   "debut_s": 3.56,
+   "fin_s": 9.89,
+   "texte": "C'est la règle n°22, dans ma ville. Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "C'est la règle n°22, dans ma ville. Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble.",
+     "debut_s": 3.56,
+     "fin_s": 9.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 3.5,
+     "duree_s": 2.18,
+     "image": "« C'est la règle n°22, dans ma ville » : le panneau dans la neige, la rue de Noël, tous les volets fermés"
+    },
+    {
+     "id": "volets",
+     "debut_s": 5.68,
+     "duree_s": 4.15,
+     "image": "« Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble » : quatre fenêtres, quatre volets qui claquent sur les mots ; puis toute la façade tremble"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Boum",
+   "debut_s": 9.89,
+   "fin_s": 17.38,
+   "texte": "Et ça tremble, j'te jure. Boum. Boum. Boum. Et le matin, y'a des traces dans la neige. Grandes comme des baignoires.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Et ça tremble, j'te jure. Boum. Boum. Boum. Et le matin, y'a des traces dans la neige. Grandes comme des baignoires.",
+     "debut_s": 9.89,
+     "fin_s": 17.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "verre",
+     "debut_s": 9.83,
+     "duree_s": 1.82,
+     "image": "« Et ça tremble, j'te jure » (gros plan) : le verre tremble au premier plan, des ronds dans l'eau ; mamie, inquiète, le retient d'un doigt"
+    },
+    {
+     "id": "boum",
+     "debut_s": 11.65,
+     "duree_s": 2.25,
+     "image": "« Boum. Boum. Boum. » : trois pas ; un pied de pierre nu, sous une robe de pierre, se pose au milieu de la rue, tout doucement, et la rue saute"
+    },
+    {
+     "id": "traces",
+     "debut_s": 13.9,
+     "duree_s": 3.42,
+     "image": "« Et le matin, y'a des traces dans la neige. Grandes comme des baignoires » : à l'aube, Nino debout dans l'empreinte ; il s'y assoit et se frotte le dos avec une brosse"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Chez mamie",
+   "debut_s": 17.38,
+   "fin_s": 23.61,
+   "texte": "Moi, j'étais chez ma mamie. J'm'ennuyais trop. J'étais resté dans ma chambre, sur mon téléphone. Alors j'ai regardé.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Moi, j'étais chez ma mamie. J'm'ennuyais trop. J'étais resté dans ma chambre, sur mon téléphone. Alors j'ai regardé.",
+     "debut_s": 17.38,
+     "fin_s": 23.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "mamie",
+     "debut_s": 17.32,
+     "duree_s": 2.76,
+     "image": "« Moi, j'étais chez ma mamie. J'm'ennuyais trop » : le menton dans les mains, les yeux sur son téléphone, la fenêtre derrière lui ; elle lui tend une assiette, il ne la voit pas"
+    },
+    {
+     "id": "tel",
+     "debut_s": 20.08,
+     "duree_s": 2.18,
+     "image": "« J'étais resté dans ma chambre, sur mon téléphone » : par terre contre le lit, le visage bleu de l'écran, un gros soupir"
+    },
+    {
+     "id": "leve",
+     "debut_s": 22.26,
+     "duree_s": 1.28,
+     "image": "« Alors j'ai regardé » (gros plan) : une ombre glisse derrière lui, une lueur d'ambre sur sa joue ; il lève les yeux, puis tourne la tête"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Chut",
+   "debut_s": 23.61,
+   "fin_s": 29.93,
+   "texte": "C'était elle. La statue d'la place. Celle à qui on parle jamais. Elle m'a fait : chut. Et elle est repartie.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "C'était elle. La statue d'la place. Celle à qui on parle jamais. Elle m'a fait : chut. Et elle est repartie.",
+     "debut_s": 23.61,
+     "fin_s": 29.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "elle",
+     "debut_s": 23.55,
+     "duree_s": 0.95,
+     "image": "« C'était elle » : l'œil recule… c'est un visage. Une femme de pierre, de la neige sur les cheveux"
+    },
+    {
+     "id": "place",
+     "debut_s": 24.49,
+     "duree_s": 2.69,
+     "image": "« La statue d'la place. Celle à qui on parle jamais » : en plein jour, sur son socle, les bras ouverts ; trois passants, pas un regard ; ses yeux les suivent"
+    },
+    {
+     "id": "chut",
+     "debut_s": 27.18,
+     "duree_s": 2.69,
+     "image": "« Elle m'a fait : chut. Et elle est repartie » : un doigt de pierre devant la bouche, un clignement ; puis elle se tourne et s'en va dans la rue"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "En pyjama",
+   "debut_s": 29.93,
+   "fin_s": 35.07,
+   "texte": "J'l'ai suivie. En pyjama, ouais. Elle passe devant les maisons. Mais elle s'arrête pas partout.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "J'l'ai suivie. En pyjama, ouais. Elle passe devant les maisons. Mais elle s'arrête pas partout.",
+     "debut_s": 29.93,
+     "fin_s": 34.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "suit",
+     "debut_s": 29.87,
+     "duree_s": 2.11,
+     "image": "« J'l'ai suivie. En pyjama, ouais. » : le pied géant se pose devant nous ; derrière, Nino court dans ses bottes trop grandes, s'arrête, hausse les épaules"
+    },
+    {
+     "id": "maisons",
+     "debut_s": 31.98,
+     "duree_s": 3.03,
+     "image": "« Elle passe devant les maisons. Mais elle s'arrête pas partout » : haute comme un immeuble, elle soulève une guirlande à deux doigts pour passer dessous ; Nino trotte derrière"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La main sur le toit",
+   "debut_s": 35.07,
+   "fin_s": 43.54,
+   "texte": "Chez l'vieux René. Chez la dame du quatrième. Chez l'boulanger. Elle pose sa main sur l'toit, tout doucement. Et dedans, ça s'allume.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Chez l'vieux René. Chez la dame du quatrième. Chez l'boulanger. Elle pose sa main sur l'toit, tout doucement. Et dedans, ça s'allume.",
+     "debut_s": 35.07,
+     "fin_s": 43.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "rene",
+     "debut_s": 35.01,
+     "duree_s": 1.24,
+     "image": "« Chez l'vieux René » : une petite maison, une fenêtre noire ; la main descend sur le toit"
+    },
+    {
+     "id": "dame",
+     "debut_s": 36.25,
+     "duree_s": 1.31,
+     "image": "« Chez la dame du quatrième » : tout en haut d'un immeuble, elle se hisse et pose la main au bord du toit"
+    },
+    {
+     "id": "boulanger",
+     "debut_s": 37.56,
+     "duree_s": 1.09,
+     "image": "« Chez l'boulanger » : le geste s'élargit ; la vitrine passe du noir à l'or, la neige glisse du toit"
+    },
+    {
+     "id": "main",
+     "debut_s": 38.65,
+     "duree_s": 2.69,
+     "image": "« Elle pose sa main sur l'toit, tout doucement » (gros plan) : cinq doigts de pierre dans la neige épaisse, un paquet qui glisse, une lueur qui monte"
+    },
+    {
+     "id": "lampe",
+     "debut_s": 41.34,
+     "duree_s": 2.15,
+     "image": "« Et dedans, ça s'allume » (gros plan) : le vieux René, seul devant sa soupe, relève la tête dans la lumière d'or"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Tout seuls",
+   "debut_s": 43.54,
+   "fin_s": 47.72,
+   "texte": "Et là, j'ai capté. C'est que les gens qui mangent tout seuls, ce soir.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Et là, j'ai capté. C'est que les gens qui mangent tout seuls, ce soir.",
+     "debut_s": 43.54,
+     "fin_s": 47.49
+    }
+   ],
+   "plans": [
+    {
+     "id": "capte",
+     "debut_s": 43.48,
+     "duree_s": 1.6,
+     "image": "« Et là, j'ai capté » (gros plan) : l'or de la vitrine sur sa joue ; il se tourne vers nous, il a compris"
+    },
+    {
+     "id": "effet",
+     "debut_s": 45.08,
+     "duree_s": 2.58,
+     "image": "EFFET — « C'est que les gens qui mangent tout seuls, ce soir » (vue de haut) : une à une, derrière elle, les fenêtres s'allument, une traînée d'or dans la neige"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Pourquoi chez nous",
+   "debut_s": 47.72,
+   "fin_s": 51,
+   "texte": "Sauf que… pourquoi elle s'était arrêtée chez nous ?",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Sauf que… pourquoi elle s'était arrêtée chez nous ?",
+     "debut_s": 47.72,
+     "fin_s": 50.58
+    }
+   ],
+   "plans": [
+    {
+     "id": "chez",
+     "debut_s": 47.66,
+     "duree_s": 3.27,
+     "image": "« Sauf que… pourquoi elle s'était arrêtée chez nous ? » : il se retourne ; derrière lui, la grande main est posée sur LEUR toit"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "De dehors",
+   "debut_s": 51,
+   "fin_s": 57.67,
+   "texte": "J'ai regardé par la fenêtre. Mais de dehors. Et j'ai vu mamie. Toute seule, à table. Avec deux assiettes.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "J'ai regardé par la fenêtre. Mais de dehors. Et j'ai vu mamie. Toute seule, à table. Avec deux assiettes.",
+     "debut_s": 51,
+     "fin_s": 57.35
+    }
+   ],
+   "plans": [
+    {
+     "id": "dehors",
+     "debut_s": 50.94,
+     "duree_s": 2.62,
+     "image": "« J'ai regardé par la fenêtre. Mais de dehors » : le même cadrage que l'image 0, à l'envers ; le nez de Nino contre la vitre, et mamie, toute seule, au premier plan"
+    },
+    {
+     "id": "seule",
+     "debut_s": 53.56,
+     "duree_s": 2.4,
+     "image": "« Et j'ai vu mamie. Toute seule à table » : par la fenêtre givrée, elle regarde la chaise d'en face"
+    },
+    {
+     "id": "assiettes",
+     "debut_s": 55.96,
+     "duree_s": 1.65,
+     "image": "« Avec deux assiettes » (gros plan) : le rond de serviette « Nino », la bougie ; elle redresse la fourchette de la chaise vide ; derrière la vitre, il voit"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "En face",
+   "debut_s": 57.67,
+   "fin_s": 63.31,
+   "texte": "J'suis rentré en courant. J'me suis assis en face. J'voulais pas t'déranger, mon grand.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "J'suis rentré en courant. J'me suis assis en face.",
+     "debut_s": 57.67,
+     "fin_s": 60.53
+    },
+    {
+     "qui": "mamie",
+     "texte": "J'voulais pas t'déranger, mon grand.",
+     "debut_s": 60.67,
+     "fin_s": 62.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "courant",
+     "debut_s": 57.61,
+     "duree_s": 3,
+     "image": "« J'suis rentré en courant. J'me suis assis en face » : la porte claque, la neige entre avec lui, il se jette sur la chaise vide"
+    },
+    {
+     "id": "deranger",
+     "debut_s": 60.61,
+     "duree_s": 2.64,
+     "image": "MAMIE (gros plan) : « J'voulais pas t'déranger, mon grand. » : les yeux qui brillent, elle pose sa main sur la sienne"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Regarde dedans",
+   "debut_s": 63.31,
+   "fin_s": 68.32,
+   "texte": "En fait, la règle, c'est pas : regarde pas dehors. C'est : regarde dedans.",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "En fait, la règle, c'est pas : regarde pas dehors. C'est : regarde dedans.",
+     "debut_s": 63.31,
+     "fin_s": 68.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "part",
+     "debut_s": 63.25,
+     "duree_s": 2.98,
+     "image": "« En fait la règle, c'est pas “regarde pas dehors” » : une part de bûche, un rire, la lumière monte ; derrière la vitre, l'œil de pierre est revenu, tout doux"
+    },
+    {
+     "id": "regarde",
+     "debut_s": 66.23,
+     "duree_s": 2.03,
+     "image": "« C'est : regarde DEDANS » (gros plan) : penchée vers la fenêtre dorée, la statue sourit"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 68.32,
+   "fin_s": 75.07,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°23. Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+   "repliques": [
+    {
+     "qui": "nino",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°23. Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+     "debut_s": 68.32,
+     "fin_s": 74.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 68.26,
+     "duree_s": 3.78,
+     "image": "« Abonne-toi, et t'es d'la ville. Demain, règle n°23 » : la statue, bras ouverts sur la place ; à ses pieds, ceux qui mangeaient seuls sont ensemble"
+    },
+    {
+     "id": "question",
+     "debut_s": 72.04,
+     "duree_s": 4.03,
+     "image": "« Et toi, tu connais quelqu'un qui mange tout seul, ce soir ? » : à la fenêtre, vus de dehors, Nino et mamie nous regardent"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°23."
+}
