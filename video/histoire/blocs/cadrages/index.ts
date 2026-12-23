@@ -6,6 +6,7 @@ import R_humour_compliments from "./humour-compliments.json";
 import R_humour_garantie from "./humour-garantie.json";
 import R_humour_hoquet from "./humour-hoquet.json";
 import R_regle_fenetre from "./regle-fenetre.json";
+import R_regle_lits from "./regle-lits.json";
 import R_regle_pull from "./regle-pull.json";
 import R_sportif_ali from "./sportif-ali.json";
 import R_sportif_zidane from "./sportif-zidane.json";
@@ -19,6 +20,7 @@ export const CADRAGES: Record<string, Reglages | undefined> = {
   "humour-garantie": R_humour_garantie as Reglages,
   "humour-hoquet": R_humour_hoquet as Reglages,
   "regle-fenetre": R_regle_fenetre as Reglages,
+  "regle-lits": R_regle_lits as Reglages,
   "regle-pull": R_regle_pull as Reglages,
   "sportif-ali": R_sportif_ali as Reglages,
   "sportif-zidane": R_sportif_zidane as Reglages,

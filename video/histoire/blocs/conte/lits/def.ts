@@ -76,5 +76,11 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   return { ...LUNEUX, ciel: h === 1 ? { ...CIEL_N, zen: "#0A1440", mil: "#2A3C86", hor: "#5C70B8" } : { ...CIEL_N, hor: or > 0 ? "#8A7CC0" : CIEL_N.hor }, hemi: or > 0.02 ? ["#B4B0F0", or > 0.5 ? "#D8A060" : "#A08A94", mel(0.95, 1.15, or)] : LUNEUX.hemi, lampes: lL };
 }
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-export const DEF: DefMonde<Donnees> = { acteurs, lieu: (d, T) => LIEU[seg(d, T)], fixe, mobile, effets, lumiere, accroche: ["MON LIT", "S'EST ENVOLÉ"], jaune: [1], yAccroche: 0.15 };
+/** Les lits, héros sans squelette (cadrage) : dans les plans où c'est LUI qui joue, le lit doit tenir entier dans l'image. */
+const LIT_JOUE: Plan[] = ["envol", "vertige", "decolle", "hop", "monte", "nuages", "moi", "ouvre", "doucement"];
+const sujets = (d: Donnees, T: number) => !LIT_JOUE.includes(seg(d, T)) ? [] : Object.entries(lits(d, T)).filter(([, l]) => l).map(([id, l]) => {
+  const s = id === "voisin" ? DOUBLE : JUMEAU_I, M = matLit(l!), w = s.w / 2 + 0.1, q = Math.abs(Math.sin(l!.ry)), r = Math.abs(Math.cos(l!.ry)), h = (x: number, y: number, z: number): V3 => [x * r + z * q, y, x * q + z * r];
+  return { id: `lit-${id}`, boites: [{ c: pt(M, [0, 1.1, s.l / 2]), h: h(w, 0.6, 0.12) }, { c: pt(M, [0, 0.7, 0]), h: h(w, 0.2, 0.3) }, { c: pt(M, [0, 0.7, -s.l / 2]), h: h(w, 0.6, 0.12) }] };
+});
+export const DEF: DefMonde<Donnees> = { sujets, acteurs, lieu: (d, T) => LIEU[seg(d, T)], fixe, mobile, effets, lumiere, accroche: ["MON LIT", "S'EST ENVOLÉ"], jaune: [1], yAccroche: 0.15 };
 export { FEN, MUR_Z };

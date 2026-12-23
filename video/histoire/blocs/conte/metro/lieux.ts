@@ -128,6 +128,9 @@ const cabineDe = (fond: boolean): ListeO => {
   for (const x of [-2.05, 2.05]) bx(L, [x, 2.5, PUPITRE_Z - 0.75], [0.26, 2.7, 0.2], C.ext, "tole", undefined, null, undefined, N); bx(L, [0, 1.2, PUPITRE_Z - 0.78], [4.2, 0.2, 0.2], C.ext, "tole", undefined, null, undefined, N); bx(L, [0, 3.86, PUPITRE_Z - 0.75], [4.4, 0.36, 0.24], C.ext, "tole", undefined, null, undefined, N);
   bx(L, [0, 4.02, 0.6], [4.4, 0.12, 4.6], "#EDE5D2", "sans", undefined, null, undefined, N); bx(L, [0, 3.93, 0.8], [1.6, 0.05, 0.4], "#FFF1D4", "lum", undefined, null, 1.1, N);
   if (fond) { bx(L, [0, 2.0, 2.95], [4.4, 4.0, 0.14], C.tealF, "tole", undefined, null, undefined, "cloison"); bx(L, [0.9, 1.9, 2.86], [1.2, 3.2, 0.06], C.corail, "tole", undefined, null, undefined, N); bx(L, [0.9, 2.5, 2.82], [0.8, 1.2, 0.04], "#20304A", "lisse", undefined, null, undefined, N); }
+  // la face avant, vue du tunnel : bande corail, phares, tampon
+  const zf = PUPITRE_Z - 0.86; bx(L, [0, 0.52, zf], [4.4, 1.24, 0.14], C.teal, "tole", undefined, null, undefined, N); bx(L, [0, 1.06, zf - 0.06], [4.42, 0.14, 0.1], C.corail, "tole", undefined, null, undefined, N); bx(L, [0, -0.28, zf], [4.2, 0.4, 0.3], "#2A2F3A", "metal", undefined, null, undefined, N);
+  for (const x of [-1.5, 1.5]) { cy(L, [x, 0.55, zf - 0.1], [0.56, 0.12, 0.56], "#2A2F3A", "metal", [PI / 2, 0, 0], null, undefined, N); cy(L, [x, 0.55, zf - 0.17], [0.42, 0.06, 0.42], "#FFF0C0", "lum", [PI / 2, 0, 0], null, 1.5, N); }
   // siège de papa
   bx(L, [-0.72, ASSISE(1.04) - 0.1, 0.35], [0.98, 0.2, 0.9], C.corail, "cuir", undefined, null, undefined, "~siege"); cy(L, [-0.72, 0.17, 0.35], [0.3, 0.36, 0.3], "#4A5260", "metal", undefined, null, undefined, N); bx(L, [-0.72, ASSISE(1.04) + 0.42, 0.86], [0.92, 0.9, 0.16], C.corail, "cuir", [-0.08, 0, 0], null, undefined, "~siege");
   gobelet(L, tr(null, [1.62, 1.3, PUPITRE_Z - 0.2]), "etoile"); thermos(L, tr(null, [1.85, 0, -0.5], undefined, 0.9), true);

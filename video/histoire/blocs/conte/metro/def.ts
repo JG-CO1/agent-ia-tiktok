@@ -13,7 +13,7 @@ import { ampoule, appart, cabine, cabineOuverte, cuisine, dehors, H_TC, motFrigo
 import { N, add, al, decale } from "./outils";
 import { battants, eclatTunnel, poignees, porteCabine, rame, rameOuverte } from "./rame";
 import { texEnseigne } from "./toile";
-import { bol, gobelet, lampe, livre, petiteTable, stationFete, stationNoire, thermos, type SpecTable } from "./station";
+import { bol, gobelet, lampe, livre, petiteTable, stationFete, stationNoire, stationQuai, thermos, type SpecTable } from "./station";
 
 const LIEU: Record<Plan, string> = {
   trinque: "quai", vitre: "rameO", part: "quai", nuit: "voie", leve: "appart", croise: "appart", mot: "cuisine", lit: "cuisine", rame: "rame", fermee: "quai", noire: "rameO", lampe: "rame", pere: "rameO", pfiou: "rame",
@@ -51,7 +51,7 @@ function mobile(d: Donnees, T: number, ou0: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), g = gare(d, T);
   if (ou === "rame") {
     battants(L, -PORTE, 1, 0); battants(L, PORTE, 1, portes(d, T)); poignees(L, (i) => balance(d, T, i)); if (["rame", "pfiou", "duo", "mercredi"].includes(s)) poussette(L);
-    if (g !== null) decale(L, stationNoire(), g);
+    if (g !== null) decale(L, ou0 === "rameO" ? stationQuai() : stationNoire(), g);
     if (s === "rame") thermos(L, tr(null, [0.42, 1.08, 1.98], [0, 0.4, 0], 0.62), true);
   }
   if (ou === "fete") { battants(L, -PORTE, 1, 1); battants(L, PORTE, 1, 1); poignees(L, (i) => balance(d, T, i)); }
@@ -81,7 +81,7 @@ function mobile(d: Donnees, T: number, ou0: string): ListeO {
   if (s === "question") { const M = repere([8.6, 0, 5.98], PI / 2 + 0.1); chaise(L, M, undefined, "#C8604A", "bois", "#FFD84A"); pq(L, [0, 1.34, -0.37], [0.86, 0.47], texEnseigne("toi"), { M, rug: 0.8 }); pq(L, [0, 1.34, -0.52], [0.86, 0.47], texEnseigne("toi"), { M, r: [0, PI, 0], rug: 0.8 }); void al; }
   // enseignes qui racontent : FERMÉ → OUVERT, CHEZ PAPA, SANS ARRÊT → ARRÊT SURPRISE, POUR TOI
   if (ou === "fete") enseigne(L, [-3.5, 4.05, 5.7], -PI / 2, tourne(d, T), 1, T); else if (s === "fermee") enseigne(L, [1.6, 4.05, 4.6], -PI / 2, 0, 0.72, T); else if (s === "arret") enseigne(L, [(g ?? 0) + PORTE, 3.5, 5.4], PI, 0, 0.8, T);
-  if (t0 && !["nappe", "wagon", "lampe", "pere"].includes(s)) { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "vitre" || s === "part") pancartePapa(L, add(c, [0.4, 2.3, -0.45]), 0.5); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
+  if (t0 && !["nappe", "wagon", "lampe", "pere"].includes(s)) { const c = add(t0.c, [g ?? 0, 0, 0]); pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
   if (ou === "rame" || ou === "fete" || s === "trinque") bandeaux(L, ou === "fete" || s === "voix" || (s === "arret" && T > e.stop + 0.25) ? "surprise" : "sans", ou === "quai" ? rameX(d, T) : 0, s === "arret" && T > e.stop + 0.05 && T < e.stop + 0.4 && Math.floor(T * 20) % 2 === 0);
   void HP; void H; void vague; void penche; void sp; void gobelet;
   return L;

@@ -57,6 +57,8 @@ function commun(k: number): ListeO {
   return L;
 }
 export const stationNoire = memo(() => sombre(commun(0.34), 0.42));
+/** La station vue de la rame quand la caméra a reculé hors de la voiture : sans ce qui serait derrière ou devant elle (z < 1). */
+export const stationQuai = memo(() => { const L = liste(), S = stationNoire(), o = (q: { m: { elements: ArrayLike<number> } }) => q.m.elements[14] > 1; for (const k of ["b", "c", "s"] as const) for (const q of S[k]) if (o(q)) L[k].push(q); for (const q of S.p) if (o(q)) L.p.push(q); return L; });
 export const stationFete = memo(() => { const L = commun(1); tablee(L); return L; });
 
 /** Aiguilles de l'horloge : heure et minute (tours). */

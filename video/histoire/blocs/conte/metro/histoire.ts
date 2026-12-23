@@ -72,7 +72,7 @@ export const CAB_X = 10.65;
 /** Position de la rame le long du quai (plans vus du quai). */
 export function rameX(d: Donnees, T: number): number {
   const e = E(d), s = seg(d, T);
-  if (s === "trinque" || s === "vitre") { const u = Math.max(0, T - e.file), a = Math.max(0, 1 - T / e.tinte); return 0.28 + 0.1 * T - 1.5 * a ** 1.6 + 13 * u * u; } // la vitre de Jade arrive en vitesse, s'aligne sur papa au moment où les bols tintent, puis file
+  if (s === "trinque" || s === "vitre") { const u = Math.max(0, T - e.file), a = Math.max(0, 1 - T / e.tinte); return 0.28 + 0.1 * T - 0.62 * a ** 1.6 + 13 * u * u; } // la vitre de Jade arrive en vitesse, s'aligne sur papa au moment où les bols tintent, puis file
   if (s === "fermee") { const [a] = H.bornes(d, s); return -46 + 15 * (T - a - 0.15); }
   return 0;
 }

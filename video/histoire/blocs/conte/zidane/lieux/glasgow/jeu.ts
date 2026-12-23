@@ -294,7 +294,7 @@ const ROUL = 0.2;
 export function coupeMains(d: Donnees, T: number): { a: ActeurM; M: M4 } {
   const { c } = K(d);
   if (T < c(179)) { // derrière la vitrine, les mains viennent sur les anses
-    const p: V3 = [0, 0, POD[2] - 1.42], k = k01(T, tBris(d) + 0.12, tBris(d) + 0.62), M = tr(null, [0, VIT.base + 0.1, POD[2]]), y = VIT.base + 0.1 + 0.66 * CUP, z = POD[2] - 0.06, b = pose0(T, p, 0, E, 0, { torse: mel(0.02, 0.3, k), tete: [0, mel(0.12, 0.1, k), 0], bg: [-0.15, 0.12, -0.2], bd: [-0.15, 0.12, -0.2] }), pose = saisir(p, 0, E, b, { g: [0.46 * CUP, y, z], d: [-0.46 * CUP, y, z] }, k);
+    const p: V3 = [0, 0, POD[2] - 1.36], k = k01(T, tBris(d) + 0.12, tBris(d) + 0.62), M = tr(null, [0, VIT.base + 0.1, POD[2]]), y = VIT.base + 0.1 + 0.66 * CUP, z = POD[2] - 0.06, b = pose0(T, p, 0, E, 0, { torse: mel(0.02, 0.13, k), tete: [0, mel(0.12, 0.06, k), 0], bg: [-0.15, 0.12, -0.2], bd: [-0.15, 0.12, -0.2] }), pose = saisir(p, 0, E, b, { g: [0.46 * CUP, y, z], d: [-0.46 * CUP, y, z] }, k);
     return { a: zz(p, 0, pose, F("grand", "inquiet", k > 0.7 ? "sourire" : "o", [0, 0.3], ["sueur"]), { ouv: k > 0.7 ? 0 : 0.35 }), M };
   }
   const p: V3 = [0, 0, -5], ry = -0.5, r = 0.025 * Math.sin(T * 1.5), e = 1.06, b = pose0(T, p, ry, E, 0, { torse: 0.08 + r * 0.6, roulis: r, tete: [0.2, 0.2 + 0.015 * Math.sin(T * 1.5 + 1), ROUL + r] }), sq = squelette(p, ry, b, E), f = pt(sq.tete, [-0.3, 0.66, 0.4]), u: V3 = [-0.62, 0, 0.785], M = tr(null, [f[0] + u[0] * 0.27 * e, f[1] - 0.84 * e, f[2] + u[2] * 0.27 * e], [0, -0.67, r]);
