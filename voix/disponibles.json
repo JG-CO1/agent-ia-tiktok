@@ -1,7 +1,7 @@
 {
  "narrateur": "",
  "credits": {
-  "utilises": 117818,
+  "utilises": 119370,
   "limite": 121008,
   "remise_a_zero": 1799950110,
   "formule": "creator"
@@ -954,6 +954,19 @@
    "utilisee": 2535401
   },
   {
+   "nom": "Théo - UGC Creator & Advertising",
+   "id": "NBjtCdChq5Ph56VnCM8Z",
+   "pid": "b7a29aad3b6638e2a1e901d9c42cae4befac164280cc25ccad0125c1f04f426e",
+   "sexe": "male",
+   "age": "young",
+   "accent": "standard",
+   "usage": "advertisement",
+   "ton": "intense",
+   "desc": "Perfect for UGC video ads and social media. Commercial, friendly, engaging, and very natural tone. Smooth, expressive delivery. Studio quality.\n",
+   "tarif": 1,
+   "utilisee": 11248763
+  },
+  {
    "nom": "Simon - Cheerful, Energetic and Rapid",
    "id": "mvhJVdVoTWVUtL4keT7W",
    "pid": "fa7924e0ceac79b7d7e1f995a0be2312c2db6fe08dd809fe2e574c60499c7308",
@@ -1253,6 +1266,19 @@
    "utilisee": 240800965
   },
   {
+   "nom": "Angelo - Calm",
+   "id": "eirrlOi0EZHY7pna81gf",
+   "pid": "ac9b2c9d96083f016c003ee06ca00a8a696e9b235eff1b0bc50ba19a79866914",
+   "sexe": "male",
+   "age": "young",
+   "accent": "standard",
+   "usage": "conversational",
+   "ton": "calm",
+   "desc": "A natural, authentic, and warm human voice.",
+   "tarif": 1,
+   "utilisee": 73378
+  },
+  {
    "nom": "Amelie",
    "id": "sQfOhaIRbFZ7R8bP1x9f",
    "pid": "b8e738c3a3fec7c1f1a49c9b7536845276abe6104b0a3bdacc5f49a1838917fc",
@@ -1277,32 +1303,6 @@
    "desc": "An ideal voice for narration with a deep tone or for straightforward descriptions. Also well-suited for conversational delivery.\n",
    "tarif": 1,
    "utilisee": 330839
-  },
-  {
-   "nom": "Kael - Professional Narrator",
-   "id": "yG4Uc56cLYQyZFnWaYv2",
-   "pid": "1d0fc0a5dde1dae0864c6ca869acc4e686f61a178c8c3c8560e3d752df40bb9e",
-   "sexe": "male",
-   "age": "young",
-   "accent": "parisian",
-   "usage": "narrative_story",
-   "ton": "calm",
-   "desc": "Deep, composed male voice with a Parisian French accent. Effortlessly natural, never overdone. Built for documentary narration, long-form storytelling, podcasts, and premium brand content.",
-   "tarif": 1,
-   "utilisee": 30225765
-  },
-  {
-   "nom": "Kevin - Young, Clear and Serious",
-   "id": "Xgb3SR8idOHy8scGICeJ",
-   "pid": "7a951a6f80a7f30f432e74dbe53ca0f837112d097fb615d14c73c254ffb785d2",
-   "sexe": "male",
-   "age": "young",
-   "accent": "parisian",
-   "usage": "characters_animation",
-   "ton": "chill",
-   "desc": "Young Parisian male voice. Suitable for Characters & Animations.",
-   "tarif": 1,
-   "utilisee": 27672818
   }
  ],
  "reseaux": [
@@ -1489,19 +1489,6 @@
    "utilisee": 65720046
   },
   {
-   "nom": "Bellami - Narrative, Deep and Smoky",
-   "id": "IBGoh6rlxdauchOCULhL",
-   "pid": "0bcfb1563383e89fba582a7663b8cb3226175094e7da908bb763e0871da07aea",
-   "sexe": "male",
-   "age": "middle_aged",
-   "accent": "standard",
-   "usage": "social_media",
-   "ton": "mature",
-   "desc": "Deep and resonant male voice.",
-   "tarif": 1,
-   "utilisee": 10874710
-  },
-  {
    "nom": "Kev - Young, Dynamic and Bright",
    "id": "jGpnMdbhtKgQbVrYezOx",
    "pid": "aae8b77c459479865f5261a783b46aa5220b918b98a8cb8dcebb417e2a96d71c",
@@ -1682,6 +1669,19 @@
    "desc": "A sunny, playful young West African French female voice with a bright, lively edge, perfect for TikToks, short-form videos and influencer content.",
    "tarif": 1,
    "utilisee": 0
+  },
+  {
+   "nom": "Bellami - Narrative, Deep and Smoky",
+   "id": "IBGoh6rlxdauchOCULhL",
+   "pid": "0bcfb1563383e89fba582a7663b8cb3226175094e7da908bb763e0871da07aea",
+   "sexe": "male",
+   "age": "middle_aged",
+   "accent": "standard",
+   "usage": "social_media",
+   "ton": "mature",
+   "desc": "Deep and resonant male voice.",
+   "tarif": 1,
+   "utilisee": 10912580
   },
   {
    "nom": "Mike - Young, Fragile and unsure",
