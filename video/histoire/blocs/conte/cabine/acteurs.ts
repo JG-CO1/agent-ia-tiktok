@@ -343,7 +343,7 @@ function maison(d: Donnees, T: number, pl: "separes" | "canape" | "tele"): Acteu
 
 /** Papa à gauche, maman à droite, chacun sa valise, à trois mètres l'un de l'autre. */
 /** « Au même endroit » : papa et maman, enfin côte à côte. */
-const ENSEMBLE: V3[] = [[-6.1, 0, 0.76], [-6.1, 0, -0.76]];
+const ENSEMBLE: V3[] = [[-6.1, 0, 0.9], [-6.1, 0, -0.9]];
 function parents(d: Donnees, T: number, pl: "dehors" | "memeGare"): ActeurM[] {
   const e = E(d), r = PI / 2, g = pl === "memeGare" ? 1 : 0, pres = g && T >= e.endroit - 0.08, [P, M] = g ? ENSEMBLE : PARENTS;
   const vP = k01(T, e.papa - 0.25, e.papa + 0.1), vM = k01(T, e.maman - 0.1, e.maman + 0.2), sou = pl === "memeGare" ? k01(T, e.endroit - 0.45, e.endroit) : 0, cou = fen(T, e.endroit - 0.1, e.endroit + 0.2, e.endroit + 0.9, e.endroit + 1.3) * g;

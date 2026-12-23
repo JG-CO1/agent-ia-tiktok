@@ -3,7 +3,7 @@ import { f, horloge, t, type Donnees } from "../../../atelier/temps";
 
 export const COUPE = [
   // Ouverture : la veilleuse
-  ["OUV-1", 0, 0], ["OUV-2", 0, 11], ["OUV-3", 0, 15], ["OUV-4", 0, 27], ["OUV-5", 0, 31], ["OUV-6", 0, 34], ["OUV-7", 0, 42],
+  ["OUV-1", 0, 0], ["OUV-1B", 0, 5], ["OUV-2", 0, 11], ["OUV-3", 0, 15], ["OUV-4", 0, 27], ["OUV-5", 0, 31], ["OUV-6", 0, 34], ["OUV-7", 0, 42],
   // Le hangar, vu par Ostwald
   ["CAB-1", 3, 0], ["CAB-2", 3, 6], ["CAB-3", 3, 14], ["CAB-4", 3, 21], ["CAB-5", 3, 24], ["CAB-6", 3, 35], ["CAB-7", 3, 40], ["CAB-8", 3, 43],
   // Les chaudrons

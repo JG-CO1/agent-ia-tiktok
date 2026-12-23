@@ -103,7 +103,7 @@ function joue(d: Donnees, T: number): Jeu {
   const s: Seg = H.seg(d, T), [a, b] = H.bornes(d, s), k = K(d), u = T - a, J = (...acts: ActeurM[]): Jeu => ({ acts });
   switch (s) {
     // ================================================================= Ouverture
-    case "OUV-1": return J(dort(T, 0, 0, 0));
+    case "OUV-1": case "OUV-1B": return J(dort(T, 0, 0, 0));
     case "OUV-2": return J(dort(T, k01(T, a + 0.12, a + 0.42), k01(T, k.joli - 0.3, k.joli + 0.15), 0));
     case "OUV-3": return J(dort(T, 0, 0.3 * (1 - k01(T, k.truc + 0.4, k.malade)), k01(T, k.malade - 0.3, k.malade + 0.2)));
     case "OUV-4": { const lv = k01(T, k.curie - 0.35, k.curie + 0.1); return J(auBord(T, F(lv > 0.5 ? "normal" : "bas", "doux", lv > 0.6 ? "sourire" : "doux", [0, mel(0.3, 0, lv)], ["cernes"] as Face["traits"]), [mel(-0.05, 0.12, lv), mel(0.3, -0.03, lv), 0.06], "deux")); }

@@ -25,7 +25,7 @@ const choc = (T: number, t0: number, a: number): V3 => secousse(T, a * fen(T, t0
 /** Boîte du monde : [x0, x1, y0, y1, z0, z1]. */
 type B6 = [number, number, number, number, number, number];
 /** Ce qu'on voit de chacun à sa place (au-dessus de la table quand il est derrière elle). */
-const NOE: B6 = [-0.8, 0.8, 1.05, 2.7, -2.1, -1.05], MAM: B6 = [-1.72, -0.12, 1.05, 2.85, -2.7, -1.7], TON: B6 = [0.5, 2.35, 1.05, 2.98, -3.2, -2.1], MAMS: B6 = [-1.9, -0.85, 1.05, 2.62, -1.0, 0.52], NOES: B6 = [-2.0, -0.88, 1.05, 2.7, 0.3, 1.86];
+const NOE: B6 = [-0.8, 0.8, 1.05, 2.7, -2.1, -1.05], MAM: B6 = [-1.72, -0.12, 1.05, 2.85, -2.7, -1.7], TON: B6 = [0.5, 2.35, 1.05, 2.98, -3.2, -2.1], MAMS: B6 = [-1.8, -0.95, 1.1, 2.6, -0.9, 0.45], NOES: B6 = [-1.9, -0.95, 1.1, 2.7, 0.42, 1.76];
 const NOEG: B6 = [-3.1, -1.3, 0, 2.75, -2.4, -1.2], ZOEB: B6 = [-2.0, -0.72, 0.4, 3.0, -2.2, -1.4], PAP: B6 = [-2.4, -0.68, 0, 2.5, 2.2, 3.7], ZOEA: B6 = [0.86, 1.89, 0.4, 2.2, 0.62, 1.92];
 /** Caméra posée en `pos` qui vise et ouvre juste ce qu'il faut pour que ces boîtes tiennent ENTIÈRES dans l'image ; `cy` = hauteur de leur milieu dans l'image. */
 function tient(pos: V3, B: B6[], cy = 0.45, air = 0.045, fmin = 34): Cam {
@@ -44,56 +44,56 @@ const avec = (cam: Cam, d: V3): Cam => ({ ...cam, pos: plusV(cam.pos, d) });
 const TETE_N: V3 = [0, 2, -1.7], TETE_M: V3 = [-1.36, 1.95, -0.25], TETE_NS: V3 = [-1.4, 1.95, 1.1];
 /** cadre de l'image 0 (Noé entier, la sauce et le chat au ras de l'objectif), repris à la fin pour la boucle */
 export const CAM0: Cam = viser([-0.08, 2.3, 1.95], [0.03, 2.04, -1.7], 48, 0.5, 0.46);
-/** le même monde figé, vu d'un peu plus loin : mamie, Noé et tonton entiers */
-const TRIO: B6[] = [MAM, NOE, TON];
+/** le même monde figé, vu d'un peu plus loin : mamie, Noé, tonton et Zoé entiers */
+const QUATRE: B6[] = [MAM, NOE, TON, ZOEA], SEUL: B6 = [-0.8, 0.8, 1.05, 2.72, -2.1, -1.05];
 
 export const PLANS_HOQUET: PlanGen[] = [
   // 1. HIC = PAUSE
-  P("s1p1", "Noé, mains sur la bouche ; la caméra jaillit en arrière et tourne : sauce, pois, chat et famille figés en l'air", 0, 0, (c) => { const u = borne(c.T / 0.85), k = 1 - (1 - u) ** 2.6; return vue(melCam(melCam(CAM0, tient([0.42, 3.0, 3.3], TRIO, 0.47), k), tient([0.62, 3.05, 3.45], TRIO, 0.47), lisse(c.p) * u), TETE_N, { flou: 0.1, texte: 1 - k01(c.T, 1.12, 1.3) }); }),
-  P("s1p2", "« Tout l'monde s'est mis en pause. » : au ras des pois, on passe de l'autre côté", 0, 3, (c) => ent([-0.42, 2.35, 2.75], [0.1, 2.85, 3.5], lisse(c.p), TRIO, TETE_N, 0.47, { flou: 0 })),
+  P("s1p1", "Noé, mains sur la bouche ; la caméra jaillit en arrière et tourne : sauce, pois, chat et famille figés en l'air", 0, 0, (c) => { const u = borne(c.T / 0.85), k = 1 - (1 - u) ** 2.6; return vue(melCam(melCam(CAM0, tient([0.55, 2.95, 5.6], QUATRE, 0.46), k), tient([0.8, 3.05, 5.9], QUATRE, 0.46), lisse(c.p) * u), TETE_N, { flou: 0.1, texte: 1 - k01(c.T, 1.12, 1.3) }); }),
+  P("s1p2", "« Tout l'monde s'est mis en pause. » : au ras des pois, on passe de l'autre côté", 0, 3, (c) => ent([-3.35, 2.7, 1.75], [-2.7, 2.95, 2.25], lisse(c.p), [MAM, NOE, TON], TETE_N, 0.45, { flou: 0 })),
   // 2. MAMIE BLOQUÉE
-  P("s2p1", "« J'te jure ! R'garde mamie. Bloquée. » : Noé de la tête aux pieds, à côté d'elle", 1, 0, (c) => ent([-1.15, 2.6, 2.3], [-1.55, 2.5, 1.9], lisse(c.p), [NOEG, MAM], [-1.6, 2, -2.1], 0.46, { flou: 0.3 })),
-  P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => ent([0.45, 2.45, 2.3], [0.2, 2.35, 1.85], lisse(c.p), [[-1.72, 0.74, 1.05, 2.85, -2.5, -1.1]], [-0.5, 1.9, -1.4], 0.45, { flou: 0.4 })),
+  P("s2p1", "« J'te jure ! R'garde mamie. Bloquée. » : Noé de la tête aux pieds, à côté d'elle", 1, 0, (c) => ent([-0.3, 2.9, 3.3], [-0.55, 2.75, 2.75], lisse(c.p), [[-2.75, -1.0, 0.5, 2.75, -2.4, -1.35], MAM], [-1.6, 2, -2.1], 0.46, { flou: 0.3 })),
+  P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => ent([0.45, 2.6, 3.2], [0.25, 2.5, 2.7], lisse(c.p), [[-1.72, 0.74, 1.05, 2.85, -2.5, -1.1]], [-0.5, 1.9, -1.4], 0.45, { flou: 0.4 })),
   // 3. LA TÉLÉCOMMANDE
-  P("s3p1", "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue", 2, 0, (c) => ent([-2.75, 2.35, 2.2], [-2.6, 2.25, 1.45], lisse(c.p), [[-3.1, -1.4, 0, 2.75, -2.4, -1.4]], [-2.3, 2, -1.8], 0.47, { flou: 0.35 })),
-  P("s3p2", "« Bouge pas. » Hic : tout retombe d'un coup", 2, 6, (c) => { const e = E(N(c)), k = lisse(c.p); return vue(avec(melCam(tient([0.2, 2.5, 3.6], TRIO, 0.46), tient([-0.05, 2.6, 3.25], TRIO, 0.46), k), choc(c.T, e.h1 + 0.09, 0.05)), TETE_N, { flou: 0 }); }),
-  P("s3p3", "« Tiens, mon grand. Mange. » ; le chat dans la salade", 2, 10, (c) => ent([-0.35, 2.65, 2.75], [-0.6, 2.55, 2.3], lisse(c.p), [MAM, NOE], [-0.5, 2, -1.9], 0.44, { flou: 0.12 })),
+  P("s3p1", "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue", 2, 0, (c) => ent([-2.75, 2.35, 2.2], [-2.6, 2.25, 1.8], lisse(c.p), [[-3.1, -1.4, 0, 2.75, -2.4, -1.4]], [-2.3, 2, -1.8], 0.47, { flou: 0.35 })),
+  P("s3p2", "« Bouge pas. » Hic : tout retombe d'un coup", 2, 6, (c) => { const e = E(N(c)), k = lisse(c.p); return vue(avec(melCam(tient([0.9, 2.65, 6.0], QUATRE, 0.46), tient([0.65, 2.7, 5.4], QUATRE, 0.46), k), choc(c.T, e.h1 + 0.09, 0.05)), TETE_N, { flou: 0 }); }),
+  P("s3p3", "« Tiens, mon grand. Mange. » ; le chat dans la salade", 2, 10, (c) => ent([-0.25, 2.75, 3.4], [-0.35, 2.65, 2.9], lisse(c.p), [MAM, NOE], [-0.5, 2, -1.9], 0.44, { flou: 0.12 })),
   // 4. RETOUR ARRIÈRE
-  P("s4p1", "« Oh non. Retour arrière. » : tout remonte, d'en haut", 3, 0, (c) => ent([0.55, 3.45, 3.6], [-0.1, 3.3, 3.4], lisse(c.p), TRIO, TETE_N, 0.46, { flou: 0 })),
-  P("s4p2", "« Mamie, elle vient… » : mamie à table, entière", 3, 6, (c) => ent([1.75, 2.65, -1.0], [1.45, 2.5, -0.85], lisse(c.p), [[-1.9, -0.6, 1.0, 2.62, -1.02, 0.55]], TETE_M, 0.42, { flou: 0.4 })),
+  P("s4p1", "« Oh non. Retour arrière. » : tout remonte, d'en haut", 3, 0, (c) => ent([0.95, 3.7, 6.3], [0.55, 3.45, 5.7], lisse(c.p), QUATRE, TETE_N, 0.46, { flou: 0 })),
+  P("s4p2", "« Mamie, elle vient… » : mamie à table, entière", 3, 6, (c) => ent([2.6, 2.95, -1.1], [2.1, 2.75, -1.0], lisse(c.p), [[-1.85, -0.55, 1.05, 2.62, -0.95, 0.5]], TETE_M, 0.42, { flou: 0.4 })),
   P("s4p2b", "gros plan : « …d'dé-manger sa purée. »", 3, 9, (c) => { const k = lisse(c.p); return v(m3([0.95, 2.18, -0.74], [0.72, 2.12, -0.64], k), m3([-1.32, 1.98, -0.22], [-1.3, 1.96, -0.22], k), 47, 0.5, 0.41, { flou: 0.6 }); }),
-  P("s4p3", "« J'oublierai jamais. » : entre ses doigts", 3, 12, (c) => ent([0.5, 2.25, 1.7], [0.25, 2.15, 1.35], lisse(c.p), [[-0.76, 0.76, 1.15, 2.7, -2.05, -1.15]], TETE_N, 0.44, { flou: 0.6 })),
+  P("s4p3", "« J'oublierai jamais. » : entre ses doigts", 3, 12, (c) => ent([0.35, 2.4, 3.0], [0.3, 2.3, 2.3], lisse(c.p), [[-0.76, 0.76, 1.15, 2.7, -2.05, -1.15]], TETE_N, 0.44, { flou: 0.6 })),
   // 5. LA MOBYLETTE
-  P("s5p1", "« Alors moi, en quatre-vingt-dix-huit… » : tonton guidonne", 4, 0, (c) => ent([0.1, 2.7, 2.75], [0.45, 2.6, 2.35], lisse(c.p), [NOE, TON], [1.2, 2.3, -2.4], 0.44, { flou: 0.15 })),
-  P("s5p2", "« …j'avais une mobylette… » : toute la table s'effondre", 4, 4, (c) => ent([-0.35, 3.0, 9.6], [-0.3, 2.8, 9.0], lisse(c.p), [PAP, ZOEA, MAMS, TON], [-1.2, 1.8, 0.8], 0.47, { flou: 0.03 })),
+  P("s5p1", "« Alors moi, en quatre-vingt-dix-huit… » : tonton guidonne", 4, 0, (c) => ent([0.95, 2.9, 5.8], [1.05, 2.75, 5.1], lisse(c.p), [NOE, TON, ZOEA], [1.2, 2.3, -2.4], 0.44, { flou: 0.15 })),
+  P("s5p2", "« …j'avais une mobylette… » : toute la table s'effondre", 4, 4, (c) => ent([-0.35, 3.0, 9.95], [-0.3, 2.8, 9.4], lisse(c.p), [PAP, ZOEA, MAMS, TON], [-1.2, 1.8, 0.8], 0.47, { flou: 0.03 })),
   P("s5p3", "gros plan : « Pas la mobylette. »", 4, 7, (c) => { const k = lisse(c.p); return v(m3([0.4, 2.02, 0.95], [0.18, 2.0, 0.55], k), teteA(c, "noe", 0, H.bornes(N(c), "s5p3")[0] + 0.5), 45, 0.5, 0.42, { flou: 0.85 }); }),
-  P("s5p4", "« Allez, l'hoquet. Allez, allez… » : il avale de l'air, tonton continue", 4, 10, (c) => ent([-0.35, 2.45, 3.2], [-0.05, 2.45, 2.8], lisse(c.p), [NOE, TON], TETE_N, 0.44, { flou: 0.15 })),
-  P("s5p5", "Hic : avance rapide ; le soleil traverse la fenêtre, « Et voilà ! »", 4, 14, (c) => { const k = lisse(c.p), e = E(N(c)); return vue(avec(melCam(tient([0.0, 2.95, 3.5], [NOE, TON], 0.45), tient([0.4, 2.8, 2.9], [NOE, TON], 0.45), k), secousse(c.T, 0.012 * (c.T > e.h3 && c.T < e.voila ? 1 : 0))), [0.9, 2.2, -2.1], { flou: 0.03 }); }),
-  P("s5p6", "« Avance rapide. Merci, l'sang. »", 4, 19, (c) => ent([0.5, 2.4, 2.35], [0.4, 2.3, 1.9], lisse(c.p), [[-1.05, 0.8, 1.05, 2.75, -2.1, -1.0]], TETE_N, 0.44, { flou: 0.4 })),
+  P("s5p4", "« Allez, l'hoquet. Allez, allez… » : il avale de l'air, tonton continue", 4, 10, (c) => ent([-0.55, 2.65, 3.2], [-0.45, 2.55, 2.8], lisse(c.p), [NOE, TON], TETE_N, 0.44, { flou: 0.15 })),
+  P("s5p5", "Hic : avance rapide ; le soleil traverse la fenêtre, « Et voilà ! »", 4, 14, (c) => { const k = lisse(c.p), e = E(N(c)); return vue(avec(melCam(tient([-0.45, 2.9, 3.6], [NOE, TON], 0.45), tient([-0.25, 2.75, 3.0], [NOE, TON], 0.45), k), secousse(c.T, 0.012 * (c.T > e.h3 && c.T < e.voila ? 1 : 0))), [0.9, 2.2, -2.1], { flou: 0.03 }); }),
+  P("s5p6", "« Avance rapide. Merci, l'sang. »", 4, 19, (c) => ent([0.3, 2.55, 3.4], [0.3, 2.45, 2.7], lisse(c.p), [[-1.05, 0.8, 1.05, 2.75, -2.1, -1.0]], TETE_N, 0.44, { flou: 0.4 })),
   // 6. BOUH
   P("s6p1", "« Bon. Qui veut d'la… » : la chaise de Zoé est vide, la nappe bouge", 5, 0, (c) => { const k = lisse(c.p); return v(m3([2.35, 2.45, 1.7], [1.95, 2.38, 1.35], k), m3([-1.0, 1.98, 0.0], [-1.1, 1.98, -0.05], k), 48, 0.46, 0.41, { flou: 0.3 }); }),
-  P("s6p2", "BOUH ! : Zoé jaillit derrière Noé, qui décolle", 5, 4, (c) => { const e = E(N(c)), k = k01(c.T, e.c("s6p2") - 0.02, e.c("s6p2") + 0.4), Z: B6[] = [ZOEB, [-1.15, 1.15, 1.05, 2.85, -2.5, -1.2]]; return vue(avec(melCam(tient([0.35, 2.6, 3.7], Z, 0.45), tient([0.15, 2.7, 3.1], Z, 0.45), k), choc(c.T, t(N(c), 5, 4), 0.05)), TETE_N, { flou: 0 }); }),
-  P("s6p2b", "Hic : toute la famille figée en plein sursaut", 5, 6, (c) => ent([0.35, 3.3, 8.9], [0.0, 3.0, 8.5], 1 - (1 - c.p) ** 2, [PAP, MAMS, TON, ZOEB], TETE_N, 0.46, { flou: 0 })),
+  P("s6p2", "BOUH ! : Zoé jaillit derrière Noé, qui décolle", 5, 4, (c) => { const e = E(N(c)), k = k01(c.T, e.c("s6p2") - 0.02, e.c("s6p2") + 0.4), Z: B6[] = [ZOEB, [-1.15, 1.15, 1.05, 2.85, -2.5, -1.2]]; return vue(avec(melCam(tient([0.35, 2.75, 3.9], Z, 0.45), tient([0.2, 2.9, 3.4], Z, 0.45), k), choc(c.T, t(N(c), 5, 4), 0.05)), TETE_N, { flou: 0 }); }),
+  P("s6p2b", "Hic : toute la famille figée en plein sursaut", 5, 6, (c) => ent([0.35, 3.3, 9.9], [0.0, 3.0, 9.4], 1 - (1 - c.p) ** 2, [PAP, MAMS, TON, ZOEB], TETE_N, 0.46, { flou: 0 })),
   // 7. PASSÉ
-  P("s7p1", "« Elle m'a fait peur. C'est passé. » : à côté de Zoé suspendue", 6, 0, (c) => ent([-3.55, 2.8, 2.1], [-3.3, 2.65, 1.6], lisse(c.p), [NOEG, ZOEB], [-1.84, 2.1, -1.9], 0.46, { flou: 0.25 })),
-  P("s7p2", "« J'ai plus l'hoquet ! Attends. »", 6, 6, (c) => ent([-0.1, 2.5, 2.9], [0.05, 2.4, 2.2], lisse(c.p), [[-0.96, 0.96, 1.05, 2.72, -2.15, -1.15]], TETE_N, 0.44, { flou: 0.25 })),
+  P("s7p1", "« Elle m'a fait peur. C'est passé. » : à côté de Zoé suspendue", 6, 0, (c) => ent([-3.7, 2.85, 2.5], [-3.5, 2.7, 1.95], lisse(c.p), [NOEG, ZOEB], [-1.84, 2.1, -1.9], 0.46, { flou: 0.25 })),
+  P("s7p2", "« J'ai plus l'hoquet ! Attends. »", 6, 6, (c) => ent([-0.5, 2.6, 3.5], [-0.35, 2.5, 2.9], lisse(c.p), [NOE, TON], TETE_N, 0.44, { flou: 0.25 })),
   P("s7p2b", "gros plan : « J'ai plus l'hoquet. »", 6, 10, (c) => { const k = lisse(c.p); return v(m3([-0.05, 2.14, 1.0], [-0.08, 2.08, 0.62], k), [0, 1.99, -1.7], 45, 0.5, 0.42, { flou: 0.8 }); }),
-  P("s7p3", "« Et eux… ils sont en pause. » : la caméra recule, lui tout petit", 6, 13, (c) => { const k = lisse(c.p); return vue(melCam(tient([0.05, 2.75, 4.0], [ZOEB, NOE, TON], 0.46), tient([0.0, 3.9, 9.4], [PAP, MAMS, TON, ZOEB], 0.47), k), TETE_N, { flou: 0, vig: 0.2 }); }),
+  P("s7p3", "« Et eux… ils sont en pause. » : la caméra recule, lui tout petit", 6, 13, (c) => { const k = lisse(c.p); return vue(melCam(tient([0.1, 2.85, 4.8], [ZOEB, NOE, TON], 0.46), tient([0.0, 3.9, 9.9], [PAP, MAMS, TON, ZOEB], 0.47), k), TETE_N, { flou: 0, vig: 0.2 }); }),
   // 8. TOUT ESSAYER
   P("s8p1", "« Wesh ! J'ai bu la tête en bas. »", 7, 0, (c) => ent([0.75, 1.75, 7.2], [0.2, 1.65, 6.85], lisse(c.p), [[-4.4, -2.95, 0.3, 2.95, 4.95, 7.1]], [-3.45, 1.2, 5.95], 0.48, { flou: 0.2 })),
   P("s8p2", "« J'ai couru autour d'la table. »", 7, 8, (c) => { const x = teteA(c, "noe")[0], k = lisse(c.p); return v(m3([0.55, 4.3, 9.85], [-0.35, 4.1, 9.75], k), [mel(0.35, -0.55, k) + 0.12 * x, 1.4, 1.2], 63, 0.5, 0.43, { flou: 0 }); }),
-  P("s8p3", "« J'ai r'tenu ma respiration. » : il gonfle, il vire au violet", 7, 13, (c) => { const k = lisse(borne(c.p * 1.15 - 0.15)); return vue(melCam(tient([0.2, 2.35, 2.1], [[-0.85, 0.85, 1.05, 2.72, -2.2, -1.05]], 0.44), viser([-0.06, 2.1, 0.95], [0, 2.0, -1.7], 46, 0.5, 0.42), k), TETE_N, { flou: mel(0.3, 0.75, k) }); }),
-  P("s8p4", "« Rien ! » : en étoile sur le tapis, vu d'en haut", 7, 17, (c) => ent([0.3, 4.75, 7.25], [0.45, 4.6, 7.1], lisse(c.p), [[-1.05, 1.75, 0, 0.6, 5.6, 8.0]], [0.35, 0.35, 6.75], 0.45, { flou: 0 })),
+  P("s8p3", "« J'ai r'tenu ma respiration. » : il gonfle, il vire au violet", 7, 13, (c) => { const k = lisse(borne(c.p * 1.15 - 0.15)); return vue(melCam(tient([0.3, 2.5, 3.2], [SEUL], 0.44), viser([-0.06, 2.1, 0.95], [0, 2.0, -1.7], 46, 0.5, 0.42), k), TETE_N, { flou: mel(0.3, 0.75, k) }); }),
+  P("s8p4", "« Rien ! » : en étoile sur le tapis, vu d'en haut", 7, 17, (c) => ent([0.3, 4.85, 7.3], [0.45, 4.75, 7.15], lisse(c.p), [[-1.05, 1.75, 0, 0.6, 5.6, 8.0]], [0.35, 0.35, 6.75], 0.45, { flou: 0 })),
   // 9. LE SILENCE, AVEC MAMIE
-  P("s9p1", "« Alors j'me suis assis à côté d'mamie. »", 8, 0, (c) => ent([3.75, 2.95, 1.95], [3.2, 2.75, 1.75], lisse(c.p), [MAMS, NOES], [-1.4, 1.95, 0.4], 0.44, { flou: 0.35, vig: 0.2 })),
-  P("s9p2", "« Franchement… j'l'avais jamais… » : le pouce enlève la farine", 8, 7, (c) => ent([1.25, 2.5, -1.95], [0.95, 2.4, -1.75], lisse(c.p), [MAMS, NOES], TETE_M, 0.43, { flou: 0.5, vig: 0.22 })),
+  P("s9p1", "« Alors j'me suis assis à côté d'mamie. »", 8, 0, (c) => ent([4.25, 3.0, 1.95], [3.7, 2.85, 1.75], lisse(c.p), [MAMS, NOES], [-1.4, 1.95, 0.4], 0.44, { flou: 0.35, vig: 0.2 })),
+  P("s9p2", "« Franchement… j'l'avais jamais… » : le pouce enlève la farine", 8, 7, (c) => ent([1.3, 2.6, -1.5], [1.05, 2.5, -1.35], lisse(c.p), [MAMS, NOES], TETE_M, 0.43, { flou: 0.5, vig: 0.22 })),
   P("s9p2b", "gros plan : « …r'gardée aussi longtemps. »", 8, 10, (c) => { const k = lisse(c.p); return v(m3([0.62, 2.12, -1.22], [0.45, 2.08, -1.1], k), m3([-1.3, 1.98, -0.2], [-1.3, 1.98, -0.2], k), 45, 0.5, 0.42, { flou: 0.9, vig: 0.22 }); }),
-  P("s9p3", "« Elle sourit tout l'temps, en fait. »", 8, 13, (c) => ent([0.85, 2.5, 3.0], [0.6, 2.4, 2.75], lisse(c.p), [MAMS, NOES], TETE_NS, 0.43, { flou: 0.55, vig: 0.22 })),
+  P("s9p3", "« Elle sourit tout l'temps, en fait. »", 8, 13, (c) => ent([1.55, 2.65, 3.45], [1.25, 2.55, 3.2], lisse(c.p), [MAMS, NOES], TETE_NS, 0.43, { flou: 0.55, vig: 0.22 })),
   // 10. LA SAUCE
-  P("s10p1", "un tout petit hic… « …sauce ? »", 9, 0, (c) => ent([3.1, 2.6, 1.45], [2.75, 2.55, 1.3], lisse(c.p), [MAMS, NOES], [-1.4, 1.95, 0.4], 0.44, { flou: 0.3, vig: 0.16 })),
-  P("s10p2", "« Moi, mamie. » : il tend son assiette", 9, 3, (c) => ent([1.75, 2.65, 2.75], [1.45, 2.6, 2.6], lisse(c.p), [MAMS, NOES], TETE_NS, 0.43, { flou: 0.4 })),
-  P("s10p3", "« J'en veux plein. » : la vague de sauce", 9, 5, (c) => { const e = E(N(c)); return vue(avec(melCam(tient([0.05, 3.3, 8.7], [PAP, MAMS, TON, ZOEB], 0.44), tient([0.2, 3.6, 9.5], [PAP, MAMS, TON, ZOEB], 0.44), lisse(c.p)), secousse(c.T, 0.035 * k01(c.T, e.eff, e.eff + 0.1))), [0, 1.8, 0.3], { flou: 0 }); }),
+  P("s10p1", "un tout petit hic… « …sauce ? »", 9, 0, (c) => ent([4.0, 2.75, 1.4], [3.45, 2.6, 1.3], lisse(c.p), [MAMS, NOES], [-1.4, 1.95, 0.4], 0.44, { flou: 0.3, vig: 0.16 })),
+  P("s10p2", "« Moi, mamie. » : il tend son assiette", 9, 3, (c) => ent([2.75, 2.8, 2.95], [2.35, 2.7, 2.7], lisse(c.p), [MAMS, NOES], TETE_NS, 0.43, { flou: 0.4 })),
+  P("s10p3", "« J'en veux plein. » : la vague de sauce", 9, 5, (c) => { const e = E(N(c)); return vue(avec(melCam(tient([0.05, 3.3, 9.4], [PAP, MAMS, TON, ZOEB], 0.44), tient([0.2, 3.6, 9.95], [PAP, MAMS, TON, ZOEB], 0.44), lisse(c.p)), secousse(c.T, 0.035 * k01(c.T, e.eff, e.eff + 0.1))), [0, 1.8, 0.3], { flou: 0 }); }),
   // 11. ET TOI ?
-  P("s11p1", "« Et toi, t'appuierais sur quelle touche ? » … Hic : retour à l'image 0", 10, 0, (c) => { const e = E(N(c)), d = N(c), [a] = H.bornes(d, "s11p1"), k = lisse(borne((c.T - a) / (e.h6 - a))), r = k01(c.T, e.h6 + 0.05, e.boucle - 0.05); return vue(melCam(melCam(tient([-0.35, 2.6, 3.5], TRIO, 0.44), tient([-0.1, 2.5, 3.0], TRIO, 0.44), k), CAM0, r), TETE_N, { flou: mel(0.15, 0.1, r) }); }),
+  P("s11p1", "« Et toi, t'appuierais sur quelle touche ? » … Hic : retour à l'image 0", 10, 0, (c) => { const e = E(N(c)), d = N(c), [a] = H.bornes(d, "s11p1"), k = lisse(borne((c.T - a) / (e.h6 - a))), r = k01(c.T, e.h6 + 0.05, e.boucle - 0.05); return vue(melCam(melCam(tient([0.75, 2.9, 6.1], QUATRE, 0.45), tient([0.6, 2.65, 5.0], QUATRE, 0.45), k), CAM0, r), TETE_N, { flou: mel(0.15, 0.1, r) }); }),
 ];
 void PI; void NOE0; void NOE_S; void TON0; void cercle;

@@ -25,7 +25,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   // ------------------------------------------------------------------ Ouverture
   amb("amb-nuit", [[0, 0.34], [k.malade, 0.3], [O1 - 0.6, 0.3], [O1, 0]]);
   amb("amb-lueur", [[0, 0.2], [k.joli, 0.3], [a("OUV-3"), 0.24], [k.malade, 0.44], [a("OUV-4"), 0.18], [a("OUV-7"), 0.24], [k.finNom + 0.4, 0.34], [O1 - 0.9, 0.3], [O1, 0]]);
-  S("lueur", 0.02, 0.26, { duck: 0.2 }); S("respire", 0.2, 0.3); S("respire", a("OUV-2") + 0.5, 0.16);
+  S("lueur", 0, 0.5, { duck: 0.2 }); S("ombre", 0, 0.3, { duree: 1.1, fade: 0.5 }); S("pouls", 0.3, 0.3, { duck: 0.15 }); S("lueur", a("OUV-1B") - 0.05, 0.3, { duck: 0.15 }); S("respire", 0.2, 0.3); S("respire", a("OUV-2") + 0.5, 0.16);
   for (let i = 0, t = a("OUV-3") + 0.12; t < a("OUV-4") - 0.3; i++, t += 0.98 - 0.09 * i) S("pouls", t, 0.3 + 0.05 * i, { duck: 0.15 });
   S("ombre", k.malade - 1.5, 0.36, { duree: Math.max(0.8, a("OUV-4") - k.malade + 1.6), fade: 0.3 });
   S("medaille", k.deux - 0.08, 0.36); S("vide", k.pas - 0.05, 0.34); S("lueur", k.finNom + 0.1, 0.24, { duck: 0 });

@@ -18,7 +18,7 @@ import { texPassage, texRegle23, texRegle24, texRepris } from "./toile";
 const LIEU: Record<Plan, string> = {
   retour: "rue-soir", pied: "rue-soir", panneau: "rue-jour", cadeau: "rue-jour", grillepain: "rue-jour", boude: "rue-jour", veux: "chambre-jour", miroir: "chambre-miroir", traine: "chambre-jour",
   bateau: "cabine", mesure: "cabine", vend: "chambre-jour", carte: "carte", bon: "chambre-jour", toc1: "rue-soir", toc2: "entree", toc3: "rue-soir",
-  trempe: "entree-large", trou: "entree", ticket: "entree", pourquoi: "entree", taille: "entree-large", leve: "entree-large", autour: "entree-large", tour: "entree-large", comprend: "entree", papa: "entree",
+  trempe: "entree-large", trou: "entree", ticket: "entree", pourquoi: "entree", taille: "entree-large", leve: "entree-large", autour: "entree-large", tour: "entree-large", comprend: "entree-large", papa: "entree-large",
   visio: "chambre-soir", huit: "chambre-soir", serre: "chambre-soir", abonne: "rue-nuit", question: "rue-nuit",
 };
 const lieu = (d: Donnees, T: number): string => { const s = seg(d, T); return s === "papa" && souvenir(d, T) ? "entree-matin" : LIEU[s]; };

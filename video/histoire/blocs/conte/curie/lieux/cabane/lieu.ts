@@ -22,6 +22,7 @@ export function pouls(d: Donnees, T: number, s: Seg): number {
   const k = K(d);
   if (s === "OUV-3") return 1 + (0.35 + 0.5 * k01(T, k.truc, k.malade)) * Math.max(0, Math.sin((T - deb(d, s)) * 5.2)) ** 2 + 0.35 * k01(T, k.malade - 0.2, k.malade + 0.4);
   if (s === "VEI-2") return 1 + 0.55 * k01(T, k.dangereux - 0.7, k.dangereux) * Math.max(0, Math.sin(T * 5.2)) ** 2;
+  if (T < 1.4) return 1 + 0.35 * Math.max(0, Math.cos(T * 4.5)) ** 2; // l'éclat de la première image
   return 1 + 0.05 * Math.sin(T * 2.3);
 }
 /** Ombre de la dormeuse sur le mur : 0..1. */
@@ -103,7 +104,7 @@ type CamE = { pos: V3; look: V3; fov: number };
 const LARGE = 16 / 9;
 function chambreE(L: ListeO, d: Donnees, T: number, s: Seg, cam: CamE): void {
   const k = K(d), p = pouls(d, T, s), pose = !(s === "OUV-4" || (s === "VEI-1" && T < k.lit + 0.06));
-  if (pose) { tubeRadium(L, tr(null, TUBE), T, 0.7 * Math.min(1.35, p), 0.8); if (s !== "OUV-5") poudre(L, T, [POINT[0], POINT[1] + 0.05, POINT[2]], 7, 0.16, 0.55); }
+  if (pose) { tubeRadium(L, tr(null, TUBE), T, 0.7 * Math.min(1.35, p), 0.8); if (s !== "OUV-5") poudre(L, T, [POINT[0], POINT[1] + 0.05, POINT[2]], T < 5 ? 22 : 7, T < 5 ? 0.34 : 0.16, T < 5 ? 0.8 : 0.55); }
   if (s === "OUV-3" || s === "VEI-2") { const o = ombre(d, T, s); if (o > 0.02) pq(L, [-1.57, mel(1.9, 2.75, o) + 0.02 * Math.sin(T * 5.2), mel(-0.85, -0.55, o)], [mel(1.3, 4.2, o), mel(1.3, 4.0, o)], texOmbre(), { r: [0, PI / 2, 0], alpha: true, opac: Math.round(0.82 * Math.min(1, o * 3) * 20) / 20, brut: 0.03 }); }
   if (s === "OUV-4" || s === "VEI-1") { bx(L, [LIT.x - 0.05, 0.86, LIT.z + 0.75], [LIT.l + 0.06, 0.16, 2.5], "#48648F", "laine", undefined, null, undefined, false); for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) bx(L, [LIT.x - 0.8 + i * 0.38, 0.945, LIT.z - 0.24 + j * 0.4], [0.35, 0.03, 0.37], ["#3F5A86", "#7A8FB4", "#53709C", "#C8B890"][(i * 2 + j * 3) % 4], "laine", undefined, null, undefined, false); bx(L, [LIT.x - 0.05, 0.9, LIT.z - 0.55], [LIT.l + 0.08, 0.18, 0.3], "#EFE8D8", "tissu", undefined, null, undefined, false); }
   const Y = H_COMMODE + 0.015;

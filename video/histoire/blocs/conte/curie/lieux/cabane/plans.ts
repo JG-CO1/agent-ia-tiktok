@@ -52,7 +52,13 @@ const cadreUn = (c: CtxGen, k: number): R => { const p = m([2.42, 1.64, -0.3], [
 
 export const PLANS: PlanLong[] = [
   // ================================================================= Ouverture : la veilleuse
-  pl("OUV-1", "Première image : une petite lumière verte, un visage qui dort", (c) => { const k = lisse(Math.min(1, c.T / 4)); return cadreUn(c, k); }),
+  pl("OUV-1", "Première image : le tube brille plein cadre, la caméra recule d'un coup, elle dort juste à côté", (c) => {
+    const q = 1 - (1 - Math.min(1, c.T / 1.05)) ** 3, w = lisse(Math.min(1, Math.max(0, c.T - 0.9) / 1.6)), s = tete(c, "marie"), p = plus(m([TUBE[0] + 0.34, TUBE[1] + 0.02, TUBE[2] + 0.5], [2.95, 1.9, -0.78], q), m([0, 0, 0], [-0.24, -0.04, 0.05], w));
+    return vue(p, m([TUBE[0], TUBE[1] - 0.06, TUBE[2]], [s[0] + 0.12, s[1] - 0.14, s[2] + 0.42], q), mel(46, 44, q), 0.5, mel(0.5, 0.46, q), { ouverture: mel(0.0012, 0.0005, q), flou: mel(0.008, 0.004, q) }, m([TUBE[0], TUBE[1], TUBE[2]], [s[0] + 0.3, s[1], s[2]], q));
+  }),
+  pl("OUV-1B", "Le truc qui brille dans le noir : la caméra tourne autour du tube", (c) => {
+    const a = mel(1.95, 1.5, lisse(c.p)), R = mel(0.62, 0.74, lisse(c.p)); return vue([TUBE[0] + R * Math.sin(a), TUBE[1] + mel(-0.16, 0.16, lisse(c.p)), TUBE[2] + R * Math.cos(a)], [TUBE[0], TUBE[1] - 0.03, TUBE[2]], 46, 0.36, 0.44, { ouverture: 0.0011, flou: 0.0085, bloom: 0.44 });
+  }),
   pl("OUV-2", "Très gros plan : elle trouve ça joli", (c, k) => { const s = tete(c, "marie"), p = m([1.72, 1.7, -0.62], [1.58, 1.68, -0.68], k); return vue(p, [s[0] + 0.36, s[1] + 0.06, s[2] + 0.02], 38, 0.5, 0.44, { ouverture: 0.0006, flou: 0.006 }); }),
   pl("OUV-3", "Elle dort ; sur le mur, son ombre grandit", (c) => { const k = lisse(c.p), s = tete(c, "marie"), p = m([3.7, 1.8, -0.22], [2.95, 1.8, -0.34], k); return vue(p, [mel(-0.2, -0.3, k), mel(1.75, 1.85, k), -0.62], mel(44, 40, k), 0.53, 0.5, { ...MOYEN, flou: 0.003 }, s); }),
   pl("OUV-4", "Gros plan : elle, c'est Marie Curie", (c, k) => { const s = tete(c, "marie"), p = m([3.0, 2.15, 1.05], [2.7, 2.2, 0.98], k); return vue(p, [s[0], s[1] - 0.12, s[2]], 34, 0.46, 0.42, GROS); }),
