@@ -53,7 +53,7 @@ function service(L: ListeO, c: Ctx): void {
   // saucière entre mamie et la place libre ; elle déborde
   const n = borne((m - e.verse2 - 0.3) / 2.2), S: V3 = [-0.86, Y, 0.56]; sp(L, [S[0], S[1] + 0.13, S[2]], [0.34, 0.24, 0.52], "#F2EADB", "lisse"); bx(L, [S[0], S[1] + 0.03, S[2]], [0.3, 0.05, 0.38], "#5A86C0", "lisse", undefined, null, undefined, false); sp(L, [S[0], S[1] + 0.2, S[2]], [0.28, 0.06 + 0.12 * n, 0.44], SAUCE, "lisse"); if (n > 0.5) flaque(L, [S[0], S[1] + 0.005, S[2]], 0.75 * (n - 0.5), 3);
   marmite(L, MARMITE, borne((m - e.mEff + 1.0) / 1.0), m); pq(L, [MARMITE[0], MARMITE[1] + 0.24, MARMITE[2] + 0.376], [0.56, 0.262], texIllimitee(), { alpha: true, rug: 0.5 });
-  if (m > 5 && (m < 7.6 || (m > 13.4 && m < e.bon + 0.2))) louche(L, vers([MARMITE[0] - 0.56, Y + 0.74, MARMITE[2] - 0.12], [MARMITE[0] + 0.08, Y + 0.44, MARMITE[2] + 0.02]), 0, 0.1);
+  if (m > 5 && (m < 7.6 || (m > 13.4 && m < e.bon + 0.2))) louche(L, vers([MARMITE[0] - 0.58, Y + 0.6, MARMITE[2] - 0.1], [MARMITE[0] + 0.08, Y + 0.44, MARMITE[2] + 0.02]), 0, 0.1);
   void T;
 }
 function bruitVideo(L: ListeO, c: Ctx, cam: Cam): void {
@@ -65,6 +65,7 @@ function bruitVideo(L: ListeO, c: Ctx, cam: Cam): void {
 /** La touche enfoncée, en haut à gauche : elle « claque » à chaque hoquet. */
 function symbole(L: ListeO, c: Ctx, cam: Cam): void {
   const { mode, T0 } = modeMonde(c.d, c.T), u = c.T - T0, k = T0 === 0 || (c.T > c.e.boucle - 1e-6) ? 1 : u < 0.07 ? mel(2.1, 0.86, lisse(u / 0.07)) : 1 - 0.14 * Math.exp(-(u - 0.07) / 0.05) * Math.cos((u - 0.07) * 40), bat = mode === "pause" ? 1 : 1 + 0.05 * Math.sin(c.T * (mode === "lecture" ? 6 : 16));
+  if (Math.abs((cam.fov % 1) - 0.07) < 1e-6) return; // miniatures (champ en « ,07 ») : la place du titre reste libre
   const reste = mode === "lecture" ? 1 - k01(u, 1.5, 1.9) : 1; if (reste < 0.05) return;
   L.p.push({ m: repereEcran(cam, 1.5, 0.155, 0.118, 0.23 * k * bat, 1.5), tex: texTouche(mode), brut: 1, alpha: true, dessus: true, opac: Math.round(reste * 10) / 10 });
 }

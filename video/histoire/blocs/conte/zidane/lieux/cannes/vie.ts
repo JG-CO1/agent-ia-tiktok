@@ -179,7 +179,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
       return { ...jour, soleil: { dir: s.startsWith("LAC") ? [0.55, 0.62, 0.55] : [0.45, 0.8, 0.55], c: "#FFEFD0", i: 2.5, ombre: 0.72 }, appoint: ["#FFF4E6", 0.17] };
     case "vestiaire": {
       if (s === "ARR-2") return { ...interieur, hemi: ["#EEF4F2", "#9AA09A", 0.7], soleil: { dir: [0.85, 0.5, 0.25], c: "#FFE8C4", i: 1.6, ombre: 0.6 }, appoint: ["#FFF2E6", 0.2], lampes: [l([1.6, 3.4, -1.4], "#FFF4E4", 8, 10), l([-3, 3.6, -1], "#F0F6FF", 7, 10)] };
-      if (s === "DEB-1") return { ...interieur, hemi: ["#F4FAFC", "#C8D4D4", 1.0], soleil: { dir: [0.85, 0.5, 0.25], c: "#FFF0D0", i: 2.4, ombre: 0.55 }, appoint: ["#FFF6EA", 0.22], lampes: [l([1.8, 3.6, 2.6], "#FFF4E4", 13, 14), l([-3, 3.6, -1], "#F0F8FF", 12, 12), l([3.5, 3.2, -2], "#FFE8C0", 9, 12)] };
+      if (s === "DEB-1") return { ...interieur, hemi: ["#F4FAFC", "#C8D4D4", 0.82], soleil: { dir: [0.85, 0.5, 0.25], c: "#FFF0D0", i: 2.1, ombre: 0.6 }, appoint: ["#FFF6EA", 0.18], lampes: [l([1.8, 3.6, 2.6], "#FFF4E4", 8, 13), l([-3, 3.6, -1], "#F0F8FF", 7, 12), l([3.5, 3.2, -2], "#FFE8C0", 7, 12)] };
       const p = s === "SEA-6" || s === "SEA-3" || s === "SEA-4" ? 0.62 : 0.44;
       return { ...interieur, hemi: ["#C4C8D8", "#6E6250", p], soleil: { dir: [0.9, 0.36, 0.3], c: "#FFB46A", i: 2.6, ombre: 0.75 }, appoint: ["#FFE4C8", 0.2], lampes: [l([5.4, 2.6, 1.6], "#FFAE62", 26, 12), l([3.8, 3.4, -2.4], "#FFC080", 12, 11), l(s === "SEA-1" ? [0.6, 2.4, 2.9] : s === "SEA-4" ? [-1.4, 2.9, 2.6] : [-1.5, 2.5, 2.9], "#FFE0C0", s === "SEA-4" ? 7 : 8, 9), l([-4.2, 3.4, -1.4], "#8AA8D8", 6, 9)] };
     }

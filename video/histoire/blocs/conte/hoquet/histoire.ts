@@ -131,5 +131,5 @@ export const LUSTRE: V3 = [0, 3.8, 0.9];
 export const PLAFOND = 5.0;
 export const PIECE = { x: 4.6, z0: -8.4, z1: 10.2 };
 /** papi dort de trois quarts, sa pancarte sur le ventre */
-export const RY_PAPI = 0.92;
+export const RY_PAPI = 0.55;
 export const cap = (a: V3, b: V3): number => Math.atan2(b[0] - a[0], b[2] - a[2]);

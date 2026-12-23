@@ -64,7 +64,7 @@ export function rouletteA(T: number, t0: number): { a: ActeurM; b: Balle } {
 /** Grande fente : une jambe jetée devant (tacle manqué). */
 function fente(T: number, p: V3, ry: number, k: number, cible: V3, bras = 0.8): Pose {
   const W = local(p, ry), base: Pose = { ...debout(T), y: -0.13 * k, torse: 0.3 * k, bg: [-0.5, bras, -0.3], bd: [0.4, bras, -0.3], tete: regarde(p, ry, E, cible, 1, 1.15) }, sq = squelette(p, ry, base, E);
-  return { ...base, jg: jambeVers(sq, "g", W(0.24, 0, 0.72 * k)), jd: jambeVers(sq, "d", W(-0.26, 0, -0.5 * k)), pg: 0, pd: 0.5 * k };
+  return { ...base, jg: jambeVers(sq, "g", W(0.24, 0, 0.72 * k)), jd: jambeVers(sq, "d", W(-0.26, 0.09 * k, -0.5 * k)), pg: 0, pd: 0.4 * k };
 }
 export const CF: { b: V3; ry: number; net: { x: number; y: number } } = { b: [3.4, R, 20], ry: 0.3, net: { x: 3.98, y: 3.2 } };
 const cfP: V3 = (() => { const o = pointFrappe([0, 0, 0], CF.ry, "d", E); return [CF.b[0] - o[0], 0, CF.b[2] - o[2]]; })();
@@ -123,7 +123,7 @@ function gensPresse(d: Donnees, T: number): ActeurM[] {
   // la journaliste au carnet regarde sa montre ; le photographe soulève la nappe : personne dessous non plus
   const j: V3 = [-4.9, 0, 0.4], jr = 2.5, m = k01(T, c(21) + 0.35, c(21) + 0.8), bj = pose0(T, j, jr, E, 3, { tete: [mel(-0.1, 0.2, m), mel(0, 0.42, m), 0], bg: [mel(-0.5, -1.15, m), mel(0.05, -0.55, m), mel(-0.9, -1.5, m)], bd: [-0.45, 0.05, -1.3] });
   A.push(acteur("journaliste", j, jr, E * 0.96, bj, reporter("#C89A3A", "#2A1E18", "chignon", "#D8A070", { acc: ["lunettes", "montre"], bas: "#2A2E3A" }), F("normal", m > 0.5 ? "haut" : "plat", "pince"), { plus: (L, sq) => { const M = paume(sq, "d", [0, -0.04, 0.12], [0.5, 0, 0]); bx(L, [0, 0, 0], [0.42, 0.04, 0.56], "#F2EEE2", "papier", undefined, M, undefined, false); bx(L, [0, 0.03, -0.24], [0.42, 0.05, 0.08], "#C8323A", "lisse", undefined, M, undefined, false); } }));
-  const ph: V3 = [3.35, 0, -0.75], pr = -2.2, bp: Pose = { ...debout(T), y: -0.27 * b, torse: 0.46 * b, tete: [-0.1, 0.35 * b, 0.25 * b], jg: [0], jd: [0], bg: [-0.5, 0.1, -0.6], bd: [-0.5, 0.1, -0.6] }, W = local(ph, pr), sp0 = squelette(ph, pr, bp, E), bp2: Pose = { ...bp, jg: jambeVers(sp0, "g", W(0.25, 0, 0.25 * b)), jd: jambeVers(sp0, "d", W(-0.25, 0, -0.35 * b)), pg: 0, pd: 0.5 * b };
+  const ph: V3 = [3.35, 0, -0.75], pr = -2.2, bp: Pose = { ...debout(T), y: -0.27 * b, torse: 0.46 * b, tete: [-0.1, 0.35 * b, 0.25 * b], jg: [0], jd: [0], bg: [-0.5, 0.1, -0.6], bd: [-0.5, 0.1, -0.6] }, W = local(ph, pr), sp0 = squelette(ph, pr, bp, E), bp2: Pose = { ...bp, jg: jambeVers(sp0, "g", W(0.25, 0, 0.25 * b)), jd: jambeVers(sp0, "d", W(-0.25, 0.09 * b, -0.35 * b)), pg: 0, pd: 0.4 * b };
   A.push(acteur("photographe", ph, pr, E, saisir(ph, pr, E, bp2, { d: [2.36, mel(1.3, 0.75, b), -1.36] }, k01(T, w(24), w(25))), reporter("#6A5A8A", "#6E4A2C", "boucles", "#F0C8A4", { tenue: "pull" }), F("grand", "haut", "o"), { ouv: 0.4, plus: (L, sq) => { const M = tr(sq.torse, [0, 0.35, 0.36]); bx(L, [0, 0, 0], [0.42, 0.28, 0.2], "#22242C", "lisse", undefined, M, undefined, false); cy(L, [0, 0, 0.16], [0.24, 0.2, 0.24], "#3A3E4A", "lisse", [PI / 2, 0, 0], M, undefined, false); } }));
   return A;
 }

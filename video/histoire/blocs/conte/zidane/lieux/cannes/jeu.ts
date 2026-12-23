@@ -54,7 +54,7 @@ const QUI: Record<Seg, (d: Donnees, T: number) => ActeurM[]> = {
   "FRI-4": (d, T) => {
     const k = K(d), fr = friteTenue(d, T), fini = k01(T, k.pain - 0.62, k.pain - 0.42), ferme = k01(T, k.pain - 0.34, k.pain - 0.04), pain = CUIS.pain;
     const mg: V3 = fini > 0 ? m3([fr.p[0] + 0.02, fr.p[1] + 0.14, fr.p[2]], [pain[0] + 0.5, mel(1.5, 1.38, ferme), pain[2] - 0.02], fini) : [fr.p[0] + 0.12, fr.p[1] + 0.12, fr.p[2] + 0.02], md: V3 = m3([pain[0] - 0.56, 1.27, pain[2] - 0.05], [pain[0] - 0.5, mel(1.5, 1.38, ferme), pain[2] - 0.02], fini);
-    return [assied(T, "yazid", { ...PULL, tenue: "tshirt" }, Z(T, "bas", "plat", "pince"), [0, 0, -1.13], 0, ASSISE(0.96), { ech: E.q, torse: 0.1, tete: [-0.12, 0.3, 0], mg, md }), mere(d, T)];
+    return [assied(T, "yazid", { ...PULL, tenue: "tshirt" }, Z(T, "bas", "doux", "sourire"), [0, 0, -1.13], 0, ASSISE(0.96), { ech: E.q, torse: 0.1, tete: [-0.12, 0.3, 0], mg, md }), mere(d, T)];
   },
   "FRI-5": (d, T) => {
     const k = K(d), a = deb(d, "FRI-5"), m = croque(d, T), mord = T < k.jure - 0.1, mache = Math.sin((T - k.jure) * 15);

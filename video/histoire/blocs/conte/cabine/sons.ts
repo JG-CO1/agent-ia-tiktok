@@ -86,7 +86,7 @@ export function sonsCabine(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   H("boum", e.boum - 0.01, 0.48, { duck: 0.45 }); H("nuee", e.boum + 0.12, 0.34, { duree: Math.max(1, q("cache") - e.boum - 0.1) });
   e.rafale.forEach((x, k) => { if (x < q("cache") - 0.05) H("flash", x, k % 2 ? 0.1 : 0.17, { duree: 0.32 }); });
   H("whoosh", q("fou") - 0.12, 0.24); H("rideau", q("fou") + 0.05, 0.22); H("nuee", q("fou") + 0.1, 0.24, { duree: Math.max(0.6, q("cache") - q("fou")) }); H("motif", t(d, 10, 5) - 0.2, 0.26, { duck: 0.42 });
-  H("rideau", e.cacheFlash - 0.32, 0.26); eclat(e.cacheFlash, 0.28, false); H("tissu", e.cacheFlash + 0.25, 0.18);
+  H("rideau", e.cacheFlash - 0.32, 0.26); eclat(e.cacheFlash, 0.28, false); H("tissu", e.cacheFlash + 0.5, 0.18);
   H("whoosh", q("train") - 0.12, 0.16); H("feutre", q("train") + 0.3, 0.26); H("feuille", q("train") + 1.15, 0.2);
   H("tabouret-1", q("tabouret") + 0.05, 0.24); H("tissu", q("tabouret") + 0.3, 0.18); H("etreinte", t(d, 10, 18) - 0.05, 0.22); H("froufrou", q("tabouret") + 0.7, 0.16); H("froufrou", q("tabouret") + 1.25, 0.12);
   // ---------------------------------------------------------------- 11 Dehors, papa. Et maman.

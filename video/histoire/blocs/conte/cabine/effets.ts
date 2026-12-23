@@ -91,7 +91,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     let trou: [number, number] | null = GAP[pl] ?? null;
     if (pl === "pousse") { const k = 1 - (1 - k01(T, e.ouvre, e.ouvre + 0.16)) ** 2; trou = T < e.fesse ? [mel(0.3, -0.36, k), mel(0.3, 0.94, k)] : [0.62, 1.06]; }
     if (pl === "depuis") trou = [0.62, 1.06];
-    if (pl === "cache") { const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.08) * (1 - k01(T, e.cacheFlash + 0.2, e.cacheFlash + 0.45)); trou = [mel(1.24, 0.32, k), 1.5]; }
+    if (pl === "cache") { const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.08) * (1 - k01(T, e.cacheFlash + 0.5, e.cacheFlash + 0.72)); trou = [mel(1.24, 0.32, k), 1.5]; }
     rideauRouge(L, T, trou, fremit(d, T), pl === "depuis" ? 1 : pl === "fou" ? 0.8 : 0);
   }
   const leve = pl === "dehors" ? k01(T, e.leve, e.leve + 0.6) : pl === "memeGare" || pl === "question" ? 1 : pl === "fou" ? 0.35 : 0;
@@ -146,12 +146,12 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (pl === "euros") { const M = pieceA(d, T); if (M) piece(L, M); }
   if (pl === "syllabes") { L.p.push({ m: repereEcran(cam, 0.35, 0.5, 0.5, 1.0, 9 / 16), tex: texCadre(), brut: 1, alpha: true, dessus: true }); const n = nSyl(d, T), s = e.syl[n], w = Math.exp(-(T - s) * 16); if (w > 0.06) L.p.push({ m: repereEcran(cam, 0.3, 0.5, 0.5, 1.1, 9 / 16), tex: texBlanc(), brut: 1, alpha: true, opac: Math.round(w * 8) / 10, dessus: true }); }
   // la feuille qu'Enzo a scotchée de son côté du secret : on ne la découvre que sur la coupe
-  if (pl === "cache") { const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.08) * (1 - k01(T, e.cacheFlash + 0.2, e.cacheFlash + 0.45)), M = tr(null, [mel(0.2, -0.06, k), 2.72, ZR + 0.27], [0.03, 0, -0.05 + 0.03 * k]); bx(L, [0, 0, 0], [0.78, 0.44, 0.01], "#F6F4EC", "papier", undefined, M, undefined, false); pq(L, [0, 0, 0.008], [0.78, 0.44], texTexte("rien", 768, 433, "#FDFCF6", [["Y'A", 0.8, "#14141C"], ["PERSONNE !", 1, "#14141C"]], { main: true }), { M, rug: 0.95 }); for (const s of [-1, 1]) bx(L, [s * 0.33, 0.21, 0.012], [0.16, 0.07, 0.006], "#F2D98A", "papier", [0, 0, s * -0.5], M, undefined, false); }
+  if (pl === "cache") { const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.08) * (1 - k01(T, e.cacheFlash + 0.5, e.cacheFlash + 0.72)), M = tr(null, [mel(0.2, -0.06, k), 2.72, ZR + 0.27], [0.03, 0, -0.05 + 0.03 * k]); bx(L, [0, 0, 0], [0.78, 0.44, 0.01], "#F6F4EC", "papier", undefined, M, undefined, false); pq(L, [0, 0, 0.008], [0.78, 0.44], texTexte("rien", 768, 433, "#FDFCF6", [["Y'A", 0.8, "#14141C"], ["PERSONNE !", 1, "#14141C"]], { main: true }), { M, rug: 0.95 }); for (const s of [-1, 1]) bx(L, [s * 0.33, 0.21, 0.012], [0.16, 0.07, 0.006], "#F2D98A", "papier", [0, 0, s * -0.5], M, undefined, false); }
   // l'ombre d'un deuxième bonnet sur le rideau, le temps du flash
   if (pl === "flash1" || pl === "flashs") for (const [i, x] of (pl === "flash1" ? [e.flash1] : e.quatre).entries()) { const k = fen(T, x, x + 0.03, x + 0.26, x + 0.46); if (k > 0.05) pq(L, [[0.72, -0.62, 0.66, 0.4][i], 1.72 + 0.03 * i, ZR + 0.17], [[1.05, -1.05, 1.15, 1.35][i], [1.6, 1.6, 1.75, 2.05][i]], texOmbre(i !== 1), { alpha: true, brut: 1, opac: Math.round(k * 9) / 10 }); }
   // flash : halo de l'objectif et voile blanc
   if (fl > 0.05) {
-    const v = pl === "avant" || pl === "fou" ? 0.0 : pl === "depuis" ? 0.3 : 0.72;
+    const v = pl === "avant" || pl === "fou" ? 0.0 : pl === "depuis" || pl === "cache" ? 0.3 : 0.72;
     if (v > 0) L.p.push({ m: repereEcran(cam, 0.3, 0.5, 0.5, 1.1, 9 / 16), tex: texBlanc(), brut: 1, alpha: true, opac: Math.round(fl * v * 10) / 10, dessus: true });
     if (ou === "gare" || ou === "gareApres") { const n: V3 = [cam.pos[0] - (-CX - 0.3), 0, cam.pos[2]], ry = Math.atan2(n[0], n[2]); pq(L, [-CX - 0.35, pl === "avant" ? 0.75 : 1.9, 0], [pl === "fou" ? 7 : 3.4, pl === "fou" ? 7 : 2.4], texHaloDe("255,246,226"), { r: [0, ry, 0], brut: 0.9, additif: true, opac: Math.round(fl * 8) / 10 }); }
   }

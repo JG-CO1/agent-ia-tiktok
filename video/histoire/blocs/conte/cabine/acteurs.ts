@@ -270,7 +270,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       return [...duo(T, { ry: -PI / 2, x: 0.47, bat: 0.4, fl: RIT(), fe: RIT(), ol: { ouv: bou(T, 0) }, oe: { ouv: bou(T, 2) } }), ...G.map((g, k) => passant({ ...g, quand: c + 0.1 + [0.0, 0.16, 0.07, 0.24, 0.31, 0.2][k], vers: [-1.4, 5.2, 0], geste: "leve" }, T))];
     }
     case "cache": {
-      const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.06) * (1 - k01(T, e.cacheFlash + 0.22, e.cacheFlash + 0.5)), p: V3 = [0.74, 0, -1.5];
+      const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.06) * (1 - k01(T, e.cacheFlash + 0.38, e.cacheFlash + 0.58)), p: V3 = [0.74, 0, -1.5];
       let pz = deb(p, 0, EJ, T, 0, { torse: 0.06 + 0.24 * k, tete: [mel(-0.1, 0.12, k), 0.02 - 0.2 * k, 0.08 + 0.04 * Math.sin(T * 11)] });
       pz = saisir(p, 0, EJ, pz, { d: k > 0.02 ? [mel(0.62, 0.36, k), mel(1.55, 2.35, k), mel(-1.06, -0.86, k)] : [0.62, 1.55, -1.06], g: [1.08, 1.4, -1.02] });
       return [leo([-0.05, 0, 0], 0.12, assis(T, 0, { tete: [0.16, 0, 0] }), F(T > e.cacheFlash && T < e.cacheFlash + 0.35 ? "ferme" : "normal", "doux", "sourire", [0, 0], ["joues"]), T, { posture: "assis", non: true, etat: { saisit: ["tabouret"], touche: ["enzo"] } }), enzo(p, 0, pz, k > 0.4 ? F("normal", "haut", "langue", [0, 0], ["joues"]) : F("joie", "haut", "pince", [0, 0], ["joues"]), T, { non: true, etat: { touche: ["leo"] } })];

@@ -53,6 +53,7 @@ export function sonsHoquet(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   // ---------------------------------------------------------------- Les touches : clac, puis la bande qui s'arrête, repart, recule ou s'emballe
   touches(d).forEach(([x, mode], i) => {
     if (i === 0) return void (J("clac", 0.0, 0.36), J("freine", 0.02, 0.24));
+    if (x >= e.boucle - 1e-6) return void J("freine", x - 0.02, 0.2); // la vidéo reboucle : le clac est celui de l'image 0
     J("clac", x - 0.03, 0.5, { duck: 0.35 });
     if (mode === "pause") J("freine", x - 0.01, 0.34); if (mode === "lecture") J("relance", x - 0.02, 0.32); if (mode === "avance") J("avance", x, 0.38, { duree: Math.min(duree("avance"), e.voila - x + 0.1) });
     if (mode === "arriere") J(x > e.q ? "arriere-court" : "arriere", x + 0.02, 0.32, x > e.q ? {} : { duree: e.r1 - x + 0.1 });

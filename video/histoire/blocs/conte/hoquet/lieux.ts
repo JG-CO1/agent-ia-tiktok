@@ -5,7 +5,7 @@ import { cadre, canape, chaise, commode, fenetre, lampadaireSalon, mur, nuance, 
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type Eclairage, type Lampe } from "../atelier/Scene";
 import { E, H, LUSTRE, MAMIE_S, NOE0, NOE_S, PAPI_S, PIECE, PLAFOND, RY_PAPI, S_ADU, S_NOE, S_ZOE, TABLE, TONTON_S, VIDE_S, ZOE_S, modeMonde, tMonde, type Donnees } from "./histoire";
-import { texCadran, texCanevas, texDehors, texDessert, texFleuri, texMire, texNappe, texNuage, texPapier, texPasTouche, texPhoto } from "./toile";
+import { texCadran, texCanevas, texDehors, texDessert, texFleuri, texMire, texNappe, texNuage, texPapier, texPasTouche, texPhoto, texSieste } from "./toile";
 
 const MUR = "#78C2B4", CREME = "#F2E2C4", BOIS = "#8A4E2C", ZM = PIECE.z0 + 0.16;
 export const HORLOGE: V3 = [-0.12, 3.78, PIECE.z0 + 0.2];
@@ -28,7 +28,7 @@ const de = (M: M4, a: V3): V3 => pt(M, a);
 function tele(L: ListeO): void {
   const M = repere(TELE, TELE_RY); commode(L, M, [1.7, 0.95, 0.76], "#9A5E34", 2); bx(L, [0, 1.55, 0], [1.52, 1.16, 0.72], "#6A3E24", "bois", undefined, M, undefined, "tele"); bx(L, [-0.14, 1.57, 0.35], [1.16, 0.96, 0.06], "#22202A", "lisse", undefined, M, undefined, false);
   for (let i = 0; i < 3; i++) cy(L, [0.61, 1.8 - i * 0.2, 0.38], [0.13, 0.06, 0.13], "#D8D0C0", "metal", [PI / 2, 0, 0], M, undefined, false); for (const s of [-1, 1]) tube(L, de(M, [0, 2.13, 0]), de(M, [s * 0.5, 2.85, -0.1]), 0.05, "#C8CCD4", "metal"); sp(L, [0, 2.15, 0], [0.26, 0.12, 0.26], "#22202A", "lisse", undefined, M);
-  pq(L, [0.5, 2.24, 0.375], [0.62, 0.62], texPasTouche(), { M, r: [0.02, 0, -0.07], rug: 0.9 }); bx(L, [0.5, 2.24, 0.36], [0.6, 0.6, 0.014], "#E8C83A", "papier", [0.02, 0, -0.07], M, undefined, false);
+  pq(L, [-0.42, 2.36, 0.375], [0.62, 0.62], texPasTouche(), { M, r: [0.02, 0, 0.07], rug: 0.9 }); bx(L, [-0.42, 2.36, 0.352], [0.6, 0.6, 0.03], "#E8C83A", "papier", [0.02, 0, 0.07], M, undefined, false);
 }
 /** Écran de la télé : la mire, dont les parasites descendent à l'heure du monde. */
 export function mire(L: ListeO, m: number): void { const k = ((Math.floor(m * 9) % 8) + 8) % 8; pq(L, [-0.14, 1.57, 0.385], [1.08, 0.88], texMire(k), { M: repere(TELE, TELE_RY), brut: 0.9 }); }
@@ -36,6 +36,8 @@ function dresse(L: ListeO): void {
   const M = repere([0, 0, (TABLE.z0 + TABLE.z1) / 2]), l = TABLE.z1 - TABLE.z0, x = TABLE.x; table(L, M, [2 * x, TABLE.y - 0.01, l], "#9A6236");
   bx(L, [0, TABLE.y - 0.022, 0], [2 * x + 0.1, 0.052, l + 0.1], "#EBDCC0", "tissu", undefined, M, undefined, false); pq(L, [0, TABLE.y + 0.0055, 0], [2 * x + 0.08, l + 0.08], texNappe([3, 5.8]), { M, r: [-PI / 2, 0, 0], rug: 0.95 });
   for (const s of [-1, 1]) { bx(L, [s * (x + 0.024), TABLE.y - 0.25, 0], [0.052, 0.5, l + 0.1], "#EBDCC0", "tissu", undefined, M, undefined, false); pq(L, [s * (x + 0.053), TABLE.y - 0.25, 0], [l + 0.08, 0.5], texNappe([9, 1], true), { M, r: [0, (s * PI) / 2, 0], rug: 0.95 }); bx(L, [0, TABLE.y - 0.25, s * (l / 2 + 0.024)], [2 * x + 0.1, 0.5, 0.052], "#EBDCC0", "tissu", undefined, M, undefined, false); pq(L, [0, TABLE.y - 0.25, s * (l / 2 + 0.053)], [2 * x + 0.08, 0.5], texNappe([4.6, 1], true), { M, r: [0, s < 0 ? PI : 0, 0], rug: 0.95 }); }
+  // le petit chevalet de papi, au bout de la table
+  { const N = tr(null, [-0.7, TABLE.y + 0.29, 3.12], [-0.16, -0.06, 0]); bx(L, [0, 0, 0], [0.92, 0.57, 0.05], "#C8902E", "bois", undefined, N, undefined, false); pq(L, [0, 0, 0.028], [0.86, 0.516], texSieste(), { M: N, rug: 0.85 }); for (const s of [-1, 1]) bx(L, [s * 0.3, -0.05, -0.12], [0.06, 0.5, 0.05], "#8A4E2C", "bois", [0.42, 0, 0], N, undefined, false); }
   // baguette, carafe, sel et poivre, couverts, serviettes, bouquet
   const Y = TABLE.y; bx(L, [0.5, Y + 0.03, 2.05], [0.42, 0.05, 1.0], "#A8703E", "bois", [0, 0.25, 0], null, undefined, false); cy(L, [0.5, Y + 0.13, 2.05], [0.2, 0.92, 0.17], "#D89A4A", "mat", [PI / 2, 0, -0.25], null, undefined, false); for (let i = 0; i < 4; i++) bx(L, [0.5 + (i - 1.5) * 0.055, Y + 0.215, 2.05 + (i - 1.5) * 0.21], [0.15, 0.02, 0.05], "#F2CE8E", "mat", [0, 0.75, 0], null, undefined, false);
   cy(L, [-0.36, Y + 0.24, 2.05], [0.27, 0.48, 0.27], "#D8F0F8", "verre", undefined, null, undefined, false); cy(L, [-0.36, Y + 0.16, 2.05], [0.24, 0.3, 0.24], "#A8E0F4", "lisse", undefined, null, undefined, false); for (const [q, c] of [[0.3, "#F4EEE2"], [0.42, "#3A3440"]] as Array<[number, string]>) cy(L, [-0.2 + q * 0.5, Y + 0.08, 1.12], [0.09, 0.16, 0.09], c, "lisse", undefined, null, undefined, false);

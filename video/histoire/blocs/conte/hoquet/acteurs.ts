@@ -6,7 +6,7 @@ import { bx, cy, pq, sp, tube } from "../atelier/dessin";
 import { E, ECH, H, M0, MAM0, MAMIE_S, MARMITE, NOE0, NOE_S, PAPI_S, RY_PAPI, S_ADU, S_NOE, S_ZOE, TABLE, TON0, W, ZOE_B, ZOE_S, bouheHic, dit, hoquet, modeMonde, t, tMonde, type Donnees, type Ev, type Plan } from "./histoire";
 import { MAMIE, NOE, PAPI, TONTON, ZOE } from "./styles";
 import { bulle, empreinte, fourchette, indexPointe, louche, mainOuverte, masque, taches, telecommande, verre, m3, type SqP } from "./objets";
-import { texPalmiers, texSieste } from "./toile";
+import { texPalmiers } from "./toile";
 
 export type Ctx = { d: Donnees; T: number; m: number; e: Ev; p: Plan };
 export const ctx = (d: Donnees, T: number): Ctx => ({ d, T, m: tMonde(d, T), e: E(d), p: H.seg(d, T) });
@@ -69,7 +69,7 @@ function mamie(c: Ctx): ActeurM {
   }
   // « Bon. Qui veut d'la… » : elle reprend la louche et sert
   const prend = k01(m, e.bon - 0.1, e.bon + 0.35), leve = k01(m, e.veut - 0.25, e.veut + 0.55), pen = 0.85 * k01(m, e.verse2 - 0.35, e.verse2), eff = k01(m, e.mEff - 0.2, e.mEff + 0.25);
-  const bM: V3 = [MARMITE[0] + 0.02, 1.64, MARMITE[2] + 0.02], b: V3 = m3(bM, [-0.6, 1.92, 0.72], leve), hM: V3 = [-0.68, 1.8, 0.36], h: V3 = m3(hM, [-0.98, 1.68, 0.36], leve);
+  const bM: V3 = [MARMITE[0] + 0.02, 1.6, MARMITE[2] + 0.02], b: V3 = m3(bM, [-0.6, 1.92, 0.72], leve), hM: V3 = [-0.68, 1.74, 0.4], h: V3 = m3(hM, [-0.98, 1.68, 0.36], leve);
   po = { ...po, torse: 0.04 + 0.05 * prend * (1 - leve) + 0.03 * leve, tete: [-0.08, -0.05, 0.05] };
   if (p === "s6p1") po.tete = [-0.42, -0.06, 0.05 * Math.sin(m * 1.6)];
   if (m >= e.p2 - 1.4 && p !== "s6p1") po.tete = [mel(-0.42, 0.06, k01(m, e.bouh - 0.3, e.bouh - 0.05)), -0.03, -0.05];
@@ -143,9 +143,9 @@ function zoe(c: Ctx): ActeurM[] {
 // ------------------------------------------------------------------ Papi, qui ne se réveille jamais
 function papi(c: Ctx): ActeurM {
   const { m, e } = c, r = Math.sin(m * 1.9), eff = k01(m, e.mEff + 0.5, e.mEff + 1.0), po0 = assisSur(m, S_ADU, ECH.papi, 2);
-  const po: Pose = { ...po0, torse: -0.07 + 0.03 * r, bg: [0.22 + 0.02 * r, 0.14, -0.08], bd: [0.22 + 0.02 * r, 0.14, -0.08], tete: [-0.3, 0.16 - 0.05 * r, 0.24] };
+  const po: Pose = { ...po0, torse: -0.07 + 0.03 * r, bg: [-0.6 + 0.02 * r, -0.26, -1.5], bd: [-0.6 + 0.02 * r, -0.26, -1.5], tete: [-0.3, 0.16 - 0.05 * r, 0.24] };
   return acteur("papi", PAPI_S, RY_PAPI, ECH.papi, po, PAPI, F("ferme", "doux", r > 0 ? "o" : "doux", [0, 0], ["rides"]), { posture: "assis", etat: { saisit: ["chaise", "dossier"] }, plus: (L, sq) => {
-    bulle(L, sq, m); for (const s of [-1, 1]) sp(L, [s * 0.13, 0.24, 0.43], [0.27, 0.12, 0.09], "#EDEAF0", "laine", [0, 0, -s * 0.25], sq.tete); for (const s of [-1, 1]) bx(L, [s * 0.2, 0.72, 0.31], [0.05, 0.42, 0.05], "#6A4A32", "cuir", [0, 0, -s * 0.28], sq.torse, undefined, false); bx(L, [0, 0.44, 0.335], [0.74, 0.46, 0.04], "#24467E", "bois", undefined, sq.torse, undefined, false); pq(L, [0, 0.44, 0.357], [0.7, 0.42], texSieste(), { M: sq.torse, rug: 0.8 });
+    bulle(L, sq, m); for (const s of [-1, 1]) sp(L, [s * 0.13, 0.24, 0.43], [0.27, 0.12, 0.09], "#EDEAF0", "laine", [0, 0, -s * 0.25], sq.tete);
     if (eff > 0) taches(L, sq, eff, 14, 3);
   } });
 }
@@ -235,8 +235,8 @@ function noe(c: Ctx): ActeurM {
       return gosse(c, q, ry, plante(q, ry, n, po), F("grand", b > 0.5 ? "haut" : "inquiet", "pince", [w > 0.5 ? 0.6 : 0, 0]), { ouv: dit(d, T, 1, 0, 5), etat: { touche: ["mamie"], saisit: PIECES } });
     }
     case "s2p2": {
-      const k = k01(T, a + 0.05, e.touche), po = saisir(NOE0, 0, n, { ...A0(), torse: 0.05, roulis: 0.02, tete: [-0.32, mel(0.05, -0.12, k), 0.1] }, { d: [TOUCHE[0] - mel(0.75, 0.42, k), TOUCHE[1] - 0.08, TOUCHE[2] - 0.02] }, 1);
-      return gosse(c, NOE0, 0, po, F("grand", "haut", "pince", [-0.7, 0.1]), { ...as, ouv: dit(d, T, 1, 6, 10) }, { index: [TOUCHE[0] + 0.3, TOUCHE[1] - 0.1, TOUCHE[2]] }, true);
+      const k = k01(T, a + 0.05, e.touche), po = saisir(NOE0, 0, n, { ...A0(), torse: 0.05, roulis: 0.02, tete: [-0.32, mel(0.05, -0.12, k), 0.1] }, { d: [TOUCHE[0] - mel(0.62, 0.28, k), TOUCHE[1] - 0.06, TOUCHE[2] + 0.03] }, 1);
+      return gosse(c, NOE0, 0, po, F("grand", "haut", "pince", [-0.7, 0.1]), { ...as, ouv: dit(d, T, 1, 6, 10) }, { index: [TOUCHE[0] + 0.3, TOUCHE[1] - 0.02, TOUCHE[2] + 0.02] }, true);
     }
     case "s3p1": {
       const k = k01(T, e.telec - 0.35, e.telec + 0.02), q: V3 = [-2.3, 0, -1.95], ry = 0.42, po = saisir(q, ry, n, { ...respire(debout(T), T), tete: [-0.08 + 0.1 * s(2), mel(0.08, -0.02, k), 0.1 * s(2.6)], bg: mixM([-0.2, 0.15, -0.6], [-0.85, 0.5, -1.2], k), torse: 0.03 }, { d: m3([-2.7, 1.1, -1.5], [-2.62, 1.68, -1.28], k) }, 1);
@@ -298,7 +298,7 @@ function noe(c: Ctx): ActeurM {
     }
     case "s9p2": {
       const [t0, t1] = essuie(c), k = fen(T, t0 - 0.55, t0 + 0.15, t1 + 0.1, t1 + 0.7), g = lisse(borne((T - t0 - 0.2) / (t1 - t0 - 0.2))), ry = PI / 2;
-      const cible: V3 = [-1.03, mel(1.79, 1.68, g) + 0.015 * s(6), mel(0.16, 0.11, g)], po = saisir(NOE_S, ry, n, { ...A0(1), roulis: -0.08 * k, torse: 0.1, tete: [0.75, 0, 0.1], bd: [-0.8, 0.02, -0.9] }, { g: m3([-1.0, 1.75, 0.62], cible, k) }, 1);
+      const cible: V3 = [-1.03, mel(1.79, 1.68, g) + 0.015 * s(6), mel(0.09, 0.03, g)], po = saisir(NOE_S, ry, n, { ...A0(1), roulis: -0.08 * k, torse: 0.1, tete: [0.75, 0, 0.1], bd: [-0.8, 0.02, -0.9] }, { g: m3([-1.0, 1.75, 0.62], cible, k) }, 1);
       return gosse(c, NOE_S, ry, po, F("normal", "doux", "doux", [0.6, 0]), { ...as, ouv: dit(d, T, 8, 7, 12) });
     }
     case "s9p3": return gosse(c, NOE_S, PI / 2, { ...A0(1), roulis: -0.06, tete: [0.16 + 0.03 * s(1.3), 0.0, -0.08], bg: [-0.8, 0.0, -0.9], bd: [-0.8, 0.0, -0.9], torse: 0.06 }, { ...F("normal", "doux", "doux", [0.35, 0]), larmes: 1 }, { ...as, ouv: dit(d, T, 8, 13, 18) }, {}, T > a + 0.5);
@@ -311,7 +311,7 @@ function noe(c: Ctx): ActeurM {
     default: {
       // la question, puis le dernier hoquet : retour exact à l'image 0
       const r = k01(T, e.h6 + 0.12, e.boucle - 0.18), t0 = 0, qt = k01(T, a - 0.1, a + 0.4), po0 = { ...assisSur(t0, S_NOE, n), bg: bouchees(t0).bg, bd: bouchees(t0).bd, torse: 0.05, tete: [0, 0.02, 0] as [number, number, number] };
-      const po = saisir(NOE0, 0, n, { ...A0(), torse: 0.04, tete: [0.02 + 0.04 * s(1.8), 0.0, -0.07 + 0.03 * s(2.3)], bd: [-0.8, 0.1, -1.0] }, { g: m3([0.6, 1.35, -1.2], [0.52, 1.56, -1.06], qt) }, 1);
+      const po = saisir(NOE0, 0, n, { ...A0(), torse: 0.04, tete: [0.02 + 0.04 * s(1.8), 0.0, -0.07 + 0.03 * s(2.3)], bd: [-0.8, 0.1, -1.0] }, { g: m3([0.6, 1.35, -1.2], [0.5, 1.46, -1.06], qt) }, 1);
       return gosse(c, NOE0, 0, mixP(po, po0, r), r > 0.5 ? F("grand", "inquiet", "pince", [0, 0], ["sueur"]) : F("normal", "haut", "sourire"), { ...as, ouv: dit(d, T, 10, 0, 6) }, { telec: T < e.h6 + 0.12 ? "g" : null, tel: { p: [0, 0.22, 0.12], r: [-0.12, -0.12, -0.08 + 0.04 * s(4)], e: 1.25 }, tache: 1 - k01(T, e.h6 + 0.05, e.h6 + 0.45) }, true);
     }
   }

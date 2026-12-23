@@ -21,7 +21,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     const L: Lampe[] = [{ p: [0.1, pl === "dehors" || pl === "memeGare" ? 1.7 : 2.6, 0.1], c: "#FFF2DC", i: pl === "dehors" || pl === "memeGare" ? 2.4 : 5, dd: 5 }, { p: [-3.0, 3.3, 1.2], c: "#FFE2B0", i: 5, dd: 6 }];
     if (pl === "avant") L.push({ p: [-0.75, 0.75, 0.5], c: "#FFF8E8", i: 5 + 26 * fl, dd: 7 });
     if (pl === "fou") L.push({ p: [-1.9, 1.9, 0], c: "#FFF6E0", i: 12 + 60 * fl, dd: 15 }, { p: [-4, 6, 0], c: "#FFE8C0", i: 30, dd: 12 });
-    if (pl === "question") L.push({ p: [-2.6, 2.7, 0.9], c: "#FFE4BE", i: 11, dd: 6 }, { p: [-0.9, 2.7, 0], c: "#FFF0D8", i: 4, dd: 4 });
+    if (pl === "question") L.push({ p: [-3.6, 1.5, 1.3], c: "#FFE4BE", i: 17, dd: 8 }, { p: [-0.9, 2.7, 0], c: "#FFF0D8", i: 4, dd: 4 });
     if (pl === "dehors" || pl === "memeGare") L.push({ p: [-3.4, 3.6, 0], c: "#FFE6C6", i: 16, dd: 8 });
     const versP = pl === "dehors" || pl === "memeGare" || pl === "anniv";
     return { ...j, ciel: { ...j.ciel, zen: "#9CC6E8", mil: "#BFDDF2", hor: "#E4F0F8", nuages: 0.2 }, envI: 0.42, hemi: chaud ? ["#FFF0DA", "#C8A888", 0.92] : ["#E2EEFA", "#B8A898", 0.9], soleil: { dir: versP ? [0.62, 0.85, 0.42] : [-0.62, 0.85, 0.45], c: chaud ? "#FFE4B4" : "#FFF2DC", i: 2.1, ombre: 0.66, zone: 16 }, appoint: ["#FFF2E2", 0.24], lampes: L };

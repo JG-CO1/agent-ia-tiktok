@@ -87,7 +87,7 @@ function dehors(L: ListeO): void {
   bx(L, [0, HC + 0.12, zc], [2 * CX + 0.4, 0.12, ZV - ZF + 0.36], CAB2, "tole", undefined, null, undefined, "toit");
   // petite plaque émaillée au-dessus de l'entrée : la règle que les deux frères n'ont jamais respectée
   bx(L, [x - 0.075, 2.925, 0], [0.05, 0.36, 1.36], "#17303C", "tole", undefined, null, undefined, F);
-  pq(L, [x - 0.103, 2.925, 0], [1.3, 0.31], texTexte("max", 1024, 244, "#FFF6E2", [["1 PERSONNE MAX", 1, "#C8202E"]], { bord: "#17303C" }), { r: [0, R, 0], rug: 0.8 });
+  pq(L, [x - 0.103, 2.925, 0], [1.3, 0.31], texTexte("max", 1024, 244, "#EBD9AE", [["1 PERSONNE MAX", 1, "#A01422"]], { bord: "#17303C" }), { r: [0, R, 0], rug: 0.95 });
   // enseigne
   bx(L, [-CX + 0.05, HC + 0.58, zc], [0.34, 0.78, 3.0], "#C8303C", "tole", undefined, null, undefined, F);
   pq(L, [-CX - 0.13, HC + 0.58, zc], [2.8, 0.6], texTexte("photos", 1024, 220, "#FFF3D0", [["PHOTOS", 1, "#C8202E"]]), { r: [0, R, 0], lum: 0.95 });

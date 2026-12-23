@@ -121,7 +121,7 @@ function branche(L: ListeO, cam: Cam, u: number, v: number, s = 1): void {
 }
 
 /** De gros nuages en blocs, très loin derrière les toits : ils dérivent lentement (le ciel n'est jamais vide). */
-const CIEL: V3[] = [[-25, 27, -74], [-9, 36, -80], [7, 25, -76], [21, 33, -78], [-39, 37, -82], [36, 25, -74], [-2, 47, -84]];
+const CIEL: V3[] = [[-25, 27, -74], [-9, 36, -80], [7, 25, -76], [21, 33, -78], [-39, 37, -82], [36, 25, -74], [-2, 47, -84], [-3, 20, -78], [13, 18.5, -82], [-17, 19, -80]];
 function nuages(L: ListeO, T: number, c: [string, string]): void {
   CIEL.forEach((n, i) => {
     const x = n[0] + T * (0.22 + 0.06 * (i % 3)), g = 0.8 + 0.35 * alea(i * 5);

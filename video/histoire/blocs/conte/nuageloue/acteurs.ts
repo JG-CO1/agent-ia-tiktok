@@ -62,7 +62,7 @@ function lina(c: Ctx): ActeurM {
   if (p === "s3p2" || p === "s4p1") {
     const ry = 0.42, dos = k01(T, e.fige, e.fige + 0.25), ho = 0.05 * Math.abs(h(T, 7)) * (1 - k01(T, e.ptit, e.fige)), q: Pose = { ...b, torse: mel(0.38, 0.08, dos), tete: [mel(0.3, 0.3, dos), mel(0.0, -0.05, dos), mel(0.14, 0, dos)] };
     const g: V3 = [mel(0.32, 0.02, dos), mel(1.66 - ho, 1.5, dos), mel(0.62, 0.86, dos)];
-    const f = T < e.fige ? F("joie", "haut", "rire", [0.5, -0.2]) : p === "s3p2" ? F("grand", "haut", "sourire", [0.7, 0]) : F("grand", "inquiet", "pince", [0.7, -0.1], ["sueur"]);
+    const f = T < e.fige ? (T > e.c("s3p2") + 0.55 && T < e.ptit + 0.12 ? F("grand", "haut", "rire", [0.9, -0.1]) : F("joie", "haut", "rire", [0.5, -0.2])) : p === "s3p2" ? F("grand", "haut", "sourire", [0.7, 0]) : F("grand", "inquiet", "pince", [0.7, -0.1], ["sueur"]);
     return gens(c, "lina", LINA3, ry, S(LINA3, ry, q, g, [-0.62, 1.0, 0.55], 0.1 * (1 - dos)), f, { ouv: pl(2) * 1.1 + pl(3) * 0.5 });
   }
   if (p === "s5p1") {

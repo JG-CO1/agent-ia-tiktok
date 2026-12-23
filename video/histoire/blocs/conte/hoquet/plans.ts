@@ -31,7 +31,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s1p2", "« Tout l'monde s'est mis en pause. » : la caméra tourne autour du monde figé", 0, 3, (c) => { const k = lisse(c.p); return v(cercle([0.1, 0, -1.5], mel(4.5, 5.3, k), mel(0.2, -0.16, k), mel(3.4, 2.95, k)), [0.05, 2.1, -1.6], 54, 0.5, 0.45, { flou: 0 }); }),
   // 2. MAMIE BLOQUÉE
   P("s2p1", "« J'te jure ! R'garde mamie. Bloquée. »", 1, 0, (c) => { const k = lisse(c.p); return v(m3([-0.75, 2.35, 2.2], [-1.15, 2.3, 1.75], k), [-1.46, 2.08, -2.1], 50, 0.5, 0.42, { flou: 0.45 }); }),
-  P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => { const k = lisse(c.p); return v(m3([-0.5, 2.18, 0.9], [-0.42, 2.12, 0.62], k), m3([-0.12, 2.06, -1.6], [-0.18, 2.04, -1.5], k), 45, 0.52, 0.42, { flou: 0.75 }); }),
+  P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => { const k = lisse(c.p); return v(m3([-0.5, 2.18, 0.9], [-0.42, 2.12, 0.62], k), m3([-0.36, 2.04, -1.55], [-0.42, 1.98, -1.45], k), 48, 0.5, 0.42, { flou: 0.75 }); }),
   // 3. LA TÉLÉCOMMANDE
   P("s3p1", "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue", 2, 0, (c) => { const k = lisse(c.p); return v(m3([-1.3, 2.3, 1.3], [-1.6, 2.22, 0.9], k), [-2.42, 2.02, -1.8], 48, 0.5, 0.42, { flou: 0.6 }); }),
   P("s3p2", "« Bouge pas. » Hic : tout retombe d'un coup", 2, 6, (c) => { const e = E(N(c)), k = lisse(c.p); return v(plusV(cercle([0.05, 0, -0.9], mel(5.0, 4.6, k), mel(0.12, -0.04, k), mel(3.0, 2.85, k)), choc(c.T, e.h1 + 0.09, 0.05)), [0.02, 2.0, -1.2], 54, 0.5, 0.43, { flou: 0 }); }),
@@ -42,7 +42,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s4p3", "« J'oublierai jamais. » : entre ses doigts", 3, 12, (c) => { const k = lisse(c.p); return v(m3([0.25, 2.05, 0.95], [0.1, 2.05, 0.55], k), teteA(c, "noe", -0.04, H.bornes(N(c), "s4p3")[0] + 0.5), 45, 0.5, 0.42, { flou: 0.9 }); }),
   // 5. LA MOBYLETTE
   P("s5p1", "« Alors moi, en quatre-vingt-dix-huit… » : tonton guidonne", 4, 0, (c) => { const k = lisse(c.p); return v(m3([-0.1, 2.45, 1.5], [0.3, 2.45, 1.2], k), m3([0.98, 2.42, -2.3], [1.08, 2.44, -2.3], k), 50, 0.5, 0.41, { flou: 0.35 }); }),
-  P("s5p2", "« …j'avais une mobylette… » : toute la table s'effondre", 4, 4, (c) => { const k = lisse(c.p); return v(m3([-0.3, 2.45, 8.2], [-0.24, 2.36, 7.6], k), [-0.52, 1.72, 0.5], 49, 0.5, 0.46, { flou: 0.05 }); }),
+  P("s5p2", "« …j'avais une mobylette… » : toute la table s'effondre", 4, 4, (c) => { const k = lisse(c.p); return v(m3([-0.3, 2.5, 8.4], [-0.26, 2.4, 7.8], k), [-0.82, 1.74, 0.5], 53, 0.5, 0.46, { flou: 0.05 }); }),
   P("s5p3", "« Pas la mobylette. »", 4, 7, (c) => { const k = lisse(c.p); return v(m3([0.4, 2.02, 0.95], [0.18, 2.0, 0.55], k), teteA(c, "noe", 0, H.bornes(N(c), "s5p3")[0] + 0.5), 45, 0.5, 0.42, { flou: 0.85 }); }),
   P("s5p4", "« Allez, l'hoquet. Allez, allez… » : il avale de l'air", 4, 10, (c) => { const k = lisse(c.p), q = teteA(c, "noe", 0, H.bornes(N(c), "s5p4")[0] + 0.3); return v(m3([-0.6, 2.12, 1.75], [-0.35, 2.2, 1.35], k), [q[0] + 0.15, q[1], q[2]], 48, 0.48, 0.42, { flou: 0.4 }); }),
   P("s5p5", "Hic : avance rapide ; le soleil traverse la fenêtre, « Et voilà ! »", 4, 14, (c) => { const k = lisse(c.p), e = E(N(c)); return v(plusV(m3([-0.75, 2.75, 3.6], [-0.1, 2.65, 2.75], k), secousse(c.T, 0.012 * (c.T > e.h3 && c.T < e.voila ? 1 : 0))), m3([0.68, 2.3, -2.1], [0.8, 2.38, -2.2], k), 54, 0.5, 0.42, { flou: 0.05 }); }),
@@ -57,7 +57,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   // 8. TOUT ESSAYER
   P("s8p1", "« Wesh ! J'ai bu la tête en bas. »", 7, 0, (c) => { const k = lisse(c.p); return v(m3([0.35, 1.7, 7.1], [-0.15, 1.6, 6.8], k), [-3.45, 0.98, 5.95], 52, 0.5, 0.5, { flou: 0.2 }); }),
   P("s8p2", "« J'ai couru autour d'la table. »", 7, 8, (c) => { const k = lisse(c.p); return v(m3([0.55, 4.3, 9.75], [-0.35, 4.1, 9.55], k), m3([0.45, 1.4, 1.2], [-0.7, 1.4, 1.2], k), 61, 0.5, 0.43, { flou: 0 }); }),
-  P("s8p3", "« J'ai r'tenu ma respiration. » : il gonfle, il vire au violet", 7, 13, (c) => { const k = lisse(c.p); return v(m3([-0.42, 2.1, 1.1], [-0.12, 2.06, 0.5], k), [0, 2.0, -1.7], 45, 0.5, 0.42, { flou: 0.85 }); }),
+  P("s8p3", "« J'ai r'tenu ma respiration. » : il gonfle, il vire au violet", 7, 13, (c) => { const k = lisse(c.p); return v(m3([0.14, 2.12, 1.05], [-0.06, 2.06, 0.5], k), [0, 2.0, -1.7], 45, 0.5, 0.42, { flou: 0.85 }); }),
   P("s8p4", "« Rien ! » : en étoile sur le tapis, vu d'en haut", 7, 17, (c) => { const k = lisse(c.p); return v(m3([0.35, 4.55, 7.1], [0.55, 4.75, 7.25], k), [0.35, 0.35, 6.75], 50, 0.5, 0.42, { flou: 0 }); }),
   // 9. LE SILENCE, AVEC MAMIE
   P("s9p1", "« Alors j'me suis assis à côté d'mamie. »", 8, 0, (c) => { const k = lisse(c.p); return v(m3([3.35, 2.5, 2.1], [2.85, 2.42, 1.85], k), m3([-1.4, 1.92, 0.42], [-1.4, 1.94, 0.4], k), 48, 0.5, 0.42, { flou: 0.45, vig: 0.2 }); }),
@@ -68,6 +68,6 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s10p2", "« Moi, mamie. » : il tend son assiette", 9, 3, (c) => { const k = lisse(c.p); return v(m3([0.95, 2.3, 2.2], [0.72, 2.25, 1.95], k), m3([-1.35, 1.92, 0.95], [-1.3, 1.92, 0.9], k), 47, 0.5, 0.41, { flou: 0.65 }); }),
   P("s10p3", "« J'en veux plein. » : la vague de sauce", 9, 5, (c) => { const e = E(N(c)), k = lisse(c.p); return v(plusV(m3([0.15, 3.2, 6.6], [0.3, 3.65, 7.6], k), secousse(c.T, 0.035 * k01(c.T, e.eff, e.eff + 0.1))), [0, 1.85, 0.3], 55, 0.5, 0.42, { flou: 0 }); }),
   // 11. ET TOI ?
-  P("s11p1", "« Et toi, t'appuierais sur quelle touche ? » … Hic : retour à l'image 0", 10, 0, (c) => { const e = E(N(c)), d = N(c), [a] = H.bornes(d, "s11p1"), k = lisse(borne((c.T - a) / (e.h6 - a))), r = k01(c.T, e.h6 + 0.05, e.boucle - 0.05); return vue(melCam(viser(m3([-0.42, 2.4, 2.4], [-0.3, 2.3, 2.0], k), m3([-0.14, 2.06, -1.8], [-0.1, 2.06, -1.8], k), 50, 0.5, 0.43), CAM0, r), [0, 2, -1.7], { flou: mel(0.35, 0.12, r) }); }),
+  P("s11p1", "« Et toi, t'appuierais sur quelle touche ? » … Hic : retour à l'image 0", 10, 0, (c) => { const e = E(N(c)), d = N(c), [a] = H.bornes(d, "s11p1"), k = lisse(borne((c.T - a) / (e.h6 - a))), r = k01(c.T, e.h6 + 0.05, e.boucle - 0.05); return vue(melCam(viser(m3([-0.42, 2.4, 2.4], [-0.3, 2.3, 2.0], k), m3([-0.04, 2.06, -1.8], [0.0, 2.06, -1.8], k), 50, 0.5, 0.43), CAM0, r), [0, 2, -1.7], { flou: mel(0.35, 0.12, r) }); }),
 ];
 void PI; void NOE0; void NOE_S; void TON0;

@@ -128,8 +128,8 @@ export function collier(E: EtatNuage, V: Visage, n = 48): { P: V3[]; N: V3[] } {
   const P: V3[] = [], N: V3[] = [], v = new THREE.Vector3(), w = new THREE.Vector3(...E.c);
   for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, y = LAT - 0.05 * Math.cos(a), r = Math.sqrt(1 - y * y), x = Math.sin(a) * r, z = Math.cos(a) * r, R = rayon(x, y, z) * 0.985; v.set(x * R, y * R, z * R).applyMatrix4(V.M); const q = appuie(E, [v.x, v.y, v.z]); P.push(q); v.set(q[0], q[1], q[2]).sub(w).normalize(); N.push([v.x, v.y, v.z]); }
   // les creux entre les boules sont enjambés : l'anneau est lissé, puis posé AU-DESSUS de la peau
-  const D = P.map((p) => Math.hypot(p[0] - w.x, p[1] - w.y, p[2] - w.z)); let G = D.slice(); for (let k = 0; k < 6; k++) { const C = G; G = C.map((_, i) => 0.25 * C[(i + n - 1) % n] + 0.5 * C[i] + 0.25 * C[(i + 1) % n]); }
-  P.forEach((p, i) => { const f = (Math.max(G[i], D[i]) + 0.05 * E.e) / D[i]; p[0] = w.x + (p[0] - w.x) * f; p[1] = w.y + (p[1] - w.y) * f; p[2] = w.z + (p[2] - w.z) * f; });
+  const D = P.map((p) => Math.hypot(p[0] - w.x, p[1] - w.y, p[2] - w.z)); let G = D.map((_, i) => Math.max(...[-2, -1, 0, 1, 2].map((k) => D[(i + k + n) % n]))); for (let k = 0; k < 6; k++) { const C = G; G = C.map((_, i) => 0.25 * C[(i + n - 1) % n] + 0.5 * C[i] + 0.25 * C[(i + 1) % n]); }
+  P.forEach((p, i) => { const f = (Math.max(G[i], D[i]) + 0.062 * E.e) / D[i]; p[0] = w.x + (p[0] - w.x) * f; p[1] = w.y + (p[1] - w.y) * f; p[2] = w.z + (p[2] - w.z) * f; });
   return { P, N };
 }
 /** Repère de l'étiquette « SENSIBLE » (face vers l'avant du nuage), accrochée à l'avant du collier. */
