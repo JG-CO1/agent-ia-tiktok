@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-26",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Just Add Z : une image devient un personnage 3D",
+      "angle": "Résultat d'abord : un plugin Claude Code (MIT) ouvre un studio 3D local ; on donne des images, on obtient un personnage qu'on arme d'un squelette et qu'on anime. Limites dites (carte graphique, service payant optionnel).",
+      "sources": ["https://github.com/lurkar/just-add-z"],
+      "scores": {"interet_fr": 4, "nouveaute": 4, "utilite": 4, "viralite": 4.5, "explicable_60s": 4, "fiabilite": 5},
+      "pourquoi": "MIT, 278 étoiles, créé le 07/12, actif (fm repo du 23/12). Réserve du 25/12, jamais traité."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Immersive Section : une image devient une section de site en 3D à proposer à un commerce",
+      "angle": "Idée à tester : un skill gratuit dont la licence permet le travail client ; une image et une idée brouillon donnent une section 3D animée au défilement. Aucun revenu promis.",
+      "sources": ["https://github.com/DanteboIz420/immersive-section-skill"],
+      "scores": {"interet_fr": 4, "nouveaute": 4.5, "utilite": 4, "viralite": 4.5, "explicable_60s": 4.5, "fiabilite": 4.5},
+      "pourquoi": "Créé le 18/12, 273 étoiles, actif. Jamais traité."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Claude gratuit : Sonnet 5.6 est le nouveau modèle par défaut",
+      "angle": "Annonce du 21/12 : ce qui change pour quelqu'un qui n'a pas d'abonnement.",
+      "sources": ["https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"],
+      "scores": {"interet_fr": 5, "nouveaute": 4, "utilite": 4.5, "viralite": 4, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Source primaire datée du 21/12 (5 jours à la sortie), concerne tout le public gratuit."
+    }
+  ],
+  "reserve": [
+    {"format": "actu", "titre_de_travail": "Les projets Claude peuvent s'envoyer des messages (bêta)", "sources": ["https://claude.com/changelog/projects-can-message-each-other"], "pourquoi": "Entrée du 22/12, Pro, Max et Ultra."}
+  ]
+}

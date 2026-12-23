@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-23T13:20:36.957Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "http": 200,
+      "url_finale": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "via": "http",
+      "octets": 44727,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

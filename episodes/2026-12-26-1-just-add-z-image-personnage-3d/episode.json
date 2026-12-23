@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "id": "2026-12-26-1-just-add-z-image-personnage-3d",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-26T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "Just Add Z : un plugin Claude Code qui transforme des images en personnage 3D animé",
+  "angle": "Résultat d'abord : une image devient un personnage 3D avec squelette et animations, dans un studio local piloté par Claude. Limites : Windows, carte NVIDIA pour les moteurs gratuits, 16 Go pour le squelette.",
+  "accroche": "Ton image devient un personnage 3D animé.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://raw.githubusercontent.com/lurkar/just-add-z/main/README.md",
+      "titre": "Just Add Z (README)",
+      "type": "github",
+      "consultee_le": "2026-12-23T13:17:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Just Add Z est un plugin Claude Code : un studio 3D local que Claude pilote depuis la discussion",
+      "source": "s1",
+      "citation": "Just Add Z is a plugin for Claude Code: a local 3D workspace that Claude drives from the chat.",
+      "statut": "verifiee",
+      "note": "Vérificateur : plugin Claude Code, studio 3D local piloté depuis la discussion"
+    },
+    {
+      "id": "a2",
+      "texte": "Une image devient un modèle 3D texturé",
+      "source": "s1",
+      "citation": "One picture, or front, side and back views of one figure, becomes a textured 3D model",
+      "statut": "verifiee",
+      "note": "Vérificateur : une image devient un modèle 3D texturé"
+    },
+    {
+      "id": "a3",
+      "texte": "Un corps à deux bras et deux jambes reçoit un squelette compatible avec les animations Mixamo",
+      "source": "s1",
+      "citation": "rigs a two-armed, two-legged body with Mixamo bone names, so Mixamo animations fit it.",
+      "statut": "verifiee",
+      "note": "Vérificateur : deux bras, deux jambes, noms d'os Mixamo"
+    },
+    {
+      "id": "a4",
+      "texte": "On dépose une animation sur le personnage équipé",
+      "source": "s1",
+      "citation": "Drop a Mixamo `.fbx` or a motion-capture `.bvh` on a rigged character",
+      "statut": "verifiee",
+      "note": "Vérificateur : dépôt d'une animation sur un personnage avec squelette"
+    },
+    {
+      "id": "a5",
+      "texte": "Le studio fonctionne sous Windows 10 ou 11 avec Claude Code",
+      "source": "s1",
+      "citation": "Windows 10 or 11 and Claude Code (terminal or desktop app).",
+      "statut": "verifiee",
+      "note": "Vérificateur : Windows 10 ou 11 et Claude Code"
+    },
+    {
+      "id": "a6",
+      "texte": "Les moteurs IA gratuits demandent un PC Windows avec une carte NVIDIA",
+      "source": "s1",
+      "citation": "The free engines need a Windows PC with an NVIDIA graphics card",
+      "statut": "verifiee",
+      "note": "Vérificateur : Windows et carte NVIDIA prouvés mot pour mot"
+    },
+    {
+      "id": "a7",
+      "texte": "Le squelette demande 16 Go de mémoire graphique ou plus",
+      "source": "s1",
+      "citation": "Bones need 16 GB of graphics memory or more.",
+      "statut": "verifiee",
+      "note": "Vérificateur : 16 Go de mémoire graphique pour le squelette"
+    },
+    {
+      "id": "a8",
+      "texte": "Installation : /plugin install just-add-z --marketplace lurkar/just-add-z",
+      "source": "s1",
+      "citation": "/plugin install just-add-z --marketplace lurkar/just-add-z",
+      "statut": "verifiee",
+      "note": "Vérificateur : commande d'installation identique à la source"
+    },
+    {
+      "id": "a9",
+      "texte": "On lance ensuite /3d dans une nouvelle discussion",
+      "source": "s1",
+      "citation": "Then start a new chat and type `/3d`.",
+      "statut": "verifiee",
+      "note": "Vérificateur : nouvelle discussion puis /3d"
+    },
+    {
+      "id": "a10",
+      "texte": "Les moteurs IA sont un choix à part, à télécharger en plus du plugin",
+      "source": "s1",
+      "citation": "Installing downloads only the plugin itself, about 10 MB.",
+      "statut": "verifiee",
+      "note": "Vérificateur : l'installation ne télécharge que le plugin, moteurs IA à part"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ton image devient un personnage 3D *animé*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Ton image",
+        "points": [
+          "Toute plate"
+        ]
+      },
+      "droite": {
+        "nom": "Le résultat",
+        "points": [
+          "Personnage 3D",
+          "Qui bouge"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "C'est *Just Add Z*, un plugin pour Claude Code. Tape slash 3D, ajoute les moteurs IA, et l'image devient un modèle texturé.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "terminal",
+      "lignes": [
+        {
+          "type": "cmd",
+          "texte": "/plugin install just-add-z --marketplace lurkar/just-add-z"
+        },
+        {
+          "type": "cmd",
+          "texte": "/3d"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TES IMAGES DORMENT ENCORE DANS UN DOSSIER, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Tes images dorment ?",
+      "icone": "Box"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Il ajoute un *squelette* à un corps avec deux bras et deux jambes, puis tu poses une animation dessus.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "the"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Squelette",
+          "detail": "Deux bras, deux jambes",
+          "icone": "Wrench",
+          "sur_mot": "squelette"
+        },
+        {
+          "titre": "Animation",
+          "detail": "Posée dessus",
+          "icone": "Zap",
+          "sur_mot": "animation"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Les moteurs gratuits veulent Windows et une carte *NVIDIA*, seize gigas pour le squelette. Tu créerais qui ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Moteurs gratuits : Windows",
+          "icone": "Terminal",
+          "sur_mot": "Windows"
+        },
+        {
+          "texte": "Carte NVIDIA",
+          "icone": "Zap",
+          "sur_mot": "NVIDIA"
+        },
+        {
+          "texte": "Squelette : 16 Go graphiques",
+          "icone": "Wrench",
+          "sur_mot": "gigas"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Ton image devient un personnage 3D animé avec Claude Code",
+    "description_youtube": "Just Add Z est un plugin Claude Code : un studio 3D local où des images deviennent un personnage 3D, avec squelette et animations. Sous Windows, les moteurs IA gratuits demandent une carte NVIDIA, et le squelette 16 Go de mémoire graphique.",
+    "description_tiktok": "Une image, puis un personnage 3D que tu peux animer, avec le plugin Just Add Z pour Claude Code (carte NVIDIA pour les moteurs gratuits). Tu créerais qui ?",
+    "hashtags": [
+      "#justaddz",
+      "#claudecode",
+      "#3d"
+    ],
+    "tags_youtube": [
+      "just add z",
+      "claude code",
+      "image en 3d",
+      "personnage 3d"
+    ],
+    "commentaire_epingle": "Quel personnage tu transformerais en 3D en premier ?"
+  },
+  "statut": "rendu",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-23T13:17:14.435Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-23T13:18:48.306Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-23T13:18:48.696Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-12-23T13:19:08.870Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:20:36.166Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:21:11.150Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:21:19.382Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Vérificateur : plugin Claude Code, studio 3D local piloté depuis la discussion"
+    },
+    {
+      "date": "2026-12-23T13:21:19.846Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Vérificateur : une image devient un modèle 3D texturé"
+    },
+    {
+      "date": "2026-12-23T13:21:20.372Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vérificateur : deux bras, deux jambes, noms d'os Mixamo"
+    },
+    {
+      "date": "2026-12-23T13:21:20.890Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Vérificateur : dépôt d'une animation sur un personnage avec squelette"
+    },
+    {
+      "date": "2026-12-23T13:21:21.408Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Vérificateur : Windows 10 ou 11 et Claude Code"
+    },
+    {
+      "date": "2026-12-23T13:21:21.953Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Vérificateur : Windows et carte NVIDIA prouvés mot pour mot"
+    },
+    {
+      "date": "2026-12-23T13:21:22.459Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Vérificateur : 16 Go de mémoire graphique pour le squelette"
+    },
+    {
+      "date": "2026-12-23T13:21:22.928Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Vérificateur : commande d'installation identique à la source"
+    },
+    {
+      "date": "2026-12-23T13:21:23.392Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Vérificateur : nouvelle discussion puis /3d"
+    },
+    {
+      "date": "2026-12-23T13:21:23.908Z",
+      "etape": "verificateur",
+      "message": "a10 OK : Vérificateur : l'installation ne télécharge que le plugin, moteurs IA à part"
+    },
+    {
+      "date": "2026-12-23T13:21:47.772Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.1 s"
+    },
+    {
+      "date": "2026-12-23T13:27:09.976Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.0 s) en 243 s"
+    }
+  ]
+}

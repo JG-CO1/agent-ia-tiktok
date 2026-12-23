@@ -13,7 +13,189 @@
 {"date":"2026-12-23T12:40:41.829Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/sauf-moi-fete-a.md"}
 {"date":"2026-12-23T12:40:42.299Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/tete-prix-a.md"}
 {"date":"2026-12-23T12:40:42.753Z","niveau":"ok","etape":"viral","message":"fiche → data/viral/fiches/obsession-a.md"}
-{"date":"2026-12-23T13:14:53.377Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
-{"date":"2026-12-23T13:15:42.047Z","niveau":"warn","etape":"publication","message":"2026-12-23-2-seo-skills-search-console-service : YouTube : encore private (programmée 2026-12-23T13:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhStjZtKscf/"}
-{"date":"2026-12-23T13:15:42.054Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
-{"date":"2026-12-23T13:15:42.453Z","niveau":"ok","etape":"legendes","message":"104 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-23T13:15:37.136Z","niveau":"ok","etape":"acces","message":"Tous les services sont branchés"}
+{"date":"2026-12-23T13:15:48.223Z","niveau":"ok","etape":"veille","message":"release notes plateforme : 9 sujet(s)"}
+{"date":"2026-12-23T13:15:48.351Z","niveau":"ok","etape":"veille","message":"actualités Anthropic : 10 sujet(s)"}
+{"date":"2026-12-23T13:15:48.459Z","niveau":"ok","etape":"veille","message":"blog engineering Anthropic : 0 sujet(s)"}
+{"date":"2026-12-23T13:15:48.724Z","niveau":"ok","etape":"veille","message":"changelog Claude Code : 11 sujet(s)"}
+{"date":"2026-12-23T13:16:08.219Z","niveau":"ok","etape":"veille","message":"GitHub : 98 sujet(s)"}
+{"date":"2026-12-23T13:16:08.705Z","niveau":"ok","etape":"veille","message":"Hacker News : 20 sujet(s)"}
+{"date":"2026-12-23T13:16:08.712Z","niveau":"ok","etape":"veille","message":"148 candidat(s), 9 nouveau(x) dans le backlog (409 à traiter)"}
+{"date":"2026-12-23T13:17:14.435Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-26-1-just-add-z-image-personnage-3d/episode.json (decouverte, publication 2026-12-26T09:00:00+01:00)"}
+{"date":"2026-12-23T13:17:14.774Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-26-2-section-3d-commerce-service/episode.json (business, publication 2026-12-26T13:00:00+01:00)"}
+{"date":"2026-12-23T13:17:15.121Z","niveau":"ok","etape":"nouveau","message":"episodes/2026-12-26-3-claude-gratuit-sonnet-5-6/episode.json (actu, publication 2026-12-26T19:00:00+01:00)"}
+{"date":"2026-12-23T13:17:17.841Z","niveau":"info","etape":"accessoires","message":"the         9 emploi(s), dernier : 2026-12-22 — tasse de thé"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"chocolat    9 emploi(s), dernier : 2026-12-23 — tasse de chocolat chaud"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"doudou      9 emploi(s), dernier : 2026-12-23 — doudou"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"peluche     9 emploi(s), dernier : 2026-12-23 — petite peluche"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"coussin     9 emploi(s), dernier : 2026-12-24 — petit coussin"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"plaid       9 emploi(s), dernier : 2026-12-24 — plaid (ne se lance pas)"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"couverture  9 emploi(s), dernier : 2026-12-24 — couverture (ne se lance pas)"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"lunettes    9 emploi(s), dernier : 2026-12-25 — lunettes de lecture (ne se lance pas)"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"livre       9 emploi(s), dernier : 2026-12-25 — petit livre"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"info","etape":"accessoires","message":"fleur       9 emploi(s), dernier : 2026-12-25 — fleur"}
+{"date":"2026-12-23T13:17:17.842Z","niveau":"ok","etape":"accessoires","message":"À privilégier (les moins employés) : the, chocolat, doudou"}
+{"date":"2026-12-23T13:18:48.307Z","niveau":"ok","etape":"validation","message":"2026-12-26-1-just-add-z-image-personnage-3d valide (88 mots de narration)"}
+{"date":"2026-12-23T13:18:48.695Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/lurkar/just-add-z/main/README.md"}
+{"date":"2026-12-23T13:18:48.695Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Just Add Z est un plugin Claude Code : un studio 3D local qu »"}
+{"date":"2026-12-23T13:18:48.695Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Une image devient un modèle 3D texturé »"}
+{"date":"2026-12-23T13:18:48.695Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un corps à deux bras et deux jambes reçoit un squelette comp »"}
+{"date":"2026-12-23T13:18:48.695Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « On dépose une animation sur le personnage équipé »"}
+{"date":"2026-12-23T13:18:48.695Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le studio fonctionne sous Windows 10 ou 11 avec Claude Code »"}
+{"date":"2026-12-23T13:18:48.696Z","niveau":"erreur","etape":"verifier","message":"a6 citation approchante — « Les moteurs IA gratuits demandent une carte NVIDIA »"}
+{"date":"2026-12-23T13:18:48.696Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Le squelette demande 16 Go de mémoire graphique ou plus »"}
+{"date":"2026-12-23T13:18:48.696Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Installation : /plugin install just-add-z --marketplace lurk »"}
+{"date":"2026-12-23T13:18:48.696Z","niveau":"erreur","etape":"verifier","message":"1 problème(s) à corriger"}
+{"date":"2026-12-23T13:18:49.066Z","niveau":"warn","etape":"validation","message":"Durée estimée 33 s, limite (24–32 s)"}
+{"date":"2026-12-23T13:18:49.067Z","niveau":"ok","etape":"validation","message":"2026-12-26-2-section-3d-commerce-service valide (92 mots de narration)"}
+{"date":"2026-12-23T13:18:49.458Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md"}
+{"date":"2026-12-23T13:18:49.458Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill transforme une image de référence et une idée broui »"}
+{"date":"2026-12-23T13:18:49.458Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On donne une image, on dit ce qui doit se passer au défileme »"}
+{"date":"2026-12-23T13:18:49.458Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Sans projet existant, on obtient un seul fichier index.html »"}
+{"date":"2026-12-23T13:18:49.458Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le skill est gratuit »"}
+{"date":"2026-12-23T13:18:49.458Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La licence permet de l'utiliser pour les sites de ses client »"}
+{"date":"2026-12-23T13:18:49.459Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Pour un client, le plan gratuit de Vercel ne convient pas :  »"}
+{"date":"2026-12-23T13:18:49.459Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:18:49.819Z","niveau":"warn","etape":"validation","message":"Durée estimée 33 s, limite (24–32 s)"}
+{"date":"2026-12-23T13:18:49.819Z","niveau":"ok","etape":"validation","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 valide (91 mots de narration)"}
+{"date":"2026-12-23T13:18:50.531Z","niveau":"ok","etape":"verifier","message":"s1 200 https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"}
+{"date":"2026-12-23T13:18:50.531Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Sonnet 5.6 est le nouveau modèle par défaut de l'offre gratu »"}
+{"date":"2026-12-23T13:18:50.532Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « L'annonce date du 21 décembre 2026 »"}
+{"date":"2026-12-23T13:18:50.532Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un testeur externe lui a fait auditer 540 pages de documents »"}
+{"date":"2026-12-23T13:18:50.532Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Sonnet 5.5 n'en trouvait que 65 % »"}
+{"date":"2026-12-23T13:18:50.532Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Les premiers testeurs ont été impressionnés par sa précision »"}
+{"date":"2026-12-23T13:18:50.532Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:19:08.868Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/lurkar/just-add-z/main/README.md"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Just Add Z est un plugin Claude Code : un studio 3D local qu »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Une image devient un modèle 3D texturé »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un corps à deux bras et deux jambes reçoit un squelette comp »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « On dépose une animation sur le personnage équipé »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le studio fonctionne sous Windows 10 ou 11 avec Claude Code »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Les moteurs IA gratuits demandent une carte NVIDIA »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Le squelette demande 16 Go de mémoire graphique ou plus »"}
+{"date":"2026-12-23T13:19:08.869Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Installation : /plugin install just-add-z --marketplace lurk »"}
+{"date":"2026-12-23T13:19:08.870Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:19:09.281Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill transforme une image de référence et une idée broui »"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On donne une image, on dit ce qui doit se passer au défileme »"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Sans projet existant, on obtient un seul fichier index.html »"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le skill est gratuit »"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La licence permet de l'utiliser pour les sites de ses client »"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Pour un client, le plan gratuit de Vercel ne convient pas :  »"}
+{"date":"2026-12-23T13:19:09.282Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:19:10.012Z","niveau":"ok","etape":"verifier","message":"s1 200 https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"}
+{"date":"2026-12-23T13:19:10.013Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Sonnet 5.6 est le nouveau modèle par défaut de l'offre gratu »"}
+{"date":"2026-12-23T13:19:10.013Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « L'annonce date du 21 décembre 2026 »"}
+{"date":"2026-12-23T13:19:10.013Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un testeur externe lui a fait auditer 540 pages de documents »"}
+{"date":"2026-12-23T13:19:10.013Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Sonnet 5.5 n'en trouvait que 65 % »"}
+{"date":"2026-12-23T13:19:10.013Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Les premiers testeurs ont été impressionnés par sa précision »"}
+{"date":"2026-12-23T13:19:10.014Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:20:35.746Z","niveau":"ok","etape":"validation","message":"2026-12-26-1-just-add-z-image-personnage-3d valide (82 mots de narration)"}
+{"date":"2026-12-23T13:20:36.165Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/lurkar/just-add-z/main/README.md"}
+{"date":"2026-12-23T13:20:36.165Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Just Add Z est un plugin Claude Code : un studio 3D local qu »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Une image devient un modèle 3D texturé »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un corps à deux bras et deux jambes reçoit un squelette comp »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « On dépose une animation sur le personnage équipé »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le studio fonctionne sous Windows 10 ou 11 avec Claude Code »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Les moteurs IA gratuits demandent une carte NVIDIA »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Le squelette demande 16 Go de mémoire graphique ou plus »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Installation : /plugin install just-add-z --marketplace lurk »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « On lance ensuite /3d dans une nouvelle discussion »"}
+{"date":"2026-12-23T13:20:36.166Z","niveau":"ok","etape":"verifier","message":"a10 citation trouvee — « Les moteurs IA sont un choix à part, à télécharger en plus d »"}
+{"date":"2026-12-23T13:20:36.167Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:20:36.589Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md"}
+{"date":"2026-12-23T13:20:36.589Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill transforme une image de référence et une idée broui »"}
+{"date":"2026-12-23T13:20:36.590Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On donne une image, on dit ce qui doit se passer au défileme »"}
+{"date":"2026-12-23T13:20:36.590Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Sans projet existant, on obtient un seul fichier index.html »"}
+{"date":"2026-12-23T13:20:36.590Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le skill est gratuit »"}
+{"date":"2026-12-23T13:20:36.590Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La licence permet de l'utiliser pour les sites de ses client »"}
+{"date":"2026-12-23T13:20:36.590Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Pour un client, le plan gratuit de Vercel ne convient pas :  »"}
+{"date":"2026-12-23T13:20:36.590Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:20:37.123Z","niveau":"ok","etape":"verifier","message":"s1 200 https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"}
+{"date":"2026-12-23T13:20:37.124Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Sonnet 5.6 est le nouveau modèle par défaut de l'offre gratu »"}
+{"date":"2026-12-23T13:20:37.124Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « L'annonce date du 21 décembre 2026 »"}
+{"date":"2026-12-23T13:20:37.124Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un testeur externe lui a fait auditer 540 pages de documents »"}
+{"date":"2026-12-23T13:20:37.125Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Sonnet 5.5 n'en trouvait que 65 % »"}
+{"date":"2026-12-23T13:20:37.125Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Les premiers testeurs ont été impressionnés par sa précision »"}
+{"date":"2026-12-23T13:20:37.125Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:20:37.456Z","niveau":"ok","etape":"validation","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 valide (87 mots de narration)"}
+{"date":"2026-12-23T13:20:37.782Z","niveau":"ok","etape":"validation","message":"2026-12-26-2-section-3d-commerce-service valide (87 mots de narration)"}
+{"date":"2026-12-23T13:21:11.148Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/lurkar/just-add-z/main/README.md"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Just Add Z est un plugin Claude Code : un studio 3D local qu »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « Une image devient un modèle 3D texturé »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Un corps à deux bras et deux jambes reçoit un squelette comp »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « On dépose une animation sur le personnage équipé »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « Le studio fonctionne sous Windows 10 ou 11 avec Claude Code »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Les moteurs IA gratuits demandent un PC Windows avec une car »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a7 citation trouvee — « Le squelette demande 16 Go de mémoire graphique ou plus »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a8 citation trouvee — « Installation : /plugin install just-add-z --marketplace lurk »"}
+{"date":"2026-12-23T13:21:11.149Z","niveau":"ok","etape":"verifier","message":"a9 citation trouvee — « On lance ensuite /3d dans une nouvelle discussion »"}
+{"date":"2026-12-23T13:21:11.150Z","niveau":"ok","etape":"verifier","message":"a10 citation trouvee — « Les moteurs IA sont un choix à part, à télécharger en plus d »"}
+{"date":"2026-12-23T13:21:11.150Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:21:12.648Z","niveau":"ok","etape":"validation","message":"2026-12-26-1-just-add-z-image-personnage-3d valide (82 mots de narration)"}
+{"date":"2026-12-23T13:21:19.383Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a1 -> ok"}
+{"date":"2026-12-23T13:21:19.846Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a2 -> ok"}
+{"date":"2026-12-23T13:21:20.372Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a3 -> ok"}
+{"date":"2026-12-23T13:21:20.891Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a4 -> ok"}
+{"date":"2026-12-23T13:21:21.408Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a5 -> ok"}
+{"date":"2026-12-23T13:21:21.953Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a6 -> ok"}
+{"date":"2026-12-23T13:21:22.460Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a7 -> ok"}
+{"date":"2026-12-23T13:21:22.929Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a8 -> ok"}
+{"date":"2026-12-23T13:21:23.392Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a9 -> ok"}
+{"date":"2026-12-23T13:21:23.908Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-1-just-add-z-image-personnage-3d a10 -> ok"}
+{"date":"2026-12-23T13:21:24.409Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-2-section-3d-commerce-service a1 -> ok"}
+{"date":"2026-12-23T13:21:24.850Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-2-section-3d-commerce-service a2 -> ok"}
+{"date":"2026-12-23T13:21:25.321Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-2-section-3d-commerce-service a3 -> ok"}
+{"date":"2026-12-23T13:21:25.750Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-2-section-3d-commerce-service a4 -> ok"}
+{"date":"2026-12-23T13:21:26.220Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-2-section-3d-commerce-service a5 -> ok"}
+{"date":"2026-12-23T13:21:26.728Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-2-section-3d-commerce-service a6 -> ok"}
+{"date":"2026-12-23T13:21:27.240Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 a1 -> ok"}
+{"date":"2026-12-23T13:21:27.754Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 a2 -> ok"}
+{"date":"2026-12-23T13:21:28.331Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 a3 -> ok"}
+{"date":"2026-12-23T13:21:28.833Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 a4 -> ok"}
+{"date":"2026-12-23T13:21:29.383Z","niveau":"ok","etape":"verificateur","message":"2026-12-26-3-claude-gratuit-sonnet-5-6 a5 -> ok"}
+{"date":"2026-12-23T13:21:29.825Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 163 caractères"}
+{"date":"2026-12-23T13:21:35.243Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 72 caractères"}
+{"date":"2026-12-23T13:21:37.603Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 124 caractères"}
+{"date":"2026-12-23T13:21:42.448Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 106 caractères"}
+{"date":"2026-12-23T13:21:45.669Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 45 caractères"}
+{"date":"2026-12-23T13:21:47.771Z","niveau":"ok","etape":"voix","message":"79 mots, 25.1 s (elevenlabs)"}
+{"date":"2026-12-23T13:21:48.092Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 162 caractères"}
+{"date":"2026-12-23T13:21:52.897Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 68 caractères"}
+{"date":"2026-12-23T13:21:54.984Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 117 caractères"}
+{"date":"2026-12-23T13:21:58.586Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 119 caractères"}
+{"date":"2026-12-23T13:22:02.080Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 45 caractères"}
+{"date":"2026-12-23T13:22:04.037Z","niveau":"ok","etape":"voix","message":"82 mots, 23.6 s (elevenlabs)"}
+{"date":"2026-12-23T13:22:04.359Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 188 caractères"}
+{"date":"2026-12-23T13:22:10.812Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 61 caractères"}
+{"date":"2026-12-23T13:22:12.597Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 135 caractères"}
+{"date":"2026-12-23T13:22:17.793Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 80 caractères"}
+{"date":"2026-12-23T13:22:20.555Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 45 caractères"}
+{"date":"2026-12-23T13:22:22.647Z","niveau":"ok","etape":"voix","message":"81 mots, 25.9 s (elevenlabs)"}
+{"date":"2026-12-23T13:22:28.539Z","niveau":"ok","etape":"verifier","message":"s1 200 https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md"}
+{"date":"2026-12-23T13:22:28.540Z","niveau":"ok","etape":"verifier","message":"a1 citation trouvee — « Le skill transforme une image de référence et une idée broui »"}
+{"date":"2026-12-23T13:22:28.540Z","niveau":"ok","etape":"verifier","message":"a2 citation trouvee — « On donne une image, on dit ce qui doit se passer au défileme »"}
+{"date":"2026-12-23T13:22:28.540Z","niveau":"ok","etape":"verifier","message":"a3 citation trouvee — « Sans projet existant, on obtient un seul fichier index.html »"}
+{"date":"2026-12-23T13:22:28.540Z","niveau":"ok","etape":"verifier","message":"a4 citation trouvee — « Le skill est gratuit »"}
+{"date":"2026-12-23T13:22:28.540Z","niveau":"ok","etape":"verifier","message":"a5 citation trouvee — « La licence permet de l'utiliser pour les sites de ses client »"}
+{"date":"2026-12-23T13:22:28.540Z","niveau":"ok","etape":"verifier","message":"a6 citation trouvee — « Pour un client, le plan gratuit de Vercel ne convient pas :  »"}
+{"date":"2026-12-23T13:22:28.541Z","niveau":"ok","etape":"verifier","message":"Vérification déterministe OK — reste le contrôle du sens (sous-agent vérificateur)"}
+{"date":"2026-12-23T13:22:28.891Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 1–2, 176 caractères"}
+{"date":"2026-12-23T13:22:33.827Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « furie » : scènes 3–3, 68 caractères"}
+{"date":"2026-12-23T13:22:35.760Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 4–4, 117 caractères"}
+{"date":"2026-12-23T13:22:38.997Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « normal » : scènes 5–5, 119 caractères"}
+{"date":"2026-12-23T13:22:42.774Z","niveau":"info","etape":"voix","message":"ElevenLabs (eleven_v4) ton « doux » : scènes 6–6, 45 caractères"}
+{"date":"2026-12-23T13:22:44.713Z","niveau":"ok","etape":"voix","message":"84 mots, 24.3 s (elevenlabs)"}
+{"date":"2026-12-23T13:22:48.771Z","niveau":"info","etape":"rendu","message":"Préparation du bundle Remotion…"}
+{"date":"2026-12-23T13:23:07.565Z","niveau":"info","etape":"rendu","message":"0 %"}
+{"date":"2026-12-23T13:23:38.045Z","niveau":"info","etape":"rendu","message":"10 %"}
+{"date":"2026-12-23T13:24:03.450Z","niveau":"info","etape":"rendu","message":"20 %"}
+{"date":"2026-12-23T13:24:22.983Z","niveau":"info","etape":"rendu","message":"30 %"}
+{"date":"2026-12-23T13:24:55.977Z","niveau":"info","etape":"rendu","message":"40 %"}
+{"date":"2026-12-23T13:25:32.433Z","niveau":"info","etape":"rendu","message":"50 %"}
+{"date":"2026-12-23T13:25:53.504Z","niveau":"info","etape":"rendu","message":"60 %"}
+{"date":"2026-12-23T13:26:14.460Z","niveau":"info","etape":"rendu","message":"70 %"}
+{"date":"2026-12-23T13:26:34.994Z","niveau":"info","etape":"rendu","message":"80 %"}
+{"date":"2026-12-23T13:26:57.361Z","niveau":"info","etape":"rendu","message":"90 %"}
+{"date":"2026-12-23T13:27:05.569Z","niveau":"info","etape":"rendu","message":"100 %"}
+{"date":"2026-12-23T13:27:09.975Z","niveau":"ok","etape":"rendu","message":"episodes/2026-12-26-1-just-add-z-image-personnage-3d/video.mp4 (26.0 s de vidéo, rendu en 243 s)"}

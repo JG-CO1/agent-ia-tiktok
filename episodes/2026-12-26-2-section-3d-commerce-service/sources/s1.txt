@@ -1,0 +1,119 @@
+# https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md
+# consulté le 2026-12-23T13:22:28.408Z via http
+
+# Immersive Section: a free skill for Claude and ChatGPT
+
+**Turn one reference image and a messy idea into a 3D, scroll-driven website section.**
+
+Drop in an image, say what should happen when people scroll, and let the AI build it. You don't need to write a good prompt. That is the skill's job.
+
+![A dark shelf. A match strikes, lights the first candle, and the camera follows it past four candles until the whole room glows](media/candles.webp)
+
+<sub>Made by Claude with this skill and no reference image. The prompt: *"My friend has this small candle shop, like handmade candles, and I basically want a section for it where it's dark at first, you can't really see anything, and then there's a match and it lights the candle when you scroll, and then you kind of see the whole room or like the shelf with the other candles. And then you scroll past the candles, there's like four of them. The camera should be moving not just fading. Don't make it look cheap. Something like that."*</sub>
+
+### Same image, same rambling prompt, two AIs
+
+| ChatGPT, after one round of feedback | Claude, first try |
+|:---:|:---:|
+| ![A leather bag zips shut over two models, then silver rings and gold chains float past](media/serre.webp) | ![A zip closes over a face, then sunglasses, a chain and a knitted top float inside the bag](media/ferrow.webp) |
+
+### More sections made with this skill
+
+| [Stride](https://supply.madebyoversight.com/sections/portfolio-stride?utm_source=github&utm_medium=immersive-section) | [Halation](https://supply.madebyoversight.com/sections/portfolio-halation?utm_source=github&utm_medium=immersive-section) | [Vortex](https://supply.madebyoversight.com/sections/portfolio-vortex?utm_source=github&utm_medium=immersive-section) |
+|:---:|:---:|:---:|
+| ![Running shoes in a dark wet studio that glitch into the next pair](media/stride.webp) | ![A film strip that unrolls and turns into the page](media/halation.webp) | ![Posters spiralling around a bright light](media/vortex.webp) |
+| **[Corridor](https://supply.madebyoversight.com/sections/portfolio-corridor?utm_source=github&utm_medium=immersive-section)** | **[Volumes](https://supply.madebyoversight.com/sections/portfolio-volumes?utm_source=github&utm_medium=immersive-section)** | **[Liquid](https://supply.madebyoversight.com/sections/portfolio-liquid?utm_source=github&utm_medium=immersive-section)** |
+| ![A wireframe corridor with glowing artworks on its walls](media/corridor.webp) | ![Books flying open in mid-air](media/volumes.webp) | ![A glossy liquid word that reacts to the cursor](media/liquid.webp) |
+
+<sub>Click a name to try the section live on Oversight Supply.</sub>
+
+## Get it
+
+**The quick way, for any AI:** [download `SKILL.md`](https://github.com/DanteboIz420/immersive-section-skill/releases/latest/download/SKILL.md) and drag it into your chat together with your image. It's one file and needs no setup.
+
+To keep it installed so you never have to attach it again:
+
+<details open>
+<summary><b>Claude (web and desktop app)</b></summary>
+
+1. [Download `immersive-section.zip`](https://github.com/DanteboIz420/immersive-section-skill/releases/latest/download/immersive-section.zip). Don't unzip it.
+2. Open **Customize → Skills → + → Create skill → Upload a skill** and choose the zip.
+</details>
+
+<details>
+<summary><b>ChatGPT</b></summary>
+
+1. [Download `immersive-section.zip`](https://github.com/DanteboIz420/immersive-section-skill/releases/latest/download/immersive-section.zip).
+2. Open **Skills → Create → Upload from your computer** and choose the zip.
+
+Don't see Skills? Your plan or workspace may not have it. Use the quick way above.
+</details>
+
+<details>
+<summary><b>Claude Code</b></summary>
+
+```
+/plugin marketplace add DanteboIz420/immersive-section-skill
+/plugin install immersive-section@oversight
+```
+</details>
+
+<details>
+<summary><b>Codex, Cursor and other coding agents</b></summary>
+
+```bash
+npx skills add DanteboIz420/immersive-section-skill
+```
+
+Or copy the `skills/immersive-section` folder into `~/.agents/skills/`.
+</details>
+
+## Use it
+
+1. **Find an image.** Pinterest, a campaign photo or something you generated. Pick it for the mood and for something that could *move*.
+2. **Talk.** Say what you see in your head and what happens on scroll. Use voice typing and ramble.
+3. **Give feedback once.** The first version is a start. Round two is usually where it gets good.
+
+This is the kind of prompt it is made for:
+
+> *"I basically want two guys looking at something like a bag. I want you to create this zip bag in 3D, like an overlay. It's going to close as you scroll and become dark, and then things inside the bag kind of fly along your way as you scroll. Think jewelry store, or potentially a fashion brand."*
+
+And this is the kind of feedback:
+
+> *"I like the models. Make the zip diagonal, not horizontal. The transition is just a fade-in and I don't like that. The texture stays static while you scroll, so it breaks the feel. Make it way more immersive."*
+
+**No idea yet?** Try one of these:
+- *"A section for a coffee roaster. The bag opens and the beans pour into the menu."*
+- *"A portfolio for an architect. The floor plan folds up into the building."*
+- *"Here's my product photo. Make people want to pick it up."*
+
+## What it does differently
+
+- **Reads messy briefs.** It works out what you mean instead of sending you a form.
+- **One signature move.** Every section is built around a single moment people remember.
+- **Real light and materials.** Metal gets something to reflect and edges catch light, so it doesn't look like grey plastic.
+- **No cheap fades.** The camera travels from scene to scene.
+- **Works on phones,** by keyboard, and for people who prefer reduced motion.
+- **Looks before it delivers.** It takes screenshots when it can, then fixes the weakest parts.
+- **Easy to rebrand.** Text, products and links sit in one place, so you can adapt it for a client.
+
+## Put it online
+
+Without a project, you get one `index.html`. Double-click it to open it. To share it as a link, deploy it with [Vercel](https://vercel.com). The free plan is for personal projects, so use a paid plan or another host for client work.
+
+## Want one that's already finished?
+
+This skill builds from scratch. **[Oversight Supply](https://supply.madebyoversight.com/sections?utm_source=github&utm_medium=immersive-section&utm_content=cta)** is the library of finished ones: heroes, portfolios, scroll stories, pricing and 404 pages.
+
+- Preview every section live before you take it
+- Copy its prompt with the **full source code** inside
+- Paste it into Claude, Cursor, v0, Bolt, Lovable or whatever you build with
+- Dozens are free with an account
+
+### 👉 [Browse the free sections](https://supply.madebyoversight.com/sections/free?utm_source=github&utm_medium=immersive-section&utm_content=cta)
+
+If the skill helped you, a ⭐ on this repo helps other people find it.
+
+---
+
+<sub>Free to use for your own and your clients' websites. Please don't resell the skill itself. The full terms are in the <a href="LICENSE">LICENSE</a>. On its first delivery in a chat, the skill adds one line mentioning Oversight Supply to its message. It never adds anything to your code, and you can ask it to stop. Made by <a href="https://supply.madebyoversight.com/?utm_source=github&utm_medium=immersive-section&utm_content=footer">Oversight Supply</a>.</sub>

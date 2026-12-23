@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "id": "2026-12-26-3-claude-gratuit-sonnet-5-6",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-26T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Claude Sonnet 5.6, annoncé le 21 décembre 2026, devient le modèle par défaut de l'offre gratuite",
+  "angle": "Résultat d'abord : le Claude gratuit a changé. Un test externe cité par Anthropic et les tâches répétitives ; on vérifie quand même.",
+  "accroche": "Tu utilises Claude gratuit ? Ton modèle a changé.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "titre": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "type": "officielle",
+      "date_publication": "2026-12-21",
+      "consultee_le": "2026-12-23T13:17:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Sonnet 5.6 est le nouveau modèle par défaut de l'offre gratuite de claude.ai",
+      "source": "s1",
+      "citation": "We've made it the new default model on our Free plan",
+      "statut": "verifiee",
+      "note": "Vérificateur : modèle par défaut de l'offre gratuite"
+    },
+    {
+      "id": "a2",
+      "texte": "L'annonce date du 21 décembre 2026",
+      "source": "s1",
+      "citation": "Dec 21, 2026",
+      "statut": "verifiee",
+      "note": "Vérificateur : publié le 21 décembre 2026"
+    },
+    {
+      "id": "a3",
+      "texte": "Un testeur externe lui a fait auditer 540 pages de documents d'entreprise : il a trouvé 94 % des erreurs glissées exprès",
+      "source": "s1",
+      "citation": "an external tester had it audit 540 pages of company documents, where it found 94% of planted errors",
+      "statut": "verifiee",
+      "note": "Vérificateur : testeur externe, 540 pages, 94 % des erreurs placées exprès"
+    },
+    {
+      "id": "a4",
+      "texte": "Sonnet 5.5 n'en trouvait que 65 %",
+      "source": "s1",
+      "citation": "compared with just 65% for Sonnet 5.5",
+      "statut": "verifiee",
+      "note": "Vérificateur : 65 % pour Sonnet 5.5, même phrase"
+    },
+    {
+      "id": "a5",
+      "texte": "Les premiers testeurs ont été impressionnés par sa précision sur des tâches répétitives comme vérifier des boîtes mail ou des tableaux",
+      "source": "s1",
+      "citation": "Early testers have been impressed with Sonnet 5.6's accuracy on repetitive tasks like checking inboxes or spreadsheets.",
+      "statut": "verifiee",
+      "note": "Vérificateur : premiers testeurs, boîtes mail et tableaux"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu utilises Claude *gratuit* ? Ton modèle a changé.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Offre gratuite",
+        "points": [
+          "Nouveau modèle"
+        ]
+      },
+      "droite": {
+        "nom": "Par défaut",
+        "points": [
+          "Sonnet 5.6"
+        ]
+      }
+    },
+    {
+      "id": "test",
+      "voix": "Depuis le 21 décembre, c'est *Sonnet 5.6*. Un testeur externe lui a confié 540 pages : il a trouvé 94 pour cent des erreurs glissées exprès.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "chiffre",
+      "valeur": 94,
+      "decimales": 0,
+      "suffixe": " %",
+      "legende": "des erreurs glissées exprès (540 pages, testeur externe)"
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU RELIS TOUT À LA MAIN, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Tu relis à la main ?",
+      "icone": "Search"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. L'ancien Sonnet en trouvait 65. Les premiers testeurs saluent sa précision sur les *tableaux* et les boîtes mail.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "doudou"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Sonnet 5.5",
+        "points": [
+          "65 %"
+        ]
+      },
+      "droite": {
+        "nom": "Sonnet 5.6",
+        "points": [
+          "94 %"
+        ]
+      }
+    },
+    {
+      "id": "limite",
+      "voix": "Mais un test n'est pas ta vie : *vérifie* le résultat. Tu lui ferais relire quoi ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Un test, pas ta vie",
+          "icone": "Search",
+          "sur_mot": "test"
+        },
+        {
+          "texte": "Vérifie le résultat",
+          "icone": "ShieldCheck",
+          "sur_mot": "vérifie"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude gratuit : le modèle par défaut a changé",
+    "description_youtube": "Annoncé le 21 décembre 2026, Claude Sonnet 5.6 est le nouveau modèle par défaut de l'offre gratuite de claude.ai. Dans un test externe cité par Anthropic, il a trouvé 94 % des erreurs glissées dans 540 pages, contre 65 % pour Sonnet 5.5.",
+    "description_tiktok": "Le Claude gratuit tourne maintenant par défaut sur Sonnet 5.6 (annonce du 21 décembre). Tu lui ferais relire quoi ?",
+    "hashtags": [
+      "#sonnet",
+      "#anthropic",
+      "#claude"
+    ],
+    "tags_youtube": [
+      "claude sonnet 5.6",
+      "claude gratuit",
+      "anthropic"
+    ],
+    "commentaire_epingle": "Quel document tu lui ferais relire en premier ?"
+  },
+  "statut": "voix",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-23T13:17:15.121Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-23T13:18:49.819Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-23T13:18:50.532Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:19:10.014Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:20:37.125Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:21:27.239Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Vérificateur : modèle par défaut de l'offre gratuite"
+    },
+    {
+      "date": "2026-12-23T13:21:27.753Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Vérificateur : publié le 21 décembre 2026"
+    },
+    {
+      "date": "2026-12-23T13:21:28.330Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vérificateur : testeur externe, 540 pages, 94 % des erreurs placées exprès"
+    },
+    {
+      "date": "2026-12-23T13:21:28.833Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Vérificateur : 65 % pour Sonnet 5.5, même phrase"
+    },
+    {
+      "date": "2026-12-23T13:21:29.383Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Vérificateur : premiers testeurs, boîtes mail et tableaux"
+    },
+    {
+      "date": "2026-12-23T13:22:22.647Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.9 s"
+    }
+  ]
+}

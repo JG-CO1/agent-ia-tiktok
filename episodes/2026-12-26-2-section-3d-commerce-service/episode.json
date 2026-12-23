@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "id": "2026-12-26-2-section-3d-commerce-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-26T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Immersive Section : un skill gratuit pour proposer à un commerce une section de site en 3D animée au défilement",
+  "angle": "Idée de service à tester : une image et une idée brouillon donnent une section 3D ; la licence permet le travail client ; limites d'hébergement. Aucun revenu promis.",
+  "accroche": "Freelance ? Propose une section 3D à un commerce.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/main/README.md",
+      "titre": "Immersive Section (README)",
+      "type": "github",
+      "consultee_le": "2026-12-23T13:17:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "Le skill transforme une image de référence et une idée brouillon en section de site 3D animée au défilement",
+      "source": "s1",
+      "citation": "Turn one reference image and a messy idea into a 3D, scroll-driven website section.",
+      "statut": "verifiee",
+      "note": "Vérificateur : image de référence, idée brouillon, section 3D au défilement"
+    },
+    {
+      "id": "a2",
+      "texte": "On donne une image, on dit ce qui doit se passer au défilement et l'IA construit la section",
+      "source": "s1",
+      "citation": "Drop in an image, say what should happen when people scroll, and let the AI build it.",
+      "statut": "verifiee",
+      "note": "Vérificateur : traduction fidèle"
+    },
+    {
+      "id": "a3",
+      "texte": "Sans projet existant, on obtient un seul fichier index.html",
+      "source": "s1",
+      "citation": "Without a project, you get one `index.html`.",
+      "statut": "verifiee",
+      "note": "Vérificateur : un seul index.html sans projet existant"
+    },
+    {
+      "id": "a4",
+      "texte": "Le skill est gratuit",
+      "source": "s1",
+      "citation": "Immersive Section: a free skill for Claude and ChatGPT",
+      "statut": "verifiee",
+      "note": "Vérificateur : skill gratuit"
+    },
+    {
+      "id": "a5",
+      "texte": "La licence permet de l'utiliser pour les sites de ses clients, pas de revendre le skill",
+      "source": "s1",
+      "citation": "Free to use for your own and your clients' websites. Please don't resell the skill itself.",
+      "statut": "verifiee",
+      "note": "Vérificateur : usage client autorisé, revente refusée"
+    },
+    {
+      "id": "a6",
+      "texte": "Pour un client, le plan gratuit de Vercel ne convient pas : il faut un plan payant ou un autre hébergeur",
+      "source": "s1",
+      "citation": "deploy it with [Vercel](https://vercel.com). The free plan is for personal projects, so use a paid plan or another host for client work.",
+      "statut": "verifiee",
+      "note": "Vérificateur : la citation nomme Vercel et figure mot pour mot"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Freelance ? Propose une section *3D* à un commerce.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Tu donnes",
+        "points": [
+          "Une image",
+          "Une idée"
+        ]
+      },
+      "droite": {
+        "nom": "Tu obtiens",
+        "points": [
+          "Section 3D",
+          "Au défilement"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Idée à tester avec *Immersive Section*, un skill gratuit. Tu donnes une image et ce qui doit bouger au défilement, même en vrac.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Skill gratuit",
+          "detail": "Immersive Section",
+          "icone": "Puzzle",
+          "sur_mot": "gratuit"
+        },
+        {
+          "titre": "Une image",
+          "detail": "De référence",
+          "icone": "FileText",
+          "sur_mot": "image"
+        },
+        {
+          "titre": "Ton idée",
+          "detail": "Même en vrac",
+          "icone": "Sparkles",
+          "sur_mot": "vrac"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TU PROPOSES ENCORE DES SITES PLATS, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Site plat",
+      "icone": "FileText"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. La licence permet de l'utiliser pour les sites de tes clients, mais pas de *revendre* le skill.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "chocolat"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Sites de tes clients",
+          "icone": "ShieldCheck",
+          "sur_mot": "clients"
+        },
+        {
+          "texte": "Revendre le skill",
+          "etat": "non",
+          "sur_mot": "revendre"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Chez un client, oublie le plan gratuit de *Vercel* : prends un plan payant ou un autre hébergeur. Pour qui tu la ferais ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Vercel gratuit",
+        "points": [
+          "Projets perso"
+        ]
+      },
+      "droite": {
+        "nom": "Pour un client",
+        "points": [
+          "Plan payant",
+          "Autre hébergeur"
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Freelance : propose une section 3D à un commerce avec Claude",
+    "description_youtube": "Idée de service à tester : le skill gratuit Immersive Section transforme une image et une idée en section de site 3D animée au défilement. Sa licence permet l'usage sur les sites de tes clients, pas sa revente. Aucun revenu promis.",
+    "description_tiktok": "Idée à tester : une section de site en 3D pour un commerce, construite à partir d'une image avec le skill gratuit Immersive Section. Tu la tentes pour qui ?",
+    "hashtags": [
+      "#immersivesection",
+      "#claudecode",
+      "#webdesign"
+    ],
+    "tags_youtube": [
+      "immersive section",
+      "claude skill",
+      "site 3d",
+      "freelance web"
+    ],
+    "commentaire_epingle": "Quel commerce près de chez toi mériterait une section en 3D ?"
+  },
+  "statut": "voix",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-23T13:17:14.774Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-23T13:18:49.066Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-23T13:18:49.459Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:19:09.282Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:20:36.590Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:21:24.408Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Vérificateur : image de référence, idée brouillon, section 3D au défilement"
+    },
+    {
+      "date": "2026-12-23T13:21:24.849Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Vérificateur : traduction fidèle"
+    },
+    {
+      "date": "2026-12-23T13:21:25.320Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vérificateur : un seul index.html sans projet existant"
+    },
+    {
+      "date": "2026-12-23T13:21:25.749Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Vérificateur : skill gratuit"
+    },
+    {
+      "date": "2026-12-23T13:21:26.219Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Vérificateur : usage client autorisé, revente refusée"
+    },
+    {
+      "date": "2026-12-23T13:21:26.728Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Vérificateur : la citation nomme Vercel et figure mot pour mot"
+    },
+    {
+      "date": "2026-12-23T13:22:04.037Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.6 s"
+    },
+    {
+      "date": "2026-12-23T13:22:28.540Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-23T13:22:44.713Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 24.3 s"
+    }
+  ]
+}
