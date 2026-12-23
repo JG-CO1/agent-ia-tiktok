@@ -1,0 +1,21 @@
+# Ordres de Gabriel du 23 décembre 2026 : améliorations tirées d'un reel de comparaison (à appliquer dès le prochain lot)
+
+Source : reel Instagram d'un autre créateur (sabodominik_, « Opus 5.5 vs Opus 5.6, même skill Roblox »), regardé image par image (environ 1 image par seconde, donc style et mise en scène seulement, pas de mesure de fluidité).
+Ce que le reel fait bien : écran coupé en deux avec le même plan des deux côtés ; gros sous-titres blancs à contour noir, un mot à la fois ; faux champ de saisie qui tape le prompt ; ciel à nuages, profondeur de champ, foule en arrière-plan ; enseignes lisibles dans le décor (ex. « GRAVITY $0.01 / MINUTE ») ; personnage au premier plan, bras écartés, regard à l'écran.
+Interdit de copier : ses personnages sont des personnages Roblox. Nous gardons nos blocs originaux, sans aucun élément Roblox, FiveM ou GTA, sans logo, aucun fait inventé.
+
+## Les cinq points (h à l) : pour TOUS les lots à partir du lot 36 non encore rendu, et les longues
+- (h) 1re image : un gros plan ou un plan serré dont le concept se lit SANS sous-titre (objet ou panneau + visage). Complète les ordres (c) et (e).
+- (i) Enseignes et petits panneaux dans le décor qui racontent le gag ou la règle (texte original, court, lisible en 1 s, jamais de marque).
+- (j) Extérieurs : ciel avec nuages, profondeur de champ (arrière-plan flou), lumière dramatique ; intérieurs : lampes et ombres marquées.
+- (k) Foule ou figurants animés derrière le héros, qui réagissent au moment fort (tête qui tourne, bras levés). Aucune traversée : le détecteur de docs/PHYSIQUE-3D.md doit rester sans alerte grave.
+- (l) Sous-titres : gros, un mot (ou deux) à la fois, blanc à contour noir épais, mot-clé jaune ou rouge, zone de sécurité (ni les 12 % du haut ni les 20 % du bas).
+
+## Fluidité (à contrôler sur le MP4 livré, pas seulement à l'œil)
+30 i/s constants, aucune image figée de plus de 1,5 s, aucune coupe sans mouvement de caméra ou de personnage autour, courbes d'accélération (pas de mouvements linéaires), pas de saut de caméra. Reporter les mesures dans controles.md comme d'habitude.
+
+## VIDÉO TEST demandée par Gabriel (le 23 décembre 2026, « maintenant »)
+Un seul Short TEST, non publiable, vertical 1080x1920, 20 à 30 s, une seule scène extérieure avec : plan serré d'ouverture lisible sans texte (h), 2 enseignes (i), ciel + flou (j), 6 figurants qui réagissent (k), sous-titres mot à mot (l), un effet spectaculaire calé sur un moment fort (d).
+- Dossier : output/test-reel/ (VIDEO_TEST_REEL.mp4, controles.md, 2 images de contrôle). Ne pas le mélanger aux lots.
+- Priorité basse : le rendre sans retarder le lot 36 ni la longue Ali (si la machine est surchargée, le faire entre deux lots). Voix : ElevenLabs si le quota le permet, sinon une voix locale suffit pour ce test (jamais pour un lot publiable).
+- Pousser sur la branche et l'écrire dans output/plan-5-jours.md (ligne « Test reel »). L'agent de suivi l'enverra à Gabriel.

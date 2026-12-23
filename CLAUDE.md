@@ -64,3 +64,6 @@ Les permissions sont celles de `.claude/settings.json` (+ `--allowedTools` du wo
 - `bilan-performances` : analyser les statistiques et mettre à jour `data/apprentissages.md`.
 - `configurer-comptes` : une fois, dans une session locale `claude --chrome`, brancher comptes et clés avec le
   propriétaire (les valeurs secrètes ne passent jamais par la conversation : `.env` puis `fm secrets-github`).
+
+## Ordres de Gabriel du 23 déc. 2026 (reel de comparaison)
+- Lire `docs/ORDRES-REEL-23-DEC.md` : 5 améliorations (h à l) à appliquer dès le prochain lot non rendu et aux longues, contrôle de fluidité, et une vidéo test courte (`output/test-reel/`) à rendre entre deux lots.
