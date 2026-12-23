@@ -7,7 +7,7 @@ import { bx, cy, pq, sp, tube, type Fam, type ListeO } from "../atelier/dessin";
 import { PI, alea, mel, pt, tr, type M4, type V3 } from "../fleurs/poses";
 import type { squelette } from "../physique/mouvement";
 import { BUT, DEMI, R, type Balle } from "./histoire";
-import { texCamion, texIci } from "./toile";
+import { texBranche, texCamion, texIci } from "./toile";
 
 export type SqP = ReturnType<typeof squelette>;
 const N = false as const;
@@ -15,25 +15,16 @@ export const C = { orange: "#F47A1C", blanc: "#FBF6EA", etoile: "#2B62D8", gant:
 const B = (L: ListeO, M: M4 | null, p: V3, s: V3, c: string, k: Fam = "mat", r?: V3, lum?: number) => bx(L, p, s, c, k, r, M, lum, N);
 
 const PENTA: V3[] = (() => { const f = (1 + Math.sqrt(5)) / 2, P: V3[] = []; for (const a of [-1, 1]) for (const b of [-f, f]) P.push([0, a, b], [a, b, 0], [b, 0, a]); return P.map((q) => { const l = Math.hypot(...q); return [q[0] / l, q[1] / l, q[2] / l] as V3; }); })();
-/** Étoile de tissu cousue sur la face +z du ballon (rayon 0,3). */
+/** Étoile de tissu cousue sur la face +z du ballon (rayon 0,3) : cinq branches couchées sur la sphère, points de couture blancs. */
 function etoile(L: ListeO, M: M4): void {
-  for (let i = 0; i < 5; i++) {
-    const a = PI / 2 + (i * 2 * PI) / 5, inc = 0.34;
-    // cinq branches couchées sur la sphère, puis les points de couture blancs
-    const Q = tr(tr(M, [0, 0, 0], [0, 0, a - PI / 2]), [0, 0, 0], [-inc, 0, 0]);
-    B(L, Q, [0, 0, R + 0.002], [0.13, 0.13, 0.03], C.etoile, "tissu", [0, 0, PI / 4]);
-    const Q2 = tr(tr(M, [0, 0, 0], [0, 0, a - PI / 2]), [0, 0, 0], [-0.62, 0, 0]);
-    B(L, Q2, [0, 0, R + 0.001], [0.075, 0.12, 0.028], C.etoile, "tissu", [0, 0, 0]);
-    const Q3 = tr(tr(M, [0, 0, 0], [0, 0, a - PI / 2]), [0, 0, 0], [-0.52, 0, 0]);
-    B(L, Q3, [0, 0, R + 0.018], [0.018, 0.07, 0.012], "#FFFFFF", "tissu");
-  }
-  sp(L, [0, 0, R * 0.55], [0.36, 0.36, 0.3], C.etoile, "tissu", undefined, M);
+  for (let i = 0; i < 5; i++) { const Q = tr(tr(M, [0, 0, 0], [0, 0, (i * 2 * PI) / 5]), [0, 0, 0], [-0.4, 0, 0]); pq(L, [0, 0, R + 0.012], [0.25, 0.25], texBranche(), { M: Q, alpha: true, rug: 0.9 }); B(L, Q, [0, -0.012, R - 0.003], [0.1, 0.13, 0.02], C.etoile, "tissu"); B(L, Q, [0, 0.055, R - 0.006], [0.045, 0.07, 0.02], C.etoile, "tissu"); }
+  sp(L, [0, 0, R * 0.5], [0.33, 0.33, 0.325], C.etoile, "tissu", undefined, M);
 }
 /** Le ballon usé : blanc, pastilles orange, une couture sombre ; crevé, il s'étale. */
 export function ballonA(L: ListeO, b: Balle, e = 1): void {
   const k = b.plat ?? 0, ex: V3 = [mel(1, 1.32, k) * e, mel(1, 0.34, k) * e, mel(1, 1.24, k) * e], M = tr(tr(null, b.p, b.rot), [0, 0, 0], undefined, ex);
   sp(L, [0, 0, 0], [2 * R, 2 * R, 2 * R], C.blanc, "lisse", undefined, M);
-  for (const q of PENTA) { if (b.etoile && q[2] > 0.75) continue; sp(L, [q[0] * 0.1, q[1] * 0.1, q[2] * 0.1], [0.43, 0.43, 0.43], C.orange, "lisse", undefined, M); }
+  for (const q of PENTA) { if (b.etoile && q[2] > 0.75) continue; sp(L, [q[0] * 0.142, q[1] * 0.142, q[2] * 0.142], [0.345, 0.345, 0.345], C.orange, "lisse", undefined, M); }
   if (k > 0.2) for (let i = 0; i < 6; i++) { const a = i * 1.05; B(L, tr(null, b.p, b.rot), [Math.sin(a) * 0.2, 0.1 * k + 0.02, Math.cos(a) * 0.18], [0.035, 0.035, 0.2 * k], "#C9BFA8", "lisse", [0, a, 0]); }
   if (b.etoile) etoile(L, M);
   if (b.neige) for (let i = 0; i < 9; i++) { const q = PENTA[i % 12]; sp(L, [q[0] * 0.27, Math.abs(q[1]) * 0.27, q[2] * 0.27], [0.16, 0.1, 0.16], "#FFFFFF", "neige", undefined, M); }
@@ -88,7 +79,7 @@ export function cage(L: ListeO, T: number, neuf = false, choc?: { t: number; x: 
   for (const [x, y, c] of [[-1.3, 1.7, C.etoile], [0.7, 0.9, "#E4506A"], [1.5, 2.0, C.gant]] as const) { const p = f(x, y); B(L, null, [p[0], p[1], p[2] + 0.02], [0.46, 0.44, 0.05], c, "laine", [-0.2, 0, 0.1]); }
 }
 /** La planche clouée sur la barre. */
-export function plancheIci(L: ListeO, p: V3 = [0, BUT.h + 0.55, BUT.z + 0.06], r: V3 = [0, 0, -0.03]): void {
+export function plancheIci(L: ListeO, p: V3 = [-1.02, BUT.h + 0.52, BUT.z + 0.06], r: V3 = [0, 0, -0.03]): void {
   bx(L, p, [2.5, 0.86, 0.09], "#7A4C2A", "bois", r, null, undefined, N); pq(L, [p[0], p[1], p[2] + 0.055], [2.36, 0.78], texIci(), { r, rug: 0.7 });
   for (const s of [-1, 1]) B(L, null, [p[0] + s * 0.8, p[1] - 0.4, p[2] - 0.04], [0.1, 0.9, 0.06], "#5E3A20", "bois");
 }

@@ -24,16 +24,17 @@ export const seg = (d: Donnees, T: number): Plan => H.seg(d, T) as Plan;
 // ------------------------------------------------------------------ Mesures
 /** échelles : Adam, madame Rosa */ export const EA = 0.78, ER = 0.94;
 /** mur : hauteur, demi-épaisseur ; ballon */ export const HM = 6, EP = 0.35, R = 0.3;
-/** l'endroit d'où il tire, et la fente au ras du sol */ export const TIR: V3 = [0, 0, 5.6], FENTE: V3 = [-1.45, 0.5, EP];
+/** l'endroit d'où il tire, et la fente au ras du sol */ export const TIR: V3 = [0, 0, 5.6], FENTE: V3 = [1.72, 0.62, EP];
 /** but rouillé : ligne, demi-largeur, hauteur */ export const BUT = { z: -8.2, l: 2.35, h: 2.95 };
 /** lampadaire de la rue : pied, tête */ export const LAMPE: V3 = [-3.1, 0, 2.3], TETE_LAMPE: V3 = [-2.05, 5.25, 2.3];
-export const CAM0 = { pos: [-3.5, 8.2, 0.12] as V3, look: [3.1, 1.2, 0.3] as V3, fov: 60 };
-/** les deux gants de l'image 0, de l'autre côté du mur */ export const GANTS0: V3 = [2.6, 2.35, -1.75];
+export const CAM0 = { pos: [-3.7, 8.3, 0.05] as V3, look: [3.1, 1.3, 0.02] as V3, fov: 62 };
+/** les deux gants de l'image 0, de l'autre côté du mur */ export const GANTS0: V3 = [2.9, 2.75, -1.62];
 /** madame Rosa couchée : pieds et cap ; le ballon jamais renvoyé ; le fauteuil renversé */
 export const ROSA_L: V3 = [-0.75, 0.27, -4.1], RY_L = 0.3, BALLE_L: V3 = [0.55, R, -4.7], CHAISE_L: V3 = [1.75, 0, -6.1];
 export const ADAM_L: V3 = [-2.95, 0, -5.95], RY_AL = 1.05;
 /** quand elle est assise dans l'herbe, contre le poteau */ export const ROSA_A: V3 = [-1.15, 0, -7.45], ADAM_A: V3 = [0.95, 0, -7.3];
-/** le banc de briques qui reste du mur (fin) */ export const BANC = { x: -1.05, z: 0, l: 1.7, h: 0.52 };
+/** Adam devant le mur qui explose */ export const ADAM_B: V3 = [-0.7, 0, 6.6];
+/** le banc de briques qui reste du mur (fin) */ export const BANC = { x: -0.85, z: 0, l: 1.7, h: 0.52 };
 
 // ------------------------------------------------------------------ Les instants
 type Ev = ReturnType<typeof calc>;
@@ -50,14 +51,13 @@ function calc(d: Donnees) {
     un: w(2, 2), deux: w(2, 3), trois: w(2, 4), recu2: w(2, 8) + 0.08, oeil: w(2, 8) + 0.42,
     saut: c.vide + 1.05, jusque: w(3, 11), retire: w(3, 13) + 0.03, ding: w(3, 16) + 0.52, pied: c.propre - 0.2, propre: w(3, 21),
     soir1: c.soirs + 0.42, soir1b: c.pluie - 0.24, pluie1: c.pluie + 0.24, neige1: c.neige + 0.5,
-    creve: w(4, 17) + 0.05, jette: c.rustine - 0.22, bond1: c.rustine + 0.62, rustine: w(4, 23),
+    creve: w(4, 15) - 0.05, jette: c.rustine - 0.22, bond1: c.rustine + 0.62, rustine: w(4, 23),
     tire: w(5, 4), un2: w(5, 5), deux2: w(5, 6), trois2: w(5, 7), rien: w(5, 8), attend: w(5, 9), toujours: w(5, 10),
     crete: c.fauteuil - 0.62, renverse: w(7, 5), saute: w(7, 5) + 0.1,
     genou: c.terre + 0.95, oeilR: w(8, 10) - 0.05, cest: w(8, 11), gaucher: w(8, 14),
     couleur: w(9, 7) - 0.12, plonge: w(9, 5) + 0.05,
     tirBoum: boum - 0.3, boum, allez: w(10, 4), tireRosa: w(10, 5), chat: w(10, 9), patte: w(10, 12),
     tirFin: c.arrete + 0.1, arret: w(10, 17) + 0.08, tourne: w(11, 1) + 0.1,
-    fin: d.duree ?? 78.9,
   };
 }
 export function E(d: Donnees): Ev { let e = memo.get(d); if (!e) memo.set(d, (e = calc(d))); return e; }
@@ -69,12 +69,12 @@ export function J(d: Donnees): Record<string, Trajet> {
   if (!r) {
     const e = E(d);
     tj.set(d, (r = {
-      compte: trajet([[0, 5.2], [0.05, 7.4]], e.c.compte + 0.12, 2.0, { ry0: PI, ryFin: 0 }),
+      compte: trajet([[0, 5.2], [0.05, 7.4]], e.c.compte - 0.1, 2.0, { ry0: 0, ryFin: 0 }),
       traces: trajet([[-0.2, -1.5], [0.7, -2.6], [2.5, -3.2], [2.3, -4.6]], e.c.traces - 0.4, 1.5, { ry0: PI }),
       terre: trajet([[1.0, -3.2], [-0.2, -2.9], [-2.6, -3.7], [ADAM_L[0], ADAM_L[2]]], e.c.terre - 1.15, 4.6, { ry0: PI, ryFin: RY_AL }),
-      jogger: trajet([[7.5, 1.25], [-9, 1.25]], e.c.vu - 0.9, 3.4),
-      dame: trajet([[-4.2, 2.35], [8, 2.35]], e.c.vu - 0.8, 1.5),
-      voisin: trajet([[3.4, 3.2], [-6, 3.2]], e.c.vu - 0.6, 1.3),
+      jogger: trajet([[4.6, 1.35], [-7, 1.35]], e.c.vu - 0.55, 3.4),
+      dame: trajet([[-3.9, 2.3], [6, 2.3]], e.c.vu - 0.7, 1.5),
+      voisin: trajet([[3.3, 3.2], [-6, 3.2]], e.c.vu - 0.7, 1.3),
     }));
   }
   return r;
@@ -84,7 +84,7 @@ export const devantA = (p: V3, ry: number, x: number, y: number, z: number, ech 
 /** Ballon au pied gauche, à l'instant de la frappe (même calcul que `pointFrappe`). */
 export const auPied = (p: V3, ry: number): V3 => { const q = devantA(p, ry, 0.2, 0, 0.78); return [q[0], R, q[2]]; };
 /** Ballon tenu devant le ventre. */
-export const auVentre = (p: V3, ry: number): V3 => devantA(p, ry, 0, 1.42, 0.66);
+export const auVentre = (p: V3, ry: number): V3 => devantA(p, ry, 0, 1.24, 0.68);
 
 // ------------------------------------------------------------------ Le ballon
 export type Balle = { p: V3; rot: V3; /** étoile de tissu bleu (après la crevaison) */ etoile?: boolean; /** crevé : 0 rond, 1 crêpe */ plat?: number; neige?: boolean };
@@ -96,7 +96,7 @@ export function vol(T: number, t0: number, t1: number, a: V3, b: V3, h = 0): V3 
 const tourne = (T: number, v = 7, g = 0): V3 => [-v * T + g, 0.35, 0.2];
 /** place d'Adam pour chaque plan où le ballon dépend de lui */
 export const PL = {
-  crete: [2.55, 0, 2.15] as V3, ryCrete: -2.05, personne: [0.95, 0, 3.7] as V3, seul: [-0.25, 0, 4.75] as V3, rySeul: PI - 0.28,
+  crete: [2.75, 0, 1.75] as V3, ryCrete: -2.05, personne: [0.95, 0, 3.7] as V3, seul: [-0.25, 0, 4.75] as V3, rySeul: PI - 0.28,
   revenu: [0.05, 0, 7.4] as V3, herbe: [0.35, 0, 5.2] as V3, retire: [0, 0, 5.4] as V3, propre: [0, 0, 5.9] as V3, soirs: [-0.35, 0, 5.4] as V3, ryPropre: PI,
   creve: [-0.1, 0, 6.2] as V3, rustine: [-0.75, 0, 6.0] as V3,
 };
@@ -176,16 +176,9 @@ export function balle(d: Donnees, T: number): Balle | null {
     case "rosa": case "vu": return s === "vu" ? { p: BALLE_L, rot: [-0.35, 0.25, 0.2], etoile: true } : { p: [0.35, R, -6.0], rot: [-0.3, 0.2, 0.15], etoile: true };
     case "moi": case "pas": return { p: [-0.1, R, -6.1], rot: [-0.3, 0.08, 0.15], etoile: true };
     case "boum": {
-      const p: V3 = [-0.95, 0, 6.6], a = auPied(p, PI);
+      const a = auPied(ADAM_B, PI);
       if (T < e.tirBoum) return { p: a, rot: [0.2, PI, 0], etoile: true };
       return T < e.boum ? { p: vol(T, e.tirBoum, e.boum, a, [0.25, 2.5, EP + R], 0.25), rot: tourne(T, 14), etoile: true } : { p: vol(T, e.boum, e.boum + 1.3, [0.25, 2.5, 0], [0.35, 1.9, -5.4], 1.1), rot: tourne(T, 6), etoile: true };
-    }
-    case "allez": return { p: [0.15, 1.1, -5.45], rot: [0.1, 0, 0.2], etoile: true };
-    case "chat": return { p: [0.15, 1.1, -5.45], rot: [0.1, 0, 0.2], etoile: true };
-    case "arrete": {
-      const b = lucarne(d);
-      if (T < e.arret) { const k = borne((T - e.tirFin) / (e.arret - e.tirFin)), kk = 1 - (1 - k) ** 1.35; return { p: vol(kk, 0, 1, [-1.7, 0.9, -1.4], b, 0.8), rot: tourne(T, 6), etoile: true }; }
-      return { p: b, rot: tourne(e.arret, 6), etoile: true }; // ensuite l'acteur la tient (voir `acteurs`)
     }
     case "question": return { p: [0.06, BANC.h + R, 0.02], rot: [-0.25, 0.25, 0.1], etoile: true };
     default: return u < 0 ? null : null;
@@ -206,7 +199,7 @@ export function chaise(d: Donnees, T: number): Chaise | null {
   if (["rosa", "moi", "pas"].includes(s)) return { p: [2.5, 0, -6.3], ry: 0.35, pen: 0, roue: 0 };
   if (s === "boum" || s === "allez" || s === "chat") return { p: [0, 0, -6.2], ry: 0.06 * Math.sin(T * 1.7), pen: 0, roue: 0.2 * Math.sin(T * 1.7) };
   if (s === "arrete") return derape(d, T);
-  if (s === "question") return { p: [1.25, 0, 0.05], ry: PI + 0.1, pen: 0, roue: 0 };
+  if (s === "question") return { p: [1.02, 0, 0.05], ry: PI + 0.1, pen: 0, roue: 0 };
   return null;
 }
 /** Repère du fauteuil (sol, entre les roues ; +z = devant), bascule comprise. */
@@ -217,9 +210,6 @@ export function matChaise(c: Chaise): M4 {
   const s = Math.sign(c.pen);
   return tr(tr(B, [s * DEMI, 0, 0], [0, 0, -c.pen]), [-s * DEMI, 0, 0]);
 }
-/** Le ballon dans la lucarne : au bout du gant gauche au moment de l'arrêt. */
-const luc = new WeakMap<object, V3>();
-export function lucarne(d: Donnees): V3 { let p = luc.get(d); if (!p) { const c = derape(d, E(d).arret); luc.set(d, (p = pt(matChaise({ ...c }), [1.12, 2.62, 0.18]))); } return p; }
 
 // ------------------------------------------------------------------ Lumières qui vivent
 /** Lampadaire : s'allume un soir, clignote deux fois quand personne ne répond (jamais plus de 2 fois par seconde). */

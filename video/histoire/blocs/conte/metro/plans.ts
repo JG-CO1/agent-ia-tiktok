@@ -69,5 +69,7 @@ const PL: Record<Plan, [string, Fn]> = {
   bols: ["« Et l'soir… il est là » : deux bols, côte à côte ; la caméra recule : deux dos, une fenêtre, le silence", (c) => { const e = E(N(c)), k = lisse((c.T - e.c.bols - 0.3) / 1.15); const l = mv([-1.1, 1.3, TABLE_C[2] + 0.22], [-1.18, 1.5, -0.6], k), r = mel(3.5, 6.9, k), a = mel(0.55, 0.115, k) + 0.02 * Math.sin(c.T * 0.9); return vue("maison", [-1.1 + 0.05 * Math.sin(c.T * 0.7), l[1] + r * Math.sin(a), l[2] + r * Math.cos(a) - 0.25 * lisse((c.T - e.la) / 1.2)], l, mel(44, 46, k), 0.46, { ouverture: 0.0002, flou: 0.002 }); }],
   question: ["« Et toi, tu prendrais ton p'tit déj avec qui, là, maintenant ? » : la grande tablée ; une chaise vide tournée vers nous ; Jade nous tend un bol", (c) => { const e = E(N(c)), k = lisse((c.T - e.c.question) / 3.2); return vue("fete", mv([15.1, 2.35, 6.4], [14.35, 2.2, 6.45], k), [8.4, 1.5, 6.42], 50, 0.46, { ouverture: 0.0002, flou: 0.002, bloom: 0.36, expo: 1.0 }); }],
 };
-export const PLANS_METRO: PlanGen[] = DECOUPE.map(([id, s, m]) => P(id, PL[id][0], s, m, PL[id][1]));
+/** Miniature (instant entre deux images) : on transmet l'instant exact à Decor.tsx, la scène ne connaît que des images entières. */
+const mini = (f: Fn): Fn => (c) => { const e = f(c); return horsGrille(c.T) ? Object.assign(e, { instant: c.T }) : e; };
+export const PLANS_METRO: PlanGen[] = DECOUPE.map(([id, s, m]) => P(id, PL[id][0], s, m, mini(PL[id][1])));
 void tete;
