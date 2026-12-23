@@ -1,5 +1,7 @@
 # Ordres de Gabriel du 23 décembre 2026 : améliorations tirées d'un reel de comparaison (à appliquer dès le prochain lot)
 
+**PAUSE ANNULÉE par Gabriel le 23 déc. au soir : MODE CONTINU, en cours.** La section « SE CALMER APRÈS ZIDANE », à la fin, ne s'applique plus. Toutes les autres corrections du 23 décembre restent en vigueur.
+
 Source : reel Instagram d'un autre créateur (sabodominik_, « Opus 5.5 vs Opus 5.6, même skill Roblox »), regardé image par image (environ 1 image par seconde, donc style et mise en scène seulement, pas de mesure de fluidité).
 Ce que le reel fait bien : écran coupé en deux avec le même plan des deux côtés ; gros sous-titres blancs à contour noir, un mot à la fois ; faux champ de saisie qui tape le prompt ; ciel à nuages, profondeur de champ, foule en arrière-plan ; enseignes lisibles dans le décor (ex. « GRAVITY $0.01 / MINUTE ») ; personnage au premier plan, bras écartés, regard à l'écran.
 Interdit de copier : ses personnages sont des personnages Roblox. Nous gardons nos blocs originaux, sans aucun élément Roblox, FiveM ou GTA, sans logo, aucun fait inventé.
@@ -49,7 +51,9 @@ Constat sur les 6 derniers Shorts (lots 35 et 36, premières secondes regardées
 - Préparation (obligatoire, dans decoupage.md) : écrire 3 idées d'accroche pour les 3 premières secondes (image + mouvement + son + bandeau), choisir la meilleure en 2 lignes (plus de curiosité, plus de mouvement, plus lisible sans son), et la rendre. Pour la 1re image, vérifier qu'elle fait aussi une bonne miniature.
 - Contrôle à ajouter à `controler.py` (rapport dans controles.md) : image à 0,0 / 0,5 / 1,0 / 2,0 s sauvegardées, écart entre l'image à 0,0 s et à 0,5 s HORS sous-titres (masquer la zone du bandeau et du sous-titre), nombre de coupes dans les 4 premières secondes. Si le décor et le personnage sont quasi identiques entre 0,0 s et 0,5 s, c'est une alerte : refaire l'ouverture avant livraison. Le seuil est à calibrer sur ces 6 vidéos.
 
-## ORDRE DE GABRIEL (23 décembre 2026, soir) : SE CALMER APRÈS ZIDANE (PAUSE, LIMITES D'USAGE)
+## ANNULÉ — ORDRE DE GABRIEL (23 décembre 2026, soir) : SE CALMER APRÈS ZIDANE (PAUSE, LIMITES D'USAGE)
+**PAUSE ANNULÉE par Gabriel le 23 déc. au soir : MODE CONTINU, en cours.** Ce qui suit est gardé pour mémoire et ne s'applique plus.
+
 Gabriel pensait que le doublement (x2) des limites d'usage se renouvelait chaque jour et chaque semaine : ce n'est pas le cas. Il faut donc ralentir et ne plus consommer plus que nécessaire. Cet ordre PRIME sur le « MODE CONTINU » du plan (production lot après lot, une longue entre chaque lot).
 - Terminer seulement ce qui est déjà en cours et promis : la reprise de la longue Ali (personnages entiers), la longue Marie Curie, la longue Zinédine Zidane (rendu, contrôles, miniatures, publication.txt), puis pousser.
 - APRÈS la livraison de Zidane : PAUSE COMPLÈTE de la production. Ne lancer aucun nouveau rendu, aucun nouveau décor ou monde, aucune nouvelle voix, aucun nouveau récit ni source : pas de lot 38 et suivants (même « prêt à rendre »), pas d'Einstein, Vinci, Mozart, Bolt, ni autre longue, pas de vidéo test du reel tant que Gabriel ne le redemande pas.

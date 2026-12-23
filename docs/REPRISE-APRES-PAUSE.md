@@ -1,6 +1,6 @@
 # Reprendre après la pause du 23 décembre 2026
 
-Ordre de Gabriel : pause complète après la longue Zidane. Rien ici n'est à lancer sans sa demande. État laissé par chaque fabrication, tel que rapporté le 23 décembre au soir (croquis = dessin rapide, pas une image réelle).
+**PAUSE ANNULÉE par Gabriel le 23 déc. au soir : MODE CONTINU, en cours.** Tout ce qui suit est relancé. État laissé par chaque fabrication, tel que rapporté le 23 décembre au soir (croquis = dessin rapide, pas une image réelle).
 
 Règle de reprise d'un monde : types (`bash scripts/types.sh conte/<monde>`), physique, cadrage, lumière, `scripts/cadrage/vides.py`, ouverture (`scripts/cadrage/bouge.py`), puis deux planches réelles de 24 images à ouvrir et corriger, puis les deux miniatures.
 
