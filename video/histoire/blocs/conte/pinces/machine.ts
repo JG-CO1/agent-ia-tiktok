@@ -77,7 +77,7 @@ export function joystick(L: ListeO, ax: number, az: number): V3 {
   return [JOY[0] - Math.sin(ax) * 0.32, 1.15 + 0.32, JOY[2] + Math.sin(az) * 0.32];
 }
 /** La pince : chariot, câble, moyeu, quatre griffes. */
-export function pince(L: ListeO, e: EtatPince, T: number): void {
+export function pince(L: ListeO, e: EtatPince, T: number, rot = 0.4): void {
   const tx = e.tremble * 0.028 * Math.sin(T * 63), tz = e.tremble * 0.02 * Math.sin(T * 51);
   bx(L, [e.x, RAIL + 0.1, e.z], [0.16, 0.06, 1.3], "#C8CCD6", "metal", undefined, null, undefined, false);
   bx(L, [e.x, RAIL + 0.02, e.z], [0.5, 0.2, 0.42], "#F2C23C", "lisse", undefined, null, undefined, false);
@@ -85,7 +85,7 @@ export function pince(L: ListeO, e: EtatPince, T: number): void {
   const l = RAIL - 0.12 - e.y, c: V3 = [e.x + Math.sin(e.bal) * l + tx, e.y, e.z + tz];
   const a: V3 = [e.x, RAIL - 0.12, e.z], m: V3 = [(a[0] + c[0]) / 2 + tx * 1.6, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2 + tz * 2];
   for (const [p, q] of [[a, m], [m, [c[0], c[1] + 0.2, c[2]] as V3]] as Array<[V3, V3]>) { tube(L, p, q, 0.055, "#E8ECF4", "metal"); }
-  const M = tr(null, c, [tz * 3, 0.4 + 0.1 * Math.sin(T * 2), -e.bal + tx * 2]);
+  const M = tr(null, c, [tz * 3, rot + 0.1 * Math.sin(T * 2), -e.bal + tx * 2]);
   cy(L, [0, 0.16, 0], [0.2, 0.12, 0.2], "#8A8E9A", "metal", undefined, M, undefined, false);
   cy(L, [0, 0.03, 0], [0.42, 0.2, 0.42], "#E2E6EE", "metal", undefined, M, undefined, false);
   cy(L, [0, 0.05, 0], [0.45, 0.06, 0.45], RO, "lum", undefined, M, 1.8, false);

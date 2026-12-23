@@ -160,12 +160,12 @@ function arrosoirM(d: Donnees, T: number, bouche: V3): M4 {
 }
 function s5(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, pq = dit(d, T, 4, 3, 4), py = dit(d, T, 4, 0, 2) || dit(d, T, 4, 5, 8), plein = k01(T, e.verse + 0.1, e.jet - 0.1) * (1 - k01(T, e.jet + 0.02, e.jet + 0.5)), jet = fen(T, e.jet - 0.02, e.jet + 0.03, e.jet + 0.45, e.jet + 0.6), avale = k01(T, e.verse - 0.35, e.verse - 0.15) * (1 - k01(T, e.jet - 0.4, e.jet - 0.25));
-  const ryY = cap(YANIS5, K), po = arbre(T, 3); po.bg = [0.35, 0.72, -0.15];
+  const ryY = cap(YANIS5, K) + 0.5, po = arbre(T, 3); po.bg = [0.35, 0.72, -0.15];
   po.tete = [0.42 - 0.2 * plein, -0.16 * avale + 0.05 * plein, mel(0.1, 0, avale)]; if (p === "s5p1") po.tete = regarde(K, 0, ECH_K, teteDe(YANIS5, ECH.yanis), 0.8);
   const fk = jet > 0.3 ? F("plisse", "colere", "o", [0.2, 0]) : plein > 0.45 ? F("grand", "plat", "pince", [-0.2, 0]) : avale > 0.4 ? F("grand", "inquiet", "rire") : F(pq ? "plisse" : "normal", pq ? "haut" : "plat", pq ? "doux" : "pince");
   const ke = kenza(c, K, 0, po, fk, { joues: Math.max(0.001, plein), etoile: { pen: 0.1 } }, avale > 0.4 && plein < 0.45 ? 2 : pq, {}, true), bo = pt(ke.sq.tete, [0, 0.2, 0.44]);
   const M = arrosoirM(d, T, p === "s5p1" && T < e.verse - 0.6 ? pt(squelette(K, 0, { ...arbre(0, 3), tete: [0.4, 0, 0] }, ECH_K).tete, [0, 0.2, 0.44]) : bo);
-  let py0: Pose = { ...debout(T, 8), torse: 0.12, tete: regarde(YANIS5, ryY, ECH.yanis, bo, 1) };
+  let py0: Pose = { ...debout(T, 8), torse: 0.12, tete: regarde(YANIS5, ryY, ECH.yanis, bo, 0.45) };
   py0 = saisir(YANIS5, ryY, ECH.yanis, plante(YANIS5, ryY, ECH.yanis, py0), { d: pt(M, [-0.18, 0.2, -0.36]), g: pt(M, [0.28, -0.16, -0.1]) }, 1);
   const A = [ke, gens("yanis", YANIS5, ryY, py0, jet > 0.2 ? F("ferme", "haut", "force") : F("normal", "doux", "sourire", [-0.2, 0]), { ouv: py, plus: (L) => { arrosoir(L, M); } }, T)];
   A.push(gens("mamie", [-2.6, 0, -2.6], 0.6, pos("mamie", [-2.6, 0, -2.6], 0.6, { ...debout(T, 6), bg: G.croise(), bd: [-1.7, -0.3, -1.9], tete: [0.1, -0.1, 0.06] }), F("joie", "doux", "sourire"), { figurant: true, plus: (L, sq) => { const q = paume(sq, "d"); cy(L, [0, 0.02, 0.1], [0.2, 0.18, 0.2], "#FFFFFF", "lisse", undefined, tr(null, pt(q, [0, 0, 0])), undefined, false); } }, T));
@@ -217,7 +217,7 @@ function s7(c: Ctx): ActeurM[] {
   if (p === "s7p1") {
     const ry = cap(TONTON7, K), vise = 1 - k01(T, e.scie - 0.5, e.scie - 0.2), so = k01(T, e.scie - 0.12, e.scie + 0.16), pen = 0.2 * Math.sin((T - e.c("s7p1")) * 2.6) * vise;
     let q: Pose = { ...debout(T, 5), torse: -0.1 * vise, roulis: pen * 0.5, tete: [pen * 0.4, 0.05, pen], bg: G.hanche() };
-    q.bd = mixM(mixM(G.hanche(), [-1.5, 0.12, -0.12], k01(T, e.c("s7p1") - 0.1, e.c("s7p1") + 0.25) * vise), [-2.15, 0.35, -0.75], so);
+    q.bd = mixM(mixM(G.hanche(), [-1.5, 0.12, -0.12], k01(T, e.c("s7p1") - 0.1, e.c("s7p1") + 0.25) * vise), [-0.95, 0.14, -1.15], so);
     A.push(gens("tonton", TONTON7, ry, pos("tonton", TONTON7, ry, q), F(so > 0.5 ? "joie" : "normal", so > 0.5 ? "haut" : "plat", pt0 ? "sourire" : so > 0.5 ? "sourire" : "pince", [0, 0]), { ouv: pt0, plus: (L, sq) => {
       if (vise > 0.5) { bx(L, [-0.154, 0.43, 0.409], [0.24, 0.27, 0.02], TONTON.peau, "peau", undefined, sq.tete, undefined, false); bx(L, [-0.154, 0.4, 0.422], [0.2, 0.03, 0.012], "#2A1E22", "mat", [0, 0, 0.1], sq.tete, undefined, false); bx(L, [0.02, -0.6, 0.02], [0.11, 0.24, 0.12], TONTON.peau, "peau", undefined, sq.coudeD, undefined, false); }
       if (so > 0.02) { const q0 = pt(sq.coudeD, [0, -0.52, 0.02]); scie(L, tr(null, q0, [0, ry + PI, 0.5 - 0.6 * so], 0.95), 1.45, fen(T, e.scie + 0.22, e.scie + 0.34, e.scie + 0.4, e.scie + 0.62)); }
@@ -230,11 +230,11 @@ function s7(c: Ctx): ActeurM[] {
   // elle bondit : les deux pieds sur le rebord du pot
   const k = k01(T, e.bondit, e.bondit + 0.26), air = Math.sin(PI * borne((T - e.bondit) / 0.3)), trem = k * 0.025 * h(43), q0: V3 = [0, mel(ENFOUI, 0.93, k) + 0.55 * air, K[2]];
   let po = arbre(T, 6);
-  po = { ...po, y: -0.3 * k, torse: 0.16 * k + trem, bg: mixM(po.bg, [-0.35, 2.4 + 0.1 * h(29), -0.4], k), bd: mixM(po.bd, [-0.35, 1.85 + 0.1 * h(31), -0.5], k), tete: mixT([0, 0, 0], regarde(K, 0, ECH_K, [1.5, 1.4, 0], 1), Math.max(0.5, k)) };
+  po = { ...po, y: -0.12 * k, torse: 0.1 * k + trem, bg: mixM(po.bg, [-0.35, 2.4 + 0.1 * h(29), -0.4], k), bd: mixM(po.bd, [-0.35, 1.85 + 0.1 * h(31), -0.5], k), tete: mixT([0, 0, 0], regarde(K, 0, ECH_K, [2.0, 2.2, 1.7], 0.75), Math.max(0.5, k)) };
   const cible = (s: number): V3 => m3([K[0] + s * 0.22, ENFOUI, K[2]], [s * 0.66, 0.93 + 0.5 * air, K[2] + 0.1], k), sq = squelette(q0, 0, po, ECH_K);
   po = { ...po, jg: jambeVers(sq, "g", cible(1)), jd: jambeVers(sq, "d", cible(-1)) };
   A.push(kenza(c, q0, 0, po, k > 0.3 ? F("grand", "colere", pk ? "rire" : "force", [0.5, 0.4], ["sueur"]) : F("grand", "haut", "o", [0.4, 0.6]), { agite: 1, etoile: { pen: 0.22 * h(17) * k } }, pk, {}, true));
-  const ry = cap(TONTON7B, [0, 0, -0.2]), sc = 0.12 * Math.sin((T - e.c("s7p2")) * 17) * (1 - k01(T, e.bondit - 0.05, e.bondit + 0.05)), main: V3 = [TONTON7B[0] - 0.72 + sc, 1.12, TONTON7B[2] + 0.12], fige = k01(T, e.bondit, e.bondit + 0.12);
+  const ry = cap(TONTON7B, [0, 0, -0.2]) + 0.5, sc = 0.12 * Math.sin((T - e.c("s7p2")) * 17) * (1 - k01(T, e.bondit - 0.05, e.bondit + 0.05)), main: V3 = [TONTON7B[0] - 0.72 + sc, 1.14, TONTON7B[2] + 0.4], fige = k01(T, e.bondit, e.bondit + 0.12);
   let q: Pose = flechit(TONTON7B, ry, ECH.tonton, { ...debout(T, 5), torse: 0.42 - 0.12 * fige, bg: [-0.5, 0.35, -1.0] }, 0.2); q.tete = regarde(TONTON7B, ry, ECH.tonton, m3([0, 1.0, -0.4], [0, 2.9, -0.4], fige), 0.9);
   q = saisir(TONTON7B, ry, ECH.tonton, q, { d: main }, 1);
   A.push(gens("tonton", TONTON7B, ry, q, fige > 0.5 ? F("grand", "haut", "o") : F("plisse", "plat", "langue"), { plus: (L, s) => { const m = pt(s.coudeD, [0, -0.52, 0.02]); scie(L, tr(null, m, [0.0, 0.25, PI / 2 + 0.04], 0.95), 1.45, 0); } }, T));
@@ -250,7 +250,7 @@ function s8(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, A: ActeurM[] = [], pa = dit(d, T, 7, 0, 21), h = (f: number, g = 0) => Math.sin(T * f + g), boum = T >= e.boum, apres = T >= e.finBoum;
   const g8 = p === "s8p3" ? k01(T, e.c("s8p3") + 0.35, e.c("s8p3") + 1.3) : p === "s8p4" || p === "s8p5" ? 1 : 0, ins = p === "s8p5" ? k01(T, e.inspire + 0.05, e.silence) : p === "s8p4" ? 0.15 : 0, u = T - e.boum;
   let po = arbre(T, 7), f: Face; const k: KOpt = { nez: 0.001 + g8, etoile: false, chat: { v: { ...CHAT8, tete: [0.12 * h(0.9), 0, 0.06], q: T * 2 } }, queue: p === "s8p1" || p === "s8p2" ? 0.35 + 0.25 * h(1.3) : 1 };
-  if (p === "s8p2") { po.tete = [0.1 * h(1.1), -0.05, 0.08]; f = F("joie", "doux", "sourire"); }
+  if (p === "s8p2") { po.bg = [-0.14, 0.5, -0.34]; po.tete = [0.1 * h(1.1), -0.05, 0.08]; f = F("joie", "doux", "sourire"); }
   else if (p === "s8p3") { po.tete = [0.03 * h(7) * g8, -0.05 * g8, 0.05 * h(5) * g8]; f = F(g8 < 0.35 ? "normal" : h(9) > 0.2 ? "plisse" : "grand", g8 < 0.3 ? "doux" : h(8) > 0 ? "inquiet" : "colere", pa ? "doux" : g8 > 0.4 ? "force" : "sourire", [0, 0.9]); }
   else if (p === "s8p5" && !boum) {
     const tr0 = ins * 0.018 * h(47) * k01(T, e.silence - 0.6, e.silence);

@@ -52,13 +52,13 @@ export const PLANS_PINCES: PlanGen[] = [
   // 10 — les autres soirs : la pince, le même éléphant
   P("meme", "Toujours le même", 4, 8, (c) => v([mel(0.62, 0.55, c.p), mel(2.1, 2.2, c.p), mel(-1.75, -1.5, lisse(c.p))], [0.66, 2.2, 1.2], 50, BLEU, { sy: 0.4, flou: 0.0035, focus: 2.6 })),
   // 11 — très gros plan : quarante-deux pièces, une par une
-  P("tirelire", "Quarante-deux pièces", 5, 0, (c) => v([mel(0.42, 0.5, c.p), mel(1.95, 1.85, c.p), mel(2.62, 2.45, lisse(c.p))], [FENTE[0] - 0.22, FENTE[1] + 0.02, FENTE[2] + 0.1], 44, NEON, { gros: true, sy: 0.42, flou: 0.006 })),
+  P("tirelire", "Quarante-deux pièces", 5, 0, (c) => v([mel(2.2, 2.05, c.p), mel(1.92, 1.82, c.p), mel(2.85, 2.7, lisse(c.p))], [FENTE[0] - 0.12, FENTE[1] + 0.04, FENTE[2] + 0.12], 44, NEON, { gros: true, sy: 0.4, flou: 0.0055 })),
   // 12 — et moi, j'avais rien vu
   P("rienVu", "Lenny n'a rien vu", 5, 5, (c) => v([mel(-2.95, -2.75, lisse(c.p)), 1.78, mel(8.4, 8.1, c.p)], [-1.72, 1.74, 5.65], 47, BLEU, { sx: 0.33, sy: 0.4, flou: mel(0.0025, 0.004, c.p) })),
   // 13 — gros plan : une pièce, une seule
   P("piece", "Une seule pièce", 6, 0, (c) => { const k = lisse((c.T - E(D(c)).seule + 0.1) / 0.35), pos: V3 = [mel(0.72, 0.62, c.p), 2.0, mel(5.75, 5.5, lisse(c.p))]; return v(pos, [0.38, mel(1.88, 1.98, k), 3.6], 42, NUIT, { gros: true, sy: 0.42, flou: 0.006, focus: mel(dist(pos, [0.34, 1.62, 4.1]), dist(pos, [0.38, 2.05, 3.55]), k) }); }),
   // 14 — il joue
-  P("joue", "Alors j'ai joué", 6, 7, (c) => v([mel(3.3, 3.05, lisse(c.p)), 2.05, mel(-0.35, 0.0, c.p)], [1.02, 2.05, 2.6], 42, NEON, { sy: 0.4, sx: 0.56, flou: 0.0035 })),
+  P("joue", "Alors j'ai joué", 6, 7, (c) => v([mel(3.5, 3.3, lisse(c.p)), 2.05, mel(0.45, 0.65, c.p)], [1.02, 2.02, 2.5], 45, NEON, { sy: 0.4, sx: 0.42, flou: 0.0035 })),
   // 15 — elle descend sur lui
   P("descend", "La pince descend", 7, 0, (c) => v([mel(0.98, 0.86, c.p), mel(3.95, 3.75, lisse(c.p)), 1.22], [0.05, mel(2.9, 2.75, c.p), 0.1], 60, NEON, { sy: 0.42, flou: 0.003 })),
   // 16 — elle le chope
@@ -82,7 +82,7 @@ export const PLANS_PINCES: PlanGen[] = [
   // 21 — très gros plan : une seule oreille
   P("oreille", "Une seule oreille", 9, 15, (c) => { const g = gastonTendu(D(c), c.T), k = lisse(c.p * 1.1); return v([mel(0.62, -0.42, k), 1.86, 4.98], [mel(0.16, 0.0, k), g.p[1] + 0.6, 3.5], 36, DOUX, { gros: true, sy: 0.43, flou: 0.008 }); }),
   // 22 — gros plan : le visage de Lenny s'effondre
-  P("gaston", "C'était Gaston", 9, 18, (c) => v([mel(0.1, 0.18, c.p), 2.02, mel(3.0, 3.3, lisse(c.p))], [0.3, 2.1, 5.05], 39, DOUX, { gros: true, sy: 0.42 })),
+  P("gaston", "C'était Gaston", 9, 18, (c) => v([mel(0.1, 0.18, c.p), 2.02, mel(3.0, 3.3, lisse(c.p))], [0.3, 2.1, 5.05], 39, DOUX, { gros: true, sy: 0.365 })),
   // 23 — l'été d'avant : la brocante
   P("vendu", "Je l'avais vendu", 10, 0, (c) => { const k = lisse(c.p * 1.1); return v([mel(0.55, 0.3, k), mel(2.25, 2.05, k), mel(5.0, 3.75, k)], [mel(0.42, 0.12, k), mel(1.85, 1.72, k), -0.5], 54, ETE, { sy: 0.4, flou: 0.0028 }); }),
   // 24 — très gros plan : deux euros ; puis Lenny, fier

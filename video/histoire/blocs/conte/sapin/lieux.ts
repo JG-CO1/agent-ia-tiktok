@@ -163,7 +163,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const N = ECLAIRAGES.interieurNuit, minuit = p === "s8p1" || p === "s8p2" || p === "s8p3" || p === "s8p4" || p === "s8p5", tard = p === "s10p1" || p === "s10p2";
   const chaud = { p: [FOYER[0], 1.0, FOYER[2] + 1.0] as V3, c: "#FF8A3A", i: 15 * feu, dd: 9 }, table1 = { p: [LUSTRE[0], LUSTRE[1] - 0.45, LUSTRE[2]] as V3, c: "#FFCB80", i: tard ? 4 : 13, dd: 9 }, coin = { p: [-5.0, 2.6, -1.3] as V3, c: "#FFC880", i: tard ? 3 : 9, dd: 8 };
   if (tard) return { ...N, hemi: ["#A8B0E0", "#7A5A6A", 0.62], soleil: { dir: [0.5, 0.85, 0.35], c: "#A8B8F0", i: 0.95, ombre: 0.55 }, appoint: ["#FFDDBE", 0.26], lampes: [chaud, table1, coin] };
-  if (minuit) return { ...N, hemi: ["#C8A8D0", "#8A4A5A", 0.66], soleil: { dir: [0.35, 0.9, 0.55], c: "#FFC890", i: 0.95, ombre: 0.6 }, appoint: ["#FFE0BC", 0.24], lampes: [chaud, table1, coin, ...(p === "s8p5" && T > e.boum ? [{ p: [0, 2.4, 1.4] as V3, c: "#FFF2C8", i: 26 * Math.exp(-(T - e.boum) / 0.5), dd: 14 }] : [])] };
-  return { ...N, envI: 0.3, hemi: ["#FFE2CC", "#C06A62", 0.86], soleil: { dir: [0.4, 0.92, 0.6], c: "#FFDDB0", i: 1.45, ombre: 0.55 }, appoint: ["#FFECD6", 0.24], lampes: [chaud, table1, coin] };
+  if (minuit) return { ...N, hemi: ["#C8A8D0", "#8A4A5A", 0.66], soleil: { dir: [0.35, 0.9, 0.55], c: "#FFC890", i: 0.95, ombre: 0.6 }, appoint: ["#FFE0BC", 0.24], lampes: [chaud, table1, coin, ...(p === "s8p2" ? [{ p: [0.3, 3.1, 0.7] as V3, c: "#FFD9A0", i: 11, dd: 8 }] : []), ...(p === "s8p5" && T > e.boum ? [{ p: [0, 2.4, 1.4] as V3, c: "#FFF2C8", i: 26 * Math.exp(-(T - e.boum) / 0.5), dd: 14 }] : [])] };
+  return { ...N, envI: 0.3, hemi: ["#FFE2CC", "#C06A62", 0.86], soleil: { dir: [0.4, 0.92, 0.6], c: "#FFDDB0", i: 1.45, ombre: 0.55 }, appoint: ["#FFECD6", 0.24], lampes: [chaud, table1, coin, ...(p === "s7p1" ? [{ p: [-0.3, 3.2, 0.3] as V3, c: "#FFE0B8", i: 8, dd: 7 }] : [])] };
 }
 export type { M4 };

@@ -11,7 +11,7 @@ export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
 [ -s "$RENDER_PAQUET/index.html" ] || rm -rf "$RENDER_PAQUET"
 for passe in 1 2 3; do # une tranche qui échoue (page fermée, délai) est refaite
   (cd "$D/code" && npx tsx scripts/longue/rendre.ts "$ID" --tranches "${TRANCHE:-450}")
-  xargs -r -P "${RENDER_PARALLELE:-3}" -a "$SEG/tr/manquantes.txt" -I{} sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$2" --plage "$3"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$D/code" "$ID" {} && break
+  xargs -r -P "${RENDER_PARALLELE:-4}" -a "$SEG/tr/manquantes.txt" -I{} sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$2" --plage "$3"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$D/code" "$ID" {} && break
   [ $passe -lt 3 ] || { echo "ÉCHEC : des tranches de $ID manquent"; exit 1; }
 done
 exec 9>&-

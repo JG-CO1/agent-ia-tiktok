@@ -82,8 +82,9 @@ const allonge = (p: V3, e: number, rx = -PI / 2 + 0.16): M4 => tr(null, p, [rx, 
 export function mobile(d: Donnees, T: number): ListeO {
   const L = liste(), pl = H.seg(d, T);
   if (pl === "meme" || pl === "tirelire" || pl === "rienVu") {
-    bx(L, [CAISSE.x, CAISSE.h / 2, 2.38], [0.8, CAISSE.h, 0.62], "#A8743E", "bois", [0, 0.04, 0], null, undefined, "caisse");
-    for (const y of [0.13, 0.39]) bx(L, [CAISSE.x, y, 2.7], [0.82, 0.05, 0.03], "#7A5228", "bois", [0, 0.04, 0], null, undefined, false);
+    const cx = pl === "tirelire" ? 0.72 : CAISSE.x;
+    bx(L, [cx, CAISSE.h / 2, 2.38], [0.8, CAISSE.h, 0.62], "#A8743E", "bois", [0, 0.04, 0], null, undefined, "caisse");
+    for (const y of [0.13, 0.39]) bx(L, [cx, y, 2.7], [0.82, 0.05, 0.03], "#7A5228", "bois", [0, 0.04, 0], null, undefined, false);
   }
   return L;
 }
@@ -190,9 +191,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (pl === "tirelire") {
     const m = mainPiece(d, T);
     if (m.tient) piece(L, [m.p[0], m.p[1] + 0.03, m.p[2] - 0.12], [0, PI / 2 - 0.55, 0], 1, 0.19);
-    for (let i = 0; i < 7 - 2 * e.pieces.filter((x) => T > x - 0.3).length; i++) piece(L, [0.92 + 0.09 * (i % 3), 1.175 + 0.018 * Math.floor(i / 3), 1.93 + 0.06 * (i % 2)], [-PI / 2, i, 0], 1, 0.15);
+    for (let i = 0; i < 7 - 2 * e.pieces.filter((x) => T > x - 0.3).length; i++) piece(L, [1.16 + 0.1 * (i % 3), 1.175 + 0.018 * Math.floor(i / 3), 1.93 + 0.06 * (i % 2)], [-PI / 2, i, 0], 1, 0.15);
     // tirelire cochon vidée, posée sur le pupitre
-    const M = tr(null, [0.72, 1.17, 1.74], [0, 0.75, 0], 0.62);
+    const M = tr(null, [1.54, 1.165, 1.84], [0, 0.35, 0], 0.5);
     so(L, [0, 0.24, 0], [0.5, 0.42, 0.62], "#F29AB4", "lisse", undefined, M); so(L, [0, 0.27, 0.32], [0.2, 0.17, 0.12], "#E8809E", "lisse", undefined, M);
     for (const x of [-1, 1]) { so(L, [x * 0.05, 0.27, 0.385], [0.04, 0.06, 0.02], "#A84A68", "lisse", undefined, M); so(L, [x * 0.11, 0.35, 0.27], [0.05, 0.06, 0.04], "#1C1418", "lisse", undefined, M); bx(L, [x * 0.16, 0.45, 0.16], [0.13, 0.13, 0.05], "#E8809E", "lisse", [0.2, 0, x * 0.4 + PI / 4], M, undefined, false); for (const z of [-0.17, 0.17]) bx(L, [x * 0.15, 0.05, z], [0.11, 0.12, 0.11], "#E8809E", "lisse", undefined, M, undefined, false); }
     bx(L, [0, 0.455, -0.02], [0.03, 0.02, 0.2], "#6A2A40", "mat", undefined, M, undefined, false);

@@ -198,9 +198,9 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "meme": case "tirelire": case "rienVu": {
       // les autres soirs : Malo sur sa caisse, seul devant la machine ; Lenny sur le banc, dos à lui
-      const pm: V3 = [CAISSE.x, CAISSE.h, 2.31], [p, ps] = surBanc(T), rate = pl === "meme" ? k01(T, e.lacheG, e.lacheG + 0.25) : 0;
+      const pm: V3 = [pl === "tirelire" ? 0.72 : CAISSE.x, CAISSE.h, 2.31], [p, ps] = surBanc(T), rate = pl === "meme" ? k01(T, e.lacheG, e.lacheG + 0.25) : 0;
       const jx = JOY[0] + 0.05 * Math.sin(T * 4), base = plante(pm, PI, EM, { torse: pl === "tirelire" ? 0.3 : 0.16, tete: pl === "meme" ? [mel(0.25, 0.1, rate), mel(-0.22, 0.12, rate), 0.04 * Math.sin(T * 2)] : [0, 0.1, 0], bg: [-1.2, 0.05, -0.4], bd: [-1.2, 0.05, -0.4], jg: [0], jd: [0] });
-      let po = saisir(pm, PI, EM, base, { g: pl === "tirelire" ? [0.98, 1.36, 1.86] : [jx, 1.5, JOY[2] + 0.06] });
+      let po = saisir(pm, PI, EM, base, { g: pl === "tirelire" ? [0.5, 1.3, 2.0] : [jx, 1.5, JOY[2] + 0.06] });
       if (pl === "tirelire") { const m = mainPiece(d, T); po = saisir(pm, PI, EM, po, { d: m.p }); }
       else po = saisir(pm, PI, EM, po, { d: [1.46, 1.36, 1.98] });
       const r = [malo(pm, PI, po, rate > 0.4 ? F("grand", "triste", "triste", [0.2, 0.5]) : F("grand", "haut", "langue", [0.3, -0.3]), T, { non: true, etat: { saisit: ["pupitre"] } })];
@@ -300,7 +300,7 @@ export function piece(L: ListeO, p: V3, r: V3, n: number, e: number): void {
 }
 /** La main de Malo qui va du petit tas à la fente, trois fois. */
 export function mainPiece(d: Donnees, T: number): { p: V3; tient: number } {
-  const e = E(d), tas: V3 = [1.0, 1.36, 2.0], f: V3 = [FENTE[0], FENTE[1] + 0.02, FENTE[2] + 0.2];
+  const e = E(d), tas: V3 = [1.2, 1.34, 2.02], f: V3 = [FENTE[0], FENTE[1] + 0.02, FENTE[2] + 0.2];
   let k = 0, tient = 0;
   for (const x of e.pieces) { const a = fen(T, x - 0.3, x - 0.06, x + 0.06, x + 0.26); if (a > k) k = a; if (T > x - 0.3 && T < x) tient = 1; }
   return { p: [mel(tas[0], f[0], k), mel(tas[1], f[1], k) + 0.1 * Math.sin(PI * k), mel(tas[2], f[2], k)], tient };
@@ -324,7 +324,7 @@ function jeu(d: Donnees, T: number): ActeurM[] {
   }
   // --- le forain
   if (pl !== "descend") {
-    const q0: V3 = pl === "joue" ? [0.72, 0, 4.95] : [2.75, 0, 3.4], r0 = pl === "joue" ? 2.9 : -2.45;
+    const q0: V3 = pl === "joue" ? [0.0, 0, 4.5] : [2.75, 0, 3.4], r0 = pl === "joue" ? 2.9 : -2.45;
     if (pl !== "boum" || T < e.boum - 0.35) r.push(forain(q0, r0, deb(q0, r0, EF, T, 2, { tete: [0, -0.18 * tendu, 0], bg: mixM([-0.2, 0.1, -0.5], [-0.9, 0.2, -1.6], tendu), bd: mixM([-0.2, 0.1, -0.5], [-0.9, 0.2, -1.6], tendu) }), F(tendu > 0.3 ? "grand" : "normal", tendu > 0.3 ? "inquiet" : "doux", tendu > 0.3 ? "o" : "ferme", [0, -0.3]), T));
     else {
       const k = k01(T, e.boum - 0.35, e.boum), w = 1 - (1 - vol) ** 1.5, bras = k01(T, e.boum - 0.15, e.boum + 0.12), p: V3 = [mel(mel(q0[0], 2.62, k), 1.5, w), 0.32 * Math.sin(PI * borne(vol * 0.95)) * (s > 0 ? 1 : 0), mel(mel(q0[2], 3.3, k), 4.0, w)];

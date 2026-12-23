@@ -108,7 +108,7 @@ export function pinceA(d: Donnees, T: number): EtatPince {
       return { x: MALO_C[0], z: MALO_C[2], y, ouv: 0.95 * (1 - k01(T, e.chope - 0.06, e.chope + 0.08)), bal: 0.04 * Math.sin(T * 3.7) * (1 - k) + 0.02 * Math.sin(T * 6) * k01(T, e.monte, e.monte + 0.5), tremble: k01(T, e.c("allez"), e.boum) };
     }
     // elle s'est arrêtée juste au-dessus de sa capuche
-    case "vitre": case "pleurePas": case "chut": return { x: 0.1, z: 0.55, y: 3.74 - 0.03 * Math.sin(T * 1.7), ouv: 0.85, bal: 0.05 * Math.sin(T * 2.2), tremble: 0 };
+    case "chut": return { x: 0.08, z: 0.6, y: 3.9 - 0.03 * Math.sin(T * 1.7), ouv: 0.85, bal: 0.05 * Math.sin(T * 2.2), tremble: 0 };
     default: return { x: -0.5, z: -0.35, y: 3.75, ouv: 0.7, bal: 0.025 * Math.sin(T * 2.2), tremble: 0 };
   }
 }

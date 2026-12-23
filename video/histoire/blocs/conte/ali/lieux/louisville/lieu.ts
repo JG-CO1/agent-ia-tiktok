@@ -21,6 +21,8 @@ import { PI, bouquet, bx, cy, k01, pq0, pt, sp, tr, tube, voiture, type ListeO, 
 import { texBuee, texOmbre, texPoing } from "./toile";
 import { chaine, poseVelo, velo } from "./velo";
 
+/** Nuage de rêve de la classe (plan LOU-29). */
+const REVE_X = 3.95;
 type Vue = { pos: V3; look: V3; fov: number };
 // ------------------------------------------------------------------ Quel décor
 export function ou(d: Donnees, T: number): string {
@@ -151,7 +153,10 @@ function effets(d: Donnees, T: number, cam0: { pos: V3; look: V3; fov: number },
       if (T > g) { eclats(L, T, g, [-1.3, 4.6, -0.4], { n: 150, v: 5, dir: [0.1, 0.7, 0.35], c: FETE, k: "papier", e: 0.17, sol: GALA.h, temps: 0.42 }); }
       break;
     }
-    case "classe": { poussiere(L, T, { c: [2.6, 2.4, 0.8], s: [6, 3.4, 6] }, 80, "#FFF0C8", 1.15); for (const z of [-0.8, 4.2]) rai(L, [5.7, 3.8, z], [1.6, 0.2, z - 0.6], 1.6, cam.pos, 0.22); break; }
+    case "classe": { poussiere(L, T, { c: [2.6, 2.4, 0.8], s: [6, 3.4, 6] }, 80, "#FFF0C8", 1.15); for (const z of [-0.8, 4.2]) rai(L, [5.7, 3.8, z], [1.6, 0.2, z - 0.6], 1.6, cam.pos, 0.22);
+      const k = k01(T, cut(d, 1, 182) - 0.02, cut(d, 1, 182) + 0.22), y = 3.5 + 0.05 * Math.sin(T * 3); // le nuage de rêve, derrière lui : une paire de gants
+      if (k > 0.02) { for (const [x, dy, e] of [[-0.75, -0.05, 0.8], [-0.3, 0.3, 1.0], [0.3, 0.32, 1.05], [0.8, 0.0, 0.85], [0.35, -0.35, 0.8], [-0.3, -0.35, 0.8], [0, 0, 1.2]]) sp(L, [REVE_X + x * k, y + dy * k, 2.7], [e * k, e * 0.86 * k, 0.6 * k], "#FFFFFF", "lum", undefined, null, 1.0); for (const [x, dy, e] of [[-0.25, -0.95, 0.26], [-0.4, -1.25, 0.16]]) sp(L, [REVE_X + x, y + dy, 2.3], [e * k, e * k, e * k], "#FFFFFF", "lum", undefined, null, 1.0); gantsPendus(L, [REVE_X, y + 0.62, 2.28], 0.12 * Math.sin(T * 5), "#D8222C", 0.95 * k); }
+      break; }
     case "couloir": {
       const z = zCouloir(d, T), k = finCouloir(d, T); poussiere(L, T, { c: [0, 2.4, k > 0 ? -20 : z + 1], s: [5, 4, 14] }, 70, k > 0.1 ? "#FFE0A0" : "#FFF0D0", k > 0.1 ? 1.7 : 1.0);
       if (k > 0.02) { halo(L, [0, 2.3, COULOIR.z0 - 0.5], [10, 9], 0.75 * k, cam); halo(L, [0, 2.2, COULOIR.z0 + 2], [5, 6], 0.5 * k, cam); for (const x of [-1.1, 0, 1.1]) rai(L, [x, 3.6, COULOIR.z0], [x * 1.6, 0.05, COULOIR.z0 + 9], 1.8, cam.pos, 0.35 * k); for (let i = 0; i < 9; i++) bx(L, [0, 0.012 + i * 0.0005, COULOIR.z0 + 1 + i * 1.6], [3.4 + 0.1 * i, 0.004, 1.6], "#FFD890", "lum", undefined, null, 1.1 * k * (1 - i / 9), false); }
@@ -236,7 +241,7 @@ function lumiere(d: Donnees, T: number, o: string): Eclairage {
       if (P === "salle-fin" || P === "question") { const k = P === "question" ? reveFin(d, T) : 0; return { ...E.interieur, ciel: { ...E.interieur.ciel, zen: "#7AA0D0", hor: "#FFE8C0" }, envI: 0.34, hemi: ["#FFE8C8", "#8A6A50", 0.62], soleil: { dir: [-0.66, 0.66, 0.36], c: "#FFD898", i: 2.4, ombre: 0.74, zone: 13 }, appoint: ["#FFEAD0", 0.17], lampes: [{ p: [6.9, 2.6, 2.6], c: "#FFDC9A", i: 18, dd: 9 }, { p: [1.6, 4.4, 4.6], c: "#FFE2B8", i: 13, dd: 10 }, { p: [-3.8, 3.2, -3.4], c: "#FFC870", i: 6 + 12 * k, dd: 9 }, { p: [-4.4, 3.8, 2.2], c: "#FFDDA0", i: 11, dd: 8 }, { p: [-3.8, 6.2, -6.4], c: "#FFE8C0", i: 26 * k, dd: 14 }, { p: [-6.4, 4.4, -10.4], c: "#FFB850", i: 30 * k, dd: 12 }] }; }
       const r = P === "gants" ? reve(d, T) : 0; return { ...E.interieur, envI: 0.32, hemi: ["#FFEAD0", "#7A5E48", mel(0.62, 0.3, r)], soleil: { dir: [-0.66, 0.68, 0.32], c: "#FFE2AE", i: mel(2.2, 0.7, r), ombre: 0.74, zone: 13 }, appoint: ["#FFEBD6", mel(0.17, 0.08, r)], lampes: [{ p: [1.4, 4.5, 3.4], c: "#FFE0B0", i: mel(14, 3, r), dd: 11 }, { p: [3.4, 4.2, -1.0], c: "#FFDCA8", i: mel(10, 2, r), dd: 9 }, { p: [-3.8, 3.0, -3.6], c: "#FFD080", i: 5 + 12 * r, dd: 8 }, { p: [-3.8, 6.2, -6.4], c: "#FFF0D4", i: 30 * r, dd: 14 }, { p: [-6.6, 4.4, -10.4], c: "#6A9AFF", i: 40 * r, dd: 12 }] };
     }
-    case "gala": { const j = k01(T, M1(d, 175), M1(d, 175) + 0.3); return { ...E.interieurNuit, ciel: { ...E.interieurNuit.ciel, zen: "#140C10", mil: "#1E1218", hor: "#2A1A1E", nuit: 0, nuages: 0 }, envI: 0.24, hemi: ["#F0C8A0", "#4A2E2A", 0.45], soleil: { dir: [0.18, 1, 0.42], c: "#FFEACB", i: 1.75, ombre: 0.76, zone: 9 }, appoint: ["#FFE2C8", 0.12], lampes: [{ p: [0, 6.4, 0.6], c: "#FFE6BE", i: 24 + 14 * j, dd: 14 }, { p: [-7.5, 4.4, -5.5], c: "#C84A4A", i: 26, dd: 13 }, { p: [7.5, 4.4, -5.5], c: "#5A7AD8", i: 26, dd: 13 }, { p: [0, 3.4, 7.8], c: "#FFD8A8", i: 13, dd: 8 }, { p: [0, 6.8, -7.6], c: "#FFD8A0", i: 22, dd: 8 }] }; }
+    case "gala": { const j = k01(T, M1(d, 175), M1(d, 175) + 0.3); return { ...E.interieurNuit, ciel: { ...E.interieurNuit.ciel, zen: "#140C10", mil: "#1E1218", hor: "#2A1A1E", nuit: 0, nuages: 0 }, envI: 0.24, hemi: ["#F0C8A0", "#4A2E2A", 0.45], soleil: { dir: [0.18, 1, 0.42], c: "#FFEACB", i: 1.75, ombre: 0.76, zone: 9 }, appoint: ["#FFE2C8", 0.12], lampes: [{ p: [0, 6.4, 0.6], c: "#FFE6BE", i: 24 + 14 * j, dd: 14 }, { p: [-7.5, 4.4, -5.5], c: "#C84A4A", i: 26, dd: 13 }, { p: [7.5, 4.4, -5.5], c: "#5A7AD8", i: 26, dd: 13 }, { p: [0, 3.4, 7.8], c: "#FFD8A8", i: 13, dd: 8 }, { p: [0, 5.4, 10.8], c: "#C85A4A", i: 34, dd: 13 }, { p: [0, 6.8, -7.6], c: "#FFD8A0", i: 22, dd: 8 }] }; }
     case "classe": return { ...E.interieur, envI: 0.36, hemi: ["#FFF2DC", "#A88A6A", 0.72], soleil: { dir: [0.78, 0.62, 0.12], c: "#FFEBC0", i: 2.5, ombre: 0.72, zone: 12 }, appoint: ["#FFF2E4", 0.2], lampes: [{ p: [-1, 4.4, 3], c: "#FFF0D8", i: 12, dd: 11 }, { p: [4.6, 3.4, 1.6], c: "#FFF0CC", i: 7, dd: 6 }] };
     case "couloir": {
       const z = T < cut(d, 1, 195) ? zCouloir(d, T) : T < cut(d, 1, 229) ? -9.5 - 2.5 * (T - cut(d, 1, 224)) : -22, k = finCouloir(d, T);

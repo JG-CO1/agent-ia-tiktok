@@ -93,14 +93,14 @@ export const CHAT4: V3 = [0.75, 0, 2.5];
 export const FAUTEUIL: V3 = [-2.75, 0, -3.1];
 /** scène 5 : Yanis sur le tabouret */
 export const H_TAB = 0.72;
-export const YANIS5: V3 = [1.5, H_TAB, 0.25];
+export const YANIS5: V3 = [1.5, H_TAB, -0.15];
 /** scène 6 */
 export const PAPA6: V3 = [-2.5, 0, -1.75];
 export const TONTON6: V3 = [2.5, 0, -1.85];
 export const YANIS6: V3 = [2.05, 0, 1.75];
 /** scène 7 */
 export const TONTON7: V3 = [0.35, 0, 2.75];
-export const TONTON7B: V3 = [2.4, 0, 0.5];
+export const TONTON7B: V3 = [2.14, 0, 0.14];
 /** scènes 8 et 9 : la famille devant le sapin */
 export const FAM8: Record<"mamie" | "yanis" | "papa" | "tata" | "tonton", V3> = { mamie: [-0.8, 0, 2.15], yanis: [0.82, 0, 2.2], papa: [-1.72, 0, 3.45], tata: [0.0, 0, 4.15], tonton: [1.76, 0, 3.45] };
 /** scènes 10 à 12 : le trottoir (la rue file vers −z) */

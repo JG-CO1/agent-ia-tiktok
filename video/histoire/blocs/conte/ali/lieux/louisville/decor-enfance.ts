@@ -90,7 +90,7 @@ function pupitre(L: ListeO, p: V3, g: number): void {
 }
 export const classe = memoLieu(() => {
   const L = liste();
-  sol(L, 0, 0.6, 12, 12, "#A8784A", "parquet");
+  sol(L, 0, 0.6, 12, 12, "#A8784A", "parquet"); for (let i = 0; i < 15; i++) bx(L, [-5.6 + i * 0.8, 5.46, 0.9], [0.78, 0.06, 11.0], i % 2 ? "#D8CCAC" : "#D0C4A2", "sans", undefined, null, undefined, false);
   mur(L, [-6, -4.6], [6, -4.6], 5.4, { c: "#E6D8B0", soubassement: { h: 1.5, c: "#7A9A8A", k: "bois" } }); mur(L, [6, 6.4], [-6, 6.4], 5.4, { c: "#E0D2AA", soubassement: { h: 1.5, c: "#7A9A8A", k: "bois" }, ouv: [{ d: 9.2, l: 1.6, h: 3.4 }] });
   mur(L, [6, -4.6], [6, 6.4], 5.4, { c: "#E6D8B0", soubassement: { h: 1.5, c: "#7A9A8A", k: "bois" }, cadre: "#FBF6EC", ouv: [{ d: 2.0, l: 3.6, h: 2.6, y: 1.55 }, { d: 7.0, l: 3.0, h: 2.6, y: 1.55 }] }); mur(L, [-6, 6.4], [-6, -4.6], 5.4, { c: "#DCCEA6", soubassement: { h: 1.5, c: "#7A9A8A", k: "bois" } });
   bx(L, [-0.2, 2.9, -4.38], [6.4, 2.75, 0.12], "#7A5230", "bois", undefined, null, undefined, "tableau"); pq(L, [-0.2, 2.9, -4.3], [6.1, 2.5], texTableau(), { rug: 0.9 }); bx(L, [-0.2, 1.5, -4.22], [6.2, 0.08, 0.26], "#8A6038", "bois", undefined, null, undefined, false); for (let i = 0; i < 4; i++) bx(L, [-2 + i * 0.4, 1.57, -4.2], [0.2, 0.05, 0.05], ["#FFFFFF", "#FFE2A0", "#FFFFFF", "#F2B8B0"][i], "mat", [0, i, 0], null, undefined, false);
@@ -137,7 +137,7 @@ export const couloir = memoLieu(() => {
 // ------------------------------------------------------------------ Le conseil de classe
 export const conseil = memoLieu(() => {
   const L = liste();
-  sol(L, 0, 0.5, 12.4, 10, "#7A5232", "parquet");
+  sol(L, 0, 0.5, 12.4, 10, "#7A5232", "parquet"); for (let i = 0; i < 16; i++) bx(L, [-6.0 + i * 0.8, 5.06, 0.6], [0.78, 0.06, 9.8], i % 2 ? "#B8A88A" : "#B0A080", "sans", undefined, null, undefined, false);
   mur(L, [-6.2, -4.2], [6.2, -4.2], 5, { c: "#C8B890", soubassement: { h: 1.6, c: "#6A4630", k: "bois" }, cadre: "#6A4630", ouv: [{ d: 9.3, l: 1.7, h: 3.5 }] }); mur(L, [-6.2, 5.4], [-6.2, -4.2], 5, { c: "#C2B28A", soubassement: { h: 1.6, c: "#6A4630", k: "bois" }, cadre: "#6A4630", ouv: [{ d: 4.2, l: 2.4, h: 2.6, y: 1.5 }] }); mur(L, [6.2, -4.2], [6.2, 5.4], 5, { c: "#C2B28A", soubassement: { h: 1.6, c: "#6A4630", k: "bois" } });
   fenetre(L, [-6.2, 2.8, 0.0], PI / 2, 2.3, 2.5, { dehors: "#F6E2B4", lum: 1.5, rideau: "#6A2E2E", c: "#6A4630" });
   // couloir vu par la porte vitrée

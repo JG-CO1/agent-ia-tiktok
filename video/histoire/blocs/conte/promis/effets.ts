@@ -32,11 +32,17 @@ function etincelles(L: ListeO, T: number, t0: number, p: V3, n: number, v = 1.6,
   for (let i = 0; i < n; i++) { const q = Math.round(t0 * 50) + i, a = alea(q * 3) * 2 * PI, b = alea(q * 5) * 2 - 1, w = v * (0.3 + 0.9 * alea(q * 7)), s = T - t0, e = 0.05 * (1 - u) * (0.5 + alea(q)); sp(L, [p[0] + Math.cos(a) * w * s, p[1] + (b + 0.3) * w * s - 1.4 * s * s, p[2] + Math.sin(a) * w * s], [e, e, e], c[i % c.length], "lum", undefined, null, 2.4); }
 }
 /** Flocons : assez gros pour se lire, jamais collés à l'objectif. */
-function flocons(L: ListeO, T: number, cam: Cam, n: number, v = 1.1): void {
+function flocons(L: ListeO, T: number, cam: Cam, n: number, v = 1.1, tetes: V3[] = [], zMax = 1e9): void {
   const m = mv(cam.pos, cam.look, 0.6), S = liste();
   neige(S, T, { c: [m[0], m[1] + 0.6, m[2] - 2], s: [11, 9, 15] }, n, v);
-  for (const b of S.b) { const e = b.m.elements; if (dist([e[12], e[13], e[14]], cam.pos) > 1.3) L.b.push(b); }
+  for (const b of S.b) { const e = b.m.elements; const q: V3 = [e[12], e[13], e[14]]; if (dist(q, cam.pos) > 1.3 && q[2] < zMax && !tetes.some((h) => devantVisage(q, h, cam.pos))) L.b.push(b); }
 }
+/** Un flocon entre l'objectif et un visage : on ne le dessine pas. */
+const devantVisage = (q: V3, h: V3, c: V3): boolean => {
+  const D = dist(h, c), u: V3 = [(h[0] - c[0]) / D, (h[1] - c[1]) / D, (h[2] - c[2]) / D], a = (q[0] - c[0]) * u[0] + (q[1] - c[1]) * u[1] + (q[2] - c[2]) * u[2];
+  if (a < 0.1 || a > D + 0.3) return false;
+  const k = D / a; return dist([c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k, c[2] + (q[2] - c[2]) * k], h) < 0.85;
+};
 /** Gerbe de neige soulevée par la glissade : jetée de part et d'autre, retombée calculée. */
 function gerbe(L: ListeO, d: Donnees, T: number, cam: V3, plan: Plan, depuis = -9): void {
   const dt = 1 / 90, k0 = Math.floor(T / dt);
@@ -160,17 +166,18 @@ function nuage(L: ListeO, cam: V3, tau: number, p: V3, g: number, k = 1): void {
 
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), C = cam.pos, sq = (id: string) => sqDe(d, T, id), lina = sq("lina");
+  const tetes = gens(d, T).filter((a) => !a.figurant).map((a) => pt((a.sq as SqP).tete, [0, 0.45, 0.4])) as V3[];
   const rue = ["jour", "gris", "or", "nuit", "fete"].includes(ou);
   if (rue) {
     const vil = (i: number) => (s === "ville" || s === "lache" ? k01(T, e.c.ville + 0.1 + 0.12 * i, e.c.ville + 0.3 + 0.12 * i) * (T > e.rupture ? 0.55 + 0.45 * Math.exp(-(T - e.rupture) * 6) : 1) : s === "mou" || s === "fini" ? 0.3 : s === "attrape" ? 0.34 : s === "renfort" ? 0.45 : ou === "fete" ? 1 : 0);
     guirlandes(L, vil, T, C); if (ou === "nuit" || ou === "fete") sapinsLumineux(L, T, (i) => Math.max(ou === "fete" ? 1 : 0.35, vil(i)));
-    flocons(L, T, cam, s === "mou" || s === "fini" ? 130 : ou === "or" ? 40 : 90, s === "mou" || s === "fini" ? 0.55 : 1.1);
+    flocons(L, T, cam, s === "mou" || s === "fini" ? 130 : ou === "or" ? 40 : 90, s === "mou" || s === "fini" ? 0.55 : 1.1, tetes);
   }
   if (ou === "nuit") lueur(L, C, 1, s === "fini" || s === "mou" ? mv([COL[0] + 3, COL[1] - 3, COL[2] + 20], [COL[0] + 7, COL[1] - 14, COL[2] + 34], k01(T, e.c.mou, e.c.rentre)) : COL, T);
   if (ou === "salon") poussiere(L, T, { c: [0, 2.6, 0.6], s: [6, 4, 6] }, 50, "#FFF0D0", 1.2);
   if (ou === "chambre") { poussiere(L, T, { c: [0, 2.2, -0.6], s: [5, 3.4, 3] }, 36, "#C8D8FF", 1.0); rai(L, [0.3, 3.4, -2.5], [0.1, 0.8, -1.2], 1.3, C, 0.12); }
-  if (ou === "entree-jour") { flocons(L, T, { ...cam, look: [0, 1.6, -7] }, 60); poussiere(L, T, { c: [0, 2.2, -0.4], s: [4, 3.4, 3] }, 40, "#FFF0D0", 1.1); }
-  if (ou === "entree-nuit") poussiere(L, T, { c: [0, 2.0, 0.4], s: [4.6, 3.6, 4] }, 34, "#C8D8FF", 0.9);
+  if (ou === "entree-jour") { flocons(L, T, { ...cam, look: [0, 1.6, -7] }, 60, 1.1, tetes, E_MUR - 0.1); poussiere(L, T, { c: [0, 2.2, -0.4], s: [4, 3.4, 3] }, 40, "#FFF0D0", 1.1); }
+  if (ou === "entree-nuit") poussiere(L, T, { c: [0, 2.0, 0.4], s: [4.6, 3.6, 4] }, 14, "#C8D8FF", 0.8);
   switch (s) {
     case "traine": case "embarquee": case "panneau": case "chaussettes": {
       if (lina) { const a = nud(lina, "d"), b = loin(a, DIR_FIL[s], 60); corde(L, tendu(a, b, T, { amp: 0.028, n: 70 }), C, { ep: 0.085, lum: 1.3, glisse: 0 }); gerbe(L, d, T, C, s, s === "panneau" ? e.c.panneau - 0.6 : -9); }
@@ -237,7 +244,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "saisons": {
       const u = saison(d, T);
       if (lina) { const P = tendu(nud(lina, "g"), COL, T, { amp: 0.012, n: 90 }); corde(L, P, C, { ep: 0.06, lum: 1.2 }); surLeFil(L, P, u.i, T); }
-      if (u.i === 0 || u.i === 3) flocons(L, T, cam, 130, 1.8);
+      if (u.i === 0 || u.i === 3) flocons(L, T, cam, 130, 1.8, tetes);
       if (u.i === 1) feuilles(L, T, { c: [-1.5, 3, LINA_Z + 1.5], s: [7, 7, 8] }, 34, ["#FFD0E0", "#FFFFFF", "#FFB8D0"], 0.8);
       if (u.i === 2) feuilles(L, T * 1.4, { c: [-1.5, 3, LINA_Z + 1.5], s: [7, 7, 8] }, 44, undefined, 1.4);
       break;
@@ -266,7 +273,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       let P = f.P;
       if (s === "renfort") P = P.filter((p) => p[2] < (T > e.vois ? 3.4 : T > e.coif ? 1.9 : 0.35)); // le bout qui dépasse des mains
       P = P.map((p, i): V3 => [p[0] + amp * Math.sin(T * 63 + p[2] * 2.1), p[1] + amp * Math.sin(T * 79 + p[2] * 1.3 + i), p[2]]);
-      corde(L, P, C, { ep: s === "ville" ? 0.085 : 0.07, lum: s === "ville" ? 2.0 : 1.7 - 0.7 * f.mou, pres: 5.5 });
+      corde(L, P, C, { ep: s === "ville" ? 0.11 : 0.07, lum: s === "ville" ? 2.0 : 1.7 - 0.7 * f.mou, pres: 5.5 });
       if (s === "ville" || (s === "lache" && T < e.rupture)) for (let z = -2; z > -120; z *= 1.32) { const u = (DEVANT[2] - z) / (DEVANT[2] - COL[2]), p = versCol(u); plaque(L, p, C, 0.6 + 0.016 * -z, 0.6 + 0.016 * -z, 0.3, { additif: true, chaud: true }); }
       if (s !== "renfort") { // la neige glisse des toits
         for (let i = 0; i < 46; i++) { const t0 = e.c.ville + 0.15 + 1.9 * alea(i * 3) + (i % 7) * 0.05, x = (i % 2 ? 1 : -1) * (FACADE - 0.35 - 0.5 * alea(i)), z = 6 - 30 * alea(i * 5), y0 = solRue(0, z) + 5.2; const a = T - t0; if (a < 0) continue; const ys = solRue(0, z); for (let j = 0; j < 5; j++) { const y = y0 - 0.2 * j - 4.6 * a * a, w = 0.25 + 0.3 * alea(i + j); if (y > ys) bx(L, [x + 0.3 * (alea(i * j) - 0.5) - Math.sign(x) * 0.5 * a, y, z + 0.5 * (j - 2)], [w, w * 0.7, w], "#EAF2FF", "neige", [i, j + a * 3, 0], null, undefined, false); } nuage(L, C, a - 1.06, [x - Math.sign(x) * 0.5, ys, z], i, 0.8); }
@@ -296,7 +303,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       }
       if (s === "retient" && T > e.ouvre - 0.1) dessinePelote(L, d, T, C);
       souslaporte(L, d, T, C);
-      if (T > e.ouvre) flocons(L, T, { ...cam, look: [0, 1.8, -5] }, 60);
+      if (T > e.ouvre) flocons(L, T, { ...cam, look: [0, 1.8, -5] }, 60, 1.1, tetes, E_MUR - 0.1);
       break;
     }
     case "pelote": case "perdu": {
@@ -309,7 +316,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     }
     case "calin": {
       const c = dessinePelote(L, d, T, C, false), p = sq("papa");
-      if (lina && p) { const a = nud(lina, "g"), k = k01(T, e.contact - 0.2, e.contact + 0.2); if (k < 0.5) corde(L, pend(a, [c[0] + R_PEL * 0.8, c[1], c[2] + 0.3], 0.4, 20), C, { ep: 0.06, lum: 1.35 }); for (let i = 0; i < 16; i++) { const u = (T - e.contact) / 1.1; if (u > 0 && u < 1) { const q = i * 0.39, r = 0.4 + 0.9 * Math.sqrt(u); bx(L, [Math.cos(q) * r, 1.6 + 0.6 * alea(i) - 1.5 * u * u, -1.0 + Math.sin(q) * r], [0.07, 0.07, 0.07], "#F4F9FF", "neige", [i, u * 5, 0], null, undefined, false); } } }
+      if (lina && p) { const a = nud(lina, "g"), k = k01(T, e.contact - 0.2, e.contact + 0.2); if (k < 0.5) corde(L, pend(a, [c[0] - R_PEL * 0.8, c[1], c[2] + 0.3], 0.4, 20), C, { ep: 0.06, lum: 1.35 }); for (let i = 0; i < 16; i++) { const u = (T - e.contact) / 1.1; if (u > 0 && u < 1) { const q = i * 0.39, r = 0.4 + 0.9 * Math.sqrt(u); bx(L, [1.1 + Math.cos(q) * r * 0.8, 1.6 + 0.6 * alea(i) - 1.5 * u * u, -1.0 + Math.sin(q) * r], [0.07, 0.07, 0.07], "#F4F9FF", "neige", [i, u * 5, 0], null, undefined, false); } } }
       { const S = liste(); neige(S, T, { c: [0, 2.4, -6.4], s: [8, 6, 5.5] }, 90, 1.0); for (const b of S.b) L.b.push(b); }
       break;
     }

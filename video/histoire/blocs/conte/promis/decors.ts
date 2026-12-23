@@ -165,7 +165,7 @@ function rue(amb: Ambiance): ListeO {
     if (hiver) { sp(L, [x, solRue(0, z) + 4.8, z], [0.4, 0.24, 0.4], NEIGE, "neige"); bx(L, [x + Math.sin(r) * 1.05, solRue(0, z) + 4.76, z], [0.6, 0.14, 0.44], NEIGE, "neige", undefined, null, undefined, F); }
   }
   for (const [x, z, h] of [[-3.3, 9.4, 3.2], [3.3, -9.2, 3.4], [-3.3, -8.6, 2.9], [3.2, -15.5, 3.3], [-3.3, -20.5, 3.4], [3.3, 16.5, 3.2]] as V3[]) sapin(L, [x, solRue(0, z), z], h, { g: x + z, neige: hiver });
-  if (hiver) bonhomme(L, [2.75, solRue(0, -1.2), -1.2], -0.9);
+  if (hiver) bonhomme(L, [3.05, solRue(0, -0.9), -0.9], -0.9);
   // guirlandes de fanions en papier (beau temps) : rien ; en hiver, les câbles des guirlandes (ampoules dans les effets)
   if (hiver) for (const G2 of GUIRLANDES) for (let i = 0; i < 12; i++) tube(L, pointG(G2, i / 12), pointG(G2, (i + 1) / 12), 0.035, "#2A3A34", "mat");
   montagne(L, amb);
@@ -267,6 +267,11 @@ function entree(jour: boolean): ListeO {
   bx(L, [E_LARG / 2 + 0.42, 1.95, E_MUR + 0.18], [0.24, 0.34, 0.05], "#F6F4EC", "lisse", undefined, null, undefined, F); bx(L, [E_LARG / 2 + 0.42, 1.97, E_MUR + 0.215], [0.1, 0.16, 0.05], "#E4E0D2", "lisse", [0.3, 0, 0], null, undefined, F);
   cy(L, [E_LARG / 2 + 0.62, 0.42, E_MUR + 0.5], [0.42, 0.84, 0.42], "#4A7A8A", "tole", undefined, null, undefined, "porte-parapluie"); for (let i = 0; i < 2; i++) tube(L, [E_LARG / 2 + 0.6 + i * 0.06, 0.5, E_MUR + 0.5], [E_LARG / 2 + 0.5 + i * 0.3, 1.5, E_MUR + 0.42], 0.07, i ? "#3A5A86" : "#E0A83A", "tissu");
   tube(L, [0, E_H, 1.4], [0, 4.1, 1.4], 0.04, "#2A2A2A"); sp(L, [0, 3.95, 1.4], [0.6, 0.42, 0.6], jour ? "#FFF2D0" : "#C8C0A8", jour ? "lum" : "lisse", undefined, null, 0.95);
+  // derrière la caméra : le mur du salon, sa fenêtre, un vieux fauteuil, des cadres
+  mur(L, [E_X, 6.9], [-E_X, 6.9], E_H, { c: jour ? "#E9D6A8" : "#B8A684", soubassement: { h: 1.25, c: "#5E8A78", k: "bois" } });
+  fenetre(L, [-0.9, 2.75, 6.72], PI, 1.7, 1.9, { dehors: jour ? "#D8E8F8" : "#2C4288", lum: jour ? 1.2 : 0.9, rideau: "#B88A4A" });
+  for (const [x, y, w, h] of [[1.0, 3.0, 0.7, 0.9], [1.8, 2.7, 0.5, 0.6]]) { bx(L, [x, y, 6.72], [w, h, 0.06], "#6A4A2E", "bois", undefined, null, undefined, F); bx(L, [x, y, 6.68], [w - 0.12, h - 0.12, 0.03], "#C8D4E0", "papier", undefined, null, undefined, F); }
+  bx(L, [1.5, 0.42, 6.0], [1.2, 0.5, 1.0], "#7A5A8A", "tissu", undefined, null, undefined, "fauteuil"); bx(L, [1.5, 1.0, 6.42], [1.2, 1.1, 0.24], "#7A5A8A", "tissu", undefined, null, undefined, "fauteuil");
   // escalier au fond (vers nous, à gauche)
   for (let i = 0; i < 6; i++) bx(L, [-E_X + 0.62, 0.17 + i * 0.34, 3.0 + i * 0.44], [1.2, 0.34 + 0.0 * i, 0.46], "#9A6A3A", "bois", undefined, null, undefined, "marche");
   // dehors : le perron, la rue, les fenêtres d'en face

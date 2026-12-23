@@ -91,8 +91,8 @@ export const DEVANT: V3 = filFile(-0.9);
 export const versCol = (u: number): V3 => [mel(DEVANT[0], COL[0], u), mel(DEVANT[1], COL[1], u), mel(DEVANT[2], COL[2], u)];
 /** Temps vécu depuis la rupture : 0,16 s à vitesse réelle, puis ralenti ×0,42. */
 export const vecu = (d: Donnees, T: number): number => { const u = T - E(d).rupture; return u <= 0.16 ? u : 0.16 + (u - 0.16) * 0.5; };
-export const COURSE_COIF = (d: Donnees) => trajet([[1.75, 9.0], [1.35, 5.4], [FILE_X - 0.42, 1.55]], E(d).c.renfort - 0.1, 5, { ryFin: Math.PI, arrivee: E(d).coif });
-export const COURSE_VOIS = (d: Donnees) => trajet([[-2.1, 8.5], [-1.2, 5.8], [FILE_X + 0.42, 3.05]], E(d).c.renfort + 0.35, 5, { ryFin: Math.PI, arrivee: E(d).vois });
+export const COURSE_COIF = (d: Donnees) => trajet([[1.75, 9.0], [1.35, 5.4], [FILE_X - 0.42, 1.7]], E(d).c.renfort - 0.1, 5, { ryFin: Math.PI, arrivee: E(d).coif });
+export const COURSE_VOIS = (d: Donnees) => trajet([[-2.1, 8.5], [-1.2, 5.8], [FILE_X + 0.42, 3.3]], E(d).c.renfort + 0.35, 5, { ryFin: Math.PI, arrivee: E(d).vois });
 // ------------------------------------------------------------------ La maison, la nuit
 export const ASSISE_NUIT: V3 = [0.55, 0, 2.35];
 export const RENTRE = (d: Donnees) => trajet([[0.1, -1.55], [0.3, 0.3], [ASSISE_NUIT[0], ASSISE_NUIT[2]]], E(d).c.rentre - 0.25, 1.9, { ryFin: Math.PI + 0.1, arrivee: E(d).c.rentre + 1.9 });

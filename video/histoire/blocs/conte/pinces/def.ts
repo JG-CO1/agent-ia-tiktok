@@ -37,6 +37,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     { p: [0.1, 2.6, 2.4], c: "#FFE0B0", i: 26 * flash, dd: 12 },
   ];
   if (pl === "telephone" || pl === "rienVu") L[5] = { p: [-1.75, 1.35, 6.5], c: "#A8C8FF", i: 2.2, dd: 4 };
+  if (pl === "joue") { L[1] = { p: [3.9, 3.4, 3.6], c: TURQ, i: 5, dd: 8 }; L[2].i = 4; }
   if (pl === "chut" || pl === "vitre") L[5] = { p: [0.5, 2.9, 2.6], c: "#FFDDB0", i: 3.2, dd: 5 };
   if (pl === "gaston") L[5] = { p: [-0.6, 2.7, 3.4], c: "#FFDCB4", i: 4.5, dd: 5 };
   return { ...n, ciel: { ...n.ciel, zen: "#0E1640", mil: "#26356E", hor: "#5A5E9A" }, envI: 0.32, hemi: ["#93A2DE", "#7A6078", 0.78], soleil: { dir: [0.35, 0.8, 0.55 * z], c: "#C4D0FF", i: 0.95, ombre: 0.5 }, appoint: ["#FFE4CC", 0.25], lampes: L };

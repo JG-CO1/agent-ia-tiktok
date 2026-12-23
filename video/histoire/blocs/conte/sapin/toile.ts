@@ -22,7 +22,7 @@ export const texPapierPeint = (fond: string, c1: string, c2: string, rep: [numbe
 /** Étiquette de cadeau. */
 export const texNom = (nom: string, fond = "#FFFFFF", encre = "#B01E34"): THREE.CanvasTexture =>
   texture(`sa-nom|${nom}|${fond}`, 512, 256, (c) => {
-    c.fillStyle = fond; rr(c, 6, 6, 500, 244, 34); c.fill(); c.strokeStyle = encre; c.lineWidth = 12; rr(c, 14, 14, 484, 228, 30); c.stroke();
+    c.fillStyle = fond; c.fillRect(0, 0, 512, 256); c.strokeStyle = encre; c.lineWidth = 12; rr(c, 14, 14, 484, 228, 30); c.stroke();
     c.fillStyle = "rgba(60,40,40,0.55)"; ecrire(c, "POUR", 256, 66, 300, 50, "#6A5A58"); ecrire(c, nom, 256, 154, 430, 112, encre, undefined, MAIN);
   });
 /** Cadran d'horloge (aiguilles en volume). */

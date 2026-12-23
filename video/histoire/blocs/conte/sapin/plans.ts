@@ -44,7 +44,7 @@ export const PLANS_SAPIN: PlanGen[] = [
   P("s4p1", "le chat vise le sapin, bondit, grimpe", 3, 0, (c) => v(m3([1.75, 0.95, 6.0], [1.45, 1.35, 5.2], lisse(c.p)), m3([0.35, 1.55, 0.4], [0.25, 1.95, 0.2], lisse(c.p)), 54, 0.5, 0.44, { flou: 0.35 })),
   P("s4p2", "« Descends, gros ! » : il a pris la place de l'étoile", 3, 8, (c) => v(m3([0.75, 3.0, 4.1], [0.45, 3.0, 3.6], lisse(c.p)), [0, 3.05, -0.4], 48, 0.5, 0.385, { flou: 0.6 })),
   // 5. L'ARROSOIR
-  P("s5p1", "Yanis, son tabouret, son arrosoir", 4, 0, (c) => v(m3([-1.3, 2.75, 5.0], [-1.1, 2.7, 4.5], lisse(c.p)), [0.72, 2.4, 0], 47, 0.5, 0.42, { flou: 0.4 })),
+  P("s5p1", "Yanis, son tabouret, son arrosoir", 4, 0, (c) => v(m3([-1.05, 2.75, 5.1], [-0.85, 2.7, 4.6], lisse(c.p)), [0.66, 2.38, -0.2], 49, 0.5, 0.41, { flou: 0.4 })),
   P("s5p2", "joues gonflées… et petit jet", 4, 5, (c) => v(m3([-0.95, 2.6, 2.75], [-0.7, 2.62, 2.35], lisse(c.p)), [0.16, 2.6, -0.2], 45, 0.5, 0.42, { flou: 0.8 })),
   // 6. LES CADEAUX
   P("s6p1", "les cadeaux tombent à ses pieds", 5, 0, (c) => v(m3([-0.7, 4.0, 6.2], [-0.2, 3.5, 5.5], lisse(c.p)), [0, 1.55, 0.1], 54, 0.5, 0.45, { flou: 0.25 })),
@@ -52,14 +52,14 @@ export const PLANS_SAPIN: PlanGen[] = [
     const a = H.bornes(N(c), "s6p2")[0], k = k01(c.T, a - 0.2, a + 1.55), q = k01(c.T, a + 1.5, a + 2.05), A = viser(m3([-1.5, 1.15, 3.7], [0.85, 1.1, 3.55], k), m3([-1.15, 0.55, 1.1], [0.7, 0.62, 1.1], k), 44, 0.5, 0.46), B = viser([0.35, 2.35, 3.0], FACE_K, 44, 0.5, 0.42);
     return vue(melCam(A, B, q), m3([0, 0.55, 1.15], FACE_K, q), { flou: 0.6 });
   }),
-  P("s6p3", "« T'es l'sapin » : le chat, lui, a son cadeau", 5, 21, (c) => v(m3([-0.7, 2.1, 7.0], [-0.35, 1.95, 6.4], lisse(c.p)), [1.12, 1.45, 1.75], 47, 0.5, 0.45, { flou: 0.35 })),
+  P("s6p3", "« T'es l'sapin » : le chat, lui, a son cadeau", 5, 21, (c) => v(m3([0.3, 1.8, 7.7], [0.5, 1.7, 7.15], lisse(c.p)), [0.85, 0.95, 2.8], 54, 0.47, 0.455, { flou: 0.35 })),
   P("s6p4", "« C'est chaud… » : une ampoule meurt", 5, 29, (c) => v(m3([0.55, 2.55, 2.4], [0.4, 2.6, 2.05], lisse(c.p)), FACE_K, 43, 0.5, 0.42, { flou: 0.95, vig: 0.2 })),
   // 7. ELLE PENCHE
-  P("s7p1", "tonton cligne d'un œil, puis sort la scie", 6, 0, (c) => { const k = lisse(c.p); return v(m3([-1.75, 2.75, -2.35], [-1.6, 2.65, -1.95], k), [0.32, 2.12, 2.75], 47, 0.53, 0.4, { flou: 0.45 }); }),
-  P("s7p2", "les deux pieds sur le bord du pot", 6, 11, (c) => { const e = E(N(c)), s = secousse(c.T, 0.03 * fen(c.T, e.bondit + 0.24, e.bondit + 0.27, e.bondit + 0.34, e.bondit + 0.5)); return v(plusV(m3([-1.35, 0.8, 5.3], [-1.2, 0.75, 4.9], lisse(c.p)), s), [0.62, 2.05, -0.2], 57, 0.5, 0.42, { flou: 0.25 }); }),
+  P("s7p1", "tonton cligne d'un œil, puis sort la scie", 6, 0, (c) => { const k = lisse(c.p); return v(m3([1.27, 2.76, -2.15], [1.15, 2.7, -1.88], k), [0.35, 2.35, 2.75], 44, 0.55, 0.4, { flou: 0.4 }); }),
+  P("s7p2", "les deux pieds sur le bord du pot", 6, 11, (c) => { const e = E(N(c)), s = secousse(c.T, 0.03 * fen(c.T, e.bondit + 0.24, e.bondit + 0.27, e.bondit + 0.34, e.bondit + 0.5)); return v(plusV(m3([0.8, 0.85, 5.6], [0.65, 0.8, 5.15], lisse(c.p)), s), [0.72, 2.05, -0.2], 57, 0.5, 0.45, { flou: 0.25 }); }),
   // 8. LE NEZ
   P("s8p1", "minuit moins une", 7, 0, (c) => v(m3([-3.45, 3.35, -0.75], [-3.75, 3.5, -1.35], lisse(c.p)), HORLOGE, 48, 0.5, 0.42, { flou: 0.6 })),
-  P("s8p2", "la famille émerveillée, vue par-dessus son épaule", 7, 3, (c) => v(m3([1.75, 3.2, -3.1], [1.5, 3.1, -2.7], lisse(c.p)), [0.0, 1.95, 2.7], 49, 0.5, 0.42, { flou: 0.45 })),
+  P("s8p2", "la famille émerveillée, vue par-dessus son épaule", 7, 3, (c) => v(m3([1.95, 3.35, -2.95], [1.7, 3.25, -2.55], lisse(c.p)), [0.15, 2.0, 2.7], 58, 0.5, 0.42, { flou: 0.45 })),
   P("s8p3", "le nez, la queue du chat", 7, 9, (c) => v(m3([0.3, 2.62, 1.75], [0.1, 2.62, 1.12], lisse(c.p)), [0.03, 2.66, -0.2], 45, 0.5, 0.42, { flou: 0.95 })),
   P("s8p4", "« Oh non… » : la famille recule", 7, 15, (c) => v(m3([0.55, 2.95, 5.6], [0.45, 2.9, 5.2], lisse(c.p)), [0, 2.75, -0.4], 38, 0.5, 0.4, { flou: 0.6 })),
   P("s8p5", "l'inspiration, le silence… ATCHOUM !", 7, 19, (c) => {
