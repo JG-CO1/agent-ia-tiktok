@@ -35,7 +35,7 @@ export const W = {
   /** mamie pique la purée, la met en bouche, a fini de mâcher (vu à l'envers) */ pique: 1.85, bouche: 2.85, avale: 3.9,
   /** elle se lève, arrive derrière Noé */ leve: 4.9, servir: 7.2,
   /** la louche se penche ; le chat décolle ; les pois partent ; la sauce tombe */ penche: 9.3, saut: 9.22, pois: 9.5, verse: 9.7,
-  /** la sauce touche l'assiette, le chat la salade */ plouf: 10.09, salade: 10.34, finVerse: 10.95,
+  /** la sauce touche l'assiette, le chat la salade */ plouf: 10.09, salade: 10.26, finVerse: 10.95,
   /** l'avance rapide arrive ici : assiettes vides, soleil couchant */ apres: 27,
   /** Zoé sous la nappe */ cache: 28.4,
 } as const;
@@ -124,9 +124,9 @@ export const MAM0: V3 = [-1.0, 0, -2.42];
 export const TON0: V3 = [1.22, 0, -2.4];
 export const ZOE_B: V3 = [-1.26, 0, -1.95];
 /** assiettes */
-export const ASSIETTES: V3[] = [[0, TABLE.y, -0.72], [-0.76, TABLE.y, -0.25], [-0.76, TABLE.y, 1.27], [-0.76, TABLE.y, 2.8], [0.76, TABLE.y, -0.25], [0.76, TABLE.y, 1.27], [0.76, TABLE.y, 2.8]];
-export const SALADIER: V3 = [0.12, TABLE.y, 0.86];
-export const MARMITE: V3 = [-0.12, TABLE.y, 0.12];
+export const ASSIETTES: V3[] = [[0, TABLE.y, -0.72], [-0.76, TABLE.y, -0.25], [-0.76, TABLE.y, 1.27], [-0.76, TABLE.y, 2.8], [0.8, TABLE.y, 0.6], [0.76, TABLE.y, 1.27], [0.76, TABLE.y, 2.8]];
+export const SALADIER: V3 = [0.5, TABLE.y, -0.2];
+export const MARMITE: V3 = [-0.14, TABLE.y, 0.44];
 export const LUSTRE: V3 = [0, 3.62, 0.9];
 export const PLAFOND = 5.0;
 export const PIECE = { x: 4.6, z0: -8.4, z1: 10.2 };

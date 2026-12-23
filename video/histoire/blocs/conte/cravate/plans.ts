@@ -57,7 +57,7 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 8 — le feu, le bouton
   P("bouton", "Il appuie sur le bouton", 2, 12, (c) => { const e = E(D(c)), k = k01(c.T, e.leve - 0.2, e.leve + 0.5); return v([1.7, mel(1.45, 1.5, k), mel(-1.3, 1.0, k)], [mel(1.62, 1.7, k), mel(1.9, 1.38, k), 4.5], 50, NEIGE, { sy: mel(0.4, 0.45, k), flou: 0.0018 }); }),
   // 9 — tranquille
-  P("tranquille", "Tranquille", 2, 20, (c) => { const h = tch(c); return v([h[0] - 0.55, 1.12, h[2] - mel(2.5, 2.3, lisse(c.p))], [h[0] - 0.06, h[1] - 0.02, h[2]], 46, NEIGE, { sy: 0.45, gros: true, flou: 0.0032 }); }),
+  P("tranquille", "Tranquille", 2, 20, (c) => { const h = tch(c); return v([h[0] - 0.5, 0.9, h[2] - mel(2.5, 2.3, lisse(c.p))], [h[0] - 0.06, h[1] - 0.02, h[2]], 46, NEIGE, { sy: 0.45, gros: true, flou: 0.0032 }); }),
   // 10 — la maison de retraite
   P("tilleuls", "À la maison de retraite", 3, 0, (c) => { const k = lisse(borne(c.p * 1.3)); return v(m3([1.9, 1.2, -1.2], [0.5, 1.6, 1.6], k), m3([-1.0, 1.7, -7.5], [0.0, 3.2, -9.4], k), 56, NEIGE, { sy: mel(0.42, 0.365, k), flou: 0.0016, focus: 9 }); }),
   // 11 — « Bonsoir, monsieur Patate. »
@@ -89,7 +89,7 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 22 — Patate, aujourd'hui, regarde sa cravate, puis relève les yeux
   P("patate", "Patate", 8, 0, (c) => { const h = tch(c); return v([mel(0.0, 0.08, lisse(c.p)), 2.02, mel(1.5, 1.28, lisse(c.p))], [h[0] + 0.07, h[1] - 0.02, h[2]], 42, TENDRE, { gros: true, sy: 0.41 }); }),
   // 23 — toute sa vie : la même cravate, devant le même miroir
-  P("vu", "Il l'a vu mettre sa cravate", 8, 4, (c) => v([-0.34, 1.98, mel(-1.85, -1.6, lisse(c.p))], [-0.38, 1.9, 2.4], 50, PASSE, { sy: 0.4, flou: 0.002, focus: 3.2 })),
+  P("vu", "Il l'a vu mettre sa cravate", 8, 4, (c) => v([-0.36, 1.98, mel(-1.85, -1.62, lisse(c.p))], [-0.41, 1.9, 2.4], 53, PASSE, { sy: 0.4, flou: 0.002, focus: 3.2 })),
   // 24 — il attend devant la porte
   P("revenu", "Quand Marcel n'est plus revenu", 8, 15, (c) => v(m3([0.5, 1.05, 5.05], [0.4, 1.1, 4.8], lisse(c.p)), [0.04, 0.98, 2.4], 46, FROID, { sy: 0.42, flou: 0.0026 })),
   // 25 — le tiroir, la cravate, la petite patte
@@ -103,7 +103,7 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 29 — moi, je perds tout le temps
   P("perds", "Moi, je perds tout le temps", 10, 6, (c) => v(m3([-0.02, 2.25, 1.6], [-0.06, 2.2, 1.35], lisse(c.p)), [-0.2, 1.78, -1.7], 50, MAISON, { sx: 0.4, sy: 0.43, flou: 0.0024 })),
   // 30 — et lui, il laisse gagner Albert
-  P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], lisse(c.p)), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.5, 2.85, 5.0], [-0.4, 2.8, 5.55], k), [-0.34, 1.85, -1.0], 55, MAISON, { sy: 0.45, flou: 0.0012 }); }),
+  P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], lisse(c.p)), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.4, 3.0, 5.7], [-0.3, 2.95, 6.3], k), [-0.24, 1.85, -1.0], 55, MAISON, { sy: 0.45, flou: 0.0012 }); }),
   // 31 — la question : il nous regarde
   P("question", "Et toi, ton animal ?", 11, 0, (c) => { const h = tch(c), k = lisse(c.p); return v([mel(0.5, 0.52, k), mel(2.1, 2.06, k), mel(2.0, 1.66, k)], [h[0] + 0.1, h[1], h[2]], 43, TENDRE, { sy: 0.42, gros: true, flou: 0.0055 }); }),
 ];

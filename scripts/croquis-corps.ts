@@ -19,7 +19,7 @@ import { personnage } from "../video/histoire/blocs/conte/atelier/persos";
 import { bx, liste, sp } from "../video/histoire/blocs/conte/atelier/dessin";
 import { preparer } from "./physique/mondes";
 
-os.setPriority(8);
+// priorité réglée par place.ts
 type N3 = [number, number, number];
 const [, , id, temps, sortie, col = "6", largeur] = process.argv;
 if (!sortie) throw new Error("Usage : tsx scripts/croquis.ts <id> <s,s,…> <fichier.jpg> [colonnes] [largeur]");

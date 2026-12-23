@@ -23,18 +23,18 @@ const cercle = (o: V3, r: number, a: number, y: number): V3 => [o[0] + r * Math.
 /** petit choc de caméra à l'instant `t0` */
 const choc = (T: number, t0: number, a: number): V3 => secousse(T, a * fen(T, t0 - 0.01, t0, t0 + 0.09, t0 + 0.3));
 /** cadre de l'image 0, repris à la fin pour la boucle */
-export const CAM0: Cam = viser([0.34, 2.3, 1.55], [0.02, 2.02, -1.7], 47, 0.5, 0.47);
+export const CAM0: Cam = viser([0.16, 2.3, 1.95], [0.02, 2.04, -1.7], 48, 0.5, 0.46);
 
 export const PLANS_HOQUET: PlanGen[] = [
   // 1. HIC = PAUSE
-  P("s1p1", "serré : Noé, mains sur la bouche ; sauce, pois, chat et famille figés en l'air", 0, 0, (c) => vue(melCam(CAM0, viser([0.02, 2.24, 1.12], [0.0, 2.02, -1.7], 47, 0.5, 0.46), lisse(c.p)), [0, 2, -1.7], { flou: 0.12, texte: 1 - k01(c.T, 1.12, 1.3) })),
-  P("s1p2", "« Tout l'monde s'est mis en pause. » : la caméra tourne autour du monde figé", 0, 3, (c) => { const k = lisse(c.p); return v(cercle([0.1, 0, -1.5], mel(4.9, 5.5, k), mel(0.62, 0.02, k), mel(3.5, 3.15, k)), [0.05, 2.12, -1.6], 54, 0.5, 0.45, { flou: 0 }); }),
+  P("s1p1", "serré : Noé, mains sur la bouche ; sauce, pois, chat et famille figés en l'air", 0, 0, (c) => vue(melCam(CAM0, viser([0.0, 2.26, 1.45], [0.0, 2.04, -1.7], 47, 0.5, 0.45), lisse(c.p)), [0, 2, -1.7], { flou: 0.12, texte: 1 - k01(c.T, 1.12, 1.3) })),
+  P("s1p2", "« Tout l'monde s'est mis en pause. » : la caméra tourne autour du monde figé", 0, 3, (c) => { const k = lisse(c.p); return v(cercle([0.1, 0, -1.5], mel(4.5, 5.2, k), mel(0.5, -0.1, k), mel(3.3, 3.0, k)), [0.05, 2.1, -1.6], 54, 0.5, 0.45, { flou: 0 }); }),
   // 2. MAMIE BLOQUÉE
-  P("s2p1", "« J'te jure ! R'garde mamie. Bloquée. »", 1, 0, (c) => { const k = lisse(c.p); return v(m3([-0.55, 2.35, 2.05], [-1.25, 2.3, 1.55], k), [-1.62, 2.06, -2.0], 48, 0.5, 0.42, { flou: 0.45 }); }),
+  P("s2p1", "« J'te jure ! R'garde mamie. Bloquée. »", 1, 0, (c) => { const k = lisse(c.p); return v(m3([-0.75, 2.35, 2.2], [-1.15, 2.3, 1.75], k), [-1.46, 2.08, -2.1], 50, 0.5, 0.42, { flou: 0.45 }); }),
   P("s2p2", "« Même la sauce, elle attend. » : le doigt fait rouler une goutte", 1, 6, (c) => { const k = lisse(c.p); return v(m3([-0.5, 2.18, 0.9], [-0.42, 2.12, 0.62], k), m3([-0.12, 2.06, -1.6], [-0.18, 2.04, -1.5], k), 45, 0.52, 0.42, { flou: 0.75 }); }),
   // 3. LA TÉLÉCOMMANDE
-  P("s3p1", "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue", 2, 0, (c) => { const k = lisse(c.p); return v(m3([-1.2, 2.3, 1.25], [-1.45, 2.22, 0.8], k), [-2.28, 2.02, -1.85], 47, 0.5, 0.42, { flou: 0.6 }); }),
-  P("s3p2", "« Bouge pas. » Hic : tout retombe d'un coup", 2, 6, (c) => { const e = E(N(c)), k = lisse(c.p); return v(plusV(cercle([0.05, 0, -0.9], mel(6.0, 5.4, k), mel(-0.35, -0.12, k), mel(3.3, 3.1, k)), choc(c.T, e.h1 + 0.09, 0.05)), [0.02, 2.0, -1.2], 54, 0.5, 0.43, { flou: 0 }); }),
+  P("s3p1", "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue", 2, 0, (c) => { const k = lisse(c.p); return v(m3([-1.3, 2.3, 1.3], [-1.6, 2.22, 0.9], k), [-2.42, 2.02, -1.8], 48, 0.5, 0.42, { flou: 0.6 }); }),
+  P("s3p2", "« Bouge pas. » Hic : tout retombe d'un coup", 2, 6, (c) => { const e = E(N(c)), k = lisse(c.p); return v(plusV(cercle([0.05, 0, -0.9], mel(5.0, 4.6, k), mel(0.12, -0.04, k), mel(3.0, 2.85, k)), choc(c.T, e.h1 + 0.09, 0.05)), [0.02, 2.0, -1.2], 54, 0.5, 0.43, { flou: 0 }); }),
   P("s3p3", "« Tiens, mon grand. Mange. » ; le chat dans la salade", 2, 10, (c) => { const k = lisse(c.p); return v(m3([0.75, 2.6, 2.5], [0.35, 2.5, 2.2], k), m3([-0.42, 1.98, -1.7], [-0.32, 1.96, -1.7], k), 50, 0.5, 0.4, { flou: 0.15 }); }),
   // 4. RETOUR ARRIÈRE
   P("s4p1", "« Oh non. Retour arrière. » : tout remonte, d'en haut à droite", 3, 0, (c) => { const k = lisse(c.p); return v(cercle([0, 0, -0.9], mel(5.4, 5.0, k), mel(0.78, 0.42, k), mel(4.3, 3.7, k)), [0, 1.98, -1.1], 53, 0.5, 0.44, { flou: 0 }); }),

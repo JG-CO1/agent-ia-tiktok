@@ -13,7 +13,7 @@ export const P_MIROIR: V3 = [0, 0, 2.55], P_REFUGE: V3 = [0.1, 1.42, -0.62], P_C
 export const P_ATTEND: V3 = [0.1, 0, 2.3], P_TIROIR: V3 = [-2.2, 0, 1.55], RY_TIROIR = -PI / 2;
 /** Chaton sous la chaise de Marcel. */
 export const P_CHATON: V3 = [0.93, 0, -0.42], EB = 0.42;
-export const P_CHATON_M: V3 = [-0.9, 1.36, 0.6];
+export const P_CHATON_M: V3 = [-0.8, 1.36, 0.56];
 
 /** Assis à la table : la patte gauche ou droite va jusqu'au point `m` (monde), `k` 0..1. */
 export function aTable(T: number, m: V3 | null, k: number, tete?: V3, g = 0): PoseC {

@@ -69,7 +69,7 @@ function mamie(c: Ctx): ActeurM {
   }
   // « Bon. Qui veut d'la… » : elle reprend la louche et sert
   const prend = k01(m, e.bon - 0.1, e.bon + 0.35), leve = k01(m, e.veut - 0.25, e.veut + 0.55), pen = 0.85 * k01(m, e.verse2 - 0.35, e.verse2), eff = k01(m, e.mEff - 0.2, e.mEff + 0.25);
-  const bM: V3 = [MARMITE[0] - 0.02, 1.66, MARMITE[2]], b: V3 = m3(bM, [-0.6, 2.06, 0.42], leve), hM: V3 = [-0.74, 1.86, 0.2], h: V3 = m3(hM, [-1.12, 1.9, 0.08], leve);
+  const bM: V3 = [MARMITE[0] - 0.02, 1.66, MARMITE[2]], b: V3 = m3(bM, [-0.6, 2.06, 0.42], leve), hM: V3 = [-0.76, 1.86, 0.34], h: V3 = m3(hM, [-1.12, 1.9, 0.08], leve);
   po = { ...po, torse: 0.08 + 0.2 * prend * (1 - leve) + 0.06 * leve, tete: p === "s6p1" ? [mel(0, 0.62, k01(m, 27.5, 28.5)) * -1, 0.0, 0.05 * Math.sin(m * 1.6)] : [-0.08, 0.0, 0.05] };
   if (p === "s6p1") po.tete = [-0.55, 0.0, 0.05 * Math.sin(m * 1.6)];
   if (m >= e.p2 - 1.4 && p !== "s6p1") po.tete = [-0.16, 0.02, -0.06];
@@ -228,10 +228,10 @@ function noe(c: Ctx): ActeurM {
     }
     case "s1p2": { const l = 0.75 * Math.sin((T - a) * 3.4); return assis({ bg: [-2.3 + 0.05 * s(8), 0.35, -1.95], bd: [-2.3 - 0.05 * s(8), 0.35, -1.95], tete: [l, -0.06, 0.05 * s(4)], torse: 0.02 }, F("grand", "haut", "o", [0.5 * Math.sign(l), 0]), dit(d, T, 0, 3, 8)); }
     case "s2p1": {
-      const j = 1 - k01(T, e.regarde - 0.22, e.regarde + 0.08), b = k01(T, e.bloquee + 0.02, e.bloquee + 0.28), w = fen(T, e.regarde + 0.05, e.regarde + 0.3, e.bloquee - 0.12, e.bloquee + 0.05), q: V3 = [-2.34, 0, -1.78], ry = 0.3;
+      const j = 1 - k01(T, e.regarde - 0.22, e.regarde + 0.08), b = k01(T, e.bloquee + 0.02, e.bloquee + 0.28), w = fen(T, e.regarde + 0.05, e.regarde + 0.3, e.bloquee - 0.12, e.bloquee + 0.05), q: V3 = [-1.98, 0, -2.0], ry = 0.22;
       let po: Pose = { ...debout(T), bd: mixM([-0.3, 0.12, -0.5], [-2.65, 0.3, -0.35], j), bg: mixM([-0.4, 0.2, -0.6], [-0.95, -0.42, -1.75], j), tete: [mel(0.0, 0.85, w) + 0.12 * (1 - w) * s(2.4), -0.05 + 0.05 * s(6) * j, 0.04 * s(3)], torse: 0.05 };
       po = mixP(po, { ...po, bg: [-0.8, 0.55, -1.15], bd: [-0.8, 0.55, -1.15], tete: [0.05, -0.06, 0.1], torse: -0.03 }, b);
-      if (w > 0) po = saisir(q, ry, n, po, { g: [-1.16 + 0.16 * s(19), 2.08, -1.62] }, w);
+      if (w > 0) po = saisir(q, ry, n, po, { g: [-1.16 + 0.16 * s(19), 2.02, -1.72] }, w);
       return gosse(c, q, ry, plante(q, ry, n, po), F("grand", b > 0.5 ? "haut" : "inquiet", "pince", [w > 0.5 ? 0.6 : 0, 0]), { ouv: dit(d, T, 1, 0, 5), etat: { touche: ["mamie"], saisit: PIECES } });
     }
     case "s2p2": {

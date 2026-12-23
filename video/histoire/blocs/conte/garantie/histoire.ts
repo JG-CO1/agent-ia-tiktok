@@ -81,7 +81,7 @@ export const FILE: Array<{ p: V3; i: number; r: number }> = [
 ];
 /** le lendemain matin, l'allée est libre : ils sont sur les côtés quand le caddie déboule */
 export const FILE9: Array<{ p: V3; i: number; r: number }> = [
-  { p: [2.05, 0, -7.6], i: 0, r: 1 }, { p: [-1.98, 0, -6.0], i: 1, r: 0 }, { p: [2.0, 0, -5.6], i: 5, r: 3 }, { p: [-2.2, 0, -8.2], i: 7, r: 2 }, { p: [0.85, 0, -9.8], i: 4, r: 4 }, { p: [-2.75, 0, -4.4], i: 6, r: 5 },
+  { p: [2.05, 0, -7.6], i: 0, r: 1 }, { p: [-2.16, 0, -6.0], i: 1, r: 0 }, { p: [2.0, 0, -5.6], i: 5, r: 3 }, { p: [-2.2, 0, -8.2], i: 7, r: 2 }, { p: [0.85, 0, -9.8], i: 4, r: 4 }, { p: [-2.75, 0, -4.4], i: 6, r: 5 },
 ];
 /** tapis roulant : sort du rideau de lanières (z0) et avance vers la caméra */
 export const TAPIS = { x: 5.0, y: 0.8, z0: -3.2, z1: 4.4 };

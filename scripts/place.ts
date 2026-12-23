@@ -10,7 +10,7 @@ const DOSSIER = "/tmp/places-outils", PLACES = 3;
 const vivant = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 
 export async function prendrePlace(): Promise<void> {
-  os.setPriority(8); // le rendu complet garde la priorité
+  os.setPriority(1); // le rendu complet (−8) garde la priorité ; à 8, un croquis n’avait plus que 4 % d’un cœur et les décors n’avançaient plus
   try { fs.writeFileSync("/proc/self/oom_score_adj", "800"); } catch { /* hors Linux */ }
   fs.mkdirSync(DOSSIER, { recursive: true });
   for (let tour = 0; ; tour++) {

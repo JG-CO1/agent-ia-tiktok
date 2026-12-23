@@ -20,7 +20,7 @@ type Gravite = "grave" | "moyen" | "léger";
 type Fait = { type: string; ids: string; val: number; g: Gravite; detail?: string };
 export type Alerte = { plan: string; scene: number; debut: number; fin: number; mot: string; type: string; personnages: string; max: number; gravite: Gravite; detail?: string };
 
-os.setPriority(8); // le rendu complet garde la priorité sur les contrôles
+// priorité réglée par place.ts
 const args = process.argv.slice(2);
 const opt = (n: string) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
 const id = args[0];
