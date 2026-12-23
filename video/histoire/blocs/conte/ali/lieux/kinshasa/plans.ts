@@ -70,13 +70,13 @@ export const PLANS = [
 
   // ================================================================ MANILLE
   PL(L, "MAN-01", "Aux Philippines", 5, 142, (c) => ({ cam: vise(mel3([9.5, 9.0, 13.5], [6.2, 7.2, 11.2], lisse(c.p)), [0, 4.2, 0], 52, 0.5, 0.52), cine: { focus: 14 } })),
-  PL(L, "MAN-02", "Son pire adversaire", 5, 148, (c) => { const cam = vise([mel(0.35, -0.3, c.p), 3.0, mel(3.1, 2.8, c.p)], [0, 3.1, 0], 48, 0.5, 0.45); return { cam, cine: { focus: 2.7, ouverture: 0.0008, flou: 0.007 } }; }),
+  PL(L, "MAN-02", "Son pire adversaire", 5, 148, (c) => { const cam = vise(mel3([-1.95, 3.0, 3.15], [-1.35, 3.1, 2.9], lisse(c.p)), [0.05, 3.12, 0], 46, 0.5, 0.45); return { cam, cine: { focus: 3.4, ouverture: 0.0008, flou: 0.007 } }; }),
   PL(L, "MAN-03", "Une guerre", 5, 156, (c) => ({ cam: sec(vise([mel(0.9, 1.9, c.p), 1.75, mel(3.6, 3.2, c.p)], [0, 2.95, 0], 54, 0.5, 0.45), c.T, [157, 158, 160].map((k) => K(D(c)).w(k)), 0.1), cine: { focus: 3.7 } })),
-  PL(L, "MAN-04", "Quatorze rounds", 5, 161, (c) => ({ cam: vise([mel(0.6, 0.2, c.p), 3.35, mel(7.2, 6.7, c.p)], [0, 5.1, -3], 46, 0.5, 0.47), cine: { focus: 9, ouverture: 0.0003 } })),
+  PL(L, "MAN-04", "Quatorze rounds", 5, 161, (c) => ({ cam: vise([mel(0.7, 0.25, c.p), mel(6.4, 6.1, c.p), mel(7.7, 7.2, c.p)], [0, 3.3, 0], 54, 0.5, 0.56), cine: { focus: 9, ouverture: 0.0003 } })),
   PL(L, "MAN-05", "Vidés", 5, 163, (c) => ({ cam: sec(vise(mel3([2.2, 5.6, 3.2], [1.4, 5.0, 3.6], c.p), [0, 2.55, 0], 44, 0.5, 0.46), c.T, [164, 167].map((k) => K(D(c)).w(k)), 0.06), cine: { focus: 4.6 } })),
   PL(L, "MAN-06", "Vraiment vidés", 5, 168, (c) => { const cam = vise([mel(0.25, 0.1, c.p), 2.75, 2.5], [0, 2.95, 0], 42, 0.5, 0.45); return { cam, cine: { focus: 2.2, ouverture: 0.0011, flou: 0.009 } }; }),
   PL(L, "MAN-07", "Stop", 5, 170, (c) => ({ cam: vise(mel3([2.0, 3.15, -0.45], [1.6, 3.1, -0.95], lisse(c.p)), [1.65, 2.78, 2.6], 52, 0.5, 0.45), cine: { focus: 3.6, ouverture: 0.0004 } })),
-  PL(L, "MAN-08", "Il ne voyait presque plus", 5, 180, (c) => { const k = 0.5 + 0.5 * Math.sin((c.T - 373.6) * 2.4); return { cam: vise([2.5, mel(3.0, 2.96, c.p), 2.5], [1.2, 3.15, 1.2], 58, 0.5 + 0.02 * Math.sin(c.T * 1.4), 0.46), cine: { focus: 0.35, ouverture: 0.004, flou: mel(0.014, 0.028, k), expo: 0.92 }, fx: { noir: 0.1 + 0.42 * k ** 3, vignette: 0.75 } }; }),
+  PL(L, "MAN-08", "Il ne voyait presque plus", 5, 180, (c) => { const k = 0.5 + 0.5 * Math.sin((c.T - 373.6) * 2.4); return { cam: vise([2.5, mel(3.0, 2.96, c.p), 2.5], [1.2, 3.15, 1.2], 58, 0.5 + 0.02 * Math.sin(c.T * 1.4), 0.46), cine: { focus: 0.35, ouverture: 0.004, flou: mel(0.014, 0.028, k), expo: 1.05 }, fx: { noir: 0.04 + 0.3 * k ** 3, vignette: 0.55 } }; }),
   PL(L, "MAN-09", "Ali gagne", 5, 187, (c) => ({ cam: vise([mel(-0.2, 0.1, c.p), 1.75, mel(-0.7, -0.4, c.p)], [-2.35, 2.75, -2.35], 52, 0.5, 0.44), cine: { focus: 3 } })),
   PL(L, "MAN-10", "Il se rassoit", 5, 190, (c) => ({ cam: vise(mel3([1.6, 5.4, 2.6], [0.6, 4.6, 1.5], lisse(c.p)), [-2.3, 2.2, -2.3], 40, 0.5, 0.48), cine: { focus: 6 } })),
   PL(L, "MAN-11", "Le plus proche de mourir", 5, 201, (c) => { const h = tete(c, "ali"), cam = vise([mel(-1.35, -1.5, c.p), mel(2.3, 2.25, c.p), mel(-1.75, -1.85, c.p)], [h[0], h[1] - 0.12, h[2]], 48, 0.5, 0.45); return { cam, cine: flou(cam, h) }; }),

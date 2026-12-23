@@ -51,7 +51,7 @@ export const TABLES: Array<{ p: V3; sieges: Array<[number, number, number]> }> =
 ];
 export const restaurant = memoLieu(() => {
   const L = liste(), zv = RESTO.zv;
-  for (let i = 0; i < 14; i++) for (let k = 0; k < 11; k++) bx(L, [-6.5 + i, -0.05, -4.9 + k * 0.95], [1.0, 0.1, 0.95], (i + k) % 2 ? "#F2EAD8" : "#8A2A2E", "carrelage", undefined, null, undefined, false); sol(L, 0, 0, 14, 10, "#6A5A4A", "beton", -0.08); bx(L, [0, -0.14, 0], [14, 0.28, 10], "#6A5A4A", "beton", undefined, null, undefined, "sol");
+  for (let i = 0; i < 14; i++) for (let k = 0; k < 11; k++) bx(L, [-6.5 + i, -0.038, -4.9 + k * 0.95], [1.0, 0.1, 0.95], (i + k) % 2 ? "#F2EAD8" : "#8A2A2E", "carrelage", undefined, null, undefined, false); sol(L, 0, 0, 14, 10, "#6A5A4A", "beton", -0.08); bx(L, [0, -0.14, 0], [14, 0.28, 10], "#6A5A4A", "beton", undefined, null, undefined, "sol");
   mur(L, [-7, -5], [7, -5], 5.2, { c: "#E8D4A8", soubassement: { h: 1.6, c: "#3E6A62", k: "bois" } }); mur(L, [-7, zv], [-7, -5], 5.2, { c: "#E4CEA0", soubassement: { h: 1.6, c: "#3E6A62", k: "bois" } }); mur(L, [7, -5], [7, zv], 5.2, { c: "#E4CEA0", soubassement: { h: 1.6, c: "#3E6A62", k: "bois" } });
   mur(L, [-7, zv], [7, zv], 5.2, { c: "#7A3A2E", k: "brique", cadre: "#2E4A44", plinthe: "#4A2A22", ouv: [{ d: 1.4, l: 7.4, h: 2.9, y: 1.15 }, { d: 10.0, l: 1.8, h: 3.5 }] });
   // comptoir, tabourets, tartes sous cloche, étagères à verres, ardoise

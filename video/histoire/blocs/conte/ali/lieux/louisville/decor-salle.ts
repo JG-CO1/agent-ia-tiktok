@@ -26,7 +26,8 @@ export const salle = memoLieu(() => {
   bx(L, [2.2, 0.85, SZ + 0.17], [8.6, 1.7, 0.05], M2, "brique", undefined, null, undefined, false); bx(L, [-6.05, 0.85, SZ + 0.17], [1.0, 1.7, 0.05], M2, "brique", undefined, null, undefined, false); bx(L, [2.2, 1.72, SZ + 0.2], [8.6, 0.07, 0.1], "#3E5250", "bois", undefined, null, undefined, false);
   mur(L, [-6.6, 7], [-6.6, SZ], H, { c: M1, k: "brique", soubassement: s, plinthe: "#3E3630", ouv: [{ d: 3.0, l: 2.2, h: 2.3, y: 2.2 }, { d: 7.2, l: 2.2, h: 2.3, y: 2.2 }], cadre: "#5A5A5E" });
   mur(L, [6.6, SZ], [6.6, 7], H, { c: M1, k: "brique", soubassement: s, plinthe: "#3E3630", ouv: [{ d: PORTE.z0 - SZ, l: PORTE.z1 - PORTE.z0, h: PORTE.h }], cadre: "#7A5230" });
-  // plafond : poutres et tuyaux (aucun plafond plein : la lumière entre)
+  // plafond : planches qui ne portent pas d’ombre (le soleil des fenêtres entre), poutres et tuyaux
+  for (let i = 0; i < 17; i++) bx(L, [-6.4 + i * 0.8, H + 0.12, 1.0], [0.78, 0.06, 12.4], i % 2 ? "#6A5440" : "#5E4A38", "sans", undefined, null, undefined, false);
   for (const z of [-3.4, -0.4, 2.6, 5.6]) bx(L, [0, H - 0.1, z], [13.2, 0.3, 0.26], "#5A4632", "bois", undefined, null, undefined, false);
   tube(L, [-6.5, 4.9, -4.6], [6.5, 4.9, -4.6], 0.14, "#8A8E92", "metal");
   // montants des hautes fenêtres (les vitres, dont la couleur suit l'heure, sont dans `vitres`)

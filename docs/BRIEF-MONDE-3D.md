@@ -30,7 +30,8 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 ## Machine partagée
 - Un seul rendu à la fois : TOUJOURS `scripts/sous-verrou.sh planche <id> <secondes,…> <nom>` (préfixes `ECHELLE=0.4 PAR_PAGE=12 COLONNES=6`), avec `timeout 580`. Le verrou est partagé avec d'autres agents : attends ton tour, ne tue rien, ne supprime aucun fichier que tu n'as pas créé.
 - Pas de rendu vidéo complet, pas de git, pas d'appel ElevenLabs, pas d'accès réseau. Fichiers temporaires dans le dossier que l'on te donne.
-- Ordre conseillé : histoire + def + plans → tsc → détecteur → planche 12 images → corrections → planche des 24-32 plans (une image au milieu de chaque) → corrections → son → miniatures.
+- **Types : `bash scripts/types.sh conte/<ton monde>`, jamais `npx tsc` directement** (un seul à la fois, incrémental ; plusieurs tsc complets font déborder la mémoire). N'importe jamais un fichier avant de l'avoir écrit : un import cassé bloque les planches de tout le monde.
+- Ordre conseillé : histoire + def + plans → types → détecteur → planche 12 images → corrections → planche des 24-32 plans (une image au milieu de chaque) → corrections → son → miniatures.
 - Vérifie VRAIMENT chaque planche en l'ouvrant : visage caché, objet illisible, personnage de dos, trou noir, texte coupé, bras dans un corps, pieds en l'air. Corrige, puis re-contrôle.
 
 ## Rapport final (court)

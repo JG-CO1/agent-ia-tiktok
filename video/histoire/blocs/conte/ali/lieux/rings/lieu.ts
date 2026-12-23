@@ -7,7 +7,8 @@ import { ECLAIRAGES, type Eclairage } from "../../../atelier/Scene";
 import type { LieuAtelier } from "../../../atelier/longue";
 import type { Donnees } from "../../../atelier/temps";
 import { PI, alea, borne, fen, k01, mel, tr, type V3 } from "../../../fleurs/poses";
-import { ceinture, cordes, impact, point, tabouret, type Appui } from "../../commun";
+import { ceinture } from "../kinshasa/gants";
+import { cordes, impact, point, tabouret, type Appui } from "../../commun";
 import { H, K, deb, tau, type Seg } from "./coupe";
 import { AFFICHE, CLOCHE, O, PLACES, RINGS, SCENE, TABLEAU, decor } from "./decor";
 import { S, coupsDe, jeu, qui } from "./jeu";
@@ -26,7 +27,7 @@ PUBLIC["rome-podium"] = PUBLIC.rome;
 const DEGAGE = PLACES.miami.filter((q) => !(q.p[2] > 8 && Math.abs(q.p[0]) < 3.4));
 /** Lumière de face, par plan : les visages restent lisibles, même à contre-jour ; faible quand un objet est tout près de l'objectif (cordes, cloche, têtes). */
 const FACE: Partial<Record<Seg, number>> = {
-  "MIA-01": 0.2, "MIA-05": 0.3, "MIA-06": 0.55, "MIA-07": 0.2, "MIA-08": 0.5, "MIA-11": 0.35, "MIA-13": 0.05, "MIA-14": 0.35, "MIA-18": 0.3,
+  "MIA-01": 0.55, "MIA-05": 0.4, "MIA-06": 0.55, "MIA-07": 0.2, "MIA-08": 0.5, "MIA-11": 0.35, "MIA-13": 0.05, "MIA-14": 0.24, "MIA-09": 1.1, "MIA-10": 1.1, "MIA-15": 1.7, "MIA-18": 0.3,
   "ATL-01": 0.12, "ATL-02": 0.35, "ATL-03": 0.3, "NYC-01": 0.17, "NYC-04": 0.2, "NYC-08": 0.55, "NYC-09": 0.5, "NYC-10": 0.2, "NYC-11": 0.4,
 };
 /** Humeur du public, 0 (silence) à 1 (délire). */
@@ -79,7 +80,7 @@ export const LIEU: LieuAtelier = {
   },
   effets: (d, T, cam, ou) => {
     const L = liste(), s = H.seg(d, T), k = K(d), j = jeu(d, T), lent = s === "NYC-05" || s === "NYC-06" ? tau(d, T) : T, a = deb(d, s), C = cam as Cam3;
-    publicB(L, lent, ou === "miami" && C.pos[2] > 8 ? DEGAGE : PLACES[ou], C, { ...PUBLIC[ou], ...(s === "MIA-16" || s === "MIA-17" || s === "MIA-18" ? { k: 1.15 } : {}), energie: humeur(d, T, s), garde: s === "MIA-01" ? 1.5 : s === "MIA-18" || s === "NYC-08" ? 2.6 : 2.3 });
+    publicB(L, lent, s === "MIA-01" || s === "MIA-18" ? DEGAGE : PLACES[ou], C, { ...PUBLIC[ou], ...(s === "MIA-16" || s === "MIA-17" || s === "MIA-18" ? { k: 1.15 } : s === "MIA-01" ? { k: 1.25 } : {}), energie: humeur(d, T, s), garde: s === "MIA-01" ? 1.5 : s === "MIA-18" || s === "NYC-08" ? 2.6 : 2.3 });
     // sueur au contact des coups
     for (const c of j.coups) if (!c.rate && c.vers !== "x" && c.vers !== "vide") { const v = qui(j, c.vers), e = qui(j, c.de); if (v.id === c.vers) impact(L, j.u, c.t, c.genre === "corps" ? point(v, "torse") : point(v, "tete"), Math.atan2(v.p[0] - e.p[0], v.p[2] - e.p[2]), c.genre === "corps" ? 0.4 : 0.6 + 0.7 * (c.force ?? 0.7)); }
     if (ou === "rome" || ou === "rome-podium") {
@@ -93,7 +94,7 @@ export const LIEU: LieuAtelier = {
         bx(L, [-0.62, yt, 0.06], [1.5, 0.08, 0.3], "#C8323A", "lisse", undefined, M, undefined, false);
         if (up > 0.05) pq(L, [0.86, yt + 0.02, 0.12], [1.2 * up, 0.5 * up], texAmpoules([["1,90 m", "#FFE9A8", 1]], 0.417, "#18345C"), { M, brut: 1 });
       }
-      if (s === "ROM-08") { const q = loinDerriere(C, 8.4, -0.62); panneau(L, q, Math.atan2(C.pos[0] - q[0], C.pos[2] - q[2]), [2.0, 2.2], texRound("3", "#F6F2E6", "#C8323A"), 5.0, { lum: 0.95, cadre: "#18345C" }); }
+      if (s === "ROM-08") { const q = loinDerriere(C, 8.4, -0.62); panneau(L, q, Math.atan2(C.pos[0] - q[0], C.pos[2] - q[2]), [2.0, 2.2], texRound("3", "#F6F2E6", "#C8323A"), 3.75, { lum: 0.95, cadre: "#18345C" }); }
       if (s === "ROM-09") {
         const CO = ["#F2C040", "#E8604A", "#4E9AC8", "#FFFFFF", "#5AA88A"];
         for (const q of [-1, 1]) for (let i = 0; i < 2; i++) eclats(L, T, k.or - 0.12 + i * 0.3, [q * 3.9, 0.5, 0.9 - i * 0.8], { n: 90, v: 8.2, dir: [-q * 0.34, 1.15, 0.05], c: CO, k: "papier", e: 0.17, sol: 0.22, g: 200 * i + (q > 0 ? 97 : 0), temps: 0.8 });
@@ -102,13 +103,13 @@ export const LIEU: LieuAtelier = {
     if (ou === "miami") {
       const joie = s === "MIA-16" || s === "MIA-17" || s === "MIA-18", grave = s === "MIA-13" || s === "MIA-14" || s === "MIA-15";
       // le cône n'existe que dans le plan large, caméra loin dehors : ailleurs il voilerait les visages
-      if (s === "MIA-01") cone(L, [0, 9.15, 0], 0.7, 13.5, C.pos, 0.3);
+      if (s === "MIA-01") cone(L, [0, 9.15, 0], 0.7, 13.5, C.pos, 0.2);
       const net = Math.hypot(C.look[0] - C.pos[0], C.look[2] - C.pos[2]) + 1.6; // aucune fumée devant le sujet
       fumee(L, T, C.pos, [0, 5.4, 0], [22, 5.5, 20], s === "MIA-11" || joie ? 0 : 13, grave ? 0.08 : 0.18, 5.5, net); fumee(L, T + 40, C.pos, [0, 2.6, 0], [26, 2.4, 24], s === "MIA-11" || joie ? 0 : 8, 0.08, 5, net);
       // braises de cigarettes dans le noir
       PLACES.miami.forEach((q, i) => { if (i % 13 === 0) { const b = 0.5 + 0.5 * Math.sin(T * 1.3 + i); if (Math.hypot(q.p[0] - C.pos[0], q.p[2] - C.pos[2]) > 3) sp(L, [q.p[0] + Math.sin(q.ry) * 0.42 + 0.1, q.p[1] + 1.14, q.p[2] + Math.cos(q.ry) * 0.42], [0.06, 0.06, 0.06], "#FF7A2E", "lum", undefined, null, 0.7 + 1.5 * b); } });
       cloche(L, CLOCHE, T, [k.cloche1, k.cloche7], PI / 2);
-      if (grave) { seau(L, [-2.25, S, -3.72], T); bouteille(L, [-1.86, S, -3.62]); if (s === "MIA-14") for (let i = 0; i < 3; i++) { const u = (T * 0.9 + i * 0.37) % 1; sp(L, [-2.42 + 0.1 * i, S + 0.75 - 0.75 * u * u, -2.5 + 0.08 * i], [0.045, 0.06, 0.045], "#CFE8F8", "lisse"); } }
+      if (grave) { const q14 = s === "MIA-14"; seau(L, q14 ? [-1.5, S, -3.3] : [-2.25, S, -3.72], T); bouteille(L, q14 ? [-1.12, S, -3.45] : [-1.86, S, -3.62]); if (s === "MIA-14") for (let i = 0; i < 3; i++) { const u = (T * 0.9 + i * 0.37) % 1; sp(L, [-2.42 + 0.1 * i, S + 0.75 - 0.75 * u * u, -2.5 + 0.08 * i], [0.045, 0.06, 0.045], "#CFE8F8", "lisse"); } }
       if (s === "MIA-11") k.rounds.forEach((r, i) => { const fin = i < 2 ? k.rounds[i + 1] : 1e9; if (T >= r - 0.06 && T < fin - 0.06) { const u = T - r + 0.06, e = 3.5 * (1 + 0.5 * Math.exp(-u / 0.07)); pq(L, [0, S + 0.02, 0], [e, e], texLumiere(String(i + 1)), { r: [-PI / 2, 0, 0], alpha: true, brut: 1.15 }); } });
       if (s === "MIA-12") { const q = loinDerriere(C, 6.3, 0.5); panneau(L, q, Math.atan2(C.pos[0] - q[0], C.pos[2] - q[2]), [1.6, 1.76], texRound("7"), 3.95, { lum: 1.05, cadre: "#8E1E22" }); }
       if (joie) {
@@ -134,12 +135,7 @@ export const LIEU: LieuAtelier = {
       const face = s === "NYC-10" ? texAmpoules([["VICTOIRES  31", "#FFE27A", 1], [T > k.voila ? "DÉFAITE  1" : "DÉFAITE  0", T > k.voila ? "#FF6A4A" : "#B8C4E8", 1]], h / l, "#0C1030") : s === "NYC-01" || s === "NYC-02" ? texAmpoules([["NEW YORK", "#B8D0FF", 0.8], ["8 MARS 1971", "#FFE27A", 1]], h / l, "#0C1030") : texAmpoules([["ROUND", "#B8D0FF", 0.7], ["15", "#FFE27A", 1.3]], h / l, "#0C1030");
       for (let i = 0; i < 4; i++) { const r = (i * PI) / 2, pop = s === "NYC-10" && i === 0 ? 1 + 0.05 * (T > k.voila ? Math.exp(-(T - k.voila) / 0.1) : 0) : 1; pq(L, [Math.sin(r) * (l / 2 + 0.02), y, Math.cos(r) * (l / 2 + 0.02)], [(l - 0.1) * pop, h * pop], face, { r: [0, r, 0], brut: 1.25 }); }
       if (s === "NYC-01") for (let i = 0; i < 6; i++) { const az = i * (PI / 3) + 0.3; rayon(L, cercle(5.2, az, 12.0), cercle(1.4, az, 1.2), 2.2, C.pos, 0.1); }
-      if (s === "NYC-04") { const [t0, t1] = k.quinze, n = Math.max(1, Math.min(15, 1 + Math.floor(14.99 * borne((T - t0) / (t1 - t0))))); panneau(L, [-1.35, 0, 4.85], 0.12, [1.75, 1.91], texRound(String(n)), S + 2.25, { lum: 0.86, cadre: "#C8A04A" }); }
-      if (s === "NYC-06") {
-        // le tapis encaisse : souffle de poussière au point de chute
-        const t0 = coupsDe(d, s)[1].t + 0.76, u = lent - t0;
-        if (u > 0 && u < 0.9) for (let i = 0; i < 34; i++) { const az = alea(i) * 2 * PI, r = (0.5 + 2.4 * alea(i * 3)) * (1 - Math.exp(-u / 0.22)), e = 0.05 + 0.07 * alea(i * 5); sp(L, [-1.1 + Math.cos(az) * r * 1.3, S + 0.05 + 0.5 * alea(i * 7) * u, Math.sin(az) * r], [e * (1 - u), e * (1 - u), e * (1 - u)], "#E8EEF8", "lisse"); }
-      }
+      if (s === "NYC-04") { const [t0, t1] = k.quinze, i = Math.max(0, Math.min(3, Math.floor(3.999 * borne((T - t0) / (t1 - 0.2 - t0))))), u = (borne((T - t0) / (t1 - 0.2 - t0)) * 4) % 1, e = i < 3 || u < 1 ? 1 + 0.06 * Math.exp(-u / 0.12) : 1; panneau(L, [-1.17, 0, 5.2], 0.1, [0.96 * e, 1.05 * e], texRound(String([1, 5, 10, 15][i])), S + 2.52, { lum: 0.86, cadre: "#C8A04A" }); }
     }
     return L;
   },
@@ -149,9 +145,9 @@ export const LIEU: LieuAtelier = {
     if (ou === "miami") {
       const grave = s === "MIA-13" || s === "MIA-14" || s === "MIA-15", coin = grave || s === "MIA-12", joie = s === "MIA-16" || s === "MIA-17" || s === "MIA-18" ? 1 : 0;
       return {
-        ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#04060A", mil: "#070A12", hor: "#0B101A", nuages: 0, nuit: 0, halo: 0 }, envI: 0.35, hemi: grave ? ["#7A96C4", "#2A2A3A", 0.62] : ["#8A94AC", "#4A3A2C", 0.66 + 0.55 * joie],
+        ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#04060A", mil: "#070A12", hor: "#0B101A", nuages: 0, nuit: 0, halo: 0 }, envI: 0.35, hemi: grave ? ["#7A96C4", "#2A2A3A", 0.62] : ["#8A94AC", "#4A3A2C", (s === "MIA-01" ? 1.15 : 0.66) + 0.55 * joie],
         soleil: { dir: [0.16, 1, 0.24], c: grave ? "#E4EEFF" : "#FFE8C2", i: grave ? 1.35 : 1.7 + 0.3 * joie, ombre: 0.8, zone: 10 }, appoint: [grave ? "#DCE6FF" : "#FFE6CC", FACE[s] ?? 0.85],
-        lampes: [{ p: [0, 8.4, 0], c: grave ? "#DCE8FF" : "#FFE6BC", i: grave ? 46 : 74, dd: 17 }, { p: [AFFICHE[0] - 0.95, 4.5, AFFICHE[2] + 0.95], c: "#FFD9A0", i: 9, dd: 7 }, { p: joie ? [8, 5.5, -8] : [-9, 4, 9], c: joie ? "#6A9AE8" : "#3A6AB0", i: 26 + 120 * joie, dd: 20 }, { p: [10, 5.5, 5], c: joie ? "#FFB070" : "#B0563A", i: 20 + 130 * joie, dd: 20 }, coin ? { p: [-1.35, S + 2.5, -1.75], c: grave ? "#E6EEFF" : "#FFF0DC", i: 13, dd: 6 } : { p: [0, 7, -9], c: "#FFD8A0", i: 70 * joie, dd: 16 }],
+        lampes: [{ p: [0, 8.4, 0], c: grave ? "#DCE8FF" : "#FFE6BC", i: grave ? 46 : 74, dd: 17 }, { p: [AFFICHE[0] - 0.95, 4.5, AFFICHE[2] + 0.95], c: "#FFD9A0", i: 9, dd: 7 }, { p: joie ? [8, 5.5, -8] : [-9, 4, 9], c: joie ? "#6A9AE8" : "#3A6AB0", i: 26 + 120 * joie, dd: 20 }, { p: [10, 5.5, 5], c: joie ? "#FFB070" : "#B0563A", i: 20 + 130 * joie, dd: 20 }, coin ? (s === "MIA-14" ? { p: [-1.5, S + 3.0, -3.1], c: "#F4F2FA", i: 26, dd: 7 } : s === "MIA-15" ? { p: [-1.35, S + 1.95, -1.4], c: "#FFEBD8", i: 25, dd: 6 } : { p: [-1.35, S + 2.5, -1.75], c: grave ? "#E6EEFF" : "#FFF0DC", i: 13, dd: 6 }) : { p: [0, 7, -9], c: "#FFD8A0", i: 70 * joie, dd: 16 }],
       };
     }
     if (ou === "atlanta") {
@@ -164,7 +160,7 @@ export const LIEU: LieuAtelier = {
     const doux = s === "NYC-11" ? 1 : 0;
     return {
       ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#090A1C", mil: "#10122C", hor: "#171A3A", nuages: 0, nuit: 0, halo: 0 }, envI: 0.5, hemi: ["#8E9CE4", "#3A3358", 0.62], soleil: { dir: [0.2, 1, 0.3], c: doux ? "#FFE4C0" : "#FFF4E2", i: 1.75, ombre: 0.72, zone: 13 }, appoint: ["#FFEEDC", FACE[s] ?? 0.75],
-      lampes: [{ p: [-4.5, 8, 3.2], c: "#DCE6FF", i: 48, dd: 17 }, { p: [4.5, 8, -3.2], c: "#FFE8C8", i: 48, dd: 17 }, { p: [0, 7, 15], c: "#5A6AE0", i: 90, dd: 22 }, { p: [0, 7, -15], c: "#7A4AC0", i: 90, dd: 22 }, { p: [15, 8, 0], c: "#5A6AE0", i: 80, dd: 22 }, { p: [-15, 8, 0], c: "#C05A7A", i: 80, dd: 22 }],
+      lampes: [s === "NYC-04" ? { p: [0.7, S + 3.3, 4.3], c: "#FFEEDC", i: 17, dd: 9 } : { p: [-4.5, 8, 3.2], c: "#DCE6FF", i: 48, dd: 17 }, { p: [4.5, 8, -3.2], c: "#FFE8C8", i: 48, dd: 17 }, { p: [0, 7, 15], c: "#5A6AE0", i: 90, dd: 22 }, { p: [0, 7, -15], c: "#7A4AC0", i: 90, dd: 22 }, { p: [15, 8, 0], c: "#5A6AE0", i: 80, dd: 22 }, { p: [-15, 8, 0], c: "#C05A7A", i: 80, dd: 22 }],
     };
   },
 };

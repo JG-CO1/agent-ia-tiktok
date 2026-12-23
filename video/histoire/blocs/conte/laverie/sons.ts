@@ -9,7 +9,7 @@ import type { PlanGen } from "../../types";
 import { cut, t, type Donnees } from "../atelier/temps";
 import { courbeMarque, musiqueMarque } from "../marque";
 import { chef, duree, lire, valides, type Pt } from "../numbers";
-import { CLIENT, E, PAPI_CLIENT, PAPI_COURT, PAPI_SOIR, PERIODE, ZOE_HONTE, ZOE_VESTE, pas } from "./histoire";
+import { CLIENT, E, PAPI_CLIENT, PAPI_COURT, PAPI_SOIR, PERIODE, ZOE_VESTE, pas } from "./histoire";
 
 const O = (n: string) => `sfx/laverie/${n}.wav`;
 /** Plafonds des sons forts (la voix reste toujours au-dessus). */
@@ -106,7 +106,7 @@ export function sonsLaverie(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   H("renifle", t(d, 8, 18) + 0.32, 0.18); H("goutte-2", t(d, 8, 20), 0.14); H("coeur", t(d, 8, 22) + 0.4, 0.24);
   // ---------------------------------------------------------------- 9 Zoé, puis l'éclat rouge
   H("renifle", cut(d, 9, 0) + 0.02, 0.14); H("goutte-3", t(d, 9, 4) + 0.3, 0.16);
-  pas(ZOE_HONTE(d), 0.86).forEach((x, k) => H(`pas-eau-${1 + (k % 2)}`, x, 0.24));
+  H("tissu", t(d, 9, 5) - 0.1, 0.14); H("pas-eau-1", t(d, 9, 5) + 0.05, 0.16);
   H("charniere", e.porteM, 0.2, { duree: 0.8 });
   H("lueur", e.rouge - 0.2, 0.32, { duck: 0.55 }); H("goutte-1", t(d, 9, 15), 0.14);
   // ---------------------------------------------------------------- 10 Le pull : le motif

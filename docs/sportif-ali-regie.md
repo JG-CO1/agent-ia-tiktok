@@ -45,6 +45,6 @@ Tu écris UN lieu : `lieux/<lieu>/{lieu.ts, plans.ts, sons.ts}` (+ `toile.ts` po
 
 ## Machine partagée et contrôle
 - Planches : `ECHELLE=0.4 PAR_PAGE=12 COLONNES=4 timeout 580 scripts/sous-verrou.sh planche sportif-ali <secondes,…> <lieu>-<n>` (nom de sortie préfixé par ton lieu). Une seule planche à la fois sur la machine : attends ton tour, ne tue rien, n'efface rien que tu n'as pas créé. Pas de rendu vidéo, pas de git, pas d'ElevenLabs, pas de réseau. Fichiers temporaires dans le dossier que l'on te donne.
-- Types : `npx tsc --noEmit --incremental --tsBuildInfoFile <ton dossier>/ts.info -p . | grep ali/lieux/<lieu>` (les autres lieux sont en chantier : ignore leurs erreurs ; si une erreur d'un autre bloque ton rendu, attends deux minutes et recommence).
+- Types : `bash scripts/types.sh ali/lieux/<lieu>` (jamais `npx tsc` directement : la mémoire déborde ; n'importe jamais un fichier avant de l'avoir écrit) (les autres lieux sont en chantier : ignore leurs erreurs ; si une erreur d'un autre bloque ton rendu, attends deux minutes et recommence).
 - Ordre : décors et acteurs → plans → types → détecteur → planche (une image au milieu de chaque plan) → OUVRE-la et corrige (visage caché, trou noir, bras dans un corps, texte coupé, plan vide, cadre répété) → seconde planche → son. Au moins deux passes d'image réellement regardées.
 - Rapport final court : nombre de plans, résultat du détecteur, planches regardées, défauts restants, idées de miniature (seconde + caméra).

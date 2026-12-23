@@ -39,7 +39,7 @@ export function giclee(L: ListeO, T: number, e: EtatTreize): void {
     const o = pt(M, [Math.cos(a) * 0.72, HUB[1] + Math.sin(a) * 0.72, 0.9]), w = u * per * 1.35;
     const p: V3 = [o[0] + Math.cos(a) * v * w, o[1] + Math.sin(a) * v * w + 0.9 * w - 3.6 * w * w, o[2] + (0.1 + 0.9 * alea(g + 3)) * w];
     if (p[1] < 0.05) continue;
-    const q = (0.05 + 0.15 * alea(g + 4) ** 1.6) * lisse(borne(u / 0.12)) * (1 - 0.5 * u);
+    const q = (0.06 + 0.19 * alea(g + 4) ** 1.5) * lisse(borne(u / 0.12)) * (1 - 0.5 * u);
     sp(L, p, [q, q * (1.1 + 0.5 * alea(g + 5)), q], i % 5 === 0 ? "#FFD98A" : BLANC[i % 4], "mat", [0, 0, a]);
   }
   for (let i = 0; i < 15; i++) { const a = -0.2 + (i / 14) * (PI + 0.4); grappe(L, [Math.cos(a) * (1.3 + 0.3 * alea(i)), 0, -5.45 + Math.sin(a) * (0.4 + 0.45 * alea(i * 3))], 0.26 + 0.2 * alea(i * 5) + 0.02 * Math.sin(T * 6 + i), i * 7, 12, 1); }
@@ -52,10 +52,17 @@ export function suinte(L: ListeO, T: number, e: EtatTreize): void {
 }
 const LINGE: Array<[Habit, string]> = [["tshirt", "#58B0E0"], ["chaussette", "#E8604A"], ["serviette", "#F2C84A"], ["calecon", "#E05A8A"], ["pantalon", "#4A62A8"], ["chaussette", "#58B87A"], ["tshirt", "#F2EDE0"], ["serviette", "#7AD0C0"], ["chaussette", "#B06AD0"], ["calecon", "#4AA0D8"], ["tshirt", "#F08A3A"], ["pantalon", "#8A5A48"], ["chaussette", "#F2D048"], ["serviette", "#E88AA8"]];
 /** L'explosion : éclair doré, vague de mousse, gouttes, bulles, linge. `loin` : rien à moins de cette distance de l'objectif. */
-export function explosion(L: ListeO, d: Donnees, T: number, cam: Cam, loin: number): void {
+export function explosion(L: ListeO, d: Donnees, T: number, cam: Cam, loin: number, visage?: V3): void {
   const e = E(d), u = T - e.boum, s = vecu(d, T);
   if (u < 0 || s > 4) return;
-  const vu = (p: V3, m = loin) => p[1] > 0.02 && dist(p, cam.pos) > m;
+  // couloir interdit entre l'objectif et le visage : un cône qui s'ouvre jusqu'à la tête (`g` = taille de l'objet)
+  const f3 = visage ? ([visage[0] - cam.pos[0], visage[1] - cam.pos[1], visage[2] - cam.pos[2]] as V3) : null, l2 = f3 ? f3[0] ** 2 + f3[1] ** 2 + f3[2] ** 2 : 1;
+  const gene = (p: V3, g: number) => {
+    if (!f3) return false;
+    const w: V3 = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]], k = (w[0] * f3[0] + w[1] * f3[1] + w[2] * f3[2]) / l2;
+    return k > 0 && k < 1.12 && Math.hypot(w[0] - k * f3[0], w[1] - k * f3[1], w[2] - k * f3[2]) < 0.6 * k + g * 0.55 + 0.04;
+  };
+  const vu = (p: V3, m = loin, g = 0.5) => p[1] > 0.02 && dist(p, cam.pos) > m && !gene(p, g);
   // éclair doré
   const f = Math.exp(-s / 0.35);
   if (f > 0.03) pq(L, [HUB[0], HUB[1] + 0.2, HUB[2] + 0.5 + s * 2], [5 + 9 * lisse(s / 0.3), 5 + 9 * lisse(s / 0.3)], texHaloDe(OR), { alpha: true, additif: true, brut: 1.1, opac: Math.round(f * 20) / 20 });
@@ -73,14 +80,14 @@ export function explosion(L: ListeO, d: Donnees, T: number, cam: Cam, loin: numb
     const a = alea(i * 13) * 2 * PI, o = 0.75 * Math.sqrt(alea(i * 17)), v = 5 + 11 * alea(i * 19), q = s - 0.42 * alea(i * 23) ** 2;
     if (q < 0) continue;
     const r = q / (1 + 0.3 * q), p: V3 = [Math.cos(a) * (0.4 + o * v * r), HUB[1] + Math.sin(a) * o * v * r + 2.2 * r - 4.4 * q * q, HUB[2] + v * r * 0.9];
-    if (Math.abs(p[0]) > 4.2 || p[1] > 4.4 || !vu(p, Math.min(loin, 0.9))) continue;
+    if (Math.abs(p[0]) > 4.2 || p[1] > 4.4 || !vu(p, Math.min(loin, 0.9), 0.16)) continue;
     const g = 0.045 + 0.085 * alea(i * 29) ** 2;
     sp(L, p, [g, g * 1.25, g * 1.5], i % 3 ? "#FFC860" : "#FFF2C8", i % 3 ? "lum" : "lisse", [0, 0, a], null, 1.35);
   }
   for (let i = 0; i < 46; i++) {
     const a = alea(i * 31) * 2 * PI, v = 2.4 + 5.5 * alea(i * 37), r = s / (1 + 0.8 * s), g = 0.12 + 0.24 * alea(i * 41) ** 2;
     const p: V3 = [Math.cos(a) * (0.4 + 0.55 * v * r), HUB[1] + 0.3 + Math.sin(a) * 0.45 * v * r + 0.7 * s, HUB[2] + v * r];
-    if (Math.abs(p[0]) > 4.1 || p[1] > 4.3 || !vu(p, 1.0) || s > 2.6 + alea(i)) continue;
+    if (Math.abs(p[0]) > 4.1 || p[1] > 4.3 || !vu(p, 1.0, 0.36) || s > 2.6 + alea(i)) continue;
     sp(L, p, [g, g, g], ["#BFE6FF", "#FFD8F0", "#FFF0B0"][i % 3], "verre");
     sp(L, [p[0] - g * 0.2, p[1] + g * 0.24, p[2] + g * 0.2], [g * 0.17, g * 0.17, g * 0.12], "#FFFFFF", "lum", undefined, null, 1.2);
   }
@@ -98,11 +105,11 @@ export function explosion(L: ListeO, d: Donnees, T: number, cam: Cam, loin: numb
     const a = (i / LINGE.length) * 2 * PI + 0.4, q = s - 0.04 - 0.02 * i;
     if (q < 0) return;
     const v = 3.2 + 4.2 * alea(i * 67), r = q / (1 + 0.5 * q), p: V3 = [borne(Math.cos(a) * (0.3 + 1.9 * r) * (0.8 + 0.6 * alea(i)), -2.8, 2.8), Math.max(0.09, HUB[1] + 0.3 + (1.9 + 1.7 * alea(i * 71)) * r + Math.sin(a) * r - 1.75 * q * q), HUB[2] + v * r];
-    if (!vu(p, 1.25)) return;
+    if (!vu(p, 1.25, 0.9)) return;
     const sol = p[1] <= 0.1;
     habit(L, tr(null, p, sol ? [-PI / 2, 0, i] : [q * (2.5 + alea(i) * 4) + i, q * 3 * (alea(i * 3) - 0.3) + i * 2, q * 2 + i]), k, c, k === "chaussette" ? 1.15 : 0.95);
   });
-  eclats(L, s, 0.01, [HUB[0], HUB[1], HUB[2] + 0.2], { n: 42, v: 6, dir: [0, 0.35, 1], c: ["#DFF4FF", "#FFFFFF", "#FFE6B0"], k: "verre", e: 0.12, sol: 0.02 });
+  if (!visage) eclats(L, s, 0.01, [HUB[0], HUB[1], HUB[2] + 0.2], { n: 42, v: 6, dir: [0, 0.35, 1], c: ["#DFF4FF", "#FFFFFF", "#FFE6B0"], k: "verre", e: 0.12, sol: 0.02 });
 }
 /** Mur de mousse contre l'objectif : remplit l'écran juste avant la coupe. */
 export function mur2mousse(L: ListeO, cam: Cam, k: number): void {

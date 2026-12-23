@@ -236,8 +236,8 @@ export function gensManille(d: Donnees, T: number): ActeurM[] {
     const as = respire(assisSur(T, 0.52, E_FRA, 0, { bg: [-0.5, 0.14, -0.42], bd: [-0.5, 0.14, -0.42] }), T, 0, 0.9);
     if (!pov) { as.tete = [0.5 * k01(T, w(175), w(177)), 0.32 - 0.3 * k01(T, w(175), w(177)) + 0.18 * s, 0]; g.push(acteur("frazier", pf, COIN_F.ry, E_FRA, as, ST.frazier, T > stop ? F("bas", "triste", "pince", [0, 0], ["sueur"]) : F("plisse", "plat", "o", [0, 0], ["sueur"]), { posture: "assis", etat: { saisit: ["tabouret"] } })); }
     const pc = COIN_F.coach, vers = mel(Math.atan2(pf[0] - pc[0], pf[2] - pc[2]), Math.atan2(COIN_F.arbitre[0] - pc[0], COIN_F.arbitre[2] - pc[2]) - 0.35, s), ep = pt(squelette(pf, COIN_F.ry, as, E_FRA).torse, [-0.62, 1.2, 0.12]);
-    let q: Pose = plante(pc, vers, 0.97, { ...debout(T, 2), torse: 0.1 * (1 - s), y: -0.03, bd: mixM([-0.25, 0.15, -0.6], [-2.55 + 0.22 * Math.sin(T * 9), 0.18, -0.2], s), bg: [-0.2, 0.1, -0.3], tete: [0, 0.05, 0] });
-    if (s < 0.05) { const cq = squelette(pc, vers, q, 0.97); q = { ...q, bg: mixM(brasVers(cq, "g", ep).m, [-0.5, 0.12, -0.9], k01(T, stop - 0.85, stop - 0.5)) }; } else q.bg = mixM([-0.5, 0.12, -0.9], [-0.2, 0.1, -0.3], s);
+    let q: Pose = plante(pc, vers, 0.97, { ...debout(T, 2), torse: 0.1 * (1 - s), y: -0.03, bd: [-0.25, 0.15, -0.6], bg: [-0.2, 0.1, -0.3], tete: [0, 0.05, 0] });
+    if (s < 0.05) { const cq = squelette(pc, vers, q, 0.97); q = { ...q, bg: mixM(brasVers(cq, "g", ep).m, [-0.5, 0.12, -0.9], k01(T, stop - 0.85, stop - 0.5)) }; } else q.bg = mixM([-0.5, 0.12, -0.9], [-2.55 + 0.22 * Math.sin(T * 9), 0.18, -0.2], s); // « stop » : le bras du côté de l'arbitre, jamais devant Frazier
     const non = T > stop ? 0.28 * Math.sin((T - stop) * 11) * Math.exp(-(T - stop) / 0.9) : 0;
     q.tete = s > 0.5 ? [non, 0, 0] : regarde(pc, vers, 0.97, [pf[0], SOL + 1.9, pf[2]]);
     if (pov) { // il se penche vers son boxeur : on le voit par ses yeux

@@ -74,10 +74,10 @@ export function treize(L: ListeO, e: EtatTreize): void {
   cy(L, [0, T13.y, -0.66], [1.34, 0.04, 1.34], dore > 0.1 ? "#FFC25A" : "#262A30", dore > 0.1 ? "lum" : "metal", [PI / 2, 0, 0], M, 0.55 * dore, false);
   const face = (zz: number, d: number, tex: THREE.Texture, o: object, a = e.tour) => pq(L, [0, 0, 0], [d, d], tex, { M: tr(M, [0, T13.y, zz], [0, 0, a]), ...o });
   if (e.plein === "eau") {
-    face(z - 0.5, 1.3, texTourb(0), { alpha: true, brut: 0.4 + 0.2 * e.lux });
+    face(z - 0.5, 1.3, texTourb(0), { alpha: true, brut: 0.4 + 0.25 * e.lux });
     const linge: Array<[Habit, string, number]> = [["tshirt", "#D8483A", 0.62], ["chaussette", "#3E8FD0", 0.95], ["serviette", "#4FA878", 0.52], ["chaussette", "#8A5AC0", 0.9]];
     linge.forEach(([k, c, q], i) => { const a = e.tour + i * (PI / 2) + 0.25 * Math.sin(e.tour * 0.7 + i), r = 0.34 + 0.05 * Math.sin(e.tour * 1.3 + i * 2); habit(L, tr(M, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.3 + 0.03 * i], [0.25 * Math.sin(e.tour + i), 0.2, a - PI / 2]), k, c, q * 0.72); });
-    for (let i = 0; i < 26; i++) { const a = e.tour * (1.1 + 0.05 * (i % 3)) + i * 2.4, r = 0.16 + 0.42 * Math.sqrt(alea(i)), q = 0.07 + 0.11 * alea(i * 3); sp(L, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.14 + 0.05 * alea(i * 7)], [q, q, q * 0.6], i % 4 ? "#FFF3DA" : "#FFD98A", "mat", undefined, M); }
+    for (let i = 0; i < 26; i++) { const a = e.tour * (1.1 + 0.05 * (i % 3)) + i * 2.4, r = 0.16 + 0.42 * Math.sqrt(alea(i)), q = 0.07 + 0.11 * alea(i * 3); sp(L, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.14 + 0.05 * alea(i * 7)], [q, q, q * 0.6], i % 4 ? "#FFF3DA" : "#FFD98A", e.lux > 1.3 && i % 2 ? "lum" : "mat", undefined, M, 0.72); }
   } else if (e.plein === "chemise") {
     // une chemise à carreaux monte, retombe, remonte
     const a = -e.tour * 1.0 + 1.2, r = 0.27, C = tr(M, [Math.cos(a) * r, T13.y + Math.sin(a) * r, z - 0.42], [0.2, 0.25, a + 0.6]);

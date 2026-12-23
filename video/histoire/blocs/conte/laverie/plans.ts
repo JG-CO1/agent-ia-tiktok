@@ -29,14 +29,14 @@ export const PLANS_LAVERIE: PlanGen[] = [
   // 0 — l'impossible est déjà en train d'arriver
   P("saute", "La treize saute, papi tire sur la chaîne", 0, 0, (c) => {
     const s = secousse(c.T, 0.03 + 0.03 * (1 - saut0(c.T) / 0.22)), k = E0(c.p);
-    return v(tr3([mel(-0.1, 0.02, k), 1.75, mel(-1.2, -1.45, k)], s), [0.06, 1.3, -5.4], 60, { ...OR, expo: 1.2 }, { sy: 0.63, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), flou: 0.0025 });
+    return v(tr3([mel(-0.1, 0.02, k), 1.75, mel(-1.2, -1.45, k)], s), [0.06, 1.3, -5.4], 60, { ...OR, expo: 1.2 }, { sy: 0.655, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18), flou: 0.0025 });
   }),
   // 1 — gros plan : Zoé éclairée d'or
   P("zoeOr", "Zoé, stupéfaite, éclairée d'or", 0, 8, (c) => v(tr3([mel(-0.3, -0.12, lisse(c.p)), 1.88, mel(-5.3, -5.22, c.p)], secousse(c.T, 0.012)), [0.1, 1.97, -3.35], 46, OR, { gros: true, sy: 0.42, sx: 0.47 })),
   // 2 — la laverie vue de la rue, sous la pluie
   P("facade", "La façade sous la pluie", 1, 0, (c) => v([mel(-1.2, -0.5, lisse(c.p)), mel(1.6, 1.8, c.p), mel(17.2, 16.2, c.p)], [0.12, 3.0, 7.1], 50, NUIT, { sy: 0.4, flou: 0.0025 })),
   // 3 — les douze
-  P("douze", "Douze machines normales", 1, 6, (c) => v([mel(-1.75, -1.35, lisse(c.p)), mel(2.1, 1.9, c.p), mel(1.6, 0.9, lisse(c.p))], [mel(1.15, 1.1, c.p), 1.72, -3.9], 66, NEON, { sy: 0.43, flou: 0.0022, focus: 4.6 })),
+  P("douze", "Douze machines normales", 1, 6, (c) => v([mel(-1.75, -1.35, lisse(c.p)), mel(2.1, 1.9, c.p), mel(1.6, 0.9, lisse(c.p))], [mel(1.02, 0.98, c.p), 1.72, -3.9], 68, NEON, { sy: 0.43, flou: 0.0022, focus: 4.6 })),
   // 4 — la treize : travelling jusqu'au cadenas
   P("treize", "Et la treize", 1, 10, (c) => {
     const q = lisse(Math.min(1, c.p * 1.12)), pos = mel3([0.75, 1.9, -0.7], [0.42, 1.5, -3.75], q), s = mel3([0, 1.75, -5.6], [0.0, 1.32, -5.4], q);
@@ -46,29 +46,30 @@ export const PLANS_LAVERIE: PlanGen[] = [
   P("client", "Le panier sur la treize", 2, 5, (c) => {
     // la caméra reste devant la machine et suit le panier du regard : visage du client, puis visage de papi
     const e = E(D(c)), b = lisse((c.T - e.pose - 0.35) / (e.prend - e.pose - 0.2)), x = mel(-1.05, 1.2, b);
-    return v([mel(0.15, -0.1, b), 1.6, -1.35], [x, 2.15, -6.0], 55, NEON, { sy: 0.4, flou: 0.0035 });
+    return v([mel(0.55, -0.65, b), 1.85, -1.4], [x, 2.15, -6.0], 55, NEON, { sy: 0.4, flou: 0.0035 });
   }),
   // 6 — gros plan : « Pas sur elle. »
   P("pasSurElle", "« Pas sur elle. »", 2, 19, (c) => v([mel(1.02, 1.12, c.p), 2.28, mel(-3.42, -3.5, c.p)], [1.92, 2.34, -5.42], 46, NEON, { gros: true, sy: 0.4, sx: 0.5 })),
   // 7 — gros plan : Zoé n'est pas convaincue
   P("zoeDoute", "Genre… c'est quelqu'un ?", 3, 0, (c) => v([mel(-0.42, -0.48, lisse(c.p)), 2.0, mel(-4.98, -4.9, c.p)], [-1.46, 1.99, -3.24], 48, NEON, { gros: true, sy: 0.41, sx: 0.5 })),
   // 8 — le soir
-  P("soir", "Papi s'assoit devant elle", 4, 0, (c) => v([mel(1.35, 1.0, lisse(c.p)), 1.62, mel(2.7, 1.9, lisse(c.p))], [0.1, 1.72, -5.0], 44, NUIT, { sy: 0.42, flou: 0.0035 })),
+  P("soir", "Papi s'assoit devant elle", 4, 0, (c) => v([mel(-3.95, -3.6, lisse(c.p)), 2.3, mel(-2.35, -2.6, lisse(c.p))], [0.1, 1.72, -4.0], 60, NUIT, { sy: 0.44, flou: 0.003 })),
   // 9 — gros plan : il lui raconte sa journée
   P("raconte", "Il lui raconte sa journée", 4, 10, (c) => v([mel(0.86, 0.68, c.p), 1.86, -5.3], [0.0, 2.12, -3.06], 43, NUIT, { gros: true, sy: 0.39, flou: 0.0075 })),
   // 10 — Zoé l'épie derrière une rangée
   P("epie", "Zoé l'épie", 4, 16, (c) => v([mel(2.35, 2.5, lisse(c.p)), 2.16, mel(0.35, 0.55, c.p)], [3.38, 1.92, 2.8], 40, NUIT, { gros: true, sy: 0.38, flou: 0.0075 })),
   // 11 — la clé dans la veste
   P("veste", "La clé dans la veste", 5, 0, (c) => {
+    // la caméra est du côté de la porte : elle guette vers nous, puis lève la clé
     const e = E(D(c)), z = lisse((c.T - e.cle + 0.5) / 0.9);
-    return v(mel3([1.75, 2.0, 5.35], [2.3, 2.02, 5.05], z), mel3([3.2, 1.78, 3.1], [3.56, 1.95, 3.4], z), mel(50, 44, z), NUIT, { sy: 0.4, sx: mel(0.5, 0.48, z), flou: mel(0.004, 0.007, z) });
+    return v(mel3([3.45, 2.05, 6.0], [3.42, 2.02, 5.28], z), mel3([3.62, 1.86, 3.2], [3.56, 1.98, 3.3], z), mel(47, 46, z), NUIT, { sy: 0.4, sx: mel(0.5, 0.45, z), flou: mel(0.004, 0.007, z) });
   }),
   // 12 — gros plan : Clic.
-  P("clic", "Clic.", 5, 10, (c) => v([-0.6, 1.28, mel(-4.28, -4.34, c.p)], [0.1, 0.99, -5.12], 40, OR, { gros: true, sy: 0.42, flou: 0.007 })),
+  P("clic", "Clic.", 5, 10, (c) => v([mel(-0.42, -0.36, c.p), 1.16, mel(-3.72, -3.82, c.p)], [0.07, 1.02, -5.1], 37, OR, { gros: true, sy: 0.4, flou: 0.006 })),
   // 13 — elle tire… tout explose
   P("tire", "Elle tire, et tout explose", 5, 12, (c) => {
     const e = E(D(c)), u = c.T - e.boum, s = secousse(c.T, u > 0 ? 0.14 * Math.exp(-u / 0.35) : 0.012 + 0.02 * c.p), q = lisse(Math.max(0, u + 0.1) / 0.55);
-    return v(tr3([mel(-0.7, 0.25, q), 1.55, mel(-1.6, 0.5, q)], s), [mel(0.5, 0.4, q), 1.5, -5.05], 54, OR, { sy: 0.42, flou: 0.003 });
+    return v(tr3([mel(-1.5, 0.25, q), 1.65, mel(-2.5, 0.5, q)], s), [mel(0.52, 0.4, q), mel(1.62, 1.5, q), -5.05], 54, OR, { sy: 0.42, flou: 0.003 });
   }),
   // 14 — au ralenti : Zoé emportée jusqu'au banc
   P("vague", "Tout est sorti d'un coup", 6, 0, (c) => {
@@ -76,7 +77,7 @@ export const PLANS_LAVERIE: PlanGen[] = [
     return v(tr3([mel(1.55, 1.25, k), mel(1.75, 1.35, k), zc], secousse(c.T, 0.015)), [q.p[0] - 0.05, q.p[1] + mel(1.3, 1.0, k), q.p[2]], mel(52, 47, k), OR, { sy: 0.43, flou: 0.0045 });
   }),
   // 15 — papi arrive en courant
-  P("accourt", "Papi arrive en courant", 7, 0, (c) => v(tr3([mel(0.5, 0.7, lisse(c.p)), 1.25, -3.2], secousse(c.T, 0.012)), [mel(0.78, 0.76, c.p), 1.6, 0.9], 57, BLEU, { sy: 0.41, flou: 0.003 })),
+  P("accourt", "Papi arrive en courant", 7, 0, (c) => v(tr3([mel(0.5, 0.7, lisse(c.p)), 1.25, -3.2], secousse(c.T, 0.012)), [mel(0.64, 0.66, c.p), 1.6, 0.9], 58, BLEU, { sy: 0.41, flou: 0.003 })),
   // 16 — gros plan : il ne crie pas, il regarde la machine
   P("regard", "Il regardait la machine", 7, 5, (c) => v([mel(1.0, 1.3, lisse(c.p)), 2.2, mel(-1.05, -0.95, c.p)], [mel(1.66, 1.8, lisse((c.p - 0.5) * 3)), 2.31, 1.05], 52, BLEU, { gros: true, sy: 0.41 })),
   // 17 — plus un bruit
@@ -91,10 +92,7 @@ export const PLANS_LAVERIE: PlanGen[] = [
   // 20 — gros plan : les larmes
   P("larmes", "J'ai jamais pu l'arrêter", 8, 19, (c) => v([mel(-0.48, -0.38, c.p), 2.14, mel(-3.5, -3.56, c.p)], [mel(1.2, 1.16, c.p), 2.33, -4.7], 50, BLEU, { gros: true, sy: 0.4 })),
   // 21 — Zoé honteuse
-  P("honte", "Trop bête", 9, 0, (c) => {
-    const q = lisse(c.p * 1.1);
-    return v([mel(1.35, 1.5, q), mel(1.75, 1.95, q), mel(-5.15, -5.3, q)], mel3([-0.33, 1.66, -2.9], [-0.35, 1.7, -4.45], lisse((c.T - t(D(c), 9, 5)) / 1.0)), mel(46, 54, q), BLEU, { sy: 0.42, flou: 0.005 });
-  }),
+  P("honte", "Trop bête", 9, 0, (c) => v([mel(0.72, 0.5, lisse(c.p)), 1.86, mel(-1.75, -2.05, lisse(c.p))], [mel(-0.18, -0.22, c.p), 1.92, -4.15], 45, BLEU, { gros: true, sy: 0.4, sx: 0.47, flou: 0.0045 })),
   // 22 — du fond du tambour : un éclat rouge
   P("fond", "Un truc rouge, au fond", 9, 8, (c) => v([0.02, mel(1.5, 1.44, c.p), mel(-6.98, -6.86, c.p)], [0.04, mel(1.32, 1.2, lisse(c.p)), -5.6], 66, BLEU, { sy: 0.46, flou: 0.004, focus: mel(1.7, 1.05, lisse((c.T - E(D(c)).rouge + 0.7) / 0.6)) })),
   // 23 — le pull, avec son prénom

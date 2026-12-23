@@ -15,6 +15,7 @@ import { PLANS as PLANS_ALI, LIEUX_IDS_ALI } from "../../video/histoire/blocs/co
 import { PLANS as PLANS_CURIE, LIEUX_IDS_CURIE } from "../../video/histoire/blocs/conte/curie/plans";
 import { PLANS as PLANS_ZIDANE, LIEUX_IDS_ZIDANE } from "../../video/histoire/blocs/conte/zidane/plans";
 import { PLANS as PLANS_EINSTEIN, LIEUX_IDS_EINSTEIN } from "../../video/histoire/blocs/conte/einstein/plans";
+import { PLANS as PLANS_LEONARD, LIEUX_IDS_LEONARD } from "../../video/histoire/blocs/conte/leonard/plans";
 import { preparerAtelier } from "../../video/histoire/blocs/conte/atelier/temps";
 
 const id = process.argv[2] ?? "longue-dimanche";
@@ -24,7 +25,7 @@ const lebron = spec.mise_en_scene === "lebron";
 const messi = spec.mise_en_scene === "messi";
 const ronaldo = spec.mise_en_scene === "ronaldo";
 /** Longues du nouveau moteur (atelier) : une ligne par vidéo. */
-const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI }, curie: { PLANS: PLANS_CURIE, LIEUX: LIEUX_IDS_CURIE }, zidane: { PLANS: PLANS_ZIDANE, LIEUX: LIEUX_IDS_ZIDANE }, einstein: { PLANS: PLANS_EINSTEIN, LIEUX: LIEUX_IDS_EINSTEIN } };
+const ATELIER: Record<string, { PLANS: any[]; LIEUX: string[] }> = { ali: { PLANS: PLANS_ALI, LIEUX: LIEUX_IDS_ALI }, curie: { PLANS: PLANS_CURIE, LIEUX: LIEUX_IDS_CURIE }, zidane: { PLANS: PLANS_ZIDANE, LIEUX: LIEUX_IDS_ZIDANE }, einstein: { PLANS: PLANS_EINSTEIN, LIEUX: LIEUX_IDS_EINSTEIN }, leonard: { PLANS: PLANS_LEONARD, LIEUX: LIEUX_IDS_LEONARD } };
 const atelier = ATELIER[spec.mise_en_scene];
 const PLANS = atelier ? atelier.PLANS : ronaldo ? PLANS_RONALDO : messi ? PLANS_MESSI : lebron ? PLANS_LEBRON : sportif ? PLANS_SPORTIF : PLANS_LONGUE;
 const BASE = atelier ? spec.mise_en_scene : ronaldo ? "ronaldo" : messi ? "messi" : lebron ? "lebron" : sportif ? "sportif" : "longue";

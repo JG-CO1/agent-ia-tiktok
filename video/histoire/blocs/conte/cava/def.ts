@@ -207,6 +207,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (T > e.col) Lp.push({ p: pt(sa.tete, [-0.3, 0.05, 0.85]), c: JAUNE, i: 0.35 * et.visage * et.lum / 2.2, dd: 3.2 });
     if (T > e.tremble) Lp.push({ p: pt(sa.torse, [0, 0.6, 1.0]), c: "#FFC060", i: 0.4 * (et.lum - 1.8), dd: 6 });
   }
+  { const q = (t: number) => Math.abs(T - t) < 0.02; if (q(34.2)) Lp.splice(2, 9); if (q(34.4)) Lp.splice(1, 1); if (q(34.6)) Lp.splice(0, 1); } // TEST
   if (boum) Lp.push({ p: [S[0] + 1.0, 2.5, S[2] + 2.1], c: "#FFD894", i: 70 * Math.exp(-sm / 0.08) + 4 * Math.exp(-sm / 0.7) + 1.6, dd: 14 });
   return { ...ECLAIRAGES.interieurNuit, hemi: [triste > 0.5 ? "#8A8CC8" : "#A294B8", "#5A4238", mel(0.62, 0.56, triste) + 0.12 * apres], envI: 0.24, appoint: ["#FFDCB8", 0.17], lampes: Lp };
 }

@@ -198,14 +198,13 @@ export function bouteille(L: ListeO, p: V3): void {
   cy(L, [p[0], p[1] + 0.2, p[2]], [0.17, 0.4, 0.17], "#CFE4EA", "lisse", undefined, null, undefined, false); cy(L, [p[0], p[1] + 0.47, p[2]], [0.07, 0.16, 0.07], "#F4F0E6", "tissu", undefined, null, undefined, false);
 }
 /**
- * Gants de boxe LISSES : une boule nette, un pouce, une couture, une manchette blanche. À dessiner à la place de l'accessoire « gants » du moteur, dont la
+ * Gants de boxe LISSES : une boule nette, un pouce, une manchette blanche. À dessiner à la place de l'accessoire « gants » du moteur, dont la
  * boîte intérieure perce la sphère aux coins (pointes) et dont le relief de cuir bosselle la boule.
  */
 export function gantsLisses(L: ListeO, coudes: { coudeG: M4; coudeD: M4 }, c: string): void {
   for (const [k, s] of [[coudes.coudeG, 1], [coudes.coudeD, -1]] as Array<[M4, number]>) {
     sp(L, [0, -0.53, 0.03], [0.55, 0.52, 0.59], c, "lisse", undefined, k);
     sp(L, [-s * 0.215, -0.43, 0.17], [0.19, 0.33, 0.23], teinte(c, 1.1), "lisse", [0.35, 0, s * 0.12], k);
-    cy(L, [0, -0.53, 0.03], [0.558, 0.014, 0.598], teinte(c, 0.62), "lisse", [0.12, 0, 0], k, undefined, false);
     bx(L, [0, -0.29, 0], [0.43, 0.19, 0.44], "#F4F0E8", "mat", undefined, k, undefined, false); bx(L, [0, -0.29, 0], [0.44, 0.05, 0.45], c, "lisse", undefined, k, undefined, false);
   }
 }

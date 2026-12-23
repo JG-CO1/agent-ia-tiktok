@@ -57,16 +57,16 @@ export const PLANS: PlanLong[] = [
   pl("31", "Le bulletin", 1, 195, (c) => tr2(c, [0.35, 2.75, 1.35], [0.2, 2.5, 1.1], [0.12, 1.2, 0.16], [0.12, 1.2, 0.18], [40, 40], 0.5, 0.45, MOYEN)),
   pl("32", "Des profs veulent lui refuser son diplôme", 1, 200, (c) => tr2(c, [-2.0, 2.75, 4.1], [-1.1, 2.55, 3.6], [0.7, 1.7, -0.5], [0.9, 1.7, -0.5], [42, 40], 0.5, 0.46, MOYEN)),
   pl("33", "Le directeur refuse", 1, 209, (c) => tr2(c, [1.9, 1.75, 1.75], [1.0, 1.72, 1.45], [-3.2, 2.2, 0.1], [-3.0, 2.15, 0.1], [40, 40], 0.42, 0.44, MOYEN)),
-  pl("34", "Ce gamin-là", 1, 218, (c) => { const h = tete(c, "directeur", M1(D(c), 220)), pos = m3([2.9, 2.35, -7.05], [3.05, 2.4, -6.75], lisse(c.p)); return { cam: vise(pos, h, 38, 0.4, 0.43), cine: { ...GROS, ouverture: 0.0007, focus: mel(dist(pos, h) - 0.3, 1.7, k01(c.p, 0.6, 0.9)) } }; }),
+  pl("34", "Ce gamin-là", 1, 218, (c) => { const h = tete(c, "directeur", M1(D(c), 220)), pos = m3([3.86, 2.3, -7.5], [3.94, 2.34, -7.2], lisse(c.p)); return { cam: vise(pos, h, 36, 0.58, 0.43), cine: { ...GROS, ouverture: 0.0007, focus: mel(dist(pos, h) - 0.3, 1.7, k01(c.p, 0.6, 0.9)) } }; }),
   pl("35", "Il ira loin", 1, 224, (c) => { const z = -9.5 - 2.5 * (c.T - cut(D(c), 1, 224)), pos: V3 = [mel(-1.5, -1.1, c.p), mel(0.9, 1.2, c.p), z - mel(3.3, 2.9, c.p)]; return { cam: vise(pos, [0, 2.1, z], 48, 0.5, 0.43), cine: { ...MOYEN, focus: 3.1 } }; }),
-  pl("36", "Très loin", 1, 229, (c) => { const k = c.p; return { cam: vise([mel(1.2, 0.35, k), mel(1.0, 1.35, k), mel(-9.9, -19.6, lisse(k))], [0, mel(2.0, 2.35, k), -29], mel(48, 46, k), 0.5, 0.46), cine: { focus: mel(5, 9.5, k), ouverture: 0.0003, bloom: 0.42 } }; }),
+  pl("36", "Très loin", 1, 229, (c) => { const k = c.p; return { cam: vise([mel(1.2, 0.35, k), mel(1.0, 1.35, k), mel(-9.9, -19.6, lisse(k))], [0, mel(2.0, 2.35, k), -29], mel(48, 46, k), 0.5, 0.46), cine: { focus: mel(5, 9.5, k), ouverture: 0.0003, bloom: 0.2 } }; }),
 
   // ================================================================ CHAPITRE 2 — la médaille
   pl("40", "La médaille autour du cou", 2, 180, (c) => { const m = marcheNY(D(c), c.T).p, k = lisse(borne((c.p - 0.3) / 0.6)), pos: V3 = [m[0] + 0.45, mel(1.75, 2.2, k), m[2] + 2.15]; return { cam: vise(pos, [m[0], mel(1.72, 2.4, k), m[2]], 38, 0.46, 0.45), cine: { ...GROS, focus: 1.95 } }; }),
   pl("41", "New York", 2, 186, (c) => { const m = marcheNY(D(c), c.T).p, pos: V3 = [m[0] + mel(2.5, 1.9, c.p), mel(0.75, 0.95, c.p), m[2] + mel(4.9, 4.3, c.p)]; return { cam: vise(pos, [m[0] + 0.1, 2.0, m[2]], 58, 0.32, 0.62), cine: { focus: 5, ouverture: 0.0002 } }; }),
   pl("42", "Le défilé", 2, 196, (c) => { const v = voitureDefile(D(c), c.T); return tr2(c, [-3.5, 1.5, 4.9], [-2.7, 1.75, 5.2], [0, 2.75, v[2] - 1.6], [0, 2.75, v[2] - 1.6], [46, 42], 0.52, 0.45, { ouverture: 0.0004 }); }),
   pl("43", "Il entre au restaurant", 2, 202, (c) => tr2(c, [0.2, 2.3, -1.5], [0.7, 2.2, -0.7], [3.2, 2.1, 4.3], [3.1, 2.1, 3.2], [44, 42], 0.52, 0.45, MOYEN)),
-  pl("44", "On refuse de le servir", 2, 212, (c) => tr2(c, [4.15, 2.65, 4.3], [3.95, 2.6, 4.0], [2.95, 2.4, 0.72], [2.95, 2.4, 0.72], [36, 35], 0.44, 0.42, MOYEN)),
+  pl("44", "On refuse de le servir", 2, 212, (c) => tr2(c, [4.8, 2.6, 4.25], [4.65, 2.55, 4.0], [2.95, 2.4, 0.72], [2.95, 2.4, 0.72], [36, 35], 0.47, 0.42, MOYEN)),
   pl("45", "Champion olympique", 2, 218, (c) => { const d = D(c), k = lisse(k01(c.T, M2(d, 221), M2(d, 223))), pos = m3([2.05, 2.4, 0.75], [2.2, 2.1, 1.0], lisse(c.p)), s = m3([2.85, 2.48, 2.55], [2.85, 1.95, 2.6], k); return { cam: vise(pos, s, 36, 0.5, 0.43), cine: { ...GROS, focus: dist(pos, s) - 0.25 } }; }),
   pl("46", "Même pas une place à table", 2, 224, (c) => tr2(c, [-2.9, 4.9, 4.5], [-2.3, 4.5, 4.2], [1.3, 1.1, 0.9], [1.4, 1.1, 1.0], [52, 50], 0.5, 0.47, { ouverture: 0.0002 })),
   pl("47", "La vitre embuée", 2, 232, (c) => tr2(c, [-4.9, 1.95, 9.6], [-4.3, 1.95, 9.2], [-1.5, 2.3, 5.8], [-0.9, 2.3, 5.8], [42, 42], 0.5, 0.45, { ...MOYEN, focus: mel(4.6, 5.2, c.p) })),
@@ -89,9 +89,9 @@ export const PLANS: PlanLong[] = [
   pl("64", "La première", 6, 225, (c) => tr2(c, [20.3, 1.8, 1.7], [20.7, 1.9, 1.1], [22.6, 3.1, -4.2], [22.4, 3.0, -4.2], [46, 45], 0.52, 0.46, { ouverture: 0.0003 })),
   pl("65", "Un gamin entre", 6, 227, (c) => tr2(c, [0.7, 1.55, 6.4], [-0.1, 1.65, 5.9], [5.7, 1.95, 2.6], [4.2, 1.8, 2.8], [42, 42], 0.55, 0.45, MOYEN)),
   pl("66", "Le vélo rouge", 6, 238, (c) => tr2(c, [-3.35, 1.25, 2.75], [-3.7, 1.12, 2.25], [-5.7, 0.86, 0.45], [-5.7, 0.84, 0.45], [40, 38], 0.4, 0.5, MOYEN)),
-  pl("67", "Et toi ?", 6, 245, (c) => tr2(c, [0.0, 1.7, 7.0], [0.25, 1.7, 6.0], [0.85, 1.5, 2.7], [0.85, 1.58, 2.7], [36, 35], 0.55, 0.45, MOYEN)),
+  pl("67", "Et toi ?", 6, 245, (c) => tr2(c, [3.7, 1.5, 5.7], [3.1, 1.55, 5.1], [0.85, 1.5, 2.7], [0.85, 1.58, 2.7], [38, 37], 0.64, 0.45, MOYEN)),
   pl("68", "T'en fais quoi ?", 6, 256, (c) => { // dernier plan : du visage au large, un seul recul continu ; à gauche, le vélo
-    const f = M6(D(c), 259), k = lisse(borne((c.T - f + 0.3) / 9.6)) * 0.94 + 0.06 * c.p, pos = m3([0.72, 1.72, 4.75], [1.35, 2.35, 10.0], k), s = m3([0.85, 1.72, 2.75], [-1.15, 1.75, 0], lisse(k));
+    const f = M6(D(c), 259), k = lisse(borne((c.T - f + 0.3) / 11.6)) * 0.94 + 0.06 * c.p, pos = m3([0.72, 1.72, 4.75], [1.35, 2.35, 10.0], k), s = m3([0.85, 1.72, 2.75], [-1.15, 1.75, 0], lisse(k));
     return { cam: vise(pos, s, mel(36, 44, k), mel(0.54, 0.5, k), mel(0.44, 0.47, k)), cine: { ouverture: mel(0.001, 0.00015, k01(k, 0.1, 0.7)), flou: mel(0.0085, 0.004, k), focus: mel(1.8, 8.5, k) } };
   }),
 ];

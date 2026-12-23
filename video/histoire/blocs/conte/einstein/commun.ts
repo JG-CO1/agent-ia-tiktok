@@ -72,6 +72,7 @@ export const aiguille = (T: number, t0: number, cap: number, d = 2.4): number =>
 export function boussole(L: ListeO, M: M4, a: number, e = 1, ouvert = 1): void {
   const N = tr(M, [0, 0, 0], undefined, e);
   cy(L, [0, -0.03, 0], [0.6, 0.12, 0.6], "#B8842E", "metal", undefined, N, undefined, false); cy(L, [0, 0.035, 0], [0.62, 0.03, 0.62], "#E8B84A", "metal", undefined, N, undefined, false);
+  cy(L, [0, 0.036, 0], [0.55, 0.032, 0.55], "#FBF4E0", "papier", undefined, N, undefined, false); // fond rond : le papier carré du cadran s'y perd
   pq(L, [0, 0.054, 0], [0.4, 0.4], texCadran(), { r: [-PI / 2, 0, 0], M: N });
   for (let i = 0; i < 24; i++) { const u = (i * PI) / 12; bx(L, [Math.sin(u) * 0.285, 0.06, Math.cos(u) * 0.285], [0.078, 0.05, 0.035], "#F2CC6A", "metal", [0, u, 0], N, undefined, false); }
   const A = tr(N, [0, 0.085, 0], [0, -a, 0]);

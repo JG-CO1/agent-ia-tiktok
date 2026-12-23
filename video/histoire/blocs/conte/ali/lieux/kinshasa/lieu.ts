@@ -92,7 +92,7 @@ function effets(d: Donnees, T1: number, cam: Vue, ou: string): ListeO {
     const T = souvenir(d, T1), L = liste(), { c, o, w } = K(d), en = ferveur(d, T);
     if (ou === "ceintures") {
       const n = T < c(226) ? 2 : 3, t3 = w(234) - 0.1;
-      for (let i = 0; i < n; i++) { const k = i < 2 ? 1 : k01(T, t3 - 0.55, t3 + 0.35); ceintureSur(L, i, k, T); projo(L, [CX[i], 7.2, 0.9], T < c(226) ? 1 : [k01(T, w(226), w(226) + 0.1), k01(T, w(230), w(230) + 0.1), k01(T, t3 - 0.6, t3 - 0.4)][i], cam, { l: 3.4, h: 6.4, force: 0.34, e: 0.8 }); }
+      for (let i = 0; i < n; i++) { const k = i < 2 ? 1 : k01(T, t3 - 0.55, t3 + 0.35); ceintureSur(L, i, k, T); projo(L, [CX[i], 7.2, 0.9], T < c(226) ? 1 : [k01(T, w(226), w(226) + 0.1), k01(T, w(230), w(230) + 0.1), k01(T, t3 - 0.6, t3 - 0.4)][i], cam, { l: 3.2, h: 6.4, force: 0.6, e: 0.9, c: "#FFE9C0" }); }
       poussiere(L, T, { c: [0, 2.6, 0.6], s: [10, 4.5, 3] }, 60, "#FFE8B8", 1.2);
       if (T > t3 + 0.3 && T < t3 + 1.3) for (let i = 0; i < 26; i++) { const a = alea(i * 3) * 2 * PI, u = T - t3 - 0.3, r = 0.5 + u * (1.4 + 2 * alea(i)); sp(L, [3.3 + Math.cos(a) * r, 1.8 + Math.sin(a) * r * 0.8 - u * u, 0.5], [0.05, 0.05, 0.05], "#FFE08A", "lum", undefined, null, 2.4 * (1 - u)); }
       return L;
@@ -103,7 +103,7 @@ function effets(d: Donnees, T1: number, cam: Vue, ou: string): ListeO {
       for (const p of LAMPES) projo(L, [p[0], 9.6, p[2]], 0.9, cam, { c: "#FFD27A", l: 3.4, h: 8, force: 0.22 });
       fumee(L, T, [0, 6, -4], [30, 6, 16], 12, cam, 0.42, 0.5); fumee(L, T, [0, 5, 10], [30, 5, 6], 5, cam, 0.3, 0.5);
       poussiere(L, T, { c: [0, 4, 0], s: [9, 5, 9] }, 50, "#FFD890", 1.1);
-      if (T >= c(161) && T < c(163)) tableau(L, [0, 7.9, -7.4], 0, 6.8, "14"); else tableau(L, [0, 8.6, -7.4], 0, 4.6, T < c(161) ? (T < c(148) ? "1" : "6") : "14");
+      if (T >= c(161) && T < c(163)) tableau(L, [0, 6.05, -7.4], 0, 6.6, "14"); else tableau(L, [0, 8.6, -7.4], 0, 4.6, T < c(161) ? (T < c(148) ? "1" : "6") : "14");
       coupsVisibles(L, T, coupsManille(d), (t) => gensManille(d, t), cam);
       return L;
     }
@@ -129,7 +129,7 @@ function effets(d: Donnees, T1: number, cam: Vue, ou: string): ListeO {
       // le vélo rouge, seul sous un projecteur, au milieu du ring
       const k = k01(T, w0v(d) - 0.12, w0v(d) + 0.05);
       velo(L, poseVelo([0.1, SOL + 0.012, 0.1], 0.95, 0.05), { guidon: 0.32, bequille: true, T, roue: 0.5 + 2.2 * (1 - Math.exp(-(T - o(45)) * 0.7)) });
-      projo(L, [0.2, 8.6, 0.2], k, cam, { l: 4.2, h: 7.6, force: 0.9, e: 1.2, c: "#FFF4DC" });
+      projo(L, [0.2, 8.6, 0.2], k, cam, { l: 4.2, h: 7.6, force: 0.55, e: 1.2, c: "#FFF4DC" });
       if (k > 0.1) { moucherons(L, T, [0.2, 7.2, 0.2], 12, 1.0, 7, cam); poussiere(L, T, { c: [0.2, 4.2, 0.2], s: [3, 5.5, 3] }, 46, "#FFF0D0", 1.3); }
       return L;
     }
@@ -172,23 +172,25 @@ export const LIEU: LieuAtelier = {
   },
   effets: (d, T1, cam0, ou) => {
     const L = effets(d, T1, cam0 as Vue, ou), p = cam0.pos;
-    // rien de minuscule collé à l'objectif : une goutte ou une poussière à moins de 1,5 u deviendrait une boule
-    L.s = L.s.filter((x) => { const m = x.m.elements; return Math.hypot(m[0], m[1], m[2]) > 0.3 || Math.hypot(m[12] - p[0], m[13] - p[1], m[14] - p[2]) > 1.5; });
+    // rien de minuscule collé à l'objectif : une goutte ou une poussière trop près deviendrait une boule
+    L.s = L.s.filter((x) => { const m = x.m.elements; const e = Math.hypot(m[0], m[1], m[2]), l = Math.hypot(m[12] - p[0], m[13] - p[1], m[14] - p[2]); return e > 0.3 || (l > 1.5 && e / l < 0.02); });
     return L;
   },
   lumiere: (d, T1, ou): Eclairage => {
     const T = souvenir(d, T1), { c, w } = K(d), N = ECLAIRAGES.nuit;
     if (ou === "ceintures") {
       const t3 = w(234) - 0.1, q = T < c(226) ? [1, 1, 0.05] : [k01(T, w(226), w(226) + 0.12), k01(T, w(230), w(230) + 0.12), k01(T, t3 - 0.6, t3 - 0.3)];
-      return { ...N, envI: 0.35, hemi: ["#7A6A8A", "#3A2430", 0.5], soleil: { dir: [0.2, 0.7, 0.8], c: "#FFE8C0", i: 0.35, ombre: 0.7, zone: 8 }, appoint: ["#FFE0C0", 0.05], lampes: q.map((k, i) => ({ p: [CX[i], 5.4, 2.6] as V3, c: "#FFE6B4", i: 40 * k, dd: 14 })) };
+      return { ...N, envI: 0.35, hemi: ["#7A6A8A", "#3A2430", 0.5], soleil: { dir: [0.2, 0.7, 0.8], c: "#FFE8C0", i: 0.35, ombre: 0.7, zone: 8 }, appoint: ["#FFE0C0", 0.05], lampes: q.map((k, i) => ({ p: [CX[i], 4.9, 2.7] as V3, c: "#FFE6B4", i: 62 * k, dd: 14 })) };
     }
     if (ou === "manille") {
       const s = T > c(190) ? k01(T, w(192), w(203)) : 0;
-      return { ciel: { ...N.ciel, zen: "#3A2A14", mil: "#6A4E22", hor: "#8A6A30", nuit: 0, nuages: 0 }, envI: 0.25, hemi: ["#E8B868", "#6A4A26", mel(0.62, 0.34, s)], soleil: { dir: [0.25, 1, 0.45], c: "#FFD48A", i: mel(1.75, 1.2, s), ombre: 0.75, zone: 11 }, appoint: ["#FFDCA0", mel(0.24, 0.26, s)], lampes: [{ p: [0, 7.4, 2.4], c: "#FFC868", i: mel(22, 10, s), dd: 18 }, { p: [0, 7.4, -2.6], c: "#FFB850", i: 20, dd: 18 }, { p: [-6, 4.6, -5], c: "#FF9A40", i: 16, dd: 14 }] };
+      return { ciel: { ...N.ciel, zen: "#3A2A14", mil: "#6A4E22", hor: "#8A6A30", nuit: 0, nuages: 0 }, envI: 0.25, hemi: ["#E8B868", "#6A4A26", mel(0.62, 0.34, s)], soleil: { dir: [0.25, 1, 0.45], c: "#FFD48A", i: mel(1.75, 1.2, s), ombre: 0.75, zone: 11 }, appoint: ["#FFDCA0", mel(0.24, 0.26, s)], lampes: [{ p: [0, 7.4, 2.4], c: "#FFC868", i: mel(22, 10, s), dd: 18 }, { p: [0, 7.4, -2.6], c: "#FFB850", i: 20, dd: 18 }, { p: [-6, 4.6, -5], c: "#FF9A40", i: 16, dd: 14 },
+        // lampe douce à 2 u du visage, côté caméra : l'entraîneur vu par son boxeur, puis les yeux fermés d'Ali
+        T >= c(180) && T < c(187) ? { p: [2.9, 3.3, 2.7], c: "#FFD0A0", i: 8, dd: 7 } : { p: [-0.95, 2.35, -1.0], c: "#FFC48C", i: 7 * k01(T, w(197), w(202)), dd: 6 }] };
     }
     if (ou === "spinks") {
       const f = T < c(219);
-      return { ciel: { ...N.ciel, zen: "#04050C", mil: "#0A0C1A", hor: "#14162A", nuit: 0, nuages: 0 }, envI: 0.25, hemi: f ? ["#8AA8E0", "#2A3048", 0.5] : ["#F0D8B0", "#5A3E2A", 0.6], soleil: { dir: [f ? -0.35 : 0.3, 1, 0.5], c: f ? "#C4DAFF" : "#FFE0A8", i: f ? 1.45 : 2.05, ombre: 0.78, zone: 11 }, appoint: f ? ["#C8DCFF", 0.13] : ["#FFE8C8", 0.2], lampes: f ? [{ p: [2.6, 7, 2], c: "#E8F0FF", i: 20, dd: 14 }, { p: [-5, 5, -4], c: "#5A88E8", i: 26, dd: 14 }] : [{ p: [-1.6, 7, 2.6], c: "#FFDC98", i: 24, dd: 16 }, { p: [5, 5, -5], c: "#FFA84A", i: 34, dd: 16 }, { p: [-6, 5, -4], c: "#FFC070", i: 26, dd: 14 }] };
+      return { ciel: { ...N.ciel, zen: "#04050C", mil: "#0A0C1A", hor: "#14162A", nuit: 0, nuages: 0 }, envI: 0.25, hemi: f ? ["#8AA8E0", "#2A3048", 0.5] : ["#F0D8B0", "#5A3E2A", 0.6], soleil: { dir: [f ? -0.35 : 0.3, 1, 0.5], c: f ? "#C4DAFF" : "#FFE0A8", i: f ? 1.45 : 2.05, ombre: 0.78, zone: 11 }, appoint: f ? ["#C8DCFF", 0.13] : ["#FFE8C8", 0.2], lampes: f ? [{ p: [-1.15, 2.95, 2.1], c: "#FFCFA0", i: 7.5, dd: 6 }, { p: [2.6, 7, 2], c: "#E8F0FF", i: 20, dd: 14 }, { p: [-5, 5, -4], c: "#5A88E8", i: 26, dd: 14 }] : [{ p: [-1.6, 7, 2.6], c: "#FFDC98", i: 24, dd: 16 }, { p: [5, 5, -5], c: "#FFA84A", i: 34, dd: 16 }, { p: [-6, 5, -4], c: "#FFC070", i: 26, dd: 14 }] };
     }
     const n = nuit(d, T), v = T < 100 && T > K(d).o(45) - 0.2 ? k01(T, w0v(d) - 0.12, w0v(d) + 0.05) : 0;
     return {
@@ -196,7 +198,9 @@ export const LIEU: LieuAtelier = {
       hemi: ["#8C90C4", "#6A4E34", mel(0.1, 0.62, n)],
       soleil: { dir: [0.28, 1, 0.42], c: v ? "#FFF2D8" : "#FFE8C6", i: mel(0.12 + 2.3 * v, 1.95, n), ombre: 0.78, zone: 10 },
       appoint: ["#FFE4C6", mel(0.03 + 0.05 * v, 0.3, n)],
-      lampes: [{ p: [0, 7.6, 2.4], c: "#FFE2B4", i: (T >= c(137) && T < 361.5 ? 9 : 18) * n, dd: 18 }, v ? { p: [0.2, 7, 0.6], c: "#FFF0D0", i: 90 * v, dd: 14 } : T >= c(6) && T < c(10) ? { p: [-8.6, 5.6, 5.4], c: "#FFD9A0", i: 46, dd: 14 } : T >= c(30) && T < c(37) ? { p: [-1.2, 3.9, 1.6], c: "#FFEBC4", i: 12, dd: 9 } : { p: [0, 9, 0], c: "#FFFFFF", i: 0, dd: 1 }, { p: [-5.0, 6.6, -4.1], c: "#8FB4FF", i: 34 * n, dd: 17 }, { p: [5.0, 6.2, -4.3], c: "#FFA858", i: 28 * n, dd: 16 }],
+      lampes: [{ p: [0, 7.6, 2.4], c: "#FFE2B4", i: (T >= c(137) && T < 361.5 ? 9 : 18) * n, dd: 18 }, v ? { p: [1.1, 7, 1.9], c: "#FFF0D0", i: 90 * v, dd: 14 }
+        : T < 100 && T < K(d).o(4) ? { p: [-0.5, 3.4, 3.6], c: "#FFDDB4", i: 9, dd: 7 } // éclaire l'avant-bras de Foreman, tout près de l'objectif
+        : T < 100 && T >= K(d).o(7) && T < K(d).o(15) ? { p: [-3.3, 3.7, -2.3], c: "#FFD9B0", i: 9, dd: 6 } /* et son visage */ : T >= c(6) && T < c(10) ? { p: [-8.6, 5.6, 5.4], c: "#FFD9A0", i: 46, dd: 14 } : T >= c(30) && T < c(37) ? { p: [-1.2, 3.9, 1.6], c: "#FFEBC4", i: 12, dd: 9 } : { p: [0, 9, 0], c: "#FFFFFF", i: 0, dd: 1 }, { p: [-5.0, 6.6, -4.1], c: "#8FB4FF", i: 34 * n, dd: 17 }, { p: [5.0, 6.2, -4.3], c: "#FFA858", i: 28 * n, dd: 16 }],
     };
   },
 };

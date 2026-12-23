@@ -318,7 +318,7 @@ function s6(c: Ctx): ActeurM[] {
   if (kE) { const ex = fen(T, e.c("s6p5") + 0.02, e.c("s6p5") + 0.2, e.donne - 0.6, e.donne - 0.3); pz = { ...pz, bg: mixM(pz.bg, G.quoi(-0.4), ex), bd: mixM(pz.bd, G.quoi(-0.4), ex), torse: 0.1 * ex - 0.02, tete: [0, mel(0, 0.12, prend), 0.08 * Math.sin(T * 14) * ex] }; pz = saisir(ENZO6, re, 1, pz, { d: [li[0] - 0.1, li[1], li[2] - 0.3] }, k01(T, e.donne - 0.3, e.donne + 0.12) * (1 - k01(T, e.prend + 0.1, e.prend + 0.45))); }
   A.push(enzo(c, eP, p === "s6p2" ? m.ry : re, kE || p === "s6p3" ? plante(eP, re, 1, pz) : pz, p === "s6p2" ? F("plisse", "inquiet", "pince") : p === "s6p3" ? F("grand", "haut", "o") : prend > 0.3 ? F("bas", "triste", pe ? "triste" : "pince") : F("grand", "haut", pe ? "rire" : "o"), { plus: (L, sq) => { if (kE && T > e.donne - 0.35 && T <= e.prend) liasse(L, tr(mainDe(sq, "d"), [0, -0.05, 0.16], [PI / 2, 0, 0])); } }, pe));
   // au marché, au loin, la vie continue
-  for (const [i, x, v, dt] of [[3, -7, 1.6, 0], [8, 8, -1.7, 1], [11, -3, 1.5, 1.6], [15, 4, -1.6, 0.5]]) A.push(marcheur(`m${i}`, i, [[x, v > 0 ? -18.6 : -20.8], [x + v * 14, v > 0 ? -18.6 : -20.8]], e.c("s6p2") - 1.5 - dt, Math.abs(v), T));
+  for (const [i, x, v, dt] of [[3, -7, 1.6, 0], [8, 8, -1.7, 1], [11, -5, 1.4, 1.6], [15, 4, -1.6, 0.5]]) A.push(marcheur(`m${i}`, i, [[x, v > 0 ? -18.6 : -20.8], [x + v * 14, v > 0 ? -18.6 : -20.8]], e.c("s6p2") - 1.5 - dt, Math.abs(v), T));
   return p === "s6p4" ? A.filter((x) => x.id !== "enzo") : A;
 }
 
