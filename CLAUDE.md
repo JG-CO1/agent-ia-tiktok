@@ -1,7 +1,8 @@
-# Gros Écart : studio vidéo
+# Qui Est Devant ? : studio vidéo (nom de travail : Gros Écart)
 
 Chaîne faceless de comparaisons en 3D (TikTok, YouTube Shorts, Instagram). Slogan : « On compare tout. En 3D. »
-Propriétaire : Gabriel, non technique. Lui parler en français simple et court. Il publie lui-même.
+Chaîne YouTube : « Qui Est Devant ? » (@QuiEstDevant), hashtag #quiestdevant. Jamais sur histoire-roblox.
+Propriétaire : Gabriel, non technique. Lui parler en français simple et court.
 Cette branche `gros-ecart` est indépendante du reste du dépôt : ne jamais la fusionner, ne jamais toucher aux autres branches.
 
 ## Règles non négociables
@@ -57,7 +58,14 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 - Plusieurs rendus : `bash tools/file.sh "ep003 v1" "ep004 v1"` les enchaîne.
 - Miniatures : `src/lib/affiche.tsx` + `src/minis/index.tsx` (grand visage en haut, 2 à 4 mots au milieu, victime en bas).
 
+## Publier sur YouTube (accord du 23 déc. 2026 pour les épisodes 1 et 2 ; demander pour les suivants)
+- Accès séparé de la chaîne Roblox, limité à « envoyer » et « lire » (ni modifier ni supprimer). `tools/youtube.mjs` refuse toute autre chaîne que @quiestdevant.
+- Première fois : `{"action":"lien"}` dans `youtube/demande.json`, Gabriel ouvre `youtube/lien.json`, autorise lui-même, copie l'adresse 127.0.0.1 ; puis `tools/youtube-code.mjs`, commit, push.
+- Un épisode : `python3 tools/youtube-fiche.py ep00N`, vidéo découpée dans `youtube/envoi/` (`split -b 45M -d …mp4 youtube/envoi/ep00N.mp4.` + `ep00N.jpg`), push ; puis `{"action":"publier","episodes":["ep00N"]}`, push. Résultat dans `youtube/publie.json`. Les morceaux partent tout seuls après l'envoi.
+- Commentaire épinglé : à la main dans son Chrome (l'accès ne le permet pas). Une ou deux vidéos par jour au maximum.
+
 ## Pièges déjà réglés
+- Crête du son au-dessus de -0,9 dB après encodage : refaire seulement l'audio avec `alimiter=limit=0.74:level=false`, AAC 256k, image copiée.
 - Couleurs : pour juger une image tirée de la vidéo, l'extraire en PNG (en JPG, ffmpeg fausse le jaune).
 - Deux étiquettes voisines se chevauchent vite : écarter avec le 2e argument de `lab()`.
 - Le rendu « cinéma » prend environ 30 minutes (0,8 s par image) : le lancer en arrière-plan.
