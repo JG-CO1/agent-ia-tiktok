@@ -38,6 +38,7 @@ for i, c in L["videos"].items():
          f"| Coupes | {R['coupes_vues']} coupes prévues retrouvées automatiquement ; plan le plus long : {fr(R['plan_le_plus_long'][2])} s |",
          f"| Images-flash | {rien(R['images_flash'], 'aucune')} |",
          *([f"| Fluidité | {phrase_fluidite(R['fluidite'])} |"] if R.get("fluidite") else []),
+         *([f"| Clignotement (personnes photosensibles) | {str(R['clignote']['pire']).replace('.', ',')} flash(s) par seconde au pire, limite 3 |"] if R.get("clignote") else []),
          f"| Physique 3D | {R['physique'].strip()} |",
          *([f"| Personnages entiers dans le cadre | {phrase_cadrage(R['cadrage'])} |", f"| Ouverture | {phrase_ouverture(R['ouverture'])} |", f"| Langage | {phrase_familier(R['familier'])} |"] if R.get("cadrage") else []),
          "| Revue visuelle | 24 images réparties et une image de chaque plan, regardées |", ""]

@@ -54,7 +54,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("genou", c(73) + 0.05, 0.4); S("souffle", w(76), 0.3); S("coeur", w(76) + 0.35, 0.3); S("coeur", w(79) - 0.05, 0.3); S("genou", w(79) - 0.1, 0.3, { duree: 0.6 });
   S("bravos", c(80) + 0.05, 0.3, { duree: 1.8 }); S("rire-2", w(82), 0.26); S("clameur", w(85), 0.28); S("banderole", w(85) + 0.2, 0.26); S("rire-1", w(87), 0.26);
   S("racle", c(88) + 0.15, 0.32); S("marche-rue", c(88) + 0.05, 0.2, { duree: 0.9 }); S("racle", w(92), 0.28); S("plaque", q.deux - 0.01, 0.56); S("crochet", q.deux + 0.05, 0.34); S("soupir", q.deux + 0.1, 0.42); S("grince", w(96) + 0.1, 0.16);
-  S("marche", c(97) + 0.05, 0.34); S("souffle", w(98) + 0.1, 0.24); S("marche", c(99) + 0.1, 0.32); S("oh", w(98), 0.22); S("souffle", w(101) + 0.1, 0.22); S("banderole", w(103), 0.14);
+  S("marche", c(97) + 0.05, 0.34); S("souffle", w(98) + 0.1, 0.24); S("marche", c(99) + 0.1, 0.32); S("oh", w(98), 0.22); S("souffle", w(101) + 0.1, 0.22); S("coeur", w(102) + 0.02, 0.26); S("serviette", w(103) - 0.05, 0.22); S("banderole", w(103), 0.14);
   S("epaule", q.main - 0.01, 0.52); S("epaule", q.main + 0.3, 0.36); S("banc", q.leve + 0.02, 0.3); S("coeur", q.leve + 0.15, 0.3); S("bravos", w(108) - 0.05, 0.28, { duree: 0.7 });
   S("panneau", c(109) + 0.02, 0.34); S("course", c(109) + 0.05, 0.42); S("course", c(109) + 1.08, 0.42); S("clameur", w(110), 0.4); S("souffle", w(112) + 0.2, 0.22); S("bouton", w(115) - 0.1, 0.24);
   S("bouton", c(116) + 0.06, 0.46); S("chrono", c(116) + 0.1, 0.46); S("clameur", c(116) + 0.05, 0.36, { duree: 1.1 }); S("bouton", w(118) + 0.35, 0.44); S("confettis", c(116) + 0.1, 0.18, { duree: 1 });

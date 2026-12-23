@@ -61,7 +61,7 @@ export function flash(d: Donnees, T: number): number {
   else if (pl === "avant") for (const x of e.doux) k = Math.max(k, eclair(T, x));
   else if (pl === "flash1") k = eclair(T, e.flash1, 0.3);
   else if (pl === "flashs") for (const x of e.quatre) k = Math.max(k, eclair(T, x, 0.22));
-  else if (pl === "depuis" || pl === "fou") for (let i = 0; i < e.rafale.length; i++) k = Math.max(k, (i % 2 ? 0.55 : 0.85) * eclair(T, e.rafale[i], 0.12));
+  else if (pl === "depuis" || pl === "fou") for (let i = 0; i < e.rafale.length; i += 3) k = Math.max(k, 0.75 * eclair(T, e.rafale[i], 0.26)); // un éclair sur trois se voit (2 par seconde) : jamais plus de 3 par seconde à l'image, personnes photosensibles ; les déclics, eux, gardent leur rythme
   else if (pl === "cache") k = eclair(T, e.cacheFlash, 0.26);
   else if (pl === "quatre") k = eclair(T, e.flash4, 0.3);
   return k;

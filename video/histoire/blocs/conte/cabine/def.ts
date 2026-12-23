@@ -34,6 +34,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     { p: [0.1, 2.0, 2.3], c: "#FFFFFF", i: 34 * fl, dd: 9 },
   ];
   if (["fente", "deux", "quatre"].includes(pl) || (pl === "bande" && T < e.attrape)) L[1] = { p: [0.5, 2.1, 4.8], c: bl, i: 9, dd: 8 }; // jamais une lampe contre la bande de l'image 0
+  if (pl === "piece") L[0] = { p: [0.2, 3.1, 2.5], c: bl, i: 5.4, dd: 6 }; // il se penche : la lampe s'écarte du pompon
   if (pl === "quatre") L[0] = { p: [0.6, 2.35, 2.4], c: bl, i: 4.6, dd: 6 }; // loin du plafond prolongé
   if (pl === "quatre") L[1] = { p: [0.9, 2.3, 6.2], c: bl, i: 12, dd: 9 };
   if (pl === "rideau") L.push({ p: [0.5, 2.6, -1.6], c: "#DCE8FF", i: 6, dd: 6 });

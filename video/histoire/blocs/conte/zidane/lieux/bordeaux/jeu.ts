@@ -132,7 +132,7 @@ function gensPresse(d: Donnees, T: number): ActeurM[] {
 /** Style débraillé d'après-match : maillot marine, tee-shirt blanc ou torse nu. */
 const coeq = (g: number, h: number): Style => ({ peau: ["#F0C8A4", "#D8A070", "#7A5038", "#E8B48C", "#A06A44", "#5E3C2A"][g % 6], iris: "#3A3A44", poil: ["#17110F", "#8A5E34", "#120E0C", "#C2934E", "#2A1E18", "#17110F"][g % 6], coupe: (["court", "carre", "afro", "degrade", "boucles", "court"] as const)[g % 6], tenue: "tshirt", haut: ["#1E2A52", "#F6F4EE", "#D8A070"][h], bas: h === 1 ? "#1E2A52" : "#F6F4EE", pied: "#F2EEE4", c2: h ? "#D8D4C8" : "#F6F4EE", court: true });
 const TOUR = (() => { const P: Array<[number, number]> = []; for (let i = 0; i < 24 * 5; i++) { const a = (i / 24) * 2 * PI + 0.9; P.push([3.5 * Math.sin(a), -0.15 + 2.95 * Math.cos(a)]); } return P; })();
-const T0V = 168.0, tour1 = trajet(TOUR, T0V, 4.6), tour2 = trajet(TOUR, T0V + 0.82, 4.6);
+const T0V = 167.9, tour1 = trajet(TOUR, T0V, 4.6), tour2 = trajet(TOUR, T0V + 0.82, 4.6);
 export const PER = 0.62;
 /** Serviette tendue d'un point à l'autre, qui pend. */
 export function serviette(L: ListeO, a: V3, b: V3, l: number, c: string, T: number, g = 0, creux = 0.25): void {

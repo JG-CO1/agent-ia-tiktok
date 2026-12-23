@@ -8,6 +8,7 @@ from flashs import coupes as coupes_prevues, flashs, lire
 from familier import compter as compter_familier
 from fluidite import mesurer as mesurer_fluidite
 from ouverture import mesurer as mesurer_ouverture
+from clignote import mesure as mesurer_clignote
 
 lot, id_ = sys.argv[1], sys.argv[2]
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
@@ -59,6 +60,7 @@ R["cadrage"] = {**{k: C[k] for k in ("plans", "avec_personnage", "entiers", "cou
                 "fautifs": [{k: l[k] for k in ("plan", "debut", "gravite", "quoi")} for l in C["lignes"] if l["gravite"] in ("grave", "moyen")]}
 R["ouverture"] = mesurer_ouverture(F, id_, str(D / f"{id_}-ouverture.jpg"))
 R["familier"] = compter_familier(id_)
+pire, ou = mesurer_clignote(F); R["clignote"] = {"pire": pire, "ou": ou}  # plus de 3 flashs par seconde : dangereux pour les personnes photosensibles, livraison refusée
 
 def planche(ts, nom, col):
     im = [int(round(t * 30)) for t in ts]
@@ -70,5 +72,6 @@ R["planches"] += [planche([q[1] + q[2] * 0.75 for q in plans[k:k + 24]], f"{id_}
 print(json.dumps(R, ensure_ascii=False, indent=1))
 json.dump(R, open(f"histoires/sorties/{id_}/controles.json", "w"), ensure_ascii=False, indent=1)  # repris par fiches.py
 refus = (["alerte physique grave"] if int(lot) >= 35 and not R["physique_ok"] else []) + (["cadrage : " + str(R["cadrage"]["graves"]) + " alerte(s) grave(s), " + str(R["cadrage"]["entiers"]) + " plans entiers sur " + str(R["cadrage"]["avec_personnage"])] if int(lot) >= 37 and not R["cadrage"]["objectif_atteint"] else [])
+refus += [f"{pire} flashs par seconde (3 au plus) à {ou[:6]} s"] if pire > 3 else []
 if refus:
     sys.exit("CONTRÔLE REFUSÉ : " + " ; ".join(refus))
