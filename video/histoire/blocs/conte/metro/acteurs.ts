@@ -326,7 +326,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "question": { // au bout de la table : la chaise vide, Jade nous tend un bol ; papa et les autres se tournent vers nous, tasse levée, l'un après l'autre
-      const k = k01(T, e.tend, e.tend + 0.55), p: V3 = [8.78, 0, 7.0], ry = PI / 2 + 0.12; let po = tient(T, p, ry, ECH.jade, { torse: 0.04 + 0.12 * k, tete: [0.02, 0.02, 0.06 * Math.sin(T * 1.6)] }, 0);
+      const k = k01(T, e.tend, e.tend + 0.55), p: V3 = [8.78, 0, 7.1], ry = PI / 2 + 0.12; let po = tient(T, p, ry, ECH.jade, { torse: 0.04 + 0.12 * k, tete: [0.02, 0.02, 0.06 * Math.sin(T * 1.6)] }, 0);
       po = bras(p, ry, ECH.jade, po, { g: mv([0.22, 0.42, 0.56], [0.22, 0.66, 0.84], k), d: mv([-0.22, 0.42, 0.56], [-0.14, 0.66, 0.84], k) });
       A.push(jade(T, p, ry, po, F(k > 0.5 ? "joie" : "normal", "haut", "sourire", [0, 0]), { ouv: dit(d, T, 12, 0, 10), o: {}, tenu: (L, sq) => { const a = main(sq, "g"), b = main(sq, "d"), m = mv(a, b, 0.5); bol(L, tr(null, [m[0] + 0.2, m[1] - 0.12, m[2]], [0, ry, 0], 0.95), { c: "#F0614A", plein: "#6A3A20" }); } }));
       const z = BANQ.z, H = ASSISE(), lv = (i: number) => k01(T, e.tend + 0.25 + 0.16 * i, e.tend + 0.65 + 0.16 * i), tourn = 0.42, q: V3 = [SEATS[5], 0, z - 1.5];

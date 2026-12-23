@@ -54,7 +54,7 @@ const S = (id: string, l: Q, p: V3, ryMonde: number, ech: number, pose: Pose, st
 export function gens(d: Donnees, T: number): ActeurM[] {
   const e = E(d), s = seg(d, T), B = lits(d, T), u = T - e.c[s];
   switch (s) {
-    case "envol": { const cri = T > 0.05 && T < 0.75; return [agrippe(T, q(B.ilyes!), F("grand", "colere", cri ? "o" : "triste", [reg(T, 0.12, 5), 0.05], ["joues", "sueur"], 1), { ouv: cri ? (T * 11) % 2 < 1.2 ? 2 : 1 : 0, tete: [0.12 * Math.sin(T * 5), -0.05, 0.08 * Math.sin(T * 9)] }, T > 0.42)]; }
+    case "envol": { const cri = (T > 0.05 && T < 0.75) || T > 1.5; return [agrippe(T, q(B.ilyes!), F("grand", "colere", cri ? "o" : "triste", [reg(T, 0.12, 5), 0.05], ["joues", "sueur"], 1), { ouv: cri ? (T * 11) % 2 < 1.2 ? 2 : 1 : 0, tete: [0.12 * Math.sin(T * 5), -0.05, 0.08 * Math.sin(T * 9)] }, T > 0.42)]; }
     case "vertige": return [agrippe(T, q(B.ilyes!), F("grand", "inquiet", "o", [0, 0.2], ["joues", "sueur"], 1), { ouv: (T * 9) % 2 < 1.3 ? 2 : 1, tete: [0.25 * Math.sin(T * 4.2), -0.42, 0.1 * Math.sin(T * 8)] }, true)];
     case "panneau": { const b = Math.exp(-(((T - e.frole) / 0.28) ** 2)); return [agrippe(T, q(B.ilyes!), F(b > 0.4 ? "ferme" : "grand", b > 0.4 ? "inquiet" : "colere", b > 0.3 ? "force" : "triste", [0, 0], ["joues", "sueur"]), { tete: [0.15 * Math.sin(T * 3), 0.5 * b, 0.06 * Math.sin(T * 9)] }, true)]; }
     case "fache": {

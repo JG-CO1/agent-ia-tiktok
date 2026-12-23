@@ -80,7 +80,7 @@ function mobile(d: Donnees, T: number, ou0: string): ListeO {
   }
   if (ou === "roue") roue(L, chemin(d, T));
   if (ou === "cabine") tableauBord(L, T, s === "rails" ? 1 : k01(T, e.c.cabine + 0.3, e.c.cabine + 0.9));
-  if (s === "question") { const M = repere([8.6, 0, 5.98], PI / 2 + 0.1); chaise(L, M, undefined, "#C8604A", "bois", "#FFD84A"); pq(L, [0, 1.34, -0.37], [0.86, 0.47], texEnseigne("toi"), { M, rug: 0.8 }); pq(L, [0, 1.34, -0.52], [0.86, 0.47], texEnseigne("toi"), { M, r: [0, PI, 0], rug: 0.8 }); void al; }
+  if (s === "question") { const M = repere([8.75, 0, 5.72], PI / 2 + 0.1); chaise(L, M, undefined, "#C8604A", "bois", "#FFD84A"); pq(L, [0, 1.34, -0.37], [0.86, 0.47], texEnseigne("toi"), { M, rug: 0.8 }); pq(L, [0, 1.34, -0.52], [0.86, 0.47], texEnseigne("toi"), { M, r: [0, PI, 0], rug: 0.8 }); void al; }
   // enseignes qui racontent : FERMÉ → OUVERT, CHEZ PAPA, SANS ARRÊT → ARRÊT SURPRISE, POUR TOI
   if (ou === "fete") enseigne(L, [-3.5, 4.05, 5.7], -PI / 2, tourne(d, T), 1, T); else if (s === "fermee") enseigne(L, [1.6, 4.05, 4.6], -PI / 2, 0, 0.72, T); else if (s === "arret") enseigne(L, [(g ?? 0) + PORTE, 3.5, 5.4], PI, 0, 0.8, T);
   if (s === "lampe" && horsGrille(T)) { const c = add(TAB.loin, [g ?? 0, 0, 0]); bol(L, tr(null, [c[0] - 0.42, 1.1, c[2] + 0.2], [0, 0.5, 0], 1.15), { ebreche: true, plein: "#3A2014" }); enseigne(L, [c[0] + 0.62, 2.85, c[2] + 1.35], PI + 0.55, 0, 0.95, T); } // miniature 2

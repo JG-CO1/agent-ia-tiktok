@@ -171,7 +171,7 @@ function aLaFenetre(L: ListeO, p: V3, dx: 1 | -1, T: number, i: number, v: numbe
 }
 const PLX = -0.86;
 /** Cristaux de glace en suspension dans l'air très froid. */
-function cristaux(L: ListeO, T: number, C: V3, tetes: V3[]): void { for (let i = 0; i < 46; i++) { const a = alea(i * 3), p: V3 = [C[0] + (alea(i * 5) - 0.5) * 9, C[1] + (((alea(i * 7) * 7 - T * (0.14 + 0.1 * a)) % 7) + 7) % 7 - 3.5, C[2] - 1.6 - 9 * alea(i * 11)]; if (tetes.some((h) => devantVisage(p, h, C))) continue; const z = (0.02 + 0.03 * a) * (0.4 + 0.6 * Math.abs(Math.sin(T * 2.4 + i * 1.7))); bx(L, p, [z, z, z], "#F2F8FF", "lum", [i, T + i, 0], null, 1.25, false); } }
+function cristaux(L: ListeO, T: number, C: V3, tetes: V3[]): void { for (let i = 0; i < 46; i++) { const a = alea(i * 3), p: V3 = [C[0] + (alea(i * 5) - 0.5) * 9, C[1] + (((alea(i * 7) * 7 - T * (0.14 + 0.1 * a)) % 7) + 7) % 7 - 3.5, C[2] - 3.6 - 8 * alea(i * 11)]; if (tetes.some((h) => devantVisage(p, h, C))) continue; const z = (0.02 + 0.03 * a) * (0.4 + 0.6 * Math.abs(Math.sin(T * 2.4 + i * 1.7))); bx(L, p, [z, z, z], "#F2F8FF", "lum", [i, T + i, 0], null, 1.25, false); } }
 /** Le plat de raviolis renversé sur la couette. */
 function plat(L: ListeO, M: ReturnType<typeof matLit>): void {
   const P = tr(M, [-0.06, HC + 0.1, -0.98], [0.42, 0.5, 0.1]); sp(L, [0, 0.05, 0], [0.92, 0.44, 0.92], "#F2F6FA", "lisse", undefined, P); cy(L, [0, -0.02, 0], [0.98, 0.07, 0.98], "#3E7CC8", "lisse", undefined, P, undefined, false); cy(L, [0, 0.27, 0], [0.42, 0.06, 0.42], "#E0E6EE", "lisse", undefined, P, undefined, false);
