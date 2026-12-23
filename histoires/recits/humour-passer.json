@@ -46,7 +46,7 @@
       "texte": "J'ai loupé un truc. Et y'a pas d'bouton retour."
     }
   ],
-  "twist": "Rayan (14 ans, héros) voit apparaître un bouton « passer » à côté de la tête des gens qui parlent, comme sur les pubs. Sa tante raconte ses vacances : passer. La queue à la boulangerie : passer. Le rêve de Kévin : passer. À chaque fois le monde saute d'un coup, et les gens ont changé de place, de coiffure, de saison. Problème : quand tu passes, tu sais pas ce que t'as loupé. Inès lui dit « du coup, c'est oui ! » et il se retrouve sur scène, en collants, avec un tambourin. Puis Papy lui dit un truc. Un truc important : il avait les yeux qui brillaient. Et le doigt est parti tout seul. « Tu peux répéter ? — Ah non. Ça, mon grand, ça s'dit qu'une fois. » Pas de bouton retour. Alors il jette le bouton et il écoute tout, même les quatorze jours de vacances : au jour neuf, il y a un lama dans la douche. Chute : il se met enfin à parler de lui à Inès, et à côté de sa propre tête apparaît un bouton… et elle appuie. Aucune moquerie blessante, aucun humour d'autorité.",
+  "twist": "Rayan (14 ans, héros) voit apparaître un bouton « passer » à côté de la tête des gens qui parlent, comme sur les pubs. Sa tante raconte ses vacances : passer. La queue à la boulangerie : passer. Le rêve de Kévin : passer. À chaque fois le monde saute d'un coup, et les gens ont changé de place, de coiffure, de saison. Problème : quand tu passes, tu sais pas ce que t'as loupé. Inès lui dit « du coup, c'est oui ! » et il se retrouve sur scène, en collants, avec un tambourin. Puis Papy lui dit un truc. Un truc important : il avait les yeux qui brillaient. Et le doigt est parti tout seul. « Tu peux répéter ? — Ah non. Ça, mon grand, ça se dit qu'une fois. » Pas de bouton retour. Alors il jette le bouton et il écoute tout, même les quatorze jours de vacances : au jour neuf, il y a un lama dans la douche. Chute : il se met enfin à parler de lui à Inès, et à côté de sa propre tête apparaît un bouton… et elle appuie. Aucune moquerie blessante, aucun humour d'autorité.",
   "cloture": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
   "queue": 1.5,
   "mots_jaunes": [
@@ -120,11 +120,11 @@
     },
     {
       "titre": "Comme une pub",
-      "texte": "J'te jure ! À côté d'sa tête ! Comme sur les pubs ! Passer.",
+      "texte": "J'te jure ! À côté de sa tête ! Comme sur les pubs ! Passer.",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "J'te jure ! À côté d'sa tête ! Comme sur les pubs !",
+          "texte": "J'te jure ! À côté de sa tête ! Comme sur les pubs !",
           "pause_avant": 0.35
         },
         {
@@ -136,7 +136,7 @@
     },
     {
       "titre": "Le dessert",
-      "texte": "…et c'est là qu'on a perdu la tente ! Elle était d'jà au dessert !",
+      "texte": "…et c'est là qu'on a perdu la tente ! Elle était déjà au dessert !",
       "repliques": [
         {
           "qui": "tante",
@@ -145,18 +145,18 @@
         },
         {
           "qui": "rayan",
-          "texte": "Elle était d'jà au dessert !",
+          "texte": "Elle était déjà au dessert !",
           "pause_avant": 0.35
         }
       ]
     },
     {
       "titre": "Je passe tout",
-      "texte": "Alors moi, j'passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer. J'ai fait un rêve, c'était ma mère, mais en cheval… PASSER !",
+      "texte": "Alors moi, je passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer. J'ai fait un rêve, c'était ma mère, mais en cheval… PASSER !",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "Alors moi, j'passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer.",
+          "texte": "Alors moi, je passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer.",
           "pause_avant": 0.4
         },
         {
@@ -173,11 +173,11 @@
     },
     {
       "titre": "C'est oui",
-      "texte": "Sauf qu'quand tu passes, tu sais pas c'que t'as loupé. …du coup, c'est oui ! Oui à QUOI ?!",
+      "texte": "Sauf que quand tu passes, tu sais pas ce que t'as loupé. …du coup, c'est oui ! Oui à QUOI ?!",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "Sauf qu'quand tu passes, tu sais pas c'que t'as loupé.",
+          "texte": "Sauf que quand tu passes, tu sais pas ce que t'as loupé.",
           "pause_avant": 0.45
         },
         {
@@ -194,29 +194,29 @@
     },
     {
       "titre": "Les collants",
-      "texte": "Wesh, j'suis sur une scène. En collants. Avec un tambourin.",
+      "texte": "Wesh, je suis sur une scène. En collants. Avec un tambourin.",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "Wesh, j'suis sur une scène. En collants. Avec un tambourin.",
+          "texte": "Wesh, je suis sur une scène. En collants. Avec un tambourin.",
           "pause_avant": 0.7
         }
       ]
     },
     {
       "titre": "Papy",
-      "texte": "Et l'soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
+      "texte": "Et le soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "Et l'soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
+          "texte": "Et le soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
           "pause_avant": 0.7
         }
       ]
     },
     {
       "titre": "Une fois",
-      "texte": "Papy ? Tu peux répéter ? Ah non. Ça, mon grand, ça s'dit qu'une fois.",
+      "texte": "Papy ? Tu peux répéter ? Ah non. Ça, mon grand, ça se dit qu'une fois.",
       "repliques": [
         {
           "qui": "rayan",
@@ -225,29 +225,29 @@
         },
         {
           "qui": "papy",
-          "texte": "Ah non. Ça, mon grand, ça s'dit qu'une fois.",
+          "texte": "Ah non. Ça, mon grand, ça se dit qu'une fois.",
           "pause_avant": 0.6
         }
       ]
     },
     {
       "titre": "Pas de retour",
-      "texte": "J'ai cherché l'bouton retour. Y'en a pas, frère. Y'en a PAS.",
+      "texte": "J'ai cherché le bouton retour. Y'en a pas, frère. Y'en a PAS.",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "J'ai cherché l'bouton retour. Y'en a pas, frère. Y'en a PAS.",
+          "texte": "J'ai cherché le bouton retour. Y'en a pas, frère. Y'en a PAS.",
           "pause_avant": 0.8
         }
       ]
     },
     {
       "titre": "J'écoute",
-      "texte": "Alors j'l'ai balancé, l'bouton. Et ma tante, j'l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf… Y'avait un LAMA dans la douche !",
+      "texte": "Alors je l'ai balancé, le bouton. Et ma tante, je l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf… Y'avait un LAMA dans la douche !",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "Alors j'l'ai balancé, l'bouton. Et ma tante, j'l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf…",
+          "texte": "Alors je l'ai balancé, le bouton. Et ma tante, je l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf…",
           "pause_avant": 0.6
         },
         {
@@ -259,11 +259,11 @@
     },
     {
       "titre": "À mon tour",
-      "texte": "Et Inès, j'lui ai enfin parlé d'moi. Alors moi, c'que j'aime dans la vie, c'est… Passer. Hé !",
+      "texte": "Et Inès, je lui ai enfin parlé de moi. Alors moi, ce que j'aime dans la vie, c'est… Passer. Hé !",
       "repliques": [
         {
           "qui": "rayan",
-          "texte": "Et Inès, j'lui ai enfin parlé d'moi. Alors moi, c'que j'aime dans la vie, c'est…",
+          "texte": "Et Inès, je lui ai enfin parlé de moi. Alors moi, ce que j'aime dans la vie, c'est…",
           "pause_avant": 0.6
         },
         {

@@ -4,7 +4,7 @@ Le format sportif et personnalités est arrêté (Ronaldo : 109 vues). Les vidé
 La production des lots continue sans changement ; une longue de hit entre chaque lot.
 
 ## Règles
-1. **Aucune nouvelle longue sportif ou personnalité.** Muhammad Ali, Marie Curie et Zinédine Zidane passent en basse priorité : rendus seulement si le quota le permet, **après la première longue de hit**. Rien n'est supprimé (récits, voix, décors, sources).
+1. **Aucune nouvelle longue sportif ou personnalité.** Rien n'est supprimé (récits, voix, décors, sources). **Ordre plus récent du 24 décembre** : Muhammad Ali, Zinédine Zidane, puis Marie Curie sont terminés AVANT les longues de hits, car leurs voix existent déjà et ne coûtent aucun crédit.
 2. **Format** : 8 à 10 min, 16:9 1920x1080, 30 i/s, H.264 + AAC.
 3. **Même histoire, même univers, mêmes personnages, même narrateur et même voix que le Short.** Le retournement ne change pas : il est montré en entier et plus fort. On ajoute de la matière : scènes, personnages secondaires, détails du lieu, bruitages, musique « Numbers ».
 4. **Six chapitres** : le décor et les règles de la ville ; la vie d'avant ; l'engrenage ; l'enquête ou l'escalade ; le moment vrai ; l'après et la question finale. Humour : gags qui montent, craquage du héros, chute drôle.

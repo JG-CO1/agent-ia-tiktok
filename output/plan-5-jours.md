@@ -8,11 +8,11 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 |---|---|---|---|
 | 0 | Chantier 3D (physique, décors, matières) | fait | lots 33 et 34 : rapport seulement, rien de refait |
 | 1 | Lot 35 (règle n°20 « ça va », laverie, pigeon) | **livré** (23 décembre 2026) : trois vidéos, six miniatures, contrôles réels | deux MP4 dépassaient 100 Mo : réencodés en deux passes (fidélité SSIM 0,99) |
-| 2 | Longue Muhammad Ali (8 min 13) | les 58 morceaux recalculés, reste à recoller et livrer ; **abandonnée, basse priorité** : après la première longue de hit | |
+| 2 | Longue Muhammad Ali (8 min 13) | **en cours de finition** : les 58 morceaux recalculés, recollage puis encodage et contrôles ; voix déjà faite, aucun crédit | |
 | 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | **livré** (23 décembre 2026, pour le 24) : trois vidéos, six miniatures, contrôles réels | |
-| 4 | Longue Marie Curie (8 min 36) | décors et voix finis, prête à rendre ; **abandonnée, basse priorité** : après la première longue de hit | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
+| 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, décors, miniatures et mixage finis : rendue après Zidane, aucun crédit | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | **livré** (23 décembre 2026, pour le 25) : trois vidéos, six miniatures, contrôles réels | règle n°22 : premier rendu refusé (visage effacé par la lumière), moteur corrigé et plans recalculés |
-| 6 | Longue Zinédine Zidane (8 min 16) | décors, voix et miniatures finis, prête à rendre ; **abandonnée, basse priorité** : après la première longue de hit | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
+| 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés, décors, quatre miniatures et mixage finis : **rendue juste après le lot 38**, aucun crédit | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
 | 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | **en cours de rendu** | |
 | 8 | Longue Albert Einstein (9 min 44) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
 | 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, les trois décors finis : prêt à rendre | |
@@ -25,7 +25,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
-| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | textes et direction écrits | voix : quota ElevenLabs |
+| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | textes et direction écrits ; voix en cours d'enregistrement (A faite, B et C à suivre) ; décors à faire | |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, priorité basse |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
@@ -33,12 +33,20 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 
 | N° | Version longue de | Statut | Problèmes |
 |---|---|---|---|
-| L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres) ; décor à suivre | **voix : il manque environ 5 300 crédits ElevenLabs** (3 190 restants, recharge le 14 janvier) |
+| L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres) ; décor à suivre | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
 | L2 | Le cimetière où les morts refusent leur enterrement | à écrire | voix : quota ElevenLabs |
 | L3 | Bakoutoubo | à écrire | voix : quota ElevenLabs |
 | L4 | Les masques qui changent | à écrire | voix : quota ElevenLabs |
 | L5 | Tout ce qu'on trouve devient à soi | à écrire | voix : quota ElevenLabs |
 | suite | la statue, le mur qui cachait maman, les règles les plus vues, puis les hits récents | à écrire | voix : quota ElevenLabs |
 
-**Voix ElevenLabs** : toutes les voix sont enregistrées jusqu'au lot 44 et à la longue Serena. Le quota du mois est presque vide ; recharge le 14 janvier 2027. Rien ne sera fait avec une voix locale.
+## Crédits ElevenLabs et ordre de reprise des voix (24 décembre 2026)
+
+- **Coût réel mesuré** sur l'historique du compte : environ 0,44 crédit par signe avec le modèle des vidéos (et non 1 pour 1). Un lot de trois Shorts coûte environ 1 400 crédits, une longue de 9 minutes environ 3 700.
+- **Restant** : environ 2 133 crédits à 23 h 08 (UTC) le 23 décembre, voix du lot 45 en cours (environ 950 encore à dépenser). Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
+- D'autres outils du compte utilisent les mêmes crédits (réponses vocales du live d'Ecto, autres vidéos) : le solde peut baisser sans qu'une voix soit faite ici.
+- **Attendent la recharge** : le lot 46 et les suivants, puis les longues de hits L1 à L5.
+- **Ordre de reprise** quand Gabriel annonce la recharge : 1) les Shorts les plus proches de leur date, un lot complet à la fois, A puis B puis C ; 2) les longues de hits, dans l'ordre L1, L2, L3, L4, L5.
+- Un seul passage par voix, pas d'essai, et jamais de voix locale pour une vidéo publiable.
+
 **Rythme réel** : le rendu est le point lent (environ 45 min par Short, 3 à 5 h par longue depuis que cinq à six tranches se calculent en même temps) ; tout le reste avance en parallèle.

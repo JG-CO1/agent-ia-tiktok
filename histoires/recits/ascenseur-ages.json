@@ -34,7 +34,7 @@
       "gardee": true
     },
     {
-      "texte": "Papa a appuyé sur l'dix. Il a dix ans."
+      "texte": "Papa a appuyé sur le dix. Il a dix ans."
     },
     {
       "texte": "L'ascenseur m'a rendu mon père. En trop p'tit."
@@ -125,22 +125,22 @@
     },
     {
       "titre": "Ding",
-      "texte": "Et papa, il regardait son téléphone. Il a appuyé sur l'dix.",
+      "texte": "Et papa, il regardait son téléphone. Il a appuyé sur le dix.",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "Et papa, il regardait son téléphone. Il a appuyé sur l'dix.",
+          "texte": "Et papa, il regardait son téléphone. Il a appuyé sur le dix.",
           "pause_avant": 0.4
         }
       ]
     },
     {
       "titre": "Le costume",
-      "texte": "Et là, y'a un p'tit qui flotte dans l'costume d'mon père. T'es qui, toi ?",
+      "texte": "Et là, y'a un petit qui flotte dans le costume de mon père. T'es qui, toi ?",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "Et là, y'a un p'tit qui flotte dans l'costume d'mon père.",
+          "texte": "Et là, y'a un petit qui flotte dans le costume de mon père.",
           "pause_avant": 0.7
         },
         {
@@ -152,11 +152,11 @@
     },
     {
       "titre": "La voisine",
-      "texte": "Tu veux répondre quoi ? J'ai dit : j'suis… la voisine. Tu veux jouer ? Chez moi, y'a personne. Ils travaillent tous.",
+      "texte": "Tu veux répondre quoi ? J'ai dit : je suis… la voisine. Tu veux jouer ? Chez moi, y'a personne. Ils travaillent tous.",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "Tu veux répondre quoi ? J'ai dit : j'suis… la voisine.",
+          "texte": "Tu veux répondre quoi ? J'ai dit : je suis… la voisine.",
           "pause_avant": 0.45
         },
         {
@@ -168,22 +168,22 @@
     },
     {
       "titre": "On a joué",
-      "texte": "Alors on a joué. On a TOUT fait. Les glissades dans l'couloir. La cabane en cartons. La cravate en lasso.",
+      "texte": "Alors on a joué. On a TOUT fait. Les glissades dans le couloir. La cabane en cartons. La cravate en lasso.",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "Alors on a joué. On a TOUT fait. Les glissades dans l'couloir. La cabane en cartons. La cravate en lasso.",
+          "texte": "Alors on a joué. On a TOUT fait. Les glissades dans le couloir. La cabane en cartons. La cravate en lasso.",
           "pause_avant": 0.5
         }
       ]
     },
     {
       "titre": "Son rire",
-      "texte": "Et il rigolait, mais fort ! J'l'avais jamais entendu, c'rire-là.",
+      "texte": "Et il rigolait, mais fort ! Je l'avais jamais entendu, ce rire-là.",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "Et il rigolait, mais fort ! J'l'avais jamais entendu, c'rire-là.",
+          "texte": "Et il rigolait, mais fort ! Je l'avais jamais entendu, ce rire-là.",
           "pause_avant": 0.5
         }
       ]
@@ -206,22 +206,22 @@
     },
     {
       "titre": "Quarante-deux",
-      "texte": "Il était tard. J'ai appuyé sur l'quarante-deux. J'avais pas envie.",
+      "texte": "Il était tard. J'ai appuyé sur le quarante-deux. J'avais pas envie.",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "Il était tard. J'ai appuyé sur l'quarante-deux. J'avais pas envie.",
+          "texte": "Il était tard. J'ai appuyé sur le quarante-deux. J'avais pas envie.",
           "pause_avant": 0.8
         }
       ]
     },
     {
       "titre": "Il revient",
-      "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a r'gardé. Et il l'a rangé. Dis… tu veux jouer ?",
+      "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a regardé. Et il l'a rangé. Dis… tu veux jouer ?",
       "repliques": [
         {
           "qui": "maya",
-          "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a r'gardé. Et il l'a rangé.",
+          "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a regardé. Et il l'a rangé.",
           "pause_avant": 0.8
         },
         {
