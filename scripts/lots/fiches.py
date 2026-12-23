@@ -20,6 +20,7 @@ def phrase_familier(f):
 lot, date = sys.argv[1], sys.argv[2]
 L = json.load(open(f"scripts/lots/lot{lot}.json"))
 REM = L.get("remarques", {})
+TRANSCRIT = " et transcription automatique" if L.get("transcrit", True) else " (pas de transcription automatique : crédits de voix réservés)"  # "transcrit": false dans lotNN.json quand elle n'a pas été faite
 fr = lambda x, n=1: f"{x:.{n}f}".replace(".", ",").replace("-", "−")
 mots = lambda t: len([w for w in __import__("re").sub(r"[«»:;?!]", " ", t).split() if any(c.isalnum() for c in w)])
 V = []
@@ -44,7 +45,7 @@ for i, c in L["videos"].items():
          "| Revue visuelle | 24 images réparties et une image de chaque plan, regardées |", ""]
     if rem.get("corrections"): T += ["**Corrections faites avant la livraison.**", ""] + [f"- {q}" for q in rem["corrections"]] + [""]
     if rem.get("limites"): T += ["**Défauts mineurs acceptés.**", ""] + [f"- {q}" for q in rem["limites"]] + [""]
-    T += ["Le mixage a été contrôlé par mesures et par transcription automatique ; il n'a pas été écouté par une personne.", ""]
+    T += [f"Le mixage a été contrôlé par mesures{TRANSCRIT} ; il n'a pas été écouté par une personne.", ""]
     Path(f"histoires/sorties/{i}/controles.md").write_text("\n".join(T))
     V.append((i, c, r, m, R, n, float(v["duration"]), rem))
 nom = {"A": "A — émotion", "B": f"B — règle n°{L['regle']}", "C": "C — humour"}
@@ -70,7 +71,7 @@ P = [f"# Rapport de production — lot {lot} ({date})", "", "Trois Shorts vertic
      "Détail des mesures dans le `controles.md` de chaque dossier.", "", "## Corrections et limites", ""]
 for i, c, *_, rem in V:
     P += [f"- **{c['lettre']}, corrigé** : {q}" for q in rem.get("corrections", [])] + [f"- **{c['lettre']}, accepté** : {q}" for q in rem.get("limites", [])]
-P += [f"- {q}" for q in REM.get("lot", [])] + ["- Le mixage n'a pas été écouté par une personne : mesures et transcription automatique seulement.", ""]
+P += [f"- {q}" for q in REM.get("lot", [])] + [f"- Le mixage n'a pas été écouté par une personne : mesures{TRANSCRIT} seulement.", ""]
 Path(f"output/lot{lot}_commun").mkdir(parents=True, exist_ok=True)
 Path(f"output/lot{lot}_commun/production_report.md").write_text("\n".join(P))
 print("fiches écrites :", ", ".join(q[0] for q in V))

@@ -1,0 +1,246 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "cabine",
+  "episode": "cabine-jumeau",
+  "id": "cabine-jumeau",
+  "titre": "J'ÉTAIS TOUT SEUL DANS LA CABINE PHOTO… ET SUR LA PHOTO, ON ÉTAIT DEUX",
+  "publication": {
+    "titre": "J'étais tout seul dans la cabine photo… et sur la photo, on était deux",
+    "bio": [
+      "J'étais tout seul dans la cabine photo de la gare. Et sur la photo, y'avait mon frère jumeau.",
+      "Sauf que mon frère, il habite à huit cents bornes… et il essayait de m'dire un truc."
+    ],
+    "question": "Et toi, il habite où, celui qui t'manque le plus ?",
+    "rappel": "Règle n°24 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Jumeaux",
+      "#Frere",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Tout seul dans la cabine. Sur la photo, on est deux.",
+      "gardee": true
+    },
+    {
+      "texte": "La photo est sortie. Et mon frère me faisait coucou."
+    },
+    {
+      "texte": "Mon jumeau est à huit cents bornes. Il est aussi sur la photo."
+    },
+    {
+      "texte": "RE. TOUR. NE. TOI. C'était écrit sur mes photos."
+    },
+    {
+      "texte": "J'ai mis deux euros. La machine m'a rendu mon frère."
+    }
+  ],
+  "twist": "Léo (12 ans, narrateur) est seul dans la cabine photo de la gare, et sur chaque photo il y a son frère jumeau Enzo. Enzo vit à huit cents kilomètres depuis que les parents se sont séparés. C'est leur anniversaire : avant, ils faisaient toujours la photo ici, à deux sur le tabouret, une fesse chacun. Deuxième bande : Enzo lui fait coucou. Troisième bande, quatre photos, quatre feuilles : RE. TOUR. NE. TOI. Il tire le rideau du fond : deux chaussures, les mêmes que les siennes. Enzo était là depuis le début, il surgissait à chaque flash. « Pousse-toi. J'ai qu'une fesse, là. » Dehors, il y a papa. Et maman. Dans la même gare. Ils remettent deux euros : et sur la photo, ils sont quatre. Jumeau ; la mère n'apparaît qu'à la fin.",
+  "cloture": "Et toi, il habite où, celui qui t'manque le plus ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "deux",
+    "frère",
+    "jumeau",
+    "Enzo",
+    "flash",
+    "coucou",
+    "RETOURNE-TOI",
+    "tabouret",
+    "quatre",
+    "photo"
+  ],
+  "mots_rouges": [
+    "seul",
+    "séparés",
+    "bornes",
+    "RE",
+    "TOUR",
+    "NE",
+    "TOI",
+    "dernière"
+  ],
+  "voix_persos": {
+    "leo": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.5
+    },
+    "enzo": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.5
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.02,
+  "scenes": [
+    {
+      "titre": "On est deux",
+      "texte": "Tout seul dans la cabine. Sur la photo, on est deux.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Tout seul dans la cabine. Sur la photo, on est deux.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Mon jumeau",
+      "texte": "J'te jure. Quatre photos. Et à côté d'moi, y'a mon frère. Mon jumeau. Enzo.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "J'te jure. Quatre photos. Et à côté d'moi, y'a mon frère. Mon jumeau. Enzo.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Huit cents bornes",
+      "texte": "Sauf qu'Enzo, il habite à huit cents bornes. Papa et maman, ils sont séparés. Papa a pris l'canapé, et mon frère. Maman a gardé la télé, et moi.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Sauf qu'Enzo, il habite à huit cents bornes. Papa et maman, ils sont séparés. Papa a pris l'canapé, et mon frère. Maman a gardé la télé, et moi.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Une fesse chacun",
+      "texte": "Et aujourd'hui, c'est notre anniv'. Avant, on faisait toujours la photo ici, dans la gare. À deux sur l'tabouret. Une fesse chacun.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Et aujourd'hui, c'est notre anniv'. Avant, on faisait toujours la photo ici, dans la gare. À deux sur l'tabouret. Une fesse chacun.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Il fait coucou",
+      "texte": "J'remets deux euros. Flash. Et là, sur la photo… il a bougé. Il m'fait coucou !",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "J'remets deux euros. Flash. Et là, sur la photo… il a bougé. Il m'fait coucou !",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Dernière pièce",
+      "texte": "J'avais plus qu'une pièce. La dernière. Flash. Flash. Flash. Flash.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "J'avais plus qu'une pièce. La dernière. Flash. Flash. Flash. Flash.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Les feuilles",
+      "texte": "La bande, elle descend. Sur chaque photo, il tient une feuille. RE. TOUR. NE. TOI.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "La bande, elle descend. Sur chaque photo, il tient une feuille. RE. TOUR. NE. TOI.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Retourne-toi",
+      "texte": "Retourne-toi ?",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Retourne-toi ?",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Les chaussures",
+      "texte": "Derrière moi, y'a qu'un rideau. Et sous l'rideau… y'a deux chaussures. Les mêmes que les miennes.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Derrière moi, y'a qu'un rideau. Et sous l'rideau… y'a deux chaussures. Les mêmes que les miennes.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pousse-toi",
+      "texte": "Pousse-toi. J'ai qu'une fesse, là.",
+      "repliques": [
+        {
+          "qui": "enzo",
+          "texte": "Pousse-toi. J'ai qu'une fesse, là.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Depuis le début",
+      "texte": "Il était là depuis l'début, ce fou ! Caché derrière. Huit cents bornes de train… pour un bout d'tabouret.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Il était là depuis l'début, ce fou ! Caché derrière. Huit cents bornes de train… pour un bout d'tabouret.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Dans la même gare",
+      "texte": "Et dehors, y'avait papa. Et maman. Dans la même gare. Au même endroit.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Et dehors, y'avait papa. Et maman. Dans la même gare. Au même endroit.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "On est quatre",
+      "texte": "On a remis deux euros. Et sur la photo… on était quatre.",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "On a remis deux euros. Et sur la photo… on était quatre.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, il habite où, celui qui t'manque le plus ?",
+      "repliques": [
+        {
+          "qui": "leo",
+          "texte": "Et toi, il habite où, celui qui t'manque le plus ?",
+          "pause_avant": 0.55
+        }
+      ]
+    }
+  ]
+}

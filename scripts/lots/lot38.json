@@ -2,8 +2,120 @@
  "lot": 38,
  "regle": 23,
  "videos": {
-  "cabine-jumeau": {"n": "88", "dossier": "video_A_cabine", "fichier": "VIDEO_A_CABINE_JUMEAU.mp4", "lettre": "A", "debutTitre": "J'étais tout seul", "rappel": "Règle n°24 de la ville demain sur la chaîne.", "motsMin": 190},
-  "regle-pull": {"n": "89", "dossier": "video_B_regle_23", "fichier": "VIDEO_B_REGLE_23.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°24 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 200, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°24."},
-  "humour-compliments": {"n": "90", "dossier": "video_C_compliments", "fichier": "VIDEO_C_COMPLIMENTS.mp4", "lettre": "C", "debutTitre": "Dans ma ville, ", "rappel": "", "motsMin": 160}
- }
+  "cabine-jumeau": {
+   "n": "88",
+   "dossier": "video_A_cabine",
+   "fichier": "VIDEO_A_CABINE_JUMEAU.mp4",
+   "lettre": "A",
+   "debutTitre": "J'étais tout seul",
+   "rappel": "Règle n°24 de la ville demain sur la chaîne.",
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "Léo seul sur le tabouret, yeux ronds ; de la fente sort une bande de photos où ils sont DEUX",
+      "mouvement": "la bande descend d'un coup, Léo sursaute, la caméra glisse vers lui",
+      "son": "moteur de la machine à 0,0 s, papier qui sort, petit souffle",
+      "bandeau": "ON EST DEUX ?"
+     },
+     {
+      "image": "des centaines de bandes photo jaillissent d'une cabine dans une gare",
+      "mouvement": "tourbillon de photos, voyageurs qui lèvent les bras",
+      "son": "rafale de flashs",
+      "bandeau": "LA CABINE S'EMBALLE"
+     },
+     {
+      "image": "deux paires de baskets identiques sous un rideau rouge",
+      "mouvement": "la caméra descend le long du rideau",
+      "son": "rideau qui glisse, silence",
+      "bandeau": "QUI EST LÀ ?"
+     }
+    ],
+    "pourquoi": "la première image pose la question sans un mot : un garçon seul, une photo à deux. Les deux autres donnaient déjà la réponse de la fin."
+   }
+  },
+  "regle-pull": {
+   "n": "89",
+   "dossier": "video_B_regle_23",
+   "fichier": "VIDEO_B_REGLE_23.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°24 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 200,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°24.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un pull vide, sans personne dedans, serre Lou dans ses manches sur le pas de la porte",
+      "mouvement": "les manches se referment, Lou se débat, puis on découvre les traces du pull dans la neige",
+      "son": "rue sous la neige, laine et rafale de vent à 0,0 s, puis pas de laine",
+      "bandeau": "IL EST REVENU À PIED"
+     },
+     {
+      "image": "un grille-pain boudeur qui marche dans la neige avec une tartine",
+      "mouvement": "il avance, suivi d'une trottinette et d'un réveil",
+      "son": "petits pas de métal",
+      "bandeau": "IL BOUDE"
+     },
+     {
+      "image": "une main ouvre la porte : un pull debout, tout seul, sur le paillasson",
+      "mouvement": "la porte s'ouvre, une manche se lève pour dire bonjour",
+      "son": "trois coups à la porte",
+      "bandeau": "TOC TOC TOC"
+     }
+    ],
+    "pourquoi": "un câlin d'un pull vide est à la fois drôle et inquiétant, et il annonce la fin sans la dévoiler ; le grille-pain passe quelques secondes plus tard."
+   }
+  },
+  "humour-compliments": {
+   "n": "90",
+   "dossier": "video_C_compliments",
+   "fichier": "VIDEO_C_COMPLIMENTS.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville, ",
+   "rappel": "",
+   "motsMin": 160,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "le crâne tout lisse de Dédé, brillant comme un miroir, où se reflète le sourire forcé de Lina",
+      "mouvement": "le reflet se tord, puis une mouche arrive et patine sur le crâne",
+      "son": "fournil et éclat du crâne à 0,0 s, crissements, puis la mouche",
+      "bandeau": "BEAUX CHEVEUX ?"
+     },
+     {
+      "image": "une baguette posée sous une alarme rouge qui s'allume",
+      "mouvement": "le gyrophare tourne, toute la file se retourne",
+      "son": "alarme de la boulangerie",
+      "bandeau": "C'EST FAUX !"
+     },
+     {
+      "image": "une vieille dame sur un trône, portée par ses voisins",
+      "mouvement": "le cortège passe devant la caméra",
+      "son": "fanfare",
+      "bandeau": "MAMIE EST RICHE"
+     }
+    ],
+    "pourquoi": "le gag se comprend sans le son : elle parle de beaux cheveux et l'image montre un crâne chauve."
+   }
+  }
+ },
+ "remarques": {
+  "cabine-jumeau": {
+   "corrections": [
+    "les planches des 32 plans ont été relues : les deux frères, la bande de photos, les papiers « RE-TOUR-NE-TOI » et les parents restent lisibles",
+    "les changements brusques signalés ont été regardés image par image (15 instants) : ce sont des coupes franches ou les éclairs de l'appareil photo, sans image parasite"
+   ],
+   "limites": [
+    "ouverture : 49 % de l'image change entre 0,0 et 0,5 s, sous l'objectif de 55 % ; la bande de photos descend et Léo sursaute dès la première image, avec deux coupes avant 4 s",
+    "un contact moyen relevé par le détecteur de physique, aucun grave",
+    "sur cinq plans, une partie d'un corps sort du cadre (Léo à 1,6 s et 9,0 s, les jumeaux à 47,3 s pour les chaussures sous le rideau, la famille à 63,8 s et 66,5 s serrée dans la cabine)",
+    "sur la photo de famille, les pompons des bonnets passent devant la bouche des parents pendant une seconde"
+   ]
+  }
+ },
+ "transcrit": false
 }

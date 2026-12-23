@@ -383,7 +383,7 @@ async function rendu() {
     const [width, height] = cfg.taille ?? [composition.width, composition.height];
     const out = path.join(outDir, `miniature-brut-${cfg.nom}.png`);
     const propsMini = { ...props, miniature: { t: cfg.t, cam: cfg.cam, brouillard: cfg.brouillard, vignette: cfg.vignette, ciel: cfg.ciel } };
-    await renderStill({ composition: { ...composition, width, height, props: propsMini }, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: propsMini, browserExecutable, chromiumOptions, timeoutInMilliseconds: DELAI });
+    await renderStill({ composition: { ...composition, width, height, props: propsMini }, serveUrl, output: out, frame: Math.min(composition.durationInFrames - 1, Math.round(cfg.t * composition.fps)) /* scènes posées hors du film (T ≥ 200) : le temps vient de `miniature.t` */, inputProps: propsMini, browserExecutable, chromiumOptions, timeoutInMilliseconds: DELAI });
     console.log("miniature brute ->", out);
     return;
   }
