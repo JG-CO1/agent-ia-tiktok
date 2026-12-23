@@ -93,7 +93,7 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     const [x, y, z] = MONNAIE; bx(L, [x, y - 0.17, z], [0.4, 0.34, 0.2], "#B4BECB", "metal", undefined, null, undefined, "monnayeur"); cy(L, [x, (y - 0.34) / 2, z], [0.12, y - 0.34, 0.12], "#5A6678", "metal", undefined, null, undefined, "monnayeur"); bx(L, [x, y + 0.004, z], [0.3, 0.02, 0.07], "#12161D", "mat", undefined, null, undefined, F);
     pq(L, [x, y - 0.17, z + 0.102], [0.32, 0.24], texTexte("mon", 256, 192, "#FFD23A", [["2 €", 1, "#C0202A"]], { bord: "#C0202A" }), { rug: 0.7 });
   }
-  if (pl === "quatre") { bx(L, [0, 0.18, -0.82], [2.3, 0.36, 0.62], "#2F6F7E", "lisse", undefined, null, undefined, "valise"); bx(L, [0, 0.18, -0.5], [0.4, 0.06, 0.05], "#F2E2CC", "cuir", undefined, null, undefined, F); }
+  if (pl === "quatre") { bx(L, [-0.6, 0.25, -0.82], [1.16, 0.5, 0.62], "#2F6F7E", "lisse", undefined, null, undefined, "valise"); bx(L, [0.6, 0.29, -0.82], [1.16, 0.58, 0.62], "#D89A2E", "lisse", undefined, null, undefined, "valise"); bx(L, [-0.6, 0.25, -0.5], [0.4, 0.06, 0.05], "#F2E2CC", "cuir", undefined, null, undefined, F); }
   if (ou !== "dos" || pl === "rideau") {
     let trou: [number, number] | null = GAP[pl] ?? null;
     if (pl === "pousse") { const k = 1 - (1 - k01(T, e.ouvre, e.ouvre + 0.16)) ** 2; trou = T < e.fesse ? [mel(0.3, -0.36, k), mel(0.3, 0.94, k)] : [0.62, 1.06]; }
@@ -177,15 +177,15 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const axe = (p: V3): number => { const u: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]], l = Math.hypot(...u), w: V3 = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]], k = (w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) / l; return Math.hypot(w[0] - (u[0] / l) * k, w[1] - (u[1] / l) * k, w[2] - (u[2] / l) * k) / Math.max(1, k * 0.28); };
   const pluie = (n: number, ce: V3, s: V3, ech = 0.8, m = 1.4, v?: number, evite?: (p: V3) => boolean) => { for (let i = 0; i < n; i++) { const q = pluieBande(i, T, ce, s, v); if (loin(q.p, cam.pos, m) && !evite?.(q.p)) vole(L, i, tr(null, q.p, q.r), ech); } };
   if (pl === "tabouret") pluie(16, [0, 2.1, -0.2], [2.3, 2.6, 1.4], 0.5, 1.3, 0.8, (p) => Math.abs(p[0]) < 1.0 && p[1] < 2.55 && p[2] < 0.75);
-  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => axe(p) < 0.75 || (Math.abs(Math.abs(p[2]) - (pl === "memeGare" ? 0.9 : 1.75)) < 0.9 && p[1] < 3.4 && p[0] > -6.9) || devantFamille(p));
+  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => axe(p) < 0.75 || (Math.abs(Math.abs(p[2]) - (pl === "memeGare" ? 0.9 : 1.75)) < 0.9 && p[1] < 3.4 && p[0] > (pl === "memeGare" ? -9.5 : -6.9)) || devantFamille(p));
   if (pl === "question") pluie(16, [-3.2, 3.2, 0], [2.6, 6.4, 5.4], 0.7, 1.2, 0.55, (p) => Math.abs(p[2]) < 1.15);
   if (pl === "quatre" && T < e.flash4) pluie(5, [0, 2.6, 0.9], [2.2, 1.8, 0.4], 0.45, 1.0, 0.6, (p) => p[1] < 2.7);
   // maquette : miettes de gâteau au moment où la maison se fend ; train jouet sur la voie
   if (ou === "maquette" && T > e.fend) { eclats(L, T, e.fend, [0, 2.4, -1.0], { n: 34, v: 3.2, dir: [0, 0.6, 0.8], c: ["#F6D79A", "#FFF6E6", "#E2576B"], e: 0.13, sol: 0.05, g: 9 }); }
   if (ou === "voie") {
     const k = k01(T, e.panneau, e.panneau + 0.16), b = 1 + 0.12 * Math.sin((T - e.panneau) * 22) * Math.exp(-Math.max(0, T - e.panneau) * 6), y = mel(6.5, 0, k);
-    for (const x of [-0.42, 1.92]) cy(L, [x, 1.6 * b + y, -8.14], [0.16, 3.2, 0.16], "#8C96A2", "metal", undefined, null, undefined, F);
-    const M = tr(null, [0.75, 3.05 * b + y, -8], [0, 0, 0.02 * (b - 1) * 8]);
+    for (const x of [-0.42, 1.2]) cy(L, [x, 1.6 * b + y, -8.14], [0.16, 3.2, 0.16], "#8C96A2", "metal", undefined, null, undefined, F);
+    const M = tr(null, [0.39, 3.12 * b + y, -8], [0, 0, 0.02 * (b - 1) * 8], 0.67);
     bx(L, [0, 0, 0], [3.0, 1.06, 0.14], "#1F5AA8", "tole", undefined, M, undefined, F); pq(L, [0, 0, 0.075], [2.92, 0.98], texTexte("800", 1024, 344, "#1F5AA8", [["800 KM", 1, "#FFFFFF"]], { bord: "#FFFFFF" }), { M, rug: 0.5 });
   }
   if (ou === "train") {

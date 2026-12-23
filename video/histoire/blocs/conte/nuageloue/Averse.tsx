@@ -23,7 +23,7 @@ const Lot: React.FC<{ l: Pose3[]; max: number; geo: THREE.BufferGeometry; mat: T
 };
 export const Averse: React.FC<{ a: { grosses: Bille[]; petites: Bille[]; couronnes: Couronne[]; anneaux: Couronne[]; flaques: Couronne[] }; gris: number }> = ({ a, gris }) => {
   const mats = useMemo(() => ({ bille: matEau(true), film: matEau(false, { transparent: true, opac: 0.85 }), sol: matEau(false, { transparent: true, opac: 0.62 }) }), []);
-  useLayoutEffect(() => { for (const m of Object.values(mats)) { m.uniforms.uGris.value = gris * 0.55; m.uniforms.uForce.value = 1 - 0.12 * gris; } mats.film.uniforms.uForce.value = 0.72; mats.sol.uniforms.uForce.value = 0.5; }, [mats, gris]);
+  useLayoutEffect(() => { for (const m of Object.values(mats)) { m.uniforms.uGris.value = gris * 0.55; m.uniforms.uForce.value = 1 - 0.12 * gris; } mats.film.uniforms.uForce.value = 0.95; mats.sol.uniforms.uForce.value = 0.68; }, [mats, gris]);
   const c = useMemo(() => ({ cou: a.couronnes.map((x) => ({ p: x.p, s: [x.r, x.h, x.r] as V3, ry: x.ry })), ann: a.anneaux.filter((x) => x.h > 0.04).map((x) => ({ p: x.p, s: [x.r, 0.5 * x.h + 0.05, x.r] as V3 })), fla: a.flaques.map((x) => ({ p: x.p, s: [x.r, 1, x.r * x.h] as V3, ry: x.ry })) }), [a]);
   return (<>
     <Lot l={c.fla} max={32} geo={DISQUE} mat={mats.sol} ordre={3} />

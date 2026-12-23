@@ -6,7 +6,7 @@ import { ASSISE, carton } from "../atelier/decors";
 import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { F, acteur, type ActeurM, type Face } from "../atelier/persos";
 import { BANC, BILLES, DAME, E, ECH, FLEURISTE, H, J_FUITE, L0, LINA2, LINA3, LINA5, LIVREUR, LOUEUR, LOUEUR_FOND, LOUEUR_RUE, NOE, RY_BANC, ZOE, cap, dit, jLina, ralenti, type Donnees, type Ev, type Plan } from "./histoire";
-import { REPOS, boitesNuage, etiquette, visage, type Appui, type EtatNuage } from "./nuage";
+import { REPOS, boitesNuage, collier, visage, type Appui, type EtatNuage } from "./nuage";
 import { ST, TRAITS, mouille } from "./styles";
 import { texJournal } from "./toile";
 import { bouquet } from "./lieux";
@@ -222,7 +222,7 @@ function calculNuage(d: Donnees, T: number): EtatNuage {
 export const sujets = (d: Donnees, T: number) => [{ id: "nuage", boites: boitesNuage(nuageA(d, T)) }];
 /** La laisse : du collier à la main (corde souple), 24 points. */
 export function laisseA(d: Donnees, T: number): V3[] {
-  const e = E(d), p = H.seg(d, T) as Plan, N = nuageA(d, T), V = visage(N), Et = etiquette(N, V), v = new THREE.Vector3(0, -0.02, 0.0).applyMatrix4(Et), a: V3 = [v.x, v.y, v.z], A = acteurs(d, T), L = A.find((x) => x.id === "lina")!, R = A.find((x) => x.id === "loueur")!;
+  const e = E(d), p = H.seg(d, T) as Plan, N = nuageA(d, T), V = visage(N), K = collier(N, V), i0 = p === "s5p2" || p === "s6p1" || p === "s7p1" ? 5 : 43, a: V3 = [0, 1, 2].map((q) => K.P[i0][q] + 0.035 * N.e * K.N[i0][q]) as V3, /* accrochée sur le côté du collier : elle ne barre pas l'étiquette */ A = acteurs(d, T), L = A.find((x) => x.id === "lina")!, R = A.find((x) => x.id === "loueur")!;
   const mL = main(L.sq, p === "s7p2" || p === "s1p2" ? "d" : "g"), mR = main(R.sq, p === "s2p1" ? "g" : "d"), k = p === "s2p1" ? 0 : p === "s2p2" ? k01(T, e.laisse - 0.12, e.laisse) : 1, b: V3 = [mel(mR[0], mL[0], k), mel(mR[1], mL[1], k) + 0.02, mel(mR[2], mL[2], k) + 0.06];
   const dist = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), creux = p === "s1p1" ? 0.05 : p === "s5p2" || p === "s6p1" ? 0.1 : borne(0.32 - 0.1 * dist, 0.08, 0.3), P: V3[] = [], n = 24;
   for (let i = 0; i <= n; i++) { const u = i / n, s = 4 * u * (1 - u) * creux; P.push([mel(a[0], b[0], u) + 0.02 * h(T, 3, u * 5) * s, mel(a[1], b[1], u) - s, mel(a[2], b[2], u) + (p[1] === "1" || p[1] === "7" ? 0.12 * 4 * u * (1 - u) : 0)]); }

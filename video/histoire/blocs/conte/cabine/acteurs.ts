@@ -297,7 +297,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "quatre": {
       const s = k01(T, c, c + 0.45), g = T > e.flash4 - 0.35, h = 0.03 * Math.sin(T * 13) * (g ? 1 : 0.3), G = (f: Face, q: Face) => (g ? f : q);
       // les parents, debout sur une valise couchée derrière le tabouret, se penchent entre les têtes
-      const pp: V3 = [-0.86, 0.36, mel(-0.84, -0.74, s)], pm: V3 = [0.86, 0.36, mel(-0.84, -0.74, s)];
+      const pp: V3 = [-0.88, 0.5, mel(-0.84, -0.74, s)], pm: V3 = [0.88, 0.58, mel(-0.84, -0.74, s)];
       const po = saisir(pp, 0.85, EP, deb(pp, 0.85, EP, T, 0, { torse: 0.1, tete: [-0.78, 0.02, -0.12 + h] }), { d: [-0.8, 1.46, 0.02] });
       const pq0 = saisir(pm, -0.85, EM, deb(pm, -0.85, EM, T, 1, { torse: 0.1, tete: [0.78, 0.02, 0.12 - h] }), { g: [0.8, 1.42, 0.02] });
       const J = duo(T, { x: 0.48, tl: [0.05, -0.04, 0.03 - h], te: [-0.05, -0.04, -0.03 + h], fl: G(F("grand", "haut", "langue", [0, 0], ["joues"]), F("normal", "haut", "sourire", [-0.3, -0.4], ["joues"])), fe: G(F("plisse", "haut", "rire", [0, 0], ["joues"]), F("normal", "haut", "sourire", [0.3, -0.4], ["joues"])), ol: { bonnet: [0.05, 0.2, -0.04], non: true, etat: { touche: ["enzo", "papa", "maman"], saisit: ["tabouret"] } }, oe: { ouv: T < e.sort4 - 0.3 ? 1 : 0, bonnet: [0.04, -0.2, 0.04], non: true, etat: { touche: ["leo", "papa", "maman"], saisit: ["tabouret"] } } });

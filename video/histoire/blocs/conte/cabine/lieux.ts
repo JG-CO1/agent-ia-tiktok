@@ -27,7 +27,6 @@ function cabine(L: ListeO, o: { avant?: boolean; droite?: boolean; fond?: boolea
     bx(L, [CX + 0.05, HC / 2, zc], [0.1, HC, lz], MURINT, "tole", undefined, null, undefined, "paroi");
     bx(L, [CX - 0.012, 0.5, zc], [0.03, 1.0, lz], "#5E7C8A", "tole", undefined, null, undefined, F);
     bx(L, [CX - 0.02, 1.01, zc], [0.05, 0.05, lz], INOX, "metal", undefined, null, undefined, F);
-    if (!o.dehors) affiche(L, [CX - 0.012, 2.05, -0.28], -PI / 2, [0.72, 0.9], texTexte("4poses", 512, 640, "#FFE9A8", [["4 POSES", 1.2, "#C22A3A"], ["SOURIEZ !", 0.8, "#1E3A5A"], ["2 €", 1.4, "#1E3A5A"]], { bord: "#C22A3A" }), -0.02);
     for (let i = 0; i < 6; i++) bx(L, [CX - 0.012, 2.72 + i * 0.05, 0.62], [0.03, 0.022, 0.5], "#7C8C98", "metal", undefined, null, undefined, F);
     bx(L, [CX - 0.05, 2.35, -0.86], [0.1, 0.06, 0.06], INOX, "metal", undefined, null, undefined, F);
   }

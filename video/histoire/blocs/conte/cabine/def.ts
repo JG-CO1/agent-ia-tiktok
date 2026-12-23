@@ -34,9 +34,10 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     { p: [0.1, 2.0, 2.3], c: "#FFFFFF", i: 34 * fl, dd: 9 },
   ];
   if (["fente", "deux", "quatre"].includes(pl) || (pl === "bande" && T < e.attrape)) L[1] = { p: [0.5, 2.1, 4.8], c: bl, i: 9, dd: 8 }; // jamais une lampe contre la bande de l'image 0
+  if (["fente", "deux", "bande"].includes(pl)) L[0] = { p: [0.3, 3.1, 1.6], c: bl, i: 6.5, dd: 6 }; // pas de lampe collée au pompon quand il se redresse
   if (pl === "quatre") L[1] = { p: [0.9, 2.3, 6.2], c: bl, i: 12, dd: 9 };
   if (pl === "rideau") L.push({ p: [0.5, 2.6, -1.6], c: "#DCE8FF", i: 6, dd: 6 });
-  if (pl === "sous") L.push({ p: [1.0, 1.2, 0.9], c: "#FFF2E0", i: 4.5, dd: 5 }, { p: [0.6, 0.9, -0.6], c: "#FFE8D0", i: 2.2, dd: 3 });
+  if (pl === "sous") L.push({ p: [1.7, 1.9, 1.5], c: "#FFF2E0", i: 6.5, dd: 6 }, { p: [1.3, 0.7, 0.3], c: "#FFE8D0", i: 1.8, dd: 4 });
   if (pl === "cache") L.push({ p: [1.6, 2.4, -0.7], c: "#FFE6C8", i: 6, dd: 6 });
   if (["jure", "flash1", "coucou", "retourne"].includes(pl)) L[2] = { p: [0.9, 2.3, 3.3], c: bl, i: 4, dd: 6 }; // jamais contre la bande tenue près du visage
   const dir: V3 = pl === "rideau" || pl === "fesse" ? [0.4, 0.8, -0.8] : [0.35, 0.75, 0.9];

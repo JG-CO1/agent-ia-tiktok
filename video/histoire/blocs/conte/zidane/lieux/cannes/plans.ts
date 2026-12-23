@@ -1,9 +1,11 @@
-/** Lieu « cannes » — les plans du chapitre 2 (89,1 → 160 s). Caméra, mise au point, étalonnage. Personnages entiers par défaut (corrections du 23 décembre) : réglages dans cadrages/sportif-zidane.json. */
+/** Lieu « cannes » — les plans du chapitre 2 (89,1 → 160 s). Caméra, mise au point, étalonnage. Personnages entiers par défaut (corrections du 23 décembre) : réglages dans cadres.ts. */
+import { recadrer } from "../../../../cadrage";
 import type { Cam } from "../../../../maths";
 import type { CtxGen } from "../../../../types";
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import type { Donnees } from "../../../atelier/temps";
 import { point } from "../../commun";
+import { RECADRES } from "./cadres";
 import { COUPE, K, type Seg } from "./coupe";
 import { BANC, CUIS } from "./decor";
 import { jeu } from "./jeu";
@@ -58,4 +60,6 @@ const VUES: Record<Seg, [string, (c: CtxGen, k: ReturnType<typeof K>, u: number)
   "NAN-2": ["Contre Nantes aussi", (c, k, u) => choc(vue([mel(-2.9, -2.5, u), mel(1.7, 1.9, u), 45.4], [mel(0.5, 0.75, u), 1.75, 39], 47, 0.5, 0.47, { ...NET }), c.T, [k.filet], 0.1)],
   "NAN-3": ["Les pauvres", (c, _k, u) => { const h = tete(c, "gardien"); return vue([mel(0.75, 0.6, u), mel(2.0, 2.06, u), mel(41.6, 41.35, u)], [h[0] - 0.05, 1.98, h[2]], 42, 0.56, 0.45, { ...MOYEN, ouverture: 0.0006 }, h); }],
 };
-export const PLANS: PlanLong[] = COUPE.map(([id, sc, mot]) => { const [titre, f] = VUES[id]; return PL("cannes", id, titre, sc, mot, (c) => f(c, K(D(c)), c.p) as never); });
+const ECRITS: PlanLong[] = COUPE.map(([id, sc, mot]) => { const [titre, f] = VUES[id]; return PL("cannes", id, titre, sc, mot, (c) => f(c, K(D(c)), c.p) as never); });
+/** Plans livrés : caméra recadrée (cadres.ts). */
+export const PLANS = recadrer(ECRITS, RECADRES) as PlanLong[];
