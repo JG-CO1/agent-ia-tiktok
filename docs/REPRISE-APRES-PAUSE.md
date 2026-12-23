@@ -6,7 +6,7 @@ Règle de reprise d'un monde : types (`bash scripts/types.sh conte/<monde>`), ph
 
 ## Prêts à rendre (mondes finis et contrôlés)
 - **Lot 38** : `cabine-jumeau`, `regle-pull`, `humour-compliments` (`RENDER_PARALLELE=5 bash scripts/rendu-lot.sh 38`). À regarder au rendu : cabine 0–4, 22,5–26, 31–37, 54,2–57,5, 59–61, 63,8, 66,5–70 s ; règle 0–2, 8,7, 40,4, 47–48, 55,1–58,3, 63–64 s.
-- **Lot 39** : `regle-lits` et `humour-hoquet` ; le métro (`metro-petit-dej`) est plus bas.
+- **Lot 39** : `regle-lits`, `humour-hoquet` et `metro-petit-dej` (32 plans, 69 bruitages ; types 0 erreur, physique 0 grave, cadrage 86 % entiers, ouverture 57 %, trois planches réelles vues). Avant de rendre le métro : refaire l'image brute de la miniature 2 (`miniature metro-petit-dej histoires/sorties/metro-petit-dej/mini-2.json`) et la petite planche `17.6,58.8,64.4,78.0 metro-e` (enseigne « OUVERT » corrigée, pas revue en image réelle) ; compter le familier (`scripts/lots/familier.py metro-petit-dej`, 1 expression au plus en A : le texte a encore « pfiou », « il bosse », « j'te jure »). À regarder au rendu : 0–4, 52, 58,8, 64,4, 66, 78 s.
 - **Vidéo test** `test-reel` (26 s, non publiable) : `bash scripts/rendu-lot.sh test test-reel` ; à livrer dans `output/test-reel/`.
 
 ## Lot 40
