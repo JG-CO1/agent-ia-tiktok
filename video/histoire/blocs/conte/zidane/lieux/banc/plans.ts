@@ -78,7 +78,9 @@ const ECRITS: PlanLong[] = [
   pl("SEL-05", "Non merci, non merci : il garde la bleue", (_c, p) => ({ cam: vise([mel(0.9, 0.5, p), mel(2.6, 2.45, p), mel(6.3, 5.7, p)], [0, 1.66, 1.1], 37, 0.5, 0.45), cine: { ...MOYEN, focus: 4.9 }, b: INT })),
   pl("SEL-06", "L'aube, le stade vide, il s'assoit", (_c, p) => ({ cam: vise(m3(B(4.4, 1.0, 10.4), B(2.7, 1.25, 8.2), p), B(mel(-0.9, -0.35, p), 1.62, 0.5), mel(44, 38, p), 0.5, 0.45), cine: { ...MOYEN, ouverture: 0.0003, focus: mel(10, 8.2, p), chaud: 0.08 }, b: AUBE })),
   // ------------------------------------------------------------------ Le gamin
-  pl("GAM-01", "La coupe en papier d'alu, posée à côté de lui", (_c, p) => { const cam = vise(m3(B(1.4, 1.4, 5.1), B(0.95, 1.5, 4.5), p), B(mel(-0.02, -0.25, p), mel(1.38, 1.5, p), 0.35), 38, 0.5, 0.46); return { cam, cine: { ...GROS, ouverture: 0.0007, focus: 4.2 } }; }),
+  pl("GAM-01", "La coupe en papier d'alu, posée à côté de lui", (c, p) => {
+    if (c.t > c.d - 0.86) { const q = (c.t - c.d + 0.86) / 0.86, cam = vise(m3(B(0.7, 1.72, 4.6), B(0.62, 1.74, 4.4), q), B(-0.5, 1.82, 0.45), 27, 0.5, 0.46); return { cam, cine: { ...GROS, focus: 4.2 } }; } // le regard sur la coupe : moins d'une seconde de gros plan
+    const cam = vise(m3(B(1.4, 1.4, 5.1), B(0.95, 1.5, 4.5), p), B(mel(-0.02, -0.25, p), mel(1.38, 1.5, p), 0.35), 38, 0.5, 0.46); return { cam, cine: { ...GROS, ouverture: 0.0007, focus: 4.2 } }; }),
   pl("GAM-02", "Au bout du banc, un petit balance ses jambes", (_c, p) => { const q = k01(p, 0.05, 0.6), cam = vise(m3(B(1.0, 1.4, 5.4), B(1.15, 1.35, 6.6), q), B(mel(-0.1, 0.85, q), mel(1.5, 1.38, q), 0.1), mel(36, 38, q), 0.5, 0.45); return { cam, cine: { ...MOYEN, focus: mel(5.4, 6.5, q) } }; }),
   pl("GAM-03", "Les copains entrent, et leurs maillots deviennent bleus", (_c, p) => ({ cam: vise(m3(B(0.75, 2.95, -3.5), B(0.7, 3.05, -3.8), p), B(0.75, 1.0, 7.6), mel(39, 37, p), 0.5, 0.5), cine: { ...MOYEN, ouverture: 0.0002, focus: 10 } })),
   pl("QUE-01", "Le pied gauche de l'un, la tête de l'autre", (_c, p) => ({ cam: vise(m3(B(0.35, 1.0, 9.6), B(0.6, 1.2, 9.0), p), B(0.6, 1.72, 2.2), 39, 0.5, 0.46), cine: { ...MOYEN, focus: 7.0 } })),
@@ -86,8 +88,8 @@ const ECRITS: PlanLong[] = [
     const d = D(c), k = K(d);
     if (T < k.q1) { const q = lisse((T - c.T + c.t) / Math.max(0.1, k.q1 - (c.T - c.t))), b = balleVers(d, T).b, cam = vise(m3(B(0.1, 0.72, 8.9), B(0.12, 0.66, 8.3), q), B(0.16, 1.2, 2.6), 37, 0.5, 0.45); return { cam, cine: { ...MOYEN, focus: mel(5.8, dist(cam.pos as V3, b), 0.35 * k01(T, k.roule + 0.4, k.arrive)) } }; }
     if (T < k.q2) { const q = lisse((T - k.q1) / (k.q2 - k.q1)), b = balleVers(d, T).b, cam = vise(m3(B(1.95, 0.34, 8.5), B(1.75, 0.46, 8.25), q), B(mel(0.02, 0.0, q), mel(1.06, 1.18, q), 3), mel(40, 38, q), 0.5, 0.47); return { cam, cine: { ...GROS, ouverture: 0.0008, focus: mel(dist(cam.pos as V3, b), 4.7, k01(T, k.q1 + 0.5, k.q1 + 1.2)) } }; }
-    if (T < k.q3) { const q = lisse((T - k.q2) / (k.q3 - k.q2)), cam = vise(m3(B(1.1, 1.3, 6.4), B(0.25, 1.45, 5.3), q), B(0.02, mel(1.32, 1.5, q), 0.1), mel(36, 34, q), 0.5, 0.45); return { cam, cine: { ...GROS, ouverture: 0.0006, focus: mel(6.3, 5.2, q) } }; }
-    const q = borne((T - k.q3) / (k.fin - k.q3)), e = lisse(q), cam = vise(m3(B(0.0, 2.3, -3.1), B(0.0, 3.25, -5.3), e), B(0.0, mel(1.7, 4.3, e), 12), mel(38, 52, e), 0.5, 0.5); return { cam, cine: { ...MOYEN, ouverture: 0.0002, focus: mel(3.2, 9, k01(q, 0, 0.4)) } };
+    if (T < k.q3) { const q = lisse((T - k.q2) / (k.q3 - k.q2)), cam = vise(m3(B(1.1, 1.3, 6.4), B(0.3, 1.42, 5.75), q), B(0.02, mel(1.32, 1.4, q), 0.1), 36, 0.5, 0.45); return { cam, cine: { ...GROS, ouverture: 0.0006, focus: mel(6.3, 5.2, q) } }; }
+    const q = borne((T - k.q3) / (k.fin - k.q3)), e = lisse(q), cam = vise(m3(B(0.0, 2.45, -4.2), B(0.0, 2.9, -5.8), e), B(0.0, mel(0.9, 3.9, e), 12), mel(52, 61, e), 0.5, 0.5); return { cam, cine: { ...MOYEN, ouverture: 0.0002, focus: mel(4.6, 9, k01(q, 0, 0.4)) } };
   }),
 ];
 

@@ -42,11 +42,11 @@ function galerie(L: ListeO): void {
 /** Taille de la coupe argentée dans sa vitrine. */
 export const CUP = 1.18;
 export const VIT = { l: 1.9, base: 1.02, h: 2.05 };
-export function vitrine(L: ListeO, p: V3, ry: number, o: { roule?: number; dx?: number; vitre?: Array<"avant" | "arriere" | "gauche" | "droite">; e?: number; nue?: boolean; tremble?: number } = {}): M4 {
+export function vitrine(L: ListeO, p: V3, ry: number, o: { roule?: number; dx?: number; vitre?: Array<"avant" | "arriere" | "gauche" | "droite">; e?: number; nue?: boolean; tremble?: number; /** éclat du plafond lumineux */ lampe?: number } = {}): M4 {
   const M = tr(null, p, [0, ry, o.tremble ?? 0]), { l, base, h } = VIT, B = (q: V3, s: V3, c: string, k: Parameters<typeof bx>[4], nom?: string | false, lum?: number) => bx(L, q, s, c, k, undefined, M, lum, nom ?? N);
   B([0, 0.6, 0], [l + 0.06, 0.76, l + 0.06], "#4A2A20", "bois", "vitrine"); B([0, 0.25, 0], [l + 0.16, 0.08, l + 0.16], "#C8963E", "metal"); B([0, base - 0.02, 0], [l + 0.16, 0.08, l + 0.16], "#C8963E", "metal"); B([0, base + 0.05, 0], [l - 0.2, 0.1, l - 0.2], "#8A2040", "tissu");
   for (const x of [-1, 1]) for (const z of [-1, 1]) { cy(L, [x * (l / 2 - 0.14), 0.11, z * (l / 2 - 0.14)], [0.22, 0.1, 0.22], "#1E1E24", "lisse", [o.roule ? (o.roule / 0.11) % 6.283 : 0, 0, PI / 2], M, undefined, N); B([x * (l / 2 - 0.14), 0.2, z * (l / 2 - 0.14)], [0.16, 0.08, 0.16], "#C8963E", "metal"); B([x * (l / 2 - 0.03), base + h / 2, z * (l / 2 - 0.03)], [0.07, h, 0.07], "#E0B050", "metal"); }
-  pq(L, [0, 0.6, l / 2 + 0.05], [1.72, 0.46], texPlaque(["LIGUE DES CHAMPIONS"]), { M }); B([0, base + h + 0.03, 0], [l + 0.1, 0.09, l + 0.1], "#C8963E", "metal"); B([0, base + h - 0.03, 0], [l - 0.4, 0.04, l - 0.4], "#FFF0D0", "lum", N, 1.8);
+  pq(L, [0, 0.6, l / 2 + 0.05], [1.72, 0.46], texPlaque(["LIGUE DES CHAMPIONS"]), { M }); B([0, base + h + 0.03, 0], [l + 0.1, 0.09, l + 0.1], "#C8963E", "metal"); B([0, base + h - 0.03, 0], [l - 0.4, 0.04, l - 0.4], "#FFF0D0", "lum", N, o.lampe ?? 1.8);
   for (const c of o.vitre ?? []) { const a = c === "avant" || c === "arriere", s = c === "avant" || c === "gauche" ? 1 : -1, r = a ? (s > 0 ? 0 : PI) : (s * PI) / 2, q: V3 = a ? [0, base + h / 2, s * (l / 2 - 0.02)] : [s * (l / 2 - 0.02), base + h / 2, 0]; for (const f of [0, PI]) pq(L, q, [l - 0.14, h - 0.08], texReflet(), { r: [0, r + f, 0], M, alpha: true, brut: 0.9 }); }
   const C = tr(M, [o.dx ?? 0, base + 0.1, 0]); if (!o.nue) coupe(L, C, "argent", o.e ?? CUP);
   return C;
@@ -82,6 +82,7 @@ function tresor(L: ListeO): void {
   }
   pq(L, [0, y - 0.32, z + 0.69], [1.5, 0.32], texPlaque(["LIGUE DES CHAMPIONS"])); for (let i = -5; i <= 5; i++) if (i) pq(L, [i * (l + 0.2), y - 0.3, z + 0.69], [0.8, 0.2], texPlaque([""]));
   for (let i = -2; i <= 2; i++) spot(L, [i * 5, 6.0, 2.6]);
+  for (const s of [-1, 1]) { bx(L, [s * 14.6, 3, 3], [0.4, 6.2, 14], "#4A2C3A", "platre", undefined, null, undefined, "mur"); for (let i = 0; i < 3; i++) { bx(L, [s * 14.3, 3.2, 1.8 + i * 3.1], [0.1, 3.0, 1.7], i % 2 ? "#C8963E" : "#7E1C2C", "tissu", undefined, null, undefined, N); bx(L, [s * 14.2, 5.0, 1.8 + i * 3.1], [0.16, 0.12, 0.9], "#FFE8B0", "lum", undefined, null, 1.5, N); } }
   // le fond de la salle, derrière lui : colonnes, tentures, lumières floues
   bx(L, [0, 3, 9.8], [30, 6.2, 0.4], "#3A3460", "platre", undefined, null, undefined, "mur"); for (let i = -4; i <= 4; i++) { bx(L, [i * 3.2, 3, 9.4], [0.6, 6, 0.6], "#F2ECE0", "platre", undefined, null, undefined, N); bx(L, [i * 3.2 + 1.6, 3.4, 9.55], [1.5, 2.6, 0.1], i % 2 ? "#C8963E" : "#E8E4DA", "tissu", undefined, null, undefined, N); sp(L, [i * 3.2 + 1.6, 5.2, 9.2], [0.32, 0.32, 0.32], "#FFD890", "lum", undefined, null, 2.4); }
 }
@@ -159,7 +160,7 @@ function scene(L: ListeO): void {
   bx(L, [0, -0.15, 6], [50, 0.3, 30], "#141A30", "sans", undefined, null, undefined, "sol"); bx(L, [0, 6, -11.4], [40, 14, 0.4], "#122244", "sans", undefined, null, undefined, "mur");
   // arches dorées en éventail, écran
   for (const [r, z, c] of [[8.6, -10.6, "#1E4A7A"], [7.4, -10.2, "#C8963E"], [7.0, -9.9, "#1A3A66"]] as const) for (let i = 0; i < 18; i++) { const a = ((i + 0.5) / 18) * PI; bx(L, [Math.cos(a) * r, SCENE + Math.sin(a) * r * 0.98, z], [0.62, r * 0.19, 0.5], c, c === "#C8963E" ? "metal" : "sans", [0, 0, a], null, undefined, N); }
-  bx(L, [0, 4.75, -9.6], [9.2, 3.7, 0.3], "#0E1830", "lisse", undefined, null, undefined, N); pq(L, [0, 4.75, -9.43], [8.9, 3.4], texGrand("2003", "MEILLEUR JOUEUR DU MONDE", "#10264E"), { brut: 1.1 });
+  bx(L, [0, 5.55, -9.6], [8.1, 3.3, 0.3], "#0E1830", "lisse", undefined, null, undefined, N); pq(L, [0, 5.55, -9.43], [7.8, 2.98], texGrand("2003", "MEILLEUR JOUEUR DU MONDE", "#10264E"), { brut: 1.1 });
   for (let i = 0; i < 60; i++) sp(L, [(alea(i * 3) - 0.5) * 30, 2 + 10 * alea(i * 5), -11.1], [0.12, 0.12, 0.06], "#BFE0FF", "lum", undefined, null, 0.8 + 1.6 * alea(i * 7));
   for (const s of [-1, 1]) { cy(L, [s * 5.6, SCENE + 0.7, -6.4], [1.1, 1.4, 1.1], "#E8E0D0", "pierre", undefined, null, undefined, "colonne"); for (let i = 0; i < 14; i++) sp(L, [s * 5.6 + 0.5 * Math.sin(i * 2.4), SCENE + 1.6 + 0.14 * (i % 4), -6.4 + 0.5 * Math.cos(i * 2.4)], [0.46, 0.46, 0.46], ["#F6F4EE", "#E8506A", "#4E9A5A", "#F2C23A"][i % 4], "sans"); }
   for (let i = 0; i < 6; i++) { const x = -10 + i * 4; bx(L, [x, 11.4, -4], [0.6, 0.8, 0.6], "#22242C", "metal", [0.4, 0, 0], null, undefined, N); cy(L, [x, 11.0, -3.8], [0.44, 0.1, 0.44], "#FFF4D8", "lum", [0.4, 0, 0], null, 2.6, N); }

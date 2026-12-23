@@ -17,6 +17,7 @@ import { decouper, planCourant, tempsMot } from "../video/histoire/blocs/decoupa
 import { plansBruts, plansDe as plansCadres } from "../video/histoire/blocs/plans-registre";
 import { personnage } from "../video/histoire/blocs/conte/atelier/persos";
 import { bx, liste, sp } from "../video/histoire/blocs/conte/atelier/dessin";
+import { teteVisible } from "../video/histoire/blocs/conte/atelier/Scene";
 import { preparer } from "./physique/mondes";
 
 // priorité réglée par place.ts
@@ -53,7 +54,11 @@ function rendre(DEF: any, d: any, plans: any[], T: number, mini?: Mini): { image
   const V = cam.matrixWorldInverse, f = H / 2 / Math.tan((e.cam.fov * Math.PI) / 360), sd = new THREE.Vector3(...(lu.soleil.dir as N3)).normalize(), sc = lin(lu.soleil.c), hc = lin(lu.hemi[0]), hb = lin(lu.hemi[1]);
   const cp = new THREE.Vector3(...(e.cam.pos as N3)), lk = new THREE.Vector3(...(e.cam.look as N3)), ap = cp.clone().lerp(lk, 0.2).add(new THREE.Vector3(0.7, 0.8, 0)), da = ap.distanceTo(lk);
   const LP = (lu.lampes ?? []).map((l: any) => { let i = l.i; for (const x of acts) { const m = x.sq.tete.elements, q = Math.max(0.25, Math.hypot(l.p[0] - m[12], l.p[1] - m[13] - 0.4, l.p[2] - m[14]) - 0.4); i = Math.min(i, 3.2 * q * q); } return { p: new THREE.Vector3(...(l.p as N3)), c: lin(l.c), i, dd: l.dd }; });
-  if (lu.appoint) LP.push({ p: ap, c: lin(lu.appoint[0]), i: lu.appoint[1] * Math.min(1.5 * da * da, 150), dd: 0 });
+  if (lu.appoint) { // même plafond que le moteur : l'appoint qui tombe sur un visage du premier plan est réduit
+    let i = lu.appoint[1] * Math.min(1.5 * da * da, 150);
+    for (const x of acts) { const m = x.sq.tete.elements, h = 0.4 * (x.ech ?? 1); if (!teteVisible(e.cam.pos, e.cam.look, e.cam.fov, [m[12], m[13] + h, m[14]], W / H)) continue; const q = Math.max(0.25, Math.hypot(ap.x - m[12], ap.y - m[13] - h, ap.z - m[14]) - h); i = Math.min(i, 3.2 * q * q); }
+    LP.push({ p: ap, c: lin(lu.appoint[0]), i, dd: 0 });
+  }
   const br = e.brouillard, bc = br ? lin(br[0]) : null;
   const P = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], N = new THREE.Vector3(), E1 = new THREE.Vector3(), E2 = new THREE.Vector3(), ce = new THREE.Vector3(), tl = new THREE.Vector3();
   const plot = (v: THREE.Vector3[], colr: N3, lum: number, alpha: number, damier: boolean) => {

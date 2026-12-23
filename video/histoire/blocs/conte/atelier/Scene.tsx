@@ -4,6 +4,7 @@
  * (../physique/solides) donne au détecteur EXACTEMENT ce qui est dessiné. Lampes en nombre fixe (6), aucun visage brûlé.
  */
 import React, { useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import { AmbianceCine, SoleilCine } from "../../cinema";
 import type { EtatConte } from "../lib";
 import { Ciel, Dessin, EnvCiel, liste, repereEcran, type ListeO, type SpecCiel } from "./dessin";
@@ -36,13 +37,19 @@ export function memoLieu(f: (ou: string) => ListeO): (ou: string) => ListeO {
   const m = new Map<string, ListeO>();
   return (ou) => m.get(ou) ?? (m.set(ou, f(ou)), m.get(ou)!);
 }
+/** La tête est-elle à l'image, ou juste au bord ? (cône autour du regard, un quart plus large que le grand côté du cadre ; `ratio` = largeur / hauteur) */
+export const teteVisible = (cam: V3, look: V3, fov: number, t: V3, ratio = 9 / 16): boolean => {
+  const a: V3 = [look[0] - cam[0], look[1] - cam[1], look[2] - cam[2]], b: V3 = [t[0] - cam[0], t[1] - cam[1], t[2] - cam[2]];
+  const c = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b) || 1);
+  return c > Math.cos(Math.atan(1.25 * Math.max(1, ratio) * Math.tan((fov * Math.PI) / 360)));
+};
 const OFF: Lampe = { p: [0, -80, 0], c: "#000000", i: 0, dd: 1 };
 const NB = 6;
 
 export function creerMonde<D>(def: DefMonde<D>): { Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }>; ciel: (e?: EtatConte) => string } {
   const Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }> = ({ e, frame, data }) => {
     const d = data as D;
-    const T = frame / 30;
+    const T = frame / 30, ratio = useThree((q) => q.size.width / q.size.height);
     const cam = e.cam.pos as V3, look = e.cam.look as V3, fov = e.cam.fov ?? 45;
     const ou = def.lieu(d, T);
     const acts = useMemo(() => def.acteurs(d, T), [d, T]);
@@ -66,20 +73,26 @@ export function creerMonde<D>(def: DefMonde<D>): { Monde: React.FC<{ e: EtatCont
     const astre: V3 = [foyer[0] + (s.dir[0] / n) * 60, foyer[1] + (s.dir[1] / n) * 60, foyer[2] + (s.dir[2] / n) * 60];
     const ap: V3 = [cam[0] + (foyer[0] - cam[0]) * 0.2 + 0.7, cam[1] + (foyer[1] - cam[1]) * 0.2 + 0.8, cam[2] + (foyer[2] - cam[2]) * 0.2];
     const da = Math.hypot(ap[0] - foyer[0], ap[1] - foyer[1], ap[2] - foyer[2]);
-    const lampes = Array.from({ length: NB }, (_, i) => lu.lampes?.[i] ?? OFF).map((l) => {
+    // une lumière trop proche d'un visage le brûle : on la plafonne selon sa distance à la tête la plus proche
+    const plafond = (p: V3, aLImage = false): number => {
       let max = Infinity;
       for (const a of acts) {
-        const m = a.sq.tete.elements, q = Math.max(0.25, Math.hypot(l.p[0] - m[12], l.p[1] - m[13] - 0.4 * a.ech, l.p[2] - m[14]) - 0.4 * a.ech);
+        const m = a.sq.tete.elements;
+        if (aLImage && !teteVisible(cam, look, fov, [m[12], m[13] + 0.4 * a.ech, m[14]], ratio)) continue;
+        const q = Math.max(0.25, Math.hypot(p[0] - m[12], p[1] - m[13] - 0.4 * a.ech, p[2] - m[14]) - 0.4 * a.ech);
         max = Math.min(max, 3.2 * q * q);
       }
-      return l.i > max ? { ...l, i: max } : l;
-    });
+      return max;
+    };
+    const lampes = Array.from({ length: NB }, (_, i) => lu.lampes?.[i] ?? OFF).map((l) => { const max = plafond(l.p); return l.i > max ? { ...l, i: max } : l; });
+    // l'appoint suit la caméra : quand elle recule ou vise loin, il peut tomber sur un visage au premier plan (un visage hors champ ne compte pas : la scène s'assombrirait pour rien)
+    const iAp = Math.min(lu.appoint[1] * Math.min(1.5 * da * da, 150), plafond(ap, true));
     return (
       <>
         <AmbianceCine ciel={lu.hemi[0]} sol={lu.hemi[1]} i={lu.hemi[2]} />
         <SoleilCine pos={astre} cible={foyer} couleur={s.c} i={s.i} zone={s.zone ?? Math.min(30, 7 + dl * 0.9)} portee={140} rayon={2.4} ombre={s.ombre ?? 0.7} />
         {lampes.map((l, i) => <pointLight key={i} position={l.p} color={l.c} intensity={Math.max(0, l.i)} distance={l.dd} decay={2} />)}
-        <pointLight position={ap} color={lu.appoint[0]} intensity={lu.appoint[1] * Math.min(1.5 * da * da, 150)} distance={0} decay={2} />
+        <pointLight position={ap} color={lu.appoint[0]} intensity={iAp} distance={0} decay={2} />
         <EnvCiel s={lu.ciel} i={lu.envI} />
         <Ciel s={lu.ciel} cam={cam} />
         <Dessin key={`fixe-${ou}`} l={def.fixe(ou, d)} />

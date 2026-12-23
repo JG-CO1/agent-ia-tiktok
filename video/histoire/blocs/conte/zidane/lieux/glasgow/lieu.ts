@@ -70,7 +70,7 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   const L = liste(), { c, o, w, w0 } = K(d), z = PELOUSES.has(ou) ? gensG(d, T).find((a) => a.id === "zidane") : undefined;
   if (ou === "vitrine") {
     poussiere(L, T, { c: [0, 2.6, cam.pos[2] + (cam.look[2] > cam.pos[2] ? 4 : -4)], s: [6, 4, 8] }, 60, "#FFE0A0", 0.9);
-    const v = vitre(d, T).z; if (T < c(23)) { halo(L, [0, 2.0, v - 0.05], cam, 3.0, 0.22, texHaloChaud(), 0.7); if (T >= c(9) && T < c(13)) { const k = (T - c(9)) / (c(13) - c(9)); halo(L, [-0.5 + 0.95 * k, 2.3 - 0.3 * k, v + 0.42], cam, 0.9, 0.9 * Math.sin(PI * borne(k * 1.4))); } }
+    const v = vitre(d, T).z; if (T < c(23)) { halo(L, [0, 2.0, v - 0.05], cam, 3.0, T < c(9) || T >= c(18) ? 0.05 : 0.22, texHaloChaud(), 0.7); if (T >= c(9) && T < c(13)) { const k = (T - c(9)) / (c(13) - c(9)); halo(L, [-0.5 + 0.95 * k, 2.3 - 0.3 * k, v + 0.42], cam, 0.9, 0.9 * Math.sin(PI * borne(k * 1.4))); } }
     if (T < c(9)) for (const [x, y, t0] of [[0.42, 2.02, c(0)], [0.42, 2.02, w(6)]] as const) if (T > t0) L.p.push({ m: tr(null, [x, y, v + 0.99], [0, PI, 0], [0.7, 0.7, 1]), tex: texBuee(), alpha: true, opac: q5(0.5 * Math.exp(-(T - t0) / 0.9)), brut: 0.8 });
     // la poussière que soulève la vitrine en partant
     const t0 = T < c(18) ? w(15) - 0.1 : w(20) - 0.12; if (T > t0 && T >= c(13) && T < c(23)) for (let i = 0; i < 34; i++) { const u = T - t0 - 0.02 * i; if (u < 0 || u > 0.9) continue; const Z = vitre(d, t0 + 0.02 * i).z; sp(L, [(alea(i * 3) - 0.5) * 2.4, 0.1 + 0.8 * u * alea(i), Z + 0.9 + 1.2 * u], [0.09 * (1 + u), 0.07, 0.09], "#C8A888", "sans"); }
@@ -175,7 +175,7 @@ export const LIEU: LieuAtelier = {
   id: "glasgow", ou: ouG, acteurs: gensG, fixe, lumiere, effets,
   mobile: (d, T, ou) => {
     const L = liste(), { c } = K(d);
-    if (ou === "vitrine") { const v = vitre(d, T); vitrine(L, [0, 0, v.z], 0, { roule: -v.z, dx: v.dx, tremble: v.tremble, vitre: T < c(9) ? ["avant", "gauche"] : T < c(13) ? ["gauche"] : T < c(18) ? ["avant", "arriere", "gauche", "droite"] : ["avant", "gauche", "droite"] }); }
+    if (ou === "vitrine") { const v = vitre(d, T); vitrine(L, [0, 0, v.z], 0, { roule: -v.z, dx: v.dx, tremble: v.tremble, lampe: T < c(9) || T >= c(18) ? 0.85 : 1.8, vitre: T < c(9) ? ["avant", "gauche"] : T < c(13) ? ["gauche"] : T < c(18) ? ["avant", "arriere", "gauche", "droite"] : ["avant", "gauche", "droite"] }); }
     else if (ou === "madrid") { butG(L, T, 1); if (T >= c(57)) micros(L); }
     else if (ou === "bureau") { const s = signe(d, T), p = CONTRAT.p; bx(L, p, [CONTRAT.l, 0.03, CONTRAT.h], "#FBF8F0", "papier", undefined, null, undefined, false); pq(L, [p[0], p[1] + 0.017, p[2]], [CONTRAT.l, CONTRAT.h], texContrat(s.k), { M: null, r: [-PI / 2, 0, PI] }); }
     else if (ou === "cafe") { const m = mag(d, T); magazine(L, tr(null, [MAG[0] - 0.75 * (1 - m.k), MAG[1] + m.y, MAG[2]], [0, 0.03, 0.05 * Math.min(1, m.y)]), m.k, texCouv()); }

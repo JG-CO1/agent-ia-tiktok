@@ -17,7 +17,7 @@ const fixe = memoLieu((ou) => construit(ou as Ou));
 const N = false as const;
 // ------------------------------------------------------------------ Objets solides propres à un plan
 /** Ouverture de la porte du couloir : elle se ferme sur les chaussures, puis se rouvre. */
-const porteC = (d: Donnees, T: number): number => { const s = H.seg(d, T); return s === "ROU-04" ? 1 : s === "ROU-05" ? 1 - 0.985 * k01(T, deb(d, s) + 0.02, deb(d, s) + 0.72) : 0.015 + 0.985 * k01(T, K(d).porte, K(d).porte + 0.22); };
+const porteC = (d: Donnees, T: number): number => { const s = H.seg(d, T); return s === "ROU-04" ? 1 : s === "ROU-05" ? 1 - 0.985 * k01(T, deb(d, s) + 0.02, deb(d, s) + 0.72) : 0.015 + 0.985 * k01(T, K(d).porte - 0.03, K(d).porte + 0.12); };
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = H.seg(d, T), k = K(d);
   if (ou === "couloir") porte(L, [-0.84, 0, -13], 0, 1.62 * porteC(d, T), { l: 1.68, h: 3.26, c: "#3E5684", k: "lisse" });
@@ -27,7 +27,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   }
   if (ou === "classe") {
     const h = tableHaut(d, T); tableEcole(L, tr(null, [PUPITRE[0], h.y, PUPITRE[2]], [0.02, 0, h.rz]), 1.24, 0.81, 0.74, "#E0B070");
-    const a = s === "LAC-01" ? k01(T, k.ouvre - 0.02, k.ouvre + 0.45) : s === "LAC-02" ? 1 : s === "LAC-03" || s === "LAC-04" ? 0.4 : 0; porte(L, PORTE_C, 0, 1.5 * a, { l: 1.6, h: 3.36, c: "#7A4E2C", vitre: true });
+    const a = s === "LAC-01" ? k01(T, k.ouvre - 0.02, k.ouvre + 0.45) : s === "LAC-02" ? 1 : s === "LAC-03" || s === "LAC-04" ? 0.4 : 0; porte(L, PORTE_C, 0, 1.85 * a, { l: 1.6, h: 3.36, c: "#7A4E2C", vitre: true });
   }
   return L;
 }
@@ -97,7 +97,7 @@ function berlin(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number
   if (s === "PEN-02" || s === "PEN-03") { eclats(L, T, k.louche, [0, 0.05, 31.1], { n: 20, v: 1.9, dir: [0, 0.8, 0.7], c: HERBE, k: "herbe", e: 0.09 }); if (s === "PEN-03") { etincelle(L, [0.95, 3.84, 39.86], cam.pos, T - k.barre, 1.2); for (let i = 0; i < 16; i++) { const v = T - k.barre; if (v > 0 && v < 0.7) sp(L, [0.95 + (alea(i) - 0.5) * 2.4, 3.85 - 4.5 * v * v + 0.8 * v * alea(i * 3), 39.9 + (alea(i * 5) - 0.5) * 0.7 * v], [0.05, 0.05, 0.05], "#F4F8FF", "lum", undefined, null, 1); } eclats(L, T, k.ligne, [0.9, 0.05, 40.85], { n: 18, v: 1.4, c: ["#F4F6F0", "#6CA84E"], k: "herbe", e: 0.08 }); } }
   if (s === "ROU-01" || s === "ROU-03") for (let i = 0; i < 34; i++) { const x = ((alea(i * 3) * 24 + T * 1.7 * (0.6 + 0.7 * alea(i))) % 24) - 12, z = (s === "ROU-01" ? 3 : 4) - 8 * alea(i * 7), y = 0.05 + 0.5 * Math.max(0, Math.sin(T * 1.9 + i * 2)) * alea(i * 5); bx(L, [x, y, z], [0.18, 0.02, 0.12], ["#2448B0", "#F2F0EA", "#D8323A"][i % 3], "papier", [T * 2.4 + i, i, T + i], null, undefined, N); }
   if (s === "ROU-02") { // rien d'autre qu'un bras et un carton, sur le ciel noir
-    const q = lisse(u / 0.34), c = Math.cos(0.873), n = Math.sin(0.873), haut = mel(-1.7, 0, q), P = (x: number, y: number, z: number): V3 => [x, CARTON[1] + y * c + z * n * -1, CARTON[2] + y * n + z * c]; // repère face à l'objectif : y = haut de l'image, z = vers nous
+    const q = lisse(Math.min(1, (u + 0.16) / 0.4)), c = Math.cos(0.873), n = Math.sin(0.873), haut = mel(-1.7, 0, q), P = (x: number, y: number, z: number): V3 => [x, CARTON[1] + y * c + z * n * -1, CARTON[2] + y * n + z * c]; // repère face à l'objectif : y = haut de l'image, z = vers nous
     brasSeul(L, P(0.42, haut - 1.55, -0.05), P(0.04, haut - 0.42, 0), { haut: "#8A94AC", peau: "#D8A67C", nu: true }, [0, -n, c], 1); const C = tr(null, P(0, haut + 0.16, -0.02), [0.873, 0, 0.1 + 0.03 * Math.sin(T * 5)]); bx(L, [0, 0, 0], [0.78, 1.08, 0.035], "#E8262E", "papier", undefined, C, undefined, N); bx(L, [0, 0, 0.0195], [0.7, 1.0, 0.004], "#F2343C", "papier", undefined, C, undefined, N);
     halo(L, P(0, 0.2, -0.8), cam, 5.4, 0.16 * q);
   }
