@@ -182,7 +182,7 @@ function rue(L: ListeO, d: Donnees, T: number, s: Seg, k: KK, cam: Cam3): void {
 
 // ------------------------------------------------------------------ La Sorbonne
 function amphi(L: ListeO, d: Donnees, T: number, s: Seg, cam: Cam3): void {
-  const de = s === "AMP-2" ? 1 : 0; RANGS.forEach((q, i) => { if ((de || s === "AMP-5") && Math.hypot(q.x - cam.pos[0], q.z - cam.pos[2]) < (de ? 2.2 : 2.6)) return; if (s === "AMP-5" && Math.abs(q.x) < 1.7) return; spectateur(L, tr(null, [q.x, q.y + 0.45, q.z + 0.16], [0, PI + 0.12 * Math.sign(q.x) * Math.min(1, Math.abs(q.x) / 5) + (de ? 0.35 * k01(q.z, 12, 3) : 0), 0]), i, T, { femme: i % 9 === 4, chapeau: false, n: 1.12 }); });
+  const de = s === "AMP-2" ? 1 : 0; RANGS.forEach((q, i) => { if ((de || s === "AMP-5") && Math.hypot(q.x - cam.pos[0], q.z - cam.pos[2]) < (de ? 2.2 : 1.6)) return; if (s === "AMP-5" && Math.abs(q.x) < 1.7) return; spectateur(L, tr(null, [q.x, q.y + 0.45, q.z + 0.16], [0, PI + 0.12 * Math.sign(q.x) * Math.min(1, Math.abs(q.x) / 5) + (de ? 0.35 * k01(q.z, 12, 3) : 0), 0]), i, T, { femme: i % 9 === 4, chapeau: false, n: 1.12 }); });
   // le couloir de lumière, de la porte jusqu'à la chaire
   pq(L, [-4.0, 0.02, -2.4], [2.5, 9.4], texTapisLumiere(), { r: [-PI / 2, 0, PI / 2], alpha: true, brut: 0.5, additif: true });
   poussiere(L, T, { c: [0, 3.2, 0.6], s: [12, 4.4, 5] }, 56, "#FFEFC8", 1.0); rai(L, [8.2, 6.8, -0.1], [2.6, 1.2, -1.2], 1.6, cam.pos, 0.12); void PORTE_AMPHI; void CHAIRE;

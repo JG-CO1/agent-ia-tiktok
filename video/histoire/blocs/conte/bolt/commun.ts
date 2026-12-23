@@ -58,7 +58,7 @@ export function athlete(id: string, p: V3, ry: number, pose: Pose, st: Style, o:
 /** Casquette (couleur `c`) ou chapeau de paille (`paille`). À appeler dans `plus`. */
 export function casquette(L: ListeO, sq: Sq, c = VERT, paille = false): void {
   if (paille) { cy(L, [0, 0.86, 0], [0.86, 0.36, 0.86], "#E0C078", "laine", undefined, sq.tete, undefined, false); cy(L, [0, 0.72, 0], [1.5, 0.06, 1.5], "#D4B268", "laine", undefined, sq.tete, undefined, false); cy(L, [0, 0.76, 0], [0.9, 0.1, 0.9], VERT, "tissu", undefined, sq.tete, undefined, false); return; }
-  bx(L, [0, 0.82, -0.02], [0.9, 0.24, 0.92], c, "tissu", undefined, sq.tete, undefined, false); bx(L, [0, 0.74, 0.58], [0.8, 0.07, 0.42], c, "tissu", [0.12, 0, 0], sq.tete, undefined, false);
+  bx(L, [0, 0.84, -0.02], [0.92, 0.28, 0.94], c, "tissu", undefined, sq.tete, undefined, false); bx(L, [0, 0.74, 0.58], [0.8, 0.07, 0.42], c, "tissu", [0.12, 0, 0], sq.tete, undefined, false);
 }
 
 // ------------------------------------------------------------------ Fil rouge n°1 : LE LACET D'OR
@@ -117,9 +117,10 @@ export const couloir = (i: number, n = PISTE.n): number => (i - (n - 1) / 2) * P
 export function piste(L: ListeO, o: { c?: string; c2?: string; n?: number; herbe?: boolean; z0?: number; z1?: number } = {}): void {
   const n = o.n ?? PISTE.n, w = PISTE.w, z0 = o.z0 ?? -14, z1 = o.z1 ?? PISTE.l + 34, zm = (z0 + z1) / 2, lz = z1 - z0, c = o.c ?? (o.herbe ? "#6FA84A" : "#C8553A"), k: Fam = o.herbe ? "herbe" : "mat";
   bx(L, [0, -0.16, zm], [n * w + 60, 0.3, lz], o.herbe ? "#5E9640" : "#4E9A46", "herbe", undefined, null, undefined, "sol"); bx(L, [0, -0.01, zm], [n * w + 1.6, 0.04, lz], c, k, undefined, null, undefined, "piste");
-  if (!o.herbe) for (let i = 0; i < n; i += 2) bx(L, [couloir(i, n), 0.006, zm], [w, 0.02, lz], o.c2 ?? "#C04E34", k, undefined, null, undefined, false);
-  for (let i = 0; i <= n; i++) bx(L, [(i - n / 2) * w, 0.016, zm], [0.1, 0.02, lz], "#F8F8F2", "mat", undefined, null, undefined, false);
-  for (const z of [0, PISTE.l]) bx(L, [0, 0.018, z], [n * w, 0.02, 0.14], "#F8F8F2", "mat", undefined, null, undefined, false);
+  if (!o.herbe) for (let i = 0; i < n; i += 2) bx(L, [couloir(i, n), -0.034, zm], [w, 0.1, lz], o.c2 ?? "#C04E34", k, undefined, null, undefined, false);
+  // lignes en tronçons courts et épais (une seule boîte longue et fine noircit des pixels quand elle traverse le plan de la caméra)
+  const nt = Math.ceil(lz / 6), lt = lz / nt; for (let i = 0; i <= n; i++) for (let j = 0; j < nt; j++) bx(L, [(i - n / 2) * w, -0.024, z0 + (j + 0.5) * lt], [0.1, 0.1, lt + 0.01], "#F8F8F2", "mat", undefined, null, undefined, false);
+  for (const z of [0, PISTE.l]) bx(L, [0, -0.02, z], [n * w, 0.1, 0.14], "#F8F8F2", "mat", undefined, null, undefined, false);
   for (let i = 0; i < n; i++) { pq(L, [couloir(i, n), 0.035, -1.6], [1.2, 1.2], texChiffre(i + 1), { r: [-PI / 2, 0, PI] }); if (!o.herbe) pq(L, [couloir(i, n), 0.035, PISTE.l + 1.6], [1.2, 1.2], texChiffre(i + 1), { r: [-PI / 2, 0, PI] }); }
   for (const s of [-1, 1]) { bx(L, [s * (n * w * 0.5 + 0.7), 0.7, PISTE.l], [0.3, 1.4, 0.3], "#F2F2EE", "lisse", undefined, null, undefined, "poteau d'arrivée"); }
 }

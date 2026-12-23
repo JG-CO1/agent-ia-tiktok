@@ -24,7 +24,7 @@ export const GUICHET: V3 = [9.6, 0, -1.8];
 function armee(): ListeO {
   const L = liste();
   sol(L, 0, 0, 27, 17, "#8E928E", "carrelage");
-  for (const z of [1.62]) B(L, [0, 0.006, z], [24, 0.012, 0.12], "#D8B43A", "mat"); // ligne peinte : c'est elle que l'on franchit
+  for (const z of [1.62]) for (let i = 0; i < 5; i++) B(L, [-9.6 + i * 4.8, -0.018, z], [4.81, 0.06, 0.12], "#D8B43A", "mat"); // ligne peinte : c'est elle que l'on franchit
   const S = { h: 1.7, c: "#6E7C74", k: "platre" as Fam };
   mur(L, [-13.3, -8], [13.3, -8], 6.8, { c: "#A8B0A6", soubassement: S }); mur(L, [-13.3, 8.2], [-13.3, -8], 6.8, { c: "#A2AAA0", soubassement: S }); mur(L, [13.3, -8], [13.3, 8.2], 6.8, { c: "#A2AAA0", soubassement: S }); mur(L, [13.3, 8.2], [-13.3, 8.2], 6.8, { c: "#A2AAA0", soubassement: S });
   B(L, [0, 6.9, 0], [27, 0.2, 17], "#8A908C", "sans");
@@ -85,7 +85,7 @@ function bureau(): ListeO {
 export const TRIB = { y: 1.5, banc: 3.02, z: -5.3, fen: [9.4, 3.8, 2.4] as V3, barre: [0, 0, 1.5] as V3 };
 function tribunal(): ListeO {
   const L = liste(), bois = "#7A4C2E";
-  sol(L, 0, 1, 20, 22, "#6A4A36", "parquet"); B(L, [0, 0.01, 1.4], [3.2, 0.02, 15], "#6E2A2E", "tissu");
+  sol(L, 0, 1, 20, 22, "#6A4A36", "parquet"); for (let i = 0; i < 3; i++) B(L, [0, -0.01, -3.6 + i * 5], [3.2, 0.06, 5], "#6E2A2E", "tissu");
   const S = { h: 2.6, c: bois, k: "bois" as Fam };
   mur(L, [-9.6, -9], [9.6, -9], 8, { c: "#B8A88C", soubassement: S }); mur(L, [-9.6, 12], [-9.6, -9], 8, { c: "#B0A084", soubassement: S });
   mur(L, [9.6, -9], [9.6, 12], 8, { c: "#B0A084", soubassement: { ...S, h: 1.2 }, cadre: "#6A4228", ouv: [{ d: 8.4, l: 6, h: 5.2, y: 1.3 }] }); mur(L, [9.6, 12], [-9.6, 12], 8, { c: "#B8A88C", soubassement: S, ouv: [{ d: 7.6, l: 4, h: 4.8 }] });

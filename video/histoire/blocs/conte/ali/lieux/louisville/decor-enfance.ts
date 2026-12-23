@@ -110,7 +110,7 @@ export const classe = memoLieu(() => {
 export const COULOIR = { l: 2.9, z0: -30, z1: 9 };
 export const couloir = memoLieu(() => {
   const L = liste(), X = COULOIR.l, LG = COULOIR.z1 - COULOIR.z0, zc = (COULOIR.z0 + COULOIR.z1) / 2;
-  sol(L, 0, zc, X * 2, LG, "#C2B08C", "carrelage"); for (const x of [-1.5, 1.5]) bx(L, [x, 0.004, zc], [0.26, 0.01, LG], "#7A2A2E", "carrelage", undefined, null, undefined, false);
+  sol(L, 0, zc, X * 2, LG, "#C2B08C", "carrelage"); for (const x of [-1.5, 1.5]) for (let i = 0; i < 8; i++) bx(L, [x, -0.021, zc - LG / 2 + (i + 0.5) * (LG / 8)], [0.26, 0.06, LG / 8 + 0.01], "#7A2A2E", "carrelage", undefined, null, undefined, false);
   for (const s of [-1, 1]) {
     bx(L, [s * (X + 0.16), 2.7, zc], [0.3, 5.4, LG], "#E8DCBC", "platre", undefined, null, undefined, "mur"); bx(L, [s * (X - 0.02), 3.55, zc], [0.1, 0.16, LG], "#7A2A2E", "bois", undefined, null, undefined, false);
     let z = COULOIR.z0 + 1.6, i = 0;

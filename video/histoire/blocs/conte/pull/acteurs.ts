@@ -126,7 +126,7 @@ function calculePull(d: Donnees, T: number): Pull | null {
   }
   if (s === "toc1" || s === "toc3") {
     const k = toc(d, T), p: V3 = [PORTE_X + 0.42, SEUIL - 0.02, 1.05], cib: V3 = [PORTE_X - 0.22, 1.66, 0.13];
-    const main: Fab = versMonde([[p[0] - 0.64, 1.3, p[2] + mel(0.12, 0.04, k)], [p[0] - 0.7, mel(1.66, 1.58, k), p[2] + mel(0.02, -0.16, k)], [cib[0] - 0.02, mel(1.84, 1.7, k), mel(0.82, 0.62, k)], [cib[0], mel(1.8, 1.68, k), mel(0.62, 0.36, k)], [cib[0], mel(1.76, 1.66, k), mel(0.42, 0.1, k)]], true);
+    const main: Fab = versMonde([[p[0] - 0.64, 1.3, p[2] + mel(0.12, 0.04, k)], [p[0] - 0.7, mel(1.66, 1.58, k), p[2] + mel(0.02, -0.16, k)], [cib[0] - 0.02, mel(2.0, 1.72, k), mel(0.98, 0.64, k)], [cib[0], mel(2.1, 1.69, k), mel(0.8, 0.37, k)], [cib[0], mel(2.02, 1.66, k), mel(0.58, 0.1, k)]], true);
     return { p, ry: PI, tangage: 0.05 * k, flexion: 0.1, haut: resp(T, 0.012, 9), col: [0.75, 0, 0.05], g: main, d: vague(REPOS, T, 0.05), sol: 0.02, mouille: 1, neige: 0.4, trou: undefined, T };
   }
   const base: Pull = { p: PULL_E, ry: 0.0, g: REPOS, d: REPOS, sol: 0.05, mouille: 1, trou: "trou", T, haut: resp(T, 0.014, 2), col: [0.95, 0, 0], flexion: 0.14 };
@@ -151,7 +151,7 @@ function calculePull(d: Donnees, T: number): Pull | null {
   if (s === "autour" || s === "tour" || s === "comprend" || s === "papa") {
     const a = k01(T, e.passe, e.serre - 0.1), b = k01(T, e.passe + 0.6, e.serre + 0.1) * 0.55 + 0.45 * k01(T, e.serre, e.pile), se = 0.5 + 0.5 * Math.sin((T - e.pile) * 1.7), serre = T > e.pile ? 0.3 + 0.7 * se : 0;
     const h = etreinte(b, { ...HUG, serre }), f = melF(vague(LEVEES, T, 0.1, 1.8), h, a, 0.25);
-    return { ...chaud, trou: "trou", col: [mel(0.12, 0.62, a), -0.2 * a, 0.5 * a], flexion: mel(-0.12, 0.2, a), haut: mel(1.12, 0.97, a) + 0.012 * se, gonfle: 1.05, g: f, d: f };
+    return { ...chaud, trou: "trou", col: [mel(0.12, 0.62, a), -0.2 * a, 0.5 * a], flexion: mel(-0.12, 0.2, a), haut: mel(1.12, 0.84, a) + 0.012 * se, gonfle: 1.05, g: f, d: f };
   }
   const lit: Pull = { p: CALIN_CH, ry: 0, g: REPOS, d: REPOS, sol: CALIN_CH[1] - 0.02, trou: "piece", T, haut: resp(T, 0.016, 1.8), col: [0.55, 0, 0] };
   if (s === "visio") { const m = jusqua([[0.62, 0.7, 0.22], [0.76, 0.45, 0.5], [0.62, 0.36, 0.76], [0.31, 0.42, 0.9]]), v = 0.02 * Math.sin(T * 2.1); return { ...lit, col: [0.82 + v, 0.1, 0.06], flexion: 0.12, g: m, d: m }; }
@@ -205,7 +205,7 @@ export function louCalin(d: Donnees, T: number): ActeurM {
   const pl = pullDe(d, T), Fo = pl ? geo(pl) : null;
   if (Fo) { const g = add(Fo.epG, [-0.06, -0.24, 0.3]), dr = add(Fo.epD, [0.06, -0.3, 0.3]); q = saisir(p, ry, ECH.lou, q, { g: dr, d: g }, m); }
   const cote = k01(T, e.serre - 0.2, e.pile + 0.5);
-  q = { ...q, torse: (q.torse ?? 0) + 0.12 * m + rsp, tete: [mel(0, -1.08, cote), mel(-0.35 * (1 - m), 0.05, cote), mel(0, 0.1, cote)] };
+  q = { ...q, torse: (q.torse ?? 0) + 0.12 * m + rsp, tete: [mel(-0.12 * k01(T, e.genoux + 0.4, e.genoux + 1.0), -1.08, cote), mel(-0.35 * (1 - m), 0.05, cote), mel(0, 0.1, cote)] };
   const yeuxF = s === "comprend" ? T < e.yeux : s === "papa" ? true : T > e.serre - 0.15;
   const face: Face = s === "autour" && T < e.passe ? F("grand", "haut", "o", [0, 0.6]) : yeuxF ? F("ferme", s === "papa" ? "doux" : "triste", s === "papa" ? "doux" : "triste", [0, 0], ["joues"], s === "papa" ? 2 : 1) : s === "comprend" ? F("grand", "triste", T < e.larme ? "o" : "triste", [0.0, 0.1], ["joues"], T < e.larme ? 1 : 2) : F("grand", "triste", "o", [0, 0.3], ["joues"], 1);
   return lou(T, p, ry, q, face, { o: { posture: k > 0.15 ? "genoux" : "debout", etat: { saisit: ["pull"], recule: true, apparait: s === "papa" && T < e.retour + 0.1 } }, pli: [0.55, 0.55] });
@@ -244,7 +244,7 @@ function calcule(d: Donnees, T: number): ActeurM[] {
         const a = pt(sq.coudeG, [0, -0.55, 0.05]), b = pt(sq.coudeD, [0, -0.55, 0.05]), m = mv(a, b, 0.5), M = tr(null, [m[0], m[1] + 0.12, m[2]], [-0.45, 0.75, 0], 1, "YXZ"); for (const x of [-1, 1]) bx(L, [x * 0.29, 0, 0.03], [0.58, 0.74, 0.015], "#EFEBDF", "papier", [0, x * 0.22, 0], M, undefined, false);
         for (let i = 0; i < 10; i++) bx(L, [(i % 2 ? 1 : -1) * 0.29, 0.26 - 0.12 * Math.floor(i / 2), 0.062], [0.44, i < 2 ? 0.07 : 0.03, 0.01], "#4A4E58", "papier", [0, (i % 2 ? 1 : -1) * 0.22, 0], M, undefined, false);
       } }));
-      A.push(passant("pa1", 1, T, [[-3.3, -6], [-3.1, -17]], e.c.grillepain - 0.8, 1.8, 2));
+      A.push(passant("pa1", 1, T, [[-3.3, -11], [-3.1, -22]], e.c.grillepain - 0.8, 1.8, 2));
       break;
     }
     case "boude": break;
@@ -344,8 +344,8 @@ function calcule(d: Donnees, T: number): ActeurM[] {
       const j = COURSE(d), q = suit(j, T, ECH.lou, () => 0, { amp: 1.2 }), a = k01(T, e.contact - 0.22, e.contact + 0.05), p = q.p, pl = pullDe(d, T), r = 0.02 * Math.sin(T * 1.9), cote = k01(T, e.contact, e.ferme + 0.1), at = p;
       let pose = q.pose;
       if (T > e.contact - 0.35) { pose = mixP(q.pose, { ...q.pose, bg: [-1.5, 0.35, -0.3], bd: [-1.5, 0.35, -0.3] }, k01(T, e.contact - 0.35, e.contact - 0.05)); if (T > j.t1 + 0.24) pose = tient(T, at, q.ry, ECH.lou, { bg: pose.bg, bd: pose.bd }); }
-      if (pl && T > e.contact - 0.15) { const Fo = geo(pl); pose = saisir(at, q.ry, ECH.lou, pose, { g: add(Fo.epD, [0.04, -0.3, 0.3]), d: add(Fo.epG, [-0.04, -0.24, 0.3]) }, a); }
-      pose = { ...pose, torse: (pose.torse ?? 0) + 0.1 * a + r, tete: [mel(0, 1.15, cote), mel(-0.12, 0.05, cote), -0.1 * cote] };
+      if (pl && T > e.contact - 0.15) { const Fo = geo(pl); pose = saisir(at, q.ry, ECH.lou, pose, { g: add(Fo.epD, [0.02, -0.62, 0.26]), d: add(Fo.epG, [-0.04, -0.4, 0.28]) }, a); }
+      pose = { ...pose, torse: (pose.torse ?? 0) + 0.1 * a + r, tete: [mel(0, 1.42, cote), mel(-0.12, 0.04, cote), -0.1 * cote] };
       A.push(lou(T, at, q.ry, pose, T < e.contact ? F("joie", "haut", "rire", [0, 0.3], ["joues"]) : F("ferme", "doux", "doux", [0, 0], ["joues"], T > t(d, 12, 13) ? 1 : 0), { ouv: T < e.contact - 0.1 ? 1 : 0, o: { etat: { saisit: ["lit"] } } }));
       break;
     }

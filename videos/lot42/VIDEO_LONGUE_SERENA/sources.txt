@@ -1,0 +1,300 @@
+SERENA WILLIAMS : SOURCES DE LA VIDÉO LONGUE
+==============================================================================
+
+Pages ouvertes et archivées le 23/12/2026. Chaque extrait a été comparé mot pour mot au texte de la page (scripts/sportifs/verif_sources.py).
+
+
+OUVERTURE
+------------------------------------------------------------------------------
+[00:01] Open d'Australie 2017 : elle bat Venus en finale, enceinte de deux mois, ce qu'elle révèle plus tard dans l'année
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Serena went on to clinch the 2017 Australian Open to win her 23rd Grand Slam title »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Later that year, she revealed she was two months pregnant during the game. »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « winning her 23rd Grand Slam title after defeating her sister Venus, 6-4 6-4 »
+
+CHAPITRE 1 : LA TÉLÉ
+------------------------------------------------------------------------------
+[00:22] Le père ne s'intéresse pas au tennis avant de voir la prime de Roland-Garros à la télé : 40 000 dollars
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « Richard never had any interest in tennis until one day, sitting at home in Long Beach, California, he caught a broadcast of the prestigious French Open. »
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « it was the prize money — $40,000 to the tournament winner — that piqued his interest »
+
+[00:44] Il apprend le tennis dans des livres et des vidéos
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « used what he'd gleaned from tennis books and videos to instruct Serena and Venus on how to play the game »
+
+[00:54] Naissance le 26 septembre 1981 à Saginaw, Michigan ; la plus jeune des cinq filles
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « was born on September 26, 1981, in Saginaw, Michigan, to Richard and Oracene Williams. The youngest of Richard's five daughters »
+
+[01:05] Elle copie tout : même couleur, même animal, même rêve
+    Source [lien] : Serena and Venus Williams: Inside Their Close Bond (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a68080903/serena-venus-williams-bond
+    Extrait exact : « her favorite color was my favorite color, her favorite animal was my favorite animal, she wanted to win Wimbledon, I wanted to win Wimbledon »
+    Remarque : Rapporté au style indirect.
+
+[01:18] Venus commence ; Serena suit et supplie de jouer aussi
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « Serena tagged along and was soon begging to play, too. »
+
+[01:26] Tennis dès trois ans
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « At the age of three, practicing on a court not far from the family's new Compton, California, home »
+
+CHAPITRE 2 : COMPTON
+------------------------------------------------------------------------------
+[01:39] Terrains troués, parfois sans filet ; le père se bat pour les avoir : côtes cassées, dix dents perdues, deux ans
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « on courts that were riddled with potholes and sometimes missing nets »
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « leaving him with broken ribs and 10 teeth knocked out of his skull »
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « It had taken two years and almost destroyed my body and my spirit »
+
+[01:53] Des membres des bandes surveillent les séances
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « some gang members even began to serve as unofficial security guards during the long, grueling father-daughter practice sessions »
+
+[02:03] Séances dès six heures du matin, cinq cents balles
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « practice sessions that started as early as 6 a.m. and stretched into the dark of night after school was out. They sometimes had to return 500 volleys just to earn a rest for the evening. »
+
+[02:13] Elle prend des coups de feu pour des pétards
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « At first, I just thought someone was setting off firecrackers or popping some balloons, but once I learned what the sound meant it would shake me up pretty good »
+    Remarque : La vidéo ne montre rien et ne dit pas le mot.
+
+[02:21] 46 victoires, 3 défaites, première des dix ans et moins
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « By 1991, Serena was 46-3 on the junior United States Tennis Association tour and ranked first in the 10-and-under division. »
+    Remarque : Une autre page du même site dit que les sœurs n'ont pas joué de tournoi avant de passer pro ; deux pages sur trois décrivent leurs matchs de jeunes : fait retenu.
+
+CHAPITRE 3 : LA PETITE SŒUR
+------------------------------------------------------------------------------
+[02:42] Floride, 1991, Rick Macci, qui remarque leur envie
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « In 1991, the Williams family moved to Florida so that Venus and Serena could train full-time. »
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « I got to get every ball, I’m not letting anything get past me »
+
+[02:53] Des balles usées exprès
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « he would use bad balls so the girls would have to run faster and bend lower »
+
+[03:09] Pro à quatorze ans toutes les deux, 1994 et 1995
+    Source [lien] : Serena and Venus Williams: Inside Their Close Bond (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a68080903/serena-venus-williams-bond
+    Extrait exact : « Both girls turned professional at age 14 »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In 1995 Serena turned pro. »
+
+[03:22] Premier match l'une contre l'autre, Open d'Australie 1998 : 17 ans contre 16, Venus gagne
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « Venus Williams was just 17 years old when she played in the first tennis match against the woman who would soon become her greatest on-the-court rival: her sister, Serena Williams, who was only 16 when the two met at the 1998 Australian Open. »
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « Venus won that match in straight sets »
+
+[03:33] Roland-Garros 1999 en double
+    Source [lien] : Serena and Venus Williams: Inside Their Close Bond (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a68080903/serena-venus-williams-bond
+    Extrait exact : « they teamed up to win the first of 14 Grand Slam doubles titles later that spring at the French Open »
+
+[03:56] US Open 1999 : premier grand titre de la famille en simple ; Venus la regarde, triste
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In 1999, Serena beat out her sister Venus in their race to the family's first Grand Slam win when she captured the U.S. Open title. »
+    Source [lien] : Serena and Venus Williams: Inside Their Close Bond (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a68080903/serena-venus-williams-bond
+    Extrait exact : « The cameras caught a somber Venus watching the final from the stands, unable to enjoy her little sister's triumph. »
+    Remarque : Dix-sept ans : née le 26 septembre 1981, la finale est avant son anniversaire.
+
+[04:14] Venus gagne Wimbledon et l'US Open en 2000
+    Source [lien] : Serena and Venus Williams: Inside Their Close Bond (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a68080903/serena-venus-williams-bond
+    Extrait exact : « claiming her own Grand Slam singles titles at Wimbledon and the U.S. Open in 2000 »
+
+CHAPITRE 4 : TOUT GAGNER, TOUT PERDRE
+------------------------------------------------------------------------------
+[04:23] 2002 : trois grands titres, trois finales contre Venus
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In 2002, Serena won the French Open, the U.S. Open, and Wimbledon, defeating sister Venus in the finals of each tournament. »
+
+[04:39] Le « Serena Slam »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « The win also fulfilled her desire to hold all four major titles simultaneously to comprise what she'd dubbed “The Serena Slam.” »
+
+[04:55] Août 2003 : opération du genou ; septembre : mort de Yetunde Price
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In August 2003, Serena underwent knee surgery, and in September her half-sister Yetunde Price was murdered in Los Angeles, California. »
+    Remarque : Dit en une phrase, sans détail.
+
+[05:08] 2006 : 139e mondiale
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Plagued by injuries, and just a general lack of motivation to stay fit or compete at the same level she once had, Serena saw her tennis ranking slump to 139. »
+
+[05:20] Voyage en Afrique de l'Ouest
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « a life-changing journey she made to West Africa, for renewing her pride and competitive fire »
+    Remarque : La page cite aussi sa foi ; la vidéo ne parle que du voyage.
+
+[05:29] US Open 2008, numéro un en 2009
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In 2008, she won the U.S. Open. By 2009, Williams reclaimed her place atop the world's rankings »
+
+[05:35] 14 grands titres et 3 médailles d'or en double
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « 14 of which have been in Grand Slam competitions »
+    Source [venus] : Venus Williams: Biography, Tennis Player, Olympian (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/venus-williams
+    Extrait exact : « Venus and Serena Williams won three Olympic gold medals in women’s doubles tennis between 2000 and 2012. »
+
+CHAPITRE 5 : VINGT-TROIS
+------------------------------------------------------------------------------
+[05:48] 2011 : caillot dans un poumon, plusieurs mois sans tennis, rumeurs d'arrêt
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In 2011, Serena suffered a series of health scares after doctors found a blood clot in one of her lungs, which kept her away from tennis for several months. »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « speculation rose as to whether Williams would retire from the sport »
+
+[06:01] Roland-Garros 2012 : première défaite au premier tour d'un grand tournoi
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Williams stumbled badly at the 2012 French Open, enduring a first-round loss for the first time at a major tournament. »
+
+[06:08] 2012 : Wimbledon, or olympique en simple et en double, US Open
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « claim her fifth Wimbledon singles title »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « At the 2012 Summer Olympic Games, Serena beat Maria Sharapova to take her first gold medal in women's singles. »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « At the 2012 Summer Olympics, Serena claimed her fourth overall Olympic gold medal by teaming with sister Venus »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « In September 2012, she beat out rival Victoria Azarenka to take the singles title at the U.S. Open. »
+
+[06:23] Roland-Garros 2015, malade, vingtième titre, discours en français
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « At the French Open in June, Serena managed to overcome illness to win the tournament for the third time and claim her 20th Grand Slam singles title »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « she told the crowd in French after her victory »
+
+[06:32] US Open 2015 : à deux matchs du Grand Chelem sur l'année, battue par la 43e mondiale
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « The outcome left her two wins shy of the calendar year Grand Slam, a feat accomplished by just three women in the sport's history. »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « unseeded Roberta Vinci, ranked No. 43 in the world »
+
+[06:47] 2016 : deux finales perdues, des nuits sans dormir, puis 22 titres comme Steffi Graf
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Serena opened 2016 by advancing to the Australian Open final, where she lost in three sets »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « she advanced to a French Open final rematch with Muguruza, but this time succumbed »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « I have definitely had some sleepless nights »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Serena tied Steffi Graf for the most major championships in the Open era of professional tennis »
+
+[07:14] Son hommage à Venus après la 23e
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « There is no way I would be at 23 without her. There is no way I would be at one without her. »
+    Remarque : Rapporté au style indirect.
+
+CHAPITRE 6 : LA VIEILLE BALLE
+------------------------------------------------------------------------------
+[07:32] Naissance d'Olympia, césarienne en urgence, caillots, opérations, six semaines au lit
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « she gave birth to daughter Alexis Olympia Ohanian Jr. on September 1, 2017 »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « After undergoing an emergency cesarean section, the athlete experienced sudden shortness of breath, leading to the discovery of blood clots in her lungs. »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « she was then unable to get out of bed for another six weeks »
+    Remarque : Elle l'a raconté elle-même en couverture de Vogue.
+
+[07:53] 2018 : finales de Wimbledon et de l'US Open ; 2019 : les deux mêmes finales, perdues
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « her run ending with a loss to Kerber in the final »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Osaka won the match, 6-2, 6-4 »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « advanced to the Wimbledon final, before suffering a straight-set loss to Romania's Simona Halep »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « was unable to overcome 19-year-old Canadian Bianca Andreescu in the final »
+
+[08:15] 2022 : dernier tournoi ; août 2023 : Adira ; écoles en Afrique et en Jamaïque
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « Williams played her final professional tournament at the U.S. Open in August 2022 »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « a daughter named Adira, that August »
+    Source [bio] : Serena Williams: Biography, Tennis Player, Olympian (Biography.com, mise à jour le 04/03/2026)
+    URL : https://www.biography.com/athletes/serena-williams
+    Extrait exact : « which notably builds schools in Africa and Jamaica »
+
+[08:55] Novembre 2016 : terrains refaits à leurs noms ; centre Yetunde Price
+    Source [pere] : How Serena and Venus Williams' Father Pushed Them (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a65336638/serena-and-venus-williams-father-richard
+    Extrait exact : « to have their old courts, now entirely rebuilt, named in their honor »
+    Source [lien] : Serena and Venus Williams: Inside Their Close Bond (Biography.com, page consultée le 23/12/2026)
+    URL : https://www.biography.com/athletes/a68080903/serena-venus-williams-bond
+    Extrait exact : « she and Serena returned to Compton to launch the Yetunde Price Resource Center in honor of their slain sister »
+
+CHOIX ÉDITORIAUX
+------------------------------------------------------------------------------
+- Aucune citation inventée : ce qui est rapporté l'est au style indirect.
+- Les disputes avec les arbitres, les amendes et la vie privée ne sont pas racontées : elles n'apportent rien au fil du récit.
+- La mort de Yetunde Price est dite en une phrase, sans image et sans détail.
+- Le retour de 2026 est recoupé par plusieurs médias, lus dans les extraits d'un moteur de recherche le 23/12/2026 (leurs pages entières ne s'ouvrent pas depuis l'atelier) : première victoire en double au Queen's le 9 juin 2026 avec Victoria Mboko (Olympics.com, « Serena Williams roars to life in tennis comeback, earning doubles victory ») ; US Open, 4 septembre 2026, avec Venus : défaite au premier tour contre Chan Hao-ching et Maya Joint au jeu décisif du troisième set, 10 points à 7, après plus de trois heures (CBS News, Yahoo Sports, ESPN, Just Women's Sports).

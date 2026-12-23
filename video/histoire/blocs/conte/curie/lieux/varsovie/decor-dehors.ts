@@ -37,7 +37,8 @@ export function wagon(L: ListeO, M: M4, c = "#6E2E30", solide = false): void {
   const bas = y - h / 2, haut = y + h / 2; P([0, (0.2 + bas) / 2, 0], [l, bas - 0.2, 0.14], c, "tole", nom); P([0, (haut + 4.5) / 2, 0], [l, 4.5 - haut, 0.14], nuance(c, 1.12), "tole", nom);
   const X = [-l / 2, ...fen, l / 2]; for (let i = 0; i < X.length - 1; i++) { const a = i ? X[i] + w / 2 : X[0], b = i < X.length - 2 ? X[i + 1] - w / 2 : X[i + 1]; if (b > a) P([(a + b) / 2, y, 0], [b - a, h, 0.14], c, "tole", nom); }
   for (const x of fen) { for (const s of [-1, 1]) P([x + s * (w / 2), y, 0.03], [0.09, h + 0.1, 0.16], "#C8A254", "bois"); for (const s of [-1, 1]) P([x, y + s * (h / 2), 0.03], [w + 0.1, 0.09, 0.18], "#C8A254", "bois"); }
-  for (const q of [0.55, bas - 0.22, haut + 0.24]) P([0, q, 0.09], [l, 0.06, 0.04], "#D8B062", "metal"); P([0, 0.12, -1.3], [l, 0.2, 2.6], "#2A2628", "metal"); P([0, 0.26, -1.4], [l - 0.1, 0.08, 2.6], "#6A4A30", "bois");
+  for (const q of [0.55, bas - 0.22, haut + 0.24]) for (const s of [-1, 1]) P([(s * l) / 4, q, 0.08], [l / 2 + 0.01, 0.06, 0.06], "#D8B062", "metal"); // deux tronçons : jamais de longue lame à cheval sur la caméra
+  P([0, 0.12, -1.3], [l, 0.2, 2.6], "#2A2628", "metal"); P([0, 0.26, -1.4], [l - 0.1, 0.08, 2.6], "#6A4A30", "bois");
   P([0, 2.4, -2.75], [l, 4.2, 0.12], "#8E6A4A", "bois"); for (let i = 0; i < 4; i++) { P([fen[i], 1.2, -2.35], [2.1, 1.0, 0.7], "#7A3A34", "cuir"); P([fen[i], 2.1, -2.6], [2.1, 1.2, 0.16], "#8A443C", "cuir"); }
   P([0, 4.62, -1.3], [l + 0.2, 0.26, 3.1], "#3A3436", "tole"); P([0, 4.8, -1.3], [l, 0.16, 2.6], "#B8C4DA", "neige"); for (const s of [-1, 1]) P([s * (l / 2 - 0.02), 2.4, -1.35], [0.12, 4.3, 2.7], c, "tole"); for (const x of [-4.4, -3.0, 3.0, 4.4]) C(L, [x, -0.35, 0.02], [0.95, 0.14, 0.95], "#3A3A40", "metal", [PI / 2, 0, 0], M);
   for (const x of [-2.8, 2.8]) { B(L, [x, 3.75, 0.12], [0.2, 0.3, 0.16], "#FFD488", "lum", undefined, M, 0.9); }

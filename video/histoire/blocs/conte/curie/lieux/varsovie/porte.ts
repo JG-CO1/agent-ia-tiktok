@@ -77,7 +77,7 @@ export function facade(L: ListeO, o: OptFacade = {}): void {
   B([0, -0.15, 13], [44, 0.3, 26], o.rue ?? "#8E96A6", o.neige ? "neige" : "pave", undefined, "sol");
   // parvis et marches
   B([0, s / 2, 1.3], [12.4, s, 2.6], SOMBRE, "pierre", undefined, "parvis"); B([0, 0.2, 2.85], [12.4, 0.4, 0.5], CLAIR, "pierre", undefined, "marche"); B([0, 0.1, 3.35], [12.4, 0.2, 0.5], CLAIR, "pierre", undefined, "marche");
-  B([0, s - 0.03, 2.58], [12.42, 0.08, 0.1], CLAIR);
+  for (const i of [-1, 0, 1]) B([i * 4.14, s - 0.03, 2.58], [4.15, 0.08, 0.1], CLAIR);
   // murs autour de l'ouverture
   for (const q of [-1, 1]) {
     B([q * (l + (W - l) / 2 + 0.0), H / 2, -0.5], [W - l, H, 1.0], PIERRE, "pierre", undefined, "facade");

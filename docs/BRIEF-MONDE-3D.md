@@ -62,3 +62,5 @@ Nombre de plans, résultat du détecteur, planches regardées, ce qui reste impa
 > Méthode : tous les plans en croquis d'abord (4 instants par plan : début, tiers, deux tiers, fin), corrections, croquis encore ; puis UNE planche réelle (≤ 24 images) pour la lumière, la matière et les visages ; corrections ; fini.
 >
 > **Deux pièges de plus** : (1) une boîte très longue et très fine (70 u × 0,012) qui traverse le plan de la caméra peut noircir des pixels : tronçons ≤ 6 u, épaisseur ≥ 0,05. (2) La lumière d'appoint suit la distance de visée : caméra qui vise loin avec un visage tout près = visage brûlé ; vise plus court.
+
+**Boîtes trop fines, contrôle commun** : `npx tsx scripts/minces.ts <id> [rapport, 150] [--debut s] [--fin s]` liste celles qui traversent le plan de la caméra. Coupe d'abord les plus longues (plus de 10 u) : tronçons de 5 u, épaisseur 0,06 enfoncée dans le sol.

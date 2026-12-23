@@ -1,0 +1,23 @@
+{
+ "nom": "Serena Williams",
+ "numero": 12,
+ "lot": 42,
+ "voix": "Voix ElevenLabs « Adina » (femme jeune), lecture ralentie à 0,97.",
+ "accroche": [
+  "Elle gagne le plus grand match de sa vie, et elle est pas toute seule sur le terrain : elle est enceinte, et personne le sait. En face, c'est sa grande sœur.",
+  "Compton, les vieilles balles qui rebondissent plus, Venus toujours un pas devant, vingt-trois coupes et un retour à quarante-quatre ans : la vie de Serena Williams, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes étapes : Compton → la Floride → New York 1999 → les quatre coupes en même temps → la chute et le retour → Melbourne 2017 → le retour de 2026 avec Venus.",
+ "question": "Et toi, c'est qui, la personne que t'as toujours voulu rattraper ? Dis-le en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 23/12/2026 (Biography.com) ; le retour de 2026 est recoupé par plusieurs médias, lus en extraits. Chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "Serena ou Venus Williams, un tournoi, une fédération ou une marque",
+ "hashtags": ["#SerenaWilliams", "#Tennis", "#Biographie", "#Histoire", "#Motivation"],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt."
+ ]
+}

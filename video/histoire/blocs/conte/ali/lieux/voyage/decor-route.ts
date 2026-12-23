@@ -71,7 +71,7 @@ export const POUBELLE: V3 = [11.05, 0, 5.0];
 export function pisteL(): ListeO {
   const L = liste();
   sol(L, 0, -8, 150, 120, "#A39C90", "beton"); for (const [x, z, l, p] of [[-46, -30, 50, 60], [48, -34, 44, 60]]) bx(L, [x, 0.03, z], [l, 0.06, p], "#7E9A56", "herbe", undefined, null, undefined, false);
-  for (let i = -7; i < 8; i++) bx(L, [i * 5, 0.012, 9.4], [2.8, 0.024, 0.34], "#E8DDBE", "mat", undefined, null, undefined, false); bx(L, [0, 0.012, 3.0], [0.34, 0.024, 12], "#E0B23A", "mat", undefined, null, undefined, false); for (let i = 0; i < 22; i++) bx(L, [(alea(i) - 0.5) * 50, 0.008, (alea(i * 3) - 0.6) * 34], [0.06 + 2.4 * alea(i * 5), 0.016, 0.07], "#8A8478", "mat", [0, alea(i * 7) * 3, 0], null, undefined, false);
+  for (let i = -7; i < 8; i++) bx(L, [i * 5, 0.012, 9.4], [2.8, 0.024, 0.34], "#E8DDBE", "mat", undefined, null, undefined, false); for (let i = 0; i < 3; i++) bx(L, [0, -0.006, -1 + i * 4], [0.34, 0.06, 4.01], "#E0B23A", "mat", undefined, null, undefined, false); for (let i = 0; i < 22; i++) bx(L, [(alea(i) - 0.5) * 50, 0.008, (alea(i * 3) - 0.6) * 34], [0.06 + 2.4 * alea(i * 5), 0.016, 0.07], "#8A8478", "mat", [0, alea(i * 7) * 3, 0], null, undefined, false);
   avionGeant(L);
   // passerelle
   const n = 15, x0 = -4.0, x1 = -9.7; bx(L, [-3.35, 4.28, -7.2], [1.5, 0.24, 2.0], "#E0B23A", "metal", undefined, null, undefined, "palier");
@@ -96,7 +96,7 @@ export const RANGS = [0, -2.9, -5.8, -8.7];
 export const SIEGES_X = [-3.3, -1.38, 1.38, 3.3];
 export function cabineL(orage = false): ListeO {
   const L = liste(), P = orage ? "#8A93A0" : "#E6DCC6", P2 = orage ? "#6E7886" : "#CDBF9F";
-  sol(L, 0, -4, 9.4, 20, orage ? "#4A5668" : "#6A8AA0", "laine"); bx(L, [0, 0.012, -4], [1.5, 0.024, 20], orage ? "#7A3A3A" : "#B8503E", "laine", undefined, null, undefined, false);
+  sol(L, 0, -4, 9.4, 20, orage ? "#4A5668" : "#6A8AA0", "laine"); for (let i = 0; i < 4; i++) bx(L, [0, -0.006, -11.5 + i * 5], [1.5, 0.06, 5], orage ? "#7A3A3A" : "#B8503E", "laine", undefined, null, undefined, false);
   for (const s of [-1, 1]) {
     bx(L, [s * 4.6, 1.45, -4], [0.3, 2.9, 20], P, "platre", undefined, null, undefined, "paroi"); bx(L, [s * 4.42, 0.5, -4], [0.08, 1.0, 20], P2, "tissu", undefined, null, undefined, false); bx(L, [s * 4.15, 3.4, -4], [0.24, 1.35, 20], P, "platre", [0, 0, s * 0.62], null, undefined, false); bx(L, [s * 2.3, 4.02, -4], [3.4, 0.2, 20], P, "platre", [0, 0, -s * 0.1], null, undefined, false);
     // porte-bagages en filet, sacs

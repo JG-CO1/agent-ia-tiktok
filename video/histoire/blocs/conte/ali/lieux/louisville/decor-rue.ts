@@ -87,7 +87,7 @@ export const rue = memoLieu((ou) => {
   sol(L, 0, 5, 200, 10, F ? "#4E5158" : "#7E7A76", "beton", 0, 0.3);
   for (const z of [-1.5, 11.5]) sol(L, 0, z, 200, 3, H ? "#D8DCE0" : "#C4BCAC", "carrelage", TROTTOIR, 0.3);
   if (F) for (let i = 0; i < 40; i++) bx(L, [-78 + i * 4, 0.01, 5], [1.8, 0.012, 0.14], "#E8D88A", "mat", undefined, null, undefined, false);
-  if (H) { for (let i = 0; i < 60; i++) { const a = Math.sin(i * 71.3) * 43758.5, q = a - Math.floor(a); sp(L, [-50 + i * 1.7, 0.02, i % 2 ? 0.25 : 9.8], [1.5 + q, 0.22 + 0.2 * q, 0.6], "#F2F6FA", "neige"); } for (const z of [3.6, 6.4]) bx(L, [0, 0.005, z], [200, 0.012, 0.5], "#6E6A68", "beton", undefined, null, undefined, false); }
+  if (H) { for (let i = 0; i < 60; i++) { const a = Math.sin(i * 71.3) * 43758.5, q = a - Math.floor(a); sp(L, [-50 + i * 1.7, 0.02, i % 2 ? 0.25 : 9.8], [1.5 + q, 0.22 + 0.2 * q, 0.6], "#F2F6FA", "neige"); } for (const z of [3.6, 6.4]) for (let i = -8; i <= 8; i++) bx(L, [i * 5.9, -0.019, z], [5.91, 0.06, 0.5], "#6E6A68", "beton", undefined, null, undefined, false); }
   // allées, maisons
   bx(L, [0, 0.06, -3.6], [1.9, 0.12, 1.6], "#B8B0A0", "pierre", undefined, null, undefined, "allee");
   maisonEnfance(L, repere([0, -0.0, FACADE]), H);

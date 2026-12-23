@@ -28,7 +28,7 @@ const DEC = [0, 0.95, 1.65];
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), pl = pullDe(d, T);
   if (pl && ou !== "entree-matin") dessinePull(L, pl);
-  if (ou === "entree") porteEntree(L, s === "toc2" ? 0 : 0.98 * k01(T, e.ouvre - 0.12, e.ouvre + 0.42), s === "toc2" ? 0.03 * Math.sin((T - e.toc[1]) * 70) * Math.exp(-Math.max(0, T - e.toc[1]) * 14) * (T > e.toc[1] ? 1 : 0) : 0);
+  if (ou === "entree") porteEntree(L, s === "toc2" ? 0 : mel(0.8, 0.98, k01(T, e.ouvre - 0.12, e.ouvre + 0.42)), s === "toc2" ? 0.03 * Math.sin((T - e.toc[1]) * 70) * Math.exp(-Math.max(0, T - e.toc[1]) * 14) * (T > e.toc[1] ? 1 : 0) : 0);
   if (ou === "entree-matin") porteEntree(L, 0.98);
   if (ou.startsWith("rue")) {
     const j = s === "toc1" ? 0 : 2, tr0 = s === "toc1" || s === "toc3" ? 0.03 * Math.sin((T - e.toc[j]) * 70) * Math.exp(-Math.max(0, T - e.toc[j]) * 14) * (T > e.toc[j] ? 1 : 0) : 0;

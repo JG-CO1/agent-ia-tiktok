@@ -79,5 +79,5 @@ export const PLANS: PlanLong[] = [
   pl("AMP-2", "Elle entre. Seule dans la lumière, devant les gradins combles", (c) => { const t = tete(c); return vers([mel(4.6, 4.2, c.p), mel(2.6, 2.4, c.p), mel(-3.1, -2.9, c.p)], [mel(t[0], -2, 0.15), t[1] - 0.2, t[2] + 1.6], 46, 0.5, 0.45, NET, t); }),
   pl("AMP-3", "Elle pose son cahier là où il avait posé le sien", (c) => { const t = tete(c), q: V3 = m3(t, [CAHIER[0], CAHIER[1] + 0.1, CAHIER[2]], 0.55); return vers([mel(0.75, 0.5, c.p), 2.5, mel(1.15, 0.9, c.p)], q, 44, 0.5, 0.47, MOYEN, m3(t, CAHIER, 0.6)); }),
   pl("AMP-4", "Elle lève la tête, et elle commence", (c) => sur(c, "marie", [mel(-0.75, -0.5, c.p), 2.15, mel(1.0, 0.7, c.p)], 32, 0.5, 0.43, GROS)),
-  pl("AMP-5", "Première femme professeure à la Sorbonne : seule au tableau, au bout de l'allée", (c) => { const t = tete(c), p: V3 = [mel(0.25, 0.0, c.p), mel(3.4, 5.1, c.p), mel(5.6, 9.9, c.p)]; return vers(p, [0, 2.3, t[2]], 36, 0.5, 0.55, { ouverture: 0.0006, flou: 0.0065 }, t); }),
+  pl("AMP-5", "Première femme professeure à la Sorbonne : seule au tableau, au bout de l'allée", (c) => { const t = tete(c), p: V3 = [mel(0.2, 0.0, c.p), mel(3.0, 4.0, c.p), mel(6.2, 9.8, c.p)]; return vers(p, [0, 2.3, t[2]], mel(37, 41, c.p), 0.5, 0.52, { ouverture: 0.0006, flou: 0.0065 }, t); }),
 ];

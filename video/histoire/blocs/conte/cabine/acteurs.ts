@@ -107,7 +107,7 @@ function duo(T: number, o: Duo): ActeurM[] {
   const x = o.x ?? 0.49, R = o.ry ?? 0, xe = o.xe ?? x, rl = R + 0.1, re = R - 0.1;
   const pl = loc(S0, R, [-x, 0, 0]), pe = loc(S0, R, [xe, 0, 0]), g = o.g ?? 0, s = o.serre ?? 1;
   const vie = (q: number): Partial<Pose> => ({ ...(o.bat ? ballants(T, q, o.bat) : {}), roulis: 0 });
-  const po = saisir(pl, rl, EJ, assis(T, g, { ...vie(0), tete: o.tl ?? [0.1, 0, 0] }), { g: loc(S0, R, [-x + 0.24, 0.96, 0.42]) }, 1);
+  const po = saisir(pl, rl, EJ, assis(T, g, { ...vie(0), tete: o.tl ?? [0.1, 0, 0] }), { g: loc(S0, R, [-x + 0.13, 0.84, 0.36]) }, 1);
   const pz = saisir(pe, re, EJ, assis(T, g + 2, { ...vie(1.3), tete: o.te ?? [-0.1, 0, 0] }), { d: loc(S0, R, [mel(xe - 0.62, -x - 0.2, s), mel(1.0, 1.42, s), mel(0.3, -0.42, s)]) }, 1);
   return [
     leo(pl, rl, po, o.fl ?? F("normal", "doux", "sourire", [0, 0], ["joues"]), T, { posture: "assis", ...o.ol, etat: { touche: ["enzo"], saisit: ["tabouret"], ...o.ol?.etat } }),
@@ -116,7 +116,7 @@ function duo(T: number, o: Duo): ActeurM[] {
 }
 /** Le câlin, assis : ils se jettent dans les bras l'un de l'autre (`k` 0..1), bonnets de travers. */
 function calin(T: number, k: number, fl: Face, fe: Face, recul = 0): ActeurM[] {
-  const x = mel(0.47, 0.57, k) + 0.02 * recul + 0.075 * Math.sin(PI * k ** 0.8) * (1 - recul), s = 0.03 * Math.sin(T * 3), rl = mel(0.2, 0.82, k), re = mel(-0.2, -0.82, k), zz = 0.17 * k01(k, 0, 0.45), pl: V3 = [-x, 0, zz], pe: V3 = [x, 0, -zz];
+  const x = mel(0.5, 0.57, k) + 0.02 * recul + 0.06 * Math.sin(PI * k ** 0.8) * (1 - recul), s = 0.03 * Math.sin(T * 3), rl = mel(0.2, 0.82, k), re = mel(-0.2, -0.82, k), zz = mel(0.13, 0.17, k01(k, 0, 0.45)), pl: V3 = [-x, 0, zz], pe: V3 = [x, 0, -zz];
   let po = assis(T, 0, { torse: 0.04 + 0.1 * k, tete: [mel(0.5, -0.42, k), 0.05, 0.1 * k + s] }), pz = assis(T, 2, { torse: 0.04 + 0.1 * k, tete: [mel(-0.4, 0.42, k), 0.02, -0.1 * k + s] });
   po = saisir(pl, rl, EJ, po, { g: [0.5, 1.56, -0.34], d: [0.36, 1.1, 0.52] }, k); pz = saisir(pe, re, EJ, pz, { d: [-0.5, 1.06, -0.36], g: [-0.36, 1.4, 0.54] }, k);
   if (recul > 0) { po = { ...po, torse: mel(po.torse ?? 0, -0.12, recul), roulis: 0.14 * recul, tete: [mel(po.tete![0], -0.3, recul), -0.12 * recul, 0.05], bd: mixM(po.bd, [-2.2, -0.1, -1.5], recul) }; pz = { ...pz, torse: mel(pz.torse ?? 0, -0.12, recul), roulis: -0.14 * recul, tete: [mel(pz.tete![0], 0.3, recul), -0.12 * recul, -0.05], bg: mixM(pz.bg, [-2.15, -0.1, -1.5], recul) }; }
@@ -219,7 +219,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       return [leo(S0, 0, assis(T, 0, { torse: 0.05 - 0.12 * s, tete: [lac, -0.08 * s, [0, 0.08, -0.08, 0.04][n]], ...(n === 1 && ap ? { bg: [-2.0, -0.1, -1.4] as [number, number, number] } : {}) }), Fs[n], T, { posture: "assis", non: true, etat: { saisit: ["tabouret"], apparait: coupe(fl - 0.34) } })];
     }
     case "bande": {
-      const lit = T >= e.attrape, k = lit ? 1 : 0, q = tenueLecture(T, 1.5, "retourne", 0.72, 0.8), u = borne((T - e.attrape - 0.25) / 1.4), peur = k01(T, e.attrape + 1.0, e.attrape + 1.3);
+      const lit = T >= e.attrape, k = lit ? 1 : 0, q = tenueLecture(T, 1.58, "retourne", 0.66, 0.8), u = borne((T - e.attrape - 0.25) / 1.4), peur = k01(T, e.attrape + 1.0, e.attrape + 1.3);
       if (!lit) return [leo(S0, 0, assis(T, 0, { torse: 0.12, tete: [-0.14, 0.02, 0.04] }), F("grand", "inquiet", "ferme", [-0.6, 0.3 * k01(T, c, c + 0.9) - 0.1]), T, { posture: "assis", non: true, etat: { saisit: ["tabouret"] } })];
       return [leo(S0, 0, saisir(S0, 0, EJ, assis(T, 0, { torse: 0.1 - 0.1 * peur, tete: [0, mel(0.12, 0.26, u) - 0.14 * peur, 0] }), q.mains, k), F("grand", peur > 0.5 ? "haut" : "inquiet", peur > 0.5 ? "o" : "ferme", [0, mel(0.3, 0.8, u)], peur > 0.5 ? ["sueur"] : []), T, { posture: "assis", non: true, plus: tient(q), etat: { saisit: ["tabouret"], apparait: coupe(e.attrape) } })];
     }
@@ -229,7 +229,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const bord = (s: number): V3 => pt(q.M, [s * (q.l / 2 + 0.03), -0.05, -0.05]);
       const pz = saisir(pe, -0.1, EJ, deb(pe, -0.1, EJ, Tf, 0, { torse: tz, tete: [-0.02, -tz * 0.9, [0.08, -0.08, 0.06, 0][n]] }), { g: bord(1), d: bord(-1) });
       const fe = [F("normal", "haut", "pince"), F("grand", "haut", "ferme"), F("grand", "inquiet", "o"), F("grand", "haut", "force")][n], fl = [F("normal", "doux", "doux"), F("ferme", "inquiet", "force"), F("plisse", "inquiet", "ferme", [0.4, 0]), F("grand", "inquiet", "ferme", [0.9, 0], ["sueur"])][n];
-      return [leo([-0.52, 0, 0], 0.05, saisir([-0.52, 0, 0], 0.05, EJ, assis(Tf, 0, { tete: [[0, -0.1, 0.1, 0.2][n], 0, [0, 0.08, -0.08, 0.04][n]] }), { g: [-0.36, 0.93, 0.36], d: [-0.74, 0.93, 0.36] }), fl, Tf, { posture: "assis", non: true, etat: { apparait: ap, saisit: ["tabouret"], touche: ["enzo"] } }),
+      return [leo([-0.52, 0, 0], 0.05, assis(Tf, 0, { tete: [[0, -0.1, 0.1, 0.2][n], 0, [0, 0.08, -0.08, 0.04][n]], bg: [-0.2, 0.02, -0.55], bd: [-0.2, -0.02, -0.55] }), fl, Tf, { posture: "assis", non: true, etat: { apparait: ap, saisit: ["tabouret"], touche: ["enzo"] } }),
         enzo(pe, -0.1, pz, fe, Tf, { non: true, plus: (L) => feuilleObjet(L, q.M, SYL[n], q.l), etat: { apparait: ap, saisit: ["tabouret"], touche: ["leo"] } })];
     }
     case "retourne": {
@@ -252,8 +252,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       }
       const k = k01(T, e.calin, e.calin + 0.3), ap = coupe(e.fesse), n = 0.05 * Math.sin((T - e.fesse) * 14) * Math.exp(-(T - e.fesse) * 2.2);
       if (k <= 0) {
-        const pl0: V3 = [-0.49 - n * 0.4, 0, 0], pe: V3 = [0.53 - n * 0.4, 0, 0], parle = dit(d, T, 9, 1, 4);
-        const po = assis(T, 0, { torse: 0.02, tete: [0.46, 0.02, 0.02 + n] }), pz = saisir(pe, -0.16, EJ, assis(T, 1, { torse: 0.06, roulis: 0.02, tete: [-0.3, 0.0, 0.0 - n] }), { d: [0.0, 1.0, 0.36] });
+        const pl0: V3 = [-0.5 - n * 0.3, 0, 0.13], pe: V3 = [0.5 - n * 0.3, 0, -0.13], parle = dit(d, T, 9, 1, 4);
+        const po = assis(T, 0, { torse: 0.02, tete: [0.46, 0.02, 0.02 + n], bg: [0.05, -0.12, -0.3] }), pz = assis(T, 1, { torse: 0.06, roulis: 0.02, tete: [-0.3, 0.0, 0.0 - n], bd: [0.05, 0.12, -0.3] });
         return [leo(pl0, 0.12, po, F("grand", "haut", "o", [0.8, 0]), T, { posture: "assis", non: true, etat: { touche: ["enzo"], saisit: ["tabouret"], apparait: ap } }), enzo(pe, -0.16, pz, F("normal", "haut", "sourire", [-0.5, 0], ["joues"]), T, { posture: "assis", non: true, ouv: parle, etat: { touche: ["leo"], saisit: ["tabouret"], apparait: ap } })];
       }
       return calin(T, k, F(k > 0.5 ? "ferme" : "grand", "triste", k > 0.5 ? "doux" : "o", [0.6, 0], ["joues"], 1), F(k > 0.5 ? "joie" : "normal", "doux", "sourire", [-0.4, 0], ["joues"]));
@@ -262,7 +262,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "fou": {
       const r = (q: number) => k01(T, c + q, c + q + 0.22);
       const temoin = (i: number, p: V3, ry: number, q: number): ActeurM => { const v = VOY[i], b: V3 = add(p, [-0.5 * lisse(borne((T - c - q) / 0.7)) * Math.sin(ry), 0, -0.5 * lisse(borne((T - c - q) / 0.7)) * Math.cos(ry)]); return acteur(`voyageur${i}`, b, ry, v.ech, mixP(deb(b, ry, v.ech, T, i), deb(b, ry, v.ech, T, i, { torse: -0.2, tete: [0, -0.16, 0], bg: [-2.3, -0.25, -1.2], bd: [-2.1, -0.25, -1.4] }), r(q)), v.st, F("grand", "haut", "o"), { figurant: true, etat: { recule: true } }); };
-      return [temoin(0, [-4.6, 0, -2.5], PI / 2 - 0.9, 0.0), temoin(4, [-5.4, 0, 2.9], PI / 2 + 0.9, 0.12), temoin(3, [-3.3, 0, 3.4], PI / 2 + 1.0, 0.06)];
+      return [...duo(T, { ry: -PI / 2, x: 0.47, bat: 0.4, fl: RIT(), fe: RIT(), ol: { ouv: bou(T, 0) }, oe: { ouv: bou(T, 2) } }), temoin(0, [-4.6, 0, -2.5], PI / 2 - 0.9, 0.0), temoin(4, [-5.4, 0, 2.9], PI / 2 + 0.9, 0.12), temoin(3, [-3.3, 0, 3.4], PI / 2 + 1.0, 0.06)];
     }
     case "cache": {
       const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.06) * (1 - k01(T, e.cacheFlash + 0.22, e.cacheFlash + 0.5)), p: V3 = [0.74, 0, -1.5];
@@ -273,7 +273,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "train": {
       const p: V3 = [-0.12, 0, -0.02], ry = PI / 2 - 0.12, u = T - c, sec = 0.012 * Math.sin(T * 21), k = k01(T, c + 0.75, c + 1.05);
       const ps = saisir(p, ry, EJ, { ...assisSur(T, 0.47, EJ, 0), torse: 0.2 - 0.08 * k, tete: [mel(0.1, 0.24, k), mel(0.34, 0.02, k), 0.05 + sec] }, { d: [0.74 + 0.035 * Math.sin(u * 17), 1.12 + sec, 0.1 + 0.05 * Math.cos(u * 13)], g: [0.74, 1.08 + sec, -0.42] });
-      return [enzo(p, ry, ps, k > 0.5 ? F("normal", "haut", "sourire", [0.3, 0], ["joues"]) : F("bas", "doux", "langue", [0.1, 0.5], ["joues"]), T, { posture: "assis", non: true, etat: { saisit: ["banquette", "tablette", "dossier"] }, plus: (L, sq) => { const h = pt(mainDe(sq, "d"), [0, 0.02, 0.02]); cy(L, [h[0] + 0.05, h[1] + 0.06, h[2] + 0.02], [0.075, 0.42, 0.075], "#D8303A", "lisse", [0.35, 0, 0.5], null, undefined, false); } })];
+      return [enzo(p, ry, ps, k > 0.5 ? F("normal", "haut", "sourire", [0.3, 0], ["joues"]) : F("bas", "doux", "langue", [0.1, 0.5], ["joues"]), T, { posture: "assis", non: true, etat: { saisit: ["banquette", "tablette", "dossier"] }, plus: (L, sq) => { const h = pt(mainDe(sq, "d"), [0, 0.02, 0.02]); cy(L, [h[0] + 0.05, h[1] + 0.06, h[2] + 0.02], [0.07, 0.34, 0.07], "#D8303A", "lisse", [0.1, 0, -0.75], null, undefined, false); } })];
     }
     case "tabouret": {
       const n = 0.04 * Math.sin((T - c) * 8) * Math.exp(-(T - c) * 0.9);

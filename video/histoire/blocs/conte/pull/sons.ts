@@ -104,18 +104,18 @@ export function sonsPull(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
   // ---------------------------------------------------------------- 8 Elle crie ; il baisse le col ; plus rien
   H("sursaut", q.pourquoi - 0.02, 0.24); H("coeur", q.pourquoi + 0.3, 0.26);
   H("renifle", q.taille - 0.12, 0.14, { duree: 0.4 });
-  H("col", e.baisse - 0.05, 0.42, { duck: 0.35 });
-  H("laine-molle", e.lache - 0.02, 0.38, { duck: 0.35 });
+  H("col", e.baisse - 0.05, 0.36, { duck: 0.35 });
+  H("laine-molle", e.lache - 0.02, 0.32, { duck: 0.35 });
   H("goutte", q.leve - 0.12, 0.24);
   H("montee", e.souffle - 0.12 - DUREES.montee, 0.2, { duck: 0.35 });
   // ---------------------------------------------------------------- 9 L'effet : la laine s'allume (après 0,8 s de silence)
-  H("allume", e.leve - 0.02, 0.46, { duck: 0.3 });
-  H("etire", e.leve + 0.02, 0.32); H("secoue", e.leve + 0.1, 0.2);
-  H("fils", e.haut - 0.35, 0.24, { duck: 0.45 });
+  H("allume", e.leve - 0.02, 0.4, { duck: 0.25 });
+  H("etire", e.leve + 0.02, 0.2); H("secoue", e.leve + 0.1, 0.2);
+  H("fils", e.haut - 0.35, 0.18, { duck: 0.4 });
   H("genoux", e.genoux + 0.72, 0.34);
   H("coeur", q.autour + 0.95, 0.22);
-  H("tourbillon", e.passe - 0.35, 0.32, { duck: 0.4 });
-  H("referme", e.serre - 0.62, 0.42, { duck: 0.35 });
+  H("tourbillon", e.passe - 0.35, 0.26, { duck: 0.35 });
+  H("referme", e.serre - 0.62, 0.34, { duck: 0.35 });
   H("fils", q.tour - 0.05, 0.16);
   H("pile", e.pile - 0.01, 0.36, { duck: 0.35 });
   // ---------------------------------------------------------------- 10 Elle comprend ; le vrai papa

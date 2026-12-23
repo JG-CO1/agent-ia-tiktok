@@ -90,7 +90,7 @@ function faire(d: Donnees) {
   return {
     ostwaldCour: trajet([[8.4, 3.0], [4.6, 3.0], [2.4, 1.7], [2.0, -0.4]], deb(d, "CAB-1") - 2.1, 1.7, { ry0: -PI / 2 }),
     ostwald: trajet([[10.2, 1.0], [7.9, 1.0], [6.4, 1.1], [5.15, 1.2]], deb(d, "CAB-2") - 0.25, 1.95, { ry0: -PI / 2, ryFin: -PI / 2 }),
-    marie6: trajet([[-1.0, -4.34], [-2.5, -4.34]], K(d).deuxieme - 1.1, 2.4, { ry0: -PI / 2, ryFin: -0.35 }),
+    marie6: trajet([[-1.0, -4.29], [-2.5, -4.29]], K(d).deuxieme - 1.1, 2.4, { ry0: -PI / 2, ryFin: -0.35 }),
   };
 }
 export const chemins = (d: Donnees): Record<"ostwaldCour" | "ostwald" | "marie6", Trajet> => mem.get(d) ?? (mem.set(d, faire(d)), mem.get(d)!);

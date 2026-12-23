@@ -6,7 +6,7 @@ import { pt } from "../fleurs/poses";
 import type { PlanGen } from "../../types";
 import type { ReglageCine } from "../../cinema";
 import { PARENTS, marcheAnniv, nFlash, nSyl, tenueVisage } from "./acteurs";
-import { CAM0, FENTE, photoFente } from "./effets";
+import { CAM0, CAM4, FENTE0, FENTE4, photoFente } from "./effets";
 import { E, ecart, flash, photoY } from "./histoire";
 
 const D = (c: { data: unknown }) => c.data as Donnees;
@@ -29,8 +29,7 @@ const vif = (k: number) => 1 - (1 - k) ** 2.4;
 const ecl = (e: Et, f: number): Et => ({ ...e, expo: (e.expo ?? 1.1) * (1 + 0.35 * f) });
 const VISAGE: V3 = [0, 1.92, 0.32];
 /** Direction de la face imprimée de la bande dans la fente (vers la caméra de l'image 0). */
-const NF: V3 = ((): V3 => { const n: V3 = [CAM0.pos[0] - FENTE[0], 0, CAM0.pos[2] - FENTE[2]], l = Math.hypot(...n); return [n[0] / l, 0, n[2] / l]; })();
-const devantPhoto = (i: number, x: number, q: number): [V3, V3] => { const s = photoFente(i, x); return [[s[0] + NF[0] * q, s[1] + 0.02, s[2] + NF[2] * q], s]; };
+const devantPhoto = (i: number, x: number, q: number, f = FENTE0): [V3, V3] => { const s = photoFente(i, x, f); return [[s[0] + Math.sin(f.ry) * q, s[1] + 0.02, s[2] + Math.cos(f.ry) * q], s]; };
 
 export const PLANS_CABINE: PlanGen[] = [
   // 0 — l'impossible est déjà là : deux garçons sur la photo, un seul sur le tabouret
@@ -44,7 +43,7 @@ export const PLANS_CABINE: PlanGen[] = [
     return v(mel3(p0, p1, k), mel3(s0, ph, k), 45, k > 0.5 ? BLANC : PEUR, { sy: 0.4, flou: mel(0.0035, 0.007, k) });
   }),
   // 3 — mon jumeau : des baskets identiques aux visages identiques
-  P("enzo", "Mon jumeau, Enzo", 1, 11, (c) => { const k = lisse((c.p - 0.24) / 0.42); return v([mel(-8.3, -8.85, k), mel(0.6, 1.8, k), mel(0.12, 0, k)], [-4.55, mel(0.16, 1.86, k), 0], mel(55, 54, k), { ...GARE, ...DORE, expo: 1.06 }, { sy: mel(0.54, 0.41, k), flou: 0.0045 }); }),
+  P("enzo", "Mon jumeau, Enzo", 1, 11, (c) => { const k = lisse((c.p - 0.24) / 0.42); return v([mel(-8.3, -8.85, k), mel(0.6, 1.8, k), mel(0.12, 0, k)], [-4.55, mel(0.16, 1.86, k), 0], mel(48, 54, k), { ...GARE, ...DORE, expo: 1.06 }, { sy: mel(0.54, 0.41, k), flou: 0.0045 }); }),
   // 4 — huit cents bornes
   P("bornes", "Huit cents bornes", 2, 0, (c) => v([mel(-0.36, -0.42, c.p), 1.98, mel(3.5, 3.2, lisse(c.p))], [-0.7, 1.92, 0.4], 50, JOUET, { sx: 0.27, sy: 0.43, flou: 0.0014, focus: 4.6 })),
   // 5 — la maison se fend comme un gâteau
@@ -90,8 +89,8 @@ export const PLANS_CABINE: PlanGen[] = [
   // 21 — le long du rideau, jusqu'au sol : ses chaussures, puis les miennes
   P("sous", "Deux chaussures, les mêmes que les miennes", 8, 5, (c) => {
     const e = E(D(c)), a = lisse((c.T - e.sous + 0.1) / (e.chaussures - e.sous + 0.15)), b = lisse((c.T - e.miennes + 0.15) / 0.75);
-    const p = mel3(mel3([0.98, 1.95, 1.0], [1.02, 0.46, 0.62], a), [0.8, 0.85, 2.0], b), s = mel3(mel3([0.62, 1.9, -1.0], [0.6, 0.2, -1.2], a), [0.3, 0.28, -0.4], b);
-    return v(p, s, mel(46, 52, b), PEUR, { sy: mel(0.42, 0.45, a), flou: 0.0026 });
+    const p = mel3(mel3([1.08, 1.95, 0.4], [1.08, 0.46, 0.34], a), [2.2, 1.05, -0.45], b), s = mel3(mel3([0.62, 1.9, -1.0], [0.6, 0.2, -1.2], a), [0.25, -0.1, -0.9], b);
+    return v(p, s, mel(48, 60, b), PEUR, { sy: mel(0.42, 0.45, a), flou: 0.0026 });
   }),
   // 22 — « Pousse-toi. »
   P("pousse", "Pousse-toi", 9, 0, (c) => { const e = E(D(c)); if (c.T < e.fesse) return v([0.24, 1.9, mel(1.1, 0.98, vif(Math.min(1, c.t / 0.8)))], [0.3, 1.84, -0.5], 50, { ...BLANC, expo: 1.14 }, { sy: 0.4, flou: 0.0035 }); const k = lisse((c.T - e.calin) / 0.4); return v([mel(-0.05, 0.02, k), 1.98, mel(3.85, 3.4, k)], [0.02, 1.88, 0.25], 46, k > 0 ? DORE : BLANC, { sy: 0.4, flou: 0.004 }); }),
@@ -100,16 +99,16 @@ export const PLANS_CABINE: PlanGen[] = [
   // 24 — des centaines de bandes s'envolent dans la gare
   P("fou", "Le tourbillon de photos dans la gare", 10, 4, (c) => v(plus([mel(-9.6, -9.0, lisse(c.p)), mel(1.2, 1.5, c.p), mel(2.4, 1.9, c.p)], secousse(c.T, 0.03)), [-2.0, mel(2.6, 3.1, c.p), 0], 60, { ...GARE, expo: 1.06, bloom: 0.14 }, { sy: 0.5, flou: 0.0012, focus: 6 })),
   // 25 — caché derrière : la cabine en coupe
-  P("cache", "Caché derrière", 10, 8, (c) => v([mel(4.05, 3.8, lisse(c.p)), 2.25, mel(2.65, 2.45, c.p)], [0.3, 1.82, -0.75], 45, ecl(DORE, flash(D(c), c.T)), { sy: 0.4, flou: 0.002 })),
+  P("cache", "Caché derrière", 10, 8, (c) => v([mel(4.05, 3.8, lisse(c.p)), 2.25, mel(2.65, 2.45, c.p)], [0.13, 1.82, -0.6], 48, ecl(DORE, flash(D(c), c.T)), { sy: 0.4, flou: 0.002 })),
   // 26 — huit cents bornes de train
   P("train", "Huit cents bornes de train", 10, 10, (c) => v([mel(2.35, 2.2, lisse(c.p)), mel(2.05, 1.95, c.p), mel(1.35, 1.2, c.p)], [0.36, 1.62, -0.05], 43, { ...DORE, expo: 1.04 }, { sy: 0.38, flou: 0.003 })),
   // 27 — un bout de tabouret
   P("tabouret", "Un bout de tabouret", 10, 15, (c) => v([mel(0.35, 0.1, lisse(c.p)), mel(1.6, 1.85, c.p), mel(3.9, 3.55, lisse(c.p))], [0, mel(1.7, 1.84, c.p), 0.25], 47, DORE, { sy: 0.41, flou: 0.0035 })),
   // 28 — dehors : papa. Et maman.
   P("dehors", "Dehors, papa. Et maman.", 11, 0, (c) => {
-    const e = E(D(c)), k = lisse((c.T - e.leve - 0.2) / 1.0), a = lisse((c.T - e.papa + 0.35) / 0.45), b = lisse((c.T - e.maman + 0.3) / 0.5), [Pa, Ma] = PARENTS;
+    const e = E(D(c)), k = lisse((c.T - e.papa + 0.6) / 0.95), a = lisse((c.T - e.papa + 0.4) / 0.5), b = lisse((c.T - e.maman + 0.3) / 0.5), [Pa, Ma] = PARENTS;
     const s = mel3(mel3([-5.6, 1.95, 0], [Pa[0] + 0.3, 2.42, Pa[2]], a), [Ma[0] + 0.3, 2.28, Ma[2]], b);
-    return v([mel(0.9, -2.5, k), mel(1.85, 2.2, k), mel(0, -0.35 + 0.7 * b, k)], s, 46, GARE, { sy: 0.4, flou: 0.003 });
+    return v([mel(0.9, -2.5, k), mel(1.85, 2.2, k), mel(0, -0.35 + 0.7 * b, k)], s, mel(60, 46, a), GARE, { sy: 0.4, flou: 0.003 });
   }),
   // 29 — dans la même gare, au même endroit
   P("memeGare", "Dans la même gare, au même endroit", 11, 6, (c) => {
@@ -120,10 +119,10 @@ export const PLANS_CABINE: PlanGen[] = [
   }),
   // 30 — on était quatre
   P("quatre", "On était quatre", 12, 0, (c) => {
-    const e = E(D(c)), k = lisse((c.T - e.sort4 + 0.35) / 0.6), z = lisse((c.T - e.quatre4 + 0.45) / 0.7), [p, s] = devantPhoto(1, 0, 0.84);
-    const a = mel3([0.02, 1.98, mel(4.15, 3.95, c.p)], CAM0.pos as V3, k), b = mel3([0, 1.95, 0], [0.12, 1.92, 0.1], k), w = v(a, b, mel(48, 62, k), ecl(DORE, flash(D(c), c.T)), { sx: mel(0.5, 0.7, k), sy: mel(0.4, 0.4, k), flou: 0.0014, focus: mel(3.6, 1.6, k) });
+    const e = E(D(c)), k = lisse((c.T - e.sort4 + 0.35) / 0.6), z = lisse((c.T - e.quatre4 + 0.45) / 0.7), [p, s] = devantPhoto(1, 0, 0.84, FENTE4);
+    const a = mel3([0.02, 1.98, mel(4.15, 3.95, c.p)], CAM4.pos as V3, k), b = mel3([0, 1.95, 0], [0, 1.95, 0.2], k), w = v(a, b, mel(48, 60, k), ecl(DORE, flash(D(c), c.T)), { sx: mel(0.5, 0.655, k), sy: mel(0.4, 0.39, k), flou: 0.0014, focus: mel(3.6, 2.2, k) });
     if (z <= 0) return w;
-    const x = viser(p, s, 42, 0.5, 0.42); return { ...w, cam: { pos: mel3(w.cam.pos as V3, x.pos as V3, z), look: mel3(w.cam.look as V3, x.look as V3, z), fov: mel(62, 42, z) }, cine: { ...w.cine, focus: mel(1.6, 0.84, z) } } as EtatA;
+    const x = viser(p, s, 42, 0.5, 0.42); return { ...w, cam: { pos: mel3(w.cam.pos as V3, x.pos as V3, z), look: mel3(w.cam.look as V3, x.look as V3, z), fov: mel(60, 42, z) }, cine: { ...w.cine, focus: mel(2.2, 0.84, z) } } as EtatA;
   }),
   // 31 — et toi ?
   P("question", "Et toi, il habite où, celui qui te manque ?", 13, 0, (c) => { const k = lisse(Math.min(1, c.p * 1.15)); return v([mel(-6.6, -4.85, k), mel(1.75, 1.9, k), mel(0.5, 0, k)], [-0.35, mel(1.95, 1.9, k), 0], 43, { ...GARE, ...DORE, expo: 1.06 }, { sy: 0.41, flou: 0.003 }); }),
