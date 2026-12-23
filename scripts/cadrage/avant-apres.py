@@ -1,6 +1,6 @@
 """Avant / après recadrage, plan par plan : l'ancienne vidéo (ou le croquis sans réglage) au-dessus, le croquis recadré en dessous. Sert à voir ce que le recadrage a fait PERDRE (tableau, reflet, objet dont on parle).
   python3 scripts/cadrage/avant-apres.py <id> <ancienne video muette, ou - s'il n'y en a pas> <dossier> [part du plan, 0.5] [a,b,… : seulement ces plans]   -> <dossier>/revue-N.jpg (40 plans par feuille)"""
-import json, os, subprocess, sys
+import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 
@@ -15,13 +15,20 @@ V = not ident.startswith(("sportif-", "vie-"))  # Short vertical
 W, H, C = (169, 300, 14) if V else (300, 169, 8)
 
 
+def croquis(c, **k):
+    for _ in range(6):  # un autre décor en cours d'écriture peut casser le chargement quelques secondes
+        if subprocess.run(c, capture_output=True, **k).returncode == 0: return
+        time.sleep(20)
+    sys.exit("croquis impossible après six essais")
+
+
 def feuille(n):
     q = P[n * 40:(n + 1) * 40]
     f = f"{dos}/croquis-{n}.jpg"
     cmd = lambda x: ["npx", "tsx", "scripts/croquis.ts", ident, ",".join(f"{t:.2f}" for _, t in q), x, str(C), str(W)]
-    subprocess.run(cmd(f), check=True, capture_output=True)
+    croquis(cmd(f))
     if anc == "-":
-        g = f"{dos}/brut-{n}.jpg"; subprocess.run(cmd(g), check=True, capture_output=True, env={**os.environ, "SANS_CADRAGE": "1"}); br = Image.open(g)
+        g = f"{dos}/brut-{n}.jpg"; croquis(cmd(g), env={**os.environ, "SANS_CADRAGE": "1"}); br = Image.open(g)
     cr = Image.open(f); lig = -(-len(q) // C); cw, ch = cr.width / C, cr.height / lig
     im = Image.new("RGB", (C * (W + 4), lig * (2 * H + 22)), "white"); d = ImageDraw.Draw(im)
     for i, (p, t) in enumerate(q):

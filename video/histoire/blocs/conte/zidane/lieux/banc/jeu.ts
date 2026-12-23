@@ -269,8 +269,13 @@ export function balleCiel(d: Donnees, T: number): { b: V3; rot: V3 } { const k =
 
 // ------------------------------------------------------------------ Sélectionneur
 const appareil = (L: ListeO, sq: ActeurM["sq"], T: number, g: number): void => { const M = tr(sq.tete, [0, 0.42, 0.56]); bx(L, [0, 0, 0], [0.52, 0.36, 0.2], "#1E2028", "lisse", undefined, M, undefined, false); cy(L, [0, 0, 0.24], [0.28, 0.34, 0.28], "#2A2E38", "lisse", [PI / 2, 0, 0], M, undefined, false); cy(L, [0, 0, 0.42], [0.2, 0.02, 0.2], "#7AA8D8", "lisse", [PI / 2, 0, 0], M, undefined, false); const f = eclair(T, g); bx(L, [0.1, 0.27, 0.04], [0.24, 0.16, 0.14], f > 0 ? "#FFFFFF" : "#C8CCD4", f > 0 ? "lum" : "lisse", undefined, M, 1 + 5 * f, false); };
-/** Éclair du flash du photographe `g` : 0..1 (bref, irrégulier). */
-export const eclair = (T: number, g: number): number => { const x = T * (1.7 + 0.5 * alea(g)) + alea(g * 7) * 5, u = x - Math.floor(x); return u < 0.14 ? 1 - u / 0.14 : 0; };
+/**
+ * Flashs des photographes : UN SEUL à la fois, toutes les 0,72 s (1,4 par seconde : jamais plus de deux, sécurité des personnes photosensibles),
+ * qui montent et retombent en douceur. `eclair` : 0..1 pour le photographe `g` ; `flashs` : instants entre `a` et `b` (les bruitages s'y calent).
+ */
+const PAS_FLASH = 0.72, QUI = [1, 3, 0, 2];
+export const eclair = (T: number, g: number): number => { const i = Math.floor(T / PAS_FLASH), u = T - i * PAS_FLASH; return QUI[i % 4] !== g || u > 0.34 ? 0 : lisse(borne(u / 0.07)) * (1 - lisse(borne((u - 0.07) / 0.27))); };
+export const flashs = (a: number, b: number): number[] => { const O: number[] = []; for (let i = Math.ceil(a / PAS_FLASH); i * PAS_FLASH < b; i++) O.push(i * PAS_FLASH); return O; };
 export const RANGS: V3[] = [[-4.6, 0, 2.3], [-3.0, 0, 1.9], [-1.55, 0, 2.5], [1.75, 0, 2.3], [3.3, 0, 1.9], [4.9, 0, 2.4], [-3.7, 0, 4.0], [2.5, 0, 4.1], [4.1, 0, 4.3]];
 const photographes = (T: number, n = 9): ActeurM[] => RANGS.slice(0, n).map((p, i) => tient(T, `ph${i}`, PHOTOGRAPHES[i % 5], F("normal", "plat", "ferme"), p, PI, { ech: 0.94 + 0.1 * alea(i * 3), figurant: true, g: i, y: i % 3 === 1 ? -0.3 : 0, tete: [0, 0.0, 0], bg: [-1.62, -0.24, -1.42], bd: [-1.62, -0.24, -1.42], plus: (L, sq, T2) => appareil(L, sq, T2, i) }));
 export const VEST: V3 = [0, 0.24, -2.25];

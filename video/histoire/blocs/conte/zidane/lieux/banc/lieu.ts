@@ -10,7 +10,7 @@ import { H, K, deb, ouDe, type Ou } from "./coupe";
 import { HBUR, PORTE_C, PORTE_S, PUPITRE, SOULIERS, construit, tableEcole } from "./decor";
 import { publicBlanc, tifo } from "./foule";
 import { BLEU, CHOC_T, CX, CZ, EC, ENV, EPONGE, HTAB, NC, PH4, RANGS, SEAU, TAB, VEST, bleuDe, coupes, cupA, eclair, enveloppe, jeu, levee, objets, plot, plots, soulier, tableHaut } from "./jeu";
-import { B, BANC, PI, RB, alea, borne, brasSeul, dist, etincelle, fen, halo, k01, lisse, m3, mel, nuance, tr, tube, type V3, type Vue } from "./outils";
+import { B, BANC, PI, RB, alea, borne, brasSeul, dist, etincelle, fen, halo, k01, lisse, m3, mel, nuance, pt, tr, tube, type M4, type V3, type Vue } from "./outils";
 import { texBande, texCahier, texDiplome } from "./toile";
 
 const fixe = memoLieu((ou) => construit(ou as Ou));
@@ -63,12 +63,19 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   else aube(L, d, T, cam, s);
   return L;
 }
+/** Coupe d'argent claire : laque pâle et anses de métal (le métal pur devient noir la nuit, il n'a que le ciel à refléter). */
+function coupeArgent(L: ListeO, M: M4, e: number): void {
+  const G = tr(M, [0, 0, 0], undefined, e), c = "#DCE4F0", v = "#F4F7FC";
+  bx(L, [0, 0.06, 0], [0.42, 0.12, 0.42], "#2A2E38", "lisse", undefined, G, undefined, false); cy(L, [0, 0.2, 0], [0.12, 0.2, 0.12], c, "lisse", undefined, G, undefined, false); sp(L, [0, 0.3, 0], [0.2, 0.12, 0.2], v, "lisse", undefined, G);
+  sp(L, [0, 0.58, 0], [0.5, 0.56, 0.5], c, "lisse", undefined, G); cy(L, [0, 0.62, 0], [0.515, 0.05, 0.515], "#A8B4C8", "metal", undefined, G, undefined, false); cy(L, [0, 0.8, 0], [0.54, 0.16, 0.54], v, "lisse", undefined, G, undefined, false); cy(L, [0, 0.882, 0], [0.45, 0.012, 0.45], "#8C98AE", "lisse", undefined, G, undefined, false);
+  for (const s of [-1, 1]) { const A: V3[] = [[s * 0.2, 0.74, 0], [s * 0.42, 0.76, 0], [s * 0.44, 0.56, 0], [s * 0.2, 0.44, 0]]; for (let i = 0; i < 3; i++) tube(L, pt(G, A[i]), pt(G, A[i + 1]), 0.055 * e, c, "lisse"); }
+}
 function madrid(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number): void {
   const k = K(d), adieu = s.startsWith("ADI");
   const E: (x: number, z: number) => number = s === "ADI-01" ? vague(T, deb(d, s) + 0.1, 9, -48, 0.5, 1.2, 0.95, 40) : s === "ADI-02" ? () => 0.95 : s === "ADI-03" ? vague(T, k.vague, 14, -48, 0.35, 1.2, 1.0, 34) : s === "ADI-04" ? () => 0.62 : s === "ADI-05" ? () => 0.7 : adieu ? vague(T, k.tete + 0.42, 0, 44, 0.75, 1.2, 1.15, 70) : (x, z) => { const t = [k.c1, k.c2, k.c3, k.pied + 0.4].filter((q) => T > q); const b = s === "REA-03" ? 0.4 : 0.7; return t.length ? vague(T, t[t.length - 1], BANC[0], 0, b, 1.2, 1.0, 60)(x, z) : b; };
   publicBlanc(L, T, cam, E, adieu ? 0.95 : s === "REA-04" ? 0.92 : 0.62, s === "ADI-03" ? (x, z) => z < -51.2 && Math.abs(x) < 8 : undefined); rampes(L, cam, adieu ? 0.5 : 1); but(L, T, 40, 1, s === "ADI-06" || s === "ADI-07" || s === "ADI-05" ? CHOC_T(d) : undefined);
   if (s === "ADI-04") tifo(L, T, k.tifo, 0.96);
-  if (adieu) photos(L, T, { c: [0, 14, s === "ADI-05" || s === "ADI-04" ? 60 : -58], s: [60, 18, 1] }, 9);
+  if (adieu) photos(L, T, { c: [0, 14, s === "ADI-05" || s === "ADI-04" ? 60 : -58], s: [60, 18, 1] }, 1.6);
   if (s === "ADI-01" || s === "ADI-02") confettis(L, T, deb(d, "ADI-01") - 4, [8, 6, -43], [26, 12, 5], 170, ["#FBFBF8", "#E8C860", "#F2F3F6"]);
   if (s === "ADI-03") confettis(L, T, deb(d, "ADI-01") - 4, [0, 9, -34], [50, 18, 14], 200, ["#FBFBF8", "#E8C860", "#F2F3F6"], 1.5);
   if (s === "ADI-06" || s === "ADI-07") { const q = jeu(d, k.tete).b!; gerbe(L, T - k.tete, q, [0, 0.35, 1], 0.5, 3, 20, 0.9); eclats(L, T, k.tete + 0.36, [-0.6, 0.05, 33.4], { n: 22, v: 1.8, c: HERBE, k: "herbe", e: 0.1 }); if (T > k.tete - 0.02) etincelle(L, q, cam.pos, T - k.tete, 1.3); }
@@ -76,17 +83,17 @@ function madrid(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number
   if (adieu) return;
   // les trois coupes
   const z = jeu(d, T).zz, C = coupes(d, T, z ? z.sq : null), p = B(-0.4, 0, 3.4), t = s === "REA-03" ? k.c1 : s === "REA-04" ? k.c2 : k.c3;
-  for (const c of C) { coupe(L, c.M, "argent", EC); if (c.vole) { for (let i = 1; i < 7; i++) tube(L, [c.p[0] + 0.12 * (i % 3 - 1), c.p[1] + 0.6 + i * 0.5, c.p[2] + 0.1 * (i % 2)], [c.p[0] + 0.12 * (i % 3 - 1), c.p[1] + 1.05 + i * 0.5, c.p[2] + 0.1 * (i % 2)], 0.035, "#E8F0FF", "lum", 1.1 - 0.14 * i); halo(L, [c.p[0], c.p[1] + 0.4, c.p[2]], cam, 2.6, 0.45, false); } }
+  for (const c of C) { coupeArgent(L, c.M, EC); if (c.vole) { for (let i = 1; i < 7; i++) tube(L, [c.p[0] + 0.12 * (i % 3 - 1), c.p[1] + 0.6 + i * 0.5, c.p[2] + 0.1 * (i % 2)], [c.p[0] + 0.12 * (i % 3 - 1), c.p[1] + 1.05 + i * 0.5, c.p[2] + 0.1 * (i % 2)], 0.035, "#E8F0FF", "lum", 1.1 - 0.14 * i); halo(L, [c.p[0], c.p[1] + 0.4, c.p[2]], cam, 2.6, 0.45, false); } }
   if (s === "REA-03" || s === "REA-04" || s === "REA-05") { ombreSol(L, p, k01(T, t - 0.9, t) * (1 - k01(T, t, t + 0.15))); const n = C[s === "REA-03" ? 0 : s === "REA-04" ? 1 : 2]; if (n && !n.vole) { etincelle(L, [n.p[0] - 0.3, n.p[1] - 0.1, n.p[2]], cam.pos, T - t, 0.95); eclats(L, T, t, [p[0] + 0.35, 1.05, p[2]], { n: 26, v: 2.8, dir: [-0.5, 0.1, 0], c: ["#F2F4F8", "#E8C860", "#C8D4E8"], k: "papier", e: 0.12, g: s.charCodeAt(5) * 9 }); } }
   if (T > k.c1) confettis(L, T, k.c1, B(0, 6, -4.6), [5, 12, 40], 220, ["#FBFBF8", "#E8C860", "#D8E0F0"], 2.0);
-  if (s === "REA-06" || s === "REA-07") { const i = Math.floor(u / 0.42), c = C[i % 3]; if (c) etincelle(L, [c.p[0] - 0.25, c.p[1] + 0.25, c.p[2] + 0.1], cam.pos, u - i * 0.42, 0.9); }
+  if (s === "REA-06" || s === "REA-07") { const i = Math.floor(u / 0.8), c = C[i % 3]; if (c) etincelle(L, [c.p[0] - 0.25, c.p[1] + 0.25, c.p[2] + 0.1], cam.pos, u - i * 0.8, 0.7); }
   if (s === "REA-07") { ombreSol(L, jeu(d, T).b!, k01(T, k.pied - 0.7, k.pied), 0.8); eclats(L, T, k.pied + 0.28, [jeu(d, k.pied + 0.4).b![0], 0.04, jeu(d, k.pied + 0.4).b![2]], { n: 14, v: 1.2, c: HERBE, k: "herbe", e: 0.08 }); }
-  photos(L, T, { c: [44, 12, 0], s: [1, 16, 70] }, 11);
+  photos(L, T, { c: [44, 12, 0], s: [1, 16, 70] }, 1.6);
 }
 function berlin(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number): void {
   const k = K(d), pen = s.startsWith("PEN"), b = T > k.barre ? 1.1 : 0.55;
   public98(L, T, cam, { gens: "france", energie: pen ? (s === "PEN-01" ? 0.7 : b) : s === "ROU-03" ? 0.12 : 0.18, lum: pen ? 0.62 : s === "ROU-03" ? 0.3 : 0.2 }); rampes(L, cam, pen ? 1 : 0.35);
-  but(L, T, 40, 1); if (pen) photos(L, T, { c: [0, 14, 60], s: [66, 18, 1] }, 10);
+  but(L, T, 40, 1); if (pen) photos(L, T, { c: [0, 14, 60], s: [66, 18, 1] }, 1.6);
   if (s === "PEN-02" || s === "PEN-03") { eclats(L, T, k.louche, [0, 0.05, 31.1], { n: 20, v: 1.9, dir: [0, 0.8, 0.7], c: HERBE, k: "herbe", e: 0.09 }); if (s === "PEN-03") { etincelle(L, [0.95, 3.84, 39.86], cam.pos, T - k.barre, 1.2); for (let i = 0; i < 16; i++) { const v = T - k.barre; if (v > 0 && v < 0.7) sp(L, [0.95 + (alea(i) - 0.5) * 2.4, 3.85 - 4.5 * v * v + 0.8 * v * alea(i * 3), 39.9 + (alea(i * 5) - 0.5) * 0.7 * v], [0.05, 0.05, 0.05], "#F4F8FF", "lum", undefined, null, 1); } eclats(L, T, k.ligne, [0.9, 0.05, 40.85], { n: 18, v: 1.4, c: ["#F4F6F0", "#6CA84E"], k: "herbe", e: 0.08 }); } }
   if (s === "ROU-01" || s === "ROU-03") for (let i = 0; i < 34; i++) { const x = ((alea(i * 3) * 24 + T * 1.7 * (0.6 + 0.7 * alea(i))) % 24) - 12, z = (s === "ROU-01" ? 3 : 4) - 8 * alea(i * 7), y = 0.05 + 0.5 * Math.max(0, Math.sin(T * 1.9 + i * 2)) * alea(i * 5); bx(L, [x, y, z], [0.18, 0.02, 0.12], ["#2448B0", "#F2F0EA", "#D8323A"][i % 3], "papier", [T * 2.4 + i, i, T + i], null, undefined, N); }
   if (s === "ROU-02") { // rien d'autre qu'un bras et un carton, sur le ciel noir
@@ -142,7 +149,7 @@ function herbe(L: ListeO, d: Donnees, T: number, cam: Vue, s: string, u: number)
 }
 function presse(L: ListeO, d: Donnees, T: number, cam: Vue, s: string): void {
   const quatre = s === "SEL-04", RG = quatre ? PH4 : RANGS, n = s === "SEL-03" ? 6 : RG.length, fort = s === "SEL-04" ? 1.25 : 1;
-  for (let i = 0; i < n; i++) { const f = eclair(T, i) || (s === "SEL-04" ? eclair(T + 0.31, i + 9) : 0), p = RG[i]; if (f > 0) { const q: V3 = [p[0] + (quatre ? (p[0] < 2 ? 0.45 : -0.45) : 0), 2.72 - ((quatre ? i < 2 : i % 3 === 1) ? 0.32 : 0), p[2] - (quatre ? 0.6 : 0.72)]; halo(L, q, cam, 3.4 * fort * (0.6 + 0.4 * f), 0.85 * f, false, 1.4); } }
+  for (let i = 0; i < n; i++) { const f = eclair(T, i), p = RG[i]; if (f > 0) { const q: V3 = [p[0] + (quatre ? (p[0] < 2 ? 0.45 : -0.45) : 0), 2.72 - ((quatre ? i < 2 : i % 3 === 1) ? 0.32 : 0), p[2] - (quatre ? 0.6 : 0.72)]; halo(L, q, cam, 2.8 * fort * (0.6 + 0.4 * f), 0.7 * f, false, 1.1); } }
   poussiere(L, T, { c: [0, 3, 0], s: [10, 3, 6] }, 40, "#DCE6FF", 1.1); if (s === "SEL-04") confettis(L, T, deb(d, s) + 0.3, [0, 5.2, 1.0], [11, 4, 5], 90, ["#2448B0", "#F6F4EE", "#D8323A"], 2.0);
   for (const x of [-6, -2, 2, 6]) halo(L, [x, 5.5, 2.1], cam, 1.9, 0.5);
 }
@@ -195,7 +202,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   }
   if (ou === "herbe") return s === "ZER-03" ? avec(C.gris, { ciel: { ...C.gris.ciel, zen: "#4E5C6E", mil: "#7E8C9A", hor: "#A8B4BE" }, hemi: ["#B8CCE0", "#6E7A6E", 0.98], soleil: { dir: [0.4, 0.85, 0.5], c: "#DCE8F4", i: 1.05, ombre: 0.4 } }) : avec(C.jour, { ciel: { ...C.jour.ciel, zen: "#5EA0E0", mil: "#BCDCF0", hor: "#FFEBC8" }, hemi: ["#D8E8FF", "#9AB07A", 0.85], soleil: { dir: [0.62, 0.55, 0.6], c: "#FFEAC0", i: 2.6, ombre: 0.7 } });
   if (ou === "tunnel") { const z = jeu(d, T).zz!.p[2]; return avec(C.interieurNuit, { hemi: ["#8A9CD0", "#3E4660", 0.5], soleil: { dir: [0.1, 0.35, -0.95], c: "#FFF0D0", i: s === "REA-01" ? 1.7 : 2.2, ombre: 0.6 }, appoint: ["#E8ECFF", 0.08], lampes: [{ p: [0, 4.6, -41], c: "#FFF4DC", i: 90, dd: 36 }, { p: [2.4, 4.8, z - 2.4], c: "#FFE8C4", i: 11, dd: 9 }, { p: [-2.4, 4.8, z - 2.4], c: "#FFE8C4", i: 11, dd: 9 }, { p: [0, 5.6, z + 3], c: "#C8D8FF", i: 7, dd: 9 }] }); }
-  if (ou === "presse") { let f = 0; for (let i = 0; i < 9; i++) f = Math.max(f, eclair(T, i)); return avec(C.interieur, { ciel: C.interieurNuit.ciel, envI: 0.3, hemi: ["#B8C8F4", "#4A4E6A", 0.62], soleil: { dir: [s === "SEL-04" ? 0.35 : -0.35, 0.62, s === "SEL-04" ? 0.5 : 0.7], c: "#FFF4E4", i: 1.45, ombre: 0.55 }, appoint: ["#F4F4FF", 0.12], lampes: [{ p: [VEST[0] - 1.8, 4.4, 0.8], c: "#FFF2DC", i: 9, dd: 9 }, { p: [VEST[0] + 1.9, 3.4, 1.2], c: "#FFFFFF", i: 3 + 11 * f, dd: 9 }, { p: [0, 5.0, 4], c: "#A8BCF0", i: 7, dd: 11 }, { p: [0, 5.4, -4], c: "#4A6AD8", i: 9, dd: 8 }] }); }
+  if (ou === "presse") { let f = 0; for (let i = 0; i < 9; i++) f = Math.max(f, eclair(T, i)); return avec(C.interieur, { ciel: C.interieurNuit.ciel, envI: 0.3, hemi: ["#B8C8F4", "#4A4E6A", 0.62], soleil: { dir: [s === "SEL-04" ? 0.35 : -0.35, 0.62, s === "SEL-04" ? 0.5 : 0.7], c: "#FFF4E4", i: 1.45, ombre: 0.55 }, appoint: ["#F4F4FF", 0.12], lampes: [{ p: [VEST[0] - 1.8, 4.4, 0.8], c: "#FFF2DC", i: 9, dd: 9 }, { p: [VEST[0] + 1.9, 3.4, 1.2], c: "#FFFFFF", i: 5 + 4 * f, dd: 9 }, { p: [0, 5.0, 4], c: "#A8BCF0", i: 7, dd: 11 }, { p: [0, 5.4, -4], c: "#4A6AD8", i: 9, dd: 8 }] }); }
   if (ou === "rue") return avec(C.jour, { soleil: { dir: [0.5, 0.75, 0.55], c: "#FFEBC4", i: 2.6, ombre: 0.74 } });
   // l'aube : le soleil monte un peu pendant la dernière respiration
   const m = s === "QUE-02" ? k01(T, k.q1, k.fin - 0.5) : 0; return avec(AUBE, { soleil: { dir: [-0.86, 0.36 + 0.1 * m, s === "GAM-03" ? 0.5 : 0.3], c: "#FFC788", i: 2.4 + 0.35 * m, ombre: 0.66 }, hemi: ["#F0D4D0", "#8A9A78", 0.7 + 0.1 * m], appoint: ["#FFE8D4", s === "QUE-01" ? 0.1 : 0.13] });

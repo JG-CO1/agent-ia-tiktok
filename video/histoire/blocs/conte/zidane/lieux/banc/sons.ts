@@ -8,6 +8,7 @@ import type { PlanGen } from "../../../../types";
 import type { Donnees } from "../../../atelier/temps";
 import { chef, lire, valides, type Pt } from "../../../numbers";
 import { K, deb, fin, type Seg } from "./coupe";
+import { flashs } from "./jeu";
 import DUREES from "./durees.json";
 
 type Nom = keyof typeof DUREES;
@@ -81,11 +82,11 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("tinte", a("REA-07") + 0.3, 0.26); S("chute", k.pied - 0.86, 0.26, { duck: 0.25 }); S("amorti", k.pied, 0.62, { duck: 0.12 }); S("semelle", k.pied + 0.34, 0.42); S("oh", a("REA-07") + 0.1, 0.24, { duck: 0.25, duree: 1.0 }); S("but", k.pied + 0.4, 0.4, { duck: 0.3, duree: 1.1 }); S("tinte", k.pied + 0.05, 0.28); S("brille", k.pied + 0.06, 0.22);
   // ------------------------------------------------------------------ Juillet 2026
   plage("amb-presse", "SEL-01", "SEL-01", 0.66);
-  for (let i = 0; i < 7; i++) S(i % 2 ? "flash-2" : "flash", a("SEL-01") + 0.06 + i * 0.28, 0.42 - 0.02 * i); suite("pas-bois", "pas-bois-2", a("SEL-01") + 0.15, 0.37, 4, 0.3); S("micro", a("SEL-01") + 1.82, 0.4);
+  flashs(a("SEL-01"), fin(d, "SEL-01")).forEach((t, i) => S(i % 2 ? "flash-2" : "flash", t, 0.44)); S("tissu", a("SEL-01") + 0.4, 0.14); suite("pas-bois", "pas-bois-2", a("SEL-01") + 0.15, 0.37, 4, 0.3); S("micro", a("SEL-01") + 1.82, 0.4);
   plage("amb-rue", "SEL-02", "SEL-02", 0.6); S("elan", k.journaux - 0.44, 0.4); S("journaux", k.journaux, 0.62, { duck: 0.1 }); S("feuilles", k.journaux + 0.08, 0.42); S("pas-bois-2", a("SEL-02") + 0.12, 0.2); S("pas-bois", a("SEL-02") + 0.5, 0.18); S("page", k.journaux + 0.36, 0.26);
   plage("amb-presse", "SEL-03", "SEL-04", 0.5, 0.72);
-  S("micro", a("SEL-03") + 0.06, 0.3); S("flash", a("SEL-03") + 0.2, 0.3); S("flash-2", a("SEL-03") + 0.72, 0.28); S("flash", a("SEL-03") + 1.15, 0.28); S("souffle", a("SEL-03") + 0.4, 0.22); S("tissu", a("SEL-03") + 0.95, 0.16);
-  S("maillot", a("SEL-04") + 0.02, 0.56); for (let i = 0; i < 9; i++) S(i % 2 ? "flash-2" : "flash", a("SEL-04") + 0.12 + i * 0.17, 0.4); S("clameur", a("SEL-04") + 0.3, 0.3, { duck: 0.3, duree: 1.5 }); S("confettis-2", a("SEL-04") + 0.3, 0.3); S("applaudit", a("SEL-04") + 0.4, 0.3, { duck: 0.3, duree: 1.4 });
+  S("micro", a("SEL-03") + 0.06, 0.3); flashs(a("SEL-03"), fin(d, "SEL-04")).forEach((t, i) => S(i % 2 ? "flash-2" : "flash", t, t < a("SEL-04") ? 0.3 : 0.44)); S("feuilles", a("SEL-03") + 0.3, 0.2); S("souffle", a("SEL-03") + 0.4, 0.22); S("tissu", a("SEL-03") + 0.95, 0.16);
+  S("maillot", a("SEL-04") + 0.02, 0.56); S("tissu", a("SEL-04") + 0.5, 0.18); S("clameur", a("SEL-04") + 0.3, 0.3, { duck: 0.3, duree: 1.5 }); S("confettis-2", a("SEL-04") + 0.3, 0.3); S("applaudit", a("SEL-04") + 0.4, 0.3, { duck: 0.3, duree: 1.4 });
   plage("amb-salon", "SEL-05", "SEL-05", 0.56);
   k.lettres.forEach((t, i) => { S("enveloppe-2", t - 0.42, 0.3); S("pose-papier", t - 0.08, 0.32); S("enveloppe", t + 0.03, 0.5); S("tissu", t - 0.04, 0.12 + 0.02 * i); }); S("enveloppe-2", k.bleue - 0.3, 0.36); S("pose-papier", k.bleue + 0.12, 0.5); S("tape", k.bleue + 0.3, 0.26); S("brille", k.bleue + 0.2, 0.22);
   // ------------------------------------------------------------------ L'aube : presque rien

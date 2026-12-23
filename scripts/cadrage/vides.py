@@ -1,6 +1,6 @@
 """Plans vides (caméra derrière un mur ou dans un meuble), que controle-cadrage.ts ne voit pas : un croquis au quart, au milieu et à la fin de chaque plan, puis on cherche les images presque unies.
 python3 scripts/cadrage/vides.py <id> [--plans a,b]      |      python3 scripts/cadrage/vides.py --video <mp4>…"""
-import json, subprocess, sys, os, tempfile
+import json, subprocess, sys, os, tempfile, time
 import numpy as np
 from PIL import Image
 SEUIL = 0.72  # part de l'image couverte par une seule teinte
@@ -21,7 +21,11 @@ if "--plans" in sys.argv: P = sys.argv[sys.argv.index("--plans") + 1].split(",")
 T = [(l["plan"], round(l["debut"] + (l["fin"] - l["debut"]) * k, 2)) for l in L for k in (0.06, 0.5, 0.94)]; W, C, N, mal = 192, 8, 96, 0
 for i in range(0, len(T), N):
     lot = T[i:i + N]; f = f"/tmp/vides-{ID}-{i}.jpg"
-    subprocess.run(["npx", "tsx", "scripts/croquis.ts", ID, ",".join(str(t) for _, t in lot), f, str(C), str(W)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for essai in range(6):  # un autre décor en cours d'écriture peut casser le chargement quelques secondes
+        r = subprocess.run(["npx", "tsx", "scripts/croquis.ts", ID, ",".join(str(t) for _, t in lot), f, str(C), str(W)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if r.returncode == 0: break
+        time.sleep(20)
+    else: sys.exit("croquis impossible après six essais")
     im = Image.open(f); w = im.width / min(C, len(lot)); h = im.height / -(-len(lot) // C)
     for k, (p, t) in enumerate(lot):
         x, y = (k % C) * w, (k // C) * h; u, b = uni(im.crop((int(x) + 3, int(y) + 3, int(x + w) - 3, int(y + h) - 3)))

@@ -1,7 +1,7 @@
 """Contrôles réels d'un Short livré : python3 scripts/lots/controler.py <lot> <id> [dossier_planches]
 Mesure le MP4 de output/ (ffprobe, décodage complet, noir, figé, silence, loudness, synchro voix/mixage, coupes face au découpage, physique 3D),
 affiche les résultats en JSON et écrit deux planches (24 images réparties ; 1 image au milieu de chaque plan) à relire à l'œil."""
-import json, math, re, subprocess, sys
+import json, math, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 from flashs import coupes as coupes_prevues, flashs, lire
@@ -11,6 +11,9 @@ from ouverture import mesurer as mesurer_ouverture
 from clignote import mesure as mesurer_clignote
 
 lot, id_ = sys.argv[1], sys.argv[2]
+# Le code figé qui a servi au rendu, s'il est encore là : mêmes plans que le MP4, et un autre monde en travaux ne peut pas fausser les mesures.
+FIGE = f"/tmp/lot{lot}-tranches/{id_}/code"
+if os.path.isfile(f"{FIGE}/.fige"): os.chdir(FIGE)
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
 v = json.load(open(f"scripts/lots/lot{lot}.json"))["videos"][id_]
 F = f"output/{v['dossier']}/{v['fichier']}"
@@ -41,6 +44,7 @@ for t in (3, min_["duree"] / 2, min_["duree"] - 9):
 
 plans = [(g[0], float(g[1]), float(g[2])) for g in re.findall(r"^(\S+)\s+([\d.]+) s\s+([\d.]+) s", run("npx", "tsx", "scripts/histoire.ts", "plans", id_).stdout, re.M)]
 coupes = [float(x) for x in re.findall(r"lavfi\.scd\.time: ([\d.]+)", e)]
+if not plans: sys.exit("CONTRÔLE IMPOSSIBLE : le découpage ne se charge pas (monde en travaux ?), relancer.")
 R["plans"] = len(plans)
 R["coupes_vues"] = f"{sum(any(abs(c - q[1]) < 0.1 for c in coupes) for q in plans[1:])}/{len(plans) - 1}"
 R["images_flash"] = [q[0] for q in flashs(lire(F), coupes_prevues(id_))]  # doit être vide, sinon flashs.py --reparer
@@ -52,6 +56,7 @@ R["plan_le_plus_long"] = max(plans, key=lambda q: q[2])
 g = run("npx", "tsx", "scripts/controle-physique.ts", id_)
 R["physique"] = next((l for l in g.stdout.splitlines() if "grave(s)" in l), "détecteur muet : " + g.stderr[-200:])
 R["physique_ok"] = g.returncode == 0
+if "grave(s)" not in R["physique"]: sys.exit("CONTRÔLE IMPOSSIBLE : le détecteur de physique ne se charge pas (monde en travaux ?), relancer.\n" + g.stderr[-600:])
 
 # Personnages entiers, ouverture, langage (corrections de Gabriel du 23 décembre 2026)
 run("npx", "tsx", "scripts/controle-cadrage.ts", id_)

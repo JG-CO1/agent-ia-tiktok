@@ -74,6 +74,7 @@ function mobile(d: Donnees, T: number, ou0: string): ListeO {
   }
   if (ou === "cuisine") {
     dehors(L, 0); ampoule(L, s === "lit" ? 0 : 1);
+    if (s === "lit") couloir(L);
     if (s === "mot" || s === "lit") motFrigo(L, s === "mot" ? k01(T, e.aimant - 0.14, e.aimant) : 1, T, s === "mot" ? fen(T, e.aimant, e.aimant + 0.05, e.aimant + 0.2, e.aimant + 0.8) : 0.5);
     if (s === "bols") { const y = H_TC + 0.015; bol(L, tr(null, [-1.42, y, TABLE_C[2] + 0.24], [0, 0.6, 0], 1.08), { ebreche: true, plein: "#4A2A18" }); bolEtoile(L, [-0.8, y, TABLE_C[2] + 0.24]); casquettePosee(L, [-2.02, y, TABLE_C[2] - 0.28]); cy(L, [-1.1, y + 0.02, TABLE_C[2] - 0.38], [0.6, 0.04, 0.6], "#F4EFE4", "lisse", undefined, null, undefined, N); for (let i = 0; i < 3; i++) bx(L, [-1.18 + 0.09 * i, y + 0.1 + 0.03 * i, TABLE_C[2] - 0.12 + 0.05 * i], [0.34, 0.09, 0.3], "#D89A4A", "mat", [0, 0.4 * i, 0.12], null, undefined, N); motFrigo(L, 1, T, 0.4); }
   }
@@ -96,13 +97,21 @@ function enseigne(L: ListeO, p: V3, r0: number, a: number, k: number, T: number)
 }
 /** Le carton de papa au bout d'un manche : CHEZ PAPA (des deux côtés). */
 function pancartePapa(L: ListeO, p: V3, e: number): void {
-  const M = tr(null, p, [0, 0, -0.05], e); tube(L, [p[0], 0, p[2]], [p[0], p[1] + 0.3 * e, p[2]], 0.06, "#8A5E36", "bois"); cy(L, [p[0], 0.12, p[2]], [0.44, 0.24, 0.44], "#5A5A62", "tole", undefined, null, undefined, N);
+  const M = tr(null, p, [0, 0, -0.05], e); tube(L, [p[0], 0, p[2] + 0.07], [p[0], p[1] + 0.3 * e, p[2] + 0.07], 0.06, "#8A5E36", "bois"); cy(L, [p[0], 0.12, p[2] + 0.07], [0.44, 0.24, 0.44], "#5A5A62", "tole", undefined, null, undefined, N);
   bx(L, [0, 0, 0], [1.02, 0.66, 0.05], "#B98A54", "papier", undefined, M, undefined, N); for (const r of [0, PI]) pq(L, [0, 0, r ? -0.03 : 0.03], [1.0, 0.64], texEnseigne("papa"), { r: [0, r, 0], M, rug: 0.9 });
 }
 /** Bandeaux lumineux de la rame : au plafond (dans le sens de la marche) et au-dessus de la porte. */
 function bandeaux(L: ListeO, q: "sans" | "surprise", dx: number, eteint: boolean): void {
   const o = { brut: eteint ? 0.15 : 1.15 }, X = dx - 2.05; bx(L, [X, 3.6, 0], [0.12, 0.42, 1.98], "#14161C", "tole", undefined, null, undefined, N); for (const s of [-1, 1]) pq(L, [X + s * 0.066, 3.6, 0], [1.9, 0.37], texEnseigne(q), { r: [0, (s * PI) / 2, 0], ...o });
-  for (const x of [-PORTE, PORTE]) { bx(L, [dx + x, 3.62, 2.03], [1.9, 0.42, 0.1], "#14161C", "tole", undefined, null, undefined, N); pq(L, [dx + x, 3.62, 1.975], [1.82, 0.36], texEnseigne(q), { r: [0, PI, 0], ...o }); }
+  for (const x of [-PORTE, PORTE]) { bx(L, [dx + x, 3.44, 2.0], [1.9, 0.42, 0.1], "#14161C", "tole", undefined, null, undefined, N); pq(L, [dx + x, 3.44, 1.945], [1.82, 0.36], texEnseigne(q), { r: [0, PI, 0], ...o }); }
+}
+/** Derrière papa, la nuit : le mur du couloir et la porte de la chambre de Jade, étoile et guirlande (elle dort). */
+function couloir(L: ListeO): void {
+  const z = 3.75; for (const x of [-1.6, 1.6]) bx(L, [x, 2, z], [3.2, 4, 0.2], "#D8B48A", "platre", undefined, null, undefined, "mur"); for (const x of [-1.6, 1.6]) bx(L, [x, 0.14, z - 0.12], [3.2, 0.28, 0.06], "#F4EFE4", "bois", undefined, null, undefined, N);
+  bx(L, [0.35, 1.62, z - 0.12], [1.5, 3.24, 0.08], "#F4EFE4", "bois", undefined, null, undefined, N); bx(L, [0.35, 1.56, z - 0.17], [1.28, 3.0, 0.08], "#1C8E8C", "bois", undefined, null, undefined, N); for (const y of [0.85, 2.3]) bx(L, [0.35, y, z - 0.22], [0.92, 1.0, 0.03], "#187C7A", "bois", undefined, null, undefined, N); sp(L, [0.84, 1.5, z - 0.25], [0.14, 0.14, 0.14], "#D8A23A", "metal");
+  for (let i = 0; i < 5; i++) { const w = (i / 5) * 2 * PI; bx(L, [0.35 + Math.sin(w) * 0.12, 2.35 + Math.cos(w) * 0.12, z - 0.26], [0.12, 0.2, 0.05], "#FFC21A", "lisse", [0, 0, -w], null, undefined, N); }
+  for (let i = 0; i < 7; i++) sp(L, [-0.55 + 0.42 * i, 3.52 - 0.1 * Math.sin((i / 6) * PI), z - 0.16], [0.11, 0.11, 0.11], "#FFD98A", "lum", undefined, null, 1.1);
+  bx(L, [2.25, 2.2, z - 0.13], [0.8, 0.62, 0.06], "#8A5E36", "bois", undefined, null, undefined, N); bx(L, [2.25, 2.2, z - 0.17], [0.66, 0.48, 0.03], "#F4E4C0", "papier", undefined, null, undefined, N); for (const [x, c, h] of [[2.12, "#FFC21A", 0.22], [2.36, "#FF7A1E", 0.32]] as Array<[number, string, number]>) { bx(L, [x, 2.0 + h / 2, z - 0.2], [0.15, h, 0.02], c, "mat", undefined, null, undefined, N); sp(L, [x, 2.05 + h, z - 0.2], [0.13, 0.13, 0.04], "#E8B890", "mat"); }
 }
 /** Le gilet et le casque pendus : il est rentré. */
 function giletPatere(L: ListeO): void { bx(L, [-0.45, 2.0, -2.46], [0.7, 0.86, 0.16], "#FF7A1E", "tissu", undefined, null, undefined, N); bx(L, [-0.45, 1.86, -2.37], [0.71, 0.12, 0.03], "#F2EDBE", "lisse", undefined, null, undefined, N); for (const x of [-0.2, 0.2]) bx(L, [-0.45 + x, 2.0, -2.37], [0.1, 0.86, 0.03], "#F2EDBE", "lisse", undefined, null, undefined, N); cy(L, [0.0, 2.44, -2.42], [0.52, 0.22, 0.52], "#F4B62A", "lisse", [1.1, 0, 0], null, undefined, N); }
@@ -132,7 +141,7 @@ function lumiere(d: Donnees, T: number, ou0: string): Eclairage {
     if (out) Lp.push({ p: [0.9, 2.7, 3.3], c: noir ? "#BCD0FF" : "#FFE2BC", i: (noir ? 2.4 : 3.4) + 2.6 * ec * (gare(d, T) === null ? 1 : 0), dd: 5 });
     if (t0) Lp.push(...deLampe(add(t0.c, [g, 0, 0]), s === "matins" ? 1.15 : s === "vitre" ? 0.5 : 1));
     if (s === "wagon") { Lp.length = 0; Lp.push(plaf(0, 10), { p: [0.6, 2.9, 3.4], c: "#FFCB84", i: 5.5, dd: 7 }, { p: [-2.6, 2.6, 3.4], c: "#FFCB84", i: 4, dd: 6 }, { p: [3.4, 2.6, 3.4], c: "#FFCB84", i: 4, dd: 6 }, ...deLampe(add(TAB.pres, [g, 0, 0]))); }
-    if (noir) return { ...RAME, hemi: ["#C8D4F4", "#5E6478", s === "front" ? 0.46 : 0.5], soleil: { ...RAME.soleil, c: "#D8E2FF", i: 0.6 }, lampes: [plaf(0, 5), plaf(-5, 5), plaf(5, 5), Lp[3], { p: [-1.6, 2.2, 3.2], c: "#8AA4F0", i: 2.0, dd: 5 }], appoint: ["#D0DCFF", 0.08] };
+    if (noir) return { ...RAME, hemi: ["#C8D4F4", "#5E6478", s === "front" ? 0.54 : 0.62], soleil: { ...RAME.soleil, c: "#D8E2FF", i: 0.6 }, lampes: [plaf(0, 6.5), plaf(-5, 5), plaf(5, 5), Lp[3], { p: [-1.6, 2.2, 3.2], c: "#8AA4F0", i: 2.0, dd: 5 }], appoint: ["#D0DCFF", 0.08] };
     if (s === "arret" || s === "voix") { const lv = s === "voix" ? k01(T, e.reconnait, e.reconnait + 0.4) : 0; return { ...RAME, hemi: ["#D8DCF4", "#5E6478", 0.42], soleil: { ...RAME.soleil, i: 0.9, ombre: 0.8 }, appoint: ["#D8E0FF", 0.07], lampes: [plaf(0, 6), plaf(3.6, 6), { p: [3.6, 2.4, 4.4], c: "#8AA4E8", i: 3.5, dd: 6 }, { p: [4.4, 2.6, 3.3], c: lv > 0.5 ? "#FFD49A" : "#E0E4FF", i: 2.4 + 1.6 * lv, dd: 4 }, { p: [7.5, 3.0, 5.4], c: "#6A84C8", i: 6, dd: 9 }] }; }
     if (s === "noire" || s === "lampe" || s === "pere") return { ...RAME, hemi: ["#E8E4F0", "#6A6878", s === "noire" ? 0.42 : 0.34], soleil: { ...RAME.soleil, i: 0.45 }, lampes: [plaf(0, s === "noire" ? 5 : 3), ...Lp.slice(3), ...(s === "noire" ? [{ p: [-0.3, 2.3, 1.95] as V3, c: "#FFE2C0", i: 1.6, dd: 3 }] : [])], appoint: ["#E8E0F0", 0.06] };
     if (s === "mercredi") return { ...RAME, hemi: ["#F0E8E4", "#7A7480", 0.6 + 0.1 * Math.sin(T * 40) * k01(T, e.secoue, e.secoue + 0.2) * (T < e.stop ? 1 : 0)], lampes: [plaf(0, 7), plaf(-5, 7), plaf(5, 7), { p: [0.9, 2.5, -0.9], c: "#FFE2C4", i: 2.4, dd: 5 }] };

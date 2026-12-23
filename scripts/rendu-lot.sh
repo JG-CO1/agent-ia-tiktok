@@ -16,11 +16,19 @@ TMP=${TMP_RENDU:-/tmp/lot$LOT-tranches}
 
 rendre() { # rendre <id> <nombre_d_images>
   local id=$1 n=$2 d=$TMP/$1; mkdir -p "$d/vseul"
-  bash scripts/figer-code.sh "$d/code" # toutes les tranches partent du même code, même si d'autres mondes sont en travaux (pour repartir du code neuf : effacer "$d")
   # Un seul rendu complet à la fois (verrou tenu du début à la fin) ; ses tranches avancent par quatre.
   exec 9>/tmp/rendu.lock; flock 9
   export RENDER_PAQUET="$d/paquet" RENDER_CONCURRENCY=1 NODE_USE_ENV_PROXY=1
-  [ -s "$RENDER_PAQUET/index.html" ] || { rm -rf "$RENDER_PAQUET"; (cd "$d/code" && RENDER_PAQUET_SEUL=1 npx tsx scripts/histoire.ts rendu "$id"); }
+  # toutes les tranches partent du même code figé, même si d'autres mondes sont en travaux (pour repartir du code neuf : effacer "$d").
+  # Si la copie tombe pendant qu'un autre monde s'écrit, le paquet échoue : on recopie et on recommence.
+  for essai in 1 2 3 4 5 6; do
+    bash scripts/figer-code.sh "$d/code"
+    [ -s "$RENDER_PAQUET/index.html" ] && break
+    rm -rf "$RENDER_PAQUET"
+    if (cd "$d/code" && RENDER_PAQUET_SEUL=1 npx tsx scripts/histoire.ts rendu "$id") && [ -s "$RENDER_PAQUET/index.html" ]; then break; fi
+    [ "$essai" -lt 6 ] || { echo "ÉCHEC : paquet de $id impossible"; exit 1; }
+    rm -rf "$RENDER_PAQUET" "$d/code"; sleep 30
+  done
   # une tranche = « début fin fichier » ; la piste son est une tranche comme une autre (fin = son). Une tranche qui échoue (page fermée, délai) est refaite, trois passes au plus.
   for passe in 1 2 3; do { [ -s "$d/audio.m4a" ] || echo "0 son $d/audio.m4a"
     for ((a = 0; a < n; a += 300)); do f=$(printf "%s/t-%05d.mp4" "$d" "$a"); [ -s "$f" ] || echo "$a $((a + 300 < n ? a + 299 : n - 1)) $f"; done

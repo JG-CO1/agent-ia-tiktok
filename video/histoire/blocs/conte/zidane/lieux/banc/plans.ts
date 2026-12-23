@@ -5,6 +5,8 @@ import type { EtatA } from "../../../atelier/Scene";
 import { N } from "../../../atelier/temps";
 import type { CtxGen } from "../../../../types";
 import { point } from "../../commun";
+import { recadrer } from "../../../../cadrage";
+import { CADRES } from "./cadres";
 import { COUPE, K, type Seg } from "./coupe";
 import { SPOT, balleVers, jeu, louche } from "./jeu";
 import { B, borne, courbe, dist, fen, k01, lisse, m3, mel, secoue, type Cam, type V3 } from "./outils";
@@ -25,7 +27,7 @@ const pl = (id: Seg, titre: string, f: (c: CtxGen, p: number, T: number) => R): 
 const D = (c: CtxGen) => N(c), tete = (c: CtxGen, id = "zz"): V3 => { const j = jeu(D(c), c.T), a = j.A.find((x) => x.id === id) ?? j.A[0]; return a ? point(a, "tete") : [0, 2, 0]; };
 const net = (cam: Cam, s: V3, o: C): C => ({ ...o, focus: dist(cam.pos as V3, s) });
 
-export const PLANS: PlanLong[] = [
+const ECRITS: PlanLong[] = [
   // ------------------------------------------------------------------ Les adieux
   pl("ADI-01", "Dernière saison : il entre, tout le stade est en blanc", (c, p) => { const t = tete(c), cam = vise([t[0] + mel(-1.9, -0.5, p), t[1] + mel(-1.35, -0.5, p), t[2] + mel(5.8, 4.5, p)], [t[0], t[1] - 0.05, t[2]], mel(40, 36, p), 0.57, 0.38); return { cam, cine: net(cam, t, MOYEN) }; }),
   pl("ADI-02", "La main sur le cœur", (c, p) => { const t = tete(c), cam = vise([t[0] + mel(-0.9, -0.5, p), 2.3, t[2] + mel(3.7, 3.2, p)], [t[0], t[1] - 0.12, t[2]], 34, 0.54, 0.42); return { cam, cine: net(cam, t, GROS) }; }),
@@ -88,3 +90,5 @@ export const PLANS: PlanLong[] = [
     const q = borne((T - k.q3) / (k.fin - k.q3)), e = lisse(q), cam = vise(m3(B(0.0, 2.3, -3.1), B(0.0, 3.25, -5.3), e), B(0.0, mel(1.7, 4.3, e), 12), mel(38, 52, e), 0.5, 0.5); return { cam, cine: { ...MOYEN, ouverture: 0.0002, focus: mel(3.2, 9, k01(q, 0, 0.4)) } };
   }),
 ];
+
+export const PLANS = recadrer(ECRITS, CADRES) as PlanLong[];
