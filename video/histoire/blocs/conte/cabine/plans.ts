@@ -106,7 +106,7 @@ export const PLANS_CABINE: PlanGen[] = [
   P("tabouret", "Un bout de tabouret", 10, 15, (c) => v([mel(0.35, 0.1, lisse(c.p)), mel(1.6, 1.85, c.p), mel(3.9, 3.55, lisse(c.p))], [0, mel(1.7, 1.84, c.p), 0.25], 47, DORE, { sy: 0.41, flou: 0.0035 })),
   // 28 — dehors : papa. Et maman.
   P("dehors", "Dehors, papa. Et maman.", 11, 0, (c) => {
-    const e = E(D(c)), k = lisse((c.T - e.papa + 0.6) / 0.95), a = lisse((c.T - e.papa + 0.4) / 0.5), b = lisse((c.T - e.maman + 0.3) / 0.5), [Pa, Ma] = PARENTS;
+    const e = E(D(c)), k = lisse((c.T - e.papa + 0.6) / 0.95), a = lisse((c.T - e.papa + 0.4) / 0.5), b = lisse((c.T - e.maman + 0.4) / 0.44), [Pa, Ma] = PARENTS;
     const s = mel3(mel3([-5.6, 1.95, 0], [Pa[0] + 0.3, 2.42, Pa[2]], a), [Ma[0] + 0.3, 2.28, Ma[2]], b);
     return v([mel(0.9, -2.5, k), mel(1.85, 2.2, k), mel(0, -0.35 + 0.7 * b, k)], s, mel(60, 46, a), GARE, { sy: 0.4, flou: 0.003 });
   }),

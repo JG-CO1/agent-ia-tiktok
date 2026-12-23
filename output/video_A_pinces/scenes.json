@@ -1,0 +1,457 @@
+{
+ "titre": "Mon petit frère est coincé dans une machine à pinces… et il veut PAS sortir",
+ "duree_s": 73.88,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 207,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Dedans",
+   "debut_s": 0,
+   "fin_s": 3.8,
+   "texte": "Mon p'tit frère est dans la machine à pinces. Dedans. Avec les peluches.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Mon p'tit frère est dans la machine à pinces. Dedans. Avec les peluches.",
+     "debut_s": 0.1,
+     "fin_s": 3.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "dedans",
+     "debut_s": 0,
+     "duree_s": 1.84,
+     "image": "Malo dans la machine à pinces"
+    },
+    {
+     "id": "colle",
+     "debut_s": 1.84,
+     "duree_s": 1.9,
+     "image": "Lenny appelle à l'aide"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Le téléphone",
+   "debut_s": 3.8,
+   "fin_s": 9.16,
+   "texte": "On était à la fête foraine, hier soir. J'devais l'surveiller. Franchement… j'étais sur mon téléphone.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "On était à la fête foraine, hier soir. J'devais l'surveiller. Franchement… j'étais sur mon téléphone.",
+     "debut_s": 3.8,
+     "fin_s": 9.15
+    }
+   ],
+   "plans": [
+    {
+     "id": "foire",
+     "debut_s": 3.74,
+     "duree_s": 2.81,
+     "image": "L'arrivée à la fête foraine"
+    },
+    {
+     "id": "telephone",
+     "debut_s": 6.55,
+     "duree_s": 2.55,
+     "image": "Le nez dans le téléphone"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Chut",
+   "debut_s": 9.16,
+   "fin_s": 15.82,
+   "texte": "J'me retourne, et il est derrière la vitre. Il pleure pas. Il tape pas. Il m'fait juste : Chut.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "J'me retourne, et il est derrière la vitre. Il pleure pas. Il tape pas. Il m'fait juste :",
+     "debut_s": 9.16,
+     "fin_s": 14.51
+    },
+    {
+     "qui": "malo",
+     "texte": "Chut.",
+     "debut_s": 14.47,
+     "fin_s": 15.65
+    }
+   ],
+   "plans": [
+    {
+     "id": "vitre",
+     "debut_s": 9.1,
+     "duree_s": 2.38,
+     "image": "Il est derrière la vitre"
+    },
+    {
+     "id": "pleurePas",
+     "debut_s": 11.48,
+     "duree_s": 1.87,
+     "image": "Lenny tape à la vitre"
+    },
+    {
+     "id": "chut",
+     "debut_s": 13.35,
+     "duree_s": 2.41,
+     "image": "« Chut. »"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Il cherche",
+   "debut_s": 15.82,
+   "fin_s": 19.56,
+   "texte": "Et il s'remet à creuser. Genre… il cherche un truc.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Et il s'remet à creuser. Genre… il cherche un truc.",
+     "debut_s": 15.82,
+     "fin_s": 19.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "creuse",
+     "debut_s": 15.76,
+     "duree_s": 1.59,
+     "image": "Il recommence à creuser"
+    },
+    {
+     "id": "cherche",
+     "debut_s": 17.34,
+     "duree_s": 2.16,
+     "image": "Il cherche un truc"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Trois soirs",
+   "debut_s": 19.56,
+   "fin_s": 24.32,
+   "texte": "Ça fait trois soirs qu'il vient, ton frère. Il joue toujours pour le même. Il l'a jamais eu.",
+   "repliques": [
+    {
+     "qui": "forain",
+     "texte": "Ça fait trois soirs qu'il vient, ton frère. Il joue toujours pour le même. Il l'a jamais eu.",
+     "debut_s": 19.56,
+     "fin_s": 24.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "forain",
+     "debut_s": 19.5,
+     "duree_s": 2.05,
+     "image": "Le vieux forain arrive"
+    },
+    {
+     "id": "meme",
+     "debut_s": 21.56,
+     "duree_s": 2.7,
+     "image": "Toujours le même"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La tirelire",
+   "debut_s": 24.32,
+   "fin_s": 28.04,
+   "texte": "Quarante-deux pièces. Toute sa tirelire. Et moi, j'avais rien vu.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Quarante-deux pièces. Toute sa tirelire. Et moi, j'avais rien vu.",
+     "debut_s": 24.32,
+     "fin_s": 27.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "tirelire",
+     "debut_s": 24.26,
+     "duree_s": 2.16,
+     "image": "Quarante-deux pièces"
+    },
+    {
+     "id": "rienVu",
+     "debut_s": 26.42,
+     "duree_s": 1.56,
+     "image": "Lenny n'a rien vu"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La dernière pièce",
+   "debut_s": 28.04,
+   "fin_s": 33.25,
+   "texte": "Moi, il m'restait une pièce. Une seule. Alors j'ai joué. Pour attraper mon frère.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Moi, il m'restait une pièce. Une seule. Alors j'ai joué. Pour attraper mon frère.",
+     "debut_s": 28.04,
+     "fin_s": 33.04
+    }
+   ],
+   "plans": [
+    {
+     "id": "piece",
+     "debut_s": 27.98,
+     "duree_s": 2.81,
+     "image": "Une seule pièce"
+    },
+    {
+     "id": "joue",
+     "debut_s": 30.79,
+     "duree_s": 2.4,
+     "image": "Alors j'ai joué"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "La pince",
+   "debut_s": 33.25,
+   "fin_s": 38.61,
+   "texte": "La pince descend… Elle le chope par la capuche… Elle monte… Allez, allez, allez…",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "La pince descend… Elle le chope par la capuche… Elle monte… Allez, allez, allez…",
+     "debut_s": 33.25,
+     "fin_s": 38.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "descend",
+     "debut_s": 33.19,
+     "duree_s": 1.41,
+     "image": "La pince descend"
+    },
+    {
+     "id": "chope",
+     "debut_s": 34.59,
+     "duree_s": 2.38,
+     "image": "Chopé par la capuche"
+    },
+    {
+     "id": "allez",
+     "debut_s": 36.97,
+     "duree_s": 1.58,
+     "image": "Allez, allez, allez…"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "L'avalanche",
+   "debut_s": 38.61,
+   "fin_s": 41.11,
+   "texte": "Et là, tout a pété.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Et là, tout a pété.",
+     "debut_s": 38.61,
+     "fin_s": 40.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "boum",
+     "debut_s": 38.55,
+     "duree_s": 2.5,
+     "image": "Et là, tout a pété"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Gaston",
+   "debut_s": 41.11,
+   "fin_s": 49.13,
+   "texte": "Y'avait des peluches partout. Et au milieu, y'avait lui, avec un vieil éléphant tout gris. Une seule oreille. Frère… c'était Gaston.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Y'avait des peluches partout. Et au milieu, y'avait lui, avec un vieil éléphant tout gris. Une seule oreille. Frère… c'était Gaston.",
+     "debut_s": 41.11,
+     "fin_s": 48.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "partout",
+     "debut_s": 41.05,
+     "duree_s": 1.62,
+     "image": "Des peluches partout"
+    },
+    {
+     "id": "lui",
+     "debut_s": 42.67,
+     "duree_s": 3.24,
+     "image": "Au milieu, lui"
+    },
+    {
+     "id": "oreille",
+     "debut_s": 45.92,
+     "duree_s": 0.97,
+     "image": "Une seule oreille"
+    },
+    {
+     "id": "gaston",
+     "debut_s": 46.89,
+     "duree_s": 2.18,
+     "image": "C'était Gaston"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Deux euros",
+   "debut_s": 49.13,
+   "fin_s": 54.8,
+   "texte": "Gaston, c'était mon doudou. J'l'avais vendu à la brocante, cet été. Deux euros. J'voulais faire le grand.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Gaston, c'était mon doudou. J'l'avais vendu à la brocante, cet été. Deux euros. J'voulais faire le grand.",
+     "debut_s": 49.13,
+     "fin_s": 54.7
+    }
+   ],
+   "plans": [
+    {
+     "id": "vendu",
+     "debut_s": 49.07,
+     "duree_s": 3.6,
+     "image": "Je l'avais vendu"
+    },
+    {
+     "id": "deuxEuros",
+     "debut_s": 52.67,
+     "duree_s": 2.06,
+     "image": "Deux euros"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Tu dors plus",
+   "debut_s": 54.8,
+   "fin_s": 62.36,
+   "texte": "J'lui dis : mais pourquoi t'as fait ça ? Parce que tu dors plus. J't'entends, la nuit. Avec Gaston, tu dormais.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "J'lui dis : mais pourquoi t'as fait ça ?",
+     "debut_s": 54.8,
+     "fin_s": 56.91
+    },
+    {
+     "qui": "malo",
+     "texte": "Parce que tu dors plus. J't'entends, la nuit. Avec Gaston, tu dormais.",
+     "debut_s": 57.17,
+     "fin_s": 61.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "pourquoi",
+     "debut_s": 54.74,
+     "duree_s": 3.74,
+     "image": "Pourquoi t'as rien dit ?"
+    },
+    {
+     "id": "nuit",
+     "debut_s": 58.48,
+     "duree_s": 1.51,
+     "image": "J't'entends, la nuit"
+    },
+    {
+     "id": "dormais",
+     "debut_s": 59.99,
+     "duree_s": 2.31,
+     "image": "Avec Gaston, tu dormais"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Au milieu",
+   "debut_s": 62.36,
+   "fin_s": 70.49,
+   "texte": "J'ai rien dit. J'l'ai serré trop fort. Et le soir, j'ai éteint mon téléphone. On a mis Gaston au milieu. Et j'ai dormi. Comme un bébé.",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "J'ai rien dit. J'l'ai serré trop fort. Et le soir, j'ai éteint mon téléphone. On a mis Gaston au milieu. Et j'ai dormi. Comme un bébé.",
+     "debut_s": 62.36,
+     "fin_s": 70.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "calin",
+     "debut_s": 62.3,
+     "duree_s": 2.31,
+     "image": "Le câlin"
+    },
+    {
+     "id": "eteint",
+     "debut_s": 64.6,
+     "duree_s": 2.09,
+     "image": "J'ai éteint mon téléphone"
+    },
+    {
+     "id": "milieu",
+     "debut_s": 66.69,
+     "duree_s": 3.74,
+     "image": "Gaston au milieu"
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "La question",
+   "debut_s": 70.49,
+   "fin_s": 72.87,
+   "texte": "Et toi, il s'appelait comment, ton doudou ?",
+   "repliques": [
+    {
+     "qui": "lenny",
+     "texte": "Et toi, il s'appelait comment, ton doudou ?",
+     "debut_s": 70.49,
+     "fin_s": 72.6
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 70.43,
+     "duree_s": 3.43,
+     "image": "La question"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, il s'appelait comment, ton doudou ?"
+}

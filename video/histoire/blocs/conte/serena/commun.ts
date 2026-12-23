@@ -131,10 +131,13 @@ export function revers(T: number, t0: number, force = 1): Geste {
   const r = suite(T - t0, [[-0.8, g, 0], [-0.42, P({ y: -0.2, torse: 0.12, bd: [-0.75, -0.95, -0.55], bg: [-0.1, 0.35, -1.1], jg: [-0.4, 0.25, 0.85], jd: [-0.45, 0.2, 0.75] }), 0.9 * (0.6 + 0.4 * force)], [0, P({ y: -0.1, torse: 0.12, bd: [-1.2, -0.45, -0.2], bg: [-1.1, -0.15, -0.55], jg: [0.15, 0.2, 0.45], jd: [-0.45, 0.2, 0.5] }), -0.02], [0.26, P({ y: -0.04, torse: 0.04, bd: [-2.1, 0.35, -0.95], bg: [-1.9, -0.6, -1.1], jg: [0.4, 0.15, 0.6], jd: [-0.3, 0.2, 0.35], pg: 0.7 }), -0.6 * (0.7 + 0.3 * force)], [0.8, g, 0]]);
   const k = borne(1 - Math.abs(T - t0) / 0.7), sq = squelette([0, 0, 0], 0, r.pose), po = poignet(T - t0, 1), m = pt(tr(mainDe(sq, "d"), [0, 0, 0.04], [po[0], 0, po[1]]), [0, -0.26, 0]); return { pose: { ...r.pose, bg: k > 0.02 ? mixP(r.pose, { ...r.pose, bg: brasVers(sq, "g", m).m }, borne(k * 1.8)).bg : r.pose.bg }, dry: r.dry, y: 0, po };
 }
+const SEMELLE = (() => { const q = squelette([0, 0, 0], 0, { ...debout(0), y: 0 }); return pt(q.piedG, [0, 0, 0])[1]; })();
+/** Pieds posés : remonte juste ce qu'il faut le bassin quand la flexion ferait passer un pied (pointe comprise) sous le sol. */
+function auSol(g: Geste): Pose { const q = squelette([0, 0, 0], 0, g.pose), bas = Math.min(...[q.piedG, q.piedD].flatMap((M) => [pt(M, [0, 0, 0])[1], pt(M, [0, 0, 0.3])[1]])) - SEMELLE; return bas < 0 ? { ...g.pose, y: (g.pose.y ?? 0) - bas } : g.pose; }
 /** Une joueuse : corps, raquette, perles ou non. `geste` = résultat de `service`/`coupDroit`/`revers` (sinon `pose`). Centre du tamis : `tamis(joueuse)`. */
 export function joueuse(id: string, p: V3, ry: number, st: Style, o: Partial<ActeurM> & { ech?: number; face?: Face; geste?: Geste; pose?: Pose; T?: number; raq?: string | false; eRaq?: number; perles?: boolean; rx?: number } = {}): Joueuse {
   const { ech = 1, face = F("normal", "plat", "ferme"), geste, pose, T = 0, raq = "#26282E", eRaq = 1, perles: pe, plus, ...r } = o, po = geste?.po ?? REPOS;
-  return { ...acteur(id, [p[0], p[1] + (geste?.y ?? 0) * ech, p[2]], ry + (geste?.dry ?? 0), ech, geste?.pose ?? pose ?? EN_GARDE(T), st, face, { ...r, plus: (L, sq, t) => { if (raq) raquette(L, mainDe(sq as Sq, "d"), raq, eRaq, po); if (pe) perles(L, sq as Sq, t, "#FFFFFF", 0.6); plus?.(L, sq, t); } }), po, eRaq };
+  return { ...acteur(id, [p[0], p[1] + (geste?.y ?? 0) * ech, p[2]], ry + (geste?.dry ?? 0), ech, geste ? auSol(geste) : pose ?? EN_GARDE(T), st, face, { ...r, plus: (L, sq, t) => { if (raq) raquette(L, mainDe(sq as Sq, "d"), raq, eRaq, po); if (pe) perles(L, sq as Sq, t, "#FFFFFF", 0.6); plus?.(L, sq, t); } }), po, eRaq };
 }
 /** Course d'une joueuse d'un point à l'autre, raquette en main : `x` = distance déjà parcourue (cale le pied sur le sol). */
 export const cours = (x: number, v = 5): Pose => ({ ...course(0, v, x) });

@@ -75,3 +75,12 @@ export const texLune = (): THREE.CanvasTexture => texture("cas-lune", 512, 512, 
   for (let i = 0; i < 16; i++) { c.fillStyle = `rgba(150,150,170,${0.12 + 0.14 * al(i)})`; c.beginPath(); c.ellipse(110 + al(i * 3) * 290, 110 + al(i * 5) * 290, 14 + 46 * al(i * 7), 12 + 36 * al(i * 9), al(i) * 3, 0, 7); c.fill(); }
   c.restore();
 });
+/** Photo de montagnes (village de pierre, oliviers), tirage couleur passé. */
+export const texMontagne = (): THREE.CanvasTexture => texture("cas-mont", 768, 512, (c) => {
+  const G = c.createLinearGradient(0, 0, 0, 512); G.addColorStop(0, "#9CC4DC"); G.addColorStop(0.55, "#F2E2C0"); c.fillStyle = G; c.fillRect(0, 0, 768, 512);
+  const crete = (y: number, a: number, k: string, g: number) => { c.fillStyle = k; c.beginPath(); c.moveTo(0, 512); for (let x = 0; x <= 768; x += 32) c.lineTo(x, y - a * (0.5 + 0.5 * Math.sin(x * 0.011 + g)) - a * 0.4 * al(x + g)); c.lineTo(768, 512); c.fill(); };
+  crete(270, 170, "#8FA2B8", 1); crete(330, 120, "#7E9A86", 3); crete(400, 80, "#6E8A4E", 5); crete(470, 40, "#8E7A46", 7);
+  for (let i = 0; i < 15; i++) { const x = 250 + 270 * al(i * 3), y = 330 + 70 * al(i * 5); c.fillStyle = ["#E8D8B8", "#D8C09A", "#F2E6CC"][i % 3]; c.fillRect(x, y, 40, 30); c.fillStyle = "#B8603A"; c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x + 20, y - 18); c.lineTo(x + 46, y); c.fill(); c.fillStyle = "#4A3A2E"; c.fillRect(x + 15, y + 12, 9, 18); }
+  for (let i = 0; i < 26; i++) { c.fillStyle = i % 2 ? "#4E6E3A" : "#6A8A4A"; c.beginPath(); c.arc(al(i * 7) * 768, 440 + 50 * al(i * 9), 12 + 12 * al(i), 0, 7); c.fill(); }
+  user(c, 768, 512, 5, 0.6);
+});
