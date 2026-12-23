@@ -150,7 +150,7 @@ function reunion(c: Ctx): ActeurM[] {
   }
   if (p === "s8p4") {
     // elle s'assoit… et se fige à dix centimètres du coussin
-    const k = k01(T, e.assied, e.fige - 0.1), g = T > e.fige ? 1 : 0, sorti = k01(T, e.saute, e.saute + 0.2), P = m3(loc(CANAPE2, RC2, [0.05, 0, 0.92]), CNOUR, k), a = assisSur(T, HS * EC2 + 0.17 + 0.07 * sorti, EN, 1), r = fris(T, g * 0.8);
+    const k = k01(T, e.assied, e.fige - 0.1), g = T > e.fige ? 1 : 0, sorti = k01(T, e.saute, e.saute + 0.2), P = m3(loc(CANAPE2, RC2, [-0.08, 0, 0.92]), loc(CANAPE2, RC2, [-0.08, 0, 0.42]), k), a = assisSur(T, HS * EC2 + 0.17 + 0.07 * sorti, EN, 1), r = fris(T, g * 0.8);
     // les pieds restent au sol, le bassin recule au-dessus du coussin… et n'y arrive jamais
     const q0 = mixP(plante(P, RC2, EN, b), { ...a, torse: 0.3, bg: [-0.75, 0.02 + 0.06 * g, -1.0], bd: [-0.75, 0.02 + 0.06 * g, -1.0] }, k), q: Pose = { ...q0, roulis: r, tete: [mel(0, 0.62, g), mel(0.05, -0.32, g), 0] };
     return [nour(c, P, RC2, q, g ? F("grand", "haut", sorti > 0.5 ? "force" : "pince", [0.7, -0.3], ["sueur"]) : F("normal", "inquiet", "pince", [0.3, 0.2]), { posture: "assis", fixe: true, etat: { enLair: true, glisse: true, touche: ["canape"] } })];

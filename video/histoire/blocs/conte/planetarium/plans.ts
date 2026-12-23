@@ -33,12 +33,12 @@ const tremble = (T: number, a: number): V3 => secousse(T, a);
 export const PLANS_PLANETARIUM: PlanGen[] = [
   P("devisse", "Mamie dévisse une étoile énorme, le vide dessous", 0, 0, (c) => { const k = vif(c.t / 0.95); return v(plus(au(PM, mel(-22, -12, k), mel(4.5, 5.7, k), mel(2.5, 3.3, k)), tremble(c.T, 0.012)), H1(PM, mel(2.15, 1.75, k)), mel(58, 76, k), JOUR, { sx: mel(0.5, 0.5, k), sy: mel(0.42, 0.44, k), flou: 0.0014, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18) }); }),
   P("pop", "L'étoile sort du ciel", 0, 4, (c) => v(au(PM, mel(-66, -58, lisse(c.p)), mel(4.9, 4.5, vif(c.p)), -0.6), H1(PM, 1.9), 62, JOUR, { sy: 0.44, flou: 0.002 })),
-  P("recule", "La caméra recule : un planétarium", 1, 0, (c) => { const g = grimpe(6.6 + 1.5 * c.t, c.T).p, k = lisse((c.t + 0.1) / 1.5); return v(mel3(au(g, -30, 5.8, 2.5), [-1.7, 9.7, 11.4], k), mel3(H1(g, 1.3), [1.5, 6.0, -5.5], k), mel(54, 76, k), JOUR, { sy: mel(0.42, 0.46, k), flou: mel(0.003, 0.0008, k) }); }),
+  P("recule", "La caméra recule : un planétarium", 1, 0, (c) => { const g = grimpe(6.6 + 1.5 * c.t, c.T).p, k = lisse((c.t + 0.1) / 1.5); return v(mel3(au(g, 62, 5.0, 1.5), [-1.7, 9.7, 11.4], k), mel3(H1(g, 1.3), [1.5, 6.0, -5.5], k), mel(54, 76, k), JOUR, { sy: mel(0.42, 0.46, k), flou: mel(0.003, 0.0008, k) }); }),
   P("tourne", "Elle visse la neuve, et hop", 1, 4, (c) => v(au(PM, mel(-46, -36, lisse(c.p)), mel(5.6, 5.3, lisse(c.p)), 0.9), H1(PM, 1.95), 60, JOUR, { sy: 0.44, flou: 0.002 })),
-  P("trois", "Son métier, trois mille ampoules", 1, 8, (c) => { const e = E(D(c)), k = lisse((c.T - e.onde + 0.75) / 0.85); return v(mel3([0.95, 1.9, 1.9], [0.7, 1.15, 3.9], k), mel3([1.02, 1.35, -5.0], [0.9, 5.9, -8.6], k), mel(61, 82, k), JOUR, { sy: mel(0.5, 0.45, k), flou: mel(0.003, 0.0006, k) }); }),
+  P("trois", "Son métier, trois mille ampoules", 1, 8, (c) => { const e = E(D(c)), k = lisse((c.T - e.onde + 0.75) / 0.85); return v(mel3([1.1, 1.9, 3.3], [0.9, 1.15, 4.2], k), mel3([1.62, 1.3, -4.6], [1.5, 5.9, -8.6], k), mel(64, 82, k), JOUR, { sy: mel(0.5, 0.45, k), flou: mel(0.003, 0.0006, k) }); }),
   P("grille", "Une étoile grille, elle monte", 1, 19, (c) => {
     const e = E(D(c)); if (c.T < e.clip - 0.12) return v(plus([4.15, 11.0, -12.7], tremble(c.T, 0.02 * (1 - luxGrille(D(c), c.T)))), mel3(GRILLE, [4.6, 2.2, -6.6], 0.6), 62, JOUR, { sy: 0.42, flou: 0.0024, focus: 8 });
-    const k = lisse((c.T - e.clip) / 1.1); return v([mel(-1.4, -1.9, k), mel(3.1, 3.5, k), mel(-4.4, -4.1, k)], [3.75, mel(1.9, 2.3, k), -6.1], 63, JOUR, { sy: 0.45 });
+    const k = lisse((c.T - e.clip) / 1.1); return v([mel(-1.7, -2.1, k), mel(2.9, 3.2, k), mel(-7.9, -7.8, k)], [3.4, mel(1.9, 2.35, k), -5.75], 60, JOUR, { sy: 0.45 });
   }),
   P("age", "Soixante-dix-neuf ans, sur un pied", 2, 0, (c) => v(au(PM, mel(-98, -84, lisse(c.p)), mel(5.7, 5.2, lisse(c.p)), mel(0.5, 1.0, lisse(c.p))), H1(PM, 1.7), 60, JOUR, { sy: 0.45, flou: 0.002 })),
   P("sandwich", "Un sandwich, les pieds dans le vide", 2, 5, (c) => v(au(PM, mel(9, 4, lisse(c.p)), mel(4.9, 4.6, lisse(c.p)), mel(1.25, 1.45, lisse(c.p))), H1(surPlateau(1.0), 0.55), 64, JOUR, { sy: 0.38, flou: 0.0008 })),
@@ -46,7 +46,7 @@ export const PLANS_PLANETARIUM: PlanGen[] = [
   P("sauf", "Sauf une, au-dessus de la porte", 3, 7, (c) => { const e = E(D(c)), k = lisse((c.T - e.doigt - 0.55) / 1.3); return v([mel(1.0, 1.7, k), mel(3.3, 3.6, k), mel(-9.4, -10.6, k)], [mel(-0.5, -0.62, k), mel(3.05, 3.15, k), -15.05], mel(51, 50, k), DORE, { sy: mel(0.42, 0.44, k), flou: 0.0036 }); }),
   P("pasCelle", "Pas celle-là, ma puce", 3, 15, (c) => v([mel(-0.9, -1.2, lisse(c.p)), 3.4, mel(-9.0, -9.4, lisse(c.p))], [0.02, 3.0, -15.0], 51, DORE, { sy: 0.43 })),
   P("photo", "La photo de papi dans la caisse", 4, 0, (c) => v([mel(2.3, 2.0, lisse(c.p)), 3.8, mel(-9.0, -9.5, lisse(c.p))], [0.85, 2.8, -15.0], 53, DORE, { sy: 0.44 })),
-  P("samedi", "Samedi, deux cents personnes", 4, 3, (c) => { const k = lisse(c.p); return v([mel(-1.0, 0.2, k), mel(1.75, 5.4, k), mel(-1.5, 3.4, k)], [mel(-3.0, 0.6, k), mel(1.2, 1.9, k), mel(-7.0, -8.2, k)], mel(56, 72, k), SAM, { sy: 0.46, flou: mel(0.003, 0.001, k) }); }),
+  P("samedi", "Samedi, deux cents personnes", 4, 3, (c) => { const k = lisse(c.p); return v([mel(-1.0, 0.2, k), mel(1.75, 5.4, k), mel(-1.5, 3.4, k)], [mel(-3.0, -2.6, k), mel(1.2, 1.9, k), mel(-7.0, -8.2, k)], mel(56, 72, k), SAM, { sy: 0.46, flou: mel(0.003, 0.001, k) }); }),
   P("enHaut", "Mamie tout en haut, et clac", 4, 12, (c) => {
     const e = E(D(c)); if (c.T < e.coup - 0.12) { const k = lisse(c.t / 2.4); return v([mel(-6.4, -5.7, k), mel(3.3, 3.7, k), mel(8.6, 7.7, k)], [1.0, 13.2, -1.2], mel(62, 56, k), c.T < e.clac ? SAM : NOIR, { sy: 0.4, flou: 0.0012 }); }
     const k = lisse((c.T - e.coup + 0.12) / 1.5); return v([mel(4.4, 5.0, k), mel(15.0, 15.2, k), mel(-6.9, -7.0, k)], H1(PN, 1.0), mel(64, 60, k), NOIR, { sy: 0.42, flou: 0.0012 });

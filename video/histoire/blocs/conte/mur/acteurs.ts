@@ -128,7 +128,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const k = k01(u, 0.35, 0.75), ap = frappe(T, e.tape3, TIR, PI, "g", 1.25, EA), q = plante(TIR, PI, EA, { ...debout(T), torse: -0.24, tete: [0.05, -0.78, 0], bg: mixM([-0.6, 0.6, -0.4], [-2.5, 0.35, -1.9], k), bd: mixM([-0.6, 0.6, -0.4], [-2.5, 0.35, -1.9], k) });
       return [adam(T, TIR, PI, mixP(ap, q, k01(u, 0.02, 0.32)), F("grand", "inquiet", "o", [0, -0.5]), { ouv: k > 0.5 ? 2 : 1 })];
     }
-    case "affiche1": { const p: V3 = [-0.32, 0, 11.6]; return [adam(T, p, 0.08, deb(p, 0.08, T, { torse: -0.06, tete: [0.02, -0.06, 0.07], bg: [-1.5, 0.75, -1.25], bd: [-1.5, 0.75, -1.25] }), F("grand", "haut", "o", [0, 0]), { ouv: 2 })]; }
+    case "affiche1": { const p: V3 = [-0.08, 0, 11.6]; return [adam(T, p, 0.08, deb(p, 0.08, T, { torse: -0.06, tete: [0.02, -0.06, 0.07], bg: [-1.5, 0.75, -1.25], bd: [-1.5, 0.75, -1.25] }), F("grand", "haut", "o", [0, 0]), { ouv: 2 })]; }
     case "affiche2": return [];
     case "compte": case "trois": {
       const premier = s === "compte", m = premier ? suit(J(d).compte, T, EA) : { p: [0.05, 0, 7.4] as V3, ry: 0, pose: deb([0.05, 0, 7.4], 0, T) }, [a, bb, c] = premier ? [e.un, e.deux, e.trois] : [e.un2, e.deux2, e.trois2], n = nCompte(T, a, bb, c);

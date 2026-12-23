@@ -37,7 +37,7 @@ function vue(amb: Amb, pos: V3, look: V3, fov: number, sy = 0.45, cine: ReglageC
 const secoue = (T: number, t0: number, a: number, tau = 0.3): V3 => { if (T < t0) return [0, 0, 0]; const k = a * Math.exp(-(T - t0) / tau); return [Math.sin(T * 71) * k, Math.sin(T * 59 + 1) * k, 0]; };
 type Fn = (c: CtxGen) => EtatA;
 /** Souvenirs de papa (douche, repas) : même cadre, le combiné seul ne bouge pas. */
-const souvenir = (c: CtxGen): EtatA => { const k = lisse(c.p); return vue("tiede", mv([0.25, 2.55, 7.0], [0.1, 2.5, 6.6], k), [0.1, 1.55, -0.4], 42, 0.46, DOUX, { foyer: [0, 1.9, -0.4] }); };
+const souvenir = (c: CtxGen): EtatA => { const k = lisse(c.p); return vue("tiede", mv([1.75, 2.4, 6.75], [1.55, 2.35, 6.35], k), [0.1, 1.5, -0.4], 42, 0.46, DOUX, { foyer: [0, 1.9, -0.4] }); };
 const PL: Record<Plan, [string, Fn]> = {
   // ---------------------------------------------------------------- 0 Papa
   debout: ["IMAGE 0 — « Mon père est au téléphone depuis onze ans » : papa dort debout, combiné scotché à l'oreille, il tombe et le fil le retient comme une laisse ; Bilal le montre du bras, dépité ; recul franc", (c) => {

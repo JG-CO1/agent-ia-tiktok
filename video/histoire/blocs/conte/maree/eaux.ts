@@ -30,7 +30,7 @@ export function eauxEnBlocs(L: ListeO, d: Donnees, T: number, ou: string): void 
   for (const e of eauxA(d, T, ou)) {
     if (e.id === "ocean") { const z0 = ou === "plage" ? 3.3 : e.G.f(0.5, 0).p[2], y = ou === "plage" ? -0.2 : YMER; for (let i = 0; i < 6; i++) B([0, y - 0.1, z0 + 12.5 + i * 25], [150, 0.2, 25], ["#57C4CC", "#2FA0B8", "#2A86AE", "#2874A4", "#28689C", "#285F94"][i]); }
     if (e.id === "ruban") { const r = rubanA(d, T)!; for (let i = 0; i < r.length - 1; i++) { const a = r[i], b = r[i + 1]; { const m: V3 = [(a.p[0] + b.p[0]) / 2, (a.p[1] + b.p[1]) / 2 + 0.12, (a.p[2] + b.p[2]) / 2]; bx(L, m, [a.w * 1.9, 0.26, Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]) + 0.05], "#4CB8CC", "sans", [0, Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]), 0], null, undefined, false); } } }
-    if (e.id === "bassin") B([0, YEAU - 0.02, 4.2], [8.3, 0.04, 15.3], "#5AB8C4");
+    if (e.id === "bassin") for (let i = 0; i < 6; i++) B([i % 2 ? 2.075 : -2.075, YEAU - 0.03, -0.9 + Math.floor(i / 2) * 5.1], [4.15, 0.06, 5.1], "#5AB8C4");
     if (e.id === "large") for (let i = 0; i < 7; i++) B([0, -0.1, -20 + i * 30], [260, 0.2, 30], i % 2 ? "#2A7CA8" : "#2F86B2");
     if (e.id.startsWith("mur")) { const o = ouverture(d, T), c = e.id === "mur1" ? 1 : -1, h = HMUR * o.haut; for (let i = 0; i < 6; i++) B([c * (o.w + 1.2 + 14), YMER + (h * (i + 0.5)) / 6, ZMUR + 40], [28, h / 6, 80], ["#154E8A", "#1C6AA4", "#2688B4", "#34A6BE", "#5CC4CC", "#E6F6F6"][i]); }
   }

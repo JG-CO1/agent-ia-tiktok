@@ -22,7 +22,7 @@ const dans = (p: V3, ry: number, q: V3): V3 => pt(tr(null, p, [0, ry, 0]), q);
 export const PLANS_OBJETS: PlanGen[] = [
   // 1. ENCORE TOI ?!
   P("s1p1", "3 h du matin : le frigo se penche sur Nour, la cuillère dans la bouche", 0, 0, (c) => { const T = c.T, s = secousse(T, 0.05 * fen(T, 0.94, 0.97, 1.05, 1.2)), k = lisse(Math.min(1, T / 0.75)); return v(plusV(m3([1.0, 1.5, 5.4], [0.55, 1.75, 6.7], k), s), m3([-0.1, 1.85, 0.1], [-0.12, 1.65, 0], k), mel(52, 52, k), 0.5, 0.43, { flou: 0.3, texte: 1 - k01(T, 0.98, 1.12) }); }),
-  P("s1p2", "sixième bâton sur l'ardoise des visites", 0, 3, (c) => v(m3([-0.95, 2.3, 8.0], [-0.75, 2.25, 7.7], lisse(c.p)), [-0.4, 1.7, -0.6], 56, 0.5, 0.43, { flou: 0.2 })),
+  P("s1p2", "sixième bâton sur l'ardoise des visites", 0, 3, (c) => v(m3([-0.95, 2.3, 8.1], [-0.8, 2.25, 7.8], lisse(c.p)), [-0.48, 1.75, -0.6], 57, 0.5, 0.43, { flou: 0.2 })),
   // 2. MON FRIGO, IL M'PARLE
   P("s2p1", "Nour nous prend à témoin ; derrière, le frigo tape du pied", 1, 0, (c) => v(m3([0.25, 1.85, 7.3], [0.05, 1.8, 6.9], lisse(c.p)), [0.06, 1.6, 0.6], 48, 0.5, 0.45, { flou: 0.4 })),
   P("s2p2", "il ouvre grand : rien d'nouveau, là-d'dans", 1, 6, (c) => v(m3([0.15, 1.95, 6.1], [0.35, 1.9, 5.7], lisse(c.p)), [-0.1, 1.65, -0.2], 52, 0.5, 0.44, { flou: 0.25 })),
@@ -30,7 +30,7 @@ export const PLANS_OBJETS: PlanGen[] = [
   // 3. DANS MA VILLE
   P("s3p1", "la rue du matin : elle marche vers nous", 2, 0, (c) => { const q = teteN(N(c), c.T); return v([q[0] + 0.55 - 0.4 * c.p, 1.75, q[2] + 4.7], [q[0], 1.45, q[2]], 48, 0.5, 0.45, { flou: 0.3 }); }),
   P("s3p2", "derrière son dos, la rue cause", 2, 7, (c) => v(m3([0.3, 2.3, 6.2], [-0.1, 2.25, 5.7], lisse(c.p)), [0.02, 1.75, -0.8], 55, 0.5, 0.44, { flou: 0.05 })),
-  P("s3p3", "chez elle, tous les regards la suivent ; un mot sur la porte", 2, 11, (c) => { const q = teteN(N(c), c.T); return v([0.45 - 0.2 * c.p, 1.95, q[2] + 5.8], [-0.1, 1.6, q[2]], 49, 0.5, 0.45, { flou: 0.08 }); }),
+  P("s3p3", "chez elle, tous les regards la suivent ; un mot sur la porte", 2, 11, (c) => { const q = teteN(N(c), c.T); return v([0.6 - 0.15 * c.p, 1.95, q[2] + 5.8], [-0.08, 1.6, q[2]], 50, 0.5, 0.45, { flou: 0.08 }); }),
   // 4. LE CANAPÉ
   P("s4p1", "le canapé ouvre un œil lourd", 3, 0, (c) => v(m3([-0.05, 1.85, 6.1], [-0.12, 1.75, 5.6], lisse(c.p)), [0, 1.15, CANAPE1[2]], 47, 0.5, 0.45, { flou: 0.3 })),
   P("s4p2", "BOING", 3, 6, (c) => { const e = E(N(c)); return v(plusV(m3([-0.1, 1.7, 6.0], [-0.05, 1.7, 5.7], lisse(c.p)), secousse(c.T, 0.05 * fen(c.T, e.ressort, e.ressort + 0.02, e.ressort + 0.1, e.ressort + 0.35))), [0.05, 1.2, CANAPE1[2]], 47, 0.5, 0.45, { flou: 0.3 }); }),

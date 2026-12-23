@@ -23,9 +23,9 @@ void main() {
   vec3 d = normalize(vD); float y = clamp(d.y, 0.0, 1.0);
   float n = fbm(d * 3.1 + 4.0), m = fbm(d * 6.5 - 2.0);
   // bleu nuit profond, plus clair vers la ville
-  vec3 c = mix(vec3(0.085, 0.25, 0.70), vec3(0.018, 0.075, 0.40), smoothstep(0.0, 0.42, y));
+  vec3 c = mix(vec3(0.040, 0.135, 0.50), vec3(0.018, 0.070, 0.385), smoothstep(0.0, 0.34, y));
   c = mix(c, vec3(0.010, 0.032, 0.235), smoothstep(0.35, 1.0, y));
-  c += vec3(0.30, 0.34, 0.42) * exp(-y * 13.0) * 0.55 + vec3(0.42, 0.20, 0.10) * exp(-y * 30.0) * 0.45;
+  c += vec3(0.20, 0.25, 0.40) * exp(-y * 17.0) * 0.34 + vec3(0.42, 0.20, 0.10) * exp(-y * 34.0) * 0.40;
   c *= 0.82 + 0.45 * n;
   // voie lactée : une bande qui traverse le dôme, poussières sombres au milieu
   float s = 0.7317, k = 0.6816; float b = d.z * s - d.x * k; float bande = exp(-pow((b + 0.06 * (n - 0.5)) / 0.17, 2.0));
@@ -38,7 +38,7 @@ void main() {
   c += vec3(0.24, 0.10, 0.42) * exp(-dot(q3, q3) * 6.0) * smoothstep(0.35, 0.75, m) * 0.7;
   // éteint : la peinture bleu marine du dôme, à peine lisible, qui reçoit la lumière d'en bas
   vec3 off = mix(vec3(0.020, 0.036, 0.115), vec3(0.009, 0.016, 0.066), smoothstep(0.0, 0.7, y)) * (0.8 + 0.5 * n);
-  off += vec3(0.07, 0.12, 0.30) * uM * (0.55 + 0.6 * n) * (0.5 + 0.5 * exp(-y * 1.5));
+  off += vec3(0.030, 0.052, 0.150) * uM * (0.55 + 0.6 * n) * (0.5 + 0.5 * exp(-y * 1.5));
   gl_FragColor = vec4(mix(off, c, uA) * uTeinte, 1.0);
 }`;
 let dome: THREE.BufferGeometry | undefined;
@@ -83,7 +83,7 @@ const Monde: React.FC<{ e: EtatConte; frame: number; data: unknown }> = (p) => {
   return (
     <>
       <M.Monde {...p} />
-      {amb !== "chambre" && <Voute a={Math.min(1.12, allume(d, T))} m={maree(d, T)} teinte={amb === "jadis" ? [2.4, 1.15, 0.42] : [1, 1, 1]} />}
+      {amb !== "chambre" && <Voute a={Math.min(1.12, allume(d, T))} m={maree(d, T)} teinte={amb === "jadis" ? [4.6, 1.25, 0.17] : [1, 1, 1]} />}
       <Lueurs l={l} />
     </>
   );

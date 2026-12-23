@@ -37,9 +37,9 @@ export const PLANS_MAREE: PlanGen[] = [
   // 6 — chez toi (elle se penche vers nous)
   P("chez", "Chez toi", 1, 21, (c) => v([0.1, mel(2.1, 2.2, lisse(c.p)), mel(-5.2, -4.4, lisse(c.p))], [0, 2.35, 0.2], 46, DEDANS, { sy: 0.42, flou: 0.003 })),
   // 7 — le voisin vide ses baskets
-  P("baskets", "Du sable dans ses baskets", 2, 0, (c) => v([mel(1.0, 0.4, lisse(c.p)), mel(2.8, 2.5, lisse(c.p)), mel(9.4, 8.6, lisse(c.p))], [0.55, 2.1, -0.2], 48, PAIN, { sy: 0.46, flou: 0.0025 })),
+  P("baskets", "Du sable dans ses baskets", 2, 0, (c) => v([mel(0.9, 0.35, lisse(c.p)), mel(1.95, 1.85, lisse(c.p)), mel(8.2, 7.5, lisse(c.p))], [0.2, 2.25, -0.2], 50, PAIN, { sy: 0.5, flou: 0.0025 })),
   // 8 — y'a du parquet !
-  P("parquet", "Y'a du parquet !", 2, 10, (c) => v([mel(-2.4, -2.0, lisse(c.p)), mel(2.7, 2.6, lisse(c.p)), mel(7.6, 7.0, lisse(c.p))], [0.35, 2.1, 0.0], 48, PAIN, { sy: 0.45, flou: 0.003 })),
+  P("parquet", "Y'a du parquet !", 2, 10, (c) => v([mel(-2.1, -1.7, lisse(c.p)), mel(1.85, 1.95, lisse(c.p)), mel(7.2, 6.7, lisse(c.p))], [0.2, 2.3, -0.1], 52, PAIN, { sy: 0.5, flou: 0.003 })),
   // 9 — la boulangère avait pris un galet
   P("boulangere", "La boulangère et le galet", 3, 0, (c) => v([mel(-5.2, -4.6, lisse(c.p)), mel(2.5, 2.4, lisse(c.p)), mel(5.8, 5.2, lisse(c.p))], [-2.1, 1.95, -0.7], 48, PAIN, { sy: 0.46, flou: 0.0028 })),
   // 10 — la mer fait la queue

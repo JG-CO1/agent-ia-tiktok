@@ -59,7 +59,7 @@ export function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: num
     const dx = a.p[0] - cam.pos[0], dy = a.p[1] - cam.pos[1], dz = a.p[2] - cam.pos[2]; if (dx * dx + dy * dy + dz * dz < (a.g === 2 ? 26 : a.g === 1 ? 14 : 8) || Math.hypot(a.p[0] - LOGE[0], a.p[2] - LOGE[2]) < 1.15) continue;
     const vie = 0.86 + 0.14 * Math.sin(T * a.v + a.ph);
     if (A > 0.02) L.b.push({ m: a.m, c: a.c, k: "lum", lum: a.lum * vie * (0.2 + 0.8 * Math.min(1, A)) * (1 + onde(d, T, a.p)) * (A > 1 ? 1.15 : 1), nom: N });
-    else L.b.push({ m: a.m, c: "#7F96D6", k: "lum", lum: (a.g === 2 ? 0.34 : 0.2) + mr * (a.g === 2 ? 1.5 : 0.75) * vie, nom: N });
+    else L.b.push({ m: a.m, c: "#7F96D6", k: "lum", lum: (a.g === 2 ? 0.32 : 0.18) + mr * (a.g === 2 ? 0.3 : 0.12) * vie, nom: N });
   }
   // l'étoile énorme, son culot et sa douille
   const S = astre(d, T, luxAstre(d, T)); if (S.vis && !dessus) {
@@ -94,7 +94,7 @@ export function lueurs(d: Donnees, T: number, cam: V3): Lueur[] {
   const l2 = luxDeux(d, T); if (l2 > 0.05) R.push({ p: [DEUX[0], DEUX[1], DEUX[2] + 0.14], t: 1.5, c: "#FFB83C", k: 0.5 * l2 * pres(DEUX), b: 0.6 });
   if (pl === "grille") { const l = luxGrille(d, T); if (l > 0.05) R.push({ p: GRILLE, t: 2.6, c: "#FFC865", k: 0.35 * l, b: 0.5 }); }
   const ap = APPL[amb]; if (ap > 0.05) for (let k = 2; k < 48; k += 4) { const p = pol(RH - 0.45, k * 7.5, 2.25); R.push({ p, t: 3.0, c: "#FFB870", k: 0.26 * ap * pres(p) }); }
-  if (avecPublic(d, T)) { const e = E(d); for (const q of points(d, T)) R.push({ p: [q.p[0], q.p[1] + 0.12, q.p[2]], t: 1.7, c: "#D6E8FF", k: 0.5 * q.k * pres(q.p), b: 1 }); if (T > e.ecran && H.index(d, T) >= H.index(d, e.c("allume") + 0.01)) { const p: V3 = pointMaya(d, T); R.push({ p, t: 2.0, c: "#E4F0FF", k: 0.55 * k01(T, e.ecran, e.ecran + 0.15) * pres(p), b: 1 }); } }
+  if (avecPublic(d, T)) { const e = E(d); const loin = pl === "effet" || pl === "enBas" ? 1 : 0; points(d, T).forEach((q, i) => R.push({ p: [q.p[0], q.p[1] + 0.12, q.p[2]], t: 1.7 + 0.75 * loin, c: ["#D2E5FF", "#FFE7B8", "#BCD6FF"][i % 3], k: (0.55 + 0.6 * loin) * q.k * pres(q.p), b: 1 })); if (T > e.ecran && H.index(d, T) >= H.index(d, e.c("allume") + 0.01)) { const p: V3 = pointMaya(d, T); R.push({ p, t: 2.0, c: "#E4F0FF", k: 0.55 * k01(T, e.ecran, e.ecran + 0.15) * pres(p), b: 1 }); } }
   return R;
 }
 /** Où brille le téléphone de Maya. */

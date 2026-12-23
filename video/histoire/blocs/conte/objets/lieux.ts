@@ -10,7 +10,7 @@ const papier = (L: ListeO, x: number, y: number, z: number, l: number, h: number
 
 // ------------------------------------------------------------------ La cuisine, trois heures du matin
 /** L'ardoise des visites, sur le placard à balais. */
-export const ARDOISE: V3 = [-2.18, 2.12, -0.955];
+export const ARDOISE: V3 = [-2.18, 2.56, -0.955];
 function cuisine(bac: boolean): ListeO {
   const L = liste();
   sol(L, 0, 2.2, 12, 10.6, "#F0DDAE", "carrelage"); damier(L, -5, -2.4, 14, 13, 0.72, "#C9683E");
@@ -26,7 +26,7 @@ function cuisine(bac: boolean): ListeO {
   // la niche vide du frigo, et le placard à balais avec l'ardoise
   bx(L, [-1.0, 1.75, -2.4], [1.7, 3.4, 0.04], "#C08A28", "platre", undefined, null, undefined, false); bx(L, [-1.0, 0.02, -2.0], [1.6, 0.02, 0.9], "#9A5A3A", "carrelage", undefined, null, undefined, false);
   bx(L, [-2.21, 1.9, -1.72], [1.4, 3.8, 1.45], "#3E8F86", "bois", undefined, null, undefined, "placard"); bx(L, [-2.21, 1.9, -0.98], [1.26, 3.6, 0.04], "#4CA398", "bois", undefined, null, undefined, false); sp(L, [-1.71, 1.25, -0.93], [0.12, 0.12, 0.12], "#F2C46A", "metal"); bx(L, [ARDOISE[0], ARDOISE[1], ARDOISE[2] - 0.01], [1.34, 1.0, 0.05], "#C88A4A", "bois", undefined, null, undefined, false); pq(L, [ARDOISE[0], ARDOISE[1], ARDOISE[2] + 0.02], [1.22, 0.89], texArdoise(), { rug: 0.95 });
-  suspension(L, [0.2, 4.0, 1.3], 5, "#E8564A", 0.4); suspension(L, [2.4, 3.7, -1.5], 5, "#E8564A", 0.6);
+  suspension(L, [2.0, 4.0, 0.9], 5, "#E8564A", 0.4); suspension(L, [2.4, 3.7, -1.5], 5, "#E8564A", 0.6);
   if (bac) { mur(L, [5, 5.4], [-5, 5.4], 5, { c: "#E9B540", k: "platre", plinthe: "#F6EEDC", cadre: "#F6EEDC", ouv: [{ d: 3.0, l: 1.5, h: 3.3 }] }); bx(L, [1.2, 1.7, 7.2], [3.4, 3.8, 0.1], "#F2A85A", "lum", undefined, null, 0.5); cadre(L, [3.0, 2.5, 5.2], PI, [0.9, 1.1], texCadre(1), "#8A5A34"); suspension(L, [2.6, 3.6, 3.6], 5, "#E8564A", 0.8); }
   return L;
 }
@@ -35,7 +35,7 @@ function cuisine(bac: boolean): ListeO {
 export const REVERBERE: V3 = [-1.5, 0, -1.5], BOITE: V3 = [-1.62, 0, 0.1], BANC: V3 = [1.62, 0, -0.75], POUBELLE: V3 = [1.72, 0, -2.9], FEU: V3 = [1.55, 0, -5.4];
 function rue(): ListeO {
   const L = liste();
-  sol(L, 0, -4, 5.4, 26, "#D8CBB4", "pave", 0, 0.3); sol(L, -6.2, -4, 7, 26, "#7E8492", "pave", -0.14, 0.2); bx(L, [-2.72, -0.05, -4], [0.12, 0.14, 26], "#EFE7D6", "pierre", undefined, null, undefined, false); for (let i = 0; i < 22; i++) bx(L, [0, 0.004, -15 + i * 1.1], [5.3, 0.01, 0.04], "#B8A88C", "pave", undefined, null, undefined, false); for (let i = 0; i < 7; i++) bx(L, [-6.2, -0.03, -14 + i * 3], [0.18, 0.012, 1.5], "#F6F0E0", "mat", undefined, null, undefined, false);
+  sol(L, 0, -4, 5.4, 26, "#D8CBB4", "pave", 0, 0.3); sol(L, -6.2, -4, 7, 26, "#7E8492", "pave", -0.14, 0.2); bx(L, [-2.72, -0.05, -4], [0.12, 0.14, 26], "#EFE7D6", "pierre", undefined, null, undefined, false); for (let i = 0; i < 44; i++) bx(L, [i % 2 ? -1.325 : 1.325, -0.017, -15 + (i >> 1) * 1.1], [2.65, 0.052, 0.05], "#B8A88C", "pave", undefined, null, undefined, false); for (let i = 0; i < 7; i++) bx(L, [-6.2, -0.03, -14 + i * 3], [0.18, 0.012, 1.5], "#F6F0E0", "mat", undefined, null, undefined, false);
   sol(L, 5.0, -4, 4.8, 26, "#86B45E", "herbe", 0.02); touffes(L, 4.2, -4, 3, 20, 60, 0, "#6EA04A", 0.02, 2);
   const M: Array<[number, number, string, string, string, string]> = [[5.4, -1.4, "#F2A65A", "#B8483A", "#3E8F86", "#7E48C4"], [5.4, -7.2, "#F4D06A", "#4A6A9A", "#E8564A", "#3E8F86"], [5.4, -13, "#9AD0C4", "#B8483A", "#F6EEDC", "#E8564A"]];
   for (const [x, z, c, t, v, p] of M) maison(L, tr(null, [x, 0, z], [0, -PI / 2, 0]), { l: 5, h: 4.6, p: 3.4, c, toit: t, volets: v, porte: p, lum: (i) => (i % 3 ? 0 : 0.6), cheminee: true });
@@ -48,9 +48,9 @@ function rue(): ListeO {
 export const PORTE_C = -6.2;
 function couloir(): ListeO {
   const L = liste();
-  sol(L, 0, -1, 3.6, 13, "#B06A44", "parquet"); for (let i = 0; i < 12; i++) bx(L, [-1.5 + (i % 4) * 0.98, 0.004, -6 + i], [0.03, 0.008, 1.4], "#7A4228", "parquet", undefined, null, undefined, false); bx(L, [0, 0.015, -1], [1.5, 0.03, 9.4], "#E8564A", "laine", undefined, null, undefined, false); for (let i = 0; i < 12; i++) bx(L, [0, 0.03, -5.4 + i * 0.8], [1.3, 0.012, 0.2], i % 2 ? "#F4D48A" : "#7CC4BA", "laine", undefined, null, undefined, false);
+  sol(L, 0, -1, 3.6, 13, "#B06A44", "parquet"); for (let i = 0; i < 12; i++) bx(L, [-1.5 + (i % 4) * 0.98, -0.018, -6 + i], [0.05, 0.052, 1.4], "#7A4228", "parquet", undefined, null, undefined, false); for (const z of [-3.35, 1.35]) bx(L, [0, 0.0, z], [1.5, 0.06, 4.7], "#E8564A", "laine", undefined, null, undefined, false); for (let i = 0; i < 12; i++) bx(L, [0, 0.03, -5.4 + i * 0.8], [1.3, 0.012, 0.2], i % 2 ? "#F4D48A" : "#7CC4BA", "laine", undefined, null, undefined, false);
   for (const s of [-1, 1]) { mur(L, s < 0 ? [-1.8, 5] : [1.8, PORTE_C - 0.2], s < 0 ? [-1.8, PORTE_C - 0.2] : [1.8, 5], 4.6, { c: "#57A79B", k: "platre", plinthe: "#F4EAD2", soubassement: { h: 1.2, c: "#F0E2C0", k: "bois" } }); }
-  mur(L, [-1.8, PORTE_C], [1.8, PORTE_C], 4.6, { c: "#4E9A8E", k: "platre", plinthe: "#F4EAD2", cadre: "#F4EAD2", ouv: [{ d: 0.95, l: 1.7, h: 3.3 }] }); porte(L, [-0.76, 0, PORTE_C + 0.02], 0, 0, { l: 1.52, h: 3.26, c: "#E9A93A" }); pq(L, [0.05, 2.2, PORTE_C + 0.17], [1.02, 1.2], texNote(), { r: [0, 0, 0.04], rug: 0.9 }); for (const s of [-1, 1]) bx(L, [0.05 + s * 0.46, 2.76, PORTE_C + 0.19], [0.3, 0.12, 0.012], "#7CC4BA", "papier", [0, 0, -s * 0.6], null, undefined, false);
+  mur(L, [-1.8, PORTE_C], [1.8, PORTE_C], 4.6, { c: "#4E9A8E", k: "platre", plinthe: "#F4EAD2", cadre: "#F4EAD2", ouv: [{ d: 0.95, l: 1.7, h: 3.3 }] }); porte(L, [-0.76, 0, PORTE_C + 0.02], 0, 0, { l: 1.52, h: 3.26, c: "#E9A93A" }); pq(L, [0.2, 2.24, PORTE_C + 0.17], [1.02, 1.2], texNote(), { r: [0, 0, 0.04], rug: 0.9 }); for (const s of [-1, 1]) bx(L, [0.2 + s * 0.46, 2.8, PORTE_C + 0.19], [0.3, 0.12, 0.012], "#7CC4BA", "papier", [0, 0, -s * 0.6], null, undefined, false);
   bx(L, [0, 4.55, -1], [3.6, 0.1, 13], "#F6EEDC", "platre", undefined, null, undefined, false);
   bx(L, [1.42, 0.72, -3.4], [0.46, 0.08, 1.3], "#8A5A34", "bois", undefined, null, undefined, "console"); for (const z of [-3.95, -2.85]) bx(L, [1.42, 0.35, z], [0.4, 0.7, 0.07], "#7A4A2A", "bois", undefined, null, undefined, "console"); pileLivres(L, [1.44, 0.76, -3.7], 3, 2); return L;
 }
@@ -58,7 +58,7 @@ function couloir(): ListeO {
 // ------------------------------------------------------------------ Le salon
 function salon(ou: Lieu): ListeO {
   const L = liste(), jour = ou === "salon", porteAv = ou === "seuil";
-  sol(L, 0, 2.4, 10, 13.6, "#C07A4C", "parquet"); for (let i = 0; i < 26; i++) bx(L, [-4.6 + (i % 13) * 0.76, 0.004, i < 13 ? 0.6 : 5.6], [0.025, 0.008, 6.6], "#8E5232", "parquet", undefined, null, undefined, false);
+  sol(L, 0, 2.4, 10, 13.6, "#C07A4C", "parquet"); for (let i = 0; i < 52; i++) bx(L, [-4.6 + (i % 13) * 0.76, -0.018, -1.05 + 3.3 * Math.floor(i / 13)], [0.05, 0.052, 3.3], "#8E5232", "parquet", undefined, null, undefined, false);
   mur(L, [-4.6, -3.2], [4.6, -3.2], 8.5, { c: "#3F7DA8", k: "platre", plinthe: "#F4EAD2" }); mur(L, [-3.5, 8.6], [-3.5, -3.2], 5.2, { c: "#39739C", k: "platre", plinthe: "#F4EAD2" }); mur(L, [3.5, -3.2], [3.5, 8.6], 5.2, { c: "#39739C", k: "platre", plinthe: "#F4EAD2" }); papier(L, 0, 4.4, -3.035, 6.9, 6.4, "#3F7DA8", "#5C9AC4");
   tapis(L, [jour ? 0 : -0.1, 0, jour ? 1.0 : 1.0], [3.8, 2.8], "#E8564A", "#F4D48A");
   if (jour) { fenetre(L, [-2.35, 2.9, -2.98], 0, 1.3, 1.8, { dehors: "#CFEAFF", lum: 1.1, rideau: "#F4D48A" }); cadre(L, [0.9, 3.35, -3.0], 0, [0.8, 1.0], texCadre(0), "#F2C46A", 0.05); cadre(L, [2.05, 3.0, -3.0], 0, [0.62, 0.78], texCadre(2), "#8A5A34", -0.04); commode(L, repere([2.75, 0, -2.4], 0), [1.2, 1.2, 0.7], "#7A4A2A", 3); pileLivres(L, [2.6, 1.22, -2.4], 4, 3); }

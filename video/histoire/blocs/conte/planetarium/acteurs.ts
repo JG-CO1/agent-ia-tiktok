@@ -17,7 +17,7 @@ const N = false as const;
 export const MAYA: Style = { peau: "#D09A6C", poil: "#2C1D1A", coupe: "chignon", iris: "#6A4326", tenue: "veste", mhaut: "tissu", haut: "#8546E8", c2: "#FFE9C8", c3: "#FFC93C", bas: "#34457E", mbas: "tissu", pied: "#F4F4FA", semelle: "#FF6FA0" };
 export const MAMIE: Style = { peau: "#D9A67A", poil: "#D3D4DE", coupe: "chignon", iris: "#4A6A8A", tenue: "salopette", mhaut: "tissu", haut: "#FFF0D6", c2: "#FFE2B8", c3: "#FF8A2A", bas: "#2E6CE0", mbas: "tissu", pied: "#6E4226", semelle: "#2E2620" };
 const JEUNE: Style = { ...MAMIE, poil: "#6A3A22", tenue: "robe", haut: "#E8505E", c2: "#FFF0D6", bas: "#E8505E", pied: "#8A3040", c3: "#FFF0D6" };
-const PETITE_FILLE: Style = { ...JEUNE, coupe: "tresses", tenue: "pyjama", haut: "#F6E6C8", bas: "#F6E6C8", c2: "#E8505E", c3: "#E8505E" };
+const PETITE_FILLE: Style = { ...JEUNE, pied: "#F6E6C8", semelle: "#E8908A", coupe: "tresses", tenue: "pyjama", haut: "#F6E6C8", bas: "#F6E6C8", c2: "#E8505E", c3: "#E8505E" };
 const R0: Face["traits"] = ["rides", "joues"], J: Face["traits"] = ["joues"];
 const cligne = (f: Face, T: number, g: number, non = false): Face => (!non && f.yeux !== "ferme" && f.yeux !== "joie" && (T * 0.31 + g) % 1 < 0.034 ? { ...f, yeux: "ferme" } : f);
 /** Point du repère d'un personnage (pieds + lacet), en unités du monde. */
@@ -78,10 +78,10 @@ function indexPointe(L: ListeO, M: M4, peau: string): void {
 }
 
 // ------------------------------------------------------------------ Grimper : pieds et mains sur les barreaux
-export function grimpe(h: number, T: number, ech = EG, tete: V3 = [0.1, -0.3, 0]): { p: V3; pose: Pose; rx: number } {
-  const p = surEchelle(h, 0, 0.5 * ech), f = (h - 0.42) / PAS_B, cyc = (x: number): [number, number] => { const m = Math.floor(x / 2), u = borne(x - 2 * m); return [2 * m + 2 * lisse(u), Math.sin(PI * u)]; };
+export function grimpe(h: number, T: number, ech = EG, tete: V3 = [0.1, -0.3, 0], ecart = 0.5, haut = 1.95): { p: V3; pose: Pose; rx: number } {
+  const p = surEchelle(h, 0, ecart * ech), f = (h - 0.42) / PAS_B, cyc = (x: number): [number, number] => { const m = Math.floor(x / 2), u = borne(x - 2 * m); return [2 * m + 2 * lisse(u), Math.sin(PI * u)]; };
   const base: Pose = { y: -0.1 + 0.02 * Math.sin(f * PI * 2), torse: 0.02, roulis: 0.05 * Math.sin(f * PI), tete, bg: [-2, 0, -0.5], bd: [-2, 0, -0.5], jg: [-0.5, 0, 0.8], jd: [-0.5, 0, 0.8], pg: 0.1, pd: 0.1 };
-  const sq = squelette(p, RYC, base, ech, PSI), [g, vg] = cyc(f + 0.5), q = cyc(f - 0.5), dr = q[0] + 1, vd = q[1], nM = Math.round((1.95 * ech) / PAS_B);
+  const sq = squelette(p, RYC, base, ech, PSI), [g, vg] = cyc(f + 0.5), q = cyc(f - 0.5), dr = q[0] + 1, vd = q[1], nM = Math.round((haut * ech) / PAS_B);
   const pied = (n: number, l: number, v: number) => surEchelle(hBarreau(n), l, 0.1 + 0.2 * v), main = (n: number, l: number, v: number) => surEchelle(hBarreau(n + nM), l, 0.06 + 0.16 * v);
   return { p, rx: PSI, pose: { ...base, jg: jambeVers(sq, "g", pied(g, 0.2, vg)), jd: jambeVers(sq, "d", pied(dr, -0.2, vd)), bg: brasVers(sq, "g", main(dr - 1, 0.32, vd)).m, bd: brasVers(sq, "d", main(g, -0.32, vg)).m } };
 }
@@ -131,8 +131,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "recule": {
-      const h = 6.6 + 1.5 * u - 0.1 * Math.cos(u * 6), g = grimpe(h, T, EG, [0.12, 0.04, 0.05]);
-      A.push(mamie(g.p, RYC, g.pose, F("normal", "haut", "sourire", [0.1, 0.1]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(h + 2.6, 0, 0.05), plus: (L, sq) => { for (const s of [-1, 1]) tube(L, pt(sq.torse, [s * 0.3, 0.9, -0.3]), pt(sq.torse, [s * 0.3, 0.2, -0.36]), 0.05, "#8A5230", "cuir"); etoile(L, tr(sq.torse, [0, 0.62, -0.6], [0.06, PI, 0.1]), 0.86, 0.26, "#FFC638", "#FFF1B4", 0.9); } }));
+      const h = 6.6 + 1.5 * u - 0.1 * Math.cos(u * 6), g = grimpe(h, T, EG, [0.92, -0.02, 0.05], 0.85, 1.2);
+      A.push(mamie(g.p, RYC, g.pose, F("normal", "haut", "sourire", [0.45, 0]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(h + 2.6, 0, 0.05), plus: (L, sq) => { for (const s of [-1, 1]) tube(L, pt(sq.torse, [s * 0.3, 0.9, -0.3]), pt(sq.torse, [s * 0.3, 0.2, -0.36]), 0.05, "#8A5230", "cuir"); etoile(L, tr(sq.torse, [0, 0.62, -0.6], [0.06, PI, 0.1]), 0.86, 0.26, "#FFC638", "#FFF1B4", 0.9); } }));
       A.push(maya(MAYA_SOL, RYC, auPied(T, [0.1, -0.5, 0]), F("haut", "haut", "sourire", [0, -0.6]), T, { lampe: true }));
       break;
     }
@@ -153,12 +153,12 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "grille": {
       const mont = Math.max(0, T - e.clip - 0.35);
       if (T < e.clip - 0.12) {
-        const pg = pol(8.0, 141), ry = RYC; A.push(mamie(pg, ry, deb(pg, ry, EG, T, 0, { torse: -0.06, tete: [0.0, -0.5, 0.04], bg: mixM([-0.2, 0.1, -0.3], [-2.5, 0.2, -0.3], k01(T, e.tzz + 0.05, e.tzz + 0.35)), bd: [0.28, 0.62, -1.5] }), F("haut", "colere", "pince", [0, -0.7]), T, { cordeA: false }));
-        const pm = pol(6.95, 158); A.push(maya(pm, -0.92, deb(pm, -0.92, EM, T, 1, { tete: [0.3, -0.5, 0], bg: [-0.4, 0.1, -0.4] }), F("grand", "haut", "o", [0, -0.7]), T, { lampe: true }));
+        const pg = pol(8.0, 141), ry = 3.3; A.push(mamie(pg, ry, deb(pg, ry, EG, T, 0, { torse: -0.06, tete: [0.0, -0.5, 0.04], bg: mixM([-0.2, 0.1, -0.3], [-2.5, 0.2, -0.3], k01(T, e.tzz + 0.05, e.tzz + 0.35)), bd: [0.28, 0.62, -1.5] }), F("haut", "colere", "pince", [0, -0.7]), T, { cordeA: false }));
+        const pm = pol(6.0, 158.5); A.push(maya(pm, 2.85, deb(pm, 2.85, EM, T, 1, { tete: [0.1, -0.5, 0], bg: [-0.4, 0.1, -0.4] }), F("grand", "haut", "o", [0, -0.7]), T, { lampe: true }));
       } else {
-        const g = grimpe(0.42 + 1.35 * mont + 0.5 * k01(T, e.clip, e.clip + 0.35), T, EG, [-0.4, -0.05, 0.05]);
-        A.push(mamie(g.p, RYC, g.pose, F("joie", "haut", "sourire", [-0.3, 0]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"] }, cordeA: surEchelle(3.4 + 1.35 * mont, 0, 0.05) }));
-        const pm = pol(6.95, 158), rm = -0.92, mo = k01(T, e.clip + 0.1, e.clip + 0.5); A.push(maya(pm, rm, deb(pm, rm, EM, T, 1, { torse: -0.05, tete: [mel(-0.1, 0.05, mo), -0.06 - 0.1 * mo, 0.08 * mo], bd: [0.28, 0.6, -1.5], bg: mixM([-0.2, 0.1, -0.3], [-2.05 + 0.1 * Math.sin(T * 5), 0.62, -0.35], mo) }), F("normal", "haut", mo > 0.5 ? "rire" : "sourire", [0.1, -0.1]), T, { lampe: true }));
+        const g = grimpe(0.42 + 1.35 * mont + 0.5 * k01(T, e.clip, e.clip + 0.35), T, EG, [-0.85, -0.05, 0.05], 0.8, 1.2);
+        A.push(mamie(g.p, RYC, g.pose, F("joie", "haut", "sourire", [-0.3, 0]), T, { rx: g.rx, posture: "assis", etat: { enLair: true, saisit: ["echelle"], apparait: T < e.clip }, cordeA: surEchelle(3.4 + 1.35 * mont, 0, 0.05) }));
+        const pm = pol(6.0, 158.5), rm = -1.95, mo = k01(T, e.clip + 0.1, e.clip + 0.5); A.push(maya(pm, rm, deb(pm, rm, EM, T, 1, { torse: -0.05, tete: [mel(-0.1, 0.05, mo), -0.06 - 0.1 * mo, -0.08 * mo], bg: [0.28, 0.6, -1.5], bd: mixM([-0.2, 0.1, -0.3], [-2.05 + 0.1 * Math.sin(T * 5), 0.62, -0.35], mo) }), F("normal", "haut", mo > 0.5 ? "rire" : "sourire", [0, -0.1]), T, { lampe: true, etat: { apparait: T < e.clip } })); // coupe dans le plan : elle s'est retournée vers nous entre les deux images
       }
       break;
     }

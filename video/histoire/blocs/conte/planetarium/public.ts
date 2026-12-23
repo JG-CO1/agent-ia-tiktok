@@ -18,7 +18,7 @@ const pick = <X,>(a: readonly X[], i: number): X => a[Math.floor(alea(i) * a.len
 const enfant = (s: Siege) => alea(s.i * 53 + 5) < 0.3;
 /** Le petit garçon au bonnet. */
 export const GOSSE: Style = { peau: "#F0BE96", poil: "#7A4A26", coupe: "court", iris: "#3E7A4A", tenue: "pull", haut: "#2FA79C", c2: "#F6EDDA", c3: "#E8362E", bas: "#4A5A8A", pied: "#F2A01E", acc: ["bonnet"] };
-const gens = SIEGES.map((s) => { const q = s.i * 7; return { peau: pick(PEAU, q + 1), poil: alea(q + 9) < 0.14 ? "#C8C8D0" : pick(POIL, q + 2), haut: pick(HAUT, q + 3), bas: pick(BAS, q + 4), coupe: pick(COUPES, q + 5), tenue: pick(TENUES, q + 6), petit: enfant(s), ech: enfant(s) ? 0.6 + 0.05 * alea(q) : EA + 0.07 * (alea(q + 8) - 0.5) }; });
+const gens = SIEGES.map((s) => { const q = s.i * 7; return { peau: pick(PEAU, q + 1), poil: alea(q + 9) < 0.14 ? "#C8C8D0" : pick(POIL, q + 2), haut: pick(HAUT, q + 3), bas: pick(BAS, q + 4), coupe: pick(COUPES, q + 5), tenue: pick(TENUES, q + 6), petit: enfant(s), ech: enfant(s) ? 0.6 + 0.05 * alea(q) : Math.min(0.75, EA + 0.07 * (alea(q + 8) - 0.5)) }; });
 
 /** Hauteur de la main levée 0..1 et téléphone allumé 0..1 du siège s. */
 export function tel(d: Donnees, T: number, s: Siege): [number, number] { const q = quand(d, s); return [k01(T, q - 0.42, q - 0.02), k01(T, q - 0.03, q + 0.12)]; }
