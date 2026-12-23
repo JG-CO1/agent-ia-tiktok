@@ -3,7 +3,6 @@
 // L'accès est séparé de celui de la chaîne Roblox : autre fichier, autre clé dérivée. Aucun secret n'est écrit en clair.
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { execFileSync } from "node:child_process";
 
 const CHAINE = "@quiestdevant";
 const RETOUR = "http://127.0.0.1:8765";
@@ -74,9 +73,9 @@ async function publier(d) {
     if (!/^ep\d{3}$/.test(ep)) throw new Error(`épisode refusé : ${ep}`);
     if (publie[ep]?.id) { console.log(`${ep} déjà en ligne : ${publie[ep].url}`); continue; }
     const m = lire(`youtube/${ep}.json`);
-    const n = ep.slice(2);
-    execFileSync("gh", ["release", "download", "qui-est-devant", "--dir", "/tmp/qed", "--clobber", "--pattern", `gros-ecart-${n}-*`], { stdio: "inherit" });
-    const video = fs.readFileSync(`/tmp/qed/gros-ecart-${n}-video.mp4`), mini = fs.readFileSync(`/tmp/qed/gros-ecart-${n}-miniature.jpg`);
+    // la vidéo est rangée en morceaux de 45 Mo (youtube/envoi/), retirés de la branche une fois la vidéo en ligne
+    const morceaux = fs.readdirSync("youtube/envoi").filter((f) => f.startsWith(`${ep}.mp4.`)).sort();
+    const video = Buffer.concat(morceaux.map((f) => fs.readFileSync(`youtube/envoi/${f}`))), mini = fs.readFileSync(`youtube/envoi/${ep}.jpg`);
     if (crypto.createHash("sha256").update(video).digest("hex") !== m.sha256) throw new Error(`${ep} : la vidéo reçue n'est pas celle contrôlée`);
     const deb = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
       method: "POST",
@@ -99,6 +98,7 @@ async function publier(d) {
     }
     ecrire(F.publie, publie);
     console.log(ep, JSON.stringify(publie[ep]));
+    for (const f of [...morceaux, `${ep}.jpg`]) fs.unlinkSync(`youtube/envoi/${f}`);
   }
 }
 

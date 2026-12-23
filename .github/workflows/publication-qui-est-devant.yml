@@ -25,7 +25,6 @@ jobs:
         env:
           YOUTUBE_CLIENT_ID: ${{ vars.YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          GH_TOKEN: ${{ github.token }}
         run: node tools/youtube.mjs
       - name: Ranger
         if: always()
