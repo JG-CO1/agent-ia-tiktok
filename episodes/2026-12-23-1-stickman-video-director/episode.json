@@ -253,8 +253,15 @@
       "id": "gn3MwGPU1-0",
       "url": "https://youtube.com/shorts/gn3MwGPU1-0",
       "statut": "programme",
-      "verifie_le": "2026-12-20T13:40:54.580Z",
-      "programme_pour": "2026-12-23T07:15:00Z"
+      "programme_pour": "2026-12-23T07:15:00Z",
+      "verifie_le": "2026-12-20T13:40:54.580Z"
+    },
+    "instagram": {
+      "conteneur": "18183500125415126",
+      "media_id": "17898944553439890",
+      "permalien": "https://www.instagram.com/reel/DhSEb9mhgp8/",
+      "statut": "publie",
+      "verifie_le": "2026-12-23T07:16:19.092Z"
     }
   },
   "journal": [
@@ -372,6 +379,11 @@
       "date": "2026-12-20T13:40:54.580Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-23T09:00:00+01:00"
+    },
+    {
+      "date": "2026-12-23T07:16:19.093Z",
+      "etape": "publication",
+      "message": "YouTube : encore private (programmée 2026-12-23T07:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhSEb9mhgp8/"
     }
   ]
 }

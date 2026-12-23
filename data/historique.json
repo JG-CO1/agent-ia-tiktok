@@ -2695,6 +2695,27 @@
         "permalien": "https://www.instagram.com/reel/DhQkP8Egzti/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-23-1-stickman-video-director",
+      "date": "2026-12-23T09:00:00+01:00",
+      "titre": "Une vidéo stickman finie à partir d'un seul message",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "stickman-video-director : un message à ton agent, une vidéo stickman finie",
+      "sources": [
+        "https://github.com/doorlessai/stickman-video-director"
+      ],
+      "youtube": {
+        "id": "gn3MwGPU1-0",
+        "url": "https://youtube.com/shorts/gn3MwGPU1-0",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "17898944553439890",
+        "permalien": "https://www.instagram.com/reel/DhSEb9mhgp8/",
+        "statut": "publie"
+      }
     }
   ]
 }
