@@ -1,0 +1,32 @@
+name: Voix Gros Écart
+# Fabrique les voix ElevenLabs demandées dans voix/demande.json (abonnement de Gabriel, accord donné le 23 déc. 2026), puis range l'audio et le minutage dans voix/.
+on:
+  push:
+    branches: [gros-ecart]
+    paths: ["voix/demande.json"]
+permissions:
+  contents: write
+concurrency:
+  group: voix-gros-ecart
+  cancel-in-progress: false
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gros-ecart
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Voix
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOIX_NARRATEUR: ${{ vars.HISTOIRES_VOICE_ID }}
+        run: node tools/voix-eleven.mjs
+      - name: Ranger
+        run: |
+          git config user.name "gros-ecart" && git config user.email "gros-ecart@users.noreply.github.com"
+          git add voix && (git diff --cached --quiet || git commit -qm "Voix générées") && git pull -q --rebase origin gros-ecart && git push -q origin HEAD:gros-ecart

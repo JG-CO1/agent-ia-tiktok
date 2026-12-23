@@ -1,0 +1,12 @@
+// Lancé par GitHub (la clé y est rangée, jamais affichée). voix/demande.json :
+// {"liste":true}  -> voix/disponibles.json (voix françaises du compte + crédits restants)
+// {"voix":[{"id":"ep001","voix_id":"…","modele":"eleven_v4","texte":"…","reglages":{…}}]} -> voix/<id>.mp3 + voix/<id>.json (minutage par lettre)
+import fs from "node:fs";
+const K=process.env.ELEVENLABS_API_KEY,B="https://api.elevenlabs.io";if(!K){console.log("clé absente");process.exit(1);}
+const D=JSON.parse(fs.readFileSync("voix/demande.json","utf8"));const H={"xi-api-key":K,"content-type":"application/json"};
+const lit=async(u,o={})=>{for(let i=0;i<4;i++){const r=await fetch(B+u,{headers:H,...o});if(r.ok)return r.json();const t=(await r.text()).slice(0,300);console.log(u.split("?")[0],r.status);if(r.status!==429&&r.status<500)return{erreur:t,code:r.status};await new Promise(s=>setTimeout(s,4000*(i+1)));}return{erreur:"trop d'essais"};};
+if(D.liste){const v=await lit("/v2/voices?page_size=100"),a=await lit("/v1/user/subscription"),j=await lit("/v1/shared-voices?page_size=60&language=fr&age=young&sort=trending"),p=await lit("/v1/shared-voices?page_size=60&language=fr&use_cases=social_media&sort=trending");
+  const f=x=>({nom:x.name,id:x.voice_id,etiquettes:x.labels,desc:(x.description??"").slice(0,200),cat:x.category});const g=x=>({nom:x.name,id:x.voice_id,pid:x.public_owner_id,sexe:x.gender,age:x.age,accent:x.accent,usage:x.use_case,ton:x.descriptive,desc:(x.description??"").slice(0,220),tarif:x.rate,utilisee:x.usage_character_count_1y});
+  fs.writeFileSync("voix/disponibles.json",JSON.stringify({narrateur:process.env.VOIX_NARRATEUR,credits:a.erreur??{utilises:a.character_count,limite:a.character_limit},compte:v.erreur??v.voices.map(f),jeunes:j.erreur??j.voices.map(g),reseaux:p.erreur??p.voices.map(g)},null,1));}
+let ko=0;for(const q of D.voix??[]){const r=await lit(`/v1/text-to-speech/${encodeURIComponent(q.voix_id)}/with-timestamps?output_format=mp3_44100_128`,{method:"POST",body:JSON.stringify({text:q.texte,model_id:q.modele??"eleven_v4",language_code:"fr",voice_settings:q.reglages??{stability:0.4,similarity_boost:0.8,style:0.45,speed:1.1}})});if(r.erreur){ko++;fs.writeFileSync(`voix/${q.id}.erreur.txt`,JSON.stringify(r));continue;}fs.writeFileSync(`voix/${q.id}.mp3`,Buffer.from(r.audio_base64,"base64"));fs.writeFileSync(`voix/${q.id}.json`,JSON.stringify({voix_id:q.voix_id,texte:q.texte,alignement:r.alignment}));console.log(q.id,"ok",q.texte.length,"caractères");}
+console.log("fini, échecs :",ko);
