@@ -30,13 +30,17 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 - Yeux fermés (clignement) sur la question finale ou sur une image de miniature.
 - Deux volumes qui s'interpénètrent en dents de scie : une seule coque, ou une bande qui couvre le raccord.
 - Vraie nuit trop noire : garde toujours une lumière sur le visage qui joue.
+- **Profil vide** : yeux et bouche ne sont dessinés que sur la face avant de la tête. Au-delà de 55° de cet axe, on ne voit plus personne : la caméra reste à moins de 55° du visage qui parle ou qui écoute, ou bien il tourne la tête vers nous. Dans un dialogue ou un câlin, au moins un visage lisible.
+- Un bras, un dos ou un accessoire flou au premier plan : un quart de l'image au plus. Le même premier plan (branche, guirlande) ne revient pas dans deux plans et ne cache jamais un panneau à lire.
+- Bouche en gros plan sous y = 1230 : elle touche le sous-titre. Remonter le visage.
+- Un objet important (tirelire, clé, pièce) se voit en entier, avec la main qui le tient.
 
 ## Règles de son
 - `musiqueMarque(c, "melancolique"|"rapide", courbeMarque(fin, creux), { duck: 0.5 })` : un seul appel, creux avant la révélation. Voix toujours au-dessus.
 - Au moins 45 bruitages calés sur les gestes visibles (pas réels = `suit` donne les poses des pieds), 2 à 4 ambiances en boucle, une montée + un silence avant l'effet. Aucun mot dans les bruitages.
 
 ## Machine partagée
-- Un seul rendu à la fois : TOUJOURS `scripts/sous-verrou.sh planche <id> <secondes,…> <nom>` (préfixes `ECHELLE=0.4 PAR_PAGE=12 COLONNES=6`), avec `timeout 580`. Le verrou est partagé avec d'autres agents : attends ton tour, ne tue rien, ne supprime aucun fichier que tu n'as pas créé.
+- Un seul rendu à la fois : TOUJOURS `scripts/sous-verrou.sh planche <id> <secondes,…> <nom>` (préfixes `ECHELLE=0.4 PAR_PAGE=12 COLONNES=6`), lancé en arrière-plan, sans `timeout` (l'attente du verrou compte dedans). Chargement ≈ 10 s, puis quelques secondes par image. Le verrou est partagé avec d'autres agents : attends ton tour, ne tue rien, ne supprime aucun fichier que tu n'as pas créé.
 - Pas de rendu vidéo complet, pas de git, pas d'appel ElevenLabs, pas d'accès réseau. Fichiers temporaires dans le dossier que l'on te donne.
 - **Types : `bash scripts/types.sh conte/<ton monde>`, jamais `npx tsc` directement** (un seul à la fois, incrémental ; plusieurs tsc complets font déborder la mémoire). N'importe jamais un fichier avant de l'avoir écrit : un import cassé bloque les planches de tout le monde.
 - Ordre conseillé : histoire + def + plans → types → détecteur → planche 12 images → corrections → planche des 24-32 plans (une image au milieu de chaque) → corrections → son → miniatures.
