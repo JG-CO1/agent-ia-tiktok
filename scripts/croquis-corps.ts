@@ -14,7 +14,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import * as THREE from "three";
 import { decouper, planCourant, tempsMot } from "../video/histoire/blocs/decoupage";
-import { plansDe } from "../video/histoire/blocs/plans-registre";
+import { plansBruts, plansDe as plansCadres } from "../video/histoire/blocs/plans-registre";
 import { personnage } from "../video/histoire/blocs/conte/atelier/persos";
 import { bx, liste, sp } from "../video/histoire/blocs/conte/atelier/dessin";
 import { preparer } from "./physique/mondes";
@@ -104,6 +104,7 @@ function rendre(DEF: any, d: any, plans: any[], T: number, mini?: Mini): { image
   return { image: out, plan: String(pl.def.id) };
 }
 (async () => {
+  const plansDe = process.env.SANS_CADRAGE ? plansBruts : plansCadres; // SANS_CADRAGE=1 : la caméra telle qu'écrite dans le monde (avant-apres.py)
   const d = await preparer(recit.mise_en_scene, recit, minutage), plans = decouper(recit, minutage, plansDe(recit.mise_en_scene, recit.episode ?? recit.id) as any[]) as any[];
   const { DEF } = await import(path.resolve("video/histoire/blocs/conte", recit.mise_en_scene, "def.ts"));
   const X = temps.split(",").map((x) => (x.endsWith(".json") ? (JSON.parse(fs.readFileSync(x, "utf8")) as Mini) : Number(x))), W0 = W, H0 = H, tmp = fs.mkdtempSync(path.join(os.tmpdir(), "croquis-")), F: string[] = [];

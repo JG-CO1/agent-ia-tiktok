@@ -80,7 +80,7 @@ export const PLANS_HOQUET: PlanGen[] = [
   P("s7p2b", "gros plan : « J'ai plus l'hoquet. »", 6, 10, (c) => { const k = lisse(c.p); return v(m3([-0.05, 2.14, 1.0], [-0.08, 2.08, 0.62], k), [0, 1.99, -1.7], 45, 0.5, 0.42, { flou: 0.8 }); }),
   P("s7p3", "« Et eux… ils sont en pause. » : la caméra recule, lui tout petit", 6, 13, (c) => { const k = lisse(c.p); return vue(melCam(tient([0.1, 2.85, 4.8], [ZOEB, NOE, TON], 0.46), tient([0.0, 3.9, 9.9], [PAP, MAMS, TON, ZOEB], 0.47), k), TETE_N, { flou: 0, vig: 0.2 }); }),
   // 8. TOUT ESSAYER
-  P("s8p1", "« Wesh ! J'ai bu la tête en bas. »", 7, 0, (c) => ent([0.75, 1.75, 7.2], [0.2, 1.65, 6.85], lisse(c.p), [[-4.4, -2.95, 0.3, 2.95, 4.95, 7.1]], [-3.45, 1.2, 5.95], 0.48, { flou: 0.2 })),
+  P("s8p1", "« Wesh ! J'ai bu la tête en bas. »", 7, 0, (c) => ent([0.75, 1.75, 7.2], [0.2, 1.65, 6.85], lisse(c.p), [[-4.4, -2.95, 0.3, 2.95, 4.95, 7.1]], [-3.45, 1.2, 5.95], 0.405, { flou: 0.2 })),
   P("s8p2", "« J'ai couru autour d'la table. »", 7, 8, (c) => { const x = teteA(c, "noe")[0], k = lisse(c.p); return v(m3([0.55, 4.3, 9.85], [-0.35, 4.1, 9.75], k), [mel(0.35, -0.55, k) + 0.12 * x, 1.4, 1.2], 63, 0.5, 0.43, { flou: 0 }); }),
   P("s8p3", "« J'ai r'tenu ma respiration. » : il gonfle, il vire au violet", 7, 13, (c) => { const k = lisse(borne(c.p * 1.45 - 0.45)); return vue(melCam(tient([-0.15, 2.5, 3.2], [SEUL], 0.44), viser([-0.06, 2.1, 0.95], [0, 2.0, -1.7], 46, 0.5, 0.42), k), TETE_N, { flou: mel(0.3, 0.75, k) }); }),
   P("s8p4", "« Rien ! » : en étoile sur le tapis, vu d'en haut", 7, 17, (c) => ent([0.3, 4.85, 7.3], [0.45, 4.75, 7.15], lisse(c.p), [[-1.05, 1.75, 0, 0.6, 5.6, 8.0]], [0.35, 0.35, 6.75], 0.45, { flou: 0 })),

@@ -65,7 +65,8 @@ function bruitVideo(L: ListeO, c: Ctx, cam: Cam): void {
 /** La touche enfoncée, en haut à gauche : elle « claque » à chaque hoquet. */
 function symbole(L: ListeO, c: Ctx, cam: Cam): void {
   const { mode, T0 } = modeMonde(c.d, c.T), u = c.T - T0, k = T0 === 0 || (c.T > c.e.boucle - 1e-6) ? 1 : u < 0.07 ? mel(2.1, 0.86, lisse(u / 0.07)) : 1 - 0.14 * Math.exp(-(u - 0.07) / 0.05) * Math.cos((u - 0.07) * 40), bat = mode === "pause" ? 1 : 1 + 0.05 * Math.sin(c.T * (mode === "lecture" ? 6 : 16));
-  if (Math.abs((cam.fov % 1) - 0.07) < 1e-6) return; // miniatures (champ en « ,07 ») : la place du titre reste libre
+  // miniatures (champ en « ,07 ») : ni touche ni accroche incrustée, la place du titre reste libre
+  const mini = Math.abs((cam.fov % 1) - 0.07) < 1e-6; DEF.yAccroche = mini ? 4 : 0.225; if (mini) return;
   const reste = mode === "lecture" ? 1 - k01(u, 1.5, 1.9) : 1; if (reste < 0.05) return;
   L.p.push({ m: repereEcran(cam, 1.5, 0.155, 0.118, 0.23 * k * bat, 1.5), tex: texTouche(mode), brut: 1, alpha: true, dessus: true, opac: Math.round(reste * 10) / 10 });
 }

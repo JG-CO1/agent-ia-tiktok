@@ -25,7 +25,8 @@ export function ruban(L: ListeO, bec: V3, m: number, t0: number, t1: number, sol
   let tip: V3 = bec;
   for (let i = 0; i <= n; i++) {
     const u = i / n, a = inv(mel(y0, y1, u)), p = P(a), w = e * (0.135 - 0.06 * lisse(borne(a / 0.3)) + (libre ? 0.075 * lisse(borne((u - 0.86) / 0.12)) : 0) + 0.012 * Math.sin(u * 21 + 1));
-    sp(L, p, [w, 0.075, w * 0.9], SAUCE, "lisse"); if (i % 2 === 0 && u < 0.93) sp(L, [p[0] + w * 0.22, p[1], p[2] + w * 0.33], [w * 0.36, 0.07, w * 0.3], SAUCE_CLAIR, "lisse");
+    const l = Math.min(0.24, 0.05 + 2 * Math.max(0, p[1] - sol)); // perles très allongées : un filet lisse, pas des anneaux
+    sp(L, p, [w, l, w * 0.9], SAUCE, "lisse"); if (u > 0.05 && u < 0.86) sp(L, [p[0] + w * 0.24, p[1], p[2] + w * 0.33], [w * 0.24, l * 0.9, w * 0.2], SAUCE_CLAIR, "lisse");
     tip = p;
   }
   if (libre) for (const [k, dx, r] of [[0.02, 0.02, 0.095], [0.045, -0.03, 0.07], [0.066, 0.045, 0.05]] as Array<[number, number, number]>) { const y = tip[1] - 0.06 - k * 5.2; if (y > sol) sp(L, [tip[0] + dx, y, tip[2] + dx * 0.6], [r * e, r * 1.3 * e, r * e], SAUCE, "lisse"); }
@@ -65,16 +66,22 @@ export function hauteurVague(x: number, z: number, u: number): number {
 }
 export function vague(L: ListeO, u: number, y0: number): void {
   if (u <= 0) return;
-  const NX = 11, NZ = 23, X0 = -1.34, DX = 0.268, Z0 = -1.15, DZ = 0.235;
+  const NX = 13, NZ = 30, DX = 0.22, DZ = 0.185, X0 = -1.32, Z0 = -1.15;
   for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) {
-    const x = X0 + i * DX, z = Z0 + k * DZ + (i % 2) * 0.1, h = hauteurVague(x, z, u); if (h < 0.05) continue;
-    const c = h > 0.74 && (i * 3 + k) % 4 === 0 ? SAUCE_CLAIR : h > 0.3 ? SAUCE : (i + k) % 5 ? SAUCE : SAUCE_FONCE;
-    if (h > 0.22) Bx(L, null, [x, y0 + h / 2 - 0.08, z], [DX + 0.03, h, DZ + 0.03], SAUCE_FONCE, "lisse");
-    sp(L, [x, y0 + h - 0.09, z], [0.52, 0.34, 0.5], c, "lisse");
+    const g = i * 7.3 + k * 3.1, x = X0 + i * DX + 0.07 * (alea(g) - 0.5), z = Z0 + (k + (i % 2) * 0.5) * DZ, h = hauteurVague(x, z, u); if (h < 0.05) continue;
+    // de larges galets couchés dans la pente : une seule nappe lisse, avec de grandes veines caramel
+    const px = Math.atan((hauteurVague(x + 0.06, z, u) - hauteurVague(x - 0.06, z, u)) / 0.12), pz = Math.atan((hauteurVague(x, z + 0.06, u) - hauteurVague(x, z - 0.06, u)) / 0.12);
+    const veine = Math.sin(x * 2.3 + 1.7 * Math.sin(z * 1.4 - u * 2.2)) + 0.7 * Math.sin(z * 2.6 - u * 4 + x);
+    if (h > 0.22) Bx(L, null, [x, y0 + (h - 0.16) / 2, z], [DX + 0.05, h - 0.16, DZ + 0.05], SAUCE, "lisse");
+    sp(L, [x, y0 + h - 0.1, z], [0.62, 0.26, 0.62], veine > 1.05 ? SAUCE_CLAIR : SAUCE, "lisse", [-pz, 0, px]);
   }
-  // crête qui s'enroule, écume caramel, gouttes arrachées
+  // crête qui s'enroule, mousse claire en paquets irréguliers, gouttes arrachées
   const A = k01(u, 0.05, 0.5);
-  for (let i = 0; i < 17; i++) { const x = -1.3 + i * 0.1625, zc = crete(u) + 0.18 * Math.sin(x * 2.1 + u * 3), h = hauteurVague(x, zc, u); for (let j = 0; j < 4; j++) { const a = j * 0.55, r = 0.34 * A; sp(L, [x, y0 + h - 0.12 + r * Math.cos(a) * 0.55, zc + 0.16 + r * Math.sin(a) * 1.25], [0.34, 0.24, 0.3], j > 2 ? "#D89A58" : j > 1 && i % 2 ? SAUCE_CLAIR : SAUCE, "lisse"); } }
+  for (let i = 0; i < 27; i++) {
+    const x = -1.3 + i * 0.1, zc = crete(u) + 0.18 * Math.sin(x * 2.1 + u * 3), h = hauteurVague(x, zc, u), r = 0.36 * A * (1 + 0.22 * Math.sin(x * 5 + u * 6));
+    for (let j = 0; j < 4; j++) { const a = j * 0.5; sp(L, [x, y0 + h - 0.13 + r * Math.cos(a) * 0.6, zc + 0.14 + r * Math.sin(a) * 1.2], [0.42, 0.28, 0.36], SAUCE, "lisse", [0.5 * j, 0, 0]); }
+    if (alea(i * 5.7) < 0.75) { const e = (0.13 + 0.17 * alea(i * 3.3)) * A, a = 0.5 + 0.9 * alea(i * 9.1); sp(L, [x + 0.05 * Math.sin(u * 9 + i), y0 + h + 0.0 + r * Math.cos(a) * 0.6, zc + 0.26 + r * Math.sin(a) * 1.2], [e, e * 0.85, e], i % 3 ? "#F0B878" : SAUCE_CLAIR, "lisse"); }
+  }
   for (let i = 0; i < 90; i++) { const g = i * 2.7, v = (alea(g) + u * 1.5) % 1, x = (alea(g * 3) - 0.5) * 2.9, zc = crete(u) + 0.3, y = y0 + 0.85 * A + (0.5 + 1.5 * alea(g * 5)) * v * 1.4 - 3.0 * v * v; if (y < 0.1) continue; const e = 0.05 + 0.1 * alea(g * 7); sp(L, [x * (1 + 0.5 * v), y, zc + 1.7 * v * (0.4 + alea(g * 11))], [e, e * 1.25, e], i % 4 ? SAUCE : SAUCE_CLAIR, "lisse"); }
   // nappes qui débordent des deux côtés
   for (const s of [-1, 1]) for (let i = 0; i < 26; i++) { const g = 500 + i * 1.9 + s, z = crete(u) - 2.4 * alea(g), v = (alea(g * 3) + u * 1.8) % 1; if (z < -1.1 || z > 3.5) continue; const y = y0 + 0.12 - 1.2 * v * v; sp(L, [s * (1.24 + 0.16 * v), y, z], [0.16, 0.42 * (0.5 + v), 0.2], i % 3 ? SAUCE : SAUCE_FONCE, "lisse"); }

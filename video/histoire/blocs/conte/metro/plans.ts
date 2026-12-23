@@ -9,7 +9,7 @@ import { P, lisse, mel, viser, type V3 } from "../cam";
 import { k01 } from "../fleurs/poses";
 import { pt } from "../fleurs/poses";
 import { sqDe } from "./acteurs";
-import { CAB_X, DECOUPE, E, N, TAB, rameX, vague, type Donnees, type Plan } from "./histoire";
+import { CAB_X, DECOUPE, E, N, TAB, horsGrille, rameX, vague, type Donnees, type Plan } from "./histoire";
 import { ETAGE, MOT, PUPITRE_Z, TABLE_C } from "./lieux";
 
 type Amb = "or" | "rame" | "froid" | "nuit" | "maison" | "fete" | "jour";
@@ -31,9 +31,8 @@ const tete = (d: Donnees, T: number, id: string, p: V3 = [0, 0.4, 0]): V3 => { c
 const secoue = (T: number, t0: number, a: number, tau = 0.35): V3 => { if (T < t0) return [0, 0, 0]; const k = a * Math.exp(-(T - t0) / tau); return [Math.sin(T * 71) * k, Math.sin(T * 59 + 1) * k, Math.sin(T * 47 + 2) * k * 0.5]; };
 /** Le roulement de la rame. */
 const roule = (T: number, a = 0.008): V3 => [Math.sin(T * 9.1) * a, Math.sin(T * 13.7 + 1) * a, 0];
-const horsGrille = (T: number) => Math.abs(T * 30 - Math.round(T * 30)) > 0.02; // miniature : sans l'accroche
 /** Le cadre commun de « wagon » (l'or) et de « lundi » (le noir). */
-const CADRE: [V3, V3, number] = [[0.55, 2.4, 9.2], [-0.2, 1.6, 1.6], 52];
+const CADRE: [V3, V3, number] = [[0.25, 2.4, 9.2], [-0.55, 1.6, 1.6], 52];
 
 type Fn = (c: CtxGen) => EtatA;
 const PL: Record<Plan, [string, Fn]> = {
@@ -56,7 +55,7 @@ const PL: Record<Plan, [string, Fn]> = {
   cafe: ["« Lui, son café » : le même geste, la même gorgée, de l'autre côté de la vitre", (c) => trv(c, "or", [-1.7, 2.05, -1.1], [-1.35, 1.98, -0.4], [-0.25, 1.3, 5.0], [-0.28, 1.3, 5.0], 45, 0.46, { ouverture: 0.0002, flou: 0.002 })],
   nappe: ["« Un jour, il a mis une nappe » : elle s'envole et se pose ; à côté, le gros livre avec un métro dessiné sur la couverture", (c) => { const e = E(N(c)), k = lisse((c.T - e.nappe) / 1.0); return vue("or", mv([-0.95, 2.4, 0.3], [-0.78, 2.25, 0.85], k), mv([0.35, 1.72, 5.3], [0.3, 1.5, 5.3], k), 51, 0.46, { ouverture: 0.0002, flou: 0.002 }); }],
   moustache: ["« Un jour, une moustache de lait » : entier à sa table, il baisse son bol, très sérieux ; puis la caméra fonce sur la moustache (gros plan de 0,9 s) ; le gros livre est là, contre son bol", (c) => { const e = E(N(c)), h: V3 = [-0.46, 2.02, 5.2], k = lisse((c.T - e.moust + 0.1) / 0.45), a = lisse(c.p); return vue("or", mv(mv([1.55, 2.2, -0.9], [1.4, 2.15, -0.6], a), add(h, [0.36, 0.1, -3.7]), k), mv([-0.25, 1.3, 5.0], add(h, [0.1, -0.14, 0]), k), mel(45, 40, k), mel(0.46, 0.41, k), k > 0.6 ? GP : { ouverture: 0.0002, flou: 0.002 }); }],
-  wagon: ["« À la fin, tout l'wagon faisait santé » : du quai, derrière papa : la grande vitre pleine de bras levés, la rame penche", (c) => { const [p, l, f] = CADRE; return vue("or", add(mv([1.05, 2.5, 9.4], p, lisse(c.p)), secoue(c.T, E(N(c)).hourra, 0.03)), l, f, 0.47, NET, { foyer: [0, 1.9, 1.5] }); }],
+  wagon: ["« À la fin, tout l'wagon faisait santé » : du quai, derrière papa : la grande vitre pleine de bras levés, la rame penche", (c) => { const [p, l, f] = CADRE; return vue("or", add(mv([0.8, 2.5, 9.4], p, lisse(c.p)), secoue(c.T, E(N(c)).hourra, 0.03)), l, f, 0.47, NET, { foyer: [0, 1.9, 1.5] }); }],
   lundi: ["« Et l'lundi… plus rien. Noir. Et l'mardi, pareil » : EXACTEMENT le même cadre, sans la lampe, sans la table, sans lui ; la caméra avance ; les tasses retombent, une par une", (c) => { const e = E(N(c)), k = 0.12 * lisse(c.p * 1.6) + 0.88 * lisse((c.T - e.noir - 0.2) / 2.4), [p, l, f] = CADRE; return vue("froid", mv(p, [0.35, 2.15, 6.9], k), mv(l, [0.04, 1.75, 1.5], k), mel(f, 45, k), 0.47 - 0.02 * k, NET, { foyer: [0, 1.9, 1.5] }); }],
   front: ["« Et moi, j'étais là… avec mon chocolat » : seule dans la grande vitre, elle pose son front contre le verre, la buée ; puis tout près, une larme (gros plan de 1,2 s)", (c) => { const e = E(N(c)), h: V3 = [0, 1.86, 1.62], q = lisse((c.T - e.c.mercredi + 1.75) / 0.9), a = lisse(c.p * 1.4); return vue("froid", add(add(h, mv(mv([0.62, 0.12, 5.1], [0.5, 0.08, 4.5], a), [0.2, 0.02, 3.15], q)), roule(c.T, 0.004)), add(h, [0, -0.16, 0]), mel(42, 38, q), mel(0.44, 0.42, q), q > 0.6 ? GP : { ouverture: 0.0003, flou: 0.003 }); }],
   mercredi: ["« Et l'mercredi, l'métro… » : toutes les poignées partent vers l'avant d'un coup, tout le monde se penche", (c) => { const e = E(N(c)); return trv(c, "rame", add([5.2, 2.3, -0.62], add(roule(c.T), secoue(c.T, e.secoue, 0.05, 0.6))), add([4.5, 2.2, -0.6], add(roule(c.T), secoue(c.T, e.secoue, 0.05, 0.6))), [-1.2, 1.6, 0.2], [-1.2, 1.6, 0.2], 53, 0.46, NET); }],

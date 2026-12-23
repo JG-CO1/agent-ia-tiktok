@@ -8,7 +8,7 @@ import { chaise, repere } from "../atelier/decors";
 import { PI, borne, fen, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { POUSSETTE, cleM, gens, sqDe } from "./acteurs";
 import { effets } from "./effets";
-import { E, H, HP, PAPA_D, PORTE, TAB, balance, chemin, gare, penche, portes, rameX, seg, tourne, vague, type Donnees, type Plan } from "./histoire";
+import { E, H, HP, PAPA_D, PORTE, TAB, balance, chemin, gare, horsGrille, penche, portes, rameX, seg, tourne, vague, type Donnees, type Plan } from "./histoire";
 import { ampoule, appart, cabine, cabineOuverte, cuisine, dehors, H_TC, motFrigo, portesAppart, PORTE_AP, roue, tableauBord, TABLE_C, voie } from "./lieux";
 import { N, add, al, decale } from "./outils";
 import { battants, eclatTunnel, poignees, porteCabine, rame, rameOuverte } from "./rame";
@@ -39,6 +39,7 @@ function poussette(L: ListeO): void {
 function tableDe(s: Plan, d: Donnees, T: number): SpecTable & { c: V3 } | null {
   const e = E(d);
   if (s === "trinque" || s === "vitre" || s === "part") return { c: TAB.pres, lampe: 0.5, nappe: "#3E6EC0", croissants: true };
+  if (s === "lampe" && horsGrille(T)) return { c: TAB.loin, lampe: 1, nappe: "#D8362E", croissants: true }; // miniature 2 : la table dressée
   if (s === "lampe" || s === "pere") return { c: TAB.loin, lampe: 1, nappe: null };
   if (s === "matins" || s === "cafe") return { c: TAB.mid, lampe: 1, nappe: null, fleurs: s === "matins" };
   if (s === "nappe") return { c: TAB.mid, lampe: undefined, nappe: "#D8362E", leve: 1 - k01(T, e.nappe, e.posee) };
@@ -50,7 +51,7 @@ function mobile(d: Donnees, T: number, ou0: string): ListeO {
   const ou = nu(ou0);
   const L = liste(), s = seg(d, T), e = E(d), g = gare(d, T);
   if (ou === "rame") {
-    battants(L, -PORTE, 1, 0); battants(L, PORTE, 1, portes(d, T)); poignees(L, (i) => balance(d, T, i)); if (["rame", "pfiou", "duo", "wagon", "lundi", "mercredi"].includes(s)) poussette(L);
+    battants(L, -PORTE, 1, 0); battants(L, PORTE, 1, portes(d, T)); if (!(s === "pere" && horsGrille(T))) poignees(L, (i) => balance(d, T, i)); if (["rame", "pfiou", "duo", "wagon", "lundi", "mercredi"].includes(s)) poussette(L);
     if (g !== null) decale(L, ou0 === "rameO" ? stationQuai() : stationNoire(), g);
     if (s === "rame") thermos(L, tr(null, [0.42, 1.08, 1.98], [0, 0.4, 0], 0.62), true);
   }
@@ -81,6 +82,7 @@ function mobile(d: Donnees, T: number, ou0: string): ListeO {
   if (s === "question") { const M = repere([8.6, 0, 5.98], PI / 2 + 0.1); chaise(L, M, undefined, "#C8604A", "bois", "#FFD84A"); pq(L, [0, 1.34, -0.37], [0.86, 0.47], texEnseigne("toi"), { M, rug: 0.8 }); pq(L, [0, 1.34, -0.52], [0.86, 0.47], texEnseigne("toi"), { M, r: [0, PI, 0], rug: 0.8 }); void al; }
   // enseignes qui racontent : FERMÉ → OUVERT, CHEZ PAPA, SANS ARRÊT → ARRÊT SURPRISE, POUR TOI
   if (ou === "fete") enseigne(L, [-3.5, 4.05, 5.7], -PI / 2, tourne(d, T), 1, T); else if (s === "fermee") enseigne(L, [1.6, 4.05, 4.6], -PI / 2, 0, 0.72, T); else if (s === "arret") enseigne(L, [(g ?? 0) + PORTE, 3.5, 5.4], PI, 0, 0.8, T);
+  if (s === "lampe" && horsGrille(T)) { const c = add(TAB.loin, [g ?? 0, 0, 0]); bol(L, tr(null, [c[0] - 0.42, 1.1, c[2] + 0.2], [0, 0.5, 0], 1.15), { ebreche: true, plein: "#3A2014" }); enseigne(L, [c[0] - 0.1, 3.3, c[2] + 1.2], PI - 0.45, 0, 0.95, T); } // miniature 2
   if (t0 && !["nappe", "wagon", "lampe", "pere"].includes(s)) { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "vitre" || s === "part") pancartePapa(L, add(c, [0.3, 0.72, -0.74]), 0.62); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
   if (ou === "rame" || ou === "fete" || s === "trinque") bandeaux(L, ou === "fete" || s === "voix" || (s === "arret" && T > e.stop + 0.25) ? "surprise" : "sans", ou === "quai" ? rameX(d, T) : 0, s === "arret" && T > e.stop + 0.05 && T < e.stop + 0.4 && Math.floor(T * 20) % 2 === 0);
   void HP; void H; void vague; void penche; void sp; void gobelet;

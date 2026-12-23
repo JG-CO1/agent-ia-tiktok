@@ -58,7 +58,7 @@ export const QUAI = 2.74, FOND = 10.6, LONG = 17;
 /** Jade à sa fenêtre. */
 export const JADE_F: V3 = [0, 0, 1.5];
 /** La petite table de papa : tout près le jour de l'image 0, plus loin la première fois. */
-export const TAB: Record<string, V3> = { pres: [0.72, 0, 3.4], loin: [0.62, 0, 5.2], mid: [0.62, 0, 4.9], /** le jour où tout le wagon trinque */ wag: [0.12, 0, 3.4] };
+export const TAB: Record<string, V3> = { pres: [0.72, 0, 3.4], loin: [0.62, 0, 5.2], mid: [0.62, 0, 4.9], /** le jour où tout le wagon trinque */ wag: [-0.38, 0, 3.4] };
 /** Où il est assis, par rapport au centre de sa table (il regarde la voie). */
 export const PAPA_D: V3 = [-1.08, 0, 0.3];
 /** Grande table du réveil. */
@@ -103,6 +103,8 @@ export function chemin(d: Donnees, T: number): number {
   for (let u = a; u < T; u += 1 / 60) x += vitesse(d, u) / 60;
   return x;
 }
+/** Instant entre deux images de la vidéo : réservé aux miniatures (pas d'accroche, pose et table préparées pour elles). */
+export const horsGrille = (T: number): boolean => Math.abs(T * 30 - Math.round(T * 30)) > 0.02;
 /** Angle des poignées (balancement le long de la voie) ; > 0 : elles partent vers l'avant. */
 export function balance(d: Donnees, T: number, g = 0): number {
   const e = E(d), s = seg(d, T);

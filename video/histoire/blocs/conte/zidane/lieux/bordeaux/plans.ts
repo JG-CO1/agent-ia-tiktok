@@ -50,11 +50,8 @@ const ECRITS: PlanLong[] = [
   PL(L, "BLE-02", "Son tout premier match avec les Bleus", 3, 73, (c) => { const h = tete(c), k = lisse(c.p), cam = vise([h[0] + mel(2.7, 2.2, k), h[1] - 0.08, h[2] + mel(1.15, 0.8, k)], [h[0], h[1] - 0.16, h[2]], 40, 0.5, 0.45); return { cam, cine: flou(cam, h) }; }),
   PL(L, "BLE-03", "À Bordeaux, chez lui", 3, 80, (c) => { const k = lisse(c.p); return { cam: vise([mel(-22.6, -17.0, k), mel(1.7, 5.4, k), mel(4.2, 3.0, k)], [-30, mel(1.6, 2.9, k), mel(5.9, 5.4, k)], mel(43, 50, k), 0.5, 0.48), cine: { focus: mel(5.6, 12, k), ouverture: 0.0002 } }; }),
   PL(L, "BLE-04", "Deux à zéro pour les autres", 3, 88, (c) => tableau(c, 1.3, 9.4, 42, Q(c).deux)),
-  PL(L, "BLE-05", "Aimé Jacquet", 3, 97, (c) => {
-    // il longe la touche vers nous, entier ; puis, sur la décision, son visage
-    const h = tete(c, "jacquet"), k = lisse(k01(c.p, 0, 0.9)), serre = c.t > c.d - 1.35, cam = serre ? vise([mel(-28.0, -28.2, k), 2.1, mel(7.7, 7.4, k)], [h[0], h[1] - 0.2, h[2]], mel(46, 43, k), 0.5, 0.45) : vise([h[0] + mel(1.5, 0.9, k), mel(1.35, 1.6, k), h[2] + 5.4], [h[0] - 0.2, 1.42, h[2]], 38, 0.5, 0.48);
-    return { cam, cine: flou(cam, h, { ouverture: serre ? 0.0007 : 0.0004 }) };
-  }),
+  PL(L, "BLE-05", "C'est chaud : le sélectionneur longe la touche", 3, 97, (c) => { const h = tete(c, "jacquet"), k = lisse(k01(c.p, 0, 0.9)), cam = vise([h[0] + mel(1.5, 0.9, k), mel(1.35, 1.6, k), h[2] + 5.4], [h[0] - 0.2, 1.42, h[2]], 38, 0.5, 0.48); return { cam, cine: flou(cam, h, { ouverture: 0.0004 }) }; }),
+  PL(L, "BLE-05B", "Aimé Jacquet", 3, 102, (c) => { const h = tete(c, "jacquet"), k = lisse(c.p), cam = vise([mel(-28.0, -28.2, k), 2.1, mel(7.7, 7.4, k)], [h[0], h[1] - 0.2, h[2]], mel(46, 43, k), 0.5, 0.45); return { cam, cine: flou(cam, h, { ouverture: 0.0007 }) }; }),
   PL(L, "BLE-06", "Il fait rentrer le petit nouveau", 3, 104, (c) => { const h = tete(c), k = lisse(c.p), cam = vise([mel(-25.7, -25.9, k), mel(1.5, 1.7, k), mel(8.6, 8.35, k)], [h[0] + 0.45, mel(1.75, 2.1, k), h[2]], 42, 0.5, 0.46); return { cam, cine: flou(cam, h, { ouverture: 0.0006 }) }; }),
   PL(L, "BLE-07", "Le mec entre sur le terrain", 3, 109, (c) => { const h = tete(c); return { cam: vise([h[0] + mel(4.0, 3.2, c.p), 1.25, h[2] + mel(1.6, 1.1, c.p)], [h[0] - 0.4, h[1] - 0.45, h[2]], 46, 0.5, 0.45), cine: { focus: 4.0, ouverture: 0.0004 } }; }),
   PL(L, "BLE-08", "En deux minutes", 3, 116, (c) => { const cam = vise([CHR[0] + mel(0.25, 0.1, c.p), CHR[1] + 0.05, CHR[2] + mel(3.5, 3.0, c.p)], CHR, 42, 0.5, 0.44); return { cam, cine: flou(cam, CHR) }; }),
