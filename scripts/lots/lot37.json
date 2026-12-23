@@ -114,6 +114,17 @@
     "dans quatre plans, une partie d'un corps sort du cadre (Albert à 33,4 s, Marcel à 44,1 s quand la caméra descend vers le chaton caché à ses pieds, ce qui est voulu, Jade à 64,3 s et 66,8 s)"
    ]
   },
-  "lot": []
+  "lot": [],
+  "regle-fenetre": {
+   "corrections": [
+    "premier rendu refusé à la relecture : entre 47,7 et 50,9 s, la lumière qui suit la caméra effaçait le visage de Nino ; le moteur a été corrigé et ces plans ont été recalculés, puis revérifiés sur les images finales",
+    "les planches des 32 plans et l'ouverture ont été relues : l'œil de la statue se comprend sans texte dès la première image"
+   ],
+   "limites": [
+    "trois contacts moyens relevés par le détecteur de physique (7,4 s, 51,7 s et 58,6 s, de une à quatre images chacun), aucun grave",
+    "le plan des deux yeux à la fenêtre (27,2 s) dure 2,7 s en cadre serré, et Mamie touche le bord gauche du cadre à 50,9 s",
+    "dans la première seconde, le bandeau « ELLE ME REGARDE » et le sous-titre « REGARDÉ » se suivent de près"
+   ]
+  }
  }
 }
