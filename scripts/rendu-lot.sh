@@ -6,6 +6,8 @@
 # (Recoller les tranches avec leurs pistes son vides faisait perdre des images : ne pas le faire.)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# le noyau regroupe sinon les processus par session et ignore les priorités : le rendu n'aurait pas plus de temps qu'une planche
+echo 0 2>/dev/null > /proc/sys/kernel/sched_autogroup_enabled || true
 LOT=$1; shift
 TMP=${TMP_RENDU:-/tmp/lot$LOT-tranches}
 

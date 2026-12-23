@@ -6,8 +6,7 @@
  * Générés par `npx tsx -e 'import("./src/audio/synth-curie-lumiere").then(m=>m.genererCurieLumiere("video/public/sfx/curie-lumiere"))'` (crête ≈ −3 dBFS).
  */
 import { SR, TAU, aigu, ajouter, att, bande, bruit, buf, cloche, ecrireSfx, expo, fondu, lisse, passeBas, passeHaut, periodique, reverbe, rng, sat, type Partiel } from "./synth-numbers";
-import { boucle, murmure, oiseaux, papier, pas, vent, ville } from "./synth-sportif-a";
-import { applaudissements } from "./synth-sportif-c";
+import { murmure, oiseaux, papier, pas, vent, ville } from "./synth-sportif-a";
 
 const PI = Math.PI, L8 = 8;
 const salle = (b: Float32Array, humide: number, decay = 0.8, queue = 0.8) => { const x = new Float32Array(b.length + Math.round(queue * SR)); x.set(b); const r = reverbe(x, decay, 0.4); for (let i = 0; i < x.length; i++) x[i] += r[i] * humide; return fondu(x, 0.0008, Math.min(0.4, queue * 0.6)); };
@@ -29,7 +28,8 @@ const mer = () => { const b = somme([vent(L8, 21, 180, 620, 2), 0.7]); for (let 
 const labo = () => { const b = somme([vent(L8, 31, 160, 420, 1), 0.4], [air([98, 147], 0.012), 1]); for (let i = 0; i < 8; i++) dans(b, salle(osc(0.05, () => (i % 2 ? 1500 : 1900), (t) => att(t, 0.0006) * expo(t, 0.007)), 0.2, 0.6, 0.2), i, 0.075); return b; };
 const matin = () => somme([passeBas(oiseaux(L8, 41, 15), () => 4200), 0.55], [vent(L8, 42, 220, 800, 2), 0.4]);
 const salleGala = () => { const b = somme([murmure(L8, 51, 0.35), 0.8], [air([110, 165, 220], 0.014), 1]); return b; };
-const bravos = () => boucle(applaudissements(9.4, 1), L8);
+/** Une salle qui applaudit : 900 claquements de paumes, de tailles et de distances différentes. */
+const bravos = () => { const b = buf(L8), r = rng(53), C = Array.from({ length: 14 }, (_, i) => bande(0.07, 500 + i, () => 900 + 160 * i, 0.9, (t) => att(t, 0.0008) * expo(t, 0.009 + 0.0012 * i))); for (let i = 0; i < 900; i++) dans(b, C[Math.floor(r() * 14)], r() * 8, 0.12 + 0.5 * r() ** 3); return periodique(b, (x) => { const w = reverbe(x, 0.8, 0.4); for (let i = 0; i < x.length; i++) w[i] = x[i] + 0.35 * w[i]; return w; }); };
 const parvisB = () => { const b = somme([ville(L8, 61), 0.5], [vent(L8, 62, 240, 900, 2), 0.5]); for (let i = 0; i < 5; i++) dans(b, bande(0.5, 70 + i, () => 1300, 0.8, (t) => cl(0.5, t) * (0.5 + 0.5 * Math.sin(TAU * 17 * t))), 0.7 + i * 1.5, 0.3); return b; };
 /** Volume immense : souffle filtré, harmoniques de pierre. */
 const nefB = () => somme([air([65.4, 98, 130.8, 196, 261.6], 0.06, 0.125), 1], [vent(L8, 71, 150, 480, 2), 0.5]);

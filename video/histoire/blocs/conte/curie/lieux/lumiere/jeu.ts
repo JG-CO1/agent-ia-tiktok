@@ -30,14 +30,14 @@ const PASSEURS: Passeur[] = [
   { style: { peau: "#F0D0B0", iris: "#4A5A4A", poil: "#D8D4CC", coupe: "chignon", tenue: "chemise", haut: "#7A5A8E", bas: "#5E4470", pied: "#2A201A", c2: "#EDE4F0", acc: ["lunettes"] }, ech: 0.93, femme: true, face: F("normal", "haut", "doux", undefined, ["rides", "joues"]) },
   { style: { peau: "#8A5A3E", iris: "#2A1E16", poil: "#1E1816", coupe: "court", tenue: "costume", haut: "#3E5A6E", bas: "#34495A", pied: "#1E1A1A", c2: "#FFFFFF", c3: "#C8883A", acc: ["noeud"] }, ech: 1.03, face: F("grand", "haut", "sourire", undefined, ["joues"]) },
 ];
-const XP = (i: number) => -3.16 + i * 1.58, ZP = 2.5;
+const XP = (i: number) => (i - 2) * 1.84, ZP = 2.5;
 /** Centre du tube pendant la chaîne : avance, avec un petit temps dans chaque main. */
 export function tubeChaine(d: Donnees, T: number): V3 {
   const k = K(d), u = borne((T - k.passe0) / (k.passe1 - k.passe0)), v = mel(-0.18, 4.05, u), n = Math.floor(v), q = v - n, X = n + q - 0.09 * Math.sin(2 * PI * q), x = XP(X);
   const hy = (i: number) => (i === 2 ? 1.22 : 1.6), i = borne(Math.floor(X), 0, 3), y = mel(hy(i), hy(i + 1), k01(X - i, 0.25, 0.75));
   return [x, y + 0.05 * Math.sin(PI * q), ZP + 0.66];
 }
-const chaine = (d: Donnees, T: number): ActeurM[] => { const P = tubeChaine(d, T); return PASSEURS.map((q, i) => { const dx = P[0] - XP(i), pres = Math.exp(-dx * dx * 1.2); return tient(T, `passeur${i}`, q.style, pres > 0.3 ? q.face : { ...q.face, bouche: "doux", yeux: "normal" }, [XP(i), 0, ZP], 0, { ech: q.ech, femme: q.femme, g: i * 2.1, regard: [mel(P[0], XP(i), 0.35), P[1] + 0.1, P[2] + 1.0], kd: fen(dx, -1.12, -0.74, 0.02, 0.3), kg: fen(dx, -0.3, -0.02, 0.74, 1.12), md: [P[0] - 0.07, P[1] - 0.02, P[2] - 0.05], mg: [P[0] + 0.07, P[1] - 0.02, P[2] - 0.05], torse: 0.03 + 0.03 * pres }); }); };
+const chaine = (d: Donnees, T: number): ActeurM[] => { const P = tubeChaine(d, T); return PASSEURS.map((q, i) => { const dx = P[0] - XP(i), pres = Math.exp(-dx * dx * 1.2); return tient(T, `passeur${i}`, q.style, pres > 0.3 ? q.face : { ...q.face, bouche: "doux", yeux: "normal" }, [XP(i), 0, ZP], 0, { ech: q.ech, femme: q.femme, g: i * 2.1, regard: [mel(P[0], XP(i), 0.35), P[1] + 0.1, P[2] + 1.0], kd: fen(dx, -1.22, -0.84, 0.0, 0.3), kg: fen(dx, -0.3, 0.0, 0.84, 1.22), md: [P[0] - 0.1, P[1] - 0.12, P[2] - 0.06], mg: [P[0] + 0.1, P[1] + 0.12, P[2] - 0.06], touche: PASSEURS.map((_, j) => `passeur${j}`), torse: 0.03 + 0.03 * pres }); }); };
 
 // ------------------------------------------------------------------ Les mains abîmées
 /** Petits pansements de toile et crevasses sur une main (repère du coude). */
@@ -55,7 +55,7 @@ export function pointe(d: Donnees, T: number): V3 { const q = ecrit(d, T), k = 1
 const PLUME_R: V3 = [-0.42, 0, 0.34];
 function bureau(d: Donnees, T: number): ActeurM {
   const k = K(d), M2 = T >= deb(d, "MAI-2"), P = pointe(d, T), c = k01(T, k.calme, k.calme + 0.38), S: V3 = [SIEGE_L[0], 0, SIEGE_L[2] + 0.06];
-  const D: V3 = [P[0] - 0.1, P[1] + 0.2, P[2] - 0.13], G: V3 = [mel(-0.02, D[0] + 0.2, c), mel(1.33, D[1] + 0.12, c) + 0.1 * Math.sin(PI * c), mel(-0.34, D[2] - 0.02, c)];
+  const D: V3 = [P[0] - 0.1, P[1] + 0.235, P[2] - 0.13], G: V3 = [mel(-0.02, D[0] + 0.2, c), mel(1.375, D[1] + 0.12, c) + 0.1 * Math.sin(PI * c), mel(-0.34, D[2] - 0.02, c)];
   const cl = k01(T, k.ferme, k.ferme + 0.25), sq0 = (L: ListeO, sq: Sq) => { pansements(L, sq.coudeG, 1); pansements(L, sq.coudeD, -1); };
   if (!M2) return assis(T, "marie", BLOUSE, V.lasse, S, 0, 0.46, { femme: true, ech: EM_, tete: [0.12, 0.42, 0], torse: 0.12, md: D, mg: G, plus: sq0 });
   return assis(T, "marie", BLOUSE, cl > 0.5 ? V.dort : V.lasse, S, 0, 0.46, { femme: true, ech: EM_, tete: [0.24 + 0.05 * cl, 0.1 + 0.22 * k01(T, k.ferme, k.ferme + 1.1), 0.05 * cl], torse: 0.06 + 0.07 * k01(T, k.ferme, k.ferme + 1.2), md: [-0.62, 1.33, -0.36], mg: [-0.3, 1.38, -0.34], plus: sq0 });
@@ -81,7 +81,7 @@ function laureat(T: number, id: "irene" | "frederic", x: number, face: Face, h: 
 }
 
 // ------------------------------------------------------------------ Le Panthéon, 1995 : quelques visiteurs, de face, loin derrière
-const visiteurs = (T: number, z: number, y = 0): ActeurM[] => Array.from({ length: 6 }, (_, i) => { const en = i === 2 || i === 3, f = i % 2 === 0; return tient(T, `visiteur${i}`, { peau: FOULE.peau[(i * 3) % 4], iris: "#4A4A52", poil: ["#2A2420", "#8A5A34", "#3A2E24", "#C89A5A", "#B8B2A8", "#4E3A2A"][i], coupe: f ? (["carre", "couettes", "long"] as const)[(i / 2) % 3] : (["court", "degrade", "court"] as const)[(i - 1) / 2], tenue: "manteau", haut: ["#5A6E8E", "#8A4A4E", "#C89A4A", "#4E7266", "#6A5A7E", "#7A6A5A"][i], bas: "#34384A", pied: "#241E1E", c2: "#E8E0D2" }, F("normal", "doux", "ferme"), [-3.75 + i * 1.5, y, z + 0.35 * (i % 2)], 0.04 * (2.5 - i), { ech: en ? 0.7 : 0.98, figurant: true, g: i * 1.7, regard: [0.4, 1.4, z + 6], bg: [-0.12, -0.12, -0.72], bd: [-0.12, -0.12, -0.72] }); });
+const visiteurs = (T: number, z: number, y = 0): ActeurM[] => Array.from({ length: 6 }, (_, i) => { const en = i === 2 || i === 3, f = i % 2 === 0; return tient(T, `visiteur${i}`, { peau: FOULE.peau[(i * 3) % 4], iris: "#4A4A52", poil: ["#2A2420", "#8A5A34", "#3A2E24", "#C89A5A", "#B8B2A8", "#4E3A2A"][i], coupe: f ? (["carre", "couettes", "long"] as const)[(i / 2) % 3] : (["court", "degrade", "court"] as const)[(i - 1) / 2], tenue: "manteau", haut: ["#5A6E8E", "#8A4A4E", "#C89A4A", "#4E7266", "#6A5A7E", "#7A6A5A"][i], bas: "#34384A", pied: "#241E1E", c2: "#E8E0D2" }, F("normal", "doux", "ferme"), [[-4.5, -2.65, -1.05, 0.4, 1.95, 3.85][i], y, z + 0.35 * (i % 2)], 0.04 * (2.5 - i), { ech: en ? 0.7 : 0.98, figurant: true, g: i * 1.7, regard: [0.4, 1.4, z + 6], bg: [-0.12, -0.12, -0.72], bd: [-0.12, -0.12, -0.72] }); });
 
 // ------------------------------------------------------------------ L'archiviste aux gants blancs
 const ARCHI: Style = { peau: "#8A5A3E", iris: "#3A2A1E", poil: "#1E1A1A", coupe: "degrade", tenue: "blouse", haut: "#BECAD6", bas: "#2E3A4E", pied: "#1E1E26", c2: "#E8EDF2", acc: ["lunettes"] };
@@ -92,7 +92,7 @@ function archiviste(d: Donnees, T: number, s: Seg): ActeurM {
   const k = K(d);
   if (s === "CAH-1") { const M = couvercleM(0.82 * k01(T, k.couvercle, k.couvercle + 0.95)); return tient(T, "archiviste", ARCHI, F("bas", "plat", "ferme"), [BOITE[0], 0, -1.08], 0, { md: pt(M, [-0.64, 0.02, -0.5]), mg: pt(M, [0.64, 0.02, -0.5]), tete: [0, 0.4, 0], torse: 0.1, plus: gants }); }
   const S = sonde(d, T), a = k01(T, k.crache, k.arret), b = k01(T, k.arret, k.arret + 0.35);
-  const D: V3 = [mel(-0.98, -0.72, a) - 0.1 * b, mel(2.0, 1.86, a) + 0.22 * b, mel(-0.42, -0.12, a) - 0.26 * b];
+  const D: V3 = [mel(-0.98, -0.72, a) - 0.1 * b, mel(2.2, 2.02, a) + 0.16 * b, mel(-0.42, -0.12, a) - 0.26 * b];
   return tient(T, "archiviste", ARCHI, b > 0.4 ? F("grand", "inquiet", "pince", [0.3, 0.3]) : a > 0.2 ? F("normal", "inquiet", "ferme", [0.3, 0.4]) : F("bas", "plat", "ferme"), [-0.3, 0, -1.12], 0.12, { md: D, mg: [S[0] + 0.02, S[1], S[2] - 0.06], tete: [mel(0.12, 0.42, b), mel(0.3, 0.08, b), 0], torse: 0.1 - 0.06 * b, plus: gants });
 }
 
@@ -116,7 +116,7 @@ const jouer = (d: Donnees, T: number): ActeurM[] => {
   switch (s) {
     case "GRA-1": {
       const J = trajet([[5.3, 1.95], [0.75, 1.5]], a - 0.55, 1.62, { ryFin: -PI * 0.6 }), m = suit(J, T, EM_, () => 0, { amp: 0.7, regard: [-1.9, 1.7, 0.6] });
-      const J2 = trajet([[13, 2.7], [8.4, 2.75]], a - 1, 1.25), n = suit(J2, T, 1.03, () => 0, { amp: 0.6 });
+      const J2 = trajet([[14.2, 2.25], [6.4, 2.2]], a - 1, 1.25), n = suit(J2, T, 1.03, () => 0, { amp: 0.6 });
       return [femme("marie", m.p, m.ry, EM_, m.pose, MANTEAU, oeil(V.regarde, T, 1)), { ...tient(T, "passant", { ...GENS.ostwald }, F("normal", "plat", "ferme"), n.p, n.ry, { figurant: true, ech: 1.03 }), pose: n.pose, sq: squelette(n.p, n.ry, n.pose, 1.03) }];
     }
     case "GRA-2": return [];
@@ -127,7 +127,7 @@ const jouer = (d: Donnees, T: number): ActeurM[] => {
     }
     case "AME-2": {
       const w = k01(T, k.sourire, k.sourire + 0.4), R: V3 = [mel(-6, 1.9, w), mel(2.7, 2.35, w), mel(9, 3.6, w)];
-      const gens = [[-3.1, -3.3, 0.5], [-4.1, -3.0, 0.9]].map(([x, z, ry], i) => tient(T, `voyageur${i}`, { ...savant(i * 7 + 3).s, tenue: "manteau", acc: i ? undefined : ["chapeau"], c3: "#5A4A3E" }, F("normal", "haut", "doux"), [x, 0, z], ry - 0.6, { figurant: true, femme: i === 1, regard: [-8, 3, 6], bg: [-0.1, 0.02, -0.5], bd: [-0.1, 0.02, -0.5] }));
+      const gens = [[-2.7, -3.5, 0.5], [-4.7, -3.0, 0.9]].map(([x, z, ry], i) => tient(T, `voyageur${i}`, { ...savant(i * 7 + 3).s, tenue: "manteau", acc: i ? undefined : ["chapeau"], c3: "#5A4A3E" }, F("normal", "haut", "doux"), [x, 0, z], ry - 0.6, { figurant: true, femme: i === 1, regard: [-8, 3, 6], bg: [-0.1, 0.02, -0.5], bd: [-0.1, 0.02, -0.5] }));
       return [tient(T, "marie", MANTEAU, oeil(w > 0.5 ? V.sourit : V.calme, T, 2), [0.35, 0, 0], 0.12, { femme: true, ech: EM_, regard: R, mg: [0.72, RAMBARDE.y + 0.06, RAMBARDE.z - 0.02], md: [-0.12, RAMBARDE.y + 0.06, RAMBARDE.z - 0.02], torse: 0.07, plus: (L) => { void L; } }), ...gens];
     }
     case "AME-3": return chaine(d, T);

@@ -195,7 +195,7 @@ function combat(d: Donnees, T: number): ActeurM[] {
   const vu: V3 | undefined = T >= cut(d, 1, 157) && T < cut(d, 1, 164) ? [D.p2[0] - (sD * (D.p2[2] - D.p1[2]) * 1.0) / lD, 2.25, D.p2[2] + (sD * (D.p2[0] - D.p1[0]) * 1.0) / lD] : undefined;
   const jug = T >= cut(d, 1, 164), z = jug ? -1.0 : 0;
   const at = (p: V3): V3 => [p[0], p[1], p[2] + z], pr: V3 = [1.0, h, jug ? -2.1 : -1.95];
-  return [...juges, boxeur(T, { id: "ali", p: at(D.p1), ry: D.ry1, ech: EN, style: ALI.enfantBoxe, face: F("plisse", "colere", "pince", [0, 0], ["sueur"]), regard: vu, garde: vu ? 0.02 : undefined }, co), boxeur(T, { id: "rival", p: at(D.p2), ry: D.ry2, ech: EN, style: QUI.rival, face: F("plisse", "plat", "pince", [0, 0], ["sueur"]), jeu: "pesant" }, co), tient("arbitre", pr, -0.3, 1, QUI.arbitre, F("normal", "plat", "ferme"), T, { regard: [0, 2, 0], torse: 0.2, bg: [-0.5, 0.3, -0.5], bd: [-0.5, 0.3, -0.5] })];
+  return [...juges, boxeur(T, { id: "ali", p: at(D.p1), ry: D.ry1, ech: EN, style: ALI.enfantBoxe, face: vu ? F("normal", "colere", "sourire", [0, 0], ["sueur"]) : F("plisse", "colere", "pince", [0, 0], ["sueur"]), regard: vu, garde: vu ? -1.1 : undefined }, co), boxeur(T, { id: "rival", p: at(D.p2), ry: D.ry2, ech: EN, style: QUI.rival, face: F("plisse", "plat", "pince", [0, 0], ["sueur"]), jeu: "pesant" }, co), tient("arbitre", pr, -0.3, 1, QUI.arbitre, F("normal", "plat", "ferme"), T, { regard: [0, 2, 0], torse: 0.2, bg: [-0.5, 0.3, -0.5], bd: [-0.5, 0.3, -0.5] })];
 }
 
 // ------------------------------------------------------------------ L'école

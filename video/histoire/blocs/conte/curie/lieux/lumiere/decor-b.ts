@@ -69,7 +69,7 @@ export const plumePosee = (L: ListeO, p: V3, ry: number): void => plume(L, tr(nu
 
 // ================================================================== Stockholm, décembre 1935 : grande salle bleu et or. Scène à z < -4,4 (y = 0,9)
 export const SCENE = { y: 0.9, z: -5.7 }, RANG0 = -1.2, VIDE: V3 = [1.35, 0, RANG0];
-export const PLACES: V3[] = []; for (let r = 0; r < 3; r++) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) if (r || s < 0 || i) PLACES.push([s * (1.35 + i * 1.35), 0, RANG0 + r * 1.85]);
+export const PLACES: V3[] = []; for (let r = 0; r < 3; r++) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) if (r || s < 0 || i) PLACES.push([s * (1.35 + i * 1.88), 0, RANG0 + r * 1.85]);
 export function stockholm(): ListeO {
   const L = liste(), B = poser(L), y = SCENE.y;
   sol(L, 0, 2, 26, 26, "#B08A5C", "parquet"); B([0, 0.012, 1.6], [1.7, 0.02, 12], "#8A2E38", "laine"); for (const s of [-1, 1]) B([s * 0.78, 0.016, 1.6], [0.06, 0.02, 12], "#D8A848", "laine");

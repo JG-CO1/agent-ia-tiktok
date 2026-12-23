@@ -90,7 +90,7 @@ function faire(d: Donnees) {
   return {
     ostwaldCour: trajet([[8.4, 3.0], [4.6, 3.0], [2.4, 1.7], [2.0, -0.4]], deb(d, "CAB-1") - 2.1, 1.7, { ry0: -PI / 2 }),
     ostwald: trajet([[10.2, 1.0], [7.9, 1.0], [6.2, 1.35], [4.75, 2.25]], deb(d, "CAB-2") - 0.25, 1.95, { ry0: -PI / 2, ryFin: -1.05 }),
-    marie6: trajet([[-1.0, -4.22], [-2.5, -4.22]], K(d).deuxieme - 1.1, 2.4, { ry0: -PI / 2, ryFin: -0.35 }),
+    marie6: trajet([[-1.0, -4.34], [-2.5, -4.34]], K(d).deuxieme - 1.1, 2.4, { ry0: -PI / 2, ryFin: -0.35 }),
   };
 }
 export const chemins = (d: Donnees): Record<"ostwaldCour" | "ostwald" | "marie6", Trajet> => mem.get(d) ?? (mem.set(d, faire(d)), mem.get(d)!);
@@ -176,7 +176,7 @@ function joue(d: Donnees, T: number): Jeu {
     }
     case "POL-6": {
       const v = k01(T, k.deuxieme - 0.35, k.deuxieme - 0.05), w = k01(T, a, a + 0.25), j = suit(chemins(d).marie6, T, 1);
-      const q: Pose = { ...j.pose, tete: [mel(0, -0.35, v), 0.05, 0], bg: mixM(mixM(j.pose.bg, [-0.75, -0.2, -1.85], w), [-1.7, -0.2, -1.4], v), bd: mixM(mixM(j.pose.bd, [-0.75, -0.2, -1.85], w), [-1.7, -0.2, -1.4], v) };
+      const q: Pose = { ...j.pose, tete: [mel(0, -0.35, v), 0.05, 0], bg: mixM(mixM(j.pose.bg, [-0.55, 0.02, -1.6], w), [-1.7, -0.2, -1.4], v), bd: mixM(mixM(j.pose.bd, [-0.55, 0.02, -1.6], w), [-1.7, -0.2, -1.4], v) };
       return J(femme("marie", j.p, j.ry, 1, q, LABO, F("grand", "haut", v > 0.4 ? "rire" : "o", [0, 0]), { ouv: v > 0.4 ? 1 : 0 }), pierre(T, F("grand", "haut", v > 0.3 ? "rire" : "o", [0, 0.1]), [-4.5, 0, -4.2], { ry: 0.2, torse: mel(0.2, 0.05, v), tete: [mel(0.15, 0.4, v), 0.1, 0], g: [ELEC[0] + 0.1, 2.0, ELEC[2] - 0.05], kg: 0.75 + 0.25 * v, bd: mixM([-0.5, 0.1, -1.0], G.victoire(0.5), v), ouv: v > 0.3 ? 2 : 0 }));
     }
     case "POL-7": return J(marie(T, F("grand", "haut", "doux", [0, 0.15]), [-2.35, 0, -4.18], { ry: 0.3, torse: 0.34, tete: [0.12, 0.06, 0.05], bg: [-0.5, 0, -1.2], bd: [-0.5, 0, -1.2], plus: (L, sq) => reflets(L, sq, 0.8) }));

@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Rendu complet d'une vidéo longue : code figé, un seul paquet, tranches de 450 images rendues deux par deux (un rendu n'occupe qu'un cœur sur quatre),
+# Rendu complet d'une vidéo longue : code figé, un seul paquet, tranches de 450 images rendues quatre par quatre (un rendu n'occupe qu'un cœur sur quatre),
 # puis recollage en segments histoires/sorties/<id>/seg/seg-NN.mp4 (un par chapitre, sans son). Reprise : relancer la même commande.
 # Repartir d'un code neuf : effacer /tmp/longue-<id> et histoires/sorties/<id>/seg.   Usage : scripts/rendu-longue.sh <id>
+# CHAPITRES="02 03" : ne rend que ces segments (chapitres dont les lieux sont finis), sans recoller ; relancer sans CHAPITRES pour le reste.
 set -euo pipefail
 cd "$(dirname "$0")/.."; R=$PWD ID=$1 D=${TMP_RENDU:-/tmp/longue-$1}; SEG="$R/histoires/sorties/$ID/seg"
+# le noyau regroupe sinon les processus par session et ignore les priorités : le rendu n'aurait pas plus de temps qu'une planche
+echo 0 2>/dev/null > /proc/sys/kernel/sched_autogroup_enabled || true
 mkdir -p "$D" "$SEG/tr"
 exec 9>/tmp/rendu.lock; flock 9   # un seul rendu complet à la fois
 bash scripts/figer-code.sh "$D/code"
@@ -11,10 +14,12 @@ export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
 [ -s "$RENDER_PAQUET/index.html" ] || rm -rf "$RENDER_PAQUET"
 for passe in 1 2 3; do # une tranche qui échoue (page fermée, délai) est refaite
   (cd "$D/code" && npx tsx scripts/longue/rendre.ts "$ID" --tranches "${TRANCHE:-450}")
+  [ -z "${CHAPITRES:-}" ] || { grep -E "seg-($(echo $CHAPITRES | tr " " "|"))-" "$SEG/tr/manquantes.txt" > "$SEG/tr/m.txt" || true; mv "$SEG/tr/m.txt" "$SEG/tr/manquantes.txt"; }
   xargs -r -P "${RENDER_PARALLELE:-4}" -a "$SEG/tr/manquantes.txt" -I{} sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$2" --plage "$3"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$D/code" "$ID" {} && break
   [ $passe -lt 3 ] || { echo "ÉCHEC : des tranches de $ID manquent"; exit 1; }
 done
 exec 9>&-
+[ -z "${CHAPITRES:-}" ] || { echo "chapitres $CHAPITRES rendus"; exit 0; }
 # recollage : le nombre d'images de chaque tranche est vérifié
 rm -f "$SEG"/tr/liste-*.txt
 while read -r i f m; do
