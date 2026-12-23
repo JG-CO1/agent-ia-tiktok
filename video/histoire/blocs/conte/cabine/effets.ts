@@ -109,8 +109,8 @@ const RYF = Math.atan2(CAM0.pos[0] - FENTE[0], CAM0.pos[2] - FENTE[2]);
 type Fente = { p: V3; ry: number };
 export const FENTE0: Fente = { p: FENTE, ry: RYF };
 /** « On était quatre » : même cadre que l'image 0, plus large (ils sont quatre derrière la bande). */
-export const CAM4 = viser([-0.5, 2.5, 5.2], [0, 1.6, 0], 50, 0.62, 0.45) as Cam;
-const F4: V3 = devant(CAM4, -0.6, 0.72, 1.9);
+export const CAM4 = viser([-0.4, 2.55, 6.3], [0, 1.6, 0], 50, 0.615, 0.46) as Cam;
+const F4: V3 = devant(CAM4, -0.67, 0.72, 2.3);
 export const FENTE4: Fente = { p: F4, ry: Math.atan2(CAM4.pos[0] - F4[0], CAM4.pos[2] - F4[2]) };
 /** Repère de la bande qui sort de la fente (`k` 0..1 sortie). */
 export const bandeFente = (k: number, f: Fente = FENTE0): M4 => tr(null, [f.p[0], f.p[1] + (1 - k) * H_BANDE, f.p[2]], [0, f.ry, 0]);

@@ -12,7 +12,7 @@ import {
   CALIN_CH, COURSE, E, ECH, GP_J, LIT_H, PELUCHE, LOU_E, LOU_G, PAPA_C, PORTE_X, PULL_E, RETOUR, SEUIL, TRAVERSE, VENDEUR, dit, magie, seg, souvenir, t, trotte, type Donnees,
 } from "./histoire";
 import { add, doigts, loc, mv, pas, tient, vers, type SqP } from "./outils";
-import { HANCHES, JOINTES, LARGES, LEVEES, LM, OUVERTES, REPOS, bout, chemin, dandine, etreinte, geo, jusqua, melF, porte, ptM, traine, vague, versMonde, type Fab, type Pull } from "./pull";
+import { HANCHES, JOINTES, LARGES, LEVEES, LM, REPOS, bout, chemin, dandine, etreinte, geo, jusqua, melF, porte, ptM, traine, vague, versMonde, type Fab, type Pull } from "./pull";
 import { DAME_P } from "./decors";
 
 type Haut = Partial<Pose>;
@@ -91,6 +91,8 @@ export function pullDe(d: Donnees, T: number): Pull | null {
   caches.set(d, { T, p });
   return p;
 }
+/** « Viens là » : les deux manches ouvertes vers l'avant (assez étroit pour tenir ENTIER dans l'image). */
+const ACCUEIL: Fab = chemin([[0.74, 1.2, 0.16], [1.0, 1.3, 0.5], [1.14, 1.42, 0.92], [1.1, 1.52, 1.4]]);
 const resp = (T: number, a = 0.02, w = 2.0) => 1 + a * Math.sin(T * w);
 /** Coup de manche contre la porte : 0 = reculée, 1 = contre le bois. */
 export const toc = (d: Donnees, T: number): number => { let k = 0; for (const x of E(d).toc) k = Math.max(k, T < x ? k01(T, x - 0.13, x) : 1 - 0.75 * k01(T, x + 0.05, x + 0.3)); return k; };
@@ -161,7 +163,7 @@ function calculePull(d: Donnees, T: number): Pull | null {
   if (s === "visio") { const m = jusqua([[0.62, 0.7, 0.22], [0.76, 0.45, 0.5], [0.62, 0.36, 0.76], [0.31, 0.42, 0.9]]), v = 0.02 * Math.sin(T * 2.1); return { ...lit, col: [0.82 + v, 0.1, 0.06], flexion: 0.12, g: m, d: m }; }
   if (s === "huit" || s === "serre") {
     const k = k01(T, e.ouvreBras, e.ouvreBras + 0.75), a = k01(T, e.contact - 0.12, e.contact + 0.3), b = k01(T, e.contact, e.ferme), se = T > e.ferme ? 0.5 + 0.5 * Math.sin((T - e.ferme) * 2.2) : 0, choc = 0.12 * fen(T, e.contact, e.contact + 0.08, e.contact + 0.1, e.contact + 0.5);
-    const ouv = vague(melF(REPOS, OUVERTES, k, 0.55), T, 0.05, 2.4), h = etreinte(b, { ...HUG_CH, serre: se });
+    const ouv = vague(melF(REPOS, ACCUEIL, k, 0.55), T, 0.05, 2.4), h = etreinte(b, { ...HUG_CH, serre: se });
     return { ...lit, tangage: -choc, col: [mel(mel(0.95, 0.3, k), 0.42, a), mel(-0.35 * (1 - k), 0.1, a), 0.62 * a], flexion: mel(0.14, 0.24, a), haut: mel(1, 1.06, k), g: melF(ouv, h, a, 0.2), d: melF(ouv, h, a, 0.2) };
   }
   if (s === "abonne" || s === "question") {

@@ -57,11 +57,11 @@ export const LOUEUR: V3 = [2.1, 0, -1.23];
 /** pendant l'accroche et la balade, le loueur range son étal, hors du chemin */
 export const LOUEUR_FOND: V3 = [2.95, 0, -0.95];
 /** au milieu de la rue, il voit tout arriver (scènes 5 à 7) */
-export const LOUEUR_RUE: V3 = [1.5, 0, -2.75];
+export const LOUEUR_RUE: V3 = [1.48, 0, -1.9];
 export const LINA2: V3 = [0.66, 0, -1.2], LINA3: V3 = [-0.42, 0, 0.35], LINA5: V3 = [0.25, 0, 0.85];
 /** les six occupés */
 export const BANC: V3 = [-1.85, 0, -3.3], RY_BANC = 0.35;
-export const NOE: V3 = [-1.84, 0, -1.5], ZOE: V3 = [-1.08, 0, -2.2], BILLES: V3 = [-1.3, 0, -1.05];
+export const NOE: V3 = [-1.84, 0, -1.5], ZOE: V3 = [-0.94, 0, -2.32], BILLES: V3 = [-1.3, 0, -1.05];
 export const DAME: V3 = [0.9, 0, -4.3], LIVREUR: V3 = [-0.95, 0, -5.2];
 export const ETAL_F: V3 = [2.15, 0, -5.5], FLEURISTE: V3 = [2.1, 0, -6.55];
 /** Lina s'en va fièrement, le nuage au bout de la laisse */

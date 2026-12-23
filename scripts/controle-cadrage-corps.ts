@@ -40,6 +40,8 @@ type Releve = { T: number; cam: Cam; gens: Vu[]; cle?: Vu; genre: "entier" | "co
       const tete = cadre(cam, [c.tete], ASPECT), vis = visibles(cam.pos, P.map((p) => c[p]), c.tete, S);
       gens.push({ id: a.id, tout: cadre(cam, vis, ASPECT), tete, parle: T - (parole.get(a.id) ?? -9) < 0.35, bassin: dedans(centre(cam, c.bassin, ASPECT)), boites: vis, aire: tete.y1 - tete.y0 });
     }
+    // une foule qui murmure (6 personnes ou plus, 3 bouches ou plus) : personne n'y « parle » pour de bon, sauf la plus grande tête entière ; les bords de la foule peuvent sortir du cadre
+    if (gens.length >= 6 && gens.filter((g) => g.parle).length >= 3) { const chef = gens.filter((g) => g.parle && depasse(g.tete) <= 0).sort((x, y) => y.aire - x.aire)[0]; for (const g of gens) if (g !== chef) g.parle = false; }
     // personnage principal : celui qui parle, sinon la plus grande tête visible
     const cle = [...gens].filter((g) => depasse(g.tete) < 0.5).sort((x, y) => Number(y.parle) - Number(x.parle) || y.aire - x.aire)[0];
     const genre = !cle ? "sans personnage" : depasse(cle.tout) <= 0 ? "entier" : cle.bassin ? "coupé" : "gros plan";

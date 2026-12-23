@@ -45,7 +45,7 @@ export const PLANS_CABINE: PlanGen[] = [
     return v([ph[0] + (n[0] - ph[0]) * l, ph[1] + 0.02, ph[2] + (n[2] - ph[2]) * l], ph, 45, BLANC, { sy: 0.4, flou: 0.006 });
   }),
   // 3 — mon jumeau : des baskets identiques aux visages identiques
-  P("enzo", "Mon jumeau, Enzo", 1, 11, (c) => { const k = lisse((c.p - 0.1) / 0.6); return v([mel(-8.9, -9.9, k), mel(0.8, 1.75, k), mel(0.3, 0, k)], [-4.55, mel(1.25, 1.4, k), 0], 50, { ...GARE, ...DORE, expo: 1.06 }, { sy: mel(0.47, 0.52, k), flou: 0.004 }); }),
+  P("enzo", "Mon jumeau, Enzo", 1, 11, (c) => { const k = lisse((c.p - 0.1) / 0.6); return v([mel(-9.75, -10.3, k), mel(0.75, 1.75, k), mel(0.45, 0, k)], [-4.55, mel(1.25, 1.4, k), 0], 50, { ...GARE, ...DORE, expo: 1.06 }, { sy: mel(0.47, 0.52, k), flou: 0.004 }); }),
   // 4 — huit cents bornes
   P("bornes", "Huit cents bornes", 2, 0, (c) => v([mel(-0.36, -0.42, lisse(c.p)), 1.98, mel(3.5, 3.2, lisse(c.p))], [-0.7, 1.92, 0.4], 50, JOUET, { sx: 0.27, sy: 0.43, flou: 0.0014, focus: 4.6 })),
   // 5 — la maison se fend comme un gâteau
@@ -81,7 +81,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 18 — RE. TOUR. NE. TOI. : une photo par syllabe
   P("syllabes", "RE. TOUR. NE. TOI.", 6, 11, (c) => {
     const n = nSyl(D(c), c.T), q = 0.05 * Math.min(1, (c.T - E(D(c)).syl[n]) / 0.6);
-    const K: Array<[V3, V3, number]> = [[[0.05, 1.85, 5.0 - q], [0.12, 1.4, -0.3], 52], [[0.2, 1.85, 4.8 - q], [0.27, 1.4, -0.3], 51], [[0.34, 1.85, 4.7 - q], [0.24, 1.4, -0.3], 50], [[0.44, 1.8, 4.55 - q], [0.23, 1.4, -0.3], 50]];
+    const K: Array<[V3, V3, number]> = [[[0.05, 1.85, 5.0 - q], [0.02, 1.4, -0.3], 52], [[0.2, 1.85, 4.9 - q], [0.14, 1.4, -0.3], 51], [[0.34, 1.85, 4.85 - q], [0.12, 1.4, -0.3], 50], [[0.44, 1.8, 4.75 - q], [0.11, 1.4, -0.3], 50]];
     const [p, s, fov] = K[n]; return v(p, s, fov, { ...BLANC, vignette: 0.12, expo: 1.16 }, { sy: 0.47, flou: 0.0018 });
   }),
   // 19 — « Retourne-toi ? »
@@ -91,7 +91,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 21 — le long du rideau, jusqu'au sol : ses chaussures, puis les miennes
   P("sous", "Deux chaussures, les mêmes que les miennes", 8, 5, (c) => {
     const e = E(D(c)), a = lisse((c.T - e.sous - 0.25) / (e.chaussures - e.sous + 0.1)), x0 = e.miennes - 0.12;
-    if (c.T < x0) return v(mel3([4.3, 1.95, 2.3], [3.0, 0.95, 1.5], a), mel3([0.1, 1.3, -0.55], [0.5, 0.42, -1.05], a), mel(50, 44, a), PEUR, { sy: mel(0.47, 0.45, a), flou: 0.0026 });
+    if (c.T < x0) return v(mel3([4.7, 1.95, 2.55], [3.0, 0.95, 1.5], a), mel3([0.24, 1.3, -0.62], [0.5, 0.42, -1.05], a), mel(50, 44, a), PEUR, { sy: mel(0.47, 0.45, a), flou: 0.0026 });
     // « les mêmes que les miennes » : coupe sur les deux paires
     const b = lisse((c.T - x0) / 1.2); return v([mel(2.5, 2.2, b), 1.05, mel(-0.35, -0.45, b)], [0.25, -0.1, -0.9], 60, PEUR, { sy: 0.45, flou: 0.0026 });
   }),
@@ -100,7 +100,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 23 — la cabine s'emballe
   P("depuis", "La cabine s'emballe", 10, 0, (c) => v(plus([0.03, 1.9, mel(4.0, 4.5, lisse(c.p))], secousse(c.T, 0.05)), [0, 1.86, 0.2], 52, ecl(DORE, flash(D(c), c.T) * 0.6), { sy: 0.41, flou: 0.0018 })),
   // 24 — des centaines de bandes s'envolent dans la gare
-  P("fou", "Le tourbillon de photos dans la gare", 10, 4, (c) => v(plus([mel(-12.8, -12.3, lisse(c.p)), mel(1.5, 1.8, lisse(c.p)), mel(0.9, 0.6, lisse(c.p))], secousse(c.T, 0.03)), [-2.0, mel(2.5, 3.0, lisse(c.p)), 0], 60, { ...GARE, expo: 1.06, bloom: 0.14 }, { sy: 0.5, flou: 0.0012, focus: 7 })),
+  P("fou", "Le tourbillon de photos dans la gare", 10, 4, (c) => v(plus([mel(-12.7, -13.4, lisse(c.p)), mel(1.5, 1.8, lisse(c.p)), mel(0.7, 0.4, lisse(c.p))], secousse(c.T, 0.03)), [-2.0, mel(2.5, 3.0, lisse(c.p)), 0], 60, { ...GARE, expo: 1.06, bloom: 0.14 }, { sy: 0.5, flou: 0.0012, focus: 7 })),
   // 25 — caché derrière : la cabine en coupe
   P("cache", "Caché derrière", 10, 8, (c) => v([mel(5.7, 5.3, lisse(c.p)), 2.35, mel(3.95, 3.65, lisse(c.p))], [0.18, 1.5, -0.6], 46, ecl(DORE, flash(D(c), c.T)), { sy: 0.45, flou: 0.002 })),
   // 26 — huit cents bornes de train
@@ -111,14 +111,14 @@ export const PLANS_CABINE: PlanGen[] = [
   P("dehors", "Dehors, papa. Et maman.", 11, 0, (c) => {
     const e = E(D(c)), k = lisse((c.T - e.papa + 0.6) / 0.95), a = lisse((c.T - e.papa + 0.45) / 0.55), b = lisse((c.T - e.maman + 0.45) / 0.5), [Pa, Ma] = PARENTS;
     const s = mel3(mel3([-5.6, 1.6, 0], [Pa[0], 1.35, Pa[2] - 0.25], a), [Ma[0], 1.35, Ma[2] + 0.25], b);
-    return v([mel(1.05, -1.35, k), mel(1.85, 1.95, k), mel(0, -0.25 + 0.5 * b, k)], s, mel(66, 52, a), GARE, { sy: mel(0.44, 0.47, a), flou: 0.003 });
+    return v([mel(1.05, -1.35, k), mel(1.85, 1.95, k), mel(0, -0.25 + 0.5 * b, k)], s, mel(70, 53, a), GARE, { sy: mel(0.44, 0.47, a), flou: 0.003 });
   }),
   // 29 — dans la même gare, au même endroit
   P("memeGare", "Dans la même gare, au même endroit", 11, 6, (c) => {
     const e = E(D(c));
-    if (c.T < e.endroit - 0.08) return v([mel(1.12, 0.98, lisse(c.p)), 2.0, 0], [-6, 1.75, 0], 66, GARE, { sy: 0.45, flou: 0.0016, focus: 6.2 });
+    if (c.T < e.endroit - 0.08) return v([mel(1.12, 0.98, lisse(c.p)), 2.0, 0], [-6, 1.75, 0], 70, GARE, { sy: 0.45, flou: 0.0016, focus: 6.2 });
     const k = lisse((c.T - e.endroit + 0.08) / 1.4); // papa et maman, enfin côte à côte
-    return v([mel(-0.95, -1.3, k), 1.9, 0], [-6.1, 1.4, 0], 58, { ...GARE, ...DORE, expo: 1.04 }, { sy: 0.47, flou: 0.004 });
+    return v([mel(-0.7, -1.05, k), 1.9, 0], [-6.1, 1.4, 0], 58, { ...GARE, ...DORE, expo: 1.04 }, { sy: 0.47, flou: 0.004 });
   }),
   // 30 — on était quatre
   P("quatre", "On était quatre", 12, 0, (c) => {
