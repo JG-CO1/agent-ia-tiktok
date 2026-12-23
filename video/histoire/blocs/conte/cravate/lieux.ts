@@ -85,7 +85,7 @@ function refuge(): ListeO {
   }
   // la porte ouverte de sa cage, son ardoise
   const M = tr(null, [1.1, 0, -0.12], [0, -1.15, 0]); for (let i = 0; i <= 9; i++) cy(L, [i * 0.22, 2.11, 0], [0.032, 1.36, 0.032], bar, "metal", undefined, M, undefined, false); for (const y of [1.44, 2.11, 2.78]) bx(L, [1.0, y, 0], [2.0, 0.045, 0.04], bar, "metal", undefined, M, undefined, false);
-  pq(L, [-0.24, 1.12, -0.09], [1.2, 0.4], texPanneau({ lignes: ["PATATE"], fond: "#24443E", encre: "#FFF6E0", bord: "#C89A5A", ratio: 0.336, neuf: true }), {});
+  pq(L, [-0.12, 1.1, -0.09], [1.2, 0.4], texPanneau({ lignes: ["PATATE"], fond: "#24443E", encre: "#FFF6E0", bord: "#C89A5A", ratio: 0.336, neuf: true }), {});
   cy(L, [-0.66, 1.5, -0.4], [0.32, 0.12, 0.32], "#3A86D8", "lisse", undefined, null, undefined, false);
   suspension(L, [-1.6, 4.3, 1.6], 5.6, "#F2F2EE"); suspension(L, [2.0, 4.3, 1.6], 5.6, "#F2F2EE"); bx(L, [3.0, 0.5, 1.4], [1.2, 1.0, 0.8], "#D8A05A", "papier", [0, 0.3, 0], null, undefined, "carton"); bx(L, [-3.6, 0.35, 1.2], [0.9, 0.7, 0.6], "#E8DCC4", "papier", [0, -0.3, 0], null, undefined, "sac");
   return L;
@@ -206,7 +206,7 @@ function marcel(miroir = false): ListeO {
   // meuble d'entrée où grimpe le chaton, patères, chapeau, pendule, photos
   bx(L, [-1.25, 0.68, 0.6], [1.5, 1.24, 0.66], "#6A3E22", "bois", undefined, null, undefined, "meuble"); bx(L, [-1.25, 1.33, 0.6], [1.62, 0.07, 0.76], "#8A5630", "bois", undefined, null, undefined, "meuble");
   bx(L, [-1.35, 3.0, 5.06], [1.7, 0.14, 0.1], "#6A3E22", "bois", undefined, null, undefined, false); manteau(L, [-1.75, 2.95, 4.98], "#6A5A44", PI); boule(L, [-1.0, 3.12, 4.9], [0.6, 0.2, 0.5], "#4A4038", "tissu"); cy(L, [-1.0, 3.08, 4.9], [0.8, 0.05, 0.7], "#4A4038", "tissu", undefined, null, undefined, false);
-  cadre(L, [2.4, 2.7, 5.06], PI, [1.1, 0.88], texPhoto(1), "#8A5A34"); cadre(L, [3.6, 2.8, 5.06], PI, [0.8, 0.64], texPhoto(3), "#D8B44A"); plante(L, [2.3, 0, 4.4], 1.6, 0, "#C86A3E", 7); if (!miroir) { cadre(L, [0.05, 2.5, 0.12], 0, [1.5, 2.1], texNuitMiroir(), "#D8B060"); cadre(L, [-1.9, 3.1, 0.12], 0, [0.8, 0.64], texPhoto(2), "#8A5A34"); } lampadaireSalon(L, [2.2, 0, 0.8], 1);
+  cadre(L, [2.4, 2.7, 5.06], PI, [1.1, 0.88], texPhoto(1), "#8A5A34"); cadre(L, [3.6, 2.8, 5.06], PI, [0.8, 0.64], texPhoto(3), "#D8B44A"); plante(L, [2.3, 0, 4.4], 1.6, 0, "#C86A3E", 7); if (!miroir) { cadre(L, [0.05, 2.5, 0.12], 0, [1.5, 2.1], texNuitMiroir(), "#D8B060"); cadre(L, [-1.9, 3.1, 0.12], 0, [0.8, 0.64], texPhoto(2), "#8A5A34"); } lampadaireSalon(L, [4.6, 0, 4.4], 1);
   // la commode du tiroir (corps ouvert en haut : le tiroir est dessiné à part)
   bx(L, [-3.3, 0.21, 1.55], [0.72, 0.42, 1.7], "#7A4628", "bois", undefined, null, undefined, "commode"); bx(L, [-3.62, 0.62, 1.55], [0.08, 0.4, 1.7], "#7A4628", "bois", undefined, null, undefined, false); for (const z of [0.72, 2.38]) bx(L, [-3.3, 0.62, z], [0.72, 0.4, 0.06], "#7A4628", "bois", undefined, null, undefined, false);
   bx(L, [-4.6, 1.8, 3.4], [0.7, 3.6, 1.6], "#6A3E22", "bois", undefined, null, undefined, "armoire");

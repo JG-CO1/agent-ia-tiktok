@@ -53,7 +53,7 @@ CHOIX = [
  "Aucune citation inventée : ce qui est rapporté l'est au style indirect.",
  "Les disputes avec les arbitres, les amendes et la vie privée ne sont pas racontées : elles n'apportent rien au fil du récit.",
  'La mort de Yetunde Price est dite en une phrase, sans image et sans détail.',
- "Le retour de 2026 (double au Queen's en juin, US Open avec Venus en septembre) : À VÉRIFIER sur une page entière avant les voix.",
+ "Le retour de 2026 est recoupé par plusieurs médias, lus dans les extraits d'un moteur de recherche le 23/12/2026 (leurs pages entières ne s'ouvrent pas depuis l'atelier) : première victoire en double au Queen's le 9 juin 2026 avec Victoria Mboko (Olympics.com, « Serena Williams roars to life in tennis comeback, earning doubles victory ») ; US Open, 4 septembre 2026, avec Venus : défaite au premier tour contre Chan Hao-ching et Maya Joint au jeu décisif du troisième set, 10 points à 7, après plus de trois heures (CBS News, Yahoo Sports, ESPN, Just Women's Sports).",
 ]
 
 if __name__ == "__main__":

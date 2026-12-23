@@ -12,6 +12,8 @@ export type { ActeurM, Face, Style, Fam, ListeO, M4, Mb, Pose, V3 };
 
 /** Boîte et cylindre TRAVERSABLES (petits détails, tissu, papier). */
 export const B = (L: ListeO, p: V3, s: V3, c: string, k: Fam = "mat", r?: V3, M: M4 | null = null, lum?: number): void => bx(L, p, s, c, k, r, M, lum, false);
+/** Longue bande le long de x, en tronçons de 6 u au plus : une lame très longue et très mince qui traverse le plan de la caméra peut donner des pixels noirs. `haut` = y du dessus, `e` = épaisseur (≥ 0,05, enfoncée dans le sol). */
+export const bande = (L: ListeO, haut: number, z: number, l: number, e: number, w: number, c: string, k: Fam = "mat"): void => { const n = Math.ceil(l / 6), d = l / n; for (let i = 0; i < n; i++) B(L, [-l / 2 + (i + 0.5) * d, haut - e / 2, z], [d + 0.01, e, w], c, k); };
 export const C = (L: ListeO, p: V3, s: V3, c: string, k: Fam = "mat", r?: V3, M: M4 | null = null, lum?: number): void => cy(L, p, s, c, k, r, M, lum, false);
 
 // ------------------------------------------------------------------ Gens

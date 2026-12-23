@@ -96,9 +96,9 @@ async function main() {
   const dec = spec.decalage_mots ?? -0.13;
   for (const w of mots) { w.debut = Math.max(0.02, w.debut + dec); w.fin = Math.max(w.debut + 0.05, w.fin + dec); }
   const originaux = spec.scenes.flatMap((sc) => sc.texte.split(/\s+/).filter(Boolean));
-  // une prononciation peut dire un mot écrit en plusieurs mots (« McNeil » → « Mac Nil ») : on les réunit
-  const enPlus = Object.entries(spec.prononciation ?? {}).map(([k, v]) => [k, String(v).split(/\s+/).length - k.split(/\s+/).length] as const).filter(([k, n]) => n > 0 && !/\s/.test(k));
-  originaux.forEach((o, i) => { const x = enPlus.find(([k]) => o.includes(k)); if (x) { const m = mots.splice(i + 1, x[1]); mots[i].fin = m[m.length - 1].fin; } });
+  // une prononciation peut dire un mot écrit en plusieurs mots (« McNeil » → « Mac Nil », « US Open » → « You Ess Opène ») : le premier mot écrit reprend les mots en plus
+  const enPlus = Object.entries(spec.prononciation ?? {}).map(([k, v]) => ({ k, l: k.split(/\s+/).length, n: String(v).split(/\s+/).length - k.split(/\s+/).length })).filter((x) => x.n > 0);
+  originaux.forEach((o, i) => { const x = enPlus.find((e) => o.includes(e.k.split(/\s+/)[0]) && originaux.slice(i, i + e.l).join(" ").includes(e.k)); if (x) { const m = mots.splice(i + 1, x.n); mots[i].fin = m[m.length - 1].fin; } });
   if (originaux.length !== mots.length) throw new Error(`Minutage : ${mots.length} mots reçus pour ${originaux.length} mots écrits`);
   mots.forEach((w, i) => (w.texte = originaux[i]));
   const scenes = spec.scenes.map((_, i) => {

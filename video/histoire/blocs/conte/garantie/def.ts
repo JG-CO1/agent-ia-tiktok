@@ -62,15 +62,17 @@ export const DEF: DefMonde<Donnees> = {
       if (p === "s6p1") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.ting - 0.08, e.ting + 0.05, e.ting + 0.2, e.ting + 0.42), 0.46, (T - e.ting) * 2.5); }
     }
     if (ou === "parking") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.c("s6p2") + 0.5, e.c("s6p2") + 0.62, e.c("s6p2") + 0.72, e.c("s6p2") + 0.95), 0.5, T * 2); [0, 2, 4].forEach((i) => ting(L, [-3.5 + 1.75 * i, 3.1, -5.5], cam, fen((T * 0.9 + i * 0.21) % 1, 0, 0.2, 0.3, 0.6), 0.8, T)); neige(L, T, { c: [0, 4, -4], s: [14, 8, 12] }, 40, 0.8); }
-    if (p === "s6p3") for (let i = 0; i < 9; i++) { const u = (T * 0.55 + i / 9) % 1, x = 0.35 + 1.0 * (alea(i * 3) - 0.5) + 0.12 * Math.sin(T * 3 + i), M = tr(face([x, 2.5 + 1.5 * u, -1.35 + 0.4 * alea(i)], cam), [0, 0, 0], [0, 0, 0.3 * Math.sin(T * 2 + i)]); pq(L, [0, 0, 0], [0.34 * Math.sin(PI * u) + 0.02, 0.34 * Math.sin(PI * u) + 0.02], texCoeur(), { M, alpha: true, brut: 1.1 }); }
+    if (p === "s6p3") for (let i = 0; i < 9; i++) { const u = (T * 0.55 + i / 9) % 1, x = -0.2 + 1.0 * (alea(i * 3) - 0.5) + 0.12 * Math.sin(T * 3 + i), M = tr(face([x, 2.95 + 1.2 * u, -1.35 + 0.4 * alea(i)], cam), [0, 0, 0], [0, 0, 0.3 * Math.sin(T * 2 + i)]); pq(L, [0, 0, 0], [0.34 * Math.sin(PI * u) + 0.02, 0.34 * Math.sin(PI * u) + 0.02], texCoeur(), { M, alpha: true, brut: 1.1 }); }
     if (p === "s6p4") for (let i = 0; i < 7; i++) { const u = (alea(i) + T * 0.8) % 1, g = alea(i * 3) * 2 * PI; ting(L, [1.3 + 0.75 * Math.cos(g), 1.4 + 1.9 * alea(i * 7), 1.35], cam, Math.sin(PI * u), 0.24, u * 2, "#FFF6C8"); }
     if (ou === "rayon" || ou === "rayonMatin") rayonFx(L, d, T, cam, p);
     if (ou === "noir" || ou === "chambre") nuit(L, d, T, cam, ou, p);
     if (ou === "dehors") { cri(L, d, T, cam); }
-    if (p === "s9p1") {
-      // sur le comptoir : la sonnette et le grille-pain rendu, pour que le bas de l'image ne soit pas vide
+    if (p === "s6p3" || p === "s9p1") {
+      // sur le comptoir : la sonnette et un cadeau rendu, pour que le bas de l'image ne soit pas vide
       cy(L, [-0.36, HC + 0.03, -0.2], [0.3, 0.05, 0.3], "#2A2C3A", "lisse", undefined, null, undefined, N); sp(L, [-0.36, HC + 0.08, -0.2], [0.27, 0.2, 0.27], "#FFC82E", "metal"); sp(L, [-0.36, HC + 0.2, -0.2], [0.07, 0.07, 0.07], "#FFC82E", "metal");
       paquet(L, tr(null, [0.42, HC + 0.12, -0.16], [0, 0.35, 0]), [0.46, 0.24, 0.36], "#7A3FD0", "#FFD21E");
+    }
+    if (p === "s9p1") {
       // traces de gomme et fumée au dérapage
       const u = T - e.freine; if (u > -0.3) { for (let i = 0; i < 16; i++) { const k = i / 15; if (k > borne((u + 0.3) / 0.45)) break; for (const s of [-0.5, 0.5]) bx(L, [-0.62 + s + 0.9 * k * k, 0.012, -5.2 + 3.4 * k], [0.13, 0.01, 0.26], "#2A2428", "sans", [0, 0.5 * k, 0], null, undefined, N); } for (let i = 0; i < 14; i++) { const v = u + 0.12 - i * 0.02, g = i * 2.3; if (v < 0 || v > 0.9) continue; pq(L, [-0.2 + 1.5 * alea(g) * (0.5 + v), 0.2 + 0.7 * v * alea(g * 3), -2.2 + 1.2 * (alea(g * 5) - 0.5)], [0.9 * (0.4 + v), 0.8 * (0.4 + v)], texHalo(), { alpha: true, opac: op(0.7 * (1 - v / 0.9)), brut: 0.95 }); } eclats(L, T, e.freine - 0.05, [0.3, 0.12, -1.9], { n: 14, v: 2.6, c: ["#FFD85A", "#FFFFFF"], k: "lum", e: 0.05 }); }
     }

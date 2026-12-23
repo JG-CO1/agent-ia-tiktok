@@ -176,6 +176,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "abonne": case "question": if (T > e.toast) for (let i = 0; i < 12; i++) { const u = T - e.toast, a = i * 0.9; if (u > 0.9) break; bx(L, [GP_F[0] + Math.cos(a) * 0.9 * u, 1.35 + (1.7 + alea(i)) * u - 4 * u * u, GP_F[2] + Math.sin(a) * 0.7 * u], [0.035, 0.035, 0.035], "#C8843A", "papier", [i, u * 9, 0], null, undefined, false); } break;
     default: break;
   }
+  // aucun flocon, aucune poussière ne vient boucher l'objectif
+  const loin = (q: { m: { elements: ArrayLike<number> } }) => { const m = q.m.elements; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > 1.25 || Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6]), Math.hypot(m[8], m[9], m[10])) > 0.2; };
+  L.b = L.b.filter(loin); L.s = L.s.filter(loin);
   return L;
 }
 /** Place du grille-pain, le soir de fête. */

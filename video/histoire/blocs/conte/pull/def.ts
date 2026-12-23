@@ -27,7 +27,7 @@ const DEC = [0, 0.95, 1.65];
 
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), pl = pullDe(d, T);
-  if (pl) dessinePull(L, pl);
+  if (pl && ou !== "entree-matin") dessinePull(L, pl);
   if (ou === "entree") porteEntree(L, s === "toc2" ? 0 : 0.98 * k01(T, e.ouvre - 0.12, e.ouvre + 0.42), s === "toc2" ? 0.03 * Math.sin((T - e.toc[1]) * 70) * Math.exp(-Math.max(0, T - e.toc[1]) * 14) * (T > e.toc[1] ? 1 : 0) : 0);
   if (ou === "entree-matin") porteEntree(L, 0.98);
   if (ou.startsWith("rue")) {
@@ -61,7 +61,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
     case "carte": {
       const u = k01((T - e.roule) / (e.livre - e.roule), 0, 1), q = surRoute(0.03 + 0.93 * u), h = 0.07 * Math.abs(Math.sin(T * 13)), M = tr(null, [q.p[0], q.p[1] + 0.1 + h, q.p[2]], [0, q.ry, 0.05 * Math.sin(T * 13)], 0.62, "YXZ");
       if (T < e.livre) { colis(L, M, [0.98, 0.62, 0.78], 1, 1, false); for (const x of [-0.52, 0.52]) for (const z of [-0.26, 0.26]) cy(L, [x, 0.02, z], [0.24, 0.09, 0.24], "#2A2E36", "lisse", [T * 14, 0, Math.PI / 2], M, undefined, false); bx(L, [0, 0.66, 0], [0.2, 0.05, 0.9], "#EE5E9C", "tissu", undefined, M, undefined, false); }
-      else { const sq = sqDe(d, T, "dame"); if (sq) { const a = pt(sq.coudeG, [0, -0.5, 0]), b = pt(sq.coudeD, [0, -0.5, 0]); colis(L, tr(null, [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 0.14, (a[2] + b[2]) / 2 + 0.12], [0, 0.12, 0], 0.55), [0.98, 0.62, 0.78], 1, 1, false); } }
+      else { const sq = sqDe(d, T, "dame"); if (sq) { const a = pt(sq.coudeG, [0, -0.5, 0]), b = pt(sq.coudeD, [0, -0.5, 0]); colis(L, tr(null, [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 0.25, (a[2] + b[2]) / 2 + 0.12], [0, 0.12, 0], 0.55), [0.98, 0.62, 0.78], 1, 1, false); } }
       break;
     }
     case "ticket": if (pl) { const M = bout(pl, "d"), k = k01(T, e.tic - 0.55, e.tic); ticket(L, tr(null, add(ptM(M), [-0.0, 0.03 + 0.15 * k, 0.1 + 0.05 * k]), [-0.22, 0.04, 0.05 + 0.02 * Math.sin(T * 23)], 0.98)); } break;

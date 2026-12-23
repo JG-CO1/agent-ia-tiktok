@@ -88,7 +88,7 @@ const visiteurs = (T: number, z: number, y = 0): ActeurM[] => Array.from({ lengt
 const ARCHI: Style = { peau: "#8A5A3E", iris: "#3A2A1E", poil: "#1E1A1A", coupe: "degrade", tenue: "blouse", haut: "#BECAD6", bas: "#2E3A4E", pied: "#1E1E26", c2: "#E8EDF2", acc: ["lunettes"] };
 const gants = (L: ListeO, sq: Sq) => { for (const [M, s] of [[sq.coudeG, 1], [sq.coudeD, -1]] as Array<[M4, number]>) { bx(L, [0, -0.43, 0.01], [0.345, 0.19, 0.355], "#E4E8E8", "tissu", undefined, M, undefined, false); bx(L, [0, -0.32, 0], [0.44, 0.1, 0.45], "#D4DADC", "tissu", undefined, M, undefined, false); bx(L, [-s * 0.13, -0.4, 0.2], [0.13, 0.15, 0.15], "#E4E8E8", "tissu", [0.3, 0, 0], M, undefined, false); } };
 /** Sonde du compteur (bout sensible), tenue de la main gauche. */
-export const sonde = (d: Donnees, T: number): V3 => { const k = k01(T, deb(d, "CAH-2"), K(d).crache); return [mel(0.5, 0.2, k), mel(1.86, 1.8, k) + 0.012 * Math.sin(T * 2), mel(-0.34, -0.12, k)]; };
+export const sonde = (d: Donnees, T: number): V3 => { const k = k01(T, deb(d, "CAH-2"), K(d).crache); return [mel(0.5, 0.2, k), mel(1.72, 1.67, k) + 0.012 * Math.sin(T * 2), mel(-0.34, -0.12, k)]; };
 function archiviste(d: Donnees, T: number, s: Seg): ActeurM {
   const k = K(d);
   if (s === "CAH-1") { const M = couvercleM(0.82 * k01(T, k.couvercle, k.couvercle + 0.95)); return tient(T, "archiviste", ARCHI, F("bas", "plat", "ferme"), [BOITE[0], 0, -1.08], 0, { md: pt(M, [-0.64, 0.02, -0.5]), mg: pt(M, [0.64, 0.02, -0.5]), tete: [0, 0.4, 0], torse: 0.1, plus: gants }); }

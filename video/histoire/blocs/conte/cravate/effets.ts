@@ -103,7 +103,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   switch (ou) {
     case "entree": cadreMiroir(L, cam, T); poussiere(L, T, { c: [0, 2, 3], s: [3, 3, 3] }, 26); break;
     case "palier": poussiere(L, T, { c: [0, 2, 1.5], s: [4, 3, 3] }, 24); break;
-    case "refuge": cravate(L, tr(null, [0.72, 1.5, -0.36], [0, 0.1, 0]), [0, 0, 0], { plaque: 1.75, bal: [-1.85, 0.03 * Math.sin(T)], e: 0.86, l: 0.72 }); poussiere(L, T, { c: [0, 2, 1], s: [5, 3, 3] }, 20, "#FFFFFF", 0.8); break;
+    case "refuge": cravate(L, tr(null, [0.68, 1.5, -0.36], [0, 0.1, 0]), [0, 0, 0], { plaque: 1.75, bal: [-1.85, 0.03 * Math.sin(T)], e: 0.86, l: 0.72 }); poussiere(L, T, { c: [0, 2, 1], s: [5, 3, 3] }, 20, "#FFFFFF", 0.8); break;
     case "salon": {
       const six = T >= e.six, M = tr(null, [0.42, 2.72, -1.2], undefined, 0.92), b = pl === "pile" ? Math.sin((T - e.six) * 34) * 0.05 * Math.exp(-Math.max(0, T - e.six) * 3) * (six ? 1 : 0) : 0, N = M.clone().multiply(tr(null, [0, 0, 0], [0, 0, b]));
       if (pl === "pile") { cy(L, [0, 0, 0], [1.24, 0.14, 1.24], "#B8432E", "lisse", [PI / 2, 0, 0], N, undefined, false); L.p.push({ m: N.clone().multiply(tr(null, [0, 0, 0.075], undefined, [1.17, 1.17, 1])), alpha: true, tex: texPendule(six ? 6 : 5, six ? 0 : 59), rug: 0.6 });

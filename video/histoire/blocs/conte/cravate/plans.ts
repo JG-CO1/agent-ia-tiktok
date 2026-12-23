@@ -36,7 +36,7 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 2 — gros plan : Jade n'en revient pas
   P("jure", "J'te jure", 0, 11, (c) => v([mel(0.12, 0.24, lisse(c.p)), 2.02, mel(1.75, 1.55, lisse(c.p))], tact(c, "jade"), 47, MAISON, { gros: true, sy: 0.4 })),
   // 3 — au refuge, un an plus tôt
-  P("refuge", "Au refuge, il y a un an", 1, 0, (c) => v(m3([1.55, 2.1, 4.9], [1.15, 2.05, 4.5], lisse(c.p)), [-0.5, 1.85, -0.3], 49, JOUR, { sy: 0.42, flou: 0.0025 })),
+  P("refuge", "Au refuge, il y a un an", 1, 0, (c) => v(m3([1.55, 2.1, 4.9], [1.15, 2.05, 4.5], lisse(c.p)), [-0.47, 1.85, -0.3], 50, JOUR, { sy: 0.42, flou: 0.0025 })),
   // 4 — il dort, il mange, il fait rien : trois petites coupes
   P("rien", "Il dort, il mange, il fait rien", 1, 11, (c) => {
     const e = E(D(c));
@@ -105,5 +105,5 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 30 — et lui, il laisse gagner Albert
   P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], c.p), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.7, 2.5, 5.0], [-0.6, 2.4, 5.5], k), [-0.36, 1.85, -1.0], 55, MAISON, { sy: 0.44, flou: 0.0014 }); }),
   // 31 — la question : il nous regarde
-  P("question", "Et toi, ton animal ?", 11, 0, (c) => { const h = tch(c), k = lisse(c.p); return v([mel(1.05, 1.02, k), mel(2.1, 2.06, k), mel(2.0, 1.62, k)], [h[0] + 0.14, h[1], h[2]], 43, TENDRE, { sy: 0.42, gros: true, flou: 0.0055 }); }),
+  P("question", "Et toi, ton animal ?", 11, 0, (c) => { const h = tch(c), k = lisse(c.p); return v([mel(0.5, 0.52, k), mel(2.1, 2.06, k), mel(2.0, 1.66, k)], [h[0] + 0.1, h[1], h[2]], 43, TENDRE, { sy: 0.42, gros: true, flou: 0.0055 }); }),
 ];

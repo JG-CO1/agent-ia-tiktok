@@ -75,7 +75,7 @@ export function trotte(j: Trajet, T: number, y = 0): { p: V3; ry: number; s: num
 export const RETOUR = trajet([[-2.3, -40], [-1.7, -10], [-1.0, -2.6], [0.12, 1.0], [0.3, 4.4]], -60, 0.78, { arrivee: 4.9 });
 /** La peluche vendue rentre chez le vendeur. */
 export const PELUCHE = (d: Donnees) => trajet([[-3.0, -9.5], [-2.0, -5.2], [-1.35, -0.75]], E(d).c.cadeau - 1.2, 2, { arrivee: E(d).peluche });
-export const VENDEUR: V3 = [0.2, 0, 0.65];
+export const VENDEUR: V3 = [0.2, 0.05, 0.65];
 export const GP_J = (d: Donnees) => trajet([[-1.9, -9.8], [-1.5, -5], [-0.55, -1.0], [0.1, 3.4]], E(d).c.grillepain - 1.6, 1.9, { arrivee: E(d).c.boude + 2.6 });
 /** Lou traverse sa chambre dans le pull. */
 export const TRAVERSE = (d: Donnees) => trajet([[-1.1, -1.9], [-0.35, 0.6], [0.1, 2.9]], E(d).c.traine - 0.7, 1.5, { arrivee: E(d).trebuche + 1.6 });

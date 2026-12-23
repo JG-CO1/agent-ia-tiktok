@@ -284,7 +284,7 @@ function s11(c: Ctx): ActeurM[] {
   let q: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.06 + 0.03 * fin, tete: [0.03, -0.05, 0.08 * h(T, 1.9)] }; q = saisir(LINA11, 0.16, ECH.lina, plante(LINA11, 0.16, ECH.lina, q), { d: m3([LINA11[0] - 0.5, 1.45, LINA11[2] + 0.35], [LINA11[0] - 0.3, 1.46, LINA11[2] + 0.66], k), g: [LINA11[0] + 0.24, 1.42, LINA11[2] + 0.42] }, 1);
   A.push(gens(c, "lina", LINA11, 0.16, q, F("grand", "haut", "sourire", [0, 0], ["joues"]), { ouv: pl, fixe: true, plus: (L, sq) => { coiffe(L, sq, [0.24, 0.99, 0.06], [0.2, 0.5, -0.25]); if (k > 0.5) montre(L, sq, "d", [0.2, 2.25, 5.4], LINA.peau, ECH.lina); }, mains: k > 0.5 ? "g" : "gd" }));
   let r: Pose = { ...respire(debout(T, 2), T, 2), torse: 0.04, tete: [0.02, -0.05, -0.1 + 0.05 * h(T, 1.5)] }; r = saisir(ROSE11, -0.18, ECH.rose, plante(ROSE11, -0.18, ECH.rose, r), { d: [ROSE11[0] - 0.22, 1.55, ROSE11[2] + 0.44], g: [ROSE11[0] + 0.46, 1.5, ROSE11[2] + 0.4] }, 1);
-  A.push(gens(c, "rose", ROSE11, -0.18, r, F(fin > 0.5 ? "normal" : "plisse", "haut", "sourire"), { fixe: true, plus: (L, sq) => { papillon(L, sq, false, -0.09 * fen(T, e.pluie + 0.25, e.pluie + 0.45, e.pluie + 1.1, e.pluie + 1.35), 0.02); coiffe(L, sq, [-0.2, 1.1, 0.12], [0.25, -0.5, 0.2]); } }));
+  A.push(gens(c, "rose", ROSE11, -0.18, r, F(fin > 0.5 ? "normal" : "plisse", "haut", "sourire"), { fixe: true, plus: (L, sq) => { papillon(L, sq, false, -0.17 * fen(T, e.pluie + 0.25, e.pluie + 0.45, e.pluie + 1.1, e.pluie + 1.35), 0.02); coiffe(L, sq, [-0.2, 1.1, 0.12], [0.25, -0.5, 0.2]); } }));
   return A;
 }
 

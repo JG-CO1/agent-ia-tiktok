@@ -79,7 +79,7 @@ function eclairage(d: Donnees, T: number): Eclairage {
     const on = s === "POU-5" ? 1 - k01(T, k.eteint, k.eteint + 0.12) : 0, l = lueurs(d, T, s), v = 1 + 0.05 * Math.sin(T * 2.1);
     if (s === "POU-6") return { ...NUITH, appoint: ["#A8F0D8", 0.05], lampes: [vert([-2.0, 2.0, -3.0], 3.0 * v), vert([-4.4, 2.6, -3.4], 3.4 * v), la([0.6, 3.6, 2.6], "#7E98F0", 8, 9), la([-5.4, 3.0, 1.4], "#7E98F0", 6, 8)] };
     if (s === "POU-7") { const q = coupeTenue(qui(jeu(d, T), "marie").sq); return { ...NUITH, appoint: ["#A8E8D8", 0.05], lampes: [vert([q[0], q[1] + 0.36, q[2] + 0.45], 1.3 * v), ...RAYONS.slice(1, 4).map((r) => vert([r.x, 2.0, -4.3], 4.5 * v, 6)), la([1.4, 3.6, 4.2], "#7E98F0", 4, 8)] }; }
-    return { ...NUITH, hemi: ["#5468AC", "#2A2632", mel(0.36, 0.55, on)], lampes: [la([-0.4, 4.0, 0.9], "#FFB866", 24 * on, 15), la([LAMPE[0] - 0.3, LAMPE[1] + 0.8, LAMPE[2] - 0.5], "#FFB45A", 3 * on, 6), ...RAYONS.map((r) => vert([r.x, 2.1, -4.2], 7.5 * l * v, 8)), la([0.6, 3.6, 2.2], "#A8D8F0", mel(10, 3, on), 10)] };
+    return { ...NUITH, hemi: ["#5468AC", "#2A2632", mel(0.36, 0.55, on)], lampes: [la([-0.4, 4.0, 0.9], "#FFB866", 24 * on, 15), la([LAMPE[0] - 0.3, LAMPE[1] + 0.8, LAMPE[2] - 0.5], "#FFB45A", 3 * on, 6), ...RAYONS.map((r) => vert([r.x, 2.1, -4.2], 7.5 * l * v, 8)), la([0.6, 3.6, 2.2], "#A8D8F0", mel(13, 3, on), 10)] };
   }
   return { ...JOUR, lampes: [poele, la([-3.6, 3.5, -0.4], "#FFE8C8", 7, 10), la([3.6, 3.4, 3.4], "#E8F0FF", 6, 10), la([PORTE.x + 1.2, 2.4, 1.0], "#F4F6FF", 7, 8)] };
 }

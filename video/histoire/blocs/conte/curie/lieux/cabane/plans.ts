@@ -33,8 +33,8 @@ const TONS: Partial<Record<Seg, keyof typeof TON>> = { "CAB-1": "cour", "CHA-5":
 type R = { cam: Cam; cine?: Cine; fx?: EtatA["fx"] };
 /** Recul de la caméra (× distance ; 3e valeur : on élargit l'objectif au lieu de reculer, quand un mur est derrière) et descente de l'image (part de hauteur), plan par plan : les têtes restent entières. */
 const CADRE: Partial<Record<Seg, [number, number, 1?]>> = {
-  "OUV-4": [1.45, -0.02], "CAB-2": [1.12, 0.06], "CAB-3": [1.3, 0.1], "CAB-6": [1.3, 0.1], "CHA-3": [1.3, 0.1], "CHA-7": [1.12, 0.04, 1], "CHA-8": [1.34, 0.08], "POL-4": [1.24, 0.04], "POL-7": [1.42, 0.12],
-  "RET-1": [1.14, 0.05, 1], "RET-2": [1.16, 0.03], "RET-3": [1.06, 0], "POU-3": [1.5, 0.19], "POU-7": [1.32, 0.1], "POC-1": [1.3, 0.09], "POC-2": [1.15, 0, 1], "VEI-1": [1.18, 0.12], "POU-6": [1.04, 0], "POU-2": [1.05, 0.01],
+  "OUV-4": [1.45, -0.02], "CAB-2": [1.12, 0.06], "CAB-3": [1.3, 0.1], "CAB-4": [1.1, 0.02], "CAB-6": [1.3, 0.1], "CHA-3": [1.3, 0.1], "CHA-7": [1.12, 0.04, 1], "CHA-8": [1.34, 0.08], "POL-4": [1.24, 0.04], "POL-7": [1.42, 0.12],
+  "RET-1": [1.2, 0.08, 1], "RET-2": [1.24, 0.05], "RET-3": [1.06, 0], "POU-3": [1.5, 0.19], "POU-7": [1.32, 0.1], "POC-1": [1.3, 0.09], "POC-2": [1.15, 0, 1], "VEI-1": [1.18, 0.12], "POU-6": [1.08, 0.02], "POU-2": [1.05, 0.01],
 };
 const ajuste = (c: Cam, q?: [number, number, 1?]): Cam => {
   if (!q) return c;
@@ -67,7 +67,7 @@ export const PLANS: PlanLong[] = [
   pl("CAB-4", "Contrechamp : non, ce n'est pas une blague", (c, k) => { const p = m([4.15, 2.3, 2.6], [3.85, 2.3, 2.55], k); return vue(p, [1.15, 2.22, 2.12], 40, 0.5, 0.42, MOYEN, [1.2, 2.3, 2.2]); }),
   pl("CAB-5", "« Une écurie » : un cheval passe la tête", (c, k) => { const p = m([3.75, 2.05, 5.12], [3.95, 2.1, 4.85], k); return vue(p, m([5.75, 2.42, 1.6], [5.95, 2.42, 1.55], k), 48, 0.5, 0.42, { ouverture: 0.0002, flou: 0.003 }, OSTT(c)); }),
   pl("CAB-6", "Gros plan : des cailloux… ou des patates", (c, k) => { const s: V3 = [PT.p[0] + 0.05, PT.s[1] + 0.42, PT.p[2]], p = m([-3.95, 2.0, 4.0], [-4.2, 2.0, 3.7], k); return vue(p, s, 38, 0.52, 0.55, MOYEN, [s[0], s[1], s[2] + 0.2]); }),
-  pl("CAB-7", "Gros plan : le toit fuit, le seau déborde", (c, k) => { const q = SEAUX[0], p = m([q[0] + 0.55, 1.7, q[2] + 1.94], [q[0] + 0.48, 1.68, q[2] + 1.84], k); return vue(p, [q[0] - 0.1, 1.38, q[2] - 0.4], 60, 0.41, 0.47, { ouverture: 0.0003, flou: 0.004 }, [q[0], 1.6, q[2] - 0.4]); }),
+  pl("CAB-7", "Gros plan : le toit fuit, le seau déborde", (c, k) => { const q = SEAUX[0], p = m([q[0] + 0.55, 1.7, q[2] + 1.94], [q[0] + 0.48, 1.68, q[2] + 1.84], k); return vue(p, [q[0] - 0.1, 1.38, q[2] - 0.4], 62, 0.41, 0.49, { ouverture: 0.0003, flou: 0.004 }, [q[0], 1.6, q[2] - 0.4]); }),
   pl("CAB-8", "Courant d'air : les papiers s'envolent", (c, k) => ({ cam: vise(m([-2.7, 1.85, 5.1], [-3.1, 1.95, 5.0], k), [-3.6, 2.15, 1.0], 48, 0.5, 0.45), cine: { ...MOYEN, flou: 0.003, focus: 4.2 } })),
 
   // ================================================================= Les chaudrons

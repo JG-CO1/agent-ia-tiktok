@@ -134,7 +134,7 @@ function s3(c: Ctx): ActeurM[] {
   // la vendeuse
   if (p === "s3p3") {
     const n = pt(th.sq.tete, [-0.06, 0.31, 0.5]), a = Math.max(fen(T, e.clic1 - 0.16, e.clic1, e.clic1 + 0.08, e.clic1 + 0.2), fen(T, e.clic2 - 0.13, e.clic2, e.clic2 + 0.08, e.clic2 + 0.2), fen(T, e.clic3 - 0.16, e.clic3, e.clic3 + 0.14, e.clic3 + 0.5));
-    const q = saisir(V3P, 0.72, ECH.vendeuse, tient(T, V3P, 0.72, ECH.vendeuse, { torse: 0.06, bd: G.hanche(), tete: [0.15, 0.06, 0.12] }, 3), { g: m3([n[0] - 0.68, n[1] - 0.25, n[2] + 0.24], [n[0] - 0.43, n[1] - 0.12, n[2] + 0.15], a) });
+    const q = saisir(V3P, 0.72, ECH.vendeuse, tient(T, V3P, 0.72, ECH.vendeuse, { torse: 0.06, bd: G.hanche(), tete: [0.15, 0.06, 0.12] }, 3), { g: m3([n[0] - 0.8, n[1] - 0.22, n[2] + 0.28], [n[0] - 0.43, n[1] - 0.12, n[2] + 0.15], a) });
     A.push(vendeuse(c, V3P, 0.72, q, F("plisse", a > 0.6 ? "haut" : "plat", "pince", [0.5, 0.1]), 0, { mains: "d", etat: { touche: [MOI], saisit: ["marchepied"] }, plus: (L, sq) => { const h = main(sq as SqP, "g"); indexPointe(L, vise(h, [n[0], h[1], n[2] - 0.06]), VENDEUSE.peau); } }));
   } else {
     const ec = 0.04 * Math.sin(T * 19) * (p === "s3p1" && !pv ? 1 : 0.4), q = saisir(V1, 0.42, ECH.vendeuse, tient(T, V1, 0.42, ECH.vendeuse, { torse: 0.04, tete: [p === "s3p1" ? 0.02 : 0.5, pv ? 0.0 : 0.2, 0.08] }, 3), { g: [V1[0] + 0.42, 1.55, V1[2] + 0.62], d: [V1[0] + 0.1 + ec, 1.72, V1[2] + 0.78] });

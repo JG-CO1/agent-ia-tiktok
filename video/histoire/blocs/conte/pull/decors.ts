@@ -175,7 +175,7 @@ export function porteEntree(L: ListeO, a: number, tremble = 0): M4 {
 // ------------------------------------------------------------------ La chambre
 export const C_X = 3.0, C_FOND = -3.2, C_AV = 5.2, C_HT = 4.7, CH_MUR = "#7C92C4";
 /** Miroir dans le mur de gauche : centre, largeur, hauteur. */
-export const MIROIR: V3 = [-C_X, 0.35, 0.7], MIR_L = 1.9, MIR_H = 3.1;
+export const MIROIR: V3 = [-C_X, 0.3, 0.95], MIR_L = 2.7, MIR_H = 3.1;
 export const REVEIL: V3 = [-0.95, 0.98, -2.72];
 /** Ampoules de la guirlande de la chambre. */
 export const GUIRL_CH: V3[] = Array.from({ length: 22 }, (_, i) => [-2.75 + (i * 5.5) / 21, 4.02 - 0.3 * Math.abs(Math.sin((i / 21) * PI * 3)), C_FOND + 0.24]);
@@ -187,7 +187,7 @@ function chambre(miroir: boolean, nuit: boolean): ListeO {
   bx(L, [0, C_HT + 0.1, 1], [2 * C_X, 0.2, 8.4], "#F2EEE2", "platre", undefined, null, undefined, "plafond");
   if (miroir) { // la chambre de l'autre côté de la glace
     bx(L, [-C_X - 2.7, -0.15, 0.7], [5.1, 0.3, 7.6], "#A06C3C", "parquet", undefined, null, undefined, "sol"); bx(L, [-C_X - 5.2, 2.3, 0.7], [0.2, 4.8, 8], "#6F84B4", "platre", undefined, null, undefined, "mur"); for (const z of [-3.1, 4.5]) bx(L, [-C_X - 2.7, 2.3, z], [5.1, 4.8, 0.2], "#6F84B4", "platre", undefined, null, undefined, "mur"); bx(L, [-C_X - 2.7, 4.7, 0.7], [5.1, 0.2, 7.6], "#D8D4C8", "platre", undefined, null, undefined, "plafond");
-    for (let i = 0; i < 2; i++) { bx(L, [-C_X - 5.06, 2.6, -0.5 + i * 2.2], [0.06, 1.1, 0.85], ["#EE5E9C", "#E3A51E"][i], "papier", undefined, null, undefined, F); }
+    for (let i = 0; i < 2; i++) { bx(L, [-C_X - 5.06, 2.9, 0.75 + i * 1.5], [0.06, 1.1, 0.85], ["#EE5E9C", "#E3A51E"][i], "papier", undefined, null, undefined, F); }
   } else { bx(L, [-C_X + 0.17, MIROIR[1] + MIR_H / 2, MIROIR[2]], [0.08, MIR_H + 0.2, MIR_L + 0.2], "#D8A84A", "bois", undefined, null, undefined, F); bx(L, [-C_X + 0.21, MIROIR[1] + MIR_H / 2, MIROIR[2]], [0.05, MIR_H, MIR_L], "#B8CEDA", "metal", undefined, null, undefined, F); }
   // lit le long du mur du fond, oreiller à droite ; couette à pois
   lit(L, repere(LIT, -PI / 2), [LIT_P, LIT_L], "#8A5E36", "#F6F0E2", "#E9EEF6", LIT_H);
@@ -258,7 +258,7 @@ export function surRoute(u: number): { p: V3; ry: number } {
   const p = a(u), q = a(Math.min(1, u + 0.02)), r = a(Math.max(0, u - 0.02));
   return { p, ry: Math.atan2(q[0] - r[0], q[2] - r[2]) };
 }
-export const DAME_P: V3 = [caseP(4.7, 3.3)[0], 0.32, caseP(4.7, 3.3)[2]];
+export const DAME_P: V3 = [caseP(4.7, 3.3)[0], relief(5, 3) - 0.05, caseP(4.7, 3.3)[2]];
 function carte(): ListeO {
   const L = liste();
   bx(L, [0, -0.12, -5], [60, 0.2, 60], "#2F86B8", "lisse", undefined, null, undefined, "mer");
@@ -266,7 +266,7 @@ function carte(): ListeO {
   for (let i = 0; i < CN; i++) for (let k = 0; k < CM; k++) {
     const h = relief(i, k); if (h <= 0) continue;
     const P = caseP(i, k), froid = k > 17 ? 1 : 0, haut = h > 1.0;
-    bx(L, [P[0], h / 2 - 0.05, P[2]], [CASE, h, CASE], haut ? (h > 1.35 ? NEIGE : "#8A8E9E") : froid ? NEIGE : k < 6 ? ((i + k) % 3 ? "#D8C878" : "#C8BE68") : (i + k) % 3 ? "#7DB65A" : "#6CA850", haut && h <= 1.35 ? "pierre" : froid || haut ? "neige" : "herbe", undefined, null, undefined, k % 6 ? F : "terre");
+    bx(L, [P[0], h / 2 - 0.05, P[2]], [CASE, h, CASE], haut ? (h > 1.35 ? NEIGE : "#8A8E9E") : froid ? NEIGE : k < 6 ? ((i + k) % 3 ? "#D8C878" : "#C8BE68") : (i + k) % 3 ? "#7DB65A" : "#6CA850", haut && h <= 1.35 ? "pierre" : froid || haut ? "neige" : "herbe", undefined, null, undefined, k % 6 && k > 5 ? F : "terre");
     if (!haut && alea(i * 31 + k * 17) > 0.68 && Math.abs(i - 6.5) > 1.6) { const y = h - 0.05, q = 0.3 + 0.25 * alea(i + k); cy(L, [P[0], y + q * 0.4, P[2]], [0.1, q * 0.7, 0.1], "#6A4A32", "bois", undefined, null, undefined, F); if (k > 5) for (let j = 0; j < 3; j++) cy(L, [P[0], y + q * (0.5 + 0.35 * j), P[2]], [0.34 - 0.1 * j, q * 0.36, 0.34 - 0.1 * j], froid ? "#3E7A5E" : "#3E8A4A", "herbe", undefined, null, undefined, F); else sp(L, [P[0], y + q * 1.0, P[2]], [0.42, 0.34, 0.42], "#8AA84A", "herbe"); }
   }
   for (let i = 0; i < 46; i++) { const q = surRoute(i / 45.5); bx(L, [q.p[0], q.p[1] - 0.02, q.p[2]], [0.09, 0.05, 0.19], "#C8302E", "mat", [0, q.ry, 0], null, undefined, F); }

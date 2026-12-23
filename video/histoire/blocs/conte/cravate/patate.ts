@@ -120,10 +120,10 @@ export function patate(d: Donnees, T: number): Ch[] {
       return [{ p: P_ATTEND, ry: 0, e: EC, q: souffleC({ ...ASSIS, rt: [0, mel(-0.18, 0.24, b), 0], tete: [0, 1.2 - 0.04 * b, 0.2 + 0.03 * b] }, T), v: { cravate: false, paup: mel(0.12, 0.45, b), pup: 0.85, humide: true, sour: -0.8, or: 0.25 + 0.35 * b, reg: [0, mel(-0.35, 0.4, b)], ph: 0.5 * T } }];
     }
     case "tiroir": {
-      const k = k01(T, e.sortCravate, e.sortCravate + 0.7), q = avec(DRESSE, { g: [0.2, 0.98, 0.42], d: [mel(-0.05, -0.1, k), mel(1.0, 1.3, k), mel(0.62, 0.6, k)], tete: [0, 1.5, 0.16], rt: [0, mel(0.35, 0.02, k), 0.04] });
+      const k = k01(T, e.sortCravate, e.sortCravate + 0.7), q = avec(DRESSE, { g: [0.2, 0.98, 0.42], d: [mel(-0.05, -0.22, k), mel(1.0, 1.21, k), mel(0.62, 0.62, k)], tete: [0, 1.5, 0.16], rt: [0, mel(0.35, 0.02, k), 0.04] });
       return [{ p: P_TIROIR, ry: RY_TIROIR, e: EC, q: souffleC(q, T), v: { cravate: false, paup: mel(0.2, 0.3, k), pup: 0.9, humide: true, sour: mel(-0.5, 0.2, k), reflet: k > 0.3, reg: [0, mel(0.6, 0.1, k)] } }];
     }
-    case "chaise": return [{ p: SIEGE_C, ry: RY_C, e: EC, q: aTable(T, null, 0, [mel(0, -0.5, k01(T, e.chaise, e.chaise + 0.4)), 0, 0]), v: vie(T, { paup: 0.36, pup: 0.5, reg: [-0.3, 0] }) }];
+    case "chaise": return [{ p: SIEGE_C, ry: RY_C, e: EC, q: aTable(T, null, 0, [mel(0.1, -0.12, k01(T, e.chaise, e.chaise + 0.4)), 0, 0]), v: vie(T, { paup: 0.36, pup: 0.5, reg: [-0.5, 0] }) }];
     case "joues": return [{ p: SIEGE_C, ry: RY_C, e: EC, q: aTable(T, null, 0, [-0.35, -0.05, 0]), v: vie(T, { paup: 0.38, pup: 0.5 }) }];
     case "deux": { const m = marcheChat(DEUX_CHAT(d), T, EC, () => TROTTOIR); return [{ p: m.p, ry: m.ry, e: EC, q: { ...m.pose, rt: [0.3, -0.08, 0] }, v: vie(T, { paup: 0.44, pup: 0.5, bal: [0.1 * Math.sin(T * 9), 0.15 * Math.sin(T * 4.5)] }, 0.3, true) }]; }
     case "perds": return [{ p: SIEGE_C, ry: RY_C, e: EC, q: aTable(T, null, 0, [-0.5, 0.1, 0]), v: vie(T, { paup: 0.5, pup: 0.4, reg: [-0.2, 0.2] }) }];

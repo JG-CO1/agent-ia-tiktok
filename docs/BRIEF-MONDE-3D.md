@@ -56,3 +56,9 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 Nombre de plans, résultat du détecteur, planches regardées, ce qui reste imparfait. Dis franchement ce qui n'est pas vérifié.
 
 > **Planches rapides (23 déc., 02 h 02)** : toute la planche se calcule dans une seule page, à la définition utile : quatre fois plus vite, mêmes images. Regroupe 12 à 24 instants par planche. `PLANCHE_LENTE=1` garde l'ancienne méthode.
+
+> **Croquis sans attente (23 déc., 11 h)** : `npx tsx scripts/croquis.ts <id> <s,s,…> <fichier.jpg> [colonnes]` dessine n'importe quel instant en une demi-seconde, sans navigateur ni verrou.
+> On y juge : cadre exact, qui cache qui, bras et jambes, objets coupés, bande des sous-titres (assombrie : aucun visage dedans), échelle, lumière approchée. On n'y voit pas les vraies textures, les visages dessinés, le flou ni les reflets.
+> Méthode : tous les plans en croquis d'abord (4 instants par plan : début, tiers, deux tiers, fin), corrections, croquis encore ; puis UNE planche réelle (≤ 24 images) pour la lumière, la matière et les visages ; corrections ; fini.
+>
+> **Deux pièges de plus** : (1) une boîte très longue et très fine (70 u × 0,012) qui traverse le plan de la caméra peut noircir des pixels : tronçons ≤ 6 u, épaisseur ≥ 0,05. (2) La lumière d'appoint suit la distance de visée : caméra qui vise loin avec un visage tout près = visage brûlé ; vise plus court.

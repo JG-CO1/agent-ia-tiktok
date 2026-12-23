@@ -66,7 +66,7 @@ const TANGUE = (T: number) => 0.05 * Math.sin(T * 1.7);
 /** Bras gauche tendu vers nous, la manche posée dessus. */
 export function poseMesure(d: Donnees, T: number): Pose {
   const e = E(d), base = assisSur(T, 0.65, ECH.papa, 0.3), k = k01(T, e.mesure - 0.5, e.mesure + 0.05), g = k01(T, e.mesure, e.pile0);
-  const p0: Pose = { ...base, torse: 0.06, roulis: TANGUE(T) * 0.6, bg: mixM([-0.8, 0.0, -1.3], [-0.7, 1.0, -0.06], k), bd: [-0.8, 0.0, -1.3], tete: [mel(0.2, 0.75, k), mel(0.24, 0.1, k), 0] };
+  const p0: Pose = { ...base, torse: 0.06, roulis: TANGUE(T) * 0.6, bg: mixM([-0.8, 0.0, -1.3], [-0.7, 1.0, -0.06], k), bd: [-0.8, 0.0, -1.3], tete: [mel(0.2, 0.55, k), mel(0.24, 0.02, k), mel(0, 0.1, k)] };
   const sq = squelette(PAPA_C, 0.1, p0, ECH.papa), c = pt(sq.coudeG, [-0.1, mel(-0.02, -0.34, g), 0.32]);
   return saisir(PAPA_C, 0.1, ECH.papa, p0, { d: c }, k);
 }
@@ -107,8 +107,8 @@ function calculePull(d: Donnees, T: number): Pull | null {
     return { p, ry: P_RY + b * 0.6, roulis: b * 0.4, M: tr(null, p, [0.05, P_RY + b * 0.8, b], 1, "YXZ"), haut: 1.0, flexion: 0.06 + 0.2 * k, col: [0.45 + 0.85 * k, 0, 0.18 * k], g: vague(sac, T, 0.12, 3.1), d: vague(sac, T, 0.12, 3.1, 1), sol: 0, T };
   }
   if (s === "vend") { // la manche qui dépasse du colis et qui s'accroche
-    const k = k01(T, e.fourre, e.scotch - 0.1), l = mel(1.25, 0.1, k), a: V3 = [0.34, 1.0, 0.95];
-    const m: Fab = () => ({ d: Array.from({ length: 12 }, (_, i) => { const u = i / 11; const v: V3 = [0.45 * u + 0.35 * Math.sin(T * 9 - i * 0.5) * u, 1 - 0.7 * u * u, -0.75 * u * u]; const n = Math.hypot(...v); return [v[0] / n, v[1] / n, v[2] / n] as V3; }), l });
+    const k = k01(T, e.fourre, e.scotch - 0.1), l = mel(1.25, 0.1, k), a: V3 = [0.46, 1.0, 0.98];
+    const m: Fab = () => ({ d: Array.from({ length: 12 }, (_, i) => { const u = i / 11; const v: V3 = [0.8 * u + 0.35 * Math.sin(T * 9 - i * 0.5) * u, 1 - 0.7 * u * u, -0.75 * u * u]; const n = Math.hypot(...v); return [v[0] / n, v[1] / n, v[2] / n] as V3; }), l });
     return l < 0.16 ? null : { p: a, ry: 0, M: tr(null, [a[0] - 0.4, a[1] - 0.86, a[2]]), g: m, d: m, sol: 0.6, sansCorps: true, sansD: true, T };
   }
   if (s === "bateau") {
@@ -118,7 +118,7 @@ function calculePull(d: Donnees, T: number): Pull | null {
   }
   if (s === "mesure") {
     const pose = poseMesure(d, T), sq = squelette(PAPA_C, 0.1, pose, ECH.papa), k = mel(0.5, 1, k01(T, e.mesure, e.pile0));
-    const pts = [pt(sq.torse, [0.42, 1.02, 0.12]), pt(sq.brasG, [-0.02, 0.1, 0.3]), pt(sq.brasG, [-0.04, -0.2, 0.31]), pt(sq.coudeG, [-0.05, 0.0, 0.31]), pt(sq.coudeG, [-0.05, -0.2, 0.31]), pt(sq.coudeG, [-0.05, -0.37, 0.3])];
+    const pts = [pt(sq.brasG, [0.0, 0.12, 0.27]), pt(sq.brasG, [-0.02, -0.04, 0.3]), pt(sq.brasG, [-0.04, -0.24, 0.31]), pt(sq.coudeG, [-0.05, 0.0, 0.31]), pt(sq.coudeG, [-0.05, -0.2, 0.31]), pt(sq.coudeG, [-0.05, -0.37, 0.3])];
     const n = (pts.length - 1) * k, i = Math.floor(n), P = pts.slice(1, i + 1); if (n - i > 0.02 && i + 1 < pts.length) P.push(mv(pts[i], pts[i + 1], n - i));
     const f: Fab = () => versMonde(P, true)(pts[0], tr(null, [0, 0, 0]), 1);
     const ep = pts[0], M = tr(null, [ep[0] - 0.42, ep[1] - 0.89, ep[2]]);
@@ -158,7 +158,7 @@ function calculePull(d: Donnees, T: number): Pull | null {
   if (s === "huit" || s === "serre") {
     const k = k01(T, e.ouvreBras, e.ouvreBras + 0.75), a = k01(T, e.contact - 0.12, e.contact + 0.3), b = k01(T, e.contact, e.ferme), se = T > e.ferme ? 0.5 + 0.5 * Math.sin((T - e.ferme) * 2.2) : 0, choc = 0.12 * fen(T, e.contact, e.contact + 0.08, e.contact + 0.1, e.contact + 0.5);
     const ouv = vague(melF(REPOS, OUVERTES, k, 0.55), T, 0.05, 2.4), h = etreinte(b, { ...HUG_CH, serre: se });
-    return { ...lit, tangage: -choc, col: [mel(mel(0.95, 0.3, k), 0.7, a), mel(-0.35 * (1 - k), 0.35, a), -0.12 * a], flexion: mel(0.14, 0.24, a), haut: mel(1, 1.06, k), g: melF(ouv, h, a, 0.2), d: melF(ouv, h, a, 0.2) };
+    return { ...lit, tangage: -choc, col: [mel(mel(0.95, 0.3, k), 0.42, a), mel(-0.35 * (1 - k), 0.1, a), 0.62 * a], flexion: mel(0.14, 0.24, a), haut: mel(1, 1.06, k), g: melF(ouv, h, a, 0.2), d: melF(ouv, h, a, 0.2) };
   }
   if (s === "abonne" || s === "question") {
     const w = fen(T, e.signe, e.signe + 0.5, e.fin + 0.9, e.fin + 1.6), b = Math.sin((T - e.signe) * 7.2), ab = s === "abonne" ? k01(T, e.abonne + 0.1, e.abonne + 0.6) : 0, by = Math.sin(T * 6.4);
@@ -208,7 +208,7 @@ export function louCalin(d: Donnees, T: number): ActeurM {
   q = { ...q, torse: (q.torse ?? 0) + 0.12 * m + rsp, tete: [mel(0, -1.08, cote), mel(-0.35 * (1 - m), 0.05, cote), mel(0, 0.1, cote)] };
   const yeuxF = s === "comprend" ? T < e.yeux : s === "papa" ? true : T > e.serre - 0.15;
   const face: Face = s === "autour" && T < e.passe ? F("grand", "haut", "o", [0, 0.6]) : yeuxF ? F("ferme", s === "papa" ? "doux" : "triste", s === "papa" ? "doux" : "triste", [0, 0], ["joues"], s === "papa" ? 2 : 1) : s === "comprend" ? F("grand", "triste", T < e.larme ? "o" : "triste", [0.0, 0.1], ["joues"], T < e.larme ? 1 : 2) : F("grand", "triste", "o", [0, 0.3], ["joues"], 1);
-  return lou(T, p, ry, q, face, { o: { posture: k > 0.15 ? "genoux" : "debout", etat: { saisit: ["pull"], recule: true } }, pli: [0.55, 0.55] });
+  return lou(T, p, ry, q, face, { o: { posture: k > 0.15 ? "genoux" : "debout", etat: { saisit: ["pull"], recule: true, apparait: s === "papa" && T < e.retour + 0.1 } }, pli: [0.55, 0.55] });
 }
 const passant = (id: string, i: number, T: number, pts: [number, number][], t0: number, v: number, g: number): ActeurM => { const j = JT(id, pts, t0, v), q = suit(j, T, 0.96, () => 0, { g }); return acteur(id, q.p, q.ry, 0.96, q.pose, PASSANTS[i], F("normal", "plat", "sourire", [0, 0]), { figurant: true, plus: (L, sq) => revers(L, sq.tete, PASSANTS[i]) }); };
 const jts = new Map<string, Trajet>();
@@ -325,13 +325,12 @@ function calcule(d: Donnees, T: number): ActeurM[] {
     case "autour": case "tour": case "comprend": A.push(louCalin(d, T)); break;
     case "papa": {
       if (!souvenir(d, T)) { A.push(louCalin(d, T)); break; }
-      const p: V3 = [LOU_G[0], 0.62, LOU_G[2] + 0.02], r = 0.02 * Math.sin(T * 1.9), pose0: Pose = { ...debout(T, 1), torse: 0.1 + r, tete: [-1.08, 0.05, 0.1], jg: [0.25, 0.05, 0.5], jd: [0.1, 0.05, 0.75] };
-      const pp: V3 = [PULL_E[0], 0, PULL_E[2] - 0.12], po0 = genouxPapa(T);
-      const L0 = squelette(p, PI, pose0, ECH.lou), dos = pt(L0.torse, [0, 0.52, -0.42]);
-      const po = saisir(pp, 0, ECH.papa, po0, { g: [dos[0] + 0.26, dos[1] - 0.12, dos[2] + 0.04], d: [dos[0] - 0.24, dos[1] - 0.3, dos[2] + 0.06] });
-      const pose = saisir(p, PI, ECH.lou, pose0, { g: [pp[0] - 0.62, 2.12, pp[2] + 0.1], d: [pp[0] + 0.6, 2.1, pp[2] + 0.3] });
-      A.push(lou(T, p, PI, pose, F("ferme", "doux", "doux", [0, 0], ["joues"], 1), { o: { etat: { touche: ["papa"], enLair: true } } }));
-      A.push(papa(pp, 0, po, F(T > e.fondu + 0.9 ? "ferme" : "bas", "triste", "doux", [0.3, -0.5], ["joues", "rides"], 1), { pli: [0.25, 0.25], o: { posture: "genoux", etat: { touche: ["lou"] } } }));
+      // même place que contre le pull, dos contre lui : ses bras à lui font pile le tour, on voit leurs deux visages
+      const p: V3 = [LOU_G[0], 0, LOU_G[2] + 0.05], r = 0.02 * Math.sin(T * 1.9), pp: V3 = [PULL_E[0] - 0.02, 0, PULL_E[2] - 0.12], m: V3 = [p[0], 0.8 + r, p[2] + 0.36];
+      const po = saisir(pp, 0, ECH.papa, genouxPapa(T), { g: add(m, [0.1, 0.05, 0]), d: add(m, [-0.1, -0.05, 0.05]) }), sp0 = squelette(pp, 0, po, ECH.papa);
+      const q = saisir(p, 0, ECH.lou, genoux({ torse: 0.02 + r, tete: [0.16, -0.06, 0.13] }), { g: pt(sp0.coudeG, [0.0, -0.36, 0.3]), d: pt(sp0.coudeD, [0.0, -0.36, 0.3]) });
+      A.push(lou(T, p, 0, q, F("ferme", "doux", "doux", [0, 0], ["joues"], 1), { o: { posture: "genoux", etat: { touche: ["papa"] } }, pli: [0.5, 0.5] }));
+      A.push(papa(pp, 0, po, F(T > e.fondu + 1.0 ? "ferme" : "bas", "triste", "doux", [0.2, -0.5], ["joues", "rides"], 1), { pli: [0.25, 0.25], o: { posture: "genoux", etat: { touche: ["lou"] } } }));
       break;
     }
     case "visio": { // le vrai papa, en petit, derrière l'écran
@@ -364,7 +363,7 @@ export const MIR_X = -3.0, MIR_Z = 0.7;
 export const TEL_C: V3 = [CALIN_CH[0], CALIN_CH[1] + 0.52, CALIN_CH[2] + 0.88];
 /** Lou en pyjama de laine : les bras prennent la couleur du pull porté. */
 const PULLEE: Style = { ...LOU, tenue: "tshirt", haut: "#2C8A55", c2: "#2C8A55", mhaut: "laine", bas: "#D8573A", bras: false };
-const genouxPapa = (T: number): Pose => ({ y: -0.33, torse: 0.16 + 0.015 * Math.sin(T * 1.9), tete: [0.85, 0.18, 0.1], jg: [-0.1, 0.12, 1.67], jd: [-0.1, 0.12, 1.67], bg: [-1.2, 0.0, -0.6], bd: [-1.2, 0.0, -0.6] });
+const genouxPapa = (T: number): Pose => ({ y: -0.33, torse: 0.2 + 0.015 * Math.sin(T * 1.9), tete: [-0.1, 0.06, -0.12], jg: [-0.1, 0.12, 1.67], jd: [-0.1, 0.12, 1.67], bg: [-1.2, 0.0, -0.6], bd: [-1.2, 0.0, -0.6] });
 /** Deux aiguilles minuscules dans d'énormes poings. */
 function aiguilles(L: ListeO, g: V3, d: V3, T: number): void {
   const m = mv(g, d, 0.5), c = 0.05 * Math.sin(T * 9.5);

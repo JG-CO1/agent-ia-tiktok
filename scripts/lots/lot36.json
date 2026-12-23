@@ -30,5 +30,25 @@
    "rappel": "",
    "motsMin": 175
   }
+ },
+ "remarques": {
+  "pinces-gaston": {
+   "corrections": [
+    "la planche des 32 plans a été relue : machine à pinces, visages et mots restent lisibles"
+   ],
+   "limites": [
+    "sur « UNE », la pièce passe une fraction de seconde devant la bouche de Gaston",
+    "cinq contacts moyens relevés par le détecteur de physique, aucun grave"
+   ]
+  },
+  "regle-promis": {
+   "corrections": [],
+   "limites": []
+  },
+  "humour-sapin": {
+   "corrections": [],
+   "limites": []
+  },
+  "lot": []
  }
 }

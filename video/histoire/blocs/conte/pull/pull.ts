@@ -204,7 +204,7 @@ function cylindre(L: ListeO, a: V3, x: V3, t: V3, n: V3, s: V3, col: string, k: 
 const NOIR = "#040305";
 const neg = (v: V3): V3 => [-v[0], -v[1], -v[2]];
 export function dessinePull(L: ListeO, e: Pull): Forme {
-  const F = geo(e), mo = e.mouille ?? 0, or = e.or ?? 0, T = e.T ?? 0, fini = e.fini ?? 1;
+  const n0 = [L.b.length, L.c.length, L.s.length], F = geo(e), mo = e.mouille ?? 0, or = e.or ?? 0, T = e.T ?? 0, fini = e.fini ?? 1;
   const teinte = (c: string, i: number): string => { const q = nuance(c, 0.93 + 0.035 * Math.floor(alea(i) * 5)); return mo ? melC(q, melC(nuance(c, 0.66), "#1E2A44", 0.2), mo) : q; };
   const v = (c: V3, X: V3, Y: V3, Z: V3, w: number, h: number, coul: string, i: number, ep = 0.052) => {
     const dore = or > 0 && alea(i * 7 + 3) < or;
@@ -214,7 +214,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
   const nr = e.sansCorps ? 0 : Math.max(2, Math.round(NR * fini));
   for (let r = 0; r < nr; r++) {
     const vv = (r + 0.5) / NR, q = F.axe(vv), [A, B] = prof(vv), g = e.gonfle ?? 1;
-    cylindre(L, q.p, q.X, q.U, q.Z, [2 * (A * g - 0.018), (F.H / NR) * 1.5, 2 * (B * g - 0.018)], teinte(nuance(bande(r), 0.62), r), "laine", "~pull");
+    cylindre(L, q.p, q.X, q.U, q.Z, [2 * (A * g - 0.018), (F.H / NR) * 1.5, 2 * (B * g - 0.018)], teinte(nuance(bande(r), 0.62), r), "laine", false);
     for (let c = 0; c < NC; c++) {
       const a = ANG[c], R = F.corps(vv, a), w = (2 * PI * Math.sqrt((A * A + B * B) / 2) * g) / NC, h = F.H / NR, i = r * 57 + c * 3 + 11;
       if (r < 2) boite(L, R.p, R.t, R.u, R.n, [w * (c % 2 ? 0.62 : 0.86), h * 1.12, c % 2 ? 0.03 : 0.085], teinte(c % 2 ? nuance(LAINE.vert, 0.72) : LAINE.vert, i), "laine");
@@ -262,7 +262,7 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
     const dehors: V3 = norme(plus([0, 0.25, 0], dirDe(F.M, [cote, 0, 0.85])));
     for (let i = 0; i < NM; i++) {
       const a = R[i], b = R[i + 1], m = mv(a.p, b.p, 0.5), coul = manchon(cote, i), cotes = i >= NM - 3, ra = (a.ra + b.ra) / 2, rb = (a.rb + b.rb) / 2;
-      if (i < NM - 1) cylindre(L, m, a.x, a.t, croix(a.x, a.t), [2 * (ra - 0.016), pas * 1.55, 2 * (rb - 0.016)], teinte(nuance(coul, 0.6), i * 5), "laine", "~manche");
+      if (i < NM - 1) cylindre(L, m, a.x, a.t, croix(a.x, a.t), [2 * (ra - 0.016), pas * 1.55, 2 * (rb - 0.016)], teinte(nuance(coul, 0.6), i * 5), "laine", false);
       const w = (2 * PI * Math.sqrt((ra * ra + rb * rb) / 2)) / CM, Zb = croix(a.x, a.t);
       for (let c = 0; c < CM; c++) {
         const an = (c / CM) * 2 * PI, s = Math.sin(an), co = Math.cos(an), nn = norme(plus(plus([0, 0, 0], a.x, s / ra), Zb, co / rb)), q = plus(plus(m, a.x, s * ra), Zb, co * rb), t = norme(croix(a.t, nn)), id = 2000 + (cote > 0 ? 0 : 700) + i * 23 + c;
@@ -285,6 +285,8 @@ export function dessinePull(L: ListeO, e: Pull): Forme {
   // neige accrochée
   if (e.neige && !e.sansCorps) for (let i = 0; i < 16; i++) { const a = alea(i * 3) * 2 * PI, vv = i < 11 ? 0.82 + 0.12 * alea(i) : 0.12 + 0.5 * alea(i), R = F.corps(vv, a, 0.02); sp(L, R.p, [0.2 * e.neige * (0.5 + alea(i * 7)), 0.09 * e.neige + 0.02, 0.17 * e.neige], "#F4F8FF", "neige"); }
   if (e.neige) for (const R of [F.G, F.D]) for (let i = 0; i < 6; i++) { const a = R[2 + i * 3]; sp(L, plus(a.p, [0, a.rb * 0.95, 0]), [0.15 * e.neige, 0.07 * e.neige, 0.15 * e.neige], "#F4F8FF", "neige"); }
+  // de la laine vide : on passe au travers, elle ne porte personne (détecteur)
+  [L.b, L.c, L.s].forEach((q, j) => { for (let i = n0[j]; i < q.length; i++) q[i].nom ??= false; });
   return F;
 }
 

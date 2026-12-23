@@ -89,7 +89,7 @@ const mem = new WeakMap<Donnees, ReturnType<typeof faire>>();
 function faire(d: Donnees) {
   return {
     ostwaldCour: trajet([[8.4, 3.0], [4.6, 3.0], [2.4, 1.7], [2.0, -0.4]], deb(d, "CAB-1") - 2.1, 1.7, { ry0: -PI / 2 }),
-    ostwald: trajet([[10.2, 1.0], [7.9, 1.0], [6.2, 1.35], [4.75, 2.25]], deb(d, "CAB-2") - 0.25, 1.95, { ry0: -PI / 2, ryFin: -1.05 }),
+    ostwald: trajet([[10.2, 1.0], [7.9, 1.0], [6.4, 1.1], [5.15, 1.2]], deb(d, "CAB-2") - 0.25, 1.95, { ry0: -PI / 2, ryFin: -PI / 2 }),
     marie6: trajet([[-1.0, -4.34], [-2.5, -4.34]], K(d).deuxieme - 1.1, 2.4, { ry0: -PI / 2, ryFin: -0.35 }),
   };
 }
@@ -112,7 +112,7 @@ function joue(d: Donnees, T: number): Jeu {
     // ================================================================= Le hangar, vu par Ostwald
     case "CAB-1": { const j = suit(chemins(d).ostwaldCour, T, 1.02, undefined, { haut: { bg: [0.35, 0.18, -0.5] } }); j.pose = { ...j.pose, tete: [0.55, -0.12, 0] }; return J(acteur("ostwald", j.p, j.ry, 1.02, j.pose, GENS.ostwald, F("normal", "haut", "ferme"), { plus: (L, sq) => barbe(L, sq as never, GENS.ostwald.poil) })); }
     case "CAB-2": {
-      const j = suit(chemins(d).ostwald, T, 1.02), ar = k01(T, k.visiter - 0.55, k.visiter - 0.1), q = { ...j.pose, tete: [mel(0.0, 0.5 * Math.sin((T - k.visiter) * 2.4), ar), mel(0, -0.22, ar), 0] as [number, number, number] };
+      const j = suit(chemins(d).ostwald, T, 1.02), ar = k01(T, k.visiter - 0.55, k.visiter - 0.1), q = { ...j.pose, tete: [mel(0.0, 0.42 * Math.sin((T - k.visiter) * 3.4), ar), mel(0, -0.12, ar), 0] as [number, number, number] };
       return J(acteur("ostwald", j.p, j.ry, 1.02, q, GENS.ostwald, F(ar > 0.4 ? "grand" : "normal", ar > 0.4 ? "haut" : "plat", ar > 0.6 ? "o" : "ferme"), { plus: (L, sq) => barbe(L, sq as never, GENS.ostwald.poil) }), pierre(T, DOUX, [2.6, 0, 3.5], { ry: 1.35, regard: [j.p[0], 2.3, j.p[2]], bd: G.paume(0.2), bg: [0.1, 0.1, -0.2] }), marie(T, DOUX, [1.2, 0, 2.6], { ry: 1.45, regard: [j.p[0], 2.3, j.p[2]], bg: [-0.5, -0.35, -1.0], bd: [-0.5, -0.35, -1.0] }));
     }
     case "CAB-3": {
@@ -194,7 +194,7 @@ function joue(d: Donnees, T: number): Jeu {
     case "POU-2": { const e = k01(T, a + 0.12, a + 0.55); return J(marie(T, F(e > 0.5 ? "grand" : "bas", "haut", e > 0.6 ? "sourire" : "doux", [0.1, 0.2]), [-2.86, 0, -4.16], { ry: 0.5, torse: 0.26, tete: [0.1, 0.08, 0.05], g: [mel(COUPE1[0], -2.5, e), mel(1.6, 1.42, e) + 0.32 * Math.sin(PI * e), -3.12], bd: [-0.5, 0, -1.1], plus: (L, sq) => { const h = pt(mainDe(sq, "g"), [0, -0.04, 0.05]); cy(L, [h[0], h[1] - 0.1, h[2]], [0.4, 0.05, 0.4], "#C8963C", "metal", [0, 0, 0.5 * e], null, undefined, false); sp(L, [h[0], h[1] - 0.05, h[2]], [0.09, 0.09, 0.09], "#8A6420", "metal"); reflets(L, sq, e); } }),
       pierre(T, F("grand", "haut", e > 0.6 ? "rire" : "o", [-0.1, 0.2]), [-0.94, 0, -4.16], { ry: -0.55, torse: 0.28, tete: [-0.1, 0.08, -0.05], bg: [-0.5, 0, -1.1], bd: [-0.5, 0, -1.1], plus: (L, sq) => reflets(L, sq, e) })); }
     case "POU-3": return J(pierre(T, F("plisse", "haut", "pince", [0, 0.3]), [-3.72, 0, -4.2], { ry: -0.42, torse: 0.2, tete: [-0.15, 0.12, 0], bg: [-0.4, 0, -0.9], bd: [-0.4, 0, -0.9] }));
-    case "POU-4": return J(marie(T, F("bas", "doux", "sourire", [0, 0.3]), [2.35, 0, 4.7], { ry: -0.72, torse: 0.16, tete: [-0.1, 0.24, 0], bg: [-0.45, -0.1, -0.9], bd: [-0.45, -0.1, -0.9] }));
+    case "POU-4": return J(marie(T, F("bas", "doux", "sourire", [0, 0.3]), [2.7, 0, 4.45], { ry: -0.8, torse: 0.16, tete: [-0.1, 0.24, 0], bg: [-0.45, -0.1, -0.9], bd: [-0.45, -0.1, -0.9] }));
     case "POU-5": {
       const n = k01(T, k.eteint, k.eteint + 0.3), t = k01(T, k.eteint + 0.25, k.eteint + 0.9);
       return J(marie(T, F("grand", "haut", n > 0.5 ? "rire" : "doux", [0, -0.1]), [-2.55, 0, -1.5], { ry: 0.6, tete: [mel(0.4, -0.75, t), mel(0, -0.16, t), 0], bg: mixM([-0.3, 0.1, -0.5], [-0.95, 0.4, -1.3], t), bd: mixM([-0.3, 0.1, -0.5], [-0.95, 0.4, -1.3], t), ouv: 0 }), pierre(T, F("normal", "doux", "sourire", [0, 0]), [-0.55, 0, -2.55], { ry: -1.2, tete: [mel(-0.2, 0.55, t), mel(0.1, -0.14, t), 0], d: [-1.14, 1.62, -2.62], kd: 1 - k01(T, k.eteint + 0.25, k.eteint + 0.6), bg: [-0.2, 0.08, -0.3] }));

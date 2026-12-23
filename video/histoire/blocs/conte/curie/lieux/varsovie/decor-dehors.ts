@@ -1,6 +1,6 @@
 /** Décors du dehors : la rue de Varsovie sous la neige (crépuscule de 1867, puis la nuit de l'université volante), le quai de gare et son train. PUR. */
 import { maison, nuance, repere } from "../../../atelier/decors";
-import { B, C, PI, alea, becDeGaz, bx, cy, pq, sp, tr, tube, type ListeO, type M4, type V3 } from "./outils";
+import { B, C, PI, alea, bande, becDeGaz, bx, cy, pq, sp, tr, tube, type ListeO, type M4, type V3 } from "./outils";
 import { texPlaque } from "./toile";
 
 const NEIGE = "#BCC9E0", TOIT = "#C4D0E6";
@@ -17,7 +17,7 @@ export const LAMPES_RUE: V3[] = [[-9.5, 0, -2.7], [-1.0, 0, -2.7], [7.5, 0, -2.7
 export function rue(L: ListeO, nuit: boolean): void {
   bx(L, [0, -0.15, 0], [76, 0.3, 34], nuit ? "#A2B2D2" : NEIGE, "neige", undefined, null, undefined, "sol");
   // traces de patins et de pas, bourrelets de neige au bord du trottoir
-  for (const z of [-0.9, 0.35, 1.5]) B(L, [0, 0.004, z], [70, 0.02, 0.16], nuit ? "#7E8EB4" : "#93A3C2", "neige"); for (let i = 0; i < 34; i++) B(L, [-33 + i * 2 + alea(i), 0.05, -3.0 + 0.2 * alea(i * 3)], [1.7, 0.24 + 0.16 * alea(i * 5), 0.5], NEIGE, "neige", [0, 0.2 * (alea(i) - 0.5), 0]);
+  for (const z of [-0.9, 0.35, 1.5]) bande(L, 0.014, z, 70, 0.08, 0.16, nuit ? "#7E8EB4" : "#93A3C2", "neige"); for (let i = 0; i < 34; i++) B(L, [-33 + i * 2 + alea(i), 0.05, -3.0 + 0.2 * alea(i * 3)], [1.7, 0.24 + 0.16 * alea(i * 5), 0.5], NEIGE, "neige", [0, 0.2 * (alea(i) - 0.5), 0]);
   for (let i = 0; i < 6; i++) { const x = -17.5 + i * 7; immeuble(L, x, -6, 6.9, i === 2 ? 7.2 : 7.4 + 2.2 * alea(i * 7), FACADES[i], i === 2 ? 2 : 2 + (i % 2), VOLETS[i % 4], (k) => (i === 2 && k === 4 ? 1 : alea(i * 13 + k * 5) > (nuit ? 0.72 : 0.6) ? 0.55 : 0)); }
   // seconde ligne de toits, clocher à bulbe, au loin
   for (let i = 0; i < 8; i++) { const x = -28 + i * 8, h = 8.5 + 3.5 * alea(i * 11); immeuble(L, x, -19 - 3 * alea(i), 7.4, h, FACADES[(i + 2) % 6], 3, VOLETS[(i + 1) % 4], (k) => (alea(i * 17 + k * 3) > 0.66 ? 0.4 : 0)); }
@@ -44,7 +44,7 @@ export function wagon(L: ListeO, M: M4, c = "#6E2E30", solide = false): void {
 }
 export const GARE = { bord: -1.9 };
 export function gare(L: ListeO): void {
-  bx(L, [0, -0.6, 3], [60, 1.2, 9.8], "#8E8A90", "pave", undefined, null, undefined, "sol"); B(L, [0, 0.01, GARE.bord + 0.24], [60, 0.03, 0.44], "#B8B2A6", "pierre"); B(L, [0, -1.25, -5.5], [60, 0.3, 9], "#A8B4CC", "neige"); for (const z of [-3.0, -4.6]) B(L, [0, -0.98, z], [60, 0.14, 0.12], "#5A5A62", "metal"); for (let i = 0; i < 30; i++) B(L, [-29 + i * 2, -1.08, -3.8], [0.5, 0.12, 2.6], "#4A3A30", "bois");
+  bx(L, [0, -0.6, 3], [60, 1.2, 9.8], "#8E8A90", "pave", undefined, null, undefined, "sol"); bande(L, 0.025, GARE.bord + 0.24, 60, 0.08, 0.44, "#B8B2A6", "pierre"); B(L, [0, -1.25, -5.5], [60, 0.3, 9], "#A8B4CC", "neige"); for (const z of [-3.0, -4.6]) bande(L, -0.91, z, 60, 0.14, 0.12, "#5A5A62", "metal"); for (let i = 0; i < 30; i++) B(L, [-29 + i * 2, -1.08, -3.8], [0.5, 0.12, 2.6], "#4A3A30", "bois");
   // marquise : colonnes de fonte, verrière, neige dessus
   for (const x of [-12, -6, 6, 12]) { cy(L, [x, 2.7, 1.9], [0.3, 5.4, 0.3], "#3A4450", "metal", undefined, null, undefined, "colonne"); cy(L, [x, 0.35, 1.9], [0.66, 0.7, 0.66], "#3A4450", "metal", undefined, null, undefined, "colonne"); C(L, [x, 5.2, 1.9], [0.56, 0.3, 0.56], "#4A5664", "metal"); for (const s of [-1, 1]) tube(L, [x, 4.5, 1.9], [x, 5.6, 1.9 + s * 1.5], 0.1, "#3A4450", "metal"); }
   B(L, [0, 5.66, 1.6], [40, 0.16, 6.6], "#4A5664", "sans"); for (let i = 0; i < 20; i++) B(L, [-19 + i * 2, 5.5, 1.6], [0.1, 0.14, 6.6], "#38424E", "sans");

@@ -110,10 +110,10 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "jure": {
       const p: V3 = [0.42, 0, -0.62], k = k01(T, e.jure + 0.05, e.jure + 0.3), ps = saisir(p, 0, EJ, deb(p, 0, EJ, T, 0, { torse: 0.1, tete: [0.02, -0.02 + 0.1 * Math.sin(u * 7) * (1 - k01(T, c + 0.6, c + 0.9)), 0.05] }), { g: [0.86, 1.6, -0.12], d: [mel(0.05, 0.12, k), mel(1.0, 1.42, k), mel(-0.4, -0.02, k)] });
-      return [jade(p, 0, ps, F("grand", "haut", u > 0.75 ? "doux" : "o", [0, 0]), T, { dedans: true, ouv: 0, non: true, etat: { saisit: ["mur", "cadre"] } })];
+      return [jade(p, 0, ps, F("grand", "haut", u > 0.75 ? "pince" : "o", [0, 0]), T, { dedans: true, ouv: 0, non: true, etat: { saisit: ["mur", "cadre"] } })];
     }
     case "refuge": {
-      const p: V3 = [-1.05, 0, 0.42], ry = 1.15, k = k01(T, c + 1.1, c + 1.6), ps = saisir(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.06, tete: [0.28 + 0.1 * Math.sin(T * 1.3), -0.02, 0.1] }), { g: [mel(-0.6, -0.3, k), mel(1.25, 1.62, k), mel(0.35, 0.12, k)] });
+      const p: V3 = [-1.05, 0, 0.42], ry = 1.15, k = k01(T, c + 1.1, c + 1.6), ps = saisir(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.06, tete: [0.28 + 0.1 * Math.sin(T * 1.3), -0.02, 0.1] }), { g: [mel(-0.62, -0.36, k), mel(1.3, 1.86, k), mel(0.35, 0.16, k)] });
       return [jade(p, ry, ps, F("normal", "doux", "sourire", [0.6, 0]), T, { etat: { saisit: ["cage"] } })];
     }
     case "rien": {
@@ -166,7 +166,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "dame": {
       // la dame a rejoint Jade ; elle tient la photo des deux amis
-      const p: V3 = [0.74, 0, 4.7], ry = PI - 0.2, pj: V3 = [1.86, 0, 5.0], rj = PI + 0.55, h = 0.05 * k01(T, e.photo, e.photo + 0.4), cp = loc(p, ry, [0.12, 1.42 + h, 0.7]);
+      const p: V3 = [0.72, 0, 4.95], ry = PI - 0.2, pj: V3 = [1.86, 0, 4.7], rj = PI + 0.5, h = 0.05 * k01(T, e.photo, e.photo + 0.4), cp = loc(p, ry, [0.12, 1.42 + h, 0.7]);
       const ps = saisir(p, ry, ED, deb(p, ry, ED, T, 1, { torse: 0.04, tete: [mel(-0.32, -0.12, k01(T, e.photo, e.photo + 0.4)), 0.12, -0.06] }), { g: loc(cp, ry, [0.4, -0.12, 0.0]), d: loc(cp, ry, [-0.4, -0.12, 0.0]) });
       const pj1 = deb(pj, rj, EJ, T, 0, { torse: 0.06, tete: [0.12, 0.2, 0.06], bg: [-0.2, 0.1, -0.5], bd: [-0.3, 0.1, -0.6] });
       return [dame(p, ry, ps, F("normal", "triste", "doux", [-0.2, 0.1]), T, { ouv: dit(d, T, 6, 0, 4), plus: (L) => { const M = tr(null, cp, [-0.3, ry, 0], 1, "YXZ"); bx(L, [0, 0, -0.02], [0.86, 0.7, 0.05], "#8A5A34", "bois", undefined, M, undefined, false); pq(L, [0, 0, 0.012], [0.74, 0.58], texPhoto(0), { M }); }, etat: { touche: ["jade"] } }),
