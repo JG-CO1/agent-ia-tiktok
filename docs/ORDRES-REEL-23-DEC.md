@@ -28,3 +28,12 @@ Gabriel aime les zooms et les gros plans, mais à chaque fois des personnages ne
 - Plusieurs personnages dans une scène : cadrer pour les contenir tous (reculer la caméra), sinon alterner deux plans.
 - Contrôle automatique à ajouter à `controler.py` : pour chaque plan, projeter dans l'image la boîte englobante de chaque personnage important (tête, pieds, mains, accessoire porté) et signaler tout personnage dépassant le cadre de sécurité (marge 3 % à gauche et à droite, 12 % en haut, 20 % en bas pour l'interface) pendant plus de 0,5 s. Alerte grave si le visage d'un personnage qui parle est coupé. Reporter dans controles.md : nombre de plans larges / moyens / gros plans, et la liste des plans fautifs. Objectif : zéro alerte grave avant livraison.
 - Miniatures : le visage en gros plan reste permis (60 % du cadre), mais rien de coupé sur les yeux, le front ou la bouche.
+
+## CORRECTION DE GABRIEL (23 décembre 2026) : LANGAGE FAMILIER DOSÉ, PAS EN SPAM
+Le langage familier (ordre b du 22 décembre : « frérot », « gros », « le sang », « wesh », « c'est chaud », « j'te jure », « t'es sérieux ? ») doit tomber aux BONS MOMENTS, pas dans chaque phrase. Cette correction REMPLACE l'ordre (b) et s'applique à tous les lots non rendus, aux longues et à la vidéo test.
+- Vidéo C (humour) : le récit reste en français parlé naturel. Une expression familière sert à souligner un moment précis : une réaction de surprise, la colère du héros qui pète un plomb, la chute, la question finale. Maximum 4 expressions familières dans tout le script (environ 1 phrase sur 6), jamais deux dans la même phrase, jamais le même mot familier plus de 2 fois dans la vidéo (pas de « frérot » à chaque ligne).
+- Vidéos A et B (émotionnelles) : français parlé simple, chaleureux, sans argot. Au plus 1 expression familière dans tout le script, et seulement si elle sonne vrai dans la bouche du personnage. Pas de contractions à répétition (« d'la », « t'as », « j'te ») : quelques-unes pour le naturel, pas à chaque phrase. Le moment de bascule émotionnel se dit sobrement.
+- Longues : aucun argot.
+- Sous-titres : écrits comme c'est dit, donc mêmes règles. Voix ElevenLabs inchangées (jamais --local).
+- Toujours interdit : insulte envers un groupe de personnes, gros mots lourds (démonétisation), fait inventé.
+- Contrôle avant livraison : compter les expressions familières par script et le noter dans controles.md (« familier : n / max »). Si le maximum est dépassé, réécrire avant le rendu.
