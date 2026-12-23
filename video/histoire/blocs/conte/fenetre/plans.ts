@@ -1,0 +1,93 @@
+/**
+ * « Règle n°22 » (fenetre) — 32 plans, tous coupés sur un mot (table DECOUPE de histoire.ts). Image 0 et « dehors » ont le MÊME cadrage : d'abord un œil de
+ * pierre regarde un garçon tout seul, puis ce garçon regarde sa mamie toute seule. La bande S'ABONNER (51 à 64 %) reste sans visage au plan « abonne ».
+ */
+import type { ReglageCine } from "../../cinema";
+import type { CtxGen, PlanGen } from "../../types";
+import type { EtatA } from "../atelier/Scene";
+import { P, lisse, mel, viser, type V3 } from "../cam";
+import { k01, pt } from "../fleurs/poses";
+import { glisseVerre, sqDe, tremble } from "./acteurs";
+import { FOND_TRACE, SOCLE } from "./decors";
+import { BOUL, DAME, DECOUPE, E, FEN_CH, N, RENE, TABLE, type Donnees, type Plan } from "./histoire";
+import { rig, surTete } from "./rig";
+import { POINT, statueA } from "./statueA";
+
+type Amb = "bleu" | "dedans" | "nuit" | "or" | "aube" | "jour";
+const G: Record<Amb, ReglageCine> = {
+  bleu: { chaud: 0.0, sat: 1.14, contraste: 1.07, bloom: 0.5, seuil: 1.1, vignette: 0.36, expo: 1.3, lumieres: [1.06, 1.0, 0.94], ombres: [0.87, 0.93, 1.18], grain: 0.024 },
+  dedans: { chaud: 0.035, sat: 1.12, contraste: 1.05, bloom: 0.42, seuil: 1.14, vignette: 0.3, expo: 1.12, lumieres: [1.06, 1.0, 0.94], ombres: [0.96, 0.94, 1.08], grain: 0.02 },
+  nuit: { chaud: 0.02, sat: 1.15, contraste: 1.07, bloom: 0.6, seuil: 1.08, vignette: 0.34, expo: 1.34, lumieres: [1.08, 1.0, 0.92], ombres: [0.88, 0.93, 1.18], grain: 0.024 },
+  or: { chaud: 0.05, sat: 1.16, contraste: 1.05, bloom: 0.6, seuil: 1.08, vignette: 0.3, expo: 1.32, lumieres: [1.08, 1.01, 0.92], ombres: [0.92, 0.93, 1.13], grain: 0.022 },
+  aube: { chaud: 0.03, sat: 1.12, contraste: 1.05, bloom: 0.36, seuil: 1.18, vignette: 0.26, expo: 1.0, lumieres: [1.06, 1.0, 0.95], ombres: [0.95, 0.95, 1.1], grain: 0.018 },
+  jour: { chaud: 0.0, sat: 1.06, contraste: 1.06, bloom: 0.28, seuil: 1.2, vignette: 0.28, expo: 0.98, lumieres: [1.03, 1.0, 0.97], ombres: [0.94, 0.97, 1.08], grain: 0.018 },
+};
+const NET: ReglageCine = { flou: 0, ouverture: 0 };
+/** Gros plan : fond franchement flou. */
+const GP: ReglageCine = { ouverture: 0.0011, flou: 0.0075 };
+const MOY: ReglageCine = { ouverture: 0.0005, flou: 0.0045 };
+const dist = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const mv = (a: V3, b: V3, q: number): V3 => [mel(a[0], b[0], q), mel(a[1], b[1], q), mel(a[2], b[2], q)];
+const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+type Opt = { texte?: number; sx?: number; fx?: EtatA["fx"]; foyer?: V3 };
+function vue(amb: Amb, pos: V3, look: V3, fov: number, sy = 0.45, cine: ReglageCine = {}, o: Opt = {}): EtatA {
+  return { cam: viser(pos, look, fov, o.sx ?? 0.5, sy), texte: o.texte, fx: o.fx, cine: { ...G[amb], focus: dist(pos, o.foyer ?? look), ...MOY, ...cine } };
+}
+const trv = (c: CtxGen, amb: Amb, a: V3, b: V3, la: V3, lb: V3, fov: number | [number, number], sy = 0.45, cine: ReglageCine = {}, o: Opt = {}, k = lisse(c.p)): EtatA => vue(amb, mv(a, b, k), mv(la, lb, k), typeof fov === "number" ? fov : mel(fov[0], fov[1], k), sy, cine, o);
+const tete = (d: Donnees, T: number, id: string, p: V3 = [0, 0.4, 0]): V3 => { const s = sqDe(d, T, id); return s ? pt(s.tete, p) : [0, 2, 0]; };
+const secoue = (T: number, t0: number, a: number, tau = 0.35): V3 => { if (T < t0) return [0, 0, 0]; const k = a * Math.exp(-(T - t0) / tau); return [Math.sin(T * 71) * k, Math.sin(T * 59 + 1) * k, Math.sin(T * 47 + 2) * k * 0.5]; };
+const visage = (d: Donnees, T: number, p: V3 = [0, 0, 0.9]): V3 => { const q = statueA(d, T); return q ? surTete(rig(q), p) : [0, 12, 0]; };
+
+type Fn = (c: CtxGen) => EtatA;
+/** Le cadrage commun à l'image 0 (chambre) et à « dehors » (salle à manger) : la fenêtre en haut, quelqu'un tout seul en bas. */
+const MIROIR = { pos: [0.3, 2.3, 6.1] as V3, fov: 45 };
+const PL: Record<Plan, [string, Fn]> = {
+  // ---------------------------------------------------------------- 1 L'œil
+  oeil: ["IMAGE 0 — « J'ai regardé par la fenêtre » (accroche) : la fenêtre de la chambre est remplie par un ŒIL DE PIERRE géant ; il cherche, puis se pose sur Nino, minuscule, son téléphone à la main", (c) => {
+    const k = lisse(c.p); return vue("bleu", add(MIROIR.pos, [0, 0, -0.35 * k]), [0.0, FEN_CH, 0], MIROIR.fov, 0.335, { ouverture: 0.0003, flou: 0.0028 }, { texte: c.T < 1.38 ? 1 : Math.max(0, 1 - (c.T - 1.38) / 0.1) });
+  }],
+  pupille: ["« Et y'avait un œil » (gros plan) : la pupille se resserre, la paupière de pierre cligne, Nino n'ose plus bouger", (c) => { const k = lisse(c.p); return vue("bleu", mv([0.85, 2.75, 3.75], [0.7, 2.85, 3.3], k), mv([-0.12, 2.98, 0], [-0.08, 3.05, 0], k), 40, 0.44, { ouverture: 0.0006, flou: 0.004 }, { foyer: [0.05, 3.3, -0.6] }); }],
+  // ---------------------------------------------------------------- 2 La règle
+  regle: ["« C'est la règle n°22, dans ma ville » : le panneau dans la neige, la rue de Noël, tous les volets fermés", (c) => trv(c, "nuit", [-0.1, 2.1, 27.6], [-0.35, 2.3, 26.6], [-0.75, 2.75, 19], [-0.95, 2.75, 19], 50, 0.4, NET)],
+  volets: ["« Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble » : quatre fenêtres, quatre volets qui claquent sur les mots ; puis toute la façade tremble", (c) => { const e = E(N(c)); return vue("nuit", add(mv([0.35, 3.5, 11.6], [0.1, 3.3, 9.9], lisse(c.p)), secoue(c.T, e.secoue, 0.07, 0.6)), [0, 3.5, 0], 46, 0.44, NET); }],
+  // ---------------------------------------------------------------- 3 Boum
+  verre: ["« Et ça tremble, j'te jure » (gros plan) : le verre glisse sur la nappe, des ronds dans l'eau ; mamie le rattrape d'un doigt, sans même le regarder", (c) => { const d = N(c), p = glisseVerre(d, c.T), k = lisse(c.p), v = tremble(d, c.T); return vue("dedans", add(mv([1.75, 1.95, 5.1], [1.5, 1.9, 4.7], k), [0.012 * v * Math.sin(c.T * 63), 0.012 * v * Math.sin(c.T * 71), 0]), [mel(-0.45, -0.4, k), 1.72, 2.5], 38, 0.44, { ouverture: 0.0006, flou: 0.004 }, { foyer: p }); }],
+  boum: ["« Boum. Boum. Boum. » : trois pas ; un pied de pierre nu, sous une robe de pierre, se pose au milieu de la rue, tout doucement, et la rue saute", (c) => { const e = E(N(c)), k = lisse(c.p), b = e.boums; let q: V3 = mv([-1.6, 1.0, 12.2], [-1.4, 0.95, 11.4], k); b.forEach((t, i) => (q = add(q, secoue(c.T, t, 0.07 + 0.05 * i, 0.22)))); return vue("nuit", q, mv([0.5, 2.6, 0], [0.5, 2.4, 2], k), 52, 0.44, NET); }],
+  traces: ["« Et le matin, y'a des traces dans la neige. Grandes comme des baignoires » : à l'aube, Nino debout dans l'empreinte ; il s'y assoit et se frotte le dos avec une brosse", (c) => { const e = E(N(c)), k = lisse((c.T - e.c.traces) / 3.0); return vue("aube", mv([0.5, 5.2, 8.6], [0.75, 2.4, 6.5], k), mv([-0.3, 0.1, -1.6], [0.02, FOND_TRACE + 1.02, 1.7], k), mel(54, 44, k), mel(0.5, 0.45, k), { ouverture: 0.0003, flou: 0.003 }); }],
+  // ---------------------------------------------------------------- 4 Chez mamie
+  mamie: ["« Moi, j'étais chez ma mamie. J'm'ennuyais trop » : elle lui tend une assiette ; il passe, les yeux sur son écran", (c) => trv(c, "dedans", [1.3, 2.05, 8.0], [1.2, 2.0, 7.95], [0.35, 1.55, 4.4], [0.6, 1.6, 4.5], 52, 0.45, { ouverture: 0.0003, flou: 0.003 })],
+  tel: ["« J'étais resté dans ma chambre, sur mon téléphone » : par terre contre le lit, le visage bleu de l'écran, un gros soupir", (c) => trv(c, "bleu", [1.15, 1.7, 6.3], [0.95, 1.55, 5.5], [0.22, 1.3, 2.2], [0.22, 1.2, 2.2], 42, 0.45, { ouverture: 0.0005, flou: 0.004 })],
+  leve: ["« Alors j'ai regardé » (gros plan) : une ombre glisse derrière lui, une lueur d'ambre sur sa joue ; il lève les yeux, puis tourne la tête", (c) => { const k = lisse(c.p); return vue("bleu", mv([0.35, 2.15, 4.7], [0.45, 2.2, 4.35], k), mv([-0.5, 2.15, 1.5], [-0.42, 2.25, 1.5], k), 39, 0.43, { ouverture: 0.0009, flou: 0.006 }); }],
+  // ---------------------------------------------------------------- 5 Chut
+  elle: ["« C'était elle » : l'œil recule… c'est un visage. Une femme de pierre, de la neige sur les cheveux", (c) => trv(c, "bleu", [0.2, 2.5, 4.4], [0.15, 2.5, 4.9], [0, 3.1, 0], [0, 3.05, 0], 44, 0.4, { ouverture: 0.0004, flou: 0.003 }, { foyer: [0, 3.2, -2] })],
+  place: ["« La statue d'la place. Celle à qui on parle jamais » : en plein jour, sur son socle, les bras ouverts ; trois passants, pas un regard ; ses yeux les suivent", (c) => trv(c, "jour", [2.6, 1.5, 15.4], [1.6, 1.7, 13.8], [0, 7.0, SOCLE[2]], [0, 7.4, SOCLE[2]], [58, 56], 0.44, NET)],
+  chut: ["« Elle m'a fait : chut. Et elle est repartie » : un doigt de pierre devant la bouche, un clignement ; puis elle se tourne et s'en va dans la rue", (c) => { const e = E(N(c)), k = lisse(c.p), r = k01(c.T, e.repart + 0.1, e.repart + 1.0); return vue("bleu", mv([0.1, 2.75, 4.0], [-0.25, 2.8, 3.8], k), mv([0.12, 3.05, 0], [0.3, 2.95, 0], r), 47, 0.42, { ouverture: 0.0004, flou: 0.003 }, { foyer: [0, 3.1, -2.2] }); }],
+  // ---------------------------------------------------------------- 6 En pyjama
+  suit: ["« J'l'ai suivie. En pyjama, ouais. » : le pied géant se pose devant nous ; derrière, Nino court dans ses bottes trop grandes, s'arrête, hausse les épaules", (c) => { const e = E(N(c)), k = lisse((c.T - e.c.suit) / 1.7); return vue("nuit", add(mv([-0.7, 1.35, 11.6], [-1.0, 1.55, 8.7], k), secoue(c.T, e.pied, 0.1, 0.2)), mv([-0.2, 1.9, 3], [-0.95, 1.55, 3.9], k), mel(50, 43, k), 0.46, { ouverture: 0.0003, flou: 0.003 }); }],
+  maisons: ["« Elle passe devant les maisons. Mais elle s'arrête pas partout » : haute comme un immeuble, elle soulève une guirlande à deux doigts pour passer dessous ; Nino trotte derrière", (c) => trv(c, "nuit", [-3.2, 2.0, -3.2], [-2.6, 2.4, -1.2], [0.1, 7.1, -28], [0.2, 7.2, -21], [52, 56], 0.46, NET)],
+  // ---------------------------------------------------------------- 7 La main sur le toit
+  rene: ["« Chez l'vieux René » : une petite maison, une fenêtre noire ; la main descend sur le toit", (c) => { const e = E(N(c)); return trv(c, "nuit", add([1.6, 2.1, RENE.z + 12.4], secoue(c.T, e.mR, 0.03)), [1.3, 2.1, RENE.z + 11.6], [-5.6, 6.1, RENE.z], [-5.7, 6.0, RENE.z], 56, 0.44, NET); }],
+  dame: ["« Chez la dame du quatrième » : tout en haut d'un immeuble, elle se hisse et pose la main au bord du toit", (c) => trv(c, "nuit", [-2.6, 8.6, DAME.z + 12.0], [-2.3, 9.6, DAME.z + 11.2], [6.0, 11.4, DAME.z], [6.0, 11.8, DAME.z], 52, 0.46, NET)],
+  boulanger: ["« Chez l'boulanger » : le geste s'élargit ; la vitrine passe du noir à l'or, la neige glisse du toit", (c) => trv(c, "nuit", [2.2, 1.7, BOUL.z + 13.2], [1.8, 1.8, BOUL.z + 12.4], [-4.9, 5.6, BOUL.z], [-5.0, 5.6, BOUL.z], 57, 0.44, NET)],
+  main: ["« Elle pose sa main sur l'toit, tout doucement » (gros plan) : cinq doigts de pierre dans la neige épaisse, un paquet qui glisse, une lueur qui monte", (c) => { const p = POINT("rene"), k = lisse(c.p); return vue("nuit", mv([p[0] + 6.4, p[1] + 2.5, p[2] + 6.0], [p[0] + 5.5, p[1] + 2.1, p[2] + 5.0], k), mv([p[0] + 0.5, p[1] + 0.6, p[2] + 0.2], [p[0] + 0.45, p[1] + 0.2, p[2] + 0.2], k), 38, 0.44, { ouverture: 0.0005, flou: 0.004 }, { foyer: p }); }],
+  lampe: ["« Et dedans, ça s'allume » (gros plan) : le vieux René, seul devant sa soupe, relève la tête dans la lumière d'or", (c) => { const e = E(N(c)), h = tete(N(c), c.T, "rene"), k = lisse((c.T - e.or) / 1.0); return vue("dedans", mv([1.05, 2.1, 4.9], [0.8, 1.95, 4.5], lisse(c.p)), mv([0, 1.75, 0.2], [h[0], h[1] - 0.2, h[2]], 0.6), 42, 0.43, { ouverture: 0.0006, flou: 0.0045, expo: mel(1.16, 1.12, k) }); }],
+  // ---------------------------------------------------------------- 8 Tout seuls
+  capte: ["« Et là, j'ai capté » (gros plan) : l'or de la vitrine sur sa joue ; il se tourne vers nous, il a compris", (c) => { const h = tete(N(c), c.T, "nino"), k = lisse(c.p); return vue("or", add(h, mv([0.55, 0.05, 3.5], [0.35, 0.02, 3.0], k)), add(h, [0.02, -0.14, 0]), 40, 0.42, GP); }],
+  effet: ["EFFET — « C'est que les gens qui mangent tout seuls, ce soir » (vue de haut) : une à une, derrière elle, les fenêtres s'allument, une traînée d'or dans la neige", (c) => trv(c, "or", [3, 34, 27], [-1, 46, 34], [1.5, 0, -16], [0, 0, -24], [50, 54], 0.5, { ...NET, bloom: 0.75 })],
+  // ---------------------------------------------------------------- 9 Chez nous
+  chez: ["« Sauf que… pourquoi elle s'était arrêtée chez nous ? » : il se retourne ; derrière lui, la grande main est posée sur LEUR toit", (c) => trv(c, "nuit", [-5.1, 1.15, 20.0], [-5.5, 1.1, 20.3], [4.6, 5.9, 18.1], [4.8, 6.3, 18.0], [56, 60], 0.44, NET)],
+  // ---------------------------------------------------------------- 10 De dehors
+  dehors: ["« J'ai regardé par la fenêtre. Mais de dehors » : le même cadrage que l'image 0, à l'envers ; le nez de Nino contre la vitre, et mamie, toute seule, au premier plan", (c) => { const k = lisse(c.p); return vue("dedans", [0.3, 3.0, 7.0 - 0.45 * k], [0.0, 2.35, 0], MIROIR.fov, 0.335, { ouverture: 0.0002, flou: 0.002 }); }],
+  seule: ["« Et j'ai vu mamie. Toute seule à table » : par la fenêtre givrée, elle regarde la chaise d'en face", (c) => trv(c, "dedans", [1.55, 2.55, -3.9], [1.05, 2.5, -2.9], [-0.55, 2.0, 1.6], [-0.75, 1.95, 1.8], [44, 42], 0.44, { ouverture: 0.0003, flou: 0.0025 }, { foyer: [-1.4, 2, 2.5] })],
+  assiettes: ["« Avec deux assiettes » (gros plan) : le rond de serviette « Nino », la bougie ; elle redresse la fourchette de la chaise vide ; derrière la vitre, il voit", (c) => { const k = lisse(c.p); return vue("dedans", mv([1.55, 2.75, 5.7], [1.4, 2.65, 5.3], k), mv([0.2, 1.62, 2.4], [0.25, 1.62, 2.4], k), 44, 0.47, { ouverture: 0.0004, flou: 0.003 }, { foyer: [TABLE[0] + 0.8, 1.3, TABLE[2]] }); }],
+  // ---------------------------------------------------------------- 11 En face
+  courant: ["« J'suis rentré en courant. J'me suis assis en face » : la porte claque, la neige entre avec lui, il se jette sur la chaise vide", (c) => { const e = E(N(c)); return vue("dedans", add(mv([-0.7, 2.35, 8.6], [-0.1, 2.0, 7.4], lisse(c.p)), secoue(c.T, e.ouvre + 0.1, 0.05)), mv([1.0, 1.75, 3.6], [0.1, 1.75, 2.6], lisse((c.T - e.ouvre) / 1.7)), mel(52, 47, lisse(c.p)), 0.45, { ouverture: 0.0002, flou: 0.0025 }); }],
+  deranger: ["MAMIE (gros plan) : « J'voulais pas t'déranger, mon grand. » : les yeux qui brillent, elle pose sa main sur la sienne", (c) => { const h = tete(N(c), c.T, "mamie"), k = lisse(c.p); return vue("dedans", mv([1.35, 2.35, 5.1], [1.0, 2.25, 4.7], k), [h[0] + 0.28, h[1] - 0.24, h[2]], 38, 0.41, GP); }],
+  // ---------------------------------------------------------------- 12 Regarde dedans
+  part: ["« En fait la règle, c'est pas “regarde pas dehors” » : une part de bûche, un rire, la lumière monte ; derrière la vitre, l'œil de pierre est revenu, tout doux", (c) => trv(c, "or", [0.35, 2.55, 7.4], [0.2, 2.5, 6.7], [0.1, 1.95, 2.4], [0.08, 2.0, 2.2], 45, 0.46, { ouverture: 0.0002, flou: 0.002, expo: 1.12 })],
+  regarde: ["« C'est : regarde DEDANS » (gros plan) : penchée vers la fenêtre dorée, la statue sourit", (c) => { const f = visage(N(c), c.T, [0, -0.05, 0.9]), k = lisse(c.p); return vue("or", add(f, mv([5.4, -2.1, 3.0], [4.8, -1.8, 2.5], k)), add(f, [0, -0.1, 0]), 40, 0.42, { ouverture: 0.0004, flou: 0.004 }); }],
+  // ---------------------------------------------------------------- 13 Et toi ?
+  abonne: ["« Abonne-toi, et t'es d'la ville. Demain, règle n°23 » : la statue, bras ouverts sur la place ; à ses pieds, ceux qui mangeaient seuls sont ensemble", (c) => trv(c, "or", [0.6, 1.9, 13.6], [0.3, 2.1, 12.6], [-0.1, 6.6, -3], [-0.1, 6.8, -3], 60, 0.42, NET)],
+  question: ["« Et toi, tu connais quelqu'un qui mange tout seul, ce soir ? » : à la fenêtre, vus de dehors, Nino et mamie nous regardent", (c) => { const k = lisse(c.p); return vue("or", mv([0.35, 2.45, -4.3], [0.12, 2.4, -3.35], k), [0.02, 2.28, 0.5], 42, 0.42, { ouverture: 0.0003, flou: 0.0025, expo: 1.2 }); }],
+};
+export const PLANS_FENETRE: PlanGen[] = DECOUPE.map(([id, s, m]) => P(id, PL[id][0], s, m, PL[id][1]));

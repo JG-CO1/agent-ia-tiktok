@@ -27,15 +27,15 @@ export const texRegistre = (g = 1): THREE.CanvasTexture => texture(`paris-reg|${
   for (let y = 100; y < 1000; y += 62) { c.strokeStyle = "rgba(120,90,60,0.3)"; c.lineWidth = 3; c.beginPath(); c.moveTo(40, y); c.lineTo(728, y); c.stroke(); if ((y * g) % 5 === 4) continue; c.strokeStyle = "rgba(30,42,90,0.62)"; c.lineWidth = 5; c.lineCap = "round"; for (const [a, b] of [[90, 330 + ((y * 7 * g) % 110)], [490, 590], [640, 710]]) { c.beginPath(); for (let x = a; x < b; x += 8) c.lineTo(x, y - 14 + 7 * Math.sin(x * 0.13 * (1 + 0.1 * g) + y) + 4 * Math.sin(x * 0.41)); c.stroke(); } }
   user(c, 768, 1024, 5 + g, 0.5);
 });
-/** Diplôme : matière et année, son nom de jeune fille, lignes d'encre, ruban et sceau rouge. */
-export const texDiplome = (matiere: string, annee: string): THREE.CanvasTexture => texture(`paris-dip|${matiere}`, 1024, 744, (c) => {
+/** Diplôme : matière et année, son nom de jeune fille, lignes d'encre, sceau rouge. `o` 0..1 = déroulé depuis le milieu (12 étapes, le reste transparent). */
+export const texDiplome = (matiere: string, annee: string, o = 1): THREE.CanvasTexture => { const q = Math.round(Math.min(1, Math.max(0, o)) * 12) / 12; return texture(`paris-dip|${matiere}|${q}`, 1024, 744, (c) => {
   papier(c, 1024, 744, "#FBF3DC"); c.strokeStyle = "#B08A3E"; c.lineWidth = 14; rr(c, 26, 26, 972, 692, 10); c.stroke(); c.lineWidth = 4; rr(c, 48, 48, 928, 648, 6); c.stroke();
   ecrire(c, "DIPLÔME", 512, 120, 620, 92, "#7A2A24", undefined, POLICE); ecrire(c, matiere, 512, 262, 860, 148, "#1E2A5A", undefined, POLICE);
   ecrire(c, "Marie Skłodowska", 512, 400, 700, 92, "#1E2A5A", undefined, MAIN, 700); ecrire(c, annee, 512, 588, 330, 150, "#7A2A24", undefined, POLICE);
   c.strokeStyle = "rgba(30,42,90,0.45)"; c.lineWidth = 5; for (const x0 of [110, 690]) for (const y of [540, 584, 628]) { c.beginPath(); for (let x = x0; x < x0 + 150; x += 8) c.lineTo(x, y + 5 * Math.sin(x * 0.14 + y)); c.stroke(); }
   c.fillStyle = "#B8302A"; c.beginPath(); for (let i = 0; i < 24; i++) { const a = (i * Math.PI) / 12, r = i % 2 ? 46 : 56; c.lineTo(884 + Math.cos(a) * r, 648 + Math.sin(a) * r); } c.fill();
-  user(c, 1024, 744, 7, 0.3);
-});
+  user(c, 1024, 744, 7, 0.3); if (q < 1) { const m = 512 * (1 - (0.127 + 0.873 * q)); c.clearRect(0, 0, m, 744); c.clearRect(1024 - m, 0, m, 744); }
+}); };
 /** Feuille d'éphéméride. */
 export const texJour = (mois: string, jour: string, an: string): THREE.CanvasTexture => texture(`paris-jour|${jour}|${mois}|${an}`, 512, 620, (c) => {
   papier(c, 512, 620, "#FBF6E8"); c.fillStyle = "#7A2A24"; c.fillRect(0, 0, 512, 150); ecrire(c, mois, 256, 80, 440, 100, "#FFF8EA"); ecrire(c, jour, 256, 325, 430, 300, "#22201E"); ecrire(c, an, 256, 542, 430, 118, "#7A2A24"); user(c, 512, 620, 5, 0.4);

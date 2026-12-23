@@ -52,7 +52,7 @@ export const PLANS_PINCES: PlanGen[] = [
   // 10 — les autres soirs : la pince, le même éléphant
   P("meme", "Toujours le même", 4, 8, (c) => v([mel(0.62, 0.55, c.p), mel(2.1, 2.2, c.p), mel(-1.75, -1.5, lisse(c.p))], [0.66, 2.2, 1.2], 50, BLEU, { sy: 0.4, flou: 0.0035, focus: 2.6 })),
   // 11 — très gros plan : quarante-deux pièces, une par une
-  P("tirelire", "Quarante-deux pièces", 5, 0, (c) => v([mel(2.2, 2.05, c.p), mel(1.92, 1.82, c.p), mel(2.85, 2.7, lisse(c.p))], [FENTE[0] - 0.08, FENTE[1] + 0.04, FENTE[2] + 0.12], 51, NEON, { gros: true, sy: 0.3, flou: 0.0055 })),
+  P("tirelire", "Quarante-deux pièces", 5, 0, (c) => v([mel(2.28, 2.16, c.p), mel(1.98, 1.9, c.p), mel(2.9, 2.78, lisse(c.p))], [FENTE[0] - 0.08, FENTE[1] + 0.04, FENTE[2] + 0.12], 55, NEON, { gros: true, sy: 0.32, sx: 0.57, flou: 0.0055 })),
   // 12 — et moi, j'avais rien vu
   P("rienVu", "Lenny n'a rien vu", 5, 5, (c) => v([mel(-2.95, -2.75, lisse(c.p)), 1.78, mel(8.4, 8.1, c.p)], [-1.72, 1.74, 5.65], 47, BLEU, { sx: 0.33, sy: 0.4, flou: mel(0.0025, 0.004, c.p) })),
   // 13 — gros plan : une pièce, une seule
@@ -107,5 +107,5 @@ export const PLANS_PINCES: PlanGen[] = [
   // 30 — vus de haut, Gaston au milieu
   P("milieu", "Gaston au milieu", 12, 14, (c) => v([mel(1.5, 1.25, lisse(c.p)), mel(4.1, 3.8, lisse(c.p)), -1.5], [-0.75, 0.9, -1.6], 46, DOUX, { sy: 0.4, flou: 0.0015 })),
   // 31 — la question, par la fenêtre
-  P("question", "La question", 13, 0, (c) => { const k = lisse(Math.min(1, (c.T - t(D(c), 13, 0) + 0.2) / 3.3)); return v(mel3([-0.62, 2.0, 4.75], [0.12, 2.35, 8.6], k), mel3([-0.72, 1.35, -1.4], [0.0, 2.15, 3.9], k), mel(40, 52, k), DOUX, { sy: 0.42, flou: 0.0018, focus: mel(6.2, 6.6, k) }); }),
+  P("question", "La question", 13, 0, (c) => { const k = lisse(Math.min(1, (c.T - t(D(c), 13, 0) + 0.2) / 3.3)); return v(mel3([-0.5, 2.15, 3.6], [0.05, 2.4, 7.7], k), mel3([-0.5, 1.3, -1.4], [-0.1, 1.95, 3.0], k), mel(42, 50, k), { ...DOUX, expo: 1.5 }, { sy: 0.42, flou: 0.0018, focus: mel(6.2, 6.6, k) }); }),
 ];

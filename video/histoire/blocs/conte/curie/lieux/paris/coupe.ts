@@ -40,7 +40,7 @@ function calcul(d: Donnees) {
     raye: m(11) + 0.3, ecritE: m(13) - 0.1,
     piece: m(17) - 0.05, mord: m(23), boit: m(28), frissons: [m(33), m(35)], allume: m(37) + 0.22,
     bosse: [D("MAN-05"), D("MAN-06"), D("MAN-07")],
-    deroule: m(52) - 0.12, chapeaux: m(54), clou: m(58) + 0.1, clin: m(62) + 0.34,
+    deroule: m(50) + 0.05, chapeaux: m(54), clou: m(58) + 0.1, clin: m(62) + 0.34,
     aimantBas: m(69) + 0.1, aimant: m(72), bouilloire: m(78) - 0.12, presente: m(84), pierre: m(89) - 0.1, clac: m(91) + 0.26, mainRetire: m(92) + 0.2,
     signe: m(98) + 0.2, petales: m(103) - 0.12, irene: m(111) - 0.05, retiens: m(112),
     pose: m(119) + 0.3, bizarre: m(127), tache: m(130), seul: m(134),

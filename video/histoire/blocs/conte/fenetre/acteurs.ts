@@ -5,11 +5,11 @@
 import { ASSISE, nuance } from "../atelier/decors";
 import { bx, cy, pq, sp, type ListeO } from "../atelier/dessin";
 import { acteur, F, paume, type ActeurM, type Face, type Style } from "../atelier/persos";
-import { G, PI, alea, borne, fen, k01, lisse, mel, pt, sursaut, tr, type Pose, type V3 } from "../fleurs/poses";
+import { PI, alea, borne, fen, k01, mel, pt, sursaut, tr, type Pose, type V3 } from "../fleurs/poses";
 import { assisSur, bond, mixP, regarde, saisir, suit, trajet, plante } from "../physique/mouvement";
 import { BAIES, FOND_TRACE, SOCLE, assiette } from "./decors";
-import { ASSIS_CH, BOUL, CHAISE_N, DAME, E, ECH, FAC, LIT_CH, MAMIE, MAMIE_P, RENE, TABLE, dit, seg, type Donnees } from "./histoire";
-import { doigts, loc, mv, pas, tient, vers, type SqP } from "./outils";
+import { ASSIS_CH, BOUL, CHAISE_N, E, ECH, LIT_CH, MAMIE_P, RENE, TABLE, dit, seg, type Donnees } from "./histoire";
+import { doigts, loc, mv, tient, type SqP } from "./outils";
 import { texTel } from "./toile";
 
 // ------------------------------------------------------------------ Apparences
@@ -30,6 +30,10 @@ const VOIS: Style[] = [
 
 // ------------------------------------------------------------------ Aides
 type Haut = Partial<Pose>;
+/** Contacts voulus (bras autour des épaules, assis côte à côte). */
+const PROCHES = ["nino", "mamie", "rene", "dame", "boul"];
+/** Posture pour le détecteur : cuisses à l'horizontale = assis. */
+const postureDe = (p: Pose): ActeurM["posture"] => ((p.jg?.[0] ?? 0) < -0.95 && (p.jd?.[0] ?? 0) < -0.95 ? "assis" : undefined);
 const cil = (T: number, g: number) => (T * 0.34 + g * 0.37) % 1 < 0.035;
 const vis = (T: number, g: number, f: Face): Face => (cil(T, g) && f.yeux !== "ferme" && f.yeux !== "joie" ? { ...f, yeux: "ferme" } : f);
 /** Téléphone dans la main droite, écran vers le visage. */
@@ -40,7 +44,7 @@ const etoile = (L: ListeO, M: ReturnType<typeof tr>, p: V3, e: number, r = 0) =>
 const nino = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: OptN = {}): ActeurM => {
   const st: Style = q.bottes ? NINO : { ...NINO, pied: "#E8E2D2", semelle: "#D8493A" };
   return acteur("nino", p, ry, ECH.nino, pose, st, { ...face, traits: ["joues", "taches", ...(face.traits ?? [])] as Face["traits"] }, {
-    ouv: q.ouv, etat: q.etat, rx: q.rx,
+    ouv: q.ouv, etat: q.etat, rx: q.rx, posture: postureDe(pose),
     plus: (L, sq, t0) => {
       doigts(L, sq.coudeG, 1, st.peau, q.pliG ?? 0.35); doigts(L, sq.coudeD, -1, st.peau, q.pliD ?? (q.tel ? 0.75 : 0.35));
       [[-0.3, 0.74], [0.31, 0.34], [-0.24, 0.3], [0.12, 0.12], [-0.38, 0.52], [0.36, 0.84]].forEach(([x, y], i) => { etoile(L, sq.torse, [x, y, 0.272], 0.105 + 0.02 * (i % 2)); etoile(L, sq.torse, [-x, y - 0.04, -0.272], 0.105); });
@@ -54,7 +58,7 @@ const nino = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: OptN = {}
 };
 type OptM = { ouv?: number; pliG?: number; pliD?: number; etat?: ActeurM["etat"]; plus?: (L: ListeO, sq: SqP, T: number) => void };
 const mamie = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: OptM = {}): ActeurM => acteur("mamie", p, ry, ECH.mamie, pose, MAMIE_S, { ...face, traits: ["rides", "joues", ...(face.traits ?? [])] as Face["traits"] }, {
-  ouv: q.ouv, etat: q.etat,
+  ouv: q.ouv, etat: q.etat, posture: postureDe(pose),
   plus: (L, sq, t0) => {
     doigts(L, sq.coudeG, 1, MAMIE_S.peau, q.pliG ?? 0.35); doigts(L, sq.coudeD, -1, MAMIE_S.peau, q.pliD ?? 0.35);
     for (const s of [-1, 1]) bx(L, [s * 0.13, 0.5, 0.272], [0.06, 0.98, 0.03], nuance(MAMIE_S.haut, 1.25), "laine", undefined, sq.torse, undefined, false); for (let i = 0; i < 4; i++) sp(L, [0.13, 0.84 - i * 0.22, 0.3], [0.07, 0.07, 0.03], "#F2D27A", "lisse", undefined, sq.torse); // gilet boutonné
@@ -62,7 +66,7 @@ const mamie = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: OptM = {
     q.plus?.(L, sq, t0);
   },
 });
-const autre = (id: string, st: Style, ech: number, p: V3, ry: number, pose: Pose, face: Face, o: Partial<ActeurM> = {}, tenu?: (L: ListeO, sq: SqP, T: number) => void): ActeurM => acteur(id, p, ry, ech, pose, st, face, { ...o, plus: (L, sq, t0) => { doigts(L, sq.coudeG, 1, st.peau, 0.35); doigts(L, sq.coudeD, -1, st.peau, 0.35); tenu?.(L, sq, t0); } });
+const autre = (id: string, st: Style, ech: number, p: V3, ry: number, pose: Pose, face: Face, o: Partial<ActeurM> = {}, tenu?: (L: ListeO, sq: SqP, T: number) => void): ActeurM => acteur(id, p, ry, ech, pose, st, face, { posture: postureDe(pose), ...o, plus: (L, sq, t0) => { doigts(L, sq.coudeG, 1, st.peau, 0.35); doigts(L, sq.coudeD, -1, st.peau, 0.35); tenu?.(L, sq, t0); } });
 const RI = (t: string[]) => t as Face["traits"];
 /** Part de bûche au chocolat (tranche roulée). */
 export function tranche(L: ListeO, p: V3, M: ReturnType<typeof tr> | null = null): void { cy(L, [p[0], p[1] + 0.1, p[2]], [0.34, 0.2, 0.34], "#7A4526", "mat", undefined, M, undefined, false); cy(L, [p[0], p[1] + 0.205, p[2]], [0.27, 0.02, 0.27], "#F4E2B8", "mat", undefined, M, undefined, false); cy(L, [p[0], p[1] + 0.21, p[2]], [0.15, 0.025, 0.15], "#7A4526", "mat", undefined, M, undefined, false); sp(L, [p[0] + 0.05, p[1] + 0.24, p[2] + 0.03], [0.08, 0.08, 0.08], "#D8493A", "lisse", undefined, M); }
@@ -73,7 +77,7 @@ function auLit(d: Donnees, T: number, tourne: number, face: Face, tel = true, ou
   const p: V3 = [ASSIS_CH[0], 0, 1.5], ry = 0.12, base = assisSur(T, H_LIT, ECH.nino, 0.4), main = loc(p, ry, ECH.nino, [-0.12, 1.98 + 0.05 * saut, 0.62]), g = loc(p, ry, ECH.nino, [0.62, 1.32, 0.12]);
   const tete: [number, number, number] = [1.12 * tourne, mel(0.2, -0.24, tourne) - 0.12 * saut, 0.05 * tourne];
   const pose = saisir(p, ry, ECH.nino, { ...base, torse: 0.05 - 0.08 * saut, tete }, { d: tel ? main : undefined, g }, 1);
-  return nino(T, [p[0], 0.03 * saut, p[2]], ry + 0.25 * tourne, pose, face, { tel, ouv, etat: { enLair: true }, pliG: 0.1 });
+  return nino(T, [p[0], 0.03 * saut, p[2]], ry + 0.25 * tourne, pose, face, { tel, ouv, pliG: 0.1 });
 }
 /** Trajets. */
 const J = {
@@ -87,7 +91,7 @@ const N_ASSIS: V3 = [CHAISE_N[0] - 0.02, 0, CHAISE_N[2]], H_CH = 0.62;
 const attable = (T: number, haut: Haut = {}): Pose => ({ ...assisSur(T, H_CH, ECH.nino, 1.2), ...haut });
 /** Bras posés sur la nappe. */
 const surTable = (p: V3, ry: number, ech: number, pose: Pose, a = 0.36, z = 0.62, o: { g?: V3; d?: V3 } = {}, k = 1): Pose => saisir(p, ry, ech, pose, { g: o.g ?? [loc(p, ry, ech, [a, 0, z])[0], TABLE[1] + 0.12 * ech, loc(p, ry, ech, [a, 0, z])[2]], d: o.d ?? [loc(p, ry, ech, [-a, 0, z])[0], TABLE[1] + 0.12 * ech, loc(p, ry, ech, [-a, 0, z])[2]] }, k);
-const M_RY = PI / 2, M_H = ASSISE(0.94), MP: V3 = [MAMIE_P[0] + 0.06, 0, MAMIE_P[2]];
+const M_RY = PI / 2, M_H = ASSISE(0.94), MP: V3 = [MAMIE_P[0] + 0.0, 0, MAMIE_P[2]];
 /** Mamie attablée, seule ou non. `tete` : lacet, tangage. */
 const mamieTable = (T: number, tete: [number, number, number], face: Face, o: { g?: V3; d?: V3; k?: number; torse?: number; ry?: number } & OptM = {}): ActeurM => {
   const ry = M_RY + (o.ry ?? 0), base = { ...assisSur(T, M_H, ECH.mamie, 0.7), tete, torse: 0.05 + (o.torse ?? 0) + 0.015 * Math.sin(T * 1.6) };
@@ -116,14 +120,14 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "chut": {
       const p: V3 = [1.12, H_LIT, 1.05], part = k01(T, e.repart + 0.1, e.repart + 0.6), nous = k01(T, e.repart + 0.75, e.repart + 1.0), ry = mel(-2.5, -1.75, part), cib: V3 = [0, 3.0, -2.6];
       const t0 = regarde(p, ry, ECH.nino, cib, 1), h = saisir(p, ry, ECH.nino, tient(T, p, ry, ECH.nino, { tete: [mel(t0[0], 1.1, nous), mel(t0[1], 0.02, nous), 0] }, 0.3), { g: [0.72, 2.62, 0.36] }, 1 - 0.7 * nous);
-      return [nino(T, p, ry, h, nous > 0.5 ? F("grand", "haut", "sourire", [0.5, 0]) : F("grand", "haut", "o", [-0.4, -0.3]), { pliG: 0.02, etat: { touche: true } as never })];
+      return [nino(T, p, ry, h, nous > 0.5 ? F("grand", "haut", "sourire", [0.5, 0]) : F("grand", "haut", "o", [-0.4, -0.3]), { pliG: 0.02, etat: { touche: PROCHES } })];
     }
     case "volets": {
-      const [c0, c1, c2, c3] = e.clacs, R: ActeurM[] = [], B = (i: number): V3 => [BAIES[i].x, BAIES[i].y - 1.05, -0.95], tire = (i: number, t: number, st: Style, ech: number, f: Face): void => { const p = B(i), k = k01(T, t - 0.62, t - 0.08), o: V3 = [p[0] - 0.75 * (1 - k) - 0.12, BAIES[i].y - 0.15, 0.05 - 0.4 * k], po = saisir(p, 0, ech, tient(T, p, 0, ech, { tete: [0, 0.05, 0] }, i), { g: [2 * p[0] - o[0], o[1], o[2]], d: o }, 1); R.push(autre(`v${i}`, st, ech, p, 0, po, f, { figurant: true })); };
+      const [c0, c1, c2, c3] = e.clacs, R: ActeurM[] = [], B = (i: number): V3 => [BAIES[i].x, BAIES[i].y - 1.05, -0.95], tire = (i: number, t: number, st: Style, ech: number, f: Face): void => { const p = B(i), k = k01(T, t - 0.62, t - 0.08), o: V3 = [p[0] - 0.75 * (1 - k) - 0.12, BAIES[i].y - 0.15, 0.05 - 0.4 * k], po = saisir(p, 0, ech, tient(T, p, 0, ech, { tete: [0, 0.05, 0] }, i), { g: [2 * p[0] - o[0], o[1], o[2]], d: o }, 1); R.push(autre(`v${i}`, st, ech, p, 0, po, f, { figurant: true, etat: { enLair: true } })); };
       if (T < c0 + 0.05) tire(0, c0, VOIS[0], 0.8, F("normal", "inquiet", "pince", [0.2, 0.2]));
       if (T < c1 + 0.05) { tire(1, c1, VOIS[1], 0.84, F("grand", "inquiet", "o", [0, 0.3])); }
       if (T < c2 + 0.05) tire(2, c2, VOIS[3], 0.82, F("plisse", "colere", "pince", [0, 0.1]));
-      if (T < c3 + 0.05) { const p: V3 = [B(3)[0] - 0.1, B(3)[1] + 0.12, -0.75], k = k01(T, c3 - 0.75, c3 - 0.45); R.push(autre("petite", VOIS[2], 0.66, [p[0] + 0.9 * k, p[1], p[2] - 0.5 * k], -0.1, tient(T, p, 0, 0.66, { tete: [0.1, -0.2, 0], bg: [-1.5, 0.1, -0.9], bd: [-1.5, 0.1, -0.9] }, 3), F("grand", "haut", k > 0.2 ? "o" : "sourire", [0, -0.6]), { figurant: true })); if (k > 0.05) tire(3, c3, VOIS[1], 0.84, F("grand", "inquiet", "pince", [0, 0.2])); }
+      if (T < c3 + 0.05) { const p: V3 = [B(3)[0] - 0.1, B(3)[1] + 0.12, -0.75], k = k01(T, c3 - 0.8, c3 - 0.45); R.push(autre("petite", VOIS[2], 0.66, [p[0] + 1.5 * k, p[1], p[2] - 0.5 * k], -0.1, tient(T, p, 0, 0.66, { tete: [0.1, -0.2, 0], bg: [-1.5, 0.1, -0.9], bd: [-1.5, 0.1, -0.9] }, 3), F("grand", "haut", k > 0.2 ? "o" : "sourire", [0, -0.6]), { figurant: true, etat: { enLair: true } })); if (k > 0.5) tire(3, c3, VOIS[1], 0.84, F("grand", "inquiet", "pince", [0, 0.2])); }
       return R;
     }
     case "verre": { // elle a l'habitude : elle rattrape le verre d'un doigt, sans le regarder
@@ -137,8 +141,8 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       return [nino(T, p, ry, mixP(deb, ass, a), a > 0.6 ? F("joie", "haut", "sourire", [0, 0]) : F("grand", "haut", regB > 0.5 ? "o" : "sourire", [0, regB > 0.5 ? 0.6 : 0]), { bottes: true, etat: { enLair: a > 0.02 }, plus: (L, sq) => { if (bain > 0.05) { const M = tr(paume(sq, "d", [0, -0.05, 0.05]), [0, 0, 0], [0.4, 0, 0]); cy(L, [0, 0.2, 0], [0.07, 0.8, 0.07], "#C8843A", "bois", undefined, M, undefined, false); bx(L, [0, 0.66, 0.06], [0.2, 0.36, 0.12], "#C8843A", "bois", undefined, M, undefined, false); bx(L, [0, 0.66, 0.15], [0.17, 0.32, 0.08], "#F4EBD6", "laine", undefined, M, undefined, false); } } })];
     }
     case "place": { // trois passants, pas un regard
-      const u = T - e.c.place, R: ActeurM[] = [], pr = (i: number, x0: number, x1: number, z: number, st: Style, ech: number, tel: boolean, dt = 0) => { const m = suit(trajet([[x0, z], [x1, z + 0.1]], e.c.place - 1 + dt, 1.9), T, ech, undefined, { g: i }), po = tel ? saisir(m.p, m.ry, ech, { ...m.pose, tete: [0, 0.4, 0] }, { d: loc(m.p, m.ry, ech, [-0.1, 1.6, 0.55]) }) : { ...m.pose, tete: [i % 2 ? -0.5 : 0.35, 0.05, 0] as [number, number, number] }; R.push(autre(`pas${i}`, st, ech, m.p, m.ry, po, tel ? F("bas", "plat", "ferme") : vis(T, i, F("normal", "plat", "ferme", [0.2, 0.1])), { figurant: true }, tel ? telephone : undefined)); };
-      pr(0, -5.2, 6, 2.6, VOIS[4], 0.97, true); pr(1, 5.4, -6, 1.2, VOIS[6], 1.02, false, 0.1); pr(2, -7.6, 5, 0.2, VOIS[5], 0.72, true, 0.2); void u;
+      const R: ActeurM[] = [], pr = (i: number, x0: number, x1: number, z: number, st: Style, ech: number, tel: boolean, dt = 0) => { const m = suit(trajet([[x0, z], [x1, z + 0.1]], e.c.place - 1 + dt, 1.9), T, ech, undefined, { g: i }), po = tel ? saisir(m.p, m.ry, ech, { ...m.pose, tete: [0, 0.4, 0] }, { d: loc(m.p, m.ry, ech, [-0.1, 1.6, 0.55]) }) : { ...m.pose, tete: [i % 2 ? -0.5 : 0.35, 0.05, 0] as [number, number, number] }; R.push(autre(`pas${i}`, st, ech, m.p, m.ry, po, tel ? F("bas", "plat", "ferme") : vis(T, i, F("normal", "plat", "ferme", [0.2, 0.1])), { figurant: true }, tel ? telephone : undefined)); };
+      pr(0, -5.2, 6, 3.2, VOIS[4], 0.97, true); pr(1, 5.4, -6, 1.6, VOIS[6], 1.02, false, 0.1); pr(2, -7.6, 5, 0.1, VOIS[5], 0.72, true, 0.2);
       return R;
     }
     case "suit": {
@@ -148,11 +152,10 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     }
     case "maisons": { const m = suit(J.maisons(d), T, ECH.nino, undefined, { amp: 1.1 }); return [nino(T, m.p, m.ry, { ...m.pose, tete: [0.35, -0.4, 0] }, F("grand", "haut", "sourire", [0.5, -0.5]), { bottes: true, neige: 0.7 })]; }
     case "rene": { const p: V3 = [-1.0, 0, RENE.z + 5.2], ry = -2.2; return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [0.75, -0.42, 0] }, 0.3), F("grand", "haut", "o", [0.4, -0.5]), { bottes: true, neige: 0.8 })]; }
-    case "dame": { const p: V3 = [FAC + 1.05, 10.98, DAME.z + 1.07], k = k01(T, e.mD + 0.05, e.mD + 0.4); void p; void k; return []; }
     case "boulanger": { const p: V3 = [-2.4, 0, BOUL.z + 5.6], ry = -2.75; return [nino(T, p, ry, tient(T, p, ry, ECH.nino, { tete: [1.0, -0.4, 0], bg: [-0.4, 0.4, -1.3], bd: [-0.4, 0.4, -1.3] }, 0.9), F("grand", "haut", "sourire", [0.4, -0.5]), { bottes: true, neige: 0.9 })]; }
     case "lampe": {
       const p: V3 = [0, 0, -0.12], k = k01(T, e.or + 0.02, e.or + 0.5), h = k01(T, e.or + 0.25, e.or + 0.85), base = { ...assisSur(T, ASSISE(0.98), ECH.rene, 0.2), torse: mel(0.2, 0.02, h), tete: [mel(0.05, -0.12, h), mel(0.46, -0.3, h), mel(0.06, 0, h)] as [number, number, number] };
-      const c: V3 = mv([0.34, 1.42, 0.78], [0.42, 1.3, 0.8], h), po = saisir(p, 0, ECH.rene, base, { g: [-0.0 + 0.5, 1.28, 0.62], d: [-0.46, 1.28, 0.6] }, 1); void c;
+      const po = saisir(p, 0, ECH.rene, base, { g: [-0.0 + 0.5, 1.28, 0.62], d: [-0.46, 1.28, 0.6] }, 1);
       return [autre("rene", RENE_S, ECH.rene, p, 0, po, k < 0.3 ? F("bas", "triste", "ferme", [0, 0.4], RI(["rides", "moustache"])) : h < 0.6 ? F("grand", "haut", "o", [0, -0.5], RI(["rides", "moustache"])) : F("normal", "doux", "sourire", [0, -0.5], RI(["rides", "moustache", "joues"])))];
     }
     case "capte": {
@@ -164,9 +167,9 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       return [nino(T, p, ry, po, k < 0.25 ? F("normal", "inquiet", "pince", [-0.6 * k01(T, e.sauf, e.sauf + 0.12), 0]) : F("grand", "triste", "o", [-0.5, -0.4]), { bottes: true, neige: 1 })];
     }
     case "dehors": case "assiettes": {
-      const R: ActeurM[] = [], a = s === "dehors" ? k01(T, e.nez - 0.75, e.nez) : 1, vu = k01(T, e.c.dehors + 1.75, e.c.dehors + 2.1), p: V3 = [mel(1.5, 0.12, a), 0.5, mel(-1.15, -0.62, a)];
+      const R: ActeurM[] = [], a = s === "dehors" ? k01(T, e.nez - 1.5, e.nez) : 1, vu = k01(T, e.c.dehors + 1.75, e.c.dehors + 2.1), p: V3 = [mel(1.5, 0.12, a), 0.5, mel(-1.15, -0.62, a)];
       const po = saisir(p, 0, ECH.nino, tient(T, p, 0, ECH.nino, { torse: 0.02, tete: [mel(-0.5, -0.12, a), 0.08, 0] }, 0.3), { g: [p[0] + 0.52, 2.2, -0.24], d: [p[0] - 0.52, 2.2, -0.24] }, a);
-      if (s === "dehors" ? a > 0.02 : true) R.push(nino(T, p, 0, po, s === "assiettes" || vu > 0.5 ? F("grand", "triste", "ferme", [-0.4, 0.3], [], 1) : F("grand", "haut", "ferme", [-0.3, 0.1]), { pliG: 0.02, pliD: 0.02, neige: 1, etat: { touche: true, enLair: a < 1 } as never }));
+      if (s === "dehors" ? a > 0.02 : true) R.push(nino(T, p, 0, po, s === "assiettes" || vu > 0.5 ? F("grand", "triste", "ferme", [-0.4, 0.3], [], 1) : F("grand", "haut", "ferme", [-0.3, 0.1]), { pliG: 0.02, pliD: 0.02, neige: 1, etat: { touche: PROCHES, enLair: a < 1 } }));
       if (s === "dehors") { const so = fen(T, e.c.dehors + 0.9, e.c.dehors + 1.3, e.c.dehors + 1.9, e.c.dehors + 2.4); R.push(mamieTable(T, [-0.52, 0.16 + 0.16 * so, 0.04], vis(T, 3, F("normal", "triste", "ferme", [0.4, 0.2])), { ry: -0.42, torse: 0.03 + 0.05 * so })); }
       else { const k = fen(T, e.c.assiettes + 0.25, e.c.assiettes + 0.7, e.c.assiettes + 1.3, e.c.assiettes + 1.7), q: V3 = [TABLE[0] + 0.52, TABLE[1] + 0.16, TABLE[2] + 0.12]; R.push(mamieTable(T, [0.0, 0.3, 0.05], F("bas", "triste", "doux", [0, 0.4]), { torse: 0.22 * k, g: mv([-0.62, TABLE[1] + 0.12, 2.3], [q[0] - 0.35, q[1] + 0.02, q[2] - 0.35], k) })); }
       return R;
@@ -178,7 +181,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "courant": {
       const m = suit(J.courant(d), T, ECH.nino, undefined, { amp: 1.2 }), a = k01(T, e.assis - 0.3, e.assis + 0.06), sur = Math.max(0, sursaut(T, e.ouvre + 0.12, 9, 0.18)), vN = regarde(MP, M_RY, ECH.mamie, [m.p[0], 1.7, m.p[2]], 1), oh = k01(T, e.ouvre + 0.1, e.ouvre + 0.35), R: ActeurM[] = [];
       if (a <= 0) R.push(nino(T, m.p, m.ry, { ...m.pose, tete: [-0.1, 0, 0] }, F("grand", "inquiet", "o", [0, 0]), { neige: 1 }));
-      else { const p0 = m.p, p = mv(p0, N_ASSIS, a), ry = mel(-PI / 2 - 0.2, -PI / 2, a), po = mixP(tient(T, p0, m.ry, ECH.nino), surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { torse: 0.05 }), 0.3, 0.66), a), sf = k01(T, e.assis + 0.2, e.assis + 0.5); R.push(nino(T, [p[0], 0.16 * Math.sin(PI * a), p[2]], ry, { ...po, tete: [0.42 * a, 0.02, 0], torse: (po.torse ?? 0) + 0.05 * Math.sin(T * 9) * a }, sf > 0.5 ? F("normal", "triste", "doux", [0.1, 0]) : F("grand", "inquiet", "o", [0, 0]), { neige: 1, etat: { enLair: true, touche: true } as never })); }
+      else { const p0 = m.p, p = mv(p0, N_ASSIS, a), ry = mel(-PI / 2 - 0.2, -PI / 2, a), po = mixP(tient(T, p0, m.ry, ECH.nino), surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { torse: 0.05 }), 0.3, 0.66), a), sf = k01(T, e.assis + 0.2, e.assis + 0.5); R.push(nino(T, [p[0], 0.16 * Math.sin(PI * a), p[2]], ry, { ...po, tete: [0.42 * a, 0.02, 0], torse: (po.torse ?? 0) + 0.05 * Math.sin(T * 9) * a }, sf > 0.5 ? F("normal", "triste", "doux", [0.1, 0]) : F("grand", "inquiet", "o", [0, 0]), { neige: 1, etat: { enLair: a < 1, touche: PROCHES } })); }
       R.push(mamieTable(T, [mel(0.0, mel(vN[0], -0.42, a), oh), mel(0.28, -0.02, oh) - 0.12 * sur, 0], oh < 0.5 ? F("bas", "triste", "ferme", [0, 0.4]) : a > 0.7 ? F("normal", "inquiet", "doux", [0, 0]) : F("grand", "haut", "o", [0.2, 0]), { torse: -0.1 * sur, d: mv([-1.02, TABLE[1] + 0.12, 2.86], loc(MP, M_RY, ECH.mamie, [-0.12, 1.42, 0.4]), oh * (1 - 0.8 * a)), pliD: 0.1 }));
       return R;
     }
@@ -186,7 +189,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const o = dit(d, T, 10, 9, 13), h = 0.05 * Math.sin((T - e.c.deranger) * 3.2), k = k01(T, e.c.deranger + 1.1, e.c.deranger + 1.7), mg = mv([-0.5, TABLE[1] + 0.13, 2.5], [0.42, TABLE[1] + 0.2, 2.42], k);
       return [
         mamieTable(T, [-0.32, 0.03 + h, 0.05], F("normal", "triste", k > 0.6 && !o ? "doux" : "sourire", [0.25, 0], [], 1), { ouv: o, torse: 0.1 + 0.07 * k, ry: -0.12, g: mg, pliG: 0.18 }),
-        nino(T, N_ASSIS, -PI / 2, surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { tete: [0.3, 0.06, 0], torse: 0.06 + 0.03 * Math.sin(T * 5) }), 0.3, 0.66, { d: [0.92, TABLE[1] + 0.1, 2.38] }), F("normal", "triste", "ferme", [0, 0]), { neige: 0.9, etat: { enLair: true, touche: true } as never }),
+        nino(T, N_ASSIS, -PI / 2, surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { tete: [0.3, 0.06, 0], torse: 0.06 + 0.03 * Math.sin(T * 5) }), 0.3, 0.66, { d: [0.92, TABLE[1] + 0.1, 2.38] }), F("normal", "triste", "ferme", [0, 0]), { neige: 0.9, etat: { touche: PROCHES } }),
       ];
     }
     case "part": {
@@ -194,7 +197,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const sg = (q: V3): V3 => [q[0] + 0.42, q[1] - 0.3, q[2] - 0.02];
       return [
         mamieTable(T, [mel(-0.2, -0.5, re), 0.1 - 0.1 * re, 0.04], rir > 0.5 ? F("joie", "doux", "sourire", [0, 0], [], 1) : F("normal", "doux", "sourire", [0.2, 0.3], [], 1), { ry: -0.15, torse: 0.18 * u * (1 - re), g, pliG: 0.55, plus: (L) => { if (T < e.part + 1.2) { const q = sg(g); bx(L, [q[0] - 0.12, q[1] + 0.12, q[2]], [0.6, 0.03, 0.12], "#DCE4EC", "metal", [0, 0, 0.25], null, undefined, false); if (!servi) tranche(L, [q[0] + 0.08, q[1] + 0.06, q[2]]); } if (servi) tranche(L, [as[0], as[1] + 0.02, as[2]]); } }),
-        nino(T, N_ASSIS, -PI / 2, surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { tete: [0.55, 0.1 - 0.1 * rir, 0], torse: 0.05 }), 0.3, 0.6, { g: mv([1.2, TABLE[1] + 0.1, 2.78], [1.28, 1.72, 2.68], bouche) }), rir > 0.3 ? F(bouche > 0.5 ? "joie" : "normal", "doux", "sourire", [0, 0]) : F("bas", "haut", "o", [0, 0.4]), { etat: { enLair: true, touche: true } as never, neige: 0.4 }),
+        nino(T, N_ASSIS, -PI / 2, surTable(N_ASSIS, -PI / 2, ECH.nino, attable(T, { tete: [0.55, 0.1 - 0.1 * rir, 0], torse: 0.05 }), 0.3, 0.6, { g: mv([1.2, TABLE[1] + 0.1, 2.78], [1.28, 1.72, 2.68], bouche) }), rir > 0.3 ? F(bouche > 0.5 ? "joie" : "normal", "doux", "sourire", [0, 0]) : F("bas", "haut", "o", [0, 0.4]), { etat: { touche: PROCHES }, neige: 0.4 }),
       ];
     }
     case "abonne": { // ceux qui mangeaient seuls : ensemble, au pied de la statue
@@ -202,7 +205,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const lv = (g: number): number => -2.7 + 0.18 * Math.sin(T * 6 + g);
       P("rene", RENE_S, ECH.rene, -1.95, 0.1, 0.4, F("joie", "doux", "sourire", [0, 0], RI(["rides", "moustache"])), { bg: [-0.5, 0.2, -1.2], tete: [0.2, -0.1, 0] });
       P("dame", DAME_S, ECH.dame, 1.95, 0.1, -0.4, F("joie", "doux", "sourire", [0, 0], RI(["cils", "joues"])), { bd: [lv(1), 0.1, -0.2], tete: [-0.2, -0.05, 0] });
-      P("boul", BOUL_S, ECH.boul, 0.95, -0.95, -0.15, F("joie", "doux", "rire", [0, 0], RI(["joues"])), { bg: [lv(0), 0.15, -0.2] });
+      P("boul", BOUL_S, ECH.boul, 0.85, -1.15, -0.15, F("joie", "doux", "rire", [0, 0], RI(["joues"])), { bg: [lv(0), 0.15, -0.2] });
       { const p: V3 = [-0.85, 0, z - 0.75]; R.push(mamie(T, p, 0.1, tient(T, p, 0.1, ECH.mamie, { tete: [0.15, 0, 0] }, 0.6), F("joie", "doux", "sourire", [0, 0]))); }
       { const p: V3 = [0.05, 0, z + 0.75], b = bond(T, e.c.abonne + 0.5, 0.28), q: V3 = [p[0], b.y, p[2]]; R.push(nino(T, q, 0, b.enLair ? { ...tient(T, q, 0, ECH.nino), bg: [-2.8, 0.2, -0.1], bd: [-2.8, 0.2, -0.1] } : plante(q, 0, ECH.nino, { ...tient(T, q, 0, ECH.nino), y: -0.015 - b.plie, bg: [mel(-0.4, -2.7, k01(T, e.c.abonne + 0.4, e.c.abonne + 0.6)), 0.3, -0.3], bd: [-0.4, 0.2, -0.5] }), F("joie", "haut", "rire", [0, 0]), { bottes: true, neige: 0.6, etat: { enLair: b.enLair } })); }
       return R;
@@ -212,7 +215,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const po = saisir(pn, PI, ECH.nino, tient(T, pn, PI, ECH.nino, { tete: [-0.1, 0.02 + 0.03 * Math.sin(u * 4), 0.05 * Math.sin(u * 1.3)] }, 0.2), { d: mv([pn[0] - 0.02, 1.56, 0.42], [pn[0] + 0.06, 1.95, 0.34], dg) }, 1);
       return [
         nino(T, pn, PI, po, F(fin > 0.5 ? "joie" : "normal", dg > 0.3 ? "haut" : "doux", "sourire", [0, 0]), { ouv: o, neige: 0.3, pliD: [0.02 + 0.5 * (1 - dg), 0.7, 0.8, 0.8] as never }),
-        mamie(T, pm, PI, saisir(pm, PI, ECH.mamie, tient(T, pm, PI, ECH.mamie, { tete: [mel(0.62, 0.08, vm), 0.06 * (1 - vm), -0.05] }, 0.9), { d: [pn[0] + 0.28, 1.62, 0.98] }, 1), vis(T, 5, F("normal", "doux", "sourire", [0, 0])), { etat: { touche: true } as never }),
+        mamie(T, pm, PI, saisir(pm, PI, ECH.mamie, tient(T, pm, PI, ECH.mamie, { tete: [mel(0.62, 0.08, vm), 0.06 * (1 - vm), -0.05] }, 0.9), { d: [pn[0] + 0.28, 1.62, 0.98] }, 1), vis(T, 5, F("normal", "doux", "sourire", [0, 0])), { etat: { touche: PROCHES } }),
       ];
     }
     default: return [];
@@ -223,4 +226,3 @@ export function glisseVerre(d: Donnees, T: number): V3 { const e = E(d), k = k01
 /** Force du tremblement 0..1 (pas de la statue au loin, puis près). */
 export function tremble(d: Donnees, T: number): number { const e = E(d); let k = 0; for (const t0 of [e.secoue, e.c.verre + 0.08, e.vibre, e.vibre + 0.75, ...e.boums]) if (T >= t0) k = Math.max(k, Math.exp(-(T - t0) / 0.28)); return k; }
 export const sqDe = (d: Donnees, T: number, id: string) => gens(d, T).find((a) => a.id === id)?.sq as SqP | undefined;
-export { lisse, vers, borne, pas, G, pt };

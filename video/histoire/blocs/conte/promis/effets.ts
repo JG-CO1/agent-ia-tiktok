@@ -279,7 +279,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       let P = f.P;
       if (s === "renfort") P = P.filter((p) => p[2] < (T > e.vois ? 3.4 : T > e.coif ? 1.9 : 0.35)); // le bout qui dépasse des mains
       P = P.map((p, i): V3 => [p[0] + amp * Math.sin(T * 63 + p[2] * 2.1), p[1] + amp * Math.sin(T * 79 + p[2] * 1.3 + i), p[2]]);
-      corde(L, P, C, { ep: s === "ville" ? 0.11 : 0.07, lum: s === "ville" ? 2.0 : 1.7 - 0.7 * f.mou, pres: 5.5 });
+      corde(L, P, C, { ep: s === "ville" ? 0.17 : 0.07, lum: s === "ville" ? 2.0 : 1.7 - 0.7 * f.mou, pres: 5.5 });
       if (s === "ville" || (s === "lache" && T < e.rupture)) for (let z = -2; z > -120; z *= 1.32) { const u = (DEVANT[2] - z) / (DEVANT[2] - COL[2]), p = versCol(u); plaque(L, p, C, 0.6 + 0.016 * -z, 0.6 + 0.016 * -z, 0.3, { additif: true, chaud: true }); }
       if (s !== "renfort") { // la neige glisse des toits
         for (let i = 0; i < 46; i++) { const t0 = e.c.ville + 0.15 + 1.9 * alea(i * 3) + (i % 7) * 0.05, x = (i % 2 ? 1 : -1) * (FACADE - 0.35 - 0.5 * alea(i)), z = 6 - 30 * alea(i * 5), y0 = solRue(0, z) + 5.2; const a = T - t0; if (a < 0) continue; const ys = solRue(0, z); for (let j = 0; j < 5; j++) { const y = y0 - 0.2 * j - 4.6 * a * a, w = 0.25 + 0.3 * alea(i + j); if (y > ys) bx(L, [x + 0.3 * (alea(i * j) - 0.5) - Math.sign(x) * 0.5 * a, y, z + 0.5 * (j - 2)], [w, w * 0.7, w], "#EAF2FF", "neige", [i, j + a * 3, 0], null, undefined, false); } nuage(L, C, a - 1.06, [x - Math.sign(x) * 0.5, ys, z], i, 0.8); }

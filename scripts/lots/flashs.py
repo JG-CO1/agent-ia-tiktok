@@ -12,7 +12,7 @@ def lire(f):
 
 def coupes(id_):
     s = subprocess.run(["npx", "tsx", "scripts/histoire.ts", "plans", id_], capture_output=True, text=True).stdout
-    return [float(x) for x in re.findall(r"^s\d+p\d+\s+([\d.]+) s", s, re.M)][1:]
+    return [float(x) for x in re.findall(r"^\S+\s+([\d.]+) s\s+[\d.]+ s", s, re.M)][1:]
 
 def flashs(x, cs):
     d = lambda i, j: float((np.abs(x[i] - x[j]).max(axis=2) > 24).mean())

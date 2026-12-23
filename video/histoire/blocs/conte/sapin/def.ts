@@ -92,7 +92,7 @@ export const DEF: DefMonde<Donnees> = {
       // la dernière boule roule
       const u = k01(T, e.finBoum - 0.2, e.finBoum + 3.6), x = mel(1.75, -0.9, u); boule(L, [0, 0, 0], 0.17, BLEU, tr(null, [x, 0.21, 1.0 + 0.25 * u], [0, 0.1, -(x - 1.75) / 0.17]));
       // les dernières aiguilles tombent
-      for (let i = 0; i < 40; i++) { const g = i * 3.7, v = (alea(g) + (T - e.finBoum) * 0.32) % 1; bx(L, [(alea(g * 3) - 0.5) * 6, 4.4 * (1 - v), -1.5 + 6 * alea(g * 5)], [0.03, 0.03, 0.17], i % 4 ? "#1F8A46" : "#F2C23A", i % 4 ? "herbe" : "lisse", [T * 3 + g, g, T * 2], null, undefined, false); }
+      for (let i = 0; i < 40; i++) { const g = i * 3.7, v = (alea(g) + (T - e.finBoum) * 0.32) % 1; if (Math.hypot((alea(g * 3) - 0.5) * 6 - cam.pos[0], 4.4 * (1 - v) - cam.pos[1], -1.5 + 6 * alea(g * 5) - cam.pos[2]) < 1.5) continue; bx(L, [(alea(g * 3) - 0.5) * 6, 4.4 * (1 - v), -1.5 + 6 * alea(g * 5)], [0.03, 0.03, 0.17], i % 4 ? "#1F8A46" : "#F2C23A", i % 4 ? "herbe" : "lisse", [T * 3 + g, g, T * 2], null, undefined, false); }
     }
     return L;
   },

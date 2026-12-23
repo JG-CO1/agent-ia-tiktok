@@ -61,8 +61,8 @@ export function brasSeul(L: ListeO, coude: V3, main: V3, m: Manche, pouce: V3 = 
   const Y: V3 = [coude[0] - main[0], coude[1] - main[1], coude[2] - main[2]], y = new Vector3(...Y).normalize(), z0 = new Vector3(...pouce), z = z0.sub(y.clone().multiplyScalar(z0.dot(y))).normalize(), x = new Vector3().crossVectors(y, z);
   const M = new Matrix4().makeBasis(x, y, z).setPosition(main[0], main[1], main[2]);
   const B = (p: V3, s: V3, c: string, k: Fam, r?: V3) => bx(L, [p[0] * e, p[1] * e, p[2] * e], [s[0] * e, s[1] * e, s[2] * e], c, k, r, M, undefined, false);
-  B([0, 0.085, 0], [0.32, 0.17, 0.33], m.peau ?? "#F2D2B4", "peau"); B([0, 0.12, 0.19], [0.11, 0.13, 0.13], m.peau ?? "#F2D2B4", "peau", [-0.3, 0, 0]);
-  for (let i = 0; i < 3; i++) B([-0.08 + i * 0.08, 0.03, 0.166], [0.012, 0.1, 0.01], nuance(m.peau ?? "#F2D2B4", 0.86), "peau");
+  B([0, 0.115, 0], [0.32, 0.12, 0.33], m.peau ?? "#F2D2B4", "peau"); B([0, 0.12, 0.19], [0.11, 0.13, 0.13], m.peau ?? "#F2D2B4", "peau", [-0.3, 0, 0]);
+  for (let i = 0; i < 4; i++) B([-0.12 + i * 0.08, 0.05, 0.004], [0.077, 0.13, 0.325], nuance(m.peau ?? "#F2D2B4", i % 2 ? 0.985 : 1), "peau"); // quatre doigts pleins (un trait plus fin que son chanfrein ressort en pointe)
   B([0, 0.2, 0], [0.42, 0.08, 0.43], m.poignet ?? "#F2EADC", m.k ?? "tissu"); B([0, 0.62, 0], [0.4, 0.8, 0.41], m.haut, m.k ?? "tissu"); B([0, 1.4, 0], [0.42, 0.9, 0.43], m.haut, m.k ?? "tissu");
   return M;
 }
@@ -99,8 +99,11 @@ export function bouilloire(L: ListeO, M: M4, c = "#5A6068"): V3 {
 }
 /** Tartine : tranche de pain, croûte, beurre qui brille ; `mord` = bouchées (0 à 2). Face vers +z, tenue par le bas. */
 export function tartine(L: ListeO, M: M4, mord = 0): void {
-  bx(L, [0, 0, 0], [0.5, 0.34, 0.075], "#A8682E", "papier", undefined, M, undefined, false); bx(L, [0, 0.005, 0.012], [0.44, 0.29, 0.075], "#EED29A", "papier", undefined, M, undefined, false); bx(L, [-0.02, 0.0, 0.05], [0.37, 0.23, 0.035], "#FFE27A", "lisse", [0, 0, 0.05], M, undefined, false);
-  for (let i = 0; i < mord; i++) sp(L, [0.24 - 0.1 * i, 0.12, 0.03], [0.2, 0.2, 0.17], "#F4DDB0", "papier", undefined, M);
+  const B = (p: V3, s: V3, c: string, f: Fam = "papier", r?: V3) => bx(L, p, s, c, f, r, M, undefined, false);
+  if (!mord) { B([0, 0, 0], [0.5, 0.34, 0.075], "#A8682E"); B([0, 0.005, 0.012], [0.44, 0.29, 0.075], "#EED29A"); B([-0.02, 0.0, 0.05], [0.37, 0.23, 0.035], "#FFE27A", "lisse", [0, 0, 0.05]); return; }
+  // croquée : l'angle haut droit manque, la mie se voit sur la cassure
+  B([-0.085, 0, 0], [0.33, 0.34, 0.075], "#A8682E"); B([0.15, -0.085, 0], [0.2, 0.17, 0.075], "#A8682E"); B([-0.07, 0.005, 0.012], [0.32, 0.29, 0.075], "#EED29A"); B([0.13, -0.065, 0.012], [0.19, 0.17, 0.075], "#EED29A"); B([0.1, 0.045, 0.006], [0.09, 0.1, 0.07], "#EED29A");
+  B([-0.09, 0, 0.05], [0.24, 0.23, 0.035], "#FFE27A", "lisse"); B([0.08, -0.06, 0.05], [0.17, 0.11, 0.035], "#FFE27A", "lisse");
 }
 /** Porte-plume : `M` = pointe, manche vers +y. */
 export function plume(L: ListeO, M: M4, c = "#8A3A2E"): void { cy(L, [0, 0.42, 0], [0.045, 0.62, 0.045], c, "lisse", undefined, M, undefined, false); cy(L, [0, 0.13, 0], [0.055, 0.1, 0.055], "#D8B44A", "metal", undefined, M, undefined, false); bx(L, [0, 0.045, 0], [0.03, 0.1, 0.014], "#C8CCD4", "metal", undefined, M, undefined, false); }

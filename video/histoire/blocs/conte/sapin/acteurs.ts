@@ -228,10 +228,10 @@ function s7(c: Ctx): ActeurM[] {
     return A;
   }
   // elle bondit : les deux pieds sur le rebord du pot
-  const k = k01(T, e.bondit, e.bondit + 0.26), air = Math.sin(PI * borne((T - e.bondit) / 0.3)), trem = k * 0.025 * h(43), q0: V3 = [0, mel(ENFOUI, 0.93, k) + 0.55 * air, mel(K[2], -0.3, k)];
+  const k = k01(T, e.bondit, e.bondit + 0.26), air = Math.sin(PI * borne((T - e.bondit) / 0.3)), trem = k * 0.025 * h(43), q0: V3 = [0, mel(ENFOUI, 0.93, k) + 0.4 * air, mel(K[2], -0.3, k)];
   let po = arbre(T, 6);
   po = { ...po, y: -0.12 * k, torse: 0.1 * k + trem, bg: mixM(po.bg, [-0.35, 2.4 + 0.1 * h(29), -0.4], k), bd: mixM(po.bd, [-0.35, 1.85 + 0.1 * h(31), -0.5], k), tete: mixT([0, 0, 0], regarde(K, 0, ECH_K, [2.0, 2.2, 1.7], 0.75), Math.max(0.5, k)) };
-  const cible = (s: number): V3 => m3([K[0] + s * 0.22, ENFOUI, K[2]], [s * 0.5, 0.93 + 0.5 * air, 0.06], k), sq = squelette(q0, 0, po, ECH_K);
+  const cible = (s: number): V3 => m3([K[0] + s * 0.22, ENFOUI, K[2]], [s * 0.5, 0.93 + 0.36 * air, 0.06], k), sq = squelette(q0, 0, po, ECH_K);
   po = { ...po, jg: jambeVers(sq, "g", cible(1)), jd: jambeVers(sq, "d", cible(-1)) };
   A.push(kenza(c, q0, 0, po, k > 0.3 ? F("grand", "colere", pk ? "rire" : "force", [0.5, 0.4], ["sueur"]) : F("grand", "haut", "o", [0.4, 0.6]), { agite: 1, etoile: { pen: 0.22 * h(17) * k } }, pk, {}, true));
   const ry = cap(TONTON7B, [0, 0, -0.2]) + 0.8, sc = 0.12 * Math.sin((T - e.c("s7p2")) * 17) * (1 - k01(T, e.bondit - 0.05, e.bondit + 0.05)), main: V3 = [TONTON7B[0] - 0.72 + sc, 1.14, TONTON7B[2] + 0.4], fige = k01(T, e.bondit, e.bondit + 0.12); main[0] += 0.42 * fige;

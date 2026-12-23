@@ -2,7 +2,7 @@
  * Livraison d'un Short d'un lot (à partir du lot 33) dans output/. Le lot est décrit par scripts/lots/lot<N>.json
  * (numéro de règle, dossier et nom du MP4 de chaque vidéo, phrase de rappel, appel d'abonnement).
  * Dans chaque dossier : la vidéo, script.txt, description.txt, hashtags.txt, scenes.json, sous_titres.srt, publication.txt (titre + BIO),
- * decoupage.md, controles.md, miniature.jpg (UNE seule, posée par scripts/miniatures/lot<N>.py, jamais effacée ici) et src/.
+ * decoupage.md, controles.md, miniature.jpg et miniature_b.jpg (deux variantes, posées par scripts/miniatures/lot<N>_*.py, jamais effacées ici) et src/.
  * À lancer APRÈS `scripts/assembler-videos.ts <id>`. Usage : npx tsx scripts/sortie-lot.ts <id du récit>
  */
 import fs from "node:fs";
@@ -94,11 +94,11 @@ if (codecs !== "h264 + aac") throw new Error(`Codecs inattendus ${codecs}`);
 const plansTxt = execFileSync("npx", ["tsx", "scripts/histoire.ts", "plans", id], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
 const plans: Array<{ id: string; s: number; debut: number; duree: number; image: string }> = [];
 for (const l of plansTxt.split("\n")) {
-  const g = l.match(/^s(\d+)p(\d+)\s+([\d.]+) s\s+([\d.]+) s\s+(.*)$/);
-  if (g) plans.push({ id: `s${g[1]}p${g[2]}`, s: Number(g[1]), debut: Number(g[3]), duree: Number(g[4]), image: g[5].trim() });
+  // les plans ont un nom libre selon le monde : la scène se déduit de l'instant (la coupe tombe un peu avant le premier mot)
+  const g = l.match(/^(\S+)\s+([\d.]+) s\s+([\d.]+) s\s+(.*)$/);
+  if (g) plans.push({ id: g[1], s: min.scenes.reduce((a, q, i) => (Number(g[2]) >= q.debut - 0.15 ? i : a), 0), debut: Number(g[2]), duree: Number(g[3]), image: g[4].trim() });
 }
 if (!plans.length) throw new Error("Aucun plan lu");
-const off = plans.some((p) => p.s === 0) ? 0 : 1;
 
 // ---- script.txt
 const S = [pub.titre, "", `Durée : ${d.toFixed(1)} s · ${humour ? `Dialogues (${Object.keys((recit as unknown as { voix_persos?: object }).voix_persos ?? {}).length} voix)` : "Narration à la 1re personne"} : ${mots} mots · 1080×1920, 30 i/s`, "", `${humour ? "DIALOGUES" : "NARRATION"} — TEXTE INTÉGRAL`, "", tous, "", "SCÈNE PAR SCÈNE (texte exact et minutage réel de la voix)"];
@@ -133,7 +133,7 @@ const scenesJson = {
     fin_s: Number(min.scenes[i].fin.toFixed(2)),
     texte: s.texte,
     ...(s.repliques && min.repliques ? { repliques: s.repliques.map((rep) => { const m = min.repliques![r++]; return { qui: rep.qui, texte: rep.texte, debut_s: Number(m.debut.toFixed(2)), fin_s: Number(m.fin.toFixed(2)) }; }) } : {}),
-    plans: plans.filter((p) => p.s === i + off).map((p) => ({ id: p.id, debut_s: p.debut, duree_s: p.duree, image: p.image })),
+    plans: plans.filter((p) => p.s === i).map((p) => ({ id: p.id, debut_s: p.debut, duree_s: p.duree, image: p.image })),
   })),
   question_finale: recit.cloture,
   ...(textAppel ? { appel_abonnement: conf.appel } : {}),

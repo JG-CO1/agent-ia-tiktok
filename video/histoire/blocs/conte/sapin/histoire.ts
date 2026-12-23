@@ -104,7 +104,7 @@ export const TONTON7B: V3 = [2.14, 0, 0.14];
 /** scènes 8 et 9 : la famille devant le sapin */
 export const FAM8: Record<"mamie" | "yanis" | "papa" | "tata" | "tonton", V3> = { mamie: [-0.8, 0, 2.15], yanis: [0.82, 0, 2.2], papa: [-1.72, 0, 3.45], tata: [0.0, 0, 4.15], tonton: [1.76, 0, 3.45] };
 /** Après l'éternuement : en rang, de face, comme sur une photo de famille (les petits devant). */
-export const FAM9: typeof FAM8 = { mamie: [-0.68, 0, 3.75], yanis: [0.68, 0, 3.75], papa: [-1.18, 0, 4.8], tata: [0.0, 0, 5.6], tonton: [1.2, 0, 4.8] };
+export const FAM9: typeof FAM8 = { mamie: [-0.68, 0, 3.75], yanis: [0.68, 0, 3.75], papa: [-1.55, 0, 4.8], tata: [0.0, 0, 5.4], tonton: [1.57, 0, 4.8] };
 /** scènes 10 à 12 : le trottoir (la rue file vers −z) */
 export const Y_TROTTOIR = 0.14;
 export const K11: V3 = [-3.55, Y_TROTTOIR + ENFOUI, 0];

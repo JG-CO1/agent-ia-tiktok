@@ -160,7 +160,7 @@ function rue(amb: Ambiance): ListeO {
   if (hiver) for (const q of [-1, 1]) bx(L, [MARCHE[0] - 0.24, y1 + 0.44, LINA_Z + q * 0.86], [0.86, 0.14, 0.34], NEIGE, "neige", undefined, null, undefined, F);
   bx(L, [FACADE - 0.3, solRue(0, COPINE_Z) - 0.02, COPINE_Z], [0.9, 0.16, 2.0], "#B8B2A8", "pierre", undefined, null, undefined, F);
   // lampadaires, sapins de rue, bonhomme de neige
-  for (const [x, z, r] of [[2.75, -4.6, -PI / 2], [-2.85, 5.6, PI / 2], [2.75, 11.4, -PI / 2], [-2.85, -13, PI / 2], [2.75, -21, -PI / 2], [-2.85, -31, PI / 2]] as Array<[number, number, number]>) {
+  for (const [x, z, r] of [[2.75, -4.6, -PI / 2], [-2.85, 5.6, PI / 2], [2.75, 24.5, -PI / 2], [-2.85, -13, PI / 2], [2.75, -21, -PI / 2], [-2.85, -31, PI / 2]] as Array<[number, number, number]>) {
     lampadaire(L, [x, solRue(0, z), z], r, amb === "nuit" || amb === "fete" ? 1 : 0, 4.7);
     if (hiver) { sp(L, [x, solRue(0, z) + 4.8, z], [0.4, 0.24, 0.4], NEIGE, "neige"); bx(L, [x + Math.sin(r) * 1.05, solRue(0, z) + 4.76, z], [0.6, 0.14, 0.44], NEIGE, "neige", undefined, null, undefined, F); }
   }

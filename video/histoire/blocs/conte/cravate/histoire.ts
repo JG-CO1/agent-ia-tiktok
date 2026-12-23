@@ -26,7 +26,7 @@ export const ALBERT: V3 = [-1.55, 0, -0.95], RY_A = 1.12;
 /** le siège du chat : une chaise, un annuaire et deux coussins */
 export const SIEGE_C: V3 = [1.1, 0.98, -0.9], RY_C = -1.12;
 export const JADE_A: V3 = [-0.2, 0, -2.1];
-export const CASE = 0.17;
+export const CASE = 0.155;
 export const cas = (i: number, j: number, c: V3 = [TBL.x, YP, TBL.z], e = CASE): V3 => [c[0] + (i - 3.5) * e, c[1], c[2] + (j - 3.5) * e];
 /** Rue : feu piéton, bonhomme de neige. */
 export const TROTTOIR = 0.14;
@@ -69,6 +69,9 @@ export const CHAT_RENTRE = (d: Donnees) => trajet([[-3.3, -5.9], [-1.1, -7.6], [
 export const CHAT_ACCUEIL = (d: Donnees) => trajet([[-3.0, 0.4], [-0.35, 0.95]], E(d).c("accueil") - 1.15, 1.7, { ryFin: 0.95 });
 export const CHAT_COULOIR = (d: Donnees) => trajet([[-6.8, 5.1], [2.2, 5.15]], E(d).c("couloir") - 1.6, 2.0);
 export const CHAT_CHAMBRE = (d: Donnees) => trajet([[2.3, 2.9], [1.75, 0.55]], E(d).c("assoit") - 0.95, 1.9);
+/** Jade, restée sur le trottoir, avance vers l'enseigne. */
+export const JADE_TIL = (d: Donnees) => trajet([[-9.8, -5.3], [-5.0, -5.5]], E(d).c("tilleuls") - 1.4, 1.75);
+export const MARCEL_PART = (d: Donnees) => trajet([[0.05, 1.95], [0.45, 2.8], [0.45, 5.7]], E(d).partir, 2.4, { ry0: 0.44 });
 export const DEUX_CHAT = (d: Donnees) => trajet([[-7.2, 4.45], [-2.6, 4.45]], E(d).c("deux") - 0.7, 1.75);
 export const DEUX_JADE = (d: Donnees) => trajet([[-7.3, 5.6], [-2.7, 5.6]], E(d).c("deux") - 0.7, 1.75);
 

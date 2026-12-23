@@ -1,18 +1,30 @@
 """Découpage scène par scène d'un Short (écrit après revue) : en-tête + notes de son/transition par scène (données ci-dessous),
 répliques et minutage réels (minutage.json), plans du moteur (`npx tsx scripts/histoire.ts plans <id>`).
 Usage (racine du dépôt) : python3 scripts/lots/decoupage.py <id> ; écrit histoires/sorties/<id>/decoupage-scenes.md"""
-import json, re, subprocess, sys
+import glob, json, os, re, subprocess, sys
 
 id_ = sys.argv[1]
-NOTES = json.load(open(f"scripts/lots/notes-{id_}.json", encoding="utf-8"))
 r = json.load(open(f"histoires/recits/{id_}.json", encoding="utf-8"))
 m = json.load(open(f"histoires/sorties/{id_}/minutage.json", encoding="utf-8"))
 txt = subprocess.run(["npx", "tsx", "scripts/histoire.ts", "plans", id_], capture_output=True, text=True).stdout
-plans = [(g[0], int(g[1]), float(g[2]), float(g[3]), g[4].strip()) for g in re.findall(r"^(s(\d+)p\d+)\s+([\d.]+) s\s+([\d.]+) s\s+(.*)$", txt, re.M)]
-base = min(p[1] for p in plans)  # selon le monde, les plans sont numérotés à partir de s0 ou de s1
-assert {p[1] - base for p in plans} <= set(range(len(r["scenes"]))), "un plan ne correspond à aucune scène"
+scene = lambda t: max(i for i, q in enumerate(m["scenes"]) if i == 0 or t >= q["debut"] - 0.15)  # la coupe tombe un peu avant le premier mot
+plans = [(g[0], scene(float(g[1])), float(g[1]), float(g[2]), g[3].strip()) for g in re.findall(r"^(\S+)\s+([\d.]+) s\s+([\d.]+) s\s+(.*)$", txt, re.M)]
+assert plans, "aucun plan lu"
 f = lambda x: f"{x:.2f}".replace(".", ",")
 mots = lambda t: len([w for w in re.split(r"\s+", re.sub(r"[«»:;?!]", " ", t)) if re.search(r"\w", w)])
+fn = f"scripts/lots/notes-{id_}.json"
+if os.path.exists(fn): NOTES = json.load(open(fn, encoding="utf-8"))
+else: # depuis le lot 35 : tout vient des données réelles (récit, minutage, bruitages placés par le monde)
+    son = json.loads(subprocess.run(["npx", "tsx", "scripts/lots/sons-scenes.ts", id_], capture_output=True, text=True).stdout.strip().splitlines()[-1])
+    conf = next(l["videos"][id_] for l in (json.load(open(g)) for g in glob.glob("scripts/lots/lot*.json")) if id_ in l["videos"])
+    qui = sorted({q["qui"] for q in m["repliques"]})
+    NOTES = {"lettre": conf["lettre"], "entete": [
+        f"- **Minutage** : vraies voix ElevenLabs (`minutage.json`), durée {f(m['duree'])} s, {len(qui)} voix distincte(s) : {', '.join(qui)}.",
+        f"- **Structure** : {len(r['scenes'])} scènes, {len(plans)} plans, {sum(mots(q['texte']) for q in r['scenes'])} mots prononcés.",
+        f"- **Histoire** : {r.get('twist', '')}",
+        f"- **Son** : musique de marque originale, version {'rapide' if conf['lettre'] == 'C' else 'mélancolique'}, sous les voix ; {son['fichiers']} bruitages synthétisés en local, placés {son['total']} fois sur les gestes et les mots.",
+        "- **Rendu** : 1080×1920 à 30 i/s, mode « cinéma », monde 3D en blocs 100 % procédural (Remotion + Three.js, son FFmpeg). Aucun logo, aucun élément d'un jeu existant."],
+        "scenes": [{"son": ", ".join(q) + "." if q else "musique et ambiance de la scène d'avant.", "transition": "coupe franche."} for q in son["scenes"]]}
 L = [f"# Découpage scène par scène — « {r['publication']['titre']} » ({NOTES['lettre']})", ""] + NOTES["entete"] + [""]
 k = 0
 for i, s in enumerate(r["scenes"]):
@@ -21,7 +33,7 @@ for i, s in enumerate(r["scenes"]):
     for rep in s["repliques"]:
         L.append(f"> **{rep['qui']}** ({f(m['repliques'][k]['debut'])} s) : {rep['texte']}  "); k += 1
     L += ["", "| Plan | Début | Durée | Image |", "|---|---|---|---|"]
-    L += [f"| {p[0]} | {f(p[2])} s | {f(p[3])} s | {p[4]} |" for p in plans if p[1] - base == i]
+    L += [f"| {p[0]} | {f(p[2])} s | {f(p[3])} s | {p[4]} |" for p in plans if p[1] == i]
     n = NOTES["scenes"][i]
     L += ["", f"- **Son** : {n['son']}", f"- **Transition** : {n['transition']}"] + ([f"- **{n['cle_titre']}** : {n['cle']}"] if n.get("cle") else []) + [""]
 open(f"histoires/sorties/{id_}/decoupage-scenes.md", "w", encoding="utf-8").write("\n".join(L))

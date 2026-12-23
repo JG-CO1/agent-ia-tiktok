@@ -4,7 +4,7 @@ import { devant, neige, nuance, poussiere, vapeur } from "../atelier/decors";
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import type { Donnees } from "../atelier/temps";
 import { BANC, CAISSE, E, FENTE, H, JOY, MZ, PELS, PLANCHER, levee, pinceA, vecu, volPel } from "./histoire";
-import { GAST_LIT, POSE_G, gastonBras, gastonEntre, gastonTendu, gastonVendu, mainPiece, piece, piedGaston, telephone } from "./acteurs";
+import { GAST_ASSIS, GAST_LIT, POSE_G, gastonBras, gastonEntre, gastonTendu, gastonVendu, mainPiece, piece, piedGaston, telephone } from "./acteurs";
 import { LIT, etiquette } from "./lieux";
 import { buee, joystick, lueurs, pince, trappe, vitres } from "./machine";
 import { gaston, peluche, so } from "./peluches";
@@ -44,7 +44,7 @@ function flocons(L: ListeO, T: number, cam: Cam, n = 170, v = 0.9): void {
   const f: V3 = [cam.look[0] - cam.pos[0], 0, cam.look[2] - cam.pos[2]], l = Math.hypot(f[0], f[2]) || 1, c: V3 = [cam.pos[0] + (f[0] / l) * 7, 3.6, cam.pos[2] + (f[2] / l) * 7];
   const S = liste(); neige(S, T, { c, s: [13, 8, 13] }, n, v);
   // jamais dans la machine
-  for (const b of S.b) { const e = b.m.elements; if (!(Math.abs(e[12]) < 1.9 && Math.abs(e[14]) < 1.75 && e[13] < 5.6) && Math.hypot(e[12] - cam.pos[0], e[13] - cam.pos[1], e[14] - cam.pos[2]) > 1.1) L.b.push(b); }
+  for (const b of S.b) { const e = b.m.elements; if (!(Math.abs(e[12]) < 1.9 && Math.abs(e[14]) < 1.75 && e[13] < 5.6) && Math.hypot(e[12] - cam.pos[0], e[13] - cam.pos[1], e[14] - cam.pos[2]) > 2.0) L.b.push(b); }
 }
 /** Peluches qui sautent en l'air au-dessus du tas pendant que Malo creuse. */
 function jetees(L: ListeO, T: number, p: V3, n: number, haut = 1.1, g = 0, evite?: number): void {
@@ -115,11 +115,12 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       gaston(L, allonge([-0.42, LIT.bas + 0.5, -1.5], 0.6));
     } else {
       const q = pl === "question";
-      couette(L, -0.42, 1.62, -2.85, -0.5, LIT.bas, "#C8553D", [[-2.3, 1.12], [-0.95, 0.86]], T);
-      gaston(L, q ? tr(null, [GAST_LIT[0] + 0.02, LIT.bas + 0.2, GAST_LIT[2] + 0.12], [-0.12, 0.12, 0.05], 0.66) : allonge([GAST_LIT[0] + 0.55, GAST_LIT[1] + 0.2, GAST_LIT[2]], 0.68));
+      couette(L, -0.42, 1.62, -2.85, -0.5, LIT.bas + 0.15, "#C8553D", [[-2.3, 1.12], [-0.95, 0.86]], T);
+      gaston(L, q ? tr(null, GAST_ASSIS, [-0.14, 0.06, 0.05], 0.68) : allonge([GAST_LIT[0] + 0.52, GAST_LIT[1] + 0.3, GAST_LIT[2] - 0.02], 0.78));
       telephone(L, [-2.2, 0.83, -0.5], 0.3, 0, -PI / 2 + 0.02);
     }
-    poussiere(L, T, { c: [0, 2.2, 0.4], s: [5, 3, 4] }, 24, "#FFE8C0", 0.8);
+    const S = liste(); poussiere(S, T, { c: [0, 2.2, 0.4], s: [5, 3, 4] }, 24, "#FFE8C0", 0.8);
+    for (const b of S.b) { const e = b.m.elements; if (Math.hypot(e[12] - cam.pos[0], e[13] - cam.pos[1], e[14] - cam.pos[2]) > 3.2) L.b.push(b); } // jamais de grain blanc devant un visage
     return L;
   }
   // ---------------------------------------------------------------- la fête foraine

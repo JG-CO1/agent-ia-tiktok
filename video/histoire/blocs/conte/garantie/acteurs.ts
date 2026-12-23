@@ -76,7 +76,7 @@ const bulle = (L: ListeO, sq: SqP, k: number) => { if (k > 0.03) sp(L, [0, 0.17,
 // ------------------------------------------------------------------ Scènes 1 et 2 : l'article à rendre
 function s1(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, b2 = p === "s1p2", par = dit(d, T, 0, 0, 9), w = Math.sin(T * 6.5);
-  const th = surC(c, b2 ? { bg: [-0.55, 0.32, -1.5 + 0.12 * w], bd: [-0.55, 0.32, -1.5 - 0.12 * w] } : { bg: [-0.62, 0.52, -1.15 + 0.1 * w], bd: [-0.55, 0.42, -1.2 - 0.1 * w] }, { torse: 0.03 + (b2 ? 0.05 : 0), tete: [0.05 * Math.sin(T * 1.9), 0.02 - 0.03 * bip(T, e.bip3), 0.07 * Math.sin(T * 3.3) + (b2 ? 0.08 : 0)] }, F(b2 ? "grand" : "grand", b2 ? "triste" : "haut", b2 ? "triste" : "o"), par, { fixe: true, nb: Math.sin(T * 7) * 0.5 });
+  const th = surC(c, b2 ? { bg: [-0.55, 0.32, -1.5 + 0.12 * w], bd: [-0.55, 0.32, -1.5 - 0.12 * w] } : { bg: [-0.62, 0.52, -1.15 + 0.1 * w], bd: [0.25, 0.2, -0.1] }, { torse: 0.03 + (b2 ? 0.05 : 0), tete: [0.05 * Math.sin(T * 1.9), 0.02 - 0.03 * bip(T, e.bip3), 0.07 * Math.sin(T * 3.3) + (b2 ? 0.08 : 0)] }, F(b2 ? "grand" : "grand", b2 ? "triste" : "haut", b2 ? "triste" : "o"), par, { fixe: true, nb: Math.sin(T * 7) * 0.5 });
   const on = Math.max(bip(T, e.bip1, 0.3), bip(T, e.bip2, 0.24), bip(T, e.bip3, 0.3));
   const A = [th, scanne(c, V1, 0.62, "g", [-0.52, 2.36, 0.98], front(th), on, 0.62, { bd: G.hanche(), tete: [-0.12, 0.02 + 0.03 * w, 0.1] }, F("plisse", "plat", "ferme", [0.3, 0.1]), 0, { plus: (L, sq) => bulle(L, sq as SqP, b2 ? 0 : k01(T, 0.35, 1.5)) })];
   const hm: V3 = [0.78, 2.02 + 0.06 * Math.sin(T * 7), -0.42], q = saisir(M1, -0.2, ECH.mere, tient(T, M1, -0.2, ECH.mere, { bg: G.hanche(), tete: [-0.12, 0.02, -0.08 + 0.04 * w] }, 1), { d: hm });
@@ -91,7 +91,7 @@ function s2(c: Ctx): ActeurM[] {
   A.push(surC(c, { bg: mixM([-0.85, 0.05, -0.75], [-0.75, 0.62, -1.35 + 4 * tr_], k), bd: mixM([-0.85, 0.05, -0.75], [-0.75, 0.62, -1.35 - 4 * tr_], k) }, { torse: 0.04 + 0.2 * k, tete: reg }, p === "s2p3" ? F("grand", cri > 0.3 ? "colere" : "haut", "o") : F("grand", "haut", p === "s2p2" ? "o" : "pince", p === "s2p1" ? [-0.4, 0] : [0.4, 0]), pt0, { fixe: p !== "s2p1", nb: cri * Math.sin(T * 24) * 0.6 }));
   // la vendeuse
   const br = 0.05 * Math.sin(T * 5);
-  A.push(vendeuse(c, V1, 0.5, tient(T, V1, 0.5, ECH.vendeuse, { bd: [-0.7 + br, 0.12, -1.75], bg: G.hanche(), tete: [-0.02, 0.03, p === "s2p1" ? 0.12 * Math.sin(T * 1.6) : 0.1] }, 3), F("plisse", "plat", "ferme", [p === "s2p1" ? 0.1 : 0.4, 0]), pv, { plus: (L, sq) => { scanner(L, vise(main(sq as SqP, "d"), [V1[0] + 0.1, 5, V1[2] + 1.2]), 0); } }));
+  A.push(vendeuse(c, V1, 0.5, tient(T, V1, 0.5, ECH.vendeuse, { bd: [-0.7 + br, 0.12, -1.75], bg: [-0.12, 0.06, -0.3], tete: [-0.02, 0.03, p === "s2p1" ? 0.12 * Math.sin(T * 1.6) : 0.1] }, 3), F("plisse", "plat", "ferme", [p === "s2p1" ? 0.1 : 0.4, 0]), pv, { plus: (L, sq) => { scanner(L, vise(main(sq as SqP, "d"), [V1[0] + 0.1, 5, V1[2] + 1.2]), 0); } }));
   // la mère abat le ticket sur le comptoir
   const a = p === "s2p2" ? k01(T, e.c("s2p2") + 0.02, e.plaque - 0.1) : p === "s2p3" ? 1 : 0, z = p === "s2p2" ? k01(T, e.plaque - 0.09, e.plaque) : p === "s2p3" ? 1 : 0;
   const hm = m3(m3([0.78, 2.0, -0.42], [0.82, 2.72, -0.6], a), [0.74, 1.46, -0.32], z), sec = 0.05 * sursaut(T, e.plaque, 26, 0.12) * (p === "s2p2" ? 1 : 0);
@@ -113,7 +113,7 @@ function s3(c: Ctx): ActeurM[] {
     const po = tient(T, P, 0, ECH.theo, { torse: -0.04 - 0.05 * u, tete: [0.04 * h * u, -0.06 - 0.06 * f, 0.1 * f * Math.sin(T * 2.2)], bd: mixM([-2.75 + 0.16 * h * u, 0.14, -0.12], G.hanche(), f), bg: mixM(G.hanche(), [-1.05 + 0.1 * Math.sin(T * 6), 0.12, -1.95], f) }, 0);
     A.push(theo(c, P, 0, po, f > 0.5 ? F(T > t(d, 2, 23) ? "joie" : "plisse", "haut", "sourire") : F("grand", "colere", "o"), pt0, { fixe: true, etat: { saisit: ["comptoir"] }, nb: 0.6 * h * u }));
     A.push(vendeuse(c, V1, 0.75, tient(T, V1, 0.75, ECH.vendeuse, { bg: G.croise(), bd: G.croise(), tete: [0.35, -0.42, 0.06] }, 3), F("plisse", f > 0.5 ? "haut" : "plat", "ferme", [0.3, -0.6])));
-    A.push(mere(c, M1, -0.45, tient(T, M1, -0.45, ECH.mere, { bg: G.hanche(), bd: [-0.5, 0.2, -1.2], tete: [-0.4, -0.4, -0.06] }, 1), F("plisse", "colere", "pince", [-0.3, -0.6])));
+    A.push(mere(c, M1, -0.25, tient(T, M1, -0.25, ECH.mere, { bg: G.hanche(), bd: [-0.5, 0.2, -1.2], tete: [-0.6, -0.4, -0.06] }, 1), F("plisse", "colere", "pince", [-0.3, -0.6])));
     return [...A, ...file(c, 1)];
   }
   // Théo
@@ -206,7 +206,7 @@ function s6(c: Ctx): ActeurM[] {
     return [mere(c, M6, -0.1, q, F(T < t(d, 5, 9) - 0.1 ? "grand" : "joie", "haut", "sourire", [-0.6, 0]), pm), parfait(P6, 0.12, raide(T, P6, 0.12, { tete: [0.1, -0.03, 0.06] }), 0, { rx: 0.2 }), ...file(c, 1).slice(1)];
   }
   // « C'est QUI, ce fayot ?! »
-  const k = k01(T, e.tourne - 0.1, e.tourne + 0.12) * (1 - k01(T, t(d, 5, 16) - 0.1, t(d, 5, 16) + 0.1)), w = Math.sin(T * 12), th = surC(c, { bg: [mel(-0.85, -1.15, k), 0.1 + 0.75 * k, -0.35 + 0.05 * w], bd: [-0.7, 0.35, -1.45 + 0.1 * w] }, { torse: 0.03, roulis: 0.1 * k, tete: [0.6 * k, -0.02, 0.05] }, F("grand", k > 0.5 ? "colere" : "haut", k > 0.5 ? "triste" : "o", [0.5 * k, 0]), pt0, { fixe: true, encre: true, nb: 0.4 * w }), gl = k01(T, e.tourne - 0.25, e.tourne + 0.3);
+  const k = k01(T, e.tourne - 0.1, e.tourne + 0.12) * (1 - k01(T, t(d, 5, 16) - 0.1, t(d, 5, 16) + 0.1)), w = Math.sin(T * 12), th = surC(c, { bg: [mel(-0.7, -1.25, k), mel(-0.1, 0.18, k), mel(-0.9, -1.0, k) + 0.05 * w], bd: [-0.7, 0.35, -1.45 + 0.1 * w] }, { torse: 0.03, roulis: 0.1 * k, tete: [0.6 * k, -0.02, 0.05] }, F("grand", k > 0.5 ? "colere" : "haut", k > 0.5 ? "triste" : "o", [0.5 * k, 0]), pt0, { fixe: true, encre: true, nb: 0.4 * w }), gl = k01(T, e.tourne - 0.25, e.tourne + 0.3);
   return [th, parfait(SOCLE, 0, raide(T, SOCLE, 0, { tete: [-0.42 * gl, -0.03, 0.05 * gl] }), 0, { rx: -0.3 * gl, etat: { saisit: ["socle"] } }), vendeuse(c, V1, 0.6, tient(T, V1, 0.6, ECH.vendeuse, { bg: G.hanche(), tete: [0.2, 0.03, 0.1] }, 3), F("plisse", "plat", "ferme", [0.5, 0])), ...file(c, 0.4)];
 }
 // ------------------------------------------------------------------ Scène 7 : en rayon
@@ -286,12 +286,12 @@ function s9(c: Ctx): ActeurM[] {
     return [theo(c, T7, 0, tient(T, T7, 0, ECH.theo, { bg: G.croise(), bd: G.croise(), torse: -0.05, roulis: 0.05, tete: [0.3 * (1 - k), -0.06 - 0.05 * k, 0.12 * k + h] }, 0), F("plisse", k > 0.5 ? "haut" : "plat", "sourire", [0.5 * (1 - k), 0]), pt0, { fixe: true, encre: true, etat: { saisit: ["boite"] } }), ...voisins(c)];
   }
   const cal = 1 - k01(T, t(d, 8, 10) - 0.2, t(d, 8, 10) + 0.12), mo = k01(T, e.montreCaddie, e.montreCaddie + 0.25), w = Math.sin(T * 8);
-  const pT = tient(T, T9, 0.15, ECH.theo, { torse: 0.02, roulis: -0.1 * cal, tete: [mel(0.5, 0.05, cal), 0.04, mel(0.02, -0.14, cal)], bg: [-0.1, 0.05, -0.15], bd: mixM([-0.6, 0.15, -1.5], [-0.35, 0.5, -0.5], cal) }, 0);
+  const pT = tient(T, T9, 0.15, ECH.theo, { torse: 0.02, roulis: -0.13 * cal, tete: [mel(0.5, 0.0, cal), 0.04, mel(0.02, -0.06, cal)], bg: [-0.05, 0.04, -0.12], bd: mixM([-0.6, 0.15, -1.5], [-0.35, 0.6, -0.4], cal) }, 0);
   const th = theo(c, T9, 0.15, pT, cal > 0.5 ? F("grand", "haut", "pince", [0.2, 0]) : F("plisse", "haut", "sourire", [0.5, 0.2]), 0, { fixe: true, encre: true, etat: { touche: ["mere"] } });
-  let pM = tient(T, M9, -0.3, ECH.mere, { torse: 0.03, roulis: 0.24 * cal, tete: [mel(0.25, -0.12, cal), 0.03, mel(0.02, 0.18, cal)] }, 1);
-  pM = saisir(M9, -0.3, ECH.mere, pM, { d: pt(th.sq.torse, [-0.32, 0.78, 0.42]), g: m3([1.3, 1.62, 2.4], pt(th.sq.torse, [0.42, 0.55, 0.46]), cal) }, 1);
-  if (mo > 0) { pM.bg = mixM(pM.bg, [-1.15 + 0.12 * w, 0.42, -0.12], mo); pM.bd = mixM(pM.bd, G.hanche(), mo); }
-  return [th, mere(c, M9, -0.3, pM, cal > 0.5 ? F("ferme", "triste", "force", [0, 0], ["joues"]) : F("normal", "colere", "ferme", [0.2, 0.1]), pm2, { st: MERE_MATIN, etat: { touche: ["theo"] } })];
+  let pM = tient(T, M9, -0.55, ECH.mere, { torse: 0.03 + 0.05 * cal, roulis: 0.06 * cal, tete: [mel(0.5, 0.0, cal), 0.03, mel(0.02, 0.1, cal)] }, 1);
+  pM = saisir(M9, -0.55, ECH.mere, pM, { d: pt(th.sq.torse, [-0.02, 0.78, 0.55]), g: pt(th.sq.torse, [0.42, 0.98, 0.52]) }, cal);
+  if (mo > 0) { pM.bg = mixM(pM.bg, [-1.15 + 0.12 * w, 0.42, -0.12], mo); pM.bd = mixM(pM.bd, [0.05, 0.05, -0.15], mo); }
+  return [th, mere(c, M9, -0.55, pM, cal > 0.5 ? F("ferme", "triste", "force", [0, 0], ["joues"]) : F("normal", "colere", "ferme", [0.2, 0.1]), pm2, { st: MERE_MATIN, etat: { touche: ["theo"] } })];
 }
 // ------------------------------------------------------------------ Scènes 10 et 11 : le bon de réduction, la question
 function s10(c: Ctx): ActeurM[] {

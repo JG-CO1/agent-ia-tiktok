@@ -270,9 +270,9 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "milieu": case "question": {
       // Gaston au milieu : Malo devant, Lenny côté mur
-      const q = pl === "question", dort = q ? 1 : k01(T, e.dort - 0.35, e.dort + 0.25), sf = 0.012 * Math.sin(T * 1.6), pm: V3 = [0.42, LIT.bas + 0.17, -0.92], p: V3 = [1.2, LIT.bas + 0.23, -2.3], z = GAST_LIT[2], rx = -PI / 2 + (q ? 0.36 : 0.12);
-      const pa = saisir(p, PI / 2, EL, couche({ torse: sf, tete: [mel(-0.5, q ? -0.95 : -0.62, dort), 0.03, 0.06], bg: [-0.2, 0.05, -0.5] }), { d: [GAST_LIT[0] + 0.12, LIT.bas + 0.62, z - 0.12] }, 1, rx);
-      const pb = saisir(pm, PI / 2, EM, couche({ torse: sf, tete: [mel(0.45, q ? -0.7 : 0.35, dort), 0.02, -0.05], bd: [-0.2, 0.05, -0.6] }), { g: [GAST_LIT[0] + 0.2, LIT.bas + 0.52, z + 0.16] }, 1, rx);
+      const q = pl === "question", dort = q ? 1 : k01(T, e.dort - 0.35, e.dort + 0.25), sf = 0.012 * Math.sin(T * 1.6), pm: V3 = [0.42, LIT.bas + 0.17, -0.92], p: V3 = [1.2, LIT.bas + 0.23, -2.3], z = GAST_LIT[2], rx = -PI / 2 + (q ? 0.17 : 0.12);
+      const pa = saisir(p, PI / 2, EL, couche({ torse: sf, tete: [mel(-0.5, q ? -0.95 : -0.62, dort), 0.03, 0.06], bg: [-0.2, 0.05, -0.5] }), { d: q ? [GAST_ASSIS[0] - 0.16, GAST_ASSIS[1] + 0.2, GAST_ASSIS[2] - 0.14] : [GAST_LIT[0] + 0.86, LIT.bas + 0.66, z - 0.3] }, 1, rx);
+      const pb = saisir(pm, PI / 2, EM, couche({ torse: sf, tete: [mel(0.45, q ? -0.7 : 0.35, dort), 0.02, -0.05], bd: [-0.2, 0.05, -0.6] }), { g: q ? [GAST_ASSIS[0] - 0.26, GAST_ASSIS[1] + 0.12, GAST_ASSIS[2] + 0.2] : [GAST_LIT[0] + 0.6, LIT.bas + 0.6, z + 0.24] }, 1, rx);
       return [lenny(p, PI / 2, pa, dort > 0.5 ? F("ferme", "doux", "doux") : F("normal", "doux", "sourire", [-0.4, 0]), T, { style: LENNY_NUIT, rx, posture: "couche", non: true, etat: { enLair: true, touche: ["malo"], saisit: ["lit"] } }),
         malo(pm, PI / 2, pb, dort > 0.5 ? F("ferme", "doux", "sourire") : F("normal", "doux", "sourire", [0.5, 0]), T, { style: MALO_NUIT, rx, posture: "couche", non: true, etat: { enLair: true, touche: ["lenny"], saisit: ["lit"] } })];
     }
@@ -281,6 +281,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
 const mixT = (a: [number, number, number], b: [number, number, number], k: number): [number, number, number] => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 /** Place de Gaston dans le lit. */
 export const GAST_LIT: V3 = [-1.0, LIT.bas + 0.14, -1.55];
+/** Dernier plan : assis sur la couette, entre les deux frères endormis, face à nous. */
+export const GAST_ASSIS: V3 = [0.02, LIT.bas + 0.42, -1.6];
 /** Gaston quitte les bras de Malo pour ceux de Lenny. */
 export function gastonEntre(k: number): M4 {
   const a = loc(PAT[1], -1.25, [0, 0.4, 0.36]), b: V3 = [0.1, 0.62, 4.68];
@@ -324,7 +326,7 @@ function jeu(d: Donnees, T: number): ActeurM[] {
   }
   // --- le forain
   if (pl !== "descend") {
-    const q0: V3 = pl === "joue" ? [1.72, 0, 4.4] : [2.75, 0, 3.4], r0 = pl === "joue" ? -2.7 : -2.45;
+    const q0: V3 = pl === "joue" ? [0.5, 0, 5.8] : [2.75, 0, 3.4], r0 = pl === "joue" ? -2.7 : -2.45;
     if (pl !== "boum" || T < e.boum - 0.35) r.push(forain(q0, r0, deb(q0, r0, EF, T, 2, { tete: [0, -0.18 * tendu, 0], bg: mixM([-0.2, 0.1, -0.5], [-0.9, 0.2, -1.6], tendu), bd: mixM([-0.2, 0.1, -0.5], [-0.9, 0.2, -1.6], tendu) }), F(tendu > 0.3 ? "grand" : "normal", tendu > 0.3 ? "inquiet" : "doux", tendu > 0.3 ? "o" : "ferme", [0, -0.3]), T));
     else {
       const k = k01(T, e.boum - 0.35, e.boum), w = 1 - (1 - vol) ** 1.5, bras = k01(T, e.boum - 0.15, e.boum + 0.12), p: V3 = [mel(mel(q0[0], 2.62, k), 1.5, w), 0.32 * Math.sin(PI * borne(vol * 0.95)) * (s > 0 ? 1 : 0), mel(mel(q0[2], 3.3, k), 4.0, w)];

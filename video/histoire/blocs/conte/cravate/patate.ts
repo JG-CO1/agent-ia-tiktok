@@ -10,7 +10,7 @@ const reg3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1
 
 // ------------------------------------------------------------------ Lieux du chat
 export const P_MIROIR: V3 = [0, 0, 2.55], P_REFUGE: V3 = [0.1, 1.42, -0.62], P_CANAPE: V3 = [0.1, 0.5, 0.1], P_GAMELLE: V3 = [2.0, 0, 1.9], P_FEU: V3 = [1.42, TROTTOIR, 4.66], RY_FEU = 2.1;
-export const P_ATTEND: V3 = [0.1, 0, 2.3], P_TIROIR: V3 = [-2.62, 0, 1.55], RY_TIROIR = -PI / 2;
+export const P_ATTEND: V3 = [0.1, 0, 2.3], P_TIROIR: V3 = [-2.2, 0, 1.55], RY_TIROIR = -PI / 2;
 /** Chaton sous la chaise de Marcel. */
 export const P_CHATON: V3 = [0.93, 0, -0.42], EB = 0.42;
 export const P_CHATON_M: V3 = [-1.05, 1.36, 0.62];

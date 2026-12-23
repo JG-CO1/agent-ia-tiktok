@@ -4,7 +4,7 @@ import { banc, bx, cable, cadre, canape, chaise, commode, cy, etagere, fenetre, 
 import type { M4 } from "../fleurs/poses";
 import { ALBERT, BONHOMME, BOUTON, POTEAU, RY_A, RY_C, SIEGE_C, TBL, TROTTOIR } from "./histoire";
 import { texAccueil, texDamier, texEnseigne, texFetes, texNuit, texPhoto, texPlaque, texTilleuls, texVitrine } from "./toile";
-import { texPanneau } from "../atelier/toile";
+import { texPanneau, texture } from "../atelier/toile";
 
 export type Lieu = "entree" | "palier" | "refuge" | "salon" | "rue" | "accueil" | "etage" | "passe" | "infini" | "marcel";
 const GUI = ["#FFD27A", "#FF7A6A", "#7AE0FF", "#FFE9B0", "#8CF09A", "#FF9AD0"];
@@ -16,7 +16,7 @@ export function guirlande(L: ListeO, a: V3, b: V3, creux: number, n: number, e =
 }
 /** Sapin de Noël décoré. */
 export function sapin(L: ListeO, p: V3, h: number, g = 0, neige = false): void {
-  cy(L, [p[0], p[1] + h * 0.07, p[2]], [h * 0.13, h * 0.14, h * 0.13], "#C8503A", "terre" as never, undefined, null, undefined, false);
+  cy(L, [p[0], p[1] + h * 0.07, p[2]], [h * 0.13, h * 0.14, h * 0.13], "#C8503A", "brique", undefined, null, undefined, false);
   for (let i = 0; i < 7; i++) {
     const u = i / 7, l = h * 0.5 * (1 - u) + 0.1, y = p[1] + h * (0.2 + 0.76 * u);
     for (const a of [0, PI / 4]) bx(L, [p[0], y, p[2]], [l, h * 0.1, l], i % 2 ? "#2C6A48" : "#235A3C", "herbe", [0, a + g + i * 0.3, 0], null, undefined, "~sapin");
@@ -53,7 +53,6 @@ function entree(): ListeO {
   mur(L, [2.0, 4.6], [-2.0, 4.6], 4.6, { c: "#479892", k: "papier", plinthe: "#F2EAD8", cadre: "#F6F0E2", ouv: [{ d: 2.36, l: 1.24, h: 3.3 }] });
   // le salon derrière : lumière chaude, petit sapin
   mur(L, [3.6, 9.4], [-3.6, 9.4], 4.6, { c: "#E8B878", k: "platre" }); mur(L, [-3.4, 4.8], [-3.4, 9.4], 4.6, { c: "#E0AC6C", k: "platre" }); sapin(L, [-1.95, 0, 7.6], 2.6, 1);
-  for (let i = 0; i < 9; i++) { const c = i % 3; void c; }
   guirlande(L, [1.9, 4.2, 4.45], [0.05, 4.2, 4.45], 0.14, 9); guirlande(L, [0.05, 4.2, 4.45], [-1.95, 4.2, 4.45], 0.12, 10); guirlande(L, [-1.86, 4.1, 0.6], [-1.86, 4.1, 4.4], 0.2, 12); guirlande(L, [1.86, 4.1, 0.6], [1.86, 4.1, 4.4], 0.2, 12);
   bx(L, [1.0, 2.86, 4.42], [1.5, 0.14, 0.1], "#8A5A34", "bois", undefined, null, undefined, false); manteau(L, [0.62, 2.8, 4.36], "#7B46C8", PI); manteau(L, [1.36, 2.8, 4.36], "#E8A03A", PI);
   bx(L, [1.62, 0.8, 2.6], [0.62, 0.08, 1.5], "#8A5A34", "bois", undefined, null, undefined, "console"); for (const z of [1.95, 3.25]) bx(L, [1.62, 0.4, z], [0.5, 0.8, 0.08], "#7A4A2A", "bois", undefined, null, undefined, "console"); plante(L, [1.62, 0.84, 3.0], 0.8, 0, "#E8DCC4", 3); pileLivres(L, [1.6, 0.84, 2.2], 3, 4);
@@ -137,7 +136,7 @@ function rue(): ListeO {
   for (const x of [-14.5, -7.2, 7.4]) lampadaire(L, [x, TROTTOIR, 3.75], PI, 1, 5.2); for (const x of [-9.5, 6.4]) lampadaire(L, [x, TROTTOIR, -3.8], 0, 1, 5.2); for (const [x, z, h] of [[-12.4, 7.9, 3.2], [-6.4, 7.8, 2.7], [6.2, 7.8, 3.0], [-3.9, -7.7, 3.4], [3.9, -7.7, 3.4], [10.5, -6.4, 4.2], [-11.5, -6.6, 4.4]]) sapin(L, [x, TROTTOIR, z], h, x, true);
   voiture(L, [-9.4, 0, 2.1], PI / 2, "#C84A3A"); voiture(L, [-15.2, 0, 2.1], PI / 2, "#3A6AA8"); voiture(L, [8.4, 0, -2.1], -PI / 2, "#E8B84A"); banc(L, repere([-0.4, TROTTOIR, 8.3], PI), 2.2, "#8A5A3A"); bx(L, [-0.4, TROTTOIR + 0.5, 8.3], [2.1, 0.08, 0.6], "#EEF4FF", "neige", undefined, null, undefined, false);
   // feux piétons : celui du bouton, celui d'en face
-  feu(L, POTEAU, 0); feu(L, [-1.5, TROTTOIR, -3.95], 0); const B = tr(null, BOUTON, [0, -0.95, 0]); bx(L, [0, 0, -0.09], [0.26, 0.42, 0.16], "#F2C22E", "metal", undefined, B, undefined, "boîtier"); cy(L, [0, 0, 0.0], [0.19, 0.05, 0.19], "#22262E", "metal", [PI / 2, 0, 0], B, undefined, false);
+  feu(L, POTEAU, PI); feu(L, [-1.5, TROTTOIR, -3.95], 0); const B = tr(null, BOUTON, [0, -0.95, 0]); bx(L, [0, 0, -0.09], [0.26, 0.42, 0.16], "#F2C22E", "metal", undefined, B, undefined, "boîtier"); cy(L, [0, 0, 0.0], [0.19, 0.05, 0.19], "#22262E", "metal", [PI / 2, 0, 0], B, undefined, false);
   bonhommeNeige(L);
   // la façade des Tilleuls
   mur(L, [-8, -10], [8, -10], 8.4, { c: "#C8704A", k: "brique", y: TROTTOIR, plinthe: "#E8DCC4", corniche: "#F2EAD8", cadre: "#F6F0E2", ouv: [{ d: 6.5, l: 3.0, h: 3.5 }, { d: 2.0, l: 2.0, h: 1.9, y: 1.3 }, { d: 12.0, l: 2.0, h: 1.9, y: 1.3 }, { d: 0.9, l: 1.6, h: 1.7, y: 5.6 }, { d: 13.5, l: 1.6, h: 1.7, y: 5.6 }] });
@@ -177,7 +176,7 @@ function etage(passe: boolean): ListeO {
   const p1 = passe ? "#D8A868" : "#86AE92", p2 = passe ? "#C89858" : "#7AA286";
   mur(L, [-4, -3.6], [4, -3.6], 5, { c: p1, k: "papier", plinthe: "#F2EAD8", cadre: "#F6F0E2", ouv: [{ d: 2.7, l: 2.6, h: 2.3, y: 1.35 }] }); mur(L, [-4, 3.5], [-4, -3.6], 5, { c: p2, k: "papier", plinthe: "#F2EAD8" }); mur(L, [4, -3.6], [4, 3.5], 5, { c: p2, k: "papier", plinthe: "#F2EAD8" });
   mur(L, [-12, 3.55], [12, 3.55], 5, { c: "#E8C890", k: "platre", ep: 0.24, plinthe: "#8A5A34", cadre: "#8A5A34", ouv: [{ d: 12.3, l: 1.7, h: 3.3 }] }); mur(L, [12, 7.05], [-12, 7.05], 5, { c: "#E8C890", k: "platre", plinthe: "#8A5A34", soubassement: { h: 1.2, c: "#5A8A7A", k: "bois" } });
-  porte(L, [2.0, 0, 3.7], PI, -1.72 - PI + PI, { c: "#7A4A2A", l: 1.6 });
+  porte(L, [2.0, 0, 3.7], PI, -1.72, { c: "#7A4A2A", l: 1.6 });
   fenetreNuit(L, [0, 2.5, -3.6], 0, 2.6, 2.3, "#F6F0E2", passe ? "#C8703A" : "#B8483A"); bx(L, [0, 1.3, -3.35], [2.9, 0.1, 0.4], "#F2EAD8", "bois", undefined, null, undefined, "tablette"); radiateur(L, repere([0, 0, -3.4], 0), 2.0, 1.0);
   tapis(L, [-0.2, 0, -0.5], [5.0, 4.0], "#8E3440", "#E0B26A"); fauteuil(L, repere(ALBERT, RY_A), 0.52, "#4A7A5A");
   table(L, repere([TBL.x, 0, TBL.z]), [TBL.l, TBL.h, TBL.p], "#9A5E34", "bois", "table");
@@ -186,6 +185,7 @@ function etage(passe: boolean): ListeO {
   cadre(L, [-3.86, 3.0, 0.3], PI / 2, [1.1, 0.86], texPhoto(0), "#8A5A34"); cadre(L, [-3.86, 3.1, 1.7], PI / 2, [0.8, 0.64], texPhoto(1), "#D8B44A", 0.03); cadre(L, [-3.86, 2.95, -1.3 - 1.4], PI / 2, [0.7, 0.56], texPhoto(3), "#8A5A34"); cadre(L, [3.0, 3.2, -3.45], 0, [1.2, 0.9], texPhoto(1), "#8A5A34"); plante(L, [1.75, 0, -3.05], 1.5, 0, "#C86A3E", 6);
   sapin(L, [-1.0, 1.36, -3.32], 0.8, 2); if (!passe) guirlande(L, [-3.9, 4.3, -3.4], [3.9, 4.3, -3.4], 0.35, 24); pileLivres(L, [1.0, 1.36, -3.32], 3, 5);
   table(L, repere([3.3, 0, 0.75]), [0.9, 0.85, 0.7], "#7A4A2C", "bois", "chevet"); tasse(L, [3.2, 0.86, 0.7], "#3E7A8A"); bx(L, [3.45, 1.04, 0.85], [0.4, 0.34, 0.2], "#C86A3E", "bois", [0, -0.5, 0], null, undefined, false);
+  if (passe) chaise(L, repere([1.12, 0, -0.95], -1.12), 0.52, "#9A6236", "bois", "#B83A48"); else chaiseChat(L);
   // le couloir : rampes, portes numérotées, appliques, guirlandes
   for (const z of [3.8, 6.8]) { const S = z > 5 ? [[-12, 12]] : [[-12, 0.1], [2.2, 12]]; for (const [a, b] of S) { cy(L, [(a + b) / 2, 1.42, z], [0.12, b - a, 0.12], "#B8783E", "bois", [0, 0, PI / 2], null, undefined, "rampe"); for (let x = a + 0.4; x < b; x += 1.6) bx(L, [x, 1.38, z + (z > 5 ? 0.1 : -0.1)], [0.08, 0.1, 0.2], "#D8B44A", "metal", undefined, null, undefined, false); } }
   for (const [x, n] of [[-8.6, "8"], [-5.2, "9"], [-1.8, "10"], [5.2, "14"]] as Array<[number, string]>) { bx(L, [x, 1.65, 6.9], [1.5, 3.3, 0.14], "#7A4A2A", "bois", undefined, null, undefined, "porte"); pq(L, [x, 2.5, 6.81], [0.42, 0.33], texPlaque(n), { M: tr(null, [0, 0, 0]) }); L.p[L.p.length - 1] = { ...L.p[L.p.length - 1], m: tr(null, [x, 2.5, 6.81], [0, PI, 0], [0.42, 0.33, 1]) }; }
@@ -207,11 +207,10 @@ function marcel(): ListeO {
   bx(L, [-1.35, 3.0, 5.06], [1.7, 0.14, 0.1], "#6A3E22", "bois", undefined, null, undefined, false); manteau(L, [-1.75, 2.95, 4.98], "#6A5A44", PI); boule(L, [-1.0, 3.12, 4.9], [0.6, 0.2, 0.5], "#4A4038", "tissu"); cy(L, [-1.0, 3.08, 4.9], [0.8, 0.05, 0.7], "#4A4038", "tissu", undefined, null, undefined, false);
   cadre(L, [2.4, 2.7, 5.06], PI, [1.1, 0.88], texPhoto(1), "#8A5A34"); cadre(L, [3.6, 2.8, 5.06], PI, [0.8, 0.64], texPhoto(3), "#D8B44A"); plante(L, [2.3, 0, 4.4], 1.6, 0, "#C86A3E", 7); cadre(L, [0.05, 2.5, 0.12], 0, [1.5, 2.1], texNuitMiroir(), "#D8B060"); cadre(L, [-1.9, 3.1, 0.12], 0, [0.8, 0.64], texPhoto(2), "#8A5A34"); lampadaireSalon(L, [2.2, 0, 0.8], 1);
   // la commode du tiroir (corps ouvert en haut : le tiroir est dessiné à part)
-  bx(L, [-3.3, 0.38, 1.55], [0.72, 0.72, 1.7], "#7A4628", "bois", undefined, null, undefined, "commode"); bx(L, [-3.62, 0.95, 1.55], [0.08, 0.46, 1.7], "#7A4628", "bois", undefined, null, undefined, false); for (const z of [0.72, 2.38]) bx(L, [-3.3, 0.95, z], [0.72, 0.46, 0.06], "#7A4628", "bois", undefined, null, undefined, false);
+  bx(L, [-3.3, 0.21, 1.55], [0.72, 0.42, 1.7], "#7A4628", "bois", undefined, null, undefined, "commode"); bx(L, [-3.62, 0.62, 1.55], [0.08, 0.4, 1.7], "#7A4628", "bois", undefined, null, undefined, false); for (const z of [0.72, 2.38]) bx(L, [-3.3, 0.62, z], [0.72, 0.4, 0.06], "#7A4628", "bois", undefined, null, undefined, false);
   bx(L, [-4.6, 1.8, 3.4], [0.7, 3.6, 1.6], "#6A3E22", "bois", undefined, null, undefined, "armoire");
   return L;
 }
-import { texture } from "../atelier/toile";
 const texNuitMiroir = () => texture("cra-miroir", 256, 384, (c) => { const g = c.createLinearGradient(0, 0, 256, 384); g.addColorStop(0, "#DCE8EC"); g.addColorStop(0.45, "#A8BCC4"); g.addColorStop(0.55, "#C4D4DA"); g.addColorStop(1, "#7A8E98"); c.fillStyle = g; c.fillRect(0, 0, 256, 384); });
 const FAB: Record<Lieu, () => ListeO> = { entree, palier, refuge, salon, rue, accueil, etage: () => etage(false), passe: () => etage(true), infini, marcel };
 const memo = new Map<string, ListeO>();

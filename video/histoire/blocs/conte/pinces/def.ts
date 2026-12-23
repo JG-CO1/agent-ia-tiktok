@@ -26,7 +26,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (pl === "nuit") l.push({ p: [-0.35, LIT.haut + 0.85, -1.75], c: "#A8C8FF", i: 2.6 * tel, dd: 4 }, { p: [1.2, 1.9, 0.6], c: "#8FA8F0", i: 5, dd: 6 });
     if (pl === "eteint") l.push({ p: [0.4, 1.4, 0.5], c: "#A8C8FF", i: 2.6 * tel, dd: 4 });
     if (pl === "milieu") l.push({ p: [0.2, 3.2, -1.2], c: "#FFD8A8", i: 7, dd: 6 });
-    if (pl === "question") l.push({ p: [-0.5, 2.4, 0.4], c: "#FFD09A", i: 9, dd: 7 }, { p: [0, 3.2, 5.6], c: "#FFC890", i: 5, dd: 6 });
+    if (pl === "question") l.push({ p: [-0.5, 2.5, 0.7], c: "#FFD09A", i: 15, dd: 8 }, { p: [0, 3.2, 5.6], c: "#FFC890", i: 5, dd: 6 });
     return { ...n, envI: 0.26, hemi: ["#8E98D0", "#5A4440", mel(0.5, 0.62, ch)], soleil: { dir: pl === "question" ? [0.35, 0.7, 0.8] : [0.3, 0.9, 0.7], c: "#A8B8F0", i: 0.55, ombre: 0.5 }, appoint: ["#FFDCB8", 0.18 + 0.06 * ch] };
   }
   const n = ECLAIRAGES.nuit, z = VERS_PZ.includes(pl) ? -1 : 1, triste = ["pourquoi", "dormais", "calin", "oreille", "gaston"].includes(pl);

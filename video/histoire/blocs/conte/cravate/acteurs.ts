@@ -1,13 +1,12 @@
 /** « Le chat à la cravate » (cravate) — les personnages : Jade (13 ans, doudoune violette), M. Albert, la dame de l'accueil, Marcel, quelques résidents et passants. PUR. */
 import { acteur, F, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { bx, cy, pq, type ListeO } from "../atelier/dessin";
-import { dit, type Donnees } from "../atelier/temps";
-import { alea, borne, debout, mel, mixM, pt, tr, type M4, type Pose, type V3 } from "../fleurs/poses";
-import { assisSur, flechit, mainDe, mixP, plante, regarde, respire, saisir, squelette, suit, trajet } from "../physique/mouvement";
+import { dit, t, type Donnees } from "../atelier/temps";
+import { borne, debout, mel, mixM, tr, type M4, type Pose, type V3 } from "../fleurs/poses";
+import { assisSur, flechit, mixP, plante, respire, saisir, squelette, suit, trajet } from "../physique/mouvement";
 import { nuance } from "../atelier/decors";
 import { cravate } from "./chat";
-import { ALBERT, BONHOMME, DEUX_JADE, E, EA, ED, EJ, EM, H, JADE_A, JADE_RUE, PI, RY_A, TBL, TROTTOIR, YP, cas, fen, k01, lisse, solRue } from "./histoire";
-import { coupDame, coupPion } from "./patate";
+import { ALBERT, BONHOMME, DEUX_JADE, E, EA, ED, EJ, EM, H, JADE_A, JADE_RUE, JADE_TIL, MARCEL_PART, PI, RY_A, TBL, TROTTOIR, YP, cas, fen, k01, solRue } from "./histoire";
 import { texPhoto } from "./toile";
 
 type Sq = ReturnType<typeof squelette>;
@@ -57,7 +56,7 @@ const dame = (p: V3, ry: number, pose: Pose, face: Face, T: number, o: O = {}): 
 const tremble = (T: number, a = 0.012): V3 => [a * Math.sin(T * 31), a * Math.sin(T * 27 + 1), a * Math.sin(T * 23 + 2)];
 /** Albert à la table : mains posées au bord de l'échiquier, ou vers un point. */
 export const A_ASSISE = 0.52;
-const bordA: { g: V3; d: V3 } = { g: [-0.72, YP + 0.1, -0.98], d: [-0.8, YP + 0.1, -0.42] };
+const bordA: { g: V3; d: V3 } = { g: [-1.0, YP + 0.08, -1.24], d: [-1.0, YP + 0.08, -0.34] };
 function albertAssis(T: number, o: { tete?: [number, number, number]; torse?: number; g?: V3; d?: V3; k?: number; kg?: number } = {}): Pose {
   const b = assisSur(T, A_ASSISE, EA, 0.4), q = tremble(T), pl = (v: V3): V3 => [v[0] + q[0], v[1] + q[1], v[2] + q[2]];
   const base: Pose = { ...b, torse: (o.torse ?? 0.2) + 0.012 * Math.sin(T * 1.6), tete: o.tete ?? [0, 0.12, 0] };
@@ -68,7 +67,7 @@ function albertAssis(T: number, o: { tete?: [number, number, number]; torse?: nu
 const J_ASSISE = 0.62;
 function jadeAssise(T: number, o: { tete?: [number, number, number]; torse?: number; g?: V3; d?: V3; k?: number } = {}): Pose {
   const base: Pose = { ...assisSur(T, J_ASSISE, EJ, 0.2), torse: (o.torse ?? 0.1) + 0.014 * Math.sin(T * 1.8), tete: o.tete ?? [0, 0.1, 0] };
-  const p0 = saisir(JADE_A, 0, EJ, base, { g: [JADE_A[0] + 0.42, TBL.h + 0.09, -1.32], d: [JADE_A[0] - 0.42, TBL.h + 0.09, -1.32] });
+  const p0 = saisir(JADE_A, 0, EJ, base, { g: [JADE_A[0] + 0.42, YP + 0.08, -1.44], d: [JADE_A[0] - 0.42, YP + 0.08, -1.44] });
   return saisir(JADE_A, 0, EJ, p0, { g: o.g, d: o.d }, o.k ?? 1);
 }
 
@@ -102,7 +101,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "miroir": {
       // la tête qui dépasse de la porte du salon, bouche ouverte
       const p: V3 = [-0.92, 0, 5.12], ry = PI - 0.18, k = k01(T, e.serre - 0.1, e.serre + 0.12);
-      const ps = saisir(p, ry, EJ, flechit(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.14 + 0.03 * k, roulis: 0.0, tete: [0.02 * Math.sin(T * 3), 0.0 - 0.06 * k, 0.12] }), 0.17), { d: [-0.6, 1.3, 4.78] });
+      const ps = saisir(p, ry, EJ, flechit(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.14 + 0.03 * k, roulis: 0.0, tete: [0.02 * Math.sin(T * 3), 0.0 - 0.06 * k, 0.12] }), 0.17), { d: [-0.52, 1.3, 4.86] });
       return [jade(p, ry, ps, F("grand", "haut", "o", [0.1, 0.2]), T, { dedans: true, ouv: 2, non: true, etat: { saisit: ["porte"] } })];
     }
     case "sort": {
@@ -120,14 +119,14 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     case "rien": {
       if (T < e.rien) return [];
       // Jade, à côté, sur le canapé : rien à dire non plus
-      const p: V3 = [-1.35, 0, 0.18]; return [jade(p, 0.12, { ...assisSur(T, 0.5, EJ, 0.3), tete: [0.35, 0.05, 0.05], torse: -0.1, bg: [-0.5, 0.1, -0.7], bd: [-0.5, 0.1, -0.7] }, F("bas", "plat", "ferme", [0.7, 0.2]), T, { dedans: true, posture: "assis" })];
+      const p: V3 = [-1.1, 0, 0.18]; return [jade(p, 0.12, { ...assisSur(T, 0.5, EJ, 0.3), tete: [0.35, 0.05, 0.05], torse: -0.1, bg: [-0.5, 0.1, -0.7], bd: [-0.5, 0.1, -0.7] }, F("bas", "plat", "ferme", [0.7, 0.2]), T, { dedans: true, posture: "assis" })];
     }
     case "pile": return [];
     case "reveillon": { const m = suit(JADE_RUE(d), T, EJ, solRue, { amp: 0.8 }), q = m.pose; return [...passants(T, [0, 1]), jade(m.p, m.ry, { ...q, torse: 0.24, tete: [0.2, -0.16, 0], bg: mixM(q.bg, [-1.0, 0.35, -1.5], 0.75), bd: mixM(q.bd, [-1.0, 0.35, -1.5], 0.75) }, F("grand", "haut", "pince", [0.2, 0]), T)]; }
     case "bonhomme": {
       // elle jaillit de derrière le bonhomme de neige
-      const k = k01(T, e.jaillit, e.jaillit + 0.28), p: V3 = [BONHOMME[0] + 0.12, TROTTOIR, BONHOMME[2] + 0.86], ry = PI - 0.05;
-      const ps0 = flechit(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: 0.1, roulis: 0.3 * k, tete: [0.12 - 0.28 * k01(T, e.jaillit + 0.5, e.jaillit + 1.2), 0.05, 0.08 * k] }), mel(0.55, 0.18, k)), ps = saisir(p, ry, EJ, ps0, { g: [BONHOMME[0] - 0.42, 1.55, BONHOMME[2] + 0.42], d: [BONHOMME[0] + 0.62, 1.35, BONHOMME[2] + 0.42] }, k);
+      const k = k01(T, e.jaillit, e.jaillit + 0.28), p: V3 = [BONHOMME[0] - 0.42, TROTTOIR, BONHOMME[2] + 0.98], ry = PI - 0.05;
+      const ps0 = flechit(p, ry, EJ, deb(p, ry, EJ, T, 0, { torse: -0.02, roulis: -0.26 * k, tete: [0.12 - 0.28 * k01(T, e.jaillit + 0.5, e.jaillit + 1.2), 0.05, 0.08 * k] }), mel(0.55, 0.18, k)), ps = saisir(p, ry, EJ, ps0, { g: [BONHOMME[0] - 0.42, 1.55, BONHOMME[2] + 0.42], d: [BONHOMME[0] + 0.62, 1.35, BONHOMME[2] + 0.42] }, k);
       return [...passants(T, [2]), jade(p, ry, ps, F("grand", "haut", "pince", [mel(-0.4, 0.4, k01(T, e.jaillit + 0.5, e.jaillit + 1.3)), 0.2]), T, { non: true, etat: { saisit: ["bonhomme", "~neige"] } })];
     }
     case "bouton": case "tranquille": {
@@ -136,11 +135,11 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       return [...passants(T, pl === "bouton" ? [2] : []), jade(p, ry, ps, F("grand", h > 0.3 ? "haut" : "inquiet", h > 0.3 ? "o" : "pince", [0.3, 0.1]), T, { ouv: h > 0.3 ? 1 : 0, non: true, etat: { saisit: ["bonhomme", "~neige"] } })];
     }
     case "tilleuls": {
-      const j = trajet([[-9.8, -5.3], [-5.0, -5.5]], c - 1.4, 1.75), m = suit(j, T, EJ, () => TROTTOIR, { regard: [0, 5.4, -10] }), k = k01(T, e.enseigne - 0.2, e.enseigne + 0.25);
+      const m = suit(JADE_TIL(d), T, EJ, () => TROTTOIR, { regard: [0, 5.4, -10] }), k = k01(T, e.enseigne - 0.2, e.enseigne + 0.25);
       return [jade(m.p, m.ry, { ...m.pose, tete: [m.pose.tete?.[0] ?? 0, mel(0, m.pose.tete?.[1] ?? 0, k), 0] }, F("grand", "haut", k > 0.5 ? "o" : "ferme", [0.2, -0.3 * k]), T, { ouv: k > 0.5 ? 1 : 0 })];
     }
     case "accueil": {
-      const p: V3 = [0.75, 0, -1.95], ry = -0.22, n = Math.sin(PI * borne((T - e.bonsoir - 0.5) / 0.6)), ps = saisir(p, ry, ED, deb(p, ry, ED, T, 1, { torse: 0.2 + 0.05 * n, tete: [-0.12, 0.12 + 0.14 * n, 0.1] }), { g: [1.25, 1.62, -1.12], d: [0.15, 1.62, -1.12] });
+      const p: V3 = [0.75, 0, -1.95], ry = -0.22, n = Math.sin(PI * borne((T - e.bonsoir - 0.5) / 0.6)), ps = saisir(p, ry, ED, deb(p, ry, ED, T, 1, { torse: 0.2 + 0.05 * n, tete: [-0.12, 0.12 + 0.14 * n, 0.1] }), { g: [1.25, 1.72, -1.2], d: [0.15, 1.72, -1.2] });
       return [resident(0, [-3.35, 0, -3.35], 0.5, T), dame(p, ry, ps, F("normal", "doux", "sourire", [-0.25, 0.4]), T, { ouv: dit(d, T, 3, 7, 9) })];
     }
     case "couloir": {
@@ -183,16 +182,16 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       return [A, marcel(INF_M, -RY_I, pose(INF_M, -RY_I, EM, tour === 1 ? main : 0, -1, A_ASSISE), F(a % 2 ? "normal" : "joie", "doux", "sourire", [-0.1, 0.2]), T, { posture: "assis", age: a, non: true, etat: { apparait: true } as ActeurM["etat"] })];
     }
     case "chaton": {
-      const p: V3 = [1.12, 0, -0.95], b: Pose = { ...assisSur(T, 0.52, EM, 1), torse: 0.06, tete: [0.05, 0.22, 0] }, ps = saisir(p, -1.12, EM, b, { g: [0.44, YP + 0.1, -1.0], d: [0.42, YP + 0.1, -0.44] });
+      const p: V3 = [1.12, 0, -0.95], b: Pose = { ...assisSur(T, 0.52, EM, 1), torse: 0.06, tete: [0.05, 0.22, 0] }, ps = saisir(p, -1.12, EM, b, { g: [0.62, YP + 0.08, -0.36], d: [0.62, YP + 0.08, -1.26] });
       return [albert(ALBERT, RY_A, albertAssis(T, { torse: 0.16, tete: [0.05, 0.2, 0] }), F("normal", "doux", "sourire"), T, { posture: "assis" }), marcel(p, -1.12, ps, F("normal", "doux", "sourire", [0, 0.3]), T, { posture: "assis" })];
     }
     case "patate": return [albert(ALBERT, RY_A, albertAssis(T, { torse: 0.12, tete: [0.05, 0.1, 0] }), F("normal", "doux", "sourire"), T, { posture: "assis" })];
     case "vu": {
-      // Marcel noue la même cravate au miroir, puis part
-      const p0: V3 = [0.05, 0, 1.75], j = trajet([[0.05, 1.75], [0.5, 2.6], [0.5, 5.6]], e.partir, 2.3, { ry0: PI }), k = k01(T, c + 0.75, c + 0.95), s = Math.sin(T * 8.5) * (1 - k);
-      if (T < e.partir) { const K = loc(p0, PI, [0, 1.92, 0.42]), ps = saisir(p0, PI, EM, deb(p0, PI, EM, T, 0, { torse: 0.02, tete: [mel(0.03 * s, 0.42, k01(T, c + 1.0, c + 1.3)), mel(0.08, 0.1, k), 0] }), { g: loc(K, PI, [0.1, mel(-0.1, -0.42, k) - 0.03 * s, 0.1]), d: loc(K, PI, [-0.1, 0.02 + 0.03 * s, 0.1]) }); return [marcel(p0, PI, ps, F("normal", "doux", "sourire", [mel(0, 0.5, k01(T, c + 1.0, c + 1.3)), 0.2]), T, { non: true })]; }
-      const m = suit(j, T, EM), w = fen(T, e.partir + 0.35, e.partir + 0.6, e.partir + 1.2, e.partir + 1.5);
-      return [marcel(m.p, m.ry, { ...m.pose, bd: mixM(m.pose.bd, [-2.7, 0.3 + 0.25 * Math.sin(T * 12), -0.2], w), tete: [0.5 * w, 0, 0] }, F("normal", "doux", "sourire"), T)];
+      // Marcel noue la même cravate au miroir, se retourne, et part
+      const p0: V3 = [0.05, 0, 1.95], k = k01(T, c + 0.75, c + 0.95), s = Math.sin(T * 8.5) * (1 - k), to = k01(T, e.partir - 0.5, e.partir), ry = mel(PI, 0.44, to);
+      if (T < e.partir) { const K = loc(p0, PI, [0, 1.92, 0.42]), g = k01(T, c + 1.0, c + 1.3) * (1 - to), ps = saisir(p0, ry, EM, deb(p0, ry, EM, T, 0, { torse: 0.02, tete: [mel(0.03 * s, 0.42, g), mel(0.08, 0.1, k), 0] }), { g: loc(K, PI, [0.1, mel(-0.1, -0.42, k) - 0.03 * s, 0.1]), d: loc(K, PI, [-0.1, 0.02 + 0.03 * s, 0.1]) }, 1 - k01(T, e.partir - 0.6, e.partir - 0.35)); return [marcel(p0, ry, ps, F("normal", "doux", "sourire", [0.5 * g, 0.2]), T, { non: true, etat: { glisse: to > 0.001 } })]; }
+      const m = suit(MARCEL_PART(d), T, EM), w = fen(T, e.partir + 0.1, e.partir + 0.35, e.partir + 0.75, e.partir + 1.0);
+      return [marcel(m.p, m.ry, { ...m.pose, bg: mixM(m.pose.bg, [-2.2, 0.2 + 0.2 * Math.sin(T * 12), -0.7], w), tete: [0.75 * w, 0, 0] }, F("normal", "doux", "sourire"), T)];
     }
     case "revenu": case "tiroir": return [];
     case "chaise": {
@@ -212,7 +211,7 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
         jade(JADE_A, 0, jadeAssise(T, { torse: mel(0.12, 0.22, k), tete: [0.12 * Math.sin((T - e.tombe) * 9) * k, mel(0.26, 0.02, k), 0.05], g: jo, d: jp, k }), F(k > 0.4 ? "grand" : "bas", k > 0.4 ? "triste" : "inquiet", k > 0.4 ? "force" : "pince", [0, 0.4 * (1 - k)]), T, { posture: "assis", cravate: true, non: true, etat: { touche: ["jade"] } })];
     }
     case "laisse": {
-      const q = coupDame(d, T), pr = k01(T, e.gagne, e.gagne + 0.3), le = k01(T, e.bras, e.bras + 0.28), sec = le * 0.12 * Math.sin((T - e.bras) * 15) * (1 - k01(T, e.bras + 0.9, e.bras + 1.4)); void q;
+      const pr = k01(T, e.gagne, e.gagne + 0.3), le = k01(T, e.bras, e.bras + 0.28), sec = le * 0.12 * Math.sin((T - e.bras) * 15) * (1 - k01(T, e.bras + 0.9, e.bras + 1.4));
       const prend: V3 = [cas(4, 3)[0] - 0.08, YP + 0.5, cas(4, 3)[2]], base = albertAssis(T, { torse: mel(0.16, 0.24, pr), tete: [mel(0.05, 0.0, pr), mel(0.3, 0.34, pr), 0], d: prend, k: pr });
       const leve: Pose = { ...base, torse: -0.08, tete: [0.02, -0.12, 0.04 * Math.sin(T * 12)], bg: [-2.75 + sec, 0.32, -0.3], bd: [-2.75 - sec, 0.32, -0.3] };
       return [albert(ALBERT, RY_A, mixP(base, leve, le), F(le > 0.3 ? "joie" : pr > 0.3 ? "grand" : "bas", le > 0.3 ? "haut" : "doux", le > 0.3 ? "rire" : pr > 0.3 ? "o" : "ferme", [0.1, 0.3 * (1 - pr)]), T, { posture: "assis", ouv: le > 0.3 ? 2 : pr > 0.3 ? 1 : 0, non: true }),
@@ -223,18 +222,16 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       jade(JADE_A, 0, jadeAssise(T, { torse: 0.06, tete: [-0.42, 0.05, 0.08] }), F("joie", "doux", "sourire", [-0.3, 0]), T, { posture: "assis", cravate: true })];
   }
 }
-import { t } from "../atelier/temps";
 const t5 = (d: Donnees) => t(d, 5, 4), t9 = (d: Donnees) => t(d, 9, 14);
 /** Jade apporte une chaise, la pose, s'assoit. */
 export const CH_J0: V3 = [-0.2, 0, -2.42];
 function jadeChaise(d: Donnees, T: number, k: number): ActeurM {
-  const e = E(d), a = assisSur(T, J_ASSISE, EJ, 0.2), ass = jadeAssise(T, { tete: [0, 0.1, 0] });
+  const e = E(d), ass = jadeAssise(T, { tete: [0, 0.1, 0] });
   if (T < e.poseCh) {
     // debout devant la chaise, elle la tire sous elle, une main sur le dossier
     const p: V3 = JADE_A, w = k01(T, e.chaise, e.chaise + 0.3), ps = deb(p, 0, EJ, T, 0, { torse: 0.04 + 0.1 * w, tete: [mel(0.1, -0.45, w), 0.2, 0], bd: mixM([-0.1, 0.06, -0.2], [0.55, 0.2, -0.2], w), bg: mixM([-0.1, 0.06, -0.2], [0.5, 0.2, -0.2], w) });
     return jade(p, 0, ps, F("grand", "inquiet", "pince", [0, 0.3]), T, { etat: { saisit: ["chaise", "dossier"] } });
   }
   const dbt = deb(JADE_A, 0, EJ, T, 0, { torse: 0.14, tete: [-0.45, 0.2, 0], bd: [0.55, 0.2, -0.2], bg: [0.5, 0.2, -0.2] });
-  void a; return jade(JADE_A, 0, mixP(dbt, ass, k), F("grand", "inquiet", "doux", [0, 0.1]), T, { posture: k > 0.9 ? "assis" : undefined, etat: { glisse: true, saisit: ["chaise", "dossier"] } });
+  return jade(JADE_A, 0, mixP(dbt, ass, k), F("grand", "inquiet", "doux", [0, 0.1]), T, { posture: k > 0.9 ? "assis" : undefined, etat: { glisse: true, saisit: ["chaise", "dossier"] } });
 }
-export { alea, lisse, mainDe, pt, regarde, coupPion };

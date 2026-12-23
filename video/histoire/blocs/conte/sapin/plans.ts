@@ -22,7 +22,7 @@ export function teteA(c: { data: unknown; T: number }, id: string): V3 { const a
 
 const MAMIE_9: V3 = [-0.64, 1.98, 3.75];
 /** La famille de face, en rang, couverte de boules (l'objectif est à la place de Kenza). */
-const RANG = (k: number): EtatA => v(m3([0, 3.0, 0.02], [0, 2.95, 0.2], k), [0, 2.2, 4.4], 65, 0.5, 0.42, { flou: 0.15 });
+const RANG = (k: number): EtatA => v(m3([0, 3.0, 0.02], [0, 2.95, 0.2], k), [0, 2.2, 4.4], 71, 0.5, 0.42, { flou: 0.15 });
 
 export const PLANS_SAPIN: PlanGen[] = [
   // 1. LE SAPIN, C'EST MOI

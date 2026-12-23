@@ -20,8 +20,11 @@ export const DECOUPE = [
   ["s10p1", 9, 0], ["s10p2", 9, 3],
   ["s11p1", 10, 0],
 ] as const;
-export const H = horloge(DECOUPE);
 export type Plan = (typeof DECOUPE)[number][0];
+const H0 = horloge(DECOUPE), coupesX = new WeakMap<Donnees, number[]>();
+/** Même comparaison que le moteur, à la virgule flottante près : sans elle, une coupe qui tombe pile sur une image montre un acteur du plan suivant. */
+const exactes = (d: Donnees): number[] => coupesX.get(d) ?? (coupesX.set(d, DECOUPE.map(([, s, k]) => (s + k === 0 ? 0 : d.mots.filter((m) => m.scene === s)[k].debut - 0.06))), coupesX.get(d)!);
+export const H = { ...H0, seg: (d: Donnees, T: number): Plan => { const c = exactes(d); let i = 0; for (let j = 0; j < c.length; j++) if (T >= c[j]) i = j; return DECOUPE[i][0]; } };
 export type Lieu = "retours" | "parking" | "rayon" | "noir" | "chambre" | "dehors" | "matin" | "rayonMatin" | "sortie";
 export function lieuDe(d: Donnees, T: number): Lieu {
   const p = H.seg(d, T), e = E(d);
@@ -48,10 +51,10 @@ function calcul(d: Donnees) {
     c, fc,
     /** bips du scanner */ bip1: -0.04, bip2: 0.86, bip3: t(d, 0, 8) - 0.05,
     bulle: c("s2p1") + 0.3, plaque: t(d, 1, 7) - 0.04, penche: t(d, 1, 9) - 0.12,
-    vide: c("s3p2") + 0.18, chaussette: t(d, 2, 9) - 0.02, clic1: t(d, 2, 13) - 0.02, clic2: t(d, 2, 14) + 0.12, clic3: t(d, 2, 16) - 0.02, debout: t(d, 2, 17), fier: t(d, 2, 20),
+    vide: c("s3p2") + 0.18, chaussette: t(d, 2, 9) - 0.02, clic1: t(d, 2, 13) - 0.02, clic2: t(d, 2, 14) - 0.1, clic3: t(d, 2, 16) + 0.04, debout: t(d, 2, 17), fier: t(d, 2, 20),
     grogne: t(d, 3, 4) - 0.1, croque: c("s4p2") + 0.16,
     deroule: c("s5p1") + 0.1, tampon: t(d, 4, 8) + 0.02, ha: t(d, 4, 9) - 0.04, bouton: t(d, 4, 12) + 0.1, rideau: c("s5p4") + 0.02,
-    ting: f(d, 5, 1) + 0.02, tourne: t(d, 5, 14),
+    ting: c("s6p2") - 0.4, tourne: t(d, 5, 14),
     eti1: t(d, 6, 10) - 0.02, eti2: t(d, 6, 12) - 0.04, sang: t(d, 6, 15), toc: t(d, 6, 22), crie: t(d, 6, 25),
     /** coupe dans la chambre noire */ nuit, yeux: c("s8p1") + 0.02, reveil: t(d, 7, 1) - 0.08,
     lampe: c("s8p2") + 0.16, montre: t(d, 7, 7) - 0.15, cri: t(d, 7, 9), dehors: t(d, 7, 9) + 0.98,
@@ -81,7 +84,7 @@ export const TAPIS = { x: 5.0, y: 0.8, z0: -3.2, z1: 4.4 };
 export const PT0 = -4.3, PT1 = 2.3;
 export const M6: V3 = [0.62, 0, -1.75];
 export const P6: V3 = [-0.78, 0, -2.2];
-export const SOCLE: V3 = [1.3, 0.5, 1.0];
+export const SOCLE: V3 = [1.5, 0.5, 0.95];
 /** caddie à la caisse */
 export const K10: V3 = [0, 0, 2.75];
 export const M10: V3 = [0.98, 0, 1.3];
@@ -94,7 +97,7 @@ export const BOITE: V3 = [1.96, 2.95, 1.3];
 export const T7: V3 = [0, YB, 0.02];
 export const C7: V3 = [0.12, 0, 1.72];
 export const T9: V3 = [-0.42, 0, 1.75];
-export const M9: V3 = [0.66, 0, 1.62];
+export const M9: V3 = [0.9, 0, 1.6];
 export const K9: V3 = [1.75, 0, 3.3];
 // ------------------------------------------------------------------ Chambre : tête du lit vers −z
 export const LIT_H = 0.72;

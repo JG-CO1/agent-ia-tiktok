@@ -33,11 +33,11 @@ const registre = (T: number): ActeurM[] => { const e = 0.05 * Math.sin(T * 7), a
 
 // ------------------------------------------------------------------ La mansarde
 const ETU = MARIE.etudiante, SM = MANS.siege;
-export const TASSE_REPOS: V3 = [1.34, 1.36, -1.26], PAIN_REPOS: V3 = [0.62, 1.42, -1.3];
+export const TASSE_REPOS: V3 = [1.34, 1.36, -1.26], PAIN_REPOS: V3 = [0.6, 1.33, -1.26];
 const sousou = (T: number, k: ReturnType<typeof K>): ActeurM => { const w = 0.035 * Math.sin(T * 17) * fen(T, k.piece + 0.25, k.piece + 0.4, k.piece + 1, k.piece + 1.2), y = 1.86 + Math.abs(w), a = k01(T, k.piece + 0.3, k.piece + 0.6); return assis(T, "marie", ETU, F(oeil(T, 2, a > 0.5 ? "bas" : "normal"), "inquiet", a > 0.5 ? "pince" : "ferme", [0, 0.5]), SM, 0, 0.46, { ech: EM, femme: true, mg: [1.52, y, -1.42], md: [0.62, 1.3, -1.3], tete: [0.3, 0.22, 0.03 * Math.sin(T)], plus: (L) => { const M = tr(null, [1.5, y - 0.04, -1.36], [0, 0.1, 0.09 * Math.sin(T * 17) * a]); for (const [yy, l] of [[0, 0.2], [-0.12, 0.32], [-0.25, 0.27]]) bx(L, [0, yy, 0], [l, 0.14, 0.2], "#7A4A2E", "cuir", undefined, M, undefined, false); bx(L, [0, -0.33, 0], [0.24, 0.04, 0.17], "#C49A48", "metal", undefined, M, undefined, false); } }); };
 const tartines = (T: number, k: ReturnType<typeof K>): ActeurM => {
   const m = fen(T, k.mord - 0.42, k.mord - 0.08, k.mord + 0.34, k.mord + 0.7), b = fen(T, k.boit - 0.45, k.boit - 0.1, k.boit + 0.75, k.boit + 1.1), mache = T > k.mord + 0.3 && T < k.boit - 0.3;
-  return assis(T, "marie", ETU, F(b > 0.7 ? "ferme" : m > 0.6 ? "joie" : oeil(T, 2, "normal"), "doux", b > 0.6 ? "o" : m > 0.6 ? "rire" : mache ? (Math.sin(T * 14) > 0 ? "pince" : "doux") : "sourire", [0.1, 0.1]), SM, 0, 0.46, { ech: EM, femme: true, md: m3(PAIN_REPOS, [0.66, 1.66, -1.42], m), mg: m3(TASSE_REPOS, [1.09, 1.68, -1.42], b), tete: [0.05 * Math.sin(T), 0.05 + 0.12 * m - 0.1 * b, 0] });
+  return assis(T, "marie", ETU, F(b > 0.7 ? "ferme" : m > 0.6 ? "joie" : oeil(T, 2, "normal"), "doux", b > 0.6 ? "o" : m > 0.6 ? "rire" : mache ? (Math.sin(T * 14) > 0 ? "pince" : "doux") : "sourire", [0.1, 0.1]), SM, 0, 0.46, { ech: EM, femme: true, md: m3(PAIN_REPOS, [0.7, 1.47, -1.36], m), mg: m3(TASSE_REPOS, [1.09, 1.68, -1.42], b), tete: [0.05 * Math.sin(T), 0.05 + 0.12 * m - 0.1 * b, 0] });
 };
 /** Malade : assise au bord du lit, sous un châle et une couverture, elle frissonne. */
 const malade = (T: number, k: ReturnType<typeof K>): ActeurM => {
@@ -54,9 +54,9 @@ const bosse = (d: Donnees, T: number, s: Seg, k: ReturnType<typeof K>): ActeurM 
 };
 
 // ------------------------------------------------------------------ Les diplômes
-export const DIP_L = 1.02;
-const diplomee = (T: number, k: ReturnType<typeof K>): ActeurM => { const o = k01(T, k.deroule - 0.1, k.deroule + 0.35), e = mel(0.2, 0.52, o), y = 2.62; return tient(T, "marie", ETU, F(o > 0.7 ? oeil(T, 3, T > k.chapeaux ? "joie" : "normal") : oeil(T, 3, "normal"), "haut", o > 0.7 ? "rire" : "sourire"), [0, 1.1, -12.74], 0, { ech: EM, femme: true, mg: [e, y, -12.12], md: [-e, y, -12.12], tete: [0.04 * Math.sin(T * 1.2), 0.04, 0.03 * Math.sin(T * 2)] }); };
-const promo = (T: number, k: ReturnType<typeof K>): ActeurM[] => foule(T, [{ p: [-2.5, 0.66, -11.36], ry: 0.7, g: 31, clap: T > k.deroule + 0.2 }, { p: [2.55, 0.66, -11.36], ry: -0.7, g: 34, clap: T > k.deroule + 0.3 }, { p: [-4.3, 0.44, -10.8], ry: 0.95, g: 36, clap: T > k.deroule + 0.25, ch: true }, { p: [4.4, 0.44, -10.8], ry: -0.95, g: 39, clap: T > k.deroule + 0.4 }, { p: [-6, 0.22, -10.26], ry: 1.15, g: 41, clap: true }, { p: [6.1, 0.22, -10.26], ry: -1.15, g: 44, clap: true, ch: true }]);
+export const DIP_L = 1.26;
+const diplomee = (T: number, k: ReturnType<typeof K>): ActeurM => { const o = k01(T, k.deroule - 0.1, k.deroule + 0.35), e = mel(0.2, DIP_L / 2 + 0.01, o), y = 2.6; return tient(T, "marie", ETU, F(o > 0.7 ? oeil(T, 3, T > k.chapeaux ? "joie" : "normal") : oeil(T, 3, "normal"), "haut", o > 0.7 ? "rire" : "sourire"), [0, 1.1, -12.74], 0, { ech: EM, femme: true, mg: [e, y, -12.12], md: [-e, y, -12.12], tete: [0.04 * Math.sin(T * 1.2), 0.04, 0.03 * Math.sin(T * 2)] }); };
+const promo = (T: number, k: ReturnType<typeof K>): ActeurM[] => foule(T, [{ p: [-2.4, 0.66, -11.36], ry: 0.7, g: 31, clap: T > k.deroule + 0.2 }, { p: [2.0, 0.66, -11.36], ry: -0.7, g: 34, clap: T > k.deroule + 0.3 }, { p: [-4.3, 0.44, -10.8], ry: 0.95, g: 36, clap: T > k.deroule + 0.25, ch: true }, { p: [4.4, 0.44, -10.8], ry: -0.95, g: 39, clap: T > k.deroule + 0.4 }, { p: [-6, 0.22, -10.26], ry: 1.15, g: 41, clap: true }, { p: [6.1, 0.22, -10.26], ry: -1.15, g: 44, clap: true, ch: true }]);
 const tranquille = (T: number, k: ReturnType<typeof K>): ActeurM => { const q = fen(T, k.clin - 0.2, k.clin, k.clin + 0.45, k.clin + 0.7); return tient(T, "marie", ETU, F(T > k.clin && T < k.clin + 0.3 ? "joie" : "normal", q > 0.5 ? "haut" : "doux", "sourire", [0.1, 0]), [2.45, 0, 2.62], -1.42, { ech: EM, femme: true, bg: G.croise(), bd: G.croise(), torse: -0.03, tete: [-0.22 + 0.06 * q, 0.02, 0.09 * q] }); };
 
 // ------------------------------------------------------------------ Pierre

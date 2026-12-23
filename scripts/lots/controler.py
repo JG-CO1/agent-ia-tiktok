@@ -35,7 +35,7 @@ for t in (3, min_["duree"] / 2, min_["duree"] - 9):
     z = y[k:k + len(x)]
     R["synchro"].append({"t": round(t, 1), "decalage_ms": round((k - m) / 16, 1), "corr": round(float(c[k] / (np.linalg.norm(x) * np.linalg.norm(z) + 1e-9)), 2)})
 
-plans = [(g[0], float(g[1]), float(g[2])) for g in re.findall(r"^(s\d+p\d+)\s+([\d.]+) s\s+([\d.]+) s", run("npx", "tsx", "scripts/histoire.ts", "plans", id_).stdout, re.M)]
+plans = [(g[0], float(g[1]), float(g[2])) for g in re.findall(r"^(\S+)\s+([\d.]+) s\s+([\d.]+) s", run("npx", "tsx", "scripts/histoire.ts", "plans", id_).stdout, re.M)]
 coupes = [float(x) for x in re.findall(r"lavfi\.scd\.time: ([\d.]+)", e)]
 R["plans"] = len(plans)
 R["coupes_vues"] = f"{sum(any(abs(c - q[1]) < 0.1 for c in coupes) for q in plans[1:])}/{len(plans) - 1}"
