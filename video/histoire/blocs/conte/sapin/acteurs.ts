@@ -4,7 +4,7 @@ import { assisSur, flechit, jambeVers, mixP, plante, regarde, respire, saisir, s
 import { F, acteur, paume, type ActeurM, type Coupe, type Face, type Style } from "../atelier/persos";
 import { ASSISE } from "../atelier/decors";
 import { bx, cy, sp, tube, type ListeO } from "../atelier/dessin";
-import { CHAT4, E, ECH_K, ENFOUI, FACE_K, FAM8, FAUTEUIL, H, H_GUERIDON, K, K11, KENZA2, MAMIE1, MAMIE2, MAMIE3, PAPA1, PAPA2, PAPA6, RY11, SAPINS, TATA2, TONTON1, TONTON2, TONTON6, TONTON7, TONTON7B, V11, YANIS1, YANIS2, YANIS5, YANIS6, cap, dit, type Donnees, type Plan } from "./histoire";
+import { CHAT4, E, ECH_K, ENFOUI, FACE_K, FAM8, FAM9, FAUTEUIL, H, H_GUERIDON, K, K11, KENZA2, MAMIE1, MAMIE2, MAMIE3, PAPA1, PAPA2, PAPA6, RY11, SAPINS, TATA2, TONTON1, TONTON2, TONTON6, TONTON7, TONTON7B, V11, YANIS1, YANIS2, YANIS5, YANIS6, cap, dit, type Donnees, type Plan } from "./histoire";
 import { KENZA, KENZA_CIVIL, MAMIE, PAPA, TATA, TONTON, VOISIN, YANIS, arbre } from "./styles";
 import { ROUGE, arrosoir, boule, boules, chapeau, chat, etoileTete, herisse, queueDevant, sapin, scie, ticket, tinsel, type Lum, type SqP, type VieChat } from "./objets";
 
@@ -268,11 +268,13 @@ function s8(c: Ctx): ActeurM[] {
 /** La famille devant le sapin : émerveillée, inquiète, bombardée, puis décorée. */
 function famille(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, h = (f: number, g = 0) => Math.sin(T * f + g), apres = T >= e.finBoum, pm = dit(d, T, 8, 0, 6);
+  if (p === "s8p5" && T >= e.buche && !apres) return []; // plan de la bûche : ils se rangent hors champ
   return FAM.map((id, i) => {
-    const q = FAM8[id], ry = cap(q, K), b = respire(debout(T, i), T, i), al = p === "s8p4" ? k01(T, e.c("s8p4") + 0.1 + 0.12 * i, e.c("s8p4") + 0.35 + 0.12 * i) : p === "s8p5" ? 1 : 0, vu = p === "s8p5" && T > e.coupeFamille - 0.3 ? k01(T, e.coupeFamille - 0.05, e.coupeFamille + 0.14) : 0;
+    const q = (apres && p !== "s9p2" ? FAM9 : FAM8)[id], ry = cap(q, K), b = respire(debout(T, i), T, i), al = p === "s8p4" ? k01(T, e.c("s8p4") + 0.1 + 0.12 * i, e.c("s8p4") + 0.35 + 0.12 * i) : p === "s8p5" ? 1 : 0, vu = p === "s8p5" && T > e.coupeFamille - 0.3 ? k01(T, e.coupeFamille - 0.05, e.coupeFamille + 0.14) : 0;
     const beau: Pose = { ...b, tete: regarde(q, ry, ECH[id], [0, 3.1, -0.4], 1), ...[{ bg: [-1.15, -0.5, -1.5] as Mb, bd: [-1.15, -0.5, -1.5] as Mb }, { bg: [-2.5, 0.3, -0.4] as Mb, bd: G.pointe(-0.2) }, { bg: G.croise(), bd: G.croise() }, { bg: G.bouche(), bd: [-1.1, -0.45, -1.6] as Mb }, { bg: G.hanche(), bd: [-2.0 + 0.1 * h(3), 0.2, -0.9] as Mb }][i] };
     const inquiet: Pose = { ...beau, torse: -0.12, bg: [-1.5, 0.12, -1.0 + 0.1 * h(7, i)], bd: [-1.5, 0.12, -1.0 - 0.1 * h(7, i)] }, abri: Pose = { ...inquiet, torse: -0.34, bg: [-2.25, [0.2, 0.3, 0.1, 0.1, 0.35][i], -1.2], bd: [-2.25, [0.35, 0.15, 0.3, 0.2, 0.1][i], -1.2], tete: [0.1 * (i % 2 ? 1 : -1), -0.25, 0.15 * (i % 2 ? 1 : -1)] };
     const mort: Pose = { ...b, bg: [-0.05, [0.1, 0.3, 0.12, 0.15, 0.4][i], -0.2], bd: [-0.05, [0.12, 0.1, 0.3, 0.2, 0.15][i], -0.25], tete: id === "mamie" ? [T > e.ah && p === "s9p2" ? 0.1 : 0, 0.02, 0.02] : [0.1 * (alea(i) - 0.5), 0.03 * h(1.2, i), 0.12 * (alea(i * 3) - 0.5)] };
+    if (apres && p !== "s9p2") { mort.bg = [-0.06, 0.03, -0.12]; mort.bd = [-0.06, 0.03, -0.12]; }
     const pose = apres ? mort : mixP(mixP(beau, inquiet, al), abri, vu);
     const f: Face = apres ? [F("plisse", "plat", "ferme"), F("grand", "haut", "o"), F("grand", "inquiet", "ferme", [0, 0]), F("grand", "haut", "pince"), F("grand", "plat", "ferme", [0, 0.6])][i] : vu > 0.4 ? F(i % 2 ? "grand" : "ferme", "haut", "rire") : al > 0.4 ? F("grand", "inquiet", ["pince", "o", "force", "o", "force"][i] as Face["bouche"]) : F(i % 2 ? "joie" : "grand", i % 2 ? "doux" : "haut", ["sourire", "rire", "sourire", "o", "sourire"][i] as Face["bouche"]);
     return gens(id, q, ry, pos(id, q, ry, pose), f, { ouv: apres && id === "mamie" ? pm : vu > 0.4 ? 2 : 0, plus: apres ? (L, sq, t) => decore(L, sq, id, i, t) : (L, sq) => { if (id === "tonton" && T > e.nez) boule(L, pt(sq.tete, [0, 0.33, 0.57]), 0.17, ROUGE); } }, T);

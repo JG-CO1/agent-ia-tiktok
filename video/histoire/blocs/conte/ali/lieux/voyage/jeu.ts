@@ -34,7 +34,7 @@ const main9 = (T: number, d: Donnees): V3 => { const t = 0.02 * Math.sin(T * 17)
 // ================================================================= Les coups (deux rings anonymes)
 export function coupsDe(d: Donnees, s: Seg): Coup[] {
   const k = K(d);
-  if (s === "VOY-05") { const a = deb(d, s); return [{ t: a + 0.42, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 0.6 }, { t: k.personne - 0.05, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 0.8 }, { t: k.personne + 0.24, de: "ali", vers: "autre", cote: "d", genre: "direct", force: 1 }]; }
+  if (s === "VOY-05") { const a = deb(d, s); return [{ t: a + 0.42, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 0.6 }, { t: k.personne - 0.05, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 0.8 }, { t: k.personne + 0.32, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 1 }]; } // du poing le plus loin de la caméra : son visage reste dégagé
   if (s === "VOY-21") return [{ t: deb(d, s) + 0.24, de: "ali", vers: "autre2", cote: "d", genre: "direct", force: 1 }];
   return [];
 }
@@ -81,7 +81,7 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     }
     case "VOY-05": {
       const C = coupsDe(d, seg), ec = ecartCombat(T, C), av = 0.95 * (T - a) * 0.6, w = PI + 0.5, { p1, ry1, p2, ry2 } = duel([-1.0 + 0.48 * av, S, -1.3 + 0.88 * av], w, ec * E1);
-      return [ganter(boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.rome, haut: "#F2EDE0" }, face: F("normal", "colere", "sourire"), jeu: "danse", garde: 0.45 }, C)), ganter(boxeur(T, { id: "autre", p: p2, ry: ry2, ech: 1, style: LUI.autre, face: F("grand", "inquiet", "force"), jeu: "danse", garde: 0.35 }, C))];
+      return [ganter(boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.rome, haut: "#F2EDE0" }, face: F("normal", "colere", "sourire"), jeu: "danse", garde: 0 }, C)), ganter(boxeur(T, { id: "autre", p: p2, ry: ry2, ech: 1, style: LUI.autre, face: F("grand", "inquiet", "force"), jeu: "danse", garde: 0.1 }, C))];
     }
     case "VOY-06": {
       const p = P.helice, ry = 0.25, b = k01(T, k.bleue - 0.35, k.bleue), jure = k01(T, k.jure - 0.35, k.jure - 0.05), tr0 = b * 0.03, C = (v: V3) => loc(p, ry, v, E1), sa = tr0 * Math.sin(T * 43);
@@ -109,7 +109,7 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     }
     case "VOY-11": case "VOY-12": {
       const v: V3 = [2.75, 0, -0.55], j = trajet([[-3.75, -3.3], [-3.2, -1.4], [-0.35, 0.35]], a + 0.05, 2.15, { ry0: 0.1, ryFin: PI / 2 }), chez = seg === "VOY-12";
-      const vend = tient("vendeur", v, -PI / 2 + 0.25, 1.04, QUI.vendeur, chez ? HEUREUX : F("normal", "haut", "sourire"), T, { g: 4, regard: chez ? [-0.3, 2.2, 0.3] : [-2, 2.2, -0.6], bg: [-0.7, 0.1, -0.9], bd: [-0.7, 0.1, -0.9] });
+      const vend = tient("vendeur", v, chez ? -PI / 2 + 0.25 : -0.95, 1.04, QUI.vendeur, chez ? HEUREUX : F("normal", "haut", "sourire"), T, { g: 4, regard: chez ? [-0.3, 2.2, 0.3] : [-0.6, 2.2, 2.2], bg: [-0.7, 0.1, -0.9], bd: [-0.7, 0.1, -0.9] });
       if (!chez) return [marche("ali", j, T, E1, QUI.maison, T > k.surplus ? F("grand", "haut", "sourire") : F("normal", "haut", "pince"), { haut: { bg: mixM([-0.1, 0.1, -0.3], [-1.75, -0.05, -0.15], k01(T, k.armee - 0.1, k.armee + 0.2)) }, regard: T > k.surplus - 0.7 ? [2.6, 2.5, 2.6] : undefined }), vend];
       const pose = T > k.parachute - 0.42 ? 1 : 0, kk = k01(T, k.parachute - 0.42, k.parachute - 0.2);
       return [ali(P.surplus, PI / 2, QUI.maison, kk > 0.5 ? F("joie", "haut", "rire") : F("grand", "haut", "o"), T, { torse: 0.02 + 0.1 * kk, regard: kk > 0.5 ? [3.6, 2.2, 1.2] : [1.2, 1.6, 0.4], mains: pose ? { g: [0.72, 1.74, -0.2], d: [0.72, 1.74, 0.72] } : { g: [0.45, 1.5, -0.35], d: [0.45, 1.5, 0.95] } }), vend];
@@ -185,7 +185,7 @@ export const decroche = (d: Donnees, i: number): number => { const k = K(d); ret
 /** Quand chaque lettre du nouveau nom s'allume. */
 export const allume = (d: Donnees, i: number): number => { const k = K(d); return i < 8 ? k.muhammad - 0.02 + i * 0.065 : k.ali + (i - 8) * 0.1; };
 function nom(d: Donnees, T: number, seg: Seg, a: number, k: ReturnType<typeof K>): ActeurM[] {
-  if (seg === "VOY-32") return [ali(P.nom, -1.75, QUI.sobre, DOUX, T, { tete: [-0.12, -0.42, 0], bg: [-0.1, 0.08, -0.15], bd: [-0.1, 0.08, -0.15] })];
+  if (seg === "VOY-32") return [ali(P.nom, -1.0, QUI.sobre, DOUX, T, { tete: [-0.15, -0.26, 0], bg: [-0.1, 0.08, -0.15], bd: [-0.1, 0.08, -0.15] })];
   if (seg === "VOY-33") { const c = [-1, 4, 7, 10].map((i) => (i < 0 ? 0 : decroche(d, i))).reduce((m, t) => (T > t ? t : m), a); void c; return [ali(P.nom, -1.45, QUI.sobre, DOUX, T, { tete: [0.1, mel(-0.42, 0.02, k01(T, k.clay, k.termine + 0.3)), 0], bg: [-0.1, 0.08, -0.15], bd: [-0.1, 0.08, -0.15] })]; }
   if (seg === "VOY-34") { const M0 = APRES_NOM[0], pousse = k01(T, k.maintenant + 0.05, k.maintenant + 0.42), z = mel(0.12, -0.42, pousse); const vu = k01(T, k.maintenant + 0.45, k.maintenant + 0.8); return [ali(P.planche, 0.62, QUI.sobre, F("normal", "doux", "sourire"), T, { tete: [mel(0.75, -0.08, vu), -0.04, 0.04 * vu], mains: { g: [M0.x - 0.4, M0.y - 0.42, z + 0.24] }, bd: [-0.12, 0.1, -0.2], torse: 0.03 })]; }
   const p = P.fin; void bond; void alea; return [ali(p, 0.16, QUI.sobre, T > k.ali ? F("normal", "doux", "sourire") : GRAVE, T, { tete: [-0.02, -0.04, 0], bg: [-0.08, 0.07, -0.12], bd: [-0.08, 0.07, -0.12] })];

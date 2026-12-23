@@ -20,6 +20,10 @@ const plusV = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 /** milieu de la tête d'un acteur */
 export function teteA(c: { data: unknown; T: number }, id: string): V3 { const a = acteurs(N(c), c.T).find((x) => x.id === id); return a ? pt(a.sq.tete, [0, 0.4, 0]) : [0, 2.4, 0]; }
 
+const MAMIE_9: V3 = [-0.64, 1.98, 3.75];
+/** La famille de face, en rang, couverte de boules (l'objectif est à la place de Kenza). */
+const RANG = (k: number): EtatA => v(m3([0, 3.0, 0.02], [0, 2.95, 0.2], k), [0, 2.2, 4.4], 65, 0.5, 0.42, { flou: 0.15 });
+
 export const PLANS_SAPIN: PlanGen[] = [
   // 1. LE SAPIN, C'EST MOI
   P("s1p1", "Kenza-sapin clignote, la famille est en extase", 0, 0, (c) => v(m3([0.25, 2.45, 6.35], [0.05, 2.5, 5.7], lisse(c.p)), [0, 2.62, -0.3], 48, 0.5, 0.415, { flou: 0.4, texte: 1 - k01(c.T, 1.32, 1.5) })),
@@ -61,17 +65,21 @@ export const PLANS_SAPIN: PlanGen[] = [
   P("s8p1", "minuit moins une", 7, 0, (c) => v(m3([-3.45, 3.35, -0.75], [-3.75, 3.5, -1.35], lisse(c.p)), HORLOGE, 48, 0.5, 0.42, { flou: 0.6 })),
   P("s8p2", "la famille émerveillée, vue par-dessus son épaule", 7, 3, (c) => v(m3([1.95, 3.35, -2.95], [1.7, 3.25, -2.55], lisse(c.p)), [0.15, 2.0, 2.7], 58, 0.5, 0.42, { flou: 0.45 })),
   P("s8p3", "le nez, la queue du chat", 7, 9, (c) => v(m3([0.3, 2.62, 1.75], [0.1, 2.62, 1.12], lisse(c.p)), [0.03, 2.66, -0.2], 45, 0.5, 0.42, { flou: 0.95 })),
-  P("s8p4", "« Oh non… » : la famille recule", 7, 15, (c) => v(m3([0.55, 2.95, 5.6], [0.45, 2.9, 5.2], lisse(c.p)), [0, 2.75, -0.4], 38, 0.5, 0.4, { flou: 0.6 })),
+  P("s8p4", "« Oh non… » : la famille recule", 7, 15, (c) => v(m3([0.12, 3.05, 3.55], [0.05, 3.0, 3.2], lisse(c.p)), [0, 2.88, -0.4], 47, 0.5, 0.42, { flou: 0.6 })),
   P("s8p5", "l'inspiration, le silence… ATCHOUM !", 7, 19, (c) => {
     const e = E(N(c)), T = c.T;
     if (T < e.boum) { const k = k01(T, e.inspire, e.silence + 0.1); return v(m3([0.1, 2.45, 4.0], [0.02, 2.5, 2.35], k), m3([0, 2.7, -0.4], [0, 2.8, -0.6], k), 46, 0.5, 0.42, { flou: 0.7, vig: mel(0.13, 0.3, k) }); }
     if (T < e.coupeFamille) { const k = k01(T, e.boum, e.coupeFamille), s = secousse(T, 0.07 * Math.exp(-(T - e.boum) / 0.18)); return v(plusV(m3([0.1, 2.35, 5.6], [0.1, 2.35, 6.1], k), s), [0, 2.3, -0.3], 54, 0.5, 0.46, { flou: 0.12, fx: { flash: ["#FFF6D8", 0.85 * (1 - k01(T, e.boum, e.boum + 0.13))] } }); }
     if (T < e.buche) { const k = (T - e.coupeFamille) / (e.buche - e.coupeFamille); return v(m3([1.15, 3.2, -1.75], [1.0, 3.1, -1.55], k), [0.05, 2.0, 2.8], 54, 0.5, 0.42, { flou: 0.3 }); }
     if (T < e.finBoum) return v([2.95, 2.3, 3.0], [BUCHE[0], BUCHE[1] + 0.35, BUCHE[2]], 42, 0.5, 0.42, { flou: 0.7 });
-    return v([0, 2.75, 7.2], [0, 2.4, 0], 56, 0.5, 0.45, { flou: 0.2 });
+    return RANG(k01(T, e.finBoum, e.bon + 0.8));
   }),
   // 9. « BON. »
-  P("s9p1", "mamie, imperturbable", 8, 0, (c) => v(m3([-0.12, 2.0, 0.3], [-0.25, 1.98, 0.55], lisse(c.p)), [-0.57, 1.98, 2.2], 47, 0.5, 0.4, { flou: 0.8 })),
+  P("s9p1", "mamie, imperturbable", 8, 0, (c) => {
+    // d'abord toute la famille en rang, figée sous les boules ; puis un coup de zoom sur mamie
+    const e = E(N(c)), z = t(N(c), 8, 1) - 0.08, a = RANG(k01(c.T, e.finBoum, e.bon + 0.8)), k = k01(c.T, z, z + 0.2), b = v(m3([-0.4, 2.05, 1.5], [-0.48, 2.03, 1.75], k01(c.T, z, H.bornes(N(c), "s9p1")[1])), MAMIE_9, 47, 0.5, 0.41, { flou: 0.8 });
+    return { ...(k < 0.5 ? a : b), cam: melCam(a.cam, b.cam, k) };
+  }),
   P("s9p2", "« on prend un vrai » — « Ah, on PEUT ?! »", 8, 3, (c) => {
     const e = E(N(c)); if (c.T < e.ah) return v(m3([-2.75, 2.95, -2.3], [-2.65, 2.9, -2.0], c.p * 2), [0.35, 2.15, 2.7], 58, 0.5, 0.45, { flou: 0.2 });
     return v(m3([0.35, 2.85, 3.0], [0.2, 2.75, 2.5], k01(c.T, e.ah, H.bornes(N(c), "s9p2")[1])), [0, 2.62, -0.3], 47, 0.5, 0.42, { flou: 0.7 });

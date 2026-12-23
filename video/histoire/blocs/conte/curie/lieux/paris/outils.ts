@@ -23,6 +23,8 @@ export function base(o: V3, X: V3, Y: V3): M4 {
 }
 export type Opt = { femme?: boolean; bord?: string; ech?: number; g?: number; regard?: V3; tete?: [number, number, number]; torse?: number; roulis?: number; y?: number; bg?: Mb; bd?: Mb; mg?: V3; md?: V3; kg?: number; kd?: number; fort?: number; ouv?: number; figurant?: boolean; touche?: string[]; saisit?: string[]; plus?: ActeurM["plus"]; ecart?: number };
 const habille = (o: Opt, style: Style, assise: boolean): ActeurM["plus"] => (o.femme ? (L, sq, T) => { jupeLongue(L, sq, T, style.bas, assise, o.bord); o.plus?.(L, sq, T); } : o.plus);
+/** Jupe longue à passer dans `plus` d'un acteur qui marche. */
+export const jupePlus = (c: string): ActeurM["plus"] => (L, sq, T) => jupeLongue(L, sq, T, c);
 /** Les mains rejoignent leurs cibles (chacune avec sa progression). */
 const mains = (p: V3, ry: number, e: number, q: Pose, o: Opt): Pose => {
   let r = q;

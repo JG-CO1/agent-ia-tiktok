@@ -42,7 +42,7 @@ export function reverbere(L: ListeO, p: V3, on = 1, h = 4.6): V3 {
 // ------------------------------------------------------------------ La cour de la Sorbonne
 /** Table des inscriptions : bureau vert sombre, plateau dans l'axe z ; Marie du côté −x, l'employé du côté +x. */
 export const TABLE_I: V3 = [7.0, 0, 2.0];
-export const LIGNE: V3 = [6.78, 1.268, 2.02];
+export const LIGNE: V3 = [6.74, 1.272, 2.415];
 export const MARCHE = 0.22;
 function cour(L: ListeO): void {
   sol(L, 0, 2, 46, 48, "#CDBF9F", "pave"); for (const x of [-6.4, 6.4]) bx(L, [x * 0.62, 0.006, 1], [0.5, 0.02, 20], "#E8DCC0", "pierre", undefined, null, undefined, false); bx(L, [0, 0.008, 0], [13, 0.02, 0.5], "#E8DCC0", "pierre", undefined, null, undefined, false);
@@ -68,7 +68,7 @@ function cour(L: ListeO): void {
 
 // ------------------------------------------------------------------ La mansarde
 /** Table sous la lucarne, siège de Marie derrière (dos à la fenêtre), bougie, pile de livres, mur aux diplômes (x = +4). */
-export const MANS = { table: [0.9, 0, -0.95] as V3, siege: [0.9, 0, -2.02] as V3, bougie: [0.06, 1.18, -0.72] as V3, pile: [1.72, 1.18, -0.84] as V3, poele: [3.25, 0, -1.35] as V3, lit: [-2.8, 0, -1.35] as V3, mur: 3.84 };
+export const MANS = { table: [0.9, 0, -0.95] as V3, siege: [0.9, 0, -2.02] as V3, bougie: [0.24, 1.18, -1.18] as V3, pile: [1.7, 1.18, -0.92] as V3, poele: [3.25, 0, -1.35] as V3, lit: [-2.8, 0, -1.35] as V3, mur: 3.84 };
 const penteY = (z: number) => 1.3 + ((z + 3.7) * 3.4) / 3.8;
 function mansarde(L: ListeO): void {
   const MUR = "#B8AC94", c = "#A89C86";

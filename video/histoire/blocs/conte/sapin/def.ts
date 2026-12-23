@@ -84,7 +84,7 @@ export const DEF: DefMonde<Donnees> = {
     }
     if (p === "s7p2" && T > e.bondit) eclats(L, T, e.bondit, [0, 0.95, -0.4], { n: 40, v: 3.6, c: ["#3E2818", "#5E3E24", "#4A301C"], k: "beton", e: 0.12, sol: 0.05, g: 11 });
     if (p === "s8p5" && ou === "salonNuit") { if (T < e.buche) boum(L, d, T, cam); else plongeon(L, d, T); }
-    if (p === "s8p5" && T > e.silence - 0.5 && T < e.boum) for (let i = 0; i < 26; i++) { const g = i * 2.7, u = (alea(g) + T * 2.2) % 1, a = alea(g * 3) * 2 * PI, r = 1.6 * (1 - u); bx(L, [Math.cos(a) * r, 2.45 + Math.sin(a) * r * 0.7, 0.1 + 0.9 * (1 - u)], [0.02, 0.02, 0.3 * (1 - u) + 0.04], "#FFFFFF", "lum", [Math.sin(a), Math.cos(a), 0], null, 0.9 * u, false); }
+    if (p === "s8p5" && T > e.silence - 0.5 && T < e.boum) for (let i = 0; i < 26; i++) { const g = i * 2.7, u = (alea(g) + T * 2.2) % 1, a = alea(g * 3) * 2 * PI, r = 1.6 * (1 - u); bx(L, [Math.cos(a) * r, 2.45 + Math.sin(a) * r * 0.7, 0.1 + 0.9 * (1 - u)], [0.007, 0.007, 0.2 * (1 - u) + 0.03], "#FFFFFF", "lum", [Math.sin(a), Math.cos(a), 0], null, 0.7 * u, false); }
     if (ou === "apres") {
       ephemeride(L, d, T);
       // le chat, là-haut, sur le lustre

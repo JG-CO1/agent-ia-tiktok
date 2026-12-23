@@ -90,7 +90,7 @@ function chambre(L: ListeO): void {
 }
 
 // ------------------------------------------------------------------ Le cabinet d'Henri Becquerel
-export const BUR_B: V3 = [0, 0, 0], PLAQUE: V3 = [0.12, 1.2, 0.18];
+export const BUR_B: V3 = [0, 0, 0], PLAQUE: V3 = [0.02, 1.2, -0.16];
 function cabinet(L: ListeO): void {
   const M = "#8A4E44", B = "#6A4028"; sol(L, 0, 0, 11, 9, "#7E5636", "parquet"); mur(L, [-5.4, -3.6], [5.4, -3.6], 4.6, { c: M, soubassement: { h: 1.2, c: B, k: "bois" }, ouv: [{ d: 1.0, l: 2.6, h: 2.8, y: 1.3 }] }); mur(L, [5.3, -3.6], [5.3, 4.6], 4.6, { c: M, soubassement: { h: 1.2, c: B, k: "bois" } }); mur(L, [-5.3, 4.6], [-5.3, -3.6], 4.6, { c: M, soubassement: { h: 1.2, c: B, k: "bois" } });
   fenetre(L, [-3.1, 2.7, -3.6], 0, 2.5, 2.7, { c: "#E8DCC4", dehors: "#C8D6E2", lum: 0.85, rideau: "#A8433A" }); etagere(L, repere([1.0, 0, -3.15]), [2.6, 3.9, 0.6], 4, B, 5); etagere(L, repere([3.8, 0, -3.15]), [2.6, 3.9, 0.6], 11, B, 5); tapis(L, [0, 0, 0.6], [5.6, 4.0], "#7A2E34", "#D8B070");
@@ -100,6 +100,6 @@ function cabinet(L: ListeO): void {
   table(L, repere(BUR_B), [3.4, 1.18, 1.5], "#5E3420", "bois", "bureau"); for (const s of [-1, 1]) { bx(L, [s * 1.2, 0.62, 0], [0.86, 0.94, 1.3], "#6E4028", "bois", undefined, null, undefined, "bureau"); for (let k = 0; k < 3; k++) { bx(L, [s * 1.2, 0.3 + k * 0.29, 0.67], [0.72, 0.24, 0.04], "#7E4C30", "bois", undefined, null, undefined, false); sp(L, [s * 1.2, 0.3 + k * 0.29, 0.71], [0.09, 0.09, 0.09], "#D8B44A", "metal"); } } bx(L, [0, 1.186, 0.1], [1.7, 0.014, 1.1], "#8A3A34", "cuir", undefined, null, undefined, false);
   livres(L, [-1.32, 1.18, -0.3], 6, 1); encrier(L, [1.1, 1.18, -0.35]); lampePetrole(L, [1.42, 1.18, 0.05], 0, 0.7, "#E8B068"); livreOuvert(L, tr(null, [-1.15, 1.19, 0.34], [0, 0.25, 0]), 0.7, "#2E4A6A"); for (let i = 0; i < 3; i++) bx(L, [0.95 + i * 0.05, 1.195 + i * 0.006, 0.45], [0.46, 0.005, 0.6], "#F2E8CE", "papier", [0, 0.2 + i * 0.16, 0], null, undefined, false);
   tube(L, [0.72, 1.23, 0.6], [0.98, 1.23, 0.72], 0.05, "#5A3420", "bois"); for (let i = 0; i < 12; i++) { const a = (i * PI) / 6; bx(L, [0.56 + Math.cos(a) * 0.17, 1.23, 0.52 + Math.sin(a) * 0.17], [0.04, 0.04, 0.1], "#C49A48", "metal", [0, -a, 0], null, undefined, false); } cy(L, [0.56, 1.23, 0.52], [0.32, 0.02, 0.32], "#DCEAF0", "verre", undefined, null, undefined, false);
-  chaise(L, repere([-3.6, 0, 0.7], 0.9), 0.46, B, "bois", "#8A3A34"); chaise(L, repere([0, 0, -1.5]), 0.46, B);
+  chaise(L, repere([-3.6, 0, 0.7], 0.9), 0.46, B, "bois", "#8A3A34"); chaise(L, repere([1.75, 0, -1.7], -0.5), 0.46, B);
 }
 export const decor2 = (ou: string): ListeO | null => { const L = liste(); if (ou === "aimants" || ou === "labo") salle(L, ou); else if (ou === "jardin") jardin(L); else if (ou === "chambre") chambre(L); else if (ou === "cabinet") cabinet(L); else return null; return L; };
