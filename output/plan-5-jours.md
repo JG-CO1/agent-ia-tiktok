@@ -6,8 +6,8 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 |---|---|---|---|
 | 0 | Chantier 3D (physique, décors, matières) | fait | lots 33 et 34 : rapport seulement, rien de refait |
 | 1 | Lot 35 (règle n°20 « ça va », laverie, pigeon) | voix faites, pigeon en rendu, laverie et « ça va » en finition | |
-| 2 | Longue Muhammad Ali (8 min 13) | voix et 48 faits vérifiés, 5 lieux en cours | |
-| 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | voix faites, décors à faire | |
+| 2 | Longue Muhammad Ali (8 min 13) | voix et 48 faits vérifiés, 2 lieux finis sur 5 (Rome/Miami/Atlanta/New York, Kinshasa presque), 3 en cours | |
+| 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | voix faites, décors en cours | |
 | 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, décors à faire | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | voix faites, décors à faire | |
 | 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés et outils de foot 3D faits, décors à faire | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |

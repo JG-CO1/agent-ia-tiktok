@@ -57,7 +57,7 @@ function dinette(L: ListeO, T: number, jour: boolean, s: number): void {
 }
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
-  if (estMini(T)) { suspension(L, LAMPE, PLAFOND, "#D8703A", 1, 0); dinette(L, 40, false, 0); return L; }
+  if (estMini(T)) { dinette(L, 40, false, 0); return L; }
   if (ou === "rue" && T < e.c.s3p1) panneau(L, 20);
   if (s === "s12p1") panneau(L, 21);
   if (s === "s5p2") plageDuParc(L, T);
@@ -184,7 +184,7 @@ function fenteObjectif(L: ListeO, cam: { pos: V3; look: V3; fov: number }, k: nu
 // ------------------------------------------------------------------ Lumière
 const JAUNE = "#FFB850";
 /** Miniature 2 : l'or des fissures éclaire le visage par en bas, un appoint chaud de face, la lampe de la cuisine en contre-jour. */
-const LUM_MINI: Eclairage = { ...ECLAIRAGES.interieurNuit, hemi: ["#B0A2C4", "#6A4C3E", 0.85], envI: 0.3, appoint: ["#FFDCB8", 0.3], lampes: [{ p: [P_MINI[0] - 0.45, 2.0, P_MINI[2] + 1.35], c: JAUNE, i: 1.1, dd: 3.4 }, { p: [1.6, 3.5, 5.4], c: "#FFD6AC", i: 17, dd: 13 }, { p: [LAMPE[0], 3.2, LAMPE[2]], c: "#FFC47A", i: 9, dd: 10 }] };
+const LUM_MINI: Eclairage = { ...ECLAIRAGES.interieurNuit, hemi: ["#B0A2C4", "#6A4C3E", 0.7], envI: 0.3, appoint: ["#FFDCB8", 0.25], lampes: [{ p: [P_MINI[0] - 0.05, 1.75, P_MINI[2] + 1.15], c: JAUNE, i: 0.9, dd: 3.4 }, { p: [1.6, 3.5, 5.4], c: "#FFD6AC", i: 12, dd: 13 }, { p: [LAMPE[0], 3.2, LAMPE[2]], c: "#FFC47A", i: 5, dd: 10 }] };
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (estMini(T)) return LUM_MINI;
   const e = E(d), s = seg(d, T), Lp: Lampe[] = [];

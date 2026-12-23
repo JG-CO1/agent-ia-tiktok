@@ -1,0 +1,30 @@
+{
+ "nom": "Léonard de Vinci",
+ "numero": 9,
+ "lot": 39,
+ "voix": "Voix ElevenLabs « Raphael » (homme), lecture ralentie à 0,95.",
+ "accroche": [
+  "La Joconde, c'est un devoir qu'il a jamais rendu. Et son plus gros défaut, tu l'as peut-être aussi.",
+  "Le gamin de Vinci, le cheval d'argile, la Cène, les machines volantes, le sourire et le lion : la vie de Léonard de Vinci, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes étapes : Vinci → l'atelier de Florence → Milan → la Cène → les carnets → la Joconde → Amboise.",
+ "question": "Et toi, c'est quoi le truc que t'as commencé… et que t'as jamais fini ? Dis-le en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 22/12/2026 (Biography.com) ; chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "un musée, une fondation ou une institution",
+ "hashtags": [
+  "#LeonardDeVinci",
+  "#Art",
+  "#Biographie",
+  "#Histoire",
+  "#LaJoconde"
+ ],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt.",
+  "Les œuvres montrées sont redessinées en blocs (domaine public)."
+ ]
+}

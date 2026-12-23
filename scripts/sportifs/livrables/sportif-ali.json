@@ -1,0 +1,29 @@
+{
+ "nom": "Muhammad Ali",
+ "numero": 5,
+ "lot": 35,
+ "voix": "Voix ElevenLabs « Hugo » (homme), lecture ralentie à 0,95.",
+ "accroche": [
+  "Un gamin de douze ans se fait voler son vélo. Dix ans après, il est champion du monde des poids lourds.",
+  "La peur de l'avion, le parachute, le « non » à l'armée, le piège de Kinshasa et la flamme d'Atlanta : la vie de Muhammad Ali, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes dates : 1942 naissance à Louisville → 1960 or olympique à Rome → 1964 champion du monde → 1967 il refuse l'armée → 1974 Kinshasa → 1978 troisième titre → 1996 la flamme d'Atlanta → 2016.",
+ "question": "Et toi, si demain on te prend un truc, t'en fais quoi ? Dis-le en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 22/12/2026 (Biography.com) ; chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "la famille ou les ayants droit de Muhammad Ali, un comité, une fédération ou une marque",
+ "hashtags": [
+  "#MuhammadAli",
+  "#Boxe",
+  "#Biographie",
+  "#Histoire",
+  "#Motivation"
+ ],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt."
+ ]
+}

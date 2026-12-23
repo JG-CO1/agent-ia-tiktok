@@ -23,6 +23,14 @@ Le récit (`histoires/recits/<id>.json`) et la voix (`histoires/sorties/<id>/min
 - Aucun logo, aucune marque, aucun jeu existant. Textes affichés en français correct, lisibles, peu nombreux.
 - Physique : `npx tsx scripts/controle-physique.ts <id>` doit finir à **0 grave** ; les moyennes : regarde chacune et corrige ce qui se voit.
 
+## Défauts déjà vus sur les lots 35 et Ali (à éviter d'emblée)
+- Une main, une corde, une clé ou une chaîne qui passe DEVANT un visage ou devant un texte important ; un pouce qui traverse une feuille (tenir par le bord).
+- L'objet clé de l'image 0 à moitié caché : il doit se lire en une demi-seconde, sans texte.
+- Début ou fin de plan de dos, bras coupé au bord du cadre, personnage qui n'est pas encore entré quand le plan commence.
+- Yeux fermés (clignement) sur la question finale ou sur une image de miniature.
+- Deux volumes qui s'interpénètrent en dents de scie : une seule coque, ou une bande qui couvre le raccord.
+- Vraie nuit trop noire : garde toujours une lumière sur le visage qui joue.
+
 ## Règles de son
 - `musiqueMarque(c, "melancolique"|"rapide", courbeMarque(fin, creux), { duck: 0.5 })` : un seul appel, creux avant la révélation. Voix toujours au-dessus.
 - Au moins 45 bruitages calés sur les gestes visibles (pas réels = `suit` donne les poses des pieds), 2 à 4 ambiances en boucle, une montée + un silence avant l'effet. Aucun mot dans les bruitages.

@@ -1,0 +1,29 @@
+{
+ "nom": "Zinédine Zidane",
+ "numero": 7,
+ "lot": 37,
+ "voix": "Voix ElevenLabs « Leo » (homme, différente de celle d'Ali), lecture ralentie à 0,95.",
+ "accroche": [
+  "Son jeu de tête et son pied gauche, c'était ses deux points faibles. Ils lui ont fait gagner deux finales.",
+  "Le bas de l'immeuble à Marseille, le seau et l'éponge à Cannes, la tête de 1998 et la volée du gauche : la vie de Zinédine Zidane, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes étapes : Marseille → Cannes → Bordeaux → la Juventus (1996) → champion du monde (1998) → champion d'Europe (2000) → le Real Madrid → entraîneur → les Bleus.",
+ "question": "Et toi, c'est quoi, ton point faible ? Dis-le en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 22/12/2026 (FIFA.com, Real Madrid, Biography.com, Olympics.com) ; chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "Zinédine Zidane, ses clubs, la sélection, une fédération ou une marque",
+ "hashtags": [
+  "#Zidane",
+  "#Football",
+  "#Biographie",
+  "#Histoire",
+  "#Motivation"
+ ],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt."
+ ]
+}

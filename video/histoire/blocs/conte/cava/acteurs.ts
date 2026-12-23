@@ -201,8 +201,8 @@ export const P_MINI: V3 = [0.12, 0, 0.9];
 export function acteurs(d: Donnees, T: number): ActeurM[] {
   const e = E(d), s = seg(d, T), J = trajets(d);
   if (estMini(T)) { // miniature 2 : de face, en larmes, la main scotchée levée près du visage
-    const q: Pose = { ...tient(0, P_MINI, 0.12, ECH.sami, {}, 3), torse: 0.04, tete: [-0.16, 0.08, 0.1], bg: [-0.15, 0.12, -0.35], bd: [-0.62, 0.1, -2.24] };
-    return [sami(d, e.lueur + 0.4, P_MINI, 0.12, q, F("normal", "triste", "triste", [-0.1, 0.2], [], 2), { mainNue: true, sansBout: true, manche: 1, col: 1, pli: [0.45, 0.1], tw: -1.65 })];
+    const q: Pose = { ...tient(0, P_MINI, 0.5, ECH.sami, {}, 3), torse: 0.04, tete: [-0.16, -0.36, 0.1], bg: [-0.15, 0.12, -0.35], bd: [-0.95, 0.6, -1.75] };
+    return [sami(d, e.lueur + 0.4, P_MINI, 0.5, q, F("normal", "triste", "triste", [-0.1, 0.2], [], 2), { mainNue: true, sansBout: true, manche: 1, col: 1, pli: [0.45, 0.1], tw: -1.65 })];
   }
   switch (s) {
     // ================================================================ 1 La joue

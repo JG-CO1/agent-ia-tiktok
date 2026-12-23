@@ -26,10 +26,10 @@ export const P = {
 };
 /** Billet lâché : où il est. */
 export function billetLache(d: Donnees, T: number): { p: V3; r: V3 } {
-  const u = Math.max(0, T - K(d).lacher - 0.05), k = borne(u / 0.62), a = main9(T, d);
-  return { p: [mel(a[0], POUBELLE[0], k), Math.max(1.12, a[1] - 0.12 - 2.6 * u * u), mel(a[2], POUBELLE[2], k)], r: [-0.9 * k, 0.24 + 0.4 * Math.sin(u * 7) * (1 - k), 0.05 + 0.5 * Math.sin(u * 9) * k] };
+  const u = Math.max(0, T - K(d).lacher - 0.05), k = borne(u / 0.62), a = main9(T, d), c0: V3 = [a[0] + 0.56, a[1] + 0.02, a[2] + 0.1];
+  return { p: [mel(c0[0], POUBELLE[0], k), Math.max(1.12, c0[1] - 2.6 * u * u), mel(c0[2], POUBELLE[2], k)], r: [-0.9 * k, 0.24 + 0.4 * Math.sin(u * 7) * (1 - k), 0.05 + 0.5 * Math.sin(u * 9) * k] };
 }
-const main9 = (T: number, d: Donnees): V3 => { const t = 0.02 * Math.sin(T * 17) * (1 - k01(T, K(d).lacher - 0.2, K(d).lacher)); return loc(P.corbeille, 0.24, [0.78 + t, 1.6 + t, 0.78], E1); };
+const main9 = (T: number, d: Donnees): V3 => { const t = 0.02 * Math.sin(T * 17) * (1 - k01(T, K(d).lacher - 0.2, K(d).lacher)); return loc(P.corbeille, 0.24, [0.56 + t, 1.66 + t, 0.74], E1); };
 
 // ================================================================= Les coups (deux rings anonymes)
 export function coupsDe(d: Donnees, s: Seg): Coup[] {
@@ -67,8 +67,8 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
       if (seg === "VOY-01") return [];
       const p = P.maison, ry = 0.12, lit = seg === "VOY-03", sort = k01(T, a + 0.35, a + 1.35), joie = lit ? 1 : k01(T, a + 1.5, a + 1.8);
       const C = (v: V3) => loc(p, ry, v, E1), bas = lit ? 0 : 1;
-      const mains = lit ? { g: C([0.6, 1.2, 0.72]), d: C([-0.6, 1.2, 0.72]) } : { g: C([0.3, 1.1, 0.66]), d: C([-0.16, 1.28 + 0.46 * sort, 0.66]) };
-      const plus: ActeurM["plus"] = (L) => { if (lit) feuille(L, tr(null, C([0, 1.34, 0.86]), [-0.1, ry, 0.01 * Math.sin(T * 3)], E1), 1.34, texBillet()); else { feuille(L, tr(null, C([0.02, 1.02 + 0.52 * sort, 0.74]), [-0.06, ry, 0.02], E1), 0.78, texBillet()); const M = tr(null, C([0.05, 0.98, 0.78]), [-0.06, ry, 0.03], E1); bx(L, [0, 0, 0], [0.98, 0.62, 0.03], "#F0E4C8", "papier", undefined, M, undefined, false); pq(L, [0, 0, 0.02], [0.97, 0.61], texEnveloppe(), { M, rug: 0.9 }); } };
+      const mains = lit ? { g: C([0.6, 1.2, 0.72]), d: C([-0.6, 1.2, 0.72]) } : { g: C([0.3, 1.1, 0.66]), d: C([-0.36, 1.2 + 0.3 * sort, 0.66]) };
+      const plus: ActeurM["plus"] = (L) => { if (lit) feuille(L, tr(null, C([0, 1.34, 0.86]), [-0.1, ry, 0.01 * Math.sin(T * 3)], E1), 1.34, texBillet()); else { feuille(L, tr(null, C([0.02, 1.0 + 0.36 * sort, 0.74]), [-0.06, ry, 0.02], E1), 0.78, texBillet()); const M = tr(null, C([0.05, 0.9, 0.78]), [-0.06, ry, 0.03], E1); bx(L, [0, 0, 0], [0.98, 0.62, 0.03], "#F0E4C8", "papier", undefined, M, undefined, false); pq(L, [0, 0, 0.02], [0.97, 0.61], texEnveloppe(), { M, rug: 0.9 }); } };
       const f = lit ? (T > k.reve - 0.1 ? F("joie", "haut", "rire") : F("grand", "haut", "sourire")) : joie > 0.4 ? F("grand", "haut", "rire") : F("normal", "haut", "pince");
       void bas;
       const A = ali(p, ry, QUI.maison, f, T, { regard: lit ? undefined : joie > 0.5 ? C([0.3, 2.2, 4]) : C([0, 0.9, 1.4]), tete: lit ? [0.05 * Math.sin(T * 2), -0.05, 0.05 * Math.sin(T * 2.6)] : undefined, mains, ouv: joie > 0.4 && !lit ? 1 : 0, plus, y: -0.03 * joie * Math.abs(Math.sin(T * 9)) });
@@ -81,7 +81,7 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     }
     case "VOY-05": {
       const C = coupsDe(d, seg), ec = ecartCombat(T, C), av = 0.95 * (T - a) * 0.6, w = PI + 0.5, { p1, ry1, p2, ry2 } = duel([-1.0 + 0.48 * av, S, -1.3 + 0.88 * av], w, ec * E1);
-      return [ganter(boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.rome, haut: "#F2EDE0" }, face: F("normal", "colere", "sourire"), jeu: "danse", garde: 0.45 }, C)), ganter(boxeur(T, { id: "autre", p: p2, ry: ry2, ech: 1, style: LUI.autre, face: F("grand", "inquiet", "force"), jeu: "danse", garde: 0.8 }, C))];
+      return [ganter(boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.rome, haut: "#F2EDE0" }, face: F("normal", "colere", "sourire"), jeu: "danse", garde: 0.45 }, C)), ganter(boxeur(T, { id: "autre", p: p2, ry: ry2, ech: 1, style: LUI.autre, face: F("grand", "inquiet", "force"), jeu: "danse", garde: 0.35 }, C))];
     }
     case "VOY-06": {
       const p = P.helice, ry = 0.25, b = k01(T, k.bleue - 0.35, k.bleue), jure = k01(T, k.jure - 0.35, k.jure - 0.05), tr0 = b * 0.03, C = (v: V3) => loc(p, ry, v, E1), sa = tr0 * Math.sin(T * 43);
@@ -110,7 +110,7 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     case "VOY-11": case "VOY-12": {
       const v: V3 = [2.75, 0, -0.55], j = trajet([[-3.75, -3.3], [-3.2, -1.4], [-0.35, 0.35]], a + 0.05, 2.15, { ry0: 0.1, ryFin: PI / 2 }), chez = seg === "VOY-12";
       const vend = tient("vendeur", v, -PI / 2 + 0.25, 1.04, QUI.vendeur, chez ? HEUREUX : F("normal", "haut", "sourire"), T, { g: 4, regard: chez ? [-0.3, 2.2, 0.3] : [-2, 2.2, -0.6], bg: [-0.7, 0.1, -0.9], bd: [-0.7, 0.1, -0.9] });
-      if (!chez) return [marche("ali", j, T, E1, QUI.maison, T > k.surplus ? F("grand", "haut", "sourire") : F("normal", "haut", "pince"), { haut: { bg: mixM([-0.1, 0.1, -0.3], [-1.75, -0.05, -0.15], k01(T, k.armee - 0.1, k.armee + 0.2)) }, regard: T > k.surplus - 0.2 ? [1.2, 3.4, -1.5] : undefined }), vend];
+      if (!chez) return [marche("ali", j, T, E1, QUI.maison, T > k.surplus ? F("grand", "haut", "sourire") : F("normal", "haut", "pince"), { haut: { bg: mixM([-0.1, 0.1, -0.3], [-1.75, -0.05, -0.15], k01(T, k.armee - 0.1, k.armee + 0.2)) }, regard: T > k.surplus - 0.7 ? [2.6, 2.5, 2.6] : undefined }), vend];
       const pose = T > k.parachute - 0.42 ? 1 : 0, kk = k01(T, k.parachute - 0.42, k.parachute - 0.2);
       return [ali(P.surplus, PI / 2, QUI.maison, kk > 0.5 ? F("joie", "haut", "rire") : F("grand", "haut", "o"), T, { torse: 0.02 + 0.1 * kk, regard: kk > 0.5 ? [3.6, 2.2, 1.2] : [1.2, 1.6, 0.4], mains: pose ? { g: [0.72, 1.74, -0.2], d: [0.72, 1.74, 0.72] } : { g: [0.45, 1.5, -0.35], d: [0.45, 1.5, 0.95] } }), vend];
     }

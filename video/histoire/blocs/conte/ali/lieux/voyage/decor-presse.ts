@@ -13,7 +13,7 @@ export const RINGV: Record<string, SpecRingV> = {
 export function ringL(q: SpecRingV): ListeO {
   const L = liste(); sol(L, 0, 0, 46, 46, "#5A4A44", "bois"); ring(L, [0, 0, 0], q);
   for (const [ry, c] of [[0, [0, 0, -8]], [PI / 2, [-8, 0, 0]], [-PI / 2, [8, 0, 0]]] as Array<[number, V3]>) gradins(L, { c, ry, rangs: 7, parRang: 22 }, "#4A4656");
-  for (const [x, z, l, p] of [[0, -17, 40, 0.6], [-17, 0, 0.6, 40], [17, 0, 0.6, 40]]) bx(L, [x, 6, z], [l, 12, p], q.fond, "brique", undefined, null, undefined, "mur");
+  for (const [x, z, l, p] of [[0, -17, 40, 0.6], [-17, 0, 0.6, 40], [17, 0, 0.6, 40]]) bx(L, [x, 9, z], [l, 18, p], q.fond, "brique", undefined, null, undefined, "mur");
   for (let i = 0; i < 7; i++) bx(L, [-12 + i * 4, 7.6, -16.6], [1.6, 2.6, 0.2], "#F2C27A", "lum", undefined, null, 0.7, false);
   return L;
 }

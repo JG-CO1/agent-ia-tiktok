@@ -1,0 +1,29 @@
+{
+ "nom": "Marie Curie",
+ "numero": 6,
+ "lot": 36,
+ "voix": "Voix ElevenLabs « Clara » (femme), lecture ralentie à 0,95.",
+ "accroche": [
+  "On avait même pas écrit son nom sur la lettre du prix Nobel. Aujourd'hui, tout le monde le connaît.",
+  "L'école interdite, les tartines, la cabane à patates, les deux Nobel et les voitures à rayons X : la vie de Marie Curie, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes étapes : Varsovie → Paris (1891) → la radioactivité → le premier Nobel → la Sorbonne → le deuxième Nobel → les rayons X au front → le Panthéon.",
+ "question": "Et toi, on t'a déjà dit que c'était pas pour toi… et tu l'as fait quand même ? Raconte en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 22/12/2026 (Biography.com) ; chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "la famille Curie, un institut, un musée ou une université",
+ "hashtags": [
+  "#MarieCurie",
+  "#Science",
+  "#Biographie",
+  "#Histoire",
+  "#Motivation"
+ ],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt."
+ ]
+}

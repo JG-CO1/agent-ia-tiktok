@@ -173,8 +173,8 @@ export function personnage(L: ListeO, a: ActeurM, T: number): void {
     }
     if (acc.includes("gants")) {
       const cg = st.c3 ?? "#B8262E";
-      sp(L, [0, -0.52, 0.03], [0.52, 0.5, 0.56], cg, "cuir", undefined, k); B([0, -0.47, 0.02], [0.42, 0.34, 0.46], cg, k, undefined, "cuir");
-      sp(L, [-s * 0.2, -0.42, 0.16], [0.2, 0.32, 0.24], ombre(cg, 1.12), "cuir", [0.35, 0, 0], k);
+      sp(L, [0, -0.52, 0.03], [0.52, 0.5, 0.56], cg, "lisse", undefined, k); // une seule boule lisse : une boîte à l'intérieur en ressortait en pointes
+      sp(L, [-s * 0.2, -0.42, 0.16], [0.2, 0.32, 0.24], ombre(cg, 1.12), "lisse", [0.35, 0, 0], k);
       B([0, -0.29, 0], [0.42, 0.16, 0.43], "#F4F0E8", k, undefined, "cuir"); B([0, -0.29, 0.0], [0.43, 0.05, 0.44], cg, k, undefined, "cuir");
       continue;
     }

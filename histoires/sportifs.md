@@ -11,19 +11,23 @@ Moteur : composition `Longue` (mise en scène `sportif` ; LeBron : ensemble `leb
 | 2 | LeBron James | **fait** | `videos/lot22/VIDEO_LONGUE_LEBRON/` |
 | 3 | Lionel Messi | **fait** | `videos/lot25/VIDEO_LONGUE_MESSI/` |
 | 4 | Cristiano Ronaldo | **fait** | `videos/lot31/VIDEO_LONGUE_RONALDO/` |
-| 5 | Muhammad Ali | à faire | |
-| 6 | Serena Williams | à faire | |
-| 7 | Usain Bolt | à faire | |
-| 8 | Roger Federer | à faire | |
-| 9 | Kobe Bryant | à faire | |
-| 10 | Pelé | à faire | |
-| 11 | Maradona | à faire | |
-| 12 | Mike Tyson | à faire | |
-| 13 | Tiger Woods | à faire | |
-| 14 | Michael Phelps | à faire | |
-| 15 | Zinédine Zidane | à faire | |
+| 5 | Muhammad Ali | décors et rendu en cours | `videos/lot35/VIDEO_LONGUE_ALI/` |
+| 6 | Marie Curie | voix et sources faites | `videos/lot36/VIDEO_LONGUE_CURIE/` |
+| 7 | Zinédine Zidane | voix et sources faites | `videos/lot37/VIDEO_LONGUE_ZIDANE/` |
+| 8 | Albert Einstein | voix et sources faites | `videos/lot38/VIDEO_LONGUE_EINSTEIN/` |
+| 9 | Léonard de Vinci | voix et sources faites | `videos/lot39/VIDEO_LONGUE_LEONARD/` |
+| 10 | Mozart | récit écrit | `videos/lot40/VIDEO_LONGUE_MOZART/` |
+| 11 | Usain Bolt | à faire | |
+| 12 | Serena Williams | à faire | |
+| 13 | Walt Disney | à faire | |
+| 14 | Pelé | à faire | |
+| 15 | Roger Federer | à faire | |
+| 16 | Kobe Bryant | à faire | |
+| suite | Maradona, Mike Tyson, Tiger Woods, Michael Phelps… | à faire | |
 
-Prochaine vidéo de la série : n° 5, Muhammad Ali (voix d'homme : Ronaldo avait une voix de femme, on alterne).
+Depuis le n° 5 (ordre de Gabriel du 22 décembre 2026) : sportifs ET personnalités, une longue entre deux lots de Shorts, narration orale (« comme on parle »), ouverture à froid de 10 à 25 s puis titre,
+moteur `conte/atelier` (un dossier par personne et par lieu), 2 miniatures 1280×720 + 2 verticales 1080×1920, 6 instants de coupe dans `publication.txt`.
+Commandes : `scripts/rendu-longue.sh <id>` (image), `scripts/longue/sons.ts` + `mixage.py` (son), `scripts/longue/assembler.sh`, `scripts/longue/livrables.py <id> <dossier>`.
 
 ### N° 4 — Cristiano Ronaldo (fait le 2026-12-21)
 - Sujet / angle : « De Madère à la légende » ; titre « Cristiano Ronaldo : De Madère à la légende | Sa vie racontée façon Roblox ».

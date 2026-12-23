@@ -1,0 +1,29 @@
+{
+ "nom": "Albert Einstein",
+ "numero": 8,
+ "lot": 38,
+ "voix": "Voix ElevenLabs « Audrey » (femme), lecture ralentie à 0,95.",
+ "accroche": [
+  "Quand il était petit, ses parents pensaient qu'il avait un problème. Il avait juste une question que tout le monde trouvait bizarre.",
+  "La boussole, le petit bureau de Berne, les étoiles qui bougent, la lettre et la langue tirée : la vie d'Albert Einstein, racontée comme on parle, dans un monde en blocs."
+ ],
+ "etapes": "Les grandes étapes : la boussole → l'école quittée → le bureau de Berne → 1905, l'année miracle → l'éclipse de 1919 → la star → l'Amérique et la lettre → la langue.",
+ "question": "Et toi, c'est quoi la question que t'as jamais osé poser ? Écris-la en commentaire !",
+ "sources": "Faits tirés de pages publiques lues le 22/12/2026 (Biography.com) ; chaque fait et son extrait exact sont dans sources.txt.",
+ "independance": "les ayants droit d'Albert Einstein, une université ou un musée",
+ "hashtags": [
+  "#Einstein",
+  "#Science",
+  "#Biographie",
+  "#Histoire",
+  "#Motivation"
+ ],
+ "miniatures": [
+  "miniature.jpg et miniature_b.jpg (1280×720) : YouTube.",
+  "miniature_verticale.jpg et miniature_verticale_b.jpg (1080×1920) : parties postées sur Instagram et TikTok."
+ ],
+ "notes": [
+  "Aucune citation inventée : ce qui est rapporté est dit au style indirect.",
+  "Texte volontairement oral, écrit comme on parle ; les faits, les dates et les chiffres viennent de sources.txt."
+ ]
+}

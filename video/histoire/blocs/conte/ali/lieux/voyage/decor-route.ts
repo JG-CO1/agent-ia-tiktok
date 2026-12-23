@@ -40,7 +40,8 @@ export const MOTEURS: V3[] = [[-13, 5.15, -9.6], [-7, 4.95, -8.6], [7, 4.95, -8.
 export function avionGeant(L: ListeO): void {
   const y = 5.7, ZR: V3 = [PI / 2, 0, 0], C = "#EFE9DA", G = "#B9C0C8", R = "#C8452E";
   cy(L, [0, y, -14.5], [5.2, 21, 5.2], C, "lisse", ZR, null, undefined, "fuselage"); sp(L, [0, y, -4], [5.2, 5.2, 7.4], C, "lisse"); cy(L, [0, y + 0.5, -28], [3.6, 7, 3.6], C, "lisse", [PI / 2 + 0.12, 0, 0], null, undefined, false); sp(L, [0, y + 0.9, -31.4], [3.5, 3.5, 5.5], C, "lisse");
-  sp(L, [0, y - 0.32, -4], [5.1, 4.9, 7.2], G, "metal"); cy(L, [0, y - 0.32, -14.5], [5.06, 21, 5.06], G, "metal", ZR, null, undefined, false);
+  // une seule coque : aucun raccord blanc/gris à faire coïncider ; un carénage de ventre, étroit et franchement en saillie
+  bx(L, [0, y - 2.62, -14.8], [1.7, 0.3, 17], G, "metal", undefined, null, undefined, false);
   // nez : radôme, pare-brise en facettes, « yeux »
   sp(L, [0, y - 0.3, -1.1], [2.5, 2.4, 2.2], "#2E3A56", "lisse"); for (let i = -2; i <= 2; i++) bx(L, [i * 0.72, y + 1.72 - Math.abs(i) * 0.09, -2.55 - i * i * 0.22], [0.66, 0.62, 0.16], "#26384E", "lisse", [-0.72, i * 0.36, 0], null, undefined, false);
   for (const s of [-1, 1]) {
@@ -130,7 +131,7 @@ function voilure(L: ListeO, p: V3, r: number, c1: string, c2: string): void {
 }
 export function surplusL(): ListeO {
   const L = liste(), casque = (p: V3, c: string) => { sp(L, [p[0], p[1], p[2]], [0.62, 0.52, 0.66], c, "tole"); cy(L, [p[0], p[1] - 0.05, p[2]], [0.72, 0.05, 0.78], nuance(c, 0.86), "tole", undefined, null, undefined, false); };
-  sol(L, 0, 0.6, 12, 10, "#8E6A44"); mur(L, [-6, -4], [6, -4], 5.2, { c: "#B7A277", soubassement: { h: 1.2, c: "#6E6A44", k: "bois" }, cadre: "#5A5234", ouv: [{ d: 1.3, l: 1.7, h: 3.5 }] }); mur(L, [6, -4], [6, 5.5], 5.2, { c: "#AC976C" }); mur(L, [-6, 5.5], [-6, -4], 5.2, { c: "#AC976C" });
+  sol(L, 0, 0.6, 12, 10, "#8E6A44"); mur(L, [-6, -4], [6, -4], 7.4, { c: "#B7A277", soubassement: { h: 1.2, c: "#6E6A44", k: "bois" }, cadre: "#5A5234", ouv: [{ d: 1.3, l: 1.7, h: 3.5 }] }); mur(L, [6, -4], [6, 5.5], 7.4, { c: "#AC976C" }); mur(L, [-6, 5.5], [-6, -4], 7.4, { c: "#AC976C" });
   // la rue vue par la porte
   bx(L, [-3.85, 1.8, -5.2], [3.2, 3.6, 0.1], "#CFE2EA", "lum", undefined, null, 0.9, false);
   pq(L, [1.45, 4.42, -3.8], [5.6, 1.12], texPochoir(["SURPLUS DE L'ARMÉE"], "#5C6238", "#F2DE9E", 0.2), { rug: 0.9 }); bx(L, [1.45, 4.42, -3.84], [5.8, 1.3, 0.06], "#3E4226", "bois", undefined, null, undefined, false);
@@ -148,7 +149,7 @@ export function surplusL(): ListeO {
   for (let i = 0; i < 9; i++) tube(L, [-5.8, 4.6 - i * 0.32, -3.2], [-5.8, 4.4 - i * 0.32, 1.6], 0.045, "#6A7444", "tissu"); for (let i = 0; i < 12; i++) tube(L, [-5.78, 4.7, -3.1 + i * 0.42], [-5.78, 1.9, -3.2 + i * 0.42], 0.045, "#7C8450", "tissu");
   for (let i = 0; i < 3; i++) { bx(L, [-5.2, 0.6, -2.5 + i * 0.72], [0.9, 1.1, 0.42], i % 2 ? "#7A3A2E" : "#6A7444", "tole", undefined, null, undefined, "jerrican"); bx(L, [-5.2, 1.2, -2.5 + i * 0.72], [0.5, 0.12, 0.16], "#3A3E2A", "tole", undefined, null, undefined, false); }
   bx(L, [-4.9, 0.5, 1.8], [1.5, 1.0, 1.3], "#7C7A4A", "bois", undefined, null, undefined, "caisse"); bx(L, [-4.9, 1.35, 1.9], [1.1, 0.7, 1.0], "#8E8A58", "bois", [0, 0.3, 0], null, undefined, "caisse"); casque([-4.9, 1.95, 1.9], "#6A7444"); carton(L, [4.6, 0, -1.4], [1.2, 0.9, 1.0], 0.2, true);
-  suspension(L, [1.2, 3.75, 0.9], 5.2, "#5C6238", 0.9); suspension(L, [-3.6, 3.95, -1.6], 5.2, "#5C6238", 0.7);
+  suspension(L, [1.2, 4.75, 0.9], 7.4, "#5C6238", 0.9); suspension(L, [-3.6, 3.95, -1.6], 7.4, "#5C6238", 0.7);
   return L;
 }
 
