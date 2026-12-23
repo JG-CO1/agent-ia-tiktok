@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-21-2-p-accept-prerelecture-articles-service",
-      "titre": "Idée de service : pré-relire des articles pour ICLR",
-      "format": "business",
-      "heure_tiktok": "2026-12-21T13:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Idée à tester : pré-relire des articles pour ICLR avec P-Accept, qui compare un brouillon à dix articles proches acceptés l'an dernier. Attention, un évaluateur en ligne reçoit le manuscrit. Tu proposerais ça à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #paccept #apprendresurtiktok",
-      "commentaire_epingle": "Qui viserait ICLR et voudrait une pré-relecture ?"
-    },
-    {
       "id": "2026-12-21-3-icode-dive-voix-ordinateur-agents",
       "titre": "Parle à Dive : il clique, tape ou appelle Claude Code",
       "format": "decouverte",
