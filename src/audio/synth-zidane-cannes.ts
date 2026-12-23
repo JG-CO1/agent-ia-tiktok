@@ -1,11 +1,11 @@
 /**
  * Bruitages du lieu « cannes » (Zidane, chapitre 2 : l'arrivée, les frites, les suspensions, le banc, le seau, 1989, le premier but).
  * 100 % synthétisés, déterministes, AUCUN mot, aucun échantillon externe.
- *   Bord de mer : mouette, vague, pas, valise, etiquette, frotte-tissu.   Cuisine : friture, frites, plat, pain, couvercle, aplatit, croque, mache, tape.
- *   Salon : plumeau, decroche, cadran, sonne, carte, coeur.   Terrain : ballon, frappe, course, glisse, choc, chute, bouscule, sifflet, sifflet-court,
- *   carton, page, tonnerre, bourrasque, banc-grince, assoit, banc-file, banc-pose, pigeon, passe.
- *   Vestiaire : porte, pas-boue, seau, anse, plouf, essore, frotte, frotte-2, bulle, brille, vitre, boue, decolle, avenir, souffle.
- *   Stade : crampons, clameur, but, filet, plonge, coup-envoi, oups, confettis.
+ *   Bord de mer : mouette, vague, pas, valise, etiquette, tissu.   Cuisine : friture, frites, plat, pain, pose-frite, couvercle, aplatit, croque, mache, tape.
+ *   Salon : plumeau, decroche, cadran, ligne, carte, coeur.   Terrain : ballon, frappe, course, glisse, choc, chute, sifflet, sifflet-court,
+ *   carton, page, tonnerre, bourrasque, grince, assoit, banc-file, pigeon, passe.
+ *   Vestiaire : porte, pas-boue, seau, anse, plouf, essore, frotte, frotte-2, bulle, brille, vitre, boue, avenir, souffle.
+ *   Stade : crampons, clameur, but, filet, plonge, oups, confettis.
  *   Boucles (8 s, sans raccord) : amb-mer, amb-chambre, amb-cuisine, amb-salon, amb-terrain, amb-pluie, amb-neige, amb-vestiaire, amb-tunnel, amb-stade.
  * Générés dans video/public/sfx/zidane-cannes/ (crête ≈ −3 dBFS) ; durées dans le dossier du lieu (durees.json).
  */

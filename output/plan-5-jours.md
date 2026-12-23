@@ -11,7 +11,7 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, les six décors sont finis ; rendu après le lot 37 | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | voix, miniatures et décors faits : prêt à rendre | |
 | 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés et outils de foot 3D faits, les six décors en cours | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
-| 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | voix faites ; décor des compliments fini, cabine et pull en finition | |
+| 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | voix et six miniatures faites ; décor des compliments fini, cabine et pull en finition | |
 | 8 | Longue Albert Einstein (9 min 44) | voix et 51 faits vérifiés, décors à faire | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
 | 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, les trois décors en cours | |
 | 10 | Longue Léonard de Vinci (8 min 38) | voix, 52 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com (autres sites bloqués par le réseau) |
@@ -23,7 +23,8 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
 | 17 | Longue Serena Williams (9 min 33) | voix, 37 faits vérifiés, outils de tennis 3D et régie faits, décors à faire | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
+| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | textes et direction écrits | voix : quota ElevenLabs |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | à faire | voix : quota ElevenLabs |
 
 **Voix ElevenLabs** : toutes les voix sont enregistrées jusqu'au lot 44 et à la longue Serena. Le quota du mois est presque vide ; recharge le 14 janvier 2027. Rien ne sera fait avec une voix locale.
-**Rythme réel** : le rendu est le point lent (environ 45 min par Short, 6 à 7 h par longue) ; tout le reste avance en parallèle.
+**Rythme réel** : le rendu est le point lent (environ 45 min par Short, 3 à 5 h par longue depuis que cinq à six tranches se calculent en même temps) ; tout le reste avance en parallèle.

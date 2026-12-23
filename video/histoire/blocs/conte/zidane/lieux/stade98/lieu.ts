@@ -3,10 +3,10 @@ import { bx, liste, sp, type ListeO } from "../../../atelier/dessin";
 import { ECLAIRAGES, type Eclairage } from "../../../atelier/Scene";
 import type { LieuAtelier } from "../../../atelier/longue";
 import type { Donnees } from "../../../atelier/temps";
-import { PI, alea, borne, fen, k01, mel, tr, type V3 } from "../../../fleurs/poses";
+import { PI, alea, fen, k01, mel, tr, type V3 } from "../../../fleurs/poses";
 import { texScore } from "../../toile";
 import { ballon, but, photos } from "../../commun";
-import { cone, fixe, halo, vie } from "./decor";
+import { fixe, halo, vie } from "./decor";
 import { C1, C2, TROIS, balle98, coupeReve, coupes98, choc3, mainCarton, microTendu, filet98, gens98, ou98, podium, uFin1, uFin2, uOuv, balleCoin } from "./jeu";
 import { K, dist3 } from "./outils";
 import { ballonFilet, confettis, ecranGeant, gerbe, haloFront, haloPied, public98, rampes, vague, type SpecPublic, type Vue } from "./stade";
@@ -25,7 +25,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "ruelle") return { ...ECLAIRAGES.nuit, envI: 0.3, hemi: ["#7A88C8", "#5A4638", 0.72], soleil: { dir: [0.45, 0.8, 0.75], c: "#C8D0FF", i: 0.95, ombre: 0.55 }, appoint: ["#FFD9B0", 0.2], lampes: [{ p: [1, 5.0, -4.2], c: "#FFC878", i: 34, dd: 18 }, { p: [9.2, 5.0, 5.4], c: "#FFC878", i: 30, dd: 16 }, { p: [-5, 2.6, -6.0], c: "#FFB868", i: 9, dd: 9 }, { p: [2.2, 4.6, 6.4], c: "#FFE0B8", i: 16, dd: 14 }] };
   if (ou === "rue98") return avec(ECLAIRAGES.jour, [0.45, 0.85, 0.7], { i: 2.4 });
   if (ou === "rue98nuit") return { ...ECLAIRAGES.nuit, envI: 0.3, hemi: ["#8498E0", "#6A5648", 0.85], soleil: { dir: [0.3, 0.8, 0.8], c: "#D0DCFF", i: 1.1, ombre: 0.5 }, appoint: ["#FFE0C0", 0.2], lampes: [{ p: [4, 5, -9], c: "#FFC878", i: 34, dd: 20 }, { p: [-4, 5, 3], c: "#FFC878", i: 34, dd: 20 }, { p: [0, 5, -3], c: "#8AB8FF", i: 24, dd: 18 }] };
-  if (ou === "tunnel") return { ...SOIR, envI: 0.34, hemi: ["#C0D0FF", "#6A7288", 0.85], soleil: { dir: [0.35, 0.6, 0.9], c: "#FFF4E2", i: T < c(105) ? 1.4 : 1.55, ombre: 0.5 }, lampes: [{ p: [0, 3.6, -5.2], c: "#E8F0FF", i: 5, dd: 12 }, { p: [0, 3.6, -9.6], c: "#D8E6FF", i: 8, dd: 12 }], appoint: ["#FFF2E4", 0.2] };
+  if (ou === "tunnel") return { ...(T > c(172) ? NUIT : SOIR), envI: 0.34, hemi: ["#C0D0FF", "#6A7288", 0.85], soleil: { dir: [0.35, 0.6, 0.9], c: "#FFF4E2", i: T < c(105) ? 1.4 : 1.55, ombre: 0.5 }, lampes: [{ p: [0, 3.6, -5.2], c: "#E8F0FF", i: 5, dd: 12 }, { p: [0, 3.6, -9.6], c: "#D8E6FF", i: 8, dd: 12 }], appoint: ["#FFF2E4", 0.2] };
   if (ou === "scene") return { ...ECLAIRAGES.interieurNuit, envI: 0.3, hemi: ["#A8A0E0", "#5A3A3A", 0.7], soleil: { dir: [0.3, 0.8, 0.75], c: "#FFF0D8", i: 1.7, ombre: 0.6 }, appoint: ["#FFE8D0", 0.18], lampes: [{ p: [-2.2, 5.4, -2.6], c: "#FFD890", i: 22, dd: 12 }] };
   if (ou === "jour") return avec(ECLAIRAGES.jour, T < c(87) ? [0.4, 0.85, 0.7] : [-0.4, 0.7, 0.75], { i: 2.4 });
   if (ou === "euro") return avec(SOIR, [0.35, 0.85, 0.65]);
@@ -37,6 +37,9 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (T >= o(49)) return avec(E, [0.25, 0.8, -0.7]);
     return avec(E, T >= o(27) ? [-0.35, 0.85, 0.6] : [0.4, 0.85, 0.65]);
   }
+  if (T >= c(116) && T < c(126)) return avec(E, [0.5, 0.8, -0.6]);
+  // sur le podium, la coupe d'or doit briller : plus de reflets, une lampe chaude devant
+  if (T >= c(204) && T < c(234)) return avec(E, [0.3, 0.7, 0.8], { envI: 0.55, lampes: [{ p: [-0.6, 4.6, -3.6], c: "#FFE6B8", i: 8, dd: 10 }] });
   if (T >= c(187) && T < c(194)) return avec(E, [0.3, 0.8, -0.75]);
   if (T >= c(126) && T < c(129)) return avec(E, [0.8, 0.75, 0.25]);
   if (T >= c(138) && T < c(157)) return avec(E, [-0.4, 0.85, 0.55]);
@@ -61,7 +64,7 @@ function ecran(d: Donnees, T: number, ou: string) {
   if (ou === "vide") return null;
   if (ou === "jour") return T < c(87) ? texGrandEcran(["1997", "1998"], "#FFD84A", "#16161A") : null;
   if (ou === "euro") return texScore("FRANCE", 2, "ITALIE", 1, "");
-  if (T < 100) return T < o(33) ? S(0, 0, "") : S(1, 0, "");
+  if (T < 100) return T < o(33) ? S(0, 0, "") : T < o(49) - 1 ? S(1, 0, "") : S(2, 0, "");
   if (T < c(138)) return S(0, 0, ""); if (T < w(155) + 0.75) return S(0, 0, "27'"); if (T < c(157)) return S(1, 0, "27'"); if (T < w(170) + 0.4) return S(1, 0, "45'"); if (T < c(201)) return S(2, 0, "");
   return S(3, 0, "");
 }
@@ -125,7 +128,6 @@ function effets(d: Donnees, T: number, cam: Vue, ou: string): ListeO {
   // rien de minuscule collé à l'objectif
   L.s = L.s.filter((x) => { const m = x.m.elements, e = Math.max(Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6])); if (e > 0.3 || x.k === "laine") return true; const l = Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]); return l > 1.1 && e / l < 0.03; });
   L.b = L.b.filter((x) => { const m = x.m.elements; if (Math.hypot(m[0], m[1], m[2]) > 0.3) return true; return Math.hypot(m[12] - cam.pos[0], m[13] - cam.pos[1], m[14] - cam.pos[2]) > (x.k === "sans" ? 2.4 : 0.9); });
-  void cone; void borne;
   return L;
 }
 

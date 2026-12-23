@@ -1,0 +1,34 @@
+{
+ "lot": 45,
+ "regle": 30,
+ "videos": {
+  "ascenseur-ages": {
+   "n": "109",
+   "dossier": "video_A_ascenseur",
+   "fichier": "VIDEO_A_ASCENSEUR_AGES.mp4",
+   "lettre": "A",
+   "debutTitre": "Dans cet ascenseur",
+   "rappel": "Règle n°31 de la ville demain sur la chaîne.",
+   "motsMin": 175
+  },
+  "regle-dessin": {
+   "n": "110",
+   "dossier": "video_B_regle_30",
+   "fichier": "VIDEO_B_REGLE_30.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°31 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 185,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°31."
+  },
+  "humour-passer": {
+   "n": "111",
+   "dossier": "video_C_passer",
+   "fichier": "VIDEO_C_PASSER.mp4",
+   "lettre": "C",
+   "debutTitre": "J'ai un bouton",
+   "rappel": "",
+   "motsMin": 170
+  }
+ }
+}

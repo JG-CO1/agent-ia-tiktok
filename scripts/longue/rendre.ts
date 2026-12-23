@@ -12,6 +12,8 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import { empaqueter } from "../paquet";
 
 const id = process.argv[2] ?? "longue-dimanche";
+// deux fils et 25 images d'avance par encodeur : 250 Mo de moins par tranche (la mémoire décide du nombre de tranches simultanées), même crf
+const leger = ({ args }: { args: string[] }) => (args.includes("libx264") ? [...args.slice(0, -1), "-threads", "2", "-rc-lookahead", "25", args[args.length - 1]] : args);
 const refaire = process.argv.includes("--refaire");
 const iScene = process.argv.indexOf("--scene");
 const choisies = iScene >= 0 ? process.argv[iScene + 1].split(",").map(Number) : null;
@@ -53,7 +55,7 @@ async function main() {
   }
   if (iP >= 0) {
     const [a, b, out] = process.argv[iP + 1].split(","), t0 = Date.now();
-    await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 17, pixelFormat: "yuv420p", concurrency: 1, frameRange: [Number(a), Number(b)], muted: true });
+    await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: out, inputProps: props, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000, crf: 17, pixelFormat: "yuv420p", concurrency: 1, frameRange: [Number(a), Number(b)], muted: true, ffmpegOverride: leger });
     console.log(`tranche ${a}→${b} rendue en ${((Date.now() - t0) / 1000).toFixed(0)} s (${new Date().toISOString().slice(11, 19)})`);
     return;
   }

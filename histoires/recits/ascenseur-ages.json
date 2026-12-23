@@ -1,0 +1,246 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "ascenseur",
+  "episode": "ascenseur-ages",
+  "id": "ascenseur-ages",
+  "titre": "DANS CET ASCENSEUR, LES BOUTONS C'EST PAS DES ÉTAGES… C'EST DES ÂGES 🛗",
+  "publication": {
+    "titre": "Dans cet ascenseur, les boutons c'est pas des étages… c'est des ÂGES 🛗",
+    "bio": [
+      "Papa a appuyé sur l'mauvais bouton. Maintenant il a dix ans, et il flotte dans son costume.",
+      "Et il m'a fait une promesse. Celle qu'il avait oubliée."
+    ],
+    "question": "Et toi, t'appuierais sur quel âge ?",
+    "rappel": "Règle n°31 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papa",
+      "#Ascenseur",
+      "#Enfance",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon père a dix ans. Il pleure dans l'ascenseur.",
+      "gardee": true
+    },
+    {
+      "texte": "Papa a appuyé sur l'dix. Il a dix ans."
+    },
+    {
+      "texte": "L'ascenseur m'a rendu mon père. En trop p'tit."
+    },
+    {
+      "texte": "Y'a un gamin dans l'costume de mon père."
+    },
+    {
+      "texte": "Dans ma tour, les boutons, c'est pas des étages."
+    }
+  ],
+  "twist": "La tour de Maya (12 ans, narratrice) a un vieil ascenseur doré : ses boutons ne sont pas des étages, ce sont des âges. Papa rentre du travail, les yeux sur son téléphone, il appuie à côté : dix. Ding. Dans son costume, il y a maintenant un petit garçon qui flotte, les manches par terre, et qui pleure. Il ne la reconnaît pas. Il cherche quelqu'un pour jouer : chez lui, tout le monde travaille. Alors elle joue avec lui, tout l'après-midi, dans les couloirs de la tour : glissades, cabane en cartons, la cravate en lasso. Il a un rire énorme qu'elle n'avait jamais entendu. Et il jure : « Moi, quand j'serai grand, j'jouerai tous les jours avec mes enfants. » Elle rappuie sur quarante-deux, à contrecœur. Papa revient, cravate de travers, chocolat sur la joue. Le téléphone sonne. Il le regarde. Il le range. « Dis… tu veux jouer ? » Et il a gardé le rire. Aucun mort, aucun danger dans l'ascenseur.",
+  "cloture": "Et toi, t'appuierais sur quel âge ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "ascenseur",
+    "bouton",
+    "boutons",
+    "âges",
+    "costume",
+    "cravate",
+    "téléphone",
+    "jouer",
+    "rire"
+  ],
+  "mots_rouges": [
+    "dix",
+    "pleure",
+    "personne",
+    "jure",
+    "sonne"
+  ],
+  "voix_persos": {
+    "maya": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "papa_enfant": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.64
+    },
+    "papa": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.02,
+      "stabilite": 0.4,
+      "style": 0.5
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Dix ans",
+      "texte": "Mon père a dix ans. Il pleure dans l'ascenseur.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Mon père a dix ans. Il pleure dans l'ascenseur.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Avant",
+      "texte": "J'te jure. Y'a cinq minutes, il en avait quarante-deux. Costume, cravate, téléphone. Il m'avait même pas dit bonjour.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "J'te jure. Y'a cinq minutes, il en avait quarante-deux. Costume, cravate, téléphone. Il m'avait même pas dit bonjour.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Les boutons",
+      "texte": "Sauf que dans ma tour, l'ascenseur, faut faire gaffe. Les boutons, c'est pas des étages. C'est des âges.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Sauf que dans ma tour, l'ascenseur, faut faire gaffe. Les boutons, c'est pas des étages. C'est des âges.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Ding",
+      "texte": "Et papa, il regardait son téléphone. Il a appuyé sur l'dix.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et papa, il regardait son téléphone. Il a appuyé sur l'dix.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le costume",
+      "texte": "Et là, y'a un p'tit qui flotte dans l'costume d'mon père. T'es qui, toi ?",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et là, y'a un p'tit qui flotte dans l'costume d'mon père.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "papa_enfant",
+          "texte": "T'es qui, toi ?",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La voisine",
+      "texte": "Tu veux répondre quoi ? J'ai dit : j'suis… la voisine. Tu veux jouer ? Chez moi, y'a personne. Ils travaillent tous.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Tu veux répondre quoi ? J'ai dit : j'suis… la voisine.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "papa_enfant",
+          "texte": "Tu veux jouer ? Chez moi, y'a personne. Ils travaillent tous.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "On a joué",
+      "texte": "Alors on a joué. Frère, on a TOUT fait. Les glissades dans l'couloir. La cabane en cartons. La cravate en lasso.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Alors on a joué. Frère, on a TOUT fait. Les glissades dans l'couloir. La cabane en cartons. La cravate en lasso.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Son rire",
+      "texte": "Et il rigolait, mais fort ! J'l'avais jamais entendu, c'rire-là.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et il rigolait, mais fort ! J'l'avais jamais entendu, c'rire-là.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La promesse",
+      "texte": "Moi, quand j'serai grand, j'jouerai tous les jours avec mes enfants. J'te l'jure. Aïe.",
+      "repliques": [
+        {
+          "qui": "papa_enfant",
+          "texte": "Moi, quand j'serai grand, j'jouerai tous les jours avec mes enfants. J'te l'jure.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "maya",
+          "texte": "Aïe.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Quarante-deux",
+      "texte": "Il était tard. J'ai appuyé sur l'quarante-deux. J'avais pas envie.",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Il était tard. J'ai appuyé sur l'quarante-deux. J'avais pas envie.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Il revient",
+      "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a r'gardé. Et il l'a rangé. Dis… tu veux jouer ?",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a r'gardé. Et il l'a rangé.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "papa",
+          "texte": "Dis… tu veux jouer ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, t'appuierais sur quel âge ?",
+      "repliques": [
+        {
+          "qui": "maya",
+          "texte": "Et toi, t'appuierais sur quel âge ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type { Donnees } from "../../../atelier/temps";
 import { foule, gradins, photos } from "../../../ali/commun";
 import { ballon, but, seau, tribunes, TERRAIN } from "../../commun";
 import { texFoule } from "../../toile";
-import { BANC, CUIS, HB, PALMIERS, PALMT, TEL, V, cadran, palmes, touche } from "./decor";
+import { BANC, CUIS, HB, PALMIERS, PALMT, TEL, V, cadran, palmes, touche, tronconne } from "./decor";
 import { H, K, deb, type Ou, type Seg } from "./coupe";
 import { SEAU, TIR, VITRE4, XM, annees, balle1, balle2, balle5, balleB, balleBut, cases, caseF, epongeM, eponge2, eponge3, eponge4, eponge6, friteTenue, jongleur, long, platP, poseF, rang, seauBanc } from "./trajets";
 import { croque } from "./jeu";
@@ -161,7 +161,7 @@ function miroir(L: ListeO, d: Donnees, T: number): void {
   for (let i = 0; i < 70; i++) { const v = (T * 0.16 + alea(i)) % 1; B(L, [-7.8 - 5 * alea(i * 3), 6.5 - 6.5 * v, -5 + 10 * alea(i * 5) + 0.3 * Math.sin(T * 2 + i)], [0.13, 0.03, 0.18], ["#2E5AE0", "#FFFFFF", "#E8323E"][i % 3], "papier", null, [T * 3 + i, i, T * 2]); }
   photos(L, T, { c: [-15, 4, 0], s: [2, 5, 24] }, 9);
 }
-export function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO { const L = liste(); FX[ou as Ou]?.(L, d, T, H.seg(d, T), cam); return L; }
+export function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO { const L = liste(); FX[ou as Ou]?.(L, d, T, H.seg(d, T), cam); return ou === "miroir" ? tronconne(L) : L; }
 
 // ------------------------------------------------------------------ Lumière
 const l = (p: V3, c: string, i: number, dd = 14): Lampe => ({ p, c, i, dd });

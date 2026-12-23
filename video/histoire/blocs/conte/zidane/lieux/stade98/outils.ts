@@ -1,9 +1,9 @@
 /** Lieu « stade98 » — petits outils : instants calés sur les mots, ralentis, pivot pieds posés, saut de tête complet, caméra. PUR. */
 import type { Cam } from "../../../../maths";
 import { cut, t, type Donnees } from "../../../atelier/temps";
-import { PI, borne, debout, k01, lisse, mel, type Pose, type V3 } from "../../../fleurs/poses";
+import { PI, borne, debout, k01, lisse, mel, pt, type Pose, type V3 } from "../../../fleurs/poses";
 import { jambeVers, melAngle, plante, squelette, suit, trajet } from "../../../physique/mouvement";
-import { saut } from "../../commun";
+import { R, saut } from "../../commun";
 
 export const mel3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 export const dist3 = (a: V3, b: V3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -43,7 +43,9 @@ export type Tete = { p: V3; ry: number; pose: Pose; /** centre du ballon au cont
  */
 export function monteTete(u: number, t0: number, P: V3, ry: number, h: number, ech: number, elan: [number, number] | null, derive = 1.2, v = 4.4): Tete {
   const d = 2 * Math.sqrt((2 * h) / 26), a = t0 - d / 2, dir: V3 = [Math.sin(ry), 0, Math.cos(ry)], x = borne(u - t0, -d / 2, d / 2), k = (x > 0 ? 0.3 * x : x) * derive;
-  const s = saut(u, t0, P, ry, h, ech), p: V3 = [s.p[0] + dir[0] * k, s.p[1], s.p[2] + dir[2] * k];
+  // le contact est sur le FRONT (haut du visage), pas sur le nez : les yeux restent visibles sous le ballon
+  const S0 = saut(t0, t0, P, ry, h, ech), front = pt(squelette(S0.p, ry, S0.pose, ech).tete, [0, 0.8, 0.4 + (R * 0.94) / ech]);
+  const s = { ...saut(u, t0, P, ry, h, ech), front }, p: V3 = [s.p[0] + dir[0] * k, s.p[1], s.p[2] + dir[2] * k];
   if (elan && u < a - 0.24) {
     const but: [number, number] = [P[0] - (dir[0] * derive * d) / 2, P[2] - (dir[2] * derive * d) / 2], l = Math.hypot(but[0] - elan[0], but[1] - elan[1]);
     const q = suit(trajet([elan, but], a - 0.48 - 0.32 - l / v, v, { ryFin: ry }), u, ech, () => P[1], { amp: 1.25 });

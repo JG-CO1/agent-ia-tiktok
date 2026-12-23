@@ -53,8 +53,8 @@ function bonhomme(c: Ctx, x: number, y: number, e: number, peau: string, haut: s
 export const texAffiche = (nom: string, sous: string, fond: string, poil: string): THREE.CanvasTexture => texture(`s98-aff|${nom}|${sous}|${fond}|${poil}`, 768, 1024, (c) => {
   c.fillStyle = fond; c.fillRect(0, 0, 768, 1024);
   c.save(); c.translate(384, 470); c.fillStyle = "rgba(255,255,255,0.16)"; for (let i = 0; i < 16; i++) { c.rotate(Math.PI / 8); c.beginPath(); c.moveTo(0, 0); c.lineTo(900, -80); c.lineTo(900, 80); c.fill(); } c.restore();
-  bonhomme(c, 384, 330, 3.4, "#E0B088", "#F6F4EE", "#F6F4EE", poil, "#16161A");
-  c.fillStyle = "#16161A"; c.fillRect(0, 820, 768, 204); ecrire(c, nom, 384, 895, 700, 120, "#FFD84A"); ecrire(c, sous, 384, 980, 660, 50, "#FFFFFF");
+  bonhomme(c, 384, 480, 3.2, "#E0B088", "#F6F4EE", "#F6F4EE", poil, "#16161A");
+  c.fillStyle = "#16161A"; c.fillRect(0, 0, 768, 224); ecrire(c, nom, 384, 100, 690, 128, "#FFD84A"); ecrire(c, sous, 384, 185, 660, 54, "#FFFFFF");
   c.strokeStyle = "#F4EEDC"; c.lineWidth = 22; c.strokeRect(11, 11, 746, 1002); user(c, 768, 1024, 7, 0.5);
 });
 /** Écran de télé : terrain, joueurs bleus et jaunes, ballon ; `k` = instant (0..7). */

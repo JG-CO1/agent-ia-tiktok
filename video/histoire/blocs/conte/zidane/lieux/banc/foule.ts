@@ -56,12 +56,12 @@ function couleur(i: number, j: number): string {
 }
 /** Toile de cartons tendue devant la tribune z = +48 : elle se déroule du bas vers le haut à partir de `t0`, puis ondule. */
 export function tifo(L: ListeO, T: number, t0: number, lum = 1): void {
-  const M = tr(null, [0, 3.2, STADE.hz + 6.6], [0.12, PI, 0]);
+  const M = tr(null, [0, 6.4, STADE.hz + 6.9], [0, PI, 0]);
   for (let j = 0; j < NY; j++) {
     const k = lisse((T - t0 - j * 0.028) / 0.34); if (k <= 0.01) continue;
     for (let i = 0; i < NX; i++) {
       const x = ((i - (NX - 1) / 2) * PAS), o = 0.34 * Math.sin(T * 2.6 + i * 0.42 + j * 0.24) + 0.16 * Math.sin(T * 4.1 + i * 0.8);
-      bx(L, [-x, j * PAS * mix(k) + 0.4, 0.2 + o * k], [PAS * 0.965, PAS * 0.965, 0.05], nuance(couleur(i, j), lum * (0.9 + 0.12 * Math.sin(T * 2.6 + i * 0.42 + 1.2))), "sans", [(1 - k) * 2.6, 0.2 * Math.cos(T * 2.6 + i * 0.42), 0], M, undefined, false);
+      bx(L, [x, j * PAS * mix(k) + 0.4, 0.2 + o * k], [PAS * 0.965, PAS * 0.965, 0.05], nuance(couleur(i, j), lum * (0.9 + 0.12 * Math.sin(T * 2.6 + i * 0.42 + 1.2))), "sans", [(1 - k) * 2.6, 0.2 * Math.cos(T * 2.6 + i * 0.42), 0], M, undefined, false);
     }
   }
 }

@@ -113,7 +113,7 @@ export function public98(L: ListeO, T: number, cam: Vue, o: SpecPublic): void {
   for (const g of placesDe(`${o.gens}|${!!o.visiteurs}`, zone)) {
     const vx = g.x - cam.pos[0], vy = g.y + 1 - cam.pos[1], vz = g.z - cam.pos[2], d = Math.hypot(vx, vy, vz), av = (vx * F[0] + vy * F[1] + vz * F[2]) / (d || 1);
     if (d < 2.4 || (av < cosM && d > 5) || av < 0) continue;
-    const E = en(g.x, g.z), s = Math.max(0, Math.sin(T * (5 + 3 * g.b) + g.q)), y = g.y + borne(E, 0, 1.2) ** 2 * 0.36 * s, nu = lum * (0.98 - 0.03 * (g.q % 7)), leve = borne((E * 0.95 - 0.12 - g.v) * 5), N = tr(null, [g.x, y, g.z], [0.05 * E * Math.sin(T * 2 + g.q), g.ry, 0.04 * Math.sin(T * 1.7 + g.q)], 0.92 + 0.14 * g.a);
+    const E = en(g.x, g.z), s = Math.max(0, Math.sin(T * (5 + 3 * g.b) + g.q)), y = g.y + borne(E, 0, 1.2) ** 2 * 0.36 * s, nu = Math.round(lum * (0.98 - 0.03 * (g.q % 7)) * (1 + 0.45 * borne((d - 12) / 22)) * 20) / 20, leve = borne((E * 0.95 - 0.12 - g.v) * 5), N = tr(null, [g.x, y, g.z], [0.05 * E * Math.sin(T * 2 + g.q), g.ry, 0.04 * Math.sin(T * 1.7 + g.q)], 0.92 + 0.14 * g.a);
     const ha = nuance(g.h, nu), pe = nuance(g.p, nu), Bx = (p: V3, z: V3, c: string, r?: V3, M: M4 = N) => bx(L, p, z, c, "sans", r, M, undefined, false);
     Bx([0, 0.62, 0], [0.7, 0.88, 0.42], ha); Bx([0, 1.36, 0.02], [0.54, 0.54, 0.52], pe);
     if (d < 75) Bx([0, 1.66, -0.03], [0.58, 0.18, 0.58], nuance(g.c, nu));
@@ -165,7 +165,7 @@ function anneau(L: ListeO, M: M4, a: number, b: number, k: number, plan: "face" 
 /** Halo du FRONT : ovale d'or très fin posé sur le haut du visage, au-dessus des sourcils. `k` 0..1. */
 export function haloFront(L: ListeO, sq: ActeurM["sq"], k: number): void {
   if (k < 0.03) return;
-  const M = tr((sq as Sq).tete, [0, 0.68, 0.425]);
+  const M = tr((sq as Sq).tete, [0, 0.75, 0.425]);
   anneau(L, M, 0.34, 0.11, k, "face", 0.013); L.p.push({ m: tr(M, [0, 0.01, 0.012], undefined, [1.25, 0.62, 1]), tex: texHaloChaud(), additif: true, alpha: true, opac: q5(0.34 * k), brut: 0.8 });
 }
 /** Halo du PIED GAUCHE : même anneau, autour de la chaussure, et sa lueur. */

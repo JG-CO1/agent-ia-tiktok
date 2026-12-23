@@ -1,0 +1,256 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "dessin",
+  "episode": "regle-dessin",
+  "id": "regle-dessin",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE JETER UN DESSIN… RÈGLE N°30",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de jeter un dessin… Règle n°30",
+    "bio": [
+      "J'ai jeté le dessin de ma petite sœur. Cette nuit, il est revenu à pied.",
+      "Il a trois bras, une couronne… et il me ressemble."
+    ],
+    "question": "Et toi, c'est quoi l'dessin qu't'as jamais jeté ?",
+    "rappel": "Règle n°31 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle30",
+      "#InThisTown",
+      "#PetiteSoeur",
+      "#Dessin",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai jeté un dessin. Il m'attend dans l'couloir.",
+      "gardee": true
+    },
+    {
+      "texte": "Le dessin d'ma sœur est sorti d'la poubelle. Il boite."
+    },
+    {
+      "texte": "Y'a un bonhomme en crayon qui m'fait coucou."
+    },
+    {
+      "texte": "J'ai trois bras, une couronne. Et j'suis en colère contre moi."
+    },
+    {
+      "texte": "Scritch. Scritch. Y'a un dessin qui marche."
+    }
+  ],
+  "twist": "Règle n°30 : un dessin qu'on t'a fait, tu le jettes pas, sinon il revient, à pied. Zoé (5 ans) dessine son grand frère Noah (13 ans, narrateur) tous les jours. Elle dessine très mal : trois bras, une couronne, une jambe plus courte. Il jette. La nuit : scritch, scritch, un trait de crayon rouge avance sur le mur, et au bout, un bonhomme plat, en vrai crayon, qui boite et qui s'excuse. Derrière lui, les quarante autres : Noah pompier, Noah qui vole, Noah qui porte la maison d'une main. Ils ne sont pas en colère. « Pourquoi vous m'ressemblez pas ? — Ben si. C'est comme ça qu'elle te voit. » Il les remet tous au mur. Et pour la première fois, c'est lui qui la dessine, avec une cape, encore plus mal qu'elle. Le dessin sort de la feuille et prend Zoé dans ses bras. Contraste fort : personnages plats au crayon dans un monde en volume. Aucun mort, aucune frayeur longue.",
+  "cloture": "Et toi, c'est quoi l'dessin qu't'as jamais jeté ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "dessin",
+    "dessine",
+    "couronne",
+    "sœur",
+    "crayon",
+    "cape",
+    "mur"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "jeté",
+    "Poubelle",
+    "boite",
+    "Scritch",
+    "mal",
+    "quarante"
+  ],
+  "voix_persos": {
+    "noah": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "dessin": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "zoe": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.14,
+      "stabilite": 0.3,
+      "style": 0.66
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°30": "numéro-trente",
+    "n°31": "numéro-trente-et-un"
+  },
+  "scenes": [
+    {
+      "titre": "Le couloir",
+      "texte": "J'ai jeté un dessin. Il m'attend dans l'couloir.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "J'ai jeté un dessin. Il m'attend dans l'couloir.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°30",
+      "texte": "C'est la règle n°30, dans ma ville. Un dessin qu'on t'a fait, tu l'jettes pas. Sinon, il revient. À pied.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "C'est la règle n°30, dans ma ville. Un dessin qu'on t'a fait, tu l'jettes pas. Sinon, il revient. À pied.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Zoé",
+      "texte": "C'est ma p'tite sœur qui m'en fait. Un par jour. Et frérot… elle dessine mal, mais MAL !",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "C'est ma p'tite sœur qui m'en fait. Un par jour. Et frérot… elle dessine mal, mais MAL !",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Trois bras",
+      "texte": "Là-d'ssus, c'est moi. J'ai trois bras, une couronne, et une jambe plus courte que l'autre. Poubelle.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Là-d'ssus, c'est moi. J'ai trois bras, une couronne, et une jambe plus courte que l'autre. Poubelle.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Scritch",
+      "texte": "Et la nuit : scritch. Scritch. Scritch. Y'avait du crayon rouge tout l'long du mur. Et au bout… y'avait moi.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Et la nuit : scritch. Scritch. Scritch.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "noah",
+          "texte": "Y'avait du crayon rouge tout l'long du mur. Et au bout… y'avait moi.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Il boite",
+      "texte": "Salut. Désolé, j'boite. C'est elle qui m'a fait comme ça.",
+      "repliques": [
+        {
+          "qui": "dessin",
+          "texte": "Salut. Désolé, j'boite. C'est elle qui m'a fait comme ça.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Les quarante",
+      "texte": "Et derrière, y'avait les quarante autres. Moi en pompier. Moi qui vole. Moi qui porte la maison d'une main.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Et derrière, y'avait les quarante autres. Moi en pompier. Moi qui vole. Moi qui porte la maison d'une main.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Elle te voit",
+      "texte": "Mais vous m'ressemblez même pas ! Ben si. C'est comme ça qu'elle te voit.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Mais vous m'ressemblez même pas !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "dessin",
+          "texte": "Ben si. C'est comme ça qu'elle te voit.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Une couronne",
+      "texte": "Avec une couronne. Tous les jours, elle me met une couronne.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Avec une couronne. Tous les jours, elle me met une couronne.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Le mur",
+      "texte": "J'les ai tous r'mis au mur. Un par un. Même celui où j'ai pas d'nez.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "J'les ai tous r'mis au mur. Un par un. Même celui où j'ai pas d'nez.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "À mon tour",
+      "texte": "Et pour la première fois, c'est moi qui l'ai dessinée. Elle. Avec une cape. J'dessine encore plus mal qu'elle. C'est MOI, ça ?!",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Et pour la première fois, c'est moi qui l'ai dessinée. Elle. Avec une cape. J'dessine encore plus mal qu'elle.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "zoe",
+          "texte": "C'est MOI, ça ?!",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Dans ses bras",
+      "texte": "Et l'dessin, il est sorti d'la feuille. Et il l'a prise dans ses bras.",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Et l'dessin, il est sorti d'la feuille. Et il l'a prise dans ses bras.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°31. Et toi, c'est quoi l'dessin qu't'as jamais jeté ?",
+      "repliques": [
+        {
+          "qui": "noah",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°31. Et toi, c'est quoi l'dessin qu't'as jamais jeté ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

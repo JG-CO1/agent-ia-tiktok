@@ -71,7 +71,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (s === "STA-05" && T > k.costaud) eclats(L, T, k.costaud + 0.12, [3.3, 0.05, -0.4], { n: 26, v: 2.2, c: HERBE, k: "herbe", e: 0.12 });
   if (s.startsWith("DRI") && s !== "DRI-01") {
     const m = six(d); // terre et herbe arrachées à chaque dribble
-    m.t.forEach((t0, i) => { if (T > t0 - 0.35) sillon(L, [[-0.7, -0.62][0] * (i === 0 ? 1 : 0) + (i ? [0, 0.7, -0.9, 0.42, -1.2, 0.55][i] : 0), 0, m.z[i] + (i === 0 ? 1.4 : 0.1)], i === 0 ? PI : i === 4 ? -2.2 : 0.4 * i, i === 0 ? 2.9 : 0.8, k01(T, t0 - 0.3, t0 + 0.4)); eclats(L, T, t0 + [-0.12, 0.3, 0.5, 0.42, 0.06, 0.3][i], [i === 0 ? -0.62 : [0, 1, -1, 0.4, -1.1, 0.6][i], 0.08, m.z[i] + (i === 0 ? 0.6 : 0)], { n: 34, v: 2.7, dir: [0, 0.8, i === 0 ? -0.6 : 0], c: HERBE, k: "herbe", e: 0.13, g: i * 60 }); });
+    m.t.forEach((t0, i) => { if (T > t0 - 0.35) sillon(L, [[-0.7, -0.62][0] * (i === 0 ? 1 : 0) + (i ? [0, 0.7, -0.9, -1.15, 1.3, -0.7][i] : 0), 0, m.z[i] + (i === 0 ? 1.4 : 0.1)], i === 0 ? PI : i === 4 ? 2.2 : 0.4 * i, i === 0 ? 2.9 : 0.8, k01(T, t0 - 0.3, t0 + 0.4)); eclats(L, T, t0 + [-0.12, 0.3, 0.5, 0.42, 0.06, 0.3][i], [i === 0 ? -0.62 : [0, 1, -1, -1.1, 1.2, -0.7][i], 0.08, m.z[i] + (i === 0 ? 0.6 : 0)], { n: 34, v: 2.7, dir: [0, 0.8, i === 0 ? -0.6 : 0], c: HERBE, k: "herbe", e: 0.13, g: i * 60 }); });
     if (s === "DRI-05") phrase(L, d, T, k01(T, deb(d, s) - 0.35, k.phrase + 0.75), cam);
     if (s === "DRI-03") traine(L, d, T);
   }

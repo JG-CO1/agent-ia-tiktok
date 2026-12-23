@@ -49,7 +49,7 @@ function bord(L: ListeO): void {
   bx(L, [-14, -0.75, -10], [80, 0.5, 11.6], "#F2DAA6", "mat", undefined, null, undefined, "sable"); mer(L, -14, -70, 260, 112, -0.68);
   PALMIERS.forEach(([x, z, h, g]) => { tronc(L, [x, 0, z], h, g); bx(L, [x, 0.03, z], [1.3, 0.1, 1.3], "#B8A07A", "pierre", undefined, null, undefined, false); });
   [[-24, -9, "#E8553A"], [-19, -7.6, "#2E8AC8"], [-14.5, -9.6, "#F2B83A"], [-10, -7.8, "#E8553A"], [-5.4, -9.4, "#3AA88A"]].forEach(([x, z, c], i) => { parasol(L, [x as number, -0.5, z as number], c as string, 0.05 + 0.04 * i); B(L, [(x as number) + 0.8, -0.42, (z as number) + 0.4], [0.9, 0.08, 1.9], i % 2 ? "#F6F2E6" : (c as string), "tissu", null, [0, 0.3 * i, 0]); });
-  for (let i = 0; i < 3; i++) lampadaire(L, [-26 + i * 10, 0, 6.2], -1.57, 0, 5.4);
+  for (let i = 0; i < 3; i++) lampadaire(L, [-26 + i * 10, 0, 7.1], -1.57, 0, 5.4);
   for (let i = 0; i < 6; i++) maison(L, repere([-10 - i * 7.2, 0, 12 - i * 0.5], Math.PI), { l: 6.8, h: 7 + 2.4 * alea(i * 3), p: 6, c: ["#F4E4C4", "#F0C8A0", "#FBF4E6", "#E8B48A", "#F6E8D0", "#EED6B4"][i], toit: "#C8744A", volets: ["#4A8AA8", "#5E9A6E", "#3E7AA0"][i % 3], porte: "#7A4A2A", etages: 3 });
   colline(L, [-70, -3, -26], [70, 22, 40], "#7E9A78"); colline(L, [-92, -4, -52], [80, 34, 44], "#93AAA6"); colline(L, [-110, -6, 14], [80, 30, 50], "#8AA48A");
   for (let i = 0; i < 26; i++) B(L, [-46 - 14 * alea(i), 1 + 4 * alea(i * 3), -10 - 22 * alea(i * 5)], [1.6, 1.4, 1.4], ["#FBF4E6", "#F0C8A0", "#F4E4C4"][i % 3], "platre");
@@ -120,6 +120,20 @@ export function combine(L: ListeO, M: M4): void { B(L, [0, 0, 0], [0.11, 0.6, 0.
 // ------------------------------------------------------------------ Le terrain et le banc de touche
 const PINS: Array<[number, number, number]> = [[-39, -26, 6.4], [-41, -14, 7.2], [-38.5, 16, 6.6], [-40.5, 27, 7.4], [38, -20, 7], [40, 6, 6.6], [39, 24, 7.4]];
 export const PALMT: Array<[number, number, number, number]> = [[-34.5, -8.5, 6.6, 1], [-35.2, 7.6, 7.2, 2], [-33.8, 19, 6.4, 3], [-34.6, -21, 7, 5]];
+/** Boîtes longues et très plates (lignes, bandes de tonte) recoupées en tronçons de 6 u au plus, épais de 0,05 : le dessus garde sa hauteur. */
+export function tronconne(L: ListeO): ListeO {
+  L.b = L.b.flatMap((q) => {
+    const E = q.m.elements, s = [0, 4, 8].map((i) => Math.hypot(E[i], E[i + 1], E[i + 2])), long = s[0] > s[2] ? 0 : 2;
+    if (s[1] >= 0.05 || s[long] <= 3) return [q];
+    const n = Math.ceil(s[long] / 6), o = long * 4, dy = 0.05 / s[1];
+    return Array.from({ length: n }, (_, i) => {
+      const m = q.m.clone(), e = m.elements, k = (i + 0.5) / n - 0.5;
+      for (let j = 0; j < 3; j++) { e[12 + j] += E[o + j] * k - (E[4 + j] / s[1]) * (0.025 - s[1] / 2); e[o + j] = E[o + j] / n; e[4 + j] = E[4 + j] * dy; }
+      return { ...q, m };
+    });
+  });
+  return L;
+}
 function terrain(L: ListeO): void {
   bx(L, [0, -0.45, -40], [360, 0.5, 460], "#5E9A4C", "herbe", undefined, null, undefined, false); pelouse(L, { c: "#5CA850", c2: "#529C48" }); but(L, 0, TERRAIN.p, 1); but(L, 0, -TERRAIN.p, -1);
   bx(L, [BANC[0], -0.03, 0], [2.6, 0.08, 9], "#C8B48A", "pierre", undefined, null, undefined, "sol");
@@ -178,5 +192,5 @@ function stade(L: ListeO): void { pelouse(L, {}); for (const [x, z] of [[-32, -3
 const FAIRE: Record<Ou, (L: ListeO) => void> = { bord, chambre, cuisine, salon, terrain, vestiaire: (L) => vestiaire(L, false), miroir: (L) => { vestiaire(L, true); avenir(L); }, tunnel, stade };
 /** Derrière le miroir : la pelouse et les gradins de ce qui l'attend. */
 function avenir(L: ListeO): void { bx(L, [-22, -0.16, 0], [31, 0.3, 60], "#4E9A46", "herbe", undefined, null, undefined, "sol"); for (let i = 0; i < 4; i++) B(L, [-9 - i * 3, 0.0, 0], [1.5, 0.03, 40], "#5CAC52", "herbe"); }
-export function fixe(ou: string, _d: Donnees): ListeO { const L = liste(); FAIRE[ou as Ou]?.(L); return L; }
+export function fixe(ou: string, _d: Donnees): ListeO { const L = liste(); FAIRE[ou as Ou]?.(L); return tronconne(L); }
 export { coupe, mel, porte };
