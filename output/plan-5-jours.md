@@ -1,6 +1,8 @@
-# MODE CONTINU, en cours
+# PAUSE APRÈS ZIDANE (ordre de Gabriel, 23 décembre 2026 au soir, limites d'usage)
 
-Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 décembre 2026). Un commit poussé dès qu'un lot ou une longue est fini et contrôlé.
+On finit seulement les longues Muhammad Ali, Marie Curie et Zinédine Zidane, puis plus rien n'est lancé tant que Gabriel ne le demande pas (`docs/ORDRES-REEL-23-DEC.md`, fin). Rien n'est supprimé : décors, voix, récits et sources restent dans le dépôt. Les fabrications en cours des lots 39, 40 et 41 et la vidéo test ont été arrêtées le 23 décembre vers 23 h 10.
+
+Avant la pause : production lot après lot, une longue entre chaque lot (ordre du 22 décembre 2026). Un commit poussé dès qu'un lot ou une longue est fini et contrôlé.
 
 | Ordre | Quoi | Statut | Problèmes |
 |---|---|---|---|
@@ -24,7 +26,7 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 17 | Longue Serena Williams (9 min 33) | voix, 37 faits vérifiés, outils de tennis 3D et régie faits, décors à faire | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
 | 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | textes et direction écrits | voix : quota ElevenLabs |
-| test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, après la longue Ali |
+| test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | **en pause**, à la demande de Gabriel |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | à faire | voix : quota ElevenLabs |
 
 **Voix ElevenLabs** : toutes les voix sont enregistrées jusqu'au lot 44 et à la longue Serena. Le quota du mois est presque vide ; recharge le 14 janvier 2027. Rien ne sera fait avec une voix locale.
