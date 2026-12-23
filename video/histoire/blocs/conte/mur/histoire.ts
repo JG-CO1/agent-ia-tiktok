@@ -18,17 +18,18 @@ export const DECOUPE = [
   ["boum", 10, 0], ["allez", 10, 4], ["chat", 10, 7], ["arrete", 10, 15], ["question", 11, 0],
 ] as const satisfies ReadonlyArray<readonly [string, number, number]>;
 export const H = horloge(DECOUPE);
-export type Plan = (typeof DECOUPE)[number][0];
-export const seg = (d: Donnees, T: number): Plan => H.seg(d, T) as Plan;
+/** « affiche1 / affiche2 » : deux scènes posées pour les miniatures, hors du film (T = 200 et T = 300). */
+export type Plan = (typeof DECOUPE)[number][0] | "affiche1" | "affiche2";
+export const seg = (d: Donnees, T: number): Plan => (T >= 300 ? "affiche2" : T >= 200 ? "affiche1" : (H.seg(d, T) as Plan));
 
 // ------------------------------------------------------------------ Mesures
 /** échelles : Adam, madame Rosa */ export const EA = 0.78, ER = 0.94;
 /** mur : hauteur, demi-épaisseur ; ballon */ export const HM = 6, EP = 0.35, R = 0.3;
-/** l'endroit d'où il tire, et la fente au ras du sol */ export const TIR: V3 = [0, 0, 5.6], FENTE: V3 = [1.72, 0.62, EP];
+/** l'endroit d'où il tire, et la fente au ras du sol */ export const TIR: V3 = [0, 0, 5.6], FENTE: V3 = [1.4, 1.1, EP];
 /** but rouillé : ligne, demi-largeur, hauteur */ export const BUT = { z: -8.2, l: 2.35, h: 2.95 };
 /** lampadaire de la rue : pied, tête */ export const LAMPE: V3 = [-3.1, 0, 2.3], TETE_LAMPE: V3 = [-2.05, 5.25, 2.3];
 export const CAM0 = { pos: [-3.7, 8.3, 0.05] as V3, look: [3.1, 1.3, 0.02] as V3, fov: 62 };
-/** les deux gants de l'image 0, de l'autre côté du mur */ export const GANTS0: V3 = [2.9, 2.75, -1.62];
+/** les deux gants de l'image 0, de l'autre côté du mur */ export const GANTS0: V3 = [2.5, 3.9, -1.28];
 /** madame Rosa couchée : pieds et cap ; le ballon jamais renvoyé ; le fauteuil renversé */
 export const ROSA_L: V3 = [-0.75, 0.27, -4.1], RY_L = 0.3, BALLE_L: V3 = [0.55, R, -4.7], CHAISE_L: V3 = [1.75, 0, -6.1];
 export const ADAM_L: V3 = [-2.95, 0, -5.95], RY_AL = 1.05;
@@ -40,7 +41,7 @@ export const ADAM_L: V3 = [-2.95, 0, -5.95], RY_AL = 1.05;
 type Ev = ReturnType<typeof calc>;
 const memo = new WeakMap<object, Ev>();
 function calc(d: Donnees) {
-  const c = Object.fromEntries(DECOUPE.map(([n, s, k]) => [n, cut(d, s, k)])) as Record<Plan, number>;
+  const c = { ...Object.fromEntries(DECOUPE.map(([n, s, k]) => [n, cut(d, s, k)])), affiche1: 200, affiche2: 300 } as Record<Plan, number>;
   const w = (s: number, k: number) => t(d, s, k);
   const boum = w(10, 2);
   return {
@@ -72,9 +73,9 @@ export function J(d: Donnees): Record<string, Trajet> {
       compte: trajet([[0, 5.2], [0.05, 7.4]], e.c.compte - 0.1, 2.0, { ry0: 0, ryFin: 0 }),
       traces: trajet([[-0.2, -1.5], [0.7, -2.6], [2.5, -3.2], [2.3, -4.6]], e.c.traces - 0.4, 1.5, { ry0: PI }),
       terre: trajet([[1.0, -3.2], [-0.2, -2.9], [-2.6, -3.7], [ADAM_L[0], ADAM_L[2]]], e.c.terre - 1.15, 4.6, { ry0: PI, ryFin: RY_AL }),
-      jogger: trajet([[4.6, 1.35], [-7, 1.35]], e.c.vu - 0.55, 3.4),
-      dame: trajet([[-3.9, 2.3], [6, 2.3]], e.c.vu - 0.7, 1.5),
-      voisin: trajet([[3.3, 3.2], [-6, 3.2]], e.c.vu - 0.7, 1.3),
+      jogger: trajet([[4.4, 1.4], [-7, 1.4]], e.c.vu - 0.55, 3.4),
+      dame: trajet([[-3.6, 2.5], [6, 2.5]], e.c.vu - 0.7, 1.5),
+      voisin: trajet([[2.6, 3.6], [-6, 3.6]], e.c.vu - 0.7, 1.3),
     }));
   }
   return r;
@@ -100,12 +101,14 @@ export const PL = {
   revenu: [0.05, 0, 7.4] as V3, herbe: [0.35, 0, 5.2] as V3, retire: [0, 0, 5.4] as V3, propre: [0, 0, 5.9] as V3, soirs: [-0.35, 0, 5.4] as V3, ryPropre: PI,
   creve: [-0.1, 0, 6.2] as V3, rustine: [-0.75, 0, 6.0] as V3,
 };
+/** La caméra de l'image 0 : elle recule et s'élève devant le ballon qui arrive. */
+export const camCrete = (T: number) => { const k = 1 - (1 - borne(T / 0.75)) ** 2; return { pos: [CAM0.pos[0] - 1.25 * k, CAM0.pos[1] + 0.95 * k, CAM0.pos[2] + 0.1 * k] as V3, look: [CAM0.look[0] - 0.9 * k, CAM0.look[1] + 0.5 * k, CAM0.look[2] + 0.2 * k] as V3, fov: CAM0.fov }; };
 export function balle(d: Donnees, T: number): Balle | null {
   const e = E(d), s = seg(d, T), u = T - e.c[s];
   const pied = auPied(TIR, PI);
   switch (s) {
     case "crete": { // en plein vol vers nous, puis il frôle l'objectif et tombe du côté de la rue
-      const k = lisse(borne(T / 0.5)), q = lisse(borne((T - 0.42) / 0.42)), a = devant(CAM0, mel(-0.16, 0.02, k) + 2.9 * q, mel(0.02, 0.16, k) - 0.5 * q, mel(2.15, 1.28, k) - 0.1 * q);
+      const k = borne(T / 0.5) ** 1.35, q = lisse(borne((T - 0.46) / 0.4)), a = devant(camCrete(T), mel(-0.18, 0.04, k) + 3.8 * q, mel(0.02, 0.02, k) - 0.6 * q, mel(2.15, 0.76, k));
       return { p: a, rot: tourne(T, 10) };
     }
     case "personne": { const a: V3 = [0.6, 9.2, -0.9], b: V3 = [0.8, R, 2.6], t1 = e.c.personne + 0.62; if (T < t1) return { p: vol(T, e.c.personne - 0.25, t1, a, b, 1.3), rot: tourne(T) }; const m = auVentre(PL.personne, PI); return { p: vol(T, t1, t1 + 0.42, b, m, 0.45), rot: tourne(T, 5) }; }
@@ -132,7 +135,9 @@ export function balle(d: Donnees, T: number): Balle | null {
       if (T < e.tape3) return { p: pied, rot: [0, 0, 0] };
       return { p: vol(T, e.tape3, e.tape3 + 0.6, pied, [0.3, 9.4, 0.4], 0.6), rot: tourne(T, 14) };
     }
-    case "haut": return { p: vol(T, e.c.haut - 0.12, e.c.haut + 1.0, [0.1, 5.2, 3.9], [0.55, 3.2, -4.4], 3.6), rot: tourne(T, 9) };
+    case "haut": return { p: vol(T, e.c.haut - 0.12, e.c.haut + 1.0, [0.1, 5.2, 3.9], [0.55, 2.6, -4.6], 2.2), rot: tourne(T, 9) };
+    case "affiche1": return { p: [1.0, 3.0, 9.0], rot: [0.5, 0.4, 0.2] };
+    case "affiche2": return { p: [0.75, R, 1.5], rot: [-0.3, -0.12, 0.16], etoile: true };
     case "compte": case "trois": return null;
     case "revenu": { const m = auVentre(PL.revenu, 0); return { p: vol(T, e.recu2 - 0.95, e.recu2, [0.9, 5.0, -3.4], m, 4.6), rot: T < e.recu2 ? tourne(T, 8) : [0.3, 0.5, 0] }; }
     case "vide": return null;
@@ -191,7 +196,7 @@ export const DEMI = 0.62;
 /** L'arrêt : le fauteuil dérape vers la lucarne, puis bascule sur une roue. */
 function derape(d: Donnees, T: number): Chaise {
   const e = E(d), a = e.tirFin + 0.12, k = k01(T, a, e.arret + 0.06), pen = 0.46 * k01(T, a + 0.12, e.arret) * (1 - k01(T, e.arret + 0.5, e.arret + 0.95));
-  return { p: [mel(-1.05, 0.42, k), 0, -7.25], ry: mel(0.55, 0.0, k01(T, a, e.arret - 0.1)), pen, roue: 1.6 * k / DEMI };
+  return { p: [mel(-1.15, 0.3, k), 0, -7.25], ry: mel(0.55, 0.0, k01(T, a, e.arret - 0.1)), pen, roue: 1.6 * k / DEMI };
 }
 export function chaise(d: Donnees, T: number): Chaise | null {
   const s = seg(d, T), e = E(d);
@@ -199,7 +204,7 @@ export function chaise(d: Donnees, T: number): Chaise | null {
   if (["rosa", "moi", "pas"].includes(s)) return { p: [2.5, 0, -6.3], ry: 0.35, pen: 0, roue: 0 };
   if (s === "boum" || s === "allez" || s === "chat") return { p: [0, 0, -6.2], ry: 0.06 * Math.sin(T * 1.7), pen: 0, roue: 0.2 * Math.sin(T * 1.7) };
   if (s === "arrete") return derape(d, T);
-  if (s === "question") return { p: [1.02, 0, 0.05], ry: PI + 0.1, pen: 0, roue: 0 };
+  if (s === "question") { const v = k01(T, e.tourne + 0.7, e.tourne + 1.3); return { p: [1.25, 0, 0.05], ry: PI + 0.1 + 0.72 * v, pen: 0, roue: 0.5 * v }; }
   return null;
 }
 /** Repère du fauteuil (sol, entre les roues ; +z = devant), bascule comprise. */
@@ -218,6 +223,7 @@ export function lampe(d: Donnees, T: number): number {
   if (["crete", "personne", "renvoie", "seul", "pote"].includes(s)) return 0;
   if (s === "tape") return k01(T, e.soir, e.soir + 0.12) * (1 - 0.7 * k01(T, e.soir + 0.14, e.soir + 0.2) * (1 - k01(T, e.soir + 0.3, e.soir + 0.38)));
   if (s === "rien") { const b = (a: number) => k01(T, a, a + 0.08) * (1 - k01(T, a + 0.24, a + 0.36)); return 1 - 0.75 * b(e.toujours - 0.75) - 0.75 * b(e.toujours + 0.1); }
+  if (s === "affiche1") return 0;
   return 1;
 }
 /** Lumière bleue des secours, au loin : une pulsation douce toutes les 0,9 s. */

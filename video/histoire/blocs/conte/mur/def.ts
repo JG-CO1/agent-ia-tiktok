@@ -29,8 +29,9 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     if (s === "pas") L.push({ p: [-4.2, 3.4, -3.0], c: "#3A78FF", i: 34 * sec, dd: 12 }, { p: [3.4, 3.0, -2.6], c: "#4A84FF", i: 16 * sec, dd: 9 }, { p: [0.2, 2.6, -3.2], c: "#FFE2BC", i: 7, dd: 7 });
     return { ...J, ciel: ciel(J, "#7A9ACC", "#C2D2E4", "#FFE6C4", [-0.6, 0.4, 0.4], "#FFE2B4", { nuages: 0.6, halo: 0.4 }), envI: 0.46, hemi: doux ? ["#E2E8F6", "#A8A47A", 0.88] : ["#E8EEF6", "#B0A87A", 0.9], soleil: { dir: s === "traces" ? [-0.75, 0.62, 0.25] : [-0.55, 0.62, 0.55], c: "#FFE2B0", i: s === "pas" ? 1.6 : 2.3, ombre: 0.68, zone: s === "traces" ? 30 : undefined }, appoint: ["#FFF0DC", 0.2], lampes: L };
   }
-  if (["tire", "trois", "rien", "normal", "grimpe"].includes(s)) { // le soir où rien ne revient : le bleu tombe
+  if (["tire", "trois", "rien", "normal", "grimpe", "affiche2"].includes(s)) { // le soir où rien ne revient : le bleu tombe
     const n = s === "rien" ? k01(T, e.rien, e.toujours + 1) : s === "tire" || s === "trois" ? 0 : 0.6;
+    if (s === "affiche2") L.push({ p: [1.0, 2.6, 2.6], c: "#FFD6A4", i: 10, dd: 7 });
     if (s === "normal") L.push({ p: [1.6, 2.6, 3.0], c: "#FFD6A4", i: 7, dd: 7 });
     if (s === "trois" || s === "rien") L.push({ p: [-1.7, 3.4, 10.2], c: "#FFD9A8", i: 8 * (0.45 + 0.55 * on), dd: 8 });
     return { ...S, ciel: ciel(S, n > 0.5 ? "#1E2A62" : "#34408A", n > 0.5 ? "#5A5AA4" : "#A8709E", n > 0.5 ? "#D88A86" : "#FFAE7A", [-0.85, 0.14, 0.3], "#FF9A60", { nuages: 0.5, halo: 0.35 }), envI: 0.42, hemi: [n > 0.5 ? "#8E96D8" : "#BCA4D0", "#4E4460", mel(0.78, 0.7, n)], soleil: { dir: [-0.75, 0.42, 0.3], c: n > 0.5 ? "#9AA6F0" : "#FF9C6C", i: mel(1.7, 1.0, n), ombre: 0.62 }, appoint: ["#FFDCC0", 0.22], lampes: L };

@@ -233,7 +233,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const u = s === "pere" ? k01(T, e.leve, e.leve + 0.4) : 0, san = sursaut(T, e.sante, 9, 0.2);
       if (s === "pere") A.push(papaTable(T, G(TAB.loin), u, u > 0.5 ? F("joie", "haut", "rire") : F("normal", "doux", "sourire", [0, 0]), { ...QG, tete: [0.04, -0.06 * u, 0.05 * san] }));
       if (s === "pere" && horsGrille(T)) { // miniature 1 : elle se retourne vers nous, tasse levée ; lui, lumineux, juste derrière la vitre
-        A.push(jadeF(T, 1, F("joie", "haut", "rire", [0, 0], ["joues"]), { p: [-1.44, 0, 1.2], ry: PI - 0.12, tete: [0.08, -0.16, 0.08], haut: [-0.78, 1.5, 0.5], q: { ouv: 1 } })); break;
+        A.push(jadeF(T, 1, F("joie", "haut", "rire", [0, 0], ["joues"]), { p: [-1.44, 0, 1.2], ry: PI - 0.12, tete: [0.08, -0.16, 0.08], haut: [-0.78, 1.5, 0.5] })); break;
       }
       if (s === "pere") A.push(jadeF(T, k01(T, e.sante + 0.05, e.sante + 0.4) * 0.8, F("grand", "haut", "o"), { p: [-0.62, 0, 1.42], tete: [0.12, -0.02, 0], main: [0.45, 1.0, 0.7], q: { o: { etat: roule } } }));
       break;

@@ -2,9 +2,10 @@
 import { feuilles, impacts, lampadaire, neige, nuance, pluie, poussiere, gouttes, eclats } from "../atelier/decors";
 import { bx, cy, liste, pq, repereEcran, sp, tube, type ListeO } from "../atelier/dessin";
 import { texHaloChaud } from "../atelier/toile";
-import { PI, alea, borne, fen, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
+import { PI, alea, borne, fen, k01, mel, tr, type V3 } from "../fleurs/poses";
 import { chat } from "../sapin/objets";
-import { BANC, BUT, CAM0, E, EP, FENTE, GANTS0, HM, LAMPE, balle, bleu, chaise, lampe, matChaise, seg, type Donnees } from "./histoire";
+import { boutJeune, cibleArret } from "./acteurs";
+import { BANC, BUT, E, EP, FENTE, GANTS0, HM, LAMPE, balle, chaise, lampe, matChaise, seg, type Balle, type Donnees } from "./histoire";
 import { cartons } from "./lieux";
 import { C, ballonA, camion, fauteuil, gant, oeilFente } from "./objets";
 import { texMarques, texPhoto, texScore } from "./toile";
@@ -33,13 +34,13 @@ const BRIQUES: Brique[] = (() => {
     const x = i * 0.62 + (j % 2 ? 0.31 : 0), y = 0.13 + j * 0.26, k = r.length;
     if (y < marche(x) || (j < 2 && Math.abs(x - BANC.x) < 0.9)) continue;
     const dx = x - IMPACT[0], dy = y - IMPACT[1], q = Math.hypot(dx, dy), f = 1.25 / (1 + q * 0.13);
-    r.push({ p: [x, y, 0], c: nuance("#B85A3E", 0.8 + 0.36 * alea(k * 3.7)), t: q / 24, v: [dx * (1.0 + 0.7 * alea(k)) + (alea(k * 5) - 0.5) * 2.2, 2.6 + dy * 0.9 + 3.2 * alea(k * 7), (5.2 + 6.5 * alea(k * 11)) * f], r: [alea(k * 13) * 9 - 4.5, alea(k * 17) * 7 - 3.5, alea(k * 19) * 9 - 4.5], s: [0.612, 0.252, EP * 2] });
+    r.push({ p: [x, y, 0], c: nuance("#B85A3E", 0.8 + 0.36 * alea(k * 3.7)), t: q / 24, v: [dx * (1.0 + 0.7 * alea(k)) + (alea(k * 5) - 0.5) * 2.2, 2.6 + dy * 0.9 + 3.2 * alea(k * 7), (3.6 + 4.6 * alea(k * 11)) * f], r: [alea(k * 13) * 9 - 4.5, alea(k * 17) * 7 - 3.5, alea(k * 19) * 9 - 4.5], s: [0.612, 0.252, EP * 2] });
   }
   for (let i = -8; i <= 8; i++) { const x = i * 0.9, k = 900 + i; r.push({ p: [x, HM - 0.04, 0], c: "#C9B9A2", t: Math.hypot(x, 3.5) / 24, v: [x * 1.1, 5.5 + 2 * alea(k), 5 + 3 * alea(k * 3)], r: [alea(k) * 6 - 3, 1, alea(k * 5) * 6 - 3], s: [0.86, 0.2, 0.9] }); }
   return r;
 })();
 /** Temps du ralenti : l'éclatement est franc, puis tout flotte, puis tout retombe. */
-const ralenti = (u: number) => (u <= 0 ? 0 : u < 0.1 ? u : u < 1.05 ? 0.1 + (u - 0.1) * 0.34 : 0.423 + (u - 1.05) * 0.95);
+const ralenti = (u: number) => (u <= 0 ? 0 : u < 0.1 ? u : u < 1.05 ? 0.1 + (u - 0.1) * 0.34 : 0.423 + (u - 1.05) * 1.35);
 export function briques(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const t0 = E(d).boum, G = 11;
   for (const [i, b] of BRIQUES.entries()) {
@@ -48,7 +49,7 @@ export function briques(L: ListeO, d: Donnees, T: number, cam: Cam): void {
     let x = b.p[0] + b.v[0] * u, z = b.p[2] + b.v[2] * u, y = b.p[1] + b.v[1] * u - (G / 2) * u * u;
     // elles s'écartent d'Adam et de l'objectif
     const da = x + 0.95, za = 1 - borne(Math.abs(z - 6.6) / 2.6); if (za > 0 && Math.abs(da) < 1.35) x = -0.95 + Math.sign(da || 1) * mel(Math.abs(da), 1.35, za);
-    const dc = Math.hypot(x - cam.pos[0], y - cam.pos[1], z - cam.pos[2]); if (dc < 1.7 || z > cam.pos[2] - 1.2) continue;
+    const dc = Math.hypot(x - cam.pos[0], y - cam.pos[1], z - cam.pos[2]); if (dc < 2.7 || z > cam.pos[2] - 2.2) continue;
     const pose = y < 0.14; if (pose) { y = 0.13; const h = b.p[1] - 0.13, tc = (b.v[1] + Math.sqrt(b.v[1] ** 2 + 2 * G * h)) / G, ex = 0.25 * (1 - Math.exp(-(u - tc) * 5)); x = mel(x, b.p[0] + b.v[0] * (tc + ex), 1); z = b.p[2] + b.v[2] * (tc + ex); }
     if (Math.abs(x + 0.95) < 0.9 && Math.abs(z - 6.6) < 0.9) continue;
     const e = i % 3 === 0 ? 0.62 : 1;
@@ -67,10 +68,17 @@ export function briques(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   poussiere(L, T * 3, { c: [0, 2.6, 3], s: [7, 5, 7] }, 90, "#FFE09A", 1.5 * (1 - 0.6 * k01(u, 1.2, 2.4)));
 }
 
+/** Le tir de l'arrêt : il passe au ras de l'objectif et finit exactement dans le gant. */
+function balleArret(d: Donnees, T: number): Balle | null {
+  const e = E(d), q = cibleArret(d), a: V3 = [0.9, 0.7, 0.4], k = borne((T - e.tirFin) / (e.arret - e.tirFin)); if (T < e.tirFin) return null;
+  const f = 1 - (1 - k) ** 1.25; return { p: [mel(a[0], q[0], f), mel(a[1], q[1], f) + 1.6 * f * (1 - f), mel(a[2], q[2], f)], rot: [-10 * (T - e.arret) + 0.2, 0.1, 0.3], etoile: true };
+}
 // ------------------------------------------------------------------ Tout le reste
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
-  const L = liste(), e = E(d), s = seg(d, T), u = T - e.c[s], b = balle(d, T);
+  const L = liste(), e = E(d), s = seg(d, T), b = s === "arrete" ? balleArret(d, T) : balle(d, T);
   if (b && !(s === "arrete" && T >= e.arret)) ballonA(L, b);
+  if (s === "affiche1") for (const c of [1, -1] as const) { const Q = tr(null, [0.1 + c * 1.15, 5.75, -0.75], [PI, 0, -c * 0.26]); gant(L, tr(Q, [0, 0, 0], undefined, 3.1), c, 0.9); bx(L, [0, 1.1, 0], [0.85, 2.0, 0.6], C.survetR, "tissu", undefined, Q, undefined, N); }
+  if (s === "affiche2") { bx(L, [FENTE[0], FENTE[1], EP + 0.02], [0.92, 0.4, 0.05], "#120E10", "mat", undefined, null, undefined, N); for (const c of [-1, 1]) bx(L, [FENTE[0] + 0.1 * c, FENTE[1] + 0.235 * c, EP + 0.04], [0.98, 0.09, 0.09], "#8E3E2A", "beton", [0, 0, 0.03], null, undefined, N); oeilFente(L, tr(null, [FENTE[0], FENTE[1], EP + 0.06], undefined, 1.75), 1, -0.6); }
   if (s === "crete") { // deux gants sortent de l'ombre ; ils viennent de renvoyer
     const k = k01(T, 0.05, 0.7), v = Math.sin(T * 9) * 0.05;
     for (const c of [1, -1] as const) {
@@ -91,28 +99,26 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (s === "neige") { neige(L, T, { c: [0, 4, 4], s: [8, 9, 9] }, 230, 1.5); gouttes(L, T, e.neige1, [-0.35, 1.2, 4.9], { n: 20, v: 2.4, dir: [0, 0.8, 0], c: "#FFFFFF", e: 0.11 }); }
   if (s === "creve") for (let i = 0; i < 9; i++) { const k = (T - e.creve - 0.03 * i) / 0.5; if (k > 0 && k < 1 && b) sp(L, [b.p[0] + (0.35 + 0.9 * k) * Math.cos(i * 0.7 - 0.4), 0.22 + 0.35 * k * alea(i), b.p[2] + (0.35 + 0.9 * k) * Math.sin(i * 0.7 - 0.4)], [0.16 * (1 - k) + 0.04, 0.16 * (1 - k) + 0.04, 0.16 * (1 - k) + 0.04], "#F6F2EA", "verre"); }
   if (s === "rustine") eclats(L, T, e.bond1, [0.35, 0.05, 7.5], { n: 12, v: 1.8, c: ["#E0CDB0"], k: "mat", e: 0.06, plat: false });
-  if (s === "rien") { const k = T - e.attend - 0.1; if (k > -0.6) bx(L, [0.35 + 0.35 * Math.sin(k * 2.4), Math.max(0.02, 2.75 - 1.5 * (k + 0.6)), 8.35], [0.24, 0.02, 0.17], "#E8893A", "papier", [0.7 * Math.sin(k * 3), k * 2, 0.6 * Math.cos(k * 2.6)], null, undefined, N); for (let i = 0; i < 12; i++) { const x = ((alea(i) * 14 + T * 3.4 * (0.7 + alea(i * 3))) % 14) - 7; bx(L, [x, 0.12 + 0.3 * Math.abs(Math.sin(T * 5 + i)), 2 + 4.5 * alea(i * 5)], [0.17, 0.02, 0.12], ["#D8893A", "#B8542E"][i % 2], "papier", [T * 5 + i, i, T * 3], null, undefined, N); } }
+  if (s === "rien") { const k = T - e.attend - 0.1; if (k > -0.6) bx(L, [1.25 + 0.3 * Math.sin(k * 2.4), Math.max(0.02, 3.0 - 1.25 * (k + 0.6)), 8.2], [0.24, 0.02, 0.17], "#E8893A", "papier", [0.7 * Math.sin(k * 3), k * 2, 0.6 * Math.cos(k * 2.6)], null, undefined, N); for (let i = 0; i < 12; i++) { const x = ((alea(i) * 14 + T * 3.4 * (0.7 + alea(i * 3))) % 14) - 7; bx(L, [x, 0.12 + 0.3 * Math.abs(Math.sin(T * 5 + i)), 2 + 4.5 * alea(i * 5)], [0.17, 0.02, 0.12], ["#D8893A", "#B8542E"][i % 2], "papier", [T * 5 + i, i, T * 3], null, undefined, N); } }
   if (s === "grimpe") for (let i = 0; i < 4; i++) eclats(L, T, e.c.grimpe + 0.12 + i * 0.26, [-0.35 + (i % 2 ? 0.2 : -0.2), 1.6 + i * 1.1, 0.5], { n: 7, v: 1.2, dir: [0, -0.2, 0.7], c: ["#C2684A", "#E0CDB0"], k: "mat", e: 0.08, plat: false, g: i * 40 });
   if (["jardin", "tout"].includes(ou)) {
-    for (let i = 0; i < 5; i++) { const x = -3 + 6 * alea(i * 3) + Math.sin(T * 0.9 + i * 2) * 1.1, y = 1.3 + 0.5 * Math.sin(T * 1.7 + i), z = -3 - 3.5 * alea(i * 7) + Math.cos(T * 0.8 + i) * 0.7, w = 0.9 * Math.sin(T * 15 + i); for (const c of [-1, 1]) bx(L, [c * 0.08, 0, 0], [0.16, 0.02, 0.14], ["#FFFFFF", "#FFD23A"][i % 2], "papier", [0, 0, c * w], tr(null, [x, y, z], [0, T + i, 0]), undefined, N); }
+    for (let i = 0; i < 5; i++) { const x = -3 + 6 * alea(i * 3) + Math.sin(T * 0.9 + i * 2) * 1.1, y = (e.c.gaucher < T ? 3.1 : 1.3) + 0.5 * Math.sin(T * 1.7 + i), z = -3 - 3.5 * alea(i * 7) + Math.cos(T * 0.8 + i) * 0.7, w = 0.9 * Math.sin(T * 15 + i); for (const c of [-1, 1]) bx(L, [c * 0.08, 0, 0], [0.16, 0.02, 0.14], ["#FFFFFF", "#FFD23A"][i % 2], "papier", [0, 0, c * w], tr(null, [x, y, z], [0, T + i, 0]), undefined, N); }
     poussiere(L, T, { c: [0, 1.8, -4.5], s: [9, 3.4, 7] }, 40, "#FFF0C0", 1.2);
   }
   if (s === "fauteuil" && T > e.saute + 0.6) eclats(L, T, e.saute + 0.6, [-0.45, 0.1, -2.0], { n: 26, v: 2.6, dir: [0, 0.9, 0], c: ["#8CB244", "#C4BC5C", "#7A5530"], k: "mat", e: 0.12, plat: false });
-  if (s === "gardienne") { if (T > e.couleur) eclats(L, T, e.couleur + 0.5, [0.3, 0.1, -0.2], { n: 34, v: 3, dir: [0.4, 0.8, 0.3], c: ["#72BE46", "#5AA83A", "#8A6A3E"], k: "mat", e: 0.12, plat: false }); L.p.push({ m: repereEcran(cam, 1.2, 0.5, 0.5, 1.02 + 0.55 * k01(T, e.couleur - 0.02, e.couleur + 0.42), 9 / 16), tex: texPhoto(), alpha: true, brut: 0.95, opac: 1, dessus: true }); const x = k01(T, e.couleur, e.couleur + 0.6), p: V3 = [mel(1.15, 1.6, x), mel(2.55, 2.3, x) - 1.5 * k01(T, e.couleur + 0.5, e.couleur + 0.85), -0.25]; ballonA(L, { p, rot: [T > e.couleur ? -5 * T : 0, 0, 0.3] }, 1); if (T < e.couleur) griser(L); }
+  if (s === "gardienne") { if (T > e.couleur) eclats(L, T, e.couleur + 0.5, [0.3, 0.1, -0.2], { n: 34, v: 3, dir: [0.4, 0.8, 0.3], c: ["#72BE46", "#5AA83A", "#8A6A3E"], k: "mat", e: 0.12, plat: false }); L.p.push({ m: repereEcran(cam, 1.2, 0.5, 0.5, 1.02 + 0.55 * k01(T, e.couleur - 0.02, e.couleur + 0.42), 9 / 16), tex: texPhoto(), alpha: true, brut: 0.95, opac: 1, dessus: true }); const n = T < e.couleur, m = boutJeune(d, T), pr = 1 - k01(T, e.couleur + 0.05, e.couleur + 0.24), p: V3 = n ? [m[0] + 0.95, m[1] + 0.42, m[2] + 0.1] : [m[0] + 0.95 * pr, m[1] + 0.42 * pr, m[2] + 0.1]; ballonA(L, { p, rot: [T > e.couleur ? -5 * T : 0, 0, 0.3] }, 1); if (T < e.couleur) griser(L); }
   if (ou === "boum") briques(L, d, T, cam);
-  if (["allez", "chat"].includes(s) || (s === "arrete" && T > 0)) leChat(L, d, T);
+  if (["allez", "chat"].includes(s) || s === "arrete") leChat(L, d, T);
   if (s === "arrete") { // sillage du tir, herbe arrachée par la roue, gouttes de l'arrosage
-    if (T < e.arret) for (let i = 1; i < 6; i++) { const q = balle(d, T - i * 0.03); if (q && T - i * 0.03 > e.tirFin) sp(L, q.p, [0.5 - i * 0.07, 0.5 - i * 0.07, 0.5 - i * 0.07], "#FFE2B0", "verre"); }
+    if (T < e.arret) for (let i = 1; i < 6; i++) { const q = balleArret(d, T - i * 0.03); if (q) sp(L, q.p, [0.5 - i * 0.07, 0.5 - i * 0.07, 0.5 - i * 0.07], "#FFE2B0", "verre"); }
     const c = chaise(d, T)!; for (let i = 0; i < 5; i++) eclats(L, T, e.tirFin + 0.18 + i * 0.1, [c.p[0] - 0.3 - 0.2 * i, 0.08, -7.1], { n: 14, v: 3.2, dir: [-0.6, 0.9, 0.5], c: ["#82C848", "#5AA83A", "#7A5530"], k: "mat", e: 0.13, plat: false, g: i * 50, temps: 0.8 });
-    gouttes(L, T, e.arret, balle(d, T)!.p, { n: 34, v: 3.4, dir: [-0.1, 0.5, 0.4], c: "#D8F2FF", e: 0.1 });
+    gouttes(L, T, e.arret, cibleArret(d), { n: 34, v: 3.4, dir: [-0.1, 0.5, 0.4], c: "#D8F2FF", e: 0.1 });
   }
   if (ou === "fete" || ou === "boum") { // confettis de fanions, papillons, ballons de baudruche
     if (s !== "boum" || T > e.boum + 0.5) for (const [i, c] of [C.orange, C.etoile, C.gant, "#E4506A"].entries()) { const x = (i % 2 ? 1 : -1) * (4.9 + 0.3 * i), y = 4.4 + 0.25 * Math.sin(T * 1.3 + i) + 0.3 * i, z = -4 - i * 1.1; sp(L, [x, y, z], [0.7, 0.86, 0.7], c, "lisse"); tube(L, [x, y - 0.44, z], [x * 0.97, 0.8, z], 0.03, "#FFFFFF"); }
     if (s === "question") poussiere(L, T, { c: [0, 1.8, -3], s: [8, 3.4, 8] }, 60, "#FFE2A0", 1.5);
   }
   if (s === "question") for (let i = 0; i < 6; i++) { const x = -4 + 8 * alea(i * 3) + 0.6 * T * (alea(i) - 0.3), y = 9 + 1.6 * alea(i * 5), w = 0.35 * Math.sin(T * 9 + i); for (const c of [-1, 1]) bx(L, [c * 0.17, 0, 0], [0.36, 0.03, 0.1], "#3A3048", "mat", [0, 0, c * (0.25 + w)], tr(null, [x, y, -12]), undefined, N); }
-  if (["allez", "chat", "arrete", "question", "boum"].includes(s)) void cy;
-  void u; void bleu; void CAM0; void pt;
   return L;
 }
 /** Le chat de Rosa sur la barre ; d'un coup de patte il pousse une pelote : « il tire plus fort ». */

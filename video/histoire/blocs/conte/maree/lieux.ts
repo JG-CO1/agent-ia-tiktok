@@ -67,11 +67,11 @@ function ville(): ListeO {
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) maison(L, repere([s * (8.4 + i * 7.2), 0, 0.1], 0), { l: 6.4, h: 6.4 + 1.4 * alea(i * 3 + s), p: 7, c: PASTEL[(i * 2 + (s > 0 ? 1 : 4)) % 8], toit: TOITS[(i + (s > 0 ? 0 : 1)) % 4], volets: ["#3E6E8A", "#B8503A", "#4A7A5A"][(i + s + 3) % 3], porte: ["#2E5A7A", "#8A3A2A"][i % 2], lum: (k) => ((k + i) % 3 === 0 ? 0.7 : 0) });
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const z = 10.2 + i * 5.7; maison(L, repere([s * 4.5, xs(z + 2.4), z], (-s * PI) / 2), { l: 5.4, h: 5.6 + 1.5 * alea(i * 7 + s * 2 + 4), p: 6.5, c: PASTEL[(i * 3 + (s > 0 ? 0 : 2)) % 8], toit: TOITS[(i * 3 + (s > 0 ? 2 : 0)) % 4], volets: ["#3E6E8A", "#4A7A5A", "#B8503A", "#6A5A8A"][(i + (s > 0 ? 0 : 2)) % 4], porte: ["#A8402E", "#2E5A7A", "#3E6A4A"][(i + (s > 0 ? 0 : 1)) % 3], lum: (k) => ((k * 2 + i) % 3 === 0 ? 0.75 : 0) }); }
   // linge et fanions entre les façades
-  for (const [z, y, g] of [[12.4, 4.7, 0], [18.2, 4.1, 3], [24.4, 3.4, 5]]) { cable(L, [-4.4, y, z], [4.4, y, z], 0.5, 0.03, "#5A5048", 8); for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9; bx(L, [-4.4 + 8.8 * u, y - 0.5 * 4 * u * (1 - u) - 0.24, z], [0.42, 0.46, 0.03], ["#E8503A", "#F6EAD0", "#2F9AA8", "#F2B83A"][(i + g) % 4], "tissu", [0, 0, 0.06 * Math.sin(i * 2 + g)], null, undefined, F); } }
+  for (const [z, y, g] of [[18.6, 3.9, 3]]) { cable(L, [-4.4, y, z], [4.4, y, z], 0.5, 0.03, "#5A5048", 8); for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9; bx(L, [-4.4 + 8.8 * u, y - 0.5 * 4 * u * (1 - u) - 0.24, z], [0.42, 0.46, 0.03], ["#E8503A", "#F6EAD0", "#2F9AA8", "#F2B83A"][(i + g) % 4], "tissu", [0, 0, 0.06 * Math.sin(i * 2 + g)], null, undefined, F); } }
   for (const [x, z] of [[-3.7, 8.6], [3.7, 16.4], [-3.7, 24.6]]) lampadaire(L, [x, xs(z) + 0.1, z], x < 0 ? PI / 2 : -PI / 2, 0, 4.9);
   // panneau « passage de vagues » au coin du passage piéton
   const P = repere([2.72, -0.1 + 0.02, 7.5], PI); cy(L, [0, 1.5, 0], [0.11, 3.0, 0.11], "#7A8088", "metal", undefined, P, undefined, "poteau"); bx(L, [0, 3.0, 0.03], [1.36, 1.72, 0.07], "#E8ECEA", "tole", undefined, P, undefined, F); pq(L, [0, 3.0, 0.07], [1.28, 1.64], texPassage(), { M: P, rug: 0.5 }); pq(L, [0, 3.0, -0.012], [1.28, 1.64], texPassage(), { M: P, r: [0, PI, 0], rug: 0.5 });
-  for (const [x, z] of [[-3.3, 2.6], [3.4, 2.7], [6.5, 2.7], [-6.8, 2.6]]) { cy(L, [x, 0.42, z], [0.2, 0.84, 0.2], "#2E4A5A", "metal", undefined, null, undefined, "borne"); boule(L, [x, 0.9, z], 0.26, "#F2EEE0", "lisse"); }
+  for (const [x, z] of [[3.4, 2.7], [6.5, 2.7], [-6.8, 2.6]]) { cy(L, [x, 0.42, z], [0.2, 0.84, 0.2], "#2E4A5A", "metal", undefined, null, undefined, "borne"); boule(L, [x, 0.9, z], 0.26, "#F2EEE0", "lisse"); }
   banc(L, repere([-6.3, 0, 1.0], 0), 2.3, "#A8743E"); arbre(L, [9.4, -0.1, 7.6], 5.6, 0, { nu: true, g: 1 }); arbre(L, [-9.6, -0.1, 7.6], 5.2, 0, { nu: true, g: 4 });
   plage(L, Z1); return L;
 }
@@ -103,6 +103,7 @@ export const YEAU = 1.0;
 function voisin(): ListeO {
   const L = liste(), X = 4.3, Z = 3.6, H = 5.0;
   sol(L, 0, 0, 2 * X, 2 * Z, "#C08A50", "parquet"); const M = { c: "#8FB0A6", k: "papier" as Fam, plinthe: "#F2EAD8" };
+  bx(L, [0, H + 0.1, 0.4], [2 * X + 0.3, 0.2, 2 * Z + 1.2], "#E6E2D2", "platre", undefined, null, undefined, F);
   mur(L, [X, -Z], [-X, -Z], H, { ...M, cadre: "#FFF6E4", ouv: [{ d: 1.1, l: 2.0, h: 2.3, y: 1.65 }] }); mur(L, [X, Z], [X, -Z], H, M); mur(L, [-X, -Z], [-X, Z], H, M);
   bx(L, [2.2, 2.8, -Z - 0.1], [2.0, 2.3, 0.02], "#BFE0F2", "lum", undefined, null, 0.95, F); for (const x of [1.2, 2.2, 3.2]) bx(L, [x, 2.8, -Z], [0.09, 2.3, 0.12], "#FFF6E4", "bois", undefined, null, undefined, F); bx(L, [2.2, 2.9, -Z], [2.0, 0.09, 0.12], "#FFF6E4", "bois", undefined, null, undefined, F);
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [2.2 + s * (1.2 + i * 0.17), 2.7, -Z + 0.3 + 0.05 * (i % 2)], [0.2, 3.0, 0.1], i % 2 ? "#D88A3A" : "#E89A48", "tissu", undefined, null, undefined, F);
@@ -121,6 +122,7 @@ function boulangerie(): ListeO {
   const L = liste(), X = 6.4, Z = 3.4, H = 5.2;
   sol(L, 0, 0, 2 * X, 2 * Z + 3, "#EFE3CB", "carrelage"); for (let i = 0; i < 16; i++) for (let j = 0; j < 12; j++) if ((i + j) % 2) bx(L, [-X + 0.4 + i * 0.8, 0.003, -Z + 0.2 + j * 0.8], [0.8, 0.01, 0.8], "#8FB8AE", "sans", undefined, null, undefined, F);
   const M = { c: "#F0C88C", k: "platre" as Fam, soubassement: { h: 1.3, c: "#B2663E", k: "bois" as Fam }, plinthe: "#7A4228" };
+  bx(L, [0, H + 0.1, 0.9], [2 * X + 0.3, 0.2, 2 * Z + 2.2], "#F4E4C8", "platre", undefined, null, undefined, F); for (let i = 0; i < 6; i++) bx(L, [-5.4 + i * 2.16, H - 0.12, 0.9], [0.26, 0.26, 2 * Z + 2.0], "#8A5230", "bois", undefined, null, undefined, F);
   mur(L, [X, -Z], [-X, -Z], H, { ...M, cadre: "#7A4228", ouv: [{ d: 0.7, l: 3.1, h: 2.6, y: 1.2 }] }); mur(L, [-X, -Z], [-X, Z + 1], H, M); mur(L, [X, Z + 1], [X, -Z], H, M);
   // vitrine sur la rue
   bx(L, [X - 2.25, 2.5, -Z - 0.5], [3.4, 2.7, 0.05], "#CFE4EE", "lum", undefined, null, 0.8, F); for (let i = 0; i < 3; i++) bx(L, [X - 3.4 + i * 1.15, 1.9 + 0.3 * (i % 2), -Z - 0.4], [1.0, 1.5 + 0.6 * (i % 2), 0.06], ["#D98A78", "#7FAFC0", "#E8B45E"][i], "lum", undefined, null, 0.5, F); for (const x of [0.75, 2.25, 3.75]) bx(L, [X - x, 2.5, -Z], [0.1, 2.6, 0.16], "#7A4228", "bois", undefined, null, undefined, F);
@@ -143,6 +145,7 @@ export const LIT: V3 = [1.2, 0, -0.75];
 function chambre(): ListeO {
   const L = liste(), X = 3.6, Z = 2.8, H = 4.6;
   sol(L, 0, 0, 2 * X, 2 * Z + 2, "#A8703E", "parquet"); const M = { c: "#4E6E9A", k: "papier" as Fam, plinthe: "#E8E0D0", soubassement: { h: 1.2, c: "#E6D9C0", k: "bois" as Fam } };
+  bx(L, [0, H + 0.1, 0.6], [2 * X + 0.3, 0.2, 2 * Z + 1.6], "#E8DCC8", "platre", undefined, null, undefined, F);
   mur(L, [X, -Z], [-X, -Z], H, { ...M, cadre: "#F2EAD8", ouv: [{ d: 4.45, l: 1.9, h: 2.0, y: 1.6 }] }); mur(L, [-X, -Z], [-X, Z + 1], H, M); mur(L, [X, Z + 1], [X, -Z], H, M);
   for (const x of [-1.8, -0.9 - 0.85 + 0.0, -2.75]) void x; for (const x of [-2.75, -1.8, -0.85]) bx(L, [x, 2.6, -Z], [0.09, 2.0, 0.12], "#F2EAD8", "bois", undefined, null, undefined, F); bx(L, [-1.8, 2.62, -Z], [1.9, 0.08, 0.12], "#F2EAD8", "bois", undefined, null, undefined, F);
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [-1.8 + s * (1.12 + i * 0.15), 2.5, -Z + 0.28 + 0.05 * (i % 2)], [0.18, 2.7, 0.1], i % 2 ? "#C8503A" : "#D8624A", "tissu", undefined, null, undefined, F);
@@ -157,7 +160,8 @@ function chambre(): ListeO {
 // ------------------------------------------------------------------ La jetée de ses six ans : du bois, et rien autour
 export const JETEE = { y: 0.9, z: 0 };
 function jetee(): ListeO {
-  const L = liste(); for (let i = 0; i < 44; i++) bx(L, [0, JETEE.y - 0.06, JETEE.z - 0.17 - i * 0.36], [2.5, 0.12, 0.33], nuance("#A88460", 0.86 + 0.26 * alea(i)), "bois", [0, 0.01 * (alea(i * 3) - 0.5), 0], null, undefined, "sol");
+  const L = liste(); for (let i = 0; i < 44; i++) bx(L, [0, JETEE.y - 0.06, JETEE.z - 0.17 - i * 0.36], [2.5, 0.12, 0.33], nuance("#A88460", 0.86 + 0.26 * alea(i)), "bois", [0, 0.01 * (alea(i * 3) - 0.5), 0], null, undefined, F);
+  bx(L, [0, JETEE.y - 0.13, -8], [2.4, 0.14, 15.9], "#5E4630", "bois", undefined, null, undefined, "sol");
   for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { cy(L, [s * 1.2, 0.1, -0.4 - i * 2.9], [0.3, 2.7, 0.3], "#6A4E38", "bois", undefined, null, undefined, "pieu"); boule(L, [s * 1.2, 1.46, -0.4 - i * 2.9], [0.34, 0.16, 0.34], "#8A6A4E", "bois"); if (i < 5) cable(L, [s * 1.2, 1.3, -0.4 - i * 2.9], [s * 1.2, 1.3, -3.3 - i * 2.9], 0.24, 0.07, "#D8C8A0", 6); }
   bx(L, [0, JETEE.y - 0.32, -8], [0.05 * 2, 0.3, 15.4], "#6A4E38", "bois", undefined, null, undefined, F); botte(L, [-0.8, JETEE.y, -1.9], "#D8303A", 0.4); return L;
 }

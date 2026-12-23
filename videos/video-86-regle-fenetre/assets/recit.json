@@ -1,0 +1,241 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "fenetre",
+  "episode": "regle-fenetre",
+  "id": "regle-fenetre",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE REGARDER DEHORS LE SOIR DE NOËL… RÈGLE N°22",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de regarder dehors le soir de Noël… Règle n°22",
+    "bio": [
+      "Dans ma ville, le soir de Noël, on regarde pas par la fenêtre. Même si le sol tremble.",
+      "Moi, j'ai regardé. Et y'avait un œil de pierre, énorme, juste devant ma vitre."
+    ],
+    "question": "Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+    "rappel": "Règle n°23 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle22",
+      "#InThisTown",
+      "#Statue",
+      "#Mamie",
+      "#Noel"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai regardé par la fenêtre. Et y'avait un œil.",
+      "gardee": true
+    },
+    {
+      "texte": "La statue d'la place est partie. À pied."
+    },
+    {
+      "texte": "T'as déjà vu une trace de pied grande comme ta baignoire ?"
+    },
+    {
+      "texte": "Le soir de Noël, chez nous, on ferme les volets. Obligé."
+    },
+    {
+      "texte": "Une statue m'a fait « chut ». J'étais en pyjama."
+    }
+  ],
+  "twist": "Retour de la STATUE DE LA PLACE (règle n°3, notre règle la plus vue). Règle n°22 : le soir de Noël, on ne regarde pas dehors, même si ça tremble. Nino (12 ans, narrateur) s'ennuie chez sa mamie, enfermé dans sa chambre avec son téléphone : il regarde, et un œil de pierre géant le regarde aussi. La statue lui fait « chut » et repart ; il la suit en pyjama. Elle ne s'arrête que devant certaines maisons : elle pose la main sur le toit, doucement, et dedans ça s'allume. Ce sont tous les gens qui mangent seuls ce soir-là. « Alors pourquoi elle s'était arrêtée chez nous ? » Il regarde par la fenêtre, mais de dehors : mamie est seule à table, avec deux assiettes. « J'voulais pas t'déranger, mon grand. » Il s'assoit en face. « La règle, c'est pas : regarde pas dehors. C'est : regarde dedans. » Grand-mère ; pas de mère.",
+  "cloture": "Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "œil",
+    "statue",
+    "mamie",
+    "Noël",
+    "assiettes",
+    "dedans",
+    "main",
+    "s'allume",
+    "chut"
+  ],
+  "mots_rouges": [
+    "tremble",
+    "Boum",
+    "seuls",
+    "seule",
+    "dehors",
+    "Jamais"
+  ],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.07,
+      "stabilite": 0.4,
+      "style": 0.46
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 0.98,
+      "stabilite": 0.45,
+      "style": 0.35
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.1,
+  "prononciation": {
+    "n°22": "numéro-vingt-deux",
+    "n°23": "numéro-vingt-trois"
+  },
+  "scenes": [
+    {
+      "titre": "L'œil",
+      "texte": "J'ai regardé par la fenêtre. Et y'avait un œil.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "J'ai regardé par la fenêtre. Et y'avait un œil.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°22",
+      "texte": "C'est la règle n°22, dans ma ville. Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "C'est la règle n°22, dans ma ville. Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Boum",
+      "texte": "Et ça tremble, j'te jure. Boum. Boum. Boum. Et le matin, y'a des traces dans la neige. Grandes comme des baignoires.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et ça tremble, j'te jure. Boum. Boum. Boum. Et le matin, y'a des traces dans la neige. Grandes comme des baignoires.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Chez mamie",
+      "texte": "Moi, j'étais chez ma mamie. J'm'ennuyais trop. J'étais resté dans ma chambre, sur mon téléphone. Alors j'ai regardé.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Moi, j'étais chez ma mamie. J'm'ennuyais trop. J'étais resté dans ma chambre, sur mon téléphone. Alors j'ai regardé.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Chut",
+      "texte": "C'était elle. La statue d'la place. Celle à qui on parle jamais. Elle m'a fait : chut. Et elle est repartie.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "C'était elle. La statue d'la place. Celle à qui on parle jamais. Elle m'a fait : chut. Et elle est repartie.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "En pyjama",
+      "texte": "J'l'ai suivie. En pyjama, ouais. Elle passe devant les maisons. Mais elle s'arrête pas partout.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "J'l'ai suivie. En pyjama, ouais. Elle passe devant les maisons. Mais elle s'arrête pas partout.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La main sur le toit",
+      "texte": "Chez l'vieux René. Chez la dame du quatrième. Chez l'boulanger. Elle pose sa main sur l'toit, tout doucement. Et dedans, ça s'allume.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Chez l'vieux René. Chez la dame du quatrième. Chez l'boulanger. Elle pose sa main sur l'toit, tout doucement. Et dedans, ça s'allume.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Tout seuls",
+      "texte": "Et là, j'ai capté. C'est que les gens qui mangent tout seuls, ce soir.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et là, j'ai capté. C'est que les gens qui mangent tout seuls, ce soir.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pourquoi chez nous",
+      "texte": "Sauf que… pourquoi elle s'était arrêtée chez nous ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Sauf que… pourquoi elle s'était arrêtée chez nous ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "De dehors",
+      "texte": "J'ai regardé par la fenêtre. Mais de dehors. Et j'ai vu mamie. Toute seule, à table. Avec deux assiettes.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "J'ai regardé par la fenêtre. Mais de dehors. Et j'ai vu mamie. Toute seule, à table. Avec deux assiettes.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "En face",
+      "texte": "J'suis rentré en courant. J'me suis assis en face. J'voulais pas t'déranger, mon grand.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "J'suis rentré en courant. J'me suis assis en face.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "mamie",
+          "texte": "J'voulais pas t'déranger, mon grand.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Regarde dedans",
+      "texte": "En fait, la règle, c'est pas : regarde pas dehors. C'est : regarde dedans.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "En fait, la règle, c'est pas : regarde pas dehors. C'est : regarde dedans.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°23. Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°23. Et toi, tu connais quelqu'un qui mange tout seul, ce soir ?",
+          "pause_avant": 0.55
+        }
+      ]
+    }
+  ]
+}

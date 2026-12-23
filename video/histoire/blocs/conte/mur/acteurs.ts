@@ -78,7 +78,7 @@ export const VOISINS: Vs[] = [
 ];
 const voisin = (i: number, p: V3, ry: number, pose: Pose, face: Face, o: O = {}): ActeurM => acteur(VOISINS[i].id, p, ry, VOISINS[i].ech, pose, VOISINS[i].st, face, { figurant: true, ...o });
 /** La fête autour du but ; `t0` = le moment qui les fait bondir (chacun avec son retard). */
-const FETE: Array<[number, number, number]> = [[-3.25, -4.6, 0], [3.35, -4.9, 1], [-3.7, -6.9, 2], [2.75, -3.2, 3], [-2.35, -3.3, 4], [4.0, -6.9, 5], [-4.7, -5.4, 6], [4.6, -3.9, 7]];
+const FETE: Array<[number, number, number]> = [[-3.25, -4.6, 0], [3.35, -4.9, 1], [-3.7, -6.9, 2], [2.75, -3.2, 3], [-2.35, -3.3, 4], [4.0, -6.9, 5], [-4.7, -5.4, 6], [4.9, -3.1, 7]];
 function fete(T: number, t0: number, cible: V3, dur = 1.6): ActeurM[] {
   return FETE.map(([x, z, i]) => {
     const p: V3 = [x, 0, z], v = VOISINS[i], ry = Math.atan2(-x * 0.7, 3.2 - (z + 5) * 0.4), r = t0 + 0.08 + 0.4 * alea(i * 3.3), k = fen(T, r, r + 0.18, r + dur, r + dur + 0.5), b = i === 2 || i === 6 || i === 1 ? { y: 0, plie: 0, enLair: false } : bond(T, r + 0.1, 0.45 + 0.3 * alea(i)), b2 = i % 2 ? bond(T, r + 0.75, 0.4) : { y: 0, plie: 0, enLair: false };
@@ -125,9 +125,11 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       return [adam(T, TIR, PI, po, F("normal", "colere", "pince"))];
     }
     case "haut": {
-      const k = k01(u, 0.35, 0.75), ap = frappe(T, e.tape3, TIR, PI, "g", 1.25, EA), q = plante(TIR, PI, EA, { ...debout(T), torse: -0.12, tete: [0.05, -0.6, 0], bg: mixM([-0.6, 0.6, -0.4], [-2.5, 0.35, -1.9], k), bd: mixM([-0.6, 0.6, -0.4], [-2.5, 0.35, -1.9], k) });
+      const k = k01(u, 0.35, 0.75), ap = frappe(T, e.tape3, TIR, PI, "g", 1.25, EA), q = plante(TIR, PI, EA, { ...debout(T), torse: -0.24, tete: [0.05, -0.78, 0], bg: mixM([-0.6, 0.6, -0.4], [-2.5, 0.35, -1.9], k), bd: mixM([-0.6, 0.6, -0.4], [-2.5, 0.35, -1.9], k) });
       return [adam(T, TIR, PI, mixP(ap, q, k01(u, 0.02, 0.32)), F("grand", "inquiet", "o", [0, -0.5]), { ouv: k > 0.5 ? 2 : 1 })];
     }
+    case "affiche1": { const p: V3 = [-0.32, 0, 11.6]; return [adam(T, p, 0.08, deb(p, 0.08, T, { torse: -0.06, tete: [0.02, -0.06, 0.07], bg: [-1.5, 0.75, -1.25], bd: [-1.5, 0.75, -1.25] }), F("grand", "haut", "o", [0, 0]), { ouv: 2 })]; }
+    case "affiche2": return [];
     case "compte": case "trois": {
       const premier = s === "compte", m = premier ? suit(J(d).compte, T, EA) : { p: [0.05, 0, 7.4] as V3, ry: 0, pose: deb([0.05, 0, 7.4], 0, T) }, [a, bb, c] = premier ? [e.un, e.deux, e.trois] : [e.un2, e.deux2, e.trois2], n = nCompte(T, a, bb, c);
       const k = premier ? k01(T, a - 0.42, a - 0.1) : k01(u, -0.3, 0.05), tic = [a, bb, c].reduce((r, x) => r + sursaut(T, x, 16, 0.1), 0);
@@ -250,18 +252,18 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "arrete": {
       const c = chaise(d, T)!, k = k01(T, e.tirFin + 0.2, e.arret), ap = k01(T, e.arret + 0.75, e.arret + 1.15), ch = sursaut(T, e.arret, 12, 0.14);
-      let a = rosaRoule(d, T, { torse: 0.02 - 0.05 * ch, roulis: -0.24 * k * (1 - ap), tete: [0.35 * k * (1 - ap), mel(-0.1, -0.35, k * (1 - ap)), -0.15 * k * (1 - ap)], bg: mixM(mixM([-0.8, 0.7, -0.9], [-2.75, 0.52, -0.12], k), [-0.62, -0.05, -0.95], ap), bd: mixM(mixM([-0.8, 0.7, -0.9], [0.15, 0.55, -0.5], k), [-0.62, -0.05, -0.95], ap) }, ap > 0.4 ? F("joie", "haut", "rire") : F("grand", "colere", k > 0.6 ? "force" : "pince", [0.3, -0.3]), { ecart: 1 });
+      let a = rosaRoule(d, T, { torse: 0.02 - 0.05 * ch, roulis: -0.12 * k * (1 - ap), tete: [0.35 * k * (1 - ap), mel(-0.1, -0.35, k * (1 - ap)), -0.15 * k * (1 - ap)], bg: mixM(mixM([-0.8, 0.7, -0.9], [-3.0, -0.12, -0.05], k), [-0.62, -0.05, -0.95], ap), bd: mixM(mixM([-0.8, 0.7, -0.9], [0.15, 0.55, -0.5], k), [-0.62, -0.05, -0.95], ap) }, ap > 0.4 ? F("joie", "haut", "rire") : F("grand", "colere", k > 0.6 ? "force" : "pince", [0.3, -0.3]), { ecart: 1 });
       void c;
       if (T >= e.arret) a = { ...a, plus: ((v) => (L: ListeO, sq: SqP, TT: number) => { v?.(L, sq, TT); ballonA(L, { p: tenu(sq, ap), rot: [0.2 + 0.4 * ap, 0.1, 0.3], etoile: true }); })(a.plus) };
       return [a, ...fete(T, e.arret + 0.02, [1.6, 2.4, -7.4], 1.6)];
     }
     case "question": {
       const c = chaise(d, T)!, v = k01(T, e.tourne, e.tourne + 0.5), v2 = k01(T, e.tourne + 0.75, e.tourne + 1.2), p: V3 = [BANC.x - 0.02, 0, -0.12], ry = PI, bal = 0.02 * Math.sin(T * 2.2), jj = 0.16 * Math.sin(T * 3.2);
-      const qa: Pose = { ...assisSur(T, BANC.h, EA, 0), torse: 0.04, tete: [mel(-0.35 + bal, 1.18, v), mel(0.05, 0.0, v), mel(0.03, 0.08, v)], bg: [0.35, 0.3, -0.35], bd: mixM([-0.7, 0.1, -0.8], [-0.35, 0.45, -0.5], v) };
+      const qa: Pose = { ...assisSur(T, BANC.h, EA, 0), torse: 0.04, tete: [mel(-0.35 + bal, -1.28, v), mel(0.05, 0.0, v), mel(0.03, -0.08, v)], bg: [0.35, 0.3, -0.35], bd: mixM([-0.7, 0.1, -0.8], [-0.35, 0.45, -0.5], v) };
       qa.jg = [qa.jg[0], 0.06, (qa.jg[2] ?? 1.4) + 0.12 + jj * 0.4];
-      const rt: [number, number, number] = [mel(0.35 + bal, -1.15, v2), mel(0.02, 0.0, v2), mel(0, -0.08, v2)];
+      const rt: [number, number, number] = [mel(0.35 + bal, 1.32, v2), mel(0.02, 0.0, v2), mel(0, 0.08, v2)];
       void c; void DEMI;
-      return [adam(T, p, ry + 0.55 * v, qa, v > 0.5 ? F("joie", "haut", "sourire", [0.2, 0], ["joues"]) : F("normal", "doux", "sourire"), { posture: "assis", etat: { saisit: ["banc de briques"], glisse: true, enLair: true } }),
+      return [adam(T, p, ry - 0.85 * v, qa, v > 0.5 ? F("joie", "haut", "sourire", [0.2, 0], ["joues"]) : F("normal", "doux", "sourire"), { posture: "assis", etat: { saisit: ["banc de briques"], glisse: true, enLair: true } }),
         rosaRoule(d, T, { torse: 0.02, tete: rt, bg: [-0.75, 0.15, -0.75], bd: [-0.75, 0.15, -0.75] }, v2 > 0.5 ? F("joie", "haut", "rire") : F("normal", "doux", "sourire")), ...jeu(T, e.c.question)];
     }
     default: return [adam(T, TIR, PI, debout(T), F("normal", "doux", "ferme"))];
@@ -281,7 +283,7 @@ export const boutJeune = (d: Donnees, T: number): V3 => { const s = jeune(d, T).
 function assiseHerbe(T: number): Pose { return { ...assisSur(T, 0.02, ER, 2), torse: -0.08 + 0.016 * Math.sin(T * 1.7), jg: [-1.52, 0.1, 0.12], jd: [-1.72, 0.12, 0.5], pg: 0, pd: 0 }; }
 export function rosaCouchee(d: Donnees, T: number): ActeurM {
   const e = E(d), s = seg(d, T), o = s === "oeil" ? k01(T, e.oeilR - 0.1, e.oeilR + 0.12) : s === "gaucher" ? 1 : 0, sou = s === "gaucher" ? 1 : s === "oeil" ? k01(T, e.oeilR + 0.3, e.oeilR + 0.6) : 0, lev = s === "gaucher" ? k01(T, e.c.gaucher - 0.25, e.c.gaucher + 0.3) : 0, parle = s === "gaucher" ? dit(d, T, 8, 11, 15) : 0;
-  const pose = COUCHEE(T, { torse: 0.03 + 0.3 * lev + 0.014 * Math.sin(T * 1.6), tete: [mel(0.12, -0.42, Math.max(lev, 0.4 * o)), mel(0.22, 0.46, lev) + 0.05 * o, 0.05], bd: mixM([-0.25, 0.55, -0.5], [-0.35, 0.72, -0.35], lev), bg: mixM([-0.12, 0.42, -0.25], [-0.3, 0.3, -1.3], lev) });
+  const pose = COUCHEE(T, { torse: 0.03 + 0.3 * lev + 0.014 * Math.sin(T * 1.6), tete: [mel(0.12, -0.42, Math.max(lev, 0.4 * o)), mel(0.22, 0.46, lev) + 0.05 * o, 0.05], bd: mixM([-0.25, 0.55, -0.5], [-0.35, 0.72, -0.35], lev), bg: mixM([-0.12, 0.42, -0.25], [-0.15, 0.6, -0.4], lev) });
   const f = s === "gaucher" ? F("joie", "doux", parle ? "o" : "sourire") : o > 0.5 ? F("normal", "haut", sou > 0.5 ? "sourire" : "doux", [-0.2, 0]) : F("ferme", "doux", "doux");
   return rosa(ROSA_L, RY_L, pose, f, { rx: -PI / 2, posture: "couche", ouv: parle, ecart: 0.35, etat: { enLair: true, touche: ["adam"], saisit: ["poteau"] }, plus: s === "oeil" && o > 0.5 ? (L, sq) => clin(L, sq) : undefined });
 }

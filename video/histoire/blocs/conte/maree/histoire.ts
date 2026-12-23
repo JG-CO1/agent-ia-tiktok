@@ -7,7 +7,7 @@ import { PI, alea, borne, fen, k01, lisse, mel, type V3 } from "../fleurs/poses"
 import { f, horloge, t, type Donnees } from "../atelier/temps";
 
 export const DECOUPE = [
-  ["sonne", 0, 0], ["doigt", 0, 4], ["voulait", 0, 6], ["regle", 1, 0], ["caillou", 1, 7], ["remonte", 1, 17], ["chez", 1, 21],
+  ["sonne", 0, 0], ["doigt", 0, 4], ["voulait", 0, 7], ["regle", 1, 0], ["caillou", 1, 7], ["remonte", 1, 17], ["chez", 1, 21],
   ["baskets", 2, 0], ["parquet", 2, 10], ["boulangere", 3, 0], ["queue", 3, 8], ["monde", 3, 15],
   ["pris", 4, 0], ["mamie", 4, 8], ["jamais", 4, 19], ["oreille", 4, 24],
   ["rends", 5, 0], ["part", 5, 5], ["goutte", 5, 11], ["bouteille", 6, 0], ["ecriture", 6, 9], ["sixans", 6, 12],

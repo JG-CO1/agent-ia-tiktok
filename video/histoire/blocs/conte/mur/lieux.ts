@@ -136,7 +136,7 @@ function herbesHautes(L: ListeO): void {
   const pas = 0.36; let i = 0;
   for (let x = -9.6; x < 9.8; x += pas) for (let z = -10.6; z < -0.75; z += pas) {
     i++; const X = x + (alea(i * 1.7) - 0.5) * 0.3, Z = z + (alea(i * 2.9) - 0.5) * 0.3;
-    if (loinTrace(X, Z) < 0.86) continue;
+    if (loinTrace(X, Z) < 0.86 || Math.hypot(X + 0.1, (Z + 2.9) * 0.45) < 0.95) continue;
     if (Math.hypot(X - ROSA_L[0] + 0.35, (Z - ROSA_L[2] + 1.3) * 0.95) < 2.15 || Math.hypot(X - CHAISE_L[0], Z - CHAISE_L[2]) < 1.25 || Math.abs(X) < BUT.l + 0.2 && Z < BUT.z + 0.4) continue;
     const h = 0.55 + 0.75 * alea(i * 3.3), c = ["#8CB244", "#7CA23C", "#A8BC4C", "#C4BC5C"][Math.floor(alea(i * 5.1) * 4)];
     for (let k = 0; k < 2; k++) B(L, [X + 0.09 * k, h * 0.5, Z + 0.07 * k], [0.12, h * (k ? 0.8 : 1), 0.06], nuance(c, 0.86 + 0.26 * alea(i + k)), "herbe", [0.36 * (alea(i * 7 + k) - 0.5), alea(i + k * 3) * 3, 0.5 * (alea(i * 11 + k) - 0.5)]);
