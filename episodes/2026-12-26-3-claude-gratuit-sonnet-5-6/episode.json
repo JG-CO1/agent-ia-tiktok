@@ -190,8 +190,21 @@
     ],
     "commentaire_epingle": "Quel document tu lui ferais relire en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 139,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/139",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "jvRek9wYH3k",
+      "url": "https://youtube.com/shorts/jvRek9wYH3k",
+      "statut": "programme",
+      "verifie_le": "2026-12-23T17:35:53.491Z",
+      "programme_pour": "2026-12-26T17:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-23T13:17:15.121Z",
@@ -267,6 +280,16 @@
       "date": "2026-12-23T17:29:42.984Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-23T17:35:20.160Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/139"
+    },
+    {
+      "date": "2026-12-23T17:35:53.491Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-26T19:00:00+01:00"
     }
   ]
 }

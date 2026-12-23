@@ -217,8 +217,21 @@
     ],
     "commentaire_epingle": "Quel commerce près de chez toi mériterait une section en 3D ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 138,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/138",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "V9Ek3LSGxE8",
+      "url": "https://youtube.com/shorts/V9Ek3LSGxE8",
+      "statut": "programme",
+      "verifie_le": "2026-12-23T17:35:07.263Z",
+      "programme_pour": "2026-12-26T13:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-23T13:17:14.774Z",
@@ -309,6 +322,16 @@
       "date": "2026-12-23T17:29:39.487Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-23T17:34:33.347Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/138"
+    },
+    {
+      "date": "2026-12-23T17:35:07.263Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-26T13:00:00+01:00"
     }
   ]
 }

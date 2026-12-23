@@ -228,6 +228,33 @@
       "commentaire_epingle": "Quel objet tu ferais modéliser en premier ?"
     },
     {
+      "id": "2026-12-26-1-just-add-z-image-personnage-3d",
+      "titre": "Ton image devient un personnage 3D animé avec Claude Code",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-26T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Une image, puis un personnage 3D que tu peux animer, avec le plugin Just Add Z pour Claude Code (carte NVIDIA pour les moteurs gratuits). Tu créerais qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #justaddz #apprendresurtiktok",
+      "commentaire_epingle": "Quel personnage tu transformerais en 3D en premier ?"
+    },
+    {
+      "id": "2026-12-26-2-section-3d-commerce-service",
+      "titre": "Freelance : propose une section 3D à un commerce avec Claude",
+      "format": "business",
+      "heure_tiktok": "2026-12-26T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Idée à tester : une section de site en 3D pour un commerce, construite à partir d'une image avec le skill gratuit Immersive Section. Tu la tentes pour qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #immersivesection #apprendresurtiktok",
+      "commentaire_epingle": "Quel commerce près de chez toi mériterait une section en 3D ?"
+    },
+    {
+      "id": "2026-12-26-3-claude-gratuit-sonnet-5-6",
+      "titre": "Claude gratuit : le modèle par défaut a changé",
+      "format": "actu",
+      "heure_tiktok": "2026-12-26T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Le Claude gratuit tourne maintenant par défaut sur Sonnet 5.6 (annonce du 21 décembre). Tu lui ferais relire quoi ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #sonnet #apprendresurtiktok",
+      "commentaire_epingle": "Quel document tu lui ferais relire en premier ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",

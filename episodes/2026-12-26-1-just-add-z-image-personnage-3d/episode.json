@@ -244,8 +244,21 @@
     ],
     "commentaire_epingle": "Quel personnage tu transformerais en 3D en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 137,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/137",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "lLSfOsICakQ",
+      "url": "https://youtube.com/shorts/lLSfOsICakQ",
+      "statut": "programme",
+      "verifie_le": "2026-12-23T17:34:18.366Z",
+      "programme_pour": "2026-12-26T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-23T13:17:14.435Z",
@@ -356,6 +369,16 @@
       "date": "2026-12-23T17:29:22.802Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-23T17:33:45.707Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/137"
+    },
+    {
+      "date": "2026-12-23T17:34:18.366Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-26T09:00:00+01:00"
     }
   ]
 }
