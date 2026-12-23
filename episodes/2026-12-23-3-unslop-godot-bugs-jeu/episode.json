@@ -226,7 +226,7 @@
     ],
     "commentaire_epingle": "Quel bug de jeu t'a le plus fait perdre de temps ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 128,
@@ -236,9 +236,16 @@
     "youtube": {
       "id": "JeAXN8Icvsk",
       "url": "https://youtube.com/shorts/JeAXN8Icvsk",
-      "statut": "programme",
-      "verifie_le": "2026-12-20T13:41:52.684Z",
-      "programme_pour": "2026-12-23T17:15:00Z"
+      "statut": "public",
+      "programme_pour": "2026-12-23T17:15:00Z",
+      "verifie_le": "2026-12-23T17:15:20.324Z"
+    },
+    "instagram": {
+      "conteneur": "18183617776415126",
+      "media_id": "18671294965063717",
+      "permalien": "https://www.instagram.com/reel/DhTJETnAA9t/",
+      "statut": "publie",
+      "verifie_le": "2026-12-23T17:16:08.221Z"
     }
   },
   "journal": [
@@ -331,6 +338,11 @@
       "date": "2026-12-20T13:41:52.684Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-23T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-23T17:16:08.221Z",
+      "etape": "publication",
+      "message": "Instagram : Reel publié https://www.instagram.com/reel/DhTJETnAA9t/"
     }
   ]
 }

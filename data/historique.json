@@ -2737,6 +2737,27 @@
         "permalien": "https://www.instagram.com/reel/DhStjZtKscf/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-23-3-unslop-godot-bugs-jeu",
+      "date": "2026-12-23T19:00:00+01:00",
+      "titre": "Trouver les bugs de ton jeu Godot avec un agent",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "unslop-godot : trouver les liens cassés d'un jeu Godot avant les joueurs",
+      "sources": [
+        "https://github.com/DeadInternetStudios/unslop-godot"
+      ],
+      "youtube": {
+        "id": "JeAXN8Icvsk",
+        "url": "https://youtube.com/shorts/JeAXN8Icvsk",
+        "statut": "public"
+      },
+      "instagram": {
+        "media_id": "18671294965063717",
+        "permalien": "https://www.instagram.com/reel/DhTJETnAA9t/",
+        "statut": "publie"
+      }
     }
   ]
 }
