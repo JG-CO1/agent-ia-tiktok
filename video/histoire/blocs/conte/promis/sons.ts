@@ -121,9 +121,9 @@ export function sonsPromis(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanG
   H("toit", q.ville + 0.5, 0.26);
   H("effort", q.ville + 0.95, 0.36);
   H("montee", e.rupture - 2.2, 0.28, { duck: 0.4 });
-  H("rompt", e.rupture - 0.005, 0.7, { duck: 0.2 });
+  H("rompt", e.rupture - 0.005, 0.64, { duck: 0.2 });
   H("whoosh", e.rupture + 0.1, 0.26);
-  H("dominos", e.rupture + 0.42, 0.5, { duck: 0.35 });
+  H("dominos", e.rupture + 0.42, 0.4, { duck: 0.35 });
   H("gerbe", e.rupture + 0.75, 0.24);
   H("retombe", q.mou - 0.05, 0.32);
   H("vide", q.mou + 0.35, 0.24, { duck: 0.35 });

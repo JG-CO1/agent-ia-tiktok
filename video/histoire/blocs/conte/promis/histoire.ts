@@ -68,7 +68,7 @@ export const DIR_FIL: Record<string, V3> = { traine: [0.16, -0.05, 1], embarquee
 /** Arrivée chez la copine : elle file de biais vers la façade, front le premier. */
 export const SONNETTE: V3 = [FACADE - 0.08, solRue(0, SONNETTE_Z) + 1.3, SONNETTE_Z];
 export function arrivee(d: Donnees, T: number): { p: V3; ry: number; u: number } {
-  const e = E(d), a: V3 = [-1.9, 0, SONNETTE_Z - 1.5], b: V3 = [FACADE - 0.84, 0, SONNETTE_Z], u = borne((T - e.c.sonne + 0.1) / (e.ding - e.c.sonne + 0.1));
+  const e = E(d), a: V3 = [1.95, 0, SONNETTE_Z - 0.3], b: V3 = [FACADE - 0.84, 0, SONNETTE_Z], u = borne((T - e.c.sonne + 0.1) / (e.ding - e.c.sonne + 0.1));
   const k = u, x = mel(a[0], b[0], k), z = mel(a[2], b[2], k);
   return { p: [x, solRue(x, z), z], ry: Math.atan2(b[0] - a[0], b[2] - a[2]), u };
 }

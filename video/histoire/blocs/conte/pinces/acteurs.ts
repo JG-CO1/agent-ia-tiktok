@@ -165,9 +165,9 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
         malo(pm, 0, pmo, F("grand", "doux", "doux", [-0.1, 0]), T, { non: true, etat: { saisit: ["vitre"] } })];
     }
     case "pleurePas": {
-      const p: V3 = [-0.35, 0, 1.94], q = Math.max(0, ...e.toc.map((x) => 1 - Math.abs(T - x) / 0.09)), pm: V3 = [0.08, PLANCHER, 0.88];
-      const ps = saisir(p, PI, EL, deb(p, PI, EL, T, 0, { tete: [-0.2 + 0.1 * Math.sin(T * 3), -0.06, 0.06 * Math.sin(T * 5)] }, 0.6), { g: [-0.85, 1.9, 1.5], d: [0.12, 2.2, 1.49 + 0.24 * (1 - lisse(q))] });
-      const pmo = saisir(pm, 0, EM, plante(pm, 0, EM, { torse: 0.03, tete: [0.12 * Math.sin(T * 1.4), 0.02, 0.05], bg: [-1.4, 0.2, -0.5], bd: [-1.4, 0.2, -0.5], jg: [0], jd: [0] }), { g: [0.46, 2.18, 1.36], d: [-0.3, 2.14, 1.36] });
+      const p: V3 = [-0.62, 0, 1.94], q = Math.max(0, ...e.toc.map((x) => 1 - Math.abs(T - x) / 0.09)), pm: V3 = [0.08, PLANCHER, 0.88];
+      const ps = saisir(p, PI, EL, deb(p, PI, EL, T, 0, { tete: [-0.2 + 0.1 * Math.sin(T * 3), -0.06, 0.06 * Math.sin(T * 5)] }, 0.6), { d: [-0.2, 1.82, 1.5], g: [-1.08, 2.16, 1.49 + 0.24 * (1 - lisse(q))] });
+      const pmo = saisir(pm, 0, EM, plante(pm, 0, EM, { torse: 0.03, tete: [0.12 * Math.sin(T * 1.4), 0.02, 0.05], bg: [-1.4, 0.2, -0.5], bd: [-1.4, 0.2, -0.5], jg: [0], jd: [0] }), { g: [0.46, 2.18, 1.36], d: [0.02, 1.86, 1.34] });
       return [...fond, lenny(p, PI, ps, F("grand", "inquiet", "o", [0.3, -0.15], ["sueur"]), T, { ouv: q > 0.3 ? 2 : 1, non: true, etat: { saisit: ["vitre"] } }), malo(pm, 0, pmo, F("normal", "doux", "doux"), T, { etat: { saisit: ["vitre"] } })];
     }
     case "chut": {
@@ -324,7 +324,7 @@ function jeu(d: Donnees, T: number): ActeurM[] {
   }
   // --- le forain
   if (pl !== "descend") {
-    const q0: V3 = pl === "joue" ? [0.0, 0, 4.5] : [2.75, 0, 3.4], r0 = pl === "joue" ? 2.9 : -2.45;
+    const q0: V3 = pl === "joue" ? [1.72, 0, 4.4] : [2.75, 0, 3.4], r0 = pl === "joue" ? -2.7 : -2.45;
     if (pl !== "boum" || T < e.boum - 0.35) r.push(forain(q0, r0, deb(q0, r0, EF, T, 2, { tete: [0, -0.18 * tendu, 0], bg: mixM([-0.2, 0.1, -0.5], [-0.9, 0.2, -1.6], tendu), bd: mixM([-0.2, 0.1, -0.5], [-0.9, 0.2, -1.6], tendu) }), F(tendu > 0.3 ? "grand" : "normal", tendu > 0.3 ? "inquiet" : "doux", tendu > 0.3 ? "o" : "ferme", [0, -0.3]), T));
     else {
       const k = k01(T, e.boum - 0.35, e.boum), w = 1 - (1 - vol) ** 1.5, bras = k01(T, e.boum - 0.15, e.boum + 0.12), p: V3 = [mel(mel(q0[0], 2.62, k), 1.5, w), 0.32 * Math.sin(PI * borne(vol * 0.95)) * (s > 0 ? 1 : 0), mel(mel(q0[2], 3.3, k), 4.0, w)];

@@ -71,3 +71,48 @@ def fabriquer(
     mo = L.exporter(im, s)
     assert mo < 2.0
     print(f"{s}  « {phrase} »  taille {t}  boîte {bb}  {mo:.2f} Mo  {Image.open(s).size}")
+
+
+def fabriquer_large(
+    brut: str,
+    sortie: str,
+    phrase: str,
+    x: int,
+    y: int,
+    taille: int = 190,
+    couleur=JAUNE,
+    coupe: list[str] | None = None,
+    recadrage: tuple[float, float, float] | None = None,
+    vignette=(0.35, 0.75, 0.5),
+    etal=(1.18, 1.3, 1.02),
+    miroir: bool = False,
+) -> None:
+    """Miniature YouTube 1280×720 d'une vidéo longue : mêmes règles de texte (2 à 4 mots, blanc ou jaune, contour noir), posé en (x, y) = centre du bloc.
+    Marges de 40 px ; le coin en bas à droite (pastille de durée) reste libre."""
+    mots = phrase.split()
+    assert 2 <= len(mots) <= 4 and couleur in (BLANC, JAUNE), f"{sortie} : 2 à 4 mots, blanc ou jaune"
+    lignes = coupe or [phrase]
+    assert " ".join(lignes).split() == mots, "les lignes doivent former exactement la phrase"
+    garde = (L.W, L.H)
+    L.W, L.H = 1280, 720
+    try:
+        base = L.charger(Path(brut))
+        if miroir:
+            base = base.transpose(Image.FLIP_LEFT_RIGHT)
+        if recadrage:
+            base = L.recadrer(base, *recadrage)
+        base = L.vignette(L.etalonner(base, contraste=etal[0], saturation=etal[1], luminosite=etal[2]), force=vignette[0], rayon=vignette[1], cy=vignette[2])
+        t = taille
+        while True:
+            im, bb = L.texte(base, lignes, y, t, remplissage=couleur, contour=(0, 0, 0), epaisseur_contour=0.13, interligne=1.02, x=x)
+            if bb[0] >= 24 and bb[2] <= 1256 and bb[1] >= 20 and bb[3] <= 700 and not (bb[2] > 1090 and bb[3] > 640):
+                break
+            t = int(t * 0.96)
+            assert t >= 90, f"{sortie} : texte trop petit pour tenir dans l'image"
+        im = L.bruit_film(im, force=2.0)
+        Path(sortie).parent.mkdir(parents=True, exist_ok=True)
+        mo = L.exporter(im, Path(sortie))
+        assert mo < 2.0
+        print(f"{sortie}  « {phrase} »  taille {t}  boîte {bb}  {mo:.2f} Mo  {Image.open(sortie).size}")
+    finally:
+        L.W, L.H = garde

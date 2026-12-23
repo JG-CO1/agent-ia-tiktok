@@ -40,7 +40,7 @@ export const PLANS_PINCES: PlanGen[] = [
     const k = lisse((c.T - e.vitre) / 0.9); return v([mel(-0.5, -0.3, k), 2.26, mel(3.7, 3.15, k)], [0.08, 2.4, 0.9], 41, NEON, { sy: 0.42, flou: 0.005 });
   }),
   // 5 — de l'intérieur : Lenny tape
-  P("pleurePas", "Lenny tape à la vitre", 2, 8, (c) => v(plus([mel(-1.36, -1.26, c.p), 2.5, mel(-0.98, -0.8, lisse(c.p))], secousse(c.T, 0.01)), [-0.32, 2.05, 1.94], 52, NEON, { sx: 0.64, sy: 0.41 })),
+  P("pleurePas", "Lenny tape à la vitre", 2, 8, (c) => v(plus([mel(-1.36, -1.26, c.p), 2.5, mel(-0.98, -0.8, lisse(c.p))], secousse(c.T, 0.01)), [-0.6, 2.05, 1.94], 52, NEON, { sx: 0.62, sy: 0.41 })),
   // 6 — très gros plan : « Chut. »
   P("chut", "« Chut. »", 2, 14, (c) => v([mel(0.24, 0.1, lisse(c.p)), mel(2.32, 2.36, c.p), mel(2.95, 2.72, lisse(c.p))], [0.07, 2.39, 0.9], 37, NEON, { gros: true, sy: 0.42 })),
   // 7 — il creuse, les peluches volent
@@ -52,13 +52,13 @@ export const PLANS_PINCES: PlanGen[] = [
   // 10 — les autres soirs : la pince, le même éléphant
   P("meme", "Toujours le même", 4, 8, (c) => v([mel(0.62, 0.55, c.p), mel(2.1, 2.2, c.p), mel(-1.75, -1.5, lisse(c.p))], [0.66, 2.2, 1.2], 50, BLEU, { sy: 0.4, flou: 0.0035, focus: 2.6 })),
   // 11 — très gros plan : quarante-deux pièces, une par une
-  P("tirelire", "Quarante-deux pièces", 5, 0, (c) => v([mel(2.2, 2.05, c.p), mel(1.92, 1.82, c.p), mel(2.85, 2.7, lisse(c.p))], [FENTE[0] - 0.12, FENTE[1] + 0.04, FENTE[2] + 0.12], 44, NEON, { gros: true, sy: 0.4, flou: 0.0055 })),
+  P("tirelire", "Quarante-deux pièces", 5, 0, (c) => v([mel(2.2, 2.05, c.p), mel(1.92, 1.82, c.p), mel(2.85, 2.7, lisse(c.p))], [FENTE[0] - 0.08, FENTE[1] + 0.04, FENTE[2] + 0.12], 51, NEON, { gros: true, sy: 0.3, flou: 0.0055 })),
   // 12 — et moi, j'avais rien vu
   P("rienVu", "Lenny n'a rien vu", 5, 5, (c) => v([mel(-2.95, -2.75, lisse(c.p)), 1.78, mel(8.4, 8.1, c.p)], [-1.72, 1.74, 5.65], 47, BLEU, { sx: 0.33, sy: 0.4, flou: mel(0.0025, 0.004, c.p) })),
   // 13 — gros plan : une pièce, une seule
   P("piece", "Une seule pièce", 6, 0, (c) => { const k = lisse((c.T - E(D(c)).seule + 0.1) / 0.35), pos: V3 = [mel(0.72, 0.62, c.p), 2.0, mel(5.75, 5.5, lisse(c.p))]; return v(pos, [0.38, mel(1.88, 1.98, k), 3.6], 42, NUIT, { gros: true, sy: 0.42, flou: 0.006, focus: mel(dist(pos, [0.34, 1.62, 4.1]), dist(pos, [0.38, 2.05, 3.55]), k) }); }),
   // 14 — il joue
-  P("joue", "Alors j'ai joué", 6, 7, (c) => v([mel(3.5, 3.3, lisse(c.p)), 2.05, mel(0.45, 0.65, c.p)], [1.02, 2.02, 2.5], 45, NEON, { sy: 0.4, sx: 0.42, flou: 0.0035 })),
+  P("joue", "Alors j'ai joué", 6, 7, (c) => v([mel(-0.85, -0.62, lisse(c.p)), 2.12, mel(0.62, 0.78, c.p)], [1.05, 2.03, 2.52], 46, NEON, { sy: 0.4, sx: 0.44, flou: 0.0035 })),
   // 15 — elle descend sur lui
   P("descend", "La pince descend", 7, 0, (c) => v([mel(0.98, 0.86, c.p), mel(3.95, 3.75, lisse(c.p)), 1.22], [0.05, mel(2.9, 2.75, c.p), 0.1], 60, NEON, { sy: 0.42, flou: 0.003 })),
   // 16 — elle le chope

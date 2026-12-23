@@ -81,7 +81,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     const o = s === "rentre" ? 0.6 * (1 - k01(T, e.ferme - 0.5, e.ferme)) : k01(T, e.ouvre, e.ouvre + 0.5), apres = s === "calin" || s === "poignets" ? 1 : 0, li = sq("lina");
     Lp.push({ p: [0.1, 2.9, E_MUR - 0.9], c: "#FFC880", i: 13 * o, dd: 11 }); // lampadaire dehors : contre-jour chaud
     Lp.push({ p: [0, 0.28, E_MUR + 0.45], c: "#FFB860", i: s === "rentre" ? 0.25 : 0.8 * (1 - o) * (1 - 0.35 * k01(T, e.ombre, e.ombre + 0.3)), dd: 4.5 });
-    if (s === "pelote" || s === "perdu") Lp.push({ p: [0.5, 2.5, 1.2], c: "#FFD6A8", i: 4.2, dd: 8 });
+    if (s === "pelote" || s === "perdu") Lp.push({ p: [0.7, 2.9, 1.5], c: "#FFDCB4", i: 8.5, dd: 9 });
     if (s === "retient") Lp.push({ p: [0.9, 1.5, 0.4], c: "#FFC078", i: mel(0.5, 3.4, o), dd: 6 });
     if (s === "bouge" || s === "glisse") Lp.push({ p: [1.0, 1.9, 0.6], c: "#A8BCFF", i: 1.9, dd: 6 });
     if (apres) Lp.push({ p: [1.2, 2.7, 1.8], c: "#FFD2A0", i: 6.5, dd: 9 }, { p: [-1.8, 2.4, 0.9], c: "#FFC48A", i: 2.6, dd: 6 });

@@ -190,7 +190,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (pl === "tirelire") {
     const m = mainPiece(d, T);
-    if (m.tient) piece(L, [m.p[0], m.p[1] + 0.03, m.p[2] - 0.12], [0, PI / 2 - 0.55, 0], 1, 0.19);
+    if (m.tient) piece(L, [m.p[0], m.p[1] + 0.04, m.p[2] - 0.19], [0, PI / 2 - 0.35, 0], 1, 0.24);
     for (let i = 0; i < 7 - 2 * e.pieces.filter((x) => T > x - 0.3).length; i++) piece(L, [1.16 + 0.1 * (i % 3), 1.175 + 0.018 * Math.floor(i / 3), 1.93 + 0.06 * (i % 2)], [-PI / 2, i, 0], 1, 0.15);
     // tirelire cochon vidée, posée sur le pupitre
     const M = tr(null, [1.54, 1.165, 1.84], [0, 0.35, 0], 0.5);

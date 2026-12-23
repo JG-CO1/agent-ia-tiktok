@@ -130,6 +130,7 @@ def texte(
     interligne=1.0,
     espacement=3,
     ombre_decalage=(10, 14),
+    x: int | None = None,
 ) -> tuple[Image.Image, tuple[int, int, int, int]]:
     """Texte massif centré : halo coloré, ombre portée, contour épais, remplissage uni ou dégradé vertical.
     Retourne (image, boîte englobante). Refuse (assert) un texte qui sort des marges de sécurité."""
@@ -144,11 +145,11 @@ def texte(
     masque = Image.new("L", calque.size, 0)
     dm = ImageDraw.Draw(masque)
     for i, l in enumerate(lignes):
-        x = pad + (wbloc - larg[i]) // 2
+        px = pad + (wbloc - larg[i]) // 2
         yy = pad + i * hl
         for k, ch in enumerate(l):
-            dm.text((x, yy), ch, font=f, fill=255)
-            x += int(tmp.textlength(ch, font=f)) + espacement + (int(taille * 0.16) if ch == " " else 0)
+            dm.text((px, yy), ch, font=f, fill=255)
+            px += int(tmp.textlength(ch, font=f)) + espacement + (int(taille * 0.16) if ch == " " else 0)
     ep = max(2, int(taille * epaisseur_contour))
     contour_m = masque.filter(ImageFilter.MaxFilter(ep * 2 + 1))
     # ombre portée
@@ -177,7 +178,7 @@ def texte(
     sortie = Image.alpha_composite(sortie, rempl)
     if angle:
         sortie = sortie.rotate(angle, resample=Image.BICUBIC, expand=True)
-    x0 = (W - sortie.size[0]) // 2
+    x0 = (W // 2 if x is None else x) - sortie.size[0] // 2
     y0 = y - sortie.size[1] // 2
     base = im.convert("RGBA")
     base.alpha_composite(sortie, (x0, y0))

@@ -46,7 +46,7 @@ function calcul(d: Donnees) {
     pose: m(119) + 0.3, bizarre: m(127), tache: m(130), seul: m(134),
     dingue: m(141), mesure: [m(146), m(148), m(150)] as const, ecrase: m(153) + 0.12, chauffe: m(157) + 0.1, mouille: m(160) - 0.05, tape: m(165) - 0.1,
     idee: m(175), dedans: m(177), craque: m(177) + 0.42, atome: m(185), enorme: m(189),
-    trouve: m(200), ecrit0: m(201) + 0.12, ecrit1: m(203) + 0.62, sien: m(207), etiquette: m(209) - 0.1,
+    trouve: m(200), ecrit0: D("MOT-02") + 0.04, ecrit1: m(203) + 0.62, sien: m(207), etiquette: m(209) - 0.1,
     voit: m(214), ferme: m(224) + 0.25, pousse: m(229) - 0.3, assoit: m(232), elle: m(234),
   };
 }

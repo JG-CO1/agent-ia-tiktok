@@ -163,6 +163,11 @@ function nuage(L: ListeO, cam: V3, tau: number, p: V3, g: number, k = 1): void {
   if (tau < 0) return;
   for (let i = 0; i < 4; i++) { const u = borne(tau / (1.3 + 0.5 * alea(g + i))), a = alea(g * 3 + i) * 2 * PI, r = 0.35 + 1.25 * Math.sqrt(u); plaque(L, [p[0] + Math.cos(a) * r * 0.8, p[1] + 0.2 + 0.75 * Math.sqrt(u) * (0.4 + alea(g + i * 5)), p[2] + Math.sin(a) * r * 0.5], cam, (0.7 + 1.9 * u) * k, (0.6 + 1.5 * u) * k, 0.5 * Math.min(1, tau * 9) * (1 - u) ** 0.8); }
 }
+/** Poussière en suspension : jamais collée à l'objectif ni devant un visage (sinon on croit qu'il neige dedans). */
+function grains(L: ListeO, T: number, zone: { c: V3; s: V3 }, n: number, c: string, v: number, cam: V3, tetes: V3[]): void {
+  const S = liste(); poussiere(S, T, zone, n, c, v);
+  for (const b of S.b) { const m = b.m.elements, q: V3 = [m[12], m[13], m[14]]; if (dist(q, cam) > 3 && !tetes.some((h) => devantVisage(q, h, cam))) L.b.push(b); }
+}
 
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), C = cam.pos, sq = (id: string) => sqDe(d, T, id), lina = sq("lina");
@@ -174,10 +179,10 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     flocons(L, T, cam, s === "mou" || s === "fini" ? 130 : ou === "or" ? 40 : 90, s === "mou" || s === "fini" ? 0.55 : 1.1, tetes);
   }
   if (ou === "nuit") lueur(L, C, 1, s === "fini" || s === "mou" ? mv([COL[0] + 3, COL[1] - 3, COL[2] + 20], [COL[0] + 7, COL[1] - 14, COL[2] + 34], k01(T, e.c.mou, e.c.rentre)) : COL, T);
-  if (ou === "salon") poussiere(L, T, { c: [0, 2.6, 0.6], s: [6, 4, 6] }, 50, "#FFF0D0", 1.2);
-  if (ou === "chambre") { poussiere(L, T, { c: [0, 2.2, -0.6], s: [5, 3.4, 3] }, 36, "#C8D8FF", 1.0); rai(L, [0.3, 3.4, -2.5], [0.1, 0.8, -1.2], 1.3, C, 0.12); }
-  if (ou === "entree-jour") { flocons(L, T, { ...cam, look: [0, 1.6, -7] }, 60, 1.1, tetes, E_MUR - 0.1); poussiere(L, T, { c: [0, 2.2, -0.4], s: [4, 3.4, 3] }, 40, "#FFF0D0", 1.1); }
-  if (ou === "entree-nuit") poussiere(L, T, { c: [0, 2.0, 0.4], s: [4.6, 3.6, 4] }, 14, "#C8D8FF", 0.8);
+  if (ou === "salon") grains(L, T, { c: [0, 2.6, 0.6], s: [6, 4, 6] }, 40, "#FFF0D0", 1.2, C, tetes);
+  if (ou === "chambre") { grains(L, T, { c: [0, 2.2, -0.6], s: [5, 3.4, 3] }, 26, "#C8D8FF", 1.0, C, tetes); rai(L, [0.3, 3.4, -2.5], [0.1, 0.8, -1.2], 1.3, C, 0.12); }
+  if (ou === "entree-jour") { flocons(L, T, { ...cam, look: [0, 1.6, -7] }, 60, 1.1, tetes, E_MUR - 0.1); grains(L, T, { c: [0, 2.2, -0.4], s: [4, 3.4, 3] }, 30, "#FFF0D0", 1.1, C, tetes); }
+  if (ou === "entree-nuit") grains(L, T, { c: [0, 2.0, 0.4], s: [4.6, 3.6, 4] }, 14, "#C8D8FF", 0.8, C, tetes);
   switch (s) {
     case "traine": case "embarquee": case "panneau": case "chaussettes": {
       if (lina) { const a = nud(lina, "d"), b = loin(a, DIR_FIL[s], 60); corde(L, tendu(a, b, T, { amp: 0.028, n: 70 }), C, { ep: 0.085, lum: 1.3, glisse: 0 }); gerbe(L, d, T, C, s, s === "panneau" ? e.c.panneau - 0.6 : -9); }

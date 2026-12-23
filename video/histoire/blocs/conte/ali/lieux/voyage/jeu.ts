@@ -5,7 +5,7 @@ import { bavarde } from "../../../atelier/temps";
 import { acteur, paume } from "../../../atelier/persos";
 import { G, PI, alea, borne, debout, fen, k01, mel, mixM, tr, type Mb, type V3 } from "../../../fleurs/poses";
 import { bond, trajet } from "../../../physique/mouvement";
-import { ALI, RING, boxeur, chute, duel, ecartCombat, point, victoire, type Coup } from "../../commun";
+import { ALI, RING, boxeur, chute, duel, ecartCombat, point, type Coup } from "../../commun";
 import { H, K, deb, type Seg } from "./coupe";
 import { AFF, APRES_NOM, PLACES_P, PLANCHE, versTable } from "./decor-presse";
 import { MUR_FONTAINE, POUBELLE, RANGS, SIEGES_X, SOCLE } from "./decor-route";
@@ -34,11 +34,14 @@ const main9 = (T: number, d: Donnees): V3 => { const t = 0.02 * Math.sin(T * 17)
 // ================================================================= Les coups (deux rings anonymes)
 export function coupsDe(d: Donnees, s: Seg): Coup[] {
   const k = K(d);
-  if (s === "VOY-05") { const a = deb(d, s); return [{ t: a + 0.42, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 0.6 }, { t: k.personne - 0.05, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 0.8 }, { t: k.personne + 0.32, de: "ali", vers: "autre", cote: "g", genre: "direct", force: 1 }]; } // du poing le plus loin de la caméra : son visage reste dégagé
   if (s === "VOY-21") return [{ t: deb(d, s) + 0.24, de: "ali", vers: "autre2", cote: "d", genre: "direct", force: 1 }];
   return [];
 }
 export const TOMBE = (d: Donnees) => deb(d, "VOY-21") + 0.32;
+
+/** VOY-05 : il sautille (`SAUTS` par seconde) ; `saut` = 0..1 dans le bond en cours. */
+export const SAUTS = 2.4;
+export const saut = (T: number, a: number): number => ((((T - a) * SAUTS) % 1) + 1) % 1;
 
 // ================================================================= Le public de la salle de presse
 export const ORATEUR: V3 = [0, 2.28, -1.05];
@@ -80,8 +83,10 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
         tient("piste1", [-5.4, 0, -1.8], 0.6, 1, QUI.piste1, FIER, T, { g: 3, bd: [-2.6 + 0.2 * Math.sin(T * 6), 0.2, -0.3], figurant: true }), tient("piste2", [6.6, 0, -4.4], -0.7, 1, QUI.piste2, DOUX, T, { g: 5, bg: [-2.4 + 0.2 * Math.sin(T * 5), 0.25, -0.4], figurant: true }), tient("hotesse", [-3.35, 4.4, -7.2], -1.2, 0.98, QUI.hotesse, FIER, T, { g: 1, bd: [-2.6 + 0.25 * Math.sin(T * 7), 0.3, -0.4], figurant: true })];
     }
     case "VOY-05": {
-      const C = coupsDe(d, seg), ec = ecartCombat(T, C), av = 0.95 * (T - a) * 0.6, w = PI + 0.5, { p1, ry1, p2, ry2 } = duel([-1.0 + 0.48 * av, S, -1.3 + 0.88 * av], w, ec * E1);
-      return [ganter(boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.rome, haut: "#F2EDE0" }, face: F("normal", "colere", "sourire"), jeu: "danse", garde: 0 }, C)), ganter(boxeur(T, { id: "autre", p: p2, ry: ry2, ech: 1, style: LUI.autre, face: F("grand", "inquiet", "force"), jeu: "danse", garde: 0.1 }, C))];
+      // Lui seul, face à nous : gants à hauteur de poitrine, sourire en coin, il sautille ; l'adversaire, loin derrière dans son coin, recule d'un pas.
+      const u = saut(T, a), h = 4 * u * (1 - u), p: V3 = [-0.6, S + 0.13 * h, 0.2], pas = k01(T, k.personne - 0.05, k.personne + 0.25), pa: V3 = [mel(2.0, 2.42, pas), S, mel(-2.3, -2.72, pas)], g = 0.06 * Math.sin(u * PI * 2);
+      const A0 = boxeur(T, { id: "ali", p: [p[0], S, p[2]], ry: 0.12, ech: E1, style: { ...ALI.rome, haut: "#F2EDE0" }, face: F("normal", "colere", "sourire"), jeu: "danse", garde: 0.3 }, []), B0 = boxeur(T, { id: "autre", p: pa, ry: -0.8, ech: 1, style: LUI.autre, face: F("grand", "inquiet", "pince"), jeu: "danse", garde: 0.55 }, []);
+      return [ganter(acteur("ali", p, 0.12, E1, { ...A0.pose, roulis: 0.03 * Math.sin((T - a) * PI * SAUTS), bg: [-0.5 + g, 0.12, -1.42], bd: [-0.44 - g, 0.14, -1.48], tete: [0.12, 0.02, 0.07] }, A0.style, A0.face, { etat: { glisse: true, recule: true, enLair: h > 0.02 } })), ganter(B0)];
     }
     case "VOY-06": {
       const p = P.helice, ry = 0.25, b = k01(T, k.bleue - 0.35, k.bleue), jure = k01(T, k.jure - 0.35, k.jure - 0.05), tr0 = b * 0.03, C = (v: V3) => loc(p, ry, v, E1), sa = tr0 * Math.sin(T * 43);
@@ -149,7 +154,7 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     case "VOY-21": {
       const C = coupsDe(d, seg), t0 = TOMBE(d), w = PI + 0.62, { p1, ry1, p2, ry2 } = duel([-0.5, S, -0.3], w, 1.9 * E1), leve = k01(T, t0 + 0.3, t0 + 0.6);
       const A0 = boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.miami, c2: "#D8322E" }, face: leve > 0.5 ? F("joie", "haut", "rire") : F("normal", "colere", "force"), jeu: "danse", garde: 0.5 }, C, { etat: { touche: ["autre2"] } });
-      const vic = victoire(T), A = leve > 0.02 ? acteur("ali", A0.p, A0.ry, E1, { ...A0.pose, bg: mixM(A0.pose.bg, vic.bg, leve), bd: mixM(A0.pose.bd, vic.bd, leve), torse: mel(A0.pose.torse ?? 0, 0, leve), tete: [mel(0.1, -0.8, leve), -0.1, 0] }, A0.style, A0.face, { ouv: leve > 0.5 ? 1 : 0, etat: { glisse: true, recule: true, touche: ["autre2"] } }) : A0;
+      const A = leve > 0.02 ? acteur("ali", A0.p, A0.ry, E1, { ...A0.pose, bg: mixM(A0.pose.bg, [-1.95 + 0.1 * Math.sin(T * 9), 0.95, -0.3], leve), bd: mixM(A0.pose.bd, [-1.7 - 0.1 * Math.sin(T * 9), 1.12, -0.3], leve), torse: mel(A0.pose.torse ?? 0, 0, leve), tete: [mel(0.1, -0.8, leve), -0.1, 0] }, A0.style, A0.face, { ouv: leve > 0.5 ? 1 : 0, etat: { glisse: true, recule: true, touche: ["autre2"] } }) : A0;
       const B0 = boxeur(Math.min(T, t0), { id: "autre2", p: p2, ry: ry2, ech: 1.02, style: { ...LUI.autre, haut: "#3E7A5A", bas: "#3E7A5A" }, face: F("ferme", "triste", "triste"), jeu: "danse" }, C), c = T > t0 ? chute(T, t0, p2, ry2, 1.02, B0.pose) : null;
       return [ganter(A), ganter(c ? acteur("autre2", c.p, ry2, 1.02, c.pose, B0.style, B0.face, { rx: c.rx, posture: c.posture, etat: { apparait: false, enLair: !c.aTerre, glisse: true, recule: true, touche: ["ali"] } }) : B0)];
     }

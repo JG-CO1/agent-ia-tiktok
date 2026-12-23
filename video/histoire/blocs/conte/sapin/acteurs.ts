@@ -222,20 +222,20 @@ function s7(c: Ctx): ActeurM[] {
       if (vise > 0.5) { bx(L, [-0.154, 0.43, 0.409], [0.24, 0.27, 0.02], TONTON.peau, "peau", undefined, sq.tete, undefined, false); bx(L, [-0.154, 0.4, 0.422], [0.2, 0.03, 0.012], "#2A1E22", "mat", [0, 0, 0.1], sq.tete, undefined, false); bx(L, [0.02, -0.6, 0.02], [0.11, 0.24, 0.12], TONTON.peau, "peau", undefined, sq.coudeD, undefined, false); }
       if (so > 0.02) { const q0 = pt(sq.coudeD, [0, -0.52, 0.02]); scie(L, tr(null, q0, [0, ry + PI, 0.5 - 0.6 * so], 0.95), 1.45, fen(T, e.scie + 0.22, e.scie + 0.34, e.scie + 0.4, e.scie + 0.62)); }
     } }, T));
-    const b = arbre(T, 5), peur = k01(T, e.scie + 0.1, e.scie + 0.3); b.tete = [0.1, 0.02, -0.14 * vise]; b.bg = [-0.14, 0.98 + 0.3 * peur, -0.34]; b.bd = [-0.14, 0.98 + 0.3 * peur, -0.34];
+    const b = arbre(T, 5), peur = k01(T, e.scie + 0.1, e.scie + 0.3); b.tete = [0.1, 0.02, -0.14 * vise]; b.bg = [-0.14, 0.8 + 0.12 * peur, -0.34]; b.bd = [-0.14, 0.98 + 0.3 * peur, -0.34];
     A.push(kenza(c, K, 0, b, F("grand", "inquiet", "pince"), { agite: 0.6 * peur }, 0));
     A.push(gens("yanis", [2.6, 0, 5.2], cap([2.6, 0, 5.2], K), pos("yanis", [2.6, 0, 5.2], cap([2.6, 0, 5.2], K), { ...debout(T, 2), bg: G.croise(), bd: G.bouche(), tete: [0, -0.1, 0.12] }), F("joie", "haut", "sourire"), { figurant: true }, T));
     return A;
   }
   // elle bondit : les deux pieds sur le rebord du pot
-  const k = k01(T, e.bondit, e.bondit + 0.26), air = Math.sin(PI * borne((T - e.bondit) / 0.3)), trem = k * 0.025 * h(43), q0: V3 = [0, mel(ENFOUI, 0.93, k) + 0.55 * air, K[2]];
+  const k = k01(T, e.bondit, e.bondit + 0.26), air = Math.sin(PI * borne((T - e.bondit) / 0.3)), trem = k * 0.025 * h(43), q0: V3 = [0, mel(ENFOUI, 0.93, k) + 0.55 * air, mel(K[2], -0.3, k)];
   let po = arbre(T, 6);
   po = { ...po, y: -0.12 * k, torse: 0.1 * k + trem, bg: mixM(po.bg, [-0.35, 2.4 + 0.1 * h(29), -0.4], k), bd: mixM(po.bd, [-0.35, 1.85 + 0.1 * h(31), -0.5], k), tete: mixT([0, 0, 0], regarde(K, 0, ECH_K, [2.0, 2.2, 1.7], 0.75), Math.max(0.5, k)) };
-  const cible = (s: number): V3 => m3([K[0] + s * 0.22, ENFOUI, K[2]], [s * 0.66, 0.93 + 0.5 * air, K[2] + 0.1], k), sq = squelette(q0, 0, po, ECH_K);
+  const cible = (s: number): V3 => m3([K[0] + s * 0.22, ENFOUI, K[2]], [s * 0.5, 0.93 + 0.5 * air, 0.06], k), sq = squelette(q0, 0, po, ECH_K);
   po = { ...po, jg: jambeVers(sq, "g", cible(1)), jd: jambeVers(sq, "d", cible(-1)) };
   A.push(kenza(c, q0, 0, po, k > 0.3 ? F("grand", "colere", pk ? "rire" : "force", [0.5, 0.4], ["sueur"]) : F("grand", "haut", "o", [0.4, 0.6]), { agite: 1, etoile: { pen: 0.22 * h(17) * k } }, pk, {}, true));
-  const ry = cap(TONTON7B, [0, 0, -0.2]) + 0.5, sc = 0.12 * Math.sin((T - e.c("s7p2")) * 17) * (1 - k01(T, e.bondit - 0.05, e.bondit + 0.05)), main: V3 = [TONTON7B[0] - 0.72 + sc, 1.14, TONTON7B[2] + 0.4], fige = k01(T, e.bondit, e.bondit + 0.12);
-  let q: Pose = flechit(TONTON7B, ry, ECH.tonton, { ...debout(T, 5), torse: 0.42 - 0.12 * fige, bg: [-0.5, 0.35, -1.0] }, 0.2); q.tete = regarde(TONTON7B, ry, ECH.tonton, m3([0, 1.0, -0.4], [0, 2.9, -0.4], fige), 0.9);
+  const ry = cap(TONTON7B, [0, 0, -0.2]) + 0.8, sc = 0.12 * Math.sin((T - e.c("s7p2")) * 17) * (1 - k01(T, e.bondit - 0.05, e.bondit + 0.05)), main: V3 = [TONTON7B[0] - 0.72 + sc, 1.14, TONTON7B[2] + 0.4], fige = k01(T, e.bondit, e.bondit + 0.12); main[0] += 0.42 * fige;
+  let q: Pose = flechit(TONTON7B, ry, ECH.tonton, { ...debout(T, 5), torse: 0.42 - 0.12 * fige, bg: [-0.5, 0.35, -1.0] }, 0.2); q.tete = regarde(TONTON7B, ry, ECH.tonton, m3([0, 1.0, -0.4], [0, 2.9, -0.4], fige), 0.5);
   q = saisir(TONTON7B, ry, ECH.tonton, q, { d: main }, 1);
   A.push(gens("tonton", TONTON7B, ry, q, fige > 0.5 ? F("grand", "haut", "o") : F("plisse", "plat", "langue"), { plus: (L, s) => { const m = pt(s.coudeD, [0, -0.52, 0.02]); scie(L, tr(null, m, [0.0, 0.25, PI / 2 + 0.04], 0.95), 1.45, 0); } }, T));
   A.push(gens("mamie", [-2.35, 0, -2.3], 0.7, pos("mamie", [-2.35, 0, -2.3], 0.7, { ...debout(T, 6), bg: G.croise(), bd: G.croise(), tete: [0.1, 0, -0.08] }), F("plisse", "haut", "pince"), { figurant: true }, T));

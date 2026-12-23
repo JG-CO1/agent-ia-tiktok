@@ -70,7 +70,7 @@ const lina = (T: number, p: V3, ry: number, ech: number, pose: Pose, face: Face,
     plus: (L, sq, t0) => {
       chaussettes(L, sq); doigts(L, sq.coudeG, 1, st.peau, q.pliG ?? 0.4); doigts(L, sq.coudeD, -1, st.peau, q.pliD ?? 0.4);
       noeud(L, sq, "g", { k: q.ng ?? 1, T: t0, petit: q.petit }); if (q.nd) noeud(L, sq, "d", { k: q.nd, T: t0 });
-      if (q.neige) flocons(L, sq, q.neige, 3);
+      revers(L, sq.tete, st); if (q.neige) flocons(L, sq, q.neige, 3);
       q.tenu?.(L, sq, t0);
     },
   });
@@ -81,6 +81,8 @@ function flocons(L: ListeO, sq: SqP, k: number, g: number): void {
   for (let i = 0; i < 7; i++) sp(L, [-0.42 + 0.14 * i, 1.03 + 0.02 * alea(g + i), (alea(g + i * 3) - 0.5) * 0.4], [0.2, 0.1 * k + 0.02, 0.2], N, "neige", undefined, sq.torse);
   for (const b of [sq.brasG, sq.brasD]) for (let i = 0; i < 3; i++) sp(L, [(alea(g + i) - 0.5) * 0.24, 0.12 - 0.14 * i, 0.16 * (i % 2)], [0.24, 0.12 * k, 0.24], N, "neige", undefined, b);
 }
+/** Revers du bonnet, un cran devant la frange (sinon les deux faces se confondent et grésillent). */
+const revers = (L: ListeO, H: M4, st: Style): void => { if (st.acc?.includes("bonnet")) bx(L, [0, 0.79, 0.0], [1.03, 0.17, 1.07], st.c2 ?? "#F4EBD6", "laine", undefined, H, undefined, false); };
 /** Barbe en blocs, moustache ; givre. */
 function barbe(L: ListeO, H: M4, c: string, givre = 0): void {
   const B = (p: V3, s: V3, k = c, r?: V3) => bx(L, p, s, k, "laine", r, H, undefined, false);
@@ -94,7 +96,7 @@ const papa = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: OptP = {}
   return acteur("papa", p, ry, ECH.papa, pose, st, face, {
     ouv: q.ouv, ...q.o,
     plus: (L, sq, t0) => {
-      barbe(L, sq.tete, PAPA.poil, q.givre ?? 0); doigts(L, sq.coudeG, 1, st.peau, q.pliG ?? 0.35); doigts(L, sq.coudeD, -1, st.peau, q.pliD ?? 0.35);
+      revers(L, sq.tete, st); barbe(L, sq.tete, PAPA.poil, q.givre ?? 0); doigts(L, sq.coudeG, 1, st.peau, q.pliG ?? 0.35); doigts(L, sq.coudeD, -1, st.peau, q.pliD ?? 0.35);
       if (q.nd !== 0) noeud(L, sq, "d", { k: q.nd ?? 1, T: t0 });
       if (q.givre) { flocons(L, sq, 1, 9); if (st.acc?.includes("bonnet")) for (let i = 0; i < 9; i++) sp(L, [-0.4 + 0.1 * i, 1.12 + 0.04 * alea(i), 0.4 * (alea(i * 5) - 0.4)], [0.24, 0.12, 0.3], "#F4F8FF", "neige", undefined, sq.tete); }
       q.tenu?.(L, sq, t0);
@@ -124,7 +126,7 @@ const coif = (T: number, p: V3, ry: number, pose: Pose, face: Face, q: { ouv?: n
     plus: (L, sq, t0) => { motifs(L, sq); doigts(L, sq.coudeG, 1, COIF.peau, q.pliG ?? 0.3); doigts(L, sq.coudeD, -1, COIF.peau, q.pliD ?? 0.7); if (q.nd) noeud(L, sq, "d", { k: q.nd, T: t0 }); if (q.ng) noeud(L, sq, "g", { k: q.ng, T: t0 }); q.tenu?.(L, sq, t0); },
   });
 const simple = (id: string, st: Style, ech: number, p: V3, ry: number, pose: Pose, face: Face, o: Partial<ActeurM> & { rx?: number } = {}, tenu?: (L: ListeO, sq: SqP, T: number) => void, pli: [number, number] = [0.35, 0.35]): ActeurM =>
-  acteur(id, p, ry, ech, pose, st, face, { ...o, plus: (L, sq, t0) => { if (!o.figurant) { doigts(L, sq.coudeG, 1, st.peau, pli[0]); doigts(L, sq.coudeD, -1, st.peau, pli[1]); } tenu?.(L, sq, t0); } });
+  acteur(id, p, ry, ech, pose, st, face, { ...o, plus: (L, sq, t0) => { revers(L, sq.tete, st); if (!o.figurant) { doigts(L, sq.coudeG, 1, st.peau, pli[0]); doigts(L, sq.coudeD, -1, st.peau, pli[1]); } tenu?.(L, sq, t0); } });
 const sur = (x: number, z: number): V3 => [x, solRue(x, z), z];
 const RIDES = ["rides"] as Face["traits"];
 
@@ -199,7 +201,7 @@ function calc(d: Donnees, T: number): ActeurM[] {
       const tm = regarde(m, rm, 1.06, mv(c, teteA(g, 0.66), q), 0.9), tg = regarde(g, rg, 0.66, mv(c, teteA(m, 1.06), q), 0.9);
       A.push(simple("roux", ROUX, 1.06, m, rm, tient(T, m, rm, 1.06, { tete: tm, bg: mixM([-0.1, 0.1, -0.2], [-0.3, 0.02, -0.9], q) }, 2), vis(T, 5, F("normal", "haut", "sourire")), {}));
       A.push(simple("gosse", GOSSE, 0.66, g, rg, tient(T, g, rg, 0.66, { tete: tg, bd: mixM([-2.7, 0.3, -0.3 + 0.4 * Math.sin(T * 10)], [-0.5, 0.05, -0.6], q) }, 4), F("joie", "haut", "rire"), {}));
-      passant("pa", 6, 0.93, -1.9, -8.6, 0.6, { bd: [-0.6, 0, -1.3] }, F("normal", "doux", "doux", [0, 0], ["rides"]));
+      passant("pa", 6, 0.93, -3.1, -7.6, 0.6, { bd: [-0.6, 0, -1.3] }, F("normal", "doux", "doux", [0, 0], ["rides"]));
       passant("pb", 1, 1.0, 2.45, -9.6, -0.5, { bg: G.hanche() }, F("normal", "haut", "sourire"));
       break;
     }
@@ -248,13 +250,13 @@ function calc(d: Donnees, T: number): ActeurM[] {
     }
     case "sonne": {
       const a = arrivee(d, T), apres = Math.max(0, T - e.ding), reb = sursaut(T, e.ding, 15, 0.16), cog = k01(T, e.ding - 0.22, e.ding - 0.02);
-      const tour = k01(T, e.ding + 0.14, e.ding + 0.46), ry = a.ry - 0.8 * tour;
+      const tour = k01(T, e.ding + 0.14, e.ding + 0.46), ry = a.ry - 0.8 * tour - 1.25 * (1 - k01(T, e.ding - 0.42, e.ding - 0.06)); // elle glisse en travers, chaussettes vers nous, puis pivote front en avant
       const p: V3 = [a.p[0] - 0.1 - 0.3 * (apres > 0 ? 1 - Math.exp(-apres * 9) : 0), a.p[1] + 0.015, a.p[2]];
       let pose = parTerre(T, 0, 0.3, { torse: mel(mel(-0.12, 0.42, cog), 0.05, tour) - 0.07 * reb * (apres > 0 ? 1 : 0), tete: [mel(-0.3, -1.0, k01(T, e.ding + 0.2, e.ding + 0.42)), mel(0, 0.1, cog) - 0.25 * k01(T, e.ding + 0.18, e.ding + 0.35), 0], bg: [-0.9, 0.9, -0.5], bd: [-1.4, 0.1, -0.2] });
       pose.jg = [-1.75, 0.42, 1.15]; pose.jd = [-1.75, 0.42, 1.15];
       if (T < e.ding) pose = brasTire(p, a.ry, ECH.lina, pose, "d", [2.0, 0.15, -0.9], 0.9);
-      A.push(lina(T, p, ry, ECH.lina, pose, T < e.ding ? F("ferme", "inquiet", "pince") : T < e.ding + 0.24 ? F("grand", "haut", "o") : F("joie", "haut", "sourire", [0, 0], ["joues"]), { nd: 1, petit: true, neige: 1, pliD: 0.8, o: { posture: "assis", etat: { glisse: true, enLair: true } } }));
-      const pc: V3 = [FACADE + 0.85 - 1.15 * k01(T, e.ding + 0.24, e.ding + 0.58), solRue(0, COPINE_Z) + 0.07, COPINE_Z - 0.38], rc = -0.62, ou = k01(T, e.ding + 0.15, e.ding + 0.4);
+      A.push(lina(T, p, ry, ECH.lina, pose, T < e.ding - 0.3 ? F("grand", "inquiet", "o") : T < e.ding ? F("ferme", "inquiet", "pince") : T < e.ding + 0.24 ? F("grand", "haut", "o") : F("joie", "haut", "sourire", [0, 0], ["joues"]), { nd: 1, petit: true, neige: 1, pliD: 0.8, o: { posture: "assis", etat: { glisse: true, enLair: true } } }));
+      const pc: V3 = [FACADE + 0.85 - 1.45 * k01(T, e.ding + 0.2, e.ding + 0.6), solRue(0, COPINE_Z) + 0.07, COPINE_Z - 0.45 * k01(T, e.ding + 0.2, e.ding + 0.6)], rc = -0.62, ou = k01(T, e.ding + 0.15, e.ding + 0.4);
       A.push(simple("copine", COPINE, ECH.copine, pc, rc, tient(T, pc, rc, ECH.copine, { torse: 0.12 * ou, tete: [0.05, 0.3 * ou, 0.1 * ou], bd: mixM([-0.2, 0.1, -0.2], [-2.6, 0.3, -0.3 + 0.4 * Math.sin(T * 10)], ou), bg: [-0.4, 0.05, -0.4] }, 3), F("joie", "haut", "rire", [0, 0], ["joues"]), { etat: { glisse: true } }, (L, sq, T0) => noeud(L, sq, "g", { k: 1, T: T0 })));
       break;
     }
@@ -300,7 +302,7 @@ function calc(d: Donnees, T: number): ActeurM[] {
     case "saisons": {
       const u = saison(d, T), ech = [ECH.petite, 0.71, 0.76, ECH.lina][u.i], p: V3 = [MARCHE[0] + 0.1, solRue(0, LINA_Z), LINA_Z], ry = PI / 2 - 0.35;
       let pose = assisSur(T, 0.39, ech, 0);
-      pose = { ...pose, tete: [mel(0.25, 0.75, k01(u.u, 0.1, 0.5)), 0.02 - 0.06 * u.i * 0.3, u.i === 2 ? -0.1 : 0], bd: [-0.85, 0.04, -0.9] };
+      pose = { ...pose, tete: [mel(-0.4, 0.12, k01(u.u, 0.1, 0.5)), 0.02 - 0.06 * u.i * 0.3, u.i === 2 ? -0.1 : 0], bd: [-0.85, 0.04, -0.9] };
       if (u.i === 1) pose.bd = [-1.0, 0.1, -1.5];
       pose = brasTire(p, ry, ech, pose, "g", dirCol(p), 0.93 + 0.02 * Math.sin(T * 11));
       A.push(lina(T, p, ry, ech, pose, [F("normal", "triste", "doux", [0.5, -0.1]), F("normal", "doux", "sourire", [0.4, -0.2]), F("plisse", "doux", "ferme", [0.5, 0]), F("normal", "triste", "doux", [0.5, -0.1])][u.i], { neige: u.i === 0 || u.i === 3 ? 0.8 : 0, pliG: 0.2, o: { posture: "assis", etat: { apparait: true, touche: [], saisit: ["marche", "socle", "maison"] } } }));
@@ -394,7 +396,7 @@ function calc(d: Donnees, T: number): ActeurM[] {
     case "rentre": {
       const a = trajet([[0.12, -1.72], [0.42, -1.05]], e.c.rentre - 0.3, 1.9, { ryFin: 0.55 }), b = trajet([[0.42, -1.05], [0.45, 0.2], [0.5, 1.35]], e.glisseMur + 0.62, 2.0, { ry0: 0.55, ryFin: 0.05 });
       const j = T < e.glisseMur + 0.5 ? a : b, m = suit(j, T, ECH.lina, () => 0, { amp: 0.45, haut: { torse: 0.16 } }), h = fen(T, e.glisseMur - 0.35, e.glisseMur, e.glisseMur + 0.3, e.glisseMur + 0.65);
-      let pose: Pose = { ...m.pose, tete: [mel(0, 0.9, h * 0.8), mel(0.34, 0.05, h), 0.05] };
+      let pose: Pose = { ...m.pose, tete: [mel(0, 0.12, h), mel(0.3, 0.1, h), 0.05] };
       if (h > 0) pose = saisir(m.p, m.ry, ECH.lina, pose, { g: [1.12, 1.82, -1.95] }, h * 0.85);
       A.push(lina(T, m.p, m.ry, ECH.lina, pose, F("bas", "triste", "triste", [0, 0.4], ["joues"], 1), { neige: 1, pliG: 0.2 }));
       break;

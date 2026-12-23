@@ -366,11 +366,12 @@ async function rendu() {
     return;
   }
   if (cmd === "miniature") {
-    // tsx scripts/histoire.ts miniature <id> <fichier.json> : {"nom": "...", "t": 12.3, "cam": {"pos": [x,y,z], "look": [x,y,z], "fov": 40}, "brouillard": [couleur, près, loin]?, "vignette": 0.3?}
-    const cfg = JSON.parse(fs.readFileSync(path.resolve(arg), "utf8")) as { nom: string; t: number; cam: unknown; brouillard?: unknown; vignette?: number; ciel?: string };
+    // tsx scripts/histoire.ts miniature <id> <fichier.json> : {"nom": "...", "t": 12.3, "cam": {"pos": [x,y,z], "look": [x,y,z], "fov": 40}, "brouillard": [couleur, près, loin]?, "vignette": 0.3?, "taille": [1080, 1920]? (autre format que la vidéo : miniature verticale d'une longue)}
+    const cfg = JSON.parse(fs.readFileSync(path.resolve(arg), "utf8")) as { nom: string; t: number; cam: unknown; brouillard?: unknown; vignette?: number; ciel?: string; taille?: [number, number] };
+    const [width, height] = cfg.taille ?? [composition.width, composition.height];
     const out = path.join(outDir, `miniature-brut-${cfg.nom}.png`);
     const propsMini = { ...props, miniature: { t: cfg.t, cam: cfg.cam, brouillard: cfg.brouillard, vignette: cfg.vignette, ciel: cfg.ciel } };
-    await renderStill({ composition: { ...composition, props: propsMini }, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: propsMini, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000 });
+    await renderStill({ composition: { ...composition, width, height, props: propsMini }, serveUrl, output: out, frame: Math.round(cfg.t * composition.fps), inputProps: propsMini, browserExecutable, chromiumOptions, timeoutInMilliseconds: 120_000 });
     console.log("miniature brute ->", out);
     return;
   }

@@ -39,7 +39,9 @@ export function serre(p: V3, ry: number, ech: number, pose: Pose, k = 1): { pose
   const sq = squelette(p, ry, pose, ech), M = tr(sq.torse, [0.02, 0.5, 0.38], [0, 0, 0.06]);
   return { pose: saisir(p, ry, ech, pose, { g: pt(M, [-0.12, -0.1, 0.13]), d: pt(M, [0.14, 0.12, 0.13]) }, k), M };
 }
-/** Regard caméra ou vers un point, avec un peu de retard doux entre deux cibles. */
+/** Cloche douce 0 → 1 → 0 sur 0..1. */
+export const fen01 = (u: number): number => (u <= 0 || u >= 1 ? 0 : Math.sin(PI * u));
+/** Point entre deux points. */
 export const mel3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
 export const FACES = {
   neutre: F("normal", "plat", "ferme"), doux: F("normal", "doux", "doux", undefined, ["joues"]), sourit: F("normal", "haut", "sourire", undefined, ["joues"]), rit: F("joie", "haut", "rire", undefined, ["joues"]),

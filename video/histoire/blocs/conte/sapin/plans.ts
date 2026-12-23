@@ -29,7 +29,7 @@ export const PLANS_SAPIN: PlanGen[] = [
   P("s1p1", "Kenza-sapin clignote, la famille est en extase", 0, 0, (c) => v(m3([0.25, 2.45, 6.35], [0.05, 2.5, 5.7], lisse(c.p)), [0, 2.62, -0.3], 48, 0.5, 0.415, { flou: 0.4, texte: 1 - k01(c.T, 1.32, 1.5) })),
   P("s1p2", "« c'est moi »", 0, 7, (c) => v(m3([0.75, 2.65, 2.75], [0.55, 2.65, 2.4], lisse(c.p)), FACE_K, 49, 0.5, 0.445, { flou: 0.85 })),
   // 2. LE TIRAGE AU SORT
-  P("s2p1", "le cercle de famille autour du chapeau", 1, 0, (c) => v(m3([-0.3, 2.85, 6.1], [0.2, 2.7, 5.4], lisse(c.p)), [-0.08, 1.75, -1.2], 58, 0.5, 0.44, { flou: 0.25 })),
+  P("s2p1", "le cercle de famille autour du chapeau", 1, 0, (c) => v(m3([-0.3, 2.85, 6.1], [0.2, 2.7, 5.4], lisse(c.p)), [-0.08, 1.75, -1.2], 58, 0.5, 0.485, { flou: 0.25 })),
   P("s2p2", "tous les papiers disent KENZA ; mamie, innocente", 1, 10, (c) => v(m3([0.45, 2.65, 1.75], [0.2, 2.5, 1.35], lisse(c.p)), [0, 1.78, -0.95], 48, 0.5, 0.42, { flou: 0.75 })),
   P("s2p3", "« Et c'est… KENZA ! »", 1, 16, (c) => v(m3([0.15, 2.45, 3.7], [-0.1, 2.4, 3.1], lisse(c.p)), [-0.62, 2.0, -1.1], 52, 0.5, 0.41, { flou: 0.45 })),
   P("s2p4", "« Encore ! » : trois ans de photos", 1, 20, (c) => {
@@ -56,10 +56,10 @@ export const PLANS_SAPIN: PlanGen[] = [
     const a = H.bornes(N(c), "s6p2")[0], k = k01(c.T, a - 0.2, a + 1.55), q = k01(c.T, a + 1.5, a + 2.05), A = viser(m3([-1.5, 1.15, 3.7], [0.85, 1.1, 3.55], k), m3([-1.15, 0.55, 1.1], [0.7, 0.62, 1.1], k), 44, 0.5, 0.46), B = viser([0.35, 2.35, 3.0], FACE_K, 44, 0.5, 0.42);
     return vue(melCam(A, B, q), m3([0, 0.55, 1.15], FACE_K, q), { flou: 0.6 });
   }),
-  P("s6p3", "« T'es l'sapin » : le chat, lui, a son cadeau", 5, 21, (c) => v(m3([0.3, 1.8, 7.7], [0.5, 1.7, 7.15], lisse(c.p)), [0.85, 0.95, 2.8], 54, 0.47, 0.455, { flou: 0.35 })),
+  P("s6p3", "« T'es l'sapin » : le chat, lui, a son cadeau", 5, 21, (c) => v(m3([0.3, 1.8, 7.7], [0.5, 1.7, 7.15], lisse(c.p)), [0.85, 0.95, 2.8], 52, 0.47, 0.42, { flou: 0.35 })),
   P("s6p4", "« C'est chaud… » : une ampoule meurt", 5, 29, (c) => v(m3([0.55, 2.55, 2.4], [0.4, 2.6, 2.05], lisse(c.p)), FACE_K, 43, 0.5, 0.42, { flou: 0.95, vig: 0.2 })),
   // 7. ELLE PENCHE
-  P("s7p1", "tonton cligne d'un œil, puis sort la scie", 6, 0, (c) => { const k = lisse(c.p); return v(m3([1.27, 2.76, -2.15], [1.15, 2.7, -1.88], k), [0.35, 2.35, 2.75], 44, 0.55, 0.4, { flou: 0.4 }); }),
+  P("s7p1", "tonton cligne d'un œil, puis sort la scie", 6, 0, (c) => { const k = lisse(c.p); return v(m3([1.27, 2.76, -2.15], [1.15, 2.7, -1.88], k), [0.35, 2.35, 2.75], 44, 0.55, 0.45, { flou: 0.4 }); }),
   P("s7p2", "les deux pieds sur le bord du pot", 6, 11, (c) => { const e = E(N(c)), s = secousse(c.T, 0.03 * fen(c.T, e.bondit + 0.24, e.bondit + 0.27, e.bondit + 0.34, e.bondit + 0.5)); return v(plusV(m3([0.8, 0.85, 5.6], [0.65, 0.8, 5.15], lisse(c.p)), s), [0.72, 2.05, -0.2], 57, 0.5, 0.45, { flou: 0.25 }); }),
   // 8. LE NEZ
   P("s8p1", "minuit moins une", 7, 0, (c) => v(m3([-3.45, 3.35, -0.75], [-3.75, 3.5, -1.35], lisse(c.p)), HORLOGE, 48, 0.5, 0.42, { flou: 0.6 })),
@@ -91,8 +91,8 @@ export const PLANS_SAPIN: PlanGen[] = [
     return v(m3([-0.75, 1.35, 4.6], [-0.95, 1.4, 4.2], k01(c.T, e.janvier, H.bornes(N(c), "s10p2")[1])), [K11[0] + 0.15, 2.1, 0], 52, 0.5, 0.41, { flou: 0.3 });
   }),
   // 11. LE TROTTOIR
-  P("s11p1", "le voisin, pareil", 10, 0, (c) => v(m3([0.25, 2.45, 2.0], [0.05, 2.5, 1.55], lisse(c.p)), [-3.3, 2.65, -1.35], 53, 0.5, 0.41, { flou: 0.4 })),
-  P("s11p2", "toute la rue est bordée de sapins humains", 10, 7, (c) => { const k = lisse(Math.min(1, c.p * 1.15)); return v(m3([-0.9, 2.7, -1.0], [0.1, 4.3, 6.4], k), m3([-3.2, 2.5, -4.2], [0, 1.9, -7.5], k), mel(48, 56, k), 0.5, 0.42, { flou: 0.05 }); }),
+  P("s11p1", "le voisin, pareil", 10, 0, (c) => v(m3([0.25, 2.45, 2.0], [0.05, 2.5, 1.55], lisse(c.p)), [-3.25, 2.6, -1.35], 57, 0.53, 0.41, { flou: 0.4 })),
+  P("s11p2", "toute la rue est bordée de sapins humains", 10, 7, (c) => { const k = lisse(Math.min(1, c.p * 1.15)); return v(m3([-0.9, 2.7, -1.0], [-1.5, 3.1, 4.6], k), m3([-3.2, 2.5, -4.2], [-1.35, 2.2, -7.5], k), mel(48, 56, k), 0.5, 0.42, { flou: 0.05 }); }),
   // 12. LA QUESTION
   P("s12p1", "« C'est qui l'sapin, chez toi ? » : une boule tombe", 11, 0, (c) => {
     const e = E(N(c)), k = k01(c.T, e.chute - 0.1, e.chute + 0.45), z = k01(c.T, t(N(c), 11, 0) - 0.2, e.chute);

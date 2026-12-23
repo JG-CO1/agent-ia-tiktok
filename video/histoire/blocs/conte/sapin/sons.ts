@@ -9,7 +9,7 @@ import type { PlanGen } from "../../types";
 import { chef, lire, valides, type Pt } from "../numbers";
 import { courbeMarque, musiqueMarque } from "../marque";
 import { cadeaux } from "./acteurs";
-import { E, N } from "./histoire";
+import { E, N, t } from "./histoire";
 import DUREES from "./durees.json";
 
 const O = (n: string) => `sfx/sapin/${n}.wav`;
@@ -93,7 +93,7 @@ export function sonsSapin(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGe
   J("pluie-verre", e.coupeFamille - 0.2, 0.4, { duree: 1.2 }); J("pop", e.nez - 0.01, 0.42); J("ploc", e.buche + 0.09, 0.42); J("grelot", e.finBoum + 0.02, 0.2);
   J("roule", e.finBoum + 0.05, 0.3, { duck: 0.45 });
   // ---------------------------------------------------------------- 9 « Bon. »
-  J("tic", e.bon + 0.62, 0.22); J("boule-c", e.bon + 1.35, 0.16); J("grelot", q.s9p2 + 0.12, 0.18); J("miaou", q.s9p2 + 0.75, 0.16);
+  J("whoosh", t(d, 8, 1) - 0.16, 0.26, { duree: 0.45 }); J("tic", t(d, 8, 1) + 0.1, 0.22); J("boule-c", e.bon + 1.35, 0.16); J("grelot", q.s9p2 + 0.12, 0.18); J("miaou", q.s9p2 + 0.75, 0.16);
   J("branches-fort", e.ah - 0.02, 0.3); J("whoosh", e.ah - 0.1, 0.16); J("grelots", e.ah + 0.85, 0.16); J("boule-a", e.ah + 1.25, 0.16);
   // ---------------------------------------------------------------- 10 Le pire : le 6 janvier
   J("tic-tac-a", q.s10p1 + 0.1, 0.16); J("tic-tac-b", q.s10p1 + 1.1, 0.14); J("branches", q.s10p1 + 0.65, 0.16); J("boule-b", q.s10p1 + 1.7, 0.12);

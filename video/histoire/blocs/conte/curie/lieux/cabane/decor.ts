@@ -36,8 +36,8 @@ function chambre(L: ListeO): void {
   for (let i = -1; i <= 1; i++) bx(L, [i * 0.58, 1.55, z - p / 2 + 0.01], [0.46, 0.8, 0.04], "#6E4A30", "bois", undefined, null, undefined, false);
   bx(L, [x, 0.62, z + p / 2 + 0.06], [l + 0.1, 1.24, 0.12], "#5A3A26", "bois", undefined, null, undefined, "pied de lit");
   // oreillers : un traversin, un gros coussin incliné sous les épaules et la tête
-  bx(L, [x, 0.88, z - 1.28], [1.66, 0.3, 1.1], "#EFE8D8", "tissu", [0.2, 0, 0], null, undefined, "~oreiller");
-  bx(L, [x + 0.03, 1.08, z - 1.42], [1.5, 0.24, 0.84], "#F6F0E2", "tissu", [0.24, 0, 0.02], null, undefined, "~oreiller");
+  bx(L, [x, 0.85, z - 1.0], [1.66, 0.3, 1.15], "#EFE8D8", "tissu", [0.2, 0, 0], null, undefined, "~oreiller");
+  bx(L, [x + 0.03, 0.98, z - 1.0], [1.5, 0.24, 0.95], "#F6F0E2", "tissu", [0.24, 0, 0.02], null, undefined, "~oreiller");
   // table de nuit
   const N = repere(NUITEE.p), n = NUITEE.s;
   bx(L, [0, n[1] / 2 + 0.1, 0], [n[0] - 0.08, n[1] - 0.24, n[2] - 0.08], "#6A452C", "bois", undefined, N, undefined, "table de nuit");
@@ -54,7 +54,7 @@ function chambre(L: ListeO): void {
   cy(L, [4.25, 1.3, -1.35], [0.5, 0.16, 0.5], "#D8DCE4", "lisse", undefined, null, undefined, false); cy(L, [4.25, 1.45, -1.35], [0.24, 0.4, 0.24], "#E8ECF2", "lisse", undefined, null, undefined, false); sp(L, [4.25, 1.34, -1.35], [0.32, 0.3, 0.32], "#E8ECF2", "lisse");
   bx(L, [4.25, 0.6, -1.35], [0.7, 1.2, 0.7], "#54391F", "bois", undefined, null, undefined, "table de toilette");
   // chaise et robe noire pliée, tapis, pantoufles, armoire, dessin encadré
-  chaise(L, repere([3.7, 0, 1.5], -PI / 2 - 0.3), 0.5, "#6E4A30"); bx(L, [3.7, 0.56, 1.5], [0.66, 0.12, 0.6], "#22222A", "tissu", [0, 0.2, 0], null, undefined, "~robe"); bx(L, [4.02, 0.98, 1.6], [0.1, 0.7, 0.62], "#26262E", "tissu", [0, 0.28, 0], null, undefined, false);
+  chaise(L, repere([3.9, 0, 3.1], -PI / 2 - 0.3), 0.5, "#6E4A30"); bx(L, [3.9, 0.56, 3.1], [0.66, 0.12, 0.6], "#22222A", "tissu", [0, 0.2, 0], null, undefined, "~robe"); bx(L, [4.22, 0.98, 3.2], [0.1, 0.7, 0.62], "#26262E", "tissu", [0, 0.28, 0], null, undefined, false);
   tapis(L, [2.2, 0, 0.9], [2.0, 3.0], "#6A3A44", "#C8A878");
   for (const s of [-1, 1]) { bx(L, [1.75, 0.09, 1.15 + s * 0.17], [0.44, 0.1, 0.22], "#7A5A78", "tissu", [0, 0.08 * s, 0], null, undefined, false); bx(L, [1.86, 0.17, 1.15 + s * 0.17], [0.2, 0.08, 0.22], "#8A6A88", "tissu", [0, 0.08 * s, 0], null, undefined, false); }
   bx(L, [-0.9, 1.7, 3.95], [1.5, 3.4, 0.8], "#54391F", "bois", undefined, null, undefined, "armoire"); for (const s of [-1, 1]) bx(L, [-0.9 + s * 0.36, 1.75, 3.52], [0.62, 2.9, 0.06], "#6A4A2C", "bois", undefined, null, undefined, false);

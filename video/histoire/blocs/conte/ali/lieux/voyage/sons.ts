@@ -9,9 +9,9 @@ import type { Donnees } from "../../../atelier/temps";
 import { chef, lire, valides, type Pt } from "../../../numbers";
 import { bornes } from "../../temps";
 import { COUPE, K, deb, type Seg } from "./coupe";
-import { AFF, AVANT_NOM, PAN } from "./decor-presse";
+import { AFF, AVANT_NOM } from "./decor-presse";
 import DUREES from "./durees.json";
-import { TOMBE, coupsDe, decroche } from "./jeu";
+import { SAUTS, TOMBE, coupsDe, decroche } from "./jeu";
 
 type Nom = keyof typeof DUREES;
 const src = (n: Nom) => `sfx/ali-voyage/${n}.wav`;
@@ -36,8 +36,8 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("deplie", a("VOY-02") + 0.35, 0.36); S("tape", a("VOY-02") + 1.75, 0.2);
   S("deplie", a("VOY-03") + 0.05, 0.2, { duree: 0.6 });
   S("rafale", k.souci - 0.5, 0.36); S("valise", k.gros + 0.42, 0.34); S("helice", k.souci - 0.1, 0.3, { bord: z("VOY-04") });
-  for (const s of ["VOY-05", "VOY-21"] as Seg[]) coupsDe(d, s).forEach((x, i) => S(i % 2 ? "direct-2" : "direct", x.t - 0.01, 0.26 + 0.14 * (x.force ?? 1)));
-  S("clameur", a("VOY-05") + 0.05, 0.22, { bord: z("VOY-05") }); S("pas", a("VOY-05") + 0.75, 0.3);
+  for (const s of ["VOY-21"] as Seg[]) coupsDe(d, s).forEach((x, i) => S(i % 2 ? "direct-2" : "direct", x.t - 0.01, 0.26 + 0.14 * (x.force ?? 1)));
+  S("clameur", a("VOY-05") + 0.05, 0.24, { bord: z("VOY-05") }); for (let t = a("VOY-05") + 1 / SAUTS; t < z("VOY-05") - 0.08; t += 1 / SAUTS) S("pas", t - 0.01, 0.34); S("pas", k.personne + 0.22, 0.16);
   S("helice", a("VOY-06") + 0.02, 0.34, { bord: z("VOY-06") }); S("coeur", k.bleue - 0.2, 0.46, { bord: z("VOY-06") }); S("grelotte", k.bleue - 0.1, 0.26, { bord: z("VOY-06") });
   S("tonnerre", a("VOY-07") + 0.1, 0.5, { bord: z("VOY-07") + 0.35, duck: 0.2 }); S("tasses", a("VOY-07"), 0.46, { bord: z("VOY-07") + 0.1, duck: 0.2 }); S("valise", a("VOY-07") + 0.78, 0.4); S("oh", a("VOY-07") + 0.2, 0.26, { bord: z("VOY-07") });
   for (let i = 0; i < 4; i++) S("pas", a("VOY-08") + 0.15 + i * 0.52, 0.3); S("rafale", a("VOY-08") + 0.3, 0.22);
@@ -66,6 +66,5 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("craquement", a("VOY-32") + 0.5, 0.2); S("pas", a("VOY-32") + 1.2, 0.18);
   for (const l of AVANT_NOM) { const t0 = decroche(d, l.i), tf = Math.sqrt((2 * (l.y - 0.62)) / 11); S("decroche", t0 - 0.1, 0.24); S((["lettre", "lettre-2", "lettre-3"] as const)[l.i % 3], t0 + tf, l.i < 10 ? 0.26 : 0.42, { bord: z("VOY-33") + (l.i < 10 ? 0.3 : 0.6) }); }
   S("accroche", k.maintenant + 0.2, 0.46); S("lumieres", k.muhammad - 0.02, 0.44, { duck: 0.2 }); S("montee", k.muhammad - 0.9, 0.16);
-  void PAN;
   return valides(c.sons);
 }

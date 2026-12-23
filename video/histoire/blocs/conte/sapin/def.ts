@@ -109,7 +109,7 @@ function eau(L: ListeO, d: Donnees, T: number): void {
 }
 function effetsRue(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), p = H.seg(d, T);
-  for (const id of ["kenza", "voisin"]) { const a = de(d, T, id); if (a) { const b = pt(a.sq.tete, [0, 0.12, 0.6]); vapeur(L, b, T + (id === "voisin" ? 1.3 : 0), cam.pos, { n: 4, h: 0.45, r: 0.24, force: 0.3 * (0.5 + 0.5 * Math.sin(T * 2.4 + b[2])) }); } }
+  for (const id of ["kenza", "voisin"]) { const a = de(d, T, id); if (a) { const b = pt(a.sq.tete, [0, 0.0, 0.85]); vapeur(L, b, T + (id === "voisin" ? 1.3 : 0), cam.pos, { n: 3, h: 0.22, r: 0.15, force: 0.2 * (0.5 + 0.5 * Math.sin(T * 2.4 + b[2])) }); } }
   // quelques flocons gris, un sac plastique et des aiguilles que le vent pousse
   for (let i = 0; i < 70; i++) { const g = i * 2.3, u = (alea(g) + T * (0.09 + 0.05 * alea(g * 3))) % 1; sp(L, [(alea(g * 5) - 0.5) * 11 + 0.3 * Math.sin(T + g), 6 * (1 - u), 4.5 - 16 * alea(g * 7)], [0.05, 0.05, 0.05], "#FFFFFF", "sans"); }
   for (let i = 0; i < 26; i++) { const g = i * 4.1, u = (alea(g) + T * 0.16) % 1; bx(L, [mel(-2.6, 2.6, u), 0.05 + 0.18 * Math.abs(Math.sin(u * 20 + g)), 4 - 13 * alea(g * 3)], [0.03, 0.02, 0.2], "#5A7A3A", "herbe", [T * 4 + g, g, 0], null, undefined, false); }
