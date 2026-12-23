@@ -157,7 +157,7 @@ function labo(d: Donnees, T: number, s: Seg): Jeu {
   }
   // GUE-01 : les hommes s'en vont, l'un d'eux salue
   const A: ActeurM[] = [tient(T, "marie", MARIE.labo, cil(F("normal", "triste", "ferme", [-0.25, 0]), T, 6), p, -0.35, { femme: true, ech: E, tete: [-0.42, 0.02, 0], mg: [p[0] + 0.4, LAB.y + 0.07, 0.05], md: [p[0] - 0.42, LAB.y + 0.07, 0.12] })];
-  const t0 = k.guerre - 2.4, P: Array<[Array<[number, number]>, number, number]> = [[[[-3.5, 0.4], [-4.5, 2.4], [-6.4, 3.42], [-9.8, 3.42]], t0 - 1.0, 1.75], [[[-1.9, -0.3], [-3.2, 1.6], [-4.9, 3.1], [-9.6, 3.42]], t0 - 0.9, 1.55], [[[-3.6, -1.6], [-3.5, -0.4], [-3.1, 1.3]], t0 - 0.5, 1.5]];
+  const t0 = k.guerre - 2.4, P: Array<[Array<[number, number]>, number, number]> = [[[[-3.5, 0.4], [-4.5, 2.4], [-6.4, 3.55], [-9.8, 3.55]], t0 - 1.0, 1.75], [[[-1.9, -0.3], [-3.2, 1.6], [-4.9, 3.1], [-9.6, 3.55]], t0 - 0.9, 1.55], [[[-3.6, -1.6], [-3.5, -0.4], [-3.1, 1.3]], t0 - 0.5, 1.5]];
   P.forEach(([pts, a, v], i) => {
     const j = trajet(pts, a, v, { ryFin: i === 2 ? 0.55 : undefined }), m = suit(j, T, 1.02, undefined, { amp: 0.55, g: i, haut: { bd: [0.05, 0.1, -0.12] } }), salut = i === 2 ? k01(T, k.guerre - 0.3, k.guerre + 0.1) : 0;
     A.push(acteur(`part${i}`, m.p, m.ry, 1.02, { ...m.pose, tete: i === 2 ? [mel(0, 0.35, salut), 0.05, 0] : m.pose.tete, bg: salut > 0 ? [mel(m.pose.bg[0], -2.35, salut), mel(m.pose.bg[1] ?? 0, 0.15, salut), mel(m.pose.bg[2] ?? 0, -1.75, salut)] : m.pose.bg }, PARTANTS[i], F("normal", "triste", "ferme"), { plus: (L, sq) => valise(L, sq.coudeD, i) }));

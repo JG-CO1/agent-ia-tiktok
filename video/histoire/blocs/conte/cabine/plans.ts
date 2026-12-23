@@ -45,7 +45,7 @@ export const PLANS_CABINE: PlanGen[] = [
     return v([ph[0] + (n[0] - ph[0]) * l, ph[1] + 0.02, ph[2] + (n[2] - ph[2]) * l], ph, 45, BLANC, { sy: 0.4, flou: 0.006 });
   }),
   // 3 — mon jumeau : des baskets identiques aux visages identiques
-  P("enzo", "Mon jumeau, Enzo", 1, 11, (c) => { const k = lisse((c.p - 0.1) / 0.6); return v([mel(-9.75, -10.3, k), mel(0.75, 1.75, k), mel(0.45, 0, k)], [-4.55, mel(1.25, 1.4, k), 0], 50, { ...GARE, ...DORE, expo: 1.06 }, { sy: mel(0.47, 0.52, k), flou: 0.004 }); }),
+  P("enzo", "Mon jumeau, Enzo", 1, 11, (c) => { const k = lisse((c.p - 0.1) / 0.6); return v([mel(-9.75, -10.3, k), mel(0.75, 1.75, k), mel(0.45, 0, k)], [-4.55, mel(1.25, 1.4, k), 0], 53, { ...GARE, ...DORE, expo: 1.06 }, { sy: mel(0.47, 0.52, k), flou: 0.004 }); }),
   // 4 — huit cents bornes
   P("bornes", "Huit cents bornes", 2, 0, (c) => v([mel(-0.36, -0.42, lisse(c.p)), 1.98, mel(3.5, 3.2, lisse(c.p))], [-0.7, 1.92, 0.4], 50, JOUET, { sx: 0.27, sy: 0.43, flou: 0.0014, focus: 4.6 })),
   // 5 — la maison se fend comme un gâteau
@@ -81,7 +81,7 @@ export const PLANS_CABINE: PlanGen[] = [
   // 18 — RE. TOUR. NE. TOI. : une photo par syllabe
   P("syllabes", "RE. TOUR. NE. TOI.", 6, 11, (c) => {
     const n = nSyl(D(c), c.T), q = 0.05 * Math.min(1, (c.T - E(D(c)).syl[n]) / 0.6);
-    const K: Array<[V3, V3, number]> = [[[0.05, 1.85, 5.0 - q], [0.02, 1.4, -0.3], 52], [[0.2, 1.85, 4.9 - q], [0.14, 1.4, -0.3], 51], [[0.34, 1.85, 4.85 - q], [0.12, 1.4, -0.3], 50], [[0.44, 1.8, 4.75 - q], [0.11, 1.4, -0.3], 50]];
+    const K: Array<[V3, V3, number]> = [[[0.05, 1.85, 5.0 - q], [0.02, 1.4, -0.3], 52], [[0.08, 1.85, 4.9 - q], [0.06, 1.4, -0.3], 52], [[0.15, 1.85, 4.85 - q], [0.05, 1.4, -0.3], 51], [[0.22, 1.8, 4.75 - q], [0.03, 1.4, -0.3], 51]];
     const [p, s, fov] = K[n]; return v(p, s, fov, { ...BLANC, vignette: 0.12, expo: 1.16 }, { sy: 0.47, flou: 0.0018 });
   }),
   // 19 — « Retourne-toi ? »

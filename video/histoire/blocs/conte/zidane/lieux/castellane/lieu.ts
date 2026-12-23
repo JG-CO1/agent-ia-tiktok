@@ -10,7 +10,7 @@ import { H, K, PRISES, deb, ouDe, prise } from "./coupe";
 import { cageot, cite, goeland, lune, murOmbres, vieCite } from "./decor-cite";
 import { LAINE, VITRE, chambre, hall, piece, quai } from "./decor-int";
 import { sillon, stage } from "./decor-stage";
-import { ATELIER, FRATRIE, PODIUM, REPOS_LUNE, SCHEMA, TABOURET, craieEn, glisseQuai, traceEn, TABLEAU, balle6, boule, chute, coupsPieds, jeu, six, zJ } from "./jeu";
+import { ATELIER, FRATRIE, PODIUM, REPOS_LUNE, SCHEMA, TABOURET, craieEn, glisseQuai, traceEn, TABLEAU, balle6, boule, chute, jeu, six, zJ } from "./jeu";
 import { PI, alea, borne, cy, dist, k01, linge, mel, nuance, tr, tube, type V3 } from "./outils";
 import { texCarnet, texMontagne, texSchema, texTableau } from "./toile";
 
@@ -55,7 +55,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     for (let i = 0; i < 3; i++) goeland(L, [2 + i * 2.6 + u * 2.4, 11.4 + i * 0.9 + 0.3 * Math.sin(T * 2 + i), -4 - i * 3 - u * 1.4], 1.9, T, i, 1.3);
   }
   if (s === "BEB-03") { const c: V3 = [-2.05, 1.88, 2.5], ry = Math.atan2(cam.pos[0] - c[0], cam.pos[2] - c[2]) - 0.12; cadre(L, c, ry, [1.0, 0.68], texMontagne(), "#6A3E22"); bx(L, [c[0] - 0.12 * Math.sin(ry), 1.6, c[2] - 0.16 * Math.cos(ry)], [0.08, 0.5, 0.3], "#6A3E22", "bois", [0.35, ry, 0], null, undefined, false); }
-  if (ou === "chambre") { grains(L, T, cam.pos, { c: [1.4, 2.2, 0], s: [6, 2.8, 5] }, 60, "#FFF0C8", 1.1); rai(L, [4.8, 3.4, -0.6], [0.4, 0.8, 0.4], 0.9, cam.pos, 0.2); for (const [x, z] of [[0, 0]]) void x, void z; if (s === "BEB-04") coupsPieds(L, d, T); void LAINE; }
+  if (ou === "chambre") { grains(L, T, cam.pos, { c: [1.4, 2.2, 0], s: [6, 2.8, 5] }, 60, "#FFF0C8", 1.1); rai(L, [4.8, 3.4, -0.6], [0.4, 0.8, 0.4], 0.9, cam.pos, 0.2); for (const [x, z] of [[0, 0]]) void x, void z; void LAINE; }
   if (s === "GES-03") craieAuSol(L, d, T);
   if (s === "GES-04") {
     const { i } = prise(d, T), n = PRISES[i]; if (n === "pluie") { pluie(L, T, { c: [0, 4, -0.6], s: [17, 9, 9] }, 260); impacts(L, T, { c: [0, 0.02, 2], s: [11, 0, 7] }, 60); } if (n === "nuit") { const v = cam.pos; vapeur(L, [0.4, 1.7, 2.2], T, v, { n: 3, h: 0.5, r: 0.2, force: 0.2 }); }

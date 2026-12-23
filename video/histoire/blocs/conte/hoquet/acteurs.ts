@@ -92,8 +92,8 @@ export const essuie = (c: { d: Donnees }): [number, number] => [t(c.d, 8, 9) + 0
 function tonton(c: Ctx): ActeurM {
   const { d, T, m, e, p } = c, ech = ECH.tonton, q = TON0, h = (f: number, g = 0) => Math.sin(m * f + g);
   const parle = Math.max(dit(d, T, 4, 0, 6), dit(d, T, 4, 16, 18)) as 0 | 1 | 2, D0 = respire(debout(m, 3), m, 3);
-  const guidon: Pose = { ...D0, bg: [-1.35 + 0.05 * h(23), -0.12, -0.35], bd: [-1.35 + 0.05 * h(23, 1), -0.12, -0.35 - 0.35 * Math.max(0, h(3.1))], torse: 0.1, roulis: 0.1 * h(2.3), tete: [0.15 * h(2.3), -0.16, 0] }, grand: Pose = { ...D0, bg: [-2.35, 0.95, -0.25], bd: [-2.8, 0.12, -0.15], torse: -0.1, tete: [-0.12, -0.16, 0.08] };
-  const poitrine: Pose = { ...D0, bd: [-0.85, -0.45, -1.75], bg: [-0.4, 0.35, -1.0], tete: [0.05, -0.05, 0.06], torse: -0.05 }, loin: Pose = { ...D0, bg: [-2.4 + 0.12 * h(5), 0.45, -0.3], bd: [-1.9 + 0.12 * h(5, 1), -0.05, -0.6], torse: -0.06, tete: [0.2, -0.2, 0.05] };
+  const guidon: Pose = { ...D0, bg: [-1.35 + 0.05 * h(23), -0.12, -0.35], bd: [-1.35 + 0.05 * h(23, 1), -0.12, -0.35 - 0.35 * Math.max(0, h(3.1))], torse: 0.1, roulis: 0.1 * h(2.3), tete: [0.15 * h(2.3), -0.16, 0] }, grand: Pose = { ...D0, bg: [-2.45, 0.34, -0.3], bd: [-2.8, 0.12, -0.15], torse: -0.1, tete: [-0.12, -0.16, 0.08] };
+  const poitrine: Pose = { ...D0, bd: [-0.85, -0.45, -1.75], bg: [-0.4, 0.35, -1.0], tete: [0.05, -0.05, 0.06], torse: -0.05 }, loin: Pose = { ...D0, bg: [-2.45 + 0.12 * h(5), 0.22, -0.3], bd: [-1.9 + 0.12 * h(5, 1), -0.05, -0.6], torse: -0.06, tete: [0.2, -0.2, 0.05] };
   let po: Pose, plie = 0.02, y = 0, f: Face = F("grand", "haut", "rire", [0, 0], ["moustache", "joues"]), tenu: "four" | "verre" | null = null, eau = 0.7, ouv: number = parle, ry = 0.12;
   if (m < 8) { po = suite([[0, D0], [0.6, poitrine], [1.55, loin], [2.75, guidon], [6.2, loin], [7.0, guidon]], m, 0.4); plie = 0.03 + 0.16 * (k01(m, 2.6, 2.9) * (1 - k01(m, 6, 6.3)) + k01(m, 6.8, 7.1)) * (0.8 + 0.2 * h(19)); if (m > 4.4) ouv = h(7) > 0 ? 2 : 1; if (ouv === 0 && m > 0.4) f = F("normal", "haut", "rire", [0, 0], ["moustache", "joues"]); }
   else if (m <= 13.6) {
@@ -105,7 +105,7 @@ function tonton(c: Ctx): ActeurM {
     const chute: Pose = { ...D0, bg: [-2.9, 0.6, -0.2], bd: [-2.6, 0.15, -0.4], torse: -0.24, tete: [0.3, -0.25, 0.25] }, court: Pose = { ...D0, bg: [-1.3 * h(6), 0.1, -1.4], bd: [1.3 * h(6), 0.1, -1.4], torse: 0.22, tete: [0, -0.1, 0] }, pousse: Pose = { ...D0, bg: [-1.45, -0.1, -0.2], bd: [-1.45, -0.1, -0.2], torse: 0.42, tete: [0, -0.35, 0] }, regard: Pose = { ...D0, bg: [-1.9, -0.25, -1.75], bd: [0.1, 0.1, -1.4], torse: 0.05, tete: [0.5, -0.1, 0] };
     po = suite([[13.4, D0], [14.4, guidon], [16.2, { ...guidon, roulis: 0.34 }], [17.4, { ...guidon, roulis: -0.34 }], [18.6, chute], [20, court], [21.6, pousse], [23, regard], [24.2, chute], [25.4, court]], m, 0.5); plie = 0.12 + 0.1 * h(5); y = 0.35 * Math.max(0, Math.sin((m - 18.2) * 1.9)) * (m > 18.2 && m < 26 ? 1 : 0); ry += 0.5 * Math.sin(m * 0.9) * k01(m, 14, 15) * (1 - k01(m, 25.6, 26.8)); ouv = h(3) > 0 ? 2 : 1;
   } else if (m < e.bouh - 0.02) {
-    const voila: Pose = { ...D0, bg: [-1.35, 1.15, -0.3], bd: [-1.7, 0.2, -0.3], torse: -0.1 + 0.035 * h(8), tete: [-0.06, -0.14, 0.05] }, boit: Pose = { ...D0, bg: [-0.7, 0.05, -1.55], bd: [0.05, 0.12, -1.4], tete: [-0.05, -0.03, 0], torse: 0 };
+    const voila: Pose = { ...D0, bg: [-1.75, 0.5, -0.3], bd: [-1.7, 0.2, -0.3], torse: -0.1 + 0.035 * h(8), tete: [-0.06, -0.14, 0.05] }, boit: Pose = { ...D0, bg: [-0.7, 0.05, -1.55], bd: [0.05, 0.12, -1.4], tete: [-0.05, -0.03, 0], torse: 0 };
     po = suite([[27, voila], [29.4, boit]], m, 0.5); if (m > 29.6) { po.bg = mixM(po.bg, [-1.15, -0.32, -1.95], k01(m, 31.8, 32.5)); tenu = "verre"; } f = m < 29 ? F("joie", "haut", "rire", [0, 0], ["moustache", "joues", "sueur"]) : F("joie", "doux", "sourire", [0, 0], ["moustache", "joues"]); if (m > 29) ouv = 0;
   } else {
     // sursaut : le verre part devant, l'eau reste en l'air
@@ -130,7 +130,7 @@ function zoe(c: Ctx): ActeurM[] {
   const { d, T, m, e, p } = c, ech = ECH.zoe, h = (f: number, g = 0) => Math.sin(m * f + g), tr0: Face["traits"] = ["trou", "taches", "joues"];
   if (m > e.bouh - 0.3 && p !== "s11p1") {
     const k = k01(m, e.bouh - 0.16, e.bouh + 0.04), y = saute(c), eff = k01(m, e.mEff, e.mEff + 0.3), q: V3 = [ZOE_B[0], y, ZOE_B[2]], gr = 0.16 * h(21);
-    const po: Pose = { ...debout(m, 6), bg: mixM([-2.05 + gr, 0.24, -0.95], [-2.9 + 0.2 * h(14), 0.25, -0.2], eff), bd: mixM([-2.05 - gr, 0.42, -0.95], [-2.9 - 0.2 * h(14), 0.25, -0.2], eff), torse: 0.1, tete: [0.05 * (1 - eff), -0.05, 0.1 * h(6)], jg: [-0.5 * borne(y * 3), 0.15, 0.9 * borne(y * 3)], jd: [-0.35 * borne(y * 3), 0.15, 0.7 * borne(y * 3)] };
+    const po: Pose = { ...debout(m, 6), bg: mixM([-2.5 + gr, 0.1, -0.5], [-2.9 + 0.2 * h(14), 0.25, -0.2], eff), bd: mixM([-2.5 - gr, 0.12, -0.5], [-2.9 - 0.2 * h(14), 0.25, -0.2], eff), torse: 0.1, tete: [0.05 * (1 - eff), -0.05, 0.1 * h(6)], jg: [-0.5 * borne(y * 3), 0.15, 0.9 * borne(y * 3)], jd: [-0.35 * borne(y * 3), 0.15, 0.7 * borne(y * 3)] };
     return [acteur("zoe", q, -0.06, ech, y > 0.02 ? po : pos(ech, q, -0.06, po, 0.62 * (1 - k)), ZOE, F("grand", eff > 0.4 ? "haut" : "colere", "rire", [0.3 * (1 - eff), 0], tr0), { ouv: Math.max(dit(d, T, 5, 4, 4), m > e.bouh ? 2 : 0), etat: { enLair: true, touche: ["noe"], apparait: m < e.bouh }, plus: (L, sq) => { masque(L, sq); if (m > e.mEff) taches(L, sq, k01(m, e.mEff + 0.2, e.mEff + 0.8), 5, 0); } })];
   }
   if (m > W.cache && p !== "s11p1") return [acteur("zoe", CACHE, 0, ech, debout(m), ZOE, F("normal", "doux", "sourire"))];

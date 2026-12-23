@@ -85,6 +85,10 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   }
   if (ou === "face" || ou === "vitre" || ou === "dos") // le sol continue des deux côtés : la caméra recule pour montrer les corps entiers
     for (const [z, l] of ou === "dos" ? [[-7.32, 10]] : [[6.42, 10]]) bx(L, [0, -0.045, z], [9, 0.084, l], "#59626E", "carrelage", undefined, null, undefined, false);
+  if (pl === "fente" || pl === "deux" || pl === "bande" || pl === "quatre") { // vue de plus loin : parois et plafond continuent jusqu'à l'objectif (sans ombre portée)
+    for (const x of [-1, 1]) { bx(L, [x * (CX + 0.05), 1.65, 3.92], [0.1, 3.3, 5], "#D3E0E6", "sans", undefined, null, undefined, false); bx(L, [x * (CX - 0.012), 0.5, 3.92], [0.03, 1, 5], "#5E7C8A", "sans", undefined, null, undefined, false); }
+    bx(L, [0, 3.35, 3.92], [2.8, 0.1, 5], "#C2CED6", "sans", undefined, null, undefined, false);
+  }
   if (pl === "euros") { // le monnayeur sur pied
     const [x, y, z] = MONNAIE; bx(L, [x, y - 0.17, z], [0.4, 0.34, 0.2], "#B4BECB", "metal", undefined, null, undefined, "monnayeur"); cy(L, [x, (y - 0.34) / 2, z], [0.12, y - 0.34, 0.12], "#5A6678", "metal", undefined, null, undefined, "monnayeur"); bx(L, [x, y + 0.004, z], [0.3, 0.02, 0.07], "#12161D", "mat", undefined, null, undefined, F);
     pq(L, [x, y - 0.17, z + 0.102], [0.32, 0.24], texTexte("mon", 256, 192, "#FFD23A", [["2 €", 1, "#C0202A"]], { bord: "#C0202A" }), { rug: 0.7 });
@@ -169,11 +173,11 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (pl === "fou") for (let i = 0; i < NB_VOL; i++) { const v = volBande(i, T - e.boum + 0.7); if (v.vu && loin(v.p, cam.pos, 1.3)) vole(L, i, tr(null, v.p, v.r), 1.05); }
   /** Distance au regard de la caméra (rien ne passe devant le sujet). */
   /** une bande proche de l'objectif, sur le trajet vers les corps de la famille (rien ne passe devant un visage) */
-  const devantFamille = (p: V3): boolean => { const x = -6.1 - cam.pos[0], k = (p[0] - cam.pos[0]) / x; if (k <= 0.02 || k > 1) return false; const z = cam.pos[2] + (p[2] - cam.pos[2]) / k, y = cam.pos[1] + (p[1] - cam.pos[1]) / k, m = 0.62 + 0.4 / k * 0.6; return y < 2.9 + 0.35 / k && y > -0.3 && Math.abs(Math.abs(z) - (T >= e.endroit - 0.08 ? 0.72 : 1.75)) < m; };
+  const devantFamille = (p: V3): boolean => { const x = -6.1 - cam.pos[0], k = (p[0] - cam.pos[0]) / x; if (k <= 0.02 || k > 1) return false; const z = cam.pos[2] + (p[2] - cam.pos[2]) / k, y = cam.pos[1] + (p[1] - cam.pos[1]) / k, m = 0.62 + 0.4 / k * 0.6; return y < 2.9 + 0.35 / k && y > -0.3 && Math.abs(Math.abs(z) - (pl === "memeGare" ? 0.76 : 1.75)) < m; };
   const axe = (p: V3): number => { const u: V3 = [cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2]], l = Math.hypot(...u), w: V3 = [p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]], k = (w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) / l; return Math.hypot(w[0] - (u[0] / l) * k, w[1] - (u[1] / l) * k, w[2] - (u[2] / l) * k) / Math.max(1, k * 0.28); };
   const pluie = (n: number, ce: V3, s: V3, ech = 0.8, m = 1.4, v?: number, evite?: (p: V3) => boolean) => { for (let i = 0; i < n; i++) { const q = pluieBande(i, T, ce, s, v); if (loin(q.p, cam.pos, m) && !evite?.(q.p)) vole(L, i, tr(null, q.p, q.r), ech); } };
   if (pl === "tabouret") pluie(16, [0, 2.1, -0.2], [2.3, 2.6, 1.4], 0.5, 1.3, 0.8, (p) => Math.abs(p[0]) < 1.0 && p[1] < 2.55 && p[2] < 0.75);
-  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => axe(p) < 0.75 || (Math.abs(Math.abs(p[2]) - (T >= e.endroit - 0.08 ? 0.72 : 1.75)) < 0.9 && p[1] < 3.4 && p[0] > -6.9) || devantFamille(p));
+  if (pl === "dehors" || pl === "memeGare") pluie(pl === "dehors" ? 46 : 60, [-6.4, 3.4, 0], [5.5, 7, 5.6], 0.85, 2.0, 0.85, (p) => axe(p) < 0.75 || (Math.abs(Math.abs(p[2]) - (pl === "memeGare" ? 0.76 : 1.75)) < 0.9 && p[1] < 3.4 && p[0] > -6.9) || devantFamille(p));
   if (pl === "question") pluie(16, [-3.2, 3.2, 0], [2.6, 6.4, 5.4], 0.7, 1.2, 0.55, (p) => Math.abs(p[2]) < 1.15);
   if (pl === "quatre" && T < e.flash4) pluie(5, [0, 2.6, 0.9], [2.2, 1.8, 0.4], 0.45, 1.0, 0.6, (p) => p[1] < 2.7);
   // maquette : miettes de gâteau au moment où la maison se fend ; train jouet sur la voie

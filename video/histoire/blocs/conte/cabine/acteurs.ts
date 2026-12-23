@@ -343,20 +343,20 @@ function maison(d: Donnees, T: number, pl: "separes" | "canape" | "tele"): Acteu
 
 /** Papa à gauche, maman à droite, chacun sa valise, à trois mètres l'un de l'autre. */
 /** « Au même endroit » : papa et maman, enfin côte à côte. */
-const ENSEMBLE: V3[] = [[-6.1, 0, 0.72], [-6.1, 0, -0.72]];
+const ENSEMBLE: V3[] = [[-6.1, 0, 0.76], [-6.1, 0, -0.76]];
 function parents(d: Donnees, T: number, pl: "dehors" | "memeGare"): ActeurM[] {
-  const e = E(d), r = PI / 2, g = pl === "memeGare" ? 1 : 0, pres = g && T >= e.endroit - 0.08, [P, M] = pres ? ENSEMBLE : PARENTS;
+  const e = E(d), r = PI / 2, g = pl === "memeGare" ? 1 : 0, pres = g && T >= e.endroit - 0.08, [P, M] = g ? ENSEMBLE : PARENTS;
   const vP = k01(T, e.papa - 0.25, e.papa + 0.1), vM = k01(T, e.maman - 0.1, e.maman + 0.2), sou = pl === "memeGare" ? k01(T, e.endroit - 0.45, e.endroit) : 0, cou = fen(T, e.endroit - 0.1, e.endroit + 0.2, e.endroit + 0.9, e.endroit + 1.3) * g;
   // corps tournés vers la cabine, un peu l'un vers l'autre
   const rp = r + 0.34 * (0.4 + 0.6 * g), rm = r - 0.34 * (0.4 + 0.6 * g);
-  const pp = saisir(P, rp, EP, deb(P, rp, EP, T, 0, { tete: [g ? mel(0.62, 0.7, sou) : mel(0.1, -0.3, vP), 0.02 - 0.05 * sou, 0.03] }), { g: loc(P, rp, [0.92, 1.24, -0.42]), ...(g ? { d: loc(P, rp, [-0.42, mel(1.2, 2.75, cou), mel(0.5, 0.2, cou)]) } : {}) }, 1);
-  const pm = saisir(M, rm, EM, deb(M, rm, EM, T, 2, { tete: [g ? mel(-0.62, -0.7, sou) : mel(-0.1, 0.3, vM), 0.02 - 0.03 * sou, -0.03] }), { d: loc(M, rm, [-0.92, 1.24, -0.42]), ...(g ? { g: loc(M, rm, [0.36, mel(1.1, 1.62, sou), 0.5]) } : {}) }, 1);
+  const pp = saisir(P, rp, EP, deb(P, rp, EP, T, 0, { tete: [g ? mel(0.62, 0.7, sou) : mel(0.1, -0.3, vP), 0.02 - 0.05 * sou, 0.03] }), { g: loc(P, rp, g ? [0.44, 1.12, 0.28] : [0.92, 1.24, -0.42]), ...(g ? { d: loc(P, rp, [-0.42, mel(1.2, 2.75, cou), mel(0.5, 0.2, cou)]) } : {}) }, 1);
+  const pm = saisir(M, rm, EM, deb(M, rm, EM, T, 2, { tete: [g ? mel(-0.62, -0.7, sou) : mel(-0.1, 0.3, vM), 0.02 - 0.03 * sou, -0.03] }), { d: loc(M, rm, g ? [-0.42, 1.12, 0.28] : [-0.92, 1.24, -0.42]), ...(g ? { g: loc(M, rm, [0.36, mel(1.1, 1.62, sou), 0.5]) } : {}) }, 1);
   const fp = g ? F("normal", sou > 0.5 ? "inquiet" : "haut", sou > 0.5 ? "sourire" : "o", [0.8, 0], sou > 0.5 ? ["joues"] : []) : F("grand", "haut", "o", [0, 0]);
   const fm = g ? F("normal", sou > 0.5 ? "doux" : "haut", sou > 0.5 ? "sourire" : "o", [-0.8, 0], sou > 0.5 ? ["joues", "cils"] : ["cils"]) : F("grand", "haut", "o", [0, 0], ["cils"]);
-  const va = (p: V3, ry: number, c: string, s: number) => (L: ListeO): void => { const b = loc(p, ry, [s * 0.98, 0, -0.5]); valise(L, tr(null, b, [0, ry, 0]), c, "#F2E2CC", 1.0); for (const x of [-0.14, 0.14]) { const q = loc(b, ry, [x, 1.16, -0.1]); bx(L, q, [0.035, 0.3, 0.035], "#B9C2CC", "metal", undefined, null, undefined, false); } const h = loc(b, ry, [0, 1.3, -0.1]); bx(L, h, [0.34, 0.05, 0.05], "#2A2E38", "mat", [0, ry, 0], null, undefined, false); };
+  const va = (p: V3, ry: number, c: string, s: number) => (L: ListeO): void => { const b = g ? ([p[0] - 1.05, 0, p[2] * 0.42] as V3) : loc(p, ry, [s * 0.98, 0, -0.5]); valise(L, tr(null, b, [0, ry, 0]), c, "#F2E2CC", 1.0); for (const x of [-0.14, 0.14]) { const q = loc(b, ry, [x, 1.16, -0.1]); bx(L, q, [0.035, 0.3, 0.035], "#B9C2CC", "metal", undefined, null, undefined, false); } const h = loc(b, ry, [0, 1.3, -0.1]); bx(L, h, [0.34, 0.05, 0.05], "#2A2E38", "mat", [0, ry, 0], null, undefined, false); };
   const A = [papa(P, rp, pp, fp, T, { non: true, plus: va(P, rp, "#2F6F7E", 1) }), maman(M, rm, pm, fm, T, { non: true, plus: va(M, rm, "#D89A2E", -1) })];
   if (g && !pres) {
-    const a: V3 = [-4.1, 0, 0.51], b: V3 = [-4.1, 0, -0.51], q = -PI / 2;
+    const a: V3 = [-4.1, 0, 1.28], b: V3 = [-4.1, 0, -1.28], q = -PI / 2; // de dos, chacun d'un côté : papa et maman au milieu
     A.push(leo(a, q, deb(a, q, EJ, T, 0, { tete: [0.2 * Math.sin(T * 1.4), -0.1, 0.02], bd: [0.1, 0.02, -0.12] }), F("grand", "haut", "sourire"), T, { bonnet: [0, 0.2, 0], etat: { touche: ["enzo"] } }), enzo(b, q, deb(b, q, EJ, T, 1, { tete: [0.2 * Math.sin(T * 1.4 + 2), -0.1, -0.02], bg: [0.1, -0.02, -0.12] }), F("grand", "haut", "sourire"), T, { bonnet: [0, -0.24, 0], etat: { touche: ["leo"] } }));
   }
   return A;

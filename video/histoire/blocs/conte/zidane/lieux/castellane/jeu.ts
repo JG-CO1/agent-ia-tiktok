@@ -54,10 +54,6 @@ function bebe(d: Donnees, T: number, o: { face?: ReturnType<typeof F>; tete?: [n
   // couché sur le dos, tête vers −z : les « pieds » du repère sont à +0,95 × ech derrière le bassin
   return acteur("bebe", [0, LIT_B.mat + 0.13, 0.36], 0, BB, pose, LAYETTE, o.face ?? F(cligne(T, 2) ? "ferme" : "grand", "haut", Math.max(kg, kd) > 0.4 ? "rire" : "sourire", [0, -0.2], ["joues"]), { rx: -PI / 2, posture: "couche", etat: { enLair: true, touche: ["maman", "papa", "fr0", "fr1", "fr2", "fr3"] } });
 }
-/** Vue du berceau : ses deux petits pieds au premier plan, qui tapent dans la pelote. */
-export function coupsPieds(L: ListeO, d: Donnees, T: number): void {
-  const c = coupsBB(d); for (const s of [-1, 1]) { let k = 0; c.forEach((t, i) => { if ((i % 2 ? 1 : -1) === s) k = Math.max(k, k01(T, t - 0.14, t) * (1 - k01(T, t + 0.06, t + 0.34))); }); const M = tr(null, [s * 0.24, 1.06, 0.42], [0.3 + 0.5 * k + 0.12 * Math.sin(T * 5 + s), 0, s * -0.16]), h = 0.26 + 0.16 * k; bx(L, [0, h * 0.4, 0], [0.18, h, 0.18], LAYETTE.haut, "laine", undefined, M, undefined, false); bx(L, [0, h * 0.95, -0.05], [0.2, 0.13, 0.32], "#F2C84A", "laine", undefined, M, undefined, false); bx(L, [0, h * 0.95 + 0.07, -0.05], [0.21, 0.03, 0.33], "#F8F0DC", "laine", undefined, M, undefined, false); }
-}
 /** Hauteur du petit marchepied de chacun : les plus petits montent dessus pour voir. */
 export const TABOURET = [0.2, 0.26, 0.42, 0.56];
 export const FRATRIE: Array<{ st: Style; e: number; x: number; z: number; ry: number }> = [
@@ -69,7 +65,8 @@ export const FRATRIE: Array<{ st: Style; e: number; x: number; z: number; ry: nu
 function berceau(d: Donnees, T: number): Jeu {
   const s = H.seg(d, T), k = K(d), A: ActeurM[] = [], lp = laine(d, T);
   if (s === "BEB-04") {
-    FRATRIE.forEach((f, i) => { const t0 = k.cinq - 0.18 + i * 0.24, m = k01(T, t0, t0 + 0.24), reb = 0.05 * Math.sin(PI * k01(T, t0 + 0.2, t0 + 0.45)); const y = -0.62 * (1 - m) + reb; A.push(tient(T, `fr${i}`, f.st, F(cligne(T, i) ? "ferme" : i % 2 ? "joie" : "grand", "haut", i % 2 ? "rire" : "sourire", [0, 0.3], ["joues"]), [f.x, TABOURET[i], f.z], f.ry, { ech: f.e, y, torse: 0.14, regard: [0, 1.75, -0.3], g: i * 2, ...(i < 2 ? { [i ? "mg" : "md"]: [i ? 0.6 : -0.6, LIT_B.haut + 0.06, 1.4] as V3, [i ? "kg" : "kd"]: m } : { bg: [-0.4, 0.2, -0.9] as [number, number, number], bd: [-0.4, 0.2, -0.9] as [number, number, number] }), ouv: i % 2 ? 1 : 0, touche: ["bebe", "fr0", "fr1", "fr2", "fr3"] })); });
+    A.push(bebe(d, T));
+    FRATRIE.forEach((f, i) => { const t0 = k.cinq - 0.18 + i * 0.24, m = k01(T, t0, t0 + 0.24), reb = 0.05 * Math.sin(PI * k01(T, t0 + 0.2, t0 + 0.45)); const y = -0.5 * (1 - m) + reb; A.push(tient(T, `fr${i}`, f.st, F(cligne(T, i) ? "ferme" : i % 2 ? "joie" : "grand", "haut", i % 2 ? "rire" : "sourire", [0, 0.3], ["joues"]), [f.x, TABOURET[i], f.z], f.ry, { ech: f.e, y, torse: 0.14, regard: [0, 1.6, -0.4], g: i * 2, ...(i < 2 ? { [i ? "mg" : "md"]: [i ? 0.6 : -0.6, LIT_B.haut + 0.06, 1.4] as V3, [i ? "kg" : "kd"]: m } : { bg: [-0.4, 0.2, -0.9] as [number, number, number], bd: [-0.4, 0.2, -0.9] as [number, number, number] }), ouv: i % 2 ? 1 : 0, touche: ["bebe", "fr0", "fr1", "fr2", "fr3"] })); });
   } else {
     A.push(bebe(d, T));
     const pen = 0.2 + 0.05 * Math.sin(T * 1.1), vb: V3 = [0, 1.35, -0.5];
@@ -333,7 +330,7 @@ export const glisseQuai = (d: Donnees, T: number): number => { const u = Math.ma
 function train(d: Donnees, T: number): Jeu {
   const k = K(d), g = glisseQuai(d, T), sal = (i: number) => 0.35 * Math.sin(T * 7.5 + i), pose0 = { ech: ZA, torse: 0.1, tete: [mel(-0.05, -0.42, k01(T, k.train, k.train + 1.2)), 0.12, 0.05] as [number, number, number], mg: MAIN_V, bd: [-0.1, 0.12, -0.3] as [number, number, number] };
   const f = F(cligne(T, 2) ? "ferme" : "normal", "triste", T > k.cannes + 0.35 ? "sourire" : "ferme", [-0.3, 0.1], [], 1);
-  return { A: [tient(T, "zz", ZZ.ado, f, TRAIN_P, 0, pose0), acteur("maman", [-0.72 + g, 0, 1.62], PI - 0.35, 0.96, plante([-0.72 + g, 0, 1.62], PI - 0.35, 0.96, { ...debout(T), bg: [0.05, 0.1, -0.2], bd: [-2.5, 0.4 + sal(0), -0.35], tete: [-0.15, -0.15, 0] }), { ...GENS.maman, poil: "#4A342C" }, F("joie", "triste", "sourire", [0, 0], [], 1), { etat: { glisse: true } }), acteur("papa", [-2.35 + g, 0, 1.5], PI - 0.6, 1.04, plante([-2.35 + g, 0, 1.5], PI - 0.6, 1.04, { ...debout(T), bd: [-2.6, 0.35 + sal(2), -0.3] }), GENS.papa, F("normal", "triste", "sourire", [0, 0], ["moustache"]), { etat: { glisse: true } })] };
+  return { A: [tient(T, "zz", ZZ.ado, f, TRAIN_P, 0, pose0), acteur("maman", [-0.72 + g, 0, 1.62], PI - 0.35, 0.96, plante([-0.72 + g, 0, 1.62], PI - 0.35, 0.96, { ...debout(T), bg: [0.05, 0.1, -0.2], bd: [-2.5, 0.4 + sal(0), -0.35], tete: [-0.15, -0.15, 0] }), { ...GENS.maman, poil: "#4A342C" }, F("joie", "triste", "sourire", [0, 0], [], 1), { etat: { glisse: true } }), acteur("papa", [-2.35 + g, 0, 1.5], PI - 0.6, 1.04, plante([-2.35 + g, 0, 1.5], PI - 0.6, 1.04, { ...debout(T), bg: [-2.6, 0.35 + sal(2), -0.3] }), GENS.papa, F("normal", "triste", "sourire", [0, 0], ["moustache"]), { etat: { glisse: true } })] };
 }
 
 // ------------------------------------------------------------------

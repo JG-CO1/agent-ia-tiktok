@@ -1,4 +1,4 @@
-/** Lieu « castellane » : ouverture et chapitre 1. Un plan sur trois en gros plan ; caméra toujours en mouvement ; un cadre différent à chaque coupe. */
+/** Lieu « castellane » : ouverture et chapitre 1. Personnages entiers (réglages : cadrages/sportif-zidane.json), gros plans courts ; caméra toujours en mouvement ; un cadre différent à chaque coupe. */
 import type { CtxGen } from "../../../../types";
 import type { Cam } from "../../../../maths";
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
@@ -39,7 +39,7 @@ export const PLANS: PlanLong[] = [
   pl("BEB-01", "Marseille : le linge, puis la mer entre deux tours", (_c, p) => ({ cam: vise([mel(-1.6, 4.6, p), mel(5.4, 11.6, p), mel(17.4, 13.2, p)], [mel(8.5, 13.8, p), mel(5.6, 5.0, p), -20], 48, 0.5, 0.5), cine: { ...NET, focus: 26, bloom: 0.34 } })),
   pl("BEB-02", "Le bébé tape dans la pelote", (_c, p) => ({ cam: vise([mel(1.15, 0.66, p), mel(2.45, 2.3, p), mel(1.5, 1.05, p)], [0.03, 1.3, -0.4], 40, 0.5, 0.5), cine: { ...GROS, ouverture: 0.0007, focus: mel(2.5, 2.0, p) } })),
   pl("BEB-03", "La photo des montagnes, puis les parents penchés", (c, p, T) => { const k = K(D(c)), f = k01(T, k.parents + 0.55, k.parents + 1.05); return { cam: vise([mel(-1.25, -0.2, p), mel(2.3, 2.45, p), mel(5.0, 3.7, p)], [mel(-0.35, 0.0, p), 2.08, -1.7], mel(38, 34, p), 0.52, 0.45), cine: { ...GROS, ouverture: 0.0006, focus: mel(2.7, dist([-0.9, 2.4, 4.4], [0, 2.1, -1.5]), f) } }; }),
-  pl("BEB-04", "Vu du berceau : les grands apparaissent un par un", (_c, p) => ({ cam: vise([0.02, mel(1.6, 1.56, p), mel(-0.72, -0.52, p)], [mel(-0.2, 0.0, p), 2.16, 1.7], 58, 0.5, 0.47), cine: { ...MOYEN, focus: 2.4 } })),
+  pl("BEB-04", "Au-dessus du berceau : les grands apparaissent un par un", (_c, p) => ({ cam: vise([mel(0.85, 0.4, p), mel(3.5, 3.3, p), mel(-3.0, -2.8, p)], [0, 1.12, 1.0], mel(53, 50, p), 0.5, 0.5), cine: { ...NET, focus: 4.6 } })),
   // ------------------------------------------------------------------ La rue
   pl("RUE-01", "La Castellane", (c, p) => { const z = tete(c, "zz"); return { cam: vise([mel(9.2, 5.8, p), mel(1.3, 1.7, p), mel(10.8, 9.4, p)], [z[0] - 1.8, z[1] + 1.5, z[2] - 3], 60, 0.5, 0.5), cine: { ...NET, focus: 6 } }; }),
   pl("RUE-02", "L'ascenseur est en panne : le petit prend un sac", (_c, p) => ({ cam: vise([mel(0.5, 0.6, p), 1.7, mel(5.6, 5.0, p)], [0.55, 1.62, -0.6], 40, 0.5, 0.5), cine: { ...MOYEN, ouverture: 0.00025, focus: 5.4 } })),
@@ -48,7 +48,7 @@ export const PLANS: PlanLong[] = [
   // ------------------------------------------------------------------ Le geste
   pl("GES-01", "Le but est vide : il s'arrête sur la ligne", (c, p) => { const z = tete(c, "zz"); return { cam: vise([mel(1.5, 0.75, p), mel(0.62, 0.85, p), mel(-9.6, -9.0, p)], [z[0] * 0.5, 1.05, -5.0], 40, 0.5, 0.5), cine: { ...MOYEN, focus: 4.4 } }; }),
   pl("GES-02", "La semelle caresse le ballon", (_c, p) => ({ cam: vise([mel(1.25, 0.7, p), mel(0.34, 0.46, p), mel(2.5, 2.3, p)], [-0.08, 0.42, 0.2], 28, 0.5, 0.48), cine: { ...GROS, focus: mel(2.5, 2.1, p) } })),
-  pl("GES-03", "Le geste, dessiné à la craie", (_c, p) => ({ cam: vise([mel(2.6, 3.0, p), mel(3.55, 3.2, p), mel(8.5, 8.1, p)], [3.15, 0.3, 4.4], 38, 0.5, 0.46), cine: { ...NET, focus: 4.2 } })),
+  pl("GES-03", "Le geste, dessiné à la craie", (_c, p) => ({ cam: vise([mel(2.6, 3.0, p), mel(3.55, 3.2, p), mel(8.5, 8.1, p)], [3.15, 0.3, 4.4], 45, 0.5, 0.46), cine: { ...NET, focus: 4.2 } })),
   pl("GES-04", "Encore, et encore : huit essais, huit lumières", (c, _p, T) => { const q = prise(D(c), T); return { cam: vise([1.25 - 0.1 * q.u, 0.95, 6.7 - 0.35 * q.u], [-0.05, 0.92, 1.8], 40, 0.5, 0.5), b: q.i === 4 ? NUIT : q.i === 2 || q.i === 6 ? ["#A8B4BE", 26, 150] : JOUR, cine: { ...MOYEN, focus: 4.8 } }; }),
   pl("GES-05", "La démonstration : roulette, coup du sombrero, ballon mort", (c, p, T) => { const k = K(D(c)), z = tete(c, "zz"), f = k01(T, k.pose - 0.5, k.pose + 0.1); return { cam: vise([mel(z[0] + 4.0, 2.7, f), mel(1.7, 1.25, f), mel(6.4, 5.3, f)], [mel(z[0] + 0.4, 2.2, f), mel(1.25, 0.92, f), 0.6], 42, 0.5, 0.5), cine: { ...MOYEN, ouverture: 0.00026, focus: mel(6.4, 4.2, f) } }; }),
   pl("GES-06", "« Pas avant ! »", (c, p) => { const z = tete(c, "zz"); return { cam: vise([z[0] + 0.34, z[1] + 0.05, z[2] + mel(2.1, 1.85, p)], [z[0], z[1] + 0.02, z[2]], 36, 0.5, 0.47), cine: { ...GROS, focus: 1.8 } }; }),
@@ -56,7 +56,7 @@ export const PLANS: PlanLong[] = [
   pl("GES-08", "Son ombre est déjà celle d'un grand joueur", (_c, p) => ({ cam: vise([mel(1.6, 0.3, p), mel(1.3, 1.8, p), mel(8.6, 7.8, p)], [-0.5, 3.35, -2.2], 50, 0.5, 0.48), cine: { ...NET, focus: 9 }, b: DORE })),
   // ------------------------------------------------------------------ La coupe des copains
   pl("CDC-01", "Une boîte de conserve, du papier alu", (_c, p) => ({ cam: vise([mel(2.1, 1.35, p), mel(1.5, 1.3, p), mel(5.0, 4.6, p)], [mel(-0.1, 0.0, p), 1.02, 2.72], 34, 0.5, 0.48), cine: { ...GROS, ouverture: 0.0008, focus: mel(2.9, 1.95, p) } })),
-  pl("CDC-02", "Le tableau de la Coupe du monde des copains", (_c, p) => ({ cam: vise([mel(3.5, 3.2, p), 1.55, mel(-3.6, -4.1, p)], [3.42, 1.62, -8.6], 43, 0.5, 0.5), cine: { ...NET, focus: 5 } })),
+  pl("CDC-02", "Le tableau de la Coupe du monde des copains", (_c, p) => ({ cam: vise([mel(3.1, 2.85, p), 1.7, mel(-2.3, -2.9, p)], [2.95, 1.45, -8.6], 41, 0.5, 0.5), cine: { ...NET, focus: 5 } })),
   pl("CDC-03", "Le podium de cagettes", (c, p, T) => ({ cam: secoue(vise([mel(8.8, 9.9, p), mel(0.6, 0.75, p), mel(3.6, 2.4, p)], [10.5, 2.2, -2.6], 48, 0.5, 0.5), T, [K(D(c)).leveC], 0.04), b: DORE, cine: { ...MOYEN, ouverture: 0.00026, focus: 5.6 } })),
   pl("CDC-04", "Retiens bien cette coupe", (_c, p) => ({ cam: vise([mel(11.35, 10.9, p), mel(2.75, 2.62, p), mel(0.3, -0.25, p)], [10.55, mel(2.45, 2.08, k01(p, 0, 0.45)), -2.6], mel(47, 38, k01(p, 0, 0.5)), 0.5, 0.48), b: DORE, cine: { ...GROS, focus: mel(2.4, 1.75, p) } })),
   // ------------------------------------------------------------------ Le stage

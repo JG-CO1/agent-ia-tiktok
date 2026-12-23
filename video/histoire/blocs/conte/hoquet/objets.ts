@@ -115,9 +115,9 @@ export function saladier(L: ListeO, M: M4, plein = 1): void {
 /** Feuille de salade posée ou envolée. */
 export const feuille = (L: ListeO, p: V3, r: V3, e = 1, c = SALADE, M: M4 | null = null): void => { sp(L, p, [0.36 * e, 0.06 * e, 0.27 * e], c, "herbe", r, M); };
 export function marmite(L: ListeO, p: V3, niveau: number, m: number): void {
-  Cy(L, null, [p[0], p[1] + 0.24, p[2]], [0.74, 0.46, 0.74], "#D8384A", "lisse"); Cy(L, null, [p[0], p[1] + 0.48, p[2]], [0.79, 0.05, 0.79], "#F2E4D0", "lisse"); Cy(L, null, [p[0], p[1] + 0.03, p[2]], [0.68, 0.06, 0.68], "#8E2030", "lisse"); for (const s of [-1, 1]) Bx(L, null, [p[0] + s * 0.43, p[1] + 0.36, p[2]], [0.16, 0.08, 0.24], "#8E2030", "lisse");
-  Cy(L, null, [p[0], p[1] + 0.47 + 0.05 * niveau, p[2]], [0.68, 0.04, 0.68], SAUCE, "lisse");
-  for (let i = 0; i < 9; i++) { const u = (alea(i) + m * (0.7 + 0.5 * alea(i * 3))) % 1, a = i * 2.4, r = 0.24 * Math.sqrt(alea(i * 7)), e = 0.13 * Math.sin(PI * u) * (1 + niveau); sp(L, [p[0] + Math.sin(a) * r, p[1] + 0.485 + 0.05 * niveau, p[2] + Math.cos(a) * r], [e, e, e], i % 2 ? SAUCE_CLAIR : SAUCE, "lisse"); }
+  Cy(L, null, [p[0], p[1] + 0.24, p[2]], [0.74, 0.46, 0.74], "#D8384A", "lisse"); Cy(L, null, [p[0], p[1] + 0.462, p[2]], [0.79, 0.05, 0.79], "#C8586A", "lisse"); Cy(L, null, [p[0], p[1] + 0.03, p[2]], [0.68, 0.06, 0.68], "#8E2030", "lisse"); for (const s of [-1, 1]) Bx(L, null, [p[0] + s * 0.43, p[1] + 0.36, p[2]], [0.16, 0.08, 0.24], "#8E2030", "lisse");
+  Cy(L, null, [p[0], p[1] + 0.48 + 0.05 * niveau, p[2]], [0.69, 0.04, 0.69], SAUCE, "lisse");
+  for (let i = 0; i < 9; i++) { const u = (alea(i) + m * (0.7 + 0.5 * alea(i * 3))) % 1, a = i * 2.4, r = 0.24 * Math.sqrt(alea(i * 7)), e = 0.13 * Math.sin(PI * u) * (1 + niveau); sp(L, [p[0] + Math.sin(a) * r, p[1] + 0.498 + 0.05 * niveau, p[2] + Math.cos(a) * r], [e, e, e], i % 2 ? SAUCE_CLAIR : SAUCE, "lisse"); }
 }
 /** Un pois lancé de `a` à la vitesse `v`, `u` s après ; il rebondit une fois sur la table puis se pose. */
 export function volPois(a: V3, v: V3, u: number, sol: number): V3 {
