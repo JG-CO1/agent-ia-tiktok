@@ -61,6 +61,6 @@ export function sons(_r: RecitBlocs, _m: Minutage, _plans: PlanMinute<PlanGen>[]
   B("aube", c6(227) - 0.1, fin6 + 0.4, 0.2, 0.8); B("matin", c6(227), fin6 + 0.4, 0.07, 1.4); H("porte", c6(227) - 0.2, 0.28, 1.6); for (let i = 0; i < 6; i++) H(`parquet-${1 + (i % 2)}`, c6(227) + 0.75 + i * 0.44, 0.17, 0.4);
   H("sonnette", c6(238) + 0.15, 0.1, 1.3); H("gants-poing", M6(d, 251), 0.2, 0.6);
   const f = M6(d, 259); [1.7, 2.05, 2.4, 3.1, 3.4].forEach((x) => { H("frole", f + x - 0.1, 0.17, 0.4); H("parquet-1", f + x + 0.05, 0.12, 0.4); });
-  H("lampe-on", f + 4.4, 0.24, 1); H("montee", f + 3.4, 0.2, 2.6); S.push(boucle(O("defile-foule"), f + 4.5, f + 10.8, 0.17, 1.6)); H("scintille", f + 8.8, 0.13, 3);
+  H("lampe-on", f + 4.4, 0.24, 1); H("montee", f + 3.4, 0.2, 2.6); S.push(boucle(O("defile-foule"), f + 4.5, f + 11.8, 0.17, 1.8)); H("frole", f + 9.72, 0.2, 0.4); H("gants-poing", f + 10.1, 0.14, 0.6); H("scintille", f + 10.05, 0.14, 2.6); // le poing levé, comme celui du bébé
   return valides(S);
 }

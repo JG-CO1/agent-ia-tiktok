@@ -22,7 +22,7 @@ export function feuille(L: ListeO, M: ReturnType<typeof tr>, l: number, tex: Ret
 // ================================================================= Les places
 export const P = {
   maison: [0.35, 0, 0.7] as V3, piste: [1.7, 0, 4.6] as V3, helice: [6.1, 0, -3.6] as V3, corbeille: [10.0, 0, 4.15] as V3, surplus: [-0.35, 0, 0.35] as V3, cabine: [SIEGES_X[1], 0, 0.42] as V3,
-  rome: [0, 0, 0] as V3, maire: [0, SOCLE, MUR_FONTAINE[2] + 0.62] as V3, presse: [0, 0, -1.08] as V3, nom: [3.9, 0, 1.9] as V3, planche: [-4.5, PLANCHE[1], 0.24] as V3, fin: [-2.1, 0, 2.6] as V3,
+  rome: [0, 0, 0] as V3, maire: [0, SOCLE, MUR_FONTAINE[2] + 0.62] as V3, presse: [0, 0, -1.08] as V3, nom: [3.9, 0, 1.9] as V3, planche: [-5.4, PLANCHE[1], 0.42] as V3, fin: [-2.1, 0, 2.6] as V3,
 };
 /** Billet lâché : où il est. */
 export function billetLache(d: Donnees, T: number): { p: V3; r: V3 } {
@@ -125,7 +125,7 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     }
     case "VOY-14": {
       const p: V3 = [0, 0, mel(-0.35, 0, k01(T, a - 0.1, a + 0.5))], pa: V3 = [-1.55, 0, 0.72], pb: V3 = [1.55, 0, 0.72], h = 0.075 * Math.sin((T - k.serre) * 15), g1: V3 = [-0.78, 1.38 + h, 0.66], g2: V3 = [0.78, 1.38 - h, 0.66], vA = vers(pa, [0, 0, 0.1]), vB = vers(pb, [0, 0, 0.1]);
-      const file: Array<[V3, number]> = [[[-3.1, 0, 0.1], 2], [[3.05, 0, 0.0], 3], [[-2.3, 0, -1.7], 4], [[2.35, 0, -1.8], 5], [[-4.3, 0, -1.7], 6], [[4.4, 0, -1.6], 7], [[-0.75, 0, -3.7], 8], [[0.95, 0, -3.6], 9]];
+      const file: Array<[V3, number]> = [[[-3.1, 0, 0.1], 2], [[3.05, 0, 0.0], 3], [[-2.3, 0, -1.7], 4], [[2.35, 0, -1.8], 5], [[-4.3, 0, -1.7], 6], [[4.4, 0, -1.6], 7], [[-0.92, 0, -3.2], 8], [[1.02, 0, -3.2], 9]];
       return [ali([0, 0, 0], 0.0, QUI.rome, HEUREUX, T, { mains: { g: g2, d: g1 }, tete: [0.42 * Math.sin((T - a) * 3.4 + 0.6), 0.02, 0.05 * Math.sin(T * 6)], ouv: bavarde(T, a, a + 1.6), etat: { touche: ["ath0", "ath1"] } }), tient("ath0", pa, vA, 0.98, ATHLETES[0], HEUREUX, T, { g: 1, regard: [0, 2.3, 0.1], mains: { d: g1 }, etat: { touche: ["ali"] } }), tient("ath1", pb, vB, 1.02, ATHLETES[1], HEUREUX, T, { g: 2, regard: [0, 2.3, 0.1], mains: { g: g2 }, etat: { touche: ["ali"] } }),
         ...file.map(([q, i]) => tient(`ath${i}`, q, vers(q, p), 0.94 + 0.02 * (i % 5), ATHLETES[i], i % 2 ? FIER : HEUREUX, T, { g: i, regard: [0, 2.3, 0], bd: i % 2 ? [-2.5 + 0.25 * Math.sin(T * 8 + i), 0.25, -0.3] : G.hanche(), figurant: true }))];
     }
@@ -149,14 +149,14 @@ export function jeu(d: Donnees, T: number, seg: Seg = H.seg(d, T)): ActeurM[] {
     case "VOY-21": {
       const C = coupsDe(d, seg), t0 = TOMBE(d), w = PI + 0.62, { p1, ry1, p2, ry2 } = duel([-0.5, S, -0.3], w, 1.9 * E1), leve = k01(T, t0 + 0.3, t0 + 0.6);
       const A0 = boxeur(T, { id: "ali", p: p1, ry: ry1, ech: E1, style: { ...ALI.miami, c2: "#D8322E" }, face: leve > 0.5 ? F("joie", "haut", "rire") : F("normal", "colere", "force"), jeu: "danse", garde: 0.5 }, C, { etat: { touche: ["autre2"] } });
-      const vic = victoire(T), A = leve > 0.02 ? acteur("ali", A0.p, A0.ry, E1, { ...A0.pose, bg: mixM(A0.pose.bg, vic.bg, leve), bd: mixM(A0.pose.bd, vic.bd, leve), torse: mel(A0.pose.torse ?? 0, 0, leve), tete: [0.1, -0.12, 0] }, A0.style, A0.face, { ouv: leve > 0.5 ? 1 : 0, etat: { glisse: true, recule: true, touche: ["autre2"] } }) : A0;
+      const vic = victoire(T), A = leve > 0.02 ? acteur("ali", A0.p, A0.ry, E1, { ...A0.pose, bg: mixM(A0.pose.bg, vic.bg, leve), bd: mixM(A0.pose.bd, vic.bd, leve), torse: mel(A0.pose.torse ?? 0, 0, leve), tete: [mel(0.1, -0.8, leve), -0.1, 0] }, A0.style, A0.face, { ouv: leve > 0.5 ? 1 : 0, etat: { glisse: true, recule: true, touche: ["autre2"] } }) : A0;
       const B0 = boxeur(Math.min(T, t0), { id: "autre2", p: p2, ry: ry2, ech: 1.02, style: { ...LUI.autre, haut: "#3E7A5A", bas: "#3E7A5A" }, face: F("ferme", "triste", "triste"), jeu: "danse" }, C), c = T > t0 ? chute(T, t0, p2, ry2, 1.02, B0.pose) : null;
       return [ganter(A), ganter(c ? acteur("autre2", c.p, ry2, 1.02, c.pose, B0.style, B0.face, { rx: c.rx, posture: c.posture, etat: { apparait: false, enLair: !c.aTerre, glisse: true, recule: true, touche: ["ali"] } }) : B0)];
     }
     case "VOY-22": case "VOY-23": case "VOY-24": case "VOY-25": case "VOY-26": case "VOY-27": return conference(d, T, seg, a, k);
     case "VOY-30": case "VOY-31": {
       const p = P.presse, gros = seg === "VOY-31";
-      return [ali(p, gros ? 0.25 : 0.06, QUI.sobre, gros ? F("normal", "plat", "ferme") : GRAVE, T, { mains: { g: [0.5, 1.3, -0.42], d: [-0.5, 1.3, -0.42] }, tete: [gros ? 0.12 * Math.sin((T - a) * 1.3) : 0.03, gros ? 0.03 : 0.05, 0], torse: 0.05, ouv: gros ? dit(d, T, 3, 157, 163) : dit(d, T, 3, 153, 156), etat: { glisse: true } }), ...journalistes(d, T, { etat: "calme", sauf: gros ? [3, 5, 7] : [4] })];
+      return [ali(p, gros ? 0.25 : 0.06, QUI.sobre, gros ? F("normal", "plat", "ferme") : GRAVE, T, { mains: { g: [0.5, 1.3, -0.42], d: [-0.5, 1.3, -0.42] }, tete: [gros ? 0.12 * Math.sin((T - a) * 1.3) : 0.03, gros ? 0.03 : 0.05, 0], torse: 0.05, ouv: gros ? dit(d, T, 3, 157, 163) : dit(d, T, 3, 153, 156), etat: { glisse: true } }), ...journalistes(d, T, { etat: "calme", sauf: gros ? [3, 5, 7] : [4, 5] })];
     }
     default: return nom(d, T, seg, a, k);
   }
@@ -187,7 +187,7 @@ export const allume = (d: Donnees, i: number): number => { const k = K(d); retur
 function nom(d: Donnees, T: number, seg: Seg, a: number, k: ReturnType<typeof K>): ActeurM[] {
   if (seg === "VOY-32") return [ali(P.nom, -1.75, QUI.sobre, DOUX, T, { tete: [-0.12, -0.42, 0], bg: [-0.1, 0.08, -0.15], bd: [-0.1, 0.08, -0.15] })];
   if (seg === "VOY-33") { const c = [-1, 4, 7, 10].map((i) => (i < 0 ? 0 : decroche(d, i))).reduce((m, t) => (T > t ? t : m), a); void c; return [ali(P.nom, -1.45, QUI.sobre, DOUX, T, { tete: [0.1, mel(-0.42, 0.02, k01(T, k.clay, k.termine + 0.3)), 0], bg: [-0.1, 0.08, -0.15], bd: [-0.1, 0.08, -0.15] })]; }
-  if (seg === "VOY-34") { const M0 = APRES_NOM[0], pousse = k01(T, k.maintenant + 0.05, k.maintenant + 0.42), z = mel(0.12, -0.42, pousse); return [ali(P.planche, 1.92, QUI.sobre, F("normal", "doux", "sourire"), T, { tete: [0.28, -0.12, 0], mains: { g: [M0.x - 0.28, M0.y - 0.5, z + 0.16], d: [M0.x + 0.34, M0.y - 0.62, z + 0.3] }, torse: 0.05 })]; }
+  if (seg === "VOY-34") { const M0 = APRES_NOM[0], pousse = k01(T, k.maintenant + 0.05, k.maintenant + 0.42), z = mel(0.12, -0.42, pousse); const vu = k01(T, k.maintenant + 0.45, k.maintenant + 0.8); return [ali(P.planche, 0.62, QUI.sobre, F("normal", "doux", "sourire"), T, { tete: [mel(0.75, -0.08, vu), -0.04, 0.04 * vu], mains: { g: [M0.x - 0.4, M0.y - 0.42, z + 0.24] }, bd: [-0.12, 0.1, -0.2], torse: 0.03 })]; }
   const p = P.fin; void bond; void alea; return [ali(p, 0.16, QUI.sobre, T > k.ali ? F("normal", "doux", "sourire") : GRAVE, T, { tete: [-0.02, -0.04, 0], bg: [-0.08, 0.07, -0.12], bd: [-0.08, 0.07, -0.12] })];
 }
 void debout; void teteDe; void point; void AFF;

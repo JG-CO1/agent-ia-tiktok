@@ -154,12 +154,12 @@ export function halo(L: ListeO, p: V3, e: number, cam: V3, op: number, chaud = t
 }
 /** Flamme en blocs : langues qui montent, cœur clair, pointes rouges. `p` = base, `h` = hauteur, `l` = largeur. */
 export function flamme(L: ListeO, T: number, p: V3, h: number, l: number, o: { n?: number; g?: number; vite?: number; penche?: number; M?: M4 | null; lum?: number } = {}): void {
-  const n = o.n ?? 26, g = o.g ?? 0, v = o.vite ?? 1.9, lu = o.lum ?? 1;
+  const n = Math.round((o.n ?? 26) * 1.6), g = o.g ?? 0, v = o.vite ?? 1.9, lu = o.lum ?? 1;
   for (let i = 0; i < n; i++) {
     const x = alea(g + i * 3) + T * v * (0.75 + 0.5 * alea(g + i * 7)), u = x - Math.floor(x), k = Math.floor(x) * 17 + i, a = alea(g + k * 5) * 2 * PI, r = 0.5 * l * Math.sqrt(alea(g + k * 11)) * (1 - u) ** 0.75;
-    const e = l * 0.42 * (1 - u) ** 0.8 * (0.6 + 0.6 * alea(k * 13)) + 0.012 * l, dx = Math.sin(a) * r + 0.1 * l * Math.sin(T * 9 + i + u * 5) * u + (o.penche ?? 0) * u * u * h, dz = Math.cos(a) * r + 0.08 * l * Math.cos(T * 7.3 + i) * u;
-    const c = r < 0.16 * l && u < 0.5 ? "#FFF0B0" : u < 0.35 ? "#FFC23A" : u < 0.65 ? "#FF8A1E" : "#F2501A";
-    bx(L, [p[0] + dx, p[1] + u * h, p[2] + dz], [e, e * (1.3 + 1.1 * u), e], c, "lum", [0, a + T * 2, 0.5 * Math.sin(T * 5 + i)], o.M ?? null, lu * (c === "#FFF0B0" ? 1.7 : c === "#FFC23A" ? 1.65 : 1.5), false);
+    const e = l * 0.33 * (1 - u) ** 0.8 * (0.6 + 0.6 * alea(k * 13)) + 0.012 * l, dx = Math.sin(a) * r + 0.1 * l * Math.sin(T * 9 + i + u * 5) * u + (o.penche ?? 0) * u * u * h, dz = Math.cos(a) * r + 0.08 * l * Math.cos(T * 7.3 + i) * u;
+    const c = r < 0.14 * l && u < 0.34 ? "#FFE69A" : u < 0.26 + 0.12 * alea(k * 19) ? "#FFAE28" : u < 0.62 ? "#FF7A18" : "#EE4416";
+    bx(L, [p[0] + dx, p[1] + u * h, p[2] + dz], [e, e * (1.3 + 1.1 * u), e], c, "lum", [0, a + T * 2, 0.5 * Math.sin(T * 5 + i)], o.M ?? null, lu * (c === "#FFE69A" ? 1.5 : c === "#FFAE28" ? 1.3 : 1.35), false);
   }
 }
 /** Étincelles qui montent d'un feu en tournoyant. */

@@ -10,7 +10,7 @@ import { PI, alea, borne, fen, k01, mel, tr, type V3 } from "../../../fleurs/pos
 import { cordes, foule, impact, photos, point, rampe } from "../../commun";
 import { abeille, lucioles, papillon, paperasse } from "./betes";
 import { H, K, deb, type Seg } from "./coupe";
-import { AFF, APRES_NOM, AVANT_NOM, BONNETTES, RINGV, affichesL, lettre, nomL, presseL, ringL } from "./decor-presse";
+import { AFF, APRES_NOM, AVANT_NOM, BONNETTES, CREME, RINGV, affichesL, lettre, nomL, presseL, ringL } from "./decor-presse";
 import { COMPTOIR, FENTE, cabineL, helices, hublots, maisonL, pisteL, surplusL, villageL } from "./decor-route";
 import { S, TOMBE, allume, coupsDe, decroche, jeu, qui } from "./jeu";
 import { m3, microTendu, parachute } from "./outils";
@@ -18,9 +18,9 @@ import { texAffiche, texBande, texCarnet, texEclat, texEnveloppe, texOmbre, texP
 
 const OU: Record<Seg, string> = {
   "VOY-01": "maison", "VOY-02": "maison", "VOY-03": "maison", "VOY-04": "piste", "VOY-05": "ring", "VOY-06": "piste", "VOY-07": "cabine-orage", "VOY-08": "piste", "VOY-09": "piste", "VOY-10": "piste", "VOY-11": "surplus", "VOY-12": "surplus", "VOY-13": "cabine", "VOY-14": "village", "VOY-15": "village", "VOY-16": "village",
-  "VOY-20": "affiches", "VOY-21": "ring2", "VOY-22": "presse", "VOY-23": "presse", "VOY-24": "presse", "VOY-25": "presse", "VOY-26": "presse-reve", "VOY-27": "presse-reve", "VOY-30": "presse-calme", "VOY-31": "presse-calme", "VOY-32": "nom-tour", "VOY-33": "nom", "VOY-34": "nom-tour", "VOY-35": "nom",
+  "VOY-20": "affiches", "VOY-21": "ring2", "VOY-22": "presse", "VOY-23": "presse", "VOY-24": "presse", "VOY-25": "presse-bas", "VOY-26": "presse-reve", "VOY-27": "presse-reve", "VOY-30": "presse-calme", "VOY-31": "presse-calme", "VOY-32": "nom-tour", "VOY-33": "nom", "VOY-34": "nom-tour", "VOY-35": "nom",
 };
-const fixe = memoLieu((ou) => ou === "maison" ? maisonL() : ou === "piste" ? pisteL() : ou === "cabine" ? cabineL() : ou === "cabine-orage" ? cabineL(true) : ou === "surplus" ? surplusL() : ou === "village" ? villageL() : ou === "affiches" ? affichesL() : ou === "ring" || ou === "ring2" ? ringL(RINGV[ou]) : ou === "presse" ? presseL(false) : ou === "presse-reve" ? presseL(false, false) : ou === "presse-calme" ? presseL(true) : ou === "nom-tour" ? nomL(true) : nomL(false));
+const fixe = memoLieu((ou) => ou === "maison" ? maisonL() : ou === "piste" ? pisteL() : ou === "cabine" ? cabineL() : ou === "cabine-orage" ? cabineL(true) : ou === "surplus" ? surplusL() : ou === "village" ? villageL() : ou === "affiches" ? affichesL() : ou === "ring" || ou === "ring2" ? ringL(RINGV[ou]) : ou === "presse" ? presseL(false) : ou === "presse-bas" ? presseL(false, true, 0.32) : ou === "presse-reve" ? presseL(false, false) : ou === "presse-calme" ? presseL(true) : ou === "nom-tour" ? nomL(true) : nomL(false));
 
 /** Éclairs de l'orage : 0..1. */
 const foudre = (d: Donnees, T: number): number => { const a = deb(d, "VOY-07"); let e = 0; for (const t0 of [0.12, 0.26, 0.86, 1.02]) if (T > a + t0) e = Math.max(e, Math.exp(-(T - a - t0) / 0.09)); return e; };
@@ -49,11 +49,11 @@ function affichage(L: ListeO, d: Donnees, T: number): void {
 function panneauNom(L: ListeO, d: Donnees, T: number, seg: Seg): void {
   const k = K(d);
   if (seg === "VOY-32" || seg === "VOY-33") for (const l of AVANT_NOM) {
-    const t0 = seg === "VOY-33" ? decroche(d, l.i) : 1e9, u = T - t0; if (u < -0.12) { lettre(L, tr(null, [l.x, l.y, -0.5]), l.ch, "#EFE4CC"); continue; }
-    if (u < 0) { lettre(L, tr(null, [l.x, l.y, -0.5], [0, 0, 0.12 * Math.sin((u + 0.12) * 60)]), l.ch, "#EFE4CC"); continue; }
+    const t0 = seg === "VOY-33" ? decroche(d, l.i) : 1e9, u = T - t0; if (u < -0.12) { lettre(L, tr(null, [l.x, l.y, -0.5]), l.ch, CREME); continue; }
+    if (u < 0) { lettre(L, tr(null, [l.x, l.y, -0.5], [0, 0, 0.12 * Math.sin((u + 0.12) * 60)]), l.ch, CREME); continue; }
     const h = l.y - 0.62, tf = Math.sqrt((2 * h) / 11), z = -0.42 + (0.9 + 1.5 * alea(l.i * 3)) * Math.min(u, tf + 0.35), s = l.i % 2 ? 1 : -1, p = Math.min(1, u / tf);
     const w = u - tf, y = w < 0 ? l.y - 5.5 * u * u : 0.62 * (1 - k01(w, 0, 0.3)) + 0.12 + 0.34 * Math.abs(Math.sin(borne(w / 0.36) * PI)) * (w < 0.36 ? 1 : 0), rx = w < 0 ? 0.5 * s * p : mel(0.5 * s, -PI / 2, k01(w, 0, 0.34));
-    lettre(L, tr(null, [l.x + 0.3 * s * Math.min(u, tf), y, z], [rx, 0, s * (0.7 * p + 0.3 * k01(w, 0, 0.3))]), l.ch, "#EFE4CC");
+    lettre(L, tr(null, [l.x + 0.3 * s * Math.min(u, tf), y, z], [rx, 0, s * (0.7 * p + 0.3 * k01(w, 0, 0.3))]), l.ch, CREME);
     if (w > 0) poussiereChoc(L, T, t0 + tf, [l.x + 0.3 * s * tf, 0.1, z], 0.8);
   }
   if (seg === "VOY-34") { const v = k01(T, k.maintenant + 0.05, k.maintenant + 0.42), M0 = APRES_NOM[0], cl = T > k.maintenant + 0.42 ? Math.exp(-(T - k.maintenant - 0.42) / 0.12) * Math.sin((T - k.maintenant) * 40) * 0.04 : 0; lettre(L, tr(null, [M0.x, M0.y + mel(-0.1, 0, v), mel(0.12, -0.5, v)], [mel(0.1, 0, v), 0, cl]), M0.ch, "#F2B93C"); }
@@ -70,7 +70,7 @@ function micros(L: ListeO, T: number, n: number, k: number): void {
 }
 /** Au premier plan : le carnet, la main et le crayon qui fume. */
 function carnetQuiFume(L: ListeO, d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }): void {
-  const u = borne((T - deb(d, "VOY-24")) / 2.2), n = Math.min(9, 3 + Math.floor(u * 7)), C: V3 = [-0.98, 1.5, 3.18], M = tr(null, C, [-0.72, 0.16, 0.06], 1, "YXZ");
+  const u = borne((T - deb(d, "VOY-24")) / 2.2), n = Math.min(6, 1 + Math.floor(u * 6)), C: V3 = [-0.92, 1.66, 3.18], M = tr(null, C, [-0.72, 0.16, 0.06], 1, "YXZ");
   bx(L, [0, 0, -0.03], [0.84, 1.06, 0.05], "#2E3E5E", "papier", undefined, M, undefined, false); pq(L, [0, 0, 0.004], [0.8, 1.02], texCarnet(n), { M, rug: 0.95 }); for (let i = 0; i < 9; i++) cy(L, [-0.36 + i * 0.09, 0.53, 0.01], [0.05, 0.12, 0.05], "#C8CCD4", "metal", [0, 0, PI / 2], M, undefined, false);
   const x = -0.3 + 0.6 * ((T * 2.1) % 1), y = 0.36 - n * 0.082 + 0.035 * Math.sin(T * 52), W = (v: V3): V3 => { const e = M.elements; return [e[0] * v[0] + e[4] * v[1] + e[8] * v[2] + e[12], e[1] * v[0] + e[5] * v[1] + e[9] * v[2] + e[13], e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14]]; };
   const a = W([x, y, 0.02]), b = W([x + 0.16, y - 0.16, 0.52]); tube(L, m3(a, b, 0.12), b, 0.075, "#E8A82E", "bois"); tube(L, a, m3(a, b, 0.14), 0.045, "#2A2622", "mat"); tube(L, m3(a, b, 0.92), b, 0.08, "#D8605A", "lisse");
@@ -98,7 +98,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     const v = seg === "VOY-27" ? 1 : k01(T, k.flotte - 0.35, k.flotte + 0.15), bat = 0.5 + 0.5 * Math.sin((T - k.flotte) * 9);
     return E(J.interieur, { envI: mel(0.35, 0.2, v), hemi: [mixC("#FFF0DC", "#8A7AE0", v), mixC("#A88A6A", "#3A2A6A", v), mel(0.95, 0.72, v)], soleil: { dir: [0.2, 0.8, 0.75], c: mixC("#FFE6BE", "#B8A0FF", v), i: mel(1.6, 0.55, v), ombre: 0.6 }, appoint: [mixC("#FFF0E0", "#FFD0A0", v), 0.4], lampes: [{ p: [0, 4.4, 0.8], c: "#FF9A3A", i: v * (13 + 5 * bat), dd: 13 }, { p: [0.4, 2.4, 3.0], c: "#FFD6A0", i: mel(5, 6, v), dd: 8 }, { p: [-3.2, 3.6, -2.6], c: "#7A8AFF", i: 8 * v, dd: 8 }, { p: [3.2, 3.6, -2.6], c: "#C86AFF", i: 8 * v, dd: 8 }] });
   }
-  if (ou === "presse") { const g = seg === "VOY-25"; return E(J.interieur, { hemi: ["#FFF0DC", "#B08E68", g ? 0.75 : 0.95], soleil: { dir: [0.3, 0.8, 0.75], c: "#FFE6BE", i: 1.55, ombre: 0.6 }, appoint: ["#FFF0E0", 0.42], lampes: [{ p: [1.6, 2.9, 3.0], c: "#FFE2B8", i: 7, dd: 9 }, { p: [-3.8, 3.8, -2.6], c: "#FFD9A0", i: 6, dd: 8 }, { p: [4.2, 3.8, -2.6], c: "#FFE8CC", i: 6, dd: 8 }] }); }
+  if (ou === "presse" || ou === "presse-bas") { const g = seg === "VOY-25"; return E(J.interieur, { hemi: ["#FFF0DC", "#B08E68", g ? 0.75 : 0.95], soleil: { dir: [0.3, 0.8, 0.75], c: "#FFE6BE", i: 1.55, ombre: 0.6 }, appoint: ["#FFF0E0", 0.42], lampes: [{ p: seg === "VOY-24" ? [2.6, 3.4, 1.4] : [1.6, 2.9, 3.0], c: "#FFE2B8", i: 7, dd: 9 }, { p: [-3.8, 3.8, -2.6], c: "#FFD9A0", i: 6, dd: 8 }, { p: [4.2, 3.8, -2.6], c: "#FFE8CC", i: 6, dd: 8 }] }); }
   if (ou === "presse-calme") return E(J.interieur, { hemi: ["#EDE8F0", "#8A7868", 0.8], soleil: { dir: [-0.45, 0.75, 0.7], c: "#FFE8CC", i: 1.35, ombre: 0.6 }, appoint: ["#FFF0E4", 0.4], lampes: [{ p: [-1.6, 2.9, 2.4], c: "#FFE6C8", i: 5, dd: 8 }, { p: [3.0, 4.2, -0.6], c: "#FFE2B8", i: 4.5, dd: 6 }, { p: [-3.2, 3.6, -3.0], c: "#A8C4F0", i: 5, dd: 7 }] });
   const n = seg === "VOY-35" ? k01(T, k.muhammad, k.ali + 0.2) : 0;
   return E(J.interieur, { hemi: ["#DDE4FA", "#7A7690", 0.85], soleil: { dir: [-0.3, 0.75, 0.8], c: "#FFEBD0", i: 1.5, ombre: 0.6 }, appoint: ["#FFF0E4", 0.42], lampes: [{ p: [-0.6, 3.0, 5.4], c: "#FFE8CC", i: 6, dd: 9 }, { p: [-3, 4.6, 1.6], c: "#FFC870", i: 7 * n, dd: 9 }, { p: [3, 4.6, 1.6], c: "#FFC870", i: 7 * n, dd: 9 }, { p: [4.8, 4.8, 3.8], c: "#FFE2C0", i: seg === "VOY-35" ? 0 : 6, dd: 9 }] });
@@ -144,9 +144,9 @@ export const LIEU: LieuAtelier = {
       poussiere(L, T, { c: [0, 4, 0], s: [9, 4, 7] }, 26, "#FFE8C0", 0.8);
     }
     if (ou === "affiches") affichage(L, d, T);
-    if (ou === "presse") {
-      if (seg === "VOY-22") micros(L, T, 8, k01(T, a - 0.2, a + 0.5) * 1.1); if (seg === "VOY-23") { micros(L, T, 6, 1); paperasse(L, T, a - 0.5, [-1.4, 0, 2.0], 2.4, 46); } if (seg === "VOY-24") { micros(L, T, 4, 1); carnetQuiFume(L, d, T, cam); }
-      if (seg === "VOY-25") { micros(L, T, 4, 1); const g = k01(T, k.repete - 0.15, k.grand + 0.2), e = mel(0.55, 1.18, g); pq(L, [0.35, 0.4 + 3.05 * e, -3.7], [4.3 * e, 6.05 * e], texOmbre(), { alpha: true, opac: 0.62, rug: 1 }); }
+    if (ou === "presse" || ou === "presse-bas") {
+      if (seg === "VOY-22") micros(L, T, 8, k01(T, a - 0.2, a + 0.5) * 1.1); if (seg === "VOY-23") { paperasse(L, T, a - 0.5, [-1.4, 0, 2.0], 2.4, 46); } if (seg === "VOY-24") { micros(L, T, 4, 1); carnetQuiFume(L, d, T, cam); }
+      if (seg === "VOY-25") { micros(L, T, 4, 1); const g = k01(T, k.repete - 0.15, k.grand + 0.2), e = mel(0.5, 0.88, g); pq(L, [1.55, 0.4 + 3.05 * e, -3.7], [4.3 * e, 6.05 * e], texOmbre(), { alpha: true, opac: 0.62, rug: 1 }); }
       poussiere(L, T, { c: [0, 3.2, 0], s: [10, 4, 4] }, 24, "#FFE8C0", 0.8);
     }
     if (seg === "VOY-26") {

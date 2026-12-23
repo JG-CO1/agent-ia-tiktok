@@ -78,7 +78,7 @@ export const texTampon = (txt: string): THREE.CanvasTexture => texture(`ali-voy|
 });
 /** Page de carnet griffonnée : `n` lignes écrites sur 9. */
 export const texCarnet = (n: number): THREE.CanvasTexture => texture(`ali-voy|carnet|${n}`, 600, 780, (c) => {
-  c.fillStyle = "#F0E8D2"; c.fillRect(0, 0, 600, 780); c.strokeStyle = "#B8C8DC"; c.lineWidth = 3; for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(24, 116 + i * 70); c.lineTo(576, 116 + i * 70); c.stroke(); }
+  c.fillStyle = "#CFC2A2"; c.fillRect(0, 0, 600, 780); c.strokeStyle = "#A2AEC0"; c.lineWidth = 3; for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(24, 116 + i * 70); c.lineTo(576, 116 + i * 70); c.stroke(); }
   c.strokeStyle = "#2A2E44"; c.lineWidth = 6; c.lineJoin = "round";
   for (let i = 0; i < n; i++) { const y = 98 + i * 70, l = i % 3 === 2 ? 330 : 520; c.beginPath(); for (let x = 40; x < l; x += 9) { const k = al(x * 3 + i * 97); if (k > 0.88) { c.moveTo(x + 14, y); continue; } c.lineTo(x, y - 34 * k * (Math.sin(x * 0.37 + i) > 0 ? 1 : 0.4)); } c.stroke(); }
   user(c, 600, 780, 91, 0.4);

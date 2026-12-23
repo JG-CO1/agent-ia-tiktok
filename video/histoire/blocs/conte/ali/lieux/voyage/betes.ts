@@ -16,7 +16,7 @@ const AILE = [
   "..booowb..",
   "...bbbb...",
 ];
-const TEINTE: Record<string, [string, number]> = { b: ["#4A2A7A", 0.55], o: ["#FF7E22", 1.25], y: ["#FFC93A", 1.35], w: ["#FFF3D0", 1.5] };
+const TEINTE: Record<string, [string, number]> = { b: ["#4A2A7A", 0.55], o: ["#FF7E22", 1.25], y: ["#FFC93A", 1.35], w: ["#FFE9B0", 1.12] };
 /** Papillon géant face à +z. `k` 0..1 : il se déplie depuis le corps ; `bat` : angle d'aile (rad, 0 = grand ouvert). */
 export function papillon(L: ListeO, c: V3, e: number, k: number, bat: number, T: number, roulis = 0): void {
   if (k < 0.02) return;

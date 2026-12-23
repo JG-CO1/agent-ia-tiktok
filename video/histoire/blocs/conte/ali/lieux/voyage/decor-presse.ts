@@ -13,7 +13,7 @@ export const RINGV: Record<string, SpecRingV> = {
 export function ringL(q: SpecRingV): ListeO {
   const L = liste(); sol(L, 0, 0, 46, 46, "#5A4A44", "bois"); ring(L, [0, 0, 0], q);
   for (const [ry, c] of [[0, [0, 0, -8]], [PI / 2, [-8, 0, 0]], [-PI / 2, [8, 0, 0]]] as Array<[number, V3]>) gradins(L, { c, ry, rangs: 7, parRang: 22 }, "#4A4656");
-  for (const [x, z, l, p] of [[0, -17, 40, 0.6], [-17, 0, 0.6, 40], [17, 0, 0.6, 40]]) bx(L, [x, 9, z], [l, 18, p], q.fond, "brique", undefined, null, undefined, "mur");
+  for (const [x, z, l, p] of [[0, -17, 40, 0.6], [-17, 0, 0.6, 40], [17, 0, 0.6, 40]]) bx(L, [x, 17, z], [l, 34, p], q.fond, "brique", undefined, null, undefined, "mur");
   for (let i = 0; i < 7; i++) bx(L, [-12 + i * 4, 7.6, -16.6], [1.6, 2.6, 0.2], "#F2C27A", "lum", undefined, null, 0.7, false);
   return L;
 }
@@ -42,20 +42,21 @@ export const versTable = (p: V3) => Math.atan2(-p[0], -0.9 - p[2]);
 /** Têtes des micros posés sur la table (x, y, z), tournées vers l'orateur. */
 export const MICROS: V3[] = [[-1.5, 1.82, -0.1], [-1.08, 1.98, 0.1], [-0.72, 1.72, -0.18], [-0.42, 1.95, 0.16], [-0.14, 1.7, -0.12], [0.2, 1.92, 0.12], [0.5, 1.74, -0.16], [0.84, 2.0, 0.14], [1.2, 1.76, -0.06], [1.62, 1.9, 0.08]];
 export const BONNETTES = ["#C8CCD4", "#D8483A", "#3A3E48", "#E8B03A", "#3E7AB0", "#C8CCD4", "#3E9A78", "#3A3E48", "#D8763A", "#C8CCD4"];
-export function presseL(calme: boolean, micros = true): ListeO {
+/** `bas` : micros de table abaissés (plan en contre-plongée : aucun ne passe devant la bouche). */
+export function presseL(calme: boolean, micros = true, bas = 0): ListeO {
   const L = liste(), C1 = calme ? "#2F6B70" : "#2C7278", C2 = calme ? "#275A60" : "#235F66";
-  sol(L, 0, 2, 20, 15, "#9A6C42"); mur(L, [-9, -4.4], [9, -4.4], 6.8, { c: "#C9A878", k: "bois", soubassement: { h: 1.3, c: "#7A5232", k: "bois" }, corniche: "#E8D8B4" }); mur(L, [-9, 9], [-9, -4.4], 6.8, { c: "#C2A070", soubassement: { h: 1.3, c: "#7A5232", k: "bois" } }); mur(L, [9, -4.4], [9, 9], 6.8, { c: "#C2A070", soubassement: { h: 1.3, c: "#7A5232", k: "bois" } });
+  sol(L, 0, 2, 20, 15, "#9A6C42"); mur(L, [-9, -4.4], [9, -4.4], 10.6, { c: "#C9A878", k: "bois", soubassement: { h: 1.3, c: "#7A5232", k: "bois" }, corniche: "#E8D8B4" }); mur(L, [-9, 9], [-9, -4.4], 10.6, { c: "#C2A070", soubassement: { h: 1.3, c: "#7A5232", k: "bois" } }); mur(L, [9, -4.4], [9, 9], 10.6, { c: "#C2A070", soubassement: { h: 1.3, c: "#7A5232", k: "bois" } });
   for (let i = 0; i < 26; i++) bx(L, [-5.2 + i * 0.416, 3.1, -4.05 + 0.07 * (i % 2)], [0.42, 6.0, 0.2], i % 2 ? C1 : C2, "tissu", undefined, null, undefined, i % 6 ? false : "~rideau"); bx(L, [0, 6.1, -3.9], [11.2, 0.5, 0.4], nuance(C2, 0.8), "tissu", undefined, null, undefined, false); for (let i = 0; i < 22; i++) sp(L, [-5.3 + i * 0.505, 5.8, -3.72], [0.2, 0.26, 0.14], "#E0B04A", "metal");
   table(L, repere([0, 0, TABLE_P.z]), [TABLE_P.l, TABLE_P.h, TABLE_P.p], "#8A5A34"); bx(L, [0, 0.62, 0.55], [TABLE_P.l + 0.04, 1.14, 0.04], "#A83A34", "tissu", undefined, null, undefined, false); bx(L, [0, TABLE_P.h + 0.008, 0], [TABLE_P.l + 0.06, 0.02, TABLE_P.p + 0.08], "#B8443C", "tissu", undefined, null, undefined, false);
   // carafe, verres, papiers
   cy(L, [2.05, 1.42, 0.1], [0.26, 0.42, 0.26], "#BFE0EA", "verre", undefined, null, undefined, false); cy(L, [2.05, 1.34, 0.1], [0.22, 0.26, 0.22], "#9AC8DC", "lisse", undefined, null, undefined, false); cy(L, [-2.0, 1.3, 0.16], [0.16, 0.22, 0.16], "#BFE0EA", "verre", undefined, null, undefined, false); for (let i = 0; i < 3; i++) bx(L, [-1.9 + 0.04 * i, 1.2 + i * 0.012, -0.24], [0.42, 0.01, 0.54], "#E6DECA", "papier", [0, 0.2 * i, 0], null, undefined, false);
-  if (calme) micro(L, [0.0, 1.19, -0.02], 0.42); else if (micros) MICROS.forEach((q, i) => { cy(L, [q[0], 1.22, q[2] + 0.06], [0.3, 0.05, 0.3], "#2E3038", "metal", undefined, null, undefined, false); tube(L, [q[0], 1.2, q[2] + 0.06], [q[0], q[1] - 0.12, q[2] + 0.02], 0.045, "#A8ACB4", "metal"); if (i % 3 === 1) { bx(L, [q[0], q[1] + 0.02, q[2]], [0.22, 0.32, 0.2], BONNETTES[i], "metal", [-0.35, 0, 0], null, undefined, false); for (let k = 0; k < 3; k++) bx(L, [q[0], q[1] - 0.06 + k * 0.08, q[2]], [0.24, 0.02, 0.22], "#3A3C44", "metal", [-0.35, 0, 0], null, undefined, false); } else { sp(L, q, [0.22, 0.26, 0.22], BONNETTES[i], "laine"); cy(L, [q[0], q[1] - 0.16, q[2] + 0.03], [0.13, 0.12, 0.13], "#8A8E96", "metal", [-0.3, 0, 0], null, undefined, false); } });
+  if (calme) micro(L, [0.0, 1.19, -0.02], 0.42); else if (micros) MICROS.map((q): V3 => [q[0], q[1] - bas, q[2]]).forEach((q, i) => { cy(L, [q[0], 1.22, q[2] + 0.06], [0.3, 0.05, 0.3], "#2E3038", "metal", undefined, null, undefined, false); tube(L, [q[0], 1.2, q[2] + 0.06], [q[0], q[1] - 0.12, q[2] + 0.02], 0.045, "#A8ACB4", "metal"); if (i % 3 === 1) { bx(L, [q[0], q[1] + 0.02, q[2]], [0.22, 0.32, 0.2], BONNETTES[i], "metal", [-0.35, 0, 0], null, undefined, false); for (let k = 0; k < 3; k++) bx(L, [q[0], q[1] - 0.06 + k * 0.08, q[2]], [0.24, 0.02, 0.22], "#3A3C44", "metal", [-0.35, 0, 0], null, undefined, false); } else { sp(L, q, [0.22, 0.26, 0.22], BONNETTES[i], "laine"); cy(L, [q[0], q[1] - 0.16, q[2] + 0.03], [0.13, 0.12, 0.13], "#8A8E96", "metal", [-0.3, 0, 0], null, undefined, false); } });
   for (const q of PLACES_P) if (q.assis) chaise(L, repere(q.p, versTable(q.p)), 0.46, "#8E5E36");
   // projecteurs de presse, horloge, portemanteau, radiateur
   for (const s of [-1, 1]) { const x = s * 6.6; for (let i = 0; i < 3; i++) tube(L, [x, 1.4, -1.6], [x + 0.6 * Math.sin(i * 2.1), 0, -1.6 + 0.6 * Math.cos(i * 2.1)], 0.07, "#3A3E48", "metal"); tube(L, [x, 1.3, -1.6], [x, 4.4, -1.6], 0.08, "#3A3E48", "metal"); const M = tr(null, [x, 4.6, -1.5], [0.35, -s * 1.1, 0], 1, "YXZ"); cy(L, [0, 0, 0], [0.9, 0.5, 0.9], "#2A2C34", "metal", [PI / 2, 0, 0], M, undefined, false); cy(L, [0, 0, 0.26], [0.74, 0.03, 0.74], "#FFEBC4", "lum", [PI / 2, 0, 0], M, calme ? 0.9 : 1.5, false); }
   cy(L, [7.2, 4.4, -4.15], [1.2, 0.1, 1.2], "#5A3A22", "bois", [PI / 2, 0, 0], null, undefined, false); cy(L, [7.2, 4.4, -4.08], [1.04, 0.04, 1.04], "#EFE4CC", "papier", [PI / 2, 0, 0], null, undefined, false); bx(L, [7.2, 4.58, -4.04], [0.06, 0.38, 0.02], "#22201E", "mat", undefined, null, undefined, false); bx(L, [7.34, 4.36, -4.04], [0.3, 0.05, 0.02], "#22201E", "mat", [0, 0, -0.3], null, undefined, false);
-  suspension(L, [-3.4, 5.2, 2.4], 6.8, "#C8A05A", calme ? 0.7 : 1); suspension(L, [3.4, 5.2, 2.4], 6.8, "#C8A05A", calme ? 0.7 : 1);
-  if (calme) { const p: V3 = [3.15, 0, -2.5]; for (const x of [-0.8, 0.8]) tube(L, [p[0] + x, 0, p[2] + 0.3], [p[0] + x * 0.7, 3.9, p[2] - 0.1], 0.1, "#8A5A34", "bois"); const M = tr(null, [p[0], 2.75, p[2] + 0.1], [-0.08, -0.16, 0], 1, "YXZ"); bx(L, [0, 0, -0.03], [2.5, 1.76, 0.08], "#8A5A34", "bois", undefined, M, undefined, "ardoise"); pq(L, [0, 0, 0.02], [2.3, 1.58], texArdoise(["26 FÉVRIER", "1964"]), { M, rug: 0.95 }); bx(L, [0, -0.92, 0.08], [2.3, 0.07, 0.2], "#6E4628", "bois", undefined, M, undefined, false); }
+  suspension(L, [-3.4, 5.2, 2.4], 10.6, "#C8A05A", calme ? 0.7 : 1); suspension(L, [3.4, 5.2, 2.4], 10.6, "#C8A05A", calme ? 0.7 : 1);
+  if (calme) { const p: V3 = [3.15, 0, -2.5]; for (const x of [-0.8, 0.8]) tube(L, [p[0] + x, 0, p[2] - 0.04], [p[0] + x * 0.7, 3.9, p[2] - 0.34], 0.1, "#8A5A34", "bois"); const M = tr(null, [p[0], 2.75, p[2] + 0.1], [-0.08, -0.16, 0], 1, "YXZ"); bx(L, [0, 0, -0.03], [2.5, 1.76, 0.08], "#8A5A34", "bois", undefined, M, undefined, "ardoise"); pq(L, [0, 0, 0.02], [2.3, 1.58], texArdoise(["26 FÉVRIER", "1964"]), { M, rug: 0.95 }); bx(L, [0, -0.92, 0.08], [2.3, 0.07, 0.2], "#6E4628", "bois", undefined, M, undefined, false); }
   return L;
 }
 
@@ -74,11 +75,12 @@ export function lettres(noms: [string, string], e = PAN.e): Lettre[] {
 }
 export const AVANT_NOM = lettres(["CASSIUS", "CLAY"]);
 export const APRES_NOM = lettres(["MUHAMMAD", "ALI"]);
+export const CREME = "#E9DDC2";
 /** Une lettre en relief (repère `M` au centre). `lum` > 0 : éclairée. */
 export function lettre(L: ListeO, M: M4, ch: string, c: string, lum = 0, e = PAN.e): void {
-  const G = LETTRES[ch], w = G[0].length;
+  const G = LETTRES[ch], w = G[0].length, mt = c === CREME ? "mat" : "metal"; // l'ancien nom est peint, mat : aucun reflet brûlé
   // barres horizontales puis colonnes : moins de blocs, faces continues
-  G.forEach((r, y) => { let a = -1; for (let x = 0; x <= w; x++) { if (r[x] === "1") { if (a < 0) a = x; } else if (a >= 0) { bx(L, [((a + x) / 2 - w / 2) * e, (3 - y) * e, 0], [(x - a) * e, e + 0.002, 0.2], c, lum > 0.02 ? "lum" : "metal", undefined, M, lum > 0.02 ? lum : undefined, false); bx(L, [((a + x) / 2 - w / 2) * e, (3 - y) * e, -0.08], [(x - a) * e + 0.05, e + 0.05, 0.12], nuance(c, 0.42), "metal", undefined, M, undefined, false); a = -1; } } });
+  G.forEach((r, y) => { let a = -1; for (let x = 0; x <= w; x++) { if (r[x] === "1") { if (a < 0) a = x; } else if (a >= 0) { bx(L, [((a + x) / 2 - w / 2) * e, (3 - y) * e, 0], [(x - a) * e, e + 0.002, 0.2], c, lum > 0.02 ? "lum" : mt, undefined, M, lum > 0.02 ? lum : undefined, false); bx(L, [((a + x) / 2 - w / 2) * e, (3 - y) * e, -0.08], [(x - a) * e + 0.05, e + 0.05, 0.12], nuance(c, 0.42), "metal", undefined, M, undefined, false); a = -1; } } });
 }
 export const PLANCHE: V3 = [-5.6, 2.95, 0.5];
 /** `tour` : l'échafaudage est là (on démonte et on remonte le nom). */

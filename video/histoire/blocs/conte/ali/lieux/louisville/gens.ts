@@ -114,10 +114,10 @@ function policier(d: Donnees, T: number): ActeurM[] {
     const ali = acteur("ali", T > a + 1.9 ? PETIT : m.p, T > a + 1.9 ? PI / 2 : m.ry, EN, pa, ALI.enfant, ecoute ? (T > cut(d, 1, 126) ? F(T > M1(d, 129) ? "grand" : "normal", T > M1(d, 129) ? "haut" : "inquiet", "ferme", [0, -0.2]) : F("normal", "triste", "triste", [0, -0.2])) : F("plisse", "colere", "force", [0, -0.2]), { ouv: parle ? bavarde(T, M1(d, 87), M1(d, 94) + 0.4) : 0, etat: { touche: ["joe"] } });
     // Joe Martin : carnet, puis il écoute, sourit, se penche à sa hauteur
     const s = -PI / 2, h = k01(T, rep - 0.5, rep + 0.35), lit = 1 - k01(T, a + 0.7, a + 1.3), sourit = T > M1(d, 99) - 0.1;
-    let pj: Pose = { ...debout(T, 4), torse: 0.05 + 0.34 * h, tete: lit > 0.5 ? [0, 0.42, 0] : regarde(JOE, s, 1, [PETIT[0], 1.75 + S, PETIT[2]], 1), bg: mixM(G.hanche(), [-0.5, 0.1, -0.6], h), bd: mixM(G.lire(), [0.25, 0.5, -1.45], 1 - lit) };
-    if (h > 0) pj = { ...pj, tete: [-0.02 + 0.03 * Math.sin(T * 5) * h, mel(0.4, -0.12, h), 0.05 * h] };
+    let pj: Pose = { ...debout(T, 4), torse: 0.05 + 0.13 * h, tete: lit > 0.5 ? [0, 0.42, 0] : regarde(JOE, s, 1, [PETIT[0], 1.75 + S, PETIT[2]], 1), bg: mixM(G.hanche(), [-0.5, 0.1, -0.6], h), bd: mixM(G.lire(), [0.25, 0.5, -1.45], 1 - lit) };
+    if (h > 0) pj = { ...pj, tete: [-0.02 + 0.03 * Math.sin(T * 5) * h, mel(0.4, 0.2, h), 0.05 * h] };
     pj = h > 0.02 ? flechit(JOE, s, 1, pj, 0.4 * h) : plante(JOE, s, 1, pj);
-    if (h > 0.05) pj = saisir(JOE, s, 1, pj, { g: [PETIT[0] + 0.12, S + 1.5, PETIT[2] + 0.5] }, h);
+    if (h > 0.05) pj = saisir(JOE, s, 1, pj, { g: [PETIT[0] + 0.2, S + 1.42, PETIT[2] + 0.42] }, h);
     const joe = acteur("joe", JOE, s, 1, pj, QUI.policier, T >= rep ? F("normal", "doux", "sourire", [0, 0.1]) : sourit ? F("plisse", "haut", "sourire", [0, 0.2]) : F("normal", T > M1(d, 91) ? "haut" : "plat", "ferme", [0, 0.2]), {
       ouv: T >= M1(d, 120) ? bavarde(T, M1(d, 120), M1(d, 135) + 0.4) : 0, etat: { touche: ["ali"] },
       plus: (L, sq) => { cy(L, [0.26, 0.72, 0.3], [0.2, 0.04, 0.2], "#E8C860", "metal", [PI / 2, 0, 0], sq.torse, undefined, false); bx(L, [0, 0.02, 0], [1.06, 0.12, 0.6], "#1A1A20", "cuir", undefined, sq.torse, undefined, false); bx(L, [0, 0.02, 0.31], [0.16, 0.13, 0.03], "#D8B44A", "metal", undefined, sq.torse, undefined, false); cy(L, [0, 0.98, 0.5], [0.16, 0.03, 0.16], "#E8C860", "metal", [PI / 2, 0, 0], sq.tete, undefined, false); if (lit > 0.4) { const C = paume(sq, "d", [0, 0, 0.06], [0.6, 0, 0]); bx(L, [0, 0, 0.08], [0.3, 0.03, 0.4], "#F6F0DC", "papier", undefined, C, undefined, false); } },
@@ -166,8 +166,8 @@ function grosGant(L: ListeO, C: M4, s: 1 | -1, dz: number, e = 1.32): void {
 export const ENFILE: V3 = [-0.4, 0, 1.4];
 function gants(d: Donnees, T: number): ActeurM[] {
   if (T < cut(d, 1, 146)) { const k = k01(T, M1(d, 137), M1(d, 137) + 0.5) * (1 - k01(T, M1(d, 143), M1(d, 145))); return [tient("ali", DEVANT_MIROIR, PI, EN, ALI.enfant, F("grand", "haut", k > 0.3 ? "o" : "ferme"), T, { tete: [0, -0.2 * k, 0], bg: mixM([-0.05, 0.08, -0.1], [-0.7, 0.05, -1.7], k), bd: mixM([-0.05, 0.08, -0.1], [-0.7, 0.05, -1.7], k) })]; }
-  const a = M1(d, 147), k = k01(T, a, a + 0.75), tap = Math.max(0, 1 - Math.abs(T - (M1(d, 150) + 0.02)) / 0.16), p = ENFILE, dz = 0.62 * (1 - k), y = 1.5;
-  const G1: V3 = [p[0] + mel(0.3, 0.27 - 0.06 * tap, k), y + 0.02, p[2] + 0.62], D1: V3 = [p[0] - mel(0.18, 0.27 - 0.06 * tap, k), y - 0.04 + 0.08 * (1 - k), p[2] + 0.62];
+  const a = M1(d, 147), k = k01(T, a, a + 0.75), tap = Math.max(0, 1 - Math.abs(T - (M1(d, 150) + 0.02)) / 0.16), p = ENFILE, dz = 0.62 * (1 - k), y = 1.1;
+  const G1: V3 = [p[0] + mel(0.34, 0.4 - 0.13 * tap, k), y + 0.02, p[2] + 0.54], D1: V3 = [p[0] - mel(0.22, 0.4 - 0.13 * tap, k), y - 0.04 + 0.08 * (1 - k), p[2] + 0.54];
   const b = plante(p, 0, EN, { ...debout(T, 1), torse: 0.04, tete: [0, mel(0.4, -0.02, k01(T, a + 0.8, a + 1.1)), 0] }), c = saisir(p, 0, EN, b, { g: G1, d: D1 });
   return [acteur("ali", p, 0, EN, c, { ...ALI.enfantBoxe, acc: undefined }, T > a + 0.85 ? F("joie", "haut", "sourire", [0, 0], ["joues"]) : F("bas", "haut", "pince", [0, 0.3], ["joues"]), { plus: (L, sq) => { grosGant(L, sq.coudeG, 1, dz); grosGant(L, sq.coudeD, -1, 0); } })];
 }
@@ -244,7 +244,7 @@ function leConseil(d: Donnees, T: number): ActeurM[] {
   } else { // il le regarde par la vitre de la porte
     const p: V3 = [3.5, 0, -3.15], s = PI - 0.1; L.push(tient("directeur", p, s, 1, QUI.directeur, T > M1(d, 221) ? F("joie", "doux", "sourire") : F("normal", "doux", "doux"), T, { regard: [3.6, 2.4, -6.4], bg: G.hanche(), bd: [-0.1, 0.08, -0.2] }));
     const co: Coup[] = [0, 1, 2, 3, 4, 5].map((i) => ({ t: cut(d, 1, 218) + 0.15 + i * 0.27, de: "ali", vers: "ombre", cote: i % 2 ? "d" : "g", genre: i % 3 === 2 ? "crochet" : "direct", rate: true, force: 0.8 }));
-    L.push(boxeur(T, { id: "ali", p: [4.72 + 0.1 * Math.sin(T * 3), 0, -5.15], ry: 2.75, ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co));
+    L.push(boxeur(T, { id: "ali", p: [4.6 + 0.1 * Math.sin(T * 3), 0, -5.15], ry: 2.75, ech: JE, style: QUI.lyceen, face: F("joie", "haut", "sourire"), garde: 0.4 }, co));
   }
   return L;
 }

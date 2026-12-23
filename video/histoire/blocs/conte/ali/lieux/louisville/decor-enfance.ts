@@ -11,7 +11,7 @@ import { PI, bx, cy, nuance, pt, sp, tr, tube, type ListeO, type M4, type V3, vo
 export const EPHEMERIDE: V3 = [-2.55, 1.34, 1.35];
 export const chambre = memoLieu(() => {
   const L = liste();
-  sol(L, 0, 0.4, 11, 9.6, "#9A6A42", "parquet");
+  sol(L, 0, 0.4, 11, 9.6, "#9A6A42", "parquet"); for (let i = 0; i < 14; i++) bx(L, [-5.2 + i * 0.8, 4.96, 0.6], [0.78, 0.06, 9.0], i % 2 ? "#D8C8AE" : "#D0BEA2", "sans", undefined, null, undefined, false);
   mur(L, [-5.4, -3.8], [5.4, -3.8], 4.9, { c: "#E9D3B0", soubassement: { h: 1.25, c: "#B8C8B4", k: "bois" }, cadre: "#FBF6EC", ouv: [{ d: 1.5, l: 2.0, h: 2.1, y: 1.6 }] });
   mur(L, [-5.4, 5], [-5.4, -3.8], 4.9, { c: "#E2CBA6", soubassement: { h: 1.25, c: "#B8C8B4", k: "bois" } }); mur(L, [5.4, -3.8], [5.4, 5], 4.9, { c: "#E2CBA6", soubassement: { h: 1.25, c: "#B8C8B4", k: "bois" }, ouv: [{ d: 5.4, l: 1.6, h: 3.3 }], cadre: "#FBF6EC" });
   for (let i = 0; i < 17; i++) bx(L, [-5.1 + i * 0.64, 3.0, -3.64], [0.03, 3.4, 0.01], i % 2 ? "#D8BC92" : "#DEC59E", "papier", undefined, null, undefined, false);

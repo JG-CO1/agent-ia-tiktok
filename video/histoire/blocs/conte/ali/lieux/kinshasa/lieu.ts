@@ -113,7 +113,7 @@ function effets(d: Donnees, T1: number, cam: Vue, ou: string): ListeO {
       for (const p of LAMPES_USA) projo(L, p, on, cam, { c: froid ? "#CFE2FF" : "#FFE2A0", l: 3, h: 8.6, force: 0.24 });
       fumee(L, T, [0, 7, -8], [34, 6, 14], 8, cam, 0.25, froid ? 0.4 : 0.55);
       photos(L, T, { c: [0, 4, -14], s: [26, 7, 6] }, froid ? 3 : 7);
-      if (!froid) for (let i = 0; i < 70; i++) { const v = 0.55 + 0.5 * alea(i), y = SOL + 0.05 + ((alea(i * 3) * 9 + 100 - (T - c(219)) * v * 1.4) % 9); bx(L, [(alea(i * 5) - 0.5) * 11 + 0.3 * Math.sin(T * 2 + i), y, (alea(i * 7) - 0.5) * 9 - 0.5], [0.13, 0.09, 0.012], ["#F2C040", "#F4EEDC", "#C0242C", "#2B4AA0"][i % 4], "sans", [T * 3 + i, T * 2 + i * 2, i], null, undefined, false); }
+      if (!froid) for (let i = 0; i < 70; i++) { const v = 0.55 + 0.5 * alea(i), y = SOL + 0.05 + ((alea(i * 3) * 9 + 100 - (T - c(219)) * v * 1.4) % 9); bx(L, [(alea(i * 5) - 0.5) * 11 + 0.3 * Math.sin(T * 2 + i), y, (alea(i * 7) - 0.5) * 9 - 0.5], [0.13, 0.09, 0.012], ["#F2C040", "#F4EEDC", "#E8A02C", "#2B4AA0"][i % 4], "sans", [T * 3 + i, T * 2 + i * 2, i], null, undefined, false); }
       return L;
     }
     // ---------------------------------------------------------------- stade de Kinshasa

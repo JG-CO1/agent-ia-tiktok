@@ -129,7 +129,7 @@ function remise(): ListeO {
   // l'écrin vide : table drapée, velours, rideau
   B(L, [ECRIN[0], 0.55, 0], [4.0, 1.1, 2.4], "#3A2230", "tissu", undefined, "table"); B(L, [ECRIN[0], 1.12, 0], [4.2, 0.08, 2.6], "#4A2C3C", "tissu"); for (let i = 0; i < 16; i++) B(L, [ECRIN[0] - 6 + i * 0.8, 3.4, -4.2 + 0.12 * (i % 2)], [0.84, 7, 0.3], i % 2 ? "#5E2A36" : "#70323E", "tissu"); B(L, [ECRIN[0] - 5.6, 3.4, 0], [0.3, 7, 9], "#5E2A36", "tissu");
   const E = tr(null, [ECRIN[0], 1.2, 0.35]); bx(L, [0, 0.14, 0], [1.9, 0.28, 1.4], "#6A2028", "cuir", undefined, E, undefined, false); bx(L, [0, 0.285, 0], [1.72, 0.03, 1.22], "#1E2A4A", "tissu", undefined, E, undefined, false); cy(L, [0, 0.305, 0.14], [0.8, 0.02, 0.8], "#0E1630", "tissu", undefined, E, undefined, false); for (const s of [-1, 1]) bx(L, [s * 0.2, 0.303, -0.36], [0.14, 0.02, 0.5], "#0E1630", "tissu", [0, -s * 0.45, 0], E, undefined, false);
-  bx(L, [0, 0.14, 0.66], [1.9, 0.26, 1.4], "#6A2028", "cuir", undefined, tr(E, [0, 0.3, -0.72], [-1.2, 0, 0]), undefined, false); bx(L, [0, 0.0, 0.66], [1.7, 0.03, 1.2], "#E8DCC4", "tissu", undefined, tr(E, [0, 0.3, -0.72], [-1.2, 0, 0]), undefined, false);
+  bx(L, [0, 0.14, 0.66], [1.9, 0.26, 1.4], "#6A2028", "cuir", undefined, tr(E, [0, 0.3, -0.72], [-1.2, 0, 0]), undefined, false); bx(L, [0, 0.0, 0.66], [1.7, 0.03, 1.2], "#3A4F86", "tissu", undefined, tr(E, [0, 0.3, -0.72], [-1.2, 0, 0]), undefined, false);
   bx(L, [0, 0.12, 0.73], [0.9, 0.18, 0.03], "#D8B45A", "lisse", undefined, E, undefined, false); pq(L, [0, 0.12, 0.75], [0.86, 0.15], texPanneau2("rome", [["ROME 1960", 1, "#3A2418"]], 0.174, "#E8C872", "#B88A34"), { M: E });
   return L;
 }

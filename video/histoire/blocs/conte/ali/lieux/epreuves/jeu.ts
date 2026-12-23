@@ -112,9 +112,9 @@ function laPorte(d: Donnees, T: number, s: Seg): Jeu {
   }
   if (s === "POR-05" || s === "POR-06") {
     const r = k01(T, k.claque, k.claque + 0.12), b = s === "POR-05" ? k01(T, k.bouge - 0.1, k.bouge + 0.5) : 1;
-    return { acts: [tient("ali", [0, 0.03, 3.35], s === "POR-05" ? PI : PI - 0.35, E, SPORT, s === "POR-05" ? F(b > 0.3 ? "grand" : "normal", b > 0.3 ? "inquiet" : "haut", b > 0.3 ? "o" : "sourire") : F("grand", "inquiet", "ferme"), T, { torse: 0.04 - 0.16 * r * Math.exp(-(T - k.claque) / 0.7), tete: [s === "POR-05" ? 0.35 * Math.sin((T - k.bouge) * 4) * b : -0.1, s === "POR-06" ? mel(-0.3, 0.16, k01(T, k.claque + 0.25, k.claque + 0.7)) : -0.1, 0], bg: s === "POR-06" ? [-0.3 - 0.5 * r, 0.12, -0.5] : undefined, bd: s === "POR-06" ? [-0.25 - 0.4 * r, 0.12, -0.5] : undefined })], coups: [] };
+    return { acts: [tient("ali", [0, 0.03, 3.35], s === "POR-05" ? PI : PI - 0.75, E, SPORT, s === "POR-05" ? F(b > 0.3 ? "grand" : "normal", b > 0.3 ? "inquiet" : "haut", b > 0.3 ? "o" : "sourire") : F("grand", "inquiet", "ferme"), T, { torse: 0.04 - 0.16 * r * Math.exp(-(T - k.claque) / 0.7), tete: [s === "POR-05" ? 0.35 * Math.sin((T - k.bouge) * 4) * b : -0.45, s === "POR-06" ? mel(-0.3, 0.16, k01(T, k.claque + 0.25, k.claque + 0.7)) : -0.1, 0], bg: s === "POR-06" ? [-0.3 - 0.5 * r, 0.12, -0.5] : undefined, bd: s === "POR-06" ? [-0.25 - 0.4 * r, 0.12, -0.5] : undefined })], coups: [] };
   }
-  return { acts: [tient("ali", [2.35, 0.03, 3.9], PI + 1.15, E, SPORT, F("normal", "inquiet", "triste"), T, { regard: [-0.6, 2.7, -9], bg: [0.1, 0.1, -0.35], bd: [0.1, 0.1, -0.35] })], coups: [] };
+  return { acts: [tient("ali", [2.35, 0.03, 3.9], PI + 1.15, E, SPORT, F("normal", "inquiet", "triste"), T, { regard: [-3.6, 2.6, -0.6], bg: [0.1, 0.1, -0.35], bd: [0.1, 0.1, -0.35] })], coups: [] };
 }
 
 // ------------------------------------------------------------------ Chicago
@@ -124,7 +124,7 @@ export const balSac = (d: Donnees, T: number): number => { let v = 0; for (const
 /** Adversaires de Chicago : l'un après l'autre. */
 export function coupsChi(d: Donnees, s: Seg): Coup[] {
   const a = deb(d, s);
-  const C: Array<[number, string, string, "g" | "d", Coup["genre"], boolean, number]> = s === "CHI-03" ? [[a + 0.34, "ali", "adv", "g", "direct", false, 0.6], [a + 0.78, "adv", "ali", "d", "crochet", true, 0.8]] : [[a + 0.3, "ali", "adv", "g", "direct", false, 0.6], [a + 0.62, "ali", "adv", "d", "direct", false, 0.9], [a + 1.12, "adv", "ali", "g", "crochet", true, 0.8]];
+  const C: Array<[number, string, string, "g" | "d", Coup["genre"], boolean, number]> = s === "CHI-03" ? [[a + 0.34, "ali", "adv", "g", "direct", false, 0.6], [a + 0.78, "adv", "ali", "d", "crochet", true, 0.8]] : [[a + 0.3, "ali", "adv", "g", "direct", false, 0.6], [a + 0.66, "ali", "adv", "g", "direct", false, 0.9], [a + 1.12, "adv", "ali", "g", "crochet", true, 0.8]];
   return C.map(([t, de, vers, cote, genre, rate, force]) => ({ t, de, vers, cote, genre, rate, force }));
 }
 function chicago(d: Donnees, T: number, s: Seg): Jeu {
@@ -139,9 +139,9 @@ function chicago(d: Donnees, T: number, s: Seg): Jeu {
     return { acts: [a, ...file(d, T, 2).slice(0, 2)], coups: [] };
   }
   const C = coupsChi(d, s), adv = s === "CHI-03" ? 0 : 1, id = "adv", u = T - deb(d, s);
-  const a0 = s === "CHI-03" ? -1.15 - 0.3 * u : -1.36 - 0.2 * u, D = duel([RINGC[0], RCHI.h, RINGC[2]], a0, ecartCombat(T, C) * 1.04), st = voisin(adv);
-  const ali = ganter(boxeur(T, { id: "ali", p: D.p1, ry: D.ry1, ech: E, style: { ...CHANDAIL, acc: ["gants"], c3: "#A82028" }, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), garde: 0.55 }, C));
-  const v = ganter(boxeur(T, { id, p: D.p2, ry: D.ry2, ech: 1.0, style: st, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), jeu: "danse", garde: 0.7 }, C));
+  const a0 = s === "CHI-03" ? -1.15 - 0.3 * u : -1.42 - 0.12 * u, D = duel([RINGC[0], RCHI.h, RINGC[2]], a0, ecartCombat(T, C) * 1.04), st = voisin(adv);
+  const ali = ganter(boxeur(T, { id: "ali", p: D.p1, ry: D.ry1, ech: E, style: { ...CHANDAIL, acc: ["gants"], c3: "#A82028" }, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), garde: s === "CHI-04" ? 0.2 : 0.38 }, C));
+  const v = ganter(boxeur(T, { id, p: D.p2, ry: D.ry2, ech: 1.0, style: st, face: F("normal", "colere", "pince", [0, 0], ["sueur"]), jeu: "danse", garde: s === "CHI-04" ? 0.15 : 0.7 }, C));
   return { acts: [ali, v, ...file(d, T, adv + 1)], coups: C };
 }
 /** Ceux qui attendent leur tour, le long du ring. */
@@ -163,7 +163,7 @@ function cour(d: Donnees, T: number, s: Seg): Jeu {
     const t0 = k.boxer, C: Coup[] = ([[t0 + 0.1, "g", "direct"], [t0 + 0.42, "g", "direct"], [k.partout + 0.05, "d", "direct"], [k.partout + 0.55, "g", "crochet"], [k.partout + 0.9, "d", "uppercut"]] as const).map(([t, cote, genre]) => ({ t, de: "ali", vers: "vide", cote, genre, force: 1, rate: true })), b = k01(T, t0 - 0.35, t0 - 0.02), fini = k01(T, k.fini - 0.15, k.fini + 0.12);
     const calme = tient("ali", PERRON, 0.12, E, ALI.costume, F(fini < 0.5 ? "ferme" : "normal", "doux", "sourire"), T, { torse: 0.05 - 0.07 * fini, tete: [0, mel(0.2, -0.12, fini), 0], y: -0.05 * (1 - fini) });
     if (b <= 0) return { acts: [calme], coups: C };
-    const a = boxeur(T, { id: "ali", p: PERRON, ry: 0.12, ech: E, style: ALI.costume, face: F("joie", "haut", T > k.partout ? "rire" : "sourire"), garde: mel(0.1, 0.45, b), ouv: T > k.partout ? 1 : 0 }, C);
+    const a = boxeur(T, { id: "ali", p: PERRON, ry: 0.12, ech: E, style: ALI.costume, face: F("joie", "haut", T > k.partout ? "rire" : "sourire"), garde: mel(0.05, 0.15, b), ouv: T > k.partout ? 1 : 0 }, C);
     return { acts: [a], coups: C };
   }
   const f = k01(T, k.annule - 0.05, k.annule + 0.25);

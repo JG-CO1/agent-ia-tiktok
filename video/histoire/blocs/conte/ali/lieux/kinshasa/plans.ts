@@ -36,7 +36,7 @@ export const PLANS = [
   PL(L, "OUV-07", "Il attend", 0, 28, (c) => { const h = tete(c, "ali"), cam = sec(vise(mel3([-1.75, 2.75, 2.35], [-2.2, 3.0, 1.75], lisse(c.p)), [h[0] + 0.25, h[1] - 0.15, h[2]], 40, mel(0.44, 0.5, c.p), 0.42), c.T, [11.85, 12.5], 0.03); return { cam, cine: flou(cam, h, { ouverture: 0.0007 }) }; }),
   PL(L, "OUV-08", "Muhammad Ali", 0, 36, (c) => { const h = tete(c, "ali"), cam = vise([mel(-1.75, -2.0, lisse(c.p)), mel(3.0, 3.06, c.p), mel(0.55, 0.42, c.p)], [h[0] + 0.1, h[1] - 0.06, h[2]], 38, 0.5, 0.43); return { cam, cine: flou(cam, [h[0] + 0.35, h[1], h[2]], { expo: 1.05 }) }; }),
   PL(L, "OUV-09", "Les lampes s'éteignent", 0, 41, (c) => ({ cam: vise([mel(0.6, 0.2, c.p), mel(3.9, 4.3, c.p), mel(12.2, 11.4, c.p)], [0, 5.0, 0], 50, 0.5, 0.48), cine: { focus: 11.5 } })),
-  PL(L, "OUV-10", "Un vélo volé", 0, 45, (c) => { const k = lisse(Math.min(1, c.p * 1.02)); return { cam: vise(mel3([-3.2, 1.72, 3.0], [-2.5, 2.9, 3.55], k), [0.1, mel(1.75, 1.95, k), 0.1], mel(38, 50, k), 0.5, mel(0.56, 0.54, k)), cine: { focus: mel(4.4, 5.3, k), ouverture: 0.0006 } }; }),
+  PL(L, "OUV-10", "Un vélo volé", 0, 45, (c) => { const k = lisse(Math.min(1, c.p * 1.02)); return { cam: vise(mel3([-3.23, 1.735, 2.97], [-2.52, 2.91, 3.53], k), [0.1, mel(1.75, 1.95, k), 0.1], mel(38, 50, k), 0.5, mel(0.56, 0.54, k)), cine: { focus: mel(4.4, 5.3, k), ouverture: 0.0006 } }; }),
 
   // ================================================================ KINSHASA
   PL(L, "KIN-01", "30 octobre 1974", 5, 0, (c) => { const k = lisse(c.p); return { cam: vise(mel3([17, 15.5, 30], [8.5, 9.6, 21.5], k), [0, 4.5, 0], 50, mel(0.55, 0.52, k), 0.52), cine: { focus: 30, ouverture: 0.0001 } }; }),

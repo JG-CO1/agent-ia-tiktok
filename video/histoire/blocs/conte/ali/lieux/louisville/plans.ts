@@ -5,7 +5,7 @@ import type { ReglageCine } from "../../../../cinema";
 import { PL, vise, type PlanLong } from "../../../atelier/longue";
 import { cut, type Donnees } from "../../../atelier/temps";
 import { borne, k01, lisse, mel, pt, type V3 } from "../../../fleurs/poses";
-import { M1, M2, M6, acteurs, corbillard, coupsGala, marcheNY, veloRue, voitureDefile, zCouloir } from "./gens";
+import { M1, M2, M6, acteurs, corbillard, coupsGala, duelGala, marcheNY, veloRue, voitureDefile, zCouloir } from "./gens";
 
 const D = (c: CtxGen) => c.data as Donnees;
 const m3 = (a: V3, b: V3, k: number): V3 => [mel(a[0], b[0], k), mel(a[1], b[1], k), mel(a[2], b[2], k)];
@@ -38,17 +38,18 @@ export const PLANS: PlanLong[] = [
   pl("12", "Son vélo !", 1, 68, (c) => { const k = lisse(c.p), pos = m3([5.5, 0.4, 1.05], [5.62, 0.46, 0.8], k); return { cam: vise(pos, [6.1, 1.15, -2.35], 46, 0.52, 0.44), cine: { ...MOYEN, focus: mel(1.2, 3.2, k01(c.p, 0.35, 0.75)) } }; }),
   pl("13", "La rage", 1, 71, (c) => { const h = tete(c, "ali", M1(D(c), 72)), pos = m3([6.62, 1.62, -0.55], [6.45, 1.72, -0.85], lisse(c.p)); return { cam: sec(vise(pos, [h[0], h[1] - 0.12, h[2]], 36, 0.46, 0.44), c.T, [M1(D(c), 72), M1(D(c), 74)], 0.018, 0.4), cine: { ...GROS, focus: dist(pos, h) - 0.25 } }; }),
   pl("14", "Trouver un policier", 1, 77, (c) => tr2(c, [14.4, 1.7, 3.8], [16.1, 1.9, 3.4], [16.4, 1.75, -1.6], [18.4, 1.85, -1.7], [42, 42], 0.5, 0.46, { ouverture: 0.0003 })),
-  pl("15", "Je vais le taper !", 1, 84, (c) => { const h: V3 = [17.9, 1.92, -1.6], pos = m3([20.5, 2.75, -0.55], [20.3, 2.65, -0.62], lisse(c.p)); return { cam: vise(pos, h, 34, 0.42, 0.45), cine: { ...MOYEN, focus: dist(pos, h) - 0.2 } }; }),
+  pl("15", "Je vais le taper !", 1, 84, (c) => { const h: V3 = [17.9, 1.92, -1.6], pos = m3([20.0, 2.5, 0.5], [19.85, 2.45, 0.42], lisse(c.p)); return { cam: vise(pos, h, 34, 0.37, 0.45), cine: { ...MOYEN, focus: dist(pos, h) - 0.2 } }; }),
   pl("16", "Ce policier-là", 1, 95, (c) => { const h = tete(c, "joe", cut(D(c), 1, 95) + 0.8), pos = m3([17.25, 2.15, -0.25], [17.45, 2.25, -0.5], lisse(c.p)); return { cam: vise(pos, h, 34, 0.56, 0.42), cine: { ...GROS, focus: dist(pos, h) - 0.25 } }; }),
   pl("17", "La petite salle de boxe", 1, 102, (c) => tr2(c, [-5.4, 2.9, 6.5], [-3.9, 2.55, 6.1], [0.3, 1.7, -1.4], [0.8, 1.7, -1.2], [50, 48], 0.5, 0.47, { focus: 7.5, ouverture: 0.0002 })),
-  pl("18", "Il se penche", 1, 113, (c) => tr2(c, [18.0, 1.7, 2.7], [18.35, 1.65, 1.9], [18.55, 1.85, -1.7], [18.6, 1.8, -1.7], [38, 38], 0.5, 0.46, MOYEN)),
-  pl("19", "Avant de défier", 1, 126, (c) => { const h = tete(c, "ali", M1(D(c), 128)), pos = m3([19.0, 1.38, -0.25], [18.85, 1.45, -0.42], lisse(c.p)); return { cam: vise(pos, h, 34, 0.42, 0.42), cine: { ...GROS, focus: dist(pos, h) - 0.2 } }; }),
+  pl("18", "Il se penche", 1, 113, (c) => tr2(c, [16.9, 1.8, 2.4], [17.3, 1.75, 1.8], [18.45, 1.85, -1.7], [18.55, 1.85, -1.7], [38, 38], 0.5, 0.46, MOYEN)),
+  pl("19", "Avant de défier", 1, 126, (c) => { const h = tete(c, "ali", M1(D(c), 128)), pos = m3([19.5, 1.72, 0.75], [19.35, 1.74, 0.6], lisse(c.p)); return { cam: vise(pos, h, 32, 0.4, 0.42), cine: { ...GROS, focus: dist(pos, h) - 0.2 } }; }),
   pl("20", "La porte s'ouvre", 1, 131, (c) => tr2(c, [19.6, 1.45, 2.6], [20.2, 1.5, 1.5], [21.7, 1.95, -3.4], [21.7, 1.95, -3.6], [42, 42], 0.52, 0.46, MOYEN)),
   pl("21", "Imagine la scène", 1, 136, (c) => tr2(c, [-2.2, 1.75, 1.3], [-2.55, 1.8, 0.7], [-3.75, 2.05, -5], [-3.75, 2.1, -5], [42, 42], 0.5, 0.46, { focus: 4.6, ouverture: 0.0003 })),
   pl("22", "Pas encore le champion", 1, 138, (c) => tr2(c, [-2.95, 1.55, -0.55], [-3.1, 1.6, -0.95], [-3.75, 2.65, -8], [-3.8, 2.6, -8], [50, 48], 0.5, 0.45, { focus: mel(7, 1.9, k01(c.p, 0.7, 0.95)), ouverture: 0.0003 })),
-  pl("23", "Les gants trop grands", 1, 146, (c) => tr2(c, [0.0, 1.72, 3.75], [-0.25, 1.66, 3.35], [-0.4, 1.68, 1.75], [-0.4, 1.68, 1.75], [38, 36], 0.5, 0.45, { ...GROS, focus: mel(1.75, 1.45, c.p) })),
+  pl("23", "Les gants trop grands", 1, 146, (c) => tr2(c, [0.15, 1.86, 4.15], [-0.15, 1.8, 3.75], [-0.4, 1.6, 1.75], [-0.4, 1.6, 1.75], [38, 36], 0.5, 0.45, { ...GROS, ouverture: 0.0006, focus: mel(2.2, 1.85, c.p) })),
   pl("24", "Premier combat", 1, 151, (c) => tr2(c, [-4.2, 4.7, 7.8], [-3.2, 3.9, 6.7], [0, 2.0, 0.6], [0, 2.1, 0.4], [46, 44], 0.5, 0.48, { ouverture: 0.0002 })),
-  pl("25", "Il gagne", 1, 157, (c) => { const r = tr2(c, [0.9, 2.05, 2.5], [0.15, 2.15, 2.35], [0.0, 2.4, 0.1], [0.05, 2.4, 0.1], [50, 48], 0.5, 0.44, MOYEN); return { ...r, cam: sec(r.cam, c.T, coupsGala(D(c)).filter((q) => !q.rate).map((q) => q.t), 0.06) }; }),
+  pl("25", "Il gagne", 1, 157, (c) => { // par-dessus l'épaule du rival, la caméra tourne avec eux : le visage de Cassius, toujours
+    const U = duelGala(D(c), c.T), a = U.p1, b = U.p2, l = Math.hypot(b[0] - a[0], b[2] - a[2]), u = [(b[0] - a[0]) / l, (b[2] - a[2]) / l], s = u[0] >= 0 ? 1 : -1, r = tr2(c, [b[0] + u[0] * 1.0 - s * u[1] * 1.72, 2.45, b[2] + u[1] * 1.0 + s * u[0] * 1.72], [b[0] + u[0] * 0.75 - s * u[1] * 1.7, 2.5, b[2] + u[1] * 0.75 + s * u[0] * 1.7], [a[0], 2.32, a[2]], [a[0], 2.32, a[2]], [44, 43], 0.36, 0.44, MOYEN); return { ...r, cam: sec(r.cam, c.T, coupsGala(D(c)).filter((q) => !q.rate).map((q) => q.t), 0.06) }; }),
   pl("26", "Trois juges", 1, 164, (c) => tr2(c, [-1.9, 2.35, 2.6], [-1.2, 2.3, 2.9], [0.1, 2.15, 5.9], [0.0, 2.15, 5.9], [50, 50], 0.5, 0.46, { ouverture: 0.0003 })),
   pl("27", "Il a gagné", 1, 171, (c) => { const g = M1(D(c), 175), r = tr2(c, [0.55, 1.75, 2.5], [-0.35, 1.7, 2.45], [-0.15, 2.65, 0], [-0.4, 2.8, 0], [56, 58], 0.5, 0.47, MOYEN); return { ...r, cam: sec(r.cam, c.T, [g], 0.04, 0.25) }; }),
   pl("28", "En classe", 1, 176, (c) => tr2(c, [-0.7, 2.5, -3.5], [0.35, 2.2, -2.75], [2.6, 1.75, 0.3], [2.75, 1.8, 0.3], [44, 42], 0.48, 0.46, MOYEN)),
