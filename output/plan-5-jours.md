@@ -9,11 +9,11 @@ Production lot après lot, une longue entre chaque lot (ordre de Gabriel, 22 dé
 | 2 | Longue Muhammad Ali (8 min 13) | voix, 48 faits vérifiés, tous les décors et 904 bruitages finis ; **rendu en cours** | |
 | 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | **livré** (23 décembre 2026, pour le 24) : trois vidéos, six miniatures, contrôles réels | |
 | 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, les six décors sont finis ; rendu après le lot 37 | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
-| 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | voix et miniatures faites ; décors de la fenêtre et de la garantie finis, chat à cravate en finition | |
+| 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | voix, miniatures et décors faits : prêt à rendre | |
 | 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés et outils de foot 3D faits, les six décors en cours | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
 | 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | voix faites ; décor des compliments fini, cabine et pull en finition | |
 | 8 | Longue Albert Einstein (9 min 44) | voix et 51 faits vérifiés, décors à faire | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
-| 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, décors du métro et des lits en cours | |
+| 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, les trois décors en cours | |
 | 10 | Longue Léonard de Vinci (8 min 38) | voix, 52 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com (autres sites bloqués par le réseau) |
 | 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | voix faites, décors à faire | |
 | 12 | Longue Mozart | voix, 53 faits vérifiés, outils 3D et régie faits, décors à faire | sources Biography.com |

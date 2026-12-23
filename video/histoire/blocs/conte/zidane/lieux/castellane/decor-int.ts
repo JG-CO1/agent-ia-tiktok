@@ -24,7 +24,7 @@ export function chambre(L: ListeO): void {
   const { mat, haut, l, p } = LIT_B, C = "#C89A62", B = (q: V3, s: V3, nom: string | false = false, c = C) => bx(L, q, s, c, "bois", undefined, null, undefined, nom);
   B([0, mat - 0.3, 0], [l, 0.2, p], "berceau"); for (const x of [-1, 1]) for (const z of [-1, 1]) { B([x * l / 2, haut / 2 + 0.04, z * p / 2], [0.13, haut + 0.08, 0.13], "montant", nuance(C, 0.86)); sp(L, [x * l / 2, haut + 0.14, z * p / 2], [0.18, 0.18, 0.18], nuance(C, 0.9), "bois"); }
   for (const x of [-1, 1]) { B([x * l / 2, haut, 0], [0.09, 0.1, p], "~barre"); for (let i = 1; i < 10; i++) B([x * l / 2, mat + 0.2, -p / 2 + (i * p) / 10], [0.05, haut - mat + 0.35, 0.05]); }
-  B([0, haut - 0.12, -p / 2], [l, 0.9, 0.1], "berceau"); for (const z of [1]) { B([0, haut, z * p / 2], [l, 0.1, 0.09], "~barre"); for (let i = 1; i < 8; i++) B([-l / 2 + (i * l) / 8, mat + 0.2, z * p / 2], [0.05, haut - mat + 0.35, 0.05]); }
+  B([0, haut - 0.27, -p / 2], [l, 0.66, 0.1], "berceau"); for (const z of [1]) { B([0, haut, z * p / 2], [l, 0.1, 0.09], "~barre"); for (let i = 1; i < 8; i++) B([-l / 2 + (i * l) / 8, mat + 0.2, z * p / 2], [0.05, haut - mat + 0.35, 0.05]); }
   bx(L, [0, mat - 0.11, 0], [l - 0.12, 0.2, p - 0.12], "#FBF6EA", "tissu", undefined, null, undefined, false); bx(L, [0, mat + 0.03, -0.72], [0.9, 0.12, 0.5], "#FFFFFF", "tissu", [0.1, 0, 0], null, undefined, false);
   plante(L, [4.2, 0, -2.6], 1.8, 0, "#A8482E", 3);
 }

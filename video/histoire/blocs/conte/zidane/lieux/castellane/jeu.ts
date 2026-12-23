@@ -6,6 +6,7 @@ import { H, K, PRISES, deb, fin, prise } from "./coupe";
 import { BARRE, MUR, balcon, cageot } from "./decor-cite";
 import { LAINE, LIT_B, LIT_S, VITRE, sac } from "./decor-int";
 import { VARRAUD } from "./decor-stage";
+import { pointeSchema } from "./toile";
 import { suit, trajet } from "../../../physique/mouvement";
 import { F, PI, TACLE, acteur, alea, borne, bx, cap, cligne, court, cy, debout, jambeVers, joie, k01, lisse, loc, m3, mel, melAngle, mixP, nuance, parTerre, piste, plante, pret, pt, regarde, respire, sZ, saisir, sp, squelette, sur, surBallon, tient, tr, tube, vers, type ActeurM, type ListeO, type P2, type Pose, type Style, type V3 } from "./outils";
 import { personnage } from "../../../atelier/persos";
@@ -57,22 +58,24 @@ function bebe(d: Donnees, T: number, o: { face?: ReturnType<typeof F>; tete?: [n
 export function coupsPieds(L: ListeO, d: Donnees, T: number): void {
   const c = coupsBB(d); for (const s of [-1, 1]) { let k = 0; c.forEach((t, i) => { if ((i % 2 ? 1 : -1) === s) k = Math.max(k, k01(T, t - 0.14, t) * (1 - k01(T, t + 0.06, t + 0.34))); }); const M = tr(null, [s * 0.24, 1.06, 0.42], [0.3 + 0.5 * k + 0.12 * Math.sin(T * 5 + s), 0, s * -0.16]), h = 0.26 + 0.16 * k; bx(L, [0, h * 0.4, 0], [0.18, h, 0.18], LAYETTE.haut, "laine", undefined, M, undefined, false); bx(L, [0, h * 0.95, -0.05], [0.2, 0.13, 0.32], "#F2C84A", "laine", undefined, M, undefined, false); bx(L, [0, h * 0.95 + 0.07, -0.05], [0.21, 0.03, 0.33], "#F8F0DC", "laine", undefined, M, undefined, false); }
 }
-const FRATRIE: Array<{ st: Style; e: number; x: number; z: number; ry: number }> = [
-  { st: { ...COPAINS[3], peau: "#DCA880", poil: "#2A1E18", haut: "#3A7AA8", bas: "#2A3448", coupe: "court" }, e: 0.9, x: -1.0, z: 2.05, ry: PI - 0.12 },
-  { st: { ...COPAINS[5], peau: "#E2B48C", poil: "#3A2620", haut: "#D86A5A", bas: "#5A4634", coupe: "tresses", court: false }, e: 0.86, x: 0.12, z: 2.12, ry: PI },
-  { st: { ...COPAINS[0], peau: "#DCA880", poil: "#2A1E18", haut: "#4E8E5A", bas: "#3A3E4A", coupe: "boucles" }, e: 0.8, x: 1.2, z: 2.0, ry: PI + 0.2 },
-  { st: { ...COPAINS[6], peau: "#E2B48C", poil: "#2A1E18", haut: "#E8B04A", bas: "#2E5AA8", coupe: "court" }, e: 0.74, x: -1.72, z: 0.75, ry: PI / 2 + 0.3 },
+/** Hauteur du petit marchepied de chacun : les plus petits montent dessus pour voir. */
+export const TABOURET = [0, 0, 0.26, 0.4];
+export const FRATRIE: Array<{ st: Style; e: number; x: number; z: number; ry: number }> = [
+  { st: { ...COPAINS[3], peau: "#DCA880", poil: "#2A1E18", haut: "#3A7AA8", bas: "#2A3448", coupe: "court" }, e: 0.88, x: -1.08, z: 2.15, ry: PI - 0.2 },
+  { st: { ...COPAINS[5], peau: "#E2B48C", poil: "#3A2620", haut: "#D86A5A", bas: "#5A4634", coupe: "tresses", court: false }, e: 0.84, x: 1.08, z: 2.15, ry: PI + 0.2 },
+  { st: { ...COPAINS[0], peau: "#DCA880", poil: "#2A1E18", haut: "#4E8E5A", bas: "#3A3E4A", coupe: "boucles" }, e: 0.78, x: -2.16, z: 1.2, ry: PI - 0.85 },
+  { st: { ...COPAINS[6], peau: "#E2B48C", poil: "#2A1E18", haut: "#E8B04A", bas: "#2E5AA8", coupe: "court" }, e: 0.72, x: 2.16, z: 1.2, ry: PI + 0.85 },
 ];
 function berceau(d: Donnees, T: number): Jeu {
   const s = H.seg(d, T), k = K(d), A: ActeurM[] = [], lp = laine(d, T);
   if (s === "BEB-04") {
-    FRATRIE.forEach((f, i) => { const t0 = k.cinq - 0.18 + i * 0.24, m = k01(T, t0, t0 + 0.24), reb = 0.05 * Math.sin(PI * k01(T, t0 + 0.2, t0 + 0.45)); const y = -0.62 * (1 - m) + reb; A.push(tient(T, `fr${i}`, f.st, F(cligne(T, i) ? "ferme" : i % 2 ? "joie" : "grand", "haut", i % 2 ? "rire" : "sourire", [0, 0.3], ["joues"]), [f.x, [0, 0.06, 0.18, 0.3][i], f.z], f.ry, { ech: f.e, y, torse: 0.14, regard: [0, 1.62, -0.2], g: i * 2, mg: loc([f.x, LIT_B.haut + 0.08, 0], f.ry, [0.32, 0, 0]).map((v, j) => (j === 2 ? (i < 3 ? 1.3 : v) : i === 3 && j === 0 ? -0.9 : v)) as V3, kg: m, ouv: i % 2 ? 1 : 0, touche: ["bebe", "fr0", "fr1", "fr2", "fr3"] })); });
+    FRATRIE.forEach((f, i) => { const t0 = k.cinq - 0.18 + i * 0.24, m = k01(T, t0, t0 + 0.24), reb = 0.05 * Math.sin(PI * k01(T, t0 + 0.2, t0 + 0.45)); const y = -0.62 * (1 - m) + reb; A.push(tient(T, `fr${i}`, f.st, F(cligne(T, i) ? "ferme" : i % 2 ? "joie" : "grand", "haut", i % 2 ? "rire" : "sourire", [0, 0.3], ["joues"]), [f.x, TABOURET[i], f.z], f.ry, { ech: f.e, y, torse: 0.14, regard: [0, 1.62, -0.2], g: i * 2, ...(i < 2 ? { [i ? "mg" : "md"]: [i ? 0.6 : -0.6, LIT_B.haut + 0.08, 1.34] as V3, [i ? "kg" : "kd"]: m } : { bg: [-0.4, 0.2, -0.9] as [number, number, number], bd: [-0.4, 0.2, -0.9] as [number, number, number] }), ouv: i % 2 ? 1 : 0, touche: ["bebe", "fr0", "fr1", "fr2", "fr3"] })); });
   } else {
     A.push(bebe(d, T));
     const pen = 0.2 + 0.05 * Math.sin(T * 1.1), vb: V3 = [0, 1.35, -0.5];
     if (s === "BEB-03") {
-      A.push(tient(T, "maman", GENS.maman, F(cligne(T, 1) ? "ferme" : "joie", "doux", "sourire", [0.1, 0.4], ["joues"]), [-0.86, 0, -1.92], 0.24, { ech: 0.98, torse: pen, regard: vb, mg: [-0.42, LIT_B.haut + 0.4, -1.22], md: [-1.0, LIT_B.haut + 0.36, -1.22], bg: [-0.8, 0.1, -0.9], touche: ["bebe", "papa"] }));
-      A.push(tient(T, "papa", GENS.papa, F(cligne(T, 5) ? "ferme" : "normal", "doux", "sourire", [-0.1, 0.4], ["moustache"]), [0.86, 0, -1.94], -0.24, { ech: 1.04, torse: pen * 0.9, regard: vb, mg: [1.05, LIT_B.haut + 0.36, -1.24], md: [0.45, LIT_B.haut + 0.4, -1.24], touche: ["bebe", "maman"] }));
+      A.push(tient(T, "maman", GENS.maman, F(cligne(T, 1) ? "ferme" : "joie", "doux", "sourire", [0.1, 0.4], ["joues"]), [-0.86, 0, -1.9], 0.2, { ech: 1.0, torse: 0.12 + 0.4 * (pen - 0.2), roulis: -0.05, regard: [0, 1.7, -0.3], bg: [-0.05, 0.02, -0.15], bd: [-0.4, 0.1, -0.9], touche: ["bebe", "papa"] }));
+      A.push(tient(T, "papa", GENS.papa, F(cligne(T, 5) ? "ferme" : "normal", "doux", "sourire", [-0.1, 0.4], ["moustache"]), [0.9, 0, -1.98], -0.2, { ech: 1.06, torse: 0.12 + 0.4 * (pen - 0.2), roulis: 0.05, regard: [0, 1.7, -0.3], bg: [-0.3, 0.1, -0.9], bd: [-0.05, 0.02, -0.15], touche: ["bebe", "maman"] }));
     }
   }
   return { A, plus: (L) => { // pelote de laine jaune suspendue à un fil
@@ -93,21 +96,21 @@ function rue(d: Donnees, T: number): Jeu {
     return { A: [acteur("zz", c.p, c.ry, ZE, { ...c.pose, tete: [0, 0.1, 0] }, ZZ.enfant, RAVI), cop(T, 1, [-6.6, 0, -4.4], 0.9, { regard: c.p, bg: [-2.6, 0.4, -0.3] }), cop(T, 4, [-7.9, 0, -3.4], 1.2, { regard: c.p }), cop(T, 3, [5.2, 0, -5.4], -0.6, { regard: c.p })], b: [av.x, RB, av.z], rot: roule(S, ct), e: EB };
   }
   if (s === "RUE-02") { // l'ascenseur est en panne : maman, les courses, le petit qui prend un sac
-    const t0 = deb(d, "RUE-02"), le = k01(T, t0 + 0.35, t0 + 0.8), Pm: V3 = [0.85, 0, -0.35], Pz: V3 = [2.35, 0, 0.7], Sac: V3 = [2.0, mel(0.02, 0.3, le) + 0.03 * Math.sin(T * 13) * le, 1.28];
+    const t0 = deb(d, "RUE-02"), le = k01(T, t0 + 0.35, t0 + 0.8), Pm: V3 = [0.85, 0, -0.35], Pz: V3 = [2.35, 0, 0.7], Sac: V3 = [2.0, mel(0.02, 0.12, le) + 0.03 * Math.sin(T * 13) * le, 1.28];
     return { A: [
-      tient(T, "maman", GENS.maman, F(T < t0 + 0.55 ? "ferme" : "joie", T < t0 + 0.55 ? "triste" : "doux", T < t0 + 0.55 ? "ferme" : "sourire", [0.4, 0.3], ["joues"]), Pm, 0.3, { ech: 0.96, tete: [mel(-0.2, 0.42, k01(T, t0 + 0.4, t0 + 0.75)), mel(0, 0.1, k01(T, t0 + 0.4, t0 + 0.75)), 0], bd: [-0.05, 0.14, -0.2], bg: [-0.3, 0.3, -0.5], touche: ["zz"] }),
+      tient(T, "maman", GENS.maman, F(cligne(T, 2) ? "ferme" : "normal", T < t0 + 0.55 ? "triste" : "doux", T < t0 + 0.55 ? "ferme" : "sourire", [0.4, 0.3], ["joues"]), Pm, 0.3, { ech: 0.96, tete: [mel(-0.2, 0.42, k01(T, t0 + 0.4, t0 + 0.75)), mel(0, 0.1, k01(T, t0 + 0.4, t0 + 0.75)), 0], bd: [-0.05, 0.14, -0.2], bg: [-0.3, 0.3, -0.5], touche: ["zz"] }),
       tient(T, "zz", ZZ.enfant, F(le > 0.1 && le < 1 ? "plisse" : "joie", "haut", le > 0.3 ? "rire" : "sourire", [0, -0.3], ["joues"]), Pz, -0.42, { ech: ZE, torse: 0.3 * (1 - le) - 0.12 * le, y: -0.2 * (1 - le), tete: [mel(0, -0.35, k01(T, t0 + 0.75, t0 + 1.05)), mel(0.3, -0.12, k01(T, t0 + 0.5, t0 + 0.9)), 0], mg: [Sac[0] + 0.3, Sac[1] + 0.5, Sac[2] - 0.02], md: [Sac[0] - 0.3, Sac[1] + 0.5, Sac[2] - 0.12], touche: ["maman"] }),
     ], plus: (L) => { const a = squelette(Pm, 0.3, plante(Pm, 0.3, 0.96, { ...debout(T), bd: [-0.05, 0.14, -0.2] }), 0.96), m = pt(a.coudeD, [0, -0.5, 0]); courses(L, [m[0], m[1] - 0.72, m[2]], 0.2, 1); courses(L, Sac, -0.42, 2); } };
   }
   if (s === "RUE-03") { // le ballon arrive au ras du sol, semelle, regard
-    const S3: V3 = [0, RB, 1.3], Pz: V3 = [0.15, 0, 0.82], q = borne((k.arrete - T) / 1.15), b: V3 = [mel(S3[0], -3.2, q), RB + Math.abs(Math.sin(q * 9)) * 0.55 * q, mel(S3[2], 4.9, q)], kf = k01(T, k.arrete - 0.24, k.arrete + 0.03), z = T > k.arrete + 0.2;
-    return { A: [acteur("zz", Pz, 0, ZE, surBallon(Pz, 0, ZE, { ...debout(T), y: -0.03, torse: 0.05, tete: z ? [mel(0, 0.22, k01(T, k.arrete + 0.2, k.arrete + 0.5)), mel(0.35, 0.16, k01(T, k.arrete + 0.2, k.arrete + 0.5)), 0] : regarde(Pz, 0, ZE, b), bg: [-0.35 * (1 - kf) - 0.05, 0.4, -0.5], bd: [-0.35 * (1 - kf) - 0.05, 0.4, -0.5] }, "d", b, RB, kf), ZZ.enfant, z ? F(cligne(T, 1) ? "ferme" : "joie", "haut", T > k.sourit ? "rire" : "sourire", [0.1, 0.2], ["joues"]) : DOUX), cop(T, 2, [-4.6, 0, -4.4], 0.7, { regard: b }), cop(T, 0, [3.9, 0, -5.2], -0.5, { regard: b })], b, rot: roule(-6 * q, Math.atan2(3.2, -3.6)), e: EB };
+    const S3: V3 = [0, RB, 1.3], Pz: V3 = [0.15, 0, 0.82], q = borne((k.arrete - T) / 1.3), b: V3 = [mel(S3[0], -1.95, q), RB + Math.abs(Math.sin(q * 2.42 * PI)) * 1.35 * q ** 1.25, mel(S3[2], 1.75, q)], kf = k01(T, k.arrete - 0.24, k.arrete + 0.03), z = T > k.arrete + 0.2;
+    return { A: [acteur("zz", Pz, 0, ZE, surBallon(Pz, 0, ZE, { ...debout(T), y: -0.03, torse: 0.05, tete: z ? [mel(0, 0.22, k01(T, k.arrete + 0.2, k.arrete + 0.5)), mel(0.35, 0.16, k01(T, k.arrete + 0.2, k.arrete + 0.5)), 0] : regarde(Pz, 0, ZE, b, 0.6), bg: [-0.35 * (1 - kf) - 0.05, 0.4, -0.5], bd: [-0.35 * (1 - kf) - 0.05, 0.4, -0.5] }, "d", b, RB, kf), ZZ.enfant, z ? F(cligne(T, 1) ? "ferme" : "joie", "haut", T > k.sourit ? "rire" : "sourire", [0.1, 0.2], ["joues"]) : DOUX), cop(T, 2, [-4.6, 0, -4.4], 0.7, { regard: b }), cop(T, 0, [3.9, 0, -5.2], -0.5, { regard: b })], b, rot: roule(-6 * q, Math.atan2(1.95, -0.45)), e: EB };
   }
   // RUE-04 : le cercle, vu du ciel ; le ballon monte jusqu'à nous
   const n = 11, R4 = 3.5, a0: V3 = [0.1, 1.5, 2.5], b0: V3 = [0.2, RB, 0.1], v = vol(T, k.lance, k.retombe, a0, b0, 10.4), parti = T > k.retombe, b: V3 = T < k.lance ? [0.1, mel(1.05, 1.5, k01(T, k.lance - 0.16, k.lance)), 2.62] : parti ? [b0[0] + 5.5 * (T - k.retombe), RB + Math.max(0, 5 * (T - k.retombe) - 13 * (T - k.retombe) ** 2), b0[2] - 3 * (T - k.retombe)] : v.p;
   return { A: Array.from({ length: n }, (_, i) => {
     const an = (i / n) * 2 * PI, p: V3 = [R4 * Math.sin(an), 0, R4 * Math.cos(an)], ry = an + PI;
-    if (parti || T > k.retombe - 0.12) { const e = i ? CE[i] : ZE, w = suit(trajet([[p[0], p[2]], [p[0] + 4.4 * Math.sin(an + 1.15), p[2] + 4.4 * Math.cos(an + 1.15)]], k.retombe - 0.12, 4.2, { ry0: ry }), T, e, () => 0, { amp: 1.4 }); return acteur(i ? `cop${i}` : "zz", w.p, w.ry, e, w.pose, i ? styleC(i) : ZZ.enfant, RAVI, { ouv: 1 }); }
+    if (parti || T > k.retombe - 0.12) { const e = i ? CE[i] : ZE, w = suit(trajet([[p[0], p[2]], [p[0] + 4.4 * Math.sin(an + 1.15), p[2] + 4.4 * Math.cos(an + 1.15)]], k.retombe, 3.7, { ry0: ry }), T, e, () => 0, { amp: 1.15 }); return acteur(i ? `cop${i}` : "zz", w.p, w.ry, e, w.pose, i ? styleC(i) : ZZ.enfant, RAVI, { ouv: 1 }); }
     const st = { ech: i ? CE[i] : ZE, regard: b, g: i * 1.7, ...(i === 0 ? (T < k.lance + 0.02 ? { mg: [b[0] + 0.24, b[1], b[2] + 0.04] as V3, md: [b[0] - 0.24, b[1], b[2] + 0.04] as V3 } : { bg: [-2.5, 0.3, -0.2] as [number, number, number], bd: [-2.5, 0.3, -0.2] as [number, number, number] }) : alea(i * 5) < 0.55 && T > k.lance + 0.3 && T < k.retombe - 0.25 ? { bg: [-2.4 + 0.2 * Math.sin(T * 7 + i), 0.4, -0.3] as [number, number, number], bd: [-2.4 - 0.2 * Math.sin(T * 7 + i), 0.4, -0.3] as [number, number, number] } : {}) };
     return tient(T, i ? `cop${i}` : "zz", i ? styleC(i) : ZZ.enfant, F("grand", "haut", "rire", [0, -0.4], ["joues"]), p, ry, { ...st, torse: T > k.lance && T < k.retombe - 0.2 ? -0.16 : 0 });
   }), b, rot: [T * 7, T * 2, 0], e: EB };
@@ -116,10 +119,14 @@ function rue(d: Donnees, T: number): Jeu {
 function courses(L: ListeO, p: V3, ry: number, g: number): void {
   const M = tr(null, p, [0, ry, 0]), B = (q: V3, s: V3, c: string, f: Parameters<typeof bx>[4] = "papier", r?: V3) => bx(L, q, s, c, f, r, M, undefined, false);
   B([0, 0.33, 0], [0.62, 0.66, 0.42], "#C8A06A"); B([0, 0.67, 0], [0.64, 0.05, 0.44], "#B88E58"); for (const s of [-1, 1]) for (const x of [-0.14, 0.14]) B([x, 0.74, s * 0.18], [0.04, 0.16, 0.03], "#8A6A3E");
-  for (let i = 0; i < 2; i++) B([-0.16 + i * 0.12, 0.86, 0.02], [0.13, 0.66, 0.13], i ? "#D89A4A" : "#E0A85A", "papier", [0.12, 0, 0.14 - i * 0.2]); for (let i = 0; i < 3; i++) { B([0.14 + i * 0.05, 0.78, -0.04], [0.06, 0.34, 0.06], "#F0F4E0", "mat", [0, 0, -0.1 * i]); B([0.15 + i * 0.07, 1.0, -0.04], [0.09, 0.26, 0.04], "#5E9A46", "mat", [0, 0, -0.18 * i]); } if (g > 1) for (let i = 0; i < 3; i++) sp(L, [-0.02 + i * 0.12, 0.7, 0.12], [0.17, 0.17, 0.17], "#F08A2A", "mat", undefined, M);
+  for (let i = 0; i < 2; i++) B([-0.16 + i * 0.12, 0.86, 0.02], [0.13, 0.5, 0.13], i ? "#D89A4A" : "#E0A85A", "papier", [0.12, 0, 0.14 - i * 0.2]); for (let i = 0; i < 3; i++) { B([0.14 + i * 0.05, 0.78, -0.04], [0.06, 0.34, 0.06], "#F0F4E0", "mat", [0, 0, -0.1 * i]); B([0.15 + i * 0.07, 1.0, -0.04], [0.09, 0.26, 0.04], "#5E9A46", "mat", [0, 0, -0.18 * i]); } if (g > 1) for (let i = 0; i < 3; i++) sp(L, [-0.02 + i * 0.12, 0.7, 0.12], [0.17, 0.17, 0.17], "#F08A2A", "mat", undefined, M);
 }
 
 // ------------------------------------------------------------------ Le geste
+/** Plaque du dessin à la craie, et point où trace la craie. */
+export const SCHEMA = { p: [3.0, 0, 4.7] as V3, l: 2.7, h: 2.025 };
+export const traceEn = (d: Donnees, T: number): number => borne(0.7 + (0.3 * (T - deb(d, "GES-03"))) / 1.3);
+export const craieEn = (d: Donnees, T: number): V3 => { const [x, y] = pointeSchema(traceEn(d, T)); return [SCHEMA.p[0] + x * SCHEMA.l, 0.03, SCHEMA.p[2] - y * SCHEMA.h]; };
 export const LIGNE = -5.85, FIN5: V3 = [2.3, 0, 0.9];
 const cartable = (L: ListeO, p: V3, ry: number, c: string): void => { const M = tr(null, p, [0, ry, 0]), B = (q: V3, s: V3, k: string, f: Parameters<typeof bx>[4] = "cuir") => bx(L, q, s, k, f, undefined, M, undefined, false); B([0, 0.36, 0], [0.9, 0.7, 0.32], c); B([0, 0.52, 0.17], [0.92, 0.42, 0.04], nuance(c, 1.16)); for (const x of [-0.24, 0.24]) { B([x, 0.42, 0.2], [0.1, 0.5, 0.03], nuance(c, 0.7)); B([x, 0.3, 0.215], [0.14, 0.12, 0.03], "#E8D8A0", "metal"); } B([0, 0.76, 0], [0.34, 0.08, 0.08], nuance(c, 0.7)); };
 /** Attitude du geste raté, chute comprise : `f` = façon de rater, `u` 0..1. */
@@ -130,7 +137,7 @@ function rate(T: number, i: number, u: number, id: string, st: Style, e: number,
   if (f === 1) { const r = 0.4 * Math.sin(T * 17) * (1 - u * 0.5), q = surBallon(p, ry0, e, { ...debout(T), y: -0.12, torse: 0.1, roulis: r * 0.6, bg: [-1.2 + r, 1.2, -0.3], bd: [-1.2 - r, 1.2, -0.3], tete: [0, 0.35, 0] }, "d", loc2(-0.2 - 0.3 * u, 0.45 + 0.14 * u), RB, 1 - 0.5 * u); return { a: acteur(id, p, ry0, e, q, st, DUR, { etat: { enLair: true } }), b: loc2(-0.2 - 0.9 * u, 0.45 + 0.9 * u) }; }
   if (f === 2) { const q = plante(p, ry0, e, { ...debout(T), torse: 0.12 + 0.12 * u, tete: [0.3 * Math.sin(T * 9), 0.2, 0], ...TETE_MAINS }); return { a: acteur(id, p, ry0, e, q, st, F("ferme", "triste", "force")), b: loc2(0.5 + 1.6 * u, 0.6 + 1.2 * u) }; }
   if (f === 4) { const r = { ...debout(T), y: -0.1, torse: 0.1, bg: [-0.6, 1.0, -0.5] as [number, number, number], bd: [-0.6, 1.0, -0.5] as [number, number, number], tete: [0, 0.3, 0] as [number, number, number] }, ry = ry0 + 2.6 * t; return { a: acteur(id, p, ry, e, plante(p, ry, e, r), st, F("joie", "haut", "sourire", [0, 0], ["joues"])), b: loc2(0.3 * Math.sin(6 * u), 0.4 + 0.2 * u) }; }
-  const a = lisse(borne(u * 1.5)), pose: Pose = { ...debout(T), y: 0, torse: 0, tete: [0, -0.45 * a, 0], bg: [-2.6, 0.5, -0.3], bd: [-2.6, 0.5, -0.3], jg: [0.1, 0.1, 0.4 + 0.5 * a], jd: [0.2, 0.12, 0.9 * a], pg: 0.9, pd: 0.9 };
+  const a = lisse(borne(u * 1.5)), pose: Pose = { ...debout(T), y: 0, torse: 0, tete: [0, -0.95 * a, 0], bg: [-2.6, 0.5, -0.3], bd: [-2.6, 0.5, -0.3], jg: [0.1, 0.1, 0.4 + 0.5 * a], jd: [0.2, 0.12, 0.9 * a], pg: 0.9, pd: 0.9 };
   return { a: acteur(id, [p[0], 0.26 * e * a + 0.7 * Math.sin(PI * a) * e * 0.5, p[2] - 0.5 * a], ry0, e, pose, st, DUR, { rx: (PI / 2) * a, posture: a > 0.6 ? "couche" : undefined, etat: { enLair: true } }), b: loc2(-0.4 - 1.4 * u, 1.0 + 1.4 * u) };
 }
 function geste(d: Donnees, T: number): Jeu {
@@ -160,12 +167,15 @@ function geste(d: Donnees, T: number): Jeu {
     return { A: [zz, d1, d2, ...public7], b, rot: [S / RB, 0, 0], e: EB };
   }
   const pieds: V3 = [FIN5[0] - 0.14, RB, FIN5[2] + 0.44];
-  if (s === "GES-06") { const c = T > k.clin, non = 0.16 * Math.sin((T - deb(d, s)) * 11) * (1 - k01(T, k.clin, k.clin + 0.15)); return { A: [tient(T, "zz", ZZ.enfant, c ? F("joie", "haut", "sourire", [0, 0], ["joues"]) : F("plisse", "haut", "sourire", [0, 0], ["joues"]), FIN5, 0, { ech: ZE, tete: [non, 0.02, 0.07], ouv: 0 }), cop(T, 5, [0.6, 0, -2.6], 0.5, { face: BABA }), cop(T, 8, [4.1, 0, -2.2], -0.6, { face: BABA })], b: pieds, rot: [0, 0, 0], e: EB }; }
+  if (s === "GES-06") { const c = T > k.clin, non = 0.16 * Math.sin((T - deb(d, s)) * 11) * (1 - k01(T, k.clin, k.clin + 0.15)); return { A: [tient(T, "zz", ZZ.enfant, c ? F("normal", "haut", "rire", [0, 0.1], ["joues"]) : F("normal", "colere", "ferme", [0, 0], ["joues"]), FIN5, 0, { ech: ZE, tete: [non, 0.02, 0.07], ouv: 0 }), cop(T, 5, [0.6, 0, -2.6], 0.5, { face: BABA }), cop(T, 8, [4.1, 0, -2.2], -0.6, { face: BABA })], b: pieds, rot: [0, 0, 0], e: EB }; }
   if (s === "GES-07") { // la folie
     const q = T - k.folie, R7: Array<[number, number, number]> = [[-1.75, 0.35, 1], [-1.35, -1.55, 2], [0.15, -2.15, 3], [1.65, -1.5, 5], [1.95, 0.4, 6], [-3.1, -1.1, 7], [3.3, -1.2, 8], [-0.9, -3.5, 9], [1.6, -3.4, 10]];
     return { A: [tient(T, "zz", ZZ.enfant, F("joie", "haut", "rire", [0, 0], ["joues"]), FIN5, 0, { ech: ZE, bg: [-2.5 * k01(q, 0.25, 0.5) - 0.2, 0.42, -0.25], bd: [-2.5 * k01(q, 0.35, 0.6) - 0.2, 0.42, -0.25], tete: [0.12 * Math.sin(T * 6), -0.12, 0], ouv: 1 }), ...R7.map(([x, z, n]) => { const p: V3 = [FIN5[0] + x, 0, FIN5[2] + z]; return q < 0.16 + 0.05 * (n % 3) ? cop(T, n, p, vers(p, FIN5), { face: BABA, regard: [FIN5[0], 1.6, FIN5[2]] }) : joie(T, `cop${n}`, styleC(n), p, vers(p, FIN5) + (n % 2 ? 0.25 : -0.25), CE[n], n, { h: 0.42 + 0.2 * alea(n), regard: [FIN5[0], 1.8, FIN5[2] + 1], bras: (n % 3 === 0 ? 1 : 2) as 1 | 2 }); })], b: pieds, rot: [0, 0, 0], e: EB };
   }
-  if (s === "GES-03") return { A: [cop(T, 1, [2.0, 0, 2.55], 0.35, { y: -0.42, torse: 0.3, regard: [3.3, 0, 4.4], face: BABA, bg: [-0.9, 0.05, -0.9], bd: [-0.9, 0.05, -0.9] }), cop(T, 7, [4.2, 0, 2.4], -0.25, { y: -0.42, torse: 0.3, regard: [3.3, 0, 4.4], face: DOUX, bg: [-0.9, 0.05, -0.9], bd: [-0.9, 0.05, -0.9] })] };
+  if (s === "GES-03") { // il dessine le geste à la craie devant deux copains
+    const q = craieEn(d, T), S = SCHEMA.p, acc = { y: -0.42, torse: 0.26, bg: [-0.9, 0.05, -0.9] as [number, number, number], bd: [-0.9, 0.05, -0.9] as [number, number, number], regard: [q[0], 0.25, q[2]] as V3 };
+    return { A: [tient(T, "zz", ZZ.enfant, F(cligne(T, 1) ? "ferme" : "normal", "haut", "sourire", [0, 0.6], ["joues"]), [S[0] + 0.32, 0, S[2] - 0.86], 0.02, { ech: ZE, y: -0.42, torse: 0.7, tete: [borne((q[0] - S[0] - 0.3) * 0.5, -0.3, 0.3), -0.3, 0], md: [q[0], 0.3, q[2] - 0.03], bg: [-0.5, 0.35, -0.6] }), cop(T, 1, [S[0] - 1.55, 0, S[2] - 0.95], 0.85, { ...acc, face: BABA }), cop(T, 7, [S[0] + 2.0, 0, S[2] - 0.8], -0.95, { ...acc, face: DOUX })] };
+  }
   return ombres(d, T);
 }
 /** Le petit jongle ; sur le mur, son ombre est celle d'un grand joueur. */
@@ -178,11 +188,12 @@ function jongleur(T: number, id: string, p: V3, ry: number, e: number, st: Style
 function ombres(d: Donnees, T: number): Jeu {
   const z = jongleur(T, "zz", PETIT8, 0.12, ZE, ZZ.enfant, RB, F(cligne(T, 3) ? "ferme" : "joie", "haut", "sourire", [0, 0.2], ["joues"]));
   return { A: [z.a], b: z.b, rot: [T * 6, 0.4, 0], e: EB, plus: (L) => {
-    const E = 2.7, per = 0.66, w = (T / per) * 2 * PI, c = "#7A4632", p: V3 = [-2.9, -0.05, 0], ry = 1.22, t = 0.5 + 0.5 * Math.cos(w);
-    const base: Pose = { y: -0.06, torse: 0.1 - 0.08 * t, tete: [0, 0.18 - 0.16 * (1 - t), 0], bg: [0.75 + 0.15 * t, 0.35, -0.5], bd: [-0.95 - 0.2 * t, 0.3, -0.55], jg: [0], jd: [0] }, sq0 = squelette(p, ry, base, E), pose: Pose = { ...base, jg: jambeVers(sq0, "g", [p[0] - 0.3, 0.05, 0.4]), pg: 0, jd: [-0.72 - 0.42 * t, 0.02, 0.42 - 0.2 * t], pd: -0.35 };
+    const E = 2.7, per = 0.66, w = (T / per) * 2 * PI, c = "#7A4632", p: V3 = [-2.9, -0.05, 0], ry = 0, t = 0.5 + 0.5 * Math.cos(w);
+    const base: Pose = { y: -0.04, torse: 0, roulis: -0.3 - 0.06 * t, tete: [0, 0, -0.12], bg: [0, 1.75 + 0.12 * t, -0.35], bd: [0, 1.05 - 0.12 * t, -0.3], jg: [0], jd: [0] }, sq0 = squelette(p, ry, base, E), pose: Pose = { ...base, jg: jambeVers(sq0, "g", [p[0] + 0.35, 0.05, 0]), pg: 0, jd: [0, 1.12 + 0.2 * t, 0.12], pd: 0.4 };
     const o = acteur("ombre", p, ry, E, pose, { ...ZZ.bleus, coupe: "court" }, F("normal", "plat", "ferme")), G = liste(); o.sq.tete = tr(o.sq.torse, [0, 1.0, 0], [base.tete![1], 0, 0], 0.76); personnage(G, o, T);
     const P = tr(null, [-0.45, 0, MUR.z + 0.05], undefined, [0.86, 1.1, 0.006]); for (const f of ["b", "c", "s"] as const) for (const x of G[f]) L[f].push({ m: P.clone().multiply(x.m), c, k: "lum", lum: 0.62, nom: false });
-    const pied = pt((o.sq as ReturnType<typeof squelette>).piedD, [0, 0, 0.35]), k = ((T / per) % 1 + 1) % 1; L.s.push({ m: P.clone().multiply(tr(null, [pied[0] + 0.1, pied[1] + 0.9 + 9.6 * k * (1 - k), 0], undefined, [1.6, 1.45, 1.6])), c, k: "lum", lum: 0.62 });
+    for (const m of [o.sq.brasG, o.sq.brasD, o.sq.coudeG, o.sq.coudeD]) { const q = pt(m, [0, 0, 0]); L.s.push({ m: P.clone().multiply(tr(null, q, undefined, [1.25, 1.1, 1.2])), c, k: "lum", lum: 0.62 }); }
+    const pied = pt((o.sq as ReturnType<typeof squelette>).piedD, [0, 0, 0.35]), k = ((T / per) % 1 + 1) % 1; L.s.push({ m: P.clone().multiply(tr(null, [pied[0] - 0.75, pied[1] + 0.75 + 7 * k * (1 - k), 0], undefined, [1.6, 1.45, 1.6])), c, k: "lum", lum: 0.62 });
   } };
 }
 export function boule(L: ListeO, p: V3, rot: V3, e = EB): void { const M = tr(null, p, rot, e); sp(L, [0, 0, 0], [0.6, 0.6, 0.6], "#EDE6D4", "lisse", undefined, M); for (const q of PENT) sp(L, [q[0] * 0.1, q[1] * 0.1, q[2] * 0.1], [0.42, 0.42, 0.42], "#3A3A42", "lisse", undefined, M); }
@@ -215,11 +226,11 @@ function trophee(d: Donnees, T: number): Jeu {
   // le podium de cagettes ; puis il la serre contre lui
   const X = PODIUM[0], Z = PODIUM[2], P: V3 = [X, 0.92, Z], gros = s === "COU-04", bas = gros ? k01(T, k.retiens - 0.42, k.retiens + 0.3) : 0, haut = k01(T, k.leveC - 0.25, k.leveC + 0.12), saute = 0.05 * Math.abs(Math.sin(T * 9)) * haut * (1 - bas);
   const base: Pose = { ...debout(T), y: -0.03, torse: -0.04 * haut * (1 - bas), roulis: -0.05 * bas, tete: [0.4 * bas, mel(-0.22 * haut, 0.12, bas), -0.1 * bas] }, pose = plante(P, 0, ZE, respire(base, T, 0, 0.2)), lc = leveCoupe(P, 0, ZE, pose, haut, EC), e = lc.M.elements;
-  const C: V3 = m3([e[12], e[13] + saute, e[14]], [X + 0.44, 1.78 + 0.02 * Math.sin(T * 1.7), Z + 0.46], bas), M = tr(null, C, [0, 1.25 * bas, -0.1 * bas]), serre = saisir(P, 0, ZE, pose, { g: [C[0] + 0.2, C[1] + 0.2, C[2] + 0.05], d: [C[0] - 0.12, C[1] + 0.12, C[2] + 0.2] }), T2 = mixP(lc.pose, serre, bas);
+  const C: V3 = m3([e[12], e[13] + saute, e[14]], [X + 0.42, 1.5 + 0.02 * Math.sin(T * 1.7), Z + 0.5], bas), M = tr(null, C, [0, 1.25 * bas, -0.1 * bas]), serre = saisir(P, 0, ZE, pose, { g: [C[0] + 0.2, C[1] + 0.2, C[2] + 0.05], d: [C[0] - 0.12, C[1] + 0.12, C[2] + 0.2] }), T2 = mixP(lc.pose, serre, bas);
   const A: ActeurM[] = [acteur("zz", P, 0, ZE, { ...pose, bg: T2.bg, bd: T2.bd }, ZZ.enfant, gros && bas > 0.5 ? F(T > k.compter + 0.3 ? "joie" : cligne(T, 1) ? "ferme" : "normal", "doux", "sourire", [0.35, 0.2], ["joues"]) : RAVI, { ouv: gros ? 0 : 1, etat: { touche: ["cop2", "cop5"] } })];
   if (gros) A.push(joie(T, "cop2", styleC(2), [X - 1.7, 0, Z - 1.5], 0.4, CE[2], 2, { h: 0.2, bras: 2, regard: [X, 2, Z] }), joie(T, "cop5", styleC(5), [X + 1.9, 0, Z - 1.6], -0.4, CE[5], 5, { h: 0.2, bras: 2, regard: [X, 2, Z] }));
   else A.push(joie(T, "cop2", styleC(2), [X - 1.2, 0.46, Z], 0.2, CE[2], 2, { h: 0.12, bras: -1, regard: [X, 3, Z + 0.8] }), joie(T, "cop5", styleC(5), [X + 1.2, 0.46, Z], -0.2, CE[5], 5, { h: 0.1, bras: 1, regard: [X, 3, Z + 0.8] }));
-  for (const [x, z, n] of [[-2.9, 0.7, 1], [2.9, 0.6, 3], [-2.2, -1.9, 6], [2.2, -1.9, 7], [-4.2, -0.6, 8], [4.2, -0.8, 9], [0.1, -2.2, 10]] as const) if (!gros || z < 0) A.push(joie(T, `cop${n}`, styleC(n), [X + x, 0, Z + z], vers([x, 0, z], [0, 0, 2.2]), CE[n], n, { h: 0.4, regard: [X, 3, Z + 1], bras: 2 }));
+  for (const [x, z, n] of [[-2.9, 0.7, 1], [2.9, 0.6, 3], [-2.2, -1.9, 6], [2.2, -1.9, 7], [-4.2, -0.6, 8], [4.2, -0.8, 9], [0.1, -2.2, 10]] as const) if (!gros || (z < 0 && n !== 6 && n !== 7)) A.push(joie(T, `cop${n}`, styleC(n), [X + x, 0, Z + z], vers([x, 0, z], [0, 0, 2.2]), CE[n], n, { h: 0.4, regard: [X, 3, Z + 1], bras: 2 }));
   return { A, plus: (L) => coupe(L, M, "carton", EC) };
 }
 
@@ -241,7 +252,7 @@ export function carnet(L: ListeO, T: number, chute = -1, page?: (L: ListeO, M: R
   cy(L, [0, 0.08, 0], [0.07, 0.42, 0.07], "#F2B02A", "bois", undefined, C, undefined, false); cy(L, [0, 0.31, 0], [0.075, 0.07, 0.075], "#D86A6A", "mat", undefined, C, undefined, false); cy(L, [0, -0.17, 0], [0.045, 0.09, 0.045], "#F0D8B0", "bois", undefined, C, undefined, false);
 }
 // la course aux six dribbles
-export const V6 = 6.3, X6 = [-0.72, 0.78, -0.74, 0.66, -0.78, 0.66], XP = [1.05, -1.05, 1.08, -1.05, 1.05, -1.08], Z60 = -13;
+export const V6 = 6.3, X6 = [-0.72, 0.8, -1.02, 1.2, -1.02, 0.76], XP = [1.12, -1.08, 1.15, -1.15, 1.12, -1.1], Z60 = -13;
 const memoSix = new WeakMap<Donnees, { z: number[]; P: ReturnType<typeof piste>; B: ReturnType<typeof piste>; t: readonly number[]; zf: number; tf: number }>();
 export function six(d: Donnees) {
   let m = memoSix.get(d);
@@ -258,17 +269,17 @@ function defenseurs(d: Donnees, T: number): ActeurM[] {
   const m = six(d), S = F("ferme", "inquiet", "o"), ASS = F("grand", "haut", "o"), GR = F("normal", "colere", "ferme"), pj: V3 = [0, 1.8, zJ(d, T)];
   return m.t.map((t, i) => {
     const x = X6[i], z = m.z[i], ry0 = PI, e = GE[i], as = parTerre(T, i), pr = (p: V3, ry = ry0) => plante(p, ry, e, { ...pret(T, i), tete: regarde(p, ry, e, pj) });
-    if (i === 0) { const u = borne((T - (t - 0.42)) / 1.0), f = 1 - (1 - u) ** 2, p: V3 = [x - 0.05, 0, z + 2.5 - 4.2 * f], k = k01(T, t - 0.5, t - 0.3), a = k01(T, t + 0.6, t + 1.0); return grand(i, BLANC, p, ry0, mixP(mixP(pr(p), TACLE, k), as, a), k > 0.3 && a < 0.5 ? S : ASS, { etat: { glisse: true, enLair: true } }); }
+    if (i === 0) { const u = borne((T - (t - 0.42)) / 1.0), f = 1 - (1 - u) ** 2, p: V3 = [x - 0.34, 0, z + 2.5 - 4.2 * f], k = k01(T, t - 0.5, t - 0.3), a = k01(T, t + 0.6, t + 1.0); return grand(i, BLANC, p, ry0, mixP(mixP(pr(p), TACLE, k), as, a), k > 0.3 && a < 0.5 ? S : ASS, { etat: { glisse: true, enLair: true } }); }
     if (i === 1) { const k = k01(T, t - 0.4, t + 0.1), ry = ry0 + 3.6 * k, f = k01(T, t - 0.2, t + 0.08), p: V3 = [x + 0.4 * k, 0, z - 0.15 * k]; return grand(i, VERT, p, ry, mixP(mixP(pr(p, ry0), { ...debout(T), y: -0.1, torse: 0.1, roulis: 0.3, bg: [-1.4, 1.2, -0.2], bd: [-0.4, 1.3, -0.2], jg: [-0.3, 0.1, 0.4], jd: [0.2, 0.3, 0.5], pg: 0, pd: 0.4 }, k01(T, t - 0.4, t - 0.22)), as, f), f > 0.1 ? ASS : GR, { ouv: f > 0.1 ? 1 : 0, etat: { glisse: true, enLair: true } }); }
-    if (i === 2) { const k = borne((T - (t - 0.2)) / 0.85), ry = ry0 - 5.6 * (1 - (1 - k) ** 1.6), f = k01(T, t + 0.42, t + 0.7), p: V3 = [x - 0.4 * lisse(k), 0, z]; return grand(i, BLANC, p, ry, mixP(k > 0 ? { ...debout(T), y: -0.08, torse: 0.05, bg: [-0.5, 1.4, -0.2], bd: [-0.5, 1.4, -0.2], jg: [0, 0.05, 0.1], jd: [-0.4, 0.2, 0.9], pg: 0, pd: 0.5 } : pr(p), as, f), f > 0.1 || k > 0.2 ? ASS : GR, { ouv: f > 0.1 ? 1 : 0, etat: { glisse: true, enLair: true } }); }
+    if (i === 2) { const k = borne((T - (t - 0.2)) / 0.85), ry = ry0 - 5.6 * (1 - (1 - k) ** 1.6), f = k01(T, t + 0.42, t + 0.7), p: V3 = [x - 0.4 * lisse(k), 0, z - 0.75 * lisse(k)]; return grand(i, BLANC, p, ry, mixP(k > 0 ? { ...debout(T), y: -0.08, torse: 0.05, bg: [-0.5, 1.05, -0.4], bd: [-0.5, 1.05, -0.4], jg: [0, 0.05, 0.1], jd: [-0.4, 0.2, 0.9], pg: 0, pd: 0.5 } : pr(p), as, f), f > 0.1 || k > 0.2 ? ASS : GR, { ouv: f > 0.1 ? 1 : 0, etat: { glisse: true, enLair: true } }); }
     if (i === 3) { const k = k01(T, t - 0.3, t - 0.1), b = k01(T, t - 0.1, t + 0.12), f = k01(T, t + 0.22, t + 0.5), p: V3 = [x, 0, z]; const ec: Pose = { ...debout(T), y: -0.36, torse: 0.35 + 0.75 * b, tete: [0, 0.5 * b, 0], jg: [-0.45, 0.5, 0.75], jd: [-0.45, 0.5, 0.75], pg: 0, pd: 0, bg: [-0.7 - 0.5 * b, 0.5, -0.4], bd: [-0.7 - 0.5 * b, 0.5, -0.4] }; return grand(i, VERT, p, ry0 + 0.5 * f, mixP(mixP(pr(p), ec, k), as, f), b > 0.1 ? ASS : GR, { ouv: b > 0.1 ? 1 : 0, etat: { enLair: true, glisse: true } }); }
     if (i === 4) { const u = borne((T - (t - 0.2)) / 0.6), f = lisse(borne(u * 1.4)), p: V3 = [x - 0.9 * f, 0.3 * e * f + 0.5 * Math.sin(PI * borne(u * 1.2)) * 0.7, z + 0.1], ry = ry0 + 1.1 * f, pl: Pose = { ...debout(T), y: 0, tete: [0, -0.5, 0], bg: [-2.8, 0.3, -0.1], bd: [-2.7, 0.35, -0.1], jg: [0.15, 0.1, 0.5], jd: [0.25, 0.12, 0.9], pg: 1, pd: 1 }; return grand(i, BLANC, p, ry, mixP(pr([x, 0, z], ry0), pl, f), f > 0.1 ? S : GR, { rx: (PI / 2) * f, posture: f > 0.6 ? "couche" : undefined, etat: { enLair: true, glisse: true } }); }
     const c = k01(T, t - 0.35, t), f = k01(T, t + 0.1, t + 0.5), p: V3 = [x + 0.1 * f, 0, z + 0.5 * f], b = balle6(d, T); return grand(i, VERT, p, ry0, mixP(mixP(pr(p), plante(p, ry0, e, { ...debout(T), y: -0.12, torse: -0.34, tete: [0, -0.5, 0], bg: [-1.4, 0.9, -0.3], bd: [-1.4, 0.9, -0.3] }), c), { ...as, tete: [0, T < m.t[5] + 0.9 ? -0.3 : 0.1, 0] }, f), c > 0.2 ? ASS : GR, { ouv: c > 0.2 ? 1 : 0, etat: { enLair: true, glisse: true, touche: b ? [] : [] } });
   });
 }
 function coureur6(d: Donnees, T: number): ActeurM {
-  const m = six(d), z = zJ(d, T), s = sZ(m.P, z), t3 = m.t[2], tour = k01(T, t3 - 0.34, t3 + 0.36), c0 = cap(m.P, s, 0.7), vir = cap(m.P, s + 0.8, 0.5) - cap(m.P, s - 0.8, 0.5), ry = c0 + 2 * PI * tour, r = tour > 0 && tour < 1, haut = T > m.t[5] - 0.42 && T < m.t[5] + 0.58;
-  const c = court(m.P, s, V6, ZA, { ry, plie: 0.05, haut: { roulis: borne(vir * 0.28, -0.3, 0.3), ...(r ? { bg: [-0.3, 1.15, -0.4], bd: [-0.3, 1.15, -0.4] } : {}), tete: haut ? [0, -0.42, 0] : [borne(-vir * 0.3, -0.4, 0.4), 0.14, 0] } });
+  const m = six(d), z = zJ(d, T), s = sZ(m.P, z), t3 = m.t[2], tour = k01(T, t3 - 0.34, t3 + 0.36), c0 = cap(m.P, s, 0.7), vir = cap(m.P, s + 0.8, 0.5) - cap(m.P, s - 0.8, 0.5), ry = c0 + 2 * PI * tour, r = tour > 0 && tour < 0.5, haut = T > m.t[5] - 0.42 && T < m.t[5] + 0.58;
+  const c = court(m.P, s, V6, ZA, { ry, plie: 0.05, haut: { roulis: borne(vir * 0.28, -0.3, 0.3), ...(r ? { bg: [-0.3, 0.85, -0.5], bd: [-0.3, 0.85, -0.5] } : {}), tete: haut ? [0, -0.42, 0] : [borne(-vir * 0.3, -0.4, 0.4), 0.14, 0] } });
   return acteur("zz", c.p, ry, ZA, c.pose, ZZ.ado, F("grand", "plat", T > m.t[5] ? "sourire" : "ferme", [0, 0.25]));
 }
 function stage(d: Donnees, T: number): Jeu {

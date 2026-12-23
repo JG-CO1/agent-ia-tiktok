@@ -49,7 +49,7 @@ function bord(L: ListeO): void {
   bx(L, [-14, -0.75, -10], [80, 0.5, 11.6], "#F2DAA6", "mat", undefined, null, undefined, "sable"); mer(L, -14, -70, 260, 112, -0.68);
   PALMIERS.forEach(([x, z, h, g]) => { tronc(L, [x, 0, z], h, g); bx(L, [x, 0.03, z], [1.3, 0.1, 1.3], "#B8A07A", "pierre", undefined, null, undefined, false); });
   [[-24, -9, "#E8553A"], [-19, -7.6, "#2E8AC8"], [-14.5, -9.6, "#F2B83A"], [-10, -7.8, "#E8553A"], [-5.4, -9.4, "#3AA88A"]].forEach(([x, z, c], i) => { parasol(L, [x as number, -0.5, z as number], c as string, 0.05 + 0.04 * i); B(L, [(x as number) + 0.8, -0.42, (z as number) + 0.4], [0.9, 0.08, 1.9], i % 2 ? "#F6F2E6" : (c as string), "tissu", null, [0, 0.3 * i, 0]); });
-  for (let i = 0; i < 3; i++) lampadaire(L, [-22 + i * 11, 0, 3.4], -1.57, 0, 5.4);
+  for (let i = 0; i < 3; i++) lampadaire(L, [-26 + i * 10, 0, 6.2], -1.57, 0, 5.4);
   for (let i = 0; i < 6; i++) maison(L, repere([-10 - i * 7.2, 0, 12 - i * 0.5], Math.PI), { l: 6.8, h: 7 + 2.4 * alea(i * 3), p: 6, c: ["#F4E4C4", "#F0C8A0", "#FBF4E6", "#E8B48A", "#F6E8D0", "#EED6B4"][i], toit: "#C8744A", volets: ["#4A8AA8", "#5E9A6E", "#3E7AA0"][i % 3], porte: "#7A4A2A", etages: 3 });
   colline(L, [-70, -3, -26], [70, 22, 40], "#7E9A78"); colline(L, [-92, -4, -52], [80, 34, 44], "#93AAA6"); colline(L, [-110, -6, 14], [80, 30, 50], "#8AA48A");
   for (let i = 0; i < 26; i++) B(L, [-46 - 14 * alea(i), 1 + 4 * alea(i * 3), -10 - 22 * alea(i * 5)], [1.6, 1.4, 1.4], ["#FBF4E6", "#F0C8A0", "#F4E4C4"][i % 3], "platre");
@@ -135,7 +135,7 @@ function terrain(L: ListeO): void {
 /** Le banc de touche : du milieu, il s'allonge vers −z de `a` u et vers +z de `b` u (un tronçon de 3,6 u à la fois, qui claque en place). */
 export function touche(L: ListeO, a = 0, b = 0): void {
   banc(L, repere(BANC, Math.PI / 2), 3.6, "#A8703E", HB);
-  for (const [s, l] of [[-1, a], [1, b]] as Array<[number, number]>) for (let i = 1; (i - 0.8) * 3.6 < l; i++) { const k = Math.min(1, (l / 3.6 - i + 0.8) / 0.8), r = 1 - (1 - k) ** 3; banc(L, repere([BANC[0], 0.5 * (1 - r), BANC[2] + s * (i - 0.5 * (1 - r)) * 3.62], Math.PI / 2, 1), 3.6, i % 2 ? "#9E6838" : "#A8703E", HB); }
+  for (const [s, l] of [[-1, a], [1, b]] as Array<[number, number]>) for (let i = 1; (i - 0.8) * 3.6 < l; i++) { const k = Math.min(1, (l / 3.6 - i + 0.8) / 0.8), r = 1 - (1 - k) ** 3; banc(L, repere([BANC[0], -1.5 * (1 - r) + 0.5 * r * (1 - r), BANC[2] + s * i * 3.62], Math.PI / 2, 1), 3.6, i % 2 ? "#9E6838" : "#A8703E", HB); }
 }
 
 // ------------------------------------------------------------------ Le vestiaire
@@ -170,7 +170,7 @@ function tunnel(L: ListeO): void {
   bx(L, [0, -0.15, -2], [5, 0.3, 30], "#6E7480", "beton", undefined, null, undefined, "sol");
   for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { bx(L, [s * 2.35, 1.9, -14 + i * 5.6], [0.3, 3.8, 5.56], "#A8AEB4", "beton", undefined, null, undefined, "mur"); B(L, [s * 2.19, 0.75, -14 + i * 5.6], [0.04, 1.5, 5.56], "#B82A30", "lisse"); B(L, [s * 2.18, 1.56, -14 + i * 5.6], [0.05, 0.1, 5.56], "#F6F4EE", "lisse"); }
   for (let i = 0; i < 5; i++) { bx(L, [0, 3.9, -14 + i * 5.6], [5, 0.2, 5.56], "#8A9098", "beton", undefined, null, undefined, "plafond"); B(L, [0, 3.76, -14 + i * 5.6], [0.3, 0.09, 2.2], "#FFF4DC", "lum", null, undefined, 1.8); B(L, [0, 3.7, -11.4 + i * 5.6], [4.6, 0.34, 0.34], "#7A8088", "beton"); }
-  bx(L, [0, 1.95, -10.6], [4.8, 3.9, 0.3], "#C4C8CC", "platre", undefined, null, undefined, "mur"); pq(L, [-0.72, 2.45, -10.42], [2.7, 1.02], texAnnee("1989", "#B82A30"), { alpha: true, rug: 0.9 });
+  bx(L, [0, 1.95, -10.6], [4.8, 3.9, 0.3], "#C4C8CC", "platre", undefined, null, undefined, "mur"); pq(L, [-0.92, 2.5, -10.42], [2.4, 0.9], texAnnee("1989", "#B82A30"), { alpha: true, rug: 0.9 });
   for (const s of [-1, 1]) tube(L, [s * 1.9, 3.5, -10], [s * 1.9, 3.5, -4.2], 0.1, "#C8623A", "metal");
 }
 function stade(L: ListeO): void { pelouse(L, {}); for (const [x, z] of [[-32, -36], [32, -36], [-32, 46], [32, 46]]) mat(L, [x, 0, z], 22, 1); but(L, 0, -TERRAIN.p, -1); }

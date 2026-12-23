@@ -94,7 +94,7 @@ export const va = (id: string, a: Allure, ech: number, style: Style, face: Face,
 /** Défenseur prêt : jambes fléchies, bras écartés. */
 export const PRET = (T: number, g = 0): Opt => ({ y: -0.14 + 0.03 * Math.sin(T * 9 + g), torse: 0.26, bg: [-0.35, 0.65, -0.7], bd: [-0.35, 0.65, -0.7] });
 /** Tacle glissé : une jambe tendue, l'autre pliée, buste en arrière. */
-export const TACLE: Pose = { y: -0.7, torse: -0.5, tete: [0, 0.35, 0], jg: [-1.62, 0.02, 0.05], jd: [-0.95, 0.25, 1.75], pg: -0.9, pd: 0.4, bg: [0.7, 0.7, -0.2], bd: [-0.3, 1.1, -0.4] };
+export const TACLE: Pose = { y: -0.66, torse: -0.5, tete: [0, 0.35, 0], jg: [-1.6, 0.02, 0.05], jd: [-1.42, 0.34, 0.5], pg: -0.9, pd: -0.5, bg: [0.7, 0.7, -0.2], bd: [-0.3, 1.1, -0.4] };
 
 // ------------------------------------------------------------------ Un bras seul (gros plans) : y du repère rendu = vers le coude
 export function brasSeul(L: ListeO, coude: V3, main: V3, m: { haut: string; peau: string; k?: Fam; nu?: boolean }, pouce: V3 = [0, 0, 1], e = 1): M4 {

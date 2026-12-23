@@ -10,9 +10,9 @@ import { H, K, PRISES, deb, ouDe, prise } from "./coupe";
 import { cageot, cite, goeland, lune, murOmbres, vieCite } from "./decor-cite";
 import { LAINE, VITRE, chambre, hall, piece, quai } from "./decor-int";
 import { sillon, stage } from "./decor-stage";
-import { ATELIER, PODIUM, REPOS_LUNE, glisseQuai, TABLEAU, balle6, boule, chute, coupsPieds, jeu, six, zJ } from "./jeu";
-import { PI, alea, borne, brasSeul, cy, k01, linge, mel, nuance, tr, tube, type V3 } from "./outils";
-import { pointeSchema, texCarnet, texMontagne, texSchema, texTableau } from "./toile";
+import { ATELIER, FRATRIE, PODIUM, REPOS_LUNE, SCHEMA, TABOURET, craieEn, glisseQuai, traceEn, TABLEAU, balle6, boule, chute, coupsPieds, jeu, six, zJ } from "./jeu";
+import { PI, alea, borne, cy, k01, linge, mel, nuance, tr, tube, type V3 } from "./outils";
+import { texCarnet, texMontagne, texSchema, texTableau } from "./toile";
 
 const fixe = memoLieu((ou) => {
   const L = liste();
@@ -22,6 +22,7 @@ const fixe = memoLieu((ou) => {
 /** Objets solides propres à un plan : établi, tableau, podium de cagettes. */
 function mobile(d: Donnees, T: number): ListeO {
   const L = liste(), s = H.seg(d, T);
+  if (s === "BEB-04") FRATRIE.forEach((f, i) => { const h = TABOURET[i]; if (h) bx(L, [f.x, h / 2, f.z], [0.9, h, 0.8], "#8A5A34", "bois", [0, f.ry, 0], null, undefined, "marchepied"); });
   if (s === "COU-01") bx(L, [0, 0.23, ATELIER[2]], [0.9, 0.44, 0.62], "#8A6A3E", "bois", undefined, null, undefined, "établi");
   if (s === "COU-02") { const [x, y, z] = TABLEAU; bx(L, [x, y, z - 0.06], [3.7, 2.4, 0.14], "#8A5A34", "bois", undefined, null, undefined, "tableau"); for (const k of [-1, 1]) { bx(L, [x + k * 1.6, y * 0.5 - 0.1, z - 0.08], [0.16, y + 0.1, 0.16], "#7A4E2C", "bois", undefined, null, undefined, "pied de tableau"); bx(L, [x + k * 1.6, 0.08, z + 0.02], [0.18, 0.16, 1.0], "#7A4E2C", "bois", undefined, null, undefined, "pied de tableau"); } bx(L, [x, y - 1.18, z + 0.08], [3.4, 0.07, 0.2], "#A8743E", "bois", undefined, null, undefined, false); }
   if (s === "COU-03" || s === "COU-04") { const [x, , z] = PODIUM; cageot(L, tr(null, [x, 0, z]), "#D8B47A", "podium"); cageot(L, tr(null, [x, 0.46, z]), "#CFA766", "podium"); cageot(L, tr(null, [x - 1.2, 0, z], [0, 0.03, 0]), "#C89E5E", "podium"); cageot(L, tr(null, [x + 1.2, 0, z], [0, -0.03, 0]), "#D8B47A", "podium"); }
@@ -62,7 +63,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
   if (s === "COU-03" || s === "COU-04") { // papiers découpés lancés en l'air
     const C = ["#F2C83A", "#F4F0E6", "#D84A3A", "#4E8EC0", "#6AA858"], t0 = s === "COU-03" ? k.leveC : k.leveC; for (const x of [-3, 3]) eclats(L, T, t0 + (x > 0 ? 0.08 : 0), [PODIUM[0] + x, 2.4, PODIUM[2]], { n: 70, v: 4.2, dir: [-x * 0.2, 1.5, 0.3], c: C, k: "papier", e: 0.17, g: x * 50 + 200, temps: 0.62 });
     if (s === "COU-04") for (let i = 0; i < 26; i++) { const f = (alea(i * 3) + T * 0.13) % 1; bx(L, [PODIUM[0] - 2.4 + 4.8 * alea(i * 5) + 0.3 * Math.sin(T + i), 4.6 - 3.4 * f, PODIUM[2] - 1.8 + 2.4 * alea(i * 7)], [0.13, 0.02, 0.09], C[i % 5], "papier", [T * 2 + i, i, T * 1.4], null, undefined, false); }
-    if (s === "COU-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 2.42, PODIUM[2] + 0.66], cam.pos, T - k.compter);
+    if (s === "COU-04" && T > k.compter - 0.1) etincelle(L, [PODIUM[0] + 0.5, 1.95, PODIUM[2] + 0.9], cam.pos, T - k.compter);
   }
   if (ou === "mur") poussiere(L, T, { c: [0, 2.6, 0], s: [12, 4, 5] }, 60, "#FFD8A0", 1.2);
   if (s === "STA-03" || s === "STA-04" || s === "DRI-04") pq(L, [0, -90, 0], [0.1, 0.1], texCarnet());
@@ -75,7 +76,7 @@ function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, 
     if (s === "DRI-03") traine(L, d, T);
   }
   if (ou === "piece") { poussiere(L, T, { c: [-1.4, 2.2, 0], s: [6, 3, 5] }, 60, "#FFE8B8", 1.2); rai(L, [-4.8, 3.6, -0.2], [0.2, 1.0, -0.4], 0.9, cam.pos, 0.25); if (T > k.coupeSac - 0.3 && T < k.coupeSac + 0.6) etincelle(L, [0.66, 1.6, -0.5], cam.pos, T - k.coupeSac); }
-  if (ou === "quai") { const g = glisseQuai(d, T); for (let i = 0; i < 5; i++) { const x = -0.62 + i * 1.5 + (i % 2) * 0.24 + g * 1.4; if (Math.abs(x) < VITRE.l / 2 - 0.42) bx(L, [x, VITRE.y, 0.005], [i % 2 ? 0.07 : 0.17, VITRE.h - 0.16, 0.012], "#FFFFFF", "verre", [0, 0, -0.32], null, undefined, false); } vapeur(L, [-4.4 + 3 * u * 0.3, 0.2, 1.4], T, cam.pos, { n: 6, h: 2.4, r: 1.6, force: 0.22 }); }
+  if (ou === "quai") { const g = glisseQuai(d, T); for (let i = 0; i < 5; i++) { const x = -0.62 + i * 1.5 + (i % 2) * 0.24 + g * 1.4; if (Math.abs(x) < VITRE.l / 2 - 0.42 && Math.abs(x - 0.12) > 0.66) bx(L, [x, VITRE.y, 0.005], [i % 2 ? 0.07 : 0.17, VITRE.h - 0.16, 0.012], "#FFFFFF", "verre", [0, 0, -0.32], null, undefined, false); } vapeur(L, [-4.4 + 3 * u * 0.3, 0.2, 1.4], T, cam.pos, { n: 6, h: 2.4, r: 1.6, force: 0.22 }); }
   return L;
 }
 /** Courte traînée claire derrière le ballon pendant les six dribbles. */
@@ -85,13 +86,11 @@ function etincelle(L: ListeO, p: V3, cam: V3, u: number): void {
   const k = Math.sin(PI * borne((u + 0.06) / 0.62)); if (k < 0.02) return; const M = tr(null, p, [0, Math.atan2(cam[0] - p[0], cam[2] - p[2]), 0.2 + u * 0.5]);
   for (const [w, h] of [[0.95, 0.09], [0.09, 0.95], [0.5, 0.5]] as const) L.p.push({ m: tr(M, [0, 0, 0.12], undefined, [w * k * 1.1, h * k * 1.1, 1]), tex: texHalo(), alpha: true, additif: true, opac: 0.95, brut: 1.8 });
 }
-/** Gros plan : la craie trace la boucle du geste sur le béton. */
-export const SCHEMA = { p: [3.3, 0, 4.7] as V3, l: 3.4, h: 2.55 };
+/** La craie trace la fuite du ballon sur le béton ; la boucle est déjà dessinée. */
 function craieAuSol(L: ListeO, d: Donnees, T: number): void {
-  const t0 = deb(d, "GES-03"), u = borne(0.12 + (T - t0) / 1.25), [px, py] = pointeSchema(u), S = SCHEMA, q: V3 = [S.p[0] + px * S.l, 0.03, S.p[2] - py * S.h];
+  const u = traceEn(d, T), q = craieEn(d, T), S = SCHEMA;
   pq(L, [S.p[0], 0.022, S.p[2]], [S.l, S.h], texSchema(Math.round(u * 20)), { r: [-PI / 2, 0, 0], alpha: true, rug: 0.95 });
-  const C = tr(null, q, [0.55, 0.3, -0.5]); cy(L, [0, 0.13, 0], [0.085, 0.3, 0.085], "#FFF6E0", "mat", undefined, C, undefined, false);
-  brasSeul(L, [q[0] + 0.7, 1.05, q[2] + 1.35], [q[0] + 0.08, 0.26, q[2] + 0.1], { haut: "#E8B83A", peau: "#E0B088", nu: true }, [-1, 0.2, 0], 0.95);
+  cy(L, [0, 0.13, 0], [0.085, 0.3, 0.085], "#FFF6E0", "mat", undefined, tr(null, q, [-0.3, 0, 0.1]), undefined, false);
   for (let i = 0; i < 12; i++) { const f = (alea(i * 3) + T * 2) % 1; bx(L, [q[0] + 0.3 * (alea(i) - 0.5), 0.03 + 0.12 * f, q[2] + 0.3 * (alea(i * 5) - 0.5)], [0.025, 0.02, 0.025], "#FFF6E0", "mat", undefined, null, undefined, false); }
 }
 

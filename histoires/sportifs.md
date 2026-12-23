@@ -11,16 +11,16 @@ Moteur : composition `Longue` (mise en scène `sportif` ; LeBron : ensemble `leb
 | 2 | LeBron James | **fait** | `videos/lot22/VIDEO_LONGUE_LEBRON/` |
 | 3 | Lionel Messi | **fait** | `videos/lot25/VIDEO_LONGUE_MESSI/` |
 | 4 | Cristiano Ronaldo | **fait** | `videos/lot31/VIDEO_LONGUE_RONALDO/` |
-| 5 | Muhammad Ali | décors et rendu en cours | `videos/lot35/VIDEO_LONGUE_ALI/` |
-| 6 | Marie Curie | voix et sources faites | `videos/lot36/VIDEO_LONGUE_CURIE/` |
-| 7 | Zinédine Zidane | voix et sources faites | `videos/lot37/VIDEO_LONGUE_ZIDANE/` |
+| 5 | Muhammad Ali | décors et sons finis, rendu en cours | `videos/lot35/VIDEO_LONGUE_ALI/` |
+| 6 | Marie Curie | voix, sources, décors et sons finis, rendu à venir | `videos/lot36/VIDEO_LONGUE_CURIE/` |
+| 7 | Zinédine Zidane | voix et sources faites, décors en cours | `videos/lot37/VIDEO_LONGUE_ZIDANE/` |
 | 8 | Albert Einstein | voix et sources faites | `videos/lot38/VIDEO_LONGUE_EINSTEIN/` |
 | 9 | Léonard de Vinci | voix et sources faites | `videos/lot39/VIDEO_LONGUE_LEONARD/` |
 | 10 | Mozart | voix, sources et régie faites | `videos/lot40/VIDEO_LONGUE_MOZART/` |
 | 11 | Usain Bolt | voix, sources et régie faites | `videos/lot41/VIDEO_LONGUE_BOLT/` |
-| 12 | Serena Williams | récit écrit, 37 faits vérifiés, voix après la recharge ElevenLabs de mi-janvier | `videos/lot42/VIDEO_LONGUE_SERENA/` |
+| 12 | Serena Williams | voix, sources et régie faites | `videos/lot42/VIDEO_LONGUE_SERENA/` |
 | 13 | Walt Disney | à faire | |
-| 14 | Pelé | à faire | |
+| 14 | Pelé | récit et 42 faits vérifiés prêts, voix après la recharge ElevenLabs | |
 | 15 | Roger Federer | à faire | |
 | 16 | Kobe Bryant | à faire | |
 | suite | Maradona, Mike Tyson, Tiger Woods, Michael Phelps… | à faire | |

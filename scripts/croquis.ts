@@ -1,6 +1,7 @@
 /**
  * Croquis de cadrage : dessine n'importe quel instant d'un monde d'atelier SANS navigateur ni file d'attente (petit rendu logiciel, moins d'une seconde par image).
  *   npx tsx scripts/croquis.ts <id> <s,s,s…> <fichier.jpg> [colonnes, 6] [largeur d'une vignette : 270 (Short) ou 480 (longue)]
+ * Miniature : à la place d'une seconde, donner le fichier JSON de la miniature (`{"nom","t","cam","taille"}`) : on règle le cadre avant de prendre la file d'attente.
  * On y voit : le cadre exact, qui est où, qui cache qui, les bras, les objets coupés, les visages (yeux et bouche simplifiés), la lumière approchée,
  * et la bande où passent les sous-titres avec le mot dit. On n'y voit PAS : les vraies textures, la brillance, le flou, le bloom, les visages dessinés.
  * Sert à régler caméras, poses et objets ; la planche réelle (`sous-verrou.sh planche`) reste obligatoire ensuite, une fois, pour la lumière et la matière.
@@ -24,15 +25,18 @@ const [, , id, temps, sortie, col = "6", largeur] = process.argv;
 if (!sortie) throw new Error("Usage : tsx scripts/croquis.ts <id> <s,s,…> <fichier.jpg> [colonnes] [largeur]");
 const recit = JSON.parse(fs.readFileSync(`histoires/recits/${id}.json`, "utf8"));
 const minutage = JSON.parse(fs.readFileSync(`histoires/sorties/${id}/minutage.json`, "utf8"));
-const LONG = recit.format === "longue", W = Number(largeur ?? (LONG ? 480 : 270)), H = Math.round(LONG ? (W * 9) / 16 : (W * 16) / 9);
+const LONG = recit.format === "longue";
+let W = Number(largeur ?? (LONG ? 480 : 270)), H = Math.round(LONG ? (W * 9) / 16 : (W * 16) / 9);
 const geo = (g: THREE.BufferGeometry) => Float32Array.from(g.toNonIndexed().attributes.position.array as ArrayLike<number>);
 const CUBE = geo(new THREE.BoxGeometry(1, 1, 1)), CYL = geo(new THREE.CylinderGeometry(0.5, 0.5, 1, 12)), SPH = geo(new THREE.IcosahedronGeometry(0.5, 1)), PLAN = geo(new THREE.PlaneGeometry(1, 1));
 const couleurs = new Map<string, N3>();
 const lin = (h: string): N3 => { let c = couleurs.get(h); if (!c) { const q = new THREE.Color(h); couleurs.set(h, (c = [q.r, q.g, q.b])); } return c; };
 
-function rendre(DEF: any, d: any, plans: any[], T: number): { image: Buffer; plan: string } {
+type Mini = { nom: string; t: number; cam?: { pos: N3; look: N3; fov: number }; taille?: [number, number] };
+function rendre(DEF: any, d: any, plans: any[], T: number, mini?: Mini): { image: Buffer; plan: string } {
   const pl = planCourant(plans, T), a = pl.debut, dd = pl.fin - a;
   const e = pl.def.etat({ p: (T - a) / dd, t: T - a, d: dd, T, frame: Math.round(T * 30), mot: (k: number) => tempsMot(recit, minutage, pl.def.scene, k) - a, data: d });
+  if (mini?.cam) e.cam = mini.cam;
   const cam = new THREE.PerspectiveCamera(e.cam.fov, W / H, 0.1, 950); cam.position.set(...(e.cam.pos as N3)); cam.lookAt(...(e.cam.look as N3)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   const ou = DEF.lieu(d, T), lu = DEF.lumiere(d, T, ou), acts = DEF.acteurs(d, T) as any[];
   const G = liste();
@@ -94,7 +98,7 @@ function rendre(DEF: any, d: any, plans: any[], T: number): { image: Buffer; pla
   for (const l of L) for (const [g, X] of [[CUBE, l.b], [CYL, l.c], [SPH, l.s]] as const) for (const q of X as any[]) if (q.k !== "verre") objet(g, q.m, lin(q.c), q.k === "lum" ? (q.lum ?? 1) : 0, 1);
   for (const l of L) for (const q of l.p as any[]) objet(PLAN, q.m, [0.75, 0.68, 0.5], q.brut ? 0.6 * q.brut : 0, q.alpha ? 0.25 * (q.opac ?? 1) : 1, true);
   for (const l of L) for (const [g, X] of [[CUBE, l.b], [CYL, l.c], [SPH, l.s]] as const) for (const q of X as any[]) if (q.k === "verre") objet(g, q.m, lin(q.c), 0, 0.3);
-  const [b0, b1] = LONG ? [0.83, 0.95] : [0.66, 0.735]; // bande des sous-titres : on l'assombrit un peu, aucun visage ne doit y tomber
+  const [b0, b1] = mini ? [2, 2] : LONG ? [0.83, 0.95] : [0.66, 0.735]; // bande des sous-titres : on l'assombrit un peu, aucun visage ne doit y tomber
   const out = Buffer.alloc(W * H * 3);
   for (let o = 0; o < W * H * 3; o++) { const y = Math.floor(o / 3 / W) / H, x = C[o] * (y > b0 && y < b1 ? 0.72 : 1), t = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14); out[o] = Math.round(255 * Math.min(1, Math.max(0, t)) ** (1 / 2.2)); }
   return { image: out, plan: String(pl.def.id) };
@@ -102,10 +106,12 @@ function rendre(DEF: any, d: any, plans: any[], T: number): { image: Buffer; pla
 (async () => {
   const d = await preparer(recit.mise_en_scene, recit, minutage), plans = decouper(recit, minutage, plansDe(recit.mise_en_scene, recit.episode ?? recit.id) as any[]) as any[];
   const { DEF } = await import(path.resolve("video/histoire/blocs/conte", recit.mise_en_scene, "def.ts"));
-  const X = temps.split(",").map(Number), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "croquis-")), F: string[] = [];
+  const X = temps.split(",").map((x) => (x.endsWith(".json") ? (JSON.parse(fs.readFileSync(x, "utf8")) as Mini) : Number(x))), W0 = W, H0 = H, tmp = fs.mkdtempSync(path.join(os.tmpdir(), "croquis-")), F: string[] = [];
   try {
-    for (const [i, T] of X.entries()) {
-      const { image, plan } = rendre(DEF, d, plans, T), brut = path.join(tmp, `${i}.ppm`), f = path.join(tmp, `${i}.png`), mot = [...minutage.mots].reverse().find((m: any) => m.debut <= T + 0.02)?.texte ?? "";
+    for (const [i, x] of X.entries()) {
+      const mini = typeof x === "number" ? undefined : x, T = typeof x === "number" ? x : x.t;
+      H = H0; W = mini?.taille ? Math.round((H0 * mini.taille[0]) / mini.taille[1]) : W0;
+      const { image, plan } = rendre(DEF, d, plans, T, mini), brut = path.join(tmp, `${i}.ppm`), f = path.join(tmp, `${i}.png`), mot = mini ? mini.nom : [...minutage.mots].reverse().find((m: any) => m.debut <= T + 0.02)?.texte ?? "";
       fs.writeFileSync(brut, Buffer.concat([Buffer.from(`P6 ${W} ${H} 255\n`), image]));
       execFileSync("convert", [brut, "-fill", "white", "-undercolor", "#000000A0", "-pointsize", "13", "-gravity", "NorthEast", "-annotate", "+3+3", `${plan} ${T}`, "-gravity", "North", "-pointsize", "17", "-annotate", `+0+${Math.round(H * (LONG ? 0.86 : 0.685))}`, mot, f]);
       F.push(f);

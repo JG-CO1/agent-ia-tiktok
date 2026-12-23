@@ -28,3 +28,4 @@ while read -r i f m; do
   echo "file '$f'" >> "$SEG/tr/liste-$(printf %02d "$i").txt"
 done < "$SEG/tr/attendu.txt"
 for l in "$SEG"/tr/liste-*.txt; do n=$(basename "$l" .txt | cut -c7-); ffmpeg -v error -y -f concat -safe 0 -i "$l" -c copy "$SEG/seg-$n.mp4"; echo "segment $n : $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SEG/seg-$n.mp4") s"; done
+# En cours de route : `kill -USR1 <pid de xargs>` ajoute une tranche simultanée, `-USR2` en retire une (suivre la vitesse avec scripts/longue/avancee.py).

@@ -9,10 +9,10 @@ import { PI, alea, borne, k01, lisse, m3, mel, piste, sur, cap, trajet, suit, ty
 export const E = { q: 0.88, a: [0.88, 0.92, 0.96], j: 0.96, d: 0.99 };
 
 // ------------------------------------------------------------------ Chambre : la coupe en alu
-export function coupeP(d: Donnees, T: number): V3 { const k = K(d), u = k01(T, k.coupe - 0.55, k.coupe); return m3([-1.72, 1.62, 0.36], [NUIT.p[0] + 0.12, NUIT.h, 0.36], u); }
+export function coupeP(d: Donnees, T: number): V3 { const k = K(d), u = k01(T, k.coupe - 0.55, k.coupe); return m3([-1.8, 0.99, 0.7], [NUIT.p[0] + 0.12, NUIT.h, 0.36], u); }
 
 // ------------------------------------------------------------------ Cuisine : le plat, les frites, la tartine
-export const servante = (d: Donnees) => trajet([[4.0, -1.62], [2.7, -1.62], [1.72, -1.3]], deb(d, "FRI-2") - 0.75, 1.75, { ryFin: -0.42 });
+export const servante = (d: Donnees) => trajet([[4.1, -1.62], [2.8, -1.62], [1.88, -1.3]], deb(d, "FRI-2") - 0.75, 1.75, { ryFin: -0.42 });
 export function platP(d: Donnees, T: number): V3 {
   const k = K(d), a = suit(servante(d), T, 0.98), s = Math.sin(a.ry), c = Math.cos(a.ry), porte: V3 = [a.p[0] + 0.86 * s, 1.34 + 0.02 * Math.sin(T * 9), a.p[2] + 0.86 * c];
   return m3(porte, CUIS.plat, k01(T, k.plat - 0.42, k.plat));
@@ -28,7 +28,7 @@ export function friteTenue(d: Donnees, T: number): { i: number; p: V3 } {
 }
 
 // ------------------------------------------------------------------ Terrain
-export const P1: Piste = piste([[-3.2, -15], [-1.4, -10], [1.5, -5.4], [-1.5, -1.2], [0.4, 3.2], [0.6, 8]]);
+export const P1: Piste = piste([[-3.2, -15], [-1.4, -10], [1.5, -5.4], [-1.5, -1.2], [0.4, 3.2], [0.6, 8], [0.4, 16]]);
 /** Conduite sur la piste : distance parcourue à T. */
 export const s1 = (d: Donnees, T: number): number => 1.2 + 5.6 * (T - deb(d, "SUS-1") + 0.2);
 export function balle1(d: Donnees, T: number): { p: V3; rot: V3 } { const s = s1(d, T), u = s / 2.2, k = u - Math.floor(u), a = s + 0.72 + 0.42 * Math.sin(PI * k), q = sur(P1, a); return { p: [q.x, R, q.z], rot: roule(a, cap(P1, a)) }; }
@@ -46,7 +46,7 @@ export function long(d: Donnees, T: number): [number, number] {
   const u = T - k.stretch; return [150 * borne(0.1 * u + 0.34 * u * u, 0, 1), 0];
 }
 /** LAC-5 : le ballon passe et repasse devant lui. */
-export function balle5(d: Donnees, T: number): { p: V3; rot: V3 } { const u = T - deb(d, "LAC-5"), A: V3 = [BANC[0] + 5.4, R, -6.4], B: V3 = [BANC[0] + 6.6, R, 4.4], C: V3 = [BANC[0] + 5.2, R, -4.6], q = u < 1.35 ? vol(u, 0.05, 1.3, A, B, 0) : vol(u, 1.42, 2.75, B, C, 0.9); return { p: q.p, rot: roule(q.k * 11, u < 1.35 ? 0.1 : 3.0) }; }
+export function balle5(d: Donnees, T: number): { p: V3; rot: V3 } { const u = T - deb(d, "LAC-5"), A: V3 = [BANC[0] + 3.0, R, -5.6], B: V3 = [BANC[0] + 4.0, R, 5.0], C: V3 = [BANC[0] + 3.4, R, -4.6], q = u < 1.35 ? vol(u, 0.05, 1.3, A, B, 0) : vol(u, 1.42, 2.75, B, C, 0.9); return { p: q.p, rot: roule(q.k * 11, u < 1.35 ? 0.1 : 3.0) }; }
 /** Le seau que Lacombe pose devant lui. */
 export function seauBanc(d: Donnees, T: number): V3 { const k = K(d), a: V3 = [BANC[0] + 0.98, 0, 0.02]; return [a[0], 0.62 * (1 - k01(T, k.seau - 0.36, k.seau) ** 2) + 0.05 * Math.max(0, Math.sin((T - k.seau) * 26)) * Math.exp(-Math.max(0, T - k.seau) / 0.07) * (T > k.seau ? 1 : 0), a[2]]; }
 

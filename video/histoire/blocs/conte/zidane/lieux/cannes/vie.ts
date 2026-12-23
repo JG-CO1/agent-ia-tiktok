@@ -32,7 +32,7 @@ const frite = (L: ListeO, p: V3, r: V3, l: number, i: number, M: M4 | null = nul
 /** Montagne de frites sur son plat. */
 function montagne(L: ListeO, p: V3): void {
   const M = tr(null, p, [0, 0.2, 0]); bois2(L, M, 0.76);
-  for (let i = 0; i < 230; i++) { const u = alea(i * 3), h = 0.86 * (1 - Math.sqrt(1 - u)) * (0.75 + 0.35 * alea(i * 19)), r = 0.6 * (1 - h / 0.95) * Math.sqrt(0.15 + 0.85 * alea(i * 7)), a = alea(i * 5) * 6.28; frite(L, [r * Math.cos(a), 0.13 + h, 0.86 * r * Math.sin(a)], [(alea(i * 11) - 0.5) * 1.3, alea(i * 13) * 6.28, 0], 0.34 + 0.24 * alea(i * 17), i, M); }
+  for (let i = 0; i < 230; i++) { const u = alea(i * 3), h = 0.62 * (1 - Math.sqrt(1 - u)) * (0.75 + 0.35 * alea(i * 19)), r = 0.62 * (1 - h / 0.72) * Math.sqrt(0.15 + 0.85 * alea(i * 7)), a = alea(i * 5) * 6.28; frite(L, [r * Math.cos(a), 0.13 + h, 0.86 * r * Math.sin(a)], [(alea(i * 11) - 0.5) * 1.3, alea(i * 13) * 6.28, 0], 0.34 + 0.24 * alea(i * 17), i, M); }
 }
 const TR = ["#C8883E", "#FBEBC4"];
 /** Tranche de pain de campagne : croûte et mie. */
@@ -52,7 +52,7 @@ function murs(L: ListeO, k: number): void { for (let i = 0; i < 60 * k; i++) { c
 /** Mousse sous l'éponge : bulles qui restent en rond, et flocons qui volent au ralenti. */
 function mousse(L: ListeO, T: number, p: V3, t0: number, o: { n?: number; r?: number; vole?: number } = {}): void {
   const n = o.n ?? 34, r = o.r ?? 0.62; for (let i = 0; i < n; i++) { const a = i * 2.4, q = r * Math.sqrt(alea(i * 3)), e = (0.07 + 0.15 * alea(i * 7)) * borne((T - t0) * 3 - alea(i)); if (e > 0.02) sp(L, [p[0] + q * Math.cos(a), 0.03 + e * 0.25, p[2] + 0.7 * q * Math.sin(a)], [e, e * 0.8, e], i % 5 ? "#FBFDFF" : "#DCEFFA", "lisse"); }
-  for (let i = 0; i < (o.vole ?? 26); i++) { const per = 1.3 + alea(i * 5), u = ((T - t0) / per + alea(i * 11)) % 1; if (T < t0) continue; const a = i * 2.7, v = 0.5 + 0.9 * alea(i * 13), e = 0.05 + 0.09 * alea(i * 17); sp(L, [p[0] + v * u * Math.cos(a), 0.15 + 2.5 * u * (1 - u) * (0.7 + 0.8 * alea(i * 3)) + 0.2 * u, p[2] + v * u * Math.sin(a)], [e, e, e], "#FFFFFF", "lum", undefined, null, 0.85 * Math.min(1, 6 * u * (1 - u))); }
+  for (let i = 0; i < (o.vole ?? 26); i++) { const per = 1.3 + alea(i * 5), u = ((T - t0) / per + alea(i * 11)) % 1; if (T < t0) continue; const a = i * 2.7, v = 0.55 + 0.9 * alea(i * 13), e = 0.025 + 0.05 * alea(i * 17); sp(L, [p[0] + v * u * Math.cos(a), 0.1 + 2.0 * u * (1 - u) * (0.4 + 0.8 * alea(i * 3)), p[2] + v * u * Math.sin(a)], [e, e, e], "#FFFFFF", "lum", undefined, null, 0.85 * Math.min(1, 6 * u * (1 - u))); }
 }
 /** Éclats de propre : petites étoiles à quatre branches sur le carrelage. */
 function brille(L: ListeO, T: number, n: number, z: { x: number; z: number; l: number }): void { for (let i = 0; i < n; i++) { const u = (T * 0.8 + alea(i)) % 1, g = Math.floor(T * 0.8 + alea(i)) * 17 + i, k = Math.sin(PI * u) ** 3 * (0.12 + 0.2 * alea(i * 3)), p: V3 = [z.x + (alea(g) - 0.5) * z.l, 0.12, z.z + (alea(g * 3) - 0.5) * z.l]; if (k > 0.03) { B(L, p, [0.025, k * 1.8, 0.025], "#FFFFFF", "lum", null, undefined, 2.2); B(L, p, [k * 1.8, 0.025, 0.025], "#FFFFFF", "lum", null, undefined, 2.2); } } }
@@ -77,7 +77,7 @@ const FX: Record<Ou, (L: ListeO, d: Donnees, T: number, s: Seg, cam: { pos: V3; 
     else {
       tranche(L, tr(null, [S[0], CUIS.h + 0.07, S[2]]));
       const fr = friteTenue(d, T); if (s === "FRI-4") for (let i = 0; i < 9; i++) if (T >= poseF(d, i)) frite(L, caseF(i), [0, 0.03 * ((i % 3) - 1), 0], 0.6, i); if (s === "FRI-4" && fr.i >= 0) frite(L, fr.p, [0, 0, 0], 0.6, fr.i);
-      const f = s === "FRI-4" ? k01(T, k.pain - 0.34, k.pain - 0.04) : 0, g = s === "FRI-4" ? k01(T, k.pain - 0.62, k.pain - 0.36) : 0; const pose: V3 = m3(m3([S[0] - 1.0, CUIS.h + 0.07, S[2] + 0.5], [S[0], CUIS.h + 0.72, S[2]], g), [S[0], CUIS.h + 0.3, S[2]], f); tranche(L, tr(null, pose, [0, 0, 0]));
+      const f = s === "FRI-4" ? k01(T, k.pain - 0.34, k.pain - 0.04) : 0, g = s === "FRI-4" ? k01(T, k.pain - 0.62, k.pain - 0.36) : 0; const pose: V3 = m3(m3([S[0] - 1.0, CUIS.h + 0.07, S[2] + 0.5], [S[0] - 0.5, CUIS.h + 0.36, S[2] + 0.12], g), [S[0], CUIS.h + 0.3, S[2]], f); tranche(L, tr(null, pose, [0, 0, 0]));
     }
     if (s !== "FRI-2" || T > k.plat) pq(L, [2.9, 2.75, -3.23], [0.92, 1.1], texCalendrier("MERCREDI", "#C8323A", false), { r: [0, 0, 0.02], rug: 0.8 }); else pq(L, [2.9, 2.75, -3.23], [0.92, 1.1], texCalendrier("MERCREDI", "#C8323A", false), { rug: 0.8 });
     poussiere(L, T, { c: [0, 2.2, -1.5], s: [5, 2.6, 3] }, 40, "#FFF0D0", 1.1);
@@ -89,9 +89,9 @@ const FX: Record<Ou, (L: ListeO, d: Donnees, T: number, s: Seg, cam: { pos: V3; 
     if (s === "SUS-1") { const b = balle1(d, T); ballon(L, b.p, b.rot); herbe(L, T, b.p, 0.5); }
     if (s === "SUS-2") { const b = balle2(d, T), t0 = K(d).choc; ballon(L, b.p, b.rot); eclats(L, T, t0 - 0.02, [0.45, 0.12, b.p[2] > 0 ? 3.2 : 3.0], { n: 46, v: 3.2, dir: [-0.5, 0.7, 0.4], c: ["#4E8A3E", "#5CA850", "#6E5032"], k: "mat", e: 0.13, plat: false }); }
     if (s === "SUS-3") eclats(L, T, K(d).rend + 0.02, [0.5, 0.05, 3.2], { n: 26, v: 2.4, dir: [-0.5, 0.7, 0.6], c: ["#4E8A3E", "#6E5032"], k: "mat", e: 0.1, plat: false });
-    if (s === "SUS-3B") { const t0 = K(d).sifflet; for (let i = 0; i < 9; i++) { const u = (T - t0) * 3.2 - i * 0.12; if (u > 0 && u < 1) { const a = (i - 4) * 0.28; B(L, [0.1 + Math.sin(a) * (0.35 + 0.8 * u), 2.12 + 0.55 * Math.sin(i * 1.7) * u, 0.75 + 0.3 * u], [0.04, 0.04, 0.22 * (1 - u)], "#FFFFFF", "lum", null, [0, a, 0], 1.4); } } }
+    if (s === "SUS-3B") { const t0 = K(d).sifflet; for (let i = 0; i < 9; i++) { const u = (T - t0) * 3.2 - i * 0.12; if (u > 0 && u < 1 && Math.abs(i - 4) > 1) { const a = (i - 4) * 0.42; B(L, [0.1 + Math.sin(a) * (0.35 + 0.8 * u), 2.12 + 0.55 * Math.sin(i * 1.7) * u, 0.75 + 0.3 * u], [0.04, 0.04, 0.22 * (1 - u)], "#FFFFFF", "lum", null, [0, a, 0], 1.4); } } }
     if (s.startsWith("SUS-") && s >= "SUS-4") meteo(L, T, s, cam.pos);
-    if (s === "LAC-1" || s === "LAC-4") pigeon(L, T, BX + 0.05, -1.35 + (s === "LAC-4" ? -0.4 : 0), 0.4);
+    if (s === "LAC-1" || s === "LAC-4") { if (s === "LAC-1") pigeon(L, T, BX + 0.05, -0.05, 0.4); };
     if (s === "LAC-2") { const u = T - deb(d, "LAC-2"), z = -9 + 6.5 * u; ballon(L, [-2 + 2 * u, 0.3 + 1.6 * Math.abs(Math.sin(u * 1.9)), z], [u * 9, 0, 0]); }
     if (s === "LAC-3" || s === "LAC-4") { const [a] = long(d, T); for (let i = 1; i < 14; i++) { const z = -3.2 - i * 5.4; if (-z < a - 2) oiseau(L, tr(null, [BX + 0.05, HB, z], [0, 1.2 + 0.6 * Math.sin(i * 2), 0], 0.72), PIGEONS[i % 6], vie(T, i)); } touffes(L, BX + 1.8, -30, 1.2, 70, 60, T, "#5E9A46"); }
     if (s === "LAC-5") { const b = balle5(d, T); ballon(L, b.p, b.rot); }
@@ -116,10 +116,10 @@ function herbe(L: ListeO, T: number, p: V3, k: number): void { for (let i = 0; i
 function pigeon(L: ListeO, T: number, x: number, z: number, g: number, ry = 1.4): void { oiseau(L, tr(null, [x, HB, z], [0, ry, 0], 0.62), PIGEONS[0], vie(T, g * 10)); }
 /** Les trois météos du banc. */
 function meteo(L: ListeO, T: number, s: Seg, cam: V3): void {
-  const m: V3 = [(cam[0] + BX) / 2, 3.2, (cam[2] + 0) / 2], l: V3 = [Math.abs(cam[0] - BX) + 9, 8, 14];
+  const loin = Math.max(3, cam[0] - BX - 2.6), m: V3 = [BX - 5 + (loin + 5) / 2, 3.2, 0], l: V3 = [loin + 5, 8, 16];
   if (s === "SUS-4") { pigeon(L, T, BX + 0.05, -1.25, 1); poussiere(L, T, { c: [BX + 2, 1.8, 0], s: [6, 3, 6] }, 40, "#FFF4D8", 1); }
   if (s === "SUS-5") { pluie(L, T, { c: m, s: l }, 420, "#DCEAFF", 0.16, 14); impacts(L, T, { c: [m[0], 0.02, m[2]], s: [l[0], 0, 12] }, 60); impacts(L, T, { c: [BX, HB, 0], s: [0.7, 0, 3.4] }, 14); for (let i = 0; i < 7; i++) cy(L, [BX + 1.5 + 3 * alea(i), 0.02, -3 + 6 * alea(i * 3)], [1.4 * alea(i * 5) + 0.5, 0.02, 0.8 * alea(i * 7) + 0.4], "#9AB4CC", "lisse", undefined, null, undefined, false); pigeon(L, T, BX + 0.05, -0.95, 2); }
-  if (s === "SUS-6") { neige(L, T * 2.2, { c: m, s: [l[0] + 8, 9, 18] }, 620, 1.7); for (let i = 0; i < 60; i++) { const x = BX - 3 + 22 * alea(i * 3), z = -11 + 22 * alea(i * 5); cy(L, [x, 0.015, z], [1.2 + 2.2 * alea(i), 0.05, 0.8 + 1.8 * alea(i * 7)], "#F6FAFF", "neige", undefined, null, undefined, false); } for (let i = 0; i < 6; i++) B(L, [BX + 0.04, HB + 0.03, -1.6 + i * 0.32 + (i > 2 ? 1.6 : 0)], [0.7, 0.07, 0.34], "#FFFFFF", "neige"); pigeon(L, T, BX + 0.05, -0.78, 3); sp(L, [BX + 0.05, HB + 0.72, -0.78], [0.3, 0.1, 0.3], "#FFFFFF", "neige"); }
+  if (s === "SUS-6") { neige(L, T * 2.2, { c: m, s: [l[0], 9, 22] }, 700, 1.7); B(L, [BX + 8.6, 0.02, 0], [22, 0.05, 26], "#EEF4FC", "neige"); for (let i = 0; i < 60; i++) { const x = BX - 3 + 22 * alea(i * 3), z = -11 + 22 * alea(i * 5); cy(L, [x, 0.015, z], [1.2 + 2.2 * alea(i), 0.05, 0.8 + 1.8 * alea(i * 7)], "#F6FAFF", "neige", undefined, null, undefined, false); } for (let i = 0; i < 6; i++) B(L, [BX + 0.04, HB + 0.03, -1.6 + i * 0.32 + (i > 2 ? 1.6 : 0)], [0.7, 0.07, 0.34], "#FFFFFF", "neige"); pigeon(L, T, BX + 0.05, -0.78, 3); sp(L, [BX + 0.05, HB + 0.72, -0.78], [0.3, 0.1, 0.3], "#FFFFFF", "neige"); }
 }
 /** Le vestiaire : boue, traces, mousse, vapeur, étiquette, calendrier. */
 function vest(L: ListeO, d: Donnees, T: number, s: Seg, cam: V3): void {
@@ -128,10 +128,10 @@ function vest(L: ListeO, d: Donnees, T: number, s: Seg, cam: V3): void {
   if (s !== "DEB-1") { poussiere(L, T, { c: [2.4, 1.8, 0.4], s: [7, 3.2, 6] }, 90, "#FFD8A0", 1.5); vapeur(L, [-4.6, 0.6, -3], T, cam, { n: 5, h: 2.4, r: 1.0, force: 0.16 }); }
   if (s === "SEA-1") { boue(L, () => 1, 150); murs(L, 1); for (let i = 0; i < 22; i++) trace(L, 4.6 - i * 0.44 + 0.3 * alea(i), 1.9 * Math.sin(i * 1.9), -1.2 + 0.8 * alea(i * 3)); linge(L); }
   if (s === "SEA-2") { const e = eponge2(d, T), f = k01(T, k.frotte, k.frotte + 0.7); boue(L, (x, z) => 1 - (0.9 + 0.1 * f) * k01(1.35 - Math.hypot(x - 0.1, (z - 1.1) * 1.15), 0, 0.4) * (0.35 + 0.65 * f), 150); murs(L, 1); if (T > k.frotte - 0.05) mousse(L, T, [0.12, 0, 1.05], k.frotte, { n: 46, r: 0.78, vole: 40 }); gouttes(L, T, k.eponge, [e[0], Math.max(0.5, e[1]), e[2]], { n: 26, v: 1.6, dir: [0, 0.8, 0.1], e: 0.06, duree: 0.7 }); if (T > k.eponge && T < k.frotte + 0.1) for (let i = 0; i < 5; i++) { const u = (T * 4 + i * 0.2) % 1; sp(L, [e[0] + 0.04 * Math.sin(i * 3), e[1] - 0.1 - 0.5 * u * u, e[2]], [0.05, 0.1, 0.05], "#A8D8F0", "lisse"); } linge(L); }
-  if (s === "SEA-3") { const e = eponge3(d, T), a = deb(d, "SEA-3"); boue(L, (x, z) => (Math.hypot(x, z - 0.6) < 2.6 ? 0 : 0.7), 80); mousse(L, T, [-0.05, 0, 0.5], a - 1, { n: 34, r: 0.6, vole: 12 }); void e; for (let i = 0; i < 9; i++) { const x = -0.9 + i * 0.72, t0 = a - 0.35 + (x + 1.6) / 3.0; if (T > t0) trace(L, x, 1.75 + (i % 2 ? 0.13 : -0.13), PI / 2, Math.min(1, 0.6 + (T - t0) * 5)); } brille(L, T, 5, { x: 0, z: 0.4, l: 3 }); }
+  if (s === "SEA-3") { const e = eponge3(d, T), a = deb(d, "SEA-3"); boue(L, (x, z) => (Math.hypot(x, z - 0.6) < 2.6 ? 0 : 0.7), 80); mousse(L, T, [-0.05, 0, 0.5], a - 1, { n: 34, r: 0.6, vole: 12 }); void e; for (let i = 0; i < 9; i++) { const x = -0.9 + i * 0.72, t0 = a - 0.45 + (x + 1.6) / 3.3; if (T > t0) trace(L, x, 2.05 + (i % 2 ? 0.13 : -0.13), PI / 2, Math.min(1, 0.6 + (T - t0) * 5)); } brille(L, T, 5, { x: 0, z: 0.4, l: 3 }); }
   if (s === "SEA-4") annee(L, d, T);
   if (s === "SEA-5") { boue(L, () => 0.9, 90); murs(L, 0.6); }
-  if (s === "SEA-6") { boue(L, (x, z) => (Math.hypot(x, z) > 3 ? 0.5 : 0), 60); mousse(L, T, [-0.08, 0, 0.98], deb(d, "SEA-6") - 1.5, { n: 52, r: 0.8, vole: 46 }); const e = eponge6(T); void e; brille(L, T, 7, { x: 0, z: -1.6, l: 5 }); }
+  if (s === "SEA-6") { boue(L, (x, z) => (Math.hypot(x, z) > 3 ? 0.5 : 0), 60); mousse(L, T, [-0.08, 0, 0.98], deb(d, "SEA-6") - 1.5, { n: 60, r: 0.85, vole: 34 }); const e = eponge6(T); void e; brille(L, T, 7, { x: 0, z: -1.6, l: 5 }); }
   if (s === "DEB-1") { const j = jongleur(T); ballon(L, j.b, j.rot); sp(L, [j.b[0], 0.012, j.b[2]], [0.44, 0.012, 0.44], "#8AA0A4", "mat"); brille(L, T, 16, { x: 0, z: 0.4, l: 6 }); poussiere(L, T, { c: [0, 1.8, 0], s: [9, 3, 6] }, 60, "#FFFFFF", 1.4); }
 }
 /** Serviettes et chaussettes par terre. */
@@ -142,7 +142,7 @@ function annee(L: ListeO, d: Donnees, T: number): void {
   const a = deb(d, "SEA-4"), u = T - a, per = 0.22, n = Math.floor(u / per), C: V3 = [-1.62, 2.55, -1.5];
   tube(L, [C[0], 0, C[2] - 0.08], [C[0], 3.6, C[2] - 0.08], 0.09, "#8A9298", "metal"); B(L, [C[0], C[1], C[2] - 0.05], [1.62, 1.94, 0.06], "#7A5232", "bois"); pq(L, C, [1.5, 1.8], texCalendrier(MOIS[(n + 1) % 8]), { rug: 0.8 });
   for (let i = Math.max(0, n - 5); i <= n; i++) { const v = u - i * per; if (v < 0) continue; const q: V3 = [C[0] + 1.1 * v + 0.3 * Math.sin(v * 5 + i), C[1] + 1.7 * v - 1.9 * v * v, C[2] + 0.04 + 2.6 * v]; if (q[2] < 1.9 && q[1] > 0.1) pq(L, q, [1.5, 1.8], texCalendrier(MOIS[i % 8]), { r: [-1.6 * v, 0.9 * v * (i % 2 ? 1 : -1), 0.8 * v], rug: 0.8 }); }
-  const e = eponge4(d, T); for (const t of annees(d)) { const w = (T - t) / 0.2; if (Math.abs(w) < 1.3) for (let i = 0; i < 90; i++) { const x = 1.9 * w * 1.1 + (alea(i * 3) - 0.5) * 1.1, y = 1.95 + (alea(i * 5) - 0.5) * 1.9, r = 0.12 + 0.3 * alea(i * 7); sp(L, [x, y, VITRE4 + 0.02], [r, r, 0.08], i % 6 ? "#FBFDFF" : "#DCEFFA", "lisse"); } }
+  const e = eponge4(d, T); for (const t of annees(d)) { const w = (T - t) / 0.15; if (Math.abs(w) < 1.35) for (let i = 0; i < 90; i++) { const x = 1.9 * w * 1.1 + (alea(i * 3) - 0.5) * 0.95, y = 1.95 + (alea(i * 5) - 0.5) * 1.9, r = 0.12 + 0.3 * alea(i * 7); sp(L, [x, y, VITRE4 + 0.02], [r, r, 0.08], i % 6 ? "#FBFDFF" : "#DCEFFA", "lisse"); } }
   for (let i = 0; i < 26; i++) { const r = 0.06 + 0.13 * alea(i * 7); sp(L, [e[0] + (alea(i * 3) - 0.5) * 0.75, e[1] - 0.1 + (alea(i * 5) - 0.5) * 0.5, VITRE4 + 0.02], [r, r, 0.06], "#FBFDFF", "lisse"); }
   for (let i = 0; i < 10; i++) { const v = (T * 0.7 + alea(i)) % 1; sp(L, [-0.9 + 1.5 * alea(i * 3), 1.5 - 1.1 * v, VITRE4 + 0.02], [0.05, 0.13, 0.04], "#CFE8F6", "lisse"); }
   boue(L, () => 0.3 - 0.1 * rang(d, T), 40); brille(L, T, 5, { x: 0, z: -1.5, l: 5 });
@@ -175,7 +175,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     case "salon": return { ...interieur, hemi: ["#FFF0D8", "#A8845E", 0.72], soleil: { dir: [0.85, 0.42, 0.35], c: "#FFD8A0", i: 1.9, ombre: 0.6 }, appoint: ["#FFEBD4", 0.2], lampes: [l([2.6, 2.9, 1.4], "#FFE8CC", 6, 9), l([-2, 2.9, 1.2], "#FFE4C0", 6, 10), l([5.2, 2.6, 0.6], "#FFD090", 5, 8)] };
     case "terrain":
       if (s === "SUS-5") return { ...gris, hemi: ["#A8BCD4", "#6E7A84", 0.85], soleil: { dir: [0.4, 0.9, 0.3], c: "#D0DCEC", i: 0.8, ombre: 0.4 } };
-      if (s === "SUS-6") return { ...nuit, ciel: { ...soir.ciel, zen: "#3E4A78", mil: "#7A86B0", hor: "#C0C4DC", disque: 0 }, hemi: ["#9AAAD8", "#6E7494", 0.95], soleil: { dir: [0.5, 0.6, 0.4], c: "#C8D4FF", i: 1.1, ombre: 0.5 }, appoint: ["#E0E4FF", 0.2], envI: 0.4, lampes: [l([BX + 2.4, 3.6, 1.2], "#FFD8A0", 14, 12)] };
+      if (s === "SUS-6") return { ...nuit, ciel: { ...soir.ciel, zen: "#3E4A78", mil: "#7A86B0", hor: "#C0C4DC", disque: 0 }, hemi: ["#9AAAD8", "#6E7494", 0.95], soleil: { dir: [0.5, 0.6, 0.4], c: "#C8D4FF", i: 1.1, ombre: 0.5 }, appoint: ["#E0E4FF", 0.2], envI: 0.4, lampes: [l([BX + 2.4, 3.6, 1.2], "#FFD8A0", 18, 12)] };
       return { ...jour, soleil: { dir: s.startsWith("LAC") ? [0.55, 0.62, 0.55] : [0.45, 0.8, 0.55], c: "#FFEFD0", i: 2.5, ombre: 0.72 }, appoint: ["#FFF4E6", 0.17] };
     case "vestiaire": {
       if (s === "ARR-2") return { ...interieur, hemi: ["#EEF4F2", "#9AA09A", 0.7], soleil: { dir: [0.85, 0.5, 0.25], c: "#FFE8C4", i: 1.6, ombre: 0.6 }, appoint: ["#FFF2E6", 0.2], lampes: [l([1.6, 3.4, -1.4], "#FFF4E4", 8, 10), l([-3, 3.6, -1], "#F0F6FF", 7, 10)] };

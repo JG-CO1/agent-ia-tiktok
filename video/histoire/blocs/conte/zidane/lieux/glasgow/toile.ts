@@ -75,7 +75,7 @@ export const texCouv = (): THREE.CanvasTexture => texture("gla-couv", 768, 1024,
   c.fillStyle = "#F2C23A"; c.fillRect(0, 0, 768, 190); ecrire(c, "FOOTBALL", 384, 102, 700, 160, "#14203E");
   ecrire(c, "2020", 384, 262, 300, 96, "#FFFFFF");
   c.fillStyle = "#FFFFFF"; c.beginPath(); c.arc(384, 540, 168, 0, 7); c.fill(); c.fillStyle = "#1E222C"; for (let i = 0; i < 6; i++) { const a = i * 1.2566 - 1.57, r = i ? 128 : 0; c.beginPath(); for (let k = 0; k < 5; k++) c.lineTo(384 + Math.cos(a) * r + 52 * Math.cos(k * 1.2566 - 1.57 + (i ? 3.1416 : 0)), 540 + Math.sin(a) * r + 52 * Math.sin(k * 1.2566 - 1.57 + (i ? 3.1416 : 0))); c.fill(); }
-  ecrire(c, "LE PLUS BEAU BUT", 384, 810, 700, 130, "#F2C23A"); ecrire(c, "DE L'HISTOIRE", 384, 926, 640, 110, "#FFFFFF"); user(c, 768, 1024, 4, 0.35);
+  ecrire(c, "LE PLUS BEAU BUT", 384, 806, 710, 130, "#F2C23A"); ecrire(c, "DE LA LIGUE DES CHAMPIONS", 384, 926, 700, 90, "#FFFFFF"); user(c, 768, 1024, 4, 0.35);
 });
 /** Page intérieure : colonnes de texte grises (illisibles exprès) et, au choix, un cadre vide avec un point d'interrogation. */
 export const texPage = (g: number, quest = false): THREE.CanvasTexture => texture(`gla-page|${g}|${quest}`, 768, 1024, (c) => {
@@ -90,4 +90,27 @@ export const texBuee = (): THREE.CanvasTexture => texture("gla-buee", 512, 512, 
 export const texContrat = (k: number): THREE.CanvasTexture => texture(`gla-contrat|${Math.round(k * 10)}`, 700, 900, (c) => {
   c.fillStyle = "#FBF8F0"; c.fillRect(0, 0, 700, 900); ecrire(c, "CONTRAT", 350, 90, 420, 90, "#26304E"); c.fillStyle = "rgba(50,46,60,0.4)"; for (let y = 180; y < 620; y += 34) c.fillRect(70, y, 560 - ((y * 13) % 120), 12);
   ecrire(c, "2001", 170, 690, 200, 70, "#26304E", undefined, MAIN); c.strokeStyle = "#1E3AA8"; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); const n = Math.round(60 * k); for (let i = 0; i <= n; i++) { const u = i / 60; c.lineTo(330 + 300 * u, 780 + 46 * Math.sin(u * 17) * (1 - 0.6 * u)); } c.stroke();
+});
+
+/** Blanc de l'œil et paupières : fond de la macro (l'iris et la pupille sont en volume). */
+export const texBlanc = (): THREE.CanvasTexture => texture("gla-blanc", 1024, 1024, (c) => {
+  const G = c.createRadialGradient(512, 512, 120, 512, 512, 560); G.addColorStop(0, "#FFFFFF"); G.addColorStop(0.72, "#EEF2F8"); G.addColorStop(1, "#AAB4CE"); c.fillStyle = G; c.fillRect(0, 0, 1024, 1024);
+  c.strokeStyle = "rgba(214,90,90,0.28)"; c.lineCap = "round"; for (let i = 0; i < 14; i++) { const s = i % 2 ? 1 : -1; let x = 512 + s * 500, y = 330 + 26 * i; c.lineWidth = 3 + 3 * al(i); c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 5; k++) { x -= s * (26 + 22 * al(i * 7 + k)); y += (al(i * 11 + k) - 0.5) * 34; c.lineTo(x, y); } c.stroke(); }
+});
+/** Iris vert, fibres et anneau sombre (fond transparent). */
+export const texIris = (): THREE.CanvasTexture => texture("gla-iris", 1024, 1024, (c) => {
+  c.clearRect(0, 0, 1024, 1024); c.save(); c.beginPath(); c.arc(512, 512, 506, 0, 7); c.clip();
+  const G = c.createRadialGradient(512, 512, 150, 512, 512, 506); G.addColorStop(0, "#C8B868"); G.addColorStop(0.3, "#8AB070"); G.addColorStop(0.72, "#4E7E4E"); G.addColorStop(0.92, "#2A4A34"); G.addColorStop(1, "#14241C"); c.fillStyle = G; c.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 190; i++) { const a = (i / 190) * 6.2832 + 0.02 * al(i), r0 = 170 + 60 * al(i * 3), r1 = 340 + 140 * al(i * 5); c.strokeStyle = i % 3 ? "rgba(226,232,160,0.3)" : "rgba(24,50,34,0.4)"; c.lineWidth = 2 + 4 * al(i * 7); c.beginPath(); c.moveTo(512 + Math.cos(a) * r0, 512 + Math.sin(a) * r0); c.lineTo(512 + Math.cos(a + 0.03) * r1, 512 + Math.sin(a + 0.03) * r1); c.stroke(); }
+  c.restore();
+});
+/** Carte ou écran : une grande ligne et une petite. */
+export const texGrand = (gros: string, petit: string, fond = "#14203E", encre = "#FFFFFF", c2 = "#F2C23A"): THREE.CanvasTexture => texture(`gla-grand|${gros}|${petit}|${fond}`, 1024, 376, (c) => {
+  c.fillStyle = fond; c.fillRect(0, 0, 1024, 376); c.fillStyle = c2; c.fillRect(0, 0, 1024, 16); c.fillRect(0, 360, 1024, 16);
+  ecrire(c, gros, 512, petit ? 150 : 192, 940, petit ? 190 : 260, encre); if (petit) ecrire(c, petit, 512, 296, 880, 100, c2);
+});
+/** Cadran de montre : deux aiguilles, aucun chiffre lisible (l'heure exacte n'est pas une information). */
+export const texMontre = (a: number): THREE.CanvasTexture => texture(`gla-montre|${Math.round(a * 40)}`, 256, 256, (c) => {
+  c.fillStyle = "#F6F4EE"; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill(); c.strokeStyle = "#22242C"; c.lineWidth = 9; c.stroke(); for (let i = 0; i < 12; i++) { const t = (i / 12) * 6.2832; c.lineWidth = i % 3 ? 5 : 10; c.beginPath(); c.moveTo(128 + Math.cos(t) * 96, 128 + Math.sin(t) * 96); c.lineTo(128 + Math.cos(t) * 114, 128 + Math.sin(t) * 114); c.stroke(); }
+  for (const [t, l, w, q] of [[a, 92, 5, "#C8262E"], [-0.6, 70, 11, "#22242C"], [2.6, 46, 13, "#22242C"]] as Array<[number, number, number, string]>) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); c.moveTo(128, 128); c.lineTo(128 + Math.cos(t) * l, 128 + Math.sin(t) * l); c.stroke(); }
 });
