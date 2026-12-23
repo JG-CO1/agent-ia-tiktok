@@ -1,0 +1,478 @@
+{
+ "titre": "Ma mère m'a ramené au magasin… et j'suis plus sous garantie 😂",
+ "duree_s": 66.84,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 145,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le retour",
+   "debut_s": 0,
+   "fin_s": 3.33,
+   "texte": "Wesh… ma mère est en train d'me rendre au magasin.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Wesh… ma mère est en train d'me rendre au magasin.",
+     "debut_s": 0.07,
+     "fin_s": 3.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.65,
+     "image": "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.65,
+     "duree_s": 1.62,
+     "image": "« …d'me rendre au magasin » : bip en plein front"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Remboursement",
+   "debut_s": 3.33,
+   "fin_s": 8.48,
+   "texte": "Bonjour. C'est pour un échange ? Un remboursement. Un REMBOURSEMENT ?!",
+   "repliques": [
+    {
+     "qui": "vendeuse",
+     "texte": "Bonjour. C'est pour un échange ?",
+     "debut_s": 3.33,
+     "fin_s": 5.66
+    },
+    {
+     "qui": "mere",
+     "texte": "Un remboursement.",
+     "debut_s": 5.53,
+     "fin_s": 7.06
+    },
+    {
+     "qui": "theo",
+     "texte": "Un REMBOURSEMENT ?!",
+     "debut_s": 6.93,
+     "fin_s": 8.46
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.27,
+     "duree_s": 2.2,
+     "image": "la vendeuse, blasée, éclate sa bulle : « C'est pour un échange ? »"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.47,
+     "duree_s": 1.4,
+     "image": "« Un remboursement. » : le ticket claque sur le comptoir"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 6.87,
+     "duree_s": 1.55,
+     "image": "« Un REMBOURSEMENT ?! »"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le problème",
+   "debut_s": 8.48,
+   "fin_s": 17.28,
+   "texte": "Il a quoi, comme problème ? Il range rien. Il répond. Et il s'allume pas avant midi. C'est FAUX ! Des fois, c'est treize heures !",
+   "repliques": [
+    {
+     "qui": "vendeuse",
+     "texte": "Il a quoi, comme problème ?",
+     "debut_s": 8.48,
+     "fin_s": 10.41
+    },
+    {
+     "qui": "mere",
+     "texte": "Il range rien. Il répond. Et il s'allume pas avant midi.",
+     "debut_s": 10.41,
+     "fin_s": 14.34
+    },
+    {
+     "qui": "theo",
+     "texte": "C'est FAUX ! Des fois, c'est treize heures !",
+     "debut_s": 14.21,
+     "fin_s": 17.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 8.42,
+     "duree_s": 1.93,
+     "image": "« Il a quoi, comme problème ? » : elle prend des notes"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 10.35,
+     "duree_s": 2.04,
+     "image": "« Il range rien. » : le sac vidé, la chaussette"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 12.39,
+     "duree_s": 1.76,
+     "image": "« Il s'allume pas avant midi. » : clic, clic… clic"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 14.15,
+     "duree_s": 3.07,
+     "image": "« C'est FAUX ! » debout sur le comptoir ; « treize heures », très fier"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Il mord",
+   "debut_s": 17.28,
+   "fin_s": 21.32,
+   "texte": "Vous avez essayé d'lui enlever l'téléphone ? Il mord.",
+   "repliques": [
+    {
+     "qui": "vendeuse",
+     "texte": "Vous avez essayé d'lui enlever l'téléphone ?",
+     "debut_s": 17.28,
+     "fin_s": 19.61
+    },
+    {
+     "qui": "mere",
+     "texte": "Il mord.",
+     "debut_s": 19.68,
+     "fin_s": 21.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 17.22,
+     "duree_s": 2.4,
+     "image": "le gant avance vers le téléphone ; Théo grogne"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.62,
+     "duree_s": 1.64,
+     "image": "« Il mord. »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La garantie",
+   "debut_s": 21.32,
+   "fin_s": 29.08,
+   "texte": "Quatorze ans… Ah non. Il est plus sous garantie. HA ! Par contre, j'peux vous prêter celui-là.",
+   "repliques": [
+    {
+     "qui": "vendeuse",
+     "texte": "Quatorze ans… Ah non. Il est plus sous garantie.",
+     "debut_s": 21.32,
+     "fin_s": 25.17
+    },
+    {
+     "qui": "theo",
+     "texte": "HA !",
+     "debut_s": 25.04,
+     "fin_s": 26.25
+    },
+    {
+     "qui": "vendeuse",
+     "texte": "Par contre, j'peux vous prêter celui-là.",
+     "debut_s": 26.32,
+     "fin_s": 28.81
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 21.26,
+     "duree_s": 2.24,
+     "image": "« Quatorze ans… Ah non. » : l'étiquette est sous la basket"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 23.5,
+     "duree_s": 2.76,
+     "image": "tampon en plein front ; « HA ! »"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 26.26,
+     "duree_s": 1.12,
+     "image": "« Par contre… » : le gros bouton rouge"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 27.38,
+     "duree_s": 1.64,
+     "image": "« …prêter celui-là. » : le modèle parfait glisse hors du rideau"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le modèle parfait",
+   "debut_s": 29.08,
+   "fin_s": 36.03,
+   "texte": "Bonjour, mère. J'ai rangé votre parking. Oh, il est BIEN, lui ! C'est QUI, ce fayot ?!",
+   "repliques": [
+    {
+     "qui": "parfait",
+     "texte": "Bonjour, mère. J'ai rangé votre parking.",
+     "debut_s": 29.08,
+     "fin_s": 31.81
+    },
+    {
+     "qui": "mere",
+     "texte": "Oh, il est BIEN, lui !",
+     "debut_s": 31.78,
+     "fin_s": 33.95
+    },
+    {
+     "qui": "theo",
+     "texte": "C'est QUI, ce fayot ?!",
+     "debut_s": 33.9,
+     "fin_s": 35.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 29.02,
+     "duree_s": 1.12,
+     "image": "« Bonjour, mère. » : ting"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 30.14,
+     "duree_s": 1.58,
+     "image": "« J'ai rangé votre parking. »"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 31.72,
+     "duree_s": 2.12,
+     "image": "« Oh, il est BIEN, lui ! » : elle fond"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 33.84,
+     "duree_s": 2.13,
+     "image": "« C'est QUI, ce fayot ?! »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "En rayon",
+   "debut_s": 36.03,
+   "fin_s": 46.87,
+   "texte": "Et moi, frérot, ils m'ont mis en rayon. Avec une étiquette. Moins soixante-dix pour cent, le sang ! Il est un peu rayé, non ? J'SUIS PAS RAYÉ, MADAME !",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et moi, frérot, ils m'ont mis en rayon. Avec une étiquette. Moins soixante-dix pour cent, le sang !",
+     "debut_s": 36.03,
+     "fin_s": 42.2
+    },
+    {
+     "qui": "cliente",
+     "texte": "Il est un peu rayé, non ?",
+     "debut_s": 42.27,
+     "fin_s": 44.2
+    },
+    {
+     "qui": "theo",
+     "texte": "J'SUIS PAS RAYÉ, MADAME !",
+     "debut_s": 44.07,
+     "fin_s": 46
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 35.97,
+     "duree_s": 2.36,
+     "image": "« ils m'ont mis en rayon » : derrière la vitre"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 38.33,
+     "duree_s": 3.88,
+     "image": "« Avec une étiquette. Moins soixante-dix pour cent ! »"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 42.21,
+     "duree_s": 1.8,
+     "image": "la cliente et sa loupe, vues de l'intérieur de la boîte"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 44.01,
+     "duree_s": 2.8,
+     "image": "« J'SUIS PAS RAYÉ, MADAME ! »… et le noir"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Trois heures du matin",
+   "debut_s": 46.87,
+   "fin_s": 52.37,
+   "texte": "Mère. Il est trois heures. J'ai repassé vos plantes. AAAH !",
+   "repliques": [
+    {
+     "qui": "parfait",
+     "texte": "Mère. Il est trois heures. J'ai repassé vos plantes.",
+     "debut_s": 46.87,
+     "fin_s": 50.4
+    },
+    {
+     "qui": "mere",
+     "texte": "AAAH !",
+     "debut_s": 50.47,
+     "fin_s": 52
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 46.81,
+     "duree_s": 2,
+     "image": "noir complet, deux yeux ouverts au pied du lit"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 48.81,
+     "duree_s": 1.6,
+     "image": "la lampe : vapeur partout, plantes repassées, tout au carré"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 50.41,
+     "duree_s": 1.9,
+     "image": "« AAAH ! » : tout vibre… jusqu'à la rue"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Rendez-moi le mien",
+   "debut_s": 52.37,
+   "fin_s": 58.74,
+   "texte": "Rendez-moi l'mien ! Vite ! T'as craqué, hein ? Tais-toi, et monte dans l'caddie.",
+   "repliques": [
+    {
+     "qui": "mere",
+     "texte": "Rendez-moi l'mien ! Vite !",
+     "debut_s": 52.37,
+     "fin_s": 54.62
+    },
+    {
+     "qui": "theo",
+     "texte": "T'as craqué, hein ?",
+     "debut_s": 54.64,
+     "fin_s": 56.01
+    },
+    {
+     "qui": "mere",
+     "texte": "Tais-toi, et monte dans l'caddie.",
+     "debut_s": 56.06,
+     "fin_s": 58.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 52.31,
+     "duree_s": 2.27,
+     "image": "« Rendez-moi l'mien ! » : le caddie dérape"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 54.58,
+     "duree_s": 1.42,
+     "image": "« T'as craqué, hein ? »"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 56,
+     "duree_s": 2.68,
+     "image": "« Tais-toi, et monte dans l'caddie. »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le bon de réduc",
+   "debut_s": 58.74,
+   "fin_s": 62.92,
+   "texte": "Et l'pire, frérot… elle a utilisé un bon d'réduc.",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et l'pire, frérot… elle a utilisé un bon d'réduc.",
+     "debut_s": 58.74,
+     "fin_s": 62.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 58.68,
+     "duree_s": 1.6,
+     "image": "« Et l'pire, frérot… »"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 60.28,
+     "duree_s": 2.58,
+     "image": "« elle a utilisé un bon d'réduc. » : bip"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La question",
+   "debut_s": 62.92,
+   "fin_s": 65.82,
+   "texte": "Et toi, tes parents, ils t'auraient gardé ?",
+   "repliques": [
+    {
+     "qui": "theo",
+     "texte": "Et toi, tes parents, ils t'auraient gardé ?",
+     "debut_s": 62.92,
+     "fin_s": 65.57
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 62.86,
+     "duree_s": 3.96,
+     "image": "« Et toi, tes parents, ils t'auraient gardé ? » : l'autre glisse derrière"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tes parents, ils t'auraient gardé ?"
+}
