@@ -5,11 +5,16 @@ import {Film002, D002} from "./ep002";
 import {Film003, D003} from "./ep003";
 import {Film004, D004} from "./ep004";
 import {Film005, D005} from "./ep005";
+import {Mini002, Mini003, Mini004, Mini005} from "./minis";
 const Racine:React.FC=()=><>
   <Composition id="ep001" component={Duel} width={1080} height={1920} fps={30} durationInFrames={Math.round(D2*30)}/><Still id="mini-ep001" component={Mini001} width={1080} height={1920}/>
   <Composition id="ep002" component={Film002} width={1080} height={1920} fps={30} durationInFrames={Math.round(D002*30)} defaultProps={{}}/>
   <Composition id="ep003" component={Film003} width={1080} height={1920} fps={30} durationInFrames={Math.round(D003*30)} defaultProps={{}}/>
   <Composition id="ep004" component={Film004} width={1080} height={1920} fps={30} durationInFrames={Math.round(D004*30)} defaultProps={{}}/>
   <Composition id="ep005" component={Film005} width={1080} height={1920} fps={30} durationInFrames={Math.round(D005*30)} defaultProps={{}}/>
+  <Still id="mini-ep002" component={Mini002} width={1080} height={1920}/>
+  <Still id="mini-ep003" component={Mini003} width={1080} height={1920}/>
+  <Still id="mini-ep004" component={Mini004} width={1080} height={1920}/>
+  <Still id="mini-ep005" component={Mini005} width={1080} height={1920}/>
 </>;
 registerRoot(Racine);

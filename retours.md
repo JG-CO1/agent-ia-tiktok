@@ -3,3 +3,10 @@
 - 22 déc. 2026 : une vidéo par jour vers midi, avec miniature, titre et bio. Voix gratuite à valider par lui sur l'épisode 1.
 - Vidéos longues : concept « L'Ascenseur » proposé (VIDEOS-LONGUES.md), pas encore validé. Ne pas en produire sans son accord.
 - 22 déc. 2026 (23 h) : épisode 1 refusé. « Le hook est très mauvais, on se fait chier, il faut que ça bouge plus, un hook qui fait capter direct. » « Plus de mouvement, plus de lumière, plus de 3D, un meilleur background, plus d'effets spéciaux. » → nouveau style « cinéma », voir CLAUDE.md, valable pour TOUTES les vidéos.
+
+## 23 déc. 2026 (vocal)
+« Très bien, donc tu me lances 5 vidéos de ce format-là, on va les tester. »
+- Le style « cinéma » est validé pour un test de 5 vidéos : ep001 à ep005, livrées le 23 décembre.
+- Elles sont datées dans `journal.csv` du 23 au 27 décembre (une par jour), donc la tâche de 10 h 12 s'arrête toute seule jusqu'au 27.
+- **Le 28 : demander les chiffres d'abord** (vues, % regardé en moyenne, endroit où les gens partent), puis faire l'ep006 sur le modèle du sujet qui a le mieux marché. Repères : plus de 70 % regardé = on continue pareil ; moins de 50 % = on change le format, pas seulement le sujet.
+

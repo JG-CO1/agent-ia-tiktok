@@ -1,0 +1,54 @@
+{
+ "faits": [
+  [
+   "requin",
+   "6 morts par an en moyenne sur 10 ans, 9 en 2025 (attaques non provoquées)",
+   "floridamuseum.ufl.edu ISAF 2025, news.ufl.edu"
+  ],
+  [
+   "lion",
+   "200",
+   "sciencefocus.com"
+  ],
+  [
+   "hippopotame",
+   "500 (estimation très répandue, contestée par Our World in Data)",
+   "sciencefocus.com, discoverwildlife.com"
+  ],
+  [
+   "crocodile",
+   "1 000",
+   "sciencefocus.com, discoverwildlife.com"
+  ],
+  [
+   "chien (rage)",
+   "59 000",
+   "OMS via livescience.com, sciencefocus.com"
+  ],
+  [
+   "serpent",
+   "81 000 à 138 000",
+   "OMS"
+  ],
+  [
+   "moustique (paludisme)",
+   "634 000 morts en 2025",
+   "OMS, rapport mondial paludisme, décembre 2026"
+  ],
+  [
+   "moins de 5 ans",
+   "environ trois quarts des morts du paludisme en Afrique",
+   "OMS"
+  ],
+  [
+   "6 morts toutes les 5 minutes",
+   "634 000 / 525 600 minutes = 1,2 par minute",
+   "calcul"
+  ],
+  [
+   "humains (homicides)",
+   "400 000",
+   "sciencefocus.com"
+  ]
+ ]
+}

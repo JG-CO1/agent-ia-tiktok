@@ -39,13 +39,23 @@ Jaune #FFC400, encre #171A26, rouge #FF4524, crème #FFF3D6. Police : `public/po
 2. `episodes/<id>/data.json`, puis `script.json` (voir ep001). `[1945.|Mille neuf cent quarante-cinq.]` = affiché | prononcé. Voix : alterner 5 (homme) et 1 (femme). Vitesse vers 1.12.
 3. `python3 tools/voix.py <id>` : donne la durée et cale chaque mot. Réécrire si hors 65-80 s.
 4. `src/<id>/Scene.tsx` : **nouveau décor**, avec les briques de `src/lib` (ajouter les nouvelles briques utiles dans `src/lib`). Tout se cale sur la voix avec `deb/fin/mot`. Déclarer dans `src/Root.tsx`. `npm run types`.
-5. `bash tools/images.sh <id> essai1 "0 60 …"` : 16 à 24 images, les REGARDER, corriger. Mettre une image par moment fort et par coupe.
+5. `. tools/navigateur.sh; export NAV; node tools/images.mjs <id> essai1 auto 0.33` (2 images par plan, un seul navigateur, 1 à 3 min) ou une liste d'images `"0 60 …"` ; `python3 tools/mots.py <id>` avant. Les REGARDER, corriger. Mettre une image par moment fort et par coupe.
 6. `episodes/<id>/son.json` puis `python3 tools/son.py <id>` puis `python3 tools/controle.py <id> --son`.
 7. `bash tools/rendu.sh <id> v1` en arrière-plan (8 à 20 min). Reprend tout seul après une coupure.
 8. `src/<id>/Mini.tsx` + `bash tools/miniature.sh <id>` : **une seule** miniature 1080x1920, moins de 2 Mo, 2 à 4 mots énormes, rien d'important dans les 12 % du haut ni les 20 % du bas.
 9. `python3 tools/controle.py <id>` + regarder 12 images tirées de la vraie vidéo.
 10. `episodes/<id>/bio.txt` : titre (100 caractères maximum), description (accroche, question, source, « Voix de synthèse »), 5 hashtags, commentaire à épingler.
 11. Ligne dans `journal.csv`, sujet coché dans `sujets.md`, commit et push sur `gros-ecart` seulement.
+
+## Le studio (depuis les épisodes 2 à 5)
+- **Montage** : `src/lib/film.tsx`. `film(voix, ({deb})=>[[instant, plan, "segment", recul, inclinaison]…], premierPlan, hud?)`. `recul` 1,3 = caméra 30 % plus loin (presque toujours utile en vertical, viser 1,2 à 1,6) ; `inclinaison` négative = sujet plus haut à l'écran. Modèles : `src/ep002` (argent), `ep003` (course), `ep004` (arène), `ep005` (plongée avec jauge).
+- **Personnages** : `perso.tsx` (`theme` rouge, nuit, or, bleu, gris ; `acc` chapeau, barbe, lunettes, masque, casque, bandeau), `betes.tsx` (chat, lévrier, guépard, lion, hippo, croco, chien, mammouth, requin, moustique, serpent, faucon, baudroie, poisson pâle).
+- **Décors et objets** : `objets.tsx` (billets, pièces, piles, tour, maisons, colonnes, 1 000 cubes), `espace.tsx` (avion, bolide, station, capsule, sonde, Terre, stade, savane, nuages), `abysse.tsx` (eau, fosse, épave, méduse, poids, sac, montagne, déchets, jauge). Ne pas reprendre le même monde deux fois de suite.
+- Fond et brume d'une scène : `<Ambiance>` (cine.tsx), jamais `attach="background"` (reste noir).
+- Voix trop courte de 1 ou 2 s : `python3 tools/pause.py <id> segment=0.25 …`, sans refaire la voix. Un script de 14 segments courts fait 48 s : il en faut 16 à 18 pour passer 62 s.
+- « Ton chat ? » se prononce mal (« chatte ») : écrire « Et le chat ? ». Toujours lire la ligne « À RÉÉCOUTER ».
+- Plusieurs rendus : `bash tools/file.sh "ep003 v1" "ep004 v1"` les enchaîne.
+- Miniatures : `src/lib/affiche.tsx` + `src/minis/index.tsx` (grand visage en haut, 2 à 4 mots au milieu, victime en bas).
 
 ## Pièges déjà réglés
 - Couleurs : pour juger une image tirée de la vidéo, l'extraire en PNG (en JPG, ffmpeg fausse le jaune).
