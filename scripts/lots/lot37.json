@@ -102,5 +102,18 @@
     "pourquoi": "le scanner sur le front raconte le gag en une seconde, sans texte ; le mouvement de recul ajoute un deuxième gag (la mère tend le ticket)."
    }
   }
+ },
+ "remarques": {
+  "chat-cravate": {
+   "corrections": [
+    "les planches des 32 plans ont été relues : chat, cravate, visages et mots restent lisibles",
+    "les images qui s'enchaînent vite (il dort, il mange, il s'ennuie ; les quatre saisons des deux amis) ont été relues image par image : ce sont des coupes voulues, sans image parasite"
+   ],
+   "limites": [
+    "deux contacts moyens relevés par le détecteur de physique, aucun grave",
+    "dans quatre plans, une partie d'un corps sort du cadre (Albert à 33,4 s, Marcel à 44,1 s quand la caméra descend vers le chaton caché à ses pieds, ce qui est voulu, Jade à 64,3 s et 66,8 s)"
+   ]
+  },
+  "lot": []
  }
 }
