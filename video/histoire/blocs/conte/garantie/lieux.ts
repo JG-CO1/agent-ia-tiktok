@@ -1,7 +1,7 @@
 /** « Garantie » — les lieux : comptoir des retours, rayon d'ados en boîte, chambre rangée au carré, parking rangé par couleurs, maison la nuit ; objets mobiles solides ; lumières. */
 import { PI, alea, k01, tr, type V3 } from "../fleurs/poses";
 import { ECLAIRAGES, type Eclairage } from "../atelier/Scene";
-import { affiche, arbre, lampadaire, lit, maison, mur, nuance, repere, sol, tapis } from "../atelier/decors";
+import { affiche, arbre, lampadaire, lit, maison, mur, nuance, repere, sol, suspension, tapis } from "../atelier/decors";
 import { bx, cable, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { texPanneau } from "../atelier/toile";
 import { BOITE, E, H, HC, LIT_H, PAS, PC, SOCLE, TAPIS, V3P, YB, type Donnees, type Lieu } from "./histoire";
@@ -32,7 +32,9 @@ function retours(): ListeO {
   mur(L, [-8, 11], [-8, -14.5], PLAF, { c: "#7ACCF0", soubassement: { h: 1.1, c: "#FFFFFF", k: "lisse" } }); mur(L, [8, -14.5], [8, 11], PLAF, { c: "#7ACCF0", soubassement: { h: 1.1, c: "#FFFFFF", k: "lisse" } });
   for (const z of [-11.5, -7.6, -3.7]) { gondole(L, [-6.9, 0, z], PI / 2, 3.4, 3.7, z + 40); gondole(L, [3.9, 0, z - 1.2], -PI / 2, 3.4, 3.7, z + 80); }
   gondole(L, [0.4, 0, -13.7], 0, 5.2, 3.4, 12);
-  for (const [x, y, z, r, s] of [[-7.78, 4.7, -5.5, PI / 2, "SOLDES"], [-7.78, 4.7, -9.8, PI / 2, "−50 %"], [0.4, 4.9, -14.28, 0, "TOUT DOIT PARTIR"]] as Array<[number, number, number, number, string]>) affiche(L, [x, y, z], r, [3.4, 1.15], texPanneau({ lignes: [s], fond: "#F01E36", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.34, neuf: true }), 0.02);
+  for (const [x, y, z, r, s] of [[-7.78, 4.7, -5.5, PI / 2, "SOLDES"], [-7.78, 4.7, -9.8, PI / 2, "−50 %"], [0.4, 4.9, -14.28, 0, "ADOS REPRIS ICI"]] as Array<[number, number, number, number, string]>) affiche(L, [x, y, z], r, [3.4, 1.15], texPanneau({ lignes: [s], fond: "#F01E36", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.34, neuf: true }), 0.02);
+  // suspensions allumées au-dessus de l'allée
+  for (const z of [-4.6, -7.8, -11.0]) for (const x of [-2.5, 1.9]) suspension(L, [x, 4.75, z], PLAF, x < 0 ? "#F01E36" : "#FFD21E");
   // poteaux et sangles de la file
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const z = -2.7 - i * 2.2, x = -0.55 - 0.32 * i + s * 1.35; cy(L, [x, 0.04, z], [0.5, 0.08, 0.5], "#8A92A4", "metal", undefined, null, undefined, N); cy(L, [x, 0.7, z], [0.1, 1.4, 0.1], "#C8CEDA", "metal", undefined, null, undefined, N); sp(L, [x, 1.44, z], [0.16, 0.16, 0.16], "#C8CEDA", "metal"); if (i < 4) cable(L, [x, 1.3, z], [x - 0.32, 1.3, z - 2.2], 0.14, 0.07, "#2E5AD8", 6); }
   // panneau RETOURS suspendu juste derrière le comptoir
@@ -73,7 +75,8 @@ function rayonS(): ListeO {
   for (let i = 0; i < 17; i++) { const h = 0.9 + 0.7 * alea(i * 3), x = -6.4 + i * 0.8; bx(L, [x, YB + 3.48 + h / 2, -0.1], [0.72, h, 0.8], COUL[i % 7], "papier", undefined, null, undefined, N); bx(L, [x, YB + 3.48 + h * 0.55, 0.305], [0.44, h * 0.4, 0.012], "#FFFFFF", "papier", undefined, null, undefined, N); }
   // l'allée d'en face (vue de l'intérieur de la boîte)
   bx(L, [0, 3.4, 8.9], [18, 7, 0.2], "#7ACCF0", "platre", undefined, null, undefined, "mur"); for (const x of [-4.6, 0, 4.6]) gondole(L, [x, 0, 8.2], PI, 4.3, 4.1, 30 + x);
-  affiche(L, [0.3, 5.3, 8.76], PI, [3.6, 1.2], texPanneau({ lignes: ["RAYON ADOS"], fond: "#F01E36", encre: "#FFFFFF", bord: "#FFFFFF", ratio: 0.333, neuf: true }), 0);
+  for (const x of [-1.2, 1.2]) tube(L, [0.5 + x, 4.2, 6.9], [0.5 + x, PLAF, 6.9], 0.04, "#8A92A4", "metal");
+  bx(L, [0.5, 3.86, 6.9], [2.9, 0.8, 0.08], "#FFD21E", "lisse", undefined, null, undefined, N); pq(L, [0.5, 3.86, 6.85], [2.8, 0.72], texPanneau({ lignes: ["NE PAS NOURRIR"], fond: "#FFD21E", encre: "#1A1C24", bord: "#1A1C24", ratio: 0.257, neuf: true }), { r: [0, PI, 0] });
   guirlande(L, [-6, 5.9, 6.4], [6, 5.8, 6.4], 0.9, 22, 0);
   for (const s of [-1, 1]) { bx(L, [s * 8.6, 3.4, 3.5], [0.2, 7, 13], "#8AD4F4", "platre", undefined, null, undefined, "mur"); }
   // une main tendue de panier et des cartons au bout du rayon
@@ -122,7 +125,7 @@ function parking(): ListeO {
   // et pliées en piles, comme des pulls
   for (let i = 0; i < 7; i++) for (let k = 0; k < 4; k++) voiture(L, tr(null, [-9.6 + i * 3.2, k * 1.36, -13.4], [0, PI / 2, 0]), nuance(COUL[i], 1.12 - 0.12 * k), N);
   // la façade du magasin, à droite de l'allée ; caddies emboîtés
-  bx(L, [0, 4.6, -21], [40, 9.2, 0.6], "#6AC4EC", "platre", undefined, null, undefined, N); bx(L, [0, 8.6, -20.6], [40, 1.2, 0.3], "#F01E36", "lisse", undefined, null, undefined, N); for (let i = 0; i < 8; i++) bx(L, [-15.7 + i * 4.5, 3.6, -20.66], [3.6, 4.2, 0.1], "#FFF0C8", "lum", undefined, null, 0.95, N);
+  bx(L, [0, 3.3, -21], [40, 6.6, 0.6], "#6AC4EC", "platre", undefined, null, undefined, N); bx(L, [0, 6.3, -20.6], [40, 0.9, 0.3], "#F01E36", "lisse", undefined, null, undefined, N); for (let i = 0; i < 8; i++) bx(L, [-15.7 + i * 4.5, 3.6, -20.66], [3.6, 4.2, 0.1], "#FFF0C8", "lum", undefined, null, 0.95, N);
   for (let i = 0; i < 7; i++) caddie(L, tr(null, [-4.6, 0, 0.6 - i * 0.62], [0, 0, 0]));
   for (let i = 0; i < 34; i++) { const s = i % 2 ? 1 : -1, g = i * 3.1; sp(L, [s * (5.9 + 1.4 * alea(g)), 0.1, 5 - i * 0.7], [1.3 + alea(g * 3), 0.6 + 0.5 * alea(g * 5), 1.4], "#FFFFFF", "neige"); }
   for (const [x, z, r] of [[-5.9, -3.6, PI / 2], [5.9, -3.2, -PI / 2]]) lampadaire(L, [x, 0, z], r, 0, 6.2);
@@ -151,15 +154,15 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
 // ------------------------------------------------------------------ Lumières
 export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const p = H.seg(d, T), e = E(d), J = ECLAIRAGES.jour, I = ECLAIRAGES.interieur;
-  const mag: Eclairage = { ...I, envI: 0.42, hemi: ["#FFFFFF", "#C8B8D8", 1.02], soleil: { dir: [0.45, 0.95, 0.7], c: "#FFF4E2", i: 1.75, ombre: 0.55 }, appoint: ["#FFF6EC", 0.24], lampes: [{ p: [-0.6, 4.6, 2.6], c: "#FFF2E0", i: 12, dd: 9 }, { p: [0, 4.8, -5.2], c: "#FFF6F0", i: 14, dd: 10 }] };
+  const mag: Eclairage = { ...I, envI: 0.42, hemi: ["#FFFFFF", "#C8B0D8", 0.84], soleil: { dir: [0.55, 0.8, 0.62], c: "#FFEFD4", i: 2.15, ombre: 0.78 }, appoint: ["#FFF6EC", 0.24], lampes: [{ p: [-0.6, 4.6, 2.6], c: "#FFF2E0", i: 12, dd: 9 }, { p: [0, 4.8, -5.2], c: "#FFF6F0", i: 14, dd: 10 }] };
   if (ou === "noir") return { ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#010104", mil: "#010104", hor: "#020208", nuit: 0, nuages: 0, halo: 0, disque: 0 }, envI: 0.0, hemi: ["#05060C", "#020206", 0.05], soleil: { dir: [0, 1, 0.2], c: "#101830", i: 0, ombre: 0 }, appoint: ["#101830", 0] };
   if (ou === "chambre") { const v = 1 + 0.1 * Math.sin(T * 41) * (T > e.cri ? 1 : 0), k = p === "s8p2" ? k01(T, e.lampe, e.lampe + 0.09) : 1; return { ...ECLAIRAGES.interieurNuit, envI: 0.26, hemi: ["#D8C0F0", "#A86A7A", 0.72 * k], soleil: { dir: p === "s8p2" ? [-0.3, 0.85, -0.7] : [0.35, 0.85, 0.65], c: "#FFD8A8", i: 1.25 * k * v, ombre: 0.55 }, appoint: ["#FFE2C0", 0.3 * k], lampes: [{ p: [-1.95, 2.0, -2.7], c: "#FFC070", i: 9 * k * v, dd: 7 }, { p: [1.95, 2.0, -2.7], c: "#FFC070", i: 9 * k * v, dd: 7 }, { p: [0, 3.9, 2.5], c: "#FFE6C8", i: 11 * k, dd: 8 }] }; }
-  if (ou === "dehors") return { ...ECLAIRAGES.nuit, envI: 0.35, hemi: ["#8AA0E8", "#4A5A9A", 0.85], soleil: { dir: [-0.5, 0.8, 0.6], c: "#C0D0FF", i: 1.35, ombre: 0.6 }, lampes: [{ p: [0, 2.2, 3.4], c: "#FFC870", i: 26, dd: 12 }, { p: [3.4, 4.6, 5.0], c: "#FFD8A0", i: 14, dd: 9 }] };
-  if (ou === "parking" || ou === "sortie") return { ...J, envI: 0.55, hemi: ["#DCEEFF", "#B8B0C8", 0.95], soleil: { dir: [0.45, 0.7, 0.75], c: "#FFF0D0", i: 2.3, ombre: 0.6 }, appoint: ["#FFF6EA", 0.2] };
-  if (ou === "rayon" || ou === "rayonMatin") { const m = ou === "rayonMatin"; return { ...mag, hemi: ["#FFFFFF", m ? "#D8C0C8" : "#C8B8E0", 1.0], soleil: { dir: p === "s7p3" ? [-0.4, 0.8, -0.6] : [-0.35, 0.75, 0.9], c: "#FFF4E2", i: 1.7, ombre: 0.5 }, lampes: [{ p: [0, 2.9, 0.42], c: "#FFF2DC", i: p === "s7p3" ? 2 : 3.2, dd: 4 }, { p: [-PAS, 2.9, 0.42], c: "#FFF2DC", i: 2.6, dd: 4 }, { p: [PAS, 2.9, 0.42], c: "#FFF2DC", i: 2.6, dd: 4 }, { p: [0.4, 4.6, 3.4], c: "#FFF6EC", i: 12, dd: 8 }] }; }
+  if (ou === "dehors") return { ...ECLAIRAGES.nuit, ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#0E1848", mil: "#2A3E86", hor: "#5A6EB8", nuages: 0.85, halo: 0.5, disque: 1 }, envI: 0.35, hemi: ["#8AA0E8", "#4A5A9A", 0.85], soleil: { dir: [-0.5, 0.8, 0.6], c: "#C0D0FF", i: 1.35, ombre: 0.6 }, lampes: [{ p: [0, 2.2, 3.4], c: "#FFC870", i: 26, dd: 12 }, { p: [3.4, 4.6, 5.0], c: "#FFD8A0", i: 14, dd: 9 }] };
+  if (ou === "parking" || ou === "sortie") return { ...J, ciel: { ...J.ciel, zen: "#2E78D0", mil: "#7ABCEE", hor: "#FFE8C8", nuages: 0.95, halo: 0.4 }, envI: 0.5, hemi: ["#CFE6FF", "#B0A4C0", 0.8], soleil: { dir: [0.72, 0.46, 0.66], c: "#FFDDA4", i: 2.7, ombre: 0.8 }, appoint: ["#FFF6EA", 0.2] };
+  if (ou === "rayon" || ou === "rayonMatin") { const m = ou === "rayonMatin"; return { ...mag, hemi: ["#FFFFFF", m ? "#D8C0C8" : "#C8B8E0", 0.84], soleil: { dir: p === "s7p3" ? [-0.4, 0.8, -0.6] : [-0.45, 0.72, 0.85], c: "#FFEFD4", i: 2.05, ombre: 0.74 }, lampes: [{ p: [0, 2.9, 0.42], c: "#FFF2DC", i: p === "s7p3" ? 2 : 3.2, dd: 4 }, { p: [-PAS, 2.9, 0.42], c: "#FFF2DC", i: 2.6, dd: 4 }, { p: [PAS, 2.9, 0.42], c: "#FFF2DC", i: 2.6, dd: 4 }, { p: [0.4, 4.6, 3.4], c: "#FFF6EC", i: 12, dd: 8 }] }; }
   // la vitrine s'allume autour du modèle parfait
   if (p === "s5p4" || p === "s6p1") return { ...mag, hemi: ["#FFF2FF", "#B8A0D8", 0.8], soleil: { dir: [-0.4, 0.9, 0.9], c: "#FFF6E0", i: 1.7, ombre: 0.5 }, lampes: [{ p: [TAPIS.x, 3.6, TAPIS.z0 - 1.6], c: "#FFE8A8", i: 30, dd: 10 }, { p: [TAPIS.x - 1.6, 4.2, 4.4], c: "#FFF6E4", i: 14, dd: 8 }] };
   if (p === "s4p1") return { ...mag, lampes: [...mag.lampes!, { p: [0, 2.15, 1.0], c: "#8AD0FF", i: 1.6, dd: 3 }] };
-  if (ou === "matin") return { ...mag, hemi: ["#FFF6EC", "#C8B0D0", 1.0], soleil: { dir: [0.5, 0.75, 0.7], c: "#FFE8C4", i: 1.9, ombre: 0.55 } };
+  if (ou === "matin") return { ...mag, hemi: ["#FFF6EC", "#C8A8D0", 0.8], soleil: { dir: [0.62, 0.62, 0.68], c: "#FFDFAE", i: 2.35, ombre: 0.8 } };
   return mag;
 }

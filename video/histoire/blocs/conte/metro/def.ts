@@ -8,23 +8,24 @@ import { chaise, repere } from "../atelier/decors";
 import { PI, borne, fen, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { POUSSETTE, cleM, gens, sqDe } from "./acteurs";
 import { effets } from "./effets";
-import { E, H, HP, PAPA_D, PORTE, TAB, balance, chemin, gare, penche, portes, rameX, seg, vague, type Donnees, type Plan } from "./histoire";
+import { E, H, HP, PAPA_D, PORTE, TAB, balance, chemin, gare, penche, portes, rameX, seg, tourne, vague, type Donnees, type Plan } from "./histoire";
 import { ampoule, appart, cabine, cuisine, dehors, H_TC, motFrigo, portesAppart, PORTE_AP, roue, tableauBord, TABLE_C, voie } from "./lieux";
 import { N, add, al, decale } from "./outils";
 import { battants, eclatTunnel, poignees, porteCabine, rame } from "./rame";
+import { texEnseigne } from "./toile";
 import { bol, gobelet, lampe, livre, petiteTable, stationFete, stationNoire, thermos, type SpecTable } from "./station";
 
 const LIEU: Record<Plan, string> = {
-  trinque: "quai", part: "quai", nuit: "voie", leve: "appart", croise: "appart", mot: "cuisine", lit: "cuisine", rame: "rame", fermee: "quai", noire: "rame", sauf: "rame", lampe: "rame", bol: "rame", pfiou: "rame",
-  matins: "rame", duo: "rame", nappe: "quai", moustache: "quai", wagon: "rame", lundi: "rame", mardi: "rame", front: "rame", mercredi: "rame", freine: "roue", portes: "arret", voix: "arret", reveil: "fete", lui: "fete", calin: "fete", cabine: "cabine", bols: "cuisine", question: "fete",
+  trinque: "quai", part: "quai", nuit: "voie", leve: "appart", croise: "appart", mot: "cuisine", lit: "cuisine", rame: "rame", fermee: "quai", noire: "rame", lampe: "rame", table: "rame", pere: "rame", pfiou: "rame",
+  matins: "rame", duo: "rame", cafe: "quai", nappe: "quai", moustache: "quai", wagon: "rame", lundi: "rame", front: "rame", mercredi: "rame", roue: "roue", arret: "rame", voix: "rame", reveil: "fete", lui: "fete", cabine: "cabine", rails: "cabine", bols: "cuisine", question: "fete",
 };
-export const lieu = (d: Donnees, T: number): string => { const s = seg(d, T), e = E(d); if (s === "duo") return T < e.lui2 ? "rame" : "quai"; if (s === "freine") return T < e.inter ? "roue" : "rame"; return LIEU[s]; };
+export const lieu = (d: Donnees, T: number): string => LIEU[seg(d, T)];
 
 const cache = new Map<string, ListeO>(), VIDE = liste();
 function fixe(ou: string): ListeO {
   const m = cache.get(ou); if (m) return m; let L: ListeO = VIDE;
   if (ou === "quai") L = stationNoire(); else if (ou === "rame") L = rame(); else if (ou === "voie") L = voie(); else if (ou === "appart") L = appart(); else if (ou === "cuisine") L = cuisine(); else if (ou === "cabine") L = cabine();
-  else if (ou === "arret" || ou === "fete") { L = liste(); decale(L, rame(), 0); decale(L, ou === "arret" ? stationNoire() : stationFete(), 0); }
+  else if (ou === "fete") { L = liste(); decale(L, rame(), 0); decale(L, stationFete(), 0); }
   cache.set(ou, L); return L;
 }
 /** La poussette du bébé. */
@@ -36,8 +37,8 @@ function poussette(L: ListeO): void {
 function tableDe(s: Plan, d: Donnees, T: number): SpecTable & { c: V3 } | null {
   const e = E(d);
   if (s === "trinque" || s === "part") return { c: TAB.pres, lampe: 1, nappe: "#3E6EC0", croissants: true };
-  if (s === "lampe" || s === "bol") return { c: TAB.loin, lampe: 1, nappe: null };
-  if (s === "matins" || s === "duo") return { c: TAB.mid, lampe: 1, nappe: null, fleurs: s === "matins" };
+  if (s === "lampe" || s === "table" || s === "pere") return { c: TAB.loin, lampe: 1, nappe: null };
+  if (s === "matins" || s === "cafe") return { c: TAB.mid, lampe: 1, nappe: null, fleurs: s === "matins" };
   if (s === "nappe") return { c: TAB.mid, lampe: undefined, nappe: "#D8362E", leve: 1 - k01(T, e.nappe, e.posee) };
   if (s === "moustache") return { c: TAB.mid, lampe: 1, nappe: "#D8362E", livre: true };
   if (s === "wagon") return { c: TAB.pres, lampe: 1, nappe: "#D8362E", livre: true, fleurs: true };
@@ -46,15 +47,15 @@ function tableDe(s: Plan, d: Donnees, T: number): SpecTable & { c: V3 } | null {
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d), g = gare(d, T);
   if (ou === "rame") {
-    battants(L, -PORTE, 1, 0); battants(L, PORTE, 1, 0); poignees(L, (i) => balance(d, T, i)); if (["rame", "bol", "pfiou", "sauf", "duo", "mercredi", "freine"].includes(s)) poussette(L);
+    battants(L, -PORTE, 1, 0); battants(L, PORTE, 1, portes(d, T)); poignees(L, (i) => balance(d, T, i)); if (["rame", "pfiou", "duo", "mercredi"].includes(s)) poussette(L);
     if (g !== null) decale(L, stationNoire(), g);
     if (s === "rame") thermos(L, tr(null, [0.42, 1.08, 1.98], [0, 0.4, 0], 0.62), true);
   }
-  if (ou === "arret" || ou === "fete") { const o = portes(d, T); battants(L, -PORTE, 1, ou === "fete" ? 1 : 0); battants(L, PORTE, 1, o); poignees(L, (i) => balance(d, T, i)); }
+  if (ou === "fete") { battants(L, -PORTE, 1, 1); battants(L, PORTE, 1, 1); poignees(L, (i) => balance(d, T, i)); }
   if (ou === "fete") porteCabine(L, s === "lui" ? k01(T, e.porteC, e.porteC + 0.45) : s === "reveil" ? 0 : 1);
   if (ou === "quai" && (s === "trinque" || s === "fermee")) { const x = rameX(d, T); if (Math.abs(x) < 34) { decale(L, rame(), x); const P = liste(); for (const q of [-PORTE, PORTE]) battants(P, q, 1, 0); if (s === "trinque") poignees(P, (i) => balance(d, T, i)); decale(L, P, x); } }
   const t0 = tableDe(s, d, T);
-  if (t0 && (ou === "quai" || ou === "rame") && !(s === "duo" && ou === "rame")) { const c = add(t0.c, [g ?? 0, 0, 0]); petiteTable(L, c, t0, add(c, PAPA_D)); if (s === "nappe") { // deux caisses : le livre sur l'une, la lampe sur l'autre
+  if (t0 && (ou === "quai" || ou === "rame")) { const c = add(t0.c, [g ?? 0, 0, 0]); petiteTable(L, c, t0, add(c, PAPA_D)); if (s === "nappe") { // deux caisses : le livre sur l'une, la lampe sur l'autre
       for (const x of [-1.42, 1.42]) { bx(L, [c[0] + x, 0.24, c[2] - 0.1], [0.92, 0.48, 0.92], "#A8743E", "bois", undefined, null, undefined, "caisse"); for (const y of [0.1, 0.38]) bx(L, [c[0] + x, y, c[2] - 0.575], [0.94, 0.1, 0.05], "#C48E54", "bois", undefined, null, undefined, N); }
       livre(L, tr(null, [c[0] - 1.42, 0.58, c[2] - 0.1], [0.0, PI - 0.3, 0])); lampe(L, [c[0] + 1.42, 0.48, c[2] - 0.05], 1); } }
   if (ou === "voie") { // la grande clé
@@ -63,8 +64,8 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   if (ou === "appart") {
     const c = e.clac, matin = s === "leve" && T < e.soir;
     const bas = s === "leve" ? (matin ? 0 : 1.35 * fen(T, e.soir - 0.4, e.soir - 0.1, 90, 91)) : 1.45 * fen(T, c - 1.15, c - 0.75, c - 0.2, c), haut = s === "leve" ? 0 : 1.45 * fen(T, c - 1.3, c - 0.9, c - 0.2, c); portesAppart(L, bas, haut);
-    if (s === "leve" && !matin) { bx(L, [1.62, 0.98, -1.35], [2.3, 0.22, 1.42], "#4A6AA8", "tissu", undefined, null, undefined, N); bx(L, [0.52, 1.02, -1.35], [0.24, 0.26, 1.44], "#E8ECF2", "tissu", undefined, null, undefined, N); giletPatere(L); }
-    if (s === "leve" && T < e.debout + 0.02) { bx(L, [1.62, 4.05 + 0.94, -1.35], [2.3, 0.22, 1.4], "#F2A03A", "tissu", undefined, null, undefined, N); bx(L, [0.55, 4.05 + 0.98, -1.35], [0.24, 0.26, 1.42], "#FFF3DC", "tissu", undefined, null, undefined, N); }
+    if (s === "leve" && !matin) { bx(L, [0.72, 1.06, -1.35], [2.0, 0.44, 1.42], "#4A6AA8", "tissu", undefined, null, undefined, N); bx(L, [1.66, 1.07, -1.35], [0.22, 0.46, 1.44], "#E8ECF2", "tissu", undefined, null, undefined, N); giletPatere(L); }
+    if (s === "leve" && T < e.debout + 0.02) { bx(L, [1.0, 4.05 + 1.0, -1.35], [1.75, 0.38, 1.4], "#F2A03A", "tissu", undefined, null, undefined, N); bx(L, [1.82, 4.05 + 1.0, -1.35], [0.2, 0.4, 1.42], "#FFF3DC", "tissu", undefined, null, undefined, N); }
     void PORTE_AP;
   }
   if (ou === "cuisine") {
@@ -73,10 +74,31 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
     if (s === "bols") { const y = H_TC + 0.015; bol(L, tr(null, [-1.72, y, TABLE_C[2] + 0.2], [0, 0.6, 0], 1.08), { ebreche: true, plein: "#4A2A18" }); bolEtoile(L, [-0.48, y, TABLE_C[2] + 0.22]); casquettePosee(L, [-2.02, y, TABLE_C[2] - 0.28]); cy(L, [-1.1, y + 0.02, TABLE_C[2] - 0.1], [0.6, 0.04, 0.6], "#F4EFE4", "lisse", undefined, null, undefined, N); for (let i = 0; i < 3; i++) bx(L, [-1.18 + 0.09 * i, y + 0.1 + 0.03 * i, TABLE_C[2] - 0.12 + 0.05 * i], [0.34, 0.09, 0.3], "#D89A4A", "mat", [0, 0.4 * i, 0.12], null, undefined, N); motFrigo(L, 1, T, 0.4); }
   }
   if (ou === "roue") roue(L, chemin(d, T));
-  if (ou === "cabine") tableauBord(L, T, k01(T, e.c.cabine + 0.3, e.c.cabine + 0.9));
+  if (ou === "cabine") tableauBord(L, T, s === "rails" ? 1 : k01(T, e.c.cabine + 0.3, e.c.cabine + 0.9));
   if (s === "question") { chaise(L, repere([-0.72, 0, 8.55], -0.12), undefined, "#C8604A", "bois", "#FFD84A"); void al; }
-  void HP; void H; void vague; void penche; void sp; void pq; void gobelet;
+  // enseignes qui racontent : FERMÉ → OUVERT, CHEZ PAPA, SANS ARRÊT → ARRÊT SURPRISE, POUR TOI
+  if (ou === "fete" || ou === "quai") enseigne(L, 0, tourne(d, T), ou === "quai" ? 0.62 : 1, T);
+  else if (g !== null) enseigne(L, g, 0, 0.5, T);
+  if (t0 && s !== "nappe" && s !== "wagon") { const c = add(t0.c, [g ?? 0, 0, 0]); if (s === "trinque" || s === "part") pancartePapa(L, add(c, [0.5, 2.42, -0.45]), 0.56); else pancartePapa(L, add(c, [1.15, 2.05, 0.1]), 0.85); }
+  if (ou === "rame" || ou === "fete" || s === "trinque") bandeaux(L, ou === "fete" || s === "voix" || (s === "arret" && T > e.stop + 0.25) ? "surprise" : "sans", ou === "quai" ? rameX(d, T) : 0, s === "arret" && T > e.stop + 0.05 && T < e.stop + 0.4 && Math.floor(T * 20) % 2 === 0);
+  void HP; void H; void vague; void penche; void sp; void gobelet;
   return L;
+}
+/** L'enseigne émaillée pendue à la voûte : un côté FERMÉ, l'autre OUVERT ; une chaîne a lâché tant que la station dort. */
+function enseigne(L: ListeO, dx: number, a: number, k: number, T: number): void {
+  const p: V3 = [dx + 1.6, 4.05, 5.6], w = a > 3 ? 0 : 0.1 * (1 - a / PI), M = tr(null, p, [0, -PI / 2 + a, 0.0]), Q = tr(M, [0, 0, 0], [0, 0, w + 0.012 * Math.sin(T * 1.3)]);
+  bx(L, [0, 0, 0], [2.5, 0.96, 0.1], k > 0.9 ? "#7A5A2A" : "#3E3222", "tole", undefined, Q, undefined, N); for (const [r, q] of [[0, "ferme"], [PI, "ouvert"]] as const) pq(L, [0, 0, r ? -0.056 : 0.056], [2.42, 0.9], texEnseigne(q, k), { r: [0, r, 0], M: Q, rug: 0.35 });
+  for (const s of [-1, 1]) { const h = pt(Q, [s * 1.05, 0.48, 0]); tube(L, h, [p[0], 6.7, p[2] + (s > 0 ? 1.05 : -1.05) * Math.cos(-PI / 2 + a) * 0 + (h[2] - p[2])], 0.05, "#5A5A56", "metal"); }
+}
+/** Le carton de papa au bout d'un manche : CHEZ PAPA (des deux côtés). */
+function pancartePapa(L: ListeO, p: V3, e: number): void {
+  const M = tr(null, p, [0, 0, -0.05], e); tube(L, [p[0], 0, p[2]], [p[0], p[1] + 0.3 * e, p[2]], 0.06, "#8A5E36", "bois"); cy(L, [p[0], 0.12, p[2]], [0.44, 0.24, 0.44], "#5A5A62", "tole", undefined, null, undefined, N);
+  bx(L, [0, 0, 0], [1.02, 0.66, 0.05], "#B98A54", "papier", undefined, M, undefined, N); for (const r of [0, PI]) pq(L, [0, 0, r ? -0.03 : 0.03], [1.0, 0.64], texEnseigne("papa"), { r: [0, r, 0], M, rug: 0.9 });
+}
+/** Bandeaux lumineux de la rame : au plafond (dans le sens de la marche) et au-dessus de la porte. */
+function bandeaux(L: ListeO, q: "sans" | "surprise", dx: number, eteint: boolean): void {
+  const o = { brut: eteint ? 0.15 : 1.15 }, X = dx - 2.05; bx(L, [X, 3.6, 0], [0.12, 0.42, 1.98], "#14161C", "tole", undefined, null, undefined, N); for (const s of [-1, 1]) pq(L, [X + s * 0.066, 3.6, 0], [1.9, 0.37], texEnseigne(q), { r: [0, (s * PI) / 2, 0], ...o });
+  for (const x of [-PORTE, PORTE]) { bx(L, [dx + x, 3.62, 2.03], [1.9, 0.42, 0.1], "#14161C", "tole", undefined, null, undefined, N); pq(L, [dx + x, 3.62, 1.975], [1.82, 0.36], texEnseigne(q), { r: [0, PI, 0], ...o }); }
 }
 /** Le gilet et le casque pendus : il est rentré. */
 function giletPatere(L: ListeO): void { bx(L, [-0.45, 2.0, -2.46], [0.7, 0.86, 0.16], "#FF7A1E", "tissu", undefined, null, undefined, N); bx(L, [-0.45, 1.86, -2.37], [0.71, 0.12, 0.03], "#F2EDBE", "lisse", undefined, null, undefined, N); for (const x of [-0.2, 0.2]) bx(L, [-0.45 + x, 2.0, -2.37], [0.1, 0.86, 0.03], "#F2EDBE", "lisse", undefined, null, undefined, N); cy(L, [0.0, 2.44, -2.42], [0.52, 0.22, 0.52], "#F4B62A", "lisse", [1.1, 0, 0], null, undefined, N); }
@@ -87,7 +109,7 @@ function casquettePosee(L: ListeO, p: V3): void { cy(L, [p[0], p[1] + 0.12, p[2]
 const In = ECLAIRAGES.interieur, Nu = ECLAIRAGES.interieurNuit;
 const NOIR = { zen: "#03040A", mil: "#05070E", hor: "#080A14", nuages: 0 };
 const QUAI: Eclairage = { ...Nu, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#7E94CC", "#3A3A52", 0.42], envI: 0.12, soleil: { dir: [-0.35, 0.8, 0.45], c: "#9AB0EA", i: 0.35, ombre: 0.6 }, appoint: ["#C8D4FF", 0.05] };
-const RAME: Eclairage = { ...In, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#FFF3E0", "#9A8E84", 0.74], envI: 0.3, soleil: { dir: [0.25, 1, 0.35], c: "#FFF0D8", i: 1.0, ombre: 0.6 }, appoint: ["#FFF0E0", 0.12] };
+const RAME: Eclairage = { ...In, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#FFF3E0", "#9A8E84", 0.62], envI: 0.28, soleil: { dir: [0.25, 1, 0.35], c: "#FFF0D8", i: 1.35, ombre: 0.8 }, appoint: ["#FFF0E0", 0.12] };
 const plaf = (x: number, i = 8): Lampe => ({ p: [x, 3.45, 0], c: "#FFEBCB", i, dd: 9 });
 const deLampe = (c: V3, k = 1): Lampe[] => [{ p: [c[0] + 0.3, 2.3, c[2] - 0.35], c: "#FFB860", i: 8.5 * k, dd: 9 }, { p: [c[0] + 0.1, 1.55, c[2] - 1.0], c: "#FFC47A", i: 2.6 * k, dd: 5 }];
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
@@ -96,19 +118,19 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     const Lp: Lampe[] = t0 ? deLampe(t0.c) : [];
     if (s === "trinque") { const x = rameX(d, T); Lp.push({ p: [x, 3.2, 0.1], c: "#FFEBCB", i: 11, dd: 8 }, { p: [x + 0.5, 2.55, 2.75], c: "#FFE2B8", i: 3.2, dd: 4 }, { p: [x * 1 - 3.5, 2.2, 3.4], c: "#FFD6A0", i: 5, dd: 7 }, { p: [x + 3.5, 2.2, 3.4], c: "#FFD6A0", i: 5, dd: 7 }); return { ...QUAI, hemi: ["#8AA0DC", "#4A4458", 0.5], lampes: Lp }; }
     if (s === "part") { const u = T - e.c.part, p = 1 - k01(T, e.seul - 0.35, e.seul + 0.1), b = ((u * 13) % 3.6) / 3.6; Lp.push({ p: [mel(-3, 3.2, b), 2.3, 2.5], c: "#FFE4B8", i: 9 * p * Math.sin(PI * b), dd: 8 }, { p: [0.4, 2.0, 1.6], c: "#FFCB90", i: 2.2, dd: 5 }); }
-    if (s === "duo" || s === "moustache" || s === "nappe") { const b = ((T * 2.6) % 1); Lp.push({ p: [mel(-3, 3, b), 2.3, 2.6], c: "#FFE4B8", i: 5 * Math.sin(PI * b), dd: 8 }, { p: [-0.6, 2.2, TAB.mid[2] - 2.4], c: "#FFD2A0", i: 4.2, dd: 6 }); }
+    if (s === "cafe" || s === "moustache" || s === "nappe") { const b = ((T * 2.6) % 1); Lp.push({ p: [mel(-3, 3, b), 2.3, 2.6], c: "#FFE4B8", i: 5 * Math.sin(PI * b), dd: 8 }, { p: [-0.6, 2.2, TAB.mid[2] - 2.4], c: "#FFD2A0", i: 4.2, dd: 6 }); }
     if (s === "fermee") { const x = rameX(d, T); Lp.push({ p: [x + 15.5, 1.8, 3.4], c: "#FFF0D0", i: 34, dd: 22 }, { p: [x + 7, 2.2, 3.6], c: "#FFE0B0", i: 13, dd: 10 }, { p: [x, 2.2, 3.6], c: "#FFE0B0", i: 13, dd: 10 }, { p: [x - 7, 2.2, 3.6], c: "#FFE0B0", i: 13, dd: 10 }); return { ...QUAI, hemi: ["#93A8E0", "#4A4C66", 0.75], soleil: { dir: [-0.5, 0.75, 0.3], c: "#A8BCF0", i: 0.9, ombre: 0.6 }, appoint: ["#C8D4FF", 0.09], lampes: Lp }; }
     return { ...QUAI, lampes: Lp };
   }
   if (ou === "rame") {
-    const out = ["sauf", "pfiou", "duo", "wagon", "lundi", "mardi", "front"].includes(s), Lp: Lampe[] = [plaf(0), plaf(-5), plaf(5)], noir = s === "lundi" || s === "mardi" || s === "front";
+    const out = ["pfiou", "duo", "wagon", "lundi", "front"].includes(s), Lp: Lampe[] = [plaf(0), plaf(-5), plaf(5)], noir = s === "lundi" || s === "front";
     if (out) Lp.push({ p: [0.9, 2.7, 3.3], c: noir ? "#BCD0FF" : "#FFE2BC", i: (noir ? 2.4 : 3.4) + 2.6 * ec * (gare(d, T) === null ? 1 : 0), dd: 5 });
-    if (s === "sauf") { const u = k01(T, e.lueur, e.lueur + 0.6); Lp.push({ p: [mel(3.6, 0.3, k01(T, e.lueur, e.lueur + 1.2)), 2.1, 3.7], c: "#FFA840", i: 7 * u, dd: 7 }); }
-    if (t0 && s !== "duo") Lp.push(...deLampe(add(t0.c, [g, 0, 0]), s === "matins" ? 1.15 : 1));
+    if (t0) Lp.push(...deLampe(add(t0.c, [g, 0, 0]), s === "matins" ? 1.15 : 1));
     if (s === "wagon") { Lp.length = 0; Lp.push(plaf(0, 10), { p: [0.6, 2.9, 3.4], c: "#FFCB84", i: 5.5, dd: 7 }, { p: [-2.6, 2.6, 3.4], c: "#FFCB84", i: 4, dd: 6 }, { p: [3.4, 2.6, 3.4], c: "#FFCB84", i: 4, dd: 6 }, ...deLampe(add(TAB.pres, [g, 0, 0]))); }
     if (noir) return { ...RAME, hemi: ["#C8D4F4", "#5E6478", s === "front" ? 0.46 : 0.5], soleil: { ...RAME.soleil, c: "#D8E2FF", i: 0.6 }, lampes: [plaf(0, 5), plaf(-5, 5), plaf(5, 5), Lp[3], { p: [-1.6, 2.2, 3.2], c: "#8AA4F0", i: 2.0, dd: 5 }], appoint: ["#D0DCFF", 0.08] };
-    if (s === "noire" || s === "lampe" || s === "bol") return { ...RAME, hemi: ["#E8E4F0", "#6A6878", s === "noire" ? 0.42 : 0.34], soleil: { ...RAME.soleil, i: 0.45 }, lampes: [plaf(0, s === "noire" ? 5 : 3), ...Lp.slice(3), ...(s === "noire" ? [{ p: [-0.3, 2.3, 1.95] as V3, c: "#FFE2C0", i: 1.6, dd: 3 }] : [])], appoint: ["#E8E0F0", 0.06] };
-    if (s === "freine" || s === "mercredi") return { ...RAME, hemi: ["#F0E8E4", "#7A7480", 0.6 + 0.1 * Math.sin(T * 40) * k01(T, e.secoue, e.secoue + 0.2) * (T < e.stop ? 1 : 0)], lampes: [plaf(0, 7), plaf(-5, 7), plaf(5, 7), { p: [0.9, 2.5, -0.9], c: "#FFE2C4", i: 2.4, dd: 5 }] };
+    if (s === "arret" || s === "voix") { const lv = s === "voix" ? k01(T, e.reconnait, e.reconnait + 0.4) : 0; return { ...RAME, hemi: ["#D8DCF4", "#5E6478", 0.42], soleil: { ...RAME.soleil, i: 0.9, ombre: 0.8 }, appoint: ["#D8E0FF", 0.07], lampes: [plaf(0, 6), plaf(3.6, 6), { p: [3.6, 2.4, 4.4], c: "#8AA4E8", i: 3.5, dd: 6 }, { p: [4.4, 2.6, 3.3], c: lv > 0.5 ? "#FFD49A" : "#E0E4FF", i: 2.4 + 1.6 * lv, dd: 4 }, { p: [7.5, 3.0, 5.4], c: "#6A84C8", i: 6, dd: 9 }] }; }
+    if (s === "noire" || s === "lampe" || s === "table" || s === "pere") return { ...RAME, hemi: ["#E8E4F0", "#6A6878", s === "noire" ? 0.42 : 0.34], soleil: { ...RAME.soleil, i: 0.45 }, lampes: [plaf(0, s === "noire" ? 5 : 3), ...Lp.slice(3), ...(s === "noire" ? [{ p: [-0.3, 2.3, 1.95] as V3, c: "#FFE2C0", i: 1.6, dd: 3 }] : [])], appoint: ["#E8E0F0", 0.06] };
+    if (s === "mercredi") return { ...RAME, hemi: ["#F0E8E4", "#7A7480", 0.6 + 0.1 * Math.sin(T * 40) * k01(T, e.secoue, e.secoue + 0.2) * (T < e.stop ? 1 : 0)], lampes: [plaf(0, 7), plaf(-5, 7), plaf(5, 7), { p: [0.9, 2.5, -0.9], c: "#FFE2C4", i: 2.4, dd: 5 }] };
     return { ...RAME, lampes: Lp };
   }
   if (ou === "voie") return { ...QUAI, hemi: ["#7A94D8", "#3E4464", 0.62], envI: 0.2, soleil: { dir: [-0.5, 0.8, 0.3], c: "#8AA8F0", i: 0.8, ombre: 0.6 }, appoint: ["#FFE8CC", 0.08], lampes: [{ p: [2.3, 2.0, 1.6], c: "#FFD9A0", i: 11, dd: 9 }, { p: [0.9, 1.0, 1.6], c: "#FFB860", i: 3 + 6 * e.cle.reduce((a, q) => a + fen(T, q + 0.1, q + 0.13, q + 0.18, q + 0.4), 0), dd: 5 }, { p: [-2.6, 3.1, -5.8], c: "#FFC070", i: 9, dd: 9 }, { p: [2.8, 3.1, -10.8], c: "#FFC070", i: 9, dd: 9 }, { p: [-1.2, 2.9, 2.6], c: "#A8C0FF", i: 2.6, dd: 6 }] };
@@ -117,15 +139,14 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     return { ...In, ciel: { ...Nu.ciel, zen: "#0C1230", mil: "#16204A", hor: "#22306A" }, hemi: [m > 0.5 ? "#FFF0DC" : "#A8B8F0", "#7A6A78", mel(0.4, 0.78, m)], envI: 0.22, soleil: { dir: [mel(-0.6, 0.6, m), 0.7, 0.8], c: m > 0.5 ? "#FFE2B0" : "#A8BCFF", i: mel(0.5, 1.9, m), ombre: 0.7 }, appoint: ["#FFF0E0", 0.045], lampes: [{ p: [0.2, 7.0, 0.6], c: "#FFD9A0", i: 3 + 5 * nuit, dd: 7 }, { p: [0.2, 2.7, 0.8], c: s === "leve" && !m ? "#9AB4FF" : "#FFD9A0", i: 3 + 4 * nuit, dd: 7 }, { p: [-1.5, 2.3, -2.95], c: "#FFD9A0", i: 6, dd: 5 }, { p: [-1.5, 6.4, -2.95], c: "#FFD9A0", i: 6, dd: 5 }] };
   }
   if (ou === "cuisine") {
-    if (s === "lit") { const h = sqDe(d, T, "papa")!.tete, v = T >= e.visage; return { ...Nu, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#7C94E0", "#3C3E5E", 0.42], envI: 0.16, soleil: { dir: [-0.5, 0.65, v ? -0.6 : 0.4], c: "#A8BEFF", i: 0.7, ombre: 0.7 }, appoint: ["#B8C8FF", 0.05], lampes: v ? [{ p: add(pt(h, [0, 0.2, 0.4]), [-0.55, -0.35, -0.95]), c: "#FFDC9A", i: 2.2, dd: 4 }, { p: [-1.2, 2.6, -1.9], c: "#8AA8FF", i: 5, dd: 7 }, { p: [2.4, 2.8, 2.6], c: "#6A8AF0", i: 4, dd: 6 }] : [{ p: add(pt(h, [0, 0.94, 0.8]), [0.1, 0, -0.35]), c: "#FFE6B4", i: 3.6, dd: 5 }, { p: [-1.2, 2.6, -1.9], c: "#8AA8FF", i: 6, dd: 7 }, { p: [1.15, 2.1, -0.75], c: "#FFE2A8", i: 1.0 * k01(T, e.arret - 0.5, e.arret), dd: 2.6 }] }; }
+    if (s === "lit") { const h = sqDe(d, T, "papa")!.tete, v = T >= e.visage + 0.02; return { ...Nu, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#7C94E0", "#3C3E5E", 0.42], envI: 0.16, soleil: { dir: [-0.5, 0.65, v ? -0.6 : 0.4], c: "#A8BEFF", i: 0.7, ombre: 0.7 }, appoint: ["#B8C8FF", 0.05], lampes: v ? [{ p: add(pt(h, [0, 0.2, 0.4]), [-0.55, -0.35, -0.95]), c: "#FFDC9A", i: 2.2, dd: 4 }, { p: [-1.2, 2.6, -1.9], c: "#8AA8FF", i: 5, dd: 7 }, { p: [2.4, 2.8, 2.6], c: "#6A8AF0", i: 4, dd: 6 }] : [{ p: add(pt(h, [0, 0.94, 0.8]), [0.1, 0, -0.35]), c: "#FFE6B4", i: 3.6, dd: 5 }, { p: [-1.2, 2.6, -1.9], c: "#8AA8FF", i: 6, dd: 7 }, { p: [1.15, 2.1, -0.75], c: "#FFE2A8", i: 1.0 * k01(T, e.arret - 0.5, e.arret), dd: 2.6 }] }; }
     return { ...Nu, ciel: { ...Nu.ciel, ...NOIR }, hemi: ["#FFDDB8", "#6A5468", 0.6], envI: 0.24, soleil: { dir: [0.35, 0.8, 0.7], c: "#FFD9A8", i: 0.8, ombre: 0.7 }, appoint: ["#FFE8D0", 0.07], lampes: [{ p: [-1.1, 2.75, -0.95], c: "#FFC880", i: 8, dd: 8 }, { p: [1.6, 3.0, 1.6], c: "#FFD9A8", i: 7, dd: 8 }, { p: [-1.3, 2.2, -2.3], c: "#8AA4F0", i: 1.6, dd: 4 }] };
   }
   if (ou === "roue") return { ...QUAI, hemi: ["#8AA0D8", "#5A4A48", 0.6], envI: 0.3, soleil: { dir: [-0.3, 0.8, 0.7], c: "#C8D8FF", i: 1.2, ombre: 0.6 }, appoint: ["#FFE0C0", 0.06], lampes: [{ p: [-1.9, -0.6, 1.0], c: "#FF9A3A", i: 7, dd: 6 }, { p: [1.8, -0.6, 1.0], c: "#FF9A3A", i: 7, dd: 6 }, { p: [0, 2.4, 2.4], c: "#BCD0FF", i: 5, dd: 7 }] };
-  if (ou === "arret") { const lv = s === "voix" ? k01(T, e.reconnait, e.reconnait + 0.4) : 0; return { ...RAME, hemi: ["#D8DCF4", "#5E6478", 0.46], soleil: { ...RAME.soleil, i: 0.6 }, appoint: ["#D8E0FF", 0.07], lampes: [plaf(0, 6), plaf(3.6, 6), { p: [3.6, 2.4, 4.4], c: "#8AA4E8", i: 3.5, dd: 6 }, { p: [4.4, 2.6, 3.3], c: lv > 0.5 ? "#FFD49A" : "#E0E4FF", i: 2.4 + 1.6 * lv, dd: 4 }, { p: [7.5, 3.0, 5.4], c: "#6A84C8", i: 6, dd: 9 }] }; }
   if (ou === "cabine") {
-    const j = T >= e.dedans ? k01(T, e.jour - 0.25, e.jour + 0.35) : 0, b = ((T * 2.2) % 1);
-    const J = ECLAIRAGES.jour; return { ...J, ciel: j > 0.02 || T >= e.dedans ? { ...J.ciel, zen: "#3E8ADA", mil: "#8CC8F2", hor: "#FFE6BE", nuages: 0.4, sol: [0.35, 0.4, -0.8], halo: 0.4 } : { ...Nu.ciel, ...NOIR }, hemi: ["#FFF0DC", "#7A7484", mel(0.5, 0.95, j)], envI: mel(0.16, 0.42, j), soleil: { dir: T >= e.dedans ? [0.45, 0.7, mel(0.3, -0.8, j)] : [0.3, 0.8, -0.8], c: "#FFE9C0", i: mel(0.7, 2.6, j), ombre: 0.7 }, appoint: ["#FFEAD4", mel(0.07, 0.12, j)],
-      lampes: T >= e.dedans ? [{ p: [0, 3.4, 1.2], c: "#FFE2B8", i: 5, dd: 6 }, { p: [0, 1.9, -1.0], c: "#FFE6C0", i: 2 + 5 * j, dd: 5 }] : [{ p: [0.2, 2.9, -2.6], c: "#FFE2B8", i: 4.5, dd: 6 }, { p: [mel(2.4, -2.4, b), 3.0, -2.8], c: "#FFC880", i: 5 * Math.sin(PI * b), dd: 6 }, { p: [-1.1, 1.7, -1.5], c: "#8AE0F0", i: 0.7, dd: 2.6 }, { p: [0, 3.3, 1.6], c: "#FFE2B8", i: 4, dd: 6 }] };
+    const j = s === "rails" ? k01(T, e.jour - 0.25, e.jour + 0.35) : 0, b = ((T * 2.2) % 1);
+    const J = ECLAIRAGES.jour; return { ...J, ciel: j > 0.02 || s === "rails" ? { ...J.ciel, zen: "#3E8ADA", mil: "#8CC8F2", hor: "#FFE6BE", nuages: 0.4, sol: [0.35, 0.4, -0.8], halo: 0.4 } : { ...Nu.ciel, ...NOIR }, hemi: ["#FFF0DC", "#7A7484", mel(0.5, 0.95, j)], envI: mel(0.16, 0.42, j), soleil: { dir: s === "rails" ? [0.45, 0.7, mel(0.3, -0.8, j)] : [0.3, 0.8, -0.8], c: "#FFE9C0", i: mel(0.7, 2.6, j), ombre: 0.7 }, appoint: ["#FFEAD4", mel(0.07, 0.12, j)],
+      lampes: s === "rails" ? [{ p: [0, 3.4, 1.2], c: "#FFE2B8", i: 5, dd: 6 }, { p: [0, 1.9, -1.0], c: "#FFE6C0", i: 2 + 5 * j, dd: 5 }] : [{ p: [0.2, 2.9, -2.6], c: "#FFE2B8", i: 4.5, dd: 6 }, { p: [mel(2.4, -2.4, b), 3.0, -2.8], c: "#FFC880", i: 5 * Math.sin(PI * b), dd: 6 }, { p: [-1.1, 1.7, -1.5], c: "#8AE0F0", i: 0.7, dd: 2.6 }, { p: [0, 3.3, 1.6], c: "#FFE2B8", i: 4, dd: 6 }] };
   }
   // la station qui se réveille
   const u = s === "reveil" ? k01(T, e.reveil, e.reveil + 1.5) : 1, vx = Math.min(12, vague(d, T)), v = s === "reveil" && T > e.reveil && T < e.reveil + 1.7 ? 1 : 0, Lp: Lampe[] = [];

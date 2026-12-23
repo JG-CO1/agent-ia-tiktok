@@ -10,6 +10,7 @@ import { dit } from "../atelier/temps";
 import { assisSur, bond, mainDe, mixP, plante, regarde, respire, saisir, suit, trajet, type squelette } from "../physique/mouvement";
 import { CACHE, E, EJ, EM, EP, H, H_BANDE, L_BANDE, MONNAIE, PH, SIEGE, ecart, photoY } from "./histoire";
 import { feuilleObjet, valise } from "./lieux";
+import { passant, type Passant } from "./passants";
 import { BANDES, COUL, texDeux, texDos, texPhoto, type Bande } from "./toile";
 
 type Sq = ReturnType<typeof squelette>;
@@ -186,7 +187,8 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "avant": {
       const A = duo(T, { ry: -PI / 2, x: 0.47, bat: 0.42, fl: RIT(), fe: RIT(), ol: { ouv: bou(T, 0) }, oe: { ouv: bou(T, 2) } });
-      return [...A, voyageur(3, [[-4.3, -6.5], [-4.1, 7]], c - 0.9, 2.3, T), ...foule(T, c)];
+      const G: Passant[] = [{ i: 0, p: [-2.6, 0, -1.62], ry: -0.5, occ: "cafe" }, { i: 1, p: [-4.9, 0, -1.7], ry: 0.7, occ: "journal" }, { i: 3, p: [-2.6, 0, 1.62], ry: PI - 0.4, occ: "tel" }, { i: 4, p: [-5.0, 0, 2.0], ry: PI + 0.5, occ: "montre" }];
+      return [...A, ...G.map((g, k) => passant({ ...g, quand: e.doux[0] - 0.25 + 0.11 * k, vers: [-1.4, 1.2, 0], geste: "rit" }, T)), ...foule(T, c)];
     }
     case "fesse": { const p = 0.05 * Math.sin((T - c) * 15) * Math.exp(-(T - c) * 1.6); return duo(T, { x: 0.49, tl: [0.3, 0, 0.05 + p], te: [-0.3, 0, -0.05 + p], bat: 0.2, fl: RIT(), fe: RIT() }); }
     case "chacun": {
@@ -260,9 +262,12 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
     }
     case "depuis": { const r = fen(T, e.boum + 0.08, e.boum + 0.26, e.boum + 2, e.boum + 3); return calin(T, 1 - 0.55 * r, F("grand", "haut", "o", [0, -0.3]), F("grand", "haut", "rire", [0, -0.3], ["joues"]), r).map((a, i) => ({ ...a, ouv: i ? 1 : 0 })); }
     case "fou": {
-      const r = (q: number) => k01(T, c + q, c + q + 0.22);
-      const temoin = (i: number, p: V3, ry: number, q: number): ActeurM => { const v = VOY[i], b: V3 = add(p, [-0.5 * lisse(borne((T - c - q) / 0.7)) * Math.sin(ry), 0, -0.5 * lisse(borne((T - c - q) / 0.7)) * Math.cos(ry)]); return acteur(`voyageur${i}`, b, ry, v.ech, mixP(deb(b, ry, v.ech, T, i), deb(b, ry, v.ech, T, i, { torse: -0.2, tete: [0, -0.16, 0], bg: [-2.3, -0.25, -1.2], bd: [-2.1, -0.25, -1.4] }), r(q)), v.st, F("grand", "haut", "o"), { figurant: true, etat: { recule: true } }); };
-      return [...duo(T, { ry: -PI / 2, x: 0.47, bat: 0.4, fl: RIT(), fe: RIT(), ol: { ouv: bou(T, 0) }, oe: { ouv: bou(T, 2) } }), temoin(0, [-4.6, 0, -2.5], PI / 2 - 0.9, 0.0), temoin(4, [-5.4, 0, 2.9], PI / 2 + 0.9, 0.12), temoin(3, [-3.3, 0, 3.4], PI / 2 + 1.0, 0.06)];
+      // six passants occupés ; à l'emballement, chacun lève la tête et les bras avec son petit décalage
+      const G: Passant[] = [
+        { i: 3, p: [-5.4, 0, -1.3], ry: 0.9, occ: "tel" }, { i: 2, p: [-3.3, 0, -1.5], ry: 0.3, occ: "balai" }, { i: 0, p: [-5.5, 0, 1.95], ry: 2.3, occ: "cafe" },
+        { i: 1, p: [-2.7, 0, 1.75], ry: 2.9, occ: "journal" }, { i: 4, p: [-1.2, 0, 3.2], ry: -1.9, occ: "tel" }, { i: 6, p: [-1.6, 0, -3.3], ry: -0.9, occ: "montre" },
+      ];
+      return [...duo(T, { ry: -PI / 2, x: 0.47, bat: 0.4, fl: RIT(), fe: RIT(), ol: { ouv: bou(T, 0) }, oe: { ouv: bou(T, 2) } }), ...G.map((g, k) => passant({ ...g, quand: c + 0.1 + [0.0, 0.16, 0.07, 0.24, 0.31, 0.2][k], vers: [-1.4, 5.2, 0], geste: "leve" }, T))];
     }
     case "cache": {
       const k = k01(T, e.cacheFlash - 0.3, e.cacheFlash - 0.06) * (1 - k01(T, e.cacheFlash + 0.22, e.cacheFlash + 0.5)), p: V3 = [0.74, 0, -1.5];
@@ -279,7 +284,14 @@ export function acteurs(d: Donnees, T: number): ActeurM[] {
       const n = 0.04 * Math.sin((T - c) * 8) * Math.exp(-(T - c) * 0.9);
       return duo(T, { x: 0.49, tl: [0.12, -0.02, 0.02 + n], te: [-0.12, -0.02, -0.02 - n], bat: 0.14, fl: RIT(), fe: F("normal", "haut", "rire", [-0.2, 0], ["joues"]), ol: { ouv: 1, bonnet: [0.05, 0.26, -0.05] }, oe: { ouv: bou(T, 2) > 1 ? 1 : 0, bonnet: [0.04, -0.3, 0.05], non: true } });
     }
-    case "dehors": case "memeGare": return parents(d, T, pl);
+    case "dehors": case "memeGare": {
+      // au loin, la gare continue ; quand la famille se retrouve, ils se tournent vers elle, sans s'approcher
+      const G: Passant[] = [
+        { i: 1, p: [-11.4, 0, -1.25], ry: 0.6, occ: "journal" }, { i: 5, p: [-12.6, 0, 1.3], ry: 1.1, occ: "balai" }, { i: 6, p: [-13.8, 0, -0.1], ry: 2.2, occ: "tel" },
+{ i: 0, p: [-10.3, 0, 0.45], ry: 1.2, occ: "cafe" },
+      ], t0 = e.c("memeGare");
+      return [...parents(d, T, pl), ...G.map((g, k) => passant({ ...g, quand: t0 + 0.25 + 0.17 * k, vers: [-5, 1.8, 0], geste: k % 2 ? "rit" : "tendre" }, T))];
+    }
     case "quatre": {
       const s = k01(T, c, c + 0.45), g = T > e.flash4 - 0.35, h = 0.03 * Math.sin(T * 13) * (g ? 1 : 0.3), G = (f: Face, q: Face) => (g ? f : q);
       // les parents, debout sur une valise couchée derrière le tabouret, se penchent entre les têtes

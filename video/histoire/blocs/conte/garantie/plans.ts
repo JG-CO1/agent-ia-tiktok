@@ -21,7 +21,7 @@ export function teteA(c: { data: unknown; T: number }, id: string, dy = 0): V3 {
 
 export const PLANS_GARANTIE: PlanGen[] = [
   // 1. À RENDRE
-  P("s1p1", "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket", 0, 0, (c) => v(m3([-0.2, 2.75, 6.85], [-0.16, 2.72, 6.3], lisse(c.p)), [-0.19, 2.68, 0.3], 50, 0.5, 0.43, { flou: 0.25, texte: 1 - k01(c.T, 1.32, 1.5) })),
+  P("s1p1", "Théo assis sur le comptoir, scanné comme un article ; sa mère tend le ticket", 0, 0, (c) => v(m3([0.12, 3.5, 4.35], [-0.16, 2.78, 6.4], lisse(c.p)), m3([0.02, 2.86, 0.3], [-0.19, 2.68, 0.3], lisse(c.p)), mel(52, 50, lisse(c.p)), 0.5, mel(0.52, 0.43, lisse(c.p)), { flou: 0.25, texte: 1 - k01(c.T, 1.32, 1.5) })),
   P("s1p2", "« …d'me rendre au magasin » : bip en plein front", 0, 6, (c) => v(m3([0.3, 2.78, 3.0], [0.18, 2.78, 2.7], lisse(c.p)), [-0.02, 2.74, 0.35], 46, 0.5, 0.42, { flou: 0.85 })),
   // 2. ÉCHANGE OU REMBOURSEMENT
   P("s2p1", "la vendeuse, blasée, éclate sa bulle : « C'est pour un échange ? »", 1, 0, (c) => v(m3([-0.35, 2.42, 4.55], [-0.45, 2.4, 4.15], lisse(c.p)), [-1.2, 2.26, 1.0], 46, 0.56, 0.42, { flou: 0.6 })),
@@ -29,9 +29,9 @@ export const PLANS_GARANTIE: PlanGen[] = [
   P("s2p3", "« Un REMBOURSEMENT ?! »", 1, 8, (c) => v(m3([-0.4, 2.7, 3.55], [-0.2, 2.62, 2.95], k01(c.T, H.bornes(N(c), "s2p3")[0], t(N(c), 1, 9) + 0.1)), teteA(c, "theo", 0.05), 47, 0.5, 0.42, { flou: 0.85 })),
   // 3. LA LISTE DES DÉFAUTS
   P("s3p1", "« Il a quoi, comme problème ? » : elle prend des notes", 2, 0, (c) => v(m3([0.1, 2.5, 5.5], [-0.05, 2.45, 5.0], lisse(c.p)), [-0.6, 2.38, 0.8], 48, 0.5, 0.42, { flou: 0.35 })),
-  P("s3p2", "« Il range rien. » : le sac vidé, la chaussette", 2, 6, (c) => { const e = E(N(c)), k = k01(c.T, e.chaussette - 0.25, e.chaussette + 0.15); return v(m3(m3([0.95, 2.85, 4.5], [0.9, 2.8, 4.2], c.p), [1.45, 2.6, 3.95], k), m3([0.74, 2.1, -0.3], [0.82, 2.2, -0.4], k), 50, 0.5, 0.42, { flou: 0.25 }); }),
+  P("s3p2", "« Il range rien. » : le sac vidé, la chaussette", 2, 6, (c) => { const e = E(N(c)), k = k01(c.T, e.chaussette - 0.25, e.chaussette + 0.15); return v(m3(m3([0.95, 2.85, 4.5], [0.9, 2.8, 4.2], lisse(c.p)), [1.45, 2.6, 3.95], k), m3([0.74, 2.1, -0.3], [0.82, 2.2, -0.4], k), 50, 0.5, 0.42, { flou: 0.25 }); }),
   P("s3p3", "« Il s'allume pas avant midi. » : clic, clic… clic", 2, 11, (c) => v(m3([0.35, 2.62, 3.75], [0.2, 2.6, 3.3], lisse(c.p)), [0.0, 2.6, 0.45], 47, 0.5, 0.43, { flou: 0.6 })),
-  P("s3p4", "« C'est FAUX ! » debout sur le comptoir ; « treize heures », très fier", 2, 17, (c) => { const e = E(N(c)), k = k01(c.T, e.fier - 0.1, e.fier + 0.45), a = viser(m3([0.35, 2.15, 6.3], [0.25, 2.1, 5.8], c.p), [0.0, 3.15, 0.1], 54, 0.5, 0.41), b = viser(m3([0.35, 3.15, 3.5], [0.2, 3.2, 2.9], k01(c.T, e.fier, e.c("s4p1"))), [0, HC + 2.05, 0.1], 47, 0.5, 0.42); return vue(melCam(a, b, k), [0, 3.3, 0.1], { flou: mel(0.2, 0.8, k) }); }),
+  P("s3p4", "« C'est FAUX ! » debout sur le comptoir ; « treize heures », très fier", 2, 17, (c) => { const e = E(N(c)), k = k01(c.T, e.fier - 0.1, e.fier + 0.45), a = viser(m3([0.35, 2.15, 6.3], [0.25, 2.1, 5.8], lisse(c.p)), [0.0, 3.15, 0.1], 54, 0.5, 0.41), b = viser(m3([0.35, 3.15, 3.5], [0.2, 3.2, 2.9], k01(c.T, e.fier, e.c("s4p1"))), [0, HC + 2.05, 0.1], 47, 0.5, 0.42); return vue(melCam(a, b, k), [0, 3.3, 0.1], { flou: mel(0.2, 0.8, k) }); }),
   // 4. IL MORD
   P("s4p1", "le gant avance vers le téléphone ; Théo grogne", 3, 0, (c) => v(m3([0.05, 2.62, 5.1], [-0.1, 2.58, 4.6], lisse(c.p)), [-0.48, 2.42, 0.8], 46, 0.5, 0.42, { flou: 0.4 })),
   P("s4p2", "« Il mord. »", 3, 7, (c) => { const e = E(N(c)), s = secousse(c.T, 0.04 * fen(c.T, e.croque - 0.01, e.croque, e.croque + 0.2, e.croque + 0.3)); return v(plusV(m3([0.08, 2.52, 3.1], [-0.08, 2.55, 3.45], lisse(c.p)), s), [-0.2, 2.56, 0.45], 47, 0.5, 0.42, { flou: 0.7 }); }),
@@ -47,7 +47,7 @@ export const PLANS_GARANTIE: PlanGen[] = [
   P("s6p4", "« C'est QUI, ce fayot ?! »", 5, 12, (c) => v(m3([0.7, 2.7, 5.75], [0.76, 2.68, 5.3], lisse(c.p)), [0.76, 2.56, 0.6], 50, 0.5, 0.42, { flou: 0.5 })),
   // 7. EN RAYON
   P("s7p1", "« ils m'ont mis en rayon » : derrière la vitre", 6, 0, (c) => v(m3([-0.45, 2.5, 4.35], [-0.2, 2.48, 3.75], lisse(c.p)), [0, YB + 2.0, 0.1], 47, 0.5, 0.42, { flou: 0.5 })),
-  P("s7p2", "« Avec une étiquette. Moins soixante-dix pour cent ! »", 6, 8, (c) => { const e = E(N(c)), k = k01(c.T, e.eti2 - 0.25, e.eti2 + 0.1), s = secousse(c.T, 0.06 * fen(c.T, e.eti2 - 0.01, e.eti2, e.eti2 + 0.12, e.eti2 + 0.3)), a = viser(m3([-2.7, 2.7, 7.0], [-1.9, 2.7, 7.1], c.p), [0.05, 2.45, 0.2], 54, 0.5, 0.45), b = viser(plusV(m3([-0.5, 2.55, 5.4], [-0.15, 2.6, 4.7], k01(c.T, e.eti2, e.c("s7p3"))), s), [0, 2.72, 0.3], 51, 0.5, 0.42); return vue(melCam(a, b, k), [0, 2.4, 0.3], { flou: mel(0.1, 0.35, k) }); }),
+  P("s7p2", "« Avec une étiquette. Moins soixante-dix pour cent ! »", 6, 8, (c) => { const e = E(N(c)), k = k01(c.T, e.eti2 - 0.25, e.eti2 + 0.1), s = secousse(c.T, 0.06 * fen(c.T, e.eti2 - 0.01, e.eti2, e.eti2 + 0.12, e.eti2 + 0.3)), a = viser(m3([-2.7, 2.7, 7.0], [-1.9, 2.7, 7.1], lisse(c.p)), [0.05, 2.45, 0.2], 54, 0.5, 0.45), b = viser(plusV(m3([-0.5, 2.55, 5.4], [-0.15, 2.6, 4.7], k01(c.T, e.eti2, e.c("s7p3"))), s), [0, 2.72, 0.3], 51, 0.5, 0.42); return vue(melCam(a, b, k), [0, 2.4, 0.3], { flou: mel(0.1, 0.35, k) }); }),
   P("s7p3", "la cliente et sa loupe, vues de l'intérieur de la boîte", 6, 18, (c) => v(m3([0.3, 2.3, -0.42], [0.22, 2.24, -0.3], lisse(c.p)), [-0.02, 1.98, 1.7], 57, 0.5, 0.42, { flou: 0.45 })),
   P("s7p4", "« J'SUIS PAS RAYÉ, MADAME ! »… et le noir", 6, 25, (c) => { const T = c.T, d = N(c); if (lieuDe(d, T) === "noir") return v([0.05, 2.35, -2.75], [0.02, 2.05, 1.75], 46, 0.5, 0.42, { flou: 0.1 }); const e = E(d), s = secousse(T, 0.03 * fen(T, e.crie, e.crie + 0.05, e.crie + 1.4, e.crie + 1.7)); return v(plusV(m3([0.25, 2.5, 3.1], [0.08, 2.46, 2.65], lisse(c.p)), s), [0, YB + 2.03, 0.15], 47, 0.5, 0.42, { flou: 0.8 }); }),
   // 8. TROIS HEURES DU MATIN
@@ -63,7 +63,7 @@ export const PLANS_GARANTIE: PlanGen[] = [
   P("s9p3", "« Tais-toi, et monte dans l'caddie. »", 8, 9, (c) => v(m3([0.3, 2.45, 5.6], [0.4, 2.4, 6.2], lisse(c.p)), [0.22, 2.1, 1.7], 48, 0.48, 0.42, { flou: 0.35 })),
   // 10. LE PIRE
   P("s10p1", "« Et l'pire, frérot… »", 9, 0, (c) => v(m3([0.35, 2.25, 6.0], [0.22, 2.22, 5.45], lisse(c.p)), teteA(c, "theo", 0.05), 45, 0.5, 0.42, { flou: 0.75, vig: 0.18 })),
-  P("s10p2", "« elle a utilisé un bon d'réduc. » : bip", 9, 3, (c) => { const e = E(N(c)), k = k01(c.T, e.reduc - 0.2, e.reduc + 0.2), a = viser(m3([0.15, 3.7, 7.2], [0.05, 3.75, 6.8], c.p), [0.0, 2.55, 1.9], 49, 0.5, 0.42), b = viser([0.12, 2.3, 5.3], [0.0, 2.1, 2.6], 46, 0.5, 0.42); return vue(melCam(a, b, k), m3([0, 2.4, 1.9], [0, 2.1, 2.6], k), { flou: mel(0.25, 0.7, k) }); }),
+  P("s10p2", "« elle a utilisé un bon d'réduc. » : bip", 9, 3, (c) => { const e = E(N(c)), k = k01(c.T, e.reduc - 0.2, e.reduc + 0.2), a = viser(m3([0.15, 3.7, 7.2], [0.05, 3.75, 6.8], lisse(c.p)), [0.0, 2.55, 1.9], 49, 0.5, 0.42), b = viser([0.12, 2.3, 5.3], [0.0, 2.1, 2.6], 46, 0.5, 0.42); return vue(melCam(a, b, k), m3([0, 2.4, 1.9], [0, 2.1, 2.6], k), { flou: mel(0.25, 0.7, k) }); }),
   // 11. LA QUESTION
   P("s11p1", "« Et toi, tes parents, ils t'auraient gardé ? » : l'autre glisse derrière", 10, 0, (c) => { const e = E(N(c)), z = zFin(ctx(N(c), c.T)), k = k01(c.T, e.surgit - 0.1, e.surgit + 0.6); return v([mel(0.1, 0.0, k), mel(2.62, 2.75, k), z + mel(3.35, 4.3, k)], [0, mel(2.14, 2.2, k), z - 0.1], 46, 0.5, mel(0.42, 0.44, k), { flou: mel(0.7, 0.3, k) }); }),
 ];

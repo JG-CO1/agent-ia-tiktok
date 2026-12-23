@@ -1,12 +1,13 @@
 /** « Règle n°22 » (fenetre) — le MONDE : quel lieu, qui, quels objets solides, quelle lumière (lune bleue, lampes d'or, aube rose). PUR. */
 import { porte } from "../atelier/decors";
-import { bx, liste, type ListeO } from "../atelier/dessin";
+import { bx, cy, liste, sp, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type DefMonde, type Eclairage, type Lampe } from "../atelier/Scene";
 import { texPanneau } from "../atelier/toile";
 import { PI, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { gens, sqDe } from "./acteurs";
-import { SOCLE, avenue, fixe } from "./decors";
+import { FOND_TRACE, SOCLE, avenue, fixe } from "./decors";
 import { effets } from "./effets";
+import { texEcriteau } from "./toile";
 import { BOUL, DAME, E, FAC, FEN_CH, FEN_MA, MAMIE, MUR_X, RENE, TABLE, seg, type Donnees, type Plan } from "./histoire";
 
 export const LIEU: Record<Plan, string> = {
@@ -20,11 +21,22 @@ function panneau(L: ListeO, p: V3, ry: number, tex: ReturnType<typeof texPanneau
   for (const x of [-l * 0.34, l * 0.34]) { const a = q(x); bx(L, [a[0], y / 2, a[2]], [0.16, y, 0.14], "#6A4A30", "bois", [0, ry, 0], null, undefined, "panneau"); }
   const b = q(0, 0.02); bx(L, [b[0], y, b[2]], [l + 0.16, h + 0.16, 0.14], "#6A4A30", "bois", [0, ry, 0], null, undefined, "panneau"); const t = q(0, 0.105); L.p.push({ m: bxM([t[0], y, t[2]], ry, l, h), tex, brut: 1.02 }); bx(L, [b[0], y + h / 2 + 0.17, b[2]], [l + 0.4, 0.24, 0.46], "#EEF4FF", "neige", [0, ry, 0.02], null, undefined, F);
 }
+/** Écriteau cloué ou planté : cadre de bois, neige dessus ; `y` = milieu, `sol` = pied du poteau (absent : accroché au mur). */
+function ecriteau(L: ListeO, p: V3, ry: number, rz: number, tex: ReturnType<typeof texPanneau>, l: number, h: number, sol?: number): void {
+  const M = tr(null, p, [0, ry, rz]); if (sol !== undefined) bx(L, [0, (sol - p[1]) / 2, -0.1], [0.13, p[1] - sol, 0.11], "#6A4A30", "bois", undefined, M, undefined, "ecriteau");
+  bx(L, [0, 0, 0], [l + 0.12, h + 0.12, 0.1], "#6A4A30", "bois", undefined, M, undefined, F); L.p.push({ m: tr(M, [0, 0, 0.062], [0, 0, 0], [l, h, 1] as V3), tex, brut: 1.0 }); bx(L, [0, h / 2 + 0.1, 0.02], [l + 0.2, 0.13, 0.26], "#EEF4FF", "neige", [0, 0, 0.015], M, undefined, F);
+}
 const bxM = (p: V3, ry: number, l: number, h: number) => tr(null, p, [0, ry, 0], [l, h, 1]);
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
   if (s === "regle") panneau(L, [-1.35, 0, 21.2], 0.2, texPanneau({ titre: "RÈGLE N°22", lignes: ["LE SOIR DE NOËL,", "NE REGARDE PAS", "DEHORS"], fond: "#FFF6E0", encre: "#23303E", bord: "#8E2F2A", ratio: 0.82, neuf: true }), 2.5, 2.05, 2.75);
   if (s === "abonne") panneau(L, [-3.1, 0, 3.6], 0.24, texPanneau({ titre: "RÈGLE N°23", lignes: ["DEMAIN"], fond: "#FFF6E0", encre: "#23303E", bord: "#1F5A4C", ratio: 0.7, neuf: true }), 2.1, 1.47, 3.0);
+  if (s === "volets") ecriteau(L, [0, 6.74, 0.32], 0, 0.012 * Math.sin(T * 2.1) + (T > e.secoue ? 0.05 * Math.exp(-(T - e.secoue) / 0.4) * Math.sin(T * 38) : 0), texEcriteau("volets", ["FERMEZ VOS VOLETS"], 0.185, "#23407E", "#FFF3D6", "#E8C46A"), 3.7, 0.685);
+  if (s === "place") ecriteau(L, [-1.25, 3.55, 4.75], 0.1, -0.02, texEcriteau("dort", ["ELLE DORT", "LE JOUR"], 0.5, "#F4E6C4", "#3A2A20", "#A8432F"), 2.1, 1.05, 0);
+  if (s === "traces") ecriteau(L, [-1.55, 0.95, -0.7], 0.2, 0.05, texEcriteau("bain", ["BAIGNADE", "INTERDITE"], 0.5, "#FFFFFF", "#C22F2A", "#C22F2A"), 1.5, 0.75, FOND_TRACE);
+  if (s === "place") { // le bonhomme de neige de l'enfant
+    const x = 1.72, z = -2.0; for (const [y, r] of [[0.42, 0.95], [1.05, 0.68]] as Array<[number, number]>) cy(L, [x, y, z], [r, r * 0.86, r], "#F4F8FF", "neige", undefined, null, undefined, "bonhomme"); sp(L, [x, 0.42, z], [1.05, 0.9, 1.05], "#F4F8FF", "neige"); sp(L, [x, 1.08, z], [0.76, 0.7, 0.76], "#F4F8FF", "neige"); sp(L, [x, 1.58, z], [0.52, 0.5, 0.52], "#F4F8FF", "neige"); bx(L, [x + 0.06, 1.58, z + 0.34], [0.07, 0.07, 0.3], "#E8863A", "mat", [0, 0.2, 0], null, undefined, F); for (const q of [-0.09, 0.13]) sp(L, [x + q, 1.67, z + 0.24], [0.06, 0.06, 0.05], "#23262E", "lisse");
+  }
   if (ou === "manger") {
     const a = s === "courant" ? 1.75 * k01(T, e.ouvre - 0.1, e.ouvre + 0.1) + 0.06 * Math.exp(-Math.max(0, T - e.ouvre) / 0.2) * Math.sin(T * 30) * (T > e.ouvre ? 1 : 0) : 0;
     porte(L, [MUR_X, 0, 4.35], -PI / 2, -a, { l: 1.6, h: 3.16, c: "#2F7A62" });
@@ -43,7 +55,7 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
 
 // ------------------------------------------------------------------ Lumière
 const Nu = ECLAIRAGES.nuit, Jo = ECLAIRAGES.jour, IN = ECLAIRAGES.interieurNuit;
-const CIEL = { ...Nu.ciel, zen: "#0C1642", mil: "#243C8C", hor: "#5068B4", nuages: 0.12 };
+const CIEL = { ...Nu.ciel, zen: "#0C1642", mil: "#243C8C", hor: "#5068B4", nuages: 0.5 };
 const NUIT: Eclairage = { ...Nu, ciel: CIEL, hemi: ["#7C94E0", "#4C5890", 0.7], envI: 0.28, soleil: { dir: [0.45, 0.72, 0.62], c: "#B4C6FF", i: 1.15, ombre: 0.62, zone: 24 }, appoint: ["#FFE0C4", 0.12] };
 const OR = "#FFC070", RV = (x: number, z: number, y = 4.9): V3 => [x, y, z];
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
@@ -70,8 +82,8 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   }
   if (ou === "rene") { const k = k01(T, e.or, e.or + 0.35); return { ...IN, ciel: CIEL, hemi: [k > 0.5 ? "#E8D0B8" : "#7C94D8", "#4A4048", mel(0.44, 0.66, k)], envI: 0.2, soleil: { dir: [-0.5, 0.7, 0.7], c: k > 0.5 ? "#FFE0B8" : "#A4B8F0", i: mel(0.55, 0.5, k), ombre: 0.5, zone: 10 }, appoint: ["#D8DCFF", 0.1], lampes: [{ p: [0.05, 3.0, 0.75], c: "#FFC470", i: 15 * k, dd: 9 }, { p: [2.2, 0.7, -1.0], c: "#FF8A4A", i: 1.8, dd: 4 }, { p: [0.9, 2.6, 2.8], c: k > 0.4 ? "#FFD8A8" : "#8CA8F0", i: 2.6 + 1.6 * k, dd: 5.5 }] }; }
   if (ou === "facade") return { ...NUIT, soleil: { ...NUIT.soleil, zone: 11 }, lampes: [[-1.75, 5.4], [1.75, 5.4], [-1.75, 2.1], [1.75, 2.1]].map(([x, y], i) => ({ p: [x + 0.5, y + 0.4, 0.1] as V3, c: OR, i: 3.4 * (1 - k01(T, e.clacs[i] - 0.1, e.clacs[i])) + 0.5, dd: 5 })).concat([{ p: [0, 3.2, 5.5], c: "#B8CAFF", i: 9, dd: 13 }]) };
-  if (ou === "matin") return { ...Jo, ciel: { ...Jo.ciel, zen: "#5C86C8", mil: "#E8A8B0", hor: "#FFD9A8", sol: [-0.7, 0.22, -0.55], solC: "#FFC890", halo: 0.5, disque: 0, nuages: 0.4 }, hemi: ["#E4D4EE", "#B8A8C4", 0.72], envI: 0.4, soleil: { dir: [-0.75, 0.42, 0.45], c: "#FFC79A", i: 2.3, ombre: 0.78, zone: 15 }, appoint: ["#FFE6D4", 0.13] };
-  if (ou === "place-jour") return { ...Jo, ciel: { ...Jo.ciel, zen: "#7E98B8", mil: "#B4C6DA", hor: "#DCE6F0", nuages: 0.8 }, hemi: ["#D4E0F4", "#A8B4C8", 0.8], envI: 0.42, soleil: { dir: [-0.5, 0.65, 0.7], c: "#F4F0EA", i: 1.5, ombre: 0.62, zone: 17 }, appoint: ["#FFF2E6", 0.12] };
+  if (ou === "matin") return { ...Jo, ciel: { ...Jo.ciel, zen: "#5C86C8", mil: "#E8A8B0", hor: "#FFD9A8", sol: [-0.7, 0.22, -0.55], solC: "#FFC890", halo: 0.5, disque: 0, nuages: 0.6 }, hemi: ["#E4D4EE", "#B8A8C4", 0.72], envI: 0.4, soleil: { dir: [-0.75, 0.42, 0.45], c: "#FFC79A", i: 2.3, ombre: 0.78, zone: 15 }, appoint: ["#FFE6D4", 0.13] };
+  if (ou === "place-jour") return { ...Jo, ciel: { ...Jo.ciel, zen: "#4E7CB8", mil: "#94B8DC", hor: "#F2DCC4", nuages: 0.62, sol: [-0.8, 0.3, 0.5], solC: "#FFD9A6" }, hemi: ["#BCD0F0", "#98A6C4", 0.62], envI: 0.36, soleil: { dir: [-0.8, 0.42, 0.62], c: "#FFDDB2", i: 2.35, ombre: 0.8, zone: 17 }, appoint: ["#FFF2E6", 0.12] };
   if (ou === "place-nuit") return { ...NUIT, soleil: { ...NUIT.soleil, dir: [-0.4, 0.7, 0.75], zone: 18 }, appoint: ["#FFE0C0", 0], lampes: [{ p: [0, 5.4, 3.4], c: "#FFCC8A", i: 26, dd: 18 }, { p: [4.0, 5, -5.5], c: OR, i: 20, dd: 15 }, { p: [-5.2, 4.6, -1.8], c: OR, i: 13, dd: 11 }, { p: [0.4, 9, 0.5], c: "#FFD8A4", i: 22, dd: 16 }, { p: [0.2, 3.4, 15.4], c: "#FFDCB4", i: 13, dd: 15 }] };
   if (ou === "haut") { const k = k01(T, e.onde, e.onde + 1.6); return { ...NUIT, hemi: ["#7C94E4", "#46528C", 0.62], soleil: { dir: [-0.5, 0.8, 0.45], c: "#A8BCFF", i: 1.0, ombre: 0.6, zone: 46 }, lampes: [0.12, 0.27, 0.41, 0.54, 0.65].map((q): Lampe => { const a = avenue(q), t0 = e.onde + 1.75 * q; return { p: [a.p[0], 4.2, a.p[1]], c: OR, i: 34 * k01(T, t0, t0 + 0.3), dd: 18 }; }).concat([{ p: [avenue(0.8).p[0] + 2, 17, avenue(0.8).p[1] + 7], c: mel(0, 1, k) > 0.5 ? "#FFD8A4" : "#C4D4FF", i: 60, dd: 22 }]) }; }
   // la rue

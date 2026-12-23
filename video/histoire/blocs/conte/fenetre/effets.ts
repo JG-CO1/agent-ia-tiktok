@@ -44,12 +44,15 @@ function orDe(d: Donnees, T: number, id: string, s: Plan): number {
   const n = ordre[s]; if (n !== undefined) { const t0 = [e.mR, e.mD, e.mB][n]; return i < n ? 1 : i === n ? k01(T, t0 + 0.18, t0 + 0.4) : 0; }
   return ["capte", "chez", "regarde"].includes(s) ? 1 : 0;
 }
+/** Boum : l'instant où une lumière de la rue s'éteint (du fond vers nous, trois vagues, chacune sur un pas). */
+export const VAGUES = [0.16, 0.24, 0.35, 0.47];
+const eteint = (d: Donnees, P: V3): number => { const b = E(d).boums, g = P[2] < -30 ? 0 : P[2] < -14 ? 1 : 2; return b[g] + VAGUES[Math.floor(alea(Math.round(P[0] * 3 + P[1] * 7 + P[2] * 11)) * 3.99)]; };
 /** Vitres de la rue. */
 function vitres(L: ListeO, d: Donnees, T: number, s: Plan): void {
   fixe("rue");
   for (const v of VITRES) {
     const k = v.noir ? (v.m === "mamie" ? (v.g === 0 ? 0 : 0) : orDe(d, T, v.m, s)) : 0;
-    if (!v.noir) { const c = alea(v.g * 3) > 0.28; if (c) { bx(L, [0, 0, 0.1], [0.07, v.h * 0.92, 0.04], "#FFC060", "lum", undefined, v.M, 1.5, F); for (const q of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [q * v.l * 0.25, -v.h * 0.27 + i * v.h * 0.27, 0.19], [v.l * 0.36, 0.035, 0.02], "#FFB850", "lum", undefined, v.M, 1.0, F); } continue; }
+    if (!v.noir) { const c = alea(v.g * 3) > 0.28, P = pt(v.M, [0, 0, 0]), al = s === "boum" ? 1 - k01(T, eteint(d, P), eteint(d, P) + 0.07) : 1; if (c && s === "boum") { if (al <= 0.02) continue; pq(L, [0, 0, 0.32], [v.l * 2.6, v.h * 2.1], texHaloChaud(), { M: v.M, additif: true, opac: Math.round(0.34 * al * 20) / 20 }); } if (c) { bx(L, [0, 0, 0.1], [0.07, v.h * 0.92, 0.04], "#FFC060", "lum", undefined, v.M, 1.5, F); for (const q of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [q * v.l * 0.25, -v.h * 0.27 + i * v.h * 0.27, 0.19], [v.l * 0.36, 0.035, 0.02], "#FFB850", "lum", undefined, v.M, 1.0, F); } continue; }
     if (v.m === "mamie" && s !== "regle") { // la salle à manger : une bougie ; la chambre : le bleu du téléphone resté allumé
       const y = pt(v.M, [0, 0, 0])[1], bas = y < 3, gr = y > 9; bx(L, [0, 0, -0.01], [v.l, v.h, 0.06], bas ? "#F0A048" : gr ? "#4A7AC8" : "#17244C", bas || gr ? "lum" : "lisse", undefined, v.M, bas ? 0.85 + 0.08 * Math.sin(T * 7) : 0.6, F); continue;
     }
@@ -121,7 +124,12 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     for (let i = 0; i < 30; i++) { const w = T - e.or + 0.4 - 0.5 * alea(i); if (w > 0) bx(L, [(alea(i * 3) - 0.5) * 3.4, 4.3 - 1.1 * w - 0.4 * w * w, -1 + 2.4 * alea(i * 7)], [0.016, 0.016, 0.016], "#FFE6B0", "lum", [i, w, 0], null, 0.8, F); } // la poussière du plafond
     for (let i = 0; i < 12; i++) { const u = i / 12, a = i * 2.4, r = 1.3 * 0.27 * (1 - u * 0.88) + 0.04; sp(L, [-1.0 + Math.cos(a) * r, 1.3 * (0.2 + 0.76 * u), -1.95 + Math.sin(a) * r], [0.09, 0.09, 0.09], FEUX[i % 5], "lum", undefined, null, 0.2 + 1.7 * k); }
   }
-  if (ou === "place-jour") neige(L, T, { c: [0, 6, 0], s: [20, 14, 18] }, 90, 0.8);
+  if (ou === "place-jour") {
+    neige(L, T, { c: [0, 6, 0], s: [20, 14, 18] }, 90, 0.8);
+    const D = 0.95, u = (T - e.paquet + D) / D, x = 4.49, z = -4.5; // un paquet de neige glisse de sa manche
+    for (let i = 0; i < 9; i++) { const v = borne(u - 0.05 * alea(i * 3)), y = mel(9.75, 0.28, v * v), q: V3 = [x + (alea(i * 5) - 0.5) * 1.1, y + 0.3 * alea(i * 7), z + (alea(i * 9) - 0.5) * 0.9], r = 0.5 + 0.4 * alea(i * 11); if (T < e.paquet) sp(L, q, [r, r * (0.7 + 0.5 * v), r], "#F6FAFF", "neige"); }
+    if (T >= e.paquet) { const k = 1 - Math.exp(-(T - e.paquet) / 0.07); for (let i = 0; i < 9; i++) sp(L, [x + (alea(i * 5) - 0.5) * (1.1 + 1.6 * k), 0.12, z + (alea(i * 9) - 0.5) * (0.9 + 1.4 * k)], [0.9, 0.5 - 0.12 * k, 0.9], "#F6FAFF", "neige"); eclats(L, T, e.paquet, [x, 0.35, z], { n: 70, v: 4.2, e: 0.24, k: "neige", c: ["#FFFFFF", "#E8F0FF"], sol: 0, plat: false, dir: [0, 0.9, 0.25] }); vapeur(L, [x, 0.3, z + 0.5], T, cam.pos, { n: 6, h: 1.6, r: 1.2, force: 0.5 * Math.exp(-(T - e.paquet) / 0.5), vite: 0.9 }); }
+  }
   if (ou === "place-nuit") {
     neige(L, T, { c: [0, 7, 0], s: [22, 16, 20] }, 200, 0.9); sapinNoel(L, [5.0, 0, -9.5], 9.5, T, 1);
     for (const [a, b] of [[[-6.4, 5, -2.2], [6.4, 5, -2.2]], [[-6.4, 5, -2.2], [-7, 5, -12]], [[6.4, 5, -2.2], [7, 5, -12]]] as Array<[V3, V3]>) cable(L, a, b, 0.9, 0.05, "#1E3A2C", 14).forEach((p, i) => sp(L, [p[0], p[1] - 0.12, p[2]], [0.22, 0.27, 0.22], FEUX[i % 5], "lum", undefined, null, 1.7 + 0.4 * Math.sin(T * 4 + i)));

@@ -2,8 +2,8 @@
  * « Règle n°23 » (pull) — le MONDE : quel lieu, quels acteurs, LE PULL et les cadeaux qui marchent, portes, effets, lumière selon l'émotion :
  * crépuscule doré (il revient), jour d'hiver (la règle), chambre claire, cabine secouée, entrée la nuit, or (l'effet, le souvenir), chambre douce, fête. PUR.
  */
-import { table } from "../atelier/decors";
-import { bx, cy, liste, sp, tube, type ListeO } from "../atelier/dessin";
+import { pancarte, table } from "../atelier/decors";
+import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { ECLAIRAGES, type DefMonde, type Eclairage, type Lampe } from "../atelier/Scene";
 import { fen, k01, mel, pt, tr, type V3 } from "../fleurs/poses";
 import { TEL_C, gens, porteDe, pullDe, sqDe } from "./acteurs";
@@ -13,7 +13,7 @@ import { CALIN_CH, E, GP_J, PELUCHE, PORTE_X, magie, seg, souvenir, trotte, type
 import { add } from "./outils";
 import { bout, dessinePull, geo, porte as pullPorte, ptM } from "./pull";
 import { colis, grillePain, peluche, reveil, reveilMarche, telephone, ticket, trottinette } from "./objets";
-import { texRegle23, texRegle24 } from "./toile";
+import { texPassage, texRegle23, texRegle24, texRepris } from "./toile";
 
 const LIEU: Record<Plan, string> = {
   retour: "rue-soir", pied: "rue-soir", panneau: "rue-jour", cadeau: "rue-jour", grillepain: "rue-jour", boude: "rue-jour", veux: "chambre-jour", miroir: "chambre-miroir", traine: "chambre-jour",
@@ -37,11 +37,13 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   switch (s) {
     case "panneau": grandPanneau(L, [-1.95, 0, -1.1], 0.16, texRegle23(), [2.5, 2.1], 2.95); break;
     case "cadeau": {
+      enseigne(L, T, e.peluche);
       const j = PELUCHE(d), q = trotte(j, T), a = k01(T, e.peluche - 0.05, e.peluche + 0.3);
       peluche(L, q.p, mel(q.ry, 0.32, a), { s: q.s, v: q.v, croise: k01(T, e.sent + 0.3, e.sent + 0.65), neige: 0.8, penche: 0.12 * fen(T, e.peluche - 0.05, e.peluche + 0.05, e.peluche + 0.08, e.peluche + 0.3), regard: [0.6, 0.2, 0] });
       break;
     }
     case "grillepain": case "boude": {
+      pancarte(L, [-2.75, 0, -11.2], 0.22, [1.5, 1.78], texPassage(), 3.3);
       const j = GP_J(d), q = DEC.map((x) => trotte(j, T - x)), g = fen(T, e.pouf - 0.35, e.pouf, e.pouf + 0.06, e.pouf + 0.3), b = s === "boude" ? k01(T, e.c.boude + 0.1, e.c.boude + 0.5) : 0.6;
       const stop = s === "boude" ? k01(T, e.pouf - 0.5, e.pouf - 0.15) : 0; void stop;
       grillePain(L, q[0].p, q[0].ry, { s: q[0].s, v: q[0].v, toast: 0.42 + 0.14 * k01(T, e.pouf, e.pouf + 0.1), boude: 0.55 + 0.45 * b, gonfle: g, neige: 0.9, regard: s === "boude" ? [mel(0, -0.9, k01(T, e.pouf - 0.1, e.pouf + 0.15)), mel(0, 0.5, k01(T, e.pouf - 0.1, e.pouf + 0.15)), 0] : [0.5, -0.4, 0], T });
@@ -85,6 +87,13 @@ function mobile(d: Donnees, T: number, ou: string): ListeO {
   void CALIN_CH; void pullPorte; void geo; void gens;
   return L;
 }
+/** L'enseigne du vendeur, pendue à une potence au coin de la maison ; elle sursaute quand la peluche se plante là. */
+function enseigne(L: ListeO, T: number, t0: number): void {
+  const a = 0.03 * Math.sin(T * 1.6) + (T > t0 ? 0.13 * Math.sin((T - t0) * 11) * Math.exp(-(T - t0) * 2.4) : 0), M = tr(null, [-0.92, 3.72, -0.16], [a, 0.05, a * 0.4]);
+  tube(L, [0.2, 3.74, -0.16], [-1.66, 3.74, -0.16], 0.07, "#2E3238", "metal"); tube(L, [0.18, 3.2, -0.16], [-0.35, 3.72, -0.16], 0.05, "#2E3238", "metal");
+  for (const x of [-0.5, 0.5]) tube(L, pt(M, [x, 0, 0]), pt(M, [x, -0.2, 0]), 0.035, "#2E3238", "metal");
+  bx(L, [0, -0.63, 0], [1.42, 0.92, 0.08], "#7A2E22", "bois", undefined, M, undefined, false); pq(L, [0, -0.63, 0.046], [1.34, 0.846], texRepris(), { M, rug: 0.6 }); bx(L, [0, -0.13, 0], [1.5, 0.12, 0.2], "#F4F8FF", "neige", undefined, M, undefined, false);
+}
 function lanterne(L: ListeO, T: number): void {
   const M = tr(null, [0.55, B_H - 0.2, -1.3], [0.06 * Math.sin(T * 1.7), 0, 0.24 * Math.sin(T * 1.7)]);
   tube(L, pt(M, [0, 0, 0]), pt(M, [0, -0.55, 0]), 0.03, "#2A2A2A"); cy(L, [0, -0.62, 0], [0.36, 0.1, 0.36], "#D8A840", "metal", undefined, M, undefined, false); sp(L, [0, -0.86, 0], [0.28, 0.36, 0.28], "#FFD98A", "lum", undefined, M, 2.0); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; cy(L, [Math.cos(a) * 0.17, -0.86, Math.sin(a) * 0.17], [0.03, 0.42, 0.03], "#D8A840", "metal", undefined, M, undefined, false); } cy(L, [0, -1.1, 0], [0.38, 0.09, 0.38], "#D8A840", "metal", undefined, M, undefined, false);
@@ -95,9 +104,9 @@ function sac(L: ListeO, M: ReturnType<typeof tr>): void { cy(L, [0, 0.62, 0], [0
 
 // ------------------------------------------------------------------ Lumière
 const J = ECLAIRAGES.jour, S = ECLAIRAGES.soir, Nu = ECLAIRAGES.nuit;
-const JOUR: Eclairage = { ...J, ciel: { ...J.ciel, zen: "#2F78CE", mil: "#7CB9EE", hor: "#D6EAF8", nuages: 0.35, sol: [-0.55, 0.42, 0.7] }, hemi: ["#CFE2FF", "#B8C6DC", 0.62], envI: 0.38, soleil: { dir: [-0.45, 0.6, 0.75], c: "#FFEBCB", i: 2.3, ombre: 0.8 }, appoint: ["#FFF2E2", 0.1] };
-const SOIR: Eclairage = { ...S, ciel: { ...S.ciel, zen: "#3A4A9A", mil: "#C87E9A", hor: "#FFC08A", nuages: 0.4, sol: [-0.35, 0.12, -0.9] }, hemi: ["#A8A4E0", "#6E6E9E", 0.6], envI: 0.34, soleil: { dir: [-0.65, 0.5, 0.42], c: "#FFB98A", i: 1.35, ombre: 0.7 }, appoint: ["#FFE4D0", 0.15] };
-const NUIT: Eclairage = { ...Nu, ciel: { ...Nu.ciel, zen: "#0B1236", mil: "#22347A", hor: "#4A5EA6", nuages: 0.1 }, hemi: ["#7088D0", "#46507E", 0.62], envI: 0.26, soleil: { dir: [-0.4, 0.7, 0.6], c: "#A8BCFF", i: 0.85, ombre: 0.62 }, appoint: ["#FFE0C4", 0.13] };
+const JOUR: Eclairage = { ...J, ciel: { ...J.ciel, zen: "#2F78CE", mil: "#7CB9EE", hor: "#D6EAF8", nuages: 0.62, sol: [-0.45, 0.3, 0.8] }, hemi: ["#C8DCFF", "#AEBEDA", 0.54], envI: 0.36, soleil: { dir: [-0.42, 0.48, 0.82], c: "#FFDDA8", i: 2.6, ombre: 0.86 }, appoint: ["#FFF2E2", 0.1] };
+const SOIR: Eclairage = { ...S, ciel: { ...S.ciel, zen: "#3A4A9A", mil: "#C87E9A", hor: "#FFC08A", nuages: 0.62, sol: [-0.35, 0.12, -0.9] }, hemi: ["#A8A4E0", "#6E6E9E", 0.6], envI: 0.34, soleil: { dir: [-0.65, 0.5, 0.42], c: "#FFB98A", i: 1.35, ombre: 0.7 }, appoint: ["#FFE4D0", 0.15] };
+const NUIT: Eclairage = { ...Nu, ciel: { ...Nu.ciel, zen: "#0B1236", mil: "#22347A", hor: "#4A5EA6", nuages: 0.38 }, hemi: ["#7088D0", "#46507E", 0.62], envI: 0.26, soleil: { dir: [-0.4, 0.7, 0.6], c: "#A8BCFF", i: 0.85, ombre: 0.62 }, appoint: ["#FFE0C4", 0.13] };
 const LP = (i: number, k = 9): Lampe => ({ p: [LAMPES[i][0] + (LAMPES[i][0] < -1 ? 0.5 : -0.5), 4.2, LAMPES[i][1]], c: "#FFC47A", i: k, dd: 11 });
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const e = E(d), s = seg(d, T), sq = (id: string) => sqDe(d, T, id);

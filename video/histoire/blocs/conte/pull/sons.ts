@@ -50,8 +50,10 @@ export function sonsPull(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen
 
   // ---------------------------------------------------------------- 1 Il est revenu : ses pas mous, ses manches qui traînent
   pas(RETOUR, 0, q.panneau - 0.05, 0.36).forEach((x, i) => H(i % 2 ? "pas-laine-2" : "pas-laine", x - 0.02, 0.34, { duck: 0.45 }));
-  H("pas-laine", 0, 0.42, { duck: 0.3 });
-  H("traine-neige", 0, 0.34, { duck: 0.4 });
+  H("laine", 0, 0.4, { duck: 0.35 });
+  H("etire", 0.42, 0.34, { duck: 0.35 });
+  H("laine-molle", 1.12, 0.26);
+  H("pas-laine", q.pied + 0.02, 0.36, { duck: 0.35 });
   H("rafale", 0.05, 0.16);
   H("sursaut", 0.52, 0.2);
   H("whoosh", q.pied - 0.12, 0.16);

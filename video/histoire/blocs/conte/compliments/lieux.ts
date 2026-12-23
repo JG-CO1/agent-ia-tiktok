@@ -7,8 +7,8 @@ import { texPanneau } from "../atelier/toile";
 import { parcouru } from "../physique/mouvement";
 import { PIGEONS, oiseau, vie } from "../atelier/oiseaux";
 import { CARTON5, COMPTOIR, D9, E, FOUR0, H, H_C, LINA1, PLAFOND, PORTE, POTELET, XFOUR, XMUR, Y_TR, jFour, ZMUR, ZVITRE, type Donnees, type Lieu } from "./histoire";
-import { baguette, boiteLettres, brioche, cartonKevin, chouquette, croissant, etiquettePrix, four, note, pain, so } from "./objets";
-import { texArdoise, texEnseigne, texPalier, texRayures, texRue } from "./toile";
+import { baguette, boiteLettres, brioche, cartonKevin, chouquette, croissant, etiquettePrix, four, note, pain, peigne, so } from "./objets";
+import { texArdoise, texEnseigne, texPalier, texPlaque, texRayures, texRue } from "./toile";
 
 const MENTHE = "#5FBFAE", CREME = "#F6E2BE", CORAIL = "#E8786A";
 
@@ -144,9 +144,16 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
     bx(L, [0.8, 1.62, 0], [1.54, 3.2, 0.12], "#C8485A", "bois", undefined, M, undefined, "porte"); bx(L, [0.8, 2.2, -0.07], [1.05, 1.6, 0.03], "#CFEBFA", "lisse", undefined, M, undefined, false); for (const y of [2.2]) bx(L, [0.8, y, -0.09], [0.06, 1.6, 0.03], "#C8485A", "bois", undefined, M, undefined, false); bx(L, [0.8, 0.72, -0.075], [1.05, 0.86, 0.04], "#D86A76", "bois", undefined, M, undefined, false); sp(L, [1.38, 1.5, -0.14], [0.15, 0.15, 0.15], "#F2C84A", "metal", undefined, M);
     for (let i = 0; i < 5; i++) bx(L, [0.35 + i * 0.22, 0.4 + 0.5 * alea(i), -0.1], [0.03, 0.34, 0.01], "#A83A4A", "bois", [0, 0, 0.5 * (alea(i * 3) - 0.5)], M, undefined, false); // vieille peinture rayée
   }
+  // le gag du mur : un peigne tout neuf, à vendre, chez un chauve
+  if (p === "s1p1") { bx(L, [-2.14, 3.68, ZMUR + 0.16], [1.3, 0.5, 0.07], "#8A1E30", "bois", undefined, null, undefined, false); pq(L, [-2.14, 3.68, ZMUR + 0.2], [1.24, 0.419], texPlaque("PEIGNE À VENDRE", "#FFF4DC", "#8A1E30", 0.338)); peigne(L, tr(null, [-2.14, 3.2, ZMUR + 0.2], [0, 0, 0.1 + 0.03 * Math.sin(T * 2.4)])); }
   if (p.startsWith("s1p")) { for (const y of [0.08, 0.24, 0.4]) bx(L, [LINA1[0], y, LINA1[2]], [0.92, 0.12, 0.82], y > 0.3 ? "#D8A060" : "#C08A4A", "bois", [0, 0.3, 0], null, undefined, "cageot"); }
+  if (ou === "palier") { // applique allumée, à droite de la porte
+    cy(L, [1.32, 2.92, -0.78], [0.2, 0.34, 0.12], "#C8963A", "metal", undefined, null, undefined, false); cy(L, [1.32, 3.02, -0.62], [0.12, 0.2, 0.12], "#C8963A", "metal", undefined, null, undefined, false); sp(L, [1.32, 3.26, -0.62], [0.3, 0.34, 0.3], "#FFE2A8", "lum", undefined, null, 1.25); }
   if (ou === "palier") { const o = p === "s6p1" ? k01(T, e.ouvre, e.ouvre + 0.42) : 1; porte(L, [-0.78, 0, -1.0], 0, 1.95 * o, { l: 1.56, h: 3.24, c: "#0E7A6A", numero: undefined }); }
   if (ou === "rue") {
+    for (let i = 0; i < 7; i++) { const x = -30 + i * 10.5 + 1.6 * Math.sin(T * 0.22 + i), yy = 20 + 7 * alea(i * 3), g = 1 + 0.6 * alea(i * 5); for (let k = 0; k < 6; k++) so(L, [x + (k - 2.5) * 1.9 * g, yy + 0.9 * g * Math.sin((PI * (k + 0.5)) / 6) + 0.5 * alea(i + k * 3), -66 + 2 * alea(k)], [3.4 * g, (1.7 + 1.1 * Math.sin((PI * (k + 0.5)) / 6)) * g, 2.4], "#FFFFFF", "sans"); }
+    if (p === "s4p4") { const b = 0.05 * Math.sin(T * 1.8); for (const s of [-1, 1]) tube(L, [s * 6.2, 7.3, -7.5], [1.2 + s * 2.75, 6.75 + b, -7.5], 0.03, "#F4F0E4", "mat"); bx(L, [1.2, 6.6 + b, -7.55], [5.6, 1.06, 0.04], "#D8283A", "tissu", [0.06 * Math.sin(T * 1.8 + 0.6), 0, 0], null, undefined, false); pq(L, [1.2, 6.6 + b, -7.51], [5.5, 0.98], texPlaque("FLATTEZ-VOUS BIEN", "#D8283A", "#FFF4DC", 0.178), { r: [0.06 * Math.sin(T * 1.8 + 0.6), 0, 0] }); }
+    if (p === "s5p1") { const M = tr(null, [-4.0, Y_TR, -4.6], [0, 0.32, 0]); cy(L, [0, 2.0, -0.06], [0.09, 4.0, 0.09], "#8A96A0", "metal", undefined, M, undefined, false); bx(L, [0, 3.95, 0], [1.56, 0.54, 0.06], "#F4F0E4", "metal", undefined, M, undefined, false); pq(L, [0, 3.95, 0.035], [1.5, 0.446], texPlaque("RUE DU BOF", "#1E4E9A", "#FFFFFF", 0.297), { M }); }
     if (p === "s5p1") { cy(L, [POTELET[0], Y_TR + 0.6, POTELET[2]], [0.3, 1.2, 0.3], "#C8283A", "metal", undefined, null, undefined, "potelet"); cy(L, [POTELET[0], Y_TR + 1.0, POTELET[2]], [0.32, 0.16, 0.32], "#FFF4DC", "lisse", undefined, null, undefined, false); cy(L, [POTELET[0], Y_TR + 1.22, POTELET[2]], [0.36, 0.06, 0.36], "#C8283A", "metal", undefined, null, undefined, false); }
     if (p === "s5p2" || p === "s5p3") { cartonKevin(L, tr(null, CARTON5, [0, 0.62, 0])); boiteLettres(L, tr(null, [CARTON5[0] - 1.35, Y_TR, CARTON5[2] + 1.35], [0, 0.75, 0])); }
   }
@@ -163,11 +170,11 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   const p = H.seg(d, T), e = E(d);
   if (ou === "rue") {
     if (p === "s5p2" || p === "s5p3") return { ...ECLAIRAGES.soir, hemi: ["#FFF0E4", "#C09A8C", 1.0], soleil: { dir: [0.75, 0.55, 0.6], c: "#FFE2BC", i: 1.85, ombre: 0.5 }, appoint: ["#FFE4CC", 0.26] };
-    return { ...ECLAIRAGES.jour, hemi: ["#DCEBFF", "#D8B48E", 1.0], soleil: { dir: p === "s4p4" ? [0.35, 0.85, 0.65] : [0.6, 0.85, 0.6], c: "#FFF0D0", i: 2.0, ombre: 0.55 }, appoint: ["#FFF4E6", 0.18] };
+    return { ...ECLAIRAGES.jour, ciel: { ...ECLAIRAGES.jour.ciel, nuages: 0.75 }, hemi: ["#DCEBFF", "#D8B48E", 1.0], soleil: { dir: p === "s4p4" ? [0.35, 0.85, 0.65] : [0.6, 0.85, 0.6], c: "#FFF0D0", i: 2.0, ombre: 0.55 }, appoint: ["#FFF4E6", 0.18] };
   }
   if (ou === "palier") {
     const chaud = p === "s6p4" ? k01(T, e.oreille1, e.oreille2 + 0.6) : p === "s6p5" ? 1 : 0;
-    return { ...ECLAIRAGES.interieur, envI: 0.35, hemi: ["#FFE8CC", "#B0705A", 0.9], soleil: { dir: p === "s6p3" ? [-0.35, 0.8, -0.6] : [0.35, 0.8, 0.75], c: "#FFEBC8", i: 1.35, ombre: 0.5 }, appoint: ["#FFF0E0", 0.24], lampes: [{ p: [0.2, 4.1, 2.6], c: "#FFE2AE", i: 11, dd: 9 }, { p: [0.2, 3.6, -3.8], c: "#FFB0C8", i: 8 + 5 * chaud, dd: 8 }, { p: [1.6, 3.3, 1.6], c: "#FFD8A0", i: 4 + 5 * chaud, dd: 7 }] };
+    return { ...ECLAIRAGES.interieur, envI: 0.35, hemi: ["#FFE8CC", "#B0705A", 0.9], soleil: { dir: p === "s6p3" ? [-0.35, 0.8, -0.6] : [0.35, 0.8, 0.75], c: "#FFEBC8", i: 1.35, ombre: 0.5 }, appoint: ["#FFF0E0", 0.24], lampes: [{ p: [0.2, 4.1, 2.6], c: "#FFE2AE", i: 11, dd: 9 }, { p: [0.2, 3.6, -3.8], c: "#FFB0C8", i: 8 + 5 * chaud, dd: 8 }, { p: [1.4, 3.3, -0.2], c: "#FFD8A0", i: 4 + 5 * chaud, dd: 7 }] };
   }
   const base: Eclairage = { ...ECLAIRAGES.interieur, envI: 0.42, hemi: ["#FFF2DC", "#D8987A", 0.92], soleil: { dir: [0.35, 0.95, 0.65], c: "#FFEFD0", i: 1.55, ombre: 0.5 }, appoint: ["#FFF4E6", 0.22], lampes: suspend.map((q) => ({ p: [q[0], q[1] - 0.45, q[2] + 0.3] as V3, c: "#FFE4B0", i: 6.5, dd: 8 })) };
   // plans tournés depuis derrière le comptoir : le jour vient de l'autre côté

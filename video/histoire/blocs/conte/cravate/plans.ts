@@ -30,9 +30,9 @@ const tact = (c: { data: unknown; T: number }, id: string): V3 => { const a = ac
 
 export const PLANS_CRAVATE: PlanGen[] = [
   // 0 — l'objectif EST le miroir : le chat, debout, serre son nœud ; derrière lui, la tête de Jade
-  P("miroir", "Le chat noue sa cravate au miroir", 0, 0, (c) => { const k = lisse(c.p); return v(plus([mel(-0.02, 0.0, k), 1.45, mel(0.06, 0.2, k)], secousse(c.T, 0.003)), [0, 1.1, 2.3], 50, MAISON, { sx: 0.425, sy: 0.485, flou: 0.0022, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18) }); }),
+  P("miroir", "Le chat noue sa cravate au miroir", 0, 0, (c) => { const k = lisse(c.p); return v(plus([mel(-0.02, 0.0, k), 1.45, mel(0.06, 0.2, k)], secousse(c.T, 0.003)), [0, 1.1, 2.3], mel(47, 48, k), MAISON, { sx: 0.43, sy: 0.475, flou: 0.0022, texte: c.T < 1.32 ? 1 : 1 - lisse((c.T - 1.32) / 0.18) }); }),
   // 1 — il sort, la queue en l'air
-  P("sort", "Et il sort", 0, 8, (c) => { const h = tch(c); return v([mel(-1.05, -0.8, c.p), mel(0.62, 0.7, c.p), mel(4.2, 4.85, c.p)], [mel(0.14, 0.32, c.p), 1.15, h[2] - 0.4], 50, MAISON, { sy: 0.42, flou: 0.0028 }); }),
+  P("sort", "Et il sort", 0, 8, (c) => { const h = tch(c); return v([mel(-1.05, -0.8, lisse(c.p)), mel(0.62, 0.7, lisse(c.p)), mel(4.2, 4.85, lisse(c.p))], [mel(0.14, 0.32, lisse(c.p)), 1.15, h[2] - 0.4], 50, MAISON, { sy: 0.42, flou: 0.0028 }); }),
   // 2 — gros plan : Jade n'en revient pas
   P("jure", "J'te jure", 0, 11, (c) => v([mel(0.12, 0.24, lisse(c.p)), 2.02, mel(1.75, 1.55, lisse(c.p))], tact(c, "jade"), 47, MAISON, { gros: true, sy: 0.4 })),
   // 3 — au refuge, un an plus tôt
@@ -40,40 +40,40 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 4 — il dort, il mange, il fait rien : trois petites coupes
   P("rien", "Il dort, il mange, il fait rien", 1, 11, (c) => {
     const e = E(D(c));
-    if (c.T < e.mange) return v([mel(1.05, 0.95, c.p), mel(2.2, 2.1, c.p), mel(3.95, 3.75, c.p)], [0.36, 0.78, 0.2], 42, JOUR, { sy: 0.44, flou: 0.003 });
-    if (c.T < e.rien) return v([-1.35, 1.1, 3.5], [1.66, 0.55, 2.35], 42, JOUR, { sy: 0.42, flou: 0.005 });
+    if (c.T < e.mange) return v([mel(1.05, 0.95, lisse(c.p)), mel(2.2, 2.1, lisse(c.p)), mel(3.95, 3.75, lisse(c.p))], [0.36, 0.78, 0.2], 42, JOUR, { sy: 0.44, flou: 0.003 });
+    if (c.T < e.rien) return v(m3([-1.35, 1.1, 3.5], [-1.2, 1.06, 3.44], lisse((c.T - e.mange) / 0.7)), [1.66, 0.55, 2.35], 42, JOUR, { sy: 0.42, flou: 0.005 });
     const k = lisse((c.T - e.rien) / 1.3); return v([mel(-0.35, -0.42, k), 1.7, mel(5.4, 5.15, k)], [-0.46, 1.42, 0.2], 46, JOUR, { sy: 0.44, flou: 0.0025 });
   }),
   // 5 — six heures pile
   P("pile", "Six heures pile… cravate", 1, 21, (c) => {
     const e = E(D(c));
     if (c.T < e.cravate) { const k = lisse((c.T - e.six + 0.25) / 0.7); return v([mel(0.5, 0.36, k), 1.86, mel(3.95, 3.7, k)], [mel(0.2, 0.18, k), 1.46, 0.3], 45, MAISON, { sy: 0.53, flou: 0.0018 }); }
-    const h = tch(c); return v([mel(0.45, 0.35, c.p), 1.42, mel(2.75, 2.5, c.p)], [h[0] + 0.02, h[1] - 0.14, h[2]], 47, MAISON, { gros: true, sy: 0.41, flou: 0.006 });
+    const h = tch(c); return v([mel(0.45, 0.35, lisse(c.p)), 1.42, mel(2.75, 2.5, lisse(c.p))], [h[0] + 0.02, h[1] - 0.14, h[2]], 47, MAISON, { gros: true, sy: 0.41, flou: 0.006 });
   }),
   // 6 — la rue du réveillon : il remonte le trottoir, Jade le file
-  P("reveillon", "Le soir du réveillon", 2, 0, (c) => { const h = tch(c); return v([h[0] + mel(4.1, 3.2, lisse(c.p)), mel(1.25, 1.05, c.p), mel(4.3, 4.55, lisse(c.p))], [h[0] - 0.3, 1.32, 5.05], 52, NEIGE, { sy: 0.41, flou: 0.0024, sx: 0.46 }); }),
+  P("reveillon", "Le soir du réveillon", 2, 0, (c) => { const h = tch(c); return v([h[0] + mel(4.1, 3.2, lisse(c.p)), mel(1.25, 1.05, lisse(c.p)), mel(4.3, 4.55, lisse(c.p))], [h[0] - 0.3, 1.32, 5.05], 52, NEIGE, { sy: 0.41, flou: 0.0024, sx: 0.46 }); }),
   // 7 — derrière le bonhomme de neige
   P("bonhomme", "Alors je l'ai suivi", 2, 9, (c) => v([mel(-0.95, -1.2, lisse(c.p)), 1.7, mel(1.2, 1.6, lisse(c.p))], [-1.9, 1.8, 5.6], 48, NEIGE, { sy: 0.4, flou: 0.003 })),
   // 8 — le feu, le bouton
   P("bouton", "Il appuie sur le bouton", 2, 12, (c) => { const e = E(D(c)), k = k01(c.T, e.leve - 0.2, e.leve + 0.5); return v([1.7, mel(1.45, 1.5, k), mel(-1.3, 1.0, k)], [mel(1.62, 1.7, k), mel(1.9, 1.38, k), 4.5], 50, NEIGE, { sy: mel(0.4, 0.45, k), flou: 0.0018 }); }),
   // 9 — tranquille
-  P("tranquille", "Tranquille", 2, 20, (c) => { const h = tch(c); return v([h[0] - 0.75, 0.55, h[2] - mel(2.3, 2.1, c.p)], [h[0] - 0.06, h[1] - 0.02, h[2]], 46, NEIGE, { sy: 0.44, gros: true, flou: 0.005 }); }),
+  P("tranquille", "Tranquille", 2, 20, (c) => { const h = tch(c); return v([h[0] - 0.55, 1.12, h[2] - mel(2.5, 2.3, lisse(c.p))], [h[0] - 0.06, h[1] - 0.02, h[2]], 46, NEIGE, { sy: 0.45, gros: true, flou: 0.0032 }); }),
   // 10 — la maison de retraite
   P("tilleuls", "À la maison de retraite", 3, 0, (c) => { const k = lisse(borne(c.p * 1.3)); return v(m3([1.9, 1.2, -1.2], [0.5, 1.6, 1.6], k), m3([-1.0, 1.7, -7.5], [0.0, 3.2, -9.4], k), 56, NEIGE, { sy: mel(0.42, 0.365, k), flou: 0.0016, focus: 9 }); }),
   // 11 — « Bonsoir, monsieur Patate. »
-  P("accueil", "Bonsoir, monsieur Patate", 3, 7, (c) => v(m3([0.75, 0.92, 5.2], [0.6, 0.98, 4.75], lisse(c.p)), [0.22, 1.7, -0.6], 50, MAISON, { sy: 0.37, flou: 0.0022 })),
+  P("accueil", "Bonsoir, monsieur Patate", 3, 7, (c) => v(m3([0.75, 0.92, 5.3], [0.6, 0.98, 4.95], lisse(c.p)), [-0.12, 1.7, -0.6], 52, MAISON, { sy: 0.37, flou: 0.0022 })),
   // 12 — le couloir
-  P("couloir", "Chambre douze", 4, 0, (c) => { const h = tch(c); return v([h[0] + mel(3.2, 2.7, c.p), 0.82, 4.95], [h[0], h[1] + 0.12, 5.28], 50, MAISON, { sy: 0.44, flou: 0.003 }); }),
+  P("couloir", "Chambre douze", 4, 0, (c) => { const h = tch(c); return v([h[0] + mel(3.2, 2.7, lisse(c.p)), 0.82, 4.95], [h[0], h[1] + 0.12, 5.28], 50, MAISON, { sy: 0.44, flou: 0.003 }); }),
   // 13 — le vieux monsieur tout seul
-  P("seul", "Tout seul devant un jeu d'échecs", 4, 2, (c) => v(m3([1.95, 2.55, 3.1], [1.25, 2.25, 2.2], lisse(c.p)), m3([-0.6, 1.6, -0.9], [-0.86, 1.72, -0.9], c.p), 50, TENDRE, { sy: 0.45, flou: 0.0025 })),
+  P("seul", "Tout seul devant un jeu d'échecs", 4, 2, (c) => v(m3([1.95, 2.55, 3.1], [1.25, 2.25, 2.2], lisse(c.p)), m3([-0.6, 1.6, -0.9], [-0.86, 1.72, -0.9], lisse(c.p)), 50, TENDRE, { sy: 0.45, flou: 0.0025 })),
   // 14 — mon chat s'assoit en face
   P("assoit", "Mon chat s'assoit en face", 4, 12, (c) => v(m3([-0.2, 2.0, 6.3], [-0.2, 2.05, 5.7], lisse(c.p)), [-0.2, 1.7, -0.8], 55, TENDRE, { sy: 0.42, flou: 0.0014 })),
   // 15 — très gros plan : la patte avance un pion
-  P("joue", "Et il joue", 4, 19, (c) => { const b = cas(PION.i1, PION.j); return v([mel(-0.62, -0.55, c.p), mel(1.86, 1.78, lisse(c.p)), mel(0.68, 0.52, lisse(c.p))], [b[0] + 0.03, b[1] + 0.1, b[2]], 44, TENDRE, { gros: true, sx: 0.46, sy: 0.42, flou: 0.0055 }); }),
+  P("joue", "Et il joue", 4, 19, (c) => { const b = cas(PION.i1, PION.j); return v([mel(-0.62, -0.55, lisse(c.p)), mel(1.86, 1.78, lisse(c.p)), mel(0.68, 0.52, lisse(c.p))], [b[0] + 0.03, b[1] + 0.1, b[2]], 44, TENDRE, { gros: true, sx: 0.46, sy: 0.42, flou: 0.0055 }); }),
   // 16 — gros plan : « T'es en retard, Marcel. »
   P("retard", "T'es en retard, Marcel", 5, 0, (c) => v(m3([1.02, 2.15, 0.42], [0.88, 2.15, 0.34], lisse(c.p)), tact(c, "albert"), 42, TENDRE, { gros: true, sy: 0.4 })),
   // 17 — « Marcel ?! »
-  P("quoi", "Marcel ?!", 5, 4, (c) => { const e = E(D(c)), k = k01(c.T, e.c("quoi") + 0.65, e.c("quoi") + 0.85); return v(plus([mel(0.75, 0.85, c.p), 2.0, mel(mel(1.75, 1.6, c.p), 2.0, k)], secousse(c.T, 0.008 * k)), tact(c, "jade"), 46, MAISON, { sy: 0.4, flou: 0.004 }); }),
+  P("quoi", "Marcel ?!", 5, 4, (c) => { const e = E(D(c)), k = k01(c.T, e.c("quoi") + 0.65, e.c("quoi") + 0.85); return v(plus([mel(0.75, 0.85, lisse(c.p)), 2.0, mel(mel(1.75, 1.6, lisse(c.p)), 2.0, k)], secousse(c.T, 0.008 * k)), tact(c, "jade"), 46, MAISON, { sy: 0.4, flou: 0.004 }); }),
   // 18 — la dame montre la photo des deux amis
   P("dame", "C'était son meilleur ami", 6, 0, (c) => v(m3([1.02, 1.98, -0.1], [1.1, 1.94, 0.2], lisse(c.p)), [1.24, 1.75, 4.8], 49, TENDRE, { sy: 0.42, flou: 0.0026 })),
   // 19 — EFFET : cinquante ans, l'échiquier jusqu'à l'horizon
@@ -99,11 +99,11 @@ export const PLANS_CRAVATE: PlanGen[] = [
   // 27 — « Tu joues, toi ? »
   P("joues", "Tu joues, toi ?", 9, 8, (c) => v(m3([1.0, 2.25, -2.75], [0.86, 2.25, -2.65], lisse(c.p)), tact(c, "albert"), 47, TENDRE, { sx: 0.48, sy: 0.4, flou: 0.0035 })),
   // 28 — maintenant on y va à deux
-  P("deux", "Maintenant on y va à deux", 10, 0, (c) => { const h = tch(c); return v([h[0] + mel(4.2, 3.8, c.p), 1.2, mel(3.7, 3.95, c.p)], [h[0] + 0.05, 1.42, 4.86], 50, NEIGE, { sy: 0.4, flou: 0.0024 }); }),
+  P("deux", "Maintenant on y va à deux", 10, 0, (c) => { const h = tch(c); return v([h[0] + mel(4.2, 3.8, lisse(c.p)), 1.2, mel(3.7, 3.95, lisse(c.p))], [h[0] + 0.05, 1.42, 4.86], 50, NEIGE, { sy: 0.4, flou: 0.0024 }); }),
   // 29 — moi, je perds tout le temps
-  P("perds", "Moi, je perds tout le temps", 10, 6, (c) => v(m3([-0.1, 2.25, 1.05], [-0.14, 2.2, 0.75], lisse(c.p)), [-0.2, 1.78, -1.7], 50, MAISON, { sy: 0.41, flou: 0.004 })),
+  P("perds", "Moi, je perds tout le temps", 10, 6, (c) => v(m3([-0.02, 2.25, 1.6], [-0.06, 2.2, 1.35], lisse(c.p)), [-0.2, 1.78, -1.7], 50, MAISON, { sx: 0.4, sy: 0.43, flou: 0.0024 })),
   // 30 — et lui, il laisse gagner Albert
-  P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], c.p), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.7, 2.5, 5.0], [-0.6, 2.4, 5.5], k), [-0.36, 1.85, -1.0], 55, MAISON, { sy: 0.44, flou: 0.0014 }); }),
+  P("laisse", "Patate le laisse gagner", 10, 10, (c) => { const e = E(D(c)); if (c.T < e.gagne - 0.04) return v(m3([-0.95, 2.12, 1.35], [-0.85, 2.1, 1.2], lisse(c.p)), [0.72, 1.72, -0.75], 46, MAISON, { sy: 0.42, flou: 0.003 }); const k = lisse((c.T - e.gagne) / 1.2); return v(m3([-0.5, 2.85, 5.0], [-0.4, 2.8, 5.55], k), [-0.34, 1.85, -1.0], 55, MAISON, { sy: 0.45, flou: 0.0012 }); }),
   // 31 — la question : il nous regarde
   P("question", "Et toi, ton animal ?", 11, 0, (c) => { const h = tch(c), k = lisse(c.p); return v([mel(0.5, 0.52, k), mel(2.1, 2.06, k), mel(2.0, 1.66, k)], [h[0] + 0.1, h[1], h[2]], 43, TENDRE, { sy: 0.42, gros: true, flou: 0.0055 }); }),
 ];

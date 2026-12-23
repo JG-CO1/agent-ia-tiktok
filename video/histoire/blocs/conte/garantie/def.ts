@@ -2,9 +2,9 @@
 import { PI, alea, borne, fen, k01, lisse, mel, pt, sursaut, tr, type M4, type V3 } from "../fleurs/poses";
 import { eclats, gouttes, neige, poussiere, vapeur } from "../atelier/decors";
 import { bx, cy, liste, pq, sp, tube, type ListeO } from "../atelier/dessin";
-import { texHalo } from "../atelier/toile";
+import { texHalo, texPanneau } from "../atelier/toile";
 import type { DefMonde } from "../atelier/Scene";
-import { P8, acteurs, chaussette } from "./acteurs";
+import { P8, acteurs, chaussette, panierPerdu } from "./acteurs";
 import { E, H, HC, K10, LIT_H, PARF8, TAPIS, YB, lieuDe, type Donnees } from "./histoire";
 import { CADRES8, REVEIL, decor, lumiere, mobile } from "./lieux";
 import { buee, etiquette, paquet } from "./objets";
@@ -46,6 +46,10 @@ export const DEF: DefMonde<Donnees> = {
       poussiere(L, T, { c: [0, 3.4, -4], s: [9, 4, 8] }, 18, "#FFFFFF", 0.7);
       lanieres(L, T, de(d, T, "parfait") && (p === "s5p4" || p === "s6p1") ? de(d, T, "parfait")!.p[2] : -9);
     }
+    // le panier que la cliente a lancé en l'air reste par terre toute la soirée
+    if (ou === "retours") panierPerdu(L, d, T);
+    // panneau de couloir, à gauche de la caisse (il n'entre que dans les deux plans serrés sur la vendeuse)
+    if (p === "s2p1" || p === "s5p3") { const X = -2.35, Y = 4.02, Z = -2.6, b = 0.03 * Math.sin(T * 1.3), M = tr(null, [X, Y + 0.45, Z], [0.02 * Math.sin(T * 1.7), 0, b]); for (const s of [-1, 1]) tube(L, pt(M, [s * 0.9, 0, 0]), [X + s * 0.9, 6.6, Z], 0.04, "#8A92A4", "metal"); bx(L, [0, -0.45, 0], [2.5, 0.92, 0.1], "#FFD21E", "lisse", undefined, M, undefined, N); pq(L, [0, -0.45, 0.056], [2.4, 0.84], texPanneau({ lignes: ["RETOUR", "DES MARIS →"], fond: "#FFD21E", encre: "#1A1C24", bord: "#1A1C24", ratio: 0.35, neuf: true }), { M }); }
     if (p === "s2p1") { const v = de(d, T, "vendeuse"); if (v) { const b = pt(v.sq.tete, [0, 0.15, 0.6]); choc(L, b, cam, T, e.c("s2p1") + 0.02, 0.24, "#FF8AC0", 10); eclats(L, T, e.c("s2p1"), b, { n: 12, v: 1.8, c: ["#FF8AC0", "#FFB0D8"], k: "lisse", e: 0.08 }); } }
     if (p === "s2p2") { choc(L, [0.74, HC + 0.06, -0.1], cam, T, e.plaque, 0.4, "#FFFFFF", 12); eclats(L, T, e.plaque, [0.74, HC + 0.05, -0.1], { n: 14, v: 1.6, c: ["#FFFFFF", "#E8E4DA"], k: "papier", e: 0.09, sol: HC }); }
     if (p === "s3p2") {
@@ -58,7 +62,7 @@ export const DEF: DefMonde<Donnees> = {
     if (p === "s5p3" && T > e.bouton) choc(L, [-0.98, 1.73, 1.75], cam, T, e.bouton, 0.32, "#FFD21E", 10);
     if (p === "s5p4" || p === "s6p1") {
       // halo de vitrine : anneaux, rais, étincelles qui le suivent
-      const a = de(d, T, "parfait"); if (a) { const z = a.p[2] - 0.9, M = tr(null, [TAPIS.x, 2.5, z]); pq(L, [0, 0, 0], [6.2, 6.6], texHalo(), { M, alpha: true, additif: true, opac: 0.85, brut: 1.1 }); for (let i = 0; i < 12; i++) { const g = (i / 12) * 2 * PI + T * 0.35; pq(L, [Math.cos(g) * 1.7, Math.sin(g) * 1.7, -0.1], [0.34, 3.2], texHalo(), { M, r: [0, 0, g - PI / 2], alpha: true, additif: true, opac: 0.5, brut: 1 }); } for (let i = 0; i < 16; i++) { const u = (alea(i) + T * 0.7) % 1, g = alea(i * 3) * 2 * PI; ting(L, [TAPIS.x + 1.25 * Math.cos(g), 1.2 + 2.6 * alea(i * 7), a.p[2] + 0.35 * Math.sin(g)], cam, Math.sin(PI * u), 0.24, u * 2, "#FFF6C8"); } }
+      const a = de(d, T, "parfait"); if (a) { const z = a.p[2] - 0.9, M = tr(null, [TAPIS.x, 2.5, z]); pq(L, [0, 0, 0], [6.2, 6.6], texHalo(), { M, alpha: true, additif: true, opac: 0.42, brut: 1 }); for (let i = 0; i < 12; i++) { const g = (i / 12) * 2 * PI + T * 0.35; pq(L, [Math.cos(g) * 1.7, Math.sin(g) * 1.7, -0.1], [0.34, 3.2], texHalo(), { M, r: [0, 0, g - PI / 2], alpha: true, additif: true, opac: 0.34, brut: 1 }); } for (let i = 0; i < 16; i++) { const u = (alea(i) + T * 0.7) % 1, g = alea(i * 3) * 2 * PI; ting(L, [TAPIS.x + 1.25 * Math.cos(g), 1.2 + 2.6 * alea(i * 7), a.p[2] + 0.35 * Math.sin(g)], cam, Math.sin(PI * u), 0.24, u * 2, "#FFF6C8"); } }
       if (p === "s6p1") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.ting - 0.08, e.ting + 0.05, e.ting + 0.2, e.ting + 0.42), 0.46, (T - e.ting) * 2.5); }
     }
     if (ou === "parking") { const s = de(d, T, "parfait"); if (s) ting(L, pt(s.sq.tete, [0.2, 0.2, 0.44]), cam, fen(T, e.c("s6p2") + 0.5, e.c("s6p2") + 0.62, e.c("s6p2") + 0.72, e.c("s6p2") + 0.95), 0.5, T * 2); [0, 2, 4].forEach((i) => ting(L, [-3.5 + 1.75 * i, 3.1, -5.5], cam, fen((T * 0.9 + i * 0.21) % 1, 0, 0.2, 0.3, 0.6), 0.8, T)); neige(L, T, { c: [0, 4, -4], s: [14, 8, 12] }, 40, 0.8); }

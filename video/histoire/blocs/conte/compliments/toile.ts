@@ -28,6 +28,11 @@ export const texEnseigne = (texte: string, fond: string, encre = "#FFF4DC", rati
     const h = Math.round(1280 * ratio); c.fillStyle = fond; c.fillRect(0, 0, 1280, h); c.strokeStyle = "#F2C84A"; c.lineWidth = 12; rr(c, 16, 16, 1248, h - 32, 26); c.stroke();
     ecrire(c, texte, 640, h / 2 + 8, 1120, h * 0.72, encre, ["#5A1A1A", 12]);
   });
+/** Petite plaque gag : un fond uni, un liseré, un texte court et gros. */
+export const texPlaque = (texte: string, fond: string, encre: string, ratio: number): THREE.CanvasTexture =>
+  texture(`co-plq|${texte}|${fond}|${encre}|${ratio}`, 1024, Math.round(1024 * ratio), (c) => {
+    const h = Math.round(1024 * ratio); c.fillStyle = fond; c.fillRect(0, 0, 1024, h); c.strokeStyle = encre; c.lineWidth = 10; rr(c, 14, 14, 996, h - 28, 22); c.stroke(); ecrire(c, texte, 512, h / 2 + 6, 930, h * 0.7, encre);
+  });
 /** Ardoise des prix. */
 export const texArdoise = (): THREE.CanvasTexture =>
   texture("co-ard", 640, 800, (c) => {
@@ -66,7 +71,7 @@ export const texPalier = (fond: string, c1: string, rep: [number, number]): THRE
 /** Rue vue par la vitrine : ciel, façades claires, un arbre (fond lointain). */
 export const texRue = (): THREE.CanvasTexture =>
   texture("co-rue", 1024, 640, (c) => {
-    const g = c.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, "#7CC4F4"); g.addColorStop(1, "#E4F4FC"); c.fillStyle = g; c.fillRect(0, 0, 1024, 640);
+    const g = c.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, "#7CC4F4"); g.addColorStop(1, "#E4F4FC"); c.fillStyle = g; c.fillRect(0, 0, 1024, 640); c.fillStyle = "#FFFFFF"; for (let i = 0; i < 26; i++) ell(c, 90 + 230 * Math.floor(i / 6.5) + 120 * al(i * 7), 60 + 50 * al(i * 11), 46, 24);
     ["#E8B08A", "#F0D49A", "#D8908A", "#A8C8B8", "#E8C8A8"].forEach((k, i) => { const x = i * 215 - 20, h = 250 + 60 * al(i * 3); c.fillStyle = k; c.fillRect(x, 520 - h, 212, h); c.fillStyle = "#A8604A"; c.beginPath(); c.moveTo(x - 8, 520 - h); c.lineTo(x + 106, 450 - h); c.lineTo(x + 220, 520 - h); c.fill(); for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) { c.fillStyle = "#4A6A84"; c.fillRect(x + 26 + a * 60, 550 - h + b * 104, 36, 60); c.fillStyle = "#FFFFFF"; c.fillRect(x + 42 + a * 60, 550 - h + b * 104, 4, 60); } });
     c.fillStyle = "#C8C0B4"; c.fillRect(0, 512, 1024, 128); c.fillStyle = "#8E8C90"; c.fillRect(0, 560, 1024, 80);
     c.fillStyle = "#7A5236"; c.fillRect(746, 330, 20, 200); c.fillStyle = "#5EA84A"; for (let i = 0; i < 9; i++) ell(c, 756 + 90 * (al(i) - 0.5), 290 + 90 * (al(i * 3) - 0.5), 52, 46);

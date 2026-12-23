@@ -27,7 +27,7 @@ function cabine(L: ListeO, o: { avant?: boolean; droite?: boolean; fond?: boolea
     bx(L, [CX + 0.05, HC / 2, zc], [0.1, HC, lz], MURINT, "tole", undefined, null, undefined, "paroi");
     bx(L, [CX - 0.012, 0.5, zc], [0.03, 1.0, lz], "#5E7C8A", "tole", undefined, null, undefined, F);
     bx(L, [CX - 0.02, 1.01, zc], [0.05, 0.05, lz], INOX, "metal", undefined, null, undefined, F);
-    affiche(L, [CX - 0.012, 2.05, -0.28], -PI / 2, [0.72, 0.9], texTexte("4poses", 512, 640, "#FFE9A8", [["4 POSES", 1.2, "#C22A3A"], ["SOURIEZ !", 0.8, "#1E3A5A"], ["2 €", 1.4, "#1E3A5A"]], { bord: "#C22A3A" }), -0.02);
+    if (!o.dehors) affiche(L, [CX - 0.012, 2.05, -0.28], -PI / 2, [0.72, 0.9], texTexte("4poses", 512, 640, "#FFE9A8", [["4 POSES", 1.2, "#C22A3A"], ["SOURIEZ !", 0.8, "#1E3A5A"], ["2 €", 1.4, "#1E3A5A"]], { bord: "#C22A3A" }), -0.02);
     for (let i = 0; i < 6; i++) bx(L, [CX - 0.012, 2.72 + i * 0.05, 0.62], [0.03, 0.022, 0.5], "#7C8C98", "metal", undefined, null, undefined, F);
     bx(L, [CX - 0.05, 2.35, -0.86], [0.1, 0.06, 0.06], INOX, "metal", undefined, null, undefined, F);
   }
@@ -43,6 +43,8 @@ function cabine(L: ListeO, o: { avant?: boolean; droite?: boolean; fond?: boolea
   bx(L, [0, HC + 0.05, zc], [2 * CX + 0.2, 0.1, lz], "#C2CED6", "tole", undefined, null, undefined, F);
   bx(L, [0, HC - 0.02, 0.25], [1.5, 0.05, 0.8], "#FFF6E4", "lum", undefined, null, 1.05, F);
   for (const x of [-0.8, 0.8]) bx(L, [x, HC - 0.02, 0.25], [0.06, 0.07, 0.86], INOX, "metal", undefined, null, undefined, F);
+  // tube néon au-dessus du rideau rouge : la source de lumière se voit
+  bx(L, [0, HC - 0.05, ZR + 0.34], [2.1, 0.07, 0.16], INOX, "metal", undefined, null, undefined, F); cy(L, [0, HC - 0.12, ZR + 0.34], [0.075, 1.94, 0.075], "#FFF4DC", "lum", [0, 0, PI / 2], null, 1.3, F);
   tabouret(L);
   if (o.avant) panneau(L);
   if (o.dehors) dehors(L);
@@ -83,6 +85,9 @@ function dehors(L: ListeO): void {
   for (const z of [ZV + 0.14, ZF - 0.14]) { bx(L, [0, HC / 2, z], [2 * CX + 0.34, HC, 0.08], CAB, "tole", undefined, null, undefined, "paroi"); bx(L, [0, HC - 0.1, z * 1.01], [2 * CX + 0.36, 0.16, 0.08], CAB2, "tole", undefined, null, undefined, F); }
   bx(L, [CX + 0.15, HC / 2, zc], [0.08, HC, ZV - ZF + 0.2], CAB, "tole", undefined, null, undefined, "paroi");
   bx(L, [0, HC + 0.12, zc], [2 * CX + 0.4, 0.12, ZV - ZF + 0.36], CAB2, "tole", undefined, null, undefined, "toit");
+  // petite plaque émaillée au-dessus de l'entrée : la règle que les deux frères n'ont jamais respectée
+  bx(L, [x - 0.075, 2.925, 0], [0.05, 0.36, 1.36], "#17303C", "tole", undefined, null, undefined, F);
+  pq(L, [x - 0.103, 2.925, 0], [1.3, 0.31], texTexte("max", 1024, 244, "#FFF6E2", [["1 PERSONNE MAX", 1, "#C8202E"]], { bord: "#17303C" }), { r: [0, R, 0], rug: 0.8 });
   // enseigne
   bx(L, [-CX + 0.05, HC + 0.58, zc], [0.34, 0.78, 3.0], "#C8303C", "tole", undefined, null, undefined, F);
   pq(L, [-CX - 0.13, HC + 0.58, zc], [2.8, 0.6], texTexte("photos", 1024, 220, "#FFF3D0", [["PHOTOS", 1, "#C8202E"]]), { r: [0, R, 0], lum: 0.95 });
@@ -161,6 +166,11 @@ function hall(L: ListeO): void {
     bx(L, [0, 0, 0], [4.6, 2.9, 0.26], "#232A36", "tole", undefined, M, undefined, F);
     pq(L, [0, 0, 0.14], [4.4, 2.72], texDeparts(), { M, lum: 0.85 });
     for (const k of [-1.7, 1.7]) tube(L, [x, 6.8, z + (ry > 0 ? -k : k)], [x, 11, z + (ry > 0 ? -k : k)], 0.09, "#2E3440", "metal");
+  }
+  // suspensions allumées : la lumière du hall a une source visible
+  for (const [px, pz] of [[-5.6, -3.4], [-5.6, 3.4], [-10.4, -3.4], [-10.4, 3.4], [1.6, -3.6], [1.6, 3.6]]) {
+    tube(L, [px, 10.6, pz], [px, 5.75, pz], 0.05, "#2E3440", "metal"); cy(L, [px, 5.62, pz], [0.9, 0.24, 0.9], "#1F4C48", "tole", undefined, null, undefined, F); cy(L, [px, 5.74, pz], [0.44, 0.2, 0.44], "#1F4C48", "tole", undefined, null, undefined, F);
+    sp(L, [px, 5.45, pz], [0.5, 0.42, 0.5], "#FFE6B0", "lum", undefined, null, 1.35);
   }
   sapin(L, [-12.2, 0, -5.4], 7);
   banc(L, repere([-5.4, 0, 5.6], PI), 3.2, "#8A5A34"); banc(L, repere([-11, 0, 6.2], PI), 3.2, "#8A5A34"); banc(L, repere([3.6, 0, -6.6], 0), 3.0, "#8A5A34");

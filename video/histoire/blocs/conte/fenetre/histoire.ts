@@ -36,6 +36,7 @@ const calc = (d: Donnees) => {
     /** il s'assoit dans la trace */ assied: t(d, 2, 17) - 0.05, bain: t(d, 2, 20) - 0.1,
     /** mamie montre l'assiette ; il ne lève pas les yeux */ tend: t(d, 3, 4) - 0.35, rate: t(d, 3, 5),
     /** l'ombre passe, il lève les yeux */ ombre: t(d, 3, 15) - 0.1, yeux: t(d, 3, 17) - 0.12,
+    /** la neige de sa manche tombe sur la place : tout le monde sursaute */ paquet: t(d, 4, 10) - 0.14,
     /** le doigt devant la bouche */ doigt: t(d, 4, 13) - 0.15, chut: t(d, 4, 16), repart: t(d, 4, 18) - 0.05,
     /** le pied de pierre se pose devant nous */ pied: t(d, 5, 1) + 0.12, ouais: t(d, 5, 4) - 0.05,
     /** elle soulève la guirlande */ souleve: t(d, 5, 6) - 0.1, passe: t(d, 5, 10),

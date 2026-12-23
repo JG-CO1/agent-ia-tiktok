@@ -128,7 +128,8 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     if (s !== "boude") A.forEach((a, i) => buee(L, T, a.sq as SqP, cam.pos, i * 0.3));
   }
   switch (s) {
-    case "retour": case "pied": traces(L, T); plaque(L, [PORTE_X, 1.8, 0.35], cam.pos, 3.4, 4.2, 0.3, { additif: true, chaud: true }); break;
+    case "retour": plaque(L, [PORTE_X, 1.8, 0.0], cam.pos, 3.4, 4.2, 0.2, { additif: true, chaud: true }); break;
+    case "pied": traces(L, T); plaque(L, [PORTE_X, 1.8, 0.35], cam.pos, 3.4, 4.2, 0.3, { additif: true, chaud: true }); break;
     case "panneau": branche(L, cam, 0.02, 0.97); break;
     case "cadeau": {
       const u = T - e.peluche; if (u > -0.5 && u < 0.7) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.4 + 0.9 * borne(u + 0.2), q = 0.07 * (1 - borne(u)); bx(L, [-1.35 + Math.cos(a) * r, 0.1 + 0.4 * borne(u + 0.2) * alea(i) - 0.5 * Math.max(0, u) ** 2, -0.65 + Math.sin(a) * r * 0.6], [q, q, q], "#F4F8FF", "neige", [i, i, 0], null, undefined, false); }

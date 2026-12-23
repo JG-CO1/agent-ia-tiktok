@@ -41,7 +41,7 @@ export function camera(L: ListeO, p: V3, ry: number, c = "#2A2C34", solide = tru
 export const PORTE_V = { x: 8, z: 1.5 };
 export const BANC_H = 0.5;
 function vestiaire(L: ListeO, nuit: boolean): void {
-  bx(L, [0, -0.15, 0], [17, 0.3, 16], "#C8BEA8", "carrelage", undefined, null, undefined, "sol"); for (let i = -8; i <= 8; i++) bx(L, [i, 0.004, 0], [0.04, 0.05, 6], "#A89E8A", "sans", undefined, null, undefined, N);
+  bx(L, [0, -0.15, 0], [17, 0.3, 16], "#C8BEA8", "carrelage", undefined, null, undefined, "sol"); for (let k = -1; k <= 1; k++) { for (let i = -8; i <= 8; i++) bx(L, [i, -0.018, k * 5], [0.05, 0.05, 5], "#A89E8A", "sans", undefined, null, undefined, N); for (let j = -7; j <= 7; j++) bx(L, [k * 5.4, -0.018, j], [5.4, 0.05, 0.05], "#A89E8A", "sans", undefined, null, undefined, N); }
   const so = { h: 2.1, c: "#2E4E7E", k: "carrelage" as const }, m = { c: "#EDE4CE", k: "platre" as const, soubassement: so };
   mur(L, [-8, -7], [8, -7], 5.8, m); mur(L, [-8, 7.4], [-8, -7], 5.8, { ...m, ouv: [{ d: 8.6, l: 3.4, h: 1.5, y: 3.5 }] }); mur(L, [8, -7], [8, 7.4], 5.8, { ...m, ouv: [{ d: 7.6, l: 1.9, h: 3.8 }] }); mur(L, [8, 7.4], [-8, 7.4], 5.8, m);
   bx(L, [0, 5.9, 0], [16.4, 0.2, 15], "#D8D0BC", "platre", undefined, null, undefined, N);

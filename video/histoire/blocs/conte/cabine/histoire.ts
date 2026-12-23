@@ -25,7 +25,7 @@ export const CACHE: V3 = [0.6, 0, -1.46];
 /** Taille des jumeaux, du père, de la mère. */
 export const EJ = 0.8, EP = 1.02, EM = 0.95;
 /** Fente du monnayeur (dessus d'un petit boîtier, à la droite de Léo) ; `MONNAIE_V` : celui du panneau de la vitre. */
-export const MONNAIE: V3 = [-0.46, 1.42, 0.62], MONNAIE_V: V3 = [-0.8, 1.42, ZV - 0.13];
+export const MONNAIE: V3 = [-0.46, 1.42, 0.62], MONNAIE_V: V3 = [-1.05, 1.42, ZV - 0.13];
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {

@@ -25,6 +25,19 @@ export const texRegle24 = (): THREE.CanvasTexture => texture("pull-regle24", 900
   c.fillStyle = "#1F4E6A"; rr(c, 20, 20, 860, 190, 30); c.fill(); ecrire(c, "RÈGLE N°24", 450, 120, 780, 140, "#FFF6E0");
   ecrire(c, "DEMAIN", 450, 420, 760, 230, "#E03030");
 });
+/** Enseigne de la rue commerçante : la formule du vendeur… que ses cadeaux n'ont pas lue. */
+export const texRepris = (): THREE.CanvasTexture => texture("pull-repris", 760, 480, (c) => {
+  c.fillStyle = "#F4C542"; c.fillRect(0, 0, 760, 480); user(c, 760, 480, 21, 0.35); c.strokeStyle = "#7A2E22"; c.lineWidth = 22; rr(c, 22, 22, 716, 436, 34); c.stroke();
+  ecrire(c, "NI REPRIS", 380, 160, 640, 150, "#7A2E22"); ecrire(c, "NI ÉCHANGÉ", 380, 326, 650, 140, "#7A2E22");
+});
+/** Panneau de danger de la ville : un paquet cadeau avec des jambes. */
+export const texPassage = (): THREE.CanvasTexture => texture("pull-passage", 640, 760, (c) => {
+  c.fillStyle = "#FFCE2E"; c.fillRect(0, 0, 640, 760); c.strokeStyle = "#23303E"; c.lineWidth = 22; rr(c, 22, 22, 596, 716, 40); c.stroke();
+  c.fillStyle = "#23303E"; rr(c, 200, 130, 240, 180, 14); c.fill(); c.fillRect(180, 100, 280, 50); c.fillStyle = "#FFCE2E"; c.fillRect(304, 100, 32, 210); c.fillRect(200, 150, 240, 8);
+  c.strokeStyle = "#23303E"; c.lineWidth = 20; for (const q of [-1, 1]) { c.beginPath(); c.ellipse(320 + q * 44, 76, 40, 22, q * 0.5, 0, 7); c.stroke(); }
+  c.lineCap = "round"; c.lineWidth = 26; c.beginPath(); c.moveTo(270, 310); c.lineTo(225, 380); c.lineTo(180, 370); c.moveTo(370, 310); c.lineTo(400, 390); c.lineTo(450, 396); c.stroke();
+  ecrire(c, "PASSAGE", 320, 510, 540, 128, "#23303E"); ecrire(c, "DE CADEAUX", 320, 640, 550, 110, "#23303E");
+});
 /** Billet de cinq euros imaginaire : gris-vert, une arche, un gros 5. */
 export const texBillet = (): THREE.CanvasTexture => texture("pull-billet", 640, 340, (c) => {
   const G = c.createLinearGradient(0, 0, 640, 0); G.addColorStop(0, "#B9C9BE"); G.addColorStop(0.5, "#DCE6D8"); G.addColorStop(1, "#A9BDB4"); c.fillStyle = G; c.fillRect(0, 0, 640, 340);

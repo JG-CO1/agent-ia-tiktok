@@ -4,8 +4,8 @@ import { cut, t, type Donnees } from "../../../atelier/temps";
 import { bx, sp, type ListeO } from "../../../atelier/dessin";
 import { texHalo } from "../../../atelier/toile";
 import { PI, alea, borne, debout, fen, k01, lisse, mel, pt, tr, type M4, type Pose, type V3 } from "../../../fleurs/poses";
-import { plante } from "../../../physique/mouvement";
-import { R } from "../../commun";
+import { jambeVers, plante, squelette } from "../../../physique/mouvement";
+import { ECH, R } from "../../commun";
 
 export { PI, alea, borne, debout, fen, k01, lisse, mel, pt, tr };
 export type { M4, Pose, V3 };
@@ -29,6 +29,13 @@ export function temps(c: Array<[number, number]>, T: number): number {
   for (let i = 1; i < c.length; i++) if (T <= c[i][0]) return mel(c[i - 1][1], c[i][1], (T - c[i - 1][0]) / Math.max(1e-6, c[i][0] - c[i - 1][0]));
   const f = c[c.length - 1];
   return f[1] + (T - f[0]);
+}
+/** Course VRAIE : chaque pied se pose, reste fixe au sol pendant l'appui, puis passe talon-fesse ; entre deux appuis, les deux pieds quittent le sol. `s` = distance parcourue. */
+export function foulee(v: number, s: number, ech = ECH.adulte): Pose {
+  const a = borne(v / 6.5, 0.45, 1.1), Lp = (0.8 + 1.05 * a) * ech, c = 0.28 * ech, y = -0.03 - 0.055 * Math.cos((2 * PI * s) / Lp), r = (d: number): number => { const x = (s + d * Lp) / (2 * Lp) + 0.5; return (x - Math.floor(x) - 0.5) * 2 * Lp; };
+  const pas = (d: number): { z: number; y: number; t: number } => { const q = r(d); if (Math.abs(q) <= c) return { z: -q, y: 0, t: q > 0.6 * c ? 0.35 * ((q - 0.6 * c) / (0.4 * c)) : 0 }; const x = q > 0 ? q : q + 2 * Lp, k = (x - c) / (2 * Lp - 2 * c); return { z: -c * Math.cos(PI * lisse(k)) - 0.2 * Math.sin(PI * k) * (1 - 1.7 * k) * a, y: (0.62 * Math.sin(PI * Math.min(1, k * 1.35)) * (1 - 0.4 * k) + 0.16 * Math.sin(PI * k)) * a, t: 1.15 * Math.sin(PI * Math.min(1, k * 1.5)) - 0.32 * k01(k, 0.62, 0.92) }; };
+  const g = pas(0), d = pas(1), A = Math.sin((PI * r(0)) / Lp), q: Pose = { ...debout(0), y, torse: 0.1 + 0.17 * a, tete: [0, 0, 0], bg: [0.15 - 1.05 * a * A, 0.16, -1.45], bd: [0.15 + 1.05 * a * A, 0.16, -1.45], jg: [0, 0, 0], jd: [0, 0, 0] }, sq = squelette([0, 0, 0], 0, q, ech);
+  q.jg = jambeVers(sq, "g", [0.17 * ech, g.y, g.z]); q.jd = jambeVers(sq, "d", [-0.17 * ech, d.y, d.z]); q.pg = g.t; q.pd = d.t; return q;
 }
 /** Debout, pieds plantés, haut du corps au choix. */
 export const pose0 = (T: number, p: V3, ry: number, ech: number, g = 0, haut: Partial<Pose> = {}): Pose => plante(p, ry, ech, { ...debout(T, g), y: -0.015, ...haut });

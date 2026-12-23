@@ -150,3 +150,10 @@ export function indexPointe(L: ListeO, M: M4, peau: string): void {
   for (let i = 0; i < 3; i++) bx(L, [0, 0.015 - i * 0.088, 0.185], [0.35, 0.074, 0.13], peau, "peau", undefined, M, undefined, N);
   bx(L, [0.17, 0.09, 0.08], [0.08, 0.1, 0.24], peau, "peau", [0.35, 0, 0], M, undefined, N);
 }
+
+/** Panier de magasin en plastique (origine : la poignée). `plein` : les articles dépassent. */
+export function panier(L: ListeO, M: M4, plein = true): void {
+  for (const s of [-1, 1]) { bx(L, [s * 0.3, -0.42, 0], [0.04, 0.3, 0.42], "#F01E36", "lisse", [0, 0, s * 0.12], M, undefined, N); bx(L, [0, -0.42, s * 0.21], [0.6, 0.3, 0.04], "#F01E36", "lisse", undefined, M, undefined, N); tube(L, pt(M, [s * 0.3, -0.28, 0]), pt(M, [s * 0.12, 0, 0]), 0.035, "#2A2C36", "metal"); }
+  bx(L, [0, -0.56, 0], [0.56, 0.04, 0.4], "#C8142A", "lisse", undefined, M, undefined, N); bx(L, [0, 0, 0], [0.28, 0.06, 0.06], "#2A2C36", "lisse", undefined, M, undefined, N);
+  if (plein) { bx(L, [-0.12, -0.34, 0.02], [0.2, 0.36, 0.2], "#2E8AE8", "papier", undefined, M, undefined, N); bx(L, [0.12, -0.38, -0.04], [0.18, 0.28, 0.2], "#FFD21E", "papier", undefined, M, undefined, N); }
+}

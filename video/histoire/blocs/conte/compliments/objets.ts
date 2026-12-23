@@ -160,6 +160,8 @@ export function boiteLettres(L: ListeO, M: M4): void {
   cy(L, [0, 0.62, 0], [0.09, 1.24, 0.09], "#8A5A34", "bois", undefined, M, undefined, "poteau"); bx(L, [0, 1.42, 0], [0.62, 0.42, 0.4], "#D0A068", "papier", undefined, M, undefined, "boite"); bx(L, [0, 1.655, 0], [0.68, 0.05, 0.46], "#B98448", "papier", [0.1, 0, 0], M, undefined, false);
   bx(L, [0, 1.53, 0.205], [0.4, 0.035, 0.01], "#1E1610", "mat", undefined, M, undefined, false); pq(L, [0, 1.37, 0.206], [0.52, 0.2], texEtiquette("KÉVIN", "#FFFDF0", "#22202A", 0.385), { M }); bx(L, [0.13, 1.6, 0.2], [0.24, 0.16, 0.012], "#FFFFFF", "papier", [0.2, 0, 0.2], M, undefined, false);
 }
+/** Un peigne neuf, avec son étiquette (repère : milieu du dos). */
+export function peigne(L: ListeO, M: M4): void { bx(L, [0, 0, 0], [0.92, 0.12, 0.05], "#FF7A3A", "lisse", undefined, M, undefined, false); for (let i = 0; i < 12; i++) bx(L, [-0.42 + i * 0.0765, -0.17, 0], [0.04, 0.26, 0.04], "#FF7A3A", "lisse", undefined, M, undefined, false); }
 /** Quatre doigts repliés au bout de la main (repère du coude) : avec le pouce, une main se lit toujours comme une main, jamais comme un doigt seul. */
 export function doigts(L: ListeO, C: M4, peau: string): void { for (let i = 0; i < 4; i++) bx(L, [-0.123 + i * 0.082, -0.525, 0.03], [0.07, 0.09, 0.27], peau, "peau", undefined, C, undefined, false); }
 /** Main qui MONTRE : poing fermé, index à l'horizontale au BORD du poing (côté pouce), tendu vers +z de `M`, trois doigts repliés dessous, pouce couché. */

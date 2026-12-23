@@ -9,7 +9,7 @@ import { G, PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, tr, type M4
 import { assisSur, mixP, regarde, respire, saisir, squelette, suit, trajet, type Trajet } from "../physique/mouvement";
 import { billet } from "./objets";
 import {
-  CALIN_CH, COURSE, E, ECH, LIT_H, LOU_E, LOU_G, PAPA_C, PORTE_X, PULL_E, RETOUR, SEUIL, TRAVERSE, VENDEUR, dit, magie, seg, souvenir, t, trotte, type Donnees,
+  CALIN_CH, COURSE, E, ECH, GP_J, LIT_H, PELUCHE, LOU_E, LOU_G, PAPA_C, PORTE_X, PULL_E, RETOUR, SEUIL, TRAVERSE, VENDEUR, dit, magie, seg, souvenir, t, trotte, type Donnees,
 } from "./histoire";
 import { add, doigts, loc, mv, pas, tient, vers, type SqP } from "./outils";
 import { HANCHES, JOINTES, LARGES, LEVEES, LM, OUVERTES, REPOS, bout, chemin, dandine, etreinte, geo, jusqua, melF, porte, ptM, traine, vague, versMonde, type Fab, type Pull } from "./pull";
@@ -96,7 +96,11 @@ const resp = (T: number, a = 0.02, w = 2.0) => 1 + a * Math.sin(T * w);
 export const toc = (d: Donnees, T: number): number => { let k = 0; for (const x of E(d).toc) k = Math.max(k, T < x ? k01(T, x - 0.13, x) : 1 - 0.75 * k01(T, x + 0.05, x + 0.3)); return k; };
 function calculePull(d: Donnees, T: number): Pull | null {
   const s = seg(d, T), e = E(d);
-  if (s === "retour" || s === "pied") {
+  if (s === "retour") { // image 0 : il la serre, tout seul, sur le pas de la porte
+    const fort = fen(T, 0.45, 0.6, 0.7, 1.15), se = 0.5 + 0.5 * Math.sin(T * 3.1), m = etreinte(1, { ...HUG, y0: 0.98, y1: 0.84, serre: 0.4 * se + 1.6 * fort });
+    return { p: [PORTE_X - 0.02, SEUIL - 0.02, 0.84], ry: PI, haut: 0.96 + 0.015 * se - 0.03 * fort, flexion: 0.2 + 0.06 * fort, roulis: 0.03 * Math.sin(T * 2.3), col: [-0.35 - 0.12 * fort, 0.1 * Math.sin(T * 1.7), -0.12], g: m, d: m, sol: SEUIL - 0.02, neige: 0.85, T };
+  }
+  if (s === "pied") {
     const q = trotte(RETOUR, T), g = dandine(q.s, q.v), h: V3 = [-Math.sin(q.ry), 0, -Math.cos(q.ry)];
     const m = traine(h, T, { amp: 0.32, w: 5.4, ecart: 0.6 });
     return { p: q.p, ry: q.ry + g.lacet - 0.05, roulis: g.roulis, tangage: g.tangage, flexion: g.flexion, cote: g.cote, haut: g.haut, col: [g.col[0] + 0.1, g.col[1] + 0.12, g.col[2]], g: m, d: m, sol: 0, neige: 0.75, T };
@@ -211,6 +215,35 @@ export function louCalin(d: Donnees, T: number): ActeurM {
   const face: Face = s === "autour" && T < e.passe ? F("grand", "haut", "o", [0, 0.6]) : yeuxF ? F("ferme", s === "papa" ? "doux" : "triste", s === "papa" ? "doux" : "triste", [0, 0], ["joues"], s === "papa" ? 2 : 1) : s === "comprend" ? F("grand", "triste", T < e.larme ? "o" : "triste", [0.0, 0.1], ["joues"], T < e.larme ? 1 : 2) : F("grand", "triste", "o", [0, 0.3], ["joues"], 1);
   return lou(T, p, ry, q, face, { o: { posture: k > 0.15 ? "genoux" : "debout", etat: { saisit: ["pull"], recule: true, apparait: s === "papa" && T < e.retour + 0.1 } }, pli: [0.55, 0.55] });
 }
+// ------------------------------------------------------------------ Les habitants : chacun son occupation, et une réaction au moment fort
+const HAB: Style[] = [
+  { peau: "#F0C8A4", poil: "#6A3E22", coupe: "court", tenue: "manteau", haut: "#C8584A", bas: "#3E4656", pied: "#3A2A20", c2: "#F4EBD6", c3: "#E8B54A", acc: ["bonnet"] },
+  { peau: "#8A5A3C", poil: "#1A1412", coupe: "chignon", tenue: "manteau", haut: "#E0A83A", bas: "#4A3E5A", pied: "#5A3A2A", c2: "#F4EBD6", c3: "#C8402E", acc: ["echarpe"] },
+  { peau: "#E2B088", poil: "#D8D4CC", coupe: "court", tenue: "manteau", haut: "#3E7A8A", bas: "#4A4238", pied: "#3A3040", c2: "#D8E4E8", c3: "#7A5AA0", acc: ["bonnet"] },
+  { peau: "#F4D2B0", poil: "#B85A2A", coupe: "tresses", tenue: "manteau", haut: "#6A9A5A", bas: "#5A4A3A", pied: "#7A3A2A", c2: "#F4EBD6", c3: "#F0EDE2", acc: ["bonnet"] },
+  { peau: "#6E452E", poil: "#1A1412", coupe: "court", tenue: "manteau", haut: "#8A5AA8", bas: "#2E3A54", pied: "#2A2A30", c2: "#E8E4DA", c3: "#E8B54A", acc: ["echarpe"] },
+];
+type Occ = "pelle" | "paquet" | "tasse" | "guirlande" | "salue";
+/** `tR` : il tourne la tête vers `cible`, recule d'un souffle ; `tF` : le moment fort (bras levés). */
+function habitant(T: number, id: string, i: number, p: V3, ry: number, occ: Occ, tR: number, cible: V3, tF = 99): ActeurM {
+  const st = HAB[i % 5], ech = 0.9 + 0.05 * (i % 3), w = Math.sin(T * (2.9 + 0.35 * i) + i * 1.7), r = k01(T, tR, tR + 0.3), sur = Math.max(fen(T, tR, tR + 0.2, tR + 0.6, tR + 1.2), fen(T, tF, tF + 0.2, tF + 0.9, tF + 1.6)), k = 0.5 + 0.5 * w, o = 1 - r;
+  const G0: Record<Occ, [Pose["bg"], Pose["bd"], number]> = {
+    pelle: [[-0.5 - 0.3 * k * o, 0.02, -0.75], [-0.95 - 0.25 * k * o, -0.12, -0.45], 0.1 + 0.22 * o * (1 - 0.5 * k)], paquet: [[-0.72, -0.06, -1.05 + 0.05 * w], [-0.72, -0.06, -1.05 + 0.05 * w], 0.02],
+    tasse: [[-0.08, 0.14, -0.3], [-0.55 - 0.3 * Math.max(0, w) * o, 0.02, -1.75], 0.0], guirlande: [[-2.45 + 0.16 * w * o, 0.2, -0.4], [-2.5 - 0.16 * w * o, 0.2, -0.4], -0.04],
+    salue: [[-2.5, 0.42 + 0.22 * Math.sin(T * 6.2 + i), -0.45], [-0.06, 0.14, -0.25], 0],
+  };
+  const [g0, d0, t0] = G0[occ], h: Pose["bg"] = [-1.35, 0.5, -1.35], q = occ === "guirlande" ? 0 : 0.8 * sur, a = regarde(p, ry, ech, cible, r);
+  const pose = tient(T, p, ry, ech, { bg: mixM(g0, h, occ === "paquet" ? 0.25 * q : q), bd: mixM(d0, h, occ === "paquet" || occ === "tasse" ? 0.25 * q : q), torse: t0 - 0.15 * sur, tete: [a[0] + 0.1 * w * o, a[1] + 0.22 * o * (occ === "guirlande" ? -1.4 : 1), 0.05 * sur * (i % 2 ? 1 : -1)] }, i);
+  return acteur(id, p, ry, ech, pose, st, sur > 0.3 ? F("grand", "haut", "o", [0, 0]) : vis(T, i, F("normal", r > 0.5 ? "haut" : "plat", "sourire", [0, r > 0.5 ? 0 : -0.3])), { figurant: true, plus: (L, sq) => {
+    revers(L, sq.tete, st); doigts(L, sq.coudeG, 1, st.peau, 0.7); doigts(L, sq.coudeD, -1, st.peau, 0.7);
+    const mg = pt(sq.coudeG, [0, -0.56, 0.06]), md = pt(sq.coudeD, [0, -0.56, 0.06]), m = mv(mg, md, 0.5), f = (x: number, y: number, z: number): V3 => pt(tr(null, p, [0, ry, 0]), [x, y, z]);
+    if (occ === "pelle" && q < 0.2) { const b = f(0.1, 0.16 + 0.25 * k * o, 1.05); tube(L, mv(md, mg, -0.35), b, 0.06, "#9A6A42", "bois"); bx(L, b, [0.46, 0.05, 0.42], "#5A7A9A", "tole", [0.35, ry, 0], null, undefined, false); if (o * k > 0.35) sp(L, add(b, [0, 0.12, 0]), [0.42, 0.24, 0.36], "#F4F8FF", "neige"); }
+    if (occ === "pelle" && q >= 0.2) tube(L, f(0.35, 0.04, 0.7), f(-0.75, 0.04, 0.95), 0.06, "#9A6A42", "bois");
+    if (occ === "paquet") { const M = tr(null, [m[0], m[1] + 0.12, m[2]], [0, ry, 0]); bx(L, [0, 0, 0.06], [0.5, 0.42, 0.44], ["#EE5E9C", "#4E9AC8", "#F0B83A"][i % 3], "papier", undefined, M, undefined, false); bx(L, [0, 0, 0.06], [0.09, 0.44, 0.46], "#FFF6E0", "papier", undefined, M, undefined, false); bx(L, [0, 0, 0.06], [0.52, 0.44, 0.09], "#FFF6E0", "papier", undefined, M, undefined, false); for (const s of [-1, 1]) sp(L, [s * 0.1, 0.27, 0.06], [0.2, 0.12, 0.12], "#FFF6E0", "papier", undefined, M); }
+    if (occ === "tasse") cy(L, add(md, [0, 0.12, 0]), [0.17, 0.22, 0.17], "#F2EEE4", "lisse", undefined, null, undefined, false);
+    if (occ === "guirlande") for (let j = 0; j < 9; j++) { const u = j / 8, c = add(mv(md, mg, u * 1.5 - 0.25), [0, 0.1 - 1.1 * u * (1 - u), 0]); sp(L, c, [0.24, 0.2, 0.24], "#2E7A4E", "tissu"); if (j % 2) sp(L, add(c, [0, -0.1, 0.09]), [0.1, 0.1, 0.1], ["#FFC24A", "#E04848", "#8AB8FF"][j % 3], "lum", undefined, null, 1.1); }
+  } });
+}
 const passant = (id: string, i: number, T: number, pts: [number, number][], t0: number, v: number, g: number): ActeurM => { const j = JT(id, pts, t0, v), q = suit(j, T, 0.96, () => 0, { g }); return acteur(id, q.p, q.ry, 0.96, q.pose, PASSANTS[i], F("normal", "plat", "sourire", [0, 0]), { figurant: true, plus: (L, sq) => revers(L, sq.tete, PASSANTS[i]) }); };
 const jts = new Map<string, Trajet>();
 const JT = (id: string, pts: [number, number][], t0: number, v: number): Trajet => { const c = `${id}|${t0}`; return jts.get(c) ?? (jts.set(c, trajet(pts, t0, v)), jts.get(c)!); };
@@ -218,7 +251,13 @@ const JT = (id: string, pts: [number, number][], t0: number, v: number): Trajet 
 function calcule(d: Donnees, T: number): ActeurM[] {
   const s = seg(d, T), e = E(d), A: ActeurM[] = [];
   switch (s) {
-    case "retour": case "pied": { // sur le seuil, billet à la main, elle le voit revenir
+    case "retour": { // serrée par un pull vide : elle n'ose plus bouger, le billet encore à la main
+      const p: V3 = [PORTE_X - 0.02, SEUIL, 0.1], fort = fen(T, 0.45, 0.6, 0.7, 1.15), k = k01(T, 0.75, 1.15);
+      const pose = tient(T, p, 0.1, ECH.lou, { bd: [-0.95 - 0.03 * Math.sin(T * 3), 0.5, -1.5], bg: [-0.42, 0.62 + 0.1 * fort, -0.75], torse: -0.06 - 0.05 * fort, tete: [mel(0.42, 0.62, k), mel(0.2, 0.0, k) - 0.05 * fort, 0.07 - 0.05 * k] }, 1);
+      A.push(lou(T, p, 0.1, pose, F("grand", "haut", T > 0.45 && T < 1.0 ? "o" : "pince", [k > 0.5 ? 0.1 : -0.3, k > 0.5 ? 0 : -0.7]), { pli: [0.2, 0.75], o: { etat: { saisit: ["pull"] } }, tenu: (L, sq) => billet(L, tr(sq.coudeD, [0.02, -0.62, 0.14], [-1.75, 0.0, 0.12]), 0.22, 1.05) }));
+      break;
+    }
+    case "pied": { // sur le seuil, billet à la main, elle le voit revenir
       const p: V3 = [PORTE_X - 0.02, SEUIL, 0.1], pl = pullDe(d, T)!, but = add(pl.p, [0, 1.1, 0]), rec = k01(T, 0.5, 1.1);
       const pose = tient(T, p, -0.28, ECH.lou, { bd: [-1.0 - 0.03 * Math.sin(T * 3), 0.12, -1.35], bg: [-0.5, 0.42, -1.0], torse: -0.05 * rec, tete: regarde(p, -0.28, ECH.lou, but, 0.75) }, 1);
       A.push(lou(T, p, -0.28, pose, F("grand", "haut", "o", [-0.6, -0.3]), { pli: [0.3, 0.75], tenu: (L, sq) => billet(L, tr(sq.coudeD, [0.02, -0.62, 0.14], [-1.75, 0.0, 0.12]), 0.22, 1.05) }));
@@ -236,7 +275,9 @@ function calcule(d: Donnees, T: number): ActeurM[] {
         doigts(L, sq.coudeG, 1, VENDEUR_S.peau, 0.6); doigts(L, sq.coudeD, -1, VENDEUR_S.peau, 0.6);
         for (let i = 0; i < 3; i++) billet(L, tr(sq.coudeG, [-0.12 - 0.02 * i, -0.62, 0.12 + 0.02 * i], [-1.7, 0.1 * i, 0.3 - 0.28 * i]), 0.12, 0.85); billet(L, tr(sq.coudeD, [0.08, -0.62, 0.14], [-1.7, 0.1, -0.2 + 0.1 * c]), 0.15, 0.85);
       } }));
-      A.push(passant("pa1", 1, T, [[-3.0, -16], [-2.8, -5]], e.c.cadeau - 1.2, 2.0, 2));
+      const ps = trotte(PELUCHE(d), T).p, c0: V3 = [ps[0], 1.5, ps[2]];
+      A.push(habitant(T, "h1", 0, [-1.05, 0, -4.3], -0.5, "pelle", e.peluche - 1.35, c0, e.peluche + 0.08), habitant(T, "h2", 1, [-2.2, 0, -8.7], 0.1, "paquet", e.peluche - 1.95, c0, e.peluche + 0.2), habitant(T, "h3", 2, [-3.35, 0, -8.0], 0.35, "tasse", e.peluche - 2.4, c0, e.peluche + 0.27), habitant(T, "h4", 3, [-0.9, 0, -7.4], -0.25, "guirlande", e.peluche - 2.2, c0, e.peluche + 0.14));
+      A.push(passant("pa1", 1, T, [[-3.0, -26], [-2.8, -11]], e.c.cadeau - 1.2, 2.0, 2));
       break;
     }
     case "grillepain": {
@@ -245,7 +286,9 @@ function calcule(d: Donnees, T: number): ActeurM[] {
         const a = pt(sq.coudeG, [0, -0.55, 0.05]), b = pt(sq.coudeD, [0, -0.55, 0.05]), m = mv(a, b, 0.5), M = tr(null, [m[0], m[1] + 0.12, m[2]], [-0.45, 0.75, 0], 1, "YXZ"); for (const x of [-1, 1]) bx(L, [x * 0.29, 0, 0.03], [0.58, 0.74, 0.015], "#EFEBDF", "papier", [0, x * 0.22, 0], M, undefined, false);
         for (let i = 0; i < 10; i++) bx(L, [(i % 2 ? 1 : -1) * 0.29, 0.26 - 0.12 * Math.floor(i / 2), 0.062], [0.44, i < 2 ? 0.07 : 0.03, 0.01], "#4A4E58", "papier", [0, (i % 2 ? 1 : -1) * 0.22, 0], M, undefined, false);
       } }));
-      A.push(passant("pa1", 1, T, [[-3.3, -11], [-3.1, -22]], e.c.grillepain - 0.8, 1.8, 2));
+      const g = trotte(GP_J(d), T).p, c0: V3 = [g[0], 0.9, g[2]], g0 = e.c.grillepain;
+      A.push(habitant(T, "h1", 0, [0.45, 0, -7.5], -0.45, "pelle", g0 + 0.25, c0, g0 + 1.15), habitant(T, "h2", 1, [-0.55, 0, -10.4], -0.15, "paquet", g0 + 0.12, c0, g0 + 1.3), habitant(T, "h4", 3, [1.5, 0, -8.8], -0.4, "guirlande", g0 + 0.45, c0, g0 + 1.4), habitant(T, "h3", 2, [-1.35, 0, -12.3], 0.0, "tasse", g0 + 0.2, c0, g0 + 1.22));
+      A.push(passant("pa1", 1, T, [[-2.3, -11], [-2.2, -22]], e.c.grillepain - 0.8, 1.8, 2));
       break;
     }
     case "boude": break;
@@ -351,6 +394,7 @@ function calcule(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "abonne": case "question": {
+      { const c0: V3 = [0.4, 1.8, -0.6], a0 = e.abonne + 0.1; A.push(habitant(T, "h1", 0, [-1.35, 0, -4.6], 0.15, "salue", a0, c0, e.toast + 0.12), habitant(T, "h2", 1, [-0.45, 0, -5.9], 0.1, "paquet", a0 + 0.2, c0, e.toast + 0.2), habitant(T, "h4", 3, [-2.2, 0, -7.0], 0.2, "salue", a0 + 0.12, c0, e.toast + 0.26), habitant(T, "h5", 4, [-1.2, 0, -8.3], 0.1, "tasse", a0 + 0.3, c0, e.toast + 0.16)); }
       const p = LOU_F, pl = pullDe(d, T)!, m = ptM(bout(pl, "g")), k = s === "question" ? 1 : k01(T, e.abonne + 0.2, e.abonne + 0.7), y = Math.sin(T * 6.4), re = s === "question" ? k01(T, e.signe - 0.1, e.signe + 0.3) * (1 - k01(T, e.signe + 1.1, e.signe + 1.5)) : 0;
       const p0 = tient(T, p, -0.1, ECH.lou, { bg: s === "question" ? [0.02, 0.1, -0.15] : mixM([0, 0.1, -0.1], [-2.5 + 0.12 * y, 0.35, -0.4], k), roulis: 0.02 * y * (s === "question" ? 0 : 1), tete: [mel(0, -0.75, re), -0.04, 0.05] }, 2);
       const pose = s === "question" ? saisir(p, -0.1, ECH.lou, p0, { d: m }) : { ...p0, bd: [-0.4, 0.14, -0.7] as Pose["bd"] };

@@ -53,3 +53,9 @@ export const texVitre = (n: 0 | 1 | 2): THREE.CanvasTexture => texture(`fen-vitr
 });
 /** Reflet d'une fenêtre dorée. */
 export const texReflet = (): THREE.CanvasTexture => texture("fen-reflet", 128, 128, (c) => { c.clearRect(0, 0, 128, 128); c.fillStyle = "#FFD88A"; for (const [x, y] of [[14, 14], [68, 14], [14, 68], [68, 68]]) { rr(c, x, y, 46, 46, 5); c.fill(); } });
+/** Petit écriteau de la ville (1 à 4 mots, sur une ou deux lignes) : émail bleu, bois clair ou émail blanc à bord rouge. Textes originaux. */
+export const texEcriteau = (id: string, lignes: string[], ratio: number, fond: string, encre: string, bord: string): THREE.CanvasTexture => texture(`fen-ecr-${id}`, 1024, Math.round(1024 * ratio), (c) => {
+  const H = Math.round(1024 * ratio), n = lignes.length, m = 0.045 * 1024; c.fillStyle = fond; c.fillRect(0, 0, 1024, H); c.strokeStyle = bord; c.lineWidth = 20; rr(c, m * 0.6, m * 0.6, 1024 - m * 1.2, H - m * 1.2, 34); c.stroke();
+  const h = (H - 2 * m - 26) / n; lignes.forEach((t, i) => ecrire(c, t, 512, m + 13 + h * (i + 0.53), 1024 - 2 * m - 70, h * 0.86, encre));
+  c.fillStyle = "rgba(40,40,50,0.75)"; for (const x of [m * 1.45, 1024 - m * 1.45]) for (const y of [m * 1.45, H - m * 1.45]) { ell(c, x, y, 9, 9); c.fill(); }
+});

@@ -2,8 +2,8 @@
  * Bruitages de « Règle n°22 » (fenetre) : 100 % synthétisés (déterministes, aucun échantillon externe, AUCUN mot, aucune imitation d'un son existant).
  *   LA STATUE : pas-1, pas-2, pas-3 (de plus en plus près), pas-doux, oeil (la pierre tourne), paupiere, tourne (elle pivote), doigt, robe (la pierre de la robe
  *   frôle la neige), souffle (l'air qu'elle déplace), main-toit (la charpente gémit doucement) ; LUMIÈRE : or-1, or-2, or-3 (une fenêtre s'allume), lampe,
- *   trainee (quarante fenêtres l'une après l'autre), braise ; NEIGE : glisse-toit, paquet, pouf, pas-neige, course-neige, craque ; MAISON : volet, volet-2,
- *   volets-tremblent, verre-tremble, verre-glisse, verre-arret, boule, assiette, couvert, cuillere, chaise, porte, course, nappe, buche, brosse, canard ;
+ *   trainee (quarante fenêtres l'une après l'autre), braise ; NEIGE : glisse-toit, paquet, pouf, pas-neige, course-neige, craque, pelle ; MAISON : volet, volet-2,
+ *   volets-tremblent, verre-tremble, verre-glisse, verre-arret, boule, assiette, couvert, cuillere, chaise, porte, course, nappe, buche, brosse, canard, clic (interrupteur) ;
  *   VIE : tel, soupir, sursaut, coeur, renifle, guirlande, buee, rafale, whoosh, pose ; montee (riser coupé net), vide, cloches, carillon (motif ORIGINAL).
  *   Boucles (8 s, sans raccord) : nuit-noel, maison, chambre, place.
  * Générés par `npx tsx scripts/gen-sfx-fenetre.ts` dans video/public/sfx/fenetre/ (crête ≈ −3 dBFS).
@@ -90,6 +90,10 @@ const braise = () => { const b = buf(1.6), r = rng(22360); for (let k = 0; k < 1
 
 // ------------------------------------------------------------------ La neige
 function craque(g: number, vol = 1) { const b = buf(0.3), r = rng(g); ajouter(b, bruit(0.2, g, () => 620, (t) => att(t, 0.006) * expo(t, 0.05) * 0.8 * vol), 0); for (let k = 0; k < 14; k++) ajouter(b, clic(g + k, 1500 + 2300 * r(), (0.3 + 0.4 * r()) * vol, 0.004), 0.13 * r() ** 0.9); return fondu(b, 0.002, 0.06); }
+/** La pelle racle la neige tassée, puis le petit choc du manche. */
+const pelle = () => { const b = buf(0.6); ajouter(b, bande(0.5, 22910, (t) => 900 + 1500 * t, 0.9, (t) => arc(t, 0.46, 0.8) * 0.6 * (0.7 + 0.3 * Math.sin(TAU * 31 * t))), 0); ajouter(b, craque(22911, 0.6), 0.06); ajouter(b, clic(22912, 700, 0.4, 0.01), 0.46); return fondu(b, 0.01, 0.06); };
+/** Un interrupteur ancien, derrière un volet. */
+const interrupteur = () => { const b = buf(0.11); ajouter(b, clic(22920, 1700, 0.9, 0.004), 0); ajouter(b, clic(22921, 900, 0.5, 0.008), 0.028); return fondu(b, 0.0005, 0.03); };
 const pasNeige = (n: number, per: number, g: number) => { const b = buf(n * per + 0.35); for (let k = 0; k < n; k++) ajouter(b, craque(g + k * 40, 0.8 + 0.2 * (k % 2)), k * per); return fondu(b, 0.002, 0.08); };
 function pouf(g: number, f = 60) { const b = buf(0.8); ajouter(b, coup(f, f * 2.1, 0.09, 1.1, 0.5), 0); ajouter(b, bruit(0.5, g, (t) => 1500 * expo(t, 0.1) + 260, (t) => att(t, 0.004) * expo(t, 0.09)), 0); ajouter(b, craque(g + 3, 0.8), 0.01); return fondu(salle(b, 0.12, 0.74, 0.25), 0.001, 0.2); }
 function glisseToit() { const b = buf(1.9); ajouter(b, bande(0.75, 22400, (t) => 480 + 900 * t, 0.8, (t) => (t / 0.75) ** 1.1 * 0.6), 0); ajouter(b, pouf(22401, 46), 0.72, 1); ajouter(b, pouf(22402, 64), 0.92, 0.6); ajouter(b, pouf(22403, 72), 1.12, 0.35); return fondu(salle(b, 0.18, 0.76, 0.3), 0.01, 0.35); }
@@ -144,6 +148,7 @@ export function genererFenetre(dir: string): void {
   S("pas-1", pasGeant(22010, 0.25), 0.6); S("pas-2", pasGeant(22020, 0.6)); S("pas-3", pasGeant(22030, 1)); S("pas-doux", pasGeant(22040, 0.45), 0.6);
   S("oeil", oeil()); S("paupiere", paupiere()); S("tourne", tourne()); S("doigt", doigt()); S("robe", robe()); S("souffle", souffleS()); S("main-toit", mainToit());
   S("or-1", or(57, 22210)); S("or-2", or(61, 22220)); S("or-3", or(64, 22230)); S("lampe", lampe()); S("trainee", trainee()); S("braise", braise(), 0.5);
+  S("pelle", pelle()); S("clic", interrupteur());
   S("craque", craque(22410)); S("pas-neige", pasNeige(4, 0.4, 22420)); S("course-neige", pasNeige(6, 0.23, 22430)); S("pouf", pouf(22440)); S("glisse-toit", glisseToit()); S("paquet", pouf(22450, 48));
   S("volet", volet(22460, 104)); S("volet-2", volet(22470, 128)); S("volets-tremblent", rattle(0.9, 22480, 300, 0.045)); S("verre-tremble", rattle(0.7, 22490, 1600, 0.04, { partiels: VERRE }));
   S("verre-glisse", verreGlisse()); S("verre-arret", verreArret()); S("assiette", tinte(1180, 22580, 0.12)); S("couvert", tinte(2350, 22581, 0.07)); S("cuillere", tinte(1960, 22582, 0.05));

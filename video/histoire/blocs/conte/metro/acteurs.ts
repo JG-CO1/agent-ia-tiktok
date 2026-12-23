@@ -84,7 +84,7 @@ type Nom = "mamie" | "journal" | "livreur" | "etudiante" | "musicien" | "col1" |
 const ST: Record<Nom, Style> = { mamie: MAMIE, journal: MJOURNAL, livreur: LIVREUR, etudiante: ETUDIANTE, musicien: MUSICIEN, col1: COL1, col2: COL2, bebe: BEBE };
 const TASSE: Record<Nom, Parameters<typeof gobelet>[2]> = { mamie: "fleur", journal: "vert", livreur: "alu", etudiante: "carton", musicien: "rouge", col1: "brique", col2: "brique", bebe: "biberon" };
 const G0: Record<Nom, number> = { mamie: 1, journal: 2, livreur: 3, etudiante: 4, musicien: 6, col1: 7, col2: 8, bebe: 9 };
-type Pl = { p: V3; ry: number; assis?: number; tasse?: number; boit?: number; face: Face; tete?: [number, number, number?]; tient?: V3; extra?: "tricot" | "journal" | "guitare" | "cube"; pose?: Haut; ouv?: number; de?: { p: V3; ry: number; t0: number; t1: number; n?: number }; roulis?: number; figurant?: boolean; sansTasse?: boolean };
+type Pl = { p: V3; ry: number; assis?: number; tasse?: number; boit?: number; face: Face; tete?: [number, number, number?]; tient?: V3; extra?: "tricot" | "journal" | "guitare" | "cube"; pose?: Haut; ouv?: number; de?: { p: V3; ry: number; t0: number; t1: number; n?: number }; roulis?: number; figurant?: boolean; sansTasse?: boolean; /** deux mains : repère du buste, dosage */ mains?: { g: V3; d: V3; k: number } };
 export function passager(T: number, n: Nom, q: Pl): ActeurM {
   const ech = ECH[n], g = G0[n]; let p = q.p, ry = q.ry, po: Pose;
   const haut: Haut = { tete: q.tete ?? [0.05 * Math.sin(T * 0.8 + g), 0.02 * Math.sin(T * 1.1 + g), 0], roulis: q.roulis ?? 0, ...q.pose };
@@ -96,6 +96,7 @@ export function passager(T: number, n: Nom, q: Pl): ActeurM {
   else if (q.extra === "journal") po = bras(p, ry, ech, po, { d: [-0.42, 0.62, 0.72], g: [0.42, 0.62, 0.72] });
   else if (q.extra === "guitare" && c === undefined) po = bras(p, ry, ech, po, { d: [-0.28, 0.32 + 0.05 * Math.sin(T * 6), 0.46], g: [0.86, 0.62, 0.4] });
   else if (c !== undefined) po = bras(p, ry, ech, po, { d: mv(mv(REPOS, HAUT, c), B, q.boit ?? 0) });
+  if (q.mains && q.mains.k > 0.01) po = bras(p, ry, ech, po, c !== undefined ? { g: q.mains.g } : { g: q.mains.g, d: q.mains.d }, q.mains.k);
   if (q.tient) po = saisir(p, ry, ech, po, { g: q.tient });
   return acteur(n, p, ry, ech, po, ST[n], vis(T, g, q.face), {
     ouv: q.ouv, figurant: q.figurant, posture: q.assis !== undefined ? "assis" : undefined, etat: { glisse: true },
@@ -116,6 +117,8 @@ function guitare(L: ListeO, sq: SqP): void {
   B([0, 0.2, 0], [0.62, 0.2, 0.62], "#D8893A"); B([0, -0.2, 0], [0.74, 0.2, 0.74], "#D8893A"); B([0, 0.06, 0.1], [0.22, 0.03, 0.22], "#3A2414"); bx(L, [0, -0.95, 0.04], [0.11, 1.0, 0.07], "#5A3820", "bois", undefined, M, undefined, N); bx(L, [0, -1.5, 0.03], [0.19, 0.24, 0.06], "#3A2414", "bois", undefined, M, undefined, N); bx(L, [0, 0.3, 0.115], [0.3, 0.06, 0.05], "#3A2414", "bois", undefined, M, undefined, N);
 }
 function cube(L: ListeO, sq: SqP): void { bx(L, [0, 0.52, -0.62], [0.98, 1.0, 0.72], "#F2703A", "cuir", undefined, sq.torse, undefined, N); bx(L, [0, 0.86, -0.62], [1.0, 0.1, 0.74], "#F4EFE2", "cuir", undefined, sq.torse, undefined, N); for (const s of [-1, 1]) bx(L, [s * 0.3, 0.62, 0.0], [0.12, 0.8, 0.62], "#3A2A26", "cuir", undefined, sq.torse, undefined, N); }
+/** Réaction de joie ou de surprise, chacun la sienne : bras en l'air, mains aux joues, mains sur la tête. */
+const REAC = (n: Nom, k: number): Pl["mains"] => { const i = G0[n] % 3; return { k, g: i === 0 ? [0.8, 1.6, 0.15] : i === 1 ? [0.36, 1.22, 0.5] : [0.5, 1.78, 0.1], d: i === 0 ? [-0.8, 1.55, 0.15] : i === 1 ? [-0.36, 1.22, 0.5] : [-0.5, 1.78, 0.1] }; };
 const DORT = F("bas", "plat", "ferme"), CALME = F("normal", "plat", "ferme"), WAOU = F("grand", "haut", "o"), RAVI = F("joie", "haut", "rire", [0, 0], ["joues"]), DOUX = F("normal", "doux", "sourire", [0, 0], ["joues"]), TRISTE = F("bas", "triste", "triste");
 /** Place de repos dans la voiture. */
 const BANC_A: Record<Exclude<Nom, "bebe">, Pl> = {
@@ -151,7 +154,7 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "trinque": {
       const k = 0.94 + 0.06 * Math.sin(T * 3), file = Math.max(0, T - e.file);
       A.push(jadeF(T, k, F("grand", "haut", "rire", [0, -0.1]), { p: [rameX(d, T), 0, 1.5], tete: [0.12 - 0.5 * borne(file), 0.02, 0.05], q: { ouv: 1, o: { etat: roule } } }));
-      A.push(papaTable(T, TAB.pres, 1, F("joie", "doux", "sourire"), { tete: [0.2 + 0.5 * k01(T, e.file, e.file + 0.4), -0.12, 0] }));
+      A.push(papaTable(T, TAB.pres, 0.86, F("joie", "doux", "sourire"), { tete: [0.2 + 0.5 * k01(T, e.file, e.file + 0.4), -0.12, 0] }));
       A.push(passager(T, "mamie", { ...BANC_A.mamie, p: [-1.22 + rameX(d, T), 0, -1.66], face: DOUX }), passager(T, "journal", { ...BANC_A.journal, p: [1.22 + rameX(d, T), 0, -1.66] }));
       break;
     }
@@ -172,10 +175,10 @@ export function gens(d: Donnees, T: number): ActeurM[] {
     case "leve": {
       if (T < e.soir) {
         const u = k01(T, e.debout, e.debout + 0.55), b: V3 = [LIT_J[0] - 0.35, ETAGE + LIT_HA, LIT_J[2] + 0.45], ry = -0.25, z = LIT_J[2] + 0.98;
-        if (u <= 0) { const p: V3 = [LIT_J[0] - 1.45, ETAGE + LIT_HA + 0.24 * 0.8, LIT_J[2]]; A.push(jade(T, p, PI / 2, { ...tient(T, [0, 0, 0], 0, 1), tete: [0.2, -0.05, 0] }, F("ferme", "doux", "ferme"), { style: JADE_DODO, o: { rx: -PI / 2, posture: "couche" } })); void b; void z; }
+        if (u <= 0) { const p: V3 = [LIT_J[0] - 1.2, ETAGE + LIT_HA + 0.24 * 0.8, LIT_J[2]]; A.push(jade(T, p, -PI / 2, { ...tient(T, [0, 0, 0], 0, 1), tete: [0.2, -0.05, 0] }, F("ferme", "doux", "ferme"), { style: JADE_DODO, o: { rx: -PI / 2, posture: "couche" } })); void b; void z; }
         else { const h = LIT_HA + 0.12, p: V3 = [LIT_J[0] - 0.2, ETAGE, LIT_J[2] + 0.86]; let po = { ...assisSur(T, h, ECH.jade, 0), torse: mel(-0.2, 0.1, u) } as Pose; const et = fen(T, e.debout + 0.35, e.debout + 0.7, e.debout + 1.1, e.debout + 1.5); po = bras(p, ry, ECH.jade, po, { g: mv([0.35, 0.3, 0.5], [0.85, 1.6, 0.1], et), d: mv([-0.35, 0.3, 0.5], [-0.85, 1.6, 0.1], et) }); po.tete = et > 0.4 ? [0, -0.25, 0.1] : [-0.5 * k01(T, e.sort, e.sort + 0.3), 0.55 * k01(T, e.sort, e.sort + 0.3), 0]; A.push(jade(T, p, ry, po, et > 0.4 ? F("ferme", "haut", "rire") : F("normal", "triste", "ferme", [-0.2, 0.4]), { style: JADE_DODO, o: { posture: "assis" } })); }
       } else {
-        const p0: V3 = [LIT_P[0] - 1.8, LIT_HA + 0.26, LIT_P[2]]; A.push(papa(T, p0, PI / 2, { ...tient(T * 0.6, [0, 0, 0], 0, 1), tete: [0.55, 0, 0] }, F("ferme", "doux", "o", [0, 0], ["cernes"]), { nu: true, o: { rx: -PI / 2, posture: "couche" } }));
+        const p0: V3 = [LIT_P[0] - 1.62, LIT_HA + 0.26, LIT_P[2]]; A.push(papa(T, p0, -PI / 2, { ...tient(T * 0.6, [0, 0, 0], 0, 1), tete: [-0.55, 0, 0] }, F("ferme", "doux", "o", [0, 0], ["cernes"]), { nu: true, o: { rx: -PI / 2, posture: "couche" } }));
         const j = trajet([[PORTE_AP, -3.4], [PORTE_AP + 0.1, -0.75]], e.soir + 0.05, 2.4, { ryFin: 0.75, arrivee: 0.3 }), m = suit(j, T, ECH.jade), r = k01(T, e.dort - 0.35, e.dort + 0.1);
         const po = bras(m.p, m.ry, ECH.jade, { ...m.pose, tete: [mel(0, 0.6, r), mel(0, 0.1, r), 0] }, { d: [-0.3, 0.75, 0.45] }, r); A.push(jade(T, m.p, m.ry, po, F(r > 0.6 ? "bas" : "normal", "triste", "ferme", [0.3, 0.1]), { style: { ...JADE, acc: ["sac"] } }));
       }
@@ -189,28 +192,27 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       break;
     }
     case "mot": {
-      if (T < e.gp) {
-        const p: V3 = [0.42, 0, -0.42], ry = 2.35, r = fen(T, e.c.mot + 0.25, e.c.mot + 0.6, e.gp - 0.75, e.gp - 0.35); let po = tient(T, p, ry, ECH.jade, { tete: [mel(-0.35, -1.12, r), mel(-0.12, 0.02, r), 0], torse: 0.05 }, 0);
-        po = saisir(p, ry, ECH.jade, po, { d: [1.02, 1.62, -1.2], g: [1.36, 1.62, -1.2] }); A.push(jade(T, p, ry, po, F("normal", "triste", r > 0.5 ? "ferme" : "doux", [0.1, 0]), { style: JADE_PULL }));
-      }
+      const p: V3 = [0.42, 0, -0.42], ry = 2.35, r = fen(T, e.c.mot + 0.2, e.c.mot + 0.55, e.aimant - 1.0, e.aimant - 0.6), arme = fen(T, e.aimant - 0.55, e.aimant - 0.22, e.aimant - 0.14, e.aimant), fin = k01(T, e.aimant + 0.12, e.aimant + 0.42);
+      let po = tient(T, p, ry, ECH.jade, { tete: [mel(-0.35, -1.12, r), mel(-0.12, 0.02, r), 0], torse: 0.05 }, 0);
+      po = saisir(p, ry, ECH.jade, po, { g: mv([1.36, 1.62, -1.14], [1.0, 1.2, -0.85], fin), d: mv(mv([1.2, 2.02, -1.06], [0.95, 1.9, -0.62], arme), [0.75, 1.35, -0.75], fin) });
+      A.push(jade(T, p, ry, po, F("normal", "triste", r > 0.5 ? "ferme" : "doux", [0.1, 0]), { style: JADE_PULL }));
       break;
     }
     case "lit": {
-      const p: V3 = [0.95, 0, 0.72], ry = PI, u = k01(T, e.arret - 0.5, e.arret); const po = tient(T, p, ry, ECH.papa, { tete: [mel(0.55, -0.1, u), mel(0.35, 0.06, u), 0], torse: 0.03 }, 2);
-      const w = k01(T, e.visage + 0.35, e.visage + 0.7); A.push(papa(T, p, ry, w > 0 ? bras(p, ry, ECH.papa, po, { d: [-0.08, 0.72, 0.52] }, w) : po, T < e.visage ? F("normal", "plat", "ferme", [0, 0], ["cernes"]) : F(w > 0.6 ? "bas" : "normal", "triste", "doux", [0.1, 0.2], ["cernes"], w > 0.4 ? 1 : 0)));
+      const p: V3 = [1.25, 0, 2.1], ry = PI, u = k01(T, e.arret - 0.5, e.arret), v = k01(T, e.visage - 0.1, e.visage + 0.45), w = k01(T, e.visage + 0.3, e.visage + 0.7); const po = tient(T, p, ry, ECH.papa, { tete: [mel(0.35, 0, u) + 0.42 * v, mel(0.26, 0.04, u) + 0.05 * w, 0.06 * w], torse: 0.03 }, 2);
+      A.push(papa(T, p, ry, w > 0 ? bras(p, ry, ECH.papa, po, { d: [-0.08, 0.62, 0.52] }, w) : po, F(w > 0.6 ? "bas" : "normal", "triste", "doux", [0, 0.1], ["cernes"], w > 0.3 ? 1 : 0)));
       break;
     }
     case "rame": A.push(jadeF(T, 0, F("bas", "plat", "ferme", [0, 0.2]), { ry: -0.1 + 1.35 * (1 - k01(T, e.c.rame + 0.4, e.c.rame + 1.0)), tete: [0.1, 0.1, 0.04], q: { o: { etat: roule } } }), ...rameA(T, { mamie: { roulis: vib }, journal: { roulis: -vib } })); break;
-    case "noire": case "sauf": {
-      const w = s === "sauf" ? k01(T, e.voit - 0.1, e.voit + 0.2) : 0, l = s === "sauf" ? k01(T, e.lueur, e.lueur + 0.4) : 0;
-      A.push(jadeF(T, 0, s === "noire" ? F("normal", "triste", "ferme", [0, 0.1]) : w > 0.4 ? F("grand", "haut", "o", [-0.1, 0]) : F(l > 0.5 ? "normal" : "bas", l > 0.5 ? "inquiet" : "triste", "ferme", [-0.2 * l, 0]), { tete: [mel(0.05, -0.16, l), mel(0.08, -0.02, l), 0.05 * (1 - w)], torse: 0.04 + 0.08 * w, main: s === "sauf" && w > 0 ? mv([0.4, 0.4, 0.4], [0.42, 0.98, 0.72], w) : undefined, q: { o: { etat: roule } } }));
-      if (s === "sauf") A.push(...rameA(T, {}, ["col1", "col2", "musicien"]));
+    case "noire": {
+      const w = k01(T, e.voit - 0.1, e.voit + 0.2), l = k01(T, e.lueur, e.lueur + 0.4);
+      A.push(jadeF(T, 0, w > 0.4 ? F("grand", "haut", "o", [0.1, 0]) : F("normal", l > 0.5 ? "inquiet" : "triste", "ferme", [0.2 * l, 0.1 * (1 - l)]), { tete: [mel(0.05, 0.16, l), mel(0.08, -0.02, l), 0.05 * (1 - w)], torse: 0.04 + 0.08 * w, q: { o: { etat: roule } } }));
       break;
     }
-    case "lampe": case "bol": {
-      const u = s === "bol" ? k01(T, e.leve, e.leve + 0.4) : 0, san = sursaut(T, e.sante, 9, 0.2);
+    case "lampe": case "table": case "pere": {
+      const u = s === "pere" ? k01(T, e.leve, e.leve + 0.4) : 0, san = sursaut(T, e.sante, 9, 0.2);
       A.push(papaTable(T, G(TAB.loin), u, u > 0.5 ? F("joie", "haut", "rire") : F("normal", "doux", "sourire", [0, 0]), { ...QG, tete: [0.04, -0.06 * u, 0.05 * san] }));
-      if (s === "bol") A.push(jadeF(T, k01(T, e.sante + 0.05, e.sante + 0.4) * 0.8, F("grand", "haut", "o"), { p: [-0.62, 0, 1.42], tete: [0.12, -0.02, 0], main: [0.45, 1.0, 0.7], q: { o: { etat: roule } } }));
+      if (s === "pere") A.push(jadeF(T, k01(T, e.sante + 0.05, e.sante + 0.4) * 0.8, F("grand", "haut", "o"), { p: [-0.62, 0, 1.42], tete: [0.12, -0.02, 0], main: [0.45, 1.0, 0.7], q: { o: { etat: roule } } }));
       break;
     }
     case "pfiou": {
@@ -225,11 +227,8 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       A.push(passager(T, "mamie", { p: [-1.42, 0, 0.9], ry: 0.25, tasse: k01(T, c0 + 0.9, c0 + 1.3), face: RAVI, de: { p: [-1.75, 0, -0.35], ry: 0.7, t0: c0 + 0.15, t1: c0 + 0.95, n: 3 } }), passager(T, "journal", { p: [1.18, 0, 0.75], ry: -0.25, tasse: k01(T, c0 + 1.3, c0 + 1.7), face: RAVI, de: { p: [1.5, 0, -0.5], ry: 0.5, t0: c0 + 0.45, t1: c0 + 1.3, n: 3 } }), passager(T, "etudiante", { p: [2.2, 0, 0.95], ry: -0.45, tasse: k01(T, c0 + 1.8, c0 + 2.2), face: RAVI, de: { p: [2.7, 0, -0.35], ry: 0.2, t0: c0 + 0.95, t1: c0 + 1.8, n: 3 } }));
       break;
     }
-    case "duo": {
-      if (T < e.lui2) { const u = fen(T, e.c.duo + 0.12, e.c.duo + 0.42, e.lui2 - 0.4, e.lui2 - 0.12); A.push(jadeF(T, 0, u > 0.5 ? F("joie", "doux", "ferme") : F("normal", "doux", "sourire"), { boit: u, tete: [0, 0.02 + 0.06 * u, 0], main: [0.12, 0.85, 0.6], q: { o: { etat: roule } } }), ...rameA(T, {}, ["col1", "col2", "musicien"])); }
-      else { const u = fen(T, e.lui2 + 0.1, e.lui2 + 0.4, e.c.nappe - 0.4, e.c.nappe - 0.1); A.push(papaTable(T, TAB.mid, 0, u > 0.5 ? F("joie", "doux", "ferme") : F("normal", "doux", "sourire"), { boit: u, tete: [0.02, 0.05 * u, 0] })); }
-      break;
-    }
+    case "duo": { const u = fen(T, e.c.duo + 0.2, e.c.duo + 0.55, e.c.cafe - 0.5, e.c.cafe - 0.18); A.push(jadeF(T, 0, u > 0.5 ? F("joie", "doux", "ferme") : F("normal", "doux", "sourire"), { boit: u, tete: [0, 0.02 + 0.06 * u, 0], main: [0.12, 0.85, 0.6], q: { o: { etat: roule } } }), ...rameA(T, {}, ["col1", "col2", "musicien"])); break; }
+    case "cafe": { const u = fen(T, e.c.cafe + 0.1, e.c.cafe + 0.4, e.c.nappe - 0.4, e.c.nappe - 0.1); A.push(papaTable(T, TAB.mid, 0, u > 0.5 ? F("joie", "doux", "ferme") : F("normal", "doux", "sourire"), { boit: u, tete: [0.02, 0.05 * u, 0] })); break; }
     case "nappe": {
       const c = TAB.mid, p: V3 = [c[0] - 0.05, 0, c[2] + 1.12], ry = PI, u = k01(T, e.nappe, e.posee), y = 1.12 + 0.9 * (1 - u), z = c[2] + 0.62 - 0.15 * (1 - u); let po = tient(T, p, ry, ECH.papa, { torse: mel(-0.05, 0.3, u), tete: [0, mel(-0.1, 0.05, u), 0] }, 2);
       po = saisir(p, ry, ECH.papa, po, { g: [c[0] - 0.68, y, z], d: [c[0] + 0.6, y, z] }); A.push(papa(T, p, ry, po, u > 0.7 ? F("joie", "haut", "rire") : F("normal", "haut", "sourire"), {}));
@@ -240,14 +239,14 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       A.push(papaTable(T, TAB.mid, 0, b > 0.5 ? F("joie", "doux", "ferme") : r > 0.5 ? F("joie", "haut", "ferme", [0, 0], ["joues"]) : F("grand", "haut", "ferme"), { boit: b, tete: [0.05 + 0.12 * Math.sin(T * 6) * r, 0.02, 0.12 * r], q: { tenu: (L, sq) => { if (b < 0.6) lait(L, sq.tete); } } }));
       break;
     }
-    case "wagon": case "lundi": case "mardi": {
+    case "wagon": case "lundi": {
       if (s === "wagon") {
         const k = (i: number) => 0.15 + 0.85 * k01(T, e.tous + 0.09 * i - 0.25, e.tous + 0.09 * i + 0.15), h = 0.1 * sursaut(T, e.hourra, 9, 0.3);
         A.push(papaTable(T, G(TAB.pres), k(0), F("joie", "haut", "rire"), QG), jadeF(T, k(0), F("joie", "haut", "rire"), { torse: 0.08 + h, tete: [0.05, -0.05, 0.05 * Math.sin(T * 5)], q: { ouv: 1.2, o: { etat: roule } } }));
         A.push(...rameB(T, (i) => k(i + 1), (i) => (i % 3 === 1 ? F("joie", "haut", "sourire", [0, 0], ["joues"]) : RAVI), Object.fromEntries(tous.map((n, i) => [n, { pose: { torse: 0.09 + h * (1 + 0.2 * i) }, roulis: 0.05 * Math.sin(T * 5 + i) }]))));
       } else {
-        const b = (i: number) => (s === "lundi" ? 1 : 1 - k01(T, e.baisse + 0.15 + i * 0.2, e.baisse + 0.5 + i * 0.2)), n0 = s === "lundi" ? k01(T, e.rien, e.rien + 0.4) : 1;
-        A.push(jadeF(T, b(6.2), n0 > 0.5 ? F("normal", s === "mardi" ? "triste" : "inquiet", s === "mardi" ? "triste" : "ferme", [0.2 * Math.sin(T * 1.7), 0]) : F("joie", "haut", "sourire"), { torse: 0.08, tete: [0.25 * Math.sin(T * 1.7) * n0, 0.02, 0], q: { o: { etat: roule } } }));
+        const b = (i: number) => 1 - k01(T, e.baisse + 0.1 + i * 0.14, e.baisse + 0.45 + i * 0.14), n0 = k01(T, e.rien, e.rien + 0.4), ch = Math.sin(T * 1.7) * n0;
+        A.push(jadeF(T, b(8.2), b(8.2) < 0.5 ? F("bas", "triste", "triste") : n0 > 0.5 ? F("normal", "inquiet", "ferme", [0.2 * ch, 0]) : F("joie", "haut", "sourire"), { torse: 0.08, tete: [0.25 * ch, 0.02 + 0.22 * (1 - b(8.2)), 0], q: { o: { etat: roule } } }));
         A.push(...rameB(T, (i) => b(i), (i) => (b(i) < 0.5 ? TRISTE : n0 > 0.5 ? F("normal", "inquiet", "ferme", [0.3 * Math.sin(T * 1.3 + i), 0]) : DOUX), Object.fromEntries(tous.map((n, i) => [n, { pose: { torse: 0.06 }, tete: [0.3 * Math.sin(T * 1.3 + i) * n0 * b(i), mel(0, 0.32, 1 - b(i)), 0] as [number, number, number] }]))));
       }
       break;
@@ -257,42 +256,42 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       A.push(...rameB(T, () => 0, () => TRISTE, Object.fromEntries(tous.map((n) => [n, { tete: [0, 0.3, 0] as [number, number, number] }])), ["mamie", "journal", "bebe"]));
       break;
     }
-    case "mercredi": case "freine": {
-      const a = s === "mercredi" ? k01(T, e.secoue, e.frein) : T < e.stop ? 1 : Math.exp(-(T - e.stop) / 0.3) * Math.cos((T - e.stop) * 9), w = T > e.secoue;
-      const pench = -0.2 * a, L1 = w ? F("grand", "inquiet", "o") : TRISTE;
-      A.push(jadeF(T, 0, w ? F("grand", "haut", "o") : F("bas", "triste", "ferme"), { p: [0.2, 0, 0.95], ry: 0.15, roulis: pench, tete: [w ? 0.75 : 0.2, 0, -pench * 0.6], q: { o: { etat: roule } } }));
-      const p = (n: Nom, o: Partial<Pl> = {}): Partial<Pl> => ({ roulis: pench * (n === "mamie" || n === "journal" ? 0.8 : 1), face: L1, tete: [w ? 0.3 : 0, 0.1, -pench * 0.5], ...o });
-      A.push(...rameA(T, { mamie: p("mamie"), journal: p("journal"), etudiante: p("etudiante"), livreur: p("livreur"), musicien: p("musicien"), col1: p("col1"), col2: p("col2"), bebe: { face: L1 } }));
+    case "mercredi": {
+      const w = T > e.secoue, L1 = w ? F("grand", "inquiet", "o") : TRISTE, ret = (i: number) => k01(T, e.secoue + 0.05 * i, e.secoue + 0.05 * i + 0.3); // chacun part vers l'avant avec un petit retard
+      A.push(jadeF(T, 0, w ? F("grand", "haut", "o") : F("bas", "triste", "ferme"), { p: [3.0, 0, 0.72], ry: 0.9, roulis: -0.17 * ret(1), torse: 0.12 * ret(1), main: mv([0.4, 0.4, 0.4], [0.75, 0.95, 0.5], ret(0)), tete: [mel(0.25, 0.05, ret(0)), mel(0.22, -0.05, ret(0)), 0.1 * ret(1)], q: { o: { etat: roule } } }));
+      const p = (n: Nom, i: number, o: Partial<Pl> = {}): Partial<Pl> => ({ roulis: -0.2 * ret(i), face: L1, tete: [0.3 * ret(i), 0.1, 0.1 * ret(i)], ...o });
+      A.push(...rameA(T, { mamie: p("mamie", 2), journal: p("journal", 3), etudiante: p("etudiante", 1, { p: [1.7, 0, -0.5] }), livreur: p("livreur", 4), musicien: p("musicien", 5), col1: p("col1", 4), col2: p("col2", 6), bebe: { face: L1 } }));
       break;
     }
-    case "portes": case "voix": {
-      const u = s === "voix" ? k01(T, e.reconnait, e.reconnait + 0.25) : 0, lv = s === "voix" ? k01(T, e.c.voix + 0.12, e.c.voix + 0.45) : 0;
-      A.push(jadeF(T, 0, s === "portes" ? F("grand", "inquiet", "ferme") : u > 0.5 ? F("grand", "haut", T > e.reconnait + 0.7 ? "sourire" : "o", [0, -0.3], [], 1) : F("normal", "inquiet", "ferme", [0, -0.3]), { p: [3.6, 0, s === "portes" ? 1.05 : 1.75], ry: 0, tete: [0, mel(0.02, -0.34, lv) + 0.16 * u, 0.06 * u], main: s === "voix" ? mv([0.35, 0.45, 0.45], [0.12, 0.72, 0.45], u) : undefined, q: { o: { etat: roule } } }));
-      const f = s === "portes" ? F("grand", "inquiet", "ferme") : F("grand", "haut", "ferme", [0, -0.3]), hd: [number, number, number] = [0, -0.3 * lv, 0];
-      A.push(passager(T, "mamie", { p: [2.5, 0, 0.7], ry: 0.35, tasse: 0, face: f, tete: hd }), passager(T, "journal", { p: [4.72, 0, 0.75], ry: -0.35, tasse: 0, face: f, tete: hd }), passager(T, "etudiante", { p: [3.05, 0, -0.35], ry: 0.1, tasse: 0, face: f, tete: hd }), passager(T, "livreur", { p: [4.3, 0, -0.4], ry: -0.1, extra: "cube", face: f, tete: hd }));
-      if (s === "voix") A.push(passager(T, "col1", { p: [2.45, 0, -0.75], ry: 0.3, face: f, tete: hd }));
+    case "arret": case "voix": {
+      const u = s === "voix" ? k01(T, e.reconnait, e.reconnait + 0.25) : 0, lv = s === "voix" ? k01(T, e.c.voix + 0.12, e.c.voix + 0.45) : 0, sec = (i: number) => (s === "arret" ? (T < e.stop ? 1 : Math.exp(-(T - e.stop) / 0.32) * Math.cos((T - e.stop) * 8 - 0.35 * i)) : 0);
+      A.push(jadeF(T, 0, s === "arret" ? F("grand", "inquiet", "ferme") : u > 0.5 ? F("grand", "haut", T > e.reconnait + 0.7 ? "sourire" : "o", [0, -0.3], [], 1) : F("normal", "inquiet", "ferme", [0, -0.3]), { p: [3.6, 0, s === "arret" ? 1.05 : 1.75], ry: 0, roulis: 0.13 * sec(0), tete: [0, mel(0.02, -0.34, lv) + 0.16 * u, 0.06 * u - 0.08 * sec(0)], main: s === "voix" ? mv([0.35, 0.45, 0.45], [0.12, 0.72, 0.45], u) : undefined, q: { o: { etat: roule } } }));
+      const V = (n: Nom, i: number, p: V3, ry: number, o: Partial<Pl> = {}) => { const l = s === "voix" ? k01(T, e.c.voix + 0.15 + 0.13 * i, e.c.voix + 0.5 + 0.13 * i) : k01(T, e.ouvre + 0.1 * i, e.ouvre + 0.3 + 0.1 * i); return passager(T, n, { p, ry, tasse: n === "livreur" ? undefined : 0, roulis: 0.15 * sec(i), face: s === "arret" ? F("grand", l > 0.5 ? "haut" : "inquiet", l > 0.5 ? "o" : "ferme") : F("grand", "haut", l > 0.5 ? "o" : "ferme", [0, -0.3 * l]), tete: [s === "arret" ? 0.35 * Math.sin(T * 1.9 + i) * (1 - l) : 0, s === "arret" ? 0.05 : -0.3 * l, -0.08 * sec(i)], ...o }); };
+      A.push(V("mamie", 1, [2.42, 0, 0.72], 0.35), V("journal", 2, [4.82, 0, 0.78], -0.35), V("etudiante", 3, [3.02, 0, -0.3], 0.1), V("livreur", 4, [4.3, 0, -0.42], -0.1, { extra: "cube" }), V("col1", 5, [2.2, 0, -0.5], 0.45), V("musicien", 6, [5.6, 0, -0.1], -0.7, { extra: "guitare", tasse: undefined }));
       break;
     }
     case "reveil": {
       const vx = (x: number) => k01(T, e.reveil + (x + 11) / 17 - 0.05, e.reveil + (x + 11) / 17 + 0.25);
       A.push(jadeF(T, 0, vx(0) > 0.5 ? F("grand", "haut", "rire") : F("grand", "inquiet", "ferme"), { p: [0.3, 0, 3.9], ry: 0.1, tete: [0.5 * Math.sin(T * 1.6), -0.2 * vx(0), 0], q: { ouv: 1 } }));
-      A.push(...tous.map((n) => { const q = QUAI_G[n], k = vx(q.p[0]); return passager(T, n, { ...q, ry: q.ry - 0.25, face: k > 0.5 ? q.face : F("grand", "inquiet", "ferme"), tete: [0.35 * Math.sin(T * 1.5 + G0[n]), -0.24 * k, 0] }); }));
+      A.push(...tous.map((n, i) => { const q = QUAI_G[n], k = vx(q.p[0]), r = k01(T, e.reveil + (q.p[0] + 11) / 17 + 0.22 + 0.07 * i, e.reveil + (q.p[0] + 11) / 17 + 0.6 + 0.07 * i), libre = q.extra === undefined || q.extra === "cube"; return passager(T, n, { ...q, ry: q.ry - 0.25, face: k > 0.5 ? q.face : F("grand", "inquiet", "ferme"), tete: [0.35 * Math.sin(T * 1.5 + G0[n]), -0.24 * k, 0], mains: libre ? REAC(n, r) : undefined, tasse: libre && q.tasse !== undefined && G0[n] % 3 === 1 ? q.tasse : undefined, pose: { y: -0.05 * Math.abs(Math.sin(T * 6 + i)) * r } }); }));
       break;
     }
     case "lui": {
+      const fan: Array<[Nom, V3, number]> = [["etudiante", [6.2, 0, 3.12], 1.2], ["livreur", [7.95, 0, 3.05], 0.95], ["mamie", [11.6, 0, 4.7], -1.2], ["journal", [12.6, 0, 4.3], -1.35]];
+      A.push(...fan.map(([n, p, ry], i) => { const r = k01(T, e.saute + 0.12 + 0.11 * i, e.saute + 0.45 + 0.11 * i); return passager(T, n, { p, ry, face: r > 0.4 ? RAVI : WAOU, mains: REAC(n, r), extra: n === "livreur" ? "cube" : undefined, pose: { y: -0.05 * Math.abs(Math.sin(T * 7 + i)) * r } }); }));
+      if (T >= e.saute) { A.push(...calin(d, T)); break; }
       const j = trajet([[4.3, 3.7], [PAPA_Q[0] - 1.35, 3.95]], e.court - 0.25, 5.4, { ry0: PI / 2, ryFin: PI / 2, arrivee: 0.12 }), m = suit(j, T, ECH.jade, () => 0, { amp: 1.35 }), pr = k01(T, e.saute - 0.4, e.saute);
       A.push(jade(T, m.p, m.ry, bras(m.p, m.ry, ECH.jade, m.pose, { g: [0.6, 1.0, 0.72], d: [-0.6, 1.0, 0.72] }, pr), F("joie", "haut", "rire", [0, 0], [], 1), { ouv: 1.4 }));
       const q = pas(T, [CAB_X, 0, 2.05], PAPA_Q, -0.1, -PI / 2, e.porteC + 0.3, e.porteC + 1.15, ECH.papa, { tete: [mel(-0.7, 0, k01(T, e.porteC + 0.6, e.porteC + 1.1)), 0.05, 0] }, 2, 3), o = k01(T, e.porteC + 0.95, e.porteC + 1.35);
       A.push(papa(T, q.p, q.ry, bras(q.p, q.ry, ECH.papa, q.pose, { g: [0.95, 0.72, 0.5], d: [-0.95, 0.72, 0.5] }, o), o > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"]) : F("normal", "doux", "sourire"), { style: PAPA_COND, ouv: o > 0.3 ? 1.1 : 0 }));
-      A.push(passager(T, "etudiante", { ...QUAI_G.etudiante, p: [6.0, 0, 5.0 - 0.45], ry: 1.1 }), passager(T, "livreur", { ...QUAI_G.livreur, p: [7.7, 0, 4.7], ry: 0.9, face: RAVI }));
       break;
     }
-    case "calin": A.push(...calin(d, T)); break;
-    case "cabine": {
-      const dd = T > e.dedans, j = k01(T, e.jour - 0.15, e.jour + 0.35), k = k01(T, e.c.cabine + 0.3, e.c.cabine + 0.9), p: V3 = [-0.72, 0, 0.35], ry = PI; let po: Pose = { ...assisSur(T, ASSISE(1.04), ECH.papa, 2), tete: dd ? [0.55 * fen(T, e.jour + 0.5, e.jour + 0.8, 90, 91), 0, 0] : [0.5 * fen(T, e.c.cabine + 0.45, e.c.cabine + 0.75, e.dedans - 0.35, e.dedans - 0.1), 0.02, 0] };
+    case "cabine": case "rails": {
+      const dd = s === "rails", j = k01(T, e.jour - 0.15, e.jour + 0.35), k = dd ? 1 : k01(T, e.c.cabine + 0.3, e.c.cabine + 0.9), p: V3 = [-0.72, 0, 0.35], ry = PI;
+      let po: Pose = { ...assisSur(T, ASSISE(1.04), ECH.papa, 2), tete: dd ? [-0.55 * k01(T, e.jour + 0.5, e.jour + 0.85), 0, 0] : [-0.5 * fen(T, e.c.cabine + 0.45, e.c.cabine + 0.75, e.c.rails - 0.4, e.c.rails - 0.1), 0.02, 0] };
       po = saisir(p, ry, ECH.papa, po, { g: add(MANETTE(k), [0, 0.02, 0]), d: [-0.1, 1.32, PUPITRE_Z + 0.3] });
-      A.push(papa(T, p, ry, po, F("normal", "doux", "sourire", [dd ? 0 : 0.2, 0], ["joues"]), { style: PAPA_COND, o: { posture: "assis" } }));
-      const q: V3 = [0.62, 0, -0.35]; let pj = tient(T, q, ry, ECH.jade, { torse: 0.06, tete: dd ? [0.05, -0.12 * j, 0] : [-0.45 * fen(T, e.c.cabine + 0.7, e.c.cabine + 1.0, e.dedans - 0.3, e.dedans), 0, 0] }, 0);
+      A.push(papa(T, p, ry, po, F("normal", "doux", "sourire", [dd ? 0 : -0.2, 0], ["joues"]), { style: PAPA_COND, o: { posture: "assis" } }));
+      const q: V3 = [0.62, 0, -0.35]; let pj = tient(T, q, ry, ECH.jade, { torse: 0.06, tete: dd ? [0.05, -0.12 * j, 0] : [0.45 * fen(T, e.c.cabine + 0.7, e.c.cabine + 1.0, e.c.rails - 0.4, e.c.rails - 0.1), 0, 0] }, 0);
       pj = dd && j > 0.3 ? bras(q, ry, ECH.jade, pj, { g: [0.85, 1.55, 0.2], d: [-0.85, 1.55, 0.2] }, k01(T, e.jour + 0.05, e.jour + 0.45)) : saisir(q, ry, ECH.jade, pj, { g: [0.35, 1.34, PUPITRE_Z + 0.28], d: [0.95, 1.34, PUPITRE_Z + 0.28] });
       A.push(jade(T, q, ry, pj, F("joie", "haut", "rire"), { style: { ...JADE, acc: ["sac"] }, ouv: 1 }));
       break;

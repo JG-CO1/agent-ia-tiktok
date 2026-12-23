@@ -3,6 +3,7 @@
 Les remarques (corrections, limites acceptées) viennent de scripts/lots/lot<N>.json : "remarques": {"<id>": {"corrections": [...], "limites": [...]}, "lot": [...]}."""
 import json, sys
 from pathlib import Path
+from fluidite import phrase as phrase_fluidite
 
 lot, date = sys.argv[1], sys.argv[2]
 L = json.load(open(f"scripts/lots/lot{lot}.json"))
@@ -24,6 +25,7 @@ for i, c in L["videos"].items():
          "| Synchronisation voix / mixage | " + " ; ".join(f"à {fr(q['t'])} s : décalage {fr(q['decalage_ms'])} ms (corrélation {fr(q['corr'], 2)})" for q in sy) + " |",
          f"| Coupes | {R['coupes_vues']} coupes prévues retrouvées automatiquement ; plan le plus long : {fr(R['plan_le_plus_long'][2])} s |",
          f"| Images-flash | {rien(R['images_flash'], 'aucune')} |",
+         *([f"| Fluidité | {phrase_fluidite(R['fluidite'])} |"] if R.get("fluidite") else []),
          f"| Physique 3D | {R['physique'].strip()} |",
          "| Revue visuelle | 24 images réparties et une image de chaque plan, regardées |", ""]
     if rem.get("corrections"): T += ["**Corrections faites avant la livraison.**", ""] + [f"- {q}" for q in rem["corrections"]] + [""]

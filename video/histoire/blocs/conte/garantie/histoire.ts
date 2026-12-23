@@ -75,9 +75,13 @@ export const V1: V3 = [-1.38, 0, 1.0];
 export const V3P: V3 = [-1.14, 0.36, 1.16];
 export const M1: V3 = [1.12, 0, -0.98];
 export const M3: V3 = [0.98, 0, -0.98];
-/** file d'attente, vers −z */
-export const FILE: Array<{ p: V3; i: number }> = [
-  { p: [-0.35, 0, -3.1], i: 0 }, { p: [-0.75, 0, -4.5], i: 1 }, { p: [-1.15, 0, -5.9], i: 2 }, { p: [-1.6, 0, -7.3], i: 3 }, { p: [-2.05, 0, -8.7], i: 4 }, { p: [-2.5, 0, -10.0], i: 5 },
+/** les clients derrière le comptoir : la file, et ceux qui flânent de chaque côté des sangles (`r` = ordre de réaction) */
+export const FILE: Array<{ p: V3; i: number; r: number }> = [
+  { p: [-1.28, 0, -3.35], i: 0, r: 0 }, { p: [-0.3, 0, -4.15], i: 1, r: 1 }, { p: [-1.75, 0, -5.6], i: 2, r: 4 }, { p: [1.5, 0, -3.6], i: 3, r: 2 }, { p: [-0.55, 0, -6.4], i: 4, r: 5 }, { p: [2.35, 0, -5.4], i: 5, r: 6 }, { p: [-3.15, 0, -4.4], i: 6, r: 3 }, { p: [0.95, 0, -7.2], i: 7, r: 7 },
+];
+/** le lendemain matin, l'allée est libre : ils sont sur les côtés quand le caddie déboule */
+export const FILE9: Array<{ p: V3; i: number; r: number }> = [
+  { p: [2.0, 0, -7.4], i: 0, r: 1 }, { p: [-2.75, 0, -7.2], i: 1, r: 0 }, { p: [1.75, 0, -5.0], i: 5, r: 3 }, { p: [-2.6, 0, -5.0], i: 6, r: 2 }, { p: [0.75, 0, -9.6], i: 7, r: 4 }, { p: [-2.0, 0, -10.2], i: 4, r: 5 },
 ];
 /** tapis roulant : sort du rideau de lanières (z0) et avance vers la caméra */
 export const TAPIS = { x: 5.0, y: 0.8, z0: -3.2, z1: 4.4 };

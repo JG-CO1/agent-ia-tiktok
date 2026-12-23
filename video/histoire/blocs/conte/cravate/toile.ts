@@ -126,6 +126,23 @@ export const texVitrine = (n: number): THREE.CanvasTexture =>
     c.strokeStyle = "#3A2216"; c.lineWidth = 18; c.strokeRect(9, 9, 750, 494);
   });
 export const texEnseigne = (t: string, fond: string): THREE.CanvasTexture => texture(`cra-ens|${t}|${fond}`, 1024, 176, (c) => { c.fillStyle = fond; c.fillRect(0, 0, 1024, 176); ecrire(c, t, 512, 94, 900, 116, "#FFF2D0", undefined, POLICE, 800); });
+/** Petit panneau : une à trois lignes, `craie` = écrit à la main sur ardoise. `r` = largeur / hauteur. */
+export const texSigne = (l: string[], fond: string, encre: string, r: number, craie = false): THREE.CanvasTexture =>
+  texture(`cra-signe|${l.join("|")}|${fond}|${encre}|${r}|${craie}`, 768, Math.round(768 / r), (c) => {
+    const h = Math.round(768 / r), p = (h * 0.8) / l.length; c.fillStyle = fond; c.fillRect(0, 0, 768, h); if (!craie) { c.strokeStyle = encre; c.lineWidth = 12; rr(c, 18, 18, 732, h - 36, 26); c.stroke(); }
+    l.forEach((x, i) => ecrire(c, x, 384, h * 0.1 + p * (i + 0.54), craie ? 700 : 650, Math.min(p * 0.92, 210), craie && i === l.length - 1 ? "#FFD94A" : encre, undefined, craie ? MAIN : POLICE, 800));
+  });
+/** Cadre de l'accueil : le visiteur du mois est un chat en cravate. */
+export const texVisiteur = (): THREE.CanvasTexture =>
+  texture("cra-visiteur", 640, 760, (c) => {
+    c.fillStyle = "#FFF6E0"; c.fillRect(0, 0, 640, 760); ecrire(c, "VISITEUR", 320, 78, 580, 124, "#B8322E", undefined, POLICE, 800); ecrire(c, "DU MOIS", 320, 196, 540, 116, "#B8322E", undefined, POLICE, 800);
+    c.fillStyle = "#4A9AA8"; rr(c, 60, 268, 520, 450, 22); c.fill(); c.save(); rr(c, 60, 268, 520, 450, 22); c.clip();
+    c.fillStyle = "#F0882A"; rr(c, 190, 590, 260, 200, 50); c.fill(); for (const s of [-1, 1]) { c.beginPath(); c.moveTo(320 + s * 142, 420); c.lineTo(320 + s * 128, 306); c.lineTo(320 + s * 44, 372); c.fill(); } rr(c, 172, 364, 296, 220, 44); c.fill();
+    c.fillStyle = "#C8481E"; for (const x of [-34, 0, 34]) { rr(c, 320 + x - 8, 372, 16, 56, 8); c.fill(); }
+    for (const s of [-1, 1]) { c.fillStyle = "#FFF2D8"; ell(c, 320 + s * 68, 462, 46, 46); c.fillStyle = "#6CB83A"; ell(c, 320 + s * 68, 464, 37, 37); c.fillStyle = "#141210"; ell(c, 320 + s * 68, 466, 17, 27); c.fillStyle = "#E0761E"; c.fillRect(320 + s * 68 - 48, 412, 96, 32); c.fillStyle = "#FFFFFF"; ell(c, 320 + s * 34, 538, 42, 30); }
+    c.fillStyle = "#F06A7A"; ell(c, 320, 516, 17, 12); c.fillStyle = "#2A58C8"; c.beginPath(); c.moveTo(294, 596); c.lineTo(346, 596); c.lineTo(334, 630); c.lineTo(362, 740); c.lineTo(278, 740); c.lineTo(306, 630); c.fill(); c.fillStyle = "#FFFFFF"; for (const [x, y] of [[308, 660], [334, 676], [306, 700], [336, 712], [320, 612]]) ell(c, x, y, 7, 7);
+    c.restore();
+  });
 /** Feu piéton : bonhomme rouge arrêté ou vert qui marche. */
 export const texPieton = (vert: boolean): THREE.CanvasTexture =>
   texture(`cra-pieton|${vert ? 1 : 0}`, 256, 512, (c) => {

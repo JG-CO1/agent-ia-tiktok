@@ -5,6 +5,7 @@ import json, math, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 from flashs import coupes as coupes_prevues, flashs, lire
+from fluidite import mesurer as mesurer_fluidite
 
 lot, id_ = sys.argv[1], sys.argv[2]
 D = Path(sys.argv[3] if len(sys.argv) > 3 else "/tmp/controles"); D.mkdir(parents=True, exist_ok=True)
@@ -41,6 +42,7 @@ R["plans"] = len(plans)
 R["coupes_vues"] = f"{sum(any(abs(c - q[1]) < 0.1 for c in coupes) for q in plans[1:])}/{len(plans) - 1}"
 R["images_flash"] = [q[0] for q in flashs(lire(F), coupes_prevues(id_))]  # doit être vide, sinon flashs.py --reparer
 R["coupes_hors_plan"] = [c for c in coupes if not any(abs(c - q[1]) < 0.1 for q in plans)]
+R["fluidite"] = mesurer_fluidite(F, id_)  # 30 i/s constants, rien d'immobile plus de 1,5 s, du mouvement autour des coupes, pas de saut (ordres du 23 décembre)
 R["plan_le_plus_long"] = max(plans, key=lambda q: q[2])
 
 # Physique (obligatoire depuis le lot 35, docs/PHYSIQUE-3D.md) : une alerte grave interdit la livraison.

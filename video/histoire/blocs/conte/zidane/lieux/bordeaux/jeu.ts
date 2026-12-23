@@ -76,7 +76,7 @@ export function balleCF(d: Donnees, T: number): Balle {
 const VP: V3 = [-1.4, 0, 30.6], VR = 0.16;
 const volA = volee(0, 0, VP, VR, E).ballonA;
 export function balleVO(d: Donnees, T: number): Balle {
-  const { vo, voN } = cles(d), n = { x: 0.9, y: 1.9 }; if (T >= voN) return dansFilet(T, { t: voN, ...n });
+  const { vo, voN } = cles(d), n = { x: -0.2, y: 1.9 }; if (T >= voN) return dansFilet(T, { t: voN, ...n });
   if (T < vo) { const v = vol(T, vo - 0.75, vo, [-13, 3.4, 27], volA, 1.6); return { p: v.p, rot: v.rot }; }
   const k = (T - vo) / (voN - vo); return { p: [mel(volA[0], n.x, k), mel(volA[1], n.y, k) + 0.4 * k * (1 - k), mel(volA[2], fondNet(n.y), k)], rot: [8 * k, 0, 0] };
 }
@@ -104,7 +104,7 @@ function gens92(d: Donnees, T: number): { A: ActeurM[]; b: Balle | null } {
     return { A, b };
   }
   const b = balleVO(d, T), v = volee(T, q.vo, VP, VR, E), k = k01(T, q.voN + 0.06, q.voN + 0.32), vi = victoire(T, 1); A.push(zz(VP, v.ry, k > 0 ? mixP(v.pose, { ...pose0(T, VP, v.ry, E), bg: vi.bg, bd: vi.bd, tete: [0, -0.18, 0] }, k) : v.pose, T > q.voN ? F("joie", "haut", "rire") : F("normal", "colere", "force"), { ouv: 1.1 }));
-  const g = plongeon(T, q.vo + 0.1, [-0.4, 0.05, 39.0], PI, 1, 3, 0.7, E); A.push(fig("gardien", g.p, g.ry, g.pose, EQ.gardienVert, { n: 1, g: 17, rx: g.rx, posture: g.posture, face: F("grand", "inquiet", "o"), etat: { enLair: T > q.vo + 0.1 } }));
+  const g = plongeon(T, q.vo + 0.1, [1.9, 0.05, 39.0], PI, 1, 3, 0.7, E); A.push(fig("gardien", g.p, g.ry, g.pose, EQ.gardienVert, { n: 1, g: 17, rx: g.rx, posture: g.posture, face: F("grand", "inquiet", "o"), etat: { enLair: T > q.vo + 0.1 } }));
   [[-5.2, 33.5, 2.9], [3.8, 32.6, 3.5]].forEach(([x, z, ry], i) => { const P: V3 = [x, 0, z]; A.push(fig(`df${i}`, P, ry, pose0(T, P, ry, E, i, T > q.voN ? { bg: [-2.4, 0.3, -2.0], bd: [-2.4, 0.3, -2.0], y: -0.03 } : { bg: [-0.4, 0.6, -0.6], bd: [-0.4, 0.6, -0.6], y: -0.08, torse: 0.15 }), EQ.jaune, { g: i * 7 + 3, n: 3 + i, face: F("grand", "inquiet", "pince") })); });
   return { A, b };
 }
@@ -320,7 +320,7 @@ const V3P: V3[] = [[-4.6, 0, 29.2], [0.1, 0, 29.6], [4.7, 0, 29.0]], N3: Array<{
 const COTE3: Array<"g" | "d"> = ["d", "g", "d"], RY3 = [0.13, 0.02, -0.12];
 export const balles3 = (d: Donnees, T: number): Balle[] => cles(d).trois.map((t1, i) => { const t0 = t1 - 0.42, f = pointFrappe(V3P[i], RY3[i], COTE3[i], E), n = N3[i]; if (T >= t1) return dansFilet(T, { t: t1, ...n }); if (T <= t0) return { p: f, rot: [0.3, i, 0] as V3 }; const k = (T - t0) / 0.42; return { p: [mel(f[0], n.x, k), mel(R, n.y, k) + 1.0 * k * (1 - k), mel(f[2], fondNet(n.y), k)] as V3, rot: [9 * k, 0, 0] as V3 }; });
 export const chocs = (d: Donnees, T: number): Choc[] => {
-  const q = cles(d), { c } = q; if (T < c(12)) return []; if (T < c(19)) return [{ t: q.cfN, ...CF.net, force: 0.9 }]; if (T < c(21)) return [{ t: q.voN, x: 0.9, y: 1.9 }]; if (T >= c(126) && T < c(130)) return [{ t: q.teteN, ...T94.net }]; if (T >= c(130) && T < c(136)) return [{ t: q.gaucheN, ...F94.net }];
+  const q = cles(d), { c } = q; if (T < c(12)) return []; if (T < c(19)) return [{ t: q.cfN, ...CF.net, force: 0.9 }]; if (T < c(21)) return [{ t: q.voN, x: -0.2, y: 1.9 }]; if (T >= c(126) && T < c(130)) return [{ t: q.teteN, ...T94.net }]; if (T >= c(130) && T < c(136)) return [{ t: q.gaucheN, ...F94.net }];
   if (T >= c(153) && T < c(176)) return [{ t: q.filet, x: LOB.x, y: LOB.y, force: 0.95 }]; if (T >= c(186) && T < c(192)) return q.trois.map((t, i) => ({ t, ...N3[i] })); return [];
 };
 export const MX: V3 = [0, 0, 6];

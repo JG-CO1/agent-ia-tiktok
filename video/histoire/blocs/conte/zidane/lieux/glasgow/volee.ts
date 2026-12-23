@@ -25,7 +25,7 @@ export function corpsVolee(u: number, o: { app?: V3; cap?: number; cible?: V3; T
   const ry = (o.cap ?? 0) + 0.62 + 0.4 * arme - 0.62 * tir - 0.7 * suite + 0.2 * fin, phi = (0.1 * arme + 0.32 * tir + 0.02 * suite) * (1 - fin);
   const p: V3 = [app[0] + Math.cos(ry) * 0.23 * E, app[1], app[2] - Math.sin(ry) * 0.23 * E], r = 0.04 * Math.sin(T * 2.2);
   const base = plante(p, ry, E, { ...debout(T), y: -0.05 - 0.05 * g, torse: -0.1 + 0.14 * g, bg: [-0.3 + r, 0.62 + 0.2 * g, -0.45], bd: [-0.3 - r, 0.62 + 0.2 * g, -0.45] });
-  const jg = mixM(mixM(mixM(mixM(base.jg, [0.55, 0.62, 1.35], arme), [-0.22, 1.26, 0.16], tir), [-1.5, 0.5, 0.1], suite), base.jg, fin);
+  const jg = mixM(mixM(mixM(mixM(mixM(base.jg, [-0.25, 0.3, 1.15], k01(arme, 0, 0.45)), [0.55, 0.62, 1.35], k01(arme, 0.3, 1)), [-0.22, 1.26, 0.16], tir), [-1.5, 0.5, 0.1], suite), base.jg, fin);
   const libre = 1 - fin, bras = (a: number, b: number, c: number, d: number) => mel(mel(mel(a, b, arme), c, tir), d, suite);
   const q: Pose = {
     ...base, y: mel(base.y ?? 0, -0.07 + 0.05 * suite, arme * libre), torse: mel(base.torse ?? 0, bras(-0.1, 0.12, 0.04, 0.16), arme * libre), roulis: 0,
@@ -36,7 +36,8 @@ export function corpsVolee(u: number, o: { app?: V3; cap?: number; cible?: V3; T
   if (o.cible) { const [a, b] = versTete(pencher(sq, app, ry, phi), o.cible); q.tete = [a, b, 0]; sq = squelette(p, ry, q, E); }
   sq = pencher(sq, app, ry, phi);
   const flex = mel(mel(mel(0, 0.75, arme), 1.02, tir), 0.85, suite) * libre;
-  sq.piedG = tr(sq.genouG, [0, -0.34, 0], [flex, 0, 0]); sq.piedD = tr(null, [app[0], app[1] + CHEVILLE * E, app[2]], [0, ry, 0], E, "YXZ");
+  const gm = sq.genouG.elements, plat = -Math.atan2(gm[4] * Math.sin(ry) + gm[6] * Math.cos(ry), gm[5]);
+  sq.piedG = tr(sq.genouG, [0, -0.34, 0], [mel(plat, flex, k01(arme * libre, 0.25, 0.8)), 0, 0]); sq.piedD = tr(null, [app[0], app[1] + CHEVILLE * E, app[2]], [0, ry, 0], E, "YXZ");
   return { p, ry, pose: q, sq };
 }
 /** Bascule rigide du corps vers sa droite, autour de l'appui. */

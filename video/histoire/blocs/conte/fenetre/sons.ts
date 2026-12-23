@@ -13,9 +13,9 @@ import { PAS } from "./statueA";
 
 /** Durées des bruitages (s), données par scripts/gen-sfx-fenetre.ts. */
 const DUREES: Record<string, number> = {
-  "assiette": 1.1, "braise": 1.6, "brosse": 1.1, "buche": 0.9, "buee": 1.1, "canard": 0.6, "carillon": 4.2, "chaise": 1.45, "chambre": 8, "cloches": 5.6, "coeur": 0.95, "course-neige": 1.73, "course": 1.6, "couvert": 1.1, "craque": 0.3, "cuillere": 1.1,
+  "assiette": 1.1, "braise": 1.6, "brosse": 1.1, "buche": 0.9, "buee": 1.1, "canard": 0.6, "carillon": 4.2, "chaise": 1.45, "chambre": 8, "clic": 0.11, "cloches": 5.6, "coeur": 0.95, "course-neige": 1.73, "course": 1.6, "couvert": 1.1, "craque": 0.3, "cuillere": 1.1,
   "doigt": 1.4, "glisse-toit": 2.2, "guirlande": 2.3, "lampe": 3.1, "main-toit": 2.6, "maison": 8, "montee": 1.5, "nappe": 0.6, "nuit-noel": 8, "oeil": 1.35, "or-1": 2.6, "or-2": 2.6, "or-3": 2.6, "paquet": 1.05, "pas-1": 3.3, "pas-2": 3.3, "pas-3": 3.3,
-  "pas-doux": 3.3, "pas-neige": 1.95, "paupiere": 1.1, "place": 8, "porte": 1.9, "pose": 0.9, "pouf": 1.05, "rafale": 1.8, "renifle": 0.8, "robe": 1.7, "souffle": 2.2, "soupir": 1.1, "sursaut": 0.46, "tel": 1.05, "tourne": 2.4, "trainee": 5.4,
+  "pas-doux": 3.3, "pas-neige": 1.95, "pelle": 0.6, "paupiere": 1.1, "place": 8, "porte": 1.9, "pose": 0.9, "pouf": 1.05, "rafale": 1.8, "renifle": 0.8, "robe": 1.7, "souffle": 2.2, "soupir": 1.1, "sursaut": 0.46, "tel": 1.05, "tourne": 2.4, "trainee": 5.4,
   "verre-arret": 1.1, "verre-glisse": 0.95, "verre-tremble": 1.2, "vide": 4, "volet-2": 1.25, "volet": 1.25, "volets-tremblent": 1.4, "whoosh": 0.5,
 };
 /** Plafonds des sons forts (la voix reste toujours au-dessus). */
@@ -68,6 +68,7 @@ export function sonsFenetre(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   H("verre-arret", e.vibre + 0.72, 0.3);
   H("pas-1", e.boums[0] - 0.05, 0.42, { duck: 0.25 });
   H("pas-2", e.boums[1] - 0.05, 0.52, { duck: 0.25 });
+  for (let i = 0; i < 3; i++) [0.16, 0.24, 0.35, 0.47].forEach((u, k) => H("clic", e.boums[i] + u, 0.13 + 0.05 * i - 0.01 * k)); // les lumières de la rue s'éteignent, l'une après l'autre
   H("robe", e.boums[1] + 0.25, 0.22);
   H("pas-3", e.boums[2] - 0.05, 0.62, { duck: 0.2 });
   H("craque", e.boums[2] + 0.22, 0.24);
@@ -90,6 +91,8 @@ export function sonsFenetre(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Plan
   H("paupiere", q.elle + 0.72, 0.24);
   H("pas-neige", q.place + 0.05, 0.26);
   H("pas-neige", q.place + 1.1, 0.18, { duree: 1.15 });
+  H("pelle", q.place + 0.02, 0.2); H("pelle", q.place + 1.12, 0.18);
+  H("glisse-toit", e.paquet - 1.0, 0.2, { duree: 1.1 }); H("paquet", e.paquet - 0.02, 0.4, { duck: 0.35 }); H("sursaut", e.paquet + 0.08, 0.2); H("craque", e.paquet + 0.2, 0.18); H("pouf", e.paquet + 0.44, 0.2);
   H("oeil", q.place + 0.55, 0.2);
   H("doigt", e.doigt - 0.42, 0.36, { duck: 0.4 });
   H("souffle", e.chut - 0.02, 0.3, { duree: 1.1 });

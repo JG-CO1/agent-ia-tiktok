@@ -142,9 +142,9 @@ export function masque(L: ListeO, sq: SqP): void {
   for (let i = 0; i < 7; i++) { const a = -1.32 + (i * 2.64) / 6; cuillere(L, tr(H, [Math.sin(a) * 0.62, 0.86 + Math.cos(a) * 0.34, 0.36], [-0.1, 0, -a], 1.15)); }
   for (const s of [-1, 1]) { cuillere(L, tr(H, [s * 0.5, 0.3, 0.38], [0, 0, -s * 2.2], 0.95)); cuillere(L, tr(H, [s * 0.47, 0.02, 0.36], [0, 0, -s * 2.6], 0.85)); }
 }
-/** Doigts écartés, posés à plat devant le visage : quatre doigts et un pouce, dans le repère de la main (`M`, doigts vers +y, dos vers +z). */
-export function mainOuverte(L: ListeO, M: M4, peau: string, ecart = 0.2, sens: 1 | -1 = 1): void {
-  Bx(L, M, [0, -0.02, 0], [0.33, 0.3, 0.13], peau, "peau"); for (let i = 0; i < 4; i++) { const x = -0.12 + 0.08 * i, a = -(i - 1.5) * ecart; Bx(L, tr(M, [x, 0.12, 0], [0, 0, a]), [0, 0.14, 0], [0.072, 0.3, 0.09], nuance(peau, i % 2 ? 1 : 0.97), "peau"); } Bx(L, tr(M, [sens * 0.16, -0.04, 0.02], [0, 0, -sens * 0.85]), [0, 0.09, 0], [0.085, 0.22, 0.1], peau, "peau");
+/** Main ouverte devant le visage, doigts vers +y, dos vers +z : `v` écarte les doigts deux par deux, l'œil regarde dans le V. */
+export function mainOuverte(L: ListeO, M: M4, peau: string, v = 0.3, sens: 1 | -1 = 1): void {
+  Bx(L, M, [0, -0.02, 0], [0.33, 0.28, 0.12], peau, "peau"); for (let i = 0; i < 4; i++) Bx(L, tr(M, [-0.12 + 0.08 * i, 0.1, 0], [0, 0, (i < 2 ? 1 : -1) * v * (i === 1 || i === 2 ? 1 : 1.12)]), [0, 0.16, 0], [0.074, 0.34 - (i === 0 || i === 3 ? 0.05 : 0), 0.09], nuance(peau, i % 2 ? 1 : 0.97), "peau"); Bx(L, tr(M, [sens * 0.16, -0.04, 0.02], [0, 0, -sens * 0.85]), [0, 0.09, 0], [0.085, 0.22, 0.1], peau, "peau");
 }
 /** Poing, index tendu vers +z local (l'index est au bord du poing, les trois autres doigts repliés se voient). */
 export function indexPointe(L: ListeO, M: M4, peau: string): void {

@@ -6,6 +6,7 @@ import { borne, debout, mel, mixM, tr, type M4, type Pose, type V3 } from "../fl
 import { assisSur, flechit, mixP, plante, respire, saisir, squelette, suit, trajet } from "../physique/mouvement";
 import { nuance } from "../atelier/decors";
 import { cravate } from "./chat";
+import { gens } from "./gens";
 import { ALBERT, BONHOMME, DEUX_JADE, E, EA, ED, EJ, EM, H, JADE_A, JADE_RUE, JADE_TIL, MARCEL_PART, PI, RY_A, TBL, TROTTOIR, YP, cas, fen, k01, solRue } from "./histoire";
 import { texPhoto } from "./toile";
 
@@ -95,7 +96,8 @@ export function ageA(d: Donnees, T: number): number { const c = E(d).coups; let 
 /** Places dans l'infini. */
 export const INF_A: V3 = [-1.62, 0, -0.55], INF_M: V3 = [1.62, 0, -0.55], RY_I = 1.05;
 
-export function acteurs(d: Donnees, T: number): ActeurM[] {
+export const acteurs = (d: Donnees, T: number): ActeurM[] => [...roles(d, T), ...gens(d, T)];
+function roles(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl), u = T - c;
   switch (pl) {
     case "miroir": {

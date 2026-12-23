@@ -3,7 +3,7 @@ import { PI, alea, mel, tr, type V3 } from "../fleurs/poses";
 import { banc, bx, cable, cadre, canape, chaise, commode, cy, etagere, fenetre, lampadaire, lampadaireSalon, liste, lit, maison, mur, nuance, pileLivres, plante, porte, pq, radiateur, repere, sol, sp, suspension, table, tapis, tasse, tube, type ListeO } from "./outils";
 import type { M4 } from "../fleurs/poses";
 import { ALBERT, BONHOMME, BOUTON, POTEAU, RY_A, RY_C, SIEGE_C, TBL, TROTTOIR } from "./histoire";
-import { texAccueil, texDamier, texEnseigne, texFetes, texNuit, texPhoto, texPlaque, texTilleuls, texVitrine } from "./toile";
+import { texAccueil, texDamier, texEnseigne, texSigne, texVisiteur, texNuit, texPhoto, texPlaque, texTilleuls, texVitrine } from "./toile";
 import { texPanneau, texture } from "../atelier/toile";
 
 export type Lieu = "entree" | "palier" | "refuge" | "salon" | "rue" | "accueil" | "etage" | "passe" | "infini" | "marcel" | /** la chambre vue de loin, sans le mur du couloir */ "chambre" | /** l'entrée de Marcel vue depuis son miroir */ "depart";
@@ -137,7 +137,7 @@ function rue(): ListeO {
   voiture(L, [-9.4, 0, 2.1], PI / 2, "#C84A3A"); voiture(L, [-15.2, 0, 2.1], PI / 2, "#3A6AA8"); voiture(L, [8.4, 0, -2.1], -PI / 2, "#E8B84A"); banc(L, repere([-0.4, TROTTOIR, 8.3], PI), 2.2, "#8A5A3A"); bx(L, [-0.4, TROTTOIR + 0.5, 8.3], [2.1, 0.08, 0.6], "#EEF4FF", "neige", undefined, null, undefined, false);
   // feux piétons : celui du bouton, celui d'en face
   feu(L, POTEAU, PI); feu(L, [-1.5, TROTTOIR, -3.95], 0); const B = tr(null, BOUTON, [0, -0.95, 0]); bx(L, [0, 0, -0.09], [0.26, 0.42, 0.16], "#F2C22E", "metal", undefined, B, undefined, "boîtier"); cy(L, [0, 0, 0.0], [0.19, 0.05, 0.19], "#22262E", "metal", [PI / 2, 0, 0], B, undefined, false);
-  bonhommeNeige(L);
+  bonhommeNeige(L); bx(L, [2.2, 2.06, 4.13], [0.78, 0.5, 0.05], "#F2F6FF", "tole", undefined, null, undefined, false); pq(L, [2.2, 2.06, 4.1], [0.74, 0.46], texSigne(["PIÉTONS", "SEULEMENT"], "#1E4E9A", "#FFFFFF", 0.74 / 0.46), { M: null, r: [0, PI, 0], lum: 0.35 });
   // la façade des Tilleuls
   mur(L, [-8, -10], [8, -10], 8.4, { c: "#C8704A", k: "brique", y: TROTTOIR, plinthe: "#E8DCC4", corniche: "#F2EAD8", cadre: "#F6F0E2", ouv: [{ d: 6.5, l: 3.0, h: 3.5 }, { d: 2.0, l: 2.0, h: 1.9, y: 1.3 }, { d: 12.0, l: 2.0, h: 1.9, y: 1.3 }, { d: 0.9, l: 1.6, h: 1.7, y: 5.6 }, { d: 13.5, l: 1.6, h: 1.7, y: 5.6 }] });
   for (const [x, y, l, h] of [[-5, 2.39, 2.0, 1.9], [5, 2.39, 2.0, 1.9], [-6.3, 6.59, 1.6, 1.7], [6.3, 6.59, 1.6, 1.7]]) { fenetre(L, [x, y, -10], 0, l, h, { dehors: "#FFC878", lum: 0.95, c: "#F6F0E2" }); bx(L, [x, y - h / 2 - 0.06, -9.78], [l + 0.4, 0.14, 0.34], "#EEF4FF", "neige", undefined, null, undefined, false); boule(L, [x - 0.4, y - 0.2, -10.02], [0.4, 0.6, 0.06], "#B8683A", "lum", null, 0.55); }
@@ -165,7 +165,7 @@ function accueil(): ListeO {
   bx(L, [0.75, 0.76, -0.95], [3.4, 1.52, 0.74], "#A8643A", "bois", undefined, null, undefined, "comptoir"); bx(L, [0.75, 1.55, -0.95], [3.6, 0.09, 0.9], "#F2DDB4", "bois", undefined, null, undefined, "comptoir"); for (let i = 0; i < 4; i++) bx(L, [-0.52 + i * 0.85, 0.78, -0.57], [0.68, 1.1, 0.04], "#C07A48", "bois", undefined, null, undefined, false); guirlande(L, [-0.95, 1.52, -0.46], [2.45, 1.52, -0.46], 0.1, 16, 0.09);
   sapin(L, [2.05, 1.6, -1.0], 1.0, 1); cy(L, [-0.5, 1.64, -0.9], [0.2, 0.07, 0.2], "#D8B44A", "metal", undefined, null, undefined, false); boule(L, [-0.5, 1.7, -0.9], [0.17, 0.12, 0.17], "#F2D06A", "metal"); tasse(L, [1.62, 1.6, -0.8], "#E8503A"); pileLivres(L, [-0.78, 1.6, -1.1], 2, 3);
   bx(L, [0.75, 2.5, -4.0], [3.0, 1.6, 0.2], "#8A5A34", "bois", undefined, null, undefined, false); for (let r = 0; r < 4; r++) for (let q = 0; q < 8; q++) { bx(L, [-0.56 + q * 0.375, 1.92 + r * 0.38, -3.93], [0.33, 0.33, 0.1], "#5A3420", "bois", undefined, null, undefined, false); if (alea(r * 9 + q) > 0.45) bx(L, [-0.56 + q * 0.375, 1.86 + r * 0.38, -3.87], [0.2, 0.2, 0.02], ["#FFF8E8", "#F2D8A0", "#D8E8F2"][(q + r) % 3], "papier", [0, 0, 0.2 * (alea(q) - 0.5)], null, undefined, false); }
-  pq(L, [0.75, 4.12, -4.04], [2.4, 0.6], texAccueil(), {}); pq(L, [-2.9, 3.6, -4.04], [3.3, 0.64], texFetes(), { alpha: true }); guirlande(L, [-5.9, 4.6, -4.0], [0, 4.6, -4.0], 0.3, 20); guirlande(L, [0, 4.6, -4.0], [5.9, 4.6, -4.0], 0.3, 20);
+  pq(L, [0.6, 4.12, -4.04], [2.1, 0.53], texAccueil(), {}); bx(L, [-1.62, 3.55, -4.08], [1.62, 1.9, 0.08], "#D8A83E", "metal", undefined, null, undefined, false); pq(L, [-1.62, 3.55, -4.03], [1.46, 1.734], texVisiteur(), { lum: 0.35 }); guirlande(L, [-5.9, 4.6, -4.0], [0, 4.6, -4.0], 0.3, 20); guirlande(L, [0, 4.6, -4.0], [5.9, 4.6, -4.0], 0.3, 20);
   fauteuil(L, repere([-3.35, 0, -3.35], 0.5), 0.46, "#7A5AA8"); plante(L, [-4.7, 0, -3.3], 1.9, 0, "#3E6A9A", 4); suspension(L, [-0.6, 3.6, 0.2], 5, "#E8803A"); suspension(L, [2.2, 3.6, 0.2], 5, "#E8803A"); fenetreNuit(L, [4.1, 2.6, -4.07], 0, 1.7, 2.1, "#F6F0E2", "#4A8A7A"); radiateur(L, repere([4.1, 0, -3.9], 0), 1.7, 1.0); sapin(L, [-1.75, 0, -3.35], 2.6, 3);
   tapis(L, [-1.6, 0, 1.2], [4.6, 1.9], "#8E3A3A", "#D8A05A");
   return L;
@@ -192,6 +192,7 @@ function etage(passe: boolean, loin = false): ListeO {
   for (const [x, n] of [[-8.6, "8"], [-5.2, "9"], [-1.8, "10"], [5.2, "14"]] as Array<[number, string]>) { bx(L, [x, 1.65, 6.9], [1.5, 3.3, 0.14], "#7A4A2A", "bois", undefined, null, undefined, "porte"); pq(L, [x, 2.5, 6.81], [0.42, 0.33], texPlaque(n), { M: tr(null, [0, 0, 0]) }); L.p[L.p.length - 1] = { ...L.p[L.p.length - 1], m: tr(null, [x, 2.5, 6.81], [0, PI, 0], [0.42, 0.33, 1]) }; }
   for (const [x, n] of [[-7.0, "11"], [5.4, "13"]] as Array<[number, string]>) { bx(L, [x, 1.65, 3.7], [1.5, 3.3, 0.14], "#7A4A2A", "bois", undefined, null, undefined, "porte"); pq(L, [x, 2.5, 3.79], [0.42, 0.33], texPlaque(n), {}); }
   pq(L, [-0.1, 2.35, 3.69], [0.6, 0.47], texPlaque("12"), {}); for (const x of [-9, -5.4, -2.2, 3.4, 7.2]) { bx(L, [x, 3.3, 3.76], [0.3, 0.44, 0.16], "#FFE2A8", "lum", undefined, null, 1.25, false); } guirlande(L, [-12, 4.5, 3.8], [-4, 4.5, 3.8], 0.35, 20); guirlande(L, [-4, 4.5, 3.8], [4, 4.5, 3.8], 0.35, 20); guirlande(L, [-12, 4.5, 6.8], [-4, 4.5, 6.8], 0.35, 20); guirlande(L, [-4, 4.5, 6.8], [4, 4.5, 6.8], 0.35, 20);
+  { const M = tr(null, [-8.4, 3.62, 5.35], [0, PI / 2, 0]); bx(L, [0, 0, 0], [1.86, 1.0, 0.07], "#6A3E22", "bois", undefined, M, undefined, false); pq(L, [0, 0, 0.042], [1.74, 0.88], texSigne(["SILENCE", "ON JOUE"], "#2E6A5A", "#FFF2D0", 1.74 / 0.88), { M, lum: 0.3 }); for (const s of [-1, 1]) bx(L, [s * 0.7, 0.9, 0], [0.04, 0.8, 0.04], "#3A2A20", "metal", undefined, M, undefined, false); }
   chaise(L, repere([-9.4, 0, 4.4], 0.5), 0.46, "#5A7AA8", "tissu"); plante(L, [-6.2, 0, 6.3], 1.5, 0, "#C86A3E", 8); suspension(L, [-6.4, 4.0, 5.3], 5, "#F2D8A0"); suspension(L, [-1.2, 4.0, 5.3], 5, "#F2D8A0");
   return L;
 }

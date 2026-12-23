@@ -20,4 +20,6 @@ export const CLIENTS: Array<{ s: Style; ech: number; c: string; r: string }> = [
   { s: { peau: "#E8B48A", poil: "#2A1A14", coupe: "queue", tenue: "pull", haut: "#D8487A", c2: "#FFFFFF", c3: "#FFFFFF", bas: "#2E3A5A", pied: "#E8E8E8" }, ech: 0.94, c: "#9A4AD0", r: "#FFD23A" },
   { s: { peau: "#C48A5A", poil: "#1E1612", coupe: "court", tenue: "manteau", haut: "#2E7A6A", c2: "#C8E0D8", bas: "#2A2A34", pied: "#3A2A22", acc: ["bonnet"], c3: "#E8602A" }, ech: 1.02, c: "#F08A1E", r: "#FFFFFF" },
   { s: { peau: "#F4D0B2", poil: "#E8C46A", coupe: "long", tenue: "manteau", haut: "#7A6AB8", c2: "#E8E0FF", bas: "#3A3A4A", pied: "#4A2A3A" }, ech: 0.95, c: "#E8354A", r: "#FFE04A" },
+  { s: { peau: "#A8703E", poil: "#1A1418", coupe: "chignon", tenue: "pull", haut: "#2EB8A8", c2: "#FFFFFF", c3: "#FFD23A", bas: "#3A3A5A", pied: "#F0F0F0" }, ech: 0.96, c: "#FFB01E", r: "#7A3FD0" },
+  { s: { peau: "#F2CBAA", poil: "#B8602A", coupe: "court", tenue: "hoodie", haut: "#4A6AD8", c2: "#FFFFFF", bas: "#2A2E3A", pied: "#E8E8E8" }, ech: 1.03, c: "#FF5AA0", r: "#FFFFFF" },
 ];

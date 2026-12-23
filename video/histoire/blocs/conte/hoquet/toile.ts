@@ -84,3 +84,35 @@ export const texPhoto = (g: number): THREE.CanvasTexture =>
 /** Bande de parasites horizontale (rembobinage). */
 export const texBande = (g: number): THREE.CanvasTexture =>
   texture(`ho-ban|${g}`, 512, 64, (c) => { c.clearRect(0, 0, 512, 64); for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(255,255,255,${0.25 + 0.6 * al(i * 3 + g)})`; const h = 2 + 5 * al(i + g); c.fillRect(al(i * 7 + g * 13) * 512 - 40, 32 + (al(i * 5 + g) - 0.5) * 54, 30 + 150 * al(i * 11 + g), h); } });
+
+// ------------------------------------------------------------------ Enseignes (textes originaux, 1 à 4 mots)
+/** Canevas brodé au point de croix : la loi de la maison. */
+export const texCanevas = (): THREE.CanvasTexture =>
+  texture("ho-can", 768, 480, (c) => {
+    c.fillStyle = "#F4E8CE"; c.fillRect(0, 0, 768, 480); c.strokeStyle = "rgba(150,120,80,0.16)"; c.lineWidth = 2; for (let i = 0; i < 768; i += 12) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 480); c.stroke(); if (i < 480) { c.beginPath(); c.moveTo(0, i); c.lineTo(768, i); c.stroke(); } }
+    c.strokeStyle = "#D8384A"; c.lineWidth = 9; c.setLineDash([14, 9]); rr(c, 26, 26, 716, 428, 20); c.stroke(); c.setLineDash([]);
+    for (const [x, y] of [[78, 78], [690, 78], [78, 402], [690, 402]]) { for (let i = 0; i < 5; i++) { const a = (i * 2 * Math.PI) / 5; c.fillStyle = "#E8508A"; c.beginPath(); c.arc(x + Math.cos(a) * 17, y + Math.sin(a) * 17, 12, 0, 7); c.fill(); } c.fillStyle = "#F2B632"; c.beginPath(); c.arc(x, y, 9, 0, 7); c.fill(); }
+    ecrire(c, "FINIS TON", 384, 168, 560, 138, "#2E5AA8"); ecrire(c, "ASSIETTE", 384, 322, 640, 150, "#C81E3A");
+  });
+/** Plaque émaillée de la marmite. */
+export const texIllimitee = (): THREE.CanvasTexture =>
+  texture("ho-ill", 640, 300, (c) => { c.clearRect(0, 0, 640, 300); c.fillStyle = "#FFF6E2"; rr(c, 8, 8, 624, 284, 60); c.fill(); c.strokeStyle = "#2A1E22"; c.lineWidth = 14; rr(c, 18, 18, 604, 264, 52); c.stroke(); ecrire(c, "SAUCE", 320, 98, 520, 116, "#8E3A12"); ecrire(c, "ILLIMITÉE", 320, 208, 560, 118, "#C81E3A"); });
+/** Papillon collé sur la télé. */
+export const texPasTouche = (): THREE.CanvasTexture =>
+  texture("ho-pas", 420, 420, (c) => { c.fillStyle = "#FFE24A"; c.fillRect(0, 0, 420, 420); c.fillStyle = "rgba(180,130,0,0.18)"; c.fillRect(0, 0, 420, 70); c.save(); c.translate(210, 226); c.rotate(-0.05); ecrire(c, "PAS", 0, -78, 350, 140, "#22202A"); ecrire(c, "TOUCHER !", 0, 62, 384, 120, "#C81E3A"); c.restore(); });
+/** Pancarte que papi porte au cou. */
+export const texSieste = (): THREE.CanvasTexture =>
+  texture("ho-sie", 640, 380, (c) => { c.fillStyle = "#2E5AA8"; c.fillRect(0, 0, 640, 380); c.strokeStyle = "#FFFFFF"; c.lineWidth = 12; rr(c, 20, 20, 600, 340, 34); c.stroke(); ecrire(c, "SIESTE", 320, 130, 540, 150, "#FFFFFF"); ecrire(c, "EN COURS", 320, 266, 540, 118, "#FFE24A"); });
+/** Ardoise du menu. */
+export const texDessert = (): THREE.CanvasTexture =>
+  texture("ho-des", 480, 560, (c) => { c.fillStyle = "#263238"; c.fillRect(0, 0, 480, 560); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${0.015 + 0.03 * al(i)})`; c.fillRect(al(i * 3) * 480 - 60, al(i * 5) * 560, 160, 18); } ecrire(c, "DESSERT :", 240, 150, 410, 108, "#FFF6E2"); ecrire(c, "PEUT-", 240, 300, 380, 128, "#FFD23E"); ecrire(c, "ÊTRE", 240, 430, 380, 138, "#FFD23E"); });
+/** Dehors, flou : ciel dégradé, haies et toits sans détail. `s` = 0 midi, 1 couchant. */
+export const texDehors = (s: 0 | 1): THREE.CanvasTexture =>
+  texture(`ho-deh|${s}`, 384, 384, (c) => {
+    const g = c.createLinearGradient(0, 0, 0, 384); (s ? ["#6A5AA0", "#F08A5A", "#FFC87A"] : ["#5AA8EA", "#A8D8F6", "#E6F4FA"]).forEach((k, i) => g.addColorStop([0, 0.5, 0.82][i], k)); c.fillStyle = g; c.fillRect(0, 0, 384, 384);
+    const doux = (x: number, y: number, r: number, k: string) => { const G = c.createRadialGradient(x, y, r * 0.2, x, y, r); G.addColorStop(0, k); G.addColorStop(1, `${k}00`); c.fillStyle = G; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    for (let i = 0; i < 9; i++) doux(i * 48 + 12, 330 - 18 * al(i), 58 + 20 * al(i * 3), s ? "#7A4A5E" : "#6FB07A"); for (let i = 0; i < 12; i++) doux(i * 36, 372 - 10 * al(i * 5), 50, s ? "#4E3450" : "#4E9660"); doux(300, 292, 42, s ? "#8E5A5E" : "#D88A6A");
+  });
+/** Nuage moelleux aux bords flous. */
+export const texNuage = (g: number, s: 0 | 1): THREE.CanvasTexture =>
+  texture(`ho-nua|${g}|${s}`, 384, 192, (c) => { c.clearRect(0, 0, 384, 192); for (let i = 0; i < 16; i++) { const x = 70 + 244 * al(i + g * 9), y = 118 - 46 * al(i * 3 + g) * Math.sin(((x - 60) / 264) * Math.PI), r = 34 + 30 * al(i * 5 + g), G = c.createRadialGradient(x, y - 6, 2, x, y, r), k = s ? "255,206,178" : "255,255,255"; G.addColorStop(0, `rgba(${k},0.75)`); G.addColorStop(1, `rgba(${k},0)`); c.fillStyle = G; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } });

@@ -13,7 +13,7 @@ export const P_MIROIR: V3 = [0, 0, 2.55], P_REFUGE: V3 = [0.1, 1.42, -0.62], P_C
 export const P_ATTEND: V3 = [0.1, 0, 2.3], P_TIROIR: V3 = [-2.2, 0, 1.55], RY_TIROIR = -PI / 2;
 /** Chaton sous la chaise de Marcel. */
 export const P_CHATON: V3 = [0.93, 0, -0.42], EB = 0.42;
-export const P_CHATON_M: V3 = [-0.7, 1.36, 0.62];
+export const P_CHATON_M: V3 = [-0.9, 1.36, 0.6];
 
 /** Assis à la table : la patte gauche ou droite va jusqu'au point `m` (monde), `k` 0..1. */
 export function aTable(T: number, m: V3 | null, k: number, tete?: V3, g = 0): PoseC {
@@ -112,8 +112,9 @@ export function patate(d: Donnees, T: number): Ch[] {
     }
     case "patate": return [{ p: SIEGE_C, ry: RY_C, e: EC, q: aTable(T, null, 0, [0.42, 0.16 - 0.14 * k01(T, c + 0.5, c + 1.1), 0]), v: vie(T, { paup: 0.3, pup: 0.8, humide: true, reg: [0, mel(0.6, 0, k01(T, c + 0.5, c + 1.0))], sour: -0.35 }, 0.3, true) }];
     case "vu": {
-      const part = k01(T, e.partir + 0.1, e.partir + 1.1);
-      return [{ p: P_CHATON_M, ry: mel(2.0, 0.75, part), e: EB, bebe: true, q: souffleC({ ...ASSIS, rt: [mel(-0.2, 0.3, part), mel(-0.35, -0.12, part), 0.1 * Math.sin(T * 2)] }, T, 2), v: { cravate: false, paup: 0.02, pup: 0.9, reg: [0, -0.1], sour: -0.2, ph: T * 3, humide: true } }];
+      // il regarde Marcel dans le miroir ; il le suit des yeux ; puis il revient au miroir, tout seul
+      const suit = k01(T, e.partir - 0.3, e.partir + 0.15), seul = k01(T, e.partir + 0.72, e.partir + 1.2), cote = suit * (1 - seul);
+      return [{ p: P_CHATON_M, ry: 2.72 - 0.42 * cote, e: EB, bebe: true, q: souffleC({ ...ASSIS, rt: [mel(-0.34, -0.85, suit) * (1 - seul) + 0.12 * seul, mel(-0.3, -0.1, suit) + 0.26 * seul, 0.09 * Math.sin(T * 2) + 0.12 * seul] }, T, 2), v: { cravate: false, paup: mel(0.02, 0.2, seul), pup: 0.9, reg: [mel(-0.4, -0.5, suit) * (1 - seul), mel(-0.3, 0.1, seul)], sour: mel(-0.1, -0.75, seul), or: 0.3 * seul, ph: T * 3, humide: true } }];
     }
     case "revenu": {
       const b = k01(T, c + 0.95, c + 1.5);

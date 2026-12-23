@@ -4,9 +4,9 @@ import { G, PI, alea, borne, debout, fen, k01, lisse, mel, mixM, pt, sursaut, tr
 import { assisSur, mainDe, plante, respire, saisir, squelette, suit, trajet } from "../physique/mouvement";
 import { F, acteur as acteurNu, type ActeurM, type Face, type Style } from "../atelier/persos";
 import { bx, sp, tube, type ListeO } from "../atelier/dessin";
-import { C7, E, ECH, FILE, FOND, H, HC, K10, K9, LIT_H, M1, M10, M3, M6, M9, MERE8, P6, PARF8, PARF8B, PT0, PT1, SOCLE, T1, T7, T9, TAPIS, V1, V10, V3P, YB, PAS, dit, lieuDe, t, type Donnees, type Plan } from "./histoire";
+import { C7, E, ECH, FILE, FILE9, FOND, H, HC, K10, K9, LIT_H, M1, M10, M3, M6, M9, MERE8, P6, PARF8, PARF8B, PT0, PT1, SOCLE, T1, T7, T9, TAPIS, V1, V10, V3P, YB, PAS, dit, lieuDe, t, type Donnees, type Plan } from "./histoire";
 import { ADO1, ADO2, ADO3, CLIENTE, CLIENTS, MERE, MERE_MATIN, MERE_NUIT, PARFAIT, THEO, VENDEUSE } from "./styles";
-import { bande, coupon, doigts, fer, gant, hurle, indexPointe, lambeau, loupe, marque, noeud, paquet, plate, poignet, rayon, scanner, semelle, sourire, tampon, telephone, type SqP } from "./objets";
+import { bande, coupon, doigts, fer, gant, hurle, indexPointe, lambeau, loupe, marque, noeud, panier, paquet, plate, poignet, rayon, scanner, semelle, sourire, tampon, telephone, type SqP } from "./objets";
 
 export type Ctx = { d: Donnees; T: number; e: ReturnType<typeof E>; p: Plan };
 /** `mains` : quelles mains reçoivent leurs quatre doigts (aucune sous un gant) ; `ouv4` : doigts tendus */
@@ -56,16 +56,52 @@ function parfait(p: V3, ry: number, pose: Pose, ouv = 0, o: OA & { rx?: number; 
   return acteur("parfait", p, ry, ECH.parfait, pose, PARFAIT, F("grand", "haut", "sourire"), { ...r, ouv: 0, plus: (L, sq, T) => { sourire(L, sq, ouv, rx ?? 0, ryy ?? 0); r.plus?.(L, sq, T); } });
 }
 const raide = (T: number, p: V3, ry: number, haut: Partial<Pose> = {}): Pose => plante(p, ry, ECH.parfait, { ...debout(0, 0), bg: [0.02, 0.05, -0.04], bd: [0.02, 0.05, -0.04], tete: [0, -0.03, 0], ...haut, y: -0.012 });
-/** la file d'attente : tout le monde se penche pour voir */
-function file(c: Ctx, agite = 0.3): ActeurM[] {
-  const { T } = c;
-  return FILE.map(({ p, i }) => {
-    const { s, ech, c: co, r } = CLIENTS[i], g = i * 1.7, pen = (i % 2 ? 1 : -1) * (0.1 + 0.05 * Math.sin(T * 1.3 + g)), y = 1.35 * ech + 0.03 * Math.sin(T * 2 + g), z = 0.72 * ech;
-    const q0 = tient(T, p, 0, ech, { roulis: pen, tete: [0.1 * Math.sin(T * 0.8 + g), -0.06, 0.1 * Math.sin(T * 1.1 + g)] }, g);
-    const q = saisir(p, 0, ech, q0, { g: [p[0] + 0.36, y, p[2] + z - 0.1], d: [p[0] - 0.36, y, p[2] + z - 0.1] });
-    const oh = agite > 0.6 || Math.sin(T * 0.9 + g) > 0.5;
-    return acteur(`client${i}`, p, 0, ech, q, s, vis(T, 7 + i, F(oh ? "grand" : i % 2 ? "plisse" : "normal", oh ? "haut" : i % 2 ? "colere" : "plat", oh ? "o" : i % 3 ? "pince" : "ferme", [0.3 * Math.sin(T + g), 0], i === 5 || i === 3 ? ["cils"] : i === 0 ? ["moustache"] : [])), { figurant: true, plus: (L) => paquet(L, tr(null, [p[0], y + 0.08, p[2] + z], [0, 0.2 * Math.sin(g), 0]), [0.62, 0.5 + 0.12 * (i % 3), 0.5], co, r) });
+/** le matin, à la caisse : la même file, sans le panier perdu la veille */
+const FILE10 = FILE.map((x) => ({ ...x }));
+/** les moments où tout le magasin sursaute */
+const CHOCS = (c: Ctx): number[] => { const { d, e } = c; return [t(d, 1, 9), e.debout, e.croque, e.tampon + 0.02, e.ha + 0.1, e.c("s6p3") + 0.12, e.tourne, e.freine, e.bip]; };
+export const RETARD = (r: number): number => 0.06 + 0.075 * r;
+/** réaction d'un figurant : `k` 0..1 (monte vite, tient, retombe), `s` = rebond amorti ; chacun part avec son retard */
+function reac(c: Ctx, r: number, tenue = 1.05): { k: number; s: number } {
+  let k = 0, s = 0; for (const ev of CHOCS(c)) { const a = ev + RETARD(r); if (c.T < a || c.T > a + 3) continue; k = Math.max(k, fen(c.T, a, a + 0.17, a + tenue, a + tenue + 0.6)); s += sursaut(c.T, a + 0.12, 15, 0.22); } return { k, s };
+}
+/** l'instant où le panier s'envole */
+export const envol = (d: Donnees): number => E(d).debout + RETARD(2);
+/** hauteur d'un objet lancé : monte, retombe, rebondit deux fois, s'arrête */
+const vol = (u: number, y0: number, v: number, sol: number): number => { if (u < 0) return y0; const g = 10.5, t1 = (v + Math.sqrt(v * v + 2 * g * (y0 - sol))) / g; if (u < t1) return y0 + v * u - (g * u * u) / 2; let w = u - t1, h = 0.3; for (let i = 0; i < 3; i++, h *= 0.25) { const D = 2 * Math.sqrt((2 * h) / g); if (w < D) return sol + (g * w * (D - w)) / 2; w -= D; } return sol; };
+/** le magasin derrière le héros : chacun s'occupe (téléphone, cadeau à rendre, panier), et tous réagissent au moment fort, l'un après l'autre */
+function file(c: Ctx, places = FILE, vers: V3 = [0, 2.4, 0.3]): ActeurM[] {
+  const { d, T } = c, soir = places === FILE, te = envol(d);
+  return places.map(({ p, i, r }) => {
+    const { s, ech, c: co, r: ru } = CLIENTS[i], g = i * 1.7, { k, s: reb } = reac(c, r), y = 1.35 * ech + 0.03 * Math.sin(T * 2 + g), z = 0.72 * ech;
+    const cote = Math.max(-0.95, Math.min(0.95, Math.atan2(vers[0] - p[0], vers[2] - p[2]))), film = i === 0 || i === 6, pan = i === 3 || i === 5, perdu = i === 3 && soir && T > te;
+    // au repos : le nez dans le téléphone, sur la liste, ou un bavardage de travers ; au choc : tout le monde vise le héros
+    const oc = film ? [0.14 * Math.sin(T * 0.9 + g), 0.36, 0.06] : [(i % 2 ? 0.55 : -0.5) + 0.22 * Math.sin(T * 0.8 + g), 0.12 + 0.08 * Math.sin(T * 1.3 + g), 0.1 * Math.sin(T * 1.1 + g)];
+    const tete: V3 = [mel(oc[0], cote, k) + 0.1 * reb, mel(oc[1], -0.1, k) - 0.08 * reb, mel(oc[2], i % 2 ? 0.12 : -0.1, k)];
+    const recul = i === 2 || i === 4 ? 1 : 0.3, q0 = tient(T, p, 0, ech, { roulis: (i % 2 ? 1 : -1) * (0.05 + 0.03 * Math.sin(T * 1.3 + g)) + (i % 2 ? -0.07 : 0.07) * k, torse: -0.2 * recul * k + 0.04 * reb, tete }, g);
+    let q: Pose;
+    if (film) { // ils filment : le téléphone passe du ventre au bout des bras
+      const h = mel(1.5, 2.62, k) * ech + 0.02 * Math.sin(T * 3 + g), f = mel(0.52, 0.72, k) * ech; q = saisir(p, 0, ech, q0, { d: [p[0] - 0.1, h, p[2] + f], g: [p[0] + mel(0.3, 0.16, k), h - 0.05, p[2] + f - 0.04] });
+    } else if (pan) { // un panier au bout du bras ; au choc, les bras partent en l'air
+      q = saisir(p, 0, ech, q0, { d: [p[0] - 0.62 * ech, 1.16 * ech + 0.04 * Math.sin(T * 1.9 + g), p[2] + 0.34 * ech] }); const w = 0.14 * Math.sin(T * 13 + g), kb = perdu ? Math.max(k, 0.0) : k;
+      q = { ...q, bd: mixM(perdu ? [-0.35, 0.1, -0.5] : q.bd, i === 3 ? [-2.75 + w, 0.45, -0.3] : [-2.2, 0.32, -2.1], i === 3 ? kb : 0.0), bg: mixM([-0.3 + 0.08 * Math.sin(T * 1.7 + g), 0.08, -0.7], i === 3 ? [-2.75 - w, 0.45, -0.3] : [-2.3, 0.3, -2.15], kb) };
+    } else { // un cadeau à rendre, tenu à deux mains : brandi, ou serré contre soi
+      const haut = i === 1 || i === 7 ? 2.95 : 1.85; q = saisir(p, 0, ech, q0, { g: [p[0] + 0.36, mel(y, haut * ech, k) + 0.05 * reb, p[2] + mel(z, 0.42 * ech, k) - 0.1], d: [p[0] - 0.36, mel(y, haut * ech, k) + 0.05 * reb, p[2] + mel(z, 0.42 * ech, k) - 0.1] });
+    }
+    const f = k > 0.35 ? F("grand", "haut", "o") : F(film ? "bas" : i % 2 ? "normal" : "plisse", "plat", i % 3 ? "pince" : "ferme", [0.3 * Math.sin(T * 0.8 + g), 0]);
+    return acteur(`client${i}`, p, 0, ech, q, s, vis(T, 7 + i, { ...f, traits: i === 5 || i === 3 || i === 6 ? ["cils"] : i === 0 ? ["moustache"] : [] }), { figurant: true, ouv: k > 0.35 ? 0.6 + 0.4 * k : 0, mains: film || pan ? "gd" : "", plus: (L, sq) => {
+      const G2 = main(sq as SqP, "g"), D2 = main(sq as SqP, "d");
+      if (film) telephone(L, tr(null, [D2[0] + 0.1, D2[1] + 0.12, D2[2] + 0.06], [mel(0.6, 0, k), 0, 0], 0.85));
+      else if (pan) { if (!perdu) panier(L, tr(null, [D2[0], D2[1] - 0.04, D2[2]], [0.06 * Math.sin(T * 1.9 + g), 0.3, 0])); }
+      else paquet(L, tr(null, [(G2[0] + D2[0]) / 2, (G2[1] + D2[1]) / 2 + mel(0.08, 0.2, k), (G2[2] + D2[2]) / 2 + 0.1], [0, 0.2 * Math.sin(g), 0.1 * reb]), [0.62, 0.5 + 0.12 * (i % 3), 0.5], co, ru);
+    } });
   });
+}
+/** le panier perdu : il décolle, tourne, retombe derrière la file et y reste ; les articles s'éparpillent */
+export function panierPerdu(L: ListeO, d: Donnees, T: number): void {
+  const u = T - envol(d); if (u < 0) return; const P = FILE.find((x) => x.i === 3)!.p, a = 1 - Math.exp(-u * 2.2), x0 = P[0] - 0.6, z0 = P[2] + 0.34, rot = 1 - Math.exp(-u * 2.6);
+  panier(L, tr(null, [x0 - 0.35 * a, vol(u, 1.14, 6.9, 0.32), z0 + 0.1 * a], [0, 0.3 + 2.2 * rot, (PI * 3.5) * rot]), false);
+  [["#2E8AE8", 6.2, -0.75], ["#FFD21E", 7.6, 0.05], ["#2EB85A", 5.6, -0.2], ["#FF5AA0", 7.1, -0.55]].forEach(([co, v, dx], i) => bx(L, [x0 + (dx as number) * a, vol(u - 0.015 * i, 1.1, v as number, 0.11), z0 + (0.1 + 0.2 * alea(i * 7)) * a], [0.22, 0.22, 0.26], co as string, "papier", [PI * (i % 2 ? 4 : 2) * rot, alea(i) * 3 * rot, PI * 2 * rot], null, undefined, false));
 }
 /** le ticket de caisse sans fin : de la main au comptoir, puis jusqu'au sol, côté caméra */
 export const ticketPts = (h: V3, x = 0.74): V3[] => [[h[0], h[1] + 0.12, h[2] + 0.1], [mel(h[0], x, 0.7), mel(h[1], 1.33, 0.72), mel(h[2], -0.2, 0.7) + 0.05], [x + 0.02, 1.335, 0.05], [x + 0.03, 1.335, 0.5], [x + 0.05, 0.75, 0.56], [x + 0.06, 0.1, 0.62], [x + 0.08, 0.03, 1.1], [x + 0.12, 0.03, 1.95]];
@@ -103,7 +139,7 @@ function s2(c: Ctx): ActeurM[] {
   const hm = m3(m3([0.78, 2.0, -0.42], [0.82, 2.72, -0.6], a), [0.74, 1.46, -0.32], z), sec = 0.05 * sursaut(T, e.plaque, 26, 0.12) * (p === "s2p2" ? 1 : 0);
   const q = saisir(M1, -0.12, ECH.mere, tient(T, M1, -0.12, ECH.mere, { torse: 0.02 + 0.12 * z + sec, bg: G.hanche(), tete: [p === "s2p2" ? -0.05 : -0.25, 0.02, -0.06] }, 1), { d: hm });
   A.push(mere(c, M1, -0.12, q, F(z > 0.5 ? "normal" : "grand", z > 0.5 ? "colere" : "haut", "sourire", [p === "s2p2" ? 0 : -0.4, 0]), pm, { etat: { saisit: ["comptoir"] }, plus: (L, sq) => bande(L, ticketPts(main(sq as SqP, "d")), 0.42) }));
-  return [...A, ...file(c, p === "s2p3" ? 1 : 0.3)];
+  return [...A, ...file(c)];
 }
 // ------------------------------------------------------------------ Scène 3 : la liste des défauts
 const clip = (L: ListeO, M: M4) => { bx(L, [0, 0, 0], [0.62, 0.8, 0.04], "#A86A34", "bois", undefined, M, undefined, false); bx(L, [0, -0.03, 0.026], [0.54, 0.68, 0.01], "#FFFFFF", "papier", undefined, M, undefined, false); bx(L, [0, 0.38, 0.03], [0.26, 0.09, 0.05], "#C8CED8", "metal", undefined, M, undefined, false); for (let i = 0; i < 4; i++) bx(L, [-0.02, 0.18 - i * 0.14, 0.034], [0.4, 0.025, 0.004], "#7A8090", "mat", undefined, M, undefined, false); };
@@ -120,7 +156,7 @@ function s3(c: Ctx): ActeurM[] {
     A.push(theo(c, P, 0, po, f > 0.5 ? F(T > t(d, 2, 23) ? "joie" : "plisse", "haut", "sourire") : F("grand", "colere", "o"), pt0, { fixe: true, etat: { saisit: ["comptoir"] }, nb: 0.6 * h * u }));
     A.push(vendeuse(c, V1, 0.75, tient(T, V1, 0.75, ECH.vendeuse, { bg: G.croise(), bd: G.croise(), tete: [0.35, -0.42, 0.06] }, 3), F("plisse", f > 0.5 ? "haut" : "plat", "ferme", [0.3, -0.6])));
     const MQ: V3 = [1.4, 0, -1.25]; A.push(mere(c, MQ, -0.35, tient(T, MQ, -0.35, ECH.mere, { bg: G.hanche(), bd: [-0.12, 0.05, -0.3], tete: [-0.4, -0.26, -0.06] }, 1), F("plisse", "colere", "pince", [-0.3, -0.6])));
-    return [...A, ...file(c, 1)];
+    return [...A, ...file(c)];
   }
   // Théo
   let th: ActeurM;
@@ -165,7 +201,7 @@ function s4(c: Ctx): ActeurM[] {
   const q = saisir(V3P, 0.62, ECH.vendeuse, tient(T, V3P, 0.62, ECH.vendeuse, { torse: b ? 0.1 - 0.2 * rec : 0.05, roulis: b ? 0.06 * rec : 0, bd: G.hanche(), tete: [b ? 0.3 : -0.05 + 0.3 * k01(T, t(d, 3, 6), t(d, 3, 6) + 0.3), 0.04, 0.08] }, 3), { g: cible });
   A.push(vendeuse(c, V3P, 0.62, q, F(rec > 0.3 ? "normal" : "plisse", rec > 0.3 ? "haut" : "plat", rec > 0.3 ? "pince" : "ferme", [b ? 0.5 : 0.2, 0.1]), pv, { mains: "d", etat: { touche: [MOI], saisit: ["marchepied"] }, plus: (L, sq) => gant(L, (sq as SqP).coudeG, 1, cr > 0.5 ? 1 : 0) }));
   A.push(mere(c, M3, -0.2, tient(T, M3, -0.2, ECH.mere, { bg: G.croise(), bd: G.croise(), tete: [-0.15, 0.03, -0.1] }, 1), F(b ? "normal" : "plisse", b ? "haut" : "plat", "ferme", [b ? 0 : -0.4, 0]), pm));
-  return [...A, ...file(c, b ? 1 : 0.3)];
+  return [...A, ...file(c)];
 }
 // ------------------------------------------------------------------ Scène 5 : plus sous garantie
 function s5(c: Ctx): ActeurM[] {
@@ -195,7 +231,7 @@ function s5(c: Ctx): ActeurM[] {
   }
   const mk = p === "s5p2" ? k01(T, e.tampon + 0.1, e.tampon + 0.4) : p === "s5p3" ? 1 : 0, MP = p === "s5p1" ? M1 : M3;
   A.push(mere(c, MP, -0.2, tient(T, MP, -0.2, ECH.mere, { bg: mixM(G.hanche(), [-2.35, 0.3, -2.2], mk), bd: mixM([-0.6, 0.2, -1.4], [-2.35, 0.3, -2.2], mk), tete: [-0.15, 0.02, -0.08] }, 1), mk > 0.5 ? F("grand", "inquiet", "o") : F("normal", "haut", "pince", [-0.3, 0])));
-  return [...A, ...file(c, p === "s5p2" ? 1 : 0.4)];
+  return [...A, ...file(c)];
 }
 export function surTapis(c: Ctx): V3 { const { T, e, p } = c, a = e.rideau, b = e.fc("s5p4") - 0.02, k = p === "s5p4" ? borne((T - a) / (b - a)) : 1; return [TAPIS.x, TAPIS.y, mel(PT0, PT1, 1 - (1 - k) ** 1.6)]; }
 // ------------------------------------------------------------------ Scène 6 : le modèle parfait
@@ -209,20 +245,20 @@ function s6(c: Ctx): ActeurM[] {
   }
   if (p === "s6p3") {
     const r = Math.sin(T * 3.2), q = tient(T, M6, -0.1, ECH.mere, { bg: [-1.05, -0.42, -1.95 + 0.05 * r], bd: [-1.05, -0.42, -1.95 - 0.05 * r], roulis: 0.05 * r, tete: [-0.25, 0.02, 0.16 + 0.05 * r] }, 1);
-    return [mere(c, M6, -0.1, q, F(T < t(d, 5, 9) - 0.1 ? "grand" : "joie", "haut", "sourire", [-0.6, 0]), pm), parfait(P6, 0.12, raide(T, P6, 0.12, { tete: [0.1, -0.03, 0.06] }), 0, { rx: 0.2 }), ...file(c, 1).slice(1)];
+    return [mere(c, M6, -0.1, q, F(T < t(d, 5, 9) - 0.1 ? "grand" : "joie", "haut", "sourire", [-0.6, 0]), pm), parfait(P6, 0.12, raide(T, P6, 0.12, { tete: [0.1, -0.03, 0.06] }), 0, { rx: 0.2 }), ...file(c).filter((a) => a.id !== "client0" && a.id !== "client1")];
   }
   // « C'est QUI, ce fayot ?! »
   const k = k01(T, e.tourne - 0.1, e.tourne + 0.12) * (1 - k01(T, t(d, 5, 16) - 0.1, t(d, 5, 16) + 0.1)), w = Math.sin(T * 12), th = surC(c, { bg: [mel(-0.7, -1.25, k), mel(-0.1, 0.18, k), mel(-0.9, -1.0, k) + 0.05 * w], bd: [-0.7, 0.35, -1.45 + 0.1 * w] }, { torse: 0.03, roulis: 0.1 * k, tete: [0.6 * k, -0.02, 0.05] }, F("grand", k > 0.5 ? "colere" : "haut", k > 0.5 ? "triste" : "o", [0.5 * k, 0]), pt0, { fixe: true, encre: true, nb: 0.4 * w }), gl = k01(T, e.tourne - 0.25, e.tourne + 0.3);
-  return [th, parfait(SOCLE, 0, raide(T, SOCLE, 0, { tete: [-0.42 * gl, -0.03, 0.05 * gl] }), 0, { rx: -0.3 * gl, etat: { saisit: ["socle"] } }), vendeuse(c, V1, 0.6, tient(T, V1, 0.6, ECH.vendeuse, { bg: G.hanche(), tete: [0.2, 0.03, 0.1] }, 3), F("plisse", "plat", "ferme", [0.5, 0])), ...file(c, 0.4)];
+  return [th, parfait(SOCLE, 0, raide(T, SOCLE, 0, { tete: [-0.42 * gl, -0.03, 0.05 * gl] }), 0, { rx: -0.3 * gl, etat: { saisit: ["socle"] } }), vendeuse(c, V1, 0.6, tient(T, V1, 0.6, ECH.vendeuse, { bg: G.hanche(), tete: [0.2, 0.03, 0.1] }, 3), F("plisse", "plat", "ferme", [0.5, 0])), ...file(c)];
 }
 // ------------------------------------------------------------------ Scène 7 : en rayon
 function voisins(c: Ctx): ActeurM[] {
-  const { T } = c, r = Math.sin(T * 1.4);
+  const { d, T, e } = c, r = Math.sin(T * 1.4), ch = (g: number) => { let k = 0; for (const ev of [e.eti2, e.crie, t(d, 8, 7), e.calin]) k = Math.max(k, fen(T, ev + g, ev + g + 0.16, ev + g + 1.1, ev + g + 1.6)); return k; }, k1 = ch(0.16), k2 = ch(0.07), k3 = ch(0.26);
   const un = (id: string, x: number, st: Style, haut: Partial<Pose>, f: Face, plus?: ActeurM["plus"]) => acteur(id, [x, YB, 0.02], 0, 0.86, tient(T, [x, YB, 0.02], 0, 0.86, haut, x), st, f, { figurant: true, mains: "gd", plus });
   return [
-    un("ado1", -PAS, ADO1, { bg: [-0.1, 0.05, -0.1], bd: [-0.1, 0.05, -0.1], tete: [0.05, 0.3 + 0.05 * r, 0.3] }, F("ferme", "doux", "ferme"), (L, sq) => { const k = 0.5 + 0.5 * Math.sin(T * 2.1); sp(L, [0.06, 0.22, 0.45 + 0.08 * k], [0.24 * k + 0.03, 0.24 * k + 0.03, 0.22 * k + 0.03], "#CFEFFF", "lisse", undefined, sq.tete); }),
-    un("ado2", PAS, ADO2, { bg: [-0.75, -0.25, -1.75], bd: [-0.75, -0.25, -1.75 + 0.05 * Math.sin(T * 17)], tete: [-0.05, 0.32, 0.05] }, F("bas", "plat", "pince"), (L, sq) => { const a = main(sq as SqP, "g"), b = main(sq as SqP, "d"); telephone(L, tr(null, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.14, (a[2] + b[2]) / 2 + 0.06], [0.5, 0, 0], 0.9)); }),
-    un("ado3", -2 * PAS, ADO3, { bg: G.croise(), bd: G.croise(), tete: [0.3, 0.05, 0.1] }, F("plisse", "plat", "triste", [0.4, 0])),
+    un("ado1", -PAS, ADO1, { bg: mixM([-0.1, 0.05, -0.1], [-1.7, 0.1, -0.7], k1), bd: [-0.1, 0.05, -0.1], tete: [mel(0.05, 0.75, k1), mel(0.3 + 0.05 * r, -0.04, k1), mel(0.3, 0.02, k1)] }, k1 > 0.4 ? F("grand", "haut", "o", [0.5, 0]) : F("ferme", "doux", "ferme"), (L, sq) => { const k = (0.5 + 0.5 * Math.sin(T * 2.1)) * (1 - k1); if (k > 0.02) sp(L, [0.06, 0.22, 0.45 + 0.08 * k], [0.24 * k + 0.03, 0.24 * k + 0.03, 0.22 * k + 0.03], "#CFEFFF", "lisse", undefined, sq.tete); }),
+    un("ado2", PAS, ADO2, { bg: [-0.75, -0.25, -1.75], bd: [-0.75, -0.25, -1.75 + 0.05 * Math.sin(T * 17)], tete: [mel(-0.05, -0.75, k2), mel(0.32, -0.02, k2), 0.05] }, k2 > 0.4 ? F("grand", "haut", "o", [-0.5, 0]) : F("bas", "plat", "pince"), (L, sq) => { const a = main(sq as SqP, "g"), b = main(sq as SqP, "d"); telephone(L, tr(null, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.14, (a[2] + b[2]) / 2 + 0.06], [0.5, 0, 0], 0.9)); }),
+    un("ado3", -2 * PAS, ADO3, { bg: G.croise(), bd: G.croise(), tete: [mel(0.3, 0.8, k3), 0.05 - 0.08 * k3, 0.1] }, k3 > 0.4 ? F("grand", "haut", "o", [0.5, 0]) : F("plisse", "plat", "triste", [0.4, 0])),
   ];
 }
 function s7(c: Ctx): ActeurM[] {
@@ -285,7 +321,7 @@ function s9(c: Ctx): ActeurM[] {
     let q = saisir(m.p, m.ry, ECH.mere, { ...m.pose, tete: [0.02, -0.02, 0.05 * Math.sin(T * 9)] }, { d: pt(M, [-0.42, 1.76, -1.16]), g: pt(M, [0.3, 1.76, -1.16]) });
     if (!m.enMarche) q = { ...respire(q, T, 1, 0.8), jg: q.jg, jd: q.jd, bg: mixM(q.bg, [-2.35 + 0.35 * Math.sin(T * 16), 0.3, -0.5], v) };
     const pf = pt(M, [0, FOND, 0.08]), pen = -0.2 * sursaut(T, e.freine, 9, 0.22) * (T > e.freine - 0.02 ? 1 : 0);
-    return [mere(c, m.p, m.ry, q, F("grand", "colere", "force"), pm, { st: MERE_MATIN, etat: { touche: ["parfait"], recule: true } }), parfait(pf, cd.ry * 0.35, { ...raide(T, pf, cd.ry * 0.35), roulis: pen }, 0, { etat: { glisse: true, saisit: ["caddie"], touche: ["mere"] } })];
+    return [mere(c, m.p, m.ry, q, F("grand", "colere", "force"), pm, { st: MERE_MATIN, etat: { touche: ["parfait"], recule: true } }), parfait(pf, cd.ry * 0.35, { ...raide(T, pf, cd.ry * 0.35), roulis: pen }, 0, { etat: { glisse: true, saisit: ["caddie"], touche: ["mere"] } }), ...file(c, FILE9, [m.p[0], 2.4, m.p[2] + 0.6])];
   }
   if (p === "s9p2") {
     const h = 0.05 * Math.sin(T * 2.4), k = k01(T, t(d, 8, 7) - 0.1, t(d, 8, 7) + 0.12);
@@ -310,7 +346,7 @@ function s10(c: Ctx): ActeurM[] {
   A.push(mere(c, PM, -0.15, qm, F("joie", "haut", "sourire"), 0, { st: MERE_MATIN, etat: { saisit: ["comptoir"] }, plus: (L, sq) => { if (leve > 0.02) { const m = main(sq as SqP, "d"); coupon(L, tr(null, [m[0] - 0.3, m[1] + 0.42 * leve, m[2] + 0.2], [0, -0.05, 0.05 + 0.04 * w]), 1.25); } } }));
   const cb = tr(null, [hc[0] - 0.42, hc[1] + 0.3, hc[2] + 0.24]);
   A.push(b ? scanne(c, V10, 0.45, "g", [V10[0] + 0.62, 2.3, V10[2] + 0.55], cb, on, 0.8, { bd: G.hanche(), tete: [0.15, -0.08, 0.1] }, F("plisse", "plat", "ferme", [0.4, -0.2])) : vendeuse(c, V10, 0.4, tient(T, V10, 0.4, ECH.vendeuse, { bg: G.hanche(), bd: [-0.7, 0.12, -1.75], tete: [0.05, 0.03, 0.1] }, 3), F("plisse", "plat", "ferme", [0.3, 0.2])));
-  return A;
+  return [...A, ...file(c, FILE10, [0.3, 3, 1.75])];
 }
 function s11(c: Ctx): ActeurM[] {
   const { d, T, e } = c, cd = caddieDe(c)!, M = tr(null, cd.K, [0, cd.ry, 0]), pt0 = dit(d, T, 10, 0, 7), w = Math.sin(T * 4), k = k01(T, t(d, 10, 4) - 0.1, t(d, 10, 4) + 0.25);

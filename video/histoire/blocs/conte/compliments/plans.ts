@@ -23,7 +23,7 @@ const T2: V3 = [-0.12, 2.6, -1.1]; // tête de Dédé debout
 
 export const PLANS_COMPLIMENTS: PlanGen[] = [
   // 1. BEAUX CHEVEUX ?
-  P("s1p1", "le crâne-miroir : Lina s'y reflète, sourire forcé", 0, 0, (c) => v(m3([-1.35, 3.25, 3.75], [-1.25, 3.2, 3.35], lisse(c.p)), [-1.18, 2.75, -0.7], 49, 0.5, 0.42, { flou: 0.4, texte: 1 - k01(c.T, 1.4, 1.58) })),
+  P("s1p1", "le crâne-miroir : Lina s'y reflète, sourire forcé", 0, 0, (c) => v(m3([-1.24, 3.2, 3.75], [-1.14, 3.16, 3.5], lisse(c.p)), [-1.12, 2.78, -0.7], 48, 0.5, 0.42, { flou: 0.4, texte: 1 - k01(c.T, 1.4, 1.58) })),
   P("s1p2", "la mouche patine sur le crâne", 0, 5, (c) => v(m3([-0.62, 3.45, 2.5], [-0.58, 3.4, 2.15], lisse(c.p)), [-0.55, 3.1, -0.75], 47, 0.5, 0.37, { flou: 0.6 })),
   // 2. LA RÈGLE DU MONDE
   P("s2p1", "FAUX ! gyrophare, Dédé vexé", 1, 0, (c) => { const e = E(N(c)), s = secousse(c.T, 0.035 * fen(c.T, e.faux - 0.02, e.faux + 0.02, e.faux + 0.35, e.faux + 0.8)); return v(plusV(m3([0.55, 2.35, 3.9], [0.5, 2.4, 3.5], lisse(c.p)), s), [0.52, 2.5, -0.5], 55, 0.5, 0.42, { flou: 0.35 }); }),
@@ -32,7 +32,7 @@ export const PLANS_COMPLIMENTS: PlanGen[] = [
   P("s2p4", "« j'suis nulle » : le porte-compliments est vide", 1, 18, (c) => v(m3([-0.3, 2.2, -0.85], [-0.2, 2.15, -0.62], lisse(c.p)), [0.0, 1.84, 1.3], 51, 0.5, 0.39, { flou: 0.85 })),
   // 3. DES VRAIS
   P("s3p1", "la baguette : deux compliments", 2, 0, (c) => v(m3([-0.75, 1.95, 3.8], [-0.5, 2.0, 3.35], lisse(c.p)), [-0.02, 2.6, -1.1], 49, 0.5, 0.42, { flou: 0.4 })),
-  P("s3p2", "« t'as une belle porte ? » : la porte se dégonde", 2, 7, (c) => { const e = E(N(c)), k = k01(c.T, e.montre - 0.1, e.montre + 0.35); return vue(melCam(viser(m3([-1.0, 2.15, -0.55], [-0.9, 2.15, -0.4], c.p), [-0.55, 1.95, 1.35], 42, 0.5, 0.41), viser([-1.35, 2.35, -0.75], [-0.5, 1.98, 1.4], 48, 0.66, 0.42), k), [-0.55, 1.95, 1.35], { flou: mel(0.75, 0.15, k) }); }),
+  P("s3p2", "« t'as une belle porte ? » : la porte se dégonde", 2, 7, (c) => { const e = E(N(c)), k = k01(c.T, e.montre - 0.1, e.montre + 0.35); return vue(melCam(viser(m3([-1.0, 2.15, -0.55], [-0.9, 2.15, -0.4], lisse(c.p)), [-0.55, 1.95, 1.35], 42, 0.5, 0.41), viser([-1.35, 2.35, -0.75], [-0.5, 1.98, 1.4], 48, 0.66, 0.42), k), [-0.55, 1.95, 1.35], { flou: mel(0.75, 0.15, k) }); }),
   P("s3p3", "dix centimes : la piécette roule, roule, roule", 2, 13, (c) => { const q = pieceA(N(c), c.T).p, k = lisse(c.p); return vue(viser(m3([0.0, 2.25, 2.75], [-0.4, 2.15, 2.5], k), [mel(0.05, -0.3, k), 1.95, -0.2], 56, 0.5, 0.48), [q[0], q[1], q[2]], { flou: 0.2 }); }),
   // 4. MAMIE ROSE
   P("s4p1", "entrée de star", 3, 0, (c) => { const q = teteA(c, "rose"), k = k01(c.T, E(N(c)).c("s4p1") + 0.6, E(N(c)).c("s4p1") + 2.6); return v(m3([-0.55, 2.35, -0.5], [-0.2, 2.45, -0.55], k), q, mel(44, 56, k), 0.5, 0.44, { flou: 0.55 }); }),
@@ -53,9 +53,9 @@ export const PLANS_COMPLIMENTS: PlanGen[] = [
   P("s7p1", "retour : elle ne cherche plus", 6, 0, (c) => { const q = teteA(c, "lina"), k = lisse(c.p); return v(m3([1.35, 2.35, 2.5], [-0.45, 2.15, -0.75], k), q, mel(40, 47, k), 0.5, 0.41, { flou: 0.45 }); }),
   P("s7p2", "Dédé relève la tête", 6, 9, (c) => v(m3([1.35, 2.6, 3.3], [1.3, 2.6, 3.1], lisse(c.p)), [-0.12, 2.6, -1.1], 46, 0.6, 0.42, { flou: 0.45 })),
   // la caméra s'arrête de bouger : plus un gag
-  P("s7p3", "« Chef… tous les matins, j'fais un détour »", 6, 14, () => v([-0.48, 2.2, -0.6], [0.02, 1.87, 1.33], 47, 0.5, 0.415, { flou: 0.7, vig: 0.18 })),
-  P("s7p4", "« parce que vous, vous… »", 6, 21, () => v([-0.05, 2.05, -0.4], [0.02, 1.9, 1.33], 38, 0.5, 0.42, { flou: 0.95, vig: 0.2 })),
-  P("s7p5", "Dédé ne bouge plus : une larme, une seule", 6, 25, () => v([0.1, 2.75, 2.15], plusV(T2, [0, 0.12, 0.1]), 44, 0.5, 0.41, { flou: 0.75, vig: 0.2 })),
+  P("s7p3", "« Chef… tous les matins, j'fais un détour »", 6, 14, (c) => v(m3([-0.5, 2.21, -0.64], [-0.44, 2.18, -0.5], lisse(c.p)), [0.02, 1.87, 1.33], 47, 0.5, 0.415, { flou: 0.7, vig: 0.18 })),
+  P("s7p4", "« parce que vous, vous… »", 6, 21, (c) => v(m3([-0.05, 2.05, -0.42], [-0.05, 2.05, -0.35], lisse(c.p)), [0.02, 1.9, 1.33], 38, 0.5, 0.42, { flou: 0.95, vig: 0.2 })),
+  P("s7p5", "Dédé ne bouge plus : une larme, une seule", 6, 25, (c) => v(m3([0.1, 2.76, 2.22], [0.06, 2.74, 1.98], lisse(c.p)), plusV(T2, [0, 0.12, 0.1]), 44, 0.5, 0.41, { flou: 0.75, vig: 0.2 })),
   // 8. L'AVALANCHE
   P("s8p1", "« Oh là là là… » : la machine tremble, VRAI explose, la vague déferle", 7, 0, (c) => {
     const e = E(N(c)), T = c.T;
@@ -64,7 +64,7 @@ export const PLANS_COMPLIMENTS: PlanGen[] = [
     const k = k01(T, e.vague, e.surf), s = secousse(T, 0.05); return v(plusV(m3([0.0, 3.15, 5.9], [0.0, 3.1, 6.25], k), s), [-0.3, 2.6, 0], 54, 0.5, 0.42, { flou: 0.1 });
   }),
   // 9. LA MONNAIE
-  P("s9p1", "Lina surfe sur le comptoir ; Kévin trouve que ça manque de sel", 8, 0, (c) => { const M = planche(N(c), c.T), q = pt(M, [-1.3, 2.4, 0]), s = secousse(c.T, 0.025); return v(plusV(m3([0.1, 3.45, 5.9], [-0.05, 3.4, 6.2], c.p), s), [mel(q[0], 0.55, 0.42), mel(q[1], 3.2, 0.5), q[2]], 54, 0.5, 0.35, { flou: 0.12 }); }),
+  P("s9p1", "Lina surfe sur le comptoir ; Kévin trouve que ça manque de sel", 8, 0, (c) => { const M = planche(N(c), c.T), q = pt(M, [-1.3, 2.4, 0]), s = secousse(c.T, 0.025); return v(plusV(m3([0.1, 3.45, 5.9], [-0.05, 3.4, 6.2], lisse(c.p)), s), [mel(q[0], 0.55, 0.42), mel(q[1], 3.2, 0.5), q[2]], 54, 0.5, 0.35, { flou: 0.12 }); }),
   P("s9p2", "seule la tête de Dédé dépasse", 8, 4, (c) => v(m3([0.2, 2.95, 2.75], [0.08, 2.85, 2.3], lisse(c.p)), [D9[0] - 0.24, 2.13, -1.05], 51, 0.5, 0.43, { flou: 0.4 })),
   P("s9p3", "« T'es pas nulle, Lina »", 8, 8, (c) => v(m3([-0.35, 2.4, 1.75], [-0.22, 2.35, 1.4], lisse(c.p)), [D9[0], 1.87, -1.0], 46, 0.5, 0.45, { flou: 0.9 })),
   // 10. PAS D'POCHE ASSEZ GRANDE

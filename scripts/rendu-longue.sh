@@ -5,6 +5,8 @@
 # CHAPITRES="02 03" : ne rend que ces segments (chapitres dont les lieux sont finis), sans recoller ; relancer sans CHAPITRES pour le reste.
 set -euo pipefail
 cd "$(dirname "$0")/.."; R=$PWD ID=$1 D=${TMP_RENDU:-/tmp/longue-$1}; SEG="$R/histoires/sorties/$ID/seg"
+# tout le rendu (navigateur, encodeur, lanceur) passe avant les contrôles : mesuré le 23 décembre, 40 → 70 images par minute quand la machine est chargée
+renice -n -8 -p $$ >/dev/null 2>&1 || true
 # le noyau regroupe sinon les processus par session et ignore les priorités : le rendu n'aurait pas plus de temps qu'une planche
 echo 0 2>/dev/null > /proc/sys/kernel/sched_autogroup_enabled || true
 mkdir -p "$D" "$SEG/tr"

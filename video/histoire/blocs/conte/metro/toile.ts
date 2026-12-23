@@ -129,3 +129,21 @@ export const texRond = (rvb: string): THREE.CanvasTexture =>
 /** Le rond de la lampe frontale sur une porte : bord net, cœur clair. */
 export const texSpot = (): THREE.CanvasTexture =>
   texture("metro-spot", 256, 256, (c) => { c.clearRect(0, 0, 256, 256); const g = c.createRadialGradient(128, 128, 0, 128, 128, 126); g.addColorStop(0, "rgba(255,246,220,0.95)"); g.addColorStop(0.62, "rgba(255,238,196,0.75)"); g.addColorStop(0.84, "rgba(255,226,170,0.38)"); g.addColorStop(1, "rgba(255,220,160,0)"); c.fillStyle = g; c.fillRect(0, 0, 256, 256); });
+/** Enseignes et petits panneaux du film (textes originaux, aucune marque, aucun réseau). */
+export const texEnseigne = (g: "ferme" | "ouvert" | "papa" | "toi" | "sans" | "surprise", k = 1): THREE.CanvasTexture =>
+  texture(`metro-ens|${g}|${k}`, 1024, g === "papa" ? 640 : g === "toi" ? 560 : g === "sans" || g === "surprise" ? 200 : 380, (c) => {
+    const w = 1024, h = g === "papa" ? 640 : g === "toi" ? 560 : g === "sans" || g === "surprise" ? 200 : 380;
+    if (g === "ferme" || g === "ouvert") {
+      const o = g === "ouvert"; c.fillStyle = gris(o ? "#F6EBD0" : "#D8CDB0", k); plein(c, 0, 0, w, h, 60); c.fillStyle = gris(o ? "#1F9A6A" : "#B0382C", k); plein(c, 24, 24, w - 48, h - 48, 44);
+      ecrire(c, o ? "OUVERT" : "FERMÉ", w / 2, h / 2 + 8, w - 150, 260, gris("#FFF6E0", k));
+      if (!o) { for (let i = 0; i < 26; i++) { c.fillStyle = gris("#5A3A22", k, 0.35 + 0.4 * al(i)); ell(c, al(i * 3) * w, al(i * 7) * h, 8 + 30 * al(i * 5), 5 + 16 * al(i * 11), i); } }
+    } else if (g === "papa") { // carton de livraison, feutre
+      c.fillStyle = "#C99A62"; c.fillRect(0, 0, w, h); c.fillStyle = "rgba(90,50,10,0.13)"; for (let i = 0; i < 40; i++) c.fillRect(0, i * 17, w, 7); c.fillStyle = "#FFF3D2"; plein(c, 44, 44, w - 88, h - 88, 34);
+      ecrire(c, "CHEZ", w / 2, 210, 520, 210, "#23306A"); ecrire(c, "PAPA", w / 2, 430, 800, 280, "#D8362E");
+    } else if (g === "toi") {
+      c.fillStyle = "#FFF6DC"; plein(c, 0, 0, w, h, 40); c.strokeStyle = "#D8362E"; c.lineWidth = 22; rr(c, 34, 34, w - 68, h - 68, 26); c.stroke(); ecrire(c, "POUR TOI", w / 2, h / 2 + 6, w - 170, 250, "#23306A");
+    } else { // bandeau lumineux de la rame, points d'ambre
+      c.fillStyle = "#0E0C0A"; c.fillRect(0, 0, w, h); ecrire(c, g === "sans" ? "SANS ARRÊT" : "ARRÊT SURPRISE", w / 2, h / 2 + 4, w - 90, 150, g === "sans" ? "#FFA21E" : "#FFD23A");
+      c.fillStyle = "rgba(14,12,10,0.55)"; for (let x = 0; x < w; x += 10) c.fillRect(x, 0, 3, h); for (let y = 0; y < h; y += 10) c.fillRect(0, y, w, 3);
+    }
+  });

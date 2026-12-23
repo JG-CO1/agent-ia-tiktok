@@ -23,6 +23,8 @@ const G: Record<Amb, ReglageCine> = {
   jour: { chaud: 0.0, sat: 1.06, contraste: 1.06, bloom: 0.28, seuil: 1.2, vignette: 0.28, expo: 0.98, lumieres: [1.03, 1.0, 0.97], ombres: [0.94, 0.97, 1.08], grain: 0.018 },
 };
 const NET: ReglageCine = { flou: 0, ouverture: 0 };
+/** Dehors : sujet proche, la rue floue derrière ; ou sujet lointain (la statue), un rien de flou autour. */
+const FOND: ReglageCine = { ouverture: 0.0005, flou: 0.0045 }, LOIN: ReglageCine = { ouverture: 0.0002, flou: 0.002 };
 /** Gros plan : fond franchement flou. */
 const GP: ReglageCine = { ouverture: 0.0011, flou: 0.0075 };
 const MOY: ReglageCine = { ouverture: 0.0005, flou: 0.0045 };
@@ -50,8 +52,8 @@ const PL: Record<Plan, [string, Fn]> = {
   }],
   pupille: ["« Et y'avait un œil » (gros plan) : la pupille se resserre, la paupière de pierre cligne, Nino n'ose plus bouger", (c) => { const k = lisse(c.p); return vue("bleu", mv([0.7, 2.9, 3.9], [0.55, 3.0, 3.4], k), mv([0.12, 3.14, 0], [0.14, 3.2, 0], k), 40, 0.44, { ouverture: 0.0006, flou: 0.004 }, { foyer: [0.05, 3.3, -0.6] }); }],
   // ---------------------------------------------------------------- 2 La règle
-  regle: ["« C'est la règle n°22, dans ma ville » : le panneau dans la neige, la rue de Noël, tous les volets fermés", (c) => trv(c, "nuit", [-0.3, 2.1, 28.4], [-0.5, 2.3, 27.4], [-1.36, 2.75, 21.2], [-1.36, 2.75, 21.2], 50, 0.36, NET)],
-  volets: ["« Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble » : quatre fenêtres, quatre volets qui claquent sur les mots ; puis toute la façade tremble", (c) => { const e = E(N(c)); return vue("nuit", add(mv([0.35, 3.5, 13.4], [0.1, 3.3, 12.0], lisse(c.p)), secoue(c.T, e.secoue, 0.07, 0.6)), [0, 3.5, 0], 46, 0.44, NET); }],
+  regle: ["« C'est la règle n°22, dans ma ville » : le panneau dans la neige, la rue de Noël, tous les volets fermés", (c) => trv(c, "nuit", [-0.3, 2.1, 28.4], [-0.5, 2.3, 27.4], [-1.36, 2.75, 21.2], [-1.36, 2.75, 21.2], 50, 0.36, FOND)],
+  volets: ["« Le soir de Noël, tu regardes pas dehors. Jamais. Même si ça tremble » : quatre fenêtres, quatre volets qui claquent sur les mots ; puis toute la façade tremble", (c) => { const e = E(N(c)); return vue("nuit", add(mv([0.35, 3.5, 13.4], [0.1, 3.3, 12.0], lisse(c.p)), secoue(c.T, e.secoue, 0.07, 0.6)), [0, 3.62, 0], 46, 0.44, NET); }],
   // ---------------------------------------------------------------- 3 Boum
   verre: ["« Et ça tremble, j'te jure » (gros plan) : le verre tremble au premier plan, des ronds dans l'eau ; mamie, inquiète, le retient d'un doigt", (c) => { const d = N(c), p = glisseVerre(d, c.T), k = lisse(c.p), v = tremble(d, c.T); return vue("dedans", add(mv([2.3, 2.15, 5.1], [2.0, 2.1, 4.7], k), [0.012 * v * Math.sin(c.T * 63), 0.012 * v * Math.sin(c.T * 71), 0]), mv([-0.42, 1.72, 2.7], [-0.4, 1.72, 2.7], k), 40, 0.45, { ouverture: 0.0005, flou: 0.0035 }, { foyer: mv(p, [-1.1, 2, 2.55], 0.4) }); }],
   boum: ["« Boum. Boum. Boum. » : trois pas ; un pied de pierre nu, sous une robe de pierre, se pose au milieu de la rue, tout doucement, et la rue saute", (c) => { const e = E(N(c)), k = lisse(c.p), b = e.boums; let q: V3 = mv([-1.3, 1.0, 12.6], [-1.1, 0.95, 11.8], k); b.forEach((t, i) => (q = add(q, secoue(c.T, t, 0.07 + 0.05 * i, 0.22)))); return vue("nuit", q, mv([0.4, 1.7, 0], [0.4, 1.35, 2], k), 52, 0.45, NET); }],
@@ -62,7 +64,7 @@ const PL: Record<Plan, [string, Fn]> = {
   leve: ["« Alors j'ai regardé » (gros plan) : une ombre glisse derrière lui, une lueur d'ambre sur sa joue ; il lève les yeux, puis tourne la tête", (c) => { const k = lisse(c.p); return vue("bleu", mv([0.35, 2.15, 4.7], [0.45, 2.2, 4.35], k), mv([-0.5, 2.15, 1.5], [-0.42, 2.25, 1.5], k), 39, 0.43, { ouverture: 0.0009, flou: 0.006 }); }],
   // ---------------------------------------------------------------- 5 Chut
   elle: ["« C'était elle » : l'œil recule… c'est un visage. Une femme de pierre, de la neige sur les cheveux", (c) => trv(c, "bleu", [0.2, 2.5, 4.4], [0.15, 2.5, 4.9], [0, 3.1, 0], [0, 3.05, 0], 44, 0.4, { ouverture: 0.0004, flou: 0.003 }, { foyer: [0, 3.2, -2] })],
-  place: ["« La statue d'la place. Celle à qui on parle jamais » : en plein jour, sur son socle, les bras ouverts ; trois passants, pas un regard ; ses yeux les suivent", (c) => trv(c, "jour", [2.6, 1.3, 17.4], [1.6, 1.4, 15.8], [0, 7.4, SOCLE[2]], [0, 7.7, SOCLE[2]], [58, 56], 0.47, NET)],
+  place: ["« La statue d'la place. Celle à qui on parle jamais » : en plein jour, sur son socle, les bras ouverts ; trois passants, pas un regard ; ses yeux les suivent", (c) => trv(c, "jour", [2.6, 1.3, 17.4], [1.6, 1.4, 15.8], [0, 7.4, SOCLE[2]], [0, 7.7, SOCLE[2]], [58, 56], 0.44, LOIN)],
   chut: ["« Elle m'a fait : chut. Et elle est repartie » : un doigt de pierre devant la bouche, un clignement ; puis elle se tourne et s'en va dans la rue", (c) => { const e = E(N(c)), k = lisse(c.p), r = k01(c.T, e.repart + 0.1, e.repart + 1.0); return vue("bleu", mv([0.15, 2.55, 4.9], [-0.1, 2.55, 4.7], k), mv([0.0, 3.05, 0], [0.12, 2.95, 0], r), 45, 0.4, { ouverture: 0.0004, flou: 0.003 }, { foyer: [0, 3.1, -2.2] }); }],
   // ---------------------------------------------------------------- 6 En pyjama
   suit: ["« J'l'ai suivie. En pyjama, ouais. » : le pied géant se pose devant nous ; derrière, Nino court dans ses bottes trop grandes, s'arrête, hausse les épaules", (c) => { const e = E(N(c)), k = lisse((c.T - e.c.suit) / 1.7); return vue("nuit", add(mv([-0.35, 1.3, 11.8], [-0.75, 1.5, 9.2], k), secoue(c.T, e.pied, 0.1, 0.2)), mv([-0.1, 1.9, 3], [-0.8, 1.55, 3.9], k), mel(50, 43, k), 0.46, { ouverture: 0.0003, flou: 0.003 }); }],
