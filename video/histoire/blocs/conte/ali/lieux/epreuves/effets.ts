@@ -197,7 +197,7 @@ function paix(L: ListeO, d: Donnees, T: number, cam: Cam3): void {
   const k = K(d), M = tr(null, GLOBE, [0.32, T * 0.32, 0]), R = 2.3;
   for (let i = 0; i < 340; i++) { const y = 1 - (2 * (i + 0.5)) / 340, r = Math.sqrt(1 - y * y), a = i * 2.39996, terre = Math.sin(a * 2 + y * 3) + Math.sin(a * 3 - y * 5) * 0.7 + Math.cos(y * 7 + a) * 0.5 > 0.25, e = terre ? 0.13 : 0.05; bx(L, [Math.cos(a) * r * R, y * R, Math.sin(a) * r * R], [e, e, e], terre ? "#FFE6B0" : "#9AD0FF", "lum", undefined, M, terre ? 1.4 : 1.15, false); }
   for (let j = 0; j < 3; j++) { const N = tr(null, GLOBE, [0.32 + j * 1.05, T * 0.2 + j, 0.4 * j]); for (let i = 0; i < 40; i++) { const a = (i / 40) * 2 * PI, b = ((i + 0.55) / 40) * 2 * PI; tube(L, pt(N, [Math.cos(a) * 2.62, 0, Math.sin(a) * 2.62]), pt(N, [Math.cos(b) * 2.62, 0, Math.sin(b) * 2.62]), 0.022, "#CFE8FF", "lum", 1.0); } }
-  const c = colombeEtat(d, T); colombe(L, tr(null, c.p, [c.pen, c.ry, 0], 0.92, "YXZ"), c.ph, c.ouv);
+  const c = colombeEtat(d, T); colombe(L, tr(null, c.p, [c.pen, c.ry, 0], 0.78, "YXZ"), c.ph, c.ouv);
   for (let i = 0; i < 6; i++) { const a = T * 0.85 + i * 1.047, r = 3.6 + 0.4 * Math.sin(i * 2), p: V3 = [GLOBE[0] + Math.sin(a) * r, GLOBE[1] - 0.5 + 0.35 * i + 0.3 * Math.sin(T * 1.6 + i), GLOBE[2] + Math.cos(a) * r * 0.8]; colombe(L, tr(null, p, [-0.12, a + PI / 2, 0.3], 0.8, "YXZ"), T * 15 + i * 1.3, 1); }
   public3(L, T, PLACES_PAIX, cam, { teintes: ["#E0D4BC", "#5A7AA0", "#A86A5A", "#4A6A5A", "#C8A04A", "#7A5A8A", "#D8DCE4"], energie: mel(0.1, 0.6, k01(T, k.messager - 0.2, k.messager + 0.3)), costume: 0.5, k: 1.05 });
   poussiere(L, T, { c: [0, 4, -1], s: [14, 7, 9] }, 60, "#E8F4FF", 1.2);

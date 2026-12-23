@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Rendu complet d'une vidéo longue : code figé, un seul paquet, tranches de 450 images rendues deux par deux (un rendu n'occupe qu'un cœur sur quatre),
+# puis recollage en segments histoires/sorties/<id>/seg/seg-NN.mp4 (un par chapitre, sans son). Reprise : relancer la même commande.
+# Repartir d'un code neuf : effacer /tmp/longue-<id> et histoires/sorties/<id>/seg.   Usage : scripts/rendu-longue.sh <id>
+set -euo pipefail
+cd "$(dirname "$0")/.."; R=$PWD ID=$1 D=${TMP_RENDU:-/tmp/longue-$1}; SEG="$R/histoires/sorties/$ID/seg"
+mkdir -p "$D" "$SEG/tr"
+exec 9>/tmp/rendu.lock; flock 9   # un seul rendu complet à la fois
+bash scripts/figer-code.sh "$D/code"
+export RENDER_PAQUET="$D/paquet" NODE_USE_ENV_PROXY=1
+[ -s "$RENDER_PAQUET/index.html" ] || rm -rf "$RENDER_PAQUET"
+(cd "$D/code" && npx tsx scripts/longue/rendre.ts "$ID" --tranches "${TRANCHE:-450}")
+xargs -r -P "${RENDER_PARALLELE:-2}" -a "$SEG/tr/manquantes.txt" -I{} sh -c 'cd "$1"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$2" --plage "$3"; r=$?; rm -rf "$TMPDIR"; exit $r' _ "$D/code" "$ID" {}
+exec 9>&-
+# recollage : le nombre d'images de chaque tranche est vérifié
+rm -f "$SEG"/tr/liste-*.txt
+while read -r i f m; do
+  k=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$f" | tr -d ,)
+  [ "$k" -eq "$m" ] || { echo "TRANCHE FAUSSE : $f a $k images au lieu de $m" >&2; exit 1; }
+  echo "file '$f'" >> "$SEG/tr/liste-$(printf %02d "$i").txt"
+done < "$SEG/tr/attendu.txt"
+for l in "$SEG"/tr/liste-*.txt; do n=$(basename "$l" .txt | cut -c7-); ffmpeg -v error -y -f concat -safe 0 -i "$l" -c copy "$SEG/seg-$n.mp4"; echo "segment $n : $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$SEG/seg-$n.mp4") s"; done

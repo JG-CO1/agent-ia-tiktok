@@ -27,7 +27,7 @@ PUBLIC["rome-podium"] = PUBLIC.rome;
 const DEGAGE = PLACES.miami.filter((q) => !(q.p[2] > 8 && Math.abs(q.p[0]) < 3.4));
 /** Lumière de face, par plan : les visages restent lisibles, même à contre-jour ; faible quand un objet est tout près de l'objectif (cordes, cloche, têtes). */
 const FACE: Partial<Record<Seg, number>> = {
-  "MIA-01": 0.55, "MIA-05": 0.4, "MIA-06": 0.55, "MIA-07": 0.2, "MIA-08": 0.5, "MIA-11": 0.35, "MIA-13": 0.05, "MIA-14": 0.24, "MIA-09": 1.1, "MIA-10": 1.1, "MIA-15": 1.7, "MIA-18": 0.3,
+  "MIA-01": 0.55, "MIA-05": 0.4, "MIA-06": 0.55, "MIA-07": 0.2, "MIA-08": 0.5, "MIA-11": 0.35, "MIA-13": 0.05, "MIA-14": 0.6, "MIA-09": 1.1, "MIA-10": 1.1, "MIA-15": 1.7, "MIA-18": 0.3,
   "ATL-01": 0.12, "ATL-02": 0.35, "ATL-03": 0.3, "NYC-01": 0.17, "NYC-04": 0.2, "NYC-08": 0.55, "NYC-09": 0.5, "NYC-10": 0.2, "NYC-11": 0.4,
 };
 /** Humeur du public, 0 (silence) à 1 (délire). */
@@ -109,7 +109,7 @@ export const LIEU: LieuAtelier = {
       // braises de cigarettes dans le noir
       PLACES.miami.forEach((q, i) => { if (i % 13 === 0) { const b = 0.5 + 0.5 * Math.sin(T * 1.3 + i); if (Math.hypot(q.p[0] - C.pos[0], q.p[2] - C.pos[2]) > 3) sp(L, [q.p[0] + Math.sin(q.ry) * 0.42 + 0.1, q.p[1] + 1.14, q.p[2] + Math.cos(q.ry) * 0.42], [0.06, 0.06, 0.06], "#FF7A2E", "lum", undefined, null, 0.7 + 1.5 * b); } });
       cloche(L, CLOCHE, T, [k.cloche1, k.cloche7], PI / 2);
-      if (grave) { const q14 = s === "MIA-14"; seau(L, q14 ? [-1.5, S, -3.3] : [-2.25, S, -3.72], T); bouteille(L, q14 ? [-1.12, S, -3.45] : [-1.86, S, -3.62]); if (s === "MIA-14") for (let i = 0; i < 3; i++) { const u = (T * 0.9 + i * 0.37) % 1; sp(L, [-2.42 + 0.1 * i, S + 0.75 - 0.75 * u * u, -2.5 + 0.08 * i], [0.045, 0.06, 0.045], "#CFE8F8", "lisse"); } }
+      if (grave) { seau(L, [-2.25, S, -3.72], T); bouteille(L, [-1.86, S, -3.62]); if (s === "MIA-14") for (let i = 0; i < 3; i++) { const u = (T * 0.9 + i * 0.37) % 1; sp(L, [-2.42 + 0.1 * i, S + 0.75 - 0.75 * u * u, -2.5 + 0.08 * i], [0.045, 0.06, 0.045], "#CFE8F8", "lisse"); } }
       if (s === "MIA-11") k.rounds.forEach((r, i) => { const fin = i < 2 ? k.rounds[i + 1] : 1e9; if (T >= r - 0.06 && T < fin - 0.06) { const u = T - r + 0.06, e = 3.5 * (1 + 0.5 * Math.exp(-u / 0.07)); pq(L, [0, S + 0.02, 0], [e, e], texLumiere(String(i + 1)), { r: [-PI / 2, 0, 0], alpha: true, brut: 1.15 }); } });
       if (s === "MIA-12") { const q = loinDerriere(C, 6.3, 0.5); panneau(L, q, Math.atan2(C.pos[0] - q[0], C.pos[2] - q[2]), [1.6, 1.76], texRound("7"), 3.95, { lum: 1.05, cadre: "#8E1E22" }); }
       if (joie) {
@@ -147,7 +147,7 @@ export const LIEU: LieuAtelier = {
       return {
         ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#04060A", mil: "#070A12", hor: "#0B101A", nuages: 0, nuit: 0, halo: 0 }, envI: 0.35, hemi: grave ? ["#7A96C4", "#2A2A3A", 0.62] : ["#8A94AC", "#4A3A2C", (s === "MIA-01" ? 1.15 : 0.66) + 0.55 * joie],
         soleil: { dir: [0.16, 1, 0.24], c: grave ? "#E4EEFF" : "#FFE8C2", i: grave ? 1.35 : 1.7 + 0.3 * joie, ombre: 0.8, zone: 10 }, appoint: [grave ? "#DCE6FF" : "#FFE6CC", FACE[s] ?? 0.85],
-        lampes: [{ p: [0, 8.4, 0], c: grave ? "#DCE8FF" : "#FFE6BC", i: grave ? 46 : 74, dd: 17 }, { p: [AFFICHE[0] - 0.95, 4.5, AFFICHE[2] + 0.95], c: "#FFD9A0", i: 9, dd: 7 }, { p: joie ? [8, 5.5, -8] : [-9, 4, 9], c: joie ? "#6A9AE8" : "#3A6AB0", i: 26 + 120 * joie, dd: 20 }, { p: [10, 5.5, 5], c: joie ? "#FFB070" : "#B0563A", i: 20 + 130 * joie, dd: 20 }, coin ? (s === "MIA-14" ? { p: [-1.5, S + 3.0, -3.1], c: "#F4F2FA", i: 26, dd: 7 } : s === "MIA-15" ? { p: [-1.35, S + 1.95, -1.4], c: "#FFEBD8", i: 25, dd: 6 } : { p: [-1.35, S + 2.5, -1.75], c: grave ? "#E6EEFF" : "#FFF0DC", i: 13, dd: 6 }) : { p: [0, 7, -9], c: "#FFD8A0", i: 70 * joie, dd: 16 }],
+        lampes: [{ p: [0, 8.4, 0], c: grave ? "#DCE8FF" : "#FFE6BC", i: grave ? 46 : 74, dd: 17 }, { p: [AFFICHE[0] - 0.95, 4.5, AFFICHE[2] + 0.95], c: "#FFD9A0", i: 9, dd: 7 }, { p: joie ? [8, 5.5, -8] : [-9, 4, 9], c: joie ? "#6A9AE8" : "#3A6AB0", i: 26 + 120 * joie, dd: 20 }, { p: [10, 5.5, 5], c: joie ? "#FFB070" : "#B0563A", i: 20 + 130 * joie, dd: 20 }, coin ? (s === "MIA-14" ? { p: [-0.9, S + 2.4, -2.6], c: "#F2F0FA", i: 20, dd: 6 } : s === "MIA-15" ? { p: [-1.35, S + 1.95, -1.4], c: "#FFEBD8", i: 25, dd: 6 } : { p: [-1.35, S + 2.5, -1.75], c: grave ? "#E6EEFF" : "#FFF0DC", i: 13, dd: 6 }) : { p: [0, 7, -9], c: "#FFD8A0", i: 70 * joie, dd: 16 }],
       };
     }
     if (ou === "atlanta") {

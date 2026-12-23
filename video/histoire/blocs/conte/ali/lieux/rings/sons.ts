@@ -78,7 +78,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
 
   // ------------------------------------------------------------------ Atlanta 1970
   S("bravos", A0 + 0.2, 0.18, { duree: 2.4 }); S("montee", k.rouvre - 1.72, 0.22); S("rideau", k.rouvre - 0.3, 0.6); S("clameur", k.rouvre + 0.05, 0.3, { duree: 2.2 });
-  [0.18, 0.5, 0.82, 1.14].forEach((x, i) => S(i % 2 ? "marche-2" : "marche", a("ATL-03") + x - 0.05, 0.4));
+  [0.4, 0.97, 1.42].forEach((x, i) => S(i % 2 ? "marche-2" : "marche", a("ATL-03") + x - 0.03, 0.42));
   S("cloche", a("ATL-04") - 0.02, 0.26, { duree: 1.4 }); S("clameur", k.gagneA - 0.12, 0.38, { duree: 1.8 }); S("confettis", k.gagneA - 0.02, 0.22); [0.1, 0.3, 0.52].forEach((x) => S("flash", k.gagneA + x, 0.18));
 
   // ------------------------------------------------------------------ New York 1971
@@ -90,7 +90,7 @@ export function sons(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGen>[],
   S("souffle", a("NYC-05") + 0.05, 0.3);
   // le crochet : aspiration, coup énorme, le temps s'étire, le corps touche le tapis, la foule se lève
   S("ko", k.gauche + 0.16 - 0.34, 0.68, { duck: 0.2 }); S("oh", k.gauche + 0.24, 0.4, { duck: 0.3 });
-  S("chute", k.tapis + 0.06, 0.66, { duck: 0.2 }); S("clameur-longue", k.tapis + 0.12, 0.38, { duree: 4.2, fade: 1.4 });
+  S("chute", k.tapis + 0.14, 0.66, { duck: 0.2 }); S("clameur-longue", k.tapis + 0.12, 0.38, { duree: 4.2, fade: 1.4 });
   [0.1, 0.32, 0.5, 0.77, 1.1, 1.42].forEach((x) => S("flash", k.tapis + x, 0.16));
   // il se relève : l'arbitre compte de la main (paume dans l'air : simple souffle), ses semelles reprennent
   S("pas", k.seReleve + 0.6, 0.34); S("pas", k.seReleve + 0.98, 0.38); S("bravos", k.seReleve + 0.7, 0.24, { duree: 2.6 });

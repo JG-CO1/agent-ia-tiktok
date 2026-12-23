@@ -261,13 +261,13 @@ export function rubanM(a: ActeurM, q: number): M4 { const t = point(a, "tete"), 
 export const PUPITRE: V3 = [-1.15, 0.25, -0.9];
 function paix(d: Donnees, T: number, s: Seg): Jeu {
   const k = K(d), up = s === "PAI-01" ? k01(T, k.nations - 0.4, k.nations + 0.3) : 1, sou = s === "PAI-02";
-  let a = tient("ali", PUPITRE, 0.18, E, ALI.age, sou ? F("normal", "doux", "sourire", [0, -0.2], ["joues"]) : F("normal", "doux", "doux"), T, { regard: sou ? [PUPITRE[0] - 0.6, 3.3 + 1.6 * k01(T, k.messager, k.messager + 0.8), 1.4] : [0, 3.3, 3], bg: [-0.25 + 0.025 * Math.sin(T * 28), 0.08, -0.5] });
+  let a = tient("ali", PUPITRE, 0.18, E, ALI.age, sou ? F("normal", "doux", "sourire", [0, -0.2], ["joues"]) : F("normal", "doux", "doux"), T, { regard: sou ? [PUPITRE[0] - 0.75, 2.5 + 1.3 * k01(T, k.messager, k.messager + 0.9), 1.4] : [0, 3.3, 3], bg: [-0.25 + 0.025 * Math.sin(T * 28), 0.08, -0.5] });
   a = mains(a, { d: [PUPITRE[0] - 0.62, 2.05, PUPITRE[2] + 0.72] }, up); return { acts: [a], coups: [] };
 }
 /** Colombe : posée sur la main, puis elle s'envole. */
 export function colombeEtat(d: Donnees, T: number): { p: V3; ry: number; ph: number; ouv: number; pen: number } {
   const t0 = K(d).messager - 0.05, u = Math.max(0, T - t0), k = lisse(Math.min(1, u / 0.2)), b: V3 = [PUPITRE[0] - 0.64, 2.38, PUPITRE[2] + 0.78];
-  return { p: [b[0] + 0.55 * u + 0.5 * u * u, b[1] + 0.5 * u + 0.9 * u * u + 0.05 * Math.sin(u * 40) * k, b[2] + 0.35 * u], ry: mel(0.5, 0.9, k), ph: u * 34, ouv: k, pen: -0.45 * k };
+  return { p: [b[0] - 0.5 * u - 0.35 * u * u, b[1] + 0.75 * u + 0.8 * u * u + 0.05 * Math.sin(u * 40) * k, b[2] + 0.35 * u], ry: mel(-0.2, -0.75, k), ph: u * 34, ouv: k, pen: -0.45 * k };
 }
 
 let cle = "", dernier: Jeu = { acts: [], coups: [] };

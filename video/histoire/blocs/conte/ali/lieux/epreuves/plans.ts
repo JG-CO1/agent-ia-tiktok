@@ -5,9 +5,9 @@ import type { Donnees } from "../../../atelier/temps";
 import type { Cam } from "../../../../maths";
 import type { CtxGen } from "../../../../types";
 import { point } from "../../commun";
-import { COUPE, K, deb, type Seg } from "./coupe";
-import { CALEND, CARTE, RCHI, RINGC, SACC } from "./decor-a";
-import { NAPPE, TABLEAU, VASQUE } from "./decor-b";
+import { COUPE, K, type Seg } from "./coupe";
+import { CALEND, CARTE, RCHI, RINGC } from "./decor-a";
+import { NAPPE, TABLEAU } from "./decor-b";
 import { MAIN_D, ceintureM, gantsEtat, jeu, qui } from "./jeu";
 import { k01, lisse, mel, pt, type V3 } from "./outils";
 
@@ -89,7 +89,7 @@ export const PLANS = [
   pl("VAS-03", "La dernière relayeuse", (c) => { const s = tete(c, "relais"), p = m([1.1, 1.7, -0.6], [-1.6, 2.0, -3.1], lisse(c.p)); return { cam: vise(p, [s[0], s[1] + 0.1, s[2]], 44, 0.46, 0.44), cine: { ...MOYEN, focus: dist(p, s) }, brouillard: NUIT }; }),
   pl("VAS-04", "Dans la lumière, c'est lui", (c) => { const s = tete(c, "ali"), p = m([1.0, 2.1, 5.4], [0.7, 2.2, 3.9], lisse(c.p)); return { cam: vise(p, [s[0], s[1] - 0.25, s[2]], 40, 0.54, 0.38), cine: { ...MOYEN, focus: dist(p, s) }, brouillard: NUIT }; }),
   pl("VAS-05", "Gros plan : Muhammad Ali, la torche", (c) => { const s = tete(c, "ali"), p = m([0.7, 2.35, 2.5], [0.4, 2.4, 2.05], lisse(c.p)); return { cam: vise(p, [s[0] - 0.25, s[1] + 0.1, s[2]], 40, 0.52, 0.4), cine: { ...GROS, focus: dist(p, s) }, brouillard: NUIT }; }),
-  pl("VAS-06", "Le monde entier le regarde", (c) => { const p = m([3.9, 2.35, 1.0], [4.4, 2.75, 0.7], lisse(c.p)); return { cam: vise(p, [0, 2.4, -0.3], 50, 0.68, 0.42), cine: NET, brouillard: NUIT }; }),
+  pl("VAS-06", "Le monde entier le regarde", (c) => { const p = m([3.0, 2.4, 2.3], [3.6, 2.8, 2.2], lisse(c.p)); return { cam: vise(p, [0, 2.45, -0.2], 50, 0.6, 0.42), cine: NET, brouillard: NUIT }; }),
   pl("VAS-07", "Il lève la torche", (c) => { const s = tete(c, "ali"), k = lisse(c.p), p = m([1.5, 1.35, 3.4], [1.2, 1.2, 3.1], k); return { cam: vise(p, [s[0] - 0.35, mel(s[1], s[1] + 0.55, k), s[2]], 46, 0.5, 0.46), cine: { ...MOYEN, focus: dist(p, s) }, brouillard: NUIT }; }),
   pl("VAS-08", "La vasque s'embrase", (c) => { const k = K(D(c)), q = k01(c.T, k.vasque - 0.2, k.flamme + 0.2), p = plus(m([3.1, 1.2, 6.6], [3.8, 0.9, 8.6], lisse(c.p)), secoue(c.T, [k.flamme], 0.1, 0.35)); return { cam: vise(p, m([-1.4, 4.6, 0], [-3.2, 8.6, -4], q), mel(48, 60, q), 0.5, 0.5), cine: NET, brouillard: NUIT }; }),
   pl("VAS-09", "Son visage dans l'or", (c) => { const s = tete(c, "ali"), p = m([1.35, 1.85, 2.9], [1.0, 1.95, 2.45], lisse(c.p)); return { cam: vise(p, [s[0] - 0.4, s[1] + 0.25, s[2]], 44, 0.54, 0.44), cine: { ...MOYEN, focus: dist(p, s) }, brouillard: NUIT }; }),
@@ -97,6 +97,5 @@ export const PLANS = [
   pl("VAS-11", "On lui repasse la médaille au cou", (c) => { const k = lisse(c.p), s = tete(c, "ali"), p = m([-1.15, 2.6, 3.6], [-0.75, 2.45, 2.5], k); return { cam: vise(p, [s[0] + 0.3, s[1] - 0.2, s[2]], 42, 0.5, 0.42), cine: { ...MOYEN, focus: dist(p, s) } }; }),
   // ================================================================= 1998 : messager de la paix
   pl("PAI-01", "1998 : messager de la paix", (c) => { const k = lisse(c.p); return { cam: vise(m([3.4, 2.0, 9.6], [2.2, 2.3, 7.9], k), m([0, 3.7, -2], [-0.2, 3.5, -2], k), 50, 0.5, 0.45), cine: NET }; }),
-  pl("PAI-02", "La colombe s'envole", (c) => { const s = tete(c, "ali"), p = m([0.35, 2.35, 3.1], [0.6, 2.45, 3.6], lisse(c.p)); return { cam: vise(p, [s[0] + 0.05, s[1] + 0.25, s[2]], 42, 0.45, 0.46), cine: { ...MOYEN, focus: dist(p, s) } }; }),
+  pl("PAI-02", "La colombe s'envole", (c) => { const s = tete(c, "ali"), p = m([0.35, 2.35, 3.1], [0.6, 2.45, 3.6], lisse(c.p)); return { cam: vise(p, [s[0], s[1] + 0.25, s[2]], 44, 0.52, 0.46), cine: { ...MOYEN, focus: dist(p, s) } }; }),
 ];
-void VASQUE; void SACC; void deb;

@@ -11,7 +11,7 @@ import { PI, alea, borne, fen, k01, lisse, mel, pt, tr, type V3 } from "../fleur
 import type { squelette } from "../physique/mouvement";
 import { P_MINI, acteurs, mainPoele, sqBoum } from "./acteurs";
 import { LAMPE, PLAFOND, TABLE, TABLE_S, fixe, panneau, plageDuParc, type Lieu } from "./decors";
-import { BLANC, BLANC_RY, E, ECH, S, T_MINI, balance, etatSami, seg, tempsEclats, type Donnees, type Seg } from "./histoire";
+import { BLANC, BLANC_RY, E, ECH, S, balance, estMini, etatSami, seg, tempsEclats, type Donnees, type Seg } from "./histoire";
 import { eclatsDe, papiers } from "./explosion";
 import { boutDoigt, crepe, gant } from "./objets";
 import { loc } from "./acteurs";
@@ -57,7 +57,7 @@ function dinette(L: ListeO, T: number, jour: boolean, s: number): void {
 }
 function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
-  if (T >= T_MINI) { suspension(L, LAMPE, PLAFOND, "#D8703A", 1, 0); dinette(L, 40, false, 0); return L; }
+  if (estMini(T)) { suspension(L, LAMPE, PLAFOND, "#D8703A", 1, 0); dinette(L, 40, false, 0); return L; }
   if (ou === "rue" && T < e.c.s3p1) panneau(L, 20);
   if (s === "s12p1") panneau(L, 21);
   if (s === "s5p2") plageDuParc(L, T);
@@ -96,7 +96,7 @@ export function tesson(d: Donnees, T: number): V3 | null {
 function effets(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), s = seg(d, T), e = E(d);
   const noe = sqDe(d, T, "noe"), sa = sqDe(d, T, "sami");
-  if (T >= T_MINI) { // poussière d'or autour de la main
+  if (estMini(T)) { // poussière d'or autour de la main
     poussiere(L, 40, { c: [0, 2.2, -1], s: [5, 3, 4] }, 40, "#FFD898", 1.1);
     if (sa) for (let i = 0; i < 16; i++) { const p = pt(sa.coudeD, [0.7 * (alea(i) - 0.5), -0.2 - 0.9 * alea(i * 3), 0.7 * (alea(i * 5) - 0.5)]), k = 0.014 + 0.012 * alea(i * 7); sp(L, p, [k, k, k], "#FFD070", "lum", undefined, null, 2.2); }
     return L;
@@ -186,7 +186,7 @@ const JAUNE = "#FFB850";
 /** Miniature 2 : l'or des fissures éclaire le visage par en bas, un appoint chaud de face, la lampe de la cuisine en contre-jour. */
 const LUM_MINI: Eclairage = { ...ECLAIRAGES.interieurNuit, hemi: ["#B0A2C4", "#6A4C3E", 0.85], envI: 0.3, appoint: ["#FFDCB8", 0.3], lampes: [{ p: [P_MINI[0] - 0.45, 2.0, P_MINI[2] + 1.35], c: JAUNE, i: 1.1, dd: 3.4 }, { p: [1.6, 3.5, 5.4], c: "#FFD6AC", i: 17, dd: 13 }, { p: [LAMPE[0], 3.2, LAMPE[2]], c: "#FFC47A", i: 9, dd: 10 }] };
 function lumiere(d: Donnees, T: number, ou: string): Eclairage {
-  if (T >= T_MINI) return LUM_MINI;
+  if (estMini(T)) return LUM_MINI;
   const e = E(d), s = seg(d, T), Lp: Lampe[] = [];
   const noe = sqDe(d, T, "noe"), sa = sqDe(d, T, "sami");
   const joue = (i: number) => { if (noe) Lp.push({ p: surface(noe, "joueG", [0.42, -0.12], 0.42), c: JAUNE, i, dd: 3.2 }); };
@@ -222,7 +222,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
 }
 
 export const DEF: DefMonde<Donnees> = {
-  lieu: (d, T) => (T >= T_MINI ? "cuisine" : LIEU[seg(d, T)]),
+  lieu: (d, T) => (estMini(T) ? "cuisine" : LIEU[seg(d, T)]),
   fixe: (ou) => fixe(ou),
   acteurs: gens,
   mobile,

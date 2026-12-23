@@ -23,8 +23,9 @@ export const DECOUPE = [
   ["s12p1", 11, 0], ["s12p2", 11, 8],
 ] as const;
 export const H = horloge(DECOUPE);
-/** Instant conventionnel, HORS de la vidéo (79,7 s) : la pose de la miniature 2 (Sami de face, sa main en morceaux près du visage). */
-export const T_MINI = 200;
+/** Miniature 2 (Sami de face, sa main en morceaux près du visage) : instant ENTRE deux images (n° 1026,4 à 30 i/s), la vidéo ne le montre donc jamais. */
+export const T_MINI = 34.2137;
+export const estMini = (T: number): boolean => Math.abs(T - T_MINI) < 1e-4;
 export type Seg = (typeof DECOUPE)[number][0];
 export const seg = (d: Donnees, T: number): Seg => H.seg(d, T);
 
