@@ -120,15 +120,6 @@
       "commentaire_epingle": "Quel texte écrit par l'IA te paraît le plus robotique ?"
     },
     {
-      "id": "2026-12-22-1-connectchats-chats-groupes",
-      "titre": "Retrouve la décision noyée dans ton groupe de discussion",
-      "format": "decouverte",
-      "heure_tiktok": "2026-12-22T07:15:00.000Z",
-      "etat": "a_venir",
-      "legende": "Ton assistant retrouve la décision noyée dans ton groupe de discussion. Attention : le chiffrement concerne le texte stocké, pas le bout en bout. Tu partagerais quels groupes ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #connectchats #apprendresurtiktok",
-      "commentaire_epingle": "Quel groupe tu aimerais résumer en premier ?"
-    },
-    {
       "id": "2026-12-22-2-meta-ads-audit-service",
       "titre": "Une idée de service : auditer les pubs Meta d'un commerce",
       "format": "business",

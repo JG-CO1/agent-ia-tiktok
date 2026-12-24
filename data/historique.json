@@ -2758,6 +2758,27 @@
         "permalien": "https://www.instagram.com/reel/DhTJETnAA9t/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-24-1-gamedev-craft-audit-jeu",
+      "date": "2026-12-24T09:00:00+01:00",
+      "titre": "Faire auditer ton jeu par un agent : 20 skills",
+      "format": "decouverte",
+      "creneau": "matin",
+      "sujet": "gamedev-craft : 20 skills pour faire auditer son jeu par un agent",
+      "sources": [
+        "https://github.com/ndragun92/gamedev-craft"
+      ],
+      "youtube": {
+        "id": "nsBlKvPmLDA",
+        "url": "https://youtube.com/shorts/nsBlKvPmLDA",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18136065713482157",
+        "permalien": "https://www.instagram.com/reel/DhUpKr-BXez/",
+        "statut": "publie"
+      }
     }
   ]
 }
