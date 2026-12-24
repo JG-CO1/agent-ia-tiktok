@@ -1,0 +1,454 @@
+{
+ "titre": "Dans ma ville, il est interdit de n'être sur aucune photo… Règle n°28",
+ "duree_s": 76.27,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 191,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Floue",
+   "debut_s": 0,
+   "fin_s": 3.93,
+   "texte": "Ma mère est devenue floue. Ce matin. Au p'tit-déj.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Ma mère est devenue floue. Ce matin. Au p'tit-déj.",
+     "debut_s": 0.11,
+     "fin_s": 3.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.82,
+     "image": "« Ma mère est devenue floue » : cuisine parfaitement nette ; elle, toute floue, verse le café à côté du bol ; Sacha se retourne, tartine en l'air"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.82,
+     "duree_s": 2.05,
+     "image": "« Ce matin » : il se frotte les yeux, regarde encore ; tout est net, sauf elle ; elle fait coucou"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°28",
+   "debut_s": 3.93,
+   "fin_s": 12.51,
+   "texte": "C'est la règle n°28, dans ma ville. Si t'es sur aucune photo, tu t'effaces. D'abord, t'es flou. Et un jour… on t'voit plus.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "C'est la règle n°28, dans ma ville. Si t'es sur aucune photo, tu t'effaces. D'abord, t'es flou. Et un jour… on t'voit plus.",
+     "debut_s": 3.93,
+     "fin_s": 12.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.87,
+     "duree_s": 2.46,
+     "image": "« C'est la règle n°28 » : le panneau, les visages en pointillés"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 6.33,
+     "duree_s": 2.46,
+     "image": "un homme tient un cadre vide autour de son visage ; il devient flou sous nos yeux"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 8.79,
+     "duree_s": 3.66,
+     "image": "trois habitants sur un banc : une nette, un flou… et un chapeau"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le voisin",
+   "debut_s": 12.51,
+   "fin_s": 17.76,
+   "texte": "L'voisin du troisième, il déteste les photos. Ben maintenant, on voit plus qu'ses chaussons.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "L'voisin du troisième, il déteste les photos. Ben maintenant, on voit plus qu'ses chaussons.",
+     "debut_s": 12.51,
+     "fin_s": 17.61
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 12.45,
+     "duree_s": 2.77,
+     "image": "le palier ; trois écriteaux « pas de photos » ; l'ascenseur s'ouvre… sur personne"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 15.22,
+     "duree_s": 2.48,
+     "image": "on ne voit plus qu'ses chaussons : deux chaussons à carreaux sortent tout seuls ; Sacha dit bonjour… à côté"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Quatre mille",
+   "debut_s": 17.76,
+   "fin_s": 26.57,
+   "texte": "Alors j'ai pris mon tél. Quatre mille photos. Mon anniv, la plage, Noël. Y'avait tout l'monde. Même le chien. Sauf elle.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Alors j'ai pris mon tél. Quatre mille photos. Mon anniv, la plage, Noël. Y'avait tout l'monde. Même le chien. Sauf elle.",
+     "debut_s": 17.76,
+     "fin_s": 26.32
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 17.7,
+     "duree_s": 1.69,
+     "image": "il attrape son tél. ; derrière, elle fait la vaisselle, floue"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.4,
+     "duree_s": 1.23,
+     "image": "quatre mille photos défilent sous le pouce"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 20.63,
+     "duree_s": 4.69,
+     "image": "une photo par mot : anniv, plage, Noël, tout l'monde, le chien, le chien, le chien"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 25.32,
+     "duree_s": 1.19,
+     "image": "« Sauf elle. » : le doigt s'arrête, l'écran éclaire son visage"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Pourquoi",
+   "debut_s": 26.57,
+   "fin_s": 32.42,
+   "texte": "Maman… pourquoi t'es sur aucune ? Ben… c'est moi qui les prends, mon cœur.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Maman… pourquoi t'es sur aucune ?",
+     "debut_s": 26.57,
+     "fin_s": 28.82
+    },
+    {
+     "qui": "maman",
+     "texte": "Ben… c'est moi qui les prends, mon cœur.",
+     "debut_s": 29.25,
+     "fin_s": 31.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 26.51,
+     "duree_s": 2.67,
+     "image": "« Maman… pourquoi t'es sur aucune ? » : il lui montre le tél."
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 29.19,
+     "duree_s": 1.5,
+     "image": "« Ben… c'est moi qui… » : elle, seule, floue, dos à nous, à l'évier"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 30.69,
+     "duree_s": 1.67,
+     "image": "« …les prends, mon cœur. » : ça lui tombe dessus"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "L'ombre",
+   "debut_s": 32.42,
+   "fin_s": 39.78,
+   "texte": "Et là, j'ai r'gardé mieux. Sur la plage, par terre… y'avait son ombre. Dans la vitre, son reflet.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Et là, j'ai r'gardé mieux. Sur la plage, par terre… y'avait son ombre. Dans la vitre, son reflet.",
+     "debut_s": 32.42,
+     "fin_s": 39.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 32.36,
+     "duree_s": 1.85,
+     "image": "« Et là, j'ai r'gardé mieux » : on passe par-dessus son épaule et on entre dans la photo"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 34.2,
+     "duree_s": 1.96,
+     "image": "« Sur la plage » : grandeur nature ; le petit rit, figé ; le grand entre dans la photo"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 36.17,
+     "duree_s": 1.27,
+     "image": "« Par terre… y'avait une ombre » : bras en triangle ; son contour s'allume d'or"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 37.43,
+     "duree_s": 2.29,
+     "image": "« Dans la vitre, son reflet »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Derrière",
+   "debut_s": 39.78,
+   "fin_s": 43.59,
+   "texte": "Elle était là. À chaque fois. Juste derrière.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Elle était là. À chaque fois. Juste derrière.",
+     "debut_s": 39.78,
+     "fin_s": 43.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 39.72,
+     "duree_s": 2.23,
+     "image": "« Elle était là. À chaque fois. » : les photos s'ouvrent autour de lui et s'allument une à une"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 41.95,
+     "duree_s": 1.58,
+     "image": "« Juste derrière. » : à contre-jour, floue, l'appareil devant le visage"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Elle s'effaçait",
+   "debut_s": 43.59,
+   "fin_s": 46.98,
+   "texte": "Et elle s'effaçait, frère. J'voyais à travers ses mains.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Et elle s'effaçait, frère. J'voyais à travers ses mains.",
+     "debut_s": 43.59,
+     "fin_s": 46.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 43.53,
+     "duree_s": 2.12,
+     "image": "« Et elle s'effaçait, frère » : tasse en main, elle se défait ; il tend la main"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 45.65,
+     "duree_s": 1.27,
+     "image": "gros plan : à travers ses mains, on voit la tasse, puis la fenêtre"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Bouge pas",
+   "debut_s": 46.98,
+   "fin_s": 53.61,
+   "texte": "Bouge pas ! Souris ! Oh non, pas moi, j'suis pas coiffée ! On s'en fout, maman !",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Bouge pas ! Souris !",
+     "debut_s": 46.98,
+     "fin_s": 48.84
+    },
+    {
+     "qui": "maman",
+     "texte": "Oh non, pas moi, j'suis pas coiffée !",
+     "debut_s": 48.83,
+     "fin_s": 51.92
+    },
+    {
+     "qui": "sacha",
+     "texte": "On s'en fout, maman !",
+     "debut_s": 51.84,
+     "fin_s": 53.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 46.92,
+     "duree_s": 1.86,
+     "image": "il bondit sur la chaise, téléphone levé ; le bol vole"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 48.77,
+     "duree_s": 3.01,
+     "image": "« Oh non, pas moi, j'suis pas coiffée ! » : la main devant le visage, elle rit, elle recule"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 51.78,
+     "duree_s": 1.77,
+     "image": "« On s'en fout, maman ! » : en contre-plongée, il appuie"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Flash",
+   "debut_s": 53.61,
+   "fin_s": 60.86,
+   "texte": "Flash. Et dans toute la ville, ça a fait pareil. À toutes les fenêtres. Y'en avait des milliers.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Flash.",
+     "debut_s": 53.61,
+     "fin_s": 54.7
+    },
+    {
+     "qui": "sacha",
+     "texte": "Et dans toute la ville, ça a fait pareil. À toutes les fenêtres. Y'en avait des milliers.",
+     "debut_s": 55.24,
+     "fin_s": 60.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 53.55,
+     "duree_s": 1.63,
+     "image": "FLASH : blanc, puis tout s'arrête ; les gouttes restent en l'air, l'onde passe à travers elle et franchit la vitre"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 55.18,
+     "duree_s": 1.19,
+     "image": "l'onde saute de façade en façade"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 56.38,
+     "duree_s": 2.27,
+     "image": "« pareil. À toutes les f'nêtres » : un éclair, puis un visage net ; en bas, le voisin, enfin entier"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 58.65,
+     "duree_s": 2.15,
+     "image": "« Y'en avait des milliers » : la ville entière s'allume"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La plus belle",
+   "debut_s": 60.86,
+   "fin_s": 67.84,
+   "texte": "Sur la photo, elle a les yeux fermés, et une tartine dans la main. Elle est nette. C'est la plus belle de tout mon tél.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Sur la photo, elle a les yeux fermés, et une tartine dans la main. Elle est nette. C'est la plus belle de tout mon tél.",
+     "debut_s": 60.86,
+     "fin_s": 67.49
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 60.8,
+     "duree_s": 3.38,
+     "image": "LA photo : les yeux fermés, la tartine à la main… nette"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 64.18,
+     "duree_s": 1.81,
+     "image": "« Elle est nette. C'est la plus belle… » : la vraie, dans l'or du matin, relève les yeux"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 65.99,
+     "duree_s": 1.79,
+     "image": "« Supprime ! » (mimé) : il la colle au milieu du frigo"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Et toi",
+   "debut_s": 67.84,
+   "fin_s": 75.26,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°29. Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°29. Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+     "debut_s": 67.84,
+     "fin_s": 75.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 67.78,
+     "duree_s": 1.92,
+     "image": "« Abonne-toi » : tous les deux serrés devant l'objectif ; le chien saute dans le cadre ; clic"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 69.7,
+     "duree_s": 2.19,
+     "image": "« Demain, la règle n°29 » : le panneau tourne sa page ; ils passent, bien nets"
+    },
+    {
+     "id": "s12p3",
+     "debut_s": 71.9,
+     "duree_s": 4.37,
+     "image": "« Et toi, chez toi, c'est qui qu'est jamais sur les photos ? » : il lève le tél. vers nous ; le frigo est couvert d'elle"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°29."
+}

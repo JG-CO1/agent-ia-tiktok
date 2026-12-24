@@ -114,6 +114,16 @@
     "De 67,6 à 69,4 s, dans le petit immeuble en coupe, Mireille est assise contre son voisin.",
     "Le plus long moment sans bruitage dure 2,7 s, à 58,5 s : seulement la musique et les voix."
    ]
+  },
+  "regle-floue": {
+   "corrections": [],
+   "limites": [
+    "De 60,8 à 66 s, la photo de maman et le plan suivant la coupent en bas : c'est voulu, on regarde son visage enfin net.",
+    "De 30,7 à 33,1 s, deux plans serrés sur Sacha et sa mère : les visages restent entiers, sauf la mère floue, coupée à gauche pendant 0,7 s.",
+    "La photo ratée reste 3,3 s à l'écran, avec un zoom lent : c'est le gag, on a le temps de le lire.",
+    "À 53,7 s, l'image devient blanche pendant deux images : c'est le flash de l'appareil, une seule fois.",
+    "Dans la cuisine, le plafond au-dessus de la lampe est très clair de 46 à 55 s."
+   ]
   }
  }
 }

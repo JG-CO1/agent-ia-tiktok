@@ -69,9 +69,9 @@ void main() {
   vec3 v = normalize(cameraPosition - vW); float f = 1.0 - abs(dot(normalize(vN), v)); float bord = pow(f, 2.2);
   // or clair, ambre dans les creux : on reconnaît ses boucles, sa veste, son sourire
   vec3 o = mix(vec3(0.62, 0.22, 0.020), vec3(1.16, 0.74, 0.20), smoothstep(0.10, 0.85, l));
-  o *= 0.80 + 0.22 * vN.y + 0.10 * sin(vW.y * 9.0 - uT * 4.0 + vW.x * 3.0);
+  o *= 0.60 + 0.52 * max(0.0, dot(normalize(vN), normalize(vec3(0.35, 0.62, 0.70)))) + 0.07 * sin(vW.y * 9.0 - uT * 4.0 + vW.x * 3.0);
   o += vec3(0.95, 0.66, 0.26) * bord * 0.75;
-  float a = uK * (uVisage > 0.5 ? 0.94 : mix(0.76, 0.98, bord));
+  float a = uK * (uVisage > 0.5 ? 0.96 : mix(0.84, 0.98, bord));
   gl_FragColor = vec4(o, a);
 }`;
 const BOITE = new THREE.BoxGeometry(1, 1, 1), CYL = new THREE.CylinderGeometry(0.5, 0.5, 1, 22), SPH = new THREE.IcosahedronGeometry(0.5, 3), PLAN = new THREE.PlaneGeometry(1, 1);
@@ -87,7 +87,7 @@ const faire = () => {
 const Lumiere: React.FC<{ q: Fantome; T: number }> = ({ q, T }) => {
   const o = useMemo(faire, []);
   useLayoutEffect(() => {
-    const L = liste(); personnage(L, q.a, T); o.uK.value = q.k; o.uT.value = T;
+    const L = liste(); personnage(L, q.a, T); o.uK.value = q.k; o.uT.value = T; for (const x of o.lots) x.z.userData.horsProfondeur = q.k < 0.5; // présent dans la passe d'occlusion : ses creux à lui, pas ceux du radiateur derrière
     [L.b, L.c, L.s].forEach((l, i) => { const { m, z } = o.lots[i], n = Math.min(CAP, l.length); for (let k = 0; k < n; k++) { m.setMatrixAt(k, l[k].m); m.setColorAt(k, TMP.set(l[k].c)); } m.count = z.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
     const f = L.p[0]; o.visage.visible = !!f; if (f) { o.uMap.value = f.tex; o.visage.matrix.copy(f.m); o.visage.matrixWorldNeedsUpdate = true; }
   }, [o, q, T]);

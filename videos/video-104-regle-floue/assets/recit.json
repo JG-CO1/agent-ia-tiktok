@@ -1,0 +1,246 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "floue",
+  "episode": "regle-floue",
+  "id": "regle-floue",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE N'ÊTRE SUR AUCUNE PHOTO… RÈGLE N°28",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de n'être sur aucune photo… Règle n°28",
+    "bio": [
+      "Ce matin, ma mère est devenue floue. En plein petit-déj.",
+      "J'ai cherché une photo d'elle dans mon tél. Quatre mille photos. Elle est sur aucune."
+    ],
+    "question": "Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+    "rappel": "Règle n°29 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle28",
+      "#InThisTown",
+      "#Maman",
+      "#Photo",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ma mère est devenue floue. Ce matin. Au p'tit-déj.",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai quatre mille photos. Ma mère est sur aucune."
+    },
+    {
+      "texte": "Le voisin du troisième, on voit plus qu'ses chaussons."
+    },
+    {
+      "texte": "J'ai pris ma mère en photo. Toute la ville a flashé."
+    },
+    {
+      "texte": "J'vois à travers les mains d'ma mère."
+    }
+  ],
+  "twist": "Règle n°28 : si t'es sur aucune photo, tu t'effaces. D'abord t'es flou, et un jour, on te voit plus. Le voisin du troisième déteste les photos : on ne voit plus que ses chaussons. Ce matin, c'est la mère de Sacha (13 ans, narrateur) qui est floue. Il cherche dans son téléphone : quatre mille photos, son anniversaire, la plage, Noël, même le chien… et elle, nulle part. « C'est moi qui les prends, mon cœur. » Et là il regarde mieux : sur la plage, par terre, il y a son ombre ; dans la vitre, son reflet ; elle était là à chaque fois, juste derrière. Il voit déjà à travers ses mains. Il lève le téléphone : « Souris ! — Oh non, pas moi, j'suis pas coiffée ! — On s'en fout, maman ! » Flash. L'éclair part de la cuisine et traverse la ville : à toutes les fenêtres, des gens redeviennent nets. La photo est ratée : elle a les yeux fermés et une tartine à la main. C'est la plus belle du téléphone. Mère bien vivante.",
+  "cloture": "Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "photo",
+    "photos",
+    "mère",
+    "maman",
+    "ombre",
+    "reflet",
+    "Flash",
+    "plage",
+    "nette"
+  ],
+  "mots_rouges": [
+    "floue",
+    "flou",
+    "aucune",
+    "Sauf",
+    "s'effaçait",
+    "Bouge",
+    "plus"
+  ],
+  "voix_persos": {
+    "sacha": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "maman": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.04,
+      "stabilite": 0.38,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.04,
+  "prononciation": {
+    "n°28": "numéro-vingt-huit",
+    "n°29": "numéro-vingt-neuf"
+  },
+  "scenes": [
+    {
+      "titre": "Floue",
+      "texte": "Ma mère est devenue floue. Ce matin. Au p'tit-déj.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Ma mère est devenue floue. Ce matin. Au p'tit-déj.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°28",
+      "texte": "C'est la règle n°28, dans ma ville. Si t'es sur aucune photo, tu t'effaces. D'abord, t'es flou. Et un jour… on t'voit plus.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "C'est la règle n°28, dans ma ville. Si t'es sur aucune photo, tu t'effaces. D'abord, t'es flou. Et un jour… on t'voit plus.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le voisin",
+      "texte": "L'voisin du troisième, il déteste les photos. Ben maintenant, on voit plus qu'ses chaussons.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "L'voisin du troisième, il déteste les photos. Ben maintenant, on voit plus qu'ses chaussons.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Quatre mille",
+      "texte": "Alors j'ai pris mon tél. Quatre mille photos. Mon anniv, la plage, Noël. Y'avait tout l'monde. Même le chien. Sauf elle.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Alors j'ai pris mon tél. Quatre mille photos. Mon anniv, la plage, Noël. Y'avait tout l'monde. Même le chien. Sauf elle.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Pourquoi",
+      "texte": "Maman… pourquoi t'es sur aucune ? Ben… c'est moi qui les prends, mon cœur.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Maman… pourquoi t'es sur aucune ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "maman",
+          "texte": "Ben… c'est moi qui les prends, mon cœur.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "L'ombre",
+      "texte": "Et là, j'ai r'gardé mieux. Sur la plage, par terre… y'avait son ombre. Dans la vitre, son reflet.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Et là, j'ai r'gardé mieux. Sur la plage, par terre… y'avait son ombre. Dans la vitre, son reflet.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Derrière",
+      "texte": "Elle était là. À chaque fois. Juste derrière.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Elle était là. À chaque fois. Juste derrière.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Elle s'effaçait",
+      "texte": "Et elle s'effaçait, frère. J'voyais à travers ses mains.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Et elle s'effaçait, frère. J'voyais à travers ses mains.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Bouge pas",
+      "texte": "Bouge pas ! Souris ! Oh non, pas moi, j'suis pas coiffée ! On s'en fout, maman !",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Bouge pas ! Souris !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "maman",
+          "texte": "Oh non, pas moi, j'suis pas coiffée !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "sacha",
+          "texte": "On s'en fout, maman !",
+          "pause_avant": 0.25
+        }
+      ]
+    },
+    {
+      "titre": "Flash",
+      "texte": "Flash. Et dans toute la ville, ça a fait pareil. À toutes les fenêtres. Y'en avait des milliers.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Flash.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "sacha",
+          "texte": "Et dans toute la ville, ça a fait pareil. À toutes les fenêtres. Y'en avait des milliers.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La plus belle",
+      "texte": "Sur la photo, elle a les yeux fermés, et une tartine dans la main. Elle est nette. C'est la plus belle de tout mon tél.",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Sur la photo, elle a les yeux fermés, et une tartine dans la main. Elle est nette. C'est la plus belle de tout mon tél.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°29. Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+      "repliques": [
+        {
+          "qui": "sacha",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°29. Et toi, chez toi, c'est qui qu'est jamais sur les photos ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

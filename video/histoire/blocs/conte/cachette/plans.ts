@@ -60,7 +60,7 @@ export const PLANS_CACHETTE: PlanGen[] = [
   P("personne", "il tourne la tête, le front marqué par la brique : « Ben… personne m'a dit. » Un corbeau tombe", 7, 7, (c) => v(m3([0.9, 1.85, 6.4], [0.85, 1.85, 5.9], L(c)), [0.92, 1.5, Z_MUR + 1.3], 50, 0.5, 0.55, { flou: 0.15 })),
   // 9. J'ARRIVE
   P("tomber", "elle vacille au milieu de la rue", 8, 0, (c) => v(m3([0.5, 2.0, 8.7], [-0.3, 1.8, 8.2], L(c)), [0.02, 1.5, 0.4], 50, 0.5, 0.55, { flou: 0.05 })),
-  P("allez", "« C'est bon, Gégé. Allez-y. » Son sourire revient", 8, 5, (c) => v(m3([0.35, 1.85, 6.4], [0.6, 1.85, 6.0], L(c)), [0.72, 1.5, Z_MUR + 1.3], 50, 0.5, 0.55, { flou: 0.15 })),
+  P("allez", "« C'est bon, Gégé. Allez-y. » Son sourire revient", 8, 5, (c) => v(m3([0.45, 1.85, 6.5], [0.7, 1.85, 6.1], L(c)), [0.86, 1.5, Z_MUR + 1.3], 50, 0.5, 0.55, { flou: 0.15 })),
   P("pret", "il se retourne, il prend son souffle", 8, 12, (c) => v(m3([0.5, 1.6, 6.6], [0.62, 1.55, 5.9], L(c)), [0.84, 1.6, Z_MUR + 1.4], 50, 0.5, 0.55, { flou: 0.1 })),
   P("jarrive", "« J'ARRIVE ! » : le cri descend la rue, tout tremble", 8, 15, (c) => { const e = E(N(c)); return v(plus(m3([-0.2, 2.6, 9.3], [0.1, 2.0, 8.5], L(c)), coup(c.T, e.arrive + 0.15, 0.14)), [0.02, 1.6, 0.2], 50, 0.5, 0.54, { flou: 0 }); }, B),
   // 10. TOUTE LA VILLE SORT

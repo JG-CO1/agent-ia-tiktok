@@ -42,7 +42,7 @@ export const EM = 0.8, E6 = 0.62, EA = 0.94, EG = 1.0, EC = 1.08, EL = 0.98, EPT
 /** Pente de la rue : on descend vers +z. */
 export const PENTE = 0.17, solP = (_x: number, z: number): number => -PENTE * z;
 /** Cordonnerie : l'enclume, sa hauteur, le cordonnier derrière, Manon à côté. */
-export const ENCL: V3 = [0, 0, 0.22], H_ENCL = 1.16, P_CORD: V3 = [-0.12, 0, -0.62], P_MAN_C: V3 = [1.42, 0, 0.5], MUR_C = -2.4;
+export const ENCL: V3 = [0, 0, 0.34], H_ENCL = 1.02, P_CORD: V3 = [-0.12, 0, -0.62], P_MAN_C: V3 = [1.24, 0, 0.5], MUR_C = -2.4;
 /** Quartier : le cinéma et l'amoureux. */
 export const X_CINE = 3.6, X_AM = 12.2;
 /** L'école : le platane, les deux empreintes creusées (vues de la cour, à gauche du tronc on voit dépasser quelqu'un), la grille, le banc rouge. */
@@ -54,7 +54,7 @@ const calcul = (d: Donnees) => {
   return {
     c, fc, fin: d.fin,
     /** les chaussures tournent ; le corps ne suit qu'au second « gauche » ; elle hausse les épaules */ vire: t(d, 1, 3) - 0.1, suitV: t(d, 1, 8) - 0.05, choix: t(d, 1, 10),
-    /** elle part ; le coucou à la porte ; la sonnette ; l'orteil */ part: t(d, 2, 8) - 0.1, coucou: t(d, 2, 10), sonne: t(d, 2, 17), orteil: t(d, 2, 21) - 0.05,
+    /** elle part ; le coucou à la porte ; la sonnette ; l'orteil */ part: t(d, 2, 7) + 0.1, coucou: t(d, 2, 10) - 0.1, sonne: t(d, 2, 17), orteil: t(d, 2, 21) - 0.05,
     /** un seul coup de marteau ; il renifle ; il sourit ; le film de lumière */ coup: t(d, 3, 3), renifle: t(d, 3, 6) - 0.1, sourit: t(d, 3, 10), film: t(d, 3, 11), or: t(d, 3, 17),
     /** elle jubile ; les baskets démarrent sans elle */ hop: [t(d, 4, 3) - 0.05, t(d, 4, 5) - 0.05] as [number, number], demarre: t(d, 4, 7) + 0.12,
     cine: t(d, 5, 1), amour: t(d, 5, 6) + 0.42, accel: t(d, 5, 8) - 0.05,
@@ -84,22 +84,22 @@ export const J_P3 = garde("p3", (d) => passe([[-0.2, -10], [0.3, 16]], 5.0, E(d)
 export const J_COIN = garde("coin", (d) => passe([[9, -0.6], [0, -0.6], [0.05, 14]], 9, E(d).vire, 3.5));
 export const J_COIN2 = garde("coin2", (d) => passe([[0, -6], [0, 12]], 4.4, E(d).c("s2p2"), 3.6));
 /** Anaïs quitte la chambre. */
-export const J_PART = garde("part", (d) => trajet([[0.15, 0.35], [1.0, -0.9], [2.05, -2.35]], E(d).part, 2.3, { ry0: -1.35, ryFin: -0.35, arrivee: E(d).coucou + 0.55 }));
+export const J_PART = garde("part", (d) => trajet([[0.15, 0.35], [1.0, -0.9], [1.95, -2.1]], E(d).part, 2.5, { ry0: -1.05, ryFin: -0.3, arrivee: E(d).coucou + 0.3 }));
 /** Devant la cordonnerie : les baskets démarrent sans elle. */
 export const J_DEM = garde("dem", (d) => trajet([[-0.75, 1.6], [0.2, 1.75], [9, 2.0]], E(d).demarre, 4.0, { ry0: 0 }));
 /** Cinéma, puis l'amoureux : on ralentit devant lui… et on accélère. */
-export const J_Q1 = garde("q1", (d) => trajet([[-3.2, 0], [X_AM - 0.7, 0]], E(d).c("s6p1") - 0.75, 3.4, { arrivee: E(d).amour + 0.12 }));
-export const J_Q2 = garde("q2", (d) => trajet([[X_AM - 0.7, 0], [X_AM + 22, 0]], E(d).accel - 0.15, 5.2));
+export const J_Q1 = garde("q1", (d) => trajet([[-3.2, 0], [6.5, 0.1], [X_AM - 0.9, 0.95]], E(d).c("s6p1") - 0.75, 3.4, { arrivee: E(d).amour + 0.12 }));
+export const J_Q2 = garde("q2", (d) => trajet([[X_AM - 0.9, 0.95], [X_AM + 1.5, 1.05], [X_AM + 22, 0.9]], E(d).accel - 0.15, 5.2));
 /** Elle arrive au platane par le trottoir, sur la pointe. */
-export const J_ARBRE = garde("arbre", (d) => trajet([[7.6, 2.6], [1.6, 2.55], [0.3, 1.95]], E(d).c("s7p1") - 0.7, 2.4, { ryFin: PI + 0.0, arrivee: E(d).arret }));
+export const J_ARBRE = garde("arbre", (d) => trajet([[-5.4, 2.7], [-1.3, 2.6], [EMP[0], EMP[2] + 0.95]], E(d).c("s7p1") - 0.7, 2.4, { ryFin: PI + 0.0, arrivee: E(d).arret }));
 /** Anaïs s'en va au collège (souvenir), puis revient sur la pointe se cacher derrière l'arbre. */
-export const J_COLL = garde("coll", (d) => trajet([[0.62, -9.1], [0.95, -6.9], [0.1, -4.4], [-0.5, 1.6], [-5.5, 3.2]], E(d).sEnVa, 2.5, { ry0: PI - 1.2 }));
+export const J_COLL = garde("coll", (d) => trajet([[0.36, -9.2], [1.55, -9.0], [1.62, -7.1], [0.2, -4.4], [-0.5, 1.6], [-5.5, 3.2]], E(d).sEnVa, 2.7, { ry0: -2.4 }));
 export const J_CACHE = garde("cache", (d) => trajet([[-3.1, 3.0], [-1.5, 2.5], [EMP[0], EMP[2]]], E(d).revient - 0.1, 3, { ry0: -PI / 2, ryFin: PI, arrivee: E(d).cachee }));
 /** L'effet : la petite fille vient s'asseoir ; Anaïs file, très en retard. */
 export const J_FILLE = garde("fille", (d) => trajet([[3.4, -11.0], [1.6, -10.2], [BANC[0] + 0.98, BANC[2] - 0.62]], E(d).fille - 0.9, 3, { ryFin: PI, arrivee: E(d).assise - 0.25 }));
 export const J_FILE = garde("file", (d) => trajet([[EMP[0], EMP[2]], [-1.2, 2.2], [-9, 3.4]], E(d).file, 5.0, { ry0: PI }));
 /** Manon passe la grille et va s'asseoir près du petit. */
-export const J_ENTRE = garde("entre", (d) => trajet([[EMP[0], EMP[2] - 0.0], [-0.35, -0.9], [0.0, -4.0], [0.75, -7.0], [0.62, -9.3]], E(d).c("s12p3") - 0.35, 2.7, { ry0: PI, ryFin: PI }));
+export const J_ENTRE = garde("entre", (d) => trajet([[EMP[0], EMP[2] - 0.0], [-0.35, -0.9], [0.0, -4.0], [1.5, -6.8], [1.5, -8.7], [0.75, -9.5]], E(d).c("s12p3") - 0.35, 2.7, { ry0: PI, ryFin: PI }));
 
 /** Pas réels d'un trajet humain (un son par appui). */
 export function pas(j: Trajet, ech = 1): number[] { const n = 0.62 * ech * borne(0.72 + 0.13 * j.v, 0.7, 1.55), r: number[] = []; let s = n * 0.7; for (let T = j.t0; T <= j.t1; T += 1 / 60) if (parcouru(j, T) >= s) { r.push(T); s += n; } return r; }
