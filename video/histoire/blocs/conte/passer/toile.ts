@@ -27,9 +27,9 @@ export const texVitesse = (g: number): THREE.CanvasTexture =>
     c.clearRect(0, 0, 540, 960); for (let i = 0; i < 46; i++) { const y = al(g * 61 + i) * 960, h = 5 + 34 * al(g * 7 + i * 3) ** 2, x = -120 + 300 * al(i * 5 + g), w = 280 + 520 * al(i * 11 + g), k = al(i * 13 + g), C = k < 0.35 ? "190,204,224" : k < 0.6 ? "90,110,150" : k < 0.8 ? "255,210,58" : "40,200,120", G = c.createLinearGradient(x, 0, x + w, 0); G.addColorStop(0, `rgba(${C},0)`); G.addColorStop(0.25, `rgba(${C},0.85)`); G.addColorStop(0.8, `rgba(${C},0.7)`); G.addColorStop(1, `rgba(${C},0)`); c.fillStyle = G; c.fillRect(x, y, w, h); }
   });
 // ------------------------------------------------------------------ La chemise à perroquets
-export const texPerroquets = (fond: string): THREE.CanvasTexture =>
-  texture(`pa-per|${fond}`, 512, 512, (c) => {
-    c.fillStyle = fond; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 9; i++) { const x = 60 + (i % 3) * 190 + (Math.floor(i / 3) % 2) * 60, y = 50 + Math.floor(i / 3) * 180; c.fillStyle = "#1E9A5A"; for (let k = 0; k < 5; k++) { c.save(); c.translate(x + 62, y + 66); c.rotate(-1.2 + k * 0.5); rond(c, 0, -34, 11, 36); c.restore(); } }
+export const texPerroquets = (): THREE.CanvasTexture =>
+  texture("pa-per", 512, 512, (c) => {
+    c.clearRect(0, 0, 512, 512); for (let i = 0; i < 9; i++) { const x = 60 + (i % 3) * 190 + (Math.floor(i / 3) % 2) * 60, y = 50 + Math.floor(i / 3) * 180; c.fillStyle = "#1E9A5A"; for (let k = 0; k < 5; k++) { c.save(); c.translate(x + 62, y + 66); c.rotate(-1.2 + k * 0.5); rond(c, 0, -34, 11, 36); c.restore(); } }
     for (let i = 0; i < 6; i++) { const x = 90 + (i % 3) * 168, y = 120 + Math.floor(i / 3) * 235 + (i % 2) * 40; c.save(); c.translate(x, y); c.rotate(i % 2 ? 0.3 : -0.25); c.scale(i % 2 ? -1.25 : 1.25, 1.25); c.fillStyle = "#1E5AD8"; rond(c, 14, 78, 13, 52, 0.25); c.fillStyle = ["#E8202E", "#12A84E", "#FFD23A"][i % 3]; rond(c, 0, 0, 34, 56); rond(c, -6, -58, 31, 29); c.fillStyle = "#1E5AD8"; rond(c, 16, 10, 17, 42, 0.12); c.fillStyle = "#FFFFFF"; rond(c, -14, -62, 13); c.fillStyle = "#101018"; rond(c, -16, -62, 6); c.fillStyle = "#2A2A34"; c.beginPath(); c.moveTo(-32, -72); c.quadraticCurveTo(-62, -58, -40, -36); c.lineTo(-28, -50); c.closePath(); c.fill(); c.restore(); }
   });
 // ------------------------------------------------------------------ Photos de vacances

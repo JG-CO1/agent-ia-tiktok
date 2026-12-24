@@ -1,0 +1,241 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "maree",
+  "episode": "regle-mer",
+  "id": "regle-mer",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE RAMASSER UN COQUILLAGE… RÈGLE N°25",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de ramasser un coquillage… Règle n°25",
+    "bio": [
+      "J'ai ramassé un coquillage. Un tout petit. Et la mer est venue sonner à ma porte.",
+      "Je lui ai rendu… et elle est pas partie. Elle avait un truc pour moi."
+    ],
+    "question": "Et toi, tu lui demanderais de te ramener qui, à la mer ?",
+    "rappel": "Règle n°26 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle25",
+      "#InThisTown",
+      "#Mer",
+      "#Mamie",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "La mer a sonné chez moi. Elle voulait son coquillage.",
+      "gardee": true
+    },
+    {
+      "texte": "Y'a la mer dans mon entrée. Elle goutte sur l'paillasson."
+    },
+    {
+      "texte": "J'ai volé un truc à la mer. Elle a pris l'bus."
+    },
+    {
+      "texte": "La mer fait la queue à la boulangerie. Normal."
+    },
+    {
+      "texte": "J'ai écrit à la mer. Quatre ans après, elle a répondu."
+    }
+  ],
+  "twist": "Règle n°25 : on ne prend rien à la mer, sinon elle vient le chercher chez toi. Le voisin a gardé du sable dans ses baskets : elle retourne tout l'appart. La boulangère a pris un galet pour caler la porte : la mer fait la queue, comme tout le monde. Lila (11 ans, narratrice) a gardé un tout petit coquillage, parce que sa mamie habite de l'autre côté de la mer et qu'elle ne l'a jamais vue en vrai. La mer sonne. Lila rend le coquillage, s'excuse… et la mer ne part pas. Elle lui tend une bouteille : une lettre, son écriture, quand elle avait six ans. « Chère mer. T'es entre moi et ma mamie. Tu peux t'pousser, s'te plaît ? » Alors la vague se pousse, comme un rideau. Derrière, il y a mamie, dans son fauteuil, avec sa valise. Grand-mère ; pas de mère. Élément déjà aimé par le public : la mer.",
+  "cloture": "Et toi, tu lui demanderais d'te ramener qui, à la mer ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "mer",
+    "coquillage",
+    "mamie",
+    "bouteille",
+    "poussée",
+    "valise",
+    "lettre",
+    "pousser",
+    "fort"
+  ],
+  "mots_rouges": [
+    "interdit",
+    "rien",
+    "sonné",
+    "chercher",
+    "PLUS",
+    "part"
+  ],
+  "voix_persos": {
+    "lila": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.52
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "voisin": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.04,
+  "prononciation": {
+    "n°25": "numéro-vingt-cinq",
+    "n°26": "numéro-vingt-six"
+  },
+  "scenes": [
+    {
+      "titre": "La mer a sonné",
+      "texte": "La mer a sonné chez moi. Elle voulait son coquillage.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "La mer a sonné chez moi. Elle voulait son coquillage.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°25",
+      "texte": "C'est la règle n°25, dans ma ville. Tu prends rien à la mer. Même pas un caillou. Sinon, elle vient l'chercher. Chez toi.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "C'est la règle n°25, dans ma ville. Tu prends rien à la mer. Même pas un caillou. Sinon, elle vient l'chercher. Chez toi.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le sable",
+      "texte": "Mon voisin, il avait gardé du sable dans ses baskets. Doucement ! Y'a du parquet !",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Mon voisin, il avait gardé du sable dans ses baskets.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "voisin",
+          "texte": "Doucement ! Y'a du parquet !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La boulangerie",
+      "texte": "Et la boulangère, elle avait pris un galet. Ben la mer, elle fait la queue. Comme tout l'monde.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et la boulangère, elle avait pris un galet. Ben la mer, elle fait la queue. Comme tout l'monde.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Un tout petit",
+      "texte": "Moi, j'avais pris un coquillage. Un tout p'tit. Parce que ma mamie, elle habite de l'autre côté d'la mer. J'l'ai jamais vue en vrai. Et dans l'coquillage… j'croyais qu'j'allais l'entendre.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Moi, j'avais pris un coquillage. Un tout p'tit. Parce que ma mamie, elle habite de l'autre côté d'la mer. J'l'ai jamais vue en vrai. Et dans l'coquillage… j'croyais qu'j'allais l'entendre.",
+          "pause_avant": 0.55
+        }
+      ]
+    },
+    {
+      "titre": "Elle part pas",
+      "texte": "Alors j'lui rends. Tiens. Pardon. Mais la mer… elle part pas. Elle reste là. Elle goutte.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Alors j'lui rends. Tiens. Pardon. Mais la mer… elle part pas. Elle reste là. Elle goutte.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La bouteille",
+      "texte": "Et elle m'tend une bouteille. Avec une lettre dedans. C'est mon écriture. De quand j'avais six ans.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et elle m'tend une bouteille. Avec une lettre dedans. C'est mon écriture. De quand j'avais six ans.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Chère mer",
+      "texte": "Chère mer. T'es entre moi et ma mamie. Tu peux t'pousser, s'te plaît ?",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Chère mer. T'es entre moi et ma mamie. Tu peux t'pousser, s'te plaît ?",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Elle s'est poussée",
+      "texte": "Et là, j'te jure… elle s'est poussée.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et là, j'te jure… elle s'est poussée.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Mamie",
+      "texte": "Et derrière, y'avait ma mamie. Dans son fauteuil. Avec sa valise. Eh ben alors ? On m'fait pas entrer ?",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Et derrière, y'avait ma mamie. Dans son fauteuil. Avec sa valise.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "mamie",
+          "texte": "Eh ben alors ? On m'fait pas entrer ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Plus petite",
+      "texte": "Elle est plus p'tite qu'au téléphone. Mais elle serre super fort.",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Elle est plus p'tite qu'au téléphone. Mais elle serre super fort.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°26. Et toi, tu lui demanderais d'te ramener qui, à la mer ?",
+      "repliques": [
+        {
+          "qui": "lila",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°26. Et toi, tu lui demanderais d'te ramener qui, à la mer ?",
+          "pause_avant": 0.6
+        }
+      ]
+    }
+  ]
+}

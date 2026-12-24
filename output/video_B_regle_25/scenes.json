@@ -1,0 +1,436 @@
+{
+ "titre": "Dans ma ville, il est interdit de ramasser un coquillage… Règle n°25",
+ "duree_s": 77.08,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 196,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La mer a sonné",
+   "debut_s": 0,
+   "fin_s": 3.62,
+   "texte": "La mer a sonné chez moi. Elle voulait son coquillage.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "La mer a sonné chez moi. Elle voulait son coquillage.",
+     "debut_s": 0.11,
+     "fin_s": 3.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "sonne",
+     "debut_s": 0,
+     "duree_s": 1.05,
+     "image": "La mer a sonné chez moi"
+    },
+    {
+     "id": "doigt",
+     "debut_s": 1.05,
+     "duree_s": 0.81,
+     "image": "Une goutte sur la cloche"
+    },
+    {
+     "id": "voulait",
+     "debut_s": 1.86,
+     "duree_s": 1.7,
+     "image": "Elle voulait son coquillage"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°25",
+   "debut_s": 3.62,
+   "fin_s": 11.62,
+   "texte": "C'est la règle n°25, dans ma ville. Tu prends rien à la mer. Même pas un caillou. Sinon, elle vient l'chercher. Chez toi.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "C'est la règle n°25, dans ma ville. Tu prends rien à la mer. Même pas un caillou. Sinon, elle vient l'chercher. Chez toi.",
+     "debut_s": 3.62,
+     "fin_s": 11.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 3.56,
+     "duree_s": 2.62,
+     "image": "La règle n°25"
+    },
+    {
+     "id": "caillou",
+     "debut_s": 6.18,
+     "duree_s": 2.81,
+     "image": "Même pas un caillou"
+    },
+    {
+     "id": "remonte",
+     "debut_s": 8.98,
+     "duree_s": 1.65,
+     "image": "Elle remonte la rue"
+    },
+    {
+     "id": "chez",
+     "debut_s": 10.64,
+     "duree_s": 0.92,
+     "image": "Chez toi"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le sable",
+   "debut_s": 11.62,
+   "fin_s": 17.24,
+   "texte": "Mon voisin, il avait gardé du sable dans ses baskets. Doucement ! Y'a du parquet !",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Mon voisin, il avait gardé du sable dans ses baskets.",
+     "debut_s": 11.62,
+     "fin_s": 15.02
+    },
+    {
+     "qui": "voisin",
+     "texte": "Doucement ! Y'a du parquet !",
+     "debut_s": 15.03,
+     "fin_s": 17.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "baskets",
+     "debut_s": 11.56,
+     "duree_s": 3.41,
+     "image": "Du sable dans ses baskets"
+    },
+    {
+     "id": "parquet",
+     "debut_s": 14.97,
+     "duree_s": 2.2,
+     "image": "Y'a du parquet !"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "La boulangerie",
+   "debut_s": 17.24,
+   "fin_s": 22.92,
+   "texte": "Et la boulangère, elle avait pris un galet. Ben la mer, elle fait la queue. Comme tout l'monde.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et la boulangère, elle avait pris un galet. Ben la mer, elle fait la queue. Comme tout l'monde.",
+     "debut_s": 17.24,
+     "fin_s": 22.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "boulangere",
+     "debut_s": 17.18,
+     "duree_s": 2.54,
+     "image": "La boulangère et le galet"
+    },
+    {
+     "id": "queue",
+     "debut_s": 19.71,
+     "duree_s": 1.73,
+     "image": "Elle fait la queue"
+    },
+    {
+     "id": "monde",
+     "debut_s": 21.44,
+     "duree_s": 1.41,
+     "image": "Le client et le poisson"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Un tout petit",
+   "debut_s": 22.92,
+   "fin_s": 34.11,
+   "texte": "Moi, j'avais pris un coquillage. Un tout p'tit. Parce que ma mamie, elle habite de l'autre côté d'la mer. J'l'ai jamais vue en vrai. Et dans l'coquillage… j'croyais qu'j'allais l'entendre.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Moi, j'avais pris un coquillage. Un tout p'tit. Parce que ma mamie, elle habite de l'autre côté d'la mer. J'l'ai jamais vue en vrai. Et dans l'coquillage… j'croyais qu'j'allais l'entendre.",
+     "debut_s": 22.92,
+     "fin_s": 33.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "pris",
+     "debut_s": 22.86,
+     "duree_s": 3.15,
+     "image": "J'avais pris un coquillage"
+    },
+    {
+     "id": "mamie",
+     "debut_s": 26.01,
+     "duree_s": 2.77,
+     "image": "Ma mamie, de l'autre côté de la mer"
+    },
+    {
+     "id": "jamais",
+     "debut_s": 28.78,
+     "duree_s": 1.69,
+     "image": "Jamais vue en vrai"
+    },
+    {
+     "id": "oreille",
+     "debut_s": 30.47,
+     "duree_s": 3.58,
+     "image": "J'croyais qu'j'allais l'entendre"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Elle part pas",
+   "debut_s": 34.11,
+   "fin_s": 41.69,
+   "texte": "Alors j'lui rends. Tiens. Pardon. Mais la mer… elle part pas. Elle reste là. Elle goutte.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Alors j'lui rends. Tiens. Pardon. Mais la mer… elle part pas. Elle reste là. Elle goutte.",
+     "debut_s": 34.11,
+     "fin_s": 41.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "rends",
+     "debut_s": 34.05,
+     "duree_s": 2.85,
+     "image": "Tiens. Pardon."
+    },
+    {
+     "id": "part",
+     "debut_s": 36.9,
+     "duree_s": 2.23,
+     "image": "Elle part pas"
+    },
+    {
+     "id": "goutte",
+     "debut_s": 39.13,
+     "duree_s": 2.5,
+     "image": "Elle goutte"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La bouteille",
+   "debut_s": 41.69,
+   "fin_s": 47.92,
+   "texte": "Et elle m'tend une bouteille. Avec une lettre dedans. C'est mon écriture. De quand j'avais six ans.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et elle m'tend une bouteille. Avec une lettre dedans. C'est mon écriture. De quand j'avais six ans.",
+     "debut_s": 41.69,
+     "fin_s": 47.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "bouteille",
+     "debut_s": 41.63,
+     "duree_s": 3,
+     "image": "Elle m'tend une bouteille"
+    },
+    {
+     "id": "ecriture",
+     "debut_s": 44.63,
+     "duree_s": 1.31,
+     "image": "C'est mon écriture"
+    },
+    {
+     "id": "sixans",
+     "debut_s": 45.94,
+     "duree_s": 1.92,
+     "image": "J'avais six ans"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Chère mer",
+   "debut_s": 47.92,
+   "fin_s": 52.71,
+   "texte": "Chère mer. T'es entre moi et ma mamie. Tu peux t'pousser, s'te plaît ?",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Chère mer. T'es entre moi et ma mamie. Tu peux t'pousser, s'te plaît ?",
+     "debut_s": 47.92,
+     "fin_s": 52.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "jetee",
+     "debut_s": 47.86,
+     "duree_s": 2.69,
+     "image": "Chère mer"
+    },
+    {
+     "id": "pousser",
+     "debut_s": 50.55,
+     "duree_s": 2.1,
+     "image": "Tu peux t'pousser ?"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Elle s'est poussée",
+   "debut_s": 52.71,
+   "fin_s": 56.42,
+   "texte": "Et là, j'te jure… elle s'est poussée.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et là, j'te jure… elle s'est poussée.",
+     "debut_s": 52.71,
+     "fin_s": 55.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "jure",
+     "debut_s": 52.65,
+     "duree_s": 1.77,
+     "image": "Et là, j'te jure…"
+    },
+    {
+     "id": "poussee",
+     "debut_s": 54.42,
+     "duree_s": 1.94,
+     "image": "Elle s'est poussée"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Mamie",
+   "debut_s": 56.42,
+   "fin_s": 63.8,
+   "texte": "Et derrière, y'avait ma mamie. Dans son fauteuil. Avec sa valise. Eh ben alors ? On m'fait pas entrer ?",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Et derrière, y'avait ma mamie. Dans son fauteuil. Avec sa valise.",
+     "debut_s": 56.42,
+     "fin_s": 60.97
+    },
+    {
+     "qui": "mamie",
+     "texte": "Eh ben alors ? On m'fait pas entrer ?",
+     "debut_s": 61.23,
+     "fin_s": 63.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "derriere",
+     "debut_s": 56.36,
+     "duree_s": 2.08,
+     "image": "Et derrière…"
+    },
+    {
+     "id": "fauteuil",
+     "debut_s": 58.43,
+     "duree_s": 2.73,
+     "image": "Ma mamie dans son fauteuil"
+    },
+    {
+     "id": "entrer",
+     "debut_s": 61.17,
+     "duree_s": 2.58,
+     "image": "On m'fait pas entrer ?"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Plus petite",
+   "debut_s": 63.8,
+   "fin_s": 67.99,
+   "texte": "Elle est plus p'tite qu'au téléphone. Mais elle serre super fort.",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Elle est plus p'tite qu'au téléphone. Mais elle serre super fort.",
+     "debut_s": 63.8,
+     "fin_s": 67.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "petite",
+     "debut_s": 63.74,
+     "duree_s": 1.92,
+     "image": "Plus petite qu'au téléphone"
+    },
+    {
+     "id": "serre",
+     "debut_s": 65.67,
+     "duree_s": 2.27,
+     "image": "Elle serre super fort"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Et toi",
+   "debut_s": 67.99,
+   "fin_s": 76.03,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°26. Et toi, tu lui demanderais d'te ramener qui, à la mer ?",
+   "repliques": [
+    {
+     "qui": "lila",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°26. Et toi, tu lui demanderais d'te ramener qui, à la mer ?",
+     "debut_s": 67.99,
+     "fin_s": 75.78
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 67.93,
+     "duree_s": 2.08,
+     "image": "T'es d'la ville"
+    },
+    {
+     "id": "demain",
+     "debut_s": 70.01,
+     "duree_s": 2.46,
+     "image": "Demain, règle n°26"
+    },
+    {
+     "id": "question",
+     "debut_s": 72.47,
+     "duree_s": 4.56,
+     "image": "Tu lui demanderais de te ramener qui ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu lui demanderais d'te ramener qui, à la mer ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°26."
+}

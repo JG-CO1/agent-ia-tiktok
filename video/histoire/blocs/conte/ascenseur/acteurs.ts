@@ -6,7 +6,7 @@ import { assisSur, bond, flechit, mainDe, plante, regarde, respire, saisir, suit
 import { PI, add, borne, cligne, genou, h, lisse, mel, mixM, mv, pas, pt, talons, tient, tr, vif, type M4, type Mb, type Pose, type V3 } from "./gestes";
 import { CHAT } from "./lieux";
 import { AGES, E, EMAYA, EPAPA, EPETIT, GAGS, PEFFET, PLACE, PLANTE, age, echAge, parle, plan, tempsGag, type Donnees, type Gag, type Plan } from "./histoire";
-import { BLEU, N, PEAU, POIL, bouton, costume, cravate, epi, grain, oreiller, paumeOuverte, plume, telephone, type Sq } from "./objets";
+import { BLEU, N, PEAU, POIL, bouton, costume, cravate, epi, grain, oreiller, paumeOuverte, plumeTete, telephone, type Sq } from "./objets";
 import { texPull } from "./toile";
 
 const PAPA: Style = { peau: PEAU, poil: POIL, coupe: "court", iris: "#4A2C18", tenue: "costume", haut: BLEU, bas: BLEU, pied: "#8A4A24", semelle: "#2A1810" };
@@ -25,7 +25,7 @@ function pere(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: OP = {}): Ac
     costume(L, sq, { g, T, fg, fd, b, nu, sans: sans || !!dev, retrousse, souffle, assis: r.posture === "assis" || r.posture === "genoux" });
     if (tel) telephone(L, paume(sq, tel, [tel === "g" ? -0.03 : 0.03, -0.08, 0.2], [-0.5 - PI / 2, 0, 0]), T, telOn, 0.8);
     if (choco) { sp(L, [-0.27, 0.2, 0.405], [0.2, 0.13, 0.025], "#5A2A14", "mat", [0, 0, 0.4], sq.tete); sp(L, [-0.2, 0.13, 0.405], [0.1, 0.08, 0.025], "#5A2A14", "mat", undefined, sq.tete); }
-    if (pl) plume(L, pt(sq.tete, [-0.3, 1.0, 0.12]), [0.2, 0.2 + ry, 0.55], 1.1);
+    if (pl) plumeTete(L, pt(sq.tete, [-0.3, 1.0, 0.12]), [0.2, 0.2 + ry, 0.55], 1.1);
     r.plus?.(L, sq, T);
   } });
 }
@@ -214,8 +214,8 @@ function scene(c: Ctx): ActeurM[] {
     }
     case "s9p3": case "s9p4": {
       // il crache dans sa main, la tend, très sérieux ; elle met une seconde de trop, puis serre
-      const A: V3 = [-0.72, 0.06, 0.1], M: V3 = [0.72, 0.06, 0.05], ra = 0.86, rm = -0.86, cr = fen(T, e.crache - 0.35, e.crache - 0.08, e.crache + 0.2, e.tend), te = k01(T, e.crache + 0.2, e.tend), se = k01(T, e.serre - 0.42, e.serre), sec = fen(T, e.serre, e.serre + 0.1, e.serre + 0.5, e.serre + 0.8) * h(T, 15) * 0.05, main: V3 = [-0.06, 0.74 + sec, 0.56];
-      const qa0 = talons(T, { torse: 0.04 + 0.06 * te, tete: [0.02, mel(-0.1, 0.18, cr), 0], bd: mixM([-0.5, 0.02, -0.7], [-0.72, -0.3, -1.35], cr) }), qa = saisir(A, ra, EPETIT, qa0, { d: main }, te), qm0 = talons(T, { torse: 0.03, tete: [-0.02, mel(0.1, 0.2, k01(T, e.aie, e.aie + 0.3)) - 0.06 * se, 0] }, 1), qm = saisir(M, rm, EMAYA, qm0, { d: [main[0] + 0.1, main[1], main[2]] }, se);
+      const A: V3 = [-0.62, 0.06, 0.1], M: V3 = [0.7, 0.06, 0.12], ra = 0.8, rm = -0.8, cr = fen(T, e.crache - 0.35, e.crache - 0.08, e.crache + 0.2, e.tend), te = k01(T, e.crache + 0.2, e.tend), se = k01(T, e.serre - 0.42, e.serre), sec = fen(T, e.serre, e.serre + 0.1, e.serre + 0.5, e.serre + 0.8) * h(T, 15) * 0.05, main: V3 = [0.02, 0.86 + sec, 0.12];
+      const qa0 = talons(T, { torse: 0.04 + 0.06 * te, tete: [0.02, mel(-0.1, 0.18, cr), 0], bg: mixM([-0.5, 0.02, -0.7], [-0.72, -0.3, -1.35], cr) }), qa = saisir(A, ra, EPETIT, qa0, { g: main }, te), qm0 = talons(T, { torse: 0.03, bd: [0.3, 0.12, -1.25], tete: [-0.02, mel(0.1, 0.2, k01(T, e.aie, e.aie + 0.3)) - 0.06 * se, 0] }, 1), qm = saisir(M, rm, EMAYA, qm0, { d: [main[0] + 0.12, main[1], main[2]] }, se);
       return [pere(c, A, ra, qa, cr > 0.4 ? F("plisse", "colere", "o", [0.2, 0.7], ["joues"]) : F("grand", "plat", "ferme", [0.4, -0.3], ["joues"]), { posture: "genoux", retrousse: true, etat: { touche: ["maya"] } }), maya(c, M, rm, qm, p === "s9p3" ? F("normal", "doux", "doux", [-0.4, 0.3]) : se > 0.6 ? F("normal", "triste", "doux", [-0.5, 0.3], undefined, 1) : F("grand", "triste", "pince", [-0.4, 0.4], undefined, 1), { posture: "genoux", etat: { touche: ["petit"] } })];
     }
     // ---------------------------------------------------------------- Le soir

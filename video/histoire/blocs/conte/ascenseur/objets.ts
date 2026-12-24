@@ -4,7 +4,7 @@ import { nuance } from "../atelier/decors";
 import { squelette } from "../physique/mouvement";
 import { PI, borne, mel, pt, tr, type M4, type V3 } from "../fleurs/poses";
 import { LENT, TAB, alea } from "./histoire";
-import { NUM_L, texCadran, texFlou, texHaloChaud, texLentille, texNumeros } from "./toile";
+import { NUM_L, texCadran, texFlou, texHaloChaud, texLentille, texNumeros, texPlume } from "./toile";
 
 export const N = false as const;
 export type Sq = ReturnType<typeof squelette>;
@@ -78,7 +78,7 @@ export function boutons(L: ListeO, lum: (n: number) => number, presse = 0, k = 0
   const M = TABM();
   for (let n = 1; n <= 100; n++) {
     const p = bouton(n), a = Math.round(borne(lum(n)) * 8) / 8; if (n === presse) p[2] -= 0.045 * k;
-    cy(L, p, [0.178, 0.07, 0.178], a > 0.05 ? "#FFC23E" : "#FFF0CC", a > 0.05 ? "lum" : "lisse", [PI / 2, 0, 0], M, 0.6 + 0.55 * a, N);
+    cy(L, p, [0.178, 0.07, 0.178], a > 0.05 ? "#FF9A1C" : "#FFF0CC", a > 0.05 ? "lum" : "lisse", [PI / 2, 0, 0], M, 0.62 + 0.4 * a, N);
   }
   L.p.push({ m: tr(M, [0, TAB.y0 - 4.5 * TAB.py, 0.171], undefined, [NUM_L[0], NUM_L[1], 1]), tex: texNumeros(), alpha: true, brut: 0.9 });
   if (lum(10) > 0.4) L.p.push({ m: tr(M, [bouton(10)[0], bouton(10)[1], 0.2], undefined, [0.95, 0.95, 1]), tex: texHaloChaud(), alpha: true, additif: true, opac: op(0.75 * lum(10)), brut: 1 });
@@ -104,7 +104,9 @@ export function battant(L: ListeO, s: number, o: number): void {
   for (let i = -2; i <= 2; i++) for (const q of [-1, 1]) { const y0 = 2.34 + i * 0.5; tube(L, pt(M, [-w / 2 + 0.12, borne(y0 - q * 0.62, 1.2, h - 0.12), 0.04]), pt(M, [w / 2 - 0.12, borne(y0 + q * 0.62, 1.2, h - 0.12), 0.04]), 0.05, CUIVRE, "metal"); }
 }
 /** Plume blanche. */
-export function plume(L: ListeO, p: V3, r: V3, e = 1): void { const M = tr(null, p, r, e); bx(L, [0, 0, 0], [0.1, 0.3, 0.03], "#FFFFFF", "sans", undefined, M, undefined, N); bx(L, [0, -0.2, 0], [0.03, 0.14, 0.03], "#F0E8D8", "sans", undefined, M, undefined, N); bx(L, [0.03, 0.12, 0], [0.07, 0.16, 0.028], "#F4F4FF", "sans", [0, 0, -0.35], M, undefined, N); }
+/** La plume restée dans l'épi de papa : pleine, elle se voit de partout. */
+export function plumeTete(L: ListeO, p: V3, r: V3, e = 1): void { const M = tr(null, p, r, e); sp(L, [0, 0.06, 0], [0.17, 0.42, 0.05], "#FFFFFF", "sans", undefined, M); sp(L, [0.03, 0.2, 0], [0.12, 0.22, 0.045], "#F4F4FF", "sans", undefined, M); bx(L, [0, -0.2, 0], [0.03, 0.18, 0.03], "#F0E8D8", "sans", undefined, M, undefined, N); }
+export function plume(L: ListeO, p: V3, r: V3, e = 1): void { pq(L, p, [0.2 * e, 0.45 * e], texPlume(), { r, alpha: true, brut: 0.95 }); }
 /** Oreiller tenu à deux mains. */
 export function oreiller(L: ListeO, M: M4, c: string): void { sp(L, [0, 0, 0], [1.05, 0.78, 0.46], c, "tissu", undefined, M); for (const s of [-1, 1]) for (const q of [-1, 1]) sp(L, [s * 0.44, q * 0.3, 0], [0.24, 0.22, 0.2], nuance(c, 0.95), "tissu", undefined, M); }
 /** Boucle de lasso (la cravate) : anneau de `r` autour de `c`, incliné. */

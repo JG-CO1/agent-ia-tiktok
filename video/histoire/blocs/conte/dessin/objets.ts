@@ -30,7 +30,7 @@ export function crayon(L: ListeO, M: M4, l: number, c: string, e = 0.075): void 
   cy(L, [0, 0.11 + (l - 0.11) / 2, 0], [e, Math.max(0.02, l - 0.11), e], c, "lisse", undefined, M, undefined, N); cy(L, [0, l + 0.005, 0], [e * 0.86, 0.02, e * 0.86], "#EBC48E", "bois", undefined, M, undefined, N);
 }
 /** Crayon tenu dans la main, mine en bas et en avant ; `l` = longueur. */
-export const crayonEnMain = (L: ListeO, sq: Sq, cote: "g" | "d", l: number, c: string, e = 0.1): void => crayon(L, tr(mainDe(sq, cote), [0, -0.2, 0.14], [0.5, 0, 0]), l, c, e);
+export const crayonEnMain = (L: ListeO, sq: Sq, cote: "g" | "d", l: number, c: string, e = 0.1, r: V3 = [0.5, 0, 0]): void => crayon(L, tr(mainDe(sq, cote), [0, -0.2, 0.14], r), l, c, e);
 export const PALETTE = ["#E1362B", "#2F74DA", "#2F9F50", "#F5832A", "#8748C6", "#F0709F", "#7E4C26", "#34343E", "#6FB6EE"];
 /** Crayons éparpillés par terre ou sur la table (`evite` : disque à laisser libre). */
 export function crayonsAuSol(L: ListeO, x0: number, x1: number, z0: number, z1: number, y: number, n: number, g = 0, evite?: [number, number, number]): void { for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * alea(g + i * 3), z = z0 + (z1 - z0) * alea(g + i * 7); if (evite && Math.hypot(x - evite[0], z - evite[1]) < evite[2]) continue; crayon(L, tr(null, [x, y + 0.045, z], [PI / 2, alea(g + i * 11) * 6.3, 0], 1, "YXZ"), 0.42 + 0.22 * alea(g + i * 5), PALETTE[(i + Math.floor(g)) % PALETTE.length], 0.075); } }

@@ -55,7 +55,7 @@ export const PLANS_GPS: PlanGen[] = [
   P("demitour", "FAITES DEMI-TOUR", 5, 0, (c) => { const a = trouve(N(c), c.T, "kenza")!; return v([0.55 - 0.7 * c.p, 1.9, a.p[2] + 8.4], [0.12, 1.85, a.p[2]], 50, 0.5, 0.56, { flou: 0.1 }); }),
   P("non", "« Non, gros ! »", 5, 5, (c) => { const e = E(N(c)); return v(plus(m3([-0.45, 1.75, 7.7], [-0.1, 1.75, 7.3], L(c)), coup(c.T, e.non + 0.05, 0.05)), [0.04, 1.7, 0.5], 50, 0.5, 0.55, { flou: 0.3 }); }),
   P("veux", "« J'fais c'que j'veux » : à gauche, encore à gauche", 5, 8, (c) => suitVirage(c, [-0.2, 3.3, 8.3], [0.25, 3.7, 8.3])),
-  P("gauche", "« J'prends à gauche ! » : elle y laisse une chaussure", 5, 12, (c) => suitVirage(c, [-3.3, 3.3, 7.2], [-2.0, 3.5, 8.3])),
+  P("gauche", "« J'prends à gauche ! » : elle y laisse une chaussure", 5, 12, (c) => suitVirage(c, [-3.3, 4.3, 6.9], [-2.0, 4.0, 8.1])),
   // 7. LA FONTAINE
   P("bassin", "« À gauche, c'est la… »", 6, 0, (c) => { const a = trouve(N(c), c.T, "kenza")!, x = Math.max(-1.9, a.p[0] - 0.35); return v([x + 1.7 - 0.5 * c.p, 2.2, 8.6], [x + 0.12, 1.6, 0.9], 50, 0.5, 0.55, { flou: 0.12 }); }),
   P("fontaine", "LA GERBE : tout s'arrête, elle est dans chaque goutte", 6, 4, (c) => { const e = E(N(c)), k = k01(c.T, e.plouf - 0.05, e.plouf + 0.3); return v(plus(m3([0.5, 1.9, 7.2], [-0.1 - 0.5 * c.p, 1.95, 9.7 - 0.4 * c.p], k), coup(c.T, e.plouf, 0.12)), m3([-0.5, 1.6, 0.8], [-0.5, 2.1, 0.8], k), 50, 0.5, 0.55, { flou: 0.15 }); }),

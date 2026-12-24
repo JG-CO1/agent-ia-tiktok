@@ -11,10 +11,10 @@ export const COULP = ["#2E9A8A", "#F2A02E", "#D8486A", "#3A78C8", "#7A9A3A", "#8
 /** Coque de la cabine. `s` = −1 : la cabine retournée, derrière le miroir. */
 function coque(L: ListeO, s: 1 | -1, fond: boolean, nom?: false): void {
   const zc = (z: number) => (s > 0 ? z : 2 * CAB.z - z), Z = (z: number, p: V3, t: V3, c: string, k: Parameters<typeof bx>[4], n: string | false = nom ?? "mur", lum?: number) => bx(L, [p[0], p[1], zc(z)], t, c, k, undefined, null, lum, n);
-  Z(-2.15, [0, -0.15, 0], [5.0, 0.3, 4.9], "#6A3A22", "parquet", nom ?? "sol"); Z(-2.4, [0, 0.012, 0], [3.7, 0.03, 3.5], "#9A2A3A", "laine", N); Z(-2.4, [0, 0.018, 0], [3.1, 0.035, 2.9], "#B8344A", "laine", N);
-  Z(-2.3, [0, CAB.h + 0.1, 0], [5.4, 0.2, 5.0], "#E8C890", "sans", nom ?? "plafond"); Z(-2.3, [0, CAB.h - 0.03, 0], [2.5, 0.08, 2.1], "#FFF0C0", "lum", N, 1.25);
+  Z(-2.4, [0, -0.15, 0], [5.0, 0.3, 4.8], "#6A3A22", "parquet", nom ?? "sol"); Z(-2.4, [0, 0.012, 0], [3.7, 0.03, 3.5], "#9A2A3A", "laine", N); Z(-2.4, [0, 0.018, 0], [3.1, 0.035, 2.9], "#B8344A", "laine", N);
+  Z(-2.5, [0, CAB.h + 0.1, 0], [5.4, 0.2, 4.7], "#E8C890", "sans", nom ?? "plafond"); Z(-2.3, [0, CAB.h - 0.03, 0], [2.5, 0.08, 2.1], "#FFF0C0", "lum", N, 1.25);
   for (const q of [-1, 1]) {
-    Z(-2.3, [q * (CAB.x + 0.15), CAB.h / 2, 0], [0.3, CAB.h, 4.9], BOIS, "bois");
+    Z(-2.45, [q * (CAB.x + 0.15), CAB.h / 2, 0], [0.3, CAB.h, 4.6], BOIS, "bois");
     for (let i = 0; i < 3; i++) { Z(-0.95 - i * 1.45, [q * (CAB.x - 0.03), 2.62, 0], [0.08, 2.5, 1.12], "#C27A42", "bois", N); Z(-0.95 - i * 1.45, [q * (CAB.x - 0.03), 0.66, 0], [0.08, 0.8, 1.12], BOIS2, "bois", N); }
     Z(-2.3, [q * (CAB.x - 0.14), 1.24, 0], [0.1, 0.1, 4.4], LAITON, "metal", N); Z(-2.3, [q * (CAB.x - 0.04), 4.12, 0], [0.1, 0.13, 4.5], CUIVRE, "metal", N); Z(-2.3, [q * (CAB.x - 0.04), 0.1, 0], [0.1, 0.2, 4.5], CUIVRE, "metal", N);
   }
@@ -27,7 +27,7 @@ function coque(L: ListeO, s: 1 | -1, fond: boolean, nom?: false): void {
 /** Le grand tableau, au fond à droite : plaque de laiton, cadre, petit fronton. */
 function pan(L: ListeO): void {
   const M = TABM(), y = TAB.y0 - 4.5 * TAB.py;
-  bx(L, [0, y, 0.0], [2.44, 2.72, 0.12], CUIVRE, "metal", undefined, M, undefined, N); bx(L, [0, y, 0.04], [2.28, 2.52, 0.12], "#F2D28A", "tole", undefined, M, undefined, N);
+  bx(L, [0, y, 0.0], [2.44, 2.72, 0.12], CUIVRE, "metal", undefined, M, undefined, N); bx(L, [0, y, 0.04], [2.28, 2.52, 0.12], "#A8703A", "tole", undefined, M, undefined, N);
   for (const q of [-1, 1]) for (const r of [-1, 1]) sp(L, [q * 1.16, y + r * 1.28, 0.08], [0.1, 0.1, 0.06], LAITON, "metal", undefined, M);
 }
 export const LETTRES = "ÉTAGES";
@@ -67,7 +67,7 @@ function hall(L: ListeO): void {
   for (let i = 0; i < 12; i++) { const x = -3.32 + (i % 3) * 0.5, y = 1.5 + Math.floor(i / 3) * 0.46; bx(L, [x, y, 0.1], [0.46, 0.42, 0.2], COULP[(i * 5) % 12], "tole", undefined, null, undefined, N); bx(L, [x, y + 0.07, 0.205], [0.3, 0.05, 0.02], "#2A2018", "mat", undefined, null, undefined, N); }
   bx(L, [-2.62, 1.02, 0.14], [1.6, 0.08, 0.32], LAITON, "metal", undefined, null, undefined, N);
   // écriteau de l'immeuble
-  bx(L, [2.86, 4.05, 0.05], [1.62, 1.5, 0.1], CUIVRE, "metal", undefined, null, undefined, N); pq(L, [2.86, 4.05, 0.11], [1.5, 1.38], texPanneau({ lignes: ["BIEN", "CHOISIR", "SON ÂGE"], fond: "#1E3A5E", encre: "#FFE9B0", bord: "#F2C860", ratio: 0.92, neuf: true }), { brut: 0.95 });
+  bx(L, [2.32, 4.06, 0.05], [1.12, 1.22, 0.1], CUIVRE, "metal", undefined, null, undefined, N); pq(L, [2.32, 4.06, 0.11], [1.02, 1.11], texPanneau({ lignes: ["BIEN", "CHOISIR", "SON ÂGE"], fond: "#1E3A5E", encre: "#FFE9B0", bord: "#F2C860", ratio: 0.92, neuf: true }), { brut: 0.95 });
   plante(L, [3.05, 0, 0.75], 1.7, 0, "#2E8A8A", 2); plante(L, [-3.05, 0, 0.8], 1.3, 0, "#D8683A", 5);
   // lustre
   tube(L, [0, h, 2.6], [0, 5.5, 2.6], 0.05, LAITON, "metal"); for (let i = 0; i < 6; i++) { const a = (i * PI) / 3; sp(L, [0.6 * Math.cos(a), 5.35, 2.6 + 0.6 * Math.sin(a)], [0.24, 0.3, 0.24], "#FFF0C0", "lum", undefined, null, 1.2); tube(L, [0, 5.5, 2.6], [0.6 * Math.cos(a), 5.26, 2.6 + 0.6 * Math.sin(a)], 0.05, LAITON, "metal"); }
@@ -80,8 +80,8 @@ function chateau(L: ListeO): void {
   B([0, 0, -0.75], [2.0, 1.5, 0.7]); B([0, 1.52, -0.45], [1.9, 0.62, 1.0], 0.03); B([-0.5, 2.15, -0.4], [0.95, 0.85, 0.85], 0.08); B([0.52, 2.15, -0.42], [0.95, 0.85, 0.85], -0.06); B([0, 3.01, -0.4], [0.95, 0.8, 0.8], 0.05);
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) bx(L, [x + s * 1.36 + (i - 1) * 0.3, 2.11, z + 0.28], [0.2, 0.22, 0.2], "#C89A62", "papier", undefined, null, undefined, N);
   for (let i = 0; i < 3; i++) bx(L, [x + (i - 1) * 0.32, 3.92, z - 0.1], [0.2, 0.22, 0.2], "#C89A62", "papier", undefined, null, undefined, N);
-  pq(L, [x, 1.84, z + 0.075], [1.5, 0.62], texPancarte(), { rug: 0.9 }); pq(L, [x - 1.42, 0.55, z + 0.53], [0.7, 0.7], texDessin(1), { r: [0, 0, 0.05], alpha: true }); pq(L, [x + 1.42, 0.55, z + 0.53], [0.72, 0.72], texDessin(2), { r: [0, 0, -0.04], alpha: true });
-  for (const s of [-1, 1]) bx(L, [x + s * 0.5, 2.6, z + 0.055], [0.34, 0.4, 0.02], "#3A2A1C", "papier", [0, s < 0 ? 0.08 : -0.06, 0], null, undefined, N);
+  bx(L, [x, 2.6, z + 0.1], [1.72, 0.76, 0.05], "#D8A868", "papier", undefined, null, undefined, N); pq(L, [x, 2.6, z + 0.135], [1.62, 0.7], texPancarte(), { rug: 0.9 }); pq(L, [x - 1.42, 0.55, z + 0.53], [0.7, 0.7], texDessin(1), { r: [0, 0, 0.05], alpha: true }); pq(L, [x + 1.42, 0.55, z + 0.53], [0.72, 0.72], texDessin(2), { r: [0, 0, -0.04], alpha: true });
+  bx(L, [x, 3.42, z + 0.02], [0.36, 0.36, 0.03], "#3A2A1C", "papier", [0, 0.05, 0], null, undefined, N); for (const s of [-1, 1]) bx(L, [x + s * 0.5, 1.84, z + 0.06], [0.42, 0.34, 0.03], "#3A2A1C", "papier", undefined, null, undefined, N);
 }
 /** L'intérieur de la cabane : carton de tous côtés, dessins au feutre, trous de lumière, coussins. */
 function cabane(L: ListeO): void {
@@ -110,7 +110,7 @@ const memo = new Map<string, ListeO>();
 const cab = (L: ListeO): void => { coque(L, 1, true); pan(L); };
 export function fixe(ou: string): ListeO {
   const v = memo.get(ou); if (v) return v; const L = liste(), nuit = ou.endsWith("!"), o = (nuit ? ou.slice(0, -1) : ou) as Lieu;
-  if (o === "devant") { cab(L); bx(L, [0, -0.15, 1.3], [5.0, 0.3, 2.0], "#6A3A22", "parquet", undefined, null, undefined, "sol"); }
+  if (o === "devant") { cab(L); bx(L, [0, -0.15, 1.15], [5.0, 0.3, 2.3], "#6A3A22", "parquet", undefined, null, undefined, "sol"); }
   else if (o === "cab" || o === "chateau" || o === "lasso") { cab(L); facade(L, COUL.x, COUL.h, "#E8C48A"); couloir(L, 0, COUL.l, nuit); if (o === "lasso") plante(L, PLANTE, 1.9, 0, "#D8683A", 1); plante(L, [-2.3, 0, 1.2], 1.6, 0, "#2E8A8A", 3); plante(L, [-2.2, 0, 13.4], 1.7, 0, "#D8A828", 4); plante(L, [2.2, 0, 17.6], 1.6, 0, "#8A5AB8", 6); if (o === "chateau") chateau(L); }
   else if (o === "fond") { coque(L, 1, false); facade(L, COUL.x, COUL.h, "#E8C48A"); couloir(L, 0, COUL.l, nuit); }
   else if (o === "hall") { cab(L); hall(L); }

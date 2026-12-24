@@ -38,7 +38,7 @@ export const CADRE: V3 = [-XM, 1.62, 3.6], PRISE: V3 = [-XM, 0.86, -1.35];
 /** Porte de Zoé (mur droit) : milieu. */
 export const ZPZ = -1.5;
 /** La corbeille, au bout du couloir la nuit ; dans la chambre le jour. */
-export const CORB_C: V3 = [0.0, 0, -4.9], CORB_N: V3 = [-0.45, 0, -1.55];
+export const CORB_C: V3 = [0.0, 0, -4.9], CORB_N: V3 = [0.25, 0, -1.5];
 // ------------------------------------------------------------------ La chambre de Noah
 export const ZMUR = -2.6, HN = 5.2, /** milieu du mur vide */ XV = 0.95, YV = 2.86, COLS = 7, RANGS = 6, DX = 0.655, DY = 0.635;
 export const LITN: V3 = [2.62, 0, 0.35], HLN = 0.72;

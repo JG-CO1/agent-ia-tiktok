@@ -53,7 +53,7 @@ const calcul = (d: Donnees) => {
     /** l'ouverture : la porte s'ouvre sur Maya */ ouvre: c("s1p2") + 0.04,
     /** serment de Maya, retour en arrière */ jure: t(d, 1, 1), costume: t(d, 1, 9), cravate: t(d, 1, 10), tel: t(d, 1, 11), leve: t(d, 1, 12) + 0.05, baisse: t(d, 1, 16) + 0.05,
     /** les deux lettres tombent */ lettres: c("s3p2") + 0.42,
-    /** la main glisse, appuie ; DING ; l'effet ; le petit est là */ glisse: c("s4p3") + 0.02, appuie: t(d, 3, 11) + 0.12, ding, petit: c("s5p2"), manche: t(d, 4, 6), ouvre2: t(d, 4, 9), qui: t(d, 4, 13),
+    /** la main glisse, appuie ; DING ; l'effet ; le petit est là */ glisse: c("s4p3") + 0.02, appuie: t(d, 3, 11) + 0.02, ding, petit: c("s5p2"), manche: t(d, 4, 6), ouvre2: t(d, 4, 9), qui: t(d, 4, 13),
     /** elle ment très mal */ ment: t(d, 5, 8), voisine: t(d, 5, 10), jouer: t(d, 5, 12), personne: t(d, 5, 18), epaules: t(d, 5, 21),
     bataille: t(d, 6, 6), lache: t(d, 6, 20) - 0.12,
     rit: c("s8p1"), fort: t(d, 7, 4), ecoute: t(d, 7, 8),

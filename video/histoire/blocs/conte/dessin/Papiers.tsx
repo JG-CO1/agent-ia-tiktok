@@ -33,19 +33,19 @@ function garde(cle: string, f: () => THREE.CanvasTexture, max: number, famille: 
   t = f(); textures.set(k, t); const m = [...textures.keys()].filter((q) => q.startsWith(`${famille}|`)); if (m.length > max) { const v = m[0]; textures.get(v)!.dispose(); textures.delete(v); } return t;
 }
 
-type Mat = THREE.MeshStandardMaterial & { userData: { u: { uPlein: { value: number }; uLum: { value: number } } } };
+type Mat = THREE.MeshStandardMaterial & { userData: { u: { uPlein: { value: number }; uLum: { value: number }; uDos: { value: number } } } };
 function matiere(plat: boolean): Mat {
-  const u = { uPlein: { value: 0 }, uLum: { value: 0 } };
+  const u = { uPlein: { value: 0 }, uLum: { value: 0 }, uDos: { value: 0.1 } };
   const m = new THREE.MeshStandardMaterial({ roughness: 0.94, metalness: 0, side: THREE.DoubleSide, alphaTest: 0.5, flatShading: plat }) as Mat; m.userData.u = u;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform float uPlein; uniform float uLum;")
+      .replace("#include <common>", "#include <common>\nuniform float uPlein; uniform float uLum; uniform float uDos;")
       // le bord transparent de la toile est noir : on retrouve la vraie couleur en divisant par l'opacité ; au dos, du papier blanc où le dessin transparaît à peine
       .replace("#include <map_fragment>", `#ifdef USE_MAP
         vec4 tx = texture2D( map, vMapUv ); vec3 pap = vec3( 1.0, 0.982, 0.922 ); vec3 enc = min( tx.rgb / max( tx.a, 0.04 ), vec3( 1.0 ) ); float alp = tx.a;
         if ( uPlein > 0.5 ) { enc = mix( pap, enc, smoothstep( 0.1, 0.9, tx.a ) ); alp = 1.0; }
-        if ( ! gl_FrontFacing ) enc = mix( pap * 0.97, enc, 0.1 );
+        if ( ! gl_FrontFacing ) enc = mix( pap * 0.97, enc, uDos );
         diffuseColor.rgb *= enc; diffuseColor.a = alp;
       #endif`)
       .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * uLum;");
@@ -88,7 +88,7 @@ const Bande: React.FC<{ r: Ruban }> = ({ r }) => {
       if (i) for (let k = 0; k < K; k++) { const c = i * (K + 1) + k, d = c - (K + 1); I.push(d, c, c + 1, d, c + 1, d + 1); }
     });
     o.g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); o.g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); o.g.setIndex(I); o.g.computeVertexNormals();
-    if (o.m.map !== tex) { const nu = !o.m.map; o.m.map = tex; if (nu) o.m.needsUpdate = true; } o.m.userData.u.uLum.value = r.lum ?? 0.12; o.q.castShadow = r.ombre ?? r.t === "bras"; o.m.polygonOffset = r.t === "trait"; o.m.polygonOffsetFactor = -2; o.m.polygonOffsetUnits = -2;
+    if (o.m.map !== tex) { const nu = !o.m.map; o.m.map = tex; if (nu) o.m.needsUpdate = true; } o.m.userData.u.uDos.value = 1; o.m.userData.u.uLum.value = r.lum ?? 0.12; o.q.castShadow = r.ombre ?? r.t !== "trait"; o.m.polygonOffset = r.t === "trait"; o.m.polygonOffsetFactor = -2; o.m.polygonOffsetUnits = -2;
   }, [r, o, tex]);
   return r.pts.length > 1 ? <primitive object={o.q} /> : null;
 };

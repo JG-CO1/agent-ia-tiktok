@@ -1,0 +1,237 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "mur",
+  "episode": "mur-ballon",
+  "id": "mur-ballon",
+  "titre": "DERRIÈRE CE MUR, Y'A PERSONNE… ET QUELQU'UN ME RENVOIE MON BALLON",
+  "publication": {
+    "titre": "Derrière ce mur, y'a personne… et quelqu'un me renvoie mon ballon",
+    "bio": [
+      "Derrière ce mur, y'a personne. Et tous les soirs, quelqu'un me renvoie mon ballon.",
+      "Et puis un soir… il est pas revenu. Alors j'ai grimpé."
+    ],
+    "question": "Et toi, tu les connais, tes voisins ?",
+    "rappel": "Règle n°26 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Foot",
+      "#Voisins",
+      "#Amitie",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Derrière ce mur, y'a personne. Et quelqu'un m'renvoie mon ballon.",
+      "gardee": true
+    },
+    {
+      "texte": "J'fais des passes à quelqu'un qu'j'ai jamais vu."
+    },
+    {
+      "texte": "Mon ballon était crevé. Le mur me l'a réparé."
+    },
+    {
+      "texte": "La meilleure passe d'ma vie, elle vient d'une maison vide."
+    },
+    {
+      "texte": "Un soir, l'mur a pas répondu. Et j'ai eu peur."
+    }
+  ],
+  "twist": "Adam (12 ans, narrateur) joue au foot tout seul : son meilleur pote a déménagé. Un soir, son ballon passe par-dessus le grand mur d'une maison aux volets fermés. Trois secondes, et le ballon revient. Il retire : il revient en lobé. Après, c'est tous les soirs : sous la pluie, dans la neige, et même avec une rustine le jour où il est crevé. Et puis un soir, plus rien. Adam grimpe. Derrière, un fauteuil roulant renversé, et des traces de roues partout dans l'herbe. Madame Rosa, soixante-dix-huit ans, est par terre depuis le matin. Elle ouvre un œil : « C'est toi, le gaucher ? » Elle était gardienne de but, avant. Personne n'avait remarqué qu'elle était tombée ; lui, si, parce que le ballon n'est pas revenu. Maintenant, il n'y a plus de mur. Voisine âgée ; pas de mère.",
+  "cloture": "Et toi, tu les connais, tes voisins ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "ballon",
+    "revenu",
+    "r'venu",
+    "gaucher",
+    "gardienne",
+    "lobé",
+    "rustine",
+    "passe",
+    "arrête"
+  ],
+  "mots_rouges": [
+    "personne",
+    "mur",
+    "vide",
+    "rien",
+    "tombée",
+    "Rien",
+    "plus"
+  ],
+  "voix_persos": {
+    "adam": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.07,
+      "stabilite": 0.36,
+      "style": 0.52
+    },
+    "rosa": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 0.96,
+      "stabilite": 0.42,
+      "style": 0.5
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Quelqu'un renvoie",
+      "texte": "Derrière ce mur, y'a personne. Et quelqu'un m'renvoie mon ballon.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Derrière ce mur, y'a personne. Et quelqu'un m'renvoie mon ballon.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Tout seul",
+      "texte": "J'joue au foot tout seul. Mon meilleur pote, il a déménagé. Alors moi, j'tape. Et un soir… trop haut.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "J'joue au foot tout seul. Mon meilleur pote, il a déménagé. Alors moi, j'tape. Et un soir… trop haut.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Trois secondes",
+      "texte": "Ballon perdu. Un, deux, trois… et il est r'venu.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Ballon perdu. Un, deux, trois… et il est r'venu.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Les volets",
+      "texte": "J'te jure ! La maison, elle est vide. Volets fermés. D'l'herbe jusque-là. J'ai r'tiré. Il est r'venu. En lobé. Franchement ? Propre.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "J'te jure ! La maison, elle est vide. Volets fermés. D'l'herbe jusque-là. J'ai r'tiré. Il est r'venu. En lobé. Franchement ? Propre.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Tous les soirs",
+      "texte": "Après, c'était tous les soirs. Sous la pluie. Dans la neige. Un jour, le ballon, il était crevé. Il est r'venu… avec une rustine.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Après, c'était tous les soirs. Sous la pluie. Dans la neige. Un jour, le ballon, il était crevé. Il est r'venu… avec une rustine.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Rien",
+      "texte": "Et puis un soir, j'tire. Un, deux, trois… Rien. J'attends. Toujours rien.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Et puis un soir, j'tire. Un, deux, trois… Rien. J'attends. Toujours rien.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Alors j'grimpe",
+      "texte": "C'était pas normal. Alors j'ai grimpé.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "C'était pas normal. Alors j'ai grimpé.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Les traces de roues",
+      "texte": "Derrière, y'avait un fauteuil roulant. Renversé. Et des traces de roues, partout dans l'herbe. Deux ans d'traces.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Derrière, y'avait un fauteuil roulant. Renversé. Et des traces de roues, partout dans l'herbe. Deux ans d'traces.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le gaucher",
+      "texte": "Elle était par terre. Depuis l'matin. Elle a ouvert un œil. C'est toi… le gaucher ?",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Elle était par terre. Depuis l'matin. Elle a ouvert un œil.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "rosa",
+          "texte": "C'est toi… le gaucher ?",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Madame Rosa",
+      "texte": "Madame Rosa. Soixante-dix-huit ans. Gardienne de but, dans l'temps. Personne avait vu qu'elle était tombée. Moi, si. Parce que l'ballon… il est pas r'venu.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Madame Rosa. Soixante-dix-huit ans. Gardienne de but, dans l'temps. Personne avait vu qu'elle était tombée. Moi, si. Parce que l'ballon… il est pas r'venu.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Plus de mur",
+      "texte": "Maintenant, y'a plus d'mur. Allez, tire ! Même mon chat, il tire plus fort ! Elle arrête tout.",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Maintenant, y'a plus d'mur.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "rosa",
+          "texte": "Allez, tire ! Même mon chat, il tire plus fort !",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "adam",
+          "texte": "Elle arrête tout.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, tu les connais, tes voisins ?",
+      "repliques": [
+        {
+          "qui": "adam",
+          "texte": "Et toi, tu les connais, tes voisins ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

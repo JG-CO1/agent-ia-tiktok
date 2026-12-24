@@ -22,8 +22,8 @@ export function flecheK(d: Donnees, T: number): Fl | null {
   switch (p) {
     case "chienrond": {
       // couchée sous ses pieds, barrée de rouge ; déjà elle relève le nez, les yeux ronds, pour l'arrêter
-      const l = k01(T, 0.1, 0.8), r: V3 = [k[0] - 0.62, 0, 0.88];
-      return { p: m3(r, [0.36, 0, 0.42], k01(T, 0.42, 1.0)), ry: melAngle(-PI / 2, -0.35, k01(T, 0.42, 1.0)), leve: 0.02 + 0.98 * l, ech: mel(1.34, 1.05, k01(T, 0.3, 0.95)), tete: [0, 0.42 * (1 - k01(T, 0.5, 0.9)), 0.05 * fr], bg: mixM(OUV, LEVE, 0.5 + 0.5 * h(T, 16)), bd: mixM(OUV, LEVE, 0.5 - 0.5 * h(T, 16)), face: Q("grand", -0.6, "cri", T < 0.45 ? undefined : tk), barre: 1, lien: T > 0.4 ? [k] : null, sueur: 1 };
+      const l = k01(T, 0.24, 0.82), r: V3 = [k[0] - 0.62, 0, 0.88];
+      return { p: m3(r, [0.36, 0, 0.42], k01(T, 0.04, 0.5)), ry: melAngle(-PI / 2, -0.35, k01(T, 0.02, 0.4)), leve: 0.02 + 0.98 * l, ech: mel(1.34, 1.05, k01(T, 0.3, 0.95)), tete: [0, 0.42 * (1 - k01(T, 0.5, 0.9)), 0.05 * fr], bg: mixM(OUV, LEVE, 0.5 + 0.5 * h(T, 16)), bd: mixM(OUV, LEVE, 0.5 - 0.5 * h(T, 16)), face: Q("grand", -0.6, "cri", T < 0.45 ? undefined : tk), barre: 1, lien: T > 0.4 ? [k] : null, sueur: 1 };
     }
     case "stop": {
       const w = h(T, 13), s = Math.sin((T - c0) * 4.4); return V({ p: [0.3 - 0.13 * s, 0, 0.3], ry: -0.3, ech: 1.0, pench: 0.05 * w + 0.1 * s, tete: [0.16 * w, 0.05, 0.05 * w], bg: [-2.55, 0.3 + 0.1 * w, -0.35], bd: [-1.15, 0.95 - 0.12 * w, -0.35], face: Q("grand", -0.55, "cri", tk), lien: [k], barre: 0.66, sueur: 1, pas: s * 4 });

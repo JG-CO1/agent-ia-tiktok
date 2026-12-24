@@ -1,0 +1,471 @@
+{
+ "titre": "Derrière ce mur, y'a personne… et quelqu'un me renvoie mon ballon",
+ "duree_s": 78.91,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 179,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Quelqu'un renvoie",
+   "debut_s": 0,
+   "fin_s": 3.99,
+   "texte": "Derrière ce mur, y'a personne. Et quelqu'un m'renvoie mon ballon.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Derrière ce mur, y'a personne. Et quelqu'un m'renvoie mon ballon.",
+     "debut_s": 0.11,
+     "fin_s": 3.93
+    }
+   ],
+   "plans": [
+    {
+     "id": "crete",
+     "debut_s": 0,
+     "duree_s": 1,
+     "image": "Sur la crête : le ballon vole vers nous, un garçon d'un côté, deux gants de l'autre"
+    },
+    {
+     "id": "personne",
+     "debut_s": 1,
+     "duree_s": 1.33,
+     "image": "Le mur immense, le toit, deux volets clos ; le ballon retombe"
+    },
+    {
+     "id": "renvoie",
+     "debut_s": 2.33,
+     "duree_s": 1.6,
+     "image": "Il tire par-dessus nos têtes, et ça revient dans ses bras"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Tout seul",
+   "debut_s": 3.99,
+   "fin_s": 10.67,
+   "texte": "J'joue au foot tout seul. Mon meilleur pote, il a déménagé. Alors moi, j'tape. Et un soir… trop haut.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "J'joue au foot tout seul. Mon meilleur pote, il a déménagé. Alors moi, j'tape. Et un soir… trop haut.",
+     "debut_s": 3.99,
+     "fin_s": 10.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "seul",
+     "debut_s": 3.93,
+     "duree_s": 1.37,
+     "image": "Il se fait une passe, il se tape dans les mains"
+    },
+    {
+     "id": "pote",
+     "debut_s": 5.31,
+     "duree_s": 1.68,
+     "image": "Le camion emporte le meilleur pote, une main à la fenêtre"
+    },
+    {
+     "id": "tape",
+     "debut_s": 6.98,
+     "duree_s": 2.63,
+     "image": "Il tape, il tape ; le lampadaire s'allume ; il arme trop fort"
+    },
+    {
+     "id": "haut",
+     "debut_s": 9.61,
+     "duree_s": 1,
+     "image": "Vu du ciel : le ballon passe la crête, son visage le suit"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Trois secondes",
+   "debut_s": 10.67,
+   "fin_s": 15.21,
+   "texte": "Ballon perdu. Un, deux, trois… et il est r'venu.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Ballon perdu. Un, deux, trois… et il est r'venu.",
+     "debut_s": 10.67,
+     "fin_s": 15.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "compte",
+     "debut_s": 10.61,
+     "duree_s": 3.2,
+     "image": "Il s'éloigne du mur, puis il compte sur ses doigts"
+    },
+    {
+     "id": "revenu",
+     "debut_s": 13.81,
+     "duree_s": 2.38,
+     "image": "Le ballon lui tombe dans les bras ; un œil brille dans la fente ; « j'te jure »"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Les volets",
+   "debut_s": 15.21,
+   "fin_s": 23.84,
+   "texte": "J'te jure ! La maison, elle est vide. Volets fermés. D'l'herbe jusque-là. J'ai r'tiré. Il est r'venu. En lobé. Franchement ? Propre.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "J'te jure ! La maison, elle est vide. Volets fermés. D'l'herbe jusque-là. J'ai r'tiré. Il est r'venu. En lobé. Franchement ? Propre.",
+     "debut_s": 15.21,
+     "fin_s": 23.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "vide",
+     "debut_s": 16.19,
+     "duree_s": 2.12,
+     "image": "On monte le long du mur : la maison, les volets clos, et lui qui saute pour voir"
+    },
+    {
+     "id": "herbe",
+     "debut_s": 18.31,
+     "duree_s": 1.18,
+     "image": "De l'herbe jusque-là"
+    },
+    {
+     "id": "retire",
+     "debut_s": 19.5,
+     "duree_s": 0.8,
+     "image": "Au ras du sol : le pied gauche, le lacet défait, il retire"
+    },
+    {
+     "id": "lobe",
+     "debut_s": 20.3,
+     "duree_s": 1.6,
+     "image": "Le lob : il frôle le lampadaire et meurt sur son pied gauche"
+    },
+    {
+     "id": "propre",
+     "debut_s": 21.9,
+     "duree_s": 1.89,
+     "image": "« Franchement ? Propre. »"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Tous les soirs",
+   "debut_s": 23.84,
+   "fin_s": 32.51,
+   "texte": "Après, c'était tous les soirs. Sous la pluie. Dans la neige. Un jour, le ballon, il était crevé. Il est r'venu… avec une rustine.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Après, c'était tous les soirs. Sous la pluie. Dans la neige. Un jour, le ballon, il était crevé. Il est r'venu… avec une rustine.",
+     "debut_s": 23.84,
+     "fin_s": 32.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "soirs",
+     "debut_s": 23.78,
+     "duree_s": 1.9,
+     "image": "Tous les soirs : le tir, le retour, l'or du couchant"
+    },
+    {
+     "id": "pluie",
+     "debut_s": 25.69,
+     "duree_s": 0.95,
+     "image": "Sous la pluie, même cadre"
+    },
+    {
+     "id": "neige",
+     "debut_s": 26.64,
+     "duree_s": 1.07,
+     "image": "Dans la neige, même cadre"
+    },
+    {
+     "id": "creve",
+     "debut_s": 27.71,
+     "duree_s": 1.9,
+     "image": "Le ballon se dégonfle comme une crêpe ; il le renvoie quand même"
+    },
+    {
+     "id": "rustine",
+     "debut_s": 29.61,
+     "duree_s": 2.84,
+     "image": "Il revient gonflé, roule jusqu'à nous et montre son étoile"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Rien",
+   "debut_s": 32.51,
+   "fin_s": 39.56,
+   "texte": "Et puis un soir, j'tire. Un, deux, trois… Rien. J'attends. Toujours rien.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Et puis un soir, j'tire. Un, deux, trois… Rien. J'attends. Toujours rien.",
+     "debut_s": 32.51,
+     "fin_s": 39.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "tire",
+     "debut_s": 32.45,
+     "duree_s": 1.9,
+     "image": "Un soir, il tire encore"
+    },
+    {
+     "id": "trois",
+     "debut_s": 34.35,
+     "duree_s": 2.21,
+     "image": "Le même décompte, sûr de lui"
+    },
+    {
+     "id": "rien",
+     "debut_s": 36.56,
+     "duree_s": 2.93,
+     "image": "Les bras tendus : rien. Il attend, le lampadaire hésite"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Alors j'grimpe",
+   "debut_s": 39.56,
+   "fin_s": 42.51,
+   "texte": "C'était pas normal. Alors j'ai grimpé.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "C'était pas normal. Alors j'ai grimpé.",
+     "debut_s": 39.56,
+     "fin_s": 42.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "normal",
+     "debut_s": 39.5,
+     "duree_s": 1.3,
+     "image": "L'oreille contre les briques"
+    },
+    {
+     "id": "grimpe",
+     "debut_s": 40.79,
+     "duree_s": 1.66,
+     "image": "Les doigts dans les briques ; la caméra passe la crête avec lui"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Les traces de roues",
+   "debut_s": 42.51,
+   "fin_s": 49.63,
+   "texte": "Derrière, y'avait un fauteuil roulant. Renversé. Et des traces de roues, partout dans l'herbe. Deux ans d'traces.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Derrière, y'avait un fauteuil roulant. Renversé. Et des traces de roues, partout dans l'herbe. Deux ans d'traces.",
+     "debut_s": 42.51,
+     "fin_s": 49.38
+    }
+   ],
+   "plans": [
+    {
+     "id": "fauteuil",
+     "debut_s": 42.45,
+     "duree_s": 3.05,
+     "image": "Un fauteuil roulant renversé, une roue tourne encore ; il saute"
+    },
+    {
+     "id": "traces",
+     "debut_s": 45.5,
+     "duree_s": 4.08,
+     "image": "Vu du ciel : deux ans de traces, comme un schéma d'entraîneur"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le gaucher",
+   "debut_s": 49.63,
+   "fin_s": 56.62,
+   "texte": "Elle était par terre. Depuis l'matin. Elle a ouvert un œil. C'est toi… le gaucher ?",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Elle était par terre. Depuis l'matin. Elle a ouvert un œil.",
+     "debut_s": 49.63,
+     "fin_s": 53.53
+    },
+    {
+     "qui": "rosa",
+     "texte": "C'est toi… le gaucher ?",
+     "debut_s": 53.88,
+     "fin_s": 56.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "terre",
+     "debut_s": 49.57,
+     "duree_s": 2.74,
+     "image": "Elle est par terre, couchée dans l'herbe ; il s'agenouille"
+    },
+    {
+     "id": "oeil",
+     "debut_s": 52.31,
+     "duree_s": 1.5,
+     "image": "Elle ouvre un œil"
+    },
+    {
+     "id": "gaucher",
+     "debut_s": 53.82,
+     "duree_s": 2.74,
+     "image": "« C'est toi… le gaucher ? »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Madame Rosa",
+   "debut_s": 56.62,
+   "fin_s": 66.83,
+   "texte": "Madame Rosa. Soixante-dix-huit ans. Gardienne de but, dans l'temps. Personne avait vu qu'elle était tombée. Moi, si. Parce que l'ballon… il est pas r'venu.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Madame Rosa. Soixante-dix-huit ans. Gardienne de but, dans l'temps. Personne avait vu qu'elle était tombée. Moi, si. Parce que l'ballon… il est pas r'venu.",
+     "debut_s": 56.62,
+     "fin_s": 66.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "rosa",
+     "debut_s": 56.56,
+     "duree_s": 2.36,
+     "image": "Madame Rosa : les gants, le but, la planche"
+    },
+    {
+     "id": "gardienne",
+     "debut_s": 58.92,
+     "duree_s": 1.75,
+     "image": "La vieille photo : elle plonge, et la couleur revient"
+    },
+    {
+     "id": "vu",
+     "debut_s": 60.68,
+     "duree_s": 1.9,
+     "image": "Du haut du mur : les gens passent, et de l'autre côté, elle est seule"
+    },
+    {
+     "id": "moi",
+     "debut_s": 62.58,
+     "duree_s": 1.22,
+     "image": "« Moi, si. »"
+    },
+    {
+     "id": "pas",
+     "debut_s": 63.8,
+     "duree_s": 2.97,
+     "image": "Le ballon est resté dans l'herbe, entre eux deux"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Plus de mur",
+   "debut_s": 66.83,
+   "fin_s": 75.49,
+   "texte": "Maintenant, y'a plus d'mur. Allez, tire ! Même mon chat, il tire plus fort ! Elle arrête tout.",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Maintenant, y'a plus d'mur.",
+     "debut_s": 66.83,
+     "fin_s": 68.75
+    },
+    {
+     "qui": "rosa",
+     "texte": "Allez, tire ! Même mon chat, il tire plus fort !",
+     "debut_s": 69.38,
+     "fin_s": 72.98
+    },
+    {
+     "qui": "adam",
+     "texte": "Elle arrête tout.",
+     "debut_s": 72.99,
+     "fin_s": 75.14
+    }
+   ],
+   "plans": [
+    {
+     "id": "boum",
+     "debut_s": 66.77,
+     "duree_s": 2.55,
+     "image": "Le mur explose brique par brique ; derrière, le jardin en fête"
+    },
+    {
+     "id": "allez",
+     "debut_s": 69.32,
+     "duree_s": 1.42,
+     "image": "« Allez, tire ! »"
+    },
+    {
+     "id": "chat",
+     "debut_s": 70.75,
+     "duree_s": 2.19,
+     "image": "« Même mon chat, il tire plus fort ! »"
+    },
+    {
+     "id": "arrete",
+     "debut_s": 72.93,
+     "duree_s": 2.5,
+     "image": "L'arrêt : le fauteuil dérape sur une roue, le gant sort le ballon de la lucarne"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 75.49,
+   "fin_s": 77.89,
+   "texte": "Et toi, tu les connais, tes voisins ?",
+   "repliques": [
+    {
+     "qui": "adam",
+     "texte": "Et toi, tu les connais, tes voisins ?",
+     "debut_s": 75.49,
+     "fin_s": 77.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 75.43,
+     "duree_s": 3.46,
+     "image": "Côte à côte sur ce qui reste du mur ; ils se retournent vers nous"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu les connais, tes voisins ?"
+}

@@ -9,7 +9,7 @@ import { toileQ } from "./quarante";
 import { UC, borne, lisse, mel, type V3 } from "./histoire";
 
 /** Quel dessin. `n` (pages) : part déjà dessinée, 0..1. */
-export type Dess = { k: "noah"; p: PoseP } | { k: "q"; i: number } | { k: "zoe"; bras?: boolean; ouverts?: number; cligne?: boolean } | { k: "soleil" | "chien"; ph: number } | { k: "toi" } | { k: "page" | "pageZoe"; n?: number };
+export type Dess = { k: "noah"; p: PoseP } | { k: "q"; i: number } | { k: "zoe"; bras?: boolean; ouverts?: number; cligne?: boolean } | { k: "soleil"; ph: number } | { k: "chien"; ph: number } | { k: "toi" } | { k: "page"; n?: number } | { k: "pageZoe"; /** corps, puis la cape en dernier ; -1 : la feuille vide, il ne reste que le nom */ n?: number; cape?: number };
 export type Forme = { /** courbure autour de la verticale (rad sur toute la largeur) */ cb?: number; /** pli à la taille (rad, > 0 vers l'avant) et sa hauteur 0..1 */ pli?: number; yp?: number; /** ondulation (u) et sa phase */ ond?: number; ph?: number; /** vrille (rad du bas au haut) */ vr?: number; /** 1 = boule de papier, 0 = à plat */ fr?: number; /** pas : les deux jambes de papier s'écartent (u) */ pas?: number; };
 export type Feuille = {
   id: string; d: Dess; /** version du trait */ b: number;
@@ -20,23 +20,25 @@ export type Feuille = {
   /** papier plein (en vol, froissé) */ plein?: boolean; /** finesse de la toile (px par unité) */ res?: number; /** projette une ombre */ ombre?: boolean;
 };
 /** Bande de papier ou trait de crayon le long d'un chemin (points et normales du monde). */
-export type Ruban = { id: string; t: "trait" | "bras"; b: number; pts: V3[]; n: V3[]; l: number; lum?: number; coul?: string; /** longueur d'un motif (u) : le trait se répète */ rep?: number; ombre?: boolean };
+export type Ruban = { id: string; t: "trait" | "bras" | "manche"; b: number; pts: V3[]; n: V3[]; l: number; lum?: number; coul?: string; /** longueur d'un motif (u) : le trait se répète */ rep?: number; ombre?: boolean };
 
 // ------------------------------------------------------------------ Les toiles, gardées en mémoire
 export type ToileA = Toile & { /** point d'ancrage (sol, axe du corps) */ cx: number; cy: number };
 const memo = new Map<string, ToileA>();
 export const cleDe = (d: Dess, b: number): string => `${JSON.stringify(d)}|${b}`;
 const page = (b: number, n: number): Toile => { // la feuille de Zoé : NOAH écrit de travers, un cœur, le sol en herbe
-  const M = new Main(1, b); bonhomme(M, { x: 84, y: 22, bras: [2.5, 0.7, -0.35], doigts: 5, jambes: [30, 42], bouche: "sourire" }); M.mot("NOAH", 18, 196, 24, CR.rouge, 3.4, [0]); M.colorie(coeurP(142, 208, 11), CR.rose, { pas: 1.8 });
+  const M = new Main(1, b); bonhomme(M, { x: 84, y: 22, bras: [2.5, 0.7, -0.35], doigts: 5, jambes: [42, 30], bouche: "sourire" }); M.mot("NOAH", 18, 196, 24, CR.rouge, 3.4, [0]); M.colorie(coeurP(142, 208, 11), CR.rose, { pas: 1.8 });
   for (let i = 0; i < 26; i++) M.trait([[6 + i * 6, 8], [4 + i * 6.1, 20 + 5 * (i % 3)]], CR.herbe, 3, { passes: 1 }); const k = Math.max(1, Math.round(M.ops.length * borne(n))); return { w: 168, h: 232, dx: 0, dy: 0, ops: n >= 1 ? M.ops : M.ops.slice(0, k) }; };
-const pageZoe = (b: number, n: number): Toile => { const Z = toileZoe(b), dx = 24, dy = 22, ops: Op[] = Z.ops.map((o) => ({ ...o, p: o.p.map((v, i) => v + (i % 2 ? dy : dx)) })), M = new Main(9, b, 1.5); M.mot("ZOÉ", 44, 190, 24, CR.vert, 3.4); return { w: 168, h: 232, dx: 0, dy: 0, ops: [...ops, ...M.ops].slice(0, Math.max(1, Math.round((ops.length + M.ops.length) * borne(n)))) }; };
+const pageZoe = (b: number, n: number, cape: number): Toile => { // la cape se colorie en dernier, mais passe dessous
+  const Z = toileZoe(b), dec = (o: Op): Op => ({ ...o, p: o.p.map((v, i) => v + (i % 2 ? 22 : 24)) }), C = Z.ops.slice(0, Z.nc).map(dec), R = Z.ops.slice(Z.nc).map(dec), M = new Main(9, b, 1.5); M.mot("ZOÉ", 44, 190, 24, CR.vert, 3.4);
+  return { w: 168, h: 232, dx: 0, dy: 0, ops: n < 0 ? M.ops : [...C.slice(0, Math.round(C.length * borne(cape))), ...R.slice(0, Math.max(1, Math.round(R.length * borne(n)))), ...(n >= 1 ? M.ops : [])] }; };
 export function toileDe(d: Dess, b: number): ToileA {
   const cle = cleDe(d, b); let q = memo.get(cle); if (q) { memo.delete(cle); memo.set(cle, q); return q; }
   if (d.k === "noah") q = { ...toileNoah(d.p, b), cx: LARG / 2, cy: 0.6 };
   else if (d.k === "q") { const v = toileQ(d.i, b), r = toileQ(d.i, 0); q = { ...v, cx: r.w / 2 + (v.dx - r.dx), cy: 1 + (v.dy - r.dy) }; }
   else if (d.k === "zoe") q = { ...toileZoe(b, { bras: d.bras, ouverts: d.ouverts, cligne: d.cligne }), cx: 60, cy: 1 };
   else if (d.k === "soleil") q = { ...toileSoleil(d.ph, b), cx: 60, cy: 1 }; else if (d.k === "chien") q = { ...toileChien(d.ph, b), cx: 62, cy: 1 };
-  else if (d.k === "toi") q = { ...toileToi(b), cx: 50, cy: 2 }; else { const v = d.k === "page" ? page(b, d.n ?? 1) : pageZoe(b, d.n ?? 1); q = { ...v, cx: v.w / 2, cy: v.h / 2 }; }
+  else if (d.k === "toi") q = { ...toileToi(b), cx: 50, cy: 2 }; else { const v = d.k === "page" ? page(b, d.n ?? 1) : pageZoe(b, d.n ?? 1, d.cape ?? 1); q = { ...v, cx: v.w / 2, cy: v.h / 2 }; }
   memo.set(cle, q); if (memo.size > 260) memo.delete(memo.keys().next().value as string); return q;
 }
 export const HAUTEUR = HAUT * UC;
@@ -88,12 +90,12 @@ export function proxys(L: ListeO, F: Feuille[], R: Ruban[]): void {
     const T = toileDe(f.d, f.b), C = cadreDe(f), l = C.x[1] - C.x[0], h = C.y[1] - C.y[0], M = repF(f), pas = f.res && f.res >= 5 ? 2.6 : 5.5, m = mosaique(T, cleDe(f.d, f.b), pas), lum = 0.72 + 0.3 * (f.lum ?? 0.2), N = [m.nx, m.ny];
     const pt3 = (u: number, v: number): V3 => plier(f.f ?? {}, mel(C.x[0], C.x[1], u), mel(C.y[0], C.y[1], v), C.x[0], l, C.y[0], h);
     const boite = (u0: number, u1: number, v0: number, v1: number, c: string, dz = 0) => { const a = pt3(u0, (v0 + v1) / 2), b = pt3(u1, (v0 + v1) / 2), d = pt3((u0 + u1) / 2, v0), e = pt3((u0 + u1) / 2, v1), X = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), Y = new THREE.Vector3(e[0] - d[0], e[1] - d[1], e[2] - d[2]), lx = X.length() || 1e-3, ly = Y.length() || 1e-3; X.normalize(); const Z = X.clone().cross(Y.normalize()).normalize(), Y2 = Z.clone().cross(X), q = new THREE.Matrix4().makeBasis(X.multiplyScalar(lx * 1.04), Y2.multiplyScalar(ly * 1.04), Z.multiplyScalar(0.012)).setPosition((a[0] + b[0]) / 2 + Z.x * dz, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 + (dz ? dz : 0)); L.b.push({ m: M.clone().multiply(q), c, k: "lum", lum, nom: false }); };
-    if (f.carte || f.plein || (f.f?.fr ?? 0) > 0.4) { const n = f.carte && !(f.f?.fr ?? 0) ? 1 : 6; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) boite(i / n, (i + 1) / n, j / n, (j + 1) / n, "#FFFDF6", f.carte ? -0.012 : 0); }
+    if (f.carte || f.plein || (f.f?.fr ?? 0) > 0.4) { const n = f.carte && !(f.f?.fr ?? 0) && !(f.f?.cb ?? 0) && !(f.f?.ond ?? 0) ? 1 : 6; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) boite(i / n, (i + 1) / n, j / n, (j + 1) / n, "#FFFDF6", f.carte ? -0.012 : 0); }
     if ((f.f?.fr ?? 0) > 0.7) continue;
     for (let j = 0; j < N[1]; j++) for (let i = 0; i < N[0]; ) { const c = m.c[j * N[0] + i]; let k = i + 1; while (k < N[0] && m.c[j * N[0] + k] === c && k - i < 4) k++; if (c) { const U = (x: number) => (x / N[0] - C.u[0]) / (C.u[1] - C.u[0]), V = (y: number) => (y / N[1] - C.v[0]) / (C.v[1] - C.v[0]); boite(U(i), U(k), V(j), V(j + 1), c); } i = k; }
   }
-  for (const r of R) for (let i = 0; i + 1 < r.pts.length; i++) { const a = r.pts[i], b = r.pts[i + 1], Y = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), ly = Y.length(); if (ly < 1e-4) continue; const Z = new THREE.Vector3(...r.n[i]).normalize(), X = Y.clone().normalize().cross(Z).normalize(), m = new THREE.Matrix4().makeBasis(X.multiplyScalar(r.l * (r.t === "trait" ? 0.8 : 0.9)), Y.multiplyScalar(1.05), Z.multiplyScalar(0.014)).setPosition((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); L.b.push({ m, c: r.coul ?? (r.t === "trait" ? CR.rouge : i > r.pts.length * 0.86 ? CR.brun : CR.peau), k: "lum", lum: 0.9, nom: false }); }
+  for (const r of R) for (let i = 0; i + 1 < r.pts.length; i++) { const a = r.pts[i], b = r.pts[i + 1], Y = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), ly = Y.length(); if (ly < 1e-4) continue; const Z = new THREE.Vector3(...r.n[i]).normalize(), X = Y.clone().normalize().cross(Z).normalize(), m = new THREE.Matrix4().makeBasis(X.multiplyScalar(r.l * (r.t === "trait" ? 0.8 : 0.9)), Y.multiplyScalar(1.05), Z.multiplyScalar(0.014)).setPosition((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); L.b.push({ m, c: r.coul ?? (r.t === "trait" ? CR.rouge : i > r.pts.length * 0.84 ? CR.brun : r.t === "manche" ? CR.gris : CR.peau), k: "lum", lum: 0.9, nom: false }); }
 }
 /** Toiles des rubans. */
-export const toileR = (t: Ruban["t"], b: number): Toile => (t === "bras" ? toileBras(b) : toileTrait(b));
+export const toileR = (t: Ruban["t"], b: number): Toile => (t === "trait" ? toileTrait(b) : toileBras(b, t === "manche" ? CR.gris : CR.peau));
 export { bx, ajuste, type PoseP, type Toile };

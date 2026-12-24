@@ -31,9 +31,9 @@ export const PLANS_ASCENSEUR: PlanGen[] = [
   // 3. C'EST DES ÂGES
   P("s3p1", "la tour : la cabine monte comme une étincelle", 2, 0, (c) => { const k = lisse(Math.min(1, c.t / 1.25)); return v(m3([3.4, 3.2, 27], [2.6, 9, 33], k), m3([0, 8.5, 0], [0, 17, 0], k), 52, 0.5, 0.5, { flou: 0.02 }); }),
   P("s3p2", "« faut faire gaffe » : ÉTAGES perd deux lettres", 2, 5, (c) => { const e = E(N(c)); return v(plus(m3([0.5, 1.9, 9.1], [0.2, 2.1, 8.5], pose(c, 0.9)), secousse(c.T, 0.03 * fen(c.T, e.lettres + 0.6, e.lettres + 0.66, e.lettres + 0.8, e.lettres + 1.1))), [0.32, 2.35, 0], 51, 0.5, 0.49, { flou: 0.05 }); }),
-  P("s3p3", "une mamie entre ; un bébé ressort, le chapeau à voilette de travers", 2, 8, (c) => { const k = k01(c.t, 0.66, 1.05); return v(m3([0.6, 2.0, 7.9], [0.5, 1.15, 5.2], k), m3([0.4, 2.35, 0], [0.38, 1.05, 0], k), 53, 0.5, mel(0.49, 0.47, k), { flou: 0.03 }); }),
-  P("s3p4", "un facteur entre ; il ressort, cheveux blancs, ravi", 2, 11, (c) => v(m3([-0.7, 1.6, 7.7], [-0.45, 1.7, 7.3], lisse(c.p)), [0.36, 2.25, 0], 54, 0.5, 0.49, { flou: 0.03 })),
-  P("s3p5", "un ado entre ; il ressort avec du ventre et un pull de Noël", 2, 15, (c) => v(m3([1.1, 2.1, 7.8], [0.75, 2.0, 7.2], lisse(c.p)), [0.42, 2.25, 0], 54, 0.5, 0.49, { flou: 0.03 })),
+  P("s3p3", "une mamie entre ; un bébé ressort, le chapeau à voilette de travers", 2, 8, (c) => { const k = k01(c.t, 0.66, 1.05); return v(m3([0.6, 2.0, 7.9], [0.5, 1.15, 5.2], k), m3([0.78, 2.35, 0], [0.38, 1.05, 0], k), 54, 0.5, mel(0.49, 0.47, k), { flou: 0.03 }); }),
+  P("s3p4", "un facteur entre ; il ressort, cheveux blancs, ravi", 2, 11, (c) => v(m3([-0.7, 1.6, 7.7], [-0.45, 1.7, 7.3], lisse(c.p)), [0.7, 2.3, 0], 56, 0.5, 0.49, { flou: 0.03 })),
+  P("s3p5", "un ado entre ; il ressort avec du ventre et un pull de Noël", 2, 15, (c) => v(m3([1.1, 2.1, 7.8], [0.75, 2.0, 7.2], lisse(c.p)), [0.74, 2.3, 0], 57, 0.5, 0.49, { flou: 0.03 })),
   // 4. LE DIX
   P("s4p1", "papa marche, les yeux dans l'écran", 3, 0, (c) => { const k = lisse(c.p); return v(m3([-0.95, 1.7, 3.6], [-0.2, 1.7, 2.6], k), m3([-0.7, 1.55, -2.3], [0.72, 1.55, -3.2], k), 47, 0.5, 0.47, { flou: 0.15, chaud: 0.0, sat: 1.08 }); }),
   P("s4p2", "sa main part toute seule vers le tableau", 3, 5, (c) => v(m3([0.4, 1.75, 1.35], [0.6, 1.75, 0.95], lisse(c.p)), [1.25, 1.55, -3.7], 48, 0.5, 0.47, { flou: 0.12, chaud: 0.0 })),
@@ -57,10 +57,10 @@ export const PLANS_ASCENSEUR: PlanGen[] = [
   P("s8p1", "il rit la tête en arrière : le couloir s'allume, porte après porte", 7, 0, (c) => { const k = lisse(c.p); return v(m3([0.45, 1.25, 1.15], [0.1, 1.55, 0.45], k), m3([-0.2, 1.05, 5.4], [-0.1, 1.45, 5.4], k), mel(46, 50, k), 0.5, mel(0.5, 0.52, k), { flou: 0.04 }); }),
   P("s8p2", "elle s'arrête de courir pour l'écouter", 7, 6, (c) => v(m3([-0.2, 1.55, -1.1], [0.12, 1.5, -0.8], lisse(c.p)), [0.12, 1.2, 5], 47, 0.5, 0.52, { flou: 0.3 })),
   // 9. PROMIS
-  P("s9p1", "dos à dos dans la cabane, une lampe de poche", 8, 0, (c) => v(m3([0.5, 1.45, 6.7], [0.25, 1.35, 6.2], lisse(c.p)), [0, 1.05, 0], 46, 0.5, 0.52, { flou: 0.3, vig: 0.22 })),
-  P("s9p2", "« avec mes enfants » : elle ne dit rien", 8, 5, (c) => v(m3([-0.55, 1.3, 6.3], [-0.3, 1.25, 5.8], lisse(c.p)), [0.03, 1.0, 0], 46, 0.5, 0.52, { flou: 0.4, vig: 0.22 })),
-  P("s9p3", "« Promis » : il crache dans sa main et la tend", 8, 13, (c) => v(m3([0.35, 1.35, 6.0], [0.2, 1.3, 5.6], lisse(c.p)), [0, 0.95, 0.1], 46, 0.5, 0.52, { flou: 0.35, vig: 0.22 })),
-  P("s9p4", "« Aïe »", 8, 14, (c) => { const e = E(N(c)), k = k01(c.T, e.serre - 0.45, e.serre - 0.05), q = teteDe(N(c), c.T, "maya"); return v(m3(plus(q, [-0.75, 0.05, 2.75]), [0.12, 1.3, 5.6], k), m3(plus(q, [-0.12, -0.18, 0]), [0, 0.95, 0.1], k), mel(44, 46, k), 0.5, mel(0.44, 0.52, k), { flou: mel(0.6, 0.35, k), vig: 0.22 }); }),
+  P("s9p1", "dos à dos dans la cabane, une lampe de poche", 8, 0, (c) => v(m3([0.5, 1.45, 6.7], [0.25, 1.35, 6.2], lisse(c.p)), [0, 1.05, 0], 46, 0.5, 0.56, { flou: 0.3, vig: 0.22 })),
+  P("s9p2", "« avec mes enfants » : elle ne dit rien", 8, 5, (c) => v(m3([-0.55, 1.3, 6.3], [-0.3, 1.25, 5.8], lisse(c.p)), [0.03, 1.0, 0], 46, 0.5, 0.56, { flou: 0.4, vig: 0.22 })),
+  P("s9p3", "« Promis » : il crache dans sa main et la tend", 8, 13, (c) => v(m3([0.35, 1.35, 6.0], [0.2, 1.3, 5.6], lisse(c.p)), [0, 0.95, 0.1], 46, 0.5, 0.56, { flou: 0.35, vig: 0.22 })),
+  P("s9p4", "« Aïe »", 8, 14, (c) => { const e = E(N(c)), k = k01(c.T, e.serre - 0.45, e.serre - 0.05), q = teteDe(N(c), c.T, "maya"); return v(m3(plus(q, [-0.75, 0.05, 2.75]), [0.12, 1.3, 5.6], k), m3(plus(q, [-0.12, -0.18, 0]), [0, 0.95, 0.1], k), mel(44, 46, k), 0.5, mel(0.44, 0.56, k), { flou: mel(0.6, 0.35, k), vig: 0.22 }); }),
   // 10. IL ÉTAIT TARD
   P("s10p1", "la tour, le soir", 9, 0, (c) => { const k = lisse(Math.min(1, c.t / 1.3)); return v(m3([-3.4, 11, 34], [-2.6, 8, 31], k), m3([0, 18, 0], [0, 15, 0], k), 52, 0.5, 0.5, { flou: 0.02 }); }),
   P("s10p2", "il bâille contre son bras ; elle appuie sur le quarante-deux", 9, 3, (c) => v(m3([0.35, 1.7, 1.6], [0.1, 1.65, 1.1], lisse(c.p)), [-0.36, 1.35, -3.9], 49, 0.5, 0.51, { flou: 0.15 })),

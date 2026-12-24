@@ -46,7 +46,7 @@ export function poisson(L: ListeO, M: M4, T: number): void {
 /** Bassin vivant : la surface, les ronds, les petits jets. */
 function fontaine(L: ListeO, T: number, calme: number): void {
   cy(L, [BASSIN[0], Y_EAU - 0.02, BASSIN[2]], [2 * (RB - LB) + 0.04, 0.03, 2 * (RB - LB) + 0.04], "#5AB8E8", "lisse", undefined, null, undefined, N);
-  for (let i = 0; i < 26; i++) { const a = alea(i) * 2 * PI + 0.2 * h(T, 0.8, i), r = 0.4 + 1.25 * alea(i * 3); X(L, [BASSIN[0] + r * Math.sin(a), Y_EAU + 0.003, BASSIN[2] + r * Math.cos(a)], [0.3 + 0.1 * h(T, 3, i), 0.012, 0.045], "#C8EEFC", "lisse", null, [0, 0.4 * h(T, 1, i), 0]); }
+  for (let i = 0; i < 26; i++) { const a = alea(i) * 2 * PI + 0.2 * h(T, 0.8, i), r = 0.4 + 1.12 * alea(i * 3); X(L, [BASSIN[0] + r * Math.sin(a), Y_EAU + 0.003, BASSIN[2] + r * Math.cos(a)], [0.3 + 0.1 * h(T, 3, i), 0.012, 0.045], "#C8EEFC", "lisse", null, [0, 0.4 * h(T, 1, i), 0]); }
   for (let j = 0; j < 8; j++) { const a = (j / 8) * 2 * PI + 0.2; for (let i = 0; i < 7; i++) { const u = (i / 7 + T * 1.25) % 1, r = 0.12 + 1.05 * u, y = 2.1 + 1.5 * u - 3.25 * u * u; sp(L, [BASSIN[0] + r * Math.sin(a), y, BASSIN[2] - 0.55 + r * Math.cos(a)], [0.09, 0.15, 0.09], i % 2 ? "#A8E2FA" : "#DCF5FF", "lisse"); } } void calme;
 }
 
@@ -117,7 +117,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   // ---------------------------------------------------------------- 7. la fontaine
   if (plaza && p !== "ballet") {
     fontaine(L, T, 0); const u = eau(d, T); if (T < 200 && (p === "fontaine" || p === "trempee")) gerbe(L, u, cam);
-    if (p === "trempee" || T >= 200) for (let i = 0; i < 5; i++) { const r = ((T * 0.8 + i / 5) % 1) * 0.9 + 0.35; for (let j = 0; j < 16; j++) { const a = (j / 16) * 2 * PI; X(L, [DANS[0] + r * Math.sin(a), Y_EAU + 0.006, DANS[2] + r * 0.9 * Math.cos(a)], [0.17 * r + 0.05, 0.012, 0.035], "#DCF5FF", "lisse", null, [0, a, 0]); } }
+    if (p === "trempee" || T >= 200) for (let i = 0; i < 5; i++) { const r = ((T * 0.8 + i / 5) % 1) * 0.9 + 0.35; for (let j = 0; j < 16; j++) { const a = (j / 16) * 2 * PI, x = DANS[0] + r * Math.sin(a), z = DANS[2] + r * 0.9 * Math.cos(a); if (Math.hypot(x - BASSIN[0], z - BASSIN[2]) > RB - LB - 0.16) continue; /* l'onde s'arrête au rebord */ X(L, [x, Y_EAU + 0.006, z], [0.17 * r + 0.05, 0.012, 0.035], "#DCF5FF", "lisse", null, [0, a, 0]); } }
     // le poisson : il passe, consterné ; puis il retombe sur la tête de Kenza
     if (p === "fontaine") { const v = k01(T, e.plouf + 0.1, e.fc(p) + 0.5), x = mel(-1.75, 1.5, v), y = 1.6 + 2.2 * Math.sin(v * PI * 0.86 + 0.2); poisson(L, tr(null, [x, y, 1.75], [0, face([x, y, 1.75], cam) * 0.6, 0.5 - 0.9 * v], 0.95), T * 0.35); }
     if (K && (p === "trempee" || p === "ditbien")) { const a = T >= 200 ? 1 : p === "ditbien" ? 1 : k01(T, e.retombe + 0.2, e.retombe + 0.55) ** 2, H = pt(K.sq.tete, [0, 1.08, 0.08]), M = tr(null, [H[0] + 0.5 * (1 - a), mel(4.2, H[1] + 0.05 * Math.abs(h(T, 6)), a), H[2] + 0.1], [0, -0.25, 0.08 * h(T, 7) + 0.6 * (1 - a)], 0.98); poisson(L, M, T); }

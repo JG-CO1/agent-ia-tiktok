@@ -21,7 +21,13 @@ export const texCadran = (): THREE.CanvasTexture => texture("asc-cadran", 800, 4
   for (let i = 0; i <= 20; i++) { const a = PI + (PI * (i + 0.5)) / 21, r = i % 4 ? 346 : 326; c.lineWidth = i % 4 ? 6 : 12; c.beginPath(); c.moveTo(400 + Math.cos(a) * 366, 420 + Math.sin(a) * 366); c.lineTo(400 + Math.cos(a) * r, 420 + Math.sin(a) * r); c.stroke(); }
   ["1", "20", "40", "60", "80", "100"].forEach((s, i) => { const a = PI + (PI * (i * 4 + 0.5)) / 21; ecrire(c, s, 400 + Math.cos(a) * 268, 420 + Math.sin(a) * 268 + (i === 0 || i === 5 ? -10 : 4), 110, 72, "#4A2A10"); });
 });
-export const texLettre = (l: string): THREE.CanvasTexture => texture(`asc-let-${l}`, 200, 240, (c) => { c.fillStyle = "#1E3A5E"; c.fillRect(0, 0, 200, 240); c.strokeStyle = "#F2C860"; c.lineWidth = 12; c.strokeRect(10, 10, 180, 220); ecrire(c, l, 100, 130, 150, 190, "#FFE9B0"); });
+export const texLettre = (l: string): THREE.CanvasTexture => texture(`asc-let-${l}`, 200, 240, (c) => { c.fillStyle = "#1E3A5E"; c.fillRect(0, 0, 200, 240); c.strokeStyle = "#F2C860"; c.lineWidth = 12; c.strokeRect(10, 10, 180, 220); if (l !== "Â") { ecrire(c, l, 100, 130, 150, 190, "#FFE9B0"); return; } ecrire(c, "A", 100, 148, 150, 158, "#FFE9B0"); c.strokeStyle = "#FF4A3A"; c.lineWidth = 22; c.lineJoin = "round"; c.beginPath(); c.moveTo(56, 72); c.lineTo(100, 32); c.lineTo(144, 72); c.stroke(); });
+/** Une plume : tuyau et barbes, sur fond transparent. */
+export const texPlume = (): THREE.CanvasTexture => texture("asc-plume", 160, 360, (c) => {
+  c.clearRect(0, 0, 160, 360); c.fillStyle = "#FFFFFF"; c.beginPath(); c.moveTo(84, 300); c.bezierCurveTo(10, 250, 6, 110, 96, 8); c.bezierCurveTo(160, 90, 158, 230, 84, 300); c.fill();
+  c.strokeStyle = "#D6D2E2"; c.lineWidth = 4; for (let i = 0; i < 11; i++) { const y = 70 + i * 20; c.beginPath(); c.moveTo(88, y + 14); c.lineTo(88 - 46 + Math.abs(i - 5) * 4, y - 8); c.moveTo(88, y + 14); c.lineTo(88 + 42 - Math.abs(i - 5) * 4, y - 8); c.stroke(); }
+  c.strokeStyle = "#E8DCC0"; c.lineWidth = 9; c.beginPath(); c.moveTo(92, 40); c.quadraticCurveTo(96, 200, 76, 352); c.stroke();
+});
 /** Écran allumé : des lignes floues qui défilent (rien de lisible, aucune interface réelle). */
 export const texFlou = (ph: number): THREE.CanvasTexture => texture(`asc-flou-${ph}`, 180, 330, (c) => {
   const g = c.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, "#BFE0FF"); g.addColorStop(1, "#6FA8F8"); c.fillStyle = g; c.fillRect(0, 0, 180, 330); c.fillStyle = "rgba(255,255,255,0.75)";

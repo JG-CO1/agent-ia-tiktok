@@ -17,9 +17,9 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 8 | Longue Albert Einstein (9 min 44) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
 | 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | **livré le 24 déc.** : `output/video_A_metro`, `output/video_B_regle_24`, `output/video_C_hoquet` ; contrôles sans alerte grave, 6 miniatures | |
 | 10 | Longue Léonard de Vinci (8 min 38) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com (autres sites bloqués par le réseau) |
-| 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | voix faites, les trois décors finis : prêt à rendre | |
+| 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | **livré le 24 déc.** : `output/video_A_mur`, `output/video_B_regle_25`, `output/video_C_objets` ; contrôles sans alerte grave, 6 miniatures | |
 | 12 | Longue Mozart | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com |
-| 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix et régie faites, les trois décors et les six miniatures finis : prêt à rendre | |
+| 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix, décors et six miniatures finis : **rendu en cours** | |
 | 14 | Longue Usain Bolt | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com et Guinness World Records |
 | 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites ; les trois décors et les six miniatures finis : prêt à rendre | |
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix faites, les trois décors finis et relus en vraie lumière, six miniatures prêtes : prêt à rendre | |
