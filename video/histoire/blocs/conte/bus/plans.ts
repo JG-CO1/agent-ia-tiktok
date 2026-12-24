@@ -56,5 +56,5 @@ export const PLANS_BUS: PlanGen[] = [
   P("ligne", "On a fait toute la ligne", 10, 12, (c) => v([mel(2.6, -0.9, lisse(c.p)), mel(1.5, 2.2, lisse(c.p)), mel(-7.6, -6.2, lisse(c.p))], [0.1, 2.15, 0.6], 54, RUE, { sy: 0.44, flou: 0.0012 })),
   P("encore", "Il s'arrête encore, 20 h 12", 11, 0, (c) => v([mel(0.95, 0.5, lisse(c.p)), mel(2.4, 3.7, lisse(c.p)), mel(-7.5, -7.2, lisse(c.p))], [0.2, 1.6, -1.6], 60, NUIT, { sy: 0.45, flou: 0.0008 })),
   P("tous", "Tout le bus me fait coucou", 11, 8, (c) => v([mel(-0.45, 0.2, lisse(c.p)), mel(4.05, 3.85, c.p), mel(-7.2, -6.5, lisse(c.p))], [0.06, 1.8, -0.8], 58, NUIT, { sy: 0.44, flou: 0.0006 })),
-  P("question", "Et toi, qui parle de toi quand t'es pas là ?", 12, 0, (c) => { const k = lisse(c.p); return v([mel(-0.15, 0.3, k), 1.7, mel(-7.0, -6.1, k)], [0.5, 1.45, -1.9], mel(57, 54, k), NUIT, { sy: 0.415, flou: 0.0016 }); }),
+  P("question", "Et toi, qui parle de toi quand t'es pas là ?", 12, 0, (c) => { const k = lisse(c.p); return v([mel(-0.15, -0.95, k), mel(1.7, 1.9, k), mel(-7.1, -6.3, k)], [mel(0.12, 0.05, k), 1.45, -1.9], mel(60, 56, k), NUIT, { sy: 0.415, flou: 0.0012 }); }),
 ];

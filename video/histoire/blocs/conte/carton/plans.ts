@@ -53,7 +53,7 @@ export const PLANS_CARTON: PlanGen[] = [
   // 13 — tu m'fais mes lacets ? plus tard, Mia !
   P("lacets", "Mes lacets ?", 3, 20, (c) => v(plus([mel(0.6, 0.35, lisse(c.p)), mel(1.55, 1.7, lisse(c.p)), mel(4.9, 6.3, lisse(c.p))], boum(c.T, E(D(c)).lacet, 0.08)), [-0.12, 1.25, -0.8], 48, DEDANS, { sy: 0.53, focus: 6.4, flou: 0.0024 })),
   // 14 — elle râle même pas
-  P("rale", "Elle râle même pas", 4, 0, (c) => v([mel(0.9, 0.5, lisse(c.p)), mel(2.0, 1.9, lisse(c.p)), mel(1.7, 1.3, lisse(c.p))], [0.45, 1.0, -2.5], 44, DEDANS, { sy: 0.52 })),
+  P("rale", "Elle râle même pas", 4, 0, (c) => v([mel(0.9, 0.5, lisse(c.p)), mel(2.0, 1.9, lisse(c.p)), mel(1.7, 1.3, lisse(c.p))], [0.45, 1.0, -2.5], 44, DEDANS, { sy: 0.42 })),
   // 15 — elle s'en va, le lacet qui traîne
   P("senva", "Elle s'en va", 4, 4, (c) => { const z = suit(jMia(D(c)), c.T, EM).p[2]; return v([mel(-0.6, -0.35, lisse(c.p)), mel(1.0, 1.25, lisse(c.p)), z + mel(3.7, 4.2, lisse(c.p))], [0.12, 0.95, z], 46, DEDANS, { sy: 0.52 }); }),
   // 16 — j'croyais qu'elle les jetait
@@ -77,25 +77,25 @@ export const PLANS_CARTON: PlanGen[] = [
   // 25 — toute petite
   P("petite", "Toute p'tite", 8, 0, (c) => v([mel(-0.4, -0.7, lisse(c.p)), mel(5.6, 7.6, lisse(c.p)), mel(4.3, 4.0, lisse(c.p))], [0.45, 0.6, 0.1], mel(48, 52, lisse(c.p)), NUIT, { sy: 0.53 })),
   // 26 — le tout premier, tout en bas de la tour
-  P("premier", "Le tout premier", 8, 5, (c) => v(plus([mel(0.0, 0.3, lisse(c.p)), mel(1.55, 1.75, lisse(c.p)), mel(5.7, 6.4, lisse(c.p))], boum(c.T, E(D(c)).boum, 0.07)), [mel(0.8, 0.72, lisse(c.p)), mel(1.05, 1.25, lisse(c.p)), -0.3], mel(52, 54, lisse(c.p)), NUIT, { sy: 0.55 })),
+  P("premier", "Le tout premier", 8, 5, (c) => v(plus([mel(0.0, 0.3, lisse(c.p)), mel(1.55, 1.75, lisse(c.p)), mel(5.7, 6.4, lisse(c.p))], boum(c.T, E(D(c)).boum, 0.07)), [mel(0.8, 0.72, lisse(c.p)), mel(1.05, 1.25, lisse(c.p)), -0.3], mel(52, 54, lisse(c.p)), NUIT, { sy: 0.46 })),
   // 27 — elle l'ouvre : tout s'allume
-  P("ouvert", "Elle l'ouvre", 8, 10, (c) => v([mel(0.55, 0.45, lisse(c.p)), mel(1.65, 1.9, lisse(c.p)), mel(5.2, 6.0, lisse(c.p))], [mel(0.95, 0.75, lisse(c.p)), mel(1.1, 1.35, lisse(c.p)), -0.2], 50, OR, { sy: 0.54 })),
+  P("ouvert", "Elle l'ouvre", 8, 10, (c) => v([mel(0.55, 0.45, lisse(c.p)), mel(1.65, 1.9, lisse(c.p)), mel(5.2, 6.0, lisse(c.p))], [mel(0.95, 0.75, lisse(c.p)), mel(1.1, 1.35, lisse(c.p)), -0.2], 50, OR, { sy: 0.47 })),
   // 28 — les bulles : tout ce qui n'a pas eu lieu
-  P("bulles", "Les moments pas vécus", 9, 0, (c) => v([mel(0.3, 0.6, lisse(c.p)), mel(1.6, 1.75, lisse(c.p)), mel(5.8, 6.6, lisse(c.p))], [0.6, mel(1.7, 2.1, lisse(c.p)), -0.4], mel(54, 58, lisse(c.p)), OR, { sy: 0.57, flou: 0.002 })),
+  P("bulles", "Les moments pas vécus", 9, 0, (c) => v([mel(0.3, 0.6, lisse(c.p)), mel(1.6, 1.75, lisse(c.p)), mel(5.8, 6.6, lisse(c.p))], [0.6, mel(1.7, 2.1, lisse(c.p)), -0.4], mel(54, 58, lisse(c.p)), OR, { sy: 0.52, flou: 0.002 })),
   // 29 — une paire de lacets (seul gros plan, 1,3 s)
-  P("paire", "Des lacets", 9, 3, (c) => v([mel(0.7, 0.5, lisse(c.p)), mel(0.98, 0.88, lisse(c.p)), mel(3.0, 2.7, lisse(c.p))], [-0.02, 0.47, 0.3], 36, OR, { sy: 0.47, gros: true, flou: 0.005 })),
+  P("paire", "Des lacets", 9, 3, (c) => v([mel(0.7, 0.5, lisse(c.p)), mel(0.98, 0.88, lisse(c.p)), mel(3.0, 2.7, lisse(c.p))], [0.1, 0.44, 0.3], 36, OR, { sy: 0.44, gros: true, flou: 0.005 })),
   // 30 — à genoux
-  P("genoux", "À genoux", 10, 0, (c) => v([mel(0.55, 0.2, lisse(c.p)), mel(1.55, 1.4, lisse(c.p)), mel(5.6, 5.2, lisse(c.p))], [0.14, 1.08, 0.15], 44, OR, { sy: 0.53 })),
+  P("genoux", "À genoux", 10, 0, (c) => v([mel(0.55, 0.2, lisse(c.p)), mel(1.55, 1.4, lisse(c.p)), mel(5.6, 5.2, lisse(c.p))], [0.14, 1.08, 0.15], 44, OR, { sy: 0.47 })),
   // 31 — tu fais la boucle, et l'autre : la caméra au ras du sol
-  P("boucle", "La boucle", 10, 6, (c) => v([mel(-0.15, 0.3, lisse(c.p)), mel(0.66, 0.52, lisse(c.p)), mel(4.7, 4.2, lisse(c.p))], [0.14, 1.0, 0.2], 48, OR, { sy: 0.52 })),
+  P("boucle", "La boucle", 10, 6, (c) => v([mel(-0.15, 0.3, lisse(c.p)), mel(0.66, 0.52, lisse(c.p)), mel(4.7, 4.2, lisse(c.p))], [0.14, 1.0, 0.2], 48, OR, { sy: 0.45 })),
   // 32 — comme ça ? la langue tirée… réussi
-  P("commeca", "Comme ça ?", 10, 14, (c) => v([mel(0.3, -0.1, lisse(c.p)), mel(1.1, 1.3, lisse(c.p)), mel(4.5, 5.0, lisse(c.p))], [0.12, mel(1.02, 1.15, lisse(c.p)), 0.15], 47, OR, { sy: 0.53 })),
+  P("commeca", "Comme ça ?", 10, 14, (c) => v([mel(0.3, -0.1, lisse(c.p)), mel(1.1, 1.3, lisse(c.p)), mel(4.5, 5.0, lisse(c.p))], [0.12, mel(1.02, 1.15, lisse(c.p)), 0.15], 47, OR, { sy: 0.47 })),
   // 33 — deux cent onze
   P("onze", "Deux cent onze", 11, 0, (c) => v([mel(-0.5, -0.9, lisse(c.p)), mel(1.8, 1.7, lisse(c.p)), mel(6.8, 6.3, lisse(c.p))], [-1.08, 1.25, -0.4], 53, NUIT, { sy: 0.54 })),
   // 34 — un par soir
   P("soirs", "Tous les soirs", 11, 6, (c) => v([mel(0.6, 0.1, lisse(c.p)), mel(1.75, 1.6, lisse(c.p)), mel(5.2, 4.5, lisse(c.p))], [-0.12, 1.3, -0.7], 48, NUIT, { sy: 0.53 })),
   // 35 — la ville rouvre ses cartons : la promenade, enfin
-  P("ville", "Promenade !", 12, 0, (c) => v([mel(-0.9, -0.6, lisse(c.p)), mel(1.5, 1.6, lisse(c.p)), mel(5.6, 6.6, lisse(c.p))], [mel(0.35, -0.35, lisse(c.p)), 1.3, mel(-5.0, -1.8, lisse(c.p))], 50, JOUR, { sy: 0.54 })),
+  P("ville", "Promenade !", 12, 0, (c) => v([mel(-0.9, -0.6, lisse(c.p)), mel(1.5, 1.6, lisse(c.p)), mel(5.6, 6.6, lisse(c.p))], [mel(0.35, -0.35, lisse(c.p)), 1.3, mel(-5.0, -1.8, lisse(c.p))], 50, JOUR, { sx: mel(0.56, 0.74, lisse(c.p)), sy: 0.52 })),
   // 36 — demain, règle 28
   P("demain", "Règle n°28", 12, 5, (c) => v([mel(-0.2, -0.65, lisse(c.p)), mel(1.8, 1.7, lisse(c.p)), mel(6.5, 6.0, lisse(c.p))], [-0.8, 1.4, -2.6], 52, JOUR, { sy: 0.53 })),
   // 37 — et toi, à qui t'as dit plus tard ?

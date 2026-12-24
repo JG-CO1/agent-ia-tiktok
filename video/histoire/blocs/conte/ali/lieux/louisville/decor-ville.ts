@@ -28,7 +28,7 @@ export const newyork = memoLieu(() => {
   const E = (l: string, s: number, z: number, y: number, f: string, e: string) => { const M = tr(null, [s * 11.0, y, z], [0, 0, 0]); bx(L, [0, 0, 0], [2.7, 1.0, 0.24], "#22222A", "metal", undefined, M, undefined, false); pq(L, [0, 0, 0.14], [2.5, 0.82], texEnseigne(l, f, e, 0.33), { M, lum: 1.1 }); };
   E("HÔTEL", -1, -7, 5.4, "#7A1E2A", "#FFE8B0"); E("CINÉMA", 1, -13, 6.2, "#1E3A6A", "#FFF0C0"); E("CAFÉ", -1, -24, 5.6, "#2A5A3A", "#FFF0C0");
   for (const [s, z] of [[-1, -3], [1, -9], [-1, -20], [1, -28]]) lampadaire(L, [s * 6.1, 0.16, z], s > 0 ? -PI / 2 : PI / 2, 1, 6.2);
-  cy(L, [-6.4, 0.6, 1.0], [0.4, 0.9, 0.4], "#C83028", "tole", undefined, null, undefined, "bouche d'incendie"); sp(L, [-6.4, 1.1, 1.0], [0.44, 0.34, 0.44], "#C83028", "tole"); cy(L, [1.6, 0.01, -3.4], [1.3, 0.02, 1.3], "#2E2E34", "metal", undefined, null, undefined, false);
+  cy(L, [6.4, 0.6, 1.0], [0.4, 0.9, 0.4], "#C83028", "tole", undefined, null, undefined, "bouche d'incendie"); sp(L, [6.4, 1.1, 1.0], [0.44, 0.34, 0.44], "#C83028", "tole"); cy(L, [1.6, 0.01, -3.4], [1.3, 0.02, 1.3], "#2E2E34", "metal", undefined, null, undefined, false);
   voiture(L, repere([4.1, 0, -16], PI), { c: "#3A5A7A", toit: "#E8E0D0" }); voiture(L, repere([4.1, 0, 6.5], PI), { c: "#7A2E34" });
   return L;
 });

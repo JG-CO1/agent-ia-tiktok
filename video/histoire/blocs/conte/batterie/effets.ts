@@ -118,7 +118,7 @@ function vieRue(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   for (const [z, g] of [[-3.4, 0], [-9.5, 2]] as const) ampoules(L, T, z, 6.9, 7.4, 16, g);
   // un pigeon sur le panneau, avec sa mini-batterie
   const b = 0.08 * Math.max(0, h(T, 5)), P: V3 = [0.95, 6.42 + b * 0.2, -6.45], M = tr(null, P, [0, -0.7 + 0.5 * h(T, 1.4), 0], 1.3); sp(L, [0, 0.16, 0], [0.32, 0.3, 0.46], "#8A92A8", "laine", undefined, M); B0(L, [0, 0.2, -0.28], [0.2, 0.07, 0.24], "#5A6278", "laine", M); sp(L, [0, 0.4 + b * 0.5, 0.18 + b], [0.22, 0.24, 0.22], "#5AA08A", "laine", undefined, M); B0(L, [0, 0.39 + b * 0.5, 0.32 + b], [0.05, 0.05, 0.1], "#F2A83A", "lisse", M); batterie(L, [P[0], P[1] + 1.15, P[2]], cam, 55, T, { k: 0.55, pen: 0.1 * h(T, 5) });
-  if (T > e.baille && T < e.baille + 1.4) vapeur(L, [MONSIEUR[0] + 0.2, 2.1, 0.85], T, cam.pos, { n: 6, h: 0.8, r: 0.2, force: 0.3 }); zzz(L, T, [MONSIEUR[0] - 0.5, 2.6, 0.2], cam);
+  if (T > e.baille && T < e.baille + 1.4) vapeur(L, [MONSIEUR[0] + 0.2, 2.1, 0.85], T, cam.pos, { n: 6, h: 0.8, r: 0.2, force: 0.3 });
 }
 function vieCafe(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), p = planDe(d, T), A = acteurs(d, T), j = trouve(d, T, "jade")!;
@@ -173,7 +173,7 @@ function vieJour(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   if (p === "s10p2") eclats(L, T, e.reveil + 0.04, [0.5, 1.3, 0.1], { n: 34, v: 3.4, dir: [0, 1, 0.1], c: CONF, k: "papier", e: 0.11, g: 5, sol: 0.03, plat: true });
   if (da > 0) { taches(L, T * 2.2, FOND + 0.32, da); for (let i = 0; i < 9; i++) { const a = T * 1.6 + i * 0.7, x = 2.6 * Math.sin(a), z = 0.2 + 2.0 * Math.cos(a * 0.8 + i); pq(L, [x, 0.03, z], [0.8, 0.8], texHalo(), { r: [-PI / 2, 0, 0], alpha: true, additif: true, opac: Math.round(6 * da) / 10, brut: 0.7 }); } }
   if (p === "s12p1") { // NOTRE batterie, accrochée en haut de l'écran
-    const k = k01(T, e.compte - 0.15, e.compte + 0.15), q = devant(cam, 0, mel(1.3, 0.63, k) + 0.008 * h(T, 3), 4.2); if (k > 0.01) batterie(L, q, cam, 50, T, { k: 0.86 * (1 + 0.12 * fen(T, e.hoche, e.hoche + 0.1, e.hoche + 0.15, e.hoche + 0.5)), txt: "? %", j: 0.16 + 0.68 * (0.5 + 0.5 * h(T, 2.6)), c: couleurPct(50 + 45 * h(T, 2.6)), pen: 0.05 * h(T, 3) }); }
+    const k = k01(T, e.compte - 0.15, e.compte + 0.15), q = devant(cam, 0, mel(1.3, 0.69, k) + 0.008 * h(T, 3), 4.2); if (k > 0.01) batterie(L, q, cam, 50, T, { k: 0.72 * (1 + 0.12 * fen(T, e.hoche, e.hoche + 0.1, e.hoche + 0.15, e.hoche + 0.5)), txt: "? %", j: 0.16 + 0.68 * (0.5 + 0.5 * h(T, 2.6)), c: couleurPct(50 + 45 * h(T, 2.6)), pen: 0.05 * h(T, 3) }); }
 }
 /** L'écran éteint : une batterie vide, au milieu ; son liseré rouge reste allumé. */
 function vieNoir(L: ListeO, d: Donnees, T: number, cam: Cam): void {

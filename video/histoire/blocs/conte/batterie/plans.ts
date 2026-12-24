@@ -21,8 +21,8 @@ const coup = (T: number, t0: number, a = 0.06): V3 => secousse(T, a * fen(T, t0,
 
 export const PLANS_BATTERIE: PlanGen[] = [
   // 1. TROIS POUR CENT
-  P("s1p1", "en pleine fête, elle s'endort debout, bascule, se rattrape", 0, 0, (c) => { const T = c.T, e = E(N(c)), k = lisse(T / 0.72); return v(plus(m3([1.7, 1.15, 5.3], [0.55, 1.7, 6.5], k), coup(T, e.rattrape + 0.02, 0.07)), m3([0.15, 1.5, 0.9], [0.1, 1.72, 0.85], k), 50, 0.5, 0.55, { flou: 0.3, texte: 1, bas: true }); }),
-  P("s1p2", "la paupière tenue au doigt ; la batterie rouge clignote", 0, 3, (c) => { const k = lisse((c.T - 0.74) / 0.6); return v(m3([-1.5, 1.35, 6.1], [-0.45, 1.6, 5.75], k), [0.12, 1.74, 0.9], 50, 0.5, 0.56, { flou: 0.35, texte: 1 - k01(c.T, 1.3, 1.44), bas: true }); }),
+  P("s1p1", "en pleine fête, elle s'endort debout, bascule, se rattrape", 0, 0, (c) => { const T = c.T, e = E(N(c)), k = lisse(T / 0.72); return v(plus(m3([1.7, 1.15, 5.5], [0.55, 1.7, 6.7], k), coup(T, e.rattrape + 0.02, 0.07)), m3([0.15, 1.5, 0.9], [0.1, 1.72, 0.85], k), 50, 0.5, 0.565, { flou: 0.3, texte: 1, bas: true }); }),
+  P("s1p2", "la paupière tenue au doigt ; la batterie rouge clignote", 0, 3, (c) => { const k = lisse((c.T - 0.74) / 0.6); return v(m3([-1.5, 1.35, 6.35], [-0.45, 1.6, 6.05], k), [0.12, 1.74, 0.9], 50, 0.5, 0.56, { flou: 0.35, texte: 1 - k01(c.T, 1.3, 1.44), bas: true }); }),
   P("s1p3", "le sapin de multiprises : COMPLET", 0, 6, (c) => { const e = E(N(c)); return v(plus(m3([0.75, 2.1, 8.2], [0.3, 1.95, 7.7], lisse(c.p)), coup(c.T, e.complet, 0.07)), [0.14, 1.78, 0.1], 50, 0.5, 0.54, { flou: 0.25 }); }),
   // 2. DANS MA VILLE
   P("s2p1", "la rue sous la neige : chacun sa batterie", 1, 0, (c) => { const a = trouve(N(c), c.T, "jade")!; return v([a.p[0] + 0.7 - 0.75 * c.p, 2.0, a.p[2] + 6.4 - 0.5 * c.p], [a.p[0] - 0.05, 1.85, a.p[2]], 50, 0.5, 0.56, { flou: 0.12 }); }),
@@ -66,6 +66,6 @@ export const PLANS_BATTERIE: PlanGen[] = [
   // 11. MODE DANSE
   P("s11p1", "il danse tout droit, sérieux comme un pape", 10, 0, (c) => { const e = E(N(c)), k = k01(c.T, e.danse - 0.15, e.danse + 0.5); return v(m3([-0.1, 1.8, 8.4], [0.25, 1.75, 9.1], k), m3([0.0, 1.8, 0.6], [-0.08, 1.88, 0.5], k), 50, 0.5, 0.56, { flou: 0.2 }); }),
   // 12. ET TOI ?
-  P("s12p1", "elle compte la batterie au-dessus de NOTRE tête : « ah ouais, quand même »", 11, 0, (c) => { const k = lisse((c.T - 76.5) / 3.4); return v(m3([-0.35, 1.85, 8.0], [0.0, 1.8, 7.2], k), m3([0.05, 1.8, 1.6], [0.1, 1.86, 1.6], k), 50, 0.5, 0.58, { flou: 0.4 }); }),
+  P("s12p1", "elle compte la batterie au-dessus de NOTRE tête : « ah ouais, quand même »", 11, 0, (c) => { const k = lisse((c.T - 76.5) / 3.4); return v(m3([-0.35, 1.85, 8.6], [0.05, 1.8, 7.8], k), m3([0.16, 1.8, 1.6], [0.18, 1.86, 1.6], k), 50, 0.5, 0.61, { flou: 0.4 }); }),
 ];
 void pt;

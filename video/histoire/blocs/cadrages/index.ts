@@ -3,6 +3,7 @@ import type { Reglages } from "../cadrage";
 import R_bus_fenetre from "./bus-fenetre.json";
 import R_cabine_jumeau from "./cabine-jumeau.json";
 import R_chat_cravate from "./chat-cravate.json";
+import R_coiffeur_papi from "./coiffeur-papi.json";
 import R_humour_batterie from "./humour-batterie.json";
 import R_humour_compliments from "./humour-compliments.json";
 import R_humour_garantie from "./humour-garantie.json";
@@ -27,6 +28,7 @@ export const CADRAGES: Record<string, Reglages | undefined> = {
   "bus-fenetre": R_bus_fenetre as Reglages,
   "cabine-jumeau": R_cabine_jumeau as Reglages,
   "chat-cravate": R_chat_cravate as Reglages,
+  "coiffeur-papi": R_coiffeur_papi as Reglages,
   "humour-batterie": R_humour_batterie as Reglages,
   "humour-compliments": R_humour_compliments as Reglages,
   "humour-garantie": R_humour_garantie as Reglages,

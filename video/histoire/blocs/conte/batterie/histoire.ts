@@ -120,7 +120,7 @@ export const J_LINA8 = (d: Donnees): Trajet => trajet([[3.3, -0.5], [1.3, 0.42]]
 /** Décompte */
 export const TABLE9: V3 = [-0.98, 0, 1.15], H_TABLE9 = 1.0, JADE9: V3 = [0.02, 0, 0.72], TATA9: V3 = [1.35, 0.62, -0.75];
 /** Lendemain */
-export const CANAPE: V3 = [0.55, 0, -0.75], H_CAN = 0.42, JADE10: V3 = [0.55, 0, -0.33], PAPI10: V3 = [-1.15, 0, 0.7], PAPI11: V3 = [-0.68, 0, 1.05], JADE12: V3 = [0.1, 0, 1.6];
+export const CANAPE: V3 = [0.55, 0, -0.75], H_CAN = 0.42, JADE10: V3 = [0.55, 0, -0.33], PAPI10: V3 = [-1.15, 0, 0.7], PAPI11: V3 = [-0.68, 0, 1.05], JADE12: V3 = [0.32, 0, 1.6];
 
 /** Pas réels d'un trajet humain (un son par appui). */
 export function pas(j: Trajet, ech = 1): number[] {

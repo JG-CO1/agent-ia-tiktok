@@ -49,7 +49,7 @@ const badauds = (T: number, Q: Array<[V3, number, number, V3]>, face: Face = F("
 
 // ------------------------------------------------------------------ Trajets partagés avec effets.ts
 /** Mia repart avec son carton, jusqu'à la porte dorée. */
-export const jMia = (d: Donnees) => trajet([[TROU_K[0], TROU_K[2]], [0.14, -4.4], [0.12, -9.6]], E(d).c("senva") + 0.12, 1.85, { ry0: PI * 0.72, ryFin: PI });
+export const jMia = (d: Donnees) => trajet([[TROU_K[0], TROU_K[2]], [0.145, -4.4], [0.145, -9.6]], E(d).c("senva") + 0.12, 1.85, { ry0: PI * 0.72, ryFin: PI });
 /** Le voisin pressé : il passe sans s'arrêter. */
 export const jVoisin = (d: Donnees) => trajet([[1.75, 2.75], [-2.2, 2.55]], E(d).c("voisin") - 0.35, 1.5, { ry0: -PI / 2, ryFin: -PI / 2 });
 /** La promenade, enfin : le chien devant, le voisin au bout de la laisse. */
@@ -211,7 +211,7 @@ function chambre(d: Donnees, T: number): ActeurM[] {
     }
     case "plafond": { const p: V3 = [-0.3, 0, 0.45], ry = PI - 0.25, b = deb(p, ry, EL, T, 0, { torse: -0.12, tete: [0.12 * Math.sin(u * 1.6), -0.46 + 0.1 * Math.sin(u), 0], bg: [-0.4, 0.3, -0.5], bd: [-0.3, 0.12, -0.5] }); return [lou(p, ry, b, F("grand", "haut", "o", [0, -0.6]), T, { tel: "d", ecran: 0.25, ouv: 1, non: true })]; }
     case "ranges": {
-      const p: V3 = [-0.78, 0, 0.1], ry = -0.85, tr1 = k01(T, t(d, 6, 7) - 0.15, t(d, 6, 7) + 0.4), b = deb(p, ry, EL, T, 0, { torse: 0.04, tete: [mel(-0.35, 1.1, tr1), mel(-0.02, -0.2, tr1), 0.05], bd: mixM([-0.4, 0.1, -0.6], [-1.35, 0.2, -0.75], fen(T, c + 0.1, c + 0.5, t(d, 6, 7), t(d, 6, 7) + 0.4)) as Mb, bg: [-0.1, 0.1, -0.3] });
+      const p: V3 = [-0.78, 0, 0.1], ry = -0.85, tr1 = k01(T, t(d, 6, 7) - 0.15, t(d, 6, 7) + 0.4), b = deb(p, ry, EL, T, 0, { torse: 0.04, tete: [mel(-0.35, 1.1, tr1), mel(-0.02, -0.2, tr1), 0.05], bd: mixM([-0.4, 0.1, -0.6], [-0.85, 0.42, -1.25], fen(T, c + 0.1, c + 0.5, t(d, 6, 7), t(d, 6, 7) + 0.4)) as Mb, bg: [-0.1, 0.1, -0.3] });
       return [lou(p, ry, b, F("grand", "inquiet", "o", [tr1 * 0.6 - 0.2, 0]), T, { ouv: 0.5, tel: "g", ecran: 0.2 })];
     }
     case "cabane": {
@@ -228,7 +228,7 @@ function chambre(d: Donnees, T: number): ActeurM[] {
     case "onze": {
       // Mia, sur un carton, efface le 2 et écrit 1 ; Lou regarde
       const p: V3 = [ARDOISE[0] + 1.28, 0.4, ARDOISE[2] + 0.46], ry = -0.62, k = fen(T, c - 0.2, c + 0.1, e.ecrit + 0.45, e.ecrit + 0.8), fro = T < e.efface + 0.75 ? 0.1 * Math.sin(T * 26) * k01(T, e.efface, e.efface + 0.1) : 0, tr2 = k01(T, e.ecrit, e.ecrit + 0.3), A = rep(ARDOISE, RY_ARD), cib = pt(A, [0.42 + fro, mel(1.7, 1.42, tr2) + 0.3 * fro, 0.12]);
-      const b = deb(p, ry, EM, T, 1, { torse: 0.03, tete: [mel(0.25, -0.5, k), -0.05, 0.06], bg: [-0.35, 0.15, -0.5] }), fier = k01(T, e.ecrit + 0.4, e.ecrit + 0.7), q: V3 = [0.02, 0, 0.0], rq = -0.85;
+      const b = deb(p, ry, EM, T, 1, { torse: 0.03, tete: [mel(0.25, -0.5, k), -0.05, 0.06], bg: [-0.35, 0.15, -0.5] }), fier = k01(T, e.ecrit + 0.4, e.ecrit + 0.7), q: V3 = [-0.07, 0, 0.02], rq = -0.85;
       return [mia(p, ry, saisir(p, ry, EM, b, { d: cib }, k), fier > 0.5 ? F("joie", "haut", "rire") : F("normal", "doux", "langue", [-0.5, 0]), T, { la: RL, ouv: 0.8, non: true, plus: (L, sq) => { const m = pt(mainDe(sq, "d"), [0, -0.03, 0.12]); if (T < e.efface + 0.8) bx(L, m, [0.24, 0.12, 0.14], "#E8508A", "laine", [0, ry, 0.2], null, undefined, N); else bx(L, m, [0.06, 0.06, 0.22], "#FFFFFF", "mat", [0.3, ry + 0.4, 0], null, undefined, N); } }),
         lou(q, rq, deb(q, rq, EL, T, 0, { torse: 0.05, tete: [0.12, 0.02, 0.1 + 0.03 * Math.sin(T * 2)], bg: [-0.72, -0.42, -1.65], bd: [-0.8, -0.35, -1.55] }), F("normal", "doux", "sourire", [-0.4, 0]), T, { ouv: LV(d, T, 11, 0, 5) })];
     }
@@ -246,11 +246,11 @@ function livreEnvers(L: ListeO, p: V3, ry: number, pg: number): void { const M =
 /** « Mia… pourquoi tu gardes tout ça ? » */
 function parle(d: Donnees, T: number): ActeurM[] {
   const e = E(d), pl = H.seg(d, T), c = e.c(pl), u = T - c, bas = pl === "pourquoi" ? 0 : k01(T, e.c("ben") - 0.1, e.c("ben") + 0.35);
-  const p: V3 = [1.02, 0, -0.34], ry = -1.05, q = MIA_T, rq = 0.5, mt: V3 = [q[0], 1.45, q[2]], lt: V3 = [p[0], 2.0 - 0.55 * bas, p[2]], dem = fen(T, t(d, 7, 1) - 0.1, t(d, 7, 1) + 0.25, t(d, 7, 5) + 0.3, t(d, 7, 5) + 0.7);
-  const lb = deb(p, ry, EL, T, 0, { torse: 0.05, tete: pl === "pourquoi" ? [mel(-0.15, 0.55, dem * (0.5 + 0.5 * Math.sin(u * 2.2))), mel(0.2, -0.05, dem), 0.08] : regarde(p, ry, EL, mt, 1), bg: mixM([-0.25, 0.1, -0.5], [-0.75, 0.55, -1.1], dem) as Mb, bd: [-0.3, 0.1, -0.7] }), L1 = flechit(p, ry, EL, lb, 0.5 * bas);
+  const p: V3 = [1.02, 0, -0.34], ry = -1.05, q = MIA_T, rq = 0.5, lt: V3 = [p[0], 2.0 - 0.55 * bas, p[2]], dem = fen(T, t(d, 7, 1) - 0.1, t(d, 7, 1) + 0.25, t(d, 7, 5) + 0.3, t(d, 7, 5) + 0.7);
+  const lb = deb(p, ry, EL, T, 0, { torse: 0.05, tete: pl === "pourquoi" ? [mel(-0.15, 0.55, dem * (0.5 + 0.5 * Math.sin(u * 2.2))), mel(0.2, -0.05, dem), 0.08] : [-0.32 + 0.04 * Math.sin(u * 1.3), 0.1 + 0.03 * Math.sin(u * 1.9), 0.09], bg: mixM([-0.25, 0.1, -0.5], [-0.75, 0.55, -1.1], dem) as Mb, bd: [-0.3, 0.1, -0.7] }), L1 = flechit(p, ry, EL, lb, 0.5 * bas);
   const non = pl === "pasnon" ? k01(T, e.non - 0.35, e.non) : 0, ha = pl === "ben" ? fen(T, c + 0.15, c + 0.45, c + 1.2, c + 1.6) : 0, bal = 0.12 * Math.sin(T * 3.4);
   const mb = surMarche(T, 0.4, { torse: 0.02 - 0.03 * non, tete: (() => { const r = regarde(q, rq, EM, lt, 1); return [r[0] + 0.12 * ha, r[1] - 0.04, 0.12 * ha + 0.1 * non] as V3; })(), bg: mixM([-0.75, 0.05, -0.95], [-0.7, 0.55, -1.2], ha) as Mb, bd: mixM([-0.75, 0.05, -0.95], [-0.7, 0.55, -1.2], ha) as Mb }), jb: Pose = { ...mb, jg: [mb.jg[0] - 0.05, 0.04, (mb.jg[2] ?? 0) - 0.22 - bal], jd: [mb.jd[0] - 0.05, 0.04, (mb.jd[2] ?? 0) - 0.22 + bal], pg: undefined, pd: undefined };
-  return [lou(p, ry, L1, pl === "pourquoi" ? F("normal", "inquiet", "ferme", [-0.3, 0.2]) : F("grand", "triste", "ferme", [-0.3, 0.1], undefined, pl === "pasnon" && T > e.non + 0.4 ? 1 : 0), T, { ouv: LV(d, T, 7, 0, 5), tel: "d", ecran: 0.25, non: pl === "pasnon" }), mia(q, rq, jb, non > 0.5 ? F("grand", "doux", "sourire", [0.3, -0.2]) : F("grand", "haut", "ferme", [0.3, -0.2]), T, { posture: "assis", non: pl === "pasnon", ouv: LV(d, T, 7, 6, 15), etat: { saisit: ["marche"] }, plus: (L) => livre(L, tr(null, loc(q, rq, [0, 0.74, 0.24]), [-1.35, rq, PI], 0.72, "YXZ")) })];
+  return [lou(p, ry, L1, pl === "pourquoi" ? F("normal", "inquiet", "ferme", [-0.3, 0.2]) : F("grand", "triste", "ferme", [-0.65, 0.15], undefined, pl === "pasnon" && T > e.non + 0.4 ? 1 : 0), T, { ouv: LV(d, T, 7, 0, 5), tel: "d", ecran: 0.25, non: pl === "pasnon" }), mia(q, rq, jb, non > 0.5 ? F("grand", "doux", "sourire", [0.3, -0.2]) : F("grand", "haut", "ferme", [0.3, -0.2]), T, { posture: "assis", non: pl === "pasnon", ouv: LV(d, T, 7, 6, 15), etat: { saisit: ["marche"] }, plus: (L) => livre(L, tr(null, loc(q, rq, [0, 0.74, 0.24]), [-1.35, rq, PI], 0.72, "YXZ")) })];
 }
 /** Position du tout premier carton : sous la tour, puis tiré devant Lou. */
 export function premierA(d: Donnees, T: number): { p: V3; ry: number } { const e = E(d), k = k01(T, e.tire0 + 0.12, e.sort + 0.22); return { p: [mel(TOUR[0], CARTON_T[0], k), 0, mel(TOUR[2], CARTON_T[2], k)], ry: mel(-0.3, -0.12, k) }; }
