@@ -1,0 +1,447 @@
+{
+ "titre": "Dans ma ville, il est interdit de se coucher fâché… Règle n°24",
+ "duree_s": 73.3,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 189,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Envolé",
+   "debut_s": 0,
+   "fin_s": 3.38,
+   "texte": "J'me suis couché fâché. Mon lit s'est envolé.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "J'me suis couché fâché. Mon lit s'est envolé.",
+     "debut_s": 0.12,
+     "fin_s": 3.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "envol",
+     "debut_s": 0,
+     "duree_s": 1.78,
+     "image": "IMAGE 0 — « J'me suis couché fâché » (accroche) : Ilyes à plat ventre, cramponné à son lit qui fonce vers nous au-dessus des toits, la couette bat comme des ailes, la rue minuscule dessous"
+    },
+    {
+     "id": "vertige",
+     "debut_s": 1.78,
+     "duree_s": 1.54,
+     "image": "« Mon lit, il s'est envolé » (plongée) : à pic au-dessus de lui, il hurle vers nous, la ville entière tourne tout en bas"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°24",
+   "debut_s": 3.38,
+   "fin_s": 11.54,
+   "texte": "C'est la règle n°24, dans ma ville. Tu t'couches jamais fâché. Sinon, ton lit, il décolle. Et il r'descend que si tu fais la paix.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "C'est la règle n°24, dans ma ville. Tu t'couches jamais fâché. Sinon, ton lit, il décolle. Et il r'descend que si tu fais la paix.",
+     "debut_s": 3.38,
+     "fin_s": 11.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "panneau",
+     "debut_s": 3.32,
+     "duree_s": 2.43,
+     "image": "« C'est la règle n°24, dans ma ville » : le panneau (lit barré, éclair), planté sur un toit ; le lit d'Ilyes arrive du fond et le frôle"
+    },
+    {
+     "id": "fache",
+     "debut_s": 5.75,
+     "duree_s": 1.57,
+     "image": "« Tu t'couches jamais fâché » (gros plan) : bras croisés sur l'oreiller, il boude ; à côté, la marque claire du lit qui n'est plus là ; les bords de la couette frémissent"
+    },
+    {
+     "id": "decolle",
+     "debut_s": 7.32,
+     "duree_s": 1.96,
+     "image": "« Sinon, ton lit, il décolle » : le lit se cabre, étire ses pattes, la couette se déploie, la fenêtre s'ouvre en grand"
+    },
+    {
+     "id": "pleinciel",
+     "debut_s": 9.28,
+     "duree_s": 2.2,
+     "image": "« Et tu r'descends que quand t'as fait la paix » : un seul mouvement, de son visage ébahi au ciel entier plein de lits qui clignotent"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Les raviolis",
+   "debut_s": 11.54,
+   "fin_s": 19.75,
+   "texte": "La nuit, ça plane de partout, j'te jure. Y'a mon voisin. Pardon pour les raviolis, chérie ! Et hop. Il r'descend.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "La nuit, ça plane de partout, j'te jure. Y'a mon voisin.",
+     "debut_s": 11.54,
+     "fin_s": 15.71
+    },
+    {
+     "qui": "voisin",
+     "texte": "Pardon pour les raviolis, chérie !",
+     "debut_s": 15.67,
+     "fin_s": 17.65
+    },
+    {
+     "qui": "ilyes",
+     "texte": "Et hop. Il r'descend.",
+     "debut_s": 17.71,
+     "fin_s": 19.69
+    }
+   ],
+   "plans": [
+    {
+     "id": "plane",
+     "debut_s": 11.48,
+     "duree_s": 2.86,
+     "image": "« La nuit, ça plane un peu partout, j'te jure » : deux sœurs dans leur lit superposé, chacune son étage, chacune son boudin ; Ilyes passe derrière, elles se jettent un regard et se détournent"
+    },
+    {
+     "id": "voisin",
+     "debut_s": 14.34,
+     "duree_s": 1.27,
+     "image": "« Y'a l'voisin » : le lit double, dos à dos, le plat de raviolis renversé, de la sauce sur l'oreiller"
+    },
+    {
+     "id": "pardon",
+     "debut_s": 15.61,
+     "duree_s": 2.04,
+     "image": "LE VOISIN (gros plan) : « Pardon pour les raviolis, chérie ! » : il se tourne, mains jointes ; elle fond"
+    },
+    {
+     "id": "hop",
+     "debut_s": 17.65,
+     "duree_s": 2.04,
+     "image": "« Et hop. Il r'descend » : le lit tombe comme un ascenseur, freine des quatre pattes, se pose dans une couronne de neige"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Depuis mardi",
+   "debut_s": 19.75,
+   "fin_s": 25.34,
+   "texte": "Et y'a madame Colette. Elle, elle est là-haut depuis mardi. J'm'excuserai PAS !",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Et y'a madame Colette. Elle, elle est là-haut depuis mardi.",
+     "debut_s": 19.75,
+     "fin_s": 23.29
+    },
+    {
+     "qui": "colette",
+     "texte": "J'm'excuserai PAS !",
+     "debut_s": 23.31,
+     "fin_s": 25.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "colette",
+     "debut_s": 19.69,
+     "duree_s": 3.56,
+     "image": "« Et y'a madame Colette. Elle est là-haut d'puis mardi » : baldaquin, bigoudis, tasse de thé, une cheminée pour voisine, son linge qui sèche, un pigeon qui la juge"
+    },
+    {
+     "id": "pas",
+     "debut_s": 23.25,
+     "duree_s": 2.03,
+     "image": "COLETTE (gros plan) : « J'm'excuserai PAS ! » : menton en l'air ; le lit monte d'un cran, le thé saute, le pigeon aussi"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Sans dire au revoir",
+   "debut_s": 25.34,
+   "fin_s": 31.59,
+   "texte": "Moi, c'est mon grand frère. Il est parti bosser loin. Sans m'dire au revoir. J'lui parle plus depuis trois semaines.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Moi, c'est mon grand frère. Il est parti bosser loin. Sans m'dire au revoir. J'lui parle plus depuis trois semaines.",
+     "debut_s": 25.34,
+     "fin_s": 31.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "frere",
+     "debut_s": 25.28,
+     "duree_s": 1.57,
+     "image": "« Moi, c'est mon grand frère » (gros plan, souvenir doré) : deux lits collés, deux pyjamas du même tissu, un fou rire à la lanterne"
+    },
+    {
+     "id": "parti",
+     "debut_s": 26.85,
+     "duree_s": 2.67,
+     "image": "« Il est parti bosser loin. Sans m'dire au revoir » : Nassim tire son lit démonté dans la neige ; là-haut, une main sur la vitre"
+    },
+    {
+     "id": "semaines",
+     "debut_s": 29.52,
+     "duree_s": 2.01,
+     "image": "« J'lui parle plus d'puis trois s'maines » (gros plan) : le téléphone vibre, « Nassim appelle » ; un coup d'œil, et il tourne la tête"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Ça monte",
+   "debut_s": 31.59,
+   "fin_s": 39.74,
+   "texte": "Alors l'lit, il monte. Au-dessus des toits. Au-dessus des nuages. Ça caille. Et j'dis rien, hein. C'est pas à moi d'm'excuser !",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Alors l'lit, il monte. Au-dessus des toits. Au-dessus des nuages. Ça caille. Et j'dis rien, hein. C'est pas à moi d'm'excuser !",
+     "debut_s": 31.59,
+     "fin_s": 39.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "monte",
+     "debut_s": 31.53,
+     "duree_s": 2.75,
+     "image": "« Alors l'lit, il monte. Au-dessus des toits » : cabré, à grands coups d'ailes ; les toits rapetissent"
+    },
+    {
+     "id": "nuages",
+     "debut_s": 34.27,
+     "duree_s": 1.33,
+     "image": "« Au-dessus des nuages » : le lit crève la mer de nuages, la lune énorme derrière"
+    },
+    {
+     "id": "caille",
+     "debut_s": 35.6,
+     "duree_s": 0.94,
+     "image": "« Ça caille » (gros plan) : givre sur les mèches, nez rouge, grosse buée, il tremble"
+    },
+    {
+     "id": "moi",
+     "debut_s": 36.55,
+     "duree_s": 3.14,
+     "image": "« Et rien, hein. C'est pas à moi d'm'excuser ! » : bras croisés, nez en l'air ; son lit monte d'un cran"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Un autre lit",
+   "debut_s": 39.74,
+   "fin_s": 42.84,
+   "texte": "Et là-haut… y'avait un autre lit.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Et là-haut… y'avait un autre lit.",
+     "debut_s": 39.74,
+     "fin_s": 42.58
+    }
+   ],
+   "plans": [
+    {
+     "id": "autre",
+     "debut_s": 39.68,
+     "duree_s": 3.1,
+     "image": "« Et là-haut… y'avait un autre lit » (travelling lent, grand silence) : il boude, dos à la lune immense ; devant elle, minuscule, un autre lit ; il se retourne"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "C'était lui",
+   "debut_s": 42.84,
+   "fin_s": 47.04,
+   "texte": "C'était lui. En pyjama. Avec d'la neige plein les cheveux.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "C'était lui. En pyjama. Avec d'la neige plein les cheveux.",
+     "debut_s": 42.84,
+     "fin_s": 46.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "lui",
+     "debut_s": 42.78,
+     "duree_s": 2.04,
+     "image": "« C'était lui. En pyjama » : assis au bout du lit, le halo de la lune derrière lui ; il relève la tête ; pyjama trop court"
+    },
+    {
+     "id": "cheveux",
+     "debut_s": 44.82,
+     "duree_s": 2.16,
+     "image": "« Avec d'la neige plein les ch'veux » (gros plan) : une vraie petite montagne sur la tête, un sourire qui tremble ; le sommet glisse"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Trois semaines",
+   "debut_s": 47.04,
+   "fin_s": 50.55,
+   "texte": "T'en as mis, du temps. Ça fait trois semaines que j'dors là.",
+   "repliques": [
+    {
+     "qui": "nassim",
+     "texte": "T'en as mis, du temps. Ça fait trois semaines que j'dors là.",
+     "debut_s": 47.04,
+     "fin_s": 50.19
+    }
+   ],
+   "plans": [
+    {
+     "id": "temps",
+     "debut_s": 46.98,
+     "duree_s": 3.51,
+     "image": "NASSIM (gros plan) : « T'en as mis, du temps. Ça fait trois s'maines qu'j'dors là. » : sur la planche du lit, vingt et un petits traits gravés"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Il m'attendait",
+   "debut_s": 50.55,
+   "fin_s": 53.29,
+   "texte": "Il m'attendait. Toutes les nuits.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Il m'attendait. Toutes les nuits.",
+     "debut_s": 50.55,
+     "fin_s": 52.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "attendait",
+     "debut_s": 50.49,
+     "duree_s": 2.75,
+     "image": "« Il m'attendait. Toutes les nuits » : un seul mouvement, trois nuits ; la lune change de place, la neige monte, les traits aussi"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Au revoir",
+   "debut_s": 53.29,
+   "fin_s": 57.7,
+   "texte": "J't'ai pas dit au revoir… parce que j'aurais chialé devant toi.",
+   "repliques": [
+    {
+     "qui": "nassim",
+     "texte": "J't'ai pas dit au revoir… parce que j'aurais chialé devant toi.",
+     "debut_s": 53.29,
+     "fin_s": 57.15
+    }
+   ],
+   "plans": [
+    {
+     "id": "revoir",
+     "debut_s": 53.23,
+     "duree_s": 1.49,
+     "image": "NASSIM : « J't'ai pas dit au r'voir… » : les deux lits côte à côte, la lune entre eux deux"
+    },
+    {
+     "id": "chiale",
+     "debut_s": 54.72,
+     "duree_s": 2.92,
+     "image": "NASSIM (très gros plan, face à face) : « …parc'que j'aurais chialé devant toi. » : une larme roule, gèle, et tombe comme une étoile"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "On a collé les lits",
+   "debut_s": 57.7,
+   "fin_s": 64.33,
+   "texte": "On a rien dit. On a collé les lits. Comme quand on était p'tits. Et on est r'descendus. Tout doucement.",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "On a rien dit. On a collé les lits. Comme quand on était p'tits. Et on est r'descendus. Tout doucement.",
+     "debut_s": 57.7,
+     "fin_s": 64.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "colle",
+     "debut_s": 57.64,
+     "duree_s": 2.51,
+     "image": "EFFET — « On a rien dit. On a collé nos lits » : le vent les écarte, les deux couettes se nouent en pont, Ilyes passe, les lits se cognent : l'onde d'or part"
+    },
+    {
+     "id": "ouvre",
+     "debut_s": 60.15,
+     "duree_s": 1.41,
+     "image": "EFFET — « Comme quand on était p'tits » : l'onde d'or court sur la mer de nuages, elle s'ouvre, toute la ville s'allume dessous, la neige remonte autour d'eux"
+    },
+    {
+     "id": "doucement",
+     "debut_s": 61.56,
+     "duree_s": 1.41,
+     "image": "« Et on est r'descendus » (vu d'en haut) : les deux lits collés tournent comme une plume au-dessus de la ville d'or ; ils dorment déjà"
+    },
+    {
+     "id": "pose",
+     "debut_s": 62.98,
+     "duree_s": 1.29,
+     "image": "« Tout doucement » : la chambre, les deux lits se posent, l'un à sa place, l'autre exactement sur la marque claire"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 64.33,
+   "fin_s": 72.28,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°25. Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+   "repliques": [
+    {
+     "qui": "ilyes",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°25. Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+     "debut_s": 64.33,
+     "fin_s": 72.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 64.27,
+     "duree_s": 4.39,
+     "image": "« Abonne-toi, et t'es d'la ville. Demain, règle n°25 » : le matin, assis au bout des lits recollés, ils nous regardent ; Ilyes fait signe"
+    },
+    {
+     "id": "question",
+     "debut_s": 68.66,
+     "duree_s": 4.62,
+     "image": "« Et toi, tu f'rais la paix avec qui, avant d'dormir ? » : plus près ; derrière la vitre, le lit de madame Colette passe, elle murmure quelque chose… et descend d'un cran"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, tu devrais faire la paix avec qui, avant d'dormir ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°25."
+}
