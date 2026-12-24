@@ -2,6 +2,7 @@
 Lit /tmp/controles/<id>/controle.txt (controler.py), mesure l'ouverture, la fluidité et les flashs sur le MP4 livré, et écrit <dossier>/controles.md.
 Les corrections et les limites acceptées viennent de scripts/longue/remarques/<id>.json : {"corrections": [...], "limites": [...], "relu": "ce que la planche montre"}."""
 import json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ID, OUT, DATE = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
@@ -10,14 +11,16 @@ mp4 = OUT / "video_finale.mp4"; assert abs(mp4.stat().st_size / 1e6 - R["Mo"]) <
 rem = json.loads(Path(f"scripts/longue/remarques/{ID}.json").read_text())
 fr = lambda x, n=1: f"{x:.{n}f}".replace(".", ",").replace("-", "−")
 def outil(*a): return subprocess.run([sys.executable, *a], capture_output=True, text=True).stdout.strip()
-clig = outil("scripts/lots/clignote.py", str(mp4)); flu = outil("scripts/lots/fluidite.py", str(mp4), ID, "--longue")
+with ThreadPoolExecutor(2) as pool: clig, flu = pool.map(lambda q: outil(*q), [("scripts/lots/clignote.py", str(mp4)), ("scripts/lots/fluidite.py", str(mp4), ID, "--longue")])
+# "sauts" dans les remarques : écrit après avoir REGARDÉ chaque changement brusque image par image (coupe voulue, ou caméra qui traverse un mur ?)
+if rem.get("sauts"): flu = flu.replace("changements brusques à revoir", f"changements brusques ({rem['sauts']})")
 v, a = R["flux"][0], R["flux"][1]; n = int(R["images"].split()[0]); sec = n / 30; c = R["cadrage"]; m = R["marge_voix_dB"]; lo = R["niveau"]
 pire = max(abs(x["decalage_ms"]) for x in R["synchro"]); flash = re.search(r"([\d.]+) flash", clig)
 F = flu.splitlines()[-1] if flu else ""
 gros = [x for x in c["fautifs"] if any("gros plan" in q for q in x["quoi"])]; coupes = [x for x in c["fautifs"] if x not in gros]
 ts = lambda x: f"{int(x) // 60}:{int(x) % 60:02d}"
 L = [f"# Contrôles réels de `video_finale.mp4` ({DATE})", "", "Mesures faites sur le fichier livré, puis relecture à l'œil. Rien n'a été publié.", "", "## Fichier",
-     f"- {v['width']}×{v['height']}, {v['r_frame_rate'].split('/')[0]} images par seconde, H.264, son AAC {int(a['sample_rate']) / 1000:.1f} kHz stéréo".replace(".", ",") + f" ; {int(sec // 60)} min {fr(sec % 60)} s, {n} images, {fr(R['Mo'])} Mo.",
+     f"- {v['width']}×{v['height']}, {v['r_frame_rate'].split('/')[0]} images par seconde, H.264, son AAC {fr(int(a['sample_rate']) / 1000)} kHz stéréo" + f" ; {int(sec // 60)} min {fr(sec % 60)} s, {n} images, {fr(R['Mo'])} Mo.",
      "- Décodage complet : " + ("aucune erreur." if not R["erreurs_decodage"] else R["erreurs_decodage"]),
      f"- Passages noirs imprévus : {len(R['noir'])} ; images figées : {len(R['fige'])} ; silences : {len(R['silence'])}.",
      f"- Clignotement : {flash.group(1).replace('.', ',')} flash par seconde au pire (3 au maximum)." if flash else f"- Clignotement : {clig}", "", "## Son",

@@ -1,16 +1,18 @@
 {
  "relu": [
   "Six planches (une image par plan ou presque, 233 images) relues en entier : enseignes et dates lisibles (17 janvier 1942, 25 février 1964 Miami, 8 mars 1971 New York, 30 octobre 1974 Kinshasa, 19 juillet 1996), sous-titres dans la zone, aucun visage caché par un sous-titre.",
-  "Les deux changements brusques signalés aux coupes ont été regardés image par image : c'étaient de vrais défauts, corrigés (voir ci-dessous)."
+  "Dix changements brusques signalés par les mesures ont été regardés image par image : sept sont voulus (gros plans soudains, projecteur qui s'éteint), trois étaient de vrais défauts, corrigés (voir ci-dessous)."
  ],
  "corrections": [
   "58 morceaux recalculés après la règle « personnages entiers dans le cadre », puis recollés et réencodés.",
   "1:33, couloir du lycée : la lumière au sol naissait en noir pendant une demi-seconde ; elle avance maintenant depuis la porte qui s'ouvre.",
-  "3:36, titre mondial à Miami : un chapeau lancé passait devant l'objectif juste avant la coupe ; aucun objet ne frôle plus la caméra."
+  "3:36, titre mondial à Miami : un chapeau lancé passait devant l'objectif juste avant la coupe ; aucun objet ne frôle plus la caméra.",
+  "5:13, stade de Kinshasa : la caméra traversait le mur du dernier étage pendant une seconde ; elle part maintenant devant le mur."
  ],
  "limites": [
   "La voix, enregistrée avant la consigne sur le langage dosé, garde quelques tournures familières ; elle n'a pas été refaite pour ne pas dépenser de crédits.",
   "Dix contacts moyens relevés par le détecteur de physique (figurants qui se frôlent, gants, une main contre une colonne pendant 1,6 s à 7:26), aucun grave.",
   "Sous-titres par phrase, comme sur les longues précédentes ; le mot à mot commence avec Marie Curie."
- ]
+ ],
+ "sauts": "tous regardés image par image et voulus"
 }

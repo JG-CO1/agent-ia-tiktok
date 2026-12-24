@@ -39,7 +39,7 @@ export const PLANS = [
   PL(L, "OUV-10", "Un vélo volé", 0, 45, (c) => { const k = lisse(Math.min(1, c.p * 1.02)); return { cam: vise(mel3([-3.23, 1.735, 2.97], [-2.52, 2.91, 3.53], k), [0.1, mel(1.75, 1.95, k), 0.1], mel(38, 50, k), 0.5, mel(0.56, 0.54, k)), cine: { focus: mel(4.4, 5.3, k), ouverture: 0.0006 } }; }),
 
   // ================================================================ KINSHASA
-  PL(L, "KIN-01", "30 octobre 1974", 5, 0, (c) => { const k = lisse(c.p); return { cam: vise(mel3([17, 15.5, 30], [8.5, 9.6, 21.5], k), [0, 4.5, 0], 50, mel(0.55, 0.52, k), 0.52), cine: { focus: 30, ouverture: 0.0001 } }; }),
+  PL(L, "KIN-01", "30 octobre 1974", 5, 0, (c) => { const k = lisse(c.p); /* départ DEVANT le mur du dernier étage (rayon 30,7) : plus loin, la caméra le traversait */ return { cam: vise(mel3([13, 14.8, 25.6], [7.5, 9.2, 20], k), [0, 4.5, 0], mel(54, 50, k), mel(0.55, 0.52, k), 0.52), cine: { focus: 30, ouverture: 0.0001 } }; }),
   PL(L, "KIN-02", "La banderole", 5, 3, (c) => ({ cam: vise([mel(2.6, 1.2, c.p), mel(3.3, 3.6, c.p), 16.6], [0, 7.4, 7.35], 44, 0.5, 0.42), cine: { focus: 10, ouverture: 0.0004 } })),
   PL(L, "KIN-03", "La fête", 5, 6, (c) => ({ cam: vise([mel(-9.6, -8.6, c.p), 2.35, mel(5.0, 5.5, c.p)], [-8.4, 1.6, 10.3], 50, 0.5, 0.5), cine: { focus: 5 } })),
   PL(L, "KIN-04", "L'entrée", 5, 10, (c) => { const z = mel(13.35, 8.95, c.p) + 4.4; return { cam: vise([mel(3.9, 3.7, c.p), mel(4.3, 3.9, c.p), z], [1.9, 2.9, z - 8.5], 50, 0.5, 0.47), cine: { focus: 5, ouverture: 0.0005 } }; }),
