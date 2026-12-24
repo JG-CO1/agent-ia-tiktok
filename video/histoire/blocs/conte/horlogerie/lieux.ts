@@ -116,4 +116,6 @@ function chambre(): ListeO {
 }
 export const CADRAN_P: V3 = [-1.5, 4.5, MURZ + 0.16];
 export const fixe = memoLieu((ou) => (ou === "envers" ? boutique("envers") : ou === "rayon" ? rayon() : ou === "rue" ? rue() : ou === "cantine" ? cantine() : ou === "bureau" ? bureau() : ou === "ecole" ? ecole() : ou === "chambre" ? chambre() : boutique("horlo")));
+/** Les lumières d'un décor : on construit d'abord le décor (sinon la toute première image dessinée n'en aurait aucune). */
+export const lumDe = (ou: string): Lum[] => { fixe(ou as Parameters<typeof fixe>[0]); return LUM[ou] ?? []; };
 void cochon; void YP; export type { M4 };

@@ -6,7 +6,7 @@ import type { Donnees } from "../atelier/temps";
 import { BO, JR, coeur, dernier, fantomes, acteurs, PAUME } from "./acteurs";
 import { poussiere, vapeur } from "./outils";
 import { CX0, E, FEN, H, HC, LB, LIT, MURZ, RAYON_X, RAYON_Y, RAYON_Z, XB, YP, ZB, balance, effetK, lieuDe, or, soir, type Plan } from "./histoire";
-import { CADRAN_P, LUM } from "./lieux";
+import { CADRAN_P, lumDe } from "./lieux";
 import { OR, billet, bocal, centimes, console_, couvercle, echelle, montre, morceaux, piece, voiture } from "./objets";
 import { texCadran, texEtiquette, texToits } from "./toile";
 
@@ -93,7 +93,7 @@ function murale(L: ListeO, d: Donnees, T: number): void {
 const CROQUIS = (): boolean => typeof process !== "undefined" && !!process.env?.FANTOME;
 export function effets(d: Donnees, T: number, cam: CamE, ou: string): ListeO {
   const L = liste(), e = E(d), p: Plan = H.seg(d, T);
-  for (const q of LUM[ou] ?? []) { const y = 0.03 * Math.sin(T * 1.3 + q.g * 2.1), x = 0.028 * Math.sin(T * 0.9 + q.g), v = 0.78 + 0.14 * Math.sin(T * 1.1 + q.g * 1.7); sp(L, [q.p[0] + x, q.p[1] + y, q.p[2]], [0.16, 0.16, 0.16], q.c, "lum", undefined, null, 1.3 * v); }
+  for (const q of lumDe(ou)) { const y = 0.03 * Math.sin(T * 1.3 + q.g * 2.1), x = 0.028 * Math.sin(T * 0.9 + q.g), v = 0.78 + 0.14 * Math.sin(T * 1.1 + q.g * 1.7); sp(L, [q.p[0] + x, q.p[1] + y, q.p[2]], [0.16, 0.16, 0.16], q.c, "lum", undefined, null, 1.3 * v); }
   if (ou === "horlo") {
     balancier(L, T, p === "contre" ? mel(-0.12, 0.385, lisse(borne((T - e.c("contre")) / 0.55))) : // « mon frère » : le temps s'arrête
       p === "cache" ? 0.2 * Math.sin(PI * (T - e.c("cache")) * 1.0 + PI) * 1.05 : balance(T)); poussiere(L, T, { c: [-0.6, 2.6, 0.6], s: [3.6, 4, 4] }, 34, "#FFD890", 0.7);
@@ -149,9 +149,10 @@ function bocalStar(L: ListeO, d: Donnees, T: number, p: Plan): void {
 /** Points très lumineux du plan, pour les halos (Decor.tsx) : [centre, taille, couleur, force]. */
 export type Lueur = { p: V3; t: number; c: string; k: number; b?: number };
 export function lueurs(d: Donnees, T: number, cam: V3, fov = 0): Lueur[] {
-  const R: Lueur[] = [], ou = lieuDe(d, T), p = H.seg(d, T), e = E(d); for (const q of LUM[ou] ?? []) { const v: V3 = [cam[0] - q.p[0], cam[1] - q.p[1], cam[2] - q.p[2]], l = 0.24 / (Math.hypot(...v) || 1); R.push({ p: [q.p[0] + v[0] * l, q.p[1] + v[1] * l, q.p[2] + v[2] * l], t: 0.86, c: q.c, k: 0.46 + 0.1 * Math.sin(T * 1.1 + q.g * 1.7) }); }
+  const R: Lueur[] = [], ou = lieuDe(d, T), p = H.seg(d, T), e = E(d); for (const q of lumDe(ou)) { const v: V3 = [cam[0] - q.p[0], cam[1] - q.p[1], cam[2] - q.p[2]], l = 0.24 / (Math.hypot(...v) || 1); R.push({ p: [q.p[0] + v[0] * l, q.p[1] + v[1] * l, q.p[2] + v[2] * l], t: 0.86, c: q.c, k: 0.46 + 0.1 * Math.sin(T * 1.1 + q.g * 1.7) }); }
   if (["ouvre", "sort", "brille", "alors"].includes(p)) { const A = acteurs(d, T), el = A.find((a) => a.id === "elias"), ho = A.find((a) => a.id === "horloger"); if (el && ho) { const c = coeur(el.sq as never), M = pt(ho.sq.coudeG, [0, -0.55, 0.12]); R.push({ p: c, t: 0.9, c: "#FFC860", k: 0.42 }, { p: [M[0], M[1] - 0.32, M[2] + 0.05], t: 1.9, c: "#FFB84A", k: 0.34, b: 0.5 }); } }
-  if (p === "mains" && mini(fov)) R.push({ p: [BM[0], BM[1] + 0.4, BM[2] - 0.3], t: 1.5, c: OR, k: 0.5 }); if (p === "claque") R.push({ p: [0.2, HC + 0.38, 0.22], t: 1.4, c: OR, k: 0.34 }); if (p === "range") R.push({ p: [JR[0], HC + 0.3, JR[2]], t: 1.3, c: OR, k: 0.34 }); if (p === "dimanches") for (const b of BOC) if (T > e.c("dimanches") + 0.2 + b.i * 0.1) R.push({ p: [b.p[0], b.p[1] + 0.27, b.p[2]], t: 0.8, c: OR, k: 0.3 });
+  if (p === "ennui") R.push({ p: [-0.32, HC + 0.35, 0.36], t: 1.0, c: "#86B4FF", k: 0.55 }); if (p === "alors") for (let i = 0; i < 4; i++) R.push({ p: [0.02 + 0.46 * i, HC + 0.35, 0.36 - 0.12 * (i % 2)], t: 1.0, c: ["#86B4FF", "#B8E2FF", OR, "#86B4FF"][i], k: 0.5 });
+  if (p === "mains" && mini(fov)) R.push({ p: [BM[0], BM[1] + 0.4, BM[2] - 0.3], t: 1.1, c: OR, k: 0.7, b: 0.5 }); if (p === "claque") R.push({ p: [0.2, HC + 0.46, 0.56], t: 1.5, c: OR, k: 0.55, b: 0.4 }); if (p === "range") R.push({ p: [JR[0], HC + 0.3, JR[2]], t: 1.3, c: OR, k: 0.34 }); if (p === "dimanches") for (const b of BOC) if (T > e.c("dimanches") + 0.2 + b.i * 0.1) R.push({ p: [b.p[0], b.p[1] + 0.27, b.p[2]], t: 0.8, c: OR, k: 0.3 });
   if (p === "rend" || p === "anniv") { const j = dernier(d, T); R.push({ p: [j.p[0], j.p[1] + 0.27, j.p[2]], t: 1.7, c: OR, k: 0.42 * j.k }); }
   const f = effetK(d, T), g = or(d, T); if (f > 0.02) R.push({ p: [BO[0], 0.4, BO[2]], t: 2.0, c: OR, k: 0.4 * f }); if (g > 0.02 && p !== "question") R.push({ p: p === "temps" ? [-1.3, 0.36, 1.15] : p === "ouverte" ? [BO[0], 0.4, BO[2]] : [0.98, 0.36, 1.32], t: 1.9, c: OR, k: 0.36 * g * (1 - 0.5 * soir(d, T)) }); void fen; return R;
 }

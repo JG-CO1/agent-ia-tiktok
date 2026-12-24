@@ -52,15 +52,15 @@ export function sonsCachette(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Pla
   boucle("foule", 0.5, fenetres([[e.vague + 0.1, q("seule") - 0.1, 0.62]], fin));
 
   // ---------------------------------------------------------------- 1 Le frigo
-  J("frigo-ouvre", 0, 0.5, { duck: 0.8 }); J("buee", 0.06, 0.26); J("yaourt", q("frigo") + 0.34, 0.36); J("fouet", q("naya") - 0.06, 0.26); J("pas-1", q("naya") + 0.3, 0.26); J("pas-2", q("naya") + 0.5, 0.22);
-  J("fouet", q("geste") - 0.05, 0.22); J("chut", e.chut - 0.04, 0.34, { duck: 0.65 }); J("laitue", q("geste") + 0.1, 0.24); J("chut", q("compte") + 0.02, 0.32, { duck: 0.6 }); J("yaourt", e.dehors + 0.1, 0.16); J("frigo-ferme", e.ferme + 0.13, 0.42, { duck: 0.4 });
+  J("frigo-ouvre", 0, 0.5, { duck: 0.5 }); J("buee", 0.06, 0.26); J("yaourt", q("frigo") + 0.34, 0.36); J("fouet", q("naya") - 0.06, 0.26); J("pas-1", q("naya") + 0.3, 0.26); J("pas-2", q("naya") + 0.5, 0.22);
+  J("fouet", q("geste") - 0.05, 0.22); J("chut", e.chut - 0.04, 0.34, { duck: 0.45 }); J("laitue", q("geste") + 0.1, 0.24); J("chut", q("compte") + 0.02, 0.32, { duck: 0.45 }); J("yaourt", e.dehors + 0.1, 0.16); J("frigo-ferme", e.ferme + 0.13, 0.42, { duck: 0.4 });
   // ---------------------------------------------------------------- 2 La ville est vide
   marche(pas(J_RUE(d), 0.86), q("emmenage"), q("vide"), 0.24); J("feuilles", q("emmenage") + 0.25, 0.2); J("cligne", q("emmenage") + 0.75, 0.18); J("roulette", e.sac, 0.26); J("cligne", q("vide") + 0.3, 0.2); J("feuilles", e.rentre, 0.24); J("tape", e.rentre + 0.12, 0.2); J("volet", e.rentre + 0.42, 0.22);
   J("couvercle", q("chat") - 0.1, 0.14, { duree: 0.7 }); J("clapet", e.volet - 0.13, 0.38, { duck: 0.35 }); J("chat", e.volet + 0.18, 0.32, { duck: 0.6 }); J("cligne", e.volet + 0.75, 0.16);
   // ---------------------------------------------------------------- 3 Le placard, la chorale
   J("placard", e.placard, 0.34); J("cligne", e.placard + 0.55, 0.18); J("chut", q("pris") + 0.06, 0.24, { duck: 0.6, duree: 0.4 }); J("claque", e.claque, 0.46, { duck: 0.3 }); J("farine", e.claque + 0.03, 0.3);
   J("tapis", q("rideau") + 0.02, 0.2); J("anneaux", e.tire - 0.02, 0.38, { duck: 0.35 }); J("canard", q("rideau") + 1.0, 0.2); J("bulles", q("chorale") + 0.1, 0.22); J("choeur", q("chorale") + 0.05, 0.24, { duck: 0.45 });
-  J("chut-ville", e.CHUT - 0.01, 0.44, { duck: 0.85 }); J("canard", e.CHUT + 0.42, 0.16);
+  J("chut-ville", e.CHUT - 0.01, 0.44, { duck: 0.4 }); J("canard", e.CHUT + 0.42, 0.16);
   // ---------------------------------------------------------------- 4 La partie
   J("fouet", q("quoi") - 0.05, 0.24); J("tape", e.quoi + 0.24, 0.24); J("laitue", q("partie") + 0.1, 0.22); J("tada", e.partie, 0.22, { duck: 0.35 }); J("yaourt", q("partie") + 1.4, 0.16);
   // ---------------------------------------------------------------- 5 Les autres
@@ -71,7 +71,7 @@ export function sonsCachette(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<Pla
   marche(pas(J_BOUT(d), 0.86), q("bout"), fq("bout"), 0.26); J("bois", e.voit, 0.18); J("feuilles", q("bout") + 0.7, 0.14); J("soupir", q("gege") + 0.25, 0.16); J("buee", q("gege") + 0.6, 0.18);
   J("craie-1", e.trait1 - 0.12, 0.38, { duck: 0.3 }); J("barbe", e.trait1 + 0.45, 0.16); J("craie-2", e.trait2 - 0.1, 0.38, { duck: 0.3 }); J("bois", e.trait2 + 0.55, 0.16);
   // ---------------------------------------------------------------- 7 Personne m'a dit : le silence, un craquement, un corbeau
-  J("pas-1", q("combien") + 0.1, 0.22); J("tape", e.combien, 0.12); J("tete", e.tourne0 + 0.02, 0.3, { duck: 0.7 }); J("corbeau", e.corbeau - 0.2 + 0.0, 0.42, { duck: 0.5 }); J("barbe", e.corbeau + 0.3, 0.14);
+  J("pas-1", q("combien") + 0.1, 0.22); J("tape", e.combien, 0.12); J("tete", e.tourne0 + 0.02, 0.3, { duck: 0.4 }); J("corbeau", e.corbeau - 0.2, 0.42, { duck: 0.5 }); J("barbe", e.corbeau + 0.3, 0.14);
   // ---------------------------------------------------------------- 8 Prêt ou pas
   J("pas-2", q("tomber") + 0.12, 0.2); J("pas-1", q("tomber") + 0.55, 0.2); J("soupir", q("tomber") + 0.7, 0.2); J("tape", e.bon, 0.18); J("tete", e.allez, 0.14); J("pas-3", e.allez + 0.2, 0.2);
   J("pas-3", e.pret - 0.02, 0.34); J("pas-4", e.pret + 0.18, 0.32); J("barbe", e.pret + 0.1, 0.22); J("appel", e.arrive, 0.36, { duck: 0.55 }); J("couvercle", e.arrive + 0.25, 0.2, { duree: 0.8 }); J("feuilles", e.arrive + 0.3, 0.24); J("montee", e.vague - 0.08 - duree("montee"), 0.28, { duck: 0.45 });

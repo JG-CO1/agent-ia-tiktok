@@ -39,8 +39,8 @@ export function masque(L: ListeO, M: M4, s: Masque, o: { sangles?: boolean; flot
 /** L'épaisseur de porcelaine derrière la peinture, en bandes, trous des yeux laissés ouverts : sans elle, l'ombre du décor se dessine à travers le masque. */
 function corps(L: ListeO, M: M4, P: Array<[number, number]>, c: string): void {
   const demi = (y: number): number => { let w = 0; P.forEach(([x0, y0], i) => { const [x1, y1] = P[(i + 1) % P.length]; if ((y0 - y) * (y1 - y) <= 0 && Math.abs(y1 - y0) > 1e-6) w = Math.max(w, Math.abs(x0 + ((x1 - x0) * (y - y0)) / (y1 - y0))); }); return w; };
-  const Y = [-0.42, -0.36, -0.28, -0.18, -0.066, 0.14, 0.22, 0.3, 0.37, 0.42];
-  for (let i = 0; i < Y.length - 1; i++) { const a = Y[i], b = Y[i + 1], w = Math.min(demi(a), demi(b), demi((a + b) / 2)) - 0.012; if (w < 0.04) continue; const m = (a + b) / 2, h = b - a + 0.002, B = (x0: number, x1: number) => { if (x1 - x0 > 0.01) bx(L, [(x0 + x1) / 2, m, -0.034], [x1 - x0, h, 0.04], c, "lisse", undefined, M, undefined, N); }; if (i === 4) { B(-w, -0.212); B(-0.064, 0.064); B(0.212, w); } else B(-w, w); }
+  const Y = [-0.42, -0.395, -0.365, -0.33, -0.28, -0.22, -0.14, -0.066, 0.14, 0.2, 0.26, 0.31, 0.35, 0.385, 0.42];
+  for (let i = 0; i < Y.length - 1; i++) { const a = Y[i], b = Y[i + 1], w = demi((a + b) / 2) - 0.004; if (w < 0.04) continue; const m = (a + b) / 2, h = b - a + 0.002, B = (x0: number, x1: number) => { if (x1 - x0 > 0.01) bx(L, [(x0 + x1) / 2, m, -0.034], [x1 - x0, h, 0.04], c, "lisse", undefined, M, undefined, N); }; if (a > -0.07 && b < 0.145) { B(-w, -0.212); B(-0.064, 0.064); B(0.212, w); } else B(-w, w); }
 }
 /** Le masque sur le visage, ou relevé sur le front (devant les mèches). */
 export const surVisage = (sq: Sq): M4 => tr(sq.tete, [0, 0.4, 0.515]);

@@ -107,7 +107,7 @@ function marelle(L: ListeO, x: number, z: number, ry: number): void { const M = 
 /** Rue droite dans le repère `M` : axe vers -z, façades à x = ±5, de z = 7 à z = 7 - 6 n. */
 function chaussee(L: ListeO, M: M4 | null, n: number, nuit = 0, g = 0, z0 = 7): void {
   for (let i = 0; i < n; i++) { const z = z0 - 3 - i * 6; bx(L, [0, -0.15, z], [5.4, 0.3, 6], i % 2 ? "#C2A888" : "#CDB494", "pave", undefined, M, undefined, "sol"); for (const s of [-1, 1]) { bx(L, [s * 4.6, -0.145, z], [3.8, 0.3, 6], i % 2 ? "#EBDCC0" : "#F2E6CE", "beton", undefined, M, undefined, "sol"); B(L, [s * 2.72, 0.02, z], [0.16, 0.07, 5.98], "#FFF6E4", "pierre", M); }
-    for (let k = 0; k < 3; k++) motif(L, 0, z - 1.8 + k * 2, 4.9, 0.16, "#E0CDAE", 0, M); for (const s of [-1, 1]) facade(L, tr(M, [s * 5, 0, z], [0, -s * PI / 2, 0]), FAC[(i * 2 + (s > 0 ? 3 : 0) + g) % 6], 7.2 + 0.6 * ((i + (s > 0 ? 1 : 0)) % 2), 5.7, nuit); }
+    for (let k = 0; k < 3; k++) for (let j = -1; j <= 1; j++) motif(L, j * 1.63, z - 1.8 + k * 2, 1.62, 0.16, "#E0CDAE", 0, M); for (const s of [-1, 1]) facade(L, tr(M, [s * 5, 0, z], [0, -s * PI / 2, 0]), FAC[(i * 2 + (s > 0 ? 3 : 0) + g) % 6], 7.2 + 0.6 * ((i + (s > 0 ? 1 : 0)) % 2), 5.7, nuit); }
 }
 export const POT: V3 = [2.45, 0, -1.2], BANC: V3 = [-3.55, 0, -4.4], POT_S: V3 = [3.95, 0, -1.2], BANC_S: V3 = [-4.2, 0, -4.4], VOIT: V3 = [2.0, 0, -6.2], POUB: V3 = [-2.3, 0, -1.9], PLAQ: V3 = [-0.75, 0, 2.7];
 export const bac = (L: ListeO, p: V3, l = 1.3): void => { cy(L, [p[0], 0.36, p[2]], [l, 0.72, l], "#D8683E", "mat", undefined, null, undefined, "bac"); C(L, [p[0], 0.7, p[2]], [l + 0.14, 0.14, l + 0.14], "#E88050", "mat"); };
