@@ -1,0 +1,106 @@
+{
+ "lot": 51,
+ "regle": 36,
+ "videos": {
+  "marche-defauts": {
+   "n": "127",
+   "dossier": "video_A_defauts",
+   "fichier": "VIDEO_A_MARCHE_DEFAUTS.mp4",
+   "lettre": "A",
+   "debutTitre": "Sur ce marché",
+   "rappel": "Règle n°37 de la ville demain sur la chaîne.",
+   "motsMin": 170,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un marchand arrache une petite créature jaune à deux pieds gauches de la chaussure d'une fille",
+      "mouvement": "elle s'étire comme un élastique, lâche, fait trois pirouettes et tombe dans un panier ; trois pièces atterrissent dans la main de la fille",
+      "son": "élastique qui claque à 0,0 s, plop dans l'osier, pièces",
+      "bandeau": "IL PREND QUOI ?!"
+     },
+     {
+      "image": "un étal de marché où des créatures de laine portent chacune une étiquette ; la bleue se cache derrière la sienne",
+      "mouvement": "l'étiquette descend d'un doigt, deux yeux, elle remonte aussitôt",
+      "son": "sifflet de bouilloire, réveil",
+      "bandeau": "ELLE EST TIMIDE"
+     },
+     {
+      "image": "une pile d'assiettes tombe et s'arrête à un centimètre du sol",
+      "mouvement": "une main d'adulte arrive toute seule par le bord",
+      "son": "cling suspendu",
+      "bandeau": "RATTRAPÉE ?"
+     }
+    ],
+    "pourquoi": "on voit un défaut avant de savoir que c'en est un : la petite chose est drôle, elle fait coucou, et on regrette déjà la vente."
+   }
+  },
+  "regle-laisse": {
+   "n": "128",
+   "dossier": "video_B_regle_36",
+   "fichier": "VIDEO_B_REGLE_36.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°37 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 170,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°37.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une tasse fumante traverse la cuisine, portée par rien : au bout des manches de la grand-mère, des mains de verre dépoli",
+      "mouvement": "la caméra recule de la tasse à la grand-mère, qui boit tranquillement ; la cuillère tourne toute seule",
+      "son": "porcelaine qui tinte à 0,0 s, cuillère, souffle de poussière",
+      "bandeau": "ELLE LA TIENT COMMENT ?!"
+     },
+     {
+      "image": "un petit garçon fait coucou avec les deux seuls doigts qui lui restent",
+      "mouvement": "ses lacets se nouent sans lui, trois adultes tirent dessus",
+      "son": "lacets, rires",
+      "bandeau": "PLUS QUE DEUX DOIGTS"
+     },
+     {
+      "image": "une rue entière fait la queue avec des objets cassés dans les bras",
+      "mouvement": "un grille-pain perd son ressort, tout le monde regarde ailleurs",
+      "son": "ressort, clochette de garage",
+      "bandeau": "TOUT EST CASSÉ ?!"
+     }
+    ],
+    "pourquoi": "l'objet flotte avant qu'on comprenne pourquoi, et la phrase tombe juste après : la question n'est plus « quoi » mais « à cause de qui »."
+   }
+  },
+  "humour-demain": {
+   "n": "129",
+   "dossier": "video_C_demain",
+   "fichier": "VIDEO_C_DEMAIN.mp4",
+   "lettre": "C",
+   "debutTitre": "Le MOI de demain",
+   "rappel": "",
+   "motsMin": 140,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un garçon en ciré rouge enfonce la porte de la cuisine avec une pile d'assiettes sales et tombe nez à nez avec… lui-même, cuillère dans la bouche",
+      "mouvement": "même mèche, même grimace au même instant ; une page du calendrier se colle sur la figure du premier",
+      "son": "porte à 0,0 s, assiettes qui tanguent, papier qui claque",
+      "bandeau": "ILS SONT DEUX ?!"
+     },
+     {
+      "image": "sept garçons identiques autour d'une table, une louche en guise de maillet",
+      "mouvement": "sept index se lèvent dans la même direction, sous la table",
+      "son": "louche sur la table, silence",
+      "bandeau": "RÉUNION D'URGENCE"
+     },
+     {
+      "image": "un garçon au bras plâtré entre et se regarde passer en skate",
+      "mouvement": "il se suit des yeux, puis nous regarde",
+      "son": "roulettes, choc hors champ",
+      "bandeau": "NE FAIS PAS ÇA"
+     }
+    ],
+    "pourquoi": "deux fois le même garçon dans l'image, dont un furieux : on comprend le gag avant le premier mot, et on veut savoir ce qu'il lui reproche."
+   }
+  }
+ }
+}

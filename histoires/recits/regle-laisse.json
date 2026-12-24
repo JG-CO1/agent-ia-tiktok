@@ -1,0 +1,261 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "laisse",
+  "episode": "regle-laisse",
+  "id": "regle-laisse",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE DIRE « LAISSE, JE VAIS LE FAIRE »… RÈGLE N°36",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de dire « Laisse, je vais le faire »… Règle n°36",
+    "bio": [
+      "Les mains de ma grand-mère s'effacent. Et c'est à cause des gens gentils.",
+      "Pour les faire revenir, il y a une seule phrase."
+    ],
+    "question": "Et toi, à qui tu pourrais dire : « tu me montres ? »",
+    "rappel": "Règle n°37 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle36",
+      "#InThisTown",
+      "#Mamie",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Les mains de ma grand-mère sont en train de s'effacer.",
+      "gardee": true
+    },
+    {
+      "texte": "Ma mamie tient sa tasse. Sans mains."
+    },
+    {
+      "texte": "Dans ma ville, être trop gentil, ça efface les gens."
+    },
+    {
+      "texte": "Mon voisin n'a plus que deux doigts. On l'aide trop."
+    },
+    {
+      "texte": "Dimanche, elle m'a pris la main. J'ai rien senti."
+    }
+  ],
+  "twist": "Gabin (13 ans, narrateur) : dans sa ville, il est interdit de dire « Laisse, je vais le faire ». À chaque fois qu'on te le dit, tes mains s'effacent un peu (elles deviennent transparentes, sans douleur). Le voisin de six ans, on lui fait tout : il lui reste deux doigts. La grand-mère de Gabin savait tout faire : le pain, les rideaux, réparer un vélo. Puis elle a eu quatre-vingts ans, et tout le monde a été gentil. « Laisse, mamie. » Les courses, la vaisselle, les boutons de son manteau. On l'aidait ; on l'effaçait. Dimanche, elle lui prend la main, et il ne sent rien. « Pardon » ne marche pas, « merci » non plus. Alors il pose son vélo cassé sur la table : « Mamie, j'y arrive pas. Tu me montres ? » Un doigt revient, plein de cambouis, puis deux. « Tiens-moi ça. Non, pas comme ça. » Le lendemain, toute la rue a quelque chose de cassé. Personne n'est méchant : tout le monde voulait bien faire. Aucun rapport avec une maladie ni un handicap.",
+  "cloture": "Et toi, à qui tu pourrais dire : tu me montres ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "mains",
+    "vélo",
+    "Mamie",
+    "montres",
+    "doigt",
+    "revenu",
+    "ville"
+  ],
+  "mots_rouges": [
+    "effacer",
+    "Interdit",
+    "Laisse",
+    "rien",
+    "effaçait",
+    "cassé"
+  ],
+  "voix_persos": {
+    "gabin": {
+      "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.56
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.0,
+      "stabilite": 0.38,
+      "style": 0.6
+    },
+    "tante": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.55
+    },
+    "voisin": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.05,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°36": "numéro-trente-six",
+    "n°37": "numéro-trente-sept"
+  },
+  "scenes": [
+    {
+      "titre": "Elles s'effacent",
+      "texte": "Les mains de ma grand-mère sont en train de s'effacer.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Les mains de ma grand-mère sont en train de s'effacer.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°36",
+      "texte": "C'est la règle n°36, dans ma ville. Interdit de dire : laisse, je vais le faire. Chaque fois qu'on te le dit, tes mains s'effacent un peu.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "C'est la règle n°36, dans ma ville. Interdit de dire : laisse, je vais le faire. Chaque fois qu'on te le dit, tes mains s'effacent un peu.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Deux doigts",
+      "texte": "Mon voisin a six ans. On lui fait tout. Il lui reste deux doigts.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Mon voisin a six ans. On lui fait tout. Il lui reste deux doigts.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tout faire",
+      "texte": "Ma mamie, elle savait tout faire. Le pain. Les rideaux. Réparer un vélo.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Ma mamie, elle savait tout faire. Le pain. Les rideaux. Réparer un vélo.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Gentils",
+      "texte": "Et puis, elle a eu quatre-vingts ans. Alors, tout le monde a été gentil. Laisse, mamie, je vais le faire. Laisse, laisse.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Et puis, elle a eu quatre-vingts ans. Alors, tout le monde a été gentil.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "tante",
+          "texte": "Laisse, mamie, je vais le faire.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "voisin",
+          "texte": "Laisse, laisse.",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "On l'aidait",
+      "texte": "Les courses. La vaisselle. Les boutons de son manteau. On l'aidait. On l'effaçait.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Les courses. La vaisselle. Les boutons de son manteau. On l'aidait. On l'effaçait.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Dimanche",
+      "texte": "Dimanche, elle m'a pris la main. J'ai rien senti.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Dimanche, elle m'a pris la main. J'ai rien senti.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Pardon",
+      "texte": "J'ai dit pardon. Ça marche pas. J'ai dit merci. Ça marche pas non plus.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "J'ai dit pardon. Ça marche pas. J'ai dit merci. Ça marche pas non plus.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le vélo",
+      "texte": "Alors, j'ai posé mon vélo cassé sur la table. Mamie… j'y arrive pas. Tu me montres ?",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Alors, j'ai posé mon vélo cassé sur la table.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "gabin",
+          "texte": "Mamie… j'y arrive pas. Tu me montres ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Un doigt",
+      "texte": "Un doigt est revenu. Plein de cambouis. Puis deux. Puis dix.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Un doigt est revenu. Plein de cambouis. Puis deux. Puis dix.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Pas comme ça",
+      "texte": "Tiens-moi ça. Non. Pas comme ça.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Tiens-moi ça. Non. Pas comme ça.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Toute la rue",
+      "texte": "Le lendemain, bizarrement, toute la rue avait un truc cassé.",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Le lendemain, bizarrement, toute la rue avait un truc cassé.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°37. Et toi, à qui tu pourrais dire : tu me montres ?",
+      "repliques": [
+        {
+          "qui": "gabin",
+          "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°37. Et toi, à qui tu pourrais dire : tu me montres ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

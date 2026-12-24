@@ -134,6 +134,9 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "fournil-souvenirs": { n: "124", slug: "fournil-souvenirs", dossier: "fournil" },
   "regle-gant": { n: "125", slug: "regle-gant", dossier: "gant" },
   "humour-avis": { n: "126", slug: "humour-avis", dossier: "avis" },
+  "marche-defauts": { n: "127", slug: "marche-defauts", dossier: "defauts" },
+  "regle-laisse": { n: "128", slug: "regle-laisse", dossier: "laisse" },
+  "humour-demain": { n: "129", slug: "humour-demain", dossier: "demain" },
   "regle-pull": { n: "89", slug: "regle-pull", dossier: "pull" },
 };
 const id = process.argv[2];

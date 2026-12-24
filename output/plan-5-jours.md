@@ -31,6 +31,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 22 | Lot 48 (règle n°33 « le numéro effacé », le vétérinaire qui prête une voix, « on y va ») | textes et régie faits, décors à faire | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 23 | Lot 49 (règle n°34 « attendre tout seul » et retour des statues, le camping qui rejoue les ombres, le code wifi de mamie) | textes et régie faits, décors à faire | voix : environ 1 290 crédits ElevenLabs, en attente de recharge |
 | 24 | Lot 50 (règle n°35 « un gant tout seul », la boulangerie des souvenirs, la famille qui met des notes) | textes, accroches et régie faits, décors à faire | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
+| 25 | Lot 51 (règle n°36 « Laisse, je vais le faire », le marché où l'on vend ses défauts, grondé par le moi de demain) | textes, accroches et régie faits, décors à faire | voix : environ 1 230 crédits ElevenLabs, en attente de recharge |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, priorité basse |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
@@ -51,7 +52,8 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 - **Restant** : environ 1 174 crédits le 23 décembre à 23 h 15 (UTC), après les trois voix du lot 45 (1 400 crédits, un seul passage). Trop peu pour un lot complet de plus. Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
 - D'autres outils du compte utilisent les mêmes crédits (réponses vocales du live d'Ecto, autres vidéos) : le solde peut baisser sans qu'une voix soit faite ici.
 - **Voix déjà faites** : tous les lots jusqu'au 45, et les longues Muhammad Ali, Zidane et Marie Curie.
-- **Attendent la recharge** : les lots 46, 47, 48, 49 et 50, puis les suivants, puis les longues de hits L1 à L5.
+- **Attendent la recharge** : les lots 46, 47, 48, 49, 50 et 51, puis les suivants, puis les longues de hits L1 à L5.
+- **À savoir** : les Shorts sont prêts en voix jusqu'au 2 janvier (lot 45). Ceux du 3 au 13 janvier (à partir du lot 46) demandent un rachat de crédits avant la recharge automatique du 14 janvier : environ 1 400 crédits par lot.
 - **Ordre de reprise** quand Gabriel annonce la recharge : 1) les Shorts les plus proches de leur date, un lot complet à la fois, A puis B puis C ; 2) les longues de hits, dans l'ordre L1, L2, L3, L4, L5.
 - Un seul passage par voix, pas d'essai, et jamais de voix locale pour une vidéo publiable.
 
