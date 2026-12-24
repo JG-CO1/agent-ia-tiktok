@@ -29,6 +29,7 @@ export function sqF(f: Fl): SqF {
   const torse = tr(base, [0, (H1 - 0.2) * (1 - 0.34 * m) - 0.648, 0], undefined, 0.72);
   const bras = (c: 1 | -1, b: Mb) => { const a = tr(torse, [c * 0.68, 0.9, 0], [b[0], 0, c * (b[1] ?? 0)]); return [a, tr(a, [0, -0.4, 0], [b[2] ?? 0, 0, 0])] as const; };
   let bg: Mb = f.croise ? CROISE_G : f.bg ?? [0, 0.3, -0.4], bd: Mb = f.croise ? CROISE_D : f.bd ?? [0, 0.3, -0.4];
+  if (f.croise) { const q = { torse } as Sq; bg = brasVers(q, "g", pt(torse, [-0.34, 0.42, 0.56])).m; bd = brasVers(q, "d", pt(torse, [0.36, 0.24, 0.44])).m; }
   if (f.mains) { const q = { torse } as Sq; if (f.mains.g) bg = brasVers(q, "g", f.mains.g).m; if (f.mains.d) bd = brasVers(q, "d", f.mains.d).m; }
   const [brasG, coudeG] = bras(1, bg), [brasD, coudeD] = bras(-1, bd);
   return { base, tete, torse, brasG, coudeG, brasD, coudeD, e };

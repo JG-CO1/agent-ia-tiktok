@@ -17,7 +17,7 @@ function cuisine(): ListeO {
   // le couloir derrière la porte
   sol(L, 1.8, -4.4, 2.2, 3.4, "#9A6A42"); mur(L, [0.7, -5.9], [2.9, -5.9], 4.4, { c: "#A88A78" }); mur(L, [0.75, -2.9], [0.75, -5.9], 4.4, { c: "#A88A78" }); mur(L, [2.85, -5.9], [2.85, -2.9], 4.4, { c: "#A88A78" });
   // le buffet, la vaisselle
-  const B = repere(BUFFET); commode(L, B, [2.1, H_BUF, 0.84], "#C07A48", 2); for (const x of [-0.5, 0.5]) bx(L, [x, 0.5, 0.45], [0.05, 0.86, 0.02], "#8A5230", "bois", undefined, B, undefined, N);
+  const B = repere(BUFFET); commode(L, B, [2.1, H_BUF, 0.84], "#C07A48", 2);
   tasse(L, [BUFFET[0] + 0.78, H_BUF, BUFFET[2] + 0.12], "#F2C048"); for (let i = 0; i < 3; i++) sp(L, [BUFFET[0] - 0.8 + 0.12 * i, H_BUF + 0.1, BUFFET[2] + 0.12 + 0.1 * (i % 2)], [0.19, 0.19, 0.19], ["#E05A3A", "#F2B03A", "#B8D04A"][i], "lisse");
   bx(L, [BUFFET[0], H_BUF + 0.012, -1.86], [1.36, 0.02, 0.64], "#F6EEDC", "tissu", undefined, null, undefined, N);
   // le frigo, ses aimants et ses dessins

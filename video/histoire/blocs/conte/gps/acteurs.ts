@@ -1,5 +1,5 @@
 /** Humour-gps — les gens, plan par plan : Kenza, Kévin, Mamie, le voisin, la fille perdue, le trio, les passants. PUR. (La flèche joue dans jeu.ts.) */
-import { G, PI, alea, borne, debout, fen, k01, lisse, mel, pt, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
+import { G, PI, alea, borne, debout, fen, k01, lisse, mel, pt, squelette, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
 import { assisSur, flechit, mixP, plante, regarde, respire, saisir, suit, trajet } from "../physique/mouvement";
 import { F, acteur, type ActeurM, type Face } from "../atelier/persos";
 import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
@@ -20,12 +20,14 @@ const cligne = (T: number, g = 0): boolean => { const c = T / 2.7 + 0.37 + g; re
 const J0 = (L: ListeO, p: V3, s: V3, c: string, k: Parameters<typeof bx>[4], M: M4, r?: V3, lum?: number) => bx(L, p, s, c, k, r, M, lum, N);
 const pied = (p: V3, ry: number, ech: number, pose: Pose, plie = 0): Pose => (plie > 0.001 ? flechit(p, ry, ech, pose, plie) : plante(p, ry, ech, pose));
 const CROISE: { bg: Mb; bd: Mb } = { bg: [-0.62, -0.5, -1.6], bd: [-0.78, -0.52, -1.66] };
+/** Bras croisés pour de bon : chaque main au creux du coude opposé, l'une devant l'autre. */
+function croise(p: V3, ry: number, ech: number, q: Pose, k = 1): Pose { if (k <= 0.001) return q; const s = squelette(p, ry, q, ech); return saisir(p, ry, ech, q, { g: pt(s.torse, [-0.34, 0.44, 0.52]), d: pt(s.torse, [0.36, 0.28, 0.42]) }, k); }
 const LONG: Mb = [0, 0.08, -0.12], HANCHE: Mb = [0.25, 0.55, -1.5];
 function doigts(L: ListeO, C: M4, peau: string): void { for (let i = 0; i < 4; i++) J0(L, [-0.12 + i * 0.08, -0.525, 0.03], [0.07, 0.09, 0.26], peau, "peau", C); }
 /** Index pointé dans l'axe du bras : au BORD du poing, trois doigts repliés, pouce couché. */
 export function indexPointe(L: ListeO, C: M4, peau: string): void { const M = tr(C, [0, -0.42, 0], [PI / 2, 0, 0]); J0(L, [0, 0, 0], [0.33, 0.37, 0.34], peau, "peau", M); J0(L, [0, 0.125, 0.31], [0.11, 0.105, 0.34], peau, "peau", M); for (let i = 0; i < 3; i++) J0(L, [0, 0.015 - i * 0.088, 0.185], [0.35, 0.074, 0.13], peau, "peau", M); J0(L, [0.17, 0.09, 0.08], [0.08, 0.1, 0.24], peau, "peau", M, [0.35, 0, 0]); }
 /** Pouce levé : quatre doigts repliés bien visibles, le pouce au bord. `M` : +z = vers celui qui regarde, y = haut. */
-function pouceLeve(L: ListeO, M: M4, peau: string): void { J0(L, [0, 0, 0], [0.34, 0.36, 0.32], peau, "peau", M); for (let i = 0; i < 4; i++) J0(L, [0.02, 0.125 - i * 0.084, 0.17], [0.3, 0.072, 0.09], peau, "peau", M); J0(L, [-0.1, 0.29, 0.02], [0.12, 0.3, 0.14], peau, "peau", M, [0, 0, 0.12]); }
+function pouceLeve(L: ListeO, M: M4, peau: string): void { J0(L, [0, 0, 0], [0.34, 0.36, 0.32], peau, "peau", M); for (let i = 0; i < 4; i++) J0(L, [0.02, 0.125 - i * 0.084, 0.17], [0.3, 0.072, 0.09], peau, "peau", M); J0(L, [-0.13, 0.27, 0.02], [0.15, 0.26, 0.17], peau, "peau", M, [0, 0, 0.16]); }
 
 type OK = Partial<ActeurM> & { fixe?: boolean; rx?: number; /** main à l'index */ index?: "g" | "d"; mouille?: number; /** les attaches de la flèche aux chevilles */ libre?: boolean; crepe?: boolean };
 export function kenza(c: Ctx, p: V3, ry: number, pose: Pose, face: Face, o: OK = {}): ActeurM {
@@ -209,7 +211,7 @@ function fontaine(c: Ctx): ActeurM[] {
   const ry = mel(0.5, 0.05, vu), q: Pose = { ...respire(debout(T), T), torse: -0.02, tete: [0.65 * Math.sin((T - e.vide) * 1.9) * vu, mel(0.1, -0.12, vu), 0], bg: [-1.0, 0.1, -1.0], bd: mM(HANCHE, LONG, vu) }; return [kenza(c, P, ry, pied(P, ry, EK, q, 0.01), F(T > e.vide ? "grand" : "normal", "haut", T > e.vide + 0.5 ? "o" : "sourire", [0, 0]), { mouille: 1, libre: true })];
 }
 // ------------------------------------------------------------------ 8. Perdue
-export const MUSIC: V3[] = [[SCENE[0] - 1.45, SCENE[1], SCENE[2] + 0.3], [SCENE[0], SCENE[1], SCENE[2] - 0.35], [SCENE[0] + 1.45, SCENE[1], SCENE[2] + 0.3]];
+export const MUSIC: V3[] = [[SCENE[0] - 1.45, SCENE[1], SCENE[2] + 0.3], [SCENE[0], SCENE[1], SCENE[2] - 0.6], [SCENE[0] + 1.45, SCENE[1], SCENE[2] + 0.3]];
 function trio(c: Ctx): ActeurM[] {
   const { T } = c, w = 11.2; return MUSIC.map((P, i) => { const s = Math.sin(T * w * 0.5 + i), b = Math.abs(s), q: Pose = { ...debout(T, i), y: -0.05 * b, roulis: 0.06 * s, tete: [0.2 * Math.sin(T * 2.8 + i), 0.04, 0.12 * s], bg: i === 0 ? [-0.85, -0.05, -1.35] : i === 1 ? [-0.95, 0.15, -1.25 + 0.12 * h(T, 11)] : [-1.15 + 0.35 * h(T, w), 0.12, -1.0], bd: i === 0 ? [-0.55 + 0.18 * h(T, w), 0.1, -1.55] : i === 1 ? [-0.95, 0.15 + 0.16 * h(T, 5.6), -1.25] : [-1.15 - 0.35 * h(T, w), 0.12, -1.0] };
     return acteur(`trio${i}`, P, [0.18, 0, -0.18][i], 0.84, pied(P, [0.18, 0, -0.18][i], 0.84, q, 0.05 * b), TRIO[i], F("joie", "haut", i === 1 ? "rire" : "sourire", [0, 0], ["joues"]), { figurant: true, plus: (L, sq) => {
@@ -241,9 +243,9 @@ function fin(c: Ctx): ActeurM[] {
   if (p === "question") {
     const k = k01(T, e.c(p) + 0.1, e.c(p) + 0.45), hd = fen(T, e.hoche, e.hoche + 0.25, e.fin - 0.5, e.fin - 0.1), P = P12, ry = 0.1, s = h(T, 2.2), q: Pose = { ...respire(debout(T), T), torse: 0.03 + 0.08 * hd, roulis: 0.03 * s, tete: [0.05 * s + 0.0 * hd, 0.0 - 0.05 * hd, 0.16 * hd + 0.05 * s], bg: mM(LONG, CROISE.bg, k), bd: mM(LONG, CROISE.bd, k) };
     const po = k01(T, e.c(p) + 0.9, e.c(p) + 1.5), M = PM12, qm: Pose = { ...respire(debout(T, 2), T), torse: 0.1 + 0.05 * h(T, 2.6), roulis: -0.1 * po, tete: [mel(0.6, 0.15, po), 0, 0.12 * h(T, 2.6)], bg: [-1.15, 0.1, -1.2 + 0.2 * h(T, 5)], bd: [-0.5, 0.2, -1.2] };
-    return [kenza(c, P, ry, pied(P, ry, EK, q, 0.01), F("normal", hd > 0.4 ? "haut" : "plat", hd > 0.4 ? "sourire" : "pince", [0, 0]), { ouv: undefined }), mamie(c, M, 0.25, plante(M, 0.25, EM, qm), F("normal", "haut", "sourire", [0.3, 0]), { casque: true, louche: "g", figurant: true }), gens(1, "pa", [2.2, 0, -4.4], -0.3, plante([2.2, 0, -4.4], -0.3, 0.95, { ...respire(debout(T, 1), T), tete: [0.2 * s, 0, 0] }), PARFAIT())];
+    return [kenza(c, P, ry, croise(P, ry, EK, pied(P, ry, EK, { ...q, bg: LONG, bd: LONG }, 0.01), k), F("normal", hd > 0.4 ? "haut" : "plat", hd > 0.4 ? "sourire" : "pince", [0, 0]), { ouv: undefined }), mamie(c, M, 0.25, plante(M, 0.25, EM, qm), F("normal", "haut", "sourire", [0.3, 0]), { casque: true, louche: "g", figurant: true }), gens(1, "pa", [2.2, 0, -4.4], -0.3, plante([2.2, 0, -4.4], -0.3, 0.95, { ...respire(debout(T, 1), T), tete: [0.2 * s, 0, 0] }), PARFAIT())];
   }
-  if (p === "demain") { const a = k01(T, e.ou, e.ou + 0.3), P = PK10, ry = 0.35, q: Pose = { ...respire(debout(T), T), tete: [mel(0.3, 0.42, a), -0.04, -0.14 * a + 0.03 * h(T, 3)], bg: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a), bd: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a) }; return [kenza(c, P, ry, pied(P, ry, EK, q, 0.02), F("normal", "triste", "sourire", [0.6, -0.1], ["joues"]), {}), gens(4, "pa", [-1.7, 0, -5.2], 0.3, plante([-1.7, 0, -5.2], 0.3, 0.95, { ...respire(debout(T, 1), T) }), PARFAIT())]; }
+  if (p === "demain") { const a = k01(T, e.ou, e.ou + 0.3), P = PK10, ry = 0.35, q: Pose = { ...respire(debout(T), T), tete: [mel(0.3, 0.42, a), -0.04, -0.14 * a + 0.03 * h(T, 3)], bg: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a), bd: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a) }; return [kenza(c, P, ry, croise(P, ry, EK, pied(P, ry, EK, { ...q, bg: LONG, bd: LONG }, 0.02), a), F("normal", "triste", "sourire", [0.6, -0.1], ["joues"]), {}), gens(4, "pa", [-1.7, 0, -5.2], 0.3, plante([-1.7, 0, -5.2], 0.3, 0.95, { ...respire(debout(T, 1), T) }), PARFAIT())]; }
   // elle renifle, elle fronce, elle tend l'oreille ; Mamie, chez elle, remue sa soupe et parle au micro, de dos ; puis elle nous voit
   const P = PK10, u = k01(T, e.attends, e.attends + 0.25), o = k01(T, e.recule + 0.3, e.recule + 0.6), ry = mel(0.35, 0.0, u), fig = p === "mamie", q: Pose = { ...respire(debout(T), T), torse: 0.05 + 0.08 * o, tete: [mel(0.35, 0.0, u) + 0.05 * h(T, 6), -0.04 - 0.02 * h(T, 16) * u * (1 - o), 0.14 * o], bg: mM([-0.85, -0.42, -1.75], [-2.35, 0.1, -2.1], o), bd: mM([-0.85, -0.42, -1.75], HANCHE, u) };
   const K = kenza(c, P, ry, fig ? pied(P, 0, EK, { ...q, bg: HANCHE, bd: HANCHE, tete: [0.0, 0.0, 0] }, 0.01) : pied(P, ry, EK, q, 0.02), F("plisse", "colere", "pince", [0, 0]), {});

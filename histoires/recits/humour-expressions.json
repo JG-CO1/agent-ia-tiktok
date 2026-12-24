@@ -1,0 +1,285 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "expressions",
+  "episode": "humour-expressions",
+  "id": "humour-expressions",
+  "titre": "AUJOURD'HUI, LES EXPRESSIONS ARRIVENT EN VRAI… J'AI DONNÉ MA LANGUE AU CHAT 😂",
+  "publication": {
+    "titre": "Aujourd'hui, les EXPRESSIONS arrivent en vrai… j'ai donné ma langue au chat 😂",
+    "bio": [
+      "J'ai un chat dans la gorge. Un vrai. Il s'appelle Bernard, et il a un avis sur tout.",
+      "Ma prof a dit que j'étais dans la lune. J'y étais."
+    ],
+    "question": "Et toi, laquelle tu voudrais pas voir en vrai ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Famille",
+      "#Chat",
+      "#Ecole",
+      "#Drole"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai un chat dans la gorge. Un vrai.",
+      "gardee": true
+    },
+    {
+      "texte": "Ma prof m'a envoyé dans la lune."
+    },
+    {
+      "texte": "Mon pote m'a posé un lapin. Il est adorable."
+    },
+    {
+      "texte": "Maman a dit : il pleut des cordes."
+    },
+    {
+      "texte": "J'ai donné ma langue au chat. Il parle mieux."
+    }
+  ],
+  "twist": "Isaac (13 ans, héros) se réveille avec un chat dans la gorge, un vrai : la tête du chat sort quand il ouvre la bouche. Depuis ce matin, tout ce qu'on dit arrive. Maman : « Prends ton manteau, il pleut des cordes ! » : des cordes tombent, un voisin grimpe. Sa sœur met les pieds dans le plat (de purée). Son pote lui a posé un lapin : il est adorable. En classe, la prof : « Isaac ! T'es encore dans la lune ! » Il y est, avec son bureau et sa chaise ; à côté, un autre élève : il est là depuis le CP. Retour : il tombe dans les pommes, au rayon fruits. Alors il ne dit plus rien : il donne sa langue au chat. Le chat, très digne : « Enfin. Bon. C'est quand qu'on mange ? » Mamie arrive ; on dit toujours qu'elle a le cœur sur la main ; elle ouvre la main : c'est vrai, et elle le lui donne, comme depuis toujours. Tout le monde se tait. Et papa, de la cuisine : « C'est bon, on va pas en faire toute une montagne ! » Le sol tremble. Rien ne fait mal ; le chat va bien ; on ne se moque de personne.",
+  "cloture": "Et toi, laquelle tu voudrais pas voir en vrai ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "chat",
+    "vrai",
+    "lapin",
+    "lune",
+    "cœur",
+    "mamie",
+    "montagne"
+  ],
+  "mots_rouges": [
+    "gorge",
+    "cordes",
+    "pommes",
+    "langue",
+    "rien",
+    "tremblé"
+  ],
+  "voix_persos": {
+    "isaac": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.1,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "maman": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.08,
+      "stabilite": 0.36,
+      "style": 0.6
+    },
+    "prof": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.6
+    },
+    "chat": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.02,
+      "stabilite": 0.46,
+      "style": 0.55
+    },
+    "mamie": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.0,
+      "stabilite": 0.42,
+      "style": 0.55
+    },
+    "papa": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.64
+    },
+    "nino": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.0,
+      "stabilite": 0.55,
+      "style": 0.35
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Un vrai",
+      "texte": "J'ai un chat dans la gorge. Un vrai.",
+      "repliques": [
+        {
+          "qui": "isaac",
+          "texte": "J'ai un chat dans la gorge. Un vrai.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Ça arrive",
+      "texte": "Depuis ce matin, tout ce qu'on dit, ça arrive.",
+      "repliques": [
+        {
+          "qui": "isaac",
+          "texte": "Depuis ce matin, tout ce qu'on dit, ça arrive.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Des cordes",
+      "texte": "Prends ton manteau, il pleut des cordes ! Le voisin est déjà monté.",
+      "repliques": [
+        {
+          "qui": "maman",
+          "texte": "Prends ton manteau, il pleut des cordes !",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "isaac",
+          "texte": "Le voisin est déjà monté.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Dans le plat",
+      "texte": "À midi, ma sœur a mis les pieds dans le plat. C'était de la purée.",
+      "repliques": [
+        {
+          "qui": "isaac",
+          "texte": "À midi, ma sœur a mis les pieds dans le plat. C'était de la purée.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Le lapin",
+      "texte": "Mon pote m'a posé un lapin. Franchement ? Il est adorable.",
+      "repliques": [
+        {
+          "qui": "isaac",
+          "texte": "Mon pote m'a posé un lapin. Franchement ? Il est adorable.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La lune",
+      "texte": "Isaac ! T'es encore dans la lune ! J'y étais. Avec mon bureau.",
+      "repliques": [
+        {
+          "qui": "prof",
+          "texte": "Isaac ! T'es encore dans la lune !",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "isaac",
+          "texte": "J'y étais. Avec mon bureau.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Depuis le CP",
+      "texte": "Salut. T'inquiète, on s'habitue. Moi, j'suis là depuis l'CP.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Salut. T'inquiète, on s'habitue. Moi, j'suis là depuis l'CP.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Les pommes",
+      "texte": "J'suis redescendu. Direct dans les pommes.",
+      "repliques": [
+        {
+          "qui": "isaac",
+          "texte": "J'suis redescendu. Direct dans les pommes.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La langue",
+      "texte": "Alors j'ai décidé de plus rien dire. J'ai donné ma langue au chat. Ah. Enfin ! Bon. C'est quand, qu'on mange ?",
+      "repliques": [
+        {
+          "qui": "isaac",
+          "texte": "Alors j'ai décidé de plus rien dire. J'ai donné ma langue au chat.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "chat",
+          "texte": "Ah. Enfin ! Bon. C'est quand, qu'on mange ?",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Mamie",
+      "texte": "Et là, sa mamie est arrivée. Vous savez, on dit toujours qu'elle a le cœur sur la main.",
+      "repliques": [
+        {
+          "qui": "chat",
+          "texte": "Et là, sa mamie est arrivée. Vous savez, on dit toujours qu'elle a le cœur sur la main.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le cœur",
+      "texte": "Tiens, mon grand. Il est à toi. J'ai rien dit. Et pourtant, je parle beaucoup.",
+      "repliques": [
+        {
+          "qui": "mamie",
+          "texte": "Tiens, mon grand. Il est à toi.",
+          "pause_avant": 1.2
+        },
+        {
+          "qui": "chat",
+          "texte": "J'ai rien dit. Et pourtant, je parle beaucoup.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Une montagne",
+      "texte": "C'est bon, on va pas en faire toute une montagne ! Oh non.",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "C'est bon, on va pas en faire toute une montagne !",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "chat",
+          "texte": "Oh non.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, laquelle tu voudrais pas voir en vrai ?",
+      "repliques": [
+        {
+          "qui": "chat",
+          "texte": "Et toi, laquelle tu voudrais pas voir en vrai ?",
+          "pause_avant": 1.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "cle",
+  "episode": "regle-cle",
+  "id": "regle-cle",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE JETER UNE VIEILLE CLÉ… RÈGLE N°38",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de jeter une vieille clé… Règle n°38",
+    "bio": [
+      "Une porte me suit depuis lundi. Elle prend même l'ascenseur.",
+      "Hier soir, elle a frappé. J'ai ouvert."
+    ],
+    "question": "Et toi, c'est quoi, la maison qui te manque ?",
+    "rappel": "Règle n°39 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle38",
+      "#InThisTown",
+      "#Demenagement",
+      "#Maison",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Une porte me suit depuis lundi.",
+      "gardee": true
+    },
+    {
+      "texte": "Ma porte d'avant m'attend au feu rouge."
+    },
+    {
+      "texte": "J'ai jeté la clé. La porte m'a retrouvé."
+    },
+    {
+      "texte": "Quelqu'un frappe. La porte est au milieu de la rue."
+    },
+    {
+      "texte": "Derrière cette porte, y'a encore ma chambre."
+    }
+  ],
+  "twist": "Elio (11 ans, narrateur) : dans sa ville, il est interdit de jeter une vieille clé, sinon la porte te retrouve. Sa prof a jeté celle des toilettes : elles l'attendent à l'arrêt de bus. Lui, il a jeté dans le canal la clé de l'ancienne maison ; on venait de déménager, il était en colère. Lundi, la porte bleue était là, la clé revenue dans la serrure. Elle le suit à l'école, attend au feu rouge, fait la queue à la cantine, prend l'ascenseur. Hier soir, elle a frappé. Il ouvre : derrière, sa chambre d'avant, son papier peint à fusées, et un petit garçon assis dans le noir, le nouvel habitant : « C'est ta maison ? La nuit, y'a un bruit dans le mur. » Elio écoute : clac, clac, clac. Il le connaît par cœur : c'est le radiateur, il fait ça pour dire bonne nuit. « Bonne nuit, radiateur. » Le petit n'a plus peur. Alors la clé, Elio la lui donne, et la porte rentre chez elle. Ce soir, dans sa nouvelle chambre, clac, clac, clac. La maison est vendue normalement, personne n'est en danger, le petit a ses parents (on voit la lumière du couloir).",
+  "cloture": "Et toi, c'est quoi, la maison qui te manque ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "porte",
+    "chambre",
+    "radiateur",
+    "donnée",
+    "nuit",
+    "clé",
+    "ville"
+  ],
+  "mots_rouges": [
+    "Interdit",
+    "suit",
+    "colère",
+    "frappé",
+    "noir",
+    "bruit"
+  ],
+  "voix_persos": {
+    "elio": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.37,
+      "style": 0.58
+    },
+    "petit": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.0,
+      "stabilite": 0.36,
+      "style": 0.6
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°38": "numéro-trente-huit",
+    "n°39": "numéro-trente-neuf"
+  },
+  "scenes": [
+    {
+      "titre": "Elle me suit",
+      "texte": "Une porte me suit depuis lundi.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Une porte me suit depuis lundi.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°38",
+      "texte": "C'est la règle n°38, dans ma ville. Interdit de jeter une vieille clé. Sinon, la porte te retrouve.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "C'est la règle n°38, dans ma ville. Interdit de jeter une vieille clé. Sinon, la porte te retrouve.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La prof",
+      "texte": "Ma prof a jeté la clé des toilettes. Elles l'attendent à l'arrêt de bus.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Ma prof a jeté la clé des toilettes. Elles l'attendent à l'arrêt de bus.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "En colère",
+      "texte": "Moi, j'ai jeté la clé de notre ancienne maison. On venait de déménager. J'étais en colère.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Moi, j'ai jeté la clé de notre ancienne maison. On venait de déménager. J'étais en colère.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Lundi",
+      "texte": "Et lundi, elle était là. Avec la clé dessus. Elle m'a suivi à l'école. Elle a attendu au feu rouge. Elle a fait la queue à la cantine. Elle a pris l'ascenseur.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Et lundi, elle était là. Avec la clé dessus. Elle m'a suivi à l'école. Elle a attendu au feu rouge. Elle a fait la queue à la cantine. Elle a pris l'ascenseur.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Elle a frappé",
+      "texte": "Et hier soir, elle a frappé.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Et hier soir, elle a frappé.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Ma chambre",
+      "texte": "J'ai ouvert. Derrière, y'avait ma chambre. Mes fusées sur les murs. Et un petit garçon, assis dans le noir.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "J'ai ouvert. Derrière, y'avait ma chambre. Mes fusées sur les murs. Et un petit garçon, assis dans le noir.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Un bruit",
+      "texte": "C'est ta maison ? La nuit, y'a un bruit dans le mur.",
+      "repliques": [
+        {
+          "qui": "petit",
+          "texte": "C'est ta maison ? La nuit, y'a un bruit dans le mur.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Par cœur",
+      "texte": "J'ai écouté. Ce bruit, je le connais par cœur.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "J'ai écouté. Ce bruit, je le connais par cœur.",
+          "pause_avant": 1.3
+        }
+      ]
+    },
+    {
+      "titre": "Bonne nuit",
+      "texte": "C'est le radiateur. Il fait ça pour dire bonne nuit. Bonne nuit, radiateur.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "C'est le radiateur. Il fait ça pour dire bonne nuit.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "petit",
+          "texte": "Bonne nuit, radiateur.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Donnée",
+      "texte": "Alors la clé, je lui ai donnée. Et la porte est rentrée chez elle.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Alors la clé, je lui ai donnée. Et la porte est rentrée chez elle.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Ce soir",
+      "texte": "Et ce soir, dans ma nouvelle chambre, j'ai entendu un bruit dans le mur. Bonne nuit, radiateur.",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Et ce soir, dans ma nouvelle chambre, j'ai entendu un bruit dans le mur.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "elio",
+          "texte": "Bonne nuit, radiateur.",
+          "pause_avant": 1.6
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, on te garde une clé. Demain, règle n°39. Et toi, c'est quoi, la maison qui te manque ?",
+      "repliques": [
+        {
+          "qui": "elio",
+          "texte": "Abonne-toi, on te garde une clé. Demain, règle n°39. Et toi, c'est quoi, la maison qui te manque ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

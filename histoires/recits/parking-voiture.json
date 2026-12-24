@@ -1,0 +1,245 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "parking",
+  "episode": "parking-voiture",
+  "id": "parking-voiture",
+  "titre": "DANS CE PARKING, LES VOITURES QU'ON A VENDUES REFONT LEUR DERNIER VOYAGE 🚗",
+  "publication": {
+    "titre": "Dans ce parking, les voitures qu'on a VENDUES refont leur dernier voyage 🚗",
+    "bio": [
+      "Cette voiture roule. Elle est garée depuis six ans.",
+      "J'ai ouvert la portière : dedans, c'était l'été, et on était tous là."
+    ],
+    "question": "Et toi, c'était quoi, la chanson dans la voiture ?",
+    "rappel": "Règle n°39 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papa",
+      "#Souvenirs",
+      "#Vacances",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Cette voiture roule. Elle est garée depuis six ans.",
+      "gardee": true
+    },
+    {
+      "texte": "Papa a vendu notre voiture. Moi, je suis encore dedans."
+    },
+    {
+      "texte": "Au niveau moins sept, c'est toujours l'été."
+    },
+    {
+      "texte": "J'ai ouvert la portière. J'avais sept ans."
+    },
+    {
+      "texte": "Il chantait pour moi. J'avais mon casque."
+    }
+  ],
+  "twist": "Louane (13 ans, narratrice) habite au-dessus d'un parking. Au niveau moins sept dorment toutes les voitures que les gens ont vendues : sans bouger d'un centimètre, elles refont leur dernier voyage. Dans la verte, celle de sa famille, c'est l'été : les tournesols défilent aux vitres, papa conduit, maman tient la carte à l'envers, le petit frère dort dans les chips, et elle, sept ans, est à l'arrière, son casque sur les oreilles. Elle se souvenait d'un voyage nul, six heures de bouchons. Sans le casque, elle entend enfin : ils chantaient tous, faux, très fort, avec les bruits de trompette ; et papa, tout le long, la regardait dans le rétroviseur, il attendait qu'elle chante avec eux. Alors elle tend la main et enlève le casque de la petite. La petite rit ; elle avait oublié qu'elle riait comme ça. Elle remonte en courant : papa fait la vaisselle, il chante tout bas ; elle chante la fin. « Comment tu la connais ? T'avais toujours ton casque. » Elle ne dit rien : elle fait la trompette. La famille va bien, la voiture a seulement été vendue. La chanson est à nous, sans paroles : aucune chanson existante.",
+  "cloture": "Et toi, c'était quoi, la chanson dans la voiture ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "été",
+    "chantaient",
+    "rétro",
+    "riais",
+    "trompette",
+    "dernier",
+    "chanson"
+  ],
+  "mots_rouges": [
+    "roule",
+    "vendues",
+    "bouchons",
+    "nul",
+    "casque",
+    "faux"
+  ],
+  "voix_persos": {
+    "louane": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.05,
+      "stabilite": 0.37,
+      "style": 0.6
+    },
+    "papa": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.42,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Elle roule",
+      "texte": "Cette voiture roule. Elle est garée depuis six ans.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Cette voiture roule. Elle est garée depuis six ans.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Moins sept",
+      "texte": "Sous mon immeuble, y'a un parking. Et au niveau moins sept, y'a toutes les voitures qu'on a vendues. Elles refont leur dernier voyage.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Sous mon immeuble, y'a un parking. Et au niveau moins sept, y'a toutes les voitures qu'on a vendues. Elles refont leur dernier voyage.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La verte",
+      "texte": "Celle-là, c'était la nôtre. La verte.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Celle-là, c'était la nôtre. La verte.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "L'été",
+      "texte": "J'ai ouvert la portière. Dehors, c'était le parking. Dedans, c'était l'été.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "J'ai ouvert la portière. Dehors, c'était le parking. Dedans, c'était l'été.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Tous là",
+      "texte": "On était tous là. Papa au volant. Maman, la carte à l'envers. Mon petit frère, endormi dans les chips. Et moi. Sept ans. Mon casque sur les oreilles.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "On était tous là. Papa au volant. Maman, la carte à l'envers. Mon petit frère, endormi dans les chips.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "louane",
+          "texte": "Et moi. Sept ans. Mon casque sur les oreilles.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Six heures",
+      "texte": "Je m'en souvenais, de ce voyage. Six heures de bouchons. J'avais trouvé ça nul.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Je m'en souvenais, de ce voyage. Six heures de bouchons. J'avais trouvé ça nul.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Sans le casque",
+      "texte": "Sauf que là, j'avais plus de casque. Et j'ai entendu. Ils chantaient ! Faux. Très fort. Avec les bruits de trompette.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Sauf que là, j'avais plus de casque. Et j'ai entendu.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "louane",
+          "texte": "Ils chantaient ! Faux. Très fort. Avec les bruits de trompette.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le rétro",
+      "texte": "Et papa, dans le rétro, il me regardait. Tout le long. Il attendait que je chante avec eux.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Et papa, dans le rétro, il me regardait. Tout le long. Il attendait que je chante avec eux.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Le casque",
+      "texte": "Alors j'ai tendu la main. Et je me suis enlevé le casque.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Alors j'ai tendu la main. Et je me suis enlevé le casque.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "Je riais",
+      "texte": "J'avais oublié que je riais comme ça.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "J'avais oublié que je riais comme ça.",
+          "pause_avant": 1.3
+        }
+      ]
+    },
+    {
+      "titre": "La vaisselle",
+      "texte": "Je suis remontée en courant. Papa faisait la vaisselle. Il chantait, tout bas. Moi, j'ai chanté la fin.",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Je suis remontée en courant. Papa faisait la vaisselle. Il chantait, tout bas. Moi, j'ai chanté la fin.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Comment",
+      "texte": "Comment tu la connais ? T'avais toujours ton casque. J'ai rien dit. J'ai fait la trompette.",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "Comment tu la connais ? T'avais toujours ton casque.",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "louane",
+          "texte": "J'ai rien dit. J'ai fait la trompette.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, c'était quoi, la chanson dans la voiture ?",
+      "repliques": [
+        {
+          "qui": "louane",
+          "texte": "Et toi, c'était quoi, la chanson dans la voiture ?",
+          "pause_avant": 1.4
+        }
+      ]
+    }
+  ]
+}
