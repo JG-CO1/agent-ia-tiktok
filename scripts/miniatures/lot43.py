@@ -29,8 +29,17 @@ def floue(quoi=(1, 2)):
                   coupe=["REGARDE", "L'OMBRE"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.12, 1.2, 0.98))
 
 
+def negocie(quoi=(1, 2)):
+    if 1 in quoi:
+        fabriquer(f"{S}/humour-negocie/miniature-brut-1.png", "output/video_C_negocie/miniature.jpg", "J'AI PAYÉ !", y=365, taille=185, couleur=BLANC,
+                  coupe=["J'AI PAYÉ !"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.08, 1.12, 1.0))
+    if 2 in quoi:
+        fabriquer(f"{S}/humour-negocie/miniature-brut-2.png", "output/video_C_negocie/miniature_b.jpg", "ELLE A TOUT PRIS", y=405, taille=165, couleur=JAUNE,
+                  coupe=["ELLE A", "TOUT PRIS"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.08, 1.12, 1.0))
+
+
 if __name__ == "__main__":
-    TOUT = {"coiffeur": coiffeur, "floue": floue}
+    TOUT = {"coiffeur": coiffeur, "floue": floue, "negocie": negocie}
     n = tuple(int(x) for x in sys.argv[1:] if x.isdigit()) or (1, 2)
     for v in [x for x in sys.argv[1:] if not x.isdigit()] or TOUT:
         TOUT[v](n)

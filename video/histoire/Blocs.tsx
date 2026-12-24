@@ -49,9 +49,22 @@ const ETROIT = "IÎÏ'’.,!:;";
 const LARGE = "MWŒÆ";
 function largeurEm(texte: string) {
   let w = 0;
-  for (const ch of texte) w += ch === " " ? 0.28 : ETROIT.includes(ch) ? 0.36 : LARGE.includes(ch) ? 1.02 : ch === "-" ? 0.48 : 0.75;
+  for (const ch of texte) w += ch === " " || ch === "\u00a0" ? 0.28 : ETROIT.includes(ch) ? 0.36 : LARGE.includes(ch) ? 1.02 : ch === "-" ? 0.48 : 0.75;
   return w;
 }
+/** Question finale : la coupe la plus équilibrée, en deux lignes, ou en trois si les lettres seraient trop petites ; un « ? » ou un guillemet ne se retrouve jamais seul. */
+function couperQuestion(texte: string): string[] {
+  const mots = texte.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").split(" ");
+  const pire = (l: string[]) => Math.max(...l.map(largeurEm));
+  const couper = (m: string[], n: number): string[] => {
+    if (n < 2 || m.length < 2) return [m.join(" ")];
+    const essais = m.slice(1).map((_, i) => [m.slice(0, i + 1).join(" "), ...couper(m.slice(i + 1), n - 1)]);
+    return essais.reduce((a, b) => (pire(b) < pire(a) ? b : a));
+  };
+  const deux = couper(mots, 2);
+  return LARGEUR_QUESTION / pire(deux) >= 60 ? deux : couper(mots, 3);
+}
+const LARGEUR_QUESTION = 880;
 
 const nrmMot = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 /** Couleur d'un mot de sous-titre : jaune / rouge si le récit le demande (mots_jaunes / mots_rouges), sinon blanc. */
@@ -192,7 +205,8 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) 
   const like = !miniature ? fenetreBoutonLike(spec.bouton_like, minutage) : null;
   // sous-titres : ordonnée du centre (défaut ≈ 53 % ; les récits « sous-titres bas » la fixent vers 73 %) ; question finale tenue sur 2 lignes au plus
   const yST = spec.sous_titres_y ?? 1018;
-  const tailleCloture = spec.sous_titres_y ? Math.min(84, Math.max(40, Math.floor((900 * 2) / (largeurEm(spec.cloture.toUpperCase()) * 1.04)))) : 84;
+  const lignesCloture = spec.sous_titres_y ? couperQuestion(spec.cloture.toUpperCase()) : [spec.cloture];
+  const tailleCloture = spec.sous_titres_y ? Math.min(84, Math.max(40, Math.floor(LARGEUR_QUESTION / Math.max(...lignesCloture.map(largeurEm))))) : 84;
   // animation S'ABONNER / cloche / J'AIME : calée sur la phrase parlée « Abonne-toi… demain » (jamais en mode miniature)
   const appel = !miniature && spec.appel_abonne ? fenetreAppel(mots, duree) : null;
 
@@ -235,7 +249,7 @@ export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) 
               transform: `scale(${0.94 + 0.06 * cloture})`,
             }}
           >
-            {spec.cloture}
+            {spec.sous_titres_y ? lignesCloture.map((l) => <div key={l} style={{ whiteSpace: "nowrap" }}>{l}</div>) : spec.cloture}
           </div>
         </div>
       )}

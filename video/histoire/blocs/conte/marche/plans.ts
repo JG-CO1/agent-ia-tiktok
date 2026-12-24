@@ -67,7 +67,7 @@ export const PLANS_MARCHE: PlanGen[] = [
   // 3. LES NOTES
   P("s3p1", "« Deux sur vingt. — Dix-huit. » : le tableau change de note, Yanis tourne la tête comme au ping-pong", 2, 0, (c) => ent([1.25, 3.1, 5.3], [0.2, 3.0, 4.4], lisse(c.p), [...CL, TB], TD, 0.5, { flou: 0.05 })),
   P("s3p3", "« Huit… et j'te donne ma gomme. »", 2, 4, (c) => ent([-1.0, 3.0, 5.1], [-0.35, 3.1, 4.5], lisse(c.p), [...CL, TB], TD, 0.5, { flou: 0.05 })),
-  P("s3p4", "« Vendu ! » : poignée de main, la classe applaudit", 2, 10, (c) => { const e = E(N(c)); return vue(avec(melCam(tient(recul([0.35, 1.95, 4.7], CL), CL, 0.46), tient(recul([0.05, 1.9, 4.2], CL), CL, 0.46), lisse(c.p)), choc(c.T, e.tope, 0.05)), TD, { flou: 0.12 }); }),
+  P("s3p4", "« Vendu ! » : poignée de main, la classe applaudit", 2, 10, (c) => { const e = E(N(c)); return vue(avec(melCam(tient(recul([0.35, 3.0, 4.7], CL), CL, 0.5), tient(recul([0.05, 2.95, 4.2], CL), CL, 0.5), lisse(c.p)), choc(c.T, e.tope, 0.05)), TD, { flou: 0.12 }); }),
   P("s3p5", "Yanis arrive avec sa copie : 15/20", 2, 12, (c) => { const y = pos(c, "yanis", E(N(c)).fc("s3p5") - 0.02), B: B6[] = [corps(y, 0.84, 2.55, 0.95), ...CL]; return ent([-0.95, 2.0, y[2] + 4.7], [-0.45, 1.95, y[2] + 4.0], lisse(c.p), B, [y[0], 1.7, y[2]], 0.46, { flou: 0.15 }); }),
   P("s3p6", "il repart ; sa note tombe toute seule, 14, 12, 10… 9/20 ; il sourit, poli", 2, 15, (c) => { const e = E(N(c)), a = pos(c, "yanis", e.c("s3p6") + 0.02), b = pos(c, "yanis", e.fc("s3p6") - 0.02), k = lisse(c.p); return ent([0.95, 1.75, a[2] + 4.4], [0.7, 1.7, b[2] + 3.6], k, [corps(a, 0.84, 2.55, 0.95)], m3([a[0], 1.6, a[2]], [b[0], 1.6, b[2]], c.p), 0.46, { flou: 0.12 }, [corps(b, 0.84, 2.55, 0.95)]); }),
   // 4. LE CHIEN

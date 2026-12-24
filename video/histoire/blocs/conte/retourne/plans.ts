@@ -108,11 +108,11 @@ export const PLANS_RETOURNE: PlanGen[] = [
   // 39 — à moi de partir : elle lui donne le bouton jaune
   P("partir", "À moi d'partir", 10, 0, tv([0.55, 1.75, 1.3], [0.2, 1.65, 0.8], [0.03, 1.5, -5.0], [0.03, 1.5, -5.0], 47, 47, OR, { sy: 0.53, flou: 0.0022 })),
   // 40 — tout droit : elle vient vers nous, elle ne se retourne pas
-  P("droit", "J'me suis pas retournée", 10, 6, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.0, 0.95, k), mel(1.45, 1.5, k), m[2] + mel(6.1, 5.7, k)], [m[0] + 0.46, 1.42, m[2]], 48, OR, { sy: 0.54, flou: 0.0075, ouverture: 0.0018 }); }),
+  P("droit", "J'me suis pas retournée", 10, 6, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.0, 0.95, k), mel(1.45, 1.5, k), m[2] + mel(6.1, 5.7, k)], [m[0] + 0.46, 1.42, m[2]], 48, OR, { sy: 0.54, flou: 0.012, ouverture: 0.0026 }); }),
   // 41 — allez, file !
   P("file", "Allez, file !", 10, 11, tv([0.1, 1.65, 0.9], [0.35, 1.7, 0.5], [0.6, 1.6, -5.7], [0.6, 1.6, -5.7], 49, 49, OR, { sy: 0.53, flou: 0.0024 })),
   // 42 — et regarde devant : la main levée, sans tourner la tête
-  P("devant", "Regarde devant", 10, 14, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.15, 0.85, k), 1.5, m[2] + mel(5.6, 5.5, k)], [m[0] + mel(0.36, 0.14, k), 1.45, m[2]], 48, OR, { sy: 0.54, flou: 0.0075, ouverture: 0.0018 }); }),
+  P("devant", "Regarde devant", 10, 14, (c) => { const m = suit(jQuai(D(c)), c.T, EL).p, k = lisse(c.p); return v([mel(1.15, 0.85, k), 1.5, m[2] + mel(5.6, 5.5, k)], [m[0] + mel(0.36, 0.14, k), 1.45, m[2]], 48, OR, { sy: 0.54, flou: 0.012, ouverture: 0.0026 }); }),
   // 43 — abonne-toi : t'es d'la ville
   P("abonne", "T'es d'la ville", 11, 0, tv([-0.5, 1.55, 5.6], [0.05, 1.7, 6.0], [0, 1.6, -2.2], [0, 1.6, -2.2], 48, 48, JOUR, { sy: 0.53, flou: 0.002 })),
   // 44 — demain, règle 30

@@ -55,7 +55,7 @@ export const PLANS_RADIO: PlanGen[] = [
   // 14 — le vélo, les lacets, les pantoufles
   P("velo", "J'ai pris mon vélo", 3, 9, (c) => { const z = zVelo(D(c), c.T), y = solRoute(z); return v([mel(-1.2, -0.7, lisse(c.p)), y + mel(2.2, 2.5, lisse(c.p)), z + mel(5.6, 5.2, lisse(c.p))], [0.05, y + 1.45, z], 47, DEHORS, { sy: 0.5 }); }),
   // 15 — la porte, puis les boîtes jusqu'au plafond
-  P("boites", "Des boîtes jusqu'au plafond", 4, 0, (c) => { const e = E(D(c)), k = lisse(borne((c.T - e.leveT + 0.1) / 1.9)); return v([mel(-0.75, -1.15, k), mel(1.35, 0.6, k), mel(-0.6, -0.9, k)], [0, mel(1.35, 3.6, k), mel(4.2, 3.0, k)], mel(50, 66, k), SALLE, { sy: mel(0.52, 0.46, k), flou: 0.0014 }); }),
+  P("boites", "Des boîtes jusqu'au plafond", 4, 0, (c) => { const e = E(D(c)), k = lisse(borne((c.T - e.leveT + 0.1) / 1.9)); return v([mel(-0.75, -1.15, k), mel(1.35, 0.6, k), mel(-0.6, -0.9, k)], [0, mel(1.35, 3.6, k), mel(4.2, 3.0, k)], mel(50, 66, k), SALLE, { sy: mel(0.52, 0.4, k), flou: 0.0014 }); }),
   // 16 — une dame, sur l'échelle qui roule
   P("dame", "Une dame, avec un casque", 4, 7, (c) => { const x = xEch(D(c), c.T); return v([mel(0.6, 0.0, lisse(c.p)), mel(2.2, 2.4, lisse(c.p)), mel(4.2, 3.6, lisse(c.p))], [x * 0.75, 2.7, -4], 46, SALLE, { sy: 0.47 }); }),
   // 17 — tout c'que les gens écrivent, et qu'ils effacent

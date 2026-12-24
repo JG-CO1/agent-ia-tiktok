@@ -22,10 +22,10 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix et régie faites, les trois décors et les six miniatures finis : prêt à rendre | |
 | 14 | Longue Usain Bolt | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com et Guinness World Records |
 | 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites ; les trois décors et les six miniatures finis : prêt à rendre | |
-| 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites ; décor du coiffeur fini et relu en vraie lumière, prêt à rendre ; décor de la règle n°28 fini et relu, miniatures prêtes ; le dernier en cours | |
+| 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix faites, les trois décors finis et relus en vraie lumière, six miniatures prêtes : prêt à rendre | |
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
-| 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites ; décors de la radio et de la règle n°29 en cours, le GPS à suivre | |
-| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites, décors à faire | |
+| 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites ; les trois décors en cours | |
+| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites ; décor de l’ascenseur en cours, les deux autres à suivre | |
 | 20 | Lot 46 (règle n°31 « le masque d'un autre », l'horlogerie qui achète les heures, le cache-cache de douze ans) | textes et régie faits, décors à faire | voix : environ 1 580 crédits ElevenLabs, en attente de recharge |
 | 21 | Lot 47 (règle n°32 « le message laissé en vu », la cordonnerie et la grande sœur, « quand ta mère cherche, elle trouve ») | textes et régie faits, décors à faire | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 22 | Lot 48 (règle n°33 « le numéro effacé », le vétérinaire qui prête une voix, « on y va ») | textes et régie faits, décors à faire | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |

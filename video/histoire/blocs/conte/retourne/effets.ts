@@ -134,7 +134,7 @@ function chambre(L: ListeO, d: Donnees, T: number, cam: Cam, pl: string, c: numb
     for (let i = 0; i < 40; i++) { const a = i * 2.4, q = 1 - Math.exp(-w * 2.6), r = (0.5 + 1.9 * alea(i * 3)) * q, y = 1.2 + 1.9 * q * alea(i * 5) + 0.12 * Math.sin(T * 2 + i) - 0.12 * w; bx(V, [COEUR[0] + Math.sin(a) * r, Math.max(0.05, y), COEUR[2] + Math.cos(a) * r * 0.7 - 0.2], [0.13, 0.13, 0.02], ARC[i % 7], "papier", [T * 2 + i, T * 3, i], null, undefined, N); }
     sansCacher(L, V, cam, A);
   }
-  if (vif > 0.3) rai(L, [FEN[0], 3.8, -2.7], [0.2, 0, 0.8], 1.3, cam.pos, 0.28 * vif);
+  if (vif > 0.3) rai(L, [FEN[0], 3.8, -2.7], [0.2, 0, 0.8], 1.3, cam.pos, 0.15 * vif);
   if (!nuit) poussiere(L, T, { c: [0, 1.8, 0], s: [5, 3.4, 3.4] }, 22, vif > 0.5 ? "#FFE8A8" : "#E8F0FF", 1); void c; void u;
 }
 /** L'immeuble s'éclaire étage après étage, chacun à sa fenêtre. */

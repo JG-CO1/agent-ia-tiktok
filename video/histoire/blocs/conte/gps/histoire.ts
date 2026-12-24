@@ -54,7 +54,7 @@ const calcul = (d: Donnees) => {
     /** le compteur : 3 M, 2 M, 1 M */ m2: 0.52, m1: c("stop") + 0.55,
     grossi: t(d, 0, 15) - 0.02, chien: t(d, 0, 17), drapeau: t(d, 0, 21) - 0.04, boude: c("arrivee") + 0.25,
     /** le volant part par-dessus l'épaule */ jette: t(d, 1, 10) + 0.12,
-    ramasse: t(d, 2, 11) - 0.1, sourit: t(d, 2, 12), eclat: t(d, 2, 18) - 0.02,
+    ramasse: t(d, 2, 10) - 0.02, sourit: t(d, 2, 12), eclat: t(d, 2, 18) - 0.02,
     pouce: t(d, 3, 16) + 0.05, envoi: t(d, 3, 17) + 0.12, cache: t(d, 3, 19) - 0.05,
     ecriteau: c("cestbon") + 0.2, goute: c("special") + 0.02, special: t(d, 4, 8) - 0.05, souffle: t(d, 4, 10) - 0.02, laser: t(d, 4, 11) - 0.05,
     non: t(d, 5, 5) - 0.05, veux: c("veux"), chaussure: c("gauche") + 0.42,
@@ -84,7 +84,7 @@ export const J_BASSIN = (d: Donnees): Trajet => trajet([[-3.7, 1.05], [DANS[0], 
 /** Hauteur du sol près de la fontaine : le rebord, puis le fond du bassin. */
 export const solPlace = (x: number, z: number): number => { const r = Math.hypot(x - BASSIN[0], z - BASSIN[2]); return r > RB - LB - 0.12 && r < RB + 0.12 ? HB : 0; };
 /** L'élan du début : elle court vers le chien. */
-export const J_ELAN = (d: Donnees): Trajet => { void d; return trajet([[-2.35, 0.3], [-0.72, 0.62]], -0.55, 2.0, { ryFin: 0.95 }); };
+export const J_ELAN = (d: Donnees): Trajet => { void d; return trajet([[-2.35, 0.25], [-0.78, 0.6]], -0.6, 1.95, { ryFin: 0.95 }); };
 /** Trois virages à gauche. */
 export const J_VIRAGES = (d: Donnees): Trajet => trajet([[-1.05, -4.6], [-1.05, 0.55], [1.02, 0.55], [1.02, -2.4], [-1.2, -2.4]], E(d).veux - 0.75, 3.7);
 /** Marche dans la ville. */

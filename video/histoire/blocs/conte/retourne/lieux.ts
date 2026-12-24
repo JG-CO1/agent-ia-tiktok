@@ -131,7 +131,7 @@ function train(L: ListeO): void {
   sol(L, -0.4, 1.4, 3.7, 6.4, "#7A6AA0", "laine"); const c = "#F4E6C8", b = "#C8503E";
   // paroi du fond : grande vitre derrière elles ; à droite, une vitre toute proche
   for (const [x, y, w, h] of [[-0.4, 0.6, 3.6, 1.2], [-0.4, 4.75, 3.6, 3.3], [-2.05, 2.1, 0.32, 2.0], [1.2, 2.1, 0.2, 2.0]] as const) bx(L, [x, y, ZW], [w, h, 0.16], y < 1 ? b : c, "lisse", undefined, null, undefined, "paroi");
-  for (const y of [1.18, 3.12]) bx(L, [-0.4, y, ZW + 0.05], [3.3, 0.1, 0.24], "#8A93A6", "metal", undefined, null, undefined, N); bx(L, [-0.42, 2.15, ZW + 0.02], [0.09, 1.9, 0.12], "#8A93A6", "metal", undefined, null, undefined, N);
+  for (const y of [1.18, 3.12]) bx(L, [-0.4, y, ZW + 0.05], [3.3, 0.1, 0.24], "#8A93A6", "metal", undefined, null, undefined, N); bx(L, [-0.42, 2.15, ZW + 0.02], [0.09, 1.9, 0.12], "#8A93A6", "sans", undefined, null, undefined, N);
   for (const [z, y, w, h] of [[1.2, 0.6, 5.0, 1.2], [1.2, 4.75, 5.0, 3.3], [-0.95, 2.1, 0.3, 2.0], [1.75, 2.1, 0.24, 2.0]] as const) bx(L, [1.38, y, z], [0.16, h, w], y < 1 ? b : c, "lisse", undefined, null, undefined, "paroi"); bx(L, [1.34, 1.2, 0.4], [0.26, 0.09, 2.6], "#8A93A6", "metal", undefined, null, undefined, N);
   for (const [z, y, w, h] of [[1.2, 0.6, 5.0, 1.2], [1.2, 3.8, 5.0, 5.2]] as const) bx(L, [-2.2, y, z], [0.16, h, w], y < 1 ? b : c, "lisse", undefined, null, undefined, "paroi"); bx(L, [-2.1, 2.4, 0.3], [0.06, 1.2, 0.9], "#FFFDF4", "papier", undefined, null, undefined, N);
   // banquette
