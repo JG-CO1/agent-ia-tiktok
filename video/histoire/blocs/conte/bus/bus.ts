@@ -111,6 +111,8 @@ export const sansDroite = memo(() => garde(entier(), (c, h) => !(c[0] > 2.2 && h
 /** Sans le nez : la caméra regarde l'habitacle de face. Volant, siège et rétroviseur restent. */
 const ouvert = (photos: boolean) => { const L = liste(); dedans(L); poste(L); nez(L, photos); flancs(L); arriere(L); toit(L); const G = garde(L, (c, h) => !(c[2] < 0.85 && c[1] < 3.3 && c[1] > -0.05 && h[2] < 0.5 && Math.abs(c[0]) < 2.4)); volant(G); bx(G, [RETRO[0], RETRO[1], RETRO[2] - 0.05], [1.62, 0.6, 0.1], "#20242F", "lisse", undefined, null, undefined, "rétroviseur"); return G; };
 export const sansNez = memo(() => ouvert(true)), sansPhotos = memo(() => ouvert(false));
+/** Vu du volant (« crie ») : pare-brise et photos retirés, on voit Ilyan net. */
+export const sansVitre = memo(() => garde((() => { const L = liste(); dedans(L); poste(L); volant(L); nez(L, false); flancs(L); arriere(L); toit(L); return L; })(), (c, h) => !(Math.abs(c[2] - 0.06) < 0.03 && Math.abs(c[1] - 2.24) < 0.01 && h[0] > 1)));
 /** Sans le nez ni le toit : vue plongeante. */
 export const sansToit = memo(() => garde(sansNez(), (c) => c[1] < 3.3));
 export const texteGir = (g: "chez" | "sans" | "coucou") => (g === "chez" ? texGir("12", "PAR CHEZ TOI") : g === "sans" ? texGir("12", "SANS ARRÊT") : texGir("12", "COUCOU ILYAN"));

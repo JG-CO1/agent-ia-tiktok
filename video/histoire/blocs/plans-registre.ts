@@ -111,6 +111,7 @@ import { PLANS_CAVA } from "./conte/cava/plans";
 import { PLANS_PIGEON } from "./conte/pigeon/plans";
 import { PLANS_PULL } from "./conte/pull/plans";
 import { PLANS_MAREE } from "./conte/maree/plans";
+import { PLANS_CARTON } from "./conte/carton/plans";
 import { PLANS as PLANS_ALI } from "./conte/ali/plans";
 import { PLANS as PLANS_CURIE } from "./conte/curie/plans";
 import { PLANS as PLANS_EINSTEIN } from "./conte/einstein/plans";
@@ -239,6 +240,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "pigeon") return PLANS_PIGEON;
   if (nom === "pull") return PLANS_PULL;
   if (nom === "maree") return PLANS_MAREE;
+  if (nom === "carton") return PLANS_CARTON;
   if (nom === "ali") return PLANS_ALI;
   if (nom === "curie") return PLANS_CURIE;
   if (nom === "einstein") return PLANS_EINSTEIN;

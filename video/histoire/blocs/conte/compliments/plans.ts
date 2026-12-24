@@ -23,7 +23,10 @@ const T2: V3 = [-0.12, 2.6, -1.1]; // tête de Dédé debout
 
 export const PLANS_COMPLIMENTS: PlanGen[] = [
   // 1. BEAUX CHEVEUX ?
-  P("s1p1", "le crâne-miroir : Lina s'y reflète, sourire forcé", 0, 0, (c) => v(m3([-1.24, 3.2, 3.75], [-1.14, 3.16, 3.5], lisse(c.p)), [-1.12, 2.78, -0.7], 48, 0.5, 0.42, { flou: 0.4, texte: 1 - k01(c.T, 1.4, 1.58) })),
+  P("s1p1", "le crâne-miroir : Lina s'y reflète, sourire forcé", 0, 0, (c) => {
+    const e = 1 - Math.pow(1 - Math.min(1, c.T / 0.7), 3); // la caméra plonge vers le crâne dès l'image 0, puis avance doucement
+    return v(m3([1.35, 3.75, 2.9], m3([-1.24, 3.2, 3.75], [-1.14, 3.16, 3.5], lisse(c.p)), e), m3([-0.7, 1.9, -0.7], [-1.12, 2.78, -0.7], e), 48 + 8 * (1 - e), 0.5, 0.42, { flou: 0.4, texte: 1 - k01(c.T, 1.4, 1.58) });
+  }),
   P("s1p2", "la mouche patine sur le crâne", 0, 5, (c) => v(m3([-0.62, 3.45, 2.5], [-0.58, 3.4, 2.15], lisse(c.p)), [-0.55, 3.1, -0.75], 47, 0.5, 0.37, { flou: 0.6 })),
   // 2. LA RÈGLE DU MONDE
   P("s2p1", "FAUX ! gyrophare, Dédé vexé", 1, 0, (c) => { const e = E(N(c)), s = secousse(c.T, 0.035 * fen(c.T, e.faux - 0.02, e.faux + 0.02, e.faux + 0.35, e.faux + 0.8)); return v(plusV(m3([0.55, 2.35, 3.9], [0.5, 2.4, 3.5], lisse(c.p)), s), [0.52, 2.5, -0.5], 55, 0.5, 0.42, { flou: 0.35 }); }),

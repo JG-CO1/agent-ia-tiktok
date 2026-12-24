@@ -74,9 +74,9 @@ export function bus(d: Donnees, T: number): EtatBus {
   else if (pl === "rire") ess = 0.5 + 0.5 * Math.sin((T - c) * 8);
   else if (pl === "lendemain" || pl === "passe" || pl === "couru") {
     const T0 = e.ralenti - 2.15, w = borne((T - T0) / 3.0), q = Math.max(0, T - e.accel);
-    const a = -47 + 41 * (1 - (1 - w) ** 2) + 1.1 * Math.max(0, T - e.ralenti - 0.3) + 5.6 * q * q;
+    const a = -47 + 42 * (1 - (1 - w) ** 2) + 1.1 * Math.max(0, T - e.ralenti - 0.3) + 8.6 * q * q;
     const F = chemin(a), A = chemin(a - 12), l = Math.hypot(F[0] - A[0], F[1] - A[1]), dx = (F[0] - A[0]) / l, dz = (F[1] - A[1]) / l;
-    x = F[0] + 3 * dx; z = F[1] + 3 * dz; ry = Math.atan2(-dx, -dz); vis = T > T0 + 0.1 && a < 62; gir = "sans"; v = 1;
+    x = F[0] + 3 * dx; z = F[1] + 3 * dz; ry = Math.atan2(-dx, -dz); vis = T > T0 + 0.1 && a < 66; gir = "sans"; v = 1;
   } else if (pl === "encore") { const k = vif((u + 0.25) / 1.35); z = mel(13, NEZ, k); pit = tangue(c + 0.8); gir = "coucou"; v = 1 - k; }
   else if (pl === "tous") { gir = "coucou"; ess = 0.5 + 0.5 * Math.sin((T - c) * 7.5); }
   else if (pl === "question") { const w = Math.max(0, T - e.recule); z = NEZ + 2.1 * w * w; gir = "coucou"; v = w > 0 ? -1 : 0; ess = T < e.recule + 0.6 ? 0.5 + 0.5 * Math.sin((T - c) * 7.5) : 0; }

@@ -24,7 +24,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     }
     if (b.vis) L.push({ p: pt(b.M, [0, 3.2, 1.8]), c: CHAUD, i: 14, dd: 9 }, { p: pt(b.M, [0.4, 3.2, 8.5]), c: CHAUD, i: 16, dd: 10 }, { p: pt(b.M, [0.4, 3.2, 15.5]), c: CHAUD, i: 14, dd: 10 });
     if (pl === "crie") L.length = 0, L.push({ p: pt(b.M, [0.3, 3.4, 2.6]), c: CHAUD, i: 11, dd: 8 }, { p: [0.3, 2.9, 0.9], c: OR, i: 16, dd: 8 }, { p: [-2.4, 2.4, -3.7], c: CHAUD, i: 8, dd: 8 }, { p: [1.4, 3.6, -3.8], c: "#FFD9A8", i: 9, dd: 8 });
-    else L.push({ p: [16.4, 4.6, 6.1], c: OR, i: 60, dd: 20 }, { p: [4.35, 4.6, 13.6], c: OR, i: 45, dd: 16 }, { p: [0.4, 2.8, -1.6], c: CHAUD, i: 10, dd: 8 });
+    else L.push({ p: [16.4, 4.6, 6.1], c: OR, i: 60, dd: 20 }, { p: [4.35, 4.6, 14.6], c: OR, i: 45, dd: 16 }, { p: [0.4, 2.8, -1.6], c: CHAUD, i: 10, dd: 8 });
     if (pl === "couru") L.push({ p: [1.6, 2.4, 1.2], c: OR, i: 18, dd: 9 });
     if (pl === "arret") L.push({ p: [9.4, 3.0, 4.4], c: CHAUD, i: 12, dd: 7 });
     return { ...ECLAIRAGES.nuit, ciel: NUIT, envI: 0.42, hemi: ["#7F95EA", "#5A5E8E", 0.82], soleil: { dir: [0.55, 0.8, 0.55], c: LUNE, i: 1.35, ombre: 0.55 }, appoint: ["#DCE4FF", 0.16], lampes: L };

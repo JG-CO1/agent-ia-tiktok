@@ -4,7 +4,7 @@ import { neige, vapeur } from "../atelier/decors";
 import { bavarde, dit, type Donnees } from "../atelier/temps";
 import { squelette } from "../physique/mouvement";
 import { FEN, N, NEZ, PI, RT, YB, YR, alea, borne, fen, k01, lisse, mel, op, pose, pt, tr, type M4, type V3 } from "./communs";
-import { RETRO, entier } from "./bus";
+import { RETRO, entier, sansVitre } from "./bus";
 import { ILYAN, PAPA, PV, courseIlyan, voisinMarche } from "./acteurs";
 import { E, H, bus, busRoute, defile, horsGrille, jaune, lieu, ralenti, type Plan } from "./histoire";
 import { avant, halos, porteBus } from "./mobilebus";
@@ -31,10 +31,10 @@ function croisee(L: ListeO, k: number): void {
 }
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste();
-  if (ou === "chambre") { croisee(L, ouverte(d, T)); if (horsGrille(T)) { const M = tr(null, [0, YB, NEZ]); pose(L, entier(), M); avant(L, M, { ph: 0.9, gir: "chez", buee: 0, trou: 1, ess: 0.35 }); porteBus(L, M, 0); return L; } const b = bus(d, T); if (b.vis) { pose(L, entier(), b.M); avant(L, b.M, b); porteBus(L, b.M, 0); } return L; }
+  if (ou === "chambre") { croisee(L, ouverte(d, T)); if (horsGrille(T)) { const M = tr(null, [0, YB, NEZ]); pose(L, entier(), M); avant(L, M, { ph: 0.9, gir: "chez", buee: 0, trou: 1, ess: 0.35 }); porteBus(L, M, 0); return L; } const b = bus(d, T); if (b.vis) { pose(L, H.seg(d, T) === "crie" ? sansVitre() : entier(), b.M); avant(L, b.M, b); porteBus(L, b.M, 0); } return L; }
   if (ou === "route") { const r = busRoute(d, T); pose(L, entier(), r.M); avant(L, r.M, { ph: 1, gir: "sans", buee: 0, trou: 0, ess: 0 }); porteBus(L, r.M, r.porte); return L; }
   if (ou === "bus") { const u = T - E(d).c(H.seg(d, T)); avant(L, null, { ph: 1, gir: "chez", buee: 0, trou: 0, ess: H.seg(d, T) === "ligne" ? 0.5 * Math.sin(u * 4) : 0.4 }); porteBus(L, null, 0); }
-  if (ou === "busA" || ou === "busT") porteBus(L, null, 0);
+  if (ou === "busA" || ou === "busB" || ou === "busT") porteBus(L, null, 0);
   return L;
 }
 // ------------------------------------------------------------------ Petites vies
@@ -98,7 +98,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       const lg = 21.6 - a[2]; for (let k = 1; k < 24; k++) { const w = k * 0.8; if (w > lg - 0.3) break; const f = w / lg; bx(L, [mel(z[0], a[0], f) + 0.035, mel(z[1], a[1], f) + 0.02, 21.6 - w], [0.03, k % 5 ? 0.07 : 0.14, 0.04], "#2A2418", "mat", undefined, null, undefined, N); }
       const me = Math.max(1, Math.min(12, Math.round(lg * 0.6 + 2.4))); pq(L, [a[0] + 0.25, a[1] + 0.42, a[2] + 1.15], [1.25, 0.6], texPanneau({ lignes: [`${me} M`], fond: "#F7D02E", encre: "#2A2418", bord: "#2A2418", ratio: 0.48, neuf: true }), { r: [0, PI / 2 - 0.25, 0.04 * Math.sin(T * 9)], brut: 0.9 });
     }
-    if (pl === "crie") for (let i = 0; i < 3; i++) vapeur(L, [0.05 + 0.15 * (i - 1), 1.95, -0.3 + 0.35 * i], T + i * 0.3, cam.pos, { n: 4, h: 0.6, r: 0.7, force: 0.42 * k01(T, e.cri - 0.05, e.cri + 0.15), vite: 1.3 });
+    if (pl === "crie") for (let i = 0; i < 3; i++) vapeur(L, [0.1 + 0.22 * (i - 1), 1.35, 0.1 + 0.3 * i], T + i * 0.3, cam.pos, { n: 4, h: 0.45, r: 0.5, force: 0.32 * k01(T, e.cri - 0.05, e.cri + 0.15), vite: 1.3 });
     if (pl === "mains") { const k = fen(T, e.main - 0.02, e.main + 0.12, e.coucou, e.coucou + 0.3); if (k > 0.05) pq(L, [0.75, 1.9, -0.24], [1.3, 1.3], texHaloChaud(), { r: [0, PI, 0], additif: true, alpha: true, opac: op(0.55 * k) }); }
     if (pl === "couru" && u > 0.48) for (let i = 0; i < 26; i++) { const q = u - 0.5, a = alea(i) * 6.28, v = 1.6 + 2.6 * alea(i * 3); if (q > 0) sp(L, [1.2 + Math.cos(a) * v * q, Math.max(YR, YR + (1.8 + 2.4 * alea(i * 5)) * q - 6 * q * q), 3.2 + Math.sin(a) * v * q], [0.18, 0.15, 0.18], "#F4F8FF", "neige"); }
     return L;

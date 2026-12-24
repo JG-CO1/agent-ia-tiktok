@@ -32,7 +32,7 @@ export function rue(L: ListeO, fin = false): void {
   if (!fin) pancarte(L, PANNEAU, 0.16, [1.92, 2.25], texRegle("27"), 2.62);
   pancarte(L, [2.85, 0, 0.1], -0.42, [1.02, 1.2], texChute(), 2.5);
   { const M = rep([-4.98, 3.55, -9.35], PI / 2); bx(L, [0, 0, 0], [2.1, 0.66, 0.08], "#1F4E8C", "tole", undefined, M, undefined, N); pq(L, [0, 0, 0.05], [2.04, 0.59], texRue("TOUT DE SUITE"), { M }); }
-  banc(L, rep(BANC, RY_BANC), 2.5, "#B0703E", ASSISE(0.93)); lampadaire(L, [-2.75, 0, -5.4], 1.2, 0, 5.4); lampadaire(L, [2.75, 0, -12.6], -1.2, 0, 5.4); lampadaire(L, [2.9, 0, 3.6], -1.2, 0, 5.4);
+  banc(L, rep(BANC, RY_BANC), 2.5, "#B0703E", ASSISE(0.93)); lampadaire(L, [-2.75, 0, -5.4], 1.2, 0, 5.4); lampadaire(L, [2.75, 0, -12.6], -1.2, 0, 5.4); lampadaire(L, [2.75, 0, -21], -1.2, 0, 5.4);
   // terrasse
   table(L, rep(CAFE), [1.05, 1.12, 0.92], "#E8E2D4", "pierre", "table"); chaise(L, rep([CAFE[0] - 1.02, 0, CAFE[2] - 0.12], PI / 2 - 0.55), 0.46, "#2E6A5E", "bois", "#D8453A"); chaise(L, rep([CAFE[0] + 1.02, 0, CAFE[2] - 0.12], -PI / 2 + 0.55), 0.46, "#2E6A5E", "bois", "#D8453A");
   for (const [x, z] of [[-3.0, -11.8], [2.95, -4.4]] as const) { cy(L, [x, 0.34, z], [0.86, 0.68, 0.86], "#B4603E", "mat", undefined, null, undefined, "pot"); for (let i = 0; i < 9; i++) S(L, [x + 0.3 * Math.sin(i * 2.4), 0.86 + 0.22 * alea(i), z + 0.3 * Math.cos(i * 2.4)], [0.46, 0.42, 0.46], ["#4E8E5A", "#5E9E62", "#3E7A4E"][i % 3]); }
@@ -97,7 +97,7 @@ function couloir(L: ListeO, nuit = false): void {
   suspension(L, [0, 3.75, -5.9], 4.6, "#FFF0D0", nuit ? 0 : 1); if (nuit) carton(L, rep([-1.2, 0, -5.3], 0.4), [0.8, 0.6, 0.7], { muet: true, c: TEINTES[3] });
 }
 // ------------------------------------------------------------------ La chambre : 212 cartons rangés comme une ville
-export type Boite = { p: V3; s: V3; ry: number; txt: Txt | null; c: string; i: number; tour?: boolean };
+export type Boite = { p: V3; s: V3; ry: number; txt: Txt | null; c: string; i: number; tour?: boolean; /** dernier de sa colonne */ haut?: boolean };
 const MOTS: Txt[] = ["JOUER", "REGARDER", "HISTOIRE DU SOIR", "GÂTEAU", "BALANÇOIRE", "LACETS", "CABANE"];
 export const NB_CARTONS = 212;
 export const VILLE: Boite[] = (() => {
@@ -107,6 +107,7 @@ export const VILLE: Boite[] = (() => {
   let i = 0, tour = 0.72; for (let k = 1; k < 16; k++) { const s: V3 = [mel(1.0, 0.8, alea(k)), 0.58 + 0.2 * alea(k * 3), mel(0.95, 0.8, alea(k * 5))]; R.push({ p: [TOUR[0] + 0.05 * Math.sin(k * 2.1), tour, TOUR[2] + 0.04 * Math.cos(k * 1.7)], s, ry: -0.35 + 0.28 * (alea(k * 7) - 0.5), txt: k < 8 ? MOTS[(k * 3) % 7] : null, c: TEINTES[k % 6], i: i++, tour: true }); tour += s[1]; }
   const reste = NB_CARTONS - 1 - R.length; let pose = 0;
   for (let e = 0; pose < reste; e++) for (let j = 0; j < col.length && pose < reste; j++) { const q = col[j]; if (e >= q.n + 2 || (e >= q.n && pose < reste - 24)) continue; const h = 0.74, w = 1.02 - 0.1 * alea(j * 7 + e); R.push({ p: [q.x + 0.05 * (alea(j + e * 3) - 0.5), e * h, q.z + 0.05 * (alea(j * 3 + e) - 0.5)], s: [w, h - 0.005, 0.96], ry: q.ry + 0.06 * (alea(j * 5 + e) - 0.5), txt: e > 0 && e < 5 && (j * 2 + e * 3) % 5 < (j > 11 ? 3 : 2) ? MOTS[(j * 5 + e * 2) % 7] : null, c: TEINTES[(j * 2 + e * 5) % 6], i: i++ }); pose++; }
+  for (const b of R) b.haut = !R.some((o) => o !== b && o.p[1] > b.p[1] + 0.1 && Math.hypot(o.p[0] - b.p[0], o.p[2] - b.p[2]) < 0.45);
   return R;
 })();
 export function boite(L: ListeO, b: Boite, M?: M4, ouvert = 0, lum = 0): void { carton(L, M ?? rep(b.p, b.ry), b.s, { txt: b.txt ?? undefined, muet: !b.txt, c: b.c, ouvert, lum }); }
@@ -130,7 +131,7 @@ function chambre(L: ListeO, cartons = true): void {
   sol(L, 0, -0.8, 9, 9.6, "#A8745A", "parquet"); bx(L, [0, 0.014, 0.75], [3.4, 0.028, 2.5], "#5A3A86", "laine", undefined, null, undefined, N); bx(L, [0, 0.02, 0.75], [2.9, 0.03, 2.0], "#7A5AB0", "laine", undefined, null, undefined, N); for (let i = 0; i < 9; i++) sp(L, [-1.2 + (i * 0.83) % 2.5, 0.035, 0.05 + (i * 0.61) % 1.5], [0.22, 0.012, 0.22], "#FFE08A", "laine");
   mur(L, [-4.1, ZC], [4.1, ZC], 4.6, { c: "#6A5A9A", soubassement: { h: 1.3, c: "#4A3E78", k: "bois" }, cadre: "#FFF6E4", ouv: [{ d: 3.35, l: 1.5, h: 3.3 }] }); mur(L, [-4.1, ZC], [-4.1, -5.5], 4.6, { c: "#6A5A9A" }); mur(L, [4.1, -5.5], [4.1, ZC], 4.6, { c: "#6A5A9A" });
   bx(L, [0, 1.7, ZC + 1.6], [2.4, 3.6, 0.2], "#2A2848", "platre", undefined, null, undefined, N); sol(L, 0, ZC + 0.9, 2.4, 1.5, "#5A4660", "parquet");
-  if (cartons) for (const b of VILLE) boite(L, b);
+  if (cartons) for (const b of VILLE) if (!b.tour) boite(L, b);
   cabane(L);
   // affiches de part et d'autre de la porte, petit lit de poupée, crayons
   affiche(L, [-1.75, 2.4, ZC - 0.18], PI, [0.9, 0.68], texDessin(), 0.05); affiche(L, [1.8, 2.45, ZC - 0.18], PI, [0.9, 0.6], texMia(), -0.06); for (let i = 0; i < 6; i++) bx(L, [-1.75 + 0.2 * i, 0.055, 1.5 + 0.12 * (i % 3)], [0.05, 0.05, 0.36], ["#D8453A", "#FFC32E", "#35A898", "#3E7AB8", "#E8508A", "#F08A50"][i], "bois", [0, i * 0.8, 0], null, undefined, N);

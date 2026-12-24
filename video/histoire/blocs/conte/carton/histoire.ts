@@ -34,8 +34,8 @@ export const ZP = -8, ZC = 3.6;
 export const TOUR: V3 = [2.3, 0, -1.15], ARDOISE: V3 = [-2.45, 0, -1.0], RY_ARD = 0.42;
 /** Lou à genoux près de la tour, le carton tiré devant elle, Mia sur la marche de la cabane. */
 export const LOU_T: V3 = [1.12, 0, -0.62], CARTON_T: V3 = [1.72, 0, 0.32], S_T: V3 = [0.92, 0.7, 0.82], MIA_T: V3 = [-0.35, 0, -0.98];
-/** La leçon de lacets : Mia sur la marche, Lou à genoux à côté. */
-export const MIA_L: V3 = [-0.42, 0, -0.98], LOU_L: V3 = [0.62, 0, -0.3], H_MARCHE = 0.42;
+/** La leçon de lacets : Mia sur un carton, Lou à genoux en face, les deux visages vers nous. */
+export const MIA_L: V3 = [-0.55, 0, 0.15], RY_L = 0.85, LOU_L: V3 = [0.8, 0, 0.1], H_MARCHE = 0.42;
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {
