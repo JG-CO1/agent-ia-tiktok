@@ -102,5 +102,16 @@
     "pourquoi": "la première se comprend sans le son : tout le monde connaît la batterie rouge à 3 %, la voir sur une tête suffit."
    }
   }
+ },
+ "remarques": {
+  "bus-fenetre": {
+   "corrections": [],
+   "limites": [
+    "À 13,2 s, un pied glisse très légèrement pendant qu'Ilyan se retourne.",
+    "De 24 à 25,7 s, ses jambes sont cachées par le rebord de la fenêtre : on le voit depuis l'intérieur du bus, c'est voulu.",
+    "De 62 à 67 s, l'enseigne « COUCOU ILYAN » est en partie cachée par la fenêtre, puis lisible en entier.",
+    "De 63,6 à 63,8 s, les mains levées des copains passent tout près des têtes."
+   ]
+  }
  }
 }
