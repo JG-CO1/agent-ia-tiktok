@@ -1,0 +1,34 @@
+{
+ "lot": 48,
+ "regle": 33,
+ "videos": {
+  "veto-une-minute": {
+   "n": "118",
+   "dossier": "video_A_veto",
+   "fichier": "VIDEO_A_VETO_UNE_MINUTE.mp4",
+   "lettre": "A",
+   "debutTitre": "Ce vétérinaire prête",
+   "rappel": "Règle n°34 de la ville demain sur la chaîne.",
+   "motsMin": 170
+  },
+  "regle-numero": {
+   "n": "119",
+   "dossier": "video_B_regle_33",
+   "fichier": "VIDEO_B_REGLE_33.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°34 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 170,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°34."
+  },
+  "humour-on-y-va": {
+   "n": "120",
+   "dossier": "video_C_on_y_va",
+   "fichier": "VIDEO_C_ON_Y_VA.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville,",
+   "rappel": "",
+   "motsMin": 190
+  }
+ }
+}

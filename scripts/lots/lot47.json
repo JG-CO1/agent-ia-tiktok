@@ -1,0 +1,34 @@
+{
+ "lot": 47,
+ "regle": 32,
+ "videos": {
+  "cordonnerie-soeur": {
+   "n": "115",
+   "dossier": "video_A_cordonnerie",
+   "fichier": "VIDEO_A_CORDONNERIE.mp4",
+   "lettre": "A",
+   "debutTitre": "Ce cordonnier répare",
+   "rappel": "Règle n°33 de la ville demain sur la chaîne.",
+   "motsMin": 170
+  },
+  "regle-vu": {
+   "n": "116",
+   "dossier": "video_B_regle_32",
+   "fichier": "VIDEO_B_REGLE_32.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°33 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 170,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°33."
+  },
+  "humour-maman-trouve": {
+   "n": "117",
+   "dossier": "video_C_maman_trouve",
+   "fichier": "VIDEO_C_MAMAN_TROUVE.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville,",
+   "rappel": "",
+   "motsMin": 170
+  }
+ }
+}

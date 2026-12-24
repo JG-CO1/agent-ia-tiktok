@@ -1,0 +1,34 @@
+{
+ "lot": 49,
+ "regle": 34,
+ "videos": {
+  "camping-ombres": {
+   "n": "121",
+   "dossier": "video_A_camping",
+   "fichier": "VIDEO_A_CAMPING_OMBRES.mp4",
+   "lettre": "A",
+   "debutTitre": "Dans ce camping,",
+   "rappel": "Règle n°35 de la ville demain sur la chaîne.",
+   "motsMin": 180
+  },
+  "regle-attendre": {
+   "n": "122",
+   "dossier": "video_B_regle_34",
+   "fichier": "VIDEO_B_REGLE_34.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°35 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 160,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°35."
+  },
+  "humour-wifi": {
+   "n": "123",
+   "dossier": "video_C_wifi",
+   "fichier": "VIDEO_C_WIFI.mp4",
+   "lettre": "C",
+   "debutTitre": "Ma mamie a",
+   "rappel": "",
+   "motsMin": 140
+  }
+ }
+}

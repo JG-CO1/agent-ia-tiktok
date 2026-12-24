@@ -1,0 +1,34 @@
+{
+ "lot": 46,
+ "regle": 31,
+ "videos": {
+  "horlogerie-heures": {
+   "n": "112",
+   "dossier": "video_A_horlogerie",
+   "fichier": "VIDEO_A_HORLOGERIE.mp4",
+   "lettre": "A",
+   "debutTitre": "Dans cette horlogerie,",
+   "rappel": "Règle n°32 de la ville demain sur la chaîne.",
+   "motsMin": 210
+  },
+  "regle-masque": {
+   "n": "113",
+   "dossier": "video_B_regle_31",
+   "fichier": "VIDEO_B_REGLE_31.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit",
+   "rappel": "Règle n°32 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 200,
+   "appel": "Abonne-toi, et t'es de la ville. Demain, règle n°32."
+  },
+  "humour-cache-cache": {
+   "n": "114",
+   "dossier": "video_C_cache_cache",
+   "fichier": "VIDEO_C_CACHE_CACHE.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville,",
+   "rappel": "",
+   "motsMin": 190
+  }
+ }
+}
