@@ -105,7 +105,9 @@
  },
  "remarques": {
   "ascenseur-ages": {
-   "corrections": [],
+   "corrections": [
+    "À 46,3 s, Maya changeait de pose d'un coup en s'arrêtant de courir : le geste démarre maintenant à l'arrêt, et le passage de 2,8 secondes a été refait."
+   ],
    "limites": [
     "Quatre plans serrés voulus, où le bas du corps sort du cadre.",
     "Pour la poignée de main, le garçon tend la main gauche."
