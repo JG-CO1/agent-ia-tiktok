@@ -67,7 +67,7 @@ export const DEF: DefMonde<Donnees> = {
 };
 function leMarche(L: ListeO, d: Donnees, T: number, cam: Cam): void {
   const e = E(d), p = H.seg(d, T), s = scene(p); poussiere(L, T, { c: [cam.look[0], 3, cam.look[2] + 1], s: [6, 4, 6] }, 26, "#FFE9B8", 1.0);
-  if (s !== "s2" && p !== "s6p1" && p !== "s1p3") ardoise(L, tr(null, ARD, [0, 0, 0.012 * h(T, 1.7)]), S_ARD, prixDe(d, T), T, { chaines: 2.3 });
+  if (s !== "s2" && p !== "s6p1" && p !== "s1p3" && p !== "s1p1") ardoise(L, tr(null, ARD, [0, 0, 0.012 * h(T, 1.7)]), S_ARD, prixDe(d, T), T, { chaines: 2.3 });
   if (s === "s1") {
     // ce qui reste dans la caisse, et tout ce qui vole
     pyramide(L, [PYR[0], H_CAISSE + 0.0, PYR[2]], 1, 0.29, () => null); for (let i = 0; i < 15; i++) { const a = i * 0.43 + 0.3; pomme(L, [PYR[0] + 0.72 * Math.cos(a * 1.0) * (0.8 + 0.3 * alea(i)), H_CAISSE + 0.15 + 0.12 * alea(i * 3), PYR[2] + 0.62 * Math.sin(a) * (0.8 + 0.3 * alea(i * 5))], 0.27, [0, i, 0], null, i); }

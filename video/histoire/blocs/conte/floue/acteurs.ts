@@ -131,7 +131,7 @@ function s6(c: Ctx): ActeurM[] {
   }
   const m = suit(jEntre(d), T, ECH.sacha, undefined, { amp: 0.7 }), bas = p === "s6p3" ? 1 : k01(T, e.c("s6p2") + 1.2, e.c("s6p2") + 1.6); let q: Pose = { ...m.pose }; q.tete = [mel(-0.45, 0.45, bas), mel(0.1, 0.42, bas), 0.05]; if (!m.enMarche) q = plante(m.p, m.ry, ECH.sacha, q);
   if (bas > 0) q = saisir(m.p, m.ry, ECH.sacha, q, { g: m3(loc(m.p, m.ry, [0.6, 1.0, 0.3]), [m.p[0] + 0.78, 1.18, m.p[2] + 0.62], bas) }, bas);
-  const A = [petit(c), gens(c, "sacha", m.p, m.ry, q, bas > 0.5 ? F("bas", "haut", "o", [0.3, 0.6]) : F("grand", "haut", "o", [-0.3, 0.2]), { fixe: true, mains: "d", plus: (L, sq) => { if (bas > 0.5) montre(L, sq, "g", [0.2, 0, 3.0], SACHA.peau, ECH.sacha); else doigts(L, sq.coudeG, SACHA.peau); } })];
+  const A = [petit(c), gens(c, "sacha", m.p, m.ry, q, bas > 0.5 ? F("grand", "haut", "o", [0.25, 0.75]) : F("grand", "haut", "o", [-0.3, 0.2]), { fixe: true, mains: "d", plus: (L, sq) => { if (bas > 0.5) montre(L, sq, "g", [0.2, 0, 3.0], SACHA.peau, ECH.sacha); else doigts(L, sq.coudeG, SACHA.peau); } })];
   return A;
 }
 // ------------------------------------------------------------------ Scène 8 : à travers ses mains

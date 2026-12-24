@@ -105,9 +105,9 @@ export const texOr = (i: number): THREE.CanvasTexture =>
   });
 /** L'ombre grandeur nature, à plat sur le sable (la même que sur la photo). `or` : contour doré seul. */
 export const texOmbre = (or = false): THREE.CanvasTexture =>
-  texture(`fl-omb|${or}`, 640, 1024, (c) => {
-    c.clearRect(0, 0, 640, 1024); if (!or) { ombre(c, 320, 1024, 900, "#1E2246", 0, 0.34); return; }
-    for (const [g, k] of [[24, "rgba(255,200,40,0.3)"], [16, "rgba(255,214,70,0.6)"], [9, "#FFE66A"]] as Array<[number, string]>) ombre(c, 320, 1024, 900, k, g, 0.34); c.globalCompositeOperation = "destination-out"; ombre(c, 320, 1024, 900, "#000000", 1, 0.34);
+  texture(`fl-omb|${or}`, 880, 1024, (c) => {
+    c.clearRect(0, 0, 880, 1024); if (!or) { ombre(c, 440, 1024, 900, "#1E2246", 0, 0.34); return; }
+    for (const [g, k] of [[24, "rgba(255,200,40,0.3)"], [16, "rgba(255,214,70,0.6)"], [9, "#FFE66A"]] as Array<[number, string]>) ombre(c, 440, 1024, 900, k, g, 0.34); c.globalCompositeOperation = "destination-out"; ombre(c, 440, 1024, 900, "#000000", 1, 0.34);
   });
 
 // ------------------------------------------------------------------ LA photo (tirage collé sur le frigo) et les nouvelles

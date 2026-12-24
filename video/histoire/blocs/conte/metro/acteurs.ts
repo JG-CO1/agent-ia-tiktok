@@ -303,10 +303,9 @@ export function gens(d: Donnees, T: number): ActeurM[] {
       const fan: Array<[Nom, V3, number]> = [["etudiante", [11.7, 0, 5.0], -1.25], ["mamie", [12.9, 0, 4.35], -1.4], ["livreur", [14.6, 0, 5.7], -1.4], ["journal", [14.3, 0, 3.15], -1.5], ["col1", [12.6, 0, 5.9], -1.2], ["musicien", [15.7, 0, 4.3], -1.5]];
       A.push(...fan.map(([n, p, ry], i) => { const r = k01(T, e.saute + 0.12 + 0.11 * i, e.saute + 0.45 + 0.11 * i); return passager(T, n, { p, ry, face: r > 0.4 ? RAVI : WAOU, mains: REAC(n, r), pose: { y: -0.05 * Math.abs(Math.sin(T * 7 + i)) * r } }); }));
       if (T >= e.saute) { A.push(...calin(d, T)); break; }
-      const j = trajet([[5.7, 3.98], [PAPA_Q[0] - 1.35, 3.95]], e.court - 0.25, 3.7, { ry0: PI / 2, ryFin: PI / 2, arrivee: 0.12 }), m = suit(j, T, ECH.jade, () => 0, { amp: 1.35 }), pr = k01(T, e.saute - 0.4, e.saute);
-      A.push(jade(T, m.p, m.ry, bras(m.p, m.ry, ECH.jade, m.pose, { g: [0.6, 1.0, 0.72], d: [-0.6, 1.0, 0.72] }, pr), F("joie", "haut", "rire", [0, 0], [], 1), { ouv: 1.4 }));
-      const q = suit(trajet([[CAB_X, 1.4], [CAB_X - 0.05, 2.95], [PAPA_Q[0], PAPA_Q[2]]], e.porteC + 0.2, 3.5, { ry0: 0, ryFin: -PI / 2, arrivee: 0.2 }), T, ECH.papa), o = k01(T, e.porteC + 0.9, e.porteC + 1.25);
-      A.push(papa(T, q.p, q.ry, bras(q.p, q.ry, ECH.papa, { ...q.pose, tete: [mel(-0.7, 0, k01(T, e.porteC + 0.5, e.porteC + 0.95)), 0.05, 0] }, { g: mv([0.3, 0.6, 0.6], [0.95, 0.72, 0.5], o), d: mv([-0.3, 0.6, 0.6], [-0.95, 0.72, 0.5], o) }, 1), o > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"]) : F("normal", "doux", "sourire"), { style: PAPA_COND, ouv: o > 0.3 ? 1.1 : 0 }));
+      const { m, q, o } = elan(d, T);
+      A.push(jade(T, m.p, m.ry, m.pose, F("joie", "haut", "rire", [0, 0], [], 1), { ouv: 1.4 }));
+      A.push(papa(T, q.p, q.ry, q.pose, o > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"]) : F("normal", "doux", "sourire"), { style: PAPA_COND, ouv: o > 0.3 ? 1.1 : 0 }));
       break;
     }
     case "cabine": case "rails": {
@@ -345,6 +344,13 @@ export function gens(d: Donnees, T: number): ActeurM[] {
 /** Moustache de lait. */
 function lait(L: ListeO, H: M4): void { for (const s of [-1, 1]) { sp(L, [s * 0.12, 0.225, 0.42], [0.27, 0.12, 0.09], "#FFFDF4", "lisse", [0, 0, -s * 0.22], H); sp(L, [s * 0.25, 0.19, 0.41], [0.14, 0.08, 0.07], "#FFFDF4", "lisse", [0, 0, -s * 0.5], H); } sp(L, [0.1, 0.14, 0.425], [0.07, 0.1, 0.05], "#FFFDF4", "lisse", undefined, H); }
 /** Elle a sauté dans ses bras : il tourne sur place, elle décolle. */
+/** Juste avant l'étreinte : elle court bras tendus, il ouvre les siens. */
+function elan(d: Donnees, T: number) {
+  const e = E(d), j = trajet([[5.7, 3.98], [PAPA_Q[0] - 1.35, 3.95]], e.court - 0.25, 3.7, { ry0: PI / 2, ryFin: PI / 2, arrivee: 0.12 }), m = suit(j, T, ECH.jade, () => 0, { amp: 1.35 }), pr = k01(T, e.saute - 0.4, e.saute);
+  const q = suit(trajet([[CAB_X, 1.4], [CAB_X - 0.05, 2.95], [PAPA_Q[0], PAPA_Q[2]]], e.porteC + 0.2, 3.5, { ry0: 0, ryFin: -PI / 2, arrivee: 0.2 }), T, ECH.papa), o = k01(T, e.porteC + 0.9, e.porteC + 1.25);
+  return { o, m: { p: m.p, ry: m.ry, pose: bras(m.p, m.ry, ECH.jade, m.pose, { g: [0.6, 1.0, 0.72], d: [-0.6, 1.0, 0.72] }, pr) },
+    q: { p: q.p, ry: q.ry, pose: bras(q.p, q.ry, ECH.papa, { ...q.pose, tete: [mel(-0.7, 0, k01(T, e.porteC + 0.5, e.porteC + 0.95)), 0.05, 0] }, { g: mv([0.3, 0.6, 0.6], [0.95, 0.72, 0.5], o), d: mv([-0.3, 0.6, 0.6], [-0.95, 0.72, 0.5], o) }, 1) } };
+}
 function calin(d: Donnees, T: number): ActeurM[] { // il la soulève à bout de bras, fait un tour complet, et la garde sur son bras : les DEUX visages vers nous
   const e = E(d), u = T - e.saute, k = k01(T, e.saute, e.saute + 0.32), f = k01(T, e.saute + 0.82, e.saute + 1.4), a = -PI / 2 + (2 * PI + 0.1) * lisse(borne((u - 0.1) / 1.32)), ech = ECH.papa, p = PAPA_Q, h = mel(mel(0.35, 1.08, k), 0.92, f) + 0.2 * Math.sin(PI * f) + 0.03 * Math.sin(T * 5);
   const L3 = (x: number, y: number, z: number): V3 => loc(p, a, ech, [x, y, z]); let po = tient(T, p, a, ech, { torse: mel(-0.12, 0, f), roulis: 0.05 * f, tete: [mel(0, 0.12, f), mel(-0.22, -0.02, f), -0.1 * f] }, 2);
@@ -352,7 +358,10 @@ function calin(d: Donnees, T: number): ActeurM[] { // il la soulève à bout de 
   po = saisir(p, a, ech, po, { g: add(mv(L3(0.42, 1.36, 0.78), L3(1.02, 1.08, 0.66), f), [0, -0.42 * Math.sin(PI * f), 0]), d: mv(L3(-0.32, 1.36, 0.78), L3(0.38, 1.2, 0.6), f) });
   let pg: Pose = { y: 0, torse: 0.04, tete: [0.1 * f, mel(0.12, -0.02, f), 0.08 * f], bg: [-1.6, 0, -0.4], bd: [-1.6, 0, -0.4], jg: [mel(0.35, -0.5, f) + 0.15 * v, 0.08, 0.7 + v], jd: [mel(0.25, -0.4, f), 0.08, 0.5 + 0.8 * v] };
   pg = saisir(pj, rj, ECH.jade, pg, { d: mv(L3(0.46, 1.74, 0.24), L3(0.42, 1.72, -0.34), f), g: mv(L3(-0.46, 1.74, 0.24), L3(1.62, 2.72 + 0.1 * Math.sin(T * 9), 0.3), f) });
-  return [papa(T, p, a, po, F("joie", "haut", "rire", [0, 0], ["joues"], 1), { style: PAPA_COND, o: { etat: { glisse: true, touche: ["jade"] } } }), jade(T, pj, rj, pg, F("joie", "haut", "rire", [0, 0], ["joues"], 1), { ouv: 1.1, o: { etat: { enLair: true, touche: ["papa"] } } })];
+  // les huit premières images : on glisse de l'élan à l'étreinte, sans saut de pose
+  const w = k01(T, e.saute - 0.03, e.saute + 0.24); let pp: V3 = p, ap = a, pf: V3 = pj, af = rj;
+  if (w < 1) { const { m, q: q0 } = elan(d, e.saute); pp = mv(q0.p, p, w); ap = mel(q0.ry, a, w); po = melPose(q0.pose, po, w); pf = mv(m.p, pj, w); af = mel(m.ry, rj, w); pg = melPose(m.pose, pg, w); }
+  return [papa(T, pp, ap, po, F("joie", "haut", "rire", [0, 0], ["joues"], 1), { style: PAPA_COND, o: { etat: { glisse: true, touche: ["jade"] } } }), jade(T, pf, af, pg, F("joie", "haut", "rire", [0, 0], ["joues"], 1), { ouv: 1.1, o: { etat: { enLair: true, touche: ["papa"] } } })];
 }
 /** Repère de la grande clé de papa : tête sur l'écrou du rail (−1,25 ; 0,2), manche qui descend vers nous. */
 export function cleM(c: number): M4 { return tr(null, [1.25, 0.2, 1.05], [0, 0, 0.62 - 0.42 * c]); }

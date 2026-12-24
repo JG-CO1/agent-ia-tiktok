@@ -66,7 +66,7 @@ function s1(c: Ctx): ActeurM[] {
     const D: Array<[string, V3]> = [["dame", [0.85, 0, -3.7]], ["homme", [1.5, 0, -2.3]], ["jeune", [-2.1, 0, -4.4]], ["cuisto", [-0.7, 0, -4.7]]];
     return [brunoTombe(c), gens(c, "yanis", Y1B, R, po, T > e.tac ? F("grand", "inquiet", "o") : F("grand", "haut", "pince"), { ouv: dit(d, T, 0, 4, 11), mains: "g", plus: (L, sq) => saPiece(L, sq, R) }), ...foule(c, D.map(([id, q], i) => ({ id, p: q, avant: CORPS_B1, apres: CORPS_B1, corps: CORPS_B1, t0: e.tac + 0.05 * i, b: i % 2 ? TETE2 : { bg: G.bouche(), bd: G.quoi() }, b2: i % 2 ? { bg: G.bouche(), bd: G.bouche() } : TETE2, f: F("grand", "inquiet", "o"), f2: OH, saut: 0.07 })))];
   }
-  const t2 = p === "s1p2" ? k01(T, e.c("s1p2"), e.c("s1p2") + 0.25) : 0, ry = mel(-0.62, -0.1, t2), toc = T - e.toc, cou = toc > 0 ? Math.exp(-toc / 0.13) * Math.cos(toc * 17) : 0;
+  const t2 = p === "s1p2" ? k01(T, e.c("s1p2"), e.c("s1p2") + 0.25) : 0, ry = mel(-0.36, -0.1, t2), toc = T - e.toc, cou = toc > 0 ? Math.exp(-toc / 0.13) * Math.cos(toc * 17) : 0;
   const po = tenue("yanis", Y1, ry, base(T, 1, { torse: 0.05 + 0.1 * cou, roulis: 0.03 * h(T, 4), tete: [mel(-0.25, 0.1, t2) + 0.05 * h(T, 3), -0.02 + 0.3 * cou, 0.09 * h(T, 2.6) + 0.08] }), { d: [-0.5, 1.58 + 0.05 * h(T, 6), 0.72], g: [0.66, 1.12 + 0.05 * h(T, 3), 0.42] }, 0.08 * Math.max(0, cou));
   return [brunoTombe(c), gens(c, "yanis", Y1, ry, po, toc > 0 && toc < 0.22 ? F("ferme", "haut", "pince") : F("grand", "haut", p === "s1p1" ? "o" : "pince"), { ouv: pl, fixe: true, mains: "", plus: (L, sq) => { saPiece(L, sq, ry); ouverte(L, sq, "g", ST.YANIS.peau, ECH.yanis, -0.2, -0.9); } }), ...S1F(c, CORPS_B1)];
 }

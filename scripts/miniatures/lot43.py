@@ -1,0 +1,27 @@
+"""
+Miniatures du lot 43 : deux variantes 1080×1920 par vidéo, règles v2 (voir regles_v2.py).
+Images brutes : `scripts/sous-verrou.sh miniature <id> histoires/sorties/<id>/mini-1.json` (puis mini-2.json).
+Lancer depuis la racine du dépôt : `python3 scripts/miniatures/lot43.py [coiffeur|floue|marche] [1|2]`.
+"""
+import sys
+
+sys.path.insert(0, "scripts/miniatures")
+from regles_v2 import BLANC, JAUNE, fabriquer  # noqa: E402
+
+S = "histoires/sorties"
+
+
+def coiffeur(quoi=(1, 2)):
+    if 1 in quoi:
+        fabriquer(f"{S}/coiffeur-papi/miniature-brut-1.png", "output/video_A_coiffeur/miniature.jpg", "IL EST CHAUVE !", y=420, taille=190, couleur=BLANC,
+                  coupe=["IL EST", "CHAUVE !"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.1, 1.14, 1.02))
+    if 2 in quoi:
+        fabriquer(f"{S}/coiffeur-papi/miniature-brut-2.png", "output/video_A_coiffeur/miniature_b.jpg", "J'AI TOUT VU", y=430, taille=190, couleur=JAUNE,
+                  coupe=["J'AI", "TOUT VU"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.12, 1.2, 1.02))
+
+
+if __name__ == "__main__":
+    TOUT = {"coiffeur": coiffeur}
+    n = tuple(int(x) for x in sys.argv[1:] if x.isdigit()) or (1, 2)
+    for v in [x for x in sys.argv[1:] if not x.isdigit()] or TOUT:
+        TOUT[v](n)

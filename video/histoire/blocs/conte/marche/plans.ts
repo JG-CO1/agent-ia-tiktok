@@ -51,13 +51,13 @@ const gros = (c: C, id: string, tr: number, a: number, d0: number, d1: number, k
 const part = (T: number, a: number, b: number): number => lisse(borne((T - a) / Math.max(0.1, b - a)));
 
 /** image 0 : la caméra recule en coup de fouet pendant que les pommes nous arrivent dessus */
-export const CAM0: Cam = tient([-0.75, 1.85, 3.0], [CHUTE, corps(Y1, 0.76, 2.5, 0.35)], 0.47, 0.015);
-const OUV: Cam = tient([-0.35, 2.3, 5.2], [COUCHE, corps(Y1, 0.86, 2.5, 0.5), AR], 0.53, 0.04);
+export const CAM0: Cam = tient([0.95, 1.7, 3.7], [CHUTE, corps(Y1, 0.7, 2.5, 0.3)], 0.47, 0.012);
+const OUV: Cam = tient([-0.35, 2.3, 5.2], [COUCHE, corps(Y1, 0.86, 2.5, 0.5), [-1, 1, 0, 3.4, -2.2, -2.1]], 0.52, 0.03);
 
 export const PLANS_MARCHE: PlanGen[] = [
   // 1. LE PRIX MARQUÉ
   P("s1p1", "Bruno, déjà à l'horizontale, tombe dans sa pyramide de pommes qui explose ; Yanis lui tend 1 € ; toute la foule se prend la tête", 0, 0, (c) => { const u = borne(c.T / 0.5), k = 1 - (1 - u) ** 2.2; return vue(avec(melCam(CAM0, OUV, k), choc(c.T, 0.3, 0.09)), TS, { flou: 0.05, texte: 1 }); }),
-  P("s1p2", "Yanis, sa pièce entre deux doigts, ne comprend rien ; une pomme lui tombe sur la tête", 0, 3, (c) => { const e = E(N(c)), B: B6[] = [corps(Y1, 0.95, 2.6, 0.7), AR]; return vue(avec(ent([2.0, 1.5, 4.6], [1.75, 1.6, 4.1], lisse(c.p), B, [Y1[0], 1.9, 0.6], 0.5).cam as Cam, choc(c.T, e.toc, 0.03)), [Y1[0], 1.9, 0.6], { flou: 0.22, texte: 1 - k01(c.T, 1.25, 1.42) }); }),
+  P("s1p2", "Yanis, sa pièce entre deux doigts, ne comprend rien ; une pomme lui tombe sur la tête", 0, 3, (c) => { const e = E(N(c)), B: B6[] = [corps(Y1, 0.95, 2.6, 0.7), AR]; return vue(avec(ent([2.0, 1.5, 4.6], [1.75, 1.6, 4.1], lisse(c.p), B, [Y1[0], 1.9, 0.6], 0.5).cam as Cam, choc(c.T, e.toc, 0.03)), [Y1[0], 1.9, 0.6], { flou: 0.22 }); }),
   P("s1p3", "vu d'en haut : bras en croix dans les pommes, la dernière lui tombe sur le front ; Yanis tend toujours sa pièce", 0, 4, (c) => { const e = E(N(c)); return vue(avec(melCam(tient([-0.5, 4.7, 2.4], [COUCHE, corps(Y1B, 0.78, 2.45, 0.6)], 0.47, 0.03), tient([-1.15, 4.3, 1.9], [COUCHE, corps(Y1B, 0.78, 2.45, 0.6)], 0.47, 0.03), lisse(c.p)), choc(c.T, e.tac, 0.05)), [-1.4, 1.2, -1.8], { flou: 0.05 }); }),
   // 2. TOUT SE NÉGOCIE
   P("s2p1", "deux bébés : une tétine contre un doudou ; l'ardoise passe de ÉCHANGE ? à VENDU !", 1, 0, (c) => { const B: B6[] = [[-1.3, 1.3, 0, 3.85, Z_BEB - 1.05, Z_BEB + 0.6]]; return ent([1.25, 1.9, Z_BEB + 5.2], [0.15, 1.75, Z_BEB + 4.3], lisse(c.p), B, [0, 1.3, Z_BEB], 0.5, { flou: 0.08 }); }),
