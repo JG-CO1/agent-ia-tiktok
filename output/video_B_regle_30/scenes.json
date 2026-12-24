@@ -1,0 +1,519 @@
+{
+ "titre": "Dans ma ville, il est interdit de jeter un dessin… Règle n°30",
+ "duree_s": 74.45,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 212,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le couloir",
+   "debut_s": 0,
+   "fin_s": 3.02,
+   "texte": "J'ai jeté un dessin. Il m'attend dans le couloir.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "J'ai jeté un dessin. Il m'attend dans le couloir.",
+     "debut_s": 0.11,
+     "fin_s": 2.87
+    }
+   ],
+   "plans": [
+    {
+     "id": "couloir",
+     "debut_s": 0,
+     "duree_s": 1.34,
+     "image": "Au bout du couloir"
+    },
+    {
+     "id": "attend",
+     "debut_s": 1.34,
+     "duree_s": 1.62,
+     "image": "Il m'attend"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°30",
+   "debut_s": 3.02,
+   "fin_s": 9.7,
+   "texte": "C'est la règle n°30, dans ma ville. Un dessin qu'on t'a fait, tu le jettes pas. Sinon, il revient. À pied.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "C'est la règle n°30, dans ma ville. Un dessin qu'on t'a fait, tu le jettes pas. Sinon, il revient. À pied.",
+     "debut_s": 3.02,
+     "fin_s": 9.59
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 2.96,
+     "duree_s": 2.21,
+     "image": "La règle n°30"
+    },
+    {
+     "id": "fait",
+     "debut_s": 5.17,
+     "duree_s": 2.06,
+     "image": "Un dessin qu'on t'a fait"
+    },
+    {
+     "id": "sinon",
+     "debut_s": 7.23,
+     "duree_s": 1.41,
+     "image": "Sinon il revient"
+    },
+    {
+     "id": "pied",
+     "debut_s": 8.64,
+     "duree_s": 1,
+     "image": "À pied"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Zoé",
+   "debut_s": 9.7,
+   "fin_s": 15.77,
+   "texte": "C'est ma petite sœur qui m'en fait. Un par jour. Et frérot… elle dessine mal, mais MAL !",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "C'est ma petite sœur qui m'en fait. Un par jour. Et frérot… elle dessine mal, mais MAL !",
+     "debut_s": 9.7,
+     "fin_s": 15.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "soeur",
+     "debut_s": 9.64,
+     "duree_s": 1.49,
+     "image": "C'est ma sœur"
+    },
+    {
+     "id": "jour",
+     "debut_s": 11.12,
+     "duree_s": 1.03,
+     "image": "Un par jour"
+    },
+    {
+     "id": "frerot",
+     "debut_s": 12.15,
+     "duree_s": 0.99,
+     "image": "Et frérot…"
+    },
+    {
+     "id": "mal",
+     "debut_s": 13.14,
+     "duree_s": 1.1,
+     "image": "Elle dessine mal"
+    },
+    {
+     "id": "casse",
+     "debut_s": 14.25,
+     "duree_s": 0.88,
+     "image": "Mal !"
+    },
+    {
+     "id": "brandit",
+     "debut_s": 15.12,
+     "duree_s": 1.23,
+     "image": "Fière"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Trois bras",
+   "debut_s": 15.77,
+   "fin_s": 21.61,
+   "texte": "Là-dessus, c'est moi. J'ai trois bras, une couronne, et une jambe plus courte que l'autre. Poubelle.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Là-dessus, c'est moi. J'ai trois bras, une couronne, et une jambe plus courte que l'autre. Poubelle.",
+     "debut_s": 15.77,
+     "fin_s": 21.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "feuille",
+     "debut_s": 16.35,
+     "duree_s": 2.55,
+     "image": "Trois bras, une couronne"
+    },
+    {
+     "id": "jambe",
+     "debut_s": 18.91,
+     "duree_s": 1.42,
+     "image": "Une jambe plus courte"
+    },
+    {
+     "id": "poubelle",
+     "debut_s": 20.33,
+     "duree_s": 1.23,
+     "image": "Poubelle"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Scritch",
+   "debut_s": 21.61,
+   "fin_s": 30.51,
+   "texte": "Et la nuit : scritch. Scritch. Scritch. Y'avait du crayon rouge tout le long du mur. Et au bout… y'avait moi.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Et la nuit : scritch. Scritch. Scritch.",
+     "debut_s": 21.61,
+     "fin_s": 25.74
+    },
+    {
+     "qui": "noah",
+     "texte": "Y'avait du crayon rouge tout le long du mur. Et au bout… y'avait moi.",
+     "debut_s": 25.9,
+     "fin_s": 30.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "nuit",
+     "debut_s": 21.55,
+     "duree_s": 1.09,
+     "image": "La nuit"
+    },
+    {
+     "id": "scritch",
+     "debut_s": 22.65,
+     "duree_s": 3.19,
+     "image": "Scritch"
+    },
+    {
+     "id": "mur",
+     "debut_s": 25.84,
+     "duree_s": 2.29,
+     "image": "Du crayon rouge sur le mur"
+    },
+    {
+     "id": "bout",
+     "debut_s": 28.12,
+     "duree_s": 2.32,
+     "image": "Et au bout, moi"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Il boite",
+   "debut_s": 30.51,
+   "fin_s": 34.57,
+   "texte": "Salut. Désolé, je boite. C'est elle qui m'a fait comme ça.",
+   "repliques": [
+    {
+     "qui": "dessin",
+     "texte": "Salut. Désolé, je boite. C'est elle qui m'a fait comme ça.",
+     "debut_s": 30.51,
+     "fin_s": 34.41
+    }
+   ],
+   "plans": [
+    {
+     "id": "salut",
+     "debut_s": 30.45,
+     "duree_s": 0.84,
+     "image": "Salut !"
+    },
+    {
+     "id": "boite",
+     "debut_s": 31.29,
+     "duree_s": 1.52,
+     "image": "Désolé, je boite"
+    },
+    {
+     "id": "elle",
+     "debut_s": 32.81,
+     "duree_s": 1.7,
+     "image": "C'est elle"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Les quarante",
+   "debut_s": 34.57,
+   "fin_s": 40.83,
+   "texte": "Et derrière, y'avait les quarante autres. Moi en pompier. Moi qui vole. Moi qui porte la maison d'une main.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Et derrière, y'avait les quarante autres. Moi en pompier. Moi qui vole. Moi qui porte la maison d'une main.",
+     "debut_s": 34.57,
+     "fin_s": 40.68
+    }
+   ],
+   "plans": [
+    {
+     "id": "derriere",
+     "debut_s": 34.51,
+     "duree_s": 1.07,
+     "image": "Et derrière lui"
+    },
+    {
+     "id": "quarante",
+     "debut_s": 35.57,
+     "duree_s": 1.14,
+     "image": "Les quarante"
+    },
+    {
+     "id": "pompier",
+     "debut_s": 36.71,
+     "duree_s": 1.07,
+     "image": "Pompier"
+    },
+    {
+     "id": "vole",
+     "debut_s": 37.78,
+     "duree_s": 1.02,
+     "image": "Je vole"
+    },
+    {
+     "id": "maison",
+     "debut_s": 38.8,
+     "duree_s": 1.97,
+     "image": "La maison sur une main"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Elle te voit",
+   "debut_s": 40.83,
+   "fin_s": 46.26,
+   "texte": "Mais vous m'ressemblez même pas ! Ben si. C'est comme ça qu'elle te voit.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Mais vous m'ressemblez même pas !",
+     "debut_s": 40.83,
+     "fin_s": 42.6
+    },
+    {
+     "qui": "dessin",
+     "texte": "Ben si. C'est comme ça qu'elle te voit.",
+     "debut_s": 43.02,
+     "fin_s": 45.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "mais",
+     "debut_s": 40.77,
+     "duree_s": 2.19,
+     "image": "Vous m'ressemblez pas"
+    },
+    {
+     "id": "bensi",
+     "debut_s": 42.96,
+     "duree_s": 0.99,
+     "image": "Ben si"
+    },
+    {
+     "id": "voit",
+     "debut_s": 43.95,
+     "duree_s": 2.25,
+     "image": "Elle te voit comme ça"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Une couronne",
+   "debut_s": 46.26,
+   "fin_s": 49.97,
+   "texte": "Avec une couronne. Tous les jours, elle me met une couronne.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Avec une couronne. Tous les jours, elle me met une couronne.",
+     "debut_s": 46.26,
+     "fin_s": 49.63
+    }
+   ],
+   "plans": [
+    {
+     "id": "couronne",
+     "debut_s": 46.2,
+     "duree_s": 1.26,
+     "image": "Avec une couronne"
+    },
+    {
+     "id": "jours",
+     "debut_s": 47.46,
+     "duree_s": 2.46,
+     "image": "Tous les jours"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le mur",
+   "debut_s": 49.97,
+   "fin_s": 54.26,
+   "texte": "Je les ai tous remis au mur. Un par un. Même celui où j'ai pas de nez.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Je les ai tous remis au mur. Un par un. Même celui où j'ai pas de nez.",
+     "debut_s": 49.97,
+     "fin_s": 54.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "colle",
+     "debut_s": 49.91,
+     "duree_s": 1.71,
+     "image": "Tous au mur"
+    },
+    {
+     "id": "unparun",
+     "debut_s": 51.63,
+     "duree_s": 0.84,
+     "image": "Un par un"
+    },
+    {
+     "id": "nez",
+     "debut_s": 52.47,
+     "duree_s": 1.73,
+     "image": "Celui sans nez"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "À mon tour",
+   "debut_s": 54.26,
+   "fin_s": 62.51,
+   "texte": "Et pour la première fois, c'est moi qui l'ai dessinée. Elle. Avec une cape. Je dessine encore plus mal qu'elle. C'est MOI, ça ?!",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Et pour la première fois, c'est moi qui l'ai dessinée. Elle. Avec une cape. Je dessine encore plus mal qu'elle.",
+     "debut_s": 54.26,
+     "fin_s": 60.6
+    },
+    {
+     "qui": "zoe",
+     "texte": "C'est MOI, ça ?!",
+     "debut_s": 60.66,
+     "fin_s": 61.97
+    }
+   ],
+   "plans": [
+    {
+     "id": "tour",
+     "debut_s": 54.2,
+     "duree_s": 2.67,
+     "image": "C'est moi qui dessine"
+    },
+    {
+     "id": "cape",
+     "debut_s": 56.87,
+     "duree_s": 1.68,
+     "image": "Une cape"
+    },
+    {
+     "id": "pire",
+     "debut_s": 58.54,
+     "duree_s": 2.06,
+     "image": "Aussi mal qu'elle"
+    },
+    {
+     "id": "moi",
+     "debut_s": 60.6,
+     "duree_s": 1.85,
+     "image": "C'est moi, ça ?!"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Dans ses bras",
+   "debut_s": 62.51,
+   "fin_s": 66.6,
+   "texte": "Et le dessin, il est sorti de la feuille. Et il l'a prise dans ses bras.",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Et le dessin, il est sorti de la feuille. Et il l'a prise dans ses bras.",
+     "debut_s": 62.51,
+     "fin_s": 66.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "sorti",
+     "debut_s": 62.45,
+     "duree_s": 2.25,
+     "image": "Sorti de la feuille"
+    },
+    {
+     "id": "bras",
+     "debut_s": 64.7,
+     "duree_s": 1.85,
+     "image": "Dans ses bras"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 66.6,
+   "fin_s": 73.43,
+   "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°31. Et toi, c'est quoi le dessin que t'as jamais jeté ?",
+   "repliques": [
+    {
+     "qui": "noah",
+     "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°31. Et toi, c'est quoi le dessin que t'as jamais jeté ?",
+     "debut_s": 66.6,
+     "fin_s": 73.17
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 66.54,
+     "duree_s": 1.75,
+     "image": "T'es d'la ville"
+    },
+    {
+     "id": "demain",
+     "debut_s": 68.3,
+     "duree_s": 2.29,
+     "image": "Règle n°31"
+    },
+    {
+     "id": "question",
+     "debut_s": 70.58,
+     "duree_s": 3.85,
+     "image": "Et toi ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est quoi le dessin que t'as jamais jeté ?",
+ "appel_abonnement": "Abonne-toi, et t'es de la ville. Demain, règle n°31."
+}

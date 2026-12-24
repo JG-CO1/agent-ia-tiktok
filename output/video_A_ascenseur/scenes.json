@@ -1,0 +1,489 @@
+{
+ "titre": "Dans cet ascenseur, les boutons c'est pas des étages… c'est des ÂGES 🛗",
+ "duree_s": 74.05,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 182,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Dix ans",
+   "debut_s": 0,
+   "fin_s": 3.58,
+   "texte": "Mon père a dix ans. Il pleure dans l'ascenseur.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Mon père a dix ans. Il pleure dans l'ascenseur.",
+     "debut_s": 0.11,
+     "fin_s": 3.48
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.69,
+     "image": "le petit noyé dans l'immense costume bleu ; au premier plan, le bouton 10 allumé"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.69,
+     "duree_s": 1.84,
+     "image": "les portes s'ouvrent derrière lui : sa fille, plus grande que lui"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Avant",
+   "debut_s": 3.58,
+   "fin_s": 11.33,
+   "texte": "J'te jure. Y'a cinq minutes, il en avait quarante-deux. Costume, cravate, téléphone. Il m'avait même pas dit bonjour.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "J'te jure. Y'a cinq minutes, il en avait quarante-deux. Costume, cravate, téléphone. Il m'avait même pas dit bonjour.",
+     "debut_s": 3.58,
+     "fin_s": 11.22
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.52,
+     "duree_s": 1.07,
+     "image": "« J'te jure » : la main levée"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 4.59,
+     "duree_s": 2.44,
+     "image": "le même cadre : papa, quarante-deux ans, l'écran bleu ; il ne la voit pas"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 7.03,
+     "duree_s": 2.25,
+     "image": "costume, cravate, téléphone"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 9.28,
+     "duree_s": 1.99,
+     "image": "« Il m'avait même pas dit bonjour » : elle baisse la main"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Les boutons",
+   "debut_s": 11.33,
+   "fin_s": 17.88,
+   "texte": "Sauf que dans ma tour, l'ascenseur, faut faire gaffe. Les boutons, c'est pas des étages. C'est des âges.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Sauf que dans ma tour, l'ascenseur, faut faire gaffe. Les boutons, c'est pas des étages. C'est des âges.",
+     "debut_s": 11.33,
+     "fin_s": 17.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 11.27,
+     "duree_s": 1.22,
+     "image": "la tour : la cabine monte comme une étincelle"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 12.49,
+     "duree_s": 1.18,
+     "image": "« faut faire gaffe » : ÉTAGES perd deux lettres"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 13.67,
+     "duree_s": 1.49,
+     "image": "une mamie entre ; un bébé ressort, le chapeau à voilette de travers"
+    },
+    {
+     "id": "s3p4",
+     "debut_s": 15.15,
+     "duree_s": 1.3,
+     "image": "un facteur entre ; il ressort, cheveux blancs, ravi"
+    },
+    {
+     "id": "s3p5",
+     "debut_s": 16.45,
+     "duree_s": 1.37,
+     "image": "un ado entre ; il ressort avec du ventre et un pull de Noël"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Ding",
+   "debut_s": 17.88,
+   "fin_s": 22.43,
+   "texte": "Et papa, il regardait son téléphone. Il a appuyé sur le dix.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et papa, il regardait son téléphone. Il a appuyé sur le dix.",
+     "debut_s": 17.88,
+     "fin_s": 22.09
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 17.82,
+     "duree_s": 1.45,
+     "image": "papa marche, les yeux dans l'écran"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.27,
+     "duree_s": 1.6,
+     "image": "sa main part toute seule vers le tableau"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 20.87,
+     "duree_s": 1.5,
+     "image": "le dix : le pouce glisse, il ne regarde pas"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Le costume",
+   "debut_s": 22.43,
+   "fin_s": 27.36,
+   "texte": "Et là, y'a un petit qui flotte dans le costume de mon père. T'es qui, toi ?",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et là, y'a un petit qui flotte dans le costume de mon père.",
+     "debut_s": 22.43,
+     "fin_s": 25.88
+    },
+    {
+     "qui": "papa_enfant",
+     "texte": "T'es qui, toi ?",
+     "debut_s": 25.94,
+     "fin_s": 27.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 22.37,
+     "duree_s": 1.03,
+     "image": "DING : la lumière d'or fait le tour, le miroir le montre à trente, vingt, quinze, dix ans"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 23.4,
+     "duree_s": 2.48,
+     "image": "les portes s'ouvrent : un petit qui flotte dans le costume de papa"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 25.88,
+     "duree_s": 1.42,
+     "image": "« T'es qui, toi ? »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La voisine",
+   "debut_s": 27.36,
+   "fin_s": 35.73,
+   "texte": "Tu veux répondre quoi ? J'ai dit : je suis… la voisine. Tu veux jouer ? Chez moi, y'a personne. Ils travaillent tous.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Tu veux répondre quoi ? J'ai dit : je suis… la voisine.",
+     "debut_s": 27.36,
+     "fin_s": 31.94
+    },
+    {
+     "qui": "papa_enfant",
+     "texte": "Tu veux jouer ? Chez moi, y'a personne. Ils travaillent tous.",
+     "debut_s": 32.05,
+     "fin_s": 35.5
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 27.3,
+     "duree_s": 1.45,
+     "image": "« Tu… quoi ? » : bouche bée"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 28.74,
+     "duree_s": 3.25,
+     "image": "« je suis… la voisine » : elle ment très mal"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 31.99,
+     "duree_s": 2.32,
+     "image": "« Tu veux jouer ? Chez moi, y'a personne »"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 34.31,
+     "duree_s": 1.35,
+     "image": "« Ils travaillent tous » : il hausse les épaules, les manches claquent"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "On a joué",
+   "debut_s": 35.73,
+   "fin_s": 43.29,
+   "texte": "Alors on a joué. On a TOUT fait. Les glissades dans le couloir. La cabane en cartons. La cravate en lasso.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Alors on a joué. On a TOUT fait. Les glissades dans le couloir. La cabane en cartons. La cravate en lasso.",
+     "debut_s": 35.73,
+     "fin_s": 43.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 35.67,
+     "duree_s": 1.45,
+     "image": "« on a joué » : la course dans le couloir"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 37.11,
+     "duree_s": 1.37,
+     "image": "on a TOUT fait : bataille d'oreillers, plumes au ralenti"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 38.49,
+     "duree_s": 1.56,
+     "image": "les glissades, à plat ventre sur la veste"
+    },
+    {
+     "id": "s7p4",
+     "debut_s": 40.05,
+     "duree_s": 1.45,
+     "image": "la cabane en cartons, trois étages, une chaussette pour drapeau"
+    },
+    {
+     "id": "s7p5",
+     "debut_s": 41.5,
+     "duree_s": 1.73,
+     "image": "la cravate en lasso"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Son rire",
+   "debut_s": 43.29,
+   "fin_s": 48.32,
+   "texte": "Et il rigolait, mais fort ! Je l'avais jamais entendu, ce rire-là.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et il rigolait, mais fort ! Je l'avais jamais entendu, ce rire-là.",
+     "debut_s": 43.29,
+     "fin_s": 47.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 43.23,
+     "duree_s": 2.26,
+     "image": "il rit la tête en arrière : le couloir s'allume, porte après porte"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 45.49,
+     "duree_s": 2.77,
+     "image": "elle s'arrête de courir pour l'écouter"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "La promesse",
+   "debut_s": 48.32,
+   "fin_s": 55.23,
+   "texte": "Moi, quand je serai grand, je jouerai tous les jours avec mes enfants. Promis. Aïe.",
+   "repliques": [
+    {
+     "qui": "papa_enfant",
+     "texte": "Moi, quand je serai grand, je jouerai tous les jours avec mes enfants. Promis.",
+     "debut_s": 48.32,
+     "fin_s": 53.21
+    },
+    {
+     "qui": "maya",
+     "texte": "Aïe.",
+     "debut_s": 53.56,
+     "fin_s": 54.71
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 48.26,
+     "duree_s": 1.68,
+     "image": "dos à dos dans la cabane, une lampe de poche"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 49.93,
+     "duree_s": 2.36,
+     "image": "« avec mes enfants » : elle ne dit rien"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 52.3,
+     "duree_s": 1.2,
+     "image": "« Promis » : il crache dans sa main et la tend"
+    },
+    {
+     "id": "s9p4",
+     "debut_s": 53.5,
+     "duree_s": 1.68,
+     "image": "« Aïe »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Quarante-deux",
+   "debut_s": 55.23,
+   "fin_s": 60.18,
+   "texte": "Il était tard. J'ai appuyé sur le quarante-deux. J'avais pas envie.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Il était tard. J'ai appuyé sur le quarante-deux. J'avais pas envie.",
+     "debut_s": 55.23,
+     "fin_s": 59.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 55.17,
+     "duree_s": 1.22,
+     "image": "la tour, le soir"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 56.39,
+     "duree_s": 1.79,
+     "image": "il bâille contre son bras ; elle appuie sur le quarante-deux"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 58.18,
+     "duree_s": 1.94,
+     "image": "« J'avais pas envie » : les portes se ferment sur lui"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Il revient",
+   "debut_s": 60.18,
+   "fin_s": 70.53,
+   "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a regardé. Et il l'a rangé. Dis… tu veux jouer ?",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "La cravate de travers. Du chocolat sur la joue. Et son téléphone qui sonne. Il l'a regardé. Et il l'a rangé.",
+     "debut_s": 60.18,
+     "fin_s": 67.9
+    },
+    {
+     "qui": "papa",
+     "texte": "Dis… tu veux jouer ?",
+     "debut_s": 68.15,
+     "fin_s": 69.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 60.12,
+     "duree_s": 1.75,
+     "image": "les portes s'ouvrent : la cravate de travers, l'épi tout droit"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 61.88,
+     "duree_s": 1.6,
+     "image": "du chocolat sur la joue"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 63.48,
+     "duree_s": 1.68,
+     "image": "son téléphone sonne"
+    },
+    {
+     "id": "s11p4",
+     "debut_s": 65.15,
+     "duree_s": 2.93,
+     "image": "il l'a regardé… il l'a rangé"
+    },
+    {
+     "id": "s11p5",
+     "debut_s": 68.09,
+     "duree_s": 2.38,
+     "image": "« Dis… tu veux jouer ? »"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 70.53,
+   "fin_s": 73.01,
+   "texte": "Et toi, t'appuierais sur quel âge ?",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et toi, t'appuierais sur quel âge ?",
+     "debut_s": 70.53,
+     "fin_s": 72.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 70.47,
+     "duree_s": 3.54,
+     "image": "tous les boutons s'allument ; il reste une place entre eux"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, t'appuierais sur quel âge ?"
+}
