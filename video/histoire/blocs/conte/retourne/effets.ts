@@ -12,6 +12,15 @@ import { NB_DESSINS, texDessin, texHeures, texRegle } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
 const VIVE = liste(); chambreVive(VIVE, true); const IMM = liste(); immeubleVif(IMM);
+/** Rien ne passe devant un visage : les papiers de `src` qui couperaient la ligne caméra → tête sont retirés, les autres vont dans `L`. */
+function sansCacher(L: ListeO, src: ListeO, cam: Cam, A: ActeurM[]): void {
+  const T3 = A.map((a) => [pt(a.sq.tete, [0, 0.42, 0]), 0.66 * a.ech] as const);
+  for (const x of src.b) {
+    const m = x.m.elements, dz = m[14] - cam.pos[2];
+    const cache = T3.some(([q, r]) => { const k = (q[2] - cam.pos[2]) / (Math.abs(dz) < 1e-3 ? 1e-3 : dz); return k > 0.96 && Math.hypot(cam.pos[0] + (m[12] - cam.pos[0]) * k - q[0], cam.pos[1] + (m[13] - cam.pos[1]) * k - q[1]) < r + 0.09 * k; });
+    if (!cache) L.b.push(x);
+  }
+}
 /** Centre de l'étreinte : d'où part l'onde. */
 export const COEUR: V3 = [Z_CH[0] - 0.3, 1.45, Z_CH[2] + 0.15];
 const d3 = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -23,7 +32,7 @@ function battant(L: ListeO, x: number, s: 1 | -1, k: number): void { const M = t
   for (let i = 0; i < 4; i++) { const h = 1.0 + 0.1 * i; bx(L, [0.14 + i * 0.255, h / 2 + 0.05, 0], [0.17, h, 0.08], "#2E8A7A", "bois", undefined, M, undefined, N); } for (const y of [0.3, 0.85]) bx(L, [0.52, y, s > 0 ? -0.06 : 0.06], [1.02, 0.1, 0.05], "#1F6A5E", "bois", undefined, M, undefined, y < 0.5 ? "portail" : N); }
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), e = E(d), pl = T >= 200 ? "meme" : H.seg(d, T);
-  if (ou === "seuil" || ou === "facade") { const k = pl === "partait" ? 0 : pl === "valise" ? k01(T, e.portail - 0.3, e.portail + 0.35) : ou === "seuil" ? -1 : 1; battant(L, XG - 1.05, 1, k); battant(L, XG + 1.05, -1, k); }
+  if (ou === "seuil" || ou === "facade") { const k = pl === "partait" ? 0 : pl === "valise" ? k01(T, e.portail - 0.3, e.portail + 0.35) : ou === "seuil" ? -1 : 1; battant(L, XG - 1.05, 1, k); if (T < 210) battant(L, XG + 1.05, -1, k); }
   if (ou === "jardin") pan(L, 1, borne((T - e.drap) / 0.26), T * 2 * (1 - k01(T, e.drap + 0.3, e.drap + 1)));
   if (ou === "chambre") porte(L, [PCH[0] - 0.06, 0, PCH[2]], -PI / 2, 0, { c: "#8FA6C8", h: 3.2 });
   if (ou === "chambreP" || ou === "chambreV") { const a = pl === "porte" ? 1.5 * k01(T, e.ouvre, e.ouvre + 0.4) : 1.5; const D = liste(); porte(D, [PCH[0] + 0.02, 0, PCH[2]], -PI / 2, a, { c: "#F07A5E", h: 3.2 }); const R = rayonOnde(d, T), q = teinter(D, (p) => k01(d3(p, COEUR), R - 0.5, R + 0.1)); L.b.push(...q.b); L.s.push(...q.s); L.c.push(...q.c); }
@@ -54,17 +63,17 @@ function gare(L: ListeO, T: number, t0: number, n: number): void { const x = -(T
 // ------------------------------------------------------------------ Tout ce qui vit
 const HALO_K = new Set(["petite", "reste0", "reste1", "reste2", "ville1", "ville3"]);
 export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
-  const L = liste(), e = E(d), pl = T >= 200 ? "affiche" : H.seg(d, T), c = T >= 200 ? 200 : e.c(pl as never), u = T - c, A = acteurs(d, T), dehors = ["seuil", "facade", "perron", "rue", "rueFin", "jardin"].includes(ou);
+  const L = liste(), V = liste(), e = E(d), pl = T >= 200 ? "affiche" : H.seg(d, T), c = T >= 200 ? 200 : e.c(pl as never), u = T - c, A = acteurs(d, T), dehors = ["seuil", "facade", "perron", "rue", "rueFin", "jardin"].includes(ou);
   // la lumière de ceux qui sont restés : halo derrière eux, paillettes
   for (const a of A) if (HALO_K.has(a.id)) {
     const b = pt((a.sq as Sq).torse, [0, 0.62, 0]), dx = b[0] - cam.pos[0], dz = b[2] - cam.pos[2], n = Math.hypot(dx, dz) || 1, fort = ou === "chambreP" || ou === "chambreV" ? 1.5 : dehors ? 0.9 : 1.15;
     if (n > 1.8) halo(L, [b[0] + (dx / n) * 0.5, b[1], b[2] + (dz / n) * 0.5], cam.pos, 3.9 * a.ech, 0.34 * fort); paillettes(L, T, [a.p[0], a.p[1] + 0.05, a.p[2]], 0.62 * (a.ech / 0.58) ** 0.5, 1.9 * (a.ech / 0.58), 16, pl === "joue" ? 0.6 : 1.25);
   }
-  if (ou === "seuil" || ou === "facade" || ou === "perron") { feuilles(L, T, { c: [0, 2.4, ou === "seuil" ? 2.2 : 3.4], s: [7, 5, 5] }, 22, ["#C2A4F0", "#A98AE0", "#E4D4FF"], 0.55); papillon(L, T, [1.9, 1.7, ou === "seuil" ? 4.4 : 3.8], 0); papillon(L, T, [-3.1, 1.4, 4.2], 3); }
-  if (ou === "rue" || ou === "rueFin") { feuilles(L, T, { c: [0, 2.6, -4], s: [8, 5.4, 10] }, 20, ["#FFFFFF", "#F2A0B8", "#FFD98A"], 0.6); poussiere(L, T, { c: [0, 2, -3], s: [7, 4, 7] }, 24, "#FFF6E0", 1); }
+  if (ou === "seuil" || ou === "facade" || ou === "perron") { feuilles(V, T, { c: [0, 3.95, ou === "seuil" ? 2.2 : 3.2], s: [7, 2.8, 5] }, 18, ["#C2A4F0", "#A98AE0", "#E4D4FF"], 0.55); papillon(V, T, [2.6, 2.0, ou === "seuil" ? 4.4 : 2.3], 0); papillon(V, T, [-3.1, 1.4, 4.2], 3); }
+  if (ou === "rue" || ou === "rueFin") { feuilles(V, T, { c: [0, 4.4, -4], s: [8, 3.4, 10] }, 18, ["#FFFFFF", "#F2A0B8", "#FFD98A"], 0.6); poussiere(L, T, { c: [0, 2, -3], s: [7, 4, 7] }, 24, "#FFF6E0", 1); }
   switch (pl) {
     case "sinon": case "reste": {
-      if (pl === "sinon") { const k = borne((T - e.eclair) / 0.5); if (k > 0) { const f = A.find((a) => a.id === "facteur")!, b = pt((f.sq as Sq).torse, [0, 0.6, 0]), q: V3 = [mel(b[0], 2.9, k), mel(b[1], 1.0, k) + 1.3 * k * (1 - k), mel(b[2], -5.6, k)]; for (let i = 0; i < 14; i++) { const w = borne(k - i * 0.035), z: V3 = [mel(b[0], 2.9, w), mel(b[1], 1.0, w) + 1.3 * w * (1 - w), mel(b[2], -5.6, w)], s = 0.3 * (1 - i / 15); bx(L, z, [s, s, s], ["#FFD67A", "#FFF0C0", "#FFC24A"][i % 3], "lum", [T * 5 + i, i, 0], null, 1.3, N); } halo(L, q, cam.pos, 2.6, 0.75); eclats(L, T, e.eclair, b, { n: 26, v: 2.2, c: ["#FFD67A", "#FFF0C0"], k: "lum", e: 0.09, sol: 0 }); } }
+      if (pl === "sinon") { const k = borne((T - e.eclair) / 0.5); if (k > 0) { const f = A.find((a) => a.id === "facteur")!, b = pt((f.sq as Sq).torse, [0, 0.6, 0]), q: V3 = [mel(b[0], 2.9, k), mel(b[1], 1.0, k) + 1.3 * k * (1 - k), mel(b[2], -5.6, k)]; for (let i = 0; i < 14; i++) { const w = borne(k - i * 0.035), z: V3 = [mel(b[0], 2.9, w), mel(b[1], 1.0, w) + 1.3 * w * (1 - w), mel(b[2], -5.6, w)], s = 0.3 * (1 - i / 15); bx(L, z, [s, s, s], ["#FFD67A", "#FFF0C0", "#FFC24A"][i % 3], "lum", [T * 5 + i, i, 0], null, 1.3, N); } halo(L, q, cam.pos, 2.6, 0.75); eclats(V, T, e.eclair, b, { n: 26, v: 2.2, c: ["#FFD67A", "#FFF0C0"], k: "lum", e: 0.09, sol: 0 }); } }
       else { const f = A[0], q = pt(mainDe(f.sq as Sq, "g"), [0, -0.05, 0]); cerfVolant(L, [f.p[0] - 0.75 + 0.15 * Math.sin(T * 1.8), 3.5 + 0.15 * Math.sin(T * 2.6), f.p[2] - 0.6], q, T, 0.3, 1.15); }
       break; }
     case "seconde": {
@@ -73,11 +82,11 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "oreillers": {
       const a0 = pt((A[1].sq as Sq).torse, [0, 1.9, 0.35]), a1: V3 = [OR_L[0] - 0.42, 1.55, OR_L[2] + 0.18], b0 = pt((A[0].sq as Sq).torse, [0, 1.95, 0.3]), b1: V3 = [OR_P[0] + 0.32, OR_P[1] + 1.0, OR_P[2] + 0.3];
       const vol = (t1: number, dt: number, p: V3, q: V3, col: string, prise: number): void => { if (T < prise) return; const k = borne((T - t1 + dt) / dt); if (T <= t1) { const x: V3 = [mel(p[0], q[0], k), mel(p[1], q[1], k) + 0.5 * k * (1 - k), mel(p[2], q[2], k)]; oreiller(L, tr(null, x, [0.4 + 3 * k, 0.4, 0.2 + 2 * k], 1), col); } else { const w = T - t1, y = Math.max(0.2, q[1] + 0.4 * w - 5 * w * w); oreiller(L, tr(null, [q[0] + 0.25 * Math.min(w, 0.55), y, q[2] + 0.75 * Math.min(w, 0.55)], [1.3, 0.4 + Math.min(w, 0.5), 0.2]), col); } };
-      vol(e.coussin, 0.3, a0, a1, "#FFFFFF", c - 1); vol(e.coussin2, 0.3, b0, b1, "#FFD98A", e.coussin + 0.12); plumes(L, T, e.coussin, [a1[0], a1[1] - 0.45, a1[2] - 0.1], 26, 1); plumes(L, T, e.coussin2, [b1[0], b1[1] - 0.45, b1[2] - 0.1], 26, 200); plumes(L, T, c - 0.6, [-0.3, 1.8, -0.8], 26, 400); rai(L, [0.5, 4, -2.6], [0.1, 0, 1.0], 1.0, cam.pos, 0.18); break; }
-    case "cabane": if (T > e.drap + 0.2) eclats(L, T, e.drap + 0.22, [0, 2.8, 1.0], { n: 50, v: 3.0, c: ARC, k: "papier", e: 0.13, sol: 0, dir: [0, 0.6, 0.25] }); papillon(L, T, [2.3, 2.4, 1.4], 2); break;
+      vol(e.coussin, 0.3, a0, a1, "#FFFFFF", c - 1); vol(e.coussin2, 0.3, b0, b1, "#FFD98A", e.coussin + 0.12); plumes(V, T, e.coussin, [a1[0], a1[1] - 0.45, a1[2] - 0.1], 26, 1); plumes(V, T, e.coussin2, [b1[0], b1[1] - 0.45, b1[2] - 0.1], 26, 200); plumes(V, T, c - 0.6, [-0.3, 1.8, -0.8], 26, 400); rai(L, [0.5, 4, -2.6], [0.1, 0, 1.0], 1.0, cam.pos, 0.18); break; }
+    case "cabane": if (T > e.drap + 0.2) eclats(V, T, e.drap + 0.22, [0, 2.8, 1.0], { n: 50, v: 3.0, c: ARC, k: "papier", e: 0.13, sol: 0, dir: [0, 0.6, 0.25] }); papillon(V, T, [2.3, 2.4, 1.4], 2); break;
     case "crepes": {
       cy(L, [0.05, 0.03, 0.78], [0.86, 0.05, 0.86], "#FFFFFF", "lisse", undefined, null, undefined, N); for (let i = 0; i < 6; i++) crepe(L, tr(null, [0.05 + 0.02 * Math.sin(i * 2), 0.08 + i * 0.05, 0.78 + 0.02 * Math.cos(i * 3)]), 0.7); for (const [x, z, r] of [[-0.45, 1.35, 0.6], [0.72, 1.5, 0.52], [1.62, 0.85, 0.56], [-1.55, 1.0, 0.5]] as const) crepe(L, tr(null, [x, 0.07, z], [0, x, 0]), r); cy(L, [0.55, 0.16, 1.0], [0.28, 0.32, 0.28], "#C8303A", "lisse", undefined, null, undefined, N); cy(L, [0.55, 0.34, 1.0], [0.3, 0.06, 0.3], "#FFF9EE", "lisse", undefined, null, undefined, N); cy(L, [-0.5, 0.14, 0.95], [0.5, 0.26, 0.5], "#2A8BE8", "lisse", undefined, null, undefined, N); cy(L, [-0.5, 0.25, 0.95], [0.42, 0.06, 0.42], "#FFF0C8", "lisse", undefined, null, undefined, N);
-      const p0 = pt(tr(mainDe(A[1].sq as Sq, "d"), [0, 0, 0.08], [1.25, 0, 0]), [0, 0.06, 0.95]), p1 = pt((A[0].sq as Sq).tete, [0.02, 1.02, 0.02]), k = (T - e.crepe) / (e.retombe - e.crepe); if (k <= 0) crepe(L, tr(null, p0, [0.1, 0, 0]), 0.42); else if (k < 1) crepe(L, tr(null, [mel(p0[0], p1[0], k), mel(p0[1], p1[1], k) + 4 * 1.45 * k * (1 - k), mel(p0[2], p1[2], k)], [T * 11, T * 3, 0]), 0.66); if (T > e.retombe) eclats(L, T, e.retombe, p1, { n: 16, v: 1.2, c: ["#FFFFFF", "#FFE9B8"], k: "papier", e: 0.06, sol: 0 }); break; }
+      const p0 = pt(tr(mainDe(A[1].sq as Sq, "d"), [0, 0, 0.08], [1.25, 0, 0]), [0, 0.06, 0.95]), p1 = pt((A[0].sq as Sq).tete, [0.02, 1.02, 0.02]), k = (T - e.crepe) / (e.retombe - e.crepe); if (k <= 0) crepe(L, tr(null, p0, [0.1, 0, 0]), 0.42); else if (k < 1) crepe(L, tr(null, [mel(p0[0], p1[0], k), mel(p0[1], p1[1], k) + 4 * 1.45 * k * (1 - k), mel(p0[2], p1[2], k)], [T * 11, T * 3, 0]), 0.66); if (T > e.retombe) eclats(V, T, e.retombe, p1, { n: 16, v: 1.2, c: ["#FFFFFF", "#FFE9B8"], k: "papier", e: 0.06, sol: 0 }); break; }
     case "dodo": {
       const C = ["#2A8BE8", "#FFC61E", "#E2352B", "#35A85A"]; for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) bx(L, [-1.18 + i * 0.32, [0.72, 0.5, 0.18][j] + 0.03 * Math.sin(i * 1.7 + j) + 0.01 * Math.sin(T * 1.6 + i), [0.36, 0.74, 0.98][j]], [0.33, 0.07, [0.42, 0.5, 0.36][j]], C[(i + j) % 4], "laine", [[0.0, 0.62, 0.95][j], 0, 0.03 * Math.sin(i)], null, undefined, N); halo(L, [1.35, 0.42, 0.42], cam.pos, 2.0, 0.6); poussiere(L, T, { c: [0, 1.6, 1.0], s: [6, 3, 4] }, 40, "#FFF0A0", 1.6); for (let i = 0; i < 40; i++) { const s = 0.09 + 0.1 * alea(i * 3); bx(L, [-14 + 28 * alea(i), 7 + 13 * alea(i * 5), -20 - 6 * alea(i * 7)], [s, s, s], "#FFF6D8", "lum", undefined, null, 1.1 + 0.5 * Math.sin(T * 3 + i), N); } break; }
     case "soir": case "jsais": halo(L, [-2.92, 3.05, -1.9], cam.pos, 2.4, 0.4); poussiere(L, T, { c: [0, 1.8, 0], s: [5, 3, 3] }, 20, "#FFE0A0", 1.1); break;
@@ -88,15 +97,16 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
       const n = pl === "rendre" && T > c + 0.95 ? "0" : T < e.gare1 ? "3" : T < e.gare2 ? "2" : "1", s = k01(T, e.c("train"), e.c("porte")); paysage(L, T, s); if (pl === "heures") { gare(L, T, e.gare1, 0); gare(L, T, e.gare2, 1); } if (pl === "main") gare(L, T, c + 1.1, 0);
       pq(L, [0.28, 3.62, -0.785], [1.8, 0.344], texHeures(n), { brut: 1.0 }); rai(L, [0.6, 3, ZW], [-0.4, 0.2, 1.2], 0.8, cam.pos, 0.12 + 0.08 * Math.sin(T * 5)); break; }
     case "partir": case "droit": case "file": case "devant": {
-      feuilles(L, T, { c: [0.3, 2.2, -2], s: [5, 5, 12] }, 26, ["#FFD98A", "#F2A0B8", "#FFFFFF"], 0.6); vapeur(L, [-2.1, 0.1, -7.6], T, cam.pos, { n: 5, h: 1.5, r: 0.9, force: 0.35 }); vapeur(L, [-2.1, 0.1, -1.4], T + 0.4, cam.pos, { n: 5, h: 1.3, r: 0.8, force: 0.3 });
+      feuilles(V, T, { c: [0.3, 3.7, -2], s: [5, 2.2, 12] }, 20, ["#FFD98A", "#F2A0B8", "#FFFFFF"], 0.6); vapeur(L, [-2.1, 0.1, -7.6], T, cam.pos, { n: 5, h: 1.5, r: 0.9, force: 0.35 }); vapeur(L, [-2.1, 0.1, -1.4], T + 0.4, cam.pos, { n: 5, h: 1.3, r: 0.8, force: 0.3 });
       if (pl === "partir" && T > e.donne - 0.3) { const s = T < e.prend ? A[0] : A[1], M = tr(mainDe(s.sq as Sq, T < e.prend ? "d" : "g"), [0, 0.0, 0.12], [0, 0, 0]), q = pt(M, [0, 0, 0.1]); bouton(L, tr(null, q, [-0.1, 0.02, 0.2 * Math.sin(T * 3)]), [0, 0.04, 0.12], 0.36); halo(L, [q[0], q[1], q[2] + 0.05], cam.pos, 1.3, 0.5); } break; }
-    case "abonne": eclats(L, T, c + 0.25, [0, 3.6, -2.4], { n: 70, v: 3.4, c: ARC, k: "papier", e: 0.13, sol: 0, dir: [0, 0.5, 0.2] }); cerfVolant(L, [2.3, 4.5 + 0.2 * Math.sin(T * 2), -6.2], [2.9, 1.2, -5.0], T, -0.2, 1.3); break;
+    case "abonne": eclats(V, T, c + 0.25, [0, 3.6, -2.4], { n: 70, v: 3.4, c: ARC, k: "papier", e: 0.13, sol: 0, dir: [0, 0.5, 0.2] }); cerfVolant(L, [2.3, 4.5 + 0.2 * Math.sin(T * 2), -6.2], [2.9, 1.2, -5.0], T, -0.2, 1.3); break;
     case "question": {
       if (T >= e.bouton) { const q: V3 = [FIN_B[0], HP + 0.19, FIN_B[2] + 0.12], M = tr(null, q, [-0.34 + 0.4 * Math.exp(-(T - e.bouton) / 0.12) * Math.cos((T - e.bouton) * 22), 0.12, 0]); bouton(L, M, [0, 0, 0], 0.4); const g = fen(T, e.final, e.final + 0.25, d.fin - 0.2, d.fin + 0.5), r = 0.35 + 0.65 * g; halo(L, [q[0], q[1], q[2] - 0.12], cam.pos, 1.3 + 1.2 * g, 0.5 * r); paillettes(L, T, [q[0], q[1] - 0.15, q[2]], 0.3 + 0.25 * g, 0.9 + 0.7 * g, 14, 0.8 + 0.7 * g); } break; }
     default: break;
   }
   if (ou.startsWith("chambre")) chambre(L, d, T, cam, pl, c, u, A);
-  if (ou === "immeuble") fete(L, d, T, cam);
+  if (ou === "immeuble") fete(L, V, d, T, cam);
+  sansCacher(L, V, cam, A);
   return L;
 }
 function papillon(L: ListeO, T: number, p: V3, g: number): void { const M = tr(null, [p[0] + 0.9 * Math.sin(T * 0.9 + g), p[1] + 0.35 * Math.sin(T * 2.3 + g), p[2] + 0.4 * Math.cos(T * 1.1 + g)], [0, T * 0.8 + g, 0]), w = 0.9 * Math.sin(T * 17 + g); for (const s of [-1, 1]) bx(L, [s * 0.1 * Math.cos(w), 0.1 * Math.abs(Math.sin(w)), 0], [0.2, 0.02, 0.22], g ? "#F2A0B8" : "#FFD98A", "tissu", [0, 0, s * w], M, undefined, N); }
@@ -117,17 +127,18 @@ function chambre(L: ListeO, d: Donnees, T: number, cam: Cam, pl: string, c: numb
   // l'étreinte, puis la gerbe : la petite redevient des couleurs
   if (pl === "saute" || pl === "une") { const h = k01(T, e.choc - 0.05, e.choc + 0.3), dx = COEUR[0] - cam.pos[0], dz = COEUR[2] - cam.pos[2], n = Math.hypot(dx, dz); halo(L, [COEUR[0] + (dx / n) * 0.8, COEUR[1] + 0.1, COEUR[2] + (dz / n) * 0.8], cam.pos, 2.4 + 2.2 * h, 0.75 * h * (1 - 0.7 * k01(T, e.onde + 0.2, e.onde + 0.8))); if (h > 0.1) paillettes(L, T, [COEUR[0], 0.3, COEUR[2]], 1.0, 2.6, 36, 1.7 * h, ["#FFE08A", ROUGE, "#FFF6D0"]); }
   if (T > e.onde && T < e.onde + 4) {
-    const w = T - e.onde; eclats(L, T, e.onde, [COEUR[0] - 0.1, 1.2, COEUR[2] - 0.35], { n: 80, v: 4.2, c: [...ARC, ROUGE, JAUNE], k: "papier", e: 0.13, sol: 0.03, dir: [0, 0.55, 0.12] });
+    const w = T - e.onde, V = liste(); eclats(V, T, e.onde, [COEUR[0] - 0.1, 1.2, COEUR[2] - 0.6], { n: 80, v: 4.2, c: [...ARC, ROUGE, JAUNE], k: "papier", e: 0.12, sol: 0.03, dir: [0, 0.6, -0.06] });
     // l'anneau de couleurs qui avance sur les murs, le sol, le plafond
     if (R < 5.2) for (let i = 0; i < 150; i++) { const a = i * 2.39996, b = Math.acos(1 - (2 * (i + 0.5)) / 150), r = R * (0.94 + 0.1 * alea(i)), p: V3 = [COEUR[0] + r * Math.sin(b) * Math.cos(a), COEUR[1] + r * Math.cos(b), COEUR[2] + r * Math.sin(b) * Math.sin(a)]; const x = borne(p[0], -2.86, 2.86), y = borne(p[1], 0.05, 4.4), z = Math.max(p[2], -2.8); if (z > 2.4 || (p[2] > COEUR[2] - 0.2 && Math.abs(p[0] - COEUR[0]) < 1.5 && p[1] > 0.7)) continue; const s = (0.14 + 0.16 * alea(i * 3)) * borne(w * 6); bx(L, [x, y, z], [s, s, s], ARC[i % 7], "lum", [T * 3 + i, i, T * 2], null, 0.9, N); }
-    for (let i = 0; i < 40; i++) { const a = i * 2.4, q = 1 - Math.exp(-w * 2.6), r = (0.5 + 1.9 * alea(i * 3)) * q, y = 1.2 + 1.9 * q * alea(i * 5) + 0.12 * Math.sin(T * 2 + i) - 0.12 * w; bx(L, [COEUR[0] + Math.sin(a) * r, Math.max(0.05, y), COEUR[2] + Math.cos(a) * r * 0.7 - 0.2], [0.13, 0.13, 0.02], ARC[i % 7], "papier", [T * 2 + i, T * 3, i], null, undefined, N); }
+    for (let i = 0; i < 40; i++) { const a = i * 2.4, q = 1 - Math.exp(-w * 2.6), r = (0.5 + 1.9 * alea(i * 3)) * q, y = 1.2 + 1.9 * q * alea(i * 5) + 0.12 * Math.sin(T * 2 + i) - 0.12 * w; bx(V, [COEUR[0] + Math.sin(a) * r, Math.max(0.05, y), COEUR[2] + Math.cos(a) * r * 0.7 - 0.2], [0.13, 0.13, 0.02], ARC[i % 7], "papier", [T * 2 + i, T * 3, i], null, undefined, N); }
+    sansCacher(L, V, cam, A);
   }
   if (vif > 0.3) rai(L, [FEN[0], 3.8, -2.7], [0.2, 0, 0.8], 1.3, cam.pos, 0.28 * vif);
-  if (!nuit) poussiere(L, T, { c: [0, 1.8, 0], s: [5, 3.4, 3.4] }, 22, vif > 0.5 ? "#FFE8A8" : "#E8F0FF", 1); void c; void u; void A;
+  if (!nuit) poussiere(L, T, { c: [0, 1.8, 0], s: [5, 3.4, 3.4] }, 22, vif > 0.5 ? "#FFE8A8" : "#E8F0FF", 1); void c; void u;
 }
 /** L'immeuble s'éclaire étage après étage, chacun à sa fenêtre. */
-function fete(L: ListeO, d: Donnees, T: number, cam: Cam): void {
+function fete(L: ListeO, V: ListeO, d: Donnees, T: number, cam: Cam): void {
   for (let e = 0; e < NET; e++) { const k = k01(T, allume(d, e), allume(d, e) + 0.12); for (const x of XF) { if (e === 2 && x === 0) { bx(L, [0, 2 * ETH + 1.1, -0.35], [3.2, 2.3, 0.1], "#FFD68A", "lum", undefined, null, 0.85, N); continue; } const y = e * ETH + 1.45; bx(L, [x, y, -0.16], [1.45, 1.46, 0.1], k > 0.5 ? "#FFD68A" : "#7E93BE", k > 0.5 ? "lum" : "lisse", undefined, null, 0.95, N); for (const s of [-0.7, 0.7]) bx(L, [x + s, y, 0.2], [0.1, 1.5, 0.12], "#FFFDF6", "bois", undefined, null, undefined, N); for (const s of [-0.72, 0.72]) bx(L, [x, y + s, 0.2], [1.5, 0.1, 0.12], "#FFFDF6", "bois", undefined, null, undefined, N); if (k > 0.05) voisin(L, [x, y - 0.6 - 0.5 * (1 - k), 0.06], T, e * 3 + Math.round(x) + 9, 0.95); } if (k > 0 && k < 1) halo(L, [0, e * ETH + 1.4, 1.0], cam.pos, 6, 0.4 * Math.sin(PI * k)); }
-  eclats(L, T, E(d).etages + 0.1, [0, BALCON + 3.7, 0.9], { n: 90, v: 4.6, c: ARC, k: "papier", e: 0.2, sol: 0, dir: [0, 0.7, 0.3], temps: 0.8 }); void cam;
+  eclats(V, T, E(d).etages + 0.1, [0, BALCON + 3.7, 0.9], { n: 90, v: 4.6, c: ARC, k: "papier", e: 0.2, sol: 0, dir: [0, 0.7, 0.3], temps: 0.8 }); void cam;
 }
 export { LT, AV, BLEU, CR_L, CR_P, EL, HM, TOURNE, alea, coup, fen, t };

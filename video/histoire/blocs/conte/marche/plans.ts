@@ -51,7 +51,7 @@ const gros = (c: C, id: string, tr: number, a: number, d0: number, d1: number, k
 const part = (T: number, a: number, b: number): number => lisse(borne((T - a) / Math.max(0.1, b - a)));
 
 /** image 0 : la caméra recule en coup de fouet pendant que les pommes nous arrivent dessus */
-export const CAM0: Cam = tient([0.95, 1.7, 3.7], [CHUTE, corps(Y1, 0.7, 2.5, 0.3)], 0.47, 0.012);
+export const CAM0: Cam = tient([0.95, 1.7, 3.7], [CHUTE, corps(Y1, 0.7, 2.5, 0.3)], 0.51, 0.012);
 const OUV: Cam = tient([-0.35, 2.3, 5.2], [COUCHE, corps(Y1, 0.86, 2.5, 0.5), [-1, 1, 0, 3.4, -2.2, -2.1]], 0.52, 0.03);
 
 export const PLANS_MARCHE: PlanGen[] = [
@@ -65,8 +65,8 @@ export const PLANS_MARCHE: PlanGen[] = [
   P("s2p3", "un pigeon et un moineau négocient une miette", 1, 6, (c) => ent([0.85, 1.7, Z_PIG + 4.2], [0.05, 1.62, Z_PIG + 3.3], lisse(c.p), [[-1.35, 1.35, 0.85, 3.4, Z_PIG - 0.85, Z_PIG + 0.4]], [0, 1.6, Z_PIG], 0.44, { flou: 0.12 })),
   P("s2p4", "« Et moi… j'sais pas faire » : tout le monde marchande, un passant lui colle SOLDÉ sur la doudoune", 1, 8, (c) => { const e = E(N(c)), B: B6[] = [corps(Y2, 0.92, 2.6), [-2.3, 2.3, 4.85, 5.85, -8.3, -8.25]], B2: B6[] = [corps(Y2, 0.92, 2.75)]; return vue(avec(melCam(tient(recul([-0.9, 1.9, Y2[2] + 4.9], B), B, 0.48), tient(recul([0.1, 1.85, Y2[2] + 4.0], B2), B2, 0.46), part(c.T, e.c("s2p4"), e.fc("s2p4"))), choc(c.T, e.tarif + 0.04, 0.035)), [Y2[0], 1.9, Y2[2]], { flou: 0.14 }); }),
   // 3. LES NOTES
-  P("s3p1", "« Deux sur vingt. — Dix-huit. » : le tableau change de note, Yanis tourne la tête comme au ping-pong", 2, 0, (c) => ent([1.25, 2.35, 5.3], [0.2, 2.2, 4.4], lisse(c.p), [...CL, TB], TD, 0.5, { flou: 0.05 })),
-  P("s3p3", "« Huit… et j'te donne ma gomme. »", 2, 4, (c) => ent([-1.0, 2.2, 5.1], [-0.35, 2.3, 4.5], lisse(c.p), [...CL, TB], TD, 0.5, { flou: 0.05 })),
+  P("s3p1", "« Deux sur vingt. — Dix-huit. » : le tableau change de note, Yanis tourne la tête comme au ping-pong", 2, 0, (c) => ent([1.25, 3.1, 5.3], [0.2, 3.0, 4.4], lisse(c.p), [...CL, TB], TD, 0.5, { flou: 0.05 })),
+  P("s3p3", "« Huit… et j'te donne ma gomme. »", 2, 4, (c) => ent([-1.0, 3.0, 5.1], [-0.35, 3.1, 4.5], lisse(c.p), [...CL, TB], TD, 0.5, { flou: 0.05 })),
   P("s3p4", "« Vendu ! » : poignée de main, la classe applaudit", 2, 10, (c) => { const e = E(N(c)); return vue(avec(melCam(tient(recul([0.35, 1.95, 4.7], CL), CL, 0.46), tient(recul([0.05, 1.9, 4.2], CL), CL, 0.46), lisse(c.p)), choc(c.T, e.tope, 0.05)), TD, { flou: 0.12 }); }),
   P("s3p5", "Yanis arrive avec sa copie : 15/20", 2, 12, (c) => { const y = pos(c, "yanis", E(N(c)).fc("s3p5") - 0.02), B: B6[] = [corps(y, 0.84, 2.55, 0.95), ...CL]; return ent([-0.95, 2.0, y[2] + 4.7], [-0.45, 1.95, y[2] + 4.0], lisse(c.p), B, [y[0], 1.7, y[2]], 0.46, { flou: 0.15 }); }),
   P("s3p6", "il repart ; sa note tombe toute seule, 14, 12, 10… 9/20 ; il sourit, poli", 2, 15, (c) => { const e = E(N(c)), a = pos(c, "yanis", e.c("s3p6") + 0.02), b = pos(c, "yanis", e.fc("s3p6") - 0.02), k = lisse(c.p); return ent([0.95, 1.75, a[2] + 4.4], [0.7, 1.7, b[2] + 3.6], k, [corps(a, 0.84, 2.55, 0.95)], m3([a[0], 1.6, a[2]], [b[0], 1.6, b[2]], c.p), 0.46, { flou: 0.12 }, [corps(b, 0.84, 2.55, 0.95)]); }),
@@ -83,7 +83,7 @@ export const PLANS_MARCHE: PlanGen[] = [
   P("s5p7", "Bruno pleure et le secoue : « Mais défends-toi, gros ! »", 4, 15, (c) => { const e = E(N(c)), a = acteurs(N(c), e.fc("s5p7") - 0.05).find((x) => x.id === "bruno")!.p, B: B6[] = [corps(a, 0.86, 3.05), corps(YAN, 0.78, 2.55)]; return vue(avec(melCam(tient(recul([1.35, 1.95, 4.6], B), B, 0.47), tient(recul([1.05, 1.9, 4.0], B), B, 0.47), lisse(c.p)), secousse(c.T, 0.022)), TD, { flou: 0.12 }); }),
   // 6. MAMIE
   P("s6p1", "le sol tremble, les pommes sautillent ; au bout de l'allée, une petite silhouette", 5, 0, (c) => { const k = lisse(c.p), q = pasDe(N(c), c.T); return vue(avec({ pos: [mel(1.0, 0.6, k), mel(1.5, 1.35, k), mel(4.3, 2.6, k)], look: [mel(-0.25, -0.1, k), 2.0, -8], fov: mel(50, 44, k) }, secousse(c.T, 0.05 * q)), [0, 1.6, -9], { flou: 0, focus: 9 }); }),
-  P("s6p2", "Mamie, son petit sac à roulettes, sa pièce d'1 €", 5, 4, (c) => ent([0.95, 1.15, 4.4], [0.35, 1.2, 3.7], lisse(c.p), [[M6[0] - 0.95, M6[0] + 0.85, 0, 2.42, -0.7, 0.8]], [M6[0], 1.6, 0.3], 0.47, { flou: 0.15 })),
+  P("s6p2", "Mamie, son petit sac à roulettes, sa pièce d'1 €", 5, 4, (c) => ent([0.95, 1.15, 4.4], [0.35, 1.2, 3.7], lisse(c.p), [[M6[0] - 0.95, M6[0] + 1.15, 0, 2.42, -0.7, 0.8]], [M6[0], 1.6, 0.3], 0.47, { flou: 0.15 })),
   P("s6p3", "EFFET : elle revient avec TOUT le marché au bout d'une ficelle : étals, manège, vache, camion", 5, 11, (c) => { const e = E(N(c)), a = pos(c, "mamie", e.c("s6p3") + 0.02), b = pos(c, "mamie", e.fc("s6p3") - 0.02), k = 1 - (1 - borne((c.T - e.c("s6p3")) / 1.25)) ** 2.4, F0 = tient([0.7, 1.0, a[2] + 5.2], [corps(a, 0.85, 2.3)], 0.5), F1 = tient([1.4, 7.0, b[2] + 9.0], [corps(b, 0.8, 2.3), [-3.5, 3.4, 0.2, 4.4, b[2] - 5.5, b[2] - 4.5], [-3.6, 3.6, 0.2, 3.6, b[2] - 20, b[2] - 19]], 0.43); return vue(avec(melCam(F0, F1, k), secousse(c.T, 0.02)), [0, 2, a[2] - 3], { flou: 0 }); }),
   // 7. LE SECRET
   P("s7p1", "« Écoute-moi, mon p'tit. » : elle lui rend sa pièce ; derrière, le marché entier l'attend", 6, 0, (c) => ent([-0.95, 1.9, 5.2], [-0.4, 1.85, 4.6], lisse(c.p), [corps(M7, 0.86, 2.25), corps(Y7, 0.8, 2.52)], [0, 1.7, 0.2], 0.47, { flou: 0.05 })),

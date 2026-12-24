@@ -20,8 +20,17 @@ def coiffeur(quoi=(1, 2)):
                   coupe=["J'AI", "TOUT VU"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.12, 1.2, 1.02))
 
 
+def floue(quoi=(1, 2)):
+    if 1 in quoi:
+        fabriquer(f"{S}/regle-floue/miniature-brut-1.png", "output/video_B_regle_28/miniature.jpg", "MAMAN EST FLOUE", y=1360, taille=165, couleur=BLANC,
+                  coupe=["MAMAN EST", "FLOUE"], recadrage=(0.52, 0.47, 1.05), vignette=(0.25, 0.75, 0.5), etal=(1.08, 1.12, 1.0))
+    if 2 in quoi:
+        fabriquer(f"{S}/regle-floue/miniature-brut-2.png", "output/video_B_regle_28/miniature_b.jpg", "REGARDE L'OMBRE", y=1375, taille=160, couleur=JAUNE,
+                  coupe=["REGARDE", "L'OMBRE"], recadrage=(0.5, 0.5, 1.0), vignette=(0.25, 0.75, 0.5), etal=(1.12, 1.2, 0.98))
+
+
 if __name__ == "__main__":
-    TOUT = {"coiffeur": coiffeur}
+    TOUT = {"coiffeur": coiffeur, "floue": floue}
     n = tuple(int(x) for x in sys.argv[1:] if x.isdigit()) or (1, 2)
     for v in [x for x in sys.argv[1:] if not x.isdigit()] or TOUT:
         TOUT[v](n)

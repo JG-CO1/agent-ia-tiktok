@@ -114,6 +114,15 @@
     "quatre plans coupent une partie d'un corps (13,3 s et 16,2 s, une seconde chacun, notamment), aucun visage coupé",
     "cinq contacts moyens et seize légers relevés par le détecteur de physique, aucun grave"
    ]
+  },
+  "regle-lits": {
+   "corrections": [
+    "les 33 plans ont été relus sur quatre planches : le lit qui s'envole, le panneau « Te couche jamais fâché », la pancarte « JE BOUDE » et les deux lits qui se collent se comprennent sans le son",
+    "les cinq changements brusques signalés ont été regardés image par image : une coupe franche vers le visage du grand frère, trois secousses de caméra voulues et l'étreinte des deux frères, fluide"
+   ],
+   "limites": [
+    "un seul gros plan, sur le visage gelé du grand frère (45,7 s)"
+   ]
   }
  }
 }

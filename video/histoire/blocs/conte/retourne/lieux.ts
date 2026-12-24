@@ -37,8 +37,10 @@ function enFace(L: ListeO): void {
 }
 function seuil(L: ListeO): void {
   perron(L); jardinet(L); enFace(L); boite(L, 2.35, ZG - 0.1, PI - 0.1);
+  // paillasson rayé devant la porte : il donne un premier plan au sol, et fait lire le mouvement de la caméra
+  for (let i = 0; i < 6; i++) bx(L, [-0.3, HP + 0.03, -1.52 + i * 0.2], [3.3, 0.06, 0.2], ["#D8583E", "#FFF0D0", "#2E8A7A", "#FFF0D0", "#F2B92E", "#FFF0D0"][i], "laine", undefined, null, undefined, N);
   // poteaux et poutre du perron, glycine qui retombe en haut de l'image
-  for (const x of [-2.55, 2.55]) bx(L, [x, 2.3, ZPER - 0.15], [0.2, 3.7, 0.2], "#FFF9EE", "bois", undefined, null, undefined, "poteau"); bx(L, [0, 4.2, ZPER - 0.15], [5.6, 0.26, 0.26], "#FFF9EE", "bois", undefined, null, undefined, N); glycine(L, -2.8, 2.8, 4.1, ZPER - 0.1, 3);
+  for (const x of [-2.55, 2.55]) bx(L, [x, 2.42, ZPER - 0.15], [0.2, 3.94, 0.2], "#FFF9EE", "bois", undefined, null, undefined, "poteau"); bx(L, [0, 4.45, ZPER - 0.15], [5.6, 0.26, 0.26], "#FFF9EE", "bois", undefined, null, undefined, N); glycine(L, -2.8, 2.8, 4.36, ZPER - 0.1, 3);
 }
 /** `cloture` false : la caméra est à la place du portail (barrière et piliers retirés). */
 function facade(L: ListeO, cloture = true): void {
@@ -112,8 +114,8 @@ export const FEN: V3 = [0.45, 2.55, -2.86], FL = 1.9, FH = 1.8;
 export function chambreVive(L: ListeO, porteOuverte: boolean): void {
   const Q = 0.725, C = ["#FFBE7A", "#FFD08E"], q = (p: V3, s: V3, c: string, n: string | false) => bx(L, p, s, c, "platre", undefined, null, undefined, n);
   for (let i = 0; i < 8; i++) for (let k = 0; k < 8; k++) bx(L, [-2.54 + i * Q, -0.1, -2.45 + k * 1.02], [Q - 0.01, 0.2, 1.01], (i + k) % 2 ? "#D8924E" : "#E2A05C", "parquet", undefined, null, undefined, "sol");
-  for (let i = 0; i < 8; i++) for (let j = 0; j < 9; j++) { const x = -2.54 + i * Q, y = 0.36 + j * 0.74; if (Math.abs(x - FEN[0]) < FL / 2 - 0.1 && Math.abs(y - FEN[1]) < FH / 2 - 0.06) continue; q([x, y, -2.95], [Q, 0.74, 0.18], j === 0 ? "#3EA090" : C[i % 2], "mur"); }
-  for (const s of [-1, 1]) for (let i = 0; i < 8; i++) for (let j = 0; j < 9; j++) { const z = -2.5 + i * Q, y = 0.36 + j * 0.74; if (s < 0 && porteOuverte && z > PCH[2] - 0.05 && z < PCH[2] + 1.5 && y < 3.2) continue; q([s * 2.99, y, z], [0.18, 0.74, Q], j === 0 ? "#3EA090" : C[i % 2], "mur"); }
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 12; j++) { const x = -2.54 + i * Q, y = 0.36 + j * 0.74; if (Math.abs(x - FEN[0]) < FL / 2 - 0.1 && Math.abs(y - FEN[1]) < FH / 2 - 0.06) continue; q([x, y, -2.95], [Q, 0.74, 0.18], j === 0 ? "#3EA090" : C[i % 2], "mur"); }
+  for (const s of [-1, 1]) for (let i = 0; i < 8; i++) for (let j = 0; j < 12; j++) { const z = -2.5 + i * Q, y = 0.36 + j * 0.74; if (s < 0 && porteOuverte && z > PCH[2] - 0.05 && z < PCH[2] + 1.5 && y < 3.2) continue; q([s * 2.99, y, z], [0.18, 0.74, Q], j === 0 ? "#3EA090" : C[i % 2], "mur"); }
   // fenêtre
   for (const x of [-FL / 2, FL / 2]) bx(L, [FEN[0] + x, FEN[1], FEN[2]], [0.13, FH + 0.12, 0.3], "#FFF9EE", "bois", undefined, null, undefined, N); for (const y of [-FH / 2, FH / 2]) bx(L, [FEN[0], FEN[1] + y, FEN[2]], [FL + 0.24, 0.13, 0.34], "#FFF9EE", "bois", undefined, null, undefined, N);
   // lit au carré, bureau vide, étagère vide, lampe, tapis

@@ -48,7 +48,7 @@ const calc = (d: Donnees) => {
   return {
     c, fin: d.fin,
     fane: c("partie") + 0.38, boing: c("encore") + 0.1, toise: c("sixans") + 0.42,
-    montre: t(d, 1, 2) - 0.1, vire: c("sinon") + 0.28, eclair: c("sinon") + 0.72,
+    montre: t(d, 1, 2) - 0.1, vire: c("sinon") + 0.16, eclair: c("sinon") + 0.72,
     portail: t(d, 2, 8) - 0.35, tourne: c("tourne") + 0.12, detache: c("seconde") + 0.06, pose: c("seconde") + 0.98,
     voit: c("perron") + 0.3, elle: t(d, 3, 4) - 0.05, pirouette: c("ptite") + 0.12, dents: t(d, 3, 9) - 0.15,
     coussin: t(d, 4, 0) + 0.12, coussin2: t(d, 4, 3) - 0.02, drap: t(d, 4, 9) - 0.42, crepe: t(d, 4, 14) - 0.35, retombe: t(d, 4, 16) + 0.02, tete: t(d, 4, 20) - 0.1,

@@ -40,10 +40,10 @@ export function convoi(L: ListeO, z0: number, T: number, roule: number, main: V3
   const E0 = pt(tr(null, P("c")), [0, 3.35, 0.6]); ardoise(L, tr(null, [E0[0], E0[1] + 0.95, E0[2]], [0, 0, 0.03 * h(T, 2.2)]), [3.0, 1.5], { avant: "", txt: "TOUT|POUR 1 €", k: 1, t0: -9 }, T, { pied: 0.9 });
   if (main) { const q = (k: keyof typeof CONVOI, y: number, dz: number): V3 => { const p = P(k); return [p[0], y, p[2] + dz]; }; for (const [a, b, c] of [[main, q("a", 0.4, 0.95), 0.12], [main, q("v", 1.35, 0.9), 0.12], [q("a", 0.4, -0.95), q("m", 0.35, 2.0), 0.08], [q("v", 1.2, -0.9), q("b", 0.4, 0.95), 0.06], [q("b", 0.4, -0.9), q("c", 0.7, 3.0), 0.06], [q("m", 0.35, -2.0), q("e", 0.4, 0.95), 0.05], [q("c", 0.8, -3.1), q("f", 0.4, 0.95), 0.05]] as Array<[V3, V3, number]>) ficelle(L, a, b, c, T, 0.085, 11, "#E0304A", "#FFFFFF"); }
   // les pigeons aussi : trois en l'air, au bout d'un fil
-  [0, 1, 2].forEach((i) => { const p: V3 = [-0.7 + i * 1.05 + 0.2 * h(T, 1.6, i), 3.95 + 0.5 * (i % 2) + 0.16 * h(T, 2.3, i * 2), z0 - 5.2 - i * 0.5]; oiseau(L, tr(null, p, [-0.2, 0.2 * h(T, 1.1, i), 0], 0.8), PIGEONS[i], { ...vie(T, i * 3), aileG: 1, aileD: 1, bat: h(T, 40, i * 2) }); if (main) tube(L, [p[0], p[1] + 0.1, p[2]], main, 0.025, "#F2E2B8", "laine"); });
+  [0, 1, 2].forEach((i) => { const p: V3 = [(roule ? -2.3 : -0.7) + i * 1.05 + 0.2 * h(T, 1.6, i), 3.95 + 0.5 * (i % 2) + 0.16 * h(T, 2.3, i * 2), z0 - 5.2 - i * 0.5]; oiseau(L, tr(null, p, [-0.2, 0.2 * h(T, 1.1, i), 0], 0.8), PIGEONS[i], { ...vie(T, i * 3), aileG: 1, aileD: 1, bat: h(T, 40, i * 2) }); if (main) tube(L, [p[0], p[1] + 0.1, p[2]], main, 0.025, "#F2E2B8", "laine"); });
 }
 /** Le petit sac à roulettes : la poignée est dans la main droite de Mamie. */
-function sac(L: ListeO, d: Donnees, T: number, roule: number, budget = false): V3 | null { const m = acteurs(d, T).find((a) => a.id === "mamie"); if (!m) return null; const M = tr(null, pt(tr(null, m.p, [0, m.ry, 0], ECH.mamie), [-0.62, 0, -0.76]), [0, m.ry, 0], 0.7); sacRoulettes(L, M, roule); if (budget) ardoise(L, tr(M, [-0.02, 0.62, 0.62], [-0.2, 0, 0.02 * h(T, 3)]), [0.86, 0.62], { avant: "", txt: "1 €", k: 1, t0: -9 }, T); return pt(M, [0, 0.4, -0.2]); }
+function sac(L: ListeO, d: Donnees, T: number, roule: number): V3 | null { const m = acteurs(d, T).find((a) => a.id === "mamie"); if (!m) return null; const M = tr(null, pt(tr(null, m.p, [0, m.ry, 0], ECH.mamie), [-0.62, 0, -0.76]), [0, m.ry, 0], 0.7); sacRoulettes(L, M, roule); return pt(M, [0, 0.4, -0.2]); }
 
 export const DEF: DefMonde<Donnees> = {
   lieu: lieuDe, fixe: (ou) => decor(ou), mobile, acteurs,
@@ -66,7 +66,7 @@ export const DEF: DefMonde<Donnees> = {
   lumiere, accroche: ["POUR UN", "EURO ?!"], jaune: [1], yAccroche: 0.13,
 };
 function leMarche(L: ListeO, d: Donnees, T: number, cam: Cam): void {
-  const e = E(d), p = H.seg(d, T), s = scene(p); poussiere(L, T, { c: [cam.look[0], 3, cam.look[2] + 1], s: [6, 4, 6] }, 26, "#FFE9B8", 1.0);
+  const e = E(d), p = H.seg(d, T), s = scene(p); poussiere(L, T, { c: [cam.look[0], 3, cam.look[2] - 2.4], s: [6, 4, 4] }, 26, "#FFE9B8", 1.0);
   if (s !== "s2" && p !== "s6p1" && p !== "s1p3" && p !== "s1p1") ardoise(L, tr(null, ARD, [0, 0, 0.012 * h(T, 1.7)]), S_ARD, prixDe(d, T), T, { chaines: 2.3 });
   if (s === "s1") {
     // ce qui reste dans la caisse, et tout ce qui vole
@@ -115,21 +115,21 @@ function laRue(L: ListeO, d: Donnees, T: number): void {
     [[-3.0, 0.4, 0.9], [2.4, -2.2, -0.6]].forEach(([x, z, r], i) => oiseau(L, tr(null, [x, 0, z], [0, r + 0.4 * h(T, 0.7, i), 0], 0.62), PIGEONS[i + 2], vie(T, i * 5, {}, 0.8)));
   }
   if (s === "s9" && a && col) {
-    const z = Z9(d, T), M = tr(null, [X9, 0.03 * Math.abs(h(T, 13)), z], [0, 0.02 * h(T, 5), 0.015 * h(T, 11)]), at = bolide(L, M, z * 3.7, T); ardoise(L, tr(M, [0.3, 3.1, -0.72], [0, 0, 0.03 * h(T, 13)]), [1.5, 0.95], { avant: "", txt: "TOTAL|0 €", k: 1, t0: -9 }, T, { pied: 2.4 }); for (const q of [-1, 1]) ficelle(L, pt(M, [q * 0.5, 0.5, 0.96]), [col[0] + q * 0.2, col[1] - 0.12, col[2] - 0.1], 0.05, T, 0.045); void at;
+    const z = Z9(d, T), M = tr(null, [X9, 0.03 * Math.abs(h(T, 13)), z], [0, 0.02 * h(T, 5), 0.015 * h(T, 11)]), at = bolide(L, M, z * 3.7, T); ardoise(L, tr(M, [0.3, 3.46, -0.72], [0, 0, 0.03 * h(T, 13)]), [1.5, 0.95], { avant: "", txt: "TOTAL|0 €", k: 1, t0: -9 }, T, { pied: 2.76 }); for (const q of [-1, 1]) ficelle(L, pt(M, [q * 0.5, 0.5, 0.96]), [col[0] + q * 0.2, col[1] - 0.12, col[2] - 0.1], 0.05, T, 0.045); void at;
     for (let i = 0; i < 18; i++) { const u = ((T * 2.2 + alea(i)) % 1), r = 0.26 * u * (1 - u) * 4 * (0.5 + alea(i * 3)); if (r > 0.03) so(L, [X9 + (i % 2 ? 0.8 : -0.8) + 0.3 * (alea(i * 5) - 0.5), 0.1 + 0.5 * u, z - 0.9 - 1.8 * u], [r, r * 0.8, r], "#F4E8D4", "laine"); }
     [[-2.2, -13.8, 0.9], [2.5, -11.2, -0.6], [-1.6, -10.0, 0.3]].forEach(([x, zz, r], i) => { const t0 = e.c("s9p1") + (zz + 19.5 - 3.6) / 2.5; if (T < t0) oiseau(L, tr(null, [x, 0, zz], [0, r, 0], 0.62), PIGEONS[i], vie(T, i * 5, {}, 0.8)); else if (T < t0 + 1.8) envol(L, T, t0, [x, 0, zz], PIGEONS[i], { cap: x > 0 ? 1.0 : -1.0, ry0: r, g: i + 5, v: 0.8 }); });
   }
   void HAUT_P;
 }
 function laPlace(L: ListeO, d: Donnees, T: number, cam: Cam): void {
-  const e = E(d), p = H.seg(d, T), avance = p === "s6p3", roule = p === "s6p2" ? 0 : avance ? T * 9 : 0, a = sac(L, d, T, roule, p === "s6p2");
+  const e = E(d), p = H.seg(d, T), avance = p === "s6p3", roule = p === "s6p2" ? 0 : avance ? T * 9 : 0, a = sac(L, d, T, roule);
   if (p === "s6p2") { [[2.3, -1.6, -0.6], [-2.1, -0.9, 0.8], [1.5, -3.4, 1.5]].forEach(([x, z, r], i) => oiseau(L, tr(null, [x, 0, z], [0, r + 0.4 * h(T, 0.7, i), 0], 0.62), PIGEONS[i], vie(T, i * 5, {}, 0.8))); return; }
   const z0 = avance ? suit(jMamie3(d), T, ECH.mamie).p[2] : M7[2] - 0.3; convoi(L, z0, T, roule, a);
   if (avance) { for (let i = 0; i < 40; i++) { const u = (T * 1.4 + alea(i)) % 1, r = 0.55 * 4 * u * (1 - u) * (0.4 + alea(i * 3)); if (r > 0.05) so(L, [(alea(i * 5) - 0.5) * 8.4, 0.15 + 0.7 * u, z0 - 3 - 16 * alea(i * 7) - 1.2 * u], [r, r * 0.75, r], i % 3 ? "#F4E6CC" : "#E4D0AE", "laine"); } eclats(L, T, e.c("s6p3") + 0.02, [0, 5, z0 - 6], { n: 60, v: 5, c: ["#FFE21E", "#E0304A", "#2EA85A", "#FFFFFF"], k: "papier", e: 0.13, sol: 0, temps: 0.7 }); }
-  if (scene(p) === "s7") { poussiere(L, T, { c: [0, 2, 0.6], s: [5, 3, 3] }, 26, "#FFE28A", 1.2); if (p !== "s7p1") halo(L, pt(acteurs(d, T).find((x) => x.id === "mamie")!.sq.tete, [0, 0.45, -0.3]), cam, 1.5, 0.34 * k01(T, e.lunettes, e.lunettes + 0.4)); } void M6;
+  if (scene(p) === "s7") { poussiere(L, T, { c: [0, 2, -2.2], s: [6, 3, 3] }, 26, "#FFE28A", 1.2); if (p !== "s7p1") halo(L, pt(acteurs(d, T).find((x) => x.id === "mamie")!.sq.tete, [0, 0.45, -0.3]), cam, 1.5, 0.34 * k01(T, e.lunettes, e.lunettes + 0.4)); } void M6;
 }
 function leSalon(L: ListeO, d: Donnees, T: number, cam: Cam): void {
-  const e = E(d), p = H.seg(d, T), s = scene(p); poussiere(L, T, { c: [0, 2.6, 0.6], s: [6.4, 3.6, 4] }, 24, "#FFEBC0", 0.85); pendule(L, tr(null, PEND), T, (T - e.c("s9p3")) * 1.6);
+  const e = E(d), p = H.seg(d, T), s = scene(p); poussiere(L, T, { c: [0, 2.6, -1.2], s: [6.4, 3.6, 2.2] }, 24, "#FFEBC0", 0.85); pendule(L, tr(null, PEND), T, (T - e.c("s9p3")) * 1.6);
   // l'ardoise des corvées : elle s'allonge toute seule
   const C = corvees(d, T), n = C.length, M = tr(null, ARD10, [0, 0, 0.012 * h(T, 1.5)]); if (s === "s12") ardoise(L, M, [2.0, 1.7], craie(T, [[-9, "TON|TOUR ?"], [e.attend - 0.1, "J'ATTENDS"]], 0.4), T, { chaines: 0.7 }); else { bn(L, [0, 0, -0.03], [2.0, 1.7, 0.05], "#1E2A2E", "mat", undefined, M); [0, 1, 2].forEach((i) => { const c = C[i]; const der = i === n - 1; ardoise(L, tr(M, [0, 0.56 - i * 0.56, 0.0]), [1.9, 0.5], c ? { avant: "", txt: c.txt, k: c.k, t0: der && c.k < 1 ? [e.chambre, e.vaisselle, e.cave][i] : -9 } : { avant: "", txt: "", k: 1, t0: -9 }, T, i ? {} : { chaines: 0.7 }); }); }
   if (s === "s9" || s === "s10" || p === "s11p1" || p === "s11p2") { const t = tasseAt(d, T); tasse(L, T < e.tasse ? [t[0], t[1] - 0.04, t[2] + 0.02] : [GUER[0], GUER[1], GUER[2]], "#FFFFFF", "#7A3E1E"); vapeur(L, [T < e.tasse ? t[0] : GUER[0], (T < e.tasse ? t[1] : GUER[1]) + 0.2, T < e.tasse ? t[2] : GUER[2]], T, cam.pos, { n: 3, h: 0.7, r: 0.16, force: 0.22 }); }

@@ -11,7 +11,7 @@ export TRAVAIL='export TMPDIR=$(mktemp -d /tmp/planche-XXXXXX); RENDER_CONCURREN
 [ "$(du -sm node_modules/.cache/webpack 2>/dev/null | cut -f1 || echo 0)" -gt 6000 ] 2>/dev/null && rm -rf node_modules/.cache/webpack
 libre() { flock -n /tmp/rendu.lock true 2>/dev/null || [ "$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -gt 3500 ]; } # aucun rendu complet en cours, ou assez de mémoire
 # ordre de livraison : ce qui sort en premier interroge le verrou plus souvent (à changer quand un lot est livré)
-case "${2:-}" in sportif-ali|vie-curie|cabine-jumeau|regle-pull|humour-compliments|sportif-zidane) PAUSE=0.4 ;; *) PAUSE=6 ;; esac
+case "${2:-}" in vie-curie|mur-ballon|regle-mer|humour-objets|planetarium-mamie|regle-telephone|humour-soustitres|coiffeur-papi) PAUSE=0.4 ;; *) PAUSE=6 ;; esac
 while :; do
   # code 75 = verrou occupé (flock -E), à ne pas confondre avec un échec du rendu
   flock -n -E 75 /tmp/planche.lock sh -c "$TRAVAIL" _ "$@"; r=$?; [ $r -ne 75 ] && exit $r

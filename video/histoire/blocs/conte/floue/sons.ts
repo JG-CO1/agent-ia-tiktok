@@ -15,7 +15,7 @@ import DUREES from "./durees.json";
 const O = (n: string) => `sfx/floue/${n}.wav`;
 const duree = (n: string) => (DUREES as Record<string, number>)[n] ?? 1;
 /** Plafonds des sons forts (la voix reste toujours au-dessus). */
-const MAXI: Record<string, number> = { flash: 0.62, "cafe-coule": 0.46, splat: 0.48, "bol-casse": 0.46, charge: 0.3, aboi: 0.32, mouette: 0.18, cascade: 0.42, nette: 0.42, ombre: 0.44, disparait: 0.36, onde: 0.42, plonge: 0.38 };
+const MAXI: Record<string, number> = { flash: 0.44, "cafe-coule": 0.46, splat: 0.48, "bol-casse": 0.46, charge: 0.3, aboi: 0.32, mouette: 0.18, cascade: 0.42, nette: 0.42, ombre: 0.44, disparait: 0.36, onde: 0.42, plonge: 0.38 };
 
 /** Courbe lissée (fondus de 0,3 s) à partir d'intervalles [a, b, gain], échantillonnée tous les 0,05 s. */
 function fenetres(iv: Array<[number, number, number]>, fin: number): Pt[] {
@@ -75,7 +75,7 @@ export function sonsFloue(_r: RecitBlocs, m: Minutage, _plans: PlanMinute<PlanGe
   J("saut", e.grimpe, 0.34); J("chaise", e.grimpe + 0.22, 0.36); J("bol-casse", e.bol + 0.4, 0.46, { duck: 0.3 }); J("lait", e.bol + 0.02, 0.32); J("cereales", e.bol + 0.46, 0.3); J("griffes", e.bol + 0.75, 0.2); J("tel", t(d, 8, 3), 0.28);
   J("fouet", e.cache - 0.04, 0.24); J("pas-a", e.recule + 0.12, 0.24); J("pas-b", e.recule + 0.42, 0.22); J("mains", e.recule + 0.62, 0.18); J("tasse", e.flash - 0.38, 0.24); J("charge", e.flash - 0.28 - duree("charge"), 0.3, { duck: 0.35 }); J("clic", e.appuie, 0.3);
   // ---------------------------------------------------------------- 10 FLASH, silence, l'onde, la ville
-  J("flash", e.flash, 0.62, { duck: 0.1 }); J("fige", e.flash + 0.3, 0.3); J("onde", e.flash + 0.4, 0.42, { duck: 0.3 }); J("vitre", e.vitre - 0.06, 0.34);
+  J("flash", e.flash, 0.44, { duck: 0.1 }); J("fige", e.flash + 0.3, 0.3); J("onde", e.flash + 0.4, 0.42, { duck: 0.3 }); J("vitre", e.vitre - 0.06, 0.34);
   J("onde", q.s10p2 - 0.05, 0.28, { duree: 1.4 }); J("eclair-1", q.s10p2 + 0.35, 0.24); J("eclair-2", q.s10p2 + 0.75, 0.24); [0, 2, 4].forEach((i, k) => J(`eclair-${k + 1}`, tFen(d, i), 0.36)); J("eclair-4", tVoisin(d), 0.42, { duck: 0.3 }); J("soleil", tVoisin(d) + 0.1, 0.24); J("cascade", q.s10p4 - 0.05, 0.4, { duck: 0.35 });
   // ---------------------------------------------------------------- 11 La plus belle
   J("photo-sort", q.s11p1 - 0.04, 0.34); J("bulle", t(d, 10, 7), 0.16); J("tic", t(d, 10, 10), 0.18); J("nette", q.s11p2 - 0.06, 0.42, { duck: 0.3 }); J("soleil", q.s11p2 + 0.8, 0.22);

@@ -96,7 +96,7 @@ const saute = (T: number, per = 0.46, h = 0.2): number => { const u = ((T % per)
 function ouverture(d: Donnees, T: number): ActeurM[] {
   const e = E(d), pl = H.seg(d, T), c = e.c(pl);
   if (pl === "meme") {
-    const m = suit(trajet([[-0.55, ZG + 0.85], [-5.8, ZG + 0.85]], -0.75, 1.25), T, EZ), v = k01(T, 0.62, 0.92), x = tire({ ...m, pose: { ...m.pose, torse: 0.02, tete: [mel(-1.12, -0.1, v), 0.0, mel(-0.14, 0, v)], bg: mixM(coucou(T), [-0.3, 0.1, -0.4], v) as Mb } }, EZ, undefined, "d");
+    const m = suit(trajet([[-0.55, ZG + 0.85], [-5.8, ZG + 0.85]], -0.98, 0.98), T, EZ), v = k01(T, 0.62, 0.92), x = tire({ ...m, pose: { ...m.pose, torse: 0.02, tete: [mel(-1.12, -0.1, v), 0.0, mel(-0.14, 0, v)], bg: mixM(coucou(T), [-0.3, 0.1, -0.4], v) as Mb } }, EZ, undefined, "d");
     return [...duo(T, L0, -2.86, P0, -2.86, { ouvL: LV(d, T, 0, 0, 4) }), zoe(m.p, m.ry, x.pose, RIRE(), T, { non: true, k: froidZ(d, T), elan: 0.6 * Math.sin(T * 9), plus: x.plus })];
   }
   if (pl === "partie") {
@@ -118,7 +118,7 @@ const VAL = (L: ListeO, sq: Sq, c: "g" | "d", coul: string): void => { const M =
 const PORTE: Partial<Pose> = { bg: [0.02, 0.1, -0.08] };
 /** Ceux qui s'en vont, au fond : œillères de carton et valise, tout droit. */
 const partants = (T: number, Q: Array<[Array<[number, number]>, number, number, number]>): ActeurM[] => Q.map(([pts, v, dec, s], i) => { const l = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), Pn = l / v + 0.6, k = Math.floor((T + dec) / Pn), m = suit(trajet(pts, 0, v), T + dec - k * Pn, 0.95, undefined, { haut: PORTE }); return acteur(`partant${i}`, m.p, m.ry, 0.95, m.pose, GENS[s], F("normal", "plat", "ferme"), { figurant: true, plus: (L, sq) => { oeilleres(L, sq); VAL(L, sq, "g", ["#8A5A34", "#3E7A8E", "#B8504A", "#5A7A4A"][s]); } }); });
-const facteurEn = (d: Donnees) => trajet([[0.72, -1.2], [0.45, -2.9]], E(d).c("sinon") - 0.85, 1.6);
+const facteurEn = (d: Donnees) => trajet([[0.72, -1.2], [0.45, -2.9]], E(d).c("sinon") - 0.98, 1.6);
 function rue(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl);
   if (pl === "regle") {
@@ -133,7 +133,7 @@ function rue(d: Donnees, T: number): ActeurM[] {
   }
   if (pl === "sinon") {
     const m = suit(facteurEn(d), T, EA, undefined, { haut: { ...PORTE } }), v = k01(T, e.vire, e.vire + 0.32), y = coup(T, e.eclair);
-    const q: V3 = [3.0, HPR, -8.4], ryF = mel(PI, -0.1, k01(T, e.vire, e.vire + 0.62)), w = T >= e.vire;
+    const q: V3 = [3.0, HPR, -8.4], ryF = mel(PI, -0.1, k01(T, e.vire, e.vire + 0.8)), w = T >= e.vire;
     return [acteur("facteur", m.p, w ? ryF : m.ry, EA, { ...(w ? deb(m.p, ryF, EA, T, 0, { bd: mixM([-0.1, 0.12, -0.4], [-0.9, 0.7, -0.9], y) as Mb }) : m.pose), torse: 0.02 - 0.12 * y, tete: [-0.35 * fen(T, e.vire - 0.1, e.vire + 0.1, e.vire + 0.2, e.vire + 0.45), 0.02, 0.1 * v] }, FACTEUR, F(v > 0.4 ? "grand" : "normal", "haut", T > e.eclair ? "o" : "ferme", [0.3 * v, 0]), { ouv: T > e.eclair ? 1.4 : 0, plus: (L, sq) => sacocheP(L, sq, 1) }), acteur("badaud0", q, -0.5, 0.95, deb(q, -0.5, 0.95, T, 2, { tete: regarde(q, -0.5, 0.95, m.p), bg: mixM([-0.1, 0.1, -0.3], [-1.9, 0.5, -0.8], v) as Mb, bd: mixM([-0.1, 0.1, -0.3], [-1.9, 0.5, -0.8], v) as Mb }), GENS[3], F("grand", "haut", "o"), { figurant: true, ouv: 1.2 })];
   }
   // trois perrons : ce qui est resté d'eux
@@ -159,7 +159,7 @@ function depart(d: Donnees, T: number): ActeurM[] {
   // elle se retourne ; un reflet se détache (dessiné dans effets.ts)
   const k = pl === "tourne" ? lisse(borne((T - e.tourne) / 1.02)) : 1, ry = 2.05 * k, p = TOURNE, kt = pl === "tourne" ? lisse(borne((T - e.tourne) / 0.7)) : 1, sc = pl === "seconde" ? coup(T, e.detache) : 0;
   const b = deb(p, ry, EZ, T, 0, { torse: 0.02 - 0.14 * sc, tete: [0.98 * kt, 0.0, 0.1 * kt], bd: [-0.15, 0.12, -0.35] }), x = posee(p, ry, EZ, b, 0.95, -0.25);
-  const l: V3 = [1.35, HP, 1.55], tr1 = pl === "seconde" ? k01(T, e.detache + 0.25, e.pose) : 0, rl = mel(-0.35, -0.75, tr1);
+  const l: V3 = [pl === "seconde" ? 0.84 : 1.35, HP, 1.7], tr1 = pl === "seconde" ? k01(T, e.detache + 0.25, e.pose) : 0, rl = mel(-0.35, -0.75, tr1);
   return [zoe(p, ry, x.pose, F(pl === "seconde" ? "grand" : "normal", "haut", pl === "seconde" ? "o" : "sourire", [0.2, 0]), T, { non: true, k: froidZ(d, T), ouv: sc > 0.2 ? 1 : 0, plus: x.plus }), lila(l, rl, deb(l, rl, EL, T, 0, { tete: [mel(-0.1, -0.85, tr1), 0.08, 0], bg: mixM(coucou(T, 0.4, 0.9), [-0.5, 0.4, -1.2], tr1) as Mb, bd: [-0.1, 0.1, -0.3] }), F("grand", "haut", "o"), T, { ouv: LV(d, T, 2, 10, 15) })];
 }
 /** Place de la petite sur la marche du perron. */
@@ -263,7 +263,7 @@ export function envol(d: Donnees, T: number): { p: V3; ry: number; phase: 0 | 1 
 }
 function chambre(d: Donnees, T: number): ActeurM[] {
   const pl = H.seg(d, T), e = E(d), c = e.c(pl), k = froidZ(d, T), rz = -1.12, lp: V3 = pl === "rire" ? [-1.02, 0, 0.0] : L_CH, rlp = pl === "rire" ? 0.42 : 1.15;
-  if (pl === "immeuble") { const p: V3 = [-0.72, BALCON, 0.92], q: V3 = [0.72, BALCON, 0.95], r = Math.sin(T * 13), b = (x: V3, s: number, g: number) => deb(x, 0, s, T, g, { torse: 0.03 * r - 0.04, tete: [g ? -0.2 : 0.2, -0.1, 0.05 * r], bg: [-2.5, 0.55 + 0.08 * r, -0.3], bd: [-2.5, 0.55 - 0.08 * r, -0.3] }); return [zoe(p, 0, b(p, EZ, 0), F("joie", "haut", "rire", [0, 0], ["joues"]), T, { ouv: 1.2, elan: r }), lila(q, 0, b(q, EL, 1), F("joie", "haut", "rire", [0, 0], ["joues"], 1), T, { ouv: 0.8 })]; }
+  if (pl === "immeuble") { const p: V3 = [-0.84, BALCON, 0.92], q: V3 = [0.84, BALCON, 0.95], r = Math.sin(T * 13), b = (x: V3, s: number, g: number) => deb(x, 0, s, T, g, { torse: 0.03 * r - 0.04, tete: [g ? -0.2 : 0.2, -0.1, 0.05 * r], bg: [-2.5, (g ? 0.55 : 0.2) + 0.08 * r, -0.3], bd: [-2.5, (g ? 0.2 : 0.55) - 0.08 * r, -0.3] }); return [zoe(p, 0, b(p, EZ, 0), F("joie", "haut", "rire", [0, 0], ["joues"]), T, { ouv: 1.2, elan: r }), lila(q, 0, b(q, EL, 1), F("joie", "haut", "rire", [0, 0], ["joues"], 1), T, { ouv: 0.8 })]; }
   const lil = (f: Face, o: Partial<Pose> = {}, ouv = 0): ActeurM => lila(lp, rlp, deb(lp, rlp, EL, T, 0, { tete: [pl === "rire" ? 0.15 : -0.45, -0.04, 0], bg: [-0.2, 0.12, -0.5], bd: [-0.2, 0.12, -0.5], ...o }), f, T, { ouv });
   if (pl === "porte") {
     const m = suit(trajet([[-2.35, -0.85], [P_CH[0], P_CH[2]]], c - 0.1, 1.7, { ryFin: 1.35 }), T, EP), v = k01(T, e.leve, e.leve + 0.3), l = k01(T, e.livre - 0.05, e.livre + 0.1), ml = suit(trajet([[-3.6, -0.95], [lp[0], lp[2]]], c - 0.1, 1.5, { ryFin: 1.15 }), T, EL);
@@ -275,11 +275,11 @@ function chambre(d: Donnees, T: number): ActeurM[] {
     const v = envol(d, T), h = k01(T, e.choc - 0.35, e.choc), sc = coup(T, e.choc), r = Math.sin(T * 3) * 0.02, vz: Mb = [-1.25, 0.05, -0.75], ouvre: Mb = [-1.2, 0.75, -0.3];
     const zb = flechit(Z_CH, rz, EZ, deb(Z_CH, rz, EZ, T, 0, { torse: mel(0.08, -0.05, h) - 0.12 * sc, tete: [-0.1 + 0.35 * h, mel(0.28, 0.05, h), -0.12 * h], bg: mixM([-0.55, 0.5, -0.7], h < 0.5 ? ouvre : vz, h < 0.5 ? k01(T, e.court, e.choc - 0.3) : 1) as Mb, bd: mixM([-0.55, 0.5, -0.7], h < 0.5 ? ouvre : vz, h < 0.5 ? k01(T, e.court, e.choc - 0.3) : 1) as Mb }), 0.12 * sc);
     const pp: Pose = v.phase === 0 ? v.m.pose : { ...debout(T, 1), torse: v.phase === 1 ? 0.12 : 0.05 + r, tete: [v.phase === 2 ? -0.5 : 0, -0.05, v.phase === 2 ? 0.2 : 0], bg: v.phase === 1 ? [-2.0, 0.3, -0.2] : [-1.75, 0.12, -0.5], bd: v.phase === 1 ? [-2.0, 0.3, -0.2] : [-1.75, 0.12, -0.5], jg: [-0.35 * v.k, 0.12, 0.9], jd: [-0.1 * v.k, 0.12, 0.8] };
-    return [zoe(Z_CH, rz, zb, v.phase === 2 ? F("ferme", "triste", "sourire", [0, 0], [], 1) : F("grand", "haut", "o", [0, 0.2]), T, { k, non: true, ouv: v.phase === 2 ? 0 : 0.8, etat: { touche: ["petite"] } }), petite(v.p, v.ry, pp, v.phase === 2 ? F("ferme", "doux", "sourire", [0, 0], ["joues"]) : RIRE(), T, { non: true, elan: v.phase === 1 ? 1.4 : 0.3, etat: { enLair: v.phase > 0, touche: ["soeur"] } }), lil(F("grand", "haut", "ferme", [0.1, 0], [], v.phase === 2 ? 1 : 0), {}, LV(d, T, 9, 4, 15))];
+    return [zoe(Z_CH, rz, zb, v.phase === 2 ? F("ferme", "triste", "sourire", [0, 0], [], 1) : F("grand", "haut", "o", [0, 0.2]), T, { k, non: true, ouv: v.phase === 2 ? 0 : 0.8, etat: { touche: ["petite"] } }), petite(v.p, v.ry, pp, v.phase === 2 ? F("ferme", "doux", "sourire", [0, 0], ["joues"]) : RIRE(), T, { non: true, elan: v.phase === 1 ? 1.4 : 0.3, etat: { enLair: v.phase > 0, touche: ["soeur"] } }), lil(F("grand", "haut", "ferme", [0.1, 0], [], v.phase === 2 ? 1 : 0), {}, 0)];
   }
   // elle est de nouveau entière : elle éclate de rire
   const r = Math.sin(T * 14), g = k01(T, e.eclate - 0.12, e.eclate + 0.1), z0 = k01(T, e.onde + 0.1, e.onde + 0.45), ry = mel(rz, -0.18, k01(T, e.onde + 0.15, e.onde + 0.7));
-  return [zoe(Z_CH, ry, deb(Z_CH, ry, EZ, T, 0, { torse: mel(0.04, -0.12, g) + 0.05 * r * g, tete: [0.02, mel(0.1, -0.16, g), 0.08 * r * g], bg: mixM([-1.0, 0.2, -1.2], [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb, bd: mixM([-1.0, 0.2, -1.2], pl === "rire" ? [-0.75, -0.1, -1.5] : [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb }), g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), T, { k, non: true, ouv: g > 0.3 ? 0.9 + 0.8 * Math.abs(r) : 0.6, elan: g * r }), lil(g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), { torse: 0.04 * r * g, bg: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb, bd: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb }, LV(d, T, 9, 11, 20))];
+  return [zoe(Z_CH, ry, deb(Z_CH, ry, EZ, T, 0, { torse: mel(0.04, -0.12, g) + 0.05 * r * g, tete: [0.02, mel(0.1, -0.16, g), 0.08 * r * g], bg: mixM([-1.0, 0.2, -1.2], [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb, bd: mixM([-1.0, 0.2, -1.2], pl === "rire" ? [-0.75, -0.1, -1.5] : [-1.5, 1.0, -0.55], Math.max(z0 * 0.7, g)) as Mb }), g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), T, { k, non: true, ouv: g > 0.3 ? 0.9 + 0.8 * Math.abs(r) : 0.6, elan: g * r }), lil(g > 0.3 ? F("joie", "haut", "rire", [0, 0], ["joues"], 1) : F("grand", "haut", "o", [0, 0], [], 1), { torse: 0.04 * r * g, bg: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb, bd: mixM([-0.2, 0.12, -0.5], [-1.45, -0.42, -1.6], g) as Mb }, pl === "rire" ? LV(d, T, 9, 16, 20) : 0)];
 }
 export const BALCON = 5.8;
 
@@ -318,11 +318,11 @@ function finale(d: Donnees, T: number): ActeurM[] {
 /** Miniatures (hors du film), vues de la maison. 200 : Lila entre la grande et la petite. 210 : la petite sur la marche, la valise qui s'éloigne. */
 function affiche(T: number): ActeurM[] {
   if (T < 210) {
-    const l: V3 = [0.02, HP, 1.45], z: V3 = [1.38, HP, 1.75], p: V3 = [-1.0, HP, 0.95], r = PI, zb = deb(z, r + 0.16, EZ, T, 0, { torse: 0.02, tete: [0, 0.02, -0.1], bd: [-0.15, 0.15, -0.4], bg: [-0.15, 0.1, -0.4] });
+    const l: V3 = [0.05, HP, 1.5], z: V3 = [1.12, HP, 1.8], p: V3 = [-0.8, HP, 1.0], r = PI, zb = deb(z, r + 0.16, EZ, T, 0, { torse: 0.02, tete: [0, 0.02, -0.1], bd: [-0.15, 0.15, -0.4], bg: [-0.15, 0.1, -0.4] });
     const lb = deb(l, r, EL, T, 0, { torse: 0.02, tete: [0, -0.02, 0], bg: [-0.5, 0.8, -1.6], bd: [-0.5, 0.8, -1.6] });
     return [lila(l, r, { ...lb, bg: [-1.1, 1.05, -0.5], bd: [-1.35, 1.15, -0.3] }, F("grand", "haut", "o"), T, { non: true, ouv: 1.7 }), zoe(z, r + 0.16, { ...zb, bd: [-0.2, 0.16, -0.5] }, RIRE(), T, { k: 0, non: true, elan: 0.2 }), petite(p, r - 0.12, deb(p, r - 0.12, EP, T, 1, { torse: -0.02, tete: [0, -0.06, 0.1], bg: coucou(0.17), bd: [0.1, 0.7, -1.6] }), RIRE(), T, { non: true, elan: 0.2 })];
   }
-  const p: V3 = [0.42, HP, 0.9], ry = -PI + 0.12, m = suit(trajet([[-1.0, ZG - 0.6], [-1.5, ZG + 5]], 208, 1.4), 209.3 + (T - 210) * 0.0, EZ), x = tire({ ...m, pose: { ...m.pose, tete: [0, 0.12, 0] } }, EZ);
+  const p: V3 = [0.58, HP, 0.9], ry = -PI + 0.12, m = suit(trajet([[-1.0, ZG - 0.6], [-1.5, ZG + 5]], 208, 1.4), 209.3 + (T - 210) * 0.0, EZ), x = tire({ ...m, pose: { ...m.pose, tete: [0, 0.12, 0] } }, EZ);
   return [petite(p, ry, deb(p, ry, EP, T, 1, { torse: -0.02, tete: [0, -0.08, 0.1], bg: coucou(0.17), bd: [-0.15, 0.2, -0.4] }), RIRE(), T, { non: true, elan: 0.3 }), zoe(m.p, m.ry, x.pose, F("normal", "triste", "ferme"), T, { k: 0.75, plus: x.plus })];
 }
 export { alea, carnet, note, oreiller, SOFA, CIBLE, EV };
