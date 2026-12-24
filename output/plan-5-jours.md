@@ -2,6 +2,8 @@
 
 **PAUSE ANNULÉE par Gabriel le 23 déc. au soir : MODE CONTINU, en cours.** Rien n'avait été supprimé ; les fabrications arrêtées vers 23 h 10 reprennent d'après `docs/REPRISE-APRES-PAUSE.md`.
 
+**Ordre du 24 décembre au soir : ne reprendre que les vidéos qui ont déjà leur voix ElevenLabs** (lots 44 et 45, puis la vidéo test du reel). Les décors des lots 46 à 53 et des longues de hits sont en pause, travail gardé, jusqu'à la recharge.
+
 Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre, les longues sont les versions longues de nos meilleurs Shorts** (`docs/LONGUES-DE-HITS.md`) ; le format sportif et personnalités est arrêté. Un commit poussé dès qu'un lot ou une longue est fini et contrôlé.
 
 | Ordre | Quoi | Statut | Problèmes |
@@ -24,11 +26,11 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | **livré le 24 déc.** : `output/video_A_bus`, `output/video_B_regle_27`, `output/video_C_batterie` ; contrôles sans alerte grave, 6 miniatures | une miniature du bus refaite (le texte cachait la bouche) ; batterie allégée de 100 à 91 Mo pour GitHub |
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | **livré le 24 déc.** : `output/video_A_coiffeur`, `output/video_B_regle_28`, `output/video_C_negocie` ; contrôles sans alerte grave, 6 miniatures | humour : montage nerveux voulu (43 plans en 76 s) |
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
-| 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix, régie et les trois décors finis (0 alerte grave, 0 traversée), six miniatures prêtes : radio livrée et contrôlée ; règle n°29 et GPS **en rendu** | |
-| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites ; les trois décors finis (0 alerte grave, 0 traversée), six miniatures prêtes : **en rendu** | |
+| 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix, régie et les trois décors finis (0 alerte grave, 0 traversée), six miniatures prêtes : radio et règle n°29 livrées et contrôlées ; GPS **en rendu** | |
+| 19 | Lot 45 (règle n°30 « jeter un dessin », l’ascenseur des âges, le bouton « passer ») | voix et régie faites ; les trois décors finis (0 alerte grave, 0 traversée), six miniatures prêtes : ascenseur et règle n°30 rendus, **en contrôle** ; bouton « passer » **en rendu** | |
 | 20 | Lot 46 (règle n°31 « le masque d'un autre », l'horlogerie qui achète les heures, le cache-cache de douze ans) | textes et régie faits ; règle n°31 finie avec ses deux miniatures (0 alerte grave, 0 traversée, minutage estimé) ; cache-cache et horlogerie finis avec leurs miniatures (0 alerte grave, 0 traversée) : le lot est prêt, il ne manque que les voix | voix : environ 1 580 crédits ElevenLabs, en attente de recharge |
-| 21 | Lot 47 (règle n°32 « le message laissé en vu », la cordonnerie et la grande sœur, « quand ta mère cherche, elle trouve ») | textes et régie faits, trois décors en cours | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
-| 22 | Lot 48 (règle n°33 « le numéro effacé », le vétérinaire qui prête une voix, « on y va ») | textes et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
+| 21 | Lot 47 (règle n°32 « le message laissé en vu », la cordonnerie et la grande sœur, « quand ta mère cherche, elle trouve ») | textes et régie faits, trois décors commencés, **en pause** | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
+| 22 | Lot 48 (règle n°33 « le numéro effacé », le vétérinaire qui prête une voix, « on y va ») | textes et régie faits, décor du vétérinaire commencé, **en pause** ; décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 23 | Lot 49 (règle n°34 « attendre tout seul » et retour des statues, le camping qui rejoue les ombres, le code wifi de mamie) | textes et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 290 crédits ElevenLabs, en attente de recharge |
 | 24 | Lot 50 (règle n°35 « un gant tout seul », la boulangerie des souvenirs, la famille qui met des notes) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 25 | Lot 51 (règle n°36 « Laisse, je vais le faire », le marché où l'on vend ses défauts, grondé par le moi de demain) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 230 crédits ElevenLabs, en attente de recharge |
@@ -41,7 +43,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 
 | N° | Version longue de | Statut | Problèmes |
 |---|---|---|---|
-| L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres), régie et consignes des six décors écrites (`docs/consignes-mondes/longue-mer-*.md`) ; décors lancés après ceux du lot 48 | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
+| L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres), régie et consignes des six décors écrites (`docs/consignes-mondes/longue-mer-*.md`) ; **en pause** jusqu'à la recharge | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
 | L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, environ 8 min 10, 6 chapitres) ; décor à suivre | voix : environ 3 200 crédits ElevenLabs, en attente de recharge |
 | L3 | Bakoutoubo | texte complet écrit (8 268 signes, environ 9 min 30, 6 chapitres, 5 voix féminines) et mise en scène écrits ; décor à suivre | voix : environ 3 650 crédits ElevenLabs, en attente de recharge |
 | L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) et mise en scène écrits ; décor à suivre | voix : environ 3 300 crédits ElevenLabs, en attente de recharge |
