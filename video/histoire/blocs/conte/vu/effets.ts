@@ -73,9 +73,9 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     }
     case "bain": { vapeur(L, [0.9, 2.2, -0.6], T, cam.pos, { n: 4, h: 1.6, r: 0.8, force: 0.22 }); gouttes(L, T, e.c("douche") - 0.3, [1.5, 2.9, -1.2], { n: 10, v: 1, c: "#BFE6F8", e: 0.06, duree: 1.4 }); break; }
     case "bus": { defile(L, T); let i = 0; for (const z of SIEGES) for (const s of [-1, 1]) { const v = V[i++]; if (!v) continue; const M = tr(null, v.p, [0, v.ry, 0], v.e, "YXZ"); cy(L, [0, -0.205, 0], [0.605, 0.075, 0.605], "#2A2E3C", "tissu", N, M, N, false); bx(L, [0.02, -0.205, 0.3], [0.15, 0.11, 0.05], "#F0402E", "lisse", N, M, N, false); bx(L, [s * X_SIEGE - s * 0.44, v.p[1] - 0.16, z - 0.12], [0.05, 0.05, 0.4], "#2A2E3C", "tissu", N, null, N, false); } rai(L, [2.1, 3.0, -0.6], [-0.6, 0.2, 0.8], 0.8, cam.pos, 0.1); break; }
-    case "chantier": {
-      if (pl === "deux") { pluie(L, T, { c: [0, 3, -0.6], s: [6, 7, 3.4] }, 190, "#D8E8FF"); impacts(L, T, { c: [0, 0.03, 0.2], s: [5, 1, 3] }, 24); for (let i = 0; i < 8; i++) { const w = (T * 2.1 + i * 0.37) % 1; S(L, [-0.5 + 0.14 * i, 2.52 - 0.0 - 0.9 * w * w, 0.62], [0.03, 0.06, 0.03], "#D8E8FF", "lisse"); } }
-      if (pl === "quarante") { neige(L, T, { c: [0, 3, -0.4], s: [6, 7, 3.8] }, 150, 1.0); for (let i = 0; i < 5; i++) S(L, [-2.4 + i * 1.2, 0.03, -0.5 - 0.3 * (i % 2)], [1.8, 0.24, 1.5], "#F4F8FF", "neige"); }
+    case "chantier": case "pupille": {
+      if (pl === "deux") { pluie(L, T, { c: [0, 3, -1.4], s: [6, 7, 2.6] }, 150, "#D8E8FF"); pluie(L, T, { c: [0, 1.6, 0.72], s: [1.9, 2.6, 0.7] }, 26, "#D8E8FF"); impacts(L, T, { c: [0, 0.03, 0.2], s: [2.2, 1, 1.1] }, 14); for (let i = 0; i < 8; i++) { const w = (T * 2.1 + i * 0.37) % 1; S(L, [-0.5 + 0.14 * i, 2.52 - 0.0 - 0.9 * w * w, 0.62], [0.03, 0.06, 0.03], "#D8E8FF", "lisse"); } }
+      if (pl === "quarante") { neige(L, T, { c: [0, 3, -1.4], s: [6, 7, 2.6] }, 120, 1.0); neige(L, T, { c: [0, 1.6, 0.72], s: [1.9, 2.6, 0.7] }, 20, 1.0); for (let i = 0; i < 5; i++) S(L, [-2.4 + i * 1.2, 0.03, -1.0 - 0.3 * (i % 2)], [1.8, 0.24, 1.5], "#F4F8FF", "neige"); }
       if (pl === "un" || pl === "ilDit") poussiere(L, T, { c: [0, 2, 0.4], s: [4, 3.4, 2] }, 24);
       if (pl === "ilDit") {
         gamelle(L, tr(null, [-0.72, H_PAPA, 0.12]), true);

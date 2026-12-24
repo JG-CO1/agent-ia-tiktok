@@ -36,7 +36,7 @@ if (PLACE.length !== NVUS) throw new Error(`vu : ${PLACE.length} places au lieu 
 
 /** Où montent les lampions : semés dans le ciel de la rue tel qu'on le voit du trottoir d'en face (`OEIL`), sept colonnes, plus ou moins loin. */
 const OEIL: V3 = [0.4, 2.5, 12.2];
-const CIEL = (i: number): V3 => { const c = i % 7, r = Math.floor(i / 7), z = mel(-8.5, 0.6, alea(i * 5 + 1)), D = OEIL[2] - z; return [OEIL[0] + mel(-0.225, 0.225, (c + 0.22 + 0.56 * alea(i * 7)) / 7) * D, OEIL[1] + mel(0.135, 0.36, (r + 0.2 + 0.6 * alea(i * 11 + 2)) / 7) * D, z]; };
+const CIEL = (i: number): V3 => { const c = i % 7, r = Math.floor(i / 7), z = mel(-8.5, 0.6, alea(i * 5 + 1)), D = OEIL[2] - z; return [OEIL[0] + mel(-0.225, 0.225, (c + 0.22 + 0.56 * alea(i * 7)) / 7) * D, OEIL[1] + mel(0.12, 0.325, (r + 0.2 + 0.6 * alea(i * 11 + 2)) / 7) * D, z]; };
 export const DOTS: ReadonlyArray<V3> = [[0.02, 2.36, 1.75], [0.7, 2.36, 1.75], [1.38, 2.36, 1.75]];
 /** Trajectoire d'un lampion depuis sa place : il s'arrache doucement, monte droit, puis dérive. */
 export function vol(d: Donnees, T: number, i: number): { p: V3; e: number } {
@@ -77,11 +77,11 @@ export function vus(d: Donnees, T: number, R: Repere): Vu[] {
   switch (pl) {
     case "cereales": case "gauche": case "regarde": {
       // il flotte à dix centimètres du nez : même hauteur, même côté, avec un battement de retard
-      const h = tete("samir", T - 0.13), n = k01(T, e.nous, e.nous + 0.22), y = h[1] + 0.02 + 0.03 * Math.sin(T * 3.1);
+      const h = tete("samir", T - 0.09), n = k01(T, e.nous, e.nous + 0.22), y = h[1] + 0.02 + 0.03 * Math.sin(T * 3.1);
       const arr = 1 - Math.exp(-(T + 0.1) / 0.09); // image 0 : il finit d'apparaître (« plop »)
-      L.push({ i: 0, p: [h[0] - 0.62, y, h[2] + 0.86], ry: PI, rx: 0, rz: 0.1 * Math.sin(T * 2.2), e: 1.0 * mel(0.86, 1, arr), pose: 0, reg: [0, 0.0] });
+      L.push({ i: 0, p: [h[0] - 0.7, y, h[2] + 0.84], ry: PI, rx: 0, rz: 0.1 * Math.sin(T * 2.2), e: 1.0 * mel(0.86, 1, arr), pose: 0, reg: [0, 0.0] });
       // il regarde Samir (un peu ouvert vers nous : on voit toujours l'iris) ; puis il se tourne vers nous
-      const q = L[0], a = vers(q.p, h).ry; q.ry = a; if (R.cam) { const v = vers(q.p, R.cam); q.ry = a + mel(0.3, 0.95, n) * Math.atan2(Math.sin(v.ry - a), Math.cos(v.ry - a)); q.rx = v.rx * n; }
+      const q = L[0], a = vers(q.p, h).ry; q.ry = a; if (R.cam) { const v = vers(q.p, R.cam); q.ry = a + mel(mel(0.6, 0.32, k01(T, 0.04, 0.42)), 0.95, n) * Math.atan2(Math.sin(v.ry - a), Math.cos(v.ry - a)); q.rx = v.rx * n; }
       break;
     }
     case "panneau": { const s = tete("samir"); L.push({ i: 0, p: [s[0] + 0.8, s[1] + 0.12 + 0.05 * Math.sin(T * 2.4), s[2] - 0.1], ry: 0, cible: mixV([-6.35, 2.2, 0.25], [-4.7, 1.9, 6], k01(T, e.c("panneau") + 1.3, e.c("panneau") + 1.6)), e: 0.92, pose: 0 }); break; }
@@ -116,7 +116,7 @@ export function vus(d: Donnees, T: number, R: Repere): Vu[] {
       for (let i = 0; i < NVUS; i++) {
         const l = lampion(d, T, i), q = vol(d, T, i);
         let p = q.p, cible: V3 = s, reg: [number, number] | undefined, fenetre = 0;
-        if (pl === "question" && i === 0) { p = [0.05, surSol(DOS, 0.92), -0.6]; L.push({ i, p, ry: 0, cible: [0.05, 1.75, 9], e: 0.92 }); continue; }
+        if (pl === "question" && i === 0) { p = [0.07, surSol(DOS, 0.92) + 0.22, -0.6]; L.push({ i, p, ry: 0, cible: [0.07, 1.9, 9], e: 0.92 }); continue; }
         if (l <= 0) {
           p = [p[0], p[1] + hop(T, i, 0.025), p[2]];
           // celui qui va être ouvert vient tout près ; les autres se poussent pour voir

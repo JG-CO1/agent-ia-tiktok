@@ -40,12 +40,12 @@ function calcul(d: Donnees, T: number): ActeurM[] {
     case "panneau": {
       const p: V3 = [-4.72, 0, 0.25], ry = 0.22, mo = k01(T, t(d, 1, 1), t(d, 1, 2)), w = k01(T, e.fc(pl) - 0.7, e.fc(pl) - 0.4);
       const base = deb(p, ry, ES, T, 0, { tete: [-0.5 * mo * (1 - w) + 0.1, 0, vg(T)], bg: [0.02, 0.1, -0.35] });
-      return [samir(p, ry, saisir(p, ry, ES, base, { d: [-5.36, 1.78 + 0.03 * Math.sin(T * 5), 0.62] }, mo), F("normal", "haut", "doux", [0, 0]), { ...S })];
+      return [samir(p, ry, saisir(p, ry, ES, base, { d: [-5.16, 1.5 + 0.03 * Math.sin(T * 5), 0.66] }, mo), F("normal", "haut", "doux", [0, 0]), { ...S })];
     }
     case "reponds": case "reste": {
       const pd: V3 = [-0.55, 0, 0.42], pm: V3 = [1.22, 0, 0.4], ok = k01(T, e.envoie, e.envoie + 0.15), rg = k01(T, e.range, e.range + 0.35), pp = k01(T, e.plop, e.plop + 0.12), tp = 0.03 * Math.sin(T * 26) * (1 - ok);
       const bd0 = deb(pd, 0.28, 0.98, T, 1, { tete: [0.05, 0.34 * (1 - ok), 0] }), pose1 = saisir(pd, 0.28, 0.98, bd0, { g: [pd[0] + 0.32, 1.52 - 0.35 * ok + tp, pd[2] + 0.62], d: [pd[0] - 0.02, 1.5 - 0.35 * ok - tp, pd[2] + 0.62] });
-      const tm = regarde(pm, -0.2, 1.02, [pm[0] - 0.8, 2.55, pm[2] + 0.3], 1), bm = deb(pm, -0.2, 1.02, T, 2, { tete: [mel(mel(-0.1, 0.12, rg), tm[0], pp), mel(0.36 * (1 - rg), 0.05, pp), 0.12 * pp], torse: -0.08 * pp });
+      const tm = regarde(pm, -0.2, 1.02, [pm[0] - 0.8, 2.55, pm[2] + 0.3], 1), bm = deb(pm, -0.2, 1.02, T, 2, { tete: [mel(mel(-0.1, 0.12, rg), 0.4 * tm[0], pp), mel(0.36 * (1 - rg), 0.05, pp), 0.12 * pp], torse: -0.08 * pp });
       const pose2 = saisir(pm, -0.2, 1.02, saisir(pm, -0.2, 1.02, bm, { d: [pm[0] - 0.3, 1.58, pm[2] + 0.62] }, 1 - rg), { d: [pm[0] - 0.56, 0.98, pm[2] + 0.22] }, rg);
       return [
         acteur("dame", pd, 0.28, 0.98, pose1, DAME, pl === "reste" && T > e.plop + 0.1 ? F("grand", "haut", "o") : ok > 0.5 ? F("joie", "haut", "sourire") : F("bas", "doux", "pince"), { plus: (L, sq) => telephone(L, tr(paume(sq, "g", [-0.12, 0.02, 0.12]), [0, 0, 0], [-0.7, 0.2, 0]), 0.9, "#F0506A") }),
@@ -92,7 +92,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       const gu = (s1: number): V3 => [pc[0] + n[0] * 0.5 + q[0] * 0.34 * s1, 1.8, pc[2] + n[1] * 0.5 + q[1] * 0.34 * s1], rc = regarde(pc, ryc, EC, [ps[0], 2.1, ps[2]], 0.75), bc = deb(pc, ryc, EC, T, 1, { tete: [mel(rc[0], rc[0] - 0.7, fen(T, t(d, 5, 4), t(d, 5, 4) + 0.15, t(d, 5, 7), t(d, 5, 8))), -0.04, 0.08 * Math.sin(T * 3)] });
       const rs = regarde(ps, rys, ES, [pc[0], 2.0, pc[2]], 0.6);
       return [
-        acteur("copine", pc, ryc, EC, saisir(pc, ryc, EC, saisir(pc, ryc, EC, bc, { g: gu(1), d: gu(-1) }), { d: [pc[0] + 0.1, 1.72, pc[2] + 0.72] }, fen(T, t(d, 5, 5) - 0.1, t(d, 5, 5) + 0.15, t(d, 5, 8), t(d, 5, 8) + 0.3)), COPINE, F("grand", "haut", hau > 0.5 ? "rire" : "sourire"), { ...C, etat: { porte: true } as never, plus: (L) => trottinette(L, tr(null, [pc[0], 0, pc[2]], [0, ryc, 0]), s * 6) }),
+        acteur("copine", pc, ryc, EC, saisir(pc, ryc, EC, saisir(pc, ryc, EC, bc, { g: gu(1), d: gu(-1) }), { d: [pc[0] + 0.1, 1.72, pc[2] + 0.72] }, fen(T, t(d, 5, 5) - 0.1, t(d, 5, 5) + 0.15, t(d, 5, 8), t(d, 5, 8) + 0.3)), COPINE, F("grand", "haut", hau > 0.5 ? "rire" : "sourire"), { ...C, etat: { enLair: true, saisit: ["trottinette"] }, plus: (L) => trottinette(L, tr(null, [pc[0], 0, pc[2]], [0, ryc, 0]), s * 6) }),
         samir(ps, rys, deb(ps, rys, ES, T, 0, { tete: [rs[0], 0.04, vg(T)], bg: [0.02, 0.1, -0.3], bd: [0.02, 0.12, -0.3] }), F("normal", "inquiet", "pince"), { ...S }),
       ];
     }
@@ -139,7 +139,7 @@ function calcul(d: Donnees, T: number): ActeurM[] {
       return [samir(p, ry, saisir(p, ry, ES, base, { d: [p[0] - 0.72, 1.75, p[2] + 0.38] }, k), F("normal", "haut", "sourire"), { ...S })];
     }
     case "question": {
-      const ps: V3 = [X_SAMIR, 0, -0.02], pp: V3 = [X_PAPA, 0, 0.0], bs = assisSur(T, H_BANC, ES), bp = assisSur(T, H_BANC, EP, 2), pr = fen(T, e.frite, e.frite + 0.3, e.frite + 0.55, e.frite + 0.95), man = k01(T, e.frite + 0.6, e.frite + 1.0), rire = k01(T, e.clin - 0.3, e.clin), ts = 0.14 + 0.2 * k01(T, e.clin + 0.1, e.clin + 0.4);
+      const ps: V3 = [X_SAMIR, 0, -0.02], pp: V3 = [X_PAPA, 0, 0.0], bs = assisSur(T, H_BANC, ES), bp = assisSur(T, H_BANC, EP, 2), pr = fen(T, e.frite, e.frite + 0.3, e.frite + 0.55, e.frite + 0.95), man = fen(T, e.frite + 0.6, e.frite + 1.0, e.clin - 0.75, e.clin - 0.4), rire = k01(T, e.clin - 0.3, e.clin), ts = 0.14 + 0.2 * k01(T, e.clin + 0.1, e.clin + 0.4);
       const as: Pose = saisir(ps, 0, ES, { ...bs, torse: 0.03, tete: [ts, -0.02, 0.05 * Math.sin(T * 2)] }, { g: [ps[0] + 0.2, 0.86, 0.52], d: [ps[0] - 0.28, 0.86, 0.5] });
       const rp = regarde(pp, 0, EP, [ps[0], 1.75, 0.6], 0.62), ap: Pose = saisir(pp, 0, EP, saisir(pp, 0, EP, { ...bp, torse: 0.04, tete: [mel(-0.12, rp[0], mel(0.3, 0.45, rire)), 0.04, 0] }, { g: [pp[0] + 0.34, 0.95, 0.56], d: [pp[0] - 0.3, 0.95, 0.56] }), { d: [mel(0.26, 0.6, man), mel(0.98, 1.16, man), mel(0.34, 0.74, man)] }, Math.max(pr, man));
       return [samir(ps, 0, as, F("normal", rire > 0.5 ? "haut" : "doux", rire > 0.5 ? "rire" : "sourire"), { ...S, posture: "assis", etat: { touche: ["banc", "dossier"] } }), papa(pp, 0, ap, F(rire > 0.5 ? "joie" : "normal", "doux", "sourire"), { posture: "assis", etat: { touche: ["banc", "dossier"] }, plus: (L, sq) => { if (man > 0 || pr > 0.6) { const h = pt(paume(sq, "d"), [0, -0.04, 0.12]); L.b.push({ m: tr(null, [h[0], h[1] + 0.1, h[2]], [0.3, 0.2, 0.3], [0.05, 0.26, 0.05]), c: "#FFC93E", k: "mat", nom: false }); } } })];

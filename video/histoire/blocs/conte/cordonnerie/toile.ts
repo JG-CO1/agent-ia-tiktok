@@ -14,6 +14,8 @@ export const texEmpreinte = (): THREE.CanvasTexture => texture("cs-empreinte", 2
   c.fillStyle = "#FFB92E"; forme(0); c.fillStyle = "#FFE28A"; forme(-14);
   c.strokeStyle = "#F09A1E"; c.lineWidth = 9; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(92, 66 + i * 26); c.quadraticCurveTo(134, 48 + i * 26, 178, 66 + i * 26); c.stroke(); } for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(88, 262 + i * 20); c.lineTo(154, 262 + i * 20); c.stroke(); }
 });
+/** Lueur debout : or doux en bas, plus rien en haut ni sur les bords. */
+export const texLueur = (): THREE.CanvasTexture => texture("cs-lueur", 128, 256, (c) => { c.clearRect(0, 0, 128, 256); const im = c.createImageData(128, 256); for (let y = 0; y < 256; y++) for (let x = 0; x < 128; x++) { const u = (x - 63.5) / 64, v = y / 255, a = Math.max(0, 1 - u * u) ** 2 * v ** 1.6 * Math.min(1, (255 - y) / 22), i = (y * 128 + x) * 4; im.data[i] = 255; im.data[i + 1] = 188 + 40 * v; im.data[i + 2] = 60 + 60 * v; im.data[i + 3] = 255 * a; } c.putImageData(im, 0, 0); });
 /** Papier peint à fleurettes ; les rectangles pâles = la place des affiches décrochées. */
 export const texFleurettes = (): THREE.CanvasTexture => texture("cs-fleurettes", 512, 512, (c) => { c.fillStyle = "#8FC7C2"; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = 64 + i * 128 + (j % 2) * 64, y = 64 + j * 128; for (let k = 0; k < 5; k++) { const a = (k * 2 * PI) / 5; c.fillStyle = "#F6E7C2"; c.beginPath(); c.arc((x + 17 * Math.cos(a)) % 512, y + 17 * Math.sin(a), 12, 0, 2 * PI); c.fill(); } c.fillStyle = "#F0A048"; c.beginPath(); c.arc(x % 512, y, 9, 0, 2 * PI); c.fill(); } });
 /** La ville d'Anaïs, le soir, par la fenêtre. */

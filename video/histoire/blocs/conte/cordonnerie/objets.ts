@@ -51,7 +51,7 @@ export function nattes(L: ListeO, H: M4, T: number, vent = 0, cote = 0, n = 6, n
 }
 /** L'écharpe bordeaux d'Anaïs : `gros` = épaisseur (hiver), `raies` = seconde couleur, `vent` = bout qui flotte. */
 export function echarpe(L: ListeO, Ts: M4, T: number, gros = 1, raies?: string, vent = 0): void {
-  const c = "#A8203F", c2 = raies ?? "#C43A58"; bx(L, [0, 0.98, 0.0], [0.74 * mel(0.92, 1, gros), 0.2 + 0.1 * gros, 0.7], c, "laine", undefined, Ts, undefined, false); bx(L, [0, 1.02 + 0.03 * gros, 0.02], [0.8, 0.09, 0.76], c2, "laine", [0.06, 0, 0.05], Ts, undefined, false);
+  const c = "#A8203F", c2 = raies ?? "#C43A58"; bx(L, [0, 0.95, 0.0], [0.74 * mel(0.92, 1, gros), 0.2 + 0.1 * gros, 0.6], c, "laine", undefined, Ts, undefined, false); bx(L, [0, 0.93, 0.02], [0.79, 0.09, 0.63], c2, "laine", [0.06, 0, 0.05], Ts, undefined, false);
   const F = tr(Ts, [0.2, 0.92, 0.34], [-0.1 - 1.2 * vent, 0, 0.08 + 0.05 * h(T, 3)]); for (let i = 0; i < 4; i++) bx(L, [0, -0.12 - i * 0.17, 0.01 * i], [0.24, 0.18, 0.07], i % 2 ? c2 : c, "laine", [0.05 * h(T, 4 + 8 * vent, i), 0, 0], F, undefined, false); for (let i = 0; i < 4; i++) bx(L, [-0.09 + i * 0.06, -0.75, 0.03], [0.03, 0.12, 0.03], c2, "laine", undefined, F, undefined, false);
 }
 /** Cartable bleu (dos), bretelles. */
@@ -61,7 +61,7 @@ export function cartablePose(L: ListeO, p: V3, ry: number, c = "#2F74C8"): void 
 /** Une paire d'empreintes de lumière, à plat (repère au sol, pointes vers +z local). `k` = éclat 0..1. */
 export function empreintes(L: ListeO, p: V3, ry: number, k: number, e = 1, ec = ECART_OR): void {
   if (k < 0.03) return; const o = Math.round(Math.min(1, k) * 20) / 20;
-  for (const s of [-1, 1]) L.p.push({ m: tr(null, [p[0] + Math.cos(ry) * ec * e * s, p[1], p[2] - Math.sin(ry) * ec * e * s], [-PI / 2, 0, ry + PI], [0.66 * e * s, 1.0 * e, 1]), tex: texEmpreinte(), alpha: true, additif: true, opac: o, brut: 1.15 });
+  for (const s of [-1, 1]) L.p.push({ m: tr(null, [p[0] + Math.cos(ry) * ec * e * s, p[1], p[2] - Math.sin(ry) * ec * e * s], [-PI / 2, 0, ry + PI], [0.66 * e * s, 1.0 * e, 1]), tex: texEmpreinte(), alpha: true, opac: o, brut: 1.22 });
 }
 const ECART_OR = 0.22;
 /** Chaussure dépareillée d'étagère : `t` = tangage (elle bat du pied). */

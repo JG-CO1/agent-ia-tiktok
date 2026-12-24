@@ -17,7 +17,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     const souv = p === "s9p1" || p === "s9p2" || p === "s10p1" || p === "s10p2", s = p === "s10p3" ? saison(d, T) : undefined, g = s ? Math.min(1, s.hiv * 0.8 + s.ete) : 0, or = p === "s8p2" ? k01(T, e.cle2, e.cle2 + 0.4) : p === "s10p3" ? k01(T, e.sais[0] + 0.3, e.fille) : p === "s13p1" ? 1 : 0;
     // soleil bas côté cour quand la caméra est dans la cour, côté rue sinon : les visages sont toujours éclairés
     const rue = p === "s7p2" || p === "s11p1" || p === "s11p2", dz = rue ? 0.75 : -0.75;
-    return { ...j, ciel: souv ? { ...aut, zen: "#86AED0", mil: "#C8DCE0", hor: "#FFE8C4" } : { ...aut, nuages: mel(0.5, 0.85, g) }, envI: 0.44, hemi: [souv ? "#FFE8C8" : "#DCECFF", "#D8B48E", mel(0.86, 0.98, g)], soleil: { dir: [-0.5, 0.85, dz], c: souv ? "#FFDCA0" : "#FFE6BA", i: mel(2.1, 1.25, g), ombre: mel(0.68, 0.45, g), zone: 17 }, appoint: ["#FFF2E2", 0.16], lampes: [{ p: [EMP[0] - 0.1, 0.42, EMP[2] - 1.05], c: OR, i: 2.0 * or, dd: 4 }] };
+    return { ...j, ciel: souv ? { ...aut, zen: "#86AED0", mil: "#C8DCE0", hor: "#FFE8C4" } : { ...aut, nuages: mel(0.5, 0.85, g) }, envI: 0.44, hemi: [souv ? "#FFE8C8" : "#DCECFF", "#D8B48E", mel(0.86, 0.98, g)], soleil: { dir: [-0.5, 0.85, dz], c: souv ? "#FFDCA0" : "#FFE6BA", i: mel(2.1, 1.25, g), ombre: mel(0.68, 0.45, g), zone: 17 }, appoint: ["#FFF2E2", 0.16], lampes: [{ p: [EMP[0] - 0.15, 0.7, EMP[2] - 1.15], c: OR, i: 1.5 * or, dd: 4 }] };
   }
   return { ...j, ciel: aut, envI: 0.45, hemi: ["#DCEDFF", "#E0B488", 0.86], soleil: { dir: [ou === "quartier" ? 0.55 : ou === "pente" ? -0.5 : -0.45, 0.85, 0.7], c: "#FFE4B4", i: 2.2, ombre: 0.7, zone: 16 }, appoint: ["#FFF3E2", 0.15], lampes: [] };
 }

@@ -7,7 +7,7 @@ import { bx, carton, cy, devant, eclats, feuilles, impacts, liste, neige, nuance
 import { E, EM, EMP, ENCL, H, H_ENCL, J_FILE, MUR_C, PENTE, TRONC, type Donnees } from "./histoire";
 import { CREUX, PELOUSE, YE } from "./lieux";
 import { basket, cartablePose, chien, empreintes, paire, telephoneEcran, valise, velo, vrac } from "./objets";
-import { texEmpreinte, texNeige } from "./toile";
+import { texEmpreinte, texLueur, texNeige } from "./toile";
 
 type Cam = { pos: V3; look: V3; fov: number };
 export const miniature = (cam: { fov: number }): boolean => Math.abs((cam.fov % 1) - 0.07) < 1e-6;
@@ -33,8 +33,15 @@ export function houppier(L: ListeO, p: V3, T: number, c: string, f: number): voi
 export function saison(d: Donnees, T: number): { aut: number; hiv: number; pri: number; ete: number } { const s = E(d).sais, D = 0.17, k = (a: number) => k01(T, a - D, a + D), a1 = k(s[1]), a2 = k(s[2]), a3 = k(s[3]), a4 = k(s[4]); return { aut: 1 - a1 + a4, hiv: a1 * (1 - a2), pri: a2 * (1 - a3), ete: a3 * (1 - a4) }; }
 const R_C = Math.hypot(EMP[0] - TRONC[0], EMP[2] - TRONC[2]), A0 = Math.atan2(EMP[0] - TRONC[0], EMP[2] - TRONC[2]);
 /** La couronne : la paire d'Anaïs, puis onze autres autour du tronc ; `k(i)` = éclat de la i-ème. */
-export function couronne(L: ListeO, k: (i: number) => number, y = 0.03, e = 0.66): void { for (let i = 0; i < 12; i++) { const a = A0 + (i * PI) / 6, P: V3 = [TRONC[0] + R_C * Math.sin(a), y + 0.001 * i, TRONC[2] + R_C * Math.cos(a)]; if (i) empreintes(L, P, a + PI / 2, k(i), e, 0.24); else empreintes(L, [EMP[0], y, EMP[2] - 0.16], PI, k(0), 0.92, 0.278); } }
+export function couronne(L: ListeO, k: (i: number) => number, y = 0.03, e = 0.66, T = -1): void { for (let i = 0; i < 12; i++) { const a = A0 + (i * PI) / 6, P: V3 = [TRONC[0] + R_C * Math.sin(a), y + 0.001 * i, TRONC[2] + R_C * Math.cos(a)]; if (T >= 0) lueur(L, P, k(i), T, i); if (i) empreintes(L, P, a + PI / 2, k(i), e, 0.24); else empreintes(L, [EMP[0], y, EMP[2] - 0.16], PI, k(0), 0.92, 0.278); } }
 
+/** Au-dessus d'une paire allumée : un voile d'or debout et des grains qui montent (lisibles même au ras du sol). */
+function lueur(L: ListeO, P: V3, k: number, T: number, i: number): void {
+  if (k < 0.05) return; pq(L, [P[0], P[1] + 0.52, P[2]], [0.95, 1.05 * k], texLueur(), { alpha: true, opac: Math.round(k * 0.62 * 20) / 20, brut: 1.12 });
+  for (let j = 0; j < 5; j++) { const u = fr(T * (0.42 + 0.16 * alea(i * 7 + j)) + alea(i * 11 + j * 3)), s = 0.085 * k * Math.sin(PI * u) ** 0.6; if (s > 0.012) sp(L, [P[0] + 0.62 * (alea(i * 5 + j) - 0.5) + 0.05 * h(T, 2, j), P[1] + 0.08 + 1.35 * u, P[2] + 0.4 * (alea(i * 3 + j) - 0.5)], [s, s, s], "#FFC23A", "lum", undefined, null, 1.1); }
+}
+/** Éclat de la paire la plus proche d'un brin d'herbe (0 s'il n'est pas sur la couronne) : là, l'herbe s'efface. */
+function surOr(x: number, z: number, k: (i: number) => number): number { const X = x - TRONC[0], Z = z - TRONC[2], r = Math.hypot(X, Z); if (Math.abs(r - R_C) > 0.36) return 0; return k((((Math.round((Math.atan2(X, Z) - A0) / (PI / 6)) % 12) + 12) % 12)); }
 export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), p = H.seg(d, T); if (ou === "chambre" && p === "s3p4") carton(L, [0.5, 0, -0.85], [1.3, 0.86 * 0.62, 1.0], 0.06); return L;
 }
@@ -74,16 +81,16 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   if (s.hiv > 0.03) { const o = Math.round(s.hiv * 20) / 20, P = PELOUSE; pq(L, [(P.x0 + P.x1) / 2, 0.028, (P.z0 + P.z1) / 2], [P.x1 - P.x0 + 0.9, P.z1 - P.z0 + 0.9], texNeige(), { r: [-PI / 2, 0, 0], alpha: true, opac: o, rug: 0.95 }); pq(L, [0, 0.021, -6.4], [11, 5.2], texNeige(), { r: [-PI / 2, 0, 0], alpha: true, opac: Math.round(o * 14) / 20, rug: 0.95 }); }
   if (s.pri > 0.05) for (let i = 0; i < 46; i++) { const x = PELOUSE.x0 + 0.3 + alea(i * 3) * 5.8, z = PELOUSE.z0 + 0.25 + alea(i * 7) * 4, q = 0.16 * s.pri; if (Math.abs(x - TRONC[0]) < 0.8 && Math.abs(z) < 0.8) continue; sp(L, [x, 0.06 + q * 0.7, z], [q, q, q], ["#FF8AB0", "#FFD24A", "#FFFFFF"][i % 3], "laine"); }
   // l'herbe, partout sauf là
-  const g = mix(mix("#6FAE46", "#B8C4C8", s.hiv), "#5EC04A", s.pri), G = liste(); touffes(G, 0.7, 0.5, 6.0, 4.2, 150, T, g, 0, 5); for (let i = 0; i < 46; i++) { const a = (i / 46) * 2 * PI; touffes(G, EMP[0] + 0.62 * Math.sin(a), EMP[2] - 0.16 + 0.66 * Math.cos(a), 0.1, 0.1, 1, T, g, 0, i * 11); } for (const b of G.b) { const x = b.m.elements[12], z = b.m.elements[14]; if (CREUX.some((q) => Math.abs(x - q[0]) < 0.25 && Math.abs(z - q[2]) < 0.51)) continue; if (mini && z > 1.35 && Math.abs(x - EMP[0]) < 0.95) continue; if (s.hiv > 0.6 && alea(Math.round(x * 91 + z * 57)) > 0.35) continue; L.b.push(b); }
+  const pouls = 0.86 + 0.14 * h(T, 2.1), a0 = e.sais[0] + 0.15, eclat = mini ? undefined : ef ? (i: number) => k01(T, mel(a0, e.fille, i / 12), mel(a0, e.fille, i / 12) + 0.35) : p === "s13p1" ? (i: number) => (i ? 0.85 : 1) * pouls : undefined;
+  const g = mix(mix("#6FAE46", "#B8C4C8", s.hiv), "#5EC04A", s.pri), G = liste(); touffes(G, 0.7, 0.5, 6.0, 4.2, 150, T, g, 0, 5); for (let i = 0; i < 46; i++) { const a = (i / 46) * 2 * PI; touffes(G, EMP[0] + 0.62 * Math.sin(a), EMP[2] - 0.16 + 0.66 * Math.cos(a), 0.1, 0.1, 1, T, g, 0, i * 11); } for (const b of G.b) { const x = b.m.elements[12], z = b.m.elements[14]; if (CREUX.some((q) => Math.abs(x - q[0]) < 0.25 && Math.abs(z - q[2]) < 0.51)) continue; if (mini && z > 1.35 && Math.abs(x - EMP[0]) < 0.95) continue; if (eclat && surOr(x, z, eclat) > 0.3) continue; if (s.hiv > 0.6 && alea(Math.round(x * 91 + z * 57)) > 0.35) continue; L.b.push(b); }
   // le cartable posé contre l'arbre pendant qu'elle guette
   if (ef && T < Math.min(e.assise, J_FILE(d).t0)) cartablePose(L, [TRONC[0] - 0.02, 0, 0.98], 0.3);
   // EMPREINTES D'OR
-  const pouls = 0.86 + 0.14 * h(T, 2.1);
   if (mini) couronne(L, (i) => (i ? 0.34 : 1), 0.034);
   else if (p === "s8p2") { const k = k01(T, e.cle2 + 0.02, e.cle2 + 0.4); halo(L, k); }
-  else if (ef) { const a = e.sais[0] + 0.15, b = e.fille; couronne(L, (i) => k01(T, mel(a, b, i / 12), mel(a, b, i / 12) + 0.35), 0.036 + 0.02 * s.hiv); }
-  else if (p === "s12p3") couronne(L, (i) => (i ? 0 : k01(T, e.c("s12p3") + 0.35, e.c("s12p3") + 0.8)));
-  else if (p === "s13p1") couronne(L, (i) => (i ? 0.75 : 1) * pouls);
+  else if (ef && eclat) couronne(L, eclat, 0.036 + 0.02 * s.hiv, 0.86, T);
+  else if (p === "s12p3") couronne(L, (i) => (i ? 0 : k01(T, e.c("s12p3") + 0.35, e.c("s12p3") + 0.8)), 0.03, 0.86, T);
+  else if (p === "s13p1" && eclat) couronne(L, eclat, 0.03, 0.86, T);
   if (!mini && p === "s11p1") { const k = 1 - (1 - Math.min(1, (T - e.c("s11p1")) / 0.3)) ** 3, C = devant(cam, 0.02, mel(-1.3, 0.1, k), 3.1), M = tr(null, C, [Math.atan2(cam.pos[1] - cam.look[1], Math.hypot(cam.pos[0] - cam.look[0], cam.pos[2] - cam.look[2])) * -1, Math.atan2(cam.pos[0] - C[0], cam.pos[2] - C[2]), 0.05 + 0.015 * h(T, 2.3)], 0.92, "YXZ"); telephoneEcran(L, M, T < e.appel - 0.1 ? 0 : 1); mainTel(L, M); }
   if (!mini && p === "s7p2") for (let i = 0; i < 6; i++) { const q = devant(cam, -0.98 + 0.13 * i + 0.02 * h(T, 1.4, i), 1.05 - 0.05 * (i % 3), 2.1); bx(L, q, [0.28, 0.02, 0.19], ROUSSES[i % 4], "mat", [0.8 + i, i * 1.7, 0.4], null, undefined, false); }
   return L;

@@ -28,11 +28,11 @@ export const DECOUPE = [
 export const H = horloge(DECOUPE);
 export type Plan = (typeof DECOUPE)[number][0];
 /** cuisine ; ville = la rue le jour ; fenetre = la chambre, ses volets et le fil ; bain ; bus ; soir = l'abribus et le coin de la rue ; chantier = chez le père (vu dans la pupille, puis en vrai) ; calendrier = les 46 rangés. */
-export type Lieu = "cuisine" | "ville" | "fenetre" | "bain" | "bus" | "soir" | "chantier" | "calendrier";
+export type Lieu = "cuisine" | "ville" | "fenetre" | "bain" | "bus" | "soir" | "chantier" | "pupille" | "calendrier";
 const LIEU: Record<Plan, Lieu> = {
   cereales: "cuisine", gauche: "cuisine", regarde: "cuisine", panneau: "ville", reponds: "ville", reste: "ville", nait: "ville", cligne: "ville",
   gens: "ville", volets: "fenetre", fil: "fenetre", claque: "fenetre", douche: "bain", cartable: "cuisine", bus: "bus", copine: "ville", vedette: "ville",
-  soir: "soir", un: "chantier", deux: "chantier", quarante: "chantier", grille: "soir", seule: "soir", midis: "calendrier", moi: "soir",
+  soir: "soir", un: "pupille", deux: "pupille", quarante: "pupille", grille: "soir", seule: "soir", midis: "calendrier", moi: "soir",
   jamais: "soir", pasUne: "soir", ilDit: "chantier", ecrit: "soir", effet: "soir", points: "soir", longtemps: "soir", aussi: "soir", abonne: "soir", demain: "soir", question: "soir",
 };
 export const lieuDe = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)];

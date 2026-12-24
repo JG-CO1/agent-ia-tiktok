@@ -4,7 +4,7 @@
  */
 import { memoLieu, type ListeO } from "../atelier/Scene";
 import { alea, PI, tr, type V3 } from "../fleurs/poses";
-import { ASSISE, banc, bx, cable, cadre, chaise, commode, cy, etagere, fenetre, lampadaire, liste, lit, maison, mur, nuance, pancarte, plante, porte, pq, repere, sol, sp, suspension, table, tapis, touffes, tube, arbre, tasse, pileLivres, carton } from "./outils";
+import { ASSISE, banc, bx, cable, cadre, chaise, commode, cy, etagere, fenetre, lampadaire, liste, lit, maison, mur, nuance, pancarte, plante, porte, pq, repere, sol, sp, suspension, table, tapis, touffes, tube, arbre, tasse, pileLivres } from "./outils";
 import { BANC, ES, H_BANC } from "./histoire";
 import { S } from "./objets";
 import { texAffiche, texHorloge, texPanneau, texRegle } from "./toile";
@@ -33,8 +33,8 @@ function cuisine(): ListeO {
   cy(L, [-0.05, 1.09, 0.72], [0.34, 0.12, 0.34], "#4F8AD8", "lisse", N, null, N, false); cy(L, [-0.05, 1.18, 0.72], [0.5, 0.12, 0.5], "#4F8AD8", "lisse", N, null, N, false); cy(L, [-0.05, 1.236, 0.72], [0.44, 0.02, 0.44], "#FFFDF6", "lisse", N, null, N, false);
   for (let i = 0; i < 9; i++) cy(L, [-0.05 + 0.15 * Math.sin(i * 2.4) * Math.sqrt((i + 1) / 9), 1.25, 0.72 + 0.15 * Math.cos(i * 2.4) * Math.sqrt((i + 1) / 9)], [0.075, 0.03, 0.075], ["#F0B040", "#E0673A", "#F2D060"][i % 3], "mat", [0.2 * (i % 3), 0, 0.2], null, N, false);
   { const M = repere([-0.82, 1.03, 1.2], 0.5); bx(L, [0, 0.36, 0], [0.5, 0.72, 0.2], "#F7C531", "papier", N, M, N, "boite"); pq(L, [0, 0.36, 0.103], [0.46, 0.66], texAffiche(["CROQUI", "CROQUO"], "#F7C531", "#C8452F", 1.42), { M }); }
-  { cy(L, [0.72, 1.3, 1.25], [0.24, 0.54, 0.24], "#F6F8FA", "lisse", N, null, N, false); cy(L, [0.72, 1.62, 1.25], [0.14, 0.12, 0.14], "#4F8AD8", "lisse", N, null, N, false); } tasse(L, [0.95, 1.03, 0.85], "#F0705A");
-  suspension(L, [0.1, 3.55, 1.2], 4.4, "#58B7A8", 0.7); plante(L, [-3.7, 0, -0.9], 1.3, 0, "#F0705A", 2); tapis(L, [0, 0, 3.6], [3.4, 2.0], "#F0705A", "#FFE9B0"); pq(L, [-3.35, 3.3, -1.93], [0.62, 0.62], texHorloge("7:45"), { alpha: true });
+  { cy(L, [0.96, 1.3, 0.66], [0.24, 0.54, 0.24], "#F6F8FA", "lisse", N, null, N, false); cy(L, [0.96, 1.62, 0.66], [0.14, 0.12, 0.14], "#4F8AD8", "lisse", N, null, N, false); } tasse(L, [0.94, 1.03, 1.2], "#F0705A");
+  suspension(L, [0.1, 3.55, 1.2], 4.4, "#58B7A8", 0.7); plante(L, [-3.7, 0, -0.9], 1.3, 0, "#F0705A", 2); for (let i = 0; i < 9; i++) for (let k = 0; k < 8; k++) if ((i + k) % 2) bx(L, [-4 + i, 0.004, -0.7 + k], [0.98, 0.012, 0.98], "#F2B48A", "carrelage", N, null, N, false); pq(L, [-3.35, 3.3, -1.93], [0.62, 0.62], texHorloge("7:45"), { alpha: true });
   etagere(L, repere([4.15, 0, 1.2], -PI / 2), [1.8, 2.6, 0.5], 4, "#A8743E", 4, 0.8); etagere(L, repere([-4.15, 0, 1.6], PI / 2), [1.9, 2.4, 0.5], 9, "#A8743E", 4, 0.8);
   return L;
 }
@@ -150,9 +150,10 @@ function soir(): ListeO {
 
 // ------------------------------------------------------------------ Le chantier du père, à midi
 export const H_PAPA = 0.5;
-function chantier(): ListeO {
+function chantier(rond = false): ListeO {
   const L = liste();
-  sol(L, 0, -3, 22, 16, "#D8B888", "beton"); for (let i = 0; i < 16; i++) bx(L, [-7 + 14 * alea(i * 3), 0.04, -6 + 8 * alea(i * 7)], [0.2 + 0.2 * alea(i), 0.1, 0.24], "#B89868", "pierre", [0, i, 0], null, N, false);
+  // vu à travers la pupille, le sol s'arrête dans l'œil : rien ne dépasse devant le globe
+  if (rond) { sol(L, 0, -5.45, 22, 11, "#D8B888", "beton"); sol(L, 0, 0.5, 2.8, 0.9, "#D8B888", "beton"); } else sol(L, 0, -3, 22, 16, "#D8B888", "beton"); if (!rond) for (let i = 0; i < 16; i++) bx(L, [-7 + 14 * alea(i * 3), 0.04, -6 + 8 * alea(i * 7)], [0.2 + 0.2 * alea(i), 0.1, 0.24], "#B89868", "pierre", [0, i, 0], null, N, false);
   // assise : parpaings et planche ; à côté, la bouteille d'eau et le pain
   for (const x of [-0.42, 0.42]) bx(L, [x, 0.2, -0.05], [0.42, 0.4, 0.82], "#A8ACB0", "beton", N, null, N, "parpaing"); bx(L, [0, H_PAPA - 0.05, -0.02], [1.9, 0.1, 0.86], "#C98A4C", "bois", N, null, N, "planche");
   cy(L, [0.82, H_PAPA + 0.24, 0.1], [0.17, 0.46, 0.17], "#8FD0F0", "lisse", N, null, N, false); cy(L, [0.82, H_PAPA + 0.5, 0.1], [0.08, 0.08, 0.08], "#F0506A", "lisse", N, null, N, false);
@@ -176,10 +177,9 @@ function calendrier(): ListeO {
   for (let i = 0; i < COLS * RANGS; i++) { const x = ((i % COLS) - (COLS - 1) / 2) * PAS_C, y = 7.05 - Math.floor(i / COLS) * PAS_C; cy(L, [x, y, -0.03], [0.8, 0.04, 0.8], i < 46 ? "#D8B878" : "#C8A468", "bois", [PI / 2, 0, 0], null, N, false); }
   pq(L, [0, yc + h / 2 + 0.78, -0.2], [1.15, 1.15], texHorloge("12:00"), { alpha: true });
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) S(L, [s * (w / 2 + 0.5), yc + 2.4 - i * 1.6, 0.0], [0.2, 0.2, 0.2], "#FFD890", "lum", null, 1.5);
-  bx(L, [0, 0.36, 0.1], [w + 0.6, 0.72, 0.8], "#8A5A34", "bois", N, null, N, "buffet"); etagere(L, repere([-4.6, 0, 0.1], 0), [1.3, 5, 0.5], 6, "#8A5A34", 7, 0.8); etagere(L, repere([4.6, 0, 0.1], 0), [1.3, 5, 0.5], 16, "#8A5A34", 7, 0.8);
-  carton(L, [-2, 0.72, 0.1], [0.7, 0.4, 0.5], 0.2); pileLivres(L, [1.9, 0.72, 0.1], 4, 2);
+  bx(L, [0, 0.26, 0.1], [w + 0.6, 0.52, 0.8], "#8A5A34", "bois", N, null, N, "buffet"); etagere(L, repere([-4.6, 0, 0.1], 0), [1.3, 5, 0.5], 6, "#8A5A34", 7, 0.8); etagere(L, repere([4.6, 0, 0.1], 0), [1.3, 5, 0.5], 16, "#8A5A34", 7, 0.8);
   return L;
 }
 const VIDE = liste();
-export const fixe = memoLieu((ou) => (({ cuisine, ville, fenetre: chambre, bain, bus, soir, chantier, calendrier }) as Record<string, () => ListeO>)[ou]?.() ?? VIDE);
+export const fixe = memoLieu((ou) => (({ cuisine, ville, fenetre: chambre, bain, bus, soir, chantier, pupille: () => chantier(true), calendrier }) as Record<string, () => ListeO>)[ou]?.() ?? VIDE);
 export { ASSISE, CART, ES, porte };

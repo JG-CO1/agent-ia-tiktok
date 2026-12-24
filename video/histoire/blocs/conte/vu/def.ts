@@ -17,7 +17,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "fenetre") { const v = pl === "fil"; return { ...j, ciel: matin, envI: 0.46, hemi: ["#DCEEFF", "#E0BE92", 0.88], soleil: { dir: v ? [-0.4, 0.75, -0.85] : [0.45, 0.8, 0.85], c: "#FFE8BC", i: v ? 2.3 : 2.1, ombre: 0.6, zone: v ? 12 : 9 }, appoint: ["#FFF4E4", 0.15], lampes: [{ p: [0.4, 3.0, -2.4], c: CH, i: 8, dd: 6 }, { p: [-1.4, 2.6, -1.8], c: "#CFE4FF", i: 4, dd: 5 }] }; }
   if (ou === "bain") return { ...i, envI: 0.38, hemi: ["#FFFAF2", "#C8D8D8", 0.86], soleil: { dir: [0.4, 0.85, 0.8], c: "#FFF2DA", i: 1.4, ombre: 0.5 }, appoint: ["#FFF6EE", 0.17], lampes: [{ p: [0.9, 3.9, 0.9], c: "#FFE8C0", i: 7, dd: 7 }, { p: [-2.0, 3.6, 0.6], c: "#D8F2FF", i: 4, dd: 6 }] };
   if (ou === "bus") return { ...j, ciel: matin, envI: 0.46, hemi: ["#EAF6FF", "#C8B8A8", 0.95], soleil: { dir: [0.7, 0.75, 0.6], c: "#FFEFCB", i: 1.7, ombre: 0.45, zone: 11 }, appoint: ["#FFF6EA", 0.17], lampes: [{ p: [0, 3.2, 1.2], c: "#FFF6E4", i: 5, dd: 6 }, { p: [0, 3.2, -3.0], c: "#FFF6E4", i: 7, dd: 7 }, { p: [0, 3.2, -6.4], c: "#FFF6E4", i: 6, dd: 6 }] };
-  if (ou === "chantier") {
+  if (ou === "chantier" || ou === "pupille") {
     if (pl === "deux") return { ...ECLAIRAGES.gris, envI: 0.42, hemi: ["#B8C8DC", "#8A8480", 0.92], soleil: { dir: [-0.3, 0.9, 0.6], c: "#DCE8F6", i: 0.9, ombre: 0.35 }, appoint: ["#E8F0FF", 0.17], lampes: [{ p: [-1.6, 2.6, 1.4], c: "#FFD8A8", i: 5, dd: 6 }] };
     if (pl === "quarante") return { ...ECLAIRAGES.nuit, ciel: { ...ECLAIRAGES.nuit.ciel, zen: "#142052", mil: "#26397A", hor: "#54689E" }, envI: 0.32, hemi: ["#7E96DC", "#5A5E86", 0.75], soleil: { dir: [0.5, 0.8, 0.5], c: "#B0C2FF", i: 0.9, ombre: 0.5 }, appoint: ["#FFE4C4", 0.19], lampes: [{ p: [1.9, 3.0, 1.5], c: "#FFC070", i: 13, dd: 8 }, { p: [-2.6, 3.4, -2.2], c: "#FFC070", i: 12, dd: 8 }] };
     return { ...j, ciel: { ...matin, zen: "#4A9AE6", nuages: 0.3 }, envI: 0.46, hemi: ["#E6F0FF", "#E8C08A", 0.9], soleil: { dir: [-0.45, 0.95, 0.65], c: "#FFE9BE", i: 2.1, ombre: 0.6 }, appoint: ["#FFF2DE", 0.16], lampes: [] };
@@ -29,7 +29,7 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
     { p: [-2.0, mel(2, 5.2, c), 2.6], c: LAMP, i: 26 * c, dd: 12 }, { p: [2.4, mel(2, 5.0, c), 2.8], c: LAMP, i: 26 * c, dd: 12 }, { p: pl === "aussi" || pl === "longtemps" ? [COIN[0] - 0.4, 4.6, COIN[2] + 1.6] : [1.4, 5.6, -3.2], c: LAMP, i: 24 * c, dd: 12 },
   ];
   void av; void X_PAPA; void k01;
-  return { ...ECLAIRAGES.nuit, ciel: { ...ECLAIRAGES.nuit.ciel, zen: mc("#141E5A", "#1E2466", c), mil: mc("#3A3F8E", "#6A4A8E", c), hor: mc("#B0708E", "#F2A070", c), nuages: 0.4, nuit: 0.8 }, envI: mel(0.36, 0.44, c), hemi: [mc("#7E8CDC", "#E8B498", c), mc("#4A4468", "#9A6A52", c), mel(0.72, 0.95, c)], soleil: { dir: [-0.35, 0.8, 0.75], c: mc("#A8B4FF", "#FFD2A0", c), i: mel(0.95, 1.25, c), ombre: 0.5, zone: pl === "aussi" ? 14 : 12 }, appoint: [mc("#E4E4FF", "#FFE6C8", c), 0.17], lampes: L };
+  return { ...ECLAIRAGES.nuit, ciel: { ...ECLAIRAGES.nuit.ciel, zen: mc("#141E5A", "#1E2466", c), mil: mc("#3A3F8E", "#6A4A8E", c), hor: mc("#B0708E", "#F2A070", c), nuages: 0.4, nuit: 0.8 }, envI: mel(0.36, 0.44, c), hemi: [mc("#7E8CDC", "#E8B498", c), mc("#4A4468", "#9A6A52", c), mel(0.86, 1.0, c)], soleil: { dir: [-0.35, 0.8, 0.75], c: mc("#A8B4FF", "#FFD2A0", c), i: mel(0.95, 1.25, c), ombre: 0.5, zone: pl === "aussi" ? 14 : 12 }, appoint: [mc("#E4E4FF", "#FFE6C8", c), 0.19], lampes: L };
 }
 type Bt = { c: V3; h: V3 };
 export const DEF: DefMonde<Donnees> = {
