@@ -61,10 +61,26 @@ function grille(nx: number, ny: number): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry(), n = (nx + 1) * (ny + 1), ix: number[] = []; g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(n * 2), 2));
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; ix.push(a, b, d, a, d, c); } g.setIndex(ix); return g;
 }
+/** L'occlusion ambiante ignore ces feuilles (découpées par transparence) : les coins de mur situés DERRIÈRE se dessinaient en gris par-dessus le papier. Un double invisible, réduit aux cases
+ *  entièrement couvertes par le dessin, lui donne la bonne profondeur ; il n'écrit rien dans l'image. */
+const doublure = (g: THREE.BufferGeometry): THREE.Mesh => {
+  const b = new THREE.BufferGeometry(); for (const n of ["position", "normal"]) { const a = g.getAttribute(n); if (a) b.setAttribute(n, a); } b.setIndex([]);
+  const q = new THREE.Mesh(b, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false })); q.frustumCulled = false; q.castShadow = false; q.receiveShadow = false; return q;
+};
+const couverts = new WeakMap<THREE.Texture, Uint8ClampedArray>(), LC = 96, HC2 = 128;
+function cases(t: THREE.CanvasTexture, C: ReturnType<typeof cadreDe>, plein: boolean): number[] {
+  let A = couverts.get(t); if (!A && !plein) { const c = document.createElement("canvas"); c.width = LC; c.height = HC2; const x = c.getContext("2d", { willReadFrequently: true })!; x.drawImage(t.image as HTMLCanvasElement, 0, 0, LC, HC2); A = x.getImageData(0, 0, LC, HC2).data; couverts.set(t, A); }
+  const ix: number[] = [];
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
+    let ok = true; if (!plein) for (let k = 0; k < 9 && ok; k++) { const u = C.u[0] + ((C.u[1] - C.u[0]) * (i + (k % 3) / 2)) / NX, v = C.v[0] + ((C.v[1] - C.v[0]) * (j + Math.floor(k / 3) / 2)) / NY, X = Math.min(LC - 1, Math.max(0, Math.floor(u * LC))), Y = Math.min(HC2 - 1, Math.max(0, Math.floor((1 - v) * HC2))); ok = A![(Y * LC + X) * 4 + 3] > 200; }
+    if (!ok) continue; const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; ix.push(a, b, d, a, d, c);
+  }
+  return ix;
+}
 const Papier: React.FC<{ f: Feuille }> = ({ f }) => {
   const plat = (f.f?.fr ?? 0) > 0.03, plein = !!f.carte || !!f.plein;
-  const o = useMemo(() => { const g = grille(NX, NY), m = matiere(plat), q = new THREE.Mesh(g, m); q.frustumCulled = false; q.userData.horsProfondeur = true; q.receiveShadow = true; return { g, m, q }; }, [plat]);
-  useEffect(() => () => { o.g.dispose(); o.m.dispose(); }, [o]);
+  const o = useMemo(() => { const g = grille(NX, NY), m = matiere(plat), q = new THREE.Mesh(g, m); q.frustumCulled = false; q.userData.horsProfondeur = true; q.receiveShadow = true; return { g, m, q, z: doublure(g), cle: "" }; }, [plat]);
+  useEffect(() => () => { o.g.dispose(); o.m.dispose(); o.z.geometry.dispose(); (o.z.material as THREE.Material).dispose(); }, [o]);
   const res = f.res ?? 2.5, cle = `${cleDe(f.d, f.b)}|${res}`;
   const tex = garde(cle, () => peindre(toileDe(f.d, f.b), res), f.d.k === "q" ? 130 : 14, f.d.k === "q" ? "q" : "h");
   useLayoutEffect(() => {
@@ -74,26 +90,27 @@ const Papier: React.FC<{ f: Feuille }> = ({ f }) => {
     if (o.m.map !== tex) { const nu = !o.m.map; o.m.map = tex; if (nu) o.m.needsUpdate = true; }
     o.m.userData.u.uPlein.value = plein ? 1 : 0; o.m.userData.u.uLum.value = f.lum ?? 0.12;
     o.q.castShadow = f.ombre !== false; o.q.customDepthMaterial = plein ? profondeurPleine : undefined;
-    o.q.position.set(...f.p); o.q.rotation.set(f.rx ?? 0, f.ry ?? 0, f.rz ?? 0, "YXZ"); o.q.updateMatrixWorld();
+    o.q.position.set(...f.p); o.q.rotation.set(f.rx ?? 0, f.ry ?? 0, f.rz ?? 0, "YXZ"); o.q.updateMatrixWorld(); o.z.position.copy(o.q.position); o.z.rotation.copy(o.q.rotation); o.z.updateMatrixWorld();
+    const k2 = `${tex.uuid}|${plein}`; if (o.cle !== k2) { o.z.geometry.setIndex(cases(tex, C, plein)); o.cle = k2; }
   }, [f, o, tex, plein]);
-  return <primitive object={o.q} />;
+  return <><primitive object={o.q} /><primitive object={o.z} /></>;
 };
 const Bande: React.FC<{ r: Ruban }> = ({ r }) => {
-  const o = useMemo(() => { const g = new THREE.BufferGeometry(), m = matiere(false), q = new THREE.Mesh(g, m); q.frustumCulled = false; q.userData.horsProfondeur = true; q.receiveShadow = true; return { g, m, q }; }, []);
-  useEffect(() => () => { o.g.dispose(); o.m.dispose(); }, [o]);
+  const o = useMemo(() => { const g = new THREE.BufferGeometry(), m = matiere(false), q = new THREE.Mesh(g, m); q.frustumCulled = false; q.userData.horsProfondeur = true; q.receiveShadow = true; return { g, m, q, z: doublure(g) }; }, []);
+  useEffect(() => () => { o.g.dispose(); o.m.dispose(); o.z.geometry.dispose(); (o.z.material as THREE.Material).dispose(); }, [o]);
   const tex = garde(`${r.t}|${r.b}`, () => { const t = peindre(toileR(r.t, r.b), 7); if (r.t === "trait") t.wrapS = THREE.RepeatWrapping; return t; }, 9, "r");
   useLayoutEffect(() => {
-    const n = r.pts.length, P: number[] = [], U: number[] = [], I: number[] = [], K = 4; let s = 0; const tot = r.pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - r.pts[i - 1][0], p[1] - r.pts[i - 1][1], p[2] - r.pts[i - 1][2]) : 0), 0) || 1, A = new THREE.Vector3(), N = new THREE.Vector3(), X = new THREE.Vector3();
+    const n = r.pts.length, P: number[] = [], U: number[] = [], I: number[] = [], J: number[] = [], K = 6; let s = 0; const tot = r.pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - r.pts[i - 1][0], p[1] - r.pts[i - 1][1], p[2] - r.pts[i - 1][2]) : 0), 0) || 1, A = new THREE.Vector3(), N = new THREE.Vector3(), X = new THREE.Vector3();
     r.pts.forEach((p, i) => {
       const a = r.pts[Math.max(0, i - 1)], b = r.pts[Math.min(n - 1, i + 1)]; if (i) s += Math.hypot(p[0] - r.pts[i - 1][0], p[1] - r.pts[i - 1][1], p[2] - r.pts[i - 1][2]);
       A.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(); N.set(...r.n[i]).normalize(); X.crossVectors(N, A).normalize();
       for (let k = 0; k <= K; k++) { const v = k / K - 0.5; P.push(p[0] + X.x * v * r.l, p[1] + X.y * v * r.l, p[2] + X.z * v * r.l); U.push(r.rep ? s / r.rep : s / tot, k / K); }
-      if (i) for (let k = 0; k < K; k++) { const c = i * (K + 1) + k, d = c - (K + 1); I.push(d, c, c + 1, d, c + 1, d + 1); }
+      if (i) for (let k = 0; k < K; k++) { const c = i * (K + 1) + k, d = c - (K + 1); I.push(d, c, c + 1, d, c + 1, d + 1); if (k > 0 && k < K - 1 && i > 1 && i < n - 1) J.push(d, c, c + 1, d, c + 1, d + 1); }
     });
-    o.g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); o.g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); o.g.setIndex(I); o.g.computeVertexNormals();
+    o.g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); o.g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); o.g.setIndex(I); o.g.computeVertexNormals(); for (const a of ["position", "normal"]) o.z.geometry.setAttribute(a, o.g.getAttribute(a)); o.z.geometry.setIndex(r.t === "trait" ? [] : J);
     if (o.m.map !== tex) { const nu = !o.m.map; o.m.map = tex; if (nu) o.m.needsUpdate = true; } o.m.userData.u.uDos.value = 1; o.m.userData.u.uLum.value = r.lum ?? 0.12; o.q.castShadow = r.ombre ?? r.t !== "trait"; o.m.polygonOffset = r.t === "trait"; o.m.polygonOffsetFactor = -2; o.m.polygonOffsetUnits = -2;
   }, [r, o, tex]);
-  return r.pts.length > 1 ? <primitive object={o.q} /> : null;
+  return r.pts.length > 1 ? <><primitive object={o.q} /><primitive object={o.z} /></> : null;
 };
 export const Papiers: React.FC<{ f: Feuille[]; r: Ruban[] }> = ({ f, r }) => <>{f.map((x) => <Papier key={x.id} f={x} />)}{r.map((x) => <Bande key={x.id} r={x} />)}</>;
 export type { V3 };

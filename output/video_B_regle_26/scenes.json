@@ -1,0 +1,477 @@
+{
+ "titre": "Dans ma ville, il est interdit de raccrocher le premier… Règle n°26",
+ "duree_s": 82.58,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 187,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Onze ans",
+   "debut_s": 0,
+   "fin_s": 2.96,
+   "texte": "Mon père est au téléphone depuis onze ans.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Mon père est au téléphone depuis onze ans.",
+     "debut_s": 0.11,
+     "fin_s": 2.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "debout",
+     "debut_s": 0,
+     "duree_s": 1.82,
+     "image": "IMAGE 0 — « Mon père est au téléphone depuis onze ans » : papa dort debout, combiné scotché à l'oreille, il tombe et le fil le retient comme une laisse ; Bilal le montre du bras, dépité ; recul franc"
+    },
+    {
+     "id": "oreille",
+     "debut_s": 1.82,
+     "duree_s": 1.08,
+     "image": "« Onze ans » (gros plan) : le combiné, le scotch, une toile d'araignée, une petite plante, le fil dans la barbe"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Il dort avec",
+   "debut_s": 2.96,
+   "fin_s": 9.47,
+   "texte": "Onze ans, frère. Il mange avec. Il dort avec. Moi, j'suis né, il était d'jà au téléphone.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Onze ans, frère. Il mange avec. Il dort avec. Moi, j'suis né, il était d'jà au téléphone.",
+     "debut_s": 2.96,
+     "fin_s": 9.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "douche",
+     "debut_s": 2.9,
+     "duree_s": 1.31,
+     "image": "« Il mange avec » (souvenir) : la douche, le combiné dans son sachet, la brosse dans l'autre main"
+    },
+    {
+     "id": "mange",
+     "debut_s": 4.2,
+     "duree_s": 1.08,
+     "image": "« Avec » (souvenir, même cadre) : il se penche, le combiné trempe dans la soupe"
+    },
+    {
+     "id": "dort",
+     "debut_s": 5.28,
+     "duree_s": 1.31,
+     "image": "« Il dort avec » : vu d'en haut, le combiné a son petit oreiller"
+    },
+    {
+     "id": "ne",
+     "debut_s": 6.59,
+     "duree_s": 2.82,
+     "image": "« Moi, j'suis né, il était d'jà au téléphone » : la maternité, papa jeune berce Bilal, le combiné à l'oreille ; le bébé attrape le fil"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Règle n°26",
+   "debut_s": 9.47,
+   "fin_s": 16.62,
+   "texte": "C'est la règle n°26, dans ma ville. T'as pas l'droit d'raccrocher le premier. Sinon, l'autre… il t'oublie.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "C'est la règle n°26, dans ma ville. T'as pas l'droit d'raccrocher le premier. Sinon, l'autre… il t'oublie.",
+     "debut_s": 9.47,
+     "fin_s": 16.56
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 9.41,
+     "duree_s": 2.46,
+     "image": "« C'est la règle n°26, dans ma ville » : le panneau, combiné jaune barré ; Bilal arrive et s'arrête dessous"
+    },
+    {
+     "id": "raccroche",
+     "debut_s": 11.87,
+     "duree_s": 1.96,
+     "image": "« T'as pas l'droit d'raccrocher le premier » : un couple main dans la main, un seul fil rouge entre leurs deux combinés ; il raccroche en souriant"
+    },
+    {
+     "id": "oublie",
+     "debut_s": 13.83,
+     "duree_s": 2.73,
+     "image": "« Sinon, l'autre… il t'oublie » : elle le regarde comme un inconnu, lâche sa main ; sur la photo, il s'efface"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Bonjour monsieur",
+   "debut_s": 16.62,
+   "fin_s": 23.31,
+   "texte": "Le boulanger, il a raccroché au nez d'son meilleur pote. Le lendemain : Bonjour monsieur. On s'connaît ?",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Le boulanger, il a raccroché au nez d'son meilleur pote. Le lendemain :",
+     "debut_s": 16.62,
+     "fin_s": 21.25
+    },
+    {
+     "qui": "pote",
+     "texte": "Bonjour monsieur. On s'connaît ?",
+     "debut_s": 21.26,
+     "fin_s": 23.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "nez",
+     "debut_s": 16.56,
+     "duree_s": 3.54,
+     "image": "« Le boulanger, il a raccroché au nez d'son meilleur pote » : il claque le combiné ; en face, le regard du pote se vide, le souvenir s'efface"
+    },
+    {
+     "id": "bonjour",
+     "debut_s": 20.1,
+     "duree_s": 3.15,
+     "image": "LE POTE : « Bonjour monsieur. On s'connaît ? » : les bras grands ouverts, le boulanger reçoit une poignée de main"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Les fils",
+   "debut_s": 23.31,
+   "fin_s": 28.21,
+   "texte": "Du coup, ici, personne raccroche. Y'a des fils partout. Faut lever les pieds.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Du coup, ici, personne raccroche. Y'a des fils partout. Faut lever les pieds.",
+     "debut_s": 23.31,
+     "fin_s": 28.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "coup",
+     "debut_s": 23.25,
+     "duree_s": 2.38,
+     "image": "« Du coup, ici, personne raccroche » : toute la rue au téléphone, une forêt de fils tire-bouchon, Bilal marche dessous"
+    },
+    {
+     "id": "pieds",
+     "debut_s": 25.64,
+     "duree_s": 2.51,
+     "image": "« Y'a des fils partout. Faut lever les pieds » : Bilal et le facteur enjambent, mamie saute à la corde, un chien s'emmêle"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Personne, mange",
+   "debut_s": 28.21,
+   "fin_s": 35.5,
+   "texte": "Mais mon père, lui, il parle jamais. Il écoute. J'lui d'mande : c'est qui ? Personne. Mange.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Mais mon père, lui, il parle jamais. Il écoute. J'lui d'mande : c'est qui ?",
+     "debut_s": 28.21,
+     "fin_s": 33.22
+    },
+    {
+     "qui": "papa",
+     "texte": "Personne. Mange.",
+     "debut_s": 33.24,
+     "fin_s": 35.25
+    }
+   ],
+   "plans": [
+    {
+     "id": "jamais",
+     "debut_s": 28.15,
+     "duree_s": 3.31,
+     "image": "« Mais mon père, lui, il parle jamais. Il écoute » : à table, puis lentement vers le combiné : la membrane tremble"
+    },
+    {
+     "id": "qui",
+     "debut_s": 31.45,
+     "duree_s": 3.99,
+     "image": "BILAL : « C'est qui ? » PAPA : « Personne. Mange. » : l'assiette glisse vers lui, la question reste sur la table"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "La nuit",
+   "debut_s": 35.5,
+   "fin_s": 45.49,
+   "texte": "Alors une nuit, il dormait. J'ai pris l'téléphone. Allô ? … T'es qui, toi ? J'suis son fils. Et toi ? Son frère.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Alors une nuit, il dormait. J'ai pris l'téléphone. Allô ?",
+     "debut_s": 35.5,
+     "fin_s": 39.75
+    },
+    {
+     "qui": "tonton",
+     "texte": "… T'es qui, toi ?",
+     "debut_s": 40.39,
+     "fin_s": 41.63
+    },
+    {
+     "qui": "bilal",
+     "texte": "J'suis son fils. Et toi ?",
+     "debut_s": 41.7,
+     "fin_s": 43.71
+    },
+    {
+     "qui": "tonton",
+     "texte": "Son frère.",
+     "debut_s": 43.97,
+     "fin_s": 45.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "nuit",
+     "debut_s": 35.44,
+     "duree_s": 3.38,
+     "image": "« Alors une nuit, il dormait. J'ai pris l'téléphone » : sur la pointe des pieds, il décolle le combiné, un petit bout de barbe vient avec"
+    },
+    {
+     "id": "allo",
+     "debut_s": 38.83,
+     "duree_s": 1.5,
+     "image": "« Allô ? » : la voix file dans le fil jaune, au-dessus des toits de la ville endormie"
+    },
+    {
+     "id": "coupe",
+     "debut_s": 40.33,
+     "duree_s": 3.58,
+     "image": "TONTON : « … T'es qui, toi ? » BILAL : « J'suis son fils. Et toi ? » : les deux bouts du même fil dans une seule image"
+    },
+    {
+     "id": "frere",
+     "debut_s": 43.91,
+     "duree_s": 1.52,
+     "image": "TONTON : « Son frère. » : même cuisine, même calendrier, même chose impossible (écho de l'image 0)"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Onze ans qu'ils boudent",
+   "debut_s": 45.49,
+   "fin_s": 54.18,
+   "texte": "J'savais même pas qu'il avait un frère. Ils s'étaient embrouillés. Onze ans qu'ils s'font la gueule. Et onze ans… qu'y'en a pas un qui raccroche.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "J'savais même pas qu'il avait un frère. Ils s'étaient embrouillés. Onze ans qu'ils s'font la gueule. Et onze ans… qu'y'en a pas un qui raccroche.",
+     "debut_s": 45.49,
+     "fin_s": 53.73
+    }
+   ],
+   "plans": [
+    {
+     "id": "savais",
+     "debut_s": 45.43,
+     "duree_s": 1.96,
+     "image": "« J'savais même pas qu'il avait un frère » : sous le calendrier, une photo : deux petits garçons, un seul téléphone jouet"
+    },
+    {
+     "id": "gueule",
+     "debut_s": 47.39,
+     "duree_s": 3.08,
+     "image": "« Ils s'étaient embrouillés. Onze ans qu'ils s'font la gueule » : dos à dos, un mur entre eux, les saisons défilent aux fenêtres, les barbes poussent"
+    },
+    {
+     "id": "aucun",
+     "debut_s": 50.46,
+     "duree_s": 3.65,
+     "image": "« Et onze ans qu'y'en a pas un qui raccroche » : ensemble, ils approchent le combiné du socle, hésitent… et le remettent à l'oreille"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Des pâtes",
+   "debut_s": 54.18,
+   "fin_s": 59,
+   "texte": "Alors j'ai dit un truc. Un seul. Dimanche, on mange des pâtes.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Alors j'ai dit un truc. Un seul. Dimanche, on mange des pâtes.",
+     "debut_s": 54.18,
+     "fin_s": 58.65
+    }
+   ],
+   "plans": [
+    {
+     "id": "truc",
+     "debut_s": 54.12,
+     "duree_s": 2.54,
+     "image": "« Alors j'ai dit un truc. Un seul » : Bilal, le combiné à deux mains, le petit doigt dans le fil ; papa dort derrière"
+    },
+    {
+     "id": "pates",
+     "debut_s": 56.66,
+     "duree_s": 2.29,
+     "image": "« Dimanche, on mange des pâtes » : à l'autre bout, tonton baisse la tête, tout doucement"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Dimanche",
+   "debut_s": 59,
+   "fin_s": 67.08,
+   "texte": "Et dimanche, ça a sonné. Il était là. Avec son téléphone. Bon… on raccroche ? Pas l'premier.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Et dimanche, ça a sonné. Il était là. Avec son téléphone.",
+     "debut_s": 59,
+     "fin_s": 63.33
+    },
+    {
+     "qui": "tonton",
+     "texte": "Bon… on raccroche ?",
+     "debut_s": 63.58,
+     "fin_s": 65.52
+    },
+    {
+     "qui": "papa",
+     "texte": "Pas l'premier.",
+     "debut_s": 65.68,
+     "fin_s": 66.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "sonne",
+     "debut_s": 58.94,
+     "duree_s": 2,
+     "image": "« Et dimanche, ça a sonné » : la cloche s'agite, papa sursaute, Bilal court à la porte"
+    },
+    {
+     "id": "la",
+     "debut_s": 60.94,
+     "duree_s": 2.58,
+     "image": "« Il était là. Avec son téléphone » : la porte s'ouvre : tonton, la valise, son combiné, et son fil qui a traversé tout le quartier"
+    },
+    {
+     "id": "bon",
+     "debut_s": 63.52,
+     "duree_s": 3.5,
+     "image": "TONTON : « Bon… on raccroche ? » PAPA : « Pas l'premier. » : face à face, les deux socles sur la valise"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Ensemble",
+   "debut_s": 67.08,
+   "fin_s": 71.75,
+   "texte": "Ben ensemble, alors. Un. Deux. Trois.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Ben ensemble, alors. Un. Deux. Trois.",
+     "debut_s": 67.08,
+     "fin_s": 71.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "ensemble",
+     "debut_s": 67.02,
+     "duree_s": 3.23,
+     "image": "BILAL : « Ben ensemble, alors. Un. Deux. » : il lève les bras comme un chef d'orchestre, les deux combinés descendent d'un cran"
+    },
+    {
+     "id": "trois",
+     "debut_s": 70.25,
+     "duree_s": 1.44,
+     "image": "EFFET — « Trois ! » : raccrochés ensemble ; un silence ; puis tous les fils de la ville se détachent et sautent en tire-bouchons"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Pas de premier",
+   "debut_s": 71.75,
+   "fin_s": 74.89,
+   "texte": "En même temps. Comme ça, y'a pas d'premier.",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "En même temps. Comme ça, y'a pas d'premier.",
+     "debut_s": 71.75,
+     "fin_s": 74.54
+    }
+   ],
+   "plans": [
+    {
+     "id": "temps",
+     "debut_s": 71.69,
+     "duree_s": 0.92,
+     "image": "EFFET — « En même temps » : la rue entière, un feu d'artifice de tire-bouchons au ralenti ; les gens lèvent la tête, se regardent, se reconnaissent"
+    },
+    {
+     "id": "calin",
+     "debut_s": 72.62,
+     "duree_s": 2.21,
+     "image": "« Comme ça, y'a pas d'premier » : ils se serrent dans les bras ; la barbe de papa garde la forme du fil"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 74.89,
+   "fin_s": 81.54,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°27. Et toi, c'est qui qu'tu devrais rappeler ?",
+   "repliques": [
+    {
+     "qui": "bilal",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°27. Et toi, c'est qui qu'tu devrais rappeler ?",
+     "debut_s": 74.89,
+     "fin_s": 81.29
+    }
+   ],
+   "plans": [
+    {
+     "id": "abonne",
+     "debut_s": 74.83,
+     "duree_s": 4.27,
+     "image": "« Abonne-toi, et t'es d'la ville. Demain, règle n°27 » : la table du dimanche, un plat énorme de pâtes tire-bouchon, les deux combinés sur leur petit oreiller"
+    },
+    {
+     "id": "question",
+     "debut_s": 79.1,
+     "duree_s": 3.44,
+     "image": "« Et toi, c'est qui qu'tu devrais rappeler ? » : Bilal nous tend un combiné, la question reste en suspens ; derrière, les deux frères rient"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est qui qu'tu devrais rappeler ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°27."
+}

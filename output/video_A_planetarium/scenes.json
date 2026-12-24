@@ -1,0 +1,446 @@
+{
+ "titre": "Ma mamie dévisse les étoiles… et y'en a une qu'elle m'interdit de toucher",
+ "duree_s": 78.55,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 196,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Elle dévisse",
+   "debut_s": 0,
+   "fin_s": 2.85,
+   "texte": "Ma mamie, elle dévisse les étoiles.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Ma mamie, elle dévisse les étoiles.",
+     "debut_s": 0.11,
+     "fin_s": 2.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "devisse",
+     "debut_s": 0,
+     "duree_s": 1.57,
+     "image": "Mamie dévisse une étoile énorme, le vide dessous"
+    },
+    {
+     "id": "pop",
+     "debut_s": 1.57,
+     "duree_s": 1.22,
+     "image": "L'étoile sort du ciel"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Trois mille",
+   "debut_s": 2.85,
+   "fin_s": 12.15,
+   "texte": "Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Elle grimpe, elle tourne, et hop. C'est son métier. Le ciel du planétarium, c'est trois mille ampoules. Y'en a une qui grille ? C'est elle qui monte.",
+     "debut_s": 2.85,
+     "fin_s": 12.09
+    }
+   ],
+   "plans": [
+    {
+     "id": "recule",
+     "debut_s": 2.79,
+     "duree_s": 1.83,
+     "image": "La caméra recule : un planétarium"
+    },
+    {
+     "id": "tourne",
+     "debut_s": 4.62,
+     "duree_s": 1.45,
+     "image": "Elle visse la neuve, et hop"
+    },
+    {
+     "id": "trois",
+     "debut_s": 6.07,
+     "duree_s": 3.66,
+     "image": "Son métier, trois mille ampoules"
+    },
+    {
+     "id": "grille",
+     "debut_s": 9.72,
+     "duree_s": 2.36,
+     "image": "Une étoile grille, elle monte"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Peur de rien",
+   "debut_s": 12.15,
+   "fin_s": 15.62,
+   "texte": "Elle a soixante-dix-neuf ans, wesh. Elle a peur de rien.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Elle a soixante-dix-neuf ans, wesh. Elle a peur de rien.",
+     "debut_s": 12.15,
+     "fin_s": 15.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "age",
+     "debut_s": 12.09,
+     "duree_s": 1.94,
+     "image": "Soixante-dix-neuf ans, sur un pied"
+    },
+    {
+     "id": "sandwich",
+     "debut_s": 14.03,
+     "duree_s": 1.53,
+     "image": "Un sandwich, les pieds dans le vide"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Sauf une",
+   "debut_s": 15.62,
+   "fin_s": 22.91,
+   "texte": "Et moi, j'ai l'droit d'toutes les toucher. Sauf une. La toute p'tite, au-dessus d'la porte. Pas celle-là, ma puce.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et moi, j'ai l'droit d'toutes les toucher. Sauf une. La toute p'tite, au-dessus d'la porte.",
+     "debut_s": 15.62,
+     "fin_s": 20.9
+    },
+    {
+     "qui": "mamie",
+     "texte": "Pas celle-là, ma puce.",
+     "debut_s": 20.91,
+     "fin_s": 22.68
+    }
+   ],
+   "plans": [
+    {
+     "id": "toucher",
+     "debut_s": 15.56,
+     "duree_s": 2.21,
+     "image": "Le droit de toutes les toucher"
+    },
+    {
+     "id": "sauf",
+     "debut_s": 17.77,
+     "duree_s": 3.08,
+     "image": "Sauf une, au-dessus de la porte"
+    },
+    {
+     "id": "pasCelle",
+     "debut_s": 20.85,
+     "duree_s": 2,
+     "image": "Pas celle-là, ma puce"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Samedi",
+   "debut_s": 22.91,
+   "fin_s": 30.36,
+   "texte": "J'savais pas pourquoi. Et puis samedi… deux cents personnes dans la salle. Mamie tout en haut. Et là… clac.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "J'savais pas pourquoi. Et puis samedi… deux cents personnes dans la salle. Mamie tout en haut. Et là… clac.",
+     "debut_s": 22.91,
+     "fin_s": 30.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "photo",
+     "debut_s": 22.85,
+     "duree_s": 1.41,
+     "image": "La photo de papi dans la caisse"
+    },
+    {
+     "id": "samedi",
+     "debut_s": 24.26,
+     "duree_s": 2.97,
+     "image": "Samedi, deux cents personnes"
+    },
+    {
+     "id": "enHaut",
+     "debut_s": 27.23,
+     "duree_s": 4.36,
+     "image": "Mamie tout en haut, et clac"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Plus rien",
+   "debut_s": 30.36,
+   "fin_s": 34.15,
+   "texte": "Panne de courant. Plus d'ciel. Plus rien.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Panne de courant. Plus d'ciel. Plus rien.",
+     "debut_s": 30.36,
+     "fin_s": 33.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "plusCiel",
+     "debut_s": 31.59,
+     "duree_s": 2.5,
+     "image": "Plus de ciel : elle serre le barreau"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Elle respire",
+   "debut_s": 34.15,
+   "fin_s": 41.31,
+   "texte": "Et dans l'noir, j'l'ai entendue. Elle respirait super fort. Maya ? Maya, t'es où ?",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et dans l'noir, j'l'ai entendue. Elle respirait super fort.",
+     "debut_s": 34.15,
+     "fin_s": 38.35
+    },
+    {
+     "qui": "mamie",
+     "texte": "Maya ? Maya, t'es où ?",
+     "debut_s": 38.51,
+     "fin_s": 40.96
+    }
+   ],
+   "plans": [
+    {
+     "id": "entendue",
+     "debut_s": 34.09,
+     "duree_s": 2.13,
+     "image": "Maya l'entend dans le noir"
+    },
+    {
+     "id": "respire",
+     "debut_s": 36.22,
+     "duree_s": 2.23,
+     "image": "Elle respire trop fort"
+    },
+    {
+     "id": "mayaOu",
+     "debut_s": 38.45,
+     "duree_s": 2.8,
+     "image": "Maya, t'es où ?"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "La pile",
+   "debut_s": 41.31,
+   "fin_s": 53.37,
+   "texte": "La p'tite étoile, d'habitude, elle s'éteint jamais. Elle est sur pile. C'est mon papi qui l'avait mise. Parce que ma mamie… elle a peur du noir. Depuis toujours. Et la pile, elle était morte.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "La p'tite étoile, d'habitude, elle s'éteint jamais. Elle est sur pile. C'est mon papi qui l'avait mise. Parce que ma mamie… elle a peur du noir. Depuis toujours. Et la pile, elle était morte.",
+     "debut_s": 41.31,
+     "fin_s": 52.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "jamais",
+     "debut_s": 41.25,
+     "duree_s": 4.06,
+     "image": "La petite étoile ne s'éteint jamais"
+    },
+    {
+     "id": "papi",
+     "debut_s": 45.31,
+     "duree_s": 1.65,
+     "image": "Papi qui l'avait mise"
+    },
+    {
+     "id": "noir",
+     "debut_s": 46.96,
+     "duree_s": 3.85,
+     "image": "Elle a peur du noir, depuis toujours"
+    },
+    {
+     "id": "morte",
+     "debut_s": 50.81,
+     "duree_s": 2.5,
+     "image": "Et la pile, elle était morte"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Un petit point",
+   "debut_s": 53.37,
+   "fin_s": 56.89,
+   "texte": "Alors j'ai allumé mon téléphone. Un p'tit point.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Alors j'ai allumé mon téléphone. Un p'tit point.",
+     "debut_s": 53.37,
+     "fin_s": 56.73
+    }
+   ],
+   "plans": [
+    {
+     "id": "allume",
+     "debut_s": 53.31,
+     "duree_s": 2.32,
+     "image": "J'ai allumé mon téléphone"
+    },
+    {
+     "id": "point",
+     "debut_s": 55.63,
+     "duree_s": 1.2,
+     "image": "Un petit point dans tout le noir"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Deux cents",
+   "debut_s": 56.89,
+   "fin_s": 62.89,
+   "texte": "Et à côté, un gamin, il a allumé l'sien. Et l'autre. Et l'autre. Deux cents.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et à côté, un gamin, il a allumé l'sien. Et l'autre. Et l'autre. Deux cents.",
+     "debut_s": 56.89,
+     "fin_s": 62.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "gamin",
+     "debut_s": 56.83,
+     "duree_s": 4.46,
+     "image": "Un gamin allume le sien"
+    },
+    {
+     "id": "effet",
+     "debut_s": 61.29,
+     "duree_s": 1.54,
+     "image": "Deux cents étoiles s'allument en bas"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Le ciel en bas",
+   "debut_s": 62.89,
+   "fin_s": 69.35,
+   "texte": "Elle a r'gardé. Le ciel, il était en bas. Eh ben… vous êtes tous là.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Elle a r'gardé. Le ciel, il était en bas.",
+     "debut_s": 62.89,
+     "fin_s": 66.1
+    },
+    {
+     "qui": "mamie",
+     "texte": "Eh ben… vous êtes tous là.",
+     "debut_s": 66.45,
+     "fin_s": 68.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "regarde",
+     "debut_s": 62.83,
+     "duree_s": 1.26,
+     "image": "Elle a regardé"
+    },
+    {
+     "id": "enBas",
+     "debut_s": 64.09,
+     "duree_s": 2.3,
+     "image": "Le ciel, il était en bas"
+    },
+    {
+     "id": "tousLa",
+     "debut_s": 66.39,
+     "duree_s": 2.9,
+     "image": "Vous êtes tous là"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Une deuxième",
+   "debut_s": 69.35,
+   "fin_s": 74.43,
+   "texte": "Le lendemain, j'ai changé la pile. Et j'en ai vissé une deuxième. Juste à côté.",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Le lendemain, j'ai changé la pile. Et j'en ai vissé une deuxième. Juste à côté.",
+     "debut_s": 69.35,
+     "fin_s": 74.09
+    }
+   ],
+   "plans": [
+    {
+     "id": "lendemain",
+     "debut_s": 69.29,
+     "duree_s": 2.17,
+     "image": "Le lendemain, la pile"
+    },
+    {
+     "id": "deuxieme",
+     "debut_s": 71.46,
+     "duree_s": 2.91,
+     "image": "Une deuxième, juste à côté"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 74.43,
+   "fin_s": 77.52,
+   "texte": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?",
+   "repliques": [
+    {
+     "qui": "maya",
+     "texte": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?",
+     "debut_s": 74.43,
+     "fin_s": 77.27
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 74.37,
+     "duree_s": 4.15,
+     "image": "Et toi, c'est qui, ta petite lumière ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, c'est qui, ta p'tite lumière dans l'noir ?"
+}

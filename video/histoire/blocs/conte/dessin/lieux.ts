@@ -50,7 +50,7 @@ function chambreNoah(L: ListeO, nuit: boolean): void {
   // bureau à gauche, chaise, étagère, tapis
   const B = tr(null, [-2.95, 0, 1.0], [0, PI / 2, 0]); table(L, B, [2.2, 1.12, 0.95], "#D89A58", "bois", "bureau"); pot(L, [-3.12, 1.12, 0.3], 1); pileLivres(L, [-3.05, 1.12, 1.65], 4, 2); chaise(L, tr(null, [-2.8, 0, 2.75], [0, -PI / 2 + 0.7, 0]), ASSISE(EN) + 0.1, "#E8604A", "tole");
   for (const [y, g] of [[2.5, 0], [3.4, 5]] as const) { bx(L, [-3.27, y, 1.0], [0.4, 0.08, 1.9], "#D89A58", "bois", undefined, null, undefined, N); for (let i = 0; i < 9; i++) bx(L, [-3.3, y + 0.24 + 0.05 * alea(i + g), 0.2 + i * 0.12], [0.26, 0.4 + 0.1 * alea(i + g), 0.1], ["#E8604A", "#FFC848", "#58B6A8", "#5A7AD8", "#F2E6D0"][(i + g) % 5], "papier", undefined, null, undefined, N); S(L, [-3.28, y + 0.22, 1.6], [0.32, 0.32, 0.32], g ? "#F5832A" : "#58B6A8"); }
-  tapis(L, [0.1, 0, 0.9], [3.1, 2.7], "#F0C060", "#E8896A"); for (const [x, z, a] of [[1.2, 2.05, 0.3], [1.58, 2.3, 0.75]] as const) { bx(L, [x, 0.04, z], [0.27, 0.07, 0.52], "#FFF6E8", "cuir", [0, a, 0], null, undefined, N); bx(L, [x - 0.04 * Math.sin(a), 0.14, z - 0.04 * Math.cos(a)], [0.24, 0.16, 0.38], "#E8604A", "tissu", [0, a, 0], null, undefined, N); }
+  tapis(L, [0.1, 0, 0.9], [3.1, 2.7], "#F0C060", "#E8896A"); for (const [x, z, a] of [[1.18, 2.2, 0.42], [1.62, 2.06, 0.56]] as const) { bx(L, [x, 0.04, z], [0.27, 0.07, 0.52], "#FFF6E8", "cuir", [0, a, 0], null, undefined, N); bx(L, [x - 0.04 * Math.sin(a), 0.14, z - 0.04 * Math.cos(a)], [0.24, 0.16, 0.38], "#E8604A", "tissu", [0, a, 0], null, undefined, N); }
 }
 /** Un bout de ruban adhésif de couleur sur chaque feuille du mur. */
 // ------------------------------------------------------------------ La chambre de Zoé

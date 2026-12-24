@@ -1,0 +1,512 @@
+{
+ "titre": "J'ai des sous-titres sous la tête… et ils disent LA VÉRITÉ 😂",
+ "duree_s": 62.91,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 115,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "La vérité",
+   "debut_s": 0,
+   "fin_s": 3.02,
+   "texte": "J'ai des sous-titres. Et ils disent la vérité !",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "J'ai des sous-titres. Et ils disent la vérité !",
+     "debut_s": 0.11,
+     "fin_s": 3
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.22,
+     "image": "« J'ai des sous-titres » : dans la glace, sourire forcé ; la barre AU SECOURS tremble sous son menton, la caméra arrive en coup de fouet"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.22,
+     "duree_s": 1.74,
+     "image": "« Et… » : il appuie dessus de tout son poids, elle remonte comme un ressort"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Toute la ville",
+   "debut_s": 3.02,
+   "fin_s": 7.88,
+   "texte": "Wesh, c'est écrit, là, sous ma tête ! Et c'est pas qu'moi, chef. C'est TOUTE la ville.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Wesh, c'est écrit, là, sous ma tête ! Et c'est pas qu'moi, chef. C'est TOUTE la ville.",
+     "debut_s": 3.02,
+     "fin_s": 7.77
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 2.96,
+     "duree_s": 2.23,
+     "image": "il la montre du doigt : elle écrit ce qu'il pense"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.18,
+     "duree_s": 1.19,
+     "image": "la porte s'ouvre : dehors, un passant porte la sienne, J'AI FAIM"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 6.37,
+     "duree_s": 1.45,
+     "image": "« C'est toute la ville » : la place entière ; deux passants, une seule barre pour deux"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le pull",
+   "debut_s": 7.88,
+   "fin_s": 14.17,
+   "texte": "Oh, mais il est magnifique, ton pull ! Tata… j'sais lire.",
+   "repliques": [
+    {
+     "qui": "tata",
+     "texte": "Oh, mais il est magnifique, ton pull !",
+     "debut_s": 7.88,
+     "fin_s": 10.69
+    },
+    {
+     "qui": "sacha",
+     "texte": "Tata… j'sais lire.",
+     "debut_s": 11.9,
+     "fin_s": 14.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 7.82,
+     "duree_s": 2.25,
+     "image": "« Il est magnifique, ton pull » : tata applaudit, Sacha tire sur sa laine"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 10.07,
+     "duree_s": 1.77,
+     "image": "silence ; la barre de tata claque : ON DIRAIT UN TAPIS"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 11.84,
+     "duree_s": 2.27,
+     "image": "il regarde le vrai tapis : c'est le même motif ; il montre la barre"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Pas de question bête",
+   "debut_s": 14.17,
+   "fin_s": 19.71,
+   "texte": "Y'a pas d'question bête, Sacha. Monsieur, c'est écrit d'ssous.",
+   "repliques": [
+    {
+     "qui": "prof",
+     "texte": "Y'a pas d'question bête, Sacha.",
+     "debut_s": 14.17,
+     "fin_s": 16.13
+    },
+    {
+     "qui": "sacha",
+     "texte": "Monsieur, c'est écrit d'ssous.",
+     "debut_s": 17.34,
+     "fin_s": 19.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 14.11,
+     "duree_s": 0.98,
+     "image": "« Y a pas de question bête » : Sacha lève le doigt, la classe derrière"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 15.09,
+     "duree_s": 2.18,
+     "image": "le prof, seul ; sa barre : SI. … CELLE-LÀ."
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 17.28,
+     "duree_s": 2.38,
+     "image": "toute la classe rit ; le prof se cache les yeux"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Ça vous va bien",
+   "debut_s": 19.71,
+   "fin_s": 25.18,
+   "texte": "Ah, ça vous va super bien ! Ah ouais ? À l'envers ?",
+   "repliques": [
+    {
+     "qui": "vendeuse",
+     "texte": "Ah, ça vous va super bien !",
+     "debut_s": 19.71,
+     "fin_s": 21.98
+    },
+    {
+     "qui": "sacha",
+     "texte": "Ah ouais ? À l'envers ?",
+     "debut_s": 23.19,
+     "fin_s": 24.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 19.65,
+     "duree_s": 1.86,
+     "image": "« Il vous va très bien » : le pantalon, poches dehors"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 21.52,
+     "duree_s": 1.61,
+     "image": "la vendeuse, seule ; sa barre : C'EST À L'ENVERS"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 23.13,
+     "duree_s": 1.99,
+     "image": "il regarde ses poches, puis nous"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Momo",
+   "debut_s": 25.18,
+   "fin_s": 30.13,
+   "texte": "T'inquiète, frérot, j't'attends ! Y'a écrit qu't'es parti, gros.",
+   "repliques": [
+    {
+     "qui": "momo",
+     "texte": "T'inquiète, frérot, j't'attends !",
+     "debut_s": 25.18,
+     "fin_s": 27.14
+    },
+    {
+     "qui": "sacha",
+     "texte": "Y'a écrit qu't'es parti, gros.",
+     "debut_s": 28.27,
+     "fin_s": 30.07
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 25.12,
+     "duree_s": 1.48,
+     "image": "« J'arrive ! » : Momo sautille à l'arrêt de bus"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 26.6,
+     "duree_s": 1.61,
+     "image": "il file ; sa barre reste suspendue : J'SUIS DÉJÀ PARTI"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 28.21,
+     "duree_s": 1.86,
+     "image": "il parle à la barre toute seule"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le chat",
+   "debut_s": 30.13,
+   "fin_s": 33.89,
+   "texte": "Même mon chat. Miaou.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Même mon chat.",
+     "debut_s": 30.13,
+     "fin_s": 31.47
+    },
+    {
+     "qui": "chat",
+     "texte": "Miaou.",
+     "debut_s": 31.48,
+     "fin_s": 32.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 30.07,
+     "duree_s": 1.35,
+     "image": "même le chat a sa barre"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 31.42,
+     "duree_s": 2.41,
+     "image": "« Miaou. » ; la barre se déroule, très lentement : C'EST MOI, L'CHEF"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "L'écharpe",
+   "debut_s": 33.89,
+   "fin_s": 38.8,
+   "texte": "Alors j'ai mis une écharpe. J'parle plus. J'pense plus. J'suis tranquille.",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Alors j'ai mis une écharpe. J'parle plus. J'pense plus. J'suis tranquille.",
+     "debut_s": 33.89,
+     "fin_s": 38.64
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 33.83,
+     "duree_s": 1.55,
+     "image": "cinq tours d'écharpe, bien serrés ; la caméra tourne avec lui"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 35.38,
+     "duree_s": 1.01,
+     "image": "il marche comme un robot ; derrière, la décapotable de la sœur"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 36.39,
+     "duree_s": 1.01,
+     "image": "gros plan : quelque chose pousse sous la laine"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 37.4,
+     "duree_s": 1.34,
+     "image": "« …tranquille. » : de la tête aux pieds, il tient bon"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Lise",
+   "debut_s": 38.8,
+   "fin_s": 42.99,
+   "texte": "Salut, Sacha ! Ça va ? Ouais… tranquille.",
+   "repliques": [
+    {
+     "qui": "lise",
+     "texte": "Salut, Sacha ! Ça va ?",
+     "debut_s": 38.8,
+     "fin_s": 40.76
+    },
+    {
+     "qui": "sacha",
+     "texte": "Ouais… tranquille.",
+     "debut_s": 40.95,
+     "fin_s": 42.83
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 38.74,
+     "duree_s": 2.15,
+     "image": "Lise arrive, au ralenti ; « Tu fais quoi samedi ? »"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 40.89,
+     "duree_s": 0.78,
+     "image": "il se fige ; la barre pousse"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 41.66,
+     "duree_s": 1.26,
+     "image": "gros plan : l'écharpe gonfle"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Elle tombe",
+   "debut_s": 42.99,
+   "fin_s": 47.24,
+   "texte": "Non. Non non non. L'écharpe, elle tombe !",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Non. Non non non. L'écharpe, elle tombe !",
+     "debut_s": 42.99,
+     "fin_s": 46.11
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 42.93,
+     "duree_s": 1.4,
+     "image": "« Rien ! » : l'écharpe glisse"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 44.32,
+     "duree_s": 1.24,
+     "image": "elle se déroule toute seule jusqu'à terre"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 45.57,
+     "duree_s": 1.61,
+     "image": "la barre jaillit, géante, au-dessus de la rue ; tout le monde lève la tête"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La pub",
+   "debut_s": 47.24,
+   "fin_s": 51.72,
+   "texte": "C'est… c'est une pub. Ah ouais ?",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "C'est… c'est une pub.",
+     "debut_s": 47.24,
+     "fin_s": 49.43
+    },
+    {
+     "qui": "lise",
+     "texte": "Ah ouais ?",
+     "debut_s": 50.56,
+     "fin_s": 51.58
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 47.18,
+     "duree_s": 0.97,
+     "image": "« C'est… » : il cherche"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 48.15,
+     "duree_s": 2.35,
+     "image": "« …une pub ! » ; la barre se retourne et corrige"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 50.5,
+     "duree_s": 1.17,
+     "image": "elle se dégonfle sous son menton ; « T'as fini ? »"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Moi aussi",
+   "debut_s": 51.72,
+   "fin_s": 59.04,
+   "texte": "Moi, j'm'en fiche, hein. Franchement… la vérité, des fois, c'est pas mal.",
+   "repliques": [
+    {
+     "qui": "lise",
+     "texte": "Moi, j'm'en fiche, hein.",
+     "debut_s": 51.72,
+     "fin_s": 53.29
+    },
+    {
+     "qui": "sacha",
+     "texte": "Franchement… la vérité, des fois, c'est pas mal.",
+     "debut_s": 54.99,
+     "fin_s": 58.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 51.66,
+     "duree_s": 0.83,
+     "image": "« Moi, j'm'en fiche. » : elle regarde ailleurs"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 52.49,
+     "duree_s": 2.43,
+     "image": "sa barre à elle, toute petite : J'SUIS COIFFÉE POUR TOI ; puis MOI AUSSI"
+    },
+    {
+     "id": "s12p3",
+     "debut_s": 54.93,
+     "duree_s": 1.24,
+     "image": "il respire enfin"
+    },
+    {
+     "id": "s12p4",
+     "debut_s": 56.17,
+     "duree_s": 2.82,
+     "image": "ils repartent côte à côte, la ville et ses barres derrière eux"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 59.04,
+   "fin_s": 61.87,
+   "texte": "Et toi, y'aurait écrit quoi, sous ta tête ?",
+   "repliques": [
+    {
+     "qui": "sacha",
+     "texte": "Et toi, y'aurait écrit quoi, sous ta tête ?",
+     "debut_s": 59.04,
+     "fin_s": 61.62
+    }
+   ],
+   "plans": [
+    {
+     "id": "s13p1",
+     "debut_s": 58.98,
+     "duree_s": 1.28,
+     "image": "« Et toi, ta barre, là, tout de suite… »"
+    },
+    {
+     "id": "s13p2",
+     "debut_s": 60.27,
+     "duree_s": 2.61,
+     "image": "il voit sa propre barre (METS UN COM', STP), la cache, sourit : AU SECOURS, la boucle"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, y'aurait écrit quoi, sous ta tête ?"
+}

@@ -164,7 +164,7 @@ export function toileZoe(b: number, o: { bras?: boolean; ouverts?: number; clign
   return { w: 120, h: 150, ops: M.ops, dx: 0, dy: 0, nc };
 }
 /** Un bras de la Zoé dessinée (ruban plat) : de l'épaule (x = 0) au bout des doigts. */
-export function toileBras(b: number, manche: string = CR.peau): Toile { const M = new Main(23, b, 1.3); M.colorie([[0, 4], [84, 5], [84, 17], [0, 18]], manche, { ang: 0.8, a: 0.62, fond: 0.6, dep: 0.8 }); for (const y of [4, 18]) M.trait([[-2, y], [40, y + 0.6], [86, y + (y > 10 ? -1 : 1)]], CR.noir, 1.8); mainP(M, 90, 11, 0, 1.2, 5); return { w: 104, h: 22, ops: M.ops, dx: 0, dy: 0 }; }
+export function toileBras(b: number, manche: string = CR.peau): Toile { const M = new Main(23, b, 1.3); M.colorie([[0, 4], [84, 5], [84, 17], [0, 18]], manche, { ang: 0.8, a: 0.62, fond: 0.6, dep: 0.8 }); for (const y of [4, 18]) M.trait([[-2, y], [40, y + 0.6], [86, y + (y > 10 ? -1 : 1)]], CR.noir, 1.8); mainP(M, 90, 11, 0, 1.2, 5); for (const o of M.ops) for (let i = 1; i < o.p.length; i += 2) o.p[i] += 5; return { w: 112, h: 32, ops: M.ops, dx: 0, dy: 0 }; }
 /** Un morceau de trait rouge gras (se répète le long du mur). */
 export function toileTrait(b: number, c: string = CR.rouge): Toile { const M = new Main(29, b); for (let i = 0; i < 5; i++) M.trait([[-6, 5 + 3.2 * i], [30, 5.4 + 3.2 * i], [70, 4.6 + 3.2 * i], [106, 5 + 3.2 * i]], c, 3.6, { base: 1.1, a: 0.85 }); return { w: 100, h: 22, ops: M.ops, dx: 0, dy: 0 }; }
 /** Le bonhomme en pointillé, sans visage : la place de celui qui regarde. */

@@ -2,9 +2,9 @@
  * « Règle n°30 » (dessin) — ce que font les dessins : le premier (trois bras, une jambe trop courte), l'armée des quarante, le soleil et le chien de la rue, les feuilles du mur, la Zoé dessinée. PUR.
  * Tout ce qui est dessiné avance à 8 images par seconde (`huit`) et son trait bout (`bout`) ; seul le papier en vol se déplie en douceur, à 30.
  */
-import { cleDe, toileDe, type Dess, type Feuille, type Forme, type PoseP, type Ruban } from "./papiers";
-import { MURP, PGF, Z_ETR, coup, fait, mainLance, pageDonnee, pageHaute, pageJambe, pagePire, vol } from "./acteurs";
-import { CHEMIN, CORB_C, CORB_N, E, H, HTZ, LCH, MUR, PI, POUB, TABZ, UC, XFR, XPR, ZMUR, ZR, alea, borne, bout, huit, k01, lisse, mel, surChemin, trace, type Donnees, type V3 } from "./histoire";
+import { cadreDe, cleDe, toileDe, type Dess, type Feuille, type Forme, type PoseP, type Ruban } from "./papiers";
+import { MURP, PGF, Z_ETR, coup, fait, mainLance, pageDonnee, pageHaute, pageJambe, pageNez, pagePire, vol } from "./acteurs";
+import { CHEMIN, CORB_C, CORB_N, E, H, HC, HTZ, LCH, MUR, PI, POUB, TABZ, UC, XFR, XPR, ZMUR, ZR, alea, borne, bout, huit, k01, lisse, mel, surChemin, trace, type Donnees, type V3 } from "./histoire";
 import { HCB } from "./objets";
 
 const REPOS: PoseP = { bras: [2.45, 0.62, -0.42], bouche: "sourire", sourcils: "haut" };
@@ -34,6 +34,12 @@ export function armeePlaces(): Place[] {
   return (places = R);
 }
 const SEQ = [0, 0, 2, 2, 1, 1, 2, 2];
+/** La case du mur du « sans nez ». */
+const SNEZ = MUR.findIndex((m) => m.i === 5);
+/** Aucune feuille ne traverse le plafond du couloir : on la descend juste assez. */
+function sousPlafond(f: Feuille): void {
+  if (f.p[1] < 0.3) return; const C = cadreDe(f), z = f.rz ?? 0, haut = Math.max(...C.x.flatMap((x) => C.y.map((y) => x * Math.sin(z) + y * Math.cos(z)))) * Math.abs(Math.cos(f.rx ?? 0)) + 0.5 * Math.abs(Math.sin(f.rx ?? 0)); f.p[1] = Math.min(f.p[1], HC - 0.14 - haut);
+}
 /** Une feuille de l'armée à l'instant T : boule, vol, dépliage, atterrissage, puis coucou. */
 function soldat(d: Donnees, T: number, q: Place, n: number, salut = 1): Feuille | null {
   const e = E(d), t0 = e.vol + 0.34 * alea(n * 7 + 1) - 0.14 * borne((q.p[2] + 2) / 5), dur = 0.62 + 0.14 * alea(n * 3), u = (T - t0) / dur; if (u <= 0) return null; const s0: V3 = [CORB_C[0], HCB + 0.2, CORB_C[2]];
@@ -63,7 +69,7 @@ export function mur(d: Donnees, T: number, tout: boolean, salut: boolean): Feuil
 
 // ------------------------------------------------------------------ Qui est là, à quel moment
 const cacheF = new WeakMap<Donnees, { T: number; f: Feuille[] }>();
-export const feuilles = (d: Donnees, T: number): Feuille[] => { const c = cacheF.get(d); if (c && c.T === T) return c.f; const f = T >= 200 ? affiche(T) : joue(d, T); cacheF.set(d, { T, f }); return f; };
+export const feuilles = (d: Donnees, T: number): Feuille[] => { const c = cacheF.get(d); if (c && c.T === T) return c.f; const f = T >= 200 ? affiche(T) : joue(d, T); if (T < 200 && COUL.has(H.seg(d, T))) f.forEach(sousPlafond); cacheF.set(d, { T, f }); return f; };
 const page = (id: string, p: V3, s: [number, number], o: Partial<Feuille> = {}, n = 1): Feuille => ({ id, d: { k: "page", n: Math.round(n * 14) / 14 }, b: 0, p, carte: s, f: { cb: 0.22 }, lum: 0.14, res: 5, ...o });
 export const FRIGO: Array<[number, number, number]> = [[31, -0.36, 2.3], [20, 0.02, 2.36], [37, 0.4, 2.28], [35, -0.4, 1.02], [23, 0.34, 1.0], [26, -0.02, 0.98]];
 function joue(d: Donnees, T: number): Feuille[] {
@@ -92,17 +98,18 @@ function joue(d: Donnees, T: number): Feuille[] {
     case "quarante": return [...armee(d, T), premier(T, coucou3(T), [-1.02, 0, 1.25], 0.42, { e: 0.92, lum: 0.3 })];
     case "pompier": return armee(d, T, (q) => q.p[2] < 0.1 && !(q.vole && q.p[1] < 2), { 0: { i: 0, p: [-0.42, 0, 1.6], ry: 0.12, e: 0.86 } });
     case "maison": return armee(d, T, (q) => q.p[2] < -1.4 && q.i !== 1 && !(q.vole && q.p[1] < 2) && q.i !== 13, { 2: { i: 2, p: [-0.62, 0, -0.3], ry: 0.16, e: 1.0 }, 3: { i: 3, p: [-0.72, 0, -1.75], ry: 0.1, e: 0.95 } });
-    case "vole": { const f = vol(d, T), g = vol(d, T + 0.05); return [...armee(d, T, (q) => q.i !== 1 && q.p[2] < 1.5), { id: "q1", d: { k: "q", i: 1 }, b: SEQ[Math.floor(T * 8 + 1e-4) % 8], p: f, ry: 0.5 - (g[0] - f[0]) * 5, rx: -0.12, rz: 0.2 + (g[1] - f[1]) * 5, e: 1.0, f: { cb: 0.5, ond: 0.09, ph: T * 13 }, lum: 0.3, res: 4 }]; }
+    case "vole": { const f = vol(d, T), g = vol(d, T + 0.05); return [...armee(d, T, (q) => q.i !== 1 && q.p[2] < 1.5), { id: "q1", d: { k: "q", i: 1 }, b: SEQ[Math.floor(T * 8 + 1e-4) % 8], p: f, ry: 0.5 - (g[0] - f[0]) * 5, rx: -0.12, rz: 0.2 + (g[1] - f[1]) * 5, e: 0.88, f: { cb: 0.5, ond: 0.09, ph: T * 13 }, lum: 0.3, res: 4 }]; }
     case "mais": case "voit": { const L: Array<[number, number, number, number]> = [[4, -1.32, 2.25, 0.86], [0, 1.28, 2.2, 0.84], [12, 1.5, 3.3, 0.94], [36, -1.5, 3.35, 0.94], [21, -0.78, 4.35, 0.95], [18, 0.82, 4.4, 1.1], [9, 1.55, 5.3, 1.15], [38, -1.5, 5.35, 1.2], [15, 0.0, 5.7, 0.92]]; return L.map(([i, x, z, s], n) => ({ id: `q${i}`, d: { k: "q", i } as Dess, b: (Math.floor(T * 8 + 1e-4) + n) % 2, p: [x, 0, z] as V3, ry: PI + x * 0.3, rz: 0.03 * Math.sin(q8 * 3 + n), e: s, f: { cb: n % 2 ? 0.3 : -0.3, pli: 0.05, ond: 0.015, ph: q8 * 4 + n }, lum: 0.2, res: 2.5 })); }
     case "bensi": return [premier(T, { bras: [2.62, 0.4, -0.4], bouche: "sourire", sourcils: "haut", regard: [0, 0.1] }, [0, 0, -1.2], 0.02, { lum: 0.4, res: 10 }), ...armee(d, T, (q) => q.p[2] < -6.4 && !q.vole)];
     case "couronne": { const C: Array<[number, number]> = [[10, -1.35], [18, 0], [4, 1.35]]; return [...C.map(([i, x], n) => { const y = 2.02 / hautCour(i); return { id: `q${i}`, d: { k: "q", i } as Dess, b: (Math.floor(T * 8 + 1e-4) + n) % 2, p: [x, 0, -1.6 - 0.1 * (n % 2)] as V3, ry: -x * 0.06, e: y, f: { cb: 0.26, ond: 0.01, ph: q8 * 4 }, lum: 0.26, res: 6 }; }), ...armee(d, T, (q) => q.p[2] < -6.4 && !q.vole)]; }
     case "jours": { const S: Array<[number, number, number, number]> = [[7, 0.98, 2.5, -0.05], [22, 1.74, 2.42, 0.06], [34, 2.5, 2.52, -0.04]]; return [...S.map(([i, x, y, r], n) => v(i, { id: `m${n}`, p: [x, y, -2.6], rz: r, carte: [0.66, 0.78] })), { id: "nuit", d: { k: "q", i: 19 }, b: 0, p: [1.66, 1.125, -0.35], rx: -PI / 2 + 0.03, rz: 0.3, carte: [0.44, 0.53], f: { cb: 0.12 }, lum: 0.1, res: 4 }]; }
-    case "colle": case "unparun": case "nez": return mur(d, T, false, false);
+    case "colle": case "unparun": return mur(d, T, false, false);
+    case "nez": return [...mur(d, T, false, false).filter((f) => f.id !== `mur${SNEZ}`), { id: "snez", d: { k: "q", i: 5 }, b: 0, p: pageNez(T), ry: -0.12, rz: 0.03 * Math.sin(T * 2.6), carte: [0.86, 1.02], f: { cb: 0.2, ond: 0.008, ph: T * 3 }, lum: 0.14, res: 6 }];
     case "tour": case "cape": { const n = p === "tour" ? mel(0.1, 0.96, H.k(d, T)) : 0.97, cape = p === "cape" ? mel(0.12, 1, H.k(d, T) ** 0.8) : 0; return [{ id: "page", d: { k: "pageZoe", n: Math.round(n * 12) / 12 - 0.001, cape: Math.round(cape * 12) / 12 }, b: 0, p: [TABZ[0], HTZ + 0.012, TABZ[2] + 0.1], rx: -PI / 2, rz: -0.05, carte: [0.68, 0.94], f: {}, lum: 0.12, res: 7 }]; }
     case "pire": { const c = pagePire(d, T); return [{ id: "page", d: { k: "pageZoe" }, b: 0, p: c, rx: -0.1, rz: 0.03 * Math.sin(T * 3), carte: [0.88, 1.21], f: { cb: 0.24, ond: 0.01, ph: T * 4 }, lum: 0.16, res: 6 }]; }
     case "moi": return [{ id: "page", d: { k: "pageZoe" }, b: 0, p: [TABZ[0] + 0.1, 0.56, 1.6], rx: -0.42, carte: [0.62, 0.86], f: { cb: 0.22 }, lum: 0.14, res: 6 }];
     case "sorti": case "bras": return dehors(d, T, p);
-    case "abonne": return [...mur(d, T, true, true), { id: "toi", d: { k: "toi" }, b: bout(T), p: [0.62, 1.18, 0.3], rx: -0.06, rz: 0.03 * Math.sin(T * 3), carte: [0.9, 1.3], f: { cb: 0.22, ond: 0.01, ph: T * 4 }, lum: 0.2, res: 6 }];
+    case "abonne": return [...mur(d, T, true, true), { id: "toi", d: { k: "toi" }, b: bout(T), p: [0.62, 0.93, 0.3], rx: -0.06, rz: 0.03 * Math.sin(T * 3), carte: [0.9, 1.2], f: { cb: 0.22, ond: 0.01, ph: T * 4 }, lum: 0.2, res: 6 }];
     default: return mur(d, T, true, true);
   }
 }
@@ -139,8 +146,8 @@ function brasPlat(T: number, s: 1 | -1, k: number, leve: number): { pts: V3[]; n
 export function rubans(d: Donnees, T: number): Ruban[] {
   const R: Ruban[] = [], p = T >= 210 ? "poub" : T >= 200 ? "affiche" : H.seg(d, T), ou = T >= 210 ? "" : T >= 200 ? "couloir" : COUL.has(p) ? "couloir" : "";
   if (ou === "couloir") { const s = trace(d, T); if (s > 0.2) { const pts: V3[] = [], n: V3[] = []; let a = 0; for (let i = 0; i < CHEMIN.length; i++) { if (i) a += Math.hypot(CHEMIN[i].p[0] - CHEMIN[i - 1].p[0], CHEMIN[i].p[1] - CHEMIN[i - 1].p[1], CHEMIN[i].p[2] - CHEMIN[i - 1].p[2]); if (a > s) break; pts.push(CHEMIN[i].p); n.push(CHEMIN[i].n); } const f = surChemin(s); if (s < LCH) { pts.push(f.p); n.push(f.n); } R.push({ id: "trait", t: "trait", b: bout(T), pts: pts.map((q, i) => [q[0] + n[i][0] * 0.016, q[1], q[2] + n[i][2] * 0.016]), n, l: 0.13, rep: 0.62, lum: 0.18 }); } }
-  if (p === "bras") { const e = E(d), k = k01(T, e.serre - 0.35, e.clos), l = 0.35 + 0.45 * k01(T, e.c("bras") - 0.1, e.c("bras") + 0.3); for (const s of [1, -1] as const) { const b = brasPlat(T, s, k, l); R.push({ id: `bras${s}`, t: "bras", b: bout(T, s + 1), ...b, l: 0.36, lum: 0.3 }); } }
-  if (p === "derriere" || p === "poub") { const M = p === "poub", g = M ? 1 : k01(T, E(d).gonfle, E(d).gonfle + 0.4), c = M ? CORB_N : CORB_C, B: Array<[number, number, number, number]> = M ? [[-0.12, 0.28, -0.22, 1.3]] : [[-0.2, 0.1, -0.5, 0.7], [0.16, 0.12, 0.45, 0.8], [0.02, -0.12, 0.05, 0.92]]; B.forEach(([x, z, pen, l], i) => { const h = l * g; if (h < 0.1) return; const pts: V3[] = [], n: V3[] = [], w = 0.22 * Math.sin(huit(T) * 9 + i * 2); for (let j = 0; j <= 14; j++) { const u = j / 14; pts.push([c[0] + x + pen * u * u * h + w * u * u * 0.6, c[1] + HCB * 0.42 + (h + 0.42) * u, c[2] + z + 0.05 * u]); n.push([0, 0, 1]); } R.push({ id: `main${i}`, t: "manche", b: bout(T, i), pts, n, l: M ? 0.36 : 0.3, lum: 0.34 }); }); }
+  if (p === "bras") { const e = E(d), k = k01(T, e.serre - 0.35, e.clos), l = 0.35 + 0.45 * k01(T, e.c("bras") - 0.1, e.c("bras") + 0.3); for (const s of [1, -1] as const) { const b = brasPlat(T, s, k, l); R.push({ id: `bras${s}`, t: "bras", b: bout(T, s + 1), ...b, l: 0.52, lum: 0.3 }); } }
+  if (p === "derriere" || p === "poub") { const M = p === "poub", g = M ? 1 : k01(T, E(d).gonfle, E(d).gonfle + 0.4), c = M ? CORB_N : CORB_C, B: Array<[number, number, number, number]> = M ? [[-0.12, 0.28, -0.22, 1.3]] : [[-0.2, 0.1, -0.5, 0.7], [0.16, 0.12, 0.45, 0.8], [0.02, -0.12, 0.05, 0.92]]; B.forEach(([x, z, pen, l], i) => { const h = l * g; if (h < 0.1) return; const pts: V3[] = [], n: V3[] = [], w = 0.22 * Math.sin(huit(T) * 9 + i * 2); for (let j = 0; j <= 14; j++) { const u = j / 14; pts.push([c[0] + x + pen * u * u * h + w * u * u * 0.6, c[1] + (M ? 0.06 : HCB * 0.42) + (h + (M ? 0.75 : 0.42)) * u, c[2] + z + 0.05 * u]); n.push([0, 0, 1]); } R.push({ id: `main${i}`, t: "manche", b: bout(T, i), pts, n, l: M ? 0.52 : 0.42, lum: 0.34 }); }); }
   return R;
 }
 const COUL = new Set(["couloir", "attend", "scritch", "mur", "bout", "salut", "boite", "elle", "derriere", "quarante", "pompier", "vole", "maison", "mais", "bensi", "voit", "couronne"]);
