@@ -108,6 +108,7 @@ import { PLANS_NUAGELOUE } from "./conte/nuageloue/plans";
 import { PLANS_GARANTIE } from "./conte/garantie/plans";
 import { PLANS_HOQUET } from "./conte/hoquet/plans";
 import { PLANS_SOUSTITRES } from "./conte/soustitres/plans";
+import { PLANS_FLOUE } from "./conte/floue/plans";
 import { PLANS_CAVA } from "./conte/cava/plans";
 import { PLANS_PIGEON } from "./conte/pigeon/plans";
 import { PLANS_PULL } from "./conte/pull/plans";
@@ -239,6 +240,7 @@ export function plansBruts(miseEnScene?: string, episode?: string): PlanGen[] {
   if (nom === "garantie") return PLANS_GARANTIE;
   if (nom === "hoquet") return PLANS_HOQUET;
   if (nom === "soustitres") return PLANS_SOUSTITRES;
+  if (nom === "floue") return PLANS_FLOUE;
   if (nom === "cava") return PLANS_CAVA;
   if (nom === "pigeon") return PLANS_PIGEON;
   if (nom === "pull") return PLANS_PULL;

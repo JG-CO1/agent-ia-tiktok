@@ -1,13 +1,14 @@
 {
  "relu": [
   "Six planches (une image par plan ou presque, 233 images) relues en entier : enseignes et dates lisibles (17 janvier 1942, 25 février 1964 Miami, 8 mars 1971 New York, 30 octobre 1974 Kinshasa, 19 juillet 1996), sous-titres dans la zone, aucun visage caché par un sous-titre.",
-  "Dix changements brusques signalés par les mesures ont été regardés image par image : sept sont voulus (gros plans soudains, projecteur qui s'éteint), trois étaient de vrais défauts, corrigés (voir ci-dessous)."
+  "Les changements brusques signalés par les mesures ont été regardés image par image ; le trajet de la caméra a ensuite été contrôlé par calcul sur toute la vidéo : quatre vrais défauts trouvés, tous corrigés (voir ci-dessous)."
  ],
  "corrections": [
   "58 morceaux recalculés après la règle « personnages entiers dans le cadre », puis recollés et réencodés.",
   "1:33, couloir du lycée : la lumière au sol naissait en noir pendant une demi-seconde ; elle avance maintenant depuis la porte qui s'ouvre.",
   "3:36, titre mondial à Miami : un chapeau lancé passait devant l'objectif juste avant la coupe ; aucun objet ne frôle plus la caméra.",
-  "5:13, stade de Kinshasa : la caméra traversait le mur du dernier étage pendant une seconde ; elle part maintenant devant le mur."
+  "5:13, stade de Kinshasa : la caméra traversait le mur du dernier étage pendant une seconde ; elle part maintenant devant le mur.",
+  "2:32, New York : la caméra reculait à travers une borne d'incendie qui remplissait l'écran ; la borne est maintenant sur le trottoir d'en face."
  ],
  "limites": [
   "La voix, enregistrée avant la consigne sur le langage dosé, garde quelques tournures familières ; elle n'a pas été refaite pour ne pas dépenser de crédits.",

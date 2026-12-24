@@ -122,11 +122,11 @@ function palier(): ListeO {
 export const affichePorte = (): ReturnType<typeof texPorte> => texPorte();
 
 // ------------------------------------------------------------------ La chambre de Papi
-function chambre(): ListeO {
+function chambre(affiche = true): ListeO {
   const L = liste();
   sol(L, 0, 0.6, 10, 9, "#9A5E3A", "parquet"); for (let i = 0; i < 9; i++) bx(L, [-4.4 + i * 1.1, -0.018, 0.6], [0.05, 0.05, 9], "#73402A", "parquet", undefined, null, undefined, false); tapis(L, [0.2, 0, 0.35], [3.8, 2.6], "#2E6A8A", "#F2D08A");
   mur(L, [-4, -2.6], [4, -2.6], 6.6, { c: "#C98A3E", k: "platre", plinthe: "#7A4228", soubassement: { h: 1.4, c: "#8A4E30", k: "bois" } }); papier(L, [0, 4.1, -2.43], 8, 5.2, "#D09A4A", "#C0843A"); for (const s of [-1, 1]) mur(L, s < 0 ? [-3.6, 6] : [3.6, -2.6], s < 0 ? [-3.6, -2.6] : [3.6, 6], 6.6, { c: "#B87A38", k: "platre", plinthe: "#7A4228" });
-  vitre(L, [1.55, 3.95, -2.42], 1.5, 2.0, false, "#B8384A"); cadre(L, [-1.15, 4.75, -2.4], 0, [1.6, 1.9], texSemaine(), "#5A3A22");
+  vitre(L, [1.55, 3.95, -2.42], 1.5, 2.0, false, "#B8384A"); if (affiche) cadre(L, [-1.15, 4.75, -2.4], 0, [1.6, 1.9], texSemaine(), "#5A3A22"); bx(L, [0, 6.66, 1.6], [7.4, 0.16, 8.4], "#A8743A", "platre", undefined, null, undefined, false);
   // fauteuil à oreilles
   const M = repere(FAUTEUIL, RF), c = "#8A2E3E", B = (p: V3, s: V3, k: string, r?: V3, nom: string | false = false) => bx(L, p, s, k, "tissu", r, M, undefined, nom);
   B([0, H_FAUT / 2 - 0.03, -0.12], [1.12, H_FAUT - 0.12, 0.8], nuance(c, 0.86), undefined, "fauteuil"); B([0, H_FAUT - 0.05, -0.06], [1.1, 0.16, 0.84], c, undefined, "~assise"); B([0, 1.45, -0.62], [1.42, 2.3, 0.26], nuance(c, 1.06), [-0.06, 0, 0], "~dossier"); for (const s of [-1, 1]) { B([s * 0.76, 0.52, 0.04], [0.26, 1.0, 1.24], nuance(c, 0.94), undefined, "accoudoir"); B([s * 0.76, 1.06, 0.06], [0.32, 0.14, 1.3], nuance(c, 1.15), undefined, false); B([s * 0.74, 2.05, -0.42], [0.16, 0.9, 0.44], c, [0, 0, 0], false); }
@@ -152,4 +152,4 @@ function coin(ou: "plante" | "photos"): ListeO {
   }
   return L;
 }
-export const fixe = memoLieu((ou) => (ou === "multi" ? multi() : ou === "rue" ? rue() : ou === "cafe" ? cafe() : ou === "porte" ? palier() : ou === "papi" ? chambre() : ou === "plante" || ou === "photos" ? coin(ou) : ou === "noir" ? liste() : salon(ou as "salon")));
+export const fixe = memoLieu((ou) => (ou === "multi" ? multi() : ou === "rue" ? rue() : ou === "cafe" ? cafe() : ou === "porte" ? palier() : ou === "papi" ? chambre() : ou === "papimini" ? chambre(false) : ou === "plante" || ou === "photos" ? coin(ou) : ou === "noir" ? liste() : salon(ou as "salon")));

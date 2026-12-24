@@ -147,7 +147,7 @@ function entree(c: Ctx): ActeurM[] {
   let q = b0; if (noeud > 0.01) q = saisir(P, 0, EP, q, { g: pt(sq.torse, [0.2 + tw, 0.9, 0.5]), d: pt(sq.torse, [-0.2 + tw, 0.92, 0.5]) }, noeud);
   // le plat de la main, d'avant en arrière, sur des cheveux qui n'existent pas
   const u = ((T - e.coiffe) / 0.42) % 1, s = lisse(Math.max(0, u)); if (co > 0.01) q = saisir(P, 0, EP, q, { d: pt(sq.tete, [-0.2, 0.98 + 0.05 * Math.sin(PI * s), mel(0.42, -0.3, s)]) }, co);
-  const goutte = Math.max(fen(T, e.parfum1 - 0.1, e.parfum1, e.parfum1 + 0.08, e.parfum1 + 0.2), fen(T, e.parfum2 - 0.1, e.parfum2, e.parfum2 + 0.08, e.parfum2 + 0.2)); if (pa_ > 0.01) q = saisir(P, 0, EP, q, { d: m3(pt(sq.torse, [-0.55, 1.16 + 0.05 * goutte, 0.42]), pt(sq.torse, [0.34, 1.12 + 0.05 * goutte, 0.62]), g2) }, pa_);
+  const goutte = Math.max(fen(T, e.parfum1 - 0.1, e.parfum1, e.parfum1 + 0.08, e.parfum1 + 0.2), fen(T, e.parfum2 - 0.1, e.parfum2, e.parfum2 + 0.08, e.parfum2 + 0.2)); if (pa_ > 0.01) q = saisir(P, 0, EP, q, { d: m3(pt(sq.torse, [-0.62, 0.92 + 0.05 * goutte, 0.44]), pt(sq.torse, [0.3, 0.8 + 0.05 * goutte, 0.62]), g2) }, pa_);
   const f = noeud > 0.5 ? F("bas", "haut", "pince", [0, 0.4]) : pa_ > 0.5 ? F("ferme", "haut", "sourire", [0, 0], ["joues"]) : F("joie", "haut", "sourire", [0, 0]);
   return [papi(c, P, 0, q, f, { ouv: 0, plus: (L, s_) => { if (pa_ > 0.1) { const M = tr(paume(s_, "d"), [0, -0.02, 0.1], [0, 0, 0]); bx(L, [0, 0.12, 0], [0.2, 0.24, 0.13], "#B45AD8", "lisse", undefined, M, undefined, false); cy(L, [0, 0.29, 0], [0.09, 0.1, 0.09], OR, "metal", undefined, M, undefined, false); sp(L, [0, 0.38, 0], [0.11, 0.11, 0.11], OR, "metal", undefined, M); } } })];
 }
