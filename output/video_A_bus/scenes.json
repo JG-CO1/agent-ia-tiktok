@@ -1,0 +1,446 @@
+{
+ "titre": "Tous les soirs, un bus s'arrête devant ma fenêtre… et y'a pas d'arrêt",
+ "duree_s": 71.34,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 196,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le bus",
+   "debut_s": 0,
+   "fin_s": 3.08,
+   "texte": "Tous les soirs, un bus s'arrête devant ma fenêtre.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Tous les soirs, un bus s'arrête devant ma fenêtre.",
+     "debut_s": 0.11,
+     "fin_s": 3.02
+    }
+   ],
+   "plans": [
+    {
+     "id": "face",
+     "debut_s": 0,
+     "duree_s": 1.23,
+     "image": "Un bus énorme pile à la fenêtre"
+    },
+    {
+     "id": "museau",
+     "debut_s": 1.23,
+     "duree_s": 1.79,
+     "image": "Papa essuie la buée du pare-brise"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Pas d'arrêt",
+   "debut_s": 3.08,
+   "fin_s": 8.38,
+   "texte": "Et y'a pas d'arrêt, devant ma fenêtre. J'te jure. Douze mètres de bus, sous ma chambre.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Et y'a pas d'arrêt, devant ma fenêtre. J'te jure. Douze mètres de bus, sous ma chambre.",
+     "debut_s": 3.08,
+     "fin_s": 8.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "arret",
+     "debut_s": 3.02,
+     "duree_s": 2.02,
+     "image": "Douze mètres de bus devant le pavillon"
+    },
+    {
+     "id": "douze",
+     "debut_s": 5.04,
+     "duree_s": 3.29,
+     "image": "Le voisin mesure les douze mètres"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "C'est mon père",
+   "debut_s": 8.38,
+   "fin_s": 14.96,
+   "texte": "C'est mon père. Il conduit l'bus de nuit. Quand j'me lève, il dort. Quand j'rentre, il part. On s'croise jamais.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "C'est mon père. Il conduit l'bus de nuit. Quand j'me lève, il dort. Quand j'rentre, il part. On s'croise jamais.",
+     "debut_s": 8.38,
+     "fin_s": 14.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "pere",
+     "debut_s": 8.32,
+     "duree_s": 2.21,
+     "image": "C'est mon père, il conduit le bus de nuit"
+    },
+    {
+     "id": "leve",
+     "debut_s": 10.53,
+     "duree_s": 4.36,
+     "image": "Il dort quand je me lève, il est parti quand je rentre"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Vingt heures douze",
+   "debut_s": 14.96,
+   "fin_s": 20.23,
+   "texte": "Alors à vingt heures douze, il s'gare. Trente secondes. Il m'fait coucou. Et il repart.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Alors à vingt heures douze, il s'gare. Trente secondes. Il m'fait coucou. Et il repart.",
+     "debut_s": 14.96,
+     "fin_s": 20.08
+    }
+   ],
+   "plans": [
+    {
+     "id": "gare",
+     "debut_s": 14.9,
+     "duree_s": 2.21,
+     "image": "Vingt heures douze, les phares arrivent"
+    },
+    {
+     "id": "mains",
+     "debut_s": 17.11,
+     "duree_s": 1.9,
+     "image": "Nos mains de chaque côté de la vitre"
+    },
+    {
+     "id": "repart",
+     "debut_s": 19.01,
+     "duree_s": 1.16,
+     "image": "Et il repart"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La honte",
+   "debut_s": 20.23,
+   "fin_s": 27.55,
+   "texte": "Sauf que mardi, y'avait mes potes. Ils étaient morts de rire. Et moi, j'ai crié : Arrête de t'arrêter ! Tu m'fous la honte !",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Sauf que mardi, y'avait mes potes. Ils étaient morts de rire. Et moi, j'ai crié : Arrête de t'arrêter ! Tu m'fous la honte !",
+     "debut_s": 20.23,
+     "fin_s": 27.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "potes",
+     "debut_s": 20.17,
+     "duree_s": 1.9,
+     "image": "Mardi, il y avait mes potes"
+    },
+    {
+     "id": "rire",
+     "debut_s": 22.08,
+     "duree_s": 1.52,
+     "image": "Morts de rire"
+    },
+    {
+     "id": "crie",
+     "debut_s": 23.6,
+     "duree_s": 2.13,
+     "image": "Arrête de t'arrêter !"
+    },
+    {
+     "id": "honte",
+     "debut_s": 25.73,
+     "duree_s": 1.75,
+     "image": "Sa main redescend"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Il est passé",
+   "debut_s": 27.55,
+   "fin_s": 33.36,
+   "texte": "Le lendemain, vingt heures douze. Le bus a ralenti. Et… il est passé.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Le lendemain, vingt heures douze. Le bus a ralenti. Et… il est passé.",
+     "debut_s": 27.55,
+     "fin_s": 32.82
+    }
+   ],
+   "plans": [
+    {
+     "id": "lendemain",
+     "debut_s": 27.49,
+     "duree_s": 2.13,
+     "image": "Le lendemain, il attend"
+    },
+    {
+     "id": "passe",
+     "debut_s": 29.62,
+     "duree_s": 4.59,
+     "image": "Le bus ralentit, et il passe"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Couru",
+   "debut_s": 33.36,
+   "fin_s": 38.65,
+   "texte": "J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
+     "debut_s": 33.36,
+     "fin_s": 38.4
+    }
+   ],
+   "plans": [
+    {
+     "id": "couru",
+     "debut_s": 34.21,
+     "duree_s": 0.91,
+     "image": "Il saute par la fenêtre"
+    },
+    {
+     "id": "chaussettes",
+     "debut_s": 35.12,
+     "duree_s": 1.83,
+     "image": "En chaussettes dans la neige"
+    },
+    {
+     "id": "effet",
+     "debut_s": 36.95,
+     "duree_s": 1.64,
+     "image": "La vague d'eau et de lumière"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "C'est toi",
+   "debut_s": 38.65,
+   "fin_s": 44.96,
+   "texte": "J'suis monté. Et là, y'a une dame, j'l'avais jamais vue d'ma vie : Oh ! C'est toi, Ilyan ?",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "J'suis monté. Et là, y'a une dame, j'l'avais jamais vue d'ma vie :",
+     "debut_s": 38.65,
+     "fin_s": 42.7
+    },
+    {
+     "qui": "dame",
+     "texte": "Oh ! C'est toi, Ilyan ?",
+     "debut_s": 42.79,
+     "fin_s": 44.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "monte",
+     "debut_s": 38.59,
+     "duree_s": 0.99,
+     "image": "Je suis monté"
+    },
+    {
+     "id": "dame",
+     "debut_s": 39.58,
+     "duree_s": 3.15,
+     "image": "Une dame que je n'avais jamais vue"
+    },
+    {
+     "id": "cestoi",
+     "debut_s": 42.73,
+     "duree_s": 2.16,
+     "image": "Oh ! C'est toi, Ilyan ?"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Tout le bus",
+   "debut_s": 44.96,
+   "fin_s": 50.5,
+   "texte": "Eh ! C'est lui, le but contre son camp ! Et alors, ton contrôle de maths ?",
+   "repliques": [
+    {
+     "qui": "gars",
+     "texte": "Eh ! C'est lui, le but contre son camp !",
+     "debut_s": 44.96,
+     "fin_s": 47.71
+    },
+    {
+     "qui": "dame",
+     "texte": "Et alors, ton contrôle de maths ?",
+     "debut_s": 47.76,
+     "fin_s": 49.98
+    }
+   ],
+   "plans": [
+    {
+     "id": "gars",
+     "debut_s": 44.9,
+     "duree_s": 2.8,
+     "image": "Le but contre son camp !"
+    },
+    {
+     "id": "maths",
+     "debut_s": 47.7,
+     "duree_s": 2.74,
+     "image": "Et alors, ton contrôle de maths ?"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le feu rouge",
+   "debut_s": 50.5,
+   "fin_s": 55.81,
+   "texte": "Tout l'bus connaissait mon prénom. Mon père, à chaque feu rouge… il parle de moi.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Tout l'bus connaissait mon prénom. Mon père, à chaque feu rouge… il parle de moi.",
+     "debut_s": 50.5,
+     "fin_s": 55.47
+    }
+   ],
+   "plans": [
+    {
+     "id": "prenom",
+     "debut_s": 50.44,
+     "duree_s": 1.68,
+     "image": "Tout le bus connaît mon prénom"
+    },
+    {
+     "id": "feu",
+     "debut_s": 52.11,
+     "duree_s": 2.13,
+     "image": "À chaque feu rouge, il parle de moi"
+    },
+    {
+     "id": "photos",
+     "debut_s": 54.25,
+     "duree_s": 1.5,
+     "image": "Les photos d'Ilyan sur le tableau de bord"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Pas arrêté",
+   "debut_s": 55.81,
+   "fin_s": 62.29,
+   "texte": "J'voulais pas t'foutre la honte. J'ai rien dit. J'me suis assis d'vant. Et on a fait toute la ligne.",
+   "repliques": [
+    {
+     "qui": "papa",
+     "texte": "J'voulais pas t'foutre la honte.",
+     "debut_s": 55.81,
+     "fin_s": 57.66
+    },
+    {
+     "qui": "ilyan",
+     "texte": "J'ai rien dit. J'me suis assis d'vant. Et on a fait toute la ligne.",
+     "debut_s": 58,
+     "fin_s": 61.75
+    }
+   ],
+   "plans": [
+    {
+     "id": "retro",
+     "debut_s": 55.75,
+     "duree_s": 2.19,
+     "image": "Papa dans le rétroviseur"
+    },
+    {
+     "id": "assis",
+     "debut_s": 57.94,
+     "duree_s": 2.1,
+     "image": "Assis devant, à côté de lui"
+    },
+    {
+     "id": "ligne",
+     "debut_s": 60.04,
+     "duree_s": 2.19,
+     "image": "On a fait toute la ligne"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Tout le monde",
+   "debut_s": 62.29,
+   "fin_s": 67.22,
+   "texte": "Maintenant, à vingt heures douze, il s'arrête encore. Et c'est tout l'bus qui m'fait coucou.",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Maintenant, à vingt heures douze, il s'arrête encore. Et c'est tout l'bus qui m'fait coucou.",
+     "debut_s": 62.29,
+     "fin_s": 66.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "encore",
+     "debut_s": 62.23,
+     "duree_s": 2.67,
+     "image": "Il s'arrête encore, 20 h 12"
+    },
+    {
+     "id": "tous",
+     "debut_s": 64.9,
+     "duree_s": 2.27,
+     "image": "Tout le bus me fait coucou"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "La question",
+   "debut_s": 67.22,
+   "fin_s": 70.31,
+   "texte": "Et toi, qui c'est qui parle de toi, quand t'es pas là ?",
+   "repliques": [
+    {
+     "qui": "ilyan",
+     "texte": "Et toi, qui c'est qui parle de toi, quand t'es pas là ?",
+     "debut_s": 67.22,
+     "fin_s": 70.06
+    }
+   ],
+   "plans": [
+    {
+     "id": "question",
+     "debut_s": 67.16,
+     "duree_s": 4.15,
+     "image": "Et toi, qui parle de toi quand t'es pas là ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, qui c'est qui parle de toi, quand t'es pas là ?"
+}

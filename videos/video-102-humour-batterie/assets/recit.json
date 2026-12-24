@@ -1,0 +1,314 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "batterie",
+  "episode": "humour-batterie",
+  "id": "humour-batterie",
+  "titre": "DANS MA VILLE, TOUT LE MONDE A UNE BATTERIE SUR LA TÊTE… MOI, JE SUIS À 3 % 😂",
+  "publication": {
+    "titre": "Dans ma ville, tout le monde a une batterie sur la tête… moi, je suis à 3 % 😂",
+    "bio": [
+      "Ici, t'as pas sommeil. T'as plus de batterie. Et tout le monde voit ton pourcentage.",
+      "C'est le réveillon, y'a tout le monde, et moi, je suis à trois pour cent."
+    ],
+    "question": "Et toi, frérot, là, t'es à combien de batterie ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Reveillon",
+      "#Batterie",
+      "#Drole",
+      "#Wesh"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'suis à trois pour cent. Et y'a pas d'prise.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon grand-père fait une mise à jour depuis mardi."
+    },
+    {
+      "texte": "Ma pote s'est branchée sur moi. Voleuse."
+    },
+    {
+      "texte": "Ici, tu dors pas. Tu charges."
+    },
+    {
+      "texte": "Il est 23h59. J'suis à un pour cent."
+    }
+  ],
+  "twist": "Dans la ville de Jade (héroïne), tout le monde a une batterie sur la tête et tout le monde voit ton pourcentage. C'est le réveillon, elle est à trois pour cent. Le café n'a qu'une prise et il y a la queue ; le chargeur du serveur n'est pas le bon ; Papi fait une mise à jour depuis mardi ; sa pote Lina se branche sur elle en douce ; Tata, elle, est toujours à cent pour cent et elle veut danser. Jade passe en mode économie d'énergie : elle devient grise, elle bouge au ralenti, elle ne dit plus que « ouais ». Elle tient. Dix, neuf, huit… trois, deux… et à une seconde de minuit : écran noir. Bip. Réveil : le premier janvier, seize heures. Personne n'est moqué, aucun humour d'autorité.",
+  "cloture": "Et toi, frérot, là, t'es à combien d'batterie ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "batterie",
+    "prise",
+    "chargeur",
+    "réveillon",
+    "minuit",
+    "cent",
+    "Papi",
+    "Tata"
+  ],
+  "mots_rouges": [
+    "trois",
+    "un",
+    "PAS",
+    "voleuse",
+    "mardi",
+    "seize",
+    "MOI"
+  ],
+  "voix_persos": {
+    "jade": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "pote": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.64
+    },
+    "serveur": {
+      "voice_id": "jsScnYkNNda9Q1NES5nn",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.64
+    },
+    "papi": {
+      "voice_id": "t2969wgUwHbBoVCZNHRU",
+      "vitesse": 0.95,
+      "stabilite": 0.42,
+      "style": 0.5
+    },
+    "tata": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.14,
+      "stabilite": 0.28,
+      "style": 0.72
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.04,
+  "scenes": [
+    {
+      "titre": "Trois pour cent",
+      "texte": "J'suis à trois pour cent ! Et y'a pas d'prise !",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "J'suis à trois pour cent ! Et y'a pas d'prise !",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "La batterie",
+      "texte": "Dans ma ville, tout l'monde a une batterie sur la tête. T'es fatigué ? Ça s'voit. Moi, c'est l'réveillon, y'a cinquante personnes chez moi… et j'suis dans l'rouge.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Dans ma ville, tout l'monde a une batterie sur la tête. T'es fatigué ? Ça s'voit. Moi, c'est l'réveillon, y'a cinquante personnes chez moi… et j'suis dans l'rouge.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "La prise",
+      "texte": "Chef, t'as pas une prise, s'te plaît ? Y'en a une. Mais y'a la queue. La queue ?! Ils dorment tous !",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Chef, t'as pas une prise, s'te plaît ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "serveur",
+          "texte": "Y'en a une. Mais y'a la queue.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "jade",
+          "texte": "La queue ?! Ils dorment tous !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le chargeur",
+      "texte": "Et un chargeur ? Ouais. Mais c'est pas l'bon embout. C'est JAMAIS l'bon embout.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Et un chargeur ?",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "serveur",
+          "texte": "Ouais. Mais c'est pas l'bon embout.",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "jade",
+          "texte": "C'est JAMAIS l'bon embout.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Papi",
+      "texte": "J'vais voir mon papi. Papi ? Papi, t'es là ? Mise à jour… douze pour cent. Il fait ça depuis mardi.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "J'vais voir mon papi. Papi ? Papi, t'es là ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "papi",
+          "texte": "Mise à jour… douze pour cent.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "jade",
+          "texte": "Il fait ça depuis mardi.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le fil",
+      "texte": "Attends. Pourquoi j'descends ? Lina… t'es branchée sur MOI ?! Juste cinq minutes, frère.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Attends. Pourquoi j'descends ? Lina… t'es branchée sur MOI ?!",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "pote",
+          "texte": "Juste cinq minutes, frère.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Tata",
+      "texte": "Allez, on danse, on danse ! Tata, elle est à cent pour cent. Depuis dix-neuf cent soixante-douze.",
+      "repliques": [
+        {
+          "qui": "tata",
+          "texte": "Allez, on danse, on danse !",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "jade",
+          "texte": "Tata, elle est à cent pour cent. Depuis dix-neuf cent soixante-douze.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Économie",
+      "texte": "Bon. Mode économie d'énergie. Jade, tu veux du gâteau ? Ouais. Tu danses ? Non.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Bon. Mode économie d'énergie.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "pote",
+          "texte": "Jade, tu veux du gâteau ?",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "jade",
+          "texte": "Ouais.",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "pote",
+          "texte": "Tu danses ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "jade",
+          "texte": "Non.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Le décompte",
+      "texte": "Un pour cent. J'peux l'faire. J'vais l'voir, minuit. Cinq ! Quatre ! Trois ! Deux !",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Un pour cent. J'peux l'faire. J'vais l'voir, minuit.",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "tata",
+          "texte": "Cinq ! Quatre ! Trois ! Deux !",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Le lendemain",
+      "texte": "Bonne ann… … ée ! Bah ? Ils sont où, les gens ? Il est seize heures, ma grande. On est l'premier.",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Bonne ann…",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "jade",
+          "texte": "… ée ! Bah ? Ils sont où, les gens ?",
+          "pause_avant": 2.2
+        },
+        {
+          "qui": "papi",
+          "texte": "Il est seize heures, ma grande. On est l'premier.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Papi à jour",
+      "texte": "J'ai fini, moi. J'ai même le mode danse.",
+      "repliques": [
+        {
+          "qui": "papi",
+          "texte": "J'ai fini, moi. J'ai même le mode danse.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, frérot, là, t'es à combien d'batterie ?",
+      "repliques": [
+        {
+          "qui": "jade",
+          "texte": "Et toi, frérot, là, t'es à combien d'batterie ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

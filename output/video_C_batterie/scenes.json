@@ -1,0 +1,519 @@
+{
+ "titre": "Dans ma ville, tout le monde a une batterie sur la tête… moi, je suis à 3 % 😂",
+ "duree_s": 80.85,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 174,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Trois pour cent",
+   "debut_s": 0,
+   "fin_s": 3.11,
+   "texte": "J'suis à trois pour cent ! Et y'a pas d'prise !",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "J'suis à trois pour cent ! Et y'a pas d'prise !",
+     "debut_s": 0.11,
+     "fin_s": 3.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 0.74,
+     "image": "en pleine fête, elle s'endort debout, bascule, se rattrape"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 0.74,
+     "duree_s": 0.74,
+     "image": "la paupière tenue au doigt ; la batterie rouge clignote"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 1.49,
+     "duree_s": 1.56,
+     "image": "le sapin de multiprises : COMPLET"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "La batterie",
+   "debut_s": 3.11,
+   "fin_s": 12,
+   "texte": "Dans ma ville, tout l'monde a une batterie sur la tête. T'es fatigué ? Ça s'voit. Moi, c'est l'réveillon, y'a cinquante personnes chez moi… et j'suis dans l'rouge.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Dans ma ville, tout l'monde a une batterie sur la tête. T'es fatigué ? Ça s'voit. Moi, c'est l'réveillon, y'a cinquante personnes chez moi… et j'suis dans l'rouge.",
+     "debut_s": 3.11,
+     "fin_s": 11.89
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 3.05,
+     "duree_s": 2.69,
+     "image": "la rue sous la neige : chacun sa batterie"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.74,
+     "duree_s": 1.81,
+     "image": "« T'es fatigué ? » : le monsieur tombe à 12 %"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 7.55,
+     "duree_s": 3,
+     "image": "cinquante personnes ; le chien aussi est à cent"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 10.55,
+     "duree_s": 1.39,
+     "image": "tout le monde se retourne vers la seule batterie rouge"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La prise",
+   "debut_s": 12,
+   "fin_s": 19.47,
+   "texte": "Chef, t'as pas une prise, s'te plaît ? Y'en a une. Mais y'a la queue. La queue ?! Ils dorment tous !",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Chef, t'as pas une prise, s'te plaît ?",
+     "debut_s": 12,
+     "fin_s": 14.25
+    },
+    {
+     "qui": "serveur",
+     "texte": "Y'en a une. Mais y'a la queue.",
+     "debut_s": 14.34,
+     "fin_s": 16.82
+    },
+    {
+     "qui": "jade",
+     "texte": "La queue ?! Ils dorment tous !",
+     "debut_s": 16.88,
+     "fin_s": 19.36
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 11.94,
+     "duree_s": 2.34,
+     "image": "« T'as pas une prise ? »"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 14.28,
+     "duree_s": 2.54,
+     "image": "« Mais y'a la queue » : la file dort debout"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 16.82,
+     "duree_s": 2.59,
+     "image": "elle en touche un : toute la file penche"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Le chargeur",
+   "debut_s": 19.47,
+   "fin_s": 25.9,
+   "texte": "Et un chargeur ? Ouais. Mais c'est pas l'bon embout. C'est JAMAIS l'bon embout.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Et un chargeur ?",
+     "debut_s": 19.47,
+     "fin_s": 20.79
+    },
+    {
+     "qui": "serveur",
+     "texte": "Ouais. Mais c'est pas l'bon embout.",
+     "debut_s": 20.88,
+     "fin_s": 23.43
+    },
+    {
+     "qui": "jade",
+     "texte": "C'est JAMAIS l'bon embout.",
+     "debut_s": 23.57,
+     "fin_s": 25.66
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 19.41,
+     "duree_s": 1.41,
+     "image": "« Et un chargeur ? »"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 20.82,
+     "duree_s": 2.69,
+     "image": "le tiroir aux deux cents embouts ; celui-là a la forme d'une fourchette"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 23.51,
+     "duree_s": 2.33,
+     "image": "« JAMAIS l'bon embout » : les embouts volent"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Papi",
+   "debut_s": 25.9,
+   "fin_s": 34.4,
+   "texte": "J'vais voir mon papi. Papi ? Papi, t'es là ? Mise à jour… douze pour cent. Il fait ça depuis mardi.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "J'vais voir mon papi. Papi ? Papi, t'es là ?",
+     "debut_s": 25.9,
+     "fin_s": 29.38
+    },
+    {
+     "qui": "papi",
+     "texte": "Mise à jour… douze pour cent.",
+     "debut_s": 29.53,
+     "fin_s": 32.32
+    },
+    {
+     "qui": "jade",
+     "texte": "Il fait ça depuis mardi.",
+     "debut_s": 32.38,
+     "fin_s": 34.16
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 25.84,
+     "duree_s": 1.31,
+     "image": "PAPI — NE PAS ÉTEINDRE"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 27.15,
+     "duree_s": 2.33,
+     "image": "« Papi, t'es là ? » : une main devant ses yeux"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 29.47,
+     "duree_s": 2.85,
+     "image": "« Mise à jour… douze pour cent »"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 32.32,
+     "duree_s": 2.02,
+     "image": "« depuis mardi » : l'araignée a eu le temps"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Le fil",
+   "debut_s": 34.4,
+   "fin_s": 41.14,
+   "texte": "Attends. Pourquoi j'descends ? Lina… t'es branchée sur MOI ?! Juste cinq minutes, frère.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Attends. Pourquoi j'descends ? Lina… t'es branchée sur MOI ?!",
+     "debut_s": 34.4,
+     "fin_s": 38.8
+    },
+    {
+     "qui": "pote",
+     "texte": "Juste cinq minutes, frère.",
+     "debut_s": 38.86,
+     "fin_s": 41.03
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 34.34,
+     "duree_s": 2,
+     "image": "la jauge descend à vue d'œil"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 36.34,
+     "duree_s": 2.46,
+     "image": "le câble, à travers le tapis, jusque derrière la plante"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 38.8,
+     "duree_s": 2.28,
+     "image": "« Juste cinq minutes, frère »"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Tata",
+   "debut_s": 41.14,
+   "fin_s": 48.08,
+   "texte": "Allez, on danse, on danse ! Tata, elle est à cent pour cent. Depuis dix-neuf cent soixante-douze.",
+   "repliques": [
+    {
+     "qui": "tata",
+     "texte": "Allez, on danse, on danse !",
+     "debut_s": 41.14,
+     "fin_s": 43.77
+    },
+    {
+     "qui": "jade",
+     "texte": "Tata, elle est à cent pour cent. Depuis dix-neuf cent soixante-douze.",
+     "debut_s": 43.83,
+     "fin_s": 47.92
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 41.08,
+     "duree_s": 2.69,
+     "image": "Tata entre en dansant et éclaire toute la pièce"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 43.77,
+     "duree_s": 2.12,
+     "image": "cent pour cent : Jade met ses lunettes noires"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 45.89,
+     "duree_s": 2.13,
+     "image": "1972, 1994, 2010 : la même"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Économie",
+   "debut_s": 48.08,
+   "fin_s": 57.22,
+   "texte": "Bon. Mode économie d'énergie. Jade, tu veux du gâteau ? Ouais. Tu danses ? Non.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Bon. Mode économie d'énergie.",
+     "debut_s": 48.08,
+     "fin_s": 50.63
+    },
+    {
+     "qui": "pote",
+     "texte": "Jade, tu veux du gâteau ?",
+     "debut_s": 51.08,
+     "fin_s": 52.94
+    },
+    {
+     "qui": "jade",
+     "texte": "Ouais.",
+     "debut_s": 53.49,
+     "fin_s": 54.35
+    },
+    {
+     "qui": "pote",
+     "texte": "Tu danses ?",
+     "debut_s": 54.39,
+     "fin_s": 55.48
+    },
+    {
+     "qui": "jade",
+     "texte": "Non.",
+     "debut_s": 56.02,
+     "fin_s": 56.88
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 48.02,
+     "duree_s": 3,
+     "image": "les couleurs s'en vont ; autour, rien ne change"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 51.02,
+     "duree_s": 2.4,
+     "image": "« Tu veux du gâteau ? »"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 53.43,
+     "duree_s": 3.73,
+     "image": "« Ouais. » … « Non. » : on a posé un chapeau dessus"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le décompte",
+   "debut_s": 57.22,
+   "fin_s": 64.23,
+   "texte": "Un pour cent. J'peux l'faire. J'vais l'voir, minuit. Cinq ! Quatre ! Trois ! Deux !",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Un pour cent. J'peux l'faire. J'vais l'voir, minuit.",
+     "debut_s": 57.22,
+     "fin_s": 60.69
+    },
+    {
+     "qui": "tata",
+     "texte": "Cinq ! Quatre ! Trois ! Deux !",
+     "debut_s": 60.83,
+     "fin_s": 64.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 57.16,
+     "duree_s": 3.62,
+     "image": "un pour cent : les paupières tenues par deux pinces à linge"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 60.77,
+     "duree_s": 1.87,
+     "image": "« Cinq ! Quatre ! »"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 62.64,
+     "duree_s": 1.52,
+     "image": "« Trois ! Deux ! » : tout ralentit, les confettis restent en l'air"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Le lendemain",
+   "debut_s": 64.23,
+   "fin_s": 73.17,
+   "texte": "Bonne ann… … ée ! Bah ? Ils sont où, les gens ? Il est seize heures, ma grande. On est l'premier.",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Bonne ann…",
+     "debut_s": 64.23,
+     "fin_s": 65.47
+    },
+    {
+     "qui": "jade",
+     "texte": "… ée ! Bah ? Ils sont où, les gens ?",
+     "debut_s": 67.34,
+     "fin_s": 69.89
+    },
+    {
+     "qui": "papi",
+     "texte": "Il est seize heures, ma grande. On est l'premier.",
+     "debut_s": 70.05,
+     "fin_s": 72.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 64.17,
+     "duree_s": 3.12,
+     "image": "« Bonne ann… » bip… bip… et le jour gris"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 67.28,
+     "duree_s": 1.31,
+     "image": "« …ée ! » : elle finit sa phrase, seize heures plus tard"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 68.59,
+     "duree_s": 1.4,
+     "image": "le salon vide : des confettis et une chaussure"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 69.99,
+     "duree_s": 3.12,
+     "image": "Papi, impeccable, le plaid en cape"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Papi à jour",
+   "debut_s": 73.17,
+   "fin_s": 76.53,
+   "texte": "J'ai fini, moi. J'ai même le mode danse.",
+   "repliques": [
+    {
+     "qui": "papi",
+     "texte": "J'ai fini, moi. J'ai même le mode danse.",
+     "debut_s": 73.17,
+     "fin_s": 76.18
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 73.11,
+     "duree_s": 3.37,
+     "image": "il danse tout droit, sérieux comme un pape"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 76.53,
+   "fin_s": 79.8,
+   "texte": "Et toi, frérot, là, t'es à combien d'batterie ?",
+   "repliques": [
+    {
+     "qui": "jade",
+     "texte": "Et toi, frérot, là, t'es à combien d'batterie ?",
+     "debut_s": 76.53,
+     "fin_s": 79.55
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 76.47,
+     "duree_s": 4.33,
+     "image": "elle compte la batterie au-dessus de NOTRE tête : « ah ouais, quand même »"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, frérot, là, t'es à combien d'batterie ?"
+}

@@ -6,12 +6,12 @@ import { texBillet, texCadran, texEtiquette, texJeu } from "./toile";
 const N = false as const;
 export const OR = "#FFC24A", LAITON = "#D2A040", GRIS = "#8FA9D8", ARGENT = "#CFE0F0", VERTT = "#3FB65A";
 /** Couleur des heures : l'ennui gris-bleu, la pluie argent, le dimanche or ; quelques-unes roses ou vertes. */
-export const TEINTES = [GRIS, GRIS, GRIS, GRIS, ARGENT, ARGENT, ARGENT, OR, OR, "#FF9AB4", "#93DDB0"];
+export const TEINTES = ["#6E9CFF", "#6E9CFF", "#86B4FF", "#B8E2FF", "#B8E2FF", OR, OR, OR, "#FF7FA6", "#6FE0A0", "#C08CFF"];
 
 export type Bocal = { c?: string; lum?: number; /** étiquette dessinée */ etq?: [string, string?]; /** couvercle : 0 posé, 1 envolé */ ouvert?: number; sansCouvercle?: boolean; g?: number; ruban?: string };
 /** Bocal de 0,42 × 0,58 (base à y = 0 dans `M`), étiquette vers +z. `T` fait flotter la petite lumière. */
 export function bocal(L: ListeO, M: M4, T: number, o: Bocal = {}): V3 {
-  const g = o.g ?? 0, y = 0.24 + 0.035 * Math.sin(T * 1.3 + g * 2.1), x = 0.03 * Math.sin(T * 0.9 + g), k = o.lum ?? 1;
+  const g = o.g ?? 0, y = 0.315 + 0.025 * Math.sin(T * 1.3 + g * 2.1), x = 0.03 * Math.sin(T * 0.9 + g), k = o.lum ?? 1;
   cy(L, [0, 0.02, 0], [0.4, 0.04, 0.4], "#A9CDD2", "verre", undefined, M, undefined, N);
   cy(L, [0, 0.25, 0], [0.42, 0.46, 0.42], "#CFE6EA", "verre", undefined, M, undefined, N);
   cy(L, [0, 0.5, 0], [0.34, 0.05, 0.34], "#E4F2F4", "verre", undefined, M, undefined, N);
@@ -20,7 +20,7 @@ export function bocal(L: ListeO, M: M4, T: number, o: Bocal = {}): V3 {
   if (o.etq) pq(L, [0, 0.21, 0.222], [0.31, 0.213], texEtiquette(o.etq[0], o.etq[1] ?? ""), { M, rug: 0.85 });
   if (o.ruban) { cy(L, [0, 0.475, 0], [0.37, 0.05, 0.37], o.ruban, "tissu", undefined, M, undefined, N); for (const s of [-1, 1]) sp(L, [s * 0.07, 0.48, 0.2], [0.13, 0.085, 0.05], o.ruban, "tissu", [0, 0, s * 0.5], M); }
   const q = pt(M, [x, y + 0.03, 0]);
-  if (k > 0.03) { sp(L, [x, y + 0.03, 0], [0.15, 0.15, 0.15], o.c ?? OR, "lum", undefined, M, 1.15 * k); sp(L, [x, y + 0.03, 0], [0.075, 0.075, 0.16], "#FFFFFF", "lum", undefined, M, 1.25 * k); }
+  if (k > 0.03) { sp(L, [x, y + 0.03, 0], [0.19, 0.19, 0.19], o.c ?? OR, "lum", undefined, M, 1.25 * k); sp(L, [x, y + 0.03, 0.03], [0.1, 0.1, 0.17], "#FFF6DC", "lum", undefined, M, 1.3 * k); }
   return q;
 }
 export function couvercle(L: ListeO, M: M4): void { cy(L, [0, 0, 0], [0.37, 0.07, 0.37], LAITON, "metal", undefined, M, undefined, N); cy(L, [0, 0.045, 0], [0.28, 0.03, 0.28], "#E4B85A", "metal", undefined, M, undefined, N); sp(L, [0, 0.085, 0], [0.09, 0.08, 0.09], "#E4B85A", "metal", undefined, M); }

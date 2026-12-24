@@ -1,6 +1,7 @@
 /** « Règle n°31 » (masque31) — textures dessinées au canevas : panneau de la règle, couronne et motifs peints des masques, dos du masque, bords vus de l'intérieur, papiers de pensées, enseignes. Aucune image externe, aucune marque. Le masque lui-même vient de conte/masques (texMasque, texTraits). */
 import type * as THREE from "three";
 import { MAIN, ecrire, rr, texture, user, type Ctx } from "../atelier/toile";
+import { alea } from "../fleurs/poses";
 
 const PI = Math.PI;
 const ell = (c: Ctx, x: number, y: number, a: number, b: number, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, PI * 2); };
@@ -58,19 +59,19 @@ export const texDos = (forme: "ovale" | "rond" | "long" | "carre" | "angle"): TH
 });
 /** Yeux rouges d'avoir pleuré : paupières rougies, posées sur le visage nu de Jade (canevas du visage : 256). */
 export const texRougeYeux = (): THREE.CanvasTexture => texture("m31-rouge", 256, 256, (c) => {
-  for (const x of [78, 178]) { const g = c.createRadialGradient(x, 120, 24, x, 124, 56); g.addColorStop(0, "rgba(222,40,60,0)"); g.addColorStop(0.18, "rgba(222,40,60,0.62)"); g.addColorStop(1, "rgba(222,40,60,0)"); c.fillStyle = g; c.fillRect(x - 60, 60, 120, 124); }
+  for (const x of [78, 178]) { const g = c.createRadialGradient(x, 120, 24, x, 124, 56); g.addColorStop(0, "rgba(222,40,60,0)"); g.addColorStop(0.18, "rgba(222,40,60,0.5)"); g.addColorStop(1, "rgba(222,40,60,0)"); c.fillStyle = g; c.fillRect(x - 60, 60, 120, 124); }
   const n = c.createRadialGradient(128, 158, 2, 128, 158, 26); n.addColorStop(0, "rgba(226,60,70,0.55)"); n.addColorStop(1, "rgba(226,60,70,0)"); c.fillStyle = n; c.fillRect(98, 130, 60, 60);
 });
 
 // ------------------------------------------------------------------ L'intérieur du masque : bords ovales, sombres et doux
-/** Part de l'image nettement assombrie (opacité > 0,3) : 13 % (mesurée au croquis). Les sous-titres et le centre restent libres. */
+/** Part de l'image nettement assombrie (opacité > 0,3) : 9 % (11 % au-delà de 0,1 ; calculé sur la texture). Les sous-titres et le centre restent libres. */
 export const texBords = (dore: boolean): THREE.CanvasTexture => texture(`m31-bords|${dore}`, 540, 960, (c) => {
   const I = c.createImageData(540, 960), A = dore ? [104, 58, 14] : [30, 14, 38], B = dore ? [255, 214, 120] : [196, 178, 214];
   for (let y = 0; y < 960; y++) for (let x = 0; x < 540; x++) {
     const u = (x - 270) / 270, v = (y - 480) / 480, r = (Math.abs(u) / 1.03) ** 2.7 + (Math.abs(v) / 1.02) ** 2.7, o = (y * 540 + x) * 4;
     const k = Math.min(1, Math.max(0, (r - 0.93) / 0.3)), s = k * k * (3 - 2 * k), l = Math.exp(-(((r - 0.955) / 0.022) ** 2)); // un fin liseré de porcelaine au bord du trou
     for (let q = 0; q < 3; q++) I.data[o + q] = A[q] * (1 - l) + B[q] * l;
-    I.data[o + 3] = Math.min(255, 255 * Math.max(0.95 * s, 0.4 * l));
+    I.data[o + 3] = Math.min(255, 255 * Math.max(0.95 * s, 0.1 * l));
   }
   c.putImageData(I, 0, 0);
 });
@@ -91,3 +92,10 @@ export const texNom = (n: string): THREE.CanvasTexture => texture(`m31-nom|${n}`
 export const texGlace = (): THREE.CanvasTexture => texture("m31-glace", 300, 480, (c) => { c.save(); c.translate(150, 240); c.rotate(0.5); for (const [x, w, a] of [[-120, 40, 0.5], [-58, 12, 0.35], [96, 60, 0.42], [150, 14, 0.3]]) { const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.5, `rgba(255,255,255,${a})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(x, -400, w, 800); } c.restore(); });
 /** Marelle peinte dans la cour. */
 export const texMarelle = (): THREE.CanvasTexture => texture("m31-marelle", 300, 720, (c) => { c.strokeStyle = "#FFFFFF"; c.lineWidth = 12; const P: Array<[number, number, string, string]> = [[100, 600, "1", "#FFC61E"], [100, 490, "2", "#F06A8A"], [40, 380, "3", "#5AC0E8"], [160, 380, "4", "#7AC86A"], [100, 270, "5", "#FFC61E"], [40, 160, "6", "#F06A8A"], [160, 160, "7", "#5AC0E8"], [100, 50, "8", "#7AC86A"]]; for (const [x, y, n, k] of P) { c.fillStyle = k; c.fillRect(x, y, 100, 100); c.strokeRect(x, y, 100, 100); ecrire(c, n, x + 50, y + 54, 70, 74, "#FFFFFF"); } });
+/** Le terrain de jeu peint au sol de la cour : deux grands ronds, une raquette de basket, des lignes un peu usées. */
+export const texTerrain = (): THREE.CanvasTexture => texture("m31-terrain", 1408, 768, (c) => {
+  const R = (x: number, y: number, r: number, k: string, a: number) => { c.globalAlpha = a; c.fillStyle = k; ell(c, x, y, r, r); c.fill(); }, A = (x: number, y: number, r: number, l: number, k: string, a: number) => { c.globalAlpha = a; c.strokeStyle = k; c.lineWidth = l; ell(c, x, y, r, r); c.stroke(); };
+  R(1000, 380, 300, "#E8896A", 0.6); R(1000, 380, 190, "#F2C04A", 0.65); R(1000, 380, 84, "#FFF6E0", 0.75); A(1000, 380, 300, 12, "#FFFFFF", 0.85); A(1000, 380, 190, 10, "#FFFFFF", 0.8);
+  R(400, 420, 270, "#5AA8C8", 0.55); R(400, 420, 160, "#7CC8B0", 0.6); A(400, 420, 270, 12, "#FFFFFF", 0.85); A(400, 420, 160, 10, "#FFFFFF", 0.8); c.globalAlpha = 0.8; c.strokeStyle = "#FFFFFF"; c.lineWidth = 12; c.strokeRect(24, 24, 1360, 720); c.beginPath(); c.moveTo(704, 24); c.lineTo(704, 744); c.stroke();
+  c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 420; i++) { c.globalAlpha = 0.35 * alea(i); ell(c, 1408 * alea(i * 3 + 1), 768 * alea(i * 7 + 2), 3 + 13 * alea(i * 5), 2 + 5 * alea(i * 11), alea(i) * 3); c.fill(); } c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+});

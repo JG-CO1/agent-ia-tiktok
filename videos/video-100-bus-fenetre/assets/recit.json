@@ -1,0 +1,259 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "bus",
+  "episode": "bus-fenetre",
+  "id": "bus-fenetre",
+  "titre": "TOUS LES SOIRS, UN BUS S'ARRÊTE DEVANT MA FENÊTRE… ET Y'A PAS D'ARRÊT",
+  "publication": {
+    "titre": "Tous les soirs, un bus s'arrête devant ma fenêtre… et y'a pas d'arrêt",
+    "bio": [
+      "Tous les soirs, à 20h12, un bus se gare sous ma chambre. Trente secondes. Et il repart.",
+      "Un soir, je suis monté dedans. Et des gens que j'avais jamais vus connaissaient mon prénom."
+    ],
+    "question": "Et toi, qui c'est qui parle de toi quand t'es pas là ?",
+    "rappel": "Règle n°28 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Papa",
+      "#Bus",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Tous les soirs, un bus s'arrête devant ma fenêtre.",
+      "gardee": true
+    },
+    {
+      "texte": "J'suis monté dans un bus. Tout l'monde connaissait mon prénom."
+    },
+    {
+      "texte": "J'ai dit à mon père de plus s'arrêter. Il s'est plus arrêté."
+    },
+    {
+      "texte": "Y'a un bus de douze mètres dans mon jardin."
+    },
+    {
+      "texte": "À 20h12, ma chambre devient jaune. C'est le bus."
+    }
+  ],
+  "twist": "Le père d'Ilyan (13 ans, narrateur) conduit le bus de nuit : quand Ilyan se lève, il dort ; quand Ilyan rentre, il part. Ils ne se croisent jamais. Alors tous les soirs, à 20h12, il gare son bus de douze mètres sous la fenêtre de la chambre, trente secondes, juste pour lui faire coucou. Un soir, les copains sont là et ils rigolent. Ilyan crie : « Arrête de t'arrêter ! Tu m'fous la honte ! » Le lendemain, 20h12 : le bus ralentit… et il passe. Alors Ilyan court dans la neige, jusqu'au vrai arrêt, et il monte. Et là, une dame qu'il n'a jamais vue lui dit : « C'est toi, Ilyan ? » Tout le bus le connaît : la dent, le contrôle de maths, le but contre son camp. À chaque feu rouge, son père parle de lui. Maintenant, le bus s'arrête toujours à 20h12, et tout le bus lui fait coucou. Père bien vivant, aucune séparation.",
+  "cloture": "Et toi, qui c'est qui parle de toi, quand t'es pas là ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "bus",
+    "fenêtre",
+    "père",
+    "coucou",
+    "prénom",
+    "Ilyan",
+    "vingt",
+    "douze",
+    "feu"
+  ],
+  "mots_rouges": [
+    "Arrête",
+    "honte",
+    "passé",
+    "jamais",
+    "couru",
+    "maths"
+  ],
+  "voix_persos": {
+    "ilyan": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.52
+    },
+    "papa": {
+      "voice_id": "5Qfm4RqcAer0xoyWtoHC",
+      "vitesse": 1.0,
+      "stabilite": 0.4,
+      "style": 0.55
+    },
+    "dame": {
+      "voice_id": "EMuO6fFLrXKOryHzij6K",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.6
+    },
+    "gars": {
+      "voice_id": "OKpKhTrwN6S16IfQTHzZ",
+      "vitesse": 1.08,
+      "stabilite": 0.34,
+      "style": 0.65
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Le bus",
+      "texte": "Tous les soirs, un bus s'arrête devant ma fenêtre.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Tous les soirs, un bus s'arrête devant ma fenêtre.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Pas d'arrêt",
+      "texte": "Et y'a pas d'arrêt, devant ma fenêtre. J'te jure. Douze mètres de bus, sous ma chambre.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Et y'a pas d'arrêt, devant ma fenêtre. J'te jure. Douze mètres de bus, sous ma chambre.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "C'est mon père",
+      "texte": "C'est mon père. Il conduit l'bus de nuit. Quand j'me lève, il dort. Quand j'rentre, il part. On s'croise jamais.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "C'est mon père. Il conduit l'bus de nuit. Quand j'me lève, il dort. Quand j'rentre, il part. On s'croise jamais.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Vingt heures douze",
+      "texte": "Alors à vingt heures douze, il s'gare. Trente secondes. Il m'fait coucou. Et il repart.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Alors à vingt heures douze, il s'gare. Trente secondes. Il m'fait coucou. Et il repart.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "La honte",
+      "texte": "Sauf que mardi, y'avait mes potes. Ils étaient morts de rire. Et moi, j'ai crié : Arrête de t'arrêter ! Tu m'fous la honte !",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Sauf que mardi, y'avait mes potes. Ils étaient morts de rire. Et moi, j'ai crié : Arrête de t'arrêter ! Tu m'fous la honte !",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Il est passé",
+      "texte": "Le lendemain, vingt heures douze. Le bus a ralenti. Et… il est passé.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Le lendemain, vingt heures douze. Le bus a ralenti. Et… il est passé.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Couru",
+      "texte": "J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "J'ai couru. En chaussettes. Dans la neige. Jusqu'au vrai arrêt.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "C'est toi",
+      "texte": "J'suis monté. Et là, y'a une dame, j'l'avais jamais vue d'ma vie : Oh ! C'est toi, Ilyan ?",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "J'suis monté. Et là, y'a une dame, j'l'avais jamais vue d'ma vie :",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "dame",
+          "texte": "Oh ! C'est toi, Ilyan ?",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Tout le bus",
+      "texte": "Eh ! C'est lui, le but contre son camp ! Et alors, ton contrôle de maths ?",
+      "repliques": [
+        {
+          "qui": "gars",
+          "texte": "Eh ! C'est lui, le but contre son camp !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "dame",
+          "texte": "Et alors, ton contrôle de maths ?",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le feu rouge",
+      "texte": "Tout l'bus connaissait mon prénom. Mon père, à chaque feu rouge… il parle de moi.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Tout l'bus connaissait mon prénom. Mon père, à chaque feu rouge… il parle de moi.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Pas arrêté",
+      "texte": "J'voulais pas t'foutre la honte. J'ai rien dit. J'me suis assis d'vant. Et on a fait toute la ligne.",
+      "repliques": [
+        {
+          "qui": "papa",
+          "texte": "J'voulais pas t'foutre la honte.",
+          "pause_avant": 0.7
+        },
+        {
+          "qui": "ilyan",
+          "texte": "J'ai rien dit. J'me suis assis d'vant. Et on a fait toute la ligne.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Tout le monde",
+      "texte": "Maintenant, à vingt heures douze, il s'arrête encore. Et c'est tout l'bus qui m'fait coucou.",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Maintenant, à vingt heures douze, il s'arrête encore. Et c'est tout l'bus qui m'fait coucou.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, qui c'est qui parle de toi, quand t'es pas là ?",
+      "repliques": [
+        {
+          "qui": "ilyan",
+          "texte": "Et toi, qui c'est qui parle de toi, quand t'es pas là ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export const DECOUPE = [
   ["ouvre", 0, 0], ["claque", 0, 3],
   ["sort", 1, 0], ["brille", 1, 11], ["range", 1, 13],
   ["rue", 2, 0], ["mur", 2, 7], ["ennui", 2, 15], ["jamais", 2, 21],
-  ["alors", 3, 0], ["cantine", 3, 4], ["devoirs", 3, 9], ["dimanches", 3, 11],
+  ["alors", 3, 0], ["cantine", 3, 4], ["devoirs", 3, 9], ["dimanches", 3, 12],
   ["garde", 4, 0], ["veut", 4, 9], ["deux", 4, 17],
   ["cligne", 5, 0], ["lundi", 5, 7], ["console", 5, 10],
   ["etagere", 6, 0], ["vide", 6, 7], ["toutes", 6, 13],
@@ -28,7 +28,7 @@ export type Plan = (typeof DECOUPE)[number][0];
 export const EE = 0.82, ET = 0.6, EH = 0.97;
 /** Le comptoir : dessus à HC, de X0 à X1, profondeur ± DC ; l'estrade de l'horloger derrière. */
 export const HC = 1.6, CX0 = -0.6, CX1 = 2.45, DC = 0.5, HE = 0.35;
-export const PE: V3 = [-1.72, 0, 0.16], RE = 0.8, PH: V3 = [-0.42, HE, -0.88], RH = -0.72;
+export const PE: V3 = [-1.72, 0, 0.16], RE = 0.8, PH: V3 = [-0.42, HE, -1.03], RH = -0.72;
 /** Le grand balancier : axe, centre du disque au repos, socle. */
 export const XB = -0.9, YP = 7.0, LB = 3.45, ZB = -3.2, HS = 1.5;
 export const balance = (T: number): number => 0.2 * Math.sin(PI * T);

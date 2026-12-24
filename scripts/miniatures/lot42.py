@@ -16,7 +16,7 @@ def bus(quoi=(1, 2)):
         fabriquer(f"{S}/bus-fenetre/miniature-brut-1.png", "output/video_A_bus/miniature.jpg", "DANS MA CHAMBRE ?!", y=1330, taille=185, couleur=BLANC,
                   coupe=["DANS MA", "CHAMBRE ?!"], recadrage=(0.5, 0.5, 1.0), vignette=(0.2, 0.75, 0.5), etal=(1.1, 1.14, 1.05))
     if 2 in quoi:
-        fabriquer(f"{S}/bus-fenetre/miniature-brut-2.png", "output/video_A_bus/miniature_b.jpg", "IL PARLE DE MOI", y=1425, taille=165, couleur=JAUNE,
+        fabriquer(f"{S}/bus-fenetre/miniature-brut-2.png", "output/video_A_bus/miniature_b.jpg", "IL PARLE DE MOI", y=1370, taille=165, couleur=JAUNE,
                   coupe=["IL PARLE", "DE MOI"], recadrage=(0.5, 0.55, 1.1), vignette=(0.2, 0.75, 0.5), etal=(1.12, 1.2, 1.2))
 
 

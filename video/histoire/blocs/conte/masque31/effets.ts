@@ -38,18 +38,18 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string, A: ActeurM[]
     case "pose": arrivee(L, T, e.entre, cam); P.push(...pluie(T, [-0.2, 2.5, -1.55], [4.6, 4.6, 0.9], 18, { v: 1.5, g: 3 })); break;
     case "dehors": P.push(...pluie(T, [0, 2.5, -1.45], [4.4, 4.6, 0.8], 16, { v: 1.3, g: 3 }), ...pluie(T, [0, 2.4, 0.7], [3.4, 4.8, 0.8], 6, { v: 1.4, g: 40 })); break;
     case "entend": P.push(...pluie(T, [0, 2.6, -1.0], [4.0, 4.6, 1.6], 20, { v: 1.1, g: 8, taille: 0.7 })); break;
-    case "vestiaire": case "depasse": { const s = pl === "depasse" ? k01(T, e.sort, e.sort + 0.35) : 0, w = Math.sin(T * 13) * Math.exp(-Math.max(0, T - e.sort - 0.3) / 0.35) * s; masque(L, tr(null, [0.0 + 0.1 * s, 1.98 + 0.03 * Math.sin(T * 3), ZC + 0.02 + 0.24 * s], [0, 0.5, -0.12 + 0.14 * w]), M_JADE); halo(L, [0.0, 2.0, ZC - 0.25], cam.pos, 1.5 + s, 0.3 + 0.2 * s); if (s > 0) paillettes(L, T, [0.1, 1.6, ZC + 0.25], 0.5, 0.9, 12, s); break; }
+    case "vestiaire": case "depasse": { const s = pl === "depasse" ? k01(T, e.sort, e.sort + 0.35) : 0, w = Math.sin(T * 13) * Math.exp(-Math.max(0, T - e.sort - 0.3) / 0.35) * s; masque(L, tr(null, [0.0 + 0.1 * s, 1.98 + 0.03 * Math.sin(T * 3), ZC + 0.02 + 0.24 * s], [0, 0.5, -0.12 + 0.14 * w]), M_JADE, { creux: true }); halo(L, [0.0, 2.0, ZC - 0.25], cam.pos, 1.5 + s, 0.3 + 0.2 * s); if (s > 0) paillettes(L, T, [0.1, 1.6, ZC + 0.25], 0.5, 0.9, 12, s); break; }
     case "lareine": if (T > e.reine) paillettes(L, T, [A[0].p[0], 1.9, A[0].p[2]], 0.75, 1.2, 14, k01(T, e.reine, e.reine + 0.2)); break;
     case "voix": case "dedans": P.push(...pluie(T, [-0.6, 2.6, -1.35], [4.6, 4.8, 0.7], 22, { v: 1.15, t0: e.ecoute - 0.5, g: 11, taille: 0.66 })); break;
     case "nulle": P.push(...pluie(T, [0.1, 2.6, -1.3], [4.4, 4.8, 0.7], 26, { v: 1.7, t0: c - 1.7, g: 21, taille: 0.8, mot: 0 }), ...pluie(T, [0.1, 2.6, 0.7], [3.6, 4.8, 0.6], 8, { v: 1.8, t0: c - 1.7, g: 61, taille: 0.7, mot: 0 })); auSol(L, [0, 0, 0.35], [4, 1.9], 15, 1, 5); break;
     case "vite": { for (let i = 0; i < 24; i++) { const u = i / 24, a = i * 2.4 + (T - c) * (3.6 + 1.2 * alea(i)), r = 1.35 + 0.75 * alea(i * 3); P.push({ p: [0.1 + Math.sin(a) * r, 0.25 + 3.7 * u + 0.15 * Math.sin(T * 4 + i), -0.3 + Math.cos(a) * r * 0.85], r: [0.2 * Math.sin(T * 5 + i), 0.5 * Math.sin(T * 4 + i), 0.35 * Math.sin(T * 6 + i * 2)], s: 0.72, k: i % 3 ? 2 : 4 }); } auSol(L, [0, 0, 0.35], [4, 1.9], 22, 1, 5); break; }
     case "ilsvont": case "blague": P.push(...pluie(T, [0.1, 2.7, -0.6], [4.2, 4.4, 2.6], pl === "blague" ? 14 : 18, { v: 0.95, g: 31, taille: 0.75, mot: pl === "ilsvont" ? 1 : undefined })); break;
-    case "peur2": { const u = tMoq(d, T); void u; P.push(...pluie(T, [1.7, 2.2, -1.0], [2.6, 3.8, 1.2], 9, { v: 0.9, g: 71, taille: 0.55, ry: 2.4 })); break; }
+    case "peur2": { const u = tMoq(d, T); void u; P.push(...pluie(T, [0.95, 2.4, 1.0], [4.0, 4.4, 1.2], 16, { v: 0.9, g: 71, taille: 0.6, ry: PI })); break; }
     case "journee": { const m = A[0].p; for (let i = 0; i < 9; i++) { const q = i / 9, x = m[0] - 0.9 - 1.9 * q; P.push({ p: [x, Math.max(0.08, 2.35 - 1.9 * q + 0.16 * Math.sin(T * 5 + i)), m[2] - 0.25 + 0.4 * Math.sin(i * 2.2)], r: [0.4 * Math.sin(T * 6 + i), 0.4 * Math.sin(T * 5 + i), 0.5 * Math.sin(T * 4 + i * 2)], s: 0.55, k: i }); } break; }
     case "jours": auSol(L, [BANC[0], 0, BANC[2] + 1.3], [4.2, 1.5], 13, 1, 9); break;
     case "repeter": { const b = A[0], q = pt(b.sq.tete, [0, 0.3, 0.9]); for (let i = 0; i < 26; i++) { const w = (T - e.crie + 0.35) * 0.95 - i * 0.055, u = w - Math.floor(Math.max(0, w)); if (w < 0) continue; const a = -1.5 + 3.0 * alea(i * 3), r = 0.35 + 2.7 * u; P.push({ p: [q[0] + Math.sin(a) * r, q[1] + 1.35 * Math.sin(PI * u * 0.8) - 1.7 * u * u + 0.4 * (alea(i) - 0.4), q[2] - 0.5 + Math.cos(a) * r * 0.55], r: [0.3 * Math.sin(T * 6 + i), 0.5 * Math.sin(T * 4 + i), 0.5 * Math.sin(T * 5 + i * 2)], s: 0.6 * borne(u * 7), k: i }); } break; }
     case "quoi": case "thon": case "bizarre": case "ri": { // les deux masques, accrochés aux deux bouts du dossier ; papiers oubliés, petites paillettes quand elle rit
-      masque(L, tr(null, [PLB[0] - 0.7, 0.98, BANC[2] - 0.32], [-0.2, 0.12, 0.1], 0.72), M_LINA); masque(L, tr(null, [BANC[0] + 1.38, 0.98, BANC[2] - 0.32], [-0.2, -0.12, -0.1], 0.72), M_JADE); const r = pl === "ri" ? k01(T, e.ri, e.ri + 0.4) : 0; if (r > 0) paillettes(L, T, [BANC[0] + 0.6, 0.7, BANC[2]], 1.0, 2.4, 26, 1.1 * r); break; }
+      masque(L, tr(null, [PLB[0] - 0.7, 0.98, BANC[2] - 0.32], [-0.2, 0.12, 0.1], 0.72), M_LINA, { creux: true }); masque(L, tr(null, [BANC[0] + 1.38, 0.98, BANC[2] - 0.32], [-0.2, -0.12, -0.1], 0.72), M_JADE, { creux: true }); const r = pl === "ri" ? k01(T, e.ri, e.ri + 0.4) : 0; if (r > 0) paillettes(L, T, [BANC[0] + 0.6, 0.7, BANC[2]], 1.0, 2.4, 26, 1.1 * r); break; }
     case "abonne": { const V = liste(); eclats(V, T, c + 0.25, [0, 3.7, -2.9], { n: 70, v: 3.4, c: ["#E2506A", "#FFC61E", "#2FB3A6", "#7A8AE8", "#FFFDF4"], k: "papier", e: 0.13, sol: 0, dir: [0, 0.5, 0.2] }); sansCacher(L, V, cam, A); break; }
     case "question": {
       const pe = lisse(k01(T, e.penchent, e.penchent + 0.35)); cases().forEach(([i, j]) => { if (i === VIDE[0] && j === VIDE[1]) return; const p = caseMur(i, j), g = i * 3 + j * 7, m = MUR[(g + 20) % 10], s = lisse(k01(T, c - 0.3 + 0.05 * alea(g), c + 0.2 + 0.35 * alea(g + 1))), z = 0.02 + 0.3 * s + 0.1 * pe, ax = Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]); masque(L, tr(null, [p[0] + 0.1, p[1] + 0.02 + 0.025 * Math.sin(T * 2.4 + g), p[2] + z], [-0.05, mel(0.5, ax, s) + 0.06 * Math.sin(T * 1.7 + g), (0.1 + 0.17 * pe) * (g % 2 ? 1 : -1)], 0.94), m); });
@@ -57,7 +57,7 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string, A: ActeurM[]
     }
     default: break;
   }
-  if (ou === "vest") { rai(L, [-4.4, 5.2, 1.7], [-0.6, 0, 0.2], 0.9, cam.pos, 0.12); poussiere(L, T, { c: [-0.4, 2.2, 0], s: [7, 4, 3.6] }, 30, "#FFE8B8", 1.0); }
+  if (ou === "vest") { if (pl !== "yeux" && pl !== "vois" && pl !== "derriere" && pl !== "aimerais") rai(L, [-4.4, 5.2, 1.7], [-0.6, 0, 0.2], 0.9, cam.pos, 0.12); poussiere(L, T, { c: [-0.4, 2.2, 0], s: [7, 4, 3.6] }, 30, "#FFE8B8", 1.0); }
   if (P.length) papiers(L, P, cam, A, tetes);
   bordsMasque(L, cam, T, bords(d, T), pl === "vois" ? or(d, T) : pl === "yeux" ? 0.6 * k01(T, c + 0.3, e.or) : 0);
   return L;
@@ -70,10 +70,10 @@ function sansCacher(L: ListeO, src: ListeO, cam: Cam, A: ActeurM[]): void {
 
 // ------------------------------------------------------------------ La glace
 /** Lumière d'or derrière la fille du reflet : elle ne touche jamais son visage. */
-function dore(L: ListeO, T: number, p: V3, cam: Cam, k: number): void {
-  if (k < 0.05) return; const z = p[2] - 0.9; halo(L, [p[0], 1.9, z], [cam.pos[0], 0, 40], 4.6, 0.6 * k); halo(L, [p[0], 2.3, z - 0.3], [cam.pos[0], 0, 40], 7.5, 0.4 * k);
+function dore(L: ListeO, T: number, p: V3, cam: Cam, k: number, vue = 1): void {
+  if (k < 0.05) return; const z = p[2] - 0.9; halo(L, [p[0], 1.9, z], [cam.pos[0], 0, 40], 4.6, 0.6 * k * vue); halo(L, [p[0], 2.3, z - 0.3], [cam.pos[0], 0, 40], 7.5, 0.4 * k * vue);
   for (let i = 0; i < 5; i++) { const a = -0.9 + 0.45 * i + 0.05 * Math.sin(T * 0.8 + i); rai(L, [p[0] + Math.sin(a) * 4.2, 2.1 + Math.cos(a) * 3.6, z - 0.4], [p[0], 1.9, z - 0.4], 0.5, cam.pos, 0.2 * k); }
-  paillettes(L, T, [p[0], 0.2, p[2] - 0.1], 0.95, 3.0, 34, 1.15 * k); for (const s of [-1, 1]) { const w = Math.max(0, Math.sin(T * 3.1 + s * 1.4)); halo(L, [p[0] + 0.24 * s, 0.2, p[2] + 0.5], cam.pos, 0.35 + 0.25 * w, (0.25 + 0.4 * w) * k); }
+  paillettes(L, T, [p[0], 0.2, p[2] - 1.15], 0.85, 3.4, 34, 1.15 * k); for (const s of [-1, 1]) { const w = Math.max(0, Math.sin(T * 3.1 + s * 1.4)); halo(L, [p[0] + 0.24 * s, 0.2, p[2] + 0.5], cam.pos, 0.35 + 0.25 * w, (0.25 + 0.4 * w) * k); }
 }
 function glace(L: ListeO, d: Donnees, T: number, cam: Cam, A: ActeurM[], pl: string, tetes: Array<[V3, number]>): void {
   const e = E(d), k = or(d, T), va = (a: ActeurM) => { dessine(L, a, T); tetes.push([pt(a.sq.tete, [0, 0.46, 0]), 0.6]); };
@@ -82,10 +82,10 @@ function glace(L: ListeO, d: Donnees, T: number, cam: Cam, A: ActeurM[], pl: str
     if (nu) { const V = liste(); eclats(V, T, e.or + 0.02, [p[0], 1.9, p[2] - 0.75], { n: 46, v: 3.2, c: ["#FFE08A", "#FFF6D0", "#F2BC34"], k: "lum", e: 0.07, sol: 0, dir: [0, 0.4, -0.2], g: 7, temps: 0.8 }); L.b.push(...V.b.map((q) => ({ ...q, lum: 1.2 }))); }
     return;
   }
-  if (pl === "elle" || pl === "aimerais") { const p = refl(LMIR); dore(L, T, p, cam, 1); va(linaOr(p, 0.05, T)); return; }
-  if (pl === "copine") { const p = refl(LTOUCHE), g = lisse(k01(T, e.touche - 0.2, e.touche + 0.3)); dore(L, T, p, cam, 1); va(linaOr(p, -0.1, T, g > 0.02 ? { main: refl(POINT).map((x, i) => mel([p[0] - 0.5, 1.1, p[2] + 0.35][i], x, g)) as V3, doux: 0 } : {})); halo(L, [POINT[0], POINT[1], ZM + 0.02], cam.pos, 0.9, 0.5 * k01(T, e.touche + 0.25, e.touche + 0.5)); return; }
-  if (pl === "enleve" && T < e.baisse + 0.3) { const p = refl(LMIR); dore(L, T, p, cam, k); va(linaOr(p, 0.1, T)); return; }
-  if (pl === "enleve") dore(L, T, refl(LMIR), cam, k);
+  if (pl === "elle" || pl === "aimerais") { const p = refl(LMIR); dore(L, T, p, cam, 1, pl === "elle" ? 0.5 : 0.8); va(linaOr(p, 0.05, T)); return; }
+  if (pl === "copine") { const p = refl(LTOUCHE), g = lisse(k01(T, e.touche - 0.2, e.touche + 0.3)); dore(L, T, p, cam, 1, 0.5); va(linaOr(p, -0.1, T, g > 0.02 ? { main: refl(POINT).map((x, i) => mel([p[0] - 0.5, 1.1, p[2] + 0.35][i], x, g)) as V3, doux: 0 } : {})); halo(L, [POINT[0], POINT[1], ZM + 0.02], cam.pos, 0.9, 0.5 * k01(T, e.touche + 0.25, e.touche + 0.5)); return; }
+  if (pl === "enleve" && T < e.baisse + 0.3) { const p = refl(LMIR); dore(L, T, p, cam, k, 0.5); va(linaOr(p, 0.1, T)); return; }
+  if (pl === "enleve") dore(L, T, refl(LMIR), cam, k, 0.5);
   if (pl === "derriere") { const o = oeil(d, T); for (const a of derriere(d, T, [o[0], 0, o[2]])) va(reflet(a)); return; }
   for (const a of A) va(reflet(a));
 }

@@ -119,6 +119,18 @@
     "Vers 61,6 s, quand le carton s'ouvre, la lumière pâlit un instant le visage de Lou et une bulle de souvenir passe devant elle : c'est l'effet du carton ouvert.",
     "De 42,5 à 44,6 s, Lou sort du cadre pendant que l'image monte le long des piles jusqu'au plafond : c'est voulu, pour montrer leur hauteur."
    ]
+  },
+  "humour-batterie": {
+   "corrections": [
+    "Fichier ramené de 100 à 91 Mo pour GitHub (fidélité mesurée : 0,987 sur 1), puis entièrement recontrôlé."
+   ],
+   "limites": [
+    "À 3,4 s, le haut du panneau « ICI, DORMIR = CHARGER » sort du cadre pendant une demi-seconde, puis il se lit en entier.",
+    "De 11,5 à 19 s, l'ardoise du café (« SIESTE + 40 % ») est rognée à droite dans une partie des plans.",
+    "À 47,4 s, Tata passe derrière la tête de Jade pendant sa danse : c'est voulu, elle traverse tout le salon.",
+    "9 alertes moyennes de physique : des invités serrés qui se frôlent et une main au bord de la table à 65,1 s, juste avant l'écran noir.",
+    "De 65,3 à 66,2 s, l'écran noir à la batterie rouge est l'extinction de Jade, pas un défaut."
+   ]
   }
  }
 }

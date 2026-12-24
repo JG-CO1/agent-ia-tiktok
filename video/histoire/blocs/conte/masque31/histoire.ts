@@ -42,7 +42,7 @@ export const QV: V3 = [-0.25, 0, -0.55];
 export const refl = (p: V3): V3 => [p[0], p[1], 2 * ZM - p[2]];
 // ------------------------------------------------------------------ La cour
 /** La moquerie : Lina, Jade, les deux copines (mêmes places aux deux passages). */
-export const L0: V3 = [-0.98, 0, 0.4], RL0 = 0.72, J0: V3 = [0.72, 0, 0.1], RJ0 = -0.72, C10: V3 = [-0.08, 0, -1.55], C20: V3 = [2.05, 0, -0.1];
+export const L0: V3 = [-1.0, 0, 0.4], RL0 = 0.6, J0: V3 = [0.92, 0, 0.1], RJ0 = -0.62, C10: V3 = [-0.14, 0, -1.5], C20: V3 = [1.95, 0, -2.2];
 export const BANC: V3 = [-3.6, 0, 1.6], RB = 0.0, HBC = 0.42;
 // ------------------------------------------------------------------ La rue, le mur
 export const PANNEAU: V3 = [-1.5, 0, -3.2];

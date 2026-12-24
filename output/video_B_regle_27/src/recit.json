@@ -1,0 +1,292 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "carton",
+  "episode": "regle-plustard",
+  "id": "regle-plustard",
+  "titre": "DANS MA VILLE, IL EST INTERDIT DE DIRE « PLUS TARD »… RÈGLE N°27",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit de dire « plus tard »… Règle n°27",
+    "bio": [
+      "J'ai dit « plus tard » à ma petite sœur. Un carton lui est tombé dessus.",
+      "Je croyais qu'elle les jetait. Et puis je suis entrée dans sa chambre."
+    ],
+    "question": "Et toi, à qui t'as dit « plus tard » ?",
+    "rappel": "Règle n°28 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle27",
+      "#InThisTown",
+      "#PetiteSoeur",
+      "#Famille",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai dit « plus tard ». Un carton est tombé sur ma sœur.",
+      "gardee": true
+    },
+    {
+      "texte": "Chez moi, « plus tard », ça pèse quatre kilos."
+    },
+    {
+      "texte": "La chambre d'ma sœur est pleine. Et tout est d'ma faute."
+    },
+    {
+      "texte": "Y'a deux cent douze cartons. Y'a mon prénom sur tous."
+    },
+    {
+      "texte": "Le chien du voisin vit sous une montagne de cartons."
+    }
+  ],
+  "twist": "Règle n°27 : on ne dit pas « plus tard ». Sinon, un carton tombe du ciel, pile sur la tête de celui à qui on l'a dit. Le chien du voisin en a une montagne : « PROMENADE ». Lou (13 ans, narratrice) dit « plus tard » à sa petite sœur Mia (6 ans) toute la journée : plus tard, je joue ; plus tard, je regarde ; plus tard, tes lacets. Et Mia ne dit rien, elle prend son carton et elle s'en va. Lou croit qu'elle les jette. Un soir, elle pousse la porte de sa chambre : les cartons montent jusqu'au plafond, rangés par date, 212, et Mia s'est fait une cabane au milieu. « Je les garde. T'as dit plus tard. T'as pas dit non. » Lou en ouvre un, le premier : dedans, une paire de lacets. Tout le long de la vidéo, les lacets de Mia sont défaits. Lou se met à genoux et lui apprend. Il en reste 211. Et elles les ouvrent un par un.",
+  "cloture": "Et toi, à qui t'as dit « plus tard » ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "sœur",
+    "carton",
+    "cartons",
+    "lacets",
+    "cabane",
+    "chien",
+    "ciel",
+    "Mia"
+  ],
+  "mots_rouges": [
+    "plus",
+    "Plus",
+    "tard",
+    "interdit",
+    "plafond",
+    "non",
+    "douze"
+  ],
+  "voix_persos": {
+    "lou": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.36,
+      "style": 0.55
+    },
+    "mia": {
+      "voice_id": "txtf1EDouKke753vN8SL",
+      "vitesse": 1.1,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "voisin": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.05,
+      "stabilite": 0.4,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.04,
+  "prononciation": {
+    "n°27": "numéro-vingt-sept",
+    "n°28": "numéro-vingt-huit"
+  },
+  "scenes": [
+    {
+      "titre": "Le carton",
+      "texte": "J'ai dit « plus tard ». Un carton est tombé sur ma sœur.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "J'ai dit « plus tard ». Un carton est tombé sur ma sœur.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°27",
+      "texte": "C'est la règle n°27, dans ma ville. Tu dis pas « plus tard ». Sinon, ça tombe du ciel. Et c'est pas pour toi. C'est pour l'autre.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "C'est la règle n°27, dans ma ville. Tu dis pas « plus tard ». Sinon, ça tombe du ciel. Et c'est pas pour toi. C'est pour l'autre.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Le chien",
+      "texte": "Le chien du voisin, il en a une montagne. Promenade. Promenade. Promenade. Oui, oui, plus tard.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Le chien du voisin, il en a une montagne. Promenade. Promenade. Promenade.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "voisin",
+          "texte": "Oui, oui, plus tard.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Toute la journée",
+      "texte": "Et moi, ma p'tite sœur, elle m'demande toujours un truc. Tu joues ? Plus tard. Tu r'gardes ? Plus tard. Tu m'fais mes lacets ? Plus tard, Mia !",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Et moi, ma p'tite sœur, elle m'demande toujours un truc.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "mia",
+          "texte": "Tu joues ?",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "lou",
+          "texte": "Plus tard.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "mia",
+          "texte": "Tu r'gardes ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "lou",
+          "texte": "Plus tard.",
+          "pause_avant": 0.2
+        },
+        {
+          "qui": "mia",
+          "texte": "Tu m'fais mes lacets ?",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "lou",
+          "texte": "Plus tard, Mia !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Elle dit rien",
+      "texte": "Elle râle même pas. Elle prend son carton, et elle s'en va. J'croyais qu'elle les jetait.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Elle râle même pas. Elle prend son carton, et elle s'en va. J'croyais qu'elle les jetait.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "La porte",
+      "texte": "Hier soir, j'ai poussé la porte de sa chambre. Et là… wesh.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Hier soir, j'ai poussé la porte de sa chambre. Et là… wesh.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Le plafond",
+      "texte": "Y'en avait jusqu'au plafond. Deux cent douze. Bien rangés. Et elle s'était fait une cabane, au milieu.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Y'en avait jusqu'au plafond. Deux cent douze. Bien rangés. Et elle s'était fait une cabane, au milieu.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pas non",
+      "texte": "Mia… pourquoi tu les gardes ? Ben… t'as dit plus tard. T'as pas dit non.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Mia… pourquoi tu les gardes ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "mia",
+          "texte": "Ben… t'as dit plus tard. T'as pas dit non.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le premier",
+      "texte": "J'me suis sentie toute p'tite. J'ai pris l'premier. L'tout premier. J'l'ai ouvert.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "J'me suis sentie toute p'tite. J'ai pris l'premier. L'tout premier. J'l'ai ouvert.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Les lacets",
+      "texte": "Dedans, y'avait des lacets.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Dedans, y'avait des lacets.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "À genoux",
+      "texte": "Alors j'me suis mise à g'noux. Regarde. Tu fais une boucle. Et puis l'autre. Comme ça ? Comme ça.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Alors j'me suis mise à g'noux. Regarde. Tu fais une boucle. Et puis l'autre.",
+          "pause_avant": 0.8
+        },
+        {
+          "qui": "mia",
+          "texte": "Comme ça ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "lou",
+          "texte": "Comme ça.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Deux cent onze",
+      "texte": "Il en reste deux cent onze. On en ouvre un tous les soirs.",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Il en reste deux cent onze. On en ouvre un tous les soirs.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°28. Et toi, à qui t'as dit « plus tard » ?",
+      "repliques": [
+        {
+          "qui": "lou",
+          "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°28. Et toi, à qui t'as dit « plus tard » ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

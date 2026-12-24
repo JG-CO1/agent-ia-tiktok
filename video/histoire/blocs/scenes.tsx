@@ -260,12 +260,16 @@ import { OBJETS } from "./conte/objets/Decor";
 import { sonsObjets } from "./conte/objets/sons";
 import { COIFFEUR } from "./conte/coiffeur/Decor";
 import { sonsCoiffeur } from "./conte/coiffeur/sons";
+import { HORLOGERIE } from "./conte/horlogerie/Decor";
+import { sonsHorlogerie } from "./conte/horlogerie/sons";
 import { MAREE } from "./conte/maree/Decor";
 import { sonsMaree } from "./conte/maree/sons";
 import { CARTON } from "./conte/carton/Decor";
 import { sonsCarton } from "./conte/carton/sons";
 import { RETOURNE } from "./conte/retourne/Decor";
 import { sonsRetourne } from "./conte/retourne/sons";
+import { MASQUE31 } from "./conte/masque31/Decor";
+import { sonsMasque31 } from "./conte/masque31/sons";
 import { DESSIN } from "./conte/dessin/Decor";
 import { sonsDessin } from "./conte/dessin/sons";
 import { MUR } from "./conte/mur/Decor";
@@ -323,6 +327,8 @@ import { BATTERIE } from "./conte/batterie/Decor";
 import { sonsBatterie } from "./conte/batterie/sons";
 import { GPS } from "./conte/gps/Decor";
 import { sonsGps } from "./conte/gps/sons";
+import { CACHETTE } from "./conte/cachette/Decor";
+import { sonsCachette } from "./conte/cachette/sons";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -419,9 +425,11 @@ export const SCENES: Record<string, MiseEnScene> = {
   cravate: { ...CRAVATE, sons: sonsCravate, preparer: preparerAtelier },
   objets: { ...OBJETS, sons: sonsObjets, preparer: preparerAtelier },
   coiffeur: { ...COIFFEUR, sons: sonsCoiffeur, preparer: preparerAtelier },
+  horlogerie: { ...HORLOGERIE, sons: sonsHorlogerie, preparer: preparerAtelier },
   maree: { ...MAREE, sons: sonsMaree, preparer: preparerAtelier },
   carton: { ...CARTON, sons: sonsCarton, preparer: preparerAtelier },
   retourne: { ...RETOURNE, sons: sonsRetourne, preparer: preparerAtelier },
+  masque31: { ...MASQUE31, sons: sonsMasque31, preparer: preparerAtelier },
   dessin: { ...DESSIN, sons: sonsDessin, preparer: preparerAtelier },
   mur: { ...MUR, sons: sonsMur, preparer: preparerAtelier },
   promis: { ...PROMIS, sons: sonsPromis, preparer: preparerAtelier },
@@ -447,6 +455,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   radio: { ...RADIO, sons: sonsRadio, preparer: preparerAtelier },
   batterie: { ...BATTERIE, sons: sonsBatterie, preparer: preparerAtelier },
   gps: { ...GPS, sons: sonsGps, preparer: preparerAtelier },
+  cachette: { ...CACHETTE, sons: sonsCachette, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

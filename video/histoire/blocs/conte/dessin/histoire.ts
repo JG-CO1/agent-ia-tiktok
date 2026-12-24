@@ -112,7 +112,7 @@ export const LCH = CUM[CUM.length - 1];
 /** Point du chemin à la distance `s`. */
 export function surChemin(s: number): PtMur { const q = borne(s, 0, LCH); let i = 1; while (i < CUM.length - 1 && CUM[i] < q) i++; const k = (q - CUM[i - 1]) / Math.max(1e-5, CUM[i] - CUM[i - 1]), a = CHEMIN[i - 1], b = CHEMIN[i], m = (u: V3, v: V3): V3 => [mel(u[0], v[0], k), mel(u[1], v[1], k), mel(u[2], v[2], k)]; return { p: m(a.p, b.p), n: k < 0.5 ? a.n : b.n }; }
 /** Longueur déjà tracée : trois coups (« scritch ») qui avancent, puis tout le mur. */
-export function trace(d: Donnees, T: number): number { const e = E(d), p = H.index(d, T), i = (n: Plan) => DECOUPE.findIndex((q) => q[0] === n); if (T >= 200) return LCH; if (p < i("nuit") && p > 1) return 0; if (p > i("scritch") || p <= 1) return LCH; const D = [2.55, 6.0, 9.4]; return 0.9 + D[0] * k01(T, e.s0, e.s0 + 0.86) + (D[1] - D[0]) * k01(T, e.s1 - 0.08, e.s1 + 0.86) + (D[2] - D[1]) * k01(T, e.s2 - 0.1, e.sf); }
+export function trace(d: Donnees, T: number): number { const e = E(d), p = H.index(d, T), i = (n: Plan) => DECOUPE.findIndex((q) => q[0] === n); if (T >= 200) return LCH; if (p < i("nuit") && p > 1) return 0; if (p > i("scritch") || p <= 1) return LCH; const D = [2.55, 6.0, 9.4]; return 1.7 + (D[0] - 0.8) * k01(T, e.s0, e.s0 + 0.86) + (D[1] - D[0]) * k01(T, e.s1 - 0.08, e.s1 + 0.86) + (D[2] - D[1]) * k01(T, e.s2 - 0.1, e.sf); }
 
 /** Place des dessins sur le mur de la chambre : 42 cases, le « sans nez » (5) au milieu, le premier dessin juste au-dessus, une case de fin à droite pour celui de Noah. */
 export const MUR: Array<{ i: number; p: V3; r: number }> = (() => {

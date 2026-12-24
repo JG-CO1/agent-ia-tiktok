@@ -55,7 +55,7 @@ export const PLANS_DESSIN: PlanGen[] = [
   // 15 — et là, la nuit
   P("nuit", "La nuit", 4, 0, tv([1.2, 1.9, 6.4], [1.0, 1.75, 6.0], [1.72, 1.1, -0.9], [1.7, 1.1, -0.9], 56, 56, NUIT, { sy: 0.54 })),
   // 16 — scritch : la caméra suit le trait rouge au ras du mur
-  P("scritch", "Scritch", 4, 4, (c) => { const s = trace(D(c), c.T), a = surChemin(s).p, b = surChemin(s - 0.5).p, m: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; return v([-0.72 + 0.1 * Math.sin(c.T * 1.7), mel(m[1], 1.55, 0.5) + 0.12, m[2] + 2.15], [mel(m[0], -1.85, 0.4), m[1], m[2] + 0.1], 50, NUIT, { sx: 0.5, sy: 0.47, flou: 0.0034 }); }),
+  P("scritch", "Scritch", 4, 4, (c) => { const s = trace(D(c), c.T), a = surChemin(s).p, b = surChemin(s - 0.5).p, m: V3 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; return v([-0.72 + 0.1 * Math.sin(c.T * 1.7), mel(m[1], 1.55, 0.5) + 0.12, Math.min(m[2] + 2.15, 7.15)], [mel(m[0], -1.85, 0.4), m[1], m[2] + 0.1], 50, NUIT, { sx: 0.5, sy: 0.47, flou: 0.0034 }); }),
   // 17 — y'avait du crayon rouge
   P("mur", "Du crayon rouge sur le mur", 4, 7, (c) => { const n = acteurs(D(c), c.T)[0].p, k = lisse(c.p); return v([mel(1.0, 0.75, k), 1.65, n[2] - mel(4.9, 4.5, k)], [n[0] - 0.28, 1.38, n[2]], 48, NUIT, { sy: 0.54 }); }),
   // 18 — et au bout, y'avait… moi

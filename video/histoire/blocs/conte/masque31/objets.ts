@@ -27,19 +27,26 @@ const tour = (f: Forme): Array<[number, number]> => {
 };
 const TOURS = new Map<Forme, Array<[number, number]>>();
 /** Un masque de porcelaine : `M` = son centre, face peinte vers +z. `sangles` : l'élastique derrière la tête ; `flotte` : les rubans volent (0..1). */
-export function masque(L: ListeO, M: M4, s: Masque, o: { sangles?: boolean; flotte?: number; T?: number } = {}): void {
+export function masque(L: ListeO, M: M4, s: Masque, o: { sangles?: boolean; flotte?: number; T?: number; /** yeux creux (fond prune) : masque tenu ou posé, rien ne transparaît derrière */ creux?: boolean } = {}): void {
   let P = TOURS.get(s.forme); if (!P) TOURS.set(s.forme, (P = tour(s.forme)));
-  P.forEach(([x, y], i) => { const [u, w] = P[(i + 1) % P.length], l = Math.hypot(u - x, w - y); bx(L, [(x + u) / 2, (y + w) / 2, -0.045], [l + 0.03, 0.045, 0.085], s.bord, "lisse", [0, 0, Math.atan2(w - y, u - x)], M, undefined, N); });
+  P.forEach(([x, y], i) => { const [u, w] = P[(i + 1) % P.length], l = Math.hypot(u - x, w - y); bx(L, [(x + u) / 2, (y + w) / 2, -0.028], [l + 0.03, 0.045, 0.088], s.bord, "lisse", [0, 0, Math.atan2(w - y, u - x)], M, undefined, N); });
   pq(L, [0, 0, 0], [0.86, 0.86], texMasque(s.porcelaine ?? NACRE, s.forme), { M, alpha: true, rug: 0.34 }); pq(L, [0, 0, 0.011], [0.86, 0.86], texTraits("sourire"), { M, alpha: true, rug: 0.5 }); pq(L, [0, 0, 0.022], [0.86, 0.86], texMotif(s.motif), { M, alpha: true, rug: 0.35 });
   pq(L, [0, 0, -0.088], [0.86, 0.86], texDos(s.forme), { M, alpha: true, rug: 0.8, r: [0, PI, 0] });
+  if (!o.sangles) corps(L, M, P, s.porcelaine ?? NACRE); if (o.creux) for (const x of [-0.138, 0.138]) bx(L, [x, 0.037, -0.068], [0.17, 0.23, 0.014], PRUNE, "sans", undefined, M, undefined, N);
   if (o.sangles) for (const x of [-1, 1]) bx(L, [x * 0.487, 0.04, -0.36], [0.03, 0.1, 0.72], "#3A2A4A", "tissu", undefined, M, undefined, N);
   if (o.flotte) for (const x of [-1, 1]) { let a: V3 = [x * 0.38, 0.04, -0.06]; for (let i = 0; i < 4; i++) { const b: V3 = [a[0] + x * 0.08, a[1] + 0.09 * Math.sin((o.T ?? 0) * 17 + i * 1.3 + x) * o.flotte, a[2] - 0.22]; tube(L, pt(M, a), pt(M, b), 0.05, "#3A2A4A", "tissu"); a = b; } }
 }
-/** Le masque sur le visage, ou relevé sur le front. */
+/** L'épaisseur de porcelaine derrière la peinture, en bandes, trous des yeux laissés ouverts : sans elle, l'ombre du décor se dessine à travers le masque. */
+function corps(L: ListeO, M: M4, P: Array<[number, number]>, c: string): void {
+  const demi = (y: number): number => { let w = 0; P.forEach(([x0, y0], i) => { const [x1, y1] = P[(i + 1) % P.length]; if ((y0 - y) * (y1 - y) <= 0 && Math.abs(y1 - y0) > 1e-6) w = Math.max(w, Math.abs(x0 + ((x1 - x0) * (y - y0)) / (y1 - y0))); }); return w; };
+  const Y = [-0.42, -0.36, -0.28, -0.18, -0.066, 0.14, 0.22, 0.3, 0.37, 0.42];
+  for (let i = 0; i < Y.length - 1; i++) { const a = Y[i], b = Y[i + 1], w = Math.min(demi(a), demi(b), demi((a + b) / 2)) - 0.012; if (w < 0.04) continue; const m = (a + b) / 2, h = b - a + 0.002, B = (x0: number, x1: number) => { if (x1 - x0 > 0.01) bx(L, [(x0 + x1) / 2, m, -0.034], [x1 - x0, h, 0.04], c, "lisse", undefined, M, undefined, N); }; if (i === 4) { B(-w, -0.212); B(-0.064, 0.064); B(0.212, w); } else B(-w, w); }
+}
+/** Le masque sur le visage, ou relevé sur le front (devant les mèches). */
 export const surVisage = (sq: Sq): M4 => tr(sq.tete, [0, 0.4, 0.515]);
-export const surFront = (sq: Sq): M4 => tr(sq.tete, [0, 1.03, 0.5], [-0.5, 0, 0], 0.95);
+export const surFront = (sq: Sq): M4 => tr(sq.tete, [0, 1.0, 0.64], [-0.36, 0, 0], 0.88);
 /** Passage du front au visage (ou l'inverse) : `k` 0 = front, 1 = visage. */
-export const front2visage = (sq: Sq, k: number): M4 => { const q = lisse(borne(k)); return tr(sq.tete, [0, 1.03 - 0.63 * q, 0.5 + 0.015 * q + 0.16 * Math.sin(PI * q)], [-0.5 * (1 - q), 0, 0], 0.95 + 0.05 * q); };
+export const front2visage = (sq: Sq, k: number): M4 => { const q = lisse(borne(k)); return tr(sq.tete, [0, 1.0 - 0.6 * q, 0.64 - 0.125 * q + 0.12 * Math.sin(PI * q)], [-0.36 * (1 - q), 0, 0], 0.88 + 0.12 * q); };
 /** Tenu à deux mains : centre entre les mains, tourné de `ry` et penché de `rx`. */
 export const entreMains = (sq: Sq, ry: number, rx: number, e: number, d: V3 = [0, 0, 0]): M4 => { const a = pt(mainDe(sq, "g"), [0, 0, 0.05]), b = pt(mainDe(sq, "d"), [0, 0, 0.05]); return tr(null, [(a[0] + b[0]) / 2 + d[0], (a[1] + b[1]) / 2 + d[1], (a[2] + b[2]) / 2 + d[2]], [rx, ry, 0], e, "YXZ"); };
 

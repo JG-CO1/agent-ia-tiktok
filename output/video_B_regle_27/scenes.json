@@ -1,0 +1,525 @@
+{
+ "titre": "Dans ma ville, il est interdit de dire « plus tard »… Règle n°27",
+ "duree_s": 85.25,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 199,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le carton",
+   "debut_s": 0,
+   "fin_s": 4.24,
+   "texte": "J'ai dit « plus tard ». Un carton est tombé sur ma sœur.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "J'ai dit « plus tard ». Un carton est tombé sur ma sœur.",
+     "debut_s": 0.11,
+     "fin_s": 4.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "pouf",
+     "debut_s": 0,
+     "duree_s": 1.94,
+     "image": "Le carton sur la tête"
+    },
+    {
+     "id": "souleve",
+     "debut_s": 1.94,
+     "duree_s": 0.96,
+     "image": "Elle le soulève"
+    },
+    {
+     "id": "dehaut",
+     "debut_s": 2.9,
+     "duree_s": 1.28,
+     "image": "Vu du ciel"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Règle n°27",
+   "debut_s": 4.24,
+   "fin_s": 12.9,
+   "texte": "C'est la règle n°27, dans ma ville. Tu dis pas « plus tard ». Sinon, ça tombe du ciel. Et c'est pas pour toi. C'est pour l'autre.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "C'est la règle n°27, dans ma ville. Tu dis pas « plus tard ». Sinon, ça tombe du ciel. Et c'est pas pour toi. C'est pour l'autre.",
+     "debut_s": 4.24,
+     "fin_s": 12.79
+    }
+   ],
+   "plans": [
+    {
+     "id": "regle",
+     "debut_s": 4.18,
+     "duree_s": 2.69,
+     "image": "La règle n°27"
+    },
+    {
+     "id": "couple",
+     "debut_s": 6.87,
+     "duree_s": 1.81,
+     "image": "On en parle"
+    },
+    {
+     "id": "duciel",
+     "debut_s": 8.68,
+     "duree_s": 1.65,
+     "image": "Ça tombe du ciel"
+    },
+    {
+     "id": "autre",
+     "debut_s": 10.33,
+     "duree_s": 2.51,
+     "image": "C'est pour l'autre"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le chien",
+   "debut_s": 12.9,
+   "fin_s": 21.28,
+   "texte": "Le chien du voisin, il en a une montagne. Promenade. Promenade. Promenade. Oui, oui, plus tard.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Le chien du voisin, il en a une montagne. Promenade. Promenade. Promenade.",
+     "debut_s": 12.9,
+     "fin_s": 19.14
+    },
+    {
+     "qui": "voisin",
+     "texte": "Oui, oui, plus tard.",
+     "debut_s": 19.11,
+     "fin_s": 21.13
+    }
+   ],
+   "plans": [
+    {
+     "id": "chien",
+     "debut_s": 12.84,
+     "duree_s": 3,
+     "image": "Une montagne"
+    },
+    {
+     "id": "promenade",
+     "debut_s": 15.84,
+     "duree_s": 3.21,
+     "image": "Promenade ?"
+    },
+    {
+     "id": "voisin",
+     "debut_s": 19.05,
+     "duree_s": 2.17,
+     "image": "Oui oui, plus tard"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Toute la journée",
+   "debut_s": 21.28,
+   "fin_s": 32.24,
+   "texte": "Et moi, ma p'tite sœur, elle m'demande toujours un truc. Tu joues ? Plus tard. Tu r'gardes ? Plus tard. Tu m'fais mes lacets ? Plus tard, Mia !",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Et moi, ma p'tite sœur, elle m'demande toujours un truc.",
+     "debut_s": 21.28,
+     "fin_s": 24.68
+    },
+    {
+     "qui": "mia",
+     "texte": "Tu joues ?",
+     "debut_s": 24.65,
+     "fin_s": 25.59
+    },
+    {
+     "qui": "lou",
+     "texte": "Plus tard.",
+     "debut_s": 25.46,
+     "fin_s": 26.55
+    },
+    {
+     "qui": "mia",
+     "texte": "Tu r'gardes ?",
+     "debut_s": 26.56,
+     "fin_s": 27.73
+    },
+    {
+     "qui": "lou",
+     "texte": "Plus tard.",
+     "debut_s": 27.6,
+     "fin_s": 28.77
+    },
+    {
+     "qui": "mia",
+     "texte": "Tu m'fais mes lacets ?",
+     "debut_s": 28.78,
+     "fin_s": 30.34
+    },
+    {
+     "qui": "lou",
+     "texte": "Plus tard, Mia !",
+     "debut_s": 30.28,
+     "fin_s": 31.99
+    }
+   ],
+   "plans": [
+    {
+     "id": "truc",
+     "debut_s": 21.22,
+     "duree_s": 3.37,
+     "image": "Elle me demande un truc"
+    },
+    {
+     "id": "joues",
+     "debut_s": 24.59,
+     "duree_s": 1.91,
+     "image": "Tu joues ?"
+    },
+    {
+     "id": "regardes",
+     "debut_s": 26.5,
+     "duree_s": 2.22,
+     "image": "Tu regardes ?"
+    },
+    {
+     "id": "lacets",
+     "debut_s": 28.72,
+     "duree_s": 3.46,
+     "image": "Mes lacets ?"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Elle dit rien",
+   "debut_s": 32.24,
+   "fin_s": 37.51,
+   "texte": "Elle râle même pas. Elle prend son carton, et elle s'en va. J'croyais qu'elle les jetait.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Elle râle même pas. Elle prend son carton, et elle s'en va. J'croyais qu'elle les jetait.",
+     "debut_s": 32.24,
+     "fin_s": 37.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "rale",
+     "debut_s": 32.18,
+     "duree_s": 1.35,
+     "image": "Elle râle même pas"
+    },
+    {
+     "id": "senva",
+     "debut_s": 33.53,
+     "duree_s": 2.15,
+     "image": "Elle s'en va"
+    },
+    {
+     "id": "jetait",
+     "debut_s": 35.68,
+     "duree_s": 1.77,
+     "image": "J'croyais qu'elle les jetait"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "La porte",
+   "debut_s": 37.51,
+   "fin_s": 42.55,
+   "texte": "Hier soir, j'ai poussé la porte de sa chambre. Et là… wesh.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Hier soir, j'ai poussé la porte de sa chambre. Et là… wesh.",
+     "debut_s": 37.51,
+     "fin_s": 42.3
+    }
+   ],
+   "plans": [
+    {
+     "id": "porte",
+     "debut_s": 37.45,
+     "duree_s": 2.81,
+     "image": "La porte de sa chambre"
+    },
+    {
+     "id": "wesh",
+     "debut_s": 40.26,
+     "duree_s": 2.23,
+     "image": "Wesh…"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Le plafond",
+   "debut_s": 42.55,
+   "fin_s": 49.51,
+   "texte": "Y'en avait jusqu'au plafond. Deux cent douze. Bien rangés. Et elle s'était fait une cabane, au milieu.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Y'en avait jusqu'au plafond. Deux cent douze. Bien rangés. Et elle s'était fait une cabane, au milieu.",
+     "debut_s": 42.55,
+     "fin_s": 49.26
+    }
+   ],
+   "plans": [
+    {
+     "id": "plafond",
+     "debut_s": 42.49,
+     "duree_s": 2.08,
+     "image": "Jusqu'au plafond"
+    },
+    {
+     "id": "ranges",
+     "debut_s": 44.57,
+     "duree_s": 2.23,
+     "image": "Deux cent douze"
+    },
+    {
+     "id": "cabane",
+     "debut_s": 46.8,
+     "duree_s": 2.65,
+     "image": "Une cabane au milieu"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Pas non",
+   "debut_s": 49.51,
+   "fin_s": 56.05,
+   "texte": "Mia… pourquoi tu les gardes ? Ben… t'as dit plus tard. T'as pas dit non.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Mia… pourquoi tu les gardes ?",
+     "debut_s": 49.51,
+     "fin_s": 51.99
+    },
+    {
+     "qui": "mia",
+     "texte": "Ben… t'as dit plus tard. T'as pas dit non.",
+     "debut_s": 52.34,
+     "fin_s": 55.51
+    }
+   ],
+   "plans": [
+    {
+     "id": "pourquoi",
+     "debut_s": 49.45,
+     "duree_s": 2.83,
+     "image": "Pourquoi tu gardes tout ça ?"
+    },
+    {
+     "id": "ben",
+     "debut_s": 52.28,
+     "duree_s": 1.92,
+     "image": "T'as dit plus tard"
+    },
+    {
+     "id": "pasnon",
+     "debut_s": 54.2,
+     "duree_s": 1.79,
+     "image": "T'as pas dit non"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Le premier",
+   "debut_s": 56.05,
+   "fin_s": 62.11,
+   "texte": "J'me suis sentie toute p'tite. J'ai pris l'premier. L'tout premier. J'l'ai ouvert.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "J'me suis sentie toute p'tite. J'ai pris l'premier. L'tout premier. J'l'ai ouvert.",
+     "debut_s": 56.05,
+     "fin_s": 61.76
+    }
+   ],
+   "plans": [
+    {
+     "id": "petite",
+     "debut_s": 55.99,
+     "duree_s": 2.08,
+     "image": "Toute p'tite"
+    },
+    {
+     "id": "premier",
+     "debut_s": 58.07,
+     "duree_s": 2.46,
+     "image": "Le tout premier"
+    },
+    {
+     "id": "ouvert",
+     "debut_s": 60.53,
+     "duree_s": 1.52,
+     "image": "Elle l'ouvre"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Les lacets",
+   "debut_s": 62.11,
+   "fin_s": 64.73,
+   "texte": "Dedans, y'avait des lacets.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Dedans, y'avait des lacets.",
+     "debut_s": 62.11,
+     "fin_s": 64.28
+    }
+   ],
+   "plans": [
+    {
+     "id": "bulles",
+     "debut_s": 62.05,
+     "duree_s": 1.31,
+     "image": "Les moments pas vécus"
+    },
+    {
+     "id": "paire",
+     "debut_s": 63.36,
+     "duree_s": 1.31,
+     "image": "Des lacets"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "À genoux",
+   "debut_s": 64.73,
+   "fin_s": 72.26,
+   "texte": "Alors j'me suis mise à g'noux. Regarde. Tu fais une boucle. Et puis l'autre. Comme ça ? Comme ça.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Alors j'me suis mise à g'noux. Regarde. Tu fais une boucle. Et puis l'autre.",
+     "debut_s": 64.73,
+     "fin_s": 69.43
+    },
+    {
+     "qui": "mia",
+     "texte": "Comme ça ?",
+     "debut_s": 69.59,
+     "fin_s": 70.61
+    },
+    {
+     "qui": "lou",
+     "texte": "Comme ça.",
+     "debut_s": 70.65,
+     "fin_s": 71.74
+    }
+   ],
+   "plans": [
+    {
+     "id": "genoux",
+     "debut_s": 64.67,
+     "duree_s": 1.54,
+     "image": "À genoux"
+    },
+    {
+     "id": "boucle",
+     "debut_s": 66.2,
+     "duree_s": 3.33,
+     "image": "La boucle"
+    },
+    {
+     "id": "commeca",
+     "debut_s": 69.53,
+     "duree_s": 2.67,
+     "image": "Comme ça ?"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Deux cent onze",
+   "debut_s": 72.26,
+   "fin_s": 76.55,
+   "texte": "Il en reste deux cent onze. On en ouvre un tous les soirs.",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Il en reste deux cent onze. On en ouvre un tous les soirs.",
+     "debut_s": 72.26,
+     "fin_s": 76.2
+    }
+   ],
+   "plans": [
+    {
+     "id": "onze",
+     "debut_s": 72.2,
+     "duree_s": 1.85,
+     "image": "Deux cent onze"
+    },
+    {
+     "id": "soirs",
+     "debut_s": 74.05,
+     "duree_s": 2.44,
+     "image": "Tous les soirs"
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Et toi",
+   "debut_s": 76.55,
+   "fin_s": 84.21,
+   "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°28. Et toi, à qui t'as dit « plus tard » ?",
+   "repliques": [
+    {
+     "qui": "lou",
+     "texte": "Abonne-toi, et t'es d'la ville. Demain, règle n°28. Et toi, à qui t'as dit « plus tard » ?",
+     "debut_s": 76.55,
+     "fin_s": 83.95
+    }
+   ],
+   "plans": [
+    {
+     "id": "ville",
+     "debut_s": 76.49,
+     "duree_s": 2.15,
+     "image": "Promenade !"
+    },
+    {
+     "id": "demain",
+     "debut_s": 78.65,
+     "duree_s": 2.54,
+     "image": "Règle n°28"
+    },
+    {
+     "id": "question",
+     "debut_s": 81.19,
+     "duree_s": 4.02,
+     "image": "Et toi ?"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, à qui t'as dit « plus tard » ?",
+ "appel_abonnement": "Abonne-toi, et t'es d'la ville. Demain, règle n°28."
+}
