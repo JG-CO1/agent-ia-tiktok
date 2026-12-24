@@ -115,6 +115,17 @@
     "un seul gros plan, sur le visage d'Adam (62,6 s)",
     "trois contacts moyens et un léger relevés par le détecteur de physique, aucun grave"
    ]
+  },
+  "regle-mer": {
+   "corrections": [
+    "la question finale s'affichait trop petite : elle est maintenant en grandes lettres, sur trois lignes équilibrées (4,6 dernières secondes recalculées, le reste et le son inchangés)",
+    "les 34 plans ont été relus sur trois planches : la mer qui sonne à la porte, la goutte qui reste, la bouteille et la lettre, la mer qui s'écarte et la grand-mère dans son fauteuil se comprennent sans le son",
+    "aucun changement brusque signalé ; les 33 coupes prévues sont toutes retrouvées"
+   ],
+   "limites": [
+    "dans le plan de la lettre (44,6 s), Lila n'est montrée que par ses mains, exprès : la lettre remplit le cadre",
+    "trois contacts légers relevés par le détecteur de physique, aucun moyen ni grave"
+   ]
   }
  }
 }

@@ -4,7 +4,7 @@
  * Repère d'un dessin : unités de crayon, y vers le HAUT, le sol à y = 4. `b` = version du trait (0, 1, 2) : la forme reste, le trait « bout ».
  */
 export type Op = { /** 1 = aplat, 0 = trait, 2 = papier seul (une languette blanche qui relie deux morceaux) */ f: 0 | 1 | 2; p: number[]; c: string; w: number; a: number };
-export type Toile = { w: number; h: number; ops: Op[] };
+export type Toile = { w: number; h: number; ops: Op[]; /** décalage appliqué par `ajuste` */ dx: number; dy: number };
 type P = [number, number];
 export const PI = Math.PI;
 export const CR = { brun: "#7E4C26", rouge: "#E1362B", bleu: "#2F74DA", vert: "#2F9F50", jaune: "#FBC40F", or: "#F2A60C", orange: "#F5832A", violet: "#8748C6", rose: "#F0709F", noir: "#34343E", gris: "#828CA0", peau: "#F7B98E", ciel: "#6FB6EE", herbe: "#6CBB4C", creme: "#F2D9A6", marine: "#2C4688" } as const;
@@ -137,12 +137,12 @@ export function bonhomme(M: Main, o: Regl = {}): Repere {
 // ------------------------------------------------------------------ Le premier : Dessin-Noah (trois bras, couronne, une jambe trop courte)
 export type PoseP = { bras: number[]; pieds?: [number, number]; leve?: [number, number]; bouche?: Bouche; sourcils?: "haut" | "triste" | null; regard?: P; penche?: number; cligne?: boolean };
 export const LARG = 136, HAUT = 158;
-export function toileNoah(p: PoseP, b: number): Toile { const M = new Main(1, b); bonhomme(M, { ...p, x: 68, y: 6, doigts: 5, jambes: [30, 42] }); return { w: LARG, h: HAUT, ops: M.ops }; }
+export function toileNoah(p: PoseP, b: number): Toile { const M = new Main(1, b); bonhomme(M, { ...p, x: 68, y: 6, doigts: 5, jambes: [30, 42] }); return { w: LARG, h: HAUT, ops: M.ops, dx: 0, dy: 0 }; }
 /** Toile au plus juste : tout le dessin tient dedans avec la marge du papier. */
 export function ajuste(ops: Op[], m = 5.5): Toile {
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   for (const o of ops) { const w = o.w / 2; for (let i = 0; i < o.p.length; i += 2) { x0 = Math.min(x0, o.p[i] - w); x1 = Math.max(x1, o.p[i] + w); y0 = Math.min(y0, o.p[i + 1] - w); y1 = Math.max(y1, o.p[i + 1] + w); } }
-  const dx = m - x0, dy = m - y0; return { w: x1 - x0 + 2 * m, h: y1 - y0 + 2 * m, ops: ops.map((o) => ({ ...o, p: o.p.map((v, i) => v + (i % 2 ? dy : dx)) })) };
+  const dx = m - x0, dy = m - y0; return { dx, dy, w: x1 - x0 + 2 * m, h: y1 - y0 + 2 * m, ops: ops.map((o) => ({ ...o, p: o.p.map((v, i) => v + (i % 2 ? dy : dx)) })) };
 }
 /** Zoé vue par Noah : encore plus mal. `bras` false : corps seul (ses deux bras sont des rubans qui se plient). */
 export function toileZoe(b: number, o: { bras?: boolean; ouverts?: number; grand?: boolean; cligne?: boolean } = {}): Toile {
@@ -161,21 +161,21 @@ export function toileZoe(b: number, o: { bras?: boolean; ouverts?: number; grand
   for (const s of [-1, 1]) M.colorie(ovale(x + s * 16, y - 6, 4.4, 3.4), CR.rose, { pas: 1.5, w: 1.8, a: 0.7, fond: 0.3 });
   const m: P[] = [[x - 13, y - 7], [x - 8, y - 14], [x + 1, y - 16.5], [x + 10, y - 13], [x + 14, y - 6]]; M.colorie(m, CR.rouge, { pas: 1.5, w: 2, fond: 0.6, dep: 0.7 }); M.trait([...m, m[0]], CR.noir, 1.7); M.aplat([[x - 6, y - 8], [x - 5, y - 11.5], [x - 0.5, y - 11.5], [x - 0.5, y - 8]], "#FFFFFF", 1); M.aplat([[x + 4, y - 8], [x + 4.4, y - 11], [x + 8, y - 10.6], [x + 8.4, y - 7.6]], "#FFFFFF", 1);
   couronne(M, x + 1, y + 20, 0.78, 0.1);
-  return { w: 120, h: 150, ops: M.ops };
+  return { w: 120, h: 150, ops: M.ops, dx: 0, dy: 0 };
 }
 /** Un bras de la Zoé dessinée (ruban plat) : de l'épaule (x = 0) au bout des doigts. */
-export function toileBras(b: number): Toile { const M = new Main(23, b, 1.3); M.colorie([[0, 4], [84, 5], [84, 17], [0, 18]], CR.peau, { ang: 0.8, a: 0.62, fond: 0.6, dep: 0.8 }); for (const y of [4, 18]) M.trait([[-2, y], [40, y + 0.6], [86, y + (y > 10 ? -1 : 1)]], CR.noir, 1.8); mainP(M, 90, 11, 0, 1.2, 5); return { w: 104, h: 22, ops: M.ops }; }
+export function toileBras(b: number): Toile { const M = new Main(23, b, 1.3); M.colorie([[0, 4], [84, 5], [84, 17], [0, 18]], CR.peau, { ang: 0.8, a: 0.62, fond: 0.6, dep: 0.8 }); for (const y of [4, 18]) M.trait([[-2, y], [40, y + 0.6], [86, y + (y > 10 ? -1 : 1)]], CR.noir, 1.8); mainP(M, 90, 11, 0, 1.2, 5); return { w: 104, h: 22, ops: M.ops, dx: 0, dy: 0 }; }
 /** Un morceau de trait rouge gras (se répète le long du mur). */
-export function toileTrait(b: number, c: string = CR.rouge): Toile { const M = new Main(29, b); for (let i = 0; i < 5; i++) M.trait([[-6, 5 + 3.2 * i], [30, 5.4 + 3.2 * i], [70, 4.6 + 3.2 * i], [106, 5 + 3.2 * i]], c, 3.6, { base: 1.1, a: 0.85 }); return { w: 100, h: 22, ops: M.ops }; }
+export function toileTrait(b: number, c: string = CR.rouge): Toile { const M = new Main(29, b); for (let i = 0; i < 5; i++) M.trait([[-6, 5 + 3.2 * i], [30, 5.4 + 3.2 * i], [70, 4.6 + 3.2 * i], [106, 5 + 3.2 * i]], c, 3.6, { base: 1.1, a: 0.85 }); return { w: 100, h: 22, ops: M.ops, dx: 0, dy: 0 }; }
 /** Le bonhomme en pointillé, sans visage : la place de celui qui regarde. */
-export function toileToi(b: number): Toile { const M = new Main(41, b), t: P = [50, 98]; const pt = (q: P[]) => { for (let i = 0; i + 1 < q.length; i += 2) M.trait([q[i], q[i + 1]], CR.bleu, 2.4, { passes: 1, base: 0.3 }); }; const c = ovale(t[0], t[1], 24, 22, 28); pt([...c, c[0]]); pt([[33, 76], [32, 68], [31, 58], [31, 50], [31, 44], [38, 43], [46, 43], [54, 43], [62, 43], [69, 44], [69, 52], [68, 60], [68, 68], [67, 76]]); for (const s of [-1, 1]) { pt([[50 + s * 19, 70], [50 + s * 27, 76], [50 + s * 34, 83], [50 + s * 40, 91]]); pt([[50 + s * 9, 42], [50 + s * 10, 32], [50 + s * 11, 22], [50 + s * 12, 10]]); } couronne(M, 50, 120, 1.05); M.mot("TOI", 35, 88, 19, CR.rouge, 3.2); return { w: 100, h: 150, ops: M.ops }; }
+export function toileToi(b: number): Toile { const M = new Main(41, b), t: P = [50, 98]; const pt = (q: P[]) => { for (let i = 0; i + 1 < q.length; i += 2) M.trait([q[i], q[i + 1]], CR.bleu, 2.4, { passes: 1, base: 0.3 }); }; const c = ovale(t[0], t[1], 24, 22, 28); pt([...c, c[0]]); pt([[33, 76], [32, 68], [31, 58], [31, 50], [31, 44], [38, 43], [46, 43], [54, 43], [62, 43], [69, 44], [69, 52], [68, 60], [68, 68], [67, 76]]); for (const s of [-1, 1]) { pt([[50 + s * 19, 70], [50 + s * 27, 76], [50 + s * 34, 83], [50 + s * 40, 91]]); pt([[50 + s * 9, 42], [50 + s * 10, 32], [50 + s * 11, 22], [50 + s * 12, 10]]); } couronne(M, 50, 120, 1.05); M.mot("TOI", 35, 88, 19, CR.rouge, 3.2); return { w: 100, h: 150, ops: M.ops, dx: 0, dy: 0 }; }
 /** Le soleil à lunettes qui rentre chez lui, sa valise à la main. `p` = phase du pas (0..3). */
 export function toileSoleil(p: number, b: number): Toile {
   const M = new Main(3, b), x = 60, y = 78, s = [1, 0, -1, 0][p % 4]; for (const i of [-1, 1]) { const a = i * s * 9; M.trait([[x + i * 9, 48], [x + i * 9 + a * 0.6, 28], [x + i * 9 + a, 9]], CR.orange, 3.4, { rond: true }); M.disque(x + i * 9 + a + 4, 8, 8, 4, CR.bleu, CR.noir, 1.5); }
   for (let i = 0; i < 11; i++) { const a = (i * 2 * PI) / 11 + 0.1 + 0.05 * s; M.forme([[x + 30 * Math.cos(a - 0.16), y + 30 * Math.sin(a - 0.16)], [x + (46 + 4 * (i % 2)) * Math.cos(a), y + (46 + 4 * (i % 2)) * Math.sin(a)], [x + 30 * Math.cos(a + 0.16), y + 30 * Math.sin(a + 0.16)]], CR.orange, CR.orange, 1.5, { dep: 1 }); }
   M.trait([[x + 28, y - 10], [x + 44, y - 22 + 2 * s], [x + 48, 40]], CR.orange, 3.4, { rond: true }); M.forme([[x + 36, 38], [x + 58, 39], [x + 58, 21], [x + 35, 20]], CR.brun, CR.noir, 1.7); M.trait([[x + 42, 39], [x + 43, 43], [x + 51, 43], [x + 52, 39]], CR.noir, 1.6);
   M.disque(x, y, 31, 30, CR.jaune, CR.orange, 2.2, { a: 0.9, fond: 0.75, ang: 0.6 }); for (const i of [-1, 1]) { M.disque(x + i * 11, y + 7, 9, 7, CR.noir, CR.noir, 1.8, { pas: 1.4, a: 0.95, fond: 0.8 }); M.trait([[x + i * 11 - 4, y + 9], [x + i * 11 - 1, y + 11]], "#FFFFFF", 1.6, { passes: 1, base: 0.1 }); } M.trait([[x - 3, y + 8], [x + 3, y + 8]], CR.noir, 2); M.trait([[x - 15, y - 7], [x - 7, y - 15], [x + 4, y - 16], [x + 15, y - 7]], CR.rouge, 2.6, { rond: true });
-  return { w: 124, h: 132, ops: M.ops };
+  return { w: 124, h: 132, ops: M.ops, dx: 0, dy: 0 };
 }
 /** Le chien à cinq pattes ; `p` 0..3 : il gratte, il remue la queue. */
 export function toileChien(p: number, b: number): Toile {
@@ -183,5 +183,5 @@ export function toileChien(p: number, b: number): Toile {
   for (let i = 0; i < 4; i++) { M.forme(bande([32 + i * 14, 36], [30 + i * 15, 7], 4), c, CR.brun, 1.6); M.disque(32 + i * 15, 6, 6, 3.6, CR.brun, CR.noir, 1.2); } const g: P = [102 + 7 * s, 58 + 12 * s]; M.forme(bande([84, 42], g, 4), c, CR.brun, 1.6); M.disque(g[0], g[1], 5, 4.6, CR.brun, CR.noir, 1.3);
   M.disque(54, 44, 34, 17, c, CR.brun, 2.0); for (const [x, y] of [[42, 48], [60, 40], [54, 54]]) M.colorie(ovale(x, y, 5, 4), CR.brun, { pas: 1.4 }); M.disque(86, 76, 21, 18, c, CR.brun, 2.0); for (const s2 of [-1, 1]) M.forme([[86 + s2 * 14, 90], [86 + s2 * 27, 86], [86 + s2 * 25, 66], [86 + s2 * 18, 74]], CR.brun, CR.noir, 1.6);
   for (const s2 of [-1, 1]) { M.aplat(ovale(86 + s2 * 7.5, 81, 4.6, 5), "#FFFFFF", 1); M.rond(86 + s2 * 7.5, 81, 4.6, 5, CR.noir, 1.3); M.aplat(ovale(87.5 + s2 * 7.5, 82, 2.4, 2.8), CR.noir, 1); } M.disque(88, 72, 4.4, 3.2, CR.noir, CR.noir, 1.4); M.trait([[76, 68], [82, 62], [88, 66], [94, 62], [99, 68]], CR.brun, 1.8, { rond: true }); M.forme([[84, 63], [90, 63], [89, 54], [85, 54]], CR.rose, CR.rouge, 1.3);
-  return { w: 124, h: 112, ops: M.ops };
+  return { w: 124, h: 112, ops: M.ops, dx: 0, dy: 0 };
 }

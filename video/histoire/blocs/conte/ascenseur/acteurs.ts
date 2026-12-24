@@ -87,7 +87,7 @@ function scene(c: Ctx): ActeurM[] {
     case "s1p1": {
       // il pleure à gros sanglots, noyé dans le costume ; un pas en avant, les manches battent
       const s = sanglot(T), k = h(T, 9.2), q = pas(T, [PLACE[0] - 0.1, 0, PLACE[2] - 0.55], PLACE, -0.1, 0.12, -0.35, 0.85, EPETIT, { torse: 0.06 - 0.12 * s, tete: [0.1 * h(T, 3.1), -0.12 - 0.12 * s, 0.1 * k], bg: [-0.42 - 0.3 * s, 0.62 + 0.2 * k, -0.55 - 0.3 * s], bd: [-0.42 - 0.3 * s, 0.62 - 0.2 * k, -0.55 - 0.3 * s] }, 0, 2, PETIT_E);
-      return [pere(c, q.p, q.ry, q.pose, F("ferme", "triste", "triste", undefined, undefined, 2), { ouv: T % 0.68 < 0.42 ? 2 : 1, vif: true, fg: 0.35 * k, fd: -0.35 * k, b: 0.16 * h(T, 6) })];
+      return [pere(c, q.p, q.ry, q.pose, F(T > 0.2 && T < 0.8 ? "grand" : "ferme", "triste", "triste", [0.05, -0.1], undefined, 2), { ouv: T % 0.68 < 0.42 ? 2 : 1, vif: true, fg: 0.35 * k, fd: -0.35 * k, b: 0.16 * h(T, 6) })];
     }
     case "s1p2": {
       // les portes s'ouvrent derrière lui : Maya, plus grande que lui

@@ -85,11 +85,15 @@ export function effets(d: Donnees, T: number, cam: Cam, ouN: string): ListeO {
     }
     case "s4p3": {
       // la main entière, qui sort du bord du cadre : le pouce glisse le long du rang du bas et s'enfonce sur le dix
-      const k = lisse((T - e.glisse) / Math.max(0.1, e.appuie - e.glisse - 0.06)), a = k01(T, e.appuie - 0.06, e.appuie), b = bouton(10), M = tr(null, [TAB.c[0] + mel(b[0] - 0.72, b[0], k) - 0.02, b[1] + 0.05 * Math.sin(PI * k), TAB.c[2] + b[2] + mel(0.15, 0.03, a)], [0, 0.1, -0.34]);
+      const k = lisse((T - e.glisse) / Math.max(0.1, e.appuie - e.glisse - 0.06)), a = k01(T, e.appuie - 0.06, e.appuie), b = bouton(10), mini = Math.abs((cam.fov % 1) - 0.07) < 1e-6, M = tr(null, [TAB.c[0] + mel(b[0] - 0.72, b[0], k) - (mini ? 0.17 : 0.02), b[1] + 0.05 * Math.sin(PI * k) + (mini ? 0.03 : 0), TAB.c[2] + b[2] + mel(0.15, 0.03, a) + (mini ? 0.08 : 0)], [0, 0.1, -0.34], mini ? 1.4 : 1);
       const B = (q: V3, t: V3, c: string, r?: V3, f: "peau" | "tissu" = "peau") => bx(L, q, t, c, f, r, M, undefined, N); B([-0.075, 0, 0.045], [0.19, 0.1, 0.1], PEAU, [0, 0.12, 0]); B([-0.23, 0.02, 0.085], [0.2, 0.125, 0.125], PEAU, [0, 0.25, 0]); B([-0.47, -0.03, 0.16], [0.36, 0.36, 0.2], PEAU);
       for (let i = 0; i < 4; i++) B([-0.33 - 0.012 * i, -0.055 - i * 0.082 + 0.03, 0.2], [0.21, 0.074, 0.2 - 0.012 * i], PEAU, [0, 0.12, 0]); B([-0.71, -0.02, 0.16], [0.14, 0.42, 0.34], "#F6F4EE", undefined, "tissu"); B([-1.55, -0.02, 0.17], [1.62, 0.46, 0.42], BLEU, undefined, "tissu"); for (let i = 0; i < 2; i++) sp(L, [-0.85 - i * 0.12, 0.06, 0.39], [0.055, 0.055, 0.03], LAITON, "metal", undefined, M);
-      // miniature (champ en « ,07 ») : l'aiguille du cadran s'affole, on la voit partout à la fois
-      if (Math.abs((cam.fov % 1) - 0.07) < 1e-6) { [0.02, 0.3, 0.55, 0.8, 0.98].forEach((x, i) => { const g = PI / 2 - PI * x, D = tr(null, [TAB.c[0], 3.66, -4.5], undefined, 0.92); bx(L, [0, 0.29, 0], [0.06, 0.56, 0.03], i % 2 ? "#FF7A5A" : "#FFB43A", "lum", undefined, tr(D, [0, 0.04, 0.05], [0, 0, g]), 0.8, N); }); halo(L, [TAB.c[0], 3.95, -4.35], cam, 1.9, 0.45); }
+      // miniature (champ en « ,07 ») : le 10 en grand, et le cadran descendu au-dessus de la main ; son aiguille s'affole, on la voit partout à la fois
+      if (mini) {
+        const D = tr(null, [TAB.c[0] + 0.45, 2.06, -4.28], undefined, 1.12), q: V3 = [TAB.c[0] + b[0], b[1], TAB.c[2] + b[2]]; bx(L, [0, 0.4, -0.05], [1.78, 1.06, 0.1], CUIVRE, "metal", undefined, D, undefined, N); aiguille(L, 0.09, [TAB.c[0] + 0.45, 2.06, -4.26], 1.12);
+        [0.28, 0.5, 0.72, 0.93].forEach((x, i) => bx(L, [0, 0.29, 0], [0.06, 0.56, 0.03], i % 2 ? "#FF6A4A" : "#FFA23A", "lum", undefined, tr(D, [0, 0.04, 0.06], [0, 0, PI / 2 - PI * x]), 0.8, N));
+        cy(L, [q[0], q[1], q[2] + 0.05], [0.3, 0.08, 0.3], "#FFC23E", "lum", [PI / 2, 0, 0], null, 1.1, N); pq(L, [q[0], q[1], q[2] + 0.1], [0.27, 0.27], texGros(10, true), { alpha: true, brut: 1.2 }); halo(L, [q[0], q[1], q[2] + 0.12], cam, 1.1, 0.55);
+      }
       break;
     }
     case "s5p1": {

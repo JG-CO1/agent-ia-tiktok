@@ -1,7 +1,16 @@
-import { readFileSync } from "node:fs";
+import "./physique/faux-dom";
+import fs from "node:fs";
 import { preparer } from "./physique/mondes";
-import { acteurs } from "../video/histoire/blocs/conte/gps/acteurs";
-import { pt } from "../video/histoire/blocs/conte/fleurs/poses";
-const lire = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-const d = (await preparer("gps", lire("histoires/recits/humour-gps.json"), lire("histoires/sorties/humour-gps/minutage.json"))) as any;
-for (const T of process.argv[2].split(",").map(Number)) for (const a of acteurs(d, T)) { if (process.argv[3] && !new RegExp(process.argv[3]).test(a.id)) continue; const f = (q: number[]) => q.map((x) => x.toFixed(2)).join(","); console.log(T, a.id, "p", f(a.p), "tete", f(pt(a.sq.tete, [0, 0.45, 0])), "epG", f(pt(a.sq.brasG, [0, 0, 0])), "cG", f(pt(a.sq.coudeG, [0, 0, 0])), "mG", f(pt(a.sq.coudeG, [0, -0.5, 0])), "epD", f(pt(a.sq.brasD, [0, 0, 0])), "cD", f(pt(a.sq.coudeD, [0, 0, 0])), "mD", f(pt(a.sq.coudeD, [0, -0.5, 0]))); }
+import { decouper } from "../video/histoire/blocs/decoupage";
+import { plansDe } from "../video/histoire/blocs/plans-registre";
+import { sonsGps } from "../video/histoire/blocs/conte/gps/sons";
+import { E } from "../video/histoire/blocs/conte/gps/histoire";
+(async () => {
+  const r = JSON.parse(fs.readFileSync("histoires/recits/humour-gps.json", "utf8")), m = JSON.parse(fs.readFileSync("histoires/sorties/humour-gps/minutage.json", "utf8"));
+  const d: any = await preparer("gps", r, m), pl = decouper(r, m, plansDe("gps", "humour-gps") as any) as any, S = sonsGps(r, m, pl, d) as any[], e = E(d);
+  fs.writeFileSync("/tmp/monde-gps/sons.json", JSON.stringify(S)); console.log(S.length, Object.keys(S[0]).join(","), "manquants:", S.map((s) => s.src ?? s.fichier).filter((f: string) => f && !fs.existsSync("video/public/" + f)));
+  const hits = S.filter((s) => /sfx\/gps/.test(s.src ?? s.fichier ?? "")); console.log("bruitages gps", hits.length, "distincts", new Set(hits.map((s) => s.src ?? s.fichier)).size);
+  console.log(JSON.stringify(S.slice(0, 3)).slice(0, 500));
+  const q = (k: string) => Math.round((e as any)[k] * 100) / 100; console.log(["plouf", "retombe", "appuie", "vide", "livre", "surgit", "voit", "plonge", "laser"].map((k) => `${k} ${q(k)}`).join(" | "));
+  const deb = hits.map((s) => s.debut ?? s.t0 ?? s.t ?? s.at).filter((x) => typeof x === "number").sort((a, b) => a - b); let g = 0, a = 0; for (let i = 1; i < deb.length; i++) if (deb[i] - deb[i - 1] > g) { g = deb[i] - deb[i - 1]; a = deb[i - 1]; } console.log("plus grand trou", g.toFixed(2), "à", a);
+})();
