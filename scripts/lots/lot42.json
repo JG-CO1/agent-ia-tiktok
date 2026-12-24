@@ -2,8 +2,105 @@
  "lot": 42,
  "regle": 27,
  "videos": {
-  "bus-fenetre": {"n": "100", "dossier": "video_A_bus", "fichier": "VIDEO_A_BUS_FENETRE.mp4", "lettre": "A", "debutTitre": "Tous les soirs, un bus", "rappel": "Règle n°28 de la ville demain sur la chaîne.", "motsMin": 190},
-  "regle-plustard": {"n": "101", "dossier": "video_B_regle_27", "fichier": "VIDEO_B_REGLE_27.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°28 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 185, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°28."},
-  "humour-batterie": {"n": "102", "dossier": "video_C_batterie", "fichier": "VIDEO_C_BATTERIE.mp4", "lettre": "C", "debutTitre": "Dans ma ville, tout le monde a une batterie", "rappel": "", "motsMin": 150}
+  "bus-fenetre": {
+   "n": "100",
+   "dossier": "video_A_bus",
+   "fichier": "VIDEO_A_BUS_FENETRE.mp4",
+   "lettre": "A",
+   "debutTitre": "Tous les soirs, un bus",
+   "rappel": "Règle n°28 de la ville demain sur la chaîne.",
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "l'avant énorme d'un bus allumé remplit la fenêtre d'une chambre d'enfant, à un mètre de la vitre",
+      "mouvement": "les phares balaient la chambre, les rideaux et les cheveux d'Ilyan sont soufflés, il se retourne",
+      "son": "freins à air de bus à 0,0 s, puis moteur au ralenti",
+      "bandeau": "QUI CONDUIT ?!"
+     },
+     {
+      "image": "un bus de douze mètres garé en travers d'un petit jardin, porte ouverte sur une fenêtre du premier étage",
+      "mouvement": "un enfant en pyjama enjambe le rebord et monte",
+      "son": "porte qui se déplie",
+      "bandeau": "Y'A PAS D'ARRÊT"
+     },
+     {
+      "image": "un lit vide, encore creusé, et un ticket de bus posé sur l'oreiller",
+      "mouvement": "le ticket s'envole vers la fenêtre éclairée",
+      "son": "composteur",
+      "bandeau": "IL EST OÙ ?"
+     }
+    ],
+    "pourquoi": "la première donne tout de suite l'image impossible, et la question (qui est au volant ?) ne reçoit sa réponse que bien plus tard."
+   }
+  },
+  "regle-plustard": {
+   "n": "101",
+   "dossier": "video_B_regle_27",
+   "fichier": "VIDEO_B_REGLE_27.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°28 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 185,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°28.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un carton vient de s'écraser sur la tête d'une petite fille, bras écartés dans la poussière",
+      "mouvement": "le carton rebondit et se met de travers, sa grande sœur recule, téléphone à la main",
+      "son": "impact de carton à 0,0 s",
+      "bandeau": "INTERDIT DE DIRE ÇA"
+     },
+     {
+      "image": "un basset attend tout en haut d'une montagne de cartons « PROMENADE »",
+      "mouvement": "un carton de plus tombe, la montagne tremble",
+      "son": "chute, jappement",
+      "bandeau": "DEPUIS QUAND ?!"
+     },
+     {
+      "image": "un ciel de ville rempli de cartons qui descendent entre les toits",
+      "mouvement": "les passants courent, un papi lève la tête trop tard",
+      "son": "sifflements de chute",
+      "bandeau": "IL PLEUT QUOI ?!"
+     }
+    ],
+    "pourquoi": "la première montre la conséquence avant la règle : on voit le carton, on entend « plus tard », et on veut savoir quel est le rapport."
+   }
+  },
+  "humour-batterie": {
+   "n": "102",
+   "dossier": "video_C_batterie",
+   "fichier": "VIDEO_C_BATTERIE.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville, tout le monde a une batterie",
+   "rappel": "",
+   "motsMin": 150,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une fille lutte pour garder les yeux ouverts au milieu d'une fête, une batterie rouge « 3 % » clignote au-dessus de sa tête",
+      "mouvement": "sa tête tombe, elle se redresse, la jauge bipe, tout le monde saute derrière elle",
+      "son": "bip d'alerte à 0,0 s sur la musique de la fête",
+      "bandeau": "JE VAIS M'ÉTEINDRE"
+     },
+     {
+      "image": "une file de gens endormis debout devant une seule prise",
+      "mouvement": "elle en touche un, toute la file penche",
+      "son": "ronflements en chaîne",
+      "bandeau": "UNE SEULE PRISE"
+     },
+     {
+      "image": "un chien passe, batterie « 100 % » au-dessus de la tête",
+      "mouvement": "il fait trois tours sur lui-même, elle s'écroule",
+      "son": "jappement, extinction",
+      "bandeau": "LUI, ÇA VA"
+     }
+    ],
+    "pourquoi": "la première se comprend sans le son : tout le monde connaît la batterie rouge à 3 %, la voir sur une tête suffit."
+   }
+  }
  }
 }
