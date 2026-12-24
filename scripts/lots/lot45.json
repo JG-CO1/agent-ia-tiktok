@@ -102,5 +102,22 @@
     "pourquoi": "tout le monde connaît ce bouton ; le voir à côté d'une vraie personne suffit à faire sourire et à donner envie d'appuyer."
    }
   }
+ },
+ "remarques": {
+  "ascenseur-ages": {
+   "corrections": [],
+   "limites": [
+    "Quatre plans serrés voulus, où le bas du corps sort du cadre.",
+    "Pour la poignée de main, le garçon tend la main gauche."
+   ]
+  },
+  "regle-dessin": {
+   "corrections": [],
+   "limites": [
+    "De 64,7 à 66,5 s, le pied de Noah à genoux s'enfonce un peu dans le sol.",
+    "Trois plans serrés voulus, où les mains ou les jambes sortent du cadre.",
+    "Le panneau de la rue et la grande affiche sont coupés par le bord dans deux plans."
+   ]
+  }
  }
 }
