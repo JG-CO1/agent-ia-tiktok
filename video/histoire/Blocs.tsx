@@ -102,8 +102,10 @@ const Mot: React.FC<{ texte: string; age: number; y?: number; couleur?: string; 
 };
 
 export const Blocs: React.FC<BlocsProps> = ({ spec, minutage, miniature, dpr }) => {
-  const frame = useCurrentFrame();
+  const image = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  // miniature : le décor suit `miniature.t`, même hors du film (scènes posées à T ≥ 200, au-delà de la dernière image de la composition)
+  const frame = miniature ? Math.round(miniature.t * fps) : image;
   const t = miniature ? miniature.t : frame / fps;
   const duree = dureeBlocs(minutage);
 

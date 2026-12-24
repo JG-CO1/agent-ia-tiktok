@@ -27,7 +27,7 @@ export const CH = { x: 3.3, z0: -8.2, z1: -0.25, h: 4.6 };
 /** nez du bus garé, plancher du bus dans la rue */ export const NEZ = 1.7, YB = 0.05;
 export const EI = 0.82;
 /** Seconde rue (« route ») : trottoir y = 0, chaussée −0,15 ; le bus roule vers +x, porte du côté du trottoir (+z). */
-export const RT = { yb: 0.8, zb: -3.6, flaque: 21.4, stop: 42, abri: 39.6 };
+export const RT = { yb: 0.8, zb: -3.6, flaque: 21.4, stop: 42, abri: 45.2 };
 
 // ------------------------------------------------------------------ Instants
 const calc = (d: Donnees) => {

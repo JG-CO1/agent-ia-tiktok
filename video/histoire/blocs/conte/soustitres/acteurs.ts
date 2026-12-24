@@ -152,7 +152,7 @@ function s8(c: Ctx): ActeurM[] {
 /** la voiture : [z, vitesse, freinage 0..1] ; elle avance derrière lui, puis freine d'un coup sous la barre géante */
 export function voitureA(d: Donnees, T: number): { p: V3; ry: number; s: number; pique: number } {
   const e = E(d), a = e.c("s8p2"), p = H.seg(d, T);
-  if (p.startsWith("s8")) { const u = T - a, z = -6.7 + 1.15 * u, x = 1.62 + 0.24 * h(T, 3.6); return { p: [x, 0, z], ry: 0.13 * Math.cos(T * 3.6), s: z / 0.38, pique: 0.012 * h(T, 11) }; }
+  if (p.startsWith("s8")) { const u = T - a, z = -6.7 + 1.15 * u, x = 2.0 + 0.2 * h(T, 3.6); return { p: [x, 0, z], ry: 0.13 * Math.cos(T * 3.6), s: z / 0.38, pique: 0.012 * h(T, 11) }; }
   const f0 = e.eff + 0.12, f1 = e.eff + 0.55, u = T < f0 ? T - f0 : T < f1 ? ((T - f0) - (T - f0) ** 2 / (2 * (f1 - f0))) : (f1 - f0) / 2, z = -6.9 + 6 * Math.max(-0.5, u); return { p: [2.75, 0, z], ry: -0.1 * k01(T, f0, f1), s: z / 0.38, pique: 0.075 * fen(T, f0, f0 + 0.14, f1, f1 + 0.22) };
 }
 function conducteurs(c: Ctx): ActeurM[] {
@@ -214,7 +214,7 @@ function s12(c: Ctx): ActeurM[] {
 function s13(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, pl = dit(d, T, 12, 0, 8), f0 = k01(T, e.boucle - 0.24, e.boucle), cache = k01(T, e.cache - 0.05, e.cache + 0.25), v = k01(T, e.voit - 0.12, e.voit + 0.12);
   const parle: Pose = { ...respire(debout(T, 1), T, 1), torse: 0.05, tete: [0.08 * h(T, 2.2), mel(-0.03, 0.2, v), 0.08 * h(T, 2.7)] }, a = k01(T, e.c("s13p2") - 0.1, e.c("s13p2") + 0.25), w = 0.05 * h(T, 6);
-  let po = plante(S13, 0, ECH.sacha, parle); po = saisir(S13, 0, ECH.sacha, po, { d: m3([-0.62, 1.52 + w, 0.86], [-0.5, 0.74 + 0.04 * h(T, 10), 0.74], a), g: [0.98, 1.3 - w, 0.45] }, 1); po = mixP(po, pose0(T - d.fin, 0.62 * cache * (1 - f0) + 0.12 * h(T, 17) * cache * (1 - f0)), Math.max(cache, f0)); po = plante(S13, 0, ECH.sacha, po);
+  let po = plante(S13, 0, ECH.sacha, parle); po = saisir(S13, 0, ECH.sacha, po, { d: m3([-0.62, 1.52 + w, 0.86], [-0.52, 0.55 + 0.04 * h(T, 10), 0.72], a), g: [0.98, 1.3 - w, 0.45] }, 1); po = mixP(po, pose0(T - d.fin, 0.62 * cache * (1 - f0) + 0.12 * h(T, 17) * cache * (1 - f0)), Math.max(cache, f0)); po = plante(S13, 0, ECH.sacha, po);
   const f = f0 > 0.5 ? FORCE : cache > 0.5 ? F("grand", "inquiet", "force", [0, 0], ["sueur"]) : v > 0.5 ? F("bas", "haut", "o") : F("normal", "haut", "sourire"), mn = cache < 0.4 && f0 < 0.4;
   return [gens(c, "sacha", S13, 0, po, f, { ouv: f0 > 0.5 ? 0 : pl, fixe: true, mains: "", plus: (L, sq) => { if (mn) { const mm = main(sq, "d"); if (p === "s13p1" && a < 0.5) indexPointe(L, tr(null, mm, [0, 0.12, 0], ECH.sacha), SACHA.peau); else montre(L, sq, "d", [-0.32, 1.42, 0.62], SACHA.peau, ECH.sacha); ouverte(L, sq, "g", SACHA.peau, ECH.sacha, 0.3, -0.9); } else paumes(L, sq); } })];
 }
