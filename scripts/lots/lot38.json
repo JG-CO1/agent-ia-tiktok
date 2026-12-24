@@ -82,9 +82,9 @@
     "idees": [
      {
       "image": "le crâne tout lisse de Dédé, brillant comme un miroir, où se reflète le sourire forcé de Lina",
-      "mouvement": "le reflet se tord, puis une mouche arrive et patine sur le crâne",
+      "mouvement": "la caméra plonge du plafond du fournil vers eux pendant que le reflet se tord ; à la coupe, une mouche patine sur le crâne",
       "son": "fournil et éclat du crâne à 0,0 s, crissements, puis la mouche",
-      "bandeau": "BEAUX CHEVEUX ?"
+      "bandeau": "ELLE MENT ?!"
      },
      {
       "image": "une baguette posée sous une alarme rouge qui s'allume",
@@ -99,7 +99,7 @@
       "bandeau": "MAMIE EST RICHE"
      }
     ],
-    "pourquoi": "le gag se comprend sans le son : elle parle de beaux cheveux et l'image montre un crâne chauve."
+    "pourquoi": "le gag se comprend sans le son : l'image montre un crâne chauve qui sert de miroir, le bandeau pose la question, et la voix parle de beaux cheveux."
    }
   }
  },
@@ -126,6 +126,15 @@
     "quatre plans coupent une partie d'un corps (17,4 s devant la glace, 40,4 s le ticket, 41,8 s et 55,1 s les gros plans de Lou), aucun visage coupé",
     "deux contacts légers relevés par le détecteur de physique, aucun grave"
    ]
+  },
+  "humour-compliments": {
+   "corrections": [
+    "ouverture refaite après le premier contrôle : 16 % seulement de l'image bougeait entre 0,0 et 0,5 s ; la caméra fonce maintenant vers le crâne-miroir dès l'image 0 (les 103 premières images ont été recalculées)",
+    "bandeau d'ouverture changé en « ELLE MENT ?! » : l'ancien répétait à l'écran les mots que la voix disait au même moment",
+    "six plans recadrés après lecture de la planche (25,7 s, 37,3 s, 46,5 s, 59,9 s, 62,6 s et 69,7 s) : la caméra reculait derrière la vitrine ou le mur, un montant passait devant les visages ; elle reste maintenant dans la pièce, et la question finale montre les trois personnages en clair",
+    "dans l'avalanche, le plan de la machine (61,2 à 61,8 s) a été élargi : le visage de Dédé n'est plus coupé pendant qu'il parle"
+   ],
+   "limites": []
   }
  },
  "transcrit": false

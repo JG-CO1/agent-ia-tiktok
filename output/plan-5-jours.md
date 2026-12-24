@@ -8,20 +8,20 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 |---|---|---|---|
 | 0 | Chantier 3D (physique, décors, matières) | fait | lots 33 et 34 : rapport seulement, rien de refait |
 | 1 | Lot 35 (règle n°20 « ça va », laverie, pigeon) | **livré** (23 décembre 2026) : trois vidéos, six miniatures, contrôles réels | deux MP4 dépassaient 100 Mo : réencodés en deux passes (fidélité SSIM 0,99) |
-| 2 | Longue Muhammad Ali (8 min 13) | **en cours de finition** : les 58 morceaux recalculés, recollage puis encodage et contrôles ; voix déjà faite, aucun crédit | |
+| 2 | Longue Muhammad Ali (8 min 13) | **en finition** : vidéo encodée et contrôlée, deux passages corrigés en cours de recollage, livraison juste après ; aucun crédit | |
 | 3 | Lot 36 (règle n°21 « promis », machine à pinces, sapin humain) | **livré** (23 décembre 2026, pour le 24) : trois vidéos, six miniatures, contrôles réels | |
 | 4 | Longue Marie Curie (8 min 36) | voix et 54 faits vérifiés, décors, miniatures et mixage finis : rendue après Zidane, aucun crédit | sites nobelprize.org, institut-curie.org et paris-pantheon.fr bloqués par le réseau : sources Biography.com |
 | 5 | Lot 37 (règle n°22 « la fenêtre » et retour de la statue, chat à cravate, garantie) | **livré** (23 décembre 2026, pour le 25) : trois vidéos, six miniatures, contrôles réels | règle n°22 : premier rendu refusé (visage effacé par la lumière), moteur corrigé et plans recalculés |
-| 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés, décors, quatre miniatures et mixage finis : **rendue juste après le lot 38**, aucun crédit | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
-| 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | **en cours de rendu** | |
+| 6 | Longue Zinédine Zidane (8 min 16) | voix, 53 faits vérifiés, décors, quatre miniatures et mixage finis : **rendu en cours**, aucun crédit | nomination de 2026 lue dans un extrait de moteur de recherche (site en erreur 503) |
+| 7 | Lot 38 (règle n°23 « revendre un cadeau », cabine photo, compliments) | A et B livrées ; C en retouche (six plans recadrés), livraison juste après | |
 | 8 | Longue Albert Einstein (9 min 44) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | nobelprize.org, ias.edu, britannica.com et wikipedia.org bloqués par le réseau : sources Biography.com |
 | 9 | Lot 39 (règle n°24 « se coucher fâché », petit déj dans le métro, hoquet) | voix faites, les trois décors finis : prêt à rendre | |
 | 10 | Longue Léonard de Vinci (8 min 38) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com (autres sites bloqués par le réseau) |
-| 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | voix faites, les trois décors en cours | |
+| 11 | Lot 40 (règle n°25 « le coquillage » et retour de la mer, le mur qui renvoie le ballon, les objets parlent) | voix faites, les trois décors finis : prêt à rendre | |
 | 12 | Longue Mozart | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com |
-| 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix et régie faites, deux décors en cours | |
+| 13 | Lot 41 (règle n°26 « raccrocher le premier », mamie qui dévisse les étoiles, sous-titres de vérité) | voix et régie faites, décors A et B finis, C en cours | |
 | 14 | Longue Usain Bolt | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | sources Biography.com et Guinness World Records |
-| 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites, décors à faire | |
+| 15 | Lot 42 (règle n°27 « plus tard », le bus de papa, la batterie sur la tête) | voix et régie faites, les trois décors en cours | |
 | 16 | Lot 43 (règle n°28 « la photo », papi chez le coiffeur, la ville où tout se négocie) | voix et régie faites, décors à faire | |
 | 17 | Longue Serena Williams (9 min 33) | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | retour de 2026 lu dans des extraits de recherche seulement (plusieurs médias concordants) |
 | 18 | Lot 44 (règle n°29 « ne te retourne pas quand tu pars », la radio des messages effacés, le GPS de la vie) | voix et régie faites, décors à faire | |
@@ -29,6 +29,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 20 | Lot 46 (règle n°31 « le masque d'un autre », l'horlogerie qui achète les heures, le cache-cache de douze ans) | textes et régie faits, décors à faire | voix : environ 1 580 crédits ElevenLabs, en attente de recharge |
 | 21 | Lot 47 (règle n°32 « le message laissé en vu », la cordonnerie et la grande sœur, « quand ta mère cherche, elle trouve ») | textes et régie faits, décors à faire | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
 | 22 | Lot 48 (règle n°33 « le numéro effacé », le vétérinaire qui prête une voix, « on y va ») | textes et régie faits, décors à faire | voix : environ 1 370 crédits ElevenLabs, en attente de recharge |
+| 23 | Lot 49 (règle n°34 « attendre tout seul » et retour des statues, le camping qui rejoue les ombres, le code wifi de mamie) | textes et régie faits, décors à faire | voix : environ 1 290 crédits ElevenLabs, en attente de recharge |
 | test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, priorité basse |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
@@ -49,7 +50,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 - **Restant** : environ 1 174 crédits le 23 décembre à 23 h 15 (UTC), après les trois voix du lot 45 (1 400 crédits, un seul passage). Trop peu pour un lot complet de plus. Recharge automatique du forfait : 14 janvier 2027 à 18 h 08 (UTC).
 - D'autres outils du compte utilisent les mêmes crédits (réponses vocales du live d'Ecto, autres vidéos) : le solde peut baisser sans qu'une voix soit faite ici.
 - **Voix déjà faites** : tous les lots jusqu'au 45, et les longues Muhammad Ali, Zidane et Marie Curie.
-- **Attendent la recharge** : les lots 46, 47 et 48, puis les suivants, puis les longues de hits L1 à L5.
+- **Attendent la recharge** : les lots 46, 47, 48 et 49, puis les suivants, puis les longues de hits L1 à L5.
 - **Ordre de reprise** quand Gabriel annonce la recharge : 1) les Shorts les plus proches de leur date, un lot complet à la fois, A puis B puis C ; 2) les longues de hits, dans l'ordre L1, L2, L3, L4, L5.
 - Un seul passage par voix, pas d'essai, et jamais de voix locale pour une vidéo publiable.
 
