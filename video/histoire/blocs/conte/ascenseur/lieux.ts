@@ -43,7 +43,7 @@ function facade(L: ListeO, l: number, h: number, c: string): void {
 /** Couloir de la tour : portes colorées, tapis rouge, appliques, plantes, fenêtre ronde au bout. */
 function couloir(L: ListeO, z0: number, z1: number, nuit: boolean): void {
   const c = "#F2D9A8", X = COUL.x, n = Math.ceil((z1 - z0) / 5);
-  for (let i = 0; i < n; i++) { const a = z0 + i * 5, b = Math.min(z1, a + 5), m = (a + b) / 2; sol(L, 0, m, 2 * X + 0.4, b - a, "#B07A48", "parquet"); bx(L, [0, 0.016, m], [2.7, 0.03, b - a], TAPIS, "laine", undefined, null, undefined, N); for (const q of [-1, 1]) bx(L, [q * 1.22, 0.024, m], [0.13, 0.03, b - a], "#F2C050", "laine", undefined, null, undefined, N);
+  for (let i = 0; i < n; i++) { const a = z0 + i * 5, b = Math.min(z1, a + 5), m = (a + b) / 2; sol(L, 0, m, 2 * X + 0.4, b - a, "#B07A48", "parquet"); bx(L, [0, 0.001, m], [2.7, 0.06, b - a], TAPIS, "laine", undefined, null, undefined, N); for (const q of [-1, 1]) bx(L, [q * 1.22, 0.009, m], [0.13, 0.06, b - a], "#F2C050", "laine", undefined, null, undefined, N);
     bx(L, [0, COUL.h + 0.1, m], [2 * X + 0.6, 0.2, b - a], "#F6E6C8", "sans", undefined, null, undefined, "plafond"); bx(L, [0, COUL.h - 0.02, m], [0.9, 0.06, 1.9], "#FFF0CC", "lum", undefined, null, 0.95, N); }
   for (const s of [-1, 1] as const) {
     for (let i = 0; i < n; i++) { const a = z0 + i * 5, b = Math.min(z1, a + 5), m = (a + b) / 2, X1 = s * (X + 0.15); bx(L, [X1, COUL.h / 2, m], [0.3, COUL.h, b - a], c, "platre", undefined, null, undefined, "mur"); bx(L, [s * (X - 0.02), 0.62, m], [0.08, 1.24, b - a], "#D8745A", "bois", undefined, null, undefined, N); bx(L, [s * (X - 0.05), 1.27, m], [0.1, 0.1, b - a], "#FFF4DC", "bois", undefined, null, undefined, N); bx(L, [s * (X - 0.04), COUL.h - 0.14, m], [0.1, 0.22, b - a], "#FFF4DC", "platre", undefined, null, undefined, N); }
@@ -60,7 +60,7 @@ export const APPLIQUES: Array<{ p: V3; s: number; i: number }> = PORTES_Z.flatMa
 
 /** Le hall : carrelage, boîtes aux lettres, lustre, l'écriteau « BIEN CHOISIR SON ÂGE ». */
 function hall(L: ListeO): void {
-  const l = 3.7, h = 6.2; for (const x of [-1, 1]) for (let i = 0; i < 2; i++) sol(L, x * 2.05, 2.45 + i * 4.9, 4.1, 4.9, "#E8D8B8", "carrelage"); bx(L, [0, 0.016, 5], [2.5, 0.03, 5.8], "#2E6A8A", "laine", undefined, null, undefined, N); bx(L, [0, 0.022, 5], [2.1, 0.03, 5.4], "#3A86A8", "laine", undefined, null, undefined, N);
+  const l = 3.7, h = 6.2; for (const x of [-1, 1]) for (let i = 0; i < 2; i++) sol(L, x * 2.05, 2.45 + i * 4.9, 4.1, 4.9, "#E8D8B8", "carrelage"); bx(L, [0, 0.001, 5], [2.5, 0.06, 5.8], "#2E6A8A", "laine", undefined, null, undefined, N); bx(L, [0, 0.007, 5], [2.1, 0.06, 5.4], "#3A86A8", "laine", undefined, null, undefined, N);
   facade(L, l, h, "#E8A070"); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { bx(L, [s * (l + 0.15), h / 2, 2.45 + i * 4.9], [0.3, h, 4.9], "#F2D2A0", "platre", undefined, null, undefined, "mur"); bx(L, [s * (l - 0.02), 0.6, 2.45 + i * 4.9], [0.08, 1.2, 4.9], "#7A4A7A", "bois", undefined, null, undefined, N); }
   for (let i = 0; i < 2; i++) bx(L, [0, h + 0.1, 2.45 + i * 4.9], [8, 0.2, 4.9], "#FFF0D8", "sans", undefined, null, undefined, "plafond");
   // boîtes aux lettres, à gauche de la porte

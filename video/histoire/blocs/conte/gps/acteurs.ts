@@ -100,7 +100,7 @@ function betise(c: Ctx): ActeurM[] {
   }
   if (p === "pasvrai") {
     // elle tire, la flèche la retient par le blouson
-    const u = k01(T, e.c("pasvrai"), e.c("pasvrai") + 0.5), P: V3 = [mel(-0.35, -0.12, u) + 0.03 * h(T, 17), 0, 0.72], ry = 0.55, b = 0.05 * h(T, 17), q: Pose = { ...debout(T), torse: 0.2 + b, roulis: 0.05 * h(T, 8), tete: [mel(-0.95, -0.35, k01(T, e.c("pasvrai") + 0.35, e.c("pasvrai") + 0.6)), -0.12, 0.1], bg: [-1.15 + 0.3 * h(T, 9), 0.7, -0.6], bd: [-0.8 - 0.3 * h(T, 9), 0.7, -0.8] };
+    const u = k01(T, e.c("pasvrai"), e.c("pasvrai") + 0.5), P: V3 = [mel(-0.35, -0.12, u) + 0.03 * h(T, 17), 0, 0.72], ry = 0.55, b = 0.05 * h(T, 17), q: Pose = { ...debout(T), torse: 0.2 + b, roulis: 0.05 * h(T, 8), tete: [mel(-0.95, -0.35, k01(T, e.c("pasvrai") + 0.35, e.c("pasvrai") + 0.6)), -0.12, 0.1], bg: [-1.85 + 0.16 * h(T, 9), 0.62, -0.25], bd: [-0.8 - 0.3 * h(T, 9), 0.7, -0.8] };
     return [kenza(c, P, ry, pied(P, ry, EK, q, 0.1), F("plisse", "colere", "force", [-0.3, 0]), { etat: { glisse: true } }), ...g];
   }
   const P: V3 = [-0.12, 0, 0.72], fin = p === "arrivee" ? 1 : 0;
@@ -110,7 +110,7 @@ function betise(c: Ctx): ActeurM[] {
     let q = saisir(P, ry, EK, pied(P, ry, EK, q0, 0.05), { g: [vC[0], 1.0, vC[2]] }, k); q = { ...q, bg: mM(q.bg, [-1.15, 0.75 + 0.1 * h(T, 14), -0.75], r), bd: mM(q.bd, [-1.15, 0.75 + 0.1 * h(T, 14), -0.75], r) };
     return [kenza(c, P, ry, q, F(r > 0.6 ? "joie" : "grand", "haut", "rire", [0.5, 0.3]), { index: r < 0.3 ? "g" : undefined, etat: { glisse: true } }), ...g];
   }
-  const k = k01(T, e.drapeau, e.drapeau + 0.3), ry = 0.22, q: Pose = { ...respire(debout(T), T), torse: -0.04, tete: [mel(0.3, -0.3, k), mel(0.05, 0.22, k), 0.08 * k], bg: mM([-1.0, 0.6, -0.9], [-0.35, 0.25, -0.9], k), bd: mM([-1.0, 0.6, -0.9], [-2.3, -0.1, -2.0], k) };
+  const k = k01(T, e.drapeau, e.drapeau + 0.3), ry = 0.22, q: Pose = { ...respire(debout(T), T), torse: -0.04, tete: [mel(0.3, -0.3, k), mel(0.05, 0.22, k), 0.08 * k], bg: mM([-1.0, 0.6, -0.9], [-0.35, 0.25, -0.9], k), bd: mM([-0.7, 0.14, -1.1], [-0.35, 0.18, -0.9], k) };
   return [kenza(c, P, ry, pied(P, ry, EK, q, 0.03), k > 0.5 ? F("grand", "inquiet", "pince", [-0.3, 0.7], ["sueur"]) : F("normal", "haut", "sourire", [0.4, 0]), {}), ...g];
 }
 // ------------------------------------------------------------------ 2. Dans ma ville
@@ -134,7 +134,7 @@ function kevinRue(c: Ctx): ActeurM[] {
   if (p === "kevin") {
     const m = suit(J_KEVIN(d), T, EKV), a = k01(T, t2(d, 2, 3) - 0.1, t2(d, 2, 3) + 0.25), n = a * Math.max(0, h(T, 9)), q: Pose = { ...m.pose, tete: [mel(0, -0.12, a), 0.05 + 0.24 * n, 0.08 * a], bg: mM(m.pose.bg, [-0.4, 0.2, -1.4], a * 0.6), bd: mM(m.pose.bd, [-1.75, 0.42, -2.0], a) };
     const mo = k01(T, e.c("kevin") + 0.35, e.c("kevin") + 0.75), qk: Pose = { ...respire(debout(T), T), tete: [mel(0.1, 0.55, mo), 0.02, -0.06], bg: mM([-1.2, 0.35, -0.3], LONG, k01(T, 14.1, 14.5)), bd: mM(HANCHE, LONG, k01(T, 14.1, 14.5)) };
-    return [kevin(c, m.p, m.ry, q, PARFAIT([-0.2, 0.2 * a])), croise(kenza(c, KP, 0.35, saisir(KP, 0.35, EK, plante(KP, 0.35, EK, qk), { g: [0.4, 1.9, 0.2] }, (1 - k01(T, 14.05, 14.4)) * k01(T, e.c("kevin"), e.c("kevin") + 0.2)), F(mo > 0.5 ? "plisse" : "normal", "plat", "pince", [0.6, 0]), { etat: { glisse: true } }), k01(T, 14.1, 14.5)), passant(c, 4, "pa", [[-2.0, -10.8], [-1.6, -3.4]], e.c("kevin") - 1.2, 1.4), passant(c, 0, "pb", [[2.4, -8.4], [-2.4, -8.4]], e.c("kevin") - 0.9, 1.3)];
+    return [kevin(c, m.p, m.ry, q, PARFAIT([-0.2, 0.2 * a])), croise(kenza(c, KP, 0.35, saisir(KP, 0.35, EK, plante(KP, 0.35, EK, qk), { g: [0.42, 1.32, 0.35] }, (1 - k01(T, 14.05, 14.4)) * k01(T, e.c("kevin"), e.c("kevin") + 0.2)), F(mo > 0.5 ? "plisse" : "normal", "plat", "pince", [0.6, 0]), { etat: { glisse: true } }), k01(T, 14.1, 14.5)), passant(c, 4, "pa", [[-2.0, -10.8], [-1.6, -3.4]], e.c("kevin") - 1.2, 1.4), passant(c, 0, "pb", [[2.4, -8.4], [-2.4, -8.4]], e.c("kevin") - 0.9, 1.3)];
   }
   // « Merci GPS ! » : l'amour, le chiot, le billet, le pouce, l'éclat
   const P: V3 = [0.5, 0, 0.85], ry = 0.04, s = h(T, 6), po = k01(T, e.eclat - 0.25, e.eclat), q: Pose = { ...debout(T), y: -0.02 * Math.abs(s), roulis: 0.04 * s, tete: [-0.04, -0.03, 0.1 * s], bg: [-0.85, -0.18, -1.55], bd: mM([-0.3, 0.3, -1.0], [-1.3, 0.35, -1.55], po) }, PE: V3 = [1.52, 0, -0.05], qe: Pose = { ...debout(T, 1), roulis: 0.05 * s, tete: [-0.35, 0, 0.14], bg: [-0.5, -0.3, -1.9], bd: [-0.5, -0.3, -1.9] };

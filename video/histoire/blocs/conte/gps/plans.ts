@@ -26,7 +26,7 @@ function suitVirage(c: CtxGen, a: V3, b: V3): EtatA { const d = N(c), n = 7; let
 export const PLANS_GPS: PlanGen[] = [
   // 1. LA BÊTISE
   P("chienrond", "en plein élan, le doigt vers le chien rond ; sous ses pieds, sa flèche barrée de rouge", 0, 0, (c) => { const T = c.T, k = lisse(T / 0.52); return v(m3([1.7, 6.4, 7.0], [-0.1, 2.15, 7.7 + 0.25 * k01(T, 0.5, 1.1)], k), m3([-0.12, 0.85, 0.4], [0.04, 1.5, 0.3], k), 50, 0.5, mel(0.57, 0.56, k), { flou: 0.2, texte: 1 - k01(T, 0.98, 1.12), bas: true }); }),
-  P("stop", "la flèche se met en travers, bras ouverts : BÊTISE : 1 M", 0, 3, (c) => { const e = E(N(c)); return v(plus(m3([-0.75, 1.95, 8.6], [-0.2, 1.9, 8.0], L(c)), coup(c.T, e.m1, 0.05)), [0.28, 1.6, 0.4], 50, 0.5, 0.55, { flou: 0.25 }); }),
+  P("stop", "la flèche se met en travers, bras ouverts : BÊTISE : 1 M", 0, 3, (c) => { const e = E(N(c)); return v(plus(m3([-0.65, 1.95, 9.3], [-0.1, 1.9, 8.75], L(c)), coup(c.T, e.m1, 0.05)), [0.14, 1.6, 0.4], 50, 0.5, 0.55, { flou: 0.25 }); }),
   P("pasvrai", "« Même pas vrai ! » : la flèche la retient par le blouson", 0, 8, (c) => v(m3([0.5, 1.75, 8.8], [0.05, 1.8, 8.4], L(c)), [0.02, 1.55, 0.5], 50, 0.5, 0.55, { flou: 0.35 })),
   P("wesh", "« Wesh, il a grossi ton chien ! »", 0, 12, (c) => { const e = E(N(c)), k = k01(c.T, e.grossi - 0.1, e.chien); return v(plus(m3([-0.5, 1.9, 8.7], [0.35, 1.8, 8.4], k), coup(c.T, e.grossi, 0.05)), m3([0.05, 1.6, 0.2], [0.12, 1.6, 0.2], k), 50, 0.5, 0.55, { flou: 0.2 }); }),
   P("arrivee", "« Vous êtes arrivée » : le drapeau à ses pieds, le chien boude", 0, 19, (c) => { const e = E(N(c)); return v(plus(m3([0.25, 2.3, 8.8], [-0.05, 1.95, 8.1], L(c)), coup(c.T, e.drapeau, 0.06)), [-0.02, 1.5, 0.4], 50, 0.5, 0.54, { flou: 0.2 }); }),
@@ -55,7 +55,7 @@ export const PLANS_GPS: PlanGen[] = [
   P("demitour", "FAITES DEMI-TOUR", 5, 0, (c) => { const a = trouve(N(c), c.T, "kenza")!; return v([0.55 - 0.7 * c.p, 1.9, a.p[2] + 8.4], [0.12, 1.85, a.p[2]], 50, 0.5, 0.56, { flou: 0.1 }); }),
   P("non", "« Non, gros ! »", 5, 5, (c) => { const e = E(N(c)); return v(plus(m3([-0.45, 1.75, 7.7], [-0.1, 1.75, 7.3], L(c)), coup(c.T, e.non + 0.05, 0.05)), [0.04, 1.7, 0.5], 50, 0.5, 0.55, { flou: 0.3 }); }),
   P("veux", "« J'fais c'que j'veux » : à gauche, encore à gauche", 5, 8, (c) => suitVirage(c, [-0.2, 3.3, 8.3], [0.25, 3.7, 8.3])),
-  P("gauche", "« J'prends à gauche ! » : elle y laisse une chaussure", 5, 12, (c) => suitVirage(c, [0.6, 2.7, 7.6], [-0.1, 3.4, 8.6])),
+  P("gauche", "« J'prends à gauche ! » : elle y laisse une chaussure", 5, 12, (c) => suitVirage(c, [-3.3, 3.3, 7.2], [-2.0, 3.5, 8.3])),
   // 7. LA FONTAINE
   P("bassin", "« À gauche, c'est la… »", 6, 0, (c) => { const a = trouve(N(c), c.T, "kenza")!, x = Math.max(-1.9, a.p[0] - 0.35); return v([x + 1.7 - 0.5 * c.p, 2.2, 8.6], [x + 0.12, 1.6, 0.9], 50, 0.5, 0.55, { flou: 0.12 }); }),
   P("fontaine", "LA GERBE : tout s'arrête, elle est dans chaque goutte", 6, 4, (c) => { const e = E(N(c)), k = k01(c.T, e.plouf - 0.05, e.plouf + 0.3); return v(plus(m3([0.5, 1.9, 7.2], [-0.1 - 0.5 * c.p, 1.95, 9.7 - 0.4 * c.p], k), coup(c.T, e.plouf, 0.12)), m3([-0.5, 1.6, 0.8], [-0.5, 2.1, 0.8], k), 50, 0.5, 0.55, { flou: 0.15 }); }),

@@ -244,9 +244,9 @@ function scene(c: Ctx): ActeurM[] {
     }
     case "s12p1": {
       // face à nous : le tableau tout allumé, une place entre eux ; ils nous invitent
-      const k = k01(u, 0.25, 0.8), A: V3 = [-0.98, 0, -2.35], M: V3 = [1.04, 0, -2.2], b = 0.5 + 0.5 * h(T, 3.4);
-      return [pere(c, A, 0.24, tient(T, A, 0.24, EPAPA, { torse: 0.02, tete: [0.02, 0.04, 0.05 * h(T, 1.7)], bg: mixM([-0.1, 0.1, -0.3], [-1.05, 0.42, -0.35 - 0.12 * b], k), bd: [-0.1, 0.12, -0.35] }), F("normal", "haut", "sourire"), { age: 42, epi: 1, dev: 0.24, choco: true, plume: true, vif: true }),
-        maya(c, M, -0.24, tient(T, M, -0.24, EMAYA, { torse: 0.03, tete: [-0.02, 0.0, 0.06 * h(T, 2.2)], bd: mixM([-0.1, 0.1, -0.3], [-1.1, 0.36, -0.4 - 0.12 * b], k01(u, 0.1, 0.6)), bg: [-0.1, 0.1, -0.35] }, 1), F("grand", "haut", "sourire"))];
+      const k = k01(u, 0.25, 0.8), A: V3 = [-1.02, 0, -2.35], M: V3 = [1.08, 0, -2.2], b = 0.5 + 0.5 * h(T, 3.4);
+      return [pere(c, A, 0.24, tient(T, A, 0.24, EPAPA, { torse: 0.02, tete: [0.02, 0.04, 0.05 * h(T, 1.7)], bg: mixM([-0.1, 0.1, -0.3], [-1.0, 0.34, -0.4 - 0.12 * b], k), bd: [-0.1, 0.12, -0.35] }), F("normal", "haut", "sourire"), { age: 42, epi: 1, dev: 0.24, choco: true, plume: true, vif: true }),
+        maya(c, M, -0.24, tient(T, M, -0.24, EMAYA, { torse: 0.03, tete: [-0.02, 0.0, 0.06 * h(T, 2.2)], bd: mixM([-0.1, 0.1, -0.3], [-1.05, 0.28, -0.45 - 0.12 * b], k01(u, 0.1, 0.6)), bg: [-0.1, 0.1, -0.35] }, 1), F("grand", "haut", "sourire"))];
     }
     default: return [];
   }
