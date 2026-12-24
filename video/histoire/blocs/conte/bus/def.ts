@@ -41,4 +41,4 @@ function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (rouge + vert > 0.05) L.push({ p: [0.7, 2.6, pl === "feu" ? 0.3 : 1.5], c: rouge > 0.5 ? "#FF3A2A" : "#5AF09A", i: pl === "feu" ? 20 : 9, dd: 9 }); else L.push({ p: [mel(-2.4, -1.2, passe), 2.7, -1.6], c: OR, i: 8 + 9 * passe, dd: 8 });
   return { ...n, ciel: NUIT, envI: 0.4, hemi: rouge > 0.5 ? ["#D88A9A", "#6A4A5A", 0.62] : ["#C9C6EE", "#9A7A5E", 0.78], soleil: { dir: ou === "busD" ? [0.8, 0.75, 0.1] : ou === "bus" && pl !== "ligne" ? [0.2, 0.85, 0.7] : [0.25, 0.8, -0.75], c: "#FFE6C0", i: 0.95, ombre: 0.5, zone: 10 }, appoint: [rouge > 0.5 ? "#FFC0A8" : "#FFF0DA", 0.17], lampes: L };
 }
-export const DEF: DefMonde<Donnees> = { acteurs, lieu: lieu2, fixe: (ou) => fixe(ou), mobile, effets, lumiere, accroche: ["UN BUS À", "MA FENÊTRE ?!"], jaune: [1], yAccroche: 0.115 };
+export const DEF: DefMonde<Donnees> = { acteurs, lieu: lieu2, fixe: (ou) => fixe(ou), mobile, effets, lumiere, accroche: ["QUI", "CONDUIT ?!"], jaune: [1], yAccroche: 0.115 };

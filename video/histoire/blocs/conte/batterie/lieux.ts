@@ -2,7 +2,7 @@
 import { memoLieu } from "../atelier/Scene";
 import { PI, alea, tr, type V3 } from "../fleurs/poses";
 import { CANAPE, COMPTOIR, FAUTEUIL, FOND, HORLOGE, H_CAN, H_COMPTOIR, H_FAUT, H_TABLE9, LAMPE5, PILIER, PLAFOND, PORTE, POT, RF, SAPIN, TABLE9, TATA9 } from "./histoire";
-import { bx, cable, cadre, canape, commode, cy, etagere, lampadaire, lampadaireSalon, liste, maison, mur, nuance, pancarte, pileLivres, pq, prise, repere, sol, sp, tapis, tasse, tube, type ListeO } from "./outils";
+import { bx, cable, cadre, canape, commode, cy, etagere, lampadaire, lampadaireSalon, liste, maison, mur, nuance, pileLivres, pq, prise, repere, sol, sp, tapis, tasse, tube, type ListeO } from "./outils";
 import { texCadran, texDehors, texJour, texMenu, texPapier, texPorte, texRegle, texSemaine, texSigne, texTata } from "./toile";
 
 export const GUIRL = ["#FF4A5A", "#FFD23A", "#3AD8E8", "#7CF06A", "#FF7AD0"];
@@ -80,29 +80,33 @@ function rue(): ListeO {
   const C: Array<[string, string, string, string]> = [["#E8705A", "#F4F8FF", "#2E8A8A", "#F2B832"], ["#F2B24A", "#F4F8FF", "#B8384A", "#2E6AB8"], ["#5AB0A8", "#F4F8FF", "#F6EEDC", "#E8483A"], ["#C878B8", "#F4F8FF", "#F2D85A", "#2E8A5A"]];
   C.forEach(([c, t0, v, p], i) => { maison(L, tr(null, [4.7, 0, 0.4 - i * 5.6], [0, -PI / 2, 0]), { l: 4.8, h: 4.8 + 0.5 * (i % 2), p: 3.2, c, toit: t0, volets: v, porte: p, lum: (k) => (k % 3 === 2 ? 0 : 0.9), cheminee: true }); const [c2, t2, v2, p2] = C[(i + 2) % 4]; maison(L, tr(null, [-10.2, -0.1, -1 - i * 5.6], [0, PI / 2, 0]), { l: 4.8, h: 5.2 - 0.4 * (i % 2), p: 3.2, c: c2, toit: t2, volets: v2, porte: p2, lum: (k) => (k % 2 ? 0 : 0.9), cheminee: true }); });
   maison(L, tr(null, [-0.2, 0, -20], [0, 0, 0]), { l: 8, h: 6.4, p: 4, c: "#E8A05A", toit: "#F4F8FF", volets: "#2E6AB8", porte: "#B8384A", lum: () => 0.9 });
-  lampadaire(L, LAMP_R, 0, 1, 5.2); lampadaire(L, [2.15, 0, -7.5], PI, 1, 5.2); pancarte(L, [1.86, 0, -1.9], -0.22, [1.75, 1.22], texRegle(), 3.3);
-  for (const x of [1.86, -1.72]) sp(L, [x, 0.03, x > 0 ? -1.9 : -1.3], [0.9, 0.3, 0.8], "#FFFFFF", "neige"); return L;
+  lampadaire(L, LAMP_R, 0, 1, 5.2); lampadaire(L, [2.15, 0, -7.5], PI, 1, 5.2); portique(L);
+  for (const [x, z] of [[2.35, -6.5], [-2.35, -6.5], [-1.72, -1.3]] as const) sp(L, [x, 0.03, z], [0.9, 0.3, 0.8], "#FFFFFF", "neige"); return L;
 }
 
+/** Le portique à l'entrée de la rue : « ICI, DORMIR = CHARGER ». */
+function portique(L: ListeO): void { for (const s of [-1, 1]) { bx(L, [s * 2.35, 3.0, -6.5], [0.24, 6.0, 0.24], "#B8384A", "bois", undefined, null, undefined, "portique"); sp(L, [s * 2.35, 6.1, -6.5], [0.4, 0.3, 0.4], "#FFFFFF", "neige"); } bx(L, [0, 5.35, -6.56], [4.9, 0.16, 0.16], "#B8384A", "bois", undefined, null, undefined, false); bx(L, [0, 5.3, -6.48], [2.86, 1.98, 0.1], "#F4F8FF", "tole", undefined, null, undefined, false); pq(L, [0, 5.3, -6.42], [2.72, 1.87], texRegle(), { rug: 0.5 }); bx(L, [0, 6.34, -6.48], [3.0, 0.16, 0.34], "#FFFFFF", "neige", undefined, null, undefined, false); }
+
 // ------------------------------------------------------------------ Le café d'en bas
-export const PRISE3: V3 = [PILIER[0] + 0.02, 1.42, PILIER[2] - 0.36], TIROIR: V3 = [1.35, H_COMPTOIR, 0.08];
+export const PRISE3: V3 = [PILIER[0], 0.84, PILIER[2] + 0.3], TIROIR: V3 = [1.35, H_COMPTOIR, 0.08];
 function cafe(): ListeO {
   const L = liste();
   sol(L, 0, -2.8, 12, 17, "#F0DDB4", "carrelage"); for (let i = 0; i < 12; i++) for (let j = 0; j < 17; j++) if ((i + j) % 2) bx(L, [-5.5 + i, 0.006, -10.8 + j], [1, 0.012, 1], "#A83A48", "carrelage", undefined, null, undefined, false);
-  // le mur derrière le comptoir ; la salle s'enfonce à gauche
-  mur(L, [0.95, -2.6], [6, -2.6], 6.6, { c: "#E8A83A", k: "platre", plinthe: null, soubassement: { h: 1.6, c: "#7A2E3E", k: "bois" } }); mur(L, [0.95, -9.6], [0.95, -2.6], 6.6, { c: "#D8983A", k: "platre", plinthe: null }); mur(L, [-3.4, 6], [-3.4, -9.6], 6.6, { c: "#C8503E", k: "brique", plinthe: "#7A2E3E" }); mur(L, [-3.4, -9.6], [1.1, -9.6], 6.6, { c: "#E8A83A", k: "platre", plinthe: "#7A2E3E" });
-  pq(L, [2.3, 3.95, -2.42], [2.3, 1.94], texMenu(), { rug: 0.9 }); for (const x of [1.2, 3.4]) tube(L, [x, 6.4, -2.4], [x, 4.95, -2.4], 0.05, "#2A2024", "metal");
-  for (const y of [2.15, 2.72]) { bx(L, [2.7, y, -2.25], [3.2, 0.08, 0.42], "#7A4A2A", "bois", undefined, null, undefined, false); for (let i = 0; i < 9; i++) tasse(L, [1.35 + i * 0.34, y + 0.05, -2.2], ["#F6F0E6", "#E8483A", "#2EA8A0"][i % 3], "#F6F0E6"); }
+  // la grande salle : murs de brique et d'ocre, fenêtres sur la neige, plafond bas ; le meuble du bar derrière le comptoir
+  mur(L, [-3.4, 6], [-3.4, -9.6], 6.4, { c: "#C8503E", k: "brique", plinthe: "#7A2E3E" }); mur(L, [-3.4, -9.6], [6, -9.6], 6.4, { c: "#E8A83A", k: "platre", plinthe: "#7A2E3E", soubassement: { h: 1.6, c: "#7A2E3E", k: "bois" } }); mur(L, [5.2, -9.6], [5.2, 6], 6.4, { c: "#D8983A", k: "platre", plinthe: "#7A2E3E" }); bx(L, [0.9, 6.5, -2.5], [9.2, 0.2, 15], "#8A3A3E", "bois", undefined, null, undefined, false); for (let i = 0; i < 7; i++) bx(L, [0.9, 6.32, -9 + i * 1.9], [9.2, 0.24, 0.26], "#6A2A32", "bois", undefined, null, undefined, false);
+  vitre(L, [-1.3, 3.7, -9.42], 2.0, 2.5, false, "#2E8A8A"); vitre(L, [2.6, 3.7, -9.42], 2.0, 2.5, false, "#2E8A8A");
+  bx(L, [3.6, 1.75, -2.62], [2.8, 3.5, 0.14], "#7A2E3E", "bois", undefined, null, undefined, "meuble"); pq(L, [2.72, 4.55, -1.7], [1.9, 1.6], texMenu(), { r: [0.05, -0.12, 0], rug: 0.9 }); bx(L, [2.72, 4.55, -1.77], [2.0, 1.7, 0.08], "#5A2A22", "bois", [0.05, -0.12, 0], null, undefined, false); for (const x of [2.0, 3.4]) tube(L, [x, 6.4, -1.75], [x, 5.35, -1.75], 0.05, "#2A2024", "metal");
+  for (const y of [2.35, 2.95]) { bx(L, [3.6, y, -2.4], [2.7, 0.08, 0.42], "#7A4A2A", "bois", undefined, null, undefined, false); for (let i = 0; i < 7; i++) tasse(L, [2.5 + i * 0.34, y + 0.05, -2.36], ["#F6F0E6", "#E8483A", "#2EA8A0"][i % 3], "#F6F0E6"); }
   // comptoir et machine à café (sans marque)
   const [cx, , cz] = COMPTOIR; bx(L, [cx, H_COMPTOIR / 2 - 0.05, cz], [2.7, H_COMPTOIR - 0.1, 0.86], "#7A2E3E", "bois", undefined, null, undefined, "comptoir"); bx(L, [cx, H_COMPTOIR - 0.05, cz], [2.86, 0.1, 1.02], "#F2E4C4", "pierre", undefined, null, undefined, "comptoir"); for (let i = 0; i < 4; i++) bx(L, [cx - 1.0 + i * 0.67, 0.6, cz + 0.45], [0.54, 0.86, 0.05], "#983E50", "bois", undefined, null, undefined, false); bx(L, [cx, 0.16, cz + 0.52], [2.6, 0.07, 0.07], "#E8C04A", "metal", undefined, null, undefined, false);
-  bx(L, [2.95, 1.75, -2.1], [1.3, 1.0, 0.6], "#C8D0D8", "metal", undefined, null, undefined, false); bx(L, [2.95, 1.75, -1.78], [1.1, 0.34, 0.06], "#2A2E38", "lisse", undefined, null, undefined, false); for (const x of [2.65, 3.2]) cy(L, [x, 1.48, -1.68], [0.14, 0.12, 0.14], "#2A2E38", "metal", undefined, null, undefined, false); bx(L, [2.95, 0.6, -2.1], [1.5, 1.2, 0.8], "#7A2E3E", "bois", undefined, null, undefined, "meuble");
-  // le pilier et LA prise
-  const [px, , pz] = PILIER; bx(L, [px - 0.32, 3.3, pz], [0.7, 6.6, 0.7], "#C8503E", "brique", undefined, null, undefined, "pilier"); prise(L, [px + 0.04, 1.42, pz], PI / 2); bx(L, [px + 0.045, 1.42, pz], [0.03, 0.5, 0.5], "#FFE03A", "lum", undefined, null, 0.7, false);
+  bx(L, [2.95, 1.7, -2.1], [1.3, 0.96, 0.6], "#C8D0D8", "metal", undefined, null, undefined, false); bx(L, [2.95, 1.75, -1.78], [1.1, 0.34, 0.06], "#2A2E38", "lisse", undefined, null, undefined, false); for (const x of [2.65, 3.2]) cy(L, [x, 1.48, -1.68], [0.14, 0.12, 0.14], "#2A2E38", "metal", undefined, null, undefined, false); bx(L, [2.95, 0.6, -2.1], [1.5, 1.2, 0.8], "#7A2E3E", "bois", undefined, null, undefined, "meuble");
+  // la borne et LA prise
+  const [px, , pz] = PILIER; bx(L, [px, 0.58, pz], [0.66, 1.16, 0.44], "#2E8A8A", "bois", undefined, null, undefined, "borne"); bx(L, [px, 1.2, pz], [0.76, 0.1, 0.54], "#F2E4C4", "pierre", undefined, null, undefined, false); bx(L, [px, 0.06, pz + 0.01], [0.74, 0.12, 0.52], "#1E5A5A", "bois", undefined, null, undefined, false); bx(L, [px, 0.84, pz + 0.225], [0.44, 0.44, 0.03], "#FFE03A", "lum", undefined, null, 0.7, false); bx(L, [px, 0.84, pz + 0.245], [0.32, 0.32, 0.03], "#F4F2EA", "lisse", undefined, null, undefined, false); prise(L, [px, 0.84, pz + 0.255], 0);
   pancarte2(L);
-  for (const [x, z] of [[-0.9, -5.6], [2.2, 0.9], [-1.5, -1.2]] as const) { tube(L, [x, 6.6, z], [x, 5.3, z], 0.05, "#2A2024", "metal"); cy(L, [x, 5.12, z], [0.76, 0.36, 0.76], "#E8483A", "tole", undefined, null, undefined, false); sp(L, [x, 4.92, z], [0.34, 0.24, 0.34], "#FFE8B0", "lum", undefined, null, 1.1); }
+  for (const [x, z] of [[-0.6, -6.2], [1.7, 0.6], [1.9, -5.2]] as const) { tube(L, [x, 6.4, z], [x, 5.3, z], 0.05, "#2A2024", "metal"); cy(L, [x, 5.12, z], [0.76, 0.36, 0.76], "#E8483A", "tole", undefined, null, undefined, false); sp(L, [x, 4.92, z], [0.34, 0.24, 0.34], "#FFE8B0", "lum", undefined, null, 1.1); }
   return L;
 }
-function pancarte2(L: ListeO): void { const z = -0.55; for (const x of [-2.55, -0.55]) tube(L, [x, 6.6, z], [x, 4.75, z], 0.05, "#2A2024", "metal"); bx(L, [-1.55, 4.35, z - 0.05], [2.5, 0.92, 0.08], "#7A2E3E", "bois", undefined, null, undefined, false); pq(L, [-1.55, 4.35, z], [2.38, 0.8], texSigne(["UNE SEULE PRISE"], "#FFE03A", "#2A1A1E", 0.336), { rug: 0.8 }); }
+function pancarte2(L: ListeO): void { const z = -0.2; for (const x of [-1.85, 0.15]) tube(L, [x, 6.4, z], [x, 4.75, z], 0.05, "#2A2024", "metal"); bx(L, [-0.85, 4.45, z - 0.05], [2.5, 0.92, 0.08], "#7A2E3E", "bois", undefined, null, undefined, false); pq(L, [-0.85, 4.45, z], [2.38, 0.8], texSigne(["UNE SEULE PRISE"], "#FFE03A", "#2A1A1E", 0.336), { rug: 0.8 }); }
 
 // ------------------------------------------------------------------ Le palier de Papi
 function palier(): ListeO {
@@ -122,10 +126,10 @@ function chambre(): ListeO {
   const L = liste();
   sol(L, 0, 0.6, 10, 9, "#9A5E3A", "parquet"); for (let i = 0; i < 9; i++) bx(L, [-4.4 + i * 1.1, -0.018, 0.6], [0.05, 0.05, 9], "#73402A", "parquet", undefined, null, undefined, false); tapis(L, [0.2, 0, 0.35], [3.8, 2.6], "#2E6A8A", "#F2D08A");
   mur(L, [-4, -2.6], [4, -2.6], 6.6, { c: "#C98A3E", k: "platre", plinthe: "#7A4228", soubassement: { h: 1.4, c: "#8A4E30", k: "bois" } }); papier(L, [0, 4.1, -2.43], 8, 5.2, "#D09A4A", "#C0843A"); for (const s of [-1, 1]) mur(L, s < 0 ? [-3.6, 6] : [3.6, -2.6], s < 0 ? [-3.6, -2.6] : [3.6, 6], 6.6, { c: "#B87A38", k: "platre", plinthe: "#7A4228" });
-  vitre(L, [1.55, 3.95, -2.42], 1.5, 2.0, false, "#B8384A"); cadre(L, [-1.32, 3.55, -2.4], 0, [1.5, 1.8], texSemaine(), "#5A3A22");
+  vitre(L, [1.55, 3.95, -2.42], 1.5, 2.0, false, "#B8384A"); cadre(L, [-1.15, 4.75, -2.4], 0, [1.6, 1.9], texSemaine(), "#5A3A22");
   // fauteuil à oreilles
   const M = repere(FAUTEUIL, RF), c = "#8A2E3E", B = (p: V3, s: V3, k: string, r?: V3, nom: string | false = false) => bx(L, p, s, k, "tissu", r, M, undefined, nom);
-  B([0, H_FAUT / 2 - 0.03, 0.05], [1.12, H_FAUT - 0.12, 1.1], nuance(c, 0.86), undefined, "fauteuil"); B([0, H_FAUT - 0.05, 0.1], [1.1, 0.16, 1.06], c, undefined, "~assise"); B([0, 1.45, -0.62], [1.42, 2.3, 0.26], nuance(c, 1.06), [-0.06, 0, 0], "~dossier"); for (const s of [-1, 1]) { B([s * 0.76, 0.52, 0.04], [0.26, 1.0, 1.24], nuance(c, 0.94), undefined, "accoudoir"); B([s * 0.76, 1.06, 0.06], [0.32, 0.14, 1.3], nuance(c, 1.15), undefined, false); B([s * 0.74, 2.05, -0.42], [0.16, 0.9, 0.44], c, [0, 0, 0], false); }
+  B([0, H_FAUT / 2 - 0.03, -0.12], [1.12, H_FAUT - 0.12, 0.8], nuance(c, 0.86), undefined, "fauteuil"); B([0, H_FAUT - 0.05, -0.06], [1.1, 0.16, 0.84], c, undefined, "~assise"); B([0, 1.45, -0.62], [1.42, 2.3, 0.26], nuance(c, 1.06), [-0.06, 0, 0], "~dossier"); for (const s of [-1, 1]) { B([s * 0.76, 0.52, 0.04], [0.26, 1.0, 1.24], nuance(c, 0.94), undefined, "accoudoir"); B([s * 0.76, 1.06, 0.06], [0.32, 0.14, 1.3], nuance(c, 1.15), undefined, false); B([s * 0.74, 2.05, -0.42], [0.16, 0.9, 0.44], c, [0, 0, 0], false); }
   lampadaireSalon(L, LAMPE5, 0.8); commode(L, repere([-2.75, 0, -1.95], 0), [1.4, 1.3, 0.7], "#7A4228"); pileLivres(L, [-2.95, 1.32, -1.95], 5, 4); tasse(L, [-2.4, 1.32, -1.8], "#E8483A");
   // poste de radio, chaussons, tasse de tisane froide sur un guéridon
   bx(L, [-2.62, 1.96, -2.0], [0.7, 0.44, 0.3], "#B86A3A", "bois", undefined, null, undefined, false); for (const s of [-1, 1]) cy(L, [-2.62 + s * 0.2, 1.96, -1.84], [0.24, 0.04, 0.24], "#F2E4C4", "tissu", [PI / 2, 0, 0], null, undefined, false);
@@ -140,10 +144,10 @@ function coin(ou: "plante" | "photos"): ListeO {
   if (ou === "plante") {
     vitre(L, [-1.55, 4.0, z0 + 0.18], 2.0, 2.7, false, "#E8B02E"); cadre(L, [1.5, 4.3, z0 + 0.2], 0, [1.2, 1.55], texTata("2010", 2), "#C89A3A"); tapis(L, [-0.2, 0, 0.4], [4.4, 2.8], "#C8344E", "#F2C04A");
     // la table basse sous laquelle passe le câble
-    bx(L, [0.1, 0.62, -0.95], [1.24, 0.09, 0.8], "#8A4E30", "bois", undefined, null, undefined, "table basse"); for (const x of [-0.45, 0.65]) for (const z of [-1.27, -0.63]) bx(L, [x, 0.3, z], [0.1, 0.6, 0.1], "#73402A", "bois", undefined, null, undefined, "table basse"); gobelet(L, [-0.2, 0.67, -0.9], "#FF4A5A"); gobelet(L, [0.05, 0.67, -1.1], "#3AD8E8"); cy(L, [0.4, 0.74, -0.95], [0.44, 0.14, 0.44], "#F6F0E6", "lisse", undefined, null, undefined, false); for (let i = 0; i < 7; i++) sp(L, [0.4 + 0.13 * Math.cos(i * 0.9), 0.82 + 0.03 * (i % 2), -0.95 + 0.13 * Math.sin(i * 0.9)], [0.13, 0.1, 0.13], "#F2B84A", "mat");
+    bx(L, [-0.35, 0.62, -1.45], [1.24, 0.09, 0.8], "#8A4E30", "bois", undefined, null, undefined, "table basse"); for (const x of [-0.9, 0.2]) for (const z of [-1.77, -1.13]) bx(L, [x, 0.3, z], [0.1, 0.6, 0.1], "#73402A", "bois", undefined, null, undefined, "table basse"); gobelet(L, [-0.75, 0.67, -1.4], "#FF4A5A"); gobelet(L, [-0.5, 0.67, -1.6], "#3AD8E8"); cy(L, [-0.05, 0.74, -1.45], [0.44, 0.14, 0.44], "#F6F0E6", "lisse", undefined, null, undefined, false); for (let i = 0; i < 7; i++) sp(L, [-0.05 + 0.13 * Math.cos(i * 0.9), 0.82 + 0.03 * (i % 2), -1.45 + 0.13 * Math.sin(i * 0.9)], [0.13, 0.1, 0.13], "#F2B84A", "mat");
     cy(L, [POT[0], 0.32, POT[2]], [0.86, 0.64, 0.86], "#F2C04A", "lisse", undefined, null, undefined, "pot"); cy(L, [POT[0], 0.62, POT[2]], [0.94, 0.1, 0.94], "#E8A92E", "lisse", undefined, null, undefined, false);
   } else {
-    ([["1972", -1.05, 0], ["1994", 0.35, 1], ["2010", 1.75, 2]] as const).forEach(([an, x, k]) => { cadre(L, [x, 3.7 + 0.12 * (k % 2), z0 + 0.2], 0, [1.16, 1.56], texTata(an, k), ["#C89A3A", "#D8D8E0", "#C89A3A"][k], 0.02 * (k - 1)); bx(L, [x, 4.86 + 0.12 * (k % 2), z0 + 0.42], [0.6, 0.09, 0.14], "#C89A3A", "metal", undefined, null, undefined, false); });
+    ([["1972", -1.05, 0], ["1994", 0.35, 1], ["2010", 1.75, 2]] as const).forEach(([an, x, k]) => { cadre(L, [x, 4.15 + 0.12 * (k % 2), z0 + 0.2], 0, [1.16, 1.56], texTata(an, k), ["#C89A3A", "#D8D8E0", "#C89A3A"][k], 0.02 * (k - 1)); bx(L, [x, 5.31 + 0.12 * (k % 2), z0 + 0.42], [0.6, 0.09, 0.14], "#C89A3A", "metal", undefined, null, undefined, false); });
     tapis(L, [0, 0, 0.6], [4.6, 2.4], "#C8344E", "#F2C04A"); 
   }
   return L;

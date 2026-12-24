@@ -98,29 +98,29 @@ export const EJ = 0.86, EL = 0.87, ES = 1.0, EP = 0.96, ET = 0.98;
 export const FOND = -9.2, PLAFOND = 8.4, HORLOGE: V3 = [-2.25, 5.55, FOND + 0.3];
 export const JADE1: V3 = [0, 0, 0.9], JADE1C: V3 = [-0.82, 0, 0.55], SAPIN: V3 = [0.98, 0, -0.5];
 /** Rue */
-export const J_RUE = (d: Donnees): Trajet => trajet([[0.05, -4.3], [0.5, -0.1]], E(d).c("s2p1") - 0.6, 1.36, { ryFin: -0.35 });
-export const MONSIEUR: V3 = [-0.78, 0, 0.3];
-/** Café : le comptoir à droite (le serveur derrière), la prise sur le pilier de gauche, la file qui s'éloigne derrière. */
-export const H_COMPTOIR = 1.3, COMPTOIR: V3 = [2.35, 0, 0.0], SERVEUR: V3 = [1.62, 0, -0.95], PILIER: V3 = [-1.72, 0, 1.75];
-export const JADE3: V3 = [0.12, 0, 0.35], JADE3C: V3 = [0.42, 0, 0.62];
-export const FILE: V3[] = [0, 1, 2, 3, 4, 5, 6].map((i): V3 => [-1.32 + 0.24 * i, 0, 0.75 - 1.24 * i]);
+export const J_RUE = (d: Donnees): Trajet => trajet([[0.05, -4.3], [0.62, -0.1]], E(d).c("s2p1") - 0.6, 1.36, { ryFin: -0.35 });
+export const MONSIEUR: V3 = [-1.12, 0, 0.3];
+/** Café : le comptoir à droite (le serveur derrière), LA prise sur une borne, à gauche au premier plan, la file qui s'éloigne derrière. */
+export const H_COMPTOIR = 1.3, COMPTOIR: V3 = [2.35, 0, 0.0], SERVEUR: V3 = [1.62, 0, -0.95], PILIER: V3 = [-1.22, 0, 2.2];
+export const JADE3: V3 = [0.22, 0, 0.36], JADE3C: V3 = [0.46, 0, 0.66];
+export const FILE: V3[] = [0, 1, 2, 3, 4, 5, 6].map((i): V3 => [-1.42 + 0.5 * i, 0, 0.75 - 1.25 * i]);
 /** Porte de Papi */
 export const PORTE: V3 = [-0.35, 0, -0.6];
-export const J_PORTE = (d: Donnees): Trajet => trajet([[2.0, 0.85], [0.98, 0.32]], E(d).c("s5p1") - 0.75, 1.7, { ryFin: -2.35 });
+export const J_PORTE = (d: Donnees): Trajet => trajet([[2.3, 0.75], [0.92, 0.44]], E(d).c("s5p1") - 0.75, 1.9, { ryFin: -0.95 });
 /** Chambre de Papi */
-export const FAUTEUIL: V3 = [0.55, 0, -0.75], RF = -0.12, H_FAUT = 0.46, JADE5: V3 = [-1.02, 0, 0.1], LAMPE5: V3 = [2.05, 0, -0.95];
+export const FAUTEUIL: V3 = [0.74, 0, -0.75], RF = -0.12, H_FAUT = 0.46, JADE5: V3 = [-1.06, 0, 0.1], LAMPE5: V3 = [2.2, 0, -0.95];
 /** Salon côté plante */
-export const JADE6: V3 = [-0.92, 0, 0.55], LINA6: V3 = [1.12, 0, -0.75], POT: V3 = [1.12, 0, 0.22];
+export const JADE6: V3 = [-0.92, 0, 0.55], LINA6: V3 = [1.2, 0, -0.72], LINA6B: V3 = [0.42, 0, -0.55], POT: V3 = [1.2, 0, 0.22];
 /** Tata */
-export const J_TATA = (d: Donnees): Trajet => trajet([[3.6, -1.5], [0.72, 0.35]], E(d).tata - 0.55, 2.5, { ryFin: -0.25 });
-export const JADE7: V3 = [-0.98, 0, 0.45], TATA7: V3 = [0.35, 0, 0.35], JADE7B: V3 = [-1.45, 0, -0.35];
+export const J_TATA = (d: Donnees): Trajet => trajet([[3.6, -1.5], [0.8, 0.35]], E(d).tata - 0.55, 2.5, { ryFin: -0.25 });
+export const JADE7: V3 = [-1.0, 0, 0.45], TATA7: V3 = [0.5, 0, 0.25], JADE7B: V3 = [-1.45, 0, -0.35];
 /** Économie d'énergie */
-export const JADE8: V3 = [-0.25, 0, 0.75];
-export const J_LINA8 = (d: Donnees): Trajet => trajet([[3.4, -0.4], [1.42, 0.62]], E(d).c("s8p2") - 0.45, 2.6, { ryFin: -0.95 });
+export const JADE8: V3 = [-0.12, 0, 0.75];
+export const J_LINA8 = (d: Donnees): Trajet => trajet([[3.3, -0.5], [1.3, 0.42]], E(d).c("s8p2") - 0.5, 2.6, { ryFin: -0.8 });
 /** Décompte */
 export const TABLE9: V3 = [-0.98, 0, 1.15], H_TABLE9 = 1.0, JADE9: V3 = [0.02, 0, 0.72], TATA9: V3 = [1.35, 0.62, -0.75];
 /** Lendemain */
-export const CANAPE: V3 = [0.55, 0, -0.75], H_CAN = 0.42, JADE10: V3 = [0.55, 0, -0.42], PAPI10: V3 = [-1.12, 0, 0.75], PAPI11: V3 = [-0.42, 0, 1.15], JADE12: V3 = [0.1, 0, 1.6];
+export const CANAPE: V3 = [0.55, 0, -0.75], H_CAN = 0.42, JADE10: V3 = [0.55, 0, -0.33], PAPI10: V3 = [-1.15, 0, 0.7], PAPI11: V3 = [-0.68, 0, 1.05], JADE12: V3 = [0.1, 0, 1.6];
 
 /** Pas réels d'un trajet humain (un son par appui). */
 export function pas(j: Trajet, ech = 1): number[] {

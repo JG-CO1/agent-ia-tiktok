@@ -9,7 +9,7 @@ export function porteBus(L: ListeO, M: M4 | null, k: number): void {
   const [z0, z1] = PORTE, l = (z1 - z0) / 2;
   for (const s of [-1, 1]) {
     const q = tr(M, [W - 0.09, 1.38, s < 0 ? z0 + 0.03 : z1 - 0.03], [0, s * k * 1.42, 0]), c = -s * (l / 2 - 0.02);
-    bx(L, [0, 0, c], [0.05, 3.7, l - 0.05], "#CFE0FF", "verre", undefined, q, undefined, k > 0.03 ? N : "porte");
+    bx(L, [0, 0, c], [0.05, 3.7, l - 0.05], "#4A5E96", "verre", undefined, q, undefined, k > 0.03 ? N : "porte");
     for (const e of [-1, 1]) { bx(L, [0, 0, c + e * (l / 2 - 0.07)], [0.09, 3.8, 0.09], JAUNE, "lisse", undefined, q, undefined, N); bx(L, [0, e * 1.86, c], [0.09, 0.1, l - 0.06], JAUNE, "lisse", undefined, q, undefined, N); }
     bx(L, [0, -0.5, c], [0.085, 0.1, l - 0.06], JAUNE, "lisse", undefined, q, undefined, N);
   }

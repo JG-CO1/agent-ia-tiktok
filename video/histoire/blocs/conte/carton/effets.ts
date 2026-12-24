@@ -34,8 +34,8 @@ export function mobile(d: Donnees, T: number, ou: string): ListeO {
   const L = liste(), e = E(d), pl = H.seg(d, T);
   if (ou === "couloir") { const z = suit(jMia(d), T, EM).p[2], a = 1.32 * k01(-z, 5.0, 6.6); const M = porte(L, [-0.75, 0, ZP], 0, a, { c: "#E8508A" }); pq(L, [0.75, 2.45, 0.1], [0.86, 0.56], texMia(), { M }); }
   if (ou === "couloirNuit") { const M = porte(L, [-0.75, 0, ZP], 0, angleNuit(d, T), { c: "#C8407A" }); pq(L, [0.75, 2.45, 0.1], [0.86, 0.56], texMia(), { M }); }
-  if (ou === "chambre" || ou === "chambreV") {
-    porte(L, [0.75, 0, ZC], PI, -2.1, { c: "#E8508A" });
+  if (ou.startsWith("chambre")) {
+    if (ou === "chambreP") porte(L, [0.75, 0, ZC], PI, -2.1, { c: "#E8508A" });
     const q = tourA(d, T), v = ou === "chambreV" ? fen(T, e.ouvre + 0.05, e.bulles, e.ferme - 0.5, e.ferme) : 0;
     for (const b of VILLE) {
       const g = v > 0 ? v * 0.035 : 0, s = (k: number) => Math.sin(T * (38 + 9 * alea(b.i + k)) + b.i * 1.9 + k * 2);
@@ -134,9 +134,9 @@ export function vie(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     case "porte": { const a = k01(T, e.pousse, e.pousse + 1.6); bx(L, [0, 1.9, ZP - 2.2], [3.4, 4.4, 0.1], "#FFB850", "lum", undefined, null, 0.5 + 0.75 * a, N); for (let i = 0; i < 9; i++) carton(L, rep([[-0.95, 0.95, -0.3][i % 3] + 0.06 * alea(i), Math.floor(i / 3) * 0.76, ZP - 1.75 + 0.1 * (i % 3)], 0.1 * i), [0.92, 0.75, 0.7], { muet: true, nom: N, c: TEINTES[i % 6] }); halo(L, [0.1, 1.8, ZP + 0.25], cam.pos, 4.6, 0.12 + 0.55 * a); rai(L, [0.4, 2.9, ZP], [0.5, 0.2, -5.6], 0.8, cam.pos, 0.3 * a); poussiere(L, T, { c: [0.1, 1.8, -6.8], s: [2.4, 3, 2.6] }, 40, "#FFE0A0", 1.3); break; }
     default: break;
   }
-  if (ou === "chambre" || ou === "chambreV") {
+  if (ou.startsWith("chambre")) {
     const lu = k01(T, e.ouvre, e.bulles + 0.1) * mel(1, 0.45, k01(T, e.retombe, e.ferme)); guirlande(L, T, 1); etoiles(L, T);
-    plaqueArdoise(L, T < e.efface + 0.35 ? "212" : T < e.ecrit + 0.18 ? "21" : "211");
+    plaqueArdoise(L, T < e.efface + 0.35 || T >= 200 ? "212" : T < e.ecrit + 0.18 ? "21" : "211");
     poussiere(L, T, { c: [0, 3.0, -0.6], s: [6, 5.6, 5.5] }, 80, "#FFDFA0", 1.35);
     if (T >= e.posee && T < e.c("onze")) { bx(L, [SOL_TEL[0], 0.055, SOL_TEL[2]], [0.28, 0.05, 0.52], "#22304E", "lisse", [0, 0.4, 0], null, undefined, N); bx(L, [SOL_TEL[0] + 0.05, 0.085, SOL_TEL[2] - 0.14], [0.09, 0.012, 0.09], "#4A5A7E", "lisse", [0, 0.4, 0], null, undefined, N); }
     if (lu > 0.02 && pl !== "onze" && pl !== "soirs") { const p: V3 = [CARTON_T[0], S_T[1], CARTON_T[2]]; halo(L, [p[0], p[1] + 0.35, p[2]], cam.pos, 2.6, 0.6 * lu); rai(L, [p[0], p[1] + 3.2, p[2]], [p[0], p[1], p[2]], 0.8, cam.pos, 0.45 * lu); }
@@ -147,7 +147,7 @@ export function vie(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
   }
   if (pl === "ville") { const j = jChien(d), s = parcouru(j, T); for (let i = 0; i < 9; i++) { const q = suit(j, T - 0.09 * i, 1).p, u = i / 9; if (s > 1) sp(L, [q[0] + 0.2 * Math.sin(i * 3), 0.08 + 0.3 * u, q[2] + 0.2 * Math.cos(i * 5)], [0.22 * (1 - u), 0.18 * (1 - u), 0.22 * (1 - u)], "#EFE6D4", "mat"); } givre(L, T, [0, 2.4, -2]); }
   if (pl === "demain") givre(L, T, [0, 2.4, -2]);
-  if (pl === "question") {
+  if (pl === "question" && T < 200) {
     const p: V3 = [-0.16, 0, 0.55], a = t(d, 12, 9); ombre(L, p, 2.6, k01(T, a, e.final - 0.1) * (1 - k01(T, e.final, e.final + 0.2))); pouf(L, T, e.final, [p[0], 1.95, p[2]], 0.85); pouf(L, T, e.final + 0.02, p, 1.0, 1.2); givre(L, T, [0, 2.4, 0]);
     carton(L, rep([1.75, 0, -2.6], -0.4), [0.98, 0.7, 0.8], { txt: "CABANE", c: TEINTES[2], nom: N, ouvert: 0.9 });
   }

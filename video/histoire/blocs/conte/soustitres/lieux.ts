@@ -65,7 +65,7 @@ function rue(bus: boolean): ListeO {
   return L;
 }
 /** place du panneau de bus */
-export const PANNEAU_BUS: V3 = [-0.26, 0, -1.25];
+export const PANNEAU_BUS: V3 = [-0.36, 0, -1.25];
 
 // ------------------------------------------------------------------ Le salon de tata
 function salon(): ListeO {

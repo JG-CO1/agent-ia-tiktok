@@ -49,7 +49,7 @@ export const E = (d: Donnees) => { let e = mem.get(d); if (!e) mem.set(d, (e = c
 // ------------------------------------------------------------------ Où se passe quoi
 /** « bus » : la voiture entière ; « busD » : sans son flanc droit ; « busA » : sans son nez (« busB » : ni ses photos) (parois retirées derrière la caméra, jamais visibles). */
 export type Lieu = "chambre" | "coupe" | "route" | "bus" | "busD" | "busA" | "busB" | "busT";
-const LIEU: Partial<Record<Plan, Lieu>> = { pere: "busA", leve: "coupe", chaussettes: "route", effet: "route", monte: "route", dame: "busD", cestoi: "busB", gars: "busB", maths: "busD", prenom: "busT", feu: "bus", photos: "bus", retro: "bus", assis: "busA", ligne: "bus" };
+const LIEU: Partial<Record<Plan, Lieu>> = { pere: "busA", leve: "coupe", chaussettes: "route", effet: "route", monte: "route", dame: "busD", cestoi: "busB", gars: "busB", maths: "busD", prenom: "busT", feu: "bus", photos: "bus", retro: "bus", assis: "busB", ligne: "bus" };
 export const lieu = (d: Donnees, T: number): Lieu => LIEU[H.seg(d, T)] ?? "chambre";
 /** Plans tournés dans la chambre (la caméra est dedans). */
 export const DEDANS: Plan[] = ["face", "museau", "gare", "mains", "repart", "potes", "rire", "honte", "lendemain", "passe", "encore", "tous", "question"];
@@ -66,7 +66,7 @@ export function bus(d: Donnees, T: number): EtatBus {
   let z = NEZ, pit = 0, vis = true, ph = 1, gir: EtatBus["gir"] = "chez", buee = 0, trou = 0, ess = 0, x = 0, ry = 0, v = 0;
   const tangue = (t0: number, k = 0.022) => (T > t0 ? k * Math.exp(-(T - t0) / 0.28) * Math.cos((T - t0) * 11) : 0);
   if (pl === "face") { const k = vif((T + 0.1) / 0.62); z = mel(3.0, NEZ, k); pit = -0.02 * (1 - k) + tangue(0.46); buee = 0.85; ess = 0.5 + 0.5 * Math.sin(T * 5); v = 1 - k; }
-  else if (pl === "museau" || pl === "arret" || pl === "douze") { buee = 0.85; trou = k01(T, e.essuie, e.essuie + 0.45); ess = 0.5 + 0.5 * Math.sin(T * 4.2); pit = pl === "museau" ? tangue(c + 0.1, 0.012) : 0; }
+  else if (pl === "museau" || pl === "arret" || pl === "douze") { trou = k01(T, e.essuie, e.essuie + 0.45); buee = 0.85 - 0.5 * trou; ess = 0.5 + 0.5 * Math.sin(T * 4.2); pit = pl === "museau" ? tangue(c + 0.1, 0.012) : 0; }
   else if (pl === "gare") { const k = vif((T - e.phares + 0.55) / 1.75); z = mel(46, NEZ, k); vis = T > e.phares - 0.5; pit = tangue(e.phares + 0.75, 0.016); v = 1 - k; }
   else if (pl === "mains") ess = 0.5 + 0.5 * Math.sin((T - c) * 7.5);
   else if (pl === "repart") { const w = u + 0.28; z = NEZ + 4.6 * w * w; v = -1; pit = 0.01; ess = 0.5 + 0.5 * Math.sin(u * 7.5); }

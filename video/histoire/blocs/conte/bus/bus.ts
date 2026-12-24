@@ -29,7 +29,7 @@ function dedans(L: ListeO): void {
   bx(L, [-0.42, -0.08, 1.24], [4.0, 0.16, 2.22], "#5B6478", "carrelage", undefined, null, undefined, "plancher");
   bx(L, [1.86, -0.35, 1.45], [0.56, 0.16, 1.8], "#4A5266", "mat", undefined, null, undefined, "marche"); bx(L, [2.3, -0.62, 1.45], [0.5, 0.16, 1.8], "#4A5266", "mat", undefined, null, undefined, "marche");
   for (const [x, y] of [[1.55, 0.012], [2.12, -0.262], [2.53, -0.532]]) bx(L, [x, y, 1.45], [0.07, 0.03, 1.78], JAUNE, "mat", undefined, null, undefined, N);
-  for (const x of [-0.5, 0.5]) for (let i = 0; i < 4; i++) bx(L, [x, 0.012, 5 + i * 4], [0.06, 0.025, 3.8], "#8E98AC", "metal", undefined, null, undefined, N);
+  for (const x of [-0.5, 0.5]) for (let i = 0; i < 8; i++) bx(L, [x, -0.012, 4 + i * 2], [0.07, 0.074, 1.9], "#8E98AC", "metal", undefined, null, undefined, N);
   // plafond lumineux, réclames unies, mains courantes
   for (let i = 0; i < 8; i++) for (const s of [-1, 1]) { bx(L, [s * 0.95, HP - 0.05, 1.8 + i * 2.35], [0.5, 0.07, 1.9], "#FFE2A8", "lum", undefined, null, 1.12, N); bx(L, [s * 0.95, HP - 0.025, 1.8 + i * 2.35], [0.66, 0.05, 2.08], "#C9C2B2", "mat", undefined, null, undefined, N); }
   for (const s of [-1, 1]) {
@@ -71,7 +71,7 @@ function nez(L: ListeO, photos = true): void {
     cy(L, [s * 1.78, 0.36, 0], [0.86, 0.12, 0.86], "#C9D2E2", "metal", [PI / 2, 0, 0], null, undefined, N); cy(L, [s * 2.33, 0.42, 0], [0.26, 0.1, 0.26], "#F08A3C", "lum", [PI / 2, 0, 0], null, 0.8, N);
     bx(L, [s * (W - 0.09), 2.24, 0.1], [0.18, 2.3, 0.2], BLEU, "lisse", undefined, null, undefined, "montant");
     tube(L, [s * 2.5, 3.2, 0.05], [s * 2.86, 3.0, -0.25], 0.08, "#2B3040", "metal"); bx(L, [s * 2.88, 2.62, -0.24], [0.26, 0.86, 0.14], "#2B3040", "lisse", undefined, null, undefined, N); bx(L, [s * 2.88, 2.62, -0.155], [0.2, 0.78, 0.03], "#9DB4DC", "metal", undefined, null, undefined, N);
-    bx(L, [s * 1.2, 2.24, 0.06], [2.28, 2.22, 0.05], "#BFD6FF", "verre", undefined, null, undefined, "pare-brise");
+    bx(L, [s * 1.2, 2.24, 0.06], [2.28, 2.22, 0.05], "#3A4C80", "verre", undefined, null, undefined, "pare-brise");
   }
   bx(L, [0, 1.13, 0.08], [2 * W - 0.1, 0.08, 0.2], "#2B3040", "mat", undefined, null, undefined, N); bx(L, [0, 2.24, 0.06], [0.07, 2.24, 0.07], "#2B3040", "mat", undefined, null, undefined, N);
   bx(L, [0, 3.86, 0.18], [2 * W, 1.02, 0.36], "#141A30", "lisse", undefined, null, undefined, "girouette");
@@ -86,7 +86,7 @@ function flancs(L: ListeO): void {
     for (let i = 0; i < 4; i++) { const zc = (Z[i] + Z[i + 1]) / 2, l = Z[i + 1] - Z[i];
       bx(L, [s * (W - 0.06), 0.27, zc], [0.12, 1.72, l], BLEU, "lisse", undefined, null, undefined, "flanc"); bx(L, [s * W, 0.72, zc], [0.05, 0.22, l], JAUNE, "lisse", undefined, null, undefined, N); bx(L, [s * (WI - 0.01), 0.55, zc], [0.05, 1.1, l], CREME, "mat", undefined, null, undefined, "flanc"); }
     const Q = s > 0 ? [2.42, 5.3, 8.2, 11.1, 14.0, 16.9, 19.8] : [0.3, 2.9, 5.3, 8.2, 11.1, 14.0, 16.9, 19.8];
-    Q.forEach((z, i) => { bx(L, [s * (W - 0.07), (VB + VH) / 2, z], [0.14, VH - VB, 0.2], BLEU2, "lisse", undefined, null, undefined, "montant"); if (i < Q.length - 1) bx(L, [s * (W - 0.05), (VB + VH) / 2, (z + Q[i + 1]) / 2], [0.05, VH - VB, Q[i + 1] - z - 0.2], "#BFD6FF", "verre", undefined, null, undefined, "vitre"); });
+    Q.forEach((z, i) => { bx(L, [s * (W - 0.07), (VB + VH) / 2, z], [0.14, VH - VB, 0.2], BLEU2, "lisse", undefined, null, undefined, "montant"); if (i < Q.length - 1) bx(L, [s * (W - 0.05), (VB + VH) / 2, (z + Q[i + 1]) / 2], [0.05, VH - VB, Q[i + 1] - z - 0.2], "#3A4C80", "verre", undefined, null, undefined, "vitre"); });
     for (let i = 0; i < 4; i++) { bx(L, [s * (W - 0.06), (VH + HP) / 2 + 0.03, 0.36 + (i + 0.5) * 4.89], [0.12, HP - VH + 0.08, 4.88], BLEU, "lisse", undefined, null, undefined, "flanc"); bx(L, [s * (WI - 0.01), (VH + HP) / 2, 0.36 + (i + 0.5) * 4.89], [0.04, HP - VH, 4.88], CREME, "mat", undefined, null, undefined, N); }
     for (let i = 0; i < 26; i++) sp(L, [s * (W + 0.04), 3.47 - 0.07 * Math.abs(Math.sin(i * 0.9)), 0.6 + i * 0.76], [0.13, 0.13, 0.13], ["#FFD98A", "#FFB45A", "#FFE9B8"][i % 3], "lum", undefined, null, 1.5);
     for (const z of [3.05, 14.5]) { cy(L, [s * (W - 0.19), -0.27, z], [1.36, 0.46, 1.36], "#15171E", "mat", [0, 0, PI / 2], null, undefined, "roue"); cy(L, [s * (W + 0.05), -0.27, z], [0.72, 0.06, 0.72], "#B8C2D4", "metal", [0, 0, PI / 2], null, undefined, N); cy(L, [s * (W + 0.005), -0.12, z], [1.72, 0.03, 1.72], "#0E1222", "mat", [0, 0, PI / 2], null, undefined, N); }
@@ -94,7 +94,7 @@ function flancs(L: ListeO): void {
 }
 function arriere(L: ListeO): void {
   bx(L, [0, 0.27, 19.94], [2 * W, 1.72, 0.14], BLEU, "lisse", undefined, null, undefined, "arrière"); bx(L, [0, 0.72, 20.02], [2 * W, 0.22, 0.04], JAUNE, "lisse", undefined, null, undefined, N);
-  bx(L, [0, 2.24, 19.94], [2 * W - 0.6, 2.2, 0.05], "#CFE0FF", "verre", undefined, null, undefined, "vitre"); for (const s of [-1, 1]) { bx(L, [s * (W - 0.17), 2.24, 19.94], [0.34, 2.24, 0.14], BLEU2, "lisse", undefined, null, undefined, "montant"); for (let k = 0; k < 3; k++) cy(L, [s * 2.25, 0.05 + k * 0.42, 20.03], [0.34, 0.06, 0.34], k === 1 ? "#FFB040" : "#FF3A32", "lum", [PI / 2, 0, 0], null, 1.05, N); }
+  bx(L, [0, 2.24, 19.94], [2 * W - 0.6, 2.2, 0.05], "#3A4C80", "verre", undefined, null, undefined, "vitre"); for (const s of [-1, 1]) { bx(L, [s * (W - 0.17), 2.24, 19.94], [0.34, 2.24, 0.14], BLEU2, "lisse", undefined, null, undefined, "montant"); for (let k = 0; k < 3; k++) cy(L, [s * 2.25, 0.05 + k * 0.42, 20.03], [0.34, 0.06, 0.34], k === 1 ? "#FFB040" : "#FF3A32", "lum", [PI / 2, 0, 0], null, 1.05, N); }
   bx(L, [0, 3.75, 19.92], [2 * W, 0.86, 0.18], BLEU, "lisse", undefined, null, undefined, "arrière"); bx(L, [0, 3.74, 20.02], [1.5, 0.6, 0.05], "#0B0C12", "lisse", undefined, null, undefined, N); pq(L, [0, 3.74, 20.052], [1.3, 0.5], texGir("", "12"), { brut: 1.1 });
   bx(L, [0, -0.64, 19.98], [2 * W, 0.36, 0.3], "#2B3040", "lisse", undefined, null, undefined, "pare-chocs");
 }

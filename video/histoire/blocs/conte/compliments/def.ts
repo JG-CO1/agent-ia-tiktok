@@ -90,7 +90,7 @@ export const DEF: DefMonde<Donnees> = {
     }
     return L;
   },
-  lumiere, accroche: ["BEAUX CHEVEUX ?"], jaune: [0], yAccroche: 0.13,
+  lumiere, accroche: ["ELLE MENT ?!"], jaune: [0], yAccroche: 0.13,
 };
 
 function effetsRue(L: ListeO, d: Donnees, T: number, cam: Cam): void {

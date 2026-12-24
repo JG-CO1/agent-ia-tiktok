@@ -16,10 +16,10 @@ bash scripts/figer-code.sh "$d/code"; export RENDER_PAQUET="$d/paquet" NODE_USE_
 for x in "$@"; do a=${x%-*} z=${x#*-}
   [ -s "$d/r-$x.mp4" ] || (cd "$d/code"; export TMPDIR=$(mktemp -d /tmp/rendu-XXXXXX); npx tsx scripts/longue/rendre.ts "$id" --plage "$a,$((z - 1)),$d/t-$x.mp4" && mv "$d/t-$x.mp4" "$d/r-$x.mp4"; r=$?; rm -rf "$TMPDIR"; exit $r)
   # mêmes réglages x264 que la livraison (débit moyen, donc même en-tête) : le morceau se colle tel quel
-  ffmpeg -v error -y -i "$d/r-$x.mp4" -c:v libx264 -preset slow -tune animation -profile:v high -pix_fmt yuv420p -r 30 -g 60 -b:v $((kb * 13 / 10))k -maxrate $((kb * 2))k -bufsize $((kb * 3))k -an "$d/m-$x.mp4"
+  ffmpeg -v error -y -i "$d/r-$x.mp4" -c:v libx264 -preset slow -tune animation -profile:v high -pix_fmt yuv420p -r 30 -g 60 -b:v $((kb * 13 / 10))k -maxrate $((kb * 2))k -bufsize $((kb * 3))k -an -video_track_timescale 15360 "$d/m-$x.mp4"
   [ "$(compte "$d/m-$x.mp4")" -eq $((z - a)) ] || { echo "ÉCHEC : $x n'a pas $((z - a)) images"; exit 1; }
 done
-rm -f "$d"/g-*.mp4; ffmpeg -v error -y -i "$v" -an -c copy -f segment -segment_frames "$bornes" -reset_timestamps 1 "$d/g-%03d.mp4"
+rm -f "$d"/g-*.mp4; ffmpeg -v error -y -i "$v" -an -c copy -f segment -segment_frames "$bornes" -reset_timestamps 1 -segment_format_options video_track_timescale=15360 "$d/g-%03d.mp4"
 python3 - "$d" "$total" "$bornes" "$@" <<'P'
 import subprocess, sys
 d, b, refaits = sys.argv[1], [0] + [int(x) for x in sys.argv[3].split(",")] + [int(sys.argv[2])], set(sys.argv[4:]); L, E = [], set()
@@ -34,4 +34,5 @@ P
 ffmpeg -v error -y -f concat -safe 0 -i "$d/liste.txt" -i "$v" -map 0:v -map 1:a -c copy -movflags +faststart "$d/final.mp4"
 [ "$(compte "$d/final.mp4")" -eq "$total" ] || { echo "ÉCHEC : nombre d'images"; exit 1; }
 [ -z "$(ffmpeg -v error -i "$d/final.mp4" -map 0:v -f null - 2>&1)" ] || { echo "ÉCHEC : erreurs de décodage"; exit 1; }
+python3 scripts/lots/cadence.py "$d/final.mp4" "$total"
 mv "$v" "$d/avant.mp4"; mv "$d/final.mp4" "$v"; echo "$id : $# passages greffés, $total images, ancienne vidéo dans $d/avant.mp4"

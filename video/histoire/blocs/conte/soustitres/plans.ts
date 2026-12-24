@@ -69,7 +69,7 @@ export const PLANS_SOUSTITRES: PlanGen[] = [
   P("s5p2", "la vendeuse, seule ; sa barre : C'EST À L'ENVERS", 4, 6, (c) => ent([-0.7, 2.15, 4.8], [-0.85, 2.05, 4.2], lisse(c.p), [corps(VEND, 0.98, 2.95)], [VEND[0], 2.0, 0.3], 0.45, { flou: 0.35 })),
   P("s5p3", "il regarde ses poches, puis nous", 4, 7, (c) => ent([-0.35, 2.05, 4.95], [0.05, 1.9, 4.2], lisse(c.p), [corps(VEND, 0.82, 2.95), corps(S5, 0.78)], deuxTetes(VEND, S5), 0.5, { flou: 0.15 })),
   // 6. MOMO
-  P("s6p1", "« J'arrive ! » : Momo sautille à l'arrêt de bus", 5, 0, (c) => ent([-0.1, 2.15, 5.3], [0.1, 2.05, 4.8], lisse(c.p), [corps(MOMO0, 0.82, 2.72), corps(S6, 0.76), [-0.88, 0.34, 3.0, 3.6, -1.3, -1.2]], deuxTetes(MOMO0, S6), 0.5, { flou: 0.1 })),
+  P("s6p1", "« J'arrive ! » : Momo sautille à l'arrêt de bus", 5, 0, (c) => ent([-0.1, 2.15, 5.3], [0.1, 2.05, 4.8], lisse(c.p), [corps(MOMO0, 0.82, 2.72), corps(S6, 0.76), [-0.98, 0.24, 3.0, 3.6, -1.3, -1.2]], deuxTetes(MOMO0, S6), 0.5, { flou: 0.1 })),
   P("s6p2", "il file ; sa barre reste suspendue : J'SUIS DÉJÀ PARTI", 5, 3, (c) => { const e = E(N(c)); return ent([0.0, 2.25, 4.9], [-0.35, 2.05, 4.3], k01(c.T, e.file - 0.05, e.fc("s6p2")), [corps(MOMO0, 0.9, 2.7), corps(S6, 0.76)], [MOMO0[0], 1.6, 0.4], 0.5, { flou: 0.05 }); }),
   P("s6p3", "il parle à la barre toute seule", 5, 4, (c) => ent([-0.55, 2.0, 4.6], [-0.2, 1.9, 4.05], lisse(c.p), [[-1.62, 0, 0.7, 2.0, 0.2, 0.7], corps(S6, 0.76)], [0, 1.7, 0.4], 0.5, { flou: 0.12 })),
   // 7. LE CHAT

@@ -29,6 +29,15 @@ def telephone(quoi=(1, 2)):
                   coupe=["QUI", "RÉPOND ?"], recadrage=(0.46, 0.5, 1.0), vignette=(0.1, 0.9, 0.4), etal=(1.12, 1.16, 1.1))
 
 
+def soustitres(quoi=(1, 2)):
+    if 1 in quoi:
+        fabriquer(f"{S}/humour-soustitres/miniature-brut-1.png", "output/video_C_soustitres/miniature.jpg", "JE VAIS BIEN !", y=420, taille=205, couleur=BLANC,
+                  coupe=["JE VAIS", "BIEN !"], recadrage=(0.5, 0.52, 1.06), vignette=(0.2, 0.75, 0.45), etal=(1.1, 1.14, 1.05))
+    if 2 in quoi:
+        fabriquer(f"{S}/humour-soustitres/miniature-brut-2.png", "output/video_C_soustitres/miniature_b.jpg", "LE CHAT AVOUE", y=420, taille=215, couleur=JAUNE,
+                  coupe=["LE CHAT", "AVOUE"], recadrage=(0.5, 0.54, 1.06), vignette=(0.2, 0.75, 0.5), etal=(1.1, 1.14, 1.05))
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or ["planetarium", "telephone", "soustitres"]:
         globals()[nom]()

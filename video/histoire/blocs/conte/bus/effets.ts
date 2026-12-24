@@ -13,7 +13,7 @@ import { texBuste, texHalo, texHaloChaud, texPanneau } from "./toile";
 
 export { lieu };
 type Cam = { pos: V3; look: V3; fov: number };
-export const lieu2 = (d: Donnees, T: number) => (horsGrille(T) ? (T < 300 ? "chambre" : "busA") : lieu(d, T));
+export const lieu2 = (d: Donnees, T: number) => (horsGrille(T) ? (T < 300 ? "chambre" : "busT") : lieu(d, T));
 const planDe = (d: Donnees, T: number): Plan => (horsGrille(T) ? (T < 300 ? "face" : "gars") : H.seg(d, T));
 /** Ouverture de la fenêtre d'Ilyan (0..1). */
 export function ouverte(d: Donnees, T: number): number {
@@ -25,7 +25,7 @@ function croisee(L: ListeO, k: number): void {
   const l = FEN.l / 2 - 0.1, h = FEN.h - 0.16;
   for (const s of [-1, 1]) {
     const M = tr(null, [s * (l + 0.03), FEN.y + 0.08 + h / 2, -0.17], [0, -s * k * 1.42, 0]), c = (-s * l) / 2, n = k > 0.02 && k < 0.98 ? N : "fenêtre";
-    bx(L, [c, 0, 0], [l - 0.12, h - 0.1, 0.05], "#CFE0FF", "verre", undefined, M, undefined, n); for (const q of [-1, 1]) { bx(L, [c + q * (l / 2 - 0.06), 0, 0], [0.12, h, 0.1], "#F8F3E6", "bois", undefined, M, undefined, N); bx(L, [c, q * (h / 2 - 0.05), 0], [l, 0.11, 0.1], "#F8F3E6", "bois", undefined, M, undefined, N); }
+    bx(L, [c, 0, 0], [l - 0.12, h - 0.1, 0.05], "#46588E", "verre", undefined, M, undefined, n); for (const q of [-1, 1]) { bx(L, [c + q * (l / 2 - 0.06), 0, 0], [0.12, h, 0.1], "#F8F3E6", "bois", undefined, M, undefined, N); bx(L, [c, q * (h / 2 - 0.05), 0], [l, 0.11, 0.1], "#F8F3E6", "bois", undefined, M, undefined, N); }
     sp(L, [-s * (l - 0.06), -0.1, -0.08], [0.09, 0.2, 0.09], "#D8B44A", "metal", undefined, M);
   }
 }
@@ -90,13 +90,13 @@ export function effets(d: Donnees, T: number, cam: Cam, ou: string): ListeO {
     const vent = hg ? 0.8 : pl === "face" ? mel(1, 0.45, k01(T, 0.5, 1.4)) : pl === "museau" ? 0.35 : pl === "crie" || pl === "honte" ? 0.3 : pl === "couru" ? 0.7 : pl === "tous" || pl === "question" ? 0.18 : 0; rideaux(L, T, vent);
     if (M) halos(L, M, pl === "crie" ? 0 : cam.pos[2] < 0 ? 0.32 : 0.55, cam.pos[2] < 0 ? 1.9 : 3.4);
     if (cam.pos[2] < 0) clarte(L, d, T, pl);
-    if (vent > 0.4 && pl !== "couru") { for (let i = 0; i < 9; i++) { const q = (hg ? 0.55 : T + 0.12) * (0.75 + 0.5 * alea(i)), a = i * 1.7; bx(L, [-2.4 + 1.7 * alea(i * 3) + 1.6 * q * Math.sin(a), 1.35 + 2.0 * q * (1 - 0.42 * q) + 0.7 * alea(i * 5), -4.4 + 1.6 * alea(i * 7) - 1.5 * q * Math.cos(a)], [0.42, 0.02, 0.56], i % 3 ? "#FFFFFF" : "#FFF0B8", "papier", [T * 5 + i, i, T * 4 + i * 2], null, undefined, N); } for (let i = 0; i < 40; i++) { const q = ((hg ? 0.4 : T) * (0.9 + 0.8 * alea(i)) + alea(i * 3)) % 1; bx(L, [-1.9 + 3.8 * alea(i * 5) + 0.4 * Math.sin(i + T * 3), 0.9 + 2.7 * alea(i * 7) - 0.8 * q, -0.4 - 4.2 * q], [0.06, 0.06, 0.06], "#FFFFFF", "lum", [i, i, 0], null, 0.9, N); } }
+    if (vent > 0.4 && pl !== "couru") { for (let i = 0; i < 9; i++) { const q = (hg ? 0.55 : T + 0.12) * (0.75 + 0.5 * alea(i)), a = i * 1.7; if (hg && i % 3) continue; bx(L, [(hg ? 1.6 : 0) - 2.4 + 1.7 * alea(i * 3) + 1.6 * q * Math.sin(a), 1.35 + 2.0 * q * (1 - 0.42 * q) + 0.7 * alea(i * 5), -4.4 + 1.6 * alea(i * 7) - 1.5 * q * Math.cos(a)], [0.42, 0.02, 0.56], i % 3 ? "#FFFFFF" : "#FFF0B8", "papier", [T * 5 + i, i, T * 4 + i * 2], null, undefined, N); } for (let i = 0; i < 40; i++) { const q = ((hg ? 0.4 : T) * (0.9 + 0.8 * alea(i)) + alea(i * 3)) % 1; bx(L, [-1.9 + 3.8 * alea(i * 5) + 0.4 * Math.sin(i + T * 3), 0.9 + 2.7 * alea(i * 7) - 0.8 * q, -0.4 - 4.2 * q], [0.06, 0.06, 0.06], "#FFFFFF", "lum", [i, i, 0], null, 0.9, N); } }
     if (cam.pos[2] > 0) { chat(L, [BOITE[0], YR + 1.99, BOITE[2]], 0.75, T); vapeur(L, [-3.4, 9.2, -5.6], T, cam.pos, { n: 6, h: 3.2, r: 1.6, force: 0.3, vite: 0.22 }); if (M) vapeur(L, pt(M, [1.9, -0.7, 20.4]), T, cam.pos, { n: 5, h: 1.4, r: 1.2, force: 0.35 }); }
     if (pl === "douze") { // le mètre ruban : accroché à l'arrière, tendu jusqu'au voisin
-      const m = voisinMarche(d, T), sq = squelette(m.p, m.ry, { ...m.pose, bg: [-1.15, 0.1, -0.55] }, 1), a = pt(sq.coudeG, [0, -0.5, 0.05]), z: V3 = [2.7, a[1] + 0.02, 21.6], n = 5; bx(L, [2.66, z[1], 21.6], [0.2, 0.3, 0.16], "#C8432E", "metal", undefined, null, undefined, N);
-      for (let i = 0; i < n; i++) { const A: V3 = [mel(z[0], a[0], i / n), mel(z[1], a[1], i / n), mel(z[2], a[2], i / n)], B: V3 = [mel(z[0], a[0], (i + 1) / n), mel(z[1], a[1], (i + 1) / n), mel(z[2], a[2], (i + 1) / n)], l = Math.hypot(B[0] - A[0], B[2] - A[2]); if (l > 0.05) bx(L, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2], [0.05, 0.17, l], "#F7D02E", "lisse", [0, Math.atan2(B[0] - A[0], B[2] - A[2]), 0], null, undefined, N); }
-      const lg = 21.6 - a[2]; for (let k = 1; k < 24; k++) { const w = k * 0.8; if (w > lg - 0.3) break; const f = w / lg; bx(L, [mel(z[0], a[0], f) + 0.035, mel(z[1], a[1], f) + 0.02, 21.6 - w], [0.03, k % 5 ? 0.07 : 0.14, 0.04], "#2A2418", "mat", undefined, null, undefined, N); }
-      const me = Math.max(1, Math.min(12, Math.round(lg * 0.6 + 2.4))); pq(L, [a[0] + 0.25, a[1] + 0.42, a[2] + 1.15], [1.25, 0.6], texPanneau({ lignes: [`${me} M`], fond: "#F7D02E", encre: "#2A2418", bord: "#2A2418", ratio: 0.48, neuf: true }), { r: [0, PI / 2 - 0.25, 0.04 * Math.sin(T * 9)], brut: 0.9 });
+      const m = voisinMarche(d, T), sq = squelette(m.p, m.ry, { ...m.pose, bd: [0.5, 0.42, -0.25] }, 1), a = pt(sq.coudeD, [0, -0.5, 0.05]), z: V3 = [2.7, a[1] + 0.02, 21.6], n = 5; bx(L, [2.66, z[1], 21.6], [0.2, 0.3, 0.16], "#C8432E", "metal", undefined, null, undefined, N);
+      for (let i = 0; i < n; i++) { const A: V3 = [mel(z[0], a[0], i / n), mel(z[1], a[1], i / n), mel(z[2], a[2], i / n)], B: V3 = [mel(z[0], a[0], (i + 1) / n), mel(z[1], a[1], (i + 1) / n), mel(z[2], a[2], (i + 1) / n)], l = Math.hypot(B[0] - A[0], B[2] - A[2]); if (l > 0.05) bx(L, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2], [0.05, 0.2, l], "#FFF6DC", "lisse", [0, Math.atan2(B[0] - A[0], B[2] - A[2]), 0], null, undefined, N); }
+      const lg = 21.6 - a[2]; for (let k = 1; k < 24; k++) { const w = k * 0.8; if (w > lg - 0.3) break; const f = w / lg; bx(L, [mel(z[0], a[0], f) + 0.035, mel(z[1], a[1], f) + 0.02, 21.6 - w], [0.05, k % 5 ? 0.08 : 0.17, 0.05], "#D8362A", "mat", undefined, null, undefined, N); }
+      const me = Math.max(1, Math.min(12, Math.round(lg * 0.6 + 2.4))); pq(L, [m.p[0] + 0.1, YR + 3.55 + 0.04 * Math.sin(T * 5), m.p[2]], [1.7, 0.82], texPanneau({ lignes: [`${me} M`], fond: "#F7D02E", encre: "#2A2418", bord: "#2A2418", ratio: 0.48, neuf: true }), { r: [0, Math.atan2(cam.pos[0] - m.p[0], cam.pos[2] - m.p[2]), 0.04 * Math.sin(T * 9)], brut: 0.9 });
     }
     if (pl === "crie") for (let i = 0; i < 3; i++) vapeur(L, [0.1 + 0.22 * (i - 1), 1.35, 0.1 + 0.3 * i], T + i * 0.3, cam.pos, { n: 4, h: 0.45, r: 0.5, force: 0.32 * k01(T, e.cri - 0.05, e.cri + 0.15), vite: 1.3 });
     if (pl === "mains") { const k = fen(T, e.main - 0.02, e.main + 0.12, e.coucou, e.coucou + 0.3); if (k > 0.05) pq(L, [0.75, 1.9, -0.24], [1.3, 1.3], texHaloChaud(), { r: [0, PI, 0], additif: true, alpha: true, opac: op(0.55 * k) }); }

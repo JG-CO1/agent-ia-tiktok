@@ -260,6 +260,8 @@ import { OBJETS } from "./conte/objets/Decor";
 import { sonsObjets } from "./conte/objets/sons";
 import { MAREE } from "./conte/maree/Decor";
 import { sonsMaree } from "./conte/maree/sons";
+import { CARTON } from "./conte/carton/Decor";
+import { sonsCarton } from "./conte/carton/sons";
 import { MUR } from "./conte/mur/Decor";
 import { sonsMur } from "./conte/mur/sons";
 import { PROMIS } from "./conte/promis/Decor";
@@ -301,6 +303,8 @@ import { preparer as preparerRires } from "./conte/rires/mise";
 import { MondePhrases, cielPhrases } from "./conte/phrases/Decor";
 import { sonsPhrases } from "./conte/phrases/sons";
 import { preparer as preparerPhrases } from "./conte/phrases/mise";
+import { BATTERIE } from "./conte/batterie/Decor";
+import { sonsBatterie } from "./conte/batterie/sons";
 
 export type MiseEnScene = {
   Monde: React.FC<{ e: any; frame: number; data: any }>;
@@ -397,6 +401,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   cravate: { ...CRAVATE, sons: sonsCravate, preparer: preparerAtelier },
   objets: { ...OBJETS, sons: sonsObjets, preparer: preparerAtelier },
   maree: { ...MAREE, sons: sonsMaree, preparer: preparerAtelier },
+  carton: { ...CARTON, sons: sonsCarton, preparer: preparerAtelier },
   mur: { ...MUR, sons: sonsMur, preparer: preparerAtelier },
   promis: { ...PROMIS, sons: sonsPromis, preparer: preparerAtelier },
   lits: { ...LITS, sons: sonsLits, preparer: preparerAtelier },
@@ -414,6 +419,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   pull: { ...PULL, sons: sonsPull, preparer: preparerAtelier },
   planetarium: { ...PLANETARIUM, sons: sonsPlanetarium, preparer: preparerAtelier },
   bus: { ...BUS, sons: sonsBus, preparer: preparerAtelier },
+  batterie: { ...BATTERIE, sons: sonsBatterie, preparer: preparerAtelier },
   rires: { Monde: MondeRires, ciel: cielRires, sons: sonsRires, preparer: preparerRires },
   phrases: { Monde: MondePhrases, ciel: cielPhrases, sons: sonsPhrases, preparer: preparerPhrases },
   ville: { Monde: MondeVille, ciel: cielVille, sons: sonsVille, preparer: (r, m) => preparerVille(r, m, episodeDe(r.episode ?? r.id)) },

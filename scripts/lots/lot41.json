@@ -76,7 +76,31 @@
    "lettre": "C",
    "debutTitre": "J'ai des sous-titres",
    "rappel": "",
-   "motsMin": 115
+   "motsMin": 115,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "dans le miroir, un garçon sourit de toutes ses dents pendant qu'une barre noire sous son menton écrit « AU SECOURS »",
+      "mouvement": "la barre jaillit sur ses ressorts dès l'image 0, il essaie de la cacher, elle repousse ses mains",
+      "son": "ressort métallique à 0,0 s, puis clavier de machine à écrire",
+      "bandeau": "JE VAIS BIEN !"
+     },
+     {
+      "image": "un chat couronné sur un trône, sa barre écrit « C'EST MOI, L'CHEF »",
+      "mouvement": "la barre se déplie devant une famille à genoux, le chat cligne lentement",
+      "son": "coup de gong, miaulement",
+      "bandeau": "IL PENSE QUOI ?!"
+     },
+     {
+      "image": "dans la rue, dix passants se disent bonjour, dix barres disent le contraire",
+      "mouvement": "la caméra file entre eux, les barres s'ouvrent une par une",
+      "son": "rafale de ressorts",
+      "bandeau": "ILS MENTENT TOUS"
+     }
+    ],
+    "pourquoi": "la première montre la contradiction en une seule image, sans son : le visage dit oui, la barre dit au secours. Les deux autres gardent leur place plus loin dans la vidéo."
+   }
   }
  }
 }

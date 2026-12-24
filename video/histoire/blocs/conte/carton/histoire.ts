@@ -12,7 +12,7 @@ export const DECOUPE = [
   ["chien", 2, 0], ["promenade", 2, 9], ["voisin", 2, 12],
   ["truc", 3, 0], ["joues", 3, 10], ["regardes", 3, 15], ["lacets", 3, 20], ["rale", 4, 0], ["senva", 4, 4], ["jetait", 4, 12],
   ["porte", 5, 0], ["wesh", 5, 9], ["plafond", 6, 0], ["ranges", 6, 4], ["cabane", 6, 9],
-  ["pourquoi", 7, 0], ["ben", 7, 6], ["pasnon", 7, 11], ["petite", 8, 0], ["premier", 8, 5], ["ouvert", 8, 10], ["bulles", 9, 0], ["paire", 9, 2],
+  ["pourquoi", 7, 0], ["ben", 7, 6], ["pasnon", 7, 11], ["petite", 8, 0], ["premier", 8, 5], ["ouvert", 8, 10], ["bulles", 9, 0], ["paire", 9, 3],
   ["genoux", 10, 0], ["boucle", 10, 6], ["commeca", 10, 14], ["onze", 11, 0], ["soirs", 11, 6], ["ville", 12, 0], ["demain", 12, 5], ["question", 12, 8],
 ] as const satisfies ReadonlyArray<readonly [string, number, number]>;
 export const H = horloge(DECOUPE);
@@ -65,6 +65,7 @@ const DANS: Partial<Record<Plan, string>> = { chien: "jardin", promenade: "jardi
 const CHAMBRE: Plan[] = ["wesh", "plafond", "ranges", "cabane", "pourquoi", "ben", "pasnon", "petite", "premier", "ouvert", "bulles", "paire", "genoux", "boucle", "commeca", "onze", "soirs"];
 /** Pendant l'effet, les murs de cartons vibrent : ils quittent le décor fixe. */
 export const vibre = (d: Donnees, T: number): boolean => T >= E(d).ouvre && T < E(d).ferme + 0.2;
-export const lieuDe = (d: Donnees, T: number): string => { const p = H.seg(d, T); return DANS[p] ?? (CHAMBRE.includes(p) ? (vibre(d, T) ? "chambreV" : "chambre") : p === "ville" || p === "demain" || p === "question" ? "rueFin" : "rue"); };
+/** T ≥ 200 : hors du film, poses des deux miniatures (rue, puis chambre). */
+export const lieuDe = (d: Donnees, T: number): string => { if (T >= 200) return T < 210 ? "rue" : "chambre"; const p = H.seg(d, T); return DANS[p] ?? (p === "wesh" ? "chambreP" : CHAMBRE.includes(p) ? (vibre(d, T) ? "chambreV" : "chambre") : p === "ville" || p === "demain" || p === "question" ? "rueFin" : "rue"); };
 export { PI, alea, borne, f, fen, k01, lisse, mel, t };
 export type { V3 };

@@ -132,9 +132,13 @@
     "ouverture refaite après le premier contrôle : 16 % seulement de l'image bougeait entre 0,0 et 0,5 s ; la caméra fonce maintenant vers le crâne-miroir dès l'image 0 (les 103 premières images ont été recalculées)",
     "bandeau d'ouverture changé en « ELLE MENT ?! » : l'ancien répétait à l'écran les mots que la voix disait au même moment",
     "six plans recadrés après lecture de la planche (25,7 s, 37,3 s, 46,5 s, 59,9 s, 62,6 s et 69,7 s) : la caméra reculait derrière la vitrine ou le mur, un montant passait devant les visages ; elle reste maintenant dans la pièce, et la question finale montre les trois personnages en clair",
-    "dans l'avalanche, le plan de la machine (61,2 à 61,8 s) a été élargi : le visage de Dédé n'est plus coupé pendant qu'il parle"
+    "dans l'avalanche, le plan de la machine (61,2 à 61,8 s) a été élargi : le visage de Dédé n'est plus coupé pendant qu'il parle",
+    "cinq passages recalculés puis recollés (24,3 à 27,2 s, 37,3 à 41,8 s, 46,5 à 48,1 s, 59,9 à 65,4 s et 69,7 s à la fin) : un premier recollage figeait l'image après 24 s, il a été vu à la relecture et refait ; la cadence de toute la vidéo est maintenant vérifiée par un contrôle automatique"
    ],
-   "limites": []
+   "limites": [
+    "sur quatre plans, une partie d'un corps sort du cadre (Lina à 19,9 s, 37,3 s et 51,4 s, Dédé et Rose à 25,7 s, la propriétaire derrière sa porte à 37,3 s), aucun visage coupé",
+    "un contact moyen relevé par le détecteur de physique (la main de la propriétaire dans l'épaisseur de la porte, une image à 40,1 s), aucun grave"
+   ]
   }
  },
  "transcrit": false

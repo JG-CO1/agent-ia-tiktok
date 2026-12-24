@@ -19,7 +19,7 @@ export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   // la chambre : la nuit, la guirlande, et l'or qui sort des cartons
   const o = k01(T, e.ouvre, e.bulles + 0.35) * mel(1, 0.4, k01(T, e.retombe, e.ferme)) * (p === "onze" || p === "soirs" ? 0.25 : 1);
   return { ...NU, ciel: { ...NU.ciel, zen: "#0E1648", mil: "#26327A", hor: "#5A4A90", nuages: 0.15 }, envI: 0.26 + 0.08 * o, hemi: ["#C0B0E0", "#8A5A4A", 0.6 + 0.18 * o], soleil: { dir: [-0.35, 0.9, 0.7], c: mixC(o), i: 0.85 + 0.35 * o, ombre: 0.45, zone: p === "plafond" ? 22 : undefined }, appoint: ["#FFE2C4", 0.22],
-    lampes: [{ p: [0, 2.6, -0.95], c: "#FFC070", i: 8 + 4 * o, dd: 8 }, { p: [CARTON_T[0], S_T[1] + 0.75, CARTON_T[2]], c: "#FFC860", i: 9 * o, dd: 8 }, { p: [-2.0, 3.4, 1.6], c: "#FFC890", i: 8, dd: 8 }, { p: [2.2, 3.4, 1.8], c: "#FFB0A0", i: 6, dd: 7 }, { p: [0, 6.5, -2.4], c: "#FFC070", i: 12 + 14 * o, dd: 11 }, { p: [0, 1.6, -2.3], c: "#FFC880", i: 4, dd: 4 }] };
+    lampes: [{ p: [0, 3.5, 0.9], c: "#FFC070", i: 9 + 4 * o, dd: 9 }, { p: [CARTON_T[0], S_T[1] + 0.75, CARTON_T[2]], c: "#FFC860", i: 9 * o, dd: 8 }, { p: [-2.0, 3.4, 1.6], c: "#FFC890", i: 8, dd: 8 }, { p: [2.2, 3.4, 1.8], c: "#FFB0A0", i: 6, dd: 7 }, { p: [0, 6.5, -2.4], c: "#FFC070", i: 12 + 14 * o, dd: 11 }, { p: [0, 1.6, -2.3], c: "#FFC880", i: 4, dd: 4 }] };
 }
 const mixC = (o: number): string => (o > 0.5 ? "#FFE0A8" : "#D8CCF4");
 export const VIF: DefMonde<Donnees> = {
@@ -27,4 +27,4 @@ export const VIF: DefMonde<Donnees> = {
   sujets: (d, T) => { const b = boitesChien(d, T); return b.length ? [{ id: "chien", boites: b }] : []; },
   accroche: ["INTERDIT", "DE DIRE ÇA"], jaune: [0], yAccroche: 0.115,
 };
-export const DEF: DefMonde<Donnees> = { ...VIF, effets: (d, T, cam, ou) => { const L = vie(d, T, cam, ou); if (ou === "chambre" || ou === "chambreV") bullesEnPlaques(L, d, T, cam.pos); return L; } };
+export const DEF: DefMonde<Donnees> = { ...VIF, effets: (d, T, cam, ou) => { const L = vie(d, T, cam, ou); if (ou.startsWith("chambre")) bullesEnPlaques(L, d, T, cam.pos); return L; } };
