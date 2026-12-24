@@ -2800,6 +2800,27 @@
         "permalien": "https://www.instagram.com/reel/DhVSXnhhJT4/",
         "statut": "publie"
       }
+    },
+    {
+      "id": "2026-12-24-3-reelcue-musique-video",
+      "date": "2026-12-24T19:00:00+01:00",
+      "titre": "Une musique calée sur ta vidéo avec ReelCue",
+      "format": "decouverte",
+      "creneau": "soir",
+      "sujet": "ReelCue : un skill gratuit qui compose une musique calée sur le montage d'une vidéo",
+      "sources": [
+        "https://github.com/bmz404/ReelCue"
+      ],
+      "youtube": {
+        "id": "Bb5_t1ci-sg",
+        "url": "https://youtube.com/shorts/Bb5_t1ci-sg",
+        "statut": "programme"
+      },
+      "instagram": {
+        "media_id": "18120243158179445",
+        "permalien": "https://www.instagram.com/reel/DhVtyuts_7P/",
+        "statut": "publie"
+      }
     }
   ]
 }

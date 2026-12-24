@@ -237,8 +237,15 @@
       "id": "Bb5_t1ci-sg",
       "url": "https://youtube.com/shorts/Bb5_t1ci-sg",
       "statut": "programme",
-      "verifie_le": "2026-12-21T13:49:02.554Z",
-      "programme_pour": "2026-12-24T17:15:00Z"
+      "programme_pour": "2026-12-24T17:15:00Z",
+      "verifie_le": "2026-12-21T13:49:02.554Z"
+    },
+    "instagram": {
+      "conteneur": "18183897277415126",
+      "media_id": "18120243158179445",
+      "permalien": "https://www.instagram.com/reel/DhVtyuts_7P/",
+      "statut": "publie",
+      "verifie_le": "2026-12-24T17:15:31.266Z"
     }
   },
   "journal": [
@@ -316,6 +323,11 @@
       "date": "2026-12-21T13:49:02.554Z",
       "etape": "approbation",
       "message": "Approuvé, publication prévue 2026-12-24T19:00:00+01:00"
+    },
+    {
+      "date": "2026-12-24T17:15:31.267Z",
+      "etape": "publication",
+      "message": "YouTube : encore private (programmée 2026-12-24T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhVtyuts_7P/"
     }
   ]
 }
