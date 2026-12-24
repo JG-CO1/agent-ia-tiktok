@@ -1,0 +1,472 @@
+{
+ "titre": "À chaque hoquet, toute ma famille se met en pause 😂",
+ "duree_s": 68.07,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 140,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "En pause",
+   "debut_s": 0,
+   "fin_s": 2.94,
+   "texte": "J'ai eu l'hoquet. Tout l'monde s'est mis en pause.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "J'ai eu l'hoquet. Tout l'monde s'est mis en pause.",
+     "debut_s": 0.1,
+     "fin_s": 2.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.15,
+     "image": "Noé, mains sur la bouche ; la caméra jaillit en arrière et tourne : sauce, pois, chat et famille figés en l'air"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.15,
+     "duree_s": 1.73,
+     "image": "« Tout l'monde s'est mis en pause. » : au ras des pois, on passe de l'autre côté"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Même la sauce",
+   "debut_s": 2.94,
+   "fin_s": 7.34,
+   "texte": "J'te jure ! R'garde mamie. Bloquée. Même la sauce, elle attend.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "J'te jure ! R'garde mamie. Bloquée. Même la sauce, elle attend.",
+     "debut_s": 2.94,
+     "fin_s": 7.33
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 2.88,
+     "duree_s": 2.81,
+     "image": "« J'te jure ! R'garde mamie. Bloquée. » : Noé de la tête aux pieds, à côté d'elle"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 5.7,
+     "duree_s": 1.58,
+     "image": "« Même la sauce, elle attend. » : le doigt fait rouler une goutte"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "La télécommande",
+   "debut_s": 7.34,
+   "fin_s": 13.16,
+   "texte": "J'crois qu'j'ai dormi sur la télécommande. Bouge pas. Hic ! Tiens, mon grand. Mange.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "J'crois qu'j'ai dormi sur la télécommande. Bouge pas. Hic !",
+     "debut_s": 7.34,
+     "fin_s": 10.62
+    },
+    {
+     "qui": "mamie",
+     "texte": "Tiens, mon grand. Mange.",
+     "debut_s": 10.77,
+     "fin_s": 12.94
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 7.28,
+     "duree_s": 1.93,
+     "image": "« J'crois qu'j'ai dormi sur la télécommande. » : la touche imprimée sur la joue"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 9.21,
+     "duree_s": 1.5,
+     "image": "« Bouge pas. » Hic : tout retombe d'un coup"
+    },
+    {
+     "id": "s3p3",
+     "debut_s": 10.71,
+     "duree_s": 2.39,
+     "image": "« Tiens, mon grand. Mange. » ; le chat dans la salade"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Retour arrière",
+   "debut_s": 13.16,
+   "fin_s": 19.94,
+   "texte": "Hic ! Oh non. Retour arrière. Mamie, elle vient d'dé-manger sa purée. J'oublierai jamais.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "Hic ! Oh non. Retour arrière. Mamie, elle vient d'dé-manger sa purée. J'oublierai jamais.",
+     "debut_s": 13.16,
+     "fin_s": 19.84
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 13.1,
+     "duree_s": 2.67,
+     "image": "« Oh non. Retour arrière. » : tout remonte, d'en haut"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 15.76,
+     "duree_s": 1,
+     "image": "« Mamie, elle vient… » : mamie à table, entière"
+    },
+    {
+     "id": "s4p2b",
+     "debut_s": 16.76,
+     "duree_s": 1.52,
+     "image": "gros plan : « …d'dé-manger sa purée. »"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 18.28,
+     "duree_s": 1.6,
+     "image": "« J'oublierai jamais. » : entre ses doigts"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "La mobylette",
+   "debut_s": 19.94,
+   "fin_s": 32.32,
+   "texte": "Alors moi, en quatre-vingt-dix-huit, j'avais une mobylette… Pas la mobylette. Allez, l'hoquet. Allez, allez… Hic ! Et voilà ! Avance rapide. Merci, l'sang.",
+   "repliques": [
+    {
+     "qui": "tonton",
+     "texte": "Alors moi, en quatre-vingt-dix-huit, j'avais une mobylette…",
+     "debut_s": 19.94,
+     "fin_s": 23.59
+    },
+    {
+     "qui": "noe",
+     "texte": "Pas la mobylette. Allez, l'hoquet. Allez, allez… Hic !",
+     "debut_s": 23.68,
+     "fin_s": 27.92
+    },
+    {
+     "qui": "tonton",
+     "texte": "Et voilà !",
+     "debut_s": 28.62,
+     "fin_s": 29.75
+    },
+    {
+     "qui": "noe",
+     "texte": "Avance rapide. Merci, l'sang.",
+     "debut_s": 29.79,
+     "fin_s": 32.18
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 19.88,
+     "duree_s": 2.15,
+     "image": "« Alors moi, en quatre-vingt-dix-huit… » : tonton guidonne"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 22.03,
+     "duree_s": 1.58,
+     "image": "« …j'avais une mobylette… » : toute la table s'effondre"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 23.62,
+     "duree_s": 1.11,
+     "image": "gros plan : « Pas la mobylette. »"
+    },
+    {
+     "id": "s5p4",
+     "debut_s": 24.73,
+     "duree_s": 2.37,
+     "image": "« Allez, l'hoquet. Allez, allez… » : il avale de l'air, tonton continue"
+    },
+    {
+     "id": "s5p5",
+     "debut_s": 27.1,
+     "duree_s": 2.63,
+     "image": "Hic : avance rapide ; le soleil traverse la fenêtre, « Et voilà ! »"
+    },
+    {
+     "id": "s5p6",
+     "debut_s": 29.73,
+     "duree_s": 2.54,
+     "image": "« Avance rapide. Merci, l'sang. »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Bouh",
+   "debut_s": 32.32,
+   "fin_s": 36.93,
+   "texte": "Bon. Qui veut d'la… BOUH ! Hic !",
+   "repliques": [
+    {
+     "qui": "mamie",
+     "texte": "Bon. Qui veut d'la…",
+     "debut_s": 32.32,
+     "fin_s": 34.42
+    },
+    {
+     "qui": "zoe",
+     "texte": "BOUH !",
+     "debut_s": 34.41,
+     "fin_s": 35.61
+    },
+    {
+     "qui": "noe",
+     "texte": "Hic !",
+     "debut_s": 35.6,
+     "fin_s": 36.44
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 32.26,
+     "duree_s": 2.08,
+     "image": "« Bon. Qui veut d'la… » : la chaise de Zoé est vide, la nappe bouge"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 34.35,
+     "duree_s": 1.19,
+     "image": "BOUH ! : Zoé jaillit derrière Noé, qui décolle"
+    },
+    {
+     "id": "s6p2b",
+     "debut_s": 35.54,
+     "duree_s": 1.33,
+     "image": "Hic : toute la famille figée en plein sursaut"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "C'est passé",
+   "debut_s": 36.93,
+   "fin_s": 44.96,
+   "texte": "Elle m'a fait peur. C'est passé. J'ai plus l'hoquet. Attends. J'ai plus l'hoquet. Et eux… ils sont en pause.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "Elle m'a fait peur. C'est passé. J'ai plus l'hoquet.",
+     "debut_s": 36.93,
+     "fin_s": 40.29
+    },
+    {
+     "qui": "noe",
+     "texte": "Attends. J'ai plus l'hoquet. Et eux… ils sont en pause.",
+     "debut_s": 40.62,
+     "fin_s": 44.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 36.87,
+     "duree_s": 2.22,
+     "image": "« Elle m'a fait peur. C'est passé. » : à côté de Zoé suspendue"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 39.1,
+     "duree_s": 2.35,
+     "image": "« J'ai plus l'hoquet ! Attends. »"
+    },
+    {
+     "id": "s7p2b",
+     "debut_s": 41.45,
+     "duree_s": 1.11,
+     "image": "gros plan : « J'ai plus l'hoquet. »"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 42.56,
+     "duree_s": 2.34,
+     "image": "« Et eux… ils sont en pause. » : la caméra recule, lui tout petit"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Rien",
+   "debut_s": 44.96,
+   "fin_s": 51.85,
+   "texte": "Wesh ! J'ai bu la tête en bas. J'ai couru autour d'la table. J'ai r'tenu ma respiration. Rien !",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "Wesh ! J'ai bu la tête en bas. J'ai couru autour d'la table. J'ai r'tenu ma respiration. Rien !",
+     "debut_s": 44.96,
+     "fin_s": 51.43
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 44.9,
+     "duree_s": 2.37,
+     "image": "« Wesh ! J'ai bu la tête en bas. »"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 47.27,
+     "duree_s": 1.63,
+     "image": "« J'ai couru autour d'la table. »"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 48.9,
+     "duree_s": 1.63,
+     "image": "« J'ai r'tenu ma respiration. » : il gonfle, il vire au violet"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 50.53,
+     "duree_s": 1.26,
+     "image": "« Rien ! » : en étoile sur le tapis, vu d'en haut"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Mamie",
+   "debut_s": 51.85,
+   "fin_s": 59.37,
+   "texte": "Alors j'me suis assis à côté d'mamie. Franchement… j'l'avais jamais r'gardée aussi longtemps. Elle sourit tout l'temps, en fait.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "Alors j'me suis assis à côté d'mamie. Franchement… j'l'avais jamais r'gardée aussi longtemps. Elle sourit tout l'temps, en fait.",
+     "debut_s": 51.85,
+     "fin_s": 58.76
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 51.79,
+     "duree_s": 1.89,
+     "image": "« Alors j'me suis assis à côté d'mamie. »"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 53.68,
+     "duree_s": 1.81,
+     "image": "« Franchement… j'l'avais jamais… » : le pouce enlève la farine"
+    },
+    {
+     "id": "s9p2b",
+     "debut_s": 55.5,
+     "duree_s": 1.37,
+     "image": "gros plan : « …r'gardée aussi longtemps. »"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 56.87,
+     "duree_s": 2.44,
+     "image": "« Elle sourit tout l'temps, en fait. »"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Sauce",
+   "debut_s": 59.37,
+   "fin_s": 64.63,
+   "texte": "Hic. …sauce ? Moi, mamie. J'en veux plein.",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "Hic.",
+     "debut_s": 59.37,
+     "fin_s": 60.2
+    },
+    {
+     "qui": "mamie",
+     "texte": "…sauce ?",
+     "debut_s": 60.33,
+     "fin_s": 61.46
+    },
+    {
+     "qui": "noe",
+     "texte": "Moi, mamie. J'en veux plein.",
+     "debut_s": 61.7,
+     "fin_s": 64.39
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 59.31,
+     "duree_s": 2.33,
+     "image": "un tout petit hic… « …sauce ? »"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 61.64,
+     "duree_s": 1.33,
+     "image": "« Moi, mamie. » : il tend son assiette"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 62.98,
+     "duree_s": 1.59,
+     "image": "« J'en veux plein. » : la vague de sauce"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "La question",
+   "debut_s": 64.63,
+   "fin_s": 67.06,
+   "texte": "Et toi, t'appuierais sur quelle touche ?",
+   "repliques": [
+    {
+     "qui": "noe",
+     "texte": "Et toi, t'appuierais sur quelle touche ?",
+     "debut_s": 64.63,
+     "fin_s": 66.8
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 64.57,
+     "duree_s": 3.49,
+     "image": "« Et toi, t'appuierais sur quelle touche ? » … Hic : retour à l'image 0"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, t'appuierais sur quelle touche ?"
+}
