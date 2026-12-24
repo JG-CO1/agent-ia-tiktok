@@ -365,3 +365,7 @@
 {"date":"2026-12-24T17:51:00.614Z","niveau":"ok","etape":"youtube","message":"6PAEGRb1x3Q programmée pour 2026-12-27T17:15:00Z"}
 {"date":"2026-12-24T17:51:03.275Z","niveau":"ok","etape":"revue","message":"2026-12-27-3-projets-claude-messages approuvé"}
 {"date":"2026-12-24T17:51:03.905Z","niveau":"ok","etape":"legendes","message":"106 légende(s) TikTok, dont 12 brouillon(s) à publier"}
+{"date":"2026-12-24T18:04:34.818Z","niveau":"erreur","etape":"erreur","message":"Cannot read properties of undefined (reading 'type')"}
+{"date":"2026-12-24T18:04:38.422Z","niveau":"ok","etape":"publication","message":"2026-12-24-3-reelcue-musique-video : "}
+{"date":"2026-12-24T18:04:38.436Z","niveau":"info","etape":"publication","message":"1 épisode(s) traité(s)"}
+{"date":"2026-12-24T18:04:39.119Z","niveau":"ok","etape":"legendes","message":"106 légende(s) TikTok, dont 12 brouillon(s) à publier (inchangé)"}

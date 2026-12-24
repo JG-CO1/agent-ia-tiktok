@@ -226,7 +226,7 @@
     ],
     "commentaire_epingle": "Tu mettrais quelle ambiance sur ta dernière vidéo ?"
   },
-  "statut": "programme",
+  "statut": "publie",
   "diffusion": {
     "revue": {
       "issue": 131,
@@ -236,9 +236,9 @@
     "youtube": {
       "id": "Bb5_t1ci-sg",
       "url": "https://youtube.com/shorts/Bb5_t1ci-sg",
-      "statut": "programme",
+      "statut": "public",
       "programme_pour": "2026-12-24T17:15:00Z",
-      "verifie_le": "2026-12-21T13:49:02.554Z"
+      "verifie_le": "2026-12-24T18:04:35.919Z"
     },
     "instagram": {
       "conteneur": "18183897277415126",
@@ -328,6 +328,11 @@
       "date": "2026-12-24T17:15:31.267Z",
       "etape": "publication",
       "message": "YouTube : encore private (programmée 2026-12-24T17:15:00Z) | Instagram : Reel publié https://www.instagram.com/reel/DhVtyuts_7P/"
+    },
+    {
+      "date": "2026-12-24T18:04:35.919Z",
+      "etape": "publication",
+      "message": "rien à faire"
     }
   ]
 }
