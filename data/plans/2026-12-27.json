@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-27",
+  "sujets": [
+    {
+      "creneau": 1,
+      "format": "decouverte",
+      "titre_de_travail": "Claude copie le style de montage d'une vidéo",
+      "angle": "Résultat d'abord : on colle une vidéo, Claude écrit la fiche de style et fabrique un exemple neuf dans ce style. Limites dites (abonnement payant, version gratuite limitée).",
+      "sources": ["https://github.com/jasonc00person/claude-copy-style"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 4, "utilite": 4, "viralite": 4.5, "explicable_60s": 5, "fiabilite": 4.5},
+      "pourquoi": "278 étoiles, créé le 27/11 (fm repo du 24/12). Jamais traité, résultat visible."
+    },
+    {
+      "creneau": 2,
+      "format": "business",
+      "titre_de_travail": "Claude Design est dans Claude, même gratuit : des visuels pour un commerce (idée à tester)",
+      "angle": "Idée de service : décrire un visuel pour un commerce, partir du premier jet de Claude, relire, exporter en PDF. Aucun revenu promis.",
+      "sources": ["https://claude.com/changelog/claude-design-built-into-claude", "https://claude.com/product/design"],
+      "scores": {"interet_fr": 4.5, "nouveaute": 3.5, "utilite": 4.5, "viralite": 4, "explicable_60s": 4.5, "fiabilite": 5},
+      "pourquoi": "Sources officielles, jamais traité, gratuit à essayer."
+    },
+    {
+      "creneau": 3,
+      "format": "actu",
+      "titre_de_travail": "Tes projets Claude peuvent s'écrire entre eux (bêta)",
+      "angle": "Entrée du 22/12 : un projet envoie un message à un autre, avec ton autorisation. Pro, Max et Ultra.",
+      "sources": ["https://claude.com/changelog/projects-can-message-each-other"],
+      "scores": {"interet_fr": 4, "nouveaute": 4.5, "utilite": 4, "viralite": 4, "explicable_60s": 5, "fiabilite": 5},
+      "pourquoi": "Source primaire datée du 22/12 (2 jours à la production), capacité visible dans l'appli."
+    }
+  ],
+  "reserve": [
+    {"format": "decouverte", "titre_de_travail": "explainer-video : une phrase, une vidéo animée", "sources": ["https://github.com/doorlessai/explainer-video"], "pourquoi": "MIT, 6 000 étoiles, actif ; préparé le 17/12 mais jamais publié."}
+  ]
+}

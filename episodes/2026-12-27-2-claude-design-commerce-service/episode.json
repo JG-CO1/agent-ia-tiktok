@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "id": "2026-12-27-2-claude-design-commerce-service",
+  "creneau": "midi",
+  "publication_prevue": "2026-12-27T13:00:00+01:00",
+  "format": "business",
+  "sujet": "Idée de service à tester : préparer des visuels pour un commerce avec Claude Design, intégré à Claude, y compris avec l'offre gratuite",
+  "angle": "Résultat d'abord : on décrit un visuel, Claude construit une première version. Idée à tester avec un commerce, sans revenu promis ; limite : ça compte dans les limites d'utilisation.",
+  "accroche": "Tu décris un visuel, Claude en fait la première version.",
+  "humeur_musicale": "inspirante",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/claude-design-built-into-claude",
+      "titre": "Claude Design is now built into Claude",
+      "type": "officielle",
+      "date_publication": "2026-12-14",
+      "consultee_le": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://claude.com/product/design",
+      "titre": "Claude Design",
+      "type": "officielle",
+      "consultee_le": "2026-12-24T17:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On décrit un visuel et Claude construit une première version",
+      "source": "s2",
+      "citation": "Describe a visual and Claude builds a first version",
+      "statut": "verifiee",
+      "note": "Vérificateur : citation exacte de la page produit"
+    },
+    {
+      "id": "a2",
+      "texte": "On peut aller de l'idée au design dans la même discussion Claude",
+      "source": "s1",
+      "citation": "You can now go from an idea to a design in the same Claude conversation",
+      "statut": "verifiee",
+      "note": "Vérificateur : même discussion, fidèle"
+    },
+    {
+      "id": "a3",
+      "texte": "Claude Design est disponible avec l'offre gratuite",
+      "source": "s1",
+      "citation": "Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans.",
+      "statut": "verifiee",
+      "note": "Vérificateur : offre Free nommée"
+    },
+    {
+      "id": "a4",
+      "texte": "On peut exporter en PowerPoint ou en PDF",
+      "source": "s2",
+      "citation": "Export to PPTX, PDF, or HTML",
+      "statut": "verifiee",
+      "note": "Vérificateur : PDF et PPTX dans la citation"
+    },
+    {
+      "id": "a5",
+      "texte": "Ce qui est fait avec Claude Design compte dans les limites d'utilisation de l'offre",
+      "source": "s2",
+      "citation": "count toward your plan's usage limits, like the rest of your work with Claude.",
+      "statut": "verifiee",
+      "note": "Vérificateur : limites d'utilisation prouvées"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tu décris un visuel, Claude en fait la première *version*.",
+      "ton": "normal",
+      "sources": [
+        "s2"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Toi",
+        "points": [
+          "Une description"
+        ]
+      },
+      "droite": {
+        "nom": "Claude",
+        "points": [
+          "Un premier visuel"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Ça s'appelle *Claude Design*, c'est dans la discussion, même avec l'offre gratuite. Ensuite, tu exportes en PDF ou en PowerPoint.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Décris",
+          "detail": "Dans la discussion",
+          "icone": "FileText",
+          "sur_mot": "discussion"
+        },
+        {
+          "titre": "Offre gratuite",
+          "detail": "Incluse",
+          "icone": "Sparkles",
+          "sur_mot": "gratuite"
+        },
+        {
+          "titre": "Exporte",
+          "detail": "PDF ou PowerPoint",
+          "icone": "Rocket",
+          "sur_mot": "exportes"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU T'EN SERS JUSTE POUR FAIRE JOLI, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s2"
+      ],
+      "type": "titre",
+      "titre": "Juste pour faire joli ?",
+      "icone": "Sparkles"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Idée à *tester* : prépare un visuel pour un commerce de ton quartier, montre-le, corrige avec lui, puis exporte.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "coussin"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Un commerce du quartier",
+          "icone": "Search",
+          "sur_mot": "commerce"
+        },
+        {
+          "texte": "Montre le premier jet",
+          "icone": "Sparkles",
+          "sur_mot": "montre"
+        },
+        {
+          "texte": "Corrigez ensemble",
+          "icone": "Wrench",
+          "sur_mot": "corrige"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Ça compte dans tes limites d'*utilisation*, et aucun client n'est garanti. Tu le proposerais à qui ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s2"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Compte dans tes limites",
+          "etat": "neutre",
+          "sur_mot": "limites"
+        },
+        {
+          "texte": "Aucun client garanti",
+          "etat": "non",
+          "sur_mot": "garanti"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Des visuels pour un commerce avec Claude Design : idée à tester",
+    "description_youtube": "Claude Design est dans la discussion Claude, y compris avec l'offre gratuite : on décrit un visuel, Claude construit une première version, puis on exporte en PDF, PPTX ou HTML. Idée de service à tester avec un commerce ; aucun revenu n'est promis et l'usage compte dans les limites de l'offre.",
+    "description_tiktok": "Décris un visuel à Claude et pars de sa première version. Une idée à tester avec un commerce du quartier. Tu le proposerais à qui ?",
+    "hashtags": [
+      "#claudedesign",
+      "#design",
+      "#petitcommerce"
+    ],
+    "tags_youtube": [
+      "claude design",
+      "visuel commerce",
+      "idee de service",
+      "claude ai"
+    ],
+    "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'un nouveau visuel ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-24T17:17:29.919Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-24T17:18:52.858Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-24T17:18:57.464Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-24T17:20:11.802Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-24T17:20:47.241Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Vérificateur : citation exacte de la page produit"
+    },
+    {
+      "date": "2026-12-24T17:20:47.635Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Vérificateur : même discussion, fidèle"
+    },
+    {
+      "date": "2026-12-24T17:20:48.032Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vérificateur : offre Free nommée"
+    },
+    {
+      "date": "2026-12-24T17:20:48.428Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Vérificateur : PDF et PPTX dans la citation"
+    },
+    {
+      "date": "2026-12-24T17:20:48.828Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Vérificateur : limites d'utilisation prouvées"
+    },
+    {
+      "date": "2026-12-24T17:21:20.755Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.5 s"
+    },
+    {
+      "date": "2026-12-24T17:34:03.172Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.4 s) en 358 s"
+    },
+    {
+      "date": "2026-12-24T17:40:43.121Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

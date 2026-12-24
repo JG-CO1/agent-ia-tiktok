@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "id": "2026-12-27-3-projets-claude-messages",
+  "creneau": "soir",
+  "publication_prevue": "2026-12-27T19:00:00+01:00",
+  "format": "actu",
+  "sujet": "Les projets Claude peuvent s'envoyer des messages (bêta, entrée du 22/12/2026)",
+  "angle": "Résultat d'abord : un projet écrit à un autre. Autorisation demandée la première fois, désactivable ; limite : bêta réservée à Pro, Max et Ultra.",
+  "accroche": "Tes projets Claude peuvent maintenant s'écrire entre eux.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/projects-can-message-each-other",
+      "titre": "Projects can now message each other",
+      "type": "officielle",
+      "date_publication": "2026-12-22",
+      "consultee_le": "2026-12-24T17:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "On peut maintenant laisser un projet envoyer des messages à d'autres projets, en bêta sur Pro, Max et Ultra",
+      "source": "s1",
+      "citation": "You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans.",
+      "statut": "verifiee",
+      "note": "Vérificateur : bêta Pro, Max, Ultra, entrée du 22/12, fidèle"
+    },
+    {
+      "id": "a2",
+      "texte": "La première fois, Claude demande l'autorisation : une fois ou toujours",
+      "source": "s1",
+      "citation": "The first time a project messages another project, you're asked for permission, with Allow once and Always allow options.",
+      "statut": "verifiee",
+      "note": "Vérificateur : autorisation la première fois, une fois ou toujours"
+    },
+    {
+      "id": "a3",
+      "texte": "On peut couper la messagerie d'un projet dans ses réglages",
+      "source": "s1",
+      "citation": "You can turn off messaging for a project in its settings.",
+      "statut": "verifiee",
+      "note": "Vérificateur : désactivation dans les réglages du projet"
+    },
+    {
+      "id": "a4",
+      "texte": "La bêta est dans les applis Claude et peut encore changer",
+      "source": "s1",
+      "citation": "in the Claude apps, and it may change during the beta.",
+      "statut": "verifiee",
+      "note": "Vérificateur : applis Claude, peut changer pendant la bêta"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Tes projets Claude peuvent maintenant s'*écrire* entre eux.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "Projet A",
+        "points": [
+          "Envoie un message"
+        ]
+      },
+      "droite": {
+        "nom": "Projet B",
+        "points": [
+          "Le reçoit"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "C'est en *bêta* : un projet envoie un message à un autre. La première fois, Claude te demande l'autorisation, une fois ou toujours.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Un message",
+          "detail": "D'un projet à l'autre",
+          "icone": "Workflow",
+          "sur_mot": "message"
+        },
+        {
+          "titre": "Ton accord",
+          "detail": "Demandé la 1re fois",
+          "icone": "ShieldCheck",
+          "sur_mot": "autorisation"
+        },
+        {
+          "titre": "Ton choix",
+          "detail": "Une fois ou toujours",
+          "icone": "Wrench",
+          "sur_mot": "toujours"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "ET TOI TU FAIS ENCORE LE FACTEUR ENTRE TES PROJETS, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "Toi, le facteur ?",
+      "icone": "Bot"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Ça marche dans les applis Claude, et tu peux *couper* la messagerie d'un projet dans ses réglages.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "plaid"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Dans les applis Claude",
+          "icone": "Sparkles",
+          "sur_mot": "applis"
+        },
+        {
+          "texte": "Coupable dans les réglages",
+          "icone": "Wrench",
+          "sur_mot": "couper"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Réservé aux offres *Pro*, Max et Ultra, et la bêta peut encore changer. Tu relierais quels projets ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Pro, Max et Ultra",
+          "etat": "neutre",
+          "sur_mot": "Pro"
+        },
+        {
+          "texte": "Bêta : peut changer",
+          "etat": "neutre",
+          "sur_mot": "changer"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Les projets Claude peuvent s'écrire entre eux (bêta)",
+    "description_youtube": "Entrée du 22 décembre 2026 : dans les applis Claude, un projet peut envoyer un message à un autre. Claude demande l'autorisation la première fois, et la messagerie peut être coupée dans les réglages. Bêta sur les offres Pro, Max et Ultra.",
+    "description_tiktok": "Un projet Claude peut envoyer un message à un autre, avec ton accord (bêta Pro, Max et Ultra). Tu relierais quels projets ?",
+    "hashtags": [
+      "#claude",
+      "#anthropic",
+      "#productivite"
+    ],
+    "tags_youtube": [
+      "claude projects",
+      "projets claude",
+      "claude actu",
+      "claude beta"
+    ],
+    "commentaire_epingle": "Quels deux projets tu ferais parler entre eux ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-24T17:17:30.364Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-24T17:18:53.310Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-24T17:18:58.041Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-24T17:20:18.742Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Vérificateur : bêta Pro, Max, Ultra, entrée du 22/12, fidèle"
+    },
+    {
+      "date": "2026-12-24T17:20:19.151Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Vérificateur : autorisation la première fois, une fois ou toujours"
+    },
+    {
+      "date": "2026-12-24T17:20:19.547Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vérificateur : désactivation dans les réglages du projet"
+    },
+    {
+      "date": "2026-12-24T17:20:19.947Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Vérificateur : applis Claude, peut changer pendant la bêta"
+    },
+    {
+      "date": "2026-12-24T17:20:37.895Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 23.8 s"
+    },
+    {
+      "date": "2026-12-24T17:40:08.693Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (24.7 s) en 359 s"
+    },
+    {
+      "date": "2026-12-24T17:40:47.924Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}

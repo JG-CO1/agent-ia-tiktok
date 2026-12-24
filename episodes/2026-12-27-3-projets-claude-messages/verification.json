@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-24T17:18:57.899Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/projects-can-message-each-other",
+      "http": 200,
+      "url_finale": "https://claude.com/changelog/projects-can-message-each-other",
+      "via": "http",
+      "octets": 8146,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

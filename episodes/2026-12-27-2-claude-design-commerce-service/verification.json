@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-24T17:20:11.522Z",
+  "ok": true,
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://claude.com/changelog/claude-design-built-into-claude",
+      "http": 200,
+      "url_finale": "https://claude.com/changelog/claude-design-built-into-claude",
+      "via": "http",
+      "octets": 8316,
+      "ok": true
+    },
+    {
+      "id": "s2",
+      "url": "https://claude.com/product/design",
+      "http": 200,
+      "url_finale": "https://claude.com/product/design",
+      "via": "http",
+      "octets": 17211,
+      "ok": true
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a2",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a3",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a4",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    },
+    {
+      "id": "a5",
+      "citation": "trouvee",
+      "statut": "citation_ok"
+    }
+  ],
+  "repos": [],
+  "erreurs": []
+}

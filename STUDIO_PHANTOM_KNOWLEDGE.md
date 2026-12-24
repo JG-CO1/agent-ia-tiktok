@@ -53,6 +53,8 @@ Studio Phantom = Studio Fantôme (identité à l'écran inchangée : nom « Stud
 
 - Production du 26/12 (faite le 23/12) : la plongée d'Ecto sur la 1re scène peut masquer un instant le résultat écrit à l'écran (« Sonnet 5.6 ») : à surveiller à la revue visuelle. Sujets neufs : Just Add Z, Immersive Section, Sonnet 5.6 par défaut en gratuit.
 
+- Production du 27/12 (faite le 24/12) : le vérificateur refuse « étudie la vidéo » quand le README limite l'étude à une minute, et une citation tronquée qui ne contient pas le mot prouvé ; pour un skill, dire « installe ce skill » avant « colle un lien ». Liste : `etat` accepte seulement ok, non ou neutre. La fumée de la colère rend le titre de scène presque illisible. Sujets neufs : claude-copy-style, Claude Design (visuels pour un commerce), messages entre projets Claude (bêta).
+
 ## Résultats des expériences
 - Montage dynamique + nouvelle ouverture : en cours, aucune conclusion (voir `STUDIO_PHANTOM_ANALYTICS.md`).
 - Question orale de fin : en cours (commentaires à suivre).

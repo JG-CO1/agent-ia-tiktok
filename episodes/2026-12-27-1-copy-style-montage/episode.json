@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "id": "2026-12-27-1-copy-style-montage",
+  "creneau": "matin",
+  "publication_prevue": "2026-12-27T09:00:00+01:00",
+  "format": "decouverte",
+  "sujet": "claude-copy-style : un skill Claude Code gratuit qui copie le style de montage d'une vidéo",
+  "angle": "Résultat d'abord : on colle une vidéo, Claude écrit une fiche de style et fabrique un exemple neuf dans ce style. Limites : abonnement Claude payant, le skill ne monte pas tes propres vidéos.",
+  "accroche": "Ce montage que tu adores, Claude en copie le style.",
+  "humeur_musicale": "energique",
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://raw.githubusercontent.com/jasonc00person/claude-copy-style/main/README.md",
+      "titre": "claude-copy-style (README)",
+      "type": "github",
+      "consultee_le": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "s2",
+      "url": "https://github.com/jasonc00person/claude-copy-style",
+      "titre": "jasonc00person/claude-copy-style",
+      "type": "github",
+      "consultee_le": "2026-12-24T17:20:00Z"
+    }
+  ],
+  "affirmations": [
+    {
+      "id": "a1",
+      "texte": "C'est un skill pour Claude qui copie le style de montage d'une vidéo",
+      "source": "s1",
+      "citation": "Copy any video's editing style with Claude",
+      "statut": "verifiee",
+      "note": "Vérificateur : titre du README, skill confirmé"
+    },
+    {
+      "id": "a2",
+      "texte": "On colle un lien YouTube, Instagram ou TikTok, ou un fichier vidéo",
+      "source": "s1",
+      "citation": "Paste in any video whose editing you love (a YouTube, Instagram or TikTok link, or a video file).",
+      "statut": "verifiee",
+      "note": "Vérificateur : lien ou fichier vidéo, fidèle"
+    },
+    {
+      "id": "a3",
+      "texte": "Claude étudie image par image et écrit ce qui fait le style",
+      "source": "s1",
+      "citation": "Claude studies it frame by frame like an editor would, writes down exactly what makes the style",
+      "statut": "verifiee",
+      "note": "Vérificateur : image par image et fiche de style, conforme"
+    },
+    {
+      "id": "a9",
+      "texte": "Le skill étudie jusqu'à une minute de la vidéo",
+      "source": "s1",
+      "citation": "takes up to one minute of it to study",
+      "statut": "verifiee",
+      "note": "Vérificateur : limite d'une minute prouvée"
+    },
+    {
+      "id": "a10",
+      "texte": "On demande à Claude Code d'installer le skill",
+      "source": "s1",
+      "citation": "Install the copy style skill from https://github.com/jasonc00person/claude-copy-style for me",
+      "statut": "verifiee",
+      "note": "Vérificateur : demande d'installation de la section Get started"
+    },
+    {
+      "id": "a4",
+      "texte": "La fiche de style nomme les couleurs, les polices, les mouvements et la vitesse des coupes",
+      "source": "s1",
+      "citation": "the colours (as exact hex codes), the fonts, how things move on and off screen, how fast it cuts",
+      "statut": "verifiee",
+      "note": "Vérificateur : couleurs, polices, mouvements, coupes"
+    },
+    {
+      "id": "a5",
+      "texte": "Il fabrique un exemple neuf dans ce style, jusqu'à 20 secondes, avec ton sujet",
+      "source": "s1",
+      "citation": "Up to 20 seconds, brand new words and graphics, made in that style. Not a copy of their video: your topic, their look.",
+      "statut": "verifiee",
+      "note": "Vérificateur : 20 secondes maximum, ton sujet"
+    },
+    {
+      "id": "a6",
+      "texte": "Il faut Claude Code, qui vient avec un abonnement Claude payant",
+      "source": "s1",
+      "citation": "It comes with a paid Claude plan.",
+      "statut": "verifiee",
+      "note": "Vérificateur : offre Claude payante"
+    },
+    {
+      "id": "a7",
+      "texte": "Ce skill ne monte pas tes propres vidéos",
+      "source": "s1",
+      "citation": "edit your own videos or put the style on your footage",
+      "statut": "verifiee",
+      "note": "Vérificateur : liste It doesn't de la version gratuite"
+    },
+    {
+      "id": "a8",
+      "texte": "Ce skill est gratuit",
+      "source": "s2",
+      "citation": "Free Claude Code skill: paste any video, Claude copies its editing style",
+      "statut": "verifiee",
+      "note": "Vérificateur : Free Claude Code skill dans s2"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "resultat",
+      "voix": "Ce montage que tu adores, Claude en copie le *style*.",
+      "ton": "normal",
+      "sources": [
+        "s1"
+      ],
+      "type": "comparaison",
+      "gauche": {
+        "nom": "La vidéo que tu adores",
+        "points": [
+          "Son montage"
+        ]
+      },
+      "droite": {
+        "nom": "Ce que Claude rend",
+        "points": [
+          "Fiche de style",
+          "Exemple neuf"
+        ]
+      }
+    },
+    {
+      "id": "methode",
+      "voix": "Installe ce skill dans Claude Code et colle un lien. Il étudie jusqu'à une minute, image par image, et écrit sa fiche : couleurs, polices, *rythme*.",
+      "ton": "normal",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "etapes",
+      "etapes": [
+        {
+          "titre": "Installe le skill",
+          "detail": "Puis colle un lien",
+          "icone": "Plug",
+          "sur_mot": "Installe"
+        },
+        {
+          "titre": "Analyse",
+          "detail": "1 minute maximum",
+          "icone": "Search",
+          "sur_mot": "étudie"
+        },
+        {
+          "titre": "Fiche de style",
+          "detail": "Couleurs, polices, rythme",
+          "icone": "FileText",
+          "sur_mot": "fiche"
+        }
+      ]
+    },
+    {
+      "id": "colere",
+      "voix": "TU LA REGARDES EN BOUCLE SANS RIEN COMPRENDRE, SÉRIEUX ?!",
+      "fantome": {
+        "colere": "furie"
+      },
+      "temps_forts": [
+        {
+          "lancer": "fissure",
+          "sur_mot": "SÉRIEUX"
+        }
+      ],
+      "transition": "flash",
+      "sources": [
+        "s1"
+      ],
+      "type": "titre",
+      "titre": "En boucle pour rien ?",
+      "icone": "Clock"
+    },
+    {
+      "id": "calme",
+      "voix": "Respire. Ensuite, il fabrique un *exemple* neuf dans ce style, vingt secondes maximum, avec ton sujet.",
+      "fantome": {
+        "colere": "calme",
+        "accessoire": "peluche"
+      },
+      "ton": "doux",
+      "transition": "glisse",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Exemple neuf",
+          "icone": "Sparkles",
+          "sur_mot": "exemple"
+        },
+        {
+          "texte": "20 secondes maximum",
+          "icone": "Clock",
+          "sur_mot": "secondes"
+        },
+        {
+          "texte": "Ton sujet, leur look",
+          "icone": "Rocket",
+          "sur_mot": "sujet"
+        }
+      ]
+    },
+    {
+      "id": "limite",
+      "voix": "Il faut un abonnement Claude *payant*, et ce skill gratuit ne monte pas tes vidéos. Tu copierais quel montage ?",
+      "ton": "normal",
+      "transition": "zoom",
+      "sources": [
+        "s1"
+      ],
+      "type": "liste",
+      "items": [
+        {
+          "texte": "Skill gratuit",
+          "icone": "Sparkles",
+          "sur_mot": "skill"
+        },
+        {
+          "texte": "Claude payant requis",
+          "etat": "neutre",
+          "sur_mot": "payant"
+        },
+        {
+          "texte": "Ne monte pas tes vidéos",
+          "etat": "non",
+          "sur_mot": "monte"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "voix": "Dis-le en commentaire, et abonne-toi !",
+      "type": "cta",
+      "titre": "Abonne-toi",
+      "sous_titre": "Une pépite Claude vérifiée chaque jour",
+      "action": "abonne"
+    }
+  ],
+  "assets": [],
+  "publication": {
+    "titre": "Claude copie le style de montage d'une vidéo",
+    "description_youtube": "claude-copy-style est un skill gratuit pour Claude Code : on lui donne une vidéo, il en étudie jusqu'à une minute, écrit une fiche de son style de montage et fabrique un exemple neuf de 20 secondes maximum. Il faut un abonnement Claude payant, et il ne monte pas tes propres vidéos.",
+    "description_tiktok": "Avec un skill Claude Code, donne une vidéo dont tu aimes le montage : il en écrit le style et crée un exemple neuf (abonnement payant). Tu copierais quel montage ?",
+    "hashtags": [
+      "#claudecode",
+      "#montagevideo",
+      "#skill"
+    ],
+    "tags_youtube": [
+      "claude code",
+      "montage video",
+      "style de montage",
+      "claude skill"
+    ],
+    "commentaire_epingle": "Quel style de montage tu voudrais copier en premier ?"
+  },
+  "statut": "qc_ok",
+  "diffusion": {},
+  "journal": [
+    {
+      "date": "2026-12-24T17:17:29.457Z",
+      "etape": "nouveau",
+      "message": "Squelette créé"
+    },
+    {
+      "date": "2026-12-24T17:18:52.401Z",
+      "etape": "valider",
+      "message": "Schéma et règles éditoriales OK"
+    },
+    {
+      "date": "2026-12-24T17:18:56.600Z",
+      "etape": "verifier",
+      "message": "1 problème(s)"
+    },
+    {
+      "date": "2026-12-24T17:19:08.164Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-24T17:20:11.106Z",
+      "etape": "verifier",
+      "message": "Sources et citations vérifiées (contrôle du sens à faire)"
+    },
+    {
+      "date": "2026-12-24T17:20:43.166Z",
+      "etape": "verificateur",
+      "message": "a1 OK : Vérificateur : titre du README, skill confirmé"
+    },
+    {
+      "date": "2026-12-24T17:20:43.581Z",
+      "etape": "verificateur",
+      "message": "a2 OK : Vérificateur : lien ou fichier vidéo, fidèle"
+    },
+    {
+      "date": "2026-12-24T17:20:43.979Z",
+      "etape": "verificateur",
+      "message": "a3 OK : Vérificateur : image par image et fiche de style, conforme"
+    },
+    {
+      "date": "2026-12-24T17:20:44.388Z",
+      "etape": "verificateur",
+      "message": "a4 OK : Vérificateur : couleurs, polices, mouvements, coupes"
+    },
+    {
+      "date": "2026-12-24T17:20:44.794Z",
+      "etape": "verificateur",
+      "message": "a5 OK : Vérificateur : 20 secondes maximum, ton sujet"
+    },
+    {
+      "date": "2026-12-24T17:20:45.187Z",
+      "etape": "verificateur",
+      "message": "a6 OK : Vérificateur : offre Claude payante"
+    },
+    {
+      "date": "2026-12-24T17:20:45.598Z",
+      "etape": "verificateur",
+      "message": "a7 OK : Vérificateur : liste It doesn't de la version gratuite"
+    },
+    {
+      "date": "2026-12-24T17:20:45.983Z",
+      "etape": "verificateur",
+      "message": "a8 OK : Vérificateur : Free Claude Code skill dans s2"
+    },
+    {
+      "date": "2026-12-24T17:20:46.388Z",
+      "etape": "verificateur",
+      "message": "a9 OK : Vérificateur : limite d'une minute prouvée"
+    },
+    {
+      "date": "2026-12-24T17:20:46.792Z",
+      "etape": "verificateur",
+      "message": "a10 OK : Vérificateur : demande d'installation de la section Get started"
+    },
+    {
+      "date": "2026-12-24T17:21:07.193Z",
+      "etape": "voix",
+      "message": "elevenlabs eleven_v4 — 25.9 s"
+    },
+    {
+      "date": "2026-12-24T17:27:58.275Z",
+      "etape": "rendu",
+      "message": "Vidéo rendue (26.8 s) en 374 s"
+    },
+    {
+      "date": "2026-12-24T17:40:38.185Z",
+      "etape": "qc",
+      "message": "Contrôle qualité réussi"
+    }
+  ]
+}
