@@ -20,9 +20,9 @@ export const DECOUPE = [
   ["s1p1", 0, 0], ["s1p2", 0, 3], ["s1p3", 0, 5], ["s1p4", 0, 12], ["s1p5", 0, 15],
   ["s2p1", 1, 0], ["s2p2", 1, 3], ["s2p3", 1, 9], ["s2p4", 1, 14],
   ["s3p1", 2, 0], ["s3p2", 2, 9],
-  ["s4p1", 3, 0], ["s4p2", 3, 5], ["s4p3", 3, 12], ["s4p4", 3, 17], ["s4p5", 3, 20], ["s4p6", 3, 26],
+  ["s4p1", 3, 0], ["s4p2", 3, 5], ["s4p3", 3, 12], ["s4p4", 3, 16], ["s4p5", 3, 20], ["s4p6", 3, 26],
   ["s5p1", 4, 0], ["s5p2", 4, 12], ["s5p3", 4, 17],
-  ["s6p1", 5, 0], ["s6p2", 5, 6], ["s6p3", 5, 8], ["s6p4", 5, 10],
+  ["s6p1", 5, 0], ["s6p2", 5, 3], ["s6p3", 5, 7], ["s6p4", 5, 10],
   ["s7p1", 6, 0], ["s7p2", 6, 10], ["s7p3", 6, 16],
   ["s8p1", 7, 0], ["s8p2", 7, 6], ["s8p3", 7, 9], ["s8p4", 7, 15],
   ["s9p1", 8, 0], ["s9p2", 8, 5], ["s9p3", 8, 9],
@@ -69,7 +69,7 @@ function calcul(d: Donnees) {
     /** il touche la crème */ nez: t(d, 2, 11) - 0.1,
     /** « TOUT » : il fait craquer ses doigts */ tout: t(d, 3, 4), chute: a3 + D + 0.14, cheval: t(d, 3, 25) - 0.1,
     /** Inès dit oui ; « à QUOI ?! » */ oui: t(d, 4, 15), quoi: t(d, 4, 19),
-    /** LA SCÈNE : le rideau s'ouvre, le projecteur claque, les confettis partent */ rideau: c("s6p1") + 0.3, projo: t(d, 5, 5) - 0.02, grelot: t(d, 5, 10) + 0.42, clap: f(d, 5, 10) + 0.26,
+    /** LA SCÈNE : le rideau s'ouvre, le projecteur claque, les confettis partent */ rideau: c("s6p1") + 0.06, projo: c("s6p1") + 0.42, grelot: t(d, 5, 10) + 0.42, clap: f(d, 5, 10) + 0.26,
     /** Papy : il se tourne, pose sa main ; la main de Rayan se retire */ tourne: c("s7p1") + 0.25, pose: t(d, 6, 4) + 0.05, part: t(d, 6, 18) - 0.1,
     /** Papy sourit ; « qu'une fois » */ sourit: t(d, 7, 6) - 0.25, epaule: t(d, 7, 11) - 0.05,
     /** il cherche ; il attrape le bouton */ derriere: c("s9p1") + 0.25, cote2: c("s9p1") + 0.95, souleve: c("s9p2") + 0.2, attrape: c("s9p3") + 0.35,
@@ -115,7 +115,7 @@ export const pop = (T: number, t0: number): number => { const u = T - t0; return
 export function decompte(T: number, fin: number, pas = 0.42): { n: number; u: number } { const r = fin - T; if (r <= 0) return { n: 0, u: 1 }; const n = Math.min(3, Math.ceil(r / pas)); return { n, u: r > 3 * pas ? 0 : 1 - (r / pas - (n - 1)) }; }
 const appuie = (T: number, t0: number): number => k01(T, t0 - 0.02, t0 + 0.07);
 /** Place du bouton de chaque saut, fixe dans le monde (la main doit le toucher). */
-export const BT = { tante: [0.34, 2.62, 0.42] as V3, boul: [0.16, 2.5, 0.62] as V3, lacet: [-0.42, 0.86, 0.62] as V3, kevin: [0.14, 2.42, 0.66] as V3, ines: [0.1, 2.28, 0.42] as V3, papy: [0.02, 2.18, 0.1] as V3, sien: [0.08, 2.36, 0.42] as V3 };
+export const BT = { tante: [0.34, 2.62, 0.42] as V3, boul: [0.16, 2.5, 0.62] as V3, lacet: [-0.42, 0.86, 0.62] as V3, kevin: [0.14, 2.42, 0.66] as V3, ines: [0.1, 2.28, 0.42] as V3, papy: [0.08, 2.82, -0.05] as V3, sien: [0.08, 2.36, 0.42] as V3 };
 export function boutonDe(d: Donnees, T: number): Bouton | null {
   const p = planDe(d, T), s = scene(p), e = E(d), bob = (a = 0.035) => a * Math.sin(T * 3.1), plus = (q: V3, x = 0, y = 0, z = 0): V3 => [q[0] + x, q[1] + y, q[2] + z];
   /** plus il est près d'être touché, moins il bouge */ const pose = (t0: number, a?: number) => bob(a) * (1 - k01(T, t0 - 0.45, t0 - 0.1));
