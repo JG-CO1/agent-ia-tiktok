@@ -1,0 +1,272 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "veto",
+  "episode": "veto-une-minute",
+  "id": "veto-une-minute",
+  "titre": "CE VÉTÉRINAIRE PRÊTE UNE VOIX À TON CHIEN… UNE MINUTE, PAS PLUS 🐶",
+  "publication": {
+    "titre": "Ce vétérinaire prête une voix à ton chien… UNE minute, pas plus 🐶",
+    "bio": [
+      "Mon chien aboie toutes les nuits devant ma chambre. J'ai eu une minute pour lui demander pourquoi.",
+      "Il lui restait dix secondes. Et lui aussi, il avait une question."
+    ],
+    "question": "Et toi, ton animal, tu lui demanderais quoi ?",
+    "rappel": "Règle n°34 de la ville demain sur la chaîne.",
+    "hashtags": [
+      "#Shorts",
+      "#Storytime",
+      "#Chien",
+      "#Animaux",
+      "#Amitie",
+      "#Emotion"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Mon chien m'a parlé. Une minute. Pas une de plus.",
+      "gardee": true
+    },
+    {
+      "texte": "Mon chien m'a dit bonjour. Avec une voix de papi."
+    },
+    {
+      "texte": "J'ai une minute pour parler à mon chien."
+    },
+    {
+      "texte": "Ce vétérinaire soigne rien. Il prête une voix."
+    },
+    {
+      "texte": "Mon chien aboie à trois heures. Il m'a dit pourquoi."
+    }
+  ],
+  "twist": "Nino (12 ans, narrateur) emmène son vieux chien Biscotte chez une vétérinaire de nuit qui prête une voix aux animaux, le temps d'un sablier : une minute. Dans la salle d'attente, une chatte se plaint du saumon, le poisson rouge a oublié sa question. Nino en a une seule : pourquoi Biscotte aboie toutes les nuits à trois heures devant sa chambre ? Les voisins n'en peuvent plus ; s'il n'arrête pas, il part. Biscotte répond : pour les cauchemars. Quand Nino était petit, il criait la nuit ; le chiot aboyait, ils partaient. Il avait peur aussi, il aboyait quand même. « Mais j'en fais plus, des cauchemars ! — Je sais. De rien. » Il reste dix secondes : Nino a mille questions, le chien n'en a qu'une : « Le matin, tu pars. Tu reviens toujours, hein ? — Toujours. » Cette nuit, Biscotte aboie à trois heures. Personne ne râle : papa a posé un coussin devant la porte, et Nino dit merci. Le chien est vivant et en forme. Aucun mort, pas de mère.",
+  "cloture": "Et toi, ton animal, tu lui demanderais quoi ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "chien",
+    "minute",
+    "voix",
+    "cauchemars",
+    "question",
+    "sablier",
+    "merci"
+  ],
+  "mots_rouges": [
+    "Une",
+    "trois",
+    "seule",
+    "dix",
+    "Toujours"
+  ],
+  "voix_persos": {
+    "nino": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.58
+    },
+    "biscotte": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 0.98,
+      "stabilite": 0.46,
+      "style": 0.5
+    },
+    "docteure": {
+      "voice_id": "WeAAwKYcS06VmXw086yZ",
+      "vitesse": 1.0,
+      "stabilite": 0.44,
+      "style": 0.45
+    },
+    "chatte": {
+      "voice_id": "glDtoWIoIgk38YbycCwG",
+      "vitesse": 1.08,
+      "stabilite": 0.32,
+      "style": 0.66
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Une minute",
+      "texte": "Mon chien m'a parlé. Une minute. Pas une de plus.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Mon chien m'a parlé. Une minute. Pas une de plus.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Le sablier",
+      "texte": "Dans ma ville, une vétérinaire prête une voix aux animaux. Un tour de sablier, et c'est fini.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Dans ma ville, une vétérinaire prête une voix aux animaux. Un tour de sablier, et c'est fini.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "La salle d'attente",
+      "texte": "Encore du saumon ?! Le poisson rouge, il avait oublié sa question. Et le perroquet a dit : non merci, moi, ça va.",
+      "repliques": [
+        {
+          "qui": "chatte",
+          "texte": "Encore du saumon ?!",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "nino",
+          "texte": "Le poisson rouge, il avait oublié sa question. Et le perroquet a dit : non merci, moi, ça va.",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Trois heures",
+      "texte": "Moi, j'en avais une seule. Pourquoi Biscotte aboie toutes les nuits, à trois heures, devant ma chambre ? Il réveille tout l'immeuble.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Moi, j'en avais une seule. Pourquoi Biscotte aboie toutes les nuits, à trois heures, devant ma chambre ? Il réveille tout l'immeuble.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Ou il part",
+      "texte": "Les voisins en peuvent plus. On m'a dit : soit il arrête, soit il part.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Les voisins en peuvent plus. On m'a dit : soit il arrête, soit il part.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Choisis bien",
+      "texte": "Une minute. Choisis bien.",
+      "repliques": [
+        {
+          "qui": "docteure",
+          "texte": "Une minute. Choisis bien.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Pourquoi",
+      "texte": "Pourquoi t'aboies, la nuit ? Ben… pour les cauchemars.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Pourquoi t'aboies, la nuit ?",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "biscotte",
+          "texte": "Ben… pour les cauchemars.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Quand t'étais petit",
+      "texte": "Quand t'étais petit, tu criais, la nuit. J'aboyais, et ils partaient. J'avais peur aussi. J'aboyais quand même.",
+      "repliques": [
+        {
+          "qui": "biscotte",
+          "texte": "Quand t'étais petit, tu criais, la nuit. J'aboyais, et ils partaient. J'avais peur aussi. J'aboyais quand même.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "De rien",
+      "texte": "Mais… j'en fais plus, des cauchemars. Depuis des années ! Je sais. De rien.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Mais… j'en fais plus, des cauchemars. Depuis des années !",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "biscotte",
+          "texte": "Je sais. De rien.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Dix secondes",
+      "texte": "Il restait dix secondes. J'avais mille questions. Lui, il en avait une.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Il restait dix secondes. J'avais mille questions. Lui, il en avait une.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Sa question",
+      "texte": "Le matin, tu pars. Tu reviens toujours, hein ? Toujours.",
+      "repliques": [
+        {
+          "qui": "biscotte",
+          "texte": "Le matin, tu pars. Tu reviens toujours, hein ?",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "nino",
+          "texte": "Toujours.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Le sablier vide",
+      "texte": "Le sablier était vide. Il a juste remué la queue.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Le sablier était vide. Il a juste remué la queue.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Merci",
+      "texte": "Cette nuit, à trois heures, il a aboyé. Personne a râlé. Papa avait mis un coussin devant ma porte. Et moi, j'ai dit merci.",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Cette nuit, à trois heures, il a aboyé. Personne a râlé. Papa avait mis un coussin devant ma porte. Et moi, j'ai dit merci.",
+          "pause_avant": 1.0
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, ton animal, tu lui demanderais quoi ?",
+      "repliques": [
+        {
+          "qui": "nino",
+          "texte": "Et toi, ton animal, tu lui demanderais quoi ?",
+          "pause_avant": 0.9
+        }
+      ]
+    }
+  ]
+}

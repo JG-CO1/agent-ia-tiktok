@@ -1,0 +1,259 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "numero",
+  "episode": "regle-numero",
+  "id": "regle-numero",
+  "titre": "DANS MA VILLE, IL EST INTERDIT D'EFFACER UN NUMÉRO… RÈGLE N°33",
+  "publication": {
+    "titre": "Dans ma ville, il est interdit d'effacer un numéro… Règle n°33",
+    "bio": [
+      "On s'est disputées pour un feutre. J'ai effacé son numéro. Le lendemain, elle savait plus qui j'étais.",
+      "À midi, elle a posé son plateau devant moi. Avec deux desserts. Elle savait pas pourquoi."
+    ],
+    "question": "Et toi, quel numéro t'effaceras jamais ?",
+    "rappel": "Règle n°34 demain : abonne-toi pour devenir habitant de la ville.",
+    "hashtags": [
+      "#Shorts",
+      "#Regle33",
+      "#InThisTown",
+      "#MeilleureAmie",
+      "#Amitie",
+      "#Cantine"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "J'ai effacé son numéro. Elle m'a demandé mon prénom.",
+      "gardee": true
+    },
+    {
+      "texte": "Ma meilleure amie m'a dit : on se connaît ?"
+    },
+    {
+      "texte": "J'ai appuyé sur « effacer ». Ça a marché. Trop."
+    },
+    {
+      "texte": "Sept ans d'amitié. Un bouton."
+    },
+    {
+      "texte": "Sur nos photos, elle voit plus que elle."
+    }
+  ],
+  "twist": "Inès (13 ans, narratrice) : dans sa ville, effacer un numéro, c'est effacer ce que la personne sait de toi. Zoé et elle, c'est depuis le CP : tous les midis, une place gardée à la cantine et deux desserts sur le plateau. Une dispute pour un feutre, Inès appuie sur « effacer ». Le lendemain, Zoé lui demande si elle est nouvelle. La poignée de main secrète, les photos, leur chanson : rien. Remettre le numéro ne marche pas. À midi, Inès s'assoit seule, au fond. Quelqu'un pose un plateau en face : Zoé. « Je sais pas qui t'es. Mais j'ai pris deux desserts. Et je sais pas pourquoi. » Sa tête avait oublié. Ses mains, non. Elles recommencent depuis le début. Aucun mort, pas de mère.",
+  "cloture": "Et toi, quel numéro t'effaceras jamais ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "numéro",
+    "effacé",
+    "Zoé",
+    "effacer",
+    "desserts",
+    "mains",
+    "oubliée"
+  ],
+  "mots_rouges": [
+    "prénom",
+    "Rien",
+    "deux",
+    "non",
+    "seule"
+  ],
+  "voix_persos": {
+    "ines": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.05,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "zoe": {
+      "voice_id": "t8BrjWUT5Z23DLLBzbuY",
+      "vitesse": 1.05,
+      "stabilite": 0.38,
+      "style": 0.55
+    }
+  },
+  "appel_abonne": true,
+  "acceleration": 1.05,
+  "prononciation": {
+    "n°33": "numéro-trente-trois",
+    "n°34": "numéro-trente-quatre"
+  },
+  "scenes": [
+    {
+      "titre": "On se connaît",
+      "texte": "J'ai effacé son numéro. Elle m'a demandé mon prénom.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "J'ai effacé son numéro. Elle m'a demandé mon prénom.",
+          "pause_avant": 0.1
+        }
+      ]
+    },
+    {
+      "titre": "Règle n°33",
+      "texte": "C'est la règle n°33, dans ma ville. Un numéro, ça s'efface pas. Sinon, la personne t'oublie. Pour de vrai.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "C'est la règle n°33, dans ma ville. Un numéro, ça s'efface pas. Sinon, la personne t'oublie. Pour de vrai.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Depuis le CP",
+      "texte": "Zoé et moi, c'était depuis le CP. Tous les midis, à la cantine, elle me gardait une place. Et elle prenait deux desserts. On avait une chanson, et une poignée de main secrète.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Zoé et moi, c'était depuis le CP. Tous les midis, à la cantine, elle me gardait une place. Et elle prenait deux desserts. On avait une chanson, et une poignée de main secrète.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Un feutre",
+      "texte": "Et puis, on s'est disputées. Pour un feutre.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Et puis, on s'est disputées. Pour un feutre.",
+          "pause_avant": 0.45
+        }
+      ]
+    },
+    {
+      "titre": "Effacer",
+      "texte": "J'étais fâchée. J'ai appuyé. Effacer.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "J'étais fâchée. J'ai appuyé. Effacer.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "T'es nouvelle",
+      "texte": "Le lendemain, elle vient vers moi. Salut ! T'es nouvelle ? J'ai cru qu'elle faisait exprès.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Le lendemain, elle vient vers moi.",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "zoe",
+          "texte": "Salut ! T'es nouvelle ?",
+          "pause_avant": 0.5
+        },
+        {
+          "qui": "ines",
+          "texte": "J'ai cru qu'elle faisait exprès.",
+          "pause_avant": 0.4
+        }
+      ]
+    },
+    {
+      "titre": "Tout essayé",
+      "texte": "Notre poignée de main ? Rien. Nos photos ? Elle voyait plus que elle. Notre chanson ? Elle a applaudi. Poliment.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Notre poignée de main ? Rien. Nos photos ? Elle voyait plus que elle. Notre chanson ? Elle a applaudi. Poliment.",
+          "pause_avant": 0.5
+        }
+      ]
+    },
+    {
+      "titre": "Dans l'autre sens",
+      "texte": "J'ai remis son numéro. Ça marche pas dans l'autre sens.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "J'ai remis son numéro. Ça marche pas dans l'autre sens.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Au fond",
+      "texte": "À midi, je me suis assise toute seule. Au fond.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "À midi, je me suis assise toute seule. Au fond.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Un plateau",
+      "texte": "Et quelqu'un a posé un plateau. En face de moi.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Et quelqu'un a posé un plateau. En face de moi.",
+          "pause_avant": 0.9
+        }
+      ]
+    },
+    {
+      "titre": "Deux desserts",
+      "texte": "Je sais pas qui t'es. Mais j'ai pris deux desserts. Et je sais pas pourquoi.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Je sais pas qui t'es. Mais j'ai pris deux desserts. Et je sais pas pourquoi.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Ses mains",
+      "texte": "Sa tête m'avait oubliée. Ses mains, non.",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Sa tête m'avait oubliée. Ses mains, non.",
+          "pause_avant": 1.1
+        }
+      ]
+    },
+    {
+      "titre": "Moi, c'est Zoé",
+      "texte": "Moi, c'est Zoé. Et toi ? On a tout recommencé. Depuis le début.",
+      "repliques": [
+        {
+          "qui": "zoe",
+          "texte": "Moi, c'est Zoé. Et toi ?",
+          "pause_avant": 1.0
+        },
+        {
+          "qui": "ines",
+          "texte": "On a tout recommencé. Depuis le début.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "Et toi",
+      "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°34. Et toi, quel numéro t'effaceras jamais ?",
+      "repliques": [
+        {
+          "qui": "ines",
+          "texte": "Abonne-toi, et t'es de la ville. Demain, règle n°34. Et toi, quel numéro t'effaceras jamais ?",
+          "pause_avant": 1.0
+        }
+      ]
+    }
+  ]
+}
