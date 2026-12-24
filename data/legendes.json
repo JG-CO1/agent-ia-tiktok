@@ -228,6 +228,33 @@
       "commentaire_epingle": "Quel document tu lui ferais relire en premier ?"
     },
     {
+      "id": "2026-12-27-1-copy-style-montage",
+      "titre": "Claude copie le style de montage d'une vidéo",
+      "format": "decouverte",
+      "heure_tiktok": "2026-12-27T07:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Avec un skill Claude Code, donne une vidéo dont tu aimes le montage : il en écrit le style et crée un exemple neuf (abonnement payant). Tu copierais quel montage ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #astuce #claudecode #apprendresurtiktok",
+      "commentaire_epingle": "Quel style de montage tu voudrais copier en premier ?"
+    },
+    {
+      "id": "2026-12-27-2-claude-design-commerce-service",
+      "titre": "Des visuels pour un commerce avec Claude Design : idée à tester",
+      "format": "business",
+      "heure_tiktok": "2026-12-27T13:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Décris un visuel à Claude et pars de sa première version. Une idée à tester avec un commerce du quartier. Tu le proposerais à qui ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #business #claudedesign #apprendresurtiktok",
+      "commentaire_epingle": "Quel commerce près de chez toi aurait besoin d'un nouveau visuel ?"
+    },
+    {
+      "id": "2026-12-27-3-projets-claude-messages",
+      "titre": "Les projets Claude peuvent s'écrire entre eux (bêta)",
+      "format": "actu",
+      "heure_tiktok": "2026-12-27T17:15:00.000Z",
+      "etat": "a_venir",
+      "legende": "Un projet Claude peut envoyer un message à un autre, avec ton accord (bêta Pro, Max et Ultra). Tu relierais quels projets ?\n\nMédia indépendant, non affilié à Anthropic. Claude est une marque d'Anthropic.\n\n#claudeai #ia #actu #anthropic #apprendresurtiktok",
+      "commentaire_epingle": "Quels deux projets tu ferais parler entre eux ?"
+    },
+    {
       "id": "2026-12-15-2-wrap-anything-recap-service",
       "titre": "Idée de service : des bilans façon Spotify Wrapped en vidéo",
       "format": "business",

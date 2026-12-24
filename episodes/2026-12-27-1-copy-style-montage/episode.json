@@ -264,8 +264,21 @@
     ],
     "commentaire_epingle": "Quel style de montage tu voudrais copier en premier ?"
   },
-  "statut": "qc_ok",
-  "diffusion": {},
+  "statut": "programme",
+  "diffusion": {
+    "revue": {
+      "issue": 141,
+      "url": "https://github.com/JG-CO1/agent-ia-tiktok/issues/141",
+      "release": "videos-2026-12"
+    },
+    "youtube": {
+      "id": "7sb4XJKEgTw",
+      "url": "https://youtube.com/shorts/7sb4XJKEgTw",
+      "statut": "programme",
+      "verifie_le": "2026-12-24T17:49:10.954Z",
+      "programme_pour": "2026-12-27T07:15:00Z"
+    }
+  },
   "journal": [
     {
       "date": "2026-12-24T17:17:29.457Z",
@@ -356,6 +369,16 @@
       "date": "2026-12-24T17:40:38.185Z",
       "etape": "qc",
       "message": "Contrôle qualité réussi"
+    },
+    {
+      "date": "2026-12-24T17:48:38.319Z",
+      "etape": "revue",
+      "message": "Issue https://github.com/JG-CO1/agent-ia-tiktok/issues/141"
+    },
+    {
+      "date": "2026-12-24T17:49:10.954Z",
+      "etape": "approbation",
+      "message": "Approuvé, publication prévue 2026-12-27T09:00:00+01:00"
     }
   ]
 }
