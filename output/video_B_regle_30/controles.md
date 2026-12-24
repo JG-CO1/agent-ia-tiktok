@@ -26,4 +26,4 @@ Mesures faites sur le MP4 livré (`output/video_B_regle_30/VIDEO_B_REGLE_30.mp4`
 - Le panneau de la rue et la grande affiche sont coupés par le bord dans deux plans.
 - Les dessins au feutre bougent exprès à 8 poses par seconde, comme un dessin animé fait main ; dix images signalées près des coupes ont été regardées une par une : aucune n'est mauvaise.
 
-Le mixage a été contrôlé par mesures et transcription automatique ; il n'a pas été écouté par une personne.
+Le mixage a été contrôlé par mesures (pas de transcription automatique : crédits de voix réservés) ; il n'a pas été écouté par une personne.

@@ -1,5 +1,6 @@
 {
  "lot": "test",
+ "transcrit": false,
  "regle": 30,
  "videos": {
   "test-reel": {
@@ -10,5 +11,15 @@
    "motsMin": 0
   }
  },
- "remarques": {}
+ "remarques": {
+  "test-reel": {
+   "corrections": [],
+   "limites": [
+    "Vidéo d'essai, non publiable : 26 s seulement, sans miniature ni texte de publication.",
+    "La question finale écrite ne reste qu'une seconde à l'écran.",
+    "Le nuage est coupé par les bords pendant le très gros plan de la lèvre (1,4 s), exprès ; Lina est coupée aux genoux 1,1 s vers 22 s.",
+    "Les « changements brusques » relevés à 11,8 s, 19,83 s et 21,87 s sont des recadrages voulus au milieu d'un plan, regardés image par image."
+   ]
+  }
+ }
 }

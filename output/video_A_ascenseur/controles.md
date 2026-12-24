@@ -28,4 +28,4 @@ Mesures faites sur le MP4 livré (`output/video_A_ascenseur/VIDEO_A_ASCENSEUR_AG
 - Quatre plans serrés voulus, où le bas du corps sort du cadre.
 - Pour la poignée de main, le garçon tend la main gauche.
 
-Le mixage a été contrôlé par mesures et transcription automatique ; il n'a pas été écouté par une personne.
+Le mixage a été contrôlé par mesures (pas de transcription automatique : crédits de voix réservés) ; il n'a pas été écouté par une personne.

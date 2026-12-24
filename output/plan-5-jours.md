@@ -36,7 +36,7 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | 25 | Lot 51 (règle n°36 « Laisse, je vais le faire », le marché où l'on vend ses défauts, grondé par le moi de demain) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 230 crédits ElevenLabs, en attente de recharge |
 | 26 | Lot 52 (règle n°37 « marcher dans les pas d'un autre » et retour de la mer, la salle d'arcade qui se paie en souvenirs, le pouce qui démissionne) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 330 crédits ElevenLabs, en attente de recharge |
 | 27 | Lot 53 (règle n°38 « jeter une vieille clé », le parking où les voitures vendues refont leur dernier voyage, les expressions qui arrivent en vrai) | textes, accroches et régie faits, décors à faire (consignes écrites : `docs/consignes-mondes/`) | voix : environ 1 280 crédits ElevenLabs, en attente de recharge |
-| test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | voix faite, décor fini, prêt à rendre | rendu entre deux lots, priorité basse |
+| test | Test reel (ordres du 23 déc., `docs/ORDRES-REEL-23-DEC.md`) : le nuage à louer, 26 s, non publiable | **rendu** (24 décembre 2026), contrôles réels sans alerte grave | `output/test-reel/` ; à regarder par Gabriel, pas à publier |
 | suite | Pelé (récit et 42 faits vérifiés prêts, voix à faire), Walt Disney, Federer, Kobe Bryant… un lot entre chaque | **abandonnée, basse priorité** (ordre du 24 déc.) ; rien n'est supprimé | voix : quota ElevenLabs |
 
 ## Longues de hits (ordre du 24 décembre 2026)

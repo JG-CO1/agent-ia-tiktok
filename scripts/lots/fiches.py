@@ -20,7 +20,7 @@ def phrase_familier(f):
 lot, date = sys.argv[1], sys.argv[2]
 L = json.load(open(f"scripts/lots/lot{lot}.json"))
 REM = L.get("remarques", {})
-TRANSCRIT = " et transcription automatique" if L.get("transcrit", True) else " (pas de transcription automatique : crédits de voix réservés)"  # "transcrit": false dans lotNN.json quand elle n'a pas été faite
+TRANSCRIT = " et transcription automatique" if L.get("transcrit", False) else " (pas de transcription automatique : crédits de voix réservés)"  # "transcrit": true dans lotNN.json SEULEMENT après verifier-voix.sh : ne jamais annoncer un contrôle qui n'a pas été fait
 fr = lambda x, n=1: f"{x:.{n}f}".replace(".", ",").replace("-", "−")
 mots = lambda t: len([w for w in __import__("re").sub(r"[«»:;?!]", " ", t).split() if any(c.isalnum() for c in w)])
 V = []

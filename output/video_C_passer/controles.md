@@ -26,4 +26,4 @@ Mesures faites sur le MP4 livré (`output/video_C_passer/VIDEO_C_PASSER.mp4`, 75
 - Au dernier plan, l'épaule de Rayan cache une partie d'Inès.
 - À « collants », le plan part des jambes et remonte jusqu'au visage : la tête sort du cadre un court instant, c'est le gag.
 
-Le mixage a été contrôlé par mesures et transcription automatique ; il n'a pas été écouté par une personne.
+Le mixage a été contrôlé par mesures (pas de transcription automatique : crédits de voix réservés) ; il n'a pas été écouté par une personne.

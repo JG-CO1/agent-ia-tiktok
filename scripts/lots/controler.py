@@ -76,7 +76,8 @@ R["planches"] = [planche([0.2 + k * (d - 0.5) / 23 for k in range(24)], f"{id_}-
 R["planches"] += [planche([q[1] + q[2] * 0.75 for q in plans[k:k + 24]], f"{id_}-plans-{k // 24 + 1}.jpg", 8) for k in range(0, len(plans), 24)]
 print(json.dumps(R, ensure_ascii=False, indent=1))
 json.dump(R, open(f"histoires/sorties/{id_}/controles.json", "w"), ensure_ascii=False, indent=1)  # repris par fiches.py
-refus = (["alerte physique grave"] if int(lot) >= 35 and not R["physique_ok"] else []) + (["cadrage : " + str(R["cadrage"]["graves"]) + " alerte(s) grave(s), " + str(R["cadrage"]["entiers"]) + " plans entiers sur " + str(R["cadrage"]["avec_personnage"])] if int(lot) >= 37 and not R["cadrage"]["objectif_atteint"] else [])
+num = int(lot) if lot.isdigit() else 999  # une vidéo hors lot (« test ») suit les règles les plus récentes
+refus = (["alerte physique grave"] if num >= 35 and not R["physique_ok"] else []) + (["cadrage : " + str(R["cadrage"]["graves"]) + " alerte(s) grave(s), " + str(R["cadrage"]["entiers"]) + " plans entiers sur " + str(R["cadrage"]["avec_personnage"])] if num >= 37 and not R["cadrage"]["objectif_atteint"] else [])
 refus += [f"{pire} flashs par seconde (3 au plus) à {ou[:6]} s"] if pire > 3 else []
 if refus:
     sys.exit("CONTRÔLE REFUSÉ : " + " ; ".join(refus))
