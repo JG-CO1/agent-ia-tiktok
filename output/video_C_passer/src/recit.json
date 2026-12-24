@@ -1,0 +1,293 @@
+{
+  "contenu_ia": true,
+  "fabrication": "locale",
+  "duree_min": 0,
+  "decalage_mots": -0.13,
+  "format": "blocs",
+  "sous_titres_y": 1344,
+  "rendu": "cinema",
+  "voix_multi": true,
+  "mise_en_scene": "passer",
+  "episode": "humour-passer",
+  "id": "humour-passer",
+  "titre": "J'AI UN BOUTON « PASSER » À CÔTÉ DES GENS… J'AI FAIT N'IMPORTE QUOI 😂",
+  "publication": {
+    "titre": "J'ai un bouton « PASSER » à côté des gens… j'ai fait n'importe quoi 😂",
+    "bio": [
+      "Ma tante raconte ses vacances. Et là, à côté de sa tête, y'a un bouton « passer ».",
+      "J'ai tout passé. Même ce qu'il fallait pas."
+    ],
+    "question": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
+    "rappel": "",
+    "hashtags": [
+      "#Shorts",
+      "#Humour",
+      "#Passer",
+      "#Famille",
+      "#Drole",
+      "#Wesh"
+    ]
+  },
+  "premieres_phrases": [
+    {
+      "texte": "Ma tante parle. Et là… y'a un bouton « passer » !",
+      "gardee": true
+    },
+    {
+      "texte": "J'ai passé ma tante. Comme une pub."
+    },
+    {
+      "texte": "J'ai dit oui à un truc. J'sais pas quoi."
+    },
+    {
+      "texte": "« Passer dans cinq secondes. » C'était ma tante."
+    },
+    {
+      "texte": "J'ai loupé un truc. Et y'a pas d'bouton retour."
+    }
+  ],
+  "twist": "Rayan (14 ans, héros) voit apparaître un bouton « passer » à côté de la tête des gens qui parlent, comme sur les pubs. Sa tante raconte ses vacances : passer. La queue à la boulangerie : passer. Le rêve de Kévin : passer. À chaque fois le monde saute d'un coup, et les gens ont changé de place, de coiffure, de saison. Problème : quand tu passes, tu sais pas ce que t'as loupé. Inès lui dit « du coup, c'est oui ! » et il se retrouve sur scène, en collants, avec un tambourin. Puis Papy lui dit un truc. Un truc important : il avait les yeux qui brillaient. Et le doigt est parti tout seul. « Tu peux répéter ? — Ah non. Ça, mon grand, ça se dit qu'une fois. » Pas de bouton retour. Alors il jette le bouton et il écoute tout, même les quatorze jours de vacances : au jour neuf, il y a un lama dans la douche. Chute : il se met enfin à parler de lui à Inès, et à côté de sa propre tête apparaît un bouton… et elle appuie. Aucune moquerie blessante, aucun humour d'autorité.",
+  "cloture": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
+  "queue": 1.5,
+  "mots_jaunes": [
+    "passer",
+    "Passer",
+    "PASSER",
+    "bouton",
+    "tante",
+    "Papy",
+    "lama",
+    "scène"
+  ],
+  "mots_rouges": [
+    "oui",
+    "loupé",
+    "collants",
+    "retour",
+    "PAS",
+    "LAMA"
+  ],
+  "voix_persos": {
+    "rayan": {
+      "voice_id": "R89ZQJowZAEgiPNyC3dQ",
+      "vitesse": 1.12,
+      "stabilite": 0.3,
+      "style": 0.66
+    },
+    "tante": {
+      "voice_id": "McVZB9hVxVSk3Equu8EH",
+      "vitesse": 1.1,
+      "stabilite": 0.32,
+      "style": 0.66
+    },
+    "ines": {
+      "voice_id": "FvmvwvObRqIHojkEGh5N",
+      "vitesse": 1.08,
+      "stabilite": 0.34,
+      "style": 0.6
+    },
+    "papy": {
+      "voice_id": "fEtpdogpDkBrq53KdupV",
+      "vitesse": 1.02,
+      "stabilite": 0.4,
+      "style": 0.5
+    },
+    "kevin": {
+      "voice_id": "xclXfpLYbMIBNgiHTm8S",
+      "vitesse": 1.12,
+      "stabilite": 0.32,
+      "style": 0.62
+    }
+  },
+  "appel_abonne": false,
+  "acceleration": 1.05,
+  "scenes": [
+    {
+      "titre": "Le bouton",
+      "texte": "Ma tante parle. Et là… y'a un bouton « passer » ! Alors, nos vacances. Jour un, six heures du matin…",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Ma tante parle. Et là… y'a un bouton « passer » !",
+          "pause_avant": 0.1
+        },
+        {
+          "qui": "tante",
+          "texte": "Alors, nos vacances. Jour un, six heures du matin…",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "Comme une pub",
+      "texte": "J'te jure ! À côté de sa tête ! Comme sur les pubs ! Passer.",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "J'te jure ! À côté de sa tête ! Comme sur les pubs !",
+          "pause_avant": 0.35
+        },
+        {
+          "qui": "rayan",
+          "texte": "Passer.",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "Le dessert",
+      "texte": "…et c'est là qu'on a perdu la tente ! Elle était déjà au dessert !",
+      "repliques": [
+        {
+          "qui": "tante",
+          "texte": "…et c'est là qu'on a perdu la tente !",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "rayan",
+          "texte": "Elle était déjà au dessert !",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Je passe tout",
+      "texte": "Alors moi, je passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer. J'ai fait un rêve, c'était ma mère, mais en cheval… PASSER !",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Alors moi, je passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer.",
+          "pause_avant": 0.4
+        },
+        {
+          "qui": "kevin",
+          "texte": "J'ai fait un rêve, c'était ma mère, mais en cheval…",
+          "pause_avant": 0.25
+        },
+        {
+          "qui": "rayan",
+          "texte": "PASSER !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "C'est oui",
+      "texte": "Sauf que quand tu passes, tu sais pas ce que t'as loupé. …du coup, c'est oui ! Oui à QUOI ?!",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Sauf que quand tu passes, tu sais pas ce que t'as loupé.",
+          "pause_avant": 0.45
+        },
+        {
+          "qui": "ines",
+          "texte": "…du coup, c'est oui !",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "rayan",
+          "texte": "Oui à QUOI ?!",
+          "pause_avant": 0.35
+        }
+      ]
+    },
+    {
+      "titre": "Les collants",
+      "texte": "Wesh, je suis sur une scène. En collants. Avec un tambourin.",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Wesh, je suis sur une scène. En collants. Avec un tambourin.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Papy",
+      "texte": "Et le soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Et le soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
+          "pause_avant": 0.7
+        }
+      ]
+    },
+    {
+      "titre": "Une fois",
+      "texte": "Papy ? Tu peux répéter ? Ah non. Ça, mon grand, ça se dit qu'une fois.",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Papy ? Tu peux répéter ?",
+          "pause_avant": 0.9
+        },
+        {
+          "qui": "papy",
+          "texte": "Ah non. Ça, mon grand, ça se dit qu'une fois.",
+          "pause_avant": 0.6
+        }
+      ]
+    },
+    {
+      "titre": "Pas de retour",
+      "texte": "J'ai cherché le bouton retour. Y'en a pas, frère. Y'en a PAS.",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "J'ai cherché le bouton retour. Y'en a pas, frère. Y'en a PAS.",
+          "pause_avant": 0.8
+        }
+      ]
+    },
+    {
+      "titre": "J'écoute",
+      "texte": "Alors je l'ai balancé, le bouton. Et ma tante, je l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf… Y'avait un LAMA dans la douche !",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Alors je l'ai balancé, le bouton. Et ma tante, je l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf…",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "tante",
+          "texte": "Y'avait un LAMA dans la douche !",
+          "pause_avant": 0.3
+        }
+      ]
+    },
+    {
+      "titre": "À mon tour",
+      "texte": "Et Inès, je lui ai enfin parlé de moi. Alors moi, ce que j'aime dans la vie, c'est… Passer. Hé !",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Et Inès, je lui ai enfin parlé de moi. Alors moi, ce que j'aime dans la vie, c'est…",
+          "pause_avant": 0.6
+        },
+        {
+          "qui": "ines",
+          "texte": "Passer.",
+          "pause_avant": 0.3
+        },
+        {
+          "qui": "rayan",
+          "texte": "Hé !",
+          "pause_avant": 0.2
+        }
+      ]
+    },
+    {
+      "titre": "La question",
+      "texte": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
+      "repliques": [
+        {
+          "qui": "rayan",
+          "texte": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
+          "pause_avant": 0.7
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+ "titre": "J'ai un bouton « PASSER » à côté des gens… j'ai fait n'importe quoi 😂",
+ "duree_s": 80.38,
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "ips": 30,
+  "video": "H.264",
+  "audio": "AAC"
+ },
+ "mots": 205,
+ "scenes": [
+  {
+   "numero": 1,
+   "titre": "Le bouton",
+   "debut_s": 0,
+   "fin_s": 8.33,
+   "texte": "Ma tante parle. Et là… y'a un bouton « passer » ! Alors, nos vacances. Jour un, six heures du matin…",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Ma tante parle. Et là… y'a un bouton « passer » !",
+     "debut_s": 0.11,
+     "fin_s": 4.31
+    },
+    {
+     "qui": "tante",
+     "texte": "Alors, nos vacances. Jour un, six heures du matin…",
+     "debut_s": 4.18,
+     "fin_s": 8.31
+    }
+   ],
+   "plans": [
+    {
+     "id": "s1p1",
+     "debut_s": 0,
+     "duree_s": 1.34,
+     "image": "la tante en plein récit, bras en croix, bouche grande ouverte ; à côté de sa tête un énorme bouton « PASSER ▸ » rebondit et décompte ; Rayan le découvre"
+    },
+    {
+     "id": "s1p2",
+     "debut_s": 1.34,
+     "duree_s": 0.95,
+     "image": "« y'a un bouton » : il rebondit ; Rayan recule sur son tabouret"
+    },
+    {
+     "id": "s1p3",
+     "debut_s": 2.3,
+     "duree_s": 1.83,
+     "image": "le bouton en grand entre deux têtes : 2… 1…"
+    },
+    {
+     "id": "s1p4",
+     "debut_s": 4.12,
+     "duree_s": 1.9,
+     "image": "« nos vacances ! » : elle raconte à grands gestes, il ne regarde que le bouton"
+    },
+    {
+     "id": "s1p5",
+     "debut_s": 6.03,
+     "duree_s": 2.24,
+     "image": "« jour un, six heures du matin » : l'album s'ouvre ; Rayan bâille derrière sa main"
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Comme une pub",
+   "debut_s": 8.33,
+   "fin_s": 12.81,
+   "texte": "J'te jure ! À côté de sa tête ! Comme sur les pubs ! Passer.",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "J'te jure ! À côté de sa tête ! Comme sur les pubs !",
+     "debut_s": 8.33,
+     "fin_s": 11.92
+    },
+    {
+     "qui": "rayan",
+     "texte": "Passer.",
+     "debut_s": 11.89,
+     "fin_s": 12.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "s2p1",
+     "debut_s": 8.27,
+     "duree_s": 1.04,
+     "image": "« J'te jure ! » : la main sur le cœur, face à nous"
+    },
+    {
+     "id": "s2p2",
+     "debut_s": 9.31,
+     "duree_s": 1.27,
+     "image": "« à côté de sa tête » : elle se penche, le bouton suit ; de l'autre côté, il suit encore"
+    },
+    {
+     "id": "s2p3",
+     "debut_s": 10.58,
+     "duree_s": 1.25,
+     "image": "« comme sur les pubs » : trois, deux, un ; la main entière s'approche"
+    },
+    {
+     "id": "s2p4",
+     "debut_s": 11.83,
+     "duree_s": 0.92,
+     "image": "PASSER : la paume appuie, la bande de vitesse… il fait nuit"
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Le dessert",
+   "debut_s": 12.81,
+   "fin_s": 17.11,
+   "texte": "…et c'est là qu'on a perdu la tente ! Elle était déjà au dessert !",
+   "repliques": [
+    {
+     "qui": "tante",
+     "texte": "…et c'est là qu'on a perdu la tente !",
+     "debut_s": 12.81,
+     "fin_s": 15.04
+    },
+    {
+     "qui": "rayan",
+     "texte": "Elle était déjà au dessert !",
+     "debut_s": 15.05,
+     "fin_s": 17.05
+    }
+   ],
+   "plans": [
+    {
+     "id": "s3p1",
+     "debut_s": 12.75,
+     "duree_s": 2.24,
+     "image": "même cadre, un cran plus tard : la tante a un coup de soleil et une part de tarte ; tout le monde a changé de place ; son bras à lui n'a pas bougé"
+    },
+    {
+     "id": "s3p2",
+     "debut_s": 14.99,
+     "duree_s": 2.06,
+     "image": "« elle était déjà au dessert ! » : il a de la crème sur le nez"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Je passe tout",
+   "debut_s": 17.11,
+   "fin_s": 27.72,
+   "texte": "Alors moi, je passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer. J'ai fait un rêve, c'était ma mère, mais en cheval… PASSER !",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Alors moi, je passe TOUT. La queue à la boulangerie ? Passer. Mes lacets ? Passer.",
+     "debut_s": 17.11,
+     "fin_s": 22.99
+    },
+    {
+     "qui": "kevin",
+     "texte": "J'ai fait un rêve, c'était ma mère, mais en cheval…",
+     "debut_s": 22.91,
+     "fin_s": 26.5
+    },
+    {
+     "qui": "rayan",
+     "texte": "PASSER !",
+     "debut_s": 26.37,
+     "fin_s": 27.53
+    }
+   ],
+   "plans": [
+    {
+     "id": "s4p1",
+     "debut_s": 17.05,
+     "duree_s": 2.06,
+     "image": "la rue bavarde : tout le monde a son bouton ; il avance vers nous, bras ouverts"
+    },
+    {
+     "id": "s4p2",
+     "debut_s": 19.11,
+     "duree_s": 2.06,
+     "image": "la queue à la boulangerie : PASSER ; il est premier, six baguettes dans les bras"
+    },
+    {
+     "id": "s4p3",
+     "debut_s": 21.16,
+     "duree_s": 1.69,
+     "image": "ses lacets : PASSER ; noués l'un à l'autre, il part à la renverse"
+    },
+    {
+     "id": "s4p4",
+     "debut_s": 22.85,
+     "duree_s": 1.26,
+     "image": "le banc : Kévin raconte son rêve ; un bouton l'attend aussi"
+    },
+    {
+     "id": "s4p5",
+     "debut_s": 24.11,
+     "duree_s": 2.21,
+     "image": "« c'était ma mère, mais en cheval » : il galope sur place"
+    },
+    {
+     "id": "s4p6",
+     "debut_s": 26.31,
+     "duree_s": 1.34,
+     "image": "PASSER ! : il fait nuit, Kévin est rentré, il reste son bonnet"
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "C'est oui",
+   "debut_s": 27.72,
+   "fin_s": 34.87,
+   "texte": "Sauf que quand tu passes, tu sais pas ce que t'as loupé. …du coup, c'est oui ! Oui à QUOI ?!",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Sauf que quand tu passes, tu sais pas ce que t'as loupé.",
+     "debut_s": 27.72,
+     "fin_s": 31.16
+    },
+    {
+     "qui": "ines",
+     "texte": "…du coup, c'est oui !",
+     "debut_s": 31.13,
+     "fin_s": 32.9
+    },
+    {
+     "qui": "rayan",
+     "texte": "Oui à QUOI ?!",
+     "debut_s": 32.98,
+     "fin_s": 34.52
+    }
+   ],
+   "plans": [
+    {
+     "id": "s5p1",
+     "debut_s": 27.66,
+     "duree_s": 3.41,
+     "image": "Inès lui explique quelque chose ; il passe ; elle applaudit, ses amis aussi, l'affiche dit TROUVÉ"
+    },
+    {
+     "id": "s5p2",
+     "debut_s": 31.07,
+     "duree_s": 1.86,
+     "image": "« du coup, c'est oui ! »"
+    },
+    {
+     "id": "s5p3",
+     "debut_s": 32.92,
+     "duree_s": 1.89,
+     "image": "« oui à QUOI ?! »"
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Les collants",
+   "debut_s": 34.87,
+   "fin_s": 39.57,
+   "texte": "Wesh, je suis sur une scène. En collants. Avec un tambourin.",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Wesh, je suis sur une scène. En collants. Avec un tambourin.",
+     "debut_s": 34.87,
+     "fin_s": 39.23
+    }
+   ],
+   "plans": [
+    {
+     "id": "s6p1",
+     "debut_s": 34.81,
+     "duree_s": 1.07,
+     "image": "le rideau s'ouvre d'un coup, le projecteur claque, les confettis tombent : Rayan en collants étoilés"
+    },
+    {
+     "id": "s6p2",
+     "debut_s": 35.88,
+     "duree_s": 1.14,
+     "image": "« sur une scène » : trois cents personnes le regardent"
+    },
+    {
+     "id": "s6p3",
+     "debut_s": 37.02,
+     "duree_s": 1.22,
+     "image": "« en collants » : des chaussures dorées jusqu'au visage"
+    },
+    {
+     "id": "s6p4",
+     "debut_s": 38.24,
+     "duree_s": 1.28,
+     "image": "un tambourin… silence ; un grelot tombe ; une dame applaudit une fois"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Papy",
+   "debut_s": 39.57,
+   "fin_s": 47.44,
+   "texte": "Et le soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Et le soir, y'a papy qui m'a dit un truc. Il avait les yeux qui brillaient. Et mon doigt… il est parti tout seul.",
+     "debut_s": 39.57,
+     "fin_s": 46.9
+    }
+   ],
+   "plans": [
+    {
+     "id": "s7p1",
+     "debut_s": 39.51,
+     "duree_s": 2.67,
+     "image": "le soir, chez Papy : la lampe, le vieux plaid ; il se tourne vers Rayan et pose sa main sur la sienne"
+    },
+    {
+     "id": "s7p2",
+     "debut_s": 42.18,
+     "duree_s": 1.98,
+     "image": "deux visages, ses yeux brillent"
+    },
+    {
+     "id": "s7p3",
+     "debut_s": 44.16,
+     "duree_s": 3.22,
+     "image": "« mon doigt est parti tout seul » : la main monte, le bouton… Papy regarde la télé, le thé est froid"
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Une fois",
+   "debut_s": 47.44,
+   "fin_s": 53.73,
+   "texte": "Papy ? Tu peux répéter ? Ah non. Ça, mon grand, ça se dit qu'une fois.",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Papy ? Tu peux répéter ?",
+     "debut_s": 47.44,
+     "fin_s": 49.44
+    },
+    {
+     "qui": "papy",
+     "texte": "Ah non. Ça, mon grand, ça se dit qu'une fois.",
+     "debut_s": 49.77,
+     "fin_s": 53.21
+    }
+   ],
+   "plans": [
+    {
+     "id": "s8p1",
+     "debut_s": 47.38,
+     "duree_s": 2.32,
+     "image": "« Papy ? Tu peux répéter ? »"
+    },
+    {
+     "id": "s8p2",
+     "debut_s": 49.71,
+     "duree_s": 1.3,
+     "image": "Papy, doucement : « ah non »"
+    },
+    {
+     "id": "s8p3",
+     "debut_s": 51,
+     "duree_s": 1.56,
+     "image": "sa main sur l'épaule de Rayan"
+    },
+    {
+     "id": "s8p4",
+     "debut_s": 52.56,
+     "duree_s": 1.1,
+     "image": "« qu'une fois »"
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Pas de retour",
+   "debut_s": 53.73,
+   "fin_s": 58.26,
+   "texte": "J'ai cherché le bouton retour. Y'en a pas, frère. Y'en a PAS.",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "J'ai cherché le bouton retour. Y'en a pas, frère. Y'en a PAS.",
+     "debut_s": 53.73,
+     "fin_s": 58.01
+    }
+   ],
+   "plans": [
+    {
+     "id": "s9p1",
+     "debut_s": 53.67,
+     "duree_s": 1.68,
+     "image": "il cherche derrière le canapé"
+    },
+    {
+     "id": "s9p2",
+     "debut_s": 55.34,
+     "duree_s": 1.18,
+     "image": "sous le plaid"
+    },
+    {
+     "id": "s9p3",
+     "debut_s": 56.52,
+     "duree_s": 1.68,
+     "image": "y'en a PAS : il n'y a que PASSER ; il l'attrape"
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "J'écoute",
+   "debut_s": 58.26,
+   "fin_s": 68.18,
+   "texte": "Alors je l'ai balancé, le bouton. Et ma tante, je l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf… Y'avait un LAMA dans la douche !",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Alors je l'ai balancé, le bouton. Et ma tante, je l'ai écoutée. Les quatorze jours. Et tu sais quoi ? Au jour neuf…",
+     "debut_s": 58.26,
+     "fin_s": 65.67
+    },
+    {
+     "qui": "tante",
+     "texte": "Y'avait un LAMA dans la douche !",
+     "debut_s": 65.63,
+     "fin_s": 67.86
+    }
+   ],
+   "plans": [
+    {
+     "id": "s10p1",
+     "debut_s": 58.2,
+     "duree_s": 0.84,
+     "image": "il le jette par la fenêtre"
+    },
+    {
+     "id": "s10p2",
+     "debut_s": 59.04,
+     "duree_s": 1.3,
+     "image": "le bouton rebondit sur le toit d'un camion, « OBJETS PERDUS », et s'en va"
+    },
+    {
+     "id": "s10p3",
+     "debut_s": 60.33,
+     "duree_s": 1.75,
+     "image": "chez la tante, un dimanche : cette fois il écoute, le menton dans les mains"
+    },
+    {
+     "id": "s10p4",
+     "debut_s": 62.09,
+     "duree_s": 2.34,
+     "image": "« les quatorze jours » : les photos défilent"
+    },
+    {
+     "id": "s10p5",
+     "debut_s": 64.42,
+     "duree_s": 1.15,
+     "image": "« au jour neuf… » : elle lui tend l'album"
+    },
+    {
+     "id": "s10p6",
+     "debut_s": 65.57,
+     "duree_s": 2.55,
+     "image": "la photo prend vie : bonnet de bain, rideau de douche, et un lama très digne"
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "À mon tour",
+   "debut_s": 68.18,
+   "fin_s": 76.26,
+   "texte": "Et Inès, je lui ai enfin parlé de moi. Alors moi, ce que j'aime dans la vie, c'est… Passer. Hé !",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Et Inès, je lui ai enfin parlé de moi. Alors moi, ce que j'aime dans la vie, c'est…",
+     "debut_s": 68.18,
+     "fin_s": 74.14
+    },
+    {
+     "qui": "ines",
+     "texte": "Passer.",
+     "debut_s": 74.11,
+     "fin_s": 75.11
+    },
+    {
+     "qui": "rayan",
+     "texte": "Hé !",
+     "debut_s": 74.98,
+     "fin_s": 75.91
+    }
+   ],
+   "plans": [
+    {
+     "id": "s11p1",
+     "debut_s": 68.12,
+     "duree_s": 2.86,
+     "image": "au coucher du soleil, Rayan parle de lui, la main sur le cœur ; Inès l'écoute"
+    },
+    {
+     "id": "s11p2",
+     "debut_s": 70.98,
+     "duree_s": 2.06,
+     "image": "à côté de SA tête, un bouton apparaît ; il ne le voit pas ; Inès, si"
+    },
+    {
+     "id": "s11p3",
+     "debut_s": 73.04,
+     "duree_s": 3.16,
+     "image": "« Passer. » : c'est l'hiver, il parle encore"
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "La question",
+   "debut_s": 76.26,
+   "fin_s": 79.35,
+   "texte": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
+   "repliques": [
+    {
+     "qui": "rayan",
+     "texte": "Et toi, frérot, tu passerais quoi, dans ta journée ?",
+     "debut_s": 76.26,
+     "fin_s": 79.1
+    }
+   ],
+   "plans": [
+    {
+     "id": "s12p1",
+     "debut_s": 76.2,
+     "duree_s": 0.99,
+     "image": "« Et toi, frérot ? » : derrière lui, Papy raconte, Inès écoute"
+    },
+    {
+     "id": "s12p2",
+     "debut_s": 77.19,
+     "duree_s": 3.16,
+     "image": "le bouton arrive tout près de nous, 3, 2, 1… il le repousse de la main, sans nous quitter des yeux"
+    }
+   ]
+  }
+ ],
+ "question_finale": "Et toi, frérot, tu passerais quoi, dans ta journée ?"
+}
