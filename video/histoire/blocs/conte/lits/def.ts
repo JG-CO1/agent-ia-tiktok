@@ -82,5 +82,5 @@ const sujets = (d: Donnees, T: number) => !LIT_JOUE.includes(seg(d, T)) ? [] : O
   const s = id === "voisin" ? DOUBLE : JUMEAU_I, M = matLit(l!), w = s.w / 2 + 0.1, q = Math.abs(Math.sin(l!.ry)), r = Math.abs(Math.cos(l!.ry)), h = (x: number, y: number, z: number): V3 => [x * r + z * q, y, x * q + z * r];
   return { id: `lit-${id}`, boites: [{ c: pt(M, [0, 1.1, s.l / 2]), h: h(w, 0.6, 0.12) }, { c: pt(M, [0, 0.7, 0]), h: h(w, 0.2, 0.3) }, { c: pt(M, [0, 0.7, -s.l / 2]), h: h(w, 0.6, 0.12) }] };
 });
-export const DEF: DefMonde<Donnees> = { sujets, acteurs, lieu: (d, T) => LIEU[seg(d, T)], fixe, mobile, effets, lumiere, accroche: ["MON LIT", "S'EST ENVOLÉ"], jaune: [1], yAccroche: 0.15 };
+export const DEF: DefMonde<Donnees> = { sujets, acteurs, lieu: (d, T) => LIEU[seg(d, T)], fixe, mobile, effets, lumiere, accroche: ["IL REDESCEND", "PAS ?!"], jaune: [1], yAccroche: 0.15 };
 export { FEN, MUR_Z };

@@ -2,8 +2,105 @@
  "lot": 40,
  "regle": 25,
  "videos": {
-  "mur-ballon": {"n": "94", "dossier": "video_A_mur", "fichier": "VIDEO_A_MUR_BALLON.mp4", "lettre": "A", "debutTitre": "Derrière ce mur", "rappel": "Règle n°26 de la ville demain sur la chaîne.", "motsMin": 180},
-  "regle-mer": {"n": "95", "dossier": "video_B_regle_25", "fichier": "VIDEO_B_REGLE_25.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°26 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 190, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°26."},
-  "humour-objets": {"n": "96", "dossier": "video_C_objets", "fichier": "VIDEO_C_OBJETS.mp4", "lettre": "C", "debutTitre": "Dans ma ville, les objets", "rappel": "", "motsMin": 140}
+  "mur-ballon": {
+   "n": "94",
+   "dossier": "video_A_mur",
+   "fichier": "VIDEO_A_MUR_BALLON.mp4",
+   "lettre": "A",
+   "debutTitre": "Derrière ce mur",
+   "rappel": "Règle n°26 de la ville demain sur la chaîne.",
+   "motsMin": 180,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un ballon énorme en équilibre sur la crête d'un mur, un garçon d'un côté, deux gros gants de l'autre",
+      "mouvement": "le ballon arrive sur la caméra puis retombe du côté du garçon",
+      "son": "ballon frappé à 0,0 s, puis rebond",
+      "bandeau": "QUI RENVOIE ?"
+     },
+     {
+      "image": "un ballon crevé, recousu avec une étoile bleue",
+      "mouvement": "il tombe du ciel et roule jusqu'aux pieds du garçon",
+      "son": "rebond mou, silence",
+      "bandeau": "QUI L'A RÉPARÉ ?"
+     },
+     {
+      "image": "un score peint à la craie : MOI 0, MUR 312",
+      "mouvement": "un trait de craie s'ajoute tout seul",
+      "son": "craie sur la brique",
+      "bandeau": "LE MUR GAGNE"
+     }
+    ],
+    "pourquoi": "voir les deux côtés du mur dès la première image fait comprendre qu'il y a quelqu'un, sans dire qui."
+   }
+  },
+  "regle-mer": {
+   "n": "95",
+   "dossier": "video_B_regle_25",
+   "fichier": "VIDEO_B_REGLE_25.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°26 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 190,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°26.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "la mer, debout sur le paillasson, sonne à la porte ; une fille cache un coquillage dans son dos",
+      "mouvement": "la vague se penche dans l'entrée, le poisson regarde la fille",
+      "son": "cloche de la porte et gerbe d'eau à 0,0 s",
+      "bandeau": "QUI SONNE COMME ÇA ?"
+     },
+     {
+      "image": "la mer fait la queue à la boulangerie, ticket numéro 25",
+      "mouvement": "la file avance, elle déborde sur le carrelage",
+      "son": "clochette, clapotis",
+      "bandeau": "ELLE ATTEND SON TOUR"
+     },
+     {
+      "image": "une bouteille avec une lettre revient toute seule jusqu'à la porte",
+      "mouvement": "elle tape contre le bois, trois fois",
+      "son": "verre contre bois",
+      "bandeau": "ELLE A RÉPONDU"
+     }
+    ],
+    "pourquoi": "la mer qui sonne est l'image la plus folle et la plus simple ; la boulangerie devient le gag du milieu, la bouteille reste pour l'émotion."
+   }
+  },
+  "humour-objets": {
+   "n": "96",
+   "dossier": "video_C_objets",
+   "fichier": "VIDEO_C_OBJETS.mp4",
+   "lettre": "C",
+   "debutTitre": "Dans ma ville, les objets",
+   "rappel": "",
+   "motsMin": 140,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un frigo rouge, bras croisés et sourcils froncés, gronde une fille en pleine nuit",
+      "mouvement": "il claque sa porte et avance sur elle",
+      "son": "porte de frigo qui claque à 0,0 s",
+      "bandeau": "QUI A PARLÉ ?!"
+     },
+     {
+      "image": "une chaussette dressée hors du panier à linge accuse quelqu'un du doigt",
+      "mouvement": "elle se déplie comme un serpent",
+      "son": "élastique qui se tend",
+      "bandeau": "OÙ EST MA SŒUR ?"
+     },
+     {
+      "image": "un salon plein de meubles en cercle, une chaise vide au milieu",
+      "mouvement": "ils se tournent tous en même temps",
+      "son": "bois qui grince",
+      "bandeau": "RÉUNION : ELLE"
+     }
+    ],
+    "pourquoi": "tout le monde a déjà ouvert un frigo pour rien : le reproche fait rire tout de suite ; la réunion garde sa place au milieu."
+   }
+  }
  }
 }

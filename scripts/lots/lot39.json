@@ -2,8 +2,105 @@
  "lot": 39,
  "regle": 24,
  "videos": {
-  "metro-petit-dej": {"n": "91", "dossier": "video_A_metro", "fichier": "VIDEO_A_METRO_PETIT_DEJ.mp4", "lettre": "A", "debutTitre": "Avec papa", "rappel": "Règle n°25 de la ville demain sur la chaîne.", "motsMin": 190},
-  "regle-lits": {"n": "92", "dossier": "video_B_regle_24", "fichier": "VIDEO_B_REGLE_24.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°25 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 190, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°25."},
-  "humour-hoquet": {"n": "93", "dossier": "video_C_hoquet", "fichier": "VIDEO_C_HOQUET.mp4", "lettre": "C", "debutTitre": "À chaque hoquet", "rappel": "", "motsMin": 140}
+  "metro-petit-dej": {
+   "n": "91",
+   "dossier": "video_A_metro",
+   "fichier": "VIDEO_A_METRO_PETIT_DEJ.mp4",
+   "lettre": "A",
+   "debutTitre": "Avec papa",
+   "rappel": "Règle n°25 de la ville demain sur la chaîne.",
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un homme attablé sur un quai noir trinque avec une fille à travers la vitre d'un métro lancé à pleine vitesse",
+      "mouvement": "les deux bols se cognent dès la première image, la rame continue, le quai file",
+      "son": "choc de porcelaine et souffle de la rame à 0,0 s",
+      "bandeau": "TCHIN… À 60 KM/H ?!"
+     },
+     {
+      "image": "une station fermée, vue depuis la rame : au milieu du noir, une seule table avec une nappe",
+      "mouvement": "la rame ralentit à peine, la lampe de la table s'allume",
+      "son": "freins au loin, puis un clic de lampe",
+      "bandeau": "QUI MANGE ICI ?"
+     },
+     {
+      "image": "un croissant collé à la vitre d'un métro, côté extérieur",
+      "mouvement": "il glisse le long de la vitre, une main essaie de le suivre",
+      "son": "crissement sur le verre",
+      "bandeau": "IL EST TOMBÉ D'OÙ ?"
+     }
+    ],
+    "pourquoi": "trinquer à travers la vitre dit tout sans un mot : ils s'aiment et ils n'ont pas le temps ; la question « pourquoi là ? » attend la suite."
+   }
+  },
+  "regle-lits": {
+   "n": "92",
+   "dossier": "video_B_regle_24",
+   "fichier": "VIDEO_B_REGLE_24.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°25 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 190,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°25.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un garçon furieux s'accroche à son lit qui vole au-dessus des toits enneigés, la couette bat comme des ailes",
+      "mouvement": "le lit arrache une cheminée et plonge entre les maisons, la caméra plonge avec lui",
+      "son": "briques qui éclatent et coup de vent à 0,0 s",
+      "bandeau": "IL REDESCEND PAS ?!"
+     },
+     {
+      "image": "une vieille dame boit son thé dans son lit, assise sur un nuage",
+      "mouvement": "un pigeon se pose sur la théière, elle ne bouge pas",
+      "son": "tasse contre soucoupe, vent",
+      "bandeau": "DEPUIS MARDI"
+     },
+     {
+      "image": "une rue la nuit, vue d'en bas : des dizaines de lits passent dans le ciel",
+      "mouvement": "ils passent un par un devant la lune",
+      "son": "draps qui claquent",
+      "bandeau": "CHAQUE NUIT ?!"
+     }
+    ],
+    "pourquoi": "la colère qui fait décoller se comprend d'un coup d'œil ; la dame au nuage arrive plus tard comme un gag."
+   }
+  },
+  "humour-hoquet": {
+   "n": "93",
+   "dossier": "video_C_hoquet",
+   "fichier": "VIDEO_C_HOQUET.mp4",
+   "lettre": "C",
+   "debutTitre": "À chaque hoquet",
+   "rappel": "",
+   "motsMin": 140,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un repas de famille figé en plein vol : la sauce, les petits pois et le chat sont suspendus en l'air",
+      "mouvement": "la caméra sort de l'assiette et découvre toute la table arrêtée, seul Noé bouge",
+      "son": "hoquet et arrêt net de tous les bruits à 0,0 s",
+      "bandeau": "HIC = PAUSE"
+     },
+     {
+      "image": "une cuillère de purée ressort de la bouche de mamie et retourne dans l'assiette",
+      "mouvement": "tout le repas part en arrière",
+      "son": "bande qu'on rembobine",
+      "bandeau": "RETOUR ARRIÈRE ?!"
+     },
+     {
+      "image": "un garçon tient une télécommande, son ventre porte une touche « lecture »",
+      "mouvement": "la touche clignote à chaque hoquet",
+      "son": "clic, hoquet, clic",
+      "bandeau": "QUI A APPUYÉ ?"
+     }
+    ],
+    "pourquoi": "l'arrêt total donne la règle du jeu en une seconde, et la marche arrière reste une surprise."
+   }
+  }
  }
 }

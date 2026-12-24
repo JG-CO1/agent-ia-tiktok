@@ -173,4 +173,4 @@ function lumiere(d: Donnees, T: number, ou0: string): Eclairage {
   void borne;
 }
 
-export const DEF: DefMonde<Donnees> = { lieu, fixe: (ou) => fixe(ou), acteurs: gens, mobile, effets: (d, T, cam, ou) => effets(d, T, cam, nu(ou)), lumiere, accroche: ["2 SECONDES", "PAR JOUR"], jaune: [0], yAccroche: 0.13 };
+export const DEF: DefMonde<Donnees> = { lieu, fixe: (ou) => fixe(ou), acteurs: gens, mobile, effets: (d, T, cam, ou) => effets(d, T, cam, nu(ou)), lumiere, accroche: ["TCHIN…", "À 60 KM/H ?!"], jaune: [0], yAccroche: 0.13 };

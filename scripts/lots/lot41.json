@@ -2,8 +2,81 @@
  "lot": 41,
  "regle": 26,
  "videos": {
-  "planetarium-mamie": {"n": "97", "dossier": "video_A_planetarium", "fichier": "VIDEO_A_PLANETARIUM_MAMIE.mp4", "lettre": "A", "debutTitre": "Ma mamie dévisse", "rappel": "Règle n°27 de la ville demain sur la chaîne.", "motsMin": 190},
-  "regle-telephone": {"n": "98", "dossier": "video_B_regle_26", "fichier": "VIDEO_B_REGLE_26.mp4", "lettre": "B", "debutTitre": "Dans ma ville, il est interdit de", "rappel": "Règle n°27 demain : abonne-toi pour devenir habitant de la ville.", "motsMin": 185, "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°27."},
-  "humour-soustitres": {"n": "99", "dossier": "video_C_soustitres", "fichier": "VIDEO_C_SOUSTITRES.mp4", "lettre": "C", "debutTitre": "J'ai des sous-titres", "rappel": "", "motsMin": 115}
+  "planetarium-mamie": {
+   "n": "97",
+   "dossier": "video_A_planetarium",
+   "fichier": "VIDEO_A_PLANETARIUM_MAMIE.mp4",
+   "lettre": "A",
+   "debutTitre": "Ma mamie dévisse",
+   "rappel": "Règle n°27 de la ville demain sur la chaîne.",
+   "motsMin": 190,
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "une vieille dame dévisse une énorme étoile dans un ciel de nuit",
+      "mouvement": "l'étoile tourne, s'éteint, un morceau de ciel devient noir ; la caméra recule et découvre l'échelle",
+      "son": "verre qu'on dévisse à 0,0 s, puis ampoule qui claque",
+      "bandeau": "QUI ÉTEINT LE CIEL ?!"
+     },
+     {
+      "image": "une étoile seule porte une étiquette : « PAS CELLE-LÀ »",
+      "mouvement": "une main d'enfant s'approche, une autre l'arrête",
+      "son": "papier qui frotte",
+      "bandeau": "NE LA TOUCHE PAS"
+     },
+     {
+      "image": "une salle pleine de gens dans le noir complet",
+      "mouvement": "les téléphones s'allument un par un et font un ciel",
+      "son": "murmures, puis petits clics",
+      "bandeau": "PANNE DE CIEL"
+     }
+    ],
+    "pourquoi": "dévisser une étoile est impossible et se comprend sans texte ; la panne reste pour le moment fort."
+   }
+  },
+  "regle-telephone": {
+   "n": "98",
+   "dossier": "video_B_regle_26",
+   "fichier": "VIDEO_B_REGLE_26.mp4",
+   "lettre": "B",
+   "debutTitre": "Dans ma ville, il est interdit de",
+   "rappel": "Règle n°27 demain : abonne-toi pour devenir habitant de la ville.",
+   "motsMin": 185,
+   "appel": "Abonne-toi, et t'es d'la ville. Demain, règle n°27.",
+   "ouvertures": {
+    "gardee": 1,
+    "idees": [
+     {
+      "image": "un père dort debout dans sa cuisine, un téléphone jaune scotché à l'oreille, la barbe prise dans le fil",
+      "mouvement": "la caméra fonce vers lui, le fil se tend, la bulle de sommeil gonfle",
+      "son": "sonnerie coupée net à 0,0 s, ronflement",
+      "bandeau": "IL RACCROCHE JAMAIS ?!"
+     },
+     {
+      "image": "un combiné jaune posé dans le noir, un œil regarde par l'écouteur",
+      "mouvement": "il cligne, une main sort par le trou",
+      "son": "souffle dans le combiné",
+      "bandeau": "QUI RÉPOND ?"
+     },
+     {
+      "image": "deux maisons reliées par un fil de téléphone qui traverse toute la ville",
+      "mouvement": "le fil se tend d'un coup, les deux maisons bougent",
+      "son": "corde qui vibre",
+      "bandeau": "PERSONNE LÂCHE"
+     }
+    ],
+    "pourquoi": "l'homme et son téléphone depuis des années font rire et posent la question « à qui il parle ? » ; l'œil dans le combiné est gardé pour le milieu."
+   }
+  },
+  "humour-soustitres": {
+   "n": "99",
+   "dossier": "video_C_soustitres",
+   "fichier": "VIDEO_C_SOUSTITRES.mp4",
+   "lettre": "C",
+   "debutTitre": "J'ai des sous-titres",
+   "rappel": "",
+   "motsMin": 115
+  }
  }
 }
