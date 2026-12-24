@@ -36,8 +36,8 @@ Production lot après lot, une longue entre chaque lot. **Depuis le 24 décembre
 | L1 | Interdit de tourner le dos à la mer | texte complet écrit (8 433 signes, environ 9 min 09, 6 chapitres) ; décor à suivre | voix : environ 3 700 crédits ElevenLabs, en attente de recharge |
 | L2 | Le cimetière où les morts refusent leur enterrement | texte complet écrit (7 189 signes, environ 8 min 10, 6 chapitres) ; décor à suivre | voix : environ 3 200 crédits ElevenLabs, en attente de recharge |
 | L3 | Bakoutoubo | texte complet écrit (8 268 signes, environ 9 min 30, 6 chapitres, 5 voix féminines) ; mise en scène et décor à suivre | voix : environ 3 650 crédits ElevenLabs, en attente de recharge |
-| L4 | Les masques qui changent | à écrire | voix : quota ElevenLabs |
-| L5 | Tout ce qu'on trouve devient à soi | à écrire | voix : quota ElevenLabs |
+| L4 | Les masques qui changent | texte complet écrit (environ 7 500 signes, environ 8 min 15, 6 chapitres) ; mise en scène et décor à suivre | voix : environ 3 300 crédits ElevenLabs, en attente de recharge |
+| L5 | Tout ce qu'on trouve devient à soi | texte complet écrit (environ 7 550 signes, environ 8 min 25, 6 chapitres) ; mise en scène et décor à suivre | voix : environ 3 330 crédits ElevenLabs, en attente de recharge |
 | suite | la statue, le mur qui cachait maman, les règles les plus vues, puis les hits récents | à écrire | voix : quota ElevenLabs |
 
 ## Crédits ElevenLabs et ordre de reprise des voix (24 décembre 2026)
