@@ -304,6 +304,8 @@ import { PLANETARIUM } from "./conte/planetarium/Decor";
 import { sonsPlanetarium } from "./conte/planetarium/sons";
 import { BUS } from "./conte/bus/Decor";
 import { sonsBus } from "./conte/bus/sons";
+import { ASCENSEUR } from "./conte/ascenseur/Decor";
+import { sonsAscenseur } from "./conte/ascenseur/sons";
 import { RADIO } from "./conte/radio/Decor";
 import { sonsRadio } from "./conte/radio/sons";
 import { preparerAtelier } from "./conte/atelier/temps";
@@ -435,6 +437,7 @@ export const SCENES: Record<string, MiseEnScene> = {
   pull: { ...PULL, sons: sonsPull, preparer: preparerAtelier },
   planetarium: { ...PLANETARIUM, sons: sonsPlanetarium, preparer: preparerAtelier },
   bus: { ...BUS, sons: sonsBus, preparer: preparerAtelier },
+  ascenseur: { ...ASCENSEUR, sons: sonsAscenseur, preparer: preparerAtelier },
   radio: { ...RADIO, sons: sonsRadio, preparer: preparerAtelier },
   batterie: { ...BATTERIE, sons: sonsBatterie, preparer: preparerAtelier },
   gps: { ...GPS, sons: sonsGps, preparer: preparerAtelier },

@@ -111,7 +111,7 @@ const cab = (L: ListeO): void => { coque(L, 1, true); pan(L); };
 export function fixe(ou: string): ListeO {
   const v = memo.get(ou); if (v) return v; const L = liste(), nuit = ou.endsWith("!"), o = (nuit ? ou.slice(0, -1) : ou) as Lieu;
   if (o === "devant") { cab(L); bx(L, [0, -0.15, 1.3], [5.0, 0.3, 2.0], "#6A3A22", "parquet", undefined, null, undefined, "sol"); }
-  else if (o === "cab" || o === "chateau") { cab(L); facade(L, COUL.x, COUL.h, "#E8C48A"); couloir(L, 0, COUL.l, nuit); plante(L, PLANTE, 1.9, 0, "#D8683A", 1); plante(L, [-2.3, 0, 1.2], 1.6, 0, "#2E8A8A", 3); plante(L, [-2.2, 0, 13.4], 1.7, 0, "#D8A828", 4); plante(L, [2.2, 0, 17.6], 1.6, 0, "#8A5AB8", 6); if (o === "chateau") chateau(L); }
+  else if (o === "cab" || o === "chateau" || o === "lasso") { cab(L); facade(L, COUL.x, COUL.h, "#E8C48A"); couloir(L, 0, COUL.l, nuit); if (o === "lasso") plante(L, PLANTE, 1.9, 0, "#D8683A", 1); plante(L, [-2.3, 0, 1.2], 1.6, 0, "#2E8A8A", 3); plante(L, [-2.2, 0, 13.4], 1.7, 0, "#D8A828", 4); plante(L, [2.2, 0, 17.6], 1.6, 0, "#8A5AB8", 6); if (o === "chateau") chateau(L); }
   else if (o === "fond") { coque(L, 1, false); facade(L, COUL.x, COUL.h, "#E8C48A"); couloir(L, 0, COUL.l, nuit); }
   else if (o === "hall") { cab(L); hall(L); }
   else if (o === "cabane") cabane(L);

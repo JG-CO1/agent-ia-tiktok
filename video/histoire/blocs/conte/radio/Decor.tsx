@@ -20,7 +20,6 @@ void main() {
   float dent = 0.10 * abs(fract(vU.y * 5.0) - 0.5) + 0.03 * abs(fract(vU.y * 13.0 + 0.3) - 0.5);
   if (vU.z < dent) discard;
   float u = vU.x; bool dedans = u > 0.0 && u < 1.0;
-  if (!gl_FrontFacing) u = 1.0 - u;
   float encre = 0.0;
   if (dedans) { vec2 q = vec2(u * vR.y, 1.0 - (vU.w - 0.5 + (1.0 - vU.y)) / 8.0); encre = 1.0 - texture2D(uT, q).r; }
   float face = abs(dot(normalize(vN), normalize(vP)));
@@ -31,17 +30,18 @@ void main() {
 }`;
 /** Écrit toutes les bandes dans un seul tampon (réservé une fois, agrandi si besoin). */
 function remplir(g: THREE.BufferGeometry, R: Ruban[]): void {
-  let nv = 0, ni = 0; for (const r of R) { nv += r.P.length * 2; ni += (r.P.length - 1) * 6; }
+  let nv = 0, ni = 0; for (const r of R) { nv += r.P.length * 4; ni += (r.P.length - 1) * 12; }
   const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), u = new Float32Array(nv * 4), q = new Float32Array(nv * 2), ix = new Uint32Array(ni); let a = 0, b = 0;
   for (const r of R) {
     const n = r.P.length, tot = r.S[n - 1], w = LIGNES[r.rang].w / LA;
     for (let i = 0; i < n; i++) {
       const p = r.P[i], W = r.W[i], A = r.P[Math.max(0, i - 1)], B = r.P[Math.min(n - 1, i + 1)], t: V3 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], N: V3 = [t[1] * W[2] - t[2] * W[1], t[2] * W[0] - t[0] * W[2], t[0] * W[1] - t[1] * W[0]], l = Math.hypot(...N) || 1;
       const s = (r.S[i] - r.t0) / r.lt;
-      for (let k = 0; k < 2; k++) { const j = a + i * 2 + k, h = (k - 0.5) * r.h; for (let c = 0; c < 3; c++) { pos[j * 3 + c] = p[c] + W[c] * h; nor[j * 3 + c] = N[c] / l; } u.set([s, k, Math.min(r.S[i], tot - r.S[i]) / r.h, r.rang + 0.5], j * 4); q.set([r.lum, w], j * 2); }
-      if (i < n - 1) { const j = a + i * 2; ix.set([j, j + 2, j + 1, j + 1, j + 2, j + 3], b); b += 6; }
+      // deux faces distinctes (endroit, envers) : chacune a sa normale vers l'œil (sinon l'ombre de contact du décor se dessine sur le papier) et son texte à l'endroit
+      for (let f = 0; f < 2; f++) for (let k = 0; k < 2; k++) { const j = a + i * 4 + f * 2 + k, h = (k - 0.5) * r.h; for (let c = 0; c < 3; c++) { pos[j * 3 + c] = p[c] + W[c] * h; nor[j * 3 + c] = ((f ? -1 : 1) * N[c]) / l; } u.set([f ? 1 - s : s, k, Math.min(r.S[i], tot - r.S[i]) / r.h, r.rang + 0.5], j * 4); q.set([r.lum, w], j * 2); }
+      if (i < n - 1) { const j = a + i * 4, z = j + 2; ix.set([j, j + 4, j + 1, j + 1, j + 4, j + 5, z, z + 1, z + 4, z + 1, z + 5, z + 4], b); b += 12; }
     }
-    a += n * 2;
+    a += n * 4;
   }
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setAttribute("aU", new THREE.BufferAttribute(u, 4)); g.setAttribute("aR", new THREE.BufferAttribute(q, 2)); g.setIndex(new THREE.BufferAttribute(ix, 1)); void HA;
 }
@@ -53,7 +53,7 @@ const deplier = (R: Ruban[]): Ruban[] => R.flatMap((r) => {
   } return out;
 });
 const Bandes: React.FC<{ d: Donnees; T: number; cam: V3 }> = ({ d, T, cam }) => {
-  const m = useMemo(() => { const x = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, fog: false, uniforms: { uT: { value: texBandes() } } })); x.frustumCulled = false; x.castShadow = false; return x; }, []);
+  const m = useMemo(() => { const x = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.FrontSide, fog: false, uniforms: { uT: { value: texBandes() } } })); x.frustumCulled = false; x.castShadow = false; return x; }, []);
   const R = useMemo(() => deplier(rubans(d, T, cam)).filter((r) => r.P.length > 1), [d, T, cam]);
   useLayoutEffect(() => { remplir(m.geometry, R); m.visible = R.length > 0; }, [m, R]);
   useEffect(() => () => { m.geometry.dispose(); (m.material as THREE.Material).dispose(); }, [m]);

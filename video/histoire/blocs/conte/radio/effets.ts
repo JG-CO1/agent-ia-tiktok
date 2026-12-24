@@ -57,7 +57,7 @@ function anneau(L: ListeO, p: V3, r: number, o: number, rx = -PI / 2): void { co
 export function vie(d: Donnees, T: number, cam: { pos: V3; look: V3; fov: number }, ou: string): ListeO {
   const L = liste(), c = cam.pos;
   if (ou === "mini1") { lueur(L, [0.2, 1.45, 0.0], 2.6, c, 0.3); lueur(L, [-1.24, 1.5, -1.5], 1.5, c, 0.5); return L; }
-  if (ou === "mini2") { lueur(L, [BOITE[0], 0.9, BOITE[2] - 0.1], 2.6, c, 0.5); etincelles(L, 1.2, 0, [BOITE[0], 0.8, BOITE[2]], 30, 3); return L; }
+  if (ou === "mini2") { lueur(L, [BOITE[0], 0.9, BOITE[2] - 0.1], 2.6, c, 0.5); etincelles(L, 1.2, 0, [BOITE[0], 0.8, BOITE[2]], 40, 3, undefined, [0.3, 1.6, 4, 0.66]); return L; }
   const e = E(d), s = H.seg(d, T);
   if (ou === "cuisine") {
     pylone(L, [-6, 11.0, -62], 9, T, { e: 1.6 }); const on = allumee(d, T) * (s === "allume" ? 0.5 : 1); if (on > 0.05) { lueur(L, enR(RADIO, 0, ER, [0.24, 0.43, 0.34]), 1.25, c, 0.38 * on); lueur(L, enR(RADIO, 0, ER, [-0.25, 0.35, 0.34]), 0.9, c, 0.32 * on * (0.8 + 0.2 * Math.sin(T * 11))); }

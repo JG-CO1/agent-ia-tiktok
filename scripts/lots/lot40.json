@@ -102,5 +102,19 @@
     "pourquoi": "tout le monde a déjà ouvert un frigo pour rien : le reproche fait rire tout de suite ; la réunion garde sa place au milieu."
    }
   }
+ },
+ "remarques": {
+  "mur-ballon": {
+   "corrections": [
+    "la question finale se coupait sur trois lignes, le « ? » tout seul : elle tient maintenant sur deux lignes équilibrées (3,5 dernières secondes recalculées, le reste et le son inchangés)",
+    "les 39 plans ont été relus sur quatre planches : le ballon qui revient de derrière le mur, la rustine, les traces de roues dans l'herbe et le mur qui explose se comprennent sans le son",
+    "les quatre changements brusques signalés ont été regardés image par image : le ballon qui se dégonfle, un réverbère qui baisse, la photo de 1968 qui prend ses couleurs et le mur qui explose"
+   ],
+   "limites": [
+    "à 67,9 s, au moment de l'impact, la peinture du but et le score disparaissent du mur en une image, juste avant que les briques s'envolent",
+    "un seul gros plan, sur le visage d'Adam (62,6 s)",
+    "trois contacts moyens et un léger relevés par le détecteur de physique, aucun grave"
+   ]
+  }
  }
 }

@@ -1,11 +1,11 @@
 /** Humour-gps — les gens, plan par plan : Kenza, Kévin, Mamie, le voisin, la fille perdue, le trio, les passants. PUR. (La flèche joue dans jeu.ts.) */
-import { G, PI, alea, borne, debout, fen, k01, lisse, mel, pt, squelette, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
+import { G, PI, alea, borne, debout, fen, k01, lisse, mel, pt, tr, type M4, type Mb, type Pose, type V3 } from "../fleurs/poses";
 import { assisSur, flechit, mixP, plante, regarde, respire, saisir, suit, trajet } from "../physique/mouvement";
 import { F, acteur, type ActeurM, type Face } from "../atelier/persos";
 import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
 import { BASSIN, CHAISE, DANS, E, EFI, EK, EKV, EM, EV, HB, J_BASSIN, J_DEMI, J_ELAN, J_VILLE, J_VIRAGES, MAMIE10, MAMIE4, RB, parle, planDe, solPlace, type Donnees, type Plan } from "./histoire";
 import { ASSISE } from "../atelier/decors";
-import { INDIGO } from "./fleche";
+import { INDIGO, brasCroises } from "./fleche";
 import { ASSIETTE, CREPES, SCENE, SOUPIERE } from "./lieux";
 import { CREPIER, ENZO, GENS, KENZA, KENZA_M, KEVIN, MAMIE, PERDUE, TRIO, VOISIN } from "./styles";
 import { texBillet, texPlan, texTel } from "./toile";
@@ -19,9 +19,8 @@ const mM = (a: Mb, b: Mb, k: number): Mb => [mel(a[0], b[0], k), mel(a[1] ?? 0, 
 const cligne = (T: number, g = 0): boolean => { const c = T / 2.7 + 0.37 + g; return (c - Math.floor(c)) * 2.7 < 0.12; };
 const J0 = (L: ListeO, p: V3, s: V3, c: string, k: Parameters<typeof bx>[4], M: M4, r?: V3, lum?: number) => bx(L, p, s, c, k, r, M, lum, N);
 const pied = (p: V3, ry: number, ech: number, pose: Pose, plie = 0): Pose => (plie > 0.001 ? flechit(p, ry, ech, pose, plie) : plante(p, ry, ech, pose));
-const CROISE: { bg: Mb; bd: Mb } = { bg: [-0.62, -0.5, -1.6], bd: [-0.78, -0.52, -1.66] };
-/** Bras croisés pour de bon : chaque main au creux du coude opposé, l'une devant l'autre. */
-function croise(p: V3, ry: number, ech: number, q: Pose, k = 1): Pose { if (k <= 0.001) return q; const s = squelette(p, ry, q, ech); return saisir(p, ry, ech, q, { g: pt(s.torse, [-0.34, 0.44, 0.52]), d: pt(s.torse, [0.36, 0.28, 0.42]) }, k); }
+/** Le même personnage, les bras croisés (`k` : le geste). */
+const croise = (a: ActeurM, k = 1): ActeurM => ({ ...a, sq: brasCroises(a.sq, k) });
 const LONG: Mb = [0, 0.08, -0.12], HANCHE: Mb = [0.25, 0.55, -1.5];
 function doigts(L: ListeO, C: M4, peau: string): void { for (let i = 0; i < 4; i++) J0(L, [-0.12 + i * 0.08, -0.525, 0.03], [0.07, 0.09, 0.26], peau, "peau", C); }
 /** Index pointé dans l'axe du bras : au BORD du poing, trois doigts repliés, pouce couché. */
@@ -84,8 +83,8 @@ const passant = (c: Ctx, i: number, id: string, pts: [number, number][], t0: num
 // ------------------------------------------------------------------ 1. La bêtise
 export const CHIEN: V3 = [1.2, 0, 0.15], VOIS: V3 = [1.3, 0, -1.5];
 function voisinDebut(c: Ctx): ActeurM {
-  const { T, e } = c, vexe = k01(T, e.grossi, e.grossi + 0.25), crois = k01(T, e.boude, e.boude + 0.3), b = respire(debout(T, 2), T, 2, 0.4 * vexe), ry = -0.5, q: Pose = { ...b, torse: -0.05 - 0.08 * vexe * (1 - crois), tete: [mel(-0.25, -0.35, vexe) + 0.05 * h(T, 13) * vexe * (1 - crois), mel(0.06, 0.02, vexe), 0], bg: mM(mM(HANCHE, [-0.6, 1.0, -1.2], vexe), CROISE.bg, crois), bd: mM(mM([-0.45, 0.12, -0.5], [-0.9, 0.7, -1.2], vexe), CROISE.bd, crois) };
-  return voisin(c, VOIS, ry, plante(VOIS, ry, EV, q), vexe > 0.5 ? F(crois > 0.5 ? "plisse" : "grand", "colere", crois > 0.5 ? "pince" : "o", [-0.4, 0.2], crois > 0.5 ? ["joues"] : ["joues"]) : F("plisse", "colere", "triste", [-0.6, 0.1]), {});
+  const { T, e } = c, vexe = k01(T, e.grossi, e.grossi + 0.25), crois = k01(T, e.boude, e.boude + 0.3), b = respire(debout(T, 2), T, 2, 0.4 * vexe), ry = -0.5, q: Pose = { ...b, torse: -0.05 - 0.08 * vexe * (1 - crois), tete: [mel(-0.25, -0.35, vexe) + 0.05 * h(T, 13) * vexe * (1 - crois), mel(0.06, 0.02, vexe), 0], bg: mM(mM(HANCHE, [-0.6, 1.0, -1.2], vexe), LONG, crois), bd: mM(mM([-0.45, 0.12, -0.5], [-0.9, 0.7, -1.2], vexe), LONG, crois) };
+  return croise(voisin(c, VOIS, ry, plante(VOIS, ry, EV, q), vexe > 0.5 ? F(crois > 0.5 ? "plisse" : "grand", "colere", crois > 0.5 ? "pince" : "o", [-0.4, 0.2], crois > 0.5 ? ["joues"] : ["joues"]) : F("plisse", "colere", "triste", [-0.6, 0.1]), {}), crois);
 }
 const badauds = (c: Ctx): ActeurM[] => { const { T, e } = c, k = k01(T, e.grossi + 0.1, e.grossi + 0.45); return ([[0, -2.0, -3.4, 0.5], [3, 0.35, -4.6, -0.1], [5, 2.2, -4.4, -0.4]] as const).map(([i, x, z, ry], n) => { const kk = k01(T, e.grossi + 0.08 * n, e.grossi + 0.3 + 0.08 * n) * k, p: V3 = [x, 0, z]; return gens(i, `bad${i}`, p, ry, plante(p, ry, 0.94, { ...respire(debout(T, i), T, i), tete: regarde(p, ry, 0.95, m3([x * 0.4, 1.4, 5], [0.2, 1.7, 0.6], kk)), bg: mM(LONG, [-1.55, -0.35, -2.0], i === 3 ? kk : 0), bd: mM(LONG, [-1.55, -0.35, -2.0], i === 5 ? kk : 0) }), kk > 0.5 ? F("grand", "haut", "o", [0, 0], ["joues"]) : F("normal", "doux", "sourire", [0, 0], ["joues"]), { etat: { glisse: true } }); }); };
 function betise(c: Ctx): ActeurM[] {
@@ -134,13 +133,13 @@ function kevinRue(c: Ctx): ActeurM[] {
   const { d, T, e, p } = c, KP: V3 = [-1.12, 0, 0.55];
   if (p === "kevin") {
     const m = suit(J_KEVIN(d), T, EKV), a = k01(T, t2(d, 2, 3) - 0.1, t2(d, 2, 3) + 0.25), n = a * Math.max(0, h(T, 9)), q: Pose = { ...m.pose, tete: [mel(0, -0.12, a), 0.05 + 0.24 * n, 0.08 * a], bg: mM(m.pose.bg, [-0.4, 0.2, -1.4], a * 0.6), bd: mM(m.pose.bd, [-1.75, 0.42, -2.0], a) };
-    const mo = k01(T, e.c("kevin") + 0.35, e.c("kevin") + 0.75), qk: Pose = { ...respire(debout(T), T), tete: [mel(0.1, 0.55, mo), 0.02, -0.06], bg: mM([-1.2, 0.35, -0.3], CROISE.bg, k01(T, 14.1, 14.5)), bd: mM(HANCHE, CROISE.bd, k01(T, 14.1, 14.5)) };
-    return [kevin(c, m.p, m.ry, q, PARFAIT([-0.2, 0.2 * a])), kenza(c, KP, 0.35, saisir(KP, 0.35, EK, plante(KP, 0.35, EK, qk), { g: [0.4, 1.9, 0.2] }, (1 - k01(T, 14.05, 14.4)) * k01(T, e.c("kevin"), e.c("kevin") + 0.2)), F(mo > 0.5 ? "plisse" : "normal", "plat", "pince", [0.6, 0]), { etat: { glisse: true } }), passant(c, 4, "pa", [[-2.0, -10.8], [-1.6, -3.4]], e.c("kevin") - 1.2, 1.4), passant(c, 0, "pb", [[2.4, -8.4], [-2.4, -8.4]], e.c("kevin") - 0.9, 1.3)];
+    const mo = k01(T, e.c("kevin") + 0.35, e.c("kevin") + 0.75), qk: Pose = { ...respire(debout(T), T), tete: [mel(0.1, 0.55, mo), 0.02, -0.06], bg: mM([-1.2, 0.35, -0.3], LONG, k01(T, 14.1, 14.5)), bd: mM(HANCHE, LONG, k01(T, 14.1, 14.5)) };
+    return [kevin(c, m.p, m.ry, q, PARFAIT([-0.2, 0.2 * a])), croise(kenza(c, KP, 0.35, saisir(KP, 0.35, EK, plante(KP, 0.35, EK, qk), { g: [0.4, 1.9, 0.2] }, (1 - k01(T, 14.05, 14.4)) * k01(T, e.c("kevin"), e.c("kevin") + 0.2)), F(mo > 0.5 ? "plisse" : "normal", "plat", "pince", [0.6, 0]), { etat: { glisse: true } }), k01(T, 14.1, 14.5)), passant(c, 4, "pa", [[-2.0, -10.8], [-1.6, -3.4]], e.c("kevin") - 1.2, 1.4), passant(c, 0, "pb", [[2.4, -8.4], [-2.4, -8.4]], e.c("kevin") - 0.9, 1.3)];
   }
   // « Merci GPS ! » : l'amour, le chiot, le billet, le pouce, l'éclat
   const P: V3 = [0.5, 0, 0.85], ry = 0.04, s = h(T, 6), po = k01(T, e.eclat - 0.25, e.eclat), q: Pose = { ...debout(T), y: -0.02 * Math.abs(s), roulis: 0.04 * s, tete: [-0.04, -0.03, 0.1 * s], bg: [-0.85, -0.18, -1.55], bd: mM([-0.3, 0.3, -1.0], [-1.3, 0.35, -1.55], po) }, PE: V3 = [1.52, 0, -0.05], qe: Pose = { ...debout(T, 1), roulis: 0.05 * s, tete: [-0.35, 0, 0.14], bg: [-0.5, -0.3, -1.9], bd: [-0.5, -0.3, -1.9] };
-  const PK: V3 = [-1.2, 0, -0.2], qk: Pose = { ...respire(debout(T, 2), T), torse: 0.05, tete: [0.42, 0.1 - 0.3 * fen(T, e.eclat, e.eclat + 0.2, e.eclat + 0.6, e.eclat + 0.9), 0.12], bg: CROISE.bg, bd: mM(CROISE.bd, [-1.7, 0.05, -1.75], k01(T, e.eclat, e.eclat + 0.2)) };
-  return [kevin(c, P, ry, pied(P, ry, EKV, q, 0.03), PARFAIT(), { pouce: po > 0.3, chiot: true }), acteur("amour", PE, -0.35, 0.9, plante(PE, -0.35, 0.9, qe), ENZO, F("joie", "haut", "sourire", [0, 0], ["cils", "joues"]), { figurant: true }), kenza(c, PK, 0.4, plante(PK, 0.4, EK, qk), F("plisse", "plat", "triste", [0.6, 0]), {})];
+  const PK: V3 = [-1.2, 0, -0.2], qk: Pose = { ...respire(debout(T, 2), T), torse: 0.05, tete: [0.42, 0.1 - 0.3 * fen(T, e.eclat, e.eclat + 0.2, e.eclat + 0.6, e.eclat + 0.9), 0.12], bg: LONG, bd: mM(LONG, [-1.7, 0.05, -1.75], k01(T, e.eclat, e.eclat + 0.2)) };
+  return [kevin(c, P, ry, pied(P, ry, EKV, q, 0.03), PARFAIT(), { pouce: po > 0.3, chiot: true }), acteur("amour", PE, -0.35, 0.9, plante(PE, -0.35, 0.9, qe), ENZO, F("joie", "haut", "sourire", [0, 0], ["cils", "joues"]), { figurant: true }), croise(kenza(c, PK, 0.4, plante(PK, 0.4, EK, qk), F("plisse", "plat", "triste", [0.6, 0]), {}), 1 - k01(T, e.eclat, e.eclat + 0.2))];
 }
 const t2 = (d: Donnees, s: number, k: number): number => (d.mw[s]?.[k]?.[0] ?? 0);
 function vignette(c: Ctx): ActeurM[] {
@@ -205,7 +204,7 @@ function fontaine(c: Ctx): ActeurM[] {
     return [kenza(c, P, ry, pied(P, ry, EK, q, 0.05), r > 0.5 ? F("normal", "plat", "triste", [0, 0]) : F("grand", "haut", "o"), { mouille: 1 }), ...g];
   }
   // « Je l'avais dit » : la flèche au sec sous son parapluie ; miniature 1 : la même pose
-  if (p === "ditbien") { const P: V3 = DANS, ry = 0.3, a = T >= 200 ? 1 : k01(T, e.dit, e.dit + 0.4), q: Pose = { ...respire(debout(T), T), torse: 0.06, tete: [mel(0.0, 0.25, a), T >= 200 ? -0.04 : 0.02, T >= 200 ? 0.1 : -0.05], bg: T >= 200 ? [-0.75, 0.75, -1.0] : CROISE.bg, bd: T >= 200 ? [-0.75, 0.75, -1.0] : CROISE.bd }; return [kenza(c, P, T >= 200 ? 0.02 : ry, pied(P, T >= 200 ? 0.02 : ry, EK, q, 0.04), T >= 200 ? F("grand", "triste", "triste", [0, -0.4]) : F("plisse", "colere", "pince", [0.6, 0]), { mouille: 1, fixe: T >= 200 }), ...g]; }
+  if (p === "ditbien") { const P: V3 = DANS, ry = 0.3, a = T >= 200 ? 1 : k01(T, e.dit, e.dit + 0.4), q: Pose = { ...respire(debout(T), T), torse: 0.06, tete: [mel(0.0, 0.25, a), T >= 200 ? -0.04 : 0.02, T >= 200 ? 0.1 : -0.05], bg: T >= 200 ? [-0.75, 0.75, -1.0] : LONG, bd: T >= 200 ? [-0.75, 0.75, -1.0] : LONG }; return [croise(kenza(c, P, T >= 200 ? 0.02 : ry, pied(P, T >= 200 ? 0.02 : ry, EK, q, 0.04), T >= 200 ? F("grand", "triste", "triste", [0, -0.4]) : F("plisse", "colere", "pince", [0.6, 0]), { mouille: 1, fixe: T >= 200 }), T >= 200 ? 0 : 1), ...g]; }
   const P = PE, app = k01(T, e.appuie - 0.4, e.appuie), fini = k01(T, e.appuie + 0.35, e.appuie + 0.7), vu = k01(T, e.vide + 0.15, e.vide + 0.6);
   if (p === "eteint") { const ry = 0.72, q0: Pose = { ...respire(debout(T), T), torse: 0.06 + 0.1 * fen(T, e.appuie - 0.1, e.appuie, e.appuie + 0.1, e.appuie + 0.3), tete: [mel(-0.45, -0.1, app), 0.03, 0], bg: [-0.6, 0.3, -1.3], bd: HANCHE }; let q = saisir(P, ry, EK, pied(P, ry, EK, q0, 0.03), { g: [0.42, 0.98, 3.2] }, app * (1 - fini)); q = { ...q, bg: mM(q.bg, [-1.0, 0.1, -1.0], fini) }; return [kenza(c, P, ry, q, fini > 0.5 ? F("normal", "haut", "sourire", [0.3, 0.5]) : F("plisse", "colere", "pince", [0.5, 0.2]), { mouille: 1, libre: T > e.appuie + 0.3 })]; }
   const ry = mel(0.5, 0.05, vu), q: Pose = { ...respire(debout(T), T), torse: -0.02, tete: [0.65 * Math.sin((T - e.vide) * 1.9) * vu, mel(0.1, -0.12, vu), 0], bg: [-1.0, 0.1, -1.0], bd: mM(HANCHE, LONG, vu) }; return [kenza(c, P, ry, pied(P, ry, EK, q, 0.01), F(T > e.vide ? "grand" : "normal", "haut", T > e.vide + 0.5 ? "o" : "sourire", [0, 0]), { mouille: 1, libre: true })];
@@ -241,11 +240,11 @@ export const PK10: V3 = [-0.74, 0, 0.9], P12: V3 = [-0.42, 0, 1.3], PM12: V3 = [
 function fin(c: Ctx): ActeurM[] {
   const { T, e, p } = c;
   if (p === "question") {
-    const k = k01(T, e.c(p) + 0.1, e.c(p) + 0.45), hd = fen(T, e.hoche, e.hoche + 0.25, e.fin - 0.5, e.fin - 0.1), P = P12, ry = 0.1, s = h(T, 2.2), q: Pose = { ...respire(debout(T), T), torse: 0.03 + 0.08 * hd, roulis: 0.03 * s, tete: [0.05 * s + 0.0 * hd, 0.0 - 0.05 * hd, 0.16 * hd + 0.05 * s], bg: mM(LONG, CROISE.bg, k), bd: mM(LONG, CROISE.bd, k) };
+    const k = k01(T, e.c(p) + 0.1, e.c(p) + 0.45), hd = fen(T, e.hoche, e.hoche + 0.25, e.fin - 0.5, e.fin - 0.1), P = P12, ry = 0.1, s = h(T, 2.2), q: Pose = { ...respire(debout(T), T), torse: 0.03 + 0.08 * hd, roulis: 0.03 * s, tete: [0.05 * s + 0.0 * hd, 0.0 - 0.05 * hd, 0.16 * hd + 0.05 * s], bg: LONG, bd: LONG };
     const po = k01(T, e.c(p) + 0.9, e.c(p) + 1.5), M = PM12, qm: Pose = { ...respire(debout(T, 2), T), torse: 0.1 + 0.05 * h(T, 2.6), roulis: -0.1 * po, tete: [mel(0.6, 0.15, po), 0, 0.12 * h(T, 2.6)], bg: [-1.15, 0.1, -1.2 + 0.2 * h(T, 5)], bd: [-0.5, 0.2, -1.2] };
-    return [kenza(c, P, ry, croise(P, ry, EK, pied(P, ry, EK, { ...q, bg: LONG, bd: LONG }, 0.01), k), F("normal", hd > 0.4 ? "haut" : "plat", hd > 0.4 ? "sourire" : "pince", [0, 0]), { ouv: undefined }), mamie(c, M, 0.25, plante(M, 0.25, EM, qm), F("normal", "haut", "sourire", [0.3, 0]), { casque: true, louche: "g", figurant: true }), gens(1, "pa", [2.2, 0, -4.4], -0.3, plante([2.2, 0, -4.4], -0.3, 0.95, { ...respire(debout(T, 1), T), tete: [0.2 * s, 0, 0] }), PARFAIT())];
+    return [croise(kenza(c, P, ry, pied(P, ry, EK, { ...q, bg: LONG, bd: LONG }, 0.01), F("normal", hd > 0.4 ? "haut" : "plat", hd > 0.4 ? "sourire" : "pince", [0, 0]), { ouv: undefined }), k), mamie(c, M, 0.25, plante(M, 0.25, EM, qm), F("normal", "haut", "sourire", [0.3, 0]), { casque: true, louche: "g", figurant: true }), gens(1, "pa", [2.2, 0, -4.4], -0.3, plante([2.2, 0, -4.4], -0.3, 0.95, { ...respire(debout(T, 1), T), tete: [0.2 * s, 0, 0] }), PARFAIT())];
   }
-  if (p === "demain") { const a = k01(T, e.ou, e.ou + 0.3), P = PK10, ry = 0.35, q: Pose = { ...respire(debout(T), T), tete: [mel(0.3, 0.42, a), -0.04, -0.14 * a + 0.03 * h(T, 3)], bg: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a), bd: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a) }; return [kenza(c, P, ry, croise(P, ry, EK, pied(P, ry, EK, { ...q, bg: LONG, bd: LONG }, 0.02), a), F("normal", "triste", "sourire", [0.6, -0.1], ["joues"]), {}), gens(4, "pa", [-1.7, 0, -5.2], 0.3, plante([-1.7, 0, -5.2], 0.3, 0.95, { ...respire(debout(T, 1), T) }), PARFAIT())]; }
+  if (p === "demain") { const a = k01(T, e.ou, e.ou + 0.3), P = PK10, ry = 0.35, q: Pose = { ...respire(debout(T), T), tete: [mel(0.3, 0.42, a), -0.04, -0.14 * a + 0.03 * h(T, 3)], bg: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a), bd: mM([-0.2, 0.15, -0.3], [-0.85, -0.42, -1.75], a) }; return [croise(kenza(c, P, ry, pied(P, ry, EK, { ...q, bg: LONG, bd: LONG }, 0.02), F("normal", "triste", "sourire", [0.6, -0.1], ["joues"]), {}), a), gens(4, "pa", [-1.7, 0, -5.2], 0.3, plante([-1.7, 0, -5.2], 0.3, 0.95, { ...respire(debout(T, 1), T) }), PARFAIT())]; }
   // elle renifle, elle fronce, elle tend l'oreille ; Mamie, chez elle, remue sa soupe et parle au micro, de dos ; puis elle nous voit
   const P = PK10, u = k01(T, e.attends, e.attends + 0.25), o = k01(T, e.recule + 0.3, e.recule + 0.6), ry = mel(0.35, 0.0, u), fig = p === "mamie", q: Pose = { ...respire(debout(T), T), torse: 0.05 + 0.08 * o, tete: [mel(0.35, 0.0, u) + 0.05 * h(T, 6), -0.04 - 0.02 * h(T, 16) * u * (1 - o), 0.14 * o], bg: mM([-0.85, -0.42, -1.75], [-2.35, 0.1, -2.1], o), bd: mM([-0.85, -0.42, -1.75], HANCHE, u) };
   const K = kenza(c, P, ry, fig ? pied(P, 0, EK, { ...q, bg: HANCHE, bd: HANCHE, tete: [0.0, 0.0, 0] }, 0.01) : pied(P, ry, EK, q, 0.02), F("plisse", "colere", "pince", [0, 0]), {});

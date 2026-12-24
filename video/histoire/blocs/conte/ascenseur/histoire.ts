@@ -13,7 +13,7 @@ export const DECOUPE = [
   ["s1p1", 0, 0], ["s1p2", 0, 5],
   ["s2p1", 1, 0], ["s2p2", 1, 2], ["s2p3", 1, 9], ["s2p4", 1, 12],
   ["s3p1", 2, 0], ["s3p2", 2, 5], ["s3p3", 2, 8], ["s3p4", 2, 11], ["s3p5", 2, 15],
-  ["s4p1", 3, 0], ["s4p2", 3, 6], ["s4p3", 3, 9],
+  ["s4p1", 3, 0], ["s4p2", 3, 5], ["s4p3", 3, 9],
   ["s5p1", 4, 0], ["s5p2", 4, 4], ["s5p3", 4, 13],
   ["s6p1", 5, 0], ["s6p2", 5, 5], ["s6p3", 5, 12], ["s6p4", 5, 20],
   ["s7p1", 6, 0], ["s7p2", 6, 4], ["s7p3", 6, 8], ["s7p4", 6, 13], ["s7p5", 6, 17],
@@ -30,11 +30,11 @@ export type Plan = (typeof DECOUPE)[number][0];
  * cab = la cabine ET le couloir (caméra sur le palier, porte ouverte, ou dans la cabine) ; devant = la cabine sans sa façade (la caméra est dans la cabine, porte fermée derrière elle) ;
  * fond = sans le mur du miroir (la caméra est contre le miroir) ; hall = l'entrée de la tour ; chateau = le couloir et les cartons ; cabane ; tour, tourN = la façade, de jour et de nuit.
  */
-export type Lieu = "cab" | "devant" | "fond" | "hall" | "chateau" | "cabane" | "tour" | "tourN";
+export type Lieu = "cab" | "lasso" | "devant" | "fond" | "hall" | "chateau" | "cabane" | "tour" | "tourN";
 const LIEU: Record<Plan, Lieu> = {
   s1p1: "devant", s1p2: "fond", s2p1: "cab", s2p2: "cab", s2p3: "cab", s2p4: "cab", s3p1: "tour", s3p2: "cab", s3p3: "hall", s3p4: "hall", s3p5: "hall",
   s4p1: "cab", s4p2: "devant", s4p3: "devant", s5p1: "devant", s5p2: "cab", s5p3: "cab", s6p1: "fond", s6p2: "cab", s6p3: "cab", s6p4: "cab",
-  s7p1: "cab", s7p2: "cab", s7p3: "cab", s7p4: "chateau", s7p5: "cab", s8p1: "cab", s8p2: "cab", s9p1: "cabane", s9p2: "cabane", s9p3: "cabane", s9p4: "cabane",
+  s7p1: "cab", s7p2: "cab", s7p3: "cab", s7p4: "chateau", s7p5: "lasso", s8p1: "cab", s8p2: "cab", s9p1: "cabane", s9p2: "cabane", s9p3: "cabane", s9p4: "cabane",
   s10p1: "tourN", s10p2: "cab", s10p3: "cab", s11p1: "cab", s11p2: "cab", s11p3: "cab", s11p4: "cab", s11p5: "cab", s12p1: "cab",
 };
 /** Plan à l'image : au « ding », l'effet commence tout de suite (le plan du pouce lui cède la place avant la coupe du mot suivant). */
@@ -47,13 +47,13 @@ export const soir = (d: Donnees, T: number): boolean => T >= H.bornes(d, "s10p1"
 
 // ------------------------------------------------------------------ Événements (s)
 const calcul = (d: Donnees) => {
-  const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1], ding = f(d, 3, 11) + 0.06;
+  const c = (p: Plan) => H.bornes(d, p)[0], fc = (p: Plan) => H.bornes(d, p)[1], ding = t(d, 3, 11) + 0.34;
   return {
     c, fc,
     /** l'ouverture : la porte s'ouvre sur Maya */ ouvre: c("s1p2") + 0.04,
     /** serment de Maya, retour en arrière */ jure: t(d, 1, 1), costume: t(d, 1, 9), cravate: t(d, 1, 10), tel: t(d, 1, 11), leve: t(d, 1, 12) + 0.05, baisse: t(d, 1, 16) + 0.05,
     /** les deux lettres tombent */ lettres: c("s3p2") + 0.42,
-    /** la main glisse, appuie ; DING ; l'effet ; le petit est là */ glisse: t(d, 3, 7), appuie: t(d, 3, 11), ding, petit: c("s5p2"), manche: t(d, 4, 6), ouvre2: t(d, 4, 9), qui: t(d, 4, 13),
+    /** la main glisse, appuie ; DING ; l'effet ; le petit est là */ glisse: c("s4p3") + 0.02, appuie: t(d, 3, 11) + 0.12, ding, petit: c("s5p2"), manche: t(d, 4, 6), ouvre2: t(d, 4, 9), qui: t(d, 4, 13),
     /** elle ment très mal */ ment: t(d, 5, 8), voisine: t(d, 5, 10), jouer: t(d, 5, 12), personne: t(d, 5, 18), epaules: t(d, 5, 21),
     bataille: t(d, 6, 6), lache: t(d, 6, 20) - 0.12,
     rit: c("s8p1"), fort: t(d, 7, 4), ecoute: t(d, 7, 8),
@@ -124,7 +124,7 @@ export const LENT: V3 = [2.12, 2.42, 0.08];
 /** Le miroir du fond (trou dans le mur : on voit la cabine retournée derrière). */
 export const MIR = { x0: -2.3, x1: -0.08, y0: 0.62, y1: 3.95 };
 /** Où se tient papa (et donc le petit) dans la cabine ; la plante du lasso ; la cabane de cartons. */
-export const PLACE: V3 = [-0.4, 0, -2.5], PLANTE: V3 = [1.75, 0, 9.2];
+export const PLACE: V3 = [-0.4, 0, -2.5], /** … et pendant l'effet, à côté de son reflet */ PEFFET: V3 = [-0.1, 0, -2.5], PLANTE: V3 = [1.42, 0, 9.6];
 
 /** Bouche : seulement quand le personnage parle VRAIMENT à l'image (Maya, le reste du temps, est une voix off). */
 export function parle(d: Donnees, T: number, qui: "maya" | "petit" | "papa"): 0 | 1 | 2 {

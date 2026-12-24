@@ -1,5 +1,6 @@
 /** Écrit par scripts/recadrer.ts : ne pas modifier à la main (les réglages sont dans les .json). */
 import type { Reglages } from "../cadrage";
+import R_ascenseur_ages from "./ascenseur-ages.json";
 import R_bus_fenetre from "./bus-fenetre.json";
 import R_cabine_jumeau from "./cabine-jumeau.json";
 import R_chat_cravate from "./chat-cravate.json";
@@ -25,6 +26,7 @@ import R_test_reel from "./test-reel.json";
 import R_vie_curie from "./vie-curie.json";
 
 export const CADRAGES: Record<string, Reglages | undefined> = {
+  "ascenseur-ages": R_ascenseur_ages as Reglages,
   "bus-fenetre": R_bus_fenetre as Reglages,
   "cabine-jumeau": R_cabine_jumeau as Reglages,
   "chat-cravate": R_chat_cravate as Reglages,

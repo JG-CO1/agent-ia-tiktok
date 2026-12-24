@@ -10,7 +10,7 @@ const NU = ECLAIRAGES.interieurNuit;
 const NUITB = { ...NU.ciel, zen: "#142058", mil: "#2A3E8C", hor: "#5A62A8", nuages: 0.42, nuit: 1, halo: 0.32, disque: 1, solC: "#DCE6FF" };
 export function lumiere(d: Donnees, T: number, ou: string): Eclairage {
   if (ou === "mini1") return cuisine(1, 1, NUITB);
-  if (ou === "mini2") return salle(1, 0, 0, [BOITE[0], 1.5, BOITE[2] + 0.2]);
+  if (ou === "mini2") return salle(0.75, 0, 0, [BOITE[0] - 0.4, 2.2, BOITE[2] + 2.0]);
   const e = E(d), s = H.seg(d, T);
   if (ou === "cuisine") return cuisine(allumee(d, T) * (s === "cadran" ? 0.55 : 1), s === "jaillit" || s === "cadran" || s === "efface0" || (s === "sort" && T > e.sort) ? 1 : 0, NUITB);
   if (ou === "chambre" || ou === "tel") return { ...NU, ciel: { ...NUITB, sol: [-0.5, 0.6, 0.4] }, envI: 0.26, hemi: ["#A8B4F0", "#6A4A5A", 0.62], soleil: { dir: [-0.5, 0.9, 0.55], c: "#B8C8FF", i: 1.15, ombre: 0.5 }, appoint: ["#D8DCFF", 0.2], lampes: ou === "tel" ? [{ p: [0.4, 2.4, 2.6], c: "#C8D4FF", i: 7, dd: 9 }, { p: [-1.6, 0.6, 1.8], c: "#FFC080", i: 4 + 0.1 * lettres(d, T), dd: 6 }] : [{ p: [0.15, 2.15, -1.35], c: "#A8C0FF", i: s === "honte" ? 1 : 4.5, dd: 4.5 }, { p: [1.3, 1.6, -1.7], c: "#FF8A5A", i: 2, dd: 3.5 }, { p: [1.2, 3.6, -1.6], c: "#FFC88A", i: 7, dd: 6 }, { p: [-1.6, 3.2, 1.4], c: "#9AB0FF", i: 6, dd: 7 }] };

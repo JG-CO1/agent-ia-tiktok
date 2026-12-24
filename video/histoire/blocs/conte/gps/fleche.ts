@@ -2,6 +2,7 @@
  * Humour-gps — LA flèche de Kenza (un vrai personnage), les flèches sages des autres, les petites cartes pliées, l'écriteau, le jeton. PUR.
  * La flèche : couchée (`leve` 0, elle s'étale au sol, le nez vers −z local) ou debout (`leve` 1, face à +z local). Tout est traversable : aucune pièce n'est un solide.
  */
+import * as THREE from "three";
 import { PI, alea, borne, mel, mixM, pt, tr, type M4, type Mb, type V3 } from "../fleurs/poses";
 import { brasVers } from "../physique/mouvement";
 import { bx, cy, pq, sp, tube, type ListeO } from "../atelier/dessin";
@@ -15,11 +16,24 @@ export type Fl = {
   p: V3; ry: number; leve?: number; ech?: number; /** lacet, tangage, roulis de la pointe */ tete?: V3; /** le corps penche sur le côté */ pench?: number; /** le corps penche en avant (debout) */ avant?: number;
   /** dégonflée 0..1 */ mou?: number; bg?: Mb; bd?: Mb; /** mains posées sur des points du monde */ mains?: { g?: V3; d?: V3 }; face: FaceF;
   /** ruban au sol : points de passage depuis les pieds de Kenza */ lien?: V3[] | null; /** barre rouge en travers */ barre?: number; /** phase de marche (petites jambes) */ pas?: number; /** chaussure gauche perdue */ nu?: boolean; saut?: number; opac?: number; larmes?: number; sueur?: number;
-  /** les bras croisés */ croise?: boolean; /** éteinte : grise */ gris?: number;
+  /** les bras croisés (0..1 : le geste) */ croise?: boolean | number; /** éteinte : grise */ gris?: number;
 };
 const H1 = 1.18, HT = 1.16, W = 0.98;
 type SqF = { base: M4; tete: M4; torse: M4; brasG: M4; coudeG: M4; brasD: M4; coudeD: M4; e: number };
-const CROISE_G: Mb = [-0.62, -0.42, -1.62], CROISE_D: Mb = [-0.74, -0.42, -1.7];
+const nCroise = (x?: boolean | number): number => (typeof x === "number" ? x : x ? 1 : 0);
+/** Os (repère du torse) : articulation en `a`, qui file vers `b` ; `l` = longueur d'origine de l'os (il s'étire pour atteindre `b`). */
+function os(a: V3, b: V3, l: number): M4 {
+  const y = new THREE.Vector3(a[0] - b[0], a[1] - b[1], a[2] - b[2]), L = y.length(); y.normalize();
+  const z = new THREE.Vector3(0, 0, 1).addScaledVector(y, -y.z).normalize(), x = new THREE.Vector3().crossVectors(y, z);
+  return new THREE.Matrix4().makeBasis(x, y.clone().multiplyScalar(L / l), z).setPosition(a[0], a[1], a[2]);
+}
+/** Bras croisés pour de bon : les avant-bras à plat sur la poitrine, l'un devant l'autre, chaque main vers le coude opposé (`k` 0..1 : le geste). */
+export function brasCroises<S extends { torse: M4; brasG: M4; coudeG: M4; brasD: M4; coudeD: M4 }>(s: S, k: number, o: { z?: number; y?: number } = {}): S {
+  if (k <= 0.001) return s;
+  const z = o.z ?? 0, y = o.y ?? 0, eG: V3 = [0.66, 0.56 + y, 0.24 + z], eD: V3 = [-0.66, 0.54 + y, 0.28 + z];
+  const mix = (a: M4, l: M4): M4 => { const b = s.torse.clone().multiply(l), pa = new THREE.Vector3(), qa = new THREE.Quaternion(), sa = new THREE.Vector3(), pb = pa.clone(), qb = qa.clone(), sb = sa.clone(); a.decompose(pa, qa, sa); b.decompose(pb, qb, sb); return new THREE.Matrix4().compose(pa.lerp(pb, k), qa.slerp(qb, k), sa.lerp(sb, k)); };
+  return { ...s, brasG: mix(s.brasG, os([0.68, 0.9, 0], eG, 0.4)), coudeG: mix(s.coudeG, os(eG, [-0.12, 0.6 + y, 0.46 + z], 0.5)), brasD: mix(s.brasD, os([-0.68, 0.9, 0], eD, 0.4)), coudeD: mix(s.coudeD, os(eD, [0.16, 0.42 + y, 0.64 + z], 0.5)) };
+}
 /** Repères de la flèche. */
 export function sqF(f: Fl): SqF {
   const l = f.leve ?? 1, e = mel(0.07, 0.26, borne(l * 1.6)), s = f.ech ?? 1, m = f.mou ?? 0;
@@ -28,13 +42,12 @@ export function sqF(f: Fl): SqF {
   const T = f.tete ?? [0, 0, 0], tete = tr(base, [0, H1 * (1 - 0.34 * m), 0.02], [T[1] + 0.55 * m, T[0], T[2]], 1, "YXZ");
   const torse = tr(base, [0, (H1 - 0.2) * (1 - 0.34 * m) - 0.648, 0], undefined, 0.72);
   const bras = (c: 1 | -1, b: Mb) => { const a = tr(torse, [c * 0.68, 0.9, 0], [b[0], 0, c * (b[1] ?? 0)]); return [a, tr(a, [0, -0.4, 0], [b[2] ?? 0, 0, 0])] as const; };
-  let bg: Mb = f.croise ? CROISE_G : f.bg ?? [0, 0.3, -0.4], bd: Mb = f.croise ? CROISE_D : f.bd ?? [0, 0.3, -0.4];
-  if (f.croise) { const q = { torse } as Sq; bg = brasVers(q, "g", pt(torse, [-0.34, 0.42, 0.56])).m; bd = brasVers(q, "d", pt(torse, [0.36, 0.24, 0.44])).m; }
+  let bg: Mb = f.bg ?? [0, 0.3, -0.4], bd: Mb = f.bd ?? [0, 0.3, -0.4];
   if (f.mains) { const q = { torse } as Sq; if (f.mains.g) bg = brasVers(q, "g", f.mains.g).m; if (f.mains.d) bd = brasVers(q, "d", f.mains.d).m; }
   const [brasG, coudeG] = bras(1, bg), [brasD, coudeD] = bras(-1, bd);
-  return { base, tete, torse, brasG, coudeG, brasD, coudeD, e };
+  return brasCroises({ base, tete, torse, brasG, coudeG, brasD, coudeD, e }, nCroise(f.croise), { z: -0.02 });
 }
-export const melF = (a: Fl, b: Fl, k: number): Fl => { if (k <= 0.001) return a; if (k >= 0.999) return b; const n = (x?: number, y?: number, d = 0) => mel(x ?? d, y ?? d, k), v = (x: V3 = [0, 0, 0], y: V3 = [0, 0, 0]): V3 => [mel(x[0], y[0], k), mel(x[1], y[1], k), mel(x[2], y[2], k)], r: Mb = [0, 0.3, -0.4]; return { ...(k < 0.5 ? a : b), p: v(a.p, b.p), ry: mel(a.ry, b.ry, k), leve: n(a.leve, b.leve, 1), ech: n(a.ech, b.ech, 1), tete: v(a.tete, b.tete), pench: n(a.pench, b.pench), avant: n(a.avant, b.avant), mou: n(a.mou, b.mou), bg: mixM(a.croise ? CROISE_G : a.bg ?? r, b.croise ? CROISE_G : b.bg ?? r, k), bd: mixM(a.croise ? CROISE_D : a.bd ?? r, b.croise ? CROISE_D : b.bd ?? r, k), croise: false, saut: n(a.saut, b.saut), barre: n(a.barre, b.barre) }; };
+export const melF = (a: Fl, b: Fl, k: number): Fl => { if (k <= 0.001) return a; if (k >= 0.999) return b; const n = (x?: number, y?: number, d = 0) => mel(x ?? d, y ?? d, k), v = (x: V3 = [0, 0, 0], y: V3 = [0, 0, 0]): V3 => [mel(x[0], y[0], k), mel(x[1], y[1], k), mel(x[2], y[2], k)], r: Mb = [0, 0.3, -0.4]; return { ...(k < 0.5 ? a : b), p: v(a.p, b.p), ry: mel(a.ry, b.ry, k), leve: n(a.leve, b.leve, 1), ech: n(a.ech, b.ech, 1), tete: v(a.tete, b.tete), pench: n(a.pench, b.pench), avant: n(a.avant, b.avant), mou: n(a.mou, b.mou), bg: mixM(a.bg ?? r, b.bg ?? r, k), bd: mixM(a.bd ?? r, b.bd ?? r, k), croise: mel(nCroise(a.croise), nCroise(b.croise), k), saut: n(a.saut, b.saut), barre: n(a.barre, b.barre) }; };
 /** Où est la main de la flèche (monde). */
 export const mainF = (f: Fl, c: "g" | "d"): M4 => { const s = sqF(f); return tr(c === "g" ? s.coudeG : s.coudeD, [0, -0.5, 0]); };
 /** Boîtes pour les contrôles de cadrage : tête, bassin, pieds. */

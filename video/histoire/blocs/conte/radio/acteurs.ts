@@ -212,7 +212,7 @@ export const autoP = (): { M: M4; ry: number } => ({ M: tr(null, [1.25, 0, 7.4],
 /** Hors du film : les poses des deux miniatures. */
 function minis(T: number): ActeurM[] {
   if (T < 210) { const p: V3 = [0.42, 0, -0.35]; return [ilyes(p, -0.12, tenue(p, -0.12, EI, { ...debout(0, 1), torse: -0.02, tete: [-0.08, -0.02, 0.05], bg: G.tete(0.1), bd: G.tete(0.1) }, 0), F("grand", "haut", "o", [-0.55, 0.5], JO), { ouv: 2 })]; }
-  const p: V3 = [P_AS[0], 0, P_AS[2]]; return [ilyes(p, 0, assisC(0, { torse: 0.12, tete: [0.0, 0.08, -0.06], bg: [-1.6, 0.8, -1.35], bd: [-1.6, 0.8, -1.35] }), F("grand", "haut", "o", [0, 0.5], JO), { posture: "assis", ouv: 2, etat: { saisit: ["boite"] } })];
+  const p: V3 = [P_AS[0], 0.5, P_AS[2]]; return [ilyes(p, 0, assisC(0, { torse: 0.12, tete: [0.0, 0.08, -0.06], bg: [-1.6, 0.8, -1.35], bd: [-1.6, 0.8, -1.35] }), F("grand", "haut", "o", [0, 0.5], JO), { posture: "debout", ouv: 2, etat: { enLair: true, saisit: ["boite", "caisse"] } })];
 }
 /** Main posée : point de la main d'un acteur (pour y accrocher une bande). */
 export const mainP = (sq: Sq, c: "g" | "d"): V3 => pt(mainDe(sq, c), [0, 0, 0.12]);

@@ -88,10 +88,11 @@ export function lentille(L: ListeO, n: number, bat = 0): void {
   const e = 0.74 * (1 + 0.14 * bat); cy(L, [LENT[0], LENT[1], 0.06], [0.94, 0.12, 0.94], LAITON, "metal", [PI / 2, 0, 0], null, undefined, N);
   L.p.push({ m: tr(null, [LENT[0], LENT[1], 0.13], undefined, [e, e, 1]), tex: texLentille(n), alpha: true, brut: 1.05 + 0.2 * bat });
 }
-export function aiguille(L: ListeO, k: number, y = 4.36, dedans = false): void {
-  const M = tr(null, [0, y, dedans ? -0.36 : 0.06], [0, dedans ? PI : 0, 0]), a = PI / 2 - PI * borne(k, -0.02, 1.02);
+/** Cadran en demi-lune et son aiguille rouge. Palier : au-dessus de la porte ; cabine : au-dessus du tableau. */
+export function aiguille(L: ListeO, k: number, p: V3 = [0, 4.36, 0.06], e = 1): void {
+  const M = tr(null, p, undefined, e), a = PI / 2 - PI * borne(k, -0.02, 1.02);
   L.p.push({ m: tr(M, [0, 0.4, 0.02], undefined, [1.66, 0.93, 1]), tex: texCadran(), alpha: true, rug: 0.5 });
-  bx(L, [0, 0.29, 0], [0.06, 0.6, 0.04], "#C8202E", "lisse", undefined, tr(M, [0, 0.04, 0.07], [0, 0, a]), undefined, N); cy(L, [0, 0.04, 0.08], [0.16, 0.06, 0.16], LAITON, "metal", [PI / 2, 0, 0], M, undefined, N);
+  bx(L, [0, 0.29, 0], [0.075, 0.6, 0.05], "#E0202E", "lisse", undefined, tr(M, [0, 0.04, 0.07], [0, 0, a]), undefined, N); cy(L, [0, 0.04, 0.08], [0.18, 0.07, 0.18], LAITON, "metal", [PI / 2, 0, 0], M, undefined, N);
 }
 /** Un battant de cuivre : cadre, losanges, verre ambré. `s` = −1 gauche, 1 droite ; `o` = ouverture 0..1. */
 export function battant(L: ListeO, s: number, o: number): void {

@@ -68,7 +68,7 @@ export const PLANS_RETOURNE: PlanGen[] = [
   // 19 — endormies tête contre tête
   P("dodo", "Ma sœur pour moi toute seule", 4, 17, tv([0.55, 1.65, 5.4], [0.05, 1.4, 4.5], [-0.12, 1.15, 0], [-0.14, 1.05, 0], 49, 49, SOIR, { sy: 0.51, flou: 0.0026 })),
   // 20 — l'autre m'a appelée
-  P("soir", "L'autre m'a appelée", 5, 0, tv([1.0, 1.85, 6.4], [0.7, 1.75, 6.1], [0.38, 1.35, -0.6], [0.36, 1.35, -0.6], 47, 47, SOIR, { sy: 0.54, flou: 0.0022 })),
+  P("soir", "L'autre m'a appelée", 5, 0, tv([1.0, 1.85, 6.4], [0.7, 1.75, 6.1], [0.38, 1.12, -0.6], [0.36, 1.1, -0.6], 47, 47, SOIR, { sy: 0.54, flou: 0.0022 })),
   // 21 — la grande, au bout du fil : manteau sur le dos, chambre trop rangée
   P("grande", "La grande", 5, 5, tv([1.35, 1.8, 4.3], [0.95, 1.7, 3.7], [0.1, 1.45, -1.0], [0.05, 1.45, -1.0], 47, 45, FROID, { sy: 0.52, flou: 0.0024 })),
   // 22 — j'sais pas : Lila écoute (plan serré court)
