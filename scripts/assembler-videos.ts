@@ -119,6 +119,18 @@ const CIBLES: Record<string, { n: string; slug: string; dossier: string }> = {
   "ascenseur-ages": { n: "109", slug: "ascenseur-ages", dossier: "ascenseur" },
   "regle-dessin": { n: "110", slug: "regle-dessin", dossier: "dessin" },
   "humour-passer": { n: "111", slug: "humour-passer", dossier: "passer" },
+  "horlogerie-heures": { n: "112", slug: "horlogerie-heures", dossier: "horlogerie" },
+  "regle-masque": { n: "113", slug: "regle-masque", dossier: "masque31" },
+  "humour-cache-cache": { n: "114", slug: "humour-cache-cache", dossier: "cachette" },
+  "cordonnerie-soeur": { n: "115", slug: "cordonnerie-soeur", dossier: "cordonnerie" },
+  "regle-vu": { n: "116", slug: "regle-vu", dossier: "vu" },
+  "humour-maman-trouve": { n: "117", slug: "humour-maman-trouve", dossier: "armoire" },
+  "veto-une-minute": { n: "118", slug: "veto-une-minute", dossier: "veto" },
+  "regle-numero": { n: "119", slug: "regle-numero", dossier: "numero" },
+  "humour-on-y-va": { n: "120", slug: "humour-on-y-va", dossier: "onyva" },
+  "camping-ombres": { n: "121", slug: "camping-ombres", dossier: "camping" },
+  "regle-attendre": { n: "122", slug: "regle-attendre", dossier: "attendre" },
+  "humour-wifi": { n: "123", slug: "humour-wifi", dossier: "wifi" },
   "regle-pull": { n: "89", slug: "regle-pull", dossier: "pull" },
 };
 const id = process.argv[2];
